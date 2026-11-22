@@ -1468,6 +1468,7 @@
 #include "code\game\objects\lighting\rogue_fires.dm"
 #include "code\game\objects\minecart_system\minecart.dm"
 #include "code\game\objects\minecart_system\minecart_rail.dm"
+#include "code\game\objects\structures\altar.dm"
 #include "code\game\objects\structures\apiary.dm"
 #include "code\game\objects\structures\artstuff.dm"
 #include "code\game\objects\structures\barricades.dm"
