@@ -744,6 +744,8 @@
 		var/used_title = get_role_title()
 		if(HAS_TRAIT(src, TRAIT_RESIDENT) && used_title == "Licker" && licker_subclass)
 			used_title = licker_subclass.name
+		if(GLOB.church_election.is_vicar(src))
+			used_title = used_title ? "[used_title] Vicar" : "Vicar"
 		if(SSticker.rulermob != src)
 			if(SSticker.regentmob == src)
 				if(src.mind?.has_antag_datum(/datum/antagonist/vampire/lord))
@@ -843,7 +845,9 @@
 		if((HAS_TRAIT(user, TRAIT_FEYBOUND) || HAS_TRAIT(user, TRAIT_FEYTOUCHED) ||	istype(user, /mob/living/carbon/human/species/familiar/fae)) && HAS_TRAIT(src, TRAIT_ANCIENT_HAG))
 			. += span_nicegreen("A true force of the fey, the mossmother speaks to this one closely.")
 
-		if(SSticker.rulermob == src)
+		if(GLOB.church_election.is_vicar(src))
+			. += span_notice("<b>The acting head of the Church in the Bishop's absence.</b>")
+		else if(SSticker.rulermob == src)
 			. += span_notice("<b>The ruler of this land.</b>")
 		else if(GLOB.lord_titles[name])
 			. += span_notice("[m3] been granted the title of \"[GLOB.lord_titles[name]]\".")

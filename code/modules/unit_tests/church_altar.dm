@@ -17,11 +17,11 @@
 	var/obj/structure/altar/first = allocate(/obj/structure/altar)
 	var/obj/structure/altar/second = allocate(/obj/structure/altar)
 	var/starting_favor = GLOB.church_favor.favor
-	GLOB.church_favor.add(3)
+	GLOB.church_favor.add(3.19)
 	var/list/first_data = first.ui_data(null)
 	var/list/second_data = second.ui_data(null)
-	GLOB.church_favor.spend(3)
-	TEST_ASSERT_EQUAL(first_data["divine_favor"], round(starting_favor + 3, 0.01), "Altar did not expose the church's favor")
+	GLOB.church_favor.spend(3.19)
+	TEST_ASSERT_EQUAL(first_data["divine_favor"], floor((starting_favor + 3.19) * 10) / 10, "Altar did not round down the church's favor")
 	TEST_ASSERT_EQUAL(second_data["divine_favor"], first_data["divine_favor"], "Altars did not share the church's favor")
 
 /datum/unit_test/church_offerings/Run()
@@ -42,7 +42,7 @@
 
 	var/obj/item/roguegem/ruby/gem = allocate(/obj/item/roguegem/ruby)
 	gem.static_price = TRUE
-	gem.sellprice = 100
+	gem.sellprice = 114
 	TEST_ASSERT(user.put_in_hands(gem), "Could not hold the offering")
 	altar.attackby(gem, user)
 	TEST_ASSERT_EQUAL(gem.loc, altar, "The altar did not retain the offering")
@@ -50,9 +50,9 @@
 	var/list/offerings = data["offerings"]
 	TEST_ASSERT_EQUAL(length(offerings), 1, "The offering was not listed")
 	var/list/entry = offerings[1]
-	TEST_ASSERT_EQUAL(entry["value"], 100, "The offering's value was incorrect")
-	TEST_ASSERT_EQUAL(entry["favor_per_minute"], 1, "The offering's displayed rate was incorrect")
-	TEST_ASSERT_EQUAL(data["favor_per_minute"], 1, "The total displayed rate was incorrect")
+	TEST_ASSERT_EQUAL(entry["value"], 114, "The offering's value was incorrect")
+	TEST_ASSERT_EQUAL(entry["favor_per_minute"], 1.1, "The offering's displayed rate was not rounded down to a tenth")
+	TEST_ASSERT_EQUAL(data["favor_per_minute"], 1.1, "The total displayed rate was not rounded down to a tenth")
 	TEST_ASSERT(entry["icon"], "The offering had no sprite preview")
 
 	var/starting_favor = GLOB.church_favor.favor
@@ -60,7 +60,7 @@
 	altar.process()
 	var/generated = GLOB.church_favor.favor - starting_favor
 	GLOB.church_favor.favor = starting_favor
-	TEST_ASSERT(abs(generated - 1) < 0.0001, "An offering worth 100 mammon did not generate 1 favor per minute")
+	TEST_ASSERT(abs(generated - 1.1) < 0.0001, "An offering worth 114 mammon did not generate 1.1 favor per minute")
 
 	var/datum/tgui/ui = new(user, altar, "ChurchAltar")
 	ui.status = UI_UPDATE

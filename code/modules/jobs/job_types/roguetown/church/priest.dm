@@ -56,9 +56,14 @@ GLOBAL_LIST_EMPTY(heretical_players)
 	apply_clergy_title(bishop, "Prelate")
 	. = ..()
 	if(bishop)
+		var/vicar_name
+		if(GLOB.church_election.vicar_body && !QDELETED(GLOB.church_election.vicar_body))
+			vicar_name = GLOB.church_election.vicar_body.real_name
 		GLOB.church_election.update_state()
 		var/realm = SSticker.realm_name || "Azure Peak"
 		to_world("<b><span class='notice'><span class='big'>[bishop.real_name] is the Bishop of [realm].</span></span></b>")
+		if(vicar_name)
+			to_chat(bishop, span_notice("You receive word that [vicar_name] served as Vicar in your absence."))
 
 /datum/advclass/bishop
 	name = "Bishop"

@@ -107,7 +107,7 @@ export const ChurchAltar = () => {
                 style={{ textAlign: 'center', color: SEAL_AMBER, margin: 12 }}
               >
                 Offerings are currently generating{' '}
-                {data.favor_per_minute.toFixed(2)} divine favor per minute.
+                {data.favor_per_minute.toFixed(1)} divine favor per minute.
               </div>
               {!data.offerings.length && (
                 <div
@@ -148,7 +148,7 @@ export const ChurchAltar = () => {
                     <div style={{ color: INK_SOFT, fontSize: FONT_SMALL }}>
                       Value: {offering.value} mammon
                       <br />
-                      {offering.favor_per_minute.toFixed(2)} favor / minute
+                      {offering.favor_per_minute.toFixed(1)} favor / minute
                     </div>
                   </button>
                 ))}
@@ -234,6 +234,17 @@ export const ChurchAltar = () => {
                 </span>
               </div>
               <div
+                style={{
+                  color: '#c4aa85',
+                  marginTop: 10,
+                  fontSize: FONT_SMALL,
+                  textAlign: 'center',
+                }}
+              >
+                The Vicar acts as the Church's elected leader while the Bishop
+                is absent.
+              </div>
+              <div
                 style={{ borderTop: '1px solid #705134', margin: '18px 0' }}
               />
               <div style={{ textAlign: 'center', color: '#c4aa85' }}>
@@ -263,93 +274,82 @@ export const ChurchAltar = () => {
                 {electionActive ? 'Candidates' : 'Eligible Candidates'}
               </div>
               {electionActive ? (
-                <>
-                  <div
-                    style={{
-                      display: 'flex',
-                      flexWrap: 'wrap',
-                      justifyContent: 'center',
-                      gap: 10,
-                    }}
-                  >
-                    {data.candidates.map((candidate) => (
-                      <div
-                        key={candidate.ref}
+                <div
+                  style={{
+                    display: 'flex',
+                    flexWrap: 'wrap',
+                    justifyContent: 'center',
+                    gap: 10,
+                  }}
+                >
+                  {data.candidates.map((candidate) => (
+                    <div
+                      key={candidate.ref}
+                      style={{
+                        width: 150,
+                        display: 'flex',
+                        flexDirection: 'column',
+                        alignItems: 'center',
+                        textAlign: 'center',
+                        padding: 10,
+                        background: '#382a20',
+                        border: '1px solid #705134',
+                        borderRadius: 8,
+                      }}
+                    >
+                      <img
+                        src={`data:image/png;base64,${candidate.portrait}`}
+                        alt=""
                         style={{
-                          width: 150,
-                          display: 'flex',
-                          flexDirection: 'column',
-                          alignItems: 'center',
-                          textAlign: 'center',
-                          padding: 10,
-                          background: '#382a20',
-                          border: '1px solid #705134',
-                          borderRadius: 8,
+                          width: 96,
+                          height: 96,
+                          objectFit: 'contain',
+                          imageRendering: 'pixelated',
+                        }}
+                      />
+                      <div style={{ fontWeight: 'bold', marginTop: 6 }}>
+                        {candidate.name}
+                      </div>
+                      <div style={{ color: '#d3a762', fontSize: FONT_SMALL }}>
+                        {candidate.patron || 'No patron'}
+                      </div>
+                      <div
+                        style={{
+                          color: '#c4aa85',
+                          fontSize: FONT_SMALL,
+                          margin: '4px 0 8px',
                         }}
                       >
-                        <img
-                          src={`data:image/png;base64,${candidate.portrait}`}
-                          alt=""
-                          style={{
-                            width: 96,
-                            height: 96,
-                            objectFit: 'contain',
-                            imageRendering: 'pixelated',
-                          }}
-                        />
-                        <div style={{ fontWeight: 'bold', marginTop: 6 }}>
-                          {candidate.name}
-                        </div>
-                        <div style={{ color: '#d3a762', fontSize: FONT_SMALL }}>
-                          {candidate.patron || 'No patron'}
-                        </div>
-                        <div
-                          style={{
-                            color: '#c4aa85',
-                            fontSize: FONT_SMALL,
-                            margin: '4px 0 8px',
-                          }}
-                        >
-                          {candidate.votes}{' '}
-                          {candidate.votes === 1 ? 'vote' : 'votes'}
-                          {data.vote === candidate.ref && ' · Your vote'}
-                        </div>
-                        {data.eligible_voter && (
-                          <button
-                            type="button"
-                            aria-pressed={data.vote === candidate.ref}
-                            style={{
-                              ...tabStyle(data.vote === candidate.ref),
-                              width: '100%',
-                              marginTop: 'auto',
-                              color: '#e8dfd3',
-                              background:
-                                data.vote === candidate.ref
-                                  ? '#80613d'
-                                  : '#59462f',
-                              border: '1px solid #80613d',
-                              borderRadius: 6,
-                            }}
-                            onClick={() =>
-                              act('vote_vicar', { candidate: candidate.ref })
-                            }
-                          >
-                            Vote
-                          </button>
-                        )}
+                        {candidate.votes}{' '}
+                        {candidate.votes === 1 ? 'vote' : 'votes'}
+                        {data.vote === candidate.ref && ' · Your vote'}
                       </div>
-                    ))}
-                  </div>
-                  <div
-                    style={{
-                      color: '#c4aa85',
-                      marginTop: 10,
-                      fontSize: FONT_SMALL,
-                    }}
-                  >
-                    Eligible voters may change their vote.
-                  </div>
-                </>
+                      {data.eligible_voter && (
+                        <button
+                          type="button"
+                          aria-pressed={data.vote === candidate.ref}
+                          style={{
+                            ...tabStyle(data.vote === candidate.ref),
+                            width: '100%',
+                            marginTop: 'auto',
+                            color: '#e8dfd3',
+                            background:
+                              data.vote === candidate.ref
+                                ? '#80613d'
+                                : '#59462f',
+                            border: '1px solid #80613d',
+                            borderRadius: 6,
+                          }}
+                          onClick={() =>
+                            act('vote_vicar', { candidate: candidate.ref })
+                          }
+                        >
+                          Vote
+                        </button>
+                      )}
+                    </div>
+                  ))}
+                </div>
               ) : (
                 <div style={{ color: '#c4aa85', textAlign: 'center' }}>
                   Templar · Acolyte · Martyr
@@ -360,6 +360,7 @@ export const ChurchAltar = () => {
                   color: '#c4aa85',
                   margin: '12px 0',
                   fontSize: FONT_SMALL,
+                  textAlign: 'center',
                 }}
               >
                 {data.bishop_present
@@ -367,7 +368,7 @@ export const ChurchAltar = () => {
                   : data.vicar_name
                     ? `${data.vicar_name} serves as Vicar.`
                     : electionActive
-                      ? 'Templars, Acolytes, and the Martyr may stand or vote.'
+                      ? 'Only Templars, Acolytes, and the Martyr may participate.'
                       : 'There is currently no Bishop or Vicar.'}
               </div>
               {electionOpen && data.eligible_voter && !data.is_candidate && (

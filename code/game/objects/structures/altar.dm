@@ -215,8 +215,15 @@ GLOBAL_DATUM_INIT(church_election, /datum/church_election, new)
 /obj/structure/altar/proc/accrue_favor(now)
 	var/elapsed = max(0, now - last_favor_update)
 	last_favor_update = now
-	if(total_offering_value && elapsed)
-		GLOB.church_favor.add(total_offering_value * elapsed / (ALTAR_FAVOR_VALUE_PER_MINUTE * 1 MINUTES))
+	if(!total_offering_value || !elapsed)
+		return
+	var/favor_per_minute = 0
+	for(var/obj/item/offering as anything in offering_values)
+		favor_per_minute += offering_favor_per_minute(offering_values[offering])
+	GLOB.church_favor.add(favor_per_minute * elapsed / (1 MINUTES))
+
+/obj/structure/altar/proc/offering_favor_per_minute(value)
+	return floor(value / (ALTAR_FAVOR_VALUE_PER_MINUTE / 10)) / 10
 
 /obj/structure/altar/Exited(atom/movable/gone, atom/newloc)
 	. = ..()
@@ -320,18 +327,21 @@ GLOBAL_DATUM_INIT(church_election, /datum/church_election, new)
 			"votes" = candidate_votes,
 		))
 	var/list/offerings = list()
+	var/favor_per_minute = 0
 	for(var/obj/item/offering as anything in offering_values)
 		var/value = offering_values[offering]
+		var/offering_rate = offering_favor_per_minute(value)
+		favor_per_minute += offering_rate
 		offerings += list(list(
 			"ref" = REF(offering),
 			"name" = offering.name,
 			"icon" = offering_icons[offering],
 			"value" = value,
-			"favor_per_minute" = value / ALTAR_FAVOR_VALUE_PER_MINUTE,
+			"favor_per_minute" = offering_rate,
 		))
 	return list(
-		"divine_favor" = round(GLOB.church_favor.favor, 0.01),
-		"favor_per_minute" = total_offering_value / ALTAR_FAVOR_VALUE_PER_MINUTE,
+		"divine_favor" = floor(GLOB.church_favor.favor * 10) / 10,
+		"favor_per_minute" = favor_per_minute,
 		"offerings" = offerings,
 		"can_manage_devotion" = has_church_head_authority(user),
 		"bishop_present" = !!election.living_bishop(),

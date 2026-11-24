@@ -12934,6 +12934,11 @@
 	},
 /turf/open/floor/rogue/blocks/green,
 /area/rogue/under/town/sewer)
+"cla" = (
+/obj/structure/fluff/railing/border/west,
+/obj/machinery/gear_painter,
+/turf/open/floor/rogue/concrete,
+/area/rogue/indoors/town/church/chapel)
 "clc" = (
 /obj/structure/rack/rogue/shelf/biggest,
 /obj/item/clothing/suit/roguetown/shirt/robe/necra,
@@ -17422,12 +17427,12 @@
 /turf/open/floor/rogue/twig,
 /area/rogue/indoors)
 "cXu" = (
-/obj/structure/mineral_door/wood/donjon/stone/highsecurity{
-	name = "Chamber of Sacred Flame";
-	locked = 1;
-	lockid = "priest"
+/obj/effect/decal/edge{
+	color = "#3f3f3f";
+	dir = 8
 	},
-/turf/open/floor/rogue/concrete,
+/obj/machinery/light/rogue/torchholder/l,
+/turf/open/floor/rogue/churchrough,
 /area/rogue/indoors/town/church/chapel)
 "cXA" = (
 /obj/machinery/light/rogue/campfire/densefire,
@@ -19842,6 +19847,10 @@
 "dtV" = (
 /turf/open/floor/rogue/ruinedwood/spiral,
 /area/rogue/indoors/town/dwarfin)
+"dtW" = (
+/obj/structure/closet/crate/chest,
+/turf/open/floor/rogue/concrete,
+/area/rogue/indoors/town/church/chapel)
 "dtX" = (
 /mob/living/carbon/human/species/skeleton/npc/hardspread,
 /turf/open/floor/rogue/church,
@@ -40084,9 +40093,12 @@
 /turf/open/floor/rogue/cobble,
 /area/rogue/under/cave/skeletoncrypt)
 "gOz" = (
-/obj/structure/fluff/railing/border/east,
-/obj/machinery/gear_painter,
-/turf/open/floor/rogue/concrete,
+/obj/effect/decal/edge{
+	color = "#3f3f3f";
+	dir = 4
+	},
+/obj/machinery/light/rogue/torchholder/r,
+/turf/open/floor/rogue/churchrough,
 /area/rogue/indoors/town/church/chapel)
 "gOA" = (
 /obj/effect/decal/cleanable/blood/tracks,
@@ -43336,6 +43348,7 @@
 "hss" = (
 /obj/machinery/light/rogue/candle/r,
 /obj/structure/rack/rogue/shelf/biggest,
+/obj/item/storage/roguebag,
 /turf/open/floor/rogue/concrete,
 /area/rogue/indoors/town/church/chapel)
 "hst" = (
@@ -74901,6 +74914,7 @@
 "mCL" = (
 /obj/structure/rack/rogue/shelf/biggest,
 /obj/machinery/light/rogue/candle/l,
+/obj/item/storage/roguebag,
 /turf/open/floor/rogue/concrete,
 /area/rogue/indoors/town/church/chapel)
 "mCO" = (
@@ -77228,7 +77242,6 @@
 /turf/open/floor/rogue/greenstone/glyph3,
 /area/rogue/under/cave/menageriedungeon)
 "mZk" = (
-/obj/machinery/light/rogue/firebowl/church,
 /turf/open/floor/rogue/churchbrick,
 /area/rogue/indoors/town/church/chapel)
 "mZl" = (
@@ -136729,7 +136742,7 @@
 /area/rogue/under/cave/his_vault/two)
 "wSy" = (
 /obj/structure/mineral_door/wood/donjon/stone/highsecurity{
-	name = "Chamber of Sacred Flame";
+	name = "Foreign Requisitions";
 	locked = 1;
 	lockid = "church"
 	},
@@ -404851,11 +404864,11 @@ cQL
 rzD
 uxx
 pFT
-iBk
-iBk
+rXN
+rXN
 xUF
-iBk
-iBk
+rXN
+rXN
 jBn
 pmE
 vVI
@@ -405303,11 +405316,11 @@ vmU
 dJv
 dhl
 rZq
-iBk
-iBk
+rXN
+rXN
 wbH
-iBk
-iBk
+rXN
+rXN
 tLB
 rJG
 iGn
@@ -405755,7 +405768,7 @@ kRX
 xHH
 vFV
 lFu
-iBk
+rXN
 pmv
 eTW
 wtm
@@ -406659,7 +406672,7 @@ wOH
 sKp
 tTr
 bTX
-iBk
+rXN
 ybN
 nZE
 jKI
@@ -407111,11 +407124,11 @@ cmh
 pMB
 eQt
 rZq
-iBk
-iBk
+rXN
+rXN
 tUr
-iBk
-iBk
+rXN
+rXN
 vkW
 jAJ
 vVI
@@ -407563,11 +407576,11 @@ eXP
 fwJ
 nqL
 bPR
-iBk
-iBk
+rXN
+rXN
 iMF
-iBk
-iBk
+rXN
+rXN
 jBn
 fYu
 iGn
@@ -518759,7 +518772,7 @@ gTY
 cQe
 pJN
 iNN
-jte
+dtW
 iNN
 mCL
 mSh
@@ -520112,11 +520125,11 @@ eiF
 vJk
 hKk
 uhY
+gOz
 xsD
 xsD
 xsD
-xsD
-xsD
+gOz
 ceC
 vJk
 myI
@@ -520548,7 +520561,7 @@ tLB
 wLe
 cIp
 xTt
-xTt
+cla
 xTt
 eph
 sxB
@@ -522355,7 +522368,7 @@ bGf
 vkW
 rfq
 vue
-gOz
+sQR
 neZ
 sQR
 rbo
@@ -522824,11 +522837,11 @@ pzl
 vJk
 xKm
 uSo
+cXu
 oFS
 oFS
 oFS
-oFS
-oFS
+cXu
 nxR
 vJk
 myI
@@ -523273,7 +523286,7 @@ lmZ
 iuF
 jTI
 eQZ
-cXu
+mRB
 vez
 mZZ
 xxc
@@ -524183,7 +524196,7 @@ gTY
 cQe
 vvY
 iNN
-jte
+dtW
 iNN
 hss
 mSh
