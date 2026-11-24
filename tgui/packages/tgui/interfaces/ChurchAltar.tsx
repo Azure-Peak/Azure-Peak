@@ -1,12 +1,14 @@
 import { useState } from 'react';
-import { Icon } from 'tgui-core/components';
+import { Icon, Tooltip } from 'tgui-core/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
 import {
   cardStyle,
   FONT_SMALL,
+  FONT_TITLE,
   INK_SOFT,
+  inkButtonStyle,
   pageStyle,
   rulerStyle,
   SEAL_AMBER,
@@ -20,7 +22,9 @@ import {
 
 type Data = {
   divine_favor: number;
-  favor_per_minute: number;
+  offering_favor: number;
+  consecration_remaining: number;
+  can_consecrate: boolean;
   offerings: Offering[];
   can_manage_devotion: boolean;
   bishop_present: boolean;
@@ -35,8 +39,8 @@ type Data = {
 type Candidate = {
   ref: string;
   name: string;
+  role: string;
   patron: string | null;
-  portrait: string;
   votes: number;
 };
 
@@ -44,8 +48,7 @@ type Offering = {
   ref: string;
   name: string;
   icon: string;
-  value: number;
-  favor_per_minute: number;
+  favor: number;
 };
 
 const paths = ['UNDIVIDED', 'FRAGMENTED'];
@@ -63,6 +66,12 @@ export const ChurchAltar = () => {
   const electionTime = `${Math.floor(remainingSeconds / 60)}:${String(
     remainingSeconds % 60,
   ).padStart(2, '0')}`;
+  const consecrationSeconds = Math.ceil(data.consecration_remaining / 10);
+  const consecrationTime = `${Math.floor(consecrationSeconds / 60)}:${String(
+    consecrationSeconds % 60,
+  ).padStart(2, '0')}`;
+  const consecrationDisabled =
+    !data.offerings.length || !!data.consecration_remaining;
 
   return (
     <Window width={700} height={560} theme="parchment">
@@ -100,14 +109,53 @@ export const ChurchAltar = () => {
           {tab === 'offerings' ? (
             <>
               <div style={{ textAlign: 'center', color: INK_SOFT, margin: 12 }}>
-                Offer valuables to the ten by placing them on the altar; coins,
-                raw ingots, and town property are not accepted.
+                Offer valuables to the ten by placing them on the altar.
               </div>
               <div
                 style={{ textAlign: 'center', color: SEAL_AMBER, margin: 12 }}
               >
-                Offerings are currently generating{' '}
-                {data.favor_per_minute.toFixed(1)} divine favor per minute.
+                Potential divine favor: {data.offering_favor}.
+              </div>
+              <div style={{ textAlign: 'center', margin: 12 }}>
+                {data.can_consecrate ? (
+                  <Tooltip content="Consecration sends all offerings to the church's vault and awards divine favor based on their value. This can only be done once every 30 minutes.">
+                    <span
+                      style={{
+                        display: 'inline-block',
+                        width: '100%',
+                        maxWidth: 380,
+                      }}
+                    >
+                      <button
+                        type="button"
+                        style={{
+                          ...inkButtonStyle({
+                            color: SEAL_AMBER,
+                            disabled: consecrationDisabled,
+                          }),
+                          width: '100%',
+                          minHeight: 54,
+                          padding: '12px 24px',
+                          fontFamily: TITLE_FONT,
+                          fontSize: FONT_TITLE,
+                          pointerEvents: consecrationDisabled
+                            ? 'none'
+                            : undefined,
+                        }}
+                        disabled={consecrationDisabled}
+                        onClick={() => act('consecrate')}
+                      >
+                        {data.consecration_remaining
+                          ? `Consecration available in ${consecrationTime}`
+                          : 'Consecrate Offerings'}
+                      </button>
+                    </span>
+                  </Tooltip>
+                ) : (
+                  <span style={{ color: INK_SOFT }}>
+                    Only the Bishop or Vicar may consecrate offerings.
+                  </span>
+                )}
               </div>
               {!data.offerings.length && (
                 <div
@@ -118,21 +166,14 @@ export const ChurchAltar = () => {
               )}
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
                 {data.offerings.map((offering) => (
-                  <button
-                    type="button"
+                  <div
                     key={offering.ref}
                     style={{
                       ...cardStyle,
                       width: 190,
                       textAlign: 'center',
                       color: TITLE,
-                      fontFamily: 'inherit',
-                      cursor: 'pointer',
                     }}
-                    onClick={() =>
-                      act('remove_offering', { ref: offering.ref })
-                    }
-                    title={`Take ${offering.name} from the altar`}
                   >
                     <img
                       src={`data:image/png;base64,${offering.icon}`}
@@ -146,11 +187,9 @@ export const ChurchAltar = () => {
                     />
                     <div style={{ fontWeight: 'bold' }}>{offering.name}</div>
                     <div style={{ color: INK_SOFT, fontSize: FONT_SMALL }}>
-                      Value: {offering.value} mammon
-                      <br />
-                      {offering.favor_per_minute.toFixed(1)} favor / minute
+                      Value: {offering.favor} divine favor
                     </div>
-                  </button>
+                  </div>
                 ))}
               </div>
             </>
@@ -297,18 +336,9 @@ export const ChurchAltar = () => {
                         borderRadius: 8,
                       }}
                     >
-                      <img
-                        src={`data:image/png;base64,${candidate.portrait}`}
-                        alt=""
-                        style={{
-                          width: 96,
-                          height: 96,
-                          objectFit: 'contain',
-                          imageRendering: 'pixelated',
-                        }}
-                      />
-                      <div style={{ fontWeight: 'bold', marginTop: 6 }}>
-                        {candidate.name}
+                      <div style={{ fontWeight: 'bold' }}>{candidate.name}</div>
+                      <div style={{ color: '#c4aa85', fontSize: FONT_SMALL }}>
+                        {candidate.role}
                       </div>
                       <div style={{ color: '#d3a762', fontSize: FONT_SMALL }}>
                         {candidate.patron || 'No patron'}

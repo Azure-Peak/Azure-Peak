@@ -573,7 +573,7 @@
 /turf/open/floor/rogue/blocks/newstone/alt,
 /area/rogue/indoors)
 "ov" = (
-/turf/closed/wall/mineral/rogue/decowood/vert,
+/turf/closed/wall/mineral/rogue/decostone/end/west,
 /area/rogue/indoors/town/church)
 "oC" = (
 /obj/effect/decal/cobbleedge{
@@ -1046,6 +1046,9 @@
 "zK" = (
 /turf/open/floor/rogue/carpet/lord/right,
 /area/rogue/indoors/town/church)
+"zM" = (
+/turf/closed/wall/mineral/rogue/decostone/long/east_west,
+/area/rogue/indoors/town/church)
 "Ab" = (
 /obj/machinery/light/rogue/candle/floorcandle/pink,
 /obj/structure/roguemachine/scrapper/tailor,
@@ -1228,6 +1231,9 @@
 /obj/structure/chair/arrestchair/church,
 /turf/open/floor/rogue/blocks/newstone/alt,
 /area/rogue/indoors/town/manor)
+"DD" = (
+/turf/closed/wall/mineral/rogue/decostone/end/east,
+/area/rogue/indoors/town/church)
 "DO" = (
 /obj/structure/table/wood{
 	icon_state = "longtable_mid";
@@ -1383,6 +1389,10 @@
 /obj/machinery/light/rogue/candle/blue,
 /turf/open/floor/rogue/blocks/stonered/tiny,
 /area/rogue/indoors)
+"Hh" = (
+/obj/structure/roguewindow/stained/yellow,
+/turf/open/floor/rogue/concrete,
+/area/rogue/indoors/town/church)
 "HO" = (
 /obj/structure/table/wood{
 	dir = 1;
@@ -1744,6 +1754,10 @@
 /obj/item/rogueweapon/stoneaxe,
 /turf/open/floor/rogue/grass,
 /area/rogue/outdoors)
+"RI" = (
+/obj/structure/roguemachine/offering_vault,
+/turf/open/floor/rogue/churchmarble,
+/area/rogue/indoors/town/church)
 "Sc" = (
 /obj/machinery/gear_painter,
 /turf/open/floor/rogue/dirt/road,
@@ -1758,6 +1772,9 @@
 /obj/item/rogueweapon/huntingknife/idagger,
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/indoors)
+"Sr" = (
+/turf/closed/mineral/rogue/bedrock,
+/area/rogue/indoors/town/church)
 "Sy" = (
 /obj/structure/table/optable,
 /obj/item/storage/belt/rogue/surgery_bag/full,
@@ -1898,6 +1915,9 @@
 "Wh" = (
 /mob/living/simple_animal/hostile/retaliate/rogue/swine/hog,
 /turf/open/floor/rogue/hay,
+/area/rogue/indoors)
+"Wt" = (
+/turf/closed/wall/mineral/rogue/decostone/end/west,
 /area/rogue/indoors)
 "WK" = (
 /obj/structure/fluff/railing/wood{
@@ -4059,7 +4079,7 @@ ne
 AO
 AO
 AO
-zo
+Wt
 yN
 CZ
 hG
@@ -4111,7 +4131,7 @@ ne
 AO
 AO
 AO
-zo
+Wt
 AM
 CZ
 uk
@@ -4163,7 +4183,7 @@ ne
 AO
 AO
 AO
-zo
+Wt
 ia
 CZ
 Pc
@@ -4215,7 +4235,7 @@ dn
 AO
 AO
 AO
-zo
+Wt
 wd
 CZ
 pJ
@@ -4267,9 +4287,9 @@ dB
 AO
 AO
 AO
-zo
-zo
-zo
+Wt
+ov
+ov
 ov
 ov
 ov
@@ -4320,9 +4340,9 @@ AO
 AO
 AO
 AO
-AO
-AO
-ov
+Sr
+Sr
+DD
 MC
 hc
 JO
@@ -4372,9 +4392,9 @@ dB
 dB
 dB
 dB
-dB
-dB
-ov
+Sr
+Sr
+Hh
 VA
 VA
 VA
@@ -4424,9 +4444,9 @@ dB
 dB
 dB
 dB
-dB
-dB
-ov
+Sr
+Sr
+zM
 XI
 by
 by
@@ -4476,9 +4496,9 @@ dB
 dB
 dB
 dB
-dB
-dB
-ov
+Sr
+Sr
+Hh
 zK
 zK
 zK
@@ -4528,12 +4548,12 @@ dB
 dB
 dB
 dB
-dB
-dB
+Sr
+Sr
 ov
 MC
 UG
-JO
+RI
 UG
 JO
 ov
@@ -4580,8 +4600,8 @@ dB
 dB
 dB
 dB
-dB
-dB
+Sr
+Sr
 ov
 ov
 ov
