@@ -25,6 +25,17 @@
 			qdel(loser) // Destroy() handles list cleanup + on_remove
 	return ..()
 
+/datum/status_effect/buff/altar_divine_favor
+	id = "altar_divine_favor"
+	alert_type = /atom/movable/screen/alert/status_effect/buff/altar_divine_favor
+	duration = 10 MINUTES
+	effectedstats = list(STATKEY_WIL = 1, STATKEY_LCK = 1)
+
+/atom/movable/screen/alert/status_effect/buff/altar_divine_favor
+	name = "Divine Favor"
+	desc = "The Ten have accepted my offering. I am blessed."
+	icon_state = "stressvg"
+
 
 /datum/status_effect/buff/drunk
 	id = "drunk"

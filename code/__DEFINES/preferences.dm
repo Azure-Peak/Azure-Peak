@@ -107,8 +107,8 @@
 
 GLOBAL_LIST_INIT(pronouns_list, list(HE_HIM, SHE_HER, THEY_THEM, IT_ITS))
 
-#define TITLES_M	"Lord / Ser"
-#define TITLES_F	"Lady / Dame"
+#define TITLES_M	"Lord / Ser / Brother"
+#define TITLES_F	"Lady / Dame / Sister"
 
 GLOBAL_LIST_INIT(titles_list, list(TITLES_M, TITLES_F)) // INSTRUCTIONS FOR DOWNSTREAM: Edit this or sanitize_character will eat them
 

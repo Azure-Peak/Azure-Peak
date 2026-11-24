@@ -29,6 +29,11 @@
 		/datum/advclass/herald,
 	)
 
+/datum/job/roguetown/monk/after_spawn(mob/living/acolyte, mob/player, latejoin = TRUE)
+	if(ishuman(acolyte))
+		apply_clergy_title(acolyte, acolyte.titles_pref == TITLES_F ? "Sister" : "Brother")
+	return ..()
+
 /datum/advclass/acolyte
 	name = "Acolyte"
 	tutorial = "Chores, some more chores- Even more chores.. Oh how the life of a humble acolyte is exhausting… You have faith, but even you know you gave up a life of adventure for that of the security in the Church. Assist the Bishop in their daily tasks, maybe today will be the day something interesting happens."

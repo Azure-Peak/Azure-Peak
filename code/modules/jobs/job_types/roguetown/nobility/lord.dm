@@ -596,9 +596,15 @@ GLOBAL_LIST_EMPTY(lord_titles)
 /obj/effect/proc_holder/spell/self/convertrole/proc/convert(mob/living/carbon/human/recruit, mob/living/carbon/human/recruiter)
 	if(QDELETED(recruit) || QDELETED(recruiter))
 		return FALSE
+	if(!can_finish_recruitment(recruiter))
+		to_chat(recruiter, span_warning("You no longer have authority to recruit."))
+		return FALSE
 	recruiter.say(replacetext(recruitment_message, "%RECRUIT", "[recruit]"), forced = "[name]")
 	var/prompt = alert(recruit, "Do you wish to become a [new_role]?", "[recruitment_faction] Recruitment", "Yes", "No")
 	if(QDELETED(recruit) || QDELETED(recruiter) || !(recruiter in get_hearers_in_view(recruitment_range, recruit)))
+		return FALSE
+	if(!can_finish_recruitment(recruiter))
+		to_chat(recruiter, span_warning("You no longer have authority to recruit."))
 		return FALSE
 	if(prompt != "Yes") //If they deny, we forcesay here.
 		if(refuse_message)
@@ -614,6 +620,9 @@ GLOBAL_LIST_EMPTY(lord_titles)
 		SEND_SIGNAL(SSdcs, COMSIG_GLOB_ROLE_CONVERTED, recruiter, recruit, new_role)
 		message_admins("ROLE RECRUITMENT: [recruiter.real_name] ([recruiter.ckey]) has converted [recruit.real_name] ([recruit.ckey]) to [new_role]")
 		log_game("ROLE RECRUITMENT: [recruiter.real_name] ([recruiter.ckey]) has converted [recruit.real_name] ([recruit.ckey]) to [new_role]")
+	return TRUE
+
+/obj/effect/proc_holder/spell/self/convertrole/proc/can_finish_recruitment(mob/living/carbon/human/recruiter)
 	return TRUE
 
 /obj/effect/proc_holder/spell/self/convertrole/guard

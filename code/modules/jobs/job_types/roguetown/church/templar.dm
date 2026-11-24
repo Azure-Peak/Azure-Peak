@@ -34,6 +34,11 @@
 		/datum/advclass/templar/maris
 	)
 
+/datum/job/roguetown/templar/after_spawn(mob/living/templar, mob/player, latejoin = TRUE)
+	if(ishuman(templar))
+		apply_clergy_title(templar, templar.titles_pref == TITLES_F ? "Sister" : "Brother")
+	return ..()
+
 /datum/outfit/job/roguetown/templar
 	job_bitflag = BITFLAG_HOLY_WARRIOR
 	has_loadout = TRUE

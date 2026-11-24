@@ -3,6 +3,11 @@
 	stressadd = -2
 	desc = span_green("The Gods smile upon me.")
 
+/datum/stressevent/gave_altar_offering
+	timer = 20 MINUTES
+	stressadd = -10
+	desc = span_boldgreen("I have made an offering to the Ten! The gods smile upon me.")
+
 /datum/stressevent/convert
 	timer = 30 MINUTES
 	stressadd = -2

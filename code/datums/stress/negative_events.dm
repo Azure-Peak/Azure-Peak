@@ -3,6 +3,11 @@
 	stressadd = 5
 	desc = list(span_boldred("I don't indulge my vice."),span_boldred("I need to sate my vice."))
 
+/datum/stressevent/took_altar_offering
+	timer = 20 MINUTES
+	stressadd = 10
+	desc = span_boldred("I have stolen from the Ten's altar! The gods frown upon me.")
+
 /datum/stressevent/miasmagas
 	timer = 10 SECONDS
 	stressadd = 2

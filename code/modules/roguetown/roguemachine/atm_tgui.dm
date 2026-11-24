@@ -291,8 +291,8 @@
 /obj/structure/roguemachine/atm/proc/handle_toggle_bathhouse_ordinance(mob/living/carbon/human/H)
 	if(!istype(H))
 		return
-	if(H.job != "Bishop" && H.job != "Bathmaster")
-		to_chat(H, span_warning("Only the Bishop or the Bathmaster can break or restore the Ordinance of the Baths."))
+	if(!has_church_head_authority(H) && H.job != "Bathmaster")
+		to_chat(H, span_warning("Only the Bishop, Vicar, or Bathmaster can break or restore the Ordinance of the Baths."))
 		return
 	if(world.time < SStreasury.bathhouse_ordinance_next_toggle_time)
 		var/remaining_minutes = CEILING((SStreasury.bathhouse_ordinance_next_toggle_time - world.time) / (1 MINUTES), 1)
@@ -304,13 +304,15 @@
 	var/title = now_active ? "Ordinance of the Baths Restored" : "Ordinance of the Baths Broken"
 	var/msg
 	if(now_active)
-		if(H.job == "Bishop")
-			msg = "By Eora's grace, the Bishop, [H.real_name], hath set anew the seal upon the Ordinance of the Baths. The See extends its sanction over the stews once more, and the tithe shall render unto the Church."
+		if(has_church_head_authority(H))
+			var/church_title = H.job == "Bishop" ? "Bishop" : "Vicar"
+			msg = "By Eora's grace, the [church_title], [H.real_name], hath set anew the seal upon the Ordinance of the Baths. The See extends its sanction over the stews once more, and the tithe shall render unto the Church."
 		else
 			msg = "By Eora's grace, the Bathmaster, [H.real_name], hath knelt beneath the Ordinance of the Baths. The stews accept the Church's sanction anew, and the tithe shall render unto the Church."
 	else
-		if(H.job == "Bishop")
-			msg = "The Bishop, [H.real_name], hath broken the seal upon the Ordinance of the Baths. The See renounces its sanction; the stews fall again beneath the Crown's tariff."
+		if(has_church_head_authority(H))
+			var/church_title = H.job == "Bishop" ? "Bishop" : "Vicar"
+			msg = "The [church_title], [H.real_name], hath broken the seal upon the Ordinance of the Baths. The See renounces its sanction; the stews fall again beneath the Crown's tariff."
 		else
 			msg = "The Bathmaster, [H.real_name], hath broken the seal upon the Ordinance of the Baths. The stews cast off the Church's sanction; their farm returns unto the Crown."
 	priority_announce(msg, title, pick('sound/misc/royal_decree.ogg', 'sound/misc/royal_decree2.ogg'), "Captain", strip_html = FALSE)
