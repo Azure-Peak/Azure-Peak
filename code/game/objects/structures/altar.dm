@@ -42,6 +42,8 @@ GLOBAL_LIST_EMPTY(church_offering_vaults)
 
 /datum/church_election/proc/eligible(mob/user)
 	return ishuman(user) && user.mind && user.stat != DEAD && (user.job in list("Templar", "Acolyte", "Martyr"))
+	//Only core church roles can stand for Vicar.
+	//Keeper, Sexton, and Painter cannot and should not be able to participate in elections.
 
 /datum/church_election/proc/is_vicar(mob/user)
 	return eligible(user) && vicar && user == vicar_body && user.mind == vicar && vicar.current == user && !living_bishop()
@@ -252,7 +254,7 @@ GLOBAL_LIST_EMPTY(church_offering_vaults)
 	playsound(src, 'sound/misc/jawbankhit.ogg', 70, TRUE)
 	say("HELP! THE CHURCH'S OFFERINGS ARE BEING STOLEN!")
 	playsound(src, 'sound/misc/gold_license.ogg', 100, FALSE, -1)
-	loud_message("Cries for help from the Church's offerings vault echo", hearing_distance = 14)
+	loud_message("Cries for help echo from the Church's offerings vault!", hearing_distance = 14)
 	if(ishuman(user) && is_tennite(user))
 		user.add_stress(/datum/stressevent/robbed_offering_vault)
 	for(var/obj/item/offering in contents)
@@ -439,7 +441,7 @@ GLOBAL_LIST_EMPTY(church_offering_vaults)
 		else
 			regular_donors |= donor
 	GLOB.church_favor.next_consecration = world.time + ALTAR_CONSECRATION_COOLDOWN
-	visible_message(span_notice("[src] shines with a blinding bright light!"))
+	visible_message(span_notice("[src] shines with a brilliant, blinding light!"))
 	for(var/mob/living/carbon/viewer in viewers(src))
 		flash_carbon(viewer, user, power = 5, targeted = FALSE)
 	icon_state = corrupted ? "altar_corrupted" : "altar_combined"

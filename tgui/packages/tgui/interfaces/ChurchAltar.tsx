@@ -114,7 +114,7 @@ export const ChurchAltar = () => {
               <div
                 style={{ textAlign: 'center', color: SEAL_AMBER, margin: 12 }}
               >
-                Potential divine favor: {data.offering_favor}.
+                Potential Divine Favor: {data.offering_favor}
               </div>
               <div style={{ textAlign: 'center', margin: 12 }}>
                 {data.can_consecrate ? (
@@ -187,7 +187,7 @@ export const ChurchAltar = () => {
                     />
                     <div style={{ fontWeight: 'bold' }}>{offering.name}</div>
                     <div style={{ color: INK_SOFT, fontSize: FONT_SMALL }}>
-                      Value: {offering.favor} divine favor
+                      Value: {offering.favor} Divine Favor
                     </div>
                   </div>
                 ))}
