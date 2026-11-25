@@ -5,6 +5,7 @@
 /obj/effect/proc_holder/spell/invoked/eora_blessing
 	name = "Eora's Blessing"
 	desc = "Bestow a person with Eora's calm, if only for a little while. Restores their mood, as well as a tinge of hunger and thirst."
+	mechanics_desc = "On a human target, applies Eora's Calm for Holy-skill level minutes (1 minute at skill 0) and restores 100 + 2 × skill² nutrition and hydration. There is no cap in the formula; the greater stress event requires skill above Apprentice."
 	action_icon = 'icons/mob/actions/eoramiracles.dmi'
 	overlay_icon = 'icons/mob/actions/eoramiracles.dmi'
 	sound = 'sound/magic/eora_bless.ogg'
@@ -131,6 +132,7 @@
 	name = "Bless Food"
 	invocations = list("Eora, nourish this offering!")
 	desc = "Bless a food item. Items that take longer to eat heal slower. Skilled clergy can bless food more often. Finer food heals more. Eoran masters can make food a golden hue."
+	mechanics_desc = "The food's faretype becomes max(original quality, clamp(Holy skill, 1, 5)). Each bite applies the standard 10-second healing effect at (original quality + skill/5) ÷ bitesize per tick; the caster cannot benefit from their own blessing. Eora followers with skill 5+ also grant the eater 15 seconds of haste. Cooldown is max(90 − 6 × Holy skill, 0) seconds. No additional scaling is coded."
 	sound = 'sound/magic/magnet.ogg'
 	req_items = list(/obj/item/clothing/neck/roguetown/psicross)
 	devotion_cost = 25
@@ -230,6 +232,7 @@
 /obj/effect/proc_holder/spell/invoked/bud
 	name = "Eoran Bloom"
 	desc = "Tries to grow an Eoran bud on the target tile or on the targets head, forcing their thoughts away from violence until removed."
+	mechanics_desc = "At up to 3 tiles, grows a flower on open turf immediately or spends 10 seconds fitting it to a human target's uncovered head/face. Wearing it applies pacifism until the item is removed; only an Eora follower can remove their own flower, with a 4-second action. It has no Holy-skill scaling."
 	clothes_req = FALSE
 	range = 3
 	action_icon = 'icons/mob/actions/eoramiracles.dmi'
@@ -283,6 +286,7 @@
 /obj/effect/proc_holder/spell/invoked/eoracurse
 	name = "Eora's Curse"
 	desc = "Makes the target both high and drunk."
+	mechanics_desc = "At up to 7 tiles, applies the Druqks effect for 2 minutes and drunkenness for 5 minutes unless the target resists. It has no Holy-skill scaling."
 	action_icon = 'icons/mob/actions/eoramiracles.dmi'
 	overlay_icon = 'icons/mob/actions/eoramiracles.dmi'
 	overlay_state = "curse2"
@@ -439,6 +443,7 @@
 	name = "Heartweave"
 	desc = "Interlinks the caster's vitality with a chosen target, sharing any incoming healing-or-damage with each other. </br>If one interlinked person is healed, the other interlinked person will \
 	be healed as well. </br>Likewise, if one interlinked person is damaged, the other interlinked person will be damaged as well."
+	mechanics_desc = "After a 2-second channel and the target's consent, links the caster to a different carbon for 15 minutes or until either dies or they separate by more than 7 tiles. The shared healing fraction is 0.1 + 0.05 × caster Holy skill, plus 0.05 at skill 4+; this same fraction of each qualifying heal is applied to the other. When the partner (not the caster) takes brute damage, that fraction is also dealt to the caster and heals the partner. Each such hit has a 40 − 5 × skill percent chance to add a small bite wound to the caster. No formula cap is coded."
 	action_icon = 'icons/mob/actions/eoramiracles.dmi'
 	overlay_icon = 'icons/mob/actions/eoramiracles.dmi'
 	overlay_state = "bliss"
@@ -515,6 +520,7 @@
 	name = "Amaranth Sanctuary"
 	invocations = list("Eora, provide sanctuary for your beauty!")
 	desc = "Grow a pomegranate tree that when tended to grows Aurils with variety of effects. Additionally heals beautiful people and HEAVILY debuffs both STR and PER for everyone in visible range."
+	mechanics_desc = "After a 30-second channel, grows one tree on open grass/dirt; only one tree per spell instance. Growth to the first fruit takes 7.5 minutes, then fruit ripens in another 10–15 seconds; later harvests regrow over 6 minutes. At 40 minutes old, each harvest doubles its arils. Happiness tiers are <50/50/75/100 for tiers 1–4, yielding 0/5/5/6 random tier-specific arils (doubled on mature trees). Care can raise happiness to 100: watering and fertilizer each cap at +25, gain min(10 + 5 × farming skill, remaining cap); pruning adds up to 20, with farming skill 3+ pruning two branches per action; up to 3 unique offerings add 10 each. From 50% growth, the tree affects visible mobs within 7 tiles (ash reduces range after 15 seconds and silences it after 30). STR/PER penalties are −8/−8 generally, −6/−6 for Eora followers below Holy 1, and −4/−2 for Eora followers at Holy 1+. On each status tick, Beautiful targets have a 10% chance to heal 1; Eora-cursed targets have a 2% chance to take 10 brute and dizziness/blur, while Unsightly or leprous targets have a 1% chance to heal 1. Dead targets lose 10 blood per tick. Picking requires an Eora follower or Chosen trait and causes 10 seconds of 0.5× movement speed. Tree effects do not scale with the caster's Holy skill."
 	sound = 'sound/magic/magnet.ogg'
 	req_items = list(/obj/item/clothing/neck/roguetown/psicross)
 	devotion_cost = 500

@@ -50,6 +50,7 @@
 /datum/action/cooldown/spell/undivided/recuperation
 	name = "Recuperation"
 	desc = "Restores the targets Energy and provides brief regeneration to it. Twice as effective on target other than yourself."
+	mechanics_desc = "Targets living beings within 7 tiles. Let H be your Holy-skill level: self-cast immediately restores 50×H Energy; another target receives 200×H Energy while you spend 100×H, but only if you have over 100 Energy. The target also regenerates 5 Energy per status tick for 10 seconds (20 seconds for another target), doubled outside Combat Mode. No skill cap is applied."
 	fluff_desc = "Behind every great work is a hard-working master, diligent and patient yet not immune from intricacies of lyfe. Even Malum has once fallen to such after losing His hammer, exhausted and weak he was nursed back to health by Pestra so that even he may continue on. Now Their shared gift fuels the forges of Psydonia for no great work shall go unfinished so long as They maintain vigil."
 	button_icon_state = "calming_respite"
 	sound = 'sound/magic/undivided_recuperation.ogg'
@@ -140,6 +141,7 @@
 /datum/action/cooldown/spell/undivided/twinned_gaze
 	name = "Twinned Gaze"
 	desc = "Removes the limit on your vision, letting you see behind you for a time, as well varying degrees of night vision. Duration & Darksight scales off holy skill and time of dae."
+	mechanics_desc = "Removes your vision cone and grants 20 seconds × Holy-skill level of effect duration, doubled when the time of day is exactly day or night. Apprentice skill or higher grants Darkvision; skill above Expert grants Nightvision. No other scaling."
 	fluff_desc = "Astrata's gift altered by Noc's meddling piercing through dae and nite with ease, rival siblings sharing Their powers to lowly mortals in hopes that they succeed in their duty."
 	button_icon_state = "twinned_gaze"
 	sound = 'sound/magic/undivided_bless.ogg'
@@ -227,6 +229,7 @@
 /datum/action/cooldown/spell/undivided/undivided_spellpack
 	name = "Divine Inspiration"
 	desc = "Allows you to pick out 2 miracles from three different sets - Generalist, Acolyte, Templar."
+	mechanics_desc = "Choose one bundle: Generalist grants a choice of 3 miracles; Acolyte or Templar grants a choice of 2. Existing spells are removed from the available options. This is a fixed selection with no skill scaling."
 	fluff_desc = "They protect against the encroaching darkness, when He abandoned us we wept a thousand tears in His name. They liberated us from the sorrow, gave us a path to absolution denied to us - for this we will be grateful and obedient to Their machinations."
 	button_icon_state = "inspiration"
 	sound = 'sound/magic/undivided_bless.ogg'
@@ -319,6 +322,7 @@
 /datum/action/cooldown/spell/undivided/perseverance
 	name = "Perseverance"
 	desc = "Slow down the bleed rate, increase clotting speed and decrease pain of wounds on a targeted limb, as well giving slight stress reduction to living beings."
+	mechanics_desc = "Targets living beings within 5 tiles and affects the selected limb. For each wound, wound pain becomes max(sewn pain, current pain × (0.15 + 0.1×Holy skill)); bleeding above its clotting threshold is reduced to that threshold. A target with a mind also receives −4 stress for 2 minutes. No skill cap is applied."
 	fluff_desc = "Born of an union between compassion of Eora and persistence of Ravox, the couple heeds pleas of dying warriors as well the innocents lost to ravages of war offering them but a mote of respite and chance at lyfe."
 	button_icon_state = "perseverance"
 	sound = 'sound/magic/undivided_perserverance.ogg'
@@ -392,6 +396,7 @@
 /datum/action/cooldown/spell/projectile/gallows_humor
 	name = "Gallows Humor"
 	desc = "Share a terrible secret of lyfe with your target stressing them out. Mindless creechers get immobilized for 5 seconds."
+	mechanics_desc = "Fires a projectile up to 8 tiles (cast range 7). Minded living targets receive +6 stress for 5 minutes and a 2-minute bad-mood debuff; the same target cannot be affected again while debuffed. Mindless living targets are immobilized for 5 seconds instead. Antimagic blocks it. No skill scaling."
 	fluff_desc = "Psydonia is a place of many joys but underneath the facade lies true terror, lying in wait for another to stumble upon it. During his antics in the underworld Xylix stumbled upon one such horror, deep within realm of Necra laid great archive from times of Psydon filled to the brim with knowledge not meant for the eyes of mortals. Ignoring warnings given by Noc he bestowed such a gift towards his followers in hopes they use it well, for one only underestimates the poet once."
 	background_icon = 'icons/mob/actions/undividedmiracles.dmi'
 	button_icon = 'icons/mob/actions/undividedmiracles.dmi'
@@ -503,6 +508,7 @@
 /datum/action/cooldown/spell/undivided/undivided_battlecry
 	name = "Ten United"
 	desc = "Rally the faithful to fight by your side, providing a buff (CONSTITUTION 2, WILLPOWER 2, FORTUNE 4) to Divine worshippers and prevents Panic/Heart attacks."
+	mechanics_desc = "Within the 4-tile aura, Divine-patron followers gain Constitution +2, Willpower +2, and Luck +4 for 3 minutes, plus TRAIT_RALLIED (prevents panic and heart attacks). You also gain the 3-minute Guiding Light buff (+1 Luck). No skill scaling."
 	fluff_desc = "From one whole they were created, molded by each other into the beings they are now, alone they would wither away and die by encroaching darkness."
 	button_icon_state = "united"
 	sound = 'sound/magic/battle_cry_undivided.ogg'

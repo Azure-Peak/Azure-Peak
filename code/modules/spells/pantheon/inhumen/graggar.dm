@@ -29,6 +29,7 @@
 /datum/action/cooldown/spell/graggar/rush
 	name = "Blood Rush"
 	desc = "Undergo an adrenaline rush to restore stamina and become tougher to kill. With increased miracle skill (Journeyman) gain ability to snap out of any restraints and (Master) become immune to grabs and pain for 30 seconds."
+	mechanics_desc = "Grants an 18-second adrenaline rush: Constitution +3, +30 blood volume (capped at normal), pain threshold +50, stopped bleeding, and halved wound pain; stamina is reduced to half its maximum if currently higher. At Journeyman Holy skill (3), breaks handcuffs or legcuffs; at Master (5), also grants grab immunity and pain immunity for 30 seconds. No other scaling."
 	fluff_desc = "Tales of untamable wyldmen slaughtering their would-be captors are numerous, to most a mere legend - to any slaver a follower of the Sinistar is their worst nightmare."
 	button_icon_state = "bloodrage"
 	sound = 'sound/magic/graggar_bloodrush.ogg'
@@ -92,6 +93,7 @@
 /datum/action/cooldown/spell/graggar/hamstring
 	name = "Hamstring"
 	desc = "Curse your next strike to apply a debilitating pressure upon your enemy. On hit, applies a status that reduces their Dodge by 20%, SPD by 2 and Movement Speed by 50% for 15 seconds."
+	mechanics_desc = "Primes your next close-range hit for up to 10 seconds; a successful hit applies a 1.5× multiplicative movement slowdown for 10 seconds. The linked status code does not apply the Dodge −20% or Speed −2 stated in the basic description. Missed or non-living targets do not consume the effect. No skill scaling."
 	fluff_desc = "A miracle wrought from willpower steeped in malice. A servant of Sinistar may channel this spite through their strikes, branding their prey with their own ill intent. Not to stand and fight, but to flee in terror. To run as far as their leaden legs will carry them, and die screaming."
 	button_icon_state = "hamstring"
 	sound = 'sound/magic/bloodrage.ogg'
@@ -206,6 +208,7 @@
 	name = "Vicious Entanglement"
 	desc = "Unleashes a snare of external blood and guts. The viscera winds around the legs of mortals... \
 	Though has little effect on simple creatures. Mortals cannot remove the net, but it decays ten seconds after landing."
+	mechanics_desc = "Launches a no-damage projectile up to 7 tiles at speed 1.6. An unblocked hit on a carbon target applies the 10-second Vile Net: Speed −5, Willpower −2, and a 3× multiplicative movement slowdown. The net then releases; no skill scaling."
 	background_icon = 'icons/mob/actions/graggarmiracles.dmi'
 	button_icon = 'icons/mob/actions/graggarmiracles.dmi'
 	sound = 'sound/magic/blood_net.ogg'
@@ -285,6 +288,7 @@
 /datum/action/cooldown/spell/graggar/graggar_battlecry
 	name = "Vicious Roar"
 	desc = "Grants you and all allies nearby a buff to their strength, willpower, and constitution. Debuffs followers of the Ten, but not Psydonites."
+	mechanics_desc = "Affects targets within 4 tiles for 2.5 minutes. Inhumens gain Strength +1, Willpower +2, and Constitution +1; eligible non-Inhumen targets lose Willpower −2 and Constitution −2. Psydonians and Vheslynites are excluded; non-Inhumens that are undead or fail the caster's faction check are also spared. No skill scaling."
 	fluff_desc = "Your roar drowns out reason and restraint, stirring (or stilling) the blood of all who hear it. Mercy becomes weakness, the fallen become meat, and the battlefield becomes a place where nothing is forbidden. Your own Paradise made manifest."
 	button_icon_state = "vicious_roar"
 	sound = 'sound/magic/battle_cry_graggar.ogg'
@@ -363,6 +367,7 @@
 	name = "Exsanguinate"
 	desc = "Increases the bleeding and pain of a target. Their blood-loss amount scales with every point of constitution over ten. \
 	Those with ten or less CONSTITUTION will instead have a flat rate (x1.25)."
+	mechanics_desc = "Targets a living being within 4 tiles and applies 20-second bleeding and pain debuffs. On humans, bleed modifier is 1.15 at Constitution ≤10; above 10 it is 1.15 + 0.1×clamp(Constitution−10, 1, CONSTITUTION_BLEEDRATE_CAP−10). Pain modifier is multiplied by 1.15. No Holy-skill scaling; the Constitution cap is the shared CONSTITUTION_BLEEDRATE_CAP."
 	button_icon_state = "bloodsteal"
 	sound = 'sound/magic/bleed_out.ogg'
 	glow_intensity = GLOW_INTENSITY_LOW
@@ -418,6 +423,7 @@
 /datum/action/cooldown/spell/graggar/avatar
 	name = "Avatar of Rage"
 	desc = "Unleash your true rage for an entire MINUTE, making you immune to slowdown from pain, uncapping strength and granting +3 on top. Removes stun-adjacent & stun effects as well can be cast while incapacitated."
+	mechanics_desc = "For 60 seconds, grants Strength +3, uncapped strength, and immunity to pain stuns; removes off-balance, immobilized, paralysis, stun, and knockdown when cast. On expiration, applies 3 seconds of off-balance and calls Slowdown(3). No skill scaling."
 	button_icon_state = "avatar"
 	sound = 'sound/magic/graggar_rage.ogg'
 	glow_intensity = GLOW_INTENSITY_MEDIUM

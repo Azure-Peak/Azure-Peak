@@ -52,6 +52,7 @@
 	<li><b>Zizo:</b> Up to +16.67% scaling with nearby bones and bone bundles.</li>\
 	</ul>"
 	fluff_desc = "The lyfeline of any devotee, channeling restorative energies of their worshipped deity within mortal realm."
+	mechanics_desc = "The aura lasts 10 seconds and ticks once per second. Each tick starts at 3: it restores up to 3 blood volume and heals up to 3 points of wound, brute, burn, oxygen, toxin, brain, and clone damage, subject to normal caps and healing modifiers. Patron conditions described in the basic description can add up to 0.5 per tick (3.5 before other modifiers); this Miracle does not scale with Holy skill. Chimeric healing technology multiplies the tick amount, with half of its modifier applied to Inhumen followers."
 	button_icon_state = "heal"
 	sound = 'sound/magic/heal.ogg'
 
@@ -172,6 +173,7 @@
 	name = "Fortify"
 	desc = "Amplifies all incoming sources of healing by 30% for the chosen target. If the target already carries the buff they will instead recieve an instant heal. Undead take burn damage and get set on fire. Does not work on devout Psydonites or Constructs."
 	fluff_desc = "The lyfeline of any devotee, channeling restorative energies of their worshipped deity within the mortal realm."
+	mechanics_desc = "Fortify lasts 60 seconds and multiplies supported incoming healing by 1.3 (a 30% increase); it does not scale with Holy skill. Casting it on someone who already has Fortify immediately heals 25 brute, 25 burn, and 15 oxygen damage instead of refreshing the buff. Non-carbon targets receive that immediate heal as well. If the caster's patron is hostile to the undead, an undead target instead takes 25 fire damage and is ignited. Psydonites and constructs cannot receive the normal benefit."
 	button_icon_state = "fortify"
 	sound = 'sound/magic/heal.ogg'
 
@@ -326,6 +328,7 @@
 	desc = "Transfers blood from the caster to the chosen target at a steady rate, staving off the lethal effects of blood loss. The amount of \
 	blood transfered with each heartbeat scales with the caster's Holy skill. </br>Most healing Miracles cannot affect devoted Psydonians."
 	fluff_desc = "Manipulation of lyfeblood is often seen as heretical and taboo thanks to its association with Lyckers & Liches. Due to its usefulness however this technique is one of the few sanctioned to be taught across Psydonia."
+	mechanics_desc = "The transfer attempts one pulse every 0.5 seconds, giving the target 7 blood volume at Novice Holy skill and an additional amount equal to the caster's numeric Holy-skill level above Novice. The caster pays blood each pulse: 5 at Novice, 3.75 at Apprentice, 2.5 at Journeyman, 2 at Expert, 1.625 at Master, and 1.25 at Legendary. The target is capped at normal blood volume. The channel ends if interrupted or if the caster falls to half the survival blood threshold; the caster must have blood to give. It does not affect a devoted Psydonite and has no scaling beyond the listed Holy-skill formula."
 	button_icon_state = "bloodheal"
 	sound = 'sound/magic/bloodheal.ogg'
 
@@ -424,6 +427,7 @@
 	name = "Ignition"
 	desc = "Ignite an object."
 	fluff_desc = "The first gift to men, a sliver of Her radiance at fingertips of those devoted to Her wae of lyfe. Some sae it was Matthios who forced Astrata's hand in relinquishing such force to lowly mortals."
+	mechanics_desc = "Ignition is a fixed utility effect with no Holy-skill scaling. It targets a non-living object within 4 tiles and calls that object's fire response; living targets cannot be ignited by this Miracle. The Astrata and Malum versions use a 2-second cooldown. Undivided's Enkindle version uses a 6-second cooldown and has the adjusted costs shown in its stats."
 	button_icon_state = "ignite"
 	sound = 'sound/items/firelight.ogg'
 	glow_intensity = GLOW_INTENSITY_LOW
@@ -561,6 +565,7 @@
 	name = "Anastasis"
 	desc = "Resurrect a person that is free of rot and decay, deadites (such as lyckers / skeletons) instead explode when it is attempted. Target must be adjacent to a STATIONARY CROSS."
 	fluff_desc = "The greatest feat any priest can manage is reversion of death, a true rebirth unlike the perversion Necromancers aspire to."
+	mechanics_desc = "Anastasis has no Holy-skill scaling and does not fully heal the revived target: it clears oxygen loss and revives with full healing disabled, then applies the temporary revived debuff. It requires a valid revive target, a 5-second stationary cast, and a cross within 5 tiles of the caster. Undead targets are destroyed if the caster confirms the purge. Astrata's version has a 5-minute cooldown; Undivided's Lesser Anastasis has a 15-minute cooldown."
 	button_icon_state = "revive"
 	sound = 'sound/magic/revive.ogg'
 	glow_intensity = GLOW_INTENSITY_VERY_HIGH
