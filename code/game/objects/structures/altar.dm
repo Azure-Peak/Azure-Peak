@@ -1,15 +1,13 @@
 GLOBAL_DATUM_INIT(church_favor, /datum/church_favor, new)
 GLOBAL_DATUM_INIT(church_election, /datum/church_election, new)
-GLOBAL_LIST_EMPTY(church_offering_vaults)
 
+#define ALTAR_FAVOR_VALUE_PER_MINUTE 100
 #define ALTAR_MINIMUM_OFFERING_VALUE 30
-#define ALTAR_MAMMON_PER_FAVOR 10
-#define ALTAR_CONSECRATION_COOLDOWN (30 MINUTES)
+#define TRAIT_ALTAR_DONATED "altar_donated"
 #define VICAR_ELECTION_DURATION (15 MINUTES)
 
 /datum/church_favor
 	var/favor = 0
-	var/next_consecration = 0
 
 /// Add favor earned by the church. Returns FALSE for an invalid amount.
 /datum/church_favor/proc/add(amount)
@@ -178,189 +176,90 @@ GLOBAL_LIST_EMPTY(church_offering_vaults)
 		return FALSE
 	return TRUE
 
-/obj/structure/roguemachine/offering_vault
-	name = "Offerings Vault"
-	desc = "A magitech vault that guards the Church's consecrated offerings."
-	icon = 'icons/roguetown/misc/machines.dmi'
-	icon_state = "goldvendor"
-	density = TRUE
-	blade_dulling = DULLING_BASH
-	obj_flags = CAN_BE_HIT
-	animate_dmg = TRUE
-	attacked_sound = list("sound/combat/hits/onmetal/metalimpact (1).ogg", "sound/combat/hits/onmetal/metalimpact (2).ogg")
-	var/list/offering_icons = list()
-
-/obj/structure/roguemachine/offering_vault/Initialize(mapload)
-	. = ..()
-	GLOB.church_offering_vaults += src
-
-/obj/structure/roguemachine/offering_vault/Destroy()
-	GLOB.church_offering_vaults -= src
-	var/turf/destination = get_turf(src)
-	if(destination)
-		for(var/obj/item/offering in contents)
-			offering.forceMove(destination)
-	return ..()
-
-/obj/structure/roguemachine/offering_vault/Entered(atom/movable/arrived, atom/oldloc)
-	. = ..()
-	if(isitem(arrived))
-		offering_icons[arrived] = icon2base64(getFlatIcon(arrived, SOUTH, no_anim = TRUE))
-		SStgui.update_uis(src)
-
-/obj/structure/roguemachine/offering_vault/Exited(atom/movable/gone, atom/newloc)
-	. = ..()
-	if(gone in offering_icons)
-		offering_icons -= gone
-		SStgui.update_uis(src)
-
-/obj/structure/roguemachine/offering_vault/get_mechanics_examine(mob/user)
-	. = ..()
-	. += span_info("Use an empty hand to inspect the consecrated offerings. Striking the vault with a weapon knocks out one offering and makes it cry for help.")
-	. += span_info("Tennites who strike the vault suffer severe stress for robbing the Church.")
-
-/obj/structure/roguemachine/offering_vault/ui_state(mob/user)
-	return GLOB.human_adjacent_state
-
-/obj/structure/roguemachine/offering_vault/attack_hand(mob/living/user)
-	. = ..()
-	if(.)
-		return
-	user.changeNext_move(CLICK_CD_INTENTCAP)
-	ui_interact(user)
-
-/obj/structure/roguemachine/offering_vault/ui_interact(mob/user, datum/tgui/ui)
-	ui = SStgui.try_update_ui(user, src, ui)
-	if(!ui)
-		ui = new(user, src, "OfferingsVault", name)
-		ui.open()
-
-/obj/structure/roguemachine/offering_vault/ui_data(mob/user)
-	var/list/offerings = list()
-	for(var/obj/item/offering in contents)
-		offerings += list(list(
-			"ref" = REF(offering),
-			"name" = offering.name,
-			"icon" = offering_icons[offering],
-		))
-	return list("offerings" = offerings)
-
-/obj/structure/roguemachine/offering_vault/attackby(obj/item/weapon, mob/living/user, params)
-	. = ..()
-	if(!istype(weapon, /obj/item/rogueweapon))
-		return
-	user.changeNext_move(CLICK_CD_INTENTCAP)
-	shake_on_hit()
-	playsound(src, 'sound/misc/jawbankhit.ogg', 70, TRUE)
-	say("HELP! THE CHURCH'S OFFERINGS ARE BEING STOLEN!")
-	playsound(src, 'sound/misc/gold_license.ogg', 100, FALSE, -1)
-	loud_message("Cries for help echo from the Church's offerings vault!", hearing_distance = 14)
-	if(ishuman(user) && is_tennite(user))
-		user.add_stress(/datum/stressevent/robbed_offering_vault)
-	for(var/obj/item/offering in contents)
-		offering.forceMove(get_turf(src))
-		visible_message(span_warning("[src] spits out [offering]!"))
-		break
-	return TRUE
-
-/datum/stressevent/robbed_offering_vault
+/datum/stressevent/took_altar_offering
 	timer = 20 MINUTES
 	stressadd = 10
-	desc = span_boldred("I have robbed the Church's offerings vault! The gods frown upon me.")
-
-/datum/stressevent/altar_consecration
-	timer = 20 MINUTES
-	stressadd = -10
-	desc = span_boldgreen("My offering has been consecrated. The gods smile upon me.")
-
-/datum/stressevent/altar_corruption
-	timer = 20 MINUTES
-	stressadd = 10
-	desc = span_boldred("My offering was devoured by the Ascendants! The Ten have been defiled.")
-
-/datum/stressevent/altar_ascendant
-	timer = 20 MINUTES
-	stressadd = -10
-	desc = span_boldgreen("The Ascendants have devoured the offerings! Their power prevails.")
-
-/datum/status_effect/buff/altar_divine_favor
-	status_type = STATUS_EFFECT_REPLACE
-
-/datum/status_effect/buff/altar_divine_favor/on_creation(mob/living/new_owner, blessing_duration)
-	duration = blessing_duration
-	return ..()
-
-/datum/status_effect/buff/altar_ascendant_favor
-	id = "altar_ascendant_favor"
-	status_type = STATUS_EFFECT_REPLACE
-	alert_type = /atom/movable/screen/alert/status_effect/buff/altar_ascendant_favor
-	effectedstats = list(STATKEY_WIL = 1, STATKEY_LCK = 1)
-
-/datum/status_effect/buff/altar_ascendant_favor/on_creation(mob/living/new_owner, blessing_duration)
-	duration = blessing_duration
-	return ..()
-
-/atom/movable/screen/alert/status_effect/buff/altar_ascendant_favor
-	name = "Ascendant Favor"
-	desc = "The Ascendants have accepted my offering. I am blessed."
-	icon_state = "stressvg"
-
-/datum/status_effect/debuff/altar_corruption
-	id = "altar_corruption"
-	status_type = STATUS_EFFECT_REPLACE
-	alert_type = /atom/movable/screen/alert/status_effect/debuff/altar_corruption
-	effectedstats = list(STATKEY_WIL = -1, STATKEY_LCK = -1)
-
-/datum/status_effect/debuff/altar_corruption/on_creation(mob/living/new_owner, curse_duration)
-	duration = curse_duration
-	return ..()
-
-/atom/movable/screen/alert/status_effect/debuff/altar_corruption
-	name = "Desecrated Offering"
-	desc = "The Ascendants have devoured my offering."
-	icon_state = "stressvb"
+	desc = span_boldred("I have stolen from the Ten's altar! The gods frown upon me.")
 
 /obj/structure/altar
 	name = "The Divine Altar of The Ten"
 	icon = 'icons/obj/sacrifice_altar.dmi'
-	desc = "An altar dedicated to the Ten, upon which the faithful may lay offerings of trinkets and items of value. Such gifts are gathered in reverence of the Gods, their generosity a testament to one's devotion and a prayer for divine favor. May the Ten look kindly upon those who give."
+	desc = "An altar dedicated to the Ten, upon which the faithful may lay offerings of trinkets and items of value. Such gifts are gathered in reverence of the Gods, their generosity a testament to one's devotion and a prayer for divine favor."
 	icon_state = "altar"
 	anchored = TRUE
 	resistance_flags = INDESTRUCTIBLE | LAVA_PROOF | FIRE_PROOF | UNACIDABLE | ACID_PROOF
 	pixel_x = -32
+	pixel_y = -32
 	var/list/offering_values = list()
 	var/list/offering_icons = list()
-	var/list/offering_donors = list()
-	var/list/corrupt_offerings = list()
+	var/list/offering_sprites = list()
 	var/total_offering_value = 0
-	var/corruption_value = 0
+	var/last_favor_update
+
+/obj/structure/altar/Initialize(mapload)
+	. = ..()
+	last_favor_update = world.time
 
 /obj/structure/altar/Destroy()
+	accrue_favor(world.time)
+	STOP_PROCESSING(SSobj, src)
 	var/turf/destination = get_turf(src)
 	if(destination)
 		for(var/obj/item/offering as anything in offering_values.Copy())
 			offering.forceMove(destination)
 	return ..()
 
+/obj/structure/altar/process()
+	accrue_favor(world.time)
+
+/// Settle the elapsed time before changing the offerings, so partial intervals count.
+/obj/structure/altar/proc/accrue_favor(now)
+	var/elapsed = max(0, now - last_favor_update)
+	last_favor_update = now
+	if(!total_offering_value || !elapsed)
+		return
+	var/favor_per_minute = 0
+	for(var/obj/item/offering as anything in offering_values)
+		favor_per_minute += offering_favor_per_minute(offering_values[offering])
+	GLOB.church_favor.add(favor_per_minute * elapsed / (1 MINUTES))
+
+/obj/structure/altar/proc/offering_favor_per_minute(value)
+	return floor(value / (ALTAR_FAVOR_VALUE_PER_MINUTE / 10)) / 10
+
+/obj/structure/altar/update_overlays()
+	. = ..()
+	var/static/list/slot_x = list(50, 65, 80)
+	var/slot = 0
+	for(var/obj/item/offering as anything in offering_values)
+		if(istype(offering, /obj/item/rogueweapon))
+			continue
+		if(slot >= length(slot_x))
+			break
+		slot++
+		var/mutable_appearance/preview = mutable_appearance(offering_sprites[offering])
+		preview.pixel_x = slot_x[slot]
+		preview.pixel_y = 25
+		. += preview
+
 /obj/structure/altar/Exited(atom/movable/gone, atom/newloc)
 	. = ..()
 	if(!(gone in offering_values))
 		return
+	accrue_favor(world.time)
 	total_offering_value -= offering_values[gone]
-	if(gone in corrupt_offerings)
-		corruption_value -= offering_values[gone]
-		corrupt_offerings -= gone
 	offering_values -= gone
 	offering_icons -= gone
-	offering_donors -= gone
+	offering_sprites -= gone
+	update_icon()
 	SStgui.update_uis(src)
+	if(!length(offering_values))
+		STOP_PROCESSING(SSobj, src)
 
 /obj/structure/altar/get_mechanics_examine(mob/user)
 	. = ..()
-	. += span_info("Place valuables upon the altar to offer them to the gods.")
-	. += span_info("The Bishop or Vicar may consecrate offerings, sending them to the church's vault and earning divine favor, which can be spent on upgrades for the church.")
-	. += span_info("Donors receive peace and a blessing whose duration grows with the total value.")
-	. += span_info("Beware that offerings cannot be removed from the altar once deposited.")
+	. += span_info("Valuables placed upon the altar passively generate divine favor based on their worth, a resource which the clergy can use to gain divine boons.")
+	. += span_info("Faithful who donate to the altar receive the Ten's blessing.")
+	. += span_info("Taking an offering without the Bishop's or Vicar's authority removes the blessing and peace gained from donating.")
 	. += span_info("In the absence of a living Bishop, the church can also use the altar to elect a Vicar to temporarily assume leadership of the clergy.")
 
 /obj/structure/altar/proc/is_decorated_weapon(obj/item/offering)
@@ -378,12 +277,9 @@ GLOBAL_LIST_EMPTY(church_offering_vaults)
 	return is_type_in_list(offering, decorated_weapons)
 
 /obj/structure/altar/attackby(obj/item/offering, mob/living/user, params)
-	if(!ishuman(user) || !user.mind || (!is_tennite(user) && !istype(user.patron, /datum/patron/inhumen)))
-		to_chat(user, span_warning("Your faith does not permit you to make an offering here."))
-		return TRUE
 	for(var/obj/item/item as anything in offering.GetAllContents(/obj/item))
 		if(item.unmintable)
-			to_chat(user, span_warning("The altar refuses town property."))
+			to_chat(user, span_warning("The altar refuses stolen goods and town property."))
 			return TRUE
 	if((!is_type_in_list(offering, GLOB.offering_treasure_types) && !is_decorated_weapon(offering)) || istype(offering, /obj/item/roguecoin) || istype(offering, /obj/item/ingot))
 		to_chat(user, span_warning("The altar accepts valuables, not coins or raw ingots/materials."))
@@ -398,102 +294,27 @@ GLOBAL_LIST_EMPTY(church_offering_vaults)
 	if(QDELETED(offering) || offering.loc != src)
 		to_chat(user, span_warning("The offering could not be placed on the altar."))
 		return TRUE
+	var/previously_donated = HAS_TRAIT(offering, TRAIT_ALTAR_DONATED)
+	ADD_TRAIT(offering, TRAIT_ALTAR_DONATED, TRAIT_GENERIC)
+	accrue_favor(world.time)
 	offering_values[offering] = value
-	offering_icons[offering] = icon2base64(getFlatIcon(offering, SOUTH, no_anim = TRUE))
-	offering_donors[offering] = user.mind
-	if(istype(user.patron, /datum/patron/inhumen))
-		corrupt_offerings += offering
-		corruption_value += value
+	var/icon/preview = getFlatIcon(offering, SOUTH, no_anim = TRUE)
+	offering_icons[offering] = icon2base64(preview)
+	if(!istype(offering, /obj/item/rogueweapon))
+		preview.Scale(16, 16)
+		offering_sprites[offering] = preview
 	total_offering_value += value
+	START_PROCESSING(SSobj, src)
+	update_icon()
 	to_chat(user, span_notice("I place [offering] upon the altar as an offering."))
+	if(ishuman(user) && is_tennite(user))
+		user.add_stress(/datum/stressevent/gave_altar_offering)
+		if(!previously_donated)
+			user.apply_status_effect(/datum/status_effect/buff/altar_divine_favor)
+		else
+			to_chat(user, span_notice("This offering has already been donated and cannot renew the Ten's blessing."))
 	SStgui.update_uis(src)
 	return TRUE
-
-/obj/structure/altar/proc/consecrate(mob/living/user)
-	if(!has_church_head_authority(user))
-		to_chat(user, span_warning("Only the Bishop or Vicar may consecrate offerings."))
-		return FALSE
-	if(world.time < GLOB.church_favor.next_consecration)
-		to_chat(user, span_warning("The altar is not ready to be consecrated again."))
-		return FALSE
-	if(!length(offering_values))
-		to_chat(user, span_warning("There are no offerings to consecrate."))
-		return FALSE
-	var/obj/structure/roguemachine/offering_vault/vault
-	for(var/obj/structure/roguemachine/offering_vault/candidate as anything in GLOB.church_offering_vaults)
-		if(!QDELETED(candidate) && get_turf(candidate))
-			if(vault)
-				to_chat(user, span_warning("There is more than one church offering vault; the offerings cannot be consecrated."))
-				return FALSE
-			vault = candidate
-	if(!vault)
-		to_chat(user, span_warning("The church offering vault is missing; the offerings cannot be consecrated."))
-		return FALSE
-	var/total = total_offering_value
-	var/corrupted = corruption_value > 0 && corruption_value >= total - corruption_value
-	var/effect_duration = 5 MINUTES + (15 MINUTES * CLAMP((total - 100) / 900, 0, 1))
-	var/list/regular_donors = list()
-	var/list/ascendant_donors = list()
-	for(var/obj/item/offering as anything in offering_values)
-		var/datum/mind/donor = offering_donors[offering]
-		if(offering in corrupt_offerings)
-			ascendant_donors |= donor
-		else
-			regular_donors |= donor
-	GLOB.church_favor.next_consecration = world.time + ALTAR_CONSECRATION_COOLDOWN
-	visible_message(span_notice("[src] shines with a brilliant, blinding light!"))
-	for(var/mob/living/carbon/viewer in viewers(src))
-		flash_carbon(viewer, user, power = 5, targeted = FALSE)
-	icon_state = corrupted ? "altar_corrupted" : "altar_combined"
-	addtimer(CALLBACK(src, PROC_REF(reset_consecration_appearance)), ALTAR_CONSECRATION_COOLDOWN, TIMER_UNIQUE | TIMER_OVERRIDE | TIMER_NO_HASH_WAIT)
-	for(var/obj/item/offering as anything in offering_values.Copy())
-		if(corrupted)
-			qdel(offering)
-		else
-			for(var/obj/item/item as anything in offering.GetAllContents(/obj/item))
-				item.unmintable = TRUE
-			offering.forceMove(vault)
-	if(!corrupted)
-		GLOB.church_favor.add(total / ALTAR_MAMMON_PER_FAVOR)
-	for(var/datum/mind/donor as anything in regular_donors)
-		var/mob/living/carbon/human/recipient = donor.current
-		if(!istype(recipient) || QDELETED(recipient))
-			continue
-		if(corrupted)
-			recipient.add_stress(/datum/stressevent/altar_corruption)
-			recipient.apply_status_effect(/datum/status_effect/debuff/altar_corruption, effect_duration)
-		else
-			recipient.add_stress(/datum/stressevent/altar_consecration)
-			recipient.apply_status_effect(/datum/status_effect/buff/altar_divine_favor, effect_duration)
-	for(var/datum/mind/donor as anything in ascendant_donors)
-		var/mob/living/carbon/human/recipient = donor.current
-		if(!istype(recipient) || QDELETED(recipient))
-			continue
-		if(corrupted)
-			recipient.add_stress(/datum/stressevent/altar_ascendant)
-			recipient.apply_status_effect(/datum/status_effect/buff/altar_ascendant_favor, effect_duration)
-		else
-			recipient.add_stress(/datum/stressevent/altar_consecration)
-			recipient.apply_status_effect(/datum/status_effect/buff/altar_divine_favor, effect_duration)
-	if(corrupted)
-		visible_message(span_danger("The altar erupts in a mass of oozing red tendrils! Followers of the wretched four have tainted this offering..."))
-	else
-		user.visible_message(span_notice("[user] consecrates the offerings upon [src]."))
-	SStgui.update_uis(src)
-	return TRUE
-
-/obj/structure/altar/proc/reset_consecration_appearance()
-	var/remaining = GLOB.church_favor.next_consecration - world.time
-	if(remaining > 0)
-		addtimer(CALLBACK(src, PROC_REF(reset_consecration_appearance)), remaining, TIMER_UNIQUE | TIMER_OVERRIDE | TIMER_NO_HASH_WAIT)
-		return
-	if(icon_state == "altar_combined")
-		visible_message(span_notice("The fire goes out. The altar is ready for use again"))
-	else if(icon_state == "altar_corrupted")
-		visible_message(span_notice("The tendrils regress. The altar is ready for use again."))
-	else
-		return
-	icon_state = "altar"
 
 /obj/structure/altar/attack_hand(mob/living/user)
 	. = ..()
@@ -526,19 +347,21 @@ GLOBAL_LIST_EMPTY(church_offering_vaults)
 			"votes" = candidate_votes,
 		))
 	var/list/offerings = list()
+	var/favor_per_minute = 0
 	for(var/obj/item/offering as anything in offering_values)
 		var/value = offering_values[offering]
+		var/offering_rate = offering_favor_per_minute(value)
+		favor_per_minute += offering_rate
 		offerings += list(list(
 			"ref" = REF(offering),
 			"name" = offering.name,
 			"icon" = offering_icons[offering],
-			"favor" = floor(value / ALTAR_MAMMON_PER_FAVOR),
+			"value" = value,
+			"favor_per_minute" = offering_rate,
 		))
 	return list(
-		"divine_favor" = floor(GLOB.church_favor.favor),
-		"offering_favor" = floor(total_offering_value / ALTAR_MAMMON_PER_FAVOR),
-		"consecration_remaining" = max(0, GLOB.church_favor.next_consecration - world.time),
-		"can_consecrate" = has_church_head_authority(user),
+		"divine_favor" = floor(GLOB.church_favor.favor * 10) / 10,
+		"favor_per_minute" = favor_per_minute,
 		"offerings" = offerings,
 		"can_manage_devotion" = has_church_head_authority(user),
 		"bishop_present" = !!election.living_bishop(),
@@ -559,9 +382,24 @@ GLOBAL_LIST_EMPTY(church_offering_vaults)
 	if(action == "vote_vicar")
 		var/datum/mind/choice = locate(params["candidate"]) in GLOB.church_election.candidates
 		return GLOB.church_election.cast_vote(ui.user, choice)
-	if(action == "consecrate")
-		return consecrate(ui.user)
+	if(action == "remove_offering")
+		var/obj/item/offering = locate(params["ref"]) in offering_values
+		if(!offering || offering.loc != src)
+			to_chat(ui.user, span_warning("That offering is no longer on the altar."))
+			return FALSE
+		var/mob/living/user = ui.user
+		if(!istype(user))
+			return FALSE
+		user.put_in_hands(offering)
+		if(!has_church_head_authority(user))
+			user.remove_status_effect(/datum/status_effect/buff/altar_divine_favor)
+			user.remove_stress(/datum/stressevent/gave_altar_offering)
+			if(ishuman(user) && is_tennite(user))
+				user.add_stress(/datum/stressevent/took_altar_offering)
+		user.visible_message(span_warning("[user] takes [offering] from [src]."), span_warning("I take [offering] from the altar."))
+		return TRUE
+
+#undef ALTAR_FAVOR_VALUE_PER_MINUTE
 #undef ALTAR_MINIMUM_OFFERING_VALUE
-#undef ALTAR_MAMMON_PER_FAVOR
-#undef ALTAR_CONSECRATION_COOLDOWN
+#undef TRAIT_ALTAR_DONATED
 #undef VICAR_ELECTION_DURATION

@@ -21,7 +21,7 @@
 	var/list/first_data = first.ui_data(null)
 	var/list/second_data = second.ui_data(null)
 	GLOB.church_favor.spend(3.91)
-	TEST_ASSERT_EQUAL(first_data["divine_favor"], floor(starting_favor + 3.91), "Altar did not round down the church's favor")
+	TEST_ASSERT_EQUAL(first_data["divine_favor"], floor((starting_favor + 3.91) * 10) / 10, "Altar did not round down the church's favor")
 	TEST_ASSERT_EQUAL(second_data["divine_favor"], first_data["divine_favor"], "Altars did not share the church's favor")
 
 /datum/unit_test/church_offerings/Run()
@@ -51,32 +51,195 @@
 	var/list/offerings = data["offerings"]
 	TEST_ASSERT_EQUAL(length(offerings), 1, "The offering was not listed")
 	var/list/entry = offerings[1]
-	TEST_ASSERT_EQUAL(entry["favor"], 11, "The offering's divine favor value was not rounded down")
-	TEST_ASSERT_EQUAL(data["offering_favor"], 11, "The displayed divine favor total was not rounded down")
+	TEST_ASSERT_EQUAL(entry["value"], 119, "The offering's value was incorrect")
+	TEST_ASSERT_EQUAL(entry["favor_per_minute"], 1.1, "The offering's rate was not rounded down")
+	TEST_ASSERT_EQUAL(data["favor_per_minute"], 1.1, "The displayed total rate was incorrect")
 	TEST_ASSERT(entry["icon"], "The offering had no sprite preview")
-	TEST_ASSERT(!user.has_status_effect(/datum/status_effect/buff/altar_divine_favor), "Deposit granted a blessing before consecration")
+	TEST_ASSERT(user.has_status_effect(/datum/status_effect/buff/altar_divine_favor), "A Tennite did not receive a blessing for the offering")
+	TEST_ASSERT(user.has_stress_event(/datum/stressevent/gave_altar_offering), "A Tennite did not receive the offering moodlet")
 
 	var/datum/tgui/ui = new(user, altar, "ChurchAltar")
-	ui.status = UI_INTERACTIVE
-	TEST_ASSERT(!altar.ui_act("remove_offering", list("ref" = REF(gem)), ui, altar.ui_state(user)), "A removed UI action was accepted")
-	TEST_ASSERT_EQUAL(gem.loc, altar, "A user removed an offering through the old UI action")
-	user.job = "Bishop"
-	TEST_ASSERT(!altar.ui_act("remove_offering", list("ref" = REF(gem)), ui, altar.ui_state(user)), "The Bishop used the removed UI action")
-	TEST_ASSERT_EQUAL(gem.loc, altar, "The Bishop removed an offering through the old UI action")
-	user.job = "Watchman"
+	ui.status = UI_UPDATE
+	altar.ui_act("remove_offering", list("ref" = REF(gem)), ui, altar.ui_state(user))
+	TEST_ASSERT_EQUAL(gem.loc, altar, "A non-interactive user removed an offering")
+	TEST_ASSERT(user.has_status_effect(/datum/status_effect/buff/altar_divine_favor), "A failed retrieval removed the blessing")
+	TEST_ASSERT(user.has_stress_event(/datum/stressevent/gave_altar_offering), "A failed retrieval removed the offering moodlet")
 
 	var/obj/item/roguegem/ruby/other_gem = allocate(/obj/item/roguegem/ruby)
 	other_gem.static_price = TRUE
 	other_gem.sellprice = 206
+	var/starting_favor = GLOB.church_favor.favor
+	altar.last_favor_update = world.time - 30 SECONDS
 	TEST_ASSERT(user.put_in_hands(other_gem), "Could not hold the second offering")
+	user.patron = GLOB.patronlist[/datum/patron/inhumen/matthios]
 	altar.attackby(other_gem, user)
+	TEST_ASSERT_EQUAL(other_gem.loc, altar, "A non-Tennite could not make an offering")
+	TEST_ASSERT(abs(GLOB.church_favor.favor - starting_favor - 0.55) < 0.0001, "Adding an offering did not settle the earlier partial interval")
 	data = altar.ui_data(user)
-	TEST_ASSERT_EQUAL(data["offering_favor"], 32, "The displayed divine favor total was not calculated before rounding")
-	gem.forceMove(run_loc_floor_bottom_left)
-	TEST_ASSERT_EQUAL(altar.total_offering_value, 206, "An externally moved offering still generated favor")
-	TEST_ASSERT_EQUAL(length(altar.offering_values), 1, "An externally moved offering remained listed")
+	TEST_ASSERT(abs(data["favor_per_minute"] - 3.1) < 0.0001, "The displayed rate did not sum the individual rates")
+	TEST_ASSERT(altar in SSobj.processing, "The altar did not start processing")
+	altar.last_favor_update = world.time - 1 MINUTES
+	altar.process()
+	TEST_ASSERT(abs(GLOB.church_favor.favor - starting_favor - 3.65) < 0.0001, "Offerings did not generate the correct favor")
+
+	user.patron = GLOB.patronlist[/datum/patron/divine/astrata]
+	ui.status = UI_INTERACTIVE
+	altar.last_favor_update = world.time - 30 SECONDS
+	altar.ui_act("remove_offering", list("ref" = REF(gem)), ui, altar.ui_state(user))
+	TEST_ASSERT_EQUAL(gem.loc, user, "A user could not retrieve an offering")
+	TEST_ASSERT(user.has_stress_event(/datum/stressevent/took_altar_offering), "A Tennite did not receive the theft penalty")
+	TEST_ASSERT(!user.has_status_effect(/datum/status_effect/buff/altar_divine_favor), "Stealing an offering did not remove the blessing")
+	TEST_ASSERT(!user.has_stress_event(/datum/stressevent/gave_altar_offering), "Stealing an offering did not remove the positive moodlet")
+	TEST_ASSERT(abs(GLOB.church_favor.favor - starting_favor - 5.2) < 0.0001, "Removing an offering did not settle the earlier partial interval")
+	TEST_ASSERT_EQUAL(altar.total_offering_value, 206, "A removed offering still generated favor")
+	TEST_ASSERT(altar in SSobj.processing, "The remaining offering stopped generating favor")
+	altar.last_favor_update = world.time - 30 SECONDS
 	qdel(other_gem)
+	TEST_ASSERT(abs(GLOB.church_favor.favor - starting_favor - 6.2) < 0.0001, "Deleting an offering did not settle the earlier partial interval")
 	TEST_ASSERT_EQUAL(altar.total_offering_value, 0, "A deleted offering still generated favor")
+	TEST_ASSERT(!(altar in SSobj.processing), "The empty altar continued processing")
+	var/after_removal = GLOB.church_favor.favor
+	altar.last_favor_update = world.time - 1 MINUTES
+	altar.process()
+	TEST_ASSERT_EQUAL(GLOB.church_favor.favor, after_removal, "An empty altar generated favor")
+	GLOB.church_favor.favor = starting_favor
+	qdel(ui)
+
+/datum/unit_test/church_offering_visuals/Run()
+	var/obj/structure/altar/altar = allocate(/obj/structure/altar)
+	var/mob/living/carbon/human/user = allocate(/mob/living/carbon/human)
+	user.set_species(/datum/species/human/northern)
+	user.mind_initialize()
+	user.patron = GLOB.patronlist[/datum/patron/divine/astrata]
+	var/obj/item/rogueweapon/sword/decorated/weapon = allocate(/obj/item/rogueweapon/sword/decorated)
+	weapon.static_price = TRUE
+	weapon.sellprice = 100
+	TEST_ASSERT(user.put_in_hands(weapon), "Could not hold the weapon offering")
+	altar.attackby(weapon, user)
+	TEST_ASSERT_EQUAL(weapon.loc, altar, "The altar rejected the weapon offering")
+	TEST_ASSERT(!length(altar.managed_overlays), "The weapon appeared on the altar")
+	var/list/data = altar.ui_data(user)
+	var/list/offerings = data["offerings"]
+	TEST_ASSERT_EQUAL(length(offerings), 1, "The weapon was omitted from the offering list")
+	TEST_ASSERT_EQUAL(data["favor_per_minute"], 1, "The weapon did not generate favor")
+	var/list/gems = list()
+	for(var/gem_type in list(/obj/item/roguegem/ruby, /obj/item/roguegem/green, /obj/item/roguegem/blue, /obj/item/roguegem/yellow))
+		var/obj/item/roguegem/gem = allocate(gem_type)
+		gem.static_price = TRUE
+		gem.sellprice = 100
+		TEST_ASSERT(user.put_in_hands(gem), "Could not hold the offering")
+		altar.attackby(gem, user)
+		gems += gem
+	TEST_ASSERT_EQUAL(length(altar.managed_overlays), 3, "The altar did not limit its displayed offerings")
+	TEST_ASSERT_EQUAL(length(altar.offering_values), 5, "The display limit rejected an offering")
+	var/list/columns = list()
+	var/list/rows = list()
+	for(var/mutable_appearance/preview as anything in altar.managed_overlays)
+		TEST_ASSERT(preview.pixel_x >= 48, "An offering appeared on the left side of the altar")
+		columns |= "[preview.pixel_x]"
+		rows |= "[preview.pixel_y]"
+	TEST_ASSERT_EQUAL(length(columns), 3, "The offerings did not occupy three columns")
+	TEST_ASSERT_EQUAL(length(rows), 1, "The offerings did not occupy one row")
+	var/obj/item/first = gems[1]
+	first.forceMove(run_loc_floor_bottom_left)
+	TEST_ASSERT_EQUAL(length(altar.managed_overlays), 3, "A removed offering was not replaced in the display")
+	var/mutable_appearance/last_preview = altar.managed_overlays[3]
+	var/obj/item/fourth = gems[4]
+	var/icon/displayed_icon = icon(last_preview.icon)
+	var/icon/expected_icon = icon(altar.offering_sprites[fourth])
+	TEST_ASSERT_EQUAL(displayed_icon.Width(), expected_icon.Width(), "The displayed offering has the wrong width")
+	TEST_ASSERT_EQUAL(displayed_icon.Height(), expected_icon.Height(), "The displayed offering has the wrong height")
+	for(var/x in 1 to expected_icon.Width())
+		for(var/y in 1 to expected_icon.Height())
+			TEST_ASSERT_EQUAL(displayed_icon.GetPixel(x, y), expected_icon.GetPixel(x, y), "The next offering did not appear")
+	for(var/obj/item/gem as anything in gems)
+		qdel(gem)
+	TEST_ASSERT(!length(altar.managed_overlays), "Offerings remained visible after removal")
+	TEST_ASSERT_EQUAL(weapon.loc, altar, "Removing visible offerings removed the weapon")
+
+/datum/unit_test/church_offering_retrieval/Run()
+	var/obj/structure/altar/altar = allocate(/obj/structure/altar)
+	var/mob/living/carbon/human/user = allocate(/mob/living/carbon/human)
+	user.set_species(/datum/species/human/northern)
+	user.mind_initialize()
+	user.job = "Bishop"
+	user.patron = GLOB.patronlist[/datum/patron/divine/astrata]
+	ADD_TRAIT(user, TRAIT_PRESERVE_UI_WITHOUT_CLIENT, TRAIT_GENERIC)
+	var/obj/item/roguegem/ruby/gem = allocate(/obj/item/roguegem/ruby)
+	gem.static_price = TRUE
+	gem.sellprice = 100
+	TEST_ASSERT(user.put_in_hands(gem), "Could not hold the offering")
+	altar.attackby(gem, user)
+	var/datum/tgui/ui = new(user, altar, "ChurchAltar")
+	ui.status = UI_INTERACTIVE
+	altar.ui_act("remove_offering", list("ref" = REF(gem)), ui, altar.ui_state(user))
+	TEST_ASSERT_EQUAL(gem.loc, user, "The Bishop could not retrieve an offering")
+	TEST_ASSERT(!user.has_stress_event(/datum/stressevent/took_altar_offering), "The Bishop received the theft penalty")
+	TEST_ASSERT(user.has_status_effect(/datum/status_effect/buff/altar_divine_favor), "The Bishop lost the blessing while retrieving an offering")
+	TEST_ASSERT(user.has_stress_event(/datum/stressevent/gave_altar_offering), "The Bishop lost the offering moodlet while retrieving an offering")
+	user.job = "Watchman"
+	TEST_ASSERT(!altar.ui_act("remove_offering", list("ref" = REF(gem)), ui, altar.ui_state(user)), "A stale offering could be retrieved")
+	TEST_ASSERT(user.has_status_effect(/datum/status_effect/buff/altar_divine_favor), "A stale retrieval removed the blessing")
+	TEST_ASSERT(user.has_stress_event(/datum/stressevent/gave_altar_offering), "A stale retrieval removed the offering moodlet")
+	altar.attackby(gem, user)
+	var/obj/item/roguecoin/gold/first_coin = allocate(/obj/item/roguecoin/gold)
+	var/obj/item/roguecoin/gold/second_coin = allocate(/obj/item/roguecoin/gold)
+	TEST_ASSERT(user.put_in_hands(first_coin), "Could not fill the first hand")
+	TEST_ASSERT(user.put_in_hands(second_coin, merge_stacks = FALSE), "Could not fill the second hand")
+	user.patron = GLOB.patronlist[/datum/patron/godless]
+	altar.ui_act("remove_offering", list("ref" = REF(gem)), ui, altar.ui_state(user))
+	TEST_ASSERT_EQUAL(gem.loc, get_turf(user), "An offering was not dropped when the thief's hands were full")
+	TEST_ASSERT(!user.has_status_effect(/datum/status_effect/buff/altar_divine_favor), "A non-Tennite kept the blessing after taking an offering")
+	TEST_ASSERT(!user.has_stress_event(/datum/stressevent/gave_altar_offering), "A non-Tennite kept the offering moodlet after taking an offering")
+	TEST_ASSERT(!user.has_stress_event(/datum/stressevent/took_altar_offering), "A non-Tennite received the Tennite theft penalty")
+	qdel(ui)
+
+/datum/unit_test/church_offering_blessing_once/Run()
+	var/obj/structure/altar/altar = allocate(/obj/structure/altar)
+	var/obj/structure/altar/other_altar = allocate(/obj/structure/altar)
+	var/mob/living/carbon/human/user = allocate(/mob/living/carbon/human)
+	user.set_species(/datum/species/human/northern)
+	user.mind_initialize()
+	user.job = "Bishop"
+	user.patron = GLOB.patronlist[/datum/patron/divine/astrata]
+	ADD_TRAIT(user, TRAIT_PRESERVE_UI_WITHOUT_CLIENT, TRAIT_GENERIC)
+	var/datum/tgui/ui = new(user, altar, "ChurchAltar")
+	ui.status = UI_INTERACTIVE
+	var/obj/item/roguegem/ruby/first = allocate(/obj/item/roguegem/ruby)
+	first.static_price = TRUE
+	first.sellprice = 100
+	TEST_ASSERT(user.put_in_hands(first), "Could not hold the first offering")
+	altar.attackby(first, user)
+	var/datum/status_effect/buff/altar_divine_favor/blessing = user.has_status_effect(/datum/status_effect/buff/altar_divine_favor)
+	TEST_ASSERT(blessing, "The first offering did not grant a blessing")
+	blessing.duration = world.time + 1 MINUTES
+	altar.ui_act("remove_offering", list("ref" = REF(first)), ui, altar.ui_state(user))
+	TEST_ASSERT_EQUAL(first.loc, user, "Could not retrieve the first offering")
+	other_altar.attackby(first, user)
+	TEST_ASSERT_EQUAL(blessing.duration, world.time + 1 MINUTES, "Redonating the same item refreshed the blessing")
+	TEST_ASSERT_EQUAL(other_altar.total_offering_value, 100, "A redonated item stopped generating favor")
+
+	var/obj/item/roguegem/ruby/second = allocate(/obj/item/roguegem/ruby)
+	second.static_price = TRUE
+	second.sellprice = 100
+	TEST_ASSERT(user.put_in_hands(second), "Could not hold the second offering")
+	altar.attackby(second, user)
+	TEST_ASSERT_EQUAL(blessing.duration, world.time + 10 MINUTES, "A separate item did not refresh the blessing")
+	user.remove_status_effect(/datum/status_effect/buff/altar_divine_favor)
+	TEST_ASSERT(user.put_in_hands(first), "Could not retrieve the redonated offering")
+	altar.attackby(first, user)
+	TEST_ASSERT(!user.has_status_effect(/datum/status_effect/buff/altar_divine_favor), "A redonated item granted another blessing")
+
+	var/obj/item/roguegem/ruby/third = allocate(/obj/item/roguegem/ruby)
+	third.static_price = TRUE
+	third.sellprice = 100
+	user.patron = GLOB.patronlist[/datum/patron/godless]
+	TEST_ASSERT(user.put_in_hands(third), "Could not hold the non-Tennite offering")
+	altar.attackby(third, user)
+	TEST_ASSERT(user.put_in_hands(third), "Could not retrieve the non-Tennite offering")
+	user.patron = GLOB.patronlist[/datum/patron/divine/astrata]
+	altar.attackby(third, user)
+	TEST_ASSERT(!user.has_status_effect(/datum/status_effect/buff/altar_divine_favor), "An item previously donated by a non-Tennite granted a blessing")
 	qdel(ui)
 
 /datum/unit_test/church_offering_rules/Run()
@@ -138,350 +301,6 @@
 	altar.attackby(cup, user)
 	TEST_ASSERT(cup.loc != altar, "The altar accepted an offering containing town property")
 	TEST_ASSERT_EQUAL(altar.total_offering_value, 0, "A rejected offering generated favor")
-
-/datum/unit_test/church_offering_scenario
-	abstract_type = /datum/unit_test/church_offering_scenario
-	var/list/previous_vaults
-	var/previous_favor
-	var/previous_consecration
-
-/datum/unit_test/church_offering_scenario/New()
-	. = ..()
-	previous_vaults = GLOB.church_offering_vaults
-	GLOB.church_offering_vaults = list()
-	previous_favor = GLOB.church_favor.favor
-	previous_consecration = GLOB.church_favor.next_consecration
-
-/datum/unit_test/church_offering_scenario/Destroy()
-	. = ..()
-	GLOB.church_offering_vaults = previous_vaults
-	GLOB.church_favor.favor = previous_favor
-	GLOB.church_favor.next_consecration = previous_consecration
-
-/obj/effect/altar_test_obstacle
-	opacity = TRUE
-
-/datum/unit_test/church_consecration_visuals
-	parent_type = /datum/unit_test/church_offering_scenario
-
-/datum/unit_test/church_consecration_visuals/Run()
-	var/obj/structure/altar/altar = allocate(/obj/structure/altar)
-	allocate(/obj/structure/roguemachine/offering_vault)
-	var/mob/living/carbon/human/bishop = allocate(/mob/living/carbon/human)
-	bishop.set_species(/datum/species/human/northern)
-	bishop.mind_initialize()
-	bishop.job = "Bishop"
-	bishop.patron = GLOB.patronlist[/datum/patron/divine/astrata]
-	var/mob/living/carbon/human/visible = allocate(/mob/living/carbon/human, get_step(altar, NORTH))
-	visible.set_species(/datum/species/human/northern)
-	var/turf/obstacle_turf = get_step(altar, EAST)
-	allocate(/obj/effect/altar_test_obstacle, obstacle_turf)
-	var/mob/living/carbon/human/hidden = allocate(/mob/living/carbon/human, get_step(obstacle_turf, EAST))
-	hidden.set_species(/datum/species/human/northern)
-	var/mob/living/carbon/human/blind = allocate(/mob/living/carbon/human)
-	blind.set_species(/datum/species/human/northern)
-	ADD_TRAIT(blind, TRAIT_BLIND, TRAIT_GENERIC)
-	TEST_ASSERT(visible in viewers(altar), "The visible test observer cannot see the altar")
-	TEST_ASSERT(!(hidden in viewers(altar)), "The obstacle did not block sight of the altar")
-
-	var/obj/item/roguegem/ruby/gem = allocate(/obj/item/roguegem/ruby)
-	gem.static_price = TRUE
-	gem.sellprice = 100
-	TEST_ASSERT(bishop.put_in_hands(gem), "Could not hold the offering")
-	altar.attackby(gem, bishop)
-	GLOB.church_favor.next_consecration = 0
-	TEST_ASSERT(altar.consecrate(bishop), "Consecration failed")
-	TEST_ASSERT_EQUAL(bishop.confused, 5, "The consecrating Bishop was not flashed")
-	TEST_ASSERT_EQUAL(visible.confused, 5, "A visible observer was not flashed like Anastasis")
-	TEST_ASSERT_EQUAL(hidden.confused, 0, "An observer behind an obstacle was flashed")
-	TEST_ASSERT_EQUAL(blind.confused, 0, "A blind observer was affected by the flash")
-	TEST_ASSERT_EQUAL(altar.icon_state, "altar_combined", "Successful consecration did not show the fire")
-
-	GLOB.church_favor.next_consecration = world.time + 2 SECONDS
-	altar.reset_consecration_appearance()
-	sleep(5)
-	TEST_ASSERT_EQUAL(altar.icon_state, "altar_combined", "A stale reset cleared the appearance before the shared cooldown")
-	sleep(25)
-	TEST_ASSERT_EQUAL(altar.icon_state, "altar", "The altar did not reset when the shared cooldown ended")
-
-	var/mob/living/carbon/human/ascendant = allocate(/mob/living/carbon/human)
-	ascendant.set_species(/datum/species/human/northern)
-	ascendant.mind_initialize()
-	ascendant.patron = GLOB.patronlist[/datum/patron/inhumen/matthios]
-	var/obj/item/roguegem/ruby/corrupt = allocate(/obj/item/roguegem/ruby)
-	corrupt.static_price = TRUE
-	corrupt.sellprice = 100
-	TEST_ASSERT(ascendant.put_in_hands(corrupt), "Could not hold the corrupt offering")
-	altar.attackby(corrupt, ascendant)
-	TEST_ASSERT(altar.consecrate(bishop), "Corrupted consecration failed")
-	TEST_ASSERT_EQUAL(altar.icon_state, "altar_corrupted", "Corrupted consecration did not show the tendrils")
-	altar.reset_consecration_appearance()
-	TEST_ASSERT_EQUAL(altar.icon_state, "altar_corrupted", "A stale reset cleared the newer corrupted appearance")
-	GLOB.church_favor.next_consecration = 0
-	altar.reset_consecration_appearance()
-	TEST_ASSERT_EQUAL(altar.icon_state, "altar", "The corrupted altar did not reset after the cooldown")
-
-/datum/unit_test/church_offering_blessing
-	parent_type = /datum/unit_test/church_offering_scenario
-
-/datum/unit_test/church_offering_blessing/Run()
-	var/obj/structure/altar/altar = allocate(/obj/structure/altar)
-	var/obj/structure/altar/other_altar = allocate(/obj/structure/altar)
-	var/mob/living/carbon/human/user = allocate(/mob/living/carbon/human)
-	user.set_species(/datum/species/human/northern)
-	user.mind_initialize()
-	user.patron = GLOB.patronlist[/datum/patron/divine/astrata]
-	user.job = "Bishop"
-	var/base_willpower = user.get_stat(STATKEY_WIL)
-	var/base_fortune = user.get_stat(STATKEY_LCK)
-	var/starting_favor = GLOB.church_favor.favor
-	var/previous_cooldown = GLOB.church_favor.next_consecration
-	GLOB.church_favor.next_consecration = 0
-
-	var/obj/item/roguegem/ruby/gem = allocate(/obj/item/roguegem/ruby)
-	gem.static_price = TRUE
-	gem.sellprice = 29
-	TEST_ASSERT(user.put_in_hands(gem), "Could not hold the offering")
-	altar.attackby(gem, user)
-	TEST_ASSERT_EQUAL(gem.loc, user, "An offering worth less than 30 mammon was accepted")
-	TEST_ASSERT(!user.has_stress_event(/datum/stressevent/altar_consecration), "A rejected offering granted peace")
-	TEST_ASSERT(!user.has_status_effect(/datum/status_effect/buff/altar_divine_favor), "A rejected offering granted divine favor")
-	TEST_ASSERT_EQUAL(altar.total_offering_value, 0, "A rejected offering generated favor")
-
-	gem.sellprice = 100
-	altar.attackby(gem, user)
-	TEST_ASSERT_EQUAL(gem.loc, altar, "A valid offering was rejected")
-	TEST_ASSERT(!gem.unmintable, "An unconsecrated offering became town property")
-	TEST_ASSERT(!altar.consecrate(user), "Consecration succeeded without a vault")
-	TEST_ASSERT_EQUAL(gem.loc, altar, "Missing vault consumed the offering")
-	TEST_ASSERT(!gem.unmintable, "A failed consecration marked an offering as town property")
-	TEST_ASSERT_EQUAL(GLOB.church_favor.next_consecration, 0, "Missing vault consumed the cooldown")
-	var/obj/structure/roguemachine/offering_vault/vault = allocate(/obj/structure/roguemachine/offering_vault)
-	var/obj/structure/roguemachine/offering_vault/duplicate = allocate(/obj/structure/roguemachine/offering_vault)
-	TEST_ASSERT(!altar.consecrate(user), "Consecration succeeded with ambiguous vaults")
-	qdel(duplicate)
-	TEST_ASSERT(altar.consecrate(user), "Consecration failed")
-	TEST_ASSERT_EQUAL(altar.icon_state, "altar_combined", "Successful consecration did not change the altar's appearance")
-	TEST_ASSERT_EQUAL(gem.loc, vault, "Consecrated offering did not reach the vault")
-	TEST_ASSERT(gem.unmintable, "Consecrated offering did not become town property")
-	TEST_ASSERT_EQUAL(GLOB.church_favor.favor - starting_favor, 10, "Consecration granted the wrong favor")
-	TEST_ASSERT_EQUAL(GLOB.church_favor.next_consecration, world.time + 30 MINUTES, "Consecration set the wrong cooldown")
-	var/datum/stressevent/mood = user.get_stress_event(/datum/stressevent/altar_consecration)
-	var/datum/status_effect/buff/altar_divine_favor/blessing = user.has_status_effect(/datum/status_effect/buff/altar_divine_favor)
-	TEST_ASSERT(mood, "A donor did not receive the consecration moodlet")
-	TEST_ASSERT_EQUAL(mood.stressadd, -10, "The offering moodlet was not strongly positive")
-	TEST_ASSERT_EQUAL(mood.timer, 20 MINUTES, "The offering moodlet had the wrong duration")
-	TEST_ASSERT(blessing, "A Tennite did not receive divine favor")
-	TEST_ASSERT_EQUAL(blessing.duration, world.time + 5 MINUTES, "A 100 mammon offering had the wrong duration")
-	TEST_ASSERT_EQUAL(user.get_stat(STATKEY_WIL), base_willpower + 1, "The blessing did not increase willpower")
-	TEST_ASSERT_EQUAL(user.get_stat(STATKEY_LCK), base_fortune + 1, "The blessing did not increase fortune")
-
-	TEST_ASSERT(user.put_in_hands(gem), "Could not retrieve the consecrated offering")
-	TEST_ASSERT(gem.unmintable, "The retrieved offering lost its town-property flag")
-	other_altar.attackby(gem, user)
-	TEST_ASSERT_EQUAL(gem.loc, user, "A consecrated item was accepted again")
-	var/obj/item/reagent_containers/glass/cup/golden/cup = allocate(/obj/item/reagent_containers/glass/cup/golden)
-	cup.static_price = TRUE
-	cup.sellprice = 100
-	gem.forceMove(cup)
-	TEST_ASSERT(user.put_in_hands(cup), "Could not hold the container")
-	other_altar.attackby(cup, user)
-	TEST_ASSERT_EQUAL(cup.loc, user, "A container holding a consecrated item was accepted")
-	qdel(cup)
-	var/obj/item/roguegem/ruby/second = allocate(/obj/item/roguegem/ruby)
-	second.static_price = TRUE
-	second.sellprice = 1000
-	TEST_ASSERT(user.put_in_hands(second), "Could not hold the second offering")
-	other_altar.attackby(second, user)
-	TEST_ASSERT(!other_altar.consecrate(user), "A second altar bypassed the shared cooldown")
-	GLOB.church_favor.next_consecration = 0
-	TEST_ASSERT(other_altar.consecrate(user), "Second consecration failed after the cooldown")
-	blessing = user.has_status_effect(/datum/status_effect/buff/altar_divine_favor)
-	TEST_ASSERT_EQUAL(blessing.duration, world.time + 20 MINUTES, "A 1000 mammon offering had the wrong duration")
-	TEST_ASSERT_EQUAL(user.get_stat(STATKEY_WIL), base_willpower + 1, "Renewed blessing stacked willpower")
-	TEST_ASSERT_EQUAL(user.get_stat(STATKEY_LCK), base_fortune + 1, "Renewed blessing stacked fortune")
-	var/obj/item/reagent_containers/glass/cup/golden/small = allocate(/obj/item/reagent_containers/glass/cup/golden)
-	var/obj/item/roguegem/ruby/nested = allocate(/obj/item/roguegem/ruby)
-	nested.forceMove(small)
-	small.static_price = TRUE
-	small.sellprice = 30
-	TEST_ASSERT(user.put_in_hands(small), "Could not hold the minimum offering")
-	other_altar.attackby(small, user)
-	GLOB.church_favor.next_consecration = 0
-	TEST_ASSERT(other_altar.consecrate(user), "Minimum offering could not be consecrated")
-	TEST_ASSERT(small.unmintable && nested.unmintable, "Consecrated container and its contents did not become town property")
-	blessing = user.has_status_effect(/datum/status_effect/buff/altar_divine_favor)
-	TEST_ASSERT_EQUAL(blessing.duration, world.time + 5 MINUTES, "Blessing duration fell below the lower clamp")
-	user.remove_status_effect(/datum/status_effect/buff/altar_divine_favor)
-	GLOB.church_favor.favor = starting_favor
-	GLOB.church_favor.next_consecration = previous_cooldown
-
-/datum/unit_test/church_offering_corruption
-	parent_type = /datum/unit_test/church_offering_scenario
-
-/datum/unit_test/church_offering_corruption/Run()
-	var/obj/structure/altar/altar = allocate(/obj/structure/altar)
-	var/obj/structure/roguemachine/offering_vault/vault = allocate(/obj/structure/roguemachine/offering_vault)
-	var/mob/living/carbon/human/tennite = allocate(/mob/living/carbon/human)
-	tennite.set_species(/datum/species/human/northern)
-	tennite.mind_initialize()
-	tennite.job = "Bishop"
-	tennite.patron = GLOB.patronlist[/datum/patron/divine/astrata]
-	var/mob/living/carbon/human/ascendant = allocate(/mob/living/carbon/human)
-	ascendant.set_species(/datum/species/human/northern)
-	ascendant.mind_initialize()
-	ascendant.patron = GLOB.patronlist[/datum/patron/inhumen/matthios]
-	var/obj/item/roguegem/ruby/regular = allocate(/obj/item/roguegem/ruby)
-	var/obj/item/roguegem/ruby/corrupt = allocate(/obj/item/roguegem/ruby)
-	regular.static_price = TRUE
-	corrupt.static_price = TRUE
-	regular.sellprice = 275
-	corrupt.sellprice = 275
-	TEST_ASSERT(tennite.put_in_hands(regular), "Could not hold the regular offering")
-	TEST_ASSERT(ascendant.put_in_hands(corrupt), "Could not hold the corrupt offering")
-	altar.attackby(regular, tennite)
-	altar.attackby(corrupt, ascendant)
-	TEST_ASSERT_EQUAL(altar.corruption_value, 275, "Ascendant offering did not add corruption")
-	corrupt.forceMove(ascendant)
-	TEST_ASSERT_EQUAL(altar.corruption_value, 0, "Removed offering left corruption behind")
-	altar.attackby(corrupt, ascendant)
-	var/starting_favor = GLOB.church_favor.favor
-	var/previous_cooldown = GLOB.church_favor.next_consecration
-	var/tennite_will = tennite.get_stat(STATKEY_WIL)
-	var/tennite_fortune = tennite.get_stat(STATKEY_LCK)
-	var/ascendant_will = ascendant.get_stat(STATKEY_WIL)
-	var/ascendant_fortune = ascendant.get_stat(STATKEY_LCK)
-	GLOB.church_favor.next_consecration = 0
-	TEST_ASSERT(!altar.consecrate(ascendant), "An unauthorized donor consecrated offerings")
-	TEST_ASSERT(altar.consecrate(tennite), "Equal corruption did not resolve")
-	TEST_ASSERT_EQUAL(altar.icon_state, "altar_corrupted", "Corrupted consecration did not change the altar's appearance")
-	TEST_ASSERT(QDELETED(regular) && QDELETED(corrupt), "Corrupted offerings were not devoured")
-	TEST_ASSERT(!length(vault.contents), "Devoured offerings reached the vault")
-	TEST_ASSERT_EQUAL(GLOB.church_favor.favor, starting_favor, "Corrupted consecration granted favor")
-	TEST_ASSERT_EQUAL(altar.total_offering_value, 0, "Devoured offerings remained in the altar")
-	TEST_ASSERT(tennite.has_stress_event(/datum/stressevent/altar_corruption), "Tennite donor did not receive the negative moodlet")
-	TEST_ASSERT(ascendant.has_stress_event(/datum/stressevent/altar_ascendant), "Ascendant donor did not receive the positive moodlet")
-	var/datum/status_effect/curse = tennite.has_status_effect(/datum/status_effect/debuff/altar_corruption)
-	var/datum/status_effect/boon = ascendant.has_status_effect(/datum/status_effect/buff/altar_ascendant_favor)
-	TEST_ASSERT(curse && boon, "Corrupted consecration did not grant both effects")
-	TEST_ASSERT_EQUAL(curse.duration, world.time + 12.5 MINUTES, "Curse duration did not scale with total value")
-	TEST_ASSERT_EQUAL(boon.duration, curse.duration, "Donor effect durations did not match")
-	TEST_ASSERT_EQUAL(tennite.get_stat(STATKEY_WIL), tennite_will - 1, "The curse did not reduce willpower")
-	TEST_ASSERT_EQUAL(tennite.get_stat(STATKEY_LCK), tennite_fortune - 1, "The curse did not reduce fortune")
-	TEST_ASSERT_EQUAL(ascendant.get_stat(STATKEY_WIL), ascendant_will + 1, "The boon did not increase willpower")
-	TEST_ASSERT_EQUAL(ascendant.get_stat(STATKEY_LCK), ascendant_fortune + 1, "The boon did not increase fortune")
-	GLOB.church_favor.next_consecration = previous_cooldown
-
-/datum/unit_test/church_offering_mixed
-	parent_type = /datum/unit_test/church_offering_scenario
-
-/datum/unit_test/church_offering_mixed/Run()
-	var/obj/structure/altar/altar = allocate(/obj/structure/altar)
-	var/obj/structure/roguemachine/offering_vault/vault = allocate(/obj/structure/roguemachine/offering_vault)
-	var/mob/living/carbon/human/tennite = allocate(/mob/living/carbon/human)
-	tennite.set_species(/datum/species/human/northern)
-	tennite.mind_initialize()
-	tennite.job = "Bishop"
-	tennite.patron = GLOB.patronlist[/datum/patron/divine/astrata]
-	var/mob/living/carbon/human/ascendant = allocate(/mob/living/carbon/human)
-	ascendant.set_species(/datum/species/human/northern)
-	ascendant.mind_initialize()
-	ascendant.patron = GLOB.patronlist[/datum/patron/inhumen/baotha]
-	var/obj/item/roguegem/ruby/regular = allocate(/obj/item/roguegem/ruby)
-	var/obj/item/roguegem/ruby/corrupt = allocate(/obj/item/roguegem/ruby)
-	regular.static_price = TRUE
-	corrupt.static_price = TRUE
-	regular.sellprice = 600
-	corrupt.sellprice = 400
-	TEST_ASSERT(tennite.put_in_hands(regular), "Could not hold the regular offering")
-	TEST_ASSERT(ascendant.put_in_hands(corrupt), "Could not hold the corrupt offering")
-	altar.attackby(regular, tennite)
-	altar.attackby(corrupt, ascendant)
-	var/list/data = altar.ui_data(tennite)
-	TEST_ASSERT(!("corruption_value" in data), "The UI exposed the corruption pool")
-	var/starting_favor = GLOB.church_favor.favor
-	var/previous_cooldown = GLOB.church_favor.next_consecration
-	GLOB.church_favor.next_consecration = 0
-	TEST_ASSERT(altar.consecrate(tennite), "Consecration with a smaller corruption pool failed")
-	TEST_ASSERT_EQUAL(regular.loc, vault, "Regular offering did not reach the vault")
-	TEST_ASSERT_EQUAL(corrupt.loc, vault, "Ascendant offering did not reach the vault")
-	TEST_ASSERT_EQUAL(GLOB.church_favor.favor - starting_favor, 100, "Mixed offerings granted the wrong favor")
-	TEST_ASSERT(tennite.has_stress_event(/datum/stressevent/altar_consecration), "Tennite donor did not receive a positive moodlet")
-	TEST_ASSERT(ascendant.has_stress_event(/datum/stressevent/altar_consecration), "Ascendant donor did not receive a positive moodlet")
-	TEST_ASSERT(ascendant.has_status_effect(/datum/status_effect/buff/altar_divine_favor), "Ascendant donor did not receive a blessing")
-
-	var/obj/item/roguegem/ruby/large_corrupt = allocate(/obj/item/roguegem/ruby)
-	large_corrupt.static_price = TRUE
-	large_corrupt.sellprice = 2000
-	TEST_ASSERT(ascendant.put_in_hands(large_corrupt), "Could not hold the large offering")
-	altar.attackby(large_corrupt, ascendant)
-	GLOB.church_favor.next_consecration = 0
-	TEST_ASSERT(altar.consecrate(tennite), "A greater corruption pool did not resolve")
-	TEST_ASSERT_EQUAL(altar.icon_state, "altar_corrupted", "A later corrupted consecration did not replace the successful appearance")
-	TEST_ASSERT(QDELETED(large_corrupt), "A corrupt-only offering was not devoured")
-	var/datum/status_effect/boon = ascendant.has_status_effect(/datum/status_effect/buff/altar_ascendant_favor)
-	TEST_ASSERT(boon, "Ascendant donor did not receive a boon")
-	TEST_ASSERT_EQUAL(boon.duration, world.time + 20 MINUTES, "Boon duration exceeded the upper clamp")
-	TEST_ASSERT_EQUAL(GLOB.church_favor.favor - starting_favor, 100, "Corrupted consecration granted favor")
-	GLOB.church_favor.favor = starting_favor
-	GLOB.church_favor.next_consecration = previous_cooldown
-
-/datum/unit_test/church_offering_faith/Run()
-	var/obj/structure/altar/altar = allocate(/obj/structure/altar)
-	var/mob/living/carbon/human/user = allocate(/mob/living/carbon/human)
-	user.set_species(/datum/species/human/northern)
-	user.mind_initialize()
-	var/obj/item/roguegem/ruby/gem = allocate(/obj/item/roguegem/ruby)
-	gem.static_price = TRUE
-	gem.sellprice = 100
-	TEST_ASSERT(user.put_in_hands(gem), "Could not hold the offering")
-	for(var/faith in list(/datum/patron/godless, /datum/patron/old_god))
-		user.patron = GLOB.patronlist[faith]
-		altar.attackby(gem, user)
-		TEST_ASSERT_EQUAL(gem.loc, user, "An ineligible faith could donate")
-
-/datum/unit_test/church_offering_vault/Run()
-	var/obj/structure/roguemachine/offering_vault/vault = allocate(/obj/structure/roguemachine/offering_vault)
-	var/mob/living/carbon/human/user = allocate(/mob/living/carbon/human)
-	user.set_species(/datum/species/human/northern)
-	user.mind_initialize()
-	user.used_intent = new /datum/intent/food
-	user.patron = GLOB.patronlist[/datum/patron/godless]
-	var/obj/item/roguegem/ruby/first = allocate(/obj/item/roguegem/ruby)
-	var/obj/item/roguegem/ruby/second = allocate(/obj/item/roguegem/ruby)
-	first.unmintable = TRUE
-	second.unmintable = TRUE
-	first.forceMove(vault)
-	second.forceMove(vault)
-	var/list/data = vault.ui_data(user)
-	var/list/offerings = data["offerings"]
-	TEST_ASSERT_EQUAL(length(offerings), 2, "The vault did not list both offerings")
-	var/list/entry = offerings[1]
-	TEST_ASSERT(entry["icon"], "The vault did not show an offering sprite")
-	var/obj/item/rogueweapon/sword/weapon = allocate(/obj/item/rogueweapon/sword)
-	vault.attackby(weapon, user)
-	TEST_ASSERT_EQUAL(first.loc, get_turf(vault), "The first strike did not eject an offering")
-	TEST_ASSERT_EQUAL(second.loc, vault, "One strike ejected more than one offering")
-	TEST_ASSERT(first.unmintable, "The ejected offering lost its town-property flag")
-	TEST_ASSERT(!user.has_stress_event(/datum/stressevent/robbed_offering_vault), "A non-Tennite received the robbery moodlet")
-	data = vault.ui_data(user)
-	offerings = data["offerings"]
-	TEST_ASSERT_EQUAL(length(offerings), 1, "The ejected offering remained in the vault UI")
-	user.patron = GLOB.patronlist[/datum/patron/divine/astrata]
-	user.job = "Bishop"
-	vault.attackby(weapon, user)
-	TEST_ASSERT_EQUAL(second.loc, get_turf(vault), "The second strike did not eject the remaining offering")
-	var/datum/stressevent/mood = user.get_stress_event(/datum/stressevent/robbed_offering_vault)
-	TEST_ASSERT(mood, "A Tennite Bishop did not receive the robbery moodlet")
-	TEST_ASSERT_EQUAL(mood.stressadd, 10, "The robbery moodlet was not strongly negative")
-	TEST_ASSERT_EQUAL(mood.timer, 20 MINUTES, "The robbery moodlet had the wrong duration")
-	user.remove_stress(/datum/stressevent/robbed_offering_vault)
-	vault.attackby(weapon, user)
-	TEST_ASSERT(user.has_stress_event(/datum/stressevent/robbed_offering_vault), "Striking an empty vault did not penalize a Tennite")
-	data = vault.ui_data(user)
-	offerings = data["offerings"]
-	TEST_ASSERT_EQUAL(length(offerings), 0, "The empty vault still listed offerings")
-	qdel(user.used_intent)
 
 /datum/unit_test/church_blessed_food_favor/Run()
 	var/mob/living/carbon/human/caster = allocate(/mob/living/carbon/human)

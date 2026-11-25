@@ -31134,8 +31134,9 @@
 /turf/open/floor/carpet/red,
 /area/rogue/indoors/town)
 "flL" = (
-/obj/structure/table/church,
-/turf/open/floor/rogue/churchrough,
+/turf/open/floor/rogue/churchrough{
+	density = 1
+	},
 /area/rogue/indoors/town/church/chapel)
 "flP" = (
 /obj/structure/flora/roguetree,
@@ -113850,7 +113851,9 @@
 /area/rogue/indoors/cave)
 "taL" = (
 /obj/structure/altar,
-/turf/open/floor/rogue/churchrough,
+/turf/open/floor/rogue/churchrough{
+	density = 1
+	},
 /area/rogue/indoors/town/church/chapel)
 "taO" = (
 /turf/open/floor/rogue/grass,
@@ -291401,7 +291404,7 @@ ibV
 rCz
 iur
 jBn
-vKt
+flL
 elq
 jte
 dSm
