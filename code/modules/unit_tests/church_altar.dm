@@ -170,6 +170,18 @@
 	gem.sellprice = 100
 	TEST_ASSERT(user.put_in_hands(gem), "Could not hold the offering")
 	altar.attackby(gem, user)
+	TEST_ASSERT_EQUAL(gem.loc, altar, "The Bishop could not donate an offering")
+	TEST_ASSERT_EQUAL(altar.total_offering_value, 100, "The Bishop's offering did not contribute favor")
+	TEST_ASSERT(!user.has_status_effect(/datum/status_effect/buff/altar_divine_favor), "The Bishop received a blessing for donating")
+	TEST_ASSERT(!user.has_stress_event(/datum/stressevent/gave_altar_offering), "The Bishop received the offering moodlet")
+	qdel(gem)
+	user.job = "Watchman"
+	gem = allocate(/obj/item/roguegem/ruby)
+	gem.static_price = TRUE
+	gem.sellprice = 100
+	TEST_ASSERT(user.put_in_hands(gem), "Could not hold the second offering")
+	altar.attackby(gem, user)
+	user.job = "Bishop"
 	var/datum/tgui/ui = new(user, altar, "ChurchAltar")
 	ui.status = UI_INTERACTIVE
 	altar.ui_act("remove_offering", list("ref" = REF(gem)), ui, altar.ui_state(user))
@@ -200,7 +212,7 @@
 	var/mob/living/carbon/human/user = allocate(/mob/living/carbon/human)
 	user.set_species(/datum/species/human/northern)
 	user.mind_initialize()
-	user.job = "Bishop"
+	user.job = "Watchman"
 	user.patron = GLOB.patronlist[/datum/patron/divine/astrata]
 	ADD_TRAIT(user, TRAIT_PRESERVE_UI_WITHOUT_CLIENT, TRAIT_GENERIC)
 	var/datum/tgui/ui = new(user, altar, "ChurchAltar")
@@ -213,8 +225,10 @@
 	var/datum/status_effect/buff/altar_divine_favor/blessing = user.has_status_effect(/datum/status_effect/buff/altar_divine_favor)
 	TEST_ASSERT(blessing, "The first offering did not grant a blessing")
 	blessing.duration = world.time + 1 MINUTES
+	user.job = "Bishop"
 	altar.ui_act("remove_offering", list("ref" = REF(first)), ui, altar.ui_state(user))
 	TEST_ASSERT_EQUAL(first.loc, user, "Could not retrieve the first offering")
+	user.job = "Watchman"
 	other_altar.attackby(first, user)
 	TEST_ASSERT_EQUAL(blessing.duration, world.time + 1 MINUTES, "Redonating the same item refreshed the blessing")
 	TEST_ASSERT_EQUAL(other_altar.total_offering_value, 100, "A redonated item stopped generating favor")
@@ -543,8 +557,22 @@
 	TEST_ASSERT(bank.can_issue_loan(candidate), "The vicar cannot manage church finances")
 	var/list/vicar_data = altar.ui_data(candidate)
 	TEST_ASSERT(vicar_data["can_manage_devotion"], "The vicar cannot manage devotion")
+	var/obj/item/roguegem/ruby/vicar_offering = allocate(/obj/item/roguegem/ruby)
+	vicar_offering.static_price = TRUE
+	vicar_offering.sellprice = 100
+	TEST_ASSERT(candidate.put_in_hands(vicar_offering), "The vicar could not hold an offering")
+	altar.attackby(vicar_offering, candidate)
+	TEST_ASSERT_EQUAL(vicar_offering.loc, altar, "The vicar could not donate an offering")
+	TEST_ASSERT_EQUAL(altar.total_offering_value, 100, "The vicar's offering did not contribute favor")
+	TEST_ASSERT(!candidate.has_status_effect(/datum/status_effect/buff/altar_divine_favor), "The vicar received a blessing for donating")
+	TEST_ASSERT(!candidate.has_stress_event(/datum/stressevent/gave_altar_offering), "The vicar received the offering moodlet")
+	altar.ui_act("remove_offering", list("ref" = REF(vicar_offering)), candidate_ui, altar.ui_state(candidate))
+	TEST_ASSERT_EQUAL(vicar_offering.loc, candidate, "The vicar could not retrieve an offering")
+	TEST_ASSERT(!candidate.has_stress_event(/datum/stressevent/took_altar_offering), "The vicar received the theft penalty")
 	candidate.job = "Watchman"
 	TEST_ASSERT(!has_church_head_authority(candidate), "A former church member retained vicar authority")
+	altar.attackby(vicar_offering, candidate)
+	TEST_ASSERT(!candidate.has_status_effect(/datum/status_effect/buff/altar_divine_favor), "A vicar's offering granted a blessing when redonated")
 	candidate.job = "Acolyte"
 
 	var/mob/living/carbon/human/bishop = allocate(/mob/living/carbon/human)
