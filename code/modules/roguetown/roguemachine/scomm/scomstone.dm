@@ -241,3 +241,10 @@
 /obj/item/scomstone/bad/garrison/dropped(mob/living/user)
 	..()
 	REMOVE_TRAIT(user, TRAIT_GARRISON_ITEM, "[ref(src)]")
+
+/obj/item/scomstone/church
+	name = "ring of communion"
+	icon_state = "ring_ruby" //Placeholder sprite. Currently not used anywhere else.
+	desc = "A lavish golden ring bearing sigils of the ten engraved upon the signet. The red gemstone embedded in the center glows faintly."
+	hearrange = 0
+	sellprice = 50
