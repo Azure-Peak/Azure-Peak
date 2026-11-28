@@ -95,7 +95,7 @@
 	smeltresult = /obj/item/ingot/aaslag
 	anvilrepair = null
 
-/obj/item/rogueweapon/stoneaxe/woodcut/paaxe
+/obj/item/rogueweapon/stoneaxe/woodcut/steel/paaxe
 	name = "ancient axe"
 	desc = "A hatchet of polished gilbranze. Vheslyn molested the hearts of Man with sin - of greed towards the better offerings, and of lust for His divinity. With \
 	a single blow, blood gouted from bone and seeped into the soil; the first murder."
