@@ -3147,6 +3147,7 @@
 #include "code\modules\roguetown\roguemachine\inqports\inqshop.dm"
 #include "code\modules\roguetown\roguemachine\merchant\_goldface.dm"
 #include "code\modules\roguetown\roguemachine\merchant\bathmaster.dm"
+#include "code\modules\roguetown\roguemachine\merchant\churchvendor.dm"
 #include "code\modules\roguetown\roguemachine\merchant\copperface.dm"
 #include "code\modules\roguetown\roguemachine\merchant\navigator.dm"
 #include "code\modules\roguetown\roguemachine\merchant\trade\foreign_realm.dm"

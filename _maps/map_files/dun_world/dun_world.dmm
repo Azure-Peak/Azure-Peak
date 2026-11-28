@@ -36030,7 +36030,7 @@
 	dir = 4
 	},
 /turf/open/floor/rogue/churchbrick,
-/area/rogue/indoors/town/church/chapel)
+/area/rogue/indoors/town/church/import)
 "gee" = (
 /obj/structure/fluff/railing/corner/north_east,
 /obj/structure/fluff/railing/corner,
@@ -65513,7 +65513,7 @@
 	color = "#3f3f3f"
 	},
 /turf/open/floor/rogue/churchbrick,
-/area/rogue/indoors/town/church/chapel)
+/area/rogue/indoors/town/church/import)
 "lch" = (
 /obj/effect/decal/cobbleedge{
 	dir = 10;
@@ -71228,7 +71228,7 @@
 	dir = 1
 	},
 /turf/open/floor/rogue/churchbrick,
-/area/rogue/indoors/town/church/chapel)
+/area/rogue/indoors/town/church/import)
 "lXC" = (
 /obj/effect/decal/edge{
 	color = "#3f3f3f";
@@ -74393,7 +74393,7 @@
 	color = "#3f3f3f"
 	},
 /turf/open/floor/rogue/churchbrick,
-/area/rogue/indoors/town/church/chapel)
+/area/rogue/indoors/town/church/import)
 "mza" = (
 /obj/effect/decal/cobbleedge{
 	dir = 4;
@@ -74595,6 +74595,10 @@
 /obj/structure/fluff/railing/border/east,
 /turf/open/floor/rogue/concrete,
 /area/rogue/indoors/town/magician)
+"mAC" = (
+/obj/structure/roguemachine/churchvendor,
+/turf/closed/wall/mineral/rogue/decostone,
+/area/rogue/indoors/town/church/chapel)
 "mAD" = (
 /obj/structure/closet/crate/roguecloset/inn,
 /obj/item/clothing/shoes/roguetown/shortboots,
@@ -77155,7 +77159,7 @@
 /area/rogue/under/cave/menageriedungeon)
 "mZk" = (
 /turf/open/floor/rogue/churchbrick,
-/area/rogue/indoors/town/church/chapel)
+/area/rogue/indoors/town/church/import)
 "mZl" = (
 /obj/structure/fluff/wallclock/l,
 /turf/open/floor/rogue/ruinedwood/spiral,
@@ -102055,7 +102059,7 @@
 	dir = 1
 	},
 /turf/open/floor/rogue/churchbrick,
-/area/rogue/indoors/town/church/chapel)
+/area/rogue/indoors/town/church/import)
 "rfV" = (
 /obj/structure/mineral_door/wood{
 	locked = 1;
@@ -121431,7 +121435,7 @@
 	dir = 4
 	},
 /turf/open/floor/rogue/churchbrick,
-/area/rogue/indoors/town/church/chapel)
+/area/rogue/indoors/town/church/import)
 "upc" = (
 /obj/item/cooking/platter/copper,
 /turf/open/floor/rogue/cobble,
@@ -132771,7 +132775,7 @@
 	dir = 8
 	},
 /turf/open/floor/rogue/churchbrick,
-/area/rogue/indoors/town/church/chapel)
+/area/rogue/indoors/town/church/import)
 "wlj" = (
 /obj/structure/fluff/railing/border/west,
 /obj/effect/decal/edge_corner{
@@ -134725,7 +134729,7 @@
 	dir = 4
 	},
 /turf/open/floor/rogue/churchbrick,
-/area/rogue/indoors/town/church/chapel)
+/area/rogue/indoors/town/church/import)
 "wDj" = (
 /obj/structure/fluff/railing/border/east,
 /obj/structure/fluff/railing/border/west,
@@ -521343,7 +521347,7 @@ jte
 jzP
 lmZ
 qLu
-oKc
+mAC
 rfU
 mZk
 myZ

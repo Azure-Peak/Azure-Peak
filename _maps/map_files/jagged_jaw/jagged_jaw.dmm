@@ -24776,8 +24776,9 @@
 	color = "#3f3f3f";
 	dir = 8
 	},
+/obj/machinery/light/rogue/candle/l,
 /turf/open/floor/rogue/churchbrick,
-/area/rogue/indoors/town/church/chapel/grim)
+/area/rogue/indoors/town/church/import)
 "cXz" = (
 /obj/structure/roguewindow/openclose/reinforced{
 	dir = 1
@@ -26293,7 +26294,7 @@
 	dir = 1
 	},
 /turf/open/floor/rogue/churchbrick,
-/area/rogue/indoors/town/church/chapel/grim)
+/area/rogue/indoors/town/church/import)
 "dgD" = (
 /obj/structure/flora/roguegrass/water/reeds,
 /turf/open/water/swamp/deep,
@@ -42740,17 +42741,6 @@
 	icon_state = "vertw"
 	},
 /area/rogue/outdoors/beach/south/grim)
-"feQ" = (
-/obj/structure/fluff/walldeco/psybanner/tennite{
-	pixel_x = 0;
-	pixel_y = -32
-	},
-/obj/structure/rack/rogue/shelf/big{
-	icon_state = "shelf_biggest";
-	pixel_y = 0
-	},
-/turf/open/floor/rogue/church,
-/area/rogue/indoors/town/church/chapel/grim)
 "feT" = (
 /obj/structure/fluff/statue/knight/r,
 /obj/effect/decal/edge_corner{
@@ -60410,7 +60400,6 @@
 /obj/structure/fluff/walldeco/church/line{
 	dir = 8
 	},
-/obj/machinery/light/rogue/firebowl/standing,
 /obj/structure/fluff/walldeco/church/line{
 	dir = 1
 	},
@@ -63835,6 +63824,7 @@
 	pixel_x = 1;
 	pixel_y = 12
 	},
+/obj/structure/table/finestone,
 /turf/open/floor/rogue/churchmarble,
 /area/rogue/indoors/town/church/chapel/grim)
 "hJp" = (
@@ -80344,6 +80334,7 @@
 	dir = 1;
 	icon_state = "borderfall"
 	},
+/obj/machinery/light/rogue/firebowl/standing,
 /turf/open/floor/rogue/churchmarble,
 /area/rogue/indoors/town/church/chapel/grim)
 "jEL" = (
@@ -91366,8 +91357,11 @@
 	color = "#3f3f3f";
 	dir = 4
 	},
+/obj/structure/roguemachine/churchvendor{
+	pixel_x = 32
+	},
 /turf/open/floor/rogue/churchbrick,
-/area/rogue/indoors/town/church/chapel/grim)
+/area/rogue/indoors/town/church/import)
 "kWO" = (
 /obj/structure/ladder,
 /turf/open/floor/rogue/cobble,
@@ -109826,7 +109820,7 @@
 	dir = 4
 	},
 /turf/open/floor/rogue/churchbrick,
-/area/rogue/indoors/town/church/chapel/grim)
+/area/rogue/indoors/town/church/import)
 "nkH" = (
 /obj/structure/curtain/purple,
 /turf/open/floor/carpet/purple,
@@ -119893,7 +119887,6 @@
 /obj/structure/fluff/walldeco/church/line{
 	dir = 4
 	},
-/obj/machinery/light/rogue/firebowl/standing,
 /obj/structure/fluff/walldeco/church/line{
 	dir = 1
 	},
@@ -126480,7 +126473,7 @@
 /area/rogue/outdoors/town/roofs/grim)
 "plU" = (
 /turf/open/floor/rogue/churchbrick,
-/area/rogue/indoors/town/church/chapel/grim)
+/area/rogue/indoors/town/church/import)
 "plX" = (
 /obj/structure/fluff/walldeco/church/line{
 	dir = 8
@@ -135995,10 +135988,7 @@
 	pixel_x = -18;
 	pixel_y = 11
 	},
-/obj/structure/table/finestone{
-	pixel_x = 0;
-	pixel_y = 4
-	},
+/obj/structure/table/finestone,
 /turf/open/floor/rogue/church,
 /area/rogue/indoors/town/church/chapel/grim)
 "qqH" = (
@@ -179200,7 +179190,7 @@
 	dir = 4
 	},
 /turf/open/floor/rogue/churchbrick,
-/area/rogue/indoors/town/church/chapel/grim)
+/area/rogue/indoors/town/church/import)
 "vxg" = (
 /obj/structure/fluff/railing/border,
 /obj/structure/curtain/blue{
@@ -186032,7 +186022,7 @@
 	color = "#3f3f3f"
 	},
 /turf/open/floor/rogue/churchbrick,
-/area/rogue/indoors/town/church/chapel/grim)
+/area/rogue/indoors/town/church/import)
 "wlj" = (
 /obj/effect/decal/mossy{
 	dir = 4
@@ -186473,7 +186463,7 @@
 	dir = 8
 	},
 /turf/open/floor/rogue/churchbrick,
-/area/rogue/indoors/town/church/chapel/grim)
+/area/rogue/indoors/town/church/import)
 "woh" = (
 /obj/structure/mineral_door/wood/deadbolt{
 	dir = 1
@@ -193849,7 +193839,7 @@
 	dir = 8
 	},
 /turf/open/floor/rogue/churchbrick,
-/area/rogue/indoors/town/church/chapel/grim)
+/area/rogue/indoors/town/church/import)
 "xhk" = (
 /obj/structure/flora/ausbushes/ppflowers,
 /obj/effect/decal/edge{
@@ -508234,7 +508224,7 @@ xQM
 rzD
 xQM
 gRV
-xQM
+yet
 xQM
 xQM
 idF
@@ -512054,7 +512044,7 @@ xQM
 hjD
 xQM
 ogA
-xQM
+oqI
 xQM
 xQM
 idF
@@ -632768,7 +632758,7 @@ vxb
 wzx
 jXk
 wQq
-feQ
+mZe
 uRw
 uRw
 vNT
@@ -633149,7 +633139,7 @@ uRw
 ays
 biS
 jXk
-oLN
+wxN
 wxN
 eUh
 eUh
