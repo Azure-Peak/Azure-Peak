@@ -297,7 +297,7 @@
 	max_integrity = 200
 
 // Heater Shields.
-obj/item/rogueweapon/shield/heater
+/obj/item/rogueweapon/shield/heater
 	name = "heater shield"
 	desc = "A sturdy wood and leather shield. Made to not be too encumbering while still providing good protection."
 	icon_state = "heatersh"
@@ -603,7 +603,7 @@ obj/item/rogueweapon/shield/heater
 		silver_type = SILVER_PSYDONIAN\
 	)
 
-/obj/item/rogueweapon/shield/tower/metal/holysee
+/obj/item/rogueweapon/shield/tower/holysee
 	name = "decablessed shield"
 	desc = "A blessed kite shield, said to bestow the Pantheon's protection upon the wielder. A final, staunch line against the darkness. For it's not what is before the shield-carrier that matters, but the home behind them."
 	icon_state = "gsshield"
@@ -634,7 +634,7 @@ obj/item/rogueweapon/shield/heater
 	else
 		icon_state = "gsshield"
 
-/obj/item/rogueweapon/shield/tower/metal/aalloy
+/obj/item/rogueweapon/shield/tower/metal/alloy
 	name = "decrepit shield"
 	desc = "A hefty tower shield, wrought from rotted metal. Looped with dried kelp and reeking of saltwater, you'd assume that this had been fished \
 	out from the remains of a long-sunken warship.. alongside its former legionnaire."

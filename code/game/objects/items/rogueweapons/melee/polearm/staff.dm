@@ -155,9 +155,7 @@
 	permits it to both incapacitate the villainous with blunted strikes, and to keep snarling foes at staff's length."
 	force = 16
 	force_wielded = 22
-	possible_item_intents = list(/datum/intent/spear/bash/quarterstaff)
-	gripped_intents = list(/datum/intent/spear/bash/ranged/quarterstaff, /datum/intent/spear/thrust/quarterstaff, /datum/intent/mace/smash/wood/ranged, /datum/intent/sword/disarm/quarterstaff)
-	alt_grips = list(/datum/alt_grip/quarterstaff/half, /datum/alt_grip/quarterstaff/long)
+	gripped_intents = list(/datum/intent/spear/bash/ranged/quarterstaff, /datum/intent/spear/thrust/quarterstaff, /datum/intent/mace/smash/wood/ranged)
 	icon_state = "quarterstaff"
 	associated_skill = /datum/skill/combat/staves
 	is_implement = FALSE
@@ -167,14 +165,11 @@
 	wbalance = WBALANCE_SWIFT
 	smeltresult = /obj/item/natural/ash
 	/// The material-specific intent this staff keeps in its half-staff stance.
-	var/signature_intent = /datum/intent/sword/disarm/quarterstaff
 
 /obj/item/rogueweapon/woodstaff/quarterstaff/virtue
 	name = "shepherd's quarterstaff" //Reskinned iron quarterstaff without the smeltability-into-ingotry.
 	force = 17
 	force_wielded = 23
-	gripped_intents = list(/datum/intent/spear/bash/ranged/quarterstaff, /datum/intent/spear/thrust/quarterstaff, /datum/intent/mace/smash/quarterstaff, /datum/intent/effect/hobble/quarterstaff)
-	signature_intent = /datum/intent/effect/hobble/quarterstaff
 	wbalance = WBALANCE_NORMAL
 	icon_state = "quarterstaff_virtue"
 	max_integrity = 250
@@ -186,8 +181,6 @@
 	permits it to both incapacitate the villainous with blunted strikes, and to keep snarling foes at staff's length."
 	force = 17
 	force_wielded = 23
-	gripped_intents = list(/datum/intent/spear/bash/ranged/quarterstaff, /datum/intent/spear/thrust/quarterstaff, /datum/intent/mace/smash/quarterstaff, /datum/intent/effect/hobble/quarterstaff)
-	signature_intent = /datum/intent/effect/hobble/quarterstaff
 	wbalance = WBALANCE_NORMAL
 	icon_state = "quarterstaff_iron"
 	max_integrity = 250
@@ -201,8 +194,6 @@
 	very own tools."
 	force = 18
 	force_wielded = 25
-	gripped_intents = list(/datum/intent/spear/bash/ranged/quarterstaff, /datum/intent/spear/thrust/quarterstaff, /datum/intent/mace/smash, /datum/intent/effect/daze/quarterstaff)
-	signature_intent = /datum/intent/effect/daze/quarterstaff
 	wbalance = WBALANCE_HEAVY
 	icon_state = "quarterstaff_steel"
 	max_integrity = 200
@@ -235,8 +226,6 @@
 	who'd traditionally wield such a weapon; then again, who are we to judge?"
 	force = 20
 	force_wielded = 30
-	gripped_intents = list(/datum/intent/spear/bash/ranged/quarterstaff, /datum/intent/spear/thrust/quarterstaff, /datum/intent/mace/smash, /datum/intent/effect/daze/quarterstaff)
-	signature_intent = /datum/intent/effect/daze/quarterstaff
 	wbalance = WBALANCE_NORMAL
 	icon_state = "quarterstaff_blacksteel"
 	max_integrity = 350
@@ -289,8 +278,6 @@
 	force_wielded = 30
 	wdefense = 4
 	wdefense_wbonus = 5
-	gripped_intents = list(/datum/intent/spear/bash/ranged/quarterstaff, /datum/intent/spear/thrust/quarterstaff, /datum/intent/mace/smash, /datum/intent/effect/daze/quarterstaff)
-	signature_intent = /datum/intent/effect/daze/quarterstaff
 	wbalance = WBALANCE_HEAVY
 	special = /datum/special_intent/gilded_dragon_sweep
 	sellprice = 80
@@ -325,27 +312,27 @@
 	if(!do_after(user, 25, target = user))
 		in_use = FALSE
 		return
-	user.say(",g Before the Holy Ten, I reaffirm the sacred vows laid upon my soul.")
+	user.say("Before the Holy Ten, I reaffirm the sacred vows laid upon my soul.")
 	if(!do_after(user, 25, target = user))
 		in_use = FALSE
 		return
-	user.say(",g May I serve with humility, wisdom, and unwavering faith.")
+	user.say("May I serve with humility, wisdom, and unwavering faith.")
 	if(!do_after(user, 25, target = user))
 		in_use = FALSE
 		return
-	user.say(",g Let my voice be Yours in counsel.")
+	user.say("Let my voice be Yours in counsel.")
 	if(!do_after(user, 25, target = user))
 		in_use = FALSE
 		return
-	user.say(",g Let my hand be Yours in mercy.")
+	user.say("Let my hand be Yours in mercy.")
 	if(!do_after(user, 25, target = user))
 		in_use = FALSE
 		return
-	user.say(",g Let my office stand as testament to the covenant between the Holy See and the faithful.")
+	user.say("Let my office stand as testament to the covenant between the Holy See and the faithful.")
 	if(!do_after(user, 25, target = user))
 		in_use = FALSE
 		return
-	user.say(",g Should I yet prove worthy in Your sight, grant unto me a sacred staff, wrought by the grace of the Holy Ten, that I may bear it as the symbol of the authority entrusted to me.")
+	user.say("Should I yet prove worthy in Your sight, grant unto me a sacred staff, wrought by the grace of the Holy Ten, that I may bear it as the symbol of the authority entrusted to me.")
 	var/choice = tgui_alert(user, "Which of the Ten's staves do you invoke?", "RITE OF THE TEN", list("Staff of the Shepherd", "Staff of the Guide", "Cancel"))
 	if(!choice || choice == "Cancel")
 		in_use = FALSE

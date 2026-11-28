@@ -110,7 +110,7 @@
 	desc = "An uncommon derivative of the mace, studded with spikes and seated upon a serpentine shaft. When raised aloft, the macehead mimics a stylized imitation of Astrata's glare; ergo, 'morning star'."
 	wdefense = 5
 
-/obj/item/rogueweapon/mace/steel/holysee
+/obj/item/rogueweapon/mace/steel/holyseemace
 	name = "holy see mace"
 	desc = "A blessed mace, wielded by the Holy See's templars to drive the fiends in the dark back. \
 			Many within the See find the shedding of blood regrettable, thus did an ancient artificer be struck by divine inspiration. \
@@ -120,7 +120,7 @@
 	icon_state = "churchmace"
 	wdefense = 5
 
-/obj/item/rogueweapon/mace/steel/holysee/sunburst
+/obj/item/rogueweapon/mace/steel/holyseemace/sunburst
 	name = "sunburst"
 	desc = "A luminous steeled mace with a lengthened handle, adorned with vibrant golden trimmings along a faintly silvered polished metal edge, \
 			the spikes that protrude from its heavy edge radiate with Astrata's glow upon the points. Often issued as a heavy-reminder of divine \

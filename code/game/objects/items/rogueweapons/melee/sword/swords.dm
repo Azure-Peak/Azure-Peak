@@ -426,7 +426,7 @@
 	smeltresult = /obj/item/ingot/aaslag
 	anvilrepair = null
 
-/obj/item/rogueweapon/sword/short/pagladius
+/obj/item/rogueweapon/sword/short/gladius/pagladius
 	name = "ancient gladius"
 	desc = "A polished shortsword, forged from gilbranze. Favored by Zizo's undying legionnaires, this antiquated tool serves a simple purpose; \
 	to spill the innards of unenlightened fools."
