@@ -288,6 +288,7 @@ const TweakRow = (props: {
                     backgroundColor: 'var(--color-base-end)',
                     border: '2px solid var(--section-separator-color)',
                   }}
+                  // biome-ignore lint/security/noDangerouslySetInnerHtml: encoded in DM
                   dangerouslySetInnerHTML={{
                     // yes yes i know. this is output from the markdown processor and is presanitized
                     __html: meta?.custom_name_parsed,
@@ -319,6 +320,7 @@ const TweakRow = (props: {
                 }}
                 overflowY="scroll"
                 height="60px"
+                // biome-ignore lint/security/noDangerouslySetInnerHtml: encoded in DM
                 dangerouslySetInnerHTML={{
                   // yes yes i know. this is output from the markdown processor and is presanitizeda
                   __html: meta?.custom_desc_parsed,
