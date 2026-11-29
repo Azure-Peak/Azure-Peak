@@ -1337,11 +1337,6 @@
 	if(.)
 		to_chat(src, span_danger("My spell is disrupted!"))
 
-/mob/living/proc/is_channeling_committed_spell()
-	if(!channeling_spell || channeling_spell.charge_swingdelay_type == SWINGDELAY_NORMAL)
-		return FALSE
-	return channeling_spell.currently_charging || channeling_spell.charged
-
 /mob/proc/resist_grab(moving_resist)
 	return TRUE //returning 0 means we successfully broke free
 

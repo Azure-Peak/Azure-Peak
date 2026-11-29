@@ -1366,6 +1366,11 @@
 	if(SW && SW.duration != -1)
 		SW.duration = max(SW.duration, world.time + (charge_swingdelay_duration || 20))
 
+/datum/action/cooldown/spell/proc/is_committed_channel()
+	if(charge_swingdelay_type == SWINGDELAY_NORMAL)
+		return FALSE
+	return currently_charging || charged
+
 /// Bypass the straining / mouse hold mechanics for NPC
 /datum/action/cooldown/spell/proc/is_held_ready()
 	return charge_required && click_to_activate && !channel_cast && !npc_controlled()
