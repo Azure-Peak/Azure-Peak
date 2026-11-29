@@ -799,6 +799,11 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 				return FALSE
 			if(is_shirtless)
 				return FALSE
+			var/obj/item/clothing/worn = I
+			if(istype(worn) && worn.armor_class != ARMOR_CLASS_NONE && HAS_TRAIT(H, TRAIT_SABRIST))
+				if(!disable_warning)
+					to_chat(H, span_warning("My fechtmistrz would kill me if he found me wearing this."))
+				return FALSE
 			if(I.blocking_behavior & BULKYBLOCKS)
 				if(H.cloak)
 					return FALSE
