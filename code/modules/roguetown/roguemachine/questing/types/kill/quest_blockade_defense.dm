@@ -15,6 +15,7 @@
 	fellowship_reward_rate = QUEST_FELLOWSHIP_REWARD_PER_EXTRA
 	streams = TRUE
 	stream_noun = "blockade"
+	stream_boss_reserved = FALSE
 
 	var/datum/weakref/blockade_ref
 	var/base_reward = 0

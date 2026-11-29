@@ -86,9 +86,6 @@ GLOBAL_LIST_INIT(quest_debug_unissuable_types, list(
 		if(KQ.deadline_timer_id)
 			timer_label = KQ.final_wave_started ? "Stream timeout" : "Stream timeout (final wave not started)"
 			timer_id = KQ.deadline_timer_id
-	else if(get_intermission_timer(Q))
-		timer_label = "Intermission before next wave"
-		timer_id = get_intermission_timer(Q)
 	else if(KQ?.hunt_timer_id)
 		timer_label = "Hunt timeout"
 		timer_id = KQ.hunt_timer_id
@@ -133,19 +130,7 @@ GLOBAL_LIST_INIT(quest_debug_unissuable_types, list(
 	var/obj/effect/landmark/quest_spawner/landmark = Q.pending_landmark_ref?.resolve()
 	return landmark ? get_turf(landmark) : null
 
-/datum/quest_debug_panel/proc/get_intermission_timer(datum/quest/Q)
-	if(istype(Q, /datum/quest/kill/recovery/towner))
-		var/datum/quest/kill/recovery/towner/TQ = Q
-		return TQ.intermission_timer_id
-	return null
-
 /datum/quest_debug_panel/proc/skip_timer(datum/quest/Q)
-	if(istype(Q, /datum/quest/kill/recovery/towner))
-		var/datum/quest/kill/recovery/towner/TQ = Q
-		if(TQ.intermission_timer_id)
-			TQ.clear_intermission_timers()
-			TQ.spawn_next_wave()
-			return "admin ended a towner intermission (wave [TQ.current_wave])"
 	var/datum/quest/kill/KQ = istype(Q, /datum/quest/kill) ? Q : null
 	if(KQ?.armed)
 		KQ.check_arrival()
@@ -158,7 +143,6 @@ GLOBAL_LIST_INIT(quest_debug_unissuable_types, list(
 			KQ.clear_stream_timers()
 			KQ.on_stream_timeout()
 			return "admin fired the stream timeout"
-		return null
 	if(!KQ?.hunt_timer_id)
 		return null
 	deltimer(KQ.hunt_timer_id)

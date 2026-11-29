@@ -9,6 +9,9 @@
 	var/next_reinforce_at = 0
 	var/final_wave_at = 0
 	var/final_wave_started = FALSE
+	var/stream_won = FALSE
+	var/stream_boss_reserved = TRUE
+	var/final_boss_type
 	var/datum/weakref/final_boss_ref
 	var/final_boss_name
 	var/stream_tick_id
@@ -32,8 +35,9 @@
 	if(!length(stream_reserve))
 		fail_hunt(stream_fail_text())
 		return
-	progress_current = 0
-	progress_required = length(stream_reserve) + 1
+	if(kills_count_progress)
+		progress_current = 0
+		progress_required = length(stream_reserve) + 1
 	stream_refill_tp = round(stream_pool_tp * QUEST_STREAM_OPENING_SHARE)
 	release_reserve(stream_refill_tp, QUEST_STREAM_FIELD_MAX_MOBS)
 	next_reinforce_at = world.time + QUEST_STREAM_REINFORCE_INTERVAL
@@ -49,7 +53,12 @@
 /datum/quest/kill/proc/compose_pool()
 	stream_reserve = list()
 	stream_pool_tp = 0
-	var/pool_budget = tp_budget - (ringleader_type ? initial_threat_point(ringleader_type) : 0)
+	final_boss_type = ringleader_type
+	if(!final_boss_type && faction)
+		final_boss_type = faction.pick_boss_mob_type() || priciest_mob_type()
+	var/pool_budget = tp_budget
+	if(stream_boss_reserved && final_boss_type)
+		pool_budget = max(round(tp_budget / 2), tp_budget - initial_threat_point(final_boss_type))
 	var/groups = max(1, round(pool_budget / QUEST_STREAM_GROUP_TP))
 	var/saved_budget = tp_budget
 	tp_budget = round(pool_budget / groups)
@@ -89,7 +98,8 @@
 		var/tp = initial_threat_point(path)
 		if(!spawn_hidden_mob(landmark, path))
 			stream_pool_tp -= tp
-			progress_required = max(0, progress_required - 1)
+			if(kills_count_progress)
+				progress_required = max(0, progress_required - 1)
 			continue
 		released_tp += tp
 		stream_sent_tp += tp
@@ -150,7 +160,7 @@
 	announce_to_defenders("<b>[final_boss_name || "Their leader"] charges</b> with the last of the [faction ? faction.name_plural : "raiders"].")
 	quest_scroll?.update_quest_text()
 	if(!final_boss_ref)
-		on_progress_update()
+		stream_progress_update()
 
 /datum/quest/kill/proc/priciest_mob_type()
 	var/best_path
@@ -163,12 +173,11 @@
 	return best_path
 
 /datum/quest/kill/proc/spawn_final_boss(obj/effect/landmark/quest_spawner/landmark)
-	var/boss_type = ringleader_type
-	if(!boss_type && faction)
-		boss_type = faction.pick_boss_mob_type() || priciest_mob_type()
+	var/boss_type = final_boss_type
 	var/mob/living/boss = boss_type ? spawn_hidden_mob(landmark, boss_type) : null
 	if(!boss)
-		progress_required = max(0, progress_required - 1)
+		if(kills_count_progress)
+			progress_required = max(0, progress_required - 1)
 		return
 	final_boss_ref = WEAKREF(boss)
 	if(boss_type == ringleader_type && band_leader_name)
@@ -179,25 +188,29 @@
 		addtimer(CALLBACK(src, PROC_REF(rename_quest_boss), WEAKREF(boss), final_boss_name), QUEST_BOSS_RENAME_DELAY)
 
 /datum/quest/kill/on_progress_update()
-	if(!streams)
+	if(!streams || !kills_count_progress)
 		return ..()
 	stream_progress_update()
 
 /datum/quest/kill/proc/stream_progress_update()
-	if(failed || complete || !final_wave_started)
+	if(failed || complete || stream_won || !final_wave_started)
 		return
 	if(final_boss_ref)
 		var/mob/living/boss = final_boss_ref.resolve()
 		if(!QDELETED(boss) && boss.stat != DEAD)
 			return
-	else if(length(stream_reserve) || progress_current < progress_required)
+	else if(length(stream_reserve) || any_guardians_alive())
 		return
 	on_boss_killed()
 
 /datum/quest/kill/proc/on_boss_killed()
+	stream_won = TRUE
 	clear_stream_timers()
 	announce_to_defenders("<b>[final_boss_name || "Their leader"] has fallen.</b> The [faction ? faction.name_plural : "raiders"] break and flee.")
 	despawn_live_hunt_mobs()
+	on_stream_won()
+
+/datum/quest/kill/proc/on_stream_won()
 	mark_complete()
 
 /datum/quest/kill/proc/get_defenders()

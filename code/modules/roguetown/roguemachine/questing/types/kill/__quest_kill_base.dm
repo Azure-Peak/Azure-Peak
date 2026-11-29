@@ -258,8 +258,8 @@
 
 /datum/quest/kill/populate_scroll_ui_data(list/data)
 	data["armed"] = armed
-	if(streams)
-		var/stream_left = deadline_timer_id ? timeleft(deadline_timer_id) : 0
+	if(streams && deadline_timer_id)
+		var/stream_left = timeleft(deadline_timer_id)
 		if(stream_left > 0)
 			data["hunt_timer_label"] = "Time to break the [stream_noun]"
 			data["hunt_timer_seconds"] = round(stream_left / 10)
@@ -314,6 +314,9 @@
 
 /datum/quest/kill/proc/on_arrival(obj/effect/landmark/quest_spawner/landmark)
 	settle_fellowship_arrival(landmark)
+	if(streams)
+		start_stream(landmark)
+		return
 	spawn_kill_mobs(landmark)
 	quest_scroll?.update_quest_text()
 

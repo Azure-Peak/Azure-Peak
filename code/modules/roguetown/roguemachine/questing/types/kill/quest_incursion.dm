@@ -36,7 +36,3 @@
 	if(fight_started)
 		return "Hold against the [who]. Their leader will come."
 	return "Break the incursion of [who]. More will come until [band_leader_name || "their leader"] takes the field."
-
-/datum/quest/kill/incursion/on_arrival(obj/effect/landmark/quest_spawner/landmark)
-	settle_fellowship_arrival(landmark)
-	start_stream(landmark)
