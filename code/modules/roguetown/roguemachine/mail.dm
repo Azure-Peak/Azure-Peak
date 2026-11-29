@@ -973,6 +973,7 @@
 /obj/item/roguemachine/mastermail/get_mechanics_examine(mob/user)
 	. = ..()
 	. += span_info("All mail sent through the HERMES is stored here until collected. Opening it will allow one to intercept letters.")
+	. += span_info("Food inside here does not spoil, but it starts spoiling again once taken out.")
 	. += span_info("Any letters removed and read can be re-sealed by clicking this machine with them, which will put them back.")
 	. += span_info("If this is done before the recipient tries to withdraw the mail, they will never know.")
 
@@ -998,6 +999,22 @@
 		new_mail = TRUE
 		update_icon()
 	SStgui.update_uis(src)
+
+/obj/item/roguemachine/mastermail/Entered(atom/movable/arrived, atom/old_loc)
+	. = ..()
+	for(var/obj/item/reagent_containers/food/snacks/S as anything in arrived.GetAllContents(/obj/item/reagent_containers/food/snacks))
+		if(S.datum_flags & SSobj.processing_flag)
+			STOP_PROCESSING(SSobj, S)
+			S.rot_paused = TRUE
+
+/obj/item/roguemachine/mastermail/Exited(atom/movable/gone, atom/newLoc)
+	. = ..()
+	if(QDELETED(gone))
+		return
+	for(var/obj/item/reagent_containers/food/snacks/S as anything in gone.GetAllContents(/obj/item/reagent_containers/food/snacks))
+		if(S.rot_paused)
+			S.rot_paused = FALSE
+			START_PROCESSING(SSobj, S)
 
 /obj/item/roguemachine/mastermail/proc/record_arrival(obj/item/I)
 	if(!I.mailedto)
