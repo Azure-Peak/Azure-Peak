@@ -1,16 +1,16 @@
-import { storage } from 'common/storage';
 import { useEffect, useRef, useState } from 'react';
 import { useBackend } from 'tgui/backend';
+import { focusWindow } from 'tgui/focus';
 import { Window } from 'tgui/layouts';
 import {
   Autofocus,
   Button,
-  Divider,
   Input,
   Section,
   Stack,
 } from 'tgui-core/components';
-import { isAlphabetic, isNumeric, KEY } from 'tgui-core/keys';
+import { globalEvents } from 'tgui-core/events';
+import { KEY } from 'tgui-core/keys';
 
 import { InputButtons } from './common/InputButtons';
 import { Loader } from './common/Loader';
@@ -26,7 +26,6 @@ type ListInputData = {
 };
 
 const TYPEAHEAD_RESET_MS = 1000;
-const SEARCH_MODE_STORAGE_KEY = 'list-input-search-mode';
 
 export const ListInputModal = () => {
   const { act, data } = useBackend<ListInputData>();
@@ -40,17 +39,24 @@ export const ListInputModal = () => {
     title,
   } = data;
   const [selected, setSelected] = useState(items.indexOf(init_value));
-  const [searchBarVisible, setSearchBarVisible] = useState(items.length > 9);
   const [searchQuery, setSearchQuery] = useState('');
   const typeahead = useRef({ buffer: '', time: 0 });
+  const searchInput = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    storage.get(SEARCH_MODE_STORAGE_KEY).then((saved) => {
-      if (typeof saved === 'boolean') {
-        setSearchBarVisible(saved);
-      }
-    });
+    globalEvents.on('window-geometry-finished', focusWindow);
+    return () => globalEvents.off('window-geometry-finished', focusWindow);
   }, []);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      if (document.activeElement instanceof HTMLInputElement) {
+        return;
+      }
+      document.getElementById(selected.toString())?.focus();
+    }, 1);
+    return () => clearTimeout(timer);
+  }, [selected]);
   // User presses up or down on keyboard
   // Simulates clicking an item
 
@@ -81,14 +87,7 @@ export const ListInputModal = () => {
     }
     setSelected(index);
   };
-  // User presses a letter key and searchbar is visible
-  const onFocusSearch = () => {
-    setSearchBarVisible(false);
-    setTimeout(() => {
-      setSearchBarVisible(true);
-    }, 1);
-  };
-  // User presses a letter key with no searchbar visible
+
   const typeaheadActive = () =>
     Date.now() - typeahead.current.time <= TYPEAHEAD_RESET_MS;
 
@@ -125,27 +124,21 @@ export const ListInputModal = () => {
     setSelected(0);
     document!.getElementById('0')?.scrollIntoView();
   };
-  // User presses the search button
-  const onSearchBarToggle = () => {
-    const nextVisible = !searchBarVisible;
-    setSearchBarVisible(nextVisible);
-    setSearchQuery('');
-    setSelected(items.indexOf(filteredItems[selected]));
-    storage.set(SEARCH_MODE_STORAGE_KEY, nextVisible);
-  };
   const filteredItems = items.filter((item) =>
     item?.toLowerCase().includes(searchQuery.toLowerCase()),
   );
   // Dynamically changes the window height based on the message.
   const windowHeight =
     340 + Math.ceil(message.length / 3) + (large_buttons ? 5 : 0);
-  // Grabs the cursor when no search bar is visible.
-  if (!searchBarVisible) {
-    setTimeout(() => document!.getElementById(selected.toString())?.focus(), 1);
-  }
 
   function handleKeyDown<T>(event: React.KeyboardEvent<T>) {
     const key = event.key;
+    if (event.ctrlKey && key.toLowerCase() === 'f') {
+      event.preventDefault();
+      searchInput.current?.focus();
+      searchInput.current?.select();
+      return;
+    }
     if (key === KEY.Down || key === KEY.Up) {
       event.preventDefault();
       onArrowKey(key);
@@ -157,7 +150,7 @@ export const ListInputModal = () => {
     const printable =
       key.length === 1 && !event.ctrlKey && !event.altKey && !event.metaKey;
     if (
-      !searchBarVisible &&
+      !(event.target instanceof HTMLInputElement) &&
       printable &&
       (key !== KEY.Space || typeaheadActive())
     ) {
@@ -182,15 +175,10 @@ export const ListInputModal = () => {
           buttons={
             <Button
               compact
-              icon={searchBarVisible ? 'search' : 'font'}
-              selected
-              tooltip={
-                searchBarVisible
-                  ? 'Search Mode. Type to search or use arrow keys to select manually.'
-                  : 'Hotkey Mode. Type to jump to a match. Repeat a letter to cycle. Enter to select.'
-              }
+              color="transparent"
+              icon="question-circle"
+              tooltip="Type to jump to an item. Repeat a letter to cycle. Press Ctrl+F or click the search bar to filter."
               tooltipPosition="left"
-              onClick={() => onSearchBarToggle()}
             />
           }
           className="ListInput__Section"
@@ -203,26 +191,20 @@ export const ListInputModal = () => {
                 descriptions={descriptions}
                 filteredItems={filteredItems}
                 onClick={onClick}
-                onFocusSearch={onFocusSearch}
-                searchBarVisible={searchBarVisible}
                 selected={selected}
               />
             </Stack.Item>
-            {searchBarVisible && (
-              <Input
-                autoFocus
-                autoSelect
-                fluid
-                expensive
-                onEnter={() => {
-                  act('submit', { entry: filteredItems[selected] });
-                }}
-                onChange={onSearch}
-                placeholder="Search..."
-                value={searchQuery}
-              />
-            )}
-            {!searchBarVisible && <Divider />}
+            <Input
+              fluid
+              expensive
+              onEnter={() => {
+                act('submit', { entry: filteredItems[selected] });
+              }}
+              onChange={onSearch}
+              placeholder="Search... (Ctrl+F)"
+              ref={searchInput}
+              value={searchQuery}
+            />
             <Stack.Item>
               <InputButtons input={filteredItems[selected]} />
             </Stack.Item>
@@ -236,8 +218,6 @@ export const ListInputModal = () => {
 type ListDisplayProps = Pick<ListInputData, 'descriptions'> & {
   filteredItems: string[];
   onClick: (idx: number) => void;
-  onFocusSearch: () => void;
-  searchBarVisible: boolean;
   selected: number;
 };
 /**
@@ -246,22 +226,7 @@ type ListDisplayProps = Pick<ListInputData, 'descriptions'> & {
  */
 const ListDisplay = (props: ListDisplayProps) => {
   const { act } = useBackend<ListInputData>();
-  const {
-    descriptions,
-    filteredItems,
-    onClick,
-    onFocusSearch,
-    searchBarVisible,
-    selected,
-  } = props;
-
-  function handleKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
-    const key = event.key;
-    if (searchBarVisible && (isAlphabetic(key) || isNumeric(key))) {
-      event.preventDefault();
-      onFocusSearch();
-    }
-  }
+  const { descriptions, filteredItems, onClick, selected } = props;
 
   return (
     <Section fill scrollable>
@@ -279,9 +244,6 @@ const ListDisplay = (props: ListDisplayProps) => {
             onDoubleClick={(event) => {
               event.preventDefault();
               act('submit', { entry: filteredItems[selected] });
-            }}
-            onKeyDown={(event) => {
-              handleKeyDown(event);
             }}
             selected={index === selected}
             style={{
