@@ -84,12 +84,9 @@ GLOBAL_LIST_INIT(quest_debug_unissuable_types, list(
 		timer_label = "Awaiting arrival"
 	if(istype(Q, /datum/quest/kill/blockade_defense))
 		var/datum/quest/kill/blockade_defense/BQ = Q
-		if(BQ.intermission_timer_id)
-			timer_label = "Intermission before wave [BQ.current_wave + 1]"
-			timer_id = BQ.intermission_timer_id
-		else if(BQ.wave_timer_id)
-			timer_label = "Wave [BQ.current_wave] timeout"
-			timer_id = BQ.wave_timer_id
+		if(BQ.deadline_timer_id)
+			timer_label = BQ.final_wave_started ? "Blockade timeout" : "Blockade timeout (final wave not started)"
+			timer_id = BQ.deadline_timer_id
 	else if(get_intermission_timer(Q))
 		timer_label = "Intermission before next wave"
 		timer_id = get_intermission_timer(Q)
@@ -165,16 +162,13 @@ GLOBAL_LIST_INIT(quest_debug_unissuable_types, list(
 		return "admin forced arrival"
 	if(istype(Q, /datum/quest/kill/blockade_defense))
 		var/datum/quest/kill/blockade_defense/BQ = Q
-		if(BQ.intermission_timer_id)
-			var/next_wave = BQ.current_wave + 1
-			BQ.clear_wave_timers()
-			BQ.end_intermission(next_wave)
-			return "admin ended a contract intermission (wave [next_wave])"
-		if(BQ.wave_timer_id)
-			var/wave = BQ.current_wave
-			BQ.clear_wave_timers()
-			BQ.on_wave_timeout(wave)
-			return "admin fired wave [wave] timeout"
+		if(BQ.fight_started && !BQ.final_wave_started)
+			BQ.start_final_wave()
+			return "admin started the blockade final wave"
+		if(BQ.deadline_timer_id)
+			BQ.clear_blockade_timers()
+			BQ.on_blockade_timeout()
+			return "admin fired the blockade timeout"
 		return null
 	if(!KQ?.hunt_timer_id)
 		return null

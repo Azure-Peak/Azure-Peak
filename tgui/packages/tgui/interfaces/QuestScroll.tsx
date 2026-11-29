@@ -140,7 +140,7 @@ const MarginaliaSection = (props: MarginaliaSectionProps) => {
       )}
       {!!data.blockade_armed && !data.blockade_timer_label && (
         <div style={marginaliaLine}>
-          <i>Travel to the blockade, waves arrives on arrival.</i>
+          <i>Travel to the blockade. The fight begins when you arrive.</i>
         </div>
       )}
       {(!!data.armed || !!data.blockade_armed) && !data.complete && (

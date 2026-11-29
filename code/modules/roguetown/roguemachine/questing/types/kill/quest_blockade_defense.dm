@@ -6,26 +6,37 @@
 	guild_cut_rate = 0
 	charges_deposit = FALSE
 	shows_commission_seal = TRUE
-	hand_claim_message = "You take up the blockade scroll. Travel to the marked region. The first wave begins when you arrive."
+	hand_claim_message = "You take up the blockade scroll. Travel to the marked region. The fight begins when you arrive."
 	quest_difficulty = QUEST_DIFFICULTY_HARD
-	tp_budget = BLOCKADE_WAVE_BASE_TP
+	tp_budget = BLOCKADE_POOL_TP
 	threat_bands_cleared = QUEST_BANDS_BLOCKADE
 	required_fellowship_size = 0
 	fellowship_threat_rate = QUEST_FELLOWSHIP_THREAT_PER_EXTRA_BLOCKADE
 	fellowship_reward_rate = QUEST_FELLOWSHIP_REWARD_PER_EXTRA
 
-	var/current_wave = 0
-	var/wave_timer_id
-	var/wave_warn_7m30s_id
-	var/wave_warn_5m_id
-	var/wave_warn_2m_id
-	var/intermission_timer_id
-	var/intermission_warn_1m_id
-	var/intermission_bell_id
+	var/fight_started = FALSE
+	var/list/reserve = list()
+	var/pool_tp = 0
+	var/sent_tp = 0
+	var/refill_tp = 0
+	var/next_reinforce_at = 0
+	var/final_wave_at = 0
+	var/final_wave_started = FALSE
+	var/datum/weakref/boss_ref
+	var/stream_tick_id
+	var/deadline_timer_id
+	var/deadline_warn_first_id
+	var/deadline_warn_second_id
+	var/deadline_warn_third_id
 	var/datum/weakref/wave_landmark_ref
 	var/datum/weakref/blockade_ref
 	var/current_archetype = BLOCKADE_ARCHETYPE_WARBAND
+	var/opening_archetype = BLOCKADE_ARCHETYPE_WARBAND
 	var/wave_boss_name
+
+/datum/quest/kill/blockade_defense/Destroy()
+	clear_blockade_timers()
+	return ..()
 
 /datum/quest/kill/blockade_defense/get_defense_regions()
 	. = list()
@@ -65,10 +76,12 @@
 	return "Break a trade blockade"
 
 /datum/quest/kill/blockade_defense/get_objective_text()
-	var/wave_label = current_wave > 0 ? "Wave [current_wave]/[BLOCKADE_TOTAL_WAVES]" : "[BLOCKADE_TOTAL_WAVES] waves await"
-	if(!faction)
-		return "[wave_label]. Hold the line."
-	return "[wave_label]. Rout the [faction.name_plural]."
+	var/who = faction ? faction.name_plural : "raiders"
+	if(final_wave_started)
+		return "Kill [wave_boss_name || "their leader"] to break the blockade."
+	if(fight_started)
+		return "Hold against the [who]. Their leader will come."
+	return "Break the [who] holding the road."
 
 /datum/quest/kill/blockade_defense/on_first_pop()
 	return
@@ -79,17 +92,12 @@
 /datum/quest/kill/blockade_defense/populate_scroll_ui_data(list/data)
 	data["blockade_armed"] = armed ? TRUE : FALSE
 	data["reward"] = reward_amount
-	if(intermission_timer_id)
-		var/rest_left = timeleft(intermission_timer_id)
-		if(rest_left > 0)
-			data["blockade_timer_label"] = "Wave [current_wave + 1] arrives in"
-			data["blockade_timer_seconds"] = round(rest_left / 10)
+	if(!deadline_timer_id)
 		return
-	if(current_wave > 0 && wave_timer_id)
-		var/left = timeleft(wave_timer_id)
-		if(left > 0)
-			data["blockade_timer_label"] = "Wave [current_wave] ends in"
-			data["blockade_timer_seconds"] = round(left / 10)
+	var/left = timeleft(deadline_timer_id)
+	if(left > 0)
+		data["blockade_timer_label"] = "Time to break the blockade"
+		data["blockade_timer_seconds"] = round(left / 10)
 
 /datum/quest/kill/blockade_defense/calculate_reward(turf/origin_turf, turf/target_turf)
 	return reward_amount
@@ -110,7 +118,7 @@
 
 /datum/quest/kill/blockade_defense/on_arrival(obj/effect/landmark/quest_spawner/landmark)
 	announce_to_bearer("<b>You have reached the blockade.</b> Ready yourselves.")
-	spawn_wave(1)
+	start_blockade(landmark)
 
 /datum/quest/kill/blockade_defense/proc/lock_defenders(obj/effect/landmark/quest_spawner/landmark)
 	if(fellowship_roster)
@@ -141,10 +149,6 @@
 			continue
 		M.mind.adjust_triumphs(BLOCKADE_CLEAR_TRIUMPHS, TRUE, "Blockade cleared ([region_name])", "You have made [SSticker.realm_name] safer todae.")
 
-/datum/quest/kill/blockade_defense/proc/wave_tp_budget(wave_num)
-	var/mult = (wave_num < BLOCKADE_TOTAL_WAVES) ? BLOCKADE_EARLY_WAVE_TP_MULT : 1
-	return BLOCKADE_WAVE_BASE_TP * mult
-
 /datum/quest/kill/blockade_defense/compose_candidates()
 	var/list/base = faction.mob_types.Copy()
 	if(current_archetype == BLOCKADE_ARCHETYPE_WARBAND)
@@ -168,54 +172,147 @@
 	return best_path
 
 /datum/quest/kill/blockade_defense/proc/spawn_wave_boss(obj/effect/landmark/quest_spawner/landmark)
-	if(!faction)
-		return
-	var/boss_type = faction.pick_boss_mob_type() || priciest_mob_type()
-	if(!boss_type)
-		return
-	var/mob/living/boss = spawn_hidden_mob(landmark, boss_type)
+	var/boss_type = faction ? (faction.pick_boss_mob_type() || priciest_mob_type()) : null
+	var/mob/living/boss = boss_type ? spawn_hidden_mob(landmark, boss_type) : null
 	if(!boss)
+		progress_required = max(0, progress_required - 1)
 		return
-	total_spawned_tp += initial_threat_point(boss.type)
-	progress_required += 1
+	boss_ref = WEAKREF(boss)
 	if(faction.boss_name_file)
 		wave_boss_name = faction.generate_boss_name(boss_type)
 		addtimer(CALLBACK(src, PROC_REF(rename_quest_boss), WEAKREF(boss), wave_boss_name), QUEST_BOSS_RENAME_DELAY)
 
-/datum/quest/kill/blockade_defense/proc/spawn_wave(wave_num)
-	if(failed || complete)
+/datum/quest/kill/blockade_defense/proc/start_blockade(obj/effect/landmark/quest_spawner/landmark)
+	if(failed || complete || fight_started)
 		return
-	if(wave_num < 1 || wave_num > BLOCKADE_TOTAL_WAVES)
-		return
-	var/obj/effect/landmark/quest_spawner/landmark = wave_landmark_ref?.resolve()
 	if(!landmark)
 		fail_quest("landmark_lost")
 		return
-	current_wave = wave_num
-	if(wave_num == 1)
-		lock_defenders(landmark)
-	tp_budget = wave_tp_budget(wave_num)
-	current_archetype = pickweight(BLOCKADE_ARCHETYPE_WEIGHTS)
-	total_spawned_tp = 0
-	progress_current = 0
-	progress_required = 1
-	spawn_kill_mobs(landmark)
-	if(wave_num >= BLOCKADE_TOTAL_WAVES)
-		spawn_wave_boss(landmark)
-	if(progress_required <= 0)
+	fight_started = TRUE
+	wave_landmark_ref = WEAKREF(landmark)
+	lock_defenders(landmark)
+	compose_pool()
+	if(!length(reserve))
 		fail_quest("composition_empty")
 		return
-	clear_wave_timers()
-	wave_timer_id = addtimer(CALLBACK(src, PROC_REF(on_wave_timeout), wave_num), BLOCKADE_WAVE_TIMER_DS, TIMER_STOPPABLE)
-	if(BLOCKADE_WAVE_TIMER_DS > BLOCKADE_WAVE_WARN_FIRST)
-		wave_warn_7m30s_id = addtimer(CALLBACK(src, PROC_REF(warn_time_left), wave_num, DisplayTimeText(BLOCKADE_WAVE_WARN_FIRST)), BLOCKADE_WAVE_TIMER_DS - BLOCKADE_WAVE_WARN_FIRST, TIMER_STOPPABLE)
-	if(BLOCKADE_WAVE_TIMER_DS > BLOCKADE_WAVE_WARN_SECOND)
-		wave_warn_5m_id = addtimer(CALLBACK(src, PROC_REF(warn_time_left), wave_num, DisplayTimeText(BLOCKADE_WAVE_WARN_SECOND)), BLOCKADE_WAVE_TIMER_DS - BLOCKADE_WAVE_WARN_SECOND, TIMER_STOPPABLE)
-	if(BLOCKADE_WAVE_TIMER_DS > BLOCKADE_WAVE_WARN_THIRD)
-		wave_warn_2m_id = addtimer(CALLBACK(src, PROC_REF(warn_time_left), wave_num, DisplayTimeText(BLOCKADE_WAVE_WARN_THIRD)), BLOCKADE_WAVE_TIMER_DS - BLOCKADE_WAVE_WARN_THIRD, TIMER_STOPPABLE)
+	progress_current = 0
+	progress_required = length(reserve) + 1
+	refill_tp = round(pool_tp * BLOCKADE_OPENING_SHARE)
+	release_reserve(refill_tp, BLOCKADE_FIELD_MAX_MOBS)
+	next_reinforce_at = world.time + BLOCKADE_REINFORCE_INTERVAL
+	final_wave_at = world.time + rand(BLOCKADE_FINAL_WAVE_TIME_MIN, BLOCKADE_FINAL_WAVE_TIME_MAX)
+	start_blockade_timers()
 	play_blockade_sound('sound/items/horn/rghorn.ogg')
-	announce_to_defenders("<b>Wave [wave_num]/[BLOCKADE_TOTAL_WAVES]</b> [wave_flavor()] You have [BLOCKADE_WAVE_TIMER_DS / 600] minutes.")
+	current_archetype = opening_archetype
+	announce_to_defenders("<b>The blockade</b> [wave_flavor()] More will follow until their leader takes the field. You have [BLOCKADE_TIMER_DS / 600] minutes.")
 	quest_scroll?.update_quest_text()
+
+/datum/quest/kill/blockade_defense/proc/compose_pool()
+	reserve = list()
+	pool_tp = 0
+	var/groups = max(1, round(BLOCKADE_POOL_TP / BLOCKADE_GROUP_TP))
+	tp_budget = BLOCKADE_GROUP_TP
+	for(var/i in 1 to groups)
+		current_archetype = pickweight(BLOCKADE_ARCHETYPE_WEIGHTS)
+		if(i == 1)
+			opening_archetype = current_archetype
+		for(var/path in compose_warband())
+			reserve += path
+			pool_tp += initial_threat_point(path)
+	tp_budget = BLOCKADE_POOL_TP
+
+/datum/quest/kill/blockade_defense/proc/release_reserve(tp_wanted, max_count)
+	var/obj/effect/landmark/quest_spawner/landmark = wave_landmark_ref?.resolve()
+	if(!landmark)
+		return 0
+	var/room = BLOCKADE_FIELD_MAX_MOBS - count_field_mobs()
+	var/released_tp = 0
+	var/released = 0
+	while(length(reserve) && released_tp < tp_wanted && released < max_count && room > 0)
+		var/path = reserve[1]
+		reserve.Cut(1, 2)
+		var/tp = initial_threat_point(path)
+		if(!spawn_hidden_mob(landmark, path))
+			pool_tp -= tp
+			progress_required = max(0, progress_required - 1)
+			continue
+		released_tp += tp
+		sent_tp += tp
+		released++
+		room--
+	if(released)
+		pop_all_spawners()
+	return released
+
+/datum/quest/kill/blockade_defense/proc/count_field_mobs()
+	. = 0
+	for(var/datum/weakref/W in tracked_atoms)
+		var/mob/living/M = W.resolve()
+		if(istype(M) && M.stat != DEAD)
+			.++
+
+/datum/quest/kill/blockade_defense/proc/standing_tp()
+	. = 0
+	var/mob/living/boss = boss_ref?.resolve()
+	for(var/datum/weakref/W in tracked_atoms)
+		var/mob/living/M = W.resolve()
+		if(!istype(M) || M == boss || M.stat != CONSCIOUS)
+			continue
+		. += initial_threat_point(M.type)
+
+/datum/quest/kill/blockade_defense/proc/stream_tick()
+	if(failed || complete)
+		clear_blockade_timers()
+		return
+	if(final_wave_started)
+		if(length(reserve))
+			release_reserve(INFINITY, BLOCKADE_FIELD_MAX_MOBS)
+		else
+			stop_stream_tick()
+		return
+	var/standing = standing_tp()
+	if(!length(reserve) || world.time >= final_wave_at || (sent_tp - standing) >= pool_tp * BLOCKADE_FINAL_WAVE_BROKEN_SHARE)
+		start_final_wave()
+		return
+	if(world.time >= next_reinforce_at)
+		next_reinforce_at = world.time + BLOCKADE_REINFORCE_INTERVAL
+		if(release_reserve(round(pool_tp * BLOCKADE_REINFORCE_SHARE), BLOCKADE_FIELD_MAX_MOBS))
+			announce_to_defenders("More [faction ? faction.name_plural : "raiders"] join the fight.")
+		return
+	if(standing < refill_tp)
+		release_reserve(refill_tp - standing, BLOCKADE_STREAM_BATCH_MAX)
+
+/datum/quest/kill/blockade_defense/proc/start_final_wave()
+	if(final_wave_started || failed || complete)
+		return
+	final_wave_started = TRUE
+	var/obj/effect/landmark/quest_spawner/landmark = wave_landmark_ref?.resolve()
+	if(landmark)
+		spawn_wave_boss(landmark)
+	release_reserve(INFINITY, BLOCKADE_FIELD_MAX_MOBS)
+	pop_all_spawners()
+	play_blockade_sound('sound/items/horn/rghorn.ogg')
+	announce_to_defenders("<b>[wave_boss_name || "Their leader"] charges</b> with the last of the [faction ? faction.name_plural : "raiders"].")
+	quest_scroll?.update_quest_text()
+	if(!boss_ref)
+		on_progress_update()
+
+/datum/quest/kill/blockade_defense/on_progress_update()
+	if(failed || complete || !final_wave_started)
+		return
+	if(boss_ref)
+		var/mob/living/boss = boss_ref.resolve()
+		if(!QDELETED(boss) && boss.stat != DEAD)
+			return
+	else if(length(reserve) || progress_current < progress_required)
+		return
+	on_boss_killed()
+
+/datum/quest/kill/blockade_defense/proc/on_boss_killed()
+	clear_blockade_timers()
+	announce_to_defenders("<b>[wave_boss_name || "Their leader"] has fallen.</b> The [faction ? faction.name_plural : "raiders"] break and flee.")
+	despawn_live_hunt_mobs()
+	mark_complete()
 
 /datum/quest/kill/blockade_defense/proc/get_defenders()
 	var/list/defenders = list()
@@ -239,39 +336,8 @@
 		return
 	playsound(center, soundin, 100, FALSE, BLOCKADE_HORN_EXTRARANGE)
 
-/datum/quest/kill/blockade_defense/proc/play_defender_sound(soundin, vol = 60)
-	for(var/mob/living/M as anything in get_defenders())
-		M.playsound_local(get_turf(M), soundin, vol, FALSE, pressure_affected = FALSE)
-
-/datum/quest/kill/blockade_defense/proc/start_intermission(next_wave)
-	intermission_timer_id = addtimer(CALLBACK(src, PROC_REF(end_intermission), next_wave), BLOCKADE_INTERMISSION_DS, TIMER_STOPPABLE)
-	if(BLOCKADE_INTERMISSION_DS > (1 MINUTES))
-		intermission_warn_1m_id = addtimer(CALLBACK(src, PROC_REF(warn_intermission), next_wave, FALSE), BLOCKADE_INTERMISSION_DS - (1 MINUTES), TIMER_STOPPABLE)
-	if(BLOCKADE_INTERMISSION_DS > BLOCKADE_INTERMISSION_BELL_DS)
-		intermission_bell_id = addtimer(CALLBACK(src, PROC_REF(warn_intermission), next_wave, TRUE), BLOCKADE_INTERMISSION_DS - BLOCKADE_INTERMISSION_BELL_DS, TIMER_STOPPABLE)
-	play_defender_sound('sound/misc/boatbell.ogg')
-	announce_to_defenders("<b>Wave [current_wave] broken.</b> Next wave arrives in [BLOCKADE_INTERMISSION_DS / 600] minutes.")
-	quest_scroll?.update_quest_text()
-
-/datum/quest/kill/blockade_defense/proc/warn_intermission(next_wave, final_bell)
-	if(failed || complete)
-		return
-	if(next_wave != current_wave + 1)
-		return
-	if(final_bell)
-		play_blockade_sound('sound/misc/bell.ogg')
-		announce_to_defenders("<b>Wave [next_wave]</b> will arrive soon.")
-		return
-	announce_to_defenders("<b>Wave [next_wave]</b> arrives in one minute.")
-
-/datum/quest/kill/blockade_defense/proc/end_intermission(next_wave)
-	intermission_timer_id = null
-	spawn_wave(next_wave)
-
 /datum/quest/kill/blockade_defense/proc/wave_flavor()
 	var/who = faction ? faction.name_plural : "raiders"
-	if(current_wave >= BLOCKADE_TOTAL_WAVES && wave_boss_name)
-		return "descends on you - [wave_boss_name] leads the [who]."
 	switch(current_archetype)
 		if(BLOCKADE_ARCHETYPE_SWARM)
 			return "breaks over you - a tide of [who]."
@@ -279,51 +345,45 @@
 			return "advances - a hardened [faction ? faction.group_word : "band"] of [who]."
 	return "descends on you - a [faction ? faction.group_word : "band"] of [who]."
 
-/datum/quest/kill/blockade_defense/proc/warn_time_left(wave_num, label)
+/datum/quest/kill/blockade_defense/proc/start_blockade_timers()
+	clear_blockade_timers()
+	stream_tick_id = addtimer(CALLBACK(src, PROC_REF(stream_tick)), BLOCKADE_STREAM_TICK, TIMER_STOPPABLE | TIMER_LOOP)
+	deadline_timer_id = addtimer(CALLBACK(src, PROC_REF(on_blockade_timeout)), BLOCKADE_TIMER_DS, TIMER_STOPPABLE)
+	if(BLOCKADE_TIMER_DS > BLOCKADE_WARN_FIRST)
+		deadline_warn_first_id = addtimer(CALLBACK(src, PROC_REF(warn_time_left), DisplayTimeText(BLOCKADE_WARN_FIRST)), BLOCKADE_TIMER_DS - BLOCKADE_WARN_FIRST, TIMER_STOPPABLE)
+	if(BLOCKADE_TIMER_DS > BLOCKADE_WARN_SECOND)
+		deadline_warn_second_id = addtimer(CALLBACK(src, PROC_REF(warn_time_left), DisplayTimeText(BLOCKADE_WARN_SECOND)), BLOCKADE_TIMER_DS - BLOCKADE_WARN_SECOND, TIMER_STOPPABLE)
+	if(BLOCKADE_TIMER_DS > BLOCKADE_WARN_THIRD)
+		deadline_warn_third_id = addtimer(CALLBACK(src, PROC_REF(warn_time_left), DisplayTimeText(BLOCKADE_WARN_THIRD)), BLOCKADE_TIMER_DS - BLOCKADE_WARN_THIRD, TIMER_STOPPABLE)
+
+/datum/quest/kill/blockade_defense/proc/warn_time_left(label)
 	if(failed || complete)
 		return
-	if(wave_num != current_wave)
-		return
-	announce_to_defenders("<b>Wave [wave_num]:</b> [label] remaining.")
+	announce_to_defenders("<b>[label]</b> left to break the blockade.")
 
-/datum/quest/kill/blockade_defense/proc/clear_wave_timers()
-	if(wave_timer_id)
-		deltimer(wave_timer_id)
-		wave_timer_id = null
-	if(wave_warn_7m30s_id)
-		deltimer(wave_warn_7m30s_id)
-		wave_warn_7m30s_id = null
-	if(wave_warn_5m_id)
-		deltimer(wave_warn_5m_id)
-		wave_warn_5m_id = null
-	if(wave_warn_2m_id)
-		deltimer(wave_warn_2m_id)
-		wave_warn_2m_id = null
-	if(intermission_timer_id)
-		deltimer(intermission_timer_id)
-		intermission_timer_id = null
-	if(intermission_warn_1m_id)
-		deltimer(intermission_warn_1m_id)
-		intermission_warn_1m_id = null
-	if(intermission_bell_id)
-		deltimer(intermission_bell_id)
-		intermission_bell_id = null
+/datum/quest/kill/blockade_defense/proc/stop_stream_tick()
+	if(stream_tick_id)
+		deltimer(stream_tick_id)
+		stream_tick_id = null
 
-/datum/quest/kill/blockade_defense/on_progress_update()
-	if(failed || complete || intermission_timer_id)
-		return
-	if(progress_current < progress_required)
-		return
-	clear_wave_timers()
-	if(current_wave >= BLOCKADE_TOTAL_WAVES)
-		mark_complete()
-		return
-	start_intermission(current_wave + 1)
+/datum/quest/kill/blockade_defense/proc/clear_blockade_timers()
+	stop_stream_tick()
+	if(deadline_timer_id)
+		deltimer(deadline_timer_id)
+		deadline_timer_id = null
+	if(deadline_warn_first_id)
+		deltimer(deadline_warn_first_id)
+		deadline_warn_first_id = null
+	if(deadline_warn_second_id)
+		deltimer(deadline_warn_second_id)
+		deadline_warn_second_id = null
+	if(deadline_warn_third_id)
+		deltimer(deadline_warn_third_id)
+		deadline_warn_third_id = null
 
-/datum/quest/kill/blockade_defense/proc/on_wave_timeout(wave_num)
+/datum/quest/kill/blockade_defense/proc/on_blockade_timeout()
+	deadline_timer_id = null
 	if(failed || complete)
-		return
-	if(wave_num != current_wave)
 		return
 	fail_quest("timeout")
 
@@ -333,7 +393,7 @@
 /datum/quest/kill/blockade_defense/fail_hunt(message)
 	if(failed || complete)
 		return
-	clear_wave_timers()
+	clear_blockade_timers()
 	record_round_statistic(STATS_BLOCKADE_CONTRACTS_FAILED, 1)
 	var/datum/blockade/B = blockade_ref?.resolve()
 	if(B)
@@ -342,7 +402,7 @@
 	return ..()
 
 /datum/quest/kill/blockade_defense/has_started()
-	return ..() || current_wave > 0 || failed
+	return ..() || fight_started || failed
 
 /datum/quest/kill/blockade_defense/on_issuer_withdrawn(mob/withdrawer)
 	var/datum/blockade/B = blockade_ref?.resolve()
@@ -353,7 +413,7 @@
 
 /datum/quest/kill/blockade_defense/mark_complete()
 	..()
-	clear_wave_timers()
+	clear_blockade_timers()
 	var/datum/blockade/B = blockade_ref?.resolve()
 	if(B)
 		var/blockade_name = B.get_name()
@@ -379,9 +439,9 @@
 			paid += share - share_tax
 			paid_out += share
 			if(fellowship_split_payout)
-				to_chat(payee, span_notice("The final wave breaks. Your share of the reward has been paid to your account. Gross: [format_mammon(share)]m. Tax: [format_mammon(share_tax)]m. Net: [format_mammon(share - share_tax)]m."))
+				to_chat(payee, span_notice("The blockade breaks. Your share of the reward has been paid to your account. Gross: [format_mammon(share)]m. Tax: [format_mammon(share_tax)]m. Net: [format_mammon(share - share_tax)]m."))
 			else
-				announce_to_bearer("The final wave breaks. Your reward has been paid to your account. Gross: [format_mammon(share)]m. Tax: [format_mammon(share_tax)]m. Net: [format_mammon(share - share_tax)]m.")
+				announce_to_bearer("The blockade breaks. Your reward has been paid to your account. Gross: [format_mammon(share)]m. Tax: [format_mammon(share_tax)]m. Net: [format_mammon(share - share_tax)]m.")
 		pay_merc_contract_bonuses(src, shares)
 		var/leftover = payout - paid_out
 		var/mob/living/sink = fellowship_leftover_sink(shares, lead)
@@ -393,10 +453,10 @@
 				to_chat(sink, span_notice("[leftover]m of the reward belonged to fellows without an account. It has been deposited into yours. Tax: [leftover_tax]m."))
 			else
 				SStreasury.mint(SStreasury.discretionary_fund, leftover, "Blockade defense reward (unbanked holder)", null, LEDGER_CROWN_REV_BLOCKADE)
-				announce_to_bearer("The final wave breaks. You have no bank account. Your share went to the Treasury.")
+				announce_to_bearer("The blockade breaks. You have no bank account. Your share went to the Treasury.")
 		record_round_statistic(STATS_BLOCKADE_REWARDS_PAID, payout)
 	else
-		announce_to_bearer("The final wave breaks. A Request carries no reward.")
+		announce_to_bearer("The blockade breaks. A Request carries no reward.")
 	SSquestpool.record_completion(lead, src, paid, tax_amt)
 	var/datum/threat_region/TR = SSregionthreat.get_region(region)
 	if(TR && TR.banditry_hoard > 0)
@@ -420,7 +480,7 @@
 
 // The on-request Hoard Recovery: a writ raised at the Grand Contract Ledger (by a
 // Fellowship's own pledge, or commissioned by the Steward) once a region's banditry hoard
-// reaches HOARD_RECOVERY_HOARD_MINIMUM. Wave mechanics, recall, and payout are inherited
+// reaches HOARD_RECOVERY_HOARD_MINIMUM. The fight, recall, and payout are inherited
 // from blockade_defense; no /datum/blockade is involved, the writ binds to the threat
 // region alone and never blocks trade.
 /datum/quest/kill/blockade_defense/hoard_recovery
@@ -446,8 +506,10 @@
 	return "Hoard Recovery"
 
 /datum/quest/kill/blockade_defense/hoard_recovery/get_objective_text()
-	var/wave_label = current_wave > 0 ? "Wave [current_wave]/[BLOCKADE_TOTAL_WAVES]" : "[BLOCKADE_TOTAL_WAVES] waves await"
 	// TODO: flavor - plain placeholder, rewrite
-	if(!faction)
-		return "[wave_label]. Clear the brigands and reclaim the hoard."
-	return "[wave_label]. Clear the [faction.name_plural] and reclaim the hoard."
+	var/who = faction ? faction.name_plural : "brigands"
+	if(final_wave_started)
+		return "Kill [wave_boss_name || "their leader"] and reclaim the hoard."
+	if(fight_started)
+		return "Hold against the [who]. Their leader will come."
+	return "Clear the [who] and reclaim the hoard."

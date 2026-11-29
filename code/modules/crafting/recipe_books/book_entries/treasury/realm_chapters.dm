@@ -99,9 +99,9 @@
 
 		<p><b>Blockade Scrolls</b> costs [BLOCKADE_SCROLL_PLEDGE_COST]m
 		draft regardless of region. The scroll pays a base of [BLOCKADE_SCROLL_REWARD]m
-		plus a flat travel stipend based on distance. The waves are the same strength
+		plus a flat travel stipend based on distance. The blockade is the same strength
 		everywhere. The actual threat varies with regional faction composition.
-		Each person in range of the blockade (14 tiles) when the first wave starts beyond <b>[BLOCKADE_FELLOWSHIP_REQUIREMENT]</b> will increase the threat by [QUEST_FELLOWSHIP_THREAT_PER_EXTRA_BLOCKADE * 100]%, up to a maximum of <b>[QUEST_FELLOWSHIP_SCALE_MAX]</b>. Each person past [BLOCKADE_FELLOWSHIP_REQUIREMENT] adds [QUEST_FELLOWSHIP_REWARD_PER_EXTRA * 100]% reward (multiplicative), but no more than +[(QUEST_FELLOWSHIP_REWARD_MULT_CAP - 1) * 100]%. A 6th defender will still add more threat proportionally. This non-linear scaling is meant to encourage you to bring extra friends along for your blockade!
+		Each person in range of the blockade (14 tiles) when the fight starts beyond <b>[BLOCKADE_FELLOWSHIP_REQUIREMENT]</b> will increase the threat by [QUEST_FELLOWSHIP_THREAT_PER_EXTRA_BLOCKADE * 100]%, up to a maximum of <b>[QUEST_FELLOWSHIP_SCALE_MAX]</b>. Each person past [BLOCKADE_FELLOWSHIP_REQUIREMENT] adds [QUEST_FELLOWSHIP_REWARD_PER_EXTRA * 100]% reward (multiplicative), but no more than +[(QUEST_FELLOWSHIP_REWARD_MULT_CAP - 1) * 100]%. A 6th defender will still add more threat proportionally. This non-linear scaling is meant to encourage you to bring extra friends along for your blockade!
 		Completing a blockade gives a triumph reward of [BLOCKADE_CLEAR_TRIUMPHS] to all participants in the fellowship.
 		</p>
 
@@ -113,11 +113,12 @@
 		until the next day. The escort costs more the longer the blockade remains. Deals in a
 		blockaded region are halved in size, and no tribute comes through.</p>
 
-		<p>A Blockade Scroll may be withdrawn from Your Postings until the first wave
-		begins. The waves begin when the holder arrives. Each wave must be broken
-		within [BLOCKADE_WAVE_TIMER_DS / 600] minutes of spawning. There are warnings
-		at [DisplayTimeText(BLOCKADE_WAVE_WARN_FIRST)], [DisplayTimeText(BLOCKADE_WAVE_WARN_SECOND)] and
-		[DisplayTimeText(BLOCKADE_WAVE_WARN_THIRD)] left.</p>
+		<p>A Blockade Scroll may be withdrawn from Your Postings until the fight
+		begins. The fight begins when the holder arrives. More raiders join the
+		fight until their leader charges. Kill the leader and the rest flee. The blockade
+		must be broken within [BLOCKADE_TIMER_DS / 600] minutes. There are warnings
+		at [DisplayTimeText(BLOCKADE_WARN_FIRST)], [DisplayTimeText(BLOCKADE_WARN_SECOND)] and
+		[DisplayTimeText(BLOCKADE_WARN_THIRD)] left.</p>
 		</div>
 	"}
 
