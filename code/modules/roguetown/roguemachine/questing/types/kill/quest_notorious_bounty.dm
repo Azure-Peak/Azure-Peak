@@ -66,9 +66,6 @@
 	for(var/mob/living/M as anything in get_bound_hunters())
 		M.mind?.adjust_triumphs(NOTORIOUS_BOUNTY_HUNTER_TRIUMPH, TRUE, "notorious bounty: brought down a player outlaw", "[boss_name || "The outlaw"] has been brought down.")
 
-/datum/quest/kill/notorious_bounty/bands_to_clear()
-	return round(threat_bands_cleared * group_threat_mult(max(1, fellowship_extras)) / group_threat_mult(1) * proclamation_threat_mult())
-
 /datum/quest/kill/notorious_bounty/proc/settle_won_hunt()
 	if(despawn_gang())
 		announce_to_party("<b>The gang scatters.</b>")

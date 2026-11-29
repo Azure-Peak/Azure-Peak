@@ -48,7 +48,7 @@
 	announce_to_bearer("<b>The road is safer.</b> This contract drove [bands] band(s) of threat out of the region.")
 
 /datum/quest/kill/proc/bands_to_clear()
-	return round(threat_bands_cleared * fellowship_threat_mult * proclamation_threat_mult())
+	return round(threat_bands_cleared * proclamation_threat_mult())
 
 /datum/quest/kill/on_first_pop()
 	if(hunt_timer_id || complete)
