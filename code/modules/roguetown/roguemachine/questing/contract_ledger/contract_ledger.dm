@@ -211,6 +211,7 @@
 	data["blockade_defender_max"] = QUEST_FELLOWSHIP_SCALE_MAX
 	data["blockade_extra_defender_pct"] = round(QUEST_FELLOWSHIP_REWARD_PER_EXTRA * 100)
 	data["blockade_extra_threat_pct"] = round(QUEST_FELLOWSHIP_THREAT_PER_EXTRA_BLOCKADE * 100)
+	data["blockade_triumph_note"] = BLOCKADE_TRIUMPH_NOTE
 	data["fellowship_bonus_first"] = QUEST_ACTIVE_FELLOWSHIP_BONUS_FIRST
 	data["fellowship_bonus_per_member"] = QUEST_ACTIVE_FELLOWSHIP_BONUS_PER_MEMBER
 	data["region_scales_by_type"] = build_region_scales_by_type()

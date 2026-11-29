@@ -493,6 +493,20 @@ export const QuestScroll = () => {
               The matter lies within {data.target_region}.
             </div>
           )}
+
+          {!!data.blockade_triumph_note && (
+            <div
+              style={{
+                textAlign: 'center',
+                fontStyle: 'italic',
+                fontSize: '0.88em',
+                color: 'hsl(30, 35%, 40%)',
+                marginTop: '6px',
+              }}
+            >
+              {data.blockade_triumph_note}
+            </div>
+          )}
         </div>
       </Window.Content>
     </Window>

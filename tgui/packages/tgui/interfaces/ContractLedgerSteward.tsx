@@ -40,6 +40,7 @@ type StewardData = {
   blockade_defender_max: number;
   blockade_extra_defender_pct: number;
   blockade_extra_threat_pct: number;
+  blockade_triumph_note: string;
   veteran_types: string[];
   veteran_threat_pct: number;
 };
@@ -550,6 +551,11 @@ const ComposeView = () => {
           Blockade scrolls always go to your hand. Pin one to the Ledger and it
           needs a fellowship of {data.hoard_recovery_fellowship_min} to sign.
           You can also give it to a fellowship you trust.
+        </div>
+      )}
+      {isBlockade && (
+        <div className="ContractLedger__InnkeeperFlavor">
+          {data.blockade_triumph_note}
         </div>
       )}
 

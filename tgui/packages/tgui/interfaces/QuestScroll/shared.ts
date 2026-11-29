@@ -58,6 +58,7 @@ export type QuestScrollData = {
   armed?: BooleanLike;
   arrival_scan_range?: number;
   blockade_failed?: BooleanLike;
+  blockade_triumph_note?: string;
   hunt_timer_label?: string;
   hunt_timer_seconds?: number;
 };

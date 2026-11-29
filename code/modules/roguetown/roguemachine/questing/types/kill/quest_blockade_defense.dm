@@ -88,6 +88,8 @@
 
 /datum/quest/kill/blockade_defense/populate_scroll_ui_static_data(list/data)
 	data["blockade_failed"] = failed ? TRUE : FALSE
+	if(blockade_ref)
+		data["blockade_triumph_note"] = BLOCKADE_TRIUMPH_NOTE
 
 /datum/quest/kill/blockade_defense/populate_scroll_ui_data(list/data)
 	data["blockade_armed"] = armed ? TRUE : FALSE
@@ -148,6 +150,12 @@
 		if(QDELETED(M) || !M.mind)
 			continue
 		M.mind.adjust_triumphs(BLOCKADE_CLEAR_TRIUMPHS, TRUE, "Blockade cleared ([region_name])", "You have made [SSticker.realm_name] safer todae.")
+
+/datum/quest/kill/blockade_defense/proc/award_official_triumphs(region_name)
+	for(var/mob/living/carbon/human/H in GLOB.player_list)
+		if(H.stat == DEAD || !H.mind || !(H.job in GLOB.contract_proxy_officials))
+			continue
+		H.mind.adjust_triumphs(BLOCKADE_CLEAR_OFFICIAL_TRIUMPHS, TRUE, "Blockade cleared ([region_name], official)", "A blockade has been cleared.")
 
 /datum/quest/kill/blockade_defense/compose_candidates()
 	var/list/base = faction.mob_types.Copy()
@@ -421,6 +429,7 @@
 		B.active_quest_ref = null
 		SSeconomy.clear_blockade(B, "cleared")
 		award_defender_triumphs(blockade_name)
+		award_official_triumphs(blockade_name)
 	var/mob/lead = quest_receiver_reference?.resolve()
 	var/payout = reward_amount
 	record_completion_stats(payout)
