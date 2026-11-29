@@ -516,7 +516,7 @@ class ChatRenderer {
           const reactRoot = createRoot(childNode);
           if (DataComponent) {
             const interior = (
-              // eslint-disable-next-line react/no-danger
+              // biome-ignore lint/security/noDangerouslySetInnerHtml: existing chat html
               <span dangerouslySetInnerHTML={oldHtml} />
             );
             const rendering = (
