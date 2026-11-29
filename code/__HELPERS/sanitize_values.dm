@@ -98,13 +98,18 @@
 	return "#[num2hex(RGB[1],2)][num2hex(RGB[2],2)][num2hex(RGB[3],2)]"
 
 /proc/valid_headshot_link(mob/user, value, silent = FALSE, list/valid_extensions = list("jpg", "png", "jpeg"))
-	var/static/regex/url_chars = regex(@"^[A-Za-z0-9:/._~%+?=&-]+$")
-	var/static/regex/host_regex = regex(@"^https://(i\.gyazo\.com|i\.l3n\.co|images2\.imgbox\.com|thumbs2\.imgbox\.com|files\.catbox\.moe|file\.garden)/", "i")
+	var/static/regex/url_chars = regex(@"^[A-Za-z0-9:/._~%+?=&!*(),;-]+$")
+	var/static/regex/host_regex = regex(@"^https://(i\.gyazo\.com|[a-z0-9]+\.l3n\.co|images2\.imgbox\.com|thumbs2\.imgbox\.com|files\.catbox\.moe|file\.garden)/", "i")
 
 	if(!length(value))
 		return FALSE
 
-	if(!url_chars.Find(value) || !host_regex.Find(value))
+	if(!url_chars.Find(value))
+		if(!silent)
+			to_chat(user, "<span class='warning'>Invalid link! It has spaces, quotes or other symbols links can't use. Rename the file and upload it again.</span>")
+		return FALSE
+
+	if(!host_regex.Find(value))
 		if(!silent)
 			to_chat(user, "<span class='warning'>Invalid link! It must be an https link to one of: 'Gyazo, Lensdump, Imgbox, Catbox, File Garden'.</span>")
 		return FALSE
