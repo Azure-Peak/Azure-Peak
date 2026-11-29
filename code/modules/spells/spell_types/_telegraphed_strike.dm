@@ -18,6 +18,8 @@
 	var/windup_time = TELEGRAPH_DODGEABLE
 	var/committed_strike = TRUE
 	var/interruptible = FALSE
+	var/windup_breakable = TRUE
+	var/windup_broken = FALSE
 	var/lock_direction = FALSE
 	/// Makes the AI Caster keep facing their target during the windup
 	var/track_target = FALSE
@@ -96,6 +98,20 @@
 	INVOKE_ASYNC(src, PROC_REF(windup_and_strike), H, cast_on)
 	return TRUE
 
+/datum/action/cooldown/spell/telegraphed_strike/is_committed_channel()
+	return owner?.channeling_spell == src
+
+/datum/action/cooldown/spell/telegraphed_strike/cancel_casting(voluntary = FALSE, cost_mult_override = 0)
+	var/mob/living/H = owner
+	if(!istype(H) || H.channeling_spell != src)
+		return ..()
+	windup_broken = TRUE
+	H.channeling_spell = null
+	H.remove_status_effect(/datum/status_effect/swingdelay/penalty/committed)
+	H.remove_status_effect(/datum/status_effect/swingdelay/disrupt)
+	reset_spell_cooldown()
+	return FALSE
+
 /datum/action/cooldown/spell/telegraphed_strike/proc/windup_and_strike(mob/living/H, atom/cast_on)
 	var/list/indicator = list()
 	var/iterations = max(1, round(windup_time / redraw_interval))
@@ -109,6 +125,9 @@
 		H.facing_locked = TRUE
 	if(charge_slowdown)
 		H.add_movespeed_modifier(MOVESPEED_ID_SPELL_CASTING, TRUE, 100, override = TRUE, multiplicative_slowdown = charge_slowdown)
+	windup_broken = FALSE
+	if(committed_strike && windup_breakable)
+		H.channeling_spell = src
 	announce_telegraph(H)
 	apply_cast_freeze(H, windup_time)
 	show_cast_effect(H)
@@ -123,6 +142,8 @@
 			last_facing = facing
 			draw_indicators(H, facing, indicator)
 		sleep(redraw_interval)
+	if(!QDELETED(H) && H.channeling_spell == src)
+		H.channeling_spell = null
 	if(charge_slowdown && !QDELETED(H))
 		H.remove_movespeed_modifier(MOVESPEED_ID_SPELL_CASTING)
 	if(locked_facing && !QDELETED(H))
@@ -137,6 +158,8 @@
 	strike(H, locked_facing || get_cardinal(H.dir), indicator, cast_on)
 
 /datum/action/cooldown/spell/telegraphed_strike/proc/strike_disrupted(mob/living/H)
+	if(windup_broken)
+		return TRUE
 	if(!interruptible)
 		return FALSE
 	var/datum/status_effect/swingdelay/disrupt/SW = H.has_status_effect(/datum/status_effect/swingdelay/disrupt)

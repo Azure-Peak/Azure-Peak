@@ -194,7 +194,7 @@
 
 	var/special_msg
 	var/newcd = (FEINT_RCLICK_CD - user.get_tempo_bonus(TEMPO_TAG_RCLICK_CD_BONUS))
-	var/channel_broken = L.is_channeling_committed_spell()
+	var/channel_broken = L.channeling_spell?.is_committed_channel()
 
 	if(channel_broken)
 		perc = 100
