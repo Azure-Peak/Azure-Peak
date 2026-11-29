@@ -78,9 +78,10 @@
 			to_chat(user, span_warning("[capitalize(label)] is missing."))
 		if(length(held))
 			SStgui.update_uis(M)
-		else if(!length(missing) && H.has_status_effect(/datum/status_effect/ugotmail)) // we apparently got mail, but never got mail (hint: it was stolen by someone with access to the master mailer)
+		else if(!length(missing) && (H.has_status_effect(/datum/status_effect/ugotmail) || H.has_status_effect(/datum/status_effect/ugotmail/parcel))) // we apparently got mail, but never got mail (hint: it was stolen by someone with access to the master mailer)
 			to_chat(user, span_notice("I look inside the machine and find nothing, how strange."))
 		H.remove_status_effect(/datum/status_effect/ugotmail)
+		H.remove_status_effect(/datum/status_effect/ugotmail/parcel)
 	if(!ishuman(user))
 		return
 	if(claim_daily_supply(user, TRAIT_EXPLOSIVE_SUPPLY))
@@ -419,7 +420,7 @@
 	var/noun = istype(I, /obj/item/paper) ? "letter" : "parcel"
 	send_ooc_note(sender == MAILER_ANONYMOUS ? "A new [noun] has arrived for you." : "New [noun] from <b>[sender]</b>.", name = destination)
 	if(H)
-		H.apply_status_effect(/datum/status_effect/ugotmail)
+		H.apply_status_effect(mail_alert_effect(I))
 		H.playsound_local(H, 'sound/misc/mail.ogg', 100, FALSE, -1)
 	return TRUE
 
@@ -1016,6 +1017,9 @@
 		if(I.mailedto == name)
 			. += I
 
+/proc/mail_alert_effect(obj/item/I)
+	return istype(I, /obj/item/paper) ? /datum/status_effect/ugotmail : /datum/status_effect/ugotmail/parcel
+
 /proc/mail_label(obj/item/I)
 	var/label = istype(I, /obj/item/paper) ? "a letter" : "\a [I.name]"
 	if(I.mailer && I.mailer != MAILER_ANONYMOUS)
@@ -1083,9 +1087,10 @@
 			to_chat(user, span_warning("I carefully re-seal the letter and place it back in the machine, no one will know."))
 	if(!P.mailer || !P.mailedto)
 		return ..()
+	var/alert_effect = mail_alert_effect(P)
 	for(var/mob/living/carbon/human/H in GLOB.human_list)
-		if(H.real_name == P.mailedto && !H.has_status_effect(/datum/status_effect/ugotmail)) // quietly readd the status if they tried to check their mail while the letter was being spied on
-			H.apply_status_effect(/datum/status_effect/ugotmail)
+		if(H.real_name == P.mailedto && !H.has_status_effect(alert_effect)) // quietly readd the status if they tried to check their mail while the letter was being spied on
+			H.apply_status_effect(alert_effect)
 	if(user.transferItemToLoc(P, src))
 		receive_mail(P, FALSE)
 
