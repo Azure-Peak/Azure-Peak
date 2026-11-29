@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { storage } from 'common/storage';
+import { useEffect, useRef, useState } from 'react';
 import { useBackend } from 'tgui/backend';
 import { Window } from 'tgui/layouts';
 import {
@@ -24,6 +25,9 @@ type ListInputData = {
   title: string;
 };
 
+const TYPEAHEAD_RESET_MS = 1000;
+const SEARCH_MODE_STORAGE_KEY = 'list-input-search-mode';
+
 export const ListInputModal = () => {
   const { act, data } = useBackend<ListInputData>();
   const {
@@ -38,6 +42,15 @@ export const ListInputModal = () => {
   const [selected, setSelected] = useState(items.indexOf(init_value));
   const [searchBarVisible, setSearchBarVisible] = useState(items.length > 9);
   const [searchQuery, setSearchQuery] = useState('');
+  const typeahead = useRef({ buffer: '', time: 0 });
+
+  useEffect(() => {
+    storage.get(SEARCH_MODE_STORAGE_KEY).then((saved) => {
+      if (typeof saved === 'boolean') {
+        setSearchBarVisible(saved);
+      }
+    });
+  }, []);
   // User presses up or down on keyboard
   // Simulates clicking an item
 
@@ -76,15 +89,32 @@ export const ListInputModal = () => {
     }, 1);
   };
   // User presses a letter key with no searchbar visible
+  const typeaheadActive = () =>
+    Date.now() - typeahead.current.time <= TYPEAHEAD_RESET_MS;
+
   const onLetterSearch = (key: string) => {
-    const foundItem = items.find((item) => {
-      return item?.toLowerCase().startsWith(key?.toLowerCase());
-    });
-    if (foundItem) {
-      const foundIndex = items.indexOf(foundItem);
-      setSelected(foundIndex);
-      document!.getElementById(foundIndex.toString())?.scrollIntoView();
+    const char = key.toLowerCase();
+    const state = typeahead.current;
+    state.buffer = typeaheadActive() ? state.buffer + char : char;
+    state.time = Date.now();
+    const cycling = [...state.buffer].every((c) => c === char);
+    if (cycling || !jumpToPrefix(state.buffer, Math.max(selected, 0))) {
+      state.buffer = char;
+      jumpToPrefix(char, selected + 1);
     }
+  };
+
+  const jumpToPrefix = (prefix: string, start: number) => {
+    const len = filteredItems.length;
+    for (let offset = 0; offset < len; offset++) {
+      const index = (start + offset) % len;
+      if (filteredItems[index]?.toLowerCase().startsWith(prefix)) {
+        setSelected(index);
+        document!.getElementById(index.toString())?.scrollIntoView();
+        return true;
+      }
+    }
+    return false;
   };
   // User types into search bar
   const onSearch = (query: string) => {
@@ -97,8 +127,11 @@ export const ListInputModal = () => {
   };
   // User presses the search button
   const onSearchBarToggle = () => {
-    setSearchBarVisible(!searchBarVisible);
+    const nextVisible = !searchBarVisible;
+    setSearchBarVisible(nextVisible);
     setSearchQuery('');
+    setSelected(items.indexOf(filteredItems[selected]));
+    storage.set(SEARCH_MODE_STORAGE_KEY, nextVisible);
   };
   const filteredItems = items.filter((item) =>
     item?.toLowerCase().includes(searchQuery.toLowerCase()),
@@ -121,7 +154,13 @@ export const ListInputModal = () => {
       event.preventDefault();
       act('submit', { entry: filteredItems[selected] });
     }
-    if (!searchBarVisible && (isAlphabetic(key) || isNumeric(key))) {
+    const printable =
+      key.length === 1 && !event.ctrlKey && !event.altKey && !event.metaKey;
+    if (
+      !searchBarVisible &&
+      printable &&
+      (key !== KEY.Space || typeaheadActive())
+    ) {
       event.preventDefault();
       onLetterSearch(key);
     }
@@ -148,7 +187,7 @@ export const ListInputModal = () => {
               tooltip={
                 searchBarVisible
                   ? 'Search Mode. Type to search or use arrow keys to select manually.'
-                  : 'Hotkey Mode. Type a letter to jump to the first match. Enter to select.'
+                  : 'Hotkey Mode. Type to jump to a match. Repeat a letter to cycle. Enter to select.'
               }
               tooltipPosition="left"
               onClick={() => onSearchBarToggle()}
