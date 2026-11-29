@@ -31,6 +31,8 @@
 			icon_state = length(contents) ? "pouch" : "pouch_e"
 		if("clothpouch")
 			icon_state = length(contents) ? "clothpouch" : "clothpouch_e"
+		if("pouch_merchant")
+			icon_state = length(contents) ? "pouch_merchant" : "pouch_merchant_e"
 
 /obj/item/storage/belt/rogue/pouch/Entered(atom/movable/arrived, atom/old_loc)
 	. = ..()
