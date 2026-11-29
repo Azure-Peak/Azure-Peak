@@ -53,11 +53,21 @@
 
 /datum/quest/kill/notorious_bounty/mark_complete()
 	..()
+	award_hunter_triumphs()
 	stop_hunt_tick()
 	end_ground()
 	clear_hunter_marks()
 	clear_boss_marker()
 	INVOKE_ASYNC(src, PROC_REF(settle_won_hunt))
+
+/datum/quest/kill/notorious_bounty/proc/award_hunter_triumphs()
+	if(!ground_active)
+		return
+	for(var/mob/living/M as anything in get_bound_hunters())
+		M.mind?.adjust_triumphs(NOTORIOUS_BOUNTY_HUNTER_TRIUMPH, TRUE, "notorious bounty: brought down a player outlaw", "[boss_name || "The outlaw"] has been brought down.")
+
+/datum/quest/kill/notorious_bounty/bands_to_clear()
+	return round(threat_bands_cleared * group_threat_mult(max(1, fellowship_extras)) / group_threat_mult(1) * veteran_threat_mult())
 
 /datum/quest/kill/notorious_bounty/proc/settle_won_hunt()
 	if(despawn_gang())
@@ -194,7 +204,7 @@
 /datum/quest/kill/notorious_bounty/get_objective_text()
 	. = "Slay the target, but be warned! They are rumored to be a truly formidable opponent! Bringing two is recommended."
 	if(!takeover_resolved)
-		. += " If a ghost possesses the outlaw, the reward rises by [NOTORIOUS_BOUNTY_PLAYER_BONUS_SOLO] mammon alone and [NOTORIOUS_BOUNTY_PLAYER_BONUS] in a fellowship. If not, their gang arrives and it rises by [NOTORIOUS_BOUNTY_NPC_BONUS_SOLO] alone and [NOTORIOUS_BOUNTY_NPC_BONUS] in a fellowship."
+		. += " If a ghost possesses the outlaw, the reward rises by [NOTORIOUS_BOUNTY_PLAYER_BONUS_SOLO] mammon alone, [NOTORIOUS_BOUNTY_PLAYER_BONUS] for two and up to [NOTORIOUS_BOUNTY_PLAYER_BONUS_MAX] in a larger fellowship. If not, their gang arrives and it rises by [NOTORIOUS_BOUNTY_NPC_BONUS_SOLO] alone and [NOTORIOUS_BOUNTY_NPC_BONUS] in a fellowship."
 	if(!takeover_resolved || ground_active)
 		. += " Once you enter the battleground, you must stay within it."
 
@@ -344,7 +354,7 @@
 	boss.update_sight()
 	refresh_hunter_marks()
 	start_ground()
-	var/player_bonus = fellowship_extras > 0 ? NOTORIOUS_BOUNTY_PLAYER_BONUS : NOTORIOUS_BOUNTY_PLAYER_BONUS_SOLO
+	var/player_bonus = round(NOTORIOUS_BOUNTY_PLAYER_BONUS * group_reward_mult(fellowship_extras))
 	reward_amount += player_bonus
 	quest_scroll?.update_quest_text()
 	announce_to_bearer("<b>[boss_name] has been warned of you.</b> The reward rises by [player_bonus] mammon.")

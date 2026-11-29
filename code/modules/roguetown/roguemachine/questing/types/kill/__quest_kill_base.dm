@@ -41,8 +41,14 @@
 	var/datum/threat_region/TR = SSregionthreat.get_region(region)
 	if(!TR)
 		return
-	TR.reduce_latent_ambush(threat_bands_cleared * THREAT_POINTS_PER_BAND)
-	announce_to_bearer("<b>The road is safer.</b> This contract drove [threat_bands_cleared] band(s) of threat out of the region.")
+	var/bands = bands_to_clear()
+	if(bands <= 0)
+		return
+	TR.reduce_latent_ambush(bands * THREAT_POINTS_PER_BAND)
+	announce_to_bearer("<b>The road is safer.</b> This contract drove [bands] band(s) of threat out of the region.")
+
+/datum/quest/kill/proc/bands_to_clear()
+	return round(threat_bands_cleared * fellowship_threat_mult * veteran_threat_mult())
 
 /datum/quest/kill/on_first_pop()
 	if(hunt_timer_id || complete)
