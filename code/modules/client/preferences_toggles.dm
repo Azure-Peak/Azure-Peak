@@ -151,6 +151,17 @@
 		else
 			to_chat(src, "You will now see languages in their stylized fonts.")
 
+/client/verb/toggle_input_lists()
+	set category = "Preferences.Options"
+	set name = "Toggle Old Input Lists"
+	if(prefs)
+		prefs.old_input_lists = !prefs.old_input_lists
+		prefs.save_preferences()
+		if(prefs.old_input_lists)
+			to_chat(src, "You will use old input lists where applicable.")
+		else
+			to_chat(src, "You will use TGUI input lists where applicable.")
+
 /client/verb/toggle_language_icon()
 	set category = "Preferences.Options"
 	set name = "Toggle Language Icon"

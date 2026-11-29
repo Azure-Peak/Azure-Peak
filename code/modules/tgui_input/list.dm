@@ -26,6 +26,9 @@
 	if(isnull(user.client))
 		return null
 
+	if(user.client?.prefs?.old_input_lists)
+		return input(user, message, title) as anything in items
+
 	var/datum/tgui_list_input/input = new(user, message, title, items, default, timeout, ui_state, descriptions)
 	if(input.invalid)
 		qdel(input)

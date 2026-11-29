@@ -156,6 +156,7 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	S["mastervol"]			>> mastervol
 	S["compliance_notifs"]  >> compliance_notifs
 	S["roll_tokens"]		>> roll_tokens
+	S["old_input_lists"]	>> old_input_lists
 
 	S["default_slot"]		>> default_slot
 	S["chat_toggles"]		>> chat_toggles
@@ -211,6 +212,7 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	qsr_pref			= sanitize_bool(qsr_pref, initial(qsr_pref))
 	no_storyteller_events = sanitize_bool(no_storyteller_events, initial(no_storyteller_events))
 	verbose_character_creator = sanitize_bool(verbose_character_creator, initial(verbose_character_creator))
+	old_input_lists = sanitize_bool(old_input_lists, initial(old_input_lists))
 
 	// ints
 	default_slot		= sanitize_integer(default_slot, 1, max_save_slots, initial(default_slot))
@@ -343,6 +345,7 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	WRITE_FILE(S["attack_blip_frequency"] , attack_blip_frequency)
 	WRITE_FILE(S["compliance_notifs"], compliance_notifs)
 	WRITE_FILE(S["roll_tokens"], roll_tokens)
+	WRITE_FILE(S["old_input_lists"], old_input_lists)
 	return TRUE
 
 
