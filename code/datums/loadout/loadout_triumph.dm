@@ -392,6 +392,12 @@
 	triumph_cost = 7
 	sort_category = "Triumphs"
 
+/datum/loadout_item/flamboyant
+	name = "Flamboyant Hat"
+	path = /obj/item/clothing/head/roguetown/flamboyant
+	triumph_cost = 7
+	sort_category = "Triumphs"
+
 //////////////////
 //	RESKINS	!	//
 //////////////////
