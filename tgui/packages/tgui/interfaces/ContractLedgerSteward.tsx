@@ -41,10 +41,11 @@ type StewardData = {
   blockade_extra_defender_pct: number;
   blockade_extra_threat_pct: number;
   blockade_triumph_note: string;
-  veteran_types: string[];
-  veteran_threat_pct: number;
-  veteran_pay_pct: number;
-  veteran_pay_mult: number;
+  proclamation_types: string[];
+  proclamation_help: string;
+  proclamation_threat_pct: number;
+  proclamation_pay_pct: number;
+  proclamation_pay_mult: number;
   writ_base_pay: Record<string, Record<string, number>>;
 };
 
@@ -198,7 +199,7 @@ const ComposeView = () => {
   const [bonusPayLevel, setBonusPayLevel] = useState<0 | 1 | 2>(0);
   const [funding, setFunding] = useState<FundingSource>('pledge');
   const [crownTopup, setCrownTopup] = useState<boolean>(false);
-  const [veteran, setVeteran] = useState<boolean>(false);
+  const [proclaimed, setProclaimed] = useState<boolean>(false);
   const [inflight, setInflight] = useState<boolean>(false);
 
   const pledgeOnly = !!data.pledge_only;
@@ -212,10 +213,10 @@ const ComposeView = () => {
   const isBlockade = type === BLOCKADE_TYPE;
   const isHoardRecovery = type === HOARD_RECOVERY_TYPE;
   const isWrit = isBlockade || isHoardRecovery;
-  const canVeteran =
+  const canProclaim =
     funding !== 'directive' &&
-    (data.veteran_types || []).includes(type);
-  const useVeteran = canVeteran && veteran;
+    (data.proclamation_types || []).includes(type);
+  const useProclaimed = canProclaim && proclaimed;
   const regionHasActiveWrit =
     isWrit && !!region && (data.active_writ_regions || []).includes(region);
   const directivesRemaining =
@@ -241,9 +242,9 @@ const ComposeView = () => {
   const topupActive = pledgeShortfall > 0 && crownTopup;
   const writBasePay =
     isWrit && region ? data.writ_base_pay?.[type]?.[region] : undefined;
-  const writPay = (asVeteran: boolean) =>
+  const writPay = (asProclaimed: boolean) =>
     Math.round(
-      Math.round((writBasePay ?? 0) * (asVeteran ? data.veteran_pay_mult : 1)) *
+      Math.round((writBasePay ?? 0) * (asProclaimed ? data.proclamation_pay_mult : 1)) *
         bonusMult,
     );
   const costLabel = topupActive
@@ -312,7 +313,7 @@ const ComposeView = () => {
       bonus_pay_level: effectiveLevel,
       funding,
       crown_topup: topupActive ? 1 : 0,
-      veteran: useVeteran ? 1 : 0,
+      proclaimed: useProclaimed ? 1 : 0,
     });
     setTimeout(() => setInflight(false), DISPATCH_DEBOUNCE_MS);
   };
@@ -515,16 +516,22 @@ const ComposeView = () => {
         </FormRow>
       )}
 
-      {canVeteran && (
-        <FormRow label="Veteran">
+      {canProclaim && (
+        <FormRow label="Proclaim">
           <label>
             <input
               type="checkbox"
-              checked={veteran}
-              onChange={(e) => setVeteran(e.target.checked)}
+              checked={proclaimed}
+              onChange={(e) => setProclaimed(e.target.checked)}
             />
-            &nbsp;Increases threat by {data.veteran_threat_pct}% and pay by up
-            to {data.veteran_pay_pct}%.
+            &nbsp;+{data.proclamation_threat_pct}% threat, up to +
+            {data.proclamation_pay_pct}% pay{' '}
+            <span
+              title={data.proclamation_help}
+              style={{ cursor: 'help', fontWeight: 'bold' }}
+            >
+              (?)
+            </span>
           </label>
         </FormRow>
       )}
@@ -532,9 +539,9 @@ const ComposeView = () => {
       {typeof writBasePay === 'number' && funding !== 'directive' && (
         <FormRow label="Reward">
           <span>
-            {coin(writPay(useVeteran))}
-            {canVeteran && !useVeteran
-              ? ` (${coin(writPay(true))} as Veteran)`
+            {coin(writPay(useProclaimed))}
+            {canProclaim && !useProclaimed
+              ? ` (${coin(writPay(true))} if Proclaimed)`
               : ''}
           </span>
         </FormRow>

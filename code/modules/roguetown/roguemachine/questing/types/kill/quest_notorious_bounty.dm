@@ -67,7 +67,7 @@
 		M.mind?.adjust_triumphs(NOTORIOUS_BOUNTY_HUNTER_TRIUMPH, TRUE, "notorious bounty: brought down a player outlaw", "[boss_name || "The outlaw"] has been brought down.")
 
 /datum/quest/kill/notorious_bounty/bands_to_clear()
-	return round(threat_bands_cleared * group_threat_mult(max(1, fellowship_extras)) / group_threat_mult(1) * veteran_threat_mult())
+	return round(threat_bands_cleared * group_threat_mult(max(1, fellowship_extras)) / group_threat_mult(1) * proclamation_threat_mult())
 
 /datum/quest/kill/notorious_bounty/proc/settle_won_hunt()
 	if(despawn_gang())
@@ -220,7 +220,7 @@
 	return scaled_threat_budget() + scaled_threat_budget(extra_escort_tp(extras - 1))
 
 /datum/quest/kill/notorious_bounty/scaled_threat_budget(budget = tp_budget)
-	. = round(budget * veteran_threat_mult())
+	. = round(budget * proclamation_threat_mult())
 	var/max_tp = faction?.max_threat_point()
 	if(max_tp > 0)
 		. = min(., round(QUEST_KILL_MAX_MOBS * max_tp))

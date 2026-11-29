@@ -2,7 +2,7 @@
 	quest_type = QUEST_BLOCKADE_DEFENSE
 	chronicle_order = QUEST_CHRONICLE_ORDER_BLOCKADE_DEFENSE
 	defense_cost = BLOCKADE_SCROLL_PLEDGE_COST
-	veteran_allowed = TRUE
+	proclamation_allowed = TRUE
 	guild_cut_rate = 0
 	charges_deposit = FALSE
 	shows_commission_seal = TRUE
@@ -105,10 +105,10 @@
 /datum/quest/kill/blockade_defense/calculate_reward(turf/origin_turf, turf/target_turf)
 	if(is_directive)
 		return 0
-	return round(base_reward * reward_bonus_mult * group_reward_mult(fellowship_extras) * (veteran ? QUEST_VETERAN_PAY_MULT : 1))
+	return round(base_reward * reward_bonus_mult * group_reward_mult(fellowship_extras) * (proclaimed ? QUEST_PROCLAMATION_PAY_MULT : 1))
 
-/datum/quest/kill/blockade_defense/can_be_veteran()
-	return veteran_allowed && !is_directive
+/datum/quest/kill/blockade_defense/can_be_proclaimed()
+	return proclamation_allowed && !is_directive
 
 /datum/quest/kill/blockade_defense/lock_fellowship(mob/living/user)
 	return
@@ -217,6 +217,8 @@
 	final_wave_at = world.time + rand(BLOCKADE_FINAL_WAVE_TIME_MIN, BLOCKADE_FINAL_WAVE_TIME_MAX)
 	start_blockade_timers()
 	play_blockade_sound('sound/items/horn/rghorn.ogg')
+	if(proclaimed)
+		announce_to_defenders("<b>Your foes have prepared for your arrival!</b> Prepare for a harder fight!")
 	current_archetype = opening_archetype
 	announce_to_defenders("<b>The blockade</b> [wave_flavor()] More will follow until their leader takes the field. You have [BLOCKADE_TIMER_DS / 600] minutes.")
 	quest_scroll?.update_quest_text()

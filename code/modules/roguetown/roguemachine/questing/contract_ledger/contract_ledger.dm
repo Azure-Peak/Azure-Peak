@@ -206,9 +206,10 @@
 	data["hoard_recovery_fellowship_min"] = BLOCKADE_FELLOWSHIP_REQUIREMENT
 	data["hoard_recovery_hoard_min"] = HOARD_RECOVERY_HOARD_MINIMUM
 	data["townie_gate_minutes"] = CONTRACT_TOWNIE_GATE_TIME / (1 MINUTES)
-	data["veteran_threat_pct"] = round((QUEST_VETERAN_THREAT_MULT - 1) * 100)
-	data["veteran_pay_pct"] = round((QUEST_VETERAN_PAY_MULT - 1) * 100)
-	data["veteran_pay_mult"] = QUEST_VETERAN_PAY_MULT
+	data["proclamation_help"] = QUEST_PROCLAMATION_HELP
+	data["proclamation_threat_pct"] = round((QUEST_PROCLAMATION_THREAT_MULT - 1) * 100)
+	data["proclamation_pay_pct"] = round((QUEST_PROCLAMATION_PAY_MULT - 1) * 100)
+	data["proclamation_pay_mult"] = QUEST_PROCLAMATION_PAY_MULT
 	data["fellowship_reward_cap_pct"] = round((QUEST_FELLOWSHIP_REWARD_MULT_CAP - 1) * 100)
 	data["blockade_defender_min"] = BLOCKADE_FELLOWSHIP_REQUIREMENT
 	data["blockade_defender_max"] = QUEST_FELLOWSHIP_SCALE_MAX
@@ -221,7 +222,7 @@
 	data["issuer_cancel_window_minutes"] = MIN_TIME_BEFORE_CANCEL_TAKEN_QUEST / (1 MINUTES)
 	data["refund_on_not_taken_pct"] = REFUND_ON_NOT_TAKEN * 100
 	data["refund_on_failure_pct"] = REFUND_ON_FAILURE * 100
-	data["veteran_types"] = build_veteran_types()
+	data["proclamation_types"] = build_proclamation_types()
 	data["rumor_refill_base"] = RUMOR_POINTS_BASE_REFILL
 	data["rumor_refill_per_player"] = RUMOR_POINTS_PER_PLAYER
 	data["rumor_destinations"] = build_rumor_destinations()
@@ -376,7 +377,7 @@ GLOBAL_LIST_INIT(contract_issuer_roles, list(
 	var/party_size = max(1, length(available_fellowship_members(user)))
 	for(var/datum/quest/Q as anything in SSquestpool.pool)
 		var/towner_posting = Q.source == QUEST_SOURCE_TOWNER
-		var/can_veteran = !Q.veteran && Q.can_be_veteran()
+		var/can_proclaim = !Q.proclaimed && Q.can_be_proclaimed()
 		var/threat_bands = 0
 		var/foes
 		var/list/foe_options
@@ -386,19 +387,19 @@ GLOBAL_LIST_INIT(contract_issuer_roles, list(
 			if(KQ.can_pick_foes())
 				var/list/choices = KQ.foe_choices()
 				foes = KQ.foe_key(choices)
-				foe_options = KQ.build_foe_options(choices, party_size, can_veteran)
+				foe_options = KQ.build_foe_options(choices, party_size, can_proclaim)
 		var/lapse_minutes = Q.lapses ? max(0, round((Q.get_lapse_time() - world.time) / 600, 1)) : null
 		var/list/size_table
-		var/list/veteran_size_table
+		var/list/proclaimed_size_table
 		if(Q.scales_with_group())
 			size_table = Q.get_size_table()
-			if(can_veteran)
-				veteran_size_table = Q.get_size_table(TRUE)
-		var/veteran_reward
-		if(veteran_size_table)
-			veteran_reward = veteran_size_table["reward"][party_size]
-		else if(can_veteran)
-			veteran_reward = Q.project_veteran_reward(user)
+			if(can_proclaim)
+				proclaimed_size_table = Q.get_size_table(TRUE)
+		var/proclaimed_reward
+		if(proclaimed_size_table)
+			proclaimed_reward = proclaimed_size_table["reward"][party_size]
+		else if(can_proclaim)
+			proclaimed_reward = Q.project_proclaimed_reward(user)
 		listing += list(list(
 			"ref" = REF(Q),
 			"title" = Q.title || "Unnamed Contract",
@@ -409,7 +410,7 @@ GLOBAL_LIST_INIT(contract_issuer_roles, list(
 			"fellowship_reward_rate" = Q.fellowship_reward_rate,
 			"solo_pay_share" = Q.solo_pay_share,
 			"size_table" = size_table,
-			"veteran_size_table" = veteran_size_table,
+			"proclaimed_size_table" = proclaimed_size_table,
 			"deposit" = Q.deposit_amount,
 			"area" = Q.target_spawn_area,
 			"region" = Q.region,
@@ -425,20 +426,20 @@ GLOBAL_LIST_INIT(contract_issuer_roles, list(
 			"is_standing" = Q.source != QUEST_SOURCE_POOL,
 			"required_fellowship_size" = Q.required_fellowship_size,
 			"lapse_minutes" = lapse_minutes,
-			"can_veteran" = can_veteran,
-			"veteran" = Q.veteran,
-			"veteran_reward" = veteran_reward,
-			"veteran_objective" = can_veteran ? Q.get_projected_objective(party_size, TRUE) : null,
+			"can_proclaim" = can_proclaim,
+			"proclaimed" = Q.proclaimed,
+			"proclaimed_reward" = proclaimed_reward,
+			"proclaimed_objective" = can_proclaim ? Q.get_projected_objective(party_size, TRUE) : null,
 			"foes" = foes,
 			"foe_options" = foe_options,
 		))
 	return listing
 
-/obj/structure/roguemachine/contractledger/proc/build_veteran_types()
+/obj/structure/roguemachine/contractledger/proc/build_proclamation_types()
 	. = list()
 	for(var/qtype in GLOB.quest_prototypes)
 		var/datum/quest/proto = GLOB.quest_prototypes[qtype]
-		if(proto.veteran_allowed)
+		if(proto.proclamation_allowed)
 			. += qtype
 
 /obj/structure/roguemachine/contractledger/proc/build_active_listing(mob/user)
@@ -454,7 +455,7 @@ GLOBAL_LIST_INIT(contract_issuer_roles, list(
 			"progress_current" = Q.progress_current,
 			"progress_required" = Q.progress_required,
 			"complete" = Q.complete,
-			"veteran" = Q.veteran,
+			"proclaimed" = Q.proclaimed,
 		))
 	return listing
 
@@ -517,7 +518,7 @@ GLOBAL_LIST_INIT(contract_issuer_roles, list(
 		return TRUE
 	switch(action)
 		if("sign")
-			sign_contract(user, params["ref"], !!text2num("[params["veteran"]]"), params["foes"])
+			sign_contract(user, params["ref"], !!text2num("[params["proclaimed"]]"), params["foes"])
 			return TRUE
 		if("abandon")
 			abandon_by_ref(user, params["ref"])

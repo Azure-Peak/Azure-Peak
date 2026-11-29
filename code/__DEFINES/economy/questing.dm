@@ -114,11 +114,12 @@
 // 2x the threat point value is ideal
 #define QUEST_NOTORIOUS_BOUNTY_THREAT_MULT 2
 
-#define QUEST_VETERAN_THREAT_MULT 1.5
-#define QUEST_VETERAN_THREAT_REWARD_MULT 0.6 // Slightly less efficiency
-#define QUEST_VETERAN_ELITE_BIAS 1
-#define QUEST_VETERAN_RANGED_WEIGHT_MULT 2
-#define QUEST_VETERAN_PAY_MULT (1 + (QUEST_VETERAN_THREAT_MULT - 1) * QUEST_VETERAN_THREAT_REWARD_MULT / QUEST_KILL_THREAT_MULT)
+#define QUEST_PROCLAMATION_THREAT_MULT 1.5
+#define QUEST_PROCLAMATION_THREAT_REWARD_MULT 0.6 // Slightly less efficiency
+#define QUEST_PROCLAMATION_ELITE_BIAS 1
+#define QUEST_PROCLAMATION_RANGED_WEIGHT_MULT 2
+#define QUEST_PROCLAMATION_PAY_MULT (1 + (QUEST_PROCLAMATION_THREAT_MULT - 1) * QUEST_PROCLAMATION_THREAT_REWARD_MULT / QUEST_KILL_THREAT_MULT)
+#define QUEST_PROCLAMATION_HELP "Proclaim you are hunting the foes openly, making more of them come to defeat you but also improving the rewards and the villains ridden off."
 
 // Max mobs for kill request to avoid lagging
 #define QUEST_KILL_MAX_MOBS 20

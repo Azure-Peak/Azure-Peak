@@ -397,9 +397,10 @@ export const QuestScroll = () => {
             />
           )}
 
-          {!!data.veteran && (
+          {!!data.proclaimed && (
             <div style={{ textAlign: 'center', fontStyle: 'italic' }}>
-              Veteran contract: threat increased by {data.veteran_threat_pct}%.
+              Proclaimed contract: threat increased by{' '}
+              {data.proclamation_threat_pct}%.
             </div>
           )}
 

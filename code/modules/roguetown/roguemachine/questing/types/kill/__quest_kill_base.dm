@@ -1,6 +1,6 @@
 /datum/quest/kill
 	abstract_type = /datum/quest/kill
-	veteran_allowed = TRUE
+	proclamation_allowed = TRUE
 	var/tp_budget = 0
 	var/max_region_tp_mult
 	var/min_mobs = 1
@@ -48,7 +48,7 @@
 	announce_to_bearer("<b>The road is safer.</b> This contract drove [bands] band(s) of threat out of the region.")
 
 /datum/quest/kill/proc/bands_to_clear()
-	return round(threat_bands_cleared * fellowship_threat_mult * veteran_threat_mult())
+	return round(threat_bands_cleared * fellowship_threat_mult * proclamation_threat_mult())
 
 /datum/quest/kill/on_first_pop()
 	if(hunt_timer_id || complete)
@@ -269,10 +269,10 @@
 	return "[objective_verb] ~[progress_required] [faction.name_plural]."
 
 /datum/quest/kill/project_objective(extras, missing)
-	if(!kills_count_progress || (!veteran && ((!extras && !missing) || !fellowship_threat_rate)))
+	if(!kills_count_progress || (!proclaimed && ((!extras && !missing) || !fellowship_threat_rate)))
 		return get_objective_text()
 	var/saved_required = progress_required
-	var/scaled = estimate_mob_count(round(tp_budget * group_threat_mult(extras - missing) * veteran_threat_mult()))
+	var/scaled = estimate_mob_count(round(tp_budget * group_threat_mult(extras - missing) * proclamation_threat_mult()))
 	progress_required = missing ? scaled : min(max(scaled, estimate_mob_count() + extras), QUEST_KILL_MAX_MOBS)
 	. = get_objective_text()
 	progress_required = saved_required
@@ -488,11 +488,11 @@
 	reward_amount = calculate_reward(reward_origin_turf, reward_target_turf)
 	return TRUE
 
-/datum/quest/kill/proc/build_foe_options(list/choices, party_size, can_veteran)
+/datum/quest/kill/proc/build_foe_options(list/choices, party_size, can_proclaim)
 	var/datum/quest_faction/held_faction = faction
 	var/held_required = progress_required
 	var/held_title = title
-	var/held_veteran = veteran
+	var/held_proclaimed = proclaimed
 	var/extras = extras_at_size(party_size)
 	var/missing = missing_at_size(party_size)
 	. = list()
@@ -506,10 +506,10 @@
 			title = ""
 			option["title"] = get_title()
 			option["objective"] = project_objective(extras, missing)
-			if(can_veteran)
-				veteran = TRUE
-				option["veteran_objective"] = project_objective(extras, missing)
-				veteran = held_veteran
+			if(can_proclaim)
+				proclaimed = TRUE
+				option["proclaimed_objective"] = project_objective(extras, missing)
+				proclaimed = held_proclaimed
 		. += list(option)
 	faction = held_faction
 	progress_required = held_required
@@ -522,7 +522,7 @@
 	return faction ? faction.average_threat_point() : 0
 
 /datum/quest/kill/proc/scaled_threat_budget(budget = tp_budget)
-	. = round(budget * fellowship_threat_mult * veteran_threat_mult())
+	. = round(budget * fellowship_threat_mult * proclamation_threat_mult())
 	var/max_tp = faction?.max_threat_point()
 	if(max_tp > 0)
 		. = min(., round(QUEST_KILL_MAX_MOBS * max_tp))
@@ -587,16 +587,16 @@
 
 /datum/quest/kill/proc/compose_candidates()
 	var/list/base = faction.mob_types.Copy()
-	if(!veteran)
+	if(!proclaimed)
 		return base
 	var/avg_tp = average_threat_point()
 	var/list/out = list()
 	for(var/path in base)
 		var/weight = base[path]
 		if(avg_tp > 0)
-			weight *= (max(initial_threat_point(path), 1) / avg_tp) ** QUEST_VETERAN_ELITE_BIAS
+			weight *= (max(initial_threat_point(path), 1) / avg_tp) ** QUEST_PROCLAMATION_ELITE_BIAS
 		if(is_ranged_mob_type(path))
-			weight *= QUEST_VETERAN_RANGED_WEIGHT_MULT
+			weight *= QUEST_PROCLAMATION_RANGED_WEIGHT_MULT
 		out[path] = max(1, round(weight))
 	return out
 
@@ -675,7 +675,7 @@
 	return kill_tp_reward(scaled_threat_budget())
 
 /datum/quest/kill/proc/kill_tp_reward(tp)
-	if(!veteran)
+	if(!proclaimed)
 		return tp * QUEST_KILL_THREAT_MULT
-	var/standard_tp = tp / QUEST_VETERAN_THREAT_MULT
-	return standard_tp * QUEST_KILL_THREAT_MULT + (tp - standard_tp) * QUEST_VETERAN_THREAT_REWARD_MULT
+	var/standard_tp = tp / QUEST_PROCLAMATION_THREAT_MULT
+	return standard_tp * QUEST_KILL_THREAT_MULT + (tp - standard_tp) * QUEST_PROCLAMATION_THREAT_REWARD_MULT
