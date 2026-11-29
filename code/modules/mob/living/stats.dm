@@ -53,7 +53,7 @@
 		if("PER")
 			return "PER: improves ranged and spells accuracy, aim speed, trap spotting, tracking, hidden target detection, travel/inspection speed, and some spell identification or avoidance rolls."
 		if("INT")
-			return "INT: improves skill XP and learning gains from crafting, cooking, mining, swimming, climbing, and similar work. Also helps feinting, reduce spell cost and cooldown, knowledge rolls, and some NPC behavior."
+			return "INT: improves skill XP, dream points and learning gains from crafting, cooking, mining, swimming, climbing, and similar work. Also helps feinting, reduce spell cost and cooldown, knowledge rolls, and some NPC behavior."
 		if("CON")
 			return "CON: improves bodypart durability, poison resistance, wound and injury tolerance, endurance, trap delay time, and your ability to withstand force."
 		if("WIL")
