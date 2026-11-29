@@ -97,7 +97,7 @@
 
 /datum/action/cooldown/spell/ferramancy_strike/heavens_hammer
 	name = "Heaven's Hammer"
-	desc = "Heave a conjured maul overhead, then bring it crashing down on the ground before you, leaving any struck reeling and vulnerable. This strike can be defended against, but not parried or dodged.\n\n\
+	desc = "Heave a conjured maul overhead, then bring it crashing down on the ground before you, leaving any struck reeling and vulnerable. These strikes can be stopped by being feinted. This strike can be defended against, but not parried or dodged.\n\n\
 	Deals 40 brute damage and applies Vulnerable to everything in the smash."
 	button_icon_state = "hammer_of_heaven"
 	invocations = list("Malleus Caeli!")
