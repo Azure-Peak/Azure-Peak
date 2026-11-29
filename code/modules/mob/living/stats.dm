@@ -51,7 +51,7 @@
 		if("STR")
 			return "STR: improves melee force, grapples, breaking doors/objects, carrying and heavy work. It also helps draw or reload bows, crossbows, and slings faster."
 		if("PER")
-			return "PER: improves ranged and spells accuracy, aim speed, trap spotting, tracking, hidden target detection, travel/inspection speed, and some spell identification or avoidance rolls."
+			return "PER: improves spells accuracy, bows and slings damage, trap spotting, tracking, hidden target detection, travel/inspection speed, and some spell identification or avoidance rolls."
 		if("INT")
 			return "INT: improves skill XP, dream points and learning gains from crafting, cooking, mining, swimming, climbing, and similar work. Also helps feinting, reduce spell cost and cooldown, knowledge rolls, and some NPC behavior."
 		if("CON")
