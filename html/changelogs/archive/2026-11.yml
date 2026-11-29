@@ -1373,3 +1373,25 @@
   - bugfix: inconsistent sounds looping irregularly
   dopamiin0:
   - bugfix: barter's skill scaling works now
+2026-11-29:
+  BobProductive:
+  - rscadd: You can now "stuff" roaches in zigtrays
+  Ryan180602:
+  - bugfix: add a ckey to a donor item
+  - rscadd: donor item ornate pipe for two ckeys.
+  - rscadd: donor item ornate zig box for all donors.
+  - rscadd: clicking on yourself with a lit smokable takes a drag. 10s cooldown.
+  - bugfix: zigkissing doesn't need same-tile anymore. Adjacency works.
+  - code_imp: Allow for upright and snout sprites for smokables.
+  - bugfix: game prefs bounty select panel doesn't nuke your bounty if you close out
+      of it.
+  - rscadd: lickers get a choice of having a bounty or otherwise.
+  WeNeedMorePhoron:
+  - rscadd: Improved performance of the class tab and character redraw. Report any
+      oddities.
+  - rscadd: Drider spiders are no longer able to pass a table, move through mobs,
+      be picked up, or be fire immune? Their stats has been lowered to be in line
+      with saiga instead of being an upgrade with more speed, more dps, more health,
+      critical damage and fall damage immunity.
+  dopamiin:
+  - qol: tgooeys your lists
