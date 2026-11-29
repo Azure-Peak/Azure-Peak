@@ -393,7 +393,7 @@ SUBSYSTEM_DEF(questpool)
 
 /// Bearer-bond scroll is spawned straight into the Steward's hand. Wave 1 materializes
 /// on first scroll-open, not at issue time — see quest_scroll_blockade.attack_self.
-/datum/controller/subsystem/questpool/proc/issue_blockade_defense_quest(datum/blockade/B, mob/living/carbon/human/steward)
+/datum/controller/subsystem/questpool/proc/issue_blockade_defense_quest(datum/blockade/B, mob/living/carbon/human/steward, veteran = FALSE)
 	if(!B || !steward)
 		return null
 	if(B.has_active_scroll())
@@ -405,7 +405,8 @@ SUBSYSTEM_DEF(questpool)
 	if(!Q)
 		return null
 	Q.blockade_ref = WEAKREF(B)
-	Q.reward_amount = BLOCKADE_SCROLL_REWARD + TR.blockade_travel_fee
+	Q.base_reward = BLOCKADE_SCROLL_REWARD + TR.blockade_travel_fee
+	Q.veteran = veteran && Q.veteran_allowed
 	if(!place_quest(Q, TR))
 		return null
 	var/obj/item/quest_writ/scroll = Q.bind_new_scroll(steward)
@@ -421,7 +422,7 @@ SUBSYSTEM_DEF(questpool)
 /// fellowship's own pledge (is_commission = FALSE, fellowship-gated at issue) or drafted
 /// by the Steward like any defense writ (is_commission = TRUE, fellowship-gated only when
 /// pinned to the ledger).
-/datum/controller/subsystem/questpool/proc/issue_hoard_recovery_request(datum/threat_region/TR, mob/living/carbon/human/requester, is_commission = FALSE)
+/datum/controller/subsystem/questpool/proc/issue_hoard_recovery_request(datum/threat_region/TR, mob/living/carbon/human/requester, is_commission = FALSE, veteran = FALSE)
 	if(!TR || !requester)
 		return null
 	var/fid = SSeconomy.pick_blockade_faction_for(TR)
@@ -431,7 +432,8 @@ SUBSYSTEM_DEF(questpool)
 	if(!Q)
 		return null
 	Q.faction_id = fid
-	Q.reward_amount = BLOCKADE_SCROLL_REWARD + TR.blockade_travel_fee
+	Q.base_reward = BLOCKADE_SCROLL_REWARD + TR.blockade_travel_fee
+	Q.veteran = veteran && Q.veteran_allowed
 	Q.required_fellowship_size = is_commission ? 0 : BLOCKADE_FELLOWSHIP_REQUIREMENT
 	Q.raised_by_fellowship = !is_commission
 	Q.issuer_may_claim = !is_commission

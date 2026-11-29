@@ -2,7 +2,7 @@
 	quest_type = QUEST_BLOCKADE_DEFENSE
 	chronicle_order = QUEST_CHRONICLE_ORDER_BLOCKADE_DEFENSE
 	defense_cost = BLOCKADE_SCROLL_PLEDGE_COST
-	veteran_allowed = FALSE
+	veteran_allowed = TRUE
 	guild_cut_rate = 0
 	charges_deposit = FALSE
 	shows_commission_seal = TRUE
@@ -33,6 +33,7 @@
 	var/current_archetype = BLOCKADE_ARCHETYPE_WARBAND
 	var/opening_archetype = BLOCKADE_ARCHETYPE_WARBAND
 	var/wave_boss_name
+	var/base_reward = 0
 
 /datum/quest/kill/blockade_defense/Destroy()
 	clear_blockade_timers()
@@ -102,7 +103,12 @@
 		data["blockade_timer_seconds"] = round(left / 10)
 
 /datum/quest/kill/blockade_defense/calculate_reward(turf/origin_turf, turf/target_turf)
-	return reward_amount
+	if(is_directive)
+		return 0
+	return round(base_reward * reward_bonus_mult * group_reward_mult(fellowship_extras) * (veteran ? QUEST_VETERAN_PAY_MULT : 1))
+
+/datum/quest/kill/blockade_defense/can_be_veteran()
+	return veteran_allowed && !is_directive
 
 /datum/quest/kill/blockade_defense/lock_fellowship(mob/living/user)
 	return
@@ -158,7 +164,7 @@
 		H.mind.adjust_triumphs(BLOCKADE_CLEAR_OFFICIAL_TRIUMPHS, TRUE, "Blockade cleared ([region_name], official)", "A blockade has been cleared.")
 
 /datum/quest/kill/blockade_defense/compose_candidates()
-	var/list/base = faction.mob_types.Copy()
+	var/list/base = ..()
 	if(current_archetype == BLOCKADE_ARCHETYPE_WARBAND)
 		return base
 	var/favor_expensive = (current_archetype == BLOCKADE_ARCHETYPE_ELITE)

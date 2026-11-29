@@ -43,6 +43,9 @@ type StewardData = {
   blockade_triumph_note: string;
   veteran_types: string[];
   veteran_threat_pct: number;
+  veteran_pay_pct: number;
+  veteran_pay_mult: number;
+  writ_base_pay: Record<string, Record<string, number>>;
 };
 
 type FundingSource = 'pledge' | 'crown' | 'directive';
@@ -210,7 +213,6 @@ const ComposeView = () => {
   const isHoardRecovery = type === HOARD_RECOVERY_TYPE;
   const isWrit = isBlockade || isHoardRecovery;
   const canVeteran =
-    !isWrit &&
     funding !== 'directive' &&
     (data.veteran_types || []).includes(type);
   const useVeteran = canVeteran && veteran;
@@ -237,6 +239,13 @@ const ComposeView = () => {
       ? Math.max(0, scaledCost - data.pledge_balance)
       : 0;
   const topupActive = pledgeShortfall > 0 && crownTopup;
+  const writBasePay =
+    isWrit && region ? data.writ_base_pay?.[type]?.[region] : undefined;
+  const writPay = (asVeteran: boolean) =>
+    Math.round(
+      Math.round((writBasePay ?? 0) * (asVeteran ? data.veteran_pay_mult : 1)) *
+        bonusMult,
+    );
   const costLabel = topupActive
     ? `${coin(scaledCost - pledgeShortfall)} Pledge + ${coin(pledgeShortfall)} Purse`
     : coin(effectiveCost);
@@ -514,9 +523,20 @@ const ComposeView = () => {
               checked={veteran}
               onChange={(e) => setVeteran(e.target.checked)}
             />
-            &nbsp;Increases threat by {data.veteran_threat_pct}% and rewards by
-            that proportionally.
+            &nbsp;Increases threat by {data.veteran_threat_pct}% and pay by up
+            to {data.veteran_pay_pct}%.
           </label>
+        </FormRow>
+      )}
+
+      {typeof writBasePay === 'number' && funding !== 'directive' && (
+        <FormRow label="Reward">
+          <span>
+            {coin(writPay(useVeteran))}
+            {canVeteran && !useVeteran
+              ? ` (${coin(writPay(true))} as Veteran)`
+              : ''}
+          </span>
         </FormRow>
       )}
 

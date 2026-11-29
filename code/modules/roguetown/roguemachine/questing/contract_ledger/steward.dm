@@ -119,6 +119,18 @@
 		out[B.get_name()] = TR ? "[label] ([TR.region_name])" : label
 	return out
 
+/obj/structure/roguemachine/contractledger/proc/build_writ_base_pay()
+	var/list/blockades = list()
+	for(var/datum/blockade/B as anything in GLOB.active_blockades)
+		var/datum/threat_region/TR = B.get_threat_region()
+		blockades[B.get_name()] = BLOCKADE_SCROLL_REWARD + (TR ? TR.blockade_travel_fee : 0)
+	var/list/hoards = list()
+	for(var/datum/threat_region/TR as anything in SSregionthreat.threat_regions)
+		hoards[TR.region_name] = BLOCKADE_SCROLL_REWARD + TR.blockade_travel_fee
+	. = list()
+	.[QUEST_BLOCKADE_DEFENSE] = blockades
+	.[QUEST_HOARD_RECOVERY] = hoards
+
 /obj/structure/roguemachine/contractledger/proc/commission_defense_from_tgui(mob/user, list/params)
 	if(!ishuman(user))
 		return
@@ -271,7 +283,8 @@
 	if(!draw_commission_funds(draws, "Blockade defense scroll ([region_name])"))
 		to_chat(steward, span_warning("The payment didn't go through."))
 		return
-	var/datum/quest/kill/blockade_defense/Q = SSquestpool.issue_blockade_defense_quest(chosen, steward)
+	var/veteran = (params["veteran"] && !is_directive) ? TRUE : FALSE
+	var/datum/quest/kill/blockade_defense/Q = SSquestpool.issue_blockade_defense_quest(chosen, steward, veteran)
 	if(!Q)
 		refund_commission_draws(draws, "Blockade defense scroll refund (issue failure)")
 		SSquestpool.log_event("defense_refund", "landmark failure blockade [region_name] refunded [cost]m")
@@ -281,10 +294,10 @@
 		Q.warrant_consumed = cost
 	var/levy_exempt = apply_commission_terms(Q, params, cost, draws, funding, is_directive, bonus_pay_level, region_name, TRUE)
 	var/bonus_label_text = get_commission_bonus_pay_label(bonus_pay_level)
-	SSquestpool.log_event("defense_issue", "[steward.real_name] commissioned blockade defense on [region_name] (faction [Q.faction_id]) for [cost]m ([funding])[levy_exempt ? " (levy-exempt)" : ""][bonus_label_text ? " ([bonus_label_text])" : ""]")
+	SSquestpool.log_event("defense_issue", "[steward.real_name] commissioned blockade defense on [region_name] (faction [Q.faction_id]) for [cost]m ([funding])[levy_exempt ? " (levy-exempt)" : ""][bonus_label_text ? " ([bonus_label_text])" : ""][Q.veteran ? " (veteran)" : ""]")
 	scom_announce("A blockade defense scroll has been issued for [chosen.get_region_names()][bonus_label_text ? ". It carries [bonus_label_text]" : ""].")
 	var/source_label = commission_source_label(is_directive, draws)
-	to_chat(steward, span_notice("Blockade scroll issued [source_label] and placed in your hand: <b>[Q.get_title()]</b>[levy_exempt ? " - <i>levy exempt</i>" : ""][bonus_label_text ? " - <i>[bonus_label_text]</i>" : ""]."))
+	to_chat(steward, span_notice("Blockade scroll issued [source_label] and placed in your hand: <b>[Q.get_title()]</b>[levy_exempt ? " - <i>levy exempt</i>" : ""][bonus_label_text ? " - <i>[bonus_label_text]</i>" : ""][Q.veteran ? " - <i>veteran</i>" : ""]."))
 
 /obj/structure/roguemachine/contractledger/proc/commission_hoard_recovery(mob/living/carbon/human/steward, list/params, cost, list/draws, funding, is_directive,bonus_pay_level = COMMISSION_BONUS_PAY_NONE, is_alderman_acting = FALSE)
 	var/region_name = params["region"]
@@ -302,7 +315,8 @@
 	if(!draw_commission_funds(draws, "Hoard recovery scroll ([region_name])"))
 		to_chat(steward, span_warning("The payment didn't go through."))
 		return
-	var/datum/quest/kill/blockade_defense/Q = SSquestpool.issue_hoard_recovery_request(TR, steward, TRUE)
+	var/veteran = (params["veteran"] && !is_directive) ? TRUE : FALSE
+	var/datum/quest/kill/blockade_defense/Q = SSquestpool.issue_hoard_recovery_request(TR, steward, TRUE, veteran)
 	if(!Q)
 		refund_commission_draws(draws, "Hoard recovery scroll refund (issue failure)")
 		SSquestpool.log_event("defense_refund", "landmark failure hoard recovery [region_name] refunded [cost]m")
@@ -312,7 +326,7 @@
 		Q.warrant_consumed = cost
 	var/levy_exempt = apply_commission_terms(Q, params, cost, draws, funding, is_directive, bonus_pay_level, region_name, TRUE)
 	var/bonus_label_text = get_commission_bonus_pay_label(bonus_pay_level)
-	SSquestpool.log_event("defense_issue", "[steward.real_name] commissioned hoard recovery on [region_name] (faction [Q.faction_id], hoard [TR.banditry_hoard]) for [cost]m ([funding])[levy_exempt ? " (levy-exempt)" : ""][bonus_label_text ? " ([bonus_label_text])" : ""]")
+	SSquestpool.log_event("defense_issue", "[steward.real_name] commissioned hoard recovery on [region_name] (faction [Q.faction_id], hoard [TR.banditry_hoard]) for [cost]m ([funding])[levy_exempt ? " (levy-exempt)" : ""][bonus_label_text ? " ([bonus_label_text])" : ""][Q.veteran ? " (veteran)" : ""]")
 	scom_announce("A hoard recovery scroll has been issued for [region_name][bonus_label_text ? ". It carries [bonus_label_text]" : ""].")
 	var/source_label = commission_source_label(is_directive, draws)
-	to_chat(steward, span_notice("Hoard recovery scroll issued [source_label] and placed in your hand: <b>[Q.get_title()]</b>[levy_exempt ? " - <i>levy exempt</i>" : ""][bonus_label_text ? " - <i>[bonus_label_text]</i>" : ""]."))
+	to_chat(steward, span_notice("Hoard recovery scroll issued [source_label] and placed in your hand: <b>[Q.get_title()]</b>[levy_exempt ? " - <i>levy exempt</i>" : ""][bonus_label_text ? " - <i>[bonus_label_text]</i>" : ""][Q.veteran ? " - <i>veteran</i>" : ""]."))

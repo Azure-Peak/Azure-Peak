@@ -186,6 +186,7 @@ type ContractLedgerData = {
   quest_claim_lowpop_jobs: string[];
   quest_claim_lowpop_active: BooleanLike;
   veteran_threat_pct: number;
+  veteran_pay_pct: number;
   take_cooldown_remaining: number;
   user_fellowship_size: number;
   user_is_fellowship_leader: BooleanLike;
@@ -778,7 +779,7 @@ const ContractCard = (props: { contract: Contract }) => {
             Veteran
             <Tooltip
               position="top"
-              content={`Increases threat by ${data.veteran_threat_pct}% and rewards by that proportionally.`}
+              content={`Increases threat by ${data.veteran_threat_pct}% and pay by up to ${data.veteran_pay_pct}%.`}
             >
               <Icon name="question-circle" ml={0.4} color="#7a6a4a" />
             </Tooltip>

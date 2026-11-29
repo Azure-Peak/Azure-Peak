@@ -28,6 +28,7 @@ type InnkeeperData = {
   region_scales_by_type: Record<string, Record<string, number>>;
   veteran_types: string[];
   veteran_threat_pct: number;
+  veteran_pay_pct: number;
 };
 
 type DispatchMode = 'board' | 'hands';
@@ -298,8 +299,8 @@ const ComposeView = () => {
               checked={veteran}
               onChange={(e) => setVeteran(e.target.checked)}
             />
-            &nbsp;Increases threat by {data.veteran_threat_pct}% and rewards by
-            that proportionally.
+            &nbsp;Increases threat by {data.veteran_threat_pct}% and pay by up
+            to {data.veteran_pay_pct}%.
           </label>
         </FormRow>
       )}

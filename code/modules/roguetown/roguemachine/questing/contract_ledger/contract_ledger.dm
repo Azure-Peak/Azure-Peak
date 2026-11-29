@@ -175,6 +175,7 @@
 		data["crown_purse_balance"] = SStreasury?.discretionary_fund?.balance || 0
 		add_defense_types(data)
 		data["blockade_region_labels"] = build_blockade_region_labels()
+		data["writ_base_pay"] = build_writ_base_pay()
 		data["defense_log"] = SStreasury.defense_log
 		data["active_writ_regions"] = build_active_writ_regions()
 		refresh_directive_quota()
@@ -206,6 +207,8 @@
 	data["hoard_recovery_hoard_min"] = HOARD_RECOVERY_HOARD_MINIMUM
 	data["townie_gate_minutes"] = CONTRACT_TOWNIE_GATE_TIME / (1 MINUTES)
 	data["veteran_threat_pct"] = round((QUEST_VETERAN_THREAT_MULT - 1) * 100)
+	data["veteran_pay_pct"] = round((QUEST_VETERAN_PAY_MULT - 1) * 100)
+	data["veteran_pay_mult"] = QUEST_VETERAN_PAY_MULT
 	data["fellowship_reward_cap_pct"] = round((QUEST_FELLOWSHIP_REWARD_MULT_CAP - 1) * 100)
 	data["blockade_defender_min"] = BLOCKADE_FELLOWSHIP_REQUIREMENT
 	data["blockade_defender_max"] = QUEST_FELLOWSHIP_SCALE_MAX
