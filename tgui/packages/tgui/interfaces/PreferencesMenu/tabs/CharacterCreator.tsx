@@ -260,6 +260,7 @@ const Sidebar = () => {
                   icon="person-circle-check"
                   onClick={() => act('playerquality')}
                 >
+                  {/* biome-ignore lint/security/noDangerouslySetInnerHtml: text from code */}
                   PQ: <span dangerouslySetInnerHTML={{ __html: pq }} />
                 </Button>
               </Stack.Item>

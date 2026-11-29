@@ -88,7 +88,7 @@
 		var/bounty_faction = saved_bounty.faction || get_bounty_faction_for_employer(saved_bounty.employer)
 		if(!bounty_faction)
 			continue
-		var/display_reason = html_decode(saved_bounty.reason)
+		var/display_reason = UNLINT(html_decode(saved_bounty.reason))
 		display_reason = replacetext(display_reason, "<BR>", "\n")
 		bounties += list(list(
 			"ref" = "\ref[saved_bounty]",

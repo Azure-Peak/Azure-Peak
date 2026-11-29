@@ -253,6 +253,7 @@ const RightPane = (props: {
               {faith.worshippers}
             </LabeledGridList.Item>
             <LabeledGridList.Item>
+              {/* biome-ignore lint/security/noDangerouslySetInnerHtml: text from code */}
               <Box dangerouslySetInnerHTML={{ __html: faith.desc }} />
             </LabeledGridList.Item>
           </LabeledGridList>
@@ -297,6 +298,7 @@ const RightPane = (props: {
               {patron.worshippers}
             </LabeledGridList.Item>
             <LabeledGridList.Item>
+              {/* biome-ignore lint/security/noDangerouslySetInnerHtml: text from code */}
               <Box dangerouslySetInnerHTML={{ __html: patron.desc }} />
             </LabeledGridList.Item>
           </LabeledGridList>
