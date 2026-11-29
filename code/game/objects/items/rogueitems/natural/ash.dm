@@ -33,6 +33,9 @@
 		if(L.m_intent == MOVE_INTENT_RUN)
 			prob2break = 100
 		if(prob(prob2break))
+			if(world.time >= L.mob_timers[MT_CRUSHED_UNDERFOOT] + 30 SECONDS)
+				L.mob_timers[MT_CRUSHED_UNDERFOOT] = world.time
+				L.visible_message(span_warning("[L] scatters [src] underfoot."), span_warning("You scatter [src] underfoot."))
 			qdel(src)
 
 /obj/item/natural/ash/attack_self(mob/living/user)
