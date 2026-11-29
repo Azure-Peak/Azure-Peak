@@ -356,7 +356,12 @@
 	var/mob/living/bearer = quest_receiver_reference?.resolve()
 	var/datum/fellowship/F = bearer?.current_fellowship
 	var/mob/living/party_leader = F?.get_leader()
-	message_admins("[key_name_admin(boss)] has taken over notorious bounty '[boss_name]' at [ADMIN_COORDJMP(boss_turf)] ([region]), fighting a fellowship led by [party_leader ? key_name_admin(party_leader) : "an unknown party"].")
+	var/hunter_text = "an unknown party"
+	if(party_leader)
+		hunter_text = "a fellowship led by [key_name_admin(party_leader)]"
+	else if(bearer)
+		hunter_text = key_name_admin(bearer)
+	message_admins("[key_name_admin(boss)] has taken over notorious bounty '[boss_name]' at [ADMIN_COORDJMP(boss_turf)] ([region]), fighting [hunter_text].")
 	notify_spectators(boss)
 
 /datum/quest/kill/notorious_bounty/proc/notify_spectators(mob/living/boss)
