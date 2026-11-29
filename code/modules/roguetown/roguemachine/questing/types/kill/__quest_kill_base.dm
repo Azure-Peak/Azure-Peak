@@ -29,12 +29,14 @@
 
 /datum/quest/kill/Destroy()
 	clear_hunt_timers()
+	clear_stream_timers()
 	stop_leash_tick()
 	return ..()
 
 /datum/quest/kill/mark_complete()
 	..()
 	clear_hunt_timers()
+	clear_stream_timers()
 	stop_leash_tick()
 	if(threat_bands_cleared <= 0 || !region)
 		return
@@ -51,7 +53,7 @@
 	return round(threat_bands_cleared * proclamation_threat_mult())
 
 /datum/quest/kill/on_first_pop()
-	if(hunt_timer_id || complete)
+	if(streams || hunt_timer_id || complete)
 		return
 	start_leash_tick()
 	start_hunt_timer(hunt_duration)
@@ -150,6 +152,7 @@
 	if(complete || failed)
 		return
 	clear_hunt_timers()
+	clear_stream_timers()
 	failed = TRUE
 	stop_leash_tick()
 	record_contract_stat(src, CONTRACT_STAT_FAILED)
@@ -255,6 +258,12 @@
 
 /datum/quest/kill/populate_scroll_ui_data(list/data)
 	data["armed"] = armed
+	if(streams)
+		var/stream_left = deadline_timer_id ? timeleft(deadline_timer_id) : 0
+		if(stream_left > 0)
+			data["hunt_timer_label"] = "Time to break the [stream_noun]"
+			data["hunt_timer_seconds"] = round(stream_left / 10)
+		return
 	if(!hunt_timer_id)
 		return
 	var/left = timeleft(hunt_timer_id)
@@ -588,7 +597,7 @@
 /datum/quest/kill/proc/compose_candidates()
 	var/list/base = faction.mob_types.Copy()
 	if(!proclaimed)
-		return base
+		return streams ? archetype_weights(base) : base
 	var/avg_tp = average_threat_point()
 	var/list/out = list()
 	for(var/path in base)
@@ -598,7 +607,7 @@
 		if(is_ranged_mob_type(path))
 			weight *= QUEST_PROCLAMATION_RANGED_WEIGHT_MULT
 		out[path] = max(1, round(weight))
-	return out
+	return streams ? archetype_weights(out) : out
 
 /proc/is_ranged_mob_type(mob_path)
 	if(ispath(mob_path, /mob/living/simple_animal/hostile))
@@ -669,6 +678,8 @@
 		result[cheapest_index] = picked
 
 /datum/quest/kill/get_additional_reward(turf/origin_turf, turf/target_turf)
+	if(streams)
+		return kill_tp_reward(stream_threat_budget())
 	if(total_spawned_tp > 0)
 		return kill_tp_reward(total_spawned_tp)
 	// Preview-time estimate: assume we'll spend the full budget.

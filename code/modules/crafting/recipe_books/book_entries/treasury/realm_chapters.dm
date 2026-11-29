@@ -117,9 +117,9 @@
 		<p>A Blockade Scroll may be withdrawn from Your Postings until the fight
 		begins. The fight begins when the holder arrives. More raiders join the
 		fight until their leader charges. Kill the leader and the rest flee. The blockade
-		must be broken within [BLOCKADE_TIMER_DS / 600] minutes. There are warnings
-		at [DisplayTimeText(BLOCKADE_WARN_FIRST)], [DisplayTimeText(BLOCKADE_WARN_SECOND)] and
-		[DisplayTimeText(BLOCKADE_WARN_THIRD)] left.</p>
+		must be broken within [QUEST_STREAM_TIMER_DS / 600] minutes. There are warnings
+		at [DisplayTimeText(QUEST_STREAM_WARN_FIRST)], [DisplayTimeText(QUEST_STREAM_WARN_SECOND)] and
+		[DisplayTimeText(QUEST_STREAM_WARN_THIRD)] left.</p>
 		</div>
 	"}
 

@@ -82,11 +82,10 @@ GLOBAL_LIST_INIT(quest_debug_unissuable_types, list(
 	var/timer_id
 	if(KQ?.armed)
 		timer_label = "Awaiting arrival"
-	if(istype(Q, /datum/quest/kill/blockade_defense))
-		var/datum/quest/kill/blockade_defense/BQ = Q
-		if(BQ.deadline_timer_id)
-			timer_label = BQ.final_wave_started ? "Blockade timeout" : "Blockade timeout (final wave not started)"
-			timer_id = BQ.deadline_timer_id
+	if(KQ?.streams)
+		if(KQ.deadline_timer_id)
+			timer_label = KQ.final_wave_started ? "Stream timeout" : "Stream timeout (final wave not started)"
+			timer_id = KQ.deadline_timer_id
 	else if(get_intermission_timer(Q))
 		timer_label = "Intermission before next wave"
 		timer_id = get_intermission_timer(Q)
@@ -126,30 +125,21 @@ GLOBAL_LIST_INIT(quest_debug_unissuable_types, list(
 		var/atom/A = W.resolve()
 		if(A && !QDELETED(A))
 			return get_turf(A)
-	if(istype(Q, /datum/quest/kill/blockade_defense))
-		var/datum/quest/kill/blockade_defense/BQ = Q
-		var/obj/effect/landmark/quest_spawner/wave_landmark = BQ.wave_landmark_ref?.resolve()
-		if(wave_landmark)
-			return get_turf(wave_landmark)
+	if(istype(Q, /datum/quest/kill))
+		var/datum/quest/kill/KQ = Q
+		var/obj/effect/landmark/quest_spawner/stream_landmark = KQ.stream_landmark_ref?.resolve()
+		if(stream_landmark)
+			return get_turf(stream_landmark)
 	var/obj/effect/landmark/quest_spawner/landmark = Q.pending_landmark_ref?.resolve()
 	return landmark ? get_turf(landmark) : null
 
 /datum/quest_debug_panel/proc/get_intermission_timer(datum/quest/Q)
-	if(istype(Q, /datum/quest/kill/incursion))
-		var/datum/quest/kill/incursion/IQ = Q
-		return IQ.intermission_timer_id
 	if(istype(Q, /datum/quest/kill/recovery/towner))
 		var/datum/quest/kill/recovery/towner/TQ = Q
 		return TQ.intermission_timer_id
 	return null
 
 /datum/quest_debug_panel/proc/skip_timer(datum/quest/Q)
-	if(istype(Q, /datum/quest/kill/incursion))
-		var/datum/quest/kill/incursion/IQ = Q
-		if(IQ.intermission_timer_id)
-			IQ.clear_intermission_timers()
-			IQ.spawn_second_wave()
-			return "admin ended an incursion intermission"
 	if(istype(Q, /datum/quest/kill/recovery/towner))
 		var/datum/quest/kill/recovery/towner/TQ = Q
 		if(TQ.intermission_timer_id)
@@ -160,15 +150,14 @@ GLOBAL_LIST_INIT(quest_debug_unissuable_types, list(
 	if(KQ?.armed)
 		KQ.check_arrival()
 		return "admin forced arrival"
-	if(istype(Q, /datum/quest/kill/blockade_defense))
-		var/datum/quest/kill/blockade_defense/BQ = Q
-		if(BQ.fight_started && !BQ.final_wave_started)
-			BQ.start_final_wave()
-			return "admin started the blockade final wave"
-		if(BQ.deadline_timer_id)
-			BQ.clear_blockade_timers()
-			BQ.on_blockade_timeout()
-			return "admin fired the blockade timeout"
+	if(KQ?.streams)
+		if(KQ.fight_started && !KQ.final_wave_started)
+			KQ.start_final_wave()
+			return "admin started the final wave"
+		if(KQ.deadline_timer_id)
+			KQ.clear_stream_timers()
+			KQ.on_stream_timeout()
+			return "admin fired the stream timeout"
 		return null
 	if(!KQ?.hunt_timer_id)
 		return null
