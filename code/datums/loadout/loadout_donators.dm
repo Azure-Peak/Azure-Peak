@@ -1435,3 +1435,12 @@
 	name = "Donator Item - Ornate Eastern Pipe"
 	path = /obj/item/clothing/mask/cigarette/pipe/donator_eastern
 	ckeywhitelist = list("eldritchlullaby", "ryan180602", "thestripes")
+
+/datum/loadout_item/donator/forgefiendrobe
+	name = "Donator Item - Forgefiend Robes"
+	path = /obj/item/clothing/cloak/forgefiend
+	ckeywhitelist = list("Tamaya")
+
+/datum/loadout_item/donator/universal/forgefiendhood
+	name = "Donator Item - Forgefiend Hood"
+	path = /obj/item/clothing/head/roguetown/roguehood/forgefiend
