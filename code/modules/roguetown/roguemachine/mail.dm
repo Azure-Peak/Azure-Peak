@@ -324,7 +324,11 @@
 	if(!destination)
 		return null
 	for(var/mob/living/carbon/human/H in GLOB.human_list)
-		if(strip_diacritics(H.real_name) == strip_diacritics(destination))
+		if(H.real_name == destination)
+			return H
+	var/plain = strip_diacritics(destination)
+	for(var/mob/living/carbon/human/H in GLOB.human_list)
+		if(strip_diacritics(H.real_name) == plain)
 			return H
 	return null
 
@@ -332,7 +336,11 @@
 	if(!destination)
 		return null
 	for(var/mob/dead/observer/G in GLOB.dead_mob_list)
-		if(G.ckey && strip_diacritics(G.real_name) == strip_diacritics(destination))
+		if(G.ckey && G.real_name == destination)
+			return G
+	var/plain = strip_diacritics(destination)
+	for(var/mob/dead/observer/G in GLOB.dead_mob_list)
+		if(G.ckey && strip_diacritics(G.real_name) == plain)
 			return G
 	return null
 
