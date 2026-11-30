@@ -4,7 +4,7 @@ GLOBAL_LIST_EMPTY(merc_contract_cooldowns)
 GLOBAL_LIST_EMPTY(merc_days_served)
 
 GLOBAL_LIST_INIT(merc_hirer_categories, list(
-	MERC_HIRER_TOWNER = list("label" = "Burghers and Peasants, except the Innkeeper, Tapster and Cook","stipend" = MERC_STIPEND_TOWNER, "payer" = "the Burghers of the realm"),
+	MERC_HIRER_TOWNER = list("label" = "Burghers and Peasants, except the Innkeeper, Tapster, Cook, and members of the ATC","stipend" = MERC_STIPEND_TOWNER, "payer" = "the Burghers of the realm"),
 	MERC_HIRER_OUTLAW = list("label" = "Outlaws", "stipend" = MERC_STIPEND_OUTLAW, "payer" = "a Mysterious Benefactor", "by_mail" = TRUE),
 	MERC_HIRER_INQUISITION = list("label" = "The Inquisition", "stipend" = MERC_STIPEND_INQUISITION, "payer" = "Otava"),
 	MERC_HIRER_UNIVERSITY = list("label" = "The University ([english_list(POLL_LEVY_SCHOLAR_JOBS)])", "stipend" = MERC_STIPEND_UNIVERSITY, "payer" = "the University of Azuria"),
@@ -638,6 +638,7 @@ GLOBAL_LIST_INIT(merc_hirer_categories, list(
 
 /obj/item/merc_contract/proc/rule_lines()
 	. = list()
+	. += "A mercenary cannot hire another mercenary."
 	. += "A mercenary may ask for a daily rate from the hirer. It is held from the hirer's MEISTER account one dae at a time at the start of each dae, and paid at the end of the dae."
 	. += "If the hirer cannot cover the next dae, the mercenary is told and can end the contract immediately without penalty."
 	. += "A mercenary can end their own contract with the \"End Mercenary Contract\" verb once the first dae has passed. They give up their rate and stipend for the dae in progress, but do not have to wait to be hired again."
@@ -854,6 +855,8 @@ GLOBAL_LIST_INIT(merc_hirer_categories, list(
 		return "This contract has already been signed."
 	if(QDELETED(merc) || merc.stat == DEAD)
 		return "[merc_name] is dead or gone."
+	if(is_mercenary_job(hirer))
+		return "A mercenary cannot hire another mercenary."
 	if(get_merc_contract(merc))
 		return "[merc_name] is already hired."
 	var/cooldown = merc_contract_cooldown_left(merc)

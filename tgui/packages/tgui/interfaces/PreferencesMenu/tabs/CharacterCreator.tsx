@@ -16,14 +16,16 @@ import { SubtabAppearance } from './CharacterCreator/subtabs/Appearance';
 import { SubtabClass } from './CharacterCreator/subtabs/Class';
 import { SubtabDescriptors } from './CharacterCreator/subtabs/Descriptors';
 import { SubtabIdentity } from './CharacterCreator/subtabs/Identity';
+import { SubtabPolitics } from './CharacterCreator/subtabs/Politics';
 import { SubtabVillain } from './CharacterCreator/subtabs/Villains';
 
 enum Subtab {
-  IDENTITY = 0,
-  APPEARANCE = 1,
-  DESCRIPTORS = 2,
-  CLASS = 3,
-  VILLAIN = 4,
+  IDENTITY = 'identity',
+  APPEARANCE = 'appearance',
+  DESCRIPTORS = 'descriptors',
+  CLASS = 'class',
+  VILLAIN = 'villain',
+  POLITICS = 'politics',
 }
 
 export const CharacterCreator = () => {
@@ -66,6 +68,13 @@ export const CharacterCreator = () => {
                 onClick={() => setSubtab(Subtab.CLASS)}
               >
                 Class
+              </Tabs.Tab>
+              <Tabs.Tab
+                icon="landmark"
+                selected={subtab === Subtab.POLITICS}
+                onClick={() => setSubtab(Subtab.POLITICS)}
+              >
+                Politics
               </Tabs.Tab>
               <Tabs.Tab
                 icon="skull"
@@ -251,6 +260,7 @@ const Sidebar = () => {
                   icon="person-circle-check"
                   onClick={() => act('playerquality')}
                 >
+                  {/* biome-ignore lint/security/noDangerouslySetInnerHtml: text from code */}
                   PQ: <span dangerouslySetInnerHTML={{ __html: pq }} />
                 </Button>
               </Stack.Item>
@@ -333,5 +343,7 @@ const CharacterCreatorSubtab = (props: { subtab: Subtab }) => {
       return <SubtabClass />;
     case Subtab.VILLAIN:
       return <SubtabVillain />;
+    case Subtab.POLITICS:
+      return <SubtabPolitics />;
   }
 };

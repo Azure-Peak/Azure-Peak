@@ -185,6 +185,7 @@ const RightPane = (props: { species: ConstantSpecies | undefined }) => {
           <Section title="Description">
             <Box
               preserveWhitespace
+              // biome-ignore lint/security/noDangerouslySetInnerHtml: text from code
               dangerouslySetInnerHTML={{ __html: species.desc }}
             />
           </Section>
@@ -194,6 +195,7 @@ const RightPane = (props: { species: ConstantSpecies | undefined }) => {
             <Section title="Bonus Stats">
               <Box
                 preserveWhitespace
+                // biome-ignore lint/security/noDangerouslySetInnerHtml: text from code
                 dangerouslySetInnerHTML={{ __html: species.bonus_stats }}
               />
             </Section>
@@ -204,6 +206,7 @@ const RightPane = (props: { species: ConstantSpecies | undefined }) => {
             <Section title="Bonus Traits">
               <Box
                 preserveWhitespace
+                // biome-ignore lint/security/noDangerouslySetInnerHtml: text from code
                 dangerouslySetInnerHTML={{ __html: species.bonus_traits }}
               />
             </Section>
@@ -214,6 +217,7 @@ const RightPane = (props: { species: ConstantSpecies | undefined }) => {
             <Section title="Mechanics">
               <Box
                 preserveWhitespace
+                // biome-ignore lint/security/noDangerouslySetInnerHtml: text from code
                 dangerouslySetInnerHTML={{
                   __html: (species.mechanics as unknown as string).trim(),
                 }}
@@ -226,6 +230,7 @@ const RightPane = (props: { species: ConstantSpecies | undefined }) => {
             <Section title="Languages">
               <Box
                 preserveWhitespace
+                // biome-ignore lint/security/noDangerouslySetInnerHtml: text from code
                 dangerouslySetInnerHTML={{ __html: species.languages }}
               />
             </Section>

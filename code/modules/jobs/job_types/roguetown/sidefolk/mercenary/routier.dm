@@ -8,7 +8,7 @@
 	class_select_category = CLASS_CAT_OTAVA
 	category_tags = list(CTAG_MERCENARY, CTAG_MERCPARTY_VANGUARD)
 	traits_applied = list(TRAIT_HEAVYARMOR, TRAIT_NOBLE)
-	noble_income = 15
+	noble_rank = NOBLE_RANK_GENTRY
 	cmode_music = 'sound/music/combat_routier.ogg'
 	subclass_stats = list(
 		STATKEY_CON = 4,
@@ -42,7 +42,7 @@
 	H.adjust_blindness(-3)
 	var/classes = list("Sword & Board","Macebearer","Flailman", "Foot Lancer", "Longswordsman", "Armor Stretcher")
 	if(H.mind)
-		var/classchoice = input(H, "Choose your archetypes", "Available archetypes") as anything in classes
+		var/classchoice = tgui_input_list(H, "Choose your archetypes", "Available archetypes", classes)
 		H.set_blindness(0)
 		to_chat(H, span_warning("You are a Knight of Otava, well experienced in the use of your chosen arms."))
 		switch(classchoice)

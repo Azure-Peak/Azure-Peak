@@ -6,17 +6,19 @@
 	added_skills = list(list(/datum/skill/magic/arcane, 1, 6), list(/datum/skill/misc/reading, 1, 6))
 
 /datum/virtue/combat/magical_potential/apply_to_human(mob/living/carbon/human/recipient)
-	if (!recipient.get_skill_level(/datum/skill/magic/arcane))
+	var/was_mage = recipient.get_skill_level(/datum/skill/magic/arcane) > 0
+	if (!was_mage)
 		if (!recipient.mind?.has_spell(/datum/action/cooldown/spell/touch/prestidigitation))
 			recipient.mind?.AddSpell(new /datum/action/cooldown/spell/touch/prestidigitation)
 		ADD_TRAIT(recipient, TRAIT_ARCYNE, TRAIT_GENERIC)
-		add_arcyne_potential_utilities(recipient, (!HAS_TRAIT(recipient, TRAIT_MEDIUMARMOR) && !HAS_TRAIT(recipient, TRAIT_HEAVYARMOR) && !HAS_TRAIT(recipient, TRAIT_DODGEEXPERT) && !HAS_TRAIT(recipient, TRAIT_CRITICAL_RESISTANCE) && !HAS_TRAIT(recipient, TRAIT_BLOOD_RESISTANCE) && !HAS_TRAIT(recipient, TRAIT_NOPAIN) && !HAS_TRAIT(recipient, TRAIT_NOPAINSTUN)) ? 4 : 1)
-	else
-		add_arcyne_potential_utilities(recipient, 4)
+	recipient.invoke_after_loadout(CALLBACK(src, PROC_REF(add_arcyne_potential_utilities), recipient, was_mage))
 
-/datum/virtue/combat/magical_potential/proc/add_arcyne_potential_utilities(mob/living/carbon/human/recipient, amount)
+/datum/virtue/combat/magical_potential/proc/add_arcyne_potential_utilities(mob/living/carbon/human/recipient, was_mage)
 	if(!recipient.mind)
 		return
+	var/amount = 4
+	if(!was_mage && (HAS_TRAIT(recipient, TRAIT_MEDIUMARMOR) || HAS_TRAIT(recipient, TRAIT_HEAVYARMOR) || HAS_TRAIT(recipient, TRAIT_DODGEEXPERT) || HAS_TRAIT(recipient, TRAIT_CRITICAL_RESISTANCE) || HAS_TRAIT(recipient, TRAIT_BLOOD_RESISTANCE) || HAS_TRAIT(recipient, TRAIT_NOPAIN) || HAS_TRAIT(recipient, TRAIT_NOPAINSTUN)))
+		amount = 1
 	if(!LAZYLEN(recipient.mind.mage_aspect_config))
 		recipient.mind.setup_mage_aspects(list("mastery" = FALSE, "major" = 0, "minor" = 0, "utilities" = 0), grant_attunement = FALSE)
 	recipient.mind.mage_aspect_config["utilities"] += amount
@@ -139,7 +141,7 @@
 	name = "Guarded"
 	desc = "I have long kept my true capabilities and vices a secret. Sometimes being deceptively weak can save one's lyfe."
 	ui_fa_icon = "user-secret"
-	custom_text = "Obfuscates information about you from all sorts of effects, including patron abilities & passives, combat information, Assess and other virtues."
+	custom_text = "Obfuscates information about you from all sorts of effects, including patron abilities & passives, combat information, Assess and other virtues. Hides your political faction."
 	added_traits = list(TRAIT_DECEIVING_MEEKNESS)
 
 /datum/virtue/combat/guarded/apply_to_human(mob/living/carbon/human/recipient)
@@ -180,9 +182,17 @@
 /datum/virtue/combat/dualwielder
 	name = "Dual Wielder"
 	desc = "A weapon in each hand, a threat from every angle. Through solitary practice or under the tutelage of masters, I've honed my skill in wielding two weapons at once."
-	custom_text = "You can perform these attacks unarmed as well, though their finishers work a little differently. Journeyman proficiency or higher is still required. Being knocked down or leaving combat mode will reset your combo."
+	custom_text = "You can perform these attacks unarmed as well, though their \
+		finishers work a little differently. Journeyman proficiency or higher \
+		is still required. Being knocked down or leaving combat mode will reset \
+		your combo. You can toggle dual wielding in the Virtue tab and still \
+		use either hand at full strength."
 	ui_fa_icon = "2"
-	added_traits = list(TRAIT_DUALWIELDER)
+	added_traits = list(TRAIT_DUALWIELDER, TRAIT_AMBIDEXTROUS)
+
+/datum/virtue/combat/dualwielder/apply_to_human(mob/living/carbon/human/recipient)
+	. = ..()
+	add_verb(recipient, /mob/living/carbon/human/proc/toggle_dual_wielder)
 
 /datum/virtue/combat/sharp
 	name = "Sentinel of Wits"

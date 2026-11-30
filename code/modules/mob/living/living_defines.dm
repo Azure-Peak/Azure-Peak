@@ -120,8 +120,6 @@
 
 	var/list/implants = null
 
-	var/datum/riding/riding_datum
-
 	var/datum/language/selected_default_language
 
 	var/last_words	//used for database logging
@@ -191,6 +189,8 @@
 
 	var/obj/item/grabbing/r_grab = null
 	var/obj/item/grabbing/l_grab = null
+	/// Keeps the current grab valid while a stair or ladder moves both endpoints.
+	var/atom/movable/z_travel_pull_target
 
 	var/datum/sex_controller/sexcon
 
