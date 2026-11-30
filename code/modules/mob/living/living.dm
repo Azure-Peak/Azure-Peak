@@ -648,21 +648,28 @@
 	var/list/mob_offsets = list()
 
 /mob/living/proc/set_mob_offsets(index, _x = 0, _y = 0)
+	if(index == "pulledby")
+		var/list/previous_offset = mob_offsets[index]
+		if(previous_offset && previous_offset["x"] == _x && previous_offset["y"] == _y)
+			return
+		mob_offsets[index] = list("x" = _x, "y" = _y)
+		update_transform(animate_offsets = TRUE)
+		return
 	if(index)
 		if(mob_offsets[index])
 			reset_offsets(index)
 		mob_offsets[index] = list("x" = _x, "y" = _y)
-//		pixel_x = pixel_x + mob_offsets[index]["x"]
-//		pixel_y = pixel_y + mob_offsets[index]["y"]
 	update_transform()
 
 /mob/living/proc/reset_offsets(index)
-	if(index)
-		if(mob_offsets[index])
-//			animate(src, pixel_x = pixel_x - mob_offsets[index]["x"], pixel_y = pixel_y - mob_offsets[index]["y"], 1)
-//			pixel_x = pixel_x - mob_offsets[index]["x"]
-//			pixel_y = pixel_y - mob_offsets[index]["y"]
-			mob_offsets[index] = null
+	if(index == "pulledby")
+		if(!mob_offsets[index])
+			return
+		mob_offsets[index] = null
+		update_transform(animate_offsets = TRUE)
+		return
+	if(index && mob_offsets[index])
+		mob_offsets[index] = null
 	update_transform()
 
 //mob verbs are a lot faster than object verbs
