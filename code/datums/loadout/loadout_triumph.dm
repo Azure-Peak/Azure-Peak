@@ -138,6 +138,12 @@
 	triumph_cost = 3
 	sort_category = "Triumphs"
 
+/datum/loadout_item/slightlylessflamboyant //it's like the flamboyant hat but less flamboyant because you spent less triumphs on it.
+	name = "Slightly Less Flamboyant Hat"
+	path = /obj/item/clothing/head/roguetown/flamboyant
+	triumph_cost = 3
+	sort_category = "Triumphs"
+
 // -5 TRI
 /datum/loadout_item/triumph_shortsatchel
 	name = "Short Satchel"
