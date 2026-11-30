@@ -107,11 +107,6 @@
 /datum/component/storage/concrete/roguetown/cloak/lord
 	max_w_class = WEIGHT_CLASS_BULKY
 
-/datum/component/storage/concrete/roguetown/mailmaster
-	max_w_class = WEIGHT_CLASS_HUGE
-	screen_max_rows = 10
-	screen_max_columns = 10
-
 /datum/component/storage/concrete/roguetown/bin
 	max_w_class = WEIGHT_CLASS_HUGE
 	screen_max_rows = 8
@@ -314,6 +309,18 @@
 		/obj/item/clothing/mask/cigarette/rollie,
 		/obj/item/flint,
 		))
+
+/datum/component/storage/concrete/roguetown/zig_box/noble
+	screen_max_rows = 2
+	screen_max_columns = 2
+
+/datum/component/storage/concrete/roguetown/zig_box/noble/show_to(mob/M)
+	. = ..()
+	update_icon()
+
+/datum/component/storage/concrete/roguetown/zig_box/noble/hide_from(mob/M)
+	. = ..()
+	update_icon()
 
 /datum/component/storage/concrete/roguetown/zig_bandolier
 	screen_max_rows = 8

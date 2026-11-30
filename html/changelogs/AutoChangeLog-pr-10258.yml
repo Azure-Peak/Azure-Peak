@@ -1,0 +1,4 @@
+author: "Quinalion"
+delete-after: True
+changes:
+  - bugfix: "Cosmetic attachments fall to the ground when a removable hood comes down."

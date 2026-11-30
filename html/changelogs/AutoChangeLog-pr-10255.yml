@@ -1,0 +1,4 @@
+author: "Quinalion"
+delete-after: True
+changes:
+  - qol: "Shift-middle-click an adjacent cart to load items from your tile."

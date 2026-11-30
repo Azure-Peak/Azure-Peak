@@ -15,7 +15,7 @@
 
 	display_order = JDO_SUITOR
 	give_bank_account = 40
-	noble_income = 20
+	noble_rank = NOBLE_RANK_GENTRY
 	min_pq = 5
 	max_pq = null
 	round_contrib_points = 3
@@ -202,7 +202,7 @@
 	"Rapier",
 	"Arming Sword"
 	)
-	var/weapon_choice = input(H, "Choose your weapon.", "ARMS TO INVITE ENVY") as anything in weapons
+	var/weapon_choice = tgui_input_list(H, "Choose your weapon.", "ARMS TO INVITE ENVY", weapons)
 	switch(weapon_choice)
 		if("Sabre")
 			H.put_in_hands(new /obj/item/rogueweapon/sword/sabre/dec)

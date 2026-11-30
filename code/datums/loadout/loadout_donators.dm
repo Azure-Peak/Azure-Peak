@@ -652,6 +652,10 @@
 	name = "Donator Kit - Unorthodoxist Psydonite Helm"
 	path = /obj/item/enchantingkit/ryan_psyhelm
 
+/datum/loadout_item/donator/ryan/ogremask
+	name = "Donator Kit - Snouted Ogre Mask"
+	path = /obj/item/enchantingkit/ryan_ogremask
+
 /datum/loadout_item/donator/ryan/naginata
 	name = "Donator Kit - +5 Common Profane Naginata"
 	path = /obj/item/enchantingkit/weapon/ryan_naginata
@@ -1393,6 +1397,10 @@
 	name = "Elixir - Dominion Cestus"
 	path = /obj/item/enchantingkit/dominion_cestus
 
+/datum/loadout_item/donator/universal/noblezigbox
+	name = "Gift - Ornate Zigbox"
+	path = /obj/item/storage/belt/rogue/pouch/zigarrete/noble
+
 /datum/loadout_item/donator/rosy/bluelily
 	name = "Donator Item - Tufted Blue-lily"
 	path = /obj/item/clothing/head/roguetown/decoration/bluelily
@@ -1412,3 +1420,18 @@
 	name = "Donator Item - Ceremonial Lunar Muzzle"
 	path = /obj/item/clothing/mask/rogue/lunarmuzzle
 	ckeywhitelist = list("clemtheduck", "persephoneq")
+
+/datum/loadout_item/donator/bloakplate
+	name = "Donator kit - Woad Blessed Cuirass"
+	path = /obj/item/enchantingkit/bloakplate
+	ckeywhitelist = list("koruu", "gabopwn", "dakken12")
+
+/datum/loadout_item/donator/bloakhelm
+	name = "Donator kit - Woad Blessed Barbute"
+	path = /obj/item/enchantingkit/bloakbarbute
+	ckeywhitelist = list("koruu", "gabopwn", "dakken12")
+
+/datum/loadout_item/donator/easternpipe
+	name = "Donator Item - Ornate Eastern Pipe"
+	path = /obj/item/clothing/mask/cigarette/pipe/donator_eastern
+	ckeywhitelist = list("eldritchlullaby", "ryan180602", "thestripes")

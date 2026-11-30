@@ -1,0 +1,4 @@
+author: "Ryan180602"
+delete-after: True
+changes:
+  - bugfix: "brings tug of war back to intent by not making it drop your victim's weapons on successful connect."

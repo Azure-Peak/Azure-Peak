@@ -88,6 +88,7 @@ export const GrimoireUtilitiesDetail = ({
           {spell.desc && (
             <div
               className="AspectPicker__spell-desc"
+              // biome-ignore lint/security/noDangerouslySetInnerHtml: text from code
               dangerouslySetInnerHTML={{ __html: spell.desc }}
             />
           )}
