@@ -163,7 +163,7 @@
 			else
 				suffix = ""
 
-			word = html_decode(word)
+			word = UNLINT(html_decode(word))
 
 			if(LOWER_TEXT(word) in common_words)
 				new_message += word + suffix

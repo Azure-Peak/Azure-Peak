@@ -1,0 +1,4 @@
+author: "WeNeedMorePhoron"
+delete-after: True
+changes:
+  - rscadd: "Feinting someone channelling a yellow / red spell guarantee a vulnerable + cancel. This also applies to ferramantic / telegraphed strikes like Macebearer or Ferramantic attacks."

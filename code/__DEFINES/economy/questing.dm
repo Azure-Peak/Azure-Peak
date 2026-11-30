@@ -63,6 +63,7 @@
 #define TOWNER_FUNDER_PERSONAL "personal"
 #define TOWNER_FUNDER_CROWN "crown"
 #define TOWNER_FUNDER_COMPANY "company"
+#define TOWNER_FUNDER_PLEDGE "pledge"
 
 #define TOWNER_MAX_ACTIVE_POSTINGS 5
 
@@ -271,11 +272,15 @@
 #define NOTORIOUS_BOUNTY_PROX_RANGE 35
 
 #define NOTORIOUS_BOUNTY_HUNT_TIMER (12 MINUTES)
-#define NOTORIOUS_BOUNTY_LEASH_RANGE 40
+#define NOTORIOUS_BOUNTY_LEASH_RANGE 21 // 3 screens
+#define NOTORIOUS_BOUNTY_DRAW_IN_RANGE (NOTORIOUS_BOUNTY_LEASH_RANGE + 9)
+#define NOTORIOUS_BOUNTY_GROUND_TICK (2 SECONDS)
+#define BATTLEGROUND_LEASH_MESSAGE_COOLDOWN (3 SECONDS)
 #define NOTORIOUS_BOUNTY_HUNT_TICK (10 SECONDS)
 #define NOTORIOUS_BOUNTY_PARTY_DOWN_GRACE (20 SECONDS)
 #define NOTORIOUS_BOUNTY_GOON_CAP 3
-#define NOTORIOUS_BOUNTY_ESCORT_TP_PER_EXTRA (QUEST_FELLOWSHIP_THREAT_PER_EXTRA_HARD * QUEST_TP_BUDGET_RAID)
+#define NOTORIOUS_BOUNTY_ESCORT_TP_PER_EXTRA 40
+#define NOTORIOUS_BOUNTY_ESCORT_CAP_PER_EXTRA 1
 // Extra goons compensate when no ghost answers the poll and the boss stays an NPC.
 #define NOTORIOUS_BOUNTY_REINFORCE_TP 140
 #define NOTORIOUS_BOUNTY_REINFORCE_CAP 7
@@ -394,7 +399,6 @@
 #define MERC_CONTRACT_MEDAL_DAYS 2
 #define MERC_CONTRACT_MEDAL_TRIUMPHS 3
 
-// Cuts out the most egregious case of a Mercenary abusing contract with stipended role to print free money, by requiring them to be present with their hirer for 1/3 of the day to receive the stipend.
-#define MERC_CONTRACT_PRESENCE_INTERVAL (30 SECONDS)
-#define MERC_CONTRACT_PRESENCE_RANGE 14
-#define MERC_CONTRACT_PRESENCE_SHARE (1/3)
+#define MERC_CONTRACT_HOLD_RETRY_INTERVAL (30 SECONDS)
+
+#define MERC_CONTRACT_OOC_NOTE_LINE "OOC Note: Abusing this, such as making phony contracts with a friend and then not doing anything actually for them but just to benefit from the free stipend, will result in actions including but not limited to jobban."

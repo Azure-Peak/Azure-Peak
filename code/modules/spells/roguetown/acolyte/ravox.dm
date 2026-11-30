@@ -268,7 +268,8 @@
 
 	caught.throw_at(firer, pull_distance, 1, caught, FALSE)
 	caught.OffBalance(2 SECONDS)
-	caught.Stun(1 SECONDS)
+	caught.Immobilize(1 SECONDS)
+	caught.changeNext_move(1 SECONDS)
 	caught.visible_message(span_warning("The chain snaps taut and hauls [caught] in!"), span_userdanger("The chain bites into me and drags me forward!"))
 
 /datum/action/cooldown/spell/ravox/trial
