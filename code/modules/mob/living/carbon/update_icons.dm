@@ -14,7 +14,6 @@
 			animate_posture = FALSE
 		else
 			new_transform.TurnTo(lying_prev, lying)
-		lying_prev = lying
 
 	var/size_changed = resize != RESIZE_DEFAULT_SIZE
 	if(size_changed)
@@ -28,8 +27,18 @@
 		if(posture_changed || size_changed || !(movement_type & FLOATING))
 			target_y = get_standard_pixel_y_offset(lying)
 
-	if(animate_posture)
-		animate(src, transform = new_transform, pixel_x = target_x, pixel_y = target_y, time = 0.2 SECONDS, easing = SINE_EASING | EASE_IN | EASE_OUT, flags = ANIMATION_PARALLEL, tag = "posture")
+	if(animate_posture && lying)
+		if(!buckled && (dir & (EAST | WEST)))
+			setDir(SOUTH)
+		animate(src, transform = new_transform, pixel_x = target_x, pixel_y = target_y, time = 0.2 SECONDS, easing = SINE_EASING, tag = "posture")
+	else if(animate_posture)
+		var/rise_angle = 22.5
+		if(lying_prev > 180)
+			rise_angle = -rise_angle
+		var/matrix/near_upright = matrix(new_transform)
+		near_upright.Turn(rise_angle)
+		animate(src, transform = near_upright, pixel_x = target_x, pixel_y = target_y, time = 0.15 SECONDS, easing = SINE_EASING | EASE_IN, tag = "posture")
+		animate(transform = new_transform, time = 0.05 SECONDS, easing = SINE_EASING | EASE_OUT)
 	else if(posture_changed || size_changed)
 		animate(src, tag = "posture")
 		transform = new_transform
@@ -42,6 +51,8 @@
 			pixel_x = target_x
 			pixel_y = target_y
 
+	if(posture_changed)
+		lying_prev = lying
 	if(posture_changed || size_changed)
 		setMovetype(movement_type & ~FLOATING)
 		update_vision_cone()
