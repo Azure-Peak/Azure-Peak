@@ -1,13 +1,12 @@
 /obj/item/rogueweapon/whip
-	force = 21
-	possible_item_intents = list(/datum/intent/whip/lash, /datum/intent/whip/crack, /datum/intent/whip/punish)
 	name = "whip"
 	desc = "A leather whip, tipped with a flintknapped stone. Though intended to shepherd \
 	unruly livestock, the tip's jagged points also suffice at leaving assailants with horrific lacerations."
 	icon_state = "whip"
 	icon = 'icons/roguetown/weapons/whips32.dmi'
+	force = 21
+	possible_item_intents = list(/datum/intent/whip/lash, /datum/intent/whip/crack, /datum/intent/whip/punish)
 	sharpness = IS_BLUNT
-	//dropshrink = 0.75
 	wlength = WLENGTH_GREAT // It has a 3 reach attack.
 	w_class = WEIGHT_CLASS_NORMAL
 	slot_flags = ITEM_SLOT_HIP | ITEM_SLOT_BELT
@@ -34,75 +33,6 @@
 //////////////////////////
 // INTENTS!				//
 //////////////////////////
-
-//Lash = default, can't dismember, so more range and some pen.
-/datum/intent/whip/lash
-	name = "lash"
-	desc = "Lash the whip against a target from afar. </br>Uniquely deals lashing wounds, which inflicts tremendous blood loss and pain onto the target."
-	blade_class = BCLASS_LASHING
-	attack_verb = list("lashes", "cracks")
-	hitsound = list('sound/combat/hits/blunt/flailhit.ogg')
-	chargetime = 0
-	recovery = 7
-	penfactor = PEN_LIGHT
-	reach = 3
-	icon_state = "inlash"
-	item_d_type = "slash"
-
-//Exclusive variant to whips with alloyed tips and high Strength requirements. On par with a traditional lash, but can dismember from afar.
-/datum/intent/whip/lash/master
-	name = "lash with dismembering force"
-	desc = "Lash the whip against a target from afar, leveraging your strength to lash their limbs apart. </br>Critical hits can uniquely dismember limbs and cause disembowelements."
-	blade_class = BCLASS_CUT
-	attack_verb = list("deftly lashes", "sharply cracks")
-
-//Crack = cut damage, can dismember, so lower range.
-/datum/intent/whip/crack
-	name = "crack"
-	desc = "Crack the whip's tip against a target, leaving terrible cuts in its wake. </br>Cracking can uniquely dismember limbs and cause disembowelments."
-	blade_class = BCLASS_CUT				//Lets you dismember
-	attack_verb = list("cracks", "strikes") //something something dwarf fotresss
-	hitsound = list('sound/combat/hits/blunt/flailhit.ogg')
-	chargetime = 0
-	recovery = 10
-	damfactor = 1.1
-	penfactor = PEN_LIGHT
-	reach = 2
-	icon_state = "incrack"
-	item_d_type = "slash"
-
-//Bludgeon = Sidegrade of the Crack that functions like a ranged mace. Unique to the Nagaika, or the Steppsman's whip.
-/datum/intent/whip/crack/blunt
-	name = "bludgeon"
-	desc = "Wind up and deliver a powerful strike with the reinforced tip of your whip, shortening your reach but increasing the power. </br>Strikes deliver powerful blunt damage, lacking any cutting power but increasing damage against integrity."
-	blade_class = BCLASS_BLUNT
-	penfactor = PEN_NONE
-	recovery = 6
-	reach = 2			//Less range than a normal whip by 1 compared to crack.
-	icon_state = "instrike"
-	item_d_type = "blunt"
-	intent_intdamage_factor = BLUNT_DEFAULT_INT_DAMAGEFACTOR
-/datum/intent/flail/smash/ranged/psywhip
-	name = "Meteor Strike"
-	desc = "Swing the weight of your whip around your body, using the angular momentum to deliver a devastating strike, propelling your enemy back and savaging them at the same time."
-	chargedrain = 0 //The charge time is indicative of a warmup, not a hold.
-	chargedloop = /datum/looping_sound/flailswing
-	keep_looping = FALSE
-
-//Punish = Non-lethal sorta damage.
-/datum/intent/whip/punish
-	name = "punish"
-	desc = "Lash the whip against a target from afar. </br>Uniquely deals lashing wounds, which inflicts tremendous pain onto the target."
-	blade_class = BCLASS_PUNISH
-	attack_verb = list("lashes", "cracks")
-	hitsound = list('sound/combat/hits/blunt/flailhit.ogg')
-	chargetime = 0
-	recovery = 5
-	damfactor = 1.2							//No range, gets bonus damage - using this even on weak SHOULD let you get perma-scars then.
-	penfactor = PEN_NONE		//No pen cus punishment intent.
-	reach = 1								//No range, cus not meant to be a flat-out combat intent.
-	icon_state = "inpunish"
-	item_d_type = "slash"
 
 ///////////////////
 // UNIQUE WHIPS! //

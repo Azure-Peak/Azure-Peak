@@ -1,11 +1,12 @@
+// Threshers.
 /obj/item/rogueweapon/thresher
+	name = "thresher"
+	desc = "A soilson's lyfeline, chiseled into a studded halflog that's tethered to a staff. It crushes produce into seeds, turns stalks into food, and melds the skulls of thieves into powdery debris."
+	icon_state = "flail"
 	force = 10
 	force_wielded = 15
 	possible_item_intents = list(MACE_STRIKE)
 	gripped_intents = list(/datum/intent/flail/thresh, /datum/intent/flail/smash, MACE_STRIKE)
-	name = "thresher"
-	desc = "A soilson's lyfeline, chiseled into a studded halflog that's tethered to a staff. It crushes produce into seeds, turns stalks into food, and melds the skulls of thieves into powdery debris."
-	icon_state = "flail"
 	icon = 'icons/roguetown/weapons/tools.dmi'
 	item_state = "mace_greyscale"
 	lefthand_file = 'icons/mob/inhands/weapons/melee_lefthand.dmi'
@@ -20,16 +21,6 @@
 	swingsound = BLUNTWOOSH_LARGE
 	is_tool = TRUE
 
-/datum/intent/flail/thresh
-	name = "thresh"
-	desc = "Throttle stalks into fiber-and-food with a swift blow."
-	icon_state = "inthresh"
-	chargetime = 0
-	noaa = TRUE
-	candodge = FALSE
-	misscost = 0
-	no_attack = TRUE
-
 /obj/item/rogueweapon/thresher/get_mechanics_examine(mob/user)
 	. = ..()
 	. += span_notice("Left-click a piece of produce with the 'STRIKE' intent to mash it into seeds, which can be used to plant more crops.")
@@ -42,6 +33,16 @@
 			if("gen") return list("shrink" = 0.7,"sx" = -9,"sy" = 0,"nx" = 10,"ny" = 1,"wx" = -5,"wy" = 0,"ex" = 2,"ey" = 0,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0,"nturn" = -15,"sturn" = 12,"wturn" = 0,"eturn" = 354,"nflip" = 0,"sflip" = 8,"wflip" = 8,"eflip" = 0)
 			if("wielded") return list("shrink" = 0.8,"sx" = 4,"sy" = -8,"nx" = -3,"ny" = -9,"wx" = -2,"wy" = -6,"ex" = 7,"ey" = -7,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0,"nturn" = 0,"sturn" = -6,"wturn" = 7,"eturn" = -21,"nflip" = 8,"sflip" = 0,"wflip" = 8,"eflip" = 0)
 			if("onbelt") return list("shrink" = 0.7,"sx" = 5,"sy" = 2,"nx" = -1,"ny" = 2,"wx" = 0,"wy" = 4,"ex" = 1,"ey" = 3,"nturn" = 0,"sturn" = 0,"wturn" = 0,"eturn" = 0,"nflip" = 8,"sflip" = 0,"wflip" = 8,"eflip" = 0,"northabove" = 1,"southabove" = 0,"eastabove" = 0,"westabove" = 0)
+
+/datum/intent/flail/thresh
+	name = "thresh"
+	desc = "Throttle stalks into fiber-and-food with a swift blow."
+	icon_state = "inthresh"
+	chargetime = 0
+	noaa = TRUE
+	candodge = FALSE
+	misscost = 0
+	no_attack = TRUE
 
 /obj/item/rogueweapon/afterattack(obj/target, mob/user, proximity)
 	if(user.used_intent.type == /datum/intent/flail/thresh)
@@ -86,12 +87,13 @@
 	smeltresult = /obj/item/ingot/blacksteel
 	max_integrity = 500
 
+// Sickles.
 /obj/item/rogueweapon/sickle
-	force = 10
-	possible_item_intents = list(DAGGER_CUT)
 	name = "sickle"
 	desc = "Rusted blade, worn handle, symbol of toil."
 	icon_state = "sickle"
+	force = 10
+	possible_item_intents = list(DAGGER_CUT)
 	icon = 'icons/roguetown/weapons/tools.dmi'
 	item_state = "crysknife"
 	lefthand_file = 'icons/mob/inhands/weapons/swords_lefthand.dmi'
@@ -144,6 +146,7 @@
 	max_integrity = 450
 	max_blade_int = 450
 
+// Hoes.
 /obj/item/rogueweapon/hoe
 	force = 10
 	force_wielded = 15
@@ -165,50 +168,6 @@
 	hoe_damage = null //the durability damage received for every work cycle
 	work_time = 3 SECONDS // the time it takes to make new soil or till soil
 	is_tool = TRUE
-
-/obj/item/rogueweapon/hoe/aalloy
-	name = "decrepit hoe"
-	desc = "Food is what cultivates lyfe; and without lyfe, there would be nothing left. At least, that is what His children would want you to believe."
-	icon_state = "ahoe"
-	smeltresult = /obj/item/ingot/aalloy
-	color = "#bb9696"
-
-/obj/item/rogueweapon/hoe/copper
-	name = "copper hoe"
-	icon_state = "choe"
-	smeltresult = /obj/item/ingot/copper
-
-/obj/item/rogueweapon/hoe/bronze
-	force = 15
-	force_wielded = 20
-	name = "bronze hoe"
-	desc = "Till the soil, so that it may receive your seed. Alongside the sickle and thresher, it forms the holy trinity of agriculturality. Don't ask about the pitchfork."
-	icon_state = "bronzehoe"
-	smeltresult = /obj/item/ingot/bronze
-	max_integrity = 300
-
-/obj/item/rogueweapon/hoe/blacksteel
-	force = 20
-	force_wielded = 25
-	name = "blacksteel hoe"
-	desc = "Wasting such valuable alloys on a dirty hoe? Shame, shame, shame! At least it can till the soil like a dagger-through-butter."
-	icon_state = "blacksteelhoe"
-	smeltresult = /obj/item/ingot/blacksteel
-	max_integrity = 500
-
-/obj/item/rogueweapon/hoe/stone
-	force = 7
-	force_wielded = 12
-	name = "stone hoe"
-	desc = "A makeshift hoe made out of stone, aeons late to the art of cultivation."
-	icon_state = "stonehoe"
-	//dropshrink = 0.8
-	smeltresult = null
-	anvilrepair = null
-	max_integrity = 100
-	hoe_damage = 25
-	work_time = 15 SECONDS
-	anvilrepair = /datum/skill/craft/crafting
 
 /obj/item/rogueweapon/hoe/get_mechanics_examine(mob/user)
 	. = ..()
@@ -310,33 +269,57 @@
 	candodge = FALSE
 	misscost = 0
 
-/*
-//make this attack_turf instead
-/obj/item/rogueweapon/hoe/afterattack(obj/target, mob/user, proximity)
-	if((!proximity) || (!wielded))
-		return ..()
+/obj/item/rogueweapon/hoe/stone
+	name = "stone hoe"
+	desc = "A makeshift hoe made out of stone, aeons late to the art of cultivation."
+	icon_state = "stonehoe"
+	force = 7
+	force_wielded = 12
+	smeltresult = null
+	anvilrepair = null
+	max_integrity = 100
+	hoe_damage = 25
+	work_time = 15 SECONDS
+	anvilrepair = /datum/skill/craft/crafting
 
-	if(istype(target, /turf/open/floor/rogue/dirt))
-		var/obj/machinery/crop/R = locate() in target
-		if(R)
-			to_chat(user,span_warning("There's already a mound here."))
-			return
-		if(prob(10)) //ROGTODO make this farming skill based maybe a stat too
-			user.visible_message(span_notice("[user] tills the soil!"), \
-								span_notice("I till the soil."))
-			new /obj/machinery/crop(target)
-		else
-			to_chat(user,span_warning("I till the soil."))
-		return
-	..()
-*/
+/obj/item/rogueweapon/hoe/copper
+	name = "copper hoe"
+	icon_state = "choe"
+	smeltresult = /obj/item/ingot/copper
+
+/obj/item/rogueweapon/hoe/bronze
+	name = "bronze hoe"
+	desc = "Till the soil, so that it may receive your seed. Alongside the sickle and thresher, it forms the holy trinity of agriculturality. Don't ask about the pitchfork."
+	force = 15
+	force_wielded = 20
+	icon_state = "bronzehoe"
+	smeltresult = /obj/item/ingot/bronze
+	max_integrity = 300
+
+/obj/item/rogueweapon/hoe/aalloy
+	name = "decrepit hoe"
+	desc = "Food is what cultivates lyfe; and without lyfe, there would be nothing left. At least, that is what His children would want you to believe."
+	icon_state = "ahoe"
+	smeltresult = /obj/item/ingot/aalloy
+	color = "#bb9696"
+
+/obj/item/rogueweapon/hoe/blacksteel
+	name = "blacksteel hoe"
+	desc = "Wasting such valuable alloys on a dirty hoe? Shame, shame, shame! At least it can till the soil like a dagger-through-butter."
+	force = 20
+	force_wielded = 25
+	icon_state = "blacksteelhoe"
+	smeltresult = /obj/item/ingot/blacksteel
+	max_integrity = 500
+
+// Pitchforks.
 /obj/item/rogueweapon/pitchfork
+	name = "pitchfork"
+	desc = "A thrice-pronged staff that scoops crops, nitesoil, and refuse without further dirtying one's hands. It pairs quite nicely with a lit torch, whenever the need to hunt vile creechers and lords arises."
 	force = 10
 	force_wielded = 15
 	possible_item_intents = list(SPEAR_BASH)
 	gripped_intents = list(DUMP_INTENT, SPEAR_BASH, SPEAR_THRUST)
-	name = "pitchfork"
-	desc = "A thrice-pronged staff that scoops crops, nitesoil, and refuse without further dirtying one's hands. It pairs quite nicely with a lit torch, whenever the need to hunt vile creechers and lords arises."
 	icon_state = "pitchfork"
 	icon = 'icons/roguetown/weapons/tools.dmi'
 	item_state = "pitchfork"
@@ -365,36 +348,6 @@
 			if("gen") return list("shrink" = 0.7,"sx" = -9,"sy" = 2,"nx" = 10,"ny" = 2,"wx" = -6,"wy" = 1,"ex" = 3,"ey" = 1,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0,"nturn" = -15,"sturn" = 12,"wturn" = 0,"eturn" = 354,"nflip" = 0,"sflip" = 8,"wflip" = 8,"eflip" = 0)
 			if("wielded") return list("shrink" = 0.8,"sx" = 7,"sy" = -3,"nx" = -6,"ny" = -2,"wx" = -3,"wy" = -2,"ex" = 7,"ey" = -2,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0,"nturn" = -38,"sturn" = 39,"wturn" = -35,"eturn" = 27,"nflip" = 8,"sflip" = 0,"wflip" = 8,"eflip" = 0)
 			if("onback") return list("shrink" = 0.7,"sx" = 1,"sy" = 3,"nx" = -1,"ny" = 3,"wx" = 4,"wy" = 3,"ex" = -3,"ey" = 3,"nturn" = 0,"sturn" = 0,"wturn" = 0,"eturn" = 0,"nflip" = 8,"sflip" = 0,"wflip" = 0,"eflip" = 8,"northabove" = 1,"southabove" = 0,"eastabove" = 0,"westabove" = 0)
-
-/obj/item/rogueweapon/pitchfork/aalloy
-	name = "decrepit pitchfork"
-	desc = "Do not fault the layman for fearing Her disciples, nor for driving them out of the villages with pitchforks-and-torches. They, too, will come to see the blessings of Zizo, all in due tyme."
-	icon_state = "apitchfork"
-	smeltresult = /obj/item/ingot/aalloy
-	color = "#bb9696"
-
-/obj/item/rogueweapon/pitchfork/bronze
-	force = 15
-	force_wielded = 20
-	name = "bronze pitchfork"
-	desc = "'Ah, there you are! I tell you, the others simply do not appreciate the labors I pull to keep their hands clean. I'd like to see a hoe try to scoop a whole cart's worth of wheat on its own - see how that fares!'"
-	icon_state = "bronzepitchfork"
-	smeltresult = /obj/item/ingot/bronze
-	max_integrity = 300
-
-/obj/item/rogueweapon/pitchfork/blacksteel
-	force = 20
-	force_wielded = 25
-	name = "blacksteel pitchfork"
-	desc = "You're either the richest peasant in all of Psydonia, or the poorest noble."
-	icon_state = "blacksteelpitchfork"
-	smeltresult = /obj/item/ingot/blacksteel
-	max_integrity = 500
-
-/obj/item/rogueweapon/pitchfork/copper
-	name = "copper pitchfork"
-	icon_state = "cpitchfork"
-	smeltresult = /obj/item/ingot/copper
 
 /datum/intent/pforkdump
 	name = "scoop"
@@ -435,3 +388,115 @@
 	else
 		icon_state = initial(icon_state)
 	..()
+
+/*
+//make this attack_turf instead
+/obj/item/rogueweapon/hoe/afterattack(obj/target, mob/user, proximity)
+	if((!proximity) || (!wielded))
+		return ..()
+
+	if(istype(target, /turf/open/floor/rogue/dirt))
+		var/obj/machinery/crop/R = locate() in target
+		if(R)
+			to_chat(user,span_warning("There's already a mound here."))
+			return
+		if(prob(10)) //ROGTODO make this farming skill based maybe a stat too
+			user.visible_message(span_notice("[user] tills the soil!"), \
+								span_notice("I till the soil."))
+			new /obj/machinery/crop(target)
+		else
+			to_chat(user,span_warning("I till the soil."))
+		return
+	..()
+*/
+
+
+/obj/item/rogueweapon/pitchfork/copper
+	name = "copper pitchfork"
+	icon_state = "cpitchfork"
+	smeltresult = /obj/item/ingot/copper
+
+/obj/item/rogueweapon/pitchfork/bronze
+	name = "bronze pitchfork"
+	desc = "'Ah, there you are! I tell you, the others simply do not appreciate the labors I pull to keep their hands clean. I'd like to see a hoe try to scoop a whole cart's worth of wheat on its own - see how that fares!'"
+	icon_state = "bronzepitchfork"
+	force = 15
+	force_wielded = 20
+	smeltresult = /obj/item/ingot/bronze
+	max_integrity = 300
+
+/obj/item/rogueweapon/pitchfork/aalloy
+	name = "decrepit pitchfork"
+	desc = "Do not fault the layman for fearing Her disciples, nor for driving them out of the villages with pitchforks-and-torches. They, too, will come to see the blessings of Zizo, all in due tyme."
+	icon_state = "apitchfork"
+	smeltresult = /obj/item/ingot/aalloy
+	color = "#bb9696"
+
+/obj/item/rogueweapon/pitchfork/blacksteel
+	name = "blacksteel pitchfork"
+	desc = "You're either the richest peasant in all of Psydonia, or the poorest noble."
+	icon_state = "blacksteelpitchfork"
+	force = 20
+	force_wielded = 25
+	smeltresult = /obj/item/ingot/blacksteel
+	max_integrity = 500
+
+// Scythes.
+/obj/item/rogueweapon/scythe
+	name = "scythe"
+	desc = "The bane of fields, the trimmer of grass, the harvester of wheat, and - depending on who you ask - the shepherd of souls to the afterlyfe."
+	icon_state = "peasantscythe"
+	icon = 'icons/roguetown/weapons/polearms64.dmi'
+	force = 15
+	force_wielded = 25
+	possible_item_intents = list(SPEAR_BASH)
+	gripped_intents = list(/datum/intent/spear/cut/scythe, SPEAR_BASH, MACE_STRIKE)
+	pixel_y = -16
+	pixel_x = -16
+	inhand_x_dimension = 64
+	inhand_y_dimension = 64
+	bigboy = TRUE
+	gripsprite = TRUE
+	wlength = WLENGTH_GREAT
+	w_class = WEIGHT_CLASS_BULKY
+	minstr = 8
+	max_blade_int = 120
+	anvilrepair = /datum/skill/craft/carpentry
+	smeltresult = /obj/item/rogueore/coal
+	associated_skill = /datum/skill/labor/farming
+	walking_stick = TRUE
+	wdefense = 6
+	thrown_bclass = BCLASS_BLUNT
+	throwforce = 10
+	resistance_flags = FLAMMABLE
+
+/obj/item/rogueweapon/scythe/getonmobprop(tag)
+	. = ..()
+	if(tag)
+		switch(tag)
+			if("gen")
+				return list("shrink" = 0.7,"sx" = -7,"sy" = 2,"nx" = 7,"ny" = 3,"wx" = -2,"wy" = 1,"ex" = 1,"ey" = 1,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0,"nturn" = -38,"sturn" = 37,"wturn" = 30,"eturn" = -30,"nflip" = 0,"sflip" = 8,"wflip" = 8,"eflip" = 0)
+			if("wielded")
+				return list("shrink" = 0.7,"sx" = 5,"sy" = -3,"nx" = -5,"ny" = -2,"wx" = -5,"wy" = -1,"ex" = 3,"ey" = -2,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0,"nturn" = 7,"sturn" = -7,"wturn" = 16,"eturn" = -22,"nflip" = 8,"sflip" = 0,"wflip" = 8,"eflip" = 0)
+
+
+/obj/item/rogueweapon/scythe/militia
+	desc = "The bane of fields, the trimmer of grass, the harvester of wheat, and - depending on who you ask - the shepherd of souls to the afterlyfe. This one has been reinforced."
+	name = "militia scythe"
+	smeltresult = /obj/item/ingot/iron
+	force = 18
+	force_wielded = 28
+
+/obj/item/rogueweapon/scythe/silver
+	name = "silver scythe"
+	is_silver = TRUE
+	desc = "The bane of fields, the trimmer of grass, the harvester of wheat, and - depending on who you ask - the shepherd of souls to the afterlyfe. This one is made of silver."
+	icon_state = "silverpeasantscythe"
+	smeltresult = /obj/item/ingot/silver
+
+/obj/item/rogueweapon/scythe/silver/ComponentInitialize()
+	AddComponent(\
+		/datum/component/silverbless,\
+		pre_blessed = BLESSING_NONE,\
+		silver_type = SILVER_TENNITE\
+	)

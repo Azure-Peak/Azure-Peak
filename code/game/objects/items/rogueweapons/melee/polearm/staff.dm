@@ -1,40 +1,14 @@
-/datum/intent/spear/bash/staff
-	name = "staff bash"
-	damfactor = 1
-	reach = 1
-	intent_intdamage_factor = 1
-	clickcd = CLICK_CD_CHARGED
-
-/datum/intent/spear/bash/staff/onehand
-	damfactor = NONBLUNT_BLUNT_DAMFACTOR
-
-/datum/intent/spear/bash/woodstaff
-	intent_intdamage_factor = 1
-
-/datum/intent/spear/bash/ranged/woodstaff
-	intent_intdamage_factor = 1
-
-/datum/intent/spear/bash/ranged/quarterstaff
-	damfactor = 1
-
-/datum/intent/spear/thrust/quarterstaff
-	blade_class = BCLASS_BLUNT
-	hitsound = list('sound/combat/hits/blunt/bluntsmall (1).ogg', 'sound/combat/hits/blunt/bluntsmall (2).ogg')
-	penfactor = PEN_NONE
-	damfactor = 1.3 // Adds up to be slightly stronger than an unenhanced ebeak strike.
-	clickcd = CLICK_CD_CHARGED
-	intent_intdamage_factor = BLUNT_DEFAULT_INT_DAMAGEFACTOR
-
+//staff datums ฅ^•ﻌ•^ฅs
 /obj/item/rogueweapon/woodstaff
-	force = 10
-	force_wielded = 15
-	possible_item_intents = list(/datum/intent/spear/bash/woodstaff)
-	gripped_intents = list(/datum/intent/spear/bash/ranged/woodstaff, /datum/intent/mace/smash/wood/ranged)
 	name = "wooden staff"
 	desc = "A solid dependable walking stick that allows one to traverse rough terrain with ease, keep the weight off an \
 	injured leg, or reliably fend off incoming blows. Perfect for beggars, pilgrims, and mages."
 	icon_state = "woodstaff"
 	icon = 'icons/roguetown/weapons/polearms64.dmi'
+	force = 10
+	force_wielded = 15
+	possible_item_intents = list(/datum/intent/spear/bash/woodstaff)
+	gripped_intents = list(/datum/intent/spear/bash/ranged/woodstaff, /datum/intent/mace/smash/wood/ranged)
 	wlength = WLENGTH_LONG
 	w_class = WEIGHT_CLASS_BULKY
 	slot_flags = ITEM_SLOT_BACK
@@ -65,6 +39,39 @@
 				return list("shrink" = 0.6,"sx" = 4,"sy" = -2,"nx" = -3,"ny" = -2,"wx" = -5,"wy" = -1,"ex" = 3,"ey" = -2,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0,"nturn" = 7,"sturn" = -7,"wturn" = 16,"eturn" = -22,"nflip" = 8,"sflip" = 0,"wflip" = 8,"eflip" = 0)
 			if("onbelt")
 				return list("shrink" = 0.3,"sx" = -2,"sy" = -5,"nx" = 4,"ny" = -5,"wx" = 0,"wy" = -5,"ex" = 2,"ey" = -5,"nturn" = 0,"sturn" = 0,"wturn" = 0,"eturn" = 0,"nflip" = 0,"sflip" = 0,"wflip" = 0,"eflip" = 0,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0)
+
+/obj/item/rogueweapon/woodstaff/polearm
+	name = "shillelagh"
+	desc = "A particularly long and sturdy walking stick with a variety of uses. It's heavier at one end, making it a little unbalanced."
+	associated_skill = /datum/skill/combat/polearms
+	is_implement = FALSE
+
+/obj/item/rogueweapon/woodstaff/militia
+	name = "militia goedendag"
+	desc = "Clubs - and their spiked descendants - are older than most languages and civilizations. Tyme hasn't made them any less deadly, however. "
+	icon_state = "peasantwarclub"
+	icon = 'icons/roguetown/weapons/blunt64.dmi'
+	force = 20
+	force_wielded = 30
+	possible_item_intents = list(SPEAR_BASH, /datum/intent/spear/cut)
+	gripped_intents = list(/datum/intent/pick/ranged, /datum/intent/spear/thrust, SPEAR_BASH)
+	smeltresult = /obj/item/rogueore/coal
+	sharpness = IS_SHARP
+	walking_stick = TRUE
+	wdefense = 6
+	max_blade_int = 140
+	associated_skill = /datum/skill/combat/polearms
+	is_implement = FALSE
+	special = /datum/special_intent/polearm_backstep
+
+/obj/item/rogueweapon/woodstaff/militia/getonmobprop(tag)
+	. = ..()
+	if(tag)
+		switch(tag)
+			if("gen")
+				return list("shrink" = 0.8,"sx" = -9,"sy" = 5,"nx" = 9,"ny" = 5,"wx" = -4,"wy" = 4,"ex" = 4,"ey" = 4,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0,"nturn" = -38,"sturn" = 37,"wturn" = 32,"eturn" = -23,"nflip" = 0,"sflip" = 8,"wflip" = 8,"eflip" = 0)
+			if("wielded")
+				return list("shrink" = 0.8,"sx" = 8,"sy" = 0,"nx" = -1,"ny" = 0,"wx" = -5,"wy" = -1,"ex" = 3,"ey" = 0,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0,"nturn" = 7,"sturn" = -7,"wturn" = 16,"eturn" = -22,"nflip" = 8,"sflip" = 0,"wflip" = 8,"eflip" = 0)a
 
 /obj/item/rogueweapon/woodstaff/wise
 	name = "wise staff"
@@ -175,64 +182,7 @@
 			if("wielded")
 				return list("shrink" = 0.6,"sx" = 4,"sy" = -2,"nx" = -3,"ny" = -2,"wx" = -5,"wy" = -1,"ex" = 3,"ey" = -2,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0,"nturn" = 7,"sturn" = -7,"wturn" = 16,"eturn" = -22,"nflip" = 8,"sflip" = 0,"wflip" = 8,"eflip" = 0)
 
-
-/obj/item/churcharticles/litany
-	name = "litany of the Ten"
-	desc = "A finely illuminated parchment of litany bearing sacred verses. Penned upon blessed parchment and sealed with crimson wax, it contains the Rite of Endorsement, a solemn invocation entrusted only to ordained bishops. Once the final verse is spoken, the parchment burns to ash, and one of the Ten's sacred croziers is called forth. Don't lose it."
-	icon = 'icons/roguetown/items/misc.dmi'
-	icon_state = "litany"
-	item_state = "litany"
-	aura_color = "#ffed9f"
-	var/in_use = FALSE
-
-/obj/item/churcharticles/litany/attack_self(mob/user)
-	. = ..()
-	if(!ishuman(user))
-		return
-	if(in_use)
-		to_chat(user, span_warning("The litany is already being recited."))
-		return
-	in_use = TRUE
-	user.visible_message(span_boldwarning("[user] unfurls [src], raising it high before beginning a solemn rite."))
-	if(!do_after(user, 25, target = user))
-		in_use = FALSE
-		return
-	user.say("Before the Holy Ten, I reaffirm the sacred vows laid upon my soul.")
-	if(!do_after(user, 25, target = user))
-		in_use = FALSE
-		return
-	user.say("May I serve with humility, wisdom, and unwavering faith.")
-	if(!do_after(user, 25, target = user))
-		in_use = FALSE
-		return
-	user.say("Let my voice be Yours in counsel.")
-	if(!do_after(user, 25, target = user))
-		in_use = FALSE
-		return
-	user.say("Let my hand be Yours in mercy.")
-	if(!do_after(user, 25, target = user))
-		in_use = FALSE
-		return
-	user.say("Let my office stand as testament to the covenant between the Holy Ten and the faithful.")
-	if(!do_after(user, 25, target = user))
-		in_use = FALSE
-		return
-	user.say("Should I yet prove worthy in Your sight, grant unto me a sacred staff, wrought by the grace of the Holy Ten, that I may bear it as the symbol of the authority entrusted to me.")
-	var/choice = tgui_alert(user, "Which of the Ten's staves do you invoke?", "RITE OF THE TEN", list("Staff of the Shepherd", "Staff of the Guide", "Cancel"))
-	if(!choice || choice == "Cancel")
-		in_use = FALSE
-		return
-	var/obj/item/rogueweapon/woodstaff/aries/staff
-	switch(choice)
-		if("Staff of the Shepherd")
-			staff = new /obj/item/rogueweapon/woodstaff/aries(get_turf(user))
-		if("Staff of the Guide")
-			staff = new /obj/item/rogueweapon/woodstaff/aries/icarus(get_turf(user))
-	playsound(get_turf(user), 'sound/magic/holyshield.ogg', 100, FALSE)
-	new /obj/effect/temp_visual/censer_dust(get_turf(user))
-	user.visible_message(span_blue("As the final words leave [user]'s lips, [src] crumbles into sacred ash and [staff] manifests before them!"))
-	qdel(src)
-
+// Quarterstaves.
 /obj/item/rogueweapon/woodstaff/quarterstaff
 	name = "wooden quarterstaff"
 	desc = "A staff that makes any journey easier. Durable and swift, capable of bludgeoning stray volves and ruffians alike. The prodigious length \
@@ -296,17 +246,6 @@
 	icon_state = "quarterstaff_noc"
 	max_integrity = 230
 
-/obj/item/rogueweapon/woodstaff/quarterstaff/blacksteel
-	name = "blacksteel quarterstaff"
-	desc = "A quarterstaff reinforced with blacksteel tips. One might imagine that the elegance of such a design hardly befits the people \
-	who'd traditionally wield such a weapon; then again, who are we to judge?"
-	force = 20
-	force_wielded = 30
-	icon_state = "quarterstaff_blacksteel"
-	max_integrity = 350
-	smeltresult = /obj/item/ingot/blacksteel
-	wdefense_wbonus = 7	//12 when wielded.
-
 /obj/item/rogueweapon/woodstaff/quarterstaff/steel/silver
 	name = "silver quarterstaff"
 	desc = "A quarterstaff reinforced with silver tips. A relatively new design, purportedly inspired by the warstaffs oft-carried by Naledian \
@@ -356,3 +295,71 @@
 	no_loot_taint = TRUE
 	max_integrity = 250 //equal to psydonite; putting it at half of this was a neat little experiment but agonizing
 
+/obj/item/rogueweapon/woodstaff/quarterstaff/blacksteel
+	name = "blacksteel quarterstaff"
+	desc = "A quarterstaff reinforced with blacksteel tips. One might imagine that the elegance of such a design hardly befits the people \
+	who'd traditionally wield such a weapon; then again, who are we to judge?"
+	force = 20
+	force_wielded = 30
+	icon_state = "quarterstaff_blacksteel"
+	max_integrity = 350
+	smeltresult = /obj/item/ingot/blacksteel
+	wdefense_wbonus = 7	//12 when wielded.
+
+// Unique Staves.
+/obj/item/churcharticles/litany
+	name = "litany of the Ten"
+	desc = "A finely illuminated parchment of litany bearing sacred verses. Penned upon blessed parchment and sealed with crimson wax, it contains the Rite of Endorsement, a solemn invocation entrusted only to ordained bishops. Once the final verse is spoken, the parchment burns to ash, and one of the Ten's sacred croziers is called forth. Don't lose it."
+	icon = 'icons/roguetown/items/misc.dmi'
+	icon_state = "litany"
+	item_state = "litany"
+	aura_color = "#ffed9f"
+	var/in_use = FALSE
+
+/obj/item/churcharticles/litany/attack_self(mob/user)
+	. = ..()
+	if(!ishuman(user))
+		return
+	if(in_use)
+		to_chat(user, span_warning("The litany is already being recited."))
+		return
+	in_use = TRUE
+	user.visible_message(span_boldwarning("[user] unfurls [src], raising it high before beginning a solemn rite."))
+	if(!do_after(user, 25, target = user))
+		in_use = FALSE
+		return
+	user.say("Before the Holy Ten, I reaffirm the sacred vows laid upon my soul.")
+	if(!do_after(user, 25, target = user))
+		in_use = FALSE
+		return
+	user.say("May I serve with humility, wisdom, and unwavering faith.")
+	if(!do_after(user, 25, target = user))
+		in_use = FALSE
+		return
+	user.say("Let my voice be Yours in counsel.")
+	if(!do_after(user, 25, target = user))
+		in_use = FALSE
+		return
+	user.say("Let my hand be Yours in mercy.")
+	if(!do_after(user, 25, target = user))
+		in_use = FALSE
+		return
+	user.say("Let my office stand as testament to the covenant between the Holy Ten and the faithful.")
+	if(!do_after(user, 25, target = user))
+		in_use = FALSE
+		return
+	user.say("Should I yet prove worthy in Your sight, grant unto me a sacred staff, wrought by the grace of the Holy Ten, that I may bear it as the symbol of the authority entrusted to me.")
+	var/choice = tgui_alert(user, "Which of the Ten's staves do you invoke?", "RITE OF THE TEN", list("Staff of the Shepherd", "Staff of the Guide", "Cancel"))
+	if(!choice || choice == "Cancel")
+		in_use = FALSE
+		return
+	var/obj/item/rogueweapon/woodstaff/aries/staff
+	switch(choice)
+		if("Staff of the Shepherd")
+			staff = new /obj/item/rogueweapon/woodstaff/aries(get_turf(user))
+		if("Staff of the Guide")
+			staff = new /obj/item/rogueweapon/woodstaff/aries/icarus(get_turf(user))
+	playsound(get_turf(user), 'sound/magic/holyshield.ogg', 100, FALSE)
+	new /obj/effect/temp_visual/censer_dust(get_turf(user))
+	user.visible_message(span_blue("As the final words leave [user]'s lips, [src] crumbles into sacred ash and [staff] manifests before them!"))
+	qdel(src)

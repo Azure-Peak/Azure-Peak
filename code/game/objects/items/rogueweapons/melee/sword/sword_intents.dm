@@ -1,6 +1,5 @@
 // GENERIC
-//intent datums ฅ^•ﻌ•^ฅ
-
+// Sword-specific intents.
 /datum/intent/sword/cut
 	name = "cut"
 	icon_state = "incut"
@@ -27,17 +26,29 @@
 	clickcd = 9
 	damfactor = 1
 
-/datum/intent/sword/chop/militia
-	penfactor = PEN_MEDIUM
-	clickcd = CLICK_CD_CHARGED
-	swingdelay = 0
-	damfactor = 1.0
-	no_early_release = TRUE
+/datum/intent/sword/cut/light
+	damfactor = 0.9
 
-/datum/intent/sword/chop/heavy
-	penfactor = PEN_MEDIUM
-	swingdelay = 6
-	damfactor = 1.3
+/datum/intent/sword/cut/long
+	clickcd = CLICK_CD_QUICK // Longsword 2H cut — faster than default, no extra damage
+
+/datum/intent/sword/cut/rend
+	name = "rend"
+	icon_state = "inrend"
+	attack_verb = list("rends", "cleaves")
+	animname = "chop"
+	blade_class = BCLASS_CHOP
+	hitsound = list('sound/combat/hits/bladed/genchop (1).ogg', 'sound/combat/hits/bladed/genchop (2).ogg', 'sound/combat/hits/bladed/genchop (3).ogg')
+	reach = 1
+	swingdelay = 15
+	penfactor = PEN_NONE
+	damfactor = 2.5
+	clickcd = CLICK_CD_CHARGED
+	no_early_release = TRUE
+	item_d_type = "slash"
+	misscost = 10
+	intent_intdamage_factor = 0.05
+	demolition_mod = 0.05
 
 /datum/intent/sword/thrust
 	name = "stab"
@@ -127,6 +138,39 @@
 	item_d_type = "blunt"
 	intent_intdamage_factor = BLUNT_DEFAULT_INT_DAMAGEFACTOR
 
+/datum/intent/sword/chop
+	name = "chop"
+	icon_state = "inchop"
+	attack_verb = list("chops", "hacks")
+	animname = "chop"
+	blade_class = BCLASS_CHOP
+	hitsound = list('sound/combat/hits/bladed/genchop (1).ogg', 'sound/combat/hits/bladed/genchop (2).ogg', 'sound/combat/hits/bladed/genchop (3).ogg')
+	penfactor = PEN_LIGHT
+	swingdelay = 8
+	damfactor = 1.0
+	item_d_type = "slash"
+
+/datum/intent/sword/chop/short
+	damfactor = 0.9
+
+/datum/intent/sword/chop/shotel
+	reach = 2
+
+/datum/intent/sword/chop/militia
+	penfactor = PEN_MEDIUM
+	clickcd = CLICK_CD_CHARGED
+	swingdelay = 0
+	damfactor = 1.0
+	no_early_release = TRUE
+
+/datum/intent/sword/chop/heavy
+	penfactor = PEN_MEDIUM
+	swingdelay = 6
+	damfactor = 1.3
+
+/datum/intent/sword/chop/long
+	damfactor = 1.2
+
 /datum/intent/sword/strike
 	name = "pommel strike"
 	icon_state = "instrike"
@@ -142,10 +186,10 @@
 	intent_intdamage_factor = BLUNT_DEFAULT_INT_DAMAGEFACTOR
 
 /datum/intent/sword/strike/bash/mordhau
-	damfactor = 0.8
 	name = "mordhau bash"
 	icon_state = "inbash"
 	attack_verb = list("bashes", "clubs")
+	damfactor = 0.8
 
 /datum/intent/sword/strike/bash/mordhau/smash
 	name = "mordhau smash"
@@ -198,7 +242,10 @@
 	candodge = FALSE
 	damfactor = 1.3
 
-// Freifechter Longsword intents //
+/datum/intent/sword/strike/bad
+	damfactor = 0.5 // A weaker strike for sword with high damage so that it don't end up becoming better than mace
+
+// Freifechter-specific intents.
 /datum/intent/sword/cut/master
 	name = "mandritto"
 	icon_state = "incutmaster"
@@ -298,50 +345,99 @@
 	swingdelay = 1 SECONDS
 	swingdelay_type = SWINGDELAY_PENALTY //less scary but still debilitating debuff. you should be riposting against these on reaction if you can
 
-// A weaker strike for sword with high damage so that it don't end up becoming better than mace
-/datum/intent/sword/strike/bad
-	damfactor = 0.5
+/datum/intent/sword/cut/sabre/master
+	name = "pokrajać"
+	desc = "Perform a masterful wide-arc cut that's strong enough to penetrate gambesons and light leathers."
+	attack_verb = list("masterfully cuts", "deftly slits", "quarts")
+	clickcd = 7
+	damfactor = 1.25
+	penfactor = PEN_MEDIUM
+	max_intent_damage = 25
 
-/datum/intent/sword/chop
-	name = "chop"
-	icon_state = "inchop"
-	attack_verb = list("chops", "hacks")
-	animname = "chop"
-	blade_class = BCLASS_CHOP
-	hitsound = list('sound/combat/hits/bladed/genchop (1).ogg', 'sound/combat/hits/bladed/genchop (2).ogg', 'sound/combat/hits/bladed/genchop (3).ogg')
-	penfactor = PEN_LIGHT
+/datum/intent/effect/daze/freisabre
+	name = "uszkodzić"
+	desc = "After a few misleading strikes, suddenly slash at your opponent's wrist to affect their speed and strength, preventing them from using their weapon effectively. This move can be parried, but not dodged."
+	attack_verb = list("deftly wrist-slits")
+	intent_effect = /datum/status_effect/debuff/dazed/freisabre
+	target_parts = list(BODY_ZONE_PRECISE_L_HAND, BODY_ZONE_PRECISE_R_HAND)
+	blade_class = BCLASS_CUT
+	damfactor = 1.25
+	clickcd = 12
+	recovery = 8
 	swingdelay = 8
-	damfactor = 1.0
-	item_d_type = "slash"
+	canparry = TRUE
+	candodge = FALSE
 
-/datum/intent/sword/chop/short
+// Banded Iron Sword-specific intents.
+/datum/intent/sword/chop/powerstrike
+	name = "power strike"
+	desc = "Heft your nine-pound iron sword backwards and slam it down into your opponent for a devastating blow... As long as you land it. Keeping the attack ready costs stamina."
+	attack_verb = list("power-strikes")
+	chargetime = 7
+	swingdelay = 9
+	min_intent_damage = 30
+	max_intent_damage = 32
+	penfactor = PEN_MEDIUM
+	chargedrain = 1.2
+
+/datum/intent/sword/cut/short/banded
+	name = "flurry"
+	desc = "Swing your sword wildly without much purpose to deal a static amount of damage."
+	clickcd = 6		//Faster than a sabre
+	damfactor = 2.17	//Base damage of 15
+	max_intent_damage = 16 //Never better than ANY real sword
+	min_intent_damage = 7.5	//I've decided after testing that even with the big sharpness buff you'll still get cucked out of your damage pretty fast. This is a stopgap that leaves you at ~50% minimum damage.
+
+// Rapier-specific intents.
+/datum/intent/sword/cut/rapier
+	clickcd = CLICK_CD_QUICK
+	damfactor = 0.75
+
+/datum/intent/sword/thrust/rapier
+	clickcd = 8
+	damfactor = 1.1
+	penfactor = PEN_MEDIUM
+
+/datum/intent/sword/thrust/rapier/lunge
+	name = "deep lunge"
+	icon_state = "inlunge"
+	damfactor = 1.3
+	penfactor = PEN_BSTEEL
+
+	swingdelay_type = SWINGDELAY_CANCELSLOW
+	canparry = FALSE
+	candodge = FALSE
+
+	swingdelay = 1.1 SECONDS
+	clickcd = 1.5 SECONDS
+
+// Hooksword-specific intents.
+/datum/intent/sword/thrust/hook
 	damfactor = 0.9
 
-/datum/intent/sword/chop/shotel
-	reach = 2
+/datum/intent/sword/disarm
+	name = "disarm" //Snowflake version of hand-targeting disarm intent.
+	desc = "A precise, sweeping strike that aims for the target's weapon. While it deals no damage on its own, successfully striking the target while they're off-balanced will disarm them in a grand flourish."
+	icon_state = "intake"
+	animname = "strike"
+	hitsound = list('sound/combat/hits/blunt/metalblunt (1).ogg', 'sound/combat/hits/blunt/metalblunt (2).ogg', 'sound/combat/hits/blunt/metalblunt (3).ogg')
+	penfactor = PEN_NONE
+	swingdelay = 2	//Small delay to hook
+	clickcd = 22	//Can't spam this; long delay.
+	attack_verb = list("hooks", "pries")
+	blade_class = BCLASS_DISARM
+	damfactor = 0
+	item_d_type = "blunt"
 
-/datum/intent/sword/cut/light
-	damfactor = 0.9
-
-/datum/intent/sword/cut/long
-	clickcd = CLICK_CD_QUICK // Longsword 2H cut — faster than default, no extra damage
-
-/datum/intent/sword/chop/long
-	damfactor = 1.2
-
-// Falx sacrifices a bit of damage compared to sabre, but it is similarly fast
-// And have a very slight demolition mod to make it better vs shield
+// Falx-specific intents.
 /datum/intent/sword/cut/falx
 	clickcd = CLICK_CD_FAST
 	damfactor = 1.15
 	demolition_mod = 1.25
 
-// A heavier chop on slower speed
 /datum/intent/sword/chop/falx
 	penfactor = PEN_MEDIUM
 
-// A heavy cut different from sabre's by emphasis on demolition mod
-// But not as good as that of axe
 /datum/intent/sword/cut/falx/heavy
 	name = "heavy swing"
 	icon_state = "inhack"
@@ -355,34 +451,139 @@
 	canparry = FALSE
 	candodge = FALSE
 
+// Kriegmesser-specific intents.
 /datum/intent/sword/cut/krieg
 	damfactor = 1.2
 	clickcd = CLICK_CD_QUICK
 
+/datum/intent/rend/krieg
+	intent_intdamage_factor = 0.2
+
+// Sabre-specific intents.
 /datum/intent/sword/chop/sabre
 	damfactor = 1.15
 	penfactor = PEN_MEDIUM
 
-/datum/intent/rend/krieg
-	intent_intdamage_factor = 0.2
-
-/datum/intent/sword/cut/rend
-	name = "rend"
-	icon_state = "inrend"
-	attack_verb = list("rends", "cleaves")
-	animname = "chop"
-	blade_class = BCLASS_CHOP
-	hitsound = list('sound/combat/hits/bladed/genchop (1).ogg', 'sound/combat/hits/bladed/genchop (2).ogg', 'sound/combat/hits/bladed/genchop (3).ogg')
-	reach = 1
-	swingdelay = 15
+/datum/intent/sword/cut/sabre
+	clickcd = 8		//Faster than sword by 4
+	damfactor = 1.25	//Better than rapier (Base is 1.1 for swords)
 	penfactor = PEN_NONE
-	damfactor = 2.5
-	clickcd = CLICK_CD_CHARGED
-	no_early_release = TRUE
-	item_d_type = "slash"
-	misscost = 10
-	intent_intdamage_factor = 0.05
-	demolition_mod = 0.05
+
+/datum/intent/sword/cut/sabre/heavy
+	name = "precise swing"
+	icon_state = "inhack"
+	blade_class = BCLASS_CHOP
+	damfactor = 1.5
+	penfactor = PEN_HEAVY
+	swingdelay = 1.1 SECONDS
+	clickcd = 1.3 SECONDS
+	swingdelay_type = SWINGDELAY_CANCEL
+	canparry = FALSE
+	candodge = FALSE
+
+/datum/intent/sword/thrust/sabre
+	clickcd = 9			//Fast but still not as fast as rapier n' shittier.
+	damfactor = 0.9		//10% worse	than base
+	penfactor = PEN_LIGHT	//Curved blade — can poke through cloth but not mail.
+
+// Greatsword-specific intents.
+/datum/intent/sword/cut/zwei
+	reach = 2
+
+/datum/intent/sword/cut/zwei/cleave
+	name = "cleaving cut"
+	icon_state = "incleave"
+	desc = "A cleave that cuts through a second target behind the first."
+	attack_verb = list("cleaves", "carves through")
+	clickcd = CLICK_CD_HEAVY
+	damfactor = 1.0
+	reach = 1 // No!!
+	cleave = /datum/cleave_pattern/forward_cleave
+
+/datum/intent/sword/cut/zwei/sweep
+	name = "sweeping cut"
+	icon_state = "insweep"
+	desc = "A heavy sweep that cuts through targets to the front."
+	attack_verb = list("sweeps through", "cuts across")
+	reach = 1
+	clickcd = CLICK_CD_MASSIVE
+	cleave = /datum/cleave_pattern/horizontal_sweep
+
+/datum/intent/sword/thrust/zwei
+	reach = 2
+
+// Zhanmadao-specific intents.
+/datum/intent/sword/cut/zhanmadao
+	reach = 2
+	damfactor = 1.2 // For all purpose, this is basically the Naginata cut but on a sword
+	penfactor = PEN_LIGHT // Good vs NPC with 1 pip slash??
+
+/datum/intent/sword/cut/zhanmadao/sweep
+	name = "sweeping cut"
+	icon_state = "insweep"
+	desc = "A heavy sweep that cuts through targets to the front."
+	attack_verb = list("sweeps through", "cuts across")
+	reach = 1
+	damfactor = 1.2 // Let's see if increased damage would make it good
+	clickcd = CLICK_CD_MASSIVE
+	cleave = /datum/cleave_pattern/horizontal_sweep
+
+/datum/intent/sword/thrust/zhanmadao
+	reach = 2
+	penfactor = PEN_LIGHT // It is called ZHANMADAO not PENMANDAO for a reason
+	damfactor = 0.8
+
+// Estoc-specific intents.
+/datum/intent/sword/thrust/estoc
+	name = "thrust"
+	penfactor = PEN_HEAVY	// Penetrates mail/plate at same-tier 20%. Estoc's purpose — point blank, telegraphed.
+	damfactor = 1.2
+	swingdelay = 0.5 SECONDS
+
+/datum/intent/sword/thrust/estoc/lunge
+	name = "lunge"
+	icon_state = "inlance"
+	attack_verb = list("lunges")
+	penfactor = PEN_LIGHT	// Fast attrition thrust — light pen, no swingdelay, quick clickcd.
+	damfactor = 1.1
+	swingdelay = 0
+	clickcd = CLICK_CD_QUICK
+	reach = 2
+
+/datum/intent/sword/lunge
+	name = "lunge"
+	icon_state = "inimpale"
+	attack_verb = list("lunges")
+	animname = "stab"
+	blade_class = BCLASS_STAB
+	hitsound = list('sound/combat/hits/bladed/genstab (1).ogg', 'sound/combat/hits/bladed/genstab (2).ogg', 'sound/combat/hits/bladed/genstab (3).ogg')
+	reach = 2
+	damfactor = 1.3	//Zwei will still deal ~7-10 more damage at the same range, depending on user's STR.
+	swingdelay = 8
+
+// Executioner-specific intents.
+/datum/intent/sword/thrust/exe
+	swingdelay = 4	//Slight delay to stab; big and heavy.
+	penfactor = PEN_NONE //Flat tip? I don't know, man. This intent is won't penetrate anything but it damages armor more.
+	intent_intdamage_factor = 1.3 //This is basically like getting hit by a mace.
+
+/datum/intent/sword/cut/exe/cleave
+	name = "cleaving cut"
+	icon_state = "incleave"
+	attack_verb = list("cleaves", "carves through")
+	clickcd = CLICK_CD_MASSIVE // Distinguished from GSword by being sluggish
+	damfactor = 1.2
+	cleave = /datum/cleave_pattern/forward_cleave
+	desc = "A heavy cleave that cuts through a second target behind the first."
+
+/datum/intent/sword/cut/exe/sweep
+	name = "sweeping cut"
+	icon_state = "insweep"
+	attack_verb = list("sweeps through", "cuts across")
+	clickcd = CLICK_CD_GLACIAL
+	damfactor = 1.2 // Hits harder but clunkier
+	cleave = /datum/cleave_pattern/horizontal_sweep
+	desc = "A heavy sweep that cuts through targets to the front."
 
 /datum/intent/sword/chop/cleave
 	name = "staggering cleave"
@@ -431,99 +632,3 @@
 /datum/intent/sword/chop/cleave/super
 	name = "unstoppable cleave"
 	penfactor = PEN_BSTEEL
-
-// GREATSWORDS
-/datum/intent/sword/cut/zwei
-	reach = 2
-
-/datum/intent/sword/cut/zwei/cleave
-	name = "cleaving cut"
-	icon_state = "incleave"
-	desc = "A cleave that cuts through a second target behind the first."
-	attack_verb = list("cleaves", "carves through")
-	clickcd = CLICK_CD_HEAVY
-	damfactor = 1.0
-	reach = 1 // No!!
-	cleave = /datum/cleave_pattern/forward_cleave
-
-/datum/intent/sword/cut/zwei/sweep
-	name = "sweeping cut"
-	icon_state = "insweep"
-	desc = "A heavy sweep that cuts through targets to the front."
-	attack_verb = list("sweeps through", "cuts across")
-	reach = 1
-	clickcd = CLICK_CD_MASSIVE
-	cleave = /datum/cleave_pattern/horizontal_sweep
-
-/datum/intent/sword/thrust/zwei
-	reach = 2
-
-// Zhanmadao
-/datum/intent/sword/cut/zhanmadao
-	reach = 2
-	damfactor = 1.2 // For all purpose, this is basically the Naginata cut but on a sword
-	penfactor = PEN_LIGHT // Good vs NPC with 1 pip slash??
-
-/datum/intent/sword/cut/zhanmadao/sweep
-	name = "sweeping cut"
-	icon_state = "insweep"
-	desc = "A heavy sweep that cuts through targets to the front."
-	attack_verb = list("sweeps through", "cuts across")
-	reach = 1
-	damfactor = 1.2 // Let's see if increased damage would make it good
-	clickcd = CLICK_CD_MASSIVE
-	cleave = /datum/cleave_pattern/horizontal_sweep
-
-/datum/intent/sword/thrust/zhanmadao
-	reach = 2
-	penfactor = PEN_LIGHT // It is called ZHANMADAO not PENMANDAO for a reason
-	damfactor = 0.8
-
-// ESTOC
-
-/datum/intent/sword/thrust/estoc
-	name = "thrust"
-	penfactor = PEN_HEAVY	// Penetrates mail/plate at same-tier 20%. Estoc's purpose — point blank, telegraphed.
-	damfactor = 1.2
-	swingdelay = 0.5 SECONDS
-
-/datum/intent/sword/thrust/estoc/lunge
-	name = "lunge"
-	icon_state = "inlance"
-	attack_verb = list("lunges")
-	penfactor = PEN_LIGHT	// Fast attrition thrust — light pen, no swingdelay, quick clickcd.
-	damfactor = 1.1
-	swingdelay = 0
-	clickcd = CLICK_CD_QUICK
-	reach = 2
-
-/datum/intent/sword/lunge
-	name = "lunge"
-	icon_state = "inimpale"
-	attack_verb = list("lunges")
-	animname = "stab"
-	blade_class = BCLASS_STAB
-	hitsound = list('sound/combat/hits/bladed/genstab (1).ogg', 'sound/combat/hits/bladed/genstab (2).ogg', 'sound/combat/hits/bladed/genstab (3).ogg')
-	reach = 2
-	damfactor = 1.3	//Zwei will still deal ~7-10 more damage at the same range, depending on user's STR.
-	swingdelay = 8
-
-//Banded iron sword intents
-/datum/intent/sword/chop/powerstrike
-	name = "power strike"
-	desc = "Heft your nine-pound iron sword backwards and slam it down into your opponent for a devastating blow... As long as you land it. Keeping the attack ready costs stamina."
-	attack_verb = list("power-strikes")
-	chargetime = 7
-	swingdelay = 9
-	min_intent_damage = 30
-	max_intent_damage = 32
-	penfactor = PEN_MEDIUM
-	chargedrain = 1.2
-
-/datum/intent/sword/cut/short/banded
-	name = "flurry"
-	desc = "Swing your sword wildly without much purpose to deal a static amount of damage."
-	clickcd = 6		//Faster than a sabre
-	damfactor = 2.17	//Base damage of 15
-	max_intent_damage = 16 //Never better than ANY real sword
-	min_intent_damage = 7.5	//I've decided after testing that even with the big sharpness buff you'll still get cucked out of your damage pretty fast. This is a stopgap that leaves you at ~50% minimum damage.
