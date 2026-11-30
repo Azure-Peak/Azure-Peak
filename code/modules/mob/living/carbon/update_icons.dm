@@ -30,8 +30,7 @@
 	if(animate_posture && lying)
 		animate(src, transform = new_transform, pixel_x = target_x, pixel_y = target_y, time = 0.2 SECONDS, easing = SINE_EASING, tag = "posture")
 	else if(animate_posture)
-		// Linear matrix interpolation keeps the sprite from dipping between the two poses.
-		animate(src, transform = new_transform, pixel_x = target_x, pixel_y = target_y, time = 0.3 SECONDS, easing = SINE_EASING, flags = ANIMATION_LINEAR_TRANSFORM, tag = "posture")
+		animate(src, transform = new_transform, pixel_x = target_x, pixel_y = target_y, time = 0.3 SECONDS, easing = SINE_EASING, tag = "posture")
 	else if(posture_changed || size_changed)
 		animate(src, tag = "posture")
 		transform = new_transform
