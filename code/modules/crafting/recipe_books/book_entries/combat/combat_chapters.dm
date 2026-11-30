@@ -451,7 +451,7 @@
 			<li><b>SWIFT</b>: Makes your attack markedly faster, but also much less accurate, and each swing costs you extra stamina on top. In exchange it is the anti-dodge stance: It will drains a dodger's stamina hard, wheile their dodge is fresh, so long as you are not holding a HEAVY balanced weapon.</li>
 			<li><b>STRONG</b>: Makes your attack stronger and costs them considerably more sharpness and integrity to defend against on every parry they make, at the cost of the same extra stamina SWIFT demands. Your attack deals +[round(STRONG_STANCE_DMG_BONUS * 100)]% damage, and crits more readily with brutal attacks.</li>
 			<li><b>AIMED</b>: Makes your attack slower but improves the accuracy of your attacks significantly. RMB allows you to BAIT an opponent.</li>
-			<li><b>FEINT</b>: Allows you to feint your opponent, which calculates your intelligence and skills versus theirs, and potentially allows you to open them up for a single vulnerable attack.</li>
+			<li><b>FEINT</b>: Allows you to feint your opponent, which calculates your intelligence and skills versus theirs, and potentially allows you to open them up for a single vulnerable / exposed attack.</li>
 		</ul>
 
 		<h3>Bait</h3>
@@ -466,7 +466,7 @@
 		<p>Aiming for the head and baiting it will also count for any subzones on the head, like ears or eyes. This does not apply to any other limbs. Bait carries a [BAIT_RCLICK_CD / 10] second cooldown.</p>
 
 		<h3>Feint</h3>
-		<p>Feinting is done by RMB on the FEINT stance. It compares your weapon skills, intelligence versus your opponent and then if it is high enough, renders them VULNERABLE to a followup hit. The odds are clamped between 10% and 90%.</p>
+		<p>Feinting is done by RMB on the FEINT stance. It compares your weapon skills, intelligence versus your opponent and then if it is high enough, renders them VULNERABLE or EXPOSED to a followup hit. The odds are clamped between 10% and 90%.</p>
 
 		<p>As a result, high intelligence characters have a far easier time feinting and far harder time being FEINTED. Except when someone is riposting, in which case a FEINT is guaranteed - though breaking a guard that way costs you a much longer [(BASE_RCLICK_CD + 10 SECONDS) / 10] second cooldown rather than the usual one.</p>
 
