@@ -28,8 +28,6 @@
 			target_y = get_standard_pixel_y_offset(lying)
 
 	if(animate_posture && lying)
-		if(!buckled && (dir & (EAST | WEST)))
-			setDir(SOUTH)
 		animate(src, transform = new_transform, pixel_x = target_x, pixel_y = target_y, time = 0.2 SECONDS, easing = SINE_EASING, tag = "posture")
 	else if(animate_posture)
 		var/rise_angle = 22.5
