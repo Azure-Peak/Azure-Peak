@@ -219,7 +219,7 @@
 	icon_state = "matthiosflail"
 	sellprice = 250
 	smeltresult = /obj/item/ingot/steel
-	possible_item_intents = list(/datum/intent/flail/strike/matthiosflail)
+	possible_item_intents = list(/datum/intent/flail/strike/ranged/matthios)
 	no_loot_taint = TRUE
 	gripped_intents = list(/datum/intent/flail/strike/ranged/matthios, /datum/intent/flail/smash/ranged, /datum/intent/flail/sweep)
 	max_integrity = 400 //You're supposed to be parrying with this, I guess. 7 defense, so 400 integrity is the bare minimum for this to be usable without having to turn combat mode off after 60 seconds.

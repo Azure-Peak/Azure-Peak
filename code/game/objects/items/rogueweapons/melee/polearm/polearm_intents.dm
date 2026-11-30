@@ -317,3 +317,26 @@
 	damfactor = 1.3 // Adds up to be slightly stronger than an unenhanced ebeak strike.
 	clickcd = CLICK_CD_CHARGED
 	intent_intdamage_factor = BLUNT_DEFAULT_INT_DAMAGEFACTOR
+
+// Lance-specific intents.
+/datum/intent/spear/thrust/lance
+	damfactor = 1.25 // Turns its base damage into 30 on the two-hand thrust. It keeps the spear thrust one handed.
+
+/datum/intent/lance
+	name = "lance"
+	icon_state = "inlance"
+	attack_verb = list("lances", "runs through", "skewers")
+	animname = "stab"
+	item_d_type = "stab"
+	penfactor = PEN_NONE
+	chargetime = 4 SECONDS
+	damfactor = 4
+	reach = 2
+	cleave = /datum/cleave_pattern/lance
+
+/datum/intent/lance/onehand
+	chargetime = 4 SECONDS
+	swingdelay = 1 SECONDS
+	reach = 2
+	damfactor = 4 // 25% less damage
+	cleave = /datum/cleave_pattern/lance
