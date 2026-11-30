@@ -27,6 +27,7 @@
 	integrity_failure = GENERIC_INTEG_FAILURE
 	wdefense = 3
 	wdefense_wbonus = 3 //Default is 3.
+	//dropshrink = 0.8
 	experimental_onhip = TRUE
 	experimental_onback = TRUE
 	resistance_flags = FIRE_PROOF
