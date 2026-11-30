@@ -28,7 +28,9 @@
 			target_y = get_standard_pixel_y_offset(lying)
 
 	if(animate_posture)
-		animate(src, transform = new_transform, pixel_x = target_x, pixel_y = target_y, time = 0.2 SECONDS, easing = SINE_EASING, tag = "posture")
+		pixel_x = target_x
+		pixel_y = target_y
+		animate(src, transform = new_transform, pixel_y = target_y, time = 0.2 SECONDS, easing = EASE_IN | EASE_OUT, tag = "posture")
 	else if(posture_changed || size_changed)
 		animate(src, tag = "posture")
 		transform = new_transform
@@ -37,7 +39,7 @@
 	else if(pixel_x != target_x || pixel_y != target_y)
 		if(animate_offsets && !(movement_type & FLOATING))
 			var/offset_easing = offset_time ? LINEAR_EASING : SINE_EASING | EASE_OUT
-			animate(src, pixel_x = target_x, pixel_y = target_y, time = offset_time || 0.2 SECONDS, easing = offset_easing, tag = "posture")
+			animate(src, pixel_x = target_x, pixel_y = target_y, time = offset_time || 0.2 SECONDS, easing = offset_easing, tag = "grab_offset")
 		else
 			pixel_x = target_x
 			pixel_y = target_y
