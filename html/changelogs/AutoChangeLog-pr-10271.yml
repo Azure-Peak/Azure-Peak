@@ -1,0 +1,5 @@
+author: "WeNeedMorePhoron"
+delete-after: True
+changes:
+  - rscadd: "Arcyne Potential applied before custom armor selection prompt, this resulted in kouken (who get armor trait AFTER) getting 4 points and thus getting access to Greater Mending. This is not intended and fixed."
+  - rscadd: "Mending is now changed to an actual red intent spell aka interruptible in combat and requires you to stand still."
