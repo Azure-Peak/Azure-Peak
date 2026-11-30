@@ -104,6 +104,8 @@
 
 	var/list/possibleclass
 	var/advsetup = 0
+	var/loadout_pending = FALSE
+	var/list/post_loadout_callbacks
 
 
 //	var/alignment = ALIGNMENT_TN
