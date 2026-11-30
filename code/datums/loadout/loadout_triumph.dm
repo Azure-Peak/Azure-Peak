@@ -138,6 +138,12 @@
 	triumph_cost = 3
 	sort_category = "Triumphs"
 
+/datum/loadout_item/flamboyant
+	name = "Flamboyant Hat"
+	path = /obj/item/clothing/head/roguetown/flamboyant
+	triumph_cost = 3
+	sort_category = "Triumphs"
+
 // -5 TRI
 /datum/loadout_item/triumph_shortsatchel
 	name = "Short Satchel"
@@ -383,12 +389,6 @@
 /datum/loadout_item/triumph_plaquegoldenbeltfancy
 	name = "Belt of Plaque, Golden, Fancy"
 	path = /obj/item/storage/belt/rogue/leather/plaquegold/noble
-	triumph_cost = 7
-	sort_category = "Triumphs"
-
-/datum/loadout_item/flamboyant
-	name = "Flamboyant Hat"
-	path = /obj/item/clothing/head/roguetown/flamboyant
 	triumph_cost = 7
 	sort_category = "Triumphs"
 
