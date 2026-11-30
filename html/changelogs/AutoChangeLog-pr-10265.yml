@@ -1,0 +1,4 @@
+author: "WeNeedMorePhoron"
+delete-after: True
+changes:
+  - rscadd: "All TGUI List Input now support hotkey by default, will focus the window when you open (So you can start typing right away), and will now allows you to have hotkeys AND search at the same time."
