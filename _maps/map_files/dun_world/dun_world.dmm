@@ -52703,7 +52703,9 @@
 	color = "#3f3f3f";
 	dir = 5
 	},
-/mob/living/carbon/human/species/skeleton/unstrippable_npc/zizo_heavy,
+/mob/living/carbon/human/species/skeleton/unstrippable_npc/zizo_heavy{
+	faction = list("lich")
+	},
 /turf/open/floor/rogue/carpet/lord/center,
 /area/rogue/under/cave/licharena/bossroom)
 "iSB" = (
@@ -125645,7 +125647,9 @@
 	color = "#3f3f3f";
 	dir = 9
 	},
-/mob/living/carbon/human/species/skeleton/unstrippable_npc/zizo_heavy,
+/mob/living/carbon/human/species/skeleton/unstrippable_npc/zizo_heavy{
+	faction = list("lich")
+	},
 /turf/open/floor/rogue/carpet/lord/center,
 /area/rogue/under/cave/licharena/bossroom)
 "uOI" = (
