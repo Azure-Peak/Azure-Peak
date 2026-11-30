@@ -61,7 +61,7 @@
 	INVOKE_ASYNC(src, PROC_REF(settle_won_hunt))
 
 /datum/quest/kill/notorious_bounty/proc/award_hunter_triumphs()
-	if(!ground_active)
+	if(!ground_active || CONFIG_GET(flag/notorious_revive_hunters))
 		return
 	for(var/mob/living/M as anything in get_bound_hunters())
 		M.mind?.adjust_triumphs(NOTORIOUS_BOUNTY_HUNTER_TRIUMPH, TRUE, "notorious bounty: brought down a player outlaw", "[boss_name || "The outlaw"] has been brought down.")
@@ -70,7 +70,7 @@
 	if(despawn_gang())
 		announce_to_party("<b>The gang scatters.</b>")
 	hunt_engaged = TRUE
-	reattach_fallen_heads()
+	succour_fallen_hunters()
 
 /datum/quest/kill/notorious_bounty/on_first_pop()
 	var/obj/effect/landmark/quest_spawner/landmark = pending_landmark_ref?.resolve()
@@ -88,7 +88,7 @@
 	stop_hunt_tick()
 	end_ground()
 	release_boss()
-	reattach_fallen_heads()
+	succour_fallen_hunters()
 	despawn_gang()
 	return ..()
 
@@ -613,18 +613,31 @@
 			return TRUE
 	return FALSE
 
-/datum/quest/kill/notorious_bounty/proc/reattach_fallen_heads()
+/datum/quest/kill/notorious_bounty/proc/succour_fallen_hunters()
 	if(!hunt_engaged || !leash_origin)
 		return
-	for(var/mob/living/carbon/human/M in get_hunting_party())
-		if(QDELETED(M) || M.stat != DEAD || M.get_bodypart(BODY_ZONE_HEAD))
+	var/revive = CONFIG_GET(flag/notorious_revive_hunters)
+	for(var/mob/living/M as anything in get_hunting_party())
+		if(QDELETED(M) || M.stat == CONSCIOUS)
 			continue
 		var/turf/hunter_turf = get_turf(M)
 		if(!hunter_turf)
 			continue
 		if(max(abs(hunter_turf.x - leash_origin.x), abs(hunter_turf.y - leash_origin.y)) > NOTORIOUS_BOUNTY_LEASH_RANGE)
 			continue
-		reattach_head(M)
+		if(M.stat == DEAD && ishuman(M) && !M.get_bodypart(BODY_ZONE_HEAD))
+			reattach_head(M)
+		if(!revive)
+			continue
+		if(M.stat == DEAD)
+			if(M.mind?.current != M)
+				continue
+			M.grab_ghost(force = TRUE)
+			M.revive(full_heal = TRUE, admin_revive = TRUE)
+			to_chat(M, span_boldnotice("The scroll spends the last of its magicka dragging you back from Necra's door. You draw breath again."))
+			continue
+		M.fully_heal()
+		to_chat(M, span_boldnotice("The scroll spends the last of its magicka keeping you breathing. You come to."))
 
 /datum/quest/kill/notorious_bounty/proc/reattach_head(mob/living/carbon/human/M)
 	var/mob/living/brain/B = M.last_mind?.current

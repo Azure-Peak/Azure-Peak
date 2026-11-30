@@ -439,7 +439,7 @@ ROUNDSTART_RACES helf
 ROUNDSTART_RACES elfw
 ROUNDSTART_RACES elfd
 ROUNDSTART_RACES elfc
-ROUNDSTART_RACES halforc 
+ROUNDSTART_RACES halforc
 ROUNDSTART_RACES aasimar
 ROUNDSTART_RACES dullahan
 ROUNDSTART_RACES ooze
@@ -584,3 +584,6 @@ MONKEYCAP 64
 
 ## Enable the capitalist agenda on your server.
 ECONOMY
+
+## Uncomment to fully heal and revive the hunting party when a notorious bounty ends. This reduce player outlaw bonus and the hunters will get no triumph.
+#NOTORIOUS_REVIVE_HUNTERS
