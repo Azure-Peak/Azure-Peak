@@ -1,0 +1,4 @@
+author: "WeNeedMorePhoron"
+delete-after: True
+changes:
+  - bugfix: "Fixed the new XSS filters breaking SOME filegarden / lensdump link. Do not have quotation mark in your image they will get filtered."
