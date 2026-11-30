@@ -592,7 +592,7 @@
 					span_warning("[src] grabs me."), span_hear("I hear shuffling."), null, src)
 	to_chat(src, span_info("I grab [target]."))
 
-/mob/living/proc/set_pull_offsets(mob/living/target, grab_state = GRAB_PASSIVE)
+/mob/living/proc/set_pull_offsets(mob/living/target, grab_state = GRAB_PASSIVE, atom/movable/moving_mob)
 	if(target.buckled || target == src)
 		return
 	var/direction = get_dir(target, src)
@@ -611,7 +611,7 @@
 
 	var/mob/living/offset_mob = target
 	var/offset_index = "pulledby"
-	if((cmode || target.cmode) && target.grab_state < GRAB_AGGRESSIVE)
+	if((cmode || target.cmode) && grab_state < GRAB_AGGRESSIVE && target.grab_state < GRAB_AGGRESSIVE)
 		target.clear_grab_offset("pulledby")
 		offset_mob = src
 		offset_index = "pulling"
@@ -631,7 +631,8 @@
 		y_offset = offset
 	else if(direction & SOUTH)
 		y_offset = -offset
-	offset_mob.set_mob_offsets(offset_index, x_offset, y_offset)
+	var/animate_grab = grab_state < GRAB_AGGRESSIVE || offset_mob != moving_mob
+	offset_mob.set_mob_offsets(offset_index, x_offset, y_offset, animate_grab)
 	offset_mob.layer = MOB_LAYER + 0.05 * SIGN(y_offset)
 
 /mob/living/proc/reset_pull_offsets(mob/living/target, override)
@@ -644,9 +645,9 @@
 	var/list/mob_offsets = list()
 	var/list/pending_grab_offsets
 
-/mob/living/proc/set_mob_offsets(index, _x = 0, _y = 0)
+/mob/living/proc/set_mob_offsets(index, _x = 0, _y = 0, animate_grab = TRUE)
 	if(index == "pulledby" || index == "pulling")
-		queue_grab_offset(index, list("x" = _x, "y" = _y))
+		queue_grab_offset(index, list("x" = _x, "y" = _y), animate_grab)
 		return
 	if(index)
 		if(mob_offsets[index])
@@ -668,12 +669,15 @@
 	queue_grab_offset(index, null)
 	layer = lying ? LYING_MOB_LAYER : MOB_LAYER
 
-/mob/living/proc/queue_grab_offset(index, list/new_offset)
+/mob/living/proc/queue_grab_offset(index, list/new_offset, animate_grab = TRUE)
 	LAZYSET(pending_grab_offsets, index, new_offset)
+	if(!animate_grab)
+		apply_grab_offsets(FALSE)
+		return
 	// Upgrading a grab can clear the old offset before setting the new one.
 	addtimer(CALLBACK(src, PROC_REF(apply_grab_offsets)), world.tick_lag, TIMER_UNIQUE)
 
-/mob/living/proc/apply_grab_offsets()
+/mob/living/proc/apply_grab_offsets(animate_grab = TRUE)
 	var/offset_changed = FALSE
 	for(var/index in pending_grab_offsets)
 		var/list/new_offset = pending_grab_offsets[index]
@@ -686,7 +690,9 @@
 		offset_changed = TRUE
 	pending_grab_offsets = null
 	if(offset_changed)
-		update_transform(animate_offsets = TRUE)
+		if(!animate_grab)
+			animate(src, tag = "posture")
+		update_transform(animate_offsets = animate_grab)
 
 //mob verbs are a lot faster than object verbs
 //for more info on why this is not atom/pull, see examinate() in mob.dm
@@ -1130,7 +1136,9 @@
 		else
 			return FALSE
 
-	if(pulling)
+	var/atom/movable/pull_target = pulling
+	var/atom/old_pull_loc = pull_target?.loc
+	if(pull_target)
 		update_pull_movespeed()
 
 	. = ..()
@@ -1138,14 +1146,19 @@
 	update_sneak_invis()
 
 	if(. && isliving(pulling) && pulling != src)
-		set_pull_offsets(pulling, grab_state)
+		// Let the moving sprite's tile glide carry the new offset.
+		var/atom/movable/moving_grab_mob = src
+		if(pulling == pull_target && pulling.loc != old_pull_loc)
+			moving_grab_mob = pulling
+		set_pull_offsets(pulling, grab_state, moving_grab_mob)
 
 	if(pulledby && moving_diagonally != FIRST_DIAG_STEP && get_dist(src, pulledby) > 1 && (pulledby != moving_from_pull))//separated from our puller and not in the middle of a diagonal move.
 		pulledby.stop_pulling()
 	else
-		if(isliving(pulledby))
-			var/mob/living/L = pulledby
-			L.set_pull_offsets(src, pulledby.grab_state)
+		if(isliving(pulledby) && pulledby != moving_from_pull)
+			var/mob/living/puller = pulledby
+			var/atom/movable/moving_grab_mob = . ? src : null
+			puller.set_pull_offsets(src, puller.grab_state, moving_grab_mob)
 
 //	if(active_storage && !(CanReach(active_storage.parent,view_only = TRUE)))
 	if(active_storage)
