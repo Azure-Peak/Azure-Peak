@@ -39299,7 +39299,9 @@
 /turf/open/floor/rogue/churchrough,
 /area/rogue/under/cave/scarymaze)
 "gDy" = (
-/mob/living/simple_animal/hostile/retaliate/rogue/saiga/undead,
+/mob/living/simple_animal/hostile/retaliate/rogue/saiga/undead{
+	faction = list("undead")
+	},
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/under/cave/licharena)
 "gDI" = (
