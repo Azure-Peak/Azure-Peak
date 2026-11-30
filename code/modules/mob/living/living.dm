@@ -564,7 +564,7 @@
 
 		update_pull_movespeed()
 		if(!target.is_shifted)
-			set_pull_offsets(target, state)
+			set_pull_offsets(target, grab_state)
 	else
 		if(!supress_message)
 			var/sound_to_play = 'sound/combat/shove.ogg'
@@ -646,31 +646,41 @@
 
 /mob/living
 	var/list/mob_offsets = list()
+	var/list/pending_grab_offset
 
 /mob/living/proc/set_mob_offsets(index, _x = 0, _y = 0)
 	if(index == "pulledby")
-		var/list/previous_offset = mob_offsets[index]
-		if(previous_offset && previous_offset["x"] == _x && previous_offset["y"] == _y)
-			return
-		mob_offsets[index] = list("x" = _x, "y" = _y)
-		update_transform(animate_offsets = TRUE)
+		queue_grab_offset(list("x" = _x, "y" = _y))
 		return
 	if(index)
 		if(mob_offsets[index])
 			reset_offsets(index)
-		mob_offsets[index] = list("x" = _x, "y" = _y)
+	mob_offsets[index] = list("x" = _x, "y" = _y)
 	update_transform()
 
 /mob/living/proc/reset_offsets(index)
 	if(index == "pulledby")
-		if(!mob_offsets[index])
-			return
-		mob_offsets[index] = null
-		update_transform(animate_offsets = TRUE)
+		queue_grab_offset(null)
 		return
 	if(index && mob_offsets[index])
 		mob_offsets[index] = null
 	update_transform()
+
+/mob/living/proc/queue_grab_offset(list/new_offset)
+	pending_grab_offset = new_offset
+	// Upgrading a grab can clear the old offset before setting the new one.
+	addtimer(CALLBACK(src, PROC_REF(apply_grab_offset)), world.tick_lag, TIMER_UNIQUE)
+
+/mob/living/proc/apply_grab_offset()
+	var/list/new_offset = pending_grab_offset
+	var/list/previous_offset = mob_offsets["pulledby"]
+	pending_grab_offset = null
+	if(!new_offset && !previous_offset)
+		return
+	if(new_offset && previous_offset && new_offset["x"] == previous_offset["x"] && new_offset["y"] == previous_offset["y"])
+		return
+	mob_offsets["pulledby"] = new_offset
+	update_transform(animate_offsets = TRUE)
 
 //mob verbs are a lot faster than object verbs
 //for more info on why this is not atom/pull, see examinate() in mob.dm
