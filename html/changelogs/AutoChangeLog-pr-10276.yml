@@ -1,0 +1,4 @@
+author: "JustSomeGal"
+delete-after: True
+changes:
+  - rscadd: "Mercenary contract now correctly indicates that members of the Azurian Trading Company do not receive a mercenary stipend"
