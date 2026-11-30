@@ -1,9 +1,9 @@
-//Base hammer type. (Wood / Iron / Steel)
+// Hammers.
 /obj/item/rogueweapon/hammer
+	name = "hammer"
+	desc = "If you see this - scream, cry, piss, run, shit yourself, then report it to a dev. This shouldn't be here."
 	force = 21
 	possible_item_intents = list(/datum/intent/mace/strike, /datum/intent/mace/smash)
-	name = "hammer"
-	desc = "If you see this - scream, cry, piss, run, shit yourself, then report it to a dev. Shouldn't be here."
 	icon_state = "hammer"
 	icon = 'icons/roguetown/weapons/tools.dmi'
 	sharpness = IS_BLUNT
@@ -403,20 +403,33 @@
 
 	while(do_after(user, CLICK_CD_MELEE, TRUE, M))
 
-/obj/item/rogueweapon/hammer/wood	// wood hammer (mallet)
+/obj/item/rogueweapon/hammer/wood
 	name = "wooden mallet"
 	desc = "A wooden mallet is an Artificer's second-best friend! But it may also come in handy to a Blacksmith or Tailor.."
 	icon_state = "hammer_w"
 	force = 16
 	anvilrepair = /datum/skill/craft/crafting
 
-/obj/item/rogueweapon/hammer/stone	// stone hammer
+/obj/item/rogueweapon/hammer/stone
 	name = "stone hammer"
 	desc = "A makeshift hammer, made with a crudely chiseled-down rock."
 	icon_state = "hammer_r"
 	force = 18
 	max_integrity = 15
 	anvilrepair = /datum/skill/craft/crafting
+
+/obj/item/rogueweapon/hammer/copper
+	name = "copper hammer"
+	desc = "A copper hammer, slightly better than a stone hammer."
+	icon_state = "hammer_c"
+	force = 20
+	max_integrity = 100
+
+/obj/item/rogueweapon/hammer/iron	// iron hammer
+	name = "hammer"
+	desc = "Each strikes reverberate loudly chanting war!"
+	icon_state = "hammer_i"
+	smeltresult = /obj/item/ingot/iron
 
 /obj/item/rogueweapon/hammer/paalloy
 	name = "ancient hammer"
@@ -442,19 +455,6 @@
 	force = 24
 	max_integrity = 300
 
-/obj/item/rogueweapon/hammer/copper
-	name = "copper hammer"
-	desc = "A copper hammer, slightly better than a stone hammer."
-	icon_state = "hammer_c"
-	force = 20
-	max_integrity = 100
-
-/obj/item/rogueweapon/hammer/iron	// iron hammer
-	name = "hammer"
-	desc = "Each strikes reverberate loudly chanting war!"
-	icon_state = "hammer_i"
-	smeltresult = /obj/item/ingot/iron
-
 /obj/item/rogueweapon/hammer/steel	// steel hammer
 	name = "claw hammer"
 	desc = "Steel to drive the iron nail without mercy."
@@ -478,6 +478,7 @@
 			return
 	..()
 */
+
 /obj/item/rogueweapon/hammer/blacksteel
 	name = "blacksteel hammer"
 	desc = "A hammer made of blacksteel, to drive even the hardest metals into submission."
@@ -489,15 +490,15 @@
 	max_integrity = 450
 	force = 28
 
+// Tongs.
 /obj/item/rogueweapon/tongs
-	force = 10
-	possible_item_intents = list(/datum/intent/mace/strike)
 	name = "tongs"
 	desc = "A pair of iron tongs that'll hold onto Psydonia's hottest metal, betwixt a hammering and an anvil's song to forge masterworks of craft."
 	icon_state = "tongs"
 	icon = 'icons/roguetown/weapons/tools.dmi'
 	sharpness = IS_BLUNT
-	//dropshrink = 0.8
+	force = 10
+	possible_item_intents = list(/datum/intent/mace/strike)
 	wlength = WLENGTH_SHORT
 	slot_flags = ITEM_SLOT_HIP
 	tool_behaviour = TOOL_IMPROVISED_HEMOSTAT
@@ -609,6 +610,23 @@
 		else
 			icon_state = "stonetongsi0"
 
+/obj/item/rogueweapon/tongs/paalloy
+	name = "ancient tongs"
+	desc = "Polished gilbranze pincers the molten alloy, putting it before the anvil and hammer. Soon, it will fashion a new legacy; one unmarred by this dogmatic millennia."
+	icon_state = "atongs"
+	smeltresult = null
+	auto_collect = TRUE
+
+/obj/item/rogueweapon/tongs/paalloy/update_icon()
+	. = ..()
+	if(!hingot)
+		icon_state = "atongs"
+	else
+		if(hott)
+			icon_state = "atongsi1"
+		else
+			icon_state = "atongsi0"
+
 /obj/item/rogueweapon/tongs/aalloy
 	name = "decrepit tongs"
 	desc = "Rotted metal pincers the molten alloy, putting it before the anvil and hammer. Soon, it will fashion a new legacy; one unmarred by this dogmatic millennia."
@@ -620,23 +638,6 @@
 	auto_collect = FALSE
 
 /obj/item/rogueweapon/tongs/aalloy/update_icon()
-	. = ..()
-	if(!hingot)
-		icon_state = "atongs"
-	else
-		if(hott)
-			icon_state = "atongsi1"
-		else
-			icon_state = "atongsi0"
-
-/obj/item/rogueweapon/tongs/paalloy
-	name = "ancient tongs"
-	desc = "Polished gilbranze pincers the molten alloy, putting it before the anvil and hammer. Soon, it will fashion a new legacy; one unmarred by this dogmatic millennia."
-	icon_state = "atongs"
-	smeltresult = null
-	auto_collect = TRUE
-
-/obj/item/rogueweapon/tongs/paalloy/update_icon()
 	. = ..()
 	if(!hingot)
 		icon_state = "atongs"
