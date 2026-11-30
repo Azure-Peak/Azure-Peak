@@ -338,5 +338,5 @@
 	chargetime = 4 SECONDS
 	swingdelay = 1 SECONDS
 	reach = 2
-	damfactor = 4 // 25% less damage
+	damfactor = 4 // 25% less damage.
 	cleave = /datum/cleave_pattern/lance
