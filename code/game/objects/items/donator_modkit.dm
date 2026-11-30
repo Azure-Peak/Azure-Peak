@@ -1,6 +1,6 @@
 //Handles donator modkit code - basically akin to old Citadel/F13 modkit donator system.
 //Tl;dr - Click the assigned modkit to the object type's parent, it'll change it into the child. Modkits, aka enchanting kits, are what you get.
-/obj/item/enchantingkit
+/obj/item/enchantingkit 
 	name = "morphing elixir"
 	desc = "A small container of special morphing dust, perfect to make a specific item."
 	icon = 'icons/obj/items/donor_objects.dmi'	//We default to here just to avoid tons of uneeded sprites.
