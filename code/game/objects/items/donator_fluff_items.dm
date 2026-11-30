@@ -4709,6 +4709,15 @@ As Excaliber."
 	else
 		return "shibari_f_0"
 
+/obj/item/rogueweapon/sword/rapier/terrydactyl_fatalis
+	name = "Fatalis"
+	desc = "A beautiful, treasured rapier steeped in grief and anguish. When the sword is drawn from its scabbard, the blade itself begins to weep, drenched in bloody tears that cling to the blade and crossguard. The only thing that alleviates it is for someone to be brought to Necra's grasp: a victim or the wielder themself.\n\nTo draw this blade is to swear death must occur. To not fulfill this oath will assuredly lead to calamity. You can feel it, instinctually, in some deep, primal part of you. That this blade is something great, something terrible, and something incredibly beautiful.\n\n<i>”For the freedom we find in each other's arms, in one another's lips, at the cusp of death. None will stand in my, or your, way. Love me as I do you, for love is something that has to be fought for.”</i>"
+	icon = 'icons/obj/items/donor_weapons_64.dmi'
+	icon_state = "terrydactyl"
+
+/obj/item/rogueweapon/sword/rapier/terrydactyl_fatalis/get_examine_highlight_status()
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_VERYODD, "It whispers a terrible promise: that once it is drawn, a death will follow, whether a victim's or its bearer's"))
+
 //Guidesa
 /obj/item/rogueweapon/shield/buckler/guidesa_bonebuckler
 	name = "bone buckler"
