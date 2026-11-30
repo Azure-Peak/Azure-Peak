@@ -698,9 +698,8 @@
 			var/turf/above = get_step_multiz(curloc, UP)
 			if(istype(above, /turf/open/transparent/openspace))
 				forceMove(above)
-	spin = FALSE
-	if(spin)
-		SpinAnimation(5, 1)
+	if(spin && isitem(src))
+		TT.start_item_spin()
 
 	SEND_SIGNAL(src, COMSIG_MOVABLE_POST_THROW, TT, spin)
 	SSthrowing.processing[src] = TT
