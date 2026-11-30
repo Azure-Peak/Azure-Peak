@@ -9589,7 +9589,7 @@
 	color = "#3f3f3f";
 	dir = 1
 	},
-/mob/living/carbon/human/species/skeleton/npc/hardspread,
+/mob/living/carbon/human/species/skeleton/npc/hard,
 /turf/open/floor/rogue/carpet/lord/center,
 /area/rogue/under/cave/licharena/bossroom)
 "bGJ" = (
@@ -20044,7 +20044,7 @@
 /turf/open/floor/rogue/ruinedwood/spiral,
 /area/rogue/indoors/town/dwarfin)
 "dtX" = (
-/mob/living/carbon/human/species/skeleton/npc/hardspread,
+/mob/living/carbon/human/species/skeleton/npc/hard,
 /turf/open/floor/rogue/church,
 /area/rogue/under/cave/licharena)
 "dua" = (
@@ -23883,6 +23883,10 @@
 /obj/structure/closet/crate/drawer,
 /turf/open/floor/rogue/wood,
 /area/rogue/indoors/town/steward)
+"ebr" = (
+/mob/living/carbon/human/species/skeleton/npc/hard,
+/turf/open/floor/rogue/churchrough,
+/area/rogue/under/cave/licharena)
 "ebs" = (
 /obj/structure/fermentation_keg/random/water,
 /turf/open/floor/rogue/cobble,
@@ -38855,7 +38859,7 @@
 	color = "#3f3f3f";
 	dir = 1
 	},
-/mob/living/carbon/human/species/skeleton/npc/hardspread,
+/mob/living/carbon/human/species/skeleton/npc/hard,
 /turf/open/floor/rogue/church,
 /area/rogue/under/cave/licharena)
 "gzL" = (
@@ -39210,6 +39214,10 @@
 	},
 /turf/open/floor/rogue/woodturned,
 /area/rogue/outdoors/mountains)
+"gDc" = (
+/mob/living/carbon/human/species/skeleton/npc/hard,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/licharena)
 "gDi" = (
 /obj/structure/fluff/railing/fence,
 /turf/open/floor/rogue/concrete,
@@ -41024,6 +41032,10 @@
 /obj/structure/hotspring/border/eleven,
 /turf/open/floor/rogue/grasscold,
 /area/rogue/outdoors/rtfield/abandonedhotsprings)
+"gUs" = (
+/mob/living/carbon/human/species/skeleton/npc/hard,
+/turf/open/floor/rogue/carpet/lord/center,
+/area/rogue/under/cave/licharena)
 "gUu" = (
 /obj/structure/far_travel,
 /turf/open/floor/rogue/cobblerock,
@@ -43977,6 +43989,10 @@
 	},
 /turf/open/water/river/flow/east,
 /area/rogue/under/cavewet/bogcaves/south)
+"huV" = (
+/mob/living/carbon/human/species/skeleton/npc/hard,
+/turf/open/floor/rogue/churchmarble,
+/area/rogue/under/cave/licharena)
 "huW" = (
 /obj/structure/closet/crate/chest/inqcrate,
 /obj/item/paper/scroll,
@@ -47424,7 +47440,7 @@
 /obj/structure/fluff/walldeco/chains{
 	icon_state = "chains4"
 	},
-/mob/living/carbon/human/species/skeleton/npc/hardspread,
+/mob/living/carbon/human/species/skeleton/npc/hard,
 /turf/open/floor/rogue/churchrough,
 /area/rogue/under/cave/licharena)
 "hZx" = (
@@ -56756,7 +56772,7 @@
 	pixel_y = 17;
 	pixel_x = -8
 	},
-/mob/living/carbon/human/species/skeleton/npc/hardspread,
+/mob/living/carbon/human/species/skeleton/npc/hard,
 /obj/machinery/light/rogue/candle,
 /turf/open/floor/rogue/churchrough,
 /area/rogue/under/cave/licharena)
@@ -57536,7 +57552,7 @@
 /obj/effect/decal/edge{
 	color = "#3f3f3f"
 	},
-/mob/living/carbon/human/species/skeleton/npc/hardspread,
+/mob/living/carbon/human/species/skeleton/npc/hard,
 /turf/open/floor/rogue/carpet/lord/center,
 /area/rogue/under/cave/licharena/bossroom)
 "jGF" = (
@@ -65219,7 +65235,7 @@
 /obj/structure/fluff/walldeco/chains{
 	icon_state = "chains3"
 	},
-/mob/living/carbon/human/species/skeleton/npc/hardspread,
+/mob/living/carbon/human/species/skeleton/npc/hard,
 /turf/open/floor/rogue/churchrough,
 /area/rogue/under/cave/licharena)
 "kTT" = (
@@ -68090,6 +68106,10 @@
 /obj/structure/fluff/walldeco/wantedposter/l,
 /turf/open/floor/rogue/cobble,
 /area/rogue/outdoors/town)
+"lrs" = (
+/mob/living/carbon/human/species/skeleton/npc/hardspread,
+/mob/living/carbon/human/species/skeleton/npc/hard,
+/area/rogue/under/cave/licharena)
 "lrv" = (
 /obj/structure/fluff/walldeco/church/line,
 /obj/structure/chair/stool/rogue,
@@ -77079,7 +77099,7 @@
 	pixel_y = 17;
 	pixel_x = -8
 	},
-/mob/living/carbon/human/species/skeleton/npc/hardspread,
+/mob/living/carbon/human/species/skeleton/npc/hard,
 /turf/open/floor/rogue/churchrough,
 /area/rogue/under/cave/licharena)
 "mQe" = (
@@ -96503,7 +96523,7 @@
 /turf/open/floor/rogue/blocks/green,
 /area/rogue/under/town/sewer)
 "pZR" = (
-/mob/living/carbon/human/species/skeleton/npc/hardspread,
+/mob/living/carbon/human/species/skeleton/npc/hard,
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/under/cave/licharena)
 "pZS" = (
@@ -141635,6 +141655,13 @@
 	},
 /turf/open/floor/rogue/naturalstone,
 /area/rogue/outdoors/beach/forest/south)
+"xxs" = (
+/obj/effect/decal/edge{
+	color = "#3f3f3f"
+	},
+/mob/living/carbon/human/species/skeleton/npc/hard,
+/turf/open/floor/rogue/carpet/lord/center,
+/area/rogue/under/cave/licharena)
 "xxu" = (
 /obj/structure/vine,
 /turf/closed/mineral/random/rogue,
@@ -142570,7 +142597,7 @@
 	color = "#3f3f3f";
 	dir = 9
 	},
-/mob/living/carbon/human/species/skeleton/npc/hardspread,
+/mob/living/carbon/human/species/skeleton/npc/hard,
 /turf/open/floor/rogue/church,
 /area/rogue/under/cave/licharena)
 "xFV" = (
@@ -163382,7 +163409,7 @@ vPV
 tbi
 qJg
 gky
-eJg
+gDc
 gky
 kOI
 oFe
@@ -165179,7 +165206,7 @@ awU
 vek
 sZl
 bkF
-nbt
+xxs
 mMw
 rQV
 pJP
@@ -166972,7 +166999,7 @@ jgF
 jgF
 rQV
 swu
-ulY
+ebr
 vKr
 vKr
 vKr
@@ -168801,7 +168828,7 @@ msx
 bFc
 gky
 gky
-eJg
+gDc
 lSA
 ugT
 gky
@@ -169705,7 +169732,7 @@ msx
 gky
 tTJ
 gky
-eJg
+lrs
 gky
 iLR
 bFc
@@ -171492,7 +171519,7 @@ jgF
 jgF
 rQV
 swu
-ulY
+ebr
 vKr
 vKr
 vKr
@@ -174216,7 +174243,7 @@ mJf
 mJf
 eQF
 lmt
-aqF
+gUs
 lmt
 pjR
 wzi
@@ -175123,7 +175150,7 @@ awU
 vek
 vek
 vek
-uzC
+huV
 ctc
 rQV
 jgF
@@ -282699,7 +282726,7 @@ rQV
 pXB
 xKc
 lmt
-nbt
+xxs
 ghA
 eve
 nsG
@@ -286315,7 +286342,7 @@ rQV
 pXB
 xKc
 lmt
-nbt
+xxs
 ghA
 eve
 nsG
