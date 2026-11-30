@@ -1,9 +1,0 @@
-author: "CydiaButt13"
-delete-after: True
-changes:
-  - rscadd: "catcall emote"
-  - rscadd: "iwhistle emote"
-  - sound: "added wolfwhistle1.ogg"
-  - sound: "added wolfwhistle2.ogg"
-  - sound: "added impresswhistle1.ogg"
-  - sound: "added impresswhistle2.ogg"

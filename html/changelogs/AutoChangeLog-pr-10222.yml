@@ -1,8 +1,0 @@
-author: "radarseas"
-delete-after: True
-changes:
-  - rscadd: "Added new lines for Deadite NPCs (they actually had these, I just forgot to make them use them so they used skeleton lines)."
-  - balance: "Deadite NPCs now bite at 10% vs 50% of the time, making them more actively on clawing you."
-  - bugfix: "Deadite NPCs no longer attempt to use throwing weaponry or restock tossblades."
-  - bugfix: "Deadite NPCs now respect trait_no_bite."
-  - bugfix: "Deadite NPCs properly override their factions as intended, dropping prior factional ties (Undead and Zombies)."
