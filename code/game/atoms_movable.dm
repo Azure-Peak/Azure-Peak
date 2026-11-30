@@ -421,9 +421,7 @@
 			stop_pulling()
 		else
 			var/pull_dir = get_dir(src, pulling)
-			var/adjacent_grab = grab_state >= GRAB_AGGRESSIVE && isliving(src) && isliving(pullee) && Adjacent(pullee)
-			var/diagonal_drag = !adjacent_grab && moving_diagonally != SECOND_DIAG_STEP && ISDIAGONALDIR(pull_dir)
-			if(get_dist(src, pulling) > 1 || diagonal_drag)
+			if(get_dist(src, pulling) > 1 || (moving_diagonally != SECOND_DIAG_STEP && ((pull_dir - 1) & pull_dir)))
 				pullee.moving_from_pull = src
 				if(pull_dir in GLOB.cardinals)
 					pullee.Move(T, get_dir(pullee, T), glide_size)
