@@ -157,7 +157,7 @@ GLOBAL_DATUM_INIT(ghost_hermes, /datum/ghost_hermes, new)
 	var/target = P.mailedto
 	sign_mail(P, sender)
 	if(!mail_exists(target))
-		to_chat(user, span_warning(mail_fail_msg(target)))
+		to_chat(user, span_warning(mail_fail_msg("[params["recipient"]]")))
 		qdel(P)
 		return FALSE
 	var/datum/pending_mail/PM = new(P, sender, target, user.ckey, rand(GHOST_LETTER_DELAY_MIN, GHOST_LETTER_DELAY_MAX))

@@ -87,7 +87,7 @@
 		<b>Bounty Poster:</b> <a href="?src=[REF(src)];poster=1">[roleprefs["bounty_poster_key"]?GLOB.bounty_posters[roleprefs["bounty_poster_key"]]:"Unset"]</a><br/>
 		<b>Bounty Severity:</b> <a href="?src=[REF(src)];severity=1">[roleprefs["bounty_severity_key"]?GLOB.vagabond_severities[roleprefs["bounty_severity_key"]]:"Unset"]</a><br/>
 		<b>Bounty Reason:</b> <a href="?src=[REF(src)];crime=1">[roleprefs["my_crime"]?"Edit":"Unset"]</a><br/>
-		[roleprefs["my_crime"]?roleprefs["my_crime"]:""]<br/>
+		[roleprefs["my_crime"]?html_encode(roleprefs["my_crime"]):""]<br/>
 		<center><a href="?src=[REF(src)];subprefsexit=1">EXIT</a>\t\t<a href="?src=[REF(src)];subprefsreset=1">RESET</a></center>
 	"}
 	// the fact that the window width/height will be different each time is the main reason this isn't all done in a parent proc on /datum/job
@@ -143,14 +143,14 @@
 		var/list/poster_choices = list()
 		for(var/key in GLOB.bounty_posters)
 			poster_choices[GLOB.bounty_posters[key]] = key
-		var/choice = input(H, "Who placed a bounty on you?", "Bounty Poster") as anything in poster_choices
+		var/choice = tgui_input_list(H, "Who placed a bounty on you?", "Bounty Poster", poster_choices)
 		bounty_poster_key = poster_choices[choice]
 
 	if(!bounty_severity_key)
 		var/list/sev_choices = list()
 		for(var/key in GLOB.vagabond_bounty_severities)
 			sev_choices[GLOB.vagabond_bounty_severities[key]["name"]] = key
-		var/choice = input(H, "How severe are your crimes?", "Bounty Amount") as anything in sev_choices
+		var/choice = tgui_input_list(H, "How severe are your crimes?", "Bounty Amount", sev_choices)
 		bounty_severity_key = sev_choices[choice]
 
 	var/bounty_poster = GLOB.bounty_posters[bounty_poster_key]

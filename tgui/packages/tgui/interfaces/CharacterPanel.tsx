@@ -138,6 +138,7 @@ function Html(props: { text?: string }) {
     <Box
       as="span"
       color="label"
+      // biome-ignore lint/security/noDangerouslySetInnerHtml: sanitized
       dangerouslySetInnerHTML={{ __html: sanitizeText(props.text) }}
     />
   );
