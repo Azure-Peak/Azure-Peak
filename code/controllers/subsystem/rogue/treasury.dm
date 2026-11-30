@@ -3,20 +3,15 @@
 	if(name)
 		names_to += name
 	if(job)
-		var/list/L = list()
-		if(islist(job))
-			L = job
-		else
-			L += job
-		for(var/J in L)
-			for(var/mob/living/carbon/human/X in GLOB.human_list)
-				if(X.job == J)
-					names_to |= X.real_name
-	if(names_to.len)
-		for(var/mob/living/carbon/human/X in GLOB.human_list)
-			if(X.real_name in names_to)
-				if(!X.stat)
-					to_chat(X, span_biginfo("[msg]"))
+		var/list/L = islist(job) ? job : list(job)
+		for(var/mob/living/carbon/human/X in GLOB.player_list)
+			if(X.job in L)
+				names_to |= X.real_name
+	if(!length(names_to))
+		return
+	for(var/mob/living/carbon/human/X in GLOB.player_list)
+		if(!X.stat && (X.real_name in names_to))
+			to_chat(X, span_biginfo("[msg]"))
 
 SUBSYSTEM_DEF(treasury)
 	name = "treasury"
