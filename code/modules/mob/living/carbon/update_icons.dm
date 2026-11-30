@@ -27,12 +27,8 @@
 		if(posture_changed || size_changed || !(movement_type & FLOATING))
 			target_y = get_standard_pixel_y_offset(lying)
 
-	if(animate_posture && lying)
+	if(animate_posture)
 		animate(src, transform = new_transform, pixel_x = target_x, pixel_y = target_y, time = 0.2 SECONDS, easing = SINE_EASING, tag = "posture")
-	else if(animate_posture)
-		pixel_x = target_x
-		pixel_y = target_y
-		animate(src, transform = new_transform, pixel_y = target_y, time = 0.2 SECONDS, easing = EASE_IN | EASE_OUT, tag = "posture")
 	else if(posture_changed || size_changed)
 		animate(src, tag = "posture")
 		transform = new_transform
