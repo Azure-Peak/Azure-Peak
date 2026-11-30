@@ -6,17 +6,19 @@
 	added_skills = list(list(/datum/skill/magic/arcane, 1, 6), list(/datum/skill/misc/reading, 1, 6))
 
 /datum/virtue/combat/magical_potential/apply_to_human(mob/living/carbon/human/recipient)
-	if (!recipient.get_skill_level(/datum/skill/magic/arcane))
+	var/was_mage = recipient.get_skill_level(/datum/skill/magic/arcane) > 0
+	if (!was_mage)
 		if (!recipient.mind?.has_spell(/datum/action/cooldown/spell/touch/prestidigitation))
 			recipient.mind?.AddSpell(new /datum/action/cooldown/spell/touch/prestidigitation)
 		ADD_TRAIT(recipient, TRAIT_ARCYNE, TRAIT_GENERIC)
-		add_arcyne_potential_utilities(recipient, (!HAS_TRAIT(recipient, TRAIT_MEDIUMARMOR) && !HAS_TRAIT(recipient, TRAIT_HEAVYARMOR) && !HAS_TRAIT(recipient, TRAIT_DODGEEXPERT) && !HAS_TRAIT(recipient, TRAIT_CRITICAL_RESISTANCE) && !HAS_TRAIT(recipient, TRAIT_BLOOD_RESISTANCE) && !HAS_TRAIT(recipient, TRAIT_NOPAIN) && !HAS_TRAIT(recipient, TRAIT_NOPAINSTUN)) ? 4 : 1)
-	else
-		add_arcyne_potential_utilities(recipient, 4)
+	recipient.invoke_after_loadout(CALLBACK(src, PROC_REF(add_arcyne_potential_utilities), recipient, was_mage))
 
-/datum/virtue/combat/magical_potential/proc/add_arcyne_potential_utilities(mob/living/carbon/human/recipient, amount)
+/datum/virtue/combat/magical_potential/proc/add_arcyne_potential_utilities(mob/living/carbon/human/recipient, was_mage)
 	if(!recipient.mind)
 		return
+	var/amount = 4
+	if(!was_mage && (HAS_TRAIT(recipient, TRAIT_MEDIUMARMOR) || HAS_TRAIT(recipient, TRAIT_HEAVYARMOR) || HAS_TRAIT(recipient, TRAIT_DODGEEXPERT) || HAS_TRAIT(recipient, TRAIT_CRITICAL_RESISTANCE) || HAS_TRAIT(recipient, TRAIT_BLOOD_RESISTANCE) || HAS_TRAIT(recipient, TRAIT_NOPAIN) || HAS_TRAIT(recipient, TRAIT_NOPAINSTUN)))
+		amount = 1
 	if(!LAZYLEN(recipient.mind.mage_aspect_config))
 		recipient.mind.setup_mage_aspects(list("mastery" = FALSE, "major" = 0, "minor" = 0, "utilities" = 0), grant_attunement = FALSE)
 	recipient.mind.mage_aspect_config["utilities"] += amount

@@ -1,0 +1,4 @@
+author: "WeNeedMorePhoron"
+delete-after: True
+changes:
+  - rscadd: "Ashes now give a 30 seconds gated message in chat if you scatter them. Eggs also have their message gated. Also changed the grammar of the sentences."

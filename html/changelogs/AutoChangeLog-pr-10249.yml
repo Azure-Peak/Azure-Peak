@@ -1,0 +1,6 @@
+author: "WeNeedMorePhoron"
+delete-after: True
+changes:
+  - rscadd: "You get a parcel flavored screen alert instead of a letter flavored alert when you receive an estate sack from your estates, preventing you from mistakenly thinking you're popular with the ladies"
+  - rscadd: "Optimized estates package sending."
+  - rscadd: "Food no longer rot inside master of mails."

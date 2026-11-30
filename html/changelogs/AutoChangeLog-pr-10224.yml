@@ -1,0 +1,6 @@
+author: "radarseas"
+delete-after: True
+changes:
+  - rscadd: "Added and adjusted the end-of-round scores + stats a bit. Most notably god scores are a lot more evened out and lore-accurate to a degree."
+  - rscadd: "Added one extra say line to the Xylix's fortune. Because I can."
+  - bugfix: "Zizo no longer misleadingly lies about lux extractions being clergy killed"
