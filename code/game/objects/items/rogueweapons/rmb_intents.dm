@@ -157,7 +157,7 @@
 
 /datum/rmb_intent/feint
 	name = "feint"
-	desc = "(RMB WHILE IN COMBAT MODE) A deceptive half-attack with no follow-through, meant to force your opponent to open their guard. Will fail on targets that are relaxed and less alert. Feinting will always Expose someone channeling a yellow or red intent spell and cancel their cast."
+	desc = "(RMB WHILE IN COMBAT MODE) A deceptive half-attack with no follow-through, meant to force your opponent to open their guard. Will fail on targets that are relaxed and less alert. Feinting someone channeling a yellow or red intent spell will always leave them Vulnerable and cancel their cast."
 	icon_state = "rmbfeint"
 	var/feintdur = 7.5 SECONDS
 
@@ -239,11 +239,7 @@
 
 	L.interrupt_spell_channel()
 
-	var/effect_to_apply = ((channel_broken || !L.mind) ? /datum/status_effect/debuff/exposed : /datum/status_effect/debuff/vulnerable)
-	if(channel_broken)
-		L.remove_status_effect(/datum/status_effect/debuff/vulnerable)
-
-	L.apply_status_effect(effect_to_apply, feintdur)
+	L.apply_status_effect(/datum/status_effect/debuff/vulnerable, feintdur)
 	L.apply_status_effect(/datum/status_effect/debuff/clickcd, max(1.5 SECONDS + skill_factor, 2.5 SECONDS))
 	L.Immobilize(0.5 SECONDS)
 	L.stamina_add(L.stamina * 0.1)
