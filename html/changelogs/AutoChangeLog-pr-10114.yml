@@ -1,5 +1,0 @@
-author: "KatTheFox"
-delete-after: True
-changes:
-  - rscadd: "The Eoran coven's \"Familial Bond\" power has been reworked to be significantly more functional and less annoying. Notable changes include text rewrites, increased range, and the health/location pings being moved from a constant spam to a verb given to both bonded parties."
-  - bugfix: "The \"Familial Bond\" power is now deactivated properly when the bond ends (such as if one of the bonded parties dies), instead of making you wait the entire 10 minute duration even if one of them keels over immediately."
