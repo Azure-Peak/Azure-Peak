@@ -1,0 +1,5 @@
+author: "dopamiin0"
+delete-after: True
+changes:
+  - bugfix: "gives a donator access to their item"
+  - rscadd: "lets them wear it where they want to"
