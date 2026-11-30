@@ -491,7 +491,7 @@ GLOBAL_LIST_INIT(t4rune_types, generate_t4rune_types())
 
 /obj/effect/decal/cleanable/roguerune/arcyne/binding/attack_right(mob/user)
 	. = ..()
-	if(summoned_thing && (input(user,"Would you like to cancel this summoning attempt?","Fallback","No") as anything in list("Yes","No") | null)=="Yes")
+	if(summoned_thing && (tgui_input_list(user,"Would you like to cancel this summoning attempt?","Fallback", list("Yes", "No"),"No") | null)=="Yes")
 		busy = FALSE
 		if(istype(summoned_thing, /mob/living/carbon/human/species/familiar/void))
 			var/static/list/refund_costs = list(/obj/item/magic/artifact = 1, /obj/item/magic/voidstone = 2, /obj/item/magic/leyline = 1)
