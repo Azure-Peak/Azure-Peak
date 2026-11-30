@@ -427,6 +427,8 @@
 					pullee.Move(T, get_dir(pullee, T), glide_size)
 				else
 					pullee.forceMove(T)
+					if(!QDELETED(pullee) && isliving(pullee) && grab_state >= GRAB_AGGRESSIVE)
+						pullee.set_glide_size(glide_size)
 				if(pullee && !QDELETED(pullee))
 					pullee.moving_from_pull = null
 			check_pulling()

@@ -1,5 +1,5 @@
 //IMPORTANT: Multiple animate() calls do not stack well, so try to do them all at once if you can.
-/mob/living/carbon/update_transform(forcepixel, animate_offsets = FALSE)
+/mob/living/carbon/update_transform(forcepixel, animate_offsets = FALSE, offset_time)
 	var/matrix/new_transform = matrix(transform)
 	var/posture_changed = lying != lying_prev && rotate_on_lying
 	var/animate_posture = posture_changed && (!lying || !lying_prev)
@@ -30,7 +30,9 @@
 	if(animate_posture && lying)
 		animate(src, transform = new_transform, pixel_x = target_x, pixel_y = target_y, time = 0.2 SECONDS, easing = SINE_EASING, tag = "posture")
 	else if(animate_posture)
-		animate(src, transform = new_transform, pixel_x = target_x, pixel_y = target_y, time = 0.3 SECONDS, easing = SINE_EASING, tag = "posture")
+		pixel_x = target_x
+		pixel_y = target_y
+		animate(src, transform = new_transform, pixel_y = target_y, time = 0.2 SECONDS, easing = EASE_IN | EASE_OUT, tag = "posture")
 	else if(posture_changed || size_changed)
 		animate(src, tag = "posture")
 		transform = new_transform
@@ -38,7 +40,8 @@
 		pixel_y = target_y
 	else if(pixel_x != target_x || pixel_y != target_y)
 		if(animate_offsets && !(movement_type & FLOATING))
-			animate(src, pixel_x = target_x, pixel_y = target_y, time = 0.2 SECONDS, easing = SINE_EASING | EASE_OUT, flags = ANIMATION_PARALLEL, tag = "posture")
+			var/offset_easing = offset_time ? LINEAR_EASING : SINE_EASING | EASE_OUT
+			animate(src, pixel_x = target_x, pixel_y = target_y, time = offset_time || 0.2 SECONDS, easing = offset_easing, tag = "posture")
 		else
 			pixel_x = target_x
 			pixel_y = target_y

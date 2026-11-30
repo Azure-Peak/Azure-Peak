@@ -631,8 +631,10 @@
 		y_offset = offset
 	else if(direction & SOUTH)
 		y_offset = -offset
-	var/animate_grab = grab_state < GRAB_AGGRESSIVE || offset_mob != moving_mob
-	offset_mob.set_mob_offsets(offset_index, x_offset, y_offset, animate_grab)
+	var/step_time
+	if(grab_state >= GRAB_AGGRESSIVE && offset_mob == moving_mob && offset_mob.glide_size > 0)
+		step_time = world.icon_size * world.tick_lag / offset_mob.glide_size
+	offset_mob.set_mob_offsets(offset_index, x_offset, y_offset, step_time)
 	offset_mob.layer = MOB_LAYER + 0.05 * SIGN(y_offset)
 
 /mob/living/proc/reset_pull_offsets(mob/living/target, override)
@@ -645,9 +647,9 @@
 	var/list/mob_offsets = list()
 	var/list/pending_grab_offsets
 
-/mob/living/proc/set_mob_offsets(index, _x = 0, _y = 0, animate_grab = TRUE)
+/mob/living/proc/set_mob_offsets(index, _x = 0, _y = 0, step_time)
 	if(index == "pulledby" || index == "pulling")
-		queue_grab_offset(index, list("x" = _x, "y" = _y), animate_grab)
+		queue_grab_offset(index, list("x" = _x, "y" = _y), step_time)
 		return
 	if(index)
 		if(mob_offsets[index])
@@ -669,15 +671,15 @@
 	queue_grab_offset(index, null)
 	layer = lying ? LYING_MOB_LAYER : MOB_LAYER
 
-/mob/living/proc/queue_grab_offset(index, list/new_offset, animate_grab = TRUE)
+/mob/living/proc/queue_grab_offset(index, list/new_offset, step_time)
 	LAZYSET(pending_grab_offsets, index, new_offset)
-	if(!animate_grab)
-		apply_grab_offsets(FALSE)
+	if(step_time)
+		apply_grab_offsets(step_time)
 		return
 	// Upgrading a grab can clear the old offset before setting the new one.
 	addtimer(CALLBACK(src, PROC_REF(apply_grab_offsets)), world.tick_lag, TIMER_UNIQUE)
 
-/mob/living/proc/apply_grab_offsets(animate_grab = TRUE)
+/mob/living/proc/apply_grab_offsets(step_time)
 	var/offset_changed = FALSE
 	for(var/index in pending_grab_offsets)
 		var/list/new_offset = pending_grab_offsets[index]
@@ -690,9 +692,7 @@
 		offset_changed = TRUE
 	pending_grab_offsets = null
 	if(offset_changed)
-		if(!animate_grab)
-			animate(src, tag = "posture")
-		update_transform(animate_offsets = animate_grab)
+		update_transform(animate_offsets = TRUE, offset_time = step_time)
 
 //mob verbs are a lot faster than object verbs
 //for more info on why this is not atom/pull, see examinate() in mob.dm
