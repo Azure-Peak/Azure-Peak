@@ -30,13 +30,18 @@
 	if(animate_posture && lying)
 		animate(src, transform = new_transform, pixel_x = target_x, pixel_y = target_y, time = 0.2 SECONDS, easing = SINE_EASING, tag = "posture")
 	else if(animate_posture)
-		var/rise_angle = 22.5
-		if(lying_prev > 180)
-			rise_angle = -rise_angle
-		var/matrix/near_upright = matrix(new_transform)
-		near_upright.Turn(rise_angle)
-		animate(src, transform = near_upright, pixel_x = target_x, pixel_y = target_y, time = 0.15 SECONDS, easing = SINE_EASING | EASE_IN, tag = "posture")
-		animate(transform = new_transform, time = 0.05 SECONDS, easing = SINE_EASING | EASE_OUT)
+		var/rise_angle = lying_prev > 180 ? lying_prev - 360 : lying_prev
+		var/matrix/first_pose = matrix(new_transform)
+		first_pose.Turn(rise_angle * 2 / 3)
+		var/matrix/second_pose = matrix(new_transform)
+		second_pose.Turn(rise_angle / 3)
+		// Match the height to the rotation so the sprite settles as it stands.
+		var/height_delta = pixel_y - target_y
+		var/first_y = target_y + round(height_delta * (1 - cos(60)))
+		var/second_y = target_y + round(height_delta * (1 - cos(30)))
+		animate(src, transform = first_pose, pixel_x = target_x, pixel_y = first_y, time = 0.1 SECONDS, easing = SINE_EASING | EASE_IN, tag = "posture")
+		animate(transform = second_pose, pixel_y = second_y, time = 0.1 SECONDS)
+		animate(transform = new_transform, pixel_y = target_y, time = 0.1 SECONDS, easing = SINE_EASING | EASE_OUT)
 	else if(posture_changed || size_changed)
 		animate(src, tag = "posture")
 		transform = new_transform
