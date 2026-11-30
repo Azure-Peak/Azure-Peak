@@ -220,6 +220,10 @@
 	reach = 1
 
 // Stone-specific intents.
+/datum/intent/mace/strike/stone
+	hitsound = list('sound/combat/hits/blunt/woodblunt (1).ogg', 'sound/combat/hits/blunt/woodblunt (2).ogg')
+	penfactor = PEN_NONE
+
 /datum/intent/mace/smash/stone
 	desc = "An efforted strike. You're not knocking anyone back with this."
 	hitsound = list('sound/combat/hits/blunt/woodblunt (1).ogg', 'sound/combat/hits/blunt/woodblunt (2).ogg')
