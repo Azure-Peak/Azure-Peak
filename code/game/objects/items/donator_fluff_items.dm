@@ -5306,9 +5306,8 @@ As Excaliber."
 	sleeved = 'icons/clothing/onmob/donor_clothes.dmi'
 	item_state = "astrobe"
 	icon_state = "astrobe"
-	alternate_worn_layer = TABARD_LAYER
 	body_parts_covered = CHEST|GROIN
-	slot_flags = ITEM_SLOT_CLOAK
+	slot_flags = ITEM_SLOT_CLOAK|ITEM_SLOT_ARMOR|ITEM_SLOT_SHIRT
 	flags_inv = HIDECROTCH|HIDEBOOB
 	allowed_sex = list(FEMALE)
 
