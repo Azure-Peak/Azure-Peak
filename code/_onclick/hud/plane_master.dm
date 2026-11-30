@@ -302,3 +302,8 @@
 	blend_mode = BLEND_MULTIPLY
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 	render_target = SUNLIGHTING_RENDER_TARGET
+
+//Used to turn objects above mobs transparent to them for visibility.
+/atom/movable/screen/plane_master/canopy
+	name = "canopy plane master"
+	plane = GAME_PLANE_UPPER_TRANSPARENT

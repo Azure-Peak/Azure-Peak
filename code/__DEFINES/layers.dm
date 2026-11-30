@@ -13,14 +13,16 @@
 #define WEATHER_RENDER_TARGET "*WEATHER_OVERLAY_PLANE"
 
 #define OPENSPACE_LAYER 17 //Openspace layer over all
-#define OPENSPACE_PLANE -10 //Openspace plane below all turfs
-#define OPENSPACE_BACKDROP_PLANE -9
+#define OPENSPACE_PLANE -11 //Openspace plane below all turfs
+#define OPENSPACE_BACKDROP_PLANE -10
 
-#define FLOOR_PLANE -8
-#define WALL_PLANE -7
-#define GAME_PLANE_LOWER -6
-#define GAME_PLANE -5
-#define GAME_PLANE_FOV_HIDDEN -4
+#define FLOOR_PLANE -9
+#define WALL_PLANE -8
+#define GAME_PLANE_LOWER -7
+#define GAME_PLANE -6
+#define GAME_PLANE_FOV_HIDDEN -5
+#define GAME_PLANE_UPPER_TRANSPARENT -4 // Used to make various objects on the UPPER plane transparent
+#define GAME_PLANE_UPPER_TRANSPARENT_RENDER_TARGET "*canopy_hole"
 #define GAME_PLANE_UPPER -3
 #define GAME_PLANE_HIGHEST -2
 #define WEATHER_EFFECT_PLANE -1

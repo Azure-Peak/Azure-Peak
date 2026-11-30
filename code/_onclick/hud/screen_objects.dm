@@ -2201,6 +2201,16 @@
 	plane = 24
 	blend_mode = BLEND_MULTIPLY
 
+/atom/movable/screen/canopy_hole
+	icon = 'icons/effects/light_overlays/light_32.dmi' // placeholder: any soft-edged white circle
+	icon_state = "light2"
+	name = ""
+	screen_loc = "CENTER,CENTER"
+	plane = HUD_PLANE // any plane the client draws
+	render_target = GAME_PLANE_UPPER_TRANSPARENT_RENDER_TARGET
+	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+	transform = matrix(6, 0, 0, 0, 6, 0) // scale to the radius you want
+
 #define READ_RIGHT 1
 #define READ_LEFT 2
 #define READ_BOTH 3
