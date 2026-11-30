@@ -241,6 +241,13 @@ img {
 	letter-spacing: 0.02em;
 }
 
+.stat-help {
+	cursor: pointer;
+}
+.stat-help:hover {
+	text-decoration: underline;
+}
+
 .stat-label-str {
 	color: var(--c-str);
 }
