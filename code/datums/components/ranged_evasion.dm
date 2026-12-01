@@ -1,5 +1,8 @@
 /datum/component/ranged_evasion
+	var/list/recent_incoming = list()
+	var/list/barrage = list()
 	COOLDOWN_DECLARE(evade_lockout)
+	COOLDOWN_DECLARE(overwhelmed)
 
 /datum/component/ranged_evasion/Initialize()
 	if(!isliving(parent))
@@ -30,11 +33,12 @@
 	if(react_in >= windup)
 		AI_THINK(source, "EVADE: [shooter]'s [windup * 0.1]s windup is over before we read it ([react_in * 0.1]s)")
 		return
+	var/juke_in = rand(react_in, max(react_in, round(windup)))
 	controller.set_blackboard_key(BB_EVADE_REACT_AT, world.time + react_in)
-	AI_THINK(source, "EVADE: saw [shooter] wind up for [windup * 0.1]s, reacting in [react_in * 0.1]s")
-	addtimer(CALLBACK(src, PROC_REF(anticipate_windup), WEAKREF(shooter)), react_in)
+	AI_THINK(source, "EVADE: saw [shooter] wind up for [windup * 0.1]s, juking in [juke_in * 0.1]s")
+	addtimer(CALLBACK(src, PROC_REF(anticipate_windup), WEAKREF(shooter), rand(1, RANGED_EVADE_JUKE_STEPS_MAX)), juke_in)
 
-/datum/component/ranged_evasion/proc/anticipate_windup(datum/weakref/shooter_ref)
+/datum/component/ranged_evasion/proc/anticipate_windup(datum/weakref/shooter_ref, steps_left)
 	var/mob/living/source = parent
 	var/mob/living/shooter = shooter_ref.resolve()
 	if(QDELETED(shooter))
@@ -50,17 +54,30 @@
 	if(!destination)
 		AI_THINK(source, "EVADE: nowhere to move off [shooter]'s aim")
 		return
-	if(evade_step(source, destination, shooter, 0))
-		AI_THINK(source, "EVADE: moved off [shooter]'s aim")
+	var/step_delay = evade_step(source, destination, shooter, 0, face_back = steps_left <= 1)
+	if(!step_delay)
+		return
+	AI_THINK(source, "EVADE: juked off [shooter]'s aim, [steps_left - 1] more")
+	if(steps_left > 1)
+		addtimer(CALLBACK(src, PROC_REF(anticipate_windup), shooter_ref, steps_left - 1), step_delay + rand(0, RANGED_EVADE_JUKE_PAUSE_MAX))
 
 /datum/component/ranged_evasion/proc/on_projectile_incoming(mob/living/source, obj/projectile/incoming)
 	SIGNAL_HANDLER
 	var/mob/living/shooter = incoming.firer
 	if(!isliving(shooter))
 		return
+	if(!COOLDOWN_FINISHED(src, overwhelmed))
+		barrage += WEAKREF(incoming)
+		AI_THINK(source, "EVADE: ignored [incoming] (overwhelmed)")
+		return
 	var/blocker = evasion_blocker(source, shooter)
 	if(blocker)
 		AI_THINK(source, "EVADE: ignored [incoming] ([blocker])")
+		return
+	if(track_flood(source, shooter, incoming))
+		return
+	if(incoming.homing)
+		AI_THINK(source, "EVADE: ignored [incoming] (homing)")
 		return
 	if(!is_watching(source, shooter))
 		var/chance = notice_chance(source, shooter) * RANGED_EVADE_NOTICE_UNWATCHED_MULT
@@ -95,14 +112,72 @@
 	if(evade_step(source, destination, shooter, RANGED_EVADE_RECOVERY))
 		AI_THINK(source, "EVADE: stepped off [incoming]'s line")
 
-/datum/component/ranged_evasion/proc/evade_step(mob/living/source, turf/destination, atom/threat, lockout)
+/datum/component/ranged_evasion/proc/track_flood(mob/living/source, mob/living/shooter, obj/projectile/incoming)
+	var/list/still_recent = list()
+	var/first_seen = world.time
+	for(var/datum/weakref/seen as anything in recent_incoming)
+		var/seen_at = recent_incoming[seen]
+		if(seen_at >= world.time - RANGED_EVADE_OVERWHELM_WINDOW)
+			still_recent[seen] = seen_at
+			first_seen = min(first_seen, seen_at)
+	still_recent[WEAKREF(incoming)] = world.time
+	recent_incoming = still_recent
+	if(length(recent_incoming) < RANGED_EVADE_OVERWHELM_COUNT)
+		return FALSE
+	barrage = recent_incoming.Copy()
+	recent_incoming = list()
+	COOLDOWN_START(src, overwhelmed, RANGED_EVADE_OVERWHELM_DURATION)
+	var/react_in = max(0, first_seen + reaction_time(source) - world.time)
+	AI_THINK(source, "EVADE: overwhelmed by [shooter]'s barrage, scrambling in [react_in * 0.1]s")
+	addtimer(CALLBACK(src, PROC_REF(scramble), WEAKREF(shooter), RANGED_EVADE_SCRAMBLE_STEPS, pick(-1, 1)), react_in)
+	return TRUE
+
+/datum/component/ranged_evasion/proc/barrage_inbound(mob/living/source)
+	for(var/datum/weakref/shot_ref as anything in barrage)
+		var/obj/projectile/shot = shot_ref.resolve()
+		if(QDELETED(shot))
+			continue
+		if((source.x - shot.x) * sin(shot.Angle) + (source.y - shot.y) * cos(shot.Angle) > 0)
+			return TRUE
+	return FALSE
+
+/datum/component/ranged_evasion/proc/scramble(datum/weakref/shooter_ref, steps_left, side)
+	var/mob/living/source = parent
+	var/mob/living/shooter = shooter_ref.resolve()
+	var/datum/ai_controller/controller = source.ai_controller
+	if(QDELETED(shooter) || !controller || source.stat != CONSCIOUS || !controller.can_move() || source.pulledby || !(source.mobility_flags & MOBILITY_STAND))
+		return
+	if(!barrage_inbound(source))
+		AI_THINK(source, "EVADE: barrage already landed, holding")
+		source.face_atom(shooter)
+		return
+	var/facing = npc_face_dir(source, shooter)
+	var/turf/destination = get_step(source, turn(facing, 90 * side))
+	if(!source.check_dodge_turf(destination))
+		if(steps_left < RANGED_EVADE_SCRAMBLE_STEPS)
+			source.face_atom(shooter)
+			return
+		side = -side
+		destination = get_step(source, turn(facing, 90 * side))
+		if(!source.check_dodge_turf(destination))
+			AI_THINK(source, "EVADE: nowhere to scramble")
+			return
+	var/step_delay = evade_step(source, destination, shooter, 0, face_back = steps_left <= 1)
+	if(!step_delay)
+		return
+	AI_THINK(source, "EVADE: scrambling out of [shooter]'s line")
+	if(steps_left > 1)
+		addtimer(CALLBACK(src, PROC_REF(scramble), shooter_ref, steps_left - 1, side), step_delay)
+
+/datum/component/ranged_evasion/proc/evade_step(mob/living/source, turf/destination, atom/threat, lockout, face_back = TRUE)
 	var/step_delay = max(source.cached_multiplicative_slowdown, world.tick_lag)
 	if(!source.Move(destination, get_dir(source, destination), DELAY_TO_GLIDE_SIZE(step_delay)))
-		return FALSE
+		return 0
 	COOLDOWN_START(source.ai_controller, movement_cooldown, step_delay)
 	COOLDOWN_START(src, evade_lockout, max(lockout, step_delay))
-	addtimer(CALLBACK(source, TYPE_PROC_REF(/atom, face_atom), threat), step_delay)
-	return TRUE
+	if(face_back)
+		addtimer(CALLBACK(source, TYPE_PROC_REF(/atom, face_atom), threat), step_delay)
+	return step_delay
 
 /datum/component/ranged_evasion/proc/find_evade_turf(mob/living/source, turf/origin, angle, must_clear = TRUE)
 	var/along_x = sin(angle)
@@ -142,7 +217,7 @@
 	var/datum/ai_controller/controller = source.ai_controller
 	if(!controller || source.client || source.stat != CONSCIOUS || shooter == source)
 		return "inactive"
-	if(!source.can_see_cone(shooter) || !can_see(source, shooter, RANGED_EVADE_NOTICE_RANGE))
+	if(shooter.InCone(source, turn(source.dir, 180)) || !can_see(source, shooter, RANGED_EVADE_NOTICE_RANGE))
 		return "out of sight"
 	if(!source.npc_detect_sneak(shooter))
 		return "shooter hidden"
@@ -166,4 +241,6 @@
 		var/mob/living/simple_animal/beast = source
 		if(beast.is_winded())
 			return "winded"
+	if(!COOLDOWN_FINISHED(src, overwhelmed))
+		return "overwhelmed"
 	return null
