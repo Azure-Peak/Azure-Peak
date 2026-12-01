@@ -73,6 +73,15 @@ there to provide player a tangible sense of progress.
 	add_zone(BODY_ZONE_L_LEG, damage_mult = 1, part_health_fraction = 0.35, part_health_minimum = 20, break_wound = /datum/wound/cripple/limb/undead, hint = "hind legs")
 	add_zone(BODY_ZONE_R_LEG, damage_mult = 1, part_health_fraction = 0.35, part_health_minimum = 20, break_wound = /datum/wound/cripple/limb/undead, hint = "hind legs")
 
+/* Terrorhog. It will not bleed and it can only be decapitated with its leg off.
+*/
+/datum/anatomy/quadruped/undead/terrorhog/build_zones()
+	add_zone(BODY_ZONE_HEAD, damage_mult = 1, part_health_fraction = 0.25, part_health_minimum = 150, break_wound = /datum/wound/cripple/fatal/decapitate, hint = "head", requires_prone = TRUE, melee_hit_bonus = -10, ranged_hit_bonus = -30)
+	add_zone(BODY_ZONE_L_ARM, damage_mult = 1, part_health_fraction = 0.2, part_health_minimum = 120, break_wound = /datum/wound/cripple/arm/foreleg, hint = "forelegs")
+	add_zone(BODY_ZONE_R_ARM, damage_mult = 1, part_health_fraction = 0.2, part_health_minimum = 120, break_wound = /datum/wound/cripple/arm/foreleg, hint = "forelegs")
+	add_zone(BODY_ZONE_L_LEG, damage_mult = 1, part_health_fraction = 0.2, part_health_minimum = 120, break_wound = /datum/wound/cripple/limb/topple, hint = "hind legs", melee_hit_bonus = 20)
+	add_zone(BODY_ZONE_R_LEG, damage_mult = 1, part_health_fraction = 0.2, part_health_minimum = 120, break_wound = /datum/wound/cripple/limb/topple, hint = "hind legs", melee_hit_bonus = 20)
+
 /datum/anatomy/biped
 	limb_names = list(
 		BODY_ZONE_HEAD = "head",

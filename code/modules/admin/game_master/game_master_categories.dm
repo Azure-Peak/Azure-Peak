@@ -8,7 +8,7 @@ GLOBAL_LIST_INIT(gm_category_rules, list(
 	/mob/living/simple_animal/hostile/retaliate/rogue/revenant = FACTION_UNDEAD,
 	/mob/living/simple_animal/hostile/retaliate/rogue/wolf_undead = FACTION_UNDEAD,
 	/mob/living/simple_animal/hostile/retaliate/rogue/headless = FACTION_UNDEAD,
-	/mob/living/simple_animal/hostile/retaliate/rogue/terrorhog_corpse = FACTION_UNDEAD,
+	/mob/living/simple_animal/hostile/retaliate/rogue/terrorhog = FACTION_UNDEAD,
 	/mob/living/simple_animal/hostile/rogue/haunt = FACTION_UNDEAD,
 	/mob/living/simple_animal/hostile/retaliate/ghost = FACTION_UNDEAD,
 	/mob/living/simple_animal/hostile/rogue/spirit_vengeance = FACTION_UNDEAD,

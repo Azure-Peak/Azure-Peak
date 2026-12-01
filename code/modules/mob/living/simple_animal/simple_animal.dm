@@ -169,6 +169,7 @@ GLOBAL_VAR_INIT(farm_animals, FALSE)
 	var/pooprog = 0
 
 	var/swinging = FALSE
+	var/cleaving = FALSE
 
 	var/familiar_headshot_link = null
 	var/familiar_ooc_notes = null

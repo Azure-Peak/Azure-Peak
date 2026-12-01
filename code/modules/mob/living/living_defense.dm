@@ -556,7 +556,8 @@
 	if(M.swinging)
 		return
 	M.swinging = TRUE
-	M.face_atom(src)
+	if(!M.cleaving)
+		M.face_atom(src)
 	if(M.melee_damage_upper == 0)
 		visible_message(span_notice("\The [M] [pick(M.a_intent.attack_verb)] [src]."), \
 						span_notice("\The [M] [pick(M.a_intent.attack_verb)] me!"), null, COMBAT_MESSAGE_RANGE)
@@ -568,18 +569,21 @@
 		to_chat(M, span_warning("Ah, Lux... I calm down considerably, but my hunger only increases."))
 		M.remove_status_effect(/datum/status_effect/debuff/deadite_grace)
 
-	M.do_attack_animation(src, visual_effect_icon = M.a_intent.animname)
-	playsound(get_turf(M), pick(M.attack_sound), 100, FALSE)
+	if(!M.cleaving)
+		M.do_attack_animation(src, visual_effect_icon = M.a_intent.animname)
+		playsound(get_turf(M), pick(M.attack_sound), 100, FALSE)
+		M.a_intent.cleave?.show_cleave_visuals(M, get_turf(src))
 
 	var/cached_intent = M.used_intent
 	if(cached_intent)
-		sleep(M.used_intent.swingdelay)
+		if(!M.cleaving)
+			sleep(M.used_intent.swingdelay)
 		M.swinging = FALSE
 		if(M.a_intent != cached_intent)
 			return FALSE
 		if(QDELETED(src) || QDELETED(M))
 			return FALSE
-		if(!M.CanReach(src)) // Possible performance hit.
+		if(!M.cleaving && !M.CanReach(src)) // Possible performance hit.
 			return FALSE
 		if(M.incapacitated())
 			return FALSE
@@ -596,7 +600,10 @@
 		if(M.attack_sound)
 			playsound(loc, M.a_intent.hitsound, 100, FALSE)
 
-		log_combat(M, src, "attacked", zone=M.zone_selected)
+		log_combat(M, src, M.cleaving ? "cleaved" : "attacked", zone=M.zone_selected)
+
+		if(!M.cleaving)
+			M.execute_cleave(src)
 
 	return TRUE
 
