@@ -116,8 +116,6 @@
 	canopy_hole = new /atom/movable/screen/canopy_hole
 	canopy_hole.hud = src
 	static_inventory += canopy_hole
-	if(owner.client?.prefs?.grain == TRUE)
-		grain.alpha = 55
 
 /datum/hud/Destroy()
 	if(mymob.hud_used == src)
