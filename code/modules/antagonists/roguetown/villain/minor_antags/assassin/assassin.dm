@@ -127,8 +127,7 @@
 			convert.mind.RemoveSpell(/datum/action/cooldown/spell/minion_mark)
 			convert.mind.RemoveSpell(/datum/action/cooldown/spell/minion_order)
 
-		var/datum/action/cooldown/spell/projectile/divine_blast/divine_blast = convert.mind.get_spell(/datum/action/cooldown/spell/projectile/divine_blast, TRUE)
-		if(divine_blast && !divine_blast.church_replaces_divine_bolt)
+		if(convert.mind.has_spell(/datum/action/cooldown/spell/projectile/divine_blast))
 			had_blast = TRUE
 			convert.mind.RemoveSpell(/datum/action/cooldown/spell/projectile/divine_blast)
 
