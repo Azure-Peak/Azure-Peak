@@ -849,6 +849,7 @@ GLOBAL_LIST_INIT(church_relic_colors, list(
 
 	if(!GLOB.church_devotion.can_use_shepherd(src))
 		return
+	visible_message(span_cult("[src] whispers a divine chant beneath their breath."))
 	var/message = input(src, "Send a message to the clergy.", "Voice of the Shepherd") as text|null
 	if(!isnull(message))
 		GLOB.church_devotion.send_shepherd_message(src, message)
