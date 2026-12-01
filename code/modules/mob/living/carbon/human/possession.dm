@@ -36,6 +36,7 @@
 	key = estranged_lux.key																		// ????????
 	estranged_lux.archived_skills.set_current(estranged_lux.vessel_skills ? original : src)		// for some reason this wasn't happening automatically on unpossess
 	REMOVE_TRAIT(src, TRAIT_POSSESSED, null)													// we don't know what trait_source was, just clear it all
+	remove_traits(list(TRAIT_UNLYCKERABLE, TRAIT_NONAMESTEAL, TRAIT_NOWW, TRAIT_UNCONVERTIBLE), TRAIT_POSSESSED) // we DO know the trait source for this though!
 	QDEL_NULL(estranged_lux)																	// resets the state and clears the slate
 	original.reset_perspective()																// needed for revs and such
 	reset_perspective()
@@ -112,7 +113,7 @@
 		vskills.set_current(vessel)
 	vessel.reset_perspective() // needed for revs and such
 	ADD_TRAIT(vessel, TRAIT_POSSESSED, trait_source)
-	vessel.add_traits(list(TRAIT_UNLYCKERABLE, TRAIT_NONAMESTEAL, TRAIT_NOWW, TRAIT_UNCONVERTIBLE), trait_source) // in general, conversion-type abilities affect the MIND, so we don't want them to be applied while you're possessed
+	vessel.add_traits(list(TRAIT_UNLYCKERABLE, TRAIT_NONAMESTEAL, TRAIT_NOWW, TRAIT_UNCONVERTIBLE), TRAIT_POSSESSED) // in general, conversion-type abilities affect the MIND, so we don't want them to be applied while you're possessed; we do need a universal trait here though!
 	SEND_SIGNAL(vessel, COMSIG_MOB_POSSESS, dsoul, src)
 	SEND_SIGNAL(src, COMSIG_MOB_POSSESS_OTHER, dsoul, vessel)
 	add_verb(vessel, /mob/living/carbon/human/proc/release_vessel_verb) // failsafe: if a possession method doesn't add a revert method, they'll have a verb for it
