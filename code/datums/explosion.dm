@@ -99,7 +99,8 @@ GLOBAL_LIST_EMPTY(explosions)
 
 	started_at = REALTIMEOFDAY
 
-	var/max_range = max(extreme_impact_range, heavy_impact_range, light_impact_range, flame_range)
+	var/impact_range = max(extreme_impact_range, heavy_impact_range, light_impact_range)
+	var/max_range = max(impact_range, flame_range)
 
 	if(adminlog)
 		message_admins("Explosion with size ([extreme_impact_range], [heavy_impact_range], [light_impact_range], [flame_range]) in [ADMIN_VERBOSEJMP(epicenter)]")
@@ -233,6 +234,7 @@ GLOBAL_LIST_EMPTY(explosions)
 	//lists are guaranteed to contain at least 1 turf at this point
 
 	var/iteration = 0
+	var/list/displaced_items = list()
 	var/affTurfLen = affected_turfs.len
 	var/expBlockLen = cached_exp_block?.len
 	for(var/TI in affected_turfs)
@@ -248,7 +250,7 @@ GLOBAL_LIST_EMPTY(explosions)
 				dist += cached_exp_block[Trajectory]
 
 		var/flame_dist = dist < flame_range
-		//var/throw_dist = dist
+		var/max_item_displacement = CEILING(impact_range - dist, 1)
 
 		if(dist < extreme_impact_range)
 			dist = EXPLODE_DEVASTATE
@@ -285,15 +287,9 @@ GLOBAL_LIST_EMPTY(explosions)
 				T.ex_act(dist)
 			exploded_this_tick += T
 
-		//--- THROW STUFF AROUND ---
-/*
-		var/throw_dir = get_dir(epicenter,T)
-		for(var/atom/movable/A in T)
-			if(!A.anchored)
-				var/throw_range = rand(throw_dist, max_range)
-				var/turf/throw_at = get_ranged_target_turf(A, throw_dir, throw_range)
-				A.throw_at(throw_at, throw_range, EXPLOSION_THROW_SPEED)
-*/
+		if(dist > EXPLODE_NONE && max_item_displacement > 0 && isopenturf(T))
+			displace_items(epicenter, T, max_item_displacement, displaced_items)
+
 		//wait for the lists to repop
 		var/break_condition
 		if(reactionary)
@@ -384,6 +380,19 @@ GLOBAL_LIST_EMPTY(explosions)
 
 		processed = I
 		stoplag()
+
+/datum/explosion/proc/displace_items(turf/epicenter, turf/ground, max_distance, list/displaced_items)
+	var/outward_direction = get_dir(epicenter, ground)
+	for(var/obj/item/item in ground)
+		if(QDELETED(item) || item.anchored || item.throwing || displaced_items[item])
+			continue
+		var/throw_direction = outward_direction || pick(GLOB.alldirs)
+		var/distance = rand(1, max_distance)
+		var/turf/destination = get_ranged_target_turf(ground, throw_direction, distance)
+		if(destination == ground)
+			continue
+		displaced_items[item] = TRUE
+		item.safe_throw_at(destination, distance, EXPLOSION_THROW_SPEED, spin = TRUE)
 
 /datum/explosion/Destroy()
 	running = FALSE

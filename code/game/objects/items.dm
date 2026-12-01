@@ -224,6 +224,7 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 
 	var/firefuel = 0 //add this idiot
 
+	var/tumbles_when_thrown = TRUE
 	var/thrown_bclass = BCLASS_BLUNT
 
 	var/icon/experimental_inhand = TRUE

@@ -699,13 +699,16 @@
 			if(istype(above, /turf/open/transparent/openspace))
 				forceMove(above)
 	if(spin && isitem(src))
-		TT.start_item_spin()
+		var/obj/item/thrown_item = src
+		if(thrown_item.tumbles_when_thrown)
+			TT.start_item_spin()
 
 	SEND_SIGNAL(src, COMSIG_MOVABLE_POST_THROW, TT, spin)
 	SSthrowing.processing[src] = TT
 	if (SSthrowing.state == SS_PAUSED && length(SSthrowing.currentrun))
 		SSthrowing.currentrun[src] = TT
-	TT.tick()
+	if(!TT.item_spinning)
+		TT.tick()
 
 /atom/movable/proc/handle_buckled_mob_movement(newloc, direct, glide_size_override)
 	if(!has_buckled_mobs())
