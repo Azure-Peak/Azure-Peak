@@ -89,6 +89,7 @@
 /////////////////////
 
 #define BLESSED_FOOD_FILTER "blessedfood"
+#define TRAIT_BLESSED_FOOD_FAVOR_GIVEN "blessed_food_favor_given"
 
 /datum/component/blessed_food
 	dupe_mode = COMPONENT_DUPE_UNIQUE
@@ -119,6 +120,9 @@
 
 /datum/component/blessed_food/proc/on_food_eaten(datum/source, mob/living/eater, mob/living/feeder)
 	SIGNAL_HANDLER
+	if(eater.nutrition <= NUTRITION_LEVEL_HUNGRY && !HAS_TRAIT(eater, TRAIT_NOHUNGER) && !HAS_TRAIT(parent, TRAIT_BLESSED_FOOD_FAVOR_GIVEN))
+		ADD_TRAIT(parent, TRAIT_BLESSED_FOOD_FAVOR_GIVEN, TRAIT_GENERIC)
+		GLOB.church_favor.earn(1)
 	if(eater == caster)
 		eater.visible_message(span_notice("The divine energy fizzles harmlessly around [caster]."))
 		return
@@ -126,6 +130,8 @@
 	eater.apply_status_effect(/datum/status_effect/buff/healing, (quality + (skill / 5)) * bitesize_mod)
 	if(skill > 4 && patron.type == /datum/patron/divine/eora)
 		eater.apply_status_effect(/datum/status_effect/buff/attune_haste, 15 SECONDS)
+
+#undef TRAIT_BLESSED_FOOD_FAVOR_GIVEN
 
 /obj/effect/proc_holder/spell/invoked/bless_food
 	name = "Bless Food"

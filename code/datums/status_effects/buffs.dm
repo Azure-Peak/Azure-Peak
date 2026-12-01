@@ -422,3 +422,23 @@
 	desc = "Our weapons binded in my favour! I knew right where they were gonna hit me! My parrying is improved for a short while!"
 	icon = 'icons/mob/screen_alert_combat.dmi'
 	icon_state = "weapon_bind_buff"
+
+/datum/status_effect/buff/sacred_grounds
+	id = "sacred_grounds"
+	alert_type = /atom/movable/screen/alert/status_effect/buff/sacred_grounds
+	duration = -1
+	tick_interval = -1
+	needs_processing = FALSE
+	var/tier
+
+/datum/status_effect/buff/sacred_grounds/on_creation(mob/living/new_owner, new_tier)
+	tier = new_tier
+	effectedstats = list(STATKEY_CON = 1, STATKEY_WIL = 1)
+	if(tier >= 2)
+		effectedstats[STATKEY_LCK] = 1
+	return ..()
+
+/atom/movable/screen/alert/status_effect/buff/sacred_grounds
+	name = "Sacred Grounds"
+	desc = "The Ten strengthen me within their church."
+	icon_state = "stressvg"

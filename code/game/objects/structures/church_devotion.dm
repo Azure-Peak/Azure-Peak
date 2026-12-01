@@ -1,0 +1,841 @@
+GLOBAL_DATUM_INIT(church_devotion, /datum/church_devotion, new)
+GLOBAL_LIST_EMPTY(church_relic_weapons)
+
+// List containing unique "relic weapons" for each patron.
+GLOBAL_LIST_INIT(church_relic_patrons, list(
+	/obj/item/rogueweapon/sword/long/exe/astrata = /datum/patron/divine/astrata,
+	/obj/item/rogueweapon/sword/long/undivided/absolutio = /datum/patron/divine/astrata,
+	/obj/item/rogueweapon/mace/steel/holyseemace/sunburst = /datum/patron/divine/astrata,
+	/obj/item/rogueweapon/huntingknife/idagger/steel/astrata = /datum/patron/divine/astrata,
+	/obj/item/rogueweapon/sword/sabre/nockhopesh = /datum/patron/divine/noc,
+	/obj/item/rogueweapon/sword/long/kriegmesser/noc = /datum/patron/divine/noc,
+	/obj/item/rogueweapon/huntingknife/idagger/steel/noc_twilight = /datum/patron/divine/noc,
+	/obj/item/rogueweapon/stoneaxe/battle/abyssoraxe = /datum/patron/divine/abyssor,
+	/obj/item/rogueweapon/huntingknife/idagger/steel/abyssor = /datum/patron/divine/abyssor,
+	/obj/item/rogueweapon/halberd/bardiche/scythe = /datum/patron/divine/dendor,
+	/obj/item/rogueweapon/huntingknife/idagger/steel/dendor = /datum/patron/divine/dendor,
+	/obj/item/rogueweapon/sword/rapier/eora = /datum/patron/divine/eora,
+	/obj/item/rogueweapon/huntingknife/idagger/steel/eora_misericorde = /datum/patron/divine/eora,
+	/obj/item/rogueweapon/greatsword/grenz/flamberge/malum = /datum/patron/divine/malum,
+	/obj/item/rogueweapon/mace/maul/grand/malum = /datum/patron/divine/malum,
+	/obj/item/rogueweapon/huntingknife/idagger/steel/malum = /datum/patron/divine/malum,
+	/obj/item/rogueweapon/flail/sflail/necraflail = /datum/patron/divine/necra,
+	/obj/item/rogueweapon/huntingknife/idagger/steel/necra_osteotome = /datum/patron/divine/necra,
+	/obj/item/rogueweapon/huntingknife/idagger/steel/pestrasickle = /datum/patron/divine/pestra,
+	/obj/item/rogueweapon/halberd/pestran = /datum/patron/divine/pestra,
+	/obj/item/rogueweapon/sword/long/kriegmesser/pestran = /datum/patron/divine/pestra,
+	/obj/item/rogueweapon/mace/goden/steel/ravox = /datum/patron/divine/ravox,
+	/obj/item/rogueweapon/greatsword/grenz/flamberge/ravox = /datum/patron/divine/ravox,
+	/obj/item/rogueweapon/huntingknife/idagger/steel/ravox = /datum/patron/divine/ravox,
+	/obj/item/rogueweapon/whip/xylix = /datum/patron/divine/xylix,
+	/obj/item/rogueweapon/huntingknife/idagger/steel/devilsknife = /datum/patron/divine/xylix,
+))
+
+//List determines the color that relic weapons will glow dependent on patron.
+GLOBAL_LIST_INIT(church_relic_colors, list(
+	/datum/patron/divine/astrata = "#FFD700",
+	/datum/patron/divine/noc = "#00FFFF",
+	/datum/patron/divine/abyssor = "#2946BF",
+	/datum/patron/divine/dendor = "#90EE90",
+	/datum/patron/divine/eora = "#FF69B4",
+	/datum/patron/divine/malum = "#FF8C00",
+	/datum/patron/divine/necra = "#7A36A4",
+	/datum/patron/divine/pestra = "#338B36",
+	/datum/patron/divine/ravox = "#FF3030",
+	/datum/patron/divine/xylix = "#FFFFFF",
+))
+
+// Timer variables for various altar-related functions.
+#define CHURCH_SANCTUARY_TRAIT "church_sanctuary"
+#define CHURCH_SANCTUARY_DURATION (10 MINUTES)
+#define CHURCH_FAITH_INFLUENCE_BONUS 40
+#define CHURCH_FAITH_INFLUENCE_DURATION (20 MINUTES)
+
+// Church devotion paths. Currently, there are two paths - undivided and fragmented.
+// If adding a new path, give your path a unique ID and list all desired upgrades for the path within upgrade_types.
+// If you want to separate upgrades within that path into several separate tabs like with fragmented, use the groups list.
+/datum/church_devotion_path
+	var/id
+	var/name
+	var/description
+	var/list/upgrade_types = list()
+	var/list/upgrades = list()
+	var/list/groups = list()
+
+/datum/church_devotion_path/New()
+	. = ..()
+	for(var/upgrade_type in upgrade_types)
+		var/datum/church_devotion_upgrade/upgrade = new upgrade_type
+		upgrades[upgrade.id] = upgrade
+
+/datum/church_devotion_path/Destroy()
+	for(var/id in upgrades)
+		qdel(upgrades[id])
+	upgrades = null
+	return ..()
+
+//Undivided path. Minor boons for the church as a whole that encourage co-operation and teamwork.
+/datum/church_devotion_path/undivided
+	id = "undivided"
+	name = "The Ten Undivided"
+	description = "Embrace the Ten Undivided. Unity will bring the church together as one. Receive additional support from the Holy See and boons for the pantheon as a whole."
+	upgrade_types = list(
+		/datum/church_devotion_upgrade/voice_heavens,
+		/datum/church_devotion_upgrade/requisitions,
+		/datum/church_devotion_upgrade/sacred_grounds_1,
+		/datum/church_devotion_upgrade/sunlight_1,
+		/datum/church_devotion_upgrade/voice_shepherd,
+		/datum/church_devotion_upgrade/concord,
+		/datum/church_devotion_upgrade/sacred_grounds_2,
+		/datum/church_devotion_upgrade/sunlight_2,
+		/datum/church_devotion_upgrade/voice_dead,
+		/datum/church_devotion_upgrade/armaments,
+		/datum/church_devotion_upgrade/sanctuary,
+		/datum/church_devotion_upgrade/let_there_be_light,
+	)
+
+//Fragmented path. 10 separate group trees for each deity, with individual miracle/relic weapon upgrades for each of the ten.
+//These upgrades need to be purchased separately for each deity.
+/datum/church_devotion_path/fragmented
+	id = "fragmented"
+	name = "The Ten Fragmented"
+	description = "Reject the Holy See's message of unity and carve your own path for the pantheon of Azuria. Support from Grenzelhoft wavers, but the influence of each patron grows stronger."
+	groups = list(
+		"astrata" = "Astrata",
+		"noc" = "Noc",
+		"abyssor" = "Abyssor",
+		"dendor" = "Dendor",
+		"eora" = "Eora",
+		"malum" = "Malum",
+		"necra" = "Necra",
+		"pestra" = "Pestra",
+		"ravox" = "Ravox",
+		"xylix" = "Xylix",
+	)
+	var/list/patron_types = list(
+		"astrata" = /datum/patron/divine/astrata,
+		"noc" = /datum/patron/divine/noc,
+		"abyssor" = /datum/patron/divine/abyssor,
+		"dendor" = /datum/patron/divine/dendor,
+		"eora" = /datum/patron/divine/eora,
+		"malum" = /datum/patron/divine/malum,
+		"necra" = /datum/patron/divine/necra,
+		"pestra" = /datum/patron/divine/pestra,
+		"ravox" = /datum/patron/divine/ravox,
+		"xylix" = /datum/patron/divine/xylix,
+	)
+	var/list/shared_upgrade_types = list(
+		/datum/church_devotion_upgrade/fragmented/miracles,
+		/datum/church_devotion_upgrade/fragmented/revival,
+		/datum/church_devotion_upgrade/fragmented/faith,
+		/datum/church_devotion_upgrade/fragmented/arms,
+		/datum/church_devotion_upgrade/fragmented/miracles_2,
+		/datum/church_devotion_upgrade/fragmented/revival_2,
+		/datum/church_devotion_upgrade/fragmented/faith_2,
+		/datum/church_devotion_upgrade/fragmented/arms_2,
+		/datum/church_devotion_upgrade/fragmented/faith_3,
+		/datum/church_devotion_upgrade/fragmented/arms_3,
+	)
+
+	//Unique upgrades can go here, as well as exclusions.
+	//Astrata has unique upgrades for her revival, for example, so we override the regular revival upgrade tree.
+	//Necra doesn't have a normal miracle revival, for example, so we exclude her entirely from the revival tree.
+
+	var/list/group_upgrade_overrides = list(
+		"astrata" = list(
+			"revival" = /datum/church_devotion_upgrade/fragmented/revival/astrata,
+			"revival_2" = /datum/church_devotion_upgrade/fragmented/revival_2/astrata,
+		),
+	)
+	var/list/group_excluded_upgrade_types = list(
+		"necra" = list(
+			/datum/church_devotion_upgrade/fragmented/revival,
+			/datum/church_devotion_upgrade/fragmented/revival_2,
+		),
+	)
+	var/list/group_extra_upgrade_types = list()
+
+/datum/church_devotion_path/fragmented/New()
+	. = ..()
+	for(var/group_id in groups)
+		var/list/overrides = group_upgrade_overrides[group_id]
+		var/list/group_types = shared_upgrade_types.Copy()
+		var/list/excluded_types = group_excluded_upgrade_types[group_id]
+		if(excluded_types)
+			group_types -= excluded_types
+		var/list/extra_types = group_extra_upgrade_types[group_id]
+		if(extra_types)
+			group_types += extra_types
+		for(var/upgrade_type in group_types)
+			var/datum/church_devotion_upgrade/upgrade = new upgrade_type
+			if(overrides && overrides[upgrade.id])
+				var/override_type = overrides[upgrade.id]
+				qdel(upgrade)
+				upgrade = new override_type
+			upgrade.group_id = group_id
+			upgrade.description = replacetext(upgrade.description, "%PATRON%", groups[group_id])
+			upgrade.id = "[group_id]:[upgrade.id]"
+			var/list/group_prerequisites = list()
+			for(var/prerequisite in upgrade.prerequisites)
+				group_prerequisites += "[group_id]:[prerequisite]"
+			upgrade.prerequisites = group_prerequisites
+			upgrades[upgrade.id] = upgrade
+
+//Individual upgrades for each path are defined here.
+//Each of these should have a unique ID.
+//Use the branch variable to decide which upgrade tree it goes inside.
+//%PATRON% can be used in descriptions - it gets replaced with the relevant patron's name.
+//Prerequisites, tier, and cost are fairly self-explanatory.
+
+/datum/church_devotion_upgrade
+	var/id
+	var/name
+	var/description
+	var/tier = 1
+	var/cost = 0
+	var/list/prerequisites = list()
+	var/group_id
+	var/branch
+
+/datum/church_devotion_upgrade/fragmented/miracles
+	id = "miracles"
+	branch = "Miracles"
+	name = "Miracles"
+	description = "Doubles %PATRON%'s potential conditional healing bonus."
+	cost = 50
+
+/datum/church_devotion_upgrade/fragmented/faith
+	id = "faith"
+	branch = "Faith"
+	name = "Faith"
+	description = "Doubles the miracle cooldown reduction bonus brought on by dominant faith for %PATRON%'s followers."
+	cost = 50
+
+/datum/church_devotion_upgrade/fragmented/revival
+	id = "revival"
+	branch = "Revival"
+	name = "Revival"
+	description = "Revival from %PATRON% no longer comes with a unique debuff. Standard revival sickness still applies."
+	cost = 100
+
+/datum/church_devotion_upgrade/fragmented/revival/astrata
+	description = "Sunblessed Anastasis no longer causes blindness."
+
+/datum/church_devotion_upgrade/fragmented/arms
+	id = "arms"
+	branch = "Arms"
+	name = "Arms"
+	description = "%PATRON%'s relic weapons glow with a divine light, functioning like a lamptern."
+	cost = 100
+
+/datum/church_devotion_upgrade/fragmented/miracles_2
+	id = "miracles_2"
+	branch = "Miracles"
+	name = "Miracles II"
+	description = "Replaces Divine Bolt with Divine Blast for acolytes of %PATRON%."
+	tier = 2
+	cost = 100
+	prerequisites = list("miracles")
+
+/datum/church_devotion_upgrade/fragmented/faith_2
+	id = "faith_2"
+	branch = "Faith"
+	name = "Faith II"
+	description = "Increases passive devotion gain for all clerics of %PATRON%."
+	tier = 2
+	cost = 100
+	prerequisites = list("faith")
+
+/datum/church_devotion_upgrade/fragmented/revival_2
+	id = "revival_2"
+	branch = "Revival"
+	name = "Revival II"
+	description = "Revival from %PATRON% no longer requires any consumable resources."
+	tier = 2
+	cost = 250
+	prerequisites = list("revival")
+
+/datum/church_devotion_upgrade/fragmented/revival_2/astrata
+	description = "Sunblessed Anastasis has its cooldown halved."
+
+/datum/church_devotion_upgrade/fragmented/arms_2
+	id = "arms_2"
+	branch = "Arms"
+	name = "Arms II"
+	description = "%PATRON%'s relic weapons are gifted with the divine power of silver."
+	tier = 2
+	cost = 250
+	prerequisites = list("arms")
+
+/datum/church_devotion_upgrade/fragmented/faith_3
+	id = "faith_3"
+	branch = "Faith"
+	name = "Faith III"
+	description = "For the next dae, %PATRON% gains a huge influence boost. One time use."
+	tier = 3
+	cost = 500
+	prerequisites = list("faith_2")
+
+/datum/church_devotion_upgrade/fragmented/arms_3
+	id = "arms_3"
+	branch = "Arms"
+	name = "Arms III"
+	description = "%PATRON%'s relic weapons set alight any non-believers who touch them."
+	tier = 3
+	cost = 500
+	prerequisites = list("arms_2")
+
+/datum/church_devotion_upgrade/voice_heavens
+	id = "voice_heavens"
+	branch = "Communication"
+	name = "Voice of the Heavens"
+	description = "The clergy will be notified mentally when an item is stolen from the altar."
+	cost = 300
+
+/datum/church_devotion_upgrade/requisitions
+	id = "requisitions"
+	branch = "Provisions"
+	name = "Divine Requisitions"
+	description = "Unlocks imports and support from The Holy See. Exchange divine favor for additional equipment, shipped directly to the church."
+	cost = 300
+
+/datum/church_devotion_upgrade/sacred_grounds_1
+	id = "sacred_grounds_1"
+	branch = "Sanctuary"
+	name = "Sacred Grounds I"
+	description = "Templars are emboldened while inside the church."
+	cost = 300
+
+/datum/church_devotion_upgrade/sunlight_1
+	id = "sunlight_1"
+	branch = "Radiance"
+	name = "Glorious Sunlight I"
+	description = "During the day, all Tennite clerics receive a slight increase to passive devotion generation."
+	cost = 300
+
+/datum/church_devotion_upgrade/voice_shepherd
+	id = "voice_shepherd"
+	branch = "Communication"
+	name = "Voice of the Shepherd"
+	description = "Allows the Bishop or Vicar to send mental announcements to the entire clergy."
+	tier = 2
+	cost = 500
+	prerequisites = list("voice_heavens")
+
+/datum/church_devotion_upgrade/concord
+	id = "concord"
+	branch = "Provisions"
+	name = "The Divine Concord"
+	description = "Allows the church to import faction Scomstones, known as Rings of Communion."
+	tier = 2
+	cost = 500
+	prerequisites = list("requisitions")
+
+/datum/church_devotion_upgrade/sacred_grounds_2
+	id = "sacred_grounds_2"
+	branch = "Sanctuary"
+	name = "Sacred Grounds II"
+	description = "All church roles feel emboldened while inside the church."
+	tier = 2
+	cost = 500
+	prerequisites = list("sacred_grounds_1")
+
+/datum/church_devotion_upgrade/sunlight_2
+	id = "sunlight_2"
+	branch = "Radiance"
+	name = "Glorious Sunlight II"
+	description = "During the day, all Tennites feel safer beneath Astrata's sun, their mood lightened."
+	tier = 2
+	cost = 500
+	prerequisites = list("sunlight_1")
+
+/datum/church_devotion_upgrade/voice_dead
+	id = "voice_dead"
+	branch = "Communication"
+	name = "Voice of the Dead"
+	description = "When a member of the church dies, the entire clergy will be notified. No location attached."
+	tier = 3
+	cost = 1000
+	prerequisites = list("voice_shepherd")
+
+/datum/church_devotion_upgrade/armaments
+	id = "armaments"
+	branch = "Provisions"
+	name = "Divine Armaments"
+	description = "Allows weapons and armor to be imported from Grenzelhoft in exchange for divine favor."
+	tier = 3
+	cost = 1000
+	prerequisites = list("concord")
+
+/datum/church_devotion_upgrade/sanctuary
+	id = "sanctuary"
+	branch = "Sanctuary"
+	name = "Declare Sanctuary"
+	description = "Declare the church a sanctuary, pacifying any non-clergy members inside the church for the next half dae. One time use."
+	tier = 3
+	cost = 1000
+	prerequisites = list("sacred_grounds_2")
+
+/datum/church_devotion_upgrade/let_there_be_light
+	id = "let_there_be_light"
+	branch = "Radiance"
+	name = "LET THERE BE LIGHT!"
+	description = "Beckon Astrata's sun to rise. At night, immediately brings the next dawn and ends any forced night-time. One time use."
+	tier = 3
+	cost = 1000
+	prerequisites = list("sunlight_2")
+
+/datum/church_devotion
+	var/list/paths = list()
+	var/datum/church_devotion_path/selected_path
+	var/list/purchased = list()
+	var/list/sanctuary_affected = list()
+	var/sanctuary_until = 0
+	var/sanctuary_timer
+	var/list/faith_influence_storytellers = list()
+	var/list/faith_influence_timers = list()
+
+/datum/church_devotion/New()
+	. = ..()
+	for(var/path_type in subtypesof(/datum/church_devotion_path))
+		var/datum/church_devotion_path/path = new path_type
+		paths[path.id] = path
+
+/datum/church_devotion/Destroy()
+	UnregisterSignal(SSdcs, COMSIG_GLOB_MOB_DEATH)
+	STOP_PROCESSING(SSobj, src)
+	if(sanctuary_timer)
+		deltimer(sanctuary_timer)
+	for(var/group_id in faith_influence_storytellers.Copy())
+		end_faith_influence(group_id)
+	for(var/mob/living/affected as anything in sanctuary_affected)
+		if(!QDELETED(affected))
+			affected.remove_status_effect(/datum/status_effect/buff/sacred_grounds)
+			REMOVE_TRAIT(affected, TRAIT_PACIFISM, CHURCH_SANCTUARY_TRAIT)
+	sanctuary_affected = null
+	for(var/id in paths)
+		qdel(paths[id])
+	paths = null
+	selected_path = null
+	return ..()
+
+/datum/church_devotion/proc/select_path(path_id, mob/user)
+	if(!istext(path_id))
+		to_chat(user, span_warning("That path cannot be chosen."))
+		return FALSE
+	var/datum/church_devotion_path/path = paths[path_id]
+	if(selected_path || !path)
+		to_chat(user, span_warning("That path cannot be chosen. The Church's choice is permanent."))
+		return FALSE
+	selected_path = path
+	return TRUE
+
+/datum/church_devotion/proc/purchase(upgrade_id, mob/user)
+	if(!istext(upgrade_id))
+		to_chat(user, span_warning("That upgrade is unavailable."))
+		return FALSE
+	var/datum/church_devotion_upgrade/upgrade = selected_path?.upgrades[upgrade_id]
+	if(!upgrade || (upgrade_id in purchased))
+		to_chat(user, span_warning("That upgrade is unavailable."))
+		return FALSE
+	for(var/prerequisite in upgrade.prerequisites)
+		if(!(prerequisite in purchased))
+			to_chat(user, span_warning("The prerequisites for this upgrade have not been met."))
+			return FALSE
+	if(upgrade_id == "let_there_be_light" && selected_path.id == "undivided" && GLOB.tod != "night")
+		to_chat(user, span_warning("The sun can only be raised during the night."))
+		return FALSE
+	var/datum/patron/fragmented_patron
+	var/datum/storyteller/faith_storyteller
+	var/is_arms_upgrade = istype(upgrade, /datum/church_devotion_upgrade/fragmented/arms) || istype(upgrade, /datum/church_devotion_upgrade/fragmented/arms_2) || istype(upgrade, /datum/church_devotion_upgrade/fragmented/arms_3)
+	var/is_revival_upgrade = istype(upgrade, /datum/church_devotion_upgrade/fragmented/revival) || istype(upgrade, /datum/church_devotion_upgrade/fragmented/revival_2)
+	var/is_miracles_upgrade = istype(upgrade, /datum/church_devotion_upgrade/fragmented/miracles) || istype(upgrade, /datum/church_devotion_upgrade/fragmented/miracles_2)
+	if(selected_path.id == "fragmented" && (is_arms_upgrade || is_revival_upgrade || is_miracles_upgrade || istype(upgrade, /datum/church_devotion_upgrade/fragmented/faith) || istype(upgrade, /datum/church_devotion_upgrade/fragmented/faith_2) || istype(upgrade, /datum/church_devotion_upgrade/fragmented/faith_3)))
+		var/datum/church_devotion_path/fragmented/fragmented_path = selected_path
+		fragmented_patron = GLOB.patronlist[fragmented_path.patron_types[upgrade.group_id]]
+		if(!fragmented_patron)
+			to_chat(user, span_warning("This patron's devotion is unavailable."))
+			return FALSE
+		if(istype(upgrade, /datum/church_devotion_upgrade/fragmented/faith_3))
+			faith_storyteller = SSgamemode.storytellers[fragmented_patron.storyteller]
+			if(!faith_storyteller || QDELETED(faith_storyteller))
+				to_chat(user, span_warning("This patron's influence is unavailable."))
+				return FALSE
+	if(!GLOB.church_favor.spend(upgrade.cost))
+		to_chat(user, span_warning("The Church does not have enough divine favor."))
+		return FALSE
+	purchased += upgrade_id
+	if(is_arms_upgrade)
+		for(var/obj/item/rogueweapon/relic as anything in GLOB.church_relic_weapons)
+			if(relic.church_relic_patron == fragmented_patron.type)
+				update_relic(relic)
+	if(istype(upgrade, /datum/church_devotion_upgrade/fragmented/miracles_2))
+		for(var/mob/living/carbon/human/acolyte in get_patron_role_recipients(fragmented_patron, "Acolyte"))
+			update_acolyte_divine_spell(acolyte)
+	if(fragmented_patron && (is_miracles_upgrade || is_revival_upgrade || istype(upgrade, /datum/church_devotion_upgrade/fragmented/faith)))
+		for(var/mob/living/carbon/human/member in GLOB.human_list)
+			if(member.patron?.type == fragmented_patron.type)
+				member.update_mob_action_buttons(UPDATE_BUTTON_NAME)
+	if(selected_path.id == "undivided")
+		switch(upgrade_id)
+			if("voice_shepherd")
+				for(var/mob/living/carbon/human/bishop in GLOB.human_list)
+					if(bishop.job == "Bishop")
+						grant_shepherd_verb(bishop)
+				grant_shepherd_verb(GLOB.church_election.vicar_body)
+			if("voice_dead")
+				RegisterSignal(SSdcs, COMSIG_GLOB_MOB_DEATH, PROC_REF(on_church_member_death))
+			if("sacred_grounds_1", "sacred_grounds_2")
+				START_PROCESSING(SSobj, src)
+				update_sanctuary_mobs()
+			if("sanctuary")
+				sanctuary_until = world.time + CHURCH_SANCTUARY_DURATION
+				sanctuary_timer = addtimer(CALLBACK(src, PROC_REF(end_sanctuary)), CHURCH_SANCTUARY_DURATION, TIMER_STOPPABLE)
+				update_sanctuary_mobs()
+				priority_announce(
+					"The Church of the Ten has been declared a sanctuary, the preservation of peace enforced by divine decree. No blood shall be spilt upon these consecrated grounds for the next half dae, thus is the will of the Ten divine.",
+					"The Church Declares Sanctuary",
+					'sound/misc/bell.ogg',
+					ignore_deafness = TRUE,
+				)
+			if("let_there_be_light")
+				raise_the_sun()
+	else if(fragmented_patron)
+		if(is_arms_upgrade)
+			switch(upgrade.tier)
+				if(1)
+					notify_patron_role(fragmented_patron, "Templar", "The relic weapons of [fragmented_patron.name] now shine with divine light.")
+				if(2)
+					notify_patron_role(fragmented_patron, "Templar", "The relic weapons of [fragmented_patron.name] now take on the power of silver.")
+				if(3)
+					notify_patron_role(fragmented_patron, "Templar", "The relic weapons of [fragmented_patron.name] will now reject those who do not share your faith.")
+		else if(is_revival_upgrade)
+			if(fragmented_patron.type == /datum/patron/divine/astrata)
+				var/message = upgrade.tier == 1 ? "Astrata's Sunblessed Anastasis no longer causes blindness." : "Astrata's Sunblessed Anastasis can be called upon twice as often."
+				notify_patron_followers(fragmented_patron, message)
+			else if(upgrade.tier == 1)
+				notify_patron_role(fragmented_patron, "Acolyte", "Your devotion to [fragmented_patron.name] strengthens. Revivals are much less taxxing on the subject.")
+			else
+				notify_patron_role(fragmented_patron, "Acolyte", "Your devotion to [fragmented_patron.name] strengthens. Your revival miracles no longer require any consumable resources.")
+		else if(is_miracles_upgrade)
+			if(upgrade.tier == 1)
+				notify_patron_clerics(fragmented_patron, "Your healing miracles draw greater strength from the blessings of [fragmented_patron.name].")
+			else
+				var/message = "Acolytes devoted to [fragmented_patron.name] can now call upon Divine Blast in place of Divine Bolt."
+				notify_patron_role(fragmented_patron, "Acolyte", message)
+				notify_patron_role(fragmented_patron, "Bishop", message)
+		else if(istype(upgrade, /datum/church_devotion_upgrade/fragmented/faith_3))
+			faith_storyteller.bonus_points += CHURCH_FAITH_INFLUENCE_BONUS
+			faith_influence_storytellers[upgrade.group_id] = faith_storyteller
+			faith_influence_timers[upgrade.group_id] = addtimer(CALLBACK(src, PROC_REF(end_faith_influence), upgrade.group_id), CHURCH_FAITH_INFLUENCE_DURATION, TIMER_STOPPABLE)
+			notify_fragmented(GLOB.clients, "Something unfamiliar stirs. [fragmented_patron.name]'s influence in the realm grows.")
+		else if(istype(upgrade, /datum/church_devotion_upgrade/fragmented/faith_2))
+			notify_patron_clerics(fragmented_patron, "Your devotion to [fragmented_patron.name] flows more freely.")
+		else
+			notify_patron_clerics(fragmented_patron, "Your connection to [fragmented_patron.name] strengthens when your faith is dominant.")
+	return TRUE
+
+/datum/church_devotion/proc/end_faith_influence(group_id)
+	if(!(group_id in faith_influence_storytellers))
+		return
+	var/datum/storyteller/storyteller = faith_influence_storytellers[group_id]
+	if(storyteller && !QDELETED(storyteller))
+		storyteller.bonus_points -= CHURCH_FAITH_INFLUENCE_BONUS
+	if(faith_influence_timers[group_id])
+		deltimer(faith_influence_timers[group_id])
+	faith_influence_timers -= group_id
+	faith_influence_storytellers -= group_id
+
+/datum/church_devotion/proc/notify_patron_clerics(datum/patron/patron, message)
+	var/list/recipients = list()
+	for(var/mob/living/carbon/human/member in GLOB.human_list)
+		if(member.devotion && member.patron?.type == patron.type)
+			recipients += member
+	notify_fragmented(recipients, message)
+
+/datum/church_devotion/proc/notify_patron_followers(datum/patron/patron, message)
+	var/list/recipients = list()
+	for(var/mob/living/member in GLOB.mob_list)
+		if(member.patron?.type == patron.type)
+			recipients += member
+	notify_fragmented(recipients, message)
+
+/datum/church_devotion/proc/get_patron_role_recipients(datum/patron/patron, role)
+	var/list/recipients = list()
+	for(var/mob/living/carbon/human/member in GLOB.human_list)
+		if(member.job == role && member.patron?.type == patron.type)
+			recipients += member
+	return recipients
+
+/datum/church_devotion/proc/notify_patron_role(datum/patron/patron, role, message)
+	notify_fragmented(get_patron_role_recipients(patron, role), message)
+
+/datum/church_devotion/proc/notify_fragmented(list/recipients, message)
+	to_chat(recipients, span_honeyyellow(message))
+	for(var/recipient as anything in recipients)
+		play_fragmented_chime(recipient)
+
+/datum/church_devotion/proc/play_fragmented_chime(recipient)
+	var/client/player = CLIENT_FROM_VAR(recipient)
+	if(!player)
+		return
+	var/volume = 75
+	if(player.prefs)
+		volume *= player.prefs.mastervol * 0.01
+	SEND_SOUND(player, sound('sound/magic/chime.ogg', volume = volume))
+
+/datum/church_devotion/proc/raise_the_sun()
+	GLOB.todoverride = null
+	var/dawn_time = SSnightshift.nightshift_dawn_start + 1
+	SSticker.gametime_offset += (dawn_time - station_time() + 24 HOURS) % (24 HOURS)
+	settod()
+	SSnightshift.current_tod = GLOB.tod
+	SSnightshift.update_nightshift()
+	SSoutdoor_effects.get_time_of_day()
+	for(var/atom/movable/screen/fullscreen/lighting_backdrop/sunlight/sunlight in SSoutdoor_effects.sunlighting_planes)
+		animate(sunlight, color = SSoutdoor_effects.picked_color, time = 0)
+	priority_announce(
+		"By the will of the Ten, the darkness shall recede and Astrata's sun shall once more rise. Bask in Her glorious light, and let Her presence stand firm against the evils of this realm.",
+		"Let There Be Light",
+		'sound/misc/bell.ogg',
+		ignore_deafness = TRUE,
+	)
+
+/datum/church_devotion/process()
+	if(sanctuary_until && world.time >= sanctuary_until)
+		end_sanctuary()
+	update_sanctuary_mobs()
+
+/datum/church_devotion/proc/end_sanctuary()
+	sanctuary_until = 0
+	if(sanctuary_timer)
+		deltimer(sanctuary_timer)
+		sanctuary_timer = null
+	for(var/mob/living/affected as anything in sanctuary_affected.Copy())
+		if(!QDELETED(affected))
+			update_sanctuary_mob(affected, get_area(affected))
+		else
+			sanctuary_affected -= affected
+
+/datum/church_devotion/proc/update_sanctuary_mobs()
+	for(var/mob/living/affected as anything in sanctuary_affected.Copy())
+		if(QDELETED(affected))
+			sanctuary_affected -= affected
+	for(var/mob/living/living_mob as anything in GLOB.mob_living_list)
+		var/area/current_area = get_area(living_mob)
+		if(istype(current_area, /area/rogue/indoors/town/church) || (living_mob in sanctuary_affected))
+			update_sanctuary_mob(living_mob, current_area)
+
+/datum/church_devotion/proc/update_sanctuary_movable(atom/movable/moving, area/new_area)
+	if(!has_undivided_upgrade("sacred_grounds_1") || (!isliving(moving) && !length(moving.contents)))
+		return
+	for(var/mob/living/living_mob as anything in moving.GetAllContents(/mob/living))
+		update_sanctuary_mob(living_mob, new_area)
+
+/datum/church_devotion/proc/update_sanctuary_mob(mob/living/living_mob, area/current_area)
+	var/in_church = istype(current_area, /area/rogue/indoors/town/church) && living_mob.stat != DEAD
+	var/is_clergy = is_church_member(living_mob)
+	var/grounds_tier = 0
+	if(in_church && has_undivided_upgrade("sacred_grounds_1"))
+		if(has_undivided_upgrade("sacred_grounds_2") && is_clergy)
+			grounds_tier = 2
+		else if(ishuman(living_mob) && living_mob.job == "Templar")
+			grounds_tier = 1
+	var/datum/status_effect/buff/sacred_grounds/grounds = living_mob.has_status_effect(/datum/status_effect/buff/sacred_grounds)
+	if(grounds && grounds.tier != grounds_tier)
+		living_mob.remove_status_effect(/datum/status_effect/buff/sacred_grounds)
+		grounds = null
+	if(grounds_tier && !grounds)
+		living_mob.apply_status_effect(/datum/status_effect/buff/sacred_grounds, grounds_tier)
+	var/pacified = in_church && !is_clergy && sanctuary_until && world.time < sanctuary_until
+	if(pacified)
+		if(!HAS_TRAIT_FROM(living_mob, TRAIT_PACIFISM, CHURCH_SANCTUARY_TRAIT))
+			ADD_TRAIT(living_mob, TRAIT_PACIFISM, CHURCH_SANCTUARY_TRAIT)
+	else
+		REMOVE_TRAIT(living_mob, TRAIT_PACIFISM, CHURCH_SANCTUARY_TRAIT)
+	if(grounds_tier || pacified)
+		sanctuary_affected |= living_mob
+	else
+		sanctuary_affected -= living_mob
+
+/area/rogue/indoors/town/church/Entered(atom/movable/arrived, atom/oldloc)
+	. = ..()
+	GLOB.church_devotion?.update_sanctuary_movable(arrived, src)
+
+/area/rogue/indoors/town/church/Exited(atom/movable/gone, atom/newloc)
+	. = ..()
+	GLOB.church_devotion?.update_sanctuary_movable(gone, get_area(newloc))
+
+/datum/church_devotion/proc/has_undivided_upgrade(upgrade_id)
+	return selected_path?.id == "undivided" && (upgrade_id in purchased)
+
+/datum/church_devotion/proc/has_fragmented_upgrade(datum/patron/patron, upgrade_id)
+	if(!patron || selected_path?.id != "fragmented")
+		return FALSE
+	var/datum/church_devotion_path/fragmented/fragmented_path = selected_path
+	for(var/group_id in fragmented_path.patron_types)
+		if(fragmented_path.patron_types[group_id] == patron.type)
+			return "[group_id]:[upgrade_id]" in purchased
+	return FALSE
+
+/datum/church_devotion/proc/update_acolyte_divine_spell(mob/living/carbon/human/acolyte)
+	if(acolyte.job != "Acolyte" || !acolyte.mind)
+		return
+	var/datum/mind/mind = acolyte.mind
+	var/datum/action/cooldown/spell/projectile/divine_bolt/bolt = mind.get_spell(/datum/action/cooldown/spell/projectile/divine_bolt, TRUE)
+	var/datum/action/cooldown/spell/projectile/divine_blast/blast = mind.get_spell(/datum/action/cooldown/spell/projectile/divine_blast, TRUE)
+	var/upgrade_active = has_fragmented_upgrade(acolyte.patron, "miracles_2")
+	var/datum/action/cooldown/spell/old_spell
+	var/datum/action/cooldown/spell/new_spell
+	if(upgrade_active && bolt)
+		old_spell = bolt
+		if(!blast)
+			blast = new
+			blast.church_replaces_divine_bolt = TRUE
+			new_spell = blast
+	else if(!upgrade_active && blast && blast.church_replaces_divine_bolt)
+		old_spell = blast
+		if(!bolt)
+			new_spell = new /datum/action/cooldown/spell/projectile/divine_bolt
+	if(!old_spell)
+		return
+	mind.sync_spell_list_to_actions()
+	var/old_index = mind.spell_list.Find(old_spell)
+	var/remaining_cooldown = max(old_spell.next_use_time - world.time, 0)
+	if(new_spell)
+		new_spell.next_use_time = old_spell.next_use_time
+	mind.RemoveSpell(old_spell)
+	if(new_spell)
+		mind.AddSpell(new_spell)
+		if(new_spell in mind.spell_list)
+			if(remaining_cooldown)
+				new_spell.StartCooldownSelf(remaining_cooldown)
+			mind.spell_list -= new_spell
+			mind.spell_list.Insert(old_index, new_spell)
+			mind.rebuild_action_order()
+
+/datum/church_devotion/proc/update_relic(obj/item/rogueweapon/relic)
+	var/datum/patron/patron = GLOB.patronlist[relic.church_relic_patron]
+	if(!patron)
+		return
+	if(has_fragmented_upgrade(patron, "arms") && !relic.church_relic_light)
+		var/relic_color = "[GLOB.church_relic_colors[patron.type]]CC"
+		relic.add_filter("church_relic_outline", 2, list("type" = "outline", "color" = relic_color, "size" = 1))
+		relic.church_relic_light = new(relic.loc, relic_color, 5, 1)
+		relic.RegisterSignal(relic, COMSIG_MOVABLE_MOVED, TYPE_PROC_REF(/obj/item/rogueweapon, move_church_relic_light))
+	if(has_fragmented_upgrade(patron, "arms_2"))
+		relic.is_silver = TRUE
+		var/datum/component/silverbless/blessing = relic.GetComponent(/datum/component/silverbless)
+		if(blessing)
+			blessing.silver_type |= SILVER_TENNITE
+		else
+			relic.AddComponent(/datum/component/silverbless, BLESSING_NONE, SILVER_TENNITE)
+	if(has_fragmented_upgrade(patron, "arms_3") && !relic.church_relic_guarded)
+		relic.RegisterSignal(relic, COMSIG_ITEM_EQUIPPED, TYPE_PROC_REF(/obj/item/rogueweapon, on_church_relic_equipped))
+		relic.church_relic_guarded = TRUE
+		if(isliving(relic.loc))
+			var/mob/living/holder = relic.loc
+			if(holder.is_holding(relic))
+				relic.reject_church_relic_holder(holder)
+
+/obj/effect/dummy/lighting_obj/church_relic
+	light_flags = LIGHT_ATTACHED
+
+/datum/church_devotion/proc/grant_shepherd_verb(mob/living/carbon/human/head)
+	var/verb_path = /mob/living/carbon/human/proc/voice_of_the_shepherd
+	if(!head || !has_undivided_upgrade("voice_shepherd") || !has_church_head_authority(head) || (verb_path in head.verbs))
+		return
+	add_verb(head, verb_path)
+	if(GLOB.church_election.is_vicar(head))
+		GLOB.church_election.granted_verbs += verb_path
+
+/proc/is_church_member(mob/member)
+	return ishuman(member) && (member.job in GLOB.church_positions)
+
+/datum/church_devotion/proc/notify_clergy(message)
+	for(var/mob/living/carbon/human/member in GLOB.human_list)
+		if(member.stat != DEAD && is_church_member(member))
+			to_chat(member, span_honeyyellow(message))
+			if(member.client)
+				var/volume = 75
+				if(member.client.prefs)
+					volume *= member.client.prefs.mastervol * 0.01
+				SEND_SOUND(member, sound('sound/magic/mindlink.ogg', volume = volume))
+
+/datum/church_devotion/proc/on_church_member_death(datum/source, mob/living/deceased, gibbed)
+	SIGNAL_HANDLER
+	if(!has_undivided_upgrade("voice_dead") || !is_church_member(deceased) || !deceased.mind)
+		return
+	notify_clergy("You can feel the life force of [html_encode(deceased.real_name)] fade away...")
+
+/datum/church_devotion/proc/can_use_shepherd(mob/living/carbon/human/user)
+	if(!user || user.stat != CONSCIOUS || !user.mind || !has_undivided_upgrade("voice_shepherd") || !has_church_head_authority(user) || !(/mob/living/carbon/human/proc/voice_of_the_shepherd in user.verbs))
+		if(user)
+			to_chat(user, span_warning("You no longer have authority to do this."))
+		return FALSE
+	return TRUE
+
+/datum/church_devotion/proc/send_shepherd_message(mob/living/carbon/human/user, message)
+	if(!can_use_shepherd(user) || !istext(message))
+		return FALSE
+	var/sanitized_message = trim(copytext(sanitize(message), 1, MAX_MESSAGE_LEN))
+	if(!sanitized_message)
+		return FALSE
+	user.log_talk(sanitized_message, LOG_SAY, tag="Voice of the Shepherd")
+	notify_clergy("The voice of the shepherd echos through your mind: [sanitized_message]")
+	return TRUE
+
+/mob/living/carbon/human/proc/voice_of_the_shepherd()
+	set name = "Voice of the Shepherd"
+	set category = "RoleUnique.Priest"
+
+	if(!GLOB.church_devotion.can_use_shepherd(src))
+		return
+	var/message = input(src, "Send a message to the clergy.", "Voice of the Shepherd") as text|null
+	if(!isnull(message))
+		GLOB.church_devotion.send_shepherd_message(src, message)
+
+/datum/church_devotion/proc/get_ui_data()
+	var/list/path_data = list()
+	for(var/id in paths)
+		var/datum/church_devotion_path/path = paths[id]
+		path_data += list(list("id" = path.id, "name" = path.name, "description" = path.description))
+	var/list/upgrade_data = list()
+	var/list/group_data = list()
+	if(selected_path)
+		for(var/group_id in selected_path.groups)
+			group_data += list(list("id" = group_id, "name" = selected_path.groups[group_id]))
+		for(var/id in selected_path.upgrades)
+			var/datum/church_devotion_upgrade/upgrade = selected_path.upgrades[id]
+			var/list/requirements = list()
+			var/unlocked = TRUE
+			for(var/prerequisite in upgrade.prerequisites)
+				var/datum/church_devotion_upgrade/required = selected_path.upgrades[prerequisite]
+				requirements += required ? required.name : prerequisite
+				if(!(prerequisite in purchased))
+					unlocked = FALSE
+			upgrade_data += list(list(
+				"id" = upgrade.id,
+				"group_id" = upgrade.group_id,
+				"branch" = upgrade.branch,
+				"name" = upgrade.name,
+				"description" = upgrade.description,
+				"tier" = upgrade.tier,
+				"cost" = upgrade.cost,
+				"requirements" = requirements,
+				"prerequisite_ids" = upgrade.prerequisites,
+				"unlocked" = unlocked,
+				"purchased" = (upgrade.id in purchased),
+			))
+	return list(
+		"paths" = path_data,
+		"selected_path" = selected_path?.id,
+		"selected_name" = selected_path?.name,
+		"groups" = group_data,
+		"upgrades" = upgrade_data,
+	)
+
+#undef CHURCH_SANCTUARY_TRAIT
+#undef CHURCH_SANCTUARY_DURATION
+#undef CHURCH_FAITH_INFLUENCE_BONUS
+#undef CHURCH_FAITH_INFLUENCE_DURATION

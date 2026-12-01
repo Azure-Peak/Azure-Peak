@@ -125,7 +125,12 @@ SUBSYSTEM_DEF(chimeric_tech)
 	if(cache_to_clear == CHIMERIC_CACHE_ECHOES)
 		echo_points -= node.cost
 		clear_cached_choices(CHIMERIC_CACHE_ECHOES)
+	if(istype(node, /datum/chimeric_tech_node/divine_favor))
+		GLOB.church_favor.settle_altars()
 	node.unlocked = TRUE
+	if(istype(node, /datum/chimeric_tech_node/divine_favor))
+		for(var/obj/structure/altar/altar as anything in GLOB.church_altars)
+			SStgui.update_uis(altar)
 
 	if(node.is_recipe_node)
 		update_recipes_for_tech(string_id)
@@ -213,7 +218,12 @@ SUBSYSTEM_DEF(chimeric_tech)
 	if(node.unlocked)
 		return "Node '[node.name]' is already unlocked."
 
+	if(istype(node, /datum/chimeric_tech_node/divine_favor))
+		GLOB.church_favor.settle_altars()
 	node.unlocked = TRUE
+	if(istype(node, /datum/chimeric_tech_node/divine_favor))
+		for(var/obj/structure/altar/altar as anything in GLOB.church_altars)
+			SStgui.update_uis(altar)
 
 	if(node.is_recipe_node)
 		update_recipes_for_tech(string_id)

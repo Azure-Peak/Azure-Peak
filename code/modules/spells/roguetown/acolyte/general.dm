@@ -70,6 +70,14 @@
 
 	spell_requirements = SPELL_REQUIRES_HUMAN | SPELL_REQUIRES_SAME_Z
 
+/datum/action/cooldown/spell/miracle/heal/get_display_desc(mob/user)
+	. = ..()
+	if(!isliving(user))
+		return .
+	var/mob/living/caster = user
+	if(GLOB.church_devotion?.has_fragmented_upgrade(caster.patron, "miracles"))
+		. += "<br>" + span_honeyyellow("<b>Miracles I:</b> [caster.patron.name]'s conditional healing bonus listed above is doubled, up to 33.33%.")
+
 /datum/action/cooldown/spell/miracle/heal/cast(atom/cast_on)
 	. = ..()
 	var/mob/living/carbon/human/H = owner
@@ -131,7 +139,10 @@
 
 	if(conditional_buff)
 		to_chat(owner, "Channeling my patron's power is easier in these conditions!")
-		healing += min(MAX_BONUS_HEAL, situational_bonus)
+		var/bonus = min(MAX_BONUS_HEAL, situational_bonus)
+		if(GLOB.church_devotion?.has_fragmented_upgrade(H.patron, "miracles"))
+			bonus *= 2
+		healing += bonus
 
 	if(!ishuman(spelltarget))
 		spelltarget.apply_status_effect(/datum/status_effect/buff/healing, healing, is_inhumen)
@@ -607,10 +618,13 @@
 	var/mob/living/target = cast_on
 	if(!target.check_revive(owner))
 		return FALSE
+	var/mob/living/caster = owner
+	var/is_sunblessed = istype(src, /datum/action/cooldown/spell/miracle/anastasis/astrata) && caster.patron?.type == /datum/patron/divine/astrata
+	var/no_flash = is_sunblessed && GLOB.church_devotion.has_fragmented_upgrade(caster.patron, "revival")
 	var/found = null
 	for(var/obj/structure/fluff/psycross/S in oview(5, owner))
 		found = S
-		if(GLOB.tod == "night")
+		if(GLOB.tod == "night" && !no_flash)
 			to_chat(owner, span_warning("Let there be light."))
 			S.AOE_flash(owner, range = 5)
 	if(!found)

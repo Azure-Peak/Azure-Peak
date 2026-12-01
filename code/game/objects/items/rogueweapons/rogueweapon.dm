@@ -49,6 +49,9 @@
 	/// sigh
 	var/hoe_damage = null //the durability damage received for every work cycle
 	var/work_time = 3 SECONDS // the time it takes to make new soil or till soil
+	var/church_relic_patron
+	var/church_relic_guarded = FALSE
+	var/obj/effect/dummy/lighting_obj/church_relic/church_relic_light
 
 
 /obj/item/rogueweapon/Initialize(mapload)
@@ -61,11 +64,48 @@
 			materia = list(/datum/materia_aspect/tool)
 		else
 			materia = list(/datum/materia_aspect/weapon)
+	church_relic_patron = GLOB.church_relic_patrons[type]
+	if(church_relic_patron)
+		GLOB.church_relic_weapons += src
+		GLOB.church_devotion?.update_relic(src)
 
 /obj/item/rogueweapon/Destroy()
+	if(church_relic_patron)
+		GLOB.church_relic_weapons -= src
+		QDEL_NULL(church_relic_light)
 	if(!ispath(special))
 		QDEL_NULL(special)
 	return ..()
+
+/obj/item/rogueweapon/proc/move_church_relic_light()
+	SIGNAL_HANDLER
+	if(loc)
+		church_relic_light.forceMove(loc)
+	else
+		church_relic_light.moveToNullspace()
+
+/obj/item/rogueweapon/proc/on_church_relic_equipped(datum/source, mob/living/user, slot)
+	SIGNAL_HANDLER
+	if(slot != ITEM_SLOT_HANDS || !isliving(user) || user.patron?.type == church_relic_patron)
+		return
+	burn_church_relic_holder(user)
+	// Equipment signals fire before the hand insertion has finished.
+	addtimer(CALLBACK(src, PROC_REF(drop_church_relic), user), 0)
+
+/obj/item/rogueweapon/proc/reject_church_relic_holder(mob/living/user)
+	if(!user.is_holding(src) || user.patron?.type == church_relic_patron)
+		return
+	burn_church_relic_holder(user)
+	drop_church_relic(user)
+
+/obj/item/rogueweapon/proc/burn_church_relic_holder(mob/living/user)
+	to_chat(user, span_danger("Divine flames reject my unworthy grasp on [src]!"))
+	user.adjust_fire_stacks(5)
+	user.ignite_mob()
+
+/obj/item/rogueweapon/proc/drop_church_relic(mob/living/user)
+	if(!QDELETED(user) && user.is_holding(src) && user.patron?.type != church_relic_patron)
+		user.dropItemToGround(src, force = TRUE)
 
 /obj/item/rogueweapon/proc/get_special()
 	RETURN_TYPE(/datum/special_intent)

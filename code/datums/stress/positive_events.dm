@@ -3,6 +3,11 @@
 	stressadd = -2
 	desc = span_green("The Gods smile upon me.")
 
+/datum/stressevent/glorious_sunlight
+	timer = 1 MINUTES
+	stressadd = -5
+	desc = span_green("Astrata's sun is high above. I feel safe; her light a shield from the evils of this world.")
+
 /datum/stressevent/gave_altar_offering
 	timer = 20 MINUTES
 	stressadd = -10

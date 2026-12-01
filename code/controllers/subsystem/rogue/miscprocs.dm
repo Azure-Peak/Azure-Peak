@@ -69,7 +69,12 @@
 	var/devotion_multiplier = 1
 	if(holder?.mind)
 		devotion_multiplier += (holder.get_skill_level(/datum/skill/magic/holy) / SKILL_LEVEL_LEGENDARY)
-	update_devotion((passive_devotion_gain * devotion_multiplier), (passive_progression_gain * devotion_multiplier), silent = TRUE)
+	var/devotion_gain = passive_devotion_gain
+	if(GLOB.tod == "day" && istype(patron, /datum/patron/divine) && GLOB.church_devotion.has_undivided_upgrade("sunlight_1"))
+		devotion_gain += 0.3
+	if(GLOB.church_devotion.has_fragmented_upgrade(holder?.patron, "faith_2"))
+		devotion_gain += 0.3
+	update_devotion((devotion_gain * devotion_multiplier), (passive_progression_gain * devotion_multiplier), silent = TRUE)
 
 /datum/devotion/proc/check_devotion(obj/effect/proc_holder/spell/spell)
 	if(devotion - spell.devotion_cost < 0)

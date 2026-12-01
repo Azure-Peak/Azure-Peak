@@ -197,6 +197,7 @@
 	// -- End of section for god specific bonuses --
 	if(H.mind)
 		H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/divine_bolt)
+		GLOB.church_devotion?.update_acolyte_divine_spell(H)
 	var/datum/devotion/C = new /datum/devotion(H, H.patron)
 	C.grant_miracles(H, cleric_tier = CLERIC_T4, passive_gain = CLERIC_REGEN_MAJOR, start_maxed = TRUE)	//Starts off maxed out.
 	if(H.mind)

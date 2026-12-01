@@ -41,6 +41,9 @@
 
 /obj/item/scomstone/get_mechanics_examine(mob/user)
 	. = ..()
+	if(istype(src, /obj/item/scomstone/church))
+		. += span_info("Right-click the ring to send a message to other Rings of Communion. Middle-click it to mute or unmute it.")
+		return
 	. += span_info("Most SCOMSTONEs function as handheld SCOMs. The only exception are HOUNDSTONES, which have access to an exclusive SCOMline for the Keep's royalty and guards.")
 	// . += span_info("SCOMSTONEs, like their immobile forefathers, have a unique number attached to them. If someone knows this number, they can directly open a private SCOMline with the SCOMSTONE-in-question.") // commented until readdition
 	. += span_info("Right-click a SCOMSTONE or CROWNSTONE to prepare a message. This message will be heard through every SCOM in the kingdom-and-abroad, but comes with a minor cooldown.")
@@ -248,3 +251,37 @@
 	desc = "A lavish golden ring bearing sigils of the ten engraved upon the signet. The red gemstone embedded in the center glows faintly."
 	hearrange = 0
 	sellprice = 50
+
+/obj/item/scomstone/church/attack_right(mob/living/carbon/human/user)
+	if(on_cooldown)
+		to_chat(user, span_warning("The gemstone inside still radiates heat from its last transmission. It will cool in [get_cooldown_text()]."))
+		playsound(loc, 'sound/misc/machineno.ogg', 100, FALSE, -1)
+		return
+	user.changeNext_move(CLICK_CD_INTENTCAP)
+	visible_message(span_notice("[user] presses [user.p_their()] [src.name] against [user.p_their()] mouth."))
+	var/input_text = input(user, "Enter your message:", "Message") as text|null
+	if(!input_text || QDELETED(src) || !user.canUseTopic(src, BE_CLOSE))
+		return
+	if(on_cooldown)
+		to_chat(user, span_warning("The gemstone inside still radiates heat from its last transmission. It will cool in [get_cooldown_text()]."))
+		return
+	var/usedcolor = user.voicecolor_override || user.voice_color
+	user.whisper(input_text)
+	input_text = trim(copytext(sanitize(input_text), 1, MAX_MESSAGE_LEN))
+	if(!input_text)
+		return
+	if(length(input_text) > 100)
+		input_text = "<small>[input_text]</small>"
+	transmit_church_message(input_text, usedcolor)
+	on_cooldown = TRUE
+	cooldown_end_time = world.time + cooldown
+	addtimer(CALLBACK(src, PROC_REF(reset_cooldown), user), cooldown)
+
+/obj/item/scomstone/church/proc/transmit_church_message(message, voice_color)
+	for(var/obj/item/scomstone/church/ring in SSroguemachine.scomm_machines)
+		ring.repeat_message(message, src, voice_color)
+
+/obj/item/scomstone/church/repeat_message(message, atom/source, tcolor, message_language)
+	if(!istype(source, /obj/item/scomstone/church) || !message)
+		return
+	return ..(span_honeyyellow(message), source, tcolor, message_language)

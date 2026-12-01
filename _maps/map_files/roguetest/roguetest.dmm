@@ -24,6 +24,10 @@
 	},
 /turf/open/rebound,
 /area/rogue/outdoors)
+"aC" = (
+/obj/structure/mineral_door/bars,
+/turf/open/floor/rogue/church,
+/area/rogue/indoors/town/church)
 "aN" = (
 /obj/item/dream_material/parchment_dream,
 /obj/item/dream_material/parchment_dream,
@@ -180,6 +184,9 @@
 /obj/structure/roguemachine/goldface/public/apothecary,
 /turf/open/floor/rogue/blocks/newstone/alt,
 /area/rogue/indoors)
+"eb" = (
+/turf/open/floor/rogue/churchbrick,
+/area/rogue/indoors/town/church/import)
 "eg" = (
 /obj/structure/fluff/statue/tdummy,
 /turf/open/floor/rogue/grass,
@@ -298,7 +305,8 @@
 /turf/open/floor/rogue/ruinedwood,
 /area/rogue/indoors/town/dwarfin)
 "hP" = (
-/turf/closed/wall/mineral/rogue/decostone,
+/obj/structure/bars/cemetery,
+/turf/open/floor/rogue/church,
 /area/rogue/indoors/town/church)
 "hQ" = (
 /obj/effect/landmark/quest_spawner/generic,
@@ -324,6 +332,10 @@
 /obj/structure/flora/roguegrass/herb/random,
 /turf/open/floor/rogue/dirt,
 /area/rogue/outdoors)
+"ik" = (
+/obj/structure/fluff/walldeco/psybanner/astrata,
+/turf/closed/wall/mineral/rogue/decostone/long,
+/area/rogue/indoors/town/church)
 "il" = (
 /turf/closed/indestructible/rock,
 /area)
@@ -382,6 +394,10 @@
 "jT" = (
 /turf/open/floor/rogue/dirt,
 /area/rogue/outdoors/beach)
+"ke" = (
+/obj/machinery/light/rogue/candle/l,
+/turf/open/floor/rogue/churchbrick,
+/area/rogue/indoors/town/church/import)
 "kf" = (
 /turf/open/floor/rogue/blocks/newstone/alt,
 /area/rogue/outdoors/exposed/bath/vault)
@@ -696,6 +712,10 @@
 	},
 /obj/structure/table/church/m,
 /turf/open/floor/rogue/concrete,
+/area/rogue/indoors/town/church)
+"qH" = (
+/obj/structure/roguemachine/churchvendor,
+/turf/closed/wall/mineral/rogue/decostone,
 /area/rogue/indoors/town/church)
 "qI" = (
 /obj/structure/table/wood{
@@ -1482,6 +1502,10 @@
 "IP" = (
 /turf/open/floor/rogue/church,
 /area/rogue/indoors/town/church)
+"Jw" = (
+/obj/machinery/light/rogue/candle/r,
+/turf/open/floor/rogue/churchbrick,
+/area/rogue/indoors/town/church/import)
 "JN" = (
 /obj/effect/decal/cobbleedge{
 	dir = 1;
@@ -1806,7 +1830,10 @@
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/indoors)
 "Sr" = (
-/turf/closed/mineral/rogue/bedrock,
+/obj/structure/stairs/stone{
+	dir = 4
+	},
+/turf/open/floor/rogue/church,
 /area/rogue/indoors/town/church)
 "Sy" = (
 /obj/structure/table/optable,
@@ -4361,8 +4388,8 @@ AO
 AO
 AO
 Wt
-hP
-hP
+Wt
+Wt
 Oa
 ad
 ad
@@ -4370,15 +4397,15 @@ ad
 ad
 ad
 HK
-rT
-rT
+Sr
+Sr
+Oa
+ik
+ad
+ik
+HK
 vq
-AO
-AO
-AO
-AO
-AO
-AO
+cY
 AO
 AO
 AO
@@ -4413,8 +4440,8 @@ AO
 AO
 AO
 AO
-Sr
-Sr
+AO
+AO
 DD
 MC
 hc
@@ -4422,15 +4449,15 @@ Ts
 Ts
 JO
 IP
-rT
-rT
+IP
+IP
+hP
+eb
+ke
+eb
+hP
 vq
-AO
-AO
-AO
-AO
-AO
-AO
+cY
 AO
 AO
 AO
@@ -4465,8 +4492,8 @@ dB
 dB
 dB
 dB
-Sr
-Sr
+AO
+AO
 Hh
 UE
 VA
@@ -4474,16 +4501,16 @@ Zh
 mS
 JN
 IP
-rT
-rT
+IP
+IP
+aC
+eb
+eb
+eb
+hP
 vq
+cY
 AO
-AO
-AO
-dB
-dB
-dB
-dB
 dB
 dB
 dB
@@ -4517,8 +4544,8 @@ dB
 dB
 dB
 dB
-Sr
-Sr
+AO
+AO
 zM
 XI
 VA
@@ -4526,16 +4553,16 @@ UU
 qj
 by
 IP
-rT
-rT
+IP
+IP
+qH
+eb
+eb
+eb
+hP
 vq
+cY
 AO
-AO
-AO
-dB
-dB
-dB
-dB
 dB
 dB
 dB
@@ -4569,8 +4596,8 @@ dB
 dB
 dB
 dB
-Sr
-Sr
+AO
+AO
 Hh
 UE
 VA
@@ -4578,16 +4605,16 @@ Zh
 zK
 JN
 IP
-rT
-rT
+IP
+IP
+aC
+eb
+eb
+eb
+hP
 vq
+cY
 AO
-AO
-AO
-dB
-dB
-dB
-dB
 dB
 dB
 dB
@@ -4621,8 +4648,8 @@ dB
 dB
 dB
 dB
-Sr
-Sr
+AO
+AO
 ov
 MC
 UG
@@ -4630,16 +4657,16 @@ RI
 RI
 JO
 IP
-rT
-rT
+IP
+IP
+hP
+eb
+Jw
+eb
+hP
 vq
+cY
 AO
-AO
-AO
-dB
-dB
-dB
-dB
 dB
 dB
 dB
@@ -4673,25 +4700,25 @@ dB
 dB
 dB
 dB
-Sr
-Sr
+AO
+AO
 Oa
 ad
 ad
 ad
 ad
 ad
+ad
+ad
+ad
+ad
+ik
+ad
+ik
 HK
+cY
+cY
 AO
-AO
-AO
-AO
-AO
-AO
-dB
-dB
-dB
-dB
 dB
 dB
 dB

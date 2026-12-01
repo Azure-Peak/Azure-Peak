@@ -33,6 +33,8 @@ GLOBAL_LIST_EMPTY(personal_objective_minds)
 
 
 /datum/mind
+	/// A character's proper burial can generate divine favor only once.
+	var/church_burial_favor_given = FALSE
 	var/key
 	/// Replaces mob/var/original_name.
 	var/name

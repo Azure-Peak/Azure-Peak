@@ -5,11 +5,18 @@ import { useBackend } from '../backend';
 import { Window } from '../layouts';
 import {
   cardStyle,
+  FONT_BODY,
   FONT_SMALL,
+  INK,
+  INK_FAINT,
   INK_SOFT,
+  inkButtonStyle,
+  PARCHMENT_DEEP,
   pageStyle,
   rulerStyle,
   SEAL_AMBER,
+  SEAL_GREEN,
+  SEAL_RED,
   subtitleStyle,
   TITLE,
   TITLE_FONT,
@@ -23,6 +30,7 @@ type Data = {
   favor_per_minute: number;
   offerings: Offering[];
   can_manage_devotion: boolean;
+  devotion: Devotion;
   bishop_present: boolean;
   vicar_name: string | null;
   candidates: Candidate[];
@@ -30,6 +38,34 @@ type Data = {
   eligible_voter: boolean;
   is_candidate: boolean;
   vote: string | null;
+};
+
+type DevotionPath = {
+  id: string;
+  name: string;
+  description: string;
+};
+
+type DevotionUpgrade = {
+  id: string;
+  group_id: string | null;
+  branch: string | null;
+  name: string;
+  description: string;
+  tier: number;
+  cost: number;
+  requirements: string[];
+  prerequisite_ids: string[];
+  unlocked: boolean;
+  purchased: boolean;
+};
+
+type Devotion = {
+  paths: DevotionPath[];
+  selected_path: string | null;
+  selected_name: string | null;
+  groups: { id: string; name: string }[];
+  upgrades: DevotionUpgrade[];
 };
 
 type Candidate = {
@@ -48,13 +84,44 @@ type Offering = {
   favor_per_minute: number;
 };
 
-const paths = ['UNDIVIDED', 'FRAGMENTED'];
+const formatFavorRate = (rate: number) => {
+  if (rate > 0 && rate < 0.0001) {
+    return '<0.0001';
+  }
+  return rate.toFixed(4).replace(/0+$/, '').replace(/\.$/, '.0');
+};
 
 export const ChurchAltar = () => {
   const { data, act } = useBackend<Data>();
   const [tab, setTab] = useState<'offerings' | 'devotion' | 'vicar'>(
     'offerings',
   );
+  const [confirmPath, setConfirmPath] = useState<string | null>(null);
+  const [selectedGroup, setSelectedGroup] = useState<string | null>(null);
+  const activeGroup = data.devotion.groups.some(
+    (group) => group.id === selectedGroup,
+  )
+    ? selectedGroup
+    : data.devotion.groups[0]?.id;
+  const visibleUpgrades = activeGroup
+    ? data.devotion.upgrades.filter(
+        (upgrade) => upgrade.group_id === activeGroup,
+      )
+    : data.devotion.upgrades;
+  const branches = new Map<string, DevotionUpgrade[]>();
+  for (const upgrade of visibleUpgrades) {
+    const branch = upgrade.branch || 'Other Upgrades';
+    const upgrades = branches.get(branch) || [];
+    upgrades.push(upgrade);
+    branches.set(branch, upgrades);
+  }
+  const orderedBranches = [...branches].map(
+    ([name, upgrades]) =>
+      [name, [...upgrades].sort((a, b) => a.tier - b.tier)] as const,
+  );
+  const branchPairs = orderedBranches
+    .filter((_, index) => index % 2 === 0)
+    .map((_, index) => orderedBranches.slice(index * 2, index * 2 + 2));
   const electionOpen = !data.bishop_present && !data.vicar_name;
   const electionActive = data.candidates.length > 0;
   const remainingSeconds = electionActive
@@ -102,14 +169,16 @@ export const ChurchAltar = () => {
               <div style={{ textAlign: 'center', color: INK_SOFT, margin: 12 }}>
                 Offer valuables to the Ten by placing them upon the altar.
                 <div style={{ fontSize: FONT_SMALL }}>
-                  Raw coins, ingots, and stolen property are not accepted.
+                  Raw coins, ingots, and town property are not accepted.
+                  <br />
+                  Duplicate offerings generate less favor.
                 </div>
               </div>
               <div
                 style={{ textAlign: 'center', color: SEAL_AMBER, margin: 12 }}
               >
-                Currently generating {data.favor_per_minute.toFixed(1)} Divine
-                Favor per minute.
+                Currently generating {formatFavorRate(data.favor_per_minute)}{' '}
+                Divine Favor per minute.
               </div>
               {!data.offerings.length && (
                 <div
@@ -150,7 +219,8 @@ export const ChurchAltar = () => {
                     <div style={{ color: INK_SOFT, fontSize: FONT_SMALL }}>
                       Value: {offering.value} mammon
                       <br />
-                      {offering.favor_per_minute.toFixed(1)} favor / minute
+                      {formatFavorRate(offering.favor_per_minute)} favor /
+                      minute
                     </div>
                   </button>
                 ))}
@@ -165,43 +235,419 @@ export const ChurchAltar = () => {
                   marginBottom: 16,
                 }}
               >
-                Will The Church of Azuria follow the Holy See's doctrine or
-                carve their own path?
+                {data.devotion.selected_path
+                  ? data.devotion.selected_name
+                  : "Will the Church of Azuria follow the Holy See's doctrine or carve its own path?"}
               </div>
-              <div style={{ display: 'flex', gap: 12 }}>
-                {paths.map((path) => (
-                  <div
-                    key={path}
-                    style={{ ...cardStyle, flex: 1, textAlign: 'center' }}
-                  >
-                    <div style={{ fontSize: FONT_SMALL, color: INK_SOFT }}>
-                      The Ten
-                    </div>
+              {!data.can_manage_devotion && (
+                <div
+                  style={{
+                    textAlign: 'center',
+                    color: INK_SOFT,
+                    marginBottom: 12,
+                  }}
+                >
+                  Only the Bishop or Vicar can choose a path and unlock
+                  upgrades.
+                </div>
+              )}
+              {data.devotion.selected_path ? (
+                <>
+                  {data.devotion.groups.length > 0 && (
+                    <>
+                      <div
+                        style={{
+                          textAlign: 'center',
+                          color: INK_SOFT,
+                          marginBottom: 8,
+                        }}
+                      >
+                        Each deity's upgrades must be unlocked separately.
+                      </div>
+                      <div
+                        style={{
+                          display: 'flex',
+                          flexWrap: 'wrap',
+                          justifyContent: 'center',
+                          gap: 4,
+                          marginBottom: 12,
+                        }}
+                      >
+                        {data.devotion.groups.map((group) => (
+                          <button
+                            type="button"
+                            key={group.id}
+                            aria-pressed={group.id === activeGroup}
+                            style={tabStyle(group.id === activeGroup)}
+                            onClick={() => setSelectedGroup(group.id)}
+                          >
+                            {group.name}
+                          </button>
+                        ))}
+                      </div>
+                    </>
+                  )}
+                  {!visibleUpgrades.length ? (
                     <div
                       style={{
-                        fontFamily: TITLE_FONT,
-                        fontSize: '24px',
-                        color: TITLE,
-                        letterSpacing: '1px',
+                        ...cardStyle,
+                        textAlign: 'center',
+                        color: INK_SOFT,
                       }}
                     >
-                      {path}
+                      No upgrades are available for this path yet.
                     </div>
-                    <div style={rulerStyle} />
-                    <div style={{ color: INK_SOFT, fontStyle: 'italic' }}>
-                      No upgrades are available yet.
+                  ) : (
+                    <div style={{ display: 'grid', gap: 24 }}>
+                      {branchPairs.map((pair) => {
+                        const tiers = [
+                          ...new Set(
+                            pair.flatMap(([, upgrades]) =>
+                              upgrades.map((upgrade) => upgrade.tier),
+                            ),
+                          ),
+                        ].sort((a, b) => a - b);
+                        const rows = tiers.flatMap((tier) => {
+                          const perBranch = pair.map(([, upgrades]) =>
+                            upgrades.filter((upgrade) => upgrade.tier === tier),
+                          );
+                          return Array.from(
+                            {
+                              length: Math.max(
+                                ...perBranch.map((upgrades) => upgrades.length),
+                              ),
+                            },
+                            (_, index) => ({
+                              key: `${tier}-${index}`,
+                              upgrades: perBranch.map(
+                                (upgrades) => upgrades[index],
+                              ),
+                            }),
+                          );
+                        });
+                        return (
+                          <div
+                            key={pair[0][0]}
+                            style={{ position: 'relative' }}
+                          >
+                            <div
+                              aria-hidden="true"
+                              style={{
+                                position: 'absolute',
+                                inset: 0,
+                                display: 'grid',
+                                gridTemplateColumns:
+                                  'repeat(2, minmax(0, 1fr))',
+                                gap: 12,
+                                pointerEvents: 'none',
+                              }}
+                            >
+                              {pair.map(([name]) => (
+                                <div
+                                  key={name}
+                                  className="ChurchAltar__branchFrame"
+                                  style={{
+                                    background: PARCHMENT_DEEP,
+                                    border: `1px solid ${INK_FAINT}`,
+                                    borderRadius: 2,
+                                  }}
+                                />
+                              ))}
+                            </div>
+                            <div
+                              style={{
+                                position: 'relative',
+                                display: 'grid',
+                                gridTemplateColumns:
+                                  'repeat(2, minmax(0, 1fr))',
+                                gap: 32,
+                                padding: '10px 10px 0',
+                              }}
+                            >
+                              {pair.map(([name]) => (
+                                <div
+                                  key={name}
+                                  style={{
+                                    textAlign: 'center',
+                                    color: SEAL_AMBER,
+                                    fontFamily: TITLE_FONT,
+                                    fontWeight: 'bold',
+                                    fontSize: 16,
+                                    letterSpacing: '0.5px',
+                                    marginBottom: 8,
+                                  }}
+                                >
+                                  {name.toUpperCase()}
+                                </div>
+                              ))}
+                            </div>
+                            {rows.map((row, rowIndex) => (
+                              <div
+                                key={row.key}
+                                style={{
+                                  position: 'relative',
+                                  display: 'grid',
+                                  gridTemplateColumns:
+                                    'repeat(2, minmax(0, 1fr))',
+                                  gap: 32,
+                                  padding: `0 10px ${rowIndex === rows.length - 1 ? 10 : 0}px`,
+                                  alignItems: 'stretch',
+                                }}
+                              >
+                                {pair.map(([branch, upgrades], branchIndex) => {
+                                  const upgrade = row.upgrades[branchIndex];
+                                  if (!upgrade) {
+                                    return <div key={branch} />;
+                                  }
+                                  const index = upgrades.indexOf(upgrade);
+                                  const canPurchase =
+                                    data.can_manage_devotion &&
+                                    !upgrade.purchased &&
+                                    upgrade.unlocked &&
+                                    data.divine_favor >= upgrade.cost;
+                                  const status = upgrade.purchased
+                                    ? 'Unlocked'
+                                    : !upgrade.unlocked
+                                      ? 'Locked'
+                                      : data.divine_favor < upgrade.cost
+                                        ? 'Insufficient favor'
+                                        : !data.can_manage_devotion
+                                          ? 'Only the Bishop/Vicar can use this.'
+                                          : 'Unlock Upgrade';
+                                  const tierLabel =
+                                    ['I', 'II', 'III'][upgrade.tier - 1] ||
+                                    upgrade.tier;
+                                  return (
+                                    <div
+                                      key={upgrade.id}
+                                      role="group"
+                                      aria-label={`${branch} branch, tier ${upgrade.tier}`}
+                                      style={{
+                                        display: 'flex',
+                                        flexDirection: 'column',
+                                      }}
+                                    >
+                                      {rowIndex > 0 && (
+                                        <div
+                                          aria-hidden="true"
+                                          style={{
+                                            textAlign: 'center',
+                                            color: INK_FAINT,
+                                            margin: '4px 0',
+                                            visibility:
+                                              index > 0 &&
+                                              upgrade.prerequisite_ids.includes(
+                                                upgrades[index - 1].id,
+                                              )
+                                                ? 'visible'
+                                                : 'hidden',
+                                          }}
+                                        >
+                                          <Icon name="arrow-down" />
+                                        </div>
+                                      )}
+                                      <div
+                                        style={{
+                                          textAlign: 'center',
+                                          margin: '4px 0 8px',
+                                        }}
+                                      >
+                                        <span
+                                          style={{
+                                            background: PARCHMENT_DEEP,
+                                            color: INK_SOFT,
+                                            border: `1px solid ${INK_FAINT}`,
+                                            borderRadius: 10,
+                                            fontSize: FONT_SMALL,
+                                            padding: '1px 8px',
+                                          }}
+                                        >
+                                          TIER {tierLabel}
+                                        </span>
+                                      </div>
+                                      <div
+                                        style={{
+                                          ...cardStyle,
+                                          minHeight: 105,
+                                          marginBottom: 0,
+                                          display: 'flex',
+                                          flexDirection: 'column',
+                                          flex: 1,
+                                          borderColor: canPurchase
+                                            ? SEAL_AMBER
+                                            : INK_FAINT,
+                                        }}
+                                      >
+                                        <div
+                                          style={{
+                                            display: 'flex',
+                                            alignItems: 'start',
+                                            justifyContent: 'space-between',
+                                            gap: 8,
+                                          }}
+                                        >
+                                          <div
+                                            style={{
+                                              color: TITLE,
+                                              fontFamily: TITLE_FONT,
+                                              fontWeight: 'bold',
+                                              fontSize: 16,
+                                            }}
+                                          >
+                                            {upgrade.name}
+                                          </div>
+                                          <span
+                                            style={{
+                                              flexShrink: 0,
+                                              fontSize: FONT_SMALL,
+                                              fontWeight: 'bold',
+                                              color: SEAL_AMBER,
+                                              border: `1px solid ${SEAL_AMBER}`,
+                                              borderRadius: 10,
+                                              padding: '1px 7px',
+                                            }}
+                                          >
+                                            {upgrade.cost.toLocaleString()}
+                                          </span>
+                                        </div>
+                                        {upgrade.requirements.length > 0 && (
+                                          <div
+                                            style={{
+                                              color: INK_SOFT,
+                                              fontSize: FONT_SMALL,
+                                              marginTop: 4,
+                                            }}
+                                          >
+                                            Requires:{' '}
+                                            {upgrade.requirements.join(', ')}
+                                          </div>
+                                        )}
+                                        <div
+                                          style={{
+                                            color: INK,
+                                            fontSize: FONT_BODY,
+                                            marginTop: 4,
+                                            marginBottom: 10,
+                                          }}
+                                        >
+                                          {upgrade.description}
+                                        </div>
+                                        <button
+                                          type="button"
+                                          aria-label={`${upgrade.name}: ${status}, ${upgrade.cost} favor`}
+                                          disabled={!canPurchase}
+                                          style={{
+                                            ...inkButtonStyle({
+                                              color: upgrade.purchased
+                                                ? SEAL_GREEN
+                                                : SEAL_AMBER,
+                                              disabled: !canPurchase,
+                                            }),
+                                            marginTop: 'auto',
+                                            padding: '6px 10px',
+                                          }}
+                                          onClick={() =>
+                                            act('purchase_devotion_upgrade', {
+                                              upgrade: upgrade.id,
+                                            })
+                                          }
+                                        >
+                                          {status}
+                                        </button>
+                                      </div>
+                                    </div>
+                                  );
+                                })}
+                              </div>
+                            ))}
+                          </div>
+                        );
+                      })}
                     </div>
+                  )}
+                </>
+              ) : (
+                <>
+                  <div
+                    style={{
+                      textAlign: 'center',
+                      color: INK_SOFT,
+                      marginBottom: 12,
+                    }}
+                  >
+                    This choice is permanent for the Church.
                   </div>
-                ))}
-              </div>
+                  <div style={{ display: 'flex', gap: 12 }}>
+                    {data.devotion.paths.map((path) => (
+                      <div
+                        key={path.id}
+                        style={{ ...cardStyle, flex: 1, textAlign: 'center' }}
+                      >
+                        <div
+                          style={{
+                            fontFamily: TITLE_FONT,
+                            fontSize: 24,
+                            color: TITLE,
+                          }}
+                        >
+                          {path.name}
+                        </div>
+                        <div style={rulerStyle} />
+                        <div style={{ color: INK_SOFT, marginBottom: 12 }}>
+                          {path.description}
+                        </div>
+                        {data.can_manage_devotion &&
+                          (confirmPath === path.id ? (
+                            <>
+                              <button
+                                type="button"
+                                style={{
+                                  ...inkButtonStyle({ color: SEAL_RED }),
+                                  width: '100%',
+                                  padding: 8,
+                                }}
+                                onClick={() =>
+                                  act('select_devotion_path', { path: path.id })
+                                }
+                              >
+                                CONFIRM?
+                              </button>
+                              <button
+                                type="button"
+                                style={{
+                                  ...inkButtonStyle(),
+                                  width: '100%',
+                                  padding: 8,
+                                  marginTop: 6,
+                                }}
+                                onClick={() => setConfirmPath(null)}
+                              >
+                                Cancel
+                              </button>
+                            </>
+                          ) : (
+                            <button
+                              type="button"
+                              style={{
+                                ...inkButtonStyle({ color: SEAL_AMBER }),
+                                width: '100%',
+                                padding: 8,
+                              }}
+                              onClick={() => setConfirmPath(path.id)}
+                            >
+                              CHOOSE PATH
+                            </button>
+                          ))}
+                      </div>
+                    ))}
+                  </div>
+                </>
+              )}
             </>
           ) : (
             <div
               style={{
-                background: '#2c211b',
-                border: '1px solid #80613d',
-                borderRadius: 10,
-                padding: 14,
+                ...cardStyle,
                 color: '#e8dfd3',
                 fontFamily: 'sans-serif',
               }}
