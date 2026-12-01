@@ -278,6 +278,19 @@
 	req_table = TRUE
 	craftdiff = 2
 
+/datum/crafting_recipe/roguetown/survival/scarlet_seal
+	name = "Scarlet Seal card case"
+	result = /obj/item/scarlet_seal_box
+	reqs = list(
+		/obj/item/paper/scroll = 3,
+		/obj/item/grown/log/tree/small = 1,
+		/obj/item/natural/ash = 1,
+		)
+	skillcraft = /datum/skill/misc/reading
+	tools = list(/obj/item/natural/feather)
+	req_table = TRUE
+	craftdiff = 2
+
 // Woodcutting recipe
 /datum/crafting_recipe/roguetown/survival/lumberjacking
 	skillcraft = /datum/skill/labor/lumberjacking
