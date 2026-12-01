@@ -605,6 +605,10 @@
 	trajectory = new(starting.x, starting.y, starting.z, pixel_x, pixel_y, Angle, SSprojectiles.global_pixel_speed)
 	last_projectile_move = world.time
 	fired = TRUE
+	var/turf/aimed_turf = get_turf(original)
+	if(!hitscan && aimed_turf)
+		for(var/mob/living/aimed_at in aimed_turf)
+			SEND_SIGNAL(aimed_at, COMSIG_LIVING_PROJECTILE_INCOMING, src)
 	if(hitscan)
 		process_hitscan()
 	if(!(datum_flags & PROCESSING_PROJECTILE))

@@ -269,6 +269,12 @@
 		/datum/ai_planning_subtree/loot,
 	)
 
+/datum/ai_controller/human_npc/target_dummy
+	planning_subtrees = list(
+		/datum/ai_planning_subtree/generic_stand,
+		/datum/ai_planning_subtree/aggro_find_target,
+	)
+
 
 /proc/npc_technique_cd(mob/living/user, base_cd)
 	if(HAS_TRAIT(user, TRAIT_CONJURED_SUMMON))
