@@ -6,6 +6,7 @@
 
 /// INT baseline at which NPC tactical chances are at 100%. Below scales down, above stays capped.
 #define AI_INT_BASELINE 10
+#define AI_PER_BASELINE 10
 /// Scales a probability by the pawn's INT relative to baseline. INT 4 = 40%, INT 10 = 100%. Capped at 100%.
 #define AI_INT_SCALE_PROB(pawn, chance) prob(min(chance, chance * pawn.STAINT / AI_INT_BASELINE))
 
@@ -256,8 +257,17 @@
 #define RANGED_NPC_REACTION_TIME_BASE	5
 #define RANGED_NPC_REACTION_TIME_MIN	3
 #define RANGED_NPC_REACTION_PER_STAT_POINT 12
+#define RANGED_NPC_REACTION_JITTER		5
+#define RANGED_EVADE_RECOVERY			(3 SECONDS)
 #define RANGED_EVADE_NOTICE_RANGE		10
-#define RANGED_EVADE_WINDOW_MARGIN		(0.5 SECONDS)
+#define RANGED_EVADE_WINDOW_MARGIN		(2 SECONDS)
+#define RANGED_EVADE_NOTICE_BASE		60
+#define RANGED_EVADE_NOTICE_PER_PER		5
+#define RANGED_EVADE_NOTICE_PERIPHERAL	20
+#define RANGED_EVADE_NOTICE_PER_ENEMY	10
+#define RANGED_EVADE_NOTICE_MIN			10
+#define RANGED_EVADE_NOTICE_MAX			95
+#define RANGED_EVADE_NOTICE_UNWATCHED_MULT 0.5
 #define RANGED_EVADE_BOW_REACTION_MULT	3
 #define PACK_SWING_SPACING				(0.6 SECONDS)
 
