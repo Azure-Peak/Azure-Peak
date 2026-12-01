@@ -54,6 +54,7 @@
 	panel = "Spells"
 	click_to_activate = TRUE
 	unset_after_click = FALSE
+	selectable_on_cooldown = TRUE
 
 	/// Primary resource type: SPELL_COST_NONE, SPELL_COST_STAMINA, SPELL_COST_ENERGY, SPELL_COST_DEVOTION
 	var/primary_resource_type = SPELL_COST_STAMINA
