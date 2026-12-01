@@ -1837,11 +1837,21 @@
 	custom_name = TRUE
 
 /obj/item/enchantingkit/donator_norgi_burgeonet
-	name = "'VIsored Burgeonet' morphing elixir"
+	name = "'Visored Burgeonet' morphing elixir"
 	desc = "A small container of special morphing dust, perfect to make a specific item. It can be used to alter the appearance of a Pigface Bascinet, Hounskull Bascinet, Roundface Bascinet, or its Aventailed \
 	variant."
 	target_items = list(
 		/obj/item/clothing/head/roguetown/helmet/sallet/visored			= /obj/item/clothing/head/roguetown/helmet/sallet/visored/donator_norgi_burgeonet
+	)
+	result_item = null
+	custom_name = TRUE
+
+/obj/item/enchantingkit/donator_norgi_burgeonetdec
+	name = "'Decorated Burgeonet' morphing elixir"
+	desc = "A small container of special morphing dust, perfect to make a specific item. It can be used to alter the appearance of a Pigface Bascinet, Hounskull Bascinet, Roundface Bascinet, or its Aventailed \
+	variant."
+	target_items = list(
+		/obj/item/clothing/head/roguetown/helmet/sallet/visored			= /obj/item/clothing/head/roguetown/helmet/sallet/visored/donator_norgi_burgeonet/dec
 	)
 	result_item = null
 	custom_name = TRUE

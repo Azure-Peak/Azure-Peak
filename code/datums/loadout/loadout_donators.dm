@@ -1335,6 +1335,11 @@
 	path = /obj/item/clothing/mask/rogue/facemask/goldmask/radiant
 	ckeywhitelist = list("mystoganzi", "nooriginality")
 
+/datum/loadout_item/donator/norgi_radiantmask
+	name = "Donator Item - Radiant Naledian Mask"
+	path = /obj/item/clothing/mask/rogue/lordmask/naledi/radiant
+	ckeywhitelist = list("mystoganzi", "nooriginality")
+
 /datum/loadout_item/donator/lief_ring
 	name = "Donator Item - Blortz Incrusted Blacksteel Ring"
 	path = /obj/item/clothing/ring/lief_ring
@@ -1451,7 +1456,7 @@
 /datum/loadout_item/donator/norgi_leaf_cloak
 	name = "Donator Item - Leafed Cloak"
 	path = /obj/item/clothing/cloak/raincloak/leaf
-	ckeywhitelist = list("nooriginality", "zoetheorc") // Originally made with assets from ZoeTheOrc's cloak (with their permission).
+	ckeywhitelist = list("nooriginality", "zoetheorc", "bungofungo", "koruu") // Originally made with assets from ZoeTheOrc's cloak (with their permission).
 
 /datum/loadout_item/donator/norgi_deccrossbow
 	name = "Donator Kit - Decorated Crossbow"
@@ -1461,4 +1466,9 @@
 /datum/loadout_item/donator/norgi_burgeonet
 	name = "Gift - Kit, Visored Burgeonet"
 	path = /obj/item/enchantingkit/donator_norgi_burgeonet
-	ckeywhitelist = list("nooriginality")
+	ckeywhitelist = list("nooriginality", "elox2000")
+
+/datum/loadout_item/donator/norgi_burgeonetdec
+	name = "Gift - Kit, Decorated Burgeonet"
+	path = /obj/item/enchantingkit/donator_norgi_burgeonetdec
+	ckeywhitelist = list("nooriginality", "elox2000")

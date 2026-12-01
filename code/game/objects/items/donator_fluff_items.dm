@@ -4991,6 +4991,15 @@
 	icon = 'icons/clothing/donor_clothes.dmi'
 	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
 
+/obj/item/clothing/mask/rogue/lordmask/naledi/radiant
+	name = "radiant gold mask"
+	desc = "A ceremonial mask that mimics Astrata's solar might. Relics like these were once commonplace across the Holy See's plains, as \
+	garments to be worn by village-acolytes during the summer solstice's many festivals. Nowadaes, they're a rare sight to see - at least, \
+	beyond the hands of wandering zealots and priests."
+	icon_state = "radiantgoldmask"
+	icon = 'icons/clothing/donor_clothes.dmi'
+	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
+
 // Shaseng
 /obj/item/clothing/gloves/roguetown/knuckles/dominion_cestus
 	name = "Dominion cestus"
@@ -5482,19 +5491,25 @@
 	item_state = "norgi_crossbow"
 	hasloadedsprite = TRUE
 
-/obj/item/clothing/head/roguetown/helmet/sallet/visored/donator_norgi_burgeonet
-	name = "visored burgeonet"
-	desc = "A vow of steel, made to never break."
-	icon_state = "visoredburgeonet"
-	icon = 'icons/clothing/donor_clothes.dmi'
-	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
-
-/obj/item/clothing/head/roguetown/helmet/sallet/visored/donator_norgi_burgeonet/attackby(obj/item/W, mob/living/user, params)
-	return
-
 /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/slurbow/decorated
 	name = "decorated slurbow"
 	desc = "A masterworked slurbow that's been assembled with unmatched care, designed to accomodate the Naledian philosophy of 'celestial velocity'."
 	icon = 'icons/obj/items/donor_weapons.dmi'
 	icon_state = "norgi_slurbow0"
 	item_state = "norgi_slurbow"
+
+/obj/item/clothing/head/roguetown/helmet/sallet/visored/donator_norgi_burgeonet
+	name = "visored burgeonet"
+	desc = "A vow of steel, made to never break."
+	icon_state = "visoredburgeonet"
+	item_state = "visoredburgeonet"
+	icon = 'icons/clothing/donor_clothes.dmi'
+	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
+
+/obj/item/clothing/head/roguetown/helmet/sallet/visored/donator_norgi_burgeonet/attackby(obj/item/W, mob/living/user, params)
+	return
+
+/obj/item/clothing/head/roguetown/helmet/sallet/visored/donator_norgi_burgeonet/dec
+	name = "decorated burgeonet"
+	icon_state = "visoredburgeonetdec"
+	item_state = "visoredburgeonetdec"
