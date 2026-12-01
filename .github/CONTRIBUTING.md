@@ -42,6 +42,8 @@ Consult @Ryan180602 for most matters related to martial, PVP and performance
 
 Consult @WeNeedMorePhoron for most matters related to economy, mage, PVE, adventurer gameplay loop and server performance
 
+Maintainers and staff developers may close any PR at their discretion, including for reasons not listed in this guide. We will give a reason when we do.
+
 ## Talk to us before major features
 
 If your PR is major, or will take a lot of effort, discuss it with a maintainer or staff developer on Discord. This includes:
@@ -55,6 +57,8 @@ If your PR is major, or will take a lot of effort, discuss it with a maintainer 
 Your idea may conflict with plans in progress, someone else may already be working on it, it may not fit the direction of the game or the idea is bigger than we can trust you to pull off properly. A short conversation can save you weeks of work.
 
 If it conflicts with what we have in mind or you are unlikely to be able to carry through the PR to a satisfactory conclusion and maintain it afterward, it will be closed.
+
+A major PR opened without this conversation may be closed regardless of how complete it is. We may also close a PR that is too large for our team to review with confidence, without reviewing it in full.
 
 ## Code Quality
 
@@ -150,6 +154,7 @@ The following list is non-exhaustive, but should give you a good idea of what we
 - Balance meant solely or mostly for another server
 - Player command bars or anything that presents a substantial and unjustified security risk or gives a disproportionate advantage to players who can set up external macros
 - Patching legacy UI instead of improving the new one
+- Clones of modern published games, even with names or art changed. Well known public games such as chess, poker or blackjack are fine.
 
 ### Frozen
 - Sometimes, we will declare a month or a time period where we do not accept content of certain type - most often a "No Jak" - no low effort balance or class changes. If you do not receive prior approval after discussion, your PR can be closed unilaterally.
