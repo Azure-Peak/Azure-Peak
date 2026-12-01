@@ -1669,10 +1669,6 @@
 /obj/machinery/light/rogue/candle/blue,
 /turf/open/water/bloody,
 /area/rogue/under/cave/taricheamanor)
-"ajZ" = (
-/mob/living/carbon/human/species/lizardfolk/psy_vault_guard,
-/turf/open/floor/rogue/cobble,
-/area/rogue/under/cave/his_vault/puzzle)
 "akb" = (
 /obj/structure/chair/stool/rogue,
 /turf/open/floor/rogue/cobble,
@@ -5388,7 +5384,7 @@
 /area/rogue/outdoors/town/grim)
 "aFE" = (
 /obj/structure/bars/grille,
-/mob/living/simple_animal/hostile/rogue/zardman_jailer_mage,
+/mob/living/carbon/human/species/lizardfolk/psy_vault_guard/magemonk_entry,
 /turf/open/floor/rogue/concrete,
 /area/rogue/under/cave/his_vault/puzzle)
 "aFG" = (
@@ -12796,13 +12792,6 @@
 /obj/effect/landmark/chest_or_mimic/loot_chest,
 /turf/open/floor/rogue/tile,
 /area/rogue/under/cave/taricheamanor)
-"bzA" = (
-/obj/effect/decal/cobbleedge{
-	icon_state = "cobbleedge-sread"
-	},
-/mob/living/carbon/human/species/npc/deadite,
-/turf/open/floor/rogue/naturalstone,
-/area/rogue/under/cave/his_vault)
 "bzB" = (
 /obj/effect/decal/edge_corner{
 	color = "#3f3f3f";
@@ -14793,11 +14782,8 @@
 /turf/open/floor/rogue/rooftop/green/corner1/dirnine,
 /area/rogue/outdoors/town/roofs/grim)
 "bNi" = (
-/obj/effect/decal/cobbleedge{
-	dir = 5
-	},
-/mob/living/carbon/human/species/npc/deadite,
-/turf/open/floor/rogue/cobblerock,
+/mob/living/carbon/human/species/lizardfolk/psy_vault_guard/archer,
+/turf/open/floor/rogue/cobble,
 /area/rogue/under/cave/his_vault)
 "bNj" = (
 /obj/structure/fluff/railing/border/west,
@@ -30546,10 +30532,10 @@
 /obj/effect/decal/cobbleedge{
 	dir = 6
 	},
-/mob/living/simple_animal/hostile/rogue/zardman_jailer_mage,
 /obj/structure/dungeontool/mover{
 	dir = 4
 	},
+/mob/living/carbon/human/species/lizardfolk/psy_vault_guard/magemonk,
 /turf/open/floor/rogue/cobble/mossy,
 /area/rogue/under/cave/his_vault/four)
 "dGu" = (
@@ -36866,7 +36852,7 @@
 /turf/open/floor/rogue/blocks/newstone/alt,
 /area/rogue/outdoors/town/roofs/grim)
 "euG" = (
-/mob/living/simple_animal/hostile/rogue/zardman_jailer_mage,
+/mob/living/carbon/human/species/lizardfolk/psy_vault_guard/magemonk,
 /turf/open/floor/rogue/cobble/mossy,
 /area/rogue/under/cave/his_vault)
 "euK" = (
@@ -50914,11 +50900,7 @@
 /turf/closed/wall/mineral/rogue/roofwall/outercorner,
 /area/rogue/indoors/town/grim)
 "ggy" = (
-/obj/structure/bars{
-	color = "#755f48";
-	name = "rusted bars"
-	},
-/turf/open/floor/rogue/cobble/mossy,
+/turf/closed/wall/mineral/rogue/stone/window/unbreakable,
 /area/rogue/under/cave/his_vault)
 "ggC" = (
 /obj/effect/decal/cleanable/blood/gibs/up,
@@ -60282,10 +60264,10 @@
 	dir = 9
 	},
 /obj/structure/flora/roguegrass,
-/mob/living/simple_animal/hostile/rogue/zardman_jailer_mage,
 /obj/structure/dungeontool/mover{
 	dir = 8
 	},
+/mob/living/carbon/human/species/lizardfolk/psy_vault_guard/magemonk,
 /turf/open/floor/rogue/cobble/mossy,
 /area/rogue/under/cave/his_vault/four)
 "hni" = (
@@ -63166,14 +63148,6 @@
 /obj/machinery/tanningrack,
 /turf/open/floor/rogue/ruinedwood/herringbone,
 /area/rogue/indoors/town/grim)
-"hFu" = (
-/obj/structure/bars{
-	color = "#755f48";
-	max_integrity = 9999;
-	name = "rusted bars"
-	},
-/turf/open/floor/rogue/cobble/mossy,
-/area/rogue/under/cave/his_vault/puzzle)
 "hFv" = (
 /obj/structure/fluff/statue,
 /turf/closed/wall/mineral/rogue/decostone/cand,
@@ -65540,7 +65514,7 @@
 /area/rogue/outdoors/rtfield/eora/grim)
 "hSZ" = (
 /obj/structure/bars/grille,
-/mob/living/simple_animal/hostile/rogue/zardman_jailer_mage,
+/mob/living/carbon/human/species/lizardfolk/psy_vault_guard/magemonk_entry,
 /turf/open/floor/rogue/concrete,
 /area/rogue/under/cave/his_vault)
 "hTe" = (
@@ -69654,13 +69628,6 @@
 /obj/machinery/light/rogue/candle/floorcandle/alt/blue,
 /turf/open/floor/rogue/herringbone,
 /area/rogue/indoors/town/bath/grim/keep)
-"irz" = (
-/obj/structure/fluff/walldeco/church/line{
-	dir = 4
-	},
-/mob/living/carbon/human/species/lizardfolk/psy_vault_guard,
-/turf/open/floor/rogue/cobble,
-/area/rogue/under/cave/his_vault/puzzle)
 "irD" = (
 /turf/open/transparent/openspace,
 /area/rogue/under/cave/scarymaze)
@@ -96049,10 +96016,10 @@
 	pixel_x = 1;
 	pixel_y = 2
 	},
-/mob/living/simple_animal/hostile/rogue/zardman_jailer_mage,
 /obj/structure/dungeontool/mover{
 	dir = 4
 	},
+/mob/living/carbon/human/species/lizardfolk/psy_vault_guard/magemonk,
 /turf/open/floor/rogue/naturalstone,
 /area/rogue/under/cave/his_vault/four)
 "lAw" = (
@@ -132278,10 +132245,6 @@
 /obj/structure/spider/stickyweb,
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/outdoors/exposed/under/sewer/grim)
-"pUl" = (
-/mob/living/carbon/human/species/lizardfolk/psy_vault_guard,
-/turf/open/floor/rogue/cobble,
-/area/rogue/under/cave/his_vault/one)
 "pUo" = (
 /mob/living/simple_animal/hostile/retaliate/rogue/bigrat/gethsmane,
 /turf/open/floor/rogue/twig,
@@ -141974,7 +141937,7 @@
 /turf/open/floor/rogue/church,
 /area/rogue/under/cave/water_temple/three)
 "rcI" = (
-/mob/living/simple_animal/hostile/rogue/zardman_jailer_mage,
+/mob/living/carbon/human/species/lizardfolk/psy_vault_guard/magemonk,
 /turf/open/floor/rogue/cobble,
 /area/rogue/under/cave/his_vault)
 "rcJ" = (
@@ -144790,7 +144753,7 @@
 /obj/effect/decal/cobbleedge{
 	dir = 5
 	},
-/mob/living/simple_animal/hostile/rogue/zardman_jailer_mage,
+/mob/living/carbon/human/species/lizardfolk/psy_vault_guard/magemonk,
 /turf/open/floor/rogue/cobble/mossy,
 /area/rogue/under/cave/his_vault)
 "rvz" = (
@@ -154839,10 +154802,6 @@
 	},
 /turf/open/floor/rogue/carpet,
 /area/rogue/indoors/town/magician/grim)
-"sDF" = (
-/obj/structure/roguemachine/stockpile,
-/turf/open/floor/rogue/wood,
-/area/rogue/indoors/town/shop)
 "sDG" = (
 /obj/effect/decal/edge_corner{
 	color = "#3f3f3f";
@@ -163577,10 +163536,10 @@
 /obj/effect/decal/cobbleedge{
 	dir = 10
 	},
-/mob/living/simple_animal/hostile/rogue/zardman_jailer_mage,
 /obj/structure/dungeontool/mover{
 	dir = 8
 	},
+/mob/living/carbon/human/species/lizardfolk/psy_vault_guard/magemonk,
 /turf/open/floor/rogue/naturalstone,
 /area/rogue/under/cave/his_vault/four)
 "tGz" = (
@@ -170301,6 +170260,15 @@
 	},
 /turf/open/floor/rogue/concrete,
 /area/rogue/indoors/inq/chapel)
+"uvf" = (
+/obj/structure/vine,
+/obj/structure/mineral_door/wood/donjon{
+	dir = 8;
+	locked = 1;
+	lockid = "inquisition"
+	},
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/his_vault)
 "uvg" = (
 /obj/machinery/light/rogue/candle,
 /obj/structure/rack/rogue/shelf/big,
@@ -172966,8 +172934,8 @@
 /turf/open/floor/rogue/ruinedwood/turned,
 /area/rogue/outdoors/town/roofs/grim)
 "uKJ" = (
-/mob/living/simple_animal/hostile/rogue/zardman_jailer_mage,
 /obj/structure/chair/stool/rogue,
+/mob/living/carbon/human/species/lizardfolk/psy_vault_guard/magemonk,
 /turf/open/floor/rogue/cobble,
 /area/rogue/under/cave/his_vault)
 "uKM" = (
@@ -184427,7 +184395,7 @@
 /obj/structure/fluff/walldeco/church/line{
 	dir = 4
 	},
-/mob/living/simple_animal/hostile/rogue/zardman_jailer_mage,
+/mob/living/carbon/human/species/lizardfolk/psy_vault_guard/magemonk,
 /turf/open/floor/rogue/cobble,
 /area/rogue/under/cave/his_vault/two)
 "wbf" = (
@@ -185579,7 +185547,7 @@
 	dir = 10;
 	icon_state = "cobbleedge-e"
 	},
-/mob/living/simple_animal/hostile/rogue/zardman_jailer_mage,
+/mob/living/carbon/human/species/lizardfolk/psy_vault_guard/magemonk,
 /turf/open/floor/rogue/naturalstone,
 /area/rogue/under/cave/his_vault)
 "wih" = (
@@ -187578,7 +187546,6 @@
 	icon_state = "cobbleedge-w"
 	},
 /obj/structure/flora/roguegrass,
-/mob/living/carbon/human/species/lizardfolk/psy_vault_guard,
 /turf/open/floor/rogue/cobble/mossy,
 /area/rogue/under/cave/his_vault/one)
 "wuX" = (
@@ -194672,8 +194639,8 @@
 /turf/open/floor/rogue/ruinedwood/turned,
 /area/rogue/outdoors/beach/north/grim)
 "xmh" = (
-/mob/living/simple_animal/hostile/rogue/zardman_jailer_mage,
 /obj/structure/dungeontool/mover,
+/mob/living/carbon/human/species/lizardfolk/psy_vault_guard/archer,
 /turf/open/floor/rogue/cobble,
 /area/rogue/under/cave/his_vault/four)
 "xml" = (
@@ -195814,7 +195781,6 @@
 /turf/open/floor/carpet/red,
 /area/rogue/indoors/town/shop)
 "xtd" = (
-/mob/living/simple_animal/hostile/rogue/zardman_jailer_mage,
 /obj/effect/decal/cobbleedge{
 	dir = 10;
 	icon_state = "cobbleedge-w"
@@ -195822,6 +195788,7 @@
 /obj/effect/decal/cobbleedge{
 	icon_state = "cobbleedge-sread"
 	},
+/mob/living/carbon/human/species/lizardfolk/psy_vault_guard/magemonk,
 /turf/open/floor/rogue/naturalstone,
 /area/rogue/under/cave/his_vault)
 "xti" = (
@@ -196467,14 +196434,6 @@
 	},
 /turf/open/floor/rogue/ruinedwood/spiral,
 /area/rogue/under/town/basement/keep/grim)
-"xxt" = (
-/obj/structure/bars{
-	color = "#755f48";
-	max_integrity = 9999;
-	name = "rusted bars"
-	},
-/turf/open/floor/rogue/cobble,
-/area/rogue/under/cave/his_vault/puzzle)
 "xxv" = (
 /turf/open/floor/rogue/cobble/mossy,
 /area/rogue/under/underdark/north/grim)
@@ -198586,7 +198545,7 @@
 /turf/open/floor/rogue/dirt,
 /area/rogue/indoors/inq/embassy)
 "xJq" = (
-/mob/living/simple_animal/hostile/rogue/zardman_jailer_mage,
+/mob/living/carbon/human/species/lizardfolk/psy_vault_guard/caster,
 /turf/open/floor/rogue/cobble,
 /area/rogue/under/cave/his_vault/four)
 "xJt" = (
@@ -293186,8 +293145,8 @@ pTK
 oAu
 oWN
 bQa
-kwo
-kwo
+pBd
+dGh
 kwo
 kwo
 kwo
@@ -293567,9 +293526,9 @@ kwo
 dGh
 qmS
 dGh
-kwo
-kwo
-kwo
+dGh
+pBd
+dGh
 kwo
 kwo
 kwo
@@ -293950,8 +293909,8 @@ dGh
 hSZ
 dGh
 dGh
-kwo
-kwo
+pBd
+dGh
 kwo
 kwo
 kwo
@@ -294332,8 +294291,8 @@ dGh
 ggy
 dGh
 fOI
-fOI
-kwo
+uvf
+dGh
 kwo
 dGh
 dGh
@@ -296645,7 +296604,7 @@ dGh
 dGh
 mno
 pBd
-bcf
+pBd
 dGh
 dGh
 dqI
@@ -298135,9 +298094,9 @@ kwo
 kwo
 pOB
 cyN
-hFu
-hFu
-hFu
+cyN
+cyN
+cyN
 pAA
 vmK
 pOB
@@ -298554,7 +298513,7 @@ dGh
 eIX
 eIX
 eIX
-bzA
+goS
 pBd
 pCU
 bcf
@@ -299289,7 +299248,7 @@ vYH
 vYH
 kNO
 nwz
-ajZ
+enr
 eKh
 iNp
 oAu
@@ -300083,7 +300042,7 @@ pBd
 ssH
 pBd
 pBd
-bNi
+vwp
 pCU
 bcf
 dGh
@@ -300416,15 +300375,15 @@ ndf
 ndf
 wmz
 fMd
-irz
+fMd
 jUe
 aWH
 vmK
 vmK
 pAA
-xxt
-hFu
-hFu
+cyN
+cyN
+cyN
 cyN
 pOB
 pOB
@@ -300432,9 +300391,9 @@ lmh
 lmh
 lmh
 cyN
-hFu
-hFu
-hFu
+cyN
+cyN
+cyN
 pAA
 pOB
 mtA
@@ -306530,7 +306489,7 @@ eEq
 plX
 plX
 plX
-pUl
+ckn
 pFT
 pBd
 pBd
@@ -307721,7 +307680,7 @@ kXW
 dGh
 pPb
 pBd
-pBd
+bNi
 kAR
 pPb
 dGh
@@ -314185,7 +314144,7 @@ dqI
 mKG
 sfx
 dGh
-pBd
+bNi
 pBd
 pBd
 fOI
@@ -508187,7 +508146,7 @@ wma
 vwj
 jcb
 uFN
-sDF
+sDp
 wOL
 qPC
 pmL

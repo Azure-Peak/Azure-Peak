@@ -17,6 +17,7 @@ export const VirtueDetails = (props: VirtueDetailsProps) => {
         <Box bold style={{ textDecoration: 'underline' }}>
           Description
         </Box>
+        {/* biome-ignore lint/security/noDangerouslySetInnerHtml: text from code */}
         <Box dangerouslySetInnerHTML={{ __html: virtue.desc }} />
       </Stack.Item>
       {virtue.origin_desc ? (
@@ -24,6 +25,7 @@ export const VirtueDetails = (props: VirtueDetailsProps) => {
           <Box bold style={{ textDecoration: 'underline' }}>
             Origin Description
           </Box>
+          {/* biome-ignore lint/security/noDangerouslySetInnerHtml: text from code */}
           <Box dangerouslySetInnerHTML={{ __html: virtue.origin_desc }} />
         </Stack.Item>
       ) : null}
@@ -36,6 +38,7 @@ export const VirtueDetails = (props: VirtueDetailsProps) => {
             <Box key={skill.name}>
               {skill.level} levels of {skill.name}{' '}
               {skill.max_level ? `up to ${skill.max_level}` : null}
+              {skill.hardcap ? ' (hard cap)' : null}
             </Box>
           ))}
         </Stack.Item>
@@ -54,6 +57,7 @@ export const VirtueDetails = (props: VirtueDetailsProps) => {
           {virtue.added_traits.map((trait) => (
             <Box key={trait.name}>
               {trait.name} -{' '}
+              {/* biome-ignore lint/security/noDangerouslySetInnerHtml: text from code */}
               <Box as="span" dangerouslySetInnerHTML={{ __html: trait.desc }} />
             </Box>
           ))}

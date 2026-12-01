@@ -312,21 +312,21 @@
 		var/list/new_message = list()
 
 		for(var/word in message_split)
-			word = html_decode(word)
+			word = UNLINT(html_decode(word))
 
 			// Find all leading and trailing special characters - we'll re-add them to the word later.
 			// This should cover quotes, formatting, and just about any other characters.
 			var/first_letter = findtext(word, regex("\[a-zA-Z\]+"))
 			var/last_letter = findtext(word, regex("\[^a-zA-Z\]+"), first_letter) - 1
 
-			var/suffix = copytext(word, last_letter + 1)
-			var/prefix = copytext(word, 1, first_letter)
+			var/suffix = html_encode(copytext(word, last_letter + 1))
+			var/prefix = html_encode(copytext(word, 1, first_letter))
 
 			word = copytext(word, first_letter, last_letter + 1)
 
 			// Common words or words of three or fewer characters don't need replacing.
 			if((LOWER_TEXT(word) in common_words) || length(word) <= 3)
-				new_message += prefix + word + suffix
+				new_message += prefix + html_encode(word) + suffix
 			else
 				var/chance = rand(0, 99)
 				// 25% chance to add a filler word as the character stumbles over the word
@@ -348,7 +348,7 @@
 
 				// If we reach this point, 50% chance of stammering a little
 				if (chance < 55)
-					new_message += prefix + charlist[1] + "-" + html_encode(jointext(charlist,"")) + suffix
+					new_message += prefix + html_encode(charlist[1]) + "-" + html_encode(jointext(charlist,"")) + suffix
 				else
 					new_message += prefix + html_encode(jointext(charlist,"")) + suffix
 
@@ -383,7 +383,7 @@
 	* It's fairly easy to fix if dealing with single letters but not so much with compounds of letters./N
 	*/
 /proc/ninjaspeak(n) //NINJACODE
-	var/te = html_decode(n)
+	var/te = UNLINT(html_decode(n))
 	var/t = ""
 	n = length_char(n)
 	var/p = 1

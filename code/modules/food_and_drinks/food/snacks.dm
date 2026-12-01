@@ -81,6 +81,7 @@ All foods are distributed among various categories. Use common sense.
 	var/eat_effect
 	var/extra_eat_effect //ideally the eat_effect should just be able to work with lists, but for now, this'll do
 	var/rotprocess = FALSE
+	var/rot_paused = FALSE
 	var/become_rot_type = null
 
 	var/fertamount = 50
@@ -754,7 +755,7 @@ GLOBAL_LIST_INIT(food_preserving_locs, typecacheof(list(
 			bitecount++
 			L.taste(reagents) // why should carbons get all the fun?
 			if(bitecount >= 5)
-				var/sattisfaction_text = pick("burps from enjoyment", "yaps for more", "woofs twice", "looks at the area where \the [src] was")
+				var/sattisfaction_text = pick("burps from enjoyment.", "yaps for more.", "woofs twice.", "looks at the area where \the [src] was.")
 				if(sattisfaction_text)
 					M.emote("me", 1, "[sattisfaction_text]")
 				qdel(src)
