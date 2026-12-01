@@ -1,4 +1,7 @@
 //sword objs ฅ^•ﻌ•^ฅ
+
+// Swords.
+	// One-handed blades with decent all-around characteristics.
 /obj/item/rogueweapon/sword
 	name = "arming sword"
 	desc = "A long steel blade attached to a hilt, separated by a crossguard. The arming sword has been Psydonia's implement of war by excellence for generations."
@@ -295,6 +298,7 @@
 	no_loot_taint = TRUE
 
 // Shortswords.
+	// One-handed variant of the arming sword that focuses on quicker, deadlier, and accurate-er(?) thrusts.
 /obj/item/rogueweapon/sword/short
 	name = "steel shortsword"
 	desc = "The arming sword's shorter and much older brother. Despite being centuries older than the swords of todae, it remains in use as a \
@@ -485,7 +489,6 @@
 	wlength = WLENGTH_SHORT
 	w_class = WEIGHT_CLASS_NORMAL
 	wbalance = WBALANCE_HEAVY
-
 	grid_width = 32
 	grid_height = 96
 
@@ -498,7 +501,6 @@
 	wbalance = WBALANCE_SWIFT //Elven designs tend to be light and swift
 	max_blade_int = 220
 
-// Gladiuses (Gladii?).
 /obj/item/rogueweapon/sword/short/gladius
 	name = "gladius"
 	desc = "A hefty blade of bronze, sharp enough to disembowel and decapitate with-but a lone hand's force. Psydonia's ancient champions drove back the \
@@ -540,7 +542,8 @@
 	smeltresult = /obj/item/ingot/aaslag
 	anvilrepair = null
 
-// Messers. Shorter Sabres, in essence.
+// Messers.
+	// Inverse of the Shortsword, focusing on harsher slashing damage over thrusting damage. Uniquely inherits the Axe's 'CHOP' intent.
 /obj/item/rogueweapon/sword/short/messer
 	name = "steel messer"
 	desc = "A \"Großesmesser\" of disputed Grenzel origin, meaning greatknife. It's a basic single-edge sword for civilian and military use. It excels at slicing and chopping, and it's made of steel."
@@ -659,6 +662,7 @@
 	wbalance = WBALANCE_SWIFT
 
 // Sabres.
+	// Best of the best in one-handed slashing damage for Swords. Think of a Messer, but with deadlier cuts and heavy armor-penetrating chops.
 /obj/item/rogueweapon/sword/sabre
 	name = "sabre"
 	desc = "A very popular backsword made for cavalrymen that originated in Naledi and spread its influence further north, reaching Aavnr as a \"Szablya\" and \
@@ -926,41 +930,6 @@
 	smeltresult = null
 	special = /datum/special_intent/coat_blade
 
-// Falxes. Like Sabres, but a little more curved.
-/obj/item/rogueweapon/sword/falx
-	name = "falx"
-	desc = "An unusual type of curved sword that evolved from the farmer's sickle. It has an inwards edge, making it useful for cutting and chopping, great for destroying shields and men alike."
-	force = 22
-	possible_item_intents = list(/datum/intent/sword/cut/falx, /datum/intent/sword/chop/falx, /datum/intent/sword/cut/falx/heavy, /datum/intent/sword/strike)
-	icon_state = "falx"
-	max_blade_int = 230 // Tiny downgrade like the sabre
-	gripped_intents = null
-	minstr = 4
-	wdefense = 6
-
-/obj/item/rogueweapon/sword/falx/stalker
-	name = "stalker falx"
-	desc = "A jagged blade with an in inward edge. Once a reputable weapon, now little more than a thug's tool."
-	icon_state = "spiderfalx"
-	wbalance = WBALANCE_SWIFT
-	smeltresult = /obj/item/ingot/drow
-	smelt_bar_num = 1
-
-/obj/item/rogueweapon/sword/falx/dadao
-	name = "dadao"
-	desc = "A heavy steel blade with a pronounced curve and thick blade, designed to chop apart men and saigas alike. The Ranesheni name it Saigachopper - until they encountered the Zhanmadao, and then they renamed it the Little Saigachopper."
-	icon = 'icons/roguetown/weapons/swords32.dmi'
-	icon_state = "dadao"
-	sheathe_icon = "dadao"
-
-/obj/item/rogueweapon/sword/falx/dadao/iron
-	name = "iron dadao"
-	desc = "A wrought iron variant of the dadao, wrought by Lingyuese smithmen for smoothmen to use along a shield. The edge dulls quickly, but it will decapitate men and saiga all the same."
-	icon_state = "idadao"
-	smeltresult = /obj/item/ingot/iron
-	max_blade_int = 200
-
-// Khopeshes.
 /obj/item/rogueweapon/sword/sabre/bronzekhopesh
 	name = "khopesh"
 	desc = "A sickle-shaped sword of Naledi origin that owes its design to a type of battle axe its ancient settlers once used - it represents a symbol \
@@ -999,7 +968,41 @@
 	possible_item_intents = list(/datum/intent/sword/cut/sabre, /datum/intent/sword/thrust, /datum/intent/sword/chop/falx)
 	max_integrity = 200
 
-// Rapiers. The halfway point, with the handling of a one-hander and the sprite of a two-hander.
+/obj/item/rogueweapon/sword/falx
+	name = "falx" // While uniquely forked, these are still essentially Sabres at the end of the day.
+	desc = "An unusual type of curved sword that evolved from the farmer's sickle. It has an inwards edge, making it useful for cutting and chopping, great for destroying shields and men alike."
+	force = 22
+	possible_item_intents = list(/datum/intent/sword/cut/falx, /datum/intent/sword/chop/falx, /datum/intent/sword/cut/falx/heavy, /datum/intent/sword/strike)
+	icon_state = "falx"
+	max_blade_int = 230 // Tiny downgrade like the sabre
+	gripped_intents = null
+	minstr = 4
+	wdefense = 6
+
+/obj/item/rogueweapon/sword/falx/stalker
+	name = "stalker falx"
+	desc = "A jagged blade with an in inward edge. Once a reputable weapon, now little more than a thug's tool."
+	icon_state = "spiderfalx"
+	wbalance = WBALANCE_SWIFT
+	smeltresult = /obj/item/ingot/drow
+	smelt_bar_num = 1
+
+/obj/item/rogueweapon/sword/falx/dadao
+	name = "dadao"
+	desc = "A heavy steel blade with a pronounced curve and thick blade, designed to chop apart men and saigas alike. The Ranesheni name it Saigachopper - until they encountered the Zhanmadao, and then they renamed it the Little Saigachopper."
+	icon = 'icons/roguetown/weapons/swords32.dmi'
+	icon_state = "dadao"
+	sheathe_icon = "dadao"
+
+/obj/item/rogueweapon/sword/falx/dadao/iron
+	name = "iron dadao"
+	desc = "A wrought iron variant of the dadao, wrought by Lingyuese smithmen for smoothmen to use along a shield. The edge dulls quickly, but it will decapitate men and saiga all the same."
+	icon_state = "idadao"
+	smeltresult = /obj/item/ingot/iron
+	max_blade_int = 200
+
+// Rapiers.
+	// The inverse to the Sabre, focused around excellent one-handed thrusting damage. Uniquely capable of total armor penetration via the 'LUNGE' intent.
 /obj/item/rogueweapon/sword/rapier
 	name = "rapier"
 	desc = "A practically brand new sword type with a straight, slender and sharply pointed blade meant to be wielded in one hand. \
@@ -1267,6 +1270,8 @@
 		)
 
 // Longswords.
+	// The Arming Sword's two-handed brother. Bigger, badder, *and* braver in every aspect.
+
 // The stock longsword fighting kit. A TRAIT_LONGSWORDSMAN only replaces these with the master intents
 // below, so any /sword/long subtype that redefines these won't work for a frei. Kept as defines so the
 // type below and uses_stock_longsword_kit() don't drift apart.
@@ -1907,6 +1912,7 @@
 		)
 
 // Broadswords.
+	// Alternative to the Longsword, focused on heavier-but-slower attacks. More risk, more reward.
 /obj/item/rogueweapon/sword/long/broadsword
 	name = "broadsword"
 	desc = "A lethal and well-balanced weapon. The broadsword - better known as a 'hand-and-a-halfer' - has dutifully served the \
@@ -2083,6 +2089,7 @@
 	)
 
 // Kriegmessers.
+	// Two-handed Sabres, in essence. Inherits the 'REND' intent, which deals lethal damage (at the cost of no armor penetration or integrity damage).
 /obj/item/rogueweapon/sword/long/kriegmesser
 	name = "kriegsmesser"
 	desc = "A large two-handed sword with a single-edged blade, a crossguard and a knife-like hilt. \
@@ -2133,6 +2140,7 @@
 	sheathe_icon = "pestranmesser"
 
 // Rhompaias, Greatkhopeshes and Hook Swords.
+	// Similar to the Kriegmesser, in that they're all largely slashing-focused weapons. The latter, uniquely enough, has two-tile-ranged attacks.
 /obj/item/rogueweapon/sword/long/rhomphaia
 	name = "rhomphaia"
 	desc = "An ancient two-handed sword similar to the falx, with a less pronounced curve. Once known for cutting through helmet - metallurgy has improved since then, but it can chop through light armor with ease."
@@ -2263,6 +2271,7 @@
 				return list("shrink" = 0.4,"sx" = -4,"sy" = -6,"nx" = 5,"ny" = -6,"wx" = 0,"wy" = -6,"ex" = -1,"ey" = -6,"nturn" = 100,"sturn" = 156,"wturn" = 90,"eturn" = 180,"nflip" = 0,"sflip" = 0,"wflip" = 0,"eflip" = 0,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0)
 
 // Executioner and Berserker Swords.
+	// Completely specialized into chopping, for reasons you can probably guess.
 /obj/item/rogueweapon/sword/long/exe
 	name = "executioners sword" //Slightly more expensive than a longsword by 1 iron, so gets to be slightly better.
 	desc = "A heavy broadsword with a terrifyingly sharp edge, purpose-made to part heads from shoulders. Owing to its nature as a weapon of \
@@ -2396,7 +2405,8 @@
 		silver_type = SILVER_PSYDONIAN\
 	)
 
-// Hero and Villain-specific Swords.
+// Tagonist Longswords.
+	// Reserved to roles with immense influence towards a round's momentum; the Duke, Vampyre Lord, Ascendant, and so-on.
 /obj/item/rogueweapon/sword/long/judgement
 	name = "\"Judgement\""
 	desc = "A noble longsword, and the cherished heirloom of Azuria's royal bloodline. Its blade is made from Aavnr's finest Vyšvou steel - held \
@@ -2489,24 +2499,32 @@
 	max_integrity = 999
 	max_blade_int = 9999
 
-/obj/item/rogueweapon/sword/long/judgement/ascendant/tester
-	name = "DEBUG TEST SWORD - DO NOT USE IN ROUND"
-	desc = "A ridiculous admin-spawn test weapon that one-shots anything. If you are holding this in a real round, something has gone badly wrong."
+/obj/item/rogueweapon/sword/long/judgement/instakill
+	name = "\"Lightbringer\""
+	desc = "Where the hell'd you find this!? Whoever you are, you better start praying for a higher power!"
 	force = 999
 	force_wielded = 999
 	max_integrity = 999
 	max_blade_int = 9999
 	sellprice = 0
 	static_price = TRUE
+	icon_state = "lightbringer"
+	item_state = "lightbringer"
+	sheathe_icon = null
+
+/obj/item/rogueweapon/sword/long/judgement/instakill/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/ignitable/fluff)
 
 #undef LONGSWORD_STOCK_INTENTS
 #undef LONGSWORD_STOCK_GRIPPED_INTENTS
 #undef LONGSWORD_STOCK_ALT_GRIPS
 
-// Unique Swords. Basically, anything else that doesn't really fit in.
+// Unique Swords.
+	// For when you can't find a scabbard to sheathe your special sword into, look no further.
 /obj/item/rogueweapon/sword/cutlass
 	name = "cutlass"
-	desc = "The mariner's special: A short, broad sabre with a slightly curved blade optimized for slashing."
+	desc = "The mariner's special: a short, broad sabre with a slightly curved blade optimized for slashing."
 	icon_state = "cutlass"
 	force = 23
 	possible_item_intents = list(/datum/intent/sword/cut/sabre, /datum/intent/sword/chop)

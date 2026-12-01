@@ -1,4 +1,7 @@
 //shield datums ฅ^•ﻌ•^ฅs
+
+// Shields.
+	// This particular block handles all the raw mechanics. Try not to touch it too much.
 /obj/item/rogueweapon/shield
 	name = ""
 	desc = ""
@@ -270,6 +273,7 @@
 		open_heraldry_ui(usr)
 
 // Wooden Shields.
+	// Anything made from wood, leather, or other non-alloyed compounds.
 /obj/item/rogueweapon/shield/wood
 	name = "wooden shield"
 	desc = "A sturdy wooden shield. Will block anything you can imagine."
@@ -319,7 +323,8 @@
 			if("onback")
 				return list("shrink" = 0.6,"sx" = 1,"sy" = 4,"nx" = 1,"ny" = 2,"wx" = 3,"wy" = 3,"ex" = -3,"ey" = 3,"nturn" = 0,"sturn" = 0,"wturn" = 0,"eturn" = 0,"nflip" = 8,"sflip" = 0,"wflip" = 0,"eflip" = 0,"northabove" = 1,"southabove" = 0,"eastabove" = 0,"westabove" = 0)
 
-// Bucklers. The proverbial 'take-out meal' of shields.
+// Bucklers.
+	// Smaller Shields that have a unique method of defense-scaling, and can fit on the hip.
 /obj/item/rogueweapon/shield/buckler
 	name = "buckler shield"
 	desc = "A sturdy buckler shield. Will block anything you can imagine."
@@ -403,6 +408,7 @@
 	possible_item_intents = list(SHIELD_BLOCK, FENCER_DAZE) */
 
 // Iron Shields.
+	// Exactly what it says on the tin.
 /obj/item/rogueweapon/shield/iron
 	name = "iron shield"
 	desc = "A heavy iron shield. It's cheaper than steel, but more encumbering."
@@ -457,8 +463,8 @@
 	icon_state = "ironsh_steppeman"
 	max_integrity = 250 //+30
 
-
 // Bronze Shields.
+	// Ditto. Handles Ancient- and Decrepit-alloyed variants as well.
 /obj/item/rogueweapon/shield/bronze
 	name = "hoplon shield"
 	desc = "The finest companion to a javelin, gladius, and warclub; a thick-yet-sturdy shield of bronze."
@@ -485,6 +491,28 @@
 			if("onback")
 				return list("shrink" = 0.6,"sx" = 1,"sy" = 4,"nx" = 1,"ny" = 2,"wx" = 3,"wy" = 3,"ex" = -3,"ey" = 3,"nturn" = 0,"sturn" = 0,"wturn" = 0,"eturn" = 0,"nflip" = 8,"sflip" = 0,"wflip" = 0,"eflip" = 0,"northabove" = 1,"southabove" = 0,"eastabove" = 0,"westabove" = 0)
 
+/obj/item/rogueweapon/shield/bronze/paalloy
+	name = "ancient hoplon shield"
+	desc = "The finest companion to a javelin and gladius, in Her name; a deceptively thin-yet-sturdy shield of gilbranze. This alloy even this thin, used to once surpass steel yet despite aeon's grip being lyfted, it never will regain its former strength."
+	icon_state = "ancientlegionshield"
+	force = 15
+	throwforce = 25 // DO NOT GIVE ANYTHING; BUT TAKE FROM THEM.. EVERYTHING!
+	minstr = 9 //Decently heavy to use as a melee weapon. But lighter due to thinner material.
+	max_integrity = 180 //Intended to be weaker than the bronze shield, for balance reasonings but its cheaper than an iron shield ingot wise
+	//for lore's sake its thinner than steel shields since it used to work as well since gilbranze was once stronger than steel, now its sort of worn its former durability away.
+
+/obj/item/rogueweapon/shield/bronze/aalloy
+	name = "decrepit hoplon shield"
+	desc = "A near-paradoxically thin-yet-somehow-intact shield of fraying bronze, impossibly remaining barely intact; yet in spite of this, a mere press of the thumb alone will bend a dent into it irreversibly."
+	icon_state = "ancientlegionshield"
+	force = 10
+	throwforce = 8 // Its basically a chunk of crumbling metal
+	blade_dulling = DULLING_SHAFT_CONJURED
+	color = "#bb9696"
+	coverage = 25
+	minstr = 8 //Barely anything left of it sire.
+	max_integrity = 60
+
 /obj/item/rogueweapon/shield/bronze/great
 	name = "hoplon greatshield"
 	desc = "A heavy shield, taller and thicker than most of their contemporaries. It has survived the Calamity, endured the Apotheosis, and blunted the Sundering; \
@@ -498,11 +526,46 @@
 	wdefense = 10
 	minstr = 12 //Requires a natural +STR modifier or statpack to double as a melee weapon, for its given class. Note that it has a heavier charge time and active stamina drain, too, as.. well, it's quite heavy.
 
+/obj/item/rogueweapon/shield/bronze/great/getonmobprop(tag)
+	. = ..()
+	if(tag)
+		switch(tag)
+			if("gen")
+				return list("shrink" = 0.6,"sx" = -5,"sy" = -1,"nx" = 6,"ny" = -1,"wx" = 0,"wy" = -2,"ex" = 0,"ey" = -2,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0,"nturn" = 0,"sturn" = 0,"wturn" = 0,"eturn" = 0,"nflip" = 0,"sflip" = 0,"wflip" = 0,"eflip" = 0)
+			if("onback")
+				return list("shrink" = 0.6,"sx" = 1,"sy" = 4,"nx" = 1,"ny" = 2,"wx" = 3,"wy" = 3,"ex" = -3,"ey" = 3,"nturn" = 0,"sturn" = 0,"wturn" = 0,"eturn" = 0,"nflip" = 8,"sflip" = 0,"wflip" = 0,"eflip" = 0,"northabove" = 1,"southabove" = 0,"eastabove" = 0,"westabove" = 0)
+
 /obj/item/rogueweapon/shield/bronze/great/get_mechanics_examine(mob/user)
 	. = ..()
 	. += span_info("This greatshield has a uniquely high chance to block incoming projectiles, without requiring the active use of the 'BLOCK' intent.")
 
+/obj/item/rogueweapon/shield/bronze/great/paalloy
+	name = "ancient greatshield"
+	desc = "A heavy venerable shield, taller and thicker than most of their contemporaries, yet masterfully crafted O' so much more as well, rebuking arrow and bolt alyke \
+	and yet it serves in a twisted change against its old purpose to preserve lyfe, it shall serve as a bulwark to herald the march of Her legionarries to end lyfe."
+	icon_state = "ancientgreatshield"
+	item_state = "ancientgreatshield"
+	max_integrity = 400 //High integrity and passive projectile-blocking as a difficult to obtain usually role exclusive shield.
+	force = 30
+	smeltresult = /obj/item/ingot/aaslag
+
+/obj/item/rogueweapon/shield/bronze/great/aalloy
+	name = "decrepit greatshield"
+	desc = "A tarnished heavy once-venerable shield of fraying bronze. It has survived unspeakable calamities and eons, once rebuking arrow and bolt alyke; yet now its no better than \
+	a battered hunk of metal with dents threatening to rip open. It failed its former owner and it won't be long until its own frail husk is reduced to nothing."
+	icon_state = "ancientgreatshield"
+	item_state = "ancientgreatshield"
+	max_integrity = 180 //Generous integrity and passive projectile-blocking for a decrepit shield.
+	force = 18
+	coverage = 60
+	blade_dulling = DULLING_SHAFT_CONJURED
+	color = "#bb9696"
+	minstr = 13 //Requires a hefty natural +STR modifier and statpack/potions to double as a melee weapon (not you'd want to use it as one), for most classes. Note that it has a heavier charge time and active stamina drain, too, as.. well, it's quite heavy.
+	smeltresult = /obj/item/ingot/aaslag
+
+
 // Tower Shields.
+	// Larger Shields that provide more coverage.
 /obj/item/rogueweapon/shield/tower
 	name = "tower shield"
 	desc = "A gigantic, iron reinforced shield that covers the entire body, a design-copy of the Aasimar shields of an era gone by."
@@ -550,6 +613,7 @@
 	smelt_bar_num = 1
 
 // Kite Shields.
+	// Dedicated, alloyed variants of the Shield.
 /obj/item/rogueweapon/shield/tower/metal
 	name = "kite shield"
 	desc = "A kite-shaped steel shield. Reliable and sturdy."
@@ -738,6 +802,7 @@
 	wdefense = 13
 
 // Unique Shields.
+	// Now we're talking!
 /obj/item/rogueweapon/shield/steam
 	name = "steam shield"
 	desc = "A sturdy wood shield thats been highly modified by an artificer. It seems to have several pipes and gears built into it."

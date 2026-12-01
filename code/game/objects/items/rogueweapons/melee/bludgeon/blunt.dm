@@ -1,4 +1,7 @@
 //blunt objs ฅ^•ﻌ•^ฅ
+
+// Maces.
+	// Hand-and-a-halfer bludgeons that focus on heavy integrity damage and conditional knockback.
 /obj/item/rogueweapon/mace
 	name = "mace"
 	desc = "Carved wood, cold iron. </br>Crushing down upon thine foe. </br>Cracking plate, bone, soul."
@@ -175,6 +178,7 @@
 	smelt_bar_num = 2
 
 // Clubs.
+	// Wooden variants of the Mace.
 /obj/item/rogueweapon/mace/woodclub/militia // it literally just has an aura, and demolish intent
 	name = "bogbark club"
 	desc = "A primitive cudgel carved of a stout piece of treefall, from the deepest parts of the Terrorbog. An unmistakable aura of power surrounds it. This thing looks dangerously strong."
@@ -183,12 +187,11 @@
 	w_class = WEIGHT_CLASS_NORMAL // it's just a stick, can put it in your backpack
 
 /obj/item/rogueweapon/mace/woodclub
-	force = 15
-	force_wielded = 18
 	name = "wooden club"
 	desc = "A primitive cudgel carved of a stout piece of treefall."
 	icon_state = "club1"
-	//dropshrink = 0.75
+	force = 15
+	force_wielded = 18
 	wbalance = WBALANCE_NORMAL
 	wdefense = 1
 	possible_item_intents = list(/datum/intent/mace/strike/wood)
@@ -214,7 +217,8 @@
 	..()
 	icon_state = "deprived"
 
-// Cudgels and Flanged Maces. Because sometimes, you just need to give someone a good thwackin'.
+// Cudgels and Flanged Maces.
+	// One-handed variants of the Mace that retain the 'WALLOP' and 'DISLOCATE' intents, which deal heavy (and arguably less-lethal) damage.
 /obj/item/rogueweapon/mace/cudgel
 	name = "cudgel"
 	desc = "A stubby little club for used by guards, brigands, and various criminals. Perfect to cripple someone on a budget."
@@ -394,7 +398,155 @@
 /obj/item/rogueweapon/mace/cudgel/psy/old/ComponentInitialize()
 	return
 
-// Grand Maces. The Mace's bigger, badder, and more broodish brother.
+// Warhammers.
+	// Similar to Cudgels and Flanged Maces, but with a stronger focus on one-handed armor penetration and conditional knockback.
+/obj/item/rogueweapon/mace/warhammer
+	name = "warhammer"
+	desc = "A one-handed derivative of the mace, purpose-made to defeat armored opponents in battle. Paired nicely with a mug of Azuria's finest zenny-liquor and a heater shield."
+	icon_state = "iwarhammer"
+	force = 20
+	possible_item_intents = list(/datum/intent/mace/strike, /datum/intent/mace/smash/lesser, /datum/intent/mace/warhammer/pick, /datum/intent/mace/warhammer/stab/lesser)
+	gripped_intents = null
+	wbalance = WBALANCE_HEAVY
+	smeltresult = /obj/item/ingot/iron
+	wdefense = 3
+	max_integrity = 200
+	special = /datum/special_intent/warhammer_swing
+
+/obj/item/rogueweapon/mace/warhammer/getonmobprop(tag)
+	if(tag)
+		switch(tag)
+			if("gen")
+				return list("shrink" = 0.5,"sx" = -9,"sy" = -8,"nx" = 9,"ny" = -7,"wx" = -7,"wy" = -8,"ex" = 3,"ey" = -8,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0,"nturn" = 90,"sturn" = -90,"wturn" = -90,"eturn" = 90,"nflip" = 0,"sflip" = 8,"wflip" = 8,"eflip" = 0)
+			if("wielded")
+				return list("shrink" = 0.6,"sx" = 3,"sy" = -7,"nx" = -6,"ny" = -3,"wx" = 3,"wy" = -4,"ex" = 4,"ey" = -3,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0,"nturn" = -44,"sturn" = 45,"wturn" = 47,"eturn" = 33,"nflip" = 8,"sflip" = 0,"wflip" = 0,"eflip" = 0)
+			if("onbelt")
+				return list("shrink" = 0.4,"sx" = -2,"sy" = -5,"nx" = 4,"ny" = -5,"wx" = 0,"wy" = -5,"ex" = 2,"ey" = -5,"nturn" = 0,"sturn" = 0,"wturn" = 0,"eturn" = 0,"nflip" = 0,"sflip" = 0,"wflip" = 0,"eflip" = 0,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0)
+	return ..()
+
+/obj/item/rogueweapon/mace/warhammer/steel
+	name = "steel warhammer"
+	desc = "A one-handed lucerne with a steel hammerhead, perfectly balanced for a gauntlet's grasp. The unique hook-shaped spike sprouting from its rear is better known as a 'saigaman's pick', which excels at gouging wounds through the gaps in an armored opponent's maille."
+	icon_state = "swarhammer"
+	force = 25
+	possible_item_intents = list(/datum/intent/mace/strike, /datum/intent/mace/smash/lesser, /datum/intent/mace/warhammer/pick, /datum/intent/mace/warhammer/stab)
+	smeltresult = /obj/item/ingot/steel
+	wdefense = 4
+
+/obj/item/rogueweapon/mace/warhammer/steel/paalloy
+	name = "ancient warhammer"
+	desc = "A macehead of polished gilbranze, spiked and perched atop a reinforced shaft. An elegant weapon from a more civilized age; when Man lived in harmony with one-another, and when 'the undying' was nothing more than a nitemare's thought."
+	icon_state = "awarhammer"
+	smeltresult = /obj/item/ingot/aaslag
+
+/obj/item/rogueweapon/mace/warhammer/alloy
+	name = "decrepit warhammer"
+	desc = "A macehead of rotted metal, spiked and perched atop a thin shaft. To see such a knightly implement abandoned to decay and neglect; that wounds the heart greater than any well-poised strike."
+	icon_state = "awarhammer"
+	force = 17
+	max_integrity = 150
+	blade_dulling = DULLING_SHAFT_CONJURED
+	color = "#bb9696"
+	smeltresult = /obj/item/ingot/aaslag
+	anvilrepair = null
+
+/obj/item/rogueweapon/mace/warhammer/steel/silver
+	name = "silver warhammer"
+	desc = "A heavy warhammer, forged from pure silver. It follows the Otavan design of a 'lucerne'; a shortened polehammer with a pronounced spike, rebalanced for one-handed usage. Resplendent in presentation, righteous in purpose."
+	icon_state = "silverhammer"
+	smeltresult = /obj/item/ingot/silver
+	smelt_bar_num = 2
+	is_silver = TRUE
+
+/obj/item/rogueweapon/mace/warhammer/steel/silver/ComponentInitialize()
+	AddComponent(\
+		/datum/component/silverbless,\
+		pre_blessed = BLESSING_NONE,\
+		silver_type = SILVER_TENNITE\
+	)
+
+/obj/item/rogueweapon/mace/warhammer/blacksteel
+	name = "blacksteel warhammer"
+	desc = "A magnificent warhammer of blacksteel. Ornamental, resplendent, and - above all else - lethal; the ideal sidearm for a knight in the sixteenth century."
+	icon_state = "bs_hammer"
+	force = 30
+	minstr = 10
+	max_integrity = 350
+	smeltresult = /obj/item/ingot/blacksteel
+	possible_item_intents = list(/datum/intent/mace/strike, /datum/intent/mace/smash, /datum/intent/mace/warhammer/pick, /datum/intent/mace/warhammer/stab)
+	special = /datum/special_intent/ground_smash
+
+// Warclubs.
+	// Before Warhammers were in style, this was the bread and butter of your average soldier.
+/obj/item/rogueweapon/mace/warhammer/bronze
+	name = "bronze warclub"
+	desc = "The warhammer's ancestral link, carved from a weightsome log and studded with bronze. Elven natureguards carry it to both honor their forefathers, and as a way to sunder those who'd ravage Dendor's bounties without thought-or-restraint; a toss from afar turns into a sundering hurlbat."
+	icon_state = "bronzeclub"
+	force = 25
+	possible_item_intents = list(/datum/intent/mace/strike, /datum/intent/sword/cut, /datum/intent/mace/warhammer/pick, /datum/intent/mace/smash/lesser)
+	max_blade_int = 150
+	wbalance = WBALANCE_HEAVY
+	throwforce = 25
+	embedding = list("embedded_pain_multiplier" = 4, "embed_chance" = 50, "embedded_fall_chance" = 20)
+	smeltresult = /obj/item/ingot/bronze
+	wdefense = 3
+	max_integrity = 180
+	sharpness = IS_SHARP
+
+/obj/item/rogueweapon/mace/warhammer/bronze/iron
+	name = "iron warclub"
+	desc = "The warhammer's ancestral link, carved from a weightsome log and studded with iron. Elven natureguards carry it to both honor their forefathers, and as a way to sunder those who'd ravage Dendor's bounties without thought-or-restraint; a toss from afar turns into a sundering hurlbat."
+	icon_state = "iclub"
+	max_blade_int = 100
+	throwforce = 20 // still hurts, just less
+	force = 20 //just a tad weaker than the bronze to balance it out, this weapon has some versatile intents and i dont want it to be TOO strong.
+	smeltresult = /obj/item/ingot/iron
+	wdefense = 2
+	max_integrity = 120
+
+/obj/item/rogueweapon/mace/warhammer/bronze/steel
+	name = "steel warclub"
+	desc = "The warhammer's ancestral link, carved from a weightsome log and studded with steel. Elven natureguards carry it to both honor their forefathers, and as a way to sunder those who'd ravage Dendor's bounties without thought-or-restraint; a toss from afar turns into a sundering hurlbat."
+	icon_state = "steelclub"
+	force = 28 //just a little better than the bronze club but barely
+	max_blade_int = 175
+	throwforce = 25
+	smeltresult = /obj/item/ingot/steel
+	wdefense = 3
+	max_integrity = 200
+
+/obj/item/rogueweapon/mace/warhammer/bronze/decorated
+	name = "decorated bronze warclub"
+	desc = "Beads, silk, and gold caress this carved-and-spiked log; a honored totem whose roots trace back to the daes before Syon's impact. Myths speak of ancient elve-and-humen alike, wielding such bronzen bludgeons against the Archdevil's rampaging hordes."
+	icon_state = "bronzeclubdec"
+	force = 30 // this requires GOLD to make, its going to be a bit more heavy.
+	smeltresult = /obj/item/ingot/gold
+	wdefense = 5
+	max_integrity = 250
+	max_blade_int = 200
+	no_loot_taint = TRUE
+
+/obj/item/rogueweapon/mace/warhammer/bronze/silver
+	name = "silver warclub"
+	desc = "The warhammer's ancestral link, carved from a weightsome log and studded with silver. Elven natureguards carry it to both honor their forefathers, and as a way to sunder those who'd ravage Dendor's bounties without thought-or-restraint; a toss from afar turns into a sundering hurlbat."
+	icon_state = "clubsilver"
+	throwforce = 25
+	smeltresult = /obj/item/ingot/silver
+	wdefense = 3
+	is_silver = TRUE
+	force = 28
+	max_integrity = 200
+	max_blade_int = 175
+
+/obj/item/rogueweapon/mace/warhammer/bronze/silver/ComponentInitialize()
+	AddComponent(\
+		/datum/component/silverbless,\
+		pre_blessed = BLESSING_NONE,\
+		silver_type = SILVER_TENNITE\
+	)
+
+// Grand Maces.
+	// Two-handed Maces with better knockback and damage multipliers.
 /obj/item/rogueweapon/mace/goden
 	name = "goedendag"
 	desc = "Good morning."
@@ -514,152 +666,8 @@
 	smeltresult = /obj/item/ingot/steelholy
 	smelt_bar_num = 2
 
-//Warhammers and Warclubs. One-handed maces, in essence.
-/obj/item/rogueweapon/mace/warhammer
-	name = "warhammer"
-	desc = "A one-handed derivative of the mace, purpose-made to defeat armored opponents in battle. Paired nicely with a mug of Azuria's finest zenny-liquor and a heater shield."
-	icon_state = "iwarhammer"
-	force = 20
-	possible_item_intents = list(/datum/intent/mace/strike, /datum/intent/mace/smash/lesser, /datum/intent/mace/warhammer/pick, /datum/intent/mace/warhammer/stab/lesser)
-	gripped_intents = null
-	wbalance = WBALANCE_HEAVY
-	smeltresult = /obj/item/ingot/iron
-	wdefense = 3
-	max_integrity = 200
-	special = /datum/special_intent/warhammer_swing
-
-/obj/item/rogueweapon/mace/warhammer/getonmobprop(tag)
-	if(tag)
-		switch(tag)
-			if("gen")
-				return list("shrink" = 0.5,"sx" = -9,"sy" = -8,"nx" = 9,"ny" = -7,"wx" = -7,"wy" = -8,"ex" = 3,"ey" = -8,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0,"nturn" = 90,"sturn" = -90,"wturn" = -90,"eturn" = 90,"nflip" = 0,"sflip" = 8,"wflip" = 8,"eflip" = 0)
-			if("wielded")
-				return list("shrink" = 0.6,"sx" = 3,"sy" = -7,"nx" = -6,"ny" = -3,"wx" = 3,"wy" = -4,"ex" = 4,"ey" = -3,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0,"nturn" = -44,"sturn" = 45,"wturn" = 47,"eturn" = 33,"nflip" = 8,"sflip" = 0,"wflip" = 0,"eflip" = 0)
-			if("onbelt")
-				return list("shrink" = 0.4,"sx" = -2,"sy" = -5,"nx" = 4,"ny" = -5,"wx" = 0,"wy" = -5,"ex" = 2,"ey" = -5,"nturn" = 0,"sturn" = 0,"wturn" = 0,"eturn" = 0,"nflip" = 0,"sflip" = 0,"wflip" = 0,"eflip" = 0,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0)
-	return ..()
-
-/obj/item/rogueweapon/mace/warhammer/steel
-	name = "steel warhammer"
-	desc = "A one-handed lucerne with a steel hammerhead, perfectly balanced for a gauntlet's grasp. The unique hook-shaped spike sprouting from its rear is better known as a 'saigaman's pick', which excels at gouging wounds through the gaps in an armored opponent's maille."
-	icon_state = "swarhammer"
-	force = 25
-	possible_item_intents = list(/datum/intent/mace/strike, /datum/intent/mace/smash/lesser, /datum/intent/mace/warhammer/pick, /datum/intent/mace/warhammer/stab)
-	smeltresult = /obj/item/ingot/steel
-	wdefense = 4
-
-/obj/item/rogueweapon/mace/warhammer/steel/paalloy
-	name = "ancient warhammer"
-	desc = "A macehead of polished gilbranze, spiked and perched atop a reinforced shaft. An elegant weapon from a more civilized age; when Man lived in harmony with one-another, and when 'the undying' was nothing more than a nitemare's thought."
-	icon_state = "awarhammer"
-	smeltresult = /obj/item/ingot/aaslag
-
-/obj/item/rogueweapon/mace/warhammer/alloy
-	name = "decrepit warhammer"
-	desc = "A macehead of rotted metal, spiked and perched atop a thin shaft. To see such a knightly implement abandoned to decay and neglect; that wounds the heart greater than any well-poised strike."
-	icon_state = "awarhammer"
-	force = 17
-	max_integrity = 150
-	blade_dulling = DULLING_SHAFT_CONJURED
-	color = "#bb9696"
-	smeltresult = /obj/item/ingot/aaslag
-	anvilrepair = null
-
-/obj/item/rogueweapon/mace/warhammer/steel/silver
-	name = "silver warhammer"
-	desc = "A heavy warhammer, forged from pure silver. It follows the Otavan design of a 'lucerne'; a shortened polehammer with a pronounced spike, rebalanced for one-handed usage. Resplendent in presentation, righteous in purpose."
-	icon_state = "silverhammer"
-	smeltresult = /obj/item/ingot/silver
-	smelt_bar_num = 2
-	is_silver = TRUE
-
-/obj/item/rogueweapon/mace/warhammer/steel/silver/ComponentInitialize()
-	AddComponent(\
-		/datum/component/silverbless,\
-		pre_blessed = BLESSING_NONE,\
-		silver_type = SILVER_TENNITE\
-	)
-
-/obj/item/rogueweapon/mace/warhammer/blacksteel
-	name = "blacksteel warhammer"
-	desc = "A magnificent warhammer of blacksteel. Ornamental, resplendent, and - above all else - lethal; the ideal sidearm for a knight in the sixteenth century."
-	icon_state = "bs_hammer"
-	force = 30
-	minstr = 10
-	max_integrity = 350
-	smeltresult = /obj/item/ingot/blacksteel
-	possible_item_intents = list(/datum/intent/mace/strike, /datum/intent/mace/smash, /datum/intent/mace/warhammer/pick, /datum/intent/mace/warhammer/stab)
-	special = /datum/special_intent/ground_smash
-
-// Warclubs. Like Warhammers, but a little more antique.
-/obj/item/rogueweapon/mace/warhammer/bronze
-	name = "bronze warclub"
-	desc = "The warhammer's ancestral link, carved from a weightsome log and studded with bronze. Elven natureguards carry it to both honor their forefathers, and as a way to sunder those who'd ravage Dendor's bounties without thought-or-restraint; a toss from afar turns into a sundering hurlbat."
-	icon_state = "bronzeclub"
-	force = 25
-	possible_item_intents = list(/datum/intent/mace/strike, /datum/intent/sword/cut, /datum/intent/mace/warhammer/pick, /datum/intent/mace/smash/lesser)
-	max_blade_int = 150
-	wbalance = WBALANCE_HEAVY
-	throwforce = 25
-	embedding = list("embedded_pain_multiplier" = 4, "embed_chance" = 50, "embedded_fall_chance" = 20)
-	smeltresult = /obj/item/ingot/bronze
-	wdefense = 3
-	max_integrity = 180
-	sharpness = IS_SHARP
-
-/obj/item/rogueweapon/mace/warhammer/bronze/iron
-	name = "iron warclub"
-	desc = "The warhammer's ancestral link, carved from a weightsome log and studded with iron. Elven natureguards carry it to both honor their forefathers, and as a way to sunder those who'd ravage Dendor's bounties without thought-or-restraint; a toss from afar turns into a sundering hurlbat."
-	icon_state = "iclub"
-	max_blade_int = 100
-	throwforce = 20 // still hurts, just less
-	force = 20 //just a tad weaker than the bronze to balance it out, this weapon has some versatile intents and i dont want it to be TOO strong.
-	smeltresult = /obj/item/ingot/iron
-	wdefense = 2
-	max_integrity = 120
-
-/obj/item/rogueweapon/mace/warhammer/bronze/steel
-	name = "steel warclub"
-	desc = "The warhammer's ancestral link, carved from a weightsome log and studded with steel. Elven natureguards carry it to both honor their forefathers, and as a way to sunder those who'd ravage Dendor's bounties without thought-or-restraint; a toss from afar turns into a sundering hurlbat."
-	icon_state = "steelclub"
-	force = 28 //just a little better than the bronze club but barely
-	max_blade_int = 175
-	throwforce = 25
-	smeltresult = /obj/item/ingot/steel
-	wdefense = 3
-	max_integrity = 200
-
-/obj/item/rogueweapon/mace/warhammer/bronze/decorated
-	name = "decorated bronze warclub"
-	desc = "Beads, silk, and gold caress this carved-and-spiked log; a honored totem whose roots trace back to the daes before Syon's impact. Myths speak of ancient elve-and-humen alike, wielding such bronzen bludgeons against the Archdevil's rampaging hordes."
-	icon_state = "bronzeclubdec"
-	force = 30 // this requires GOLD to make, its going to be a bit more heavy.
-	smeltresult = /obj/item/ingot/gold
-	wdefense = 5
-	max_integrity = 250
-	max_blade_int = 200
-	no_loot_taint = TRUE
-
-/obj/item/rogueweapon/mace/warhammer/bronze/silver
-	name = "silver warclub"
-	desc = "The warhammer's ancestral link, carved from a weightsome log and studded with silver. Elven natureguards carry it to both honor their forefathers, and as a way to sunder those who'd ravage Dendor's bounties without thought-or-restraint; a toss from afar turns into a sundering hurlbat."
-	icon_state = "clubsilver"
-	throwforce = 25
-	smeltresult = /obj/item/ingot/silver
-	wdefense = 3
-	is_silver = TRUE
-	force = 28
-	max_integrity = 200
-	max_blade_int = 175
-
-/obj/item/rogueweapon/mace/warhammer/bronze/silver/ComponentInitialize()
-	AddComponent(\
-		/datum/component/silverbless,\
-		pre_blessed = BLESSING_NONE,\
-		silver_type = SILVER_TENNITE\
-	)
-
-// Mauls. Grander than a Grand Mace, and twice as heavy.
+// Mauls.
+	// Heavier than a Grand Mace, and far deadlier as a result. Uniquely lacks the halved Strength requirement bonus that wielding normally gives.
 /obj/item/rogueweapon/mace/maul
 	name = "maul"
 	desc = "Who would need something this large? It looks like it was made for tearing down walls, rather than men."
@@ -818,7 +826,8 @@
 	O.take_damage(bonus_damage, BRUTE, d_type, 1)
 	return TRUE
 
-// Wrenches. For artificers and artificer accessories.
+// Wrenches.
+	// For artificers and artificer-related accessories.
 /obj/item/rogueweapon/contraption/linker/mace //roughly equivalent to a blacksmith hammer in damage and carryability
 	name = "bronze-reinforced wrench"
 	desc = "A wrench, reinforced with bronze. It'd hurt to get smacked with this."
@@ -998,7 +1007,8 @@
 	. = ..()
 	current_charge = rand(0, max_stored_charge) // it's an ancient artifact, rather than crafted. might have some charge left
 
-// Unique Maces. For anything that doesn't exactly fit into the fold.
+// Unique Maces.
+	// Because some bludgeons belong somewhere a little less barred.
 /obj/item/rogueweapon/mace/mushroom
 	name = "lithmyc mace"
 	desc = "A heavy mace forged from fungal-infused metals. Looks spiky!"

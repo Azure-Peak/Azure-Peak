@@ -1,4 +1,7 @@
 //knife objs ฅ^•ﻌ•^ฅ
+
+// Knives.
+	// One-handed blades that're smaller than Swords, but no less versatile.
 /obj/item/rogueweapon/huntingknife
 	name = "hunting knife"
 	desc = "A hunter's prized possession. Keep it sharp, and it might last you through the wild."
@@ -179,6 +182,7 @@
 	is_tool = TRUE
 
 // Daggers.
+	// Knives that're specifically designed for combat, and-or have a heravier emphasis on thrusting.
 /obj/item/rogueweapon/huntingknife/idagger
 	name = "iron dagger"
 	desc = "This is a common dagger of iron."
@@ -583,6 +587,7 @@
 	max_blade_int = 300
 
 // Combat Knives.
+	// Halfway point between a Dagger and Hatchet, with much better slashing attacks.
 /obj/item/rogueweapon/huntingknife/combat
 	name = "seax" //>Combat knife //>Literally never seen it used in combat
 	desc = "An intimidatingly large dagger, fit for both hand-to-hand combat and dae-to-dae laboring. The ancestry of this centuries-old design runs red with Gronnic and Grenzelhoftian blood, alike."
@@ -728,6 +733,7 @@
 	max_integrity = 130 // Slightly less integrity than a steel dagger.
 
 // Tossblades.
+	// Weaker variants of the Dagger that deal heavy throwing damage.
 /obj/item/rogueweapon/huntingknife/throwingknife
 	name = "iron tossblade"
 	desc = "Paradoxical; why is it called a blade when it is meant for tossing? Or is it the act of cutting post-toss that makes it a blade? ...Are arrows tossblades, too? </br>This dagger can be stowed away inside a pair of boots, permitting it to be quickly drawn when needed."
@@ -848,7 +854,8 @@
 	embedding = list("embedded_pain_multiplier" = 4, "embed_chance" = 50, "embedded_fall_chance" = 0)
 	smeltresult = null
 
-// Stakes. When regular Daggers just don't feel exalted enough.
+// Stakes.
+	// SImilar to Daggers, but with the unique ability to lay both Deadites and Revenants to rest.
 /obj/item/rogueweapon/huntingknife/idagger/stake
 	name = "sharpened stake"
 	desc = "A branch that has been broken off of an azurielve tree, sharpened to a fine point. It can lay some unholy creechers to rest, but only by piercing their hearts."
@@ -947,6 +954,7 @@
 	AddComponent(/datum/component/deaditeslayer, time = 5 SECONDS) // these r anti undead weapons so they get to be slightly better at it
 
 // Unique Knives.
+	// Et tu, Brutus?
 /proc/get_templar_patron_dagger(mob/living/carbon/human/H)
 	switch(H.patron?.type)
 		if(/datum/patron/divine/astrata)

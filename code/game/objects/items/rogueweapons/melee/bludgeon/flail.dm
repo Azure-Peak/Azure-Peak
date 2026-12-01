@@ -1,4 +1,7 @@
 //flail objs ฅ^•ﻌ•^ฅ
+
+// Flails.
+	// One-handed bludgeons, cousins to the Whip and capable of massive integrity damage.
 /obj/item/rogueweapon/flail
 	name = "flail"
 	desc = "A spiked macehead and wooden handle, linked together with a length of chain. It can be spun around to smash armored opponents with tremendous force, cracking plate and bone alike with unflinching impunity."
@@ -168,7 +171,8 @@
 	minstr = 12
 	force = 35
 
-// Greatflails. Like Flails, but greater.
+// Greatflails.
+	// Two-handed variant of the Flail with two-tile-ranged attacks.
 /obj/item/rogueweapon/flail/peasantwarflail
 	name = "militia thresher"
 	desc = "Just like how a sling's bullet can fell a giant, so too does this great flail follow the principle of converting 'momentum' into 'plate-rupturing force'."
@@ -236,6 +240,7 @@
 	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_MATTHIOS_WEAPON)
 
 // Unique Flails.
+	// To thresh, or not to thresh? That is the question.
 /obj/item/rogueweapon/flail/militia
 	name = "militia flail"
 	desc = "In another lyfe, this humble thresher was used to pound stalks into grain. Under a militiaman's grasp, however, it has found a new purpose: to humble overconfident bandits with crippling blows."

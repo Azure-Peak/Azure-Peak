@@ -856,8 +856,9 @@ LICH SKELETONS
 	H.energy = H.max_energy
 
 /////////////////////////////
-// UNIQUE ITEMS!			//
+// UNIQUE ITEMS!           //
 /////////////////////////////
+
 /obj/item/clothing/suit/roguetown/armor/vestments_padded/lich //Zizo acolyte esc-robes, armor is meant to be the same as padded vestaments
 	name = "decrepit unholy undervestaments"
 	desc = "Roughspun fabrics, silks and burlap from beyond your lyfetyme, wrapped and coiled around the waist uncomfortably tight.</br>Its adorned with inverted psycrosses in the stitchwork, a sworn unbreakable promise against the orders that bind this world to stagnation.</br></br>‎<font color='FF0000'>..Just looking at the fabric makes you feel like you're being watched..</font>"
@@ -1013,77 +1014,3 @@ LICH SKELETONS
 	icon_state = "guard_hood" // The same as the guard hood however to break it from using the lords colors it has been given its own item path
 	item_state = "guard_hood"
 	body_parts_covered = CHEST
-
-/obj/item/rogueweapon/greatsword/grenz/flamberge/aalloy
-	name = "decrepit flamberge"
-	desc = "Rotted metal and decaying bogleather, meticulously woven together to fashion a flame-bladed swan song for Psydonia's final descendants. </br>'Oh, how valiant His sacrifice was! But now He lies, sleeping and witless to the world-anew.' </br>'And now, He sleeps. And now, He weeps.'"
-	icon_state = "ancientflamb"
-	smeltresult = /obj/item/ingot/aaslag
-	max_integrity = 150
-	force = 12 //Lower than one-handed zwei, higher than decrepit greatsword
-	force_wielded = 28 //Slightly lower than zwei wielded, +3 over decrepit greatsword
-	blade_dulling = DULLING_SHAFT_CONJURED
-	color = "#bb9696"
-	smeltresult = /obj/item/ingot/aaslag
-	anvilrepair = null
-
-/obj/item/rogueweapon/greatsword/grenz/flamberge/paalloy
-	name = "ancient flamberge"
-	desc = "Polished gilbranze and velvety saigaleather, masterfully bound together to hewn a greatsword of archaic opulence. One must remember that even the undying aren't consigned to the Archdevil's grasp; for those of true faith and nobleheartedness can persist in penitence."
-	icon_state = "ancientflamb"
-	smeltresult = /obj/item/ingot/aaslag
-
-/obj/item/rogueweapon/shield/tower/metal/great/getonmobprop(tag)
-	. = ..()
-	if(tag)
-		switch(tag)
-			if("gen")
-				return list("shrink" = 0.6,"sx" = -5,"sy" = -1,"nx" = 6,"ny" = -1,"wx" = 0,"wy" = -2,"ex" = 0,"ey" = -2,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0,"nturn" = 0,"sturn" = 0,"wturn" = 0,"eturn" = 0,"nflip" = 0,"sflip" = 0,"wflip" = 0,"eflip" = 0)
-			if("onback")
-				return list("shrink" = 0.6,"sx" = 1,"sy" = 4,"nx" = 1,"ny" = 2,"wx" = 3,"wy" = 3,"ex" = -3,"ey" = 3,"nturn" = 0,"sturn" = 0,"wturn" = 0,"eturn" = 0,"nflip" = 8,"sflip" = 0,"wflip" = 0,"eflip" = 0,"northabove" = 1,"southabove" = 0,"eastabove" = 0,"westabove" = 0)
-
-/obj/item/rogueweapon/shield/bronze/great/paalloy
-	name = "ancient greatshield"
-	desc = "A heavy venerable shield, taller and thicker than most of their contemporaries, yet masterfully crafted O' so much more as well, rebuking arrow and bolt alyke \
-	and yet it serves in a twisted change against its old purpose to preserve lyfe, it shall serve as a bulwark to herald the march of Her legionarries to end lyfe."
-	icon_state = "ancientgreatshield"
-	item_state = "ancientgreatshield"
-	max_integrity = 400 //High integrity and passive projectile-blocking as a difficult to obtain usually role exclusive shield.
-	force = 30
-	smeltresult = /obj/item/ingot/aaslag
-
-/obj/item/rogueweapon/shield/bronze/great/aalloy
-	name = "decrepit greatshield"
-	desc = "A tarnished heavy once-venerable shield of fraying bronze. It has survived unspeakable calamities and eons, once rebuking arrow and bolt alyke; yet now its no better than \
-	a battered hunk of metal with dents threatening to rip open. It failed its former owner and it won't be long until its own frail husk is reduced to nothing."
-	icon_state = "ancientgreatshield"
-	item_state = "ancientgreatshield"
-	max_integrity = 180 //Generous integrity and passive projectile-blocking for a decrepit shield.
-	force = 18
-	coverage = 60
-	blade_dulling = DULLING_SHAFT_CONJURED
-	color = "#bb9696"
-	minstr = 13 //Requires a hefty natural +STR modifier and statpack/potions to double as a melee weapon (not you'd want to use it as one), for most classes. Note that it has a heavier charge time and active stamina drain, too, as.. well, it's quite heavy.
-	smeltresult = /obj/item/ingot/aaslag
-
-/obj/item/rogueweapon/shield/bronze/paalloy
-	name = "ancient hoplon shield"
-	desc = "The finest companion to a javelin and gladius, in Her name; a deceptively thin-yet-sturdy shield of gilbranze. This alloy even this thin, used to once surpass steel yet despite aeon's grip being lyfted, it never will regain its former strength."
-	icon_state = "ancientlegionshield"
-	force = 15
-	throwforce = 25 // DO NOT GIVE ANYTHING; BUT TAKE FROM THEM.. EVERYTHING!
-	minstr = 9 //Decently heavy to use as a melee weapon. But lighter due to thinner material.
-	max_integrity = 180 //Intended to be weaker than the bronze shield, for balance reasonings but its cheaper than an iron shield ingot wise
-	//for lore's sake its thinner than steel shields since it used to work as well since gilbranze was once stronger than steel, now its sort of worn its former durability away.
-
-/obj/item/rogueweapon/shield/bronze/aalloy
-	name = "decrepit hoplon shield"
-	desc = "A near-paradoxically thin-yet-somehow-intact shield of fraying bronze, impossibly remaining barely intact; yet in spite of this, a mere press of the thumb alone will bend a dent into it irreversibly."
-	icon_state = "ancientlegionshield"
-	force = 10
-	throwforce = 8 // Its basically a chunk of crumbling metal
-	blade_dulling = DULLING_SHAFT_CONJURED
-	color = "#bb9696"
-	coverage = 25
-	minstr = 8 //Barely anything left of it sire.
-	max_integrity = 60

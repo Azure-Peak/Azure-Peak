@@ -1,4 +1,7 @@
 //unique datums ฅ^•ﻌ•^ฅ
+
+// Ducal.
+	// The Lord's tools of the trade. Very, very important.
 /obj/item/rogueweapon/lordscepter
 	name = "master's rod"
 	desc = "Bend the knee."
@@ -64,10 +67,10 @@
 	return H
 
 /obj/item/rogueweapon/mace/stunmace
-	force = 15
-	force_wielded = 15
 	name = "stunmace"
 	icon = 'icons/roguetown/weapons/misc32.dmi'
+	force = 15
+	force_wielded = 15
 	icon_state = "stunmace0"
 	desc = "Pain is our currency here."
 	gripped_intents = null
@@ -236,7 +239,8 @@
 	GLOB.lordcolor -= src
 	return ..()
 
-// Katars. Dedicated unarmed weapons that wouldn't fit elsewhere.
+// Katars.
+	// Scales off the Unarmed skill, unlike most melee weapons.
 /obj/item/rogueweapon/katar
 	name = "katar"
 	desc = "A steel blade that sits above the user's fist. Commonly used by those proficient at unarmed fighting."
@@ -366,7 +370,8 @@
 	icon = 'icons/roguetown/weapons/special/freifechter32.dmi'
 	possible_item_intents = list(/datum/intent/dagger/thrust, /datum/intent/dagger/thrust/pick, /datum/intent/mace/smash)
 
-// Handclaws. Harsher Katars, essentially.
+// Handclaws.
+	// Variant of the Katar, originally region-locked to Gronn. Harsh damage, harsher windups.
 /obj/item/rogueweapon/handclaw
 	name = "iron hound claws"
 	desc = "A pair of heavily curved claws, styled after beasts of the wilds for rending bare flesh, \
@@ -553,3 +558,170 @@
 	possible_item_intents = list(/datum/intent/mace/strike, /datum/intent/mace/smash/lesser, /datum/intent/mace/thrust)
 	wbalance = WBALANCE_NORMAL
 	swingsound = BLUNTWOOSH_MED
+
+// Incendiary.
+	// Specifically handles all the data that allows for melee weapons to ignite, both aesthetically (like SciDragon's Sabres) and literally (like the Militia Spear).
+/obj/item/rogueweapon/spear/militia
+	name = "militia spear"
+	desc = "Pitchforks and hoes traditionally till the soil. In tymes of peril, however, it isn't uncommon for a militiaman to pound them into polearms."
+	icon_state = "peasantwarspear"
+	force = 18
+	force_wielded = 30
+	possible_item_intents = list(SPEAR_THRUST_1H, SPEAR_CUT_1H)
+	gripped_intents = list(SPEAR_THRUST, SPEAR_CUT, SPEAR_BASH)
+	minstr = 8
+	max_blade_int = 120
+	max_integrity = 200
+	anvilrepair = /datum/skill/craft/carpentry
+	smeltresult = /obj/item/rogueore/coal
+	resistance_flags = FIRE_PROOF
+	light_system = MOVABLE_LIGHT
+	light_power = 5
+	light_outer_range = 5
+	light_on = FALSE
+	light_color = "#db892b"
+	var/is_loaded = FALSE
+	var/list/hay_types = list(/obj/structure/fluff/nest, /obj/structure/composter, /obj/structure/flora/roguegrass, /obj/item/reagent_containers/food/snacks/grown/wheat)
+
+/obj/item/rogueweapon/spear/militia/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/ignitable/warspear)
+
+/obj/item/rogueweapon/spear/militia/afterattack(atom/target, mob/user, proximity_flag, click_parameters)
+	. = ..()
+	if(user.Adjacent(target) || get_dist(target, user) <= user.used_intent?.reach)
+		if(!is_loaded)
+			for(var/type in hay_types)
+				if(istype(target, type))
+					load_hay()
+					update_icon()
+					user.regenerate_icons()
+					visible_message(span_warning("[user] grabs a clump of [target] and wraps it around \the [src]!"))
+					playsound(src, 'sound/misc/hay_collect.ogg', 100)
+					qdel(target)
+					break
+
+/obj/item/rogueweapon/spear/militia/proc/load_hay()
+	var/datum/component/ignitable/CI = GetComponent(/datum/component/ignitable)
+	is_loaded = TRUE
+	override_state = "peasantwarspear_hay"
+	icon_state = "[override_state][wielded ? "1" : ""]"
+	CI.make_ignitable()
+
+/datum/component/ignitable/warspear
+	single_use = TRUE
+	is_ignitable = FALSE
+	icon_state_ignited = "peasantwarspear_hayfire"
+
+/datum/component/ignitable/warspear/light_off()
+	..()
+	if(istype(parent, /obj/item/rogueweapon/spear/militia))
+		var/obj/item/rogueweapon/spear/militia/P = parent
+		P.is_loaded = FALSE
+
+/datum/component/ignitable
+	var/is_ignitable = TRUE	//This var makes it actually ignitable, so you want to handle it on a per-item-with-component basis.
+	var/is_active //Component used to make any item gain the ability to be lit afire and turned into a light source / usable for single-use fire attack.
+	var/single_use = TRUE //Uses override_state for the 'on-fire' sprites.
+	var/icon_state_ignited //By default, all it does is become ignited when you click a fire / light source with it, and spread it to anything else, then extinguish.
+	var/use_light = TRUE
+	var/spread_flame = TRUE
+
+/datum/component/ignitable/fluff
+	use_light = FALSE
+	spread_flame = FALSE
+
+/datum/component/ignitable/fluff/sci_flame
+	use_light = FALSE
+	spread_flame = FALSE
+	icon_state_ignited = "sci_firetongue_on"
+
+/datum/component/ignitable/fluff/sci_sand
+	use_light = FALSE
+	spread_flame = FALSE
+	icon_state_ignited = "sci_sandlash_on"
+
+/datum/component/ignitable/fluff/lightbringer
+	use_light = FALSE
+	spread_flame = TRUE
+	icon_state_ignited = "lightbringer_on"
+
+/datum/component/ignitable/Initialize(...)
+	if(!isitem(parent))
+		return COMPONENT_INCOMPATIBLE
+
+	RegisterSignal(parent, COMSIG_STRUCTURE_ATTACKBY, PROC_REF(item_afterattack))
+	RegisterSignal(parent, COMSIG_ITEM_AFTERATTACK, PROC_REF(item_afterattack))
+	RegisterSignal(parent, COMSIG_PARENT_EXAMINE, PROC_REF(on_examine))
+	RegisterSignal(parent, COMSIG_ATOM_FIRE_ACT, PROC_REF(on_fireact))
+	RegisterSignal(parent, COMSIG_ATOM_ATTACK_RIGHT, PROC_REF(self_extinguish))
+
+/datum/component/ignitable/proc/self_extinguish()
+	is_active = FALSE
+	light_off()
+	update_icon()
+	var/obj/item/I = parent
+	if(ismob(I.loc))
+		var/mob/user = I.loc
+		user.regenerate_icons()
+
+/datum/component/ignitable/proc/on_fireact(added, maxstacks)
+	if(is_ignitable && !is_active)
+		light_on()
+
+/datum/component/ignitable/proc/make_ignitable()
+	if(!is_ignitable && !is_active)
+		is_ignitable = TRUE
+
+/datum/component/ignitable/proc/light_on()
+	var/obj/I = parent
+	if(use_light)
+		I.set_light_on(TRUE)
+	playsound(I.loc, 'sound/items/firelight.ogg', 100)
+	is_active = TRUE
+	is_ignitable = FALSE
+	update_icon()
+
+/datum/component/ignitable/proc/light_off()
+	var/obj/I = parent
+	I.set_light_on(FALSE)
+	playsound(get_turf(I), 'sound/items/firesnuff.ogg', 100)
+
+/datum/component/ignitable/proc/update_icon()
+	var/obj/item/I = parent
+	if(is_active)
+		I.override_state = "[icon_state_ignited]"
+		I.icon_state = "[icon_state_ignited][I.wielded ? "1" : ""]"
+	else
+		I.icon_state = "[initial(I.icon_state)][I.wielded ? "1" : ""]"
+		I.override_state = null
+		I.update_icon()
+
+/datum/component/ignitable/proc/item_afterattack(obj/item/source, atom/target, mob/user, proximity_flag, click_parameters)
+	var/ignited = FALSE
+	if(user.used_intent?.reach >= get_dist(target, user))
+		if(is_active && spread_flame)
+			if(isobj(target))
+				var/obj/O = target
+				if(!(O.resistance_flags & FIRE_PROOF))
+					O.spark_act()
+					O.fire_act()
+					ignited = TRUE
+			if(isliving(target))
+				var/mob/living/M = target
+				apply_scorch_stack(M, 3, BODY_ZONE_CHEST)
+				ignited = TRUE
+			if(ignited && single_use)
+				is_active = FALSE
+				light_off()
+				update_icon()
+				user.regenerate_icons()
+		else if(is_ignitable && !is_active)
+			if(isobj(target))
+				var/obj/O = target
+				if(O.damtype == BURN || O.light_on)	//Super hacky, but should work on every conventional source you'd expect to ignite it. But also a few other weird ones.
+					light_on()
+					user.regenerate_icons()
+
+/datum/component/ignitable/proc/on_examine(datum/source, mob/user, list/examine_list)
+	return

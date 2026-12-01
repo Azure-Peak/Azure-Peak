@@ -1,3 +1,5 @@
+// Greatswords.
+	// Two-handed variant of the Sword with AOE-centric intents and two-tile-ranged attacks.
 /obj/item/rogueweapon/greatsword
 	name = "greatsword"
 	desc = "Might be able to chop anything in half!"
@@ -158,6 +160,7 @@
 				return list("shrink" = 0.45,"sx" = 2,"sy" = 3,"nx" = -7,"ny" = 1,"wx" = -8,"wy" = 0,"ex" = 8,"ey" = -1,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0,"nturn" = -135,"sturn" = -35,"wturn" = 45,"eturn" = 145,"nflip" = 8,"sflip" = 8,"wflip" = 1,"eflip" = 0)
 
 // Zweihanders and Flamberges.
+	// Fancier versions of the Greatsword, in essence.
 /obj/item/rogueweapon/greatsword/zwei
 	name = "claymore"
 	desc = "This is much longer than a common greatsword, and well balanced too!"
@@ -233,7 +236,27 @@
 		/datum/special_intent/limbguard
 		)
 
-// Cultural Greatswords. Anything that's culture-specific that isn't as generic as a Zweihander, essentially.
+/obj/item/rogueweapon/greatsword/grenz/flamberge/paalloy
+	name = "ancient flamberge"
+	desc = "Polished gilbranze and velvety saigaleather, masterfully bound together to hewn a greatsword of archaic opulence. One must remember that even the undying aren't consigned to the Archdevil's grasp; for those of true faith and nobleheartedness can persist in penitence."
+	icon_state = "ancientflamb"
+	smeltresult = /obj/item/ingot/aaslag
+
+/obj/item/rogueweapon/greatsword/grenz/flamberge/aalloy
+	name = "decrepit flamberge"
+	desc = "Rotted metal and decaying bogleather, meticulously woven together to fashion a flame-bladed swan song for Psydonia's final descendants. </br>'Oh, how valiant His sacrifice was! But now He lies, sleeping and witless to the world-anew.' </br>'And now, He sleeps. And now, He weeps.'"
+	icon_state = "ancientflamb"
+	smeltresult = /obj/item/ingot/aaslag
+	max_integrity = 150
+	force = 12 //Lower than one-handed zwei, higher than decrepit greatsword
+	force_wielded = 28 //Slightly lower than zwei wielded, +3 over decrepit greatsword
+	blade_dulling = DULLING_SHAFT_CONJURED
+	color = "#bb9696"
+	smeltresult = /obj/item/ingot/aaslag
+	anvilrepair = null
+
+// Cultural Greatswords.
+	// Handles anything that isn't generic enough to be handwaved as a Greatsword with a slightly altered blade.
 /obj/item/rogueweapon/greatsword/nodachi
 	name = "nodachi"
 	desc = "A single-edged blade of great length, from the overseas land of Kazengun. Known as the bane of cavalry, to use this weapon in pitched combat takes immense skill."
@@ -281,7 +304,6 @@
 	gripped_intents = list(/datum/intent/sword/cut/zhanmadao, /datum/intent/rend, /datum/intent/sword/thrust/zhanmadao, /datum/intent/sword/cut/zhanmadao/sweep)
 	alt_grips = null // can't be alt-gripped
 
-// Elven Greatswords.
 /obj/item/rogueweapon/greatsword/elvish
 	name = "elvish curveblade"
 	desc = "The Elven curveblade is a traditional weapon, its practice as much a dance as a method of death. Flowing like the water's current, let its path lead to your enemy's throat."
@@ -319,6 +341,7 @@
 				return list("shrink" = 0.6,"sx" = -1,"sy" = 3,"nx" = -1,"ny" = 2,"wx" = 3,"wy" = 4,"ex" = -1,"ey" = 5,"nturn" = 0,"sturn" = 0,"wturn" = 70,"eturn" = 20,"nflip" = 1,"sflip" = 1,"wflip" = 1,"eflip" = 1,"northabove" = 1,"southabove" = 0,"eastabove" = 0,"westabove" = 0)
 
 // Unique Greatswords.
+	// Too heavy to be called a sword..
 /obj/item/rogueweapon/estoc
 	name = "estoc"
 	desc = "A sword possessed of a quite long and tapered blade that is intended to be thrust between the \

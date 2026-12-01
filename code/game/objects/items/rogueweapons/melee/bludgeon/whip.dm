@@ -1,3 +1,7 @@
+//whipped objs ฅ^•ﻌ•^ฅ
+
+// Whips.
+	// One-handed cousins to the Flail, boasting three-tile-ranged attacks and intents that deal heavy bleeding damage.
 /obj/item/rogueweapon/whip
 	name = "whip"
 	desc = "A leather whip, tipped with a flintknapped stone. Though intended to shepherd \
@@ -30,13 +34,17 @@
 			if("onbelt")
 				return list("shrink" = 0.3,"sx" = -2,"sy" = -5,"nx" = 4,"ny" = -5,"wx" = 0,"wy" = -5,"ex" = 2,"ey" = -5,"nturn" = 0,"sturn" = 0,"wturn" = 0,"eturn" = 0,"nflip" = 0,"sflip" = 0,"wflip" = 0,"eflip" = 0,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0)
 
-//////////////////////////
-// INTENTS!				//
-//////////////////////////
-
-///////////////////
-// UNIQUE WHIPS! //
-///////////////////
+/obj/item/rogueweapon/whip/cleric
+	name = "anointed whip"
+	desc = "A crusader's whip, adorned with a tip of cold iron and blessed to smite evil. Though this blessed alloy lacks the strength to \
+	sunder those who bear greater curses, it nevertheless channels enough power to dispel the lesser curses of mindless fiends-and-foes."
+	icon_state = "crusaderwhip"
+	force = 23
+	possible_item_intents = list(/datum/intent/whip/lash/master, /datum/intent/whip/crack, /datum/intent/whip/punish)
+	minstr = 9
+	max_integrity = 300 //+50
+	smeltresult = /obj/item/ingot/iron
+	is_even_lesser_silver = TRUE // adv paladin exclusive weapon, works like unblessed silver but only in pve
 
 /obj/item/rogueweapon/whip/nagaika
 	name = "nagaika whip"
@@ -53,20 +61,13 @@
 	force = 24
 
 /obj/item/rogueweapon/whip/spiderwhip
-	force = 22
 	name = "lashkiss whip"
 	desc = "A dark whip with segmented, ashen spines for a base. Claimed to be hewn from dendrified prisoners of terror."
 	icon_state = "spiderwhip"
+	force = 22
 	minstr = 6
 	smeltresult = /obj/item/ingot/drow
 	smelt_bar_num = 1
-
-/obj/item/rogueweapon/whip/antique
-	name = "\"Repenta En\""
-	desc = "A multi-tailed whip that's extremely well-maintained. The gilded handle first burdens the hand with its inordinate weight, and then the mind with an unsettling realization; this is not a tool of honor. </br>'Ravox stands for justice, not murder.'"
-	force = 25
-	minstr = 11
-	icon_state = "gwhip"
 
 /obj/item/rogueweapon/whip/bronze
 	name = "bronze whip"
@@ -87,25 +88,6 @@
 	wdefense = 1
 	smeltresult = /obj/item/ingot/blacksteel
 
-/obj/item/rogueweapon/whip/antique/psy
-	name = "\"Daybreak\""
-	desc = "A chain-linked whip, meticulously assembled from a hundred pieces of blessed silver. Its origins are steeped in mythos: most believe it to originate from an ancient bloodline of vampyre-killers, which once saved Psydonia from a powerful lyckerlorde. Whether it was happenstance or fate itself that eventually led it into your grasp, however, is better left unspoken. </br>'There, upon the Cathedral's ceiling, was painted a scene-most-beautiful: of a robed Psydon standing before the Archdevil, parting the nite's sky with a crack from His fiery whip. Just as He had done prior, so too must you bring daelight to the darkness.'"
-	icon_state = "psywhip"
-	is_silver = TRUE
-	force = 25
-	possible_item_intents = list(/datum/intent/whip/lash/master, /datum/intent/whip/crack, /datum/intent/whip/punish, /datum/intent/flail/smash/ranged/psywhip)
-	minstr = 9
-	anvilrepair = /datum/skill/craft/weaponsmithing
-	smeltresult = /obj/item/ingot/silverblessed
-	max_integrity = 350
-
-/obj/item/rogueweapon/whip/antique/psy/ComponentInitialize()
-	AddComponent(\
-		/datum/component/silverbless,\
-		pre_blessed = BLESSING_PSYDONIAN,\
-		silver_type = SILVER_PSYDONIAN\
-	)
-
 /obj/item/rogueweapon/whip/silver
 	name = "silver whip"
 	desc = "A hefty, silver whip. The uncoiled leather is tipped with a silver barb, which can sunder the blighted from a remarkable distance. </br>'Die, monster! You don't belong in this world!'"
@@ -120,18 +102,6 @@
 		pre_blessed = BLESSING_NONE,\
 		silver_type = SILVER_TENNITE\
 	)
-
-/obj/item/rogueweapon/whip/cleric
-	name = "anointed whip"
-	desc = "A crusader's whip, adorned with a tip of cold iron and blessed to smite evil. Though this blessed alloy lacks the strength to \
-	sunder those who bear greater curses, it nevertheless channels enough power to dispel the lesser curses of mindless fiends-and-foes."
-	icon_state = "crusaderwhip"
-	force = 23
-	possible_item_intents = list(/datum/intent/whip/lash/master, /datum/intent/whip/crack, /datum/intent/whip/punish)
-	minstr = 9
-	max_integrity = 300 //+50
-	smeltresult = /obj/item/ingot/iron
-	is_even_lesser_silver = TRUE // adv paladin exclusive weapon, works like unblessed silver but only in pve
 
 /obj/item/rogueweapon/whip/silver/psy
 	name = "psydonic whip"
@@ -153,3 +123,31 @@
 		pre_blessed = BLESSING_PSYDONIAN,\
 		silver_type = SILVER_PSYDONIAN\
 	)
+
+/obj/item/rogueweapon/whip/antique/psy
+	name = "\"Daybreak\""
+	desc = "A chain-linked whip, meticulously assembled from a hundred pieces of blessed silver. Its origins are steeped in mythos: most believe it to originate from an ancient bloodline of vampyre-killers, which once saved Psydonia from a powerful lyckerlorde. Whether it was happenstance or fate itself that eventually led it into your grasp, however, is better left unspoken. </br>'There, upon the Cathedral's ceiling, was painted a scene-most-beautiful: of a robed Psydon standing before the Archdevil, parting the nite's sky with a crack from His fiery whip. Just as He had done prior, so too must you bring daelight to the darkness.'"
+	icon_state = "psywhip"
+	is_silver = TRUE
+	force = 25
+	possible_item_intents = list(/datum/intent/whip/lash/master, /datum/intent/whip/crack, /datum/intent/whip/punish, /datum/intent/flail/smash/ranged/psywhip)
+	minstr = 9
+	anvilrepair = /datum/skill/craft/weaponsmithing
+	smeltresult = /obj/item/ingot/silverblessed
+	max_integrity = 350
+
+/obj/item/rogueweapon/whip/antique/psy/ComponentInitialize()
+	AddComponent(\
+		/datum/component/silverbless,\
+		pre_blessed = BLESSING_PSYDONIAN,\
+		silver_type = SILVER_PSYDONIAN\
+	)
+
+// Unique Whips.
+	// Sometimes, not every Whip has a way.
+/obj/item/rogueweapon/whip/antique
+	name = "\"Repenta En\""
+	desc = "A multi-tailed whip that's extremely well-maintained. The gilded handle first burdens the hand with its inordinate weight, and then the mind with an unsettling realization; this is not a tool of honor. </br>'Ravox stands for justice, not murder.'"
+	force = 25
+	minstr = 11
+	icon_state = "gwhip"

@@ -1,4 +1,7 @@
 //axe objs ฅ^•ﻌ•^ฅ
+
+// Axes.
+	// Half-and-a-hander tools that excel in cutting, chopping, thwacking and hacking.
 /obj/item/rogueweapon/stoneaxe
 	name = "stone axe"
 	desc = "A rough stone axe, fashioned from a wooden staff and a sharpened hunk of flint. It feels poorly balanced in your hands."
@@ -121,7 +124,6 @@
 	desc = "A short-handled axe with a carved grip, made of high quality wood. Perfect for the discerning carpenter."
 	max_integrity = 275
 
-
 /obj/item/rogueweapon/stoneaxe/woodcut/steel
 	name = "steel axe"
 	icon_state = "saxe"
@@ -236,6 +238,7 @@
 	embedding = list("embedded_pain_multiplier" = 4, "embed_chance" = 33, "embedded_fall_chance" = 2)
 
 // Hatchets.
+	// One-handed variant of the Axe that's much more compact and - in the case of Tomahawks - capable of heavy throwing damage.
 /obj/item/rogueweapon/stoneaxe/handaxe
 	name = "hatchet"
 	desc = "For those who seek to be a little more discrete with their carving, chopping, and cleaving."
@@ -314,7 +317,8 @@
 		silver_type = SILVER_PSYDONIAN\
 	)
 
-// Hurlbats. The Tossblade's older brother.
+// Hurlbats.
+	// Hatchets that're completely focused on dealing heavy armor-penetrating throwing damage. Because tossblades are *so* last season.
 /obj/item/rogueweapon/stoneaxe/hurlbat
 	name = "hurlbat"
 	desc = "With the sleek, lightweight design of a tossblade, and the stopping power of a battleaxe, the hurlbat's tricky design allows it to strike its targets with deadly efficiency. Although its historic origin is disputed, it is often-seen amongst Varangian Bounty-Hunters and ruthless Steppesmen."
@@ -363,6 +367,7 @@
 	resistance_flags = FIRE_PROOF
 
 // Battle Axes.
+	// Two-handed variant of the Axe with better combat-related statistics. Uniquely has the 'HACK' intent, which (alongside the Rapier's 'LUNGE' intent) has total armor penetration.
 /obj/item/rogueweapon/stoneaxe/battle
 	name = "battle axe"
 	desc = "A steel cleaver with a studded handle and twin-spiked axhead, purpose-made to part limbs from laymen. Its wicked edge glimmers with a razor-sharp twang, yearning for war."
@@ -490,7 +495,8 @@
 	max_blade_int = 500 //Sharper than sharp.
 	resistance_flags = FIRE_PROOF
 
-// Poleaxes. Like Greataxes, but a little more elegant.
+// Poleaxes.
+	// An in-between for Greataxes and Battle Axes, with the added benefit of having polearm-styled thrusting and striking intents.
 /obj/item/rogueweapon/greataxe/steel/knight
 	name = "poleaxe"
 	desc = "A poleaxe, fitted with a reinforced shaft and a beaked axhead of steel. It is the ultimate weapon for a well-seasoned knight, capable of \
@@ -593,6 +599,7 @@
 	)
 
 // Greataxes.
+	// Axes that chop from two tiles away. Inherits the one-tiled 'HACK' intent, but loses it if its force exceeds that of a Battle Axe.
 /obj/item/rogueweapon/greataxe
 	name = "greataxe"
 	desc = "A large axe, requiring both hands to properly swing. It carves, chops, and cleaves from afar."
@@ -785,6 +792,7 @@
 	AddComponent(/datum/component/cursed_item, TRAIT_HORDE, "AXE", "RENDERED ASUNDER")
 
 // Unique Axes.
+	// For anything that doesn't quite 'fit' into the fold.
 /obj/item/rogueweapon/stoneaxe/battle/ice
 	name = "deathfrost axe"
 	desc = "This axe's blade is as sharp as it is cold."
