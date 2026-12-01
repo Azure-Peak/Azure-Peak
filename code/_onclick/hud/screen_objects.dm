@@ -2404,3 +2404,5 @@
 
 /atom/movable/screen/bloodpool_maskpart/mask
 	icon_state = "mana_mask"
+
+#undef CANOPY_HOLE_SIZE
