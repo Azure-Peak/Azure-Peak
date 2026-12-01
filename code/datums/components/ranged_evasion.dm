@@ -1,4 +1,5 @@
 /datum/component/ranged_evasion
+	COOLDOWN_DECLARE(evade_lockout)
 
 /datum/component/ranged_evasion/Initialize()
 	if(!isliving(parent))
@@ -41,7 +42,45 @@
 	if(step_in >= impact_in)
 		AI_THINK(source, "EVADE: [incoming] lands in [impact_in * 0.1]s, too fast to step ([step_in * 0.1]s)")
 		return
-	AI_THINK(source, "EVADE: [incoming] lands in [impact_in * 0.1]s, can step in [step_in * 0.1]s")
+	AI_THINK(source, "EVADE: [incoming] lands in [impact_in * 0.1]s, stepping in [step_in * 0.1]s")
+	addtimer(CALLBACK(src, PROC_REF(sidestep_projectile), WEAKREF(incoming), WEAKREF(shooter), get_turf(incoming), incoming.Angle), step_in)
+
+/datum/component/ranged_evasion/proc/sidestep_projectile(datum/weakref/incoming_ref, datum/weakref/shooter_ref, turf/origin, angle)
+	var/mob/living/source = parent
+	var/obj/projectile/incoming = incoming_ref.resolve()
+	var/mob/living/shooter = shooter_ref.resolve()
+	if(QDELETED(incoming) || QDELETED(shooter))
+		return
+	var/blocker = evasion_blocker(source, shooter)
+	if(blocker)
+		AI_THINK(source, "EVADE: couldn't step from [incoming] ([blocker])")
+		return
+	if(!COOLDOWN_FINISHED(src, evade_lockout))
+		AI_THINK(source, "EVADE: couldn't step from [incoming] (already stepped)")
+		return
+	var/turf/destination = find_evade_turf(source, origin, angle)
+	if(!destination)
+		AI_THINK(source, "EVADE: nowhere off [incoming]'s line")
+		return
+	if(!ai_strafe_move(source.ai_controller, source, shooter, get_dir(source, destination)))
+		return
+	COOLDOWN_START(src, evade_lockout, source.ai_controller.movement_delay)
+	AI_THINK(source, "EVADE: stepped off [incoming]'s line")
+
+/datum/component/ranged_evasion/proc/find_evade_turf(mob/living/source, turf/origin, angle)
+	var/along_x = sin(angle)
+	var/along_y = cos(angle)
+	var/clearance = 0.5 * (abs(along_x) + abs(along_y))
+	var/list/safe = list()
+	for(var/step_dir in GLOB.cardinals)
+		var/turf/candidate = get_step(source, step_dir)
+		if(!source.check_dodge_turf(candidate))
+			continue
+		if(abs((candidate.x - origin.x) * along_y - (candidate.y - origin.y) * along_x) > clearance)
+			safe += candidate
+	if(!length(safe))
+		return null
+	return pick(safe)
 
 /datum/component/ranged_evasion/proc/reaction_time(mob/living/source)
 	return max(RANGED_NPC_REACTION_TIME_MIN, RANGED_NPC_REACTION_TIME_BASE - round((source.STAPER + source.STAINT) / RANGED_NPC_REACTION_PER_STAT_POINT))
