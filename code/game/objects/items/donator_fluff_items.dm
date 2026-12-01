@@ -5380,6 +5380,11 @@
 	hoodtype = /obj/item/clothing/head/hooded/rainhood/leaf
 	var/leaf_season = FLORA_SEASON_SPRING
 
+/obj/item/clothing/cloak/raincloak/leaf/proc/apply_flora_season(season)
+	if(!has_leaf_overlay)
+		return
+	update_icon()
+
 /obj/item/clothing/cloak/raincloak/leaf/proc/register_seasonal_flora(mapload)
 	GLOB.seasonal_flora_objs |= src
 	if(!mapload)
@@ -5425,7 +5430,12 @@
 	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
 	var/leaf_season = FLORA_SEASON_SPRING
 
-/obj/item/clothing/head/hooded/rainhood/leaf/proc/register_seasonal_flora(mapload)
+/obj/item/clothing/head/hooded/rainhood/leaf/apply_flora_season(season)
+	if(!has_leaf_overlay)
+		return
+	update_icon()
+
+/obj/item/clothing/head/hooded/rainhood/leaf/register_seasonal_flora(mapload)
 	GLOB.seasonal_flora_objs |= src
 	if(!mapload)
 		apply_flora_season(SSseason.get_target_flora_season())
