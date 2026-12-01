@@ -112,6 +112,7 @@
 		vskills.set_current(vessel)
 	vessel.reset_perspective() // needed for revs and such
 	ADD_TRAIT(vessel, TRAIT_POSSESSED, trait_source)
+	vessel.add_traits(list(TRAIT_UNLYCKERABLE, TRAIT_NONAMESTEAL, TRAIT_NOWW, TRAIT_UNCONVERTIBLE), trait_source) // in general, conversion-type abilities affect the MIND, so we don't want them to be applied while you're possessed
 	SEND_SIGNAL(vessel, COMSIG_MOB_POSSESS, dsoul, src)
 	SEND_SIGNAL(src, COMSIG_MOB_POSSESS_OTHER, dsoul, vessel)
 	add_verb(vessel, /mob/living/carbon/human/proc/release_vessel_verb) // failsafe: if a possession method doesn't add a revert method, they'll have a verb for it
