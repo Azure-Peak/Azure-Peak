@@ -786,12 +786,18 @@
 	C.grant_miracles(H, cleric_tier = CLERIC_T3, passive_gain = CLERIC_REGEN_MINOR, devotion_limit = CLERIC_REQ_3)	//Minor regen, capped to T3, parity with other Holy and/or Arcyne caster - no others spend 15 minutes idling only to unlock their entire potencial.
 	if(H.mind)
 		var/weapons = list("Woodstaff", "Quarterstaff")
+		if(HAS_TRAIT(H, TRAIT_INK_AFFINITY)) // only painter-path abyssorites get this on missionary
+			weapons |= list("Healing Paintbrush", "Offensive Paintbrush")
 		var/weapon_choice = tgui_input_list(H, "Choose your weapon.", "TAKE UP ARMS", weapons)
 		switch(weapon_choice)
 			if("Woodstaff")
 				r_hand = /obj/item/rogueweapon/woodstaff
 			if("Quarterstaff")
 				r_hand = /obj/item/rogueweapon/woodstaff/quarterstaff/iron
+			if("Healing Paintbrush")
+				r_hand = /obj/item/rogueweapon/woodstaff/quarterstaff/steel/paint_heal
+			if("Offensive Paintbrush")
+				r_hand = /obj/item/rogueweapon/woodstaff/quarterstaff/steel/paint
 	if(istype(H.patron, /datum/patron/divine))
 		H.mind?.AddSpell(new /datum/action/cooldown/spell/projectile/divine_blast)
 	if(istype(H.patron, /datum/patron/inhumen))
