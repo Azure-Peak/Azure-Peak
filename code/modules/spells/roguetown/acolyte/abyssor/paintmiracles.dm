@@ -404,7 +404,7 @@
 	fiend = summon_dreamfiend(
 		target = target,
 		user = owner,
-		F = ((H.job in ancient_roles) || (H.advjob in ancient_advjobs)) ? /mob/living/simple_animal/hostile/rogue/dreamfiend/ancient/summoned : /mob/living/simple_animal/hostile/rogue/dreamfiend/major,
+		F = ((H.job in ancient_roles) || (H.advjob in ancient_advjobs)) ? /mob/living/simple_animal/hostile/rogue/dreamfiend/ancient/summoned : /mob/living/simple_animal/hostile/rogue/dreamfiend/major/summoned,
 		outer_tele_radius = outer_tele_radius,
 		inner_tele_radius = inner_tele_radius,
 		include_dense = FALSE,
