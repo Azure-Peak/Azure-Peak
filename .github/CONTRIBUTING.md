@@ -166,6 +166,7 @@ A PR containing any of the following will be closed. Content found after merge c
 - Nazi, neo-Nazi and fascist content: names, symbols, uniforms, slogans and anything styled after them.
 - The KKK and other hate groups or movements: names, ranks, titles and rituals, including fantasy versions of them.
 - Hate symbols and codes, including ones disguised as heraldry, runes, numbers or item names.
+- Real religious symbols placed to mock or degrade, such as a Star of David on a carpet.
 - Real world slurs anywhere, including variable names, comments and commit messages.
 - Modern race science and its language, such as eugenics, racial hygiene, phrenology, "master race", "subhuman", "race mixing", "race wars". These are 19th and 20th century concepts and ideas, widely derided and have no place in the setting.
 - Caricatures of real ethnic or religious groups, including through fantasy cultures based on them.
@@ -184,7 +185,15 @@ The line is:
 Prejudice in Psydonia should take the forms a 14th to 17th century person would know - based on faith, heresy, lineage and foreignness.
 
 Examples that are fine: Inquisition burning heretics, countries expelling and forcibly resettling people in its history, slave trades.
-Examples that are not: A faction modelled on the KKK, a crit message that is a direct reference to a modern assassination, a fantasy race being herded into camps styled after the SS, language replacement for cultures that turns non-anglophone cultures into a caricature based on linguistic memes such as cultivation memes, weeb samurais or fake slavic accents.
+
+Examples that are not:
+- A faction modelled on the KKK
+- A crit message that is a direct reference to a modern assassination
+- A fantasy race being herded into camps styled after the SS
+- Language replacement for cultures that turns non-anglophone cultures into a caricature based on linguistic memes, such as cultivation memes, weeb samurais or fake Slavic accents
+- A Star of David on a carpet
+- A swastika disguised as heraldry
+- An antisemitic reference calling a banking machine a Shylock
 
 Unfortunately, all of the not fine examples are real occurrences on this or other codebases of this lineage.
 
