@@ -58,6 +58,7 @@ describe('ChurchVendor', () => {
       unlocked: false,
       categories,
       items,
+      purchase_history: [],
     });
     render(<ChurchVendor />);
     expect(screen.getByText(/Unlock Divine Requisitions/)).toBeTruthy();
@@ -71,6 +72,7 @@ describe('ChurchVendor', () => {
       unlocked: true,
       categories,
       items,
+      purchase_history: [],
     });
     render(<ChurchVendor />);
     expect(screen.getByText('Requires The Divine Concord')).toBeTruthy();
@@ -97,6 +99,7 @@ describe('ChurchVendor', () => {
         unlocked: true,
       })),
       items,
+      purchase_history: [],
     });
     render(<ChurchVendor />);
     fireEvent.click(screen.getByRole('button', { name: 'Armory' }));
@@ -133,6 +136,7 @@ describe('ChurchVendor', () => {
           unlocked: true,
         },
       ],
+      purchase_history: [],
     });
     render(<ChurchVendor />);
     expect(screen.getByText('Full Surgery Bag')).toBeTruthy();
@@ -141,5 +145,61 @@ describe('ChurchVendor', () => {
       screen.getByRole('button', { name: 'Order Ritual Supply, 5 favor' }),
     ).toBeTruthy();
     expect(screen.queryByText('Full Surgery Bag')).toBeNull();
+  });
+
+  it('shows the purchase log and returns to the selected category', () => {
+    store.set(gameDataAtom, {
+      divine_favor: 80,
+      unlocked: true,
+      categories,
+      items,
+      purchase_history: [
+        {
+          id: 2,
+          buyer: 'Brother Alden',
+          item: 'Full Surgery Bag',
+          cost: 20,
+          day: 2,
+          time: '12:30',
+        },
+        {
+          id: 1,
+          buyer: 'Sister Mera',
+          item: 'Bedroll',
+          cost: 20,
+          day: 1,
+          time: '09:15',
+        },
+      ],
+    });
+    render(<ChurchVendor />);
+    fireEvent.click(screen.getByRole('button', { name: 'Purchase Log' }));
+    expect(screen.getByText('Full Surgery Bag')).toBeTruthy();
+    expect(
+      screen.getByText(/Brother Alden.*20 divine favor.*Day 2, 12:30/),
+    ).toBeTruthy();
+    expect(
+      screen.getByText(/Sister Mera.*20 divine favor.*Day 1, 09:15/),
+    ).toBeTruthy();
+    expect(screen.queryByRole('button', { name: /Order/ })).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'General' }));
+    expect(
+      screen.getByRole('button', { name: /Order Full Surgery Bag/ }),
+    ).toBeTruthy();
+  });
+
+  it('shows an empty purchase log', () => {
+    store.set(gameDataAtom, {
+      divine_favor: 0,
+      unlocked: true,
+      categories,
+      items,
+      purchase_history: [],
+    });
+    render(<ChurchVendor />);
+    fireEvent.click(screen.getByRole('button', { name: 'Purchase Log' }));
+    expect(
+      screen.getByText('No purchases have been made this round.'),
+    ).toBeTruthy();
   });
 });

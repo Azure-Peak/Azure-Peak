@@ -1,4 +1,4 @@
-/proc/priority_announce(text, title = "", sound, type , mob/living/sender = null, mob/living/receiver = null, strip_html = TRUE, ignore_deafness = FALSE)
+/proc/priority_announce(text, title = "", sound, type , mob/living/sender = null, mob/living/receiver = null, strip_html = TRUE)
 	if(!text)
 		return
 
@@ -17,14 +17,14 @@
 
 	var/s = sound(sound)
 	for(var/mob/M in GLOB.player_list)
-		if (!ignore_deafness && !M.can_hear())
-			continue
+		if (!M.can_hear())
+			return
 		if (receiver && !(istype(M, receiver) || (sender && M == sender)))
-			continue
+			return
 
 		to_chat(M, announcement)
 		if (!sound)
-			continue
+			return
 		M.playsound_local(M, s, 100)
 
 /proc/minor_announce(message, title = "", alert)

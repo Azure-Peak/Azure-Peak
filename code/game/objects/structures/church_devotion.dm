@@ -47,6 +47,7 @@ GLOBAL_LIST_INIT(church_relic_colors, list(
 
 // Timer variables for various altar-related functions.
 #define CHURCH_SANCTUARY_TRAIT "church_sanctuary"
+#define CHURCH_GROUNDS_TRAIT "church_sacred_grounds"
 #define CHURCH_SANCTUARY_DURATION (10 MINUTES)
 #define CHURCH_FAITH_INFLUENCE_BONUS 40
 #define CHURCH_FAITH_INFLUENCE_DURATION (20 MINUTES)
@@ -390,6 +391,7 @@ GLOBAL_LIST_INIT(church_relic_colors, list(
 	var/datum/church_devotion_path/selected_path
 	var/list/purchased = list()
 	var/list/sanctuary_affected = list()
+	var/list/grounds_affected = list()
 	var/sanctuary_until = 0
 	var/sanctuary_timer
 	var/list/faith_influence_storytellers = list()
@@ -402,17 +404,20 @@ GLOBAL_LIST_INIT(church_relic_colors, list(
 		paths[path.id] = path
 
 /datum/church_devotion/Destroy()
-	UnregisterSignal(SSdcs, COMSIG_GLOB_MOB_DEATH)
-	STOP_PROCESSING(SSobj, src)
+	UnregisterSignal(SSdcs, list(COMSIG_GLOB_MOB_DEATH, COMSIG_GLOB_ROLE_CONVERTED))
 	if(sanctuary_timer)
 		deltimer(sanctuary_timer)
 	for(var/group_id in faith_influence_storytellers.Copy())
 		end_faith_influence(group_id)
 	for(var/mob/living/affected as anything in sanctuary_affected)
 		if(!QDELETED(affected))
-			affected.remove_status_effect(/datum/status_effect/buff/sacred_grounds)
 			REMOVE_TRAIT(affected, TRAIT_PACIFISM, CHURCH_SANCTUARY_TRAIT)
 	sanctuary_affected = null
+	for(var/mob/living/member as anything in grounds_affected)
+		if(!QDELETED(member))
+			REMOVE_TRAIT(member, TRAIT_SACRED_GROUNDS, CHURCH_GROUNDS_TRAIT)
+			member.remove_status_effect(/datum/status_effect/buff/sacred_grounds)
+	grounds_affected = null
 	for(var/id in paths)
 		qdel(paths[id])
 	paths = null
@@ -484,22 +489,27 @@ GLOBAL_LIST_INIT(church_relic_colors, list(
 						grant_shepherd_verb(bishop)
 				grant_shepherd_verb(GLOB.church_election.vicar_body)
 			if("voice_dead")
-				RegisterSignal(SSdcs, COMSIG_GLOB_MOB_DEATH, PROC_REF(on_church_member_death))
+				if(!sanctuary_until)
+					RegisterSignal(SSdcs, COMSIG_GLOB_MOB_DEATH, PROC_REF(on_church_member_death))
 			if("sacred_grounds_1", "sacred_grounds_2")
-				START_PROCESSING(SSobj, src)
-				update_sanctuary_mobs()
+				if(upgrade_id == "sacred_grounds_1")
+					RegisterSignal(SSdcs, COMSIG_GLOB_ROLE_CONVERTED, PROC_REF(on_sacred_grounds_role_converted))
+				for(var/mob/living/carbon/human/member as anything in GLOB.human_list)
+					update_sacred_grounds_member(member)
 			if("sanctuary")
 				sanctuary_until = world.time + CHURCH_SANCTUARY_DURATION
 				sanctuary_timer = addtimer(CALLBACK(src, PROC_REF(end_sanctuary)), CHURCH_SANCTUARY_DURATION, TIMER_STOPPABLE)
+				if(!has_undivided_upgrade("voice_dead"))
+					RegisterSignal(SSdcs, COMSIG_GLOB_MOB_DEATH, PROC_REF(on_church_member_death))
 				update_sanctuary_mobs()
 				priority_announce(
 					"The Church of the Ten has been declared a sanctuary, the preservation of peace enforced by divine decree. No blood shall be spilt upon these consecrated grounds for the next half dae, thus is the will of the Ten divine.",
 					"The Church Declares Sanctuary",
 					'sound/misc/bell.ogg',
-					ignore_deafness = TRUE,
 				)
 			if("let_there_be_light")
 				raise_the_sun()
+		notify_undivided_upgrade(upgrade_id)
 	else if(fragmented_patron)
 		if(is_arms_upgrade)
 			switch(upgrade.tier)
@@ -528,12 +538,45 @@ GLOBAL_LIST_INIT(church_relic_colors, list(
 			faith_storyteller.bonus_points += CHURCH_FAITH_INFLUENCE_BONUS
 			faith_influence_storytellers[upgrade.group_id] = faith_storyteller
 			faith_influence_timers[upgrade.group_id] = addtimer(CALLBACK(src, PROC_REF(end_faith_influence), upgrade.group_id), CHURCH_FAITH_INFLUENCE_DURATION, TIMER_STOPPABLE)
-			notify_fragmented(GLOB.clients, "Something unfamiliar stirs. [fragmented_patron.name]'s influence in the realm grows.")
+			notify_church_upgrade(GLOB.clients, "Something unfamiliar stirs. [fragmented_patron.name]'s influence in the realm grows.")
 		else if(istype(upgrade, /datum/church_devotion_upgrade/fragmented/faith_2))
 			notify_patron_clerics(fragmented_patron, "Your devotion to [fragmented_patron.name] flows more freely.")
 		else
 			notify_patron_clerics(fragmented_patron, "Your connection to [fragmented_patron.name] strengthens when your faith is dominant.")
 	return TRUE
+
+/datum/church_devotion/proc/notify_undivided_upgrade(upgrade_id)
+	var/message
+	switch(upgrade_id)
+		if("requisitions")
+			message = "The clergy can now import goods from the Holy See."
+		if("concord")
+			message = "The clergy can now import Rings of Communion from the Holy See."
+		if("armaments")
+			message = "The clergy can now import armor and weapons from the Holy See."
+		if("sacred_grounds_1")
+			message = "A divine blessing has been cast upon the church. You feel emboldened within the Church's walls."
+		if("sacred_grounds_2")
+			message = "A divine blessing has been cast upon the church. The entire clergy is emboldened within the Church's walls."
+		if("sunlight_1")
+			message = "Your devotion feels stronger beneath the light of the sun."
+	if(!message)
+		return
+
+	var/list/recipients = list()
+	for(var/mob/living/carbon/human/member in GLOB.human_list)
+		if(!member.client)
+			continue
+		if(upgrade_id == "sunlight_1")
+			if(!member.devotion || !istype(member.devotion.patron, /datum/patron/divine))
+				continue
+		else if(upgrade_id == "sacred_grounds_1")
+			if(member.job != "Templar")
+				continue
+		else if(!is_church_member(member))
+			continue
+		recipients += member
+	notify_church_upgrade(recipients, message)
 
 /datum/church_devotion/proc/end_faith_influence(group_id)
 	if(!(group_id in faith_influence_storytellers))
@@ -551,14 +594,14 @@ GLOBAL_LIST_INIT(church_relic_colors, list(
 	for(var/mob/living/carbon/human/member in GLOB.human_list)
 		if(member.devotion && member.patron?.type == patron.type)
 			recipients += member
-	notify_fragmented(recipients, message)
+	notify_church_upgrade(recipients, message)
 
 /datum/church_devotion/proc/notify_patron_followers(datum/patron/patron, message)
 	var/list/recipients = list()
 	for(var/mob/living/member in GLOB.mob_list)
 		if(member.patron?.type == patron.type)
 			recipients += member
-	notify_fragmented(recipients, message)
+	notify_church_upgrade(recipients, message)
 
 /datum/church_devotion/proc/get_patron_role_recipients(datum/patron/patron, role)
 	var/list/recipients = list()
@@ -568,14 +611,14 @@ GLOBAL_LIST_INIT(church_relic_colors, list(
 	return recipients
 
 /datum/church_devotion/proc/notify_patron_role(datum/patron/patron, role, message)
-	notify_fragmented(get_patron_role_recipients(patron, role), message)
+	notify_church_upgrade(get_patron_role_recipients(patron, role), message)
 
-/datum/church_devotion/proc/notify_fragmented(list/recipients, message)
+/datum/church_devotion/proc/notify_church_upgrade(list/recipients, message)
 	to_chat(recipients, span_honeyyellow(message))
 	for(var/recipient as anything in recipients)
-		play_fragmented_chime(recipient)
+		play_church_chime(recipient)
 
-/datum/church_devotion/proc/play_fragmented_chime(recipient)
+/datum/church_devotion/proc/play_church_chime(recipient)
 	var/client/player = CLIENT_FROM_VAR(recipient)
 	if(!player)
 		return
@@ -598,16 +641,12 @@ GLOBAL_LIST_INIT(church_relic_colors, list(
 		"By the will of the Ten, the darkness shall recede and Astrata's sun shall once more rise. Bask in Her glorious light, and let Her presence stand firm against the evils of this realm.",
 		"Let There Be Light",
 		'sound/misc/bell.ogg',
-		ignore_deafness = TRUE,
 	)
-
-/datum/church_devotion/process()
-	if(sanctuary_until && world.time >= sanctuary_until)
-		end_sanctuary()
-	update_sanctuary_mobs()
 
 /datum/church_devotion/proc/end_sanctuary()
 	sanctuary_until = 0
+	if(!has_undivided_upgrade("voice_dead"))
+		UnregisterSignal(SSdcs, COMSIG_GLOB_MOB_DEATH)
 	if(sanctuary_timer)
 		deltimer(sanctuary_timer)
 		sanctuary_timer = null
@@ -632,28 +671,45 @@ GLOBAL_LIST_INIT(church_relic_colors, list(
 	for(var/mob/living/living_mob as anything in moving.GetAllContents(/mob/living))
 		update_sanctuary_mob(living_mob, new_area)
 
-/datum/church_devotion/proc/update_sanctuary_mob(mob/living/living_mob, area/current_area)
-	var/in_church = istype(current_area, /area/rogue/indoors/town/church) && living_mob.stat != DEAD
-	var/is_clergy = is_church_member(living_mob)
+/datum/church_devotion/proc/on_sacred_grounds_role_converted(datum/source, mob/living/carbon/human/recruiter, mob/living/carbon/human/recruit, new_role)
+	SIGNAL_HANDLER
+	update_sacred_grounds_member(recruit)
+	if(sanctuary_until)
+		update_sanctuary_mob(recruit, get_area(recruit))
+
+/datum/church_devotion/proc/update_sacred_grounds_member(mob/living/carbon/human/member)
+	if((member.job == "Templar" && has_undivided_upgrade("sacred_grounds_1")) || (is_church_member(member) && has_undivided_upgrade("sacred_grounds_2")))
+		ADD_TRAIT(member, TRAIT_SACRED_GROUNDS, CHURCH_GROUNDS_TRAIT)
+	else
+		REMOVE_TRAIT(member, TRAIT_SACRED_GROUNDS, CHURCH_GROUNDS_TRAIT)
+	update_sacred_grounds(member, get_area(member))
+
+/datum/church_devotion/proc/update_sacred_grounds(mob/living/living_mob, area/current_area)
 	var/grounds_tier = 0
-	if(in_church && has_undivided_upgrade("sacred_grounds_1"))
-		if(has_undivided_upgrade("sacred_grounds_2") && is_clergy)
-			grounds_tier = 2
-		else if(ishuman(living_mob) && living_mob.job == "Templar")
-			grounds_tier = 1
+	if(living_mob.stat != DEAD && istype(current_area, /area/rogue/indoors/town/church) && HAS_TRAIT(living_mob, TRAIT_SACRED_GROUNDS) && has_undivided_upgrade("sacred_grounds_1"))
+		grounds_tier = has_undivided_upgrade("sacred_grounds_2") ? 2 : 1
 	var/datum/status_effect/buff/sacred_grounds/grounds = living_mob.has_status_effect(/datum/status_effect/buff/sacred_grounds)
 	if(grounds && grounds.tier != grounds_tier)
 		living_mob.remove_status_effect(/datum/status_effect/buff/sacred_grounds)
 		grounds = null
 	if(grounds_tier && !grounds)
 		living_mob.apply_status_effect(/datum/status_effect/buff/sacred_grounds, grounds_tier)
+	if(grounds_tier || HAS_TRAIT_FROM(living_mob, TRAIT_SACRED_GROUNDS, CHURCH_GROUNDS_TRAIT))
+		grounds_affected |= living_mob
+	else
+		grounds_affected -= living_mob
+
+/datum/church_devotion/proc/update_sanctuary_mob(mob/living/living_mob, area/current_area)
+	var/in_church = istype(current_area, /area/rogue/indoors/town/church) && living_mob.stat != DEAD
+	var/is_clergy = is_church_member(living_mob)
+	update_sacred_grounds(living_mob, current_area)
 	var/pacified = in_church && !is_clergy && sanctuary_until && world.time < sanctuary_until
 	if(pacified)
 		if(!HAS_TRAIT_FROM(living_mob, TRAIT_PACIFISM, CHURCH_SANCTUARY_TRAIT))
 			ADD_TRAIT(living_mob, TRAIT_PACIFISM, CHURCH_SANCTUARY_TRAIT)
 	else
 		REMOVE_TRAIT(living_mob, TRAIT_PACIFISM, CHURCH_SANCTUARY_TRAIT)
-	if(grounds_tier || pacified)
+	if(pacified)
 		sanctuary_affected |= living_mob
 	else
 		sanctuary_affected -= living_mob
@@ -764,6 +820,8 @@ GLOBAL_LIST_INIT(church_relic_colors, list(
 
 /datum/church_devotion/proc/on_church_member_death(datum/source, mob/living/deceased, gibbed)
 	SIGNAL_HANDLER
+	if(sanctuary_until && (deceased in sanctuary_affected))
+		update_sanctuary_mob(deceased, get_area(deceased))
 	if(!has_undivided_upgrade("voice_dead") || !is_church_member(deceased) || !deceased.mind)
 		return
 	notify_clergy("You can feel the life force of [html_encode(deceased.real_name)] fade away...")
@@ -836,6 +894,7 @@ GLOBAL_LIST_INIT(church_relic_colors, list(
 	)
 
 #undef CHURCH_SANCTUARY_TRAIT
+#undef CHURCH_GROUNDS_TRAIT
 #undef CHURCH_SANCTUARY_DURATION
 #undef CHURCH_FAITH_INFLUENCE_BONUS
 #undef CHURCH_FAITH_INFLUENCE_DURATION

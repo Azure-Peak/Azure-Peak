@@ -88,6 +88,7 @@
 		"unlocked" = GLOB.church_devotion.has_undivided_upgrade("requisitions"),
 		"categories" = category_data,
 		"items" = items,
+		"purchase_history" = GLOB.church_favor.requisition_history,
 	)
 
 /obj/structure/roguemachine/churchvendor/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
@@ -130,5 +131,13 @@
 		GLOB.church_favor.add(cost)
 		to_chat(user, span_warning("The requisition could not be delivered. Divine favor has been refunded."))
 		return FALSE
+	GLOB.church_favor.requisition_history.Insert(1, list(list(
+		"id" = length(GLOB.church_favor.requisition_history) + 1,
+		"buyer" = user.name,
+		"item" = entry.name,
+		"cost" = cost,
+		"day" = max(1, GLOB.dayspassed),
+		"time" = station_time_timestamp("hh:mm"),
+	)))
 	to_chat(user, span_notice("[entry.name] has been delivered to the Church's import area."))
 	return TRUE

@@ -90,9 +90,12 @@ describe('ChurchAltar deity trees', () => {
 
     const { container } = render(<ChurchAltar />);
     fireEvent.click(screen.getByRole('button', { name: 'Paths of Devotion' }));
-    expect(container.querySelectorAll('.ChurchAltar__branchFrame')).toHaveLength(
-      1,
-    );
+    expect(
+      screen.getByRole('heading', { name: 'The Ten Fragmented' }),
+    ).toBeTruthy();
+    expect(
+      container.querySelectorAll('.ChurchAltar__branchFrame'),
+    ).toHaveLength(1);
     expect(screen.getByText('Astrata revival')).toBeTruthy();
     expect(screen.queryByText('Ravox revival')).toBeNull();
     expect(
@@ -118,9 +121,9 @@ describe('ChurchAltar deity trees', () => {
       upgrade: 'ravox:revival',
     });
     fireEvent.click(screen.getByRole('button', { name: 'Necra' }));
-    expect(container.querySelectorAll('.ChurchAltar__branchFrame')).toHaveLength(
-      3,
-    );
+    expect(
+      container.querySelectorAll('.ChurchAltar__branchFrame'),
+    ).toHaveLength(3);
     expect(screen.getByText('Necra Miracles')).toBeTruthy();
     expect(screen.getByText('Necra Faith')).toBeTruthy();
     expect(screen.getByText('Necra Arms')).toBeTruthy();

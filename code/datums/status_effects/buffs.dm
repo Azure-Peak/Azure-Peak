@@ -428,7 +428,6 @@
 	alert_type = /atom/movable/screen/alert/status_effect/buff/sacred_grounds
 	duration = -1
 	tick_interval = -1
-	needs_processing = FALSE
 	var/tier
 
 /datum/status_effect/buff/sacred_grounds/on_creation(mob/living/new_owner, new_tier)
@@ -437,6 +436,13 @@
 	if(tier >= 2)
 		effectedstats[STATKEY_LCK] = 1
 	return ..()
+
+/datum/status_effect/buff/sacred_grounds/process()
+	. = ..()
+	if(QDELETED(owner))
+		return
+	if(!HAS_TRAIT(owner, TRAIT_SACRED_GROUNDS) || owner.stat == DEAD || !istype(get_area(owner), /area/rogue/indoors/town/church) || !GLOB.church_devotion?.has_undivided_upgrade("sacred_grounds_1"))
+		owner.remove_status_effect(/datum/status_effect/buff/sacred_grounds)
 
 /atom/movable/screen/alert/status_effect/buff/sacred_grounds
 	name = "Sacred Grounds"

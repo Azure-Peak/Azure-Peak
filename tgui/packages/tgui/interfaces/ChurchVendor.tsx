@@ -33,16 +33,27 @@ type Category = {
   unlocked: boolean;
 };
 
+type Purchase = {
+  id: number;
+  buyer: string;
+  item: string;
+  cost: number;
+  day: number;
+  time: string;
+};
+
 type Data = {
   divine_favor: number;
   unlocked: boolean;
   categories: Category[];
   items: Requisition[];
+  purchase_history: Purchase[];
 };
 
 export const ChurchVendor = () => {
   const { data, act } = useBackend<Data>();
   const [tab, setTab] = useState<string | null>(null);
+  const [showHistory, setShowHistory] = useState(false);
   const categories = [...data.categories].sort((a, b) => a.order - b.order);
   const selectedCategory =
     categories.find((category) => category.id === tab) ?? categories[0];
@@ -67,20 +78,56 @@ export const ChurchVendor = () => {
               <div style={{ color: INK_SOFT, textAlign: 'center' }}>
                 Orders are delivered to the Church&apos;s import area.
               </div>
-              <div style={tabBarStyle}>
+              <div style={{ ...tabBarStyle, flexWrap: 'wrap' }}>
                 {categories.map((category) => (
                   <button
                     key={category.id}
                     type="button"
-                    style={tabStyle(selectedCategory?.id === category.id)}
-                    onClick={() => setTab(category.id)}
+                    style={tabStyle(
+                      !showHistory && selectedCategory?.id === category.id,
+                    )}
+                    onClick={() => {
+                      setTab(category.id);
+                      setShowHistory(false);
+                    }}
                   >
                     {category.name}
                     {category.unlocked ? '' : ' (Locked)'}
                   </button>
                 ))}
+                <button
+                  type="button"
+                  style={tabStyle(showHistory)}
+                  onClick={() => setShowHistory(true)}
+                >
+                  Purchase Log
+                </button>
               </div>
-              {selectedCategory && !selectedCategory.unlocked ? (
+              {showHistory ? (
+                data.purchase_history.length ? (
+                  data.purchase_history.map((purchase) => (
+                    <div key={purchase.id} style={cardStyle}>
+                      <div style={{ color: INK, fontWeight: 'bold' }}>
+                        {purchase.item}
+                      </div>
+                      <div style={{ color: INK_SOFT }}>
+                        {purchase.buyer} &middot; {purchase.cost} divine favor
+                        &middot; Day {purchase.day}, {purchase.time}
+                      </div>
+                    </div>
+                  ))
+                ) : (
+                  <div
+                    style={{
+                      ...cardStyle,
+                      color: INK_SOFT,
+                      textAlign: 'center',
+                    }}
+                  >
+                    No purchases have been made this round.
+                  </div>
+                )
+              ) : selectedCategory && !selectedCategory.unlocked ? (
                 <div
                   style={{ ...cardStyle, color: INK_SOFT, textAlign: 'center' }}
                 >

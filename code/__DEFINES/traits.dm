@@ -178,6 +178,7 @@
 
 //AREA BASED STATBOONS/MALUSES
 #define TRAIT_GUARDSMAN "Vigilant Guardsman"
+#define TRAIT_SACRED_GROUNDS "Sacred Grounds"
 #define TRAIT_GUARDSMAN_DISGRACED "Disgraced Guardsman"
 #define TRAIT_WOODSMAN "Talented Woodsman" //warden/poacher
 #define TRAIT_TAVERN_FIGHTER "Tavern Fighter"
@@ -511,6 +512,7 @@ GLOBAL_LIST_INIT(roguetraits, list(
 	TRAIT_RALLIED = span_info("I have been encouraged to keep myself together, I will not falter in face of the terrors of Psydonia."),
 	TRAIT_TAVERN_FIGHTER = span_info("I am vigilant in my duties. The Tavern is my home, none shall dare oppose me or skip out on payment."),
 	TRAIT_GUARDSMAN = span_info("I am vigilant in my duties. In the town of Azure Peak, my abilities are sharper due to my routine and familiarity."),
+	TRAIT_SACRED_GROUNDS = span_info("The Ten strengthen me within their church's consecrated halls."),
 	TRAIT_GUARDSMAN_DISGRACED = span_warning("I have betrayed my oath. My vigilance falters in the town. I must beg forgiveness to restore my honor, or see my betrayal through to the end."),
 	TRAIT_WOODSMAN = span_info("I am vigilant in my duties. In the grove and coast of Azure Peak, my abilities are sharper due to my routine and familiarity."),
 	TRAIT_ANTHRAXI = span_info("I am the deadliest being in the underdark. No beast or foe can ever hope to match me in the caves."),

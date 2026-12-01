@@ -838,7 +838,8 @@
 			. += span_nicegreen("A true force of the fey, the mossmother speaks to this one closely.")
 
 		if(GLOB.church_election.is_vicar(src))
-			. += span_notice("<b>The acting head of the Church in the Bishop's absence.</b>")
+			. += span_notice("<b>The acting head of the Church.</b>")
+
 		var/is_ruler = SSticker.rulermob == src
 		var/list/standing = list()
 		if(is_ruler)

@@ -1,206 +1,8 @@
-GLOBAL_DATUM_INIT(church_favor, /datum/church_favor, new)
-GLOBAL_DATUM_INIT(church_election, /datum/church_election, new)
 GLOBAL_LIST_EMPTY(church_altars)
 
 #define ALTAR_FAVOR_VALUE_PER_MINUTE 100
 #define ALTAR_MINIMUM_OFFERING_VALUE 30
 #define TRAIT_ALTAR_DONATED "altar_donated"
-#define VICAR_ELECTION_DURATION (15 MINUTES)
-
-/datum/church_favor
-	var/favor = 0
-
-/// Add favor without applying generation bonuses, such as a refunded purchase.
-/datum/church_favor/proc/add(amount)
-	if(!isnum(amount) || amount <= 0)
-		return FALSE
-	favor += amount
-	return TRUE
-
-/// Add newly generated favor, including the Heartbeast's highest unlocked bonus.
-/datum/church_favor/proc/earn(amount)
-	if(!isnum(amount) || amount <= 0)
-		return FALSE
-	return add(amount * generation_multiplier())
-
-/datum/church_favor/proc/generation_multiplier()
-	if(SSchimeric_tech.get_node_status("DIVINE_FAVOR_TIER3"))
-		return 2
-	if(SSchimeric_tech.get_node_status("DIVINE_FAVOR_TIER2"))
-		return 1.5
-	if(SSchimeric_tech.get_node_status("DIVINE_FAVOR_TIER1"))
-		return 1.2
-	return 1
-
-/datum/church_favor/proc/settle_altars()
-	for(var/obj/structure/altar/altar as anything in GLOB.church_altars)
-		altar.accrue_favor(world.time)
-
-/// Spend favor only when the church can afford it. Returns whether the transaction succeeded.
-/datum/church_favor/proc/spend(amount)
-	if(!isnum(amount) || amount < 0 || amount > favor)
-		return FALSE
-	favor -= amount
-	return TRUE
-
-/datum/church_election
-	var/list/candidates = list()
-	var/election_ends
-	var/list/votes = list()
-	var/datum/mind/vicar
-	var/mob/living/carbon/human/vicar_body
-	var/list/granted_verbs = list()
-	var/list/granted_spells = list()
-
-/datum/church_election/proc/living_bishop()
-	for(var/mob/living/carbon/human/bishop in GLOB.human_list)
-		if(bishop.job == "Bishop" && bishop.mind && bishop.stat != DEAD && !QDELETED(bishop))
-			return bishop
-	return null
-
-/datum/church_election/proc/eligible(mob/user)
-	return ishuman(user) && user.mind && user.stat != DEAD && (user.job in list("Templar", "Acolyte", "Martyr"))
-	//Only core church roles can stand for Vicar.
-	//Keeper, Sexton, and Painter cannot and should not be able to participate in elections.
-
-/datum/church_election/proc/is_vicar(mob/user)
-	return eligible(user) && vicar && user == vicar_body && user.mind == vicar && vicar.current == user && !living_bishop()
-
-/datum/church_election/proc/start(mob/living/carbon/human/user)
-	update_state()
-	if(!eligible(user) || living_bishop() || vicar || (user.mind in candidates))
-		to_chat(user, span_warning("You cannot become Vicar now."))
-		return FALSE
-	var/starting_election = !length(candidates)
-	candidates += user.mind
-	if(starting_election)
-		election_ends = world.time + VICAR_ELECTION_DURATION
-		votes = list()
-		START_PROCESSING(SSobj, src)
-		for(var/mob/living/carbon/human/church_member in GLOB.human_list)
-			if(church_member.client && eligible(church_member))
-				to_chat(church_member, span_honeyyellow("The bishop is absent. An election for the Vicar has begun. Vote at the church altar within 15 minutes."))
-	return TRUE
-
-/datum/church_election/proc/cast_vote(mob/user, datum/mind/choice)
-	update_state()
-	if(!length(candidates) || !eligible(user) || !(choice in candidates))
-		to_chat(user, span_warning("You cannot vote in this election."))
-		return FALSE
-	votes[user.mind] = choice
-	to_chat(user, span_notice("Your vote has been recorded."))
-	return TRUE
-
-/datum/church_election/process()
-	update_state()
-	if(length(candidates) || vicar)
-		return
-	STOP_PROCESSING(SSobj, src)
-
-/datum/church_election/proc/update_state()
-	if(living_bishop())
-		if(length(candidates))
-			cancel_election()
-		if(vicar)
-			remove_vicar()
-		return
-	for(var/datum/mind/candidate as anything in candidates.Copy())
-		if(QDELETED(candidate) || !eligible(candidate.current))
-			candidates -= candidate
-			for(var/datum/mind/voter as anything in votes.Copy())
-				if(votes[voter] == candidate)
-					votes -= voter
-	if(election_ends && !length(candidates))
-		cancel_election()
-	if(vicar && (!eligible(vicar.current) || vicar.current != vicar_body || vicar_body.mind != vicar))
-		remove_vicar()
-	if(length(candidates) && world.time >= election_ends)
-		finish_election()
-
-/datum/church_election/proc/cancel_election()
-	candidates = list()
-	election_ends = null
-	votes = list()
-	for(var/mob/living/carbon/human/church_member in GLOB.human_list)
-		if(church_member.client && eligible(church_member))
-			to_chat(church_member, span_honeyyellow("The Vicar election has been cancelled."))
-
-/datum/church_election/proc/finish_election()
-	if(!length(candidates) || world.time < election_ends)
-		return
-	var/list/leaders = list()
-	var/highest_votes = -1
-	for(var/datum/mind/candidate as anything in candidates)
-		var/candidate_votes = 0
-		for(var/datum/mind/voter as anything in votes)
-			if(votes[voter] == candidate)
-				candidate_votes++
-		if(candidate_votes > highest_votes)
-			highest_votes = candidate_votes
-			leaders = list(candidate)
-		else if(candidate_votes == highest_votes)
-			leaders += candidate
-	var/datum/mind/winner = pick(leaders)
-	candidates = list()
-	election_ends = null
-	votes = list()
-	appoint_vicar(winner)
-
-/datum/church_election/proc/appoint_vicar(datum/mind/winner)
-	vicar = winner
-	vicar_body = winner.current
-	var/static/list/vicar_verbs = list(
-		/mob/living/carbon/human/proc/coronate_lord,
-		/mob/living/carbon/human/proc/churchannouncement,
-		/mob/living/carbon/human/proc/churchexcommunicate,
-		/mob/living/carbon/human/proc/churchpriestcurse,
-		/mob/living/carbon/human/proc/churcheapostasy,
-		/mob/living/carbon/human/proc/completesermon,
-	)
-	granted_verbs = list()
-	for(var/verb_path in vicar_verbs)
-		if(!(verb_path in vicar_body.verbs))
-			granted_verbs += verb_path
-	add_verb(vicar_body, granted_verbs)
-	GLOB.church_devotion.grant_shepherd_verb(vicar_body)
-	granted_spells = list()
-	for(var/spell_type in list(/obj/effect/proc_holder/spell/self/convertrole/templar/vicar, /obj/effect/proc_holder/spell/self/convertrole/monk/vicar))
-		var/obj/effect/proc_holder/spell/spell = new spell_type
-		winner.AddSpell(spell)
-		if(!QDELETED(spell) && (spell in winner.spell_list))
-			granted_spells += spell
-	priority_announce(
-		"By the grace and providence of the Ten, [vicar_body.real_name] has been appointed as Vicar to oversee the affairs of the Church in the Bishop's absence. May they serve dutifully as a guiding hand to the faithful and uphold the teachings of the Holy See.",
-		"The Church Announces",
-		'sound/misc/bell.ogg',
-	)
-
-/datum/church_election/proc/remove_vicar()
-	if(vicar_body && !QDELETED(vicar_body))
-		remove_verb(vicar_body, granted_verbs)
-		to_chat(vicar_body, span_honeyyellow("Your authority as Vicar has ended."))
-	if(vicar && !QDELETED(vicar))
-		for(var/obj/effect/proc_holder/spell/spell as anything in granted_spells)
-			if(!QDELETED(spell) && (spell in vicar.spell_list))
-				vicar.RemoveSpell(spell)
-	vicar = null
-	vicar_body = null
-	granted_verbs = list()
-	granted_spells = list()
-
-/proc/has_church_head_authority(mob/user)
-	return user && (user.job == "Bishop" || GLOB.church_election.is_vicar(user))
-
-/proc/check_church_verb_authority(mob/user, verb_path)
-	if(!(verb_path in user.verbs) || (GLOB.church_election.vicar_body == user && !GLOB.church_election.is_vicar(user)))
-		to_chat(user, span_warning("You no longer have authority to do this."))
-		return FALSE
-	return TRUE
-
-/datum/stressevent/took_altar_offering
-	timer = 20 MINUTES
-	stressadd = 10
-	desc = span_boldred("I have stolen from the Ten's altar! The gods frown upon me.")
 
 /obj/structure/altar
 	name = "The Divine Altar of The Ten"
@@ -211,6 +13,7 @@ GLOBAL_LIST_EMPTY(church_altars)
 	resistance_flags = INDESTRUCTIBLE | LAVA_PROOF | FIRE_PROOF | UNACIDABLE | ACID_PROOF
 	pixel_x = -32
 	pixel_y = -32
+
 	var/list/offering_values = list()
 	var/list/offering_icons = list()
 	var/list/offering_sprites = list()
@@ -356,8 +159,10 @@ GLOBAL_LIST_EMPTY(church_altars)
 	if(QDELETED(offering) || offering.loc != src)
 		to_chat(user, span_warning("The offering could not be placed on the altar."))
 		return TRUE
+	// Reoffering the same item cannot renew the temporary blessing.
 	var/previously_donated = HAS_TRAIT(offering, TRAIT_ALTAR_DONATED)
 	ADD_TRAIT(offering, TRAIT_ALTAR_DONATED, TRAIT_GENERIC)
+
 	accrue_favor(world.time)
 	offering_values[offering] = value
 	var/icon/preview = getFlatIcon(offering, SOUTH, no_anim = TRUE)
@@ -371,12 +176,14 @@ GLOBAL_LIST_EMPTY(church_altars)
 	update_icon()
 	user.visible_message(span_notice("[user] places [offering] upon [src] as an offering."), span_notice("I place [offering] upon the altar as an offering."))
 	user.playsound_local(user, 'sound/misc/notice (2).ogg', 100, FALSE)
+
 	if(ishuman(user) && is_tennite(user) && !has_church_head_authority(user))
 		user.add_stress(/datum/stressevent/gave_altar_offering)
 		if(!previously_donated)
 			user.apply_status_effect(/datum/status_effect/buff/altar_divine_favor)
 		else
 			to_chat(user, span_notice("This offering has already been donated and cannot renew the Ten's blessing."))
+
 	SStgui.update_uis(src)
 	return TRUE
 
@@ -410,6 +217,7 @@ GLOBAL_LIST_EMPTY(church_altars)
 			"patron" = candidate_body.patron?.name,
 			"votes" = candidate_votes,
 		))
+
 	var/list/offerings = list()
 	var/favor_multiplier = GLOB.church_favor.generation_multiplier()
 	for(var/obj/item/offering as anything in sorted_offerings)
@@ -421,6 +229,7 @@ GLOBAL_LIST_EMPTY(church_altars)
 			"value" = value,
 			"favor_per_minute" = offering_rates[offering] * favor_multiplier,
 		))
+
 	return list(
 		"divine_favor" = floor(GLOB.church_favor.favor * 10) / 10,
 		"favor_per_minute" = total_favor_per_minute * favor_multiplier,
@@ -440,6 +249,7 @@ GLOBAL_LIST_EMPTY(church_altars)
 	. = ..()
 	if(. || !ui || ui.status != UI_INTERACTIVE || ui_status(ui.user, state) != UI_INTERACTIVE)
 		return
+
 	if(action == "select_devotion_path" || action == "purchase_devotion_upgrade")
 		GLOB.church_election.update_state()
 		if(!has_church_head_authority(ui.user))
@@ -451,11 +261,14 @@ GLOBAL_LIST_EMPTY(church_altars)
 			celebrate_devotion(ui.user)
 			return TRUE
 		return GLOB.church_devotion.purchase(params["upgrade"], ui.user)
+
 	if(action == "start_vicar_election")
 		return GLOB.church_election.start(ui.user)
+
 	if(action == "vote_vicar")
 		var/datum/mind/choice = locate(params["candidate"]) in GLOB.church_election.candidates
 		return GLOB.church_election.cast_vote(ui.user, choice)
+
 	if(action == "remove_offering")
 		var/obj/item/offering = locate(params["ref"]) in offering_values
 		if(!offering || offering.loc != src)
@@ -482,4 +295,3 @@ GLOBAL_LIST_EMPTY(church_altars)
 #undef ALTAR_FAVOR_VALUE_PER_MINUTE
 #undef ALTAR_MINIMUM_OFFERING_VALUE
 #undef TRAIT_ALTAR_DONATED
-#undef VICAR_ELECTION_DURATION

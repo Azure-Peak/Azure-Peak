@@ -228,17 +228,34 @@ export const ChurchAltar = () => {
             </>
           ) : tab === 'devotion' ? (
             <>
-              <div
-                style={{
-                  textAlign: 'center',
-                  color: INK_SOFT,
-                  marginBottom: 16,
-                }}
-              >
-                {data.devotion.selected_path
-                  ? data.devotion.selected_name
-                  : "Will the Church of Azuria follow the Holy See's doctrine or carve its own path?"}
-              </div>
+              {data.devotion.selected_path ? (
+                <h2
+                  style={{
+                    ...cardStyle,
+                    textAlign: 'center',
+                    color: TITLE,
+                    fontFamily: TITLE_FONT,
+                    fontSize: 24,
+                    fontWeight: 'bold',
+                    letterSpacing: '1px',
+                    borderColor: SEAL_AMBER,
+                    margin: '0 0 16px',
+                  }}
+                >
+                  {data.devotion.selected_name}
+                </h2>
+              ) : (
+                <div
+                  style={{
+                    textAlign: 'center',
+                    color: INK_SOFT,
+                    marginBottom: 16,
+                  }}
+                >
+                  Will the Church of Azuria follow the Holy See&apos;s doctrine
+                  or carve its own path?
+                </div>
+              )}
               {!data.can_manage_devotion && (
                 <div
                   style={{
