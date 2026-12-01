@@ -213,11 +213,6 @@ SUBSYSTEM_DEF(throwing)
 		if(T)
 			T.zFall(thrownthing)
 
-	if(!QDELETED(thrownthing) && isitem(thrownthing) && dist_travelled && !thrownthing.throwing)
-		var/turf/open/landing = thrownthing.loc
-		if(istype(landing) && !istype(landing, /turf/open/transparent/openspace))
-			new /obj/effect/temp_visual/item_land(landing)
-
 	qdel(src)
 
 /datum/thrownthing/proc/hit_atom(atom/A)
