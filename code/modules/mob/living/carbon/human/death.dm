@@ -68,6 +68,7 @@
 				record_round_statistic(STATS_SKELETONS_KILLED)
 			if(HAS_TRAIT(src, TRAIT_DNR))
 				record_round_statistic(STATS_DNR_KILLED)
+			GLOB.dream_omens_handler.handle_death(src)
 
 	if(client)
 		SSdroning.kill_droning(client)
