@@ -364,7 +364,7 @@
 	sound = 'sound/foley/bubb (1).ogg'
 	invocations = list("Wake the dream, consume what Is!") // differentiate from normal call dreamfiend
 	invocation_type = INVOCATION_SHOUT
-	cooldown_time = 10 MINUTES // twice normal call dreamfiend, plus it only starts once the fiend is gone
+	cooldown_time = 5 MINUTES // only starts once the fiend is gone. this is a once-per-fight spell.
 	spell_color = "#125a00"
 
 	primary_resource_type = SPELL_COST_DEVOTION
