@@ -302,9 +302,6 @@ GLOBAL_LIST_EMPTY(ritual_registry)
 	if(ispath(spell_path, /datum/action/cooldown/spell))
 		var/datum/action/cooldown/spell/action_miracle = spell_path
 		full_description = initial(action_miracle.mechanics_desc)
-	else if(ispath(spell_path, /obj/effect/proc_holder/spell))
-		var/obj/effect/proc_holder/spell/legacy_miracle = spell_path
-		full_description = initial(legacy_miracle.mechanics_desc)
 	else
 		return ""
 

@@ -226,12 +226,12 @@
 		recipe_html = temp_spell.generate_wiki_html(user)
 		qdel(temp_spell)
 
-	var/miracle_html = generate_miracle_granted_html(path)
-	if(miracle_html)
-		recipe_html += miracle_html
 	var/full_desc_html = generate_miracle_full_description_html(path)
 	if(full_desc_html)
 		recipe_html += full_desc_html
+	var/miracle_html = generate_miracle_granted_html(path)
+	if(miracle_html)
+		recipe_html += miracle_html
 
 	var/ritual_granted_html = generate_ritual_granted_html(path)
 	if(ritual_granted_html)
@@ -303,11 +303,6 @@
 	if(displayed)
 		s_damage = "<tr><th>Damage</th><td>[displayed]</td></tr>"
 
-	var/s_mechanics_desc = initial(S.mechanics_desc)
-	var/s_mechanics_html = ""
-	if(s_mechanics_desc)
-		s_mechanics_html = "<details><summary>Full Description</summary><br>[s_mechanics_desc]</details>"
-
 	var/html = {"
 		<h2>[s_name]</h2>
 		[s_desc ? "<div class='recipe-desc'>[s_desc]</div>" : ""]
@@ -320,7 +315,6 @@
 			<tr><th>Cooldown</th><td>[s_cooldown]s</td></tr>
 			<tr><th>Invocation Type</th><td>[s_invoc_label]</td></tr>
 		</table>
-		[s_mechanics_html]
 	"}
 	return html
 
