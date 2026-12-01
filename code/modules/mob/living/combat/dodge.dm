@@ -153,10 +153,26 @@
 	return TRUE
 
 // Helper to reminds all NPCs to start dodging in anticipation of a ranged attack.
-/mob/living/proc/telegraph_ranged_attack(windup, reaction_mult = 1)
+/mob/living/proc/notify_ranged_windup(windup, reaction_mult = 1)
 	for(var/mob/living/watcher in viewers(RANGED_EVADE_NOTICE_RANGE, src))
 		if(watcher != src)
 			SEND_SIGNAL(watcher, COMSIG_LIVING_RANGED_WINDUP_SEEN, src, windup, reaction_mult)
+
+/mob/living/proc/has_ranged_attack()
+	if(istype(get_active_held_item(), /obj/item/gun) || istype(get_inactive_held_item(), /obj/item/gun))
+		return TRUE
+	for(var/datum/action/cooldown/spell/spell in actions)
+		if(spell.is_ranged_attack)
+			return TRUE
+	return FALSE
+
+/mob/living/proc/npc_walk_step(turf/destination)
+	var/step_delay = max(cached_multiplicative_slowdown, world.tick_lag)
+	if(!Move(destination, get_dir(src, destination), DELAY_TO_GLIDE_SIZE(step_delay)))
+		return 0
+	if(ai_controller)
+		COOLDOWN_START(ai_controller, movement_cooldown, step_delay)
+	return step_delay
 
 /mob/proc/do_dodge(mob/user, turf/dodge_turf)
 	if(dodgecd)

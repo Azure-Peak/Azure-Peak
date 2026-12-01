@@ -13,7 +13,6 @@
 /mob/living/carbon/human/species/human/northern/target_dummy/after_creation()
 	..()
 	AddComponent(/datum/component/ai_aggro_system)
-	AddComponent(/datum/component/ranged_evasion)
 	real_name = "target dummy"
 	name = real_name
 	ADD_TRAIT(src, TRAIT_NOMOOD, TRAIT_GENERIC)

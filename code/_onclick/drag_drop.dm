@@ -311,8 +311,8 @@
 		charge_start_timeofday = REALTIMEOFDAY
 		sections = null //commented //From what I can tell, this used to be for the mouse icon changing per % of the cast.
 		goal = L.used_intent.get_chargetime() //How much charge to get in order to cast
-		if(L.used_intent.tranged)
-			L.telegraph_ranged_attack(goal, RANGED_EVADE_BOW_REACTION_MULT)
+		if(L.used_intent.tranged && istype(L.used_intent.masteritem, /obj/item/gun))
+			L.notify_ranged_windup(goal, RANGED_EVADE_BOW_REACTION_MULT)
 		part = 1
 		lastplayed = 0
 		doneset = 0

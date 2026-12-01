@@ -38,6 +38,7 @@
 		/datum/ai_planning_subtree/tree_climb,
 		/datum/ai_planning_subtree/tree_descend,
 		/datum/ai_planning_subtree/aggro_find_target,
+		/datum/ai_planning_subtree/ranged_weave,
 		/datum/ai_planning_subtree/stamina_disengage,
 		/datum/ai_planning_subtree/attack_obstacle_in_path,
 		/datum/ai_planning_subtree/leap_attack,
@@ -51,6 +52,7 @@
 	. = ..()
 	new_pawn.AddComponent(/datum/component/ai_inventory_manager)
 	new_pawn.AddComponent(/datum/component/combat_vocalizer)
+	new_pawn.AddComponent(/datum/component/ranged_evade)
 	force_cmode(new_pawn)
 
 /datum/ai_controller/human_npc/SelectBehaviors(delta_time)
@@ -65,6 +67,7 @@
 	var/mob/living/living_pawn = pawn
 	qdel(living_pawn.GetComponent(/datum/component/ai_inventory_manager))
 	qdel(living_pawn.GetComponent(/datum/component/combat_vocalizer))
+	qdel(living_pawn.GetComponent(/datum/component/ranged_evade))
 	return ..()
 
 /datum/ai_controller/human_npc/can_move()
@@ -104,6 +107,7 @@
 		/datum/ai_planning_subtree/tree_climb,
 		/datum/ai_planning_subtree/tree_descend,
 		/datum/ai_planning_subtree/aggro_find_target,
+		/datum/ai_planning_subtree/ranged_weave,
 		/datum/ai_planning_subtree/spell_rotation,
 		/datum/ai_planning_subtree/stamina_disengage,
 		/datum/ai_planning_subtree/attack_obstacle_in_path,
@@ -239,6 +243,7 @@
 		/datum/ai_planning_subtree/flee_target,
 		/datum/ai_planning_subtree/tree_climb,
 		/datum/ai_planning_subtree/aggro_find_target,
+		/datum/ai_planning_subtree/ranged_weave,
 		/datum/ai_planning_subtree/attack_obstacle_in_path,
 		/datum/ai_planning_subtree/spell_rotation,
 		/datum/ai_planning_subtree/stamina_disengage,
@@ -273,6 +278,7 @@
 	planning_subtrees = list(
 		/datum/ai_planning_subtree/generic_stand,
 		/datum/ai_planning_subtree/aggro_find_target,
+		/datum/ai_planning_subtree/ranged_weave,
 	)
 
 

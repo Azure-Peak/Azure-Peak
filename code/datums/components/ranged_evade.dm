@@ -1,20 +1,25 @@
-/datum/component/ranged_evasion
+/datum/component/ranged_evade
 	var/escaping_telegraph = FALSE
-	COOLDOWN_DECLARE(evade_lockout)
+	var/datum/weakref/weave_target_ref
+	var/weave_from = 0
+	var/weave_retry_at = 0
+	var/datum/weakref/last_shooter_ref
+	var/last_shot_at = 0
+	COOLDOWN_DECLARE(sidestep_cooldown)
 
-/datum/component/ranged_evasion/Initialize()
+/datum/component/ranged_evade/Initialize()
 	if(!isliving(parent))
 		return COMPONENT_INCOMPATIBLE
 
-/datum/component/ranged_evasion/RegisterWithParent()
+/datum/component/ranged_evade/RegisterWithParent()
 	RegisterSignal(parent, COMSIG_LIVING_RANGED_WINDUP_SEEN, PROC_REF(on_windup_seen))
 	RegisterSignal(parent, COMSIG_LIVING_PROJECTILE_INCOMING, PROC_REF(on_projectile_incoming))
-	RegisterSignal(parent, COMSIG_LIVING_TELEGRAPH_MARKED, PROC_REF(on_telegraph_marked))
+	RegisterSignal(parent, COMSIG_LIVING_TELEGRAPH_UNDER, PROC_REF(on_telegraph_under))
 
-/datum/component/ranged_evasion/UnregisterFromParent()
-	UnregisterSignal(parent, list(COMSIG_LIVING_RANGED_WINDUP_SEEN, COMSIG_LIVING_PROJECTILE_INCOMING, COMSIG_LIVING_TELEGRAPH_MARKED))
+/datum/component/ranged_evade/UnregisterFromParent()
+	UnregisterSignal(parent, list(COMSIG_LIVING_RANGED_WINDUP_SEEN, COMSIG_LIVING_PROJECTILE_INCOMING, COMSIG_LIVING_TELEGRAPH_UNDER))
 
-/datum/component/ranged_evasion/proc/on_telegraph_marked(mob/living/source, obj/effect/temp_visual/telegraph/marker)
+/datum/component/ranged_evade/proc/on_telegraph_under(mob/living/source, obj/effect/temp_visual/telegraph/telegraph)
 	SIGNAL_HANDLER
 	if(escaping_telegraph)
 		return
@@ -27,7 +32,7 @@
 	AI_THINK(source, "EVADE: standing in a telegraph, moving in [react_in * 0.1]s")
 	addtimer(CALLBACK(src, PROC_REF(escape_telegraph), RANGED_EVADE_TELEGRAPH_ESCAPE_STEPS), react_in)
 
-/datum/component/ranged_evasion/proc/escape_telegraph(steps_left)
+/datum/component/ranged_evade/proc/escape_telegraph(steps_left)
 	var/mob/living/source = parent
 	if(!is_telegraphed(get_turf(source)))
 		finish_telegraph_escape(source, "clear of the telegraph")
@@ -49,7 +54,7 @@
 		return
 	addtimer(CALLBACK(src, PROC_REF(escape_telegraph), steps_left - 1), step_delay)
 
-/datum/component/ranged_evasion/proc/finish_telegraph_escape(mob/living/source, outcome)
+/datum/component/ranged_evade/proc/finish_telegraph_escape(mob/living/source, outcome)
 	escaping_telegraph = FALSE
 	AI_THINK(source, "EVADE: [outcome]")
 	var/datum/ai_controller/controller = source.ai_controller
@@ -59,7 +64,7 @@
 	if(current_target)
 		source.face_atom(current_target)
 
-/datum/component/ranged_evasion/proc/find_telegraph_escape(mob/living/source)
+/datum/component/ranged_evade/proc/find_telegraph_escape(mob/living/source)
 	var/turf/start = get_turf(source)
 	var/list/came_from = list()
 	came_from[start] = start
@@ -80,10 +85,10 @@
 		frontier = next_frontier
 	return null
 
-/datum/component/ranged_evasion/proc/is_telegraphed(turf/check_turf)
+/datum/component/ranged_evade/proc/is_telegraphed(turf/check_turf)
 	return check_turf && (locate(/obj/effect/temp_visual/telegraph) in check_turf)
 
-/datum/component/ranged_evasion/proc/on_windup_seen(mob/living/source, mob/living/shooter, windup, reaction_mult)
+/datum/component/ranged_evade/proc/on_windup_seen(mob/living/source, mob/living/shooter, windup, reaction_mult)
 	SIGNAL_HANDLER
 	var/blocker = evasion_blocker(source, shooter)
 	if(blocker)
@@ -99,41 +104,55 @@
 	controller.set_blackboard_key(BB_EVADE_UNTIL, world.time + windup + RANGED_EVADE_WINDOW_MARGIN)
 	var/react_in = reaction_time(source) * reaction_mult
 	if(react_in >= windup)
-		AI_THINK(source, "EVADE: [shooter]'s [windup * 0.1]s windup is over before we read it ([react_in * 0.1]s)")
+		controller.clear_blackboard_key(BB_EVADE_REACT_AT)
+		AI_THINK(source, "EVADE: too slow for [shooter]'s windup ([react_in * 0.1]s vs [windup * 0.1]s)")
 		return
-	var/juke_in = rand(react_in, max(react_in, round(windup)))
 	controller.set_blackboard_key(BB_EVADE_REACT_AT, world.time + react_in)
-	AI_THINK(source, "EVADE: saw [shooter] wind up for [windup * 0.1]s, juking in [juke_in * 0.1]s")
-	addtimer(CALLBACK(src, PROC_REF(anticipate_windup), WEAKREF(shooter), rand(1, RANGED_EVADE_JUKE_STEPS_MAX)), juke_in)
+	AI_THINK(source, "EVADE: saw [shooter] windup ([windup * 0.1]s), reacting in [react_in * 0.1]s")
 
-/datum/component/ranged_evasion/proc/anticipate_windup(datum/weakref/shooter_ref, steps_left)
-	var/mob/living/source = parent
-	var/mob/living/shooter = shooter_ref.resolve()
-	if(QDELETED(shooter))
-		return
-	var/blocker = evasion_blocker(source, shooter)
+/datum/component/ranged_evade/proc/weave_ready(mob/living/source, mob/living/target)
+	if(body_blocker(source))
+		return FALSE
+	var/mob/living/noticed_target = weave_target_ref?.resolve()
+	var/blocker = weave_blocker(source, target, noticed_target == target)
 	if(blocker)
-		AI_THINK(source, "EVADE: couldn't move off [shooter]'s aim ([blocker])")
-		return
-	if(!COOLDOWN_FINISHED(src, evade_lockout))
-		AI_THINK(source, "EVADE: couldn't move off [shooter]'s aim (recovering)")
-		return
-	var/turf/destination = find_evade_turf(source, get_turf(shooter), Get_Angle(shooter, source), must_clear = FALSE)
-	if(!destination)
-		AI_THINK(source, "EVADE: nowhere to move off [shooter]'s aim")
-		return
-	var/step_delay = evade_step(source, destination, shooter, 0, face_back = steps_left <= 1)
-	if(!step_delay)
-		return
-	AI_THINK(source, "EVADE: juked off [shooter]'s aim, [steps_left - 1] more")
-	if(steps_left > 1)
-		addtimer(CALLBACK(src, PROC_REF(anticipate_windup), shooter_ref, steps_left - 1), step_delay + rand(0, RANGED_EVADE_JUKE_PAUSE_MAX))
+		if(noticed_target)
+			AI_THINK(source, "WEAVE: stopped ([blocker])")
+			weave_target_ref = null
+		return FALSE
+	if(noticed_target != target)
+		if(world.time < weave_retry_at)
+			return FALSE
+		var/chance = notice_chance(source, target)
+		if(!prob(chance))
+			weave_retry_at = world.time + RANGED_WEAVE_NOTICE_RETRY
+			AI_THINK(source, "WEAVE: didn't notice [target] ([chance]%)")
+			return FALSE
+		weave_target_ref = WEAKREF(target)
+		weave_from = world.time + reaction_time(source)
+		AI_THINK(source, "WEAVE: noticed [target], starting in [(weave_from - world.time) * 0.1]s")
+	return world.time >= weave_from
 
-/datum/component/ranged_evasion/proc/on_projectile_incoming(mob/living/source, obj/projectile/incoming)
+/datum/component/ranged_evade/proc/weave_blocker(mob/living/source, mob/living/target, already_noticed)
+	if(!isliving(target) || target.stat == DEAD)
+		return "no target"
+	if(get_dist(source, target) < RANGED_WEAVE_MIN_DIST)
+		return "too close"
+	if(!can_see(source, target, RANGED_EVADE_NOTICE_RANGE))
+		return "out of sight"
+	if(!already_noticed && target.InCone(source, turn(source.dir, 180)))
+		return "out of sight"
+	if(!target.has_ranged_attack() && !(last_shooter_ref?.resolve() == target && world.time < last_shot_at + RANGED_WEAVE_SHOT_MEMORY))
+		return "no ranged attack"
+	return null
+
+/datum/component/ranged_evade/proc/on_projectile_incoming(mob/living/source, obj/projectile/incoming)
 	SIGNAL_HANDLER
 	var/mob/living/shooter = incoming.firer
 	if(!isliving(shooter))
 		return
+	last_shooter_ref = WEAKREF(shooter)
+	last_shot_at = world.time
 	var/blocker = evasion_blocker(source, shooter)
 	if(blocker)
 		AI_THINK(source, "EVADE: ignored [incoming] ([blocker])")
@@ -154,7 +173,7 @@
 	AI_THINK(source, "EVADE: [incoming] lands in [impact_in * 0.1]s, stepping in [step_in * 0.1]s")
 	addtimer(CALLBACK(src, PROC_REF(sidestep_projectile), WEAKREF(incoming), WEAKREF(shooter), get_turf(incoming), incoming.Angle), step_in)
 
-/datum/component/ranged_evasion/proc/sidestep_projectile(datum/weakref/incoming_ref, datum/weakref/shooter_ref, turf/origin, angle)
+/datum/component/ranged_evade/proc/sidestep_projectile(datum/weakref/incoming_ref, datum/weakref/shooter_ref, turf/origin, angle)
 	var/mob/living/source = parent
 	var/obj/projectile/incoming = incoming_ref.resolve()
 	var/mob/living/shooter = shooter_ref.resolve()
@@ -164,30 +183,29 @@
 	if(blocker)
 		AI_THINK(source, "EVADE: couldn't step from [incoming] ([blocker])")
 		return
-	if(!COOLDOWN_FINISHED(src, evade_lockout))
-		AI_THINK(source, "EVADE: couldn't step from [incoming] (recovering)")
+	if(!COOLDOWN_FINISHED(src, sidestep_cooldown))
+		AI_THINK(source, "EVADE: couldn't step from [incoming] (on cooldown)")
 		return
 	var/turf/destination = find_evade_turf(source, origin, angle)
 	if(!destination)
-		AI_THINK(source, "EVADE: nowhere off [incoming]'s line")
+		AI_THINK(source, "EVADE: no turf off [incoming]'s line")
 		return
-	if(evade_step(source, destination, shooter, RANGED_EVADE_RECOVERY))
+	if(evade_step(source, destination, shooter, RANGED_EVADE_SIDESTEP_COOLDOWN))
 		AI_THINK(source, "EVADE: stepped off [incoming]'s line")
 
-/datum/component/ranged_evasion/proc/evade_step(mob/living/source, turf/destination, atom/threat, lockout, face_back = TRUE)
-	var/step_delay = max(source.cached_multiplicative_slowdown, world.tick_lag)
-	if(!source.Move(destination, get_dir(source, destination), DELAY_TO_GLIDE_SIZE(step_delay)))
+/datum/component/ranged_evade/proc/evade_step(mob/living/source, turf/destination, atom/threat, lockout, face_back = TRUE)
+	var/step_delay = source.npc_walk_step(destination)
+	if(!step_delay)
 		return 0
-	COOLDOWN_START(source.ai_controller, movement_cooldown, step_delay)
-	COOLDOWN_START(src, evade_lockout, max(lockout, step_delay))
+	COOLDOWN_START(src, sidestep_cooldown, max(lockout, step_delay))
 	if(face_back)
 		addtimer(CALLBACK(source, TYPE_PROC_REF(/atom, face_atom), threat), step_delay)
 	return step_delay
 
-/datum/component/ranged_evasion/proc/find_evade_turf(mob/living/source, turf/origin, angle, must_clear = TRUE)
+/datum/component/ranged_evade/proc/find_evade_turf(mob/living/source, turf/origin, angle)
 	var/along_x = sin(angle)
 	var/along_y = cos(angle)
-	var/clearance = must_clear ? 0.5 * (abs(along_x) + abs(along_y)) : 0
+	var/clearance = 0.5 * (abs(along_x) + abs(along_y))
 	var/list/safe = list()
 	for(var/step_dir in GLOB.cardinals)
 		var/turf/candidate = get_step(source, step_dir)
@@ -199,12 +217,12 @@
 		return null
 	return pick(safe)
 
-/datum/component/ranged_evasion/proc/is_watching(mob/living/source, mob/living/shooter)
+/datum/component/ranged_evade/proc/is_watching(mob/living/source, mob/living/shooter)
 	var/datum/ai_controller/controller = source.ai_controller
 	return controller.blackboard[BB_EVADE_SHOOTER] == shooter && world.time < controller.blackboard[BB_EVADE_UNTIL]
 
-/datum/component/ranged_evasion/proc/notice_chance(mob/living/source, mob/living/shooter)
-	var/chance = RANGED_EVADE_NOTICE_BASE + (source.STAPER - AI_PER_BASELINE) * RANGED_EVADE_NOTICE_PER_PER
+/datum/component/ranged_evade/proc/notice_chance(mob/living/source, mob/living/shooter)
+	var/chance = RANGED_EVADE_NOTICE_BASE + (source.STAPER - AI_PER_BASELINE) * RANGED_EVADE_NOTICE_PER_STAT_POINT
 	var/facing = source.dir
 	if(!(get_dir(source, shooter) in list(facing, turn(facing, 45), turn(facing, -45))))
 		chance -= RANGED_EVADE_NOTICE_PERIPHERAL
@@ -215,15 +233,15 @@
 				chance -= RANGED_EVADE_NOTICE_PER_ENEMY
 	return clamp(chance, RANGED_EVADE_NOTICE_MIN, RANGED_EVADE_NOTICE_MAX)
 
-/datum/component/ranged_evasion/proc/reaction_time(mob/living/source)
+/datum/component/ranged_evade/proc/reaction_time(mob/living/source)
 	return max(RANGED_NPC_REACTION_TIME_MIN, RANGED_NPC_REACTION_TIME_BASE - round((source.STAPER + source.STAINT) / RANGED_NPC_REACTION_PER_STAT_POINT)) + rand(0, RANGED_NPC_REACTION_JITTER)
 
-/datum/component/ranged_evasion/proc/evasion_blocker(mob/living/source, mob/living/shooter)
+/datum/component/ranged_evade/proc/evasion_blocker(mob/living/source, mob/living/shooter)
 	var/blocker = body_blocker(source)
 	if(blocker)
 		return blocker
 	if(shooter == source)
-		return "inactive"
+		return "self"
 	if(shooter.InCone(source, turn(source.dir, 180)) || !can_see(source, shooter, RANGED_EVADE_NOTICE_RANGE))
 		return "out of sight"
 	if(!source.npc_detect_sneak(shooter))
@@ -237,7 +255,7 @@
 		return "in melee"
 	return null
 
-/datum/component/ranged_evasion/proc/body_blocker(mob/living/source)
+/datum/component/ranged_evade/proc/body_blocker(mob/living/source)
 	var/datum/ai_controller/controller = source.ai_controller
 	if(!controller || source.client || source.stat != CONSCIOUS)
 		return "inactive"
@@ -246,7 +264,7 @@
 	if(world.time < controller.blackboard[BB_NPC_INPUT_FREE_AT] || world.time < controller.blackboard[BB_ABILITY_COMMITTED_UNTIL])
 		return "mid action"
 	if(world.time < controller.blackboard[BB_THROW_WINDUP_UNTIL] || world.time < controller.blackboard[BB_ARCHER_NPC_NEXT_SHOT])
-		return "drawing"
+		return "own windup"
 	if(!controller.can_move() || source.pulledby || source.pulling || !(source.mobility_flags & MOBILITY_STAND))
 		return "can't move"
 	return null

@@ -50,9 +50,9 @@
 /// From /mob/proc/get_status_tab_items(): (list/items)
 #define COMSIG_MOB_GET_STATUS_TAB_ITEMS "mob_get_status_tab_items"
 
-/// From /mob/living/proc/telegraph_ranged_attack() to each mob that can see the shooter: (mob/living/shooter, windup, reaction_mult)
+/// From /mob/living/proc/notify_ranged_windup() to each mob that can see the shooter: (mob/living/shooter, windup, reaction_mult)
 #define COMSIG_LIVING_RANGED_WINDUP_SEEN "living_ranged_windup_seen"
 /// From /obj/projectile/proc/fire() to living mobs on the aimed turf: (obj/projectile/incoming)
 #define COMSIG_LIVING_PROJECTILE_INCOMING "living_projectile_incoming"
-/// From /obj/effect/temp_visual/telegraph/Initialize() to living mobs on the marked turf: (obj/effect/temp_visual/telegraph/marker)
-#define COMSIG_LIVING_TELEGRAPH_MARKED "living_telegraph_marked"
+/// From /obj/effect/temp_visual/telegraph/Initialize() to living mobs on its turf: (obj/effect/temp_visual/telegraph/telegraph)
+#define COMSIG_LIVING_TELEGRAPH_UNDER "living_telegraph_under"
