@@ -175,5 +175,5 @@
 	var/list/mode = modes[current_mode]
 	projectile_type = (mode["proj"] || projectile_type)
 	projectile_type_arc = (mode["proj_arc"] || projectile_type_arc)
-	projectiles_per_fire = (mode["per_fire"] || projectiles_per_fire)
-	arc_mode = (mode["arc"] || arc_mode)
+	projectiles_per_fire = (("per_fire" in mode) ? mode["per_fire"] : projectiles_per_fire)
+	arc_mode = (("arc" in mode) ? mode["arc"] : arc_mode)

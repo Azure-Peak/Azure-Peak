@@ -1,0 +1,4 @@
+author: "FreeStylaLT"
+delete-after: True
+changes:
+  - qol: "Slowdown status effect tweaked to be less overt."

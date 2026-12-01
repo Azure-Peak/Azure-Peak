@@ -5,6 +5,9 @@
 	custom_text = "Grants prestidigitation and arcyne trait if not already present. Also grants utility points: mages and non-mage classes with no combat traits (Medium / Heavy Armor Training, Dodge Expert, Critical Resistance, Thick Blooded, Painless or Enduring) get 4, nonmages with combat traits get 1."
 	added_skills = list(list(/datum/skill/magic/arcane, 1, 6), list(/datum/skill/misc/reading, 1, 6))
 
+/mob/living/carbon/human/proc/has_combat_trait()
+	return HAS_TRAIT(src, TRAIT_MEDIUMARMOR) || HAS_TRAIT(src, TRAIT_HEAVYARMOR) || HAS_TRAIT(src, TRAIT_DODGEEXPERT) || HAS_TRAIT(src, TRAIT_CRITICAL_RESISTANCE) || HAS_TRAIT(src, TRAIT_BLOOD_RESISTANCE) || HAS_TRAIT(src, TRAIT_NOPAIN) || HAS_TRAIT(src, TRAIT_NOPAINSTUN)
+
 /datum/virtue/combat/magical_potential/apply_to_human(mob/living/carbon/human/recipient)
 	var/was_mage = recipient.get_skill_level(/datum/skill/magic/arcane) > 0
 	if (!was_mage)
@@ -17,7 +20,7 @@
 	if(!recipient.mind)
 		return
 	var/amount = 4
-	if(!was_mage && (HAS_TRAIT(recipient, TRAIT_MEDIUMARMOR) || HAS_TRAIT(recipient, TRAIT_HEAVYARMOR) || HAS_TRAIT(recipient, TRAIT_DODGEEXPERT) || HAS_TRAIT(recipient, TRAIT_CRITICAL_RESISTANCE) || HAS_TRAIT(recipient, TRAIT_BLOOD_RESISTANCE) || HAS_TRAIT(recipient, TRAIT_NOPAIN) || HAS_TRAIT(recipient, TRAIT_NOPAINSTUN)))
+	if(!was_mage && recipient.has_combat_trait())
 		amount = 1
 	if(!LAZYLEN(recipient.mind.mage_aspect_config))
 		recipient.mind.setup_mage_aspects(list("mastery" = FALSE, "major" = 0, "minor" = 0, "utilities" = 0), grant_attunement = FALSE)

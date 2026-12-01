@@ -1,0 +1,61 @@
+2026-12-01:
+  BobProductive:
+  - rscadd: Adds an engineering recipe for climbing gear
+  JustSomeGal:
+  - rscadd: Inquisition ears now must be in-hand to be toggled on/off and send a message
+      to all in sight similar to SCOMstones
+  KatTheFox:
+  - bugfix: Bishop can now cast all their spells, regardless of what amulet type they're
+      wearing.
+  - rscadd: Reworked the entire Painted Path miracleset.
+  - rscadd: Added several new Painter rituals.
+  - balance: Maris are now slightly less bad. Still worse than templar-monks proper,
+      but they should be better at defending the painters now.
+  - bugfix: Fixed SSMapping antag retainer tracking.
+  - bugfix: Fixed a runtime involving dropdel arrows.
+  - bugfix: Fixed a runtime involving resetting spell cooldowns.
+  - bugfix: Fixed a runtime involving simplemobs trying to climb walls.
+  - bugfix: Moving between different types of water - for example, different directions
+      of flowing water or deep/shallow variants of water - will no longer splash loudly.
+  - bugfix: Arc mode swapping altmodes can now turn arc mode off, not just on. This
+      means wyrmfire works properly again, mostly.
+  Quinalion:
+  - bugfix: Jumps target the selected tile instead of the object clicked.
+  - sound: Jumps use a surface-appropriate landing sound on wooden tables, rails and
+      pipes.
+  - rscadd: Wielded scythes can reap multiple nearby crops with the Reap intent.
+  Rinne:
+  - bugfix: Fixed wolf whistling being broken on female voicepacks
+  Ryan180602:
+  - rscadd: You can use multiple languages in writing using `,languageprefix(text)`.
+  WeNeedMorePhoron:
+  - rscadd: Feinting someone channelling a yellow / red spell guarantee a vulnerable
+      + cancel. This also applies to ferramantic / telegraphed strikes like Macebearer
+      or Ferramantic attacks.
+  - rscadd: Ashes now give a 30 seconds gated message in chat if you scatter them.
+      Eggs also have their message gated. Also changed the grammar of the sentences.
+  - rscadd: Fortune now improves chances of getting good fishes while fishing
+  - rscadd: Restored statpanel's stat explanation made by reen
+  - rscadd: You get a parcel flavored screen alert instead of a letter flavored alert
+      when you receive an estate sack from your estates, preventing you from mistakenly
+      thinking you're popular with the ladies
+  - rscadd: Optimized estates package sending.
+  - rscadd: Food no longer rot inside master of mails.
+  awwlie:
+  - rscadd: estoc now has the piercing_lunge as its special
+  - bugfix: fixed up the intent icon_states of the estoc and created a new "thrust"
+      icon.
+  changelingonberry:
+  - bugfix: Inquisitor gets their missing novice holy skill
+  dopamiin0:
+  - bugfix: gives a donator access to their item
+  - rscadd: lets them wear it where they want to
+  radarseas:
+  - bugfix: Psytomb entry monks can actually cast now
+  - balance: Psytomb entry monks have no starves anymore or melee-caster AI to fix
+      them making a hundred footstep noises while casting or breaking stuff. The Naledian
+      monks inside that cast and teleport are unchanged.
+  - rscadd: Added and adjusted the end-of-round scores + stats a bit. Most notably
+      god scores are a lot more evened out and lore-accurate to a degree.
+  - rscadd: Added one extra say line to the Xylix's fortune. Because I can.
+  - bugfix: Zizo no longer misleadingly lies about lux extractions being clergy killed

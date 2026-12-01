@@ -28,6 +28,7 @@
 	freeze_cast = FALSE
 	track_target = TRUE
 	damage_structures = FALSE
+	windup_breakable = FALSE
 
 	telegraph_type = /obj/effect/temp_visual/telegraph/primordial/fire
 	telegraph_sound = list('sound/magic/fireball.ogg')
