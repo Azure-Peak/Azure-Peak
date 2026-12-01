@@ -1340,6 +1340,11 @@
 	path = /obj/item/clothing/mask/rogue/lordmask/naledi/radiant
 	ckeywhitelist = list("mystoganzi", "nooriginality")
 
+/datum/loadout_item/donator/norgi_radiantmask_kit
+	name = "Donator Kit - Radiant Naledian Mask"
+	path = /obj/item/enchantingkit/donator_norgi_mask
+	ckeywhitelist = list("nooriginality")
+
 /datum/loadout_item/donator/lief_ring
 	name = "Donator Item - Blortz Incrusted Blacksteel Ring"
 	path = /obj/item/clothing/ring/lief_ring

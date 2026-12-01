@@ -1855,3 +1855,12 @@
 	)
 	result_item = null
 	custom_name = TRUE
+
+/obj/item/enchantingkit/donator_norgi_mask
+	name = "'Radiant Naledian Mask' morphing elixir"
+	desc = "A small container of special morphing dust, perfect to make a specific item. It can be used to alter the appearance of a Naledian mask."
+	target_items = list(
+		/obj/item/clothing/mask/rogue/lordmask/naledi			= /obj/item/clothing/mask/rogue/lordmask/naledi/radiant
+	)
+	result_item = null
+	custom_name = TRUE
