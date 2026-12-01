@@ -5432,17 +5432,17 @@
 	var/leaf_season = FLORA_SEASON_SPRING
 	var/has_leaf_overlay = TRUE
 
-/obj/item/clothing/head/hooded/rainhood/leaf/apply_flora_season(season)
+/obj/item/clothing/head/hooded/rainhood/leaf/proc/apply_flora_season(season)
 	if(!has_leaf_overlay)
 		return
 	update_icon()
 
-/obj/item/clothing/head/hooded/rainhood/leaf/register_seasonal_flora(mapload)
+/obj/item/clothing/head/hooded/rainhood/leaf/proc/register_seasonal_flora(mapload)
 	GLOB.seasonal_flora_objs |= src
 	if(!mapload)
 		apply_flora_season(SSseason.get_target_flora_season())
 
-/obj/item/clothing/head/hooded/rainhood/leaf/refresh_leaf_icon()
+/obj/item/clothing/head/hooded/rainhood/leaf/proc/refresh_leaf_icon()
 	icon_state = "leaf_hood_[leaf_season]"
 	update_icon()
 
@@ -5472,6 +5472,7 @@
 	icon = 'icons/obj/items/donor_weapons.dmi'
 	icon_state = "norgi_siegebow0"
 	item_state = "norgi_siegebow"
+	hasloadedsprite = TRUE
 
 /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/decorated
 	name = "decorated crossbow"
@@ -5479,6 +5480,7 @@
 	icon = 'icons/obj/items/donor_weapons.dmi'
 	icon_state = "norgi_crossbow0"
 	item_state = "norgi_crossbow"
+	hasloadedsprite = TRUE
 
 /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/slurbow/decorated
 	name = "decorated slurbow"
