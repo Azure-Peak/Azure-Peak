@@ -1,7 +1,6 @@
 /datum/action/cooldown/spell/ink_presence
 	name = "Depth Stride"
 	desc = "Start leaving paint trails as you move. You and those with paint affinity are sped up and regain a smidge of nutrition for touching trails, everyone else touching the trail is slowed."
-	mechanics_desc = "While Depth Stride is active, you leave Abyssal paint trails as you move. You and people with Paint Affinity move faster and regain some nutrition when they cross a trail; other creatures are slowed. Holy skill does not strengthen the effect."
 	button_icon = 'icons/mob/actions/abyssormiracles.dmi'
 	background_icon = 'icons/mob/actions/abyssormiracles.dmi'
 	button_icon_state = "paint"
@@ -36,7 +35,6 @@
 /datum/action/cooldown/spell/paint_blessing
 	name = "Paint Attunement"
 	desc = "Conduct a lengthy attunement miracle to bind an ally to your paint trails. Targets cannot move during the ritual. Casting without a direct target allows you to manage or revoke existing blessings."
-	mechanics_desc = "Attuning an ally takes 1 second, and moving interrupts the cast. The target gains Paint Affinity, allowing them to safely use Abyssal paint trails. You can maintain 1 attunement at Novice or Apprentice, 2 at Journeyman, 3 at Expert or Master, and 4 at Legendary. Casting without a valid target opens a menu to remove an existing attunement. Attunements end if you lose this Miracle."
 	button_icon = 'icons/mob/actions/abyssormiracles.dmi'
 	background_icon = 'icons/mob/actions/abyssormiracles.dmi'
 	button_icon_state = "paint_bless"
@@ -157,7 +155,6 @@
 /datum/action/cooldown/spell/umbral_viscosity
 	name = "Umbral Coating"
 	desc = "Infuse your active weapon with a heavy, abyssal paint. Strikes against mindless beasts deal devastating damage. Conscious targets take minimal damage but bleed paint trails. If cast with an empty hand, shapes the paint into a short-lived bow preloaded with a single paint arrow."
-	mechanics_desc = "Coats the weapon in your active hand with Umbral Coating. Its next eligible strikes deal extra damage to mindless targets and leave Abyssal paint trails when they hit conscious targets. If that hand is empty, the spell creates a volatile short bow with one paint arrow. Holy skill does not improve the effect."
 	button_icon = 'icons/mob/actions/abyssormiracles.dmi'
 	background_icon = 'icons/mob/actions/abyssormiracles.dmi'
 	button_icon_state = "paint_blade"
@@ -222,7 +219,6 @@
 /datum/action/cooldown/spell/transmute_ink
 	name = "Purifying Wave"
 	desc = "Purify nearby abyssal paint trails within your immediate surroundings, turning them into healing trails for the attuned. The more paint affected (up to 10), the longer the cooldown. If you pull targets, those attuned will get healed in your stead. If you use a paint brush staff, you can heal via pulling regardless."
-	mechanics_desc = "Turns Abyssal paint trails within 4 tiles into healing trails for 15 seconds. Each trail adds 8% to the spell's cooldown, up to twice its normal cooldown. The trails heal you or people with Paint Affinity. Pulling someone instead sends the healing to attuned targets; an Abyssal Staff lets you heal them while pulling. Holy skill does not improve this Miracle."
 	button_icon = 'icons/mob/actions/abyssormiracles.dmi'
 	background_icon = 'icons/mob/actions/abyssormiracles.dmi'
 	button_icon_state = "paint_heal"
@@ -286,7 +282,6 @@
 /datum/action/cooldown/spell/recharge_pylon
 	name = "Umbral Replenishment"
 	desc = "Channel your devotion into a depleted pylon, restoring its current infusion reservoirs up to half capacity. Can only be performed once per unique infusion cycle."
-	mechanics_desc = "After a 1.5-second channel, recharges a painted Dream Pylon within reach, restoring its infusion stores up to half capacity. A pylon can only be recharged this way once per infusion cycle."
 	button_icon = 'icons/mob/actions/abyssormiracles.dmi'
 	background_icon = 'icons/mob/actions/abyssormiracles.dmi'
 	button_icon_state = "paint_infusion"
