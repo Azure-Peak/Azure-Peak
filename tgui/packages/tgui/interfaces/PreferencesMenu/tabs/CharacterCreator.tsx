@@ -20,20 +20,12 @@ import { SubtabPolitics } from './CharacterCreator/subtabs/Politics';
 import { SubtabVillain } from './CharacterCreator/subtabs/Villains';
 
 enum Subtab {
-<<<<<<< HEAD
   IDENTITY = 0,
   APPEARANCE = 1,
   DESCRIPTORS = 2,
   CLASS = 3,
   VILLAIN = 4,
   POLITICS = 5,
-=======
-  IDENTITY = 'identity',
-  APPEARANCE = 'appearance',
-  DESCRIPTORS = 'descriptors',
-  CLASS = 'class',
-  VILLAIN = 'villain',
->>>>>>> ac803b0f68 (Optimize the class menu)
 }
 
 export const CharacterCreator = () => {

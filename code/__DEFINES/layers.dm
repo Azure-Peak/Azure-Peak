@@ -21,9 +21,9 @@
 #define GAME_PLANE_LOWER -7
 #define GAME_PLANE -6
 #define GAME_PLANE_FOV_HIDDEN -5
-#define GAME_PLANE_UPPER_TRANSPARENT -4 // Used to make various objects on the UPPER plane transparent
+#define GAME_PLANE_UPPER_TRANSPARENT -3 // Used to make various objects on the UPPER plane transparent
 #define GAME_PLANE_UPPER_TRANSPARENT_RENDER_TARGET "*canopy_hole"
-#define GAME_PLANE_UPPER -3
+#define GAME_PLANE_UPPER -4
 #define GAME_PLANE_HIGHEST -2
 #define WEATHER_EFFECT_PLANE -1
 #define BLACKNESS_PLANE 0
