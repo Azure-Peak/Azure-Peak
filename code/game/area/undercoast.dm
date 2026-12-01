@@ -49,6 +49,7 @@
 	droning_sound_dusk = null
 	droning_sound_night = null
 	ceiling_protected = TRUE
+	dungeon_area = TRUE
 	deathsight_message = "a dark cave where Abyssor's dream echoes"
 	detail_text = DETAIL_TEXT_TEMPLE_SHATTERED_GOD
 
@@ -61,6 +62,7 @@
 	droning_sound_dusk = null
 	droning_sound_night = null
 	ceiling_protected = TRUE
+	dungeon_area = TRUE
 	deathsight_message = "a dark cave where Abyssor's dream echoes"
 	detail_text = DETAIL_TEXT_ORC_RUIN
 
@@ -73,6 +75,7 @@
 	droning_sound_dusk = null
 	droning_sound_night = null
 	ceiling_protected = TRUE
+	dungeon_area = TRUE
 	deathsight_message = "a twisted collection of cages and cells"
 	detail_text = DETAIL_TEXT_MENAGERIE
 
@@ -85,5 +88,6 @@
 	droning_sound_dusk = null
 	droning_sound_night = null
 	ceiling_protected = TRUE
+	dungeon_area = TRUE
 	deathsight_message = "a twisted collection of cages and cells"
 	detail_text = DETAIL_TEXT_MENAGERIE_DEEP
