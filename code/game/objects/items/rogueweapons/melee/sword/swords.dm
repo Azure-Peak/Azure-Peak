@@ -2514,7 +2514,7 @@
 
 /obj/item/rogueweapon/sword/long/judgement/instakill/ComponentInitialize()
 	. = ..()
-	AddComponent(/datum/component/ignitable/fluff)
+	AddComponent(/datum/component/ignitable/fluff/lightbringer)
 
 #undef LONGSWORD_STOCK_INTENTS
 #undef LONGSWORD_STOCK_GRIPPED_INTENTS
