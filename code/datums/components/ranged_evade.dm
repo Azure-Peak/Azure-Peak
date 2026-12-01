@@ -190,8 +190,9 @@
 	if(!destination)
 		AI_THINK(source, "EVADE: no turf off [incoming]'s line")
 		return
-	if(evade_step(source, destination, shooter, RANGED_EVADE_SIDESTEP_COOLDOWN))
-		AI_THINK(source, "EVADE: stepped off [incoming]'s line")
+	if(!evade_step(source, destination, shooter, RANGED_EVADE_SIDESTEP_COOLDOWN))
+		return
+	AI_THINK(source, "EVADE: stepped off [incoming]'s line")
 
 /datum/component/ranged_evade/proc/evade_step(mob/living/source, turf/destination, atom/threat, lockout, face_back = TRUE)
 	var/step_delay = source.npc_walk_step(destination)
