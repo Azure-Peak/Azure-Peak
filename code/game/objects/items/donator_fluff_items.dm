@@ -5369,7 +5369,7 @@
 // No_Originality
 /obj/item/clothing/cloak/raincloak/leaf
 	name = "leafed shroud"
-	desc = "A shoulderable tapestry of leaves, branches and mud.""
+	desc = "A shoulderable tapestry of leaves, branches and mud."
 	icon_state = "leaf_cloak_spring" // Meant to be the unseen base. Original sprite's used with permission from the original owner, ZoeTheOrc.
 	item_state = "leaf_cloak_spring" // A little rough, but the eventual idea (if possible) is to make this automatically change
 	icon = 'icons/clothing/donor_clothes.dmi'
