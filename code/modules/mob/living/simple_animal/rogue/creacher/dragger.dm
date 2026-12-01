@@ -99,5 +99,6 @@
 	hitsound = list('sound/combat/hits/bladed/genchop (1).ogg', 'sound/combat/hits/bladed/genchop (2).ogg', 'sound/combat/hits/bladed/genchop (3).ogg')
 	chargetime = 0
 	penfactor = PEN_NONE
+	item_d_type = "slash"
 	swingdelay = 3
 	clickcd = DRAGGER_ATTACK_SPEED

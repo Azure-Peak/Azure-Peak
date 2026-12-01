@@ -172,6 +172,7 @@
 	animname = "stab"
 	hitsound = 'sound/combat/rend_hit.ogg'
 	penfactor = PEN_BSTEEL
+	item_d_type = "stab"
 	candodge = TRUE
 	canparry = TRUE
 	miss_text = "thrusts its antlers wildly!"

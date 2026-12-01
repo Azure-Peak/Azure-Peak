@@ -28,4 +28,5 @@
 	blade_class = BCLASS_CHOP
 	chargetime = 20
 	penfactor = PEN_NONE
+	item_d_type = "slash"
 	swingdelay = 3
