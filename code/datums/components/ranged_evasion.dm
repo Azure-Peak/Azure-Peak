@@ -1,8 +1,6 @@
 /datum/component/ranged_evasion
-	var/list/recent_incoming = list()
-	var/list/barrage = list()
+	var/escaping_telegraph = FALSE
 	COOLDOWN_DECLARE(evade_lockout)
-	COOLDOWN_DECLARE(overwhelmed)
 
 /datum/component/ranged_evasion/Initialize()
 	if(!isliving(parent))
@@ -11,9 +9,79 @@
 /datum/component/ranged_evasion/RegisterWithParent()
 	RegisterSignal(parent, COMSIG_LIVING_RANGED_WINDUP_SEEN, PROC_REF(on_windup_seen))
 	RegisterSignal(parent, COMSIG_LIVING_PROJECTILE_INCOMING, PROC_REF(on_projectile_incoming))
+	RegisterSignal(parent, COMSIG_LIVING_TELEGRAPH_MARKED, PROC_REF(on_telegraph_marked))
 
 /datum/component/ranged_evasion/UnregisterFromParent()
-	UnregisterSignal(parent, list(COMSIG_LIVING_RANGED_WINDUP_SEEN, COMSIG_LIVING_PROJECTILE_INCOMING))
+	UnregisterSignal(parent, list(COMSIG_LIVING_RANGED_WINDUP_SEEN, COMSIG_LIVING_PROJECTILE_INCOMING, COMSIG_LIVING_TELEGRAPH_MARKED))
+
+/datum/component/ranged_evasion/proc/on_telegraph_marked(mob/living/source, obj/effect/temp_visual/telegraph/marker)
+	SIGNAL_HANDLER
+	if(escaping_telegraph)
+		return
+	var/blocker = body_blocker(source)
+	if(blocker)
+		AI_THINK(source, "EVADE: ignored a telegraph under us ([blocker])")
+		return
+	escaping_telegraph = TRUE
+	var/react_in = reaction_time(source)
+	AI_THINK(source, "EVADE: standing in a telegraph, moving in [react_in * 0.1]s")
+	addtimer(CALLBACK(src, PROC_REF(escape_telegraph), RANGED_EVADE_TELEGRAPH_ESCAPE_STEPS), react_in)
+
+/datum/component/ranged_evasion/proc/escape_telegraph(steps_left)
+	var/mob/living/source = parent
+	if(!is_telegraphed(get_turf(source)))
+		finish_telegraph_escape(source, "clear of the telegraph")
+		return
+	var/blocker = body_blocker(source)
+	if(blocker)
+		finish_telegraph_escape(source, "stuck in the telegraph ([blocker])")
+		return
+	if(steps_left <= 0)
+		finish_telegraph_escape(source, "ran out of steps in the telegraph")
+		return
+	var/turf/next_step = find_telegraph_escape(source)
+	if(!next_step)
+		finish_telegraph_escape(source, "no way out of the telegraph")
+		return
+	var/step_delay = evade_step(source, next_step, null, 0, face_back = FALSE)
+	if(!step_delay)
+		finish_telegraph_escape(source, "couldn't step out of the telegraph")
+		return
+	addtimer(CALLBACK(src, PROC_REF(escape_telegraph), steps_left - 1), step_delay)
+
+/datum/component/ranged_evasion/proc/finish_telegraph_escape(mob/living/source, outcome)
+	escaping_telegraph = FALSE
+	AI_THINK(source, "EVADE: [outcome]")
+	var/datum/ai_controller/controller = source.ai_controller
+	if(!controller)
+		return
+	var/atom/current_target = controller.blackboard[BB_BASIC_MOB_CURRENT_TARGET]
+	if(current_target)
+		source.face_atom(current_target)
+
+/datum/component/ranged_evasion/proc/find_telegraph_escape(mob/living/source)
+	var/turf/start = get_turf(source)
+	var/list/came_from = list()
+	came_from[start] = start
+	var/list/frontier = list(start)
+	for(var/depth in 1 to RANGED_EVADE_TELEGRAPH_ESCAPE_STEPS)
+		var/list/next_frontier = list()
+		for(var/turf/current as anything in shuffle(frontier))
+			for(var/step_dir in shuffle(GLOB.cardinals))
+				var/turf/candidate = get_step(current, step_dir)
+				if(!candidate || came_from[candidate] || !source.check_dodge_turf(candidate))
+					continue
+				came_from[candidate] = current
+				if(!is_telegraphed(candidate))
+					while(came_from[candidate] != start)
+						candidate = came_from[candidate]
+					return candidate
+				next_frontier += candidate
+		frontier = next_frontier
+	return null
+
+/datum/component/ranged_evasion/proc/is_telegraphed(turf/check_turf)
+	return check_turf && (locate(/obj/effect/temp_visual/telegraph) in check_turf)
 
 /datum/component/ranged_evasion/proc/on_windup_seen(mob/living/source, mob/living/shooter, windup, reaction_mult)
 	SIGNAL_HANDLER
@@ -66,15 +134,9 @@
 	var/mob/living/shooter = incoming.firer
 	if(!isliving(shooter))
 		return
-	if(!COOLDOWN_FINISHED(src, overwhelmed))
-		barrage += WEAKREF(incoming)
-		AI_THINK(source, "EVADE: ignored [incoming] (overwhelmed)")
-		return
 	var/blocker = evasion_blocker(source, shooter)
 	if(blocker)
 		AI_THINK(source, "EVADE: ignored [incoming] ([blocker])")
-		return
-	if(track_flood(source, shooter, incoming))
 		return
 	if(incoming.homing)
 		AI_THINK(source, "EVADE: ignored [incoming] (homing)")
@@ -111,63 +173,6 @@
 		return
 	if(evade_step(source, destination, shooter, RANGED_EVADE_RECOVERY))
 		AI_THINK(source, "EVADE: stepped off [incoming]'s line")
-
-/datum/component/ranged_evasion/proc/track_flood(mob/living/source, mob/living/shooter, obj/projectile/incoming)
-	var/list/still_recent = list()
-	var/first_seen = world.time
-	for(var/datum/weakref/seen as anything in recent_incoming)
-		var/seen_at = recent_incoming[seen]
-		if(seen_at >= world.time - RANGED_EVADE_OVERWHELM_WINDOW)
-			still_recent[seen] = seen_at
-			first_seen = min(first_seen, seen_at)
-	still_recent[WEAKREF(incoming)] = world.time
-	recent_incoming = still_recent
-	if(length(recent_incoming) < RANGED_EVADE_OVERWHELM_COUNT)
-		return FALSE
-	barrage = recent_incoming.Copy()
-	recent_incoming = list()
-	COOLDOWN_START(src, overwhelmed, RANGED_EVADE_OVERWHELM_DURATION)
-	var/react_in = max(0, first_seen + reaction_time(source) - world.time)
-	AI_THINK(source, "EVADE: overwhelmed by [shooter]'s barrage, scrambling in [react_in * 0.1]s")
-	addtimer(CALLBACK(src, PROC_REF(scramble), WEAKREF(shooter), RANGED_EVADE_SCRAMBLE_STEPS, pick(-1, 1)), react_in)
-	return TRUE
-
-/datum/component/ranged_evasion/proc/barrage_inbound(mob/living/source)
-	for(var/datum/weakref/shot_ref as anything in barrage)
-		var/obj/projectile/shot = shot_ref.resolve()
-		if(QDELETED(shot))
-			continue
-		if((source.x - shot.x) * sin(shot.Angle) + (source.y - shot.y) * cos(shot.Angle) > 0)
-			return TRUE
-	return FALSE
-
-/datum/component/ranged_evasion/proc/scramble(datum/weakref/shooter_ref, steps_left, side)
-	var/mob/living/source = parent
-	var/mob/living/shooter = shooter_ref.resolve()
-	var/datum/ai_controller/controller = source.ai_controller
-	if(QDELETED(shooter) || !controller || source.stat != CONSCIOUS || !controller.can_move() || source.pulledby || !(source.mobility_flags & MOBILITY_STAND))
-		return
-	if(!barrage_inbound(source))
-		AI_THINK(source, "EVADE: barrage already landed, holding")
-		source.face_atom(shooter)
-		return
-	var/facing = npc_face_dir(source, shooter)
-	var/turf/destination = get_step(source, turn(facing, 90 * side))
-	if(!source.check_dodge_turf(destination))
-		if(steps_left < RANGED_EVADE_SCRAMBLE_STEPS)
-			source.face_atom(shooter)
-			return
-		side = -side
-		destination = get_step(source, turn(facing, 90 * side))
-		if(!source.check_dodge_turf(destination))
-			AI_THINK(source, "EVADE: nowhere to scramble")
-			return
-	var/step_delay = evade_step(source, destination, shooter, 0, face_back = steps_left <= 1)
-	if(!step_delay)
-		return
-	AI_THINK(source, "EVADE: scrambling out of [shooter]'s line")
-	if(steps_left > 1)
-		addtimer(CALLBACK(src, PROC_REF(scramble), shooter_ref, steps_left - 1, side), step_delay)
 
 /datum/component/ranged_evasion/proc/evade_step(mob/living/source, turf/destination, atom/threat, lockout, face_back = TRUE)
 	var/step_delay = max(source.cached_multiplicative_slowdown, world.tick_lag)
@@ -214,19 +219,28 @@
 	return max(RANGED_NPC_REACTION_TIME_MIN, RANGED_NPC_REACTION_TIME_BASE - round((source.STAPER + source.STAINT) / RANGED_NPC_REACTION_PER_STAT_POINT)) + rand(0, RANGED_NPC_REACTION_JITTER)
 
 /datum/component/ranged_evasion/proc/evasion_blocker(mob/living/source, mob/living/shooter)
-	var/datum/ai_controller/controller = source.ai_controller
-	if(!controller || source.client || source.stat != CONSCIOUS || shooter == source)
+	var/blocker = body_blocker(source)
+	if(blocker)
+		return blocker
+	if(shooter == source)
 		return "inactive"
 	if(shooter.InCone(source, turn(source.dir, 180)) || !can_see(source, shooter, RANGED_EVADE_NOTICE_RANGE))
 		return "out of sight"
 	if(!source.npc_detect_sneak(shooter))
 		return "shooter hidden"
+	var/datum/ai_controller/controller = source.ai_controller
 	var/atom/current_target = controller.blackboard[BB_BASIC_MOB_CURRENT_TARGET]
 	var/list/aggro_table = controller.blackboard[BB_MOB_AGGRO_TABLE]
 	if(shooter != current_target && !(aggro_table && aggro_table[shooter]))
 		return "not an enemy"
 	if(current_target && source.Adjacent(current_target))
 		return "in melee"
+	return null
+
+/datum/component/ranged_evasion/proc/body_blocker(mob/living/source)
+	var/datum/ai_controller/controller = source.ai_controller
+	if(!controller || source.client || source.stat != CONSCIOUS)
+		return "inactive"
 	if(source.channeling_spell)
 		return "casting"
 	if(world.time < controller.blackboard[BB_NPC_INPUT_FREE_AT] || world.time < controller.blackboard[BB_ABILITY_COMMITTED_UNTIL])
@@ -235,12 +249,4 @@
 		return "drawing"
 	if(!controller.can_move() || source.pulledby || source.pulling || !(source.mobility_flags & MOBILITY_STAND))
 		return "can't move"
-	if(HAS_TRAIT(source, TRAIT_NODEF) || source.has_status_effect(/datum/status_effect/debuff/exposed) || source.has_status_effect(/datum/status_effect/debuff/vulnerable) || source.has_status_effect(/datum/status_effect/debuff/riposted))
-		return "off balance"
-	if(isanimal(source))
-		var/mob/living/simple_animal/beast = source
-		if(beast.is_winded())
-			return "winded"
-	if(!COOLDOWN_FINISHED(src, overwhelmed))
-		return "overwhelmed"
 	return null

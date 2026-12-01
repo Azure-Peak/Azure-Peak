@@ -54,3 +54,5 @@
 #define COMSIG_LIVING_RANGED_WINDUP_SEEN "living_ranged_windup_seen"
 /// From /obj/projectile/proc/fire() to living mobs on the aimed turf: (obj/projectile/incoming)
 #define COMSIG_LIVING_PROJECTILE_INCOMING "living_projectile_incoming"
+/// From /obj/effect/temp_visual/telegraph/Initialize() to living mobs on the marked turf: (obj/effect/temp_visual/telegraph/marker)
+#define COMSIG_LIVING_TELEGRAPH_MARKED "living_telegraph_marked"

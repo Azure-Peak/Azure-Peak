@@ -12,6 +12,8 @@
 	if(custom_duration)
 		duration = custom_duration
 	. = ..()
+	for(var/mob/living/standing in loc)
+		SEND_SIGNAL(standing, COMSIG_LIVING_TELEGRAPH_MARKED, src)
 	if(fade_in)
 		var/target_alpha = alpha
 		alpha = 0
