@@ -1,19 +1,16 @@
 /* ROLL EMOTES */
-// Everything that settles an action with a roll: the freeform dice emote, the stat roll
-// emotes, and contests of one stat against another.
+// Freeform dice, stat rolls and contests. Results show in chat as a coloured token with the
+// breakdown in a hover tooltip.
 //
-// The freeform roll and the contest are verbs first. `/mob/proc/emote()` does not split a parameter
-// off the key, so a roll typed after a `*` is caught earlier, in `/mob/proc/check_emote()`, by
-// `try_dice_emote()`: `*5d20/DC15` is thrown on the spot. `*dice`, `*stat` and `*contested` exist as
-// bare shortcuts that open the same windows as their verbs.
-//
-// Results are reported as a short coloured token in chat carrying the whole breakdown in a hover
-// tooltip.
+// `/mob/proc/emote()` does not split a parameter off the key, so a typed roll like `*5d20/DC15` is
+// caught earlier by `try_dice_emote()` in `/mob/proc/check_emote()`. `*dice`, `*stat` and
+// `*contested` open the same prompts as their verbs.
 
-/// Explains the freeform roll syntax. Shown whenever a roll arrives empty or unreadable.
 #define DICE_SYNTAX_HELP "A roll is written as (number of dice)D(faces), then any bonuses, then /DC and a difficulty. \
 	Only the faces are required. D20 throws one twenty-sided die. 2D6+3 throws two six-sided dice and adds \
 	three. D20+STR adds your strength, and any of STR, PER, INT, CON, WIL, SPD, FOR and CHA work the same way. \
+	D20+ATHLETICS adds a skill the same way, and any start of its name no other skill shares is enough. \
+	Add as many different stats and skills as you like, like D20+SPD+PER+SNEAK. \
 	3D6+STR+1/DC12 throws three dice, adds your strength and one, and compares the result against a \
 	difficulty of twelve. Add /NOCRIT at the end to leave criticals out. You can type any of these after a * to roll right away, like *2D10+STR/DC15."
 
@@ -24,18 +21,17 @@
 /// Most dice a freeform roll writes out one by one in its sum. Beyond this they are added up first.
 #define DICE_SUM_MAX_TERMS 6
 
-/// Time before another roll can be made.
-#define DICE_ROLL_COOLDOWN (10 SECONDS)
+#define DICE_ROLL_COOLDOWN (2.5 SECONDS)
 
-/// The die every stat roll throws, alone or against another in a contest. The stat and
-/// traits are added on top of it.
 #define STAT_ROLL_DIE 20
+
+/// A throw only crits if it is at most this rare, so a lone d6 or a d2 never does.
+#define CRIT_MAX_ODDS STAT_ROLL_DIE
 
 /// The higher of willpower and fortune.
 #define STAT_CHARISMA "charisma"
 
-/// Every stat that can be rolled or contested, by display name. The values double as the
-/// `key` of the matching stat roll emote.
+/// The values double as the `key` of the matching stat roll emote.
 GLOBAL_LIST_INIT(rollable_stats, list(
 	"Strength" = STAT_STRENGTH,
 	"Perception" = STAT_PERCEPTION,
@@ -47,7 +43,6 @@ GLOBAL_LIST_INIT(rollable_stats, list(
 	"Charisma" = STAT_CHARISMA,
 ))
 
-/// The same stats by key, for checking one that came from outside.
 GLOBAL_LIST_INIT(rollable_stats_by_key, list(
 	STAT_STRENGTH,
 	STAT_PERCEPTION,
@@ -61,7 +56,6 @@ GLOBAL_LIST_INIT(rollable_stats_by_key, list(
 
 ///////////////////////////////// SHARED //////////////////////////////////
 
-/// Maps a roll key onto the stat actually read off the mob.
 /mob/living/proc/resolve_stat_key(stat_key)
 	// We compare willpower and fortune and use the highest. Not the best way to handle charisma
 	// actions, may be subject to change in the future.
@@ -69,7 +63,6 @@ GLOBAL_LIST_INIT(rollable_stats_by_key, list(
 		return (get_stat(STAT_WILLPOWER) > get_stat(STAT_FORTUNE)) ? STAT_WILLPOWER : STAT_FORTUNE
 	return stat_key
 
-/// Shared gate for the rolling verbs - conscious, not emote-muted, and off cooldown.
 /mob/living/proc/can_roll_dice()
 	if(stat)
 		return FALSE
@@ -82,7 +75,6 @@ GLOBAL_LIST_INIT(rollable_stats_by_key, list(
 		return FALSE
 	return TRUE
 
-/// Colours a stat by the god who watches over it. Falls back to neutral for anything unknown.
 /proc/stat_span(stat_key, str)
 	switch(stat_key)
 		if(STAT_STRENGTH)
@@ -109,14 +101,7 @@ GLOBAL_LIST_INIT(rollable_stats_by_key, list(
 		return span_xylix_plain(str)
 	return outcome ? span_astrata_plain(str) : span_zizo_plain(str)
 
-/// A throw only crits if it is at most this rare, so a lone d6 or a d2 never does.
-#define CRIT_MAX_ODDS STAT_ROLL_DIE
-
-/**
-	* Whether a throw was a critical: `TRUE` if every die came up its highest face, `FALSE` if every die
-	* came up a 1, `null` for anything else. Dice that would crit more often than one time in
-	* `CRIT_MAX_ODDS` never do, so a d20, a 2d10 or a 3d6 can, and a d6 or a d10 on its own cannot.
-	*/
+/// `TRUE` if every die came up its highest face, `FALSE` if every die came up a 1, else `null`.
 /proc/natural_crit(list/faces, sides)
 	if(!length(faces) || (sides ** length(faces)) < CRIT_MAX_ODDS)
 		return null
@@ -133,46 +118,32 @@ GLOBAL_LIST_INIT(rollable_stats_by_key, list(
 		return FALSE
 	return null
 
-/// Colours roll text by outcome, or in the gods' glow for a critical (`crit` of `TRUE` or `FALSE`).
 /proc/roll_label_span(outcome, crit, str)
 	if(isnull(crit))
 		return roll_outcome_span(outcome, str)
 	return crit ? span_astrata(str) : span_zizo(str)
 
-/// What a critical is called, in capitals for a token.
 /proc/crit_label(crit)
 	return crit ? "CRITICALLY SUCCEEDS" : "CRITICAL FAILS"
 
-/// The line under dice that came up a critical.
 /proc/crit_footer(crit)
-	return "<br>" + roll_label_span(crit, crit, crit_label(crit))
+	return "<br>" + roll_label_span(crit, crit, crit ? "Critical Success" : "Critical Failure")
 
-/// Returns the tooltip body for a roll: one `LABEL: value` row per entry. The token already says
-/// what happened, so a headline is only worth passing when the tooltip has something new to add.
 /proc/roll_tooltip(outcome, headline, list/rows)
 	var/body = jointext(rows, "<br>")
 	if(headline)
 		return roll_outcome_span(outcome, "<b>[headline]</b>") + "<br>" + body
 	return body
 
-/// Returns the token a roll leaves in chat. Short and coloured, with `tooltip` behind it.
 /proc/roll_token(outcome, label, tooltip)
 	return SPAN_TOOLTIP_DANGEROUS_HTML(tooltip, roll_outcome_span(outcome, "<b>[label]</b>"))
 
 /**
-	* Returns a token whose tooltip draws the dice that were thrown.
-	* * dice - a list of throws, each a list of faces already inside 1..sides. One throw for a plain
-	*   roll, one per side in a contest.
-	* * sides - faces on each die, or a list of them with one per throw. Up to six are drawn as pips, anything larger is numbered.
-	* * throw_labels - optional text shown above each throw, in the same order as `dice`.
-	* * throw_footers - optional text under a line below each throw, in the same order as `dice`.
+	* A token whose tooltip draws the dice, so `tooltip` should not list them again.
+	* * dice - one list of faces per throw: one throw for a plain roll, one per side in a contest.
+	* * sides - faces per die, or a list with one per throw.
+	* * throw_labels, throw_footers, throw_stats, throw_outcomes - optional, one per throw.
 	* Labels and footers may carry markup, so anything player-chosen in them must be encoded first.
-	* * throw_stats - optional stat key of each throw, in the same order as `dice`. A throw
-	*   with one is drawn in that stat's colour, and an outcome of `FALSE` only dims it.
-	* * throw_outcomes - optional outcome of each throw (`TRUE`, `FALSE` or `null`), in the same order
-	*   as `dice`, colouring each throw's dice. Without it every throw takes `outcome`.
-	* * crit - `TRUE` or `FALSE` if the roll was decided by a critical, which gives its label the glow.
-	* The dice are drawn by the interface, so `tooltip` should not list them again.
 	*/
 /proc/roll_dice_token(outcome, label, tooltip, list/dice, sides, list/throw_labels, list/throw_outcomes, list/throw_stats, list/throw_footers, crit)
 	var/outcome_class = isnull(outcome) ? "neutral" : (outcome ? "good" : "bad")
@@ -192,13 +163,7 @@ GLOBAL_LIST_INIT(rollable_stats_by_key, list(
 		outcome_classes += isnull(throw_outcome) ? "neutral" : (throw_outcome ? "good" : "bad")
 	return "<span data-component=\"RollTooltip\" data-html=\"[html_encode(tooltip)]\" data-dice=\"[html_encode(jointext(throws, "|"))]\" data-labels=\"[html_encode(jointext(safe_labels, "|"))]\" data-sides=\"[islist(sides) ? jointext(sides, "|") : sides]\" data-outcome=\"[outcome_class]\" data-outcomes=\"[jointext(outcome_classes, "|")]\" data-stats=\"[html_encode(jointext(throw_stats || list(), "|"))]\" data-footers=\"[html_encode(jointext(safe_footers, "|"))]\" class=\"tooltip\">[roll_label_span(outcome, crit, "<b>[label]</b>")]</span>"
 
-/**
-	* Announces a roll where everyone can see it, in the same voice and from the same place an emote
-	* would come from.
-	* * chat_message - the line shown in chat. May carry HTML.
-	* * runechat - the line shown over the roller's head. Must be plain text, runechat is maptext.
-	* * show_name - whether the roller's name leads the chat line. Off when the line names someone itself.
-	*/
+/// `chat_message` may carry HTML. `runechat` must be plain text, since runechat is maptext.
 /mob/living/proc/announce_roll(chat_message, runechat, show_name = TRUE)
 	var/atom/movable/emotelocation = src
 	var/mob/living/carbon/human/human = ishuman(src) ? src : null
@@ -235,11 +200,8 @@ GLOBAL_LIST_INIT(rollable_stats_by_key, list(
 	announce_dice_roll(parsed)
 	next_emote = world.time + DICE_ROLL_COOLDOWN
 
-/**
-	* Catches `*5d20/DC15` and its kind before they are taken for an emote called "5d20/DC15". Anything
-	* that begins like a roll is ours, right or wrong, so a typo gets the syntax help rather than being
-	* spoken as a custom emote. Returns TRUE if `text` was a roll.
-	*/
+/// Anything that begins like a roll is ours, right or wrong, so a typo gets the syntax help rather
+/// than being spoken as a custom emote.
 /mob/proc/try_dice_emote(text)
 	return FALSE
 
@@ -253,7 +215,6 @@ GLOBAL_LIST_INIT(rollable_stats_by_key, list(
 		next_emote = world.time + DICE_ROLL_COOLDOWN
 	return TRUE
 
-/// What a stat is called in a roll, by every name it may be written with.
 GLOBAL_LIST_INIT(dice_stat_names, list(
 	"str" = STAT_STRENGTH,
 	"strength" = STAT_STRENGTH,
@@ -274,11 +235,18 @@ GLOBAL_LIST_INIT(dice_stat_names, list(
 	"charisma" = STAT_CHARISMA,
 ))
 
-/**
-	* Reads a freeform dice expression into `list("count", "sides", "bonus", "stat", "dc")`, `stat` and
-	* `dc` being null when not given. Tells `src` what was wrong and returns null if it can't be thrown.
-	* An omitted count means a single die, an omitted bonus means none at all.
-	*/
+/// Built on first use, since the skills only exist once SSskills is up.
+/proc/dice_skill_names()
+	var/static/list/names
+	if(!names)
+		names = list()
+		for(var/skill_type in SSskills.all_skills)
+			var/datum/skill/skill = SSskills.all_skills[skill_type]
+			names[replacetext(replacetext(LOWER_TEXT(skill.name), " ", ""), "&", "")] = skill_type
+	return names
+
+/// Returns `list("count", "sides", "bonus", "stats", "skills", "dc", "crits")`, or null after telling
+/// `src` what was wrong.
 /mob/living/proc/parse_dice_expression(expression)
 	var/static/regex/dice_expression = regex(@"^(\d*)d(\d+)((?:[+-](?:\d+|[a-z]+))*)(?:/?(?:dc)?(\d+))?(/?nocrits?)?$", "i")
 	var/static/regex/dice_modifier = regex(@"([+-])(\d+|[a-z]+)", "g")
@@ -296,9 +264,9 @@ GLOBAL_LIST_INIT(dice_stat_names, list(
 	var/dc = text2num(dice_expression.group[4])
 	var/crits = !dice_expression.group[5]
 
-	// What follows the dice is a run of +3, -2 or +STR: numbers add up, and one stat may be named.
 	var/bonus = 0
-	var/stat = null
+	var/list/stats = list()
+	var/list/skills = list()
 	while(dice_modifier.Find(modifiers))
 		var/sign = dice_modifier.group[1] == "-" ? -1 : 1
 		var/term = dice_modifier.group[2]
@@ -306,14 +274,40 @@ GLOBAL_LIST_INIT(dice_stat_names, list(
 		if(!isnull(term_value))
 			bonus += sign * term_value
 			continue
-		if(!GLOB.dice_stat_names[term])
-			to_chat(src, span_warning("I do not know of any stat called '[html_encode(term)]'."))
+		if(sign < 0)
+			to_chat(src, span_warning("A stat or skill can be added to a roll, not taken away."))
+			return null
+		var/stat = GLOB.dice_stat_names[term]
+		if(stat)
+			if(stat in stats)
+				to_chat(src, span_warning("[stat_code(stat)] is already added to that roll."))
+				return null
+			stats += stat
+			continue
+		var/list/skill_names = dice_skill_names()
+		var/list/matches = list()
+		if(skill_names[term])
+			matches += skill_names[term]
+		else
+			for(var/skill_name in skill_names)
+				if(findtext(skill_name, term) == 1)
+					matches += skill_names[skill_name]
+		if(length(matches) > 1)
+			var/list/match_names = list()
+			for(var/skill_type in matches)
+				var/datum/skill/match = SSskills.all_skills[skill_type]
+				match_names += match.name
+			to_chat(src, span_warning("'[html_encode(term)]' could be [english_list(match_names, and_text = " or ")]."))
+			return null
+		if(!length(matches))
+			to_chat(src, span_warning("I do not know of any stat or skill called '[html_encode(term)]'."))
 			to_chat(src, span_notice(DICE_SYNTAX_HELP))
 			return null
-		if(stat || sign < 0)
-			to_chat(src, span_warning("A roll can have one stat added to it, and not taken away."))
+		if(matches[1] in skills)
+			var/datum/skill/repeated = SSskills.all_skills[matches[1]]
+			to_chat(src, span_warning("[repeated.name] is already added to that roll."))
 			return null
-		stat = GLOB.dice_stat_names[term]
+		skills += matches[1]
 
 	if(count > DICE_MAX_COUNT)
 		to_chat(src, span_warning("I cannot throw more than [DICE_MAX_COUNT] dice at once."))
@@ -324,34 +318,33 @@ GLOBAL_LIST_INIT(dice_stat_names, list(
 	if(abs(bonus) > DICE_MAX_BONUS)
 		to_chat(src, span_warning("That bonus is beyond reckoning."))
 		return null
-	return list("count" = count, "sides" = sides, "bonus" = bonus, "stat" = stat, "dc" = dc, "crits" = crits)
+	return list("count" = count, "sides" = sides, "bonus" = bonus, "stats" = stats, "skills" = skills, "dc" = dc, "crits" = crits)
 
-/// `2d10+STR+3`, rebuilt from parsed numbers rather than echoed back, so no markup can be smuggled in.
+/// Rebuilt from parsed numbers rather than echoed back, so no markup can be smuggled in.
 /proc/dice_expression_string(list/parsed)
 	var/dice_string = "[parsed["count"]]d[parsed["sides"]]"
-	if(parsed["stat"])
-		dice_string += "+[stat_code(parsed["stat"])]"
+	for(var/stat in parsed["stats"])
+		dice_string += "+[stat_code(stat)]"
+	for(var/skill_type in parsed["skills"])
+		var/datum/skill/skill = SSskills.all_skills[skill_type]
+		dice_string += "+[skill.name]"
 	if(parsed["bonus"])
 		dice_string += signed_number(parsed["bonus"])
 	return dice_string
 
-/// Three letters for a stat as it is typed in a roll, which is the first three letters of all but speed.
 /proc/stat_code(stat_key)
 	return (stat_key == STAT_SPEED) ? "SPD" : uppertext(copytext(stat_key, 1, 4))
 
-/**
-	* Throws the dice of a parsed expression and adds what goes with them. Returns
-	* `list("faces", "sides", "total", "stat", "header", "terms", "trait_sources", "crit")`.
-	*
-	* Whatever is added reads in the same order everywhere: the stat, then what the traits add to it, then
-	* any bonus, and last the dice themselves. `header` is the same order down the page.
-	*/
+/// Returns `list("faces", "sides", "total", "stat", "header", "terms", "trait_sources", "crit")`,
+/// `stat` being set only when exactly one stat is added, since it colours the dice.
 /mob/living/proc/throw_dice(list/parsed)
 	var/count = parsed["count"]
 	var/sides = parsed["sides"]
 	var/bonus = parsed["bonus"]
-	var/stat = parsed["stat"]
+	var/list/stats = parsed["stats"]
 
+	// Stat rolls never come through here, so only custom dice rattle.
+	playsound(src, 'sound/effects/dice_roll.ogg', 50, TRUE)
 	var/list/faces = list()
 	var/dice_total = 0
 	for(var/i in 1 to count)
@@ -359,47 +352,46 @@ GLOBAL_LIST_INIT(dice_stat_names, list(
 		faces += face
 		dice_total += face
 
-	var/stat_value = 0
-	var/trait_effect = 0
-	var/list/trait_sources = list()
-	if(stat)
-		stat_value = get_stat(resolve_stat_key(stat))
-		trait_effect = get_roll_trait_effect(stat)
-		trait_sources = get_roll_trait_sources(stat)
-
 	var/header = "<b>[count]D[sides]</b>"
-	if(stat)
-		header += "<br>" + stat_header(stat, stat_value, trait_sources)
+	var/list/modifiers = list()
+	var/list/trait_sources = list()
+	for(var/stat in stats)
+		var/stat_value = get_stat(resolve_stat_key(stat))
+		var/list/stat_traits = get_roll_trait_sources(stat)
+		header += "<br>" + stat_header(stat, stat_value, stat_traits)
+		modifiers += stat_value
+		modifiers += get_roll_trait_effect(stat)
+		for(var/trait_key in stat_traits)
+			trait_sources[trait_key] += stat_traits[trait_key]
+	for(var/skill_type in parsed["skills"])
+		var/datum/skill/skill = SSskills.all_skills[skill_type]
+		var/skill_value = get_skill_level(skill_type)
+		header += "<br>[skill.name] <b>[skill_value]</b>"
+		modifiers += skill_value
 	if(bonus)
 		header += "<br>Bonus <b>[signed_number(bonus)]</b>"
+	modifiers += bonus
 
 	// Zero terms are left out, so the sum never opens on a lone zero.
+	var/total = dice_total
 	var/list/terms = list()
-	for(var/modifier in list(stat_value, trait_effect, bonus))
+	for(var/modifier in modifiers)
+		total += modifier
 		if(modifier)
 			terms += modifier
-	// Past a few dice the sum would be too long, so they are added up first.
 	terms += (count > DICE_SUM_MAX_TERMS) ? list(dice_total) : faces
 
 	return list(
 		"faces" = faces,
 		"sides" = sides,
-		"total" = dice_total + stat_value + trait_effect + bonus,
-		"stat" = stat,
+		"total" = total,
+		"stat" = (length(stats) == 1) ? stats[1] : null,
 		"header" = header,
 		"terms" = terms,
 		"trait_sources" = trait_sources,
-		// Criticals count unless the roll opted out.
 		"crit" = (parsed["crits"] == FALSE) ? null : natural_crit(faces, sides),
 	)
 
-/**
-	* Throws a freeform dice expression and announces the result.
-	*
-	* Accepts `[count]d<sides>` followed by any of `+3`, `-2` and `+STR`, then an optional `/DC<number>`,
-	* case and whitespace insensitive, so `d20`, `2D6 + 3`, `d20-1/15`, `d20+5/DC15` and `3d6+STR+1/DC12`
-	* are all understood. Returns TRUE if dice were thrown, FALSE if the expression was rejected.
-	*/
 /mob/living/proc/do_dice_roll(expression)
 	var/list/parsed = parse_dice_expression(expression)
 	if(!parsed)
@@ -407,7 +399,6 @@ GLOBAL_LIST_INIT(dice_stat_names, list(
 	announce_dice_roll(parsed)
 	return TRUE
 
-/// Throws an already parsed expression, and tells everyone in sight how it fell.
 /mob/living/proc/announce_dice_roll(list/parsed)
 	var/list/side = throw_dice(parsed)
 	var/dc = parsed["dc"]
@@ -415,9 +406,8 @@ GLOBAL_LIST_INIT(dice_stat_names, list(
 	var/crit = side["crit"]
 	var/dice_string = dice_expression_string(parsed)
 
-	// null until a difficulty is set - that's the neutral case, not a loss.
+	// Neutral without a difficulty. A critical decides a difficulty on its own.
 	var/outcome = null
-	// A critical decides a difficulty on its own, and is worth a mention without one.
 	if(!isnull(dc))
 		outcome = isnull(crit) ? (total >= dc) : crit
 
@@ -432,8 +422,9 @@ GLOBAL_LIST_INIT(dice_stat_names, list(
 	var/verdict = ""
 	var/runechat_verdict = ""
 	if(!isnull(crit))
-		verdict = " — " + roll_label_span(crit, crit, "<b>[crit_label(crit)]!</b>")
-		runechat_verdict = " — [crit_label(crit)]"
+		var/crit_text = crit ? crit_label(crit) : "CRITICAL FAIL"
+		verdict = " — " + roll_label_span(crit, crit, "<b>[crit_text]!</b>")
+		runechat_verdict = " — [crit_text]"
 	else if(!isnull(outcome))
 		verdict = " — " + roll_outcome_span(outcome, outcome ? "<b>Success!</b>" : "<b>Failure!</b>")
 		runechat_verdict = outcome ? " — success" : " — failure"
@@ -441,7 +432,6 @@ GLOBAL_LIST_INIT(dice_stat_names, list(
 	var/list/throw_stats = side["stat"] ? list(side["stat"]) : null
 	announce_roll("rolls [roll_dice_token(outcome, "[dice_string] = [total]", tooltip, list(side["faces"]), side["sides"], list(side["header"]), throw_stats = throw_stats, throw_footers = list(footer), crit = crit)][verdict]", "rolls [dice_string] for [total][runechat_verdict]")
 
-/// Bare `*dice` shortcut - opens the same dice window as the Roll Dice verb.
 /datum/emote/living/roll_dice_emote
 	key = "dice"
 	mob_type_allowed_typecache = /mob/living/carbon/human
@@ -453,14 +443,10 @@ GLOBAL_LIST_INIT(dice_stat_names, list(
 	var/mob/living/carbon/human/human = user
 	human.roll_dice()
 
-/**
-	* The window dice are built in: how many, how many faces, a stat to add, a bonus, and a difficulty if
-	* the roll takes one. Everything is picked rather than typed, so the roll can't be misspelled.
-	*/
 /datum/dice_builder_prompt
 	var/title
 	var/allow_difficulty
-	/// What was built, in the shape `parse_dice_expression()` returns, once the window is answered.
+	/// In the shape `parse_dice_expression()` returns.
 	var/list/result
 	var/closed = FALSE
 	var/datum/ui_state/state
@@ -475,7 +461,6 @@ GLOBAL_LIST_INIT(dice_stat_names, list(
 	state = null
 	return ..()
 
-/// Waits for the window to be answered or closed.
 /datum/dice_builder_prompt/proc/wait()
 	while(!closed && !QDELETED(src))
 		stoplag(1)
@@ -497,10 +482,15 @@ GLOBAL_LIST_INIT(dice_stat_names, list(
 	var/list/stats = list()
 	for(var/stat_name in GLOB.rollable_stats)
 		stats += list(list("name" = stat_name, "key" = GLOB.rollable_stats[stat_name], "code" = stat_code(GLOB.rollable_stats[stat_name])))
+	var/list/skills = list()
+	for(var/skill_type in SSskills.all_skills)
+		var/datum/skill/skill = SSskills.all_skills[skill_type]
+		skills += list(list("name" = skill.name, "path" = "[skill_type]"))
 	return list(
 		"title" = title,
 		"allowDifficulty" = allow_difficulty,
 		"stats" = stats,
+		"skills" = skills,
 		"maxCount" = DICE_MAX_COUNT,
 		"maxSides" = DICE_MAX_SIDES,
 		"maxBonus" = DICE_MAX_BONUS,
@@ -512,24 +502,30 @@ GLOBAL_LIST_INIT(dice_stat_names, list(
 		return
 	switch(action)
 		if("roll")
-			// Client input, so it is all validated.
 			var/count = text2num(params["count"])
 			var/sides = text2num(params["sides"])
 			var/bonus = text2num(params["bonus"])
 			var/dc = allow_difficulty ? text2num(params["dc"]) : null
-			var/stat = params["stat"]
 			if(isnull(count) || isnull(sides) || isnull(bonus))
 				return
 			if(round(count) != count || round(sides) != sides || round(bonus) != bonus || (!isnull(dc) && round(dc) != dc))
 				return
 			if(count < 1 || count > DICE_MAX_COUNT || sides < 2 || sides > DICE_MAX_SIDES || abs(bonus) > DICE_MAX_BONUS)
 				return
-			// The window names stats by their key, which is what the roll reads.
-			if(stat && !(stat in GLOB.rollable_stats_by_key))
-				return
+			var/list/stats = list()
+			for(var/stat in islist(params["stats"]) ? params["stats"] : list())
+				if(!(stat in GLOB.rollable_stats_by_key) || (stat in stats))
+					return
+				stats += stat
+			var/list/skills = list()
+			for(var/skill_path in islist(params["skills"]) ? params["skills"] : list())
+				var/skill = text2path(skill_path)
+				if(!SSskills.all_skills[skill] || (skill in skills))
+					return
+				skills += skill
 			// Anything but an outright no leaves criticals on.
 			var/crits = !(params["crits"] in list(0, "0", "false"))
-			result = list("count" = count, "sides" = sides, "bonus" = bonus, "stat" = stat || null, "dc" = dc, "crits" = crits)
+			result = list("count" = count, "sides" = sides, "bonus" = bonus, "stats" = stats, "skills" = skills, "dc" = dc, "crits" = crits)
 			closed = TRUE
 			SStgui.close_uis(src)
 			return TRUE
@@ -538,7 +534,6 @@ GLOBAL_LIST_INIT(dice_stat_names, list(
 			SStgui.close_uis(src)
 			return TRUE
 
-/// Opens the dice window and waits for it. Returns what was built, or `null` if it was closed.
 /proc/tgui_dice_builder(mob/user, title = "Roll Dice", allow_difficulty = TRUE)
 	if(isnull(user?.client))
 		return null
@@ -550,27 +545,18 @@ GLOBAL_LIST_INIT(dice_stat_names, list(
 		qdel(prompt)
 
 ///////////////////////////////// STAT ROLL //////////////////////////////////
-// One emote per stat, each testing it against the odds and narrating the outcome. Still
-// reachable as `*strength`, `*str` and so on; the verb below is the point-and-click route.
 
 /datum/emote/living/stat_roll
 	var/delay = 2.5 SECONDS
 	var/list/attempt_message_list
 	var/list/success_message_list
 	var/list/failure_message_list
-	/// Said instead of the lists above when the die comes up a natural 20 or 1.
 	var/list/crit_success_message_list
 	var/list/crit_failure_message_list
 
-	/**
-		* An assoc list of character traits which will affect the outcome of rolls by the defined values if the rolling player has them. If empty, this process will be ignored.
-		* This basically determines the difficulty class in rolls (see: `/mob/living/proc/stat_roll()`)
-		* -1 value means decreased difficulty class, one more point on the stat, otherwise vice versa.
-		*/
+	/// Trait to difficulty class change. -1 lowers the difficulty, adding a point to the roll.
 	var/list/modifiers_list = list()
 
-/// Points a mob's traits add to this stat when rolling it, negative if they get in the way.
-/// A trait that lowers the difficulty class raises the roll, so the sign is flipped.
 /datum/emote/living/stat_roll/proc/get_trait_effect(mob/living/rolling)
 	var/total = 0
 	var/list/sources = get_trait_sources(rolling)
@@ -578,23 +564,19 @@ GLOBAL_LIST_INIT(dice_stat_names, list(
 		total += sources[trait_key]
 	return total
 
-/// Each trait of `rolling` that bears on this stat, mapped to the points it adds (negative if
-/// it takes them away). The trait's key is its name.
 /datum/emote/living/stat_roll/proc/get_trait_sources(mob/living/rolling)
 	var/list/sources = list()
 	for(var/trait_key in modifiers_list)
 		if(HAS_TRAIT(rolling, trait_key))
+			// Lowering the difficulty raises the roll.
 			sources[trait_key] = -modifiers_list[trait_key]
 	return sources
 
-/// Points this mob's traits add when it rolls `stat_key`. Stat rolls and contests both use this, so
-/// the same traits count wherever the stat is put to the test.
 /mob/living/proc/get_roll_trait_effect(stat_key)
 	for(var/datum/emote/living/stat_roll/roller in GLOB.emote_list[stat_key])
 		return roller.get_trait_effect(src)
 	return 0
 
-/// The traits behind `get_roll_trait_effect()`, each mapped to the points it contributes.
 /mob/living/proc/get_roll_trait_sources(stat_key)
 	for(var/datum/emote/living/stat_roll/roller in GLOB.emote_list[stat_key])
 		return roller.get_trait_sources(src)
@@ -606,18 +588,13 @@ GLOBAL_LIST_INIT(dice_stat_names, list(
 		return
 
 	var/mob/living/living = user
-	// Set before the sleep below, not after - otherwise next_emote stays stale for the whole delay
-	// and the roll can be spammed into a pile of overlapping announcements.
+	// Set before the sleep, or the roll can be spammed during it.
 	living.next_emote = world.time + delay
 	sleep(delay)
 
-	// Our key is the stat being rolled, so no lookup table is needed.
 	var/rolled_stat = living.resolve_stat_key(key)
 
-	// The die plus the stat and traits must come out over the die's highest face. Every point
-	// of stat is one more face of the die that gets there, which is the same 5% per point that
-	// `/mob/living/proc/stat_roll()` works out as a percentage - 10 is an even chance. A natural 20
-	// or 1 settles the roll whatever the stat, so not even a stat of 20 is quite certain.
+	// 5% per stat point, matching `/mob/living/proc/stat_roll()`: 10 is an even chance.
 	var/stat_value = living.get_stat(rolled_stat)
 	var/trait_effect = get_trait_effect(living)
 	var/die = rand(1, STAT_ROLL_DIE)
@@ -652,13 +629,12 @@ GLOBAL_LIST_INIT(dice_stat_names, list(
 	if(!can_roll_dice())
 		return
 
-	var/choice = tgui_input_list(src, "Which stat will you roll?", "Xylix's Dice Box", GLOB.rollable_stats)
-	if(!choice)
-		return
+	new /datum/roll_chat_prompt(src, "Which stat will you roll?", GLOB.rollable_stats, CALLBACK(src, PROC_REF(on_stat_roll_choice)), 1 MINUTES)
 
-	emote(GLOB.rollable_stats[choice], intentional = TRUE)
+/mob/living/carbon/human/proc/on_stat_roll_choice(choice)
+	if(can_roll_dice())
+		emote(GLOB.rollable_stats[choice], intentional = TRUE)
 
-/// Bare `*stat` shortcut - opens the same stat prompt as the Roll Stat verb.
 /datum/emote/living/stat_pick_emote
 	key = "stat"
 	mob_type_allowed_typecache = /mob/living/carbon/human
@@ -1037,89 +1013,56 @@ GLOBAL_LIST_INIT(dice_stat_names, list(
 
 ///////////////////////////////// CONTESTED ROLL //////////////////////////////////
 
-/**
-	* The defender's half of a contest: the stat they're being challenged with in large
-	* lettering, a big Decline button, then every stat laid out in a single row beneath it.
-	* Self-contained rather than a generic `tgui_alert` - neither of those lay out a dedicated
-	* "opt out" button separately from the options it sits above.
-	*/
-/datum/contest_response_prompt
-	var/title
-	var/challenger_name
-	var/attacking_stat
-	var/list/stats
-	var/choice
-	/// Set once the window has been answered, so a second click can't fire the callback again.
+/// Chat links in place of a window, like ghost role polls. Fires `callback` once with the option
+/// clicked, or null for Decline, and lapses silently after `timeout`.
+/datum/roll_chat_prompt
+	var/mob/user
+	var/list/options
 	var/answered = FALSE
 	var/datum/callback/callback
-	var/datum/ui_state/state
 
-/datum/contest_response_prompt/New(mob/user, challenger_name, attacking_stat, title, list/stats, datum/callback/callback, timeout, ui_state)
-	src.challenger_name = challenger_name
-	src.attacking_stat = attacking_stat
-	src.title = title
-	// Flattened to a plain list, the same way /datum/tgui_list_input does it - an associative
-	// list (GLOB.rollable_stats maps display name to stat key) serializes to the UI as a
-	// JSON object rather than an array, not the string list the interface expects.
-	src.stats = list()
-	for(var/stat_name in stats)
-		src.stats += stat_name
+/datum/roll_chat_prompt/New(mob/user, question, list/options, datum/callback/callback, timeout = 2 MINUTES, decline = FALSE)
+	src.user = user
+	src.options = options
 	src.callback = callback
-	src.state = ui_state
-	if(timeout)
-		QDEL_IN(src, timeout)
+	var/list/stat_links = list()
+	var/list/other_links = list()
+	for(var/option in options)
+		var/link = "<a href='byond://?src=[REF(src)];choose=[url_encode(option)]' style='text-decoration:none'>[stat_span(options[option], "<b>[option]</b>")]</a>"
+		if(options[option] in GLOB.rollable_stats_by_key)
+			stat_links += link
+		else
+			other_links += link
+	if(decline)
+		other_links += "<a href='byond://?src=[REF(src)];decline=1' style='text-decoration:none'>[roll_outcome_span(FALSE, "<b>Decline</b>")]</a>"
+	var/body = "[span_notice(question)]" + roll_link_grid(stat_links, 4)
+	if(length(other_links))
+		body += "<div style='border-top:1px solid #555;margin:4px 0'></div>" + roll_link_grid(other_links, length(other_links))
+	to_chat(user, boxed_message("<div style='text-align:center'>[body]</div>"))
+	QDEL_IN(src, timeout)
 
-/datum/contest_response_prompt/Destroy(force, ...)
-	SStgui.close_uis(src)
-	state = null
-	stats = null
+/proc/roll_link_grid(list/links, columns)
+	var/list/cells = list()
+	for(var/i in 1 to length(links))
+		var/divider = ((i - 1) % columns) ? "border-left:1px solid #555;" : ""
+		cells += "<div style='[divider]padding:0 4px'>[links[i]]</div>"
+	return "<div style='display:grid;grid-template-columns:repeat([columns],1fr)'>[jointext(cells, "")]</div>"
+
+/datum/roll_chat_prompt/Destroy(force, ...)
+	user = null
+	options = null
 	QDEL_NULL(callback)
 	return ..()
 
-/datum/contest_response_prompt/ui_interact(mob/user, datum/tgui/ui)
-	ui = SStgui.try_update_ui(user, src, ui)
-	if(!ui)
-		ui = new(user, src, "ContestResponse")
-		ui.open()
-
-/datum/contest_response_prompt/ui_state(mob/user)
-	return state
-
-/datum/contest_response_prompt/ui_static_data(mob/user)
-	return list(
-		"title" = title,
-		"challengerName" = challenger_name,
-		"attackingStat" = attacking_stat,
-		"stats" = stats,
-	)
-
-/datum/contest_response_prompt/ui_act(action, list/params)
-	if(..())
+/datum/roll_chat_prompt/Topic(href, list/href_list)
+	if(answered || usr != user)
 		return
-	if(answered)
-		return
-	switch(action)
-		if("choose")
-			if(params["stat"] in stats)
-				choice = params["stat"]
-		if("decline")
-			choice = null
-		else
-			return
-	if(action == "choose" && isnull(choice))
+	var/choice = href_list["choose"]
+	if(choice ? !(choice in options) : !href_list["decline"])
 		return
 	answered = TRUE
-	SStgui.close_uis(src)
 	callback.InvokeAsync(choice)
 	qdel(src)
-	return TRUE
-
-/// Opens the contest response window - fires `callback` with the chosen stat, or `null` if declined.
-/proc/contest_response_async(mob/user, challenger_name, attacking_stat, title, list/stats, datum/callback/callback, timeout = 2 MINUTES)
-	if(isnull(user?.client))
-		return
-	var/datum/contest_response_prompt/prompt = new(user, challenger_name, attacking_stat, title, stats, callback, timeout, GLOB.tgui_always_state)
-	prompt.ui_interact(user)
 
 /mob/living/carbon/human/verb/contested_roll()
 	set name = "Contested Roll"
@@ -1140,8 +1083,7 @@ GLOBAL_LIST_INIT(dice_stat_names, list(
 		return
 
 	var/mob/living/carbon/human/defender = tgui_input_list(src, "Who will you challenge?", "Xylix's Dice Box", nearby)
-	// The handgames rules are what we want here: standing, out of combat mode, and within reach
-	// across a table. Said out loud here so the challenger learns why, and rechecked silently below.
+	// Said out loud here so the challenger learns why, and rechecked silently once they pick.
 	if(!defender)
 		return
 	if(defender.cmode)
@@ -1150,8 +1092,10 @@ GLOBAL_LIST_INIT(dice_stat_names, list(
 	if(!hand_games_check(src, defender))
 		return
 
-	var/challenger_choice = tgui_input_list(src, "Challenging [defender]!", "Xylix's Dice Box", contest_options())
-	if(!challenger_choice)
+	new /datum/roll_chat_prompt(src, "Challenging [defender]! Which stat will you stake?", contest_options(), CALLBACK(src, PROC_REF(on_contest_stake_choice), defender), 1 MINUTES)
+
+/mob/living/carbon/human/proc/on_contest_stake_choice(mob/living/carbon/human/defender, challenger_choice)
+	if(!can_roll_dice())
 		return
 	var/challenger_pick = contest_pick(challenger_choice)
 	if(!challenger_pick)
@@ -1164,46 +1108,33 @@ GLOBAL_LIST_INIT(dice_stat_names, list(
 	// A stat is "their STR", dice are just "2D6+CHA".
 	var/custom = islist(challenger_pick)
 	to_chat(src, span_notice("I challenge [defender] with [custom ? "" : "my "][challenger_label]. Awaiting their defense."))
-	// Neutral (xylix) styling here, same as the result tokens below - this is the "attempt" half of
-	// a paired roll, the coloured outcome is the other half once the contest resolves.
+	// Neutral, since the outcome colour belongs to the result.
 	announce_roll("challenges [defender] with [custom ? "" : "[p_their()] "][stat_span(challenger_label, challenger_label)]!", "challenges [defender] with [custom ? "" : "[p_their()] "][challenger_label]")
-	to_chat(defender, span_notice("[src] challenges me with [custom ? "" : "[p_their()] "][challenger_label]. Defend with a stat or decline."))
 
-	// The defender picks their own stake rather than having the challenger pick it for them, and
-	// does so through a window that neither grabs focus nor sits on top of the viewport - this is
-	// a request, not an interruption.
-	contest_response_async(
+	new /datum/roll_chat_prompt(
 		defender,
-		name,
-		uppertext(challenger_label),
-		"ALEA IACTA EST",
+		"[src] challenges me with [custom ? "" : "[p_their()] "][challenger_label].",
 		contest_options(),
 		CALLBACK(src, PROC_REF(on_contested_roll_response), defender, challenger_pick),
+		decline = TRUE,
 	)
 
-/// Every stake a contest offers: each stat, then custom dice. ContestResponse.tsx draws the custom
-/// one by its label.
 /proc/contest_options()
 	var/list/options = GLOB.rollable_stats.Copy()
 	options["Custom Roll"] = "custom"
 	return options
 
-/**
-	* Turns a chosen option into what a contest side throws: a stat key, or for the custom roll the
-	* parsed dice (see `parse_dice_expression()`) the player builds. Null if they back out.
-	*/
+/// A stat key, or parsed dice for Custom Roll. Null if they back out.
 /mob/living/proc/contest_pick(choice)
 	var/stake = contest_options()[choice]
 	if(stake != "custom")
 		return stake
 	return tgui_dice_builder(src, "Xylix's Dice Box", allow_difficulty = FALSE)
 
-/// The stat or dice a side staked, as it reads in chat.
 /proc/contest_pick_label(pick)
 	return islist(pick) ? dice_expression_string(pick) : pick
 
 
-/// Bare `*contested` shortcut - opens the same target/stat prompts as the Contested Roll verb.
 /datum/emote/living/contested_roll_emote
 	key = "contested"
 	mob_type_allowed_typecache = /mob/living/carbon/human
@@ -1215,7 +1146,7 @@ GLOBAL_LIST_INIT(dice_stat_names, list(
 	var/mob/living/carbon/human/human = user
 	human.contested_roll()
 
-/// Called once the defender answers (or ignores) the window from contested_roll(). `src` is still the challenger.
+/// `src` is the challenger.
 /mob/living/carbon/human/proc/on_contested_roll_response(mob/living/carbon/human/defender, challenger_pick, response)
 	if(!response)
 		to_chat(src, span_warning("[defender] declines the contest."))
@@ -1225,14 +1156,11 @@ GLOBAL_LIST_INIT(dice_stat_names, list(
 		return
 
 	var/defender_pick = defender.contest_pick(response)
-	// Asked for dice and gave none, or took so long the moment passed.
 	if(!defender_pick || !hand_games_check(src, defender))
 		to_chat(src, span_warning("[defender] declines the contest."))
 		return
 
 	var/defender_label = contest_pick_label(defender_pick)
-	// Same neutral pairing treatment as the challenge announcement - the coloured half of the pair
-	// is resolve_contested_roll()'s result token.
 	var/defender_custom = islist(defender_pick)
 	defender.announce_roll("retorts with [defender_custom ? "" : "[defender.p_their()] "][stat_span(defender_label, defender_label)]!", "retorts with [defender_custom ? "" : "[defender.p_their()] "][defender_label]")
 
@@ -1240,14 +1168,11 @@ GLOBAL_LIST_INIT(dice_stat_names, list(
 	next_emote = world.time + DICE_ROLL_COOLDOWN
 	defender.next_emote = world.time + DICE_ROLL_COOLDOWN
 
-/// The top of one side of a contest: who it is, then their stat and traits.
 /proc/contest_side_header(mob/living/who, stat_key, stat_value, list/trait_sources)
 	return "<b>[html_encode("[who]")]</b><br>" + stat_header(stat_key, stat_value, trait_sources)
 
-/// What a stat is worth, then what the roller's traits add to it, on one line so a header never
-/// runs past two. A single trait is named. Several would not fit, so they show as a total and
-/// `stat_trait_breakdown()` names them elsewhere. Nothing is written for a roller with no
-/// traits. Shared by every roll that uses a stat.
+/// One line, so a single trait is named and several show as a total that `stat_trait_breakdown()`
+/// names elsewhere.
 /proc/stat_header(stat_key, stat_value, list/trait_sources)
 	var/header = "[stat_span(stat_key, "<b>[uppertext(stat_key)]</b>")] <b>[stat_value]</b>"
 	if(length(trait_sources) == 1)
@@ -1260,8 +1185,7 @@ GLOBAL_LIST_INIT(dice_stat_names, list(
 		header += "<br>Traits <b>[signed_number(trait_total)]</b>"
 	return header
 
-/// Every trait behind a header that had to fold them into a total, with the points each adds, or
-/// null when the header already named its one trait.
+/// Null when the header already named its one trait.
 /proc/stat_trait_breakdown(list/trait_sources)
 	if(length(trait_sources) < 2)
 		return null
@@ -1270,12 +1194,7 @@ GLOBAL_LIST_INIT(dice_stat_names, list(
 		entries += "[trait_key] <b>[signed_number(trait_sources[trait_key])]</b>"
 	return jointext(entries, ", ")
 
-/**
-	* A roll written out as an addition: `13 + 1 + 8 = 22`. Terms are added in the order given. A stat
-	* roll reads the stat, then what traits add, then the die, the same order its header is read in.
-	* The first term always shows, a term of nothing after it does not, and a negative one is taken
-	* away. The total takes the outcome's colour.
-	*/
+/// `13 + 1 + 8 = 22`. Zero terms after the first are left out and negative ones are taken away.
 /proc/roll_sum(outcome, list/terms)
 	var/total = 0
 	var/sum = ""
@@ -1288,27 +1207,20 @@ GLOBAL_LIST_INIT(dice_stat_names, list(
 		else if(term)
 			sum += " [term > 0 ? "+" : "-"] [abs(term)]"
 			added = TRUE
-	// With nothing added to it the first term is already the total, so there is no sum to show.
 	if(!added)
 		return roll_outcome_span(outcome, "<b>[total]</b>")
 	return "[sum] = " + roll_outcome_span(outcome, "<b>[total]</b>")
 
-/// `+3`, `-2` or `+0`, so a number always shows which way it pushes.
 /proc/signed_number(number)
 	return "[number >= 0 ? "+" : "-"][abs(number)]"
 
-/**
-	* One side of a contest, thrown: `pick` is a stat key, or parsed dice for a custom roll. Returns
-	* `list("faces", "sides", "total", "stat", "header", "terms", "trait_sources")`, `stat` being null for
-	* custom dice since they belong to no god.
-	*/
+/// `pick` is a stat key or parsed dice. Returns the same shape as `throw_dice()`.
 /mob/living/proc/contest_throw(pick)
 	if(islist(pick))
 		var/list/dice_side = throw_dice(pick)
 		dice_side["header"] = "<b>[html_encode("[src]")]</b><br>" + dice_side["header"]
 		return dice_side
 
-	// The same traits that help or hinder a stat roll count here too.
 	var/stat_value = get_stat(resolve_stat_key(pick))
 	var/trait_effect = get_roll_trait_effect(pick)
 	var/die = rand(1, STAT_ROLL_DIE)
@@ -1324,36 +1236,31 @@ GLOBAL_LIST_INIT(dice_stat_names, list(
 		"crit" = natural_crit(faces, STAT_ROLL_DIE),
 	)
 
-/// How a critical ranks a side in a contest: above everything, below everything, or not at all.
 /proc/contest_crit_rank(crit)
 	if(isnull(crit))
 		return 0
 	return crit ? 1 : -1
 
-/// The note under a contest side's sum if its die was a critical, else nothing.
 /proc/contest_crit_footer(list/side)
 	if(isnull(side["crit"]))
 		return ""
 	return crit_footer(side["crit"])
 
-/// Throws for each side, adds what they staked, and announces who came out on top.
 /mob/living/proc/resolve_contested_roll(mob/living/defender, challenger_pick, defender_pick)
 	var/list/challenger_side = contest_throw(challenger_pick)
 	var/list/defender_side = defender.contest_throw(defender_pick)
 	var/challenger_total = challenger_side["total"]
 	var/defender_total = defender_side["total"]
 
-	// null for a draw - the only genuinely neutral result in a contest.
+	// null for a draw.
 	var/result = null
 	var/verdict = "Neither prevails!"
-	// A critical outranks any total: a natural 20 beats everything but another one, and a natural 1
-	// loses to everything but another one. Only when both sides rank alike do the totals decide.
+	// A critical outranks any total. Only when both sides rank alike do the totals decide.
 	var/challenger_rank = contest_crit_rank(challenger_side["crit"])
 	var/defender_rank = contest_crit_rank(defender_side["crit"])
 	var/crit = null
 	if(challenger_rank != defender_rank)
 		result = (challenger_rank > defender_rank)
-		// The glow goes to whichever critical decided it, the 20 that won or the 1 that lost.
 		crit = (max(challenger_rank, defender_rank) > 0)
 	else if(challenger_total != defender_total)
 		result = (challenger_total > defender_total)
@@ -1361,8 +1268,6 @@ GLOBAL_LIST_INIT(dice_stat_names, list(
 		var/mob/living/winner = result ? src : defender
 		verdict = "[winner] [isnull(crit) ? "" : "critically "]prevails!"
 
-	// Both totals are already under each name, and the dice are coloured by who came out ahead. All
-	// that is left is naming the traits of anyone who has too many to fit under their name.
 	var/list/trait_rows = list()
 	var/challenger_breakdown = stat_trait_breakdown(challenger_side["trait_sources"])
 	if(challenger_breakdown)
