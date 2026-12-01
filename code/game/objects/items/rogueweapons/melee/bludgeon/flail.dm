@@ -237,7 +237,7 @@
 	AddComponent(/datum/component/cursed_item, TRAIT_FREEMAN, "FLAIL")
 
 /obj/item/rogueweapon/flail/peasantwarflail/matthios/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_MATTHIOS_WEAPON)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_MATTHIOS_WEAPON))
 
 // Unique Flails.
 	// To thresh, or not to thresh? That is the question.
