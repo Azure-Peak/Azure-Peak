@@ -1,6 +1,8 @@
 # CONTRIBUTING
 Read this guide before you open a pull request. PRs that do not follow it may be closed.
 
+You must be in our [Discord](https://discord.gg/NCFXUAgCPT) to make any PRs unless specifically given exemptions. If we cannot communicate with you outside of Github and cannot verify who you are, we may close any and all PRs from you.
+
 Guide adapted and substantially modified from TGStation's CONTRIBUTING.md guide with elements taken from the CM-SS13's guide.
 
 1. [Reporting Issues](#reporting-issues)
@@ -105,6 +107,9 @@ There is no strict process when it comes to merging pull requests. Pull requests
 
 - After leaving reviews on an open pull request, maintainers may convert it to a draft. Once you have addressed all their comments to the best of your ability, feel free to mark the pull as `Ready for Review` again.
 
+## Conduct
+The same standards apply on GitHub, on Discord and in game. Being consistently hostile toward players, contributors or staff, in PR discussions, feedback threads or anywhere else, can get your PRs closed and you banned from the repository. A ban from the Discord or the game may also extend to the repository.
+
 ## Justifying Your Changes
 
 You must explain why you are submitting the pull request in the "Why It's Good For The Game" section of your pull request, and how you think your change will be beneficial to the game. Failure to do so will be grounds for rejecting your pull request wholesale, or requiring that you fix it before your pull request is merged. A reasonable justification for your changes is a requirement.
@@ -155,6 +160,7 @@ The following list is non-exhaustive, but should give you a good idea of what we
 - Player command bars or anything that presents a substantial and unjustified security risk or gives a disproportionate advantage to players who can set up external macros
 - Patching legacy UI instead of improving the new one
 - Clones of modern published games, even with names or art changed. Well known public games such as chess, poker or blackjack are fine.
+- New sexual content, such as ERP mechanics, explicit sprites, or explicit text. This requires prior approval from the MAINTAINER of the server.
 
 ### Frozen
 - Sometimes, we will declare a month or a time period where we do not accept content of certain type - most often a "No Jak" - no low effort balance or class changes. If you do not receive prior approval after discussion, your PR can be closed unilaterally.
@@ -167,6 +173,8 @@ Roguetown and its forks have a troubled history. The codebase was partially foun
 
 A PR containing any of the following will be closed. Content found after merge can be removed without discussion by any of the coder team. The author may be banned from the repository if it was found to be deliberate and egregious.
 
+This list only covers what we already know about or common cases. Acting in bad faith, adding disguised content, rules lawyering or hostility in review can get you banned from the repository on first notice.
+
 ### Real world hate
 - Nazi, neo-Nazi and fascist content: names, symbols, uniforms, slogans and anything styled after them.
 - The KKK and other hate groups or movements: names, ranks, titles and rituals, including fantasy versions of them.
@@ -174,7 +182,7 @@ A PR containing any of the following will be closed. Content found after merge c
 - Real religious symbols placed to mock or degrade, such as a Star of David on a carpet.
 - Real world slurs anywhere, including variable names, comments and commit messages.
 - Modern race science and its language, such as eugenics, racial hygiene, phrenology, "master race", "subhuman", "race mixing", "race wars". These are 19th and 20th century concepts and ideas, widely derided and have no place in the setting.
-- Caricatures of real ethnic or religious groups, including through fantasy cultures based on them.
+- Caricatures of real ethnic, religious, sexuial or gender identity groups, including through fantasy cultures based on them.
 - Glorifying real terrorists, mass shooters, genocides or atrocities, and memes built on them.
 
 ### Real history and modern politics
