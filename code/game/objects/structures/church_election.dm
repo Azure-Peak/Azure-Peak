@@ -1,6 +1,6 @@
 GLOBAL_DATUM_INIT(church_election, /datum/church_election, new)
 
-#define VICAR_ELECTION_DURATION (1 MINUTES)
+#define VICAR_ELECTION_DURATION (15 MINUTES)
 
 /datum/church_election
 	var/list/candidates = list()
