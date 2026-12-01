@@ -207,6 +207,11 @@
 		if(r)
 			recipe_name = r.name
 			recipe_html = r.generate_html(user)
+	else if(ispath(path, /datum/ritual_chalk_encyclopedia_entry))
+		temp_recipe = new path()
+		var/datum/ritual_chalk_encyclopedia_entry/chalk_entry = temp_recipe
+		recipe_name = initial(chalk_entry.name)
+		recipe_html = chalk_entry.generate_html()
 	else if(ispath(path, /datum/runeritual))
 		temp_recipe = new path()
 		var/datum/runeritual/r = temp_recipe

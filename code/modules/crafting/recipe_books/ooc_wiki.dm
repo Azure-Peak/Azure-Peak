@@ -32,7 +32,9 @@ GLOBAL_DATUM(recipe_wiki, /datum/recipe_wiki)
 		// Cache recipe data for all books, even those hidden from the library
 		if(!cached_book_recipes[book_key])
 			if(book_type == /obj/item/recipe_book/miracle_compendium)
-				cached_book_recipes[book_key] = build_miracle_list(book.types)
+				var/list/encyclopedia_entries = build_miracle_list(book.types)
+				encyclopedia_entries += build_ritual_list(book.types)
+				cached_book_recipes[book_key] = sortTim(encyclopedia_entries, GLOBAL_PROC_REF(cmp_miracle_entries))
 			else
 				cached_book_recipes[book_key] = build_recipe_list(book.types)
 		qdel(book)
@@ -342,7 +344,7 @@ GLOBAL_DATUM(recipe_wiki, /datum/recipe_wiki)
 			continue
 		for(var/list/pentry in patrons)
 			var/tier = pentry["tier"]
-			var/tier_label = cleric_tier_to_short(tier)
+			var/tier_label = pentry["chalk_ritual"] ? "Rite" : cleric_tier_to_short(tier)
 			entries += list(list(
 				"name" = "[s_name] ([tier_label])",
 				"path" = path_key,

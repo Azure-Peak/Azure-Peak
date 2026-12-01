@@ -147,6 +147,7 @@ GLOBAL_LIST_INIT(familiarbindingrituallist, generate_familiarbinding_rituallist(
 	var/category = "Other"
 	var/list/required_atoms = list()
 	var/list/result_atoms = list()
+	var/mechanics_desc
 	var/list/banned_atom_types = list()
 	var/mob_to_summon
 	var/blacklisted = FALSE

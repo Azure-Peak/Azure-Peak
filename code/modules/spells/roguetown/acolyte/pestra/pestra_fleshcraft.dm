@@ -1,6 +1,7 @@
 /obj/effect/proc_holder/spell/invoked/fleshcraft
 	name = "Fleshcraft"
 	desc = "Reshape flesh through divine craft."
+	mechanics_desc = "Targets a human within 1 tile and requires consent when reshaping another character. After a 10-second channel, the caster can change appearance features, colors, anatomy, or reset appearance. The target and caster must remain within 1 tile and the channel can be interrupted."
 	overlay_icon = 'icons/mob/actions/pestraspells.dmi'
 	overlay_state = "fleshcraft"
 	action_icon = 'icons/mob/actions/pestraspells.dmi'
