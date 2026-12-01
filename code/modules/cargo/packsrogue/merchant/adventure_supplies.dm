@@ -32,6 +32,12 @@
 	name = "Iron Lamptern"
 	contains = list(/obj/item/flashlight/flare/torch/lantern)
 
+/datum/supply_pack/rogue/adventure_supplies/lamptern
+	name = "Cranklite"
+	cost = 40 // Much more expensive than its components to not proliferate it *too* much
+	derive_cost = FALSE
+	contains = list(/obj/item/flashlight/flare/cranklite)
+
 /datum/supply_pack/rogue/adventure_supplies/folding_table
 	name = "Folding Table"
 	contains = list(/obj/item/folding_table_stored)
