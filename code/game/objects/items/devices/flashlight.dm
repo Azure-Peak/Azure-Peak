@@ -555,6 +555,7 @@
 
 /obj/item/flashlight/flare/cranklite/turn_off()
 	on = FALSE
+	set_light_on(FALSE)
 	playsound(src.loc, 'sound/items/firesnuff.ogg', 100)
 	if(soundloop)
 		soundloop.stop()
@@ -562,24 +563,18 @@
 /obj/item/flashlight/flare/cranklite/process()
 	fuel = max(fuel - 10, 0)
 	if(fuel >= 4 MINUTES)
-		light_inner_range = 1
-		light_outer_range = 5 // You get one minute of lamptern-level brightness, then it's dimmer
-		SEND_SIGNAL(src, COMSIG_ATOM_SET_LIGHT_RANGE, 1, 5)
+		set_light_range(2, 5) // you get 1 minute of it being lamptern-level brightness, then it decays
 		icon_state = "[initial(icon_state)]-max"
 	else if(fuel >= 1 MINUTES)
-		light_inner_range = 1
-		light_outer_range = 4
-		SEND_SIGNAL(src, COMSIG_ATOM_SET_LIGHT_RANGE, 1, 4)
+		set_light_range(1, 4)
 		icon_state = "[initial(icon_state)]-bright"
 	else
-		light_inner_range = 1
-		light_outer_range = 2
-		SEND_SIGNAL(src, COMSIG_ATOM_SET_LIGHT_RANGE, 1, 2)
+		set_light_range(1, 2)
 		icon_state = "[initial(icon_state)]-dim"
 	if(!fuel || !on)
+		set_light_range(0, 0)
 		turn_off()
-		if(!fuel)
-			item_state = "off"
+		icon_state = initial(icon_state)
 		STOP_PROCESSING(SSobj, src)
 
 /obj/item/flashlight/flare/cranklite/attack_self(mob/user)
@@ -600,7 +595,7 @@
 		if(!on)
 			on = TRUE
 			START_PROCESSING(SSobj, src)
-		set_light_on(on)
+		set_light_on(TRUE)
 	visible_message("[user] stops cranking [src].", "I stop cranking.")
 	return TRUE
 
