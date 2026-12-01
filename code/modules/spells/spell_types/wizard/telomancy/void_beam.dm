@@ -60,6 +60,7 @@
 	return TRUE
 
 /datum/action/cooldown/spell/void_beam/proc/windup_and_fire(mob/living/carbon/human/H, atom/target)
+	H.changeNext_move(beam_delay)
 	H.apply_status_effect(/datum/status_effect/swingdelay/penalty, beam_delay + 2)
 	var/list/warnings = list()
 	var/last_dir = null
