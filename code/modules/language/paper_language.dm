@@ -51,7 +51,7 @@ GLOBAL_LIST_INIT(paper_fonts, list(
 			var/pos = 1
 			while(pos <= length(inner))
 				var/tag = findtext(inner, "<", pos)
-				var/plain = html_decode(copytext(inner, pos, tag))
+				var/plain = UNLINT(html_decode(copytext(inner, pos, tag)))
 				if(trim(plain))
 					scrambled += "[copytext(plain, 1, 2) == " " ? " " : ""][html_encode(langdatum.scramble(plain))][copytext(plain, length(plain)) == " " ? " " : ""]"
 				else
