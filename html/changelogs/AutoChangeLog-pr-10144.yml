@@ -1,0 +1,11 @@
+author: "KatTheFox"
+delete-after: True
+changes:
+  - rscadd: "Reworked the entire Painted Path miracleset."
+  - rscadd: "Added several new Painter rituals."
+  - balance: "Maris are now slightly less bad. Still worse than templar-monks proper, but they should be better at defending the painters now."
+  - bugfix: "Fixed SSMapping antag retainer tracking."
+  - bugfix: "Fixed a runtime involving dropdel arrows."
+  - bugfix: "Fixed a runtime involving resetting spell cooldowns."
+  - bugfix: "Fixed a runtime involving simplemobs trying to climb walls."
+  - bugfix: "Moving between different types of water - for example, different directions of flowing water or deep/shallow variants of water - will no longer splash loudly."
