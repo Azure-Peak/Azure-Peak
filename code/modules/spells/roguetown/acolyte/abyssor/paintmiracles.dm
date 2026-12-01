@@ -139,11 +139,11 @@
 
 	switch(holy_skill)
 		if(3)
-			max_beneficiaries = 2
-		if(4, 5)
 			max_beneficiaries = 3
+		if(4, 5)
+			max_beneficiaries = 5
 		if(6)
-			max_beneficiaries = 4
+			max_beneficiaries = 7
 		else
 			max_beneficiaries = 1
 
@@ -200,16 +200,15 @@
 		"kra'khen, coat this steel!"
 	)
 	invocation_type = INVOCATION_SHOUT
-	charge_required = TRUE
-	charge_time = 0.5 SECONDS
-	cooldown_time = 35 SECONDS
+	charge_required = FALSE
+	cooldown_time = 15 SECONDS
 	devotion_cost = 25
 	associated_skill = /datum/skill/magic/holy
 
 	modes = list(
 		list("tag" = "SHARD", "name" = "Shard", "color" = PATRON_COLOR_ABYSSOR, "bow" = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/short/paint),
 		list("tag" = "COAT", "name" = "Coat", "color" = PATRON_COLOR_ABYSSOR, "bow" = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/short/paint/coat),
-		list("tag" = "GRASP", "name" = "Coat", "color" = PATRON_COLOR_ABYSSOR, "bow" = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/short/paint/grasp),
+		list("tag" = "GRASP", "name" = "Grasp", "color" = PATRON_COLOR_ABYSSOR, "bow" = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/short/paint/grasp),
 	)
 
 /datum/action/cooldown/spell/dreamwakers_bow/cast(atom/cast_on)
