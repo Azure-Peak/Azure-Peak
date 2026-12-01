@@ -1,0 +1,5 @@
+author: "awwlie"
+delete-after: True
+changes:
+  - rscadd: "estoc now has the piercing_lunge as its special"
+  - bugfix: "fixed up the intent icon_states of the estoc and created a new \"thrust\" icon."

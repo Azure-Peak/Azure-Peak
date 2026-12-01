@@ -1,0 +1,5 @@
+author: "Quinalion"
+delete-after: True
+changes:
+  - bugfix: "Jumps target the selected tile instead of the object clicked."
+  - sound: "Jumps use a surface-appropriate landing sound on wooden tables, rails and pipes."

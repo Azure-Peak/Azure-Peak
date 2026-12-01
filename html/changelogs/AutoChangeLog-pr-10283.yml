@@ -1,0 +1,4 @@
+author: "changelingonberry"
+delete-after: True
+changes:
+  - bugfix: "Inquisitor gets their missing novice holy skill"

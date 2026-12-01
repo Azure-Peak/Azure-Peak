@@ -21,6 +21,7 @@
 	freeze_cast = TRUE
 	track_target = TRUE
 	damage_structures = FALSE
+	windup_breakable = FALSE
 
 /datum/action/cooldown/spell/telegraphed_strike/mob_ability/proc/brace_charge(mob/living/charger, mob/living/victim, impact_damage, recovery)
 	if(!victim.has_status_effect(/datum/status_effect/buff/clash) && !victim.has_status_effect(/datum/status_effect/buff/parry_buffer))
@@ -49,6 +50,9 @@
 	if(spare_allies && H.faction_check_mob(L))
 		return FALSE
 	return TRUE
+
+/datum/action/cooldown/spell/telegraphed_strike/mob_ability/npc_cast_safe(atom/cast_on)
+	return spare_allies || ..()
 
 /// Blast anchored on a turf picked at cast time, rather than a pattern swept from the caster.
 /datum/action/cooldown/spell/telegraphed_strike/mob_ability/ground

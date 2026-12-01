@@ -42,7 +42,7 @@
 	var/list/choices = list("Consult Bounties", "Print List of Bounties")
 	if(get_bounty_faction_for_user(H))
 		choices += "Print Key of Absolution"
-	var/selection = input(user, "The Excidium listens", src) as null|anything in choices
+	var/selection = tgui_input_list(user, "The Excidium listens", src, null|choices)
 
 	switch(selection)
 
@@ -88,7 +88,7 @@
 		var/bounty_faction = saved_bounty.faction || get_bounty_faction_for_employer(saved_bounty.employer)
 		if(!bounty_faction)
 			continue
-		var/display_reason = html_decode(saved_bounty.reason)
+		var/display_reason = UNLINT(html_decode(saved_bounty.reason))
 		display_reason = replacetext(display_reason, "<BR>", "\n")
 		bounties += list(list(
 			"ref" = "\ref[saved_bounty]",
@@ -236,7 +236,7 @@
 				scom_announce("[faction_name]'s bounty on [target] has increased by [amount] mammon to [existing_bounty.amount] mammon.")
 			else
 				scom_announce("[faction_name] has posted a bounty of [amount] mammon for [target].")
-			message_admins("[ADMIN_LOOKUPFLW(user)] has set a bounty on [ADMIN_LOOKUPFLW(target)] with the reason of: '[reason]'")
+			message_admins("[ADMIN_LOOKUPFLW(user)] has set a bounty on [ADMIN_LOOKUPFLW(target)] with the reason of: '[html_encode(reason)]'")
 			return TRUE
 
 		if("remove_bounty")
@@ -614,6 +614,7 @@
 	if(correct_head)
 		say("A bounty has been sated.")
 		budget2change(reward_amount, A, putinhands = FALSE)
+		record_round_statistic(STATS_BOUNTY_TOTAL_CLAIMED, reward_amount)
 
 		var/obj/item/clothing/neck/old_mask = M.get_item_by_slot(SLOT_NECK)
 		if(old_mask)
