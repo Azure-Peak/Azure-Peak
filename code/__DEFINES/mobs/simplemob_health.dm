@@ -76,4 +76,4 @@
 #define HAG_TRUE_FORM_HEALTH 800
 
 // ─── Legendary
-#define WHITE_STAG_HEALTH 1200
+#define WHITE_STAG_HEALTH 1600
