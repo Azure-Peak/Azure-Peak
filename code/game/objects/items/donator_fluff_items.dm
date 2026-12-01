@@ -1175,7 +1175,7 @@
 	bloody_icon = 'icons/effects/blood64.dmi'
 
 /obj/item/clothing/head/roguetown/helmet/heavy/barbute/avantyne/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_ARMOR)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_ARMOR))
 
 /obj/item/clothing/head/roguetown/roguehood/shadedhat
 	name = "shaded hat"
@@ -2551,13 +2551,13 @@
 	bloody_icon = 'icons/effects/blood64.dmi'
 
 /obj/item/clothing/head/roguetown/helmet/bascinet/pigface/hounskull/dakken/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_AVANTYNE)
+	return (..()  list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_AVANTYNE))
 
 /obj/item/clothing/head/roguetown/helmet/heavy/knight/armet/dakken/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_AVANTYNE)
+	return (..()  list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_AVANTYNE))
 
 /obj/item/clothing/head/roguetown/helmet/heavy/barbute/visor/dakken/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_AVANTYNE)
+	return (..()  list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_AVANTYNE))
 
 /obj/item/rogueweapon/sword/dakken_sword
 	name = "avantyne-threaded sword"
@@ -2567,7 +2567,7 @@
 	sheathe_icon = "alloybsword"
 
 /obj/item/rogueweapon/sword/dakken_sword/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_AVANTYNE)
+	return (..()  list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_AVANTYNE))
 
 /obj/item/rogueweapon/sword/long/dakken_longsword
 	name = "avantyne-threaded longsword"
@@ -2577,7 +2577,7 @@
 	sheathe_icon = "alloybsword"
 
 /obj/item/rogueweapon/sword/long/dakken_longsword/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_AVANTYNE)
+	return (..()  list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_AVANTYNE))
 
 /obj/item/rogueweapon/spear/boar/frei/pike/stinketh
 	name = "Kindness of Ravens Standard"
@@ -3400,7 +3400,7 @@
 	swingsound = BLADEWOOSH_HUGE
 
 /obj/item/rogueweapon/sword/long/aticius/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ODD, HERESYDESC_GILBRANZE_ARTIFICE)
+	return (..()  list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ODD, HERESYDESC_GILBRANZE_ARTIFICE))
 
 // Waffai
 /obj/item/rogueweapon/example/waffai_broadsword
@@ -4299,7 +4299,7 @@
 	icon_state = "rosecollar"
 
 /obj/item/clothing/neck/roguetown/psicross/eora/rosecollar/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ODD, HERESYDESC_AASIMAR_BINDING)
+	return (..()  list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ODD, HERESYDESC_AASIMAR_BINDING))
 
 // Noire
 /obj/item/clothing/cloak/furcloak/woodland
@@ -5482,9 +5482,19 @@
 	item_state = "norgi_crossbow"
 	hasloadedsprite = TRUE
 
+/obj/item/clothing/head/roguetown/helmet/sallet/visored/donator_norgi_burgeonet
+	name = "visored burgeonet"
+	desc = "A vow of steel, made to never break."
+	icon_state = "visoredburgeonet"
+	icon = 'icons/clothing/donor_clothes.dmi'
+	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
+
+/obj/item/clothing/head/roguetown/helmet/sallet/visored/donator_norgi_burgeonet/attackby(obj/item/W, mob/living/user, params)
+	return
+
 /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/slurbow/decorated
 	name = "decorated slurbow"
 	desc = "A masterworked slurbow that's been assembled with unmatched care, designed to accomodate the Naledian philosophy of 'celestial velocity'."
 	icon = 'icons/obj/items/donor_weapons.dmi'
-	icon_state = "norgi_crossbow0"
-	item_state = "norgi_crossbow"
+	icon_state = "norgi_slurbow0"
+	item_state = "norgi_slurbow"

@@ -1333,7 +1333,7 @@
 /datum/loadout_item/donator/mystogan_radiantmask
 	name = "Donator Item - Radiant Golden Mask"
 	path = /obj/item/clothing/mask/rogue/facemask/goldmask/radiant
-	ckeywhitelist = list("mystoganzi")
+	ckeywhitelist = list("mystoganzi", "nooriginality")
 
 /datum/loadout_item/donator/lief_ring
 	name = "Donator Item - Blortz Incrusted Blacksteel Ring"
@@ -1341,12 +1341,12 @@
 	ckeywhitelist = list("linxsysart", "pessime959")
 
 /datum/loadout_item/donator/boemanerds
-	name = "Donator Item - plate corslet morphkit"
+	name = "Donator Kit - Plate Corslet"
 	path = /obj/item/enchantingkit/triumph_armorkini_steel
 	ckeywhitelist = list("boemanerds", "bulaven")
 
 /datum/loadout_item/donator/boemanerds/iron
-	name = "Donator Item - iron plate corslet morphkit"
+	name = "Donator Kit - Iron Plate Corslet"
 	path = /obj/item/enchantingkit/triumph_armorkini_iron
 	ckeywhitelist = list("boemanerds", "bulaven")
 
@@ -1456,4 +1456,9 @@
 /datum/loadout_item/donator/norgi_deccrossbow
 	name = "Donator Kit - Decorated Crossbow"
 	path = /obj/item/enchantingkit/donator_norgi_deccrossbow
+	ckeywhitelist = list("nooriginality")
+
+/datum/loadout_item/donator/norgi_burgeonet
+	name = "Gift - Kit, Visored Burgeonet"
+	path = /obj/item/enchantingkit/donator_norgi_burgeonet
 	ckeywhitelist = list("nooriginality")
