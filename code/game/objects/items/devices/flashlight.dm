@@ -562,19 +562,19 @@
 /obj/item/flashlight/flare/cranklite/process()
 	fuel = max(fuel - 10, 0)
 	if(fuel >= 4 MINUTES)
-		light_inner_range = 3
-		light_outer_range = 8
-		SEND_SIGNAL(src, COMSIG_ATOM_SET_LIGHT_RANGE, 3, 8)
+		light_inner_range = 1
+		light_outer_range = 5 // You get one minute of lamptern-level brightness, then it's dimmer
+		SEND_SIGNAL(src, COMSIG_ATOM_SET_LIGHT_RANGE, 1, 5)
 		icon_state = "[initial(icon_state)]-max"
 	else if(fuel >= 1 MINUTES)
-		light_inner_range = 2
-		light_outer_range = 6
-		SEND_SIGNAL(src, COMSIG_ATOM_SET_LIGHT_RANGE, 2, 6)
-		icon_state = "[initial(icon_state)]-bright"
-	else
 		light_inner_range = 1
 		light_outer_range = 4
 		SEND_SIGNAL(src, COMSIG_ATOM_SET_LIGHT_RANGE, 1, 4)
+		icon_state = "[initial(icon_state)]-bright"
+	else
+		light_inner_range = 1
+		light_outer_range = 2
+		SEND_SIGNAL(src, COMSIG_ATOM_SET_LIGHT_RANGE, 1, 2)
 		icon_state = "[initial(icon_state)]-dim"
 	if(!fuel || !on)
 		turn_off()
