@@ -4,6 +4,39 @@
 /proc/ai_is_melee_weapon(obj/item/I)
 	return istype(I, /obj/item/rogueweapon) && !(I.flags_ai_inventory & AI_ITEM_THROWING)
 
+/// Relics and ascendant weapons are not candidates for scavenging from the ground.
+/proc/ai_ignores_ground_weapon(obj/item/weapon)
+	if(!istype(weapon, /obj/item/rogueweapon))
+		return FALSE
+	var/static/list/relic_types
+	if(!relic_types)
+		relic_types = typecacheof(GLOB.church_relic_patrons)
+	var/static/list/ascendant_types = typecacheof(list(
+		/obj/item/rogueweapon/sword/zizo,
+		/obj/item/rogueweapon/sword/long/zizo,
+		/obj/item/rogueweapon/huntingknife/idagger/steel/zizo,
+		/obj/item/rogueweapon/shield/tower/metal/zizo,
+		/obj/item/rogueweapon/sword/avantyne,
+		/obj/item/rogueweapon/sword/long/avantyne,
+		/obj/item/rogueweapon/sword/rapier/avantyne,
+		/obj/item/rogueweapon/greatsword/avantyne,
+		/obj/item/rogueweapon/huntingknife/idagger/avantyne,
+		/obj/item/rogueweapon/spear/billhook/avantyne,
+		/obj/item/rogueweapon/shield/tower/metal/avantyne,
+		/obj/item/rogueweapon/huntingknife/combat/graggar,
+		/obj/item/rogueweapon/stoneaxe/woodcut/steel/graggar,
+		/obj/item/rogueweapon/greataxe/steel/doublehead/graggar,
+		/obj/item/rogueweapon/handclaw/steel/graggaredged,
+		/obj/item/rogueweapon/handclaw/steel/graggarblunt,
+		/obj/item/rogueweapon/shield/iron/graggar,
+		/obj/item/rogueweapon/huntingknife/idagger/steel/baotha,
+		/obj/item/rogueweapon/spear/partizan/baotha,
+		/obj/item/rogueweapon/huntingknife/idagger/steel/matthios,
+		/obj/item/rogueweapon/flail/peasantwarflail/matthios,
+		/obj/item/rogueweapon/sword/long/matthios,
+	))
+	return is_type_in_typecache(weapon, relic_types) || is_type_in_typecache(weapon, ascendant_types)
+
 /proc/ai_npc_has_weapon(mob/living/carbon/human/pawn)
 	if(!istype(pawn))
 		return FALSE

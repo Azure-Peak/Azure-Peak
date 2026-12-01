@@ -204,7 +204,7 @@
 	if(_draw_stowed(pawn))
 		return
 	for(var/obj/item/rogueweapon/candidate in range(1, pawn))
-		if(!isturf(candidate.loc) || !ai_is_melee_weapon(candidate))
+		if(!isturf(candidate.loc) || !ai_is_melee_weapon(candidate) || ai_ignores_ground_weapon(candidate))
 			continue
 		if(_draw_into_hand(pawn, candidate, active = TRUE))
 			return
