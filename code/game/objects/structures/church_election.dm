@@ -86,63 +86,63 @@ GLOBAL_DATUM_INIT(church_election, /datum/church_election, new)
 			to_chat(church_member, span_honeyyellow("The Vicar election has been cancelled."))
 
 /datum/church_election/proc/finish_election()
-    if(!length(candidates) || world.time < election_ends)
-        return
+	if(!length(candidates) || world.time < election_ends)
+		return
 
-    var/list/leaders = list()
-    var/highest_votes = -1
-    for(var/datum/mind/candidate as anything in candidates)
-        var/candidate_votes = 0
-        for(var/datum/mind/voter as anything in votes)
-            if(votes[voter] == candidate)
-                candidate_votes++
+	var/list/leaders = list()
+	var/highest_votes = -1
+	for(var/datum/mind/candidate as anything in candidates)
+		var/candidate_votes = 0
+		for(var/datum/mind/voter as anything in votes)
+			if(votes[voter] == candidate)
+				candidate_votes++
 
-        if(candidate_votes > highest_votes)
-            highest_votes = candidate_votes
-            leaders = list(candidate)
-        else if(candidate_votes == highest_votes)
-            leaders += candidate
+		if(candidate_votes > highest_votes)
+			highest_votes = candidate_votes
+			leaders = list(candidate)
+		else if(candidate_votes == highest_votes)
+			leaders += candidate
 
-    var/datum/mind/winner = pick(leaders)
-    candidates.Cut()
-    election_ends = null
-    votes.Cut()
-    appoint_vicar(winner)
+	var/datum/mind/winner = pick(leaders)
+	candidates.Cut()
+	election_ends = null
+	votes.Cut()
+	appoint_vicar(winner)
 
 /datum/church_election/proc/appoint_vicar(datum/mind/winner)
-    vicar = winner
-    vicar_body = winner.current
-    var/static/list/vicar_verbs = list(
-        /mob/living/carbon/human/proc/coronate_lord,
-        /mob/living/carbon/human/proc/churchannouncement,
-        /mob/living/carbon/human/proc/churchexcommunicate,
-        /mob/living/carbon/human/proc/churchpriestcurse,
-        /mob/living/carbon/human/proc/churcheapostasy,
-        /mob/living/carbon/human/proc/completesermon,
-    )
+	vicar = winner
+	vicar_body = winner.current
+	var/static/list/vicar_verbs = list(
+		/mob/living/carbon/human/proc/coronate_lord,
+		/mob/living/carbon/human/proc/churchannouncement,
+		/mob/living/carbon/human/proc/churchexcommunicate,
+		/mob/living/carbon/human/proc/churchpriestcurse,
+		/mob/living/carbon/human/proc/churcheapostasy,
+		/mob/living/carbon/human/proc/completesermon,
+	)
 
 	//Sanity check. Makes sure the Vicar doesn't lose any extra verbs that they shouldn't.
-    granted_verbs.Cut()
-    for(var/verb_path in vicar_verbs)
-        if(!(verb_path in vicar_body.verbs))
-            granted_verbs += verb_path
+	granted_verbs.Cut()
+	for(var/verb_path in vicar_verbs)
+		if(!(verb_path in vicar_body.verbs))
+			granted_verbs += verb_path
 
-    add_verb(vicar_body, granted_verbs)
-    GLOB.church_devotion.grant_shepherd_verb(vicar_body)
+	add_verb(vicar_body, granted_verbs)
+	GLOB.church_devotion.grant_shepherd_verb(vicar_body)
 
-    granted_spells.Cut()
-    for(var/spell_type in list(/obj/effect/proc_holder/spell/self/convertrole/templar/vicar, /obj/effect/proc_holder/spell/self/convertrole/monk/vicar))
-        var/obj/effect/proc_holder/spell/spell = new spell_type
-        winner.AddSpell(spell)
-        if(!QDELETED(spell) && (spell in winner.spell_list))
-            granted_spells += spell
+	granted_spells.Cut()
+	for(var/spell_type in list(/obj/effect/proc_holder/spell/self/convertrole/templar/vicar, /obj/effect/proc_holder/spell/self/convertrole/monk/vicar))
+		var/obj/effect/proc_holder/spell/spell = new spell_type
+		winner.AddSpell(spell)
+		if(!QDELETED(spell) && (spell in winner.spell_list))
+			granted_spells += spell
 
 
-    priority_announce(
-        "By the grace and providence of the Ten, [vicar_body.real_name] has been appointed as Vicar to oversee the affairs of the Church in the Bishop's absence. May they serve dutifully as a guiding hand to the faithful and uphold the teachings of the Holy See.",
-        "The Church Announces",
-        'sound/misc/bell.ogg',
-    )
+	priority_announce(
+		"By the grace and providence of the Ten, [vicar_body.real_name] has been appointed as Vicar to oversee the affairs of the Church in the Bishop's absence. May they serve dutifully as a guiding hand to the faithful and uphold the teachings of the Holy See.",
+		"The Church Announces",
+		'sound/misc/bell.ogg',
+	)
 
 /datum/church_election/proc/remove_vicar()
 	if(vicar_body && !QDELETED(vicar_body))
