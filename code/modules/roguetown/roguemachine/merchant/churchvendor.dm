@@ -131,6 +131,7 @@
 		GLOB.church_favor.add(cost)
 		to_chat(user, span_warning("The requisition could not be delivered. Divine favor has been refunded."))
 		return FALSE
+	ADD_TRAIT(delivery, TRAIT_CHURCH_IMPORTED, TRAIT_GENERIC)
 	GLOB.church_favor.requisition_history.Insert(1, list(list(
 		"id" = length(GLOB.church_favor.requisition_history) + 1,
 		"buyer" = user.name,

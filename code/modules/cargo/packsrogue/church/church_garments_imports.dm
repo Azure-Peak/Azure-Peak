@@ -114,7 +114,7 @@
 	id = "golden_amulet_astrata"
 	name = "Golden Amulet of Astrata"
 	category = "garments"
-	cost = 30
+	cost = 80
 	item_type = /obj/item/clothing/neck/roguetown/psicross/astrata/g
 
 /datum/church_requisition/amulet_noc
@@ -128,7 +128,7 @@
 	id = "golden_amulet_noc"
 	name = "Golden Amulet of Noc"
 	category = "garments"
-	cost = 30
+	cost = 80
 	item_type = /obj/item/clothing/neck/roguetown/psicross/noc/g
 
 /datum/church_requisition/amulet_abyssor
@@ -142,7 +142,7 @@
 	id = "golden_amulet_abyssor"
 	name = "Golden Amulet of Abyssor"
 	category = "garments"
-	cost = 30
+	cost = 80
 	item_type = /obj/item/clothing/neck/roguetown/psicross/abyssor/g
 
 /datum/church_requisition/amulet_dendor
@@ -156,7 +156,7 @@
 	id = "golden_amulet_dendor"
 	name = "Golden Amulet of Dendor"
 	category = "garments"
-	cost = 30
+	cost = 80
 	item_type = /obj/item/clothing/neck/roguetown/psicross/dendor/g
 
 /datum/church_requisition/amulet_eora
@@ -170,7 +170,7 @@
 	id = "golden_amulet_eora"
 	name = "Golden Amulet of Eora"
 	category = "garments"
-	cost = 30
+	cost = 80
 	item_type = /obj/item/clothing/neck/roguetown/psicross/eora/g
 
 /datum/church_requisition/amulet_malum
@@ -184,7 +184,7 @@
 	id = "golden_amulet_malum"
 	name = "Golden Amulet of Malum"
 	category = "garments"
-	cost = 30
+	cost = 80
 	item_type = /obj/item/clothing/neck/roguetown/psicross/malum/g
 
 /datum/church_requisition/amulet_necra
@@ -198,7 +198,7 @@
 	id = "golden_amulet_necra"
 	name = "Golden Amulet of Necra"
 	category = "garments"
-	cost = 30
+	cost = 80
 	item_type = /obj/item/clothing/neck/roguetown/psicross/necra/g
 
 /datum/church_requisition/amulet_pestra
@@ -212,7 +212,7 @@
 	id = "golden_amulet_pestra"
 	name = "Golden Amulet of Pestra"
 	category = "garments"
-	cost = 30
+	cost = 80
 	item_type = /obj/item/clothing/neck/roguetown/psicross/pestra/g
 
 /datum/church_requisition/amulet_ravox
@@ -226,7 +226,7 @@
 	id = "golden_amulet_ravox"
 	name = "Golden Amulet of Ravox"
 	category = "garments"
-	cost = 30
+	cost = 80
 	item_type = /obj/item/clothing/neck/roguetown/psicross/ravox/g
 
 /datum/church_requisition/amulet_xylix
@@ -240,5 +240,5 @@
 	id = "golden_amulet_xylix"
 	name = "Golden Amulet of Xylix"
 	category = "garments"
-	cost = 30
+	cost = 80
 	item_type = /obj/item/clothing/neck/roguetown/psicross/xylix/g

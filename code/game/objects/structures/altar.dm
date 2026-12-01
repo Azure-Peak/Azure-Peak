@@ -142,6 +142,9 @@ GLOBAL_LIST_EMPTY(church_altars)
 	return is_type_in_list(offering, decorated_weapons)
 
 /obj/structure/altar/attackby(obj/item/offering, mob/living/user, params)
+	if(HAS_TRAIT(offering, TRAIT_CHURCH_IMPORTED))
+		to_chat(user, span_warning("The altar refuses items imported by the Church."))
+		return TRUE
 	for(var/obj/item/item as anything in offering.GetAllContents(/obj/item))
 		if(item.unmintable)
 			to_chat(user, span_warning("The altar refuses stolen goods and town property."))
