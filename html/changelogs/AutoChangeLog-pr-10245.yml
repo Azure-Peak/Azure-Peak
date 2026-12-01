@@ -1,0 +1,4 @@
+author: "KatTheFox"
+delete-after: True
+changes:
+  - bugfix: "Bishop can now cast all their spells, regardless of what amulet type they're wearing."

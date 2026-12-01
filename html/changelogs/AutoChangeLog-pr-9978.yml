@@ -1,0 +1,4 @@
+author: "JustSomeGal"
+delete-after: True
+changes:
+  - rscadd: "Inquisition ears now must be in-hand to be toggled on/off and send a message to all in sight similar to SCOMstones"
