@@ -212,11 +212,13 @@
 			break
 		indicators += new /obj/effect/temp_visual/telegraph/geomancy(cur)
 	playsound(H, 'sound/foley/stone_scrape.ogg', 60, TRUE)
+	start_windup(H)
 	sleep(telegraph_time)
+	end_windup(H)
 	for(var/obj/effect/E in indicators)
 		qdel(E)
 
-	if(QDELETED(H) || H.stat != CONSCIOUS)
+	if(QDELETED(H) || H.stat != CONSCIOUS || windup_broken)
 		end_ramstam(H, null, initial(H.alpha))
 		return
 

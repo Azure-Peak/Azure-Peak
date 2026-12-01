@@ -1,0 +1,5 @@
+author: "WeNeedMorePhoron"
+delete-after: True
+changes:
+  - rscadd: "Fortune now improves chances of getting good fishes while fishing"
+  - rscadd: "Restored statpanel's stat explanation made by reen"

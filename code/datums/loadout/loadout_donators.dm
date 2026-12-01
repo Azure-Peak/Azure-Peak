@@ -1228,6 +1228,11 @@
 	path = /obj/item/undies/bikini/shibari
 	ckeywhitelist = list("trueterrydactyl")
 
+/datum/loadout_item/donator/trueterrydactyl_rapier
+	name = "Donator Kit - Fatalis"
+	path = /obj/item/enchantingkit/terry_rapier
+	ckeywhitelist = list("trueterrydactyl")
+
 /datum/loadout_item/donator/guidesa_bonebuckler
 	name = "Donator Kit - Bone Buckler"
 	path = /obj/item/enchantingkit/weapon/guidesa_bonebuckler
@@ -1439,7 +1444,7 @@
 /datum/loadout_item/donator/forgefiendrobe
 	name = "Donator Item - Forgefiend Robes"
 	path = /obj/item/clothing/cloak/forgefiend
-	ckeywhitelist = list("Tamaya")
+	ckeywhitelist = list("tamaya")
 
 /datum/loadout_item/donator/universal/forgefiendhood
 	name = "Donator Item - Forgefiend Hood"
