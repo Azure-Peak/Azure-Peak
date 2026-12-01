@@ -1212,3 +1212,29 @@
 	reqs = list(/obj/item/scrap = 1, /obj/item/alch/coaldust = 1, /obj/item/natural/fibers = 3)
 	skillcraft = /datum/skill/craft/engineering
 	craftdiff = 4
+
+/datum/crafting_recipe/roguetown/engineering/cranklite
+	name = "cranklite (engineering)"
+	display_category = ITEM_CAT_ENG_MACHINERY
+	result = /obj/item/flashlight/flare/cranklite
+	reqs = list(
+		/obj/item/roguegem/amethyst = 1,
+		/obj/item/roguegear = 1,
+	)
+	verbage_simple = "engineer"
+	verbage = "engineers"
+	skillcraft = /datum/skill/craft/engineering
+	craftdiff = 2
+
+/datum/crafting_recipe/roguetown/engineering/cranklite_diamond
+	name = "dorpel cranklite (engineering)"
+	display_category = ITEM_CAT_ENG_MACHINERY
+	result = /obj/item/flashlight/flare/cranklite/diamond
+	reqs = list(
+		/obj/item/roguegem/diamond = 1,
+		/obj/item/roguegear = 1,
+	)
+	verbage_simple = "engineer"
+	verbage = "engineers"
+	skillcraft = /datum/skill/craft/engineering
+	craftdiff = 3

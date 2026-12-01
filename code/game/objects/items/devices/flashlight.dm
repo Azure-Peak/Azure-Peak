@@ -529,3 +529,83 @@
 	desc = "A large and decorated pumpkin shell... It seems drunk?!"
 	icon_state = "pumpkinlamp3"
 	item_state = "pumpkinlamp3"
+
+/obj/item/flashlight/flare/cranklite
+	name = "cranklite"
+	desc = "A small engineered amythortz-and-brass gadget strung with twine. It can be worn anywhere on the body as a portable source of light, but it must be cranked regularly."
+	w_class = WEIGHT_CLASS_SMALL
+	light_outer_range = 0
+	light_color = LIGHT_COLOR_PINK
+	on = FALSE
+	var/max_fuel = 5 MINUTES
+	fuel = 0
+	var/crank_amount = 15 SECONDS
+	var/crank_time = 0.5 SECONDS
+	force = 1
+	grid_width = 32
+	grid_height = 32
+	icon = 'icons/roguetown/clothing/neck.dmi'
+	icon_state = "cranklite"
+	item_state = "cranklite"
+	pickup_sound = 'sound/foley/equip/chain_equip.ogg'
+	flags_1 = null
+	possible_item_intents = list(/datum/intent/use)
+	slot_flags = ITEM_SLOT_ALL
+	var/datum/looping_sound/torchloop/soundloop
+
+/obj/item/flashlight/flare/cranklite/turn_off()
+	on = FALSE
+	playsound(src.loc, 'sound/items/firesnuff.ogg', 100)
+	if(soundloop)
+		soundloop.stop()
+
+/obj/item/flashlight/flare/cranklite/process()
+	fuel = max(fuel - 10, 0)
+	if(fuel >= 4 MINUTES)
+		light_inner_range = 3
+		light_outer_range = 8
+		SEND_SIGNAL(src, COMSIG_ATOM_SET_LIGHT_RANGE, 3, 8)
+		icon_state = "[initial(icon_state)]-max"
+	else if(fuel >= 1 MINUTES)
+		light_inner_range = 2
+		light_outer_range = 6
+		SEND_SIGNAL(src, COMSIG_ATOM_SET_LIGHT_RANGE, 2, 6)
+		icon_state = "[initial(icon_state)]-bright"
+	else
+		light_inner_range = 1
+		light_outer_range = 4
+		SEND_SIGNAL(src, COMSIG_ATOM_SET_LIGHT_RANGE, 1, 4)
+		icon_state = "[initial(icon_state)]-dim"
+	if(!fuel || !on)
+		turn_off()
+		if(!fuel)
+			item_state = "off"
+		STOP_PROCESSING(SSobj, src)
+
+/obj/item/flashlight/flare/cranklite/attack_self(mob/user)
+	user.changeNext_move(CLICK_CD_FAST)
+	if (fuel <= max_fuel - 20)
+		visible_message("[user] starts cranking [src].", "I start cranking.")
+	else
+		to_chat(user, span_warning("It's already fully cranked."))
+		return
+	for(var/i in 1 to 20)
+		if(fuel >= max_fuel - 10)
+			to_chat(user, span_warning("It's fully cranked."))
+			break
+		if(!do_after(user, crank_time))
+			break
+		playsound(src.loc, 'sound/foley/cranklite_crank.ogg', 100, vary = TRUE)
+		fuel = min(fuel + crank_amount, max_fuel)
+		if(!on)
+			on = TRUE
+			START_PROCESSING(SSobj, src)
+		set_light_on(on)
+	visible_message("[user] stops cranking [src].", "I stop cranking.")
+	return TRUE
+
+/obj/item/flashlight/flare/cranklite/diamond
+	name = "dorpel cranklite"
+	desc = "A small engineered dorpel-and-brass gadget strung with goldthreaded twine. It can be worn anywhere on the body as a portable source of light, but it must be cranked regularly. It glimmers and shines beautifully."
+	light_color = LIGHT_COLOR_WHITE
+	icon_state = "cranklite_dorpel"

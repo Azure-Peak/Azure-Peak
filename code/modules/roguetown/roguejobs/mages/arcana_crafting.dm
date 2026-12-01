@@ -92,6 +92,19 @@
 				/obj/item/magic/voidstone = 1)
 	craftdiff = SKILL_LEVEL_EXPERT
 
+/datum/crafting_recipe/roguetown/arcana/cranklite
+	name = "cranklite (arcana)"
+	result = /obj/item/flashlight/flare/cranklite
+	reqs = list(/obj/item/roguegem/amethyst = 1,
+				/obj/item/roguegear = 1)
+
+/datum/crafting_recipe/roguetown/arcana/cranklite_diamond
+	name = "dorpel cranklite (arcana)"
+	result = /obj/item/flashlight/flare/cranklite/diamond
+	reqs = list(/obj/item/roguegem/diamond = 1,
+				/obj/item/roguegear = 1)
+	craftdiff = SKILL_LEVEL_JOURNEYMAN
+
 // ========== Fission (downgrade, same realm) ==========
 // Lesser: 1 T2 → 2 T1. Greater: 1 T3 → 2 T2. Grand: 1 T4 → 1 T3.
 
