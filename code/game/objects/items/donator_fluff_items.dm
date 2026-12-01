@@ -5379,6 +5379,7 @@
 	sleevetype = "leaf_cloak_spring"
 	hoodtype = /obj/item/clothing/head/hooded/rainhood/leaf
 	var/leaf_season = FLORA_SEASON_SPRING
+	var/has_leaf_overlay = TRUE
 
 /obj/item/clothing/cloak/raincloak/leaf/proc/apply_flora_season(season)
 	if(!has_leaf_overlay)
@@ -5429,6 +5430,7 @@
 	icon = 'icons/clothing/donor_clothes.dmi'
 	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
 	var/leaf_season = FLORA_SEASON_SPRING
+	var/has_leaf_overlay = TRUE
 
 /obj/item/clothing/head/hooded/rainhood/leaf/apply_flora_season(season)
 	if(!has_leaf_overlay)
