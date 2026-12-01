@@ -45,7 +45,8 @@
 		TRAIT_ZOMBIE_IMMUNE,
 		TRAIT_UNCONVERTIBLE,
 		TRAIT_NONAMESTEAL,
-		TRAIT_BLOOD_RESISTANCE // i know, i know, but they genuinely bleed out WAY too fast without it. consider that they have no armor and can't drink water to regen blood
+		TRAIT_BLOOD_RESISTANCE, // i know, i know, but they genuinely bleed out WAY too fast without it. consider that they have no armor and can't drink water to regen blood
+		TRAIT_COMBAT_AWARE // for better infernal backseat gaming. doesn't apply when they possess someone
 	)
 	origin = "The Hells"
 	origin_default = /datum/virtue/origin/unselectable/infernal
