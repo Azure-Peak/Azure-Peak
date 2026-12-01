@@ -10,7 +10,7 @@
 
 /obj/item/enchantingkit
 	name = "morphing elixir"
-	desc = "A small container of special morphing dust, perfect to make a specific item."eeee
+	desc = "A small container of special morphing dust, perfect to make a specific item."
 	grid_width = 32
 	grid_height = 64
 	w_class = WEIGHT_CLASS_SMALL	//So can fit in a bag, we don't need these large. They're just used to apply to items.
