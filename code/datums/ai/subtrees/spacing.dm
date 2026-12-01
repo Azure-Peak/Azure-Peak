@@ -186,6 +186,8 @@
 	var/atom/target = controller.blackboard[target_key]
 	if(QDELETED(target))
 		return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_FAILED
+	if(LAZYACCESS(controller.current_behaviors, GET_AI_BEHAVIOR(/datum/ai_behavior/ranged_weave)))
+		return AI_BEHAVIOR_DELAY
 	if(COOLDOWN_FINISHED(controller, movement_cooldown))
 		ai_strafe_step(controller, target, controller.blackboard[BB_STRAFE_KEEP_DISTANCE] || 0, !!controller.blackboard[BB_THROW_WINDUP_UNTIL])
 	return AI_BEHAVIOR_DELAY

@@ -159,6 +159,7 @@
 		/datum/ai_planning_subtree/flee_target,
 		/datum/ai_planning_subtree/tree_climb,
 		/datum/ai_planning_subtree/tree_descend,
+		/datum/ai_planning_subtree/ranged_weave,
 		/datum/ai_planning_subtree/archer_base, // Archer only
 		/datum/ai_planning_subtree/retrieve_arrows, // Archer only
 		/datum/ai_planning_subtree/ranged_attack_subtree, // Archer only
@@ -204,6 +205,7 @@
 		/datum/ai_planning_subtree/flee_target,
 		/datum/ai_planning_subtree/tree_climb,
 		/datum/ai_planning_subtree/aggro_find_target,
+		/datum/ai_planning_subtree/ranged_weave,
 		/datum/ai_planning_subtree/attack_obstacle_in_path,
 		/datum/ai_planning_subtree/spell_rotation,
 		/datum/ai_planning_subtree/stamina_disengage/caster,
@@ -264,6 +266,7 @@
 		/datum/ai_planning_subtree/flee_target,
 		/datum/ai_planning_subtree/tree_climb,
 		/datum/ai_planning_subtree/aggro_find_target,
+		/datum/ai_planning_subtree/ranged_weave,
 		/datum/ai_planning_subtree/stamina_disengage,
 		/datum/ai_planning_subtree/attack_obstacle_in_path,
 		/datum/ai_planning_subtree/spacing/ranged/thrower,
