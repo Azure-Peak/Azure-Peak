@@ -85,20 +85,83 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	if(pawn.stat == DEAD)
 		pawn.butcher(user)
 		return
-	if(user.get_skill_level(/datum/skill/labor/butchering) < LIVESTOCK_SLAUGHTER_MIN_SKILL)
+	var/skill = user.get_skill_level(/datum/skill/labor/butchering)
+	if(skill < LIVESTOCK_SLAUGHTER_MIN_SKILL)
 		to_chat(user, span_warning("I don't know how to slaughter livestock."))
 		return
+	var/slaughter_time = max(LIVESTOCK_SLAUGHTER_TIME - (skill - LIVESTOCK_SLAUGHTER_MIN_SKILL) * LIVESTOCK_SLAUGHTER_TIME_PER_SKILL, LIVESTOCK_SLAUGHTER_MIN_TIME)
 	var/target_name = count > 1 ? "one of the [base_name]s" : "\the [pawn]"
 	user.visible_message(span_notice("[user] begins to slaughter [target_name]."), span_notice("I begin to slaughter [target_name]."))
-	if(!do_after(user, LIVESTOCK_SLAUGHTER_TIME, target = pawn) || QDELETED(pawn) || pawn.stat == DEAD)
+	if(!do_after(user, slaughter_time, target = pawn) || QDELETED(pawn) || pawn.stat == DEAD)
 		return
+	var/obj/structure/meathook/hook = pawn.buckled
+	if(!istype(hook))
+		hook = null
+		for(var/obj/structure/meathook/nearby_hook in range(1, pawn))
+			if(!nearby_hook.has_buckled_mobs())
+				hook = nearby_hook
+				break
 	var/mob/living/simple_animal/carcass = pawn
 	if(count > 1)
 		carcass = lose_animals(1, TRUE)
 	else
 		pawn.death()
-	if(carcass)
-		carcass.butcher(user)
+	if(!carcass)
+		return
+	if(hook && carcass.buckled != hook)
+		hook.hang(carcass)
+	carcass.butcher(user, !!hook)
+
+/datum/component/domestic_animal/proc/split_one()
+	var/mob/living/simple_animal/pawn = parent
+	var/turf/drop_turf = get_turf(pawn)
+	if(count <= 1 || !drop_turf)
+		return
+	var/was_fattened = fattened_count > 0
+	if(was_fattened)
+		fattened_count--
+	var/damage_share = (pawn.maxHealth - pawn.health) / count
+	count--
+	GLOB.livestock_counts[profile.type]--
+	job_counts = min(job_counts, count)
+	losing_animals = TRUE
+	if(damage_share > 0)
+		pawn.adjustHealth(-damage_share, updating_health = FALSE, forced = TRUE)
+	update_herd()
+	losing_animals = FALSE
+	var/mob/living/simple_animal/single = new pawn.type(drop_turf)
+	single.tame = pawn.tame
+	var/datum/component/domestic_animal/single_animal = single.GetComponent(/datum/component/domestic_animal)
+	if(single_animal)
+		single_animal.tried_joining = TRUE
+		single_animal.active_job = active_job
+		single_animal.fattened_count = was_fattened ? 1 : 0
+	if(damage_share > 0)
+		single.adjustHealth(damage_share, forced = TRUE)
+	return single
+
+/datum/component/domestic_animal/proc/mechanics_examine()
+	. = list()
+	var/mob/living/simple_animal/pawn = parent
+	if(profile.max_herd_size > 1)
+		. += span_info("This looks like a domestic animal. Domestic animals can form herds of up to [profile.max_herd_size] with creatures of the same age and sex.")
+	else
+		. += span_info("This looks like a domestic animal.")
+	. += span_info("You can feed it by hand or leave food on the ground and it will eat it themselves. It holds up to [max_food_unit] food. For an animal to grow, reproduce, produce or fatten, it needs as many food units as the job requires at once. It still eats even if there's nothing to do.")
+	. += span_info("If it goes hungry for [DisplayTimeText(LIVESTOCK_STARVING_LOSE_FATTENED)], it loses its fattening.")
+	if(!pawn.adult_growth)
+		. += span_info("Right click to set the purpose of an animal.")
+		if(profile.max_herd_size > 1)
+			. += span_info("Right click it next to another adult of its kind and sex to Gather them into a herd. New adults join a nearby herd on their own.")
+	if(pawn.gender == FEMALE && length(pawn.childtype))
+		. += span_info("Breeding needs a male of its kind nearby.")
+	if(istype(pawn, /mob/living/simple_animal/hostile/retaliate/rogue/chicken))
+		. += span_info("Hens lay on a nest, which they build from fibers or sticks. Eggs only hatch if a rooster is nearby.")
+	if(udder)
+		. += span_info("Milk it with a bucket.")
+	. += span_info("Use the Butcher intent of a knife to slaughter it, with [LIVESTOCK_SLAUGHTER_MIN_SKILL_NAME] Butchering or better.")
+	if(count > 1)
+		. += span_info("This herd is [count] [base_name]s, [fattened_count] of them fattened.")
 
 /datum/component/domestic_animal/proc/population_full()
 	return GLOB.livestock_counts[profile.type] >= profile.max_population
