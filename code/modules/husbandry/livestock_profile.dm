@@ -87,6 +87,8 @@ GLOBAL_LIST_INIT(livestock_profiles, init_subtypes_w_path_keys(/datum/livestock_
 	)
 	fattened_butcher_bonus = list(
 		/obj/item/reagent_containers/food/snacks/rogue/meat/fatty = SWINE_FATTENED_BONUS_FATTY,
+		/obj/item/reagent_containers/food/snacks/rogue/meat/ham = SWINE_FATTENED_BONUS_HAM,
+		/obj/item/reagent_containers/food/snacks/rogue/meat/pork_belly = SWINE_FATTENED_BONUS_BELLY,
 		/obj/item/reagent_containers/food/snacks/fat = SWINE_FATTENED_BONUS_FAT,
 	)
 
