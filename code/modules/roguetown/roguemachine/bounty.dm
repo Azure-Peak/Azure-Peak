@@ -621,7 +621,7 @@
 		budget2change(reward_amount, A, putinhands = FALSE)
 		record_round_statistic(STATS_BOUNTY_TOTAL_CLAIMED, reward_amount)
 		if(bounty_faction == "church" && unremovable_bounty)
-			GLOB.church_favor.earn(50, "RAVOX - VILLAIN APPREHENDED")
+			GLOB.church_favor.earn(100, "RAVOX - VILLAIN APPREHENDED")
 
 		var/obj/item/clothing/neck/old_mask = M.get_item_by_slot(SLOT_NECK)
 		if(old_mask)
