@@ -5,10 +5,17 @@
 	crate_type = /obj/structure/closet/crate/chest/merchant
 
 /datum/supply_pack/rogue/livestock/saiga
-	name = "Saiga"
+	name = "Saiga Buck (Saddled)"
 	cost = 150
 	contains = list(
 					/mob/living/simple_animal/hostile/retaliate/rogue/saiga/saigabuck/tame/saddled,
+				)
+
+/datum/supply_pack/rogue/livestock/saiga_doe
+	name = "Saiga Doe"
+	cost = 120
+	contains = list(
+					/mob/living/simple_animal/hostile/retaliate/rogue/saiga/tame,
 				)
 
 

@@ -133,4 +133,5 @@
 	if(bbarding)
 		. += span_notice("This animal is wearing a bard: ([bbarding.name]).")
 
+	SEND_SIGNAL(src, COMSIG_PARENT_EXAMINE, user, .)
 	. += "✠ ------------ ✠</span>"

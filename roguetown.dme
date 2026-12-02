@@ -1411,6 +1411,7 @@
 #include "code\game\objects\items\rogueitems\wood_items.dm"
 #include "code\game\objects\items\rogueitems\magic\mageitems.dm"
 #include "code\game\objects\items\rogueitems\magic\magic_resources.dm"
+#include "code\game\objects\items\rogueitems\natural\acorn.dm"
 #include "code\game\objects\items\rogueitems\natural\animals.dm"
 #include "code\game\objects\items\rogueitems\natural\ash.dm"
 #include "code\game\objects\items\rogueitems\natural\brick.dm"

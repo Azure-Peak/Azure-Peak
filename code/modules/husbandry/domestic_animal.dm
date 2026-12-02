@@ -150,7 +150,7 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	else
 		. += span_info("A domestic animal.")
 	var/grazing = profile.grazes ? ", or let it graze tall grass" : ""
-	. += span_info("Feed it by hand or on the ground[grazing]. It holds [max_food_unit] food: crops count for two, grass, hay and worms for one. Each job takes its whole cost at the start, and if it goes unfed for [DisplayTimeText(LIVESTOCK_STARVING_LOSE_FATTENED)] it loses its fattening.")
+	. += span_info("Feed it by hand or on the ground[grazing]. It holds [max_food_unit] handfuls of feed: crops count for two, grass, hay, worms and acorns for one. Each job charges its entire cost at the beginning, and if it goes unfed for [DisplayTimeText(LIVESTOCK_STARVING_LOSE_FATTENED)] it loses its fattening.")
 	if(!pawn.adult_growth)
 		if(profile.max_herd_size > 1)
 			. += span_info("Right click to set its purpose, or to Gather the adults beside it into a herd.")
@@ -193,6 +193,7 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 		/obj/structure/flora/roguegrass,
 		/obj/item/natural/hay,
 		/obj/item/natural/worms,
+		/obj/item/natural/acorn,
 	))
 	return forage[food.type] ? LIVESTOCK_FEED_FORAGE : LIVESTOCK_FEED_CROP
 
@@ -334,6 +335,9 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 /datum/component/domestic_animal/proc/their()
 	var/mob/living/simple_animal/pawn = parent
 	return pawn.p_their(FALSE, count > 1 ? PLURAL : null)
+
+/datum/component/domestic_animal/proc/handfuls(amount)
+	return "[amount] handful[amount == 1 ? "" : "s"] of feed"
 
 /datum/component/domestic_animal/proc/they_verb(verb)
 	var/mob/living/simple_animal/pawn = parent
@@ -528,26 +532,28 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 /datum/component/domestic_animal/proc/on_examine(datum/source, mob/user, list/examine_list)
 	SIGNAL_HANDLER
 	var/mob/living/simple_animal/pawn = parent
+	var/list/status = list()
 	if(fattened_count >= count)
-		examine_list += span_info("[theyre()] fattened.")
+		status += "[theyre()] fattened."
 	else if(fattened_count)
-		examine_list += span_info("[fattened_count] of them [fattened_count > 1 ? "are" : "is"] fattened.")
-	if(pawn.stat == DEAD)
-		return
-	if(active_job in jobs)
-		var/datum/livestock_job/job = GLOB.livestock_jobs[active_job]
-		var/active_line = job.active_examine(src)
-		if(active_line)
-			examine_list += span_info(active_line)
-	if(current_job)
-		var/doing_line = current_job.doing_examine(src)
-		if(doing_line)
-			examine_list += job_ends_at ? span_info(doing_line) : span_warning(doing_line)
-	if(is_full())
-		examine_list += span_info("[they_verb("look")] very full.")
-	else if(food_unit > 0)
-		examine_list += span_info("[they_verb("look")] not very full.")
-	else
-		examine_list += span_info("[they_verb("look")] empty.")
-	if(hungry_since && world.time - hungry_since >= LIVESTOCK_STARVING_AFTER)
-		examine_list += span_warning("[theyre()] starving.")
+		status += "[fattened_count] of them [fattened_count > 1 ? "are" : "is"] fattened."
+	if(pawn.stat != DEAD)
+		if(active_job in jobs)
+			var/datum/livestock_job/job = GLOB.livestock_jobs[active_job]
+			var/active_line = job.active_examine(src)
+			if(active_line)
+				status += active_line
+		if(current_job)
+			var/doing_line = current_job.doing_examine(src)
+			if(doing_line)
+				status += job_ends_at ? doing_line : span_warning(doing_line)
+		if(is_full())
+			status += "[they_verb("look")] well fed."
+		else if(food_unit > 0)
+			status += "[they_verb("look")] peckish."
+		else
+			status += "[they_verb("look")] unfed."
+		if(hungry_since && world.time - hungry_since >= LIVESTOCK_STARVING_AFTER)
+			status += span_warning("[theyre()] starving.")
+	if(length(status))
+		examine_list += span_info(status.Join(" "))

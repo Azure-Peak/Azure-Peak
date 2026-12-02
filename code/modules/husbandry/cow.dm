@@ -1,7 +1,7 @@
 
 /mob/living/simple_animal/hostile/retaliate/rogue/cow
 	icon = 'icons/roguetown/mob/monster/cow.dmi'
-	name = "cow"
+	name = "pied cow"
 	desc = "A breed of cattle local to Azuria, known for its ability to produce a lot of milk. When they get too old, they are often fattened up for slaughter. Known for their spotted black and white patch. Cows are usually dehorned to make it easier to distinguish."
 	icon_state = "piedcow"
 	icon_living = "piedcow"
@@ -63,7 +63,7 @@
 
 
 /mob/living/simple_animal/hostile/retaliate/rogue/cow/cowlet
-	name = "calf"
+	name = "pied calf"
 	icon_state = "piedlet"
 	icon_living = "piedlet"
 	icon_dead = "piedlet_dead"
@@ -124,7 +124,7 @@
 
 /mob/living/simple_animal/hostile/retaliate/rogue/bull
 	icon = 'icons/roguetown/mob/monster/cow.dmi'
-	name = "bull"
+	name = "pied bull"
 	mob_size = MOB_SIZE_LARGE
 	desc = "A breed of cattle local to Azuria, known for its ability to produce a lot of milk. When they get too old, they are often fattened up for slaughter. Known for their spotted black and white patch."
 	icon_state = "piedbull"
@@ -226,7 +226,7 @@
 	ai_controller.set_blackboard_key(BB_BASIC_FOODS, typecacheof(food_type))
 
 /mob/living/simple_animal/hostile/retaliate/rogue/cow/bullet
-	name = "calf"
+	name = "pied calf"
 	gender = MALE
 	icon_state = "piedlet"
 	icon_living = "piedlet"

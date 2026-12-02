@@ -24,9 +24,44 @@
 /obj/structure/flora/roguetree/get_mechanics_examine(mob/user)
 	. = ..()
 	. += span_info("Most trees can be toppled by hitting them with the 'CUT', 'CHOP', or 'REND' intents on bladed weapons. Nothing chops trees and foliage better, or quicker, than a good old-fashioned axe.")
+	if(type == /obj/structure/flora/roguetree)
+		. += span_info("Hit it with a blunt weapon to knock acorns loose, which can be used to feed pigs.")
 
 /obj/structure/flora/roguetree/attack_right(mob/user)
 	handle_special_items_retrieval(user, src)
+
+/obj/structure/flora/roguetree/attackby(obj/item/I, mob/living/user, params)
+	if(type == /obj/structure/flora/roguetree && try_knock(user))
+		return TRUE
+	return ..()
+
+/obj/structure/flora
+	var/acorns_at = 0
+
+/obj/structure/flora/proc/try_knock(mob/living/user)
+	var/blade_class = user.used_intent?.blade_class
+	if(!isliving(user) || (blade_class != BCLASS_BLUNT && blade_class != BCLASS_SMASH))
+		return FALSE
+	knock_acorns(user)
+	return TRUE
+
+/obj/structure/flora/proc/knock_acorns(mob/living/user)
+	user.changeNext_move(CLICK_CD_MELEE)
+	user.do_attack_animation(src)
+	playsound(src, attacked_sound, 100, TRUE)
+	if(world.time < acorns_at)
+		to_chat(user, span_warning("There's nothing more falling from [src]."))
+		return
+	acorns_at = world.time + ACORN_REGROW_TIME
+	var/turf/drop_turf = get_turf(user)
+	var/least = FLOOR(user.get_skill_level(/datum/skill/labor/farming) / ACORN_LEVELS_PER_ACORN, 1)
+	var/amount = rand(least, least + ACORN_KNOCK_SPREAD)
+	if(!amount)
+		to_chat(user, span_warning("Nothing falls from [src]."))
+		return
+	for(var/i in 1 to amount)
+		new /obj/item/natural/acorn(drop_turf)
+	user.visible_message(span_notice("[user] knocks some acorns loose from [src]."), span_notice("I knock some acorns loose from [src]."))
 
 /obj/structure/flora/roguetree/attacked_by(obj/item/I, mob/living/user)
 	var/was_destroyed = obj_destroyed

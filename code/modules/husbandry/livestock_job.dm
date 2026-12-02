@@ -37,7 +37,7 @@ GLOBAL_LIST_INIT(livestock_jobs, init_subtypes_w_path_keys(/datum/livestock_job,
 	if(!doing_text)
 		return null
 	if(!animal.job_ends_at)
-		return "[animal.they_verb("need")] [animal.job_food(src) * count_for(animal)] food to [lowertext(name)]."
+		return "[animal.they_verb("need")] [animal.handfuls(animal.job_food(src) * count_for(animal))] to [lowertext(name)]."
 	var/time_left = animal.job_ends_at - world.time
 	if(time_left <= 0)
 		return "[animal.theyre()] [doing_text]."
@@ -217,6 +217,4 @@ GLOBAL_LIST_INIT(livestock_jobs, init_subtypes_w_path_keys(/datum/livestock_job,
 /datum/livestock_job/idle/doing_examine(datum/component/domestic_animal/animal)
 	if(animal.job_ends_at)
 		return "[animal.theyre()] [doing_text]."
-	if(animal.hungry_since && world.time - animal.hungry_since >= LIVESTOCK_STARVING_AFTER)
-		return null
-	return "[animal.theyre()] hungry."
+	return null
