@@ -147,7 +147,7 @@
 /obj/effect/decal/remains/pig
 	name = "remains"
 	gender = PLURAL
-	icon_state = "skele"
+	icon_state = "bones"
 	icon = 'icons/roguetown/mob/monster/cow.dmi'
 
 /mob/living/simple_animal/hostile/retaliate/rogue/trufflepig/Life()

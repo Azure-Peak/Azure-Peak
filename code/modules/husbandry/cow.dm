@@ -2,10 +2,10 @@
 /mob/living/simple_animal/hostile/retaliate/rogue/cow
 	icon = 'icons/roguetown/mob/monster/cow.dmi'
 	name = "cow"
-	desc = "A breed of cattle local to Azuria, known for its ability to produce a lot of milk. When they get too old, they are often fattened up for slaughter. Known for their spotted black and white patch."
-	icon_state = "cow"
-	icon_living = "cow"
-	icon_dead = "cow_dead"
+	desc = "A breed of cattle local to Azuria, known for its ability to produce a lot of milk. When they get too old, they are often fattened up for slaughter. Known for their spotted black and white patch. Cows are usually dehorned to make it easier to distinguish."
+	icon_state = "piedcow"
+	icon_living = "piedcow"
+	icon_dead = "piedcow_dead"
 	icon_gib = "cow_gib"
 	gender = FEMALE
 	livestock_profile = /datum/livestock_profile/cattle/pied
@@ -47,7 +47,7 @@
 /obj/effect/decal/remains/cow
 	name = "remains"
 	gender = PLURAL
-	icon_state = "skele"
+	icon_state = "bones"
 	icon = 'icons/roguetown/mob/monster/cow.dmi'
 
 /mob/living/simple_animal/hostile/retaliate/rogue/cow/get_sound(input)
@@ -64,9 +64,9 @@
 
 /mob/living/simple_animal/hostile/retaliate/rogue/cow/cowlet
 	name = "calf"
-	icon_state = "cowlet"
-	icon_living = "cowlet"
-	icon_dead = "cowlet_dead"
+	icon_state = "piedlet"
+	icon_living = "piedlet"
+	icon_dead = "piedlet_dead"
 	icon_gib = "cowlet_gib"
 	animal_species = null
 	base_intents = list(/datum/intent/simple/headbutt)
@@ -127,9 +127,9 @@
 	name = "bull"
 	mob_size = MOB_SIZE_LARGE
 	desc = "A breed of cattle local to Azuria, known for its ability to produce a lot of milk. When they get too old, they are often fattened up for slaughter. Known for their spotted black and white patch."
-	icon_state = "bull"
-	icon_living = "bull"
-	icon_dead = "bull_dead"
+	icon_state = "piedbull"
+	icon_living = "piedbull"
+	icon_dead = "piedbull_dead"
 	icon_gib = "bull_gib"
 	gender = MALE
 	livestock_profile = /datum/livestock_profile/cattle/pied
@@ -228,9 +228,9 @@
 /mob/living/simple_animal/hostile/retaliate/rogue/cow/bullet
 	name = "calf"
 	gender = MALE
-	icon_state = "cowlet"
-	icon_living = "cowlet"
-	icon_dead = "cowlet_dead"
+	icon_state = "piedlet"
+	icon_living = "piedlet"
+	icon_dead = "piedlet_dead"
 	icon_gib = "cowlet_gib"
 	animal_species = null
 	base_intents = list(/datum/intent/simple/headbutt)
@@ -252,7 +252,7 @@
 
 /mob/living/simple_animal/hostile/retaliate/rogue/cow/red
 	name = "red cow"
-	desc = "A breed of cattle from Aavnr, known for their hardiness and the delicious meat they produce. They're larger and produce more delicious and firm meat, but produce very little milk."
+	desc = "A breed of cattle from Aavnr, known for their hardiness and the delicious meat they produce. They're larger and produce more delicious and firm meat, but produce very little milk. Cows are usually dehorned to make it easier to distinguish."
 	icon_state = "redcow"
 	icon_living = "redcow"
 	icon_dead = "redcow_dead"
