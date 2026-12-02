@@ -177,7 +177,7 @@
 	)
 
 /datum/npc_loadout/kit/psy_vault_guard_caster_flavor
-	belt = /obj/item/storage/belt/rogue/leather/rope/upgraded/dark
+	belt = /obj/item/storage/belt/rogue/leather/sash
 	beltr = list(
 		/obj/item/storage/belt/rogue/pouch/food = 15,
 		/obj/item/storage/belt/rogue/pouch/medicine = 15,
@@ -191,7 +191,7 @@
 	cloak = /obj/item/clothing/cloak/absolutionistrobe/black
 
 /datum/npc_loadout/kit/psy_vault_guard_magemonk_flavor
-	belt = /obj/item/storage/belt/rogue/leather/rope/upgraded/dark
+	belt = /obj/item/storage/belt/rogue/leather/sash
 	beltr = list(
 		/obj/item/storage/belt/rogue/pouch/food = 15,
 		/obj/item/storage/belt/rogue/pouch/medicine = 15,
