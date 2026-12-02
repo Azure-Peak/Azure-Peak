@@ -269,7 +269,6 @@
 	icon_state = "redcow"
 	icon_living = "redcow"
 	icon_dead = "redcow_dead"
-	icon_gib = "redcow_gib"
 	livestock_profile = /datum/livestock_profile/cattle/red
 	health = 100
 	maxHealth = 100
@@ -281,7 +280,6 @@
 	icon_state = "redcowlet"
 	icon_living = "redcowlet"
 	icon_dead = "redcowlet_dead"
-	icon_gib = "redcowlet_gib"
 	livestock_profile = /datum/livestock_profile/cattle/red
 	adult_growth = /mob/living/simple_animal/hostile/retaliate/rogue/cow/red
 
