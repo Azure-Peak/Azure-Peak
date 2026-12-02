@@ -4,12 +4,6 @@
  * Gear uses /datum/component/item_on_drop/dust to crumble on removal, preventing looting.
  */
 
-GLOBAL_LIST_INIT(matthios_aggro, world.file2list("strings/rt/matthiosaggrolines.txt"))
-GLOBAL_LIST_INIT(zizo_aggro, world.file2list("strings/rt/zizoaggrolines.txt"))
-GLOBAL_LIST_INIT(graggar_aggro, world.file2list("strings/rt/graggaraggrolines.txt"))
-GLOBAL_LIST_INIT(baotha_aggro, world.file2list("strings/rt/baothaaggrolines.txt"))
-GLOBAL_LIST_INIT(hedgeknight_aggro, world.file2list("strings/rt/hedgeknightaggrolines.txt"))
-
 /mob/living/carbon/human/species/human/northern/deranged_knight
 	ai_controller = /datum/ai_controller/human_npc
 	d_intent = INTENT_PARRY
@@ -42,26 +36,26 @@ GLOBAL_LIST_INIT(hedgeknight_aggro, world.file2list("strings/rt/hedgeknightaggro
 	ADD_TRAIT(src, TRAIT_LEECHIMMUNE, INNATE_TRAIT)
 	ADD_TRAIT(src, TRAIT_BREADY, TRAIT_GENERIC)
 	ADD_TRAIT(src, TRAIT_NPC_EXAMINE, TRAIT_GENERIC)
-	var/list/aggro_lines
+	var/voice
 	switch(preset_lines)
 		if("graggar")
 			preset_title = pick("of Graggar","the Butcherer","Orphanbane","the Warlord","Blood-Chosen","the Bloody","of the Darkstar","of the Sinistar","the Chainbreaker","the Unshackled","the War-Born","the Murderer","Bane of Peace","the Herald of Graggar","the Culler","the Slaughterer of Lambs")
-			aggro_lines = GLOB.graggar_aggro
+			voice = /datum/npc_voice/deranged_knight/graggar
 		if("matthios")
 			preset_title = pick("the Rich","of Equal Exchange","the Opulant","of the Gilded Flame","Fyre-Kindled","the Brigand","of Matthios","of the Transactor","the Free","the Wealthy","of the Kindled Pyre","of the Gilded Drakkyn","the Herald of Matthios","of the Gilded Exchange","of the Gilded Camaraderie")
-			aggro_lines = GLOB.matthios_aggro
+			voice = /datum/npc_voice/deranged_knight/matthios
 		if("zizo")
 			preset_title = pick("of Zizo","of the Avantyne Legion","bane of the Hallowed","the Defiler","the Shadow-Blessed","the Insane","sworn-in-her-name","the Herald of Progress","the Herald of Zizo","the Luxbane","of the Dark Shield","of Shadows","the Truesighted","the Truth-Seeker","of the Pale Lady")
-			aggro_lines = GLOB.zizo_aggro
+			voice = /datum/npc_voice/deranged_knight/zizo
 			src.grant_language(/datum/language/undead)
 		if("baotha")
 			preset_title = pick("of Baotha","the Heartache","the Indulgent","the Mirthful","the Never-Sober","the Manic","of the Spider","the Herald of Baotha","the Herald of Heartache","the Luxdrinker","of the The Overflowing Goblet","of the Lady of Heartache","of the Lady of Pleasure")
-			aggro_lines = GLOB.baotha_aggro
+			voice = /datum/npc_voice/deranged_knight/baotha
 		if("hedgeknight")
 			preset_title = pick("the Outlawed","the Brigand","the Disgraced","the Bastard","of the Outcast","disgrace of Azuria","the Unchained","the Boss","the Wall","the Unbreakable","the Warlord","the Deserter","the Gauntlet","the Uncrushable","the Unstoppable")
-			aggro_lines = GLOB.hedgeknight_aggro
-	if(aggro_lines)
-		SEND_SIGNAL(src, COMSIG_MOB_MODIFY_AGGRO_LINES, aggro_lines, TRUE)
+			voice = /datum/npc_voice/deranged_knight/hedge
+	if(voice)
+		AddComponent(/datum/component/npc_barks, voice)
 
 	for(var/obj/item/equipped_item in get_equipped_items() + held_items)
 		equipped_item.AddComponent(/datum/component/item_on_drop/dust)
