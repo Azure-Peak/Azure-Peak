@@ -1,14 +1,14 @@
 /obj/item/udder
 	name = "udder"
 	var/in_use // so you can't spam milking sounds
+	var/reagent_type = /datum/reagent/consumable/milk
 
-/obj/item/udder/Initialize(mapload)
+/obj/item/udder/Initialize(mapload, produce_reagent)
+	if(produce_reagent)
+		reagent_type = produce_reagent
 	create_reagents(100)
-	reagents.add_reagent(/datum/reagent/consumable/milk, rand(0,20))
+	reagents.add_reagent(reagent_type, rand(0,20))
 	. = ..()
-
-/obj/item/udder/proc/generateMilk()
-	reagents.add_reagent(/datum/reagent/consumable/milk, 1)
 
 /obj/item/udder/proc/milkAnimal(obj/O, mob/user)
 	var/obj/item/reagent_containers/glass/G = O
@@ -17,7 +17,7 @@
 	if(G.reagents.total_volume >= G.volume)
 		to_chat(user, span_warning("[O] is full."))
 		return
-	if(!reagents.has_reagent(/datum/reagent/consumable/milk, 5))
+	if(!reagents.has_reagent(reagent_type, 5))
 		to_chat(user, "<span class='warning'>The udder is dry. Wait a bit longer...</span>")
 		return
 	beingmilked()

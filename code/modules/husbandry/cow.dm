@@ -8,7 +8,7 @@
 	icon_dead = "cow_dead"
 	icon_gib = "cow_gib"
 	gender = FEMALE
-	livestock_kind = LIVESTOCK_CATTLE
+	livestock_profile = /datum/livestock_profile/cattle
 	mob_biotypes = MOB_ORGANIC|MOB_BEAST
 	blood_toll_bucket = STATS_KILLED_LIVESTOCK
 	emote_hear = list("brays.")
@@ -147,7 +147,7 @@
 	icon_dead = "bull_dead"
 	icon_gib = "bull_gib"
 	gender = MALE
-	livestock_kind = LIVESTOCK_CATTLE
+	livestock_profile = /datum/livestock_profile/cattle
 	emote_hear = list("chews.")
 	emote_see = list("shakes his head.", "chews his cud.")
 	speak_chance = 1
@@ -239,7 +239,6 @@
 /mob/living/simple_animal/hostile/retaliate/rogue/bull/Initialize(mapload)
 	. = ..()
 	AddElement(/datum/element/ai_retaliate)
-	AddComponent(/datum/component/domestic_animal, /datum/livestock_profile/cattle)
 	ai_controller.set_blackboard_key(BB_BASIC_FOODS, typecacheof(food_type))
 
 /mob/living/simple_animal/hostile/retaliate/rogue/cow/bullet
@@ -266,7 +265,6 @@
 /mob/living/simple_animal/hostile/retaliate/rogue/cow/Initialize(mapload)
 	. = ..()
 	AddElement(/datum/element/ai_retaliate)
-	AddComponent(/datum/component/domestic_animal, /datum/livestock_profile/cattle)
 	ai_controller.set_blackboard_key(BB_BASIC_FOODS, typecacheof(food_type))
 
 

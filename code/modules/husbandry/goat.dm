@@ -43,7 +43,7 @@
 	icon_dead = "goat_dead"
 	icon_gib = "goat_gib"
 	gender = FEMALE
-	livestock_kind = LIVESTOCK_GOAT
+	livestock_profile = /datum/livestock_profile/goat
 	blood_toll_bucket = STATS_KILLED_LIVESTOCK
 	mob_biotypes = MOB_ORGANIC|MOB_BEAST
 	emote_see = list("shakes her head.", "chews her cud.")
@@ -195,7 +195,7 @@
 	icon_dead = "goatmale_dead"
 	icon_gib = "goatmale_gib"
 	gender = MALE
-	livestock_kind = LIVESTOCK_GOAT
+	livestock_profile = /datum/livestock_profile/goat
 	emote_see = list("shakes his head.", "chews his cud.")
 	speak_chance = 1
 	see_in_dark = 6

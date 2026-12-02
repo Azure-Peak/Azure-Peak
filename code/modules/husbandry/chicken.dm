@@ -1,5 +1,3 @@
-GLOBAL_VAR_INIT(chicken_count, 0)
-
 /mob/living/simple_animal/hostile/retaliate/rogue/chicken
 	icon = 'icons/roguetown/mob/monster/chicken.dmi'
 	name = "\improper chicken"
@@ -9,6 +7,7 @@ GLOBAL_VAR_INIT(chicken_count, 0)
 	icon_dead = "chicken_brown_dead"
 
 	gender = FEMALE
+	livestock_profile = /datum/livestock_profile/chicken
 	mob_biotypes = MOB_ORGANIC|MOB_BEAST
 	blood_toll_bucket = STATS_KILLED_LIVESTOCK
 	emote_see = list("pecks at the ground.","flaps its wings viciously.")
@@ -47,7 +46,6 @@ GLOBAL_VAR_INIT(chicken_count, 0)
 	health = 15
 	maxHealth = 15
 	ventcrawler = VENTCRAWLER_ALWAYS
-	var/eggsFertile = TRUE
 	var/body_color
 	var/icon_prefix = "chicken"
 	pass_flags = PASSTABLE | PASSMOB
@@ -121,55 +119,63 @@ GLOBAL_VAR_INIT(chicken_count, 0)
 	icon_dead = "[icon_prefix]_[body_color]_dead"
 	pixel_x = rand(-6, 6)
 	pixel_y = rand(0, 10)
-	++GLOB.chicken_count
-
-/mob/living/simple_animal/hostile/retaliate/rogue/chicken/Destroy()
-	--GLOB.chicken_count
-	return ..()
 
 /mob/living/simple_animal/hostile/retaliate/rogue/chicken/Life()
 	..()
-	if(!stat && (production >= CHICKEN_PRODUCTION_PER_EGG) && egg_type && isturf(loc) && !ai_controller?.has_aggro())
+	if(stat || !isturf(loc) || ai_controller?.has_aggro() || ai_controller?.is_timed_traveling())
+		return
+	var/datum/component/domestic_animal/domestic = GetComponent(/datum/component/domestic_animal)
+	if(!istype(domestic?.current_job, /datum/livestock_job/reproduce/lay_eggs) || !domestic.job_ready())
+		return
+	if(locate(/obj/structure/fluff/nest) in loc)
+		return
+	//look for nests
+	var/list/foundnests = list()
+	for(var/obj/structure/fluff/nest/N in oview(src))
+		foundnests += N
+	if(foundnests.len)
+		ai_controller?.travel_for(get_turf(pick(foundnests)), 15 SECONDS)
+		return
+	//if no nests, look for chaff in our loc first and build one
+	var/obj/item/CH = locate(/obj/item/natural/fibers) in loc
+	if(!CH)
+		CH = locate(/obj/item/grown/log/tree/stick) in loc
+	if(CH)
+		qdel(CH)
+		new /obj/structure/fluff/nest(loc)
+		visible_message(span_notice("[src] builds a nest."))
+		return
+	//if cant find, look for chaff in view and move to it
+	var/list/foundchaff = list()
+	for(var/obj/item/natural/fibers/C in oview(src))
+		foundchaff += C
+	if(!foundchaff.len)
+		for(var/obj/item/grown/log/tree/stick/S in oview(src))
+			foundchaff += S
+	if(foundchaff.len)
+		ai_controller?.travel_for(get_turf(pick(foundchaff)), 15 SECONDS)
 
-		if(locate(/obj/structure/fluff/nest) in loc)
-			visible_message(span_alertalien("[src] [pick(layMessage)]"))
-			production = max(production - CHICKEN_PRODUCTION_PER_EGG, 0)
-			var/obj/item/reagent_containers/food/snacks/rogue/egg/E = new egg_type(get_turf(src))
-			E.pixel_x = rand(-6,6)
-			E.pixel_y = rand(-6,6)
-			if(eggsFertile)
-				if(GLOB.chicken_count < MAX_CHICKENS && prob(50))
-					E.fertile = TRUE
-		else if(!ai_controller?.is_timed_traveling())
-			//look for nests
-			var/list/foundnests = list()
-			for(var/obj/structure/fluff/nest/N in oview(src))
-				foundnests += N
-			//if no nests, look for chaff and build one
-			if(!foundnests.len)
-				//look for chaff in our loc first, build nest
-				var/obj/item/CH = locate(/obj/item/natural/fibers) in loc
-				if(CH)
-					qdel(CH)
-					new /obj/structure/fluff/nest(loc)
-					visible_message(span_notice("[src] builds a nest."))
-				else
-					CH = locate(/obj/item/grown/log/tree/stick) in loc
-					if(CH)
-						qdel(CH)
-						new /obj/structure/fluff/nest(loc)
-						visible_message(span_notice("[src] builds a nest."))
-				//if cant find, look for chaff in view and move to it
-				var/list/foundchaff = list()
-				for(var/obj/item/natural/fibers/C in oview(src))
-					foundchaff += C
-				if(!foundchaff.len)
-					for(var/obj/item/grown/log/tree/stick/S in oview(src))
-						foundchaff += S
-				if(foundchaff.len)
-					ai_controller?.travel_for(get_turf(pick(foundchaff)), 15 SECONDS)
-			else
-				ai_controller?.travel_for(get_turf(pick(foundnests)), 15 SECONDS)
+/mob/living/simple_animal/hostile/retaliate/rogue/chicken/proc/lay_eggs(count, can_be_fertile)
+	visible_message(span_alertalien("[src] [pick(layMessage)]"))
+	for(var/i in 1 to count)
+		var/obj/item/reagent_containers/food/snacks/rogue/egg/egg = new egg_type(get_turf(src))
+		egg.pixel_x = rand(-6, 6)
+		egg.pixel_y = rand(-6, 6)
+		if(can_be_fertile && prob(CHICKEN_FERTILE_EGG_CHANCE))
+			egg.fertile = TRUE
+
+/mob/living/simple_animal/hostile/retaliate/rogue/chicken/proc/has_rooster_nearby()
+	for(var/mob/living/simple_animal/hostile/retaliate/rogue/chicken/rooster/rooster in view(7, src))
+		if(rooster.stat == CONSCIOUS)
+			return TRUE
+	return FALSE
+
+/mob/living/simple_animal/hostile/retaliate/rogue/chicken/rooster
+	name = "\improper rooster"
+	desc = "A rooster, loud, proud, and with a large comb."
+	gender = MALE
+	egg_type = null
+	emote_see = list("pecks at the ground.", "puffs up his chest.")
 
 
 /mob/living/simple_animal/hostile/retaliate/rogue/chick
@@ -197,6 +203,7 @@ GLOBAL_VAR_INIT(chicken_count, 0)
 	STASPD = 1
 	tame = TRUE
 	adult_growth = /mob/living/simple_animal/hostile/retaliate/rogue/chicken
+	livestock_profile = /datum/livestock_profile/chicken
 	ai_controller = /datum/ai_controller/generic/critter
 	move_base_delay = MOVEMENT_DELAY_SLOW
 
@@ -213,17 +220,9 @@ GLOBAL_VAR_INIT(chicken_count, 0)
 	. = ..()
 	pixel_x = rand(-6, 6)
 	pixel_y = rand(0, 10)
-	++GLOB.chicken_count
-
-/mob/living/simple_animal/hostile/retaliate/rogue/chick/Destroy()
-	--GLOB.chicken_count
-	return ..()
-
-/mob/living/simple_animal/hostile/retaliate/rogue/chick/Life()
-	. = ..()
-	if(!. || QDELETED(src) || ai_controller?.has_aggro())
-		return
-	growth_prog += CHICK_EXTRA_GROWTH_PER_LIFE
+	if(prob(CHICK_ROOSTER_CHANCE))
+		gender = MALE
+		adult_growth = /mob/living/simple_animal/hostile/retaliate/rogue/chicken/rooster
 
 /obj/structure/fluff/nest
 	name = "nest"

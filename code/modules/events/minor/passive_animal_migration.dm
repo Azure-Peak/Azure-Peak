@@ -51,6 +51,7 @@ GLOBAL_LIST_INIT(animal_migration_points, list())
 		/mob/living/simple_animal/hostile/retaliate/rogue/cow,
 		/mob/living/simple_animal/hostile/retaliate/rogue/bull,
 		/mob/living/simple_animal/hostile/retaliate/rogue/chicken,
+		/mob/living/simple_animal/hostile/retaliate/rogue/chicken/rooster,
 		/mob/living/simple_animal/hostile/retaliate/rogue/trufflepig,
 		/mob/living/simple_animal/hostile/retaliate/rogue/goat,
 		/mob/living/simple_animal/hostile/retaliate/rogue/saiga,

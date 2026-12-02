@@ -2,16 +2,19 @@ GLOBAL_LIST_INIT(livestock_profiles, init_subtypes_w_path_keys(/datum/livestock_
 
 /datum/livestock_profile
 	var/max_food_unit = 1
+	var/max_population = 20
 	var/list/jobs
 	var/female_default_job
 	var/male_default_job
 	// Can be either a reagent or an item
 	var/produce_output
 	var/produce_amount = 0
+	var/eggs_per_lay = 0
 	var/list/fattened_butcher_bonus
 
 /datum/livestock_profile/cattle
 	max_food_unit = CATTLE_MAX_FOOD_UNIT
+	max_population = CATTLE_MAX_POPULATION
 	female_default_job = /datum/livestock_job/reproduce
 	male_default_job = /datum/livestock_job/fatten
 	jobs = list(
@@ -25,4 +28,74 @@ GLOBAL_LIST_INIT(livestock_profiles, init_subtypes_w_path_keys(/datum/livestock_
 	produce_amount = CATTLE_MILK_PER_PRODUCE
 	fattened_butcher_bonus = list(
 		/obj/item/reagent_containers/food/snacks/rogue/meat/steak = CATTLE_FATTENED_BONUS_STEAK,
+	)
+
+/datum/livestock_profile/goat
+	max_food_unit = GOAT_MAX_FOOD_UNIT
+	max_population = GOAT_MAX_POPULATION
+	female_default_job = /datum/livestock_job/reproduce
+	male_default_job = /datum/livestock_job/fatten
+	jobs = list(
+		/datum/livestock_job/grow = list(GOAT_GROW_FOOD, GOAT_GROW_TIME),
+		/datum/livestock_job/reproduce = list(GOAT_REPRODUCE_FOOD, GOAT_REPRODUCE_TIME),
+		/datum/livestock_job/produce/milk = list(GOAT_MILK_FOOD, GOAT_MILK_TIME),
+		/datum/livestock_job/fatten = list(GOAT_FATTEN_FOOD, GOAT_FATTEN_TIME),
+		/datum/livestock_job/idle = list(GOAT_IDLE_FOOD, GOAT_IDLE_TIME),
+	)
+	produce_output = /datum/reagent/consumable/milk
+	produce_amount = GOAT_MILK_PER_PRODUCE
+	fattened_butcher_bonus = list(
+		/obj/item/reagent_containers/food/snacks/rogue/meat/steak = GOAT_FATTENED_BONUS_STEAK,
+		/obj/item/reagent_containers/food/snacks/fat = GOAT_FATTENED_BONUS_FAT,
+	)
+
+/datum/livestock_profile/swine
+	max_food_unit = SWINE_MAX_FOOD_UNIT
+	max_population = SWINE_MAX_POPULATION
+	female_default_job = /datum/livestock_job/reproduce
+	male_default_job = /datum/livestock_job/fatten
+	jobs = list(
+		/datum/livestock_job/grow = list(SWINE_GROW_FOOD, SWINE_GROW_TIME),
+		/datum/livestock_job/reproduce = list(SWINE_REPRODUCE_FOOD, SWINE_REPRODUCE_TIME),
+		/datum/livestock_job/fatten = list(SWINE_FATTEN_FOOD, SWINE_FATTEN_TIME),
+		/datum/livestock_job/idle = list(SWINE_IDLE_FOOD, SWINE_IDLE_TIME),
+	)
+	fattened_butcher_bonus = list(
+		/obj/item/reagent_containers/food/snacks/rogue/meat/fatty = SWINE_FATTENED_BONUS_FATTY,
+		/obj/item/reagent_containers/food/snacks/fat = SWINE_FATTENED_BONUS_FAT,
+	)
+
+/datum/livestock_profile/chicken
+	max_food_unit = CHICKEN_MAX_FOOD_UNIT
+	max_population = CHICKEN_MAX_POPULATION
+	female_default_job = /datum/livestock_job/reproduce/lay_eggs
+	male_default_job = /datum/livestock_job/fatten
+	jobs = list(
+		/datum/livestock_job/grow = list(CHICKEN_GROW_FOOD, CHICKEN_GROW_TIME),
+		/datum/livestock_job/reproduce/lay_eggs = list(CHICKEN_LAY_FOOD, CHICKEN_LAY_TIME),
+		/datum/livestock_job/fatten = list(CHICKEN_FATTEN_FOOD, CHICKEN_FATTEN_TIME),
+		/datum/livestock_job/idle = list(CHICKEN_IDLE_FOOD, CHICKEN_IDLE_TIME),
+	)
+	eggs_per_lay = CHICKEN_EGGS_PER_LAY
+	fattened_butcher_bonus = list(
+		/obj/item/reagent_containers/food/snacks/rogue/meat/poultry = CHICKEN_FATTENED_BONUS_POULTRY,
+		/obj/item/reagent_containers/food/snacks/fat = CHICKEN_FATTENED_BONUS_FAT,
+	)
+
+/datum/livestock_profile/saiga
+	max_food_unit = SAIGA_MAX_FOOD_UNIT
+	max_population = SAIGA_MAX_POPULATION
+	female_default_job = /datum/livestock_job/reproduce
+	jobs = list(
+		/datum/livestock_job/grow = list(SAIGA_GROW_FOOD, SAIGA_GROW_TIME),
+		/datum/livestock_job/reproduce = list(SAIGA_REPRODUCE_FOOD, SAIGA_REPRODUCE_TIME),
+	)
+
+/datum/livestock_profile/fogbeast
+	max_food_unit = FOGBEAST_MAX_FOOD_UNIT
+	max_population = FOGBEAST_MAX_POPULATION
+	female_default_job = /datum/livestock_job/reproduce
+	jobs = list(
+		/datum/livestock_job/grow = list(FOGBEAST_GROW_FOOD, FOGBEAST_GROW_TIME),
+		/datum/livestock_job/reproduce = list(FOGBEAST_REPRODUCE_FOOD, FOGBEAST_REPRODUCE_TIME),
 	)

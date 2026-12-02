@@ -11,8 +11,6 @@
 // EXP for fully finishing a butchering process per int
 #define BUTCHERING_EXP_FINISH 2
 
-GLOBAL_LIST_EMPTY(livestock_counts)
-
 /mob/living/simple_animal
 	name = "animal"
 	icon = 'icons/mob/animal.dmi'
@@ -117,10 +115,9 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	///Sorry, no spider+corgi buttbabies.
 	var/animal_species
 	var/adult_growth
-	var/growth_prog = 0
 	var/breedcd = LIVESTOCK_BREED_COOLDOWN
 	// Used to enforce global breeding limit, per kind
-	var/livestock_kind
+	var/livestock_profile
 
 	///Simple_animal access.
 	var/list/lock_hashes
@@ -243,8 +240,8 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 		var/obj/effect/proc_holder/spell/newspell = new spell()
 		AddSpell(newspell)
 	initial_butcher_count = length(butcher_results)
-	if(livestock_kind)
-		GLOB.livestock_counts[livestock_kind]++
+	if(livestock_profile)
+		AddComponent(/datum/component/domestic_animal, livestock_profile)
 	add_verb(src, list(
 		/mob/living/proc/emote_squeak,
 		/mob/living/proc/emote_mrrp,
@@ -253,8 +250,6 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	))
 
 /mob/living/simple_animal/Destroy()
-	if(livestock_kind)
-		GLOB.livestock_counts[livestock_kind] = max(GLOB.livestock_counts[livestock_kind] - 1, 0)
 	if(nest)
 		nest.spawned_mobs -= src
 		nest = null
@@ -825,8 +820,6 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 /mob/living/simple_animal/proc/breeding_blocker()
 	if(gender != FEMALE || stat || !childtype || !animal_species || !SSticker.IsRoundInProgress())
 		return "can't breed"
-	if(livestock_kind && GLOB.livestock_counts[livestock_kind] >= MAX_LIVESTOCK_PER_KIND)
-		return "there are too many of [p_their()] kind"
 	var/children = 0
 	var/has_partner = FALSE
 	for(var/mob/M in view(7, src))

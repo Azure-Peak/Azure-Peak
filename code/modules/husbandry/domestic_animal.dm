@@ -1,3 +1,5 @@
+GLOBAL_LIST_EMPTY(livestock_counts)
+
 /// Component for storing variables important to a domestic animal, such as livestock profile, food units, and jobs
 /datum/component/domestic_animal
 	/// What kind of livestock profile (I.e. reproduction time, amount of jobs available)
@@ -20,6 +22,7 @@
 	var/hungry_since = 0
 	/// Whether an animal is fattened, if it is possible for them to be finished. It is the step needed for certain adult animal to yield a profitable yield of product on slaughter
 	var/fattened = FALSE
+	var/obj/item/udder/udder
 
 /datum/component/domestic_animal/Initialize(profile_type)
 	if(!isanimal(parent))
@@ -27,18 +30,42 @@
 	profile = GLOB.livestock_profiles[profile_type]
 	if(!profile)
 		return COMPONENT_INCOMPATIBLE
+	GLOB.livestock_counts[profile.type]++
 	max_food_unit = profile.max_food_unit
 	jobs = profile.jobs
 	active_job = default_job()
+	var/mob/living/simple_animal/hostile/retaliate/rogue/rogue_pawn = parent
+	if(istype(rogue_pawn) && rogue_pawn.milkies && ispath(profile.produce_output, /datum/reagent))
+		udder = new(null, profile.produce_output)
+
+/datum/component/domestic_animal/Destroy(force, silent)
+	if(profile)
+		GLOB.livestock_counts[profile.type] = max(GLOB.livestock_counts[profile.type] - 1, 0)
+	QDEL_NULL(udder)
+	return ..()
 
 /datum/component/domestic_animal/RegisterWithParent()
 	ADD_TRAIT(parent, TRAIT_DOMESTIC_ANIMAL, TRAIT_GENERIC)
 	RegisterSignal(parent, COMSIG_LIVING_LIFE, PROC_REF(on_life))
 	RegisterSignal(parent, COMSIG_PARENT_EXAMINE, PROC_REF(on_examine))
+	RegisterSignal(parent, COMSIG_PARENT_ATTACKBY, PROC_REF(on_attackby))
 
 /datum/component/domestic_animal/UnregisterFromParent()
 	REMOVE_TRAIT(parent, TRAIT_DOMESTIC_ANIMAL, TRAIT_GENERIC)
-	UnregisterSignal(parent, list(COMSIG_LIVING_LIFE, COMSIG_PARENT_EXAMINE))
+	UnregisterSignal(parent, list(COMSIG_LIVING_LIFE, COMSIG_PARENT_EXAMINE, COMSIG_PARENT_ATTACKBY))
+
+/datum/component/domestic_animal/proc/on_attackby(datum/source, obj/item/item, mob/user, params)
+	SIGNAL_HANDLER
+	if(!udder || !istype(item, /obj/item/reagent_containers/glass))
+		return
+	INVOKE_ASYNC(udder, TYPE_PROC_REF(/obj/item/udder, milkAnimal), item, user)
+	return COMPONENT_NO_AFTERATTACK
+
+/datum/component/domestic_animal/proc/population_full()
+	return GLOB.livestock_counts[profile.type] >= profile.max_population
+
+/datum/component/domestic_animal/proc/job_ready()
+	return job_ends_at && world.time >= job_ends_at
 
 /datum/component/domestic_animal/proc/is_full()
 	return food_unit >= max_food_unit
@@ -69,6 +96,9 @@
 				pick_job()
 		return
 	if(!current_job)
+		if(world.time < next_active_check)
+			return
+		next_active_check = world.time + LIVESTOCK_IDLE_ACTIVE_RECHECK
 		pick_job()
 		if(!current_job)
 			return

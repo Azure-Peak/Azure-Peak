@@ -19,6 +19,13 @@
 					/mob/living/simple_animal/hostile/retaliate/rogue/chicken,
 				)
 
+/datum/supply_pack/rogue/livestock/rooster
+	name = "Rooster"
+	cost = 50
+	contains = list(
+					/mob/living/simple_animal/hostile/retaliate/rogue/chicken/rooster,
+				)
+
 /datum/supply_pack/rogue/livestock/cow
 	name = "Cow"
 	cost = 80

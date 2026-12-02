@@ -7,7 +7,7 @@
 	icon_state = "saiga"
 	icon_living = "saiga"
 	icon_dead = "saiga_dead"
-	livestock_kind = null
+	livestock_profile = null
 
 	base_intents = list(/datum/intent/simple/headbutt/saiga)
 

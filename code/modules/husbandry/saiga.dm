@@ -12,7 +12,7 @@
 	icon_dead = "saiga_dead"
 	icon_gib = "saiga_gib"
 	gender = FEMALE
-	livestock_kind = LIVESTOCK_SAIGA
+	livestock_profile = /datum/livestock_profile/saiga
 	mob_biotypes = MOB_ORGANIC|MOB_BEAST
 	blood_toll_bucket = STATS_KILLED_GREATER_BEASTS
 	emote_see = list("looks around.", "chews some leaves.")
