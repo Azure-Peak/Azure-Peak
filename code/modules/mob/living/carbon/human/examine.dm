@@ -166,7 +166,7 @@
 
 	if(wear_armor && !(SLOT_ARMOR in obscured))
 		var/str = "[m3] [wear_armor.generate_tooltip(wear_armor.get_examine_string(user))]. "
-			str += wear_armor.integrity_check(is_smart, guarded)
+		str += wear_armor.integrity_check(is_smart, guarded)
 		if (is_stupid)
 			if(istype(wear_armor, /obj/item/clothing/suit/roguetown/armor))
 				var/obj/item/clothing/suit/roguetown/armor/examined_armor = wear_armor
