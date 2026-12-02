@@ -210,10 +210,6 @@
 		/obj/item/clothing/neck/roguetown/psicross = 50,
 		NPC_NOTHING = 30,
 	)
-	cloak = list(
-		/obj/item/clothing/cloak/tabard/psydontabard/black = 1,
-		NPC_NOTHING = 15,
-	)
 
 //** WEAPONS **//
 
