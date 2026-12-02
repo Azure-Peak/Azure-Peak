@@ -143,7 +143,7 @@
 
 	var/funding = params["funding"] || "pledge"
 	if(pledge_only && funding != "pledge")
-		to_chat(steward, span_warning(is_alderman_acting ? "As Alderman, you can't use the Treasury or issue Requests." : "With the Steward's key, you can't use the Treasury or issue Requests."))
+		to_chat(steward, span_warning(is_alderman_acting ? "As Alderman, you can't use the Treasury or issue Requests." : "As a Crown Official who is not the Steward, Grand Duke or Regent, you can't use the Treasury or issue Requests."))
 		return
 	if(pledge_only)
 		params["levy_exempt"] = null
