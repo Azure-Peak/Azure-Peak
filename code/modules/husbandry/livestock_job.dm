@@ -72,7 +72,7 @@ GLOBAL_LIST_INIT(livestock_jobs, init_subtypes_w_path_keys(/datum/livestock_job,
 
 /datum/livestock_job/reproduce/complete(datum/component/domestic_animal/animal)
 	var/mob/living/simple_animal/pawn = animal.parent
-	var/room = animal.profile.max_population - GLOB.livestock_counts[animal.profile.type]
+	var/room = animal.profile.max_population - GLOB.livestock_counts[animal.profile.population_type]
 	for(var/i in 1 to min(animal.job_counts, room))
 		pawn.give_birth()
 	return TRUE
@@ -146,8 +146,23 @@ GLOBAL_LIST_INIT(livestock_jobs, init_subtypes_w_path_keys(/datum/livestock_job,
 	var/turf/drop_turf = get_turf(animal.parent)
 	if(!drop_turf)
 		return FALSE
-	for(var/i in 1 to amount)
-		new output(drop_turf)
+	var/obj/item/natural/natural_output = output
+	var/bundle_type = ispath(output, /obj/item/natural) ? initial(natural_output.bundletype) : null
+	if(!bundle_type)
+		for(var/i in 1 to amount)
+			new output(drop_turf)
+		return TRUE
+	var/obj/item/natural/bundle/bundle_path = bundle_type
+	var/bundle_max = initial(bundle_path.maxamount)
+	while(amount > 0)
+		var/chunk = min(amount, bundle_max)
+		amount -= chunk
+		if(chunk == 1)
+			new output(drop_turf)
+			continue
+		var/obj/item/natural/bundle/bundle = new bundle_type(drop_turf)
+		bundle.amount = chunk
+		bundle.update_bundle()
 	return TRUE
 
 /datum/livestock_job/produce/blocked_text(datum/component/domestic_animal/animal)

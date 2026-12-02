@@ -48,7 +48,7 @@
 /obj/structure/haybale/get_mechanics_examine(mob/user)
 	. = ..()
 	. += span_info("Grazing animals eat from a haybale until it is gone. It can be cut apart with a tool on CUT or CHOP intent to give back the hay left in it.")
-	. += span_info("Add hay or hay bundles to it to fill it, up to [HAY_BALE_MAX] hay.") // TODO
+	. += span_info("Add hay or hay bundles to it to fill it, up to [HAY_BALE_MAX] hay.")
 	. += span_info("Right click it with an empty hand to stack the loose hay and hay bundles around it onto it.")
 	. += span_info("It can be pulled, or loaded into a cart.")
 	. += span_info("Click-dragging yourself onto a hay bale, while on the same tile, will 'buckle' you in; this represents your character laying down. Laying down gradually restores energy, and allows your character to begin sleeping.")
@@ -245,9 +245,9 @@
 		if(isturf(hay_item.loc) && is_hay_item(hay_item))
 			hay_items += hay_item
 	if(!length(hay_items))
-		to_chat(user, span_warning("There's no hay around [src] to stack.")) // TODO
+		to_chat(user, span_warning("There's no hay around [src] to stack."))
 		return
-	to_chat(user, span_info("I begin stacking hay onto [src]...")) // TODO
+	to_chat(user, span_info("I begin stacking hay onto [src]..."))
 	var/stacked = 0
 	for(var/obj/item/natural/hay_item as anything in hay_items)
 		if(feed >= HAY_BALE_MAX)
@@ -258,7 +258,7 @@
 			continue
 		stacked += add_hay(hay_item)
 	if(stacked)
-		to_chat(user, span_notice("I stack the hay onto [src].")) // TODO
+		to_chat(user, span_notice("I stack the hay onto [src]."))
 
 /obj/structure/haybale/proc/drop_hay()
 	var/turf/here = get_turf(src)

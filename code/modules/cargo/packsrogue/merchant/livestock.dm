@@ -27,17 +27,31 @@
 				)
 
 /datum/supply_pack/rogue/livestock/cow
-	name = "Cow"
+	name = "Cow (Azurian Pied)"
 	cost = 80
 	contains = list(
 					/mob/living/simple_animal/hostile/retaliate/rogue/cow,
 				)
 
 /datum/supply_pack/rogue/livestock/bull
-	name = "Bull"
+	name = "Bull (Azurian Pied)"
 	cost = 100
 	contains = list(
 					/mob/living/simple_animal/hostile/retaliate/rogue/bull,
+				)
+
+/datum/supply_pack/rogue/livestock/red_cow
+	name = "Cow (Aavnic Red)"
+	cost = 100
+	contains = list(
+					/mob/living/simple_animal/hostile/retaliate/rogue/cow/red,
+				)
+
+/datum/supply_pack/rogue/livestock/red_bull
+	name = "Bull (Aavnic Red)"
+	cost = 120
+	contains = list(
+					/mob/living/simple_animal/hostile/retaliate/rogue/bull/red,
 				)
 
 /datum/supply_pack/rogue/livestock/goat

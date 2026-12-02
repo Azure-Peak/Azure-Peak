@@ -3,6 +3,7 @@ GLOBAL_LIST_INIT(livestock_profiles, init_subtypes_w_path_keys(/datum/livestock_
 /datum/livestock_profile
 	var/max_food_unit = 1
 	var/max_population = 20
+	var/population_type
 	var/max_herd_size = 1
 	var/herd_word = "herd"
 	var/grazes = FALSE
@@ -15,9 +16,15 @@ GLOBAL_LIST_INIT(livestock_profiles, init_subtypes_w_path_keys(/datum/livestock_
 	var/eggs_per_lay = 0
 	var/list/fattened_butcher_bonus
 
+/datum/livestock_profile/New()
+	. = ..()
+	if(!population_type)
+		population_type = type
+
 /datum/livestock_profile/cattle
 	max_food_unit = CATTLE_MAX_FOOD_UNIT
 	max_population = CATTLE_MAX_POPULATION
+	population_type = /datum/livestock_profile/cattle
 	max_herd_size = CATTLE_MAX_HERD_SIZE
 	grazes = TRUE
 	female_default_job = /datum/livestock_job/reproduce
@@ -30,9 +37,19 @@ GLOBAL_LIST_INIT(livestock_profiles, init_subtypes_w_path_keys(/datum/livestock_
 		/datum/livestock_job/idle = list(CATTLE_IDLE_FOOD, CATTLE_IDLE_TIME),
 	)
 	produce_output = /datum/reagent/consumable/milk
-	produce_amount = CATTLE_MILK_PER_PRODUCE
+
+/datum/livestock_profile/cattle/pied
+	produce_amount = CATTLE_PIED_MILK_PER_PRODUCE
 	fattened_butcher_bonus = list(
-		/obj/item/reagent_containers/food/snacks/rogue/meat/steak = CATTLE_FATTENED_BONUS_STEAK,
+		/obj/item/reagent_containers/food/snacks/rogue/meat/steak = CATTLE_PIED_FATTENED_BONUS_STEAK,
+		/obj/item/reagent_containers/food/snacks/fat = CATTLE_PIED_FATTENED_BONUS_FAT,
+	)
+
+/datum/livestock_profile/cattle/red
+	produce_amount = CATTLE_RED_MILK_PER_PRODUCE
+	fattened_butcher_bonus = list(
+		/obj/item/reagent_containers/food/snacks/rogue/meat/steak = CATTLE_RED_FATTENED_BONUS_STEAK,
+		/obj/item/reagent_containers/food/snacks/fat = CATTLE_RED_FATTENED_BONUS_FAT,
 	)
 
 /datum/livestock_profile/goat

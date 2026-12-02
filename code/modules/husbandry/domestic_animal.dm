@@ -33,6 +33,7 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	var/solo_can_buckle
 	var/solo_can_saddle
 	var/list/herd_visuals
+	var/fattened_cuts_added = FALSE
 
 /datum/component/domestic_animal/Initialize(profile_type)
 	if(!isanimal(parent))
@@ -40,7 +41,7 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	profile = GLOB.livestock_profiles[profile_type]
 	if(!profile)
 		return COMPONENT_INCOMPATIBLE
-	GLOB.livestock_counts[profile.type]++
+	GLOB.livestock_counts[profile.population_type]++
 	max_food_unit = profile.max_food_unit
 	jobs = profile.jobs
 	active_job = default_job()
@@ -51,7 +52,7 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 
 /datum/component/domestic_animal/Destroy(force, silent)
 	if(profile)
-		GLOB.livestock_counts[profile.type] = max(GLOB.livestock_counts[profile.type] - count, 0)
+		GLOB.livestock_counts[profile.population_type] = max(GLOB.livestock_counts[profile.population_type] - count, 0)
 	QDEL_NULL(udder)
 	if(length(herd_visuals))
 		var/atom/movable/pawn = parent
@@ -123,7 +124,7 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 		fattened_count--
 	var/damage_share = (pawn.maxHealth - pawn.health) / count
 	count--
-	GLOB.livestock_counts[profile.type]--
+	GLOB.livestock_counts[profile.population_type]--
 	job_counts = min(job_counts, count)
 	losing_animals = TRUE
 	if(damage_share > 0)
@@ -145,26 +146,23 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	. = list()
 	var/mob/living/simple_animal/pawn = parent
 	if(profile.max_herd_size > 1)
-		. += span_info("This looks like a domestic animal. Domestic animals can form herds of up to [profile.max_herd_size] with creatures of the same age and sex.")
+		. += span_info("A domestic animal. It forms herds of up to [profile.max_herd_size] with others of its age and sex.")
 	else
-		. += span_info("This looks like a domestic animal.")
-	if(profile.grazes)
-		. += span_info("It grazes on tall grass and eats hay, leaving the grass short until it grows back.")
-	. += span_info("You can feed it by hand or leave food on the ground and it will eat it themselves. It holds up to [max_food_unit] food. For an animal to grow, reproduce, produce or fatten, it needs as many food units as the job requires at once. It still eats even if there's nothing to do.")
-	. += span_info("If it goes hungry for [DisplayTimeText(LIVESTOCK_STARVING_LOSE_FATTENED)], it loses its fattening.")
+		. += span_info("A domestic animal.")
+	var/grazing = profile.grazes ? ", or let it graze tall grass" : ""
+	. += span_info("Feed it by hand or on the ground[grazing]. It holds [max_food_unit] food: crops count for two, grass, hay and worms for one. Each job takes its whole cost at the start, and if it goes unfed for [DisplayTimeText(LIVESTOCK_STARVING_LOSE_FATTENED)] it loses its fattening.")
 	if(!pawn.adult_growth)
-		. += span_info("Right click to set the purpose of an animal.")
 		if(profile.max_herd_size > 1)
-			. += span_info("Right click it next to another adult of its kind and sex to Gather them into a herd. New adults join a nearby herd on their own.")
+			. += span_info("Right click to set its purpose, or to Gather the adults beside it into a herd.")
+		else
+			. += span_info("Right click to set its purpose.")
 	if(pawn.gender == FEMALE && length(pawn.childtype))
 		. += span_info("Breeding needs a male of its kind nearby.")
 	if(istype(pawn, /mob/living/simple_animal/hostile/retaliate/rogue/chicken))
-		. += span_info("Hens lay on a nest, which they build from fibers or sticks. Eggs only hatch if a rooster is nearby.")
+		. += span_info("Hens lay on a nest of fibers or sticks. Eggs only hatch with a rooster nearby.")
 	if(udder)
 		. += span_info("Milk it with a bucket.")
-	. += span_info("Use the Butcher intent of a knife to slaughter it, with [LIVESTOCK_SLAUGHTER_MIN_SKILL_NAME] Butchering or better.")
-	if(count > 1)
-		. += span_info("This herd is [count] [base_name]s, [fattened_count] of them fattened.")
+	. += span_info("Slaughter it with a knife's Butcher intent, at [LIVESTOCK_SLAUGHTER_MIN_SKILL_NAME] Butchering or better.")
 
 /datum/component/domestic_animal/proc/add_grass_and_hay()
 	var/mob/living/simple_animal/pawn = parent
@@ -177,7 +175,7 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	pawn.ai_controller.set_blackboard_key(BB_BASIC_FOODS, foods)
 
 /datum/component/domestic_animal/proc/population_full()
-	return GLOB.livestock_counts[profile.type] >= profile.max_population
+	return GLOB.livestock_counts[profile.population_type] >= profile.max_population
 
 /datum/component/domestic_animal/proc/job_ready()
 	return job_ends_at && world.time >= job_ends_at
@@ -190,38 +188,51 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	if(!job_ends_at)
 		pick_job()
 
+/datum/component/domestic_animal/proc/feed_value(atom/food)
+	var/static/list/forage = typecacheof(list(
+		/obj/structure/flora/roguegrass,
+		/obj/item/natural/hay,
+		/obj/item/natural/worms,
+	))
+	return forage[food.type] ? LIVESTOCK_FEED_FORAGE : LIVESTOCK_FEED_CROP
+
 /datum/component/domestic_animal/proc/eat_from_ground(atom/target)
-	var/wanted = min(count, CEILING((max_food_unit - food_unit) / LIVESTOCK_FOOD_UNIT_PER_ITEM, 1))
+	var/room = max_food_unit - food_unit
 	var/turf/center = get_turf(target)
-	var/eaten = 0
+	var/bites = 0
+	var/units = 0
 	if(istype(target, /obj/structure/flora/roguegrass))
 		var/obj/structure/flora/roguegrass/grass = target
 		if(grass.graze())
-			eaten++
+			bites++
+			units += LIVESTOCK_FEED_FORAGE
 		if(center)
 			for(var/obj/structure/flora/roguegrass/other_grass in range(1, center))
-				if(eaten >= wanted)
+				if(bites >= count || units >= room)
 					break
 				if(other_grass.graze())
-					eaten++
+					bites++
+					units += LIVESTOCK_FEED_FORAGE
 	else if(istype(target, /obj/structure/haybale))
 		var/obj/structure/haybale/bale = target
-		eaten = bale.take_feed(wanted)
+		units = bale.take_feed(min(count, CEILING(room / LIVESTOCK_FEED_FORAGE, 1))) * LIVESTOCK_FEED_FORAGE
 	else
+		units += feed_value(target)
 		qdel(target)
-		eaten++
+		bites++
 		var/mob/living/simple_animal/pawn = parent
 		var/list/foods = pawn.ai_controller?.blackboard[BB_BASIC_FOODS]
 		if(center && foods)
 			for(var/obj/item/other_food in center)
-				if(eaten >= wanted)
+				if(bites >= count || units >= room)
 					break
 				if(!foods[other_food.type])
 					continue
+				units += feed_value(other_food)
 				qdel(other_food)
-				eaten++
-	if(eaten)
-		add_food(eaten * LIVESTOCK_FOOD_UNIT_PER_ITEM)
+				bites++
+	if(units)
+		add_food(units)
 
 /datum/component/domestic_animal/proc/job_food(datum/livestock_job/job)
 	return jobs[job.type][LIVESTOCK_JOB_FOOD]
@@ -374,13 +385,13 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 		absorb(other)
 		gathered = TRUE
 	if(gathered)
-		user.visible_message(span_notice("[user] gathers the animals into \the [pawn]."), span_notice("I gather the animals into \the [pawn].")) // TODO
+		user.visible_message(span_notice("[user] gathers the animals into \the [pawn]."), span_notice("I gather the animals into \the [pawn]."))
 
 /datum/component/domestic_animal/proc/absorb(datum/component/domestic_animal/other)
 	var/mob/living/simple_animal/pawn = parent
 	var/mob/living/simple_animal/other_pawn = other.parent
 	var/damage_taken = other_pawn.maxHealth - other_pawn.health
-	GLOB.livestock_counts[profile.type] += other.count
+	GLOB.livestock_counts[profile.population_type] += other.count
 	count += other.count
 	food_unit += other.food_unit
 	fattened_count += other.fattened_count
@@ -400,7 +411,7 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	if(udder)
 		udder.reagents.maximum_volume = LIVESTOCK_UDDER_VOLUME * count
 	if(count > 1)
-		pawn.name = "[profile.herd_word] of [count] [base_name]s" // TODO
+		pawn.name = "[profile.herd_word] of [count] [base_name]s"
 		if(isnull(solo_can_buckle))
 			solo_can_buckle = pawn.can_buckle
 			solo_can_saddle = pawn.can_saddle
@@ -441,7 +452,7 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 		if(was_fattened)
 			fattened_count--
 		count--
-		GLOB.livestock_counts[profile.type]--
+		GLOB.livestock_counts[profile.population_type]--
 		corpse = drop_corpse(was_fattened)
 	job_counts = min(job_counts, count)
 	if(pawn.stat != DEAD)

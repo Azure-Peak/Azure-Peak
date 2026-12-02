@@ -290,7 +290,8 @@
 			playsound(loc,'sound/misc/eat.ogg', rand(30,60), TRUE)
 			qdel(O)
 			food = min(food + LIVESTOCK_FOOD_PER_MEAL, LIVESTOCK_FOOD_CAP)
-			domestic?.add_food(LIVESTOCK_FOOD_UNIT_PER_ITEM)
+			if(domestic)
+				domestic.add_food(domestic.feed_value(O))
 			adjustHealth(-rand(10,20))
 			if(tame && owner == user)
 				return
@@ -578,6 +579,11 @@
 	var/datum/component/domestic_animal/domestic = GetComponent(/datum/component/domestic_animal)
 	if(domestic?.fattened_count)
 		fattened_bonus = domestic.profile.fattened_butcher_bonus
+		if(!domestic.fattened_cuts_added)
+			domestic.fattened_cuts_added = TRUE
+			for(var/bonus_path in fattened_bonus)
+				if(!(bonus_path in butcher_results))
+					butcher_results[bonus_path] = 0
 
 	var/rotstuff = FALSE
 	var/datum/component/rot/simple/CR = GetComponent(/datum/component/rot/simple)

@@ -476,7 +476,7 @@
 		scooped = TRUE
 	update_icon()
 	if(scooped)
-		to_chat(user, span_notice("I scoop up the hay with the pitchfork.")) // TODO
+		to_chat(user, span_notice("I scoop up the hay with the pitchfork."))
 	else
 		to_chat(user, span_warning("I'm carrying enough with the pitchfork."))
 
@@ -499,7 +499,7 @@
 		pitched += added
 	sync_load()
 	if(pitched)
-		to_chat(user, span_notice("I pitch the hay into [bale].")) // TODO
+		to_chat(user, span_notice("I pitch the hay into [bale]."))
 	else
 		to_chat(user, span_warning("[bale] can't hold any more hay."))
 
@@ -517,7 +517,7 @@
 		forked += new /obj/item/natural/hay(src)
 	update_icon()
 	if(taken)
-		to_chat(user, span_notice("I fork some hay out of [bale].")) // TODO
+		to_chat(user, span_notice("I fork some hay out of [bale]."))
 
 /obj/item/rogueweapon/pitchfork/afterattack(obj/target, mob/user, proximity)
 	if((!proximity) || (!wielded))
