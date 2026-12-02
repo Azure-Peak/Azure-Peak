@@ -1,5 +1,0 @@
-author: "mumblemancer"
-delete-after: True
-changes:
-  - code_imp: "redid how curses apply stat reductions, making them more functional!"
-  - balance: "adjusted some of the numbers for stat-related curses"

@@ -1,5 +1,0 @@
-author: "WeNeedMorePhoron"
-delete-after: True
-changes:
-  - rscadd: "Reverted telegraphed strikes being guaranteed feint since it already slow you down and lower your parry / dodge."
-  - rscdel: "You may now select spells that are on cooldown. Made the combat guide + feint text clearer that you can feint a spell that is being CHARGED."
