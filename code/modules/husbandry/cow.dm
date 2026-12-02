@@ -122,19 +122,6 @@
 
 	return ..()
 
-/mob/living/simple_animal/hostile/retaliate/rogue/cow/attack_hand(mob/living/carbon/M)
-	if(!stat && M.used_intent.type == INTENT_DISARM && icon_state != icon_dead && !has_buckled_mobs())
-		M.visible_message(span_warning("[M] tips over [src]."),
-			span_notice("I tip over [src]."))
-		to_chat(src, span_danger("I am tipped over by [M]!"))
-		Paralyze(60, ignore_canstun = TRUE)
-		icon_state = "[initial(icon_state)]_tip"
-		spawn(60)
-			if(!stat && M)
-				icon_state = icon_living
-	else
-		..()
-
 /mob/living/simple_animal/hostile/retaliate/rogue/bull
 	icon = 'icons/roguetown/mob/monster/cow.dmi'
 	name = "bull"
@@ -241,10 +228,10 @@
 /mob/living/simple_animal/hostile/retaliate/rogue/cow/bullet
 	name = "calf"
 	gender = MALE
-	icon_state = "bullet"
-	icon_living = "bullet"
-	icon_dead = "bullet_dead"
-	icon_gib = "bullet_gib"
+	icon_state = "cowlet"
+	icon_living = "cowlet"
+	icon_dead = "cowlet_dead"
+	icon_gib = "cowlet_gib"
 	animal_species = null
 	base_intents = list(/datum/intent/simple/headbutt)
 	health = 20
@@ -277,21 +264,27 @@
 /mob/living/simple_animal/hostile/retaliate/rogue/cow/cowlet/red
 	name = "red calf"
 	desc = "A breed of cattle from Aavnr, known for their hardiness and the delicious meat they produce. They're larger and produce more delicious and firm meat, but produce very little milk."
-	icon_state = "redcowlet"
-	icon_living = "redcowlet"
-	icon_dead = "redcowlet_dead"
+	icon_state = "redlet"
+	icon_living = "redlet"
+	icon_dead = "redlet_dead"
 	livestock_profile = /datum/livestock_profile/cattle/red
 	adult_growth = /mob/living/simple_animal/hostile/retaliate/rogue/cow/red
 
 /mob/living/simple_animal/hostile/retaliate/rogue/cow/bullet/red
 	name = "red calf"
 	desc = "A breed of cattle from Aavnr, known for their hardiness and the delicious meat they produce. They're larger and produce more delicious and firm meat, but produce very little milk."
+	icon_state = "redlet"
+	icon_living = "redlet"
+	icon_dead = "redlet_dead"
 	livestock_profile = /datum/livestock_profile/cattle/red
 	adult_growth = /mob/living/simple_animal/hostile/retaliate/rogue/bull/red
 
 /mob/living/simple_animal/hostile/retaliate/rogue/bull/red
 	name = "red bull"
 	desc = "A breed of cattle from Aavnr, known for their hardiness and the delicious meat they produce. They're larger and produce more delicious and firm meat, but produce very little milk."
+	icon_state = "redbull"
+	icon_living = "redbull"
+	icon_dead = "redbull_dead"
 	livestock_profile = /datum/livestock_profile/cattle/red
 	health = 180
 	maxHealth = 180
