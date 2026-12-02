@@ -65,6 +65,7 @@ SUBSYSTEM_DEF(throwing)
 	var/last_move = 0
 	var/extra = FALSE
 	var/item_spinning = FALSE
+	var/item_landing_angle
 
 /datum/thrownthing/New(thrownthing, target, target_turf, init_dir, maxrange, speed, thrower, diagonals_first, force, callback, target_zone, extra)
 	. = ..()
@@ -98,22 +99,29 @@ SUBSYSTEM_DEF(throwing)
 	if(!origin || !target_turf)
 		return
 	var/distance = min(get_dist(origin, target_turf), maxrange)
-	if(distance < 3)
+	if(distance <= 0)
 		return
 
 	var/direction = get_dir(origin, target_turf)
-	var/angle = 120 + rand(-15, 15)
+	var/angle = 120 + pick(-1, 1) * rand(10, 50)
 	if(direction & WEST || direction == NORTH)
 		angle = -angle
-	var/matrix/resting_transform = matrix(thrownthing.transform)
+
+	var/obj/item/thrown_item = thrownthing
+	item_landing_angle = (thrown_item.throw_landing_angle + angle * 3) % 360
+	if(distance < 3)
+		return
+
+	var/matrix/resting_transform = matrix(thrown_item.transform)
 	var/matrix/first_turn = matrix(resting_transform).Turn(angle)
 	var/matrix/second_turn = matrix(resting_transform).Turn(angle * 2)
+	var/matrix/last_turn = matrix(resting_transform).Turn(angle * 3)
 	var/segment_time = max(world.tick_lag, (distance * 2) / (speed * 3))
 
 	item_spinning = TRUE
 	animate(thrownthing, transform = first_turn, time = segment_time, loop = 1, flags = ANIMATION_PARALLEL, tag = ITEM_THROW_SPIN_TAG)
 	animate(transform = second_turn, time = segment_time)
-	animate(transform = resting_transform, time = segment_time)
+	animate(transform = last_turn, time = segment_time)
 
 /datum/thrownthing/proc/end_item_spin()
 	if(item_spinning && !QDELETED(thrownthing))
@@ -182,6 +190,8 @@ SUBSYSTEM_DEF(throwing)
 	if(!thrownthing)
 		return
 	end_item_spin()
+	var/landing_angle = item_landing_angle
+	item_landing_angle = null
 	thrownthing.throwing = null
 	if (!hit)
 		for (var/thing in get_turf(thrownthing)) //looking for our target on the turf we land on.
@@ -201,6 +211,11 @@ SUBSYSTEM_DEF(throwing)
 		thrownthing.throw_impact(target, src)
 		if(QDELETED(thrownthing)) //throw_impact can delete things, such as glasses smashing
 			return //deletion should already be handled by on_thrownthing_qdel()
+
+	if(!isnull(landing_angle) && !QDELETED(thrownthing) && isturf(thrownthing.loc) && !thrownthing.throwing)
+		var/obj/item/thrown_item = thrownthing
+		thrown_item.throw_landing_angle = landing_angle
+		thrown_item.update_transform()
 
 	if (callback)
 		callback.Invoke()
