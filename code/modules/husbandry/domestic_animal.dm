@@ -166,13 +166,14 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	if(count > 1)
 		. += span_info("This herd is [count] [base_name]s, [fattened_count] of them fattened.")
 
-/datum/component/domestic_animal/proc/add_grass_to_diet()
+/datum/component/domestic_animal/proc/add_grass_and_hay()
 	var/mob/living/simple_animal/pawn = parent
 	var/list/foods = pawn.ai_controller?.blackboard[BB_BASIC_FOODS]
 	if(!foods)
 		return
 	foods = foods.Copy()
 	foods[/obj/structure/flora/roguegrass] = TRUE
+	foods[/obj/structure/haybale] = TRUE
 	pawn.ai_controller.set_blackboard_key(BB_BASIC_FOODS, foods)
 
 /datum/component/domestic_animal/proc/population_full()
@@ -203,6 +204,9 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 					break
 				if(other_grass.graze())
 					eaten++
+	else if(istype(target, /obj/structure/haybale))
+		var/obj/structure/haybale/bale = target
+		eaten = bale.take_feed(wanted)
 	else
 		qdel(target)
 		eaten++
@@ -233,7 +237,7 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	if(!diet_ready)
 		diet_ready = TRUE
 		if(profile.grazes)
-			add_grass_to_diet()
+			add_grass_and_hay()
 	if(!tried_joining && isturf(pawn.loc) && !pawn.adult_growth)
 		tried_joining = TRUE
 		addtimer(CALLBACK(src, PROC_REF(join_nearby_herd)), 1)
