@@ -10,6 +10,11 @@
 #define BUTCHERING_EXP_PER_STEP 0.4
 // EXP for fully finishing a butchering process per int
 #define BUTCHERING_EXP_FINISH 2
+#define BUTCHERING_MEATHOOK_SKILL_BONUS 1
+#define BUTCHERING_MEATHOOK_EXTRA_JOURNEYMAN 0.1
+#define BUTCHERING_MEATHOOK_EXTRA_EXPERT 0.25
+#define BUTCHERING_MEATHOOK_EXTRA_MASTER 0.33
+#define BUTCHERING_MEATHOOK_EXTRA_LEGENDARY 0.5
 
 /mob/living/simple_animal
 	name = "animal"
@@ -198,6 +203,9 @@
 
 /mob/living/simple_animal/get_mechanics_examine(mob/user)
 	. = ..()
+	var/datum/component/domestic_animal/domestic = GetComponent(/datum/component/domestic_animal)
+	if(domestic)
+		. += domestic.mechanics_examine()
 	var/datum/component/riding/R = GetComponent(/datum/component/riding)
 	if(!R || !can_buckle || !max_buckled_mobs)
 		return
@@ -540,8 +548,19 @@
 
 	var/butchery_skill_level = user.get_skill_level(/datum/skill/labor/butchering)
 	var/time_per_cut = min(BUTCHERING_MAX_TIME_PER_STEP, BUTCHERING_BASE_TIME_PER_STEP - butchery_skill_level * BUTCHERING_TIME_REDUCTION_PER_SKILL) // 1.8 seconds for no skill, 0.2 seconds for legendary
+	var/hook_extra = 0
 	if(on_meathook)
 		time_per_cut *= 0.75
+		switch(butchery_skill_level)
+			if(SKILL_LEVEL_LEGENDARY to INFINITY)
+				hook_extra = BUTCHERING_MEATHOOK_EXTRA_LEGENDARY
+			if(SKILL_LEVEL_MASTER)
+				hook_extra = BUTCHERING_MEATHOOK_EXTRA_MASTER
+			if(SKILL_LEVEL_EXPERT)
+				hook_extra = BUTCHERING_MEATHOOK_EXTRA_EXPERT
+			if(SKILL_LEVEL_JOURNEYMAN)
+				hook_extra = BUTCHERING_MEATHOOK_EXTRA_JOURNEYMAN
+		butchery_skill_level = min(butchery_skill_level + BUTCHERING_MEATHOOK_SKILL_BONUS, SKILL_LEVEL_LEGENDARY)
 	var/botch_chance = 0
 	if(length(botched_butcher_results) && butchery_skill_level < SKILL_LEVEL_JOURNEYMAN)
 		botch_chance = 70 - (20 * butchery_skill_level) // 70% at unskilled, 20% lower for each level above it, 0% at journeyman or higher
@@ -595,6 +614,12 @@
 		else if(length(perfect_butcher_results) && (path in perfect_butcher_results) && prob(perfect_chance))
 			amount = perfect_butcher_results[path]
 			perfect_count++
+			if(hook_extra && ispath(path, /obj/item/reagent_containers/food/snacks))
+				var/raw_extra = amount * hook_extra
+				var/extra = round(raw_extra)
+				if(prob((raw_extra - extra) * 100))
+					extra++
+				amount += extra
 
 		else
 			normal_count++
@@ -1247,3 +1272,8 @@
 #undef BUTCHERING_TIME_REDUCTION_PER_SKILL
 #undef BUTCHERING_EXP_PER_STEP
 #undef BUTCHERING_EXP_FINISH
+#undef BUTCHERING_MEATHOOK_SKILL_BONUS
+#undef BUTCHERING_MEATHOOK_EXTRA_JOURNEYMAN
+#undef BUTCHERING_MEATHOOK_EXTRA_EXPERT
+#undef BUTCHERING_MEATHOOK_EXTRA_MASTER
+#undef BUTCHERING_MEATHOOK_EXTRA_LEGENDARY

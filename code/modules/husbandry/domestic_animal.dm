@@ -72,10 +72,33 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 
 /datum/component/domestic_animal/proc/on_attackby(datum/source, obj/item/item, mob/user, params)
 	SIGNAL_HANDLER
+	if(istype(user.used_intent, /datum/intent/butcher))
+		INVOKE_ASYNC(src, PROC_REF(slaughter), user)
+		return COMPONENT_NO_AFTERATTACK
 	if(!udder || !istype(item, /obj/item/reagent_containers/glass))
 		return
 	INVOKE_ASYNC(udder, TYPE_PROC_REF(/obj/item/udder, milkAnimal), item, user)
 	return COMPONENT_NO_AFTERATTACK
+
+/datum/component/domestic_animal/proc/slaughter(mob/living/user)
+	var/mob/living/simple_animal/pawn = parent
+	if(pawn.stat == DEAD)
+		pawn.butcher(user)
+		return
+	if(user.get_skill_level(/datum/skill/labor/butchering) < LIVESTOCK_SLAUGHTER_MIN_SKILL)
+		to_chat(user, span_warning("I don't know how to slaughter livestock."))
+		return
+	var/target_name = count > 1 ? "one of the [base_name]s" : "\the [pawn]"
+	user.visible_message(span_notice("[user] begins to slaughter [target_name]."), span_notice("I begin to slaughter [target_name]."))
+	if(!do_after(user, LIVESTOCK_SLAUGHTER_TIME, target = pawn) || QDELETED(pawn) || pawn.stat == DEAD)
+		return
+	var/mob/living/simple_animal/carcass = pawn
+	if(count > 1)
+		carcass = lose_animals(1, TRUE)
+	else
+		pawn.death()
+	if(carcass)
+		carcass.butcher(user)
 
 /datum/component/domestic_animal/proc/population_full()
 	return GLOB.livestock_counts[profile.type] >= profile.max_population
@@ -291,8 +314,9 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	if(count > 1 && !losing_animals)
 		INVOKE_ASYNC(src, PROC_REF(lose_animals), count - 1)
 
-/datum/component/domestic_animal/proc/lose_animals(amount)
+/datum/component/domestic_animal/proc/lose_animals(amount, silent = FALSE)
 	var/mob/living/simple_animal/pawn = parent
+	var/mob/living/simple_animal/corpse
 	losing_animals = TRUE
 	for(var/i in 1 to amount)
 		var/was_fattened = fattened_count > 0
@@ -300,13 +324,15 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 			fattened_count--
 		count--
 		GLOB.livestock_counts[profile.type]--
-		drop_corpse(was_fattened)
+		corpse = drop_corpse(was_fattened)
 	job_counts = min(job_counts, count)
 	if(pawn.stat != DEAD)
 		pawn.adjustHealth(-initial(pawn.maxHealth) * amount, updating_health = FALSE, forced = TRUE)
 	update_herd()
 	losing_animals = FALSE
-	pawn.visible_message(span_warning(amount > 1 ? "[amount] of the [base_name]s fall dead!" : "One of the [base_name]s falls dead!"))
+	if(!silent)
+		pawn.visible_message(span_warning(amount > 1 ? "[amount] of the [base_name]s fall dead!" : "One of the [base_name]s falls dead!"))
+	return corpse
 
 /datum/component/domestic_animal/proc/drop_corpse(fattened)
 	var/mob/living/simple_animal/pawn = parent
@@ -319,6 +345,7 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 		if(corpse_animal)
 			corpse_animal.fattened_count = 1
 	corpse.death()
+	return corpse
 
 /datum/component/domestic_animal/proc/update_herd_visuals()
 	var/static/list/herd_offsets = list(list(-8, 6), list(8, 6), list(0, 10))
