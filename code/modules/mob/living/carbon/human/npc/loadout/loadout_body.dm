@@ -23,6 +23,7 @@ GLOBAL_LIST_EMPTY(npc_aggro_lines)
 	var/female_name_file
 	var/aggro_system = TRUE
 	var/aggro_lines_file
+	var/voice
 	var/death_line_chance = 0
 	var/list/death_lines
 	var/list/voicepacks
@@ -58,6 +59,8 @@ GLOBAL_LIST_EMPTY(npc_aggro_lines)
 	var/list/lines = get_npc_aggro_lines(aggro_lines_file)
 	if(lines)
 		SEND_SIGNAL(H, COMSIG_MOB_MODIFY_AGGRO_LINES, lines, TRUE)
+	if(voice)
+		H.AddComponent(/datum/component/npc_barks, voice)
 	if(death_line_chance > 0)
 		H.AddComponent(/datum/component/npc_death_line, death_lines, death_line_chance)
 	for(var/trait in traits)

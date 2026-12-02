@@ -185,7 +185,7 @@
 //** BODY **//
 
 /datum/npc_body/northern_commoner/soldier/bog_deserter
-	aggro_lines_file = "strings/rt/highwaymanaggrolines.txt"
+	voice = /datum/npc_voice/bandit
 	death_line_chance = 25
 
 /datum/npc_body/northern_commoner/soldier/bog_deserter/get_head_sellprice()
