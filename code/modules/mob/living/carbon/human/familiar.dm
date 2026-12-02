@@ -51,6 +51,11 @@
 			playsound(loc, 'sound/blank.ogg', 50, TRUE, -1)
 		return TRUE
 
+/mob/living/carbon/human/species/familiar/update_cone()
+	if(!isturf(loc)) // we're in an item. no cone
+		return hide_cone()
+	return ..()
+
 /datum/status_effect/buff/healing/familiar
 	alert_type = /atom/movable/screen/alert/status_effect/buff/healing/familiar
 
