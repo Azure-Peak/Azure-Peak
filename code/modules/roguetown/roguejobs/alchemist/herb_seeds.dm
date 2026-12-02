@@ -25,7 +25,7 @@
 	else
 		show_real_identity = TRUE
 	if(show_real_identity)
-		. += span_info("I can tell these are [seed_identity]")
+		. += span_info("I can tell these are [seed_identity].")
 
 /obj/item/herbseed/attack_turf(turf/T, mob/living/user)
 	var/obj/structure/soil/soil = get_soil_on_turf(T)
@@ -43,10 +43,11 @@
 	. = ..()
 
 /obj/item/herbseed/proc/try_plant_seed(mob/living/user, obj/structure/soil/soil)
-	if(soil.plant)
+	if(soil.plant || soil.herb_planted)
 		to_chat(user, span_warning("There is already something planted in \the [soil]!"))
 		return
 	to_chat(user, span_notice("I plant \the [src] in \the [soil]. I should check back later when \the [src] has grown."))
+	soil.herb_planted = TRUE
 	addtimer(CALLBACK(src,TYPE_PROC_REF(/obj/item/herbseed,become_plant),soil,makes_herb),7.5 MINUTES)
 	soil.desc += span_info(" Something appears to be planted here, but I cannot discern what.")
 	src.forceMove(soil)

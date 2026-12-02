@@ -202,7 +202,7 @@ const ComposeView = () => {
     ? null
     : data.is_alderman_acting
       ? 'As Alderman'
-      : "With the Steward's key";
+      : 'As a Crown Official who is not the Steward, Grand Duke or Regent';
   const regionsForType = data.defense_regions_by_type?.[type] || [];
   const cost = data.defense_costs?.[type] ?? 0;
   const isBlockade = type === BLOCKADE_TYPE;
