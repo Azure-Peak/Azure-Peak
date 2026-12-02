@@ -512,7 +512,7 @@
 		P.fire(i * 360 / shards + rand(-10, 10))
 
 	playsound(T, BOMB_SOUND, 100)
-	explosion(T, smoke = (tripcrit > 0), adminlog = FALSE, silent = TRUE, bomb_owner = thrower, item_displacement_range = SHRAPNEL_ITEM_DISPLACEMENT_RANGE)
+	explosion(T, smoke = (tripcrit > 0), adminlog = FALSE, silent = TRUE, bomb_owner = thrower)
 	record_round_statistic(STATS_BOMBS_EXPLODED)
 
 /obj/projectile/bullet/bombshard

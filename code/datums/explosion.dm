@@ -2,8 +2,8 @@ GLOBAL_LIST_EMPTY(explosions)
 //Against my better judgement, I will return the explosion datum
 //If I see any GC errors for it I will find you
 //and I will gib you
-/proc/explosion(atom/epicenter, extreme_impact_range, heavy_impact_range, light_impact_range, flash_range, adminlog = TRUE, ignorecap = FALSE, flame_range = 0, silent = FALSE, smoke = FALSE, soundin, mob/bomb_owner = null, item_displacement_range)
-	return new /datum/explosion(epicenter, extreme_impact_range, heavy_impact_range, light_impact_range, flash_range, adminlog, ignorecap, flame_range, silent, smoke, soundin, bomb_owner, item_displacement_range)
+/proc/explosion(atom/epicenter, extreme_impact_range, heavy_impact_range, light_impact_range, flash_range, adminlog = TRUE, ignorecap = FALSE, flame_range = 0, silent = FALSE, smoke = FALSE, soundin, mob/bomb_owner = null)
+	return new /datum/explosion(epicenter, extreme_impact_range, heavy_impact_range, light_impact_range, flash_range, adminlog, ignorecap, flame_range, silent, smoke, soundin, bomb_owner)
 
 //This datum creates 3 async tasks
 //1 GatherSpiralTurfsProc runs spiral_range_turfs(tick_checked = TRUE) to populate the affected_turfs list
@@ -49,7 +49,7 @@ GLOBAL_LIST_EMPTY(explosions)
 		EX_PREPROCESS_EXIT_CHECK\
 	}
 
-/datum/explosion/New(atom/epicenter, extreme_impact_range, heavy_impact_range, light_impact_range, flash_range, adminlog, ignorecap, flame_range, silent, smoke, soundin = 'sound/misc/explode/explosion.ogg', mob/bomb_owner = null, item_displacement_range)
+/datum/explosion/New(atom/epicenter, extreme_impact_range, heavy_impact_range, light_impact_range, flash_range, adminlog, ignorecap, flame_range, silent, smoke, soundin = 'sound/misc/explode/explosion.ogg', mob/bomb_owner = null)
 	set waitfor = FALSE
 
 	var/id = ++id_counter
@@ -99,11 +99,7 @@ GLOBAL_LIST_EMPTY(explosions)
 
 	started_at = REALTIMEOFDAY
 
-	var/impact_range = max(extreme_impact_range, heavy_impact_range, light_impact_range)
-	if(isnull(item_displacement_range))
-		item_displacement_range = impact_range
-	var/max_range = max(impact_range, flame_range)
-	var/propagation_range = max(max_range, item_displacement_range)
+	var/max_range = max(extreme_impact_range, heavy_impact_range, light_impact_range, flame_range)
 
 	if(adminlog)
 		message_admins("Explosion with size ([extreme_impact_range], [heavy_impact_range], [light_impact_range], [flame_range]) in [ADMIN_VERBOSEJMP(epicenter)]")
@@ -226,7 +222,7 @@ GLOBAL_LIST_EMPTY(explosions)
 	EX_PREPROCESS_CHECK_TICK
 
 	var/list/exploded_this_tick = list()	//open turfs that need to be blocked off while we sleep
-	var/list/affected_turfs = GatherSpiralTurfs(propagation_range, epicenter)
+	var/list/affected_turfs = GatherSpiralTurfs(max_range, epicenter)
 
 	var/reactionary = CONFIG_GET(flag/reactionary_explosions)
 	var/list/cached_exp_block
@@ -237,7 +233,6 @@ GLOBAL_LIST_EMPTY(explosions)
 	//lists are guaranteed to contain at least 1 turf at this point
 
 	var/iteration = 0
-	var/list/displacement_turfs = list()
 	var/affTurfLen = affected_turfs.len
 	var/expBlockLen = cached_exp_block?.len
 	for(var/TI in affected_turfs)
@@ -253,7 +248,7 @@ GLOBAL_LIST_EMPTY(explosions)
 				dist += cached_exp_block[Trajectory]
 
 		var/flame_dist = dist < flame_range
-		var/max_item_displacement = CEILING(item_displacement_range - dist, 1)
+		//var/throw_dist = dist
 
 		if(dist < extreme_impact_range)
 			dist = EXPLODE_DEVASTATE
@@ -290,9 +285,15 @@ GLOBAL_LIST_EMPTY(explosions)
 				T.ex_act(dist)
 			exploded_this_tick += T
 
-		if(max_item_displacement > 0 && isopenturf(T) && length(T.contents))
-			displacement_turfs[T] = max_item_displacement
-
+		//--- THROW STUFF AROUND ---
+/*
+		var/throw_dir = get_dir(epicenter,T)
+		for(var/atom/movable/A in T)
+			if(!A.anchored)
+				var/throw_range = rand(throw_dist, max_range)
+				var/turf/throw_at = get_ranged_target_turf(A, throw_dir, throw_range)
+				A.throw_at(throw_at, throw_range, EXPLOSION_THROW_SPEED)
+*/
 		//wait for the lists to repop
 		var/break_condition
 		if(reactionary)
@@ -342,14 +343,6 @@ GLOBAL_LIST_EMPTY(explosions)
 		UnexplodeT.explosion_level = 0
 	exploded_this_tick.Cut()
 
-	var/list/displaced_items = list()
-	for(var/turf/displacement_turf as anything in displacement_turfs)
-		if(QDELETED(displacement_turf))
-			continue
-		var/max_distance = displacement_turfs[displacement_turf]
-		displace_items(epicenter, displacement_turf, max_distance, displaced_items)
-		CHECK_TICK
-
 	var/took = (REALTIMEOFDAY - started_at) / 10
 
 	//You need to press the DebugGame verb to see these now....they were getting annoying and we've collected a fair bit of data. Just -test- changes to explosion code using this please so we can compare
@@ -391,19 +384,6 @@ GLOBAL_LIST_EMPTY(explosions)
 
 		processed = I
 		stoplag()
-
-/datum/explosion/proc/displace_items(turf/epicenter, turf/ground, max_distance, list/displaced_items)
-	var/outward_direction = get_dir(epicenter, ground)
-	for(var/obj/item/item in ground)
-		if(QDELETED(item) || item.anchored || item.throwing || displaced_items[item])
-			continue
-		var/throw_direction = outward_direction || pick(GLOB.alldirs)
-		var/distance = rand(1, max_distance)
-		var/turf/destination = get_ranged_target_turf(ground, throw_direction, distance)
-		if(destination == ground)
-			continue
-		displaced_items[item] = TRUE
-		item.safe_throw_at(destination, distance, EXPLOSION_THROW_SPEED, spin = TRUE)
 
 /datum/explosion/Destroy()
 	running = FALSE
