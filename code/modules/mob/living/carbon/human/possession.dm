@@ -41,6 +41,8 @@
 	estranged_lux.vessel_orig_mind.transfer_to(src)												// this should automatically set the key and thereby transfer the client - edit I WAS VERY WRONG
 	key = estranged_lux.key																		// ????????
 	estranged_lux.archived_skills.set_current(estranged_lux.vessel_skills ? original : src)		// for some reason this wasn't happening automatically on unpossess
+	if(estranged_lux.vessel_skills)																// these are the same iff we DID NOT transfer over skills
+		estranged_lux.vessel_skills.set_current(src)
 	REMOVE_TRAIT(src, TRAIT_POSSESSED, null)													// we don't know what trait_source was, just clear it all
 	remove_traits(list(TRAIT_UNLYCKERABLE, TRAIT_NONAMESTEAL, TRAIT_NOWW, TRAIT_UNCONVERTIBLE), TRAIT_POSSESSED) // we DO know the trait source for this though!
 	QDEL_NULL(estranged_lux)																	// resets the state and clears the slate
@@ -103,7 +105,7 @@
 	dsoul.ManualFollow(vessel)
 	dsoul.vessel = vessel
 	dsoul.archived_skills = vessel_skills ? skills : vessel.skills	// if vessel_skills is false: possessor's skills → vessel.skills, vessel.skills → archived_skills
-	dsoul.vessel_skills = vessel_skills								// else: possessor's skills → archived_skills, vessel skills → vessel skills (after mind transfer tries to undo that)
+	dsoul.vessel_skills = vessel_skills ? vessel.skills : FALSE		// else: possessor's skills → archived_skills, vessel skills → vessel skills (after mind transfer tries to undo that)
 	var/datum/skill_holder/vskills = vessel.skills
 	dsoul.vessel_orig_mind = vessel_orig_mind
 	dsoul.possessor = src
