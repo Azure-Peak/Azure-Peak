@@ -27,6 +27,10 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	/// How many in the current herd the job was paid for when it started. This way we don't get free / unexpected birth or produce fatten etc. when herd size changes mid job. However, for simplification sake we do not track the jobs timer individually on each herd animal
 	var/job_counts = 1
 	var/base_name
+	var/losing_animals = FALSE
+	var/tried_joining = FALSE
+	var/solo_can_buckle
+	var/solo_can_saddle
 	var/list/herd_visuals
 
 /datum/component/domestic_animal/Initialize(profile_type)
@@ -59,10 +63,12 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	RegisterSignal(parent, COMSIG_LIVING_LIFE, PROC_REF(on_life))
 	RegisterSignal(parent, COMSIG_PARENT_EXAMINE, PROC_REF(on_examine))
 	RegisterSignal(parent, COMSIG_PARENT_ATTACKBY, PROC_REF(on_attackby))
+	RegisterSignal(parent, COMSIG_LIVING_HEALTH_UPDATE, PROC_REF(on_health_update))
+	RegisterSignal(parent, COMSIG_LIVING_DEATH, PROC_REF(on_death))
 
 /datum/component/domestic_animal/UnregisterFromParent()
 	REMOVE_TRAIT(parent, TRAIT_DOMESTIC_ANIMAL, TRAIT_GENERIC)
-	UnregisterSignal(parent, list(COMSIG_LIVING_LIFE, COMSIG_PARENT_EXAMINE, COMSIG_PARENT_ATTACKBY))
+	UnregisterSignal(parent, list(COMSIG_LIVING_LIFE, COMSIG_PARENT_EXAMINE, COMSIG_PARENT_ATTACKBY, COMSIG_LIVING_HEALTH_UPDATE, COMSIG_LIVING_DEATH))
 
 /datum/component/domestic_animal/proc/on_attackby(datum/source, obj/item/item, mob/user, params)
 	SIGNAL_HANDLER
@@ -96,6 +102,9 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	var/mob/living/simple_animal/pawn = parent
 	if(pawn.stat == DEAD)
 		return
+	if(!tried_joining && isturf(pawn.loc) && !pawn.adult_growth)
+		tried_joining = TRUE
+		addtimer(CALLBACK(src, PROC_REF(join_nearby_herd)), 1)
 	if(job_ends_at)
 		if(world.time >= job_ends_at)
 			complete_job()
@@ -204,6 +213,8 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 			. += other
 
 /datum/component/domestic_animal/proc/join_nearby_herd()
+	if(QDELETED(parent))
+		return
 	var/datum/component/domestic_animal/best
 	for(var/mob/living/simple_animal/other_pawn in view(LIVESTOCK_HERD_JOIN_RANGE, parent))
 		var/datum/component/domestic_animal/other = other_pawn.GetComponent(/datum/component/domestic_animal)
@@ -249,15 +260,76 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 		udder.reagents.maximum_volume = LIVESTOCK_UDDER_VOLUME * count
 	if(count > 1)
 		pawn.name = "[profile.herd_word] of [count] [base_name]s"
+		if(isnull(solo_can_buckle))
+			solo_can_buckle = pawn.can_buckle
+			solo_can_saddle = pawn.can_saddle
 		pawn.can_buckle = FALSE
 		pawn.can_saddle = FALSE
+	else
+		pawn.name = base_name
+		if(!isnull(solo_can_buckle))
+			pawn.can_buckle = solo_can_buckle
+			pawn.can_saddle = solo_can_saddle
+			solo_can_buckle = null
+			solo_can_saddle = null
 	update_herd_visuals()
+
+/datum/component/domestic_animal/proc/on_health_update(datum/source)
+	SIGNAL_HANDLER
+	var/mob/living/simple_animal/pawn = parent
+	if(count <= 1 || losing_animals || pawn.stat == DEAD)
+		return
+	var/per_animal = initial(pawn.maxHealth)
+	var/lost = 0
+	while(count - lost > 1 && pawn.health <= per_animal * (count - lost - 1))
+		lost++
+	if(lost)
+		INVOKE_ASYNC(src, PROC_REF(lose_animals), lost)
+
+/datum/component/domestic_animal/proc/on_death(datum/source, gibbed)
+	SIGNAL_HANDLER
+	if(count > 1 && !losing_animals)
+		INVOKE_ASYNC(src, PROC_REF(lose_animals), count - 1)
+
+/datum/component/domestic_animal/proc/lose_animals(amount)
+	var/mob/living/simple_animal/pawn = parent
+	losing_animals = TRUE
+	for(var/i in 1 to amount)
+		var/was_fattened = fattened_count > 0
+		if(was_fattened)
+			fattened_count--
+		count--
+		GLOB.livestock_counts[profile.type]--
+		drop_corpse(was_fattened)
+	job_counts = min(job_counts, count)
+	if(pawn.stat != DEAD)
+		pawn.adjustHealth(-initial(pawn.maxHealth) * amount, updating_health = FALSE, forced = TRUE)
+	update_herd()
+	losing_animals = FALSE
+	pawn.visible_message(span_warning(amount > 1 ? "[amount] of the [base_name]s fall dead!" : "One of the [base_name]s falls dead!"))
+
+/datum/component/domestic_animal/proc/drop_corpse(fattened)
+	var/mob/living/simple_animal/pawn = parent
+	var/turf/drop_turf = get_turf(pawn)
+	if(!drop_turf)
+		return
+	var/mob/living/simple_animal/corpse = new pawn.type(drop_turf)
+	if(fattened)
+		var/datum/component/domestic_animal/corpse_animal = corpse.GetComponent(/datum/component/domestic_animal)
+		if(corpse_animal)
+			corpse_animal.fattened_count = 1
+	corpse.death()
 
 /datum/component/domestic_animal/proc/update_herd_visuals()
 	var/static/list/herd_offsets = list(list(-8, 6), list(8, 6), list(0, 10))
 	var/atom/movable/pawn = parent
 	var/wanted = min(count, LIVESTOCK_HERD_MAX_SHOWN) - 1
 	LAZYINITLIST(herd_visuals)
+	while(length(herd_visuals) > max(wanted, 0))
+		var/obj/effect/overlay/vis/extra = herd_visuals[length(herd_visuals)]
+		herd_visuals -= extra
+		pawn.vis_contents -= extra
+		qdel(extra)
 	while(length(herd_visuals) < wanted && length(herd_visuals) < length(herd_offsets))
 		var/obj/effect/overlay/vis/member = new
 		member.vis_flags = VIS_INHERIT_ICON | VIS_INHERIT_ICON_STATE | VIS_INHERIT_DIR | VIS_INHERIT_ID | VIS_INHERIT_PLANE | VIS_INHERIT_LAYER | VIS_UNDERLAY

@@ -40,12 +40,7 @@ GLOBAL_LIST_INIT(livestock_jobs, init_subtypes_w_path_keys(/datum/livestock_job,
 
 /datum/livestock_job/grow/complete(datum/component/domestic_animal/animal)
 	var/mob/living/simple_animal/pawn = animal.parent
-	var/mob/living/simple_animal/adult = pawn.grow_up()
-	if(!adult)
-		return FALSE
-	var/datum/component/domestic_animal/grown = adult.GetComponent(/datum/component/domestic_animal)
-	grown?.join_nearby_herd()
-	return TRUE
+	return !!pawn.grow_up()
 
 /datum/livestock_job/reproduce
 	name = "Breed"
