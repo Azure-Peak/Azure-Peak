@@ -106591,7 +106591,8 @@
 	},
 /obj/structure/mineral_door/wood/donjon/stone/highsecurity{
 	lockid = "church";
-	name = "Bell Chamber"
+	name = "Bell Chamber";
+	locked = 1
 	},
 /turf/open/floor/rogue/churchrough,
 /area/rogue/indoors/town/church/chapel)
@@ -127465,7 +127466,8 @@
 	},
 /obj/structure/mineral_door/wood/donjon/stone/highsecurity{
 	lockid = "church";
-	name = "Bell Chamber"
+	name = "Bell Chamber";
+	locked = 1
 	},
 /turf/open/floor/rogue/churchrough,
 /area/rogue/indoors/town/church/chapel)
