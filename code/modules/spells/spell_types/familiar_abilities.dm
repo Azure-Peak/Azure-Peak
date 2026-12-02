@@ -334,6 +334,8 @@
 	relic.forceMove(H.drop_location()) // it's stored INSIDE us when we unpossess it! so take it out first to avoid recursing
 	var/datum/component/possessed_item/P = relic.AddComponent(/datum/component/possessed_item, H, PATRON_COLOR_VHESLYN, EXAMINEHIGHLIGHT_HERESYSEVERITY_ODD, HERESYDESC_INFERNAL_PASSIVE, EXAMINEHIGHLIGHT_HERESYSEVERITY_SUSPICIOUS, HERESYDESC_INFERNAL_ACTIVE, TRUE, FALSE, /mob/living/carbon/human/proc/toggle_infernal_armor, FALSE)
 	H.RegisterSignal(P, COMSIG_QDELETING, TYPE_PROC_REF(/mob/living/carbon/human/species/familiar/infernal, relic_unpossess))
+	H.RegisterSignal(relic, COMSIG_ITEM_ATTACK_OBJ_PRE, TYPE_PROC_REF(/mob/living/carbon/human/species/familiar/infernal, handle_attackby))
+	H.RegisterSignal(relic, COMSIG_PARENT_EXAMINE, TYPE_PROC_REF(/mob/living/carbon/human/species/familiar/infernal, relic_examine))
 	return TRUE
 
 // cosmetic resprite
@@ -398,6 +400,9 @@
 	var/datum/component/possessed_item/P = target.AddComponent(/datum/component/possessed_item, H, spell_color, conjure ? EXAMINEHIGHLIGHT_HERESYSEVERITY_SUSPICIOUS : EXAMINEHIGHLIGHT_HERESYSEVERITY_ODD, conjure ? HERESYDESC_INFERNAL_PASSIVE_OBVIOUS : HERESYDESC_INFERNAL_PASSIVE, EXAMINEHIGHLIGHT_HERESYSEVERITY_SUSPICIOUS, HERESYDESC_INFERNAL_ACTIVE, TRUE, conjure, /mob/living/carbon/human/proc/toggle_infernal_armor, TRUE, span_boldwarning("Infernal flames emanate from $src, flowing into $bearer... their eyes flash with new malice!"))
 	if(P)
 		RegisterSignal(P, COMSIG_QDELETING, PROC_REF(handle_cooldown))
+		H.RegisterSignal(target, COMSIG_ITEM_ATTACK_OBJ_PRE, TYPE_PROC_REF(/mob/living/carbon/human/species/familiar/infernal, handle_attackby))
+		H.RegisterSignal(target, COMSIG_PARENT_EXAMINE, TYPE_PROC_REF(/mob/living/carbon/human/species/familiar/infernal, relic_examine))
+		H.RegisterSignal(P, COMSIG_QDELETING, TYPE_PROC_REF(/mob/living/carbon/human/species/familiar/infernal, relic_unpossess))
 	return FALSE // we don't want the CD to start until we get in the item
 
 /datum/action/cooldown/spell/infernal_possession/proc/handle_cooldown()

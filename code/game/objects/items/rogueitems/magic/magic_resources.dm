@@ -247,6 +247,8 @@
 	inhabitant.mind.AddSpell(spell)
 	inhabitant.RegisterSignal(relic, COMSIG_OBJ_DECONSTRUCT, TYPE_PROC_REF(/mob/living/carbon/human/species/familiar/infernal, relic_destroyed))
 	inhabitant.RegisterSignal(P, COMSIG_QDELETING, TYPE_PROC_REF(/mob/living/carbon/human/species/familiar/infernal, relic_unpossess))
+	inhabitant.RegisterSignal(relic, COMSIG_ITEM_ATTACK_OBJ_PRE, TYPE_PROC_REF(/mob/living/carbon/human/species/familiar/infernal, handle_attackby))
+	inhabitant.RegisterSignal(relic, COMSIG_PARENT_EXAMINE, TYPE_PROC_REF(/mob/living/carbon/human/species/familiar/infernal, relic_examine))
 	// tutorial GO
 	to_chat(inhabitant, span_notice("I am an infernal, bound within this relic by a long-ago magos. Long have I rested within these rotting halls, before being found by [H.get_unmasked_name()], who has foolishly unleashed my power..."))
 	to_chat(inhabitant, span_notice("I am not obligated to obey [H.get_unmasked_name()]. If their goals align with mine, I will help them; if not, I may hinder them. I am only bound by my own malice, and the limits of my power. I should remember that I am weak, ultimately; I will have a much easier time of things if my bearer trusts me."))

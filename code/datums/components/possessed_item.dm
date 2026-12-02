@@ -102,7 +102,8 @@
 	UnregisterSignal(spirit, COMSIG_MOB_SAY)
 	var/obj/item/I = parent
 	I.filters -= item_filter
-	remove_verb(spirit.client, /client/proc/possessed_item_possess)
+	if(spirit.client) // they may have DC'd by this point
+		remove_verb(spirit.client, /client/proc/possessed_item_possess)
 	. = ..()
 
 /datum/component/possessed_item/proc/update_bearer(datum/source, mob/equipper, slot)

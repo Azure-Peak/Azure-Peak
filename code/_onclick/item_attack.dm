@@ -508,6 +508,9 @@
 /obj/attacked_by(obj/item/I, mob/living/user)
 	user.changeNext_move(CLICK_CD_INTENTCAP)
 
+	if(SEND_SIGNAL(src, COMSIG_ITEM_ATTACK_OBJ_PRE, I, user) & COMPONENT_CANCEL_ATTACK_CHAIN)
+		return TRUE
+
 	if(I.damtype == BURN && (obj_flags & CLAMP_BREAK))
 		var/do_melt = FALSE
 		var/need_scrap = FALSE

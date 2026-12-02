@@ -19,6 +19,7 @@
 	trait_desc_prefix = CUSTOM_PREFIX_HAS_A
 	stature_desc = "hellish"
 	stature_desc_prefix = CUSTOM_PREFIX_HAS_A
+	var/relicbound = FALSE // true for cursed-item familiars, which die when their relic is destroyed!
 
 /datum/species/familiar/infernal
 	name = "Infernal"
@@ -166,20 +167,68 @@
 //  called when we're a cursed item, and we're in item form, and our relic is destroyed (not just broken, as in like. deleted completely)
 /mob/living/carbon/human/species/familiar/infernal/proc/relic_destroyed()
 	forceMove(get_turf(src)) // come out of the relic if we were in one...
-	visible_message("[src], [src.p_their()] relic-form destroyed, is banished from whence they came!")
+	visible_message("[src], [src.p_their()] relic-form destroyed, is banished from whence [src.p_they()] came!")
 	emote("agony")
-	qdel(src) // to-test: does this properly ghost them?
+	qdel(src)
 
+// this gets called on non-relicbounds as well, to handle signal unregistering
 /mob/living/carbon/human/species/familiar/infernal/proc/relic_unpossess(datum/component/possessed_item/source)
 	var/obj/item/relic = source.parent
-	if(!relic) // very obviously should not happen but in case the relic gets deleted AS IT IS BEING DEPOSSESSED, we should handle it
-		relic_destroyed()
+	if(relicbound)
+		if(!relic) // very obviously should not happen but in case the relic gets deleted AS IT IS BEING DEPOSSESSED, we should handle it
+			relic_destroyed()
+			return
+		if(ismob(relic.loc))
+			var/mob/holder = relic.loc
+			holder.dropItemToGround(relic, TRUE, FALSE)
+		relic.forceMove(src)
+		visible_message(span_warning("[relic] reveals [src.p_their()] true form: [src]!"))
+	UnregisterSignal(relic, list(COMSIG_ITEM_ATTACK_OBJ_PRE, COMSIG_PARENT_EXAMINE)) // avoids a runtime that'd otherwise need override=TRUE
+
+// called on a parent item being examined, regardless of whether we're relicbound!
+/mob/living/carbon/human/species/familiar/infernal/proc/relic_examine(datum/source, mob/user, list/examine_list)
+	var/datum/component/possessed_item/P = source.GetComponent(/datum/component/possessed_item)
+	if(user.job == "Absolver")
+		examine_list += span_red("This object bears an infernal curse. It could be [(relicbound || P?.ephemeral)?"destroyed":"cleansed"] with the shard of SYON.")
+	if(user.job == "Bishop")
+		examine_list += span_red("This object bears an infernal curse. It could be [(relicbound || P?.ephemeral)?"destroyed":"cleansed"] with my holy staff, or a Book of the Ten.")
+
+// called when an item we're inside is attacked: we use this to go OUGH I'M A DEMON AND I HAVE JUST BEEN EXPOSED TO THE COMET THAT KILLS DEMONS and die immediately
+// notable difference: relicbound demons QDEL when their relic is destroyed, everyone else just dies normalstyle and gets put in a vestige (which can then be stolen back by its summoner)
+/mob/living/carbon/human/species/familiar/infernal/proc/handle_attackby(obj/source, obj/item/I, mob/user)
+	if(!isitem(source))
 		return
-	if(ismob(relic.loc))
-		var/mob/holder = relic.loc
-		holder.dropItemToGround(relic, TRUE, FALSE)
-	relic.forceMove(src)
-	visible_message(span_warning("[relic] reveals their true form: [src]!"))
+	var/datum/component/possessed_item/P = source.GetComponent(/datum/component/possessed_item)
+	if(!P)
+		return
+	var/blesstype = BLESSING_NONE
+	if(istype(I, /obj/item/flashlight/flare/torch/lantern/psycenser)) // absolver can destroy cursed items
+		var/obj/item/flashlight/flare/torch/lantern/psycenser/golgatha = I
+		if(golgatha.on)
+			blesstype = BLESSING_PSYDONIAN
+	if(user.job == "Bishop" && (istype(I,/obj/item/rogueweapon/woodstaff/aries) || istype(I,/obj/item/book/rogue/bibble))) // bishop, too, can destroy cursed items
+		blesstype = BLESSING_TENNITE
+	if(!blesstype)
+		return
+	user.visible_message(span_warning("[user] holds \the [I] over [source]..."))
+	playsound(user, 'sound/magic/censercharging.ogg', 100)
+	if(!move_after(user, 5 SECONDS, target = source))
+		return
+	var/message = (blesstype == BLESSING_PSYDONIAN) ? "The shard of SYON flares violently, purging the infernal curse!" : "A flash of divine power descends onto [source], purging the infernal curse!"
+	message += (relicbound || P.ephemeral) ? " It crumbles into dust..." : " A vestige of the daemon's power falls away, inert..."
+	user.visible_message(span_blue(message))
+	playsound(user, 'sound/magic/holyshield.ogg', 100)
+	new /obj/effect/temp_visual/censer_dust(get_turf(source))
+	P.spirit.forceMove(get_turf(source))
+	if(relicbound) // only reason this can't be a global proc - well ok it COULD be but we'd have to check P.spirit.relicbound and idrw2 do that
+		relic_destroyed()
+	else
+		P.spirit.death(FALSE) // go to vestige if you got purged. not unrevivable, but you don't get to live either
+	if(P.ephemeral)
+		QDEL_NULL(source)
+	else
+		QDEL_NULL(P)
+	return COMPONENT_CANCEL_ATTACK_CHAIN // we're done, we did the thing
 
 /mob/living/carbon/human/species/familiar/infernal/ashcoiler
 	name = "Ashcoiler"
