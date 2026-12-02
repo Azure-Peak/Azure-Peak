@@ -54,6 +54,7 @@
 	panel = "Spells"
 	click_to_activate = TRUE
 	unset_after_click = FALSE
+	selectable_on_cooldown = TRUE
 
 	/// Primary resource type: SPELL_COST_NONE, SPELL_COST_STAMINA, SPELL_COST_ENERGY, SPELL_COST_DEVOTION
 	var/primary_resource_type = SPELL_COST_STAMINA
@@ -147,9 +148,6 @@
 	var/charge_swingdelay_type = SWINGDELAY_NORMAL
 	/// If nonzero, overrides the charge swingdelay penalty/disrupt duration (deciseconds) instead of charge_time + 20.
 	var/charge_swingdelay_duration = 0
-	var/windup_breakable = TRUE
-	var/winding_up = FALSE
-	var/windup_broken = FALSE
 	/// Click spells only: a middle click on the target starts a do_after channel for charge_time instead of a mouse hold.
 	var/channel_cast = FALSE
 	/// Whether we're currently charging the spell.
@@ -1370,33 +1368,9 @@
 		SW.duration = max(SW.duration, world.time + (charge_swingdelay_duration || 20))
 
 /datum/action/cooldown/spell/proc/is_committed_channel()
-	if(winding_up)
-		return TRUE
 	if(charge_swingdelay_type == SWINGDELAY_NORMAL)
 		return FALSE
 	return currently_charging || charged
-
-/datum/action/cooldown/spell/proc/start_windup(mob/living/caster)
-	windup_broken = FALSE
-	if(!windup_breakable)
-		return
-	winding_up = TRUE
-	caster.channeling_spell = src
-
-/datum/action/cooldown/spell/proc/end_windup(mob/living/caster)
-	winding_up = FALSE
-	if(!QDELETED(caster) && caster.channeling_spell == src)
-		caster.channeling_spell = null
-
-/datum/action/cooldown/spell/proc/break_windup()
-	windup_broken = TRUE
-	var/mob/living/caster = owner
-	end_windup(caster)
-	if(isliving(caster))
-		caster.remove_status_effect(/datum/status_effect/swingdelay/penalty)
-		caster.remove_status_effect(/datum/status_effect/swingdelay/penalty/committed)
-		caster.remove_status_effect(/datum/status_effect/swingdelay/disrupt)
-	reset_spell_cooldown()
 
 /// Bypass the straining / mouse hold mechanics for NPC
 /datum/action/cooldown/spell/proc/is_held_ready()
@@ -1478,9 +1452,6 @@
 /datum/action/cooldown/spell/proc/cancel_casting(voluntary = FALSE, cost_mult_override = 0)
 	if(QDELETED(src)) // Timer
 		return
-	if(winding_up)
-		break_windup()
-		return FALSE
 	if(auto_cancel_timer)
 		deltimer(auto_cancel_timer)
 		auto_cancel_timer = null
