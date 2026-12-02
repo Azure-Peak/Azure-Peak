@@ -119,7 +119,6 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	var/adult_growth
 	var/growth_prog = 0
 	var/breedcd = LIVESTOCK_BREED_COOLDOWN
-	var/breedchildren = LIVESTOCK_LITTERS_PER_MOTHER
 	// Used to enforce global breeding limit, per kind
 	var/livestock_kind
 
@@ -283,10 +282,15 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 		return
 	else
 		if(!stat)
+			var/datum/component/domestic_animal/domestic = GetComponent(/datum/component/domestic_animal)
+			if(domestic?.is_full())
+				to_chat(user, span_warning("[src] isn't hungry."))
+				return
 			user.visible_message(span_info("[user] hand-feeds [O] to [src]."), span_notice("I hand-feed [O] to [src]."))
 			playsound(loc,'sound/misc/eat.ogg', rand(30,60), TRUE)
 			qdel(O)
 			food = min(food + LIVESTOCK_FOOD_PER_MEAL, LIVESTOCK_FOOD_CAP)
+			domestic?.add_food(LIVESTOCK_FOOD_UNIT_PER_ITEM)
 			adjustHealth(-rand(10,20))
 			if(tame && owner == user)
 				return
@@ -338,6 +342,9 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 		S.forceMove(get_turf(src))
 		user.put_in_hands(S)
 		update_icon()
+		return
+	var/datum/component/domestic_animal/domestic = GetComponent(/datum/component/domestic_animal)
+	if(domestic && !stat && !user.get_active_held_item() && domestic.choose_active_job(user))
 		return
 	return ..()
 
@@ -556,6 +563,11 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 			if(SKILL_LEVEL_MASTER to INFINITY)
 				perfect_chance = 100
 
+	var/list/fattened_bonus
+	var/datum/component/domestic_animal/domestic = GetComponent(/datum/component/domestic_animal)
+	if(domestic?.fattened)
+		fattened_bonus = domestic.profile.fattened_butcher_bonus
+
 	var/rotstuff = FALSE
 	var/datum/component/rot/simple/CR = GetComponent(/datum/component/rot/simple)
 	if(CR && CR.amount >= CR.rot_start)
@@ -591,6 +603,9 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 
 		else
 			normal_count++
+
+		if(fattened_bonus)
+			amount += fattened_bonus[path] || 0
 
 		butcher_results -= path
 
@@ -795,38 +810,53 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 		setMovetype(initial(movement_type))
 
 /mob/living/simple_animal/proc/make_babies() // <3 <3 <3
-	if(gender != FEMALE || stat || next_scan_time > world.time || !childtype || !animal_species || !SSticker.IsRoundInProgress())
-		return
-	if(livestock_kind && GLOB.livestock_counts[livestock_kind] >= MAX_LIVESTOCK_PER_KIND)
-		return
-	if(food < 10)
+	if(next_scan_time > world.time || food < 10)
 		return
 	if(next_scan_time == 0)
 		next_scan_time = world.time + breedcd
 		return
-	if(breedchildren <= 0)
-		childtype = null //we no longer can br33d bro
-		return
 	next_scan_time = world.time + breedcd
-	var/alone = TRUE
+	if(can_breed())
+		return give_birth()
+
+/mob/living/simple_animal/proc/can_breed()
+	return !breeding_blocker()
+
+/mob/living/simple_animal/proc/breeding_blocker()
+	if(gender != FEMALE || stat || !childtype || !animal_species || !SSticker.IsRoundInProgress())
+		return "can't breed"
+	if(livestock_kind && GLOB.livestock_counts[livestock_kind] >= MAX_LIVESTOCK_PER_KIND)
+		return "there are too many of [p_their()] kind"
 	var/children = 0
-	var/mob/living/simple_animal/partner
+	var/has_partner = FALSE
 	for(var/mob/M in view(7, src))
-		if(M.stat != CONSCIOUS) //Check if it's conscious FIRST.
+		if(M.stat != CONSCIOUS)
 			continue
-		else if(is_type_in_list(M, childtype)) //Check for children SECOND.
+		if(is_type_in_list(M, childtype))
 			children++
-		else if(istype(M, animal_species))
-			if(M.ckey)
-				continue
-			else if(M.gender == MALE && !(M.flags_1 & HOLOGRAM_1)) //Better safe than sorry ;_;
-				partner = M
-	if(alone && partner && children < LIVESTOCK_MAX_YOUNG_NEARBY)
-		var/childspawn = pickweight(childtype)
-		var/turf/target = get_turf(loc)
-		if(target)
-			breedchildren--
-			return new childspawn(target)
+		else if(istype(M, animal_species) && !M.ckey && M.gender == MALE && !(M.flags_1 & HOLOGRAM_1))
+			has_partner = TRUE
+	if(children >= LIVESTOCK_MAX_YOUNG_NEARBY)
+		return "has too many young nearby"
+	if(!has_partner)
+		return "needs a mate nearby"
+	return null
+
+/mob/living/simple_animal/proc/give_birth()
+	var/turf/target = get_turf(src)
+	if(!target)
+		return
+	var/childspawn = pickweight(childtype)
+	return new childspawn(target)
+
+/mob/living/simple_animal/proc/grow_up()
+	if(!adult_growth || !isturf(loc))
+		return FALSE
+	var/mob/living/simple_animal/adult = new adult_growth(loc)
+	if(tame)
+		adult.tame = TRUE
+	qdel(src)
+	return TRUE
 
 /mob/living/simple_animal/canUseTopic(atom/movable/M, be_close=FALSE, no_dexterity=FALSE, no_tk=FALSE)
 	if(incapacitated())

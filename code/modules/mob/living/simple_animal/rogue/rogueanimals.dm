@@ -124,19 +124,16 @@
 			if(prob(2)) //Plays an idle sound
 				emote("idle")
 
+			if(HAS_TRAIT(src, TRAIT_DOMESTIC_ANIMAL))
+				return
 			if(adult_growth)
 				growth_prog += LIVESTOCK_GROWTH_PER_LIFE
-				if(growth_prog >= 100)
-					if(isturf(loc))
-						var/mob/living/simple_animal/A = new adult_growth(loc)
-						if(tame)
-							A.tame = TRUE
-						qdel(src)
-						return
+				if(growth_prog >= 100 && grow_up())
+					return
 			else
 				if(childtype)
 					make_babies()
-		if(udder)
+		if(udder && !HAS_TRAIT(src, TRAIT_DOMESTIC_ANIMAL))
 			if(production > 0)
 				production--
 				udder.generateMilk()
