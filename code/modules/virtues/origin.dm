@@ -12,15 +12,14 @@ GLOBAL_LIST_EMPTY(origins) // alist: origin name = origin desc. so we don't have
 /datum/virtue/origin/azuria
 	name = "Azurian"
 	origin_name = "Azuria"
-	desc = "I originate from the settled lands of Azuria, an independent kingdom sandwiched between Otava and Grenzelhoft. Famed for its delicious waffles and ancient ruins, the Duchy is uniquely situated at the forefront of many worldly affairs - both past and present.<br>"
+	desc = "I originate from the Grand Duchy of Azuria, a realm located in the middle of the Orvindal continent, where Comet SYON impacted. Famed for its delicious waffles and ancient ruins, the Duchy is uniquely situated at the forefront of many worldly affairs - both past and present.<br>"
 	restricted = FALSE
 	added_languages = list(/datum/language/oldazurian)
-	origin_desc = "Originally unsettled, Azuria's forested plateaus bore witness to the greatest miracle in history; the Comet Syon, which saved the world from complete \
-	destruction. The missile's resting place - just off Azuria's coast - established the locale as a holy site for worshippers of both Psydon and the Pantheon, which \
-	eventually led to a Celestian-funded displacement of its ancestral elven inhabitants. The recent surge of villainous monsters and misfortune is said to be attributed \
-	to such injustices; a belated curse from Dendor's scornful hand. </br> Azuria houses a uniquely diverse culture, born from generations-upon-generations of pilgrims \
-	from all over Psydonia. Likewise, the lesser kingdom's proximity to the Comet Syon has spawned a deluge of anomalous quirks in both the land and its people; a facet \
-	that has drawn the attention of both opportunistic villains and desperate heroes."
+	origin_desc = "Modern dae Azuria is a composite realm consisting of four peoples dwelling in central Orvindal. The Azurians of the eastern coast, the Rossans of the forest, Arwinii of Heartfelt and the oft neglected Earii, descended from elves who have taken up residence in the mounts. Its easternmost part, now named the Bleakisles, might have been home to a prosperous people or perhaps evyl cultists a millennium and a half ago. That all ended with the emergence of Vheslyn and her legion, followed by Comet SYON, which is said to have annihilated the eastern coast and whoever dwelled there alongside the devils.<br><br>\
+	The missile's resting place - just off Azuria's coast - established the locale as a holy site for worshippers of both Psydon and the Pantheon, which \
+	eventually led to the snow elves settling the land and establishing the old Exarchate of Tarichea. With the ascension of Zizo and the destruction of the snow elves, the land fell into chaos in which the Azurians prevailed over the greatly outnumbered Rossans in their war to claim the Taricheans' legacy. Soon, the Azurians found themselves at war with their closest kin - the Arwinii, and prevailed after a hundred yils of fratricide, thus establishing the Grand Duchy to its current extent.<br><br>\
+	With the ascension, the leylines in the former core land of Kingshold were ruptured, and a surge of villainous monsters and devout cultists is said to be attracted, or even manifested from these ruptured leylines. And thus the land attracts opportunistic villains and desperate heroes alike. Many make their fortune in this land, and many more find themselves left unburied, waylaid on the side of a road.<br><br>\
+	Azuria houses a uniquely diverse culture with four peoples and even more phenotypes, having received waves upon waves of pilgrims and immigrants from all over the world, many of whom have adopted the local culture in a generation or less. And its people have a unique, eons-old tradition of fosterage which they treat as dear as ties of blood. Thus it is one land in which one could see all species proclaiming to be Azurian and have them all be right."
 
 /datum/virtue/origin/grenzelhoft
 	name = "Grenzelhoftian"

@@ -4709,6 +4709,15 @@ As Excaliber."
 	else
 		return "shibari_f_0"
 
+/obj/item/rogueweapon/sword/rapier/terrydactyl_fatalis
+	name = "Fatalis"
+	desc = "A beautiful, treasured rapier steeped in grief and anguish. When the sword is drawn from its scabbard, the blade itself begins to weep, drenched in bloody tears that cling to the blade and crossguard. The only thing that alleviates it is for someone to be brought to Necra's grasp: a victim or the wielder themself.\n\nTo draw this blade is to swear death must occur. To not fulfill this oath will assuredly lead to calamity. You can feel it, instinctually, in some deep, primal part of you. That this blade is something great, something terrible, and something incredibly beautiful.\n\n<i>”For the freedom we find in each other's arms, in one another's lips, at the cusp of death. None will stand in my, or your, way. Love me as I do you, for love is something that has to be fought for.”</i>"
+	icon = 'icons/obj/items/donor_weapons_64.dmi'
+	icon_state = "terrydactyl"
+
+/obj/item/rogueweapon/sword/rapier/terrydactyl_fatalis/get_examine_highlight_status()
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_VERYODD, "It whispers a terrible promise: that once it is drawn, a death will follow, whether a victim's or its bearer's"))
+
 //Guidesa
 /obj/item/rogueweapon/shield/buckler/guidesa_bonebuckler
 	name = "bone buckler"
@@ -5293,3 +5302,34 @@ As Excaliber."
 	var/slot = 0
 	for(var/obj/item/clothing/mask/cigarette/rollie/R in contents)
 		. += mutable_appearance(icon, "zigbox_[istype(R, /obj/item/clothing/mask/cigarette/rollie/blunt) ? "blunt" : "zig"][++slot]")
+
+//Tamaya
+
+/obj/item/clothing/cloak/forgefiend
+	name = "robe of the metalworker's convent"
+	desc = "Burdensome robes, blossoming at the shoulders as a capelet and casting downwards as a slit-dress. <br>\
+	An eccentric offshoot of the traditional attire worn by the members of the metalworker's convent, sacrificing protection from sparks, errant molten metal, and spalling for the sake of showmanship.<br>\
+	'There are temperatures where the fire ceases to consume. This is not the agony of burning - this is the rapture of ceaseless change.'"
+	icon = 'icons/clothing/donor_clothes.dmi'
+	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
+	sleeved = 'icons/clothing/onmob/donor_clothes.dmi'
+	item_state = "astrobe"
+	icon_state = "astrobe"
+	body_parts_covered = CHEST|GROIN
+	slot_flags = ITEM_SLOT_CLOAK|ITEM_SLOT_ARMOR|ITEM_SLOT_SHIRT
+	flags_inv = HIDECROTCH|HIDEBOOB
+	allowed_sex = list(FEMALE)
+
+/obj/item/clothing/head/roguetown/roguehood/forgefiend
+	name = "veil of the metalworker's convent"
+	desc = "A scarlet and white hood of thick, heavy fabric, made to sheathe the hair and head from the heat and metal of the forge.<br>\
+	Traditionally worn by the members of the metalworker's convent, who venerate the flames of creation that Malum gifted humenity.<br>\
+	'Give our flesh, so our work be done. Give our blood, so our metals be quenched. Give our minds, so our tools be shaped. To the flames we give all, so our creations might be born.'"
+	icon = 'icons/clothing/donor_clothes.dmi'
+	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
+	item_state = "asteriahood"
+	icon_state = "asteriahood"
+	hidesnoutADJ = FALSE
+	flags_inv = HIDEEARS|HIDEHAIR|HIDEFACIALHAIR
+	block2add = null
+	color = null
