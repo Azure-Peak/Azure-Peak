@@ -18,7 +18,13 @@
 	estranged_lux = get_displaced_soul()
 	if(!estranged_lux) // where's your soul, sire
 		return FALSE
-	var/mob/living/carbon/human/original = estranged_lux.possessor
+	var/mob/living/carbon/human/original = estranged_lux.possessor // remove click intercepts because otherwise you can remotely make your recently-possessed vessel cast stuff
+	for(var/mob/living/carbon/human/H in list(src, original))
+		if(H.ranged_ability)
+			H.ranged_ability.deactivate(H)
+		var/datum/action/cooldown/active_cooldown = H.click_intercept
+		if(istype(active_cooldown))
+			active_cooldown.unset_click_ability(H, refund_cooldown = FALSE)
 	if(!SEND_SIGNAL(src, COMSIG_MOB_POSSESS_RELEASE, estranged_lux, original, dying))			// handle things like HCT transfer
 		return FALSE
 	SEND_SIGNAL(original, COMSIG_MOB_POSSESS_RELEASE_OTHER, estranged_lux, src, dying)
