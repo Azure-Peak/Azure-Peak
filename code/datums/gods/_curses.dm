@@ -42,6 +42,7 @@
 	var/name = "Debug Curse"
 	var/description = "This is a debug curse."
 	var/trait
+	var/curse_status
 
 /datum/curse/proc/on_life(mob/living/carbon/human/owner)
 	return
@@ -51,6 +52,8 @@
 
 /datum/curse/proc/on_gain(mob/living/carbon/human/owner, curse_resist = FALSE)
 	ADD_TRAIT(owner, trait, TRAIT_CURSE)
+	if(!curse_resist)
+		owner.apply_status_effect(curse_status)
 	to_chat(owner, span_userdanger("Something is wrong... I feel cursed."))
 	to_chat(owner, span_danger(description))
 	owner.playsound_local(get_turf(owner), 'sound/misc/excomm.ogg', 80, FALSE, pressure_affected = FALSE)
@@ -58,6 +61,9 @@
 
 /datum/curse/proc/on_loss(mob/living/carbon/human/owner, curse_resist = FALSE)
 	REMOVE_TRAIT(owner, trait, TRAIT_CURSE)
+	var/found_status = owner.has_status_effect(curse_status)
+	if(found_status)
+		owner.remove_status_effect(found_status)
 	to_chat(owner, span_userdanger("Something has changed... I feel relieved."))
 	owner.playsound_local(get_turf(owner), 'sound/misc/bell.ogg', 80, FALSE, pressure_affected = FALSE)
 	qdel(src)
