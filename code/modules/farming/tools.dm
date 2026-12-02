@@ -366,7 +366,7 @@
 /obj/item/rogueweapon/pitchfork/get_mechanics_examine(mob/user)
 	. = ..()
 	. += span_notice("Right-click a composter to flip it around. This helps to accelerate the transformation of compost into fertilizer, which can be used to improve the health of many crops.")
-	. += span_notice("Left-click with the 'SCOOP' intent selected to gather stalks. A single pitchfork can hold up to nineteen pieces of such at any given time.")
+	. += span_notice("Left-click with the 'SCOOP' intent selected to gather stalks. A single pitchfork can hold up to [PITCHFORK_MAX_LOAD] pieces of such at any given time.")
 	. += span_notice("Once gathered, left-clicking an adjacent tile or unwielding the pitchfork will dump all gathered stalks out onto it.")
 	. += span_notice("With the 'SCOOP' intent, left-click hay to scoop up all the hay around it, up to [PITCHFORK_MAX_LOAD] portions.")
 	. += span_notice("Left-click a hay bale while carrying hay to pitch it in, or with no hay on the pitchfork to fork hay out of it.")
