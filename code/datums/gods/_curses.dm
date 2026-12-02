@@ -303,3 +303,85 @@
 	REMOVE_TRAIT(owner, TRAIT_NUDIST, TRAIT_GENERIC)
 	REMOVE_TRAIT(owner, TRAIT_NUDE_SLEEPER, TRAIT_GENERIC)
 	REMOVE_TRAIT(owner, TRAIT_LIMPDICK, TRAIT_GENERIC)
+
+////////////////////
+// STATUS EFFECTS //
+////////////////////
+
+/datum/status_effect/debuff/patron_curse
+	id = "patron_curse"
+	alert_type = /atom/movable/screen/alert/status_effect/debuff/patron_curse
+	duration = -1 // infinite until removed
+	status_type = STATUS_EFFECT_UNIQUE
+
+/atom/movable/screen/alert/status_effect/debuff/patron_curse
+	name = "Curse of the Gods"
+	desc = "I've been cursed by the Gods! How terrible!"
+	icon_state = "cursed_by_gods"
+	alert_group = ALERT_DEBUFF
+
+// TENNITES //
+
+// NECRA //
+/datum/status_effect/debuff/patron_curse/necra
+	id = "patron_curse_necra"
+	alert_type = /atom/movable/screen/alert/status_effect/debuff/patron_curse/necra
+	effectedstats = list(STATKEY_CON = -7) // less than the TEN that it was before but i think thats OK. it also inflicts crit weak & ur prolly gonna be buried if u die.
+
+/atom/movable/screen/alert/status_effect/debuff/patron_curse/necra
+	name = "Curse of Necra"
+	desc = "\'You shall know Her name. You shall know Her purpose. You shall die.\'"
+
+// XYLIX //
+/datum/status_effect/debuff/patron_curse/xylix
+	id = "patron_curse_xylix"
+	alert_type = /atom/movable/screen/alert/status_effect/debuff/patron_curse/xylix
+	effectedstats = list(STATKEY_LCK = -15) // this curse does one thing and one thing only.
+
+/atom/movable/screen/alert/status_effect/debuff/patron_curse/xylix
+	name = "Curse of Xylix"
+	desc = "\'Hehehe... he-he-he...\'"
+
+// PESTRA //
+/datum/status_effect/debuff/patron_curse/pestra
+	id = "patron_curse_pestra"
+	alert_type = /atom/movable/screen/alert/status_effect/debuff/patron_curse/pestra
+	effectedstats = list(STATKEY_WIL = -10) // losing 10 WIL is fucking devastating but is still less stupid than -10 con + critweak.
+
+/atom/movable/screen/alert/status_effect/debuff/patron_curse/pestra
+	name = "Curse of Pestra"
+	desc = "My chest labors, like a foul, cold vapor is trying to shred apart my lungs. \
+	My throat hacks and coughs with each word uttered... and my skin, I miss my skin..."
+
+// ASCENDANTS //
+
+// ZIZO //
+/datum/status_effect/debuff/patron_curse/zizo
+	id = "patron_curse_zizo"
+	alert_type = /atom/movable/screen/alert/status_effect/debuff/patron_curse/zizo
+	effectedstats = list(STATKEY_INT = -10) // i cant read my mail cus im stupid
+
+/atom/movable/screen/alert/status_effect/debuff/patron_curse/zizo
+	name = "Curse of ZIZO"
+	desc = "My mind is befuddled. Any arcyne knowledge held within me is leaking from both ears..."
+
+
+// GRAGGAR //
+/datum/status_effect/debuff/patron_curse/graggar
+	id = "patron_curse_graggar"
+	alert_type = /atom/movable/screen/alert/status_effect/debuff/patron_curse/graggar
+	effectedstats = list(STATKEY_STR = -10) // this is still ridiculously high because this is admin-only. you REALLY fucked up.
+
+/atom/movable/screen/alert/status_effect/debuff/patron_curse/graggar
+	name = "Curse of Graggar"
+	desc = "A tearing pain wracks through my muscles, my head pounds. I hear a faint drumming. My body hungers for raw flesh."
+
+// MATTHIOS //
+/datum/status_effect/debuff/patron_curse/matthios
+	id = "patron_curse_matthios"
+	alert_type = /atom/movable/screen/alert/status_effect/debuff/patron_curse/matthios
+	effectedstats = list(STATKEY_SPD = -4, STATKEY_LCK = -10)
+
+/atom/movable/screen/alert/status_effect/debuff/patron_curse/matthios
+	name = "Curse of Matthios"
+	desc = "Every step I take, a small stone ends up in my boot, or a rock trips me up... who keeps putting them there?"
