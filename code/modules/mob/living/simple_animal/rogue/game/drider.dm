@@ -78,7 +78,7 @@
 	var/obj/structure/vine/SV = locate(/obj/structure/vine) in loc
 	if(SV)
 		SV.eat(src)
-		food = max(food + 30, 100)
+		food = min(food + LIVESTOCK_FOOD_PER_MEAL, LIVESTOCK_FOOD_CAP)
 
 /mob/living/simple_animal/hostile/retaliate/rogue/drider/Life()
 	..()

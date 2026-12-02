@@ -8,6 +8,8 @@ GLOBAL_LIST_INIT(valid_fogbeast_colors, list("White" = COLOR_WHITE, "Gray" = COL
 	icon_living = "fogbeast"
 	icon_dead = "fogbeast_dead"
 	icon_gib = "saiga_gib"
+	gender = FEMALE
+	livestock_kind = LIVESTOCK_FOGBEAST
 	mob_biotypes = MOB_ORGANIC|MOB_BEAST
 	blood_toll_bucket = STATS_KILLED_LIVESTOCK
 	emote_see = list("looks around.", "chews some leaves.", "neighs")
@@ -193,6 +195,7 @@ GLOBAL_LIST_INIT(valid_fogbeast_colors, list("White" = COLOR_WHITE, "Gray" = COL
 
 /mob/living/simple_animal/hostile/retaliate/rogue/fogbeast/kid/male
 	name = "fogbeast colt"
+	gender = MALE
 	adult_growth = /mob/living/simple_animal/hostile/retaliate/rogue/fogbeast/male
 
 // INTENT

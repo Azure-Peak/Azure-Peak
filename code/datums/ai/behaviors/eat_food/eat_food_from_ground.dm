@@ -32,7 +32,7 @@
 		if(do_after(mob, 5 SECONDS, target = target))
 			playsound(src,'sound/misc/eat.ogg', rand(30,60), TRUE)
 			qdel(target) //Actually 'eat'
-			mob.food = max(mob.food + 30, 100) 
+			mob.food = min(mob.food + LIVESTOCK_FOOD_PER_MEAL, LIVESTOCK_FOOD_CAP)
 			return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_SUCCEEDED
 
 	return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_FAILED

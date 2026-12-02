@@ -59,8 +59,6 @@ GLOBAL_VAR_INIT(chicken_count, 0)
 	STASTR = 6
 	STASPD = 1
 	tame = TRUE
-
-//new ai, old ai off
 	ai_controller = /datum/ai_controller/generic
 	move_base_delay = MOVEMENT_DELAY_SLOW
 
@@ -131,11 +129,11 @@ GLOBAL_VAR_INIT(chicken_count, 0)
 
 /mob/living/simple_animal/hostile/retaliate/rogue/chicken/Life()
 	..()
-	if(!stat && (production > 29) && egg_type && isturf(loc) && !ai_controller?.has_aggro())
+	if(!stat && (production >= CHICKEN_PRODUCTION_PER_EGG) && egg_type && isturf(loc) && !ai_controller?.has_aggro())
 
 		if(locate(/obj/structure/fluff/nest) in loc)
 			visible_message(span_alertalien("[src] [pick(layMessage)]"))
-			production = max(production - 30, 0)
+			production = max(production - CHICKEN_PRODUCTION_PER_EGG, 0)
 			var/obj/item/reagent_containers/food/snacks/rogue/egg/E = new egg_type(get_turf(src))
 			E.pixel_x = rand(-6,6)
 			E.pixel_y = rand(-6,6)
@@ -225,7 +223,7 @@ GLOBAL_VAR_INIT(chicken_count, 0)
 	. = ..()
 	if(!. || QDELETED(src) || ai_controller?.has_aggro())
 		return
-	growth_prog += 1
+	growth_prog += CHICK_EXTRA_GROWTH_PER_LIFE
 
 /obj/structure/fluff/nest
 	name = "nest"

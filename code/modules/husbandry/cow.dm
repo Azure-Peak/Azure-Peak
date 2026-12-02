@@ -8,6 +8,7 @@
 	icon_dead = "cow_dead"
 	icon_gib = "cow_gib"
 	gender = FEMALE
+	livestock_kind = LIVESTOCK_CATTLE
 	mob_biotypes = MOB_ORGANIC|MOB_BEAST
 	blood_toll_bucket = STATS_KILLED_LIVESTOCK
 	emote_hear = list("brays.")
@@ -146,6 +147,7 @@
 	icon_dead = "bull_dead"
 	icon_gib = "bull_gib"
 	gender = MALE
+	livestock_kind = LIVESTOCK_CATTLE
 	emote_hear = list("chews.")
 	emote_see = list("shakes his head.", "chews his cud.")
 	speak_chance = 1
@@ -166,7 +168,7 @@
 	melee_damage_upper = 50
 	environment_smash = ENVIRONMENT_SMASH_NONE
 	milkies = FALSE
-	food_type = list(/obj/item/reagent_containers/food/snacks/grown/wheat,/obj/item/reagent_containers/food/snacks/grown/oat)
+	food_type = list(/obj/item/reagent_containers/food/snacks/grown/wheat,/obj/item/reagent_containers/food/snacks/grown/oat,/obj/item/reagent_containers/food/snacks/grown/maize)
 	footstep_type = FOOTSTEP_MOB_SHOE
 	pooptype = /obj/item/natural/poo/cow
 	STACON = 20

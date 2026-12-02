@@ -125,7 +125,7 @@
 				emote("idle")
 
 			if(adult_growth)
-				growth_prog += 0.5
+				growth_prog += LIVESTOCK_GROWTH_PER_LIFE
 				if(growth_prog >= 100)
 					if(isturf(loc))
 						var/mob/living/simple_animal/A = new adult_growth(loc)

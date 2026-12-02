@@ -1,14 +1,9 @@
 /mob/living/simple_animal/hostile/retaliate/rogue/goat/Initialize(mapload)
 	. = ..()
-	GLOB.farm_animals++
 	if(tame)
 		tamed()
 	AddElement(/datum/element/ai_retaliate)
 	ai_controller.set_blackboard_key(BB_BASIC_FOODS, typecacheof(food_type))
-
-/mob/living/simple_animal/hostile/retaliate/rogue/goat/Destroy()
-	GLOB.farm_animals = max(GLOB.farm_animals - 1, 0)
-	return ..()
 
 /mob/living/simple_animal/hostile/retaliate/rogue/goat/tamed()
 	..()
@@ -48,6 +43,7 @@
 	icon_dead = "goat_dead"
 	icon_gib = "goat_gib"
 	gender = FEMALE
+	livestock_kind = LIVESTOCK_GOAT
 	blood_toll_bucket = STATS_KILLED_LIVESTOCK
 	mob_biotypes = MOB_ORGANIC|MOB_BEAST
 	emote_see = list("shakes her head.", "chews her cud.")
@@ -199,6 +195,7 @@
 	icon_dead = "goatmale_dead"
 	icon_gib = "goatmale_gib"
 	gender = MALE
+	livestock_kind = LIVESTOCK_GOAT
 	emote_see = list("shakes his head.", "chews his cud.")
 	speak_chance = 1
 	see_in_dark = 6
@@ -276,15 +273,10 @@
 
 /mob/living/simple_animal/hostile/retaliate/rogue/goatmale/Initialize(mapload)
 	. = ..()
-	GLOB.farm_animals++
 	if(tame)
 		tamed()
 	AddElement(/datum/element/ai_retaliate)
 	ai_controller.set_blackboard_key(BB_BASIC_FOODS, typecacheof(food_type))
-
-/mob/living/simple_animal/hostile/retaliate/rogue/goatmale/Destroy()
-	..()
-	GLOB.farm_animals = max(GLOB.farm_animals - 1, 0)
 
 /mob/living/simple_animal/hostile/retaliate/rogue/goatmale/get_sound(input)
 	switch(input)
@@ -307,7 +299,7 @@
 	var/obj/structure/vine/SV = locate(/obj/structure/vine) in loc
 	if(SV)
 		SV.eat(src)
-		food = max(food + 30, 100)
+		food = min(food + LIVESTOCK_FOOD_PER_MEAL, LIVESTOCK_FOOD_CAP)
 
 /mob/living/simple_animal/hostile/retaliate/rogue/goatmale/Life()
 	..()

@@ -1,4 +1,3 @@
-#define MAX_FARM_ANIMALS 20
 // How long it takes to start butchering as an unskilled person
 #define BUTCHERING_UNSKILLED_PRE_TIME 0.5 SECONDS
 // Time pre calculations
@@ -12,7 +11,7 @@
 // EXP for fully finishing a butchering process per int
 #define BUTCHERING_EXP_FINISH 2
 
-GLOBAL_VAR_INIT(farm_animals, FALSE)
+GLOBAL_LIST_EMPTY(livestock_counts)
 
 /mob/living/simple_animal
 	name = "animal"
@@ -119,8 +118,10 @@ GLOBAL_VAR_INIT(farm_animals, FALSE)
 	var/animal_species
 	var/adult_growth
 	var/growth_prog = 0
-	var/breedcd = 5 MINUTES
-	var/breedchildren = 3
+	var/breedcd = LIVESTOCK_BREED_COOLDOWN
+	var/breedchildren = LIVESTOCK_LITTERS_PER_MOTHER
+	// Used to enforce global breeding limit, per kind
+	var/livestock_kind
 
 	///Simple_animal access.
 	var/list/lock_hashes
@@ -243,6 +244,8 @@ GLOBAL_VAR_INIT(farm_animals, FALSE)
 		var/obj/effect/proc_holder/spell/newspell = new spell()
 		AddSpell(newspell)
 	initial_butcher_count = length(butcher_results)
+	if(livestock_kind)
+		GLOB.livestock_counts[livestock_kind]++
 	add_verb(src, list(
 		/mob/living/proc/emote_squeak,
 		/mob/living/proc/emote_mrrp,
@@ -251,6 +254,8 @@ GLOBAL_VAR_INIT(farm_animals, FALSE)
 	))
 
 /mob/living/simple_animal/Destroy()
+	if(livestock_kind)
+		GLOB.livestock_counts[livestock_kind] = max(GLOB.livestock_counts[livestock_kind] - 1, 0)
 	if(nest)
 		nest.spawned_mobs -= src
 		nest = null
@@ -281,7 +286,7 @@ GLOBAL_VAR_INIT(farm_animals, FALSE)
 			user.visible_message(span_info("[user] hand-feeds [O] to [src]."), span_notice("I hand-feed [O] to [src]."))
 			playsound(loc,'sound/misc/eat.ogg', rand(30,60), TRUE)
 			qdel(O)
-			food = min(food + 30, 100)
+			food = min(food + LIVESTOCK_FOOD_PER_MEAL, LIVESTOCK_FOOD_CAP)
 			adjustHealth(-rand(10,20))
 			if(tame && owner == user)
 				return
@@ -792,7 +797,7 @@ GLOBAL_VAR_INIT(farm_animals, FALSE)
 /mob/living/simple_animal/proc/make_babies() // <3 <3 <3
 	if(gender != FEMALE || stat || next_scan_time > world.time || !childtype || !animal_species || !SSticker.IsRoundInProgress())
 		return
-	if(GLOB.farm_animals >= MAX_FARM_ANIMALS)
+	if(livestock_kind && GLOB.livestock_counts[livestock_kind] >= MAX_LIVESTOCK_PER_KIND)
 		return
 	if(food < 10)
 		return
@@ -809,17 +814,18 @@ GLOBAL_VAR_INIT(farm_animals, FALSE)
 	for(var/mob/M in view(7, src))
 		if(M.stat != CONSCIOUS) //Check if it's conscious FIRST.
 			continue
-		else if(istype(M, childtype)) //Check for children SECOND.
+		else if(is_type_in_list(M, childtype)) //Check for children SECOND.
 			children++
 		else if(istype(M, animal_species))
 			if(M.ckey)
 				continue
-			else if(!istype(M, childtype) && M.gender == MALE && !(M.flags_1 & HOLOGRAM_1)) //Better safe than sorry ;_;
+			else if(M.gender == MALE && !(M.flags_1 & HOLOGRAM_1)) //Better safe than sorry ;_;
 				partner = M
-	if(alone && partner && children < 3)
+	if(alone && partner && children < LIVESTOCK_MAX_YOUNG_NEARBY)
 		var/childspawn = pickweight(childtype)
 		var/turf/target = get_turf(loc)
 		if(target)
+			breedchildren--
 			return new childspawn(target)
 
 /mob/living/simple_animal/canUseTopic(atom/movable/M, be_close=FALSE, no_dexterity=FALSE, no_tk=FALSE)
@@ -1141,7 +1147,7 @@ GLOBAL_VAR_INIT(farm_animals, FALSE)
 	var/obj/item/reagent_containers/food/I = locate(/obj/item/reagent_containers/food) in loc
 	if(I && food_typecache?[I.type])
 		qdel(I)
-		food = max(food + 30, 100)
+		food = min(food + LIVESTOCK_FOOD_PER_MEAL, LIVESTOCK_FOOD_CAP)
 
 /mob/living/simple_animal/Login()
 	. = ..()
@@ -1212,7 +1218,6 @@ GLOBAL_VAR_INIT(farm_animals, FALSE)
 
 	return voicepack
 
-#undef MAX_FARM_ANIMALS
 #undef BUTCHERING_UNSKILLED_PRE_TIME
 #undef BUTCHERING_BASE_TIME_PER_STEP
 #undef BUTCHERING_MAX_TIME_PER_STEP
