@@ -14,7 +14,7 @@
 /area/rogue/outdoors)
 "ad" = (
 /turf/closed/wall/mineral/rogue/decostone/long,
-/area/rogue/indoors/town/church)
+/area/rogue/indoors/town/church/chapel)
 "aq" = (
 /turf/open/water/ocean/deep,
 /area/rogue/outdoors/beach)
@@ -27,7 +27,7 @@
 "aC" = (
 /obj/structure/mineral_door/bars,
 /turf/open/floor/rogue/church,
-/area/rogue/indoors/town/church)
+/area/rogue/indoors/town/church/chapel)
 "aN" = (
 /obj/item/dream_material/parchment_dream,
 /obj/item/dream_material/parchment_dream,
@@ -67,7 +67,7 @@
 	},
 /obj/machinery/light/rogue/firebowl/church,
 /turf/open/floor/rogue/church,
-/area/rogue/indoors/town/church)
+/area/rogue/indoors/town/church/chapel)
 "bC" = (
 /obj/structure/roguemachine/talkstatue/mercenary,
 /turf/open/floor/rogue/dirt/road,
@@ -257,7 +257,7 @@
 	},
 /obj/structure/chair/bench/church/smallbench,
 /turf/open/floor/rogue/hexstone,
-/area/rogue/indoors/town/church)
+/area/rogue/indoors/town/church/chapel)
 "hh" = (
 /turf/closed/mineral/random/rogue,
 /area/rogue/outdoors/rtfield)
@@ -307,7 +307,7 @@
 "hP" = (
 /obj/structure/bars/cemetery,
 /turf/open/floor/rogue/church,
-/area/rogue/indoors/town/church)
+/area/rogue/indoors/town/church/chapel)
 "hQ" = (
 /obj/effect/landmark/quest_spawner/generic,
 /turf/open/floor/rogue/cobblerock,
@@ -335,7 +335,7 @@
 "ik" = (
 /obj/structure/fluff/walldeco/psybanner/astrata,
 /turf/closed/wall/mineral/rogue/decostone/long,
-/area/rogue/indoors/town/church)
+/area/rogue/indoors/town/church/chapel)
 "il" = (
 /turf/closed/indestructible/rock,
 /area)
@@ -504,7 +504,7 @@
 	},
 /obj/structure/table/church,
 /turf/open/floor/rogue/concrete,
-/area/rogue/indoors/town/church)
+/area/rogue/indoors/town/church/chapel)
 "mU" = (
 /obj/structure/chair/arrestchair/inquisition,
 /turf/open/floor/rogue/blocks/newstone/alt,
@@ -608,7 +608,7 @@
 /area/rogue/indoors)
 "ov" = (
 /turf/closed/wall/mineral/rogue/decostone/end/west,
-/area/rogue/indoors/town/church)
+/area/rogue/indoors/town/church/chapel)
 "oC" = (
 /obj/effect/decal/cobbleedge{
 	dir = 1;
@@ -712,11 +712,11 @@
 	},
 /obj/structure/table/church/m,
 /turf/open/floor/rogue/concrete,
-/area/rogue/indoors/town/church)
+/area/rogue/indoors/town/church/chapel)
 "qH" = (
 /obj/structure/roguemachine/churchvendor,
 /turf/closed/wall/mineral/rogue/decostone,
-/area/rogue/indoors/town/church)
+/area/rogue/indoors/town/church/chapel)
 "qI" = (
 /obj/structure/table/wood{
 	dir = 1;
@@ -1100,10 +1100,10 @@
 	},
 /obj/structure/table/church/end,
 /turf/open/floor/rogue/concrete,
-/area/rogue/indoors/town/church)
+/area/rogue/indoors/town/church/chapel)
 "zM" = (
 /turf/closed/wall/mineral/rogue/decostone/long/east_west,
-/area/rogue/indoors/town/church)
+/area/rogue/indoors/town/church/chapel)
 "Ab" = (
 /obj/machinery/light/rogue/candle/floorcandle/pink,
 /obj/structure/roguemachine/scrapper/tailor,
@@ -1288,7 +1288,7 @@
 /area/rogue/indoors/town/manor)
 "DD" = (
 /turf/closed/wall/mineral/rogue/decostone/end/east,
-/area/rogue/indoors/town/church)
+/area/rogue/indoors/town/church/chapel)
 "DO" = (
 /obj/structure/table/wood{
 	icon_state = "longtable_mid";
@@ -1450,10 +1450,10 @@
 "Hh" = (
 /obj/structure/roguewindow/stained/yellow,
 /turf/open/floor/rogue/concrete,
-/area/rogue/indoors/town/church)
+/area/rogue/indoors/town/church/chapel)
 "HK" = (
 /turf/closed/wall/mineral/rogue/decostone/end/north,
-/area/rogue/indoors/town/church)
+/area/rogue/indoors/town/church/chapel)
 "HO" = (
 /obj/structure/table/wood{
 	dir = 1;
@@ -1504,7 +1504,7 @@
 /area/rogue/indoors)
 "IP" = (
 /turf/open/floor/rogue/church,
-/area/rogue/indoors/town/church)
+/area/rogue/indoors/town/church/chapel)
 "Jw" = (
 /obj/machinery/light/rogue/candle/r,
 /turf/open/floor/rogue/churchbrick,
@@ -1515,13 +1515,13 @@
 	icon_state = "borderfall"
 	},
 /turf/open/floor/rogue/church,
-/area/rogue/indoors/town/church)
+/area/rogue/indoors/town/church/chapel)
 "JO" = (
 /obj/structure/stairs{
 	dir = 1
 	},
 /turf/open/floor/rogue/church,
-/area/rogue/indoors/town/church)
+/area/rogue/indoors/town/church/chapel)
 "Ka" = (
 /obj/effect/landmark/quest_spawner/generic,
 /turf/open/floor/rogue/cobble,
@@ -1622,7 +1622,7 @@
 "MC" = (
 /obj/structure/fluff/psycross/astrata/golden,
 /turf/open/floor/rogue/churchrough,
-/area/rogue/indoors/town/church)
+/area/rogue/indoors/town/church/chapel)
 "ME" = (
 /obj/structure/roguemachine/vaultbank/merchant,
 /turf/open/floor/rogue/blocks/newstone/alt,
@@ -1699,7 +1699,7 @@
 /area/rogue/indoors)
 "Oa" = (
 /turf/closed/wall/mineral/rogue/decostone/end,
-/area/rogue/indoors/town/church)
+/area/rogue/indoors/town/church/chapel)
 "Of" = (
 /obj/structure/fluff/railing/corner/north_east,
 /turf/closed/mineral/random/rogue,
@@ -1817,7 +1817,7 @@
 	dir = 8
 	},
 /turf/open/floor/rogue/hexstone,
-/area/rogue/indoors/town/church)
+/area/rogue/indoors/town/church/chapel)
 "Sc" = (
 /obj/machinery/gear_painter,
 /turf/open/floor/rogue/dirt/road,
@@ -1837,7 +1837,7 @@
 	dir = 4
 	},
 /turf/open/floor/rogue/church,
-/area/rogue/indoors/town/church)
+/area/rogue/indoors/town/church/chapel)
 "Sy" = (
 /obj/structure/table/optable,
 /obj/item/storage/belt/rogue/surgery_bag/full,
@@ -1874,7 +1874,7 @@
 	dir = 4
 	},
 /turf/open/floor/rogue/hexstone,
-/area/rogue/indoors/town/church)
+/area/rogue/indoors/town/church/chapel)
 "TN" = (
 /turf/closed/wall/mineral/rogue/stonebrick,
 /area/rogue/indoors)
@@ -1909,7 +1909,7 @@
 /turf/open/floor/rogue/churchrough{
 	density = 1
 	},
-/area/rogue/indoors/town/church)
+/area/rogue/indoors/town/church/chapel)
 "UG" = (
 /obj/effect/decal/edge{
 	color = "#3f3f3f";
@@ -1921,7 +1921,7 @@
 	},
 /obj/structure/chair/bench/church/smallbench,
 /turf/open/floor/rogue/hexstone,
-/area/rogue/indoors/town/church)
+/area/rogue/indoors/town/church/chapel)
 "UL" = (
 /obj/structure/table/wood{
 	icon_state = "longtable"
@@ -1944,7 +1944,7 @@
 	},
 /obj/effect/landmark/start/bishop,
 /turf/open/floor/rogue/concrete,
-/area/rogue/indoors/town/church)
+/area/rogue/indoors/town/church/chapel)
 "UX" = (
 /obj/item/natural/worms/leech,
 /obj/item/natural/worms/leech{
@@ -1989,7 +1989,7 @@
 	icon_state = "borderfall"
 	},
 /turf/open/floor/rogue/concrete,
-/area/rogue/indoors/town/church)
+/area/rogue/indoors/town/church/chapel)
 "VD" = (
 /obj/structure/fluff/customsign{
 	desc = "COURIER QUEST"
@@ -2057,7 +2057,7 @@
 /turf/open/floor/rogue/churchrough{
 	density = 1
 	},
-/area/rogue/indoors/town/church)
+/area/rogue/indoors/town/church/chapel)
 "XN" = (
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/indoors/town/dwarfin)
@@ -2127,7 +2127,7 @@
 /area/rogue/outdoors)
 "Zh" = (
 /turf/open/floor/rogue/concrete,
-/area/rogue/indoors/town/church)
+/area/rogue/indoors/town/church/chapel)
 "Zu" = (
 /turf/open/floor/rogue/concrete,
 /area/rogue/indoors/town/warehouse)

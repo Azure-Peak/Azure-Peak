@@ -1617,7 +1617,8 @@ GLOBAL_LIST_INIT(offering_treasure_types, list(
 		/obj/item/reagent_containers/glass/bucket/pot/carved,
 		/obj/item/clothing/mask/rogue/facemask/carved,
 		/obj/item/cooking/platter/carved,
-		/obj/item/reagent_containers/lux
+		/obj/item/reagent_containers/lux,
+		/obj/item/forgeable
 ))
 
 /obj/structure/fluff/statue/evil

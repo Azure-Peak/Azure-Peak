@@ -4060,12 +4060,10 @@
 /turf/open/floor/rogue/tile,
 /area/rogue/outdoors/exposed/under/sewer/grim)
 "ays" = (
-/obj/structure/roguewindow,
 /obj/structure/curtain/black,
-/obj/structure/bars/grille{
-	density = 1;
-	name = "window bars";
-	dir = 1
+/obj/structure/roguewindow{
+	max_integrity = 1500;
+	name = "reinforced window"
 	},
 /turf/open/floor/rogue/church,
 /area/rogue/indoors/town/church/chapel/grim)
@@ -48389,6 +48387,7 @@
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/outdoors/bog/south/grim)
 "fOS" = (
+/obj/machinery/light/rogue/candle/l,
 /turf/open/floor/rogue/churchrough{
 	density = 1
 	},
@@ -174890,6 +174889,12 @@
 	},
 /turf/open/floor/rogue/dirt,
 /area/rogue/outdoors/beach/forest/hamlet/grim)
+"uVV" = (
+/obj/machinery/light/rogue/candle/r,
+/turf/open/floor/rogue/churchrough{
+	density = 1
+	},
+/area/rogue/indoors/town/church/chapel/grim)
 "uVY" = (
 /turf/open/floor/rogue/rooftop/green{
 	dir = 4
@@ -510527,7 +510532,7 @@ cOB
 cOB
 xQM
 kto
-fOS
+uVV
 tfv
 bbK
 qja

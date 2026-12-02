@@ -974,14 +974,12 @@
 /turf/open/floor/rogue/tile,
 /area/rogue/under/town/sewer)
 "aiJ" = (
-/obj/structure/roguewindow,
 /obj/structure/fluff/littlebanners/bluewhite{
 	pixel_y = -4
 	},
-/obj/structure/bars/grille{
-	density = 1;
-	name = "window bars";
-	dir = 1
+/obj/structure/roguewindow{
+	max_integrity = 1500;
+	name = "reinforced window"
 	},
 /turf/open/floor/rogue/concrete,
 /area/rogue/indoors/town/church/chapel)
@@ -18766,6 +18764,7 @@
 	icon_state = "borderfall"
 	},
 /obj/structure/chair/bench/church/smallbench,
+/obj/machinery/light/rogue/candle/r,
 /turf/open/floor/rogue/hexstone,
 /area/rogue/indoors/town/church/chapel)
 "dkR" = (
@@ -20742,7 +20741,7 @@
 /turf/open/floor/rogue/tile/bath,
 /area/rogue/indoors/town/shop)
 "dAu" = (
-/obj/structure/rack/rogue/shelf/big,
+/obj/structure/fermentation_keg/water,
 /turf/open/floor/rogue/blocks/stonered/tiny,
 /area/rogue/indoors/town/church/chapel)
 "dAx" = (
@@ -52936,7 +52935,7 @@
 	pixel_y = 38
 	},
 /obj/structure/table/wood/long_table,
-/turf/open/floor/rogue/concrete,
+/turf/open/floor/rogue/church,
 /area/rogue/indoors/town/church/chapel)
 "iXC" = (
 /obj/structure/fluff/railing/corner/north_east,
@@ -79834,10 +79833,7 @@
 /obj/item/reagent_containers/food/snacks/fish/salmon,
 /obj/item/reagent_containers/food/snacks/fish/salmon,
 /obj/machinery/light/rogue/candle/r,
-/obj/structure/fermentation_keg/water{
-	pixel_y = 25
-	},
-/turf/open/floor/rogue/concrete,
+/turf/open/floor/rogue/church,
 /area/rogue/indoors/town/church/chapel)
 "ntJ" = (
 /obj/structure/chair/wood/rogue/throne,
@@ -110904,6 +110900,13 @@
 	},
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/outdoors/town)
+"syN" = (
+/obj/structure/roguewindow{
+	max_integrity = 1500;
+	name = "reinforced window"
+	},
+/turf/open/floor/rogue/concrete,
+/area/rogue/indoors/town/church/chapel)
 "syP" = (
 /obj/effect/decal/cobble/mossy{
 	dir = 8
@@ -120784,7 +120787,7 @@
 /obj/item/flint,
 /obj/structure/table/wood/long_table/right,
 /obj/structure/roguemachine/withdraw,
-/turf/open/floor/rogue/concrete,
+/turf/open/floor/rogue/church,
 /area/rogue/indoors/town/church/chapel)
 "uga" = (
 /obj/structure/fluff/railing/fence{
@@ -133489,6 +133492,7 @@
 	icon_state = "borderfall"
 	},
 /obj/structure/chair/bench/church/smallbench,
+/obj/machinery/light/rogue/candle/l,
 /turf/open/floor/rogue/hexstone,
 /area/rogue/indoors/town/church/chapel)
 "wmR" = (
@@ -403494,9 +403498,9 @@ bGf
 bGf
 bGf
 qbZ
-wlT
-wlT
-wlT
+syN
+syN
+syN
 vkW
 fYu
 iGn
@@ -406185,7 +406189,7 @@ aUO
 qeY
 bsh
 bGf
-wlT
+syN
 pBO
 cSs
 xRT
@@ -406204,7 +406208,7 @@ kRX
 xHH
 vFV
 lFu
-wlT
+syN
 pmv
 eTW
 tno
@@ -406637,7 +406641,7 @@ aUO
 qeY
 bsh
 bGf
-wlT
+syN
 qfH
 hCk
 xRT
@@ -406656,7 +406660,7 @@ oOB
 irT
 qjc
 lmZ
-wlT
+syN
 pPW
 fwK
 gbP
@@ -407089,7 +407093,7 @@ aUO
 qeY
 bsh
 bGf
-wlT
+syN
 pBO
 cSs
 xRT
@@ -407108,7 +407112,7 @@ wOH
 sKp
 tTr
 bTX
-wlT
+syN
 ybN
 nZE
 oUK
@@ -409822,9 +409826,9 @@ cFj
 lqx
 joS
 qbZ
-wlT
-wlT
-wlT
+syN
+syN
+syN
 tLB
 pmE
 vVI
