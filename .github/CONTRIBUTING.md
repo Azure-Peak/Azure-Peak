@@ -84,7 +84,7 @@ Common problems:
 - **Undocumented changes** - Changes left undocumented through gross negligence or deliberate deception.
 
 ## Generative AI
-We believe it is important to retain human creativity and agency when it comes to using generative AI in our codebase. Here are our policies:
+We believe it is important to maintain overall quality and design coherence in our codebase. Thus, we have restrictions on the use of Generative AI. Here are our policies:
 
 ### Art and Sound
 Do not use generative AI to make any player-facing art or sound. This includes sprites, icons, voices (Excluding voice bank software for example, that merely remixes existing human recorded voice, i.e. some version of vocaloid, provided the license is acceptable for usage here), songs etc. Tracing, painting over or cleaning up an AI generated image is unacceptable. This also applies to art and sound ported from other codebases.
