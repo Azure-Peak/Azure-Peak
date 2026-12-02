@@ -34,8 +34,8 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	max_food_unit = profile.max_food_unit
 	jobs = profile.jobs
 	active_job = default_job()
-	var/mob/living/simple_animal/hostile/retaliate/rogue/rogue_pawn = parent
-	if(istype(rogue_pawn) && rogue_pawn.milkies && ispath(profile.produce_output, /datum/reagent))
+	var/mob/living/simple_animal/pawn = parent
+	if(ispath(profile.produce_output, /datum/reagent) && pawn.gender == FEMALE && !pawn.adult_growth)
 		udder = new(null, profile.produce_output)
 
 /datum/component/domestic_animal/Destroy(force, silent)

@@ -20,7 +20,6 @@
 	base_intents = list(/datum/intent/simple/bite/drider)
 	health = DRIDER_HEALTH
 	maxHealth = DRIDER_HEALTH
-	milkies = FALSE
 	melee_damage_lower = 50
 	melee_damage_upper = 70
 	STASPD = 15

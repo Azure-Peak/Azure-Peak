@@ -24,7 +24,6 @@
 		)
 	var/food_max = 50
 	footstep_type = FOOTSTEP_MOB_SHOE
-	var/milkies = FALSE
 	tame_chance = 0
 	dodge_sound = 'sound/combat/dodge.ogg'
 	dodge_prob = 0

@@ -37,7 +37,6 @@ GLOBAL_LIST_INIT(valid_fogbeast_colors, list("White" = COLOR_WHITE, "Gray" = COL
 	attack_verb_simple = "kicks"
 	melee_damage_lower = 50
 	melee_damage_upper = 70
-	milkies = FALSE
 	STASPD = 15
 	STACON = 8
 	STASTR = 12

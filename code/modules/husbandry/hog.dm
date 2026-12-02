@@ -58,7 +58,6 @@
 	STAWIL = 20//Beefy
 	STASTR = 12
 	STASPD = 8
-	milkies = FALSE //Do not the hog
 	childtype = list(/mob/living/simple_animal/hostile/retaliate/rogue/swine/piglet = 60, /mob/living/simple_animal/hostile/retaliate/rogue/swine/hog/piglet = 40)
 	remains_type = /obj/effect/decal/remains/pig
 
@@ -90,7 +89,6 @@
 	pass_flags = PASSTABLE | PASSMOB
 	mob_size = MOB_SIZE_SMALL
 	maxHealth = 20
-	milkies = FALSE
 	melee_damage_lower = 1
 	melee_damage_upper = 6
 	STACON = 5

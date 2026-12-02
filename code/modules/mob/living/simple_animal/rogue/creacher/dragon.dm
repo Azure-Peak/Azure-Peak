@@ -42,7 +42,6 @@
 	melee_damage_lower = 50
 	melee_damage_upper = 70
 	environment_smash = ENVIRONMENT_SMASH_NONE
-	milkies = FALSE
 	food_type = list(/obj/item/reagent_containers/food/snacks/rogue/meat,
 					/obj/item/bodypart,
 					/obj/item/organ

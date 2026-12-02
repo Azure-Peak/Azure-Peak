@@ -41,7 +41,6 @@
 	melee_damage_lower = 10		//Wolf is 19
 	melee_damage_upper = 20		//Wolf is 29
 	environment_smash = ENVIRONMENT_SMASH_NONE
-	milkies = FALSE
 	food_type = list(/obj/item/reagent_containers/food/snacks,
 					//obj/item/bodypart,
 					//obj/item/organ,
