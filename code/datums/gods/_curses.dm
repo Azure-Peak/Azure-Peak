@@ -102,16 +102,19 @@
 	name = "Curse of Necra"
 	description = "I am forsaken by the Undermaiden. Even the lightest strike could send me into Her embrace."
 	trait = TRAIT_CURSE_NECRA //Should be crit weakness still just flavour:tm:
+	curse_status = /datum/status_effect/debuff/patron_curse/necra
 
 /datum/curse/xylix
 	name = "Curse of Xylix"
 	description = "I am forsaken by the Trickster. Misfortune follows me on every step."
 	trait = TRAIT_CURSE_XYLIX
+	curse_status = /datum/status_effect/debuff/patron_curse/xylix
 
 /datum/curse/pestra
 	name = "Curse of Pestra"
 	description = "I am forsaken by the Plaguemother. Sickness overwhelms my body rendering even simplest of tasks into a challenge."
 	trait = TRAIT_CURSE_PESTRA
+	curse_status = /datum/status_effect/debuff/patron_curse/pestra
 
 /datum/curse/malum
 	name = "Curse of Malum"
@@ -130,16 +133,19 @@
 	name = "Curse of Zizo"
 	description = "I am forsaken by the Architect. Her grasp reaches for my heart."
 	trait = TRAIT_CURSE_ZIZO
+	curse_status = /datum/status_effect/debuff/patron_curse/zizo
 
 /datum/curse/graggar
 	name = "Curse of Graggar"
 	description = "I am forsaken by the Warlord. Bloodlust is only thing I know for real."
 	trait = TRAIT_CURSE_GRAGGAR
+	curse_status = /datum/status_effect/debuff/patron_curse/graggar
 
 /datum/curse/matthios
 	name = "Curse of Matthios"
 	description = "I am forsaken by the Dragon. Greed will be my only salvation."
 	trait = TRAIT_CURSE_MATTHIOS
+	curse_status = /datum/status_effect/debuff/patron_curse/matthios
 
 /datum/curse/baotha
 	name = "Curse of Baotha"
