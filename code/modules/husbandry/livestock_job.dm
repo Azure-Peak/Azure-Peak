@@ -177,6 +177,13 @@ GLOBAL_LIST_INIT(livestock_jobs, init_subtypes_w_path_keys(/datum/livestock_job,
 	doing_text = "is lactating"
 	menu_item = /obj/item/reagent_containers/glass/bucket
 
+/datum/livestock_job/produce/shear
+	name = "Shear"
+	active_text = "in wool"
+	active_text_herd = "in wool"
+	doing_text = "growing wool"
+	menu_item = /obj/item/rogueweapon/contraption/shears
+
 /datum/livestock_job/fatten
 	name = "Fatten"
 	is_active = TRUE

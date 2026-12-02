@@ -36,8 +36,7 @@
 /mob/living/simple_animal/hostile/retaliate/rogue/goat
 	icon = 'icons/roguetown/mob/monster/gote.dmi'
 	name = "goat"
-	desc = "Renowned for their mountaineering skills and their resilience, goats are said to have been one of the first animals \
-	domesticated by the children of Psydon and remain the key livestock to pastoralist communities across the known world."
+	desc = "Renowned for their mountaineering skills and their resilience. Goats are a type of grazing animal kept by communities around the world, particularly the Earii, who live in the Syons. They provide good insulating fur, a decent amount of meat, and are often sheared for a sustainable source of wool to make clothes with. The Syonic goat generally produces very little milk, to the point it is considered uneconomical."
 	icon_state = "goat"
 	icon_living = "goat"
 	icon_dead = "goat_dead"
@@ -51,17 +50,14 @@
 	see_in_dark = 6
 	ride_move_delay = 8
 	animal_species = /mob/living/simple_animal/hostile/retaliate/rogue/goatmale
-	botched_butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 2,
-									/obj/item/reagent_containers/food/snacks/fat = 1,
+	botched_butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 1,
 									/obj/item/alch/viscera = 1,
 									/obj/item/alch/sinew = 2)
-	butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 3,
-						/obj/item/reagent_containers/food/snacks/fat = 2,
+	butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 1,
 						/obj/item/natural/hide = 1,
 						/obj/item/natural/fur/goat = 1,
 						/obj/item/natural/bone = 2, /obj/item/alch/sinew = 4, /obj/item/alch/bone = 1, /obj/item/alch/viscera = 2)
-	perfect_butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 4,
-						/obj/item/reagent_containers/food/snacks/fat = 2,
+	perfect_butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 2,
 						/obj/item/natural/hide = 2,
 						/obj/item/natural/fur/goat = 1,
 						/obj/item/natural/bone = 2, /obj/item/alch/sinew = 4, /obj/item/alch/bone = 1, /obj/item/alch/viscera = 2)
@@ -187,8 +183,7 @@
 /mob/living/simple_animal/hostile/retaliate/rogue/goatmale
 	icon = 'icons/roguetown/mob/monster/gote.dmi'
 	name = "goat"
-	desc = "Renowned for their mountaineering skills and their resilience, goats are said to have been one of the first animals \
-	domesticated by the children of Psydon and remain the key livestock to pastoralist communities across the known world."
+	desc = "Renowned for their mountaineering skills and their resilience. Goats are a type of grazing animal kept by communities around the world, particularly the Earii, who live in the Syons. They provide good insulating fur, a decent amount of meat, and are often sheared for a sustainable source of wool to make clothes with. The Syonic goat generally produces very little milk, to the point it is considered uneconomical."
 	icon_state = "goatmale"
 	icon_living = "goatmale"
 	icon_dead = "goatmale_dead"
@@ -200,17 +195,14 @@
 	see_in_dark = 6
 	ride_move_delay = 8
 	base_intents = list(/datum/intent/simple/headbutt)
-	botched_butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 2,
-									/obj/item/reagent_containers/food/snacks/fat = 1,
+	botched_butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 1,
 									/obj/item/alch/viscera = 1,
 									/obj/item/alch/sinew = 2)
-	butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 3,
-						/obj/item/reagent_containers/food/snacks/fat = 2,
+	butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 1,
 						/obj/item/natural/hide = 1,
 						/obj/item/natural/fur/goat = 1,
 						/obj/item/natural/bone = 2, /obj/item/alch/sinew = 4, /obj/item/alch/bone = 1, /obj/item/alch/viscera = 2)
-	perfect_butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 4,
-						/obj/item/reagent_containers/food/snacks/fat = 2,
+	perfect_butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 2,
 						/obj/item/natural/hide = 2,
 						/obj/item/natural/fur/goat = 1,
 						/obj/item/natural/bone = 2, /obj/item/alch/sinew = 4, /obj/item/alch/bone = 1, /obj/item/alch/viscera = 2)

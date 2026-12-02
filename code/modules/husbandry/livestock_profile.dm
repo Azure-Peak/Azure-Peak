@@ -62,12 +62,12 @@ GLOBAL_LIST_INIT(livestock_profiles, init_subtypes_w_path_keys(/datum/livestock_
 	jobs = list(
 		/datum/livestock_job/grow = list(GOAT_GROW_FOOD, GOAT_GROW_TIME),
 		/datum/livestock_job/reproduce = list(GOAT_REPRODUCE_FOOD, GOAT_REPRODUCE_TIME),
-		/datum/livestock_job/produce/milk = list(GOAT_MILK_FOOD, GOAT_MILK_TIME),
+		/datum/livestock_job/produce/shear = list(GOAT_SHEAR_FOOD, GOAT_SHEAR_TIME),
 		/datum/livestock_job/fatten = list(GOAT_FATTEN_FOOD, GOAT_FATTEN_TIME),
 		/datum/livestock_job/idle = list(GOAT_IDLE_FOOD, GOAT_IDLE_TIME),
 	)
-	produce_output = /datum/reagent/consumable/milk
-	produce_amount = GOAT_MILK_PER_PRODUCE
+	produce_output = /obj/item/natural/cloth
+	produce_amount = GOAT_SHEAR_PER_PRODUCE
 	fattened_butcher_bonus = list(
 		/obj/item/reagent_containers/food/snacks/rogue/meat/steak = GOAT_FATTENED_BONUS_STEAK,
 		/obj/item/reagent_containers/food/snacks/fat = GOAT_FATTENED_BONUS_FAT,
