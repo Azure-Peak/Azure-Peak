@@ -128,7 +128,7 @@ GLOBAL_LIST_EMPTY(soil_list)
 		var/obj/item/seeds/seeds = attacking_item
 		seeds.try_plant_seed(user, src)
 		return TRUE
-	if(istype(attacking_item, /obj/item/herbseed))
+	else if(istype(attacking_item, /obj/item/herbseed))
 		var/obj/item/herbseed/herbs = attacking_item
 		herbs.try_plant_seed(user, src)
 		return TRUE
