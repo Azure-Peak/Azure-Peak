@@ -267,6 +267,7 @@
 	associated_skill = /datum/skill/magic/holy
 	var/transmute_range = 4
 	var/temp_cooldown_multiplier = 1.0
+	spell_flags = SPELL_PSYDON // technically this is beneficial, but in the same way dream visions are - which have specific versions for psydonites. also some psydonites believe abyssor IS psydon, so.
 
 /datum/action/cooldown/spell/ink_blessing/Grant(mob/grant_to)
 	. = ..()
@@ -381,6 +382,7 @@
 	var/mob/living/simple_animal/hostile/rogue/dreamfiend/fiend
 	var/static/list/ancient_roles = list("Bishop")
 	var/static/list/ancient_advjobs = list("Heretic", "Heretic Spy")
+	spell_flags = SPELL_PSYDON
 
 /datum/action/cooldown/spell/wake_dreamfiend/cast(atom/cast_on)
 	. = ..()

@@ -32,6 +32,7 @@
 		list("name" = "Focus", "tag" = "", "proj" = /obj/projectile/energy/divineblast, "invocation" = "Sakral Strahl!", "color" = "#00ccff"),
 		list("name" = "Arc", "tag" = "ARC", "proj" = /obj/projectile/energy/divineblast/arc, "invocation" = "Sakral Strahlum!", "color" = "#00ccff"),
 	)
+	spell_flags = SPELL_PSYDON
 
 /obj/projectile/energy/divineblast
 	name = "divine blast"
