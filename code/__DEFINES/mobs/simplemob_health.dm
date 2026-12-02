@@ -33,6 +33,7 @@
 #define SAIGA_HEALTH_UNDEAD 500
 #define TROLL_HEALTH_UNDEAD 700
 #define BOAR_HEALTH_UNDEAD 800
+#define TERRORHOG_HEALTH 1100
 
 // ─── Monsters
 #define HAUNT_HEALTH 50
@@ -74,3 +75,6 @@
 
 // ─── Hag
 #define HAG_TRUE_FORM_HEALTH 800
+
+// ─── Legendary
+#define WHITE_STAG_HEALTH 1600

@@ -88,7 +88,7 @@
 		var/bounty_faction = saved_bounty.faction || get_bounty_faction_for_employer(saved_bounty.employer)
 		if(!bounty_faction)
 			continue
-		var/display_reason = html_decode(saved_bounty.reason)
+		var/display_reason = UNLINT(html_decode(saved_bounty.reason))
 		display_reason = replacetext(display_reason, "<BR>", "\n")
 		bounties += list(list(
 			"ref" = "\ref[saved_bounty]",
@@ -614,6 +614,7 @@
 	if(correct_head)
 		say("A bounty has been sated.")
 		budget2change(reward_amount, A, putinhands = FALSE)
+		record_round_statistic(STATS_BOUNTY_TOTAL_CLAIMED, reward_amount)
 
 		var/obj/item/clothing/neck/old_mask = M.get_item_by_slot(SLOT_NECK)
 		if(old_mask)

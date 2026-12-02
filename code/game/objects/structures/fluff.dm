@@ -589,6 +589,7 @@
 
 /obj/structure/bars/pipe
 	name = "bronze pipe"
+	jump_landing_sound = 'sound/foley/jumpland/metalland.ogg'
 	desc = "Bronze pipework. Plumbing was once a more ubiquitous technology than it is now."
 	icon_state = "pipe"
 	density = FALSE
@@ -753,7 +754,6 @@
 	desc = "It's a sign! It seems to be pointing somewhere."
 	icon = 'icons/roguetown/misc/structure.dmi'
 	icon_state = "shitsign"
-	density = TRUE
 	anchored = TRUE
 	layer = ABOVE_MOB_LAYER
 	plane = GAME_PLANE_UPPER

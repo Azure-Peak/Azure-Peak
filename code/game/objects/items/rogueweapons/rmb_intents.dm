@@ -157,7 +157,7 @@
 
 /datum/rmb_intent/feint
 	name = "feint"
-	desc = "(RMB WHILE IN COMBAT MODE) A deceptive half-attack with no follow-through, meant to force your opponent to open their guard. Will fail on targets that are relaxed and less alert."
+	desc = "(RMB WHILE IN COMBAT MODE) A deceptive half-attack with no follow-through, meant to force your opponent to open their guard. Will fail on targets that are relaxed and less alert. Feinting will cancel any yellow / red (Channelled) attacks while it is being charged from a caster and make them VULNERABLE, leaving you room to counterattack them."
 	icon_state = "rmbfeint"
 	var/feintdur = 7.5 SECONDS
 
@@ -194,26 +194,30 @@
 
 	var/special_msg
 	var/newcd = (FEINT_RCLICK_CD - user.get_tempo_bonus(TEMPO_TAG_RCLICK_CD_BONUS))
+	var/channel_broken = L.channeling_spell?.is_committed_channel()
 
-	if(L.has_status_effect(/datum/status_effect/debuff/exposed) || L.has_status_effect(/datum/status_effect/debuff/vulnerable))
-		perc = 0
+	if(channel_broken)
+		perc = 100
+	else
+		if(L.has_status_effect(/datum/status_effect/debuff/exposed) || L.has_status_effect(/datum/status_effect/debuff/vulnerable))
+			perc = 0
 
-	if(L.has_status_effect(/datum/status_effect/buff/weapon_binded))
-		perc = 0
-		special_msg = span_warning("They had my tricks figured out and are too aware!")
-		newcd = 10 SECONDS
+		if(L.has_status_effect(/datum/status_effect/buff/weapon_binded))
+			perc = 0
+			special_msg = span_warning("They had my tricks figured out and are too aware!")
+			newcd = 10 SECONDS
 
-	if(L.has_status_effect(/datum/status_effect/debuff/feinted))
-		perc = 0
-		special_msg = span_warning("Too soon! They were expecting it!")
+		if(L.has_status_effect(/datum/status_effect/debuff/feinted))
+			perc = 0
+			special_msg = span_warning("Too soon! They were expecting it!")
 
-	if(!L.can_see_cone(user) && L.mind && L.get_tempo_bonus(TEMPO_TAG_FEINTBAIT_FOV))
-		perc = 0
-		newcd = 5 SECONDS
-		special_msg = span_warning("They need to see me for me to feint them!")
+		if(!L.can_see_cone(user) && L.mind && L.get_tempo_bonus(TEMPO_TAG_FEINTBAIT_FOV))
+			perc = 0
+			newcd = 5 SECONDS
+			special_msg = span_warning("They need to see me for me to feint them!")
 
-	if(perc)
-		perc = CLAMP(perc, 10, 90)
+		if(perc)
+			perc = CLAMP(perc, 10, 90)
 
 	if(L.has_status_effect(/datum/status_effect/buff/clash))
 		L.remove_status_effect(/datum/status_effect/buff/clash)
@@ -234,7 +238,6 @@
 		return
 
 	L.interrupt_spell_channel()
-
 
 	var/effect_to_apply = (L.mind ? /datum/status_effect/debuff/vulnerable : /datum/status_effect/debuff/exposed)
 

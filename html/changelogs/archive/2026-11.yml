@@ -1373,3 +1373,86 @@
   - bugfix: inconsistent sounds looping irregularly
   dopamiin0:
   - bugfix: barter's skill scaling works now
+2026-11-29:
+  BobProductive:
+  - rscadd: You can now "stuff" roaches in zigtrays
+  Ryan180602:
+  - bugfix: add a ckey to a donor item
+  - rscadd: donor item ornate pipe for two ckeys.
+  - rscadd: donor item ornate zig box for all donors.
+  - rscadd: clicking on yourself with a lit smokable takes a drag. 10s cooldown.
+  - bugfix: zigkissing doesn't need same-tile anymore. Adjacency works.
+  - code_imp: Allow for upright and snout sprites for smokables.
+  - bugfix: game prefs bounty select panel doesn't nuke your bounty if you close out
+      of it.
+  - rscadd: lickers get a choice of having a bounty or otherwise.
+  WeNeedMorePhoron:
+  - rscadd: Improved performance of the class tab and character redraw. Report any
+      oddities.
+  - rscadd: Drider spiders are no longer able to pass a table, move through mobs,
+      be picked up, or be fire immune? Their stats has been lowered to be in line
+      with saiga instead of being an upgrade with more speed, more dps, more health,
+      critical damage and fall damage immunity.
+  dopamiin:
+  - qol: tgooeys your lists
+2026-11-30:
+  BobProductive:
+  - rscadd: Alter-ego can now change vocal barks
+  CydiaButt13:
+  - rscadd: catcall emote
+  - rscadd: iwhistle emote
+  - sound: added wolfwhistle1.ogg
+  - sound: added wolfwhistle2.ogg
+  - sound: added impresswhistle1.ogg
+  - sound: added impresswhistle2.ogg
+  JustSomeGal:
+  - rscadd: Mercenary contract now correctly indicates that members of the Azurian
+      Trading Company do not receive a mercenary stipend
+  KatTheFox:
+  - rscadd: The Eoran coven's "Familial Bond" power has been reworked to be significantly
+      more functional and less annoying. Notable changes include text rewrites, increased
+      range, and the health/location pings being moved from a constant spam to a verb
+      given to both bonded parties.
+  - bugfix: The "Familial Bond" power is now deactivated properly when the bond ends
+      (such as if one of the bonded parties dies), instead of making you wait the
+      entire 10 minute duration even if one of them keels over immediately.
+  Quinalion:
+  - bugfix: Fixed grabbing between floors.
+  - image: Pouches now show when they are empty.
+  - rscadd: Signposts is now passable.
+  - qol: Shift-middle-click an adjacent cart to load items from your tile.
+  - bugfix: Cosmetic attachments fall to the ground when a removable hood comes down.
+  Ryan180602:
+  - bugfix: brings tug of war back to intent by not making it drop your victim's weapons
+      on successful connect.
+  WeNeedMorePhoron:
+  - rscadd: Arcyne Potential applied before custom armor selection prompt, this resulted
+      in kouken (who get armor trait AFTER) getting 4 points and thus getting access
+      to Greater Mending. This is not intended and fixed.
+  - rscadd: Mending is now changed to an actual red intent spell aka interruptible
+      in combat and requires you to stand still.
+  - rscadd: Rewrote the entire Azuria lore blurb and some related lore I caught that
+      is inconsistent with the new Azuria 2.0 lore. The entire origin section is bascially
+      full of wrong lore but they will be rewritten later.
+  - bugfix: Fixed the new XSS filters breaking SOME filegarden / lensdump link. Do
+      not have quotation mark in your image they will get filtered.
+  - bugfix: Mercenaries can no longer hire eachother.
+  - rscadd: All TGUI List Input now support hotkey by default, will focus the window
+      when you open (So you can start typing right away), and will now allows you
+      to have hotkeys AND search at the same time.
+  - rscadd: Eating rice no longer make you cough because of flour reagent
+  changelingonberry:
+  - balance: Flamboyant hat now costs triumphs.
+  dopamiin0:
+  - bugfix: fixes skillbooks sorry
+  - rscadd: 2 new donator items, forgefiend hood/robes. the hood is universal to all
+      donators
+  radarseas:
+  - rscadd: Added new lines for Deadite NPCs (they actually had these, I just forgot
+      to make them use them so they used skeleton lines).
+  - balance: Deadite NPCs now bite at 10% vs 50% of the time, making them more actively
+      on clawing you.
+  - bugfix: Deadite NPCs no longer attempt to use throwing weaponry or restock tossblades.
+  - bugfix: Deadite NPCs now respect trait_no_bite.
+  - bugfix: Deadite NPCs properly override their factions as intended, dropping prior
+      factional ties (Undead and Zombies).
