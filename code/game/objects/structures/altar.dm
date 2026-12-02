@@ -130,17 +130,19 @@ GLOBAL_LIST_EMPTY(church_altars)
 	. += span_info("The Bishop or Vicar may permanently choose a path of devotion and spend divine favor on upgrades for the church in line with their chosen path.")
 
 /obj/structure/altar/proc/is_decorated_weapon(obj/item/offering)
+	// Cache the accepted types so recipe subtypes are only scanned once.
 	var/static/list/decorated_weapons
 	if(!decorated_weapons)
+		// This decorated weapon is valid even if it has no anvil recipe.
 		decorated_weapons = list(
 			/obj/item/rogueweapon/sword/blacksteel/decorated,
-			/obj/item/rogueweapon/huntingknife/idagger/steel/matthios,
-			/obj/item/rogueweapon/flail/peasantwarflail/matthios,
 		)
+		// Include weapons produced by decorated recipes, excluding scabbards.
 		for(var/datum/anvil_recipe/weapons/decorated/recipe as anything in subtypesof(/datum/anvil_recipe/weapons/decorated))
 			var/item_type = initial(recipe.created_item)
 			if(ispath(item_type, /obj/item/rogueweapon) && !ispath(item_type, /obj/item/rogueweapon/scabbard))
 				decorated_weapons |= item_type
+	// Accept an offering if its type matches any of the collected weapon types.
 	return is_type_in_list(offering, decorated_weapons)
 
 /obj/structure/altar/attackby(obj/item/offering, mob/living/user, params)
@@ -152,7 +154,7 @@ GLOBAL_LIST_EMPTY(church_altars)
 			to_chat(user, span_warning("The altar refuses stolen goods and town property."))
 			return TRUE
 	if((!is_type_in_list(offering, GLOB.offering_treasure_types) && !is_decorated_weapon(offering)) || istype(offering, /obj/item/roguecoin) || istype(offering, /obj/item/ingot))
-		to_chat(user, span_warning("The altar accepts valuables, not coins or raw ingots/materials."))
+		to_chat(user, span_warning("The altar only accepts valuables and trinkets - not coins, raw ingots/materials, or regular armor/weapons."))
 		return ..()
 	var/value = offering.get_real_price()
 	if(value < ALTAR_MINIMUM_OFFERING_VALUE)

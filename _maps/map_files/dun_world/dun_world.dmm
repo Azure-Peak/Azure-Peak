@@ -139280,7 +139280,7 @@
 /obj/structure/mineral_door/wood/window{
 	name = "Alchemical Arts & Storage";
 	locked = 1;
-	lockid = "church"
+	lockid = "keeper"
 	},
 /turf/open/floor/rogue/churchrough,
 /area/rogue/indoors/town/church/chapel)

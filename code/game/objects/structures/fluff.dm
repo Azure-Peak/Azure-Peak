@@ -1618,7 +1618,9 @@ GLOBAL_LIST_INIT(offering_treasure_types, list(
 		/obj/item/clothing/mask/rogue/facemask/carved,
 		/obj/item/cooking/platter/carved,
 		/obj/item/reagent_containers/lux,
-		/obj/item/forgeable
+		/obj/item/forgeable,
+		/obj/item/clothing/neck/roguetown/skullamulet,
+		/obj/item/clothing/neck/roguetown/ornateamulet
 ))
 
 /obj/structure/fluff/statue/evil
