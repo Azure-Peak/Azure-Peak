@@ -17,7 +17,8 @@
 	charging_slowdown = 3
 
 /datum/intent/shoot/bow/can_charge(atom/clicked_object)
-	if(mastermob?.get_num_arms(FALSE) < 2 || mastermob.get_inactive_held_item())
+	var/obj/item/gun/ballistic/revolver/grenadelauncher/bow/bow = masteritem
+	if(!(istype(bow) && !bow.needs_free_hand) && (mastermob?.get_num_arms(FALSE) < 2 || mastermob.get_inactive_held_item()))
 		to_chat(mastermob, span_warning("I need a free hand to draw [masteritem]!"))
 		return FALSE
 	if(istype(clicked_object, /obj/item/quiver) && istype(mastermob?.get_active_held_item(), /obj/item/gun/ballistic))
@@ -52,7 +53,8 @@
 	charging_slowdown = 3
 
 /datum/intent/arc/bow/can_charge(atom/clicked_object)
-	if(mastermob?.get_num_arms(FALSE) < 2 || mastermob.get_inactive_held_item())
+	var/obj/item/gun/ballistic/revolver/grenadelauncher/bow/bow = masteritem
+	if(!(istype(bow) && !bow.needs_free_hand) && (mastermob?.get_num_arms(FALSE) < 2 || mastermob.get_inactive_held_item()))
 		to_chat(mastermob, span_warning("I need a free hand to draw [masteritem]!"))
 		return FALSE
 	if(istype(clicked_object, /obj/item/quiver) && istype(mastermob?.get_active_held_item(), /obj/item/gun/ballistic))
