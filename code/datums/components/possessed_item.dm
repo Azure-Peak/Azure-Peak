@@ -62,6 +62,7 @@
 	RegisterSignal(spirit, COMSIG_MOB_SAY, PROC_REF(handle_speech))
 	possession_verbiage = verbiage
 	ADD_TRAIT(spirit, TRAIT_NOSLEEP, TRAIT_POSSESSED_ITEM)
+	ADD_TRAIT(I, TRAIT_NODROP_LITE, TRAIT_POSSESSED_ITEM)
 	if(istype(parent, /obj/item/rogueweapon))
 		magic_effect = new /datum/magic_item/greater/lifesteal
 		magic_effect.flat_heal = 5 // halved effectiveness from the enchantment
@@ -102,6 +103,7 @@
 	UnregisterSignal(spirit, COMSIG_MOB_SAY)
 	var/obj/item/I = parent
 	I.filters -= item_filter
+	REMOVE_TRAIT(I, TRAIT_NODROP_LITE, TRAIT_POSSESSED_ITEM)
 	if(spirit.client) // they may have DC'd by this point
 		remove_verb(spirit.client, /client/proc/possessed_item_possess)
 	. = ..()
