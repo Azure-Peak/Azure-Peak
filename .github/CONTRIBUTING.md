@@ -10,6 +10,12 @@ Guide adapted and substantially modified from TGStation's CONTRIBUTING.md guide 
 3. [Talk to us before major features](#talk-to-us-before-major-features)
 4. [Code Quality](#code-quality)
 5. [Generative AI](#generative-ai)
+   1. [Art and Sound](#art-and-sound)
+   2. [Writing](#writing)
+   3. [Code](#code)
+   4. [PR Descriptions & Changelogs](#pr-descriptions--changelogs)
+   5. [Design](#design)
+   6. [Consequences](#consequences)
 6. [Pull Request Process](#pull-request-process)
 7. [Justifying Your Changes](#justifying-your-changes)
 8. [Porting features/sprites/sounds/tools from other codebases](#porting-featuresspritessoundstools-from-other-codebases)
@@ -78,12 +84,42 @@ Common problems:
 - **Undocumented changes** - Changes left undocumented through gross negligence or deliberate deception.
 
 ## Generative AI
-For code, you are responsible for every line in your PR, whatever tools have written it. If you cannot explain how your code works, it can and will be closed.
+We believe it is important to retain human creativity and agency when it comes to using generative AI in our codebase. Here are our policies:
 
-For arts such as sprites, we would like a human hand to be responsible for the substantial majority of the work with AI used at most as a tool to help judge or palette swap.
+### Art and Sound
+Do not use generative AI to make any player-facing art or sound. This includes sprites, icons, voices (Excluding voice bank software for example, that merely remixes existing human recorded voice, i.e. some version of vocaloid, provided the license is acceptable for usage here), songs etc. Tracing, painting over or cleaning up an AI generated image is unacceptable. This also applies to art and sound ported from other codebases.
 
-For writing, we prefer that the vast majority of the writing is done by hand and AI is only used for editing purpose. We will reject texts that are often overly explanatory or flowery.
+Generative AI Tools that are used to help recolour, cut, convert or rearrange works made by a person are fine. In general, if a non-AI tool can and already do that, you may use AI for it, for example:
+- Palette swapping sprites
+- Cutting sleeve sprites out of an existing sprite
+- Trimming, converting, adjusting the volume of sound files.
 
+Using AI as a sounding board for feedbacks without having it complete the final work is also acceptable.
+
+### Writing
+Player facing text must be written by a person. This includes names, descriptions, lore etc.
+
+You may use AI to:
+- Catch spelling and grammar mistakes, suggest words
+- Find reference, research a topic
+- Brainstorm, planning structures before you write.
+- Rearrange and do minor corrections / writings without taking over a substantial portion of your work.
+
+We'll reject overly flowery or explanatory text, whether human or AI generated.
+
+### Code
+You are responsible for every single line in your PR, whether it is written by hand or by AI. If you cannot explain how your code works, it can and will be closed.
+
+### PR Descriptions & Changelogs
+PR descriptions and changelogs is subject to the same rules as player-facing writing. It should be written by human and AI should only be used to summarize data or correct typos / grammatical errors etc.
+
+### Design
+You may use AI to substantially refine, brainstorm and help with design documents or even presenting and creating them, but the substance must be made by a human and the final decision should rest with a human.
+
+### Consequences
+Violating our generative AI policy may result in the PR being closed or rejected and if egregious and consistent, may result in a ban from contributing to our repository.
+
+If unsure, ask on Discord
 
 ## Pull Request Process
 
