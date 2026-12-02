@@ -1,4 +1,0 @@
-author: "Ryan180602"
-delete-after: True
-changes:
-  - rscadd: "You can use multiple languages in writing using `,languageprefix(text)`."
