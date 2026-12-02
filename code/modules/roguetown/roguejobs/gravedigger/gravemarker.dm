@@ -103,7 +103,7 @@
 						break
 			if(dnr)
 				character.church_burial_favor_given = TRUE
-				GLOB.church_favor.earn(50)
+				GLOB.church_favor.earn(50, "NECRA - BURIAL RITES GIVEN")
 				awarded = TRUE
 		else if(!ismob(content))
 			if(award_burial_favor(content))

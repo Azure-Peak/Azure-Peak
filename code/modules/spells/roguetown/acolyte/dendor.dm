@@ -81,7 +81,7 @@
 	var/amount_blessed = 0
 	for(var/obj/structure/soil/soil in view(4))
 		if(miracle && soil.plant)
-			GLOB.church_favor.earn(1)
+			GLOB.church_favor.earn(1, "DENDOR - BLESSED HARVEST")
 		soil.bless_soil()
 		growed = TRUE
 		amount_blessed++

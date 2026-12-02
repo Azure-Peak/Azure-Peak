@@ -394,7 +394,7 @@ GLOBAL_LIST_EMPTY(heretical_players)
 
 	if(tennite_attendees)
 		var/favor_earned = tennite_attendees * SERMON_FAVOR_PER_TENNITE
-		GLOB.church_favor.earn(favor_earned)
+		GLOB.church_favor.earn(favor_earned, "UNDIVIDED - SERMON HOSTED")
 		to_chat(src, span_honeyyellow("The sermon earns [favor_earned] divine favor for the Church."))
 	return tennite_attendees
 

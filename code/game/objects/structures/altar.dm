@@ -1,6 +1,7 @@
 GLOBAL_LIST_EMPTY(church_altars)
 
 #define ALTAR_FAVOR_VALUE_PER_MINUTE 100
+#define ALTAR_FAVOR_PROCESS_INTERVAL (6 MINUTES)
 #define ALTAR_MINIMUM_OFFERING_VALUE 30
 #define TRAIT_ALTAR_DONATED "altar_donated"
 
@@ -18,10 +19,23 @@ GLOBAL_LIST_EMPTY(church_altars)
 	var/list/offering_icons = list()
 	var/list/offering_sprites = list()
 	var/list/sorted_offerings = list()
-	var/list/offering_rates = list()
 	var/total_favor_per_minute = 0
 	var/total_offering_value = 0
 	var/last_favor_update
+	var/pending_favor = 0
+
+/// Like BMtreasury: wakes once a minute, but only credits altar favor every 6 minutes.
+SUBSYSTEM_DEF(church_altar)
+	name = "Church Altar"
+	wait = 60 SECONDS
+	priority = FIRE_PRIORITY_WATER_LEVEL
+	var/next_favor_credit = 0
+
+/datum/controller/subsystem/church_altar/fire()
+	if(world.time < next_favor_credit)
+		return
+	next_favor_credit = world.time + ALTAR_FAVOR_PROCESS_INTERVAL
+	GLOB.church_favor.settle_altars()
 
 /obj/structure/altar/Initialize(mapload)
 	. = ..()
@@ -30,25 +44,24 @@ GLOBAL_LIST_EMPTY(church_altars)
 	update_devotion_icon()
 
 /obj/structure/altar/Destroy()
-	accrue_favor(world.time)
+	accrue_favor(world.time, TRUE)
 	GLOB.church_altars -= src
-	STOP_PROCESSING(SSobj, src)
 	var/turf/destination = get_turf(src)
 	if(destination)
 		for(var/obj/item/offering as anything in offering_values.Copy())
 			offering.forceMove(destination)
 	return ..()
 
-/obj/structure/altar/process()
-	accrue_favor(world.time)
-
-/// Settle the elapsed time before changing the offerings, so partial intervals count.
-/obj/structure/altar/proc/accrue_favor(now)
+/// Bank the elapsed time at the current rate before it changes, so partial intervals count.
+/// Banked favor is only credited to the church (and logged) when credit is TRUE.
+/obj/structure/altar/proc/accrue_favor(now, credit = FALSE)
 	var/elapsed = max(0, now - last_favor_update)
 	last_favor_update = now
-	if(!total_offering_value || !elapsed)
-		return
-	GLOB.church_favor.earn(total_favor_per_minute * elapsed / (1 MINUTES))
+	if(total_offering_value && elapsed)
+		pending_favor += total_favor_per_minute * elapsed / (1 MINUTES)
+	if(credit && pending_favor > 0)
+		GLOB.church_favor.earn(pending_favor, "UNDIVIDED - ALTAR OFFERINGS")
+		pending_favor = 0
 
 /obj/structure/altar/proc/update_devotion_icon()
 	switch(GLOB.church_devotion.selected_path?.id)
@@ -76,7 +89,6 @@ GLOBAL_LIST_EMPTY(church_altars)
 /// Rank each item type by value so its most valuable copy gets the full rate.
 /obj/structure/altar/proc/update_offering_rates()
 	sorted_offerings = sortTim(offering_values.Copy(), GLOBAL_PROC_REF(cmp_numeric_dsc), associative = TRUE)
-	offering_rates = list()
 	total_favor_per_minute = 0
 	var/list/type_multipliers = list()
 	for(var/obj/item/offering as anything in sorted_offerings)
@@ -84,7 +96,6 @@ GLOBAL_LIST_EMPTY(church_altars)
 		if(isnull(multiplier))
 			multiplier = 1
 		var/rate = offering_favor_per_minute(offering_values[offering]) * multiplier
-		offering_rates[offering] = rate
 		total_favor_per_minute += rate
 		type_multipliers[offering.type] = multiplier / 2
 
@@ -115,13 +126,11 @@ GLOBAL_LIST_EMPTY(church_altars)
 	update_offering_rates()
 	update_icon()
 	SStgui.update_uis(src)
-	if(!length(offering_values))
-		STOP_PROCESSING(SSobj, src)
 
 /obj/structure/altar/get_mechanics_examine(mob/user)
 	. = ..()
 	. += span_info("Valuables placed upon the altar passively generate divine favor based on their worth, a resource which the clergy can use to gain divine boons.")
-	. += span_info("Additional favor can be earned through hosting sermons, feeding the hungry blessed food, blessing corps, performing successful sunblessed revivals, giving the permanently deceased a proper burial, communing with the Pestran heartbeast, taking good care of pomegranate trees, and capturing bounties at the church's Castifico.")
+	. += span_info("Additional favor can be earned through hosting sermons, feeding the hungry blessed food, blessing crops, performing successful sunblessed revivals, giving the permanently deceased a proper burial, communing with the Pestran heartbeast, taking good care of pomegranate trees, and capturing bounties at the church's Castifico.")
 	. += span_info("Faithful who donate to the altar receive the Ten's blessing and peace of mind.")
 	. += span_info("The gods will frown upon tennites who steal from the altar.")
 	. += span_info("In the absence of a living Bishop, the church can also use the altar to elect a Vicar to temporarily assume leadership of the clergy.")
@@ -177,7 +186,6 @@ GLOBAL_LIST_EMPTY(church_altars)
 		offering_sprites[offering] = preview
 	total_offering_value += value
 	update_offering_rates()
-	START_PROCESSING(SSobj, src)
 	update_icon()
 	user.visible_message(span_notice("[user] places [offering] upon [src] as an offering."), span_notice("I place [offering] upon the altar as an offering."))
 	user.playsound_local(user, 'sound/misc/notice (2).ogg', 100, FALSE)
@@ -224,7 +232,6 @@ GLOBAL_LIST_EMPTY(church_altars)
 		))
 
 	var/list/offerings = list()
-	var/favor_multiplier = GLOB.church_favor.generation_multiplier()
 	for(var/obj/item/offering as anything in sorted_offerings)
 		var/value = offering_values[offering]
 		offerings += list(list(
@@ -232,12 +239,11 @@ GLOBAL_LIST_EMPTY(church_altars)
 			"name" = offering.name,
 			"icon" = offering_icons[offering],
 			"value" = value,
-			"favor_per_minute" = offering_rates[offering] * favor_multiplier,
 		))
 
 	return list(
 		"divine_favor" = floor(GLOB.church_favor.favor * 10) / 10,
-		"favor_per_minute" = total_favor_per_minute * favor_multiplier,
+		"favor_history" = GLOB.church_favor.gain_history,
 		"offerings" = offerings,
 		"can_manage_devotion" = has_church_head_authority(user),
 		"devotion" = GLOB.church_devotion.get_ui_data(),
@@ -298,5 +304,6 @@ GLOBAL_LIST_EMPTY(church_altars)
 		return TRUE
 
 #undef ALTAR_FAVOR_VALUE_PER_MINUTE
+#undef ALTAR_FAVOR_PROCESS_INTERVAL
 #undef ALTAR_MINIMUM_OFFERING_VALUE
 #undef TRAIT_ALTAR_DONATED

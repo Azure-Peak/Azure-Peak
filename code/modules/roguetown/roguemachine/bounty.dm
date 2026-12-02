@@ -578,12 +578,15 @@
 
 	var/correct_head = FALSE
 	var/reward_amount = 0
+	var/unremovable_bounty = FALSE
 
 	for(var/datum/bounty/b in GLOB.head_bounties)
 		var/bounty_entry_faction = b.faction || get_bounty_faction_for_employer(b.employer)
 		if(bounty_faction && b.target == M.real_name && bounty_entry_faction == bounty_faction)
 			correct_head = TRUE
 			reward_amount += b.amount
+			if(b.unremovable)
+				unremovable_bounty = TRUE
 			GLOB.head_bounties -= b
 
 	var/collar_bounty_amount = reward_amount
@@ -617,8 +620,8 @@
 		say("A bounty has been sated.")
 		budget2change(reward_amount, A, putinhands = FALSE)
 		record_round_statistic(STATS_BOUNTY_TOTAL_CLAIMED, reward_amount)
-		if(bounty_faction == "church")
-			GLOB.church_favor.earn(50)
+		if(bounty_faction == "church" && unremovable_bounty)
+			GLOB.church_favor.earn(50, "RAVOX - VILLAIN APPREHENDED")
 
 		var/obj/item/clothing/neck/old_mask = M.get_item_by_slot(SLOT_NECK)
 		if(old_mask)

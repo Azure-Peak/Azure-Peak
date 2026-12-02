@@ -650,7 +650,7 @@
 
 	if(istype(src, /datum/action/cooldown/spell/miracle/anastasis/astrata) && !target.mind.church_sunblessed_favor_given)
 		target.mind.church_sunblessed_favor_given = TRUE
-		GLOB.church_favor.earn(25)
+		GLOB.church_favor.earn(25, "ASTRATA - SUNBLESSED REVIVAL")
 
 	//GET OVER HERE!
 	target.grab_ghost(force = TRUE) // even suicides

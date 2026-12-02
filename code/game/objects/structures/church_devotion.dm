@@ -294,28 +294,28 @@ GLOBAL_LIST_INIT(church_relic_colors, list(
 	branch = "Communication"
 	name = "Voice of the Heavens"
 	description = "The clergy will be notified mentally when an item is stolen from the altar."
-	cost = 300
+	cost = 250
 
 /datum/church_devotion_upgrade/requisitions
 	id = "requisitions"
 	branch = "Provisions"
 	name = "Divine Requisitions"
 	description = "Unlocks imports and support from The Holy See. Exchange divine favor for additional equipment, shipped directly to the church."
-	cost = 300
+	cost = 250
 
 /datum/church_devotion_upgrade/sacred_grounds_1
 	id = "sacred_grounds_1"
 	branch = "Sanctuary"
 	name = "Sacred Grounds I"
 	description = "Templars are emboldened while inside the church."
-	cost = 300
+	cost = 250
 
 /datum/church_devotion_upgrade/sunlight_1
 	id = "sunlight_1"
 	branch = "Radiance"
 	name = "Glorious Sunlight I"
 	description = "During the day, all Tennite clerics receive a slight increase to passive devotion generation."
-	cost = 300
+	cost = 250
 
 /datum/church_devotion_upgrade/voice_shepherd
 	id = "voice_shepherd"

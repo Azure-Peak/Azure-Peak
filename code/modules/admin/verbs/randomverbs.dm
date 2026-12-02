@@ -9,7 +9,7 @@
 	var/amount = input(usr, "How much divine favor should be added?", "Add Divine Favor") as num|null
 	if(isnull(amount) || !check_rights(R_ADMIN))
 		return
-	if(!GLOB.church_favor.add(amount))
+	if(!GLOB.church_favor.add(amount, "DIVINE BLESSING"))
 		to_chat(src, span_warning("Enter an amount greater than zero."))
 		return
 

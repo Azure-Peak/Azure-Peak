@@ -27,7 +27,7 @@ import {
 
 type Data = {
   divine_favor: number;
-  favor_per_minute: number;
+  favor_history: FavorGain[];
   offerings: Offering[];
   can_manage_devotion: boolean;
   devotion: Devotion;
@@ -81,21 +81,22 @@ type Offering = {
   name: string;
   icon: string;
   value: number;
-  favor_per_minute: number;
 };
 
-const formatFavorRate = (rate: number) => {
-  if (rate > 0 && rate < 0.0001) {
-    return '<0.0001';
-  }
-  return rate.toFixed(4).replace(/0+$/, '').replace(/\.$/, '.0');
+type FavorGain = {
+  time: string;
+  source: string;
+  amount: number;
 };
+
+const formatFavorAmount = (amount: number) =>
+  Math.round(amount).toLocaleString();
 
 export const ChurchAltar = () => {
   const { data, act } = useBackend<Data>();
-  const [tab, setTab] = useState<'offerings' | 'devotion' | 'vicar'>(
-    'offerings',
-  );
+  const [tab, setTab] = useState<
+    'offerings' | 'devotion' | 'vicar' | 'history'
+  >('offerings');
   const [confirmPath, setConfirmPath] = useState<string | null>(null);
   const [selectedGroup, setSelectedGroup] = useState<string | null>(null);
   const activeGroup = data.devotion.groups.some(
@@ -163,6 +164,13 @@ export const ChurchAltar = () => {
             >
               Ecclesiarchy
             </button>
+            <button
+              type="button"
+              style={tabStyle(tab === 'history')}
+              onClick={() => setTab('history')}
+            >
+              Favor Ledger
+            </button>
           </div>
           {tab === 'offerings' ? (
             <>
@@ -173,12 +181,6 @@ export const ChurchAltar = () => {
                   <br />
                   Duplicate offerings generate less favor.
                 </div>
-              </div>
-              <div
-                style={{ textAlign: 'center', color: SEAL_AMBER, margin: 12 }}
-              >
-                Currently generating {formatFavorRate(data.favor_per_minute)}{' '}
-                Divine Favor per minute.
               </div>
               {!data.offerings.length && (
                 <div
@@ -218,9 +220,6 @@ export const ChurchAltar = () => {
                     <div style={{ fontWeight: 'bold' }}>{offering.name}</div>
                     <div style={{ color: INK_SOFT, fontSize: FONT_SMALL }}>
                       Value: {offering.value} mammon
-                      <br />
-                      {formatFavorRate(offering.favor_per_minute)} favor /
-                      minute
                     </div>
                   </button>
                 ))}
@@ -661,7 +660,7 @@ export const ChurchAltar = () => {
                 </>
               )}
             </>
-          ) : (
+          ) : tab === 'vicar' ? (
             <div
               style={{
                 ...cardStyle,
@@ -846,6 +845,63 @@ export const ChurchAltar = () => {
                 </button>
               )}
             </div>
+          ) : (
+            <>
+              <div
+                style={{
+                  textAlign: 'center',
+                  color: INK_SOFT,
+                  margin: 12,
+                }}
+              >
+                Recent divine favor gains, newest first.
+              </div>
+              {!data.favor_history.length ? (
+                <div
+                  style={{
+                    ...cardStyle,
+                    textAlign: 'center',
+                    color: INK_SOFT,
+                  }}
+                >
+                  No divine favor gains have been recorded.
+                </div>
+              ) : (
+                <div style={{ display: 'grid', gap: 8 }}>
+                  {data.favor_history.map((gain, index) => (
+                    <div
+                      key={`${gain.time}-${gain.source}-${index}`}
+                      style={{
+                        ...cardStyle,
+                        display: 'flex',
+                        justifyContent: 'space-between',
+                        alignItems: 'center',
+                        gap: 12,
+                        margin: 0,
+                      }}
+                    >
+                      <div>
+                        <div style={{ color: TITLE, fontWeight: 'bold' }}>
+                          {gain.source}
+                        </div>
+                        <div style={{ color: INK_SOFT, fontSize: FONT_SMALL }}>
+                          {gain.time}
+                        </div>
+                      </div>
+                      <div
+                        style={{
+                          color: SEAL_GREEN,
+                          fontWeight: 'bold',
+                          whiteSpace: 'nowrap',
+                        }}
+                      >
+                        +{formatFavorAmount(gain.amount)}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </>
           )}
         </div>
       </Window.Content>
