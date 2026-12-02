@@ -721,6 +721,7 @@ export const VirtueEntry = (props: { entry: VirtueWithMetadata }) => {
           mt={1}
           tooltip={
             choice.tooltip ? (
+              // biome-ignore lint/security/noDangerouslySetInnerHtml: text from code
               <Box dangerouslySetInnerHTML={{ __html: choice.tooltip }} />
             ) : null
           }
