@@ -142,7 +142,7 @@
 		. ||= (mover.pass_flags & PASSTABLE)
 
 /obj/structure/haybale/attackby(obj/item/I, mob/user, params)
-	if(istype(I, /obj/item/natural/hay) || istype(I, /obj/item/natural/bundle/hay))
+	if(is_hay_item(I))
 		if(add_hay(I))
 			to_chat(user, span_notice("I add the hay to [src]."))
 		else
@@ -242,7 +242,7 @@
 		return
 	var/list/hay_items = list()
 	for(var/obj/item/natural/hay_item in range(1, src))
-		if(isturf(hay_item.loc) && (istype(hay_item, /obj/item/natural/hay) || istype(hay_item, /obj/item/natural/bundle/hay)))
+		if(isturf(hay_item.loc) && is_hay_item(hay_item))
 			hay_items += hay_item
 	if(!length(hay_items))
 		to_chat(user, span_warning("There's no hay around [src] to stack.")) // TODO

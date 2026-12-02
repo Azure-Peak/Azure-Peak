@@ -37,3 +37,6 @@
 /obj/item/natural/bundle/hay/full
 	icon_state = "fibersroll2"
 	amount = HAY_BUNDLE_MAX
+
+/proc/is_hay_item(obj/item/I)
+	return istype(I, /obj/item/natural/hay) || istype(I, /obj/item/natural/bundle/hay)
