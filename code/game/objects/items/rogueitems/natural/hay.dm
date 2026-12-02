@@ -33,3 +33,7 @@
 	resistance_flags = FLAMMABLE
 	max_integrity = 20
 	w_class = WEIGHT_CLASS_TINY
+
+/obj/item/natural/bundle/hay/full
+	icon_state = "fibersroll2"
+	amount = HAY_BUNDLE_MAX

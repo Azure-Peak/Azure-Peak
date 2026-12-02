@@ -12,7 +12,7 @@
 	icon = 'icons/roguetown/misc/structure.dmi'
 	icon_state = "haybale"
 	density = TRUE
-	anchored = TRUE
+	anchored = FALSE
 	layer = TABLE_LAYER
 	climbable = TRUE
 	climb_offset = 10
@@ -49,6 +49,8 @@
 	. = ..()
 	. += span_info("Grazing animals eat from a haybale until it is gone. It can be cut apart with a tool on CUT or CHOP intent to give back the hay left in it.")
 	. += span_info("Add hay or hay bundles to it to fill it, up to [HAY_BALE_MAX] hay.") // TODO
+	. += span_info("Right click it with an empty hand to stack the loose hay and hay bundles around it onto it.")
+	. += span_info("It can be pulled, or loaded into a cart.")
 	. += span_info("Click-dragging yourself onto a hay bale, while on the same tile, will 'buckle' you in; this represents your character laying down. Laying down gradually restores energy, and allows your character to begin sleeping.")
 	. += span_info("Some structures can be used as hiding places. Toggle the 'SNEAK' button on your HUD, then click the structure to hide in it. You can stop hiding by clicking the structure again, or by moving out of it.")
 
@@ -141,10 +143,13 @@
 
 /obj/structure/haybale/attackby(obj/item/I, mob/user, params)
 	if(istype(I, /obj/item/natural/hay) || istype(I, /obj/item/natural/bundle/hay))
-		add_hay(I, user)
+		if(add_hay(I))
+			to_chat(user, span_notice("I add the hay to [src]."))
+		else
+			to_chat(user, span_warning("[src] can't hold any more hay."))
 		return TRUE
 
-	if(user.used_intent?.blade_class == BCLASS_CUT && !(flags_1 & NODECONSTRUCT_1))
+	if((user.used_intent?.blade_class == BCLASS_CUT || user.used_intent?.blade_class == BCLASS_CHOP) && !(flags_1 & NODECONSTRUCT_1))
 		to_chat(user, span_notice("I start disassembling [src]..."))
 		if(do_after(user, 20, target = src))
 			deconstruct(TRUE)
@@ -210,11 +215,16 @@
 		unhide(hiddenguy)
 	qdel(src)
 
-/obj/structure/haybale/proc/add_hay(obj/item/natural/hay_item, mob/user)
+/obj/structure/haybale/attack_right(mob/user)
+	if(user.get_active_held_item())
+		return ..()
+	stack_nearby_hay(user)
+	return TRUE
+
+/obj/structure/haybale/proc/add_hay(obj/item/natural/hay_item)
 	var/room = HAY_BALE_MAX - feed
 	if(room <= 0)
-		to_chat(user, span_warning("[src] can't hold any more hay."))
-		return
+		return 0
 	var/added = 1
 	if(istype(hay_item, /obj/item/natural/bundle/hay))
 		var/obj/item/natural/bundle/hay/bundle = hay_item
@@ -224,7 +234,31 @@
 		qdel(hay_item)
 	feed += added
 	update_fill()
-	to_chat(user, span_notice("I add the hay to [src]."))
+	return added
+
+/obj/structure/haybale/proc/stack_nearby_hay(mob/user)
+	if(feed >= HAY_BALE_MAX)
+		to_chat(user, span_warning("[src] can't hold any more hay."))
+		return
+	var/list/hay_items = list()
+	for(var/obj/item/natural/hay_item in range(1, src))
+		if(isturf(hay_item.loc) && (istype(hay_item, /obj/item/natural/hay) || istype(hay_item, /obj/item/natural/bundle/hay)))
+			hay_items += hay_item
+	if(!length(hay_items))
+		to_chat(user, span_warning("There's no hay around [src] to stack.")) // TODO
+		return
+	to_chat(user, span_info("I begin stacking hay onto [src]...")) // TODO
+	var/stacked = 0
+	for(var/obj/item/natural/hay_item as anything in hay_items)
+		if(feed >= HAY_BALE_MAX)
+			break
+		if(!do_after(user, get_farming_do_time(user, HAY_BALE_STACK_TIME), target = src))
+			break
+		if(QDELETED(hay_item) || !isturf(hay_item.loc) || get_dist(hay_item, src) > 1)
+			continue
+		stacked += add_hay(hay_item)
+	if(stacked)
+		to_chat(user, span_notice("I stack the hay onto [src].")) // TODO
 
 /obj/structure/haybale/proc/drop_hay()
 	var/turf/here = get_turf(src)
