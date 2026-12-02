@@ -51,7 +51,7 @@
 				/obj/item/reagent_containers/food/snacks/grown/oat,
 				/obj/item/reagent_containers/food/snacks/grown/apple,
 				/obj/item/reagent_containers/food/snacks/grown/maize,
-				/obj/item/natural/fibers,
+				/obj/item/natural/hay,
 				)
 	tame_chance = 25
 	bonus_tame_chance = 15

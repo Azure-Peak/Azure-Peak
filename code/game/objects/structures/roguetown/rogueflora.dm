@@ -411,9 +411,15 @@
 	max_integrity = 2
 	blade_dulling = DULLING_CUT
 	debris = list(/obj/item/natural/fibers = 1)
+	var/static/list/reap_tools = typecacheof(list(
+		/obj/item/rogueweapon/sickle,
+		/obj/item/rogueweapon/huntingknife/idagger/steel/pestrasickle,
+	))
 
 /obj/structure/flora/roguegrass/get_mechanics_examine(mob/user)
 	. = ..()
+	if(type == /obj/structure/flora/roguegrass)
+		. += span_info("Harvesting grass with a sickle or scythe will have a chance of yielding hayseeds, based on your farming skills.")
 	. += span_info("Grass, bushes, and most kinds of foliage can be sliced away by hitting them with the 'CUT', 'CHOP', or 'REND' intents on bladed weapons. Using a torch or lamptern on foliage can burn it away, as well.")
 	. += span_info("Left-clicking a bush allows you to forage through it. Most common bushes are rife with thorns, fibers, and jackberries; others can hold unique herbs and flowers, perfect for alchemists and bleeding hearts alike.")
 	. += span_info("Moving through foliage has a chance to attract an ambush. The farther you're away from civilization, the more dangerous that these ambushes can become. Most ambushes can be avoided by toggling the 'SNEAK' button on your HUD, before moving through the foliage.")
@@ -436,6 +442,23 @@
 	new /obj/structure/flora/grass_stubble(loc)
 	qdel(src)
 	return TRUE
+
+/obj/structure/flora/roguegrass/attackby(obj/item/I, mob/living/user, params)
+	if(type != /obj/structure/flora/roguegrass || !reap_tools[I.type] || !isliving(user))
+		return ..()
+	user.changeNext_move(CLICK_CD_MELEE)
+	playsound(src, destroy_sound, 100, TRUE)
+	reap(user)
+	return TRUE
+
+/obj/structure/flora/roguegrass/proc/reap(mob/living/user)
+	var/turf/here = loc
+	if(!graze())
+		return
+	new /obj/item/natural/hay(here)
+	if(prob(user.get_skill_level(/datum/skill/labor/farming) * HAY_SEED_CHANCE_PER_SKILL))
+		new /obj/item/seeds/hay(here)
+		to_chat(user, span_notice("I find some hayseed."))
 
 /obj/structure/flora/roguegrass/obj_destruction(damage_flag)
 	if(type == /obj/structure/flora/roguegrass && damage_flag != "fire" && damage_flag != "acid" && isturf(loc))

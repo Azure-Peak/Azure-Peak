@@ -590,7 +590,7 @@
 	light_on = FALSE
 	light_color = "#db892b"
 	var/is_loaded = FALSE
-	var/list/hay_types = list(/obj/structure/fluff/nest, /obj/structure/composter, /obj/structure/flora/roguegrass, /obj/item/reagent_containers/food/snacks/grown/wheat)
+	var/list/hay_types = list(/obj/structure/fluff/nest, /obj/structure/composter, /obj/structure/flora/roguegrass, /obj/item/reagent_containers/food/snacks/grown/wheat, /obj/item/natural/hay)
 
 /obj/item/rogueweapon/spear/militia/ComponentInitialize()
 	. = ..()
