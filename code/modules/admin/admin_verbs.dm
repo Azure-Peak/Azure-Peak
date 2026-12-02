@@ -191,6 +191,8 @@ GLOBAL_PROTECT(admin_verbs_server)
 	/datum/admins/proc/BC_RemoveKeyVerb,
 	/datum/admins/proc/admin_add_donator_verb,
 	/datum/admins/proc/admin_remove_donator_verb,
+	/datum/admins/proc/admin_add_donator_tier2_verb,
+	/datum/admins/proc/admin_remove_donator_tier2_verb,
 	/client/proc/toggle_hub,
 	/client/proc/download_player_save
 	)
