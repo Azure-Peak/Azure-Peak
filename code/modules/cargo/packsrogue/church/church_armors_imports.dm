@@ -89,6 +89,13 @@
 	cost = 30
 	item_type = /obj/item/clothing/under/roguetown/chainlegs/skirt
 
+/datum/church_requisition/chain_boots
+	id = "chain_boots"
+	name = "Steel Maille Boots"
+	category = "armory"
+	cost = 30
+	item_type = /obj/item/clothing/shoes/roguetown/boots/maille
+
 /datum/church_requisition/holysee_cuirass
 	id = "holysee_cuirass"
 	name = "Holy See Cuirass"
