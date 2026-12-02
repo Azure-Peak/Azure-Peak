@@ -1,4 +1,6 @@
 /datum/npc_voice/dwarf_skeleton
+	parent_voice = /datum/npc_voice/fighter
+	language = ",w"
 	engage = list(
 		",w More raw materials for the Mistress!",
 		",d How dare you tread these holy halls, die!",

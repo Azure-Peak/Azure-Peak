@@ -23,7 +23,7 @@
 		"Worthless town.",
 		"Worthless life.",
 		"I wish I was home. They were supposed to protect us.",
-		"I saw Stillwater.",
+		"I saw Azuria.",
 		"I've been to three or four stars. I don't remember.",
 		"I don't remember.",
 		"I'm going to wish for your health next time I see a shooting star.",

@@ -1,4 +1,5 @@
 /datum/npc_voice/deranged_knight
+	parent_voice = /datum/npc_voice/fighter
 	abstract_type = /datum/npc_voice/deranged_knight
 
 /datum/npc_voice/deranged_knight/hedge
@@ -41,19 +42,8 @@
 		"*laugh",
 	)
 	call_help = list(
-		"Get them!",
 		"Get 'em, boys!",
 		"DORPEL FORMATION, BOYS!",
-	)
-	target_fled = list(
-		"Too late for running!",
-		"Stand and fight!",
-		"Oh no, you don't!",
-		"COWARD!",
-		"LAMSTER!",
-	)
-	leap = list(
-		"*warcry",
 	)
 	special = list(
 		"PUSH MY CLAYMORE THROUGH YOUR TORSO WITH DEADLY FORCE!",
@@ -102,15 +92,10 @@
 		"*chuckle",
 		"*shake",
 	)
-	target_fled = list(
-		"Get over here!",
-		"Face me, coward!",
-	)
 	leap = list(
 		"For the Lord of the stolen fyre!",
 		"For the Lord of Exchange!",
 		"For the Transactor!",
-		"*warcry",
 	)
 	special = list(
 		"Through wealth's +CRUSHING+ value, witness the power of transactional might!",
@@ -162,9 +147,6 @@
 		"*glare",
 		"*grin",
 	)
-	target_fled = list(
-		"Nowhere to run!",
-	)
 	weakpoint_by_part = list(
 		"head" = list("I'LL CLEAVE YOUR _HEAD_ OFF!"),
 	)
@@ -175,7 +157,6 @@
 		"GRAGGAR! GRAGGAR! GRAGGAR!",
 		"GRAGGAR LET ME BE WITNESSED!",
 		"BLOOD FOR THE GOD OF WAR!",
-		"*warcry",
 	)
 	special = list(
 		"This will be painful! For YOU!",
@@ -251,7 +232,6 @@
 		"LETS FUCKING GOOOOO!!!",
 		"WOOOOOOO!!",
 		"Baotha! WIIIITNESSS MEEEEE!",
-		"*warcry",
 	)
 	special = list(
 		"LET THE THORNS DRRRRIVE DEEP!",
@@ -279,9 +259,6 @@
 		"PLEASURE THROUGH +PAAAIN~+!",
 		"OOOOOOOH YEEEEEEEAH!!",
 		"YESSSS!! MORE!! MOOOORRRE!!",
-	)
-	armor_held = list(
-		"Is that all you got?!",
 	)
 	grabbed = list(
 		"LEEEAVE ME ALOOOONE!",
@@ -346,7 +323,6 @@
 		"For +ZIZO+!",
 		",w For Zizo! For the Dame!",
 		",w ZIZO! ZIZO! ZIZO!",
-		"*warcry",
 	)
 	special = list(
 		",w IN HER NAME!",

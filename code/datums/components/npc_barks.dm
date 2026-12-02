@@ -124,9 +124,10 @@ GLOBAL_LIST_INIT(npc_bark_rules, list(
 	for(var/mob/living/ally in hearers(NPC_BARK_GROUP_RANGE, source))
 		if(ally != source && ally.stat == CONSCIOUS && !ally.client && source.faction_check_mob(ally))
 			allies += ally
-	var/list/lines = voice.death_lines(length(allies), is_outnumbered(source))
-	if(length(lines) && prob(voice.death_chance))
-		source.visible_message(span_say("[source] gasps, \"[pick(lines)]\""))
+	if(prob(voice.death_chance))
+		var/death_line = voice.pick_death_line(length(allies), is_outnumbered(source))
+		if(death_line)
+			source.visible_message(span_say("[source] gasps, \"[death_line]\""))
 	var/witness_event = length(allies) == 1 ? NPC_BARK_LAST_STANDING : NPC_BARK_ALLY_DOWN
 	for(var/mob/living/ally as anything in shuffle(allies))
 		var/datum/component/npc_barks/ally_barks = ally.GetComponent(/datum/component/npc_barks)
@@ -151,10 +152,11 @@ GLOBAL_LIST_INIT(npc_bark_rules, list(
 		return FALSE
 	if(!rules["urgent"] && world.time < max(next_bark_at, hushed_until))
 		return FALSE
-	var/list/lines = voice.lines_for(event, detail)
-	if(!length(lines) || !prob(rules["chance"]))
+	if(!prob(rules["chance"]))
 		return FALSE
-	var/line = voice.fill_tokens(pick(lines), subject, detail, item)
+	var/line = voice.pick_line(event, detail)
+	if(line)
+		line = voice.fill_tokens(line, subject, detail, item)
 	if(!line)
 		return FALSE
 	if(!point_at && rules["order"] && ismob(subject))

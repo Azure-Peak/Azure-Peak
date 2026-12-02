@@ -10,6 +10,8 @@ GLOBAL_LIST_INIT(npc_voices, build_npc_voices())
 /datum/npc_voice
 	abstract_type = /datum/npc_voice
 	var/death_chance = NPC_BARK_DEATH_CHANCE
+	var/parent_voice
+	var/language
 	var/list/engage
 	var/list/taunt
 	var/list/idle
@@ -139,12 +141,32 @@ GLOBAL_LIST_INIT(npc_voices, build_npc_voices())
 		line = replacetextEx(line, "%[token]", word)
 	return line
 
-/datum/npc_voice/proc/death_lines(has_allies, outnumbered)
-	if(outnumbered && length(death_outnumbered))
-		return death_outnumbered
-	if(has_allies && length(death_allies_up))
-		return death_allies_up
-	return death
+/datum/npc_voice/proc/pick_line(event, detail)
+	var/datum/npc_voice/parent = GLOB.npc_voices[parent_voice]
+	return pick_pooled(lines_for(event, detail), parent?.lines_for(event, detail), TRUE)
+
+// Death lines print as an emote, so a language prefix would show up raw.
+/datum/npc_voice/proc/pick_death_line(has_allies, outnumbered)
+	var/datum/npc_voice/parent = GLOB.npc_voices[parent_voice]
+	if(outnumbered)
+		. = pick_pooled(death_outnumbered, parent?.death_outnumbered)
+	if(!. && has_allies)
+		. = pick_pooled(death_allies_up, parent?.death_allies_up)
+	if(!.)
+		. = pick_pooled(death, parent?.death)
+
+/datum/npc_voice/proc/pick_pooled(list/own, list/inherited, use_language = FALSE)
+	var/own_count = length(own)
+	var/total = own_count + length(inherited)
+	if(!total)
+		return null
+	var/index = rand(1, total)
+	if(index <= own_count)
+		return own[index]
+	var/line = inherited[index - own_count]
+	if(use_language && language && !(copytext(line, 1, 2) in list(",", "*")))
+		line = "[language] [line]"
+	return line
 
 /datum/npc_voice/proc/body_part_word(zone)
 	switch(zone)

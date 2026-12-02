@@ -1,4 +1,6 @@
 /datum/npc_voice/psyvault
+	parent_voice = /datum/npc_voice/fighter
+	language = ",v"
 	engage = list(
 		",v You do not BELONG here! Begone!",
 		",v May God forgive me for this, but you don't belong here!",
@@ -31,7 +33,6 @@
 		",v PSYDOOOOOOON!",
 		",v For PSYDON! For the weeping father!",
 		",v FOR PSYDOOOOON!",
-		"*warcry",
 	)
 	special = list(
 		",v ENDURE +THIS+!",

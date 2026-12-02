@@ -13,6 +13,8 @@
 	)
 
 /datum/npc_voice/skeleton/smart
+	parent_voice = /datum/npc_voice/fighter
+	language = ",w"
 	engage = list(
 		"Your death... Will be swift...",
 		"Prepare... Thyself...",
@@ -57,11 +59,6 @@
 	)
 	call_help = list(
 		",w To... Arms!",
-	)
-	leap = list(
-		"*warcry",
-		"*warcry",
-		"*warcry",
 	)
 	last_standing = list(
 		",w No surrender... Only... Forwards!",

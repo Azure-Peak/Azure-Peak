@@ -1,4 +1,5 @@
 /datum/npc_voice/sea_raider
+	parent_voice = /datum/npc_voice/fighter
 	engage = list(
 		"MURDER AND PILLAGE!",
 		"FOR THE JARL!",
@@ -55,20 +56,8 @@
 		"KILL THE WITCH FIRST!",
 		"SORCERER! CUT THEM DOWN!",
 	)
-	saw_priest = list(
-		"SILENCE THEIR PRIEST!",
-	)
 	saw_archer = list(
 		"ARCHER! RUN THEM DOWN!",
-	)
-	lost_target = list(
-		"Shh, did you hear that?",
-		"Stay alert!",
-		"Keep your eyes peeled.",
-		"I think I heard something.",
-	)
-	target_fled = list(
-		"NOWHERE TO RUN!",
 	)
 	leap = list(
 		"GRAGGAR WITNESS ME!",
@@ -76,7 +65,6 @@
 		"GRAGGAR LET ME BE WITNESSED!",
 		"BLOOD FOR THE GOD OF CONQUEST!",
 		"FOR THE GOD OF WAR!",
-		"*warcry",
 	)
 	wounded_target = list(
 		"BLEED FOR ME! DIE FOR ME!",

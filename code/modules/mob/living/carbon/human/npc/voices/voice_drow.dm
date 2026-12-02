@@ -1,4 +1,5 @@
 /datum/npc_voice/drow
+	parent_voice = /datum/npc_voice/fighter
 	engage = list(
 		"You will DIE in DARKNESS!",
 		"You +DARE+ to challenge a child of the underdark?",
@@ -33,17 +34,7 @@
 		"Skewer them! Let their screams echo throughout the caverns!",
 	)
 	saw_caster = list(
-		"Kill the spellcaster first!",
 		"A surface mage! Silence them!",
-	)
-	saw_priest = list(
-		"Silence their priest!",
-	)
-	saw_archer = list(
-		"Archer! Close in!",
-	)
-	leap = list(
-		"*warcry",
 	)
 	special = list(
 		"Her hand guides my blade!",
