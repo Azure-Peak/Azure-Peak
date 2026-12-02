@@ -109,6 +109,7 @@
 		H.facing_locked = TRUE
 	if(charge_slowdown)
 		H.add_movespeed_modifier(MOVESPEED_ID_SPELL_CASTING, TRUE, 100, override = TRUE, multiplicative_slowdown = charge_slowdown)
+	start_windup(H)
 	announce_telegraph(H)
 	apply_cast_freeze(H, windup_time)
 	show_cast_effect(H)
@@ -123,6 +124,7 @@
 			last_facing = facing
 			draw_indicators(H, facing, indicator)
 		sleep(redraw_interval)
+	end_windup(H)
 	if(charge_slowdown && !QDELETED(H))
 		H.remove_movespeed_modifier(MOVESPEED_ID_SPELL_CASTING)
 	if(locked_facing && !QDELETED(H))
@@ -137,6 +139,8 @@
 	strike(H, locked_facing || get_cardinal(H.dir), indicator, cast_on)
 
 /datum/action/cooldown/spell/telegraphed_strike/proc/strike_disrupted(mob/living/H)
+	if(windup_broken)
+		return TRUE
 	if(!interruptible)
 		return FALSE
 	var/datum/status_effect/swingdelay/disrupt/SW = H.has_status_effect(/datum/status_effect/swingdelay/disrupt)

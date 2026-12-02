@@ -1818,3 +1818,10 @@
 	desc = "A small container of special morphing dust, perfect to make a specific item. It can be used to alter the appearance of a bascinet, crusader bucket helmet, great barbute and the elven helmet."
 	target_items = list(/obj/item/clothing/head/roguetown/helmet/bascinet,/obj/item/clothing/head/roguetown/helmet/heavy/bucket/crusader,/obj/item/clothing/head/roguetown/helmet/heavy/barbute/great, /obj/item/clothing/head/roguetown/helmet/heavy/elven_helm)
 	result_item = /obj/item/clothing/head/roguetown/helmet/sallet/warden/bloakbarbute
+
+// Terry
+/obj/item/enchantingkit/terry_rapier
+	name = "'Fatalis' morphing elixir"
+	desc = "A small container of special morphing dust, perfect to make a specific item. It can be used to alter the appearance of a Rapier."
+	target_items = list(/obj/item/rogueweapon/sword/rapier)
+	result_item = /obj/item/rogueweapon/sword/rapier/terrydactyl_fatalis

@@ -81,6 +81,7 @@ All foods are distributed among various categories. Use common sense.
 	var/eat_effect
 	var/extra_eat_effect //ideally the eat_effect should just be able to work with lists, but for now, this'll do
 	var/rotprocess = FALSE
+	var/rot_paused = FALSE
 	var/become_rot_type = null
 
 	var/fertamount = 50

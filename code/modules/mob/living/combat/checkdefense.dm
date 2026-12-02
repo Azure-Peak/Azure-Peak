@@ -14,6 +14,8 @@
 	return next_shot && world.time < next_shot
 
 /mob/living/proc/checkdefense(datum/intent/attack_intent, mob/living/user)
+	SEND_SIGNAL(src, COMSIG_MOB_CHECKDEFENSE, attack_intent, user)
+  
 	// this used to be in /mob/living/attackby. however that didn't cover a lot of cases (like unarmed attacks) that really should be covered, and this does. all this does is send a COMSIG so it's not as bad as it looks
 	for(var/obj/item/worn_thing in get_equipped_items(include_pockets = TRUE))
 		// Things that are supposed to be worn, being held = cannot block; things that are supposed to be held, being worn = cannot block
