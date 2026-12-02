@@ -82,6 +82,7 @@
 
 #define BB_FUTURE_MOVEMENT_PATH "BB_future_path"
 #define BB_RESISTING "BB_resisting"
+#define BB_RESISTING_GRAB "BB_resisting_grab"
 
 #define BB_MOB_AGGRO_TABLE "aggro_table" // Associative list of [mob] -> threat_level
 #define BB_AGGRO_DECAY_TIMER "aggro_decay_timer"
@@ -296,6 +297,7 @@
 #define AGGRO_CROWD_PENALTY_BASE		1
 #define AGGRO_CROWD_PENALTY_WARBAND	2.5
 #define AGGRO_CALL_FOR_HELP_THREAT	12
+#define AGGRO_THREAT_FOCUS_CALL		100
 
 #define AGGRO_THREAT_CAP				300
 #define AGGRO_THREAT_DECAY_MULT		0.75

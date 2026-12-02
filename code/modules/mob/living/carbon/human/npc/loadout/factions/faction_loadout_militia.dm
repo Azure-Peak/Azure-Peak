@@ -26,11 +26,6 @@
 //** BODY **//
 
 /datum/npc_body/northern_commoner/soldier/militia
-	aggro_lines_file = "strings/rt/highwaymanaggrolines.txt"
-	death_line_chance = 25
-
-/datum/npc_body/northern_commoner/soldier/militia/deserter
-	aggro_lines_file = null
 	voice = /datum/npc_voice/bandit
 
 /datum/npc_body/northern_commoner/soldier/militia/deserter/get_head_sellprice()

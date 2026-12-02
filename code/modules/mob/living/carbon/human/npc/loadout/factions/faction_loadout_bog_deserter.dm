@@ -186,7 +186,6 @@
 
 /datum/npc_body/northern_commoner/soldier/bog_deserter
 	voice = /datum/npc_voice/bandit
-	death_line_chance = 25
 
 /datum/npc_body/northern_commoner/soldier/bog_deserter/get_head_sellprice()
 	return HEAD_BOUNTY_DESERTER

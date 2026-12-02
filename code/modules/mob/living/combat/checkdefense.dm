@@ -66,10 +66,13 @@
 
 	switch(d_intent)
 		if(INTENT_PARRY)
-			return attempt_parry(attack_intent, user)
+			. = attempt_parry(attack_intent, user)
 		if(INTENT_DODGE)
 			if(!mounted)
-				return attempt_dodge(attack_intent, user)
+				. = attempt_dodge(attack_intent, user)
+	if(.)
+		SEND_SIGNAL(src, COMSIG_LIVING_DEFENDED, user)
+		SEND_SIGNAL(user, COMSIG_LIVING_ATTACK_DEFENDED, src)
 
 /mob/living/proc/start_climb()
 	if(doing || mid_climb)

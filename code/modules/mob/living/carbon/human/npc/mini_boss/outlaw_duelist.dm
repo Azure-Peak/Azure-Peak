@@ -1,24 +1,3 @@
-GLOBAL_LIST_INIT(duelist_aggro, list(
-	"En garde!",
-	"You'll need to be faster than that.",
-	"Dance with me!",
-	"Too slow!",
-	"I've killed better than you.",
-	"Come, let us settle this.",
-	"Your form is sloppy.",
-	"Lets dance!",
-	"A dance wit' lyfe and death!",
-	"Slow! Pitiful!",
-	"Faster, faster!",
-	"*laugh",
-	"*sigh",
-	"*groan",
-	"*nod",
-	"Way ahead of you!",
-	"No no, please miss more. It makes bleeding you easier.",
-	"A shame. I expected more.",
-))
-
 /mob/living/carbon/human/species/human/northern/outlaw_duelist
 	ai_controller = /datum/ai_controller/human_npc
 	faction = list(FACTION_DUNDEAD)
@@ -39,7 +18,7 @@ GLOBAL_LIST_INIT(duelist_aggro, list(
 /mob/living/carbon/human/species/human/northern/outlaw_duelist/after_creation()
 	..()
 	AddComponent(/datum/component/ai_aggro_system)
-	SEND_SIGNAL(src, COMSIG_MOB_MODIFY_AGGRO_LINES, GLOB.duelist_aggro, TRUE)
+	AddComponent(/datum/component/npc_barks, /datum/npc_voice/bandit/duelist)
 	name = pick("the Duelist", "the Fencer", "the Blade", "the Swift", "the Unmatched")
 	real_name = name
 	job = "Outlaw"
@@ -59,7 +38,6 @@ GLOBAL_LIST_INIT(duelist_aggro, list(
 	random_hair_NPC()
 	random_eye_color_NPC()
 	correct_features_NPC()
-	AddComponent(/datum/component/npc_death_line)
 	dna.species.handle_body(src)
 	src.regenerate_icons() //Fixes the weird body with random genders for NPCs.
 

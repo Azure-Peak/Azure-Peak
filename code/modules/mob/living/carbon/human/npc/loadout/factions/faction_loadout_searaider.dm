@@ -131,7 +131,7 @@
 /datum/npc_body/northern_commoner/searaider
 	male_name_file = "strings/rt/names/human/vikingm.txt"
 	female_name_file = "strings/rt/names/human/vikingf.txt"
-	aggro_lines_file = "strings/rt/searaideraggrolines.txt"
+	voice = /datum/npc_voice/sea_raider
 	voicepack_chance = 100
 	voicepacks = list(
 		list(/datum/voicepack/male/warrior, /datum/voicepack/female/warrior),

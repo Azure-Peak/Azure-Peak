@@ -56,5 +56,12 @@
 #define COMSIG_LIVING_PROJECTILE_INCOMING "living_projectile_incoming"
 /// Tells a mob that a telegraph appeared on the turf it stands on: (obj/effect/temp_visual/telegraph/telegraph)
 #define COMSIG_LIVING_TELEGRAPH_UNDER "living_telegraph_under"
-/// Asks the NPC's npc_barks component to say a line for this event: (event)
+/// Asks the NPC's npc_barks component to say a line for this event: (event, atom/subject, detail, obj/item/item)
 #define COMSIG_LIVING_NPC_BARK "living_npc_bark"
+	#define COMPONENT_NPC_BARKED (1<<0)
+/// Tells a mob it just parried or dodged a melee attack: (mob/living/attacker)
+#define COMSIG_LIVING_DEFENDED "living_defended"
+/// Tells a mob its melee attack was just parried or dodged: (mob/living/defender)
+#define COMSIG_LIVING_ATTACK_DEFENDED "living_attack_defended"
+/// Tells a carbon how much of a hit got past its armor, zero included: (damage, damagetype, def_zone, blocked)
+#define COMSIG_CARBON_DAMAGE_AFTER_ARMOR "carbon_damage_after_armor"

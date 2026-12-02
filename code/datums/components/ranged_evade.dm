@@ -90,7 +90,9 @@
 
 /datum/component/ranged_evade/proc/on_windup_seen(mob/living/source, mob/living/shooter, windup, reaction_mult)
 	SIGNAL_HANDLER
-	var/blocker = evasion_blocker(source, shooter)
+	var/blocker = perception_blocker(source, shooter)
+	if(!blocker && !is_hostile(source, shooter))
+		blocker = "not hostile"
 	if(blocker)
 		AI_THINK(source, "EVADE: ignored [shooter]'s windup ([blocker])")
 		return
@@ -99,6 +101,11 @@
 		if(!prob(chance))
 			AI_THINK(source, "EVADE: didn't notice [shooter]'s windup ([chance]%)")
 			return
+	SEND_SIGNAL(source, COMSIG_LIVING_NPC_BARK, windup_bark(shooter), shooter)
+	blocker = action_blocker(source, shooter)
+	if(blocker)
+		AI_THINK(source, "EVADE: noticed [shooter]'s windup but can't react ([blocker])")
+		return
 	var/datum/ai_controller/controller = source.ai_controller
 	controller.set_blackboard_key(BB_EVADE_SHOOTER, shooter)
 	controller.set_blackboard_key(BB_EVADE_UNTIL, world.time + windup + RANGED_EVADE_WINDOW_MARGIN)
@@ -171,9 +178,9 @@
 		AI_THINK(source, "EVADE: [incoming] lands in [impact_in * 0.1]s, too fast to step ([step_in * 0.1]s)")
 		return
 	AI_THINK(source, "EVADE: [incoming] lands in [impact_in * 0.1]s, stepping in [step_in * 0.1]s")
-	addtimer(CALLBACK(src, PROC_REF(sidestep_projectile), WEAKREF(incoming), WEAKREF(shooter), get_turf(incoming), incoming.Angle), step_in)
+	addtimer(CALLBACK(src, PROC_REF(sidestep_projectile), WEAKREF(incoming), WEAKREF(shooter), get_turf(incoming), incoming.Angle, impact_in - step_in), step_in)
 
-/datum/component/ranged_evade/proc/sidestep_projectile(datum/weakref/incoming_ref, datum/weakref/shooter_ref, turf/origin, angle)
+/datum/component/ranged_evade/proc/sidestep_projectile(datum/weakref/incoming_ref, datum/weakref/shooter_ref, turf/origin, angle, lands_in)
 	var/mob/living/source = parent
 	var/obj/projectile/incoming = incoming_ref.resolve()
 	var/mob/living/shooter = shooter_ref.resolve()
@@ -193,6 +200,22 @@
 	if(!evade_step(source, destination, shooter, RANGED_EVADE_SIDESTEP_COOLDOWN))
 		return
 	AI_THINK(source, "EVADE: stepped off [incoming]'s line")
+	addtimer(CALLBACK(src, PROC_REF(confirm_dodge), shooter_ref, world.time), max(lands_in, 0) + NPC_BARK_DODGE_BEAT)
+
+/datum/component/ranged_evade/proc/confirm_dodge(datum/weakref/shooter_ref, stepped_at)
+	var/mob/living/source = parent
+	var/hit_at = source.ai_controller?.blackboard["bb_last_ranged_hit_time"]
+	if(hit_at && hit_at >= stepped_at)
+		return
+	SEND_SIGNAL(source, COMSIG_LIVING_NPC_BARK, NPC_BARK_DODGED_SHOT, shooter_ref.resolve())
+
+/datum/component/ranged_evade/proc/windup_bark(mob/living/shooter)
+	var/datum/action/cooldown/spell/spell = shooter.channeling_spell
+	if(!spell)
+		return NPC_BARK_SAW_ARCHER
+	if(ispath(spell.associated_skill, /datum/skill/magic/holy))
+		return NPC_BARK_SAW_PRIEST
+	return NPC_BARK_SAW_CASTER
 
 /datum/component/ranged_evade/proc/evade_step(mob/living/source, turf/destination, atom/threat, lockout, face_back = TRUE)
 	var/step_delay = source.npc_walk_step(destination)
@@ -241,17 +264,43 @@
 	var/blocker = body_blocker(source)
 	if(blocker)
 		return blocker
+	blocker = perception_blocker(source, shooter)
+	if(blocker)
+		return blocker
+	if(!is_enemy(source, shooter))
+		return "not an enemy"
+	return melee_blocker(source)
+
+/datum/component/ranged_evade/proc/action_blocker(mob/living/source, mob/living/shooter)
+	var/blocker = body_blocker(source)
+	if(blocker)
+		return blocker
+	if(!is_enemy(source, shooter))
+		return "not an enemy"
+	return melee_blocker(source)
+
+/datum/component/ranged_evade/proc/perception_blocker(mob/living/source, mob/living/shooter)
+	if(!source.ai_controller || source.client || source.stat != CONSCIOUS)
+		return "inactive"
 	if(shooter == source)
 		return "self"
 	if(shooter.InCone(source, turn(source.dir, 180)) || !can_see(source, shooter, RANGED_EVADE_NOTICE_RANGE))
 		return "out of sight"
 	if(!source.npc_detect_sneak(shooter))
 		return "shooter hidden"
+	return null
+
+/datum/component/ranged_evade/proc/is_enemy(mob/living/source, mob/living/shooter)
 	var/datum/ai_controller/controller = source.ai_controller
-	var/atom/current_target = controller.blackboard[BB_BASIC_MOB_CURRENT_TARGET]
 	var/list/aggro_table = controller.blackboard[BB_MOB_AGGRO_TABLE]
-	if(shooter != current_target && !(aggro_table && aggro_table[shooter]))
-		return "not an enemy"
+	return shooter == controller.blackboard[BB_BASIC_MOB_CURRENT_TARGET] || (aggro_table && aggro_table[shooter])
+
+/datum/component/ranged_evade/proc/is_hostile(mob/living/source, mob/living/shooter)
+	var/datum/targetting_datum/targetting = source.ai_controller.blackboard[BB_TARGETTING_DATUM]
+	return targetting?.can_attack(source, shooter)
+
+/datum/component/ranged_evade/proc/melee_blocker(mob/living/source)
+	var/atom/current_target = source.ai_controller.blackboard[BB_BASIC_MOB_CURRENT_TARGET]
 	if(current_target && source.Adjacent(current_target))
 		return "in melee"
 	return null

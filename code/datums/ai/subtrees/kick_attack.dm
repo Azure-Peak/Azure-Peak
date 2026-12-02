@@ -182,6 +182,7 @@
 	// Set up kick intent
 	var/old_mmb = pawn.mmb_intent
 	pawn.mmb_intent = new INTENT_KICK(pawn)
+	SEND_SIGNAL(pawn, COMSIG_LIVING_NPC_BARK, NPC_BARK_KICK, target)
 	pawn.try_kick(kick_turf)
 	QDEL_NULL(pawn.mmb_intent)
 	pawn.mmb_intent = old_mmb
