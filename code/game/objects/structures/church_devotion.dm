@@ -59,6 +59,7 @@ GLOBAL_LIST_INIT(church_relic_colors, list(
 	var/id
 	var/name
 	var/description
+	var/selection_message
 	var/list/upgrade_types = list()
 	var/list/upgrades = list()
 	var/list/groups = list()
@@ -80,6 +81,7 @@ GLOBAL_LIST_INIT(church_relic_colors, list(
 	id = "undivided"
 	name = "The Ten Undivided"
 	description = "Embrace the Ten Undivided and the Holy See's vision of a united faith under one banner. Unity will bring the church together as one. Receive additional support from the Holy See and boons for the pantheon as a whole."
+	selection_message = "The Church embraces the Ten Undivided. Under the Holy See's banner, the faithful shall stand together as one, in unity."
 	upgrade_types = list(
 		/datum/church_devotion_upgrade/voice_heavens,
 		/datum/church_devotion_upgrade/requisitions,
@@ -101,6 +103,7 @@ GLOBAL_LIST_INIT(church_relic_colors, list(
 	id = "fragmented"
 	name = "The Old Ways"
 	description = "Reject the Holy See's political ambitions and its doctrine of unity, instead clinging to the old ways of the pantheon fragmented in ten. Support from Grenzelhoft wavers, but the influence of each patron grows stronger."
+	selection_message = "The Church embraces the Old Ways. The Ten shall be honored each in their own right, and the strength of every patron shall flourish."
 	groups = list(
 		"astrata" = "Astrata",
 		"noc" = "Noc",
@@ -433,6 +436,12 @@ GLOBAL_LIST_INIT(church_relic_colors, list(
 		to_chat(user, span_warning("That path cannot be chosen. The Church's choice is permanent."))
 		return FALSE
 	selected_path = path
+	if(path.selection_message)
+		var/list/recipients = list()
+		for(var/mob/living/carbon/human/member in GLOB.human_list)
+			if(is_church_member(member))
+				recipients += member
+		notify_church_upgrade(recipients, path.selection_message)
 	return TRUE
 
 /datum/church_devotion/proc/purchase(upgrade_id, mob/user)
