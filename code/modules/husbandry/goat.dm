@@ -59,12 +59,12 @@
 						/obj/item/reagent_containers/food/snacks/fat = 2,
 						/obj/item/natural/hide = 1,
 						/obj/item/natural/fur/goat = 1,
-						/obj/item/natural/bundle/bone/full = 1, /obj/item/alch/sinew = 4, /obj/item/alch/bone = 1, /obj/item/alch/viscera = 2)
+						/obj/item/natural/bone = 2, /obj/item/alch/sinew = 4, /obj/item/alch/bone = 1, /obj/item/alch/viscera = 2)
 	perfect_butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 4,
 						/obj/item/reagent_containers/food/snacks/fat = 2,
 						/obj/item/natural/hide = 2,
 						/obj/item/natural/fur/goat = 1,
-						/obj/item/natural/bundle/bone/full = 1, /obj/item/alch/sinew = 4, /obj/item/alch/bone = 1, /obj/item/alch/viscera = 2)
+						/obj/item/natural/bone = 2, /obj/item/alch/sinew = 4, /obj/item/alch/bone = 1, /obj/item/alch/viscera = 2)
 	head_butcher = /obj/item/natural/head/goat
 	base_intents = list(/datum/intent/simple/headbutt)
 	health = 80
@@ -208,12 +208,12 @@
 						/obj/item/reagent_containers/food/snacks/fat = 2,
 						/obj/item/natural/hide = 1,
 						/obj/item/natural/fur/goat = 1,
-						/obj/item/natural/bundle/bone/full = 1, /obj/item/alch/sinew = 4, /obj/item/alch/bone = 1, /obj/item/alch/viscera = 2)
+						/obj/item/natural/bone = 2, /obj/item/alch/sinew = 4, /obj/item/alch/bone = 1, /obj/item/alch/viscera = 2)
 	perfect_butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 4,
 						/obj/item/reagent_containers/food/snacks/fat = 2,
 						/obj/item/natural/hide = 2,
 						/obj/item/natural/fur/goat = 1,
-						/obj/item/natural/bundle/bone/full = 1, /obj/item/alch/sinew = 4, /obj/item/alch/bone = 1, /obj/item/alch/viscera = 2)
+						/obj/item/natural/bone = 2, /obj/item/alch/sinew = 4, /obj/item/alch/bone = 1, /obj/item/alch/viscera = 2)
 	head_butcher = /obj/item/natural/head/goat
 	faction = list(FACTION_GOATS)
 	mob_biotypes = MOB_ORGANIC|MOB_BEAST

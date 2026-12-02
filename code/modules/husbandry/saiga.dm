@@ -23,14 +23,14 @@
 	animal_species = /mob/living/simple_animal/hostile/retaliate/rogue/saiga/saigabuck
 	botched_butcher_results = list(
 								/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 1,
-								/obj/item/natural/bone = 4,
+								/obj/item/natural/bone = 2,
 								/obj/item/alch/sinew = 1,
 								)
 	butcher_results = list(
 						/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 2,
 						/obj/item/reagent_containers/food/snacks/fat = 1,
 						/obj/item/natural/hide = 2,
-						/obj/item/natural/bundle/bone/full = 1,
+						/obj/item/natural/bone = 2,
 						/obj/item/alch/sinew = 3,
 						/obj/item/alch/bone = 1,
 						/obj/item/alch/viscera = 2
@@ -38,7 +38,7 @@
 	perfect_butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 3,
 						/obj/item/reagent_containers/food/snacks/fat = 2,
 						/obj/item/natural/hide = 4,
-						/obj/item/natural/bundle/bone/full = 1,
+						/obj/item/natural/bone = 2,
 						/obj/item/alch/sinew = 3,
 						/obj/item/alch/bone = 1,
 						/obj/item/alch/viscera = 2)
@@ -89,7 +89,7 @@
 	animal_species = null
 	butcher_results = list(
 					/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 1,
-					/obj/item/natural/bone = 3,
+					/obj/item/natural/bone = 1,
 					)
 	health = SAIGA_CALF_HEALTH
 	pass_flags = PASSTABLE | PASSMOB
@@ -143,7 +143,7 @@
 	animal_species = null
 	butcher_results = list(
 					/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 1,
-					/obj/item/natural/bone = 3,
+					/obj/item/natural/bone = 1,
 					)
 	health = 20
 	maxHealth = 20
@@ -221,7 +221,7 @@
 	icon_dead = "saigaboy_dead"
 	icon_gib = "saigaboy_gib"
 	animal_species = null
-	butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 1, /obj/item/natural/bone = 3)
+	butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 1, /obj/item/natural/bone = 1)
 	base_intents = list(/datum/intent/simple/headbutt/saiga)
 	health = 20
 	maxHealth = 20

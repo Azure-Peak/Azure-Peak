@@ -19,7 +19,7 @@
 	butcher_results = list(/obj/item/reagent_containers/food/snacks/fat = 1,
 		/obj/item/reagent_containers/food/snacks/rogue/meat/poultry = 1,
 		/obj/item/natural/feather = 1,
-		/obj/item/natural/bone = 2,
+		/obj/item/natural/bone = 1,
 		/obj/item/alch/sinew = 1,
 		/obj/item/alch/bone = 1,
 		/obj/item/alch/viscera = 1)
@@ -27,7 +27,7 @@
 		/obj/item/reagent_containers/food/snacks/fat = 2,
 		/obj/item/reagent_containers/food/snacks/rogue/meat/poultry = 2,
 		/obj/item/natural/feather = 2,
-		/obj/item/natural/bone = 2,
+		/obj/item/natural/bone = 1,
 		/obj/item/alch/sinew = 1,
 		/obj/item/alch/bone = 1,
 		/obj/item/alch/viscera = 1

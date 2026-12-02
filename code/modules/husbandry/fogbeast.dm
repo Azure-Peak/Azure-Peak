@@ -21,7 +21,7 @@ GLOBAL_LIST_INIT(valid_fogbeast_colors, list("White" = COLOR_WHITE, "Gray" = COL
 		/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 4,
 		/obj/item/reagent_containers/food/snacks/fat = 2,
 		/obj/item/natural/hide = 4,
-		/obj/item/natural/bundle/bone/full = 1
+		/obj/item/natural/bone = 2
 	)
 	base_intents = list(/datum/intent/simple/fogbeast)
 	animal_species = /mob/living/simple_animal/hostile/retaliate/rogue/fogbeast/male
@@ -176,7 +176,7 @@ GLOBAL_LIST_INIT(valid_fogbeast_colors, list("White" = COLOR_WHITE, "Gray" = COL
 	animal_species = null
 	emote_see = list("looks around.", "chews some leaves.", "neighs", "hops about playfully")
 	animal_species = null
-	butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 1, /obj/item/natural/bone = 3)
+	butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 1, /obj/item/natural/bone = 1)
 	health = 20
 	maxHealth = 20
 	pass_flags = PASSTABLE | PASSMOB
