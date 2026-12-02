@@ -339,7 +339,7 @@
 		update_icon()
 		return
 	var/datum/component/domestic_animal/domestic = GetComponent(/datum/component/domestic_animal)
-	if(domestic && !stat && !user.get_active_held_item() && domestic.choose_active_job(user))
+	if(domestic && !stat && !user.get_active_held_item() && domestic.open_menu(user))
 		return
 	return ..()
 
@@ -560,7 +560,7 @@
 
 	var/list/fattened_bonus
 	var/datum/component/domestic_animal/domestic = GetComponent(/datum/component/domestic_animal)
-	if(domestic?.fattened)
+	if(domestic?.fattened_count)
 		fattened_bonus = domestic.profile.fattened_butcher_bonus
 
 	var/rotstuff = FALSE
@@ -819,7 +819,7 @@
 
 /mob/living/simple_animal/proc/breeding_blocker()
 	if(gender != FEMALE || stat || !childtype || !animal_species || !SSticker.IsRoundInProgress())
-		return "can't breed"
+		return "breeding is not possible"
 	var/children = 0
 	var/has_partner = FALSE
 	for(var/mob/M in view(7, src))
@@ -830,9 +830,9 @@
 		else if(istype(M, animal_species) && !M.ckey && M.gender == MALE && !(M.flags_1 & HOLOGRAM_1))
 			has_partner = TRUE
 	if(children >= LIVESTOCK_MAX_YOUNG_NEARBY)
-		return "has too many young nearby"
+		return "there are too many young nearby"
 	if(!has_partner)
-		return "needs a mate nearby"
+		return "there is no mate nearby"
 	return null
 
 /mob/living/simple_animal/proc/give_birth()
@@ -849,7 +849,7 @@
 	if(tame)
 		adult.tame = TRUE
 	qdel(src)
-	return TRUE
+	return adult
 
 /mob/living/simple_animal/canUseTopic(atom/movable/M, be_close=FALSE, no_dexterity=FALSE, no_tk=FALSE)
 	if(incapacitated())

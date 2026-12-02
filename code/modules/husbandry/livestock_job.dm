@@ -4,10 +4,14 @@ GLOBAL_LIST_INIT(livestock_jobs, init_subtypes_w_path_keys(/datum/livestock_job,
 	var/name
 	var/is_active = FALSE
 	var/active_text
+	var/active_text_herd
 	var/obj/item/menu_item
 
 /datum/livestock_job/proc/is_eligible(datum/component/domestic_animal/animal)
 	return TRUE
+
+/datum/livestock_job/proc/count_for(datum/component/domestic_animal/animal)
+	return animal.count
 
 /datum/livestock_job/proc/can_start(datum/component/domestic_animal/animal)
 	return TRUE
@@ -22,11 +26,11 @@ GLOBAL_LIST_INIT(livestock_jobs, init_subtypes_w_path_keys(/datum/livestock_job,
 	return image(icon = initial(menu_item.icon), icon_state = initial(menu_item.icon_state))
 
 /datum/livestock_job/proc/active_examine(datum/component/domestic_animal/animal)
-	var/mob/living/simple_animal/pawn = animal.parent
+	var/text = animal.count > 1 ? active_text_herd : active_text
 	var/blocked = animal.current_job != src ? blocked_text(animal) : null
 	if(blocked)
-		return "[pawn.p_theyre(TRUE)] [active_text], but [blocked]."
-	return "[pawn.p_theyre(TRUE)] [active_text]."
+		return "[animal.theyre()] [text], but [blocked]."
+	return "[animal.theyre()] [text]."
 
 /datum/livestock_job/grow
 
@@ -36,12 +40,18 @@ GLOBAL_LIST_INIT(livestock_jobs, init_subtypes_w_path_keys(/datum/livestock_job,
 
 /datum/livestock_job/grow/complete(datum/component/domestic_animal/animal)
 	var/mob/living/simple_animal/pawn = animal.parent
-	return pawn.grow_up()
+	var/mob/living/simple_animal/adult = pawn.grow_up()
+	if(!adult)
+		return FALSE
+	var/datum/component/domestic_animal/grown = adult.GetComponent(/datum/component/domestic_animal)
+	grown?.join_nearby_herd()
+	return TRUE
 
 /datum/livestock_job/reproduce
 	name = "Breed"
 	is_active = TRUE
 	active_text = "a breeder"
+	active_text_herd = "breeders"
 
 /datum/livestock_job/reproduce/is_eligible(datum/component/domestic_animal/animal)
 	var/mob/living/simple_animal/pawn = animal.parent
@@ -53,12 +63,15 @@ GLOBAL_LIST_INIT(livestock_jobs, init_subtypes_w_path_keys(/datum/livestock_job,
 
 /datum/livestock_job/reproduce/complete(datum/component/domestic_animal/animal)
 	var/mob/living/simple_animal/pawn = animal.parent
-	return !!pawn.give_birth()
+	var/room = animal.profile.max_population - GLOB.livestock_counts[animal.profile.type]
+	for(var/i in 1 to min(animal.job_counts, room))
+		pawn.give_birth()
+	return TRUE
 
 /datum/livestock_job/reproduce/blocked_text(datum/component/domestic_animal/animal)
 	var/mob/living/simple_animal/pawn = animal.parent
 	if(animal.population_full())
-		return "there are too many of [pawn.p_their()] kind"
+		return "there are too many of [animal.their()] kind"
 	return pawn.breeding_blocker()
 
 /datum/livestock_job/reproduce/menu_image(datum/component/domestic_animal/animal)
@@ -69,6 +82,7 @@ GLOBAL_LIST_INIT(livestock_jobs, init_subtypes_w_path_keys(/datum/livestock_job,
 /datum/livestock_job/reproduce/lay_eggs
 	name = "Lay"
 	active_text = "a layer"
+	active_text_herd = "layers"
 	menu_item = /obj/item/reagent_containers/food/snacks/rogue/egg
 
 /datum/livestock_job/reproduce/lay_eggs/is_eligible(datum/component/domestic_animal/animal)
@@ -82,7 +96,7 @@ GLOBAL_LIST_INIT(livestock_jobs, init_subtypes_w_path_keys(/datum/livestock_job,
 	var/mob/living/simple_animal/hostile/retaliate/rogue/chicken/hen = animal.parent
 	if(!isturf(hen.loc) || !(locate(/obj/structure/fluff/nest) in hen.loc))
 		return FALSE
-	hen.lay_eggs(animal.profile.eggs_per_lay, !animal.population_full() && hen.has_rooster_nearby())
+	hen.lay_eggs(animal.profile.eggs_per_lay * animal.job_counts, !animal.population_full() && hen.has_rooster_nearby())
 	return TRUE
 
 /datum/livestock_job/reproduce/lay_eggs/blocked_text(datum/component/domestic_animal/animal)
@@ -109,7 +123,7 @@ GLOBAL_LIST_INIT(livestock_jobs, init_subtypes_w_path_keys(/datum/livestock_job,
 
 /datum/livestock_job/produce/complete(datum/component/domestic_animal/animal)
 	var/output = animal.profile.produce_output
-	var/amount = animal.profile.produce_amount
+	var/amount = animal.profile.produce_amount * animal.job_counts
 	if(ispath(output, /datum/reagent))
 		if(animal.udder)
 			animal.udder.reagents.add_reagent(output, amount)
@@ -124,18 +138,19 @@ GLOBAL_LIST_INIT(livestock_jobs, init_subtypes_w_path_keys(/datum/livestock_job,
 /datum/livestock_job/produce/blocked_text(datum/component/domestic_animal/animal)
 	if(!animal.udder || animal.udder.reagents.total_volume < animal.udder.reagents.maximum_volume)
 		return null
-	var/mob/living/simple_animal/pawn = animal.parent
-	return "[pawn.p_their()] udder is full"
+	return "[animal.their()] udder is full"
 
 /datum/livestock_job/produce/milk
 	name = "Milk"
 	active_text = "in milk"
+	active_text_herd = "in milk"
 	menu_item = /obj/item/reagent_containers/glass/bucket
 
 /datum/livestock_job/fatten
 	name = "Fatten"
 	is_active = TRUE
 	active_text = "being fattened"
+	active_text_herd = "being fattened"
 	menu_item = /obj/item/reagent_containers/food/snacks/rogue/meat/steak
 
 /datum/livestock_job/fatten/is_eligible(datum/component/domestic_animal/animal)
@@ -143,15 +158,18 @@ GLOBAL_LIST_INIT(livestock_jobs, init_subtypes_w_path_keys(/datum/livestock_job,
 	return !pawn.adult_growth
 
 /datum/livestock_job/fatten/active_examine(datum/component/domestic_animal/animal)
-	if(animal.fattened)
+	if(animal.fattened_count >= animal.count)
 		return null
 	return ..()
 
 /datum/livestock_job/fatten/can_start(datum/component/domestic_animal/animal)
-	return !animal.fattened
+	return animal.fattened_count < animal.count
+
+/datum/livestock_job/fatten/count_for(datum/component/domestic_animal/animal)
+	return animal.count - animal.fattened_count
 
 /datum/livestock_job/fatten/complete(datum/component/domestic_animal/animal)
-	animal.fattened = TRUE
+	animal.fattened_count = min(animal.count, animal.fattened_count + animal.job_counts)
 	return TRUE
 
 /datum/livestock_job/idle

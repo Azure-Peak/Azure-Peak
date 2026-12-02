@@ -3,6 +3,8 @@ GLOBAL_LIST_INIT(livestock_profiles, init_subtypes_w_path_keys(/datum/livestock_
 /datum/livestock_profile
 	var/max_food_unit = 1
 	var/max_population = 20
+	var/max_herd_size = 1
+	var/herd_word = "herd"
 	var/list/jobs
 	var/female_default_job
 	var/male_default_job
@@ -15,6 +17,7 @@ GLOBAL_LIST_INIT(livestock_profiles, init_subtypes_w_path_keys(/datum/livestock_
 /datum/livestock_profile/cattle
 	max_food_unit = CATTLE_MAX_FOOD_UNIT
 	max_population = CATTLE_MAX_POPULATION
+	max_herd_size = CATTLE_MAX_HERD_SIZE
 	female_default_job = /datum/livestock_job/reproduce
 	male_default_job = /datum/livestock_job/fatten
 	jobs = list(
@@ -33,6 +36,7 @@ GLOBAL_LIST_INIT(livestock_profiles, init_subtypes_w_path_keys(/datum/livestock_
 /datum/livestock_profile/goat
 	max_food_unit = GOAT_MAX_FOOD_UNIT
 	max_population = GOAT_MAX_POPULATION
+	max_herd_size = GOAT_MAX_HERD_SIZE
 	female_default_job = /datum/livestock_job/reproduce
 	male_default_job = /datum/livestock_job/fatten
 	jobs = list(
@@ -52,6 +56,7 @@ GLOBAL_LIST_INIT(livestock_profiles, init_subtypes_w_path_keys(/datum/livestock_
 /datum/livestock_profile/swine
 	max_food_unit = SWINE_MAX_FOOD_UNIT
 	max_population = SWINE_MAX_POPULATION
+	max_herd_size = SWINE_MAX_HERD_SIZE
 	female_default_job = /datum/livestock_job/reproduce
 	male_default_job = /datum/livestock_job/fatten
 	jobs = list(
@@ -68,6 +73,8 @@ GLOBAL_LIST_INIT(livestock_profiles, init_subtypes_w_path_keys(/datum/livestock_
 /datum/livestock_profile/chicken
 	max_food_unit = CHICKEN_MAX_FOOD_UNIT
 	max_population = CHICKEN_MAX_POPULATION
+	max_herd_size = CHICKEN_MAX_HERD_SIZE
+	herd_word = "flock"
 	female_default_job = /datum/livestock_job/reproduce/lay_eggs
 	male_default_job = /datum/livestock_job/fatten
 	jobs = list(
@@ -85,6 +92,7 @@ GLOBAL_LIST_INIT(livestock_profiles, init_subtypes_w_path_keys(/datum/livestock_
 /datum/livestock_profile/saiga
 	max_food_unit = SAIGA_MAX_FOOD_UNIT
 	max_population = SAIGA_MAX_POPULATION
+	max_herd_size = SAIGA_MAX_HERD_SIZE
 	female_default_job = /datum/livestock_job/reproduce
 	jobs = list(
 		/datum/livestock_job/grow = list(SAIGA_GROW_FOOD, SAIGA_GROW_TIME),
@@ -94,6 +102,7 @@ GLOBAL_LIST_INIT(livestock_profiles, init_subtypes_w_path_keys(/datum/livestock_
 /datum/livestock_profile/fogbeast
 	max_food_unit = FOGBEAST_MAX_FOOD_UNIT
 	max_population = FOGBEAST_MAX_POPULATION
+	max_herd_size = FOGBEAST_MAX_HERD_SIZE
 	female_default_job = /datum/livestock_job/reproduce
 	jobs = list(
 		/datum/livestock_job/grow = list(FOGBEAST_GROW_FOOD, FOGBEAST_GROW_TIME),

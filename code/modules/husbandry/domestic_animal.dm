@@ -21,8 +21,13 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	/// How long has the animal been starving / not received food for idlw, making them potential lose "finished"
 	var/hungry_since = 0
 	/// Whether an animal is fattened, if it is possible for them to be finished. It is the step needed for certain adult animal to yield a profitable yield of product on slaughter
-	var/fattened = FALSE
+	var/fattened_count = 0
 	var/obj/item/udder/udder
+	var/count = 1
+	/// How many in the current herd the job was paid for when it started. This way we don't get free / unexpected birth or produce fatten etc. when herd size changes mid job. However, for simplification sake we do not track the jobs timer individually on each herd animal
+	var/job_counts = 1
+	var/base_name
+	var/list/herd_visuals
 
 /datum/component/domestic_animal/Initialize(profile_type)
 	if(!isanimal(parent))
@@ -35,13 +40,18 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	jobs = profile.jobs
 	active_job = default_job()
 	var/mob/living/simple_animal/pawn = parent
+	base_name = pawn.name
 	if(ispath(profile.produce_output, /datum/reagent) && pawn.gender == FEMALE && !pawn.adult_growth)
 		udder = new(null, profile.produce_output)
 
 /datum/component/domestic_animal/Destroy(force, silent)
 	if(profile)
-		GLOB.livestock_counts[profile.type] = max(GLOB.livestock_counts[profile.type] - 1, 0)
+		GLOB.livestock_counts[profile.type] = max(GLOB.livestock_counts[profile.type] - count, 0)
 	QDEL_NULL(udder)
+	if(length(herd_visuals))
+		var/atom/movable/pawn = parent
+		pawn.vis_contents -= herd_visuals
+		QDEL_LIST(herd_visuals)
 	return ..()
 
 /datum/component/domestic_animal/RegisterWithParent()
@@ -136,23 +146,126 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 		if(job.is_active && job.is_eligible(src))
 			. += job
 
-/datum/component/domestic_animal/proc/choose_active_job(mob/user)
+/datum/component/domestic_animal/proc/open_menu(mob/user)
+	var/mob/living/simple_animal/pawn = parent
 	var/list/options = available_active_jobs()
-	if(!length(options))
+	var/can_gather = length(gatherable_nearby())
+	if(!length(options) && !can_gather)
 		return FALSE
 	var/list/choices = list()
 	for(var/datum/livestock_job/job as anything in options)
 		choices[job.name] = job.menu_image(src)
+	if(can_gather)
+		choices["Gather"] = image(icon = pawn.icon, icon_state = pawn.icon_living)
 	var/choice = show_radial_menu(user, parent, choices, require_near = TRUE, tooltips = TRUE)
 	if(!choice || QDELETED(parent))
+		return TRUE
+	if(choice == "Gather")
+		gather(user)
 		return TRUE
 	for(var/datum/livestock_job/job as anything in options)
 		if(job.name != choice)
 			continue
 		set_active_job(job.type)
-		to_chat(user, span_notice("\The [parent] is now [job.active_text]."))
+		to_chat(user, span_notice("\The [parent] [count > 1 ? "are" : "is"] now [count > 1 ? job.active_text_herd : job.active_text]."))
 		break
 	return TRUE
+
+/datum/component/domestic_animal/proc/theyre()
+	var/mob/living/simple_animal/pawn = parent
+	return pawn.p_theyre(TRUE, count > 1 ? PLURAL : null)
+
+/datum/component/domestic_animal/proc/their()
+	var/mob/living/simple_animal/pawn = parent
+	return pawn.p_their(FALSE, count > 1 ? PLURAL : null)
+
+/datum/component/domestic_animal/proc/can_gather_with(datum/component/domestic_animal/other)
+	if(other == src || other.profile != profile || count + other.count > profile.max_herd_size)
+		return FALSE
+	var/mob/living/simple_animal/pawn = parent
+	var/mob/living/simple_animal/other_pawn = other.parent
+	if(other_pawn.gender != pawn.gender || other_pawn.stat || other_pawn.adult_growth || other_pawn.client)
+		return FALSE
+	return !other_pawn.buckled && !other_pawn.has_buckled_mobs() && !other_pawn.ssaddle && !other_pawn.bbarding && !other_pawn.ccaparison
+
+/datum/component/domestic_animal/proc/can_lead_herd()
+	var/mob/living/simple_animal/pawn = parent
+	if(profile.max_herd_size <= 1 || pawn.stat || pawn.adult_growth || pawn.client)
+		return FALSE
+	return !pawn.has_buckled_mobs() && !pawn.ssaddle && !pawn.bbarding && !pawn.ccaparison
+
+/datum/component/domestic_animal/proc/gatherable_nearby()
+	. = list()
+	if(!can_lead_herd())
+		return
+	for(var/mob/living/simple_animal/other_pawn in range(1, parent))
+		var/datum/component/domestic_animal/other = other_pawn.GetComponent(/datum/component/domestic_animal)
+		if(other && can_gather_with(other))
+			. += other
+
+/datum/component/domestic_animal/proc/join_nearby_herd()
+	var/datum/component/domestic_animal/best
+	for(var/mob/living/simple_animal/other_pawn in view(LIVESTOCK_HERD_JOIN_RANGE, parent))
+		var/datum/component/domestic_animal/other = other_pawn.GetComponent(/datum/component/domestic_animal)
+		if(!other || !other.can_lead_herd() || !other.can_gather_with(src))
+			continue
+		if(!best || other.count > best.count)
+			best = other
+	best?.absorb(src)
+
+/datum/component/domestic_animal/proc/gather(mob/user)
+	var/mob/living/simple_animal/pawn = parent
+	var/gathered = FALSE
+	for(var/datum/component/domestic_animal/other as anything in gatherable_nearby())
+		if(QDELETED(other) || !can_gather_with(other))
+			continue
+		absorb(other)
+		gathered = TRUE
+	if(gathered)
+		user.visible_message(span_notice("[user] gathers the animals into \the [pawn]."), span_notice("I gather the animals into \the [pawn]."))
+
+/datum/component/domestic_animal/proc/absorb(datum/component/domestic_animal/other)
+	var/mob/living/simple_animal/pawn = parent
+	var/mob/living/simple_animal/other_pawn = other.parent
+	var/damage_taken = other_pawn.maxHealth - other_pawn.health
+	GLOB.livestock_counts[profile.type] += other.count
+	count += other.count
+	food_unit += other.food_unit
+	fattened_count += other.fattened_count
+	update_herd()
+	if(udder && other.udder)
+		other.udder.reagents.trans_to(udder, other.udder.reagents.total_volume)
+	if(damage_taken > 0)
+		pawn.adjustHealth(damage_taken, forced = TRUE)
+	qdel(other_pawn)
+
+/datum/component/domestic_animal/proc/update_herd()
+	var/mob/living/simple_animal/pawn = parent
+	max_food_unit = profile.max_food_unit * count
+	food_unit = min(food_unit, max_food_unit)
+	pawn.maxHealth = initial(pawn.maxHealth) * count
+	pawn.updatehealth()
+	if(udder)
+		udder.reagents.maximum_volume = LIVESTOCK_UDDER_VOLUME * count
+	if(count > 1)
+		pawn.name = "[profile.herd_word] of [count] [base_name]s"
+		pawn.can_buckle = FALSE
+		pawn.can_saddle = FALSE
+	update_herd_visuals()
+
+/datum/component/domestic_animal/proc/update_herd_visuals()
+	var/static/list/herd_offsets = list(list(-8, 6), list(8, 6), list(0, 10))
+	var/atom/movable/pawn = parent
+	var/wanted = min(count, LIVESTOCK_HERD_MAX_SHOWN) - 1
+	LAZYINITLIST(herd_visuals)
+	while(length(herd_visuals) < wanted && length(herd_visuals) < length(herd_offsets))
+		var/obj/effect/overlay/vis/member = new
+		member.vis_flags = VIS_INHERIT_ICON | VIS_INHERIT_ICON_STATE | VIS_INHERIT_DIR | VIS_INHERIT_ID | VIS_INHERIT_PLANE | VIS_INHERIT_LAYER | VIS_UNDERLAY
+		var/list/offset = herd_offsets[length(herd_visuals) + 1]
+		member.pixel_x = offset[1]
+		member.pixel_y = offset[2]
+		herd_visuals += member
+		pawn.vis_contents += member
 
 /datum/component/domestic_animal/proc/set_active_job(job_type)
 	active_job = job_type
@@ -161,10 +274,12 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 		pick_job()
 
 /datum/component/domestic_animal/proc/start_job()
-	var/cost = job_food(current_job)
+	var/working = current_job.count_for(src)
+	var/cost = job_food(current_job) * working
 	if(food_unit < cost)
 		return FALSE
 	food_unit -= cost
+	job_counts = working
 	job_ends_at = world.time + job_time(current_job)
 	hungry_since = 0
 	return TRUE
@@ -180,13 +295,15 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 		hungry_since = world.time
 		return
 	if(world.time - hungry_since >= LIVESTOCK_STARVING_LOSE_FATTENED)
-		fattened = FALSE
+		fattened_count = 0
 
 /datum/component/domestic_animal/proc/on_examine(datum/source, mob/user, list/examine_list)
 	SIGNAL_HANDLER
 	var/mob/living/simple_animal/pawn = parent
-	if(fattened)
-		examine_list += span_info("[pawn.p_theyre(TRUE)] well fattened.")
+	if(fattened_count >= count)
+		examine_list += span_info("[theyre()] well fattened.")
+	else if(fattened_count)
+		examine_list += span_info("[fattened_count] of them [fattened_count > 1 ? "are" : "is"] well fattened.")
 	if(pawn.stat == DEAD)
 		return
 	if(active_job in jobs)
@@ -197,6 +314,6 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	if(!hungry_since)
 		return
 	if(world.time - hungry_since >= LIVESTOCK_STARVING_AFTER)
-		examine_list += span_warning("[pawn.p_theyre(TRUE)] starving.")
+		examine_list += span_warning("[theyre()] starving.")
 	else
-		examine_list += span_warning("[pawn.p_theyre(TRUE)] hungry.")
+		examine_list += span_warning("[theyre()] hungry.")

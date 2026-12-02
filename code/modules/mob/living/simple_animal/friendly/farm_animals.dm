@@ -6,7 +6,7 @@
 /obj/item/udder/Initialize(mapload, produce_reagent)
 	if(produce_reagent)
 		reagent_type = produce_reagent
-	create_reagents(100)
+	create_reagents(LIVESTOCK_UDDER_VOLUME)
 	reagents.add_reagent(reagent_type, rand(0,20))
 	. = ..()
 
