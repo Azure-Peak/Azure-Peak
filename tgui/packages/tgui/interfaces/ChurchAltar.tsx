@@ -169,7 +169,7 @@ export const ChurchAltar = () => {
               style={tabStyle(tab === 'history')}
               onClick={() => setTab('history')}
             >
-              Favor Ledger
+              Book of Merit
             </button>
           </div>
           {tab === 'offerings' ? (
@@ -854,7 +854,9 @@ export const ChurchAltar = () => {
                   margin: 12,
                 }}
               >
-                Recent divine favor gains, newest first.
+                A record of deeds that have earned the favor of the divine.
+                <br />
+                Listed from most to least recent.
               </div>
               {!data.favor_history.length ? (
                 <div
