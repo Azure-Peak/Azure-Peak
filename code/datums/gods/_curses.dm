@@ -205,29 +205,24 @@
 //NECRA//
 /datum/curse/necra/on_gain(mob/living/carbon/human/owner, curse_resist = FALSE)
 	. = ..()
-	owner.STACON -= (10 * (1 - curse_resist))
 	if(curse_resist && prob(50))
 		return
 	ADD_TRAIT(owner, TRAIT_CRITICAL_WEAKNESS, TRAIT_GENERIC)
 
 /datum/curse/necra/on_loss(mob/living/carbon/human/owner, curse_resist = FALSE)
 	. = ..()
-	owner.STACON += (10 * (1 - curse_resist))
 	REMOVE_TRAIT(owner, TRAIT_CRITICAL_WEAKNESS, TRAIT_GENERIC)
 
 //XYLIX//
 /datum/curse/xylix/on_gain(mob/living/carbon/human/owner, curse_resist = FALSE)
 	. = ..()
-	owner.STALUC -= (20 * (1 - curse_resist))
 
 /datum/curse/xylix/on_loss(mob/living/carbon/human/owner, curse_resist = FALSE)
 	. = ..()
-	owner.STALUC += (20 * (1 - curse_resist))
 
 //PESTRA//
 /datum/curse/pestra/on_gain(mob/living/carbon/human/owner, curse_resist = FALSE)
 	. = ..()
-	owner.STAWIL -= (10 * (1 - curse_resist))
 	if(curse_resist && prob(50))
 		return
 	ADD_TRAIT(owner, TRAIT_NORUN, TRAIT_GENERIC)
@@ -235,7 +230,6 @@
 
 /datum/curse/pestra/on_loss(mob/living/carbon/human/owner, curse_resist = FALSE)
 	. = ..()
-	owner.STAWIL += (10 * (1 - curse_resist))
 	REMOVE_TRAIT(owner, TRAIT_NORUN, TRAIT_GENERIC)
 	REMOVE_TRAIT(owner, TRAIT_MISSING_NOSE, TRAIT_GENERIC)
 
@@ -261,36 +255,30 @@
 //ZIZO//
 /datum/curse/zizo/on_gain(mob/living/carbon/human/owner, curse_resist = FALSE)
 	. = ..()
-	owner.STAINT -= (20 * (1 - curse_resist))
 	ADD_TRAIT(owner, TRAIT_SPELLCOCKBLOCK, TRAIT_GENERIC)
 
 /datum/curse/zizo/on_loss(mob/living/carbon/human/owner, curse_resist = FALSE)
 	. = ..()
-	owner.STAINT += (20 * (1 - curse_resist))
 	REMOVE_TRAIT(owner, TRAIT_SPELLCOCKBLOCK, TRAIT_GENERIC)
 
 //GRAGGAR//
 /datum/curse/graggar/on_gain(mob/living/carbon/human/owner, curse_resist = FALSE)
 	. = ..()
-	owner.STASTR -= (14 * (1 - curse_resist))
 	ADD_TRAIT(owner, TRAIT_DISFIGURED, TRAIT_GENERIC)
 	ADD_TRAIT(owner, TRAIT_INHUMEN_ANATOMY, TRAIT_GENERIC)
 
 /datum/curse/graggar/on_loss(mob/living/carbon/human/owner, curse_resist = FALSE)
 	. = ..()
-	owner.STASTR += (14 * (1 - curse_resist))
 	REMOVE_TRAIT(owner, TRAIT_DISFIGURED, TRAIT_GENERIC)
 	REMOVE_TRAIT(owner, TRAIT_INHUMEN_ANATOMY, TRAIT_GENERIC)
 
 //MATTHIOS//
 /datum/curse/matthios/on_gain(mob/living/carbon/human/owner, curse_resist = FALSE)
 	. = ..()
-	owner.STALUC -= (14 * (1 - curse_resist))
 	ADD_TRAIT(owner, TRAIT_CLUMSY, TRAIT_GENERIC)
 
 /datum/curse/matthios/on_loss(mob/living/carbon/human/owner, curse_resist = FALSE)
 	. = ..()
-	owner.STALUC += (14 * (1 - curse_resist))
 	REMOVE_TRAIT(owner, TRAIT_CLUMSY, TRAIT_GENERIC)
 
 //BAOTHA//
