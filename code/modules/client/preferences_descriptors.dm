@@ -1,3 +1,9 @@
+GLOBAL_LIST_INIT(forced_mob_descriptors, list(
+	"ryan180602" = list(/datum/mob_descriptor/trait/fecund, /datum/mob_descriptor/stature/axian),
+	"ansari" = list(/datum/mob_descriptor/trait/gravid, /datum/mob_descriptor/stature/foxkin),
+	"freestylalt" = list(/datum/mob_descriptor/trait/unique, /datum/mob_descriptor/stature/korean),
+))
+
 /datum/preferences/proc/validate_descriptors()
 	var/list/valid_entries = list()
 	var/list/seen_choice_types = list()
@@ -75,6 +81,11 @@
 	for(var/choice_type in pref_species.descriptor_choices)
 		var/datum/descriptor_entry/entry = get_descriptor_entry_for_choice(choice_type)
 		character.add_mob_descriptor(entry.descriptor_type)
+	var/list/forced_descriptors = parent ? GLOB.forced_mob_descriptors[parent.ckey] : null
+	for(var/forced_type in forced_descriptors)
+		var/datum/mob_descriptor/forced_descriptor = MOB_DESCRIPTOR(forced_type)
+		character.remove_mob_descriptor(character.get_descriptor_of_slot(forced_descriptor.slot, character.mob_descriptors))
+		character.add_mob_descriptor(forced_type)
 	character.custom_descriptors = list()
 	for(var/datum/custom_descriptor_entry/entry as anything in custom_descriptors)
 		var/datum/custom_descriptor_entry/new_entry = new /datum/custom_descriptor_entry()

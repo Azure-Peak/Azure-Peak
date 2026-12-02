@@ -334,6 +334,15 @@
 /datum/mob_descriptor/stature/survivor
 	name = "Survivor"
 
+/datum/mob_descriptor/stature/axian
+	name = "Axian"
+
+/datum/mob_descriptor/stature/foxkin
+	name = "Fox-kin"
+
+/datum/mob_descriptor/stature/korean
+	name = "Korean"
+
 /datum/mob_descriptor/stature/custom
 	var/custom_index
 

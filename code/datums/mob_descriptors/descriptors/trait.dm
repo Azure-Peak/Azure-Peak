@@ -304,6 +304,9 @@
 	name = "Vainglorious"
 	prefix = "%ARE%"
 
+/datum/mob_descriptor/trait/unique
+	name = "Unique"
+
 /datum/mob_descriptor/trait/custom
 	var/custom_index
 
