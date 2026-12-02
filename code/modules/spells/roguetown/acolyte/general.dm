@@ -648,6 +648,10 @@
 		to_chat(owner, span_warning("Nothing happens."))
 		return FALSE
 
+	if(istype(src, /datum/action/cooldown/spell/miracle/anastasis/astrata) && !target.mind.church_sunblessed_favor_given)
+		target.mind.church_sunblessed_favor_given = TRUE
+		GLOB.church_favor.earn(25)
+
 	//GET OVER HERE!
 	target.grab_ghost(force = TRUE) // even suicides
 	target.emote("breathgasp")

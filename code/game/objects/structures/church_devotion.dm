@@ -79,7 +79,7 @@ GLOBAL_LIST_INIT(church_relic_colors, list(
 /datum/church_devotion_path/undivided
 	id = "undivided"
 	name = "The Ten Undivided"
-	description = "Embrace the Ten Undivided. Unity will bring the church together as one. Receive additional support from the Holy See and boons for the pantheon as a whole."
+	description = "Embrace the Ten Undivided and the Holy See's vision of a united faith under one banner. Unity will bring the church together as one. Receive additional support from the Holy See and boons for the pantheon as a whole."
 	upgrade_types = list(
 		/datum/church_devotion_upgrade/voice_heavens,
 		/datum/church_devotion_upgrade/requisitions,
@@ -99,8 +99,8 @@ GLOBAL_LIST_INIT(church_relic_colors, list(
 //These upgrades need to be purchased separately for each deity.
 /datum/church_devotion_path/fragmented
 	id = "fragmented"
-	name = "The Ten Fragmented"
-	description = "Reject the Holy See's message of unity and carve your own path for the pantheon of Azuria. Support from Grenzelhoft wavers, but the influence of each patron grows stronger."
+	name = "The Old Ways"
+	description = "Reject the Holy See's political ambitions and its doctrine of unity, instead clinging to the old ways of the pantheon fragmented in ten. Support from Grenzelhoft wavers, but the influence of each patron grows stronger."
 	groups = list(
 		"astrata" = "Astrata",
 		"noc" = "Noc",

@@ -49,10 +49,10 @@
 
 /datum/church_requisition/sparekey
 	id = "churchkey"
-	name = "Spare Church Key"
+	name = "Spare Church Keyring"
 	category = "general"
 	cost = 10
-	item_type = /obj/item/roguekey/church
+	item_type = /obj/item/storage/keyring/acolyte
 
 /datum/church_requisition/communion_ring
 	id = "communion_ring"

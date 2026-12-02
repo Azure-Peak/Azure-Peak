@@ -530,6 +530,8 @@
 	. += span_info("Buckle a bounty target to the chair, then right-click to process them.")
 	if(bounty_faction)
 		. += span_info("This CASTIFICO only claims bounties posted by [bounty_faction].")
+	if(bounty_faction == "church")
+		. += span_info("Claiming a church bounty here earns divine favor for the Church.")
 	. += span_info("If they have an active bounty, they will be fitted with a castifico collar whose effects scale with their bounty, and you will receive a reward.")
 	. += span_info("The target can submit or resist. Resisting is fatal.")
 	. += span_info("Outlaws cannot operate this machine.")
@@ -615,6 +617,8 @@
 		say("A bounty has been sated.")
 		budget2change(reward_amount, A, putinhands = FALSE)
 		record_round_statistic(STATS_BOUNTY_TOTAL_CLAIMED, reward_amount)
+		if(bounty_faction == "church")
+			GLOB.church_favor.earn(50)
 
 		var/obj/item/clothing/neck/old_mask = M.get_item_by_slot(SLOT_NECK)
 		if(old_mask)

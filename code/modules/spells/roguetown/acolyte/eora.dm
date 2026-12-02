@@ -520,7 +520,7 @@
 /obj/effect/proc_holder/spell/invoked/pomegranate
 	name = "Amaranth Sanctuary"
 	invocations = list("Eora, provide sanctuary for your beauty!")
-	desc = "Grow a pomegranate tree that when tended to grows Aurils with variety of effects. Additionally heals beautiful people and HEAVILY debuffs both STR and PER for everyone in visible range."
+	desc = "Grow a pomegranate tree that when tended to grows Aurils with variety of effects. At maximum happiness, it earns the Church divine favor every five minutes. Additionally heals beautiful people and HEAVILY debuffs both STR and PER for everyone in visible range."
 	sound = 'sound/magic/magnet.ogg'
 	req_items = list(/obj/item/clothing/neck/roguetown/psicross)
 	devotion_cost = 500
@@ -592,6 +592,8 @@
 	var/prune_count = 0
 	var/list/tree_offerings = list()
 	var/happiness_tier = 1
+	/// Start of the current five-minute interval at maximum happiness.
+	var/favor_interval_start
 
 	/// Range of the aura
 	var/aura_range = 7
@@ -608,12 +610,26 @@
 /obj/structure/eoran_pomegranate_tree/proc/update_happiness_tier()
 	if(happiness >= 100)
 		happiness_tier = 4
+		if(isnull(favor_interval_start))
+			favor_interval_start = world.time
 	else if(happiness >= 75)
 		happiness_tier = 3
 	else if(happiness >= 50)
 		happiness_tier = 2
 	else
 		happiness_tier = 1
+
+	if(happiness < 100 && !isnull(favor_interval_start))
+		accrue_favor()
+		favor_interval_start = null
+
+/obj/structure/eoran_pomegranate_tree/proc/accrue_favor()
+	if(isnull(favor_interval_start))
+		return
+	var/intervals = floor((world.time - favor_interval_start) / (5 MINUTES))
+	if(intervals > 0)
+		GLOB.church_favor.earn(10 * intervals)
+		favor_interval_start += intervals * (5 MINUTES)
 
 /obj/structure/eoran_pomegranate_tree/attackby(obj/item/I, mob/user)
 	if(istype(I, /obj/item/reagent_containers/food/snacks/eoran_aril/crimson))
@@ -846,6 +862,8 @@
 	var/delta_seconds = delta_time / 10 // Convert delta_time (ticks) to seconds Delta time is the amount of time that has passed since the last time process was called.
 
 	var/target_growth_rate_per_second = 0
+
+	accrue_favor()
 
 	if(ash_offered)
 		var/time_since_ash = world.time - ash_effect_start_time
