@@ -112,46 +112,78 @@ GLOBAL_VAR_INIT(donatorLoaded, 0)
 	prefs.save_preferences()
 	to_chat(src, span_notice("Your donator badge is now [(prefs.toggles & DONATOR_BADGE_HIDDEN) ? "hidden" : "shown"]."))
 
-// Procs goes here
-/datum/admins/proc/admin_add_donator_verb()
-	set name = "BC - Add Donator Ckey"
-	set category = "Server"
-	prompt_add_donator(usr, DONATOR_TIER_ONE)
+/proc/set_donator_tier(mob/user, key, tier)
+	key = ckey(key)
+	if(!key || (tier != DONATOR_TIER_ONE && tier != DONATOR_TIER_TWO))
+		return FALSE
+	var/other_tier = (tier == DONATOR_TIER_TWO) ? DONATOR_TIER_ONE : DONATOR_TIER_TWO
+	var/had_other = (key in donator_tier_list(other_tier))
+	var/added = donator_addkey(key, tier)
+	if(had_other)
+		donator_removekey(key, other_tier)
+	var/list_name = lowertext(donator_tier_name(tier))
+	if(had_other)
+		announce_donator_change(user, key, "moved [key] from the [lowertext(donator_tier_name(other_tier))] list to the [list_name] list.")
+	else if(added)
+		announce_donator_change(user, key, "added [key] to the [list_name] list.")
+	return added || had_other
 
-/datum/admins/proc/admin_remove_donator_verb()
-	set name = "BC - Remove Donator Ckey"
-	set category = "Server"
-	prompt_remove_donator(usr, DONATOR_TIER_ONE)
-
-/datum/admins/proc/admin_add_donator_tier2_verb()
-	set name = "BC - Add Tier 2 Donator Ckey"
-	set category = "Server"
-	prompt_add_donator(usr, DONATOR_TIER_TWO)
-
-/datum/admins/proc/admin_remove_donator_tier2_verb()
-	set name = "BC - Remove Tier 2 Donator Ckey"
-	set category = "Server"
-	prompt_remove_donator(usr, DONATOR_TIER_TWO)
-
-/proc/prompt_add_donator(mob/user, tier)
-	var/list_name = donator_tier_name(tier)
-	var/key = input(user, "CKey to Add", "Add [list_name] CKey") as null|text
+/proc/remove_donator(mob/user, key)
+	key = ckey(key)
+	. = FALSE
 	if(!key)
 		return
-	if(alert(user, "Add [key] to the [lowertext(list_name)] list?", , "Yes", "No") != "Yes")
-		return
-	donator_addkey(key, tier)
-	announce_donator_change(user, key, "added [key] to the [lowertext(list_name)] list.")
+	for(var/tier in list(DONATOR_TIER_ONE, DONATOR_TIER_TWO))
+		if(!(key in donator_tier_list(tier)))
+			continue
+		donator_removekey(key, tier)
+		announce_donator_change(user, key, "removed [key] from the [lowertext(donator_tier_name(tier))] list.")
+		. = TRUE
 
-/proc/prompt_remove_donator(mob/user, tier)
-	var/list_name = donator_tier_name(tier)
-	var/key = input(user, "CKey to Remove", "Remove [list_name] CKey") as null|anything in donator_tier_list(tier)
+GLOBAL_DATUM_INIT(donator_manager, /datum/donator_manager, new)
+
+/datum/admins/proc/manage_donators()
+	set name = "Manage Donators"
+	set category = "Server"
+	if(!check_rights(R_SERVER))
+		return
+	GLOB.donator_manager.ui_interact(usr)
+
+/datum/donator_manager
+
+/datum/donator_manager/ui_state(mob/user)
+	return ADMIN_STATE(R_SERVER)
+
+/datum/donator_manager/ui_interact(mob/user, datum/tgui/ui)
+	ui = SStgui.try_update_ui(user, src, ui)
+	if(!ui)
+		ui = new(user, src, "DonatorManager", "Manage Donators")
+		ui.set_autoupdate(FALSE)
+		ui.open()
+
+/datum/donator_manager/ui_data(mob/user)
+	return list(
+		"tier_one" = donator_tier_list(DONATOR_TIER_ONE),
+		"tier_two" = donator_tier_list(DONATOR_TIER_TWO),
+	)
+
+/datum/donator_manager/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
+	. = ..()
+	if(.)
+		return
+	var/key = istext(params["ckey"]) ? ckey(params["ckey"]) : null
 	if(!key)
 		return
-	if(alert(user, "Remove [key] from the [lowertext(list_name)] list?", , "Yes", "No") != "Yes")
-		return
-	donator_removekey(key, tier)
-	announce_donator_change(user, key, "removed [key] from the [lowertext(list_name)] list.")
+	switch(action)
+		if("set_tier")
+			var/tier = params["tier"]
+			if(tier != DONATOR_TIER_ONE && tier != DONATOR_TIER_TWO)
+				return
+			set_donator_tier(ui.user, key, tier)
+			return TRUE
+		if("remove")
+			remove_donator(ui.user, key)
+			return TRUE
 
 /proc/announce_donator_change(mob/user, key, action_text)
 	message_admins("[key_name(user)] [action_text]")
