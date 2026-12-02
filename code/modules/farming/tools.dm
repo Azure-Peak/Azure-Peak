@@ -303,7 +303,7 @@
 
 /datum/intent/reap
 	name = "reap"
-	desc = "Harvest ripe crops in a three-by-two area in front of you."
+	desc = "Harvest ripe crops and tall grass in a three-by-two area in front of you."
 	icon_state = "inreap"
 	chargetime = 0
 	noaa = TRUE

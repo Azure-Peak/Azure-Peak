@@ -448,17 +448,24 @@
 		return ..()
 	user.changeNext_move(CLICK_CD_MELEE)
 	playsound(src, destroy_sound, 100, TRUE)
-	reap(user)
+	reap_grass(user, list(loc))
 	return TRUE
 
-/obj/structure/flora/roguegrass/proc/reap(mob/living/user)
-	var/turf/here = loc
-	if(!graze())
-		return
-	new /obj/item/natural/hay(here)
-	if(prob(user.get_skill_level(/datum/skill/labor/farming) * HAY_SEED_CHANCE_PER_SKILL))
-		new /obj/item/seeds/hay(here)
+/proc/reap_grass(mob/living/user, list/turfs)
+	var/reaped = 0
+	var/found_seed = FALSE
+	for(var/turf/tile in turfs)
+		for(var/obj/structure/flora/roguegrass/grass in tile)
+			if(!grass.graze())
+				continue
+			reaped++
+			new /obj/item/natural/hay(tile)
+			if(prob(user.get_skill_level(/datum/skill/labor/farming) * HAY_SEED_CHANCE_PER_SKILL))
+				new /obj/item/seeds/hay(tile)
+				found_seed = TRUE
+	if(found_seed)
 		to_chat(user, span_notice("I find some hayseed."))
+	return reaped
 
 /obj/structure/flora/roguegrass/obj_destruction(damage_flag)
 	if(type == /obj/structure/flora/roguegrass && damage_flag != "fire" && damage_flag != "acid" && isturf(loc))

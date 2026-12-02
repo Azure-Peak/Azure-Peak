@@ -149,7 +149,7 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	else
 		. += span_info("This looks like a domestic animal.")
 	if(profile.grazes)
-		. += span_info("It grazes on long grass and eats hay, leaving the grass short until it grows back.") // TODO
+		. += span_info("It grazes on tall grass and eats hay, leaving the grass short until it grows back.")
 	. += span_info("You can feed it by hand or leave food on the ground and it will eat it themselves. It holds up to [max_food_unit] food. For an animal to grow, reproduce, produce or fatten, it needs as many food units as the job requires at once. It still eats even if there's nothing to do.")
 	. += span_info("If it goes hungry for [DisplayTimeText(LIVESTOCK_STARVING_LOSE_FATTENED)], it loses its fattening.")
 	if(!pawn.adult_growth)

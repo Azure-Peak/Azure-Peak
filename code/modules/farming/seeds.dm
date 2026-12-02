@@ -242,7 +242,7 @@
 
 /obj/item/seeds/hay/get_mechanics_examine(mob/user)
 	. = ..()
-	. += span_info("Use it in hand to broadcast (scatter) it over open ground around you, planting grass in up to [HAY_SEED_SPROUTS] tiles around you where they will grow into long grass after a while.")
+	. += span_info("Use it in hand to broadcast (scatter) it over open ground around you, planting grass in up to [HAY_SEED_SPROUTS] tiles around you where they will grow into tall grass after a while.")
 
 /obj/item/seeds/hay/attack_turf(turf/T, mob/living/user)
 	return FALSE
