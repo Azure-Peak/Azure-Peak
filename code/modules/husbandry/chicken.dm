@@ -16,15 +16,13 @@
 	speak_chance = 2
 	faction = list(FACTION_CHICKENS)
 	botched_butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/poultry = 1)
-	butcher_results = list(/obj/item/reagent_containers/food/snacks/fat = 1,
-		/obj/item/reagent_containers/food/snacks/rogue/meat/poultry = 1,
+	butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/poultry = 1,
 		/obj/item/natural/feather = 1,
 		/obj/item/natural/bone = 1,
 		/obj/item/alch/sinew = 1,
 		/obj/item/alch/bone = 1,
 		/obj/item/alch/viscera = 1)
 	perfect_butcher_results = list(
-		/obj/item/reagent_containers/food/snacks/fat = 2,
 		/obj/item/reagent_containers/food/snacks/rogue/meat/poultry = 2,
 		/obj/item/natural/feather = 2,
 		/obj/item/natural/bone = 1,
@@ -175,6 +173,7 @@
 	desc = "A rooster, loud, proud, and with a large comb."
 	gender = MALE
 	egg_type = null
+	icon_prefix = "rooster"
 	emote_see = list("pecks at the ground.", "puffs up his chest.")
 
 
