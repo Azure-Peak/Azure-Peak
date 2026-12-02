@@ -30,7 +30,7 @@ SUBSYSTEM_DEF(communications)
 					used_title = "Lich"
 				else if(user.mind?.has_antag_datum(/datum/antagonist/vampire/lord))
 					used_title = "Ancient Lord"
-			priority_announce(html_decode(user.treat_message(input)), "The [used_title] Decrees", pick('sound/misc/royal_decree.ogg', 'sound/misc/royal_decree2.ogg'), sender = user)
+			priority_announce(UNLINT(html_decode(user.treat_message(input))), "The [used_title] Decrees", pick('sound/misc/royal_decree.ogg', 'sound/misc/royal_decree2.ogg'), sender = user)
 			silicon_message_cooldown = world.time + 5 SECONDS
 	else
 		if(user.job)
@@ -45,10 +45,10 @@ SUBSYSTEM_DEF(communications)
 					used_title = "Lich"
 				else if(user.mind?.has_antag_datum(/datum/antagonist/vampire/lord))
 					used_title = "Ancient Lord"
-			priority_announce(html_decode(user.treat_message(input)), "The [used_title] Speaks", 'sound/misc/bell.ogg', sender = user)
+			priority_announce(UNLINT(html_decode(user.treat_message(input))), "The [used_title] Speaks", 'sound/misc/bell.ogg', sender = user)
 			nonsilicon_message_cooldown = world.time + 5 SECONDS
 		else
-			priority_announce(html_decode(user.treat_message(input)), "Someone Speaks", 'sound/misc/bell.ogg', sender = user)
+			priority_announce(UNLINT(html_decode(user.treat_message(input))), "Someone Speaks", 'sound/misc/bell.ogg', sender = user)
 			nonsilicon_message_cooldown = world.time + 5 SECONDS
 
 #undef COMMUNICATION_COOLDOWN

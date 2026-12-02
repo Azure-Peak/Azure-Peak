@@ -15,6 +15,9 @@
 		STATKEY_INT = 2,
 		STATKEY_WIL = 1
 	)
+	subclass_stashed_items = list(
+		"Wax Putty" = /obj/item/waxputty,
+	)
 	subclass_skills = list(
 		/datum/skill/combat/swords = SKILL_LEVEL_EXPERT,
 		/datum/skill/combat/crossbows = SKILL_LEVEL_APPRENTICE,
@@ -86,7 +89,7 @@
 			if("Shamisen")
 				backr = /obj/item/rogue/instrument/shamisen
 		var/weapons = list("Maille Training","Bardic Inspiration")
-		var/weapon_choice = input(H, "Choose your discipline.", "TAKE A PATH") as anything in weapons
+		var/weapon_choice = tgui_input_list(H, "Choose your discipline.", "TAKE A PATH", weapons)
 		switch(weapon_choice)
 			if("Maille Training")
 				ADD_TRAIT(H, TRAIT_MEDIUMARMOR, TRAIT_GENERIC)

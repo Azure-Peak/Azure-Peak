@@ -84,12 +84,14 @@ export const GrimoirePointBuySection = ({
             {readOnly && spell.desc && (
               <div
                 className="AspectPicker__spell-desc"
+                // biome-ignore lint/security/noDangerouslySetInnerHtml: text from code
                 dangerouslySetInnerHTML={{ __html: spell.desc }}
               />
             )}
             {readOnly && spell.fluff_desc && (
               <div
                 className="AspectPicker__spell-fluff"
+                // biome-ignore lint/security/noDangerouslySetInnerHtml: text from code
                 dangerouslySetInnerHTML={{ __html: spell.fluff_desc }}
               />
             )}

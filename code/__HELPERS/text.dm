@@ -625,7 +625,11 @@ GLOBAL_LIST_INIT(binary, list("0","1"))
 
 	t = parsemarkdown_basic_step1(t)
 
-	t = replacetext(t, regex("%s(?:ign)?(?=\\s|$)", "igm"), user ? "<font face=\"[SIGNFONT]\" size=\"5\"><i>[user.real_name]</i></font>" : "<span class=\"paper_field\"></span>")
+	var/usedname = user?.real_name
+	if(user && isliving(user))
+		var/mob/living/L = user
+		usedname = L.get_unmasked_name()
+	t = replacetext(t, regex("%s(?:ign)?(?=\\s|$)", "igm"), user ? "<font face=\"[SIGNFONT]\" size=\"5\"><i>[usedname]</i></font>" : "<span class=\"paper_field\"></span>")
 	t = replacetext(t, regex("%f(?:ield)?(?=\\s|$)", "igm"), "<span class=\"paper_field\"></span>")
 
 	t = parsemarkdown_basic_step2(t)
@@ -1111,7 +1115,7 @@ GLOBAL_LIST_INIT(diacritic_map, init_diacritic_map())
 
 /// Replaces accented letters with their plain equivalents, so names can be compared without diacritics.
 /proc/strip_diacritics(text)
-	if(!text)
+	if(!text || length(text) == length_char(text))
 		return text
 	var/list/map = GLOB.diacritic_map
 	var/out = ""
