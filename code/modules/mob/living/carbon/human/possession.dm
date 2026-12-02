@@ -53,6 +53,7 @@
 	// unlike possession we log AFTER the swap here so the names and ckeys are correct
 	message_admins("[ADMIN_LOOKUPFLW(original)] has released possession of [ADMIN_LOOKUPFLW(src)].")
 	log_game("[key_name(original)] has released possession of [key_name(src)].")
+	UnregisterSignal(original, COMSIG_QDELETING)
 	return TRUE
 
 ///src is the possessing mob, vessel is the mob to be possessed. role-agnostic and can be called on non-hags safely, have fun. set remove_spells to FALSE if you want the possessor to have access to the possessee's spells. set vessel_skills to TRUE if you want the vessel's skills to be used instead of the possessor's
@@ -126,6 +127,7 @@
 	SEND_SIGNAL(src, COMSIG_MOB_POSSESS_OTHER, dsoul, vessel)
 	add_verb(vessel, /mob/living/carbon/human/proc/release_vessel_verb) // failsafe: if a possession method doesn't add a revert method, they'll have a verb for it
 	add_verb(dsoul, /mob/dead/observer/eye/screye/displaced_soul/proc/resist_possession) // failsafe: if a possessor is badfaithing/afk, or in certain ic circumstances, you can resist. what that does depends on the possession source
+	vessel.RegisterSignal(src, COMSIG_QDELETING, PROC_REF(release_vessel_verb)) // in case something stupid happens
 	return dsoul
 
 /// removes all actions not belonging to a spell in the mind's spell list. good way to 'reset' actionlists after mind transfers

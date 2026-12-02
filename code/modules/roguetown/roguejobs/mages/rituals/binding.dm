@@ -216,6 +216,9 @@
 			fam = existing_fam
 	if(!istype(fam))
 		return FALSE
+	if(!isturf(fam.loc) && !istype(fam.loc, /obj/item/magic/familiar)) // if they're not in a vestige or on the ground, they might be possessing someone, so don't allow them to be desummoned
+		to_chat(user, span_warning("The familiar or its vestige must be on the ground."))
+		return FALSE
 	if(QDELETED(fam))
 		to_chat(user, span_warning("The familiar is already gone."))
 		return
