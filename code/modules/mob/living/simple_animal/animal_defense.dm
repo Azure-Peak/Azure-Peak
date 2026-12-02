@@ -245,8 +245,8 @@
 		var/selzone = resolve_melee_zone(M, null, M.a_intent)
 		var/hitlim = simple_limb_hit(selzone)
 		var/damage = rand(M.melee_damage_lower, M.melee_damage_upper)
-		var/haha = M.d_type
-		var/armor = run_armor_check(null, haha, armor_penetration = M.armor_penetration, damage = damage)
+		var/haha = M.a_intent.item_d_type
+		var/armor = run_armor_check(null, haha, armor_penetration = M.a_intent.penfactor, damage = damage)
 		if(armor > 0)
 			next_attack_msg += VISMSG_ARMOR_BLOCKED
 		damage *= weakpoint_damage_mod(selzone)

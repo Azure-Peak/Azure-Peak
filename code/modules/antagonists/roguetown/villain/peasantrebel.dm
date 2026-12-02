@@ -7,7 +7,7 @@
 	antagpanel_category = "Peasant Rebellion"
 	job_rank = ROLE_PREBEL
 	antag_hud_type = ANTAG_HUD_REV
-	antag_hud_name = "rev"
+	antag_hud_name = "rebel_alt"
 	show_in_roundend = FALSE
 	confess_lines = list(
 		"VIVA!",
@@ -191,7 +191,7 @@
 
 /datum/antagonist/prebel/head
 	name = "Head Rebel"
-	antag_hud_name = "rev_head"
+	antag_hud_name = "rebel_leader"
 	job_rank = ROLE_REBEL_LEADER
 	increase_votepwr = TRUE
 

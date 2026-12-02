@@ -60,15 +60,15 @@
 	return TRUE
 
 /datum/action/cooldown/spell/void_beam/proc/windup_and_fire(mob/living/carbon/human/H, atom/target)
+	H.changeNext_move(beam_delay)
 	H.apply_status_effect(/datum/status_effect/swingdelay/penalty, beam_delay + 2)
-	start_windup(H)
 	var/list/warnings = list()
 	var/last_dir = null
 	var/turf/last_origin = null
 	var/list/turf/line = list()
 	var/elapsed = 0
 	while(elapsed < beam_delay)
-		if(QDELETED(H) || H.stat != CONSCIOUS || windup_broken)
+		if(QDELETED(H) || H.stat != CONSCIOUS)
 			finish_windup(H, warnings)
 			return
 		var/turf/origin = get_turf(H)
@@ -83,7 +83,7 @@
 		elapsed += 2
 
 	finish_windup(H, warnings)
-	if(QDELETED(H) || isnull(last_dir) || windup_broken)
+	if(QDELETED(H) || isnull(last_dir))
 		return
 	var/turf/origin = get_turf(H)
 	line = build_beam_line(origin, last_dir)
@@ -135,7 +135,6 @@
 		warnings += new /obj/effect/temp_visual/telegraph/telomancy(T)
 
 /datum/action/cooldown/spell/void_beam/proc/finish_windup(mob/living/carbon/human/H, list/warnings)
-	end_windup(H)
 	for(var/obj/effect/old in warnings)
 		qdel(old)
 	warnings.Cut()

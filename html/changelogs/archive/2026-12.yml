@@ -59,3 +59,45 @@
       god scores are a lot more evened out and lore-accurate to a degree.
   - rscadd: Added one extra say line to the Xylix's fortune. Because I can.
   - bugfix: Zizo no longer misleadingly lies about lux extractions being clergy killed
+2026-12-02:
+  FreeStylaLT:
+  - qol: Slowdown status effect tweaked to be less overt.
+  Ollanius:
+  - bugfix: Some minor bits of grammar and capitalization.
+  - refactor: Donator_modkit, donator_fluff_items, enchanting_examples and loadout_donator.dm
+      are now cleaned up. Most now have their modkits and items organized by CKEYs
+      and-or universality, while others had some stuff swapped around.
+  - code_imp: Small note - need to remove Zoe's shovel and Waziac's woaden armor from
+      the shovel.dm + helmet/plate.dms, as a copy's now properly relocated to the
+      donator-specific .dms. Will do in a follow-up PR to avoid explosions, should
+      be good otherwise.
+  - rscadd: Leafed cloaks. (Currently?) CKEY_locked, with the unique ability to change
+      its sprite based on the current server-selected season. RMB to pull down the
+      matching hood.
+  - rscadd: Decorated crossbows. Similarly CKEY-locked. Uses presprited 'bolted' icons
+      as an experiment, to see if this'd look better than the current overlay-specific
+      system we use.
+  - qol: Woad-Blessed morphing elixirs now work with actual Woad Elven armor, inheriting
+      the unique armor values they provide.
+  - qol: Adds more detailed information (in //-preceded comments) to donator-related
+      .dms, to help better guide along newer contributors.
+  - bugfix: Koruu's unique swords should now render, courtesy of some small codetweaks
+      plus restoring a missing wielded sprite.
+  WeNeedMorePhoron:
+  - rscadd: Change Commisions issuance to check for roles instead of keys again, and
+      also make it clear only Steward, GD and Regent can access the treasury part
+      and everyone else can only use burgher pledge
+  - rscadd: Reverted telegraphed strikes being guaranteed feint since it already slow
+      you down and lower your parry / dodge.
+  - rscdel: You may now select spells that are on cooldown. Made the combat guide
+      + feint text clearer that you can feint a spell that is being CHARGED.
+  mumblemancer:
+  - image: new hud icons for rebels
+  - image: new rune icons for rune ward
+  - code_imp: redid how curses apply stat reductions, making them more functional!
+  - balance: adjusted some of the numbers for stat-related curses
+  radarseas:
+  - code_imp: the Psyvault once again is only staffed by hooded monks instead of Naledian
+      warscholars. The sovl of PSYDON, is back. ENDURE with it.
+  - rscdel: non-guardian Psyvault staff no longer use any aggro lines, making them
+      mute outside of spellcasting (necessary for the mobs to function)
