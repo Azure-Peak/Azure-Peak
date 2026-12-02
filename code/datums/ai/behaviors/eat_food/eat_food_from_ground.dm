@@ -32,9 +32,11 @@
 		living_pawn.visible_message(span_danger("[living_pawn] munches on [target]!"))
 		if(do_after(mob, 5 SECONDS, target = target))
 			playsound(src,'sound/misc/eat.ogg', rand(30,60), TRUE)
-			qdel(target) //Actually 'eat'
+			if(domestic)
+				domestic.eat_from_ground(target)
+			else
+				qdel(target) //Actually 'eat'
 			mob.food = min(mob.food + LIVESTOCK_FOOD_PER_MEAL, LIVESTOCK_FOOD_CAP)
-			domestic?.add_food(LIVESTOCK_FOOD_UNIT_PER_ITEM)
 			return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_SUCCEEDED
 
 	return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_FAILED

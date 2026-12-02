@@ -5,6 +5,7 @@ GLOBAL_LIST_INIT(livestock_jobs, init_subtypes_w_path_keys(/datum/livestock_job,
 	var/is_active = FALSE
 	var/active_text
 	var/active_text_herd
+	var/doing_text
 	var/obj/item/menu_item
 
 /datum/livestock_job/proc/is_eligible(datum/component/domestic_animal/animal)
@@ -32,7 +33,19 @@ GLOBAL_LIST_INIT(livestock_jobs, init_subtypes_w_path_keys(/datum/livestock_job,
 		return "[animal.theyre()] [text], but [blocked]."
 	return "[animal.theyre()] [text]."
 
+/datum/livestock_job/proc/doing_examine(datum/component/domestic_animal/animal)
+	if(!doing_text)
+		return null
+	if(!animal.job_ends_at)
+		return "[animal.they_verb("need")] [animal.job_food(src) * count_for(animal)] food to [lowertext(name)]."
+	var/time_left = animal.job_ends_at - world.time
+	if(time_left <= 0)
+		return "[animal.theyre()] [doing_text]."
+	return "[animal.theyre()] [doing_text], done in [DisplayTimeText(time_left, 1)]."
+
 /datum/livestock_job/grow
+	name = "Grow"
+	doing_text = "growing up"
 
 /datum/livestock_job/grow/can_start(datum/component/domestic_animal/animal)
 	var/mob/living/simple_animal/pawn = animal.parent
@@ -47,6 +60,7 @@ GLOBAL_LIST_INIT(livestock_jobs, init_subtypes_w_path_keys(/datum/livestock_job,
 	is_active = TRUE
 	active_text = "a breeder"
 	active_text_herd = "breeders"
+	doing_text = "is pregnant"
 
 /datum/livestock_job/reproduce/is_eligible(datum/component/domestic_animal/animal)
 	var/mob/living/simple_animal/pawn = animal.parent
@@ -76,8 +90,9 @@ GLOBAL_LIST_INIT(livestock_jobs, init_subtypes_w_path_keys(/datum/livestock_job,
 
 /datum/livestock_job/reproduce/lay_eggs
 	name = "Lay"
-	active_text = "a layer"
-	active_text_herd = "layers"
+	active_text = "an egg-layer"
+	active_text_herd = "egg-layers"
+	doing_text = "laying eggs"
 	menu_item = /obj/item/reagent_containers/food/snacks/rogue/egg
 
 /datum/livestock_job/reproduce/lay_eggs/is_eligible(datum/component/domestic_animal/animal)
@@ -96,6 +111,11 @@ GLOBAL_LIST_INIT(livestock_jobs, init_subtypes_w_path_keys(/datum/livestock_job,
 
 /datum/livestock_job/reproduce/lay_eggs/blocked_text(datum/component/domestic_animal/animal)
 	return null
+
+/datum/livestock_job/reproduce/lay_eggs/doing_examine(datum/component/domestic_animal/animal)
+	if(animal.job_ends_at && world.time >= animal.job_ends_at)
+		return "[animal.theyre()] looking for a nest."
+	return ..()
 
 /datum/livestock_job/reproduce/lay_eggs/menu_image(datum/component/domestic_animal/animal)
 	return image(icon = initial(menu_item.icon), icon_state = initial(menu_item.icon_state))
@@ -139,6 +159,7 @@ GLOBAL_LIST_INIT(livestock_jobs, init_subtypes_w_path_keys(/datum/livestock_job,
 	name = "Milk"
 	active_text = "in milk"
 	active_text_herd = "in milk"
+	doing_text = "is lactating"
 	menu_item = /obj/item/reagent_containers/glass/bucket
 
 /datum/livestock_job/fatten
@@ -146,6 +167,7 @@ GLOBAL_LIST_INIT(livestock_jobs, init_subtypes_w_path_keys(/datum/livestock_job,
 	is_active = TRUE
 	active_text = "being fattened"
 	active_text_herd = "being fattened"
+	doing_text = "fattening"
 	menu_item = /obj/item/reagent_containers/food/snacks/rogue/meat/steak
 
 /datum/livestock_job/fatten/is_eligible(datum/component/domestic_animal/animal)
@@ -168,3 +190,11 @@ GLOBAL_LIST_INIT(livestock_jobs, init_subtypes_w_path_keys(/datum/livestock_job,
 	return TRUE
 
 /datum/livestock_job/idle
+	doing_text = "idle"
+
+/datum/livestock_job/idle/doing_examine(datum/component/domestic_animal/animal)
+	if(animal.job_ends_at)
+		return "[animal.theyre()] [doing_text]."
+	if(animal.hungry_since && world.time - animal.hungry_since >= LIVESTOCK_STARVING_AFTER)
+		return null
+	return "[animal.theyre()] hungry."

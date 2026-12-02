@@ -430,6 +430,53 @@
 /obj/structure/flora/roguegrass/update_icon()
 	icon_state = "grass[rand(1, 6)]"
 
+/obj/structure/flora/roguegrass/proc/graze()
+	if(type != /obj/structure/flora/roguegrass || !isturf(loc))
+		return FALSE
+	new /obj/structure/flora/grass_stubble(loc)
+	qdel(src)
+	return TRUE
+
+/obj/structure/flora/roguegrass/obj_destruction(damage_flag)
+	if(type == /obj/structure/flora/roguegrass && damage_flag != "fire" && damage_flag != "acid" && isturf(loc))
+		new /obj/structure/flora/grass_stubble(loc)
+	return ..()
+
+/obj/structure/flora/grass_stubble
+	name = "short grass"
+	desc = "Grass that has been grazed or cut short. It will grow back in a dae or so."
+	icon = 'icons/roguetown/misc/foliage.dmi'
+	icon_state = "grass7"
+	max_integrity = 5
+	var/regrows_at = 0
+	var/origin_turf_type
+	var/regrowing = FALSE
+
+/obj/structure/flora/grass_stubble/Initialize(mapload)
+	. = ..()
+	if(. == INITIALIZE_HINT_QDEL)
+		return
+	icon_state = pick("grass7", "grass8")
+	regrows_at = world.time + GRASS_REGROW_TIME
+	origin_turf_type = loc?.type
+	SSgrass_regrowth.stubble_queue += src
+
+/obj/structure/flora/grass_stubble/Destroy()
+	if(!regrowing)
+		SSgrass_regrowth.stubble_queue -= src
+	return ..()
+
+/obj/structure/flora/grass_stubble/get_mechanics_examine(mob/user)
+	. = ..()
+	. += span_info("Grazing animals and cutting tools can cut down grass. The grass will grow back after a day.")
+
+/obj/structure/flora/grass_stubble/proc/regrow()
+	regrowing = TRUE
+	var/turf/here = loc
+	if(isturf(here) && here.type == origin_turf_type && !(locate(/obj/structure/flora/roguegrass) in here) && !(locate(/obj/structure/soil) in here))
+		new /obj/structure/flora/roguegrass(here)
+	qdel(src)
+
 /obj/structure/flora/roguegrass/water
 	name = "grass"
 	desc = "This grass is sodden and muddy."

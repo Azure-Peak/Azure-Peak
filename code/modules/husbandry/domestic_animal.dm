@@ -29,6 +29,7 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	var/base_name
 	var/losing_animals = FALSE
 	var/tried_joining = FALSE
+	var/diet_ready = FALSE
 	var/solo_can_buckle
 	var/solo_can_saddle
 	var/list/herd_visuals
@@ -87,7 +88,7 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 		return
 	var/skill = user.get_skill_level(/datum/skill/labor/butchering)
 	if(skill < LIVESTOCK_SLAUGHTER_MIN_SKILL)
-		to_chat(user, span_warning("I don't know how to slaughter livestock."))
+		to_chat(user, span_warning("I don't know how to slaughter livestock quickly."))
 		return
 	var/slaughter_time = max(LIVESTOCK_SLAUGHTER_TIME - (skill - LIVESTOCK_SLAUGHTER_MIN_SKILL) * LIVESTOCK_SLAUGHTER_TIME_PER_SKILL, LIVESTOCK_SLAUGHTER_MIN_TIME)
 	var/target_name = count > 1 ? "one of the [base_name]s" : "\the [pawn]"
@@ -147,6 +148,8 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 		. += span_info("This looks like a domestic animal. Domestic animals can form herds of up to [profile.max_herd_size] with creatures of the same age and sex.")
 	else
 		. += span_info("This looks like a domestic animal.")
+	if(profile.grazes)
+		. += span_info("It grazes on long grass and eats fibers, leaving the grass short until it grows back.") // TODO
 	. += span_info("You can feed it by hand or leave food on the ground and it will eat it themselves. It holds up to [max_food_unit] food. For an animal to grow, reproduce, produce or fatten, it needs as many food units as the job requires at once. It still eats even if there's nothing to do.")
 	. += span_info("If it goes hungry for [DisplayTimeText(LIVESTOCK_STARVING_LOSE_FATTENED)], it loses its fattening.")
 	if(!pawn.adult_growth)
@@ -163,6 +166,15 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	if(count > 1)
 		. += span_info("This herd is [count] [base_name]s, [fattened_count] of them fattened.")
 
+/datum/component/domestic_animal/proc/add_grass_to_diet()
+	var/mob/living/simple_animal/pawn = parent
+	var/list/foods = pawn.ai_controller?.blackboard[BB_BASIC_FOODS]
+	if(!foods)
+		return
+	foods = foods.Copy()
+	foods[/obj/structure/flora/roguegrass] = TRUE
+	pawn.ai_controller.set_blackboard_key(BB_BASIC_FOODS, foods)
+
 /datum/component/domestic_animal/proc/population_full()
 	return GLOB.livestock_counts[profile.type] >= profile.max_population
 
@@ -177,6 +189,36 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	if(!job_ends_at)
 		pick_job()
 
+/datum/component/domestic_animal/proc/eat_from_ground(atom/target)
+	var/wanted = min(count, CEILING((max_food_unit - food_unit) / LIVESTOCK_FOOD_UNIT_PER_ITEM, 1))
+	var/turf/center = get_turf(target)
+	var/eaten = 0
+	if(istype(target, /obj/structure/flora/roguegrass))
+		var/obj/structure/flora/roguegrass/grass = target
+		if(grass.graze())
+			eaten++
+		if(center)
+			for(var/obj/structure/flora/roguegrass/other_grass in range(1, center))
+				if(eaten >= wanted)
+					break
+				if(other_grass.graze())
+					eaten++
+	else
+		qdel(target)
+		eaten++
+		var/mob/living/simple_animal/pawn = parent
+		var/list/foods = pawn.ai_controller?.blackboard[BB_BASIC_FOODS]
+		if(center && foods)
+			for(var/obj/item/other_food in center)
+				if(eaten >= wanted)
+					break
+				if(!foods[other_food.type])
+					continue
+				qdel(other_food)
+				eaten++
+	if(eaten)
+		add_food(eaten * LIVESTOCK_FOOD_UNIT_PER_ITEM)
+
 /datum/component/domestic_animal/proc/job_food(datum/livestock_job/job)
 	return jobs[job.type][LIVESTOCK_JOB_FOOD]
 
@@ -188,6 +230,10 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	var/mob/living/simple_animal/pawn = parent
 	if(pawn.stat == DEAD)
 		return
+	if(!diet_ready)
+		diet_ready = TRUE
+		if(profile.grazes)
+			add_grass_to_diet()
 	if(!tried_joining && isturf(pawn.loc) && !pawn.adult_growth)
 		tried_joining = TRUE
 		addtimer(CALLBACK(src, PROC_REF(join_nearby_herd)), 1)
@@ -274,6 +320,11 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	var/mob/living/simple_animal/pawn = parent
 	return pawn.p_their(FALSE, count > 1 ? PLURAL : null)
 
+/datum/component/domestic_animal/proc/they_verb(verb)
+	var/mob/living/simple_animal/pawn = parent
+	var/herd_gender = count > 1 ? PLURAL : null
+	return "[pawn.p_they(TRUE, herd_gender)] [verb][pawn.p_s(herd_gender)]"
+
 /datum/component/domestic_animal/proc/can_gather_with(datum/component/domestic_animal/other)
 	if(other == src || other.profile != profile || count + other.count > profile.max_herd_size)
 		return FALSE
@@ -319,7 +370,7 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 		absorb(other)
 		gathered = TRUE
 	if(gathered)
-		user.visible_message(span_notice("[user] gathers the animals into \the [pawn]."), span_notice("I gather the animals into \the [pawn]."))
+		user.visible_message(span_notice("[user] gathers the animals into \the [pawn]."), span_notice("I gather the animals into \the [pawn].")) // TODO
 
 /datum/component/domestic_animal/proc/absorb(datum/component/domestic_animal/other)
 	var/mob/living/simple_animal/pawn = parent
@@ -345,7 +396,7 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	if(udder)
 		udder.reagents.maximum_volume = LIVESTOCK_UDDER_VOLUME * count
 	if(count > 1)
-		pawn.name = "[profile.herd_word] of [count] [base_name]s"
+		pawn.name = "[profile.herd_word] of [count] [base_name]s" // TODO
 		if(isnull(solo_can_buckle))
 			solo_can_buckle = pawn.can_buckle
 			solo_can_saddle = pawn.can_saddle
@@ -463,9 +514,9 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	SIGNAL_HANDLER
 	var/mob/living/simple_animal/pawn = parent
 	if(fattened_count >= count)
-		examine_list += span_info("[theyre()] well fattened.")
+		examine_list += span_info("[theyre()] fattened.")
 	else if(fattened_count)
-		examine_list += span_info("[fattened_count] of them [fattened_count > 1 ? "are" : "is"] well fattened.")
+		examine_list += span_info("[fattened_count] of them [fattened_count > 1 ? "are" : "is"] fattened.")
 	if(pawn.stat == DEAD)
 		return
 	if(active_job in jobs)
@@ -473,9 +524,15 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 		var/active_line = job.active_examine(src)
 		if(active_line)
 			examine_list += span_info(active_line)
-	if(!hungry_since)
-		return
-	if(world.time - hungry_since >= LIVESTOCK_STARVING_AFTER)
-		examine_list += span_warning("[theyre()] starving.")
+	if(current_job)
+		var/doing_line = current_job.doing_examine(src)
+		if(doing_line)
+			examine_list += job_ends_at ? span_info(doing_line) : span_warning(doing_line)
+	if(is_full())
+		examine_list += span_info("[they_verb("look")] very full.")
+	else if(food_unit > 0)
+		examine_list += span_info("[they_verb("look")] not very full.")
 	else
-		examine_list += span_warning("[theyre()] hungry.")
+		examine_list += span_info("[they_verb("look")] empty.")
+	if(hungry_since && world.time - hungry_since >= LIVESTOCK_STARVING_AFTER)
+		examine_list += span_warning("[theyre()] starving.")
