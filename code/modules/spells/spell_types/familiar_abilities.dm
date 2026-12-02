@@ -352,7 +352,7 @@
 	button_icon_state = "hand"
 	spell_color = PATRON_COLOR_VHESLYN
 	glow_intensity = GLOW_INTENSITY_LOW
-	cooldown_time = 10 MINUTES // once you're out, you're exposed for a good while. note that this cooldown starts once you LEAVE the form, not on possess
+	cooldown_time = 1 MINUTES // once you're out, you're exposed for a good while. note that this cooldown starts once you LEAVE the form, not on possess
 	charge_required = TRUE
 	charge_time = 1 SECONDS
 	modes = list(
@@ -360,9 +360,9 @@
 		list("tag" = "STAFF", "name" = "Staff"),
 		list("tag" = "BLADE", "name" = "Blade"),
 	)
+	self_cast_possible = FALSE // ???
 
 /datum/action/cooldown/spell/infernal_possession/cast(atom/cast_on)
-	. = ..()
 	var/mob/living/carbon/human/species/familiar/H = owner
 	if(!istype(H))
 		return FALSE
@@ -396,6 +396,7 @@
 	if(!istype(target, /obj/item/rogueweapon) && !istype(target, /obj/item/clothing/ring) && !istype(target, /obj/item/clothing/neck/roguetown/psicross) && !target.has_armor_value())
 		to_chat(H, span_warning("I can only possess weapons, armor, rings, and amulets."))
 		return FALSE
+	..(target) // we don't know what we're ACTUALLY targeting until right here
 	// it's that easy. all the logic for this is actually in the possessed item component
 	var/datum/component/possessed_item/P = target.AddComponent(/datum/component/possessed_item, H, spell_color, conjure ? EXAMINEHIGHLIGHT_HERESYSEVERITY_SUSPICIOUS : EXAMINEHIGHLIGHT_HERESYSEVERITY_ODD, conjure ? HERESYDESC_INFERNAL_PASSIVE_OBVIOUS : HERESYDESC_INFERNAL_PASSIVE, EXAMINEHIGHLIGHT_HERESYSEVERITY_SUSPICIOUS, HERESYDESC_INFERNAL_ACTIVE, TRUE, conjure, /mob/living/carbon/human/proc/toggle_infernal_armor, TRUE, span_boldwarning("Infernal flames emanate from $src, flowing into $bearer... their eyes flash with new malice!"))
 	if(P)
