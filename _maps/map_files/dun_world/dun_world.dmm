@@ -103335,6 +103335,8 @@
 	pixel_y = 10
 	},
 /obj/item/rogueweapon/pitchfork,
+/obj/item/rogueweapon/scythe,
+/obj/item/rogueweapon/scythe,
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/outdoors/town)
 "rnE" = (

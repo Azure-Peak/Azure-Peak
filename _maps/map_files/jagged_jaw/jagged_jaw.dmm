@@ -9299,6 +9299,7 @@
 	pixel_y = -5
 	},
 /obj/item/rogueweapon/sickle,
+/obj/item/rogueweapon/scythe,
 /turf/open/floor/rogue/cobble/mossy,
 /area/rogue/indoors/town/grim)
 "beo" = (
