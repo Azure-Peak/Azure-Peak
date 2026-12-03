@@ -1017,6 +1017,21 @@
 	skillcraft = /datum/skill/craft/engineering
 	craftdiff = 4
 
+/datum/crafting_recipe/roguetown/engineering/sawmill
+	name = "mechanical sawmill"
+	category = "Machines"
+	display_category = ITEM_CAT_ENG_MACHINERY
+	result = /obj/structure/sawmill
+	reqs = list(
+		/obj/item/roguegear = 3,
+		/obj/item/ingot/iron = 2,
+		/obj/item/natural/wood/plank = 6,
+	)
+	verbage_simple = "engineer"
+	verbage = "engineers"
+	skillcraft = /datum/skill/craft/engineering
+	craftdiff = 4
+
 /datum/crafting_recipe/roguetown/engineering/infernalengine
 	name = "infernal engine"
 	req_table = FALSE
