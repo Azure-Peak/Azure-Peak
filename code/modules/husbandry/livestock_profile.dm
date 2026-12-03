@@ -122,6 +122,11 @@ GLOBAL_LIST_INIT(livestock_profiles, init_subtypes_w_path_keys(/datum/livestock_
 	tasks = list(
 		/datum/livestock_task/grow = list(SAIGA_GROW_FOOD, SAIGA_GROW_TIME),
 		/datum/livestock_task/reproduce = list(SAIGA_REPRODUCE_FOOD, SAIGA_REPRODUCE_TIME),
+		/datum/livestock_task/fatten = list(SAIGA_FATTEN_FOOD, SAIGA_FATTEN_TIME),
+	)
+	fattened_butcher_bonus = list(
+		/obj/item/reagent_containers/food/snacks/rogue/meat/steak = SAIGA_FATTENED_BONUS_STEAK,
+		/obj/item/reagent_containers/food/snacks/fat = SAIGA_FATTENED_BONUS_FAT,
 	)
 
 /datum/livestock_profile/fogbeast
@@ -133,6 +138,11 @@ GLOBAL_LIST_INIT(livestock_profiles, init_subtypes_w_path_keys(/datum/livestock_
 	tasks = list(
 		/datum/livestock_task/grow = list(FOGBEAST_GROW_FOOD, FOGBEAST_GROW_TIME),
 		/datum/livestock_task/reproduce = list(FOGBEAST_REPRODUCE_FOOD, FOGBEAST_REPRODUCE_TIME),
+		/datum/livestock_task/fatten = list(FOGBEAST_FATTEN_FOOD, FOGBEAST_FATTEN_TIME),
+	)
+	fattened_butcher_bonus = list(
+		/obj/item/reagent_containers/food/snacks/rogue/meat/steak = FOGBEAST_FATTENED_BONUS_STEAK,
+		/obj/item/reagent_containers/food/snacks/fat = FOGBEAST_FATTENED_BONUS_FAT,
 	)
 
 /datum/livestock_profile/beespider

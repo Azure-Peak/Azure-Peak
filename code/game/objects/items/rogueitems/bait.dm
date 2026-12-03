@@ -101,7 +101,9 @@
 								if(GLOB.animal_to_undead[M])
 									if(prob(75))
 										M = GLOB.animal_to_undead[M]
-							new M(T)
+							var/mob/living/spawned = new M(T)
+							var/datum/component/domestic_animal/domestic = spawned.GetComponent(/datum/component/domestic_animal)
+							domestic?.fatten_all()
 							if(refund_bag)
 								if(prob(66))
 									new /obj/item/storage/roguebag/crafted(T)

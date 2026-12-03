@@ -18,8 +18,7 @@ GLOBAL_LIST_INIT(valid_fogbeast_colors, list("White" = COLOR_WHITE, "Gray" = COL
 	ride_move_delay = 8
 	gallops = TRUE
 	butcher_results = list(
-		/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 4,
-		/obj/item/reagent_containers/food/snacks/fat = 2,
+		/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 1,
 		/obj/item/natural/hide = 4,
 		/obj/item/natural/bone = 2
 	)

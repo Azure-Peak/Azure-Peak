@@ -122,6 +122,9 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 		hook.hang(carcass)
 	carcass.butcher(user, !!hook)
 
+/datum/component/domestic_animal/proc/fatten_all()
+	fattened_count = count
+
 /datum/component/domestic_animal/proc/grows_fleece()
 	return (/datum/livestock_task/produce/shear in tasks)
 

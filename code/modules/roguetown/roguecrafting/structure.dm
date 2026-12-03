@@ -979,6 +979,15 @@
 	verbage = "constructs"
 	craftdiff = 0
 
+/datum/crafting_recipe/roguetown/structure/nest
+	name = "nest"
+	category = "Misc"
+	result = /obj/structure/fluff/nest
+	reqs = list(/obj/item/natural/hay = NEST_HAY_COST)
+	verbage_simple = "make"
+	verbage = "makes"
+	craftdiff = 0
+
 /datum/crafting_recipe/roguetown/structure/chest
 	name = "chest"
 	category = "Containers"

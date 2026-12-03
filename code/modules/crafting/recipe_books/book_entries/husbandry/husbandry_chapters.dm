@@ -13,6 +13,9 @@
 		<h3>Keeping Livestock</h3>
 		<p>Every livestock are a type of domestic animal. Each livestock have their own unique properties, reproduction time and produce.</p>
 
+		<h3>Where to Get Animals</h3>
+		<p>Most animals can be acquired from the merchant except for fogbeasts.</p>
+
 		<h3>Food</h3>
 		<p>Livestocks eat different type of food. Each type of food can be worth 1 or 2 "handfuls" of feeds usually, with certain things worth more - for example corpses for a swine or beespider. Food are consumed by livestock for a "task", such as growing, producing milk or fattening</p>
 
@@ -62,6 +65,28 @@
 
 		<h3>Meathook</h3>
 		<p>A meathook is commonly available and will improve the quality of your slaughter and the product you gain from it.</p>
+
+		<h3>Bucket</h3>
+		<p>Bucket can be used to milk lactating animals.</p>
+
+		<h3>Scissors</h3>
+		<p>Scissors can be used to shear animals that produce wool.</p>
+
+		<h3>Blunt Weapons</h3>
+		<p>Pigs can be cheaply fed by "knocking" acorns off trees. The amount of acorns you gain is based heavily on your farming skills. These acorns are not human edible and can only be fed to pigs. This is based on the medieval practice of pannage - unleashing pigs into forest in autumn to fatten on acorns before slaughter. The practice of hitting trees to shake acorns off constantly is a gameplay abstraction, though you may discuss it in character.</p>
+
+		<h3>Hay Floor &amp; Nest</h3>
+		<p>You may create hay floor bedding or nest by using hay</p>
+
+		<h3>Butter / Cheese</h3>
+		<p>To make profit from cow milk, you will need to turn them into butter or cheese. To do so:</p>
+		<ol>
+			<li>Milk a cow with a bucket.</li>
+			<li>Add salt to the bucket. Each salt turns 15 milk into salted milk.</li>
+			<li><b>Butter</b>: Use a spoon on a bucket holding 15 salted milk to churn a stick of butter.</li>
+			<li><b>Fresh cheese</b>: Use a cloth on a bucket holding 5 salted milk to strain a fresh cheese. The cloth is kept.</li>
+			<li><b>Cheese wheel</b>: on a table, pack a fresh cheese into a cloth, add three more fresh cheese, and leave it to mature. It becomes a wheel of cheddar and gives the cloth back.</li>
+		</ol>
 		</div>
 	"}
 
@@ -176,24 +201,29 @@
 
 /datum/book_entry/husbandry/animal/cattle_pied
 	name = "Cattle (Azurian Pied)"
+	description = "A breed of cattle domestic to Azuria suitable for milking. It doesn't yield a lot of meat, but it yield a lot of milk and is exceptionally efficient at producing milk. Grazing animals, and can take advantage of hay and grass."
 	book_priority = 81
 	females = list(/mob/living/simple_animal/hostile/retaliate/rogue/cow)
 	males = list(/mob/living/simple_animal/hostile/retaliate/rogue/bull)
 	young = list(/mob/living/simple_animal/hostile/retaliate/rogue/cow/cowlet)
 	diet = /mob/living/simple_animal/hostile/retaliate/rogue/cow::food_type
 	carcass = /mob/living/simple_animal/hostile/retaliate/rogue/cow::butcher_results
+	notes = "Both type of cattle share one global population limit and it will use its mother's breed."
 
 /datum/book_entry/husbandry/animal/cattle_red
 	name = "Cattle (Aavnic Red)"
+	description = "A breed of cattle from Aavnr. They are strong and produce a lot of meat and leather when properly fattened, but is poor milk producer. Grazing animals, and can take advantage of hay and grass."
 	book_priority = 80
 	females = list(/mob/living/simple_animal/hostile/retaliate/rogue/cow/red)
 	males = list(/mob/living/simple_animal/hostile/retaliate/rogue/bull/red)
 	young = list(/mob/living/simple_animal/hostile/retaliate/rogue/cow/cowlet/red)
 	diet = /mob/living/simple_animal/hostile/retaliate/rogue/cow/red::food_type
 	carcass = /mob/living/simple_animal/hostile/retaliate/rogue/cow/red::butcher_results
+	notes = "Both type of cattle share one global population limit and it will use its mother's breed."
 
 /datum/book_entry/husbandry/animal/goat
 	name = "Goats"
+	description = "Domestic goats that produce decent amount of meat and fur when slaughtered. Its primary use is producing renewable wool, which is depicted as cloth when it is sheared with a scissor. They are grazing animals."
 	book_priority = 79
 	females = list(/mob/living/simple_animal/hostile/retaliate/rogue/goat)
 	males = list(/mob/living/simple_animal/hostile/retaliate/rogue/goatmale)
@@ -203,6 +233,7 @@
 
 /datum/book_entry/husbandry/animal/swine
 	name = "Swine"
+	description = "Swine eats a lot of different things and primarily produce meat, and a lot of them at that! They can also dispose of dead bodies. Maybe you should bring a few out to follow after adventurers...? They produce pork which have a different market limit from meat, and can be useful for diversifying your farm to ensure long term profitability."
 	book_priority = 78
 	females = list(/mob/living/simple_animal/hostile/retaliate/rogue/swine)
 	males = list(/mob/living/simple_animal/hostile/retaliate/rogue/swine/hog)
@@ -213,6 +244,7 @@
 
 /datum/book_entry/husbandry/animal/chicken
 	name = "Chickens"
+	description = "Chickens reproduce extremely quickly and is valuable for its ability to lay eggs. It can also diversify your farm since they produce poultry and egg which does not compete with ruminants meat for market demand"
 	book_priority = 77
 	females = list(/mob/living/simple_animal/hostile/retaliate/rogue/chicken)
 	males = list(/mob/living/simple_animal/hostile/retaliate/rogue/chicken/rooster)
@@ -222,6 +254,7 @@
 
 /datum/book_entry/husbandry/animal/saiga
 	name = "Saiga"
+	description = "Saiga are not really a very viable domestic animal and is primarily bred for usage as mount. Perhaps it will be more useful later."
 	book_priority = 76
 	females = list(/mob/living/simple_animal/hostile/retaliate/rogue/saiga)
 	males = list(/mob/living/simple_animal/hostile/retaliate/rogue/saiga/saigabuck)
@@ -231,6 +264,7 @@
 
 /datum/book_entry/husbandry/animal/fogbeast
 	name = "Fogbeasts"
+	description = "Fogbeast is not really a viable domestic animal and is primarily bred for usage as mount. Perhaps it will be more useful later."
 	book_priority = 75
 	females = list(/mob/living/simple_animal/hostile/retaliate/rogue/fogbeast)
 	males = list(/mob/living/simple_animal/hostile/retaliate/rogue/fogbeast/male)
@@ -243,6 +277,7 @@
 
 /datum/book_entry/husbandry/animal/beespider
 	name = "Beespiders"
+	description = "Beespider are hard to acquire, but like swine are omnivore and can eat worms or dead bodies. Both male and female beespiders produce honey, making them useful for turning waste into useful produce."
 	book_priority = 74
 	females = list(/mob/living/simple_animal/hostile/retaliate/rogue/spider/tame)
 	males = list(/mob/living/simple_animal/hostile/retaliate/rogue/spider/tame/male)
