@@ -266,13 +266,12 @@
 			"tribute" = tribute_region?.name,
 			"sell_offer" = trip.sell_offer ? TRUE : FALSE,
 			"sell_tribute" = trip.sell_tribute ? TRUE : FALSE,
-			"return_seconds" = trip.return_at ? max(0, round((trip.return_at - world.time) / (1 SECONDS))) : null,
+			"return_seconds" = max(0, round((trip.return_at - world.time) / (1 SECONDS))),
 		))
 	data["caravans"] = list(
 		"fleet" = SSeconomy.caravan_fleet,
 		"home" = SSeconomy.caravans_home(),
 		"rented" = SSeconomy.caravan_rentals,
-		"return_seconds" = max(0, round(SSeconomy.seconds_until_caravan_tally())),
 		"remembered_left" = SSeconomy.remembered_caravans_left,
 		"remembered_minutes" = CARAVAN_REMEMBERED_TIME / (1 MINUTES),
 		"trips" = trips,
