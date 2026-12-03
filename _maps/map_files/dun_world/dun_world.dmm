@@ -78205,7 +78205,7 @@
 /turf/open/floor/rogue/concrete,
 /area/rogue/outdoors/town/roofs/keep)
 "nfC" = (
-/mob/living/simple_animal/hostile/retaliate/rogue/chicken/rooster,
+/mob/living/simple_animal/hostile/retaliate/rogue/chicken,
 /turf/open/floor/rogue/hay,
 /area/rogue/indoors/town)
 "nfI" = (
@@ -133929,7 +133929,7 @@
 "wqj" = (
 /obj/structure/fluff/railing/corner/south_east,
 /obj/structure/fluff/railing/corner/south_west,
-/mob/living/simple_animal/hostile/retaliate/rogue/chicken/rooster,
+/mob/living/simple_animal/hostile/retaliate/rogue/chicken,
 /turf/open/floor/rogue/hay,
 /area/rogue/indoors/town)
 "wqr" = (
