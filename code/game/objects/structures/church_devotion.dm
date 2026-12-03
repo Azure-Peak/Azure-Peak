@@ -141,20 +141,18 @@ GLOBAL_LIST_INIT(church_relic_colors, list(
 		/datum/church_devotion_upgrade/fragmented/arms_3,
 	)
 
-	//Unique upgrades can go here, as well as exclusions.
-	//Astrata has unique upgrades for her revival, for example, so we override the regular revival upgrade tree.
-	//Necra doesn't have a normal miracle revival, for example, so we exclude her entirely from the revival tree.
+	//Unique upgrades can go here, as well as additional upgrades.
+	//Astrata and Necra have unique upgrades, so we override the regular upgrade tree.
 
 	var/list/group_upgrade_overrides = list(
 		"astrata" = list(
 			"revival" = /datum/church_devotion_upgrade/fragmented/revival/astrata,
 			"revival_2" = /datum/church_devotion_upgrade/fragmented/revival_2/astrata,
 		),
-	)
-	var/list/group_excluded_upgrade_types = list(
 		"necra" = list(
-			/datum/church_devotion_upgrade/fragmented/revival,
-			/datum/church_devotion_upgrade/fragmented/revival_2,
+			"revival" = /datum/church_devotion_upgrade/fragmented/revival/necra,
+			"revival_2" = /datum/church_devotion_upgrade/fragmented/revival_2/necra,
+			"arms_2" = /datum/church_devotion_upgrade/fragmented/arms_2/necra,
 		),
 	)
 	var/list/group_extra_upgrade_types = list()
@@ -164,9 +162,6 @@ GLOBAL_LIST_INIT(church_relic_colors, list(
 	for(var/group_id in groups)
 		var/list/overrides = group_upgrade_overrides[group_id]
 		var/list/group_types = shared_upgrade_types.Copy()
-		var/list/excluded_types = group_excluded_upgrade_types[group_id]
-		if(excluded_types)
-			group_types -= excluded_types
 		var/list/extra_types = group_extra_upgrade_types[group_id]
 		if(extra_types)
 			group_types += extra_types
@@ -225,6 +220,9 @@ GLOBAL_LIST_INIT(church_relic_colors, list(
 /datum/church_devotion_upgrade/fragmented/revival/astrata
 	description = "Sunblessed Anastasis no longer causes blindness."
 
+/datum/church_devotion_upgrade/fragmented/revival/necra
+	description = "The revived no longer gain stress from the Toll ritual."
+
 /datum/church_devotion_upgrade/fragmented/arms
 	id = "arms"
 	branch = "Arms"
@@ -262,6 +260,9 @@ GLOBAL_LIST_INIT(church_relic_colors, list(
 /datum/church_devotion_upgrade/fragmented/revival_2/astrata
 	description = "Sunblessed Anastasis has its cooldown halved."
 
+/datum/church_devotion_upgrade/fragmented/revival_2/necra
+	description = "The Toll ritual no longer applies Rites Expended to its caster."
+
 /datum/church_devotion_upgrade/fragmented/arms_2
 	id = "arms_2"
 	branch = "Arms"
@@ -270,6 +271,9 @@ GLOBAL_LIST_INIT(church_relic_colors, list(
 	tier = 2
 	cost = 250
 	prerequisites = list("arms")
+
+/datum/church_devotion_upgrade/fragmented/arms_2/necra
+	description = "Empowers Necra's unique relic dagger, Osteotome, with the blessing of silver."
 
 /datum/church_devotion_upgrade/fragmented/faith_3
 	id = "faith_3"
@@ -532,6 +536,9 @@ GLOBAL_LIST_INIT(church_relic_colors, list(
 			if(fragmented_patron.type == /datum/patron/divine/astrata)
 				var/message = upgrade.tier == 1 ? "Astrata's Sunblessed Anastasis no longer causes blindness." : "Astrata's Sunblessed Anastasis can be called upon twice as often."
 				notify_patron_followers(fragmented_patron, message)
+			else if(fragmented_patron.type == /datum/patron/divine/necra)
+				var/message = upgrade.tier == 1 ? "The revived no longer gain stress from Necra's Toll." : "Necra's Toll no longer applies Rites Expended to its caster."
+				notify_patron_role(fragmented_patron, "Acolyte", message)
 			else if(upgrade.tier == 1)
 				notify_patron_role(fragmented_patron, "Acolyte", "Your devotion to [fragmented_patron.name] strengthens. Revivals are much less taxxing on the subject.")
 			else

@@ -153,6 +153,9 @@ SUBSYSTEM_DEF(church_altar)
 	return is_type_in_list(offering, decorated_weapons)
 
 /obj/structure/altar/attackby(obj/item/offering, mob/living/user, params)
+	if(istype(offering, /obj/item/clothing/neck/roguetown/psicross/inhumen))
+		to_chat(user, span_warning("THE ALTAR REJECTS SYMBOLS OF THE FALSE GODS. BEGONE!"))
+		return TRUE
 	if(HAS_TRAIT(offering, TRAIT_CHURCH_IMPORTED))
 		to_chat(user, span_warning("The altar refuses items imported by the Church."))
 		return TRUE
@@ -161,7 +164,7 @@ SUBSYSTEM_DEF(church_altar)
 			to_chat(user, span_warning("The altar refuses stolen goods and town property."))
 			return TRUE
 	if((!is_type_in_list(offering, GLOB.offering_treasure_types) && !is_decorated_weapon(offering)) || istype(offering, /obj/item/roguecoin) || istype(offering, /obj/item/ingot))
-		to_chat(user, span_warning("The altar only accepts valuables and trinkets - not coins, raw ingots/materials, or regular armor/weapons."))
+		to_chat(user, span_warning("The altar only accepts valuables and artisan goods - not coins, raw ingots/materials, armors, or standard weapons."))
 		return ..()
 	var/value = offering.get_real_price()
 	if(value < ALTAR_MINIMUM_OFFERING_VALUE)
