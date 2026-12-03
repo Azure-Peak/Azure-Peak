@@ -393,7 +393,7 @@
 	H.cmode_music = 'sound/music/cmode/antag/combat_cutpurse.ogg'
 	if(H.mind)
 		var/primary_weapon = tgui_input_list(H, "Choose your primary weapon.", "TAKE UP ARMS", list("Dagger", "Rapier", "Sabre"))
-		var/secondary_weapon = tgui_input_list(H, "Choose your secondary weapon.", "TAKE UP ARMS", list("Bow", "Crossbow", "Light Crossbow", "Parrying Dagger"))
+		var/secondary_weapon = tgui_input_list(H, "Choose your secondary weapon.", "TAKE UP ARMS", list("Bow", "Crossbow", "Slurbow", "Parrying Dagger"))
 		H.set_blindness(0)
 		switch(primary_weapon)
 			if("Dagger")
@@ -431,7 +431,7 @@
 				H.adjust_skillrank_up_to(/datum/skill/combat/crossbows, SKILL_LEVEL_EXPERT, TRUE)
 				beltr = /obj/item/quiver/bolt/standard
 				backr = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow
-			if("Light Crossbow")
+			if("Slurbow")
 				H.adjust_skillrank_up_to(/datum/skill/combat/crossbows, SKILL_LEVEL_EXPERT, TRUE)
 				beltr = /obj/item/quiver/bolt/light
 				backr = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/slurbow
