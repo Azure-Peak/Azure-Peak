@@ -3,9 +3,10 @@
 #define MODE_BAIT 3
 
 // Shovels.
+	// Digging a hole..
 /obj/item/rogueweapon/shovel
 	name = "shovel"
-	desc = "Essential for digging (graves) in this darkened earth."
+	desc = "Essential for digging (graves, mostly) in this darkened earth."
 	icon_state = "shovel"
 	icon = 'icons/roguetown/weapons/tools.dmi'
 	sharpness = IS_BLUNT
@@ -391,6 +392,7 @@
 	max_integrity = 450
 
 // Burial-related items.
+	// Lay them to rest with modesty.
 /obj/item/burial_shroud
 	name = "winding sheet"
 	desc = "A burial veil for the deceased. It makes transporting bodies slightly more tolerable, and ensures that their spirits will not arrive to the afterlyfe without any coverings."

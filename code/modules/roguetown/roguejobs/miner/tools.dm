@@ -1,13 +1,15 @@
+// Picks.
+	// Strike the Earth!
 /obj/item/rogueweapon/pick
-	force = 17
-	force_wielded = 21
-	possible_item_intents = list(/datum/intent/pick/bad)
-	gripped_intents = list(/datum/intent/pick)
 	name = "iron pick"
 	desc = "This tool is essential to mine in the dark depths."
 	icon_state = "pick"
 	icon = 'icons/roguetown/weapons/tools.dmi'
 	sharpness = IS_BLUNT
+	force = 17
+	force_wielded = 21
+	possible_item_intents = list(/datum/intent/pick/bad)
+	gripped_intents = list(/datum/intent/pick)
 	//dropshrink = 0.8
 	wlength = WLENGTH_NORMAL
 	max_integrity = 400

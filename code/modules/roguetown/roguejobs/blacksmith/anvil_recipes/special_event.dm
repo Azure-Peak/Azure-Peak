@@ -1,5 +1,5 @@
 /datum/anvil_recipe/tools/iron/lamptern_fog
-	name = "Lamptern, necran fog repelling (x2)(+3 silver)"
+	name = "Lamptern, Necrofog Repelling (x2) (+3 Silver)"
 	category = "Iron"
 	req_bar = /obj/item/ingot/iron
 	additional_items = list(/obj/item/ingot/silver, /obj/item/ingot/silver, /obj/item/ingot/silver)
@@ -9,7 +9,7 @@
 	tech_unlocked = FALSE
 
 /datum/anvil_recipe/tools/iron/lamptern_fog_blacksteel
-	name = "Lamptern, necran fog repelling (x1)(+1 blacksteel)"
+	name = "Lamptern, Necrofog Repelling (+1 Blacksteel)"
 	category = "Iron"
 	req_bar = /obj/item/ingot/iron
 	additional_items = list(/obj/item/ingot/blacksteel)

@@ -1,4 +1,5 @@
 // Hammers.
+	// I was going to do a 'hammertime' comment here, but I feel like that might be in poor taste.
 /obj/item/rogueweapon/hammer
 	name = "hammer"
 	desc = "If you see this - scream, cry, piss, run, shit yourself, then report it to a dev. This shouldn't be here."
@@ -491,6 +492,7 @@
 	force = 28
 
 // Tongs.
+	// For gripping alloys that'd otherwise melt your stuff clean off.
 /obj/item/rogueweapon/tongs
 	name = "tongs"
 	desc = "A pair of iron tongs that'll hold onto Psydonia's hottest metal, betwixt a hammering and an anvil's song to forge masterworks of craft."
