@@ -58,11 +58,4 @@
 		var/datum/antagonist/new_antag = new /datum/antagonist/assassin()
 		H.mind.add_antag_datum(new_antag)
 		H.grant_language(/datum/language/thievescant)
-		var/wanted = list("I am a notorious criminal", "I am a nobody")
-		var/wanted_choice = tgui_input_list(H, "Are you a known criminal?", wanted)
-		switch(wanted_choice)
-			if("I am a notorious criminal") //Extra challenge for those who want it
-				bandit_select_bounty(H)
-				ADD_TRAIT(H, TRAIT_KNOWNCRIMINAL, TRAIT_GENERIC)
-			if("I am a nobody") //Nothing ever happens
-				return
+		bandit_select_bounty(H)

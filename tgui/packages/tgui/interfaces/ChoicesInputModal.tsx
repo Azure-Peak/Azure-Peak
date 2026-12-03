@@ -16,7 +16,6 @@ import {
   subTabBarStyle,
   subTabStyle,
   subtitleStyle,
-  titleStyle,
 } from './common/parchment';
 
 type Question = {
@@ -41,6 +40,24 @@ const noteStyle: CSSProperties = {
   fontSize: FONT_SMALL,
   fontStyle: 'italic',
   marginTop: '3px',
+};
+
+const WINDOW_WIDTH = 680;
+const MAX_WINDOW_HEIGHT = 820;
+const OPTION_CHARS_PER_LINE = 46;
+
+const estimateHeight = (question: Question) => {
+  const chars = (question.options || []).reduce(
+    (sum, option) => sum + option.length + 4,
+    0,
+  );
+  const lines = Math.max(1, Math.ceil(chars / OPTION_CHARS_PER_LINE));
+  return (
+    16 +
+    lines * 38 +
+    (question.desc ? 20 : 0) +
+    (question.option_descs ? 22 : 0)
+  );
 };
 
 export const ChoicesInputModal = () => {
@@ -74,17 +91,24 @@ export const ChoicesInputModal = () => {
   return (
     <Window
       title={title}
-      width={560}
-      height={200 + questions.length * 60}
+      width={WINDOW_WIDTH}
+      height={Math.min(
+        MAX_WINDOW_HEIGHT,
+        questions.reduce(
+          (sum, question) => sum + estimateHeight(question),
+          message ? 160 : 110,
+        ),
+      )}
       theme="parchment"
     >
       <Window.Content scrollable>
         <div style={pageStyle}>
-          <div style={titleStyle}>{title}</div>
           {!!message && (
-            <div style={subtitleStyle}>{decodeHtmlEntities(message)}</div>
+            <>
+              <div style={subtitleStyle}>{decodeHtmlEntities(message)}</div>
+              <hr style={rulerStyle} />
+            </>
           )}
-          <hr style={rulerStyle} />
           {questions.filter(isShown).map((question) => (
             <div key={question.name} style={fieldRowStyle}>
               <div style={{ ...fieldLabelStyle, paddingTop: '3px' }}>

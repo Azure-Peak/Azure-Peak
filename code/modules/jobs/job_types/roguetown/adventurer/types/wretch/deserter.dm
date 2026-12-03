@@ -81,8 +81,7 @@
 		H.mind.AddSpell(new /datum/action/cooldown/spell/order/onfeet)
 		H.mind.AddSpell(new /obj/effect/proc_holder/spell/self/convertrole/brotherhood)
 		H.set_blindness(0)
-		ask_class_choices(H)
-		wretch_select_bounty(H)
+		wanted_bounty = new /datum/wanted_bounty/wretch(H)
 
 /datum/class_choice/deserter_knight_weapon
 	name = "Weapon"

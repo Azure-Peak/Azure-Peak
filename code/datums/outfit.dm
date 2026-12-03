@@ -147,6 +147,7 @@
 
 	var/datum/advclass/advclass
 	var/list/class_answers
+	var/datum/wanted_bounty/wanted_bounty
 
 /**
 	* Called at the start of the equip proc
@@ -200,7 +201,8 @@
 		descriptions[question] = extra_descriptions[question]
 	for(var/question in extra_option_descriptions)
 		option_descriptions[question] = extra_option_descriptions[question]
-	class_answers = tgui_input_choices(H, "Choose your equipment.", advclass?.name || name, questions, requires, extra_defaults, extra_validators, descriptions, option_descriptions)
+	wanted_bounty?.add_questions(questions, requires, descriptions, option_descriptions)
+	class_answers = tgui_input_choices(H, length(choices) ? "Choose your equipment." : null, advclass?.name || name, questions, requires, extra_defaults, extra_validators, descriptions, option_descriptions)
 	if(!class_answers)
 		class_answers = list()
 		for(var/datum/class_choice/choice as anything in choices)
@@ -209,6 +211,7 @@
 	for(var/datum/class_choice/choice as anything in choices)
 		if(choice.name in class_answers)
 			choice.apply(H, src, class_answers[choice.name])
+	wanted_bounty?.apply(H, class_answers)
 	return class_answers
 
 /**
@@ -225,7 +228,7 @@
 		var/datum/charflaw/forlorne/forlorne_vice = H.get_flaw(/datum/charflaw/forlorne)
 		forlorne_vice?.send_away(H)
 	pre_equip(H, visualsOnly)
-	if(!visualsOnly && length(advclass?.subclass_choices) && isnull(class_answers))
+	if(!visualsOnly && (length(advclass?.subclass_choices) || wanted_bounty) && isnull(class_answers))
 		ask_class_choices(H)
 
 	//Start with uniform,suit,backpack for additional slots
