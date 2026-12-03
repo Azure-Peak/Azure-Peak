@@ -1,4 +1,4 @@
-/mob/living/carbon/human/proc/select_skeleton_features(with_body = FALSE, list/questions = list())
+/mob/living/carbon/human/proc/select_skeleton_features(with_body = FALSE, list/questions = list(), name_role)
 	var/list/valid_skulls = list("Human" = null)
 	for(var/skull_path in subtypesof(/datum/sprite_accessory/snout/skeleton))
 		var/datum/sprite_accessory/skull = new skull_path()
@@ -28,10 +28,11 @@
 			current["Tail"] = tail_name
 
 	var/list/validators
-	if(with_body)
+	if(name_role)
 		questions.Insert(1, "Name")
 		questions["Name"] = MAX_NAME_LEN
 		validators = list("Name" = CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(chosen_name_error)))
+	if(with_body)
 		questions["Pronouns"] = GLOB.pronouns_list
 		questions["Body Type"] = body_types
 	if(head)
@@ -42,11 +43,12 @@
 	if(!answers || QDELETED(src))
 		return null
 
-	if(with_body)
+	if(name_role)
 		var/old_name = real_name
 		begin_rename()
 		real_name = reject_bad_name(html_decode(answers["Name"]))
-		register_chosen_name(old_name, uppertext(job))
+		register_chosen_name(old_name, name_role)
+	if(with_body)
 		pronouns = answers["Pronouns"]
 		gender = body_types[answers["Body Type"]]
 

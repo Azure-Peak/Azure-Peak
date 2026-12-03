@@ -122,7 +122,7 @@ NECRO SKELETONS
 	H.adjust_blindness(-3)
 	var/tabards = list("Black Jupon", "Black Tabard", "Black Cloak", "Black Toga")
 	var/weapons = list("Sword + Shield", "Spear", "Mace + Shield", "Axe + Shield", "Flail + Shield")
-	var/list/answers = H.select_skeleton_features(TRUE, list("Cloak" = tabards, "Weapon" = weapons))
+	var/list/answers = H.select_skeleton_features(TRUE, list("Cloak" = tabards, "Weapon" = weapons), name_role = "GREATER SKELETON")
 	H.set_blindness(0)
 	switch(answers?["Cloak"])
 		if("Black Jupon")
@@ -205,13 +205,15 @@ NECRO SKELETONS
 	H.adjust_blindness(-3)
 	var/tabards = list("Black Jupon", "Black Tabard", "Black Cloak", "Black Toga")
 	var/weapons = list("Bow", "Sling", "Crossbow")
-	var/list/answers = H.select_skeleton_features(TRUE, list("Cloak" = tabards, "Weapon" = weapons))
+	var/list/answers = H.select_skeleton_features(TRUE, list("Cloak" = tabards, "Weapon" = weapons), name_role = "GREATER SKELETON")
 	H.set_blindness(0)
 	switch(answers?["Cloak"])
 		if("Black Jupon")
 			cloak = /obj/item/clothing/cloak/tabard/stabard/surcoat/necro
 		if("Black Tabard")
 			cloak = /obj/item/clothing/cloak/tabard/necro
+		if("Black Cloak")
+			cloak = /obj/item/clothing/cloak/half/lich
 		if("Black Toga")
 			cloak = /obj/item/clothing/cloak/tabard/toga/lich
 	switch(answers?["Weapon"])
@@ -288,7 +290,7 @@ NECRO SKELETONS
 	H.adjust_blindness(-3)
 	var/tabards = list("Black Jupon", "Black Tabard", "Black Cloak", "Black Toga")
 	var/weapons = list("Greatsword", "Spear", "Great Flail", "Warhammer + Shield")
-	var/list/answers = H.select_skeleton_features(TRUE, list("Helm" = helmets, "Cloak" = tabards, "Weapon" = weapons))
+	var/list/answers = H.select_skeleton_features(TRUE, list("Helm" = helmets, "Cloak" = tabards, "Weapon" = weapons), name_role = "GREATER SKELETON")
 	H.set_blindness(0)
 	var/helmchoice = answers?["Helm"]
 	if(helmchoice && helmchoice != "None")
@@ -383,7 +385,7 @@ NECRO SKELETONS
 	beltl = /obj/item/rogueweapon/pick
 
 	var/tabards = list("Black Jupon", "Black Tabard", "Black Cloak", "Black Toga")
-	var/list/answers = H.select_skeleton_features(TRUE, list("Cloak" = tabards))
+	var/list/answers = H.select_skeleton_features(TRUE, list("Cloak" = tabards), name_role = "GREATER SKELETON")
 	switch(answers?["Cloak"])
 		if("Black Jupon")
 			cloak = /obj/item/clothing/cloak/tabard/stabard/surcoat/necro

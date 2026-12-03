@@ -78,7 +78,7 @@ LICH SKELETONS
 	var/weapons = list("Gladius","Khopesh","Shortsword","Axe","Flail")
 	var/legionnairesidearm = list("A Javelin's Bag + Ancient Shield", "A Throwing Net + Ancient Shield", "A Sling With Decrepit Pellets + Wooden Shield", "An Ancient Dagger + Ancient Shield")
 	var/tabards = list("Black Jupon", "Black Tabard", "Black Cloak + Greathood", "Black Toga")
-	var/list/answers = H.select_skeleton_features(TRUE, list("Weapon" = weapons, "Sidearm" = legionnairesidearm, "Cloak" = tabards))
+	var/list/answers = H.select_skeleton_features(TRUE, list("Weapon" = weapons, "Sidearm" = legionnairesidearm, "Cloak" = tabards), name_role = "FORTIFIED SKELETON")
 	H.set_blindness(0)
 	switch(answers?["Weapon"])
 		if("Gladius")
@@ -180,7 +180,7 @@ LICH SKELETONS
 	H.adjust_blindness(-3)
 	var/weapons = list("Bow & 24 Arrows", "Bow & 24 Broadheads", "Longbow & 24 Arrows", "Longbow & 24 Broadheads", "Crossbow & 16 Bolts", "Sling + Ancient Shield")
 	var/tabards = list("Black Cloak + Greathood", "Black Jupon", "Black Tabard", "Black Toga")
-	var/list/answers = H.select_skeleton_features(TRUE, list("Missile" = weapons, "Cloak" = tabards))
+	var/list/answers = H.select_skeleton_features(TRUE, list("Missile" = weapons, "Cloak" = tabards), name_role = "FORTIFIED SKELETON")
 	H.set_blindness(0)
 	switch(answers?["Missile"])
 		if("Bow & 24 Arrows")
@@ -279,7 +279,7 @@ LICH SKELETONS
 	var/weapons = list("Greatweapon - Greatsword, -2 CON / +2 STR / -1 SPD", "Greatweapon - Grand Mace, -3 CON / +2 STR / -1 SPD", "Pikeman - Spear, +1 STR", "Pikeman - Bardiche, +1 STR", "Shieldbearer - Mace + Shield, +3 WIL / -1 SPD", "Shieldbearer - Warhammer + Shield, +3 WIL / -1 SPD")
 	var/armors = list("Sayovard + Cuirass & Hauberk", "Bascinet + Heavy Hauberk")
 	var/tabards = list("Black Tabard", "Black Jupon", "Black Cloak + Greathood", "Black Toga")
-	var/list/answers = H.select_skeleton_features(TRUE, list("Discipline" = weapons, "Plate" = armors, "Cloak" = tabards))
+	var/list/answers = H.select_skeleton_features(TRUE, list("Discipline" = weapons, "Plate" = armors, "Cloak" = tabards), name_role = "FORTIFIED SKELETON")
 	H.set_blindness(0)
 	switch(answers?["Discipline"])
 		if("Greatweapon - Greatsword, -2 CON / +2 STR / -1 SPD") //Nasty Special, decent strength, slower, lower con.
@@ -422,7 +422,7 @@ LICH SKELETONS
 	H.adjust_blindness(-3)
 	var/tabards = list("Black Cloak", "Black Jupon", "Black Tabard", "Black Toga")
 	var/hats = list("Function (Gilbranze Helmet)", "Form (Sapper Cap)")
-	var/list/answers = H.select_skeleton_features(TRUE, list("Cloak" = tabards, "Hat" = hats))
+	var/list/answers = H.select_skeleton_features(TRUE, list("Cloak" = tabards, "Hat" = hats), name_role = "FORTIFIED SKELETON")
 	H.set_blindness(0)
 	switch(answers?["Cloak"])
 		if("Black Jupon")
@@ -506,7 +506,7 @@ LICH SKELETONS
 	H.adjust_blindness(-3)
 	var/weapons = list("Gladius", "Dagger")
 	var/tabards = list("Black Cloak + Greathood", "Black Jupon", "Black Toga")
-	var/list/answers = H.select_skeleton_features(TRUE, list("Sidearm" = weapons, "Cloak" = tabards))
+	var/list/answers = H.select_skeleton_features(TRUE, list("Sidearm" = weapons, "Cloak" = tabards), name_role = "FORTIFIED SKELETON")
 	H.set_blindness(0)
 	switch(answers?["Sidearm"])
 		if("Gladius")
@@ -586,7 +586,7 @@ LICH SKELETONS
 	H.adjust_blindness(-3)
 	var/weapons = list("Flamberge", "Flail + Greatshield")
 	var/tabards = list("Black Tabard", "Black Jupon", "Black Toga")
-	var/list/answers = H.select_skeleton_features(TRUE, list("Greatweapon" = weapons, "Cloak" = tabards))
+	var/list/answers = H.select_skeleton_features(TRUE, list("Greatweapon" = weapons, "Cloak" = tabards), name_role = "FORTIFIED SKELETON")
 	H.set_blindness(0)
 	switch(answers?["Greatweapon"])
 		if("Flamberge")
@@ -690,7 +690,7 @@ LICH SKELETONS
 		if("macebearer")
 			questions["Weapon"] = list("Ancient Mace", "Ancient Warhammer", "Ancient Grand Mace", "Ancient Alloy Axe", "Steel Greataxe")
 	questions["Cloak"] = list("Black Tabard", "Black Jupon", "Black Toga")
-	var/list/answers = H.select_skeleton_features(TRUE, questions)
+	var/list/answers = H.select_skeleton_features(TRUE, questions, name_role = "FORTIFIED SKELETON")
 	// used to handle skill assignment automatically
 	var/obj/item/rogueweapon/granted_weapon = null
 	switch(spellblade_chant_selected)
@@ -841,7 +841,7 @@ LICH SKELETONS
 
 	H.mind.RemoveSpell(/datum/action/cooldown/spell/miracle/bloodmiracle) //We don't have blood, QOL since we can't use this.
 
-	H.select_skeleton_features(TRUE)
+	H.select_skeleton_features(TRUE, name_role = "FORTIFIED SKELETON")
 
 	// Reorder undead eyes action to the end, hacky but makes it easier to focus.
 	var/obj/item/organ/eyes/existing_eyes = H.getorganslot(ORGAN_SLOT_EYES)
