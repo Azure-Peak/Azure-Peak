@@ -2217,6 +2217,7 @@
 #include "code\modules\husbandry\domestic_animal.dm"
 #include "code\modules\husbandry\fogbeast.dm"
 #include "code\modules\husbandry\goat.dm"
+#include "code\modules\husbandry\herd_specialty.dm"
 #include "code\modules\husbandry\hog.dm"
 #include "code\modules\husbandry\livestock_profile.dm"
 #include "code\modules\husbandry\livestock_task.dm"

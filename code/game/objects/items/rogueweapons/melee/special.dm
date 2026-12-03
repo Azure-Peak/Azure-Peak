@@ -759,6 +759,7 @@
 	gripsprite = TRUE
 	wlength = WLENGTH_GREAT
 	w_class = WEIGHT_CLASS_BULKY
+	slot_flags = ITEM_SLOT_BACK
 	minstr = 8
 	max_blade_int = 120
 	anvilrepair = /datum/skill/craft/carpentry

@@ -71,7 +71,7 @@
 	belt = /obj/item/storage/belt/rogue/leather/rope/upgraded
 	beltr = /obj/item/storage/keyring/soilson
 	beltl = /obj/item/halter
-	backr = /obj/item/storage/backpack/rogue/backpack
+	backl = /obj/item/storage/backpack/rogue/backpack
 	backpack_contents = list(
 		/obj/item/flashlight/flare/torch = 1,
 		/obj/item/rogueweapon/huntingknife = 1,
@@ -138,29 +138,10 @@
 		/datum/skill/misc/medicine = SKILL_LEVEL_NOVICE,
 		/datum/skill/misc/reading = SKILL_LEVEL_NOVICE,
 	)
-	var/list/herd_specialties = list(
-		"Shepherd" = list(TRAIT_SHEPHERD, list(/mob/living/simple_animal/hostile/retaliate/rogue/goat/goatlet, /mob/living/simple_animal/hostile/retaliate/rogue/goat/goatletboy)),
-		"Swineherd" = list(TRAIT_SWINEHERD, list(/mob/living/simple_animal/hostile/retaliate/rogue/swine/piglet, /mob/living/simple_animal/hostile/retaliate/rogue/swine/hog/piglet)),
-		"Cowherd (Azurian Pied)" = list(TRAIT_COWHERD, list(/mob/living/simple_animal/hostile/retaliate/rogue/cow/cowlet)),
-		"Cowherd (Aavnic Red)" = list(TRAIT_COWHERD, list(/mob/living/simple_animal/hostile/retaliate/rogue/cow/cowlet/red)),
-		"Poulter" = list(TRAIT_POULTER, list(/mob/living/simple_animal/hostile/retaliate/rogue/chick, /mob/living/simple_animal/hostile/retaliate/rogue/chick, /mob/living/simple_animal/hostile/retaliate/rogue/chick)),
-	)
 
 /datum/advclass/herdsman/post_equip(mob/living/carbon/human/H)
 	. = ..()
-	var/choice = tgui_input_list(H, "Choose your herd", "Herd", herd_specialties)
-	if(!choice)
-		choice = herd_specialties[1]
-	var/list/specialty = herd_specialties[choice]
-	ADD_TRAIT(H, specialty[1], JOB_TRAIT)
-	var/turf/home = get_turf(H)
-	if(!home)
-		return
-	for(var/young_type in specialty[2])
-		var/mob/living/simple_animal/hostile/retaliate/rogue/young = new young_type(home)
-		young.tame = TRUE
-		young.pet_passive = TRUE
-		young.friends |= H
+	grant_herd_specialty(H)
 
 /datum/outfit/job/roguetown/farmer/herdsman/pre_equip(mob/living/carbon/human/H)
 	..()
@@ -172,7 +153,8 @@
 	belt = /obj/item/storage/belt/rogue/leather/rope/upgraded
 	beltr = /obj/item/storage/keyring/soilson
 	beltl = /obj/item/halter
-	backr = /obj/item/storage/backpack/rogue/backpack
+	backl = /obj/item/storage/backpack/rogue/backpack
+	backr = /obj/item/rogueweapon/scythe
 	backpack_contents = list(
 		/obj/item/flashlight/flare/torch = 1,
 		/obj/item/rogueweapon/huntingknife = 1,
