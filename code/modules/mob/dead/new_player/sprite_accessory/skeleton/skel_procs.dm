@@ -27,18 +27,26 @@
 		if(tail_organ && valid_tails[tail_name] == tail_organ.accessory_type)
 			current["Tail"] = tail_name
 
+	var/list/validators
 	if(with_body)
+		questions.Insert(1, "Name")
+		questions["Name"] = MAX_NAME_LEN
+		validators = list("Name" = CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(chosen_name_error)))
 		questions["Pronouns"] = GLOB.pronouns_list
 		questions["Body Type"] = body_types
 	if(head)
 		questions["Skull"] = valid_skulls
 	questions["Tail"] = valid_tails
 
-	var/list/answers = tgui_input_choices(src, "Choose your features.", "Skeleton", questions, null, current)
+	var/list/answers = tgui_input_choices(src, "Choose your features.", "Skeleton", questions, null, current, validators)
 	if(!answers || QDELETED(src))
 		return null
 
 	if(with_body)
+		var/old_name = real_name
+		begin_rename()
+		real_name = reject_bad_name(html_decode(answers["Name"]))
+		register_chosen_name(old_name, uppertext(job))
 		pronouns = answers["Pronouns"]
 		gender = body_types[answers["Body Type"]]
 

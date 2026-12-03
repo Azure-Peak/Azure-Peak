@@ -1,13 +1,17 @@
+import { useState } from 'react';
 import { decodeHtmlEntities } from 'tgui-core/string';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
 import {
+  FONT_SMALL,
   fieldLabelStyle,
   fieldRowStyle,
   inkButtonStyle,
+  inkInputStyle,
   pageStyle,
   rulerStyle,
+  SEAL_RED,
   subTabBarStyle,
   subTabStyle,
   subtitleStyle,
@@ -16,7 +20,8 @@ import {
 
 type Question = {
   name: string;
-  options: string[];
+  options: string[] | null;
+  max_length: number | null;
   requires: Record<string, string> | null;
 };
 
@@ -25,16 +30,36 @@ type Data = {
   message: string;
   questions: Question[];
   answers: Record<string, string>;
+  errors: Record<string, string>;
 };
 
 export const ChoicesInputModal = () => {
   const { act, data } = useBackend<Data>();
-  const { title, message, questions = [], answers = {} } = data;
+  const {
+    title,
+    message,
+    questions = [],
+    answers = {},
+    errors = {},
+  } = data;
+
+  const [texts, setTexts] = useState<Record<string, string>>(() =>
+    Object.fromEntries(
+      questions
+        .filter((question) => !question.options)
+        .map((question) => [
+          question.name,
+          decodeHtmlEntities(answers[question.name] || ''),
+        ]),
+    ),
+  );
 
   const isShown = (question: Question) =>
     Object.entries(question.requires || {}).every(
       ([other, needed]) => answers[other] === needed,
     );
+
+  const submit = () => act('submit', { texts });
 
   return (
     <Window
@@ -51,32 +76,62 @@ export const ChoicesInputModal = () => {
           )}
           <hr style={rulerStyle} />
           {questions.filter(isShown).map((question) => (
-            <div
-              key={question.name}
-              style={{ ...fieldRowStyle, alignItems: 'center' }}
-            >
-              <div style={fieldLabelStyle}>{question.name}</div>
-              <div style={{ ...subTabBarStyle, flex: 1, margin: 0 }}>
-                {question.options.map((option) => (
-                  <div
-                    key={option}
-                    style={subTabStyle(answers[question.name] === option)}
-                    onClick={() =>
-                      act('select', { question: question.name, option })
-                    }
-                  >
-                    {option}
+            <div key={question.name} style={fieldRowStyle}>
+              <div style={{ ...fieldLabelStyle, paddingTop: '3px' }}>
+                {question.name}
+              </div>
+              <div style={{ flex: 1 }}>
+                {question.options ? (
+                  <div style={{ ...subTabBarStyle, margin: 0 }}>
+                    {question.options.map((option) => (
+                      <div
+                        key={option}
+                        style={subTabStyle(answers[question.name] === option)}
+                        onClick={() =>
+                          act('select', { question: question.name, option })
+                        }
+                      >
+                        {option}
+                      </div>
+                    ))}
                   </div>
-                ))}
+                ) : (
+                  <input
+                    type="text"
+                    autoFocus
+                    value={texts[question.name] || ''}
+                    maxLength={question.max_length || undefined}
+                    style={{
+                      ...inkInputStyle,
+                      width: '100%',
+                      boxSizing: 'border-box',
+                    }}
+                    onChange={(e) =>
+                      setTexts({ ...texts, [question.name]: e.target.value })
+                    }
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter') {
+                        submit();
+                      }
+                    }}
+                  />
+                )}
+                {!!errors[question.name] && (
+                  <div
+                    style={{
+                      color: SEAL_RED,
+                      fontSize: FONT_SMALL,
+                      marginTop: '3px',
+                    }}
+                  >
+                    {errors[question.name]}
+                  </div>
+                )}
               </div>
             </div>
           ))}
           <div style={{ textAlign: 'center', marginTop: '14px' }}>
-            <button
-              type="button"
-              style={inkButtonStyle({})}
-              onClick={() => act('submit')}
-            >
+            <button type="button" style={inkButtonStyle({})} onClick={submit}>
               Confirm
             </button>
           </div>
