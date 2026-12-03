@@ -157,7 +157,7 @@
 
 /datum/rmb_intent/feint
 	name = "feint"
-	desc = "(RMB WHILE IN COMBAT MODE) A deceptive half-attack with no follow-through, meant to force your opponent to open their guard. Will fail on targets that are relaxed and less alert. Feinting someone channeling a yellow or red intent spell will always leave them Vulnerable and cancel their cast."
+	desc = "(RMB WHILE IN COMBAT MODE) A deceptive half-attack with no follow-through, meant to force your opponent to open their guard. Will fail on targets that are relaxed and less alert. Feinting will cancel any yellow / red (Channelled) attacks while it is being charged from a caster and make them VULNERABLE, leaving you room to counterattack them."
 	icon_state = "rmbfeint"
 	var/feintdur = 7.5 SECONDS
 

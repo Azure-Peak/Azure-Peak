@@ -3,7 +3,7 @@
 	name = "Dragon's Breath"
 	expose_caster_on_deflect = FALSE
 	desc = "Let loose a wide cone of flame that erupts forward, burning everything in its path and pushing back anyone it hits. \
-	The windup leaves you committed and wide open. These strikes can be stopped by being feinted.\n\
+	The windup leaves you committed and wide open.\n\
 	Fire spells apply scorched effects - at 4 scorched, an armor piercing wound is applied to the head or chest: whichever you are aiming at, and randomly if aiming elsewhere."
 	button_icon_state = "fire_blast"
 	sound = 'sound/magic/fireball.ogg'
