@@ -33,6 +33,13 @@
 	tempo_capable = FALSE //already removed by being a skeleton, in case we add it to the UI in future.
 	adv_stat_ceiling = list(STAT_INTELLIGENCE = 12, STAT_SPEED = 9, STAT_CONSTITUTION = 10, STAT_WILLPOWER = 12) //infinite fatigue + spellblade fuckery vs vamp
 	extra_context = "This class is unable to be revived and all forms of death will gib you."
+	subclass_choices = list(
+		/datum/class_choice/ancient_spellblade_helm,
+		/datum/class_choice/ancient_blade_weapon,
+		/datum/class_choice/ancient_phalangite_weapon,
+		/datum/class_choice/ancient_macebearer_weapon,
+		/datum/class_choice/ancient_cloak,
+	)
 
 /datum/outfit/job/roguetown/wretch/ancient_spellblade
 
@@ -55,8 +62,6 @@
 	H.set_patron(/datum/patron/inhumen/zizo)
 	if(H.mind)
 		H.mind.add_antag_datum(new /datum/antagonist/skeleton())
-
-	H.choose_name_popup("Ancient Azurcaephan")
 
 	H.cmode_music = 'sound/music/combat_weird.ogg'
 
@@ -89,77 +94,14 @@
 	var/spellblade_chant_selected = prompt_spellblade_choice(H, get_spellblade_chant_html(src, H, "undead"))
 	var/datum/spellblade_chant/chant = GLOB.spellblade_chants[spellblade_chant_selected]
 	chant.apply_chant(H)
+	given_class_answers = list("Chant" = spellblade_chant_selected)
 
 	if(H.mind)
 		H.mind.AddSpell(new /obj/effect/proc_holder/spell/self/suicidebomb/lesser)
 		H.mind.AddSpell(new /datum/action/cooldown/spell/bonemend)
 
 	H.adjust_blindness(-3)
-	var/helmets = list(
-		"Gilbranze Helmet"	= /obj/item/clothing/head/roguetown/helmet/heavy/paalloy,
-		"None",
-	)
-	var/helmchoice = tgui_input_list(H, "Choose your Helm.", "A VISAGE UNBOUND.", helmets)
-	if(helmchoice != "None")
-		head = helmets[helmchoice]
-
-	// used to handle skill assignment automatically
-	var/obj/item/rogueweapon/granted_weapon = null
-	switch(spellblade_chant_selected)
-		if("blade")
-			var/weapons = list("Ancient Khopesh", "Ancient Longsword", "Ancient Dagger")
-			var/weapon_choice = tgui_input_list(H, "Choose your WEAPON.", "RAGE AGAINST THE LYVING.", weapons)
-			switch(weapon_choice)
-				if("Ancient Khopesh")
-					beltr = granted_weapon = /obj/item/rogueweapon/sword/sabre/palloy
-				if("Ancient Longsword")
-					beltr = granted_weapon = /obj/item/rogueweapon/sword/long/palloy //role unique
-				if("Ancient Dagger")
-					beltr = granted_weapon = /obj/item/rogueweapon/huntingknife/idagger/steel/padagger
-		if("phalangite")
-			var/weapons = list("Ancient Spear", "Ancient Bardiche", "Dory")
-			var/weapon_choice = tgui_input_list(H, "Choose your WEAPON.", "RAGE AGAINST THE LYVING.", weapons)
-			switch(weapon_choice)
-				if("Ancient Spear")
-					r_hand = granted_weapon = /obj/item/rogueweapon/spear/paalloy
-					backr = /obj/item/rogueweapon/scabbard/gwstrap
-				if("Ancient Bardiche")
-					r_hand = granted_weapon = /obj/item/rogueweapon/halberd/bardiche/paalloy
-					backr = /obj/item/rogueweapon/scabbard/gwstrap
-				if("Dory")
-					r_hand = granted_weapon = /obj/item/rogueweapon/spear/spellblade
-					backr = /obj/item/rogueweapon/shield/heater
-		if("macebearer")
-			var/weapons = list("Ancient Mace", "Ancient Warhammer", "Ancient Grand Mace", "Ancient Alloy Axe", "Steel Greataxe")
-			var/weapon_choice = tgui_input_list(H, "Choose your WEAPON.", "RAGE AGAINST THE LYVING.", weapons)
-			switch(weapon_choice)
-				if("Ancient Mace")
-					beltr = granted_weapon = /obj/item/rogueweapon/mace/steel/palloy
-				if("Ancient Warhammer")
-					beltr = granted_weapon = /obj/item/rogueweapon/mace/warhammer/steel/paalloy
-				if("Ancient Grand Mace")
-					r_hand = granted_weapon = /obj/item/rogueweapon/mace/goden/steel/paalloy
-					backr = /obj/item/rogueweapon/scabbard/gwstrap
-				if("Ancient Alloy Axe")
-					beltr = granted_weapon = /obj/item/rogueweapon/stoneaxe/woodcut/steel/paaxe
-				if("Steel Greataxe")
-					r_hand = granted_weapon = /obj/item/rogueweapon/greataxe/steel
-					backr = /obj/item/rogueweapon/scabbard/gwstrap
-	if(granted_weapon)
-		H.adjust_skillrank_up_to(granted_weapon::associated_skill, SKILL_LEVEL_EXPERT, TRUE)
 	H.set_blindness(0)
-
-	var/tabards = list("Black Jupon", "Black Tabard", "Black Cloak", "Black Toga")
-	var/tabard_choice = tgui_input_list(H, "Choose your CLOAK.", "BEAR YOUR HERALDRY.", tabards)
-	switch(tabard_choice)
-		if("Black Jupon")
-			cloak = /obj/item/clothing/cloak/tabard/stabard/surcoat/necro
-		if("Black Tabard")
-			cloak = /obj/item/clothing/cloak/tabard/necro
-		if("Black Cloak")
-			cloak = /obj/item/clothing/cloak/half/lich
-		if("Black Toga")
-			cloak = /obj/item/clothing/cloak/tabard/toga/lich
 
 	// Reorder undead eyes action to the end
 	var/obj/item/organ/eyes/existing_eyes = H.getorganslot(ORGAN_SLOT_EYES)
@@ -170,4 +112,94 @@
 	H.energy = H.max_energy
 
 	to_chat(H, span_danger("You are playing an Antagonist role. Your very existence is an abomination — everyone is justified in laying you down. You are an ancient warrior risen from death, not a comedic skeleton. Having fun with your character is encouraged, but do not use the role to grief or disregard the setting — play it with gravitas and create memorable moments. Failure to maintain High Roleplay standards may result in punishment."))
-	H.select_skeleton_features()
+	var/datum/skeleton_features/features = new(H, FALSE, "Ancient Azurcaephan")
+	var/list/questions = list()
+	var/list/defaults = list()
+	var/list/validators = list()
+	features.add_questions(questions, defaults, validators)
+	features.apply(H, ask_class_choices(H, questions, defaults, validators))
+
+/datum/class_choice/ancient_spellblade_helm
+	name = "Helm"
+	slot = "head"
+	options = list(
+		"Gilbranze Helmet" = /obj/item/clothing/head/roguetown/helmet/heavy/paalloy,
+		"None",
+	)
+
+/datum/class_choice/ancient_blade_weapon
+	name = "Blade Weapon"
+	requires = list("Chant" = "blade")
+	options = list(
+		"Ancient Khopesh" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT),
+			"beltr" = /obj/item/rogueweapon/sword/sabre/palloy,
+		),
+		"Ancient Longsword" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT),
+			"beltr" = /obj/item/rogueweapon/sword/long/palloy, //role unique
+		),
+		"Ancient Dagger" = list(
+			"skills" = list(/datum/skill/combat/knives = SKILL_LEVEL_EXPERT),
+			"beltr" = /obj/item/rogueweapon/huntingknife/idagger/steel/padagger,
+		),
+	)
+
+/datum/class_choice/ancient_phalangite_weapon
+	name = "Phalangite Weapon"
+	requires = list("Chant" = "phalangite")
+	options = list(
+		"Ancient Spear" = list(
+			"skills" = list(/datum/skill/combat/polearms = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/spear/paalloy,
+			"backr" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+		"Ancient Bardiche" = list(
+			"skills" = list(/datum/skill/combat/polearms = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/halberd/bardiche/paalloy,
+			"backr" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+		"Dory" = list(
+			"skills" = list(/datum/skill/combat/polearms = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/spear/spellblade,
+			"backr" = /obj/item/rogueweapon/shield/heater,
+		),
+	)
+
+/datum/class_choice/ancient_macebearer_weapon
+	name = "Macebearer Weapon"
+	requires = list("Chant" = "macebearer")
+	options = list(
+		"Ancient Mace" = list(
+			"skills" = list(/datum/skill/combat/maces = SKILL_LEVEL_EXPERT),
+			"beltr" = /obj/item/rogueweapon/mace/steel/palloy,
+		),
+		"Ancient Warhammer" = list(
+			"skills" = list(/datum/skill/combat/maces = SKILL_LEVEL_EXPERT),
+			"beltr" = /obj/item/rogueweapon/mace/warhammer/steel/paalloy,
+		),
+		"Ancient Grand Mace" = list(
+			"skills" = list(/datum/skill/combat/maces = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/mace/goden/steel/paalloy,
+			"backr" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+		"Ancient Alloy Axe" = list(
+			"skills" = list(/datum/skill/combat/axes = SKILL_LEVEL_EXPERT),
+			"beltr" = /obj/item/rogueweapon/stoneaxe/woodcut/steel/paaxe,
+		),
+		"Steel Greataxe" = list(
+			"skills" = list(/datum/skill/combat/axes = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/greataxe/steel,
+			"backr" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+	)
+
+/datum/class_choice/ancient_cloak
+	name = "Cloak"
+	slot = "cloak"
+	options = list(
+		"Black Jupon" = /obj/item/clothing/cloak/tabard/stabard/surcoat/necro,
+		"Black Tabard" = /obj/item/clothing/cloak/tabard/necro,
+		"Black Cloak" = /obj/item/clothing/cloak/half/lich,
+		"Black Toga" = /obj/item/clothing/cloak/tabard/toga/lich,
+	)

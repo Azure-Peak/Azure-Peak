@@ -25,6 +25,12 @@
 			return FALSE
 	return TRUE
 
+/datum/class_choice/proc/given_met(list/given)
+	for(var/other in requires)
+		if((other in given) && given[other] != requires[other])
+			return FALSE
+	return TRUE
+
 /datum/class_choice/proc/apply(mob/living/carbon/human/H, datum/outfit/outfit, option)
 	var/list/row = get_row(option)
 	for(var/key in row)

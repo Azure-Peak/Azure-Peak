@@ -147,6 +147,7 @@
 
 	var/datum/advclass/advclass
 	var/list/class_answers
+	var/list/given_class_answers
 	var/datum/wanted_bounty/wanted_bounty
 
 /**
@@ -181,30 +182,38 @@
 
 /// Asks the advclass's choices plus any extra questions in one modal, applies the choices and returns all answers.
 /datum/outfit/proc/ask_class_choices(mob/living/carbon/human/H, list/extra_questions, list/extra_defaults, list/extra_validators, list/extra_descriptions, list/extra_option_descriptions)
-	var/list/choices = advclass?.subclass_choices
+	var/list/choices = list()
+	for(var/datum/class_choice/choice as anything in advclass?.subclass_choices)
+		if(choice.given_met(given_class_answers))
+			choices += choice
 	var/list/questions = list()
 	var/list/requires = list()
 	var/list/descriptions = list()
 	var/list/option_descriptions = list()
+	for(var/question in extra_questions)
+		questions[question] = extra_questions[question]
 	for(var/datum/class_choice/choice as anything in choices)
 		questions[choice.name] = choice.options
 		if(choice.requires)
-			requires[choice.name] = choice.requires
+			var/list/needed = choice.requires - given_class_answers
+			if(length(needed))
+				requires[choice.name] = needed
 		if(choice.desc)
 			descriptions[choice.name] = choice.desc
 		var/list/option_descs = choice.get_option_descriptions()
 		if(length(option_descs))
 			option_descriptions[choice.name] = option_descs
-	for(var/question in extra_questions)
-		questions[question] = extra_questions[question]
 	for(var/question in extra_descriptions)
 		descriptions[question] = extra_descriptions[question]
 	for(var/question in extra_option_descriptions)
 		option_descriptions[question] = extra_option_descriptions[question]
 	wanted_bounty?.add_questions(questions, requires, descriptions, option_descriptions)
-	class_answers = tgui_input_choices(H, length(choices) ? "Choose your equipment." : null, advclass?.name || name, questions, requires, extra_defaults, extra_validators, descriptions, option_descriptions)
-	if(!class_answers)
-		class_answers = list()
+	var/list/answers = tgui_input_choices(H, length(choices) ? "Choose your equipment." : null, advclass?.name || name, questions, requires, extra_defaults, extra_validators, descriptions, option_descriptions)
+	class_answers = given_class_answers ? given_class_answers.Copy() : list()
+	if(answers)
+		for(var/question in answers)
+			class_answers[question] = answers[question]
+	else
 		for(var/datum/class_choice/choice as anything in choices)
 			if(choice.requires_met(class_answers))
 				class_answers[choice.name] = choice.options[1]
