@@ -6,6 +6,11 @@
 	outfit = /datum/outfit/job/roguetown/mercenary/desert_rider_almah
 	class_select_category = CLASS_CAT_RANESHENI
 	category_tags = list(CTAG_MERCENARY, CTAG_MERCPARTY_WARMAGE)
+	subclass_choices = list(
+		/datum/class_choice/almah_blade_weapon,
+		/datum/class_choice/almah_phalangite_weapon,
+		/datum/class_choice/almah_macebearer_weapon,
+	)
 	cmode_music = 'sound/music/combat_desertrider.ogg'
 	subclass_languages = list(/datum/language/raneshi)
 	traits_applied = list(TRAIT_ARCYNE, TRAIT_MEDIUMARMOR)
@@ -63,51 +68,71 @@
 	var/spellblade_chant_selected = prompt_spellblade_choice(H, get_spellblade_chant_html(src, H, "almah"))
 	var/datum/spellblade_chant/chant = GLOB.spellblade_chants[spellblade_chant_selected]
 	chant.apply_chant(H)
-
-	var/obj/item/rogueweapon/granted_weapon = null
-	switch(spellblade_chant_selected)
-		if("blade")
-			var/blade_weapons = list("Dual Shamshirs", "Shalal sabre & Shield")
-			var/weapon_choice = tgui_input_list(H, "Choose your weapon.", "TAKE UP ARMS", blade_weapons)
-			switch(weapon_choice)
-				if("Dual Shamshirs")
-					ADD_TRAIT(H, TRAIT_DUALWIELDER, TRAIT_GENERIC)
-					r_hand = granted_weapon = /obj/item/rogueweapon/sword/sabre/shamshir
-					l_hand = /obj/item/rogueweapon/sword/sabre/shamshir
-					beltl = /obj/item/rogueweapon/scabbard/sword
-					beltr = /obj/item/rogueweapon/scabbard/sword
-				if("Shalal sabre & Shield")
-					r_hand = granted_weapon = /obj/item/rogueweapon/sword/long/marlin
-					beltr = /obj/item/rogueweapon/scabbard/sword
-					backl = /obj/item/rogueweapon/shield/tower/raneshen
-		if("phalangite")
-			var/polearm_weapons = list("Spear", "Dory & Shield")
-			var/polearm_choice = tgui_input_list(H, "Choose your weapon.", "TAKE UP ARMS", polearm_weapons)
-			switch(polearm_choice)
-				if("Spear")
-					r_hand = granted_weapon = /obj/item/rogueweapon/spear
-					backl = /obj/item/rogueweapon/scabbard/gwstrap
-				if("Dory & Shield")
-					r_hand = granted_weapon = /obj/item/rogueweapon/spear/spellblade
-					backl = /obj/item/rogueweapon/shield/tower/raneshen
-		if("macebearer")
-			var/mace_weapons = list("Steel Mace", "Steel Warhammer & Shield", "Grand Mace", "Battle Axe", "Steel Greataxe")
-			var/mace_choice = tgui_input_list(H, "Choose your weapon.", "TAKE UP ARMS", mace_weapons)
-			switch(mace_choice)
-				if("Steel Mace")
-					r_hand = granted_weapon = /obj/item/rogueweapon/mace/steel
-				if("Steel Warhammer & Shield")
-					r_hand = granted_weapon = /obj/item/rogueweapon/mace/warhammer/steel
-					backl = /obj/item/rogueweapon/shield/tower/raneshen
-				if("Grand Mace")
-					r_hand = granted_weapon = /obj/item/rogueweapon/mace/goden/steel
-					backl = /obj/item/rogueweapon/scabbard/gwstrap
-				if("Battle Axe")
-					r_hand = granted_weapon = /obj/item/rogueweapon/stoneaxe/battle
-				if("Steel Greataxe")
-					r_hand = granted_weapon = /obj/item/rogueweapon/greataxe/steel
-					backl = /obj/item/rogueweapon/scabbard/gwstrap
-	if(granted_weapon)
-		H.adjust_skillrank_up_to(granted_weapon::associated_skill, SKILL_LEVEL_EXPERT, TRUE)
+	given_class_answers = list("Chant" = spellblade_chant_selected)
 
 	H.merctype = 4
+
+/datum/class_choice/almah_blade_weapon
+	name = "Blade Weapon"
+	requires = list("Chant" = "blade")
+	options = list(
+		"Dual Shamshirs" = list(
+			"traits" = list(TRAIT_DUALWIELDER),
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/sword/sabre/shamshir,
+			"l_hand" = /obj/item/rogueweapon/sword/sabre/shamshir,
+			"beltl" = /obj/item/rogueweapon/scabbard/sword,
+			"beltr" = /obj/item/rogueweapon/scabbard/sword,
+		),
+		"Shalal Sabre & Shield" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/sword/long/marlin,
+			"beltr" = /obj/item/rogueweapon/scabbard/sword,
+			"backl" = /obj/item/rogueweapon/shield/tower/raneshen,
+		),
+	)
+
+/datum/class_choice/almah_phalangite_weapon
+	name = "Phalangite Weapon"
+	requires = list("Chant" = "phalangite")
+	options = list(
+		"Spear" = list(
+			"skills" = list(/datum/skill/combat/polearms = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/spear,
+			"backl" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+		"Dory & Shield" = list(
+			"skills" = list(/datum/skill/combat/polearms = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/spear/spellblade,
+			"backl" = /obj/item/rogueweapon/shield/tower/raneshen,
+		),
+	)
+
+/datum/class_choice/almah_macebearer_weapon
+	name = "Macebearer Weapon"
+	requires = list("Chant" = "macebearer")
+	options = list(
+		"Steel Mace" = list(
+			"skills" = list(/datum/skill/combat/maces = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/mace/steel,
+		),
+		"Steel Warhammer & Shield" = list(
+			"skills" = list(/datum/skill/combat/maces = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/mace/warhammer/steel,
+			"backl" = /obj/item/rogueweapon/shield/tower/raneshen,
+		),
+		"Grand Mace" = list(
+			"skills" = list(/datum/skill/combat/maces = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/mace/goden/steel,
+			"backl" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+		"Battle Axe" = list(
+			"skills" = list(/datum/skill/combat/axes = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/stoneaxe/battle,
+		),
+		"Steel Greataxe" = list(
+			"skills" = list(/datum/skill/combat/axes = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/greataxe/steel,
+			"backl" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+	)

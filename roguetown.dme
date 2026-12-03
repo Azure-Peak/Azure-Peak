@@ -2208,6 +2208,7 @@
 #include "code\modules\jobs\class_preview.dm"
 #include "code\modules\jobs\job_exp.dm"
 #include "code\modules\jobs\jobs.dm"
+#include "code\modules\jobs\class_choices\blackoak_spellblade.dm"
 #include "code\modules\jobs\class_choices\mage_implements.dm"
 #include "code\modules\jobs\class_choices\instruments.dm"
 #include "code\modules\jobs\class_choices\cloaks.dm"

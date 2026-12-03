@@ -48,9 +48,9 @@
 	subclass_choices = list(
 		/datum/class_choice/pariah_helm,
 		/datum/class_choice/pariah_armor,
-		/datum/class_choice/pariah_blade_weapon,
-		/datum/class_choice/pariah_phalangite_weapon,
-		/datum/class_choice/pariah_macebearer_weapon,
+		/datum/class_choice/blackoak_blade_weapon/pariah,
+		/datum/class_choice/blackoak_phalangite_weapon/pariah,
+		/datum/class_choice/blackoak_macebearer_weapon/pariah,
 	)
 
 
@@ -90,6 +90,7 @@
 
 /datum/class_choice/pariah_helm
 	name = "Helm"
+	desc = "LEAVES OVER STEEL."
 	slot = "head"
 	options = list(
 		"Woad Elven Helm" = /obj/item/clothing/head/roguetown/helmet/heavy/elven_helm,
@@ -100,6 +101,7 @@
 
 /datum/class_choice/pariah_armor
 	name = "Armor"
+	desc = "REMEMBER THE WAR."
 	options = list(
 		"Haste" = list(
 			"traits" = list(TRAIT_DODGEEXPERT),
@@ -112,75 +114,5 @@
 			"stats" = list(STATKEY_WIL = 1, STATKEY_CON = 1),
 			"armor" = /obj/item/clothing/suit/roguetown/armor/plate/elven_plate,
 			"desc" = "Medium armor",
-		),
-	)
-
-/datum/class_choice/pariah_blade_weapon
-	name = "Blade Weapon"
-	requires = list("Chant" = "blade")
-	options = list(
-		"Elvish Longsword" = list(
-			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT),
-			"r_hand" = /obj/item/rogueweapon/sword/long/elvish,
-			"beltr" = /obj/item/rogueweapon/scabbard/sword,
-			"backr" = /obj/item/rogueweapon/shield/wood,
-		),
-		"Elvish Sabre" = list(
-			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT),
-			"r_hand" = /obj/item/rogueweapon/sword/sabre/elf,
-			"beltr" = /obj/item/rogueweapon/scabbard/sword,
-			"backr" = /obj/item/rogueweapon/shield/wood,
-		),
-		"Elvish Curveblade" = list(
-			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT),
-			"r_hand" = /obj/item/rogueweapon/greatsword/elvish,
-			"backr" = /obj/item/rogueweapon/scabbard/gwstrap,
-		),
-		"Elvish Dirk" = list(
-			"skills" = list(/datum/skill/combat/knives = SKILL_LEVEL_EXPERT),
-			"r_hand" = /obj/item/rogueweapon/huntingknife/idagger/steel/elvish,
-			"backr" = /obj/item/rogueweapon/shield/wood,
-		),
-	)
-
-/datum/class_choice/pariah_phalangite_weapon
-	name = "Phalangite Weapon"
-	requires = list("Chant" = "phalangite")
-	options = list(
-		"Elvish Glaive" = list(
-			"skills" = list(/datum/skill/combat/polearms = SKILL_LEVEL_EXPERT),
-			"r_hand" = /obj/item/rogueweapon/halberd/glaive/elvish,
-			"backr" = /obj/item/rogueweapon/scabbard/gwstrap,
-		),
-	)
-
-/datum/class_choice/pariah_macebearer_weapon
-	name = "Macebearer Weapon"
-	requires = list("Chant" = "macebearer")
-	options = list(
-		"Steel Mace" = list(
-			"skills" = list(/datum/skill/combat/maces = SKILL_LEVEL_EXPERT),
-			"r_hand" = /obj/item/rogueweapon/mace/steel,
-			"backr" = /obj/item/rogueweapon/shield/wood,
-		),
-		"Steel Warhammer" = list(
-			"skills" = list(/datum/skill/combat/maces = SKILL_LEVEL_EXPERT),
-			"r_hand" = /obj/item/rogueweapon/mace/warhammer/steel,
-			"backr" = /obj/item/rogueweapon/shield/wood,
-		),
-		"Grand Mace" = list(
-			"skills" = list(/datum/skill/combat/maces = SKILL_LEVEL_EXPERT),
-			"r_hand" = /obj/item/rogueweapon/mace/goden/steel,
-			"backr" = /obj/item/rogueweapon/scabbard/gwstrap,
-		),
-		"Battle Axe" = list(
-			"skills" = list(/datum/skill/combat/axes = SKILL_LEVEL_EXPERT),
-			"r_hand" = /obj/item/rogueweapon/stoneaxe/battle,
-			"backr" = /obj/item/rogueweapon/shield/wood,
-		),
-		"Steel Greataxe" = list(
-			"skills" = list(/datum/skill/combat/axes = SKILL_LEVEL_EXPERT),
-			"r_hand" = /obj/item/rogueweapon/greataxe/steel,
-			"backr" = /obj/item/rogueweapon/scabbard/gwstrap,
 		),
 	)
