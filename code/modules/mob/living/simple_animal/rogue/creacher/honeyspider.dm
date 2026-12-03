@@ -67,9 +67,10 @@
 /mob/living/simple_animal/hostile/retaliate/rogue/spider/Initialize(mapload)
 	. = ..()
 	AddComponent(/datum/component/ai_aggro_system)
-	gender = MALE
-	if(prob(33))
-		gender = FEMALE
+	if(!livestock_profile)
+		gender = MALE
+		if(prob(33))
+			gender = FEMALE
 	update_icon()
 	ai_controller.set_blackboard_key(BB_BASIC_FOODS, food_type)
 	ADD_TRAIT(src, TRAIT_KNEESTINGER_IMMUNITY, INNATE_TRAIT)
@@ -131,19 +132,31 @@
 
 /mob/living/simple_animal/hostile/retaliate/rogue/spider
 	var/domestic_profile = /datum/livestock_profile/beespider
+	animal_species = /mob/living/simple_animal/hostile/retaliate/rogue/spider
+	childtype = list(
+		/mob/living/simple_animal/hostile/retaliate/rogue/spider/tame/spiderling = 50,
+		/mob/living/simple_animal/hostile/retaliate/rogue/spider/tame/spiderling/male = 50,
+	)
 
 /mob/living/simple_animal/hostile/retaliate/rogue/spider/mutated
 	domestic_profile = null
+	animal_species = null
+	childtype = null
 
 /mob/living/simple_animal/hostile/retaliate/rogue/spider/tamed(mob/user)
 	. = ..()
 	if(livestock_profile || !domestic_profile || stat == DEAD)
 		return
+	var/mob/living/domestic_type = gender == FEMALE ? /mob/living/simple_animal/hostile/retaliate/rogue/spider/tame : /mob/living/simple_animal/hostile/retaliate/rogue/spider/tame/male
+	name = initial(domestic_type.name)
+	real_name = name
 	livestock_profile = domestic_profile
 	AddComponent(/datum/component/domestic_animal, livestock_profile)
 	ai_controller?.set_blackboard_key(BB_BASIC_FOODS, typecacheof(food_type))
 
 /mob/living/simple_animal/hostile/retaliate/rogue/spider/tame
+	name = "beespider queen"
+	gender = FEMALE
 	tame = TRUE
 	pet_passive = TRUE
 	livestock_profile = /datum/livestock_profile/beespider
@@ -171,3 +184,35 @@
 /mob/living/simple_animal/hostile/retaliate/rogue/spider/tame/Initialize(mapload)
 	. = ..()
 	ai_controller?.set_blackboard_key(BB_BASIC_FOODS, typecacheof(food_type))
+
+/mob/living/simple_animal/hostile/retaliate/rogue/spider/tame/male
+	name = "beespider drone"
+	gender = MALE
+
+/mob/living/simple_animal/hostile/retaliate/rogue/spider/tame/spiderling
+	name = "spiderling"
+	desc = "A young beespider, not yet grown enough to make honey."
+	gender = FEMALE
+	health = BEESPIDER_SPIDERLING_HEALTH
+	maxHealth = BEESPIDER_SPIDERLING_HEALTH
+	melee_damage_lower = 1
+	melee_damage_upper = 6
+	pass_flags = PASSTABLE | PASSMOB
+	mob_size = MOB_SIZE_SMALL
+	adult_growth = /mob/living/simple_animal/hostile/retaliate/rogue/spider/tame
+	botched_butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/spider = 1)
+	butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/spider = 1)
+	perfect_butcher_results = list(
+		/obj/item/reagent_containers/food/snacks/rogue/meat/spider = 1,
+		/obj/item/natural/silk = 1,
+	)
+
+/mob/living/simple_animal/hostile/retaliate/rogue/spider/tame/spiderling/Initialize(mapload)
+	. = ..()
+	var/matrix/small = matrix()
+	small.Scale(BEESPIDER_SPIDERLING_SCALE)
+	transform = small
+
+/mob/living/simple_animal/hostile/retaliate/rogue/spider/tame/spiderling/male
+	gender = MALE
+	adult_growth = /mob/living/simple_animal/hostile/retaliate/rogue/spider/tame/male

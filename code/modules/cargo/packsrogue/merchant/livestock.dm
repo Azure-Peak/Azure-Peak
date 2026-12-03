@@ -111,10 +111,17 @@
 				)
 
 /datum/supply_pack/rogue/livestock/beespider
-	name = "Beespider"
+	name = "Beespider Queen"
 	cost = 100
 	contains = list(
 					/mob/living/simple_animal/hostile/retaliate/rogue/spider/tame,
+				)
+
+/datum/supply_pack/rogue/livestock/beespider_male
+	name = "Beespider Drone"
+	cost = 100
+	contains = list(
+					/mob/living/simple_animal/hostile/retaliate/rogue/spider/tame/male,
 				)
 
 /datum/supply_pack/rogue/livestock/queen_bee

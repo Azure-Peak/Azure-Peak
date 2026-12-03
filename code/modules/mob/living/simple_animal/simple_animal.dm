@@ -276,8 +276,14 @@
 	bbarding = null
 	ccaparison = null
 
+/mob/living/simple_animal/proc/is_feed(obj/item/O)
+	if(food_typecache?[O.type])
+		return TRUE
+	var/obj/item/natural/bundle/bundle = O
+	return istype(bundle) && food_typecache?[bundle.stacktype]
+
 /mob/living/simple_animal/attackby(obj/item/O, mob/user, params)
-	if(!food_typecache?[O.type])
+	if(!is_feed(O))
 		..()
 		return
 	else
@@ -288,10 +294,14 @@
 				return
 			user.visible_message(span_info("[user] hand-feeds [O] to [src]."), span_notice("I hand-feed [O] to [src]."))
 			playsound(loc,'sound/misc/eat.ogg', rand(30,60), TRUE)
-			qdel(O)
-			food = min(food + LIVESTOCK_FOOD_PER_MEAL, LIVESTOCK_FOOD_CAP)
+			var/obj/item/natural/bundle/bundle = O
 			if(domestic)
-				domestic.add_food(domestic.feed_value(O))
+				domestic.hand_feed(O)
+			else if(istype(bundle))
+				bundle.use(1)
+			else
+				qdel(O)
+			food = min(food + LIVESTOCK_FOOD_PER_MEAL, LIVESTOCK_FOOD_CAP)
 			adjustHealth(-rand(10,20))
 			if(tame && owner == user)
 				return

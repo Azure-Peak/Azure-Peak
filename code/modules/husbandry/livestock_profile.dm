@@ -139,9 +139,11 @@ GLOBAL_LIST_INIT(livestock_profiles, init_subtypes_w_path_keys(/datum/livestock_
 	max_food_unit = BEESPIDER_MAX_FOOD_UNIT
 	max_population = BEESPIDER_MAX_POPULATION
 	max_herd_size = BEESPIDER_MAX_HERD_SIZE
-	female_default_job = /datum/livestock_job/produce/honey
+	female_default_job = /datum/livestock_job/reproduce
 	male_default_job = /datum/livestock_job/produce/honey
 	jobs = list(
+		/datum/livestock_job/grow = list(BEESPIDER_GROW_FOOD, BEESPIDER_GROW_TIME),
+		/datum/livestock_job/reproduce = list(BEESPIDER_REPRODUCE_FOOD, BEESPIDER_REPRODUCE_TIME),
 		/datum/livestock_job/produce/honey = list(BEESPIDER_HONEY_FOOD, BEESPIDER_HONEY_TIME),
 		/datum/livestock_job/idle = list(BEESPIDER_IDLE_FOOD, BEESPIDER_IDLE_TIME),
 	)

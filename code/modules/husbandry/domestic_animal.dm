@@ -165,14 +165,18 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 		. += span_info("Milk it with a bucket.")
 	. += span_info("Slaughter it with a knife's Butcher intent, at [LIVESTOCK_SLAUGHTER_MIN_SKILL_NAME] Butchering or better.")
 
-/datum/component/domestic_animal/proc/add_grass_and_hay()
+/datum/component/domestic_animal/proc/set_up_diet()
 	var/mob/living/simple_animal/pawn = parent
 	var/list/foods = pawn.ai_controller?.blackboard[BB_BASIC_FOODS]
 	if(!foods)
 		return
 	foods = foods.Copy()
-	foods[/obj/structure/flora/roguegrass] = TRUE
-	foods[/obj/structure/haybale] = TRUE
+	if(profile.grazes)
+		foods[/obj/structure/flora/roguegrass] = TRUE
+		foods[/obj/structure/haybale] = TRUE
+	for(var/obj/item/natural/bundle/bundle_type as anything in subtypesof(/obj/item/natural/bundle))
+		if(foods[initial(bundle_type.stacktype)])
+			foods[bundle_type] = TRUE
 	pawn.ai_controller.set_blackboard_key(BB_BASIC_FOODS, foods)
 
 /datum/component/domestic_animal/proc/population_full()
@@ -196,7 +200,24 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 		/obj/item/natural/worms,
 		/obj/item/natural/acorn,
 	))
-	return forage[food.type] ? LIVESTOCK_FEED_FORAGE : LIVESTOCK_FEED_CROP
+	var/food_type = food.type
+	var/obj/item/natural/bundle/bundle = food
+	if(istype(bundle))
+		food_type = bundle.stacktype
+	return forage[food_type] ? LIVESTOCK_FEED_FORAGE : LIVESTOCK_FEED_CROP
+
+/datum/component/domestic_animal/proc/take_bites(obj/item/food, max_bites, room)
+	var/obj/item/natural/bundle/bundle = food
+	if(!istype(bundle))
+		qdel(food)
+		return 1
+	var/bites = min(bundle.amount, max_bites, CEILING(room / feed_value(food), 1))
+	bundle.use(bites)
+	return bites
+
+/datum/component/domestic_animal/proc/hand_feed(obj/item/food)
+	var/value = feed_value(food)
+	add_food(take_bites(food, INFINITY, max_food_unit - food_unit) * value)
 
 /datum/component/domestic_animal/proc/eat_from_ground(atom/target)
 	var/room = max_food_unit - food_unit
@@ -219,20 +240,20 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 		var/obj/structure/haybale/bale = target
 		units = bale.take_feed(min(count, CEILING(room / LIVESTOCK_FEED_FORAGE, 1))) * LIVESTOCK_FEED_FORAGE
 	else
-		units += feed_value(target)
-		qdel(target)
-		bites++
 		var/mob/living/simple_animal/pawn = parent
 		var/list/foods = pawn.ai_controller?.blackboard[BB_BASIC_FOODS]
+		var/list/meal = list(target)
 		if(center && foods)
 			for(var/obj/item/other_food in center)
-				if(bites >= count || units >= room)
-					break
-				if(!foods[other_food.type])
-					continue
-				units += feed_value(other_food)
-				qdel(other_food)
-				bites++
+				if(other_food != target && foods[other_food.type])
+					meal += other_food
+		for(var/obj/item/food as anything in meal)
+			if(bites >= count || units >= room)
+				break
+			var/value = feed_value(food)
+			var/taken = take_bites(food, count - bites, room - units)
+			bites += taken
+			units += taken * value
 	if(units)
 		add_food(units)
 
@@ -249,8 +270,7 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 		return
 	if(!diet_ready)
 		diet_ready = TRUE
-		if(profile.grazes)
-			add_grass_and_hay()
+		set_up_diet()
 	if(!tried_joining && isturf(pawn.loc) && !pawn.adult_growth)
 		tried_joining = TRUE
 		addtimer(CALLBACK(src, PROC_REF(join_nearby_herd)), 1)
