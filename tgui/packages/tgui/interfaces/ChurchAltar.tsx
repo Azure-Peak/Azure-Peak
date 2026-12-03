@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Icon } from 'tgui-core/components';
+import type { BooleanLike } from 'tgui-core/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -29,14 +30,14 @@ type Data = {
   divine_favor: number;
   favor_history: FavorGain[];
   offerings: Offering[];
-  can_manage_devotion: boolean;
+  can_manage_devotion: BooleanLike;
   devotion: Devotion;
-  bishop_present: boolean;
+  bishop_present: BooleanLike;
   vicar_name: string | null;
   candidates: Candidate[];
   election_remaining: number;
-  eligible_voter: boolean;
-  is_candidate: boolean;
+  eligible_voter: BooleanLike;
+  is_candidate: BooleanLike;
   vote: string | null;
 };
 
@@ -56,8 +57,8 @@ type DevotionUpgrade = {
   cost: number;
   requirements: string[];
   prerequisite_ids: string[];
-  unlocked: boolean;
-  purchased: boolean;
+  unlocked: BooleanLike;
+  purchased: BooleanLike;
 };
 
 type Devotion = {
@@ -84,7 +85,6 @@ type Offering = {
 };
 
 type FavorGain = {
-  time: string;
   source: string;
   amount: number;
 };
@@ -177,6 +177,9 @@ export const ChurchAltar = () => {
               <div style={{ textAlign: 'center', color: INK_SOFT, margin: 12 }}>
                 Offer valuables to the Ten by placing them upon the altar.
                 <div style={{ fontSize: FONT_SMALL }}>
+                  The altar passively generates divine favor, increased by
+                  offerings.
+                  <br />
                   Raw coins, ingots, and town property are not accepted.
                   <br />
                   Duplicate offerings generate less favor.
@@ -417,9 +420,9 @@ export const ChurchAltar = () => {
                                   }
                                   const index = upgrades.indexOf(upgrade);
                                   const canPurchase =
-                                    data.can_manage_devotion &&
+                                    !!data.can_manage_devotion &&
                                     !upgrade.purchased &&
-                                    upgrade.unlocked &&
+                                    !!upgrade.unlocked &&
                                     data.divine_favor >= upgrade.cost;
                                   const status = upgrade.purchased
                                     ? 'Unlocked'
@@ -612,7 +615,7 @@ export const ChurchAltar = () => {
                         <div style={{ color: INK_SOFT, marginBottom: 12 }}>
                           {path.description}
                         </div>
-                        {data.can_manage_devotion &&
+                        {!!data.can_manage_devotion &&
                           (confirmPath === path.id ? (
                             <>
                               <button
@@ -779,7 +782,7 @@ export const ChurchAltar = () => {
                         {candidate.votes === 1 ? 'vote' : 'votes'}
                         {data.vote === candidate.ref && ' · Your vote'}
                       </div>
-                      {data.eligible_voter && (
+                      {!!data.eligible_voter && (
                         <button
                           type="button"
                           aria-pressed={data.vote === candidate.ref}
@@ -826,7 +829,7 @@ export const ChurchAltar = () => {
                       ? 'Only Templars, Acolytes, and the Martyr may participate.'
                       : 'There is currently no Bishop or Vicar.'}
               </div>
-              {electionOpen && data.eligible_voter && !data.is_candidate && (
+              {electionOpen && !!data.eligible_voter && !data.is_candidate && (
                 <button
                   type="button"
                   style={{
@@ -872,7 +875,7 @@ export const ChurchAltar = () => {
                 <div style={{ display: 'grid', gap: 8 }}>
                   {data.favor_history.map((gain, index) => (
                     <div
-                      key={`${gain.time}-${gain.source}-${index}`}
+                      key={`${gain.source}-${index}`}
                       style={{
                         ...cardStyle,
                         display: 'flex',
@@ -882,13 +885,8 @@ export const ChurchAltar = () => {
                         margin: 0,
                       }}
                     >
-                      <div>
-                        <div style={{ color: TITLE, fontWeight: 'bold' }}>
-                          {gain.source}
-                        </div>
-                        <div style={{ color: INK_SOFT, fontSize: FONT_SMALL }}>
-                          {gain.time}
-                        </div>
+                      <div style={{ color: TITLE, fontWeight: 'bold' }}>
+                        {gain.source}
                       </div>
                       <div
                         style={{

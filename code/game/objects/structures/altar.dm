@@ -1,5 +1,6 @@
 GLOBAL_LIST_EMPTY(church_altars)
 
+#define ALTAR_BASE_FAVOR_PER_MINUTE 5
 #define ALTAR_FAVOR_VALUE_PER_MINUTE 100
 #define ALTAR_FAVOR_PROCESS_INTERVAL (6 MINUTES)
 #define ALTAR_MINIMUM_OFFERING_VALUE 30
@@ -19,7 +20,7 @@ GLOBAL_LIST_EMPTY(church_altars)
 	var/list/offering_icons = list()
 	var/list/offering_sprites = list()
 	var/list/sorted_offerings = list()
-	var/total_favor_per_minute = 0
+	var/total_favor_per_minute = ALTAR_BASE_FAVOR_PER_MINUTE
 	var/total_offering_value = 0
 	var/last_favor_update
 	var/pending_favor = 0
@@ -57,10 +58,10 @@ SUBSYSTEM_DEF(church_altar)
 /obj/structure/altar/proc/accrue_favor(now, credit = FALSE)
 	var/elapsed = max(0, now - last_favor_update)
 	last_favor_update = now
-	if(total_offering_value && elapsed)
+	if(elapsed)
 		pending_favor += total_favor_per_minute * elapsed / (1 MINUTES)
 	if(credit && pending_favor > 0)
-		GLOB.church_favor.earn(pending_favor, "UNDIVIDED - ALTAR OFFERINGS")
+		GLOB.church_favor.earn(pending_favor, "UNDIVIDED - ALTAR")
 		pending_favor = 0
 
 /obj/structure/altar/proc/update_devotion_icon()
@@ -89,7 +90,7 @@ SUBSYSTEM_DEF(church_altar)
 /// Rank each item type by value so its most valuable copy gets the full rate.
 /obj/structure/altar/proc/update_offering_rates()
 	sorted_offerings = sortTim(offering_values.Copy(), GLOBAL_PROC_REF(cmp_numeric_dsc), associative = TRUE)
-	total_favor_per_minute = 0
+	total_favor_per_minute = ALTAR_BASE_FAVOR_PER_MINUTE
 	var/list/type_multipliers = list()
 	for(var/obj/item/offering as anything in sorted_offerings)
 		var/multiplier = type_multipliers[offering.type]
@@ -129,7 +130,7 @@ SUBSYSTEM_DEF(church_altar)
 
 /obj/structure/altar/get_mechanics_examine(mob/user)
 	. = ..()
-	. += span_info("Valuables placed upon the altar passively generate divine favor based on their worth, a resource which the clergy can use to gain divine boons.")
+	. += span_info("The altar passively generates divine favor. Valuables placed upon the altar increase favor generation based on their worth.")
 	. += span_info("Additional favor can be earned through hosting sermons, feeding the hungry blessed food, blessing crops, performing successful sunblessed revivals, giving the permanently deceased a proper burial, communing with the Pestran heartbeast, taking good care of pomegranate trees, and capturing bounties at the church's Castifico.")
 	. += span_info("Faithful who donate to the altar receive the Ten's blessing and peace of mind.")
 	. += span_info("The gods will frown upon tennites who steal from the altar.")
@@ -306,6 +307,7 @@ SUBSYSTEM_DEF(church_altar)
 		user.visible_message(span_warning("[user] takes [offering] from [src]."), span_warning("I take [offering] from the altar."))
 		return TRUE
 
+#undef ALTAR_BASE_FAVOR_PER_MINUTE
 #undef ALTAR_FAVOR_VALUE_PER_MINUTE
 #undef ALTAR_FAVOR_PROCESS_INTERVAL
 #undef ALTAR_MINIMUM_OFFERING_VALUE

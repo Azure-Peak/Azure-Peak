@@ -79,15 +79,18 @@
 	. = ..()
 	var/growed = FALSE
 	var/amount_blessed = 0
+	var/favor_crops = 0
 	for(var/obj/structure/soil/soil in view(4))
 		if(miracle && soil.plant && soil.blessed_time <= 0)
-			GLOB.church_favor.earn(1, "DENDOR - BLESSED HARVEST")
+			favor_crops++
 		soil.bless_soil()
 		growed = TRUE
 		amount_blessed++
 		// Blessed only up to 5 crops
 		if(amount_blessed >= 5)
 			break
+	if(favor_crops)
+		GLOB.church_favor.earn(1, "DENDOR - BLESSED HARVEST", favor_crops)
 	if(growed)
 		visible_message(span_green("[usr] blesses the nearby crops with Dendor's Favour!"))
 	return growed

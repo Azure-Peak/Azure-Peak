@@ -8,29 +8,34 @@ GLOBAL_DATUM_INIT(church_favor, /datum/church_favor, new)
 	var/list/gain_history = list()
 
 /// Add favor without applying generation bonuses, such as a refunded purchase.
-/datum/church_favor/proc/add(amount, source = "???")
+/datum/church_favor/proc/add(amount, source = "???", log_gain = TRUE)
 	if(!isnum(amount) || amount <= 0)
 		return FALSE
 	favor += amount
 	favor = round(favor)
-	record_gain(amount, source)
+	if(log_gain)
+		record_gain(amount, source)
 	return TRUE
 
-/// Add newly generated favor, logging the Heartbeast's highest unlocked bonus as its own entry.
-/datum/church_favor/proc/earn(amount, source = "???")
-	if(!isnum(amount) || amount <= 0)
+/// Repeated gains are bundled together in the log.
+/datum/church_favor/proc/earn(amount, source = "???", repetitions = 1)
+	if(!isnum(amount) || amount <= 0 || !isnum(repetitions) || repetitions < 1 || repetitions != round(repetitions))
 		return FALSE
-	add(amount, source)
 	var/bonus = amount * (generation_multiplier() - 1)
-	if(bonus > 0)
-		add(bonus, "PESTRA - HEARTBEAST BONUS")
+	for(var/i in 1 to repetitions)
+		add(amount, source, FALSE)
+		if(bonus > 0)
+			add(bonus, "PESTRA - HEARTBEAST BONUS", FALSE)
+	if(round(amount) >= 1)
+		record_gain(amount * repetitions, source)
+	if(bonus > 0 && round(bonus) >= 1)
+		record_gain(bonus * repetitions, "PESTRA - HEARTBEAST BONUS")
 	return TRUE
 
 /datum/church_favor/proc/record_gain(amount, source)
 	if(round(amount) < 1) // would display as +0 which looks stupid
 		return
 	gain_history.Insert(1, list(list(
-		"time" = station_time_timestamp("hh:mm"),
 		"source" = source,
 		"amount" = amount,
 	)))
