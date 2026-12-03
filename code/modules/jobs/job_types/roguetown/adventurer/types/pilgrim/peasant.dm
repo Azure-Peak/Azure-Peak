@@ -61,27 +61,28 @@
 	backr = /obj/item/rogueweapon/hoe
 	if(H.mind)
 		SStreasury.grant_savings(ECONOMIC_WORKING_CLASS, H)
-	if(H.mind)
-		var/focus = tgui_input_list(H, "Choose your focus", "Focus", list("Crops", "Livestock"))
-		if(focus == "Livestock")
+		var/list/seeds = list(
+			"Berry seeds" = /obj/item/storage/roguebag/farmer_berries,
+			"Rocknut seeds" = /obj/item/storage/roguebag/farmer_rocknut,
+			"Exotic fruit seeds" = /obj/item/storage/roguebag/farmer_fruits,
+			"Some extra smokes" = /obj/item/storage/roguebag/farmer_smokes,
+			"Seeds from Naledi" = /obj/item/storage/roguebag/farmer_naledi,
+		)
+		var/list/questions = list(
+			"Focus" = list("Crops", "Livestock"),
+			"First seed pack" = seeds,
+			"Second seed pack" = seeds,
+		)
+		var/list/requires = list(
+			"First seed pack" = list("Focus" = "Crops"),
+			"Second seed pack" = list("Focus" = "Crops"),
+		)
+		var/list/answers = tgui_input_choices(H, "Choose your focus and starting seed packs.", "Farmer", questions, requires)
+		if(answers?["Focus"] == "Livestock")
 			backr = /obj/item/rogueweapon/scythe
 			r_hand = /obj/item/rogueweapon/hoe
 			grant_herd_specialty(H)
 		else
-			var/seeds = list(
-				"Berry seeds" = /obj/item/storage/roguebag/farmer_berries,
-				"Rocknut seeds" = /obj/item/storage/roguebag/farmer_rocknut,
-				"Exotic fruit seeds" = /obj/item/storage/roguebag/farmer_fruits,
-				"Some extra smokes" = /obj/item/storage/roguebag/farmer_smokes,
-				"Seeds from Naledi" = /obj/item/storage/roguebag/farmer_naledi,
-			)
-			var/seedbag_names = list()
-			for (var/name in seeds)
-				seedbag_names += name
-			for (var/i = 1 to 2)
-				var/seed_choice = tgui_input_list(H, "Choose your starting seed packs", "Select", seedbag_names)
-				if (i == 1)
-					l_hand = seeds[seed_choice]
-				else
-					r_hand = seeds[seed_choice]
+			l_hand = seeds[answers?["First seed pack"]]
+			r_hand = seeds[answers?["Second seed pack"]]
 		H.set_blindness(0)

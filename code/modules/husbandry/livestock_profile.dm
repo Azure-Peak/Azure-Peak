@@ -153,6 +153,8 @@ GLOBAL_LIST_INIT(livestock_profiles, init_subtypes_w_path_keys(/datum/livestock_
 	)
 
 /datum/livestock_profile/beespider
+	specialist_trait = TRAIT_SPIDERWARD
+	specialist_produce_bonus = BEESPIDER_SPECIALIST_BONUS_HONEY
 	max_food_unit = BEESPIDER_MAX_FOOD_UNIT
 	max_population = BEESPIDER_MAX_POPULATION
 	max_herd_size = BEESPIDER_MAX_HERD_SIZE

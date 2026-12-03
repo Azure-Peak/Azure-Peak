@@ -1275,7 +1275,7 @@
 /datum/intent/butcher
 	name = "butcher"
 	desc = "Slaughter and butcher livestock on the spot. If there's a meathook nearby, it will hook them there automatically. It will do it one animal at a time from a herd. You need Journeyman or above in Butchering to use this intent properly. Higher skill make it faster."
-	icon_state = "inchop"
+	icon_state = "incarve"
 	chargetime = 0
 	noaa = TRUE
 	candodge = FALSE

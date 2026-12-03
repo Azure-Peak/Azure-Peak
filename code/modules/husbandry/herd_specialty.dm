@@ -18,6 +18,10 @@ GLOBAL_LIST_INIT(herd_specialties, list(
 		/mob/living/simple_animal/hostile/retaliate/rogue/chick,
 		/mob/living/simple_animal/hostile/retaliate/rogue/chick,
 	)),
+	"Spiderward" = list(TRAIT_SPIDERWARD, list(
+		/mob/living/simple_animal/hostile/retaliate/rogue/spider/tame/spiderling,
+		/mob/living/simple_animal/hostile/retaliate/rogue/spider/tame/spiderling/male,
+	)),
 ))
 
 /proc/grant_herd_specialty(mob/living/carbon/human/herder)
