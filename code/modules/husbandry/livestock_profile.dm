@@ -5,6 +5,7 @@ GLOBAL_LIST_INIT(livestock_profiles, init_subtypes_w_path_keys(/datum/livestock_
 	var/max_population = 20
 	var/population_type
 	var/max_herd_size = 1
+	var/list/herd_offsets = LIVESTOCK_HERD_OFFSETS
 	var/herd_word = "herd"
 	var/grazes = FALSE
 	var/list/jobs
@@ -96,6 +97,7 @@ GLOBAL_LIST_INIT(livestock_profiles, init_subtypes_w_path_keys(/datum/livestock_
 	max_food_unit = CHICKEN_MAX_FOOD_UNIT
 	max_population = CHICKEN_MAX_POPULATION
 	max_herd_size = CHICKEN_MAX_HERD_SIZE
+	herd_offsets = CHICKEN_HERD_OFFSETS
 	herd_word = "flock"
 	female_default_job = /datum/livestock_job/reproduce/lay_eggs
 	male_default_job = /datum/livestock_job/fatten
@@ -132,3 +134,16 @@ GLOBAL_LIST_INIT(livestock_profiles, init_subtypes_w_path_keys(/datum/livestock_
 		/datum/livestock_job/grow = list(FOGBEAST_GROW_FOOD, FOGBEAST_GROW_TIME),
 		/datum/livestock_job/reproduce = list(FOGBEAST_REPRODUCE_FOOD, FOGBEAST_REPRODUCE_TIME),
 	)
+
+/datum/livestock_profile/beespider
+	max_food_unit = BEESPIDER_MAX_FOOD_UNIT
+	max_population = BEESPIDER_MAX_POPULATION
+	max_herd_size = BEESPIDER_MAX_HERD_SIZE
+	female_default_job = /datum/livestock_job/produce/honey
+	male_default_job = /datum/livestock_job/produce/honey
+	jobs = list(
+		/datum/livestock_job/produce/honey = list(BEESPIDER_HONEY_FOOD, BEESPIDER_HONEY_TIME),
+		/datum/livestock_job/idle = list(BEESPIDER_IDLE_FOOD, BEESPIDER_IDLE_TIME),
+	)
+	produce_output = /obj/item/reagent_containers/food/snacks/rogue/honey/spider
+	produce_amount = BEESPIDER_HONEY_PER_PRODUCE

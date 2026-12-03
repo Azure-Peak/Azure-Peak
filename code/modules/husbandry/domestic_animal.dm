@@ -33,6 +33,7 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	var/solo_can_buckle
 	var/solo_can_saddle
 	var/list/herd_visuals
+	var/list/member_looks
 	var/fattened_cuts_added = FALSE
 
 /datum/component/domestic_animal/Initialize(profile_type)
@@ -131,7 +132,7 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 		pawn.adjustHealth(-damage_share, updating_health = FALSE, forced = TRUE)
 	update_herd()
 	losing_animals = FALSE
-	var/mob/living/simple_animal/single = new pawn.type(drop_turf)
+	var/mob/living/simple_animal/single = spawn_member()
 	single.tame = pawn.tame
 	var/datum/component/domestic_animal/single_animal = single.GetComponent(/datum/component/domestic_animal)
 	if(single_animal)
@@ -399,6 +400,9 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	count += other.count
 	food_unit += other.food_unit
 	fattened_count += other.fattened_count
+	LAZYADD(member_looks, list(list(other_pawn.icon_living, other_pawn.icon_dead)))
+	if(other.member_looks)
+		member_looks += other.member_looks
 	update_herd()
 	if(udder && other.udder)
 		other.udder.reagents.trans_to(udder, other.udder.reagents.total_volume)
@@ -467,12 +471,23 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 		pawn.visible_message(span_warning(amount > 1 ? "[amount] of the [base_name]s fall dead!" : "One of the [base_name]s falls dead!"))
 	return corpse
 
-/datum/component/domestic_animal/proc/drop_corpse(fattened)
+/datum/component/domestic_animal/proc/spawn_member()
 	var/mob/living/simple_animal/pawn = parent
+	var/list/look = LAZYLEN(member_looks) ? pop(member_looks) : null
 	var/turf/drop_turf = get_turf(pawn)
 	if(!drop_turf)
 		return
-	var/mob/living/simple_animal/corpse = new pawn.type(drop_turf)
+	var/mob/living/simple_animal/member = new pawn.type(drop_turf)
+	if(look)
+		member.icon_living = look[1]
+		member.icon_state = look[1]
+		member.icon_dead = look[2]
+	return member
+
+/datum/component/domestic_animal/proc/drop_corpse(fattened)
+	var/mob/living/simple_animal/corpse = spawn_member()
+	if(!corpse)
+		return
 	if(fattened)
 		var/datum/component/domestic_animal/corpse_animal = corpse.GetComponent(/datum/component/domestic_animal)
 		if(corpse_animal)
@@ -481,23 +496,30 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	return corpse
 
 /datum/component/domestic_animal/proc/update_herd_visuals()
-	var/static/list/herd_offsets = list(list(-8, 6), list(8, 6), list(0, 10))
 	var/atom/movable/pawn = parent
-	var/wanted = min(count, LIVESTOCK_HERD_MAX_SHOWN) - 1
-	LAZYINITLIST(herd_visuals)
-	while(length(herd_visuals) > max(wanted, 0))
-		var/obj/effect/overlay/vis/extra = herd_visuals[length(herd_visuals)]
-		herd_visuals -= extra
-		pawn.vis_contents -= extra
-		qdel(extra)
-	while(length(herd_visuals) < wanted && length(herd_visuals) < length(herd_offsets))
+	if(length(herd_visuals))
+		pawn.vis_contents -= herd_visuals
+		QDEL_LIST(herd_visuals)
+	var/shown = min(count - 1, length(profile.herd_offsets))
+	if(shown <= 0)
+		return
+	herd_visuals = list()
+	for(var/i in 1 to shown)
+		var/list/offset = profile.herd_offsets[i]
 		var/obj/effect/overlay/vis/member = new
-		member.vis_flags = VIS_INHERIT_ICON | VIS_INHERIT_ICON_STATE | VIS_INHERIT_DIR | VIS_INHERIT_ID | VIS_INHERIT_PLANE | VIS_INHERIT_LAYER | VIS_UNDERLAY
-		var/list/offset = herd_offsets[length(herd_visuals) + 1]
+		member.vis_flags = VIS_INHERIT_ICON | VIS_INHERIT_DIR | VIS_INHERIT_ID | VIS_INHERIT_PLANE | VIS_INHERIT_LAYER
+		if(offset[2] > 0)
+			member.vis_flags |= VIS_UNDERLAY
+		var/list/look = LAZYACCESS(member_looks, i)
+		if(look)
+			member.icon_state = look[1]
+		else
+			member.vis_flags |= VIS_INHERIT_ICON_STATE
 		member.pixel_x = offset[1]
 		member.pixel_y = offset[2]
 		herd_visuals += member
-		pawn.vis_contents += member
+	sortTim(herd_visuals, GLOBAL_PROC_REF(cmp_atom_pixel_y_dsc))
+	pawn.vis_contents += herd_visuals
 
 /datum/component/domestic_animal/proc/set_active_job(job_type)
 	active_job = job_type

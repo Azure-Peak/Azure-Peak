@@ -112,7 +112,7 @@
 
 /mob/living/simple_animal/hostile/retaliate/rogue/spider/Life()
 	..()
-	if(stat == CONSCIOUS)
+	if(stat == CONSCIOUS && !livestock_profile)
 		if(!target)
 			if(production >= 100)
 				production = 0
@@ -128,3 +128,46 @@
 
 /datum/intent/simple/bite/honeyspider
 	clickcd = HONEYSPIDER_ATTACK_SPEED
+
+/mob/living/simple_animal/hostile/retaliate/rogue/spider
+	var/domestic_profile = /datum/livestock_profile/beespider
+
+/mob/living/simple_animal/hostile/retaliate/rogue/spider/mutated
+	domestic_profile = null
+
+/mob/living/simple_animal/hostile/retaliate/rogue/spider/tamed(mob/user)
+	. = ..()
+	if(livestock_profile || !domestic_profile || stat == DEAD)
+		return
+	livestock_profile = domestic_profile
+	AddComponent(/datum/component/domestic_animal, livestock_profile)
+	ai_controller?.set_blackboard_key(BB_BASIC_FOODS, typecacheof(food_type))
+
+/mob/living/simple_animal/hostile/retaliate/rogue/spider/tame
+	tame = TRUE
+	pet_passive = TRUE
+	livestock_profile = /datum/livestock_profile/beespider
+	food_type = list(
+		/obj/item/reagent_containers/food/snacks/rogue/meat,
+		/obj/item/reagent_containers/food/snacks/rogue/meat_rotten,
+		/obj/item/organ,
+		/obj/item/alch/viscera,
+		/obj/item/natural/worms,
+	)
+	botched_butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/spider = 1)
+	butcher_results = list(
+		/obj/item/reagent_containers/food/snacks/rogue/meat/spider = 2,
+		/obj/item/natural/silk = 2,
+		/obj/item/reagent_containers/food/snacks/rogue/honey/spider = 1,
+		/obj/item/alch/viscera = 1,
+	)
+	perfect_butcher_results = list(
+		/obj/item/reagent_containers/food/snacks/rogue/meat/spider = 2,
+		/obj/item/natural/silk = 3,
+		/obj/item/reagent_containers/food/snacks/rogue/honey/spider = 2,
+		/obj/item/alch/viscera = 1,
+	)
+
+/mob/living/simple_animal/hostile/retaliate/rogue/spider/tame/Initialize(mapload)
+	. = ..()
+	ai_controller?.set_blackboard_key(BB_BASIC_FOODS, typecacheof(food_type))
