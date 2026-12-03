@@ -56,6 +56,8 @@
 	var/turf/drop_turf = get_turf(user)
 	var/least = FLOOR(user.get_skill_level(/datum/skill/labor/farming) / ACORN_LEVELS_PER_ACORN, 1)
 	var/amount = rand(least, least + ACORN_KNOCK_SPREAD)
+	if(HAS_TRAIT(user, TRAIT_SWINEHERD))
+		amount += ACORN_SWINEHERD_BONUS
 	if(!amount)
 		to_chat(user, span_warning("Nothing falls from [src]."))
 		return

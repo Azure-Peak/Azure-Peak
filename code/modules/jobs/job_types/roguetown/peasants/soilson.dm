@@ -25,9 +25,9 @@
 
 	advclass_cat_rolls = list(CTAG_SOILBRIDE = 2)
 	job_subclasses = list(
-		/datum/advclass/soilson
+		/datum/advclass/soilson,
+		/datum/advclass/herdsman,
 	)
-	has_subprefs = FALSE // only one subclass
 	spells = list(/obj/effect/proc_holder/spell/invoked/takeapprentice)
 
 /datum/advclass/soilson
@@ -107,6 +107,88 @@
 				r_hand = seeds[seed_choice]
 		H.set_blindness(0)
 		H.mind.AddSpell(new /obj/effect/proc_holder/spell/targeted/blesscrop/secular)
+
+/datum/advclass/herdsman
+	name = "Herdsman"
+	tutorial = "You have always found yourself drawn to tending livestock. Under your hands, the animals thrive, breed faster, and seems to work better with your care. Choose a type of animals to specialize in and raise them alongside the soilsons."
+	outfit = /datum/outfit/job/roguetown/farmer/herdsman
+	category_tags = list(CTAG_SOILBRIDE)
+	traits_applied = list(TRAIT_HERDSMAN)
+	subclass_stats = list(
+		STATKEY_WIL = 2,
+		STATKEY_STR = 1,
+		STATKEY_CON = 1,
+		STATKEY_SPD = 1
+	)
+	age_mod = /datum/class_age_mod/soilson
+	subclass_skills = list(
+		/datum/skill/combat/whipsflails = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/combat/wrestling = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/combat/unarmed = SKILL_LEVEL_APPRENTICE,
+		/datum/skill/combat/knives = SKILL_LEVEL_APPRENTICE,
+		/datum/skill/combat/polearms = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/craft/crafting = SKILL_LEVEL_APPRENTICE,
+		/datum/skill/craft/carpentry = SKILL_LEVEL_APPRENTICE,
+		/datum/skill/labor/farming = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/labor/butchering = SKILL_LEVEL_MASTER,
+		/datum/skill/craft/tanning = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/craft/sewing = SKILL_LEVEL_APPRENTICE,
+		/datum/skill/craft/cooking = SKILL_LEVEL_APPRENTICE,
+		/datum/skill/misc/riding = SKILL_LEVEL_EXPERT,
+		/datum/skill/misc/medicine = SKILL_LEVEL_NOVICE,
+		/datum/skill/misc/reading = SKILL_LEVEL_NOVICE,
+	)
+	var/list/herd_specialties = list(
+		"Shepherd" = list(TRAIT_SHEPHERD, list(/mob/living/simple_animal/hostile/retaliate/rogue/goat/goatlet, /mob/living/simple_animal/hostile/retaliate/rogue/goat/goatletboy)),
+		"Swineherd" = list(TRAIT_SWINEHERD, list(/mob/living/simple_animal/hostile/retaliate/rogue/swine/piglet, /mob/living/simple_animal/hostile/retaliate/rogue/swine/hog/piglet)),
+		"Cowherd (Azurian Pied)" = list(TRAIT_COWHERD, list(/mob/living/simple_animal/hostile/retaliate/rogue/cow/cowlet)),
+		"Cowherd (Aavnic Red)" = list(TRAIT_COWHERD, list(/mob/living/simple_animal/hostile/retaliate/rogue/cow/cowlet/red)),
+		"Poulter" = list(TRAIT_POULTER, list(/mob/living/simple_animal/hostile/retaliate/rogue/chick, /mob/living/simple_animal/hostile/retaliate/rogue/chick, /mob/living/simple_animal/hostile/retaliate/rogue/chick)),
+	)
+
+/datum/advclass/herdsman/post_equip(mob/living/carbon/human/H)
+	. = ..()
+	var/choice = tgui_input_list(H, "Choose your herd", "Herd", herd_specialties)
+	if(!choice)
+		choice = herd_specialties[1]
+	var/list/specialty = herd_specialties[choice]
+	ADD_TRAIT(H, specialty[1], JOB_TRAIT)
+	var/turf/home = get_turf(H)
+	if(!home)
+		return
+	for(var/young_type in specialty[2])
+		var/mob/living/simple_animal/hostile/retaliate/rogue/young = new young_type(home)
+		young.tame = TRUE
+		young.pet_passive = TRUE
+		young.friends |= H
+
+/datum/outfit/job/roguetown/farmer/herdsman/pre_equip(mob/living/carbon/human/H)
+	..()
+	head = /obj/item/clothing/head/roguetown/cap
+	mask = /obj/item/clothing/head/roguetown/roguehood
+	neck = /obj/item/storage/belt/rogue/pouch/coins/poor
+	wrists = /obj/item/clothing/wrists/roguetown/bracers/leather
+	shoes = /obj/item/clothing/shoes/roguetown/boots/leather
+	belt = /obj/item/storage/belt/rogue/leather/rope/upgraded
+	beltr = /obj/item/storage/keyring/soilson
+	beltl = /obj/item/halter
+	backr = /obj/item/storage/backpack/rogue/backpack
+	backpack_contents = list(
+		/obj/item/flashlight/flare/torch = 1,
+		/obj/item/rogueweapon/huntingknife = 1,
+		/obj/item/flint = 1,
+		/obj/item/rogueweapon/huntingknife/scissors = 1,
+		)
+	if(should_wear_femme_clothes(H))
+		armor = /obj/item/clothing/suit/roguetown/shirt/dress/gen/random
+		shirt = /obj/item/clothing/suit/roguetown/shirt/tunic/random
+		cloak = /obj/item/clothing/cloak/apron/brown
+	else if(should_wear_masc_clothes(H))
+		pants = /obj/item/clothing/under/roguetown/tights/random
+		armor = /obj/item/clothing/suit/roguetown/armor/leather/vest
+		shirt = /obj/item/clothing/suit/roguetown/shirt/undershirt/random
+	if(H.mind)
+		SStreasury.grant_savings(ECONOMIC_WORKING_CLASS, H)
 
 /obj/item/storage/roguebag/farmer_berries
 	populate_contents = list(

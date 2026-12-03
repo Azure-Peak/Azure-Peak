@@ -299,7 +299,7 @@
 			playsound(loc,'sound/misc/eat.ogg', rand(30,60), TRUE)
 			var/obj/item/natural/bundle/bundle = O
 			if(domestic)
-				domestic.hand_feed(O)
+				domestic.hand_feed(O, user)
 			else if(istype(bundle))
 				bundle.use(1)
 			else

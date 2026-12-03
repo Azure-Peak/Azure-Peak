@@ -140,7 +140,12 @@ GLOBAL_LIST_INIT(livestock_tasks, init_subtypes_w_path_keys(/datum/livestock_tas
 	var/mob/living/simple_animal/hostile/retaliate/rogue/chicken/hen = animal.parent
 	if(!isturf(hen.loc) || !(locate(/obj/structure/fluff/nest) in hen.loc))
 		return FALSE
-	hen.lay_eggs(animal.profile.eggs_per_lay * animal.task_counts, !animal.population_full() && hen.has_rooster_nearby())
+	var/eggs = animal.profile.eggs_per_lay
+	var/fertile_chance = CHICKEN_FERTILE_EGG_CHANCE
+	if(animal.tended_by_specialist)
+		eggs += CHICKEN_SPECIALIST_BONUS_EGGS
+		fertile_chance += CHICKEN_SPECIALIST_FERTILE_BONUS
+	hen.lay_eggs(eggs * animal.task_counts, !animal.population_full() && hen.has_rooster_nearby(), fertile_chance)
 	return TRUE
 
 /datum/livestock_task/reproduce/lay_eggs/blocked_text(datum/component/domestic_animal/animal)
@@ -173,6 +178,8 @@ GLOBAL_LIST_INIT(livestock_tasks, init_subtypes_w_path_keys(/datum/livestock_tas
 /datum/livestock_task/produce/complete(datum/component/domestic_animal/animal)
 	var/output = animal.profile.produce_output
 	var/amount = animal.profile.produce_amount * animal.task_counts
+	if(animal.tended_by_specialist)
+		amount += animal.profile.specialist_produce_bonus * animal.task_counts
 	if(ispath(output, /datum/reagent))
 		if(animal.udder)
 			animal.udder.reagents.add_reagent(output, amount)

@@ -38,6 +38,8 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	var/list/herd_visuals
 	var/list/member_looks
 	var/fattened_cuts_added = FALSE
+	var/tended_at = 0
+	var/tended_by_specialist = FALSE
 
 /datum/component/domestic_animal/Initialize(profile_type)
 	if(!isanimal(parent))
@@ -87,7 +89,10 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 		return COMPONENT_NO_AFTERATTACK
 	if(!udder || !istype(item, /obj/item/reagent_containers/glass))
 		return
-	INVOKE_ASYNC(udder, TYPE_PROC_REF(/obj/item/udder, milkAnimal), item, user, parent)
+	var/pull_time = LIVESTOCK_MILK_PULL_TIME
+	if(is_specialist(user))
+		pull_time *= LIVESTOCK_SPECIALIST_MILK_PULL_MULT
+	INVOKE_ASYNC(udder, TYPE_PROC_REF(/obj/item/udder, milkAnimal), item, user, parent, pull_time)
 	return COMPONENT_NO_AFTERATTACK
 
 /datum/component/domestic_animal/proc/slaughter(mob/living/user)
@@ -145,13 +150,14 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	if(holds_still)
 		could_act = beast.can_act
 		beast.can_act = FALSE
+	var/specialist = is_specialist(user)
 	user.visible_message(span_notice("[user] shears [pawn]."), span_notice("I shear [pawn]."))
 	while(fleece > 0 && !QDELETED(pawn) && pawn.stat != DEAD)
-		if(!do_after(user, LIVESTOCK_SHEAR_TIME, target = pawn))
+		if(!do_after(user, specialist ? LIVESTOCK_SHEAR_TIME * LIVESTOCK_SPECIALIST_SHEAR_TIME_MULT : LIVESTOCK_SHEAR_TIME, target = pawn))
 			break
 		var/cut = min(fleece, profile.produce_amount)
 		fleece -= cut
-		drop_produce(profile.produce_output, cut)
+		drop_produce(profile.produce_output, specialist ? cut + LIVESTOCK_SPECIALIST_BONUS_WOOL : cut)
 	shearing = FALSE
 	if(holds_still && !QDELETED(beast))
 		beast.can_act = could_act
@@ -292,8 +298,10 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	bundle.use(bites)
 	return bites
 
-/datum/component/domestic_animal/proc/hand_feed(obj/item/food)
+/datum/component/domestic_animal/proc/hand_feed(obj/item/food, mob/user)
 	var/value = feed_value(food)
+	if(HAS_TRAIT(user, TRAIT_HERDSMAN))
+		tended_at = world.time
 	add_food(take_bites(food, INFINITY, max_food_unit - food_unit) * value)
 
 /datum/component/domestic_animal/proc/eat_from_ground(atom/target)
@@ -660,7 +668,13 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 		return FALSE
 	food_unit -= cost
 	task_counts = working
-	task_ends_at = world.time + task_time(current_task)
+	var/time = task_time(current_task)
+	var/tending = tending_level()
+	if(tending)
+		time *= 1 - LIVESTOCK_HERDSMAN_SPEEDUP - (tending == LIVESTOCK_TENDED_BY_SPECIALIST ? LIVESTOCK_SPECIALIST_SPEEDUP : 0)
+		tended_at = world.time
+	tended_by_specialist = tending == LIVESTOCK_TENDED_BY_SPECIALIST
+	task_ends_at = world.time + time
 	hungry_since = 0
 	return TRUE
 
@@ -674,8 +688,23 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	if(!hungry_since)
 		hungry_since = world.time
 		return
-	if(world.time - hungry_since >= LIVESTOCK_STARVING_LOSE_FATTENED)
+	var/lose_after = LIVESTOCK_STARVING_LOSE_FATTENED
+	if(tended_at && world.time - tended_at < LIVESTOCK_TENDED_CARE_TIME)
+		lose_after *= LIVESTOCK_TENDED_STARVE_MULT
+	if(world.time - hungry_since >= lose_after)
 		fattened_count = 0
+
+/datum/component/domestic_animal/proc/is_specialist(mob/user)
+	return profile.specialist_trait && HAS_TRAIT(user, profile.specialist_trait)
+
+/datum/component/domestic_animal/proc/tending_level()
+	. = 0
+	for(var/mob/living/carbon/human/herder in view(LIVESTOCK_TENDING_RANGE, parent))
+		if(herder.stat != CONSCIOUS || !HAS_TRAIT(herder, TRAIT_HERDSMAN))
+			continue
+		if(is_specialist(herder))
+			return LIVESTOCK_TENDED_BY_SPECIALIST
+		. = LIVESTOCK_TENDED_BY_HERDSMAN
 
 /datum/component/domestic_animal/proc/on_examine(datum/source, mob/user, list/examine_list)
 	SIGNAL_HANDLER

@@ -150,7 +150,7 @@
 	if(foundchaff.len)
 		ai_controller?.travel_for(get_turf(pick(foundchaff)), 15 SECONDS)
 
-/mob/living/simple_animal/hostile/retaliate/rogue/chicken/proc/lay_eggs(count, can_be_fertile)
+/mob/living/simple_animal/hostile/retaliate/rogue/chicken/proc/lay_eggs(count, can_be_fertile, fertile_chance = CHICKEN_FERTILE_EGG_CHANCE)
 	var/datum/component/domestic_animal/domestic = GetComponent(/datum/component/domestic_animal)
 	var/list/messages = domestic?.count > 1 ? FLOCK_EGG_LAYING_MESSAGES : layMessage
 	visible_message(span_alertalien("[src] [pick(messages)]"))
@@ -158,7 +158,7 @@
 		var/obj/item/reagent_containers/food/snacks/rogue/egg/egg = new egg_type(get_turf(src))
 		egg.pixel_x = rand(-6, 6)
 		egg.pixel_y = rand(-6, 6)
-		if(can_be_fertile && prob(CHICKEN_FERTILE_EGG_CHANCE))
+		if(can_be_fertile && prob(fertile_chance))
 			egg.fertile = TRUE
 
 /mob/living/simple_animal/hostile/retaliate/rogue/chicken/proc/has_rooster_nearby()

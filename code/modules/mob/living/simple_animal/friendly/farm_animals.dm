@@ -10,7 +10,7 @@
 	reagents.add_reagent(reagent_type, rand(0,20))
 	. = ..()
 
-/obj/item/udder/proc/milkAnimal(obj/item/reagent_containers/glass/container, mob/user, mob/living/simple_animal/animal)
+/obj/item/udder/proc/milkAnimal(obj/item/reagent_containers/glass/container, mob/user, mob/living/simple_animal/animal, pull_time = LIVESTOCK_MILK_PULL_TIME)
 	if(in_use)
 		return
 	if(container.reagents.total_volume >= container.volume)
@@ -29,7 +29,7 @@
 	user.visible_message(span_notice("[user] milks [animal] into \the [container]."), span_notice("I milk [animal] into \the [container]."))
 	while(reagents.total_volume && container.reagents.total_volume < container.volume)
 		playsound(container, pick('modular/Creechers/sound/milking1.ogg', 'modular/Creechers/sound/milking2.ogg'), 100, TRUE, -1)
-		if(!do_after(user, LIVESTOCK_MILK_PULL_TIME, target = animal))
+		if(!do_after(user, pull_time, target = animal))
 			break
 		reagents.trans_to(container, LIVESTOCK_MILK_PER_PULL)
 	in_use = FALSE

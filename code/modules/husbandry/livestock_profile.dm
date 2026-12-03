@@ -15,6 +15,8 @@ GLOBAL_LIST_INIT(livestock_profiles, init_subtypes_w_path_keys(/datum/livestock_
 	var/produce_output
 	var/produce_amount = 0
 	var/eggs_per_lay = 0
+	var/specialist_trait
+	var/specialist_produce_bonus = 0
 	var/list/fattened_butcher_bonus
 
 /datum/livestock_profile/New()
@@ -26,6 +28,8 @@ GLOBAL_LIST_INIT(livestock_profiles, init_subtypes_w_path_keys(/datum/livestock_
 	max_food_unit = CATTLE_MAX_FOOD_UNIT
 	max_population = CATTLE_MAX_POPULATION
 	population_type = /datum/livestock_profile/cattle
+	specialist_trait = TRAIT_COWHERD
+	specialist_produce_bonus = CATTLE_SPECIALIST_BONUS_MILK
 	max_herd_size = CATTLE_MAX_HERD_SIZE
 	grazes = TRUE
 	female_default_task = /datum/livestock_task/reproduce
@@ -54,6 +58,7 @@ GLOBAL_LIST_INIT(livestock_profiles, init_subtypes_w_path_keys(/datum/livestock_
 	)
 
 /datum/livestock_profile/goat
+	specialist_trait = TRAIT_SHEPHERD
 	max_food_unit = GOAT_MAX_FOOD_UNIT
 	max_population = GOAT_MAX_POPULATION
 	max_herd_size = GOAT_MAX_HERD_SIZE
@@ -75,6 +80,7 @@ GLOBAL_LIST_INIT(livestock_profiles, init_subtypes_w_path_keys(/datum/livestock_
 	)
 
 /datum/livestock_profile/swine
+	specialist_trait = TRAIT_SWINEHERD
 	max_food_unit = SWINE_MAX_FOOD_UNIT
 	max_population = SWINE_MAX_POPULATION
 	max_herd_size = SWINE_MAX_HERD_SIZE
@@ -94,6 +100,7 @@ GLOBAL_LIST_INIT(livestock_profiles, init_subtypes_w_path_keys(/datum/livestock_
 	)
 
 /datum/livestock_profile/chicken
+	specialist_trait = TRAIT_POULTER
 	max_food_unit = CHICKEN_MAX_FOOD_UNIT
 	max_population = CHICKEN_MAX_POPULATION
 	max_herd_size = CHICKEN_MAX_HERD_SIZE
