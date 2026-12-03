@@ -62,9 +62,9 @@
 /datum/trade_good/animal_fresh/cheese
 	id = TRADE_GOOD_CHEESE
 	name = "Cheese"
-	base_price = SELLPRICE_CHEESE
+	base_price = SELLPRICE_CHEESE_WHEEL
 	source_region_id = TRADE_REGION_KINGSFIELD
-	item_type = /obj/item/reagent_containers/food/snacks/rogue/cheese
+	item_type = /obj/item/reagent_containers/food/snacks/rogue/cheddar
 
 /datum/trade_good/animal_organic
 	category = TRADE_CATEGORY_ANIMAL

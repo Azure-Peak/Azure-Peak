@@ -94,6 +94,7 @@ GLOBAL_LIST_EMPTY(bulk_trade_item_types)
 	GLOB.material_baseline_prices[/obj/item/reagent_containers/food/snacks/pepper] = 4
 	GLOB.material_baseline_prices[/obj/item/reagent_containers/food/snacks/pumpkinspice] = 4
 	GLOB.material_baseline_prices[/obj/item/reagent_containers/food/snacks/sugar] = 3
+	GLOB.material_baseline_prices[/obj/item/reagent_containers/food/snacks/rogue/cheese] = SELLPRICE_CHEESE
 
 /proc/init_derived_sellprices(force_audits = FALSE)
 	GLOB.derived_sellprices = list()

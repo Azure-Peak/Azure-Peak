@@ -164,9 +164,9 @@
 
 /datum/roguestock/stockpile/cheese
 	market_target = MARKET_TARGET_MODEST
-	name = "Cheese"
+	name = "Cheese Wheel"
 	desc = "The product of milk and salt."
-	item_type = /obj/item/reagent_containers/food/snacks/rogue/cheese
+	item_type = /obj/item/reagent_containers/food/snacks/rogue/cheddar
 	trade_good_id = TRADE_GOOD_CHEESE
 	category = "Animal"
 
