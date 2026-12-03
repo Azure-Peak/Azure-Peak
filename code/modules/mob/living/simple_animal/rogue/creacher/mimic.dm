@@ -106,6 +106,7 @@
 
 /mob/living/simple_animal/hostile/retaliate/rogue/mimic/death()
 	// Drop loot onto tile.
+	undisguise()
 	for(var/obj/O in src)
 		O.forceMove(loc)
 	..()
