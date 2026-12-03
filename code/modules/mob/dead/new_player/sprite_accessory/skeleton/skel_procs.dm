@@ -66,7 +66,7 @@
 	if(name_role && ("Name" in answers))
 		var/old_name = H.real_name
 		H.begin_rename()
-		H.real_name = reject_bad_name(html_decode(answers["Name"]))
+		H.real_name = reject_bad_name(UNLINT(html_decode(answers["Name"])))
 		H.register_chosen_name(old_name, name_role)
 	if(with_body && ("Body Type" in answers))
 		H.pronouns = answers["Pronouns"]
