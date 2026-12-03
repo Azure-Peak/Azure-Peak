@@ -185,7 +185,7 @@ GLOBAL_LIST_INIT(rollable_stats_by_key, list(
 
 	// The tooltip's attributes are encoded, so no `>` turns up inside a tag.
 	var/static/regex/html_tag = regex(@"<[^>]*>", "g")
-	var/log_text = html_decode(html_tag.Replace(chat_message, ""))
+	var/log_text = strip_html_simple(UNLINT(html_decode(html_tag.Replace(chat_message, ""))))
 	log_message(log_text, LOG_EMOTE)
 	emotelocation.visible_message(show_name ? "[styled_name] [chat_message]" : chat_message, runechat_message = runechat, log_seen = SEEN_LOG_EMOTE, log_seen_msg = log_text)
 
