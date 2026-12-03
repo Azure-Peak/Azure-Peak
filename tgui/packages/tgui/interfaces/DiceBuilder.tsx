@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useBackend } from 'tgui/backend';
 import { Window } from 'tgui/layouts';
 import {
@@ -35,6 +35,7 @@ type Data = {
   maxCount: number;
   maxSides: number;
   maxBonus: number;
+  maxAdded: number;
 };
 
 type StepperProps = {
@@ -45,10 +46,8 @@ type StepperProps = {
   onChange: (value: number) => void;
 };
 
-/** Anything out of range is put right on blur. */
 function Stepper(props: StepperProps) {
   const { value, min, max, onChange } = props;
-  // Half-typed text, such as a lone minus. Null when not typing.
   const [draft, setDraft] = useState<string | null>(null);
 
   const clamp = (number: number) => Math.min(max, Math.max(min, number));
@@ -110,7 +109,8 @@ function Row(props: { label: string; children: React.ReactNode }) {
   );
 }
 
-function Help() {
+function Help(props: { maxCount: number; maxSides: number; maxAdded: number }) {
+  const { maxCount, maxSides, maxAdded } = props;
   return (
     <Box className="DiceBuilder__Help">
       <Box className="DiceBuilder__HelpTitle">Typing a roll</Box>
@@ -119,7 +119,7 @@ function Help() {
       </p>
       <ul>
         <li>
-          <b>2d6</b>: dice and faces, up to 24d100.
+          <b>2d6</b>: dice and faces, up to {maxCount}d{maxSides}.
         </li>
         <li>
           <b>+3</b>, <b>-2</b>: a flat bonus.
@@ -134,36 +134,30 @@ function Help() {
           <b>/DC15</b>: difficulty to reach. <b>/NOCRIT</b>: no criticals.
         </li>
       </ul>
-      <Box className="DiceBuilder__HelpTitle">Criticals</Box>
-      <p>
-        Every die on its highest face succeeds, every die on 1 fails, whatever
-        the difficulty. Only rolls as rare as a d20 can crit, so 2d10 or 3d6
-        can but a lone d6 can't.
-      </p>
       <Box className="DiceBuilder__HelpTitle">Quirks</Box>
       <ul>
         <li>CHA uses the higher of WIL and FOR.</li>
-        <li>Traits raise or lower the stat they bear on.</li>
+        <li>Up to {maxAdded} stats and skills in all.</li>
         <li>A skill adds its level, 0 to 6.</li>
         <li>A difficulty is met by reaching it, not only beating it.</li>
-        <li>Stat rolls are a d20 plus the stat, needing over 20.</li>
-        <li>Every roll has a 2.5 second cooldown.</li>
+        <li>Lowercase letter are acceptable for typing a roll.</li>
+        <li>Only rolls as rare as a d20 can crit.</li>
       </ul>
-      <Box className="DiceBuilder__HelpTitle">Contests</Box>
-      <p>
-        Each side rolls a d20 plus a stat, or picks Custom Roll to build dice
-        here without a difficulty. A critical success beats any total and a
-        critical failure loses to any. If both crit alike, the totals decide.
-        Equal totals are a draw.
-      </p>
     </Box>
   );
 }
 
 export function DiceBuilder() {
   const { act, data } = useBackend<Data>();
-  const { title, stats = [], skills = [], maxCount, maxSides, maxBonus } = data;
-  // BYOND sends TRUE as 1 and FALSE as 0, and a 0 in a condition would be drawn on the page.
+  const {
+    title,
+    stats = [],
+    skills = [],
+    maxCount,
+    maxSides,
+    maxBonus,
+    maxAdded,
+  } = data;
   const allowDifficulty = !!data.allowDifficulty;
 
   const [count, setCount] = useState(1);
@@ -176,7 +170,11 @@ export function DiceBuilder() {
   const [crits, setCrits] = useState(true);
 
   const chosenStats = stats.filter((option) => statKeys.includes(option.key));
-  const sortedSkills = [...skills].sort((a, b) => a.name.localeCompare(b.name));
+  const sortedSkills = useMemo(
+    () => [...skills].sort((a, b) => a.name.localeCompare(b.name)),
+    [skills],
+  );
+  const atCap = statKeys.length + skillPaths.length >= maxAdded;
   const chosenSkills = sortedSkills.filter((option) =>
     skillPaths.includes(option.path),
   );
@@ -222,7 +220,9 @@ export function DiceBuilder() {
         <Button
           icon="question-circle"
           color="transparent"
-          tooltip={<Help />}
+          tooltip={
+            <Help maxCount={maxCount} maxSides={maxSides} maxAdded={maxAdded} />
+          }
           tooltipPosition="bottom-start"
         />
       }
@@ -312,6 +312,7 @@ export function DiceBuilder() {
                     key={option.key}
                     className={classes(['DiceBuilder__Stat', godClass(option.key)])}
                     selected={statKeys.includes(option.key)}
+                    disabled={atCap && !statKeys.includes(option.key)}
                     tooltip={option.name}
                     onClick={() => toggleStat(option.key)}
                   >
@@ -325,7 +326,8 @@ export function DiceBuilder() {
                 className="DiceBuilder__Skill"
                 options={skillOptions}
                 selected={null}
-                displayText="Add a skill"
+                disabled={atCap}
+                displayText={atCap ? `At most ${maxAdded} added` : 'Add a skill'}
                 onSelected={(value) => setSkillPaths([...skillPaths, value])}
               />
               {!!chosenSkills.length && (

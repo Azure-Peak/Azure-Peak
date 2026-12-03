@@ -6,18 +6,19 @@
 // caught earlier by `try_dice_emote()` in `/mob/proc/check_emote()`. `*dice`, `*stat` and
 // `*contested` open the same prompts as their verbs.
 
-#define DICE_SYNTAX_HELP "A roll is written as (number of dice)D(faces), then any bonuses, then /DC and a difficulty. \
-	Only the faces are required. D20 throws one twenty-sided die. 2D6+3 throws two six-sided dice and adds \
-	three. D20+STR adds your strength, and any of STR, PER, INT, CON, WIL, SPD, FOR and CHA work the same way. \
-	D20+ATHLETICS adds a skill the same way, and any start of its name no other skill shares is enough. \
-	Add as many different stats and skills as you like, like D20+SPD+PER+SNEAK. \
-	3D6+STR+1/DC12 throws three dice, adds your strength and one, and compares the result against a \
-	difficulty of twelve. Add /NOCRIT at the end to leave criticals out. You can type any of these after a * to roll right away, like *2D10+STR/DC15."
+#define DICE_SYNTAX_HELP "<b>Typing a roll</b><br>\
+	After a star: <b>*d20</b>, <b>*2d6+3</b>, <b>*d20+SPD+SNEAK/DC15</b><br>\
+	• <b>2d6</b>: dice and faces, up to [DICE_MAX_COUNT]d[DICE_MAX_SIDES].<br>\
+	• <b>+3</b>, <b>-2</b>: a flat bonus.<br>\
+	• <b>+STR +PER +INT +CON +WIL +SPD +FOR +CHA</b>: stats.<br>\
+	• <b>+ATHLETICS</b>, <b>+SNEAK</b>: skills, by name or a unique start.<br>\
+	• <b>/DC15</b>: difficulty to reach. <b>/NOCRIT</b>: no criticals."
 
 /// Sanity caps on a freeform roll, so nobody throws 9999d9999 and floods the chat.
 #define DICE_MAX_COUNT 24
 #define DICE_MAX_SIDES 100
-#define DICE_MAX_BONUS 100 
+#define DICE_MAX_BONUS 100
+#define DICE_MAX_ADDED 8
 /// Most dice a freeform roll writes out one by one in its sum. Beyond this they are added up first.
 #define DICE_SUM_MAX_TERMS 6
 
@@ -123,9 +124,11 @@ GLOBAL_LIST_INIT(rollable_stats_by_key, list(
 		return roll_outcome_span(outcome, str)
 	return crit ? span_astrata(str) : span_zizo(str)
 
+/// For stat rolls in chat, where it reads as a verb: "Name CRITICALLY FAILS and ...".
 /proc/crit_label(crit)
-	return crit ? "CRITICALLY SUCCEEDS" : "CRITICAL FAILS"
+	return crit ? "CRITICALLY SUCCEEDS" : "CRITICALLY FAILS"
 
+/// For the hover tooltip.
 /proc/crit_footer(crit)
 	return "<br>" + roll_label_span(crit, crit, crit ? "Critical Success" : "Critical Failure")
 
@@ -180,8 +183,11 @@ GLOBAL_LIST_INIT(rollable_stats_by_key, list(
 		var/color_to_use = human.voicecolor_override || human.voice_color
 		styled_name = "<span style='color:[color_to_use];text-shadow:-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000,1px 1px 0 #000;'><b>[emotelocation]</b></span>"
 
-	log_message(chat_message, LOG_EMOTE)
-	emotelocation.visible_message(show_name ? "[styled_name] [chat_message]" : chat_message, runechat_message = runechat, log_seen = SEEN_LOG_EMOTE)
+	// The tooltip's attributes are encoded, so no `>` turns up inside a tag.
+	var/static/regex/html_tag = regex(@"<[^>]*>", "g")
+	var/log_text = html_decode(html_tag.Replace(chat_message, ""))
+	log_message(log_text, LOG_EMOTE)
+	emotelocation.visible_message(show_name ? "[styled_name] [chat_message]" : chat_message, runechat_message = runechat, log_seen = SEEN_LOG_EMOTE, log_seen_msg = log_text)
 
 ///////////////////////////////// ROLL DICE EMOTE //////////////////////////////////
 
@@ -238,7 +244,7 @@ GLOBAL_LIST_INIT(dice_stat_names, list(
 /// Built on first use, since the skills only exist once SSskills is up.
 /proc/dice_skill_names()
 	var/static/list/names
-	if(!names)
+	if(!length(names))
 		names = list()
 		for(var/skill_type in SSskills.all_skills)
 			var/datum/skill/skill = SSskills.all_skills[skill_type]
@@ -267,6 +273,8 @@ GLOBAL_LIST_INIT(dice_stat_names, list(
 	var/bonus = 0
 	var/list/stats = list()
 	var/list/skills = list()
+	// The regex is shared, and an early return below would leave the next roll starting mid-string.
+	dice_modifier.next = 1
 	while(dice_modifier.Find(modifiers))
 		var/sign = dice_modifier.group[1] == "-" ? -1 : 1
 		var/term = dice_modifier.group[2]
@@ -279,8 +287,7 @@ GLOBAL_LIST_INIT(dice_stat_names, list(
 			return null
 		var/stat = GLOB.dice_stat_names[term]
 		if(stat)
-			if(stat in stats)
-				to_chat(src, span_warning("[stat_code(stat)] is already added to that roll."))
+			if(!can_add_roll_stat(stat, stats))
 				return null
 			stats += stat
 			continue
@@ -309,6 +316,9 @@ GLOBAL_LIST_INIT(dice_stat_names, list(
 			return null
 		skills += matches[1]
 
+	if(length(stats) + length(skills) > DICE_MAX_ADDED)
+		to_chat(src, span_warning("A roll takes at most [DICE_MAX_ADDED] stats and skills."))
+		return null
 	if(count > DICE_MAX_COUNT)
 		to_chat(src, span_warning("I cannot throw more than [DICE_MAX_COUNT] dice at once."))
 		return null
@@ -319,6 +329,18 @@ GLOBAL_LIST_INIT(dice_stat_names, list(
 		to_chat(src, span_warning("That bonus is beyond reckoning."))
 		return null
 	return list("count" = count, "sides" = sides, "bonus" = bonus, "stats" = stats, "skills" = skills, "dc" = dc, "crits" = crits)
+
+/// CHA reads WIL or FOR, so it is checked by the stat actually read to keep either from counting twice.
+/mob/living/proc/can_add_roll_stat(stat, list/stats)
+	if(stat in stats)
+		to_chat(src, span_warning("[stat_code(stat)] is already added to that roll."))
+		return FALSE
+	var/resolved = resolve_stat_key(stat)
+	for(var/other in stats)
+		if(resolve_stat_key(other) == resolved)
+			to_chat(src, span_warning("[stat_code(stat)] and [stat_code(other)] would both add your [resolved]."))
+			return FALSE
+	return TRUE
 
 /// Rebuilt from parsed numbers rather than echoed back, so no markup can be smuggled in.
 /proc/dice_expression_string(list/parsed)
@@ -335,7 +357,7 @@ GLOBAL_LIST_INIT(dice_stat_names, list(
 /proc/stat_code(stat_key)
 	return (stat_key == STAT_SPEED) ? "SPD" : uppertext(copytext(stat_key, 1, 4))
 
-/// Returns `list("faces", "sides", "total", "stat", "header", "terms", "trait_sources", "crit")`,
+/// Returns `list("faces", "sides", "total", "stat", "header", "terms", "trait_breakdown", "crit")`,
 /// `stat` being set only when exactly one stat is added, since it colours the dice.
 /mob/living/proc/throw_dice(list/parsed)
 	var/count = parsed["count"]
@@ -354,15 +376,17 @@ GLOBAL_LIST_INIT(dice_stat_names, list(
 
 	var/header = "<b>[count]D[sides]</b>"
 	var/list/modifiers = list()
-	var/list/trait_sources = list()
+	// Per stat, since a header only names its traits when there is a single one.
+	var/list/breakdowns = list()
 	for(var/stat in stats)
 		var/stat_value = get_stat(resolve_stat_key(stat))
 		var/list/stat_traits = get_roll_trait_sources(stat)
 		header += "<br>" + stat_header(stat, stat_value, stat_traits)
 		modifiers += stat_value
-		modifiers += get_roll_trait_effect(stat)
-		for(var/trait_key in stat_traits)
-			trait_sources[trait_key] += stat_traits[trait_key]
+		modifiers += trait_total(stat_traits)
+		var/breakdown = stat_trait_breakdown(stat_traits)
+		if(breakdown)
+			breakdowns += "[stat_code(stat)]: [breakdown]"
 	for(var/skill_type in parsed["skills"])
 		var/datum/skill/skill = SSskills.all_skills[skill_type]
 		var/skill_value = get_skill_level(skill_type)
@@ -388,7 +412,7 @@ GLOBAL_LIST_INIT(dice_stat_names, list(
 		"stat" = (length(stats) == 1) ? stats[1] : null,
 		"header" = header,
 		"terms" = terms,
-		"trait_sources" = trait_sources,
+		"trait_breakdown" = length(breakdowns) ? jointext(breakdowns, "<br>") : null,
 		"crit" = (parsed["crits"] == FALSE) ? null : natural_crit(faces, sides),
 	)
 
@@ -416,15 +440,14 @@ GLOBAL_LIST_INIT(dice_stat_names, list(
 		footer += "<br>Needs [dc] or more"
 	if(!isnull(crit))
 		footer += crit_footer(crit)
-	// Several traits only show as a total under the stat, so name them here.
-	var/tooltip = stat_trait_breakdown(side["trait_sources"]) || ""
+	var/tooltip = side["trait_breakdown"] || ""
 
 	var/verdict = ""
 	var/runechat_verdict = ""
 	if(!isnull(crit))
-		var/crit_text = crit ? crit_label(crit) : "CRITICAL FAIL"
+		var/crit_text = crit ? "Critical Success" : "Critical Failure"
 		verdict = " — " + roll_label_span(crit, crit, "<b>[crit_text]!</b>")
-		runechat_verdict = " — [crit_text]"
+		runechat_verdict = " — [LOWER_TEXT(crit_text)]"
 	else if(!isnull(outcome))
 		verdict = " — " + roll_outcome_span(outcome, outcome ? "<b>Success!</b>" : "<b>Failure!</b>")
 		runechat_verdict = outcome ? " — success" : " — failure"
@@ -494,6 +517,7 @@ GLOBAL_LIST_INIT(dice_stat_names, list(
 		"maxCount" = DICE_MAX_COUNT,
 		"maxSides" = DICE_MAX_SIDES,
 		"maxBonus" = DICE_MAX_BONUS,
+		"maxAdded" = DICE_MAX_ADDED,
 	)
 
 /datum/dice_builder_prompt/ui_act(action, list/params)
@@ -512,9 +536,12 @@ GLOBAL_LIST_INIT(dice_stat_names, list(
 				return
 			if(count < 1 || count > DICE_MAX_COUNT || sides < 2 || sides > DICE_MAX_SIDES || abs(bonus) > DICE_MAX_BONUS)
 				return
+			var/mob/living/roller = usr
+			if(!istype(roller))
+				return
 			var/list/stats = list()
 			for(var/stat in islist(params["stats"]) ? params["stats"] : list())
-				if(!(stat in GLOB.rollable_stats_by_key) || (stat in stats))
+				if(!(stat in GLOB.rollable_stats_by_key) || !roller.can_add_roll_stat(stat, stats))
 					return
 				stats += stat
 			var/list/skills = list()
@@ -523,6 +550,8 @@ GLOBAL_LIST_INIT(dice_stat_names, list(
 				if(!SSskills.all_skills[skill] || (skill in skills))
 					return
 				skills += skill
+			if(length(stats) + length(skills) > DICE_MAX_ADDED)
+				return
 			// Anything but an outright no leaves criticals on.
 			var/crits = !(params["crits"] in list(0, "0", "false"))
 			result = list("count" = count, "sides" = sides, "bonus" = bonus, "stats" = stats, "skills" = skills, "dc" = dc, "crits" = crits)
@@ -557,13 +586,6 @@ GLOBAL_LIST_INIT(dice_stat_names, list(
 	/// Trait to difficulty class change. -1 lowers the difficulty, adding a point to the roll.
 	var/list/modifiers_list = list()
 
-/datum/emote/living/stat_roll/proc/get_trait_effect(mob/living/rolling)
-	var/total = 0
-	var/list/sources = get_trait_sources(rolling)
-	for(var/trait_key in sources)
-		total += sources[trait_key]
-	return total
-
 /datum/emote/living/stat_roll/proc/get_trait_sources(mob/living/rolling)
 	var/list/sources = list()
 	for(var/trait_key in modifiers_list)
@@ -571,11 +593,6 @@ GLOBAL_LIST_INIT(dice_stat_names, list(
 			// Lowering the difficulty raises the roll.
 			sources[trait_key] = -modifiers_list[trait_key]
 	return sources
-
-/mob/living/proc/get_roll_trait_effect(stat_key)
-	for(var/datum/emote/living/stat_roll/roller in GLOB.emote_list[stat_key])
-		return roller.get_trait_effect(src)
-	return 0
 
 /mob/living/proc/get_roll_trait_sources(stat_key)
 	for(var/datum/emote/living/stat_roll/roller in GLOB.emote_list[stat_key])
@@ -592,25 +609,27 @@ GLOBAL_LIST_INIT(dice_stat_names, list(
 	living.next_emote = world.time + delay
 	sleep(delay)
 
-	var/rolled_stat = living.resolve_stat_key(key)
+	// A shorthand subtype such as `*cha` has its shorthand as `key`.
+	var/stat_key = GLOB.dice_stat_names[key] || key
+	var/rolled_stat = living.resolve_stat_key(stat_key)
 
 	// 5% per stat point, matching `/mob/living/proc/stat_roll()`: 10 is an even chance.
 	var/stat_value = living.get_stat(rolled_stat)
-	var/trait_effect = get_trait_effect(living)
+	var/list/trait_sources = get_trait_sources(living)
+	var/trait_effect = trait_total(trait_sources)
 	var/die = rand(1, STAT_ROLL_DIE)
 	var/total = die + stat_value + trait_effect
 	var/crit = natural_crit(list(die), STAT_ROLL_DIE)
 	var/success = isnull(crit) ? (total > STAT_ROLL_DIE) : crit
 
-	var/list/trait_sources = get_trait_sources(living)
 	var/header = stat_header(rolled_stat, stat_value, trait_sources)
 	var/footer = roll_sum(success, list(stat_value, trait_effect, die)) + "<br>Needs over [STAT_ROLL_DIE]"
 	if(!isnull(crit))
 		footer += crit_footer(crit)
 	// Several traits only show as a total under the stat, so name them here.
 	var/tooltip = stat_trait_breakdown(trait_sources) || ""
-	var/verdict = !isnull(crit) ? crit_label(crit) : (success ? "SUCCEEDS" : "FAILS")
-	var/token = roll_dice_token(success, verdict, tooltip, list(list(die)), STAT_ROLL_DIE, list(header), throw_stats = list(key), throw_footers = list(footer), crit = crit)
+	var/verdict = !isnull(crit) ? crit_label(crit) : (success ? "succeeds" : "fails")
+	var/token = roll_dice_token(success, verdict, tooltip, list(list(die)), STAT_ROLL_DIE, list(header), throw_stats = list(stat_key), throw_footers = list(footer), crit = crit)
 	var/list/flavour_list = success ? success_message_list : failure_message_list
 	if(!isnull(crit))
 		flavour_list = (crit ? crit_success_message_list : crit_failure_message_list) || flavour_list
@@ -1005,6 +1024,10 @@ GLOBAL_LIST_INIT(dice_stat_names, list(
 		"makes everything worse by their pure existence.",
 	)
 
+/datum/emote/living/stat_roll/charisma/short
+	key = "cha"
+	key_third_person = "char"
+
 /mob/living/carbon/human/verb/emote_charisma_roll()
 	set name = "Roll Charisma"
 	set category = "Emotes"
@@ -1016,8 +1039,10 @@ GLOBAL_LIST_INIT(dice_stat_names, list(
 /// Chat links in place of a window, like ghost role polls. Fires `callback` once with the option
 /// clicked, or null for Decline, and lapses silently after `timeout`.
 /datum/roll_chat_prompt
+	var/id
 	var/mob/user
 	var/list/options
+	var/decline
 	var/answered = FALSE
 	var/datum/callback/callback
 
@@ -1025,21 +1050,38 @@ GLOBAL_LIST_INIT(dice_stat_names, list(
 	src.user = user
 	src.options = options
 	src.callback = callback
+	src.decline = decline
+	id = "[++GLOB.roll_chat_prompts.next_id]"
+	GLOB.roll_chat_prompts.open[id] = src
+	// Everyone the callback names goes with the prompt, so it never keeps a deleted mob around.
+	var/list/involved = list(user, callback.object) + callback.arguments
+	for(var/datum/thing in involved)
+		RegisterSignal(thing, COMSIG_PARENT_QDELETING, PROC_REF(on_involved_deleted), override = TRUE)
+	var/link_base = "byond://?src=[REF(GLOB.roll_chat_prompts)];prompt=[id]"
 	var/list/stat_links = list()
 	var/list/other_links = list()
 	for(var/option in options)
-		var/link = "<a href='byond://?src=[REF(src)];choose=[url_encode(option)]' style='text-decoration:none'>[stat_span(options[option], "<b>[option]</b>")]</a>"
+		var/link = "<a href='[link_base];choose=[url_encode(option)]' class='roll-choice'>[stat_span(options[option], "<b>[option]</b>")]</a>"
 		if(options[option] in GLOB.rollable_stats_by_key)
 			stat_links += link
 		else
 			other_links += link
 	if(decline)
-		other_links += "<a href='byond://?src=[REF(src)];decline=1' style='text-decoration:none'>[roll_outcome_span(FALSE, "<b>Decline</b>")]</a>"
+		other_links += "<a href='[link_base];decline=1' class='roll-choice'>[roll_outcome_span(FALSE, "<b>Decline</b>")]</a>"
 	var/body = "[span_notice(question)]" + roll_link_grid(stat_links, 4)
 	if(length(other_links))
 		body += "<div style='border-top:1px solid #555;margin:4px 0'></div>" + roll_link_grid(other_links, length(other_links))
 	to_chat(user, boxed_message("<div style='text-align:center'>[body]</div>"))
-	QDEL_IN(src, timeout)
+	addtimer(CALLBACK(src, PROC_REF(lapse)), timeout)
+
+/// An answered prompt is left to finish its callback, which may still be waiting on the dice box.
+/datum/roll_chat_prompt/proc/lapse()
+	if(!answered)
+		qdel(src)
+
+/datum/roll_chat_prompt/proc/on_involved_deleted(datum/source)
+	SIGNAL_HANDLER
+	qdel(src)
 
 /proc/roll_link_grid(list/links, columns)
 	var/list/cells = list()
@@ -1049,27 +1091,43 @@ GLOBAL_LIST_INIT(dice_stat_names, list(
 	return "<div style='display:grid;grid-template-columns:repeat([columns],1fr)'>[jointext(cells, "")]</div>"
 
 /datum/roll_chat_prompt/Destroy(force, ...)
+	GLOB.roll_chat_prompts.open -= id
 	user = null
 	options = null
 	QDEL_NULL(callback)
 	return ..()
 
-/datum/roll_chat_prompt/Topic(href, list/href_list)
-	if(answered || usr != user)
+/datum/roll_chat_prompt/proc/answer(mob/answerer, list/href_list)
+	if(answered || answerer != user)
 		return
 	var/choice = href_list["choose"]
-	if(choice ? !(choice in options) : !href_list["decline"])
+	if(choice ? !(choice in options) : !(decline && href_list["decline"]))
 		return
 	answered = TRUE
-	callback.InvokeAsync(choice)
+	// Run in place rather than async, so the prompt stays open while the callback waits on the dice box.
+	callback.Invoke(choice)
 	qdel(src)
+
+/// Every prompt's links point here, so a link that outlives its prompt can't reach whatever reuses its ref.
+GLOBAL_DATUM_INIT(roll_chat_prompts, /datum/roll_chat_prompts, new)
+
+/datum/roll_chat_prompts
+	var/next_id = 0
+	var/list/open = list()
+
+/datum/roll_chat_prompts/Topic(href, list/href_list)
+	var/datum/roll_chat_prompt/prompt = open[href_list["prompt"]]
+	if(!prompt)
+		to_chat(usr, span_warning("That choice has lapsed."))
+		return
+	prompt.answer(usr, href_list)
 
 /mob/living/carbon/human/verb/contested_roll()
 	set name = "Contested Roll"
 	set desc = "Pit one of your stats against another's."
 	set category = "Emotes.Rolling"
 
-	if(!can_roll_dice())
+	if(!can_roll_dice() || contest_pending())
 		return
 
 	var/list/nearby = list()
@@ -1082,25 +1140,35 @@ GLOBAL_LIST_INIT(dice_stat_names, list(
 		to_chat(src, span_warning("There is nobody nearby to challenge!"))
 		return
 
-	var/mob/living/carbon/human/defender = tgui_input_list(src, "Who will you challenge?", "Xylix's Dice Box", nearby)
+	var/mob/living/carbon/human/defender = length(nearby) == 1 ? nearby[1] : tgui_input_list(src, "Who will you challenge?", "Xylix's Dice Box", nearby)
 	// Said out loud here so the challenger learns why, and rechecked silently once they pick.
 	if(!defender)
 		return
 	if(defender.cmode)
 		to_chat(src, span_warning("[defender] is too tense for games."))
 		return
-	if(!hand_games_check(src, defender))
+	if(!hand_games_check(src, defender) || contest_pending())
 		return
 
-	new /datum/roll_chat_prompt(src, "Challenging [defender]! Which stat will you stake?", contest_options(), CALLBACK(src, PROC_REF(on_contest_stake_choice), defender), 1 MINUTES)
+	var/datum/roll_chat_prompt/stake_prompt = new(src, "Challenging [defender]! Which stat will you stake?", contest_options(), CALLBACK(src, PROC_REF(on_contest_stake_choice), defender), 1 MINUTES)
+	contest_prompt = WEAKREF(stake_prompt)
+
+/// One contest at a time, from the challenge until it resolves. Its prompts stay open while their callbacks wait.
+/mob/living/carbon/human/proc/contest_pending()
+	if(!contest_prompt?.resolve())
+		return FALSE
+	to_chat(src, span_warning("I already have a contest underway."))
+	return TRUE
 
 /mob/living/carbon/human/proc/on_contest_stake_choice(mob/living/carbon/human/defender, challenger_choice)
 	if(!can_roll_dice())
+		to_chat(src, span_warning("The contest with [defender] falls through."))
 		return
 	var/challenger_pick = contest_pick(challenger_choice)
 	if(!challenger_pick)
 		return
 	if(!hand_games_check(src, defender))
+		to_chat(src, span_warning("The contest with [defender] falls through."))
 		return
 
 	var/challenger_label = contest_pick_label(challenger_pick)
@@ -1111,13 +1179,16 @@ GLOBAL_LIST_INIT(dice_stat_names, list(
 	// Neutral, since the outcome colour belongs to the result.
 	announce_roll("challenges [defender] with [custom ? "" : "[p_their()] "][stat_span(challenger_label, challenger_label)]!", "challenges [defender] with [custom ? "" : "[p_their()] "][challenger_label]")
 
-	new /datum/roll_chat_prompt(
+	var/datum/roll_chat_prompt/defense_prompt = new(
 		defender,
 		"[src] challenges me with [custom ? "" : "[p_their()] "][challenger_label].",
 		contest_options(),
 		CALLBACK(src, PROC_REF(on_contested_roll_response), defender, challenger_pick),
 		decline = TRUE,
 	)
+	contest_prompt = WEAKREF(defense_prompt)
+
+/mob/living/carbon/human/var/datum/weakref/contest_prompt
 
 /proc/contest_options()
 	var/list/options = GLOB.rollable_stats.Copy()
@@ -1137,7 +1208,12 @@ GLOBAL_LIST_INIT(dice_stat_names, list(
 
 /datum/emote/living/contested_roll_emote
 	key = "contested"
+	key_third_person = "contest"
 	mob_type_allowed_typecache = /mob/living/carbon/human
+
+/datum/emote/living/contested_roll_emote/short
+	key = "cont"
+	key_third_person = ""
 
 /datum/emote/living/contested_roll_emote/run_emote(mob/user, params, type_override, intentional = FALSE)
 	. = ..()
@@ -1179,11 +1255,13 @@ GLOBAL_LIST_INIT(dice_stat_names, list(
 		var/trait_key = trait_sources[1]
 		header += "<br>[trait_key] <b>[signed_number(trait_sources[trait_key])]</b>"
 	else if(length(trait_sources) > 1)
-		var/trait_total = 0
-		for(var/trait_key in trait_sources)
-			trait_total += trait_sources[trait_key]
-		header += "<br>Traits <b>[signed_number(trait_total)]</b>"
+		header += "<br>Traits <b>[signed_number(trait_total(trait_sources))]</b>"
 	return header
+
+/proc/trait_total(list/trait_sources)
+	. = 0
+	for(var/trait_key in trait_sources)
+		. += trait_sources[trait_key]
 
 /// Null when the header already named its one trait.
 /proc/stat_trait_breakdown(list/trait_sources)
@@ -1222,7 +1300,8 @@ GLOBAL_LIST_INIT(dice_stat_names, list(
 		return dice_side
 
 	var/stat_value = get_stat(resolve_stat_key(pick))
-	var/trait_effect = get_roll_trait_effect(pick)
+	var/list/trait_sources = get_roll_trait_sources(pick)
+	var/trait_effect = trait_total(trait_sources)
 	var/die = rand(1, STAT_ROLL_DIE)
 	var/list/faces = list(die)
 	return list(
@@ -1230,9 +1309,9 @@ GLOBAL_LIST_INIT(dice_stat_names, list(
 		"sides" = STAT_ROLL_DIE,
 		"total" = stat_value + trait_effect + die,
 		"stat" = pick,
-		"header" = contest_side_header(src, pick, stat_value, get_roll_trait_sources(pick)),
+		"header" = contest_side_header(src, pick, stat_value, trait_sources),
 		"terms" = list(stat_value, trait_effect, die),
-		"trait_sources" = get_roll_trait_sources(pick),
+		"trait_breakdown" = stat_trait_breakdown(trait_sources),
 		"crit" = natural_crit(faces, STAT_ROLL_DIE),
 	)
 
@@ -1269,12 +1348,10 @@ GLOBAL_LIST_INIT(dice_stat_names, list(
 		verdict = "[winner] [isnull(crit) ? "" : "critically "]prevails!"
 
 	var/list/trait_rows = list()
-	var/challenger_breakdown = stat_trait_breakdown(challenger_side["trait_sources"])
-	if(challenger_breakdown)
-		trait_rows += "<b>[html_encode("[src]")]</b> [challenger_breakdown]"
-	var/defender_breakdown = stat_trait_breakdown(defender_side["trait_sources"])
-	if(defender_breakdown)
-		trait_rows += "<b>[html_encode("[defender]")]</b> [defender_breakdown]"
+	if(challenger_side["trait_breakdown"])
+		trait_rows += "<b>[html_encode("[src]")]</b> [challenger_side["trait_breakdown"]]"
+	if(defender_side["trait_breakdown"])
+		trait_rows += "<b>[html_encode("[defender]")]</b> [defender_side["trait_breakdown"]]"
 	var/tooltip = roll_tooltip(result, null, trait_rows)
 	var/challenger_outcome = result
 	var/defender_outcome = isnull(result) ? null : !result
@@ -1291,6 +1368,7 @@ GLOBAL_LIST_INIT(dice_stat_names, list(
 #undef DICE_MAX_COUNT
 #undef DICE_MAX_SIDES
 #undef DICE_MAX_BONUS
+#undef DICE_MAX_ADDED
 #undef DICE_SUM_MAX_TERMS
 #undef DICE_ROLL_COOLDOWN
 #undef STAT_ROLL_DIE
