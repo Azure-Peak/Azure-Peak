@@ -36,22 +36,6 @@
 			peopleiknow += X
 			peopleknowme += X
 
-/datum/job/roguetown/proc/apply_clergy_title(mob/living/character, honorary)
-	if(!ishuman(character))
-		return
-
-	var/mob/living/carbon/human/human = character
-	if(dd_hasprefix_case(human.real_name, "[honorary] "))
-		return
-
-	var/old_name = human.real_name
-	var/old_display_name = human.name
-	var/new_name = "[honorary] [old_name]"
-
-	human.change_name(new_name)
-	human.fully_replace_character_name(old_name, new_name)
-	human.name = "[honorary] [old_display_name]"
-
 /datum/outfit/job/roguetown
 	uniform = null
 	id = null
