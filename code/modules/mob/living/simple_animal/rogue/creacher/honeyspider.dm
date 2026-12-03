@@ -132,6 +132,8 @@
 
 /mob/living/simple_animal/hostile/retaliate/rogue/spider
 	var/domestic_profile = /datum/livestock_profile/beespider
+	tame_chance = 25
+	bonus_tame_chance = 15
 	animal_species = /mob/living/simple_animal/hostile/retaliate/rogue/spider
 	childtype = list(
 		/mob/living/simple_animal/hostile/retaliate/rogue/spider/tame/spiderling = 50,
@@ -140,6 +142,8 @@
 
 /mob/living/simple_animal/hostile/retaliate/rogue/spider/mutated
 	domestic_profile = null
+	tame_chance = 0
+	bonus_tame_chance = 0
 	animal_species = null
 	childtype = null
 
