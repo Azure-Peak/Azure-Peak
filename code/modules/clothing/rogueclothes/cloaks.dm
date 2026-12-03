@@ -101,7 +101,7 @@
 		..()
 		return
 	var/the_time = world.time
-	var/design = tgui_input_list(user, "Select a design.","Tabard Design", null|list("No changes!", "None", "Symbol", "Split", "Quadrants", "Boxes", "Diamonds"))
+	var/design = tgui_input_list(user, "Select a design.","Tabard Design", null|list("No changes!", "None", "Symbol", "Split", "Quadrants", "Boxes", "Dorpels"))
 	if(!design)
 		return
 	if(world.time > (the_time + 30 SECONDS))
@@ -143,7 +143,7 @@
 			detail_tag = "_quad"
 		if("Boxes")
 			detail_tag = "_box"
-		if("Diamonds")
+		if("Dorpels")
 			detail_tag = "_dim"
 	boobed_detail = !symbol_chosen
 	color = colors_to_pick[colorone]

@@ -1469,11 +1469,11 @@
 	ckeywhitelist = list("nooriginality")
 
 /datum/loadout_item/donator/norgi_burgeonet
-	name = "Gift - Kit, Visored Burgeonet"
+	name = "Donator Kit, Visored Burgeonet"
 	path = /obj/item/enchantingkit/donator_norgi_burgeonet
 	ckeywhitelist = list("nooriginality", "elox2000", "bloom77")
 
 /datum/loadout_item/donator/norgi_burgeonetdec
-	name = "Gift - Kit, Decorated Burgeonet"
+	name = "Donator Kit, Decorated Burgeonet"
 	path = /obj/item/enchantingkit/donator_norgi_burgeonetdec
 	ckeywhitelist = list("nooriginality", "elox2000", "bloom77")
