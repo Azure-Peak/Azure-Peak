@@ -41,9 +41,15 @@
 		"Armor Plates" = /obj/item/repair_kit/metal,
 		"Stashed Funds" = /obj/item/roguecoin/silver/pile/wretchpile,
 	)
+	subclass_choices = list(
+		/datum/class_choice/heretic_spellblade_blade_weapon,
+		/datum/class_choice/heretic_spellblade_phalangite_weapon,
+		/datum/class_choice/heretic_spellblade_macebearer_weapon,
+		/datum/class_choice/heretic_spellblade_armor,
+		/datum/class_choice/heretic_spellblade_helm,
+	)
 
 /datum/outfit/job/roguetown/wretch/heretic_spellblade
-	var/tmp/eastern = FALSE // alt outfit for naginata + discretion
 
 /datum/outfit/job/roguetown/wretch/heretic_spellblade/pre_equip(mob/living/carbon/human/H)
 	..()
@@ -77,110 +83,10 @@
 	var/spellblade_chant_selected = prompt_spellblade_choice(H, get_spellblade_chant_html(src, H, chant_faction, extra_blade_weapon))
 	var/datum/spellblade_chant/chant = GLOB.spellblade_chants[spellblade_chant_selected]
 	chant.apply_chant(H)
+	given_class_answers = list("Chant" = spellblade_chant_selected)
 
-	// used to handle skill assignment automatically
-	var/obj/item/rogueweapon/granted_weapon = null
 	backr = /obj/item/rogueweapon/shield/heater
-	switch(spellblade_chant_selected)
-		if("blade")
-			var/list/weapons = list("Kriegmesser", "Longsword", "Rapier", "Sabre", "Steel Arming Sword", "Steel Greatsword", "Steel Dagger")
-			// Inject patron-specific weapon
-			if(istype(H.patron, /datum/patron/inhumen/zizo))
-				weapons.Insert(1, "Avantyne Arming Sword")
-			var/weapon_choice = tgui_input_list(H, "Choose your weapon.", "TAKE UP ARMS", weapons)
-			beltr = /obj/item/rogueweapon/scabbard/sword
-			switch(weapon_choice)
-				if("Avantyne Arming Sword")
-					r_hand = granted_weapon = /obj/item/rogueweapon/sword/zizo
-				if("Kriegmesser")
-					r_hand = granted_weapon = /obj/item/rogueweapon/sword/long/kriegmesser
-					backr = /obj/item/rogueweapon/scabbard/gwstrap
-				if("Longsword")
-					r_hand = granted_weapon = /obj/item/rogueweapon/sword/long
-				if("Rapier")
-					r_hand = granted_weapon = /obj/item/rogueweapon/sword/rapier
-				if("Sabre")
-					r_hand = granted_weapon = /obj/item/rogueweapon/sword/sabre
-				if("Steel Arming Sword")
-					r_hand = granted_weapon = /obj/item/rogueweapon/sword
-				if("Steel Greatsword")
-					r_hand = granted_weapon = /obj/item/rogueweapon/greatsword
-					backr = /obj/item/rogueweapon/scabbard/gwstrap
-				if("Steel Dagger")
-					beltr = granted_weapon = /obj/item/rogueweapon/huntingknife/idagger/steel
-		if("phalangite")
-			var/polearm_weapons = list("Halberd", "Bardiche", "Boar Spear", "Dory", "Naginata")
-			var/polearm_choice = tgui_input_list(H, "Choose your weapon.", "TAKE UP ARMS", polearm_weapons)
-			backr = /obj/item/rogueweapon/scabbard/gwstrap
-			switch(polearm_choice)
-				if("Halberd")
-					r_hand = granted_weapon = /obj/item/rogueweapon/halberd
-				if("Bardiche")
-					r_hand = granted_weapon = /obj/item/rogueweapon/halberd/bardiche
-				if("Boar Spear")
-					r_hand = granted_weapon = /obj/item/rogueweapon/spear/boar
-				if("Dory")
-					r_hand = granted_weapon = /obj/item/rogueweapon/spear/spellblade
-					backr = /obj/item/rogueweapon/shield/heater
-				if("Naginata")
-					r_hand = granted_weapon = /obj/item/rogueweapon/spear/naginata
-					eastern = TRUE
-		if("macebearer")
-			var/mace_weapons = list("Steel Mace", "Steel Warhammer", "Grand Mace", "Battle Axe", "Steel Greataxe")
-			var/mace_choice = tgui_input_list(H, "Choose your weapon.", "TAKE UP ARMS", mace_weapons)
-			switch(mace_choice)
-				if("Steel Mace")
-					r_hand = granted_weapon = /obj/item/rogueweapon/mace/steel
-				if("Steel Warhammer")
-					r_hand = granted_weapon = /obj/item/rogueweapon/mace/warhammer/steel
-				if("Grand Mace")
-					r_hand = granted_weapon = /obj/item/rogueweapon/mace/goden/steel
-					backr = /obj/item/rogueweapon/scabbard/gwstrap
-				if("Battle Axe")
-					r_hand = granted_weapon = /obj/item/rogueweapon/stoneaxe/battle
-				if("Steel Greataxe")
-					r_hand = granted_weapon = /obj/item/rogueweapon/greataxe/steel
-					backr = /obj/item/rogueweapon/scabbard/gwstrap
-	if(granted_weapon)
-		H.adjust_skillrank_up_to(granted_weapon::associated_skill, SKILL_LEVEL_EXPERT, TRUE)
 
-	// Armor choice: Discretion (light, like adventurer) vs Progress (medium armor set with helmet)
-	var/armor_style = list("Discretion (Spellblade Disguise)", "Confrontation (Medium Armor)")
-	var/armor_choice = tgui_input_list(H, "Choose your armament philosophy.", "LIGHT SHINES THROUGH", armor_style)
-	switch(armor_choice)
-		if("Discretion (Spellblade Disguise)")
-			head = /obj/item/clothing/head/roguetown/roguehood
-			if(eastern)
-				armor = /obj/item/clothing/suit/roguetown/armor/basiceast
-			else
-				armor = /obj/item/clothing/suit/roguetown/armor/leather/heavy/coat
-		if("Confrontation (Medium Armor)")
-			armor = /obj/item/clothing/suit/roguetown/armor/chainmail/hauberk
-			shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy
-			pants = /obj/item/clothing/under/roguetown/chainlegs
-			shoes = /obj/item/clothing/shoes/roguetown/boots/armor/iron
-			cloak = /obj/item/clothing/cloak/tabard/black
-
-			var/helmets = list(
-				"Pigface Bascinet"		= /obj/item/clothing/head/roguetown/helmet/bascinet/pigface,
-				"Guard Helmet"			= /obj/item/clothing/head/roguetown/helmet/heavy/guard,
-				"Bucket Helmet"			= /obj/item/clothing/head/roguetown/helmet/heavy/bucket,
-				"Knight Helmet"			= /obj/item/clothing/head/roguetown/helmet/heavy/knight,
-				"Armet"					= /obj/item/clothing/head/roguetown/helmet/heavy/knight/armet,
-				"Snouted Armet"			= /obj/item/clothing/head/roguetown/helmet/heavy/knight/armet/snouted,
-				"Visored Sallet"		= /obj/item/clothing/head/roguetown/helmet/sallet/visored,
-				"Snouted Visored Sallet"= /obj/item/clothing/head/roguetown/helmet/sallet/visored/snouted,
-				"Klappvisier Bascinet"	= /obj/item/clothing/head/roguetown/helmet/bascinet/etruscan,
-				"Hounskull Bascinet"	= /obj/item/clothing/head/roguetown/helmet/bascinet/pigface/hounskull,
-				"Slitted Kettle"		= /obj/item/clothing/head/roguetown/helmet/heavy/knight/skettle,
-				"Volfskulle Bascinet"	= /obj/item/clothing/head/roguetown/helmet/heavy/volfplate,
-				"None"
-			)
-			if(istype(H.patron, /datum/patron/divine/noc))
-				helmets += list("Greatplumed Owl Armet" = /obj/item/clothing/head/roguetown/helmet/heavy/knight/armet/owl)
-			var/helmchoice = tgui_input_list(H, "Choose your Helm.", "LIGHT SHINES THROUGH", helmets)
-			if(helmchoice != "None")
-				head = helmets[helmchoice]
 	// Patron-specific bonuses
 	H.cmode_music = 'sound/music/combat_heretic.ogg'
 	switch(H.patron?.type)
@@ -195,4 +101,157 @@
 	var/datum/devotion/C = new /datum/devotion(H, H.patron)
 	C.grant_miracles(H, cleric_tier = CLERIC_T1, passive_gain = CLERIC_REGEN_MINOR, devotion_limit = CLERIC_REQ_1, start_maxed = TRUE)
 	//Minor regen, T1 only. Cannot progress beyond that (hah). Mostly for self healing.
-	wretch_select_bounty(H)
+	if(H.mind)
+		wanted_bounty = new /datum/wanted_bounty/wretch(H)
+
+/datum/class_choice/heretic_spellblade_blade_weapon
+	name = "Blade Weapon"
+	requires = list("Chant" = "blade")
+	options = list(
+		"Avantyne Arming Sword" = list(
+			"patron" = /datum/patron/inhumen/zizo,
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/sword/zizo,
+			"beltr" = /obj/item/rogueweapon/scabbard/sword,
+		),
+		"Kriegmesser" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/sword/long/kriegmesser,
+			"beltr" = /obj/item/rogueweapon/scabbard/sword,
+			"backr" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+		"Longsword" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/sword/long,
+			"beltr" = /obj/item/rogueweapon/scabbard/sword,
+		),
+		"Rapier" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/sword/rapier,
+			"beltr" = /obj/item/rogueweapon/scabbard/sword,
+		),
+		"Sabre" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/sword/sabre,
+			"beltr" = /obj/item/rogueweapon/scabbard/sword,
+		),
+		"Steel Arming Sword" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/sword,
+			"beltr" = /obj/item/rogueweapon/scabbard/sword,
+		),
+		"Steel Greatsword" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/greatsword,
+			"beltr" = /obj/item/rogueweapon/scabbard/sword,
+			"backr" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+		"Steel Dagger" = list(
+			"skills" = list(/datum/skill/combat/knives = SKILL_LEVEL_EXPERT),
+			"beltr" = /obj/item/rogueweapon/huntingknife/idagger/steel,
+		),
+	)
+
+/datum/class_choice/heretic_spellblade_phalangite_weapon
+	name = "Phalangite Weapon"
+	requires = list("Chant" = "phalangite")
+	options = list(
+		"Halberd" = list(
+			"skills" = list(/datum/skill/combat/polearms = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/halberd,
+			"backr" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+		"Bardiche" = list(
+			"skills" = list(/datum/skill/combat/polearms = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/halberd/bardiche,
+			"backr" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+		"Boar Spear" = list(
+			"skills" = list(/datum/skill/combat/polearms = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/spear/boar,
+			"backr" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+		"Dory" = list(
+			"skills" = list(/datum/skill/combat/polearms = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/spear/spellblade,
+			"backr" = /obj/item/rogueweapon/shield/heater,
+		),
+		"Naginata" = list(
+			"skills" = list(/datum/skill/combat/polearms = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/spear/naginata,
+			"backr" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+	)
+
+/datum/class_choice/heretic_spellblade_macebearer_weapon
+	name = "Macebearer Weapon"
+	requires = list("Chant" = "macebearer")
+	options = list(
+		"Steel Mace" = list(
+			"skills" = list(/datum/skill/combat/maces = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/mace/steel,
+		),
+		"Steel Warhammer" = list(
+			"skills" = list(/datum/skill/combat/maces = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/mace/warhammer/steel,
+		),
+		"Grand Mace" = list(
+			"skills" = list(/datum/skill/combat/maces = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/mace/goden/steel,
+			"backr" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+		"Battle Axe" = list(
+			"skills" = list(/datum/skill/combat/axes = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/stoneaxe/battle,
+		),
+		"Steel Greataxe" = list(
+			"skills" = list(/datum/skill/combat/axes = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/greataxe/steel,
+			"backr" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+	)
+
+// Armor choice: Discretion (light, like adventurer) vs Progress (medium armor set with helmet)
+/datum/class_choice/heretic_spellblade_armor
+	name = "Armor"
+	options = list(
+		"Discretion" = list(
+			"head" = /obj/item/clothing/head/roguetown/roguehood,
+			"armor" = /obj/item/clothing/suit/roguetown/armor/leather/heavy/coat,
+			"desc" = "Spellblade disguise",
+		),
+		"Confrontation" = list(
+			"armor" = /obj/item/clothing/suit/roguetown/armor/chainmail/hauberk,
+			"shirt" = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy,
+			"pants" = /obj/item/clothing/under/roguetown/chainlegs,
+			"shoes" = /obj/item/clothing/shoes/roguetown/boots/armor/iron,
+			"cloak" = /obj/item/clothing/cloak/tabard/black,
+			"desc" = "Medium armor",
+		),
+	)
+
+/datum/class_choice/heretic_spellblade_armor/apply(mob/living/carbon/human/H, datum/outfit/outfit, option)
+	..()
+	if(option == "Discretion" && outfit.class_answers["Phalangite Weapon"] == "Naginata")
+		outfit.armor = /obj/item/clothing/suit/roguetown/armor/basiceast
+
+/datum/class_choice/heretic_spellblade_helm
+	name = "Helm"
+	slot = "head"
+	requires = list("Armor" = "Confrontation")
+	options = list(
+		"Pigface Bascinet" = /obj/item/clothing/head/roguetown/helmet/bascinet/pigface,
+		"Guard Helmet" = /obj/item/clothing/head/roguetown/helmet/heavy/guard,
+		"Bucket Helmet" = /obj/item/clothing/head/roguetown/helmet/heavy/bucket,
+		"Knight Helmet" = /obj/item/clothing/head/roguetown/helmet/heavy/knight,
+		"Armet" = /obj/item/clothing/head/roguetown/helmet/heavy/knight/armet,
+		"Snouted Armet" = /obj/item/clothing/head/roguetown/helmet/heavy/knight/armet/snouted,
+		"Visored Sallet" = /obj/item/clothing/head/roguetown/helmet/sallet/visored,
+		"Snouted Visored Sallet" = /obj/item/clothing/head/roguetown/helmet/sallet/visored/snouted,
+		"Klappvisier Bascinet" = /obj/item/clothing/head/roguetown/helmet/bascinet/etruscan,
+		"Hounskull Bascinet" = /obj/item/clothing/head/roguetown/helmet/bascinet/pigface/hounskull,
+		"Slitted Kettle" = /obj/item/clothing/head/roguetown/helmet/heavy/knight/skettle,
+		"Volfskulle Bascinet" = /obj/item/clothing/head/roguetown/helmet/heavy/volfplate,
+		"Greatplumed Owl Armet" = list("patron" = /datum/patron/divine/noc, "head" = /obj/item/clothing/head/roguetown/helmet/heavy/knight/armet/owl),
+		"None",
+	)

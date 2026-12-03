@@ -1,7 +1,7 @@
 /datum/class_choice
 	var/name
 	var/desc
-	/// An option maps to a row of outfit vars and "skills", "stats", "traits", "spells", "desc", or to a bare item path for `slot`.
+	/// An option maps to a row of outfit vars and "skills", "stats", "traits", "spells", "backpack_contents", "desc", "patron" (offered only to these patrons), or to a bare item path for `slot`.
 	var/list/options
 	var/slot
 	var/list/requires
@@ -25,6 +25,21 @@
 			return FALSE
 	return TRUE
 
+/datum/class_choice/proc/option_allowed(mob/living/carbon/human/H, option)
+	var/patrons = get_row(option)?["patron"]
+	if(!patrons)
+		return TRUE
+	for(var/patron_type in (islist(patrons) ? patrons : list(patrons)))
+		if(istype(H.patron, patron_type))
+			return TRUE
+	return FALSE
+
+/datum/class_choice/proc/get_options(mob/living/carbon/human/H)
+	. = list()
+	for(var/option in options)
+		if(option_allowed(H, option))
+			. += option
+
 /datum/class_choice/proc/given_met(list/given)
 	for(var/other in requires)
 		if((other in given) && given[other] != requires[other])
@@ -36,7 +51,7 @@
 	for(var/key in row)
 		var/list/value = row[key]
 		switch(key)
-			if("desc")
+			if("desc", "patron")
 				continue
 			if("skills")
 				for(var/skill in value)
@@ -64,6 +79,12 @@
 /datum/class_choice/proc/get_option_summary(option)
 	var/list/row = get_row(option)
 	var/list/effects = list()
+	var/patrons = row?["patron"]
+	if(patrons)
+		var/list/patron_names = list()
+		for(var/datum/patron/patron_type as anything in (islist(patrons) ? patrons : list(patrons)))
+			patron_names += initial(patron_type.name)
+		effects += "[patron_names.Join("/")] only"
 	var/list/skills = row?["skills"]
 	for(var/datum/skill/skill as anything in skills)
 		effects += "[initial(skill.name)] [SSskills.level_names_plain[skills[skill]]]"

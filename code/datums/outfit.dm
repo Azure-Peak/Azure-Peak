@@ -184,8 +184,11 @@
 /datum/outfit/proc/ask_class_choices(mob/living/carbon/human/H, list/extra_questions, list/extra_defaults, list/extra_validators, list/extra_descriptions, list/extra_option_descriptions)
 	var/list/choices = list()
 	for(var/datum/class_choice/choice as anything in advclass?.subclass_choices)
-		if(choice.given_met(given_class_answers))
-			choices += choice
+		if(!choice.given_met(given_class_answers))
+			continue
+		var/list/options = choice.get_options(H)
+		if(length(options))
+			choices[choice] = options
 	var/list/questions = list()
 	var/list/requires = list()
 	var/list/descriptions = list()
@@ -193,7 +196,7 @@
 	for(var/question in extra_questions)
 		questions[question] = extra_questions[question]
 	for(var/datum/class_choice/choice as anything in choices)
-		questions[choice.name] = choice.options
+		questions[choice.name] = choices[choice]
 		if(choice.requires)
 			var/list/needed = choice.requires - given_class_answers
 			if(length(needed))
@@ -216,7 +219,7 @@
 	else
 		for(var/datum/class_choice/choice as anything in choices)
 			if(choice.requires_met(class_answers))
-				class_answers[choice.name] = choice.options[1]
+				class_answers[choice.name] = choices[choice][1]
 	for(var/datum/class_choice/choice as anything in choices)
 		if(choice.name in class_answers)
 			choice.apply(H, src, class_answers[choice.name])
