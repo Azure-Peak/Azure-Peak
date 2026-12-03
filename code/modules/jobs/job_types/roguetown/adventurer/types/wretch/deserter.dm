@@ -198,87 +198,26 @@
 		/datum/skill/craft/carpentry = SKILL_LEVEL_APPRENTICE, //So you can repair your heater shield + build in the bogs
 		/datum/skill/labor/lumberjacking = SKILL_LEVEL_APPRENTICE, //Ditto
 	)
+	subclass_choices = list(
+		/datum/class_choice/deserter_weapon,
+		/datum/class_choice/deserter_helm,
+		/datum/class_choice/deserter_armor,
+		/datum/class_choice/deserter_cloak,
+	)
 
 /datum/outfit/job/roguetown/wretch/deserter/pre_equip(mob/living/carbon/human/H)
 	..()
-	if(H.mind)
-		var/weapons = list("Warhammer & Shield","Sabre & Shield","Axe & Shield","Billhook","Greataxe","Halberd","Crossbow")
-		var/weapon_choice = tgui_input_list(H, "Choose your weapon.", "TAKE UP ARMS", weapons)
-		H.set_blindness(0)
-		switch(weapon_choice)
-			if("Warhammer & Shield")
-				beltr = /obj/item/rogueweapon/mace/warhammer/steel
-				backl = /obj/item/rogueweapon/shield/heater
-			if("Sabre & Shield")
-				beltr = /obj/item/rogueweapon/scabbard/sword
-				r_hand = /obj/item/rogueweapon/sword/sabre
-				backl = /obj/item/rogueweapon/shield/heater
-			if("Axe & Shield")
-				beltr = /obj/item/rogueweapon/stoneaxe/woodcut/steel
-				backl = /obj/item/rogueweapon/shield/heater
-			if("Billhook")
-				r_hand = /obj/item/rogueweapon/spear/billhook
-				backl = /obj/item/rogueweapon/scabbard/gwstrap
-			if("Halberd")
-				r_hand = /obj/item/rogueweapon/halberd
-				backl = /obj/item/rogueweapon/scabbard/gwstrap
-			if("Greataxe")
-				r_hand = /obj/item/rogueweapon/greataxe
-				backl = /obj/item/rogueweapon/scabbard/gwstrap
-			if("Crossbow")
-				H.adjust_skillrank_up_to(/datum/skill/combat/crossbows, SKILL_LEVEL_EXPERT, TRUE)
-				backl = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow
-				beltr = /obj/item/quiver/bolt/standard
-
 	add_verb(H, /mob/proc/haltyell) //Ex-Garrisoner
 
 	add_verb(H, list(/mob/living/carbon/human/mind/proc/setorders)) //Kill if problematic
 	if(H.mind)
+		H.set_blindness(0)
 		H.mind.AddSpell(new /datum/action/cooldown/spell/order/movemovemove)
 		H.mind.AddSpell(new /datum/action/cooldown/spell/order/takeaim)
 		H.mind.AddSpell(new /datum/action/cooldown/spell/order/hold)
 		H.mind.AddSpell(new /datum/action/cooldown/spell/order/onfeet)
 		H.mind.AddSpell(new /obj/effect/proc_holder/spell/self/convertrole/brotherhood)
-
-		/*
-		meant to be less knightly-helmets and more in-line with banditry, brigand loadouts and such so, so no armlets
-
-		we limit this so you have to look moderately evil or suspiciously wearing old-style helmets
-		*/
-		var/helmets = list(
-			"Pigface Bascinet"		= /obj/item/clothing/head/roguetown/helmet/bascinet/pigface,
-			"Hounskull Bascinet"	= /obj/item/clothing/head/roguetown/helmet/bascinet/pigface/hounskull,
-			"Klappvisier Bascinet"	= /obj/item/clothing/head/roguetown/helmet/bascinet/etruscan,
-			"Volfskulle Bascinet"		= /obj/item/clothing/head/roguetown/helmet/heavy/volfplate,
-			"Visored Sallet"		= /obj/item/clothing/head/roguetown/helmet/sallet/visored,
-			"Snouted Visored Sallet"		= /obj/item/clothing/head/roguetown/helmet/sallet/visored/snouted,
-			"Knight's Helmet"	= /obj/item/clothing/head/roguetown/helmet/heavy/knight/old,
-		)
-		var/helmchoice = tgui_input_list(H, "Choose your Helm.", "TAKE UP HELMS", helmets)
-		head = helmets[helmchoice]
-
-		var/armors = list(
-			"Cuirass"			= /obj/item/clothing/suit/roguetown/armor/plate/cuirass,
-			"Brigandine"		= /obj/item/clothing/suit/roguetown/armor/brigandine,
-			"Scalemail"			= /obj/item/clothing/suit/roguetown/armor/plate/scale,
-		)
-		var/armorchoice = tgui_input_list(H, "Choose your armor.", "TAKE UP ARMOR", armors)
-		armor = armors[armorchoice]
-
-		var/cloaks = list("Bog Green","Black","Brown and Longcoat")
-		var/cloak_choice = tgui_input_list(H, "Choose your cloak.", "FOR THE BOG", cloaks)
-		switch(cloak_choice)
-			if("Bog Green")
-				cloak = /obj/item/clothing/cloak/tabard/stabard/bog
-				mask = /obj/item/clothing/head/roguetown/roguehood/bogman
-			if("Black")
-				cloak = /obj/item/clothing/cloak/tabard/stabard/dungeon
-				mask = /obj/item/clothing/head/roguetown/roguehood/bogman/black
-			if("Brown and Longcoat")
-				cloak = /obj/item/clothing/suit/roguetown/armor/longcoat/brown
-				mask = /obj/item/clothing/head/roguetown/roguehood/bogman/brown
-
-		wretch_select_bounty(H)
+		wanted_bounty = new /datum/wanted_bounty/wretch(H)
 
 	shirt = /obj/item/clothing/suit/roguetown/armor/chainmail/hauberk
 	pants = /obj/item/clothing/under/roguetown/chainlegs
@@ -291,6 +230,53 @@
 	backr = /obj/item/storage/backpack/rogue/satchel
 
 	backpack_contents = list(/obj/item/natural/cloth = 1, /obj/item/rogueweapon/huntingknife/idagger/steel/special = 1, /obj/item/rope/chain = 1, /obj/item/storage/belt/rogue/pouch/coins/poor = 1, /obj/item/flashlight/flare/torch/lantern/prelit = 1, /obj/item/rogueweapon/scabbard/sheath = 1)
+
+/datum/class_choice/deserter_weapon
+	name = "Weapon"
+	options = list(
+		"Warhammer & Shield" = list("beltr" = /obj/item/rogueweapon/mace/warhammer/steel, "backl" = /obj/item/rogueweapon/shield/heater),
+		"Sabre & Shield" = list("beltr" = /obj/item/rogueweapon/scabbard/sword, "r_hand" = /obj/item/rogueweapon/sword/sabre, "backl" = /obj/item/rogueweapon/shield/heater),
+		"Axe & Shield" = list("beltr" = /obj/item/rogueweapon/stoneaxe/woodcut/steel, "backl" = /obj/item/rogueweapon/shield/heater),
+		"Billhook" = list("r_hand" = /obj/item/rogueweapon/spear/billhook, "backl" = /obj/item/rogueweapon/scabbard/gwstrap),
+		"Greataxe" = list("r_hand" = /obj/item/rogueweapon/greataxe, "backl" = /obj/item/rogueweapon/scabbard/gwstrap),
+		"Halberd" = list("r_hand" = /obj/item/rogueweapon/halberd, "backl" = /obj/item/rogueweapon/scabbard/gwstrap),
+		"Crossbow" = list("skills" = list(/datum/skill/combat/crossbows = SKILL_LEVEL_EXPERT), "backl" = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow, "beltr" = /obj/item/quiver/bolt/standard),
+	)
+
+/*
+meant to be less knightly-helmets and more in-line with banditry, brigand loadouts and such so, so no armlets
+
+we limit this so you have to look moderately evil or suspiciously wearing old-style helmets
+*/
+/datum/class_choice/deserter_helm
+	name = "Helm"
+	slot = "head"
+	options = list(
+		"Pigface Bascinet"		= /obj/item/clothing/head/roguetown/helmet/bascinet/pigface,
+		"Hounskull Bascinet"	= /obj/item/clothing/head/roguetown/helmet/bascinet/pigface/hounskull,
+		"Klappvisier Bascinet"	= /obj/item/clothing/head/roguetown/helmet/bascinet/etruscan,
+		"Volfskulle Bascinet"		= /obj/item/clothing/head/roguetown/helmet/heavy/volfplate,
+		"Visored Sallet"		= /obj/item/clothing/head/roguetown/helmet/sallet/visored,
+		"Snouted Visored Sallet"		= /obj/item/clothing/head/roguetown/helmet/sallet/visored/snouted,
+		"Knight's Helmet"	= /obj/item/clothing/head/roguetown/helmet/heavy/knight/old,
+	)
+
+/datum/class_choice/deserter_armor
+	name = "Armor"
+	slot = "armor"
+	options = list(
+		"Cuirass"			= /obj/item/clothing/suit/roguetown/armor/plate/cuirass,
+		"Brigandine"		= /obj/item/clothing/suit/roguetown/armor/brigandine,
+		"Scalemail"			= /obj/item/clothing/suit/roguetown/armor/plate/scale,
+	)
+
+/datum/class_choice/deserter_cloak
+	name = "Cloak"
+	options = list(
+		"Bog Green" = list("cloak" = /obj/item/clothing/cloak/tabard/stabard/bog, "mask" = /obj/item/clothing/head/roguetown/roguehood/bogman),
+		"Black" = list("cloak" = /obj/item/clothing/cloak/tabard/stabard/dungeon, "mask" = /obj/item/clothing/head/roguetown/roguehood/bogman/black),
+		"Brown and Longcoat" = list("cloak" = /obj/item/clothing/suit/roguetown/armor/longcoat/brown, "mask" = /obj/item/clothing/head/roguetown/roguehood/bogman/brown),
+	)
 
 /obj/effect/proc_holder/spell/self/convertrole/brotherhood
 	name = "Recruit Brotherhood Militia"
