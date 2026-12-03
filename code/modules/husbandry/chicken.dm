@@ -123,7 +123,7 @@
 	if(stat || !isturf(loc) || ai_controller?.has_aggro() || ai_controller?.is_timed_traveling())
 		return
 	var/datum/component/domestic_animal/domestic = GetComponent(/datum/component/domestic_animal)
-	if(!istype(domestic?.current_job, /datum/livestock_job/reproduce/lay_eggs) || !domestic.job_ready())
+	if(!istype(domestic?.current_task, /datum/livestock_task/reproduce/lay_eggs) || !domestic.task_ready())
 		return
 	if(locate(/obj/structure/fluff/nest) in loc)
 		return

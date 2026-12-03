@@ -1,21 +1,21 @@
 GLOBAL_LIST_EMPTY(livestock_counts)
 
-/// Component for storing variables important to a domestic animal, such as livestock profile, food units, and jobs
+/// Component for storing variables important to a domestic animal, such as livestock profile, food units, and tasks
 /datum/component/domestic_animal
-	/// What kind of livestock profile (I.e. reproduction time, amount of jobs available)
+	/// What kind of livestock profile (I.e. reproduction time, amount of tasks available)
 	var/datum/livestock_profile/profile
-	/// How much food unit the animal has in its belly and isn't consumed for a job yet In general, 1 grain = 1 food unit.
+	/// How much food unit the animal has in its belly and isn't consumed for a task yet In general, 1 grain = 1 food unit.
 	var/food_unit = 0
 	/// How much they can store over time. Bigger animal can store more.
 	var/max_food_unit = 1
-	/// When the current job end at
-	var/job_ends_at = 0
-	/// The first job that can be started is the one that is picked. Examples include growth (Young -> Adult), reproduction (Make an offspring, usually as a female with a male nearby. For chicken, includes eggs), produce (Milk, Wool), fatten (Growing to get more meat / butcher results as an adult) or idle (Just waiting around and eat up your food for no reasons). Jobs consume meals, and time. All cost for a job is paid up front, so if you need 3 meals to fatten you must have 3 food unit to start it.
-	var/list/jobs
-	/// Youngs will always only have growth as a job. And adults can have their purpose set, if eligible, by radial / tgui menu.
-	var/active_job
-	/// What current job they are on
-	var/datum/livestock_job/current_job
+	/// When the current task end at
+	var/task_ends_at = 0
+	/// The first task that can be started is the one that is picked. Examples include growth (Young -> Adult), reproduction (Make an offspring, usually as a female with a male nearby. For chicken, includes eggs), produce (Milk, Wool), fatten (Growing to get more meat / butcher results as an adult) or idle (Just waiting around and eat up your food for no reasons). Tasks consume meals, and time. All cost for a task is paid up front, so if you need 3 meals to fatten you must have 3 food unit to start it.
+	var/list/tasks
+	/// Youngs will always only have growth as a task. And adults can have their purpose set, if eligible, by radial / tgui menu.
+	var/active_task
+	/// What current task they are on
+	var/datum/livestock_task/current_task
 	var/next_active_check = 0
 
 	/// How long has the animal been starving / not received food for idlw, making them potential lose "finished"
@@ -26,8 +26,8 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	var/fleece = 0
 	var/shearing = FALSE
 	var/count = 1
-	/// How many in the current herd the job was paid for when it started. This way we don't get free / unexpected birth or produce fatten etc. when herd size changes mid job. However, for simplification sake we do not track the jobs timer individually on each herd animal
-	var/job_counts = 1
+	/// How many in the current herd the task was paid for when it started. This way we don't get free / unexpected birth or produce fatten etc. when herd size changes mid task. However, for simplification sake we do not track the tasks timer individually on each herd animal
+	var/task_counts = 1
 	var/base_name
 	var/base_plural
 	var/losing_animals = FALSE
@@ -47,8 +47,8 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 		return COMPONENT_INCOMPATIBLE
 	GLOB.livestock_counts[profile.population_type]++
 	max_food_unit = profile.max_food_unit
-	jobs = profile.jobs
-	active_job = default_job()
+	tasks = profile.tasks
+	active_task = default_task()
 	var/mob/living/simple_animal/pawn = parent
 	base_name = pawn.name
 	base_plural = pawn.plural_name || "[base_name]s"
@@ -123,7 +123,7 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	carcass.butcher(user, !!hook)
 
 /datum/component/domestic_animal/proc/grows_fleece()
-	return (/datum/livestock_job/produce/shear in jobs)
+	return (/datum/livestock_task/produce/shear in tasks)
 
 /datum/component/domestic_animal/proc/max_fleece()
 	return profile.produce_amount * count
@@ -191,7 +191,7 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	fleece -= fleece_share
 	count--
 	GLOB.livestock_counts[profile.population_type]--
-	job_counts = min(job_counts, count)
+	task_counts = min(task_counts, count)
 	losing_animals = TRUE
 	if(damage_share > 0)
 		pawn.adjustHealth(-damage_share, updating_health = FALSE, forced = TRUE)
@@ -202,7 +202,7 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	var/datum/component/domestic_animal/single_animal = single.GetComponent(/datum/component/domestic_animal)
 	if(single_animal)
 		single_animal.tried_joining = TRUE
-		single_animal.active_job = active_job
+		single_animal.active_task = active_task
 		single_animal.fattened_count = was_fattened ? 1 : 0
 		single_animal.fleece = fleece_share
 	if(damage_share > 0)
@@ -217,14 +217,14 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	else
 		. += span_info("A domestic animal.")
 	var/grazing = profile.grazes ? ", or let it graze tall grass" : ""
-	. += span_info("Feed it by hand or on the ground[grazing]. It holds [max_food_unit] handfuls of feed: crops, meat and body parts count for two, grass, hay, seeds, worms, acorns and organs for one. Each job charges its entire cost at the beginning, and if it goes unfed for [DisplayTimeText(LIVESTOCK_STARVING_LOSE_FATTENED)] it loses its fattening.")
+	. += span_info("Feed it by hand or on the ground[grazing]. It holds [max_food_unit] handfuls of feed: crops, meat and body parts count for two, grass, hay, seeds, worms, acorns and organs for one. It eats all the feed a task needs as soon as the task begins, and if it goes unfed for [DisplayTimeText(LIVESTOCK_STARVING_LOSE_FATTENED)] it loses its fattening.")
 	if(pawn.ai_controller && (locate(/datum/ai_planning_subtree/eat_dead_body) in pawn.ai_controller.planning_subtrees))
 		. += span_info("It eats bodies it finds, except dead livestock, anything on a meathook, and anything that was played by a player.")
 	if(!pawn.adult_growth)
 		if(profile.max_herd_size > 1)
-			. += span_info("Right click to set its purpose, or to Gather the adults beside it into a herd.")
+			. += span_info("Right click to set its task, or to Gather the adults beside it into a herd.")
 		else
-			. += span_info("Right click to set its purpose.")
+			. += span_info("Right click to set its task.")
 	else if(profile.max_herd_size > 1)
 		. += span_info("Right click to Gather the young beside it into a herd.")
 	if(pawn.gender == FEMALE && length(pawn.childtype))
@@ -254,16 +254,16 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 /datum/component/domestic_animal/proc/population_full()
 	return GLOB.livestock_counts[profile.population_type] >= profile.max_population
 
-/datum/component/domestic_animal/proc/job_ready()
-	return job_ends_at && world.time >= job_ends_at
+/datum/component/domestic_animal/proc/task_ready()
+	return task_ends_at && world.time >= task_ends_at
 
 /datum/component/domestic_animal/proc/is_full()
 	return food_unit >= max_food_unit
 
 /datum/component/domestic_animal/proc/add_food(amount)
 	food_unit = min(food_unit + amount, max_food_unit)
-	if(!job_ends_at)
-		pick_job()
+	if(!task_ends_at)
+		pick_task()
 
 /datum/component/domestic_animal/proc/feed_value(atom/food)
 	var/static/list/forage = typecacheof(list(
@@ -331,11 +331,11 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	if(units)
 		add_food(units)
 
-/datum/component/domestic_animal/proc/job_food(datum/livestock_job/job)
-	return jobs[job.type][LIVESTOCK_JOB_FOOD]
+/datum/component/domestic_animal/proc/task_food(datum/livestock_task/task)
+	return tasks[task.type][LIVESTOCK_TASK_FOOD]
 
-/datum/component/domestic_animal/proc/job_time(datum/livestock_job/job)
-	return jobs[job.type][LIVESTOCK_JOB_TIME]
+/datum/component/domestic_animal/proc/task_time(datum/livestock_task/task)
+	return tasks[task.type][LIVESTOCK_TASK_TIME]
 
 /datum/component/domestic_animal/proc/on_life(datum/source, seconds, times_fired)
 	SIGNAL_HANDLER
@@ -348,65 +348,65 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	if(!tried_joining && isturf(pawn.loc))
 		tried_joining = TRUE
 		addtimer(CALLBACK(src, PROC_REF(join_nearby_herd)), 1)
-	if(job_ends_at)
-		if(world.time >= job_ends_at)
-			complete_job()
-		else if(istype(current_job, /datum/livestock_job/idle) && world.time >= next_active_check)
+	if(task_ends_at)
+		if(world.time >= task_ends_at)
+			complete_task()
+		else if(istype(current_task, /datum/livestock_task/idle) && world.time >= next_active_check)
 			next_active_check = world.time + LIVESTOCK_IDLE_ACTIVE_RECHECK
-			if(active_job_ready())
-				job_ends_at = 0
-				pick_job()
+			if(active_task_ready())
+				task_ends_at = 0
+				pick_task()
 		return
-	if(!current_job)
+	if(!current_task)
 		if(world.time < next_active_check)
 			return
 		next_active_check = world.time + LIVESTOCK_IDLE_ACTIVE_RECHECK
-		pick_job()
-		if(!current_job)
+		pick_task()
+		if(!current_task)
 			return
-	if(!start_job())
+	if(!start_task())
 		starve()
 
-/datum/component/domestic_animal/proc/pick_job()
-	current_job = null
-	for(var/job_type in list(/datum/livestock_job/grow, active_job, /datum/livestock_job/idle))
-		if(!(job_type in jobs))
+/datum/component/domestic_animal/proc/pick_task()
+	current_task = null
+	for(var/task_type in list(/datum/livestock_task/grow, active_task, /datum/livestock_task/idle))
+		if(!(task_type in tasks))
 			continue
-		var/datum/livestock_job/job = GLOB.livestock_jobs[job_type]
-		if(job.can_start(src))
-			current_job = job
+		var/datum/livestock_task/task = GLOB.livestock_tasks[task_type]
+		if(task.can_start(src))
+			current_task = task
 			return
 
-/datum/component/domestic_animal/proc/active_job_ready()
-	if(!(active_job in jobs))
+/datum/component/domestic_animal/proc/active_task_ready()
+	if(!(active_task in tasks))
 		return FALSE
-	var/datum/livestock_job/job = GLOB.livestock_jobs[active_job]
-	return job.can_start(src)
+	var/datum/livestock_task/task = GLOB.livestock_tasks[active_task]
+	return task.can_start(src)
 
-/datum/component/domestic_animal/proc/default_job()
+/datum/component/domestic_animal/proc/default_task()
 	var/mob/living/simple_animal/pawn = parent
-	var/job_type = pawn.gender == FEMALE ? profile.female_default_job : profile.male_default_job
-	if(!(job_type in jobs))
+	var/task_type = pawn.gender == FEMALE ? profile.female_default_task : profile.male_default_task
+	if(!(task_type in tasks))
 		return null
-	var/datum/livestock_job/job = GLOB.livestock_jobs[job_type]
-	return job.is_eligible(src) ? job_type : null
+	var/datum/livestock_task/task = GLOB.livestock_tasks[task_type]
+	return task.is_eligible(src) ? task_type : null
 
-/datum/component/domestic_animal/proc/available_active_jobs()
+/datum/component/domestic_animal/proc/available_active_tasks()
 	. = list()
-	for(var/job_type in jobs)
-		var/datum/livestock_job/job = GLOB.livestock_jobs[job_type]
-		if(job.is_active && job.is_eligible(src))
-			. += job
+	for(var/task_type in tasks)
+		var/datum/livestock_task/task = GLOB.livestock_tasks[task_type]
+		if(task.is_active && task.is_eligible(src))
+			. += task
 
 /datum/component/domestic_animal/proc/open_menu(mob/user)
 	var/mob/living/simple_animal/pawn = parent
-	var/list/options = available_active_jobs()
+	var/list/options = available_active_tasks()
 	var/can_gather = length(gatherable_nearby())
 	if(!length(options) && !can_gather)
 		return FALSE
 	var/list/choices = list()
-	for(var/datum/livestock_job/job as anything in options)
-		choices[job.name] = job.menu_image(src)
+	for(var/datum/livestock_task/task as anything in options)
+		choices[task.name] = task.menu_image(src)
 	if(can_gather)
 		choices["Gather"] = image(icon = pawn.icon, icon_state = pawn.icon_living)
 	var/choice = show_radial_menu(user, parent, choices, require_near = TRUE, tooltips = TRUE)
@@ -415,11 +415,11 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	if(choice == "Gather")
 		gather(user)
 		return TRUE
-	for(var/datum/livestock_job/job as anything in options)
-		if(job.name != choice)
+	for(var/datum/livestock_task/task as anything in options)
+		if(task.name != choice)
 			continue
-		set_active_job(job.type)
-		to_chat(user, span_notice("\The [parent] [count > 1 ? "are" : "is"] now [count > 1 ? job.active_text_herd : job.active_text]."))
+		set_active_task(task.type)
+		to_chat(user, span_notice("\The [parent] [count > 1 ? "are" : "is"] now [count > 1 ? task.active_text_herd : task.active_text]."))
 		break
 	return TRUE
 
@@ -583,7 +583,7 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 		count--
 		GLOB.livestock_counts[profile.population_type]--
 		corpse = drop_corpse(was_fattened)
-	job_counts = min(job_counts, count)
+	task_counts = min(task_counts, count)
 	if(pawn.stat != DEAD)
 		pawn.adjustHealth(-initial(pawn.maxHealth) * amount, updating_health = FALSE, forced = TRUE)
 	update_herd()
@@ -644,28 +644,28 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	sortTim(herd_visuals, GLOBAL_PROC_REF(cmp_atom_pixel_y_dsc))
 	pawn.vis_contents += herd_visuals
 
-/datum/component/domestic_animal/proc/set_active_job(job_type)
-	active_job = job_type
-	if(!job_ends_at || istype(current_job, /datum/livestock_job/idle))
-		job_ends_at = 0
-		pick_job()
+/datum/component/domestic_animal/proc/set_active_task(task_type)
+	active_task = task_type
+	if(!task_ends_at || istype(current_task, /datum/livestock_task/idle))
+		task_ends_at = 0
+		pick_task()
 
-/datum/component/domestic_animal/proc/start_job()
-	var/working = current_job.count_for(src)
-	var/cost = job_food(current_job) * working
+/datum/component/domestic_animal/proc/start_task()
+	var/working = current_task.count_for(src)
+	var/cost = task_food(current_task) * working
 	if(food_unit < cost)
 		return FALSE
 	food_unit -= cost
-	job_counts = working
-	job_ends_at = world.time + job_time(current_job)
+	task_counts = working
+	task_ends_at = world.time + task_time(current_task)
 	hungry_since = 0
 	return TRUE
 
-/datum/component/domestic_animal/proc/complete_job()
-	if(!current_job.complete(src) || QDELETED(parent))
+/datum/component/domestic_animal/proc/complete_task()
+	if(!current_task.complete(src) || QDELETED(parent))
 		return
-	job_ends_at = 0
-	pick_job()
+	task_ends_at = 0
+	pick_task()
 
 /datum/component/domestic_animal/proc/starve()
 	if(!hungry_since)
@@ -683,15 +683,15 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	else if(fattened_count)
 		status += "[fattened_count] of them [fattened_count > 1 ? "are" : "is"] fattened."
 	if(pawn.stat != DEAD)
-		if(active_job in jobs)
-			var/datum/livestock_job/job = GLOB.livestock_jobs[active_job]
-			var/active_line = job.active_examine(src)
+		if(active_task in tasks)
+			var/datum/livestock_task/task = GLOB.livestock_tasks[active_task]
+			var/active_line = task.active_examine(src)
 			if(active_line)
 				status += active_line
-		if(current_job)
-			var/doing_line = current_job.doing_examine(src)
+		if(current_task)
+			var/doing_line = current_task.doing_examine(src)
 			if(doing_line)
-				status += job_ends_at ? doing_line : span_warning(doing_line)
+				status += task_ends_at ? doing_line : span_warning(doing_line)
 		if(udder)
 			status += udder_examine()
 		if(grows_fleece() && !pawn.adult_growth)
