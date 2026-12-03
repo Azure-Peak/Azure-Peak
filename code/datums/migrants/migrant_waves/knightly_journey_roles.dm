@@ -176,5 +176,10 @@
 		/datum/skill/misc/reading = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/misc/riding = SKILL_LEVEL_APPRENTICE,
 	)
+	subclass_choices = list(
+		/datum/class_choice/squire_armor,
+		/datum/class_choice/squire_weapon,
+		/datum/class_choice/squire_helm,
+	)
 #undef CTAG_KJ_KNIGHT
 #undef CTAG_KG_SQUIRE

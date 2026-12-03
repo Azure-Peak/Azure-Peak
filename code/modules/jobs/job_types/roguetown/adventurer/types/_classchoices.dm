@@ -1,7 +1,7 @@
 /datum/class_choice
 	var/name
 	var/desc
-	/// An option maps to a row of outfit vars and "skills", "stats", "traits", "spells", "backpack_contents", "desc", "patron" (offered only to these patrons), or to a bare item path for `slot`.
+	/// An option maps to a row of outfit vars and "skills", "stats", "traits", "spells", "languages", "cmode_music", "backpack_contents", "masc"/"femme" (sub-rows by clothing preference), "desc", "patron" (offered only to these patrons), or to a bare item path for `slot`.
 	var/list/options
 	var/slot
 	var/list/requires
@@ -47,12 +47,20 @@
 	return TRUE
 
 /datum/class_choice/proc/apply(mob/living/carbon/human/H, datum/outfit/outfit, option)
-	var/list/row = get_row(option)
+	apply_row(H, outfit, option, get_row(option))
+
+/datum/class_choice/proc/apply_row(mob/living/carbon/human/H, datum/outfit/outfit, option, list/row)
 	for(var/key in row)
 		var/list/value = row[key]
 		switch(key)
 			if("desc", "patron")
 				continue
+			if("masc")
+				if(should_wear_masc_clothes(H))
+					apply_row(H, outfit, option, value)
+			if("femme")
+				if(should_wear_femme_clothes(H))
+					apply_row(H, outfit, option, value)
 			if("skills")
 				for(var/skill in value)
 					H.adjust_skillrank_up_to(skill, value[skill], TRUE)
@@ -66,6 +74,11 @@
 				if(H.mind)
 					for(var/spell in value)
 						H.mind.AddSpell(new spell)
+			if("languages")
+				for(var/language in value)
+					H.grant_language(language)
+			if("cmode_music")
+				H.cmode_music = row[key]
 			if("backpack_contents")
 				LAZYINITLIST(outfit.backpack_contents)
 				for(var/path in value)
@@ -95,6 +108,8 @@
 		effects += trait
 	for(var/datum/action/spell as anything in row?["spells"])
 		effects += initial(spell.name)
+	for(var/datum/language/language as anything in row?["languages"])
+		effects += initial(language.name)
 	var/summary = effects.Join(", ")
 	var/option_desc = row?["desc"]
 	if(option_desc)
