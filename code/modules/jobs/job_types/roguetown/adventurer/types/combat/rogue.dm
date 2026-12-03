@@ -114,7 +114,7 @@
 	neck = /obj/item/clothing/neck/roguetown/coif
 	wrists = /obj/item/clothing/wrists/roguetown/bracers/leather
 	gloves = /obj/item/clothing/gloves/roguetown/fingerless
-	belt = /obj/item/storage/belt/rogue/leather/tossbelt/blade/iron
+	belt = /obj/item/storage/belt/rogue/leather/tossbelt/blade/black/iron
 	beltr = /obj/item/rogueweapon/mace/cudgel
 	backpack_contents = list(
 		/obj/item/flashlight/flare/torch = 1,
