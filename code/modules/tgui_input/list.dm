@@ -10,7 +10,7 @@
  * * default - If an option is already preselected on the UI. Current values, etc.
  * * timeout - The timeout of the input box, after which the menu will close and qdel itself. Set to zero for no timeout.
  * * descriptions - Optional assoc list mapping item display names to tooltip descriptions.
- * * required - Prevent cancellation and use the default or first option if the UI closes unexpectedly.
+ * * required - Prevent cancellation; the prompt stays pending and reopens if the player disconnects or the UI closes.
  */
 /proc/tgui_input_list(mob/user, message, title = "Select", list/items, default, timeout = 0, ui_state = GLOB.tgui_always_state, list/descriptions, required = FALSE)
 	if (!user)
@@ -35,22 +35,15 @@
 			stack_trace("Required list input '[title]' has no valid options.")
 		qdel(input)
 		return
-	if(isnull(user.client))
-		. = input.get_fallback_choice()
+	if(user.client && !input.ui_interact(user) && !required)
 		qdel(input)
 		return
-	if(!input.ui_interact(user))
-		if(required)
-			. = input.get_fallback_choice()
-			to_chat(user, span_warning("The [title] selection could not be opened; [.] was selected instead."))
-		qdel(input)
-		return
-	input.wait()
+	input.wait(user)
 	if (input)
 		. = input.choice
 		qdel(input)
 
-/// A spawn choice that cannot be skipped; a disconnected player receives the default or first option.
+/// A spawn choice that cannot be skipped; if the player disconnects or the window closes, it reopens when they return.
 /proc/tgui_input_list_required(mob/user, message, title = "Select", list/items, default, timeout = 0, ui_state = GLOB.tgui_always_state, list/descriptions)
 	return tgui_input_list(user, message, title, items, default, timeout, ui_state, descriptions, TRUE)
 
@@ -131,9 +124,16 @@
  * Waits for a user's response to the tgui_list_input's prompt before returning. Returns early if
  * the window was closed by the user.
  */
-/datum/tgui_list_input/proc/wait()
+/datum/tgui_list_input/proc/wait(mob/user)
 	while (!choice && !closed)
-		stoplag(1)
+		if(required)
+			// Mob gone for good: give up rather than wait forever
+			if(QDELETED(user))
+				return
+			// Reopen for a reconnecting player
+			if(user.client && !SStgui.get_open_ui(user, src))
+				ui_interact(user)
+		stoplag(required ? 1 SECONDS : 1)
 
 /datum/tgui_list_input/ui_interact(mob/user, datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)
@@ -146,17 +146,9 @@
 
 /datum/tgui_list_input/ui_close(mob/user)
 	. = ..()
-	if(required && isnull(choice))
-		set_choice(get_fallback_choice())
-		if(user?.client)
-			to_chat(user, span_warning("The [title] selection closed; [choice] was selected instead."))
-	closed = TRUE
-
-/datum/tgui_list_input/proc/get_fallback_choice()
-	for(var/item in items)
-		if(items_map[item] == default && !isnull(default))
-			return items_map[item]
-	return items_map[items[1]]
+	// Required inputs stay pending; wait() reopens them
+	if(!required)
+		closed = TRUE
 
 /datum/tgui_list_input/ui_state(mob/user)
 	return state
