@@ -114,7 +114,7 @@
 	PRIVATE_PROC(TRUE)
 
 	if(break_callback)
-		break_callback.Invoke()
+		break_callback.InvokeAsync()
 
 	qdel(src)
 
