@@ -17,10 +17,12 @@
 	var/list/valid_tails = list("none" = "none")
 	var/static/list/body_types = list("Masculine" = MALE, "Feminine" = FEMALE)
 	var/list/current
+	var/current_name
 
 /datum/skeleton_features/New(mob/living/carbon/human/H, with_body = FALSE, name_role)
 	src.with_body = with_body
 	src.name_role = name_role
+	current_name = H.real_name
 	for(var/skull_path in subtypesof(/datum/sprite_accessory/snout/skeleton))
 		var/datum/sprite_accessory/skull = new skull_path()
 		valid_skulls[skull.name] = skull_path
@@ -50,7 +52,8 @@
 	if(name_role)
 		questions.Insert(1, "Name")
 		questions["Name"] = MAX_NAME_LEN
-		validators["Name"] = CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(chosen_name_error))
+		defaults["Name"] = current_name
+		validators["Name"] = CALLBACK(src, PROC_REF(name_error))
 	if(with_body)
 		questions["Pronouns"] = GLOB.pronouns_list
 		questions["Body Type"] = body_types
@@ -60,13 +63,19 @@
 	for(var/question in current)
 		defaults[question] = current[question]
 
+/datum/skeleton_features/proc/name_error(new_name)
+	if(new_name == current_name)
+		return null
+	return chosen_name_error(new_name)
+
 /datum/skeleton_features/proc/apply(mob/living/carbon/human/H, list/answers)
 	if(!answers || QDELETED(H))
 		return
-	if(name_role && ("Name" in answers))
+	var/new_name = UNLINT(html_decode(answers["Name"]))
+	if(name_role && new_name && new_name != current_name)
 		var/old_name = H.real_name
 		H.begin_rename()
-		H.real_name = reject_bad_name(UNLINT(html_decode(answers["Name"])))
+		H.real_name = reject_bad_name(new_name)
 		H.register_chosen_name(old_name, name_role)
 	if(with_body && ("Body Type" in answers))
 		H.pronouns = answers["Pronouns"]

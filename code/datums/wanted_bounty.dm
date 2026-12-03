@@ -100,7 +100,7 @@
 				severity_key = key
 		severity_key ||= severities[1]
 
-	crime ||= answers?[BOUNTY_CRIME_QUESTION]
+	crime ||= UNLINT(html_decode(answers?[BOUNTY_CRIME_QUESTION]))
 	crime ||= default_crime
 
 	if(severity_key in outlawing_severities)
