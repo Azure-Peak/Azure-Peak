@@ -28986,13 +28986,6 @@
 	},
 /turf/open/floor/rogue/ruinedwood/turned,
 /area/rogue/under/cave/grimspyre)
-"dwq" = (
-/obj/structure/fluff/railing/border{
-	dir = 4
-	},
-/mob/living/simple_animal/hostile/retaliate/rogue/trufflepig,
-/turf/open/floor/rogue/dirt/road,
-/area/rogue/indoors/town/grim)
 "dwt" = (
 /mob/living/simple_animal/hostile/retaliate/rogue/mudcrab/cabbit,
 /obj/effect/decal/mossy{
@@ -527434,7 +527427,7 @@ aIL
 jmd
 cBG
 oCL
-dwq
+lMd
 lMd
 nuD
 ipx

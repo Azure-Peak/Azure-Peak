@@ -98157,7 +98157,6 @@
 	dir = 10;
 	icon_state = "cobbleedge-w"
 	},
-/mob/living/simple_animal/hostile/retaliate/rogue/trufflepig,
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/indoors/town)
 "qtB" = (

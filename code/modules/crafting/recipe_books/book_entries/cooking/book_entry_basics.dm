@@ -23,7 +23,7 @@
 	html += "<h2>Meats and Fish</h2>"
 	html += "<b>Raw Meat</b> - Butcher animal corpses with middle-click while holding a short bladed weapon. The cut depends on the animal: beef, pork, poultry, bushmeat, shellfish, or others.<br>"
 	html += "<b>Raw Fish</b> - Caught with a fishing rod or fishing cage from a body of water. Cooked whole or chopped into mince.<br>"
-	html += "<b>Raw Bacon</b> - Slice the fatty pork meat of a butchered trufflepig.<br>"
+	html += "<b>Raw Bacon</b> - Slice the fatty pork meat of a butchered swine.<br>"
 	html += "<b>Mince</b> - Hold a cleaver or knife on CHOP intent against raw meat, a bird leg, fish, or beef. A plucked bird must first be CUT into bird legs, then chopped.<br>"
 	html += "<b>Raw Shellfish / Crab Meat</b> - Cut shucked oysters, a lobster, shrimp, or a crab on a table.<br>"
 
