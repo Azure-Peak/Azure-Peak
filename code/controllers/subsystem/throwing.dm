@@ -1,3 +1,4 @@
+#define ITEM_THROW_SPIN_TAG "item_throw_spin"
 #define MAX_THROWING_DIST 1280 // 5 z-levels on default width
 #define MAX_TICKS_TO_MAKE_UP 3 //how many missed ticks will we attempt to make up for this run.
 
@@ -63,6 +64,8 @@ SUBSYSTEM_DEF(throwing)
 	var/delayed_time = 0
 	var/last_move = 0
 	var/extra = FALSE
+	var/item_spinning = FALSE
+	var/item_landing_angle
 
 /datum/thrownthing/New(thrownthing, target, target_turf, init_dir, maxrange, speed, thrower, diagonals_first, force, callback, target_zone, extra)
 	. = ..()
@@ -81,6 +84,7 @@ SUBSYSTEM_DEF(throwing)
 	src.extra = extra
 
 /datum/thrownthing/Destroy()
+	end_item_spin()
 	SSthrowing.processing -= thrownthing
 	thrownthing.throwing = null
 	thrownthing = null
@@ -89,6 +93,40 @@ SUBSYSTEM_DEF(throwing)
 	if(callback)
 		QDEL_NULL(callback) //It stores a reference to the thrownthing, its source. Let's clean that.
 	return ..()
+
+/datum/thrownthing/proc/start_item_spin()
+	var/turf/origin = get_turf(thrownthing)
+	if(!origin || !target_turf)
+		return
+	var/distance = min(get_dist(origin, target_turf), maxrange)
+	if(distance <= 0)
+		return
+
+	var/direction = get_dir(origin, target_turf)
+	var/angle = 120 + pick(-1, 1) * rand(10, 50)
+	if(direction & WEST || direction == NORTH)
+		angle = -angle
+
+	var/obj/item/thrown_item = thrownthing
+	item_landing_angle = (thrown_item.throw_landing_angle + angle * 3) % 360
+	if(distance < 3)
+		return
+
+	var/matrix/resting_transform = matrix(thrown_item.transform)
+	var/matrix/first_turn = matrix(resting_transform).Turn(angle)
+	var/matrix/second_turn = matrix(resting_transform).Turn(angle * 2)
+	var/matrix/last_turn = matrix(resting_transform).Turn(angle * 3)
+	var/segment_time = max(world.tick_lag, (distance * 2) / (speed * 3))
+
+	item_spinning = TRUE
+	animate(thrownthing, transform = first_turn, time = segment_time, loop = 1, flags = ANIMATION_PARALLEL, tag = ITEM_THROW_SPIN_TAG)
+	animate(transform = second_turn, time = segment_time)
+	animate(transform = last_turn, time = segment_time)
+
+/datum/thrownthing/proc/end_item_spin()
+	if(item_spinning && !QDELETED(thrownthing))
+		animate(thrownthing, tag = ITEM_THROW_SPIN_TAG)
+	item_spinning = FALSE
 
 ///Defines the datum behavior on the thrownthing's qdeletion event.
 /datum/thrownthing/proc/on_thrownthing_qdel(atom/movable/source, force)
@@ -151,6 +189,9 @@ SUBSYSTEM_DEF(throwing)
 	//done throwing, either because it hit something or it finished moving
 	if(!thrownthing)
 		return
+	end_item_spin()
+	var/landing_angle = item_landing_angle
+	item_landing_angle = null
 	thrownthing.throwing = null
 	if (!hit)
 		for (var/thing in get_turf(thrownthing)) //looking for our target on the turf we land on.
@@ -170,6 +211,11 @@ SUBSYSTEM_DEF(throwing)
 		thrownthing.throw_impact(target, src)
 		if(QDELETED(thrownthing)) //throw_impact can delete things, such as glasses smashing
 			return //deletion should already be handled by on_thrownthing_qdel()
+
+	if(!isnull(landing_angle) && !QDELETED(thrownthing) && isturf(thrownthing.loc) && !thrownthing.throwing)
+		var/obj/item/thrown_item = thrownthing
+		thrown_item.throw_landing_angle = landing_angle
+		thrown_item.update_transform()
 
 	if (callback)
 		callback.Invoke()
@@ -196,5 +242,6 @@ SUBSYSTEM_DEF(throwing)
 			finalize(hit=TRUE, target=AM)
 			return TRUE
 
+#undef ITEM_THROW_SPIN_TAG
 #undef MAX_THROWING_DIST
 #undef MAX_TICKS_TO_MAKE_UP
