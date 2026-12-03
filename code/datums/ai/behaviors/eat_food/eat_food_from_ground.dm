@@ -25,7 +25,9 @@
 		var/mob/living/simple_animal/hostile/retaliate/rogue/mob = controller.pawn
 		var/datum/component/domestic_animal/domestic = mob.GetComponent(/datum/component/domestic_animal)
 		//Check if animal is full and not an overeater
-		if(domestic ? domestic.is_full() : (mob.food >= mob.food_max && !mob.eat_forever))
+		if(domestic?.is_full())
+			return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_FAILED
+		if(!domestic && mob.food >= mob.food_max && !mob.eat_forever)
 			return AI_BEHAVIOR_DELAY
 
 //Eat food below, dangerous, qdeletes

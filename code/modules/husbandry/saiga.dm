@@ -66,8 +66,8 @@
 	STACON = 8
 	STASTR = 12
 	childtype = list(
-				/mob/living/simple_animal/hostile/retaliate/rogue/saiga/saigakid = 70,
-				/mob/living/simple_animal/hostile/retaliate/rogue/saiga/saigaboy = 30,
+				/mob/living/simple_animal/hostile/retaliate/rogue/saiga/saigakid = 50,
+				/mob/living/simple_animal/hostile/retaliate/rogue/saiga/saigaboy = 50,
 				)
 	pixel_x = -8
 	attack_sound = list('sound/vo/mobs/saiga/attack (1).ogg','sound/vo/mobs/saiga/attack (2).ogg')
@@ -82,6 +82,7 @@
 /mob/living/simple_animal/hostile/retaliate/rogue/saiga/saigakid
 	threat_point = THREAT_TRASH
 	name = "saiga calf"
+	plural_name = "saiga calves"
 	icon_state = "saigakid"
 	icon_living = "saigakid"
 	icon_dead = "saigakid_dead"
@@ -134,6 +135,7 @@
 /mob/living/simple_animal/hostile/retaliate/rogue/saiga/saigaboy
 	threat_point = THREAT_TRASH
 	name = "saiga calf"
+	plural_name = "saiga calves"
 	desc = ""
 	gender = MALE
 	icon_state = "saigaboy"

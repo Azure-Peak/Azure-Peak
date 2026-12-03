@@ -119,6 +119,7 @@
 	var/breedcd = LIVESTOCK_BREED_COOLDOWN
 	// Used to enforce global breeding limit, per kind
 	var/livestock_profile
+	var/plural_name
 
 	///Simple_animal access.
 	var/list/lock_hashes
@@ -864,7 +865,8 @@
 		if(M.stat != CONSCIOUS)
 			continue
 		if(is_type_in_list(M, childtype))
-			children++
+			var/datum/component/domestic_animal/young_herd = M.GetComponent(/datum/component/domestic_animal)
+			children += young_herd ? young_herd.count : 1
 		else if(istype(M, animal_species) && !M.ckey && M.gender == MALE && !(M.flags_1 & HOLOGRAM_1))
 			has_partner = TRUE
 	if(children >= LIVESTOCK_MAX_YOUNG_NEARBY)

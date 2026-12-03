@@ -1,6 +1,6 @@
 /mob/living/simple_animal/hostile/retaliate/rogue/chicken
 	icon = 'icons/roguetown/mob/monster/chicken.dmi'
-	name = "\improper chicken"
+	name = "\improper hen"
 	desc = "A domestic chicken, among the most common livestock in the known world. Reputed to lay eggs if fed."
 	icon_state = "chicken_brown"
 	icon_living = "chicken_brown"
@@ -31,7 +31,7 @@
 		/obj/item/alch/viscera = 1
 		)
 	var/egg_type = /obj/item/reagent_containers/food/snacks/rogue/egg
-	food_type = list(/obj/item/reagent_containers/food/snacks/grown/berries/rogue,/obj/item/natural/worms,/obj/item/reagent_containers/food/snacks/grown/wheat,/obj/item/reagent_containers/food/snacks/grown/oat,/obj/item/reagent_containers/food/snacks/grown/rice)
+	food_type = list(/obj/item/reagent_containers/food/snacks/grown/berries/rogue,/obj/item/natural/worms,/obj/item/seeds,/obj/item/reagent_containers/food/snacks/grown/wheat,/obj/item/reagent_containers/food/snacks/grown/oat,/obj/item/reagent_containers/food/snacks/grown/rice)
 	response_help_continuous = "pets"
 	response_help_simple = "pet"
 	response_disarm_continuous = "gently pushes aside"
@@ -154,7 +154,9 @@
 		ai_controller?.travel_for(get_turf(pick(foundchaff)), 15 SECONDS)
 
 /mob/living/simple_animal/hostile/retaliate/rogue/chicken/proc/lay_eggs(count, can_be_fertile)
-	visible_message(span_alertalien("[src] [pick(layMessage)]"))
+	var/datum/component/domestic_animal/domestic = GetComponent(/datum/component/domestic_animal)
+	var/list/messages = domestic?.count > 1 ? FLOCK_EGG_LAYING_MESSAGES : layMessage
+	visible_message(span_alertalien("[src] [pick(messages)]"))
 	for(var/i in 1 to count)
 		var/obj/item/reagent_containers/food/snacks/rogue/egg/egg = new egg_type(get_turf(src))
 		egg.pixel_x = rand(-6, 6)
@@ -203,7 +205,8 @@
 	tame = TRUE
 	adult_growth = /mob/living/simple_animal/hostile/retaliate/rogue/chicken
 	livestock_profile = /datum/livestock_profile/chicken
-	ai_controller = /datum/ai_controller/generic/critter
+	food_type = list(/obj/item/reagent_containers/food/snacks/grown/berries/rogue,/obj/item/natural/worms,/obj/item/seeds,/obj/item/reagent_containers/food/snacks/grown/wheat,/obj/item/reagent_containers/food/snacks/grown/oat,/obj/item/reagent_containers/food/snacks/grown/rice)
+	ai_controller = /datum/ai_controller/generic
 	move_base_delay = MOVEMENT_DELAY_SLOW
 
 /mob/living/simple_animal/hostile/retaliate/rogue/chick/get_sound(input)
@@ -217,6 +220,7 @@
 
 /mob/living/simple_animal/hostile/retaliate/rogue/chick/Initialize(mapload)
 	. = ..()
+	ai_controller.set_blackboard_key(BB_BASIC_FOODS, typecacheof(food_type))
 	pixel_x = rand(-6, 6)
 	pixel_y = rand(0, 10)
 	if(prob(CHICK_ROOSTER_CHANCE))

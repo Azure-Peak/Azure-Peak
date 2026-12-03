@@ -37,7 +37,7 @@
 	STASPD = 2
 	STACON = 20
 	STASTR = 12
-	childtype = list(/mob/living/simple_animal/hostile/retaliate/rogue/cow/cowlet = 95, /mob/living/simple_animal/hostile/retaliate/rogue/cow/bullet = 5)
+	childtype = list(/mob/living/simple_animal/hostile/retaliate/rogue/cow/cowlet = 50, /mob/living/simple_animal/hostile/retaliate/rogue/cow/bullet = 50)
 	remains_type = /obj/effect/decal/remains/cow
 
 //new ai, old ai off
@@ -64,6 +64,7 @@
 
 /mob/living/simple_animal/hostile/retaliate/rogue/cow/cowlet
 	name = "pied calf"
+	plural_name = "pied calves"
 	icon_state = "piedlet"
 	icon_living = "piedlet"
 	icon_dead = "piedlet_dead"
@@ -227,6 +228,7 @@
 
 /mob/living/simple_animal/hostile/retaliate/rogue/cow/bullet
 	name = "pied calf"
+	plural_name = "pied calves"
 	gender = MALE
 	icon_state = "piedlet"
 	icon_living = "piedlet"
@@ -259,10 +261,11 @@
 	livestock_profile = /datum/livestock_profile/cattle/red
 	health = 100
 	maxHealth = 100
-	childtype = list(/mob/living/simple_animal/hostile/retaliate/rogue/cow/cowlet/red = 95, /mob/living/simple_animal/hostile/retaliate/rogue/cow/bullet/red = 5)
+	childtype = list(/mob/living/simple_animal/hostile/retaliate/rogue/cow/cowlet/red = 50, /mob/living/simple_animal/hostile/retaliate/rogue/cow/bullet/red = 50)
 
 /mob/living/simple_animal/hostile/retaliate/rogue/cow/cowlet/red
 	name = "red calf"
+	plural_name = "red calves"
 	desc = "A breed of cattle from Aavnr, known for their hardiness and the delicious meat they produce. They're larger and produce more delicious and firm meat, but produce very little milk."
 	icon_state = "redlet"
 	icon_living = "redlet"
@@ -272,6 +275,7 @@
 
 /mob/living/simple_animal/hostile/retaliate/rogue/cow/bullet/red
 	name = "red calf"
+	plural_name = "red calves"
 	desc = "A breed of cattle from Aavnr, known for their hardiness and the delicious meat they produce. They're larger and produce more delicious and firm meat, but produce very little milk."
 	icon_state = "redlet"
 	icon_living = "redlet"

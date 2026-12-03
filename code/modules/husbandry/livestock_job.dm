@@ -6,6 +6,7 @@ GLOBAL_LIST_INIT(livestock_jobs, init_subtypes_w_path_keys(/datum/livestock_job,
 	var/active_text
 	var/active_text_herd
 	var/doing_text
+	var/finish_text = "done in"
 	var/obj/item/menu_item
 
 /datum/livestock_job/proc/is_eligible(datum/component/domestic_animal/animal)
@@ -41,7 +42,7 @@ GLOBAL_LIST_INIT(livestock_jobs, init_subtypes_w_path_keys(/datum/livestock_job,
 	var/time_left = animal.job_ends_at - world.time
 	if(time_left <= 0)
 		return "[animal.theyre()] [doing_text]."
-	return "[animal.theyre()] [doing_text], done in [DisplayTimeText(time_left, 1)]."
+	return "[animal.theyre()] [doing_text], [finish_text] [DisplayTimeText(time_left, 1)]."
 
 /datum/livestock_job/grow
 	name = "Grow"
@@ -53,14 +54,30 @@ GLOBAL_LIST_INIT(livestock_jobs, init_subtypes_w_path_keys(/datum/livestock_job,
 
 /datum/livestock_job/grow/complete(datum/component/domestic_animal/animal)
 	var/mob/living/simple_animal/pawn = animal.parent
-	return !!pawn.grow_up()
+	var/herd_size = animal.count
+	var/mob/living/simple_animal/adult = pawn.grow_up()
+	if(!adult)
+		return FALSE
+	var/datum/component/domestic_animal/grown = adult.GetComponent(/datum/component/domestic_animal)
+	if(!grown)
+		return TRUE
+	for(var/i in 2 to herd_size)
+		var/mob/living/simple_animal/sibling = new adult.type(adult.loc)
+		sibling.gender = adult.gender
+		sibling.tame = adult.tame
+		var/datum/component/domestic_animal/sibling_animal = sibling.GetComponent(/datum/component/domestic_animal)
+		if(sibling_animal)
+			sibling_animal.tried_joining = TRUE
+			grown.absorb(sibling_animal)
+	return TRUE
 
 /datum/livestock_job/reproduce
 	name = "Breed"
 	is_active = TRUE
 	active_text = "a breeder"
 	active_text_herd = "breeders"
-	doing_text = "is pregnant"
+	doing_text = "pregnant"
+	finish_text = "due in"
 
 /datum/livestock_job/reproduce/is_eligible(datum/component/domestic_animal/animal)
 	var/mob/living/simple_animal/pawn = animal.parent
@@ -102,6 +119,7 @@ GLOBAL_LIST_INIT(livestock_jobs, init_subtypes_w_path_keys(/datum/livestock_job,
 	active_text = "an egg-layer"
 	active_text_herd = "egg-layers"
 	doing_text = "laying eggs"
+	finish_text = "done in"
 	menu_item = /obj/item/reagent_containers/food/snacks/rogue/egg
 
 /datum/livestock_job/reproduce/lay_eggs/is_eligible(datum/component/domestic_animal/animal)
@@ -174,16 +192,11 @@ GLOBAL_LIST_INIT(livestock_jobs, init_subtypes_w_path_keys(/datum/livestock_job,
 		bundle.update_bundle()
 	return TRUE
 
-/datum/livestock_job/produce/blocked_text(datum/component/domestic_animal/animal)
-	if(!animal.udder || animal.udder.reagents.total_volume < animal.udder.reagents.maximum_volume)
-		return null
-	return "[animal.their()] udder is full"
-
 /datum/livestock_job/produce/milk
 	name = "Milk"
 	active_text = "in milk"
 	active_text_herd = "in milk"
-	doing_text = "is lactating"
+	doing_text = "lactating"
 	menu_item = /obj/item/reagent_containers/glass/bucket
 
 /datum/livestock_job/produce/honey

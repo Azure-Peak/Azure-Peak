@@ -84,7 +84,7 @@
 	STASPD = 10
 	STACON = 8
 	STASTR = 12
-	childtype = list(/mob/living/simple_animal/hostile/retaliate/rogue/goat/goatlet = 90, /mob/living/simple_animal/hostile/retaliate/rogue/goat/goatletboy = 10)
+	childtype = list(/mob/living/simple_animal/hostile/retaliate/rogue/goat/goatlet = 50, /mob/living/simple_animal/hostile/retaliate/rogue/goat/goatletboy = 50)
 	can_buckle = TRUE
 	buckle_lying = 0
 	can_saddle = TRUE

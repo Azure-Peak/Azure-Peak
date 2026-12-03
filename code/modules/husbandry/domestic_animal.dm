@@ -27,6 +27,7 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	/// How many in the current herd the job was paid for when it started. This way we don't get free / unexpected birth or produce fatten etc. when herd size changes mid job. However, for simplification sake we do not track the jobs timer individually on each herd animal
 	var/job_counts = 1
 	var/base_name
+	var/base_plural
 	var/losing_animals = FALSE
 	var/tried_joining = FALSE
 	var/diet_ready = FALSE
@@ -48,6 +49,7 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	active_job = default_job()
 	var/mob/living/simple_animal/pawn = parent
 	base_name = pawn.name
+	base_plural = pawn.plural_name || "[base_name]s"
 	if(ispath(profile.produce_output, /datum/reagent) && pawn.gender == FEMALE && !pawn.adult_growth)
 		udder = new(null, profile.produce_output)
 
@@ -80,7 +82,7 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 		return COMPONENT_NO_AFTERATTACK
 	if(!udder || !istype(item, /obj/item/reagent_containers/glass))
 		return
-	INVOKE_ASYNC(udder, TYPE_PROC_REF(/obj/item/udder, milkAnimal), item, user)
+	INVOKE_ASYNC(udder, TYPE_PROC_REF(/obj/item/udder, milkAnimal), item, user, parent)
 	return COMPONENT_NO_AFTERATTACK
 
 /datum/component/domestic_animal/proc/slaughter(mob/living/user)
@@ -93,7 +95,7 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 		to_chat(user, span_warning("I don't know how to slaughter livestock quickly."))
 		return
 	var/slaughter_time = max(LIVESTOCK_SLAUGHTER_TIME - (skill - LIVESTOCK_SLAUGHTER_MIN_SKILL) * LIVESTOCK_SLAUGHTER_TIME_PER_SKILL, LIVESTOCK_SLAUGHTER_MIN_TIME)
-	var/target_name = count > 1 ? "one of the [base_name]s" : "\the [pawn]"
+	var/target_name = count > 1 ? "one of the [base_plural]" : "\the [pawn]"
 	user.visible_message(span_notice("[user] begins to slaughter [target_name]."), span_notice("I begin to slaughter [target_name]."))
 	if(!do_after(user, slaughter_time, target = pawn) || QDELETED(pawn) || pawn.stat == DEAD)
 		return
@@ -151,18 +153,20 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	else
 		. += span_info("A domestic animal.")
 	var/grazing = profile.grazes ? ", or let it graze tall grass" : ""
-	. += span_info("Feed it by hand or on the ground[grazing]. It holds [max_food_unit] handfuls of feed: crops count for two, grass, hay, worms and acorns for one. Each job charges its entire cost at the beginning, and if it goes unfed for [DisplayTimeText(LIVESTOCK_STARVING_LOSE_FATTENED)] it loses its fattening.")
+	. += span_info("Feed it by hand or on the ground[grazing]. It holds [max_food_unit] handfuls of feed: crops count for two, grass, hay, seeds, worms and acorns for one. Each job charges its entire cost at the beginning, and if it goes unfed for [DisplayTimeText(LIVESTOCK_STARVING_LOSE_FATTENED)] it loses its fattening.")
 	if(!pawn.adult_growth)
 		if(profile.max_herd_size > 1)
 			. += span_info("Right click to set its purpose, or to Gather the adults beside it into a herd.")
 		else
 			. += span_info("Right click to set its purpose.")
+	else if(profile.max_herd_size > 1)
+		. += span_info("Right click to Gather the young beside it into a herd.")
 	if(pawn.gender == FEMALE && length(pawn.childtype))
 		. += span_info("Breeding needs a male of its kind nearby. Animals will only breed on hay or dirt indoors.")
 	if(istype(pawn, /mob/living/simple_animal/hostile/retaliate/rogue/chicken))
 		. += span_info("Hens lay on a nest of fibers or sticks. Eggs only hatch with a rooster nearby.")
 	if(udder)
-		. += span_info("Milk it with a bucket.")
+		. += span_info("Left click it with a bucket to milk it.")
 	. += span_info("Slaughter it with a knife's Butcher intent, at [LIVESTOCK_SLAUGHTER_MIN_SKILL_NAME] Butchering or better.")
 
 /datum/component/domestic_animal/proc/set_up_diet()
@@ -199,6 +203,7 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 		/obj/item/natural/hay,
 		/obj/item/natural/worms,
 		/obj/item/natural/acorn,
+		/obj/item/seeds,
 	))
 	var/food_type = food.type
 	var/obj/item/natural/bundle/bundle = food
@@ -271,7 +276,7 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	if(!diet_ready)
 		diet_ready = TRUE
 		set_up_diet()
-	if(!tried_joining && isturf(pawn.loc) && !pawn.adult_growth)
+	if(!tried_joining && isturf(pawn.loc))
 		tried_joining = TRUE
 		addtimer(CALLBACK(src, PROC_REF(join_nearby_herd)), 1)
 	if(job_ends_at)
@@ -357,6 +362,20 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	var/mob/living/simple_animal/pawn = parent
 	return pawn.p_their(FALSE, count > 1 ? PLURAL : null)
 
+/datum/component/domestic_animal/proc/udder_examine()
+	var/mob/living/simple_animal/pawn = parent
+	var/fill = udder.reagents.total_volume / udder.reagents.maximum_volume
+	var/state = "dry"
+	if(fill >= 1)
+		state = "full"
+	else if(fill >= LIVESTOCK_UDDER_NEARLY_FULL)
+		state = "nearly full"
+	else if(fill >= LIVESTOCK_UDDER_HALF_FULL)
+		state = "half full"
+	else if(fill > 0)
+		state = "nearly dry"
+	return "[pawn.p_their(TRUE, count > 1 ? PLURAL : null)] udder[count > 1 ? "s are" : " is"] [state]."
+
 /datum/component/domestic_animal/proc/handfuls(amount)
 	return "[amount] handful[amount == 1 ? "" : "s"] of feed"
 
@@ -370,13 +389,13 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 		return FALSE
 	var/mob/living/simple_animal/pawn = parent
 	var/mob/living/simple_animal/other_pawn = other.parent
-	if(other_pawn.gender != pawn.gender || other_pawn.stat || other_pawn.adult_growth || other_pawn.client)
+	if(other_pawn.gender != pawn.gender || other_pawn.adult_growth != pawn.adult_growth || other_pawn.stat || other_pawn.client)
 		return FALSE
 	return !other_pawn.buckled && !other_pawn.has_buckled_mobs() && !other_pawn.ssaddle && !other_pawn.bbarding && !other_pawn.ccaparison
 
 /datum/component/domestic_animal/proc/can_lead_herd()
 	var/mob/living/simple_animal/pawn = parent
-	if(profile.max_herd_size <= 1 || pawn.stat || pawn.adult_growth || pawn.client)
+	if(profile.max_herd_size <= 1 || pawn.stat || pawn.client)
 		return FALSE
 	return !pawn.has_buckled_mobs() && !pawn.ssaddle && !pawn.bbarding && !pawn.ccaparison
 
@@ -439,7 +458,7 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	if(udder)
 		udder.reagents.maximum_volume = LIVESTOCK_UDDER_VOLUME * count
 	if(count > 1)
-		pawn.name = "[profile.herd_word] of [count] [base_name]s"
+		pawn.name = "[profile.herd_word] of [count] [base_plural]"
 		if(isnull(solo_can_buckle))
 			solo_can_buckle = pawn.can_buckle
 			solo_can_saddle = pawn.can_saddle
@@ -488,7 +507,7 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	update_herd()
 	losing_animals = FALSE
 	if(!silent)
-		pawn.visible_message(span_warning(amount > 1 ? "[amount] of the [base_name]s fall dead!" : "One of the [base_name]s falls dead!"))
+		pawn.visible_message(span_warning(amount > 1 ? "[amount] of the [base_plural] fall dead!" : "One of the [base_plural] falls dead!"))
 	return corpse
 
 /datum/component/domestic_animal/proc/spawn_member()
@@ -498,6 +517,8 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	if(!drop_turf)
 		return
 	var/mob/living/simple_animal/member = new pawn.type(drop_turf)
+	member.gender = pawn.gender
+	member.adult_growth = pawn.adult_growth
 	if(look)
 		member.icon_living = look[1]
 		member.icon_state = look[1]
@@ -589,6 +610,8 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 			var/doing_line = current_job.doing_examine(src)
 			if(doing_line)
 				status += job_ends_at ? doing_line : span_warning(doing_line)
+		if(udder)
+			status += udder_examine()
 		if(is_full())
 			status += "[they_verb("look")] well fed."
 		else if(food_unit > 0)

@@ -42,8 +42,8 @@ GLOBAL_LIST_INIT(valid_fogbeast_colors, list("White" = COLOR_WHITE, "Gray" = COL
 	STASTR = 12
 	STAWIL = 15
 	childtype = list(
-		/mob/living/simple_animal/hostile/retaliate/rogue/fogbeast/kid = 70,
-		/mob/living/simple_animal/hostile/retaliate/rogue/fogbeast/kid/male = 30,
+		/mob/living/simple_animal/hostile/retaliate/rogue/fogbeast/kid = 50,
+		/mob/living/simple_animal/hostile/retaliate/rogue/fogbeast/kid/male = 50,
 	)
 	pixel_x = -8
 	attack_sound = list('sound/vo/mobs/saiga/attack (1).ogg','sound/vo/mobs/saiga/attack (2).ogg')

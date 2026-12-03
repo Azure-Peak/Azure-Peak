@@ -54,7 +54,7 @@
 	STAWIL = 20//Beefy
 	STASTR = 12
 	STASPD = 8
-	childtype = list(/mob/living/simple_animal/hostile/retaliate/rogue/swine/piglet = 60, /mob/living/simple_animal/hostile/retaliate/rogue/swine/hog/piglet = 40)
+	childtype = list(/mob/living/simple_animal/hostile/retaliate/rogue/swine/piglet = 50, /mob/living/simple_animal/hostile/retaliate/rogue/swine/hog/piglet = 50)
 	remains_type = /obj/effect/decal/remains/pig
 
 	//new ai, old ai off
