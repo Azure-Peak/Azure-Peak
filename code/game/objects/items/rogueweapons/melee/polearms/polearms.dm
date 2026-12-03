@@ -1052,7 +1052,7 @@
 	walking_stick = TRUE
 	wdefense = 4
 	wbalance = WBALANCE_HEAVY
-	max_integrity = 250 //So there is actual difference between the two
+	max_integrity = 210 //So there is actual difference between the two
 
 /obj/item/rogueweapon/eaglebeak/getonmobprop(tag)
 	. = ..()
@@ -1076,7 +1076,7 @@
 	force = 20
 	force_wielded = 35
 	wdefense_wbonus = 4 //+1 over the eagle beak, once wielded.
-	max_integrity = 350 //Basic idea - blacksteel blunt weapons get more integrity, blacksteel edged weapons get more sharpness. Minimal overlap?
+	max_integrity = 280 //Basic idea - blacksteel blunt weapons get more integrity, blacksteel edged weapons get more sharpness. Minimal overlap?
 	special_picks = list(
 		/datum/special_intent/polearm_backstep,
 		/datum/special_intent/flail_sweep,
@@ -1109,7 +1109,7 @@
 	force_wielded = 25
 	icon_state = "polehammer"
 	smeltresult = /obj/item/ingot/iron
-	max_integrity = 200
+	max_integrity = 260
 
 /datum/intent/mace/smash/eaglebeak
 	reach = 2
