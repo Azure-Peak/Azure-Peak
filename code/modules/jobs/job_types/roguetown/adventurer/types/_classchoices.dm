@@ -60,7 +60,7 @@
 	var/list/effects = list()
 	var/list/skills = row?["skills"]
 	for(var/datum/skill/skill as anything in skills)
-		effects += "[initial(skill.name)] [SSskills.level_names[skills[skill]]]"
+		effects += "[initial(skill.name)] [SSskills.level_names_plain[skills[skill]]]"
 	var/list/stats = row?["stats"]
 	for(var/stat in stats)
 		effects += "[capitalize(stat)] [stats[stat] > 0 ? "+" : ""][stats[stat]]"
@@ -80,6 +80,16 @@
 		var/summary = get_option_summary(option)
 		if(summary)
 			.[option] = summary
+
+/datum/class_choice/proc/get_preview_data()
+	var/list/option_data = list()
+	for(var/option in options)
+		option_data += list(list("name" = option, "summary" = get_option_summary(option)))
+	return list(
+		"name" = name,
+		"desc" = desc,
+		"options" = option_data,
+	)
 
 /datum/class_choice/proc/get_preview_string()
 	var/list/parts = list()

@@ -2205,6 +2205,7 @@
 #include "code\modules\hotspring\hotspring.dm"
 #include "code\modules\item_stats\item_stat_card.dm"
 #include "code\modules\jobs\access.dm"
+#include "code\modules\jobs\class_preview.dm"
 #include "code\modules\jobs\job_exp.dm"
 #include "code\modules\jobs\jobs.dm"
 #include "code\modules\jobs\job_types\_job.dm"

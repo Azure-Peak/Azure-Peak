@@ -641,6 +641,36 @@
 
 	return display_title || title
 
+/datum/job/proc/get_preview_data()
+	var/list/stats = list()
+	for(var/stat in job_stats)
+		stats += list(list("name" = capitalize(stat), "value" = job_stats[stat]))
+	var/list/ceilings = list()
+	for(var/stat in stat_ceilings)
+		ceilings += list(list("name" = capitalize(stat), "value" = stat_ceilings[stat]))
+	var/list/traits = list()
+	for(var/trait in job_traits)
+		traits += list(list("name" = trait, "desc" = GLOB.roguetraits[trait]))
+	return list(
+		"title" = title,
+		"tutorial" = tutorial,
+		"stats" = stats,
+		"stat_ceilings" = ceilings,
+		"traits" = traits,
+	)
+
+/datum/job/proc/open_class_preview(mob/user)
+	if(!class_setup_examine)
+		to_chat(user, span_danger("[title] does not allow examining it!"))
+		return
+	var/list/classes = list()
+	for(var/datum/advclass/subclass_type as anything in job_subclasses)
+		var/datum/advclass/subclass = SSrole_class_handler.get_advclass_by_name(initial(subclass_type.name))
+		if(subclass)
+			classes += subclass
+	var/datum/class_preview/preview = new(title, classes, src)
+	preview.open(user)
+
 /datum/job/proc/show_explain(mob/user)
 	if(!class_setup_examine)
 		to_chat(user, span_danger("[title] does not allow examining it!"))
