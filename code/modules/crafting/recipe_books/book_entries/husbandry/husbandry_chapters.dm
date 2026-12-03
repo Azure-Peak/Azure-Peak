@@ -197,7 +197,7 @@
 	else
 		var/atom/thing = path
 		name = initial(thing.name)
-	return lowertext(replacetext(replacetext(name, "\improper", ""), "\proper", ""))
+	return LOWER_TEXT(replacetext(replacetext(name, "\improper", ""), "\proper", ""))
 
 /datum/book_entry/husbandry/animal/cattle_pied
 	name = "Cattle (Azurian Pied)"
