@@ -136,7 +136,6 @@
 				backr = /obj/item/clothing/climbing_gear
 				cloak = /obj/item/clothing/cloak/raincloak/mortus
 			if("Beltpack + Padded Mask")
-				backr = /obj/item/clothing/climbing_gear
 				cloak = /obj/item/storage/backpack/rogue/satchel/beltpack
 				mask = /obj/item/clothing/mask/rogue/facemask/padded
 
