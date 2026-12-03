@@ -193,13 +193,3 @@
 			"backr" = /obj/item/rogueweapon/scabbard/gwstrap,
 		),
 	)
-
-/datum/class_choice/ancient_cloak
-	name = "Cloak"
-	slot = "cloak"
-	options = list(
-		"Black Jupon" = /obj/item/clothing/cloak/tabard/stabard/surcoat/necro,
-		"Black Tabard" = /obj/item/clothing/cloak/tabard/necro,
-		"Black Cloak" = /obj/item/clothing/cloak/half/lich,
-		"Black Toga" = /obj/item/clothing/cloak/tabard/toga/lich,
-	)

@@ -160,12 +160,3 @@
 		"Steel Cuirass" = /obj/item/clothing/suit/roguetown/armor/plate/cuirass,
 		"Scalemail" = /obj/item/clothing/suit/roguetown/armor/plate/scale,
 	)
-
-/datum/class_choice/garrison_cloak/sergeant
-	owner_label = "sergeant"
-	options = list(
-		"Jupon" = /obj/item/clothing/cloak/tabard/stabard/surcoat/guard,
-		"Surcoat" = /obj/item/clothing/cloak/tabard/stabard/guard,
-		"Hood" = /obj/item/clothing/cloak/tabard/stabard/guardhood,
-		"Cape" = /obj/item/clothing/cloak/cape/guard,
-	)

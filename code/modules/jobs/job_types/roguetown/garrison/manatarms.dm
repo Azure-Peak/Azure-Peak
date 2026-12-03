@@ -76,14 +76,6 @@
 /datum/class_choice/manatarms_helm/skirmisher
 	requires = list("Armor" = "Brigandine Armor")
 
-/datum/class_choice/garrison_cloak/manatarms
-	owner_label = "man-at-arms"
-	options = list(
-		"Jupon" = /obj/item/clothing/cloak/tabard/stabard/surcoat/guard,
-		"Surcoat" = /obj/item/clothing/cloak/tabard/stabard/guard,
-		"Hood" = /obj/item/clothing/cloak/tabard/stabard/guardhood,
-	)
-
 // Melee goon
 /datum/advclass/manorguard/footsman
 	name = "Footman"

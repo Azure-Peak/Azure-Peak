@@ -37,16 +37,6 @@
 	id = /obj/item/scomstone/bad/garrison
 	job_bitflag = BITFLAG_GARRISON
 
-/datum/class_choice/garrison_cloak/squire
-	owner_label = "squire's"
-	options = list(
-		"Jupon" = /obj/item/clothing/cloak/tabard/stabard/surcoat/guard,
-		"Surcoat" = /obj/item/clothing/cloak/tabard/stabard/guard,
-		"Hood" = /obj/item/clothing/cloak/tabard/stabard/guardhood,
-		"Tabard" = /obj/item/clothing/cloak/tabard/retinue,
-		"Cape" = /obj/item/clothing/cloak/cape/guard,
-	)
-
 /datum/advclass/squire/lancer
 	name = "Cavalier Squire"
 	tutorial = "A hopeful for the next generation of knightly mounted lancers and infantry pike specialists, \

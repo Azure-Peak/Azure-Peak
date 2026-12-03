@@ -142,31 +142,3 @@
 		var/summary = get_option_summary(option)
 		parts += summary ? "[option] ([summary])" : option
 	return "<font color ='#7a4d0a'>[name]:</font> [desc ? "<i>[desc]</i> " : ""]<font color ='#d4b164'>[parts.Join(", ")]</font><br>"
-
-/datum/class_choice/implement
-	name = "Implement"
-	slot = "backr"
-	var/tier = "lesser"
-
-/datum/class_choice/implement/New()
-	options = GLOB.implement_choices[tier]
-	return ..()
-
-/datum/class_choice/implement/greater
-	tier = "greater"
-
-/datum/class_choice/implement/grand
-	tier = "grand"
-
-/datum/class_choice/garrison_cloak
-	name = "Cloak"
-	slot = "cloak"
-	var/owner_label
-	var/name_word = 1
-
-/datum/class_choice/garrison_cloak/post_equip(mob/living/carbon/human/H, option)
-	var/obj/item/clothing/cloak/cloak = H.cloak
-	if(!istype(cloak, options[option]))
-		return
-	var/list/name_words = splittext(H.real_name, " ")
-	cloak.name = "[owner_label] [cloak.name] ([name_words[min(name_word, length(name_words))]])"

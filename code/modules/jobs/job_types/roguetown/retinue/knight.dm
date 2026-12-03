@@ -67,17 +67,6 @@
 		/obj/item/storage/keyring/knight = 1,
 	)
 
-/datum/class_choice/garrison_cloak/knight
-	owner_label = "knight's"
-	name_word = 2
-	options = list(
-		"Jupon" = /obj/item/clothing/cloak/tabard/stabard/surcoat/guard,
-		"Surcoat" = /obj/item/clothing/cloak/tabard/stabard/guard,
-		"Hood" = /obj/item/clothing/cloak/tabard/stabard/guardhood,
-		"Tabard" = /obj/item/clothing/cloak/tabard/retinue,
-		"Cape" = /obj/item/clothing/cloak/cape/guard,
-	)
-
 /datum/class_choice/knight_armor
 	name = "Armor"
 	slot = "armor"
