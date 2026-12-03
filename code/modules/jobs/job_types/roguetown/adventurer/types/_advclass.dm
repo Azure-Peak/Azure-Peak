@@ -60,6 +60,9 @@
 	/// List of items to put in an item stash
 	var/list/subclass_stashed_items = list()
 
+	/// /datum/class_choice types asked in one modal after the outfit's pre_equip.
+	var/list/subclass_choices
+
 	/// Extra fluff added to the role explanation in class selection.
 	var/extra_context
 
@@ -82,6 +85,9 @@
 	if(ispath(age_mod) && !istype(age_mod))
 		var/datum/class_age_mod/newmod = new age_mod()
 		age_mod = newmod
+	for(var/i in 1 to length(subclass_choices))
+		var/choice_type = subclass_choices[i]
+		subclass_choices[i] = new choice_type()
 	. = ..()
 
 /mob/living/carbon/human/proc/get_advclass_datum()
@@ -99,7 +105,9 @@
 
 	var/list/snapshot = dummy ? null : H.snapshot_build()
 	if(outfit)
-		H.equipOutfit(outfit, dummy)
+		var/datum/outfit/class_outfit = new outfit()
+		class_outfit.advclass = src
+		H.equipOutfit(class_outfit, dummy)
 
 		if(dummy)	//This means we're doing a Char Sheet preview. We don't need to equip the dummy with anything else, the outfits are likely to runtime on their own.
 			return

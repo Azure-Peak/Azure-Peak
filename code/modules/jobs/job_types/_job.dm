@@ -759,6 +759,11 @@
 							max_skills--
 					LAZYCLEARLIST(notable_skills)
 			dat += "</td></tr></table>"//Skill table end
+			if(length(adv_ref.subclass_choices))
+				dat += "<details><summary><i>Choices</i></summary>"
+				for(var/datum/class_choice/choice as anything in adv_ref.subclass_choices)
+					dat += choice.get_preview_string()
+				dat += "</details>"
 			if(adv_ref.extra_context)
 				dat += "<font color ='#a06c1e'>[adv_ref.extra_context]"
 				dat += "<br></font>"

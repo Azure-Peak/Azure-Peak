@@ -145,6 +145,9 @@
 
 	var/preload = TRUE
 
+	var/datum/advclass/advclass
+	var/list/class_answers
+
 /**
 	* Called at the start of the equip proc
 	*
@@ -175,6 +178,39 @@
 	//to be overridden for toggling internals, id binding, access etc
 	return
 
+/// Asks the advclass's choices plus any extra questions in one modal, applies the choices and returns all answers.
+/datum/outfit/proc/ask_class_choices(mob/living/carbon/human/H, list/extra_questions, list/extra_defaults, list/extra_validators, list/extra_descriptions, list/extra_option_descriptions)
+	var/list/choices = advclass?.subclass_choices
+	var/list/questions = list()
+	var/list/requires = list()
+	var/list/descriptions = list()
+	var/list/option_descriptions = list()
+	for(var/datum/class_choice/choice as anything in choices)
+		questions[choice.name] = choice.options
+		if(choice.requires)
+			requires[choice.name] = choice.requires
+		if(choice.desc)
+			descriptions[choice.name] = choice.desc
+		var/list/option_descs = choice.get_option_descriptions()
+		if(length(option_descs))
+			option_descriptions[choice.name] = option_descs
+	for(var/question in extra_questions)
+		questions[question] = extra_questions[question]
+	for(var/question in extra_descriptions)
+		descriptions[question] = extra_descriptions[question]
+	for(var/question in extra_option_descriptions)
+		option_descriptions[question] = extra_option_descriptions[question]
+	class_answers = tgui_input_choices(H, "Choose your equipment.", advclass?.name || name, questions, requires, extra_defaults, extra_validators, descriptions, option_descriptions)
+	if(!class_answers)
+		class_answers = list()
+		for(var/datum/class_choice/choice as anything in choices)
+			if(choice.requires_met(class_answers))
+				class_answers[choice.name] = choice.options[1]
+	for(var/datum/class_choice/choice as anything in choices)
+		if(choice.name in class_answers)
+			choice.apply(H, src, class_answers[choice.name])
+	return class_answers
+
 /**
 	* Equips all defined types and paths to the mob passed in
 	*
@@ -189,6 +225,8 @@
 		var/datum/charflaw/forlorne/forlorne_vice = H.get_flaw(/datum/charflaw/forlorne)
 		forlorne_vice?.send_away(H)
 	pre_equip(H, visualsOnly)
+	if(!visualsOnly && length(advclass?.subclass_choices) && isnull(class_answers))
+		ask_class_choices(H)
 
 	//Start with uniform,suit,backpack for additional slots
 	if(uniform)

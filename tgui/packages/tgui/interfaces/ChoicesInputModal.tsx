@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { type CSSProperties, useState } from 'react';
 import { decodeHtmlEntities } from 'tgui-core/string';
 
 import { useBackend } from '../backend';
@@ -7,6 +7,7 @@ import {
   FONT_SMALL,
   fieldLabelStyle,
   fieldRowStyle,
+  INK_SOFT,
   inkButtonStyle,
   inkInputStyle,
   pageStyle,
@@ -23,6 +24,8 @@ type Question = {
   options: string[] | null;
   max_length: number | null;
   requires: Record<string, string> | null;
+  desc: string | null;
+  option_descs: Record<string, string> | null;
 };
 
 type Data = {
@@ -31,6 +34,13 @@ type Data = {
   questions: Question[];
   answers: Record<string, string>;
   errors: Record<string, string>;
+};
+
+const noteStyle: CSSProperties = {
+  color: INK_SOFT,
+  fontSize: FONT_SMALL,
+  fontStyle: 'italic',
+  marginTop: '3px',
 };
 
 export const ChoicesInputModal = () => {
@@ -81,6 +91,11 @@ export const ChoicesInputModal = () => {
                 {question.name}
               </div>
               <div style={{ flex: 1 }}>
+                {!!question.desc && (
+                  <div style={{ ...noteStyle, marginTop: 0, marginBottom: '3px' }}>
+                    {question.desc}
+                  </div>
+                )}
                 {question.options ? (
                   <div style={{ ...subTabBarStyle, margin: 0 }}>
                     {question.options.map((option) => (
@@ -115,6 +130,11 @@ export const ChoicesInputModal = () => {
                       }
                     }}
                   />
+                )}
+                {!!question.option_descs?.[answers[question.name]] && (
+                  <div style={noteStyle}>
+                    {question.option_descs[answers[question.name]]}
+                  </div>
                 )}
                 {!!errors[question.name] && (
                   <div

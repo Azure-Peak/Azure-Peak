@@ -1,5 +1,5 @@
 /// A question maps to its options, or to a max length for a text answer (returned html encoded).
-/proc/tgui_input_choices(mob/user, message, title = "Select", list/questions, list/requires, list/defaults, list/validators, ui_state = GLOB.tgui_always_state)
+/proc/tgui_input_choices(mob/user, message, title = "Select", list/questions, list/requires, list/defaults, list/validators, list/descriptions, list/option_descriptions, ui_state = GLOB.tgui_always_state)
 	if(!user)
 		user = usr
 	if(!length(questions))
@@ -13,7 +13,7 @@
 	if(isnull(user.client))
 		return null
 
-	var/datum/tgui_choices_input/input = new(message, title, questions, requires, defaults, validators, ui_state)
+	var/datum/tgui_choices_input/input = new(message, title, questions, requires, defaults, validators, descriptions, option_descriptions, ui_state)
 	input.ui_interact(user)
 	input.wait(user)
 	. = input.get_shown_answers()
@@ -26,12 +26,14 @@
 	var/list/text_limits = list()
 	var/list/requires = list()
 	var/list/validators = list()
+	var/list/descriptions = list()
+	var/list/option_descriptions = list()
 	var/list/answers = list()
 	var/list/errors = list()
 	var/submitted
 	var/datum/ui_state/state
 
-/datum/tgui_choices_input/New(message, title, list/questions, list/requires, list/defaults, list/validators, ui_state)
+/datum/tgui_choices_input/New(message, title, list/questions, list/requires, list/defaults, list/validators, list/descriptions, list/option_descriptions, ui_state)
 	src.title = title
 	src.message = message
 	for(var/question in questions)
@@ -52,6 +54,10 @@
 		src.requires = requires.Copy()
 	if(validators)
 		src.validators = validators.Copy()
+	if(descriptions)
+		src.descriptions = descriptions.Copy()
+	if(option_descriptions)
+		src.option_descriptions = option_descriptions.Copy()
 	state = ui_state
 
 /datum/tgui_choices_input/Destroy(force)
@@ -101,6 +107,8 @@
 			"options" = questions[question],
 			"max_length" = text_limits[question],
 			"requires" = requires[question],
+			"desc" = descriptions[question],
+			"option_descs" = option_descriptions[question],
 		))
 	return list(
 		"title" = title,

@@ -43,6 +43,11 @@
 		"Armor Plates" =	/obj/item/repair_kit/metal,
 		"Stashed Funds" = /obj/item/roguecoin/silver/pile/wretchpile,
 	)
+	subclass_choices = list(
+		/datum/class_choice/deserter_knight_weapon,
+		/datum/class_choice/deserter_knight_helm,
+		/datum/class_choice/deserter_knight_armor,
+	)
 
 /datum/outfit/job/roguetown/wretch/deserter_knight/pre_equip(mob/living/carbon/human/H)
 	..()
@@ -52,130 +57,6 @@
 	add_verb(H, /mob/proc/haltyell) //Ex-Garrisoner
 
 	add_verb(H, list(/mob/living/carbon/human/mind/proc/setorders))
-	if(H.mind)
-		H.mind.AddSpell(new /datum/action/cooldown/spell/order/movemovemove)
-		H.mind.AddSpell(new /datum/action/cooldown/spell/order/takeaim)
-		H.mind.AddSpell(new /datum/action/cooldown/spell/order/hold)
-		H.mind.AddSpell(new /datum/action/cooldown/spell/order/onfeet)
-		H.mind.AddSpell(new /obj/effect/proc_holder/spell/self/convertrole/brotherhood)
-
-		var/weapons = list(
-			"Estoc",
-			"Stecher",
-			"Mace + Shield",
-			"Flail + Shield",
-			"Longsword + Shield",
-			"Lucerne",
-			"Battle Axe",
-			"Lance + Kite Shield",
-			"Samshir",
-			"Ssangsudo",
-			"Nodachi",
-			"Shashka + Shield",
-			"Steel Poleaxe",
-			"Steel Flameberge",
-			"Grand Mace",
-			"Polehammer"
-		)
-		var/weapon_choice = tgui_input_list(H, "Choose your weapon.", "TAKE UP ARMS", weapons)
-		H.set_blindness(0)
-		switch(weapon_choice)
-			if("Estoc")
-				r_hand = /obj/item/rogueweapon/estoc
-				backr = /obj/item/rogueweapon/scabbard/gwstrap
-			if("Stecher")
-				beltr = /obj/item/rogueweapon/scabbard/sword
-				r_hand = /obj/item/rogueweapon/sword/long/ap
-			if("Longsword + Shield")
-				beltr = /obj/item/rogueweapon/scabbard/sword
-				r_hand = /obj/item/rogueweapon/sword/long
-				backr = /obj/item/rogueweapon/shield/tower/metal
-			if("Mace + Shield")
-				beltr = /obj/item/rogueweapon/mace/steel
-				backr = /obj/item/rogueweapon/shield/tower/metal
-			if("Flail + Shield")
-				beltr = /obj/item/rogueweapon/flail/sflail
-				backr = /obj/item/rogueweapon/shield/tower/metal
-			if("Lucerne")
-				r_hand = /obj/item/rogueweapon/eaglebeak/lucerne
-				backr = /obj/item/rogueweapon/scabbard/gwstrap
-			if("Battle Axe")
-				backr = /obj/item/rogueweapon/stoneaxe/battle
-			if("Lance + Kite Shield")
-				r_hand = /obj/item/rogueweapon/spear/lance
-				backr = /obj/item/rogueweapon/shield/tower/metal
-			if("Samshir")
-				r_hand = /obj/item/rogueweapon/sword/sabre/shamshir
-				beltr = /obj/item/rogueweapon/scabbard/sword
-			if("Ssangsudo")
-				r_hand = /obj/item/rogueweapon/sword/long/kriegmesser/ssangsudo
-				beltr = /obj/item/rogueweapon/scabbard/sword/kazengun/noparry
-			if("Nodachi")
-				r_hand = /obj/item/rogueweapon/greatsword/nodachi
-				backr = /obj/item/rogueweapon/scabbard/gwstrap/nodachi
-			if("Shashka + Shield")
-				r_hand = /obj/item/rogueweapon/sword/sabre/steppesman
-				beltr = /obj/item/rogueweapon/scabbard/sword
-				backr = /obj/item/rogueweapon/shield/iron/steppesman
-			if("Steel Poleaxe")
-				r_hand = /obj/item/rogueweapon/greataxe/steel/knight
-				backr = /obj/item/rogueweapon/scabbard/gwstrap
-			if("Steel Flameberge")
-				r_hand = /obj/item/rogueweapon/greatsword/grenz/flamberge
-				backr = /obj/item/rogueweapon/scabbard/gwstrap
-			if("Grand Mace")
-				r_hand = /obj/item/rogueweapon/mace/goden/steel
-				backr = /obj/item/rogueweapon/scabbard/gwstrap
-			if("Polehammer")
-				r_hand = /obj/item/rogueweapon/eaglebeak
-				backr = /obj/item/rogueweapon/scabbard/gwstrap
-
-		var/helmets = list(
-			"Pigface Bascinet"	= /obj/item/clothing/head/roguetown/helmet/bascinet/pigface,
-			"Guard Helmet"		= /obj/item/clothing/head/roguetown/helmet/heavy/guard,
-			"Barred Helmet"		= /obj/item/clothing/head/roguetown/helmet/heavy/sheriff,
-			"Bucket Helmet"		= /obj/item/clothing/head/roguetown/helmet/heavy/bucket,
-			"Sugarloaf Helmet"		= /obj/item/clothing/head/roguetown/helmet/heavy/bucket/crusader,
-			"Knight's Armet"	= /obj/item/clothing/head/roguetown/helmet/heavy/knight,
-			"Knight's Helmet"	= /obj/item/clothing/head/roguetown/helmet/heavy/knight/old,
-			"Knight's Greatplumed Armet"		= /obj/item/clothing/head/roguetown/helmet/heavy/knight/greatplume,
-			"Visored Sallet"			= /obj/item/clothing/head/roguetown/helmet/sallet/visored,
-			"Snouted Visored Sallet"			= /obj/item/clothing/head/roguetown/helmet/sallet/visored/snouted,
-			"Armet"				= /obj/item/clothing/head/roguetown/helmet/heavy/knight/armet,
-			"Snouted Armet"				= /obj/item/clothing/head/roguetown/helmet/heavy/knight/armet/snouted,
-			"Hounskull Bascinet"		= /obj/item/clothing/head/roguetown/helmet/bascinet/pigface/hounskull,
-			"Etruscan Bascinet"		= /obj/item/clothing/head/roguetown/helmet/bascinet/etruscan,
-			"Slitted Kettle"		= /obj/item/clothing/head/roguetown/helmet/heavy/knight/skettle,
-			"Kulah Khud"	= /obj/item/clothing/head/roguetown/helmet/sallet/raneshen,
-			"Kabuto"	= /obj/item/clothing/head/roguetown/helmet/heavy/kabuto, //No mask, fuck you
-			"Shishak"	= /obj/item/clothing/head/roguetown/helmet/sallet/shishak,
-			"Visored Barbute" = /obj/item/clothing/head/roguetown/helmet/heavy/barbute/visor,
-			"Great Barbute" = /obj/item/clothing/head/roguetown/helmet/heavy/barbute/great,
-			"Snouted Burgonet" = /obj/item/clothing/head/roguetown/helmet/heavy/burgonet,
-			"Volfskulle Bascinet"		= /obj/item/clothing/head/roguetown/helmet/heavy/volfplate,
-			"Roundface Bascinet"	= /obj/item/clothing/head/roguetown/helmet/bascinet/pigface/roundface,
-			"Snouted Roundface Bascinet"	= /obj/item/clothing/head/roguetown/helmet/bascinet/pigface/roundface/snouted,
-			"None"
-		)
-		var/helmchoice = tgui_input_list(H, "Choose your Helm.", "TAKE UP HELMS", helmets)
-		if(helmchoice != "None")
-			head = helmets[helmchoice]
-
-		var/armors = list(
-			"Fullplate"			= /obj/item/clothing/suit/roguetown/armor/plate/full,
-			"Fluted Fullplate"		= /obj/item/clothing/suit/roguetown/armor/plate/full/fluted,
-			"Fluted Cuirass"	= /obj/item/clothing/suit/roguetown/armor/plate/cuirass/fluted,
-			"Steel Cuirass"		= /obj/item/clothing/suit/roguetown/armor/plate/cuirass,
-			"Brigandine"		= /obj/item/clothing/suit/roguetown/armor/brigandine,
-			"Coat of Plates"		= /obj/item/clothing/suit/roguetown/armor/brigandine/heavy,
-			"Half-Plate"		= /obj/item/clothing/suit/roguetown/armor/plate,
-			"Fluted Half-Plate"		= /obj/item/clothing/suit/roguetown/armor/plate/fluted,
-			"Lamellar Scalemail"		= /obj/item/clothing/suit/roguetown/armor/plate/scale/steppe,
-			"Haraate Brigandine"		= /obj/item/clothing/suit/roguetown/armor/brigandine/haraate,
-		)
-		var/armorchoice = tgui_input_list(H, "Choose your armor.", "TAKE UP ARMOR", armors)
-		armor = armors[armorchoice]
-		wretch_select_bounty(H)
 	gloves = /obj/item/clothing/gloves/roguetown/plate
 	pants = /obj/item/clothing/under/roguetown/platelegs
 	neck = /obj/item/clothing/neck/roguetown/bevor
@@ -193,6 +74,83 @@
 		/obj/item/rogueweapon/scabbard/sheath = 1,
 		/obj/item/reagent_containers/glass/bottle/alchemical/healthpot = 1,	//Small health vial
 		)
+	if(H.mind)
+		H.mind.AddSpell(new /datum/action/cooldown/spell/order/movemovemove)
+		H.mind.AddSpell(new /datum/action/cooldown/spell/order/takeaim)
+		H.mind.AddSpell(new /datum/action/cooldown/spell/order/hold)
+		H.mind.AddSpell(new /datum/action/cooldown/spell/order/onfeet)
+		H.mind.AddSpell(new /obj/effect/proc_holder/spell/self/convertrole/brotherhood)
+		H.set_blindness(0)
+		ask_class_choices(H)
+		wretch_select_bounty(H)
+
+/datum/class_choice/deserter_knight_weapon
+	name = "Weapon"
+	options = list(
+		"Estoc" = list("r_hand" = /obj/item/rogueweapon/estoc, "backr" = /obj/item/rogueweapon/scabbard/gwstrap),
+		"Stecher" = list("r_hand" = /obj/item/rogueweapon/sword/long/ap, "beltr" = /obj/item/rogueweapon/scabbard/sword),
+		"Mace + Shield" = list("beltr" = /obj/item/rogueweapon/mace/steel, "backr" = /obj/item/rogueweapon/shield/tower/metal),
+		"Flail + Shield" = list("beltr" = /obj/item/rogueweapon/flail/sflail, "backr" = /obj/item/rogueweapon/shield/tower/metal),
+		"Longsword + Shield" = list("r_hand" = /obj/item/rogueweapon/sword/long, "beltr" = /obj/item/rogueweapon/scabbard/sword, "backr" = /obj/item/rogueweapon/shield/tower/metal),
+		"Lucerne" = list("r_hand" = /obj/item/rogueweapon/eaglebeak/lucerne, "backr" = /obj/item/rogueweapon/scabbard/gwstrap),
+		"Battle Axe" = list("backr" = /obj/item/rogueweapon/stoneaxe/battle),
+		"Lance + Kite Shield" = list("r_hand" = /obj/item/rogueweapon/spear/lance, "backr" = /obj/item/rogueweapon/shield/tower/metal),
+		"Samshir" = list("r_hand" = /obj/item/rogueweapon/sword/sabre/shamshir, "beltr" = /obj/item/rogueweapon/scabbard/sword),
+		"Ssangsudo" = list("r_hand" = /obj/item/rogueweapon/sword/long/kriegmesser/ssangsudo, "beltr" = /obj/item/rogueweapon/scabbard/sword/kazengun/noparry),
+		"Nodachi" = list("r_hand" = /obj/item/rogueweapon/greatsword/nodachi, "backr" = /obj/item/rogueweapon/scabbard/gwstrap/nodachi),
+		"Shashka + Shield" = list("r_hand" = /obj/item/rogueweapon/sword/sabre/steppesman, "beltr" = /obj/item/rogueweapon/scabbard/sword, "backr" = /obj/item/rogueweapon/shield/iron/steppesman),
+		"Steel Poleaxe" = list("r_hand" = /obj/item/rogueweapon/greataxe/steel/knight, "backr" = /obj/item/rogueweapon/scabbard/gwstrap),
+		"Steel Flameberge" = list("r_hand" = /obj/item/rogueweapon/greatsword/grenz/flamberge, "backr" = /obj/item/rogueweapon/scabbard/gwstrap),
+		"Grand Mace" = list("r_hand" = /obj/item/rogueweapon/mace/goden/steel, "backr" = /obj/item/rogueweapon/scabbard/gwstrap),
+		"Polehammer" = list("r_hand" = /obj/item/rogueweapon/eaglebeak, "backr" = /obj/item/rogueweapon/scabbard/gwstrap),
+	)
+
+/datum/class_choice/deserter_knight_helm
+	name = "Helm"
+	slot = "head"
+	options = list(
+		"Pigface Bascinet"	= /obj/item/clothing/head/roguetown/helmet/bascinet/pigface,
+		"Guard Helmet"		= /obj/item/clothing/head/roguetown/helmet/heavy/guard,
+		"Barred Helmet"		= /obj/item/clothing/head/roguetown/helmet/heavy/sheriff,
+		"Bucket Helmet"		= /obj/item/clothing/head/roguetown/helmet/heavy/bucket,
+		"Sugarloaf Helmet"		= /obj/item/clothing/head/roguetown/helmet/heavy/bucket/crusader,
+		"Knight's Armet"	= /obj/item/clothing/head/roguetown/helmet/heavy/knight,
+		"Knight's Helmet"	= /obj/item/clothing/head/roguetown/helmet/heavy/knight/old,
+		"Knight's Greatplumed Armet"		= /obj/item/clothing/head/roguetown/helmet/heavy/knight/greatplume,
+		"Visored Sallet"			= /obj/item/clothing/head/roguetown/helmet/sallet/visored,
+		"Snouted Visored Sallet"			= /obj/item/clothing/head/roguetown/helmet/sallet/visored/snouted,
+		"Armet"				= /obj/item/clothing/head/roguetown/helmet/heavy/knight/armet,
+		"Snouted Armet"				= /obj/item/clothing/head/roguetown/helmet/heavy/knight/armet/snouted,
+		"Hounskull Bascinet"		= /obj/item/clothing/head/roguetown/helmet/bascinet/pigface/hounskull,
+		"Etruscan Bascinet"		= /obj/item/clothing/head/roguetown/helmet/bascinet/etruscan,
+		"Slitted Kettle"		= /obj/item/clothing/head/roguetown/helmet/heavy/knight/skettle,
+		"Kulah Khud"	= /obj/item/clothing/head/roguetown/helmet/sallet/raneshen,
+		"Kabuto"	= /obj/item/clothing/head/roguetown/helmet/heavy/kabuto, //No mask, fuck you
+		"Shishak"	= /obj/item/clothing/head/roguetown/helmet/sallet/shishak,
+		"Visored Barbute" = /obj/item/clothing/head/roguetown/helmet/heavy/barbute/visor,
+		"Great Barbute" = /obj/item/clothing/head/roguetown/helmet/heavy/barbute/great,
+		"Snouted Burgonet" = /obj/item/clothing/head/roguetown/helmet/heavy/burgonet,
+		"Volfskulle Bascinet"		= /obj/item/clothing/head/roguetown/helmet/heavy/volfplate,
+		"Roundface Bascinet"	= /obj/item/clothing/head/roguetown/helmet/bascinet/pigface/roundface,
+		"Snouted Roundface Bascinet"	= /obj/item/clothing/head/roguetown/helmet/bascinet/pigface/roundface/snouted,
+		"None"
+	)
+
+/datum/class_choice/deserter_knight_armor
+	name = "Armor"
+	slot = "armor"
+	options = list(
+		"Fullplate"			= /obj/item/clothing/suit/roguetown/armor/plate/full,
+		"Fluted Fullplate"		= /obj/item/clothing/suit/roguetown/armor/plate/full/fluted,
+		"Fluted Cuirass"	= /obj/item/clothing/suit/roguetown/armor/plate/cuirass/fluted,
+		"Steel Cuirass"		= /obj/item/clothing/suit/roguetown/armor/plate/cuirass,
+		"Brigandine"		= /obj/item/clothing/suit/roguetown/armor/brigandine,
+		"Coat of Plates"		= /obj/item/clothing/suit/roguetown/armor/brigandine/heavy,
+		"Half-Plate"		= /obj/item/clothing/suit/roguetown/armor/plate,
+		"Fluted Half-Plate"		= /obj/item/clothing/suit/roguetown/armor/plate/fluted,
+		"Lamellar Scalemail"		= /obj/item/clothing/suit/roguetown/armor/plate/scale/steppe,
+		"Haraate Brigandine"		= /obj/item/clothing/suit/roguetown/armor/brigandine/haraate,
+	)
 
 /datum/advclass/wretch/deserter
 	name = "Deserter"
