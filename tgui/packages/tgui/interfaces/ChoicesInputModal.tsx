@@ -22,7 +22,7 @@ type Question = {
   name: string;
   options: string[] | null;
   max_length: number | null;
-  requires: Record<string, string> | null;
+  requires: Record<string, string | string[]> | null;
   desc: string | null;
   option_descs: Record<string, string> | null;
 };
@@ -82,8 +82,10 @@ export const ChoicesInputModal = () => {
   );
 
   const isShown = (question: Question) =>
-    Object.entries(question.requires || {}).every(
-      ([other, needed]) => answers[other] === needed,
+    Object.entries(question.requires || {}).every(([other, needed]) =>
+      Array.isArray(needed)
+        ? needed.includes(answers[other])
+        : answers[other] === needed,
     );
 
   const submit = () => act('submit', { texts });

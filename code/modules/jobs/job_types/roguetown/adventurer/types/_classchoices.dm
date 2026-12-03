@@ -21,7 +21,7 @@
 
 /datum/class_choice/proc/requires_met(list/answers)
 	for(var/other in requires)
-		if(answers[other] != requires[other])
+		if(!choice_requirement_met(answers[other], requires[other]))
 			return FALSE
 	return TRUE
 
@@ -42,7 +42,7 @@
 
 /datum/class_choice/proc/given_met(list/given)
 	for(var/other in requires)
-		if((other in given) && given[other] != requires[other])
+		if((other in given) && !choice_requirement_met(given[other], requires[other]))
 			return FALSE
 	return TRUE
 

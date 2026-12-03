@@ -19,6 +19,10 @@
 	. = input.get_shown_answers()
 	qdel(input)
 
+/// A requirement is one answer or a list of allowed answers.
+/proc/choice_requirement_met(answer, needed)
+	return islist(needed) ? (answer in needed) : answer == needed
+
 /datum/tgui_choices_input
 	var/title
 	var/message
@@ -80,7 +84,7 @@
 /datum/tgui_choices_input/proc/is_shown(question)
 	var/list/needed = requires[question]
 	for(var/other in needed)
-		if(answers[other] != needed[other])
+		if(!choice_requirement_met(answers[other], needed[other]))
 			return FALSE
 	return TRUE
 
