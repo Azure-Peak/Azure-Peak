@@ -38,7 +38,12 @@ GLOBAL_LIST_INIT(livestock_jobs, init_subtypes_w_path_keys(/datum/livestock_job,
 	if(!doing_text)
 		return null
 	if(!animal.job_ends_at)
-		return "[animal.they_verb("need")] [animal.handfuls(animal.job_food(src) * count_for(animal))] to [lowertext(name)]."
+		var/cost = animal.job_food(src) * count_for(animal)
+		var/have = min(animal.food_unit, cost)
+		var/remaining = cost - have
+		if(remaining <= 0)
+			return null
+		return "[animal.they_verb("need")] [remaining] more handful[remaining == 1 ? "" : "s"] of feed to [lowertext(name)] ([have]/[cost])."
 	var/time_left = animal.job_ends_at - world.time
 	if(time_left <= 0)
 		return "[animal.theyre()] [doing_text]."
@@ -170,27 +175,7 @@ GLOBAL_LIST_INIT(livestock_jobs, init_subtypes_w_path_keys(/datum/livestock_job,
 		if(animal.udder)
 			animal.udder.reagents.add_reagent(output, amount)
 		return TRUE
-	var/turf/drop_turf = get_turf(animal.parent)
-	if(!drop_turf)
-		return FALSE
-	var/obj/item/natural/natural_output = output
-	var/bundle_type = ispath(output, /obj/item/natural) ? initial(natural_output.bundletype) : null
-	if(!bundle_type)
-		for(var/i in 1 to amount)
-			new output(drop_turf)
-		return TRUE
-	var/obj/item/natural/bundle/bundle_path = bundle_type
-	var/bundle_max = initial(bundle_path.maxamount)
-	while(amount > 0)
-		var/chunk = min(amount, bundle_max)
-		amount -= chunk
-		if(chunk == 1)
-			new output(drop_turf)
-			continue
-		var/obj/item/natural/bundle/bundle = new bundle_type(drop_turf)
-		bundle.amount = chunk
-		bundle.update_bundle()
-	return TRUE
+	return animal.drop_produce(output, amount)
 
 /datum/livestock_job/produce/milk
 	name = "Milk"
@@ -211,7 +196,14 @@ GLOBAL_LIST_INIT(livestock_jobs, init_subtypes_w_path_keys(/datum/livestock_job,
 	active_text = "in wool"
 	active_text_herd = "in wool"
 	doing_text = "growing wool"
-	menu_item = /obj/item/rogueweapon/contraption/shears
+	menu_item = /obj/item/rogueweapon/huntingknife/scissors
+
+/datum/livestock_job/produce/shear/can_start(datum/component/domestic_animal/animal)
+	return is_eligible(animal) && animal.fleece < animal.max_fleece()
+
+/datum/livestock_job/produce/shear/complete(datum/component/domestic_animal/animal)
+	animal.fleece = min(animal.fleece + animal.profile.produce_amount * animal.job_counts, animal.max_fleece())
+	return TRUE
 
 /datum/livestock_job/fatten
 	name = "Fatten"

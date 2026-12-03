@@ -23,6 +23,8 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	/// Whether an animal is fattened, if it is possible for them to be finished. It is the step needed for certain adult animal to yield a profitable yield of product on slaughter
 	var/fattened_count = 0
 	var/obj/item/udder/udder
+	var/fleece = 0
+	var/shearing = FALSE
 	var/count = 1
 	/// How many in the current herd the job was paid for when it started. This way we don't get free / unexpected birth or produce fatten etc. when herd size changes mid job. However, for simplification sake we do not track the jobs timer individually on each herd animal
 	var/job_counts = 1
@@ -80,6 +82,9 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	if(istype(user.used_intent, /datum/intent/butcher))
 		INVOKE_ASYNC(src, PROC_REF(slaughter), user)
 		return COMPONENT_NO_AFTERATTACK
+	if(grows_fleece() && istype(item, /obj/item/rogueweapon/huntingknife/scissors) && istype(user.used_intent, /datum/intent/snip))
+		INVOKE_ASYNC(src, PROC_REF(shear), user)
+		return COMPONENT_NO_AFTERATTACK
 	if(!udder || !istype(item, /obj/item/reagent_containers/glass))
 		return
 	INVOKE_ASYNC(udder, TYPE_PROC_REF(/obj/item/udder, milkAnimal), item, user, parent)
@@ -117,6 +122,62 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 		hook.hang(carcass)
 	carcass.butcher(user, !!hook)
 
+/datum/component/domestic_animal/proc/grows_fleece()
+	return (/datum/livestock_job/produce/shear in jobs)
+
+/datum/component/domestic_animal/proc/max_fleece()
+	return profile.produce_amount * count
+
+/datum/component/domestic_animal/proc/shear(mob/living/user)
+	var/mob/living/simple_animal/pawn = parent
+	if(shearing || pawn.stat == DEAD)
+		return
+	if(fleece <= 0)
+		to_chat(user, span_warning("[pawn] has no wool to shear."))
+		return
+	shearing = TRUE
+	var/mob/living/simple_animal/hostile/retaliate/rogue/beast = pawn
+	var/holds_still = istype(beast)
+	var/could_act
+	if(holds_still)
+		could_act = beast.can_act
+		beast.can_act = FALSE
+	user.visible_message(span_notice("[user] shears [pawn]."), span_notice("I shear [pawn]."))
+	while(fleece > 0 && !QDELETED(pawn) && pawn.stat != DEAD)
+		if(!do_after(user, LIVESTOCK_SHEAR_TIME, target = pawn))
+			break
+		var/cut = min(fleece, profile.produce_amount)
+		fleece -= cut
+		drop_produce(profile.produce_output, cut)
+	shearing = FALSE
+	if(holds_still && !QDELETED(beast))
+		beast.can_act = could_act
+	if(fleece <= 0)
+		to_chat(user, span_notice("[pawn] is shorn."))
+
+/datum/component/domestic_animal/proc/drop_produce(obj/item/output, amount)
+	var/turf/drop_turf = get_turf(parent)
+	if(!drop_turf || amount <= 0)
+		return FALSE
+	var/obj/item/natural/natural_output = output
+	var/bundle_type = ispath(output, /obj/item/natural) ? initial(natural_output.bundletype) : null
+	if(!bundle_type)
+		for(var/i in 1 to amount)
+			new output(drop_turf)
+		return TRUE
+	var/obj/item/natural/bundle/bundle_path = bundle_type
+	var/bundle_max = initial(bundle_path.maxamount)
+	while(amount > 0)
+		var/chunk = min(amount, bundle_max)
+		amount -= chunk
+		if(chunk == 1)
+			new output(drop_turf)
+			continue
+		var/obj/item/natural/bundle/bundle = new bundle_type(drop_turf)
+		bundle.amount = chunk
+		bundle.update_bundle()
+	return TRUE
+
 /datum/component/domestic_animal/proc/split_one()
 	var/mob/living/simple_animal/pawn = parent
 	var/turf/drop_turf = get_turf(pawn)
@@ -126,6 +187,8 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	if(was_fattened)
 		fattened_count--
 	var/damage_share = (pawn.maxHealth - pawn.health) / count
+	var/fleece_share = min(fleece, profile.produce_amount)
+	fleece -= fleece_share
 	count--
 	GLOB.livestock_counts[profile.population_type]--
 	job_counts = min(job_counts, count)
@@ -141,6 +204,7 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 		single_animal.tried_joining = TRUE
 		single_animal.active_job = active_job
 		single_animal.fattened_count = was_fattened ? 1 : 0
+		single_animal.fleece = fleece_share
 	if(damage_share > 0)
 		single.adjustHealth(damage_share, forced = TRUE)
 	return single
@@ -169,6 +233,8 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 		. += span_info("Hens lay on a nest of fibers or sticks. Eggs only hatch with a rooster nearby.")
 	if(udder)
 		. += span_info("Left click it with a bucket to milk it.")
+	if(grows_fleece())
+		. += span_info("Shear it with scissors on the Snip intent.")
 	. += span_info("Slaughter it with a knife's Butcher intent, at [LIVESTOCK_SLAUGHTER_MIN_SKILL_NAME] Butchering or better.")
 
 /datum/component/domestic_animal/proc/set_up_diet()
@@ -371,16 +437,27 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	var/state = "dry"
 	if(fill >= 1)
 		state = "full"
-	else if(fill >= LIVESTOCK_UDDER_NEARLY_FULL)
+	else if(fill >= LIVESTOCK_NEARLY_FULL)
 		state = "nearly full"
-	else if(fill >= LIVESTOCK_UDDER_HALF_FULL)
+	else if(fill >= LIVESTOCK_HALF_FULL)
 		state = "half full"
 	else if(fill > 0)
 		state = "nearly dry"
 	return "[pawn.p_their(TRUE, count > 1 ? PLURAL : null)] udder[count > 1 ? "s are" : " is"] [state]."
 
-/datum/component/domestic_animal/proc/handfuls(amount)
-	return "[amount] handful[amount == 1 ? "" : "s"] of feed"
+/datum/component/domestic_animal/proc/fleece_examine()
+	var/mob/living/simple_animal/pawn = parent
+	var/fill = fleece / max_fleece()
+	var/state = "shorn"
+	if(fill >= 1)
+		state = "full"
+	else if(fill >= LIVESTOCK_NEARLY_FULL)
+		state = "nearly full"
+	else if(fill >= LIVESTOCK_HALF_FULL)
+		state = "half grown"
+	else if(fill > 0)
+		state = "short"
+	return "[pawn.p_their(TRUE, count > 1 ? PLURAL : null)] fleece[count > 1 ? "s are" : " is"] [state]."
 
 /datum/component/domestic_animal/proc/they_verb(verb)
 	var/mob/living/simple_animal/pawn = parent
@@ -442,6 +519,7 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	count += other.count
 	food_unit += other.food_unit
 	fattened_count += other.fattened_count
+	fleece += other.fleece
 	LAZYADD(member_looks, list(list(other_pawn.icon_living, other_pawn.icon_dead)))
 	if(other.member_looks)
 		member_looks += other.member_looks
@@ -456,6 +534,7 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	var/mob/living/simple_animal/pawn = parent
 	max_food_unit = profile.max_food_unit * count
 	food_unit = min(food_unit, max_food_unit)
+	fleece = min(fleece, max_fleece())
 	pawn.maxHealth = initial(pawn.maxHealth) * count
 	pawn.updatehealth()
 	if(udder)
@@ -615,6 +694,8 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 				status += job_ends_at ? doing_line : span_warning(doing_line)
 		if(udder)
 			status += udder_examine()
+		if(grows_fleece() && !pawn.adult_growth)
+			status += fleece_examine()
 		if(is_full())
 			status += "[they_verb("look")] well fed."
 		else if(food_unit > 0)

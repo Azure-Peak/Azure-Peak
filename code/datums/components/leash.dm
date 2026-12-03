@@ -15,6 +15,8 @@
 
 	var/beam_icon_state
 	var/beam_icon
+	var/beam_color
+	var/snap_distance
 	var/force_teleports
 	var/datum/callback/break_callback
 	var/duration
@@ -38,6 +40,8 @@
 	force_teleports = TRUE,
 	break_callback,
 	duration,
+	beam_color,
+	snap_distance,
 )
 	. = ..()
 
@@ -67,6 +71,8 @@
 	src.force_teleport_in_effect = force_teleport_in_effect
 	src.beam_icon_state = beam_icon_state
 	src.beam_icon = beam_icon
+	src.beam_color = beam_color
+	src.snap_distance = snap_distance
 	src.force_teleports = force_teleports
 	src.break_callback = break_callback
 	src.duration = duration
@@ -143,6 +149,8 @@
 
 	if (beam_icon && beam_icon_state)
 		var/list/true_path = get_path_to(parent, get_turf(owner), TYPE_PROC_REF(/turf, Heuristic_cardinal_3d), 33, 250, 1)
+		if (QDELETED(src))
+			return
 		true_path |= list(get_turf(owner))
 		redraw_beams(true_path)
 
@@ -164,7 +172,7 @@
 
 	var/list/path = get_path_to(parent, get_turf(owner), TYPE_PROC_REF(/turf, Heuristic_cardinal_3d), mintargetdist = distance)
 
-	if (last_completed_path_tick > our_path_tick)
+	if (QDELETED(src) || last_completed_path_tick > our_path_tick)
 		return
 
 	last_completed_path_tick = our_path_tick
@@ -180,19 +188,29 @@
 
 	for (var/turf/to_move as anything in path)
 		// Could be an older path, don't make us teleport back
-		if (!to_move.Adjacent(parent))
+		if (to_move == movable_parent.loc || !to_move.Adjacent(parent))
 			continue
 
 		if (!movable_parent.Move(to_move))
-			force_teleport_back("bad path step")
+			path_failed("bad path step")
 			performing_path_move = FALSE
 			return
 
 	if (get_dist(parent, owner) > distance)
-		force_teleport_back("incomplete path")
+		path_failed("incomplete path")
+		if (QDELETED(src))
+			return
 
 	performing_path_move = FALSE
 	SEND_SIGNAL(parent, COMSIG_LEASH_PATH_COMPLETE)
+
+/datum/component/leash/proc/path_failed(reason)
+	PRIVATE_PROC(TRUE)
+
+	if (snap_distance && get_dist(parent, owner) <= snap_distance)
+		return
+
+	force_teleport_back(reason)
 
 /datum/component/leash/proc/force_teleport_back(reason)
 	PRIVATE_PROC(TRUE)
@@ -233,26 +251,13 @@
 	for(var/turf/to_move as anything in path)
 		dist--
 		if(dist == 0)
-			beams += new_host.Beam(to_move, beam_icon_state, beam_icon, time = INFINITY)
+			beams += new_host.Beam(to_move, beam_icon_state, beam_icon, time = INFINITY, beam_color = beam_color, emissive = FALSE)
 			normal_direction = get_dir(new_host, to_move)
 			new_host = to_move
 
 		else if((get_dir(new_host, to_move) == normal_direction))
 			continue
 
-		beams += new_host.Beam(to_move, beam_icon_state, beam_icon, time = INFINITY)
+		beams += new_host.Beam(to_move, beam_icon_state, beam_icon, time = INFINITY, beam_color = beam_color, emissive = FALSE)
 		normal_direction = get_dir(new_host, to_move)
 		new_host = to_move
-
-/// A debug spawner that will create a corgi leashed to a bike horn, plus a beam
-/obj/effect/spawner/debug_leash
-
-/obj/effect/spawner/debug_leash/Initialize(mapload)
-	. = ..()
-
-	var/obj/item/weapon/whip/whip = new(loc)
-	var/mob/living/simple_animal/hostile/retaliate/trufflepig/pig = new(loc)
-
-	pig.AddComponent(/datum/component/leash, whip, 5, null, null, "chain", 'icons/effects/beam.dmi', FALSE)
-
-	pig.Beam(whip)
