@@ -2,7 +2,7 @@
 
 // Donor Items, Universal.
 	// Either the result of morphing elixirs that aren't CKEY-restricted, or through the Donator-exclusive Loadout tab.
-	// Some items here might already be folded into the game itself. If that's the case, that's okay.
+	// Some items here might already be folded into the game itself. If that's the case, that's okay!
 
 /obj/item/herbseed/rosa/azure
 	name = "azurosa seeds"
