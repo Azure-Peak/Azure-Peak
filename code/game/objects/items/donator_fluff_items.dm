@@ -5298,12 +5298,17 @@
 	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
 	icon_state = "lunarmuzzle"
 	item_state = "lunarmuzzle"
+	adjustable = CAN_CADJUST
+	toggle_icon_state = TRUE
 	resistance_flags = FIRE_PROOF
 	flags_inv = HIDEFACE|HIDESNOUT
 	body_parts_covered = FACE
 	block2add = FOV_DEFAULT
 	slot_flags = ITEM_SLOT_MASK|ITEM_SLOT_HEAD|ITEM_SLOT_MOUTH
 	experimental_onhip = TRUE
+
+/obj/item/clothing/mask/rogue/lunarmuzzle/ComponentInitialize()
+	AddComponent(/datum/component/adjustable_clothing, NECK, null, null, 'sound/foley/equip/rummaging-03.ogg', null, (UPD_HEAD|UPD_MASK))	//Standard mask
 
 /obj/item/clothing/mask/cigarette/pipe/donator_eastern
 	name = "ornate eastern pipe"
