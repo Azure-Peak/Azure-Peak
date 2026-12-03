@@ -166,6 +166,12 @@
 				used = list('sound/vo/mobs/cat/trill.ogg')
 			if("purr")
 				used = list('sound/vo/mobs/cat/cat_purr1.ogg', 'sound/vo/mobs/cat/cat_purr2.ogg', 'sound/vo/mobs/cat/cat_purr3.ogg', 'sound/vo/mobs/cat/cat_purr4.ogg')
+			if("gao")
+				used = 'sound/vo/gao.ogg'
+			if("woof")
+				used = 'sound/vo/woof.ogg'
+			if("woof2")
+				used = 'sound/vo/woof2.ogg'
 			if("moo")
 				used = list('sound/vo/mobs/minotaur/minoidle.ogg', 'sound/vo/mobs/minotaur/minoidle2.ogg', 'sound/vo/mobs/minotaur/minoidle3.ogg')
 			if("bark")

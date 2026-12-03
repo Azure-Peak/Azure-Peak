@@ -648,3 +648,57 @@
 	else
 		to_chat(usr, span_warning("Your tongue doesn't do that"))
 		return
+
+/datum/emote/living/gao
+	key = "gao"
+	key_third_person = "gaos"
+	message = "gaos."
+	emote_type = EMOTE_AUDIBLE
+	message_muffled = "lets out a silent gao."
+	show_runechat = FALSE
+	is_animal = TRUE
+
+/mob/living/carbon/human/proc/emote_gao()
+	set name = "Gao"
+	set category = "Emotes.Wildtongue"
+	var/obj/item/organ/tongue/tongue = getorganslot(ORGAN_SLOT_TONGUE)
+	if(!istype(tongue, /obj/item/organ/tongue/wild_tongue) && !istype(tongue, /obj/item/organ/tongue/lizard))
+		to_chat(src, span_warning("Your tongue doesn't do that"))
+		return
+	emote("gao", intentional = TRUE, animal = TRUE)
+
+/datum/emote/living/woof
+	key = "woof"
+	key_third_person = "woofs"
+	message = "woofs."
+	emote_type = EMOTE_AUDIBLE
+	message_muffled = "lets out a silent woof."
+	show_runechat = FALSE
+	is_animal = TRUE
+
+/mob/living/carbon/human/proc/emote_woof()
+	set name = "Woof"
+	set category = "Emotes.Wildtongue"
+	var/obj/item/organ/tongue/tongue = getorganslot(ORGAN_SLOT_TONGUE)
+	if(!istype(tongue, /obj/item/organ/tongue/wild_tongue) && !istype(tongue, /obj/item/organ/tongue/lizard))
+		to_chat(src, span_warning("Your tongue doesn't do that"))
+		return
+	emote("woof", intentional = TRUE, animal = TRUE)
+
+/datum/emote/living/woof2
+	key = "woof2"
+	key_third_person = "woofs"
+	message = "woofs."
+	emote_type = EMOTE_AUDIBLE
+	message_muffled = "lets out a silent woof."
+	show_runechat = FALSE
+	is_animal = TRUE
+
+/mob/living/carbon/human/proc/emote_woof2()
+	set name = "Woof2"
+	set category = "Emotes.Wildtongue"
+	var/obj/item/organ/tongue/tongue = getorganslot(ORGAN_SLOT_TONGUE)
+	if(!istype(tongue, /obj/item/organ/tongue/wild_tongue) && !istype(tongue, /obj/item/organ/tongue/lizard))
+		to_chat(src, span_warning("Your tongue doesn't do that"))
+		return
+	emote("woof2", intentional = TRUE, animal = TRUE)
