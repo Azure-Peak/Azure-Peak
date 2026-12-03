@@ -481,22 +481,17 @@
 			if("Rapier")
 				r_hand = /obj/item/rogueweapon/sword/rapier
 				beltl = /obj/item/rogueweapon/scabbard/sword/noble
-
 			if("Estoc")
 				r_hand = /obj/item/rogueweapon/estoc
 				backl = /obj/item/rogueweapon/scabbard/gwstrap
-
 			if("Stecher")
 				r_hand = /obj/item/rogueweapon/sword/long/ap
 				backl = /obj/item/rogueweapon/scabbard/sword/noble
-
 			if("Sabre")
 				r_hand = /obj/item/rogueweapon/sword/sabre
 				beltl = /obj/item/rogueweapon/scabbard/sword/noble
-
 			if("Whip")
 				r_hand = /obj/item/rogueweapon/whip
-
 			if("Poleaxe")
 				r_hand = /obj/item/rogueweapon/greataxe/steel/knight
 				backl = /obj/item/rogueweapon/scabbard/gwstrap
@@ -505,18 +500,14 @@
 			if("Longbow")
 				l_hand = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/longbow
 				beltr = /obj/item/quiver/arrows
-
 			if("Recurve Bow")
 				beltr = /obj/item/quiver/arrows
 				l_hand = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/recurve
-
 			if("Buckler")
 				l_hand = /obj/item/rogueweapon/shield/buckler
-
 			if("Crossbow")
 				l_hand = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow
 				beltr = /obj/item/quiver/bolt/standard
-
 			if("Sling")
 				beltr = /obj/item/quiver/sling/iron
 				l_hand = /obj/item/gun/ballistic/revolver/grenadelauncher/sling
