@@ -21,6 +21,10 @@ LICH SKELETONS
 
 	change_origin(H, /datum/virtue/origin/unselectable/skeleton, "Legion")
 
+/datum/advclass/greater_skeleton/lich/post_equip(mob/living/carbon/human/H)
+	. = ..()
+	INVOKE_ASYNC(H, TYPE_PROC_REF(/mob/living/carbon/human, select_skeleton_features), TRUE)
+
 // Melee goon w/ sidearm picks like javs/sling/knife/single use net. All-rounder.
 /datum/advclass/greater_skeleton/lich/legionnaire
 	name = "Ancient Legionnaire"

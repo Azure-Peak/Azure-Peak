@@ -62,6 +62,10 @@
 NECRO SKELETONS
 */
 
+/datum/advclass/greater_skeleton/necro/post_equip(mob/living/carbon/human/H)
+	. = ..()
+	INVOKE_ASYNC(H, TYPE_PROC_REF(/mob/living/carbon/human, select_skeleton_features), TRUE)
+
 
 /datum/outfit/job/roguetown/greater_skeleton/necro
 	neck = /obj/item/clothing/neck/roguetown/chaincoif/iron
