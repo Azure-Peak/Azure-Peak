@@ -259,15 +259,14 @@
 
 		apply_scorch_stack(target, 1)
 
-	explosion(T, light_impact_range = 2, smoke = (tripcrit > 0), adminlog = FALSE, soundin = BOMB_SOUND, bomb_owner = thrower)
+	explosion(T, light_impact_range = 2, smoke = (tripcrit > 0), soundin = BOMB_SOUND, bomb_owner = thrower)
 	record_round_statistic(STATS_BOMBS_EXPLODED)
 
 	var/spread = (lit || forced) ? firerange : 1 // all credits to ryon!!!
 	for(var/turf/open/O in dview(spread, T))
 		if(istransparentturf(O) || cheap_hypotenuse(O.x, O.y, T.x, T.y) > spread || (locate(/obj/effect/curtain_fire) in O))
 			continue
-		var/obj/effect/curtain_fire/weak/F = new(O)
-		F.caster_ref = WEAKREF(thrower)
+		new /obj/effect/curtain_fire/weak(O, null, thrower)
 
 /obj/item/explosive/fused/powder
 	abstract_type = /obj/item/explosive/fused/powder
@@ -511,7 +510,7 @@
 		P.fire(i * 360 / shards + rand(-10, 10))
 
 	playsound(T, BOMB_SOUND, 100)
-	explosion(T, smoke = (tripcrit > 0), adminlog = FALSE, silent = TRUE, bomb_owner = thrower)
+	explosion(T, smoke = (tripcrit > 0), silent = TRUE, bomb_owner = thrower)
 	record_round_statistic(STATS_BOMBS_EXPLODED)
 
 /obj/projectile/bullet/bombshard

@@ -102,8 +102,8 @@ GLOBAL_LIST_EMPTY(explosions)
 	var/max_range = max(extreme_impact_range, heavy_impact_range, light_impact_range, flame_range)
 
 	if(adminlog)
-		message_admins("Explosion with size ([extreme_impact_range], [heavy_impact_range], [light_impact_range], [flame_range]) in [ADMIN_VERBOSEJMP(epicenter)]")
-		log_game("Explosion with size ([extreme_impact_range], [heavy_impact_range], [light_impact_range], [flame_range]) in [loc_name(epicenter)]")
+		message_admins("Explosion with size ([extreme_impact_range], [heavy_impact_range], [light_impact_range], [flame_range]) in [ADMIN_VERBOSEJMP(epicenter)][bomb_owner ? " by [ADMIN_LOOKUPFLW(bomb_owner)]" : ""]")
+		log_game("Explosion with size ([extreme_impact_range], [heavy_impact_range], [light_impact_range], [flame_range]) in [loc_name(epicenter)][bomb_owner ? " by [key_name(bomb_owner)]" : ""]")
 
 	var/x0 = epicenter.x
 	var/y0 = epicenter.y
