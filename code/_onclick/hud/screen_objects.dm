@@ -2207,7 +2207,7 @@
 	icon = 'icons/effects/light_overlays/light_64.dmi' //any white-ish circle, pure white bad though. Completely hides what it fades away.
 	icon_state = "light2"
 	name = ""
-	screen_loc = "CENTER:-80,CENTER:-80" //Need to figure out the annoying offset-problem i am running into. As is, might break on different resolutions?
+	screen_loc = "CENTER,CENTER" //Need to figure out the annoying offset-problem i am running into. As is, might break on different resolutions?
 	plane = HUD_PLANE
 	render_target = GAME_PLANE_UPPER_TRANSPARENT_RENDER_TARGET
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT

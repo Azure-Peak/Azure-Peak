@@ -12,7 +12,7 @@
 		if(!canopy_hole)
 			canopy_hole = new /atom/movable/screen/canopy_hole
 		screen |= canopy_hole
-		PM.filters = filter(type = "alpha", render_source = GAME_PLANE_UPPER_TRANSPARENT_RENDER_TARGET, x = 86, flags = MASK_INVERSE)
+		PM.filters = filter(type = "alpha", render_source = GAME_PLANE_UPPER_TRANSPARENT_RENDER_TARGET, x = 90, flags = MASK_INVERSE)
 	else
 		PM.filters = null
 		if(canopy_hole)
