@@ -158,7 +158,7 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 		else
 			. += span_info("Right click to set its purpose.")
 	if(pawn.gender == FEMALE && length(pawn.childtype))
-		. += span_info("Breeding needs a male of its kind nearby.")
+		. += span_info("Breeding needs a male of its kind nearby. Animals will only breed on hay or dirt indoors.")
 	if(istype(pawn, /mob/living/simple_animal/hostile/retaliate/rogue/chicken))
 		. += span_info("Hens lay on a nest of fibers or sticks. Eggs only hatch with a rooster nearby.")
 	if(udder)

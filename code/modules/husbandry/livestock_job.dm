@@ -68,7 +68,14 @@ GLOBAL_LIST_INIT(livestock_jobs, init_subtypes_w_path_keys(/datum/livestock_job,
 
 /datum/livestock_job/reproduce/can_start(datum/component/domestic_animal/animal)
 	var/mob/living/simple_animal/pawn = animal.parent
-	return !animal.population_full() && pawn.can_breed()
+	return !animal.population_full() && has_bedding(animal) && pawn.can_breed()
+
+/datum/livestock_job/reproduce/proc/has_bedding(datum/component/domestic_animal/animal)
+	var/turf/ground = get_turf(animal.parent)
+	if(!ground)
+		return FALSE
+	var/area/place = get_area(ground)
+	return place.outdoors || istype(ground, /turf/open/floor/rogue/hay) || istype(ground, /turf/open/floor/rogue/dirt)
 
 /datum/livestock_job/reproduce/complete(datum/component/domestic_animal/animal)
 	var/mob/living/simple_animal/pawn = animal.parent
@@ -81,6 +88,8 @@ GLOBAL_LIST_INIT(livestock_jobs, init_subtypes_w_path_keys(/datum/livestock_job,
 	var/mob/living/simple_animal/pawn = animal.parent
 	if(animal.population_full())
 		return "there are too many of [animal.their()] kind"
+	if(!has_bedding(animal))
+		return "there is no hay or dirt underfoot"
 	return pawn.breeding_blocker()
 
 /datum/livestock_job/reproduce/menu_image(datum/component/domestic_animal/animal)
