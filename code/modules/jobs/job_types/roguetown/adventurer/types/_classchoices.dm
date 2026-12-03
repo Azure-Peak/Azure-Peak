@@ -97,3 +97,18 @@
 		var/summary = get_option_summary(option)
 		parts += summary ? "[option] ([summary])" : option
 	return "<font color ='#7a4d0a'>[name]:</font> [desc ? "<i>[desc]</i> " : ""]<font color ='#d4b164'>[parts.Join(", ")]</font><br>"
+
+/datum/class_choice/implement
+	name = "Implement"
+	slot = "backr"
+	var/tier = "lesser"
+
+/datum/class_choice/implement/New()
+	options = GLOB.implement_choices[tier]
+	return ..()
+
+/datum/class_choice/implement/greater
+	tier = "greater"
+
+/datum/class_choice/implement/grand
+	tier = "grand"
