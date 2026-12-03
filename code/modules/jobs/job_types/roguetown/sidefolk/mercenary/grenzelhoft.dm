@@ -65,7 +65,7 @@
 		"Zweihander" = list(
 			"r_hand" = /obj/item/rogueweapon/greatsword/grenz,
 		),
-		"Kriegmesser & Buckler" = list( // Buckler cuz they have no shield skill.
+		"Kriegsmesser & Buckler" = list( // Buckler cuz they have no shield skill.
 			"beltr" = /obj/item/rogueweapon/scabbard/sword,
 			"r_hand" = /obj/item/rogueweapon/sword/long/kriegmesser,
 			"l_hand" = /obj/item/rogueweapon/shield/buckler,
@@ -209,8 +209,8 @@
 	name = "Armor"
 	slot = "armor"
 	options = list(
-		"Light Brigandine" = /obj/item/clothing/suit/roguetown/armor/brigandine/light, // find a smithy to fix it
-		"Studded Leather Vest" = /obj/item/clothing/suit/roguetown/armor/leather/studded, // or maintain it yourself!
+		"Lightweight Brigandine" = /obj/item/clothing/suit/roguetown/armor/brigandine/light, // find a smithy to fix it
+		"Studded Leather Armor" = /obj/item/clothing/suit/roguetown/armor/leather/studded, // or maintain it yourself!
 	)
 
 /datum/class_choice/armbrustschutze_weapon
@@ -221,7 +221,7 @@
 			"beltr" = /obj/item/quiver/bolt/standard,
 			"r_hand" = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow,
 		),
-		"Heavy Crossbow & 8 Heavy Bolts" = list(
+		"Siegebow & 8 Heavy Bolts" = list(
 			"stats" = list(
 				STATKEY_STR = 1, //Without any statpack or racial modifier, this meets the bare minimum for using the Siegebow as a melee weapon.
 				STATKEY_SPD = -1,

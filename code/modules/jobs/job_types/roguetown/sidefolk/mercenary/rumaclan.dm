@@ -73,9 +73,9 @@
 	desc = "WHAT SILK SWATHES YOU?"
 	slot = "l_hand"
 	options = list(
-		"White Shirt" = /obj/item/clothing/suit/roguetown/shirt/undershirt/eastshirt2,
-		"Dark Shirt" = /obj/item/clothing/suit/roguetown/shirt/undershirt/eastshirt1,
-		"Dress" = /obj/item/clothing/suit/roguetown/shirt/dress/captainrobe,
+		"White Foreign Shirt" = /obj/item/clothing/suit/roguetown/shirt/undershirt/eastshirt2,
+		"Black Foreign Shirt" = /obj/item/clothing/suit/roguetown/shirt/undershirt/eastshirt1,
+		"Foreign Robes" = /obj/item/clothing/suit/roguetown/shirt/dress/captainrobe,
 	)
 
 /datum/class_choice/rumaclan_gunin_weapon
@@ -87,7 +87,7 @@
 			"beltr" = /obj/item/rogueweapon/scabbard/sword/kazengun/steel,
 			"beltl" = /obj/item/rogueweapon/sword/sabre/mulyeog/rumahench,
 		),
-		"Golden Ruma Hwando" = list(
+		"Samjeongdo" = list(
 			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT),
 			"beltr" = /obj/item/rogueweapon/scabbard/sword/kazengun/gold,
 			"beltl" = /obj/item/rogueweapon/sword/sabre/mulyeog/rumacaptain,

@@ -80,12 +80,12 @@
 			"r_hand" = /obj/item/rogueweapon/sword/short/kazengun,
 			"beltl" = /obj/item/rogueweapon/scabbard/sword/kazengun/kodachi,
 		),
-		"Great Mace" = list(
+		"Kanabo" = list(
 			"skills" = list(/datum/skill/combat/maces = SKILL_LEVEL_EXPERT),
 			"r_hand" = /obj/item/rogueweapon/mace/goden/steel/kanabo,
 			"backr" = /obj/item/rogueweapon/scabbard/gwstrap,
 		),
-		"Spear" = list(
+		"Naginata" = list(
 			"skills" = list(/datum/skill/combat/polearms = SKILL_LEVEL_EXPERT),
 			"r_hand" = /obj/item/rogueweapon/spear/naginata,
 			"backr" = /obj/item/rogueweapon/scabbard/gwstrap,
@@ -121,8 +121,8 @@
 	desc = "GREET THE SUN?"
 	slot = "mask"
 	options = list(
-		"Full Mask" = /obj/item/clothing/mask/rogue/facemask/steel/kazengun/full,
-		"Half-Mask" = /obj/item/clothing/mask/rogue/facemask/steel/kazengun,
+		"Ogre Mask" = /obj/item/clothing/mask/rogue/facemask/steel/kazengun/full,
+		"Soldier's Half-Mask" = /obj/item/clothing/mask/rogue/facemask/steel/kazengun,
 	)
 
 /datum/advclass/mercenary/chonin
