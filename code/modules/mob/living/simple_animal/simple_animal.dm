@@ -278,6 +278,8 @@
 	ccaparison = null
 
 /mob/living/simple_animal/proc/is_feed(obj/item/O)
+	if(O.refused_as_feed())
+		return FALSE
 	if(food_typecache?[O.type])
 		return TRUE
 	var/obj/item/natural/bundle/bundle = O

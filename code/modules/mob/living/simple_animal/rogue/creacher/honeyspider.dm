@@ -151,8 +151,10 @@
 	name = initial(domestic_type.name)
 	real_name = name
 	livestock_profile = domestic_profile
+	food_type = BEESPIDER_DIET
+	food_typecache = typecacheof(food_type)
 	AddComponent(/datum/component/domestic_animal, livestock_profile)
-	ai_controller?.set_blackboard_key(BB_BASIC_FOODS, typecacheof(food_type))
+	ai_controller?.set_blackboard_key(BB_BASIC_FOODS, food_typecache)
 
 /mob/living/simple_animal/hostile/retaliate/rogue/spider/tame
 	name = "beespider queen"
@@ -160,13 +162,7 @@
 	tame = TRUE
 	pet_passive = TRUE
 	livestock_profile = /datum/livestock_profile/beespider
-	food_type = list(
-		/obj/item/reagent_containers/food/snacks/rogue/meat,
-		/obj/item/reagent_containers/food/snacks/rogue/meat_rotten,
-		/obj/item/organ,
-		/obj/item/alch/viscera,
-		/obj/item/natural/worms,
-	)
+	food_type = BEESPIDER_DIET
 	botched_butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/spider = 1)
 	butcher_results = list(
 		/obj/item/reagent_containers/food/snacks/rogue/meat/spider = 2,

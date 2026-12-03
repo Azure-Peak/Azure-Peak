@@ -366,6 +366,9 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 	if(seals & ITEM_SEAL_STOCKPILE)
 		stockpile_stamped = TRUE
 
+/obj/item/proc/refused_as_feed()
+	return FALSE
+
 /obj/item/proc/stockpile_stamp_applies()
 	if(!stockpile_stamped)
 		return FALSE

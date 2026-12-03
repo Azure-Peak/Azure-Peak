@@ -84,10 +84,16 @@ GLOBAL_LIST_INIT(find_and_set_interested_atoms, typecacheof(list(/obj/item, /mob
 		return FALSE
 	if(!is_type_in_typecache(checking, locate_paths))
 		return FALSE
+	var/obj/item/item = checking
+	if(istype(item) && item.refused_as_feed())
+		return FALSE
 	return TRUE
 
 /datum/ai_behavior/find_and_set/in_list/search_tactic(datum/ai_controller/controller, locate_paths, search_range)
 	var/list/found = typecache_filter_list(oview(search_range, controller.pawn), locate_paths)
+	for(var/obj/item/item in found)
+		if(item.refused_as_feed())
+			found -= item
 	if(length(found))
 		return pick(found)
 
@@ -116,12 +122,27 @@ GLOBAL_LIST_INIT(find_and_set_interested_atoms, typecacheof(list(/obj/item, /mob
 	var/mob/living/mob_checking = checking
 	if(mob_checking.stat < DEAD)
 		return FALSE
+	if(HAS_TRAIT(pawn, TRAIT_DOMESTIC_ANIMAL) && (HAS_TRAIT(mob_checking, TRAIT_DOMESTIC_ANIMAL) || istype(mob_checking.buckled, /obj/structure/meathook)))
+		return FALSE
 	return TRUE
+
+/datum/ai_behavior/find_and_set/dead_bodies/get_cooldown(datum/ai_controller/cooldown_for)
+	if(HAS_TRAIT(cooldown_for.pawn, TRAIT_DOMESTIC_ANIMAL))
+		return LIVESTOCK_CORPSE_SEARCH_COOLDOWN
+	return ..()
+
+/datum/ai_behavior/find_and_set/dead_bodies/failed_to_find_anything(datum/ai_controller/controller, set_key, locate_path, search_range)
+	if(HAS_TRAIT(controller.pawn, TRAIT_DOMESTIC_ANIMAL))
+		return
+	return ..()
 
 /datum/ai_behavior/find_and_set/dead_bodies/search_tactic(datum/ai_controller/controller, locate_paths, search_range)
 	var/list/found = list()
+	var/domestic = HAS_TRAIT(controller.pawn, TRAIT_DOMESTIC_ANIMAL)
 	for(var/mob/living/mob in oview(search_range, controller.pawn))
 		if(mob.stat < DEAD)
+			continue
+		if(domestic && (HAS_TRAIT(mob, TRAIT_DOMESTIC_ANIMAL) || istype(mob.buckled, /obj/structure/meathook)))
 			continue
 		if(istype(mob, /mob/living/carbon)) //hopefully not too taxing
 			var/mob/living/carbon/carbon_mob = mob

@@ -153,7 +153,9 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	else
 		. += span_info("A domestic animal.")
 	var/grazing = profile.grazes ? ", or let it graze tall grass" : ""
-	. += span_info("Feed it by hand or on the ground[grazing]. It holds [max_food_unit] handfuls of feed: crops count for two, grass, hay, seeds, worms and acorns for one. Each job charges its entire cost at the beginning, and if it goes unfed for [DisplayTimeText(LIVESTOCK_STARVING_LOSE_FATTENED)] it loses its fattening.")
+	. += span_info("Feed it by hand or on the ground[grazing]. It holds [max_food_unit] handfuls of feed: crops, meat and body parts count for two, grass, hay, seeds, worms, acorns and organs for one. Each job charges its entire cost at the beginning, and if it goes unfed for [DisplayTimeText(LIVESTOCK_STARVING_LOSE_FATTENED)] it loses its fattening.")
+	if(pawn.ai_controller && (locate(/datum/ai_planning_subtree/eat_dead_body) in pawn.ai_controller.planning_subtrees))
+		. += span_info("It eats bodies it finds, except dead livestock, anything on a meathook, and anything that was played by a player.")
 	if(!pawn.adult_growth)
 		if(profile.max_herd_size > 1)
 			. += span_info("Right click to set its purpose, or to Gather the adults beside it into a herd.")
@@ -204,6 +206,7 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 		/obj/item/natural/worms,
 		/obj/item/natural/acorn,
 		/obj/item/seeds,
+		/obj/item/organ,
 	))
 	var/food_type = food.type
 	var/obj/item/natural/bundle/bundle = food
@@ -250,7 +253,7 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 		var/list/meal = list(target)
 		if(center && foods)
 			for(var/obj/item/other_food in center)
-				if(other_food != target && foods[other_food.type])
+				if(other_food != target && foods[other_food.type] && !other_food.refused_as_feed())
 					meal += other_food
 		for(var/obj/item/food as anything in meal)
 			if(bites >= count || units >= room)

@@ -20,9 +20,13 @@
 
 /datum/ai_planning_subtree/find_dead_bodies/SelectBehaviors(datum/ai_controller/controller, seconds_per_tick)
 	. = ..()
-	if(istype(controller.pawn, /mob/living/simple_animal/hostile/retaliate/rogue))
+	var/datum/component/domestic_animal/domestic = controller.pawn.GetComponent(/datum/component/domestic_animal)
+	if(domestic)
+		if(domestic.is_full())
+			return
+	else if(istype(controller.pawn, /mob/living/simple_animal/hostile/retaliate/rogue))
 		var/mob/living/simple_animal/hostile/retaliate/rogue/mob = controller.pawn
-		if(mob.food >= mob.food_max && !mob.eat_forever) 
+		if(mob.food >= mob.food_max && !mob.eat_forever)
 			return // not hungry
 
 	var/atom/target = controller.blackboard[corpse_key]

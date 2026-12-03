@@ -19,6 +19,19 @@
 
 	idle_behavior = /datum/idle_behavior/idle_random_walk/less_walking
 
+/datum/ai_controller/generic/swine
+	planning_subtrees = list(
+		/datum/ai_planning_subtree/find_nearest_thing_which_attacked_me_to_flee,
+
+		/datum/ai_planning_subtree/find_food,
+		/datum/ai_planning_subtree/eat_food/farm_animals,
+
+		/datum/ai_planning_subtree/find_dead_bodies,
+		/datum/ai_planning_subtree/eat_dead_body,
+
+		/datum/ai_planning_subtree/simple_self_recovery/genericanimal,
+	)
+
 /datum/ai_controller/generic/goat
 	can_climb_structures = TRUE //goats are renowned mountaineers
 

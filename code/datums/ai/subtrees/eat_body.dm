@@ -11,6 +11,9 @@
 	var/mob/living/pawn = controller.pawn
 	if(pawn.doing)
 		return
+	var/datum/component/domestic_animal/domestic = pawn.GetComponent(/datum/component/domestic_animal)
+	if(domestic?.is_full())
+		return
 	controller.queue_behavior(behavior, corpse_key, BB_TARGETTING_DATUM, BB_BASIC_MOB_CURRENT_TARGET_HIDING_LOCATION)
 	return SUBTREE_RETURN_FINISH_PLANNING //we are going to eat...no distractions.
 
