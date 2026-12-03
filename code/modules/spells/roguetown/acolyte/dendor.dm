@@ -38,7 +38,7 @@
 
 /obj/effect/proc_holder/spell/targeted/blesscrop
 	name = "Bless Crops"
-	desc = "Bless up to five crops around you. Revives dead plants, gives them nutrition and water if low and boosts their growth. Each crop blessed earns a small amount of divine favor for the Church."
+	desc = "Bless up to five crops around you. Revives dead plants, gives them nutrition and water if low and boosts their growth. This earns a small amount of divine favor for the Church when blessing soil with crops planted."
 	range = 5
 	action_icon = 'icons/mob/actions/dendormiracles.dmi'
 	overlay_icon = 'icons/mob/actions/dendormiracles.dmi'
@@ -80,7 +80,7 @@
 	var/growed = FALSE
 	var/amount_blessed = 0
 	for(var/obj/structure/soil/soil in view(4))
-		if(miracle && soil.plant)
+		if(miracle && soil.plant && soil.blessed_time <= 0)
 			GLOB.church_favor.earn(1, "DENDOR - BLESSED HARVEST")
 		soil.bless_soil()
 		growed = TRUE
