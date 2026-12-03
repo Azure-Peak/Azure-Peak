@@ -392,11 +392,11 @@
 		)
 	H.cmode_music = 'sound/music/cmode/antag/combat_cutpurse.ogg'
 	if(H.mind)
-		var/weapons = list("Daggers", "Rapier", "Sabre", "Bow", "Crossbow", "Slurbow")
-		var/weapon_choice = tgui_input_list(H, "Choose your weapon.", "TAKE UP ARMS", weapons)
+		var/primary_weapon = tgui_input_list(H, "Choose your primary weapon.", "TAKE UP ARMS", list("Dagger", "Rapier", "Sabre"))
+		var/secondary_weapon = tgui_input_list(H, "Choose your secondary weapon.", "TAKE UP ARMS", list("Bow", "Crossbow", "Light Crossbow", "Parrying Dagger"))
 		H.set_blindness(0)
-		switch(weapon_choice)
-			if("Daggers")
+		switch(primary_weapon)
+			if("Dagger")
 				H.adjust_skillrank_up_to(/datum/skill/combat/knives, SKILL_LEVEL_EXPERT, TRUE)
 				if(HAS_TRAIT(H, TRAIT_PSYDONIAN_GRIT))
 					l_hand = /obj/item/rogueweapon/huntingknife/idagger/steel/silver/psy
@@ -410,9 +410,7 @@
 					l_hand = /obj/item/rogueweapon/huntingknife/idagger/steel/matthios
 				else
 					l_hand = /obj/item/rogueweapon/huntingknife/idagger/steel/rondel
-				r_hand = /obj/item/rogueweapon/huntingknife/idagger/steel/parrying
 				beltl = /obj/item/rogueweapon/scabbard/sheath
-				beltr = /obj/item/rogueweapon/scabbard/sheath
 			if("Rapier")
 				H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_EXPERT, TRUE)
 				if(HAS_TRAIT(H, TRAIT_PSYDONIAN_GRIT))
@@ -424,60 +422,23 @@
 				H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_EXPERT, TRUE)
 				l_hand = /obj/item/rogueweapon/sword/sabre
 				beltl = /obj/item/rogueweapon/scabbard/sword
+		switch(secondary_weapon)
 			if("Bow")
 				H.adjust_skillrank_up_to(/datum/skill/combat/bows, SKILL_LEVEL_EXPERT, TRUE)
 				beltr = /obj/item/quiver/arrows
 				backr = /obj/item/gun/ballistic/revolver/grenadelauncher/bow
-				H.adjust_skillrank_up_to(/datum/skill/combat/knives, SKILL_LEVEL_EXPERT, TRUE)
-				beltl = /obj/item/rogueweapon/scabbard/sheath
-				if(HAS_TRAIT(H, TRAIT_PSYDONIAN_GRIT))
-					l_hand = /obj/item/rogueweapon/huntingknife/idagger/steel/silver/psy
-				else if(istype(H.patron, /datum/patron/inhumen/zizo))
-					l_hand = /obj/item/rogueweapon/huntingknife/idagger/steel/zizo
-				else if(istype(H.patron, /datum/patron/inhumen/baotha))
-					l_hand = /obj/item/rogueweapon/huntingknife/idagger/steel/baotha
-				else if(istype(H.patron, /datum/patron/inhumen/graggar))
-					l_hand = /obj/item/rogueweapon/huntingknife/combat/graggar
-				else if(istype(H.patron, /datum/patron/inhumen/matthios))
-					l_hand = /obj/item/rogueweapon/huntingknife/idagger/steel/matthios
-				else
-					l_hand = /obj/item/rogueweapon/huntingknife/idagger/steel
 			if("Crossbow")
-				H.adjust_skillrank_up_to(/datum/skill/combat/crossbows, SKILL_LEVEL_EXPERT, TRUE) //have to specifically go into bows/crossbows unlike outlaw
+				H.adjust_skillrank_up_to(/datum/skill/combat/crossbows, SKILL_LEVEL_EXPERT, TRUE)
 				beltr = /obj/item/quiver/bolt/standard
 				backr = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow
-				H.adjust_skillrank_up_to(/datum/skill/combat/knives, SKILL_LEVEL_EXPERT, TRUE)
-				beltl = /obj/item/rogueweapon/scabbard/sheath
-				if(HAS_TRAIT(H, TRAIT_PSYDONIAN_GRIT))
-					l_hand = /obj/item/rogueweapon/huntingknife/idagger/steel/silver/psy
-				else if(istype(H.patron, /datum/patron/inhumen/zizo))
-					l_hand = /obj/item/rogueweapon/huntingknife/idagger/steel/zizo
-				else if(istype(H.patron, /datum/patron/inhumen/baotha))
-					l_hand = /obj/item/rogueweapon/huntingknife/idagger/steel/baotha
-				else if(istype(H.patron, /datum/patron/inhumen/graggar))
-					l_hand = /obj/item/rogueweapon/huntingknife/combat/graggar
-				else if(istype(H.patron, /datum/patron/inhumen/matthios))
-					l_hand = /obj/item/rogueweapon/huntingknife/idagger/steel/matthios
-				else
-					l_hand = /obj/item/rogueweapon/huntingknife/idagger/steel
-			if("Slurbow")
-				H.adjust_skillrank_up_to(/datum/skill/combat/crossbows, SKILL_LEVEL_EXPERT, TRUE) // I think this is a very good alternative to the crossbow, given that this role involves mobile combat.
+			if("Light Crossbow")
+				H.adjust_skillrank_up_to(/datum/skill/combat/crossbows, SKILL_LEVEL_EXPERT, TRUE)
 				beltr = /obj/item/quiver/bolt/light
 				backr = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/slurbow
+			if("Parrying Dagger")
 				H.adjust_skillrank_up_to(/datum/skill/combat/knives, SKILL_LEVEL_EXPERT, TRUE)
-				beltl = /obj/item/rogueweapon/scabbard/sheath
-				if(HAS_TRAIT(H, TRAIT_PSYDONIAN_GRIT))
-					l_hand = /obj/item/rogueweapon/huntingknife/idagger/steel/silver/psy
-				else if(istype(H.patron, /datum/patron/inhumen/zizo))
-					l_hand = /obj/item/rogueweapon/huntingknife/idagger/steel/zizo
-				else if(istype(H.patron, /datum/patron/inhumen/baotha))
-					l_hand = /obj/item/rogueweapon/huntingknife/idagger/steel/baotha
-				else if(istype(H.patron, /datum/patron/inhumen/graggar))
-					l_hand = /obj/item/rogueweapon/huntingknife/combat/graggar
-				else if(istype(H.patron, /datum/patron/inhumen/matthios))
-					l_hand = /obj/item/rogueweapon/huntingknife/idagger/steel/matthios
-				else
-					l_hand = /obj/item/rogueweapon/huntingknife/idagger/steel
+				beltr = /obj/item/rogueweapon/scabbard/sheath
+				r_hand = /obj/item/rogueweapon/huntingknife/idagger/steel/parrying
 		var/datum/devotion/C = new /datum/devotion(H, H.patron)
 		C.grant_miracles(H, cleric_tier = CLERIC_T2, passive_gain = CLERIC_REGEN_MINOR, start_maxed = TRUE)	//Minor regen, starts maxed out.
 		wretch_select_bounty(H)
