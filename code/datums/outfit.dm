@@ -347,6 +347,10 @@
 								if(!item || !SEND_SIGNAL(item, COMSIG_TRY_STORAGE_INSERT, new_item, null, TRUE, TRUE))
 									addtimer(CALLBACK(src, PROC_REF(move_storage), new_item, H), 3 SECONDS)
 
+	if(class_answers)
+		for(var/datum/class_choice/choice as anything in advclass?.subclass_choices)
+			if(choice.name in class_answers)
+				choice.post_equip(H, class_answers[choice.name])
 	post_equip(H, visualsOnly)
 
 	if(istype(H.patron))

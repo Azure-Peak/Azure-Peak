@@ -89,6 +89,9 @@
 					continue
 				outfit.vars[key] = row[key]
 
+/datum/class_choice/proc/post_equip(mob/living/carbon/human/H, option)
+	return
+
 /datum/class_choice/proc/get_option_summary(option)
 	var/list/row = get_row(option)
 	var/list/effects = list()
@@ -154,3 +157,16 @@
 
 /datum/class_choice/implement/grand
 	tier = "grand"
+
+/datum/class_choice/garrison_cloak
+	name = "Cloak"
+	slot = "cloak"
+	var/owner_label
+	var/name_word = 1
+
+/datum/class_choice/garrison_cloak/post_equip(mob/living/carbon/human/H, option)
+	var/obj/item/clothing/cloak/cloak = H.cloak
+	if(!istype(cloak, options[option]))
+		return
+	var/list/name_words = splittext(H.real_name, " ")
+	cloak.name = "[owner_label] [cloak.name] ([name_words[min(name_word, length(name_words))]])"

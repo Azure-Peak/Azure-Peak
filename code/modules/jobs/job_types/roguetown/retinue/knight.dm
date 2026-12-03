@@ -37,8 +37,6 @@
 /datum/job/roguetown/knight/after_spawn(mob/living/L, mob/M, latejoin = TRUE)
 	..()
 	if(ishuman(L))
-		addtimer(CALLBACK(L, TYPE_PROC_REF(/mob, cloak_and_title_setup)), 50)
-
 		var/mob/living/carbon/human/H = L
 		var/prev_real_name = H.real_name
 		var/prev_name = H.name
@@ -69,12 +67,26 @@
 		/obj/item/storage/keyring/knight = 1,
 	)
 
+/datum/class_choice/garrison_cloak/knight
+	owner_label = "knight's"
+	name_word = 2
+	options = list(
+		"Jupon" = /obj/item/clothing/cloak/tabard/stabard/surcoat/guard,
+		"Surcoat" = /obj/item/clothing/cloak/tabard/stabard/guard,
+		"Hood" = /obj/item/clothing/cloak/tabard/stabard/guardhood,
+		"Tabard" = /obj/item/clothing/cloak/tabard/retinue,
+		"Cape" = /obj/item/clothing/cloak/cape/guard,
+	)
+
 /datum/advclass/knight/heavy
 	name = "Heavy Knight"
 	tutorial = "You've trained thoroughly and hit far harder than most - adept with massive swords, axes, maces, and polearms. People may fear the mounted knights, but they should truly fear those who come off their mount..."
 	outfit = /datum/outfit/job/roguetown/knight/heavy
 
 	category_tags = list(CTAG_ROYALGUARD)
+	subclass_choices = list(
+		/datum/class_choice/garrison_cloak/knight,
+	)
 	traits_applied = list(TRAIT_HEAVYARMOR, TRAIT_GOODTRAINER)
 	subclass_stats = list(
 		STATKEY_STR = 3,//Heavy hitters. Less con/end, high strength.
@@ -192,6 +204,9 @@
 	outfit = /datum/outfit/job/roguetown/knight/footknight
 
 	category_tags = list(CTAG_ROYALGUARD)
+	subclass_choices = list(
+		/datum/class_choice/garrison_cloak/knight,
+	)
 	traits_applied = list(TRAIT_HEAVYARMOR, TRAIT_GOODTRAINER)
 	subclass_stats = list(
 		STATKEY_STR = 1,//Tanky, less strength, but high con/end.
@@ -297,6 +312,9 @@
 	extra_context = "This subclass receives Azurean Caparison in its stash."
 
 	category_tags = list(CTAG_ROYALGUARD)
+	subclass_choices = list(
+		/datum/class_choice/garrison_cloak/knight,
+	)
 
 	traits_applied = list(TRAIT_HEAVYARMOR, TRAIT_GOODTRAINER)
 	//Decent all-around stats. Nothing spectacular. Ranged/melee hybrid class on horseback.
@@ -436,6 +454,9 @@
 
 	traits_applied = list(TRAIT_MEDIUMARMOR, TRAIT_DODGEEXPERT, TRAIT_GOODTRAINER)
 	category_tags = list(CTAG_ROYALGUARD)
+	subclass_choices = list(
+		/datum/class_choice/garrison_cloak/knight,
+	)
 	subclass_stats = list(
 		STATKEY_STR = 1,
 		STATKEY_INT = 1,

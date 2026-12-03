@@ -37,10 +37,15 @@
 	id = /obj/item/scomstone/bad/garrison
 	job_bitflag = BITFLAG_GARRISON
 
-/datum/job/roguetown/squire/after_spawn(mob/living/L, mob/M, latejoin = TRUE)
-	. = ..()
-	if(ishuman(L))
-		addtimer(CALLBACK(L, TYPE_PROC_REF(/mob, cloak_and_title_setup)), 50)
+/datum/class_choice/garrison_cloak/squire
+	owner_label = "squire's"
+	options = list(
+		"Jupon" = /obj/item/clothing/cloak/tabard/stabard/surcoat/guard,
+		"Surcoat" = /obj/item/clothing/cloak/tabard/stabard/guard,
+		"Hood" = /obj/item/clothing/cloak/tabard/stabard/guardhood,
+		"Tabard" = /obj/item/clothing/cloak/tabard/retinue,
+		"Cape" = /obj/item/clothing/cloak/cape/guard,
+	)
 
 /datum/advclass/squire/lancer
 	name = "Cavalier Squire"
@@ -71,6 +76,9 @@
 		/datum/skill/misc/reading = SKILL_LEVEL_NOVICE,
 		/datum/skill/misc/riding = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/misc/hunting = SKILL_LEVEL_NOVICE,
+	)
+	subclass_choices = list(
+		/datum/class_choice/garrison_cloak/squire,
 	)
 
 /datum/outfit/job/roguetown/squire/lancer/pre_equip(mob/living/carbon/human/H)
@@ -125,6 +133,10 @@
 		/datum/skill/misc/reading = SKILL_LEVEL_NOVICE,
 		/datum/skill/misc/hunting = SKILL_LEVEL_NOVICE,
 	)
+	subclass_choices = list(
+		/datum/class_choice/squire_at_arms_weapon,
+		/datum/class_choice/garrison_cloak/squire,
+	)
 
 /datum/outfit/job/roguetown/squire/footman/pre_equip(mob/living/carbon/human/H)
 	. = ..()
@@ -144,19 +156,21 @@
 		/obj/item/armor_brush = 1,
 		/obj/item/polishing_cream = 1
 	)
-	H.adjust_blindness(-3)
-	if(H.mind)
-		var/weapons = list("Iron Sword","Cudgel",)
-		var/weapon_choice = tgui_input_list(H, "Choose your weapon.", "TAKE UP ARMS", weapons)
-		H.set_blindness(0)
-		switch(weapon_choice)
-			if("Iron Sword")
-				beltr = /obj/item/rogueweapon/scabbard/sword
-				r_hand = /obj/item/rogueweapon/sword/iron
-			if("Cudgel")
-				beltr = /obj/item/rogueweapon/mace/cudgel
+	H.set_blindness(0)
 	if(H.mind)
 		SStreasury.grant_savings(ECONOMIC_WORKING_CLASS, H)
+
+/datum/class_choice/squire_at_arms_weapon
+	name = "Weapon"
+	options = list(
+		"Iron Sword" = list(
+			"beltr" = /obj/item/rogueweapon/scabbard/sword,
+			"r_hand" = /obj/item/rogueweapon/sword/iron,
+		),
+		"Cudgel" = list(
+			"beltr" = /obj/item/rogueweapon/mace/cudgel,
+		),
+	)
 
 /datum/advclass/squire/skirmisher
 	name = "Irregular Squire"
@@ -186,6 +200,9 @@
 		/datum/skill/misc/athletics = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/misc/reading = SKILL_LEVEL_NOVICE,
 		/datum/skill/misc/hunting = SKILL_LEVEL_NOVICE,
+	)
+	subclass_choices = list(
+		/datum/class_choice/garrison_cloak/squire,
 	)
 
 /datum/outfit/job/roguetown/squire/skirmisher/pre_equip(mob/living/carbon/human/H)
