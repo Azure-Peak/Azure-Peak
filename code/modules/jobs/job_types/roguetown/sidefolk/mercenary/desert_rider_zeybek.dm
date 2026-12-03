@@ -63,7 +63,7 @@
 		)
 	var/weapons = list("Shamshirs and Javelin","Whips and Knives", "Recurve Bow")
 	if(H.mind)
-		var/weapon_choice = tgui_input_list(H, "Choose your weapon.", "TAKE UP ARMS", weapons)
+		var/weapon_choice = tgui_input_list_required(H, "Choose your weapon.", "TAKE UP ARMS", weapons)
 		H.set_blindness(0)
 		switch(weapon_choice)
 			if("Shamshirs and Javelin")

@@ -25,7 +25,7 @@
 		for(var/datum/advclass/CHECKS in SSrole_class_handler.sorted_class_categories[CTAG_LICKER_WRETCH])
 			possible_classes += CHECKS
 
-		var/datum/advclass/C = tgui_input_list(H.client, "What is my class?", "Adventure", null|possible_classes)
+		var/datum/advclass/C = tgui_input_list_required(H, "What is my class?", "Adventure", possible_classes)
 		if(C)
 			H.licker_subclass = C
 			C.equipme(H)

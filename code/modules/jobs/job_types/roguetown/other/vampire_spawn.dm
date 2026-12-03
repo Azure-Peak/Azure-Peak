@@ -32,7 +32,7 @@
 	for(var/datum/advclass/CHECKS in SSrole_class_handler.sorted_class_categories[CTAG_VAMPSPAWN])
 		possible_classes += CHECKS
 
-	var/datum/advclass/C = tgui_input_list(H.client, "What is my class?", "HOW DO YOU HERALD YOUR MASTER'S WILL?", null|possible_classes)
+	var/datum/advclass/C = tgui_input_list_required(H, "What is my class?", "HOW DO YOU HERALD YOUR MASTER'S WILL?", possible_classes)
 	if(C)
 		C.equipme(H)
 

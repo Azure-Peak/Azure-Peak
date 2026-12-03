@@ -93,7 +93,7 @@
 			"THESE GODS-GIVEN FISTS (Unarmed & Wrestling)",
 		)
 
-		var/weapon_choice = tgui_input_list(H, "Choose what you could nab and turn into a weapon.", "WHAT IS YOUR WEAPON?", weapons)
+		var/weapon_choice = tgui_input_list_required(H, "Choose what you could nab and turn into a weapon.", "WHAT IS YOUR WEAPON?", weapons)
 		H.set_blindness(0)
 		switch(weapon_choice)
 
@@ -193,12 +193,12 @@
 		"Chain coif"		= /obj/item/clothing/neck/roguetown/chaincoif/iron,
 		"None"
 		)
-		var/helmchoice = tgui_input_list(H, "Choose yer nogginpad.", "TAKE UP HELMS", helmets)
+		var/helmchoice = tgui_input_list_required(H, "Choose yer nogginpad.", "TAKE UP HELMS", helmets)
 		if(helmchoice != "None")
 			head = helmets[helmchoice]
 
 	var/tabards = list("Levy Tabard", "Levy hood")
-	var/tabard_choice = tgui_input_list(H, "Choose your CLOAK.", "BARE YOUR MASTER'S HERALDRY.", tabards)
+	var/tabard_choice = tgui_input_list_required(H, "Choose your CLOAK.", "BARE YOUR MASTER'S HERALDRY.", tabards)
 	switch(tabard_choice)
 		if("Levy Tabard")
 			cloak = /obj/item/clothing/cloak/tabard/stabard/bog/levy
@@ -207,7 +207,7 @@
 
 	if(H.mind)
 		var/armor_options = list("Leather Armor", "Gambeson Armor")
-		var/armor_choice = tgui_input_list(H, "Put your clothes on!", "TAKE UP ARMAMENTS!", armor_options)
+		var/armor_choice = tgui_input_list_required(H, "Put your clothes on!", "TAKE UP ARMAMENTS!", armor_options)
 
 		switch(armor_choice)
 			if("Leather Armor")

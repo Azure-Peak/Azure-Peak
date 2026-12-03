@@ -117,7 +117,7 @@
 		"Alchemical Artistry" = "Grants an extra level in alchemy skill, giving you a small head-start in such pursuits. Does not affect skill caps.",
 		// "Artificed Luxury" = "Grants a bonus to engineering, giving you a head start in the study of artificery. Does not affect skill caps." disabled until mgl3pt2 brings artificing to mage proper
 		)
-	var/choice = tgui_input_list(H, "Which path have your studies followed thus far?", "CHOOSE YOUR SPECIALTY", choices, "Arcyne Mastery", descriptions = choice_descs)
+	var/choice = tgui_input_list_required(H, "Which path have your studies followed thus far?", "CHOOSE YOUR SPECIALTY", choices, "Arcyne Mastery", descriptions = choice_descs)
 	switch(choice)
 		if("Arcyne Mastery")
 			ADD_TRAIT(H, TRAIT_LEYLINE_EXPERTISE, JOB_TRAIT)

@@ -14,12 +14,13 @@ type InputButtonsProps = {
   message: string;
   /** Disables the submit button */
   disabled: boolean;
+  hide_cancel: boolean;
 }>;
 
 export const InputButtons = (props: InputButtonsProps) => {
   const { act, data } = useBackend<InputButtonsData>();
   const { large_buttons, swapped_buttons } = data;
-  const { input, message, on_submit, on_cancel, disabled } = props;
+  const { input, message, on_submit, on_cancel, disabled, hide_cancel } = props;
 
   let on_submit_actual = on_submit;
   if (!on_submit_actual) {
@@ -85,11 +86,12 @@ export const InputButtons = (props: InputButtonsProps) => {
           </Box>
         </Stack.Item>
       )}
-      {large_buttons ? (
-        <Stack.Item grow>{cancelButton}</Stack.Item>
-      ) : (
-        <Stack.Item>{cancelButton}</Stack.Item>
-      )}
+      {!hide_cancel &&
+        (large_buttons ? (
+          <Stack.Item grow>{cancelButton}</Stack.Item>
+        ) : (
+          <Stack.Item>{cancelButton}</Stack.Item>
+        ))}
     </Stack>
   );
 };

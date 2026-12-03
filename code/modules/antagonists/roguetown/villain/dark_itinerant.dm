@@ -78,8 +78,8 @@
 		H.mind.AddSpell(new /datum/action/cooldown/spell/mindlink)
 		H.grant_language(/datum/language/undead)
 
-	var/weapon_choice = tgui_input_list(H, "Choose your weapon.", "TAKE UP ARMS", list("Crossbow", "Bow", "Sling"))
-	var/armor_choice = tgui_input_list(H, "Choose your armor.", "TAKE UP ARMS", list("Light Armor", "Medium Armor"))
+	var/weapon_choice = tgui_input_list_required(H, "Choose your weapon.", "TAKE UP ARMS", list("Crossbow", "Bow", "Sling"))
+	var/armor_choice = tgui_input_list_required(H, "Choose your armor.", "TAKE UP ARMS", list("Light Armor", "Medium Armor"))
 	switch(weapon_choice)
 		if("Crossbow")
 			beltr = /obj/item/quiver/bolt/standard

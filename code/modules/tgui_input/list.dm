@@ -10,11 +10,14 @@
  * * default - If an option is already preselected on the UI. Current values, etc.
  * * timeout - The timeout of the input box, after which the menu will close and qdel itself. Set to zero for no timeout.
  * * descriptions - Optional assoc list mapping item display names to tooltip descriptions.
+ * * required - Prevent cancellation and use the default or first option if the UI closes unexpectedly.
  */
-/proc/tgui_input_list(mob/user, message, title = "Select", list/items, default, timeout = 0, ui_state = GLOB.tgui_always_state, list/descriptions)
+/proc/tgui_input_list(mob/user, message, title = "Select", list/items, default, timeout = 0, ui_state = GLOB.tgui_always_state, list/descriptions, required = FALSE)
 	if (!user)
 		user = usr
 	if(!length(items))
+		if(required)
+			stack_trace("Required list input '[title]' has no options.")
 		return null
 	if (!istype(user))
 		if (istype(user, /client))
@@ -23,18 +26,33 @@
 		else
 			return null
 
-	if(isnull(user.client))
+	if(isnull(user.client) && !required)
 		return null
 
-	var/datum/tgui_list_input/input = new(user, message, title, items, default, timeout, ui_state, descriptions)
+	var/datum/tgui_list_input/input = new(user, message, title, items, default, timeout, ui_state, descriptions, required)
 	if(input.invalid)
+		if(required)
+			stack_trace("Required list input '[title]' has no valid options.")
 		qdel(input)
 		return
-	input.ui_interact(user)
+	if(isnull(user.client))
+		. = input.get_fallback_choice()
+		qdel(input)
+		return
+	if(!input.ui_interact(user))
+		if(required)
+			. = input.get_fallback_choice()
+			to_chat(user, span_warning("The [title] selection could not be opened; [.] was selected instead."))
+		qdel(input)
+		return
 	input.wait()
 	if (input)
 		. = input.choice
 		qdel(input)
+
+/// A spawn choice that cannot be skipped; a disconnected player receives the default or first option.
+/proc/tgui_input_list_required(mob/user, message, title = "Select", list/items, default, timeout = 0, ui_state = GLOB.tgui_always_state, list/descriptions)
+	return tgui_input_list(user, message, title, items, default, timeout, ui_state, descriptions, TRUE)
 
 /**
  * # tgui_list_input
@@ -67,14 +85,17 @@
 	var/invalid = FALSE
 	/// Optional assoc list mapping item display strings to tooltip descriptions
 	var/list/descriptions
+	/// Whether this input requires a choice.
+	var/required
 
-/datum/tgui_list_input/New(mob/user, message, title, list/items, default, timeout, ui_state, list/descriptions)
+/datum/tgui_list_input/New(mob/user, message, title, list/items, default, timeout, ui_state, list/descriptions, required = FALSE)
 	src.title = title
 	src.message = message
 	src.items = list()
 	src.items_map = list()
 	src.default = default
 	src.state = ui_state
+	src.required = required
 	if(descriptions)
 		src.descriptions = list()
 	var/list/repeat_items = list()
@@ -118,11 +139,24 @@
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
 		ui = new(user, src, "ListInputModal")
-		ui.open()
+		if(!ui.open())
+			qdel(ui)
+			return FALSE
+	return TRUE
 
 /datum/tgui_list_input/ui_close(mob/user)
 	. = ..()
+	if(required && isnull(choice))
+		set_choice(get_fallback_choice())
+		if(user?.client)
+			to_chat(user, span_warning("The [title] selection closed; [choice] was selected instead."))
 	closed = TRUE
+
+/datum/tgui_list_input/proc/get_fallback_choice()
+	for(var/item in items)
+		if(items_map[item] == default && !isnull(default))
+			return items_map[item]
+	return items_map[items[1]]
 
 /datum/tgui_list_input/ui_state(mob/user)
 	return state
@@ -135,6 +169,7 @@
 		data["descriptions"] = descriptions
 	data["large_buttons"] = FALSE // user.read_preference(/datum/preference/toggle/tgui_large_buttons)
 	data["message"] = message
+	data["required"] = required
 	data["swapped_buttons"] = FALSE // !user.read_preference(/datum/preference/toggle/tgui_swapped_buttons)
 	data["title"] = title
 	return data
@@ -158,6 +193,8 @@
 			SStgui.close_uis(src)
 			return TRUE
 		if("cancel")
+			if(required)
+				return
 			closed = TRUE
 			SStgui.close_uis(src)
 			return TRUE

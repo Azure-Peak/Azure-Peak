@@ -59,7 +59,7 @@
 	if(H.mind)
 		H.mind.AddSpell(new /obj/effect/proc_holder/spell/invoked/diagnose/secular)
 		var/armor_options = list("Light Armor", "Medium Armor")
-		var/armor_choice = tgui_input_list(H, "Choose your armor.", "TAKE UP ARMS", armor_options)
+		var/armor_choice = tgui_input_list_required(H, "Choose your armor.", "TAKE UP ARMS", armor_options)
 
 		switch(armor_choice)
 			if("Light Armor")

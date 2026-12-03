@@ -63,7 +63,7 @@
 					)
 	if(H.mind)
 		var/instruments = list("Harp","Lute","Accordion","Guitar","Hurdy-Gurdy","Viola","Vocal Talisman", "Psyaltery", "Flute", "Drum", "Shamisen")
-		var/instrument_choice = tgui_input_list(H, "Choose your instrument.", "TAKE UP ARMS", instruments)
+		var/instrument_choice = tgui_input_list_required(H, "Choose your instrument.", "TAKE UP ARMS", instruments)
 		H.set_blindness(0)
 		switch(instrument_choice)
 			if("Harp")
@@ -89,7 +89,7 @@
 			if("Shamisen")
 				backr = /obj/item/rogue/instrument/shamisen
 		var/weapons = list("Maille Training","Bardic Inspiration")
-		var/weapon_choice = tgui_input_list(H, "Choose your discipline.", "TAKE A PATH", weapons)
+		var/weapon_choice = tgui_input_list_required(H, "Choose your discipline.", "TAKE A PATH", weapons)
 		switch(weapon_choice)
 			if("Maille Training")
 				ADD_TRAIT(H, TRAIT_MEDIUMARMOR, TRAIT_GENERIC)

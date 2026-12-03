@@ -189,7 +189,7 @@
 	H.grant_language(/datum/language/raneshi)
 	var/weapons = list("Mace","Spear")
 	if(H.mind)
-		var/weapon_choice = tgui_input_list(H, "Choose your weapon.", "TAKE UP ARMS", weapons)
+		var/weapon_choice = tgui_input_list_required(H, "Choose your weapon.", "TAKE UP ARMS", weapons)
 		H.set_blindness(0)
 		switch(weapon_choice)
 			if("Mace")

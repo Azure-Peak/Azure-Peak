@@ -108,7 +108,7 @@ export function Window(props: Props) {
     return () => {
       logger.log('unmounting');
     };
-  }, [isReadyToRender, width, height, scale]);
+  }, [isReadyToRender, width, height, scale, canClose]);
 
   // Determine when to show dimmer
   const showDimmer =

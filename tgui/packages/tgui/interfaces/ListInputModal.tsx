@@ -21,6 +21,7 @@ type ListInputData = {
   descriptions?: Record<string, string>;
   large_buttons: boolean;
   message: string;
+  required: boolean;
   timeout: number;
   title: string;
 };
@@ -33,6 +34,7 @@ export const ListInputModal = () => {
     items = [],
     descriptions,
     message = '',
+    required,
     init_value,
     large_buttons,
     timeout,
@@ -157,14 +159,19 @@ export const ListInputModal = () => {
       event.preventDefault();
       onLetterSearch(key);
     }
-    if (key === KEY.Escape) {
+    if (key === KEY.Escape && !required) {
       event.preventDefault();
       act('cancel');
     }
   }
 
   return (
-    <Window title={title} width={400} height={windowHeight}>
+    <Window
+      title={title}
+      width={400}
+      height={windowHeight}
+      canClose={!required}
+    >
       {timeout && <Loader value={timeout} />}
       <Window.Content
         onKeyDown={(event) => {
@@ -206,7 +213,10 @@ export const ListInputModal = () => {
               value={searchQuery}
             />
             <Stack.Item>
-              <InputButtons input={filteredItems[selected]} />
+              <InputButtons
+                input={filteredItems[selected]}
+                hide_cancel={required}
+              />
             </Stack.Item>
           </Stack>
         </Section>
