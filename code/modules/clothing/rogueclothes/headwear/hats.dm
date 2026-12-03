@@ -542,6 +542,16 @@
 	icon_state = "flamboyant"
 	item_state = "flamboyant"
 	sewrepair = TRUE
+	detail_tag = "_detail"
+	detail_color = CLOTHING_PURPLE
+
+/obj/item/clothing/head/roguetown/flamboyant/Initialize(mapload)
+	. = ..()
+	update_icon()
+
+/obj/item/clothing/head/roguetown/flamboyant/update_icon()
+	. = ..()
+	refresh_detail_overlay()
 
 /obj/item/clothing/head/roguetown/wizhat
 	name = "wizard hat"

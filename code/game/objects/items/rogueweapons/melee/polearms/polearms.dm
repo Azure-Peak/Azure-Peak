@@ -218,6 +218,7 @@
 	is_implement = FALSE
 
 /obj/item/rogueweapon/spear
+	tumbles_when_thrown = FALSE
 	force = 22
 	force_wielded = 30
 	possible_item_intents = list(SPEAR_THRUST_1H, SPEAR_CUT_1H)
@@ -610,6 +611,7 @@
 	special = /datum/special_intent/polearm_backstep
 
 /obj/item/rogueweapon/fishspear
+	tumbles_when_thrown = FALSE
 	force = 20
 	possible_item_intents = list(SPEAR_THRUST, SPEAR_BASH, SPEAR_CAST) //bash is for nonlethal takedowns, only targets limbs
 	name = "fishing spear"

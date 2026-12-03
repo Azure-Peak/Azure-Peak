@@ -224,6 +224,8 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 
 	var/firefuel = 0 //add this idiot
 
+	var/tumbles_when_thrown = TRUE
+	var/throw_landing_angle = 0
 	var/thrown_bclass = BCLASS_BLUNT
 
 	var/icon/experimental_inhand = TRUE
@@ -379,11 +381,13 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 
 /obj/item/proc/update_transform()
 	transform = null
-	if(dropshrink)
-		if(isturf(loc))
-			var/matrix/M = matrix()
-			M.Scale(dropshrink,dropshrink)
-			transform = M
+	if(isturf(loc) && (dropshrink || throw_landing_angle))
+		var/matrix/ground_transform = matrix()
+		if(dropshrink)
+			ground_transform.Scale(dropshrink)
+		if(throw_landing_angle)
+			ground_transform.Turn(throw_landing_angle)
+		transform = ground_transform
 	if(ismob(loc))
 		if(altgripped)
 			if(gripsprite)
@@ -949,6 +953,7 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 
 /obj/item/proc/dropped(mob/user, silent = FALSE)
 	SHOULD_CALL_PARENT(TRUE)
+	throw_landing_angle = 0
 	end_spin()
 	for(var/X in actions)
 		var/datum/action/A = X
@@ -976,6 +981,7 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 // called just as an item is picked up (loc is not yet changed)
 /obj/item/proc/pickup(mob/user)
 	SHOULD_CALL_PARENT(TRUE)
+	throw_landing_angle = 0
 	SEND_SIGNAL(src, COMSIG_ITEM_PICKUP, user)
 	item_flags |= IN_INVENTORY
 

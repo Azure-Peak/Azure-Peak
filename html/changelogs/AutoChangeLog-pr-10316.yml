@@ -1,4 +1,0 @@
-author: "WeNeedMorePhoron"
-delete-after: True
-changes:
-  - rscadd: "Change Commisions issuance to check for roles instead of keys again, and also make it clear only Steward, GD and Regent can access the treasury part and everyone else can only use burgher pledge"

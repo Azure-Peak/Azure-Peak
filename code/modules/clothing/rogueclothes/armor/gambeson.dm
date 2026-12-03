@@ -334,9 +334,10 @@
 
 /obj/item/clothing/suit/roguetown/armor/gambeson/heavy/pontifex/loadout
 	name = "aesthetic pontifex's kaftan"
-	armor = ARMOR_CLOTHING
-	max_integrity = ARMOR_INT_CHEST_CIVILIAN
-	armor_class = ARMOR_CLASS_NONE
+
+/obj/item/clothing/suit/roguetown/armor/gambeson/heavy/pontifex/loadout/Initialize(mapload)
+	. = ..()
+	loadoutize()
 
 /obj/item/clothing/suit/roguetown/armor/gambeson/heavy/inq
 	name = "inquisitorial leather tunic"

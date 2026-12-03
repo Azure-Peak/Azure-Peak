@@ -6,6 +6,7 @@
 #define MAX_SPLINTER_RANGE	5
 
 /obj/item/ammo_casing/caseless/rogue/arrow
+	tumbles_when_thrown = FALSE
 	name = "arrow"
 	desc = "Some devices are so simple in their nature and austere in their scope \
 	that they feel as if they've sprung into being without mortal intervention. \

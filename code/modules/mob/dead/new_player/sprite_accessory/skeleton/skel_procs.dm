@@ -54,3 +54,10 @@
 	H.update_hair()
 	H.update_body()
 	H.update_body_parts()
+
+/mob/living/carbon/human/verb/select_skeleton_features_verb()
+	set name = "Choose Skelelon Features"
+	set category = "RoleUnique.Skelelon"
+
+	remove_verb(src, /mob/living/carbon/human/verb/select_skeleton_features_verb)
+	src.select_skeleton_features()
