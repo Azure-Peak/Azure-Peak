@@ -793,9 +793,9 @@
 			if("Quarterstaff")
 				r_hand = /obj/item/rogueweapon/woodstaff/quarterstaff/iron
 	if(istype(H.patron, /datum/patron/divine))
-		H.mind?.AddSpell(new /datum/action/cooldown/spell/projectile/divine_blast)
+		H.mind?.AddSpell(new /datum/action/cooldown/spell/projectile/divine_bolt)
 	if(istype(H.patron, /datum/patron/inhumen))
-		H.mind?.AddSpell(new /datum/action/cooldown/spell/projectile/divine_blast/inhumen)
+		H.mind?.AddSpell(new /datum/action/cooldown/spell/projectile/divine_bolt/inhumen)
 	if(istype(H.patron, /datum/patron/old_god))
 		H.mind?.AddSpell(new /datum/action/cooldown/spell/psydon/enduring_blast) //99% rock chance, 1% boulder, hilarious.
 	neck = apply_cleric_pre_equip(H)
