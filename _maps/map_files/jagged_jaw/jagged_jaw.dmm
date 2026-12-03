@@ -9299,7 +9299,6 @@
 	pixel_y = -5
 	},
 /obj/item/rogueweapon/sickle,
-/obj/item/rogueweapon/scythe,
 /turf/open/floor/rogue/cobble/mossy,
 /area/rogue/indoors/town/grim)
 "beo" = (
@@ -46855,6 +46854,16 @@
 /obj/machinery/light/rogue/torchholder/c,
 /turf/open/floor/rogue/tile,
 /area/rogue/indoors/town/grim)
+"fFi" = (
+/obj/structure/fluff/railing/border{
+	dir = 1
+	},
+/obj/structure/haybale{
+	pixel_x = -1;
+	pixel_y = -5
+	},
+/turf/open/floor/rogue/hay,
+/area/rogue/outdoors/exposed/town/keep/grim)
 "fFk" = (
 /obj/structure/fluff/walldeco/vinez/glow,
 /turf/closed/mineral/rogue/bedrock,
@@ -58183,6 +58192,7 @@
 	dir = 8
 	},
 /obj/machinery/light/rogue/torchholder/l,
+/obj/structure/haybale,
 /turf/open/floor/rogue/hay,
 /area/rogue/indoors/town/grim)
 "hat" = (
@@ -65249,6 +65259,7 @@
 /area/rogue/outdoors/town/roofs/grim)
 "hRD" = (
 /obj/structure/fluff/walldeco/vinez/l,
+/obj/structure/haybale,
 /turf/open/floor/rogue/cobblerock,
 /area/rogue/outdoors/beach/forest/hamlet/grim)
 "hRE" = (
@@ -71384,6 +71395,7 @@
 /obj/effect/decal/mossy{
 	dir = 4
 	},
+/obj/structure/haybale,
 /turf/open/floor/rogue/hay,
 /area/rogue/indoors/town/grim)
 "iCP" = (
@@ -75164,6 +75176,7 @@
 /obj/effect/decal/mossy{
 	dir = 4
 	},
+/obj/structure/haybale,
 /turf/open/floor/rogue/hay,
 /area/rogue/indoors/town/grim)
 "iZp" = (
@@ -78731,6 +78744,10 @@
 "jvk" = (
 /turf/closed/wall/mineral/rogue/roofwall/center,
 /area/rogue/outdoors/beach/forest/north/grim)
+"jvl" = (
+/obj/structure/haybale,
+/turf/open/floor/rogue/hay,
+/area/rogue/indoors/town/grim)
 "jvn" = (
 /obj/structure/rack/rogue/shelf,
 /obj/structure/table/wood/poor,
@@ -80882,6 +80899,13 @@
 	},
 /turf/open/floor/rogue/concrete,
 /area/rogue/indoors/town/dwarfin/grim)
+"jIN" = (
+/obj/structure/fluff/railing/border{
+	dir = 4
+	},
+/mob/living/simple_animal/hostile/retaliate/rogue/trufflepig,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/indoors/town/grim)
 "jIQ" = (
 /obj/structure/fluff/railing/border,
 /obj/structure/fermentation_keg/redwine{
@@ -85115,6 +85139,10 @@
 /obj/structure/fluff/railing/border/north,
 /turf/open/transparent/openspace,
 /area/rogue/druidsgrove/grim)
+"kjg" = (
+/obj/structure/haybale,
+/turf/open/floor/rogue/grass,
+/area/rogue/outdoors/town/grim)
 "kjh" = (
 /obj/machinery/light/rogue/campfire/fireplace{
 	pixel_x = -32;
@@ -94663,6 +94691,10 @@
 /mob/living/carbon/human/species/skeleton/npc/easy,
 /turf/open/floor/rogue/ruinedwood,
 /area/rogue/indoors/shelter)
+"lsQ" = (
+/obj/structure/haybale,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/outdoors/exposed/town/keep/grim)
 "lsT" = (
 /obj/structure/fluff/railing/border{
 	dir = 5;
@@ -119914,6 +119946,7 @@
 	dir = 1
 	},
 /obj/structure/fluff/railing/border,
+/obj/structure/haybale,
 /turf/open/floor/rogue/hay,
 /area/rogue/indoors/town/grim)
 "oyr" = (
@@ -154824,6 +154857,16 @@
 /obj/effect/decal/cleanable/blood,
 /turf/open/floor/rogue/cobble,
 /area/rogue/indoors/shelter/bog/bogmanfort)
+"sEF" = (
+/obj/structure/fluff/railing/border{
+	dir = 1
+	},
+/obj/structure/haybale{
+	pixel_x = 0;
+	pixel_y = -4
+	},
+/turf/open/floor/rogue/hay,
+/area/rogue/outdoors/exposed/town/keep/grim)
 "sEG" = (
 /obj/item/chair/rogue/chair3,
 /turf/open/floor/rogue/ruinedwood/spiral,
@@ -175390,6 +175433,10 @@
 	},
 /obj/effect/decal/mossy{
 	dir = 8
+	},
+/obj/structure/haybale{
+	pixel_x = 0;
+	pixel_y = 11
 	},
 /turf/open/floor/rogue/hay,
 /area/rogue/indoors/town/grim)
@@ -500302,7 +500349,7 @@ oqW
 vOU
 vOU
 oqW
-vOU
+kjg
 dfx
 dfx
 dfx
@@ -520106,7 +520153,7 @@ wtF
 iNm
 saf
 mWA
-hHR
+sEF
 aOV
 dFL
 epQ
@@ -522780,7 +522827,7 @@ wtF
 iNm
 saf
 eIJ
-hHR
+fFi
 lIM
 dFL
 geH
@@ -523521,7 +523568,7 @@ rvI
 xgr
 iNm
 njs
-iNm
+lsQ
 rkw
 bBP
 vLn
@@ -527427,7 +527474,7 @@ aIL
 jmd
 cBG
 oCL
-lMd
+jIN
 lMd
 nuD
 ipx
@@ -646611,8 +646658,8 @@ wpU
 fhl
 wWZ
 fss
-mjO
-mjO
+jvl
+jvl
 qDJ
 cBG
 qjg
