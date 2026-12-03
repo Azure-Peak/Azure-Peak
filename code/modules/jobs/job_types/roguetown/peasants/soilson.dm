@@ -88,20 +88,23 @@
 		shirt = /obj/item/clothing/suit/roguetown/shirt/undershirt/random
 	if(H.mind)
 		SStreasury.grant_savings(ECONOMIC_WORKING_CLASS, H)
-		var/list/seeds = list(
+	if(H.mind)
+		var/seeds = list(
 			"Berry seeds" = /obj/item/storage/roguebag/farmer_berries,
 			"Rocknut seeds" = /obj/item/storage/roguebag/farmer_rocknut,
 			"Exotic fruit seeds" = /obj/item/storage/roguebag/farmer_fruits,
 			"Some extra smokes" = /obj/item/storage/roguebag/farmer_smokes,
 			"Seeds from Naledi" = /obj/item/storage/roguebag/farmer_naledi,
 		)
-		var/list/questions = list(
-			"First seed pack" = seeds,
-			"Second seed pack" = seeds,
-		)
-		var/list/answers = tgui_input_choices(H, "Choose your starting seed packs.", "Soilson", questions)
-		l_hand = seeds[answers?["First seed pack"]]
-		r_hand = seeds[answers?["Second seed pack"]]
+		var/seedbag_names = list()
+		for (var/name in seeds)
+			seedbag_names += name
+		for (var/i = 1 to 2)
+			var/seed_choice = tgui_input_list(H, "Choose your starting seed packs", "Select", seedbag_names)
+			if (i == 1)
+				l_hand = seeds[seed_choice]
+			else
+				r_hand = seeds[seed_choice]
 		H.set_blindness(0)
 		H.mind.AddSpell(new /obj/effect/proc_holder/spell/targeted/blesscrop/secular)
 
