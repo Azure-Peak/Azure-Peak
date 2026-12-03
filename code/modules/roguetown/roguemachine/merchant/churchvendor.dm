@@ -28,7 +28,7 @@
 		var/datum/church_devotion_path/undivided = GLOB.church_devotion.paths["undivided"]
 		for(var/requisition_type in subtypesof(/datum/church_requisition))
 			var/datum/church_requisition/requisition = new requisition_type
-			if(!istext(requisition.id) || !length(requisition.id) || !istext(requisition.name) || !length(requisition.name) || !istext(requisition.category) || !categories[requisition.category] || !isnum(requisition.cost) || requisition.cost <= 0 || !ispath(requisition.item_type, /obj/item) || (requisition.required_upgrade && (!istext(requisition.required_upgrade) || !undivided.upgrades[requisition.required_upgrade])) || new_catalog[requisition.id])
+			if(!istext(requisition.id) || !length(requisition.id) || !istext(requisition.name) || !length(requisition.name) || !istext(requisition.category) || !categories[requisition.category] || !isnum(requisition.cost) || requisition.cost <= 0 || !isnum(requisition.quantity) || requisition.quantity < 1 || requisition.quantity != round(requisition.quantity) || !ispath(requisition.item_type, /obj/item) || (requisition.required_upgrade && (!istext(requisition.required_upgrade) || !undivided.upgrades[requisition.required_upgrade])) || new_catalog[requisition.id])
 				CRASH("Invalid or duplicate church requisition: [requisition_type]")
 			new_catalog[requisition.id] = requisition
 		catalog = new_catalog
@@ -80,6 +80,7 @@
 			"name" = entry.name,
 			"category" = entry.category,
 			"cost" = entry.cost,
+			"quantity" = entry.quantity,
 			"requirement" = required.name,
 			"unlocked" = GLOB.church_devotion.has_undivided_upgrade(category.required_upgrade) && (!entry.required_upgrade || GLOB.church_devotion.has_undivided_upgrade(entry.required_upgrade)),
 		))
@@ -124,21 +125,27 @@
 		return FALSE
 	var/turf/destination = pick(destinations)
 	var/item_type = entry.item_type
-	var/obj/item/delivery = new item_type(destination)
-	if(QDELETED(delivery) || delivery.loc != destination)
-		if(!QDELETED(delivery))
-			qdel(delivery)
-		GLOB.church_favor.add(cost, "GRENZELHOFT - REQUISITION REFUND")
-		to_chat(user, span_warning("The requisition could not be delivered. Divine favor has been refunded."))
-		return FALSE
-	ADD_TRAIT(delivery, TRAIT_CHURCH_IMPORTED, TRAIT_GENERIC)
+	var/list/deliveries = list()
+	for(var/i in 1 to entry.quantity)
+		var/obj/item/delivery = new item_type(destination)
+		if(QDELETED(delivery) || delivery.loc != destination)
+			if(!QDELETED(delivery))
+				qdel(delivery)
+			for(var/obj/item/spawned in deliveries)
+				qdel(spawned)
+			GLOB.church_favor.add(cost, "GRENZELHOFT - REQUISITION REFUND")
+			to_chat(user, span_warning("The requisition could not be delivered. Divine favor has been refunded."))
+			return FALSE
+		ADD_TRAIT(delivery, TRAIT_CHURCH_IMPORTED, TRAIT_GENERIC)
+		deliveries += delivery
+	var/delivery_name = entry.quantity > 1 ? "[entry.name] (x[entry.quantity])" : entry.name
 	GLOB.church_favor.requisition_history.Insert(1, list(list(
 		"id" = length(GLOB.church_favor.requisition_history) + 1,
 		"buyer" = user.name,
-		"item" = entry.name,
+		"item" = delivery_name,
 		"cost" = cost,
 		"day" = max(1, GLOB.dayspassed),
 		"time" = station_time_timestamp("hh:mm"),
 	)))
-	to_chat(user, span_notice("[entry.name] has been delivered to the Church's import area."))
+	to_chat(user, span_notice("[delivery_name] has been delivered to the Church's import area."))
 	return TRUE

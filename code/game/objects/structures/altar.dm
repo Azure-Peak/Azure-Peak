@@ -22,47 +22,37 @@ GLOBAL_LIST_EMPTY(church_altars)
 	var/list/sorted_offerings = list()
 	var/total_favor_per_minute = ALTAR_BASE_FAVOR_PER_MINUTE
 	var/total_offering_value = 0
-	var/last_favor_update
-	var/pending_favor = 0
 
-/// Like BMtreasury: wakes once a minute, but only credits altar favor every 6 minutes.
 SUBSYSTEM_DEF(church_altar)
 	name = "Church Altar"
-	wait = 60 SECONDS
+	wait = ALTAR_FAVOR_PROCESS_INTERVAL
 	priority = FIRE_PRIORITY_WATER_LEVEL
-	var/next_favor_credit = 0
+	flags = SS_POST_FIRE_TIMING
+	var/next_favor_credit
+
+/datum/controller/subsystem/church_altar/Initialize(timeofday)
+	. = ..()
+	next_favor_credit = world.time + ALTAR_FAVOR_PROCESS_INTERVAL
 
 /datum/controller/subsystem/church_altar/fire()
 	if(world.time < next_favor_credit)
 		return
 	next_favor_credit = world.time + ALTAR_FAVOR_PROCESS_INTERVAL
-	GLOB.church_favor.settle_altars()
+	for(var/obj/structure/altar/altar as anything in GLOB.church_altars)
+		GLOB.church_favor.earn(altar.total_favor_per_minute * (ALTAR_FAVOR_PROCESS_INTERVAL / (1 MINUTES)), "UNDIVIDED - ALTAR")
 
 /obj/structure/altar/Initialize(mapload)
 	. = ..()
-	last_favor_update = world.time
 	GLOB.church_altars += src
 	update_devotion_icon()
 
 /obj/structure/altar/Destroy()
-	accrue_favor(world.time, TRUE)
 	GLOB.church_altars -= src
 	var/turf/destination = get_turf(src)
 	if(destination)
 		for(var/obj/item/offering as anything in offering_values.Copy())
 			offering.forceMove(destination)
 	return ..()
-
-/// Bank the elapsed time at the current rate before it changes, so partial intervals count.
-/// Banked favor is only credited to the church (and logged) when credit is TRUE.
-/obj/structure/altar/proc/accrue_favor(now, credit = FALSE)
-	var/elapsed = max(0, now - last_favor_update)
-	last_favor_update = now
-	if(elapsed)
-		pending_favor += total_favor_per_minute * elapsed / (1 MINUTES)
-	if(credit && pending_favor > 0)
-		GLOB.church_favor.earn(pending_favor, "UNDIVIDED - ALTAR")
-		pending_favor = 0
 
 /obj/structure/altar/proc/update_devotion_icon()
 	switch(GLOB.church_devotion.selected_path?.id)
@@ -119,7 +109,6 @@ SUBSYSTEM_DEF(church_altar)
 	. = ..()
 	if(!(gone in offering_values))
 		return
-	accrue_favor(world.time)
 	total_offering_value -= offering_values[gone]
 	offering_values -= gone
 	offering_icons -= gone
@@ -130,12 +119,12 @@ SUBSYSTEM_DEF(church_altar)
 
 /obj/structure/altar/get_mechanics_examine(mob/user)
 	. = ..()
-	. += span_info("The altar passively generates divine favor. Valuables placed upon the altar increase favor generation based on their worth.")
+	. += span_info("The altar passively generates divine favor. Offerings increase the rate at which divine favor is gained based on their value.")
 	. += span_info("Additional favor can be earned through hosting sermons, feeding the hungry blessed food, blessing crops, performing successful sunblessed revivals, giving the permanently deceased a proper burial, communing with the Pestran heartbeast, taking good care of pomegranate trees, and capturing bounties at the church's Castifico.")
 	. += span_info("Faithful who donate to the altar receive the Ten's blessing and peace of mind.")
 	. += span_info("The gods will frown upon tennites who steal from the altar.")
 	. += span_info("In the absence of a living Bishop, the church can also use the altar to elect a Vicar to temporarily assume leadership of the clergy.")
-	. += span_info("The Bishop or Vicar may permanently choose a path of devotion and spend divine favor on upgrades for the church in line with their chosen path.")
+	. += span_info("The Bishop or Vicar may choose a path of devotion and spend divine favor on upgrades for the church in line with their chosen path.")
 
 /obj/structure/altar/proc/is_decorated_weapon(obj/item/offering)
 	// Cache the accepted types so recipe subtypes are only scanned once.
@@ -181,7 +170,6 @@ SUBSYSTEM_DEF(church_altar)
 	var/previously_donated = HAS_TRAIT(offering, TRAIT_ALTAR_DONATED)
 	ADD_TRAIT(offering, TRAIT_ALTAR_DONATED, TRAIT_GENERIC)
 
-	accrue_favor(world.time)
 	offering_values[offering] = value
 	var/icon/preview = getFlatIcon(offering, SOUTH, no_anim = TRUE)
 	offering_icons[offering] = icon2base64(preview)

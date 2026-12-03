@@ -51,11 +51,6 @@ GLOBAL_DATUM_INIT(church_favor, /datum/church_favor, new)
 		return 1.2
 	return 1
 
-/// Credit elapsed altar production at the current rate before a multiplier changes.
-/datum/church_favor/proc/settle_altars()
-	for(var/obj/structure/altar/altar as anything in GLOB.church_altars)
-		altar.accrue_favor(world.time, TRUE)
-
 /// Spend favor only when the church can afford it. Returns whether the transaction succeeded.
 /datum/church_favor/proc/spend(amount)
 	if(!isnum(amount) || amount < 0 || amount > favor)

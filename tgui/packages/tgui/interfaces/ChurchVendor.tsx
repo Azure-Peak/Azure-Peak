@@ -21,6 +21,7 @@ type Requisition = {
   name: string;
   category: string;
   cost: number;
+  quantity: number;
   requirement: string;
   unlocked: boolean;
 };
@@ -156,7 +157,9 @@ export const ChurchVendor = () => {
                           </div>
                           <div style={{ color: INK_SOFT }}>
                             {item.unlocked
-                              ? `${item.cost} divine favor`
+                              ? item.quantity > 1
+                                ? `${item.quantity} per order · ${item.cost} divine favor`
+                                : `${item.cost} divine favor`
                               : `Requires ${item.requirement}`}
                           </div>
                         </div>

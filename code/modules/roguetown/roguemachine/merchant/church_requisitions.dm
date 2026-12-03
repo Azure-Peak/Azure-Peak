@@ -49,4 +49,5 @@
 	var/cost
 	var/required_upgrade
 	var/item_type
+	var/quantity = 1
 

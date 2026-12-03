@@ -2,28 +2,28 @@
 	id = "holysee_shield"
 	name = "Decablessed Shield"
 	category = "weapons"
-	cost = 50
+	cost = 40
 	item_type = /obj/item/rogueweapon/shield/tower/holysee
 
 /datum/church_requisition/gwstrap
 	id = "gwstrap"
 	name = "Greatweapon Strap"
 	category = "weapons"
-	cost = 30
+	cost = 20
 	item_type = /obj/item/rogueweapon/scabbard/gwstrap
 
 /datum/church_requisition/scabbard
 	id = "scabbard"
 	name = "Scabbard"
 	category = "weapons"
-	cost = 30
+	cost = 20
 	item_type = /obj/item/rogueweapon/scabbard/sword
 
 /datum/church_requisition/sheath
 	id = "sheath"
 	name = "Sheath"
 	category = "weapons"
-	cost = 30
+	cost = 20
 	item_type = /obj/item/rogueweapon/scabbard/sheath
 
 /datum/church_requisition/steel_dagger

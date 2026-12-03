@@ -1,3 +1,10 @@
+/datum/church_requisition/undervestments
+	id = "undervestments"
+	name = "Undervestments"
+	category = "garments"
+	cost = 10
+	item_type = /obj/item/clothing/suit/roguetown/shirt/undershirt/priest
+
 /datum/church_requisition/undividedcloak
 	id = "undividedcloakblue"
 	name = "Undivided Cloak"
@@ -7,7 +14,7 @@
 
 /datum/church_requisition/undividedcloakwhite
 	id = "undividedcloakwhite"
-	name = "Undivided Cloak (White)"
+	name = "Undivided Devotee Cloak"
 	category = "garments"
 	cost = 10
 	item_type = /obj/item/clothing/cloak/undividedcleric
