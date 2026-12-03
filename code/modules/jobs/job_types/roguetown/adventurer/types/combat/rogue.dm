@@ -138,6 +138,7 @@
 			if("Beltpack + Padded Mask")
 				cloak = /obj/item/storage/backpack/rogue/satchel/beltpack
 				mask = /obj/item/clothing/mask/rogue/facemask/padded
+				head = /obj/item/clothing/head/roguetown/roguehood/black
 
 /datum/advclass/rogue/bard
 	name = "Bard"
