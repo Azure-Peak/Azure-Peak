@@ -38,6 +38,7 @@
 	subclass_choices = list(
 		/datum/class_choice/maestro_instrument,
 		/datum/class_choice/maestro_genre,
+		/datum/class_choice/cantrip/maestro,
 	)
 
 /datum/outfit/job/roguetown/wretch/maestro/pre_equip(mob/living/carbon/human/H)
@@ -150,4 +151,3 @@
 			D.grant_miracles(H, cleric_tier = CLERIC_T1, passive_gain = CLERIC_REGEN_WEAK, devotion_limit = CLERIC_REQ_1)
 		if("Cipher")
 			H.mind.setup_mage_aspects(list("mastery" = FALSE, "major" = 0, "minor" = 1, "utilities" = 8))
-			grant_poke_spell(H)

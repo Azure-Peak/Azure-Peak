@@ -12,3 +12,6 @@
 
 /datum/class_choice/implement/grand
 	tier = "grand"
+
+/datum/class_choice/implement/witch
+	requires = list("Witch Type" = "Old Magick")

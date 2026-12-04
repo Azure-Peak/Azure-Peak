@@ -184,8 +184,12 @@
 /// Asks the advclass's choices plus any extra questions in one modal, applies the choices and returns all answers.
 /datum/outfit/proc/ask_class_choices(mob/living/carbon/human/H, list/extra_questions, list/extra_defaults, list/extra_validators, list/extra_descriptions, list/extra_option_descriptions)
 	var/list/choices = list()
+	var/list/given_choices = list()
 	for(var/datum/class_choice/choice as anything in advclass?.subclass_choices)
 		if(!choice.given_met(given_class_answers))
+			continue
+		if(choice.name in given_class_answers)
+			given_choices += choice
 			continue
 		var/list/options = choice.get_options(H)
 		if(length(options))
@@ -219,7 +223,9 @@
 	for(var/question in extra_option_descriptions)
 		option_descriptions[question] = extra_option_descriptions[question]
 	wanted_bounty?.add_questions(questions, requires, descriptions, option_descriptions)
-	var/list/answers = tgui_input_choices(H, length(choices) ? "Choose your equipment." : null, advclass?.name || name, questions, requires, defaults, validators, descriptions, option_descriptions)
+	var/list/answers
+	if(length(questions))
+		answers = tgui_input_choices(H, length(choices) ? "Choose your equipment." : null, advclass?.name || name, questions, requires, defaults, validators, descriptions, option_descriptions)
 	class_answers = given_class_answers ? given_class_answers.Copy() : list()
 	if(answers)
 		for(var/question in answers)
@@ -228,8 +234,8 @@
 		for(var/datum/class_choice/choice as anything in choices)
 			if(choice.requires_met(class_answers))
 				class_answers[choice.name] = choices[choice][1]
-	for(var/datum/class_choice/choice as anything in choices)
-		if(choice.name in class_answers)
+	for(var/datum/class_choice/choice as anything in advclass?.subclass_choices)
+		if(((choice in choices) || (choice in given_choices)) && (choice.name in class_answers))
 			choice.apply(H, src, class_answers[choice.name])
 	if(name_role && answers)
 		H.apply_chosen_name(UNLINT(html_decode(answers["Name"])), name_role)
