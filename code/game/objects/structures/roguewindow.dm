@@ -293,6 +293,11 @@
 		pickchance += perbonus
 		pickchance = clamp(pickchance, 1, 75)
 
+		if(ishuman(user))
+			var/mob/living/carbon/human/H = user
+			message_admins("[H.real_name]([key_name(user)]) is attempting to pry open [src.name] at X:[src.x] Y:[src.y] Z:[src.z] in area: [get_area(src)] [ADMIN_JMP(src)]")
+			log_admin("[H.real_name]([key_name(user)]) is attempting to pry open [src.name] at X:[src.x] Y:[src.y] Z:[src.z] in area: [get_area(src)]")
+
 		to_chat(user, span_notice("I start trying to pry the window open..."))
 		while(!QDELETED(P) && (lockprogress < locktreshold))
 			if(!do_after(L, picktime, target = src))
@@ -307,6 +312,7 @@
 					to_chat(L, "<span class='deadsay'>The window opens.</span>")
 					if(ishuman(L))
 						var/mob/living/carbon/human/H = L
+						message_admins("[H.real_name]([key_name(user)]) successfully pried open [src.name] at X:[src.x] Y:[src.y] Z:[src.z] in area: [get_area(src)] [ADMIN_JMP(src)]")
 						log_admin("[H.real_name]([key_name(L)]) Pried open [src.name] at X:[src.x] Y:[src.y] Z:[src.z] in area: [get_area(src)]")
 						record_featured_stat(FEATURED_STATS_CRIMINALS, L)
 						var/obj/effect/track/structure/new_track = SStracks.get_track(/obj/effect/track/structure, get_turf(src))
