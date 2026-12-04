@@ -16,6 +16,7 @@ SUBSYSTEM_DEF(job)
 	var/list/level_order = list(JP_HIGH,JP_MEDIUM,JP_LOW)
 
 	var/list/roll_outcomes = list()
+	var/list/readyup_bonus_claimed = list()
 
 /datum/controller/subsystem/job/Initialize(timeofday)
 	SSmapping.HACK_LoadMapConfig()
@@ -373,6 +374,15 @@ SUBSYSTEM_DEF(job)
 			prefs.roll_tokens = 0
 			prefs.save_preferences()
 			to_chat(prefs.parent, span_notice("My roll tokens were spent winning my roll."))
+
+/datum/controller/subsystem/job/proc/claim_readyup_bonus(ckey, latejoin)
+	if(latejoin)
+		if(readyup_bonus_claimed[ckey])
+			return FALSE
+		if(!(roll_outcomes[ckey] & ROLL_OUTCOME_LOST))
+			return FALSE
+	readyup_bonus_claimed[ckey] = TRUE
+	return TRUE
 
 
 //This proc is called before the level loop of DivideOccupations() and will try to select a head, ignoring ALL non-head preferences for every level until
