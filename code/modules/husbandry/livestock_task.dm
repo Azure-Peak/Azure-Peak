@@ -71,6 +71,7 @@ GLOBAL_LIST_INIT(livestock_tasks, init_subtypes_w_path_keys(/datum/livestock_tas
 		var/mob/living/simple_animal/sibling = new adult.type(adult.loc)
 		sibling.gender = adult.gender
 		sibling.tame = adult.tame
+		sibling.inherit_friends(adult)
 		var/datum/component/domestic_animal/sibling_animal = sibling.GetComponent(/datum/component/domestic_animal)
 		if(sibling_animal)
 			sibling_animal.tried_joining = TRUE

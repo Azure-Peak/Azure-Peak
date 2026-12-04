@@ -80,10 +80,26 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	RegisterSignal(parent, COMSIG_PARENT_ATTACKBY, PROC_REF(on_attackby))
 	RegisterSignal(parent, COMSIG_LIVING_HEALTH_UPDATE, PROC_REF(on_health_update))
 	RegisterSignal(parent, COMSIG_LIVING_DEATH, PROC_REF(on_death))
+	parent.AddElement(/datum/element/relay_attackers)
+	RegisterSignal(parent, COMSIG_ATOM_WAS_ATTACKED, PROC_REF(on_attacked))
 
 /datum/component/domestic_animal/UnregisterFromParent()
 	REMOVE_TRAIT(parent, TRAIT_DOMESTIC_ANIMAL, TRAIT_GENERIC)
-	UnregisterSignal(parent, list(COMSIG_LIVING_LIFE, COMSIG_PARENT_EXAMINE, COMSIG_PARENT_ATTACKBY, COMSIG_LIVING_HEALTH_UPDATE, COMSIG_LIVING_DEATH))
+	UnregisterSignal(parent, list(COMSIG_LIVING_LIFE, COMSIG_PARENT_EXAMINE, COMSIG_PARENT_ATTACKBY, COMSIG_LIVING_HEALTH_UPDATE, COMSIG_LIVING_DEATH, COMSIG_ATOM_WAS_ATTACKED))
+
+/datum/component/domestic_animal/proc/on_attacked(mob/living/simple_animal/victim, atom/attacker)
+	SIGNAL_HANDLER
+	if(!isliving(attacker) || victim.is_animal_friend(attacker))
+		return
+	for(var/mob/living/simple_animal/defender in oview(LIVESTOCK_DEFEND_RANGE, victim))
+		if(defender.stat || defender.client || defender.gender != MALE || defender.adult_growth)
+			continue
+		if(defender == attacker || defender.is_animal_friend(attacker))
+			continue
+		var/datum/component/domestic_animal/other = defender.GetComponent(/datum/component/domestic_animal)
+		if(other?.profile.population_type != profile.population_type)
+			continue
+		defender.ai_controller?.insert_blackboard_key_lazylist(BB_BASIC_MOB_RETALIATE_LIST, attacker)
 
 /datum/component/domestic_animal/proc/on_attackby(datum/source, obj/item/item, mob/user, params)
 	SIGNAL_HANDLER
@@ -605,6 +621,7 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	var/mob/living/simple_animal/other_pawn = other.parent
 	var/damage_taken = other_pawn.maxHealth - other_pawn.health
 	GLOB.livestock_counts[profile.population_type] += other.count
+	pawn.inherit_friends(other_pawn)
 	count += other.count
 	food_unit += other.food_unit
 	fattened_count += other.fattened_count
@@ -703,6 +720,7 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	var/mob/living/simple_animal/member = new pawn.type(drop_turf)
 	member.gender = pawn.gender
 	member.adult_growth = pawn.adult_growth
+	member.inherit_friends(pawn)
 	if(look)
 		member.icon_living = look[1]
 		member.icon_state = look[1]

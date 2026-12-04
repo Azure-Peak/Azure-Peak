@@ -889,7 +889,30 @@
 	if(!target)
 		return
 	var/childspawn = pickweight(childtype)
-	return new childspawn(target)
+	var/mob/living/simple_animal/child = new childspawn(target)
+	child.inherit_friends(src)
+	return child
+
+/mob/living/simple_animal/proc/animal_friends()
+	return null
+
+/mob/living/simple_animal/hostile/animal_friends()
+	return friends
+
+/mob/living/simple_animal/proc/is_animal_friend(mob/who)
+	var/list/known = animal_friends()
+	return known && (who in known)
+
+/mob/living/simple_animal/proc/add_animal_friend(mob/who)
+	return
+
+/mob/living/simple_animal/hostile/add_animal_friend(mob/who)
+	friends |= who
+
+/mob/living/simple_animal/proc/inherit_friends(mob/living/simple_animal/from)
+	var/list/known = from?.animal_friends()
+	for(var/mob/friend as anything in known)
+		add_animal_friend(friend)
 
 /mob/living/simple_animal/proc/grow_up()
 	if(!adult_growth || !isturf(loc))
@@ -897,6 +920,7 @@
 	var/mob/living/simple_animal/adult = new adult_growth(loc)
 	if(tame)
 		adult.tame = TRUE
+	adult.inherit_friends(src)
 	qdel(src)
 	return adult
 

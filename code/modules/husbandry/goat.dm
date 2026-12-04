@@ -224,7 +224,7 @@
 	remains_type = /obj/effect/decal/remains/cow
 
 	//new ai, old ai off
-	ai_controller = /datum/ai_controller/generic
+	ai_controller = /datum/ai_controller/generic/retaliate
 	move_base_delay = MOVEMENT_DELAY_SLOW
 
 /mob/living/simple_animal/hostile/retaliate/rogue/goatmale/tame

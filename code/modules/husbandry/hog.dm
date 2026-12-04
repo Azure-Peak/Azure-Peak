@@ -126,6 +126,7 @@
 	icon_dead = "piggie_dead"
 	icon_gib = "piggie_dead"
 	gender = MALE
+	ai_controller = /datum/ai_controller/generic/swine/hog
 	mob_biotypes = MOB_ORGANIC|MOB_BEAST
 	emote_see = list("eyes the surroundings.", "flicks its ears.")
 	speak_chance = 1
@@ -197,6 +198,7 @@
 	return ..()
 
 /mob/living/simple_animal/hostile/retaliate/rogue/swine/hog/piglet
+	ai_controller = /datum/ai_controller/generic/swine
 	botched_butcher_results = null
 	butcher_results = list(/obj/item/natural/bone = 1)
 	perfect_butcher_results = null

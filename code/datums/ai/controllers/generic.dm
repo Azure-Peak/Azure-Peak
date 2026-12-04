@@ -32,11 +32,26 @@
 		/datum/ai_planning_subtree/simple_self_recovery/genericanimal,
 	)
 
+/datum/ai_controller/generic/swine/hog
+	planning_subtrees = list(
+		/datum/ai_planning_subtree/target_retaliate,
+		/datum/ai_planning_subtree/basic_melee_attack_subtree,
+
+		/datum/ai_planning_subtree/find_food,
+		/datum/ai_planning_subtree/eat_food/farm_animals,
+
+		/datum/ai_planning_subtree/find_dead_bodies,
+		/datum/ai_planning_subtree/eat_dead_body,
+
+		/datum/ai_planning_subtree/simple_self_recovery/genericanimal,
+	)
+
 /datum/ai_controller/generic/goat
 	can_climb_structures = TRUE //goats are renowned mountaineers
 
 	planning_subtrees = list(
 		/datum/ai_planning_subtree/target_retaliate,
+		/datum/ai_planning_subtree/basic_melee_attack_subtree,
 
 		/datum/ai_planning_subtree/find_food,
 		/datum/ai_planning_subtree/eat_food/farm_animals,
