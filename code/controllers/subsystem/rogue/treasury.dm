@@ -97,8 +97,8 @@ SUBSYSTEM_DEF(treasury)
 	var/fined_today_day = -1
 
 /datum/controller/subsystem/treasury/Initialize(mapload)
-	var/roundstart_pop = get_active_player_count()
-	var/seed = CROWN_PURSE_SEED_BASE + rand(500, 1500) + (roundstart_pop * CROWN_PURSE_SEED_PER_PLAYER)
+	var/seed = CROWN_PURSE_SEED_BASE + rand(800, 1200)
+	SSticker.OnRoundstart(CALLBACK(src, PROC_REF(seed_treasury)))
 	init_chart_of_accounts()
 	discretionary_fund = new("Treasury", null, seed, CURRENCY_MAMMON)
 	discretionary_fund.ledger_book = LEDGER_BOOK_CROWN
@@ -122,6 +122,17 @@ SUBSYSTEM_DEF(treasury)
 			stockpile_by_trade_good[D.trade_good_id] = D
 	revalue_stockpile_inventory(opening = TRUE)
 	return ..()
+
+/datum/controller/subsystem/treasury/proc/seed_treasury()
+	var/bonus = mammon_round(get_active_player_count() * CROWN_PURSE_SEED_PER_PLAYER)
+	if(!discretionary_fund || bonus <= 0)
+		return
+	discretionary_fund.balance = mammon_round(discretionary_fund.balance + bonus)
+	post_ledger_entry("opening", "Opening balance (households)", list(
+		list(discretionary_fund.get_cash_account(), bonus, 0),
+		list(ledger_acct(discretionary_fund.ledger_book, LEDGER_KEY_CAPITAL), 0, bonus),
+	), null, discretionary_fund)
+	record_round_statistic(STATS_STARTING_TREASURY, bonus)
 
 /datum/controller/subsystem/treasury/proc/royal_subsidy_remaining(mob/user)
 	return max(0, mammon_round(ROYAL_SUBSIDY_DAILY_ALLOWANCE - (royal_subsidy_spent["\ref[user]"] || 0)))

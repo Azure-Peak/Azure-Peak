@@ -1,4 +1,0 @@
-author: "KatTheFox"
-delete-after: True
-changes:
-  - bugfix: "Arc mode swapping altmodes can now turn arc mode off, not just on. This means wyrmfire works properly again, mostly."

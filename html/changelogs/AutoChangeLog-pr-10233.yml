@@ -1,5 +1,0 @@
-author: "radarseas"
-delete-after: True
-changes:
-  - bugfix: "Psytomb entry monks can actually cast now"
-  - balance: "Psytomb entry monks have no starves anymore or melee-caster AI to fix them making a hundred footstep noises while casting or breaking stuff. The Naledian monks inside that cast and teleport are unchanged."
