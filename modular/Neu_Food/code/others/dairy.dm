@@ -45,7 +45,7 @@
 			reagents.remove_reagent(/datum/reagent/consumable/milk/salted, MILK_PER_BUTTER)
 			new /obj/item/reagent_containers/food/snacks/butter(drop_location())
 		return
-	if(istype(I, /obj/item/natural/cloth) && reagents.has_reagent(/datum/reagent/consumable/milk/salted, MILK_PER_FRESH_CHEESE))
+	if((istype(I, /obj/item/natural/cloth) || istype(I, /obj/item/natural/bundle/cloth)) && reagents.has_reagent(/datum/reagent/consumable/milk/salted, MILK_PER_FRESH_CHEESE))
 		user.visible_message(span_info("[user] strains fresh cheese..."))
 		while(reagents.has_reagent(/datum/reagent/consumable/milk/salted, MILK_PER_FRESH_CHEESE))
 			playsound(src, pick('sound/foley/waterwash (1).ogg','sound/foley/waterwash (2).ogg'), 100, FALSE)
@@ -133,21 +133,39 @@
 
 
 /*	............	Making cheese wheel	................ */
+/obj/item/natural/proc/start_cheese_wheel(obj/item/I, mob/living/user)
+	if(!isturf(loc) || !has_table_surface(loc))
+		to_chat(user, span_warning("You need to put [src] on a table to work on it."))
+		return
+	user.visible_message(span_info("[user] starts packing the cloth with fresh cheese..."))
+	playsound(get_turf(user), 'sound/foley/dropsound/food_drop.ogg', 30, TRUE, -1)
+	if(!do_after(user,3 SECONDS, target = src))
+		return
+	if(QDELETED(I) || !isturf(loc))
+		return
+	add_sleep_experience(user, /datum/skill/craft/cooking, user.STAINT)
+	var/obj/item/reagent_containers/food/snacks/rogue/foodbase/cheesewheel/wheel = new(loc)
+	qdel(I)
+	INVOKE_ASYNC(wheel, TYPE_PROC_REF(/obj/item/reagent_containers/food/snacks/rogue/foodbase/cheesewheel, pack_nearby), user)
+	spend_cheesecloth()
+
+/obj/item/natural/proc/spend_cheesecloth()
+	qdel(src)
+
+/obj/item/natural/bundle/cloth/spend_cheesecloth()
+	use(1)
+
 /obj/item/natural/cloth/attackby(obj/item/I, mob/living/user, params)
-	var/found_table = has_table_surface(loc)
 	if(istype(I, /obj/item/reagent_containers/food/snacks/rogue/cheese))
-		if(isturf(loc)&& (found_table))
-			user.visible_message(span_info("[user] starts packing the cloth with fresh cheese..."))
-			playsound(get_turf(user), 'sound/foley/dropsound/food_drop.ogg', 30, TRUE, -1)
-			if(do_after(user,3 SECONDS, target = src))
-				add_sleep_experience(user, /datum/skill/craft/cooking, user.STAINT)
-				new /obj/item/reagent_containers/food/snacks/rogue/foodbase/cheesewheel(loc)
-				qdel(I)
-				qdel(src)
-			return
-		else
-			to_chat(user, span_warning("You need to put [src] on a table to work on it."))
+		start_cheese_wheel(I, user)
+		return
 	..()
+
+/obj/item/natural/bundle/cloth/attackby(obj/item/W, mob/living/user)
+	if(istype(W, /obj/item/reagent_containers/food/snacks/rogue/cheese) && stacktype == /obj/item/natural/cloth)
+		start_cheese_wheel(W, user)
+		return
+	return ..()
 
 /obj/item/reagent_containers/food/snacks/rogue/foodbase/cheesewheel
 	cuisine = CUISINE_OTAVAIS|CUISINE_NORTHERN|CUISINE_ETRUSCAN
@@ -167,27 +185,42 @@
 		if(isturf(loc) && found_table)
 			if(process_step == 4)
 				return
-			playsound(get_turf(user), 'sound/foley/dropsound/food_drop.ogg', 30, TRUE, -1)
-			if(do_after(user, short_cooktime, target = src))
-				add_sleep_experience(user, /datum/skill/craft/cooking, user.STAINT)
-				process_step++
-				qdel(I)
-				switch(process_step)
-					if(2)
-						icon_state = "cheesewheel_2"
-						desc = "You'll need two more servings of fresh cheese to finish it."
-					if(3)
-						icon_state = "cheesewheel_3"
-						desc = "You'll need only one more serving of fresh cheese to finish it."
-					if(4)
-						name = "maturing cheese wheel"
-						icon_state = "cheesewheel_end"
-						desc = "Slowly solidifying, best left alone a bit longer."
-						addtimer(CALLBACK(src, mature_proc), 5 MINUTES)
+			if(add_cheese(I, user))
+				pack_nearby(user)
 		else
 			to_chat(user, span_warning("You need to put [src] on a table to work on it."))
 	else
 		return ..()
+
+/obj/item/reagent_containers/food/snacks/rogue/foodbase/cheesewheel/proc/add_cheese(obj/item/I, mob/living/user)
+	playsound(get_turf(user), 'sound/foley/dropsound/food_drop.ogg', 30, TRUE, -1)
+	if(!do_after(user, short_cooktime, target = src))
+		return FALSE
+	if(QDELETED(I) || process_step >= 4)
+		return FALSE
+	add_sleep_experience(user, /datum/skill/craft/cooking, user.STAINT)
+	process_step++
+	qdel(I)
+	switch(process_step)
+		if(2)
+			icon_state = "cheesewheel_2"
+			desc = "You'll need two more servings of fresh cheese to finish it."
+		if(3)
+			icon_state = "cheesewheel_3"
+			desc = "You'll need only one more serving of fresh cheese to finish it."
+		if(4)
+			name = "maturing cheese wheel"
+			icon_state = "cheesewheel_end"
+			desc = "Slowly solidifying, best left alone a bit longer."
+			addtimer(CALLBACK(src, mature_proc), 5 MINUTES)
+	return TRUE
+
+/obj/item/reagent_containers/food/snacks/rogue/foodbase/cheesewheel/proc/pack_nearby(mob/living/user)
+	update_cooktime(user)
+	while(process_step < 4 && isturf(loc))
+		var/obj/item/reagent_containers/food/snacks/rogue/cheese/cheese = locate() in loc
+		if(!cheese || !add_cheese(cheese, user))
+			break
 
 /obj/item/reagent_containers/food/snacks/rogue/foodbase/cheesewheel/proc/maturing_done()
 	playsound(src.loc, 'modular/Neu_Food/sound/rustle2.ogg', 100, TRUE, -1)
@@ -217,6 +250,7 @@
 /obj/item/reagent_containers/food/snacks/rogue/cheese/get_mechanics_examine(mob/user)
 	. = ..()
 	. += span_info("Left-click a piece of cloth with the fresh cheese to begin packing it together. For the best results, ensure the piece of cloth is placed atop a table beforehand.")
+	. += span_info("A bundle of cloth works as well. Fresh cheese lying on the same table is packed in without further clicks.")
 	. += span_info("Repeating this process until four clumps of fresh cheese are used will result in a tied-together package. This package will eventually blossom into a cheese wheel, once enough time has passed.")
 
 /obj/item/reagent_containers/food/snacks/rogue/cheddar

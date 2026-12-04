@@ -154,24 +154,21 @@
 	trade_good_id = TRADE_GOOD_EGG
 	category = "Animal"
 
-/datum/roguestock/stockpile/butter
-	market_target = MARKET_TARGET_MODEST
+/datum/roguestock/stockpile/butter	market_target = MARKET_TARGET_STANDARD
 	name = "Butter"
 	desc = "The product of milk and salt."
 	item_type = /obj/item/reagent_containers/food/snacks/butter
 	trade_good_id = TRADE_GOOD_BUTTER
 	category = "Animal"
 
-/datum/roguestock/stockpile/cheese
-	market_target = MARKET_TARGET_MODEST
+/datum/roguestock/stockpile/cheese	market_target = MARKET_TARGET_STANDARD
 	name = "Cheese Wheel"
 	desc = "The product of milk and salt."
 	item_type = /obj/item/reagent_containers/food/snacks/rogue/cheddar
 	trade_good_id = TRADE_GOOD_CHEESE
 	category = "Animal"
 
-/datum/roguestock/stockpile/fresh_cheese
-	market_target = MARKET_TARGET_MODEST
+/datum/roguestock/stockpile/fresh_cheese	market_target = MARKET_TARGET_STANDARD
 	name = "Fresh Cheese"
 	desc = "The product of milk and salt."
 	item_type = /obj/item/reagent_containers/food/snacks/rogue/cheese
