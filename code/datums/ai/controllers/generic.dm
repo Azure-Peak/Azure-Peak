@@ -4,12 +4,13 @@
 	ai_movement = /datum/ai_movement/hybrid_pathing
 
 	blackboard = list(
-		BB_TARGETTING_DATUM = new /datum/targetting_datum/basic()
-
+		BB_TARGETTING_DATUM = new /datum/targetting_datum/basic(),
+		BB_FLEE_TARGETTING_DATUM = new /datum/targetting_datum/basic(),
 	)
 
 	planning_subtrees = list(
-		/datum/ai_planning_subtree/find_nearest_thing_which_attacked_me_to_flee,
+		/datum/ai_planning_subtree/target_retaliate/to_flee,
+		/datum/ai_planning_subtree/flee_target/from_flee_key/retaliation/cornered,
 
 		/datum/ai_planning_subtree/find_food,
 		/datum/ai_planning_subtree/eat_food/farm_animals,
@@ -21,7 +22,8 @@
 
 /datum/ai_controller/generic/swine
 	planning_subtrees = list(
-		/datum/ai_planning_subtree/find_nearest_thing_which_attacked_me_to_flee,
+		/datum/ai_planning_subtree/target_retaliate/to_flee,
+		/datum/ai_planning_subtree/flee_target/from_flee_key/retaliation/cornered,
 
 		/datum/ai_planning_subtree/find_food,
 		/datum/ai_planning_subtree/eat_food/farm_animals,
@@ -85,7 +87,7 @@
 
 	planning_subtrees = list(
 		/datum/ai_planning_subtree/target_retaliate/to_flee,
-		/datum/ai_planning_subtree/flee_target/from_flee_key/retaliation,
+		/datum/ai_planning_subtree/flee_target/from_flee_key/retaliation/cornered,
 
 		/datum/ai_planning_subtree/find_food,
 		/datum/ai_planning_subtree/eat_food/farm_animals,

@@ -78,6 +78,7 @@
 #define BB_BASIC_MOB_FLEE_TARGET "BB_basic_flee_target"
 #define BB_BASIC_MOB_FLEE_TARGET_HIDING_LOCATION "BB_basic_flee_target_hiding_location"
 #define BB_FLEE_TARGETTING_DATUM "flee_targetting_datum"
+#define BB_LIVESTOCK_CORNERED_UNTIL "BB_livestock_cornered_until"
 
 #define BB_FUTURE_MOVEMENT_PATH "BB_future_path"
 #define BB_RESISTING "BB_resisting"
