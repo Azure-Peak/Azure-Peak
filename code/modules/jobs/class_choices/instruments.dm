@@ -14,3 +14,6 @@
 		"Drum" = /obj/item/rogue/instrument/drum,
 		"Shamisen" = /obj/item/rogue/instrument/shamisen,
 	)
+
+/datum/class_choice/instrument/psyaltrist
+	desc = "TAKE UP PSYDON'S SOLEMNITY."

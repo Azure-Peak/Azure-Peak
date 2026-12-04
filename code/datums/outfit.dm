@@ -577,7 +577,7 @@
 		H.dna.species.skin_tone_wording = wording
 		player.prefs.virtue_origin.job_origin = TRUE
 		player.prefs.virtue_origin.last_origin = origin_memory
-		player.prefs.virtue_origin.apply_to_human(H)
+		apply_virtue(H, player.prefs.virtue_origin, VIRTUE_SOURCE_JOB)
 		if(length(player.prefs.virtue_origin.added_languages))
 			for(var/L in player.prefs.virtue_origin.added_languages)
 				H.grant_language(L)
