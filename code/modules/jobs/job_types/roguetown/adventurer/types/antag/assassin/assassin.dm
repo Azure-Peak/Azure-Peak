@@ -52,10 +52,14 @@
 
 	vice_restrictions = list(/datum/charflaw/hunted, /datum/charflaw/targeted, /datum/charflaw/wanted)
 
+/datum/outfit/job/roguetown/assassin/pre_equip(mob/living/carbon/human/H)
+	..()
+	if(H.mind)
+		wanted_bounty = new /datum/wanted_bounty/bandit(H)
+
 /datum/outfit/job/roguetown/assassin/post_equip(mob/living/carbon/human/H)
 	..()
 	if(H.mind)
 		var/datum/antagonist/new_antag = new /datum/antagonist/assassin()
 		H.mind.add_antag_datum(new_antag)
 		H.grant_language(/datum/language/thievescant)
-		bandit_select_bounty(H)

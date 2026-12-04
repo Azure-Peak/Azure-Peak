@@ -30,6 +30,18 @@
 	if(clean_name in GLOB.chosen_names)
 		return "The name is taken."
 
+/proc/chosen_name_change_error(current_name, new_name)
+	if(new_name == current_name)
+		return null
+	return chosen_name_error(new_name)
+
+/mob/living/carbon/human/proc/apply_chosen_name(new_name, name_role)
+	var/old_name = real_name
+	begin_rename()
+	if(new_name && new_name != old_name)
+		real_name = reject_bad_name(new_name)
+	register_chosen_name(old_name, name_role)
+
 /mob/living/carbon/human/proc/register_chosen_name(old_name, input)
 	GLOB.chosen_names -= old_name
 	GLOB.chosen_names += real_name

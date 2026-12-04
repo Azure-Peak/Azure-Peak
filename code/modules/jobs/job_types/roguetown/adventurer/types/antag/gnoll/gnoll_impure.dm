@@ -6,6 +6,9 @@
 	reset_stats = TRUE
 
 	category_tags = list(CTAG_GNOLL_IMPURE)
+	subclass_choices = list(
+		/datum/class_choice/gnoll_pelt,
+	)
 	outfit = /datum/outfit/job/roguetown/gnoll_impure
 	traits_applied = list(TRAIT_DODGEEXPERT, TRAIT_UNLYCKERABLE, TRAIT_NOWW, TRAIT_UNCONVERTIBLE) // Surely this won't be broken.
 	reset_stats = TRUE
@@ -45,12 +48,7 @@
 
 /datum/outfit/job/roguetown/gnoll_impure/proc/don_pelt(mob/living/carbon/human/H)
 	if(H.mind)
-		var/pelts = list("firepelt", "rotpelt", "whitepelt", "bloodpelt", "nightpelt", "darkpelt")
-		var/pelt_choice = tgui_input_list(H, "Choose your pelt.", "SPILL THEIR ENTRAILS.", pelts)
 		H.set_blindness(0)
-		H.icon_state = "[pelt_choice]"
-		H.dna?.species?.custom_base_icon = "[pelt_choice]"
-		H.regenerate_icons()
 		H.AddSpell(new /obj/effect/proc_holder/spell/self/claws/gnoll)
 		H.set_patron(/datum/patron/inhumen/graggar)
 

@@ -149,6 +149,7 @@
 	var/list/class_answers
 	var/list/given_class_answers
 	var/datum/wanted_bounty/wanted_bounty
+	var/name_role
 
 /**
 	* Called at the start of the equip proc
@@ -191,8 +192,15 @@
 			choices[choice] = options
 	var/list/questions = list()
 	var/list/requires = list()
+	var/list/defaults = extra_defaults ? extra_defaults.Copy() : list()
+	var/list/validators = extra_validators ? extra_validators.Copy() : list()
 	var/list/descriptions = list()
 	var/list/option_descriptions = list()
+	if(name_role)
+		questions["Name"] = MAX_NAME_LEN
+		defaults["Name"] = H.real_name
+		validators["Name"] = CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(chosen_name_change_error), H.real_name)
+		descriptions["Name"] = "What should your [name_role] name be?"
 	for(var/question in extra_questions)
 		questions[question] = extra_questions[question]
 	for(var/datum/class_choice/choice as anything in choices)
@@ -211,7 +219,7 @@
 	for(var/question in extra_option_descriptions)
 		option_descriptions[question] = extra_option_descriptions[question]
 	wanted_bounty?.add_questions(questions, requires, descriptions, option_descriptions)
-	var/list/answers = tgui_input_choices(H, length(choices) ? "Choose your equipment." : null, advclass?.name || name, questions, requires, extra_defaults, extra_validators, descriptions, option_descriptions)
+	var/list/answers = tgui_input_choices(H, length(choices) ? "Choose your equipment." : null, advclass?.name || name, questions, requires, defaults, validators, descriptions, option_descriptions)
 	class_answers = given_class_answers ? given_class_answers.Copy() : list()
 	if(answers)
 		for(var/question in answers)
@@ -223,6 +231,8 @@
 	for(var/datum/class_choice/choice as anything in choices)
 		if(choice.name in class_answers)
 			choice.apply(H, src, class_answers[choice.name])
+	if(name_role && answers)
+		H.apply_chosen_name(UNLINT(html_decode(answers["Name"])), name_role)
 	wanted_bounty?.apply(H, class_answers)
 	return class_answers
 
@@ -240,7 +250,7 @@
 		var/datum/charflaw/forlorne/forlorne_vice = H.get_flaw(/datum/charflaw/forlorne)
 		forlorne_vice?.send_away(H)
 	pre_equip(H, visualsOnly)
-	if(!visualsOnly && (length(advclass?.subclass_choices) || wanted_bounty) && isnull(class_answers))
+	if(!visualsOnly && (length(advclass?.subclass_choices) || wanted_bounty || name_role) && isnull(class_answers))
 		ask_class_choices(H)
 
 	//Start with uniform,suit,backpack for additional slots

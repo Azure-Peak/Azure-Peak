@@ -49,9 +49,14 @@
 			return
 		H.ambushable = FALSE
 
+/datum/outfit/job/roguetown/bandit
+	name_role = "BANDIT"
+
 /datum/outfit/job/roguetown/bandit/pre_equip(mob/living/carbon/human/H)
 	. = ..()
 	add_verb(H, /mob/proc/haltyell_exhausting)
+	if(H.mind)
+		wanted_bounty = new /datum/wanted_bounty/bandit(H)
 
 /datum/outfit/job/roguetown/bandit/post_equip(mob/living/carbon/human/H)
 	..()
@@ -59,9 +64,3 @@
 		var/datum/antagonist/new_antag = new /datum/antagonist/bandit()
 		H.mind.add_antag_datum(new_antag)
 		H.grant_language(/datum/language/thievescant)
-		addtimer(CALLBACK(H, TYPE_PROC_REF(/mob/living/carbon/human, choose_name_popup), "BANDIT"), 5 SECONDS)
-		bandit_select_bounty(H)
-
-/proc/bandit_select_bounty(mob/living/carbon/human/H)
-	var/datum/wanted_bounty/bounty = new /datum/wanted_bounty/bandit(H)
-	bounty.ask(H)

@@ -53,7 +53,7 @@
 		questions.Insert(1, "Name")
 		questions["Name"] = MAX_NAME_LEN
 		defaults["Name"] = current_name
-		validators["Name"] = CALLBACK(src, PROC_REF(name_error))
+		validators["Name"] = CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(chosen_name_change_error), current_name)
 	if(with_body)
 		questions["Pronouns"] = GLOB.pronouns_list
 		questions["Body Type"] = body_types
@@ -63,20 +63,11 @@
 	for(var/question in current)
 		defaults[question] = current[question]
 
-/datum/skeleton_features/proc/name_error(new_name)
-	if(new_name == current_name)
-		return null
-	return chosen_name_error(new_name)
-
 /datum/skeleton_features/proc/apply(mob/living/carbon/human/H, list/answers)
 	if(!answers || QDELETED(H))
 		return
-	var/new_name = UNLINT(html_decode(answers["Name"]))
-	if(name_role && new_name && new_name != current_name)
-		var/old_name = H.real_name
-		H.begin_rename()
-		H.real_name = reject_bad_name(new_name)
-		H.register_chosen_name(old_name, name_role)
+	if(name_role)
+		H.apply_chosen_name(UNLINT(html_decode(answers["Name"])), name_role)
 	if(with_body && ("Body Type" in answers))
 		H.pronouns = answers["Pronouns"]
 		H.gender = body_types[answers["Body Type"]]
