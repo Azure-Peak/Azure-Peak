@@ -78,7 +78,7 @@
 
 	bearer_verb = verb_to_bearer
 	I.become_hearing_sensitive()
-	spirit.set_resting(TRUE, TRUE)
+	spirit.update_cone()
 	add_verb(spirit.client, /client/proc/possessed_item_possess)
 
 // undo the possession, clean ourselves up
