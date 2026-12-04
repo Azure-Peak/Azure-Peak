@@ -164,6 +164,7 @@
 	gender = MALE
 	egg_type = null
 	icon_prefix = "rooster"
+	ai_controller = /datum/ai_controller/generic/retaliate
 	emote_see = list("pecks at the ground.", "puffs up his chest.")
 
 

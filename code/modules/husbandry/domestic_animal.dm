@@ -187,7 +187,7 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	var/was_herd = count > 1
 	var/herd_name = pawn.name
 	var/list/chargers = list(pawn)
-	while(count > 1)
+	while(count > 1 && length(chargers) <= LIVESTOCK_CHARGE_SPLIT_MAX)
 		var/mob/living/simple_animal/single = split_one()
 		if(!single)
 			break
