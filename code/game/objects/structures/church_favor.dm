@@ -17,19 +17,23 @@ GLOBAL_DATUM_INIT(church_favor, /datum/church_favor, new)
 		record_gain(amount, source)
 	return TRUE
 
-/// Repeated gains are bundled together in the log.
+/// Repeated gains are bundled before calculating the heartbeast generation bonus.
 /datum/church_favor/proc/earn(amount, source = "???", repetitions = 1)
 	if(!isnum(amount) || amount <= 0 || !isnum(repetitions) || repetitions < 1 || repetitions != round(repetitions))
 		return FALSE
-	var/bonus = amount * (generation_multiplier() - 1)
-	for(var/i in 1 to repetitions)
-		add(amount, source, FALSE)
-		if(bonus > 0)
-			add(bonus, "PESTRA - HEARTBEAST BONUS", FALSE)
-	if(round(amount) >= 1)
-		record_gain(amount * repetitions, source)
-	if(bonus > 0 && round(bonus) >= 1)
-		record_gain(bonus * repetitions, "PESTRA - HEARTBEAST BONUS")
+	var/total = amount * repetitions
+	var/bonus = total * (generation_multiplier() - 1)
+	var/previous_favor = favor
+	add(total, source, FALSE)
+	var/credited_base = favor - previous_favor
+	previous_favor = favor
+	if(bonus > 0)
+		add(bonus, "PESTRA - HEARTBEAST BONUS", FALSE)
+	var/credited_bonus = favor - previous_favor
+	if(credited_base > 0)
+		record_gain(credited_base, source)
+	if(credited_bonus > 0)
+		record_gain(credited_bonus, "PESTRA - HEARTBEAST BONUS")
 	return TRUE
 
 /datum/church_favor/proc/record_gain(amount, source)
