@@ -193,7 +193,7 @@
 #define FOGBEAST_FATTENED_BONUS_FAT 2
 
 #define BEESPIDER_MAX_FOOD_UNIT 4
-#define BEESPIDER_MAX_HERD_SIZE 4
+#define BEESPIDER_MAX_HERD_SIZE 6
 #define BEESPIDER_MAX_POPULATION 20
 #define BEESPIDER_DIET list(/obj/item/reagent_containers/food/snacks/rogue/meat, /obj/item/reagent_containers/food/snacks/rogue/meat_rotten, /obj/item/organ, /obj/item/bodypart, /obj/item/alch/viscera, /obj/item/natural/worms)
 #define BEESPIDER_GROW_FOOD 2
