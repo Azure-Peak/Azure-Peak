@@ -978,7 +978,7 @@
 	pixel_y = -4
 	},
 /obj/structure/roguewindow{
-	max_integrity = 1500;
+	max_integrity = 800;
 	name = "reinforced window"
 	},
 /turf/open/floor/rogue/concrete,
@@ -37397,10 +37397,6 @@
 	},
 /turf/open/floor/carpet/royalblack,
 /area/rogue/indoors/town/physician)
-"goW" = (
-/obj/structure/bars,
-/turf/open/floor/rogue/rooftop/green/west,
-/area/rogue/outdoors/town/roofs)
 "gpb" = (
 /mob/living/simple_animal/hostile/retaliate/rogue/voiddragon/no_loot{
 	health = 10000;
@@ -39805,10 +39801,6 @@
 	},
 /turf/open/floor/rogue/churchbrick,
 /area/rogue/under/cave/scarymaze)
-"gKK" = (
-/obj/structure/bars,
-/turf/open/transparent/openspace,
-/area/rogue/outdoors/town/roofs)
 "gKM" = (
 /obj/structure/mineral_door/wood/towner/generic,
 /turf/open/floor/rogue/cobble,
@@ -56548,10 +56540,6 @@
 	},
 /turf/open/floor/rogue/hexstone,
 /area/rogue/under/cavewet/bogcaves/north)
-"jBh" = (
-/obj/structure/bars,
-/turf/open/floor/rogue/rooftop/green,
-/area/rogue/outdoors/town/roofs)
 "jBl" = (
 /obj/structure/table/wood/poor,
 /turf/open/floor/rogue/dirt/road,
@@ -87233,10 +87221,6 @@
 	},
 /turf/open/floor/rogue/churchrough,
 /area/rogue/indoors/town/church/chapel)
-"oFU" = (
-/obj/structure/bars,
-/turf/open/floor/rogue/rooftop/green/east,
-/area/rogue/outdoors/town/roofs)
 "oFY" = (
 /mob/living/simple_animal/hostile/rogue/dragger,
 /turf/open/floor/rogue/dirt,
@@ -110903,7 +110887,7 @@
 /area/rogue/outdoors/town)
 "syN" = (
 /obj/structure/roguewindow{
-	max_integrity = 1500;
+	max_integrity = 800;
 	name = "reinforced window"
 	},
 /turf/open/floor/rogue/concrete,
@@ -406191,7 +406175,7 @@ aUO
 qeY
 bsh
 bGf
-syN
+xoY
 pBO
 cSs
 xRT
@@ -406643,7 +406627,7 @@ aUO
 qeY
 bsh
 bGf
-syN
+xoY
 qfH
 hCk
 xRT
@@ -407095,7 +407079,7 @@ aUO
 qeY
 bsh
 bGf
-syN
+xoY
 pBO
 cSs
 xRT
@@ -410278,7 +410262,7 @@ cFj
 cFj
 ekQ
 gmC
-goW
+sqx
 bGf
 bGf
 bGf
@@ -410730,7 +410714,7 @@ vqq
 vqq
 fhu
 bGf
-goW
+sqx
 bGf
 bGf
 bGf
@@ -411182,7 +411166,7 @@ fPF
 fPF
 icR
 wuH
-jBh
+sqx
 bGf
 bGf
 bGf
@@ -411634,7 +411618,7 @@ jND
 fPF
 spv
 tgt
-jBh
+sqx
 bGf
 bGf
 bGf
@@ -412086,7 +412070,7 @@ fPF
 jND
 tUx
 aeL
-jBh
+sqx
 bGf
 bGf
 bGf
@@ -412538,7 +412522,7 @@ fPF
 rsD
 tUx
 rgE
-oFU
+sqx
 bGf
 bGf
 bGf
@@ -412990,7 +412974,7 @@ vqq
 vqq
 ajf
 wQN
-oFU
+sqx
 bGf
 bGf
 bGf
@@ -413435,14 +413419,14 @@ gTY
 ptt
 ptt
 cQe
-oFU
-oFU
-oFU
-oFU
-oFU
-oFU
-oFU
-joS
+sqx
+sqx
+sqx
+sqx
+sqx
+sqx
+sqx
+sqx
 bGf
 bGf
 bGf
@@ -525539,7 +525523,7 @@ gTY
 cQe
 bGf
 bGf
-gKK
+bGf
 mPZ
 pmE
 pmE
@@ -525991,7 +525975,7 @@ bGf
 bGf
 bGf
 bGf
-gKK
+bGf
 bGf
 bGf
 bGf
@@ -526443,7 +526427,7 @@ bGf
 bGf
 bGf
 bGf
-gKK
+bGf
 bGf
 bGf
 bGf
@@ -526895,7 +526879,7 @@ bGf
 bGf
 bGf
 bGf
-gKK
+bGf
 bGf
 bGf
 bGf
@@ -527347,7 +527331,7 @@ bGf
 bGf
 bGf
 bGf
-gKK
+bGf
 bGf
 bGf
 bGf
@@ -527799,7 +527783,7 @@ bGf
 bGf
 bGf
 bGf
-gKK
+bGf
 bGf
 bGf
 bGf
@@ -528251,7 +528235,7 @@ bGf
 bGf
 bGf
 bGf
-gKK
+bGf
 bGf
 bGf
 bGf
@@ -528696,14 +528680,14 @@ gTY
 ptt
 ptt
 cQe
-gKK
-gKK
-gKK
-gKK
-gKK
-gKK
-gKK
-joS
+bGf
+bGf
+bGf
+bGf
+bGf
+bGf
+bGf
+bGf
 bGf
 bGf
 bGf
