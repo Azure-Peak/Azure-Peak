@@ -22,7 +22,7 @@
 
 /datum/church_requisition/leech
 	id = "leech"
-	name = "Leech"
+	name = "Leeches"
 	category = "medical"
 	cost = 10
 	quantity = 3
