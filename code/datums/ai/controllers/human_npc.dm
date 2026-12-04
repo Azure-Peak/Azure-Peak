@@ -38,6 +38,7 @@
 		/datum/ai_planning_subtree/tree_climb,
 		/datum/ai_planning_subtree/tree_descend,
 		/datum/ai_planning_subtree/aggro_find_target,
+		/datum/ai_planning_subtree/sprint_burst,
 		/datum/ai_planning_subtree/stamina_disengage,
 		/datum/ai_planning_subtree/attack_obstacle_in_path,
 		/datum/ai_planning_subtree/leap_attack,
@@ -91,7 +92,17 @@
 	var/mob/living/living_pawn = pawn
 	qdel(living_pawn.GetComponent(/datum/component/ai_inventory_manager))
 	qdel(living_pawn.GetComponent(/datum/component/ranged_evade))
+	stop_sprint("lost the body")
+	end_overshoot("lost the body")
 	return ..()
+
+/datum/ai_controller/human_npc/on_pawn_attacked(mob/living/source, atom/attacker, damage)
+	. = ..()
+	if(attacker == source || !isliving(attacker) || get_dist(source, attacker) <= 1)
+		return
+	blackboard["bb_last_ranged_hit_time"] = world.time
+	if(blackboard["bb_last_ranged_attacker"] != attacker)
+		set_blackboard_key("bb_last_ranged_attacker", attacker)
 
 /datum/ai_controller/human_npc/can_move()
 	. = ..()
@@ -131,6 +142,7 @@
 		/datum/ai_planning_subtree/tree_descend,
 		/datum/ai_planning_subtree/aggro_find_target,
 		/datum/ai_planning_subtree/spell_rotation,
+		/datum/ai_planning_subtree/sprint_burst,
 		/datum/ai_planning_subtree/stamina_disengage,
 		/datum/ai_planning_subtree/attack_obstacle_in_path,
 		/datum/ai_planning_subtree/leap_attack,
@@ -267,6 +279,7 @@
 		/datum/ai_planning_subtree/aggro_find_target,
 		/datum/ai_planning_subtree/attack_obstacle_in_path,
 		/datum/ai_planning_subtree/spell_rotation,
+		/datum/ai_planning_subtree/sprint_burst,
 		/datum/ai_planning_subtree/stamina_disengage,
 		/datum/ai_planning_subtree/leap_attack,
 		/datum/ai_planning_subtree/basic_melee_attack_subtree/human_npc,

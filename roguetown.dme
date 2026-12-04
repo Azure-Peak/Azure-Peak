@@ -760,6 +760,7 @@
 #include "code\datums\ai\subtrees\simple_melee_subtree.dm"
 #include "code\datums\ai\subtrees\spacing.dm"
 #include "code\datums\ai\subtrees\spell_rotation.dm"
+#include "code\datums\ai\subtrees\sprint_burst.dm"
 #include "code\datums\ai\subtrees\stamina_disengage.dm"
 #include "code\datums\ai\subtrees\targeted_ability_use.dm"
 #include "code\datums\ai\subtrees\timed_travel.dm"

@@ -174,7 +174,7 @@
 	var/datum/ai_controller/controller = source.ai_controller
 	controller.set_blackboard_key(BB_EVADE_SHOOTER, shooter)
 	controller.set_blackboard_key(BB_EVADE_UNTIL, world.time + windup + RANGED_EVADE_WINDOW_MARGIN)
-	if(!prob(RANGED_EVADE_JUKE_CHANCE / reaction_mult))
+	if(!reaction_mult || !prob(RANGED_EVADE_JUKE_CHANCE / reaction_mult))
 		AI_THINK(source, "EVADE: saw [shooter]'s windup ([windup * 0.1]s), charging on")
 		return
 	var/juke_in = max(reaction_time(source), windup + rand(-RANGED_EVADE_JUKE_TIMING_ERROR, RANGED_EVADE_JUKE_TIMING_ERROR))
@@ -273,7 +273,9 @@
 /datum/component/ranged_evade/proc/windup_bark(mob/living/shooter)
 	var/datum/action/cooldown/spell/spell = shooter.channeling_spell
 	if(!spell)
-		return NPC_BARK_SAW_ARCHER
+		if(istype(shooter.get_active_held_item(), /obj/item/gun) || istype(shooter.get_inactive_held_item(), /obj/item/gun))
+			return NPC_BARK_SAW_ARCHER
+		return NPC_BARK_SAW_CASTER
 	if(ispath(spell.associated_skill, /datum/skill/magic/holy))
 		return NPC_BARK_SAW_PRIEST
 	return NPC_BARK_SAW_CASTER
