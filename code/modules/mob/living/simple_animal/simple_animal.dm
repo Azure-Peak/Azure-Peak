@@ -909,6 +909,12 @@
 /mob/living/simple_animal/hostile/add_animal_friend(mob/who)
 	friends |= who
 
+/mob/living/simple_animal/proc/remove_animal_friend(mob/who)
+	return
+
+/mob/living/simple_animal/hostile/remove_animal_friend(mob/who)
+	friends -= who
+
 /mob/living/simple_animal/proc/inherit_friends(mob/living/simple_animal/from)
 	var/list/known = from?.animal_friends()
 	for(var/mob/friend as anything in known)

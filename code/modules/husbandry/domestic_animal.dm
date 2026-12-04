@@ -35,6 +35,12 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	var/list/pet_progress
 	var/list/pets_needed
 	var/list/next_pet
+	var/list/betrayals
+	var/list/betrayal_forgiven_at
+	var/herd_attack_delay = 1
+	var/scattered_until = 0
+	var/next_regroup = 0
+	var/next_alarm = 0
 	var/base_name
 	var/base_plural
 	var/losing_animals = FALSE
@@ -117,17 +123,98 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 
 /datum/component/domestic_animal/proc/on_attacked(mob/living/simple_animal/victim, atom/attacker)
 	SIGNAL_HANDLER
-	if(!isliving(attacker) || victim.is_animal_friend(attacker))
+	if(!isliving(attacker))
 		return
+	var/broke_trust = FALSE
+	if(victim.is_animal_friend(attacker))
+		if(!betrayed_by(attacker))
+			return
+		broke_trust = TRUE
+		victim.ai_controller?.insert_blackboard_key_lazylist(BB_BASIC_MOB_RETALIATE_LIST, attacker)
+	if(defends_herd())
+		INVOKE_ASYNC(src, PROC_REF(charge), attacker)
+	else if(world.time >= next_alarm)
+		next_alarm = world.time + LIVESTOCK_ALARM_COOLDOWN
+		victim.visible_message(span_warning("The [victim.name] cries out in alarm!"))
 	for(var/mob/living/simple_animal/defender in oview(LIVESTOCK_DEFEND_RANGE, victim))
-		if(defender.stat || defender.client || defender.gender != MALE || defender.adult_growth)
-			continue
-		if(defender == attacker || defender.is_animal_friend(attacker))
+		if(defender == attacker)
 			continue
 		var/datum/component/domestic_animal/other = defender.GetComponent(/datum/component/domestic_animal)
-		if(other?.profile.population_type != profile.population_type)
+		if(!other || other.profile.population_type != profile.population_type)
 			continue
-		defender.ai_controller?.insert_blackboard_key_lazylist(BB_BASIC_MOB_RETALIATE_LIST, attacker)
+		if(broke_trust)
+			other.forget_friend(attacker)
+		if(defender.is_animal_friend(attacker) || !other.defends_herd())
+			continue
+		INVOKE_ASYNC(other, PROC_REF(charge), attacker)
+
+/datum/component/domestic_animal/proc/betrayed_by(mob/living/attacker)
+	var/mob/living/simple_animal/pawn = parent
+	var/key = REF(attacker)
+	var/hits = 1
+	if(world.time < LAZYACCESS(betrayal_forgiven_at, key))
+		hits += LAZYACCESS(betrayals, key)
+	LAZYSET(betrayal_forgiven_at, key, world.time + LIVESTOCK_ATTACK_FORGIVEN_AFTER)
+	if(hits < LIVESTOCK_ATTACKS_TO_BREAK_TRUST)
+		LAZYSET(betrayals, key, hits)
+		to_chat(attacker, span_warning("The [pawn.name] shies away from me."))
+		return FALSE
+	forget_friend(attacker)
+	to_chat(attacker, span_warning("The [pawn.name] no longer trusts me."))
+	return TRUE
+
+/datum/component/domestic_animal/proc/forget_friend(mob/living/who)
+	var/mob/living/simple_animal/pawn = parent
+	var/key = REF(who)
+	pawn.remove_animal_friend(who)
+	LAZYREMOVE(betrayals, key)
+	LAZYREMOVE(betrayal_forgiven_at, key)
+	LAZYREMOVE(pet_progress, key)
+	LAZYREMOVE(pets_needed, key)
+
+/datum/component/domestic_animal/proc/defends_herd()
+	var/mob/living/simple_animal/pawn = parent
+	if(pawn.stat || pawn.client || pawn.gender != MALE || pawn.adult_growth || !pawn.ai_controller)
+		return FALSE
+	return !!(locate(/datum/ai_planning_subtree/basic_melee_attack_subtree) in pawn.ai_controller.planning_subtrees)
+
+/datum/component/domestic_animal/proc/charge(mob/living/attacker)
+	var/mob/living/simple_animal/pawn = parent
+	if(QDELETED(pawn) || QDELETED(attacker) || pawn.stat)
+		return
+	var/announce = world.time >= next_alarm
+	next_alarm = world.time + LIVESTOCK_ALARM_COOLDOWN
+	var/was_herd = count > 1
+	var/herd_name = pawn.name
+	var/list/chargers = list(pawn)
+	while(count > 1)
+		var/mob/living/simple_animal/single = split_one()
+		if(!single)
+			break
+		chargers += single
+	for(var/mob/living/simple_animal/charger as anything in chargers)
+		charger.ai_controller?.insert_blackboard_key_lazylist(BB_BASIC_MOB_RETALIATE_LIST, attacker)
+		var/datum/component/domestic_animal/animal = charger.GetComponent(/datum/component/domestic_animal)
+		if(!animal)
+			continue
+		animal.next_alarm = next_alarm
+		if(was_herd || animal.scattered_until)
+			animal.scattered_until = world.time + LIVESTOCK_REGROUP_GIVE_UP
+			animal.next_regroup = world.time + LIVESTOCK_REGROUP_DELAY
+	if(was_herd)
+		pawn.visible_message(span_danger("The [herd_name] splits up and charges [attacker]!"))
+	else if(announce)
+		pawn.visible_message(span_danger("The [herd_name] charges [attacker]!"))
+
+/datum/component/domestic_animal/proc/regroup()
+	var/mob/living/simple_animal/pawn = parent
+	if(world.time > scattered_until || count >= profile.max_herd_size)
+		scattered_until = 0
+		return
+	next_regroup = world.time + LIVESTOCK_REGROUP_RETRY
+	if(pawn.ai_controller?.has_aggro())
+		return
+	addtimer(CALLBACK(src, PROC_REF(join_nearby_herd), LIVESTOCK_REGROUP_RANGE), 1)
 
 /datum/component/domestic_animal/proc/on_attackby(datum/source, obj/item/item, mob/user, params)
 	SIGNAL_HANDLER
@@ -296,6 +383,11 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 		. += span_info("Left click it with a bucket to milk it.")
 	if(grows_fleece())
 		. += span_info("Shear it with scissors on the Snip intent.")
+	. += span_info("Petting an animal several time will befriend them, making them unlikely to attack you.")
+	. += span_info("Attacking a befriended animal repeatedly will break its trust.")
+	. += span_info("Attacking animals will result in nearby male aggressively attacking you.")
+	if(profile.max_herd_size > 1)
+		. += span_info("A herd attacks faster the larger it is.")
 	. += span_info("Slaughter it with a knife's Butcher intent, at [LIVESTOCK_SLAUGHTER_MIN_SKILL_NAME] Butchering or better.")
 
 /datum/component/domestic_animal/proc/set_up_diet()
@@ -412,6 +504,8 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	if(!tried_joining && isturf(pawn.loc))
 		tried_joining = TRUE
 		addtimer(CALLBACK(src, PROC_REF(join_nearby_herd)), 1)
+	if(scattered_until && world.time >= next_regroup)
+		regroup()
 	process_task()
 	if(!QDELETED(src) && !QDELETED(parent))
 		process_breeding()
@@ -621,11 +715,11 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 		if(other && can_gather_with(other))
 			. += other
 
-/datum/component/domestic_animal/proc/join_nearby_herd()
+/datum/component/domestic_animal/proc/join_nearby_herd(join_range = LIVESTOCK_HERD_JOIN_RANGE)
 	if(QDELETED(parent))
 		return
 	var/datum/component/domestic_animal/best
-	for(var/mob/living/simple_animal/other_pawn in view(LIVESTOCK_HERD_JOIN_RANGE, parent))
+	for(var/mob/living/simple_animal/other_pawn in view(join_range, parent))
 		var/datum/component/domestic_animal/other = other_pawn.GetComponent(/datum/component/domestic_animal)
 		if(!other || !other.can_lead_herd() || !other.can_gather_with(src))
 			continue
@@ -683,6 +777,9 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	fleece = min(fleece, max_fleece())
 	pawn.maxHealth = initial(pawn.maxHealth) * count
 	pawn.updatehealth()
+	var/attack_delay = 1 / (1 + LIVESTOCK_HERD_ATTACK_SPEED_PER_DOUBLING * log(2, count))
+	pawn.next_move_modifier *= attack_delay / herd_attack_delay
+	herd_attack_delay = attack_delay
 	if(udder)
 		udder.reagents.maximum_volume = LIVESTOCK_UDDER_VOLUME * count
 	if(count > 1)
