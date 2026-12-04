@@ -44,7 +44,7 @@ GLOBAL_LIST_INIT(livestock_tasks, init_subtypes_w_path_keys(/datum/livestock_tas
 		var/remaining = cost - have
 		if(remaining <= 0)
 			return null
-		return "[animal.they_verb("need")] [remaining] more handful[remaining == 1 ? "" : "s"] of feed to [lowertext(name)] ([have]/[cost])."
+		return "[animal.they_verb("need")] [remaining] more handful[remaining == 1 ? "" : "s"] of feed to [LOWER_TEXT(name)] ([have]/[cost])."
 	var/time_left = animal.task_ends_at - world.time
 	if(time_left <= 0)
 		return "[animal.theyre()] [doing_text]."
