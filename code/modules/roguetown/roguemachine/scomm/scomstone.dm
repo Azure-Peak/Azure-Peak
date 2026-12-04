@@ -42,6 +42,7 @@
 /obj/item/scomstone/get_mechanics_examine(mob/user)
 	. = ..()
 	if(istype(src, /obj/item/scomstone/church))
+		. += span_info("Rings of Communion can only send messages within town areas.")
 		. += span_info("Right-click the ring to send a message to other Rings of Communion. Middle-click it to mute or unmute it.")
 		return
 	. += span_info("Most SCOMSTONEs function as handheld SCOMs. The only exception are HOUNDSTONES, which have access to an exclusive SCOMline for the Keep's royalty and guards.")
@@ -249,11 +250,58 @@
 	name = "ring of communion"
 	icon_state = "ring_ruby" //Placeholder sprite. Currently not used anywhere else.
 	desc = "A lavish golden ring bearing sigils of the ten engraved upon the signet. The red gemstone embedded in the center glows faintly."
-	cooldown = 5 MINUTES
+	cooldown = 3 MINUTES
 	hearrange = 0
 	sellprice = 50
+	var/mob/ring_holder
+
+/obj/item/scomstone/church/equipped(mob/user, slot, initial = FALSE)
+	. = ..()
+	if(loc != user)
+		stop_tracking_holder()
+		return
+	if(ring_holder == user)
+		return
+	stop_tracking_holder()
+	ring_holder = user
+	RegisterSignal(ring_holder, COMSIG_MOVABLE_MOVED, PROC_REF(on_holder_moved))
+
+/obj/item/scomstone/church/dropped(mob/user, silent = FALSE)
+	stop_tracking_holder()
+	return ..()
+
+/obj/item/scomstone/church/Moved(atom/oldloc, direction, forced = FALSE)
+	. = ..()
+	if(ring_holder && loc != ring_holder)
+		stop_tracking_holder()
+
+/obj/item/scomstone/church/Destroy()
+	stop_tracking_holder()
+	return ..()
+
+/obj/item/scomstone/church/proc/stop_tracking_holder()
+	if(ring_holder)
+		UnregisterSignal(ring_holder, COMSIG_MOVABLE_MOVED)
+		ring_holder = null
+
+/obj/item/scomstone/church/proc/on_holder_moved(mob/source, atom/oldloc)
+	SIGNAL_HANDLER
+	var/area/old_area = get_area(oldloc)
+	var/area/new_area = get_area(source)
+	if(is_type_in_typecache(old_area, GLOB.roguetown_areas_typecache) && !is_type_in_typecache(new_area, GLOB.roguetown_areas_typecache))
+		to_chat(source, span_warning("[src] fizzles. It's conneciton is weak; and it can no longer transmit messages until you return to the city."))
+
+/obj/item/scomstone/church/proc/can_transmit_in_town(mob/user)
+	var/area/user_area = get_area(user)
+	var/area/ring_area = get_area(src)
+	if(is_type_in_typecache(user_area, GLOB.roguetown_areas_typecache) && is_type_in_typecache(ring_area, GLOB.roguetown_areas_typecache))
+		return TRUE
+	to_chat(user, span_warning("The ring buzzes weakly. It can only transmit messages within town areas."))
+	return FALSE
 
 /obj/item/scomstone/church/attack_right(mob/living/carbon/human/user)
+	if(!can_transmit_in_town(user))
+		return
 	if(on_cooldown)
 		to_chat(user, span_warning("The gemstone inside still radiates heat from its last transmission. It will cool in [get_cooldown_text()]."))
 		playsound(loc, 'sound/misc/machineno.ogg', 100, FALSE, -1)
@@ -262,6 +310,8 @@
 	visible_message(span_notice("[user] presses [user.p_their()] [src.name] against [user.p_their()] mouth."))
 	var/input_text = input(user, "Enter your message:", "Message") as text|null
 	if(!input_text || QDELETED(src) || !user.canUseTopic(src, BE_CLOSE))
+		return
+	if(!can_transmit_in_town(user))
 		return
 	if(on_cooldown)
 		to_chat(user, span_warning("The gemstone inside still radiates heat from its last transmission. It will cool in [get_cooldown_text()]."))

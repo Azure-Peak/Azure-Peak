@@ -520,7 +520,7 @@
 /obj/effect/proc_holder/spell/invoked/pomegranate
 	name = "Amaranth Sanctuary"
 	invocations = list("Eora, provide sanctuary for your beauty!")
-	desc = "Grow a pomegranate tree that when tended to grows Aurils with variety of effects. At maximum happiness, it earns the Church divine favor every five minutes. Additionally heals beautiful people and HEAVILY debuffs both STR and PER for everyone in visible range."
+	desc = "Grow a pomegranate tree that when tended to grows Aurils with variety of effects. If kept happy, it peridically earns the Church divine favor. Additionally heals beautiful people and HEAVILY debuffs both STR and PER for everyone in visible range."
 	sound = 'sound/magic/magnet.ogg'
 	req_items = list(/obj/item/clothing/neck/roguetown/psicross)
 	devotion_cost = 500
@@ -592,7 +592,7 @@
 	var/prune_count = 0
 	var/list/tree_offerings = list()
 	var/happiness_tier = 1
-	/// Start of the current five-minute interval at maximum happiness.
+	/// Start of the current five-minute interval at happiness tier 3 or higher.
 	var/favor_interval_start
 
 	/// Range of the aura
@@ -610,8 +610,6 @@
 /obj/structure/eoran_pomegranate_tree/proc/update_happiness_tier()
 	if(happiness >= 100)
 		happiness_tier = 4
-		if(isnull(favor_interval_start))
-			favor_interval_start = world.time
 	else if(happiness >= 75)
 		happiness_tier = 3
 	else if(happiness >= 50)
@@ -619,7 +617,9 @@
 	else
 		happiness_tier = 1
 
-	if(happiness < 100 && !isnull(favor_interval_start))
+	if(happiness_tier >= 3 && isnull(favor_interval_start))
+		favor_interval_start = world.time
+	else if(happiness_tier < 3 && !isnull(favor_interval_start))
 		accrue_favor()
 		favor_interval_start = null
 
