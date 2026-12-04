@@ -50,7 +50,7 @@
 /// From /mob/proc/get_status_tab_items(): (list/items)
 #define COMSIG_MOB_GET_STATUS_TAB_ITEMS "mob_get_status_tab_items"
 
-/// Tells a mob that a shooter it can see started winding up a ranged attack: (mob/living/shooter, windup, reaction_mult)
+/// Tells a mob that a shooter it can see started winding up a ranged attack: (mob/living/shooter, windup)
 #define COMSIG_LIVING_RANGED_WINDUP_SEEN "living_ranged_windup_seen"
 /// Tells a mob that a projectile was just fired at the turf it stands on: (obj/projectile/incoming)
 #define COMSIG_LIVING_PROJECTILE_INCOMING "living_projectile_incoming"
