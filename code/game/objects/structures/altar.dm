@@ -183,8 +183,8 @@ SUBSYSTEM_DEF(church_altar)
 	user.playsound_local(user, 'sound/misc/notice (2).ogg', 100, FALSE)
 
 	if(ishuman(user) && is_tennite(user) && !has_church_head_authority(user))
-		user.add_stress(/datum/stressevent/gave_altar_offering)
 		if(!previously_donated)
+			user.add_stress(/datum/stressevent/gave_altar_offering)
 			user.apply_status_effect(/datum/status_effect/buff/altar_divine_favor)
 		else
 			to_chat(user, span_notice("This offering has already been donated and cannot renew the Ten's blessing."))
