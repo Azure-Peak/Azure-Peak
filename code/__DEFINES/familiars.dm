@@ -84,7 +84,7 @@ GLOBAL_LIST_INIT(fae_familiars, list(
 	"Hollow Antlerling" = /mob/living/carbon/human/species/familiar/fae/hollow_antlerling,
 	"Ripplefox" = /mob/living/carbon/human/species/familiar/fae/ripplefox,
 	"Whisper Stoat" = /mob/living/carbon/human/species/familiar/fae/whisper_stoat,
-	"Starfield Zad" = /mob/living/carbon/human/species/familiar/fae/starfield_crow
+	"Starfield Zad" = /mob/living/carbon/human/species/familiar/fae/starfield_crow,
 ))
 
 GLOBAL_LIST_INIT(infernal_familiars, list(
@@ -99,11 +99,13 @@ GLOBAL_LIST_INIT(elemental_familiars, list(
 	"Warden" = /mob/living/carbon/human/species/familiar/elemental,
 	"Pondstone Toad" = /mob/living/carbon/human/species/familiar/elemental/pondstone_toad,
 	"Gravemoss Serpent" = /mob/living/carbon/human/species/familiar/elemental/gravemoss_serpent,
-	"Thornback Turtle" = /mob/living/carbon/human/species/familiar/elemental/thornback_turtle
+	"Thornback Turtle" = /mob/living/carbon/human/species/familiar/elemental/thornback_turtle,
+	"Brass Thrum" = /mob/living/carbon/human/species/familiar/elemental/brass_thrum,
+	"Gemspire Beetle" = /mob/living/carbon/human/species/familiar/elemental/gemspire_beetle,
 ))
 
 GLOBAL_LIST_INIT(void_familiars, list(
-	"Drakeling" = /mob/living/carbon/human/species/familiar/void
+	"Drakeling" = /mob/living/carbon/human/species/familiar/void,
 ))
 
 GLOBAL_LIST_INIT(planar_lists, list(
