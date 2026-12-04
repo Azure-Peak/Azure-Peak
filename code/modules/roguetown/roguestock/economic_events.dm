@@ -97,6 +97,50 @@
 	description = "A foreign fleet has docked with sugar, coffee and tea. Prices are down."
 	glut_goods = ECON_GOODS_CASH_CROPS
 
+/datum/economic_event/livestock
+	fish_crops = TRUE
+
+/datum/economic_event/livestock/cattle_murrain
+	name = "Cattle Murrain"
+	description = "A wasting sickness is killing Aavnic cattle herds. Meat is scarce."
+	shortage_goods = ECON_GOODS_BEEF
+
+/datum/economic_event/livestock/cattle_drive
+	name = "Cattle Drive"
+	description = "A drought had led to an early drive from Aavnr and Heartfelt. Beef is cheap."
+	glut_goods = ECON_GOODS_BEEF
+
+/datum/economic_event/livestock/butter_run
+	name = "Butter Run"
+	description = "Bakers across Azuria are buying up butter en masse to bake some strange buttery flaky bread. Butter is scarce."
+	shortage_goods = list(TRADE_GOOD_BUTTER)
+
+/datum/economic_event/livestock/dairy_surplus
+	name = "Dairy Surplus"
+	description = "A mild season has filled the Kingsfield dairies. Butter and cheese are cheap."
+	exclusive = list(ECON_EVENT_EXCLUSIVE_WEATHER)
+	glut_goods = ECON_GOODS_DAIRY
+
+/datum/economic_event/livestock/swine_fever
+	name = "Swine Fever"
+	description = "A fever is spreading through the swine of Rosawood. Pork is scarce."
+	shortage_goods = ECON_GOODS_PORK
+
+/datum/economic_event/livestock/fat_hog_season
+	name = "Fat Hog Season"
+	description = "An unusually abunddant masting season has fattened the hogs of Rosawood so much it is said they can't walk. Pork and fat are cheap."
+	glut_goods = list(TRADE_GOOD_PORK, TRADE_GOOD_FAT, TRADE_GOOD_TALLOW, TRADE_GOOD_SAUSAGE, TRADE_GOOD_SALUMOI)
+
+/datum/economic_event/livestock/fowl_sickness
+	name = "Fowl Sickness"
+	description = "A strange sickness are killing hens and roosters en masse. Poultry and eggs are scarce."
+	shortage_goods = ECON_GOODS_FOWL
+
+/datum/economic_event/livestock/clucking_season
+	name = "Clucking Season"
+	description = "Chickens are raucous across Azuria and laying many more eggs than usual. Eggs are cheap."
+	glut_goods = list(TRADE_GOOD_EGG)
+
 /datum/economic_event/primary
 
 /datum/economic_event/primary/daftsmarch_mine_collapse
@@ -214,22 +258,6 @@
 	name = "Clay Pit Collapse"
 	description = "Groundwater has caved in the Blackholt clay pits. Clay is scarce."
 	shortage_goods = list(TRADE_GOOD_CLAY)
-
-/datum/economic_event/tertiary/cattle_murrain
-	name = "Cattle Murrain"
-	description = "A wasting sickness is killing the Kingsfield and Heartfelt herds. Meat and dairy are scarce."
-	shortage_goods = list(TRADE_GOOD_MEAT, TRADE_GOOD_BUTTER, TRADE_GOOD_CHEESE, TRADE_GOOD_SAUSAGE)
-
-/datum/economic_event/tertiary/dairy_surplus
-	name = "Dairy Surplus"
-	description = "A mild season has filled the Kingsfield dairies. Butter and cheese are cheap."
-	exclusive = list(ECON_EVENT_EXCLUSIVE_WEATHER)
-	glut_goods = list(TRADE_GOOD_BUTTER, TRADE_GOOD_CHEESE)
-
-/datum/economic_event/tertiary/fat_hog_season
-	name = "Fat Hog Season"
-	description = "Unusually rich masting has fattened the hogs of Rosawood beyond compare. Pork and fat are cheap."
-	glut_goods = list(TRADE_GOOD_PORK, TRADE_GOOD_FAT, TRADE_GOOD_TALLOW, TRADE_GOOD_SAUSAGE, TRADE_GOOD_SALUMOI)
 
 /datum/economic_event/tertiary/hive_collapse
 	name = "Hive Collapse"

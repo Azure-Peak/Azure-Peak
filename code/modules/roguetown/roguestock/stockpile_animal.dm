@@ -163,7 +163,7 @@
 	category = "Animal"
 
 /datum/roguestock/stockpile/cheese
-	market_target = MARKET_TARGET_STANDARD
+	market_target = MARKET_TARGET_BULK
 	name = "Cheese Wheel"
 	desc = "The product of milk and salt."
 	item_type = /obj/item/reagent_containers/food/snacks/rogue/cheddar
