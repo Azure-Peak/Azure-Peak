@@ -871,7 +871,7 @@
 			children += young_herd ? young_herd.count : 1
 		else if(istype(M, animal_species) && !M.ckey && M.gender == MALE && !(M.flags_1 & HOLOGRAM_1))
 			has_partner = TRUE
-	if(children >= LIVESTOCK_MAX_YOUNG_NEARBY)
+	if(children >= LIVESTOCK_MAX_YOUNG_NEARBY && !HAS_TRAIT(src, TRAIT_DOMESTIC_ANIMAL))
 		return "there are too many young nearby"
 	if(!has_partner)
 		return "there is no mate nearby"

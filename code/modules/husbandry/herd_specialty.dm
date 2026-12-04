@@ -1,26 +1,26 @@
 GLOBAL_LIST_INIT(herd_specialties, list(
 	"Shepherd" = list(TRAIT_SHEPHERD, list(
-		/mob/living/simple_animal/hostile/retaliate/rogue/goat/goatlet,
-		/mob/living/simple_animal/hostile/retaliate/rogue/goat/goatletboy,
+		/mob/living/simple_animal/hostile/retaliate/rogue/goat,
+		/mob/living/simple_animal/hostile/retaliate/rogue/goatmale,
 	)),
 	"Swineherd" = list(TRAIT_SWINEHERD, list(
-		/mob/living/simple_animal/hostile/retaliate/rogue/swine/piglet,
-		/mob/living/simple_animal/hostile/retaliate/rogue/swine/hog/piglet,
+		/mob/living/simple_animal/hostile/retaliate/rogue/swine,
+		/mob/living/simple_animal/hostile/retaliate/rogue/swine/hog,
 	)),
 	"Cowherd (Azurian Pied)" = list(TRAIT_COWHERD, list(
-		/mob/living/simple_animal/hostile/retaliate/rogue/cow/cowlet,
+		/mob/living/simple_animal/hostile/retaliate/rogue/cow,
 	)),
 	"Cowherd (Aavnic Red)" = list(TRAIT_COWHERD, list(
-		/mob/living/simple_animal/hostile/retaliate/rogue/cow/cowlet/red,
+		/mob/living/simple_animal/hostile/retaliate/rogue/cow/red,
 	)),
 	"Poulter" = list(TRAIT_POULTER, list(
-		/mob/living/simple_animal/hostile/retaliate/rogue/chick,
-		/mob/living/simple_animal/hostile/retaliate/rogue/chick,
-		/mob/living/simple_animal/hostile/retaliate/rogue/chick,
+		/mob/living/simple_animal/hostile/retaliate/rogue/chicken,
+		/mob/living/simple_animal/hostile/retaliate/rogue/chicken,
+		/mob/living/simple_animal/hostile/retaliate/rogue/chicken/rooster,
 	)),
 	"Spiderward" = list(TRAIT_SPIDERWARD, list(
-		/mob/living/simple_animal/hostile/retaliate/rogue/spider/tame/spiderling,
-		/mob/living/simple_animal/hostile/retaliate/rogue/spider/tame/spiderling/male,
+		/mob/living/simple_animal/hostile/retaliate/rogue/spider/tame,
+		/mob/living/simple_animal/hostile/retaliate/rogue/spider/tame/male,
 	)),
 ))
 
@@ -34,8 +34,8 @@ GLOBAL_LIST_INIT(herd_specialties, list(
 	var/turf/home = get_turf(herder)
 	if(!home)
 		return
-	for(var/young_type in specialty[2])
-		var/mob/living/simple_animal/hostile/retaliate/rogue/young = new young_type(home)
-		young.tame = TRUE
-		young.pet_passive = TRUE
-		young.friends |= herder
+	for(var/animal_type in specialty[2])
+		var/mob/living/simple_animal/hostile/retaliate/rogue/animal = new animal_type(home)
+		animal.tame = TRUE
+		animal.pet_passive = TRUE
+		animal.friends |= herder
