@@ -1,10 +1,3 @@
-/datum/church_requisition/holysee_shield
-	id = "holysee_shield"
-	name = "Decablessed Shield"
-	category = "weapons"
-	cost = 40
-	item_type = /obj/item/rogueweapon/shield/tower/holysee
-
 /datum/church_requisition/gwstrap
 	id = "gwstrap"
 	name = "Greatweapon Strap"
@@ -26,58 +19,44 @@
 	cost = 20
 	item_type = /obj/item/rogueweapon/scabbard/sheath
 
-/datum/church_requisition/steel_dagger
-	id = "steel_dagger"
-	name = "Steel Dagger"
+/datum/church_requisition/shield
+	id = "shield"
+	name = "Decablessed Shield"
 	category = "weapons"
-	cost = 30
-	item_type = /obj/item/rogueweapon/huntingknife/idagger/steel
+	cost = 40
+	item_type = /obj/item/rogueweapon/shield/tower/holysee
 
-/datum/church_requisition/steel_sabre
-	id = "steel_sabre"
-	name = "Steel Sabre"
+/datum/church_requisition/mace
+	id = "mace"
+	name = "Holy See Mace"
 	category = "weapons"
 	cost = 30
-	item_type = /obj/item/rogueweapon/sword/sabre
+	item_type = /obj/item/rogueweapon/mace/steel/holyseemace
 
-/datum/church_requisition/steel_longsword
-	id = "steel_longsword"
-	name = "Longsword"
+/datum/church_requisition/holyflail
+	id = "flail"
+	name = "Holy See Flail"
 	category = "weapons"
 	cost = 30
-	item_type = /obj/item/rogueweapon/sword/long
+	item_type = /obj/item/rogueweapon/flail/sflail/holysee
 
-/datum/church_requisition/steel_mace
-	id = "steel_mace"
-	name = "Steel Mace"
+/datum/church_requisition/battleaxe
+	id = "battleaxe"
+	name = "Holy See Battle Axe"
 	category = "weapons"
 	cost = 30
-	item_type = /obj/item/rogueweapon/mace/steel
+	item_type = /obj/item/rogueweapon/flail/sflail/holysee
 
-/datum/church_requisition/steel_warhammer
-	id = "steel_warhammer"
-	name = "Steel Warhammer"
+/datum/church_requisition/spear
+	id = "spear"
+	name = "Holy See Spear"
 	category = "weapons"
 	cost = 30
-	item_type = /obj/item/rogueweapon/mace/warhammer/steel
+	item_type = /obj/item/rogueweapon/spear/holysee
 
-/datum/church_requisition/steel_flail
-	id = "steel_flail"
-	name = "Steel Flail"
+/datum/church_requisition/quarterstaff
+	id = "quarterstaff"
+	name = "Holy See Quarterstaff"
 	category = "weapons"
 	cost = 30
-	item_type = /obj/item/rogueweapon/flail/sflail
-
-/datum/church_requisition/steel_battleaxe
-	id = "steel_battleaxe"
-	name = "Steel Battle Axe"
-	category = "weapons"
-	cost = 30
-	item_type = /obj/item/rogueweapon/stoneaxe/battle
-
-/datum/church_requisition/steel_halberd
-	id = "steel_halberd"
-	name = "Steel Halberd"
-	category = "weapons"
-	cost = 30
-	item_type = /obj/item/rogueweapon/halberd
+	item_type = /obj/item/rogueweapon/woodstaff/quarterstaff/steel/holysee
