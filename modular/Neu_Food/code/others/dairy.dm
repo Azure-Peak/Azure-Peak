@@ -7,10 +7,15 @@
 
 /*	........	Salting milk (for butter & cheesemaking)	................ */
 /datum/reagent/consumable/milk/salted
+	name = "salted milk"
 	taste_description = "salty milk"
 
-/obj/item/reagent_containers/attackby(obj/item/I, mob/living/user, params) // add cook time to containers & salted milk for butter churning
+/obj/item/reagent_containers/attackby(obj/item/I, mob/living/user, params) // add cook time to containers
 	..()
+	update_cooktime(user)
+
+/*	............	Salting milk, churning butter & straining fresh cheese	................ */
+/obj/item/reagent_containers/glass/bucket/attackby(obj/item/I, mob/living/user, params)
 	update_cooktime(user)
 	if(istype(I, /obj/item/reagent_containers/powder/salt))
 		if(!reagents.has_reagent(/datum/reagent/consumable/milk, MILK_SALTING_MINIMUM))
@@ -24,20 +29,33 @@
 			reagents.remove_reagent(/datum/reagent/consumable/milk, salted)
 			reagents.add_reagent(/datum/reagent/consumable/milk/salted, salted)
 			qdel(I)
-
-/*	............	Churning butter	................ */
-/obj/item/reagent_containers/glass/bucket/attackby(obj/item/I, mob/living/user, params)
-	update_cooktime(user)
+		return
 	if(istype(I, /obj/item/kitchen/spoon))
-		if(!reagents.has_reagent(/datum/reagent/consumable/milk/salted, 15))
+		if(!reagents.has_reagent(/datum/reagent/consumable/milk/salted, MILK_PER_BUTTER))
 			to_chat(user, span_warning("Not enough salted milk."))
 			return
 		user.visible_message(span_info("[user] churns butter..."))
-		playsound(get_turf(user), 'modular/Neu_Food/sound/churn.ogg', 100, TRUE, -1)
-		if(do_after(user,long_cooktime, target = src))
+		while(reagents.has_reagent(/datum/reagent/consumable/milk/salted, MILK_PER_BUTTER))
+			playsound(get_turf(user), 'modular/Neu_Food/sound/churn.ogg', 100, TRUE, -1)
+			if(!do_after(user, long_cooktime, target = src))
+				break
+			if(!reagents.has_reagent(/datum/reagent/consumable/milk/salted, MILK_PER_BUTTER))
+				break
 			add_sleep_experience(user, /datum/skill/craft/cooking, user.STAINT)
-			reagents.remove_reagent(/datum/reagent/consumable/milk/salted, 15)
+			reagents.remove_reagent(/datum/reagent/consumable/milk/salted, MILK_PER_BUTTER)
 			new /obj/item/reagent_containers/food/snacks/butter(drop_location())
+		return
+	if(istype(I, /obj/item/natural/cloth) && reagents.has_reagent(/datum/reagent/consumable/milk/salted, MILK_PER_FRESH_CHEESE))
+		user.visible_message(span_info("[user] strains fresh cheese..."))
+		while(reagents.has_reagent(/datum/reagent/consumable/milk/salted, MILK_PER_FRESH_CHEESE))
+			playsound(src, pick('sound/foley/waterwash (1).ogg','sound/foley/waterwash (2).ogg'), 100, FALSE)
+			if(!do_after(user, long_cooktime, target = src))
+				break
+			if(!reagents.has_reagent(/datum/reagent/consumable/milk/salted, MILK_PER_FRESH_CHEESE))
+				break
+			add_sleep_experience(user, /datum/skill/craft/cooking, user.STAINT)
+			reagents.remove_reagent(/datum/reagent/consumable/milk/salted, MILK_PER_FRESH_CHEESE)
+			new /obj/item/reagent_containers/food/snacks/rogue/cheese(drop_location())
 		return
 	..()
 
@@ -112,21 +130,6 @@
 		else
 			to_chat(user, span_warning("You need to put [src] on a table to work on it."))
 	return ..()
-
-
-/*	............	Making fresh cheese	................ */
-/obj/item/reagent_containers/glass/bucket/attackby(obj/item/I, mob/living/user, params)
-	update_cooktime(user)
-	if(istype(I, /obj/item/natural/cloth))
-		if(reagents.has_reagent(/datum/reagent/consumable/milk/salted, 5))
-			user.visible_message(span_info("[user] strains fresh cheese..."))
-			playsound(src, pick('sound/foley/waterwash (1).ogg','sound/foley/waterwash (2).ogg'), 100, FALSE)
-			if(do_after(user,long_cooktime, target = src))
-				add_sleep_experience(user, /datum/skill/craft/cooking, user.STAINT)
-				reagents.remove_reagent(/datum/reagent/consumable/milk/salted, 5)
-				new /obj/item/reagent_containers/food/snacks/rogue/cheese(drop_location())
-			return
-	..()
 
 
 /*	............	Making cheese wheel	................ */

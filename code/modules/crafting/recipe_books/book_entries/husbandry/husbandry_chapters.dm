@@ -83,8 +83,8 @@
 		<ol>
 			<li>Milk a cow with a bucket.</li>
 			<li>Add salt to the bucket. Each salt turns up to [MILK_SALTED_PER_SALT] milk into salted milk, and needs at least [MILK_SALTING_MINIMUM].</li>
-			<li><b>Butter</b>: Use a spoon on a bucket holding 15 salted milk to churn a stick of butter.</li>
-			<li><b>Fresh cheese</b>: Use a cloth on a bucket holding 5 salted milk to strain a fresh cheese. The cloth is kept.</li>
+			<li><b>Butter</b>: Use a spoon on a bucket holding [MILK_PER_BUTTER] salted milk to churn a stick of butter. The churning will continue until the salted milk runs out out.</li>
+			<li><b>Fresh cheese</b>: Use a cloth on a bucket holding [MILK_PER_FRESH_CHEESE] salted milk to strain a fresh cheese. It continue until the milk runs out. The cloth is kept.</li>
 			<li><b>Cheese wheel</b>: on a table, pack a fresh cheese into a cloth, add three more fresh cheese, and leave it to mature. It becomes a wheel of cheddar and gives the cloth back.</li>
 		</ol>
 		</div>

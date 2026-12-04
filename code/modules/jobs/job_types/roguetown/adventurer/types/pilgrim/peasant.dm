@@ -65,7 +65,7 @@
 		if(tgui_input_list(H, "Choose your focus", "Select", list("Crops", "Livestock")) == "Livestock")
 			backr = /obj/item/rogueweapon/scythe
 			r_hand = /obj/item/rogueweapon/hoe
-			grant_herd_specialty(H)
+			grant_herd_specialty(H, FALSE)
 		else
 			var/seeds = list(
 				"Berry seeds" = /obj/item/storage/roguebag/farmer_berries,
