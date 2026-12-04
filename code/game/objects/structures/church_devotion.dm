@@ -363,7 +363,7 @@ GLOBAL_LIST_INIT(church_relic_colors, list(
 	name = "Voice of the Dead"
 	description = "When a member of the church dies, the entire clergy will be notified. No location attached."
 	tier = 3
-	cost = 1000
+	cost = 750
 	prerequisites = list("voice_shepherd")
 
 /datum/church_devotion_upgrade/armaments
@@ -372,7 +372,7 @@ GLOBAL_LIST_INIT(church_relic_colors, list(
 	name = "Divine Armaments"
 	description = "Allows weapons and armor to be imported from Grenzelhoft in exchange for divine favor."
 	tier = 3
-	cost = 1000
+	cost = 750
 	prerequisites = list("concord")
 
 /datum/church_devotion_upgrade/sanctuary
