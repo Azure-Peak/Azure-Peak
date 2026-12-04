@@ -249,6 +249,7 @@
 	name = "ring of communion"
 	icon_state = "ring_ruby" //Placeholder sprite. Currently not used anywhere else.
 	desc = "A lavish golden ring bearing sigils of the ten engraved upon the signet. The red gemstone embedded in the center glows faintly."
+	cooldown = 5 MINUTES
 	hearrange = 0
 	sellprice = 50
 
