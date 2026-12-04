@@ -31,6 +31,7 @@
 	cmode_music = 'sound/music/combat_graggar.ogg'
 
 /datum/outfit/job/roguetown/gnoll_impure
+	name_role = "GNOLL"
 	var/vamp_armor_type = /obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/impure
 	var/max_fury_stacks = 60
 	var/shard_threshold = 44
@@ -45,6 +46,9 @@
 	H.skin_armor = new vamp_armor_type(H)
 	H.AddComponent(/datum/component/vampiric_striker, shard_threshold, shard_repair_value, max_fury_stacks)
 	don_pelt(H)
+	if(H.mind)
+		ask_class_choices(H, extra_defaults = list("Name" = "[pick(GLOB.wolf_prefixes)] [pick(GLOB.wolf_suffixes)]"))
+		to_chat(H, span_notice("Your name is now [H.real_name]."))
 
 /datum/outfit/job/roguetown/gnoll_impure/proc/don_pelt(mob/living/carbon/human/H)
 	if(H.mind)
@@ -53,12 +57,3 @@
 		H.set_patron(/datum/patron/inhumen/graggar)
 
 		to_chat(H, span_bignotice("Born out of echoes of violence, I am no true champion of Graggar. But whoever summoned me is, even if they don't heed his call. They've bested his mightiest gnolls, ready to provide a worthy challenge. As long as they don't deny any honorable duels, I shall serve them."))
-		spawn(50)
-			var/name_choice = alert(H, "What name do you want?", "MY NAME IS [H.real_name]", "Pick New Name", "Random Gnoll Name")
-			switch(name_choice)
-				if("Pick New Name")
-					H.choose_name_popup("GNOLL")
-					to_chat(H, span_notice("Your name is now [H.real_name]."))
-				if("Random Gnoll Name")
-					H.real_name = "[pick(GLOB.wolf_prefixes)] [pick(GLOB.wolf_suffixes)]"
-					to_chat(H, span_notice("Your name is now [H.real_name]."))

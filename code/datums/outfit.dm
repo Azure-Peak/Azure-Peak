@@ -212,7 +212,8 @@
 	var/list/option_descriptions = list()
 	if(name_role)
 		questions["Name"] = MAX_NAME_LEN
-		defaults["Name"] = H.real_name
+		if(!defaults["Name"])
+			defaults["Name"] = H.real_name
 		validators["Name"] = CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(chosen_name_change_error), H.real_name)
 		descriptions["Name"] = "What should your [name_role] name be?"
 	for(var/question in extra_questions)
