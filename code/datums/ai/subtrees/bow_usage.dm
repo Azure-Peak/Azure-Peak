@@ -128,7 +128,7 @@
 			controller.set_blackboard_key(BB_ARCHER_NPC_AIM_LOCK_TURF, get_turf(target))
 			controller.set_blackboard_key(BB_ARCHER_NPC_AIM_RELEASE, world.time + aim_window)
 			if(is_crossbow)
-				pawn.notify_ranged_windup(aim_window)
+				pawn.notify_ranged_windup(aim_window, RANGED_EVADE_BOW_REACTION_MULT)
 		else if(world.time >= release_at)
 			_loose_arrow(pawn, target, bow, controller.blackboard[BB_ARCHER_NPC_AIM_LOCK_TURF])
 			controller.clear_blackboard_key(BB_ARCHER_NPC_AIM_LOCK_TURF)
@@ -324,7 +324,7 @@
 /proc/_archer_start_draw(datum/ai_controller/controller, mob/living/carbon/human/pawn, obj/item/gun/ballistic/revolver/grenadelauncher/bow)
 	var/draw_time = bow.get_npc_chargetime(pawn)
 	controller.set_blackboard_key(BB_ARCHER_NPC_NEXT_SHOT, world.time + draw_time)
-	pawn.notify_ranged_windup(draw_time + pawn.get_ranged_aim_window())
+	pawn.notify_ranged_windup(draw_time + pawn.get_ranged_aim_window(), RANGED_EVADE_BOW_REACTION_MULT)
 	SEND_SIGNAL(pawn, COMSIG_LIVING_NPC_BARK, NPC_BARK_AIM, controller.blackboard[BB_BASIC_MOB_CURRENT_TARGET])
 
 /proc/_bow_draw_slowdown(obj/item/gun/ballistic/revolver/grenadelauncher/bow)

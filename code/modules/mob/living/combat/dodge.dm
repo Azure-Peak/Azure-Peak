@@ -156,10 +156,19 @@
 	return TRUE
 
 // Helper to reminds all NPCs to start dodging in anticipation of a ranged attack.
-/mob/living/proc/notify_ranged_windup(windup)
+/mob/living/proc/notify_ranged_windup(windup, reaction_mult = 1)
 	for(var/mob/living/watcher in viewers(RANGED_EVADE_NOTICE_RANGE, src))
 		if(watcher != src)
-			SEND_SIGNAL(watcher, COMSIG_LIVING_RANGED_WINDUP_SEEN, src, windup)
+			SEND_SIGNAL(watcher, COMSIG_LIVING_RANGED_WINDUP_SEEN, src, windup, reaction_mult)
+
+/mob/living/proc/npc_shuns_telegraph()
+	if(client || !ai_controller || stat != CONSCIOUS || throwing || pulledby)
+		return FALSE
+	if(STAINT < RANGED_EVADE_TELEGRAPH_MIN_INT || !GetComponent(/datum/component/ranged_evade))
+		return FALSE
+	if(world.time < ai_controller.blackboard[BB_EVADE_COMMIT_UNTIL])
+		return FALSE
+	return !(locate(/obj/effect/temp_visual/telegraph) in loc)
 
 /mob/living/proc/npc_walk_step(turf/destination)
 	var/step_delay = max(cached_multiplicative_slowdown, world.tick_lag)

@@ -8,6 +8,13 @@
 	duration = 3 SECONDS
 	var/fade_in = FALSE
 
+/obj/effect/temp_visual/telegraph/CanPass(atom/movable/mover, turf/target)
+	. = ..()
+	if(. && isliving(mover))
+		var/mob/living/walker = mover
+		if(walker.npc_shuns_telegraph())
+			return FALSE
+
 /obj/effect/temp_visual/telegraph/Initialize(mapload, custom_duration)
 	if(custom_duration)
 		duration = custom_duration

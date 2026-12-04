@@ -20,7 +20,15 @@
 
 /datum/component/ranged_evade/proc/on_telegraph_under(mob/living/source, obj/effect/temp_visual/telegraph/telegraph)
 	SIGNAL_HANDLER
-	if(telegraph_check_pending)
+	var/datum/ai_controller/controller = source.ai_controller
+	if(telegraph_check_pending || escaping_zone || !controller || source.client)
+		return
+	if(world.time < controller.blackboard[BB_EVADE_COMMIT_UNTIL])
+		return
+	var/commit_chance = RANGED_EVADE_TELEGRAPH_COMMIT_CHANCE + (melee_blocker(source) ? RANGED_EVADE_TELEGRAPH_COMMIT_MELEE : 0)
+	if(prob(commit_chance))
+		controller.set_blackboard_key(BB_EVADE_COMMIT_UNTIL, world.time + telegraph.duration)
+		AI_THINK(source, "EVADE: pushing through the telegraph ([commit_chance]%)")
 		return
 	notice_telegraph()
 
@@ -31,29 +39,36 @@
 		return
 	if(!escaping_zone)
 		var/blocker = body_blocker(source)
-		if(blocker)
-			AI_THINK(source, "EVADE: can't leave the telegraph yet ([blocker])")
-		else
-			var/chance = telegraph_notice_chance(source)
-			if(prob(chance))
-				escaping_zone = TRUE
-				var/react_in = reaction_time(source) * RANGED_EVADE_TELEGRAPH_REACTION_MULT
-				AI_THINK(source, "EVADE: standing in a telegraph ([chance]%), moving in [react_in * 0.1]s")
-				addtimer(CALLBACK(src, PROC_REF(escape_zone), RANGED_EVADE_TELEGRAPH_ESCAPE_STEPS), react_in)
-				return
-			AI_THINK(source, "EVADE: didn't notice the telegraph ([chance]%)")
+		if(!blocker)
+			escaping_zone = TRUE
+			var/react_in = reaction_time(source)
+			AI_THINK(source, "EVADE: standing in a telegraph, moving in [react_in * 0.1]s")
+			addtimer(CALLBACK(src, PROC_REF(escape_zone), RANGED_EVADE_TELEGRAPH_ESCAPE_STEPS), react_in)
+			return
+		AI_THINK(source, "EVADE: can't leave the telegraph yet ([blocker])")
 	telegraph_check_pending = TRUE
 	addtimer(CALLBACK(src, PROC_REF(notice_telegraph)), RANGED_EVADE_TELEGRAPH_RENOTICE)
 
-/datum/component/ranged_evade/proc/telegraph_notice_chance(mob/living/source)
-	var/chance = RANGED_EVADE_TELEGRAPH_NOTICE_BASE + (source.STAPER - AI_PER_BASELINE) * RANGED_EVADE_NOTICE_PER_STAT_POINT
-	chance -= max(0, count_enemies(source) - 1) * RANGED_EVADE_NOTICE_PER_ENEMY
+/datum/component/ranged_evade/proc/mistake_chance(mob/living/source)
+	var/chance = RANGED_EVADE_MISTAKE_BASE - (source.STAINT - AI_INT_BASELINE) * RANGED_EVADE_MISTAKE_PER_STAT_POINT
+	chance += max(0, count_enemies(source) - 1) * RANGED_EVADE_MISTAKE_PER_ENEMY
 	if(melee_blocker(source))
-		chance -= RANGED_EVADE_TELEGRAPH_NOTICE_MELEE
-	return clamp(chance, RANGED_EVADE_NOTICE_MIN, RANGED_EVADE_NOTICE_MAX)
+		chance += RANGED_EVADE_MISTAKE_MELEE
+	return clamp(chance, RANGED_EVADE_MISTAKE_MIN, RANGED_EVADE_MISTAKE_MAX)
+
+/datum/component/ranged_evade/proc/random_evade_step(mob/living/source)
+	var/list/open = list()
+	for(var/step_dir in GLOB.cardinals)
+		var/turf/candidate = get_step(source, step_dir)
+		if(source.check_evade_turf(candidate))
+			open += candidate
+	if(!length(open))
+		return null
+	return pick(open)
 
 /datum/component/ranged_evade/proc/escape_zone(steps_left, list/zone, lockout = 0)
 	var/mob/living/source = parent
+	source.ai_controller?.set_blackboard_key(BB_EVADE_ESCAPING, TRUE)
 	if(!in_danger(get_turf(source), zone))
 		finish_zone_escape(source, "clear of the danger zone")
 		return
@@ -64,7 +79,16 @@
 	if(steps_left <= 0)
 		finish_zone_escape(source, "ran out of steps in the danger zone")
 		return
-	var/turf/next_step = find_zone_escape(source, zone)
+	var/turf/next_step
+	if(prob(mistake_chance(source)))
+		if(prob(RANGED_EVADE_MISTAKE_HESITATE_SHARE))
+			AI_THINK(source, "EVADE: hesitated in the danger zone")
+			addtimer(CALLBACK(src, PROC_REF(escape_zone), steps_left - 1, zone, lockout), RANGED_EVADE_HESITATION)
+			return
+		next_step = random_evade_step(source)
+		AI_THINK(source, "EVADE: picked a direction in a panic")
+	if(!next_step)
+		next_step = find_zone_escape(source, zone)
 	if(!next_step)
 		finish_zone_escape(source, "no safe way out of the danger zone")
 		return
@@ -72,6 +96,7 @@
 	if(!step_delay)
 		finish_zone_escape(source, "couldn't step out of the danger zone")
 		return
+	AI_THINK(source, "EVADE: stepping out of the danger zone")
 	addtimer(CALLBACK(src, PROC_REF(escape_zone), steps_left - 1, zone, lockout), step_delay)
 
 /datum/component/ranged_evade/proc/finish_zone_escape(mob/living/source, outcome)
@@ -80,6 +105,7 @@
 	var/datum/ai_controller/controller = source.ai_controller
 	if(!controller)
 		return
+	controller.clear_blackboard_key(BB_EVADE_ESCAPING)
 	var/atom/current_target = controller.blackboard[BB_BASIC_MOB_CURRENT_TARGET]
 	if(current_target)
 		source.face_atom(current_target)
@@ -127,7 +153,7 @@
 	escaping_zone = TRUE
 	escape_zone(RANGED_EVADE_TELEGRAPH_ESCAPE_STEPS, zone, RANGED_EVADE_SIDESTEP_COOLDOWN)
 
-/datum/component/ranged_evade/proc/on_windup_seen(mob/living/source, mob/living/shooter, windup)
+/datum/component/ranged_evade/proc/on_windup_seen(mob/living/source, mob/living/shooter, windup, reaction_mult)
 	SIGNAL_HANDLER
 	var/blocker = perception_blocker(source, shooter)
 	if(!blocker && !is_hostile(source, shooter))
@@ -148,7 +174,30 @@
 	var/datum/ai_controller/controller = source.ai_controller
 	controller.set_blackboard_key(BB_EVADE_SHOOTER, shooter)
 	controller.set_blackboard_key(BB_EVADE_UNTIL, world.time + windup + RANGED_EVADE_WINDOW_MARGIN)
-	AI_THINK(source, "EVADE: watching [shooter]'s windup ([windup * 0.1]s)")
+	if(!prob(RANGED_EVADE_JUKE_CHANCE / reaction_mult))
+		AI_THINK(source, "EVADE: saw [shooter]'s windup ([windup * 0.1]s), charging on")
+		return
+	var/juke_in = max(reaction_time(source), windup + rand(-RANGED_EVADE_JUKE_TIMING_ERROR, RANGED_EVADE_JUKE_TIMING_ERROR))
+	AI_THINK(source, "EVADE: saw [shooter]'s windup ([windup * 0.1]s), juking in [juke_in * 0.1]s")
+	addtimer(CALLBACK(src, PROC_REF(juke), WEAKREF(shooter)), juke_in)
+
+/datum/component/ranged_evade/proc/juke(datum/weakref/shooter_ref)
+	var/mob/living/source = parent
+	var/mob/living/shooter = shooter_ref.resolve()
+	if(QDELETED(shooter) || escaping_zone)
+		return
+	var/blocker = evasion_blocker(source, shooter)
+	if(blocker)
+		AI_THINK(source, "EVADE: dropped the juke ([blocker])")
+		return
+	if(!COOLDOWN_FINISHED(src, sidestep_cooldown))
+		AI_THINK(source, "EVADE: dropped the juke (on cooldown)")
+		return
+	var/turf/destination = find_evade_turf(source, list(list(get_turf(shooter), Get_Angle(shooter, source))))
+	if(!destination || !evade_step(source, destination, shooter, RANGED_EVADE_SIDESTEP_COOLDOWN))
+		AI_THINK(source, "EVADE: nowhere to juke")
+		return
+	AI_THINK(source, "EVADE: juked [shooter]'s cast")
 
 /datum/component/ranged_evade/proc/on_projectile_incoming(mob/living/source, obj/projectile/incoming)
 	SIGNAL_HANDLER
@@ -200,7 +249,12 @@
 	if(!COOLDOWN_FINISHED(src, sidestep_cooldown))
 		AI_THINK(source, "EVADE: couldn't step from [incoming] (on cooldown)")
 		return
-	var/turf/destination = find_evade_turf(source, lines)
+	var/turf/destination
+	if(prob(mistake_chance(source)))
+		destination = random_evade_step(source)
+		AI_THINK(source, "EVADE: misjudged [incoming]'s line")
+	else
+		destination = find_evade_turf(source, lines)
 	if(!destination)
 		AI_THINK(source, "EVADE: no turf clear of [incoming] ([length(lines)] incoming)")
 		return
