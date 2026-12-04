@@ -94,6 +94,10 @@ GLOBAL_LIST_INIT(find_and_set_interested_atoms, typecacheof(list(/obj/item, /mob
 	for(var/obj/item/item in found)
 		if(item.refused_as_feed())
 			found -= item
+	if(controller.pawn.GetComponent(/datum/component/leash))
+		for(var/atom/thing as anything in found)
+			if(controller.leash_blocks(thing))
+				found -= thing
 	if(length(found))
 		return pick(found)
 

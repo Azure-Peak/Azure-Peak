@@ -7,6 +7,12 @@
 	var/mob/living/simple_animal/animal = pawn
 	return istype(animal) && !!animal.ssaddle
 
+/datum/ai_controller/proc/leash_blocks(atom/target)
+	var/datum/component/leash/leash = pawn.GetComponent(/datum/component/leash)
+	if(!leash)
+		return FALSE
+	return get_dist(get_turf(target), get_turf(leash.owner)) > leash.distance
+
 /datum/ai_planning_subtree/find_food/SelectBehaviors(datum/ai_controller/controller, seconds_per_tick)
 	. = ..()
 	if(controller.pawn_is_saddled())

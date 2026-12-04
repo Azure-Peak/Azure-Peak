@@ -132,7 +132,8 @@
 		return NONE
 
 	var/turf/new_location_turf = get_turf(new_location)
-	if (get_dist(new_location_turf, owner) <= distance)
+	var/new_distance = get_dist(new_location_turf, owner)
+	if (new_distance <= distance || new_distance <= get_dist(source, owner))
 		return NONE
 
 	if(ismob(source))
@@ -148,13 +149,13 @@
 		return
 
 	if (beam_icon && beam_icon_state)
-		var/list/true_path = get_path_to(parent, get_turf(owner), TYPE_PROC_REF(/turf, Heuristic_cardinal_3d), 33, 250, 1)
+		var/list/true_path = get_path_to(parent, get_turf(owner), TYPE_PROC_REF(/turf, Heuristic_cardinal_3d), 33, 250, 1, TYPE_PROC_REF(/turf, reachableTurftest_ignoring_mobs))
 		if (QDELETED(src))
 			return
 		true_path |= list(get_turf(owner))
 		redraw_beams(true_path)
 
-	if (get_dist(parent, owner) <= distance)
+	if (performing_path_move || get_dist(parent, owner) <= distance)
 		return
 
 	var/atom/movable/atom_parent = parent
@@ -170,7 +171,7 @@
 	current_path_tick += 1
 	var/our_path_tick = current_path_tick
 
-	var/list/path = get_path_to(parent, get_turf(owner), TYPE_PROC_REF(/turf, Heuristic_cardinal_3d), mintargetdist = distance)
+	var/list/path = get_path_to(parent, get_turf(owner), TYPE_PROC_REF(/turf, Heuristic_cardinal_3d), mintargetdist = distance, adjacent = TYPE_PROC_REF(/turf, reachableTurftest_ignoring_mobs))
 
 	if (QDELETED(src) || last_completed_path_tick > our_path_tick)
 		return
@@ -208,6 +209,7 @@
 	PRIVATE_PROC(TRUE)
 
 	if (snap_distance && get_dist(parent, owner) <= snap_distance)
+		addtimer(CALLBACK(src, PROC_REF(check_distance)), LEASH_RETRY_DELAY, TIMER_UNIQUE | TIMER_OVERRIDE)
 		return
 
 	force_teleport_back(reason)

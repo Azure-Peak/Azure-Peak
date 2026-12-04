@@ -9,3 +9,5 @@
 /// Called when a /datum/component/leash finishes its pathfinding to the target.
 /// Fired on the object with the leash component.
 #define COMSIG_LEASH_PATH_COMPLETE "leash_path_complete"
+
+#define LEASH_RETRY_DELAY (1 SECONDS)
