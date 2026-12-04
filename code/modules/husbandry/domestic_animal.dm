@@ -32,6 +32,9 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	var/breed_ends_at = 0
 	var/breed_counts = 0
 	var/next_breed_check = 0
+	var/list/pet_progress
+	var/list/pets_needed
+	var/list/next_pet
 	var/base_name
 	var/base_plural
 	var/losing_animals = FALSE
@@ -86,6 +89,31 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 /datum/component/domestic_animal/UnregisterFromParent()
 	REMOVE_TRAIT(parent, TRAIT_DOMESTIC_ANIMAL, TRAIT_GENERIC)
 	UnregisterSignal(parent, list(COMSIG_LIVING_LIFE, COMSIG_PARENT_EXAMINE, COMSIG_PARENT_ATTACKBY, COMSIG_LIVING_HEALTH_UPDATE, COMSIG_LIVING_DEATH, COMSIG_ATOM_WAS_ATTACKED))
+
+/datum/component/domestic_animal/proc/petted_by(mob/living/user)
+	var/mob/living/simple_animal/pawn = parent
+	if(pawn.is_animal_friend(user))
+		return
+	var/key = REF(user)
+	if(world.time < LAZYACCESS(next_pet, key))
+		return
+	LAZYSET(next_pet, key, world.time + LIVESTOCK_PET_COOLDOWN)
+	if(!LAZYACCESS(pets_needed, key))
+		LAZYSET(pets_needed, key, rand(LIVESTOCK_PETS_TO_BEFRIEND_MIN, LIVESTOCK_PETS_TO_BEFRIEND_MAX))
+	var/pets = LAZYACCESS(pet_progress, key) + 1
+	var/needed = pets_needed[key]
+	if(pets >= needed)
+		pawn.add_animal_friend(user)
+		LAZYREMOVE(pet_progress, key)
+		LAZYREMOVE(pets_needed, key)
+		LAZYREMOVE(next_pet, key)
+		to_chat(user, span_notice("\The [pawn] [count > 1 ? "trust" : "trusts"] me now."))
+		return
+	LAZYSET(pet_progress, key, pets)
+	if(pets * 2 >= needed)
+		to_chat(user, span_notice("\The [pawn] [count > 1 ? "are" : "is"] warming to me."))
+	else
+		to_chat(user, span_notice("\The [pawn] [count > 1 ? "are" : "is"] still wary of me."))
 
 /datum/component/domestic_animal/proc/on_attacked(mob/living/simple_animal/victim, atom/attacker)
 	SIGNAL_HANDLER
