@@ -43,7 +43,10 @@
 	living_pawn.visible_message(span_danger("[living_pawn] starts to rip apart [target]!"))
 	if(do_after(living_pawn, 10 SECONDS, target = target)) // Eating time
 		if(C && domestic)
-			eat_carcass_part(C, domestic)
+			for(var/i in 1 to domestic.count)
+				eat_carcass_part(C, domestic)
+				if(QDELETED(C) || domestic.is_full())
+					break
 		else if(C)	//carbon corpse disposal
 			var/obj/item/bodypart/limb
 			var/list/limb_list = list(BODY_ZONE_L_ARM, BODY_ZONE_R_ARM, BODY_ZONE_L_LEG, BODY_ZONE_R_LEG)
