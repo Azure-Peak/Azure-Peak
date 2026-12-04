@@ -55,6 +55,7 @@ export type QuestScrollData = {
   blockade_timer_label?: string;
   blockade_timer_seconds?: number;
   blockade_armed?: BooleanLike;
+  blockade_can_call_wave?: BooleanLike;
   armed?: BooleanLike;
   arrival_scan_range?: number;
   blockade_failed?: BooleanLike;

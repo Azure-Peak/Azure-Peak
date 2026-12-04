@@ -82,7 +82,15 @@ GLOBAL_LIST_INIT(quest_debug_unissuable_types, list(
 	var/timer_id
 	if(KQ?.armed)
 		timer_label = "Awaiting arrival"
-	if(KQ?.streams)
+	if(istype(Q, /datum/quest/kill/blockade_defense))
+		var/datum/quest/kill/blockade_defense/BQ = Q
+		if(BQ.intermission_timer_id)
+			timer_label = "Intermission before wave [BQ.current_wave + 1]"
+			timer_id = BQ.intermission_timer_id
+		else if(BQ.wave_timer_id)
+			timer_label = "Wave [BQ.current_wave] timeout"
+			timer_id = BQ.wave_timer_id
+	else if(KQ?.streams)
 		if(KQ.deadline_timer_id)
 			timer_label = KQ.final_wave_started ? "Stream timeout" : "Stream timeout (final wave not started)"
 			timer_id = KQ.deadline_timer_id
@@ -135,6 +143,18 @@ GLOBAL_LIST_INIT(quest_debug_unissuable_types, list(
 	if(KQ?.armed)
 		KQ.check_arrival()
 		return "admin forced arrival"
+	if(istype(Q, /datum/quest/kill/blockade_defense))
+		var/datum/quest/kill/blockade_defense/BQ = Q
+		if(BQ.intermission_timer_id)
+			var/next_wave = BQ.current_wave + 1
+			BQ.clear_wave_timers()
+			BQ.end_intermission(next_wave)
+			return "admin ended a contract intermission (wave [next_wave])"
+		if(BQ.wave_timer_id)
+			var/wave = BQ.current_wave
+			BQ.clear_wave_timers()
+			BQ.on_wave_timeout(wave)
+			return "admin fired wave [wave] timeout"
 	if(KQ?.streams)
 		if(KQ.fight_started && !KQ.final_wave_started)
 			KQ.start_final_wave()

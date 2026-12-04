@@ -315,6 +315,15 @@ GLOBAL_LIST_EMPTY(quest_scrolls)
 	assigned_quest.populate_scroll_ui_data(data)
 	return data
 
+/obj/item/quest_writ/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
+	. = ..()
+	if(.)
+		return
+	if(action == "call_wave")
+		var/datum/quest/kill/blockade_defense/blockade_quest = assigned_quest
+		if(istype(blockade_quest))
+			return blockade_quest.call_next_wave(usr)
+
 /obj/item/quest_writ/proc/update_quest_text()
 	SStgui.update_uis(src)
 
