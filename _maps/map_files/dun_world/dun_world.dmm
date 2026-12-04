@@ -79492,6 +79492,7 @@
 /obj/effect/landmark/start/marshal{
 	dir = 8
 	},
+/obj/machinery/light/rogue/candle/r,
 /turf/open/floor/rogue/ruinedwood/spiral,
 /area/rogue/indoors/town/manor)
 "nqy" = (
@@ -116116,6 +116117,7 @@
 	pixel_x = -11;
 	pixel_y = 14
 	},
+/obj/machinery/light/rogue/candle/r,
 /turf/open/floor/carpet/stellar,
 /area/rogue/indoors/town/manor)
 "tqP" = (
