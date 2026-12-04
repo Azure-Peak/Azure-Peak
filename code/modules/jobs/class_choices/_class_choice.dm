@@ -1,7 +1,7 @@
 /datum/class_choice
 	var/name
 	var/desc
-	/// An option maps to a row of outfit vars and "skills", "stats", "traits", "spells", "languages", "cmode_music", "backpack_contents", "masc"/"femme" (sub-rows by clothing preference), "desc", "patron" (offered only to these patrons), or to a bare item path for `slot`.
+	/// An option maps to a row of outfit vars and "skills", "stats", "traits", "spells", "languages", "virtues", "cmode_music", "soundpack_m", "backpack_contents", "masc"/"femme" (sub-rows by clothing preference), "desc", "patron" (offered only to these patrons), or to a bare item path for `slot`.
 	var/list/options
 	var/slot
 	var/list/requires
@@ -77,8 +77,13 @@
 			if("languages")
 				for(var/language in value)
 					H.grant_language(language)
+			if("virtues")
+				for(var/virtue in value)
+					apply_virtue(H, new virtue, VIRTUE_SOURCE_JOB)
 			if("cmode_music")
 				H.cmode_music = row[key]
+			if("soundpack_m")
+				H.dna.species.soundpack_m = GLOB.voice_packs[row[key]]
 			if("backpack_contents")
 				LAZYINITLIST(outfit.backpack_contents)
 				for(var/path in value)
@@ -113,6 +118,8 @@
 		effects += initial(spell.name)
 	for(var/datum/language/language as anything in row?["languages"])
 		effects += initial(language.name)
+	for(var/datum/virtue/virtue as anything in row?["virtues"])
+		effects += initial(virtue.name)
 	var/summary = effects.Join(", ")
 	var/option_desc = row?["desc"]
 	if(option_desc)
