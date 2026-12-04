@@ -26,6 +26,20 @@
 	cost = 40
 	item_type = /obj/item/rogueweapon/shield/tower/holysee
 
+/datum/church_requisition/longsword
+	id = "longsword"
+	name = "Decablade"
+	category = "weapons"
+	cost = 30
+	item_type = /obj/item/rogueweapon/sword/long/undivided
+
+/datum/church_requisition/sword
+	id = "sword"
+	name = "Decaritterschwerte"
+	category = "weapons"
+	cost = 30
+	item_type = /obj/item/rogueweapon/sword/undivided
+
 /datum/church_requisition/mace
 	id = "mace"
 	name = "Holy See Mace"
