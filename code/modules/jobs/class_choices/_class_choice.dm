@@ -1,7 +1,7 @@
 /datum/class_choice
 	var/name
 	var/desc
-	/// An option maps to a row of outfit vars and "skills", "stats", "traits", "spells", "languages", "virtues", "cmode_music", "soundpack_m", "backpack_contents", "masc"/"femme" (sub-rows by clothing preference), "desc", "patron" (offered only to these patrons), or to a bare item path for `slot`.
+	/// An option maps to a row of outfit vars and "skills", "stats", "traits", "spells", "languages", "virtues", "cmode_music", "soundpack_m", "backpack_contents", "masc"/"femme" (sub-rows by clothing preference), "desc", "patron" (offered only to these patrons), "set_patron" (switches the patron), or to a bare item path for `slot`.
 	var/list/options
 	var/slot
 	var/list/requires
@@ -84,6 +84,8 @@
 				H.cmode_music = row[key]
 			if("soundpack_m")
 				H.dna.species.soundpack_m = GLOB.voice_packs[row[key]]
+			if("set_patron")
+				H.set_patron(row[key])
 			if("backpack_contents")
 				LAZYINITLIST(outfit.backpack_contents)
 				for(var/path in value)
