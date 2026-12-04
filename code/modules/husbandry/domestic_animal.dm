@@ -41,7 +41,7 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	var/tended_at = 0
 	var/tended_by_specialist = FALSE
 
-/datum/component/domestic_animal/Initialize(profile_type)
+/datum/component/domestic_animal/Initialize(profile_type, herd_size = 1)
 	if(!isanimal(parent))
 		return COMPONENT_INCOMPATIBLE
 	profile = GLOB.livestock_profiles[profile_type]
@@ -56,6 +56,8 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	base_plural = pawn.plural_name || "[base_name]s"
 	if(ispath(profile.produce_output, /datum/reagent) && pawn.gender == FEMALE && !pawn.adult_growth)
 		udder = new(null, profile.produce_output)
+	if(herd_size > 1)
+		set_herd_size(herd_size)
 
 /datum/component/domestic_animal/Destroy(force, silent)
 	if(profile)
@@ -540,6 +542,17 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	if(damage_taken > 0)
 		pawn.adjustHealth(damage_taken, forced = TRUE)
 	qdel(other_pawn)
+
+/datum/component/domestic_animal/proc/set_herd_size(amount)
+	amount = clamp(amount, 1, profile.max_herd_size)
+	if(amount == count)
+		return
+	GLOB.livestock_counts[profile.population_type] += amount - count
+	count = amount
+	task_counts = min(task_counts, count)
+	fattened_count = min(fattened_count, count)
+	tried_joining = TRUE
+	update_herd()
 
 /datum/component/domestic_animal/proc/update_herd()
 	var/mob/living/simple_animal/pawn = parent

@@ -119,6 +119,7 @@
 	var/breedcd = LIVESTOCK_BREED_COOLDOWN
 	// Used to enforce global breeding limit, per kind
 	var/livestock_profile
+	var/livestock_herd_size = 1
 	var/plural_name
 
 	///Simple_animal access.
@@ -247,7 +248,7 @@
 		AddSpell(newspell)
 	initial_butcher_count = length(butcher_results)
 	if(livestock_profile)
-		AddComponent(/datum/component/domestic_animal, livestock_profile)
+		AddComponent(/datum/component/domestic_animal, livestock_profile, livestock_herd_size)
 	add_verb(src, list(
 		/mob/living/proc/emote_squeak,
 		/mob/living/proc/emote_mrrp,
@@ -589,9 +590,11 @@
 				perfect_chance = 100
 
 	var/list/fattened_bonus
+	var/fattened_mult = 1
 	var/datum/component/domestic_animal/domestic = GetComponent(/datum/component/domestic_animal)
 	if(domestic?.fattened_count)
 		fattened_bonus = domestic.profile.fattened_butcher_bonus
+		fattened_mult = min(LIVESTOCK_FATTENED_BONUS_BASE + butchery_skill_level * LIVESTOCK_FATTENED_BONUS_PER_SKILL, 1)
 		if(!domestic.fattened_cuts_added)
 			domestic.fattened_cuts_added = TRUE
 			for(var/bonus_path in fattened_bonus)
@@ -641,7 +644,11 @@
 			normal_count++
 
 		if(fattened_bonus)
-			amount += fattened_bonus[path] || 0
+			var/raw_bonus = (fattened_bonus[path] || 0) * fattened_mult
+			var/bonus = FLOOR(raw_bonus, 1)
+			if(prob((raw_bonus - bonus) * 100))
+				bonus++
+			amount += bonus
 
 		butcher_results -= path
 

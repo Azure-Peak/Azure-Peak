@@ -15,8 +15,8 @@
 	html += "<b>Vinaigrette</b> - Mix together one part lemon or lime juice (by grinding up lemons or limes) with three parts seed oil.<br>"
 
 	html += "<h2>Dairy</h2>"
-	html += "<b>Butter</b> - Add 1 salt to 15dr milk in a bucket, then click the bucket with a spoon. Slice with a knife to get butter slices.[describe_item_transforms(/obj/item/reagent_containers/food/snacks/butter)]<br>"
-	html += "<b>Fresh Cheese</b> - Add 1 salt to 15dr milk in a bucket, then click with a cloth to strain. Each 5dr of salted milk yields 1 fresh cheese per strain.[describe_item_transforms(/obj/item/reagent_containers/food/snacks/rogue/cheese)]<br>"
+	html += "<b>Butter</b> - Add 1 salt to milk in a bucket, then click the bucket with a spoon. One salt treats up to [MILK_SALTED_PER_SALT]dr of milk, and each butter takes 15dr. Slice with a knife to get butter slices.[describe_item_transforms(/obj/item/reagent_containers/food/snacks/butter)]<br>"
+	html += "<b>Fresh Cheese</b> - Add 1 salt to milk in a bucket, then click with a cloth to strain. One salt treats up to [MILK_SALTED_PER_SALT]dr of milk. Each 5dr of salted milk yields 1 fresh cheese per strain.[describe_item_transforms(/obj/item/reagent_containers/food/snacks/rogue/cheese)]<br>"
 	html += "<b>Cheese Wheel</b> - Add 4 fresh cheese to 1 cloth, then wait roughly five minutes.<br>"
 	html += "<b>Aged Cheese Wheel</b> - Leave a wheel of cheese out and it will age in time.<br>"
 

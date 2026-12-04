@@ -48,6 +48,9 @@ GLOBAL_LIST_INIT(livestock_profiles, init_subtypes_w_path_keys(/datum/livestock_
 	fattened_butcher_bonus = list(
 		/obj/item/reagent_containers/food/snacks/rogue/meat/steak = CATTLE_PIED_FATTENED_BONUS_STEAK,
 		/obj/item/reagent_containers/food/snacks/fat = CATTLE_PIED_FATTENED_BONUS_FAT,
+		/obj/item/alch/sinew = CATTLE_FATTENED_BONUS_SINEW,
+		/obj/item/alch/viscera = CATTLE_FATTENED_BONUS_VISCERA,
+		/obj/item/natural/hide = CATTLE_FATTENED_BONUS_HIDE,
 	)
 
 /datum/livestock_profile/cattle/red
@@ -55,6 +58,9 @@ GLOBAL_LIST_INIT(livestock_profiles, init_subtypes_w_path_keys(/datum/livestock_
 	fattened_butcher_bonus = list(
 		/obj/item/reagent_containers/food/snacks/rogue/meat/steak = CATTLE_RED_FATTENED_BONUS_STEAK,
 		/obj/item/reagent_containers/food/snacks/fat = CATTLE_RED_FATTENED_BONUS_FAT,
+		/obj/item/alch/sinew = CATTLE_FATTENED_BONUS_SINEW,
+		/obj/item/alch/viscera = CATTLE_FATTENED_BONUS_VISCERA,
+		/obj/item/natural/hide = CATTLE_FATTENED_BONUS_HIDE,
 	)
 
 /datum/livestock_profile/goat
@@ -77,6 +83,9 @@ GLOBAL_LIST_INIT(livestock_profiles, init_subtypes_w_path_keys(/datum/livestock_
 	fattened_butcher_bonus = list(
 		/obj/item/reagent_containers/food/snacks/rogue/meat/steak = GOAT_FATTENED_BONUS_STEAK,
 		/obj/item/reagent_containers/food/snacks/fat = GOAT_FATTENED_BONUS_FAT,
+		/obj/item/alch/sinew = GOAT_FATTENED_BONUS_SINEW,
+		/obj/item/alch/viscera = GOAT_FATTENED_BONUS_VISCERA,
+		/obj/item/natural/fur/goat = GOAT_FATTENED_BONUS_FUR,
 	)
 
 /datum/livestock_profile/swine
@@ -97,6 +106,8 @@ GLOBAL_LIST_INIT(livestock_profiles, init_subtypes_w_path_keys(/datum/livestock_
 		/obj/item/reagent_containers/food/snacks/rogue/meat/ham = SWINE_FATTENED_BONUS_HAM,
 		/obj/item/reagent_containers/food/snacks/rogue/meat/pork_belly = SWINE_FATTENED_BONUS_BELLY,
 		/obj/item/reagent_containers/food/snacks/fat = SWINE_FATTENED_BONUS_FAT,
+		/obj/item/alch/sinew = SWINE_FATTENED_BONUS_SINEW,
+		/obj/item/alch/viscera = SWINE_FATTENED_BONUS_VISCERA,
 	)
 
 /datum/livestock_profile/chicken
@@ -118,6 +129,8 @@ GLOBAL_LIST_INIT(livestock_profiles, init_subtypes_w_path_keys(/datum/livestock_
 	fattened_butcher_bonus = list(
 		/obj/item/reagent_containers/food/snacks/rogue/meat/poultry = CHICKEN_FATTENED_BONUS_POULTRY,
 		/obj/item/reagent_containers/food/snacks/fat = CHICKEN_FATTENED_BONUS_FAT,
+		/obj/item/alch/sinew = CHICKEN_FATTENED_BONUS_SINEW,
+		/obj/item/alch/viscera = CHICKEN_FATTENED_BONUS_VISCERA,
 	)
 
 /datum/livestock_profile/saiga

@@ -16,17 +16,8 @@
 	speak_chance = 2
 	faction = list(FACTION_CHICKENS)
 	botched_butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/poultry = 1)
-	butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/poultry = 1,
-		/obj/item/natural/feather = 1,
-		/obj/item/natural/bone = 1,
-		/obj/item/alch/viscera = 1)
-	perfect_butcher_results = list(
-		/obj/item/reagent_containers/food/snacks/rogue/meat/poultry = 2,
-		/obj/item/natural/feather = 2,
-		/obj/item/natural/bone = 1,
-		/obj/item/alch/sinew = 1,
-		/obj/item/alch/viscera = 1
-		)
+	butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/poultry = 1, /obj/item/natural/feather = 1, /obj/item/natural/bone = 1)
+	perfect_butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/poultry = 1, /obj/item/natural/feather = 2, /obj/item/natural/bone = 1)
 	var/egg_type = /obj/item/reagent_containers/food/snacks/rogue/egg
 	food_type = list(/obj/item/reagent_containers/food/snacks/grown/berries/rogue,/obj/item/natural/worms,/obj/item/seeds,/obj/item/reagent_containers/food/snacks/grown/wheat,/obj/item/reagent_containers/food/snacks/grown/oat,/obj/item/reagent_containers/food/snacks/grown/rice)
 	response_help_continuous = "pets"

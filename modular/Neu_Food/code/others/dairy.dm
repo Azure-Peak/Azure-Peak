@@ -13,15 +13,16 @@
 	..()
 	update_cooktime(user)
 	if(istype(I, /obj/item/reagent_containers/powder/salt))
-		if(!reagents.has_reagent(/datum/reagent/consumable/milk, 15))
+		if(!reagents.has_reagent(/datum/reagent/consumable/milk, MILK_SALTING_MINIMUM))
 			to_chat(user, span_warning("Not enough milk."))
 			return
 		to_chat(user, span_warning("Adding salt to the milk."))
 		playsound(src, pick('sound/foley/waterwash (1).ogg','sound/foley/waterwash (2).ogg'), 100, FALSE)
 		if(do_after(user,short_cooktime, target = src))
 			add_sleep_experience(user, /datum/skill/craft/cooking, user.STAINT)
-			reagents.remove_reagent(/datum/reagent/consumable/milk, 15)
-			reagents.add_reagent(/datum/reagent/consumable/milk/salted, 15)
+			var/salted = min(reagents.get_reagent_amount(/datum/reagent/consumable/milk), MILK_SALTED_PER_SALT)
+			reagents.remove_reagent(/datum/reagent/consumable/milk, salted)
+			reagents.add_reagent(/datum/reagent/consumable/milk/salted, salted)
 			qdel(I)
 
 /*	............	Churning butter	................ */

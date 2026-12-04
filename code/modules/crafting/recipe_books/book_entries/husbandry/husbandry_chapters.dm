@@ -82,7 +82,7 @@
 		<p>To make profit from cow milk, you will need to turn them into butter or cheese. To do so:</p>
 		<ol>
 			<li>Milk a cow with a bucket.</li>
-			<li>Add salt to the bucket. Each salt turns 15 milk into salted milk.</li>
+			<li>Add salt to the bucket. Each salt turns up to [MILK_SALTED_PER_SALT] milk into salted milk, and needs at least [MILK_SALTING_MINIMUM].</li>
 			<li><b>Butter</b>: Use a spoon on a bucket holding 15 salted milk to churn a stick of butter.</li>
 			<li><b>Fresh cheese</b>: Use a cloth on a bucket holding 5 salted milk to strain a fresh cheese. The cloth is kept.</li>
 			<li><b>Cheese wheel</b>: on a table, pack a fresh cheese into a cloth, add three more fresh cheese, and leave it to mature. It becomes a wheel of cheddar and gives the cloth back.</li>

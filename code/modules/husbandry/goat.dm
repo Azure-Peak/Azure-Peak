@@ -50,15 +50,9 @@
 	see_in_dark = 6
 	ride_move_delay = 8
 	animal_species = /mob/living/simple_animal/hostile/retaliate/rogue/goatmale
-	botched_butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 1,
-									/obj/item/alch/viscera = 1,
-									/obj/item/alch/sinew = 2)
-	butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 1,
-						/obj/item/natural/fur/goat = 1,
-						/obj/item/natural/bone = 1, /obj/item/alch/sinew = 2, /obj/item/alch/bone = 1, /obj/item/alch/viscera = 1)
-	perfect_butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 2,
-						/obj/item/natural/fur/goat = 1,
-						/obj/item/natural/bone = 2, /obj/item/alch/sinew = 3, /obj/item/alch/bone = 1, /obj/item/alch/viscera = 1)
+	botched_butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 1)
+	butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 1, /obj/item/natural/bone = 1, /obj/item/alch/bone = 1)
+	perfect_butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 1, /obj/item/natural/bone = 2, /obj/item/alch/bone = 1)
 	head_butcher = /obj/item/natural/head/goat
 	base_intents = list(/datum/intent/simple/headbutt)
 	health = 80
@@ -114,6 +108,10 @@
 
 
 /mob/living/simple_animal/hostile/retaliate/rogue/goat/goatlet
+	botched_butcher_results = null
+	butcher_results = list(/obj/item/natural/bone = 1)
+	perfect_butcher_results = null
+	head_butcher = null
 	icon = 'icons/roguetown/mob/monster/gote.dmi'
 	name = "goatlet"
 	icon_state = "goatlet"
@@ -193,15 +191,9 @@
 	see_in_dark = 6
 	ride_move_delay = 8
 	base_intents = list(/datum/intent/simple/headbutt)
-	botched_butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 1,
-									/obj/item/alch/viscera = 1,
-									/obj/item/alch/sinew = 2)
-	butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 1,
-						/obj/item/natural/fur/goat = 1,
-						/obj/item/natural/bone = 1, /obj/item/alch/sinew = 2, /obj/item/alch/bone = 1, /obj/item/alch/viscera = 1)
-	perfect_butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 2,
-						/obj/item/natural/fur/goat = 1,
-						/obj/item/natural/bone = 2, /obj/item/alch/sinew = 3, /obj/item/alch/bone = 1, /obj/item/alch/viscera = 1)
+	botched_butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 1)
+	butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 1, /obj/item/natural/bone = 1, /obj/item/alch/bone = 1)
+	perfect_butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 1, /obj/item/natural/bone = 2, /obj/item/alch/bone = 1)
 	head_butcher = /obj/item/natural/head/goat
 	faction = list(FACTION_GOATS)
 	mob_biotypes = MOB_ORGANIC|MOB_BEAST
@@ -340,6 +332,10 @@
 
 
 /mob/living/simple_animal/hostile/retaliate/rogue/goat/goatletboy
+	botched_butcher_results = null
+	butcher_results = list(/obj/item/natural/bone = 1)
+	perfect_butcher_results = null
+	head_butcher = null
 	icon = 'icons/roguetown/mob/monster/gote.dmi'
 	name = "goatlet"
 	gender = MALE

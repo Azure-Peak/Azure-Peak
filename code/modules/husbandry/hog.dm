@@ -14,28 +14,9 @@
 	speak_chance = 1
 	see_in_dark = 6
 	animal_species = /mob/living/simple_animal/hostile/retaliate/rogue/swine/hog
-	botched_butcher_results = list(
-		/obj/item/reagent_containers/food/snacks/rogue/meat/fatty = 1,
-		/obj/item/alch/sinew = 2,
-		/obj/item/natural/bone = 2,
-		/obj/item/alch/viscera = 1,
-	)
-	butcher_results = list(
-		/obj/item/reagent_containers/food/snacks/rogue/meat/fatty = 1,
-		/obj/item/natural/bone = 2,
-		/obj/item/alch/sinew = 3,
-		/obj/item/alch/bone = 1,
-		/obj/item/alch/viscera = 2,
-		/obj/item/reagent_containers/food/snacks/rogue/meat/ham = 1,
-	)
-	perfect_butcher_results = list(
-		/obj/item/reagent_containers/food/snacks/rogue/meat/fatty = 2,
-		/obj/item/natural/bone = 2,
-		/obj/item/alch/sinew = 4,
-		/obj/item/alch/bone = 1,
-		/obj/item/alch/viscera = 2,
-		/obj/item/reagent_containers/food/snacks/rogue/meat/ham = 1,
-	)//We get fat instead of hide - pig hide is terrible for much of anything.
+	botched_butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/fatty = 1, /obj/item/natural/bone = 2)
+	butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/fatty = 1, /obj/item/natural/bone = 2, /obj/item/alch/bone = 1)
+	perfect_butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/fatty = 1, /obj/item/natural/bone = 2, /obj/item/alch/bone = 1)//We get fat instead of hide - pig hide is terrible for much of anything.
 
 	health = 140
 	maxHealth = 140
@@ -73,6 +54,9 @@
 			return pick('modular/Creechers/sound/pig1.ogg','modular/Creechers/sound/pig2.ogg',)
 
 /mob/living/simple_animal/hostile/retaliate/rogue/swine/piglet
+	botched_butcher_results = null
+	butcher_results = list(/obj/item/natural/bone = 1)
+	perfect_butcher_results = null
 	name = "piglet"
 	desc = "An infant swine."
 	icon_state = "piggie_piglin"
@@ -146,28 +130,9 @@
 	emote_see = list("eyes the surroundings.", "flicks its ears.")
 	speak_chance = 1
 	see_in_dark = 6
-	botched_butcher_results = list(
-		/obj/item/reagent_containers/food/snacks/rogue/meat/fatty = 1,
-		/obj/item/alch/sinew = 2,
-		/obj/item/natural/bone = 2,
-		/obj/item/alch/viscera = 1,
-	)
-	butcher_results = list(
-		/obj/item/reagent_containers/food/snacks/rogue/meat/fatty = 1,
-		/obj/item/natural/bone = 2,
-		/obj/item/alch/sinew = 3,
-		/obj/item/alch/bone = 1,
-		/obj/item/alch/viscera = 2,
-		/obj/item/reagent_containers/food/snacks/rogue/meat/ham = 1,
-	)
-	perfect_butcher_results = list(
-		/obj/item/reagent_containers/food/snacks/rogue/meat/fatty = 2,
-		/obj/item/natural/bone = 2,
-		/obj/item/alch/sinew = 4,
-		/obj/item/alch/bone = 1,
-		/obj/item/alch/viscera = 2,
-		/obj/item/reagent_containers/food/snacks/rogue/meat/ham = 1,
-	)//We get fat instead of hide - pig hide is terrible for much of anything.
+	botched_butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/fatty = 1, /obj/item/natural/bone = 2)
+	butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/fatty = 1, /obj/item/natural/bone = 2, /obj/item/alch/bone = 1)
+	perfect_butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/fatty = 1, /obj/item/natural/bone = 2, /obj/item/alch/bone = 1)//We get fat instead of hide - pig hide is terrible for much of anything.
 	faction = list(FACTION_PIGS)
 	mob_biotypes = MOB_ORGANIC|MOB_BEAST
 	base_intents = list(/datum/intent/simple/headbutt/saiga)
@@ -232,6 +197,9 @@
 	return ..()
 
 /mob/living/simple_animal/hostile/retaliate/rogue/swine/hog/piglet
+	botched_butcher_results = null
+	butcher_results = list(/obj/item/natural/bone = 1)
+	perfect_butcher_results = null
 	name = "piglet"
 	desc = "An infant swine."
 	gender = MALE
