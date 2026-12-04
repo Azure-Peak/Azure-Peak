@@ -79,7 +79,6 @@ GLOBAL_LIST_INIT(livestock_tasks, init_subtypes_w_path_keys(/datum/livestock_tas
 
 /datum/livestock_task/reproduce
 	name = "Breed"
-	is_active = TRUE
 	females_only = TRUE
 	active_text = "a breeder"
 	active_text_herd = "breeders"
@@ -104,7 +103,7 @@ GLOBAL_LIST_INIT(livestock_tasks, init_subtypes_w_path_keys(/datum/livestock_tas
 /datum/livestock_task/reproduce/complete(datum/component/domestic_animal/animal)
 	var/mob/living/simple_animal/pawn = animal.parent
 	var/room = animal.profile.max_population - GLOB.livestock_counts[animal.profile.population_type]
-	for(var/i in 1 to min(animal.task_counts, room))
+	for(var/i in 1 to min(animal.breed_counts, room))
 		pawn.give_birth()
 	return TRUE
 
@@ -123,6 +122,7 @@ GLOBAL_LIST_INIT(livestock_tasks, init_subtypes_w_path_keys(/datum/livestock_tas
 
 /datum/livestock_task/reproduce/lay_eggs
 	name = "Lay"
+	is_active = TRUE
 	active_text = "an egg-layer"
 	active_text_herd = "egg-layers"
 	doing_text = "laying eggs"

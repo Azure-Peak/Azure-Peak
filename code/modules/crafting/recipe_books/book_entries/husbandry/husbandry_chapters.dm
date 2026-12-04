@@ -23,7 +23,7 @@
 		<p>Tasks on an animal can be set by right clicking on them and opening a radial menu. This allow you to designated what an animal is for. To start a task, it must have been fed enough food.</p>
 		<p>Tasks includes:</p>
 		<ul>
-			<li><b>Reproduction (Female only, usually)</b>: If there's a male nearby and enough food, it will attempt to produce a child or an egg</li>
+			<li><b>Reproduction (Female only, usually)</b>: If there's a male nearby and enough food, it will attempt to produce a child. This runs alongside the animal's other task and has its own feed cost. It can be stopped and started from the same menu.</li>
 			<li><b>Egg-laying (Chicken Only)</b>: Reproduction for chicken, and can produce unfertilized eggs if there's no males nearby. Need a nest.</li>
 			<li><b>Milking (Female only, usually)</b>: Produce milk so long as they are fed, which can be extracted by left-clicking them with a bucket to automatically milk as much as you can</li>
 			<li><b>Fattening</b>: Certain animals can be fattened. If they are not fattened, slaughtering them will generally be barely profitable or unprofitable. Fattening them let you convert cheap food into better animal product. If an animal starve for too long, however, they will lose their fattening. They will however not die of starvation.</li>

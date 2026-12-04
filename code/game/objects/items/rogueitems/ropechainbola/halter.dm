@@ -31,7 +31,7 @@
 	. = ..()
 	. += span_info("Use it on a domestic or tame animal to lead it. It can herd up to [HALTER_MAX_LED] animals or herds at once. They can be as far away as [HALTER_SNAP_DISTANCE] tiles before the halter snaps.")
 	. += span_info("It can be clicked onto a fence or tree to tie them there. Pick up a tied halter to untie it.")
-	. += span_info("Hold it or hang it on a hip to lead. Dropping or stowing the halter lets the animals go.")
+	. += span_info("Hold it or hang it on your hip to lead. Dropping or stowing the halter lets the animals go.")
 
 /obj/item/halter/pre_attack(atom/target, mob/living/user, params)
 	var/static/list/tie_posts = typecacheof(list(

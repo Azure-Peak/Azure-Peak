@@ -32,7 +32,7 @@ GLOBAL_LIST_INIT(livestock_profiles, init_subtypes_w_path_keys(/datum/livestock_
 	specialist_produce_bonus = CATTLE_SPECIALIST_BONUS_MILK
 	max_herd_size = CATTLE_MAX_HERD_SIZE
 	grazes = TRUE
-	female_default_task = /datum/livestock_task/reproduce
+	female_default_task = /datum/livestock_task/produce/milk
 	male_default_task = /datum/livestock_task/fatten
 	tasks = list(
 		/datum/livestock_task/grow = list(CATTLE_GROW_FOOD, CATTLE_GROW_TIME),
@@ -69,7 +69,7 @@ GLOBAL_LIST_INIT(livestock_profiles, init_subtypes_w_path_keys(/datum/livestock_
 	max_population = GOAT_MAX_POPULATION
 	max_herd_size = GOAT_MAX_HERD_SIZE
 	grazes = TRUE
-	female_default_task = /datum/livestock_task/reproduce
+	female_default_task = /datum/livestock_task/produce/shear
 	male_default_task = /datum/livestock_task/fatten
 	tasks = list(
 		/datum/livestock_task/grow = list(GOAT_GROW_FOOD, GOAT_GROW_TIME),
@@ -93,7 +93,6 @@ GLOBAL_LIST_INIT(livestock_profiles, init_subtypes_w_path_keys(/datum/livestock_
 	max_food_unit = SWINE_MAX_FOOD_UNIT
 	max_population = SWINE_MAX_POPULATION
 	max_herd_size = SWINE_MAX_HERD_SIZE
-	female_default_task = /datum/livestock_task/reproduce
 	male_default_task = /datum/livestock_task/fatten
 	tasks = list(
 		/datum/livestock_task/grow = list(SWINE_GROW_FOOD, SWINE_GROW_TIME),
@@ -138,7 +137,6 @@ GLOBAL_LIST_INIT(livestock_profiles, init_subtypes_w_path_keys(/datum/livestock_
 	max_population = SAIGA_MAX_POPULATION
 	max_herd_size = SAIGA_MAX_HERD_SIZE
 	grazes = TRUE
-	female_default_task = /datum/livestock_task/reproduce
 	tasks = list(
 		/datum/livestock_task/grow = list(SAIGA_GROW_FOOD, SAIGA_GROW_TIME),
 		/datum/livestock_task/reproduce = list(SAIGA_REPRODUCE_FOOD, SAIGA_REPRODUCE_TIME),
@@ -154,7 +152,6 @@ GLOBAL_LIST_INIT(livestock_profiles, init_subtypes_w_path_keys(/datum/livestock_
 	max_population = FOGBEAST_MAX_POPULATION
 	max_herd_size = FOGBEAST_MAX_HERD_SIZE
 	grazes = TRUE
-	female_default_task = /datum/livestock_task/reproduce
 	tasks = list(
 		/datum/livestock_task/grow = list(FOGBEAST_GROW_FOOD, FOGBEAST_GROW_TIME),
 		/datum/livestock_task/reproduce = list(FOGBEAST_REPRODUCE_FOOD, FOGBEAST_REPRODUCE_TIME),
@@ -171,7 +168,7 @@ GLOBAL_LIST_INIT(livestock_profiles, init_subtypes_w_path_keys(/datum/livestock_
 	max_food_unit = BEESPIDER_MAX_FOOD_UNIT
 	max_population = BEESPIDER_MAX_POPULATION
 	max_herd_size = BEESPIDER_MAX_HERD_SIZE
-	female_default_task = /datum/livestock_task/reproduce
+	female_default_task = /datum/livestock_task/produce/honey
 	male_default_task = /datum/livestock_task/produce/honey
 	tasks = list(
 		/datum/livestock_task/grow = list(BEESPIDER_GROW_FOOD, BEESPIDER_GROW_TIME),

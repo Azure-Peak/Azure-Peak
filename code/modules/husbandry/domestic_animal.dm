@@ -28,6 +28,10 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	var/count = 1
 	/// How many in the current herd the task was paid for when it started. This way we don't get free / unexpected birth or produce fatten etc. when herd size changes mid task. However, for simplification sake we do not track the tasks timer individually on each herd animal
 	var/task_counts = 1
+	var/breeding = TRUE
+	var/breed_ends_at = 0
+	var/breed_counts = 0
+	var/next_breed_check = 0
 	var/base_name
 	var/base_plural
 	var/losing_animals = FALSE
@@ -203,6 +207,7 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	count--
 	GLOB.livestock_counts[profile.population_type]--
 	task_counts = min(task_counts, count)
+	breed_counts = min(breed_counts, count)
 	losing_animals = TRUE
 	if(damage_share > 0)
 		pawn.adjustHealth(-damage_share, updating_health = FALSE, forced = TRUE)
@@ -214,6 +219,7 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	if(single_animal)
 		single_animal.tried_joining = TRUE
 		single_animal.active_task = active_task
+		single_animal.breeding = breeding
 		single_animal.fattened_count = was_fattened ? 1 : 0
 		single_animal.fleece = fleece_share
 	if(damage_share > 0)
@@ -273,6 +279,7 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 
 /datum/component/domestic_animal/proc/add_food(amount)
 	food_unit = min(food_unit + amount, max_food_unit)
+	next_breed_check = 0
 	if(!task_ends_at)
 		pick_task()
 
@@ -361,6 +368,11 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	if(!tried_joining && isturf(pawn.loc))
 		tried_joining = TRUE
 		addtimer(CALLBACK(src, PROC_REF(join_nearby_herd)), 1)
+	process_task()
+	if(!QDELETED(src) && !QDELETED(parent))
+		process_breeding()
+
+/datum/component/domestic_animal/proc/process_task()
 	if(task_ends_at)
 		if(world.time >= task_ends_at)
 			complete_task()
@@ -380,10 +392,65 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	if(!start_task())
 		starve()
 
+/datum/component/domestic_animal/proc/breed_task()
+	if(!(/datum/livestock_task/reproduce in tasks))
+		return null
+	var/datum/livestock_task/reproduce/task = GLOB.livestock_tasks[/datum/livestock_task/reproduce]
+	return task.is_eligible(src) ? task : null
+
+/datum/component/domestic_animal/proc/process_breeding()
+	var/datum/livestock_task/reproduce/task = breed_task()
+	if(!task)
+		return
+	if(breed_ends_at)
+		if(world.time >= breed_ends_at)
+			breed_ends_at = 0
+			task.complete(src)
+			breed_counts = 0
+		return
+	if(!breeding || world.time < next_breed_check)
+		return
+	if(current_task && !task_ends_at)
+		return
+	next_breed_check = world.time + LIVESTOCK_IDLE_ACTIVE_RECHECK
+	var/cost = task_food(task) * count
+	if(food_unit < cost || !task.can_start(src))
+		return
+	food_unit -= cost
+	breed_counts = count
+	var/time = task_time(task)
+	var/tending = tending_level()
+	if(tending)
+		time *= 1 - LIVESTOCK_HERDSMAN_SPEEDUP - (tending == LIVESTOCK_TENDED_BY_SPECIALIST ? LIVESTOCK_SPECIALIST_SPEEDUP : 0)
+		tended_at = world.time
+	breed_ends_at = world.time + time
+	hungry_since = 0
+
+/datum/component/domestic_animal/proc/breed_examine()
+	var/datum/livestock_task/reproduce/task = breed_task()
+	if(!task)
+		return null
+	if(breed_ends_at)
+		var/time_left = breed_ends_at - world.time
+		if(time_left <= 0)
+			return "[theyre()] [task.doing_text]."
+		return "[theyre()] [task.doing_text], [task.finish_text] [DisplayTimeText(time_left, 1)]."
+	if(!breeding)
+		return "[theyre()] not breeding."
+	var/text = count > 1 ? task.active_text_herd : task.active_text
+	var/blocked = task.blocked_text(src)
+	if(blocked)
+		return "[theyre()] [text], but [blocked]."
+	var/cost = task_food(task) * count
+	if(food_unit < cost)
+		var/remaining = cost - food_unit
+		return span_warning("[they_verb("need")] [remaining] more handful[remaining == 1 ? "" : "s"] of feed to breed ([food_unit]/[cost]).")
+	return "[theyre()] [text]."
+
 /datum/component/domestic_animal/proc/pick_task()
 	current_task = null
 	for(var/task_type in list(/datum/livestock_task/grow, active_task, /datum/livestock_task/idle))
-		if(!(task_type in tasks))
+		if(!(task_type in tasks) || task_type == /datum/livestock_task/reproduce)
 			continue
 		var/datum/livestock_task/task = GLOB.livestock_tasks[task_type]
 		if(task.can_start(src))
@@ -415,11 +482,15 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	var/mob/living/simple_animal/pawn = parent
 	var/list/options = available_active_tasks()
 	var/can_gather = length(gatherable_nearby())
-	if(!length(options) && !can_gather)
+	var/datum/livestock_task/reproduce/breed = breed_task()
+	if(!length(options) && !can_gather && !breed)
 		return FALSE
 	var/list/choices = list()
 	for(var/datum/livestock_task/task as anything in options)
 		choices[task.name] = task.menu_image(src)
+	var/breed_choice = breeding ? "Stop Breeding" : "Breed"
+	if(breed)
+		choices[breed_choice] = breed.menu_image(src)
 	if(can_gather)
 		choices["Gather"] = image(icon = pawn.icon, icon_state = pawn.icon_living)
 	var/choice = show_radial_menu(user, parent, choices, require_near = TRUE, tooltips = TRUE)
@@ -427,6 +498,11 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 		return TRUE
 	if(choice == "Gather")
 		gather(user)
+		return TRUE
+	if(breed && choice == breed_choice)
+		breeding = !breeding
+		next_breed_check = 0
+		to_chat(user, span_notice("\The [parent] will [breeding ? "now" : "no longer"] breed."))
 		return TRUE
 	for(var/datum/livestock_task/task as anything in options)
 		if(task.name != choice)
@@ -550,6 +626,7 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	GLOB.livestock_counts[profile.population_type] += amount - count
 	count = amount
 	task_counts = min(task_counts, count)
+	breed_counts = min(breed_counts, count)
 	fattened_count = min(fattened_count, count)
 	tried_joining = TRUE
 	update_herd()
@@ -608,6 +685,7 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 		GLOB.livestock_counts[profile.population_type]--
 		corpse = drop_corpse(was_fattened)
 	task_counts = min(task_counts, count)
+	breed_counts = min(breed_counts, count)
 	if(pawn.stat != DEAD)
 		pawn.adjustHealth(-initial(pawn.maxHealth) * amount, updating_health = FALSE, forced = TRUE)
 	update_herd()
@@ -737,6 +815,9 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 			var/doing_line = current_task.doing_examine(src)
 			if(doing_line)
 				status += task_ends_at ? doing_line : span_warning(doing_line)
+		var/breed_line = breed_examine()
+		if(breed_line)
+			status += breed_line
 		if(udder)
 			status += udder_examine()
 		if(grows_fleece() && !pawn.adult_growth)
