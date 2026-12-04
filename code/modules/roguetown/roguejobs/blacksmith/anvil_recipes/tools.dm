@@ -452,6 +452,15 @@
 	created_item = /obj/item/cooking/pan
 	display_category = ITEM_CAT_TOOLS_COOKWARE
 
+/datum/anvil_recipe/tools/iron/folding_grill
+	name = "Folding Grill (+1 Iron)"
+	category = "Iron"
+	req_bar = /obj/item/ingot/iron
+	additional_items = list(/obj/item/ingot/iron)
+	created_item = /obj/item/folding_grill
+	craftdiff = SKILL_LEVEL_APPRENTICE
+	display_category = ITEM_CAT_TOOLS_COOKWARE
+
 /datum/anvil_recipe/tools/iron/keyring
 	name = "Keyrings (x3)"
 	category = "Iron"
