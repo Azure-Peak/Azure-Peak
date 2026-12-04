@@ -30,10 +30,10 @@
 	var/facing = npc_face_dir(pawn, target)
 	var/side = controller.blackboard[BB_WEAVE_SIDE] || pick(-1, 1)
 	var/turf/destination = get_step(pawn, turn(facing, 90 * side))
-	if(!pawn.check_dodge_turf(destination))
+	if(!pawn.check_evade_turf(destination))
 		side = -side
 		destination = get_step(pawn, turn(facing, 90 * side))
-	if(!pawn.check_dodge_turf(destination) || !pawn.npc_walk_step(destination))
+	if(!pawn.check_evade_turf(destination) || !pawn.npc_walk_step(destination))
 		start_run(controller, pawn, target, side, reading_windup)
 		return AI_BEHAVIOR_DELAY
 	var/steps_left = (controller.blackboard[BB_WEAVE_STEPS_LEFT] || rand(RANGED_WEAVE_RUN_MIN, RANGED_WEAVE_RUN_MAX)) - 1

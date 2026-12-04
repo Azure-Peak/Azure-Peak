@@ -111,6 +111,9 @@
 			return FALSE
 	return TRUE
 
+/mob/living/proc/check_evade_turf(turf/check_turf)
+	return check_dodge_turf(check_turf) && !check_turf.ai_path_weight
+
 /mob/living/proc/combat_sidestep(atom/target, list/offsets, prefer_flank = FALSE)
 	if(QDELETED(target) || !isturf(loc) || !isturf(target.loc))
 		return FALSE

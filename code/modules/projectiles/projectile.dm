@@ -494,6 +494,17 @@
 #undef DO_NOT_QDEL
 #undef FORCE_QDEL
 
+/obj/projectile/proc/get_blast_radius()
+	return 0
+
+/obj/projectile/proc/landing_blast_turfs()
+	if(!arcshot || !isturf(original))
+		return null
+	var/blast_radius = get_blast_radius()
+	if(blast_radius <= 0)
+		return null
+	return RANGE_TURFS(blast_radius, original)
+
 /obj/projectile/proc/select_target(turf/T, atom/target)			//Select a target from a turf.
 	if((original in T) && can_hit_target(original, permutated, TRUE, TRUE))
 		return original
@@ -605,10 +616,10 @@
 	trajectory = new(starting.x, starting.y, starting.z, pixel_x, pixel_y, Angle, SSprojectiles.global_pixel_speed)
 	last_projectile_move = world.time
 	fired = TRUE
-	var/turf/aimed_turf = get_turf(original)
-	if(!hitscan && aimed_turf)
-		for(var/mob/living/aimed_at in aimed_turf)
-			SEND_SIGNAL(aimed_at, COMSIG_LIVING_PROJECTILE_INCOMING, src)
+	if(!hitscan)
+		for(var/turf/warned_turf as anything in (landing_blast_turfs() || list(get_turf(original))))
+			for(var/mob/living/aimed_at in warned_turf)
+				SEND_SIGNAL(aimed_at, COMSIG_LIVING_PROJECTILE_INCOMING, src)
 	if(hitscan)
 		process_hitscan()
 	if(!(datum_flags & PROCESSING_PROJECTILE))
