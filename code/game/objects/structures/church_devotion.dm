@@ -334,7 +334,7 @@ GLOBAL_LIST_INIT(church_relic_colors, list(
 	id = "concord"
 	branch = "Provisions"
 	name = "The Divine Concord"
-	description = "Allows the church to import faction Scomstones, known as Rings of Communion."
+	description = "Allows the church to import Rings of Communion, which grant access to the church's SCOMline."
 	tier = 2
 	cost = 500
 	prerequisites = list("requisitions")

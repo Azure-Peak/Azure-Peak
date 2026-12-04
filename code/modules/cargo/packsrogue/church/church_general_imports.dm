@@ -55,7 +55,7 @@
 	cost = 30
 	quantity = 3
 	required_upgrade = "concord"
-	item_type = /obj/item/scomstone/church
+	item_type = /obj/item/scomstone/bad/church
 
 /datum/church_requisition/repair_kit_metal
 	id = "repair_kit_metal"
