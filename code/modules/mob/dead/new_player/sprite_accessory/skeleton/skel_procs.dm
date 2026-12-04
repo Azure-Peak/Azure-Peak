@@ -73,7 +73,7 @@
 /datum/skeleton_features/proc/apply(mob/living/carbon/human/H, list/answers)
 	if(!answers || QDELETED(H))
 		return
-	if(name_role)
+	if(name_role && ("Name" in answers))
 		H.apply_chosen_name(UNLINT(html_decode(answers["Name"])), name_role)
 	if(ask_flavor && answers["Flavor Text"] == "Clear Both")
 		H.clear_flavor_text()

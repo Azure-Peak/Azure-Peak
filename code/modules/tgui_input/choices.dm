@@ -15,8 +15,8 @@
 
 	var/datum/tgui_choices_input/input = new(message, title, questions, requires, defaults, validators, descriptions, option_descriptions, ui_state)
 	input.ui_interact(user)
-	input.wait(user)
-	. = input.get_shown_answers()
+	if(input.wait(user))
+		. = input.get_shown_answers()
 	qdel(input)
 
 /// A requirement is one answer or a list of allowed answers.
@@ -73,13 +73,18 @@
 /datum/tgui_choices_input/proc/wait(mob/user)
 	var/client/seen_client = user.client
 	var/reopen_at = 0
+	var/give_up_at = 0
 	while(!submitted && !QDELETED(src) && !QDELETED(user))
 		if(user.client != seen_client)
 			seen_client = user.client
 			reopen_at = world.time + 2 SECONDS
+			give_up_at = seen_client ? 0 : world.time + TGUI_CHOICES_DISCONNECT_TIMEOUT
+		if(give_up_at && world.time >= give_up_at)
+			return FALSE
 		if(seen_client && world.time >= reopen_at && !SStgui.get_open_ui(user, src))
 			ui_interact(user)
 		sleep(seen_client ? 0.2 SECONDS : 1 SECONDS)
+	return TRUE
 
 /datum/tgui_choices_input/proc/is_shown(question)
 	var/list/needed = requires[question]

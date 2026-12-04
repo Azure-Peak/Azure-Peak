@@ -714,6 +714,7 @@ GLOBAL_LIST_EMPTY(loadout_selected_advclasses)
 	var/datum/outfit/outfit_path = null
 	var/datum/outfit/actual_outfit = null
 	var/advclass_path = GLOB.loadout_selected_advclasses[REF(H)]
+	var/datum/advclass/outfit_advclass = null
 
 	if(is_migrant)
 		// Get outfit from migrant role - check if it uses advclass_cat_rolls or direct outfit
@@ -728,6 +729,7 @@ GLOBAL_LIST_EMPTY(loadout_selected_advclasses)
 			var/datum/advclass/advclass_datum = new advclass_path()
 			if(advclass_datum.outfit)
 				actual_outfit = advclass_datum.outfit
+				outfit_advclass = advclass_datum
 		else if(MR.advclass_cat_rolls)
 			to_chat(usr, span_warning("No advclass selected for this migrant role. Use the Advclass button to select one."))
 		qdel(MR)
@@ -744,10 +746,13 @@ GLOBAL_LIST_EMPTY(loadout_selected_advclasses)
 			advclass_datum = new advclass_path()
 			if(advclass_datum.outfit)
 				actual_outfit = advclass_datum.outfit
+				outfit_advclass = advclass_datum
 
 	// Equip the outfit if available - equipOutfit handles pre_equip and post_equip internally
 	if(actual_outfit)
-		H.equipOutfit(actual_outfit)
+		var/datum/outfit/outfit_instance = new actual_outfit()
+		outfit_instance.advclass = outfit_advclass
+		H.equipOutfit(outfit_instance)
 	else
 		to_chat(usr, span_warning("No outfit available for this [is_migrant ? "migrant role" : "job"]."))
 
@@ -889,6 +894,7 @@ GLOBAL_LIST_EMPTY(loadout_selected_advclasses)
 	var/datum/outfit/outfit_path = null
 	var/datum/outfit/actual_outfit = null
 	var/advclass_path = GLOB.loadout_selected_advclasses[REF(H)]
+	var/datum/advclass/outfit_advclass = null
 
 	if(is_migrant)
 		// Get outfit from migrant role - check if it uses advclass_cat_rolls or direct outfit
@@ -903,6 +909,7 @@ GLOBAL_LIST_EMPTY(loadout_selected_advclasses)
 			var/datum/advclass/advclass_datum = new advclass_path()
 			if(advclass_datum.outfit)
 				actual_outfit = advclass_datum.outfit
+				outfit_advclass = advclass_datum
 		else if(MR.advclass_cat_rolls)
 			to_chat(usr, span_warning("No advclass selected for this migrant role. Use the Advclass button to select one."))
 		qdel(MR)
@@ -918,6 +925,7 @@ GLOBAL_LIST_EMPTY(loadout_selected_advclasses)
 			var/datum/advclass/advclass_datum = new advclass_path()
 			if(advclass_datum.outfit)
 				actual_outfit = advclass_datum.outfit
+				outfit_advclass = advclass_datum
 
 	// Clear existing equipment and spells if requested
 	if(delete_existing)
@@ -936,7 +944,9 @@ GLOBAL_LIST_EMPTY(loadout_selected_advclasses)
 	// Equip the outfit if available - equipOutfit handles pre_equip and post_equip internally
 	// Note: pre_equip hooks may grant spells as part of the equipment process
 	if(actual_outfit)
-		H.equipOutfit(actual_outfit)
+		var/datum/outfit/outfit_instance = new actual_outfit()
+		outfit_instance.advclass = outfit_advclass
+		H.equipOutfit(outfit_instance)
 		H.regenerate_icons()
 
 	// For migrant roles, spells are already applied via the outfit

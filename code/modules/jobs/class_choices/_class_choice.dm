@@ -89,7 +89,8 @@
 			if("backpack_contents")
 				LAZYINITLIST(outfit.backpack_contents)
 				for(var/path in value)
-					outfit.backpack_contents[path] += value[path] || 1
+					var/existing = (path in outfit.backpack_contents) ? (outfit.backpack_contents[path] || 1) : 0
+					outfit.backpack_contents[path] = existing + (value[path] || 1)
 			else
 				if(!(key in outfit.vars))
 					stack_trace("class choice [type] option [option] sets unknown outfit var [key]")

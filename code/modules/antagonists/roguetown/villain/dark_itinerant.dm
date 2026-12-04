@@ -24,7 +24,7 @@
 	H.cmode_music = 'sound/music/combat_heretic.ogg'
 	H.faction = list(FACTION_UNDEAD)
 	to_chat(owner, span_danger("I'm a servant to the ALMIGHTY. They call it the UNSPEAKABLE. I SHALL WRECK HAVOK and SURVIVE."))
-	INVOKE_ASYNC(H, TYPE_PROC_REF(/mob/living/carbon/human, equipOutfit), outfit_path)
+	H.equip_outfit_async(outfit_path)
 
 /datum/antagonist/zizo_knight/squire
 	name = "Dark Itinerant Squire"

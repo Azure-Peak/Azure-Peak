@@ -249,6 +249,9 @@
 
 	if(applies_post_equipment)
 		apply_character_post_equipment(H)
+	if(H.mind)
+		var/datum/job/assigned_job = SSjob.GetJob(H.mind.assigned_role)
+		assigned_job?.refresh_readyup_repair_kit(H)
 	if(horse)
 		var/turf/TU = get_turf(H)
 		if(TU)

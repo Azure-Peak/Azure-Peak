@@ -33,7 +33,7 @@
 	var/mob/living/carbon/human/H = owner.current
 	H.cmode_music = 'sound/music/combat_cult.ogg'
 	H.faction = list(FACTION_UNDEAD)
-	INVOKE_ASYNC(H, TYPE_PROC_REF(/mob/living/carbon/human, equipOutfit), /datum/outfit/job/roguetown/unbound_deathknight)
+	H.equip_outfit_async(/datum/outfit/job/roguetown/unbound_deathknight)
 
 /datum/antagonist/unbound_death_knight/greet()
 	sleep(5 SECONDS) // Lets all other messages finish before we start.
