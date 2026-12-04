@@ -170,6 +170,15 @@
 	trade_good_id = TRADE_GOOD_CHEESE
 	category = "Animal"
 
+/datum/roguestock/stockpile/fresh_cheese
+	market_target = MARKET_TARGET_MODEST
+	name = "Fresh Cheese"
+	desc = "The product of milk and salt."
+	item_type = /obj/item/reagent_containers/food/snacks/rogue/cheese
+	trade_good_id = TRADE_GOOD_FRESH_CHEESE
+	market_never_buys = TRUE
+	category = "Animal"
+
 /datum/roguestock/stockpile/salumoi
 	market_target = MARKET_TARGET_MODEST
 	name = "Salumoi"
