@@ -19,7 +19,7 @@
 /// Skeletonizes the owner using shared become_skeleton() proc.
 /datum/antagonist/unbound_death_knight/proc/skeletonize()
 	var/mob/living/carbon/human/L = owner.current
-	L.become_skeleton()
+	L.become_skeleton(FALSE)
 	ADD_TRAIT(L, TRAIT_HEAVYARMOR, TRAIT_GENERIC)
 	ADD_TRAIT(L, TRAIT_SHATTER_KILL, TRAIT_GENERIC)
 	ADD_TRAIT(L, TRAIT_NONAMESTEAL, TRAIT_GENERIC)
@@ -178,7 +178,7 @@
 		/obj/item/rogueweapon/scabbard/sheath = 1
 	)
 	H.set_blindness(0)
-	INVOKE_ASYNC(H, TYPE_PROC_REF(/mob/living/carbon/human, select_skeleton_features))
+	INVOKE_ASYNC(H, TYPE_PROC_REF(/mob/living/carbon/human, select_skeleton_features), FALSE, list(), null, TRUE)
 
 /obj/item/clothing/head/roguetown/helmet/bascinet/pigface/black
 	color = CLOTHING_BLACK

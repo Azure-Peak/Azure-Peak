@@ -47,7 +47,7 @@
 /datum/outfit/job/roguetown/wretch/ancient_deathknight/pre_equip(mob/living/carbon/human/H)
 	..()
 
-	H.become_skeleton()
+	H.become_skeleton(FALSE)
 	H.can_do_sex = FALSE
 	change_origin(H, /datum/virtue/origin/unselectable/skeleton, "Legion")
 
@@ -96,12 +96,13 @@
 	H.energy = H.max_energy
 
 	to_chat(H, span_danger("You are playing an Antagonist role. Your very existence is an abomination — everyone is justified in laying you down. You are an ancient warrior risen from death, not a comedic skeleton. Having fun with your character is encouraged, but do not use the role to grief or disregard the setting — play it with gravitas and create memorable moments. Failure to maintain High Roleplay standards may result in punishment."))
-	var/datum/skeleton_features/features = new(H, FALSE, "Unbound Ancient Death Knight")
+	var/datum/skeleton_features/features = new(H, FALSE, "Unbound Ancient Death Knight", TRUE)
 	var/list/questions = list()
 	var/list/defaults = list()
 	var/list/validators = list()
-	features.add_questions(questions, defaults, validators)
-	features.apply(H, ask_class_choices(H, questions, defaults, validators))
+	var/list/descriptions = list()
+	features.add_questions(questions, defaults, validators, descriptions)
+	features.apply(H, ask_class_choices(H, questions, defaults, validators, descriptions))
 
 /datum/class_choice/ancient_deathknight_helm
 	name = "Helm"

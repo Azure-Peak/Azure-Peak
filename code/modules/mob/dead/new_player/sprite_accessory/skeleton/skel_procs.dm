@@ -1,9 +1,10 @@
-/mob/living/carbon/human/proc/select_skeleton_features(with_body = FALSE, list/questions = list(), name_role)
-	var/datum/skeleton_features/features = new(src, with_body, name_role)
+/mob/living/carbon/human/proc/select_skeleton_features(with_body = FALSE, list/questions = list(), name_role, ask_flavor = FALSE)
+	var/datum/skeleton_features/features = new(src, with_body, name_role, ask_flavor)
 	var/list/defaults = list()
 	var/list/validators = list()
-	features.add_questions(questions, defaults, validators)
-	var/list/answers = tgui_input_choices(src, "Choose your features.", "Skeleton", questions, null, defaults, validators)
+	var/list/descriptions = list()
+	features.add_questions(questions, defaults, validators, descriptions)
+	var/list/answers = tgui_input_choices(src, "Choose your features.", "Skeleton", questions, null, defaults, validators, descriptions)
 	if(!answers || QDELETED(src))
 		return null
 	features.apply(src, answers)
@@ -12,6 +13,7 @@
 /datum/skeleton_features
 	var/with_body
 	var/name_role
+	var/ask_flavor
 	var/has_head
 	var/list/valid_skulls = list("Human" = null)
 	var/list/valid_tails = list("none" = "none")
@@ -19,9 +21,10 @@
 	var/list/current
 	var/current_name
 
-/datum/skeleton_features/New(mob/living/carbon/human/H, with_body = FALSE, name_role)
+/datum/skeleton_features/New(mob/living/carbon/human/H, with_body = FALSE, name_role, ask_flavor = FALSE)
 	src.with_body = with_body
 	src.name_role = name_role
+	src.ask_flavor = ask_flavor && (H.flavortext || H.ooc_notes)
 	current_name = H.real_name
 	for(var/skull_path in subtypesof(/datum/sprite_accessory/snout/skeleton))
 		var/datum/sprite_accessory/skull = new skull_path()
@@ -48,7 +51,7 @@
 		if(tail_organ && valid_tails[tail_name] == tail_organ.accessory_type)
 			current["Tail"] = tail_name
 
-/datum/skeleton_features/proc/add_questions(list/questions, list/defaults, list/validators)
+/datum/skeleton_features/proc/add_questions(list/questions, list/defaults, list/validators, list/descriptions)
 	if(name_role)
 		questions.Insert(1, "Name")
 		questions["Name"] = MAX_NAME_LEN
@@ -62,12 +65,18 @@
 	questions["Tail"] = valid_tails
 	for(var/question in current)
 		defaults[question] = current[question]
+	if(ask_flavor)
+		questions["Flavor Text"] = list("Keep Both", "Clear Both")
+		defaults["Flavor Text"] = "Keep Both"
+		descriptions["Flavor Text"] = SKELETON_FLAVOR_QUESTION
 
 /datum/skeleton_features/proc/apply(mob/living/carbon/human/H, list/answers)
 	if(!answers || QDELETED(H))
 		return
 	if(name_role)
 		H.apply_chosen_name(UNLINT(html_decode(answers["Name"])), name_role)
+	if(ask_flavor && answers["Flavor Text"] == "Clear Both")
+		H.clear_flavor_text()
 	if(with_body && ("Body Type" in answers))
 		H.pronouns = answers["Pronouns"]
 		H.gender = body_types[answers["Body Type"]]

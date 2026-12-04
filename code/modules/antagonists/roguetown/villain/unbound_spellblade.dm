@@ -19,7 +19,7 @@
 
 /datum/antagonist/unbound_spellblade/proc/skeletonize()
 	var/mob/living/carbon/human/L = owner.current
-	L.become_skeleton()
+	L.become_skeleton(FALSE)
 	ADD_TRAIT(L, TRAIT_MEDIUMARMOR, TRAIT_GENERIC)
 	ADD_TRAIT(L, TRAIT_ARCYNE, TRAIT_GENERIC)
 	ADD_TRAIT(L, TRAIT_SHATTER_KILL, TRAIT_GENERIC)
@@ -226,7 +226,7 @@
 		existing_eyes.Insert(H)
 
 	H.energy = H.max_energy
-	INVOKE_ASYNC(H, TYPE_PROC_REF(/mob/living/carbon/human, select_skeleton_features))
+	INVOKE_ASYNC(H, TYPE_PROC_REF(/mob/living/carbon/human, select_skeleton_features), FALSE, list(), null, TRUE)
 
 /obj/item/clothing/suit/roguetown/armor/chainmail/hauberk/black
 	color = CLOTHING_BLACK
