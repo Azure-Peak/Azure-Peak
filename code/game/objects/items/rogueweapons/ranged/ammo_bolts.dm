@@ -4,6 +4,7 @@
 //bolts ฅ^•ﻌ•^ฅ
 
 /obj/item/ammo_casing/caseless/rogue/bolt
+	tumbles_when_thrown = FALSE
 	name = "bolt"
 	desc = "A durable iron bolt that will pierce a skull easily."
 	projectile_type = /obj/projectile/bullet/reusable/bolt
@@ -169,6 +170,7 @@
 //
 
 /obj/item/ammo_casing/caseless/rogue/heavy_bolt
+	tumbles_when_thrown = FALSE
 	name = "heavy bolt"
 	desc = "A massive steel bolt that is designed to pulverize the defenses of \
 	another, whether it be a castle's parapit or a knight's plate."
@@ -222,7 +224,7 @@
 		M.visible_message(span_warning("[M] staggers back from the tremendous impact!"))
 		M.apply_status_effect(/datum/status_effect/debuff/staggered, 6 SECONDS)
 		M.apply_status_effect(/datum/status_effect/debuff/exposed, 6 SECONDS) //Done in conjunction with the new Feint testmerge - opens up for a single integrity-destroying attack.
-		M.Slowdown(6)
+		M.apply_slowdown(6 SECONDS)
 		M.OffBalance(1 SECONDS)
 		M.Immobilize(1 SECONDS)
 		return
@@ -388,6 +390,7 @@
 //
 
 /obj/item/ammo_casing/caseless/rogue/stake
+	tumbles_when_thrown = FALSE
 	name = "shotstake"
 	desc = "A small branch that has been broken off a boswellia tree, and sharpened to a fine point. While imbalanced for hand-to-hand stakings, the \
 	heat-treated wood makes it perfect for being loaded-and-launched out of a staker."

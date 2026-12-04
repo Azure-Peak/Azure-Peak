@@ -51,7 +51,7 @@
 	. = ..()
 
 /obj/item/seeds/proc/try_plant_seed(mob/living/user, obj/structure/soil/soil)
-	if(soil.plant)
+	if(soil.plant || soil.herb_planted)
 		to_chat(user, span_warning("There is already something planted in \the [soil]!"))
 		return
 	if(!plant_def_type)

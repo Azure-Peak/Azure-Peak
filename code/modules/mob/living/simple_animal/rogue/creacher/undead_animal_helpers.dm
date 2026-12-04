@@ -51,7 +51,7 @@ GLOBAL_LIST_INIT(animal_to_undead, list(
 	/mob/living/simple_animal/hostile/retaliate/rogue/wolf = /mob/living/simple_animal/hostile/retaliate/rogue/wolf_undead,
 	/mob/living/simple_animal/hostile/retaliate/rogue/fox = /mob/living/simple_animal/hostile/retaliate/rogue/fox/undead,
 	/mob/living/simple_animal/hostile/retaliate/rogue/boar = /mob/living/simple_animal/hostile/retaliate/rogue/boar/undead,
-	/mob/living/simple_animal/hostile/retaliate/rogue/boar/undead = /mob/living/carbon/human/species/wildshape/terrorhog,
+	/mob/living/simple_animal/hostile/retaliate/rogue/boar/undead = /mob/living/simple_animal/hostile/retaliate/rogue/terrorhog,
 	/mob/living/simple_animal/hostile/retaliate/rogue/troll = /mob/living/simple_animal/hostile/retaliate/rogue/troll/undead,
 	/mob/living/simple_animal/hostile/retaliate/rogue/troll/axe = /mob/living/simple_animal/hostile/retaliate/rogue/troll/undead,
 	/mob/living/simple_animal/hostile/retaliate/rogue/troll/bog = /mob/living/simple_animal/hostile/retaliate/rogue/troll/undead,
@@ -125,6 +125,8 @@ GLOBAL_LIST_INIT(animal_to_undead, list(
 	animate(mob)
 	var/undead_type = GLOB.animal_to_undead[mob.type]
 	new undead_type(mob.loc)
+	record_round_statistic(STATS_DEADITES_WOKEN_UP)
+	record_round_statistic(STATS_ANIMALS_DEADITED)
 	mob.visible_message(span_danger("[mob] walks again... As a terrifying deadite!"))
 
 	qdel(mob)

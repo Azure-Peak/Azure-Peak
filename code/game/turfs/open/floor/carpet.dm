@@ -13,8 +13,9 @@
 	clawfootstep = FOOTSTEP_SOFT_BAREFOOT
 	heavyfootstep = FOOTSTEP_GENERIC_HEAVY
 	tiled_dirt = FALSE
-
-	spread_chance = 15
+	burn_power = 20
+	spread_chance = 4
+	burnthrough = TRUE
 
 /turf/open/floor/carpet/examine(mob/user)
 	. = ..()
@@ -65,3 +66,9 @@
 
 /turf/open/floor/carpet/get_smooth_underlay_icon(mutable_appearance/underlay_appearance, turf/asking_turf, adjacency_dir)
 	return FALSE
+
+/turf/open/floor/carpet/navy
+	name = "navy carpet"
+	icon_state = "carpet_navy"
+	icon = 'icons/turf/floors/carpet_navy.dmi'
+	canSmoothWith = list(/turf/open/floor/carpet/navy)

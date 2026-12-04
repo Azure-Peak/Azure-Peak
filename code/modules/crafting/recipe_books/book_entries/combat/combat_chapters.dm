@@ -471,6 +471,8 @@
 		<p>As a result, high intelligence characters have a far easier time feinting and far harder time being FEINTED. Except when someone is riposting, in which case a FEINT is guaranteed - though breaking a guard that way costs you a much longer [(BASE_RCLICK_CD + 10 SECONDS) / 10] second cooldown rather than the usual one.</p>
 
 		<p>It has a cooldown of [FEINT_RCLICK_CD / 10] seconds. Feinting someone who cannot see you does nothing at all and merely wastes five seconds. Someone you have already feinted cannot be feinted again while it lasts.</p>
+
+		<p>Feinting will cancel any yellow / red (Channelled) attacks while it is being charged from a caster and make them VULNERABLE, leaving you room to counterattack them.</p>
 		</div>
 	"}
 

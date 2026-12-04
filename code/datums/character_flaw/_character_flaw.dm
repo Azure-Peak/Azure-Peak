@@ -615,6 +615,7 @@ GLOBAL_LIST_INIT(averse_factions, list(
 				else
 					concious_timer = rand(7 MINUTES, 15 MINUTES)
 					to_chat(user, span_boldwarning("I can't keep my eyes open any longer..."))
+					SEND_SIGNAL(user, COMSIG_MOB_SLEEP)
 					user.Sleeping(rand(30 SECONDS, 50 SECONDS))
 					user.visible_message(span_warning("[user] suddenly collapses!"))
 			do_sleep = FALSE
@@ -770,7 +771,7 @@ GLOBAL_LIST_INIT(averse_factions, list(
 			send_ooc_note("<b>MEISTER:</b> [alimony]m was taken in debts owed.", name = deadbeat.real_name)
 	else
 		if(bankamt > 0 && SStreasury.burn(account, bankamt, "Defaulted Debts"))
-			send_ooc_note("<b>MEISTER:</b> [bankamt]m was taken in defaulted debts.", name = deadbeat.real_name)
+			send_ooc_note("<b>MEISTER:</b> [format_mammon(bankamt)]m was taken in defaulted debts.", name = deadbeat.real_name)
 		deadbeat.add_stress(/datum/stressevent/debt)
 		if(!bounty_added)
 			if(ishuman(deadbeat))
@@ -876,7 +877,7 @@ GLOBAL_LIST_INIT(averse_factions, list(
 			break
 	if(!averse_found)
 		var/list/options = list("Pick a Random Aversion", "Keep Current (-3 TRI)")
-		var/choice = input(user, "There are no viable candidates for your Aversion. What do you do?", "AVERSION ALERT") as anything in options
+		var/choice = tgui_input_list(user, "There are no viable candidates for your Aversion. What do you do?", "AVERSION ALERT", options)
 		if(choice == "Keep Current (-3 TRI)" || !choice)
 			user.adjust_triumphs(-3)
 			paid_triumphs = TRUE

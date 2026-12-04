@@ -54,6 +54,7 @@ export type ItemStatCardData = {
 const Html = (props: { text: string }) => (
   <span
     style={{ whiteSpace: 'pre-line' }}
+    // biome-ignore lint/security/noDangerouslySetInnerHtml: text from code
     dangerouslySetInnerHTML={{ __html: props.text }}
   />
 );
@@ -274,6 +275,7 @@ export const ItemStatCard = (props: {
               {!!intent.pattern && (
                 <pre
                   style={{ margin: '4px 0 0 0', lineHeight: 1.1 }}
+                  // biome-ignore lint/security/noDangerouslySetInnerHtml: text from code
                   dangerouslySetInnerHTML={{ __html: intent.pattern }}
                 />
               )}
