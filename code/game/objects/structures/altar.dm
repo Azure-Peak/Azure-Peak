@@ -21,7 +21,6 @@ GLOBAL_LIST_EMPTY(church_altars)
 	var/list/offering_sprites = list()
 	var/list/sorted_offerings = list()
 	var/total_favor_per_minute = ALTAR_BASE_FAVOR_PER_MINUTE
-	var/total_offering_value = 0
 
 SUBSYSTEM_DEF(church_altar)
 	name = "Church Altar"
@@ -109,7 +108,6 @@ SUBSYSTEM_DEF(church_altar)
 	. = ..()
 	if(!(gone in offering_values))
 		return
-	total_offering_value -= offering_values[gone]
 	offering_values -= gone
 	offering_icons -= gone
 	offering_sprites -= gone
@@ -176,7 +174,6 @@ SUBSYSTEM_DEF(church_altar)
 	if(!istype(offering, /obj/item/rogueweapon))
 		preview.Scale(16, 16)
 		offering_sprites[offering] = preview
-	total_offering_value += value
 	update_offering_rates()
 	update_icon()
 	user.visible_message(span_notice("[user] places [offering] upon [src] as an offering."), span_notice("I place [offering] upon the altar as an offering."))
