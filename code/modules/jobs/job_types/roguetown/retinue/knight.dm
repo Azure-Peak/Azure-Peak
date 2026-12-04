@@ -82,10 +82,11 @@
 	slot = "head"
 	options = list(
 		"Pigface Bascinet" = /obj/item/clothing/head/roguetown/helmet/bascinet/pigface,
-		"Guard Helmet" = /obj/item/clothing/head/roguetown/helmet/heavy/guard,
+		"Steel Savoyard" = /obj/item/clothing/head/roguetown/helmet/heavy/guard,
 		"Barred Helmet" = /obj/item/clothing/head/roguetown/helmet/heavy/sheriff,
 		"Bucket Helmet" = /obj/item/clothing/head/roguetown/helmet/heavy/bucket,
 		"Sugarloaf Helmet" = /obj/item/clothing/head/roguetown/helmet/heavy/bucket/crusader,
+		"Beak Helmet" = /obj/item/clothing/head/roguetown/helmet/heavy/beakhelm, // GUUUUTS NO GUTS NOOOOO
 		"Knight's Armet" = /obj/item/clothing/head/roguetown/helmet/heavy/knight,
 		"Knight's Helmet" = /obj/item/clothing/head/roguetown/helmet/heavy/knight/old,
 		"Knight's Greatplumed Armet" = /obj/item/clothing/head/roguetown/helmet/heavy/knight/greatplume,
@@ -108,10 +109,11 @@
 /datum/class_choice/knight_helm/mounted
 	options = list(
 		"Pigface Bascinet" = /obj/item/clothing/head/roguetown/helmet/bascinet/pigface,
-		"Guard Helmet" = /obj/item/clothing/head/roguetown/helmet/heavy/guard,
+		"Steel Savoyard" = /obj/item/clothing/head/roguetown/helmet/heavy/guard,
 		"Barred Helmet" = /obj/item/clothing/head/roguetown/helmet/heavy/sheriff,
 		"Bucket Helmet" = /obj/item/clothing/head/roguetown/helmet/heavy/bucket,
 		"Sugarloaf Helmet" = /obj/item/clothing/head/roguetown/helmet/heavy/bucket/crusader,
+		"Beak Helmet" = /obj/item/clothing/head/roguetown/helmet/heavy/beakhelm,
 		"Knight's Armet" = /obj/item/clothing/head/roguetown/helmet/heavy/knight,
 		"Knight's Helmet" = /obj/item/clothing/head/roguetown/helmet/heavy/knight/old,
 		"Knight's Greatplumed Armet" = /obj/item/clothing/head/roguetown/helmet/heavy/knight/greatplume,
@@ -137,10 +139,11 @@
 	requires = list("Armor" = list("Brigandine", "Coat of Plates", "Fluted Cuirass"))
 	options = list(
 		"Pigface Bascinet" = /obj/item/clothing/head/roguetown/helmet/bascinet/pigface,
-		"Guard Helmet" = /obj/item/clothing/head/roguetown/helmet/heavy/guard,
+		"Steel Savoyard" = /obj/item/clothing/head/roguetown/helmet/heavy/guard,
 		"Barred Helmet" = /obj/item/clothing/head/roguetown/helmet/heavy/sheriff,
 		"Bucket Helmet" = /obj/item/clothing/head/roguetown/helmet/heavy/bucket,
 		"Sugarloaf Helmet" = /obj/item/clothing/head/roguetown/helmet/heavy/bucket/crusader,
+		"Beak Helmet" = /obj/item/clothing/head/roguetown/helmet/heavy/beakhelm,
 		"Knight's Armet" = /obj/item/clothing/head/roguetown/helmet/heavy/knight,
 		"Knight's Helmet" = /obj/item/clothing/head/roguetown/helmet/heavy/knight/old,
 		"Knight's Greatplumed Armet" = /obj/item/clothing/head/roguetown/helmet/heavy/knight/greatplume,
@@ -223,7 +226,7 @@
 			"r_hand" = /obj/item/rogueweapon/greatsword/zwei,
 			"backl" = /obj/item/rogueweapon/scabbard/gwstrap,
 		),
-		"Great Mace" = list(
+		"Grand Mace" = list(
 			"r_hand" = /obj/item/rogueweapon/mace/goden/steel,
 		),
 		"Battle Axe" = list(
@@ -655,7 +658,7 @@
 			"r_hand" = /obj/item/rogueweapon/greatsword/zwei,
 			"backl" = /obj/item/rogueweapon/scabbard/gwstrap,
 		),
-		"Great Mace" = list(
+		"Grand Mace" = list(
 			"skills" = list(/datum/skill/combat/maces = SKILL_LEVEL_MASTER),
 			"r_hand" = /obj/item/rogueweapon/mace/goden/steel,
 		),
@@ -700,7 +703,7 @@
 
 /datum/class_choice/knight_champion_secondary
 	name = "Secondary"
-	requires = list("Weapon" = list("Battle Axe", "Great Mace", "Longsword", "Flail", "Sabre", "Lance"))
+	requires = list("Weapon" = list("Battle Axe", "Grand Mace", "Longsword", "Flail", "Sabre", "Lance"))
 	options = list(
 		"Kite Shield" = list(
 			"backl" = /obj/item/rogueweapon/shield/tower/metal,
