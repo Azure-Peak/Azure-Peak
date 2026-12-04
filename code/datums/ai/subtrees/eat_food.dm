@@ -4,7 +4,7 @@
 /datum/ai_planning_subtree/eat_food/SelectBehaviors(datum/ai_controller/controller, delta_time)
 	. = ..()
 	var/obj/item/target = controller.blackboard[BB_BASIC_MOB_FOOD_TARGET]
-	if(QDELETED(target))
+	if(QDELETED(target) || controller.pawn_is_saddled())
 		controller.clear_blackboard_key(BB_BASIC_MOB_FOOD_TARGET)
 		return
 	var/mob/living/pawn = controller.pawn

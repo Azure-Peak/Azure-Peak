@@ -3,8 +3,14 @@
 	var/vision_range = 9
 	var/food_key = BB_BASIC_MOB_FOOD_TARGET
 
+/datum/ai_controller/proc/pawn_is_saddled()
+	var/mob/living/simple_animal/animal = pawn
+	return istype(animal) && !!animal.ssaddle
+
 /datum/ai_planning_subtree/find_food/SelectBehaviors(datum/ai_controller/controller, seconds_per_tick)
 	. = ..()
+	if(controller.pawn_is_saddled())
+		return
 	var/atom/target = controller.blackboard[food_key]
 	if(!QDELETED(target))
 		// Busy with something
@@ -20,6 +26,8 @@
 
 /datum/ai_planning_subtree/find_dead_bodies/SelectBehaviors(datum/ai_controller/controller, seconds_per_tick)
 	. = ..()
+	if(controller.pawn_is_saddled())
+		return
 	var/datum/component/domestic_animal/domestic = controller.pawn.GetComponent(/datum/component/domestic_animal)
 	if(domestic)
 		if(domestic.is_full())

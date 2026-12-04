@@ -5,7 +5,7 @@
 /datum/ai_planning_subtree/eat_dead_body/SelectBehaviors(datum/ai_controller/controller, delta_time)
 	. = ..()
 	var/atom/target = controller.blackboard[corpse_key]
-	if(QDELETED(target) || !ismob(target)) //Bodies only
+	if(QDELETED(target) || !ismob(target) || controller.pawn_is_saddled()) //Bodies only
 		controller.clear_blackboard_key(corpse_key)
 		return FALSE
 	var/mob/living/pawn = controller.pawn
