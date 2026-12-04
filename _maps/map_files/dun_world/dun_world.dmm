@@ -84696,21 +84696,6 @@
 /obj/item/reagent_containers/food/snacks/grown/potato/rogue,
 /turf/open/floor/rogue/blocks/stonered/tiny,
 /area/rogue/indoors/inq)
-"okY" = (
-/obj/effect/decal/edge{
-	color = "#3f3f3f";
-	dir = 4
-	},
-/obj/effect/decal/edge{
-	color = "#3f3f3f";
-	dir = 9
-	},
-/obj/effect/decal/edge_corner{
-	color = "#3f3f3f";
-	dir = 4
-	},
-/turf/open/floor/rogue/blocks/stonered/tiny,
-/area/rogue/indoors/town/church/chapel)
 "okZ" = (
 /obj/structure/mineral_door/wood/violet{
 	locked = 1;
@@ -86869,6 +86854,13 @@
 /obj/structure/spider/stickyweb,
 /turf/open/floor/rogue/cobble,
 /area/rogue/under/town/sewer)
+"oCL" = (
+/obj/effect/decal/edge{
+	color = "#3f3f3f";
+	dir = 1
+	},
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/indoors/town/church/chapel)
 "oCN" = (
 /obj/effect/decal/cobbleedge{
 	dir = 9
@@ -87876,7 +87868,7 @@
 "oKP" = (
 /obj/structure/roguemachine/scomm{
 	pixel_y = -32;
-	scom_tag = "Cathedral - Alms Kitchen"
+	scom_tag = "Cathedral - Kitchen"
 	},
 /turf/open/floor/rogue/metal{
 	icon_state = "plating2"
@@ -90865,13 +90857,6 @@
 	},
 /turf/open/floor/rogue/church,
 /area/rogue/under/cave/scarymaze)
-"piQ" = (
-/obj/effect/decal/edge{
-	color = "#3f3f3f";
-	dir = 1
-	},
-/turf/open/floor/rogue/blocks/stonered/tiny,
-/area/rogue/indoors/town/church/chapel)
 "piR" = (
 /obj/structure/bars/pipe{
 	dir = 8
@@ -108299,6 +108284,21 @@
 /obj/effect/spawner/lootdrop/cheap_jewelry_spawner,
 /turf/open/floor/rogue/cobble/mossy,
 /area/rogue/indoors/shelter/bog/bogmanfort)
+"scJ" = (
+/obj/effect/decal/edge{
+	color = "#3f3f3f";
+	dir = 4
+	},
+/obj/effect/decal/edge{
+	color = "#3f3f3f";
+	dir = 9
+	},
+/obj/effect/decal/edge_corner{
+	color = "#3f3f3f";
+	dir = 4
+	},
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/indoors/town/church/chapel)
 "scK" = (
 /obj/structure/flora/roguegrass/water,
 /turf/open/water/pond,
@@ -295105,7 +295105,7 @@ mSh
 iXz
 fEw
 rEU
-piQ
+oCL
 toU
 ock
 cQe
@@ -296009,7 +296009,7 @@ mSh
 ntG
 aYE
 cXH
-okY
+scJ
 oKP
 djq
 wzt
