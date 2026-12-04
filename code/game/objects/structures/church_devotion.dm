@@ -51,6 +51,7 @@ GLOBAL_LIST_INIT(church_relic_colors, list(
 #define CHURCH_SANCTUARY_DURATION (10 MINUTES)
 #define CHURCH_FAITH_INFLUENCE_BONUS 40
 #define CHURCH_FAITH_INFLUENCE_DURATION (20 MINUTES)
+#define CHURCH_SHEPHERD_COOLDOWN (5 MINUTES)
 
 // Church devotion paths. Currently, there are two paths - undivided and fragmented.
 // If adding a new path, give your path a unique ID and list all desired upgrades for the path within upgrade_types.
@@ -847,6 +848,9 @@ GLOBAL_LIST_INIT(church_relic_colors, list(
 		if(user)
 			to_chat(user, span_warning("You no longer have authority to do this."))
 		return FALSE
+	if(!COOLDOWN_FINISHED(user, church_shepherd))
+		to_chat(user, span_warning("You must wait before using the Voice of the Shepherd again."))
+		return FALSE
 	return TRUE
 
 /datum/church_devotion/proc/send_shepherd_message(mob/living/carbon/human/user, message)
@@ -855,6 +859,7 @@ GLOBAL_LIST_INIT(church_relic_colors, list(
 	var/sanitized_message = trim(copytext(sanitize(message), 1, MAX_MESSAGE_LEN))
 	if(!sanitized_message)
 		return FALSE
+	COOLDOWN_START(user, church_shepherd, CHURCH_SHEPHERD_COOLDOWN)
 	user.log_talk(sanitized_message, LOG_SAY, tag="Voice of the Shepherd")
 	notify_clergy("The voice of the shepherd echos through your mind: [sanitized_message]")
 	return TRUE
