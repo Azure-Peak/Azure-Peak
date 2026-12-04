@@ -634,7 +634,7 @@ GLOBAL_LIST_EMPTY(loadout_selected_advclasses)
 
 /client/proc/robust_dress_shop()
 
-	var/list/baseoutfits = list("Naked","Custom", "As Roguetown Job...", "Search Jobs...")
+	var/list/baseoutfits = list("Naked","Custom")
 	var/list/outfits = list()
 	var/list/paths = subtypesof(/datum/outfit) - typesof(/datum/outfit/job)	- typesof(/datum/outfit/job/roguetown)
 
@@ -658,45 +658,6 @@ GLOBAL_LIST_EMPTY(loadout_selected_advclasses)
 		dresscode = custom_names[selected_name]
 		if(isnull(dresscode))
 			return
-
-	if (dresscode == "Search Jobs...")
-		var/search_term = input(usr, "Search for a job (enter keywords):", "Job Search") as text|null
-		if(!search_term)
-			return
-
-		var/list/roguejob_paths = subtypesof(/datum/outfit/job/roguetown)
-		var/list/matching_jobs = list()
-
-		for(var/path in roguejob_paths)
-			var/datum/outfit/O = path
-			var/path_string = "[path]"
-			if(findtext(LOWER_TEXT(path_string), LOWER_TEXT(search_term)))
-				if(initial(O.can_be_admin_equipped))
-					matching_jobs["[path]"] = path
-
-		if(!matching_jobs.len)
-			to_chat(usr, span_warning("No jobs found matching '[search_term]'."))
-			return
-
-		dresscode = input(usr, "Select job (found [matching_jobs.len] matches)", "Job Search Results") as null|anything in sortList(matching_jobs)
-		dresscode = matching_jobs[dresscode]
-		if(isnull(dresscode))
-			return
-
-	if (dresscode == "As Roguetown Job...")
-		var/list/roguejob_paths = subtypesof(/datum/outfit/job/roguetown)
-		var/list/roguejob_outfits = list()
-		for(var/path in roguejob_paths)
-			var/datum/outfit/O = path
-			//roguetown coders are morons and didn't give ANY outfits proper fucking names
-			if(initial(O.can_be_admin_equipped))
-				roguejob_outfits["[path]"] = path
-
-		dresscode = input(usr, "Select job equipment", "Robust quick dress shop") as null|anything in sortList(roguejob_outfits)
-		dresscode = roguejob_outfits[dresscode]
-		if(isnull(dresscode))
-			return
-
 
 	return dresscode
 
