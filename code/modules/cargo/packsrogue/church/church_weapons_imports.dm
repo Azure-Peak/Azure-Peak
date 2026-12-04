@@ -45,7 +45,7 @@
 	name = "Holy See Battle Axe"
 	category = "weapons"
 	cost = 30
-	item_type = /obj/item/rogueweapon/flail/sflail/holysee
+	item_type = /obj/item/rogueweapon/stoneaxe/battle/holyseeaxe
 
 /datum/church_requisition/spear
 	id = "spear"
