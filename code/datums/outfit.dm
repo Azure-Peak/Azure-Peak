@@ -146,6 +146,7 @@
 	var/preload = TRUE
 
 	var/datum/advclass/advclass
+	var/list/class_choices
 	var/list/class_answers
 	var/list/given_class_answers
 	var/datum/wanted_bounty/wanted_bounty
@@ -181,11 +182,20 @@
 	//to be overridden for toggling internals, id binding, access etc
 	return
 
+/datum/outfit/proc/get_class_choices()
+	if(advclass)
+		return advclass.subclass_choices
+	for(var/i in 1 to length(class_choices))
+		var/choice_type = class_choices[i]
+		if(ispath(choice_type))
+			class_choices[i] = new choice_type()
+	return class_choices
+
 /// Asks the advclass's choices plus any extra questions in one modal, applies the choices and returns all answers.
 /datum/outfit/proc/ask_class_choices(mob/living/carbon/human/H, list/extra_questions, list/extra_defaults, list/extra_validators, list/extra_descriptions, list/extra_option_descriptions)
 	var/list/choices = list()
 	var/list/given_choices = list()
-	for(var/datum/class_choice/choice as anything in advclass?.subclass_choices)
+	for(var/datum/class_choice/choice as anything in get_class_choices())
 		if(!choice.given_met(given_class_answers))
 			continue
 		if(choice.name in given_class_answers)
@@ -234,7 +244,7 @@
 		for(var/datum/class_choice/choice as anything in choices)
 			if(choice.requires_met(class_answers))
 				class_answers[choice.name] = choices[choice][1]
-	for(var/datum/class_choice/choice as anything in advclass?.subclass_choices)
+	for(var/datum/class_choice/choice as anything in get_class_choices())
 		if(((choice in choices) || (choice in given_choices)) && (choice.name in class_answers))
 			choice.apply(H, src, class_answers[choice.name])
 	if(name_role && answers)
@@ -256,7 +266,7 @@
 		var/datum/charflaw/forlorne/forlorne_vice = H.get_flaw(/datum/charflaw/forlorne)
 		forlorne_vice?.send_away(H)
 	pre_equip(H, visualsOnly)
-	if(!visualsOnly && (length(advclass?.subclass_choices) || wanted_bounty || name_role) && isnull(class_answers))
+	if(!visualsOnly && (length(get_class_choices()) || wanted_bounty || name_role) && isnull(class_answers))
 		ask_class_choices(H)
 
 	//Start with uniform,suit,backpack for additional slots
@@ -364,7 +374,7 @@
 									addtimer(CALLBACK(src, PROC_REF(move_storage), new_item, H), 3 SECONDS)
 
 	if(class_answers)
-		for(var/datum/class_choice/choice as anything in advclass?.subclass_choices)
+		for(var/datum/class_choice/choice as anything in get_class_choices())
 			if(choice.name in class_answers)
 				choice.post_equip(H, class_answers[choice.name])
 	post_equip(H, visualsOnly)

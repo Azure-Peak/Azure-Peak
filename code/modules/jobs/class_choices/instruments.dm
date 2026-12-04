@@ -17,3 +17,7 @@
 
 /datum/class_choice/instrument/psyaltrist
 	desc = "TAKE UP PSYDON'S SOLEMNITY."
+
+/datum/class_choice/instrument/vampire
+	desc = "STRINGS TO PLAY LYKE MORTALS."
+	slot = "l_hand"

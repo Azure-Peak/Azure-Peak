@@ -175,6 +175,18 @@
 		"HEFTY" = list("name" = "Hefty", "min" = 200, "max" = 250), //T1 Debuff
 	)
 
+/datum/wanted_bounty/runaway_prisoner
+	severities = list(
+		"ESCAPED" = list("name" = "Escaped", "min" = 100, "max" = 200),
+	)
+
+/datum/wanted_bounty/runaway_prisoner/New(mob/living/carbon/human/H)
+	var/datum/preferences/prefs = H?.client?.prefs
+	if(prefs?.preset_bounty_enabled)
+		crime = prefs.preset_bounty_crime
+	poster_key = "AZURIA"
+	severity_key = "ESCAPED"
+
 #undef BOUNTY_POSTER_QUESTION
 #undef BOUNTY_AMOUNT_QUESTION
 #undef BOUNTY_CRIME_QUESTION
