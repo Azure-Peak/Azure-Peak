@@ -268,8 +268,6 @@
 		return
 	if(out_of_effective_range())
 		return
-	if(blocked >= 100)
-		return
 	if(target)
 		ensnare(target)
 
