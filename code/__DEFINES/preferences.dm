@@ -18,6 +18,7 @@
 
 #define TOGGLE_FULLSCREEN		(1<<20)
 #define SCHIZO_VOICE			(1<<21)
+#define DONATOR_BADGE_HIDDEN	(1<<22)
 
 #define TOGGLES_DEFAULT (SOUND_ADMINHELP|SOUND_MIDI|SOUND_AMBIENCE|SOUND_LOBBY|SOUND_INSTRUMENTS|SOUND_PRAYERS|TOGGLE_FULLSCREEN)
 
@@ -205,6 +206,8 @@ GLOBAL_LIST_INIT(attack_blip_pref_list, list(
 #define PREFERENCE_TAB_CHARACTER_CREATOR 0
 #define PREFERENCE_TAB_GAME_SETTINGS 1
 #define PREFERENCE_TAB_KEYBINDINGS 2
+
+#define PREFERENCE_SUBTAB_CLASS "\"class\""
 
 // Different DM-side popups, these must match the keys of registerPopup's second argument
 // These have to be double quoted because of how setSharedState works

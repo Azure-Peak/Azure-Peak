@@ -88,7 +88,7 @@
 		"nsfw_img_gallery" = nsfw_img_gallery,
 		"has_song" = has_song,
 		"is_vet" = is_vet,
-		"is_donator" = is_donator(holder.ckey),
+		"is_donator" = shows_donator_badge(holder.ckey),
 		"is_naked" = is_naked,
 	)
 
@@ -155,6 +155,8 @@
 			ooc_extra_image = holder_human.ooc_extra_img
 			if(is_naked)
 				nsfw_ooc_extra_image = holder_human.nsfw_ooc_extra_img
+		if(!headshot)
+			headshot = "headshot_red.png"
 	else if(istype(holder, /mob/living/simple_animal/hostile/retaliate/rogue/ooze_blob/pure_form))
 		var/mob/living/simple_animal/hostile/retaliate/rogue/ooze_blob/pure_form/pure_ooze = holder
 		is_naked = TRUE
@@ -236,7 +238,7 @@
 		"nsfw_ooc_extra_image" = nsfw_ooc_extra_image,
 		"has_song" = has_song,
 		"is_vet" = is_vet,
-		"is_donator" = is_donator(holder?.ckey),
+		"is_donator" = shows_donator_badge(holder?.ckey),
 		"is_naked" = is_naked,
 		"examine_theme" = char_examine_theme,
 		"song_title" = has_song ? song_title : null

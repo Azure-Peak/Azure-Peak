@@ -72,7 +72,7 @@
 	if(!H || !H.mind)
 		return plain_path
 	var/list/visages = list("Standard" = plain_path, "Snouted" = snouted_path)
-	var/choice = input(H, "Choose your helm's visage.", "TAKE UP HELMS") as anything in visages
+	var/choice = tgui_input_list(H, "Choose your helm's visage.", "TAKE UP HELMS", visages)
 	if(!choice)
 		return plain_path
 	return visages[choice]
@@ -195,18 +195,35 @@
 		var/datum/triumph_buy/thing = SStriumphs.post_equip_calls[list_key]
 		thing.on_activate(H)
 	if(has_loadout && H.mind)
+		H.loadout_pending = TRUE
 		addtimer(CALLBACK(src, PROC_REF(run_loadout_and_finalize), H), 50)
 	return
 
 /datum/outfit/job/roguetown/proc/run_loadout_and_finalize(mob/living/carbon/human/H)
-	if(!H?.client)
+	if(QDELETED(H))
 		return
-	choose_loadout(H)
-	// Re-evaluate the readyup repair kit now that loadout-based armor traits (if any) have been applied.
-	// Late joiners skip the readyup bonus entirely, so only refresh the kit when one was actually granted.
-	if(H?.mind && (H.mind.special_items["Fabric Patch (Repair kit)"] || H.mind.special_items["Metal Scrap (Repair kit)"]))
-		var/datum/job/J = SSjob.GetJob(H.mind.assigned_role)
-		J?.set_readyup_repair_kit(H)
+	if(H.client)
+		choose_loadout(H)
+		// Re-evaluate the readyup repair kit now that loadout-based armor traits (if any) have been applied.
+		// Late joiners skip the readyup bonus entirely, so only refresh the kit when one was actually granted.
+		if(H?.mind && (H.mind.special_items["Fabric Patch (Repair kit)"] || H.mind.special_items["Metal Scrap (Repair kit)"]))
+			var/datum/job/J = SSjob.GetJob(H.mind.assigned_role)
+			J?.set_readyup_repair_kit(H)
+	if(!QDELETED(H))
+		H.finish_loadout()
+
+/mob/living/carbon/human/proc/invoke_after_loadout(datum/callback/callback)
+	if(!loadout_pending)
+		callback.Invoke()
+		return
+	LAZYADD(post_loadout_callbacks, callback)
+
+/mob/living/carbon/human/proc/finish_loadout()
+	loadout_pending = FALSE
+	var/list/callbacks = post_loadout_callbacks
+	post_loadout_callbacks = null
+	for(var/datum/callback/callback as anything in callbacks)
+		callback.Invoke()
 
 /datum/outfit/job/roguetown/proc/choose_loadout(mob/living/carbon/human/H)
 	if(!has_loadout)

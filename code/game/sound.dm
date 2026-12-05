@@ -218,6 +218,8 @@
 
 	if(repeat && istype(repeat, /datum/looping_sound))
 		var/datum/looping_sound/D = repeat
+		if(!D.channel)
+			return FALSE
 		var/datum/weakref/our_ref = WEAKREF(src)
 		if(our_ref in D.thingshearing) //we are already hearing this loop
 			if(client.played_loops[D])
@@ -449,12 +451,6 @@
 							'sound/foley/footsteps/armor/coatplates (1).ogg',
 							'sound/foley/footsteps/armor/coatplates (2).ogg',
 							'sound/foley/footsteps/armor/coatplates (3).ogg',
-							)
-			if(SFX_PLATE_FULL_STEP)
-				soundin = pick(
-							'sound/foley/footsteps/armor/fullplate (1).ogg',
-							'sound/foley/footsteps/armor/fullplate (2).ogg',
-							'sound/foley/footsteps/armor/fullplate (3).ogg',
 							)
 			if(SFX_JINGLE_BELLS)
 				soundin = pick(

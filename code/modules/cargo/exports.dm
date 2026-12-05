@@ -30,6 +30,7 @@
 	var/looted = FALSE
 	var/worn_out = FALSE
 	var/no_loot_taint = FALSE
+	var/no_looted_prefix = FALSE //anti metagaming check. If TRUE, the item will not show "scavenged" in its name text.
 	/// An item spawned via the handle_special_items_retrieval proc, that is not triumph
 	var/special_item = FALSE
 
@@ -43,6 +44,10 @@
 /atom/movable/proc/get_real_price()
 	if (special_item)
 		return 0
+	if(isitem(src))
+		var/obj/item/as_item = src
+		if(as_item.item_quality == ITEM_QUALITY_GIFT)
+			return 0
 	if(sellprice == initial(sellprice))
 		randomize_price()
 	if(!static_price && !sellprice && initial(sellprice) == 0)
@@ -50,7 +55,7 @@
 		if(!derived)
 			derived = lookup_derived_subtype_price(type)
 		if(derived)
-			sellprice = derived
+			sellprice = max(1, round(derived, 1))
 			randomize_price()
 	if(worn_out)
 		return max(1, round(sellprice * WORN_SELL_MULT))

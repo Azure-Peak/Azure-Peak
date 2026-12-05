@@ -23,6 +23,9 @@
 	return missing_organs
 
 /mob/living/carbon/human/proc/change_name(new_name)
+	new_name = reject_bad_name(new_name, max_length = MAX_NAME_LEN)
+	if(!new_name)
+		return FALSE
 	for(var/mob/living/carbon/human/H in GLOB.player_list)
 		var/datum/mind/M = H.mind
 		if(M && (real_name in M.known_people))
@@ -30,6 +33,7 @@
 			M.known_people.Remove(real_name)
 	real_name = new_name
 	SStreasury?.rename_account(src, new_name)
+	return TRUE
 
 /mob/living/carbon/human/restrained(ignore_grab = TRUE)
 	. = ((wear_armor && wear_armor.breakouttime) || ..())
@@ -96,6 +100,9 @@
 	var/obj/item/bodypart/O = get_bodypart(BODY_ZONE_HEAD)
 	if( !O || (HAS_TRAIT(src, TRAIT_DISFIGURED)) || !real_name || (O.skeletonized && !HAS_TRAIT(src, TRAIT_FACELESS_KNOWN) && !mind?.has_antag_datum(/datum/antagonist/lich)))	//disfigured. use id-name if possible
 		return if_no_face
+	var/datum/component/hag_name/ID = GetComponent(/datum/component/hag_name)
+	if(ID)
+		return ID.identity.name
 	return real_name
 
 /// Checks whether a viewer belongs to a Secret audience.

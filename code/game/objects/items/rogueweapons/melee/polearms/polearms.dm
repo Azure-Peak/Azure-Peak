@@ -218,6 +218,7 @@
 	is_implement = FALSE
 
 /obj/item/rogueweapon/spear
+	tumbles_when_thrown = FALSE
 	force = 22
 	force_wielded = 30
 	possible_item_intents = list(SPEAR_THRUST_1H, SPEAR_CUT_1H)
@@ -610,6 +611,7 @@
 	special = /datum/special_intent/polearm_backstep
 
 /obj/item/rogueweapon/fishspear
+	tumbles_when_thrown = FALSE
 	force = 20
 	possible_item_intents = list(SPEAR_THRUST, SPEAR_BASH, SPEAR_CAST) //bash is for nonlethal takedowns, only targets limbs
 	name = "fishing spear"
@@ -908,7 +910,7 @@
 /obj/item/rogueweapon/halberd/blacksteel/attackby(obj/item/W, mob/living/user, params)
 	..()
 	if(istype(W, /obj/item/natural/cloth) && !detail_tag)
-		var/choice = input(user, "Choose a color.", "Banner") as anything in COLOR_MAP
+		var/choice = tgui_input_list(user, "Choose a color.", "Banner", COLOR_MAP)
 		user.visible_message(span_warning("[user] adds a banner to [src]."))
 		user.transferItemToLoc(W, src, FALSE, FALSE)
 		detail_color = COLOR_MAP[choice]
@@ -1087,7 +1089,7 @@
 /obj/item/rogueweapon/eaglebeak/blacksteel/attackby(obj/item/W, mob/living/user, params)
 	..()
 	if(istype(W, /obj/item/natural/cloth) && !detail_tag)
-		var/choice = input(user, "Choose a color.", "Banner") as anything in COLOR_MAP
+		var/choice = tgui_input_list(user, "Choose a color.", "Banner", COLOR_MAP)
 		user.visible_message(span_warning("[user] adds a banner to [src]."))
 		user.transferItemToLoc(W, src, FALSE, FALSE)
 		detail_color = COLOR_MAP[choice]
@@ -1329,6 +1331,7 @@
 	unequip_delay_self = 2 SECONDS
 	inv_storage_delay = 1 SECONDS
 	icon_angle_wielded = null
+	no_loot_taint = TRUE //heretic stuff, in case it somehow ends up on a skele/NPC or w/e
 
 /obj/item/rogueweapon/spear/partizan/baotha/Initialize(mapload)
 	. = ..()

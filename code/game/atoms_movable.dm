@@ -393,6 +393,8 @@
 
 	if(.)
 		Moved(oldloc, direct)
+		if(has_buckled_mobs() && !handle_buckled_mob_movement(loc, direct, glide_size_override)) //movement failed due to buckled mob(s)
+			return FALSE
 	if(. && pulled && pulledby == pulled && pulled.cmode && pulled.grab_state < GRAB_AGGRESSIVE) //NICHE case of being in a first tier grab state.
 		if(!pulledby || QDELETED(pulledby))
 			return
@@ -425,6 +427,8 @@
 					pullee.Move(T, get_dir(pullee, T), glide_size)
 				else
 					pullee.forceMove(T)
+					if(!QDELETED(pullee) && isliving(pullee) && grab_state >= GRAB_AGGRESSIVE)
+						pullee.set_glide_size(glide_size)
 				if(pullee && !QDELETED(pullee))
 					pullee.moving_from_pull = null
 			check_pulling()
@@ -438,8 +442,6 @@
 	last_move = direct
 	if(!nodirchange && !throwing)
 		setDir(direction_to_move)
-	if(. && has_buckled_mobs() && !handle_buckled_mob_movement(loc,direct, glide_size_override)) //movement failed due to buckled mob(s)
-		return FALSE
 
 //Called after a successful Move(). By this point, we've already moved
 /atom/movable/proc/Moved(atom/OldLoc, Dir, Forced = FALSE)
@@ -698,15 +700,17 @@
 			var/turf/above = get_step_multiz(curloc, UP)
 			if(istype(above, /turf/open/transparent/openspace))
 				forceMove(above)
-	spin = FALSE
-	if(spin)
-		SpinAnimation(5, 1)
+	if(spin && isitem(src))
+		var/obj/item/thrown_item = src
+		if(thrown_item.tumbles_when_thrown)
+			TT.start_item_spin()
 
 	SEND_SIGNAL(src, COMSIG_MOVABLE_POST_THROW, TT, spin)
 	SSthrowing.processing[src] = TT
 	if (SSthrowing.state == SS_PAUSED && length(SSthrowing.currentrun))
 		SSthrowing.currentrun[src] = TT
-	TT.tick()
+	if(!TT.item_spinning)
+		TT.tick()
 
 /atom/movable/proc/handle_buckled_mob_movement(newloc, direct, glide_size_override)
 	if(!has_buckled_mobs())

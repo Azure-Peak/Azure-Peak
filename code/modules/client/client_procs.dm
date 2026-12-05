@@ -560,7 +560,7 @@ GLOBAL_LIST_EMPTY(external_rsc_urls)
 		convert_notes_sql(ckey)
 
 	add_patreon_verbs()
-	is_donator = is_donator(ckey)
+	refresh_donator_status()
 	to_chat(src, get_message_output("message", ckey))
 
 	if(!winexists(src, "asset_cache_browser")) // The client is using a custom skin, tell them.
@@ -1321,6 +1321,10 @@ GLOBAL_LIST_EMPTY(external_rsc_urls)
 		if("Set-Tab")
 			stat_tab = payload["tab"]
 			SSstatpanels.immediate_send_stat_data(src)
+		if("Stat-Help")
+			var/stat_text = stat_help_text(payload["stat"])
+			if(stat_text)
+				to_chat(src, "<span class='notice stathelp'>[stat_text]</span>")
 
 /// Attempts to make the client orbit the given object, for administrative purposes.
 /// If they are not an observer, will try to aghost them.
