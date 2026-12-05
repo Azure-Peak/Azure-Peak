@@ -14,7 +14,8 @@
 	description = _description
 	cleanable = _cleanable
 
-	apply()
+	var/atom/master = parent
+	master.add_overlay(pic, TRUE)
 
 /datum/component/decal/RegisterWithParent()
 	if(first_dir)
@@ -23,6 +24,9 @@
 		RegisterSignal(parent, COMSIG_COMPONENT_CLEAN_ACT, PROC_REF(clean_react))
 	if(description)
 		RegisterSignal(parent, COMSIG_PARENT_EXAMINE, PROC_REF(examine))
+	if(isitem(parent))
+		var/obj/item/I = parent
+		I.update_slot_icon()
 
 /datum/component/decal/UnregisterFromParent()
 	UnregisterSignal(parent, list(COMSIG_ATOM_DIR_CHANGE, COMSIG_COMPONENT_CLEAN_ACT, COMSIG_PARENT_EXAMINE))
