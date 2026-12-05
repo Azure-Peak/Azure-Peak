@@ -85,7 +85,7 @@
 	description = "Increases all divine favor generation to 120%."
 	string_id = "DIVINE_FAVOR_TIER1"
 	required_tier = 1
-	cost = 20
+	cost = 30
 	selection_weight = 10
 	should_notify = TRUE
 	unlock_message = "The realm's connection to the Ten feels strengthened. Divine Favor generation is slightly improved."
@@ -95,7 +95,7 @@
 	description = "Increases all divine favor generation to 150%."
 	string_id = "DIVINE_FAVOR_TIER2"
 	required_tier = 2
-	cost = 30
+	cost = 60
 	selection_weight = 8
 	prerequisites = list("DIVINE_FAVOR_TIER1")
 	should_notify = TRUE
@@ -106,7 +106,7 @@
 	description = "Increases all divine favor generation to 200%."
 	string_id = "DIVINE_FAVOR_TIER3"
 	required_tier = 3
-	cost = 50
+	cost = 120
 	selection_weight = 6
 	prerequisites = list("DIVINE_FAVOR_TIER2")
 	should_notify = TRUE
