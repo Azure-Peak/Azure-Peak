@@ -2502,6 +2502,9 @@
 	slot_flags = ITEM_SLOT_ARMOR
 	icon_state = "bloak_plate"
 	item_state = "bloak_plate"
+	icon = 'icons/clothing/donor_clothes.dmi'
+	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
+	sleeved = 'icons/clothing/onmob/donor_sleeves_armor.dmi'
 
 /obj/item/clothing/head/roguetown/helmet/sallet/warden/bloakbarbute
 	name = "woad blessed barbute"
