@@ -69,6 +69,7 @@
 	SSmapping.retainer.liches |= owner
 	. = ..()
 	owner.special_role = name
+	leave_class_selection()
 	skele_look()
 	equip_lich()
 	save_stats()
@@ -81,6 +82,23 @@
 	owner.announce_objectives()
 	owner.current.playsound_local(get_turf(owner.current), 'sound/villain/lichintro.ogg', 80, FALSE, pressure_affected = FALSE)
 	..()
+
+/datum/antagonist/lich/proc/leave_class_selection()
+	var/mob/living/carbon/human/L = owner.current
+	QDEL_NULL(L.devotion)
+	owner.RemoveAllSpells()
+	if(!L.client)
+		return
+	var/datum/class_select_handler/stale = SSrole_class_handler.class_select_handlers[L.client.ckey]
+	if(!stale)
+		return
+	SSrole_class_handler.class_select_handlers.Remove(L.client.ckey)
+	qdel(stale)
+	SSjob.AssignRole(L, "Migrant")
+	L.job = "Migrant"
+	SSrole_class_handler.setup_class_handler(L, list(CTAG_NO_OUTFIT = 20))
+	L.set_advsetup(FALSE)
+	L.hud_used?.set_advclass()
 
 /datum/antagonist/lich/proc/save_stats()
 	STASTR = owner.current.STASTR
