@@ -1,3 +1,5 @@
+#define CANOPY_HOLE_SIZE 224 // diameter in pixels, tune to taste (7 tiles = 224 (7*32))
+
 /*
 	Screen objects
 	Todo: improve/re-implement
@@ -2201,6 +2203,23 @@
 	plane = 24
 	blend_mode = BLEND_MULTIPLY
 
+/atom/movable/screen/canopy_hole
+	icon = 'icons/effects/light_overlays/light_64.dmi' //any white-ish circle, pure white bad though. Completely hides what it fades away.
+	icon_state = "light2"
+	name = ""
+	screen_loc = "CENTER,CENTER" //Need to figure out the annoying offset-problem i am running into. As is, might break on different resolutions?
+	plane = HUD_PLANE
+	render_target = GAME_PLANE_UPPER_TRANSPARENT_RENDER_TARGET
+	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+	pixel_x = -((CANOPY_HOLE_SIZE - 32) / 2)
+	pixel_y = -((CANOPY_HOLE_SIZE - 32) / 2)
+
+/atom/movable/screen/canopy_hole/Initialize(mapload)
+	. = ..()
+	var/icon/I = icon(icon)
+	I.Scale(CANOPY_HOLE_SIZE, CANOPY_HOLE_SIZE)
+	icon = I
+
 #define READ_RIGHT 1
 #define READ_LEFT 2
 #define READ_BOTH 3
@@ -2385,3 +2404,5 @@
 
 /atom/movable/screen/bloodpool_maskpart/mask
 	icon_state = "mana_mask"
+
+#undef CANOPY_HOLE_SIZE

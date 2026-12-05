@@ -78,6 +78,8 @@
 	if(client)
 		client.change_view(CONFIG_GET(string/default_view)) // Resets the client.view in case it was changed.
 
+		client?.update_canopy_hole() //Part of the Transparency Effect on certain objects, for the sake of visibility.
+
 		client.show_popup_menus = FALSE
 
 		if(client.player_details.player_actions.len)

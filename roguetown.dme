@@ -1858,6 +1858,7 @@
 #include "code\modules\client\manual_donator.dm"
 #include "code\modules\client\message.dm"
 #include "code\modules\client\player_details.dm"
+#include "code\modules\client\canopy_hole.dm"
 #include "code\modules\client\preferences.dm"
 #include "code\modules\client\preferences_copy_to.dm"
 #include "code\modules\client\preferences_culinary.dm"

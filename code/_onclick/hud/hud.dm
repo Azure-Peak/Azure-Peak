@@ -22,6 +22,7 @@
 	var/atom/movable/screen/act_intent/action_intent
 	var/atom/movable/screen/grain
 	var/atom/movable/screen/scannies
+	var/atom/movable/screen/canopy_hole
 	var/atom/movable/screen/act_intent/rogintent/magic/spell_intent
 	var/atom/movable/screen/zone_sel/zone_select
 	var/atom/movable/screen/pull_icon
@@ -109,6 +110,12 @@
 	static_inventory += grain
 	if(owner.client?.prefs?.grain == TRUE)
 		grain.alpha = 55
+
+/datum/hud/new_player/New(mob/owner)
+	..()
+	canopy_hole = new /atom/movable/screen/canopy_hole
+	canopy_hole.hud = src
+	static_inventory += canopy_hole
 
 /datum/hud/Destroy()
 	if(mymob.hud_used == src)
