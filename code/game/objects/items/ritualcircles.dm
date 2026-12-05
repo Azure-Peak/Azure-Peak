@@ -2271,6 +2271,7 @@ More uniquely, her rites always cut out the light in the room, then proc. 10 sec
 /datum/runeritual/silver_blessing
 	name = "Rite of Anointment"
 	required_atoms = list(/obj/item/rogueweapon = 1)
+	mechanics_desc = "Requires an eligible, unblessed rogue weapon. After about 11 seconds, gives it Psydon's blessing, strengthening its silver effect against silver-weak enemies. On success, the ritualist is weakened for 5 minutes, losing 1 Strength, Willpower, Constitution, Speed, and Luck, and must wait 30 minutes before performing another rite."
 
 /datum/runeritual/silver_blessing/on_finished_recipe(mob/living/user, list/selected_atoms, turf/loc)
 	var/obj/item/rogueweapon/weapon = selected_atoms[1]

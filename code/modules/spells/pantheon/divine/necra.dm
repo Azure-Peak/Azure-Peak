@@ -5,6 +5,7 @@
 /obj/effect/proc_holder/spell/invoked/avert
 	name = "Borrowed Time"
 	desc = "Shield your fellow man from the Undermaiden's gaze, preventing them from slipping into death for as long as your faith and fatigue may muster."
+	mechanics_desc = "Requires an adjacent living target. Grants that target TRAIT_NODEATH while you remain still beside them. Every 3 + 0.5 seconds per Holy-skill level, the channel costs 10 Devotion, restores 10 oxygen damage and raises blood volume to at least 1.5× BLOOD_VOLUME_SURVIVE; it also costs you 2.5 stamina per tick. The channel ends if interrupted or you cannot pay. The effect has no other scaling."
 	action_icon = 'icons/mob/actions/necramiracles.dmi'
 	overlay_icon = 'icons/mob/actions/necramiracles.dmi'
 	overlay_state = "borrowtime"
@@ -206,6 +207,7 @@
 	miracle = TRUE
 	associated_skill = /datum/skill/magic/holy
 	req_items = list(/obj/item/clothing/neck/roguetown/psicross)
+	mechanics_desc = "Costs 20 Devotion to begin, then 2–5 Devotion every 3–18 seconds while tracking based on Necra's judgment. Corpse score is rounded minutes dead, +10 if departed or forsaken, +2 for skeletons, and −15 for an earthbound corpse under 5 minutes old. Scores ≤0, 1–5, 6–10, and >10 map to hostile, disapproving, neutral, and approving judgments; only approving guidance reports distance. Forsaken corpses must be on your z-level and corpses over 45 minutes old are excluded unless earthbound. The ping interval and cost are 18s/5, 12s/4, 6s/3, or 3s/2 respectively. Hostile judgment also costs 40 oxygen damage on selection, then 20 per ping and +50 hallucination whenever below 200, with a 20% chance per ping of a random additional affliction. No skill scaling."
 
 /mob/living
 	var/mob/living/necra_tracked_corpse = null
@@ -903,6 +905,7 @@ GLOBAL_DATUM_INIT(_corpse_sort_ref, /mob, null)
 	miracle = TRUE
 	devotion_cost = 30
 	range = 1
+	mechanics_desc = "Within 1 tile, mark a grave marker or listed psycross for later scrying; you can keep up to your Holy-skill level marked objects, replacing the oldest when full. Scrying through a mark creates a remotely controlled eye for 8 seconds. No other skill scaling."
 	var/static/list/whitelisted_objects = list(/obj/structure/gravemarker, /obj/structure/fluff/psycross, /obj/structure/fluff/psycross/copper, /obj/structure/fluff/psycross/crafted, /obj/structure/fluff/psycross/necra/cloth, /obj/structure/fluff/psycross/necra)
 	var/list/marked_objects = list()
 	var/outline_color = "#4ea1e6"
@@ -1031,6 +1034,7 @@ GLOBAL_DATUM_INIT(_corpse_sort_ref, /mob, null)
 	hide_charge_effect = TRUE
 	miracle = TRUE
 	devotion_cost = 50
+	mechanics_desc = "Requires a living target within 7 tiles and summons 3 rancor spirits on or beside you. Each has 50 health, deals 5–7 melee damage, and disappears after 30 seconds; the spirits are set to attack your selected target. Cannot be used in the Ravox arena. No skill scaling."
 	overlay_icon = 'icons/mob/actions/necramiracles.dmi'
 	overlay_state = "vengeful_spirit"
 	action_icon_state = "vengeful_spirit"

@@ -65,6 +65,7 @@
 /obj/effect/proc_holder/spell/invoked/deaths_door
 	name = "Death's Door"
 	desc = "Opens a one-way portal into a realm on the edge of death, People can be dragged into the portal to prevent their decay. Undead with be set aflame. Those whom enter the domain will find their Will to continue heavily weaken. <br>Necra's domain can be left through a portal within to a shrine, or a grave/psycross marked with necra's sight."
+	mechanics_desc = "Opens a one-way portal on an open turf within 6 tiles after a 2-second cast; each portal lasts 15 seconds and only one may occupy a tile. Entering or dragging a living target through takes 4 seconds; undead trigger a small explosion instead. The caster also learns Necra's Sight if absent. No Holy-skill scaling is coded."
 	range = 6
 	no_early_release = TRUE
 	chargedrain = 0

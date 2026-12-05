@@ -8,6 +8,8 @@
 
 /obj/effect/proc_holder/spell/invoked/aquatic_compulsion
 	name = "Aquatic Compulsion"
+	desc = "Compel a random fish to leap out from targeted water tile and towards you. Standing still may yield you continuously, as long as your Devotion and stamina holds. Costs will increase over time."
+	mechanics_desc = "Targets water within 6 tiles. The first reward is immediate; later pulls wait clamp(15 − Holy-skill level + streak, 10, 15) seconds, where streak starts at 1 after the first pull. Each pull costs 10 + streak × (Holy-skill level ÷ 2) devotion; the channel ends on movement/interruption, insufficient devotion, or a failed reward roll. Fish/loot are selected by the water's fishing source. No separate effect cap is coded."
 	desc = "Compel a random fish to leap out from targeted water tile and towards you. Standing still may yield you more fish continuously, as long as your Devotion and stamina holds. Costs will increase over time. Can only yield the most common kinds of fish present in the waters."
 	action_icon = 'icons/mob/actions/abyssormiracles.dmi'
 	overlay_icon = 'icons/mob/actions/abyssormiracles.dmi'
@@ -265,6 +267,7 @@
 /obj/effect/proc_holder/spell/self/abyssor_wind
 	name = "Second Wind"
 	desc = "Rise if fallen, regaining some of your stamina."
+	mechanics_desc = "A human caster who is not stunned, immobilized, or off-balance rises if resting, restores 5% × Holy-skill level of maximum stamina, and gains the same fraction of maximum energy. There is no separate cap or other skill scaling."
 	action_icon = 'icons/mob/actions/abyssormiracles.dmi'
 	overlay_icon = 'icons/mob/actions/abyssormiracles.dmi'
 	overlay_state = "abyssor_wind"
@@ -308,6 +311,7 @@
 /obj/effect/proc_holder/spell/invoked/abyssor_bends
 	name = "Depth Bends"
 	desc = "Drains the targets stamina, unless they worship Abyssor. Also makes them dizzy and blurs their screen."
+	mechanics_desc = "At up to 7 tiles, applies Dizzy(10), blur_eyes(20), and a drowning emote. Non-Abyssor carbon targets also lose stamina by caster Holy-skill level × 10; Abyssor followers are exempt from the stamina drain. The status-call values are fixed and have no other scaling."
 	overlay_icon = 'icons/mob/actions/abyssormiracles.dmi'
 	action_icon = 'icons/mob/actions/abyssormiracles.dmi'
 	overlay_state = "bends"
@@ -354,6 +358,7 @@
 /obj/effect/proc_holder/spell/invoked/abyssor_undertow
 	name = "Undertow"
 	desc = "Throws target down if they are on water, otherwise puts them off balance."
+	mechanics_desc = "At up to 7 tiles, a target standing on open water is knocked down for 1 second; otherwise they are off-balance for 5 seconds. There is no Holy-skill scaling."
 	overlay_icon = 'icons/mob/actions/abyssormiracles.dmi'
 	action_icon = 'icons/mob/actions/abyssormiracles.dmi'
 	overlay_state = "undertow"
@@ -396,6 +401,7 @@
 /obj/effect/proc_holder/spell/invoked/abyssheal
 	name = "Abyssal Healing"
 	desc = "Heals target over time, more if there is water around you. Weakens if cast away from water for too long"
+	mechanics_desc = "The target receives a 10-second healing effect (base 6.5 per tick), plus 0.1 healing per eligible water tile within 3 tiles of the caster, capped at +2; each deep-ocean tile adds another +0.5. Healing per tick is max(6.5 × slickness/max_slickness + water bonus, 3). Water refills slickness to its maximum (20, or 40 when caster Holy skill is over 3); a dry cast reduces slickness by 1. Each cast also removes 80 fire loss, plus 40 more when a water bonus exists. No other scaling is coded."
 	overlay_icon = 'icons/mob/actions/abyssormiracles.dmi'
 	action_icon = 'icons/mob/actions/abyssormiracles.dmi'
 	overlay_state = "deepheal"
@@ -482,6 +488,7 @@
 /obj/effect/proc_holder/spell/invoked/call_mossback
 	name = "Call Mossback"
 	desc = "Calls a Mossback that is friendly to you and that you can command."
+	mechanics_desc = "Summons one Mossback on a targeted open turf within 7 tiles, replacing any Mossback already summoned by this spell. The caster receives the minion-order ability if not already known. No Holy-skill scaling is coded."
 	overlay_icon = 'icons/mob/actions/abyssormiracles.dmi'
 	action_icon = 'icons/mob/actions/abyssormiracles.dmi'
 	overlay_state = "crab"
@@ -523,6 +530,7 @@
 /obj/effect/proc_holder/spell/invoked/call_dreamfiend
 	name = "Summon Dreamfiend"
 	desc = "Summons a Dreamfiend to hound your target."
+	mechanics_desc = "Targets a carbon mob within 7 tiles and summons a Dreamfiend on a valid turf 2 tiles from it (the inner 1-tile ring is excluded; dense and teleport-restricted turfs are rejected). No Holy-skill scaling is coded."
 	action_icon = 'icons/mob/actions/abyssormiracles.dmi'
 	overlay_icon = 'icons/mob/actions/abyssormiracles.dmi'
 	overlay_state = "dreamfiend"
@@ -612,6 +620,7 @@
 /obj/effect/proc_holder/spell/invoked/abyssal_infusion
 	name = "Abyssal Infusion"
 	desc = "Consumes an anglerfish to bless a target with ability to call upon Abyssal Strength."
+	mechanics_desc = "Consumes one anglerfish held by the caster and grants a different human with a mind the Abyssal Strength ability. Each cast applies stage-based stats for 450 seconds: stage 1 STR +3, CON/WIL +3, LCK/SPD/PER −1; stage 2 STR +4, CON/WIL +5, LCK/SPD −3, PER −2; stage 3 STR +5, CON/WIL +7, LCK/SPD −5, PER −3. Failed casts progress to the next stage after three failures; Dreamfiend-summon chance per cast is 5% + 35% per prior stage-1 failure, 10% + 40% per prior stage-2 failure, then starts at 50% and rises by 1–20 percentage points after each failed stage-3 cast. A successful summon removes the granted spell. No Holy-skill scaling is coded."
 	action_icon = 'icons/mob/actions/abyssormiracles.dmi'
 	overlay_icon = 'icons/mob/actions/abyssormiracles.dmi'
 	overlay_state = "abyssal_infusion"

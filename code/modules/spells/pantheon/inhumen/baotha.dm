@@ -21,6 +21,7 @@
 /datum/action/cooldown/spell/baotha/emotional_sway
 	name = "Laetitia / Petulantia"
 	desc = "Baotha raises myne mood. Alt-mode to instead surrender my soul to heartbreak. More effective based off of holy skill."
+	mechanics_desc = "Raises or lowers your stress for 1 minute by max(5, 2×Holy skill); the alt mode applies the same magnitude with the opposite sign. No skill cap."
 	button_icon_state = null //i ain't got shit rn lowk chief
 	sound = 'sound/magic/heal.ogg' //i ain't got SHIT rn lowk chief
 	overlay_icon = 'icons/mob/actions/baothamiracles.dmi'
@@ -75,6 +76,7 @@
 /obj/effect/proc_holder/spell/invoked/baothavice
 	name = "Tell Vice"
 	desc = "Tells you the targets Vice."
+	mechanics_desc = "Targets a human within 3 tiles and lists their character flaws, or reports that no vice is readable. There is no skill scaling for a genuine reading. If the target has Deceiving Meekness and your Holy skill is Novice or lower, a random false vice is shown; the target's chance to notice is 50 + 10×(target STAPER−10) percent, as written in the code."
 	action_icon = 'icons/mob/actions/baothamiracles.dmi'
 	overlay_icon = 'icons/mob/actions/baothamiracles.dmi'
 	overlay_state = "vice"
@@ -127,6 +129,7 @@
 /obj/effect/proc_holder/spell/invoked/griefflower
 	name = "False Serenity Bloom"
 	desc = "A gift for those whom you have chosen as worthy of Her grace, to be able to imbibe in Her gifts as you do."
+	mechanics_desc = "Creates a rosa ring at your location if the turf is not blocked; otherwise the cast fails. Wearing it in a ring slot grants Constitution +1, Willpower +1, Strength −1, and TRAIT_CRACKHEAD while worn. Its configured 7-tile range, 30-minute cooldown, and 10-second charge do not scale with skill."
 	clothes_req = FALSE
 	range = 7
 	action_icon = 'icons/mob/actions/baothamiracles.dmi'
@@ -179,6 +182,7 @@
 /obj/effect/proc_holder/spell/invoked/heart_on_sleeve
 	name = "Phentis / Melancholia"
 	desc = "Give myne soul to wild joy or vicious heartbreak. In a good mood, I and those around me find calm and clarity. When suffering from the world's ails, I alone benefit- with some drawbacks. Every sated vice doubles the duration; every unsated vice doubles every attribute change. This works for up to two vices. The cooldown is a minute longer than the effect."
+	mechanics_desc = "Requires a good or bad mood; otherwise it fails. Base duration is 45 seconds. Each of up to 2 sated vices doubles duration; each unsated vice doubles all stat changes. In a good mood, you and living beings within 1 tile gain Speed +1 and Intelligence +1 per multiplier; in a bad mood only you gain Strength +1, Speed +1, Willpower +1, Constitution −1, and Intelligence −1 per multiplier. Cooldown is effect duration +1 minute. No Holy-skill scaling."
 	action_icon = 'icons/mob/actions/baothamiracles.dmi'
 	overlay_icon = 'icons/mob/actions/baothamiracles.dmi'
 	overlay_state = "powder"
@@ -272,6 +276,7 @@
 	Swift intent will throw starsugar at the target, giving them +4 SPD, +4 WILL -3 INT, -3 CON, darkvision, and dodge expert. \n\
 	\
 	The cooldown lasts a little longer than the high of the drug thrown."
+	mechanics_desc = "Throws a 1-damage projectile up to 7 tiles, applying 4 units of Druqks or 8 units of another drug. Feint gives Intelligence +5, Speed +3, Luck −5 for 2 minutes; Aimed gives Speed +3, Willpower +3, Intelligence −2 for 40 seconds; Strong gives Speed −5, Willpower +4, Intelligence −3, Constitution +3, pain immunity, and damage-slowdown immunity for 80 seconds; Swift gives Speed +4, Willpower +4, Intelligence −3, Constitution −3, Darkvision, and Dodge Expert for 80 seconds. Cooldown is 50 seconds for Feint, 130 for Aimed, and 40 otherwise. Self-cast applies the selected drug to you and blurs vision by 2. No skill scaling."
 	action_icon = 'icons/mob/actions/baothamiracles.dmi'
 	overlay_icon = 'icons/mob/actions/baothamiracles.dmi'
 	overlay_state = "powder"
@@ -401,6 +406,7 @@
 /obj/effect/proc_holder/spell/invoked/lasthigh
 	name = "Codependence"
 	desc = "Shares my current stress or peace with someone, intensified by my holy skill."
+	mechanics_desc = "Targets a living, non-undead being within 7 tiles and replaces their shared-mood stress event for 2 minutes. Its stress amount is caster stress + sign(caster stress)×Holy skill; at zero caster stress the amount remains zero. No skill cap."
 	action_icon = 'icons/mob/actions/baothamiracles.dmi'
 	overlay_icon = 'icons/mob/actions/baothamiracles.dmi'
 	overlay_state = "last_high"
@@ -447,6 +453,7 @@
 /obj/effect/proc_holder/spell/invoked/joyride
 	name = "Joyride"
 	desc = "A frenzy for two to partake in."
+	mechanics_desc = "Targets another carbon being within 2 tiles and requires 3 seconds of uninterrupted concentration. The pair gain Speed +5, Willpower +3, pain immunity, and TRAIT_CRACKHEAD for up to 8 minutes; the bond ends early if either dies or they separate by more than 10 tiles. A caster cannot start a second bond while one is active. The passed Holy-skill value does not affect the implemented effects."
 	action_icon = 'icons/mob/actions/baothamiracles.dmi'
 	overlay_icon = 'icons/mob/actions/baothamiracles.dmi'
 	overlay_state = "joyride"
@@ -491,6 +498,7 @@
 /obj/effect/proc_holder/spell/invoked/painkiller
 	name = "Numbing Pleasure"
 	desc = "Numbs the targets pain and improves their mood."
+	mechanics_desc = "Targets a living non-undead being within 7 tiles. For 1 minute, halves the target human's pain modifier and grants Vitae: Luck +2 and the high stress event for 1 minute. No Holy-skill scaling."
 	action_icon = 'icons/mob/actions/baothamiracles.dmi'
 	overlay_icon = 'icons/mob/actions/baothamiracles.dmi'
 	overlay_state = "pleasure"
