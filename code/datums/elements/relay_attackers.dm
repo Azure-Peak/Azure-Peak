@@ -33,6 +33,10 @@
 
 /datum/element/relay_attackers/proc/on_attackby(atom/target, obj/item/weapon, mob/attacker, list/modifiers)
 	SIGNAL_HANDLER
+	if(HAS_TRAIT(target, TRAIT_DOMESTIC_ANIMAL))
+		var/datum/component/domestic_animal/livestock = target.GetComponent(/datum/component/domestic_animal)
+		if(livestock?.is_husbandry_work(weapon, attacker))
+			return
 	if(weapon.force)
 		relay_attacker(target, attacker, get_complex_damage(weapon, attacker))
 

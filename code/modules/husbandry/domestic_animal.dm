@@ -216,15 +216,27 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 		return
 	addtimer(CALLBACK(src, PROC_REF(join_nearby_herd), LIVESTOCK_REGROUP_RANGE), 1)
 
+/datum/component/domestic_animal/proc/wants_slaughter(mob/user)
+	return istype(user.used_intent, /datum/intent/butcher)
+
+/datum/component/domestic_animal/proc/wants_shear(obj/item/item, mob/user)
+	return grows_fleece() && istype(item, /obj/item/rogueweapon/huntingknife/scissors) && istype(user.used_intent, /datum/intent/snip)
+
+/datum/component/domestic_animal/proc/wants_milk(obj/item/item)
+	return udder && istype(item, /obj/item/reagent_containers/glass)
+
+/datum/component/domestic_animal/proc/is_husbandry_work(obj/item/item, mob/user)
+	return wants_slaughter(user) || wants_shear(item, user) || wants_milk(item)
+
 /datum/component/domestic_animal/proc/on_attackby(datum/source, obj/item/item, mob/user, params)
 	SIGNAL_HANDLER
-	if(istype(user.used_intent, /datum/intent/butcher))
+	if(wants_slaughter(user))
 		INVOKE_ASYNC(src, PROC_REF(slaughter), user)
 		return COMPONENT_NO_AFTERATTACK
-	if(grows_fleece() && istype(item, /obj/item/rogueweapon/huntingknife/scissors) && istype(user.used_intent, /datum/intent/snip))
+	if(wants_shear(item, user))
 		INVOKE_ASYNC(src, PROC_REF(shear), user)
 		return COMPONENT_NO_AFTERATTACK
-	if(!udder || !istype(item, /obj/item/reagent_containers/glass))
+	if(!wants_milk(item))
 		return
 	var/pull_time = LIVESTOCK_MILK_PULL_TIME
 	if(is_specialist(user))
