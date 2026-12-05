@@ -1863,7 +1863,7 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 			prefix = ITEM_QUALITY_PREFIX_FLAWLESS
 		if(ITEM_QUALITY_MASTERWORK)
 			prefix = ITEM_QUALITY_PREFIX_MASTERWORK
-	if(prefix && !no_looted_prefix && ITEM_QUALITY_LOOTED)
+	if(prefix)
 		name = "[prefix] [name]"
 	if(!sellprice && !initial(sellprice) && !static_price)
 		sellprice = GLOB.derived_sellprices?[type] || lookup_derived_subtype_price(type)
@@ -1882,6 +1882,8 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 		return
 	looted = TRUE
 	item_quality = ITEM_QUALITY_LOOTED
+	if(!no_looted_prefix) //anti metagame check
+		return
 	name = "[ITEM_QUALITY_PREFIX_LOOTED] [name]"
 
 /obj/item/proc/unmark_as_looted()
