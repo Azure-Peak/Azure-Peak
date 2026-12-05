@@ -514,6 +514,8 @@
 	desc = "Grass that has been grazed or cut short. It will grow back in a dae or so."
 	icon = 'icons/roguetown/misc/foliage.dmi'
 	icon_state = "grass7"
+	attacked_sound = "plantcross"
+	destroy_sound = "plantcross"
 	max_integrity = 5
 	var/regrows_at = 0
 	var/origin_turf_type
