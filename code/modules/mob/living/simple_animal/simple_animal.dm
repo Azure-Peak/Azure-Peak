@@ -1270,10 +1270,11 @@
 				poop()
 
 /mob/living/simple_animal/proc/poop()
-	if(pooptype)
-		if(isturf(loc))
-			playsound(src, "fart", 100, TRUE)
-			new pooptype(loc)
+	if(!pooptype || !isturf(loc))
+		return
+	playsound(src, "fart", 100, TRUE)
+	var/datum/component/domestic_animal/domestic = GetComponent(/datum/component/domestic_animal)
+	drop_poo(loc, pooptype, domestic ? domestic.count : 1)
 
 //Flight related procs foy flying simple_animals
 /mob/living/simple_animal/proc/fly_up()

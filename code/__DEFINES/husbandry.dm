@@ -82,6 +82,7 @@
 
 #define HAY_COLOR "#c9b46a"
 #define HAY_BUNDLE_MAX 6
+#define POO_BUNDLE_MAX 10
 #define HAY_BALE_FEED 20
 #define HAY_BALE_MAX 100
 #define HAY_BALE_STACK_TIME (0.5 SECONDS)
