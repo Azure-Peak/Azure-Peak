@@ -738,6 +738,7 @@
 	if(!isliving(target))
 		return
 	var/mob/living/L = target
+	to_chat(L, span_userdanger("MARKED.")) // aura. can change this to something more specific if you figure one out i guess
 	L.apply_status_effect(/datum/status_effect/debuff/oneiric_mark)
 	if(firer && ismob(firer))
 		var/mob/M = firer
