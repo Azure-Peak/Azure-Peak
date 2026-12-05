@@ -30,7 +30,7 @@
 	var/looted = FALSE
 	var/worn_out = FALSE
 	var/no_loot_taint = FALSE
-	var/no_scavenged_prefix = FALSE //anti metagaming check. If TRUE, the item will not show "scavenged" in its examine + name text.
+	var/no_looted_prefix = FALSE //anti metagaming check. If TRUE, the item will not show "scavenged" in its examine + name text.
 	/// An item spawned via the handle_special_items_retrieval proc, that is not triumph
 	var/special_item = FALSE
 

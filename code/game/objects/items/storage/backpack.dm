@@ -18,4 +18,4 @@
 	slot_flags = ITEM_SLOT_BACK	//ERROOOOO
 	resistance_flags = NONE
 	max_integrity = 300
-	no_scavenged_prefix = TRUE //anti-metagaming check.
+	no_looted_prefix = TRUE //anti-metagaming check.
