@@ -323,6 +323,7 @@
 		/datum/skill/combat/knives = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/misc/tracking = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/misc/hunting = SKILL_LEVEL_APPRENTICE,
+		/datum/skill/combat/shields = SKILL_LEVEL_APPRENTICE
 	)
 	subclass_virtues = list(
 		/datum/virtue/utility/riding
@@ -335,46 +336,42 @@
 
 	if(H.mind)
 		H.adjust_blindness(-3)
-		var/weapons = list(
-			"Longsword + Crossbow",
-			"Billhook + Recurve Bow",
-			"Grand Mace + Longbow",
-			"Sabre + Recurve Bow",
-			"Lance + Kite Shield",
-			"Halberd + Crossbow"
-		)
+		var/weapons = list("Longsword","Billhook","Grand Mace","Sabre","Lance","Halberd")
+		var/secondary_weapons = list("Crossbow","Recurve Bow","Longbow","Kite Shield")
 		var/weapon_choice = tgui_input_list(H, "Choose your weapon.", "TAKE UP ARMS", weapons)
+		var/secondary_weapon_choice = tgui_input_list(H, "Choose your weapon.", "TAKE UP ARMS", secondary_weapons)
 		H.set_blindness(0)
 		switch(weapon_choice)
-			if("Longsword + Crossbow")
-				beltl = /obj/item/rogueweapon/scabbard/sword/noble
+			if("Longsword")
 				r_hand = /obj/item/rogueweapon/sword/long
-				beltr = /obj/item/quiver/bolt/standard
-				backl = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow
-			if("Billhook + Recurve Bow")
+				beltl = /obj/item/rogueweapon/scabbard/sword/noble
+			if("Billhook")
 				r_hand = /obj/item/rogueweapon/spear/billhook
 				backl = /obj/item/rogueweapon/scabbard/gwstrap
-				beltr = /obj/item/quiver/arrows
-				beltl = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/recurve
-			if("Halberd + Crossbow")
+			if("Halberd")
 				r_hand = /obj/item/rogueweapon/halberd
-				l_hand = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow
 				backl = /obj/item/rogueweapon/scabbard/gwstrap
-				beltr = /obj/item/quiver/bolt/standard
-			if("Grand Mace + Longbow")
-				backl = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/longbow
-				beltr = /obj/item/quiver/arrows
+			if("Grand Mace")
 				r_hand = /obj/item/rogueweapon/mace/goden/steel
-				l_hand = /obj/item/rogueweapon/scabbard/gwstrap
-			if("Sabre + Recurve Bow")
-				l_hand = /obj/item/rogueweapon/scabbard/sword/noble
+				backl = /obj/item/rogueweapon/scabbard/gwstrap
+			if("Sabre")
 				r_hand = /obj/item/rogueweapon/sword/sabre
-				beltr = /obj/item/quiver/arrows
-				beltl = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/recurve
-			if("Lance + Kite Shield")
+				beltl = /obj/item/rogueweapon/scabbard/sword/noble
+			if("Lance")
 				r_hand = /obj/item/rogueweapon/spear/lance
-				backl = /obj/item/rogueweapon/shield/tower/metal
-				H.adjust_skillrank_up_to(/datum/skill/combat/shields, 2, TRUE) // Let them skip dummy hitting
+
+		switch(secondary_weapon_choice)
+			if("Crossbow")
+				beltr = /obj/item/quiver/bolt/standard
+				l_hand = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow
+			if("Recurve Bow")
+				beltr = /obj/item/quiver/arrows
+				l_hand = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/recurve
+			if("Longbow")
+				l_hand = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/longbow
+				beltr = /obj/item/quiver/arrows
+			if("Kite Shield")
+				l_hand = /obj/item/rogueweapon/shield/tower/metal
 
 	shirt = /obj/item/clothing/suit/roguetown/armor/chainmail
 	pants = /obj/item/clothing/under/roguetown/chainlegs
@@ -461,6 +458,8 @@
 		/datum/skill/misc/reading = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/misc/tracking = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/misc/hunting = SKILL_LEVEL_APPRENTICE,
+		/datum/skill/combat/axes = SKILL_LEVEL_EXPERT,
+		/datum/skill/combat/slings = SKILL_LEVEL_EXPERT
 	)
 
 
@@ -471,47 +470,47 @@
 
 	H.adjust_blindness(-3)
 	if(H.mind)
-		var/weapons = list("Rapier + Longbow","Estoc + Recurve Bow","Stecher + Recurve Bow","Sabre + Buckler","Whip + Crossbow","Poleaxe + Sling")
+		var/weapons = list("Rapier","Estoc","Stecher","Sabre","Whip","Poleaxe")
+		var/secondary_weapon = list ("Longbow","Recurve Bow","Buckler","Crossbow","Sling")
 		var/armor_options = list("Light Armor", "Medium Armor", "Medium Cuirass")
 		var/weapon_choice = tgui_input_list(H, "Choose your weapon.", "TAKE UP ARMS", weapons)
+		var/secondary_choice = tgui_input_list(H, "Choose your secondary weapon.", "TAKE UP ARMS", secondary_weapon)
 		var/armor_choice = tgui_input_list(H, "Choose your armor.", "TAKE UP ARMS", armor_options)
 		H.set_blindness(0)
 		switch(weapon_choice)
-			if("Rapier + Longbow")
+			if("Rapier")
 				r_hand = /obj/item/rogueweapon/sword/rapier
 				beltl = /obj/item/rogueweapon/scabbard/sword/noble
-				backl = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/longbow
-				beltr = /obj/item/quiver/arrows
-
-			if("Estoc + Recurve Bow")
+			if("Estoc")
 				r_hand = /obj/item/rogueweapon/estoc
 				backl = /obj/item/rogueweapon/scabbard/gwstrap
-				beltr = /obj/item/quiver/arrows
-				beltl = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/recurve
-
-			if("Stecher + Recurve Bow")
+			if("Stecher")
 				r_hand = /obj/item/rogueweapon/sword/long/ap
 				backl = /obj/item/rogueweapon/scabbard/sword/noble
-				beltr = /obj/item/quiver/arrows
-				beltl = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/recurve
-
-			if("Sabre + Buckler")
-				beltl = /obj/item/rogueweapon/scabbard/sword/noble
+			if("Sabre")
 				r_hand = /obj/item/rogueweapon/sword/sabre
-				backl = /obj/item/rogueweapon/shield/buckler
-
-			if("Whip + Crossbow")
-				beltl = /obj/item/rogueweapon/whip
-				backl = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow
-				beltr = /obj/item/quiver/bolt/standard
-
-			if("Poleaxe + Sling")
-				H.adjust_skillrank(/datum/skill/combat/slings, 4, TRUE)
-				H.adjust_skillrank_up_to(/datum/skill/combat/axes, 4, TRUE)
+				beltl = /obj/item/rogueweapon/scabbard/sword/noble
+			if("Whip")
+				r_hand = /obj/item/rogueweapon/whip
+			if("Poleaxe")
 				r_hand = /obj/item/rogueweapon/greataxe/steel/knight
 				backl = /obj/item/rogueweapon/scabbard/gwstrap
+
+		switch(secondary_choice)
+			if("Longbow")
+				l_hand = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/longbow
+				beltr = /obj/item/quiver/arrows
+			if("Recurve Bow")
+				beltr = /obj/item/quiver/arrows
+				l_hand = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/recurve
+			if("Buckler")
+				l_hand = /obj/item/rogueweapon/shield/buckler
+			if("Crossbow")
+				l_hand = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow
+				beltr = /obj/item/quiver/bolt/standard
+			if("Sling")
 				beltr = /obj/item/quiver/sling/iron
-				beltl = /obj/item/gun/ballistic/revolver/grenadelauncher/sling
+				l_hand = /obj/item/gun/ballistic/revolver/grenadelauncher/sling
 
 		switch(armor_choice)
 			if("Light Armor")
