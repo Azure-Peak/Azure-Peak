@@ -85,7 +85,7 @@ GLOBAL_LIST_EMPTY(virtues)
 			if(choice_costs[i] > 0)
 				total_cost += choice_costs[i]
 		if(total_cost)
-			if(recipient.get_triumphs() < total_cost)
+			if(!SStriumphs.can_afford(recipient.ckey, total_cost))
 				to_chat(recipient, span_notice("Not enough Triumphs for [name]. It has not been applied."))
 				return FALSE
 			recipient.adjust_triumphs(-total_cost)
@@ -176,7 +176,7 @@ GLOBAL_LIST_EMPTY(virtues)
 	if (!recipient.mind)
 		return FALSE
 
-	if (recipient.get_triumphs() < triumph_cost)
+	if (!SStriumphs.can_afford(recipient.ckey, triumph_cost))
 		to_chat(recipient, span_notice("Not enough Triumphs for [name]. It has not been applied."))
 		return FALSE
 

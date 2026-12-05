@@ -195,9 +195,28 @@ GLOBAL_LIST_EMPTY(respawncounts)
 
 	..()	//redirect to hsrc.Topic()
 
-/client/proc/is_localhost()
+/proc/is_localhost_address(address)
 	var/static/list/localhost_addresses = list("127.0.0.1", "::1")
 	return isnull(address) || (address in localhost_addresses)
+
+/client/proc/is_localhost()
+	return is_localhost_address(address)
+
+/client/proc/testing_bypass(skipped)
+	if(!testing_bypass_enabled() || !is_localhost())
+		return FALSE
+	if(skipped && !(skipped in testing_bypass_notified))
+		LAZYADD(testing_bypass_notified, skipped)
+		to_chat(src, span_notice("Testing bypass is on. Skipped: [skipped]. Toggle it with [TESTING_BYPASS_VERB] in the Server tab."))
+	return TRUE
+
+/client/proc/announce_testing_bypass()
+	if(!is_localhost())
+		return
+	if(testing_bypass_enabled())
+		to_chat(src, span_notice("Testing bypass is on. Local clients will skip guest ban, PQ requirements, triumph costs and same job respawn delays. Toggle it with [TESTING_BYPASS_VERB] in the Server tab."))
+	else
+		to_chat(src, span_notice("Testing bypass is off. Toggle it with [TESTING_BYPASS_VERB] in the Server tab."))
 
 /client/proc/view_stats()
 	set name = "View Chronicle"
@@ -344,6 +363,7 @@ GLOBAL_LIST_EMPTY(external_rsc_urls)
 			var/datum/admin_rank/localhost_rank = new("!localhost!", R_EVERYTHING, R_DBRANKS, R_EVERYTHING) //+EVERYTHING -DBRANKS *EVERYTHING
 			new /datum/admins(localhost_rank, ckey, 1, 1)
 	check_localhost_command_bar()
+	announce_testing_bypass()
 
 	//preferences datum - also holds some persistent data for the client (because we may as well keep these datums to a minimum)
 	prefs = GLOB.preferences_datums[ckey]
