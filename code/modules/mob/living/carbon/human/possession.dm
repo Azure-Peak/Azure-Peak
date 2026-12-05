@@ -110,7 +110,7 @@
 	var/datum/skill_holder/vskills = vessel.skills
 	dsoul.vessel_orig_mind = vessel_orig_mind
 	dsoul.possessor = src
-	dsoul.original_identity = vessel.make_hag_identity() // this is safe to use for more than just hags; it's just a datum primarily used to store identity for hag stuff
+	dsoul.original_identity = vessel.make_hag_identity() // this is safe to use for more than just hags; it's just a datum primarily used to store identity for hag stuff. also this initializes the mob's custom_descriptors if they aren't already, which prevents a runtime a few lines down
 	dsoul.key = vessel.key
 	// we've already archived the original identity, so it's safe to make destructive changes here. something something yuri
 	vessel.voice_color = voice_color
