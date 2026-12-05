@@ -243,6 +243,7 @@
 	user.put_in_hands(relic)
 	var/datum/action/cooldown/spell/cursed_item_possession/spell = new
 	spell.relic = relic
+	inhabitant.relicbound = TRUE
 	inhabitant.mind.RemoveSpell(/datum/action/cooldown/spell/infernal_possession)
 	inhabitant.mind.AddSpell(spell)
 	inhabitant.RegisterSignal(relic, COMSIG_OBJ_DECONSTRUCT, TYPE_PROC_REF(/mob/living/carbon/human/species/familiar/infernal, relic_destroyed))

@@ -75,7 +75,7 @@
 		magic_effect = new /datum/magic_item/greater/phoenixguard 	// with how nothingburger firestacks are now this is probably fine. will change it if it becomes
 		magic_effect.glow_color = null								// a problem but like this is the one that makes you valid and all
 		magic_effect.on_apply(parent)								// you don't get this if you pick a statring, though, so as to not double dip
-
+	spirit.status_flags |= GODMODE // no bleeding out inside the items - same as wildshape
 	bearer_verb = verb_to_bearer
 	I.become_hearing_sensitive()
 	spirit.update_cone()
@@ -91,6 +91,7 @@
 	if(magic_effect)
 		QDEL_NULL(magic_effect)
 	REMOVE_TRAIT(spirit, TRAIT_NOSLEEP, TRAIT_POSSESSED_ITEM)
+	spirit.status_flags &= ~GODMODE
 	if(ephemeral)
 		qdel(parent)
 	else
