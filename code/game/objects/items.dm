@@ -1882,18 +1882,16 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 		return
 	looted = TRUE
 	item_quality = ITEM_QUALITY_LOOTED
-	if(no_looted_prefix) //anti metagame check
-		return
-	name = "[ITEM_QUALITY_PREFIX_LOOTED] [name]"
+	if(!no_looted_prefix) //anti metagame check
+		name = "[ITEM_QUALITY_PREFIX_LOOTED] [name]"
 
 /obj/item/proc/unmark_as_looted()
 	if(!looted)
 		return
 	looted = FALSE
 	item_quality = ITEM_QUALITY_STANDARD
-	if(no_looted_prefix) //in case of fuckery
-		return
-	name = replacetext(name, "[ITEM_QUALITY_PREFIX_LOOTED] ", "")
+	if(!no_looted_prefix) //in case of fuckery
+		name = replacetext(name, "[ITEM_QUALITY_PREFIX_LOOTED] ", "")
 
 // Do not rename the item
 /obj/item/proc/mark_as_worn()
