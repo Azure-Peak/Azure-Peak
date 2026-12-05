@@ -17,7 +17,8 @@
 	charging_slowdown = 3
 
 /datum/intent/shoot/bow/can_charge(atom/clicked_object)
-	if(mastermob?.get_num_arms(FALSE) < 2 || mastermob.get_inactive_held_item())
+	var/obj/item/gun/ballistic/revolver/grenadelauncher/bow/bow = masteritem
+	if(!(istype(bow) && !bow.needs_free_hand) && (mastermob?.get_num_arms(FALSE) < 2 || mastermob.get_inactive_held_item()))
 		to_chat(mastermob, span_warning("I need a free hand to draw [masteritem]!"))
 		return FALSE
 	if(istype(clicked_object, /obj/item/quiver) && istype(mastermob?.get_active_held_item(), /obj/item/gun/ballistic))
@@ -52,7 +53,8 @@
 	charging_slowdown = 3
 
 /datum/intent/arc/bow/can_charge(atom/clicked_object)
-	if(mastermob?.get_num_arms(FALSE) < 2 || mastermob.get_inactive_held_item())
+	var/obj/item/gun/ballistic/revolver/grenadelauncher/bow/bow = masteritem
+	if(!(istype(bow) && !bow.needs_free_hand) && (mastermob?.get_num_arms(FALSE) < 2 || mastermob.get_inactive_held_item()))
 		to_chat(mastermob, span_warning("I need a free hand to draw [masteritem]!"))
 		return FALSE
 	if(istype(clicked_object, /obj/item/quiver) && istype(mastermob?.get_active_held_item(), /obj/item/gun/ballistic))
@@ -122,6 +124,7 @@
 	early_release_acc_penalty = BOW_EARLY_RELEASE_ACC_PENALTY
 	early_release_embed_mult = BOW_EARLY_RELEASE_EMBED_MULT
 	steady_aim = TRUE
+	var/needs_free_hand = TRUE // used for certain preloaded summoned bows, where we don't want you to have to drop your other weapon to fire
 
 /obj/item/gun/ballistic/revolver/grenadelauncher/bow/can_quick_load(mob/user)
 	if(user.get_num_arms(FALSE) < 2 || user.get_inactive_held_item())
@@ -233,7 +236,7 @@
 			update_icon()
 
 /obj/item/gun/ballistic/revolver/grenadelauncher/bow/process_fire(atom/target, mob/living/user, message = TRUE, params = null, zone_override = "", bonus_spread = 0)
-	if(user.get_inactive_held_item() || user.get_num_arms(FALSE) < 2)
+	if(needs_free_hand && user.get_inactive_held_item() || user.get_num_arms(FALSE) < 2)
 		to_chat(user, span_warning("I need a free hand to fire \the [src]!"))
 		return FALSE
 	spread = get_ranged_spread(user)
@@ -506,6 +509,7 @@
 	ranged_skill = /datum/skill/magic/holy
 	var/dust_timer_id
 	mag_type = /obj/item/ammo_box/magazine/internal/shot/bow/paint
+	needs_free_hand = FALSE // this is being used (summoned, preloaded) by extremely fragile acolytes and missionaries, letting them have a one-handed 3wdef staff in their offhand while they use it shouldn't be gamebreaking - and heretics are heretics. painted path isn't even GOOD for heretics.
 
 /obj/item/gun/ballistic/revolver/grenadelauncher/bow/short/paint/coat
 	mag_type = /obj/item/ammo_box/magazine/internal/shot/bow/paint/coat
