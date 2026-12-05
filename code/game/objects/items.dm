@@ -1882,7 +1882,7 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 		return
 	looted = TRUE
 	item_quality = ITEM_QUALITY_LOOTED
-	if(!no_looted_prefix) //anti metagame check
+	if(no_looted_prefix) //anti metagame check
 		return
 	name = "[ITEM_QUALITY_PREFIX_LOOTED] [name]"
 
@@ -1891,7 +1891,7 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 		return
 	looted = FALSE
 	item_quality = ITEM_QUALITY_STANDARD
-	if(!no_looted_prefix) //in case of fuckery
+	if(no_looted_prefix) //in case of fuckery
 		return
 	name = replacetext(name, "[ITEM_QUALITY_PREFIX_LOOTED] ", "")
 
