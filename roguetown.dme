@@ -2191,6 +2191,7 @@
 #include "code\modules\food_and_drinks\food.dm"
 #include "code\modules\food_and_drinks\food\snacks.dm"
 #include "code\modules\food_and_drinks\recipes\food_mixtures.dm"
+#include "code\modules\food_and_drinks\recipes\container_craft\grill\_basic_grill.dm"
 #include "code\modules\food_and_drinks\recipes\container_craft\oven\_basic_oven.dm"
 #include "code\modules\food_and_drinks\recipes\container_craft\pan\_basic_pan.dm"
 #include "code\modules\food_and_drinks\recipes\container_craft\pot\_basic_pot.dm"
