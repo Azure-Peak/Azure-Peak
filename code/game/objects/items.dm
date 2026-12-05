@@ -1891,6 +1891,8 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 		return
 	looted = FALSE
 	item_quality = ITEM_QUALITY_STANDARD
+	if(!no_looted_prefix) //in case of fuckery
+		return
 	name = replacetext(name, "[ITEM_QUALITY_PREFIX_LOOTED] ", "")
 
 // Do not rename the item
