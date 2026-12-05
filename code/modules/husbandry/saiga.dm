@@ -12,6 +12,7 @@
 	icon_dead = "saiga_dead"
 	icon_gib = "saiga_gib"
 	gender = FEMALE
+	livestock_profile = /datum/livestock_profile/saiga
 	mob_biotypes = MOB_ORGANIC|MOB_BEAST
 	blood_toll_bucket = STATS_KILLED_GREATER_BEASTS
 	emote_see = list("looks around.", "chews some leaves.")
@@ -22,22 +23,20 @@
 	animal_species = /mob/living/simple_animal/hostile/retaliate/rogue/saiga/saigabuck
 	botched_butcher_results = list(
 								/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 1,
-								/obj/item/natural/bone = 4,
+								/obj/item/natural/bone = 2,
 								/obj/item/alch/sinew = 1,
 								)
 	butcher_results = list(
-						/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 2,
-						/obj/item/reagent_containers/food/snacks/fat = 1,
+						/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 1,
 						/obj/item/natural/hide = 2,
-						/obj/item/natural/bundle/bone/full = 1,
+						/obj/item/natural/bone = 2,
 						/obj/item/alch/sinew = 3,
 						/obj/item/alch/bone = 1,
 						/obj/item/alch/viscera = 2
 						)
-	perfect_butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 3,
-						/obj/item/reagent_containers/food/snacks/fat = 2,
+	perfect_butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 2,
 						/obj/item/natural/hide = 4,
-						/obj/item/natural/bundle/bone/full = 1,
+						/obj/item/natural/bone = 2,
 						/obj/item/alch/sinew = 3,
 						/obj/item/alch/bone = 1,
 						/obj/item/alch/viscera = 2)
@@ -49,7 +48,8 @@
 				/obj/item/reagent_containers/food/snacks/grown/wheat,
 				/obj/item/reagent_containers/food/snacks/grown/oat,
 				/obj/item/reagent_containers/food/snacks/grown/apple,
-				/obj/item/reagent_containers/food/snacks/grown/maize
+				/obj/item/reagent_containers/food/snacks/grown/maize,
+				/obj/item/natural/hay,
 				)
 	tame_chance = 25
 	bonus_tame_chance = 15
@@ -64,8 +64,8 @@
 	STACON = 8
 	STASTR = 12
 	childtype = list(
-				/mob/living/simple_animal/hostile/retaliate/rogue/saiga/saigakid = 70,
-				/mob/living/simple_animal/hostile/retaliate/rogue/saiga/saigaboy = 30,
+				/mob/living/simple_animal/hostile/retaliate/rogue/saiga/saigakid = 50,
+				/mob/living/simple_animal/hostile/retaliate/rogue/saiga/saigaboy = 50,
 				)
 	pixel_x = -8
 	attack_sound = list('sound/vo/mobs/saiga/attack (1).ogg','sound/vo/mobs/saiga/attack (2).ogg')
@@ -80,6 +80,7 @@
 /mob/living/simple_animal/hostile/retaliate/rogue/saiga/saigakid
 	threat_point = THREAT_TRASH
 	name = "saiga calf"
+	plural_name = "saiga calves"
 	icon_state = "saigakid"
 	icon_living = "saigakid"
 	icon_dead = "saigakid_dead"
@@ -87,7 +88,7 @@
 	animal_species = null
 	butcher_results = list(
 					/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 1,
-					/obj/item/natural/bone = 3,
+					/obj/item/natural/bone = 1,
 					)
 	health = SAIGA_CALF_HEALTH
 	pass_flags = PASSTABLE | PASSMOB
@@ -118,7 +119,6 @@
 	attack_verb_continuous = "headbutts"
 	attack_verb_simple = "headbutt"
 	environment_smash = ENVIRONMENT_SMASH_NONE
-	milkies = FALSE //what the fuck
 	STACON = 15
 	STASTR = 12
 	STASPD = 18
@@ -133,6 +133,7 @@
 /mob/living/simple_animal/hostile/retaliate/rogue/saiga/saigaboy
 	threat_point = THREAT_TRASH
 	name = "saiga calf"
+	plural_name = "saiga calves"
 	desc = ""
 	gender = MALE
 	icon_state = "saigaboy"
@@ -142,13 +143,12 @@
 	animal_species = null
 	butcher_results = list(
 					/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 1,
-					/obj/item/natural/bone = 3,
+					/obj/item/natural/bone = 1,
 					)
 	health = 20
 	maxHealth = 20
 	pass_flags = PASSTABLE | PASSMOB
 	mob_size = MOB_SIZE_SMALL
-	milkies = FALSE
 	melee_damage_lower = 1
 	melee_damage_upper = 6
 	STACON = 5
@@ -221,13 +221,12 @@
 	icon_dead = "saigaboy_dead"
 	icon_gib = "saigaboy_gib"
 	animal_species = null
-	butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 1, /obj/item/natural/bone = 3)
+	butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 1, /obj/item/natural/bone = 1)
 	base_intents = list(/datum/intent/simple/headbutt/saiga)
 	health = 20
 	maxHealth = 20
 	pass_flags = PASSTABLE | PASSMOB
 	mob_size = MOB_SIZE_SMALL
-	milkies = FALSE
 	melee_damage_lower = 1
 	melee_damage_upper = 6
 	STACON = 5

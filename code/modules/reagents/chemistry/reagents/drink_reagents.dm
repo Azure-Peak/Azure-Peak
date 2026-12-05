@@ -85,6 +85,7 @@
 /datum/reagent/consumable/milk
 	name = "milk"
 	description = "Ichor of the udder."
+	plainly_recognised = TRUE
 	color = "#DFDFDF" // rgb: 223, 223, 223
 	taste_description = "milk"
 	glass_icon_state = "glass_white"

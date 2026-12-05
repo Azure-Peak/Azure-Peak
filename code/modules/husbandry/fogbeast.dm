@@ -8,6 +8,8 @@ GLOBAL_LIST_INIT(valid_fogbeast_colors, list("White" = COLOR_WHITE, "Gray" = COL
 	icon_living = "fogbeast"
 	icon_dead = "fogbeast_dead"
 	icon_gib = "saiga_gib"
+	gender = FEMALE
+	livestock_profile = /datum/livestock_profile/fogbeast
 	mob_biotypes = MOB_ORGANIC|MOB_BEAST
 	blood_toll_bucket = STATS_KILLED_LIVESTOCK
 	emote_see = list("looks around.", "chews some leaves.", "neighs")
@@ -16,16 +18,15 @@ GLOBAL_LIST_INIT(valid_fogbeast_colors, list("White" = COLOR_WHITE, "Gray" = COL
 	ride_move_delay = 8
 	gallops = TRUE
 	butcher_results = list(
-		/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 4,
-		/obj/item/reagent_containers/food/snacks/fat = 2,
+		/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 1,
 		/obj/item/natural/hide = 4,
-		/obj/item/natural/bundle/bone/full = 1
+		/obj/item/natural/bone = 2
 	)
 	base_intents = list(/datum/intent/simple/fogbeast)
 	animal_species = /mob/living/simple_animal/hostile/retaliate/rogue/fogbeast/male
 	health = 380
 	maxHealth = 380
-	food_type = list(/obj/item/reagent_containers/food/snacks/grown/wheat, /obj/item/reagent_containers/food/snacks/grown/oat, /obj/item/reagent_containers/food/snacks/grown/apple,/obj/item/reagent_containers/food/snacks/grown/maize)
+	food_type = list(/obj/item/reagent_containers/food/snacks/grown/wheat, /obj/item/reagent_containers/food/snacks/grown/oat, /obj/item/reagent_containers/food/snacks/grown/apple,/obj/item/reagent_containers/food/snacks/grown/maize, /obj/item/natural/hay)
 	tame_chance = 15
 	bonus_tame_chance = 15
 	footstep_type = FOOTSTEP_MOB_SHOE
@@ -35,14 +36,13 @@ GLOBAL_LIST_INIT(valid_fogbeast_colors, list("White" = COLOR_WHITE, "Gray" = COL
 	attack_verb_simple = "kicks"
 	melee_damage_lower = 50
 	melee_damage_upper = 70
-	milkies = FALSE
 	STASPD = 15
 	STACON = 8
 	STASTR = 12
 	STAWIL = 15
 	childtype = list(
-		/mob/living/simple_animal/hostile/retaliate/rogue/fogbeast/kid = 70,
-		/mob/living/simple_animal/hostile/retaliate/rogue/fogbeast/kid/male = 30,
+		/mob/living/simple_animal/hostile/retaliate/rogue/fogbeast/kid = 50,
+		/mob/living/simple_animal/hostile/retaliate/rogue/fogbeast/kid/male = 50,
 	)
 	pixel_x = -8
 	attack_sound = list('sound/vo/mobs/saiga/attack (1).ogg','sound/vo/mobs/saiga/attack (2).ogg')
@@ -175,7 +175,7 @@ GLOBAL_LIST_INIT(valid_fogbeast_colors, list("White" = COLOR_WHITE, "Gray" = COL
 	animal_species = null
 	emote_see = list("looks around.", "chews some leaves.", "neighs", "hops about playfully")
 	animal_species = null
-	butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 1, /obj/item/natural/bone = 3)
+	butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 1, /obj/item/natural/bone = 1)
 	health = 20
 	maxHealth = 20
 	pass_flags = PASSTABLE | PASSMOB
@@ -193,6 +193,7 @@ GLOBAL_LIST_INIT(valid_fogbeast_colors, list("White" = COLOR_WHITE, "Gray" = COL
 
 /mob/living/simple_animal/hostile/retaliate/rogue/fogbeast/kid/male
 	name = "fogbeast colt"
+	gender = MALE
 	adult_growth = /mob/living/simple_animal/hostile/retaliate/rogue/fogbeast/male
 
 // INTENT

@@ -108,6 +108,9 @@
 				visible_message(span_notice("[M] [response_help_continuous] [src]."), \
 								span_notice("[M] [response_help_continuous] you."), null, null, M)
 				to_chat(M, span_notice("I [response_help_simple] [src]."))
+				if(!ai_controller?.has_aggro())
+					var/datum/component/domestic_animal/domestic = GetComponent(/datum/component/domestic_animal)
+					domestic?.petted_by(M)
 				playsound(loc, 'sound/blank.ogg', 50, TRUE, -1)
 			return TRUE
 

@@ -1,0 +1,253 @@
+GLOBAL_LIST_INIT(livestock_tasks, init_subtypes_w_path_keys(/datum/livestock_task, list()))
+
+/datum/livestock_task
+	var/name
+	var/is_active = FALSE
+	var/females_only = FALSE
+	var/active_text
+	var/active_text_herd
+	var/doing_text
+	var/finish_text = "done in"
+	var/obj/item/menu_item
+
+/datum/livestock_task/proc/is_eligible(datum/component/domestic_animal/animal)
+	return TRUE
+
+/datum/livestock_task/proc/count_for(datum/component/domestic_animal/animal)
+	return animal.count
+
+/datum/livestock_task/proc/can_start(datum/component/domestic_animal/animal)
+	return TRUE
+
+/datum/livestock_task/proc/complete(datum/component/domestic_animal/animal)
+	return TRUE
+
+/datum/livestock_task/proc/blocked_text(datum/component/domestic_animal/animal)
+	return null
+
+/datum/livestock_task/proc/menu_image(datum/component/domestic_animal/animal)
+	return image(icon = initial(menu_item.icon), icon_state = initial(menu_item.icon_state))
+
+/datum/livestock_task/proc/active_examine(datum/component/domestic_animal/animal)
+	var/text = animal.count > 1 ? active_text_herd : active_text
+	var/blocked = animal.current_task != src ? blocked_text(animal) : null
+	if(blocked)
+		return "[animal.theyre()] [text], but [blocked]."
+	return "[animal.theyre()] [text]."
+
+/datum/livestock_task/proc/doing_examine(datum/component/domestic_animal/animal)
+	if(!doing_text)
+		return null
+	if(!animal.task_ends_at)
+		var/cost = animal.task_food(src) * count_for(animal)
+		var/have = min(animal.food_unit, cost)
+		var/remaining = cost - have
+		if(remaining <= 0)
+			return null
+		return "[animal.they_verb("need")] [remaining] more handful[remaining == 1 ? "" : "s"] of feed to [LOWER_TEXT(name)] ([have]/[cost])."
+	var/time_left = animal.task_ends_at - world.time
+	if(time_left <= 0)
+		return "[animal.theyre()] [doing_text]."
+	return "[animal.theyre()] [doing_text], [finish_text] [DisplayTimeText(time_left, 1)]."
+
+/datum/livestock_task/grow
+	name = "Grow"
+	doing_text = "growing up"
+
+/datum/livestock_task/grow/can_start(datum/component/domestic_animal/animal)
+	var/mob/living/simple_animal/pawn = animal.parent
+	return !!pawn.adult_growth
+
+/datum/livestock_task/grow/complete(datum/component/domestic_animal/animal)
+	var/mob/living/simple_animal/pawn = animal.parent
+	var/herd_size = animal.count
+	var/mob/living/simple_animal/adult = pawn.grow_up()
+	if(!adult)
+		return FALSE
+	var/datum/component/domestic_animal/grown = adult.GetComponent(/datum/component/domestic_animal)
+	if(!grown)
+		return TRUE
+	for(var/i in 2 to herd_size)
+		var/mob/living/simple_animal/sibling = new adult.type(adult.loc)
+		sibling.gender = adult.gender
+		sibling.tame = adult.tame
+		sibling.inherit_friends(adult)
+		var/datum/component/domestic_animal/sibling_animal = sibling.GetComponent(/datum/component/domestic_animal)
+		if(sibling_animal)
+			sibling_animal.tried_joining = TRUE
+			grown.absorb(sibling_animal)
+	return TRUE
+
+/datum/livestock_task/reproduce
+	name = "Breed"
+	females_only = TRUE
+	active_text = "a breeder"
+	active_text_herd = "breeders"
+	doing_text = "pregnant"
+	finish_text = "due in"
+
+/datum/livestock_task/reproduce/is_eligible(datum/component/domestic_animal/animal)
+	var/mob/living/simple_animal/pawn = animal.parent
+	return pawn.gender == FEMALE && length(pawn.childtype) && pawn.animal_species && !pawn.adult_growth
+
+/datum/livestock_task/reproduce/can_start(datum/component/domestic_animal/animal)
+	var/mob/living/simple_animal/pawn = animal.parent
+	return !animal.population_full() && has_bedding(animal) && pawn.can_breed()
+
+/datum/livestock_task/reproduce/proc/has_bedding(datum/component/domestic_animal/animal)
+	var/turf/ground = get_turf(animal.parent)
+	if(!ground)
+		return FALSE
+	var/area/place = get_area(ground)
+	return place.outdoors || istype(ground, /turf/open/floor/rogue/hay) || istype(ground, /turf/open/floor/rogue/dirt)
+
+/datum/livestock_task/reproduce/complete(datum/component/domestic_animal/animal)
+	var/mob/living/simple_animal/pawn = animal.parent
+	var/room = animal.profile.max_population - GLOB.livestock_counts[animal.profile.population_type]
+	for(var/i in 1 to min(animal.breed_counts, room))
+		pawn.give_birth()
+	return TRUE
+
+/datum/livestock_task/reproduce/blocked_text(datum/component/domestic_animal/animal)
+	var/mob/living/simple_animal/pawn = animal.parent
+	if(animal.population_full())
+		return "there are too many of [animal.their()] kind"
+	if(!has_bedding(animal))
+		return "there is no hay or dirt underfoot"
+	return pawn.breeding_blocker()
+
+/datum/livestock_task/reproduce/menu_image(datum/component/domestic_animal/animal)
+	var/mob/living/simple_animal/pawn = animal.parent
+	var/mob/living/simple_animal/young = pawn.childtype[1]
+	return image(icon = initial(young.icon), icon_state = initial(young.icon_state))
+
+/datum/livestock_task/reproduce/lay_eggs
+	name = "Lay"
+	is_active = TRUE
+	active_text = "an egg-layer"
+	active_text_herd = "egg-layers"
+	doing_text = "laying eggs"
+	finish_text = "done in"
+	menu_item = /obj/item/reagent_containers/food/snacks/rogue/egg
+
+/datum/livestock_task/reproduce/lay_eggs/is_eligible(datum/component/domestic_animal/animal)
+	var/mob/living/simple_animal/hostile/retaliate/rogue/chicken/hen = animal.parent
+	return istype(hen) && hen.gender == FEMALE && hen.egg_type
+
+/datum/livestock_task/reproduce/lay_eggs/can_start(datum/component/domestic_animal/animal)
+	return is_eligible(animal)
+
+/datum/livestock_task/reproduce/lay_eggs/complete(datum/component/domestic_animal/animal)
+	var/mob/living/simple_animal/hostile/retaliate/rogue/chicken/hen = animal.parent
+	if(!isturf(hen.loc) || !(locate(/obj/structure/fluff/nest) in hen.loc))
+		return FALSE
+	var/eggs = animal.profile.eggs_per_lay
+	var/fertile_chance = CHICKEN_FERTILE_EGG_CHANCE
+	if(animal.tended_by_specialist)
+		eggs += CHICKEN_SPECIALIST_BONUS_EGGS
+		fertile_chance += CHICKEN_SPECIALIST_FERTILE_BONUS
+	hen.lay_eggs(eggs * animal.task_counts, !animal.population_full() && hen.has_rooster_nearby(), fertile_chance)
+	return TRUE
+
+/datum/livestock_task/reproduce/lay_eggs/blocked_text(datum/component/domestic_animal/animal)
+	return null
+
+/datum/livestock_task/reproduce/lay_eggs/doing_examine(datum/component/domestic_animal/animal)
+	if(animal.task_ends_at && world.time >= animal.task_ends_at)
+		return "[animal.theyre()] looking for a nest."
+	return ..()
+
+/datum/livestock_task/reproduce/lay_eggs/menu_image(datum/component/domestic_animal/animal)
+	return image(icon = initial(menu_item.icon), icon_state = initial(menu_item.icon_state))
+
+/datum/livestock_task/produce
+	is_active = TRUE
+
+/datum/livestock_task/produce/is_eligible(datum/component/domestic_animal/animal)
+	var/output = animal.profile.produce_output
+	if(ispath(output, /datum/reagent))
+		return !!animal.udder
+	return ispath(output, /obj/item)
+
+/datum/livestock_task/produce/can_start(datum/component/domestic_animal/animal)
+	if(!is_eligible(animal))
+		return FALSE
+	if(!ispath(animal.profile.produce_output, /datum/reagent))
+		return TRUE
+	return animal.udder.reagents.total_volume < animal.udder.reagents.maximum_volume
+
+/datum/livestock_task/produce/complete(datum/component/domestic_animal/animal)
+	var/output = animal.profile.produce_output
+	var/amount = animal.profile.produce_amount * animal.task_counts
+	if(animal.tended_by_specialist)
+		amount += animal.profile.specialist_produce_bonus * animal.task_counts
+	if(ispath(output, /datum/reagent))
+		if(animal.udder)
+			animal.udder.reagents.add_reagent(output, amount)
+		return TRUE
+	return animal.drop_produce(output, amount)
+
+/datum/livestock_task/produce/milk
+	name = "Milk"
+	females_only = TRUE
+	active_text = "in milk"
+	active_text_herd = "in milk"
+	doing_text = "lactating"
+	menu_item = /obj/item/reagent_containers/glass/bucket
+
+/datum/livestock_task/produce/honey
+	name = "Honey"
+	active_text = "a honeymaker"
+	active_text_herd = "honeymakers"
+	doing_text = "making honey"
+	menu_item = /obj/item/reagent_containers/food/snacks/rogue/honey/spider
+
+/datum/livestock_task/produce/shear
+	name = "Shear"
+	active_text = "in wool"
+	active_text_herd = "in wool"
+	doing_text = "growing wool"
+	menu_item = /obj/item/rogueweapon/huntingknife/scissors
+
+/datum/livestock_task/produce/shear/can_start(datum/component/domestic_animal/animal)
+	return is_eligible(animal) && animal.fleece < animal.max_fleece()
+
+/datum/livestock_task/produce/shear/complete(datum/component/domestic_animal/animal)
+	animal.fleece = min(animal.fleece + animal.profile.produce_amount * animal.task_counts, animal.max_fleece())
+	return TRUE
+
+/datum/livestock_task/fatten
+	name = "Fatten"
+	is_active = TRUE
+	active_text = "being fattened"
+	active_text_herd = "being fattened"
+	doing_text = "fattening"
+	menu_item = /obj/item/reagent_containers/food/snacks/rogue/meat/steak
+
+/datum/livestock_task/fatten/is_eligible(datum/component/domestic_animal/animal)
+	var/mob/living/simple_animal/pawn = animal.parent
+	return !pawn.adult_growth
+
+/datum/livestock_task/fatten/active_examine(datum/component/domestic_animal/animal)
+	if(animal.fattened_count >= animal.count)
+		return null
+	return ..()
+
+/datum/livestock_task/fatten/can_start(datum/component/domestic_animal/animal)
+	return animal.fattened_count < animal.count
+
+/datum/livestock_task/fatten/count_for(datum/component/domestic_animal/animal)
+	return animal.count - animal.fattened_count
+
+/datum/livestock_task/fatten/complete(datum/component/domestic_animal/animal)
+	animal.fattened_count = min(animal.count, animal.fattened_count + animal.task_counts)
+	return TRUE
+
+/datum/livestock_task/idle
+	name = "Idle"
+	doing_text = "idle"
+
+/datum/livestock_task/idle/doing_examine(datum/component/domestic_animal/animal)
+	if(animal.task_ends_at)
+		return "[animal.theyre()] [doing_text]."
+	return null

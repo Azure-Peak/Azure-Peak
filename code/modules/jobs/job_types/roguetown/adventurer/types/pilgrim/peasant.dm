@@ -24,6 +24,7 @@
 		/datum/skill/craft/crafting = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/craft/sewing = SKILL_LEVEL_NOVICE,
 		/datum/skill/labor/farming = SKILL_LEVEL_EXPERT,
+		/datum/skill/labor/butchering = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/craft/cooking = SKILL_LEVEL_NOVICE,
 		/datum/skill/misc/medicine = SKILL_LEVEL_NOVICE,
 		/datum/skill/misc/reading = SKILL_LEVEL_NOVICE,
@@ -38,7 +39,7 @@
 	head = /obj/item/clothing/head/roguetown/cap
 	shoes = /obj/item/clothing/shoes/roguetown/simpleshoes
 	wrists = /obj/item/clothing/wrists/roguetown/bracers/leather
-	backl = /obj/item/storage/backpack/rogue/satchel
+	backl = /obj/item/storage/backpack/rogue/backpack
 	neck = /obj/item/storage/belt/rogue/pouch/coins/poor
 	armor = /obj/item/clothing/suit/roguetown/armor/workervest
 	mouth = /obj/item/rogueweapon/huntingknife
@@ -52,27 +53,34 @@
 						/obj/item/seeds/apple=1,
 						/obj/item/natural/ash=1,
 						/obj/item/flashlight/flare/torch = 1,
-						/obj/item/rogueweapon/scabbard/sheath = 1
+						/obj/item/rogueweapon/scabbard/sheath = 1,
+						/obj/item/halter = 1,
+						/obj/item/rogueweapon/huntingknife/scissors = 1,
 						)
 	beltl = /obj/item/rogueweapon/sickle
 	backr = /obj/item/rogueweapon/hoe
 	if(H.mind)
 		SStreasury.grant_savings(ECONOMIC_WORKING_CLASS, H)
 	if(H.mind)
-		var/seeds = list(
-			"Berry seeds" = /obj/item/storage/roguebag/farmer_berries,
-			"Rocknut seeds" = /obj/item/storage/roguebag/farmer_rocknut,
-			"Exotic fruit seeds" = /obj/item/storage/roguebag/farmer_fruits,
-			"Some extra smokes" = /obj/item/storage/roguebag/farmer_smokes,
-			"Seeds from Naledi" = /obj/item/storage/roguebag/farmer_naledi,
-		)
-		var/seedbag_names = list()
-		for (var/name in seeds)
-			seedbag_names += name
-		for (var/i = 1 to 2)
-			var/seed_choice = tgui_input_list(H, "Choose your starting seed packs", "Select", seedbag_names)
-			if (i == 1)
-				l_hand = seeds[seed_choice]
-			else
-				r_hand = seeds[seed_choice]
+		if(tgui_input_list(H, "Choose your focus", "Select", list("Crops", "Livestock")) == "Livestock")
+			backr = /obj/item/rogueweapon/scythe
+			r_hand = /obj/item/rogueweapon/hoe
+			grant_herd_specialty(H, FALSE)
+		else
+			var/seeds = list(
+				"Berry seeds" = /obj/item/storage/roguebag/farmer_berries,
+				"Rocknut seeds" = /obj/item/storage/roguebag/farmer_rocknut,
+				"Exotic fruit seeds" = /obj/item/storage/roguebag/farmer_fruits,
+				"Some extra smokes" = /obj/item/storage/roguebag/farmer_smokes,
+				"Seeds from Naledi" = /obj/item/storage/roguebag/farmer_naledi,
+			)
+			var/seedbag_names = list()
+			for (var/name in seeds)
+				seedbag_names += name
+			for (var/i = 1 to 2)
+				var/seed_choice = tgui_input_list(H, "Choose your starting seed packs", "Select", seedbag_names)
+				if (i == 1)
+					l_hand = seeds[seed_choice]
+				else
+					r_hand = seeds[seed_choice]
 		H.set_blindness(0)

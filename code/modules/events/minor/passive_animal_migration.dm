@@ -38,6 +38,8 @@ GLOBAL_LIST_INIT(animal_migration_points, list())
 	var/mob/living/simple_animal/hostile/retaliate/rogue/animal = pick(animals)
 	for(var/i = 1 to rand(3, 5))
 		var/mob/living/simple_animal/hostile/retaliate/rogue/created = new animal(start_turf)
+		var/datum/component/domestic_animal/domestic = created.GetComponent(/datum/component/domestic_animal)
+		domestic?.fatten_all()
 		if(created.ai_controller)
 			created.ai_controller.set_blackboard_key(BB_WANDER_POINT, end_turf)
 			var/list/ai_controller_paths = list()
@@ -51,7 +53,7 @@ GLOBAL_LIST_INIT(animal_migration_points, list())
 		/mob/living/simple_animal/hostile/retaliate/rogue/cow,
 		/mob/living/simple_animal/hostile/retaliate/rogue/bull,
 		/mob/living/simple_animal/hostile/retaliate/rogue/chicken,
-		/mob/living/simple_animal/hostile/retaliate/rogue/trufflepig,
+		/mob/living/simple_animal/hostile/retaliate/rogue/chicken/rooster,
 		/mob/living/simple_animal/hostile/retaliate/rogue/goat,
 		/mob/living/simple_animal/hostile/retaliate/rogue/saiga,
 	)

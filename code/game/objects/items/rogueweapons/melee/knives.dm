@@ -125,7 +125,7 @@
 
 /obj/item/rogueweapon/huntingknife
 	force = 12
-	possible_item_intents = list(/datum/intent/dagger/cut, /datum/intent/dagger/thrust, /datum/intent/dagger/chop)
+	possible_item_intents = list(/datum/intent/dagger/cut, /datum/intent/dagger/thrust, /datum/intent/dagger/chop, /datum/intent/butcher)
 	slot_flags = ITEM_SLOT_HIP|ITEM_SLOT_MOUTH
 	name = "hunting knife"
 	desc = "A hunter's prized possession. Keep it sharp, and it might last you through the wild."
@@ -288,7 +288,7 @@
 	force = 15
 	name = "cleaver"
 	desc = "Chop, chop, chop!"
-	possible_item_intents = list(/datum/intent/dagger/cut, /datum/intent/dagger/chop/cleaver)
+	possible_item_intents = list(/datum/intent/dagger/cut, /datum/intent/dagger/chop/cleaver, /datum/intent/butcher)
 	icon_state = "cleaver"
 	icon = 'icons/roguetown/weapons/daggers32.dmi'
 	parrysound = list('sound/combat/parry/bladed/bladedmedium (1).ogg','sound/combat/parry/bladed/bladedmedium (2).ogg','sound/combat/parry/bladed/bladedmedium (3).ogg')
@@ -306,7 +306,7 @@
 	force = 15
 	name = "chef's knife"
 	desc = "Keep it in the kitchen!"
-	possible_item_intents = list(/datum/intent/dagger/cut, /datum/intent/dagger/chop/cleaver, /datum/intent/dagger/thrust)
+	possible_item_intents = list(/datum/intent/dagger/cut, /datum/intent/dagger/chop/cleaver, /datum/intent/dagger/thrust, /datum/intent/butcher)
 	icon_state = "chefsknife"
 	icon = 'icons/roguetown/weapons/daggers32.dmi'
 	parrysound = list('sound/combat/parry/bladed/bladedmedium (1).ogg','sound/combat/parry/bladed/bladedmedium (2).ogg','sound/combat/parry/bladed/bladedmedium (3).ogg')
@@ -321,7 +321,7 @@
 /obj/item/rogueweapon/huntingknife/chefknife/cleaver
 	name = "cleaver"
 	desc = "Chop, chop, chop!"
-	possible_item_intents = list(/datum/intent/dagger/cut, /datum/intent/dagger/chop/cleaver)
+	possible_item_intents = list(/datum/intent/dagger/cut, /datum/intent/dagger/chop/cleaver, /datum/intent/butcher)
 	icon_state = "cleaver"
 	parrysound = list('sound/combat/parry/bladed/bladedmedium (1).ogg','sound/combat/parry/bladed/bladedmedium (2).ogg','sound/combat/parry/bladed/bladedmedium (3).ogg')
 	swingsound = list('sound/combat/wooshes/bladed/wooshmed (1).ogg','sound/combat/wooshes/bladed/wooshmed (2).ogg','sound/combat/wooshes/bladed/wooshmed (3).ogg')
@@ -1271,6 +1271,19 @@
 	no_attack = TRUE
 	releasedrain = 0
 	blade_class = BCLASS_PUNCH
+
+/datum/intent/butcher
+	name = "butcher"
+	desc = "Slaughter and butcher livestock on the spot. If there's a meathook nearby, it will hook them there automatically. It will do it one animal at a time from a herd. You need Journeyman or above in Butchering to use this intent properly. Higher skill make it faster."
+	icon_state = "incarve"
+	chargetime = 0
+	noaa = TRUE
+	candodge = FALSE
+	canparry = FALSE
+	misscost = 0
+	no_attack = TRUE
+	releasedrain = 0
+	blade_class = BCLASS_CUT
 
 /obj/item/rogueweapon/huntingknife/scissors/attack(mob/living/M, mob/living/user)
 	// Check if using snip intent and targeting a human's head or skull

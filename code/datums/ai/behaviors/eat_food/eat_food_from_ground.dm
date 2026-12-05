@@ -23,16 +23,22 @@
 
 	if(issimple(living_pawn)) //they're probably a farm animal
 		var/mob/living/simple_animal/hostile/retaliate/rogue/mob = controller.pawn
+		var/datum/component/domestic_animal/domestic = mob.GetComponent(/datum/component/domestic_animal)
 		//Check if animal is full and not an overeater
-		if(mob.food >= mob.food_max && !mob.eat_forever) 
+		if(domestic?.is_full())
+			return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_FAILED
+		if(!domestic && mob.food >= mob.food_max && !mob.eat_forever)
 			return AI_BEHAVIOR_DELAY
 
 //Eat food below, dangerous, qdeletes
 		living_pawn.visible_message(span_danger("[living_pawn] munches on [target]!"))
 		if(do_after(mob, 5 SECONDS, target = target))
 			playsound(src,'sound/misc/eat.ogg', rand(30,60), TRUE)
-			qdel(target) //Actually 'eat'
-			mob.food = max(mob.food + 30, 100) 
+			if(domestic)
+				domestic.eat_from_ground(target)
+			else
+				qdel(target) //Actually 'eat'
+			mob.food = min(mob.food + LIVESTOCK_FOOD_PER_MEAL, LIVESTOCK_FOOD_CAP)
 			return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_SUCCEEDED
 
 	return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_FAILED

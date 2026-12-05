@@ -178,6 +178,19 @@ Also added 'exclude' turf to avoid travelling over; defaults to null
 	if(T && !T.density && T.can_traverse_safely(caller) && !LinkBlockedWithAccess(T,caller, ID))
 		return TRUE
 
+/turf/proc/reachableTurftest_ignoring_mobs(caller, turf/T, ID)
+	if(!T || T.density || !T.can_traverse_safely(caller))
+		return FALSE
+	var/adir = get_dir(src, T)
+	var/rdir = GLOB.reverse_dir[adir]
+	for(var/obj/O in T)
+		if(!O.CanAStarPass(ID, rdir, caller))
+			return FALSE
+	for(var/obj/O in src)
+		if(!O.CanAStarPass(ID, adir, caller))
+			return FALSE
+	return TRUE
+
 /// returns TRUE if there exists a way for caller to (safely) move from src to T. z-aware
 /turf/proc/reachableTurftest3d(caller, turf/T, ID, recursive_call = 0)
 	if(!T || T.density)

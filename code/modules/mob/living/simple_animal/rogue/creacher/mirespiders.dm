@@ -36,7 +36,6 @@
 	melee_damage_lower = 17
 	melee_damage_upper = 26
 	environment_smash = ENVIRONMENT_SMASH_NONE
-	milkies = FALSE
 
 	STACON = 7
 	STASTR = 7
