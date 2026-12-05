@@ -102,15 +102,13 @@
 			out += n
 	return out
 
-/proc/towner_bearer_summary(tier, datum/quest/kill/recovery/towner/proto)
+/proc/towner_bearer_summary(tier)
 	. = "combat & distance pay"
 	var/bonus = round((get_towner_tier_term(tier, "flat_bonus") || 0) * TOWNER_REWARD_MULT)
 	if(bonus > 0)
 		. += " + [bonus]m bonus"
-	if(proto)
-		var/list/waves = proto.tier_tp_budgets[tier]
-		if(length(waves) > 1)
-			. += ", [length(waves)] waves"
+	if(get_towner_tier_term(tier, "streams"))
+		. += ", fought until their leader falls"
 	var/fellowship = get_towner_tier_term(tier, "fellowship")
 	if(fellowship)
 		. += ", needs a fellowship of [fellowship]"
@@ -165,7 +163,7 @@
 		for(var/tier in GLOB.towner_posting_tiers)
 			tiers[tier] = list(
 				"cost" = towner_posting_cost(tier, funder),
-				"bearer_summary" = towner_bearer_summary(tier, proto),
+				"bearer_summary" = towner_bearer_summary(tier),
 			)
 		out += list(list(
 			"type" = posting_type,

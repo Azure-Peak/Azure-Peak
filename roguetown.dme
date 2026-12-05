@@ -3263,6 +3263,7 @@
 #include "code\modules\roguetown\roguemachine\questing\types\gm\quest_gm_kill.dm"
 #include "code\modules\roguetown\roguemachine\questing\types\gm\quest_gm_recovery.dm"
 #include "code\modules\roguetown\roguemachine\questing\types\kill\__quest_kill_base.dm"
+#include "code\modules\roguetown\roguemachine\questing\types\kill\__quest_kill_stream.dm"
 #include "code\modules\roguetown\roguemachine\questing\types\kill\quest_blockade_defense.dm"
 #include "code\modules\roguetown\roguemachine\questing\types\kill\quest_bounty.dm"
 #include "code\modules\roguetown\roguemachine\questing\types\kill\quest_clearout.dm"

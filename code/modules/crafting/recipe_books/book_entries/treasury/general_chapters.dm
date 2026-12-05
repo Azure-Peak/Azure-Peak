@@ -427,7 +427,7 @@
 		is within [QUEST_KILL_HUNT_OVERTIME_RANGE] tiles of a living target. Otherwise
 		the scroll crumbles and any live wave mobs despawn. This
 		starts when the mobs in question spawn at the target location. Blockade Scrolls
-		use a longer timer for each wave. See <i>Defense and Blockades</i>.</p>
+		use their own timer. See <i>Defense and Blockades</i>.</p>
 
 		<p>Recovery contracts have  a delivery timer of
 		[QUEST_RECOVERY_DELIVERY_TIMER / (1 MINUTES)] minutes once every guardian is
