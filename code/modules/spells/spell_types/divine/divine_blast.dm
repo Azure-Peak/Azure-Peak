@@ -28,10 +28,20 @@
 	spell_impact_intensity = SPELL_IMPACT_LOW
 	spell_requirements = SPELL_REQUIRES_HUMAN
 	var/next_bonus_time = 0
+	/// Whether this spell replaced an acolyte's Divine Bolt through the Fragmented tree.
+	var/church_replaces_divine_bolt = FALSE
 	modes = list(
 		list("name" = "Focus", "tag" = "", "proj" = /obj/projectile/energy/divineblast, "invocation" = "Sakral Strahl!", "color" = "#00ccff"),
 		list("name" = "Arc", "tag" = "ARC", "proj" = /obj/projectile/energy/divineblast/arc, "invocation" = "Sakral Strahlum!", "color" = "#00ccff"),
 	)
+
+/datum/action/cooldown/spell/projectile/divine_blast/get_display_desc(mob/user)
+	. = ..()
+	if(!isliving(user))
+		return .
+	var/mob/living/caster = user
+	if(church_replaces_divine_bolt && GLOB.church_devotion?.has_fragmented_upgrade(caster.patron, "miracles_2"))
+		. += "<br>" + span_honeyyellow("<b>Miracles II:</b> This replaces Divine Bolt for acolytes of [caster.patron.name].")
 
 /obj/projectile/energy/divineblast
 	name = "divine blast"

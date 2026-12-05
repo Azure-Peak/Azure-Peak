@@ -76,7 +76,36 @@
 
 /obj/structure/gravemarker/OnCrafted(dir, mob/user)
 	icon_state = "gravemarker[rand(1,3)]"
+	var/burial_favor_awarded = FALSE
 	for(var/obj/structure/closet/dirthole/hole in loc)
+		if(hole.stage == 4 && !hole.opened)
+			if(award_burial_favor(hole))
+				burial_favor_awarded = TRUE
 		if(pacify_coffin(hole, user))
 			to_chat(user, span_notice("I feel their soul finding peace..."))
+	if(burial_favor_awarded)
+		to_chat(user, span_notice("I've given the deceased a proper burial. I feel the gods smile upon my actions."))
 	return ..()
+
+/obj/structure/gravemarker/proc/award_burial_favor(atom/movable/container)
+	var/awarded = FALSE
+	for(var/atom/movable/content in container)
+		if(ishuman(content))
+			var/mob/living/carbon/human/corpse = content
+			var/datum/mind/character = corpse.mind || corpse.last_mind
+			if(corpse.stat != DEAD || !character?.key || character.church_burial_favor_given)
+				continue
+			var/dnr = HAS_TRAIT(corpse, TRAIT_DNR)
+			if(!dnr && character.current == corpse)
+				for(var/mob/dead/observer/ghost in GLOB.observer_list)
+					if(ghost.mind == character && !ghost.can_reenter_corpse)
+						dnr = TRUE
+						break
+			if(dnr)
+				character.church_burial_favor_given = TRUE
+				GLOB.church_favor.earn(50, "NECRA - BURIAL RITES GIVEN")
+				awarded = TRUE
+		else if(!ismob(content))
+			if(award_burial_favor(content))
+				awarded = TRUE
+	return awarded

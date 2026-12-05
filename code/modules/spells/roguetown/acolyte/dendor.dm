@@ -38,7 +38,7 @@
 
 /obj/effect/proc_holder/spell/targeted/blesscrop
 	name = "Bless Crops"
-	desc = "Bless up to five crops around you. Revives dead plants, gives them nutrition and water if low and boosts their growth."
+	desc = "Bless up to five crops around you. Revives dead plants, gives them nutrition and water if low and boosts their growth. This earns a small amount of divine favor for the Church when blessing soil with crops planted."
 	range = 5
 	action_icon = 'icons/mob/actions/dendormiracles.dmi'
 	overlay_icon = 'icons/mob/actions/dendormiracles.dmi'
@@ -58,6 +58,7 @@
 // What the blazes is a corn?
 // Given to soilsons and farmers.
 /obj/effect/proc_holder/spell/targeted/blesscrop/secular
+	desc = "Bless up to five crops around you. Revives dead plants, gives them nutrition and water if low and boosts their growth."
 	miracle = FALSE
 	devotion_cost = 0
 	req_items = list()
@@ -78,13 +79,18 @@
 	. = ..()
 	var/growed = FALSE
 	var/amount_blessed = 0
+	var/favor_crops = 0
 	for(var/obj/structure/soil/soil in view(4))
+		if(miracle && soil.plant && soil.blessed_time <= 0)
+			favor_crops++
 		soil.bless_soil()
 		growed = TRUE
 		amount_blessed++
 		// Blessed only up to 5 crops
 		if(amount_blessed >= 5)
 			break
+	if(favor_crops)
+		GLOB.church_favor.earn(1, "DENDOR - BLESSED HARVEST", favor_crops)
 	if(growed)
 		visible_message(span_green("[usr] blesses the nearby crops with Dendor's Favour!"))
 	return growed

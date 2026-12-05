@@ -41,6 +41,9 @@
 
 /obj/item/scomstone/get_mechanics_examine(mob/user)
 	. = ..()
+	if(istype(src, /obj/item/scomstone/bad/church))
+		. += span_info("Rings of Communion only receive messages from the church SCOMline. Wear one to tune a SCOM to the church SCOMline. Middle-click the ring to mute or unmute it.")
+		return
 	. += span_info("Most SCOMSTONEs function as handheld SCOMs. The only exception are HOUNDSTONES, which have access to an exclusive SCOMline for the Keep's royalty and guards.")
 	// . += span_info("SCOMSTONEs, like their immobile forefathers, have a unique number attached to them. If someone knows this number, they can directly open a private SCOMline with the SCOMSTONE-in-question.") // commented until readdition
 	. += span_info("Right-click a SCOMSTONE or CROWNSTONE to prepare a message. This message will be heard through every SCOM in the kingdom-and-abroad, but comes with a minor cooldown.")
@@ -241,3 +244,15 @@
 /obj/item/scomstone/bad/garrison/dropped(mob/living/user)
 	..()
 	REMOVE_TRAIT(user, TRAIT_GARRISON_ITEM, "[ref(src)]")
+
+/obj/item/scomstone/bad/church
+	name = "ring of communion"
+	icon_state = "ring_ruby" //Placeholder sprite. Currently not used anywhere else.
+	desc = "A lavish golden ring bearing sigils of the ten engraved upon the signet. The red gemstone embedded in the center glows faintly."
+	hearrange = 0
+	sellprice = 50
+
+/obj/item/scomstone/bad/church/repeat_message(message, atom/source, tcolor, message_language, church_message = FALSE)
+	if(!church_message || !istype(source, /obj/structure/roguemachine/scomm))
+		return
+	return ..()

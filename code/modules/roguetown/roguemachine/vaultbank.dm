@@ -220,12 +220,6 @@
 	hits_since_lump = 0
 	update_icon()
 
-/obj/structure/roguemachine/vaultbank/proc/gethit(obj/structure/roguemachine/vaultbank)
-	var/oldx = pixel_x
-	animate(src, pixel_x = oldx+2, time = 0.5)
-	animate(pixel_x = oldx-2, time = 0.5)
-	animate(pixel_x = oldx, time = 0.5)
-
 /obj/structure/roguemachine/vaultbank/proc/shaking(obj/structure/roguemachine/vaultbank)
 	var/oldx = pixel_x
 	animate(src, pixel_x = oldx+1, time = 0.5)
@@ -343,7 +337,7 @@
 		return
 
 	user.changeNext_move(CLICK_CD_INTENTCAP)
-	gethit(src)
+	shake_on_hit()
 	if (drilling)
 		playsound(src, 'sound/misc/drillhit.ogg', 70, TRUE)
 		knockitoff += 1
@@ -733,13 +727,13 @@
 /obj/structure/roguemachine/vaultbank/church/can_issue_loan(mob/user)
 	if(!user)
 		return FALSE
-	return user.job == "Bishop" || user.job == "Martyr"
+	return has_church_head_authority(user) || user.job == "Martyr"
 
 /obj/structure/roguemachine/vaultbank/church/allowed_rates()
 	return list(0, 10, 15, 20, 25, 50)
 
 /obj/structure/roguemachine/vaultbank/church/get_authority_label()
-	return "the Bishop or Martyr"
+	return "the Bishop, Vicar, or Martyr"
 
 /obj/structure/roguemachine/vaultbank/church/get_patronage_writ_path()
 	return /obj/item/patronage_writ/benefactor

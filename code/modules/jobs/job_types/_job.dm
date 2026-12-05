@@ -350,6 +350,8 @@
 	if(!ishuman(H))
 		return
 
+	GLOB.church_devotion?.update_sacred_grounds_member(H)
+
 	if(spells && H.mind)
 		for(var/S in spells)
 			H.mind.AddSpell(new S)

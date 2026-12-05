@@ -4,6 +4,7 @@ GLOBAL_LIST_EMPTY(excommunicated_players)
 GLOBAL_LIST_EMPTY(heretical_players)
 #define PRIEST_ANNOUNCEMENT_COOLDOWN (2 MINUTES)
 #define PRIEST_SERMON_COOLDOWN (30 MINUTES)
+#define SERMON_FAVOR_PER_TENNITE 10
 #define PRIEST_APOSTASY_COOLDOWN (10 MINUTES)
 #define PRIEST_EXCOMMUNICATION_COOLDOWN (10 MINUTES)
 #define PRIEST_CURSE_COOLDOWN (15 MINUTES)
@@ -50,6 +51,33 @@ GLOBAL_LIST_EMPTY(heretical_players)
 	advclass_cat_rolls = list(CTAG_BISHOP = 2)
 	job_subclasses = list(/datum/advclass/bishop)
 	has_subprefs = FALSE // only one subclass
+
+/datum/job/roguetown/priest/after_spawn(mob/living/bishop, mob/player, latejoin = TRUE)
+	. = ..()
+	if(ishuman(bishop))
+		var/mob/living/carbon/human/H = bishop
+		var/prev_real_name = H.real_name
+		var/prev_name = H.name
+		var/honorary = "Prelate"
+		if(findtextEx(H.real_name, "[honorary] ") == 0)
+			H.real_name = "[honorary] [prev_real_name]"
+			H.name = "[honorary] [prev_name]"
+
+		for(var/X in peopleknowme)
+			for(var/datum/mind/MF in get_minds(X))
+				if(MF.known_people)
+					MF.known_people -= prev_real_name
+					H.mind.person_knows_me(MF)
+	if(bishop)
+		var/vicar_name
+		if(GLOB.church_election.vicar_body && !QDELETED(GLOB.church_election.vicar_body))
+			vicar_name = GLOB.church_election.vicar_body.real_name
+		GLOB.church_election.update_state()
+		GLOB.church_devotion.grant_shepherd_verb(bishop)
+		var/realm = SSticker.realm_name || "Azure Peak"
+		to_world("<b><span class='notice'><span class='big'>[bishop.real_name] is the Bishop of [realm].</span></span></b>")
+		if(vicar_name)
+			to_chat(bishop, span_notice("You receive word that [vicar_name] served as Vicar in your absence."))
 
 /datum/advclass/bishop
 	name = "Bishop"
@@ -208,6 +236,8 @@ GLOBAL_LIST_EMPTY(heretical_players)
 /mob/living/carbon/human/proc/coronate_lord()
 	set name = "Coronate"
 	set category = "RoleUnique.Priest"
+	if(!check_church_verb_authority(src, /mob/living/carbon/human/proc/coronate_lord))
+		return FALSE
 	if(!mind)
 		return
 	if(world.time < 30 MINUTES)
@@ -241,7 +271,7 @@ GLOBAL_LIST_EMPTY(heretical_players)
 		ADD_TRAIT(HU, TRAIT_DNR, TRAIT_GENERIC) // Consequences, Johnathan.
 		SSticker.set_ruler_mob(HU)
 		SSticker.regentmob = null
-		var/dispjob = mind.assigned_role
+		var/dispjob = GLOB.church_election.is_vicar(src) ? "Vicar" : mind.assigned_role
 		var/realm = SSticker.realm_name || "Azure Peak"
 		var/ruler_title = SSticker.rulertype || "Grand Duke"
 		removeomen(OMEN_NOLORD)
@@ -256,6 +286,9 @@ GLOBAL_LIST_EMPTY(heretical_players)
 	set name = "Announcement"
 	set category = "RoleUnique.Priest"
 
+	if(!check_church_verb_authority(src, /mob/living/carbon/human/proc/churchannouncement))
+		return FALSE
+	var/was_vicar = GLOB.church_election.is_vicar(src)
 	if(stat)
 		return
 
@@ -265,6 +298,9 @@ GLOBAL_LIST_EMPTY(heretical_players)
 
 	var/announcementinput = input(src, "Bellow to the Peaks", "Make an Announcement") as text|null
 	if(announcementinput)
+		if(was_vicar && !GLOB.church_election.is_vicar(src))
+			to_chat(src, span_warning("Your authority as Vicar has ended."))
+			return FALSE
 		if(!src.can_speak_vocal())
 			to_chat(src,span_warning("I can't speak!"))
 			return FALSE
@@ -273,10 +309,14 @@ GLOBAL_LIST_EMPTY(heretical_players)
 			return
 		visible_message(span_warning("[src] takes a deep breath, preparing to make an announcement."))
 		if(do_after(src, 15 SECONDS, target = src)) // Reduced to 15 seconds from 30 on the original Herald PR. 15 is well enough time for sm1 to shove you.
+			if(was_vicar && !GLOB.church_election.is_vicar(src))
+				to_chat(src, span_warning("Your authority as Vicar has ended."))
+				return FALSE
 			say(announcementinput)
 			var/sanitized_input = trim(copytext(sanitize(announcementinput), 1, MAX_MESSAGE_LEN))
 			var/treated_input = treat_message(sanitized_input, /datum/language/common)
-			priority_announce("[treated_input]", "The Bishop Preaches", 'sound/misc/bell.ogg', sender = src)
+			var/church_title = was_vicar ? "Vicar" : "Bishop"
+			priority_announce("[treated_input]", "The [church_title] Preaches", 'sound/misc/bell.ogg', sender = src)
 			COOLDOWN_START(src, priest_announcement, PRIEST_ANNOUNCEMENT_COOLDOWN)
 		else
 			to_chat(src, span_warning("Your announcement was interrupted!"))
@@ -300,10 +340,23 @@ GLOBAL_LIST_EMPTY(heretical_players)
 	accept_message = "FOR THE TEN!"
 	refuse_message = "I refuse."
 
+/obj/effect/proc_holder/spell/self/convertrole/templar/vicar
+
+/obj/effect/proc_holder/spell/self/convertrole/templar/vicar/can_finish_recruitment(mob/living/carbon/human/recruiter)
+	return GLOB.church_election.is_vicar(recruiter)
+
+/obj/effect/proc_holder/spell/self/convertrole/monk/vicar
+
+/obj/effect/proc_holder/spell/self/convertrole/monk/vicar/can_finish_recruitment(mob/living/carbon/human/recruiter)
+	return GLOB.church_election.is_vicar(recruiter)
+
 /mob/living/carbon/human/proc/completesermon()
 	set name = "Sermon"
 	set category = "RoleUnique.Priest"
 
+	if(!check_church_verb_authority(src, /mob/living/carbon/human/proc/completesermon))
+		return FALSE
+	var/was_vicar = GLOB.church_election.is_vicar(src)
 	if (!mind)
 		return
 
@@ -320,17 +373,26 @@ GLOBAL_LIST_EMPTY(heretical_players)
 	if (!do_after(src, 120, target = src)) // 120 seconds
 		src.visible_message(span_warning("[src] stops preaching."))
 		return
+	if(was_vicar && !GLOB.church_election.is_vicar(src))
+		to_chat(src, span_warning("Your authority as Vicar has ended."))
+		return FALSE
 
 	src.visible_message(span_notice("[src] finishes the sermon, inspiring those nearby!"))
 	playsound(src.loc, 'sound/magic/bless.ogg', 80, TRUE)
 	COOLDOWN_START(src, priest_sermon, PRIEST_SERMON_COOLDOWN)
+	inspire_sermon_attendees()
+	return TRUE
 
+/mob/living/carbon/human/proc/inspire_sermon_attendees()
+	var/tennite_attendees = 0
 	for (var/mob/living/carbon/human/H in view(7, src))
 		if (!H.patron)
 			continue
 
 		if (istype(H.patron, /datum/patron/divine))
 			H.apply_status_effect(/datum/status_effect/buff/sermon)
+			if(H.has_status_effect(/datum/status_effect/buff/sermon))
+				tennite_attendees++
 			H.add_stress(/datum/stressevent/sermon)
 			to_chat(H, span_notice("You feel a divine affirmation from your patron."))
 
@@ -343,7 +405,11 @@ GLOBAL_LIST_EMPTY(heretical_players)
 			// Other patrons - fluff only
 			to_chat(H, span_notice("Nothing seems to happen to you."))
 
-	return TRUE
+	if(tennite_attendees)
+		var/favor_earned = tennite_attendees * SERMON_FAVOR_PER_TENNITE
+		GLOB.church_favor.earn(favor_earned, "UNDIVIDED - SERMON HOSTED")
+		to_chat(src, span_honeyyellow("The sermon earns [favor_earned] divine favor for the Church."))
+	return tennite_attendees
 
 /mob/living/carbon/human/proc/churchecancurse(mob/living/carbon/human/H, apostasy = FALSE)
 	if (!H.devotion && apostasy)
@@ -373,6 +439,9 @@ GLOBAL_LIST_EMPTY(heretical_players)
 	set name = "Apostasy"
 	set category = "RoleUnique.Priest"
 
+	if(!check_church_verb_authority(src, /mob/living/carbon/human/proc/churcheapostasy))
+		return FALSE
+	var/was_vicar = GLOB.church_election.is_vicar(src)
 	if (stat)
 		return
 
@@ -381,6 +450,9 @@ GLOBAL_LIST_EMPTY(heretical_players)
 
 	if (!inputty)
 		return
+	if(was_vicar && !GLOB.church_election.is_vicar(src))
+		to_chat(src, span_warning("Your authority as Vicar has ended."))
+		return FALSE
 
 	if (!istype(get_area(src), /area/rogue/indoors/town/church/chapel))
 		to_chat(src, span_warning("I need to do this from the House of the Ten."))
@@ -445,6 +517,9 @@ GLOBAL_LIST_EMPTY(heretical_players)
 	set name = "Excommunicate"
 	set category = "RoleUnique.Priest"
 
+	if(!check_church_verb_authority(src, /mob/living/carbon/human/proc/churchexcommunicate))
+		return FALSE
+	var/was_vicar = GLOB.church_election.is_vicar(src)
 	if (stat)
 		return
 
@@ -453,6 +528,9 @@ GLOBAL_LIST_EMPTY(heretical_players)
 
 	if (!inputty)
 		return
+	if(was_vicar && !GLOB.church_election.is_vicar(src))
+		to_chat(src, span_warning("Your authority as Vicar has ended."))
+		return FALSE
 
 	if (!istype(get_area(src), /area/rogue/indoors/town/church/chapel))
 		to_chat(src, span_warning("I need to do this from the House of the Ten."))
@@ -518,6 +596,9 @@ code\modules\admin\verbs\divinewrath.dm has a variant with all the gods so keep 
 	set name = "Divine Curse"
 	set category = "RoleUnique.Priest"
 
+	if(!check_church_verb_authority(src, /mob/living/carbon/human/proc/churchpriestcurse))
+		return FALSE
+	var/was_vicar = GLOB.church_election.is_vicar(src)
 	if (stat)
 		return
 
@@ -548,6 +629,9 @@ code\modules\admin\verbs\divinewrath.dm has a variant with all the gods so keep 
 	var/curse_pick = tgui_input_list(src, "Choose a curse to apply or lift.", "Select Curse", null|curse_choices)
 	if (!curse_pick)
 		return
+	if(was_vicar && !GLOB.church_election.is_vicar(src))
+		to_chat(src, span_warning("Your authority as Vicar has ended."))
+		return FALSE
 
 	var/curse_type = curse_choices[curse_pick]
 
@@ -589,6 +673,7 @@ code\modules\admin\verbs\divinewrath.dm has a variant with all the gods so keep 
 
 #undef PRIEST_ANNOUNCEMENT_COOLDOWN
 #undef PRIEST_SERMON_COOLDOWN
+#undef SERMON_FAVOR_PER_TENNITE
 #undef PRIEST_APOSTASY_COOLDOWN
 #undef PRIEST_EXCOMMUNICATION_COOLDOWN
 #undef PRIEST_CURSE_COOLDOWN

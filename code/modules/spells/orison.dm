@@ -639,7 +639,8 @@ GLOBAL_LIST_INIT(convert_incantations, list(
 			new_convert.mind.RemoveSpell(/datum/action/cooldown/spell/minion_mark)
 			new_convert.mind.RemoveSpell(/datum/action/cooldown/spell/minion_order)
 
-		if(new_convert.mind.has_spell(/datum/action/cooldown/spell/projectile/divine_blast))
+		var/datum/action/cooldown/spell/projectile/divine_blast/divine_blast = new_convert.mind.get_spell(/datum/action/cooldown/spell/projectile/divine_blast, TRUE)
+		if(divine_blast && !divine_blast.church_replaces_divine_bolt)
 			had_blast = TRUE
 			new_convert.mind.RemoveSpell(/datum/action/cooldown/spell/projectile/divine_blast)
 
