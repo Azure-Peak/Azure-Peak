@@ -20,6 +20,9 @@
 	subclass_stashed_items = list(
 		"Wax Putty" = /obj/item/waxputty,
 	)
+	subclass_choices = list(
+		/datum/class_choice/rogue_weapon,
+	)
 	subclass_skills = list(
 		/datum/skill/misc/tracking = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/combat/swords = SKILL_LEVEL_APPRENTICE,
@@ -56,17 +59,21 @@
 		/obj/item/rogueweapon/scabbard/sheath = 1
 		)
 	if(H.mind)
-		var/weapons = list("Sabre","Whip")
-		var/weapon_choice = tgui_input_list(H, "Choose your weapon.", "TAKE UP ARMS", weapons)
 		H.set_blindness(0)
-		switch(weapon_choice)
-			if("Sabre")
-				H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_JOURNEYMAN, TRUE)
-				beltr = /obj/item/rogueweapon/sword/sabre
-				r_hand = /obj/item/rogueweapon/scabbard/sword
-			if("Whip")
-				H.adjust_skillrank_up_to(/datum/skill/combat/whipsflails, SKILL_LEVEL_JOURNEYMAN, TRUE)
-				beltr = /obj/item/rogueweapon/whip
+
+/datum/class_choice/rogue_weapon
+	name = "Weapon"
+	options = list(
+		"Sabre" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_JOURNEYMAN),
+			"beltr" = /obj/item/rogueweapon/sword/sabre,
+			"r_hand" = /obj/item/rogueweapon/scabbard/sword,
+		),
+		"Whip" = list(
+			"skills" = list(/datum/skill/combat/whipsflails = SKILL_LEVEL_JOURNEYMAN),
+			"beltr" = /obj/item/rogueweapon/whip,
+		),
+	)
 
 /datum/advclass/rogue/thief
 	name = "Thief"
@@ -88,6 +95,7 @@
 		"Wax Putty II" = /obj/item/waxputty,
 		"Wax Putty III" = /obj/item/waxputty,
 	)
+	subclass_choices = list()
 	subclass_skills = list(
 		/datum/skill/misc/tracking = SKILL_LEVEL_EXPERT,
 		/datum/skill/combat/knives = SKILL_LEVEL_JOURNEYMAN,
@@ -141,6 +149,9 @@
 	subclass_stashed_items = list(
 		"Wax Putty" = /obj/item/waxputty,
 	)
+	subclass_choices = list(
+		/datum/class_choice/instrument,
+	)
 	subclass_skills = list(
 		/datum/skill/combat/wrestling = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/combat/unarmed = SKILL_LEVEL_APPRENTICE,
@@ -179,32 +190,7 @@
 	I.grant_inspiration(H, bard_tier = BARD_T2)
 	if(H.mind)
 		H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/vicious_mockery)
-		var/instruments = list("Harp","Lute","Accordion","Guitar","Hurdy-Gurdy","Viola","Vocal Talisman", "Psyaltery", "Flute", "Drum", "Shamisen")
-		var/instrument_choice = tgui_input_list(H, "Choose your instrument.", "TAKE UP ARMS", instruments)
 		H.set_blindness(0)
-		switch(instrument_choice)
-			if("Harp")
-				backr = /obj/item/rogue/instrument/harp
-			if("Lute")
-				backr = /obj/item/rogue/instrument/lute
-			if("Accordion")
-				backr = /obj/item/rogue/instrument/accord
-			if("Guitar")
-				backr = /obj/item/rogue/instrument/guitar
-			if("Hurdy-Gurdy")
-				backr = /obj/item/rogue/instrument/hurdygurdy
-			if("Viola")
-				backr = /obj/item/rogue/instrument/viola
-			if("Vocal Talisman")
-				backr = /obj/item/rogue/instrument/vocals
-			if("Psyaltery")
-				backr = /obj/item/rogue/instrument/psyaltery
-			if("Flute")
-				backr = /obj/item/rogue/instrument/flute
-			if("Drum")
-				backr = /obj/item/rogue/instrument/drum
-			if("Shamisen")
-				backr = /obj/item/rogue/instrument/shamisen
 
 /datum/advclass/rogue/swashbuckler
 	name = "Swashbuckler"
@@ -224,6 +210,7 @@
 		"Wax Putty I" = /obj/item/waxputty,
 		"Wax Putty II" = /obj/item/waxputty
 	)
+	subclass_choices = list()
 	subclass_skills = list(
 		/datum/skill/combat/knives = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/combat/swords = SKILL_LEVEL_JOURNEYMAN,
@@ -268,6 +255,11 @@
 	cmode_music = 'sound/music/cmode/adventurer/combat_outlander3.ogg'
 	traits_applied = list(TRAIT_SEEPRICES, TRAIT_GRAVEROBBER, TRAIT_INTELLECTUAL, TRAIT_ALCHEMY_EXPERT)
 	category_tags = list(CTAG_ADVENTURER, CTAG_COURTAGENT)
+	subclass_choices = list(
+		/datum/class_choice/antiquarian_weapon,
+		/datum/class_choice/antiquarian_utility,
+		/datum/class_choice/antiquarian_ring,
+	)
 	subclass_stats = list(
 		STATKEY_STR = -1,
 		STATKEY_INT = 2,
@@ -315,59 +307,62 @@
 		)
 
 	if(H.mind)
-		var/weapons = list("Parrying Dagger","Whip", "Short Spear")
-		var/weapon_choice = tgui_input_list(H, "Choose your weapon.", "TAKE UP ARMS", weapons)
 		H.set_blindness(0)
 		H.mind.AddSpell(new /datum/action/cooldown/spell/matthios/barter_secular)
 		H.mind.AddSpell(new /obj/effect/proc_holder/spell/invoked/fortifyingvapors)
 		H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/flashpowder)
-		switch(weapon_choice)
-			if("Parrying Dagger")
-				H.adjust_skillrank_up_to(/datum/skill/combat/knives, SKILL_LEVEL_APPRENTICE, TRUE)
-				r_hand = /obj/item/rogueweapon/huntingknife/idagger/virtue
-				backr = /obj/item/rogueweapon/scabbard/sheath
-			if("Whip")
-				H.adjust_skillrank_up_to(/datum/skill/combat/whipsflails, SKILL_LEVEL_APPRENTICE, TRUE)
-				r_hand = /obj/item/rogueweapon/whip
-			if("Short Spear")
-				H.adjust_skillrank_up_to(/datum/skill/combat/polearms, SKILL_LEVEL_APPRENTICE, TRUE)
-				r_hand = /obj/item/rogueweapon/spear/short
-				backr = /obj/item/rogueweapon/scabbard/gwstrap
 
-		var/utility = list("Enchanted Ring","Sling","Arcyne Affinity")
-		var/utility_choice = tgui_input_list(H, "Choose your utility.", "A RARE GIFT", utility)
-		H.set_blindness(0)
-		switch(utility_choice)
-			if("Enchanted Ring")
-				var/rings = list("Swiftness","Vitality","Wisdom") //no courage because it gives unbound strength
-				var/ring_choice = tgui_input_list(H, "What enchantment?", "A RARE GIFT", rings)
-				H.set_blindness(0)
-				switch(ring_choice)
-					if("Swiftness")
-						id = /obj/item/clothing/ring/statgemerald/antiquarian
-					if("Vitality")
-						switch(H.patron?.type)
-							if(/datum/patron/inhumen/baotha)
-								var/baotharing = list("Ring of Vitality","Rosa Ring")
-								var/baotharing_choice = tgui_input_list(H, "A discrete ring, or one of your faith?", "A RARE GIFT", baotharing)
-								H.set_blindness(0)
-								switch(baotharing_choice)
-									if("Ring of Vitality")
-										id = /obj/item/clothing/ring/statonyx/antiquarian
-									if("Rosa Ring")
-										id = /obj/item/clothing/ring/griefflower
-							else
-								id = /obj/item/clothing/ring/statonyx/antiquarian
-					if("Wisdom")
-						id = /obj/item/clothing/ring/statamythortz/antiquarian //same effect but nearly worthless instead of 222 mammons
-			if("Sling")
-				H.adjust_skillrank_up_to(/datum/skill/combat/slings, SKILL_LEVEL_JOURNEYMAN, TRUE)
-				l_hand = /obj/item/gun/ballistic/revolver/grenadelauncher/sling
-				beltl = /obj/item/quiver/sling/iron
-			if("Arcyne Affinity")
-				ADD_TRAIT(H, TRAIT_ARCYNE, TRAIT_GENERIC)
-				H.adjust_skillrank_up_to(/datum/skill/magic/arcane, SKILL_LEVEL_NOVICE, TRUE)
-				H.mind.AddSpell(new /datum/action/cooldown/spell/touch/prestidigitation)
-				if(!LAZYLEN(H.mind.mage_aspect_config)) //ripped from arcyne potential virtue, not sure what it does
-					H.mind.setup_mage_aspects(list("mastery" = FALSE, "major" = 0, "minor" = 0, "utilities" = 5))
-				H.mind.check_learnspell()
+/datum/class_choice/antiquarian_weapon
+	name = "Weapon"
+	options = list(
+		"Parrying Dagger" = list(
+			"skills" = list(/datum/skill/combat/knives = SKILL_LEVEL_APPRENTICE),
+			"r_hand" = /obj/item/rogueweapon/huntingknife/idagger/virtue,
+			"backr" = /obj/item/rogueweapon/scabbard/sheath,
+		),
+		"Whip" = list(
+			"skills" = list(/datum/skill/combat/whipsflails = SKILL_LEVEL_APPRENTICE),
+			"r_hand" = /obj/item/rogueweapon/whip,
+		),
+		"Short Spear" = list(
+			"skills" = list(/datum/skill/combat/polearms = SKILL_LEVEL_APPRENTICE),
+			"r_hand" = /obj/item/rogueweapon/spear/short,
+			"backr" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+	)
+
+/datum/class_choice/antiquarian_utility
+	name = "Utility"
+	desc = "A RARE GIFT"
+	options = list(
+		"Enchanted Ring",
+		"Sling" = list(
+			"skills" = list(/datum/skill/combat/slings = SKILL_LEVEL_JOURNEYMAN),
+			"l_hand" = /obj/item/gun/ballistic/revolver/grenadelauncher/sling,
+			"beltl" = /obj/item/quiver/sling/iron,
+		),
+		"Arcyne Affinity" = list(
+			"skills" = list(/datum/skill/magic/arcane = SKILL_LEVEL_NOVICE),
+			"spells" = list(/datum/action/cooldown/spell/touch/prestidigitation),
+		),
+	)
+
+/datum/class_choice/antiquarian_utility/apply(mob/living/carbon/human/H, datum/outfit/outfit, option)
+	..()
+	if(option != "Arcyne Affinity" || !H.mind)
+		return
+	ADD_TRAIT(H, TRAIT_ARCYNE, TRAIT_GENERIC)
+	if(!LAZYLEN(H.mind.mage_aspect_config)) //ripped from arcyne potential virtue, not sure what it does
+		H.mind.setup_mage_aspects(list("mastery" = FALSE, "major" = 0, "minor" = 0, "utilities" = 5))
+	H.mind.check_learnspell()
+
+/datum/class_choice/antiquarian_ring
+	name = "Ring"
+	slot = "id"
+	requires = list("Utility" = "Enchanted Ring")
+	options = list( //no courage because it gives unbound strength
+		"Ring of Swiftness" = /obj/item/clothing/ring/statgemerald/antiquarian,
+		"Ring of Vitality" = /obj/item/clothing/ring/statonyx/antiquarian,
+		"Rosa Ring" = list("patron" = /datum/patron/inhumen/baotha, "id" = /obj/item/clothing/ring/griefflower),
+		"Ring of Wisdom" = /obj/item/clothing/ring/statamythortz/antiquarian, //same effect but nearly worthless instead of 222 mammons
+	)

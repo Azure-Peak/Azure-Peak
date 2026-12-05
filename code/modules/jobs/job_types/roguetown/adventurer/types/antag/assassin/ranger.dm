@@ -6,6 +6,9 @@
 
 	outfit = /datum/outfit/job/roguetown/assassin/ranger
 	category_tags = list(CTAG_ASSASSIN)
+	subclass_choices = list(
+		/datum/class_choice/assassin_ranger_weapon,
+	)
 	traits_applied = list(TRAIT_WOODWALKER, TRAIT_OUTDOORSMAN, TRAIT_UNCONVERTIBLE)	// Master of the Forest - Tosses them a bone for wilderness chases.
 	// Weighted 14
 	subclass_stats = list(
@@ -67,16 +70,19 @@
 	beltr = /obj/item/rogueweapon/stoneaxe/woodcut/wardenpick
 	beltl = /obj/item/rogueweapon/scabbard/sheath
 	H.adjust_blindness(-3)
-	if(H.mind)
-		var/weapons = list("Yew Longbow","Crossbow")
-		var/weapon_choice = tgui_input_list(H, "Choose your weapon.", "TAKE UP ARMS", weapons)
-		H.set_blindness(0)
-		switch(weapon_choice)
-			if("Yew Longbow")
-				H.adjust_skillrank_up_to(/datum/skill/combat/bows, SKILL_LEVEL_MASTER, TRUE)
-				backl = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/longbow
-				beltl = /obj/item/quiver/arrows
-			if("Crossbow")
-				H.adjust_skillrank_up_to(/datum/skill/combat/crossbows, SKILL_LEVEL_MASTER, TRUE)
-				backl = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow
-				beltl = /obj/item/quiver/bolt/standard
+	H.set_blindness(0)
+
+/datum/class_choice/assassin_ranger_weapon
+	name = "Weapon"
+	options = list(
+		"Yew Longbow" = list(
+			"skills" = list(/datum/skill/combat/bows = SKILL_LEVEL_MASTER),
+			"backl" = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/longbow,
+			"beltl" = /obj/item/quiver/arrows,
+		),
+		"Crossbow" = list(
+			"skills" = list(/datum/skill/combat/crossbows = SKILL_LEVEL_MASTER),
+			"backl" = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow,
+			"beltl" = /obj/item/quiver/bolt/standard,
+		),
+	)

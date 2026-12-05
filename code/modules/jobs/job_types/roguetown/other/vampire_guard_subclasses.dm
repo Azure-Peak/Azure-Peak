@@ -39,6 +39,10 @@
 		/datum/skill/misc/athletics = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/misc/tracking = SKILL_LEVEL_JOURNEYMAN, //Vampire soldiers are good trackers but not as good as skirmishers.
 	)
+	subclass_choices = list(
+		/datum/class_choice/vampguardsman_weapon,
+		/datum/class_choice/vampguardsman_helm,
+	)
 //Unlike MAAs, they have lower skill outside of their weapon choice, akin to mercs but the journeyman jack-of-all trades of lich skeles/bandits
 
 
@@ -46,64 +50,7 @@
 	..()
 	to_chat(H, span_warning("You are a professional soldier, clad in maille, with years of experience in warfare and battle under your belt, far more than most mortals could claim. Your lord's will be done."))
 	if(H.mind)
-		var/weapons = list("Warhammer & Shield","Sabre & Shield","Longsword & Shield","Axe & Shield","Battleaxe","Billhook","Greataxe","Halberd")
-		var/weapon_choice = tgui_input_list(H, "Choose your weapon.", "ARMS TO HERALD THE NITE", weapons)
 		H.set_blindness(0)
-		switch(weapon_choice)
-			if("Warhammer & Shield") //Steel warhammer for armor + skull shatterer
-				H.adjust_skillrank_up_to(/datum/skill/combat/maces, SKILL_LEVEL_EXPERT, TRUE)
-				H.adjust_skillrank_up_to(/datum/skill/combat/shields, SKILL_LEVEL_EXPERT, TRUE)
-				beltr = /obj/item/rogueweapon/mace/warhammer/steel
-				backl = /obj/item/rogueweapon/shield/iron
-			if("Flail & Shield")
-				H.adjust_skillrank_up_to(/datum/skill/combat/whipsflails, SKILL_LEVEL_EXPERT, TRUE)
-				H.adjust_skillrank_up_to(/datum/skill/combat/shields, SKILL_LEVEL_EXPERT, TRUE)
-				r_hand = /obj/item/rogueweapon/flail/sflail
-				backl = /obj/item/rogueweapon/shield/iron
-			if("Sabre & Shield")
-				H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_EXPERT, TRUE)
-				H.adjust_skillrank_up_to(/datum/skill/combat/shields, SKILL_LEVEL_EXPERT, TRUE)
-				beltr = /obj/item/rogueweapon/scabbard/sword
-				r_hand = /obj/item/rogueweapon/sword/sabre
-				backl = /obj/item/rogueweapon/shield/iron
-			if("Longsword & Shield")
-				H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_EXPERT, TRUE)
-				H.adjust_skillrank_up_to(/datum/skill/combat/shields, SKILL_LEVEL_EXPERT, TRUE)
-				beltr = /obj/item/rogueweapon/sword/long
-				r_hand = /obj/item/rogueweapon/sword
-				backl = /obj/item/rogueweapon/shield/iron
-			if("Axe & Shield") //Shield + axe for armor shatterer
-				H.adjust_skillrank_up_to(/datum/skill/combat/axes, SKILL_LEVEL_EXPERT, TRUE)
-				H.adjust_skillrank_up_to(/datum/skill/combat/shields, SKILL_LEVEL_EXPERT, TRUE)
-				beltr = /obj/item/rogueweapon/stoneaxe/woodcut/steel
-				backl = /obj/item/rogueweapon/shield/iron
-			if("Battleaxe") //Hack intent for no shield
-				H.adjust_skillrank_up_to(/datum/skill/combat/axes, SKILL_LEVEL_EXPERT, TRUE)
-				beltr = /obj/item/rogueweapon/stoneaxe/battle
-			if("Billhook")
-				H.adjust_skillrank_up_to(/datum/skill/combat/polearms, SKILL_LEVEL_EXPERT, TRUE)
-				r_hand = /obj/item/rogueweapon/spear/billhook
-				backl = /obj/item/rogueweapon/scabbard/gwstrap
-			if("Halberd")
-				H.adjust_skillrank_up_to(/datum/skill/combat/polearms, SKILL_LEVEL_EXPERT, TRUE)
-				r_hand = /obj/item/rogueweapon/halberd
-				backl = /obj/item/rogueweapon/scabbard/gwstrap
-			if("Greataxe") //Two tile for no shield + Hack intent
-				H.adjust_skillrank_up_to(/datum/skill/combat/axes, SKILL_LEVEL_EXPERT, TRUE)
-				r_hand = /obj/item/rogueweapon/greataxe/steel
-				backl = /obj/item/rogueweapon/scabbard/gwstrap
-		//The Spice of Lyfe
-		var/helmets = list(
-		"Simple Helmet"	= /obj/item/clothing/head/roguetown/helmet,
-		"Kettle Helmet"	= /obj/item/clothing/head/roguetown/helmet/kettle,
-		"Bascinet Helmet"	= /obj/item/clothing/head/roguetown/helmet/bascinet,
-		"Sallet Helmet"		= /obj/item/clothing/head/roguetown/helmet/sallet,
-		"Winged Helmet"	= /obj/item/clothing/head/roguetown/helmet/winged,
-		"None"
-		)
-		var/helmchoice = tgui_input_list(H, "Choose your Helm.", "A VISAGE IN THE NITE", helmets)
-		if(helmchoice != "None")
-			head = helmets[helmchoice]
 
 	add_verb(H, /mob/proc/haltyell_exhausting) //Soldier gets to halt people
 
@@ -126,6 +73,67 @@
 		/obj/item/rogueweapon/huntingknife/idagger/steel = 1,
 		/obj/item/rogueweapon/scabbard/sheath = 1
 		)
+
+/datum/class_choice/vampguardsman_weapon
+	name = "Weapon"
+	desc = "ARMS TO HERALD THE NITE"
+	options = list(
+		"Warhammer & Shield" = list( //Steel warhammer for armor + skull shatterer
+			"skills" = list(/datum/skill/combat/maces = SKILL_LEVEL_EXPERT, /datum/skill/combat/shields = SKILL_LEVEL_EXPERT),
+			"beltr" = /obj/item/rogueweapon/mace/warhammer/steel,
+			"backl" = /obj/item/rogueweapon/shield/iron,
+		),
+		"Sabre & Shield" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT, /datum/skill/combat/shields = SKILL_LEVEL_EXPERT),
+			"beltr" = /obj/item/rogueweapon/scabbard/sword,
+			"r_hand" = /obj/item/rogueweapon/sword/sabre,
+			"backl" = /obj/item/rogueweapon/shield/iron,
+		),
+		"Longsword & Shield" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT, /datum/skill/combat/shields = SKILL_LEVEL_EXPERT),
+			"beltr" = /obj/item/rogueweapon/sword/long,
+			"r_hand" = /obj/item/rogueweapon/sword,
+			"backl" = /obj/item/rogueweapon/shield/iron,
+		),
+		"Axe & Shield" = list( //Shield + axe for armor shatterer
+			"skills" = list(/datum/skill/combat/axes = SKILL_LEVEL_EXPERT, /datum/skill/combat/shields = SKILL_LEVEL_EXPERT),
+			"beltr" = /obj/item/rogueweapon/stoneaxe/woodcut/steel,
+			"backl" = /obj/item/rogueweapon/shield/iron,
+		),
+		"Battle Axe" = list( //Hack intent for no shield
+			"skills" = list(/datum/skill/combat/axes = SKILL_LEVEL_EXPERT),
+			"beltr" = /obj/item/rogueweapon/stoneaxe/battle,
+		),
+		"Billhook" = list(
+			"skills" = list(/datum/skill/combat/polearms = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/spear/billhook,
+			"backl" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+		"Steel Greataxe" = list( //Two tile for no shield + Hack intent
+			"skills" = list(/datum/skill/combat/axes = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/greataxe/steel,
+			"backl" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+		"Halberd" = list(
+			"skills" = list(/datum/skill/combat/polearms = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/halberd,
+			"backl" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+	)
+
+//The Spice of Lyfe
+/datum/class_choice/vampguardsman_helm
+	name = "Helm"
+	desc = "A VISAGE IN THE NITE"
+	slot = "head"
+	options = list(
+		"Helmet" = /obj/item/clothing/head/roguetown/helmet,
+		"Kettle Helmet" = /obj/item/clothing/head/roguetown/helmet/kettle,
+		"Bascinet" = /obj/item/clothing/head/roguetown/helmet/bascinet,
+		"Sallet" = /obj/item/clothing/head/roguetown/helmet/sallet,
+		"Winged Cap" = /obj/item/clothing/head/roguetown/helmet/winged,
+		"None",
+	)
 
 // Ranger, minifort class. Also doubles as a knockoff assassin, a good tracker for people that run from your conversion horde.
 /datum/advclass/vampskirmisher
@@ -160,6 +168,9 @@
 		/datum/skill/misc/tracking = SKILL_LEVEL_MASTER, //Vampire skirmishers are exceptionally good trackers.
 		/datum/skill/misc/sneaking = SKILL_LEVEL_EXPERT,
 	)
+	subclass_choices = list(
+		/datum/class_choice/vampskirmisher_weapon,
+	)
 
 /datum/outfit/job/roguetown/other/vampskirmisher/pre_equip(mob/living/carbon/human/H)
 	..()
@@ -187,19 +198,25 @@
 	add_verb(H, /mob/proc/haltyell_exhausting) //Soldier gets to halt people
 
 	if(H.mind)
-		var/weapons = list("Recurve Bow","Yew Longbow","Crossbow")
-		var/weapon_choice = tgui_input_list(H, "Choose your weapon.", "ARMS TO HERALD THE NITE", weapons)
 		H.set_blindness(0)
-		switch(weapon_choice)
-			if("Recurve Bow")
-				backr = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/recurve
-				beltl = /obj/item/quiver/arrows
-			if("Yew Longbow")
-				l_hand = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/longbow
-				beltl = /obj/item/quiver/arrows
-			if("Crossbow")
-				backr = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow
-				beltl = /obj/item/quiver/bolt/standard
+
+/datum/class_choice/vampskirmisher_weapon
+	name = "Weapon"
+	desc = "ARMS TO HERALD THE NITE"
+	options = list(
+		"Recurve Bow" = list(
+			"backr" = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/recurve,
+			"beltl" = /obj/item/quiver/arrows,
+		),
+		"Yew Longbow" = list(
+			"l_hand" = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/longbow,
+			"beltl" = /obj/item/quiver/arrows,
+		),
+		"Crossbow" = list(
+			"backr" = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow,
+			"beltl" = /obj/item/quiver/bolt/standard,
+		),
+	)
 
 // Dodger melee class, excels in damage but also lacks the jack-of-all trades that is, guardsman and weaker tracking
 /datum/advclass/vampduelist
@@ -233,39 +250,14 @@
 		/datum/skill/misc/sneaking = SKILL_LEVEL_EXPERT, //Assassin potental W/ the climbing.
 		/datum/skill/misc/medicine = SKILL_LEVEL_APPRENTICE, //Keeping captives, alive. We're not a lich's army, we have standards.
 	)
+	subclass_choices = list(
+		/datum/class_choice/vampduelist_weapon,
+	)
 
 /datum/outfit/job/roguetown/other/vampduelist/pre_equip(mob/living/carbon/human/H)
 	..()
 	to_chat(H, span_warning("You are an esteemed swordsman who foregoes armor in exchange for a more nimble fighting style than most mortals could claim. Your lord's will be done."))
 	H.set_blindness(0)
-	if(H.mind)
-		var/weapons = list("Messer & Parrying Dagger","Messer & Buckler","Heavy Dagger & Parrying Dagger","Dual Wield Messers") //Rapiers are a newer design, therefore ancient vampires use something else...
-		var/weapon_choice = tgui_input_list(H, "Choose your weapon.", "ARMS TO HERALD THE NITE", weapons)
-		switch(weapon_choice)
-			if("Messer & Parrying Dagger")
-				H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_EXPERT, TRUE)
-				H.adjust_skillrank_up_to(/datum/skill/combat/knives, SKILL_LEVEL_EXPERT, TRUE)//So it actually parries with said dagger.
-				l_hand = /obj/item/rogueweapon/sword/short/messer/duelist
-				r_hand = /obj/item/rogueweapon/huntingknife/idagger/steel/parrying
-				backr = /obj/item/rogueweapon/scabbard/sword
-			if("Messer & Buckler")
-				H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_EXPERT, TRUE)
-				H.adjust_skillrank_up_to(/datum/skill/combat/shields, SKILL_LEVEL_EXPERT, TRUE)
-				l_hand = /obj/item/rogueweapon/sword/short/messer/duelist
-				r_hand = /obj/item/rogueweapon/shield/buckler
-				beltr = /obj/item/rogueweapon/scabbard/sword
-			if("Heavy Dagger & Parrying Dagger")
-				H.adjust_skillrank_up_to(/datum/skill/combat/knives, SKILL_LEVEL_EXPERT, TRUE)
-				l_hand = /obj/item/rogueweapon/huntingknife/combat
-				r_hand = /obj/item/rogueweapon/huntingknife/idagger/steel/parrying
-				beltr = /obj/item/rogueweapon/scabbard/sheath
-			if("Dual Wield Messers")
-				H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_EXPERT, TRUE)
-				ADD_TRAIT(H, TRAIT_DUALWIELDER, TRAIT_GENERIC)
-				l_hand = /obj/item/rogueweapon/sword/short/messer/duelist
-				r_hand = /obj/item/rogueweapon/sword/short/messer/duelist
-				beltr = /obj/item/rogueweapon/scabbard/sword
-				beltl = /obj/item/rogueweapon/scabbard/sword
 
 	add_verb(H, /mob/proc/haltyell_exhausting) //Soldier gets to halt people
 
@@ -286,6 +278,39 @@
 		/obj/item/rope/chain = 1,
 		/obj/item/rogueweapon/scabbard/sheath = 1
 		)
+
+//Rapiers are a newer design, therefore ancient vampires use something else...
+/datum/class_choice/vampduelist_weapon
+	name = "Weapon"
+	desc = "ARMS TO HERALD THE NITE"
+	options = list(
+		"Messer & Parrying Dagger" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT, /datum/skill/combat/knives = SKILL_LEVEL_EXPERT), //So it actually parries with said dagger.
+			"l_hand" = /obj/item/rogueweapon/sword/short/messer/duelist,
+			"r_hand" = /obj/item/rogueweapon/huntingknife/idagger/steel/parrying,
+			"backr" = /obj/item/rogueweapon/scabbard/sword,
+		),
+		"Messer & Buckler" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT, /datum/skill/combat/shields = SKILL_LEVEL_EXPERT),
+			"l_hand" = /obj/item/rogueweapon/sword/short/messer/duelist,
+			"r_hand" = /obj/item/rogueweapon/shield/buckler,
+			"beltr" = /obj/item/rogueweapon/scabbard/sword,
+		),
+		"Heavy Dagger & Parrying Dagger" = list(
+			"skills" = list(/datum/skill/combat/knives = SKILL_LEVEL_EXPERT),
+			"l_hand" = /obj/item/rogueweapon/huntingknife/combat,
+			"r_hand" = /obj/item/rogueweapon/huntingknife/idagger/steel/parrying,
+			"beltr" = /obj/item/rogueweapon/scabbard/sheath,
+		),
+		"Dual Wield Messers" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT),
+			"traits" = list(TRAIT_DUALWIELDER),
+			"l_hand" = /obj/item/rogueweapon/sword/short/messer/duelist,
+			"r_hand" = /obj/item/rogueweapon/sword/short/messer/duelist,
+			"beltr" = /obj/item/rogueweapon/scabbard/sword,
+			"beltl" = /obj/item/rogueweapon/scabbard/sword,
+		),
+	)
 
 ///////////////////////////////////////////////
 //POTENTALLY PROBLEMATIC CLASSES,	BELOW HERE//
@@ -377,6 +402,9 @@
 		/datum/skill/misc/music = SKILL_LEVEL_LEGENDARY, //SOVL NUKE
 		/datum/skill/misc/lockpicking = SKILL_LEVEL_EXPERT, //Keeping it, unironically works perfectly here.
 	)
+	subclass_choices = list(
+		/datum/class_choice/instrument/vampire,
+	)
 
 /datum/outfit/job/roguetown/other/vampbard/pre_equip(mob/living/carbon/human/H)
 	..()
@@ -407,28 +435,7 @@
 	I.grant_inspiration(H, bard_tier = BARD_T2)
 	if(H.mind)
 		H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/vicious_mockery)
-		var/weapons = list("Harp","Lute","Accordion","Guitar","Hurdy-Gurdy","Viola","Vocal Talisman", "Psyaltery", "Flute")
-		var/weapon_choice = tgui_input_list(H, "Choose your instrument.", "STRINGS TO PLAY LYKE MORTALS.", weapons)
 		H.set_blindness(0)
-		switch(weapon_choice)
-			if("Harp")
-				l_hand = /obj/item/rogue/instrument/harp
-			if("Lute")
-				l_hand = /obj/item/rogue/instrument/lute
-			if("Accordion")
-				l_hand = /obj/item/rogue/instrument/accord
-			if("Guitar")
-				l_hand = /obj/item/rogue/instrument/guitar
-			if("Hurdy-Gurdy")
-				l_hand = /obj/item/rogue/instrument/hurdygurdy
-			if("Viola")
-				l_hand = /obj/item/rogue/instrument/viola
-			if("Vocal Talisman")
-				l_hand = /obj/item/rogue/instrument/vocals
-			if("Psyaltery")
-				l_hand = /obj/item/rogue/instrument/psyaltery
-			if("Flute")
-				l_hand = /obj/item/rogue/instrument/flute //You know what must be done.
 
 // No-Armor mage, basically vampire magos for the lord. Specialises in faster casting, as a sort of step-in replacement for the grenzelhoftian seige mage. They may be buffed, nerfed or replaced depending how they perform.
 // Despite decent wards, stabbing them w/silver should make them fall over to pain pretty fast or straight dust them on the spot after a few critical sunders. Expect them to lose a fair bit of blue w/ reliance on wards + spam casting.
@@ -460,6 +467,9 @@
 		/datum/skill/misc/medicine = SKILL_LEVEL_APPRENTICE, //Keeping captives, alive. We're not a lich's army, we have standards.
 		/datum/skill/misc/athletics = SKILL_LEVEL_APPRENTICE,
 	)
+	subclass_choices = list(
+		/datum/class_choice/implement/greater,
+	)
 
 /datum/outfit/job/roguetown/other/vampseigemage/pre_equip(mob/living/carbon/human/H)
 	..()
@@ -480,7 +490,6 @@
 	belt = /obj/item/storage/belt/rogue/leather/battleskirt
 	beltl = /obj/item/rogueweapon/spellbook/greater
 	backl = /obj/item/storage/backpack/rogue/satchel/black
-	backr = choose_implement(H, "greater")
 
 	backpack_contents = list(
 		/obj/item/storage/belt/rogue/pouch/coins/poor = 1,
