@@ -149,7 +149,7 @@
 		/datum/skill/craft/sewing = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/misc/medicine = SKILL_LEVEL_APPRENTICE
 	)
-	adv_stat_ceiling = list(STAT_STRENGTH = 12, STAT_CONSTITUTION = 10, STAT_WILLPOWER = 12)
+	adv_stat_ceiling = list(STAT_STRENGTH = 12, STAT_CONSTITUTION = 12, STAT_WILLPOWER = 12)
 
 /datum/outfit/job/roguetown/mercenary/freelancer_sabrist/pre_equip(mob/living/carbon/human/H)
 	..()
@@ -170,11 +170,4 @@
 		/obj/item/roguekey/mercenary = 1,
 		/obj/item/natural/bundle/cloth/bandage/full = 1,						//DO NOT GIVE THEM MONEY. THEY ARE NOT SUPPOSED TO START WITH ANY. IT IS INTENDED.
 		)
-	if(H.mind)
-		var/armors = list(
-			"Fencing Cuirass"	= /obj/item/clothing/suit/roguetown/armor/plate/cuirass/fencer,
-			"Fencing Jacket"	= /obj/item/clothing/suit/roguetown/armor/leather/heavy/freifechter
-		)
-		var/armorchoice = tgui_input_list(H, "Don your armour.", "Security or Flexibility?", armors)
-		armor = armors[armorchoice]
 	H.merctype = 6
