@@ -807,5 +807,9 @@
 	neck = apply_cleric_pre_equip(H)
 	if(istype(H.patron, /datum/patron/divine/dendor)) // ONLY missionary gets this, its meant to be a limited language.
 		H.grant_language (/datum/language/beast)
+	if(HAS_TRAIT(H, TRAIT_INK_AFFINITY)) // TEMPORARY because doing this any other way would make this conflict with #10334 CHANGE THIS BEFORE FULLMERGE
+		H.mind?.RemoveSpell(/datum/action/cooldown/spell/projectile/divine_blast) // given on local
+		H.mind?.RemoveSpell(/datum/action/cooldown/spell/projectile/divine_bolt) // given on live as of current tm
+		H.mind?.AddSpell(new /datum/action/cooldown/spell/projectile/divine_bolt/painter) // and finally, the replacement
 
 	beltr = /obj/item/flashlight/flare/torch/lantern //post-belt application we put this onto your hip

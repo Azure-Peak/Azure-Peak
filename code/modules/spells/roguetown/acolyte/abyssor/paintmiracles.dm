@@ -423,12 +423,17 @@
 
 /datum/action/cooldown/spell/wake_dreamfiend/proc/handle_point(mob/living/carbon/human/source, atom/target)
 	SIGNAL_HANDLER
-	if(fiend && isliving(target) && source.cmode)
-		fiend.visible_message(span_warning("[fiend] abruptly changes targets, lunging at [target]!"))
-		fiend.stop_all_doing()
-		fiend.ai_controller.set_blackboard_key(BB_BASIC_MOB_CURRENT_TARGET, target)
-		fiend.ai_controller.set_blackboard_key(BB_MAIN_TARGET, target)
-		fiend.ai_controller.insert_blackboard_key_lazylist(BB_BASIC_MOB_RETALIATE_LIST, target)
+	if(source.cmode && isliving(target))
+		retarget(target)
+
+/datum/action/cooldown/spell/wake_dreamfiend/proc/retarget(mob/living/target)
+	if(!fiend)
+		return
+	fiend.visible_message(span_warning("[fiend] abruptly changes targets, lunging at [target]!"))
+	fiend.stop_all_doing()
+	fiend.ai_controller.set_blackboard_key(BB_BASIC_MOB_CURRENT_TARGET, target)
+	fiend.ai_controller.set_blackboard_key(BB_MAIN_TARGET, target)
+	fiend.ai_controller.insert_blackboard_key_lazylist(BB_BASIC_MOB_RETALIATE_LIST, target)
 
 /datum/action/cooldown/spell/wake_dreamfiend/proc/handle_death()
 	SIGNAL_HANDLER
@@ -694,3 +699,48 @@
 		qdel(src)
 	else
 		visible_message(span_info("The talisman remains silent, its call unanswered."))
+
+// PAINTER PATH MISSIONARY ONLY: they get this instead of dbolt, as they REALLY REALLY NEED IT. replacement for dblast which was removed from missionary
+// instead of being. what dblast was. it just augments their existing kit with a mark debuff on struck foes. which makes paint stuff a bit more usable
+// in pve at least
+/datum/action/cooldown/spell/projectile/divine_bolt/painter
+	name = "Abyssal Blast"
+	desc = "Fire a bolt of sacred paint at a single target, placing an oneiric mark upon them. Anyone with such a mark will find sacred paints become as thorns to their touch, and summoned dreamfiends will prioritize targeting them. \
+	Toggle arc mode (Shift+G) while the spell is active to lob it over obstacles at reduced damage."
+	fluff_desc = "The Painters of Abyssor swear oaths not to harm those they are granted visions for; it is, however, increasingly common for those of them who wander to need defense. Thus do they call upon abyssal paints, to mark as foes those their oaths do not apply to."
+	button_icon_state = "greater_arcyne_bolt"
+	sound = 'sound/foley/jumpland/waterland.ogg'
+	spell_color = "#330066"
+
+	projectile_type = /obj/projectile/magic/divine_bolt/painter
+	projectile_type_arc = /obj/projectile/magic/divine_bolt/painter/arc
+
+	invocations = list("Fragmenta Somnii!")
+
+	associated_skill = /datum/skill/magic/holy
+	spell_flags = SPELL_PSYDON
+
+/obj/projectile/magic/divine_bolt/painter
+	name = "painted blast"
+	color = "#00c3ff"
+	hitsound = 'sound/magic/slimesquish.ogg' // sploosh
+	impact_sounds = list()
+
+/obj/projectile/magic/divine_bolt/painter/arc
+	name = "arced painted blast"
+	damage = 20
+	arcshot = TRUE
+
+/obj/projectile/magic/divine_bolt/painter/on_hit(target, blocked = FALSE)
+	. = ..()
+	if(. == BULLET_ACT_BLOCK || blocked >= 100)
+		return
+	if(!isliving(target))
+		return
+	var/mob/living/L = target
+	L.apply_status_effect(/datum/status_effect/debuff/oneiric_mark)
+	if(firer && ismob(firer))
+		var/mob/M = firer
+		var/datum/action/cooldown/spell/wake_dreamfiend/spell = M.mind?.get_spell(/datum/action/cooldown/spell/wake_dreamfiend)
+		if(spell)
+			spell.retarget(L)
