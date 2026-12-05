@@ -281,7 +281,7 @@
 
 	#ifdef USES_PQ
 	if(min_pq != -100) // If someone sets this we actually do the check.
-		if(!(get_playerquality(H.client.ckey) >= min_pq))
+		if(!(get_playerquality(H.client.ckey) >= min_pq) && !H.client.testing_bypass(TESTING_BYPASS_PQ))
 			return FALSE
 	#endif
 
@@ -321,7 +321,7 @@
 
 	#ifdef USES_PQ
 	if(min_pq != -100 && prefs.parent)
-		if(get_playerquality(prefs.parent.ckey) < min_pq)
+		if(get_playerquality(prefs.parent.ckey) < min_pq && !prefs.parent.testing_bypass(TESTING_BYPASS_PQ))
 			return "reputation"
 	#endif
 

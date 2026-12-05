@@ -554,6 +554,12 @@
 	return FALSE
 
 
+/datum/job/proc/below_min_pq(player_ckey)
+	if(isnull(min_pq) || get_playerquality(player_ckey) >= min_pq)
+		return FALSE
+	var/client/player_client = GLOB.directory[player_ckey]
+	return !player_client?.testing_bypass(TESTING_BYPASS_PQ)
+
 /datum/job/proc/available_in_days(client/C)
 	if(!C)
 		return 0

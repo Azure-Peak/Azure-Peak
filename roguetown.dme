@@ -1655,6 +1655,7 @@
 #include "code\modules\admin\verbs\reestablish_db_connection.dm"
 #include "code\modules\admin\verbs\schizohelp.dm"
 #include "code\modules\admin\verbs\set_date.dm"
+#include "code\modules\admin\verbs\testing_bypass.dm"
 #include "code\modules\admin\verbs\toggle_command_bar.dm"
 #include "code\modules\admin\verbs\appearance_debugger\appearance_debugger.dm"
 #include "code\modules\admin\verbs\SDQL2\SDQL_2.dm"

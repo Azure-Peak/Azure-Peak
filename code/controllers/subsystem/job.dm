@@ -200,7 +200,7 @@ SUBSYSTEM_DEF(job)
 			JobDebug("FOC incompatible with PATREON LEVEL, Player: [player], Job: [job.title], Race: [player.client.prefs.pref_species.name]")
 			continue
 		#ifdef USES_PQ
-		if(!isnull(job.min_pq) && (get_playerquality(player.ckey) < job.min_pq))
+		if(job.below_min_pq(player.ckey))
 			continue
 		if(!isnull(job.max_pq) && (get_playerquality(player.ckey) > job.max_pq))
 			continue
@@ -304,7 +304,7 @@ SUBSYSTEM_DEF(job)
 			continue
 
 		#ifdef USES_PQ
-		if(!isnull(job.min_pq) && (get_playerquality(player.ckey) < job.min_pq))
+		if(job.below_min_pq(player.ckey))
 			JobDebug("GRJ incompatible with minPQ, Player: [player], Job: [job.title]")
 			continue
 		#endif
@@ -625,7 +625,7 @@ SUBSYSTEM_DEF(job)
 		return FALSE
 
 	#ifdef USES_PQ
-	if(!isnull(job.min_pq) && (get_playerquality(player.ckey) < job.min_pq))
+	if(job.below_min_pq(player.ckey))
 		return FALSE
 
 	if(!isnull(job.max_pq) && (get_playerquality(player.ckey) > job.max_pq))
@@ -705,7 +705,7 @@ SUBSYSTEM_DEF(job)
 					continue
 
 				#ifdef USES_PQ
-				if(!isnull(job.min_pq) && (get_playerquality(player.ckey) < job.min_pq) && level != JP_LOW) //since its required people on low can roll for it
+				if(job.below_min_pq(player.ckey) && level != JP_LOW) //since its required people on low can roll for it
 					continue
 				#endif
 
