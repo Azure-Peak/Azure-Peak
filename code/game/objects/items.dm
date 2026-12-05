@@ -1863,7 +1863,7 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 			prefix = ITEM_QUALITY_PREFIX_FLAWLESS
 		if(ITEM_QUALITY_MASTERWORK)
 			prefix = ITEM_QUALITY_PREFIX_MASTERWORK
-	if(prefix && !(no_scavenged_prefix && ITEM_QUALITY_LOOTED))
+	if(prefix && !no_quality_prefix && ITEM_QUALITY_LOOTED)
 		name = "[prefix] [name]"
 	if(!sellprice && !initial(sellprice) && !static_price)
 		sellprice = GLOB.derived_sellprices?[type] || lookup_derived_subtype_price(type)
