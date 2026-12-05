@@ -378,7 +378,7 @@
 				H.mind.i_know_person(MF)
 
 	// Ready up bonus
-	if(!H.islatejoin)
+	if(SSjob.claim_readyup_bonus(M?.ckey || H.ckey, H.islatejoin))
 		H.adjust_triumphs(1)
 		H.apply_status_effect(/datum/status_effect/buff/mealbuff)
 		H.hydration = HYDRATION_LEVEL_FULL
