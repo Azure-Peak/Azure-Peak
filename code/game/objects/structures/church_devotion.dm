@@ -796,6 +796,7 @@ GLOBAL_LIST_INIT(church_relic_colors, list(
 		relic.add_filter("church_relic_outline", 2, list("type" = "outline", "color" = relic_color, "size" = 1))
 		relic.church_relic_light = new(relic.loc, relic_color, 3, 1)
 		relic.RegisterSignal(relic, COMSIG_MOVABLE_MOVED, TYPE_PROC_REF(/obj/item/rogueweapon, move_church_relic_light))
+		relic.move_church_relic_light()
 	if(has_fragmented_upgrade(patron, "arms_2"))
 		relic.is_silver = TRUE
 		var/datum/component/silverbless/blessing = relic.GetComponent(/datum/component/silverbless)

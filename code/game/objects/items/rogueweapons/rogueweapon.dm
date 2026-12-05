@@ -83,6 +83,7 @@
 		church_relic_light.forceMove(loc)
 	else
 		church_relic_light.moveToNullspace()
+	church_relic_light.set_light_on(isturf(loc) || ismob(loc))
 
 /obj/item/rogueweapon/proc/on_church_relic_equipped(datum/source, mob/living/user, slot)
 	SIGNAL_HANDLER

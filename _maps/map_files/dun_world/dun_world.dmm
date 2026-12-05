@@ -79859,7 +79859,7 @@
 /obj/item/reagent_containers/food/snacks/fish/salmon,
 /obj/item/reagent_containers/food/snacks/fish/salmon,
 /obj/structure/fermentation_keg/water{
-	pixel_y = 32
+	pixel_y = 20
 	},
 /obj/machinery/light/rogue/candle/r,
 /turf/open/floor/rogue/concrete,
@@ -114901,10 +114901,6 @@
 "tgt" = (
 /obj/item/millstone{
 	pixel_x = 6
-	},
-/obj/effect/decal/edge{
-	color = "#3f3f3f";
-	dir = 4
 	},
 /obj/structure/table/cooling,
 /turf/open/floor/rogue/concrete,
