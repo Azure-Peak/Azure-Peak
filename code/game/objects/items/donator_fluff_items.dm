@@ -2502,6 +2502,9 @@
 	slot_flags = ITEM_SLOT_ARMOR
 	icon_state = "bloak_plate"
 	item_state = "bloak_plate"
+	icon = 'icons/clothing/donor_clothes.dmi'
+	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
+	sleeved = 'icons/clothing/onmob/donor_sleeves_armor.dmi'
 
 /obj/item/clothing/head/roguetown/helmet/sallet/warden/bloakbarbute
 	name = "woad blessed barbute"
@@ -5510,6 +5513,7 @@
 	item_state = "visoredburgeonet"
 	icon = 'icons/clothing/donor_clothes.dmi'
 	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
+	anvilrepair = /datum/skill/craft/armorsmithing
 
 /obj/item/clothing/head/roguetown/helmet/sallet/visored/donator_norgi_burgeonet/attackby(obj/item/W, mob/living/user, params)
 	return
@@ -5518,3 +5522,4 @@
 	name = "decorated burgeonet"
 	icon_state = "visoredburgeonetdec"
 	item_state = "visoredburgeonetdec"
+	anvilrepair = /datum/skill/craft/armorsmithing
