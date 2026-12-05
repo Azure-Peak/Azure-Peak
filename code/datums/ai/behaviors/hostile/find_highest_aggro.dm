@@ -61,6 +61,8 @@
 	if(current_target)
 		controller.clear_blackboard_key(BB_TARGET_SEARCH_TURF)
 		if(current_target == controller.blackboard[target_key])
+			if(target_running_away(living_mob, current_target))
+				SEND_SIGNAL(living_mob, COMSIG_LIVING_NPC_BARK, NPC_BARK_TARGET_FLED, current_target)
 			return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_FAILED
 		AI_THINK(living_mob, "SCAN: locking [current_target]")
 		AI_WORLD_THINK(living_mob, "LOCKED target [current_target]")
@@ -173,6 +175,13 @@
 /datum/ai_behavior/find_aggro_targets/proc/failed_to_find_anyone(datum/ai_controller/controller, target_key, targeting_strategy_key, hiding_location_key)
 	return
 
+/datum/ai_behavior/find_aggro_targets/proc/target_running_away(mob/living/chaser, mob/living/target)
+	if(!isliving(target) || get_dist(chaser, target) < NPC_BARK_FLEE_DISTANCE)
+		return FALSE
+	if(HAS_TRAIT(target, TRAIT_RUN_FOR_IT))
+		return TRUE
+	return target.m_intent == MOVE_INTENT_RUN && (target.dir & get_dir(chaser, target))
+
 /datum/ai_behavior/find_aggro_targets/proc/find_hiding_location(mob/living/source, mob/living/target)
 	if(!target)
 		return null
@@ -188,12 +197,6 @@
 			pawn.cmode = TRUE
 		controller.CancelActions()
 		controller.modify_cooldown(src, world.time + get_cooldown(controller))
-
-/datum/ai_behavior/find_aggro_targets/bum/finish_action(datum/ai_controller/controller, succeeded, ...)
-	. = ..()
-	if(succeeded)
-		var/mob/living/pawn = controller.pawn
-		pawn.say(pick(GLOB.bum_aggro))
 
 /datum/ai_behavior/find_aggro_targets/species_hostile/finish_action(datum/ai_controller/controller, succeeded, ...)
 	. = ..()

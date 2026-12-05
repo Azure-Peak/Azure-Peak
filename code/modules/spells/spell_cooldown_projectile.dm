@@ -15,6 +15,7 @@
 	self_cast_possible = FALSE
 	spell_requirements = SPELL_REQUIRES_NO_ANTIMAGIC
 	allow_cross_z = TRUE // Projectiles may cross Z-levels, normally.
+	is_ranged_attack = TRUE
 
 	/// What projectile we create when we shoot our spell.
 	var/obj/projectile/projectile_type = /obj/projectile/magic/teleport

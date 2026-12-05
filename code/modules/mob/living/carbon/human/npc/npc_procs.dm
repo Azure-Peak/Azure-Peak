@@ -289,37 +289,6 @@
 
 	dna.update_ui_block(DNA_HAIR_COLOR_BLOCK)
 
-//Is this a bad place to put it. yes, but I want you know where these lines are called, so it goes above our make_deadite() Proc
-//Anything that isn't in zizocant (,w) is automatically translated to RGGGHH, UHHHH, GRRRGHH
-GLOBAL_LIST_INIT(zombie_aggro, list(
-	"I feel quite hungry!",
-	"I feel quite hungry!",
-	"I feel quite hungry!",
-	"I feel quite hungry!",
-	"I feel quite hungry!",
-	"I feel quite hungry!",
-	",w Kill...",
-	",w Consume...",
-	",w Cold...",
-	",w Join...",
-	",w Hunger...",
-	",w Flesh...",
-	",w Brains...",
-	",w Die...",
-	"*scream",
-	"*scream",
-	"*groan",
-	"*groan",
-	"*groan",
-	"*groan",
-	"*sigh",
-	"*sigh",
-	"*rage",
-	"*rage",
-	"*rage",
-	"*rage",
-)) //Single Words or noises, feral and empty of mind.
-
 //MAKE DEADITE - TODO make this work for all NPCs + forcefully change their AI//
 /mob/living/carbon/human/proc/make_deadite()
 	if(mob_biotypes & MOB_UNDEAD) //Already a deadite, or undead of another kind like skeletons.
@@ -411,4 +380,4 @@ GLOBAL_LIST_INIT(zombie_aggro, list(
 
 	//lastly, nessessity for ALL NPCs -> our examine trait
 	ADD_TRAIT(src, TRAIT_NPC_EXAMINE, TRAIT_GENERIC)
-	SEND_SIGNAL(src, COMSIG_MOB_MODIFY_AGGRO_LINES, GLOB.zombie_aggro, TRUE)
+	AddComponent(/datum/component/npc_barks, /datum/npc_voice/zombie)
