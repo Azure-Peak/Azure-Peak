@@ -581,5 +581,3 @@ MONKEYCAP 64
 ## Enable the capitalist agenda on your server.
 ECONOMY
 
-## Uncomment to fully heal and revive the hunting party on the battleground when a Notorious Bounty ends. Player outlaw bonus drops and hunters get no triumph.
-#NOTORIOUS_REVIVE_HUNTERS

@@ -357,5 +357,3 @@
 	min_val = 0
 
 /datum/config_entry/flag/dynamic_config_enabled
-
-/datum/config_entry/flag/notorious_revive_hunters

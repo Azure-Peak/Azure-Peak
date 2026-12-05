@@ -284,9 +284,10 @@
 #define NOTORIOUS_BOUNTY_REINFORCE_CAP 7
 #define NOTORIOUS_BOUNTY_REINFORCE_TP_SOLO 70
 #define NOTORIOUS_BOUNTY_REINFORCE_CAP_SOLO 4
-#define NOTORIOUS_BOUNTY_PLAYER_BONUS_DEFAULT 450
-#define NOTORIOUS_BOUNTY_PLAYER_BONUS_REVIVE 250
-#define NOTORIOUS_BOUNTY_PLAYER_BONUS (CONFIG_GET(flag/notorious_revive_hunters) ? NOTORIOUS_BOUNTY_PLAYER_BONUS_REVIVE : NOTORIOUS_BOUNTY_PLAYER_BONUS_DEFAULT)
+#define NOTORIOUS_BOUNTY_PLAYER_BONUS 250
+#define NOTORIOUS_BOUNTY_SUCCOUR_BLOOD 250
+#define NOTORIOUS_BOUNTY_SUCCOUR_DAMAGE 50
+#define NOTORIOUS_BOUNTY_OOC_NOTE_LINE "OOC: A Notorious Contract heals its participants when the contract ends, win or lose. But only to the point of survival. This is an OOC abstraction and should not be talked about. However, DNR / Last Legs will be respected and these characters will not receive any healing. Anyone who dies will receive the revived penalty."
 #define NOTORIOUS_BOUNTY_NPC_BONUS 60
 #define NOTORIOUS_BOUNTY_SOLO_SHARE 0.4
 #define NOTORIOUS_BOUNTY_PLAYER_BONUS_SOLO round(NOTORIOUS_BOUNTY_PLAYER_BONUS * NOTORIOUS_BOUNTY_SOLO_SHARE, 1)
@@ -320,7 +321,6 @@
 #define BOSS_CLASS_WATCHER "watcher"
 
 #define NOTORIOUS_BOUNTY_TRIUMPH 1
-#define NOTORIOUS_BOUNTY_HUNTER_TRIUMPH 1
 #define NOTORIOUS_BOUNTY_ENGAGE_RANGE 10
 #define NOTORIOUS_BOUNTY_ENGAGED_TICKS 3
 // Grace period between the boss dying and the player being released to a ghost.
