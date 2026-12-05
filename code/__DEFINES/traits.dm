@@ -412,6 +412,7 @@
 #define TRAIT_BEAUTIFUL_UNCANNY "Eerie Beauty"
 #define TRAIT_SIMPLE_WOUNDS "simple_wounds"
 #define TRAIT_DOMESTIC_ANIMAL "domestic_animal"
+#define TRAIT_HALTERED "haltered"
 #define TRAIT_LIMPDICK "Limp Dick"
 #define TRAIT_STEELHEARTED "Steelhearted" //no bad mood from dismembering or seeing this
 #define TRAIT_NIHILIST "Nihilist" //no bad mood from dismembering only

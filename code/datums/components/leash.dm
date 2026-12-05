@@ -131,9 +131,8 @@
 	if (performing_path_move)
 		return NONE
 
-	var/turf/new_location_turf = get_turf(new_location)
-	var/new_distance = get_dist(new_location_turf, owner)
-	if (new_distance <= distance || new_distance <= get_dist(source, owner))
+	var/new_distance = distance_to_owner(new_location)
+	if (new_distance <= distance || new_distance <= distance_to_owner(source))
 		return NONE
 
 	if(ismob(source))
@@ -155,7 +154,7 @@
 		true_path |= list(get_turf(owner))
 		redraw_beams(true_path)
 
-	if (performing_path_move || get_dist(parent, owner) <= distance)
+	if (performing_path_move || within_reach())
 		return
 
 	var/atom/movable/atom_parent = parent
@@ -171,7 +170,10 @@
 	current_path_tick += 1
 	var/our_path_tick = current_path_tick
 
-	var/list/path = get_path_to(parent, get_turf(owner), TYPE_PROC_REF(/turf, Heuristic_cardinal_3d), mintargetdist = distance, adjacent = TYPE_PROC_REF(/turf, reachableTurftest_ignoring_mobs))
+	var/same_level = get_turf(parent)?.z == get_turf(owner)?.z
+	var/list/path = get_path_to(parent, get_turf(owner), TYPE_PROC_REF(/turf, Heuristic_cardinal_3d), mintargetdist = same_level ? distance : null, adjacent = TYPE_PROC_REF(/turf, reachableTurftest_ignoring_mobs))
+	if (!same_level && length(path))
+		path.len--
 
 	if (QDELETED(src) || last_completed_path_tick > our_path_tick)
 		return
@@ -189,7 +191,17 @@
 
 	for (var/turf/to_move as anything in path)
 		// Could be an older path, don't make us teleport back
-		if (to_move == movable_parent.loc || !to_move.Adjacent(parent))
+		if (to_move == movable_parent.loc)
+			continue
+
+		if (to_move.z != movable_parent.z)
+			if (!take_stairs(to_move))
+				path_failed("bad path step")
+				performing_path_move = FALSE
+				return
+			continue
+
+		if (!to_move.Adjacent(parent))
 			continue
 
 		if (!movable_parent.Move(to_move))
@@ -197,7 +209,7 @@
 			performing_path_move = FALSE
 			return
 
-	if (get_dist(parent, owner) > distance)
+	if (!within_reach())
 		path_failed("incomplete path")
 		if (QDELETED(src))
 			return
@@ -205,10 +217,38 @@
 	performing_path_move = FALSE
 	SEND_SIGNAL(parent, COMSIG_LEASH_PATH_COMPLETE)
 
+/datum/component/leash/proc/distance_to_owner(atom/from)
+	var/turf/here = get_turf(from)
+	var/turf/there = get_turf(owner)
+	if (!here || !there)
+		return INFINITY
+	if (here.z == there.z)
+		return get_dist(here, there)
+	return max(abs(here.x - there.x), abs(here.y - there.y)) + abs(here.z - there.z)
+
+/datum/component/leash/proc/within_reach()
+	var/turf/here = get_turf(parent)
+	var/turf/there = get_turf(owner)
+	if (!here || !there || here.z != there.z)
+		return FALSE
+	return get_dist(here, there) <= distance
+
+/datum/component/leash/proc/take_stairs(turf/destination)
+	PRIVATE_PROC(TRUE)
+
+	var/atom/movable/movable_parent = parent
+	var/obj/structure/stairs/stairs = locate() in movable_parent.loc
+	if (!stairs)
+		return FALSE
+	if (stairs.get_target_loc(stairs.dir) != destination && stairs.get_target_loc(REVERSE_DIR(stairs.dir)) != destination)
+		return FALSE
+	movable_travel_z_level(movable_parent, destination)
+	return movable_parent.loc == destination
+
 /datum/component/leash/proc/path_failed(reason)
 	PRIVATE_PROC(TRUE)
 
-	if (snap_distance && get_dist(parent, owner) <= snap_distance)
+	if (snap_distance && distance_to_owner(parent) <= snap_distance)
 		addtimer(CALLBACK(src, PROC_REF(check_distance)), LEASH_RETRY_DELAY, TIMER_UNIQUE | TIMER_OVERRIDE)
 		return
 

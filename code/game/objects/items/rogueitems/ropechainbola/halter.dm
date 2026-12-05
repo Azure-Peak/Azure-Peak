@@ -84,6 +84,7 @@
 	if(!do_after(user, HALTER_TIE_TIME, target = animal) || QDELETED(animal) || animal.stat == DEAD || animal.GetComponent(/datum/component/leash) || LAZYLEN(led) >= HALTER_MAX_LED)
 		return
 	LAZYADD(led, animal)
+	ADD_TRAIT(animal, TRAIT_HALTERED, REF(src))
 	RegisterSignal(animal, list(COMSIG_QDELETING, COMSIG_LIVING_DEATH, COMSIG_MOVABLE_BUCKLE), PROC_REF(on_led_lost))
 	animal.AddComponent(/datum/component/leash, src, HALTER_LEAD_DISTANCE, null, null, "fishing_line", 'icons/effects/beam.dmi', FALSE, CALLBACK(src, PROC_REF(on_snap), animal), null, HALTER_ROPE_COLOR, HALTER_SNAP_DISTANCE)
 	user.visible_message(span_notice("[user] halters \the [animal]."), span_notice("I halter \the [animal]."))
@@ -118,6 +119,7 @@
 		return
 	UnregisterSignal(animal, list(COMSIG_QDELETING, COMSIG_LIVING_DEATH, COMSIG_MOVABLE_BUCKLE))
 	LAZYREMOVE(led, animal)
+	REMOVE_TRAIT(animal, TRAIT_HALTERED, REF(src))
 	var/datum/component/leash/leash = animal.GetComponent(/datum/component/leash)
 	if(leash?.owner == src)
 		qdel(leash)
