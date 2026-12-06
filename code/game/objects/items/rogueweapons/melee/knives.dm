@@ -1324,7 +1324,7 @@
 
 								head.remove_bodypart_feature(current_hair)
 								head.add_bodypart_feature(new_hair)
-								H.update_hair()
+								H.rebuild_obscured_flags()
 								playsound(src, 'sound/items/flint.ogg', 50, TRUE)
 								user.visible_message(span_notice("[user] finishes styling [H]'s hair."), span_notice("You finish styling [H == user ? "your" : "[H]'s"] hair."))
 
@@ -1363,7 +1363,7 @@
 
 								head.remove_bodypart_feature(current_facial)
 								head.add_bodypart_feature(new_facial)
-								H.update_hair()
+								H.rebuild_obscured_flags()
 								playsound(src, 'sound/items/flint.ogg', 50, TRUE)
 								user.visible_message(span_notice("[user] finishes styling [H]'s facial hair."), span_notice("You finish styling [H == user ? "your" : "[H]'s"] facial hair."))
 			return TRUE
@@ -1417,7 +1417,7 @@
 
 								head.remove_bodypart_feature(current_hair)
 								head.add_bodypart_feature(new_hair)
-								H.update_hair()
+								H.rebuild_obscured_flags()
 								playsound(src, 'sound/items/flint.ogg', 50, TRUE)
 								user.visible_message(span_notice("[user] finishes styling [H]'s hair."), span_notice("You finish styling [H == user ? "your" : "[H]'s"] hair."))
 
@@ -1456,7 +1456,7 @@
 
 								head.remove_bodypart_feature(current_facial)
 								head.add_bodypart_feature(new_facial)
-								H.update_hair()
+								H.rebuild_obscured_flags()
 								playsound(src, 'sound/items/flint.ogg', 50, TRUE)
 								user.visible_message(span_notice("[user] finishes styling [H]'s facial hair."), span_notice("You finish styling [H == user ? "your" : "[H]'s"] facial hair."))
 			return

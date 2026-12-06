@@ -92,7 +92,7 @@
 	sellprice = 2
 
 
-/mob/living/carbon/human/species/hobgoblin/update_body()
+/mob/living/carbon/human/species/hobgoblin/update_body(redraw = FALSE)
 	remove_overlay(BODY_LAYER)
 	if(!dna || !dna.species)
 		return

@@ -109,7 +109,7 @@
 		if(STUBBLE in dna.species.species_traits)
 			if(gender == MALE)
 				has_stubble = TRUE
-				update_hair()
+				rebuild_obscured_flags()
 
 /mob/living/carbon/human/proc/get_thermal_protection()
 	var/thermal_protection = 0 //Simple check to estimate how protected we are against multiple temperatures

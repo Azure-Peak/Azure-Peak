@@ -65,7 +65,6 @@
 /obj/item/clothing/glasses/blindfold/white/equipped(mob/living/carbon/human/user, slot)
 	if(ishuman(user) && slot == SLOT_GLASSES)
 		update_icon(user)
-		user.update_inv_glasses() //Color might have been changed by update_icon.
 	..()
 
 /obj/item/clothing/glasses/blindfold/white/update_icon(mob/living/carbon/human/user)

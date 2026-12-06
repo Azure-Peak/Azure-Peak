@@ -39,18 +39,17 @@
 	ADD_TRAIT(src, TRAIT_MEDIUMARMOR, TRAIT_GENERIC)
 	ADD_TRAIT(src, TRAIT_NPC_EXAMINE, TRAIT_GENERIC)
 	gender = pick(MALE, FEMALE)
-	regenerate_icons()
 	skin_tone = "e2a670"
 
 	if(gender == FEMALE)
 		real_name = pick("Bronze Construct")
 	else
 		real_name = pick("Bronze Construct")
-	update_body()
 	if(zc_outfit)
 		var/datum/outfit/OU = new zc_outfit
 		if(OU)
 			equipOutfit(OU)
+	regenerate_icons()
 
 /datum/outfit/job/roguetown/human/species/construct/metal/zizoconstruct/pre_equip(mob/living/carbon/human/H)
 	..()

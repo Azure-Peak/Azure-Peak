@@ -35,12 +35,12 @@
 /mob/living/carbon/human/cure_husk(list/sources)
 	. = ..()
 	if(.)
-		update_hair()
+		rebuild_obscured_flags()
 
 /mob/living/carbon/human/become_husk(source)
 	. = ..()
 	if(.)
-		update_hair()
+		rebuild_obscured_flags()
 
 /mob/living/carbon/human/set_drugginess(amount)
 	..()
