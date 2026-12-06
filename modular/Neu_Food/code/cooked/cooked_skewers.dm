@@ -71,7 +71,7 @@
 	eat_effect = /datum/status_effect/buff/snackbuff
 	cooked_smell = /datum/pollutant/food/fried_onion
 	tastes = list("charred vegetables" = 1)
-	bonus_reagents = list(/datum/reagent/consumable/nutriment = NUTRITION_HALF_MEAL)
+	bonus_reagents = list(/datum/reagent/consumable/nutriment = NUTRITION_THREE_QUARTER_MEAL)
 
 /obj/item/reagent_containers/food/snacks/rogue/skewer/lula
 	name = "lula kebab"
