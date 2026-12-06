@@ -1082,7 +1082,7 @@
 	if(is_matthios_amulet(disguised_type))
 		return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_SUSPICIOUS, HERESYDESC_MATTHIOS_ICON)
 	if(is_gronn_amulet(disguised_type))
-		return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ODD, HERESYDESC_GRONN)
+		return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_SUSPICIOUS, HERESYDESC_GRONN)
 
 	// Otherwise, we assume it isn't disguised as anything heretical.
 	return null
