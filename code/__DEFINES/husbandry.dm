@@ -247,3 +247,24 @@
 #define CABBIT_FATTENED_BONUS_VISCERA 1
 #define CABBIT_KIT_HEALTH 15
 #define CABBIT_KIT_SCALE 0.6
+
+#define FOX_MAX_FOOD_UNIT 4
+#define FOX_MAX_HERD_SIZE 6
+#define FOX_MAX_POPULATION 20
+#define FOX_DIET list(/obj/item/reagent_containers/food/snacks/rogue/meat, /obj/item/reagent_containers/food/snacks/rogue/meat_rotten, /obj/item/reagent_containers/food/snacks/rogue/egg, /obj/item/organ, /obj/item/alch/viscera)
+#define FOX_GROW_FOOD 4
+#define FOX_GROW_TIME (6 MINUTES)
+#define FOX_REPRODUCE_FOOD 2
+#define FOX_REPRODUCE_TIME (5 MINUTES)
+#define FOX_KITS_PER_BIRTH 2
+#define FOX_FATTEN_FOOD 4
+#define FOX_FATTEN_TIME (10 MINUTES)
+#define FOX_IDLE_FOOD 1
+#define FOX_IDLE_TIME (10 MINUTES)
+#define FOX_FATTENED_BONUS_FUR 3
+#define FOX_FATTENED_BONUS_STEAK 1
+#define FOX_FATTENED_BONUS_SINEW 2
+#define FOX_FATTENED_BONUS_VISCERA 1
+#define FOX_SPECIALIST_FUR_CHANCE 50
+#define FOX_KIT_HEALTH 30
+#define FOX_KIT_SCALE 0.6

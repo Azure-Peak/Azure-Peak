@@ -31,6 +31,10 @@ GLOBAL_LIST_INIT(herd_specialties, list(
 		/mob/living/simple_animal/hostile/retaliate/rogue/mudcrab/cabbit/tame = 7,
 		/mob/living/simple_animal/hostile/retaliate/rogue/mudcrab/cabbit/tame/male = 1,
 	)),
+	"Furrier" = list(TRAIT_FURRIER, list(
+		/mob/living/simple_animal/hostile/retaliate/rogue/fox/tame = 3,
+		/mob/living/simple_animal/hostile/retaliate/rogue/fox/tame/male = 1,
+	)),
 	"Spiderward" = list(TRAIT_SPIDERWARD, list(
 		/mob/living/simple_animal/hostile/retaliate/rogue/spider/tame = 3,
 		/mob/living/simple_animal/hostile/retaliate/rogue/spider/tame/male = 1,

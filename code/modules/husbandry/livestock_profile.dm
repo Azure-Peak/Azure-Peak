@@ -186,6 +186,29 @@ GLOBAL_LIST_INIT(livestock_profiles, init_subtypes_w_path_keys(/datum/livestock_
 	produce_output = /obj/item/reagent_containers/food/snacks/rogue/honey/spider
 	produce_amount = BEESPIDER_HONEY_PER_PRODUCE
 
+/datum/livestock_profile/fox
+	specialist_trait = TRAIT_FURRIER
+	specialist_slaughter_bonus = list(/obj/item/natural/fur/fox = FOX_SPECIALIST_FUR_CHANCE)
+	young_per_birth = FOX_KITS_PER_BIRTH
+	max_food_unit = FOX_MAX_FOOD_UNIT
+	max_population = FOX_MAX_POPULATION
+	max_herd_size = FOX_MAX_HERD_SIZE
+	herd_word = "skulk"
+	female_default_task = /datum/livestock_task/fatten
+	male_default_task = /datum/livestock_task/fatten
+	tasks = list(
+		/datum/livestock_task/grow = list(FOX_GROW_FOOD, FOX_GROW_TIME),
+		/datum/livestock_task/reproduce = list(FOX_REPRODUCE_FOOD, FOX_REPRODUCE_TIME),
+		/datum/livestock_task/fatten = list(FOX_FATTEN_FOOD, FOX_FATTEN_TIME),
+		/datum/livestock_task/idle = list(FOX_IDLE_FOOD, FOX_IDLE_TIME),
+	)
+	fattened_butcher_bonus = list(
+		/obj/item/natural/fur/fox = FOX_FATTENED_BONUS_FUR,
+		/obj/item/reagent_containers/food/snacks/rogue/meat/steak = FOX_FATTENED_BONUS_STEAK,
+		/obj/item/alch/sinew = FOX_FATTENED_BONUS_SINEW,
+		/obj/item/alch/viscera = FOX_FATTENED_BONUS_VISCERA,
+	)
+
 /datum/livestock_profile/cabbit
 	specialist_trait = TRAIT_WARRENER
 	young_per_birth = CABBIT_KITS_PER_BIRTH

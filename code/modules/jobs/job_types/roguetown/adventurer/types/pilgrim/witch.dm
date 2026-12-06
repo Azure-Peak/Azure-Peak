@@ -308,6 +308,9 @@
 	melee_damage_upper = 5
 
 /mob/living/simple_animal/hostile/retaliate/rogue/fox/witch_shifted
+	becomes_livestock = FALSE
+	tame_chance = 0
+	bonus_tame_chance = 0
 	name = "lesser vernard"
 	desc = "A smaller, runtier variant of the sneaky vernards that skulk the woods nearby. Rarely seen around these parts, and doesn't look nearly as dangerous as its larger counterparts. This one has a peculiar intelligence in its yellow eyes..."
 	defprob = 90

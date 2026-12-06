@@ -286,8 +286,19 @@
 	eats_carcasses = TRUE
 	carcass = /mob/living/simple_animal/hostile/retaliate/rogue/spider/tame::butcher_results
 
+/datum/book_entry/husbandry/animal/fox
+	name = "Venards"
+	description = "Venards take a while to reproduce and are not very efficient at producing meat. They are also carnivore. However, they are a source of reproducible fur."
+	book_priority = 72
+	females = list(/mob/living/simple_animal/hostile/retaliate/rogue/fox/tame)
+	males = list(/mob/living/simple_animal/hostile/retaliate/rogue/fox/tame/male)
+	young = list(/mob/living/simple_animal/hostile/retaliate/rogue/fox/tame/kit)
+	diet = /mob/living/simple_animal/hostile/retaliate/rogue/fox/tame::food_type
+	carcass = /mob/living/simple_animal/hostile/retaliate/rogue/fox/tame::butcher_results
+
 /datum/book_entry/husbandry/animal/cabbit
 	name = "Cabbits"
+	description = "Cabbits reproduce very very quickly and produce meat and fur, with rabbit meat counting separately from other meat. Pen-raised cabbits do not produce fur or cabbit's feet all the time, and a specialist can increase the chance of valuable produce considerably. They are grazing animals and quite profitable."
 	book_priority = 73
 	females = list(/mob/living/simple_animal/hostile/retaliate/rogue/mudcrab/cabbit/tame)
 	males = list(/mob/living/simple_animal/hostile/retaliate/rogue/mudcrab/cabbit/tame/male)

@@ -131,6 +131,20 @@
 					/mob/living/simple_animal/hostile/retaliate/rogue/mudcrab/cabbit/tame/male,
 				)
 
+/datum/supply_pack/rogue/livestock/fox
+	name = "Venard Vixen"
+	cost = 70
+	contains = list(
+					/mob/living/simple_animal/hostile/retaliate/rogue/fox/tame,
+				)
+
+/datum/supply_pack/rogue/livestock/fox_male
+	name = "Venard Tod"
+	cost = 65
+	contains = list(
+					/mob/living/simple_animal/hostile/retaliate/rogue/fox/tame/male,
+				)
+
 /datum/supply_pack/rogue/livestock/queen_bee
 	name = "Queen Bee"
 	cost = 80
