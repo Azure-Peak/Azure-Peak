@@ -173,7 +173,7 @@
 #define MARKET_DAY_GRACE_DAYS 1
 
 // Price multiplier based on market condition
-#define MARKET_MULT_GLUT 25
+#define MARKET_MULT_GLUT 40
 #define MARKET_MULT_OVERSTOCKED 50
 #define MARKET_MULT_ABUNDANT 65
 #define MARKET_MULT_PLENTIFUL 80
