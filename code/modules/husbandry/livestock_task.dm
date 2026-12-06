@@ -82,7 +82,7 @@ GLOBAL_LIST_INIT(livestock_tasks, init_subtypes_w_path_keys(/datum/livestock_tas
 
 /datum/livestock_task/reproduce
 	name = "Breed"
-	label_color = "#ff9ecb"
+	label_color = "#9fe6b8"
 	females_only = TRUE
 	active_text = "a breeder"
 	active_text_herd = "breeders"
