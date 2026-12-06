@@ -48,5 +48,7 @@
 	. = ..()
 	if(!succeeded)
 		controller.clear_blackboard_key(target_key)
+		if(HAS_TRAIT(controller.pawn, TRAIT_DOMESTIC_ANIMAL))
+			controller.modify_cooldown(GET_AI_BEHAVIOR(/datum/ai_behavior/find_and_set/in_list), world.time + LIVESTOCK_FOOD_GIVE_UP_TIME)
 
 

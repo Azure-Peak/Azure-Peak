@@ -87,7 +87,12 @@ GLOBAL_LIST_INIT(find_and_set_interested_atoms, typecacheof(list(/obj/item, /mob
 	var/obj/item/item = checking
 	if(istype(item) && item.refused_as_feed())
 		return FALSE
-	return TRUE
+	return can_see(pawn, checking, vision_range)
+
+/datum/ai_behavior/find_and_set/in_list/proc/can_get_to(atom/movable/pawn, atom/thing)
+	if(thing.Adjacent(pawn))
+		return TRUE
+	return length(get_path_to(pawn, thing, TYPE_PROC_REF(/turf, Heuristic_cardinal_3d), LIVESTOCK_FOOD_PATH_DISTANCE, LIVESTOCK_FOOD_PATH_DISTANCE, 1, adjacent = TYPE_PROC_REF(/turf, reachableTurftest3d)))
 
 /datum/ai_behavior/find_and_set/in_list/search_tactic(datum/ai_controller/controller, locate_paths, search_range)
 	var/list/found = typecache_filter_list(oview(search_range, controller.pawn), locate_paths)
@@ -98,8 +103,14 @@ GLOBAL_LIST_INIT(find_and_set_interested_atoms, typecacheof(list(/obj/item, /mob
 		for(var/atom/thing as anything in found)
 			if(controller.leash_blocks(thing))
 				found -= thing
-	if(length(found))
+	if(!length(found))
+		return null
+	if(!HAS_TRAIT(controller.pawn, TRAIT_DOMESTIC_ANIMAL))
 		return pick(found)
+	for(var/i in 1 to min(length(found), LIVESTOCK_FOOD_PATH_TRIES))
+		var/atom/thing = pick_n_take(found)
+		if(can_get_to(controller.pawn, thing))
+			return thing
 
 /datum/ai_behavior/find_and_set/in_list/saiga
 	vision_range = 12
