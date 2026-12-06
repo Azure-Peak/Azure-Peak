@@ -39,6 +39,8 @@
 	. += span_info("I can keep [LIVESTOCK_BRAND_MAX_HERDS] herds under my brand. A herdsman can keep up to [LIVESTOCK_BRAND_MAX_HERDS_HERDSMAN].")
 	. += span_info("An animal that have another person's brand must trust me (By petting them) before it can be branded.")
 	. += span_info("Taming animal automatically applies your brand to them.")
+	. += span_info("Use it in hand to see what general area your branded animals are, and to give up your brand on them.")
+	. += span_info("Giving them up will result in them dying if not claimed within [DisplayTimeText(LIVESTOCK_ABANDONED_LIFETIME)].")
 
 /obj/item/branding_iron/examine(mob/user)
 	. = ..()
@@ -47,7 +49,26 @@
 	var/mob/living/carbon/human/brander = user
 	if(istype(brander))
 		var/datum/livestock_brand/my_brand = brander.get_livestock_brand()
-		. += span_info("[my_brand.herds] out of [my_brand.max_herds] herds bear my brand.")
+		. += span_info("[length(my_brand.herds)] out of [my_brand.max_herds] herds bear my brand.")
+
+/obj/item/branding_iron/attack_self(mob/living/carbon/human/user)
+	. = ..()
+	if(!istype(user))
+		return
+	var/datum/livestock_brand/my_brand = user.get_livestock_brand()
+	if(!length(my_brand.herds))
+		to_chat(user, span_warning("No animals bear my brand."))
+		return
+	var/list/choices = list()
+	for(var/datum/component/domestic_animal/domestic as anything in my_brand.herds)
+		var/atom/animal = domestic.parent
+		choices["[length(choices) + 1]. [animal.name], [get_area_name(animal)]"] = domestic
+	var/choice = tgui_input_list(user, "Give up my brand on which animals?", "My Brand", choices)
+	var/datum/component/domestic_animal/chosen = choices[choice]
+	if(!chosen || QDELETED(chosen) || chosen.brand != my_brand || !user.is_holding(src))
+		return
+	chosen.abandon()
+	to_chat(user, span_notice("I give up my brand on \the [chosen.parent]. [length(my_brand.herds)] out of [my_brand.max_herds] herds."))
 
 /obj/item/branding_iron/pre_attack(atom/target, mob/living/user, params)
 	var/obj/machinery/light/rogue/fire = target
@@ -88,4 +109,4 @@
 		return
 	domestic.set_brand(my_brand)
 	playsound(animal, 'sound/items/firesnuff.ogg', 60, TRUE)
-	to_chat(user, span_notice("\The [animal] [domestic.count > 1 ? "bear" : "bears"] my brand now. [my_brand.herds] out of [my_brand.max_herds] herds."))
+	to_chat(user, span_notice("\The [animal] [domestic.count > 1 ? "bear" : "bears"] my brand now. [length(my_brand.herds)] out of [my_brand.max_herds] herds."))

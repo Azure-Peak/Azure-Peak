@@ -55,6 +55,7 @@ GLOBAL_VAR_INIT(branded_livestock_herds, 0)
 	var/tended_at = 0
 	var/tended_by_specialist = FALSE
 	var/datum/livestock_brand/brand
+	var/abandon_timer
 	var/local_stock = FALSE
 
 /datum/component/domestic_animal/Initialize(profile_type, herd_size = 1)
@@ -433,14 +434,29 @@ GLOBAL_VAR_INIT(branded_livestock_herds, 0)
 /datum/component/domestic_animal/proc/set_brand(datum/livestock_brand/new_brand)
 	if(brand == new_brand)
 		return
+	if(abandon_timer)
+		deltimer(abandon_timer)
+		abandon_timer = null
 	if(brand)
-		brand.herds--
+		brand.herds -= src
 		GLOB.branded_livestock_herds--
 	brand = new_brand
 	if(brand)
-		brand.herds++
+		brand.herds += src
 		GLOB.branded_livestock_herds++
 	next_breed_check = 0
+
+/datum/component/domestic_animal/proc/abandon()
+	set_brand(null)
+	abandon_timer = addtimer(CALLBACK(src, PROC_REF(die_abandoned)), LIVESTOCK_ABANDONED_LIFETIME, TIMER_STOPPABLE)
+
+/datum/component/domestic_animal/proc/die_abandoned()
+	abandon_timer = null
+	if(brand)
+		return
+	var/mob/living/simple_animal/pawn = parent
+	pawn.visible_message(span_warning("\The [pawn] [count > 1 ? "die" : "dies"], abandoned."))
+	pawn.death()
 
 /datum/component/domestic_animal/proc/sale_blocker()
 	var/mob/living/simple_animal/pawn = parent
@@ -1048,7 +1064,7 @@ GLOBAL_VAR_INIT(branded_livestock_herds, 0)
 		var/mob/living/simple_animal/pawn = parent
 		return "[theyre()] unbranded. [pawn.p_they(TRUE, count > 1 ? PLURAL : null)] will not breed."
 	if(istype(user) && user.livestock_brand == brand)
-		return "[they_verb("bear")] my brand. [brand.herds] out of [brand.max_herds]."
+		return "[they_verb("bear")] my brand. [length(brand.herds)] out of [brand.max_herds]."
 	return "[they_verb("bear")] [brand.name]'s brand."
 
 /datum/component/domestic_animal/proc/on_examine(datum/source, mob/user, list/examine_list)
