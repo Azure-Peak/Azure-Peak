@@ -633,7 +633,8 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	var/list/options = available_active_tasks()
 	var/can_gather = length(gatherable_nearby())
 	var/datum/livestock_task/reproduce/breed = breed_task()
-	if(!length(options) && !can_gather && !breed)
+	var/can_separate = count > 1 && !pawn.stat
+	if(!length(options) && !can_gather && !breed && !can_separate)
 		return FALSE
 	var/list/choices = list()
 	for(var/datum/livestock_task/task as anything in options)
@@ -642,12 +643,17 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	if(breed)
 		choices[breed_choice] = breed.menu_image(src)
 	if(can_gather)
-		choices["Gather"] = image(icon = pawn.icon, icon_state = pawn.icon_living)
+		choices["Gather"] = herd_menu_image("Gather")
+	if(can_separate)
+		choices["Separate"] = herd_menu_image("Separate")
 	var/choice = show_radial_menu(user, parent, choices, require_near = TRUE, tooltips = TRUE)
 	if(!choice || QDELETED(parent))
 		return TRUE
 	if(choice == "Gather")
 		gather(user)
+		return TRUE
+	if(choice == "Separate")
+		separate(user)
 		return TRUE
 	if(breed && choice == breed_choice)
 		breeding = !breeding
@@ -748,7 +754,28 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 		absorb(other)
 		gathered = TRUE
 	if(gathered)
+		playsound(pawn, "plantcross", 60, TRUE)
 		user.visible_message(span_notice("[user] gathers the animals into \the [pawn]."), span_notice("I gather the animals into \the [pawn]."))
+
+/datum/component/domestic_animal/proc/herd_menu_image(label)
+	var/mob/living/simple_animal/pawn = parent
+	var/image/menu_image = image(icon = pawn.icon, icon_state = pawn.icon_living)
+	menu_image.maptext = MAPTEXT("<span style='text-align: center; -dm-text-outline: 1px black'>[label]</span>")
+	menu_image.maptext_width = 96
+	menu_image.maptext_x = -32
+	menu_image.maptext_y = -12
+	return menu_image
+
+/datum/component/domestic_animal/proc/separate(mob/user)
+	var/mob/living/simple_animal/pawn = parent
+	if(count <= 1 || pawn.stat)
+		return
+	var/mob/living/simple_animal/single = split_one()
+	if(!single)
+		return
+	single.inherit_friends(pawn)
+	playsound(pawn, "plantcross", 60, TRUE)
+	user.visible_message(span_notice("[user] separates \a [single.name] from \the [pawn]."), span_notice("I separate \a [single.name] from \the [pawn]."))
 
 /datum/component/domestic_animal/proc/absorb(datum/component/domestic_animal/other)
 	var/mob/living/simple_animal/pawn = parent
