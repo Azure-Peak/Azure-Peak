@@ -689,8 +689,12 @@ GLOBAL_VAR_INIT(branded_livestock_herds, 0)
 	if(!length(options) && !can_gather && !breed && !can_separate)
 		return FALSE
 	var/list/choices = list()
+	var/list/task_choices = list()
 	for(var/datum/livestock_task/task as anything in options)
-		choices[task.name] = label_menu_image(task.menu_image(src), task.name, task.label_color)
+		var/stopping = task.type == active_task
+		var/task_choice = stopping ? "No [task.name]" : task.name
+		task_choices[task_choice] = task
+		choices[task_choice] = label_menu_image(task.menu_image(src), task_choice, stopping ? "#ff6b6b" : task.label_color)
 	var/breed_choice = breeding ? "Stop Breeding" : "Breed"
 	if(breed)
 		choices[breed_choice] = label_menu_image(breed.menu_image(src), breeding ? "No Breed" : breed_choice, breeding ? "#ff6b6b" : breed.label_color)
@@ -712,12 +716,12 @@ GLOBAL_VAR_INIT(branded_livestock_herds, 0)
 		next_breed_check = 0
 		to_chat(user, span_notice("\The [parent] will [breeding ? "now" : "no longer"] breed."))
 		return TRUE
-	for(var/datum/livestock_task/task as anything in options)
-		if(task.name != choice)
-			continue
-		set_active_task(task.type)
-		to_chat(user, span_notice("\The [parent] [count > 1 ? "are" : "is"] now [count > 1 ? task.active_text_herd : task.active_text]."))
-		break
+	var/datum/livestock_task/chosen = task_choices[choice]
+	if(!chosen)
+		return TRUE
+	var/stopping = chosen.type == active_task
+	set_active_task(stopping ? null : chosen.type)
+	to_chat(user, span_notice("\The [parent] [count > 1 ? "are" : "is"] [stopping ? "no longer" : "now"] [count > 1 ? chosen.active_text_herd : chosen.active_text]."))
 	return TRUE
 
 /datum/component/domestic_animal/proc/theyre()
