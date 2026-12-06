@@ -1,5 +1,6 @@
 //Subtype of wolf, but non-hostile until attacked instead of default hostile.
 /mob/living/simple_animal/hostile/retaliate/rogue/fox
+	mob_size = MOB_SIZE_SMALL
 	attack_aim = MOB_AIM_LOW
 	icon = 'icons/roguetown/mob/monster/fox.dmi'
 	name = "venard"

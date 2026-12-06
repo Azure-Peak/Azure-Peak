@@ -348,12 +348,11 @@
 		if(stun_time && !target.Stun(stun_time))
 			stun_time = 0
 		if(stun_time)
-			target.balloon_alert_to_viewers("<font color='#ffbfbf'>STUNNED ([stun_time / 10]s)</font>")
+			target.apply_status_effect(/datum/status_effect/debuff/vulnerable, KICK_VULNERABLE_ANIMAL)
 		if(stun_time && target_collateral_mob)
 			if(target_collateral_mob.mob_size <= target.mob_size)
 				if(isanimal(target_collateral_mob))
-					if(target_collateral_mob.Stun(KICK_STUN_ANIMAL_COLLATERAL))
-						target_collateral_mob.balloon_alert_to_viewers("<font color='#ffbfbf'>STUNNED ([KICK_STUN_ANIMAL_COLLATERAL / 10]s)</font>")
+					target_collateral_mob.Stun(KICK_STUN_ANIMAL_COLLATERAL)
 				else
 					target_collateral_mob.Knockdown(SHOVE_KNOCKDOWN_COLLATERAL)
 			target.visible_message(span_danger("[user.name] kicks [target.name] into [target_collateral_mob.name]!"),
@@ -381,8 +380,6 @@
 /mob/living/simple_animal/proc/kick_stun_time()
 	if(mob_size > KICK_STUN_MAX_SIZE)
 		return 0
-	if(mob_size <= MOB_SIZE_SMALL)
-		return KICK_STUN_ANIMAL_SMALL
 	return KICK_STUN_ANIMAL
 
 /mob/living/simple_animal/proc/get_size_name()

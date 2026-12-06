@@ -1,4 +1,5 @@
 /mob/living/simple_animal/hostile/retaliate/rogue/elemental/colossus
+	mob_size = MOB_SIZE_MASSIVE
 	anatomy_type = /datum/anatomy/construct/apex
 	icon = 'icons/mob/summonable/64x64.dmi'
 	name = "earthen colossus"
