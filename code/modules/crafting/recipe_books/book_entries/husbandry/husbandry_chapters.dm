@@ -38,6 +38,9 @@
 		<p>Most animals will seek out loose food on the ground while hungry, and certain one will even eat unattended, non player corpses! Other animals can graze, which means they can eat tall grass and shorten them.</p>
 		<p>Grass will regrow after a period of time and you can also harvest them with sickle or scythe to create hay, which can be used to feed grazing animals.</p>
 
+		<h3>Manure</h3>
+		<p>Animals that can manure will produce one every [LIVESTOCK_FEED_PER_MANURE] handful of feeds. Herds produce more manure proportionally.</p>
+
 		<h3>Reproduction</h3>
 		<p>Animals, if indoor, will only reproduce if they are on top of dirt, mud, or hay bedding.</p>
 
