@@ -445,7 +445,7 @@ SUBSYSTEM_DEF(questpool)
 	log_event("generate", "hoard-recovery [is_commission ? "commission" : "request"] in-hand for [TR.region_name] (faction [Q.faction_id], hoard [TR.banditry_hoard])")
 	return Q
 
-/datum/controller/subsystem/questpool/proc/issue_towner_quest(type, mob/living/carbon/human/poster, posting_tier = TOWNER_POSTING_TIER_MEDIUM, to_hand = FALSE, loadout_variety = null)
+/datum/controller/subsystem/questpool/proc/issue_towner_quest(type, mob/living/carbon/human/poster, posting_tier = TOWNER_POSTING_TIER_MEDIUM, to_hand = FALSE, loadout_variety = null, datum/threat_region/TR = null)
 	if(!type || !poster)
 		return null
 	var/datum/quest/kill/recovery/towner/TQ = create_issued_quest(type, QUEST_SOURCE_TOWNER, poster)
@@ -456,7 +456,7 @@ SUBSYSTEM_DEF(questpool)
 	TQ.loadout_variety = loadout_variety
 	TQ.quest_difficulty = get_towner_tier_term(posting_tier, "difficulty") || QUEST_DIFFICULTY_EASY
 	TQ.required_fellowship_size = get_towner_tier_term(posting_tier, "fellowship") || 0
-	if(!place_quest(TQ, null))
+	if(!place_quest(TQ, TR))
 		return null
 	if(to_hand)
 		TQ.bind_new_scroll(poster)

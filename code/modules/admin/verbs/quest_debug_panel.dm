@@ -232,7 +232,7 @@ GLOBAL_LIST_INIT(quest_debug_unissuable_types, list(
 		var/tier = params["tier"]
 		if(!(tier in GLOB.towner_posting_tiers))
 			tier = TOWNER_POSTING_TIER_MEDIUM
-		Q = SSquestpool.issue_towner_quest(qtype, H, tier, in_hand)
+		Q = SSquestpool.issue_towner_quest(qtype, H, tier, in_hand, null, TR)
 	else if(qtype == QUEST_HOARD_RECOVERY)
 		if(!TR)
 			to_chat(user, span_warning("Pick a region for a Hoard Recovery."))

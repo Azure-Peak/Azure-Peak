@@ -87,6 +87,14 @@
 #define TOWNER_FLAT_BONUS_HARD 100
 #define TOWNER_FLAT_BONUS_PERILOUS 250
 
+// Goods multiplier on a towner haul, by the region the contract lands in.
+#define TOWNER_HAUL_MULT_GROVE 0.85
+#define TOWNER_HAUL_MULT_COAST 1.2
+#define TOWNER_HAUL_MULT_TERRORBOG 1.3
+#define TOWNER_HAUL_MULT_DECAP 1.3
+#define TOWNER_HAUL_MULT_UNDERDARK 1.3
+#define TOWNER_MAX_REGION_TP_MULT 1.3
+
 #define QUEST_POOL_KILL "kill"
 #define QUEST_POOL_EVERGREEN "evergreen"
 

@@ -276,8 +276,7 @@ const difficultyPinClass = (difficulty: string) => {
 export const ContractLedger = () => {
   const { data } = useBackend<ContractLedgerData>();
   const [mode, setMode] = useState<LedgerMode>({ kind: 'contracts' });
-  const [activeRegion, setActiveRegion] = useState<string>(ALL_REGIONS);
-  const [activeDifficulty, setActiveDifficulty] =
+  const [activeRegion, setActiveRegion] = useState<string>(ALL_REGIONS);  const [activeDifficulty, setActiveDifficulty] =
     useState<string>(ALL_DIFFICULTIES);
 
   const dynamicRoles =

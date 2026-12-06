@@ -232,6 +232,7 @@
 	data["bonus_pay_full_mult"] = COMMISSION_BONUS_PAY_MULT
 	data["directives_per_day"] = COMMISSION_REQUESTS_PER_DAY
 	data["towner_postings"] = build_towner_posting_listing(user)
+	data["towner_regions"] = build_towner_region_listing()
 	data["towner_crown_cost_mult"] = TOWNER_POSTING_CROWN_COST_MULT
 	data["towner_company_cost_mult"] = TOWNER_POSTING_COMPANY_COST_MULT
 	data["towner_max_postings"] = TOWNER_MAX_ACTIVE_POSTINGS

@@ -13,10 +13,6 @@
 		/datum/advclass/guildsman/blacksmith,
 		/datum/advclass/masterblacksmith,
 	)
-	eligible_regions = list(
-		THREAT_REGION_AZUREAN_COAST,
-		THREAT_REGION_UNDERDARK,
-	)
 	tier_tp_budgets = list(
 		TOWNER_POSTING_TIER_MEDIUM = TOWNER_OREVEIN_TP_BUDGET_MEDIUM,
 		TOWNER_POSTING_TIER_HARD = TOWNER_OREVEIN_TP_BUDGET_HARD,

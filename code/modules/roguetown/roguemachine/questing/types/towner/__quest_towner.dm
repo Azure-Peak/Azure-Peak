@@ -18,6 +18,17 @@ GLOBAL_LIST_INIT(towner_posting_tiers, list(
 		if(get_towner_prototype(qtype))
 			.[qtype] = GLOB.quest_prototypes[qtype]
 
+GLOBAL_LIST_INIT(towner_region_haul_mults, list(
+	THREAT_REGION_AZURE_GROVE = TOWNER_HAUL_MULT_GROVE,
+	THREAT_REGION_AZUREAN_COAST = TOWNER_HAUL_MULT_COAST,
+	THREAT_REGION_TERRORBOG = TOWNER_HAUL_MULT_TERRORBOG,
+	THREAT_REGION_MOUNT_DECAP = TOWNER_HAUL_MULT_DECAP,
+	THREAT_REGION_UNDERDARK = TOWNER_HAUL_MULT_UNDERDARK,
+))
+
+/proc/get_towner_region_haul_mult(region_name)
+	return GLOB.towner_region_haul_mults[region_name] || 1
+
 /datum/quest/kill/recovery/towner
 	abstract_type = /datum/quest/kill/recovery/towner
 	chronicle_order = QUEST_CHRONICLE_ORDER_TOWNER
@@ -28,7 +39,7 @@ GLOBAL_LIST_INIT(towner_posting_tiers, list(
 	levy_exempt = TRUE
 	guild_cut_rate = 0
 	reward_bonus_mult = TOWNER_REWARD_MULT
-	max_region_tp_mult = null
+	max_region_tp_mult = TOWNER_MAX_REGION_TP_MULT
 	charges_deposit = FALSE
 	lapses = FALSE
 	takes_destination = FALSE
@@ -47,7 +58,13 @@ GLOBAL_LIST_INIT(towner_posting_tiers, list(
 		"The crate is magickally sealed. Only you can open it.",
 		"You don't need to travel along. The holder will bring the package to you or send it by HERMES to be opened at your leisure.",
 	)
-	eligible_regions = list()
+	eligible_regions = list(
+		THREAT_REGION_AZURE_GROVE,
+		THREAT_REGION_AZUREAN_COAST,
+		THREAT_REGION_TERRORBOG,
+		THREAT_REGION_MOUNT_DECAP,
+		THREAT_REGION_UNDERDARK,
+	)
 	var/list/postable_advclasses = list()
 	var/list/tier_tp_budgets = list(
 		TOWNER_POSTING_TIER_MEDIUM = TOWNER_CARAVAN_TP_BUDGET_MEDIUM,
@@ -56,6 +73,7 @@ GLOBAL_LIST_INIT(towner_posting_tiers, list(
 	)
 	var/list/varieties = list()
 	var/list/bundle_pools = list()
+	var/haul_mult = 1
 
 /datum/quest/kill/recovery/towner/get_base_reward()
 	return TOWNER_REWARD_BASE
@@ -108,9 +126,17 @@ GLOBAL_LIST_INIT(towner_posting_tiers, list(
 	if(!length(spec))
 		return bundle
 	for(var/list/entry in spec)
-		if(entry["prob"] != null && !prob(entry["prob"]))
-			continue
+		var/entry_mult = entry["no_scale"] ? 1 : haul_mult
+		var/entry_prob = entry["prob"]
 		var/count = rand(entry["min"], entry["max"])
+		if(entry_prob != null)
+			if(!prob(entry_prob * entry_mult))
+				continue
+		else
+			var/scaled = count * entry_mult
+			count = FLOOR(scaled, 1)
+			if(prob((scaled - count) * 100))
+				count++
 		if(count <= 0)
 			continue
 		var/pool = entry["pool"]
@@ -158,6 +184,7 @@ GLOBAL_LIST_INIT(towner_posting_tiers, list(
 	to_chat(user, span_warning("The [sealed_noun] is magickally sealed. Only [quest_giver_name] can open it."))
 
 /datum/quest/kill/recovery/towner/spawn_recovery_parcel(obj/effect/landmark/quest_spawner/landmark)
+	haul_mult = get_towner_region_haul_mult(landmark.region)
 	var/obj/item/parcel/towner_caravan/recovered = spawn_parcel(landmark, /obj/item/parcel/towner_caravan, build_bundle(), get_parcel_name(), get_parcel_desc())
 	if(!recovered)
 		return
