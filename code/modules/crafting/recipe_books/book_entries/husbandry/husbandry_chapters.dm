@@ -129,7 +129,6 @@
 	rows["Male"] = names_of(males)
 	rows["Young"] = names_of(young)
 	rows["Maximum herd size"] = profile.max_herd_size
-	rows["Population limit"] = profile.max_population
 	rows["Feed capacity"] = "[profile.max_food_unit] handfuls"
 	var/list/eats = list()
 	for(var/path in diet)

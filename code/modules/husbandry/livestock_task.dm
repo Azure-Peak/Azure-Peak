@@ -63,12 +63,14 @@ GLOBAL_LIST_INIT(livestock_tasks, init_subtypes_w_path_keys(/datum/livestock_tas
 /datum/livestock_task/grow/complete(datum/component/domestic_animal/animal)
 	var/mob/living/simple_animal/pawn = animal.parent
 	var/herd_size = animal.count
+	var/datum/livestock_brand/brand = animal.brand
 	var/mob/living/simple_animal/adult = pawn.grow_up()
 	if(!adult)
 		return FALSE
 	var/datum/component/domestic_animal/grown = adult.GetComponent(/datum/component/domestic_animal)
 	if(!grown)
 		return TRUE
+	grown.set_brand(brand)
 	for(var/i in 2 to herd_size)
 		var/mob/living/simple_animal/sibling = new adult.type(adult.loc)
 		sibling.gender = adult.gender
@@ -77,6 +79,7 @@ GLOBAL_LIST_INIT(livestock_tasks, init_subtypes_w_path_keys(/datum/livestock_tas
 		var/datum/component/domestic_animal/sibling_animal = sibling.GetComponent(/datum/component/domestic_animal)
 		if(sibling_animal)
 			sibling_animal.tried_joining = TRUE
+			sibling_animal.set_brand(brand)
 			grown.absorb(sibling_animal)
 	return TRUE
 
@@ -106,16 +109,21 @@ GLOBAL_LIST_INIT(livestock_tasks, init_subtypes_w_path_keys(/datum/livestock_tas
 
 /datum/livestock_task/reproduce/complete(datum/component/domestic_animal/animal)
 	var/mob/living/simple_animal/pawn = animal.parent
-	var/room = animal.profile.max_population - GLOB.livestock_counts[animal.profile.population_type]
-	var/young = animal.breed_counts * animal.profile.young_per_birth
-	for(var/i in 1 to min(young, room))
-		pawn.give_birth()
+	for(var/i in 1 to animal.breed_counts * animal.profile.young_per_birth)
+		var/mob/living/simple_animal/child = pawn.give_birth()
+		var/datum/component/domestic_animal/child_animal = child?.GetComponent(/datum/component/domestic_animal)
+		child_animal?.set_brand(animal.brand)
 	return TRUE
 
 /datum/livestock_task/reproduce/blocked_text(datum/component/domestic_animal/animal)
 	var/mob/living/simple_animal/pawn = animal.parent
+	if(!animal.brand)
+		var/herd_gender = animal.count > 1 ? PLURAL : null
+		return "[pawn.p_they(FALSE, herd_gender)] [pawn.p_are(herd_gender)] unbranded"
+	if(animal.brand.is_full())
+		return "[animal.brand.name]'s brand is used on too many herds"
 	if(animal.population_full())
-		return "there are too many of [animal.their()] kind"
+		return "there are too many branded herds"
 	if(!has_bedding(animal))
 		return "there is no hay or dirt underfoot"
 	return pawn.breeding_blocker()

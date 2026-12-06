@@ -2,7 +2,6 @@ GLOBAL_LIST_INIT(livestock_profiles, init_subtypes_w_path_keys(/datum/livestock_
 
 /datum/livestock_profile
 	var/max_food_unit = 1
-	var/max_population = 20
 	var/population_type
 	var/max_herd_size = 1
 	var/list/herd_offsets = LIVESTOCK_HERD_OFFSETS
@@ -28,7 +27,6 @@ GLOBAL_LIST_INIT(livestock_profiles, init_subtypes_w_path_keys(/datum/livestock_
 
 /datum/livestock_profile/cattle
 	max_food_unit = CATTLE_MAX_FOOD_UNIT
-	max_population = CATTLE_MAX_POPULATION
 	population_type = /datum/livestock_profile/cattle
 	specialist_trait = TRAIT_COWHERD
 	specialist_produce_bonus = CATTLE_SPECIALIST_BONUS_MILK
@@ -68,7 +66,6 @@ GLOBAL_LIST_INIT(livestock_profiles, init_subtypes_w_path_keys(/datum/livestock_
 /datum/livestock_profile/goat
 	specialist_trait = TRAIT_SHEPHERD
 	max_food_unit = GOAT_MAX_FOOD_UNIT
-	max_population = GOAT_MAX_POPULATION
 	max_herd_size = GOAT_MAX_HERD_SIZE
 	grazes = TRUE
 	female_default_task = /datum/livestock_task/produce/shear
@@ -93,7 +90,6 @@ GLOBAL_LIST_INIT(livestock_profiles, init_subtypes_w_path_keys(/datum/livestock_
 /datum/livestock_profile/swine
 	specialist_trait = TRAIT_SWINEHERD
 	max_food_unit = SWINE_MAX_FOOD_UNIT
-	max_population = SWINE_MAX_POPULATION
 	max_herd_size = SWINE_MAX_HERD_SIZE
 	female_default_task = /datum/livestock_task/fatten
 	male_default_task = /datum/livestock_task/fatten
@@ -115,7 +111,6 @@ GLOBAL_LIST_INIT(livestock_profiles, init_subtypes_w_path_keys(/datum/livestock_
 /datum/livestock_profile/chicken
 	specialist_trait = TRAIT_POULTER
 	max_food_unit = CHICKEN_MAX_FOOD_UNIT
-	max_population = CHICKEN_MAX_POPULATION
 	max_herd_size = CHICKEN_MAX_HERD_SIZE
 	herd_offsets = CHICKEN_HERD_OFFSETS
 	herd_word = "flock"
@@ -137,7 +132,6 @@ GLOBAL_LIST_INIT(livestock_profiles, init_subtypes_w_path_keys(/datum/livestock_
 
 /datum/livestock_profile/saiga
 	max_food_unit = SAIGA_MAX_FOOD_UNIT
-	max_population = SAIGA_MAX_POPULATION
 	max_herd_size = SAIGA_MAX_HERD_SIZE
 	grazes = TRUE
 	female_default_task = /datum/livestock_task/fatten
@@ -154,7 +148,6 @@ GLOBAL_LIST_INIT(livestock_profiles, init_subtypes_w_path_keys(/datum/livestock_
 
 /datum/livestock_profile/fogbeast
 	max_food_unit = FOGBEAST_MAX_FOOD_UNIT
-	max_population = FOGBEAST_MAX_POPULATION
 	max_herd_size = FOGBEAST_MAX_HERD_SIZE
 	grazes = TRUE
 	female_default_task = /datum/livestock_task/fatten
@@ -173,7 +166,6 @@ GLOBAL_LIST_INIT(livestock_profiles, init_subtypes_w_path_keys(/datum/livestock_
 	specialist_trait = TRAIT_SPIDERWARD
 	specialist_produce_bonus = BEESPIDER_SPECIALIST_BONUS_HONEY
 	max_food_unit = BEESPIDER_MAX_FOOD_UNIT
-	max_population = BEESPIDER_MAX_POPULATION
 	max_herd_size = BEESPIDER_MAX_HERD_SIZE
 	female_default_task = /datum/livestock_task/produce/honey
 	male_default_task = /datum/livestock_task/produce/honey
@@ -191,7 +183,6 @@ GLOBAL_LIST_INIT(livestock_profiles, init_subtypes_w_path_keys(/datum/livestock_
 	specialist_slaughter_bonus = list(/obj/item/natural/fur/fox = FOX_SPECIALIST_FUR_CHANCE)
 	young_per_birth = FOX_KITS_PER_BIRTH
 	max_food_unit = FOX_MAX_FOOD_UNIT
-	max_population = FOX_MAX_POPULATION
 	max_herd_size = FOX_MAX_HERD_SIZE
 	herd_word = "skulk"
 	female_default_task = /datum/livestock_task/fatten
@@ -217,7 +208,6 @@ GLOBAL_LIST_INIT(livestock_profiles, init_subtypes_w_path_keys(/datum/livestock_
 		/obj/item/reagent_containers/food/snacks/rogue/meat/rabbit = CABBIT_SPECIALIST_MEAT_CHANCE,
 	)
 	max_food_unit = CABBIT_MAX_FOOD_UNIT
-	max_population = CABBIT_MAX_POPULATION
 	max_herd_size = CABBIT_MAX_HERD_SIZE
 	herd_offsets = CABBIT_HERD_OFFSETS
 	herd_word = "colony"

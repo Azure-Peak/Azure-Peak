@@ -103,9 +103,14 @@
 #define HALTER_TIE_TIME (1 SECONDS)
 #define HALTER_ROPE_COLOR "#debd70"
 
+#define LIVESTOCK_BRAND_MAX_HERDS 10
+#define LIVESTOCK_BRAND_MAX_HERDS_HERDSMAN 15
+#define LIVESTOCK_MAX_BRANDED_HERDS 200
+#define LIVESTOCK_BRAND_TIME (3 SECONDS)
+#define LIVESTOCK_BRAND_HEAT_TIME (1 MINUTES)
+
 #define CATTLE_MAX_FOOD_UNIT 8
 #define CATTLE_MAX_HERD_SIZE 6
-#define CATTLE_MAX_POPULATION 20
 #define CATTLE_GROW_FOOD 6
 #define CATTLE_GROW_TIME (8 MINUTES)
 #define CATTLE_REPRODUCE_FOOD 3
@@ -128,7 +133,6 @@
 
 #define GOAT_MAX_FOOD_UNIT 6
 #define GOAT_MAX_HERD_SIZE 10
-#define GOAT_MAX_POPULATION 20
 #define GOAT_GROW_FOOD 4
 #define GOAT_GROW_TIME (5 MINUTES)
 #define GOAT_REPRODUCE_FOOD 2
@@ -148,7 +152,6 @@
 
 #define SWINE_MAX_FOOD_UNIT 10
 #define SWINE_MAX_HERD_SIZE 8
-#define SWINE_MAX_POPULATION 20
 #define SWINE_GROW_FOOD 5
 #define SWINE_GROW_TIME (5 MINUTES)
 #define SWINE_REPRODUCE_FOOD 2
@@ -167,7 +170,6 @@
 #define CHICKEN_MAX_FOOD_UNIT 3
 #define CHICKEN_MAX_HERD_SIZE 20
 #define CHICKEN_HERD_OFFSETS list(list(-11, 7), list(10, 5), list(1, 14), list(-14, -3), list(13, -4), list(-9, 19), list(11, 17), list(-3, 8), list(5, 23))
-#define CHICKEN_MAX_POPULATION 50
 #define CHICKEN_GROW_FOOD 2
 #define CHICKEN_GROW_TIME (3 MINUTES)
 #define CHICKEN_LAY_FOOD 1
@@ -186,7 +188,6 @@
 
 #define SAIGA_MAX_FOOD_UNIT 6
 #define SAIGA_MAX_HERD_SIZE 1
-#define SAIGA_MAX_POPULATION 20
 #define SAIGA_GROW_FOOD 6
 #define SAIGA_GROW_TIME (8 MINUTES)
 #define SAIGA_REPRODUCE_FOOD 3
@@ -198,7 +199,6 @@
 
 #define FOGBEAST_MAX_FOOD_UNIT 6
 #define FOGBEAST_MAX_HERD_SIZE 1
-#define FOGBEAST_MAX_POPULATION 20
 #define FOGBEAST_GROW_FOOD 6
 #define FOGBEAST_GROW_TIME (9 MINUTES)
 #define FOGBEAST_REPRODUCE_FOOD 3
@@ -210,7 +210,6 @@
 
 #define BEESPIDER_MAX_FOOD_UNIT 4
 #define BEESPIDER_MAX_HERD_SIZE 8
-#define BEESPIDER_MAX_POPULATION 20
 #define BEESPIDER_DIET list(/obj/item/reagent_containers/food/snacks/rogue/meat, /obj/item/reagent_containers/food/snacks/rogue/meat_rotten, /obj/item/organ, /obj/item/bodypart, /obj/item/alch/viscera, /obj/item/natural/worms)
 #define BEESPIDER_GROW_FOOD 2
 #define BEESPIDER_GROW_TIME (4 MINUTES)
@@ -227,7 +226,6 @@
 #define CABBIT_MAX_FOOD_UNIT 3
 #define CABBIT_MAX_HERD_SIZE 20
 #define CABBIT_HERD_OFFSETS CHICKEN_HERD_OFFSETS
-#define CABBIT_MAX_POPULATION 50
 #define CABBIT_DIET list(/obj/item/reagent_containers/food/snacks/grown/carrot, /obj/item/reagent_containers/food/snacks/grown/cabbage, /obj/item/reagent_containers/food/snacks/grown/apple, /obj/item/reagent_containers/food/snacks/grown/berries/rogue, /obj/item/natural/hay)
 #define CABBIT_GROW_FOOD 2
 #define CABBIT_GROW_TIME (3 MINUTES)
@@ -250,7 +248,6 @@
 
 #define FOX_MAX_FOOD_UNIT 4
 #define FOX_MAX_HERD_SIZE 6
-#define FOX_MAX_POPULATION 20
 #define FOX_DIET list(/obj/item/reagent_containers/food/snacks/rogue/meat, /obj/item/reagent_containers/food/snacks/rogue/meat_rotten, /obj/item/reagent_containers/food/snacks/rogue/egg, /obj/item/organ, /obj/item/alch/viscera)
 #define FOX_GROW_FOOD 4
 #define FOX_GROW_TIME (6 MINUTES)

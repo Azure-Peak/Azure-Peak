@@ -1,4 +1,4 @@
-GLOBAL_LIST_EMPTY(livestock_counts)
+GLOBAL_VAR_INIT(branded_livestock_herds, 0)
 
 /// Component for storing variables important to a domestic animal, such as livestock profile, food units, and tasks
 /datum/component/domestic_animal
@@ -53,6 +53,7 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	var/fattened_cuts_added = FALSE
 	var/tended_at = 0
 	var/tended_by_specialist = FALSE
+	var/datum/livestock_brand/brand
 
 /datum/component/domestic_animal/Initialize(profile_type, herd_size = 1)
 	if(!isanimal(parent))
@@ -60,7 +61,6 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	profile = GLOB.livestock_profiles[profile_type]
 	if(!profile)
 		return COMPONENT_INCOMPATIBLE
-	GLOB.livestock_counts[profile.population_type]++
 	max_food_unit = profile.max_food_unit
 	tasks = profile.tasks
 	active_task = default_task()
@@ -73,8 +73,7 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 		set_herd_size(herd_size)
 
 /datum/component/domestic_animal/Destroy(force, silent)
-	if(profile)
-		GLOB.livestock_counts[profile.population_type] = max(GLOB.livestock_counts[profile.population_type] - count, 0)
+	set_brand(null)
 	QDEL_NULL(udder)
 	if(length(herd_visuals))
 		var/atom/movable/pawn = parent
@@ -354,7 +353,6 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	var/fleece_share = min(fleece, profile.produce_amount)
 	fleece -= fleece_share
 	count--
-	GLOB.livestock_counts[profile.population_type]--
 	task_counts = min(task_counts, count)
 	breed_counts = min(breed_counts, count)
 	losing_animals = TRUE
@@ -393,6 +391,7 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 			. += span_info("Right click to set its task.")
 	else if(profile.max_herd_size > 1)
 		. += span_info("Right click to Gather the young beside it into a herd.")
+	. += span_info("Only branded animals will breed. Brand will be inherited by their children, following the mother's.")
 	if(pawn.gender == FEMALE && length(pawn.childtype))
 		. += span_info("Breeding needs a male of its kind nearby. Animals will only breed on hay or dirt indoors.")
 	if(istype(pawn, /mob/living/simple_animal/hostile/retaliate/rogue/chicken))
@@ -423,7 +422,19 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	pawn.ai_controller.set_blackboard_key(BB_BASIC_FOODS, foods)
 
 /datum/component/domestic_animal/proc/population_full()
-	return GLOB.livestock_counts[profile.population_type] >= profile.max_population
+	return !brand || brand.is_full() || GLOB.branded_livestock_herds >= LIVESTOCK_MAX_BRANDED_HERDS
+
+/datum/component/domestic_animal/proc/set_brand(datum/livestock_brand/new_brand)
+	if(brand == new_brand)
+		return
+	if(brand)
+		brand.herds--
+		GLOB.branded_livestock_herds--
+	brand = new_brand
+	if(brand)
+		brand.herds++
+		GLOB.branded_livestock_herds++
+	next_breed_check = 0
 
 /datum/component/domestic_animal/proc/task_ready()
 	return task_ends_at && world.time >= task_ends_at
@@ -716,7 +727,7 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	return "[pawn.p_they(TRUE, herd_gender)] [verb][pawn.p_s(herd_gender)]"
 
 /datum/component/domestic_animal/proc/can_gather_with(datum/component/domestic_animal/other)
-	if(other == src || other.profile != profile || count + other.count > profile.max_herd_size)
+	if(other == src || other.profile != profile || other.brand != brand || count + other.count > profile.max_herd_size)
 		return FALSE
 	var/mob/living/simple_animal/pawn = parent
 	var/mob/living/simple_animal/other_pawn = other.parent
@@ -791,7 +802,6 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	var/mob/living/simple_animal/pawn = parent
 	var/mob/living/simple_animal/other_pawn = other.parent
 	var/damage_taken = other_pawn.maxHealth - other_pawn.health
-	GLOB.livestock_counts[profile.population_type] += other.count
 	pawn.inherit_friends(other_pawn)
 	count += other.count
 	food_unit += other.food_unit
@@ -811,7 +821,6 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	amount = clamp(amount, 1, profile.max_herd_size)
 	if(amount == count)
 		return
-	GLOB.livestock_counts[profile.population_type] += amount - count
 	count = amount
 	task_counts = min(task_counts, count)
 	breed_counts = min(breed_counts, count)
@@ -861,6 +870,7 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 
 /datum/component/domestic_animal/proc/on_death(datum/source, gibbed)
 	SIGNAL_HANDLER
+	set_brand(null)
 	if(count > 1 && !losing_animals)
 		INVOKE_ASYNC(src, PROC_REF(lose_animals), count - 1)
 
@@ -873,7 +883,6 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 		if(was_fattened)
 			fattened_count--
 		count--
-		GLOB.livestock_counts[profile.population_type]--
 		corpse = drop_corpse(was_fattened)
 	task_counts = min(task_counts, count)
 	breed_counts = min(breed_counts, count)
@@ -895,6 +904,8 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	member.gender = pawn.gender
 	member.adult_growth = pawn.adult_growth
 	member.inherit_friends(pawn)
+	var/datum/component/domestic_animal/member_animal = member.GetComponent(/datum/component/domestic_animal)
+	member_animal?.set_brand(brand)
 	if(look)
 		member.icon_living = look[1]
 		member.icon_state = look[1]
@@ -989,6 +1000,14 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 			return LIVESTOCK_TENDED_BY_SPECIALIST
 		. = LIVESTOCK_TENDED_BY_HERDSMAN
 
+/datum/component/domestic_animal/proc/brand_examine(mob/living/carbon/human/user)
+	if(!brand)
+		var/mob/living/simple_animal/pawn = parent
+		return "[theyre()] unbranded. [pawn.p_they(TRUE, count > 1 ? PLURAL : null)] will not breed."
+	if(istype(user) && user.livestock_brand == brand)
+		return "[they_verb("bear")] my brand. [brand.herds] out of [brand.max_herds]."
+	return "[they_verb("bear")] [brand.name]'s brand."
+
 /datum/component/domestic_animal/proc/on_examine(datum/source, mob/user, list/examine_list)
 	SIGNAL_HANDLER
 	var/mob/living/simple_animal/pawn = parent
@@ -998,6 +1017,7 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 	else if(fattened_count)
 		status += "[fattened_count] of them [fattened_count > 1 ? "are" : "is"] fattened."
 	if(pawn.stat != DEAD)
+		status += brand_examine(user)
 		if(active_task in tasks)
 			var/datum/livestock_task/task = GLOB.livestock_tasks[active_task]
 			var/active_line = task.active_examine(src)

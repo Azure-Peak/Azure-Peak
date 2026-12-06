@@ -151,6 +151,7 @@
 		egg.pixel_y = rand(-6, 6)
 		if(can_be_fertile && prob(fertile_chance))
 			egg.fertile = TRUE
+			egg.brand = domestic?.brand
 
 /mob/living/simple_animal/hostile/retaliate/rogue/chicken/proc/has_rooster_nearby()
 	for(var/mob/living/simple_animal/hostile/retaliate/rogue/chicken/rooster/rooster in view(7, src))

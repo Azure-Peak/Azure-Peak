@@ -41,7 +41,7 @@ GLOBAL_LIST_INIT(herd_specialties, list(
 	)),
 ))
 
-/proc/spawn_herd(mob/living/herder, list/herds, turf/home)
+/proc/spawn_herd(mob/living/carbon/human/herder, list/herds, turf/home)
 	for(var/animal_type in herds)
 		var/mob/living/simple_animal/hostile/retaliate/rogue/animal = new animal_type(home)
 		animal.tame = TRUE
@@ -49,6 +49,7 @@ GLOBAL_LIST_INIT(herd_specialties, list(
 		animal.friends |= herder
 		var/datum/component/domestic_animal/domestic = animal.GetComponent(/datum/component/domestic_animal)
 		domestic?.set_herd_size(herds[animal_type])
+		domestic?.set_brand(herder.get_livestock_brand())
 
 /proc/grant_herd_specialty(mob/living/carbon/human/herder, equip_tools = TRUE)
 	var/choice = tgui_input_list(herder, "Choose your herd", "Herd", GLOB.herd_specialties)

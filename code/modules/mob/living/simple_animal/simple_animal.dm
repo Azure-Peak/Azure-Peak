@@ -414,6 +414,10 @@
 	tame = TRUE
 	if(user)
 		claim(user)
+		var/mob/living/carbon/human/tamer = user
+		var/datum/component/domestic_animal/domestic = GetComponent(/datum/component/domestic_animal)
+		if(istype(tamer) && domestic && !domestic.brand)
+			domestic.set_brand(tamer.get_livestock_brand())
 		if(gallops)
 			user.remove_stress(/datum/stressevent/precious_mob_died)
 		SEND_SIGNAL(user, COMSIG_ANIMAL_TAMED, src)
