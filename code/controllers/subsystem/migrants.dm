@@ -436,7 +436,7 @@ SUBSYSTEM_DEF(migrants)
 	if(!job || is_banned_from(player.ckey, job.title) || !job.player_old_enough(player) || job.required_playtime_remaining(player))
 		return FALSE
 	#ifdef USES_PQ
-	if(!isnull(job.min_pq) && (get_playerquality(player.ckey) < job.min_pq))
+	if(job.below_min_pq(player.ckey))
 		return FALSE
 	#endif
 	var/datum/preferences/prefs = player.prefs

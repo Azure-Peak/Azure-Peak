@@ -378,7 +378,7 @@
 				H.mind.i_know_person(MF)
 
 	// Ready up bonus
-	if(!H.islatejoin)
+	if(SSjob.claim_readyup_bonus(M?.ckey || H.ckey, H.islatejoin))
 		H.adjust_triumphs(1)
 		H.apply_status_effect(/datum/status_effect/buff/mealbuff)
 		H.hydration = HYDRATION_LEVEL_FULL
@@ -553,6 +553,12 @@
 		return TRUE	//Available in 0 days = available right now = player is old enough to play.
 	return FALSE
 
+
+/datum/job/proc/below_min_pq(player_ckey)
+	if(isnull(min_pq) || get_playerquality(player_ckey) >= min_pq)
+		return FALSE
+	var/client/player_client = GLOB.directory[player_ckey]
+	return !player_client?.testing_bypass(TESTING_BYPASS_PQ)
 
 /datum/job/proc/available_in_days(client/C)
 	if(!C)
