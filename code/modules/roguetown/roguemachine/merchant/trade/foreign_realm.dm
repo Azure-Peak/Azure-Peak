@@ -25,6 +25,7 @@
 	var/list/victualling_fresh_pool = list()
 	var/list/victualling_preserved_pool = list()
 	var/list/victualling_drinks_pool = list()
+	var/list/livestock_demand_pool = list()
 	var/list/hail_lines = list()
 
 /datum/foreign_realm/proc/get_effective_demand_pool()

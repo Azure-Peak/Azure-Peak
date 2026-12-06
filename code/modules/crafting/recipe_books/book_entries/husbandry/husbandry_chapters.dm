@@ -14,7 +14,7 @@
 		<p>Every livestock are a type of domestic animal. Each livestock have their own unique properties, reproduction time and produce.</p>
 
 		<h3>Where to Get Animals</h3>
-		<p>Most animals can be acquired from the merchant except for fogbeasts.</p>
+		<p>Most animals can be acquired from the merchant. Fogbeasts are only sold rarely by ships from Aavnr.</p>
 
 		<h3>Food</h3>
 		<p>Livestocks eat different type of food. Each type of food can be worth 1 or 2 "handfuls" of feeds usually, with certain things worth more - for example corpses for a swine or beespider. Food are consumed by livestock for a "task", such as growing, producing milk or fattening</p>
@@ -45,6 +45,12 @@
 		<p>Animals must be branded before they will breed. Brand is inherited by their youngs from their mother. Starting herd (Excepting the one spawned on map!) will inherit your brand, brand is counted per person and tracks with your real name. Branding can be done with branding iron which can be bought cheaply at the Merchant's or forged.</p>
 
 		<p>Branding may only applies to domestic animals. This precludes complex, human-like beings.</p>
+
+		<h3>Taming</h3>
+		<p>Taming can be done by giving a wild animal the type of food it wants. Taming by an unskilled tamer can result in them becoming aggressive and attacking you, and taming already aggressive animal is a risky business. A person with the herdsman or monster hunter traits (Herders or Towner Hunter) can tame with much less risks.</p>
+
+		<h3>Local / Tamed Animals</h3>
+		<p>Only locally bred animals (Second-generation onward if their parents were bought) or wild tamed one can be sold at the Navigator or ship fulfillment crates. Navigator pay a decent price but ship fulfillment crate will be the best chance of making a profit.</p>
 
 		<h3>Population Cap</h3>
 		<p>Every person have up to a population cap of [LIVESTOCK_BRAND_MAX_HERDS] they can have, if they have the Herdsman trait, they have [LIVESTOCK_BRAND_MAX_HERDS_HERDSMAN]. Once there's more than [LIVESTOCK_MAX_BRANDED_HERDS] individual animal no animals can breed on the whole map to avoid lag.</p>
@@ -148,6 +154,8 @@
 	rows["Eats"] = english_list(eats)
 	rows["Default task"] = default_tasks(profile)
 	rows["Carcass"] = counted_names(carcass)
+	if(profile.export_price)
+		rows["Sold alive"] = "[profile.export_price] mammon at the Navigator"
 	if(notes)
 		rows["Notes"] = notes
 	return rows
@@ -261,7 +269,7 @@
 
 /datum/book_entry/husbandry/animal/saiga
 	name = "Saiga"
-	description = "Saiga are not really a very viable domestic animal and is primarily bred for usage as mount. Perhaps it will be more useful later."
+	description = "Saiga is a strong, deer-like animal used widely in Psydonia as mount. They're dangerous and temperamental. They can be bred and then sold at the navigator once they are fattened and branded properly for mammons, or sold to ship fulfillment crate if a realm have requirements for them."
 	book_priority = 76
 	females = list(/mob/living/simple_animal/hostile/retaliate/rogue/saiga)
 	males = list(/mob/living/simple_animal/hostile/retaliate/rogue/saiga/saigabuck)
@@ -271,7 +279,7 @@
 
 /datum/book_entry/husbandry/animal/fogbeast
 	name = "Fogbeasts"
-	description = "Fogbeast is not really a viable domestic animal and is primarily bred for usage as mount. Perhaps it will be more useful later."
+	description = "Fogbeast is a rarer counterpart to the saigas, and come from an island in the southern ocean. They are pricier than saiga, but also harder to find and make a starting stock of. Fogbeasts are pickier than saigas and will not graze on normal grass."
 	book_priority = 75
 	females = list(/mob/living/simple_animal/hostile/retaliate/rogue/fogbeast)
 	males = list(/mob/living/simple_animal/hostile/retaliate/rogue/fogbeast/male)

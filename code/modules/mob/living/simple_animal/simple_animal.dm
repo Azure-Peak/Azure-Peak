@@ -159,6 +159,7 @@
 	var/tame_chance
 	///Added success chance after every failed tame attempt.
 	var/bonus_tame_chance
+	var/tame_assault_chance = 0
 
 	var/mob/owner = null
 
@@ -315,11 +316,18 @@
 				return
 			var/realchance = tame_chance
 			if(realchance)
-				if(prob(realchance))
+				var/handling_bonus = 0
+				if(HAS_TRAIT(user, TRAIT_MONSTER_HUNTER) || domestic?.is_specialist(user))
+					handling_bonus = TAMING_MONSTER_HUNTER_BONUS
+				else if(HAS_TRAIT(user, TRAIT_HERDSMAN))
+					handling_bonus = TAMING_HERDSMAN_BONUS
+				if(prob(realchance + handling_bonus))
 					tamed(user)
 					record_round_statistic(STATS_ANIMALS_TAMED)
 				else
 					tame_chance += bonus_tame_chance
+					if(!tame && prob(tame_assault_chance - (handling_bonus ? TAMING_ASSAULT_REDUCTION : 0)))
+						taming_assault(user)
 
 /mob/living/simple_animal/attack_right(mob/user, params)
 	if(ccaparison)
@@ -411,17 +419,33 @@
 ///Extra effects to add when the mob is tamed, such as adding a riding component
 /mob/living/simple_animal/proc/tamed(mob/user)
 	INVOKE_ASYNC(src, PROC_REF(emote), "lower_head", null, null, null, TRUE)
+	var/datum/component/domestic_animal/domestic = GetComponent(/datum/component/domestic_animal)
+	if(!tame && domestic)
+		domestic.local_stock = TRUE
 	tame = TRUE
 	if(user)
 		claim(user)
 		var/mob/living/carbon/human/tamer = user
-		var/datum/component/domestic_animal/domestic = GetComponent(/datum/component/domestic_animal)
 		if(istype(tamer) && domestic && !domestic.brand)
 			domestic.set_brand(tamer.get_livestock_brand())
 		if(gallops)
 			user.remove_stress(/datum/stressevent/precious_mob_died)
 		SEND_SIGNAL(user, COMSIG_ANIMAL_TAMED, src)
 	pet_passive = TRUE
+
+/mob/living/simple_animal/proc/taming_assault(mob/living/user)
+	if(!ai_controller)
+		return
+	visible_message(span_danger("[src] turns on [user]!"))
+	emote("aggro")
+	ai_controller.insert_blackboard_key_lazylist(BB_BASIC_MOB_RETALIATE_LIST, user)
+	ai_controller.set_blackboard_key(BB_LIVESTOCK_CORNERED_UNTIL, world.time + TAMING_ASSAULT_TIME)
+	addtimer(CALLBACK(src, PROC_REF(end_taming_assault), user), TAMING_ASSAULT_TIME)
+
+/mob/living/simple_animal/proc/end_taming_assault(mob/living/user)
+	var/list/grudges = ai_controller?.blackboard[BB_BASIC_MOB_RETALIATE_LIST]
+	if(islist(grudges) && (user in grudges))
+		ai_controller.remove_thing_from_blackboard_key(BB_BASIC_MOB_RETALIATE_LIST, user)
 
 //mob/living/simple_animal/examine(mob/user)
 //	. = ..()

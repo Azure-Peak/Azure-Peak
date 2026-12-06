@@ -54,6 +54,7 @@ GLOBAL_VAR_INIT(branded_livestock_herds, 0)
 	var/tended_at = 0
 	var/tended_by_specialist = FALSE
 	var/datum/livestock_brand/brand
+	var/local_stock = FALSE
 
 /datum/component/domestic_animal/Initialize(profile_type, herd_size = 1)
 	if(!isanimal(parent))
@@ -65,6 +66,7 @@ GLOBAL_VAR_INIT(branded_livestock_herds, 0)
 	tasks = profile.tasks
 	active_task = default_task()
 	var/mob/living/simple_animal/pawn = parent
+	local_stock = !!pawn.adult_growth
 	base_name = pawn.name
 	base_plural = pawn.plural_name || "[base_name]s"
 	if(ispath(profile.produce_output, /datum/reagent) && pawn.gender == FEMALE && !pawn.adult_growth)
@@ -405,6 +407,8 @@ GLOBAL_VAR_INIT(branded_livestock_herds, 0)
 	. += span_info("Attacking animals will result in nearby male aggressively attacking you.")
 	if(profile.max_herd_size > 1)
 		. += span_info("A herd attacks faster the larger it is.")
+	if(profile.export_price)
+		. += span_info("If it was bred or tamed here, it can be sold alive once branded and fattened. Put it beside the Navigator, or drag it onto the ship fulfillment crate.")
 	. += span_info("Slaughter it with a knife's Butcher intent, at [LIVESTOCK_SLAUGHTER_MIN_SKILL_NAME] Butchering or better.")
 
 /datum/component/domestic_animal/proc/set_up_diet()
@@ -435,6 +439,22 @@ GLOBAL_VAR_INIT(branded_livestock_herds, 0)
 		brand.herds++
 		GLOB.branded_livestock_herds++
 	next_breed_check = 0
+
+/datum/component/domestic_animal/proc/sale_blocker()
+	var/mob/living/simple_animal/pawn = parent
+	if(pawn.stat == DEAD)
+		return "is dead"
+	if(pawn.adult_growth)
+		return "is not grown"
+	if(pawn.ssaddle || pawn.bbarding || pawn.ccaparison || pawn.has_buckled_mobs())
+		return "is still tacked up"
+	if(!brand)
+		return "is unbranded"
+	if(!local_stock)
+		return "was not bred or tamed here"
+	if(fattened_count < count)
+		return "is not fattened"
+	return null
 
 /datum/component/domestic_animal/proc/task_ready()
 	return task_ends_at && world.time >= task_ends_at
@@ -727,7 +747,7 @@ GLOBAL_VAR_INIT(branded_livestock_herds, 0)
 	return "[pawn.p_they(TRUE, herd_gender)] [verb][pawn.p_s(herd_gender)]"
 
 /datum/component/domestic_animal/proc/can_gather_with(datum/component/domestic_animal/other)
-	if(other == src || other.profile != profile || other.brand != brand || count + other.count > profile.max_herd_size)
+	if(other == src || other.profile != profile || other.brand != brand || other.local_stock != local_stock || count + other.count > profile.max_herd_size)
 		return FALSE
 	var/mob/living/simple_animal/pawn = parent
 	var/mob/living/simple_animal/other_pawn = other.parent
@@ -906,6 +926,7 @@ GLOBAL_VAR_INIT(branded_livestock_herds, 0)
 	member.inherit_friends(pawn)
 	var/datum/component/domestic_animal/member_animal = member.GetComponent(/datum/component/domestic_animal)
 	member_animal?.set_brand(brand)
+	member_animal?.local_stock = local_stock
 	if(look)
 		member.icon_living = look[1]
 		member.icon_state = look[1]

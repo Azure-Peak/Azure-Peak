@@ -19,6 +19,7 @@ GLOBAL_LIST_INIT(livestock_profiles, init_subtypes_w_path_keys(/datum/livestock_
 	var/young_per_birth = 1
 	var/list/specialist_slaughter_bonus
 	var/list/fattened_butcher_bonus
+	var/export_price = 0
 
 /datum/livestock_profile/New()
 	. = ..()
@@ -133,6 +134,8 @@ GLOBAL_LIST_INIT(livestock_profiles, init_subtypes_w_path_keys(/datum/livestock_
 /datum/livestock_profile/saiga
 	max_food_unit = SAIGA_MAX_FOOD_UNIT
 	max_herd_size = SAIGA_MAX_HERD_SIZE
+	specialist_trait = TRAIT_STUDMASTER
+	export_price = SAIGA_EXPORT_PRICE
 	grazes = TRUE
 	female_default_task = /datum/livestock_task/fatten
 	male_default_task = /datum/livestock_task/fatten
@@ -149,7 +152,8 @@ GLOBAL_LIST_INIT(livestock_profiles, init_subtypes_w_path_keys(/datum/livestock_
 /datum/livestock_profile/fogbeast
 	max_food_unit = FOGBEAST_MAX_FOOD_UNIT
 	max_herd_size = FOGBEAST_MAX_HERD_SIZE
-	grazes = TRUE
+	specialist_trait = TRAIT_STUDMASTER
+	export_price = FOGBEAST_EXPORT_PRICE
 	female_default_task = /datum/livestock_task/fatten
 	male_default_task = /datum/livestock_task/fatten
 	tasks = list(

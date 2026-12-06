@@ -490,6 +490,7 @@
 #define TRAIT_SPIDERWARD "Spiderward"
 #define TRAIT_WARRENER "Warrener"
 #define TRAIT_FURRIER "Furrier"
+#define TRAIT_STUDMASTER "Studmaster"
 
 #define TRAIT_HOMESTEAD_EXPERT "Expert Homesteader" // Farming, Mining, Cooking, Fishing, Butchering, Lumberjacking (All Labor), Pottery. Skincraft + Sewing = Jman.
 #define TRAIT_SELF_SUSTENANCE "Self-Sustenance" // Unlocks all gated crafting skills to Jman and grants Squire Repair. Wretches & Antags only.
@@ -781,6 +782,7 @@ GLOBAL_LIST_INIT(roguetraits, list(
 	TRAIT_SWINEHERD = span_greentext("I am a swineherd. Swine I tend will grow faster and I can knock more acorns from trees for them to eat."),
 	TRAIT_COWHERD = span_greentext("I am a cowherd. Cattle I tend grow faster and I can milk them quicker and for more milk."),
 	TRAIT_SPIDERWARD = span_greentext("I am a spiderward. Beespiders I tend work faster still and make more honey."),
+	TRAIT_STUDMASTER = span_greentext("I am a studmaster. Saigas and fogbeasts I tend grow faster and I am better at taming them."),
 	TRAIT_FURRIER = span_greentext("I am a furrier. Venards I tend grow faster and I can sometimes harvest an extra fur from them."),
 	TRAIT_WARRENER = span_greentext("I am a warrener. Cabbits I tend grow faster and I can harvest more of their valuable fur and meat occasionally."),
 	TRAIT_POULTER = span_greentext("I am a poulter. Chickens I tend grow faster still, lay more eggs, and more of their eggs hatch."),
