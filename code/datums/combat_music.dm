@@ -570,7 +570,6 @@ GLOBAL_LIST_INIT(cmode_tracks_by_type, build_cmode_tracks())
 	name = "Anthrax"
 	desc = "Know your place barbarian! You don't belong in these caves!"
 	shortname = ""
-	credits = "Unknown Artist - Unknown Song"
 	musicpath = list('sound/music/combat_delf.ogg')
 
 /datum/combat_music/freifencer
