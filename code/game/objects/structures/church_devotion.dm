@@ -2,33 +2,25 @@ GLOBAL_DATUM_INIT(church_devotion, /datum/church_devotion, new)
 GLOBAL_LIST_EMPTY(church_relic_weapons)
 
 // List containing unique "relic weapons" for each patron.
+// Does not include daggers, as templars getting two separate silver weapons each felt excessive.
+// Only exception is Necra, who's normal relic weapon (flail) is already silver.
 GLOBAL_LIST_INIT(church_relic_patrons, list(
 	/obj/item/rogueweapon/sword/long/exe/astrata = /datum/patron/divine/astrata,
 	/obj/item/rogueweapon/sword/long/undivided/absolutio = /datum/patron/divine/astrata,
 	/obj/item/rogueweapon/mace/steel/holyseemace/sunburst = /datum/patron/divine/astrata,
-	/obj/item/rogueweapon/huntingknife/idagger/steel/astrata = /datum/patron/divine/astrata,
 	/obj/item/rogueweapon/sword/sabre/nockhopesh = /datum/patron/divine/noc,
 	/obj/item/rogueweapon/sword/long/kriegmesser/noc = /datum/patron/divine/noc,
-	/obj/item/rogueweapon/huntingknife/idagger/steel/noc_twilight = /datum/patron/divine/noc,
 	/obj/item/rogueweapon/stoneaxe/battle/abyssoraxe = /datum/patron/divine/abyssor,
-	/obj/item/rogueweapon/huntingknife/idagger/steel/abyssor = /datum/patron/divine/abyssor,
 	/obj/item/rogueweapon/halberd/bardiche/scythe = /datum/patron/divine/dendor,
-	/obj/item/rogueweapon/huntingknife/idagger/steel/dendor = /datum/patron/divine/dendor,
 	/obj/item/rogueweapon/sword/rapier/eora = /datum/patron/divine/eora,
-	/obj/item/rogueweapon/huntingknife/idagger/steel/eora_misericorde = /datum/patron/divine/eora,
 	/obj/item/rogueweapon/greatsword/grenz/flamberge/malum = /datum/patron/divine/malum,
 	/obj/item/rogueweapon/mace/maul/grand/malum = /datum/patron/divine/malum,
-	/obj/item/rogueweapon/huntingknife/idagger/steel/malum = /datum/patron/divine/malum,
-	/obj/item/rogueweapon/flail/sflail/necraflail = /datum/patron/divine/necra,
 	/obj/item/rogueweapon/huntingknife/idagger/steel/necra_osteotome = /datum/patron/divine/necra,
-	/obj/item/rogueweapon/huntingknife/idagger/steel/pestrasickle = /datum/patron/divine/pestra,
 	/obj/item/rogueweapon/halberd/pestran = /datum/patron/divine/pestra,
 	/obj/item/rogueweapon/sword/long/kriegmesser/pestran = /datum/patron/divine/pestra,
 	/obj/item/rogueweapon/mace/goden/steel/ravox = /datum/patron/divine/ravox,
 	/obj/item/rogueweapon/greatsword/grenz/flamberge/ravox = /datum/patron/divine/ravox,
-	/obj/item/rogueweapon/huntingknife/idagger/steel/ravox = /datum/patron/divine/ravox,
 	/obj/item/rogueweapon/whip/xylix = /datum/patron/divine/xylix,
-	/obj/item/rogueweapon/huntingknife/idagger/steel/devilsknife = /datum/patron/divine/xylix,
 ))
 
 //List determines the color that relic weapons will glow dependent on patron.
