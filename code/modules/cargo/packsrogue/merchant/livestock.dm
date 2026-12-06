@@ -62,7 +62,7 @@
 				)
 
 /datum/supply_pack/rogue/livestock/goat
-	name = "Goat"
+	name = "Nanny Goat"
 	cost = 60
 	contains = list(
 					/mob/living/simple_animal/hostile/retaliate/rogue/goat,

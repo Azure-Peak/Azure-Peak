@@ -35,7 +35,7 @@
 
 /mob/living/simple_animal/hostile/retaliate/rogue/goat
 	icon = 'icons/roguetown/mob/monster/gote.dmi'
-	name = "goat"
+	name = "nanny goat"
 	desc = "Renowned for their mountaineering skills and their resilience. Goats are a type of grazing animal kept by communities around the world, particularly the Earii, who live in the Syons. They provide good insulating fur, a decent amount of meat, and are often sheared for a sustainable source of wool to make clothes with. The Syonic goat generally produces very little milk, to the point it is considered uneconomical."
 	icon_state = "goat"
 	icon_living = "goat"
@@ -113,7 +113,7 @@
 	perfect_butcher_results = null
 	head_butcher = null
 	icon = 'icons/roguetown/mob/monster/gote.dmi'
-	name = "goatlet"
+	name = "goat kid"
 	icon_state = "goatlet"
 	icon_living = "goatlet"
 	icon_dead = "goatlet_dead"
@@ -178,7 +178,7 @@
 
 /mob/living/simple_animal/hostile/retaliate/rogue/goatmale
 	icon = 'icons/roguetown/mob/monster/gote.dmi'
-	name = "goat"
+	name = "billy goat"
 	desc = "Renowned for their mountaineering skills and their resilience. Goats are a type of grazing animal kept by communities around the world, particularly the Earii, who live in the Syons. They provide good insulating fur, a decent amount of meat, and are often sheared for a sustainable source of wool to make clothes with. The Syonic goat generally produces very little milk, to the point it is considered uneconomical."
 	icon_state = "goatmale"
 	icon_living = "goatmale"
@@ -337,7 +337,7 @@
 	perfect_butcher_results = null
 	head_butcher = null
 	icon = 'icons/roguetown/mob/monster/gote.dmi'
-	name = "goatlet"
+	name = "goat kid"
 	gender = MALE
 	icon_state = "goatletboy"
 	icon_living = "goatletboy"
