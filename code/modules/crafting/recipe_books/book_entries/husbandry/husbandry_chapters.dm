@@ -183,6 +183,7 @@
 	rows["Eats"] = english_list(eats)
 	rows["Default task"] = default_tasks(profile)
 	rows["Carcass"] = counted_names(carcass)
+	rows["Manure"] = profile.manure_type ? "Yes" : "No"
 	if(profile.export_price)
 		rows["Sold alive"] = "[profile.export_price] mammon at the Navigator"
 	if(notes)

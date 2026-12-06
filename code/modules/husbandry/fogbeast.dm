@@ -31,7 +31,6 @@ GLOBAL_LIST_INIT(valid_fogbeast_colors, list("White" = COLOR_WHITE, "Gray" = COL
 	bonus_tame_chance = 15
 	tame_assault_chance = FOGBEAST_TAMING_ASSAULT_CHANCE
 	footstep_type = FOOTSTEP_MOB_SHOE
-	pooptype = /obj/item/natural/poo/horse
 	faction = list(FACTION_HORSE)
 	attack_verb_continuous = "tramples"
 	attack_verb_simple = "kicks"

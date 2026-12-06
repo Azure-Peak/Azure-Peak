@@ -47,7 +47,6 @@
 					/obj/item/organ
 					)
 	footstep_type = FOOTSTEP_MOB_HEAVY
-	pooptype = null
 	STACON = 20
 	STASTR = 20
 	STASPD = 13

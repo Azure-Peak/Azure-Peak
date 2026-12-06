@@ -6,6 +6,7 @@ GLOBAL_VAR_INIT(branded_livestock_herds, 0)
 	var/datum/livestock_profile/profile
 	/// How much food unit the animal has in its belly and isn't consumed for a task yet In general, 1 grain = 1 food unit.
 	var/food_unit = 0
+	var/manure_progress = 0
 	/// How much they can store over time. Bigger animal can store more.
 	var/max_food_unit = 1
 	/// When the current task end at
@@ -463,10 +464,24 @@ GLOBAL_VAR_INIT(branded_livestock_herds, 0)
 	return food_unit >= max_food_unit
 
 /datum/component/domestic_animal/proc/add_food(amount)
-	food_unit = min(food_unit + amount, max_food_unit)
+	var/eaten = min(amount, max_food_unit - food_unit)
+	food_unit += eaten
+	make_manure(eaten)
 	next_breed_check = 0
 	if(!task_ends_at)
 		pick_task()
+
+/datum/component/domestic_animal/proc/make_manure(eaten)
+	if(!profile.manure_type)
+		return
+	manure_progress += eaten
+	var/amount = round(manure_progress / LIVESTOCK_FEED_PER_MANURE)
+	var/mob/living/simple_animal/pawn = parent
+	if(!amount || !isturf(pawn.loc))
+		return
+	manure_progress -= amount * LIVESTOCK_FEED_PER_MANURE
+	playsound(pawn, "fart", 100, TRUE)
+	drop_poo(pawn.loc, profile.manure_type, amount)
 
 /datum/component/domestic_animal/proc/feed_value(atom/food)
 	var/static/list/forage = typecacheof(list(

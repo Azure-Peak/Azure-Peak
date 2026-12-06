@@ -45,7 +45,6 @@
 	//obj/item/organ
 	)
 	footstep_type = FOOTSTEP_MOB_HEAVY
-	pooptype = null
 
 	deaggroprob = 0
 	food = 0

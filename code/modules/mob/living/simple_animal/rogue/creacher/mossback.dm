@@ -33,7 +33,6 @@
 	//obj/item/bodypart,
 	//obj/item/organ
 	)
-	pooptype = null
 	deaggroprob = 0
 	food = 0
 	attack_sound = list('sound/combat/wooshes/blunt/wooshhuge (1).ogg','sound/combat/wooshes/blunt/wooshhuge (2).ogg','sound/combat/wooshes/blunt/wooshhuge (3).ogg')

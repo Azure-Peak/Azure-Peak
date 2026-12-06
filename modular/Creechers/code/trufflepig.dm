@@ -123,7 +123,6 @@
 	maxHealth = 80
 	food_type = list(/obj/item/reagent_containers/food/snacks/rogue/truffles)
 	footstep_type = FOOTSTEP_MOB_SHOE
-	pooptype = /obj/item/natural/poo/horse
 	faction = list("pigs")
 	attack_verb_continuous = "bites"
 	attack_verb_simple = "bites"

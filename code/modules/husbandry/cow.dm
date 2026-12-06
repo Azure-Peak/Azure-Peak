@@ -26,7 +26,6 @@
 	tame_chance = 25
 	bonus_tame_chance = 15
 	footstep_type = FOOTSTEP_MOB_SHOE
-	pooptype = /obj/item/natural/poo/cow
 	faction = list(FACTION_COWS)
 	attack_verb_continuous = "headbutts"
 	attack_verb_simple = "headbutt"
@@ -158,7 +157,6 @@
 	environment_smash = ENVIRONMENT_SMASH_NONE
 	food_type = list(/obj/item/reagent_containers/food/snacks/grown/wheat,/obj/item/reagent_containers/food/snacks/grown/oat,/obj/item/reagent_containers/food/snacks/grown/maize,/obj/item/natural/hay)
 	footstep_type = FOOTSTEP_MOB_SHOE
-	pooptype = /obj/item/natural/poo/cow
 	STACON = 20
 	STASTR = 12
 	STASPD = 2

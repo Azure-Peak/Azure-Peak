@@ -41,7 +41,6 @@
 					/obj/item/natural/bone,
 					/obj/item/natural/hide)
 	footstep_type = FOOTSTEP_MOB_SLIME
-	pooptype = null
 	STACON = 13
 	STASTR = 7
 	STASPD = 9

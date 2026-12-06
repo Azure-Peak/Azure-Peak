@@ -28,7 +28,6 @@
 	response_harm_simple = "kick"
 	melee_damage_lower = 1
 	melee_damage_upper = 8
-	pooptype = /obj/item/natural/poo/horse
 	health = 15
 	maxHealth = 15
 	ventcrawler = VENTCRAWLER_ALWAYS

@@ -21,6 +21,7 @@ GLOBAL_LIST_INIT(livestock_profiles, init_subtypes_w_path_keys(/datum/livestock_
 	var/list/fattened_butcher_bonus
 	var/export_price = 0
 	var/herd_rideable = FALSE
+	var/manure_type
 
 /datum/livestock_profile/New()
 	. = ..()
@@ -45,6 +46,7 @@ GLOBAL_LIST_INIT(livestock_profiles, init_subtypes_w_path_keys(/datum/livestock_
 		/datum/livestock_task/idle = list(CATTLE_IDLE_FOOD, CATTLE_IDLE_TIME),
 	)
 	produce_output = /datum/reagent/consumable/milk
+	manure_type = /obj/item/natural/poo/cow
 
 /datum/livestock_profile/cattle/pied
 	produce_amount = CATTLE_PIED_MILK_PER_PRODUCE
@@ -67,6 +69,7 @@ GLOBAL_LIST_INIT(livestock_profiles, init_subtypes_w_path_keys(/datum/livestock_
 	)
 
 /datum/livestock_profile/goat
+	manure_type = /obj/item/natural/poo/horse
 	specialist_trait = TRAIT_SHEPHERD
 	max_food_unit = GOAT_MAX_FOOD_UNIT
 	max_herd_size = GOAT_MAX_HERD_SIZE
@@ -91,6 +94,7 @@ GLOBAL_LIST_INIT(livestock_profiles, init_subtypes_w_path_keys(/datum/livestock_
 	)
 
 /datum/livestock_profile/swine
+	manure_type = /obj/item/natural/poo/horse
 	specialist_trait = TRAIT_SWINEHERD
 	max_food_unit = SWINE_MAX_FOOD_UNIT
 	max_herd_size = SWINE_MAX_HERD_SIZE
@@ -112,6 +116,7 @@ GLOBAL_LIST_INIT(livestock_profiles, init_subtypes_w_path_keys(/datum/livestock_
 	)
 
 /datum/livestock_profile/chicken
+	manure_type = /obj/item/natural/poo/horse
 	specialist_trait = TRAIT_POULTER
 	max_food_unit = CHICKEN_MAX_FOOD_UNIT
 	max_herd_size = CHICKEN_MAX_HERD_SIZE
@@ -134,6 +139,7 @@ GLOBAL_LIST_INIT(livestock_profiles, init_subtypes_w_path_keys(/datum/livestock_
 	)
 
 /datum/livestock_profile/saiga
+	manure_type = /obj/item/natural/poo/horse
 	max_food_unit = SAIGA_MAX_FOOD_UNIT
 	max_herd_size = SAIGA_MAX_HERD_SIZE
 	specialist_trait = TRAIT_STUDMASTER
@@ -153,6 +159,7 @@ GLOBAL_LIST_INIT(livestock_profiles, init_subtypes_w_path_keys(/datum/livestock_
 	)
 
 /datum/livestock_profile/fogbeast
+	manure_type = /obj/item/natural/poo/horse
 	max_food_unit = FOGBEAST_MAX_FOOD_UNIT
 	max_herd_size = FOGBEAST_MAX_HERD_SIZE
 	specialist_trait = TRAIT_STUDMASTER
@@ -209,6 +216,7 @@ GLOBAL_LIST_INIT(livestock_profiles, init_subtypes_w_path_keys(/datum/livestock_
 	)
 
 /datum/livestock_profile/cabbit
+	manure_type = /obj/item/natural/poo/horse
 	specialist_trait = TRAIT_WARRENER
 	young_per_birth = CABBIT_KITS_PER_BIRTH
 	specialist_slaughter_bonus = list(

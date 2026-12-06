@@ -170,8 +170,6 @@
 
 	var/food = 0	//increase to make poop
 	var/production = 0
-	var/pooptype = /obj/item/natural/poo/horse
-	var/pooprog = 0
 
 	var/swinging = FALSE
 	var/cleaving = FALSE
@@ -1299,19 +1297,8 @@
 			handle_automated_speech()
 		if(food > 0)
 			food--
-			pooprog++
 			production++
 			production = min(production, 100)
-			if(pooprog >= 100)
-				pooprog = 0
-				poop()
-
-/mob/living/simple_animal/proc/poop()
-	if(!pooptype || !isturf(loc))
-		return
-	playsound(src, "fart", 100, TRUE)
-	var/datum/component/domestic_animal/domestic = GetComponent(/datum/component/domestic_animal)
-	drop_poo(loc, pooptype, domestic ? domestic.count : 1)
 
 //Flight related procs foy flying simple_animals
 /mob/living/simple_animal/proc/fly_up()

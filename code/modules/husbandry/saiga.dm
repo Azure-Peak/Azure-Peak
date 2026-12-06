@@ -55,7 +55,6 @@
 	bonus_tame_chance = 15
 	tame_assault_chance = SAIGA_TAMING_ASSAULT_CHANCE
 	footstep_type = FOOTSTEP_MOB_SHOE
-	pooptype = /obj/item/natural/poo/horse
 	faction = list(FACTION_SAIGA)
 	attack_verb_continuous = "headbutts"
 	attack_verb_simple = "headbutt"

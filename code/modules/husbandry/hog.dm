@@ -24,7 +24,6 @@
 	tame_chance = 25
 	bonus_tame_chance = 15
 	footstep_type = FOOTSTEP_MOB_SHOE
-	pooptype = /obj/item/natural/poo/horse
 	faction = list(FACTION_PIGS)
 	base_intents = list(/datum/intent/simple/headbutt/saiga)
 	attack_verb_simple = "ram"
@@ -146,7 +145,6 @@
 	environment_smash = ENVIRONMENT_SMASH_NONE
 	food_type = list(/obj/item/reagent_containers/food/snacks/grown/wheat,/obj/item/reagent_containers/food/snacks/grown/oat,/obj/item/reagent_containers/food/snacks/grown/potato/rogue,/obj/item/reagent_containers/food/snacks/grown/nut,/obj/item/natural/acorn,/obj/item/reagent_containers/food/snacks/rogue/meat,/obj/item/organ,/obj/item/bodypart)//Omnivores / Give me your öats bröther for I am starving.
 	footstep_type = FOOTSTEP_MOB_SHOE
-	pooptype = /obj/item/natural/poo/horse
 	STACON = 15
 	STAWIL = 20//Beefy
 	STASTR = 12
