@@ -25,6 +25,7 @@
 	belt = /obj/item/storage/belt/rogue/leather/rope
 	beltl = /obj/item/halter
 	beltr = /obj/item/rogueweapon/huntingknife/scissors
+	l_hand = /obj/item/branding_iron
 	if(should_wear_femme_clothes(H))
 		armor = /obj/item/clothing/suit/roguetown/shirt/rags
 	else if(should_wear_masc_clothes(H))

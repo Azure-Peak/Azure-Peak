@@ -77,6 +77,7 @@
 		/obj/item/rogueweapon/huntingknife = 1,
 		/obj/item/flint = 1,
 		/obj/item/rogueweapon/huntingknife/scissors = 1,
+		/obj/item/branding_iron = 1,
 		)
 	if(should_wear_femme_clothes(H))
 		armor = /obj/item/clothing/suit/roguetown/shirt/dress/gen/random
@@ -160,6 +161,7 @@
 		/obj/item/rogueweapon/huntingknife = 1,
 		/obj/item/flint = 1,
 		/obj/item/rogueweapon/huntingknife/scissors = 1,
+		/obj/item/branding_iron = 1,
 		)
 	if(should_wear_femme_clothes(H))
 		armor = /obj/item/clothing/suit/roguetown/shirt/dress/gen/random

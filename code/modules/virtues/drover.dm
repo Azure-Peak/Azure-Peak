@@ -5,7 +5,7 @@
 	custom_text = "Provides an ability to call a small herd of the chosen livestock to your side once, while outdoors. One female and one male, or three females and one male for chickens and cabbits."
 	added_traits = list(TRAIT_HOMESTEAD_EXPERT, TRAIT_HERDSMAN)
 	added_skills = list(list(/datum/skill/labor/butchering, SKILL_LEVEL_JOURNEYMAN, SKILL_LEVEL_JOURNEYMAN))
-	added_stashed_items = list("Halter" = /obj/item/halter)
+	added_stashed_items = list("Halter" = /obj/item/halter, "Branding Iron" = /obj/item/branding_iron)
 
 GLOBAL_LIST_INIT(drover_herds, list(
 	"Goats" = list(
