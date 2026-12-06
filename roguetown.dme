@@ -3838,6 +3838,7 @@
 #include "code\modules\virtues\_virtue.dm"
 #include "code\modules\virtues\combat.dm"
 #include "code\modules\virtues\crafter.dm"
+#include "code\modules\virtues\drover.dm"
 #include "code\modules\virtues\items.dm"
 #include "code\modules\virtues\movement.dm"
 #include "code\modules\virtues\origin.dm"
