@@ -122,7 +122,7 @@
 		/obj/item/lockpickring/mundane = 1,
 		/obj/item/rogueweapon/scabbard/sheath = 1,
 		/obj/item/storage/belt/rogue/pouch/coins/poor = 1,
-    /obj/item/prybar = 1
+		/obj/item/prybar = 1
 		)
 	if(H.mind)
 		var/tools = list("Water arrows","Climbing Gear","Beltpack + Padded Mask")
