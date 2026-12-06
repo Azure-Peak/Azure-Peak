@@ -121,9 +121,9 @@ GLOBAL_VAR_INIT(donatorLoaded, 0)
 	var/added = donator_addkey(key, tier)
 	if(had_other)
 		donator_removekey(key, other_tier)
-	var/list_name = lowertext(donator_tier_name(tier))
+	var/list_name = LOWER_TEXT(donator_tier_name(tier))
 	if(had_other)
-		announce_donator_change(user, key, "moved [key] from the [lowertext(donator_tier_name(other_tier))] list to the [list_name] list.")
+		announce_donator_change(user, key, "moved [key] from the [LOWER_TEXT(donator_tier_name(other_tier))] list to the [list_name] list.")
 	else if(added)
 		announce_donator_change(user, key, "added [key] to the [list_name] list.")
 	return added || had_other
@@ -137,7 +137,7 @@ GLOBAL_VAR_INIT(donatorLoaded, 0)
 		if(!(key in donator_tier_list(tier)))
 			continue
 		donator_removekey(key, tier)
-		announce_donator_change(user, key, "removed [key] from the [lowertext(donator_tier_name(tier))] list.")
+		announce_donator_change(user, key, "removed [key] from the [LOWER_TEXT(donator_tier_name(tier))] list.")
 		. = TRUE
 
 GLOBAL_DATUM_INIT(donator_manager, /datum/donator_manager, new)
