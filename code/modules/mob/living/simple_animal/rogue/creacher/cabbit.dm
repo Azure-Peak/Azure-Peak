@@ -86,7 +86,7 @@
 /mob/living/simple_animal/hostile/retaliate/rogue/mudcrab/cabbit/tame/Initialize(mapload)
 	. = ..()
 	AddElement(/datum/element/ai_retaliate)
-	ai_controller?.set_blackboard_key(BB_BASIC_FOODS, typecacheof(food_type))
+	ai_controller?.set_blackboard_key(BB_BASIC_FOODS, food_typecache)
 	if(!adult_growth && prob(CABBIT_FUR_CHANCE))
 		butcher_results[/obj/item/natural/fur/rabbit] = 1
 		perfect_butcher_results[/obj/item/natural/fur/rabbit] = 1

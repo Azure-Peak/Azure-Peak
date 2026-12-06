@@ -96,7 +96,7 @@
 /mob/living/simple_animal/hostile/retaliate/rogue/chicken/Initialize(mapload)
 	. = ..()
 	AddElement(/datum/element/ai_retaliate)
-	ai_controller.set_blackboard_key(BB_BASIC_FOODS, typecacheof(food_type))
+	ai_controller.set_blackboard_key(BB_BASIC_FOODS, food_typecache)
 	if(!body_color)
 		body_color = pick(validColors)
 	icon_state = "[icon_prefix]_[body_color]"
@@ -209,7 +209,7 @@
 
 /mob/living/simple_animal/hostile/retaliate/rogue/chick/Initialize(mapload)
 	. = ..()
-	ai_controller.set_blackboard_key(BB_BASIC_FOODS, typecacheof(food_type))
+	ai_controller.set_blackboard_key(BB_BASIC_FOODS, food_typecache)
 	pixel_x = rand(-6, 6)
 	pixel_y = rand(0, 10)
 	if(prob(CHICK_ROOSTER_CHANCE))

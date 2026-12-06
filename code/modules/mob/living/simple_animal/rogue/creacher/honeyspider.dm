@@ -156,7 +156,7 @@
 	livestock_profile = domestic_profile
 	diet = BEESPIDER_DIET
 	food_type = feed_types(diet)
-	food_typecache = typecacheof(food_type)
+	food_typecache = feed_typecache(diet)
 	AddComponent(/datum/component/domestic_animal, livestock_profile)
 	ai_controller?.set_blackboard_key(BB_BASIC_FOODS, food_typecache)
 
@@ -183,7 +183,7 @@
 
 /mob/living/simple_animal/hostile/retaliate/rogue/spider/tame/Initialize(mapload)
 	. = ..()
-	ai_controller?.set_blackboard_key(BB_BASIC_FOODS, typecacheof(food_type))
+	ai_controller?.set_blackboard_key(BB_BASIC_FOODS, food_typecache)
 
 /mob/living/simple_animal/hostile/retaliate/rogue/spider/tame/male
 	name = "beespider drone"

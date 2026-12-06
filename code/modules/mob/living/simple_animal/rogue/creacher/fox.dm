@@ -179,7 +179,7 @@
 /mob/living/simple_animal/hostile/retaliate/rogue/fox/tame/Initialize(mapload)
 	. = ..()
 	AddElement(/datum/element/ai_retaliate)
-	ai_controller?.set_blackboard_key(BB_BASIC_FOODS, typecacheof(food_type))
+	ai_controller?.set_blackboard_key(BB_BASIC_FOODS, food_typecache)
 
 /mob/living/simple_animal/hostile/retaliate/rogue/fox/tame/male
 	name = "venard tod"

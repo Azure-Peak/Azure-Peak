@@ -31,8 +31,19 @@ GLOBAL_LIST_INIT(feed_categories, list(
 		/obj/item/reagent_containers/food/snacks/rogue/egg,
 	),
 	FEED_MEAT = list(
-		/obj/item/reagent_containers/food/snacks/rogue/meat,
+		/obj/item/reagent_containers/food/snacks/rogue/meat/steak,
+		/obj/item/reagent_containers/food/snacks/rogue/meat/poultry,
+		/obj/item/reagent_containers/food/snacks/rogue/meat/rabbit,
+		/obj/item/reagent_containers/food/snacks/rogue/meat/spider,
+		/obj/item/reagent_containers/food/snacks/rogue/meat/wolf,
+		/obj/item/reagent_containers/food/snacks/rogue/meat/rat,
+		/obj/item/reagent_containers/food/snacks/rogue/meat/bear,
 		/obj/item/reagent_containers/food/snacks/rogue/meat_rotten,
+	),
+	FEED_PORK = list(
+		/obj/item/reagent_containers/food/snacks/rogue/meat/fatty,
+		/obj/item/reagent_containers/food/snacks/rogue/meat/pork_belly,
+		/obj/item/reagent_containers/food/snacks/rogue/meat/ham,
 	),
 	FEED_OFFAL = list(
 		/obj/item/organ,
@@ -47,3 +58,9 @@ GLOBAL_LIST_INIT(feed_categories, list(
 	. = list()
 	for(var/category in categories)
 		. |= GLOB.feed_categories[category]
+
+/proc/feed_typecache(list/categories)
+	. = list()
+	for(var/category in categories)
+		for(var/path in typecacheof(GLOB.feed_categories[category], only_root_path = (category in FEED_WHOLE_CUTS_ONLY)))
+			.[path] = TRUE
