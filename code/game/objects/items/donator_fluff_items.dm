@@ -5515,9 +5515,6 @@
 	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
 	anvilrepair = /datum/skill/craft/armorsmithing
 
-/obj/item/clothing/head/roguetown/helmet/sallet/visored/donator_norgi_burgeonet/attackby(obj/item/W, mob/living/user, params)
-	return
-
 /obj/item/clothing/head/roguetown/helmet/sallet/visored/donator_norgi_burgeonet/dec
 	name = "decorated burgeonet"
 	icon_state = "visoredburgeonetdec"
