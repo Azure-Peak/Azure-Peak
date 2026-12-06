@@ -1,6 +1,10 @@
 /datum/component/ranged_evade
 	var/escaping_zone = FALSE
 	var/telegraph_check_pending = FALSE
+	var/telegraph_read_until = 0
+	var/telegraph_committed = FALSE
+	var/telegraph_escapes_left = 0
+	var/telegraph_balk_until = 0
 	var/datum/weakref/last_shooter_ref
 	var/last_shot_at = 0
 	var/list/volley_lines
@@ -23,24 +27,45 @@
 	var/datum/ai_controller/controller = source.ai_controller
 	if(telegraph_check_pending || escaping_zone || !controller || source.client)
 		return
-	if(world.time < controller.blackboard[BB_EVADE_COMMIT_UNTIL])
-		return
-	var/commit_chance = RANGED_EVADE_TELEGRAPH_COMMIT_CHANCE + (melee_blocker(source) ? RANGED_EVADE_TELEGRAPH_COMMIT_MELEE : 0)
-	if(prob(commit_chance))
-		controller.set_blackboard_key(BB_EVADE_COMMIT_UNTIL, world.time + telegraph.duration)
-		AI_THINK(source, "EVADE: pushing through the telegraph ([commit_chance]%)")
+	if(!read_telegraph(source))
 		return
 	notice_telegraph()
+
+/datum/component/ranged_evade/proc/read_telegraph(mob/living/source)
+	if(world.time < telegraph_read_until)
+		return !telegraph_committed
+	telegraph_read_until = world.time + RANGED_EVADE_TELEGRAPH_READ_TIME
+	telegraph_balk_until = 0
+	var/commit_chance = RANGED_EVADE_TELEGRAPH_COMMIT_CHANCE + (melee_blocker(source) ? RANGED_EVADE_TELEGRAPH_COMMIT_MELEE : 0)
+	telegraph_committed = prob(commit_chance)
+	telegraph_escapes_left = telegraph_committed ? 0 : RANGED_EVADE_TELEGRAPH_ESCAPES
+	if(telegraph_committed)
+		AI_THINK(source, "EVADE: pushing through the telegraph ([commit_chance]%)")
+	else
+		AI_THINK(source, "EVADE: wary of the telegraph")
+	return !telegraph_committed
+
+/datum/component/ranged_evade/proc/balks_at_telegraph(mob/living/source)
+	if(!read_telegraph(source))
+		return FALSE
+	if(!telegraph_balk_until)
+		telegraph_balk_until = world.time + RANGED_EVADE_TELEGRAPH_BALK + rand(0, RANGED_NPC_REACTION_JITTER)
+		AI_THINK(source, "EVADE: balking at the telegraph's edge")
+	return world.time < telegraph_balk_until
 
 /datum/component/ranged_evade/proc/notice_telegraph()
 	var/mob/living/source = parent
 	telegraph_check_pending = FALSE
 	if(!in_danger(get_turf(source)))
 		return
+	if(telegraph_escapes_left <= 0)
+		AI_THINK(source, "EVADE: caught in the telegraph, no escape left")
+		return
 	if(!escaping_zone)
 		var/blocker = body_blocker(source)
 		if(!blocker)
 			escaping_zone = TRUE
+			telegraph_escapes_left--
 			var/react_in = reaction_time(source)
 			AI_THINK(source, "EVADE: standing in a telegraph, moving in [react_in * 0.1]s")
 			addtimer(CALLBACK(src, PROC_REF(escape_zone), RANGED_EVADE_TELEGRAPH_ESCAPE_STEPS), react_in)
@@ -177,7 +202,7 @@
 	if(!reaction_mult || !prob(RANGED_EVADE_JUKE_CHANCE / reaction_mult))
 		AI_THINK(source, "EVADE: saw [shooter]'s windup ([windup * 0.1]s), charging on")
 		return
-	var/juke_in = max(reaction_time(source), windup + rand(-RANGED_EVADE_JUKE_TIMING_ERROR, RANGED_EVADE_JUKE_TIMING_ERROR))
+	var/juke_in = reaction_time(source)
 	AI_THINK(source, "EVADE: saw [shooter]'s windup ([windup * 0.1]s), juking in [juke_in * 0.1]s")
 	addtimer(CALLBACK(src, PROC_REF(juke), WEAKREF(shooter)), juke_in)
 
