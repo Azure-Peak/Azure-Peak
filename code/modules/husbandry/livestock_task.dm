@@ -107,7 +107,8 @@ GLOBAL_LIST_INIT(livestock_tasks, init_subtypes_w_path_keys(/datum/livestock_tas
 /datum/livestock_task/reproduce/complete(datum/component/domestic_animal/animal)
 	var/mob/living/simple_animal/pawn = animal.parent
 	var/room = animal.profile.max_population - GLOB.livestock_counts[animal.profile.population_type]
-	for(var/i in 1 to min(animal.breed_counts, room))
+	var/young = animal.breed_counts * animal.profile.young_per_birth
+	for(var/i in 1 to min(young, room))
 		pawn.give_birth()
 	return TRUE
 

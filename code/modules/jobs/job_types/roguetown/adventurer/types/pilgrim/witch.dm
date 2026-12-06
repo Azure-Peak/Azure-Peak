@@ -332,6 +332,9 @@
 /mob/living/simple_animal/hostile/retaliate/rogue/mudcrab/cabbit/witch_shifted
 	name = "lesser cabbit"
 	desc = "Seeing one of these quick beasts is said to bring Xylix's fortune, along with their feet. It looks weak and innocent, and incredibly adorable."
+	becomes_livestock = FALSE
+	tame_chance = 0
+	bonus_tame_chance = 0
 	defprob = 90
 	STASPD = 20
 	STASTR = 1

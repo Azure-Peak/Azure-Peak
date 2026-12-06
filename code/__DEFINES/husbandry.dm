@@ -223,3 +223,27 @@
 #define BEESPIDER_HONEY_PER_PRODUCE 2
 #define BEESPIDER_IDLE_FOOD 1
 #define BEESPIDER_IDLE_TIME (10 MINUTES)
+
+#define CABBIT_MAX_FOOD_UNIT 3
+#define CABBIT_MAX_HERD_SIZE 20
+#define CABBIT_HERD_OFFSETS CHICKEN_HERD_OFFSETS
+#define CABBIT_MAX_POPULATION 50
+#define CABBIT_DIET list(/obj/item/reagent_containers/food/snacks/grown/carrot, /obj/item/reagent_containers/food/snacks/grown/cabbage, /obj/item/reagent_containers/food/snacks/grown/apple, /obj/item/reagent_containers/food/snacks/grown/berries/rogue, /obj/item/natural/hay)
+#define CABBIT_GROW_FOOD 2
+#define CABBIT_GROW_TIME (3 MINUTES)
+#define CABBIT_REPRODUCE_FOOD 1
+#define CABBIT_REPRODUCE_TIME (4 MINUTES)
+#define CABBIT_KITS_PER_BIRTH 2
+#define CABBIT_FUR_CHANCE 25
+#define CABBIT_SPECIALIST_FUR_CHANCE 50
+#define CABBIT_SPECIALIST_MEAT_CHANCE 50
+#define CABBIT_FATTEN_FOOD 2
+#define CABBIT_FATTEN_TIME (6 MINUTES)
+#define CABBIT_IDLE_FOOD 1
+#define CABBIT_IDLE_TIME (10 MINUTES)
+#define CABBIT_FATTENED_BONUS_RABBIT 4
+#define CABBIT_FATTENED_BONUS_FAT 1
+#define CABBIT_FATTENED_BONUS_SINEW 1
+#define CABBIT_FATTENED_BONUS_VISCERA 1
+#define CABBIT_KIT_HEALTH 15
+#define CABBIT_KIT_SCALE 0.6

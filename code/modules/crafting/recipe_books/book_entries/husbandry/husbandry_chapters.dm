@@ -158,7 +158,7 @@
 	if(istype(task, /datum/livestock_task/reproduce/lay_eggs))
 		return "[profile.eggs_per_lay] [display_name(/obj/item/reagent_containers/food/snacks/rogue/egg)]"
 	if(istype(task, /datum/livestock_task/reproduce))
-		return "1 [names_of(young, " or ")]"
+		return "[profile.young_per_birth] [names_of(young, " or ")]"
 	if(istype(task, /datum/livestock_task/produce))
 		return "[profile.produce_amount] [display_name(profile.produce_output)]"
 	if(istype(task, /datum/livestock_task/fatten))
@@ -285,3 +285,12 @@
 	diet = /mob/living/simple_animal/hostile/retaliate/rogue/spider/tame::food_type
 	eats_carcasses = TRUE
 	carcass = /mob/living/simple_animal/hostile/retaliate/rogue/spider/tame::butcher_results
+
+/datum/book_entry/husbandry/animal/cabbit
+	name = "Cabbits"
+	book_priority = 73
+	females = list(/mob/living/simple_animal/hostile/retaliate/rogue/mudcrab/cabbit/tame)
+	males = list(/mob/living/simple_animal/hostile/retaliate/rogue/mudcrab/cabbit/tame/male)
+	young = list(/mob/living/simple_animal/hostile/retaliate/rogue/mudcrab/cabbit/tame/kit)
+	diet = /mob/living/simple_animal/hostile/retaliate/rogue/mudcrab/cabbit/tame::food_type
+	carcass = /mob/living/simple_animal/hostile/retaliate/rogue/mudcrab/cabbit/tame::butcher_results

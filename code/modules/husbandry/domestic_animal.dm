@@ -272,6 +272,12 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 		pawn.death()
 	if(!carcass)
 		return
+	if(is_specialist(user))
+		for(var/bonus_path in profile.specialist_slaughter_bonus)
+			if(!prob(profile.specialist_slaughter_bonus[bonus_path]))
+				continue
+			carcass.butcher_results[bonus_path] += 1
+			carcass.perfect_butcher_results[bonus_path] += 1
 	if(hook && carcass.buckled != hook)
 		hook.hang(carcass)
 	carcass.butcher(user, !!hook)

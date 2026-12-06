@@ -27,6 +27,10 @@ GLOBAL_LIST_INIT(herd_specialties, list(
 		/mob/living/simple_animal/hostile/retaliate/rogue/chicken = 7,
 		/mob/living/simple_animal/hostile/retaliate/rogue/chicken/rooster = 1,
 	)),
+	"Warrener" = list(TRAIT_WARRENER, list(
+		/mob/living/simple_animal/hostile/retaliate/rogue/mudcrab/cabbit/tame = 7,
+		/mob/living/simple_animal/hostile/retaliate/rogue/mudcrab/cabbit/tame/male = 1,
+	)),
 	"Spiderward" = list(TRAIT_SPIDERWARD, list(
 		/mob/living/simple_animal/hostile/retaliate/rogue/spider/tame = 3,
 		/mob/living/simple_animal/hostile/retaliate/rogue/spider/tame/male = 1,

@@ -17,6 +17,8 @@ GLOBAL_LIST_INIT(livestock_profiles, init_subtypes_w_path_keys(/datum/livestock_
 	var/eggs_per_lay = 0
 	var/specialist_trait
 	var/specialist_produce_bonus = 0
+	var/young_per_birth = 1
+	var/list/specialist_slaughter_bonus
 	var/list/fattened_butcher_bonus
 
 /datum/livestock_profile/New()
@@ -183,3 +185,31 @@ GLOBAL_LIST_INIT(livestock_profiles, init_subtypes_w_path_keys(/datum/livestock_
 	)
 	produce_output = /obj/item/reagent_containers/food/snacks/rogue/honey/spider
 	produce_amount = BEESPIDER_HONEY_PER_PRODUCE
+
+/datum/livestock_profile/cabbit
+	specialist_trait = TRAIT_WARRENER
+	young_per_birth = CABBIT_KITS_PER_BIRTH
+	specialist_slaughter_bonus = list(
+		/obj/item/natural/fur/rabbit = CABBIT_SPECIALIST_FUR_CHANCE,
+		/obj/item/reagent_containers/food/snacks/rogue/meat/rabbit = CABBIT_SPECIALIST_MEAT_CHANCE,
+	)
+	max_food_unit = CABBIT_MAX_FOOD_UNIT
+	max_population = CABBIT_MAX_POPULATION
+	max_herd_size = CABBIT_MAX_HERD_SIZE
+	herd_offsets = CABBIT_HERD_OFFSETS
+	herd_word = "colony"
+	grazes = TRUE
+	female_default_task = /datum/livestock_task/fatten
+	male_default_task = /datum/livestock_task/fatten
+	tasks = list(
+		/datum/livestock_task/grow = list(CABBIT_GROW_FOOD, CABBIT_GROW_TIME),
+		/datum/livestock_task/reproduce = list(CABBIT_REPRODUCE_FOOD, CABBIT_REPRODUCE_TIME),
+		/datum/livestock_task/fatten = list(CABBIT_FATTEN_FOOD, CABBIT_FATTEN_TIME),
+		/datum/livestock_task/idle = list(CABBIT_IDLE_FOOD, CABBIT_IDLE_TIME),
+	)
+	fattened_butcher_bonus = list(
+		/obj/item/reagent_containers/food/snacks/rogue/meat/rabbit = CABBIT_FATTENED_BONUS_RABBIT,
+		/obj/item/reagent_containers/food/snacks/fat = CABBIT_FATTENED_BONUS_FAT,
+		/obj/item/alch/sinew = CABBIT_FATTENED_BONUS_SINEW,
+		/obj/item/alch/viscera = CABBIT_FATTENED_BONUS_VISCERA,
+	)

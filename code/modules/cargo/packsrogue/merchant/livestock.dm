@@ -117,6 +117,20 @@
 					/mob/living/simple_animal/hostile/retaliate/rogue/spider/tame/male,
 				)
 
+/datum/supply_pack/rogue/livestock/cabbit
+	name = "Cabbit Doe"
+	cost = 30
+	contains = list(
+					/mob/living/simple_animal/hostile/retaliate/rogue/mudcrab/cabbit/tame,
+				)
+
+/datum/supply_pack/rogue/livestock/cabbit_buck
+	name = "Cabbit Buck"
+	cost = 25
+	contains = list(
+					/mob/living/simple_animal/hostile/retaliate/rogue/mudcrab/cabbit/tame/male,
+				)
+
 /datum/supply_pack/rogue/livestock/queen_bee
 	name = "Queen Bee"
 	cost = 80
