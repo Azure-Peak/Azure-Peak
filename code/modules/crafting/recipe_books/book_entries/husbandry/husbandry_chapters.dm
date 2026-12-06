@@ -49,6 +49,8 @@
 
 		<p>Branding may only applies to domestic animals. This precludes complex, human-like beings.</p>
 
+		<p>You can use a branding iron to give up brands, in case of you accidentally losing branded animals that count against your herd cap. They will die if not claimed within [DisplayTimeText(LIVESTOCK_ABANDONED_LIFETIME)], leaving their bodies behind.</p>
+
 		<h3>Taming</h3>
 		<p>Taming can be done by giving a wild animal the type of food it wants. Taming by an unskilled tamer can result in them becoming aggressive and attacking you, and taming already aggressive animal is a risky business. A person with the herdsman or monster hunter traits (Herders or Towner Hunter) can tame with much less risks.</p>
 
