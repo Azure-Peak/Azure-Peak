@@ -125,6 +125,7 @@ GLOBAL_VAR_INIT(branded_livestock_herds, 0)
 
 /datum/component/domestic_animal/proc/on_attacked(mob/living/simple_animal/victim, atom/attacker)
 	SIGNAL_HANDLER
+	victim.ai_controller?.PauseAi(0)
 	if(!isliving(attacker))
 		return
 	var/broke_trust = FALSE
@@ -682,6 +683,7 @@ GLOBAL_VAR_INIT(branded_livestock_herds, 0)
 
 /datum/component/domestic_animal/proc/open_menu(mob/user)
 	var/mob/living/simple_animal/pawn = parent
+	pawn.hold_still()
 	var/list/options = available_active_tasks()
 	var/can_gather = length(gatherable_nearby())
 	var/datum/livestock_task/reproduce/breed = breed_task()

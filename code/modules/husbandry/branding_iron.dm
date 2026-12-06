@@ -83,6 +83,7 @@
 		to_chat(user, span_warning("\The [animal] [domestic.count > 1 ? "bear" : "bears"] [domestic.brand.name]'s brand and [domestic.count > 1 ? "do" : "does"] not trust me."))
 		return
 	user.visible_message(span_notice("[user] presses \the [src] to \the [animal]."), span_notice("I press \the [src] to \the [animal]."))
+	animal.hold_still()
 	if(!do_after(user, LIVESTOCK_BRAND_TIME, target = animal) || QDELETED(domestic) || animal.stat == DEAD || !is_hot())
 		return
 	domestic.set_brand(my_brand)

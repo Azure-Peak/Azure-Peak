@@ -1279,6 +1279,13 @@
 		return FALSE
 	return ..()
 
+/mob/living/simple_animal/proc/hold_still()
+	if(!ai_controller || ai_controller.has_aggro())
+		return
+	if(!HAS_TRAIT(src, TRAIT_DOMESTIC_ANIMAL) && !tame)
+		return
+	ai_controller.PauseAi(LIVESTOCK_HANDLED_HOLD_TIME)
+
 /mob/living/simple_animal/proc/eat_plants()
 
 	var/obj/item/reagent_containers/food/I = locate(/obj/item/reagent_containers/food) in loc

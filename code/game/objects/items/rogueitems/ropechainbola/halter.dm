@@ -136,6 +136,7 @@
 	if(LAZYLEN(led) >= HALTER_MAX_LED)
 		to_chat(user, span_warning("This halter is full."))
 		return
+	animal.hold_still()
 	if(!do_after(user, HALTER_TIE_TIME, target = animal) || QDELETED(animal) || animal.stat == DEAD || animal.GetComponent(/datum/component/leash) || LAZYLEN(led) >= HALTER_MAX_LED)
 		return
 	LAZYADD(led, animal)
