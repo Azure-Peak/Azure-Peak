@@ -57,6 +57,35 @@
 		</div>
 	"}
 
+/datum/book_entry/husbandry/specialties
+	name = "Specialties"
+	category = "Guide"
+	book_priority = 95
+
+/datum/book_entry/husbandry/specialties/inner_book_html(mob/user)
+	return "<div>[specialty_table()]</div>"
+
+/datum/book_entry/husbandry/specialties/proc/specialty_table()
+	var/cell = "style='padding: 4px 14px; border-bottom: 1px dashed #6b5a3e; text-align: left; vertical-align: top;'"
+	var/html = "<table style='border-collapse: collapse; margin-top: 8px;'>"
+	html += "<tr><th [cell]>Specialty</th><th [cell]>Trait</th><th [cell]>Starting herd</th></tr>"
+	html += "<tr><td [cell]>All herders</td><td [cell]>[GLOB.roguetraits[TRAIT_HERDSMAN]]</td><td [cell]></td></tr>"
+	for(var/specialty_name in GLOB.herd_specialties)
+		var/list/specialty = GLOB.herd_specialties[specialty_name]
+		var/list/starts_with = list()
+		var/list/herds = specialty[2]
+		for(var/animal_type in herds)
+			starts_with += "[herds[animal_type]] [starting_name(animal_type)]"
+		if(length(specialty) >= 3)
+			for(var/tool_type in specialty[3])
+				starts_with += starting_name(tool_type)
+		html += "<tr><td [cell]>[specialty_name]</td><td [cell]>[GLOB.roguetraits[specialty[1]]]</td><td [cell]>[english_list(starts_with)]</td></tr>"
+	html += "</table>"
+	return html
+
+/datum/book_entry/husbandry/specialties/proc/starting_name(atom/thing)
+	return LOWER_TEXT(replacetext(replacetext(initial(thing.name), "\improper", ""), "\proper", ""))
+
 /datum/book_entry/husbandry/tools
 	name = "Tools"
 	category = "Guide"
