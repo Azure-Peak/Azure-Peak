@@ -447,7 +447,7 @@ GLOBAL_VAR_INIT(branded_livestock_herds, 0)
 	if(pawn.adult_growth)
 		return "is not grown"
 	if(pawn.ssaddle || pawn.bbarding || pawn.ccaparison || pawn.has_buckled_mobs())
-		return "is still tacked up"
+		return "is still haltered"
 	if(!brand)
 		return "is unbranded"
 	if(!local_stock)
@@ -865,7 +865,7 @@ GLOBAL_VAR_INIT(branded_livestock_herds, 0)
 		if(isnull(solo_can_buckle))
 			solo_can_buckle = pawn.can_buckle
 			solo_can_saddle = pawn.can_saddle
-		pawn.can_buckle = FALSE
+		pawn.can_buckle = profile.herd_rideable ? solo_can_buckle : FALSE
 		pawn.can_saddle = FALSE
 	else
 		pawn.name = base_name

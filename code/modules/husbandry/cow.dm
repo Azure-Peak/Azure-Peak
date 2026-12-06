@@ -37,6 +37,9 @@
 	STASTR = 12
 	childtype = list(/mob/living/simple_animal/hostile/retaliate/rogue/cow/cowlet = 50, /mob/living/simple_animal/hostile/retaliate/rogue/cow/bullet = 50)
 	remains_type = /obj/effect/decal/remains/cow
+	can_buckle = TRUE
+	buckle_lying = 0
+	ride_move_delay = CATTLE_RIDE_MOVE_DELAY
 
 //new ai, old ai off
 	ai_controller = /datum/ai_controller/generic
@@ -81,6 +84,7 @@
 	STACON = 5
 	STASTR = 5
 	STASPD = 5
+	can_buckle = FALSE
 	adult_growth = /mob/living/simple_animal/hostile/retaliate/rogue/cow
 
 /mob/living/simple_animal/hostile/retaliate/rogue/cow/simple_limb_hit(zone)
@@ -159,6 +163,9 @@
 	STASTR = 12
 	STASPD = 2
 	remains_type = /obj/effect/decal/remains/cow
+	can_buckle = TRUE
+	buckle_lying = 0
+	ride_move_delay = CATTLE_RIDE_MOVE_DELAY
 
 	//new ai, old ai off
 	ai_controller = /datum/ai_controller/generic/retaliate
@@ -222,6 +229,7 @@
 
 /mob/living/simple_animal/hostile/retaliate/rogue/bull/Initialize(mapload)
 	. = ..()
+	setup_mount()
 	AddElement(/datum/element/ai_retaliate)
 	ai_controller.set_blackboard_key(BB_BASIC_FOODS, typecacheof(food_type))
 
@@ -247,10 +255,12 @@
 	STACON = 5
 	STASTR = 5
 	STASPD = 5
+	can_buckle = FALSE
 	adult_growth = /mob/living/simple_animal/hostile/retaliate/rogue/bull
 
 /mob/living/simple_animal/hostile/retaliate/rogue/cow/Initialize(mapload)
 	. = ..()
+	setup_mount()
 	AddElement(/datum/element/ai_retaliate)
 	ai_controller.set_blackboard_key(BB_BASIC_FOODS, typecacheof(food_type))
 

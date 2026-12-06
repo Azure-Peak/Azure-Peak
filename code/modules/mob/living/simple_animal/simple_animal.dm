@@ -1154,7 +1154,16 @@
 	mounted_overlay.appearance_flags = RESET_ALPHA
 	add_overlay(mounted_overlay)
 
+/mob/living/simple_animal/proc/is_herd()
+	var/datum/component/domestic_animal/domestic = GetComponent(/datum/component/domestic_animal)
+	return domestic && domestic.count > 1
+
+/mob/living/simple_animal/proc/can_gallop()
+	return gallops && !is_herd()
+
 /mob/living/simple_animal/proc/adjust_speed(mob/living/driver)
+	if(is_herd())
+		return LIVESTOCK_HERD_RIDE_DELAY
 	var/delay = ride_move_delay
 	if(driver?.m_intent == MOVE_INTENT_RUN)
 		delay -= 1
@@ -1237,7 +1246,7 @@
 		if(rider.restrained(TRUE) || rider.incapacitated(FALSE, TRUE))
 			continue
 		var/skill = ride_skill(rider)
-		if(gallops && rider.m_intent == MOVE_INTENT_RUN && skill < SKILL_LEVEL_MASTER)
+		if(can_gallop() && rider.m_intent == MOVE_INTENT_RUN && skill < SKILL_LEVEL_MASTER)
 			violent_dismount(rider)
 		else if((source == src || source == rider) && skill < SKILL_LEVEL_JOURNEYMAN && prob(min(damage, 25) * (SKILL_LEVEL_JOURNEYMAN - skill)))
 			violent_dismount(rider)

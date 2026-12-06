@@ -20,6 +20,7 @@ GLOBAL_LIST_INIT(livestock_profiles, init_subtypes_w_path_keys(/datum/livestock_
 	var/list/specialist_slaughter_bonus
 	var/list/fattened_butcher_bonus
 	var/export_price = 0
+	var/herd_rideable = FALSE
 
 /datum/livestock_profile/New()
 	. = ..()
@@ -32,6 +33,7 @@ GLOBAL_LIST_INIT(livestock_profiles, init_subtypes_w_path_keys(/datum/livestock_
 	specialist_trait = TRAIT_COWHERD
 	specialist_produce_bonus = CATTLE_SPECIALIST_BONUS_MILK
 	max_herd_size = CATTLE_MAX_HERD_SIZE
+	herd_rideable = TRUE
 	grazes = TRUE
 	female_default_task = /datum/livestock_task/produce/milk
 	male_default_task = /datum/livestock_task/fatten
@@ -136,6 +138,7 @@ GLOBAL_LIST_INIT(livestock_profiles, init_subtypes_w_path_keys(/datum/livestock_
 	max_herd_size = SAIGA_MAX_HERD_SIZE
 	specialist_trait = TRAIT_STUDMASTER
 	export_price = SAIGA_EXPORT_PRICE
+	herd_rideable = TRUE
 	grazes = TRUE
 	female_default_task = /datum/livestock_task/fatten
 	male_default_task = /datum/livestock_task/fatten
@@ -154,6 +157,7 @@ GLOBAL_LIST_INIT(livestock_profiles, init_subtypes_w_path_keys(/datum/livestock_
 	max_herd_size = FOGBEAST_MAX_HERD_SIZE
 	specialist_trait = TRAIT_STUDMASTER
 	export_price = FOGBEAST_EXPORT_PRICE
+	herd_rideable = TRUE
 	female_default_task = /datum/livestock_task/fatten
 	male_default_task = /datum/livestock_task/fatten
 	tasks = list(
