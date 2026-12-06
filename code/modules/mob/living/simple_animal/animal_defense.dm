@@ -347,8 +347,6 @@
 			stun_time = 0
 		if(stun_time && !target.Stun(stun_time))
 			stun_time = 0
-		if(stun_time)
-			target.apply_status_effect(/datum/status_effect/debuff/vulnerable, KICK_VULNERABLE_ANIMAL)
 		if(stun_time && target_collateral_mob)
 			if(target_collateral_mob.mob_size <= target.mob_size)
 				if(isanimal(target_collateral_mob))
