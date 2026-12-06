@@ -126,27 +126,29 @@ SUBSYSTEM_DEF(economy)
 	roll_economic_events()
 
 /datum/controller/subsystem/economy/proc/roll_economic_events()
-	roll_event_kind(TRUE, ECON_EVENT_FISH_CROP_ACTIVE, ECON_EVENT_FISH_CROP_ACTIVE)
-	roll_event_kind(FALSE, ECON_EVENT_OTHER_MIN, ECON_EVENT_OTHER_MAX)
+	for(var/kind in ECON_EVENT_PRODUCER_KINDS)
+		if(!count_economic_events(kind))
+			roll_single_event(kind)
+	roll_event_kind(ECON_EVENT_KIND_OTHER, ECON_EVENT_OTHER_MIN, ECON_EVENT_OTHER_MAX)
 
-/datum/controller/subsystem/economy/proc/roll_event_kind(fish_crops, min_count, max_count)
+/datum/controller/subsystem/economy/proc/roll_event_kind(kind, min_count, max_count)
 	var/wanted = rand(min_count, max_count)
-	while(count_economic_events(fish_crops) >= wanted)
-		if(!displace_oldest_event(fish_crops))
+	while(count_economic_events(kind) >= wanted)
+		if(!displace_oldest_event(kind))
 			break
-	while(count_economic_events(fish_crops) < wanted)
-		if(!roll_single_event(fish_crops))
+	while(count_economic_events(kind) < wanted)
+		if(!roll_single_event(kind))
 			break
 
-/datum/controller/subsystem/economy/proc/count_economic_events(fish_crops)
+/datum/controller/subsystem/economy/proc/count_economic_events(kind)
 	. = 0
 	for(var/datum/economic_event/E as anything in GLOB.active_economic_events)
-		if(E.fish_crops == fish_crops)
+		if(E.kind == kind)
 			.++
 
-/datum/controller/subsystem/economy/proc/displace_oldest_event(fish_crops)
+/datum/controller/subsystem/economy/proc/displace_oldest_event(kind)
 	for(var/datum/economic_event/E as anything in GLOB.active_economic_events)
-		if(E.fish_crops != fish_crops || E.day_started >= ECONOMY_DAY)
+		if(E.kind != kind || E.day_started >= ECONOMY_DAY)
 			continue
 		end_economic_event(E)
 		return TRUE
@@ -160,11 +162,11 @@ SUBSYSTEM_DEF(economy)
 			return TRUE
 	return FALSE
 
-/datum/controller/subsystem/economy/proc/roll_single_event(fish_crops)
+/datum/controller/subsystem/economy/proc/roll_single_event(kind)
 	var/list/eligible = list()
 	for(var/path in subtypesof(/datum/economic_event))
 		var/datum/economic_event/probe = path
-		if(!initial(probe.name) || initial(probe.fish_crops) != fish_crops)
+		if(!initial(probe.name) || initial(probe.kind) != kind)
 			continue
 		var/cooled_until = event_path_cooldowns[path]
 		if(cooled_until && ECONOMY_DAY < cooled_until)

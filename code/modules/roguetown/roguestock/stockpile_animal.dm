@@ -155,7 +155,7 @@
 	category = "Animal"
 
 /datum/roguestock/stockpile/butter
-	market_target = MARKET_TARGET_STANDARD
+	market_target = MARKET_TARGET_LOW
 	name = "Butter"
 	desc = "The product of milk and salt."
 	item_type = /obj/item/reagent_containers/food/snacks/butter
@@ -163,7 +163,7 @@
 	category = "Animal"
 
 /datum/roguestock/stockpile/cheese
-	market_target = MARKET_TARGET_BULK
+	market_target = MARKET_TARGET_LOW
 	name = "Cheese Wheel"
 	desc = "The product of milk and salt."
 	item_type = /obj/item/reagent_containers/food/snacks/rogue/cheddar
