@@ -40,6 +40,14 @@
 
 		<h3>Reproduction</h3>
 		<p>Animals, if indoor, will only reproduce if they are on top of dirt, mud, or hay bedding.</p>
+
+		<h3>Branding</h3>
+		<p>Animals must be branded before they will breed. Brand is inherited by their youngs from their mother. Starting herd (Excepting the one spawned on map!) will inherit your brand, brand is counted per person and tracks with your real name. Branding can be done with branding iron which can be bought cheaply at the Merchant's or forged.</p>
+
+		<p>Branding may only applies to domestic animals. This precludes complex, human-like beings.</p>
+
+		<h3>Population Cap</h3>
+		<p>Every person have up to a population cap of [LIVESTOCK_BRAND_MAX_HERDS] they can have, if they have the Herdsman trait, they have [LIVESTOCK_BRAND_MAX_HERDS_HERDSMAN]. Once there's more than [LIVESTOCK_MAX_BRANDED_HERDS] individual animal no animals can breed on the whole map to avoid lag.</p>
 		</div>
 	"}
 

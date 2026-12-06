@@ -56,12 +56,15 @@
 		heat()
 		user.visible_message(span_notice("[user] heats \the [src] over \the [target]."), span_notice("I heat \the [src] over \the [target]."))
 		return TRUE
-	var/mob/living/simple_animal/animal = target
-	if(!istype(animal))
+	if(!isliving(target))
 		return ..()
-	var/datum/component/domestic_animal/domestic = animal.GetComponent(/datum/component/domestic_animal)
+	if(target == user)
+		to_chat(user, span_warning(pick("You're fairly sure you belong to yourself.", "I brand, therefore I am.", "You sure about this?", "Who am I to judge?", "Odd choice.")))
+		return TRUE
+	var/datum/component/domestic_animal/domestic = target.GetComponent(/datum/component/domestic_animal)
 	if(!domestic)
-		return ..()
+		to_chat(user, span_warning(pick("That's outlawed in this realm. Fool.", "Not todae.", "The gods forbid this.")))
+		return TRUE
 	brand(domestic, user)
 	return TRUE
 
