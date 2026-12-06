@@ -20,6 +20,7 @@
 	var/force_teleports
 	var/datum/callback/break_callback
 	var/duration
+	var/tight = FALSE
 
 	var/list/beams = list()
 
@@ -131,6 +132,11 @@
 	if (performing_path_move)
 		return NONE
 
+	if (tight)
+		if (source.throwing || source.pulledby)
+			return NONE
+		return COMPONENT_MOVABLE_BLOCK_PRE_MOVE
+
 	var/new_distance = distance_to_owner(new_location)
 	if (new_distance <= distance || new_distance <= distance_to_owner(source))
 		return NONE
@@ -170,7 +176,9 @@
 	current_path_tick += 1
 	var/our_path_tick = current_path_tick
 
-	var/same_level = get_turf(parent)?.z == get_turf(owner)?.z
+	var/turf/parent_turf = get_turf(parent)
+	var/turf/owner_turf = get_turf(owner)
+	var/same_level = parent_turf && owner_turf && parent_turf.z == owner_turf.z
 	var/list/path = get_path_to(parent, get_turf(owner), TYPE_PROC_REF(/turf, Heuristic_cardinal_3d), mintargetdist = same_level ? distance : null, adjacent = TYPE_PROC_REF(/turf, reachableTurftest_ignoring_mobs))
 	if (!same_level && length(path))
 		path.len--
@@ -216,6 +224,16 @@
 
 	performing_path_move = FALSE
 	SEND_SIGNAL(parent, COMSIG_LEASH_PATH_COMPLETE)
+
+/datum/component/leash/proc/pull_to(turf/destination)
+	var/atom/movable/movable_parent = parent
+	if (performing_path_move || !destination || movable_parent.loc == destination)
+		return FALSE
+	if (movable_parent.z != destination.z || !destination.Adjacent(movable_parent))
+		return FALSE
+	performing_path_move = TRUE
+	. = movable_parent.Move(destination)
+	performing_path_move = FALSE
 
 /datum/component/leash/proc/distance_to_owner(atom/from)
 	var/turf/here = get_turf(from)
