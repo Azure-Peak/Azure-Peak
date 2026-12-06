@@ -158,7 +158,7 @@
 	bonus_tame_chance = 0
 	faction = list(FACTION_WOLFS)
 	livestock_profile = /datum/livestock_profile/fox
-	food_type = FOX_DIET
+	diet = FOX_DIET
 	ai_controller = /datum/ai_controller/generic/retaliate
 	animal_species = /mob/living/simple_animal/hostile/retaliate/rogue/fox/tame/male
 	childtype = list(

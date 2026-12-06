@@ -385,7 +385,7 @@ GLOBAL_VAR_INIT(branded_livestock_herds, 0)
 	else
 		. += span_info("A domestic animal.")
 	var/grazing = profile.grazes ? ", or let it graze tall grass" : ""
-	. += span_info("Feed it by hand or on the ground[grazing]. It holds [max_food_unit] handfuls of feed: crops, meat and body parts count for two, grass, hay, seeds, worms, acorns and organs for one. It eats all the feed a task needs as soon as the task begins, and if it goes unfed for [DisplayTimeText(LIVESTOCK_STARVING_LOSE_FATTENED)] it loses its fattening.")
+	. += span_info("Feed it by hand or on the ground[grazing]. It holds [max_food_unit] handfuls of feed: crops, meat and body parts count for two, grass, hay, seeds, worms, acorns, organs and rotten meat for one. It eats all the feed a task needs as soon as the task begins, and if it goes unfed for [DisplayTimeText(LIVESTOCK_STARVING_LOSE_FATTENED)] it loses its fattening.")
 	if(pawn.ai_controller && (locate(/datum/ai_planning_subtree/eat_dead_body) in pawn.ai_controller.planning_subtrees))
 		. += span_info("It eats bodies it finds, except dead livestock, anything on a meathook, and anything that was played by a player.")
 	if(!pawn.adult_growth)
@@ -492,6 +492,7 @@ GLOBAL_VAR_INIT(branded_livestock_herds, 0)
 		/obj/item/natural/acorn,
 		/obj/item/seeds,
 		/obj/item/organ,
+		/obj/item/reagent_containers/food/snacks/rogue/meat_rotten,
 	))
 	var/food_type = food.type
 	var/obj/item/natural/bundle/bundle = food

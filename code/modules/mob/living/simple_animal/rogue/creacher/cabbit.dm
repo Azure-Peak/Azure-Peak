@@ -66,7 +66,7 @@
 	tame_chance = 0
 	bonus_tame_chance = 0
 	livestock_profile = /datum/livestock_profile/cabbit
-	food_type = CABBIT_DIET
+	diet = CABBIT_DIET
 	ai_controller = /datum/ai_controller/generic
 	animal_species = /mob/living/simple_animal/hostile/retaliate/rogue/mudcrab/cabbit/tame/male
 	childtype = list(

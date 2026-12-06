@@ -2215,6 +2215,7 @@
 #include "code\modules\husbandry\chicken.dm"
 #include "code\modules\husbandry\cow.dm"
 #include "code\modules\husbandry\domestic_animal.dm"
+#include "code\modules\husbandry\feed.dm"
 #include "code\modules\husbandry\fogbeast.dm"
 #include "code\modules\husbandry\goat.dm"
 #include "code\modules\husbandry\herd_specialty.dm"

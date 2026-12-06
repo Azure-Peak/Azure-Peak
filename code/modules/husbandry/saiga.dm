@@ -44,13 +44,7 @@
 	base_intents = list(/datum/intent/simple/headbutt/saiga)
 	health = SAIGA_HEALTH
 	maxHealth = SAIGA_HEALTH
-	food_type = list(
-				/obj/item/reagent_containers/food/snacks/grown/wheat,
-				/obj/item/reagent_containers/food/snacks/grown/oat,
-				/obj/item/reagent_containers/food/snacks/grown/apple,
-				/obj/item/reagent_containers/food/snacks/grown/maize,
-				/obj/item/natural/hay,
-				)
+	diet = list(FEED_GRAIN, FEED_FRUIT, FEED_HAY)
 	tame_chance = 25
 	bonus_tame_chance = 15
 	tame_assault_chance = SAIGA_TAMING_ASSAULT_CHANCE

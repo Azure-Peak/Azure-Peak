@@ -153,6 +153,7 @@
 	var/tame = FALSE
 	///What the mob eats, typically used for taming or animal husbandry.
 	var/list/food_type
+	var/list/diet
 	///A typecache used for faster lookups of food_type.
 	var/list/food_typecache
 	///Starting success chance for taming.
@@ -238,6 +239,8 @@
 		stack_trace("Simple animal being instantiated in nullspace")
 	apply_combat_skill()
 	apply_anatomy_traits()
+	if(length(diet))
+		food_type = feed_types(diet)
 	if(length(food_type))
 		food_typecache = typecacheof(food_type)
 //	if(dextrous)

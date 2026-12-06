@@ -20,7 +20,7 @@
 
 	health = 140
 	maxHealth = 140
-	food_type = list(/obj/item/reagent_containers/food/snacks/grown/wheat,/obj/item/reagent_containers/food/snacks/grown/oat,/obj/item/reagent_containers/food/snacks/grown/potato/rogue,/obj/item/reagent_containers/food/snacks/grown/nut,/obj/item/natural/acorn,/obj/item/reagent_containers/food/snacks/rogue/meat,/obj/item/organ,/obj/item/bodypart)//Omnivores / Give me your öats bröther for I am starving.
+	diet = list(FEED_GRAIN, FEED_VEGETABLES, FEED_MAST, FEED_MEAT, FEED_OFFAL, FEED_CARRION)
 	tame_chance = 25
 	bonus_tame_chance = 15
 	footstep_type = FOOTSTEP_MOB_SHOE
@@ -143,7 +143,7 @@
 	melee_damage_lower = 35
 	melee_damage_upper = 60
 	environment_smash = ENVIRONMENT_SMASH_NONE
-	food_type = list(/obj/item/reagent_containers/food/snacks/grown/wheat,/obj/item/reagent_containers/food/snacks/grown/oat,/obj/item/reagent_containers/food/snacks/grown/potato/rogue,/obj/item/reagent_containers/food/snacks/grown/nut,/obj/item/natural/acorn,/obj/item/reagent_containers/food/snacks/rogue/meat,/obj/item/organ,/obj/item/bodypart)//Omnivores / Give me your öats bröther for I am starving.
+	diet = list(FEED_GRAIN, FEED_VEGETABLES, FEED_MAST, FEED_MEAT, FEED_OFFAL, FEED_CARRION)
 	footstep_type = FOOTSTEP_MOB_SHOE
 	STACON = 15
 	STAWIL = 20//Beefy

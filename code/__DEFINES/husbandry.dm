@@ -11,6 +11,18 @@
 #define LIVESTOCK_FEED_FORAGE 1
 #define LIVESTOCK_FEED_PER_MANURE 4
 
+#define FEED_GRAIN "grain"
+#define FEED_HAY "hay"
+#define FEED_FRUIT "fruit"
+#define FEED_VEGETABLES "vegetables"
+#define FEED_MAST "nuts and acorns"
+#define FEED_SEEDS "seeds"
+#define FEED_GRUBS "worms"
+#define FEED_EGGS "eggs"
+#define FEED_MEAT "meat"
+#define FEED_OFFAL "offal"
+#define FEED_CARRION "body parts"
+
 #define LIVESTOCK_STARVING_AFTER (10 MINUTES)
 #define LIVESTOCK_IDLE_ACTIVE_RECHECK (30 SECONDS)
 #define LIVESTOCK_DEFEND_RANGE 5
@@ -234,7 +246,7 @@
 
 #define BEESPIDER_MAX_FOOD_UNIT 4
 #define BEESPIDER_MAX_HERD_SIZE 8
-#define BEESPIDER_DIET list(/obj/item/reagent_containers/food/snacks/rogue/meat, /obj/item/reagent_containers/food/snacks/rogue/meat_rotten, /obj/item/organ, /obj/item/bodypart, /obj/item/alch/viscera, /obj/item/natural/worms)
+#define BEESPIDER_DIET list(FEED_MEAT, FEED_OFFAL, FEED_CARRION, FEED_GRUBS)
 #define BEESPIDER_GROW_FOOD 2
 #define BEESPIDER_GROW_TIME (4 MINUTES)
 #define BEESPIDER_REPRODUCE_FOOD 2
@@ -250,7 +262,7 @@
 #define CABBIT_MAX_FOOD_UNIT 3
 #define CABBIT_MAX_HERD_SIZE 20
 #define CABBIT_HERD_OFFSETS CHICKEN_HERD_OFFSETS
-#define CABBIT_DIET list(/obj/item/reagent_containers/food/snacks/grown/carrot, /obj/item/reagent_containers/food/snacks/grown/cabbage, /obj/item/reagent_containers/food/snacks/grown/apple, /obj/item/reagent_containers/food/snacks/grown/berries/rogue, /obj/item/natural/hay)
+#define CABBIT_DIET list(FEED_VEGETABLES, FEED_FRUIT, FEED_HAY)
 #define CABBIT_GROW_FOOD 2
 #define CABBIT_GROW_TIME (3 MINUTES)
 #define CABBIT_REPRODUCE_FOOD 1
@@ -272,7 +284,7 @@
 
 #define FOX_MAX_FOOD_UNIT 4
 #define FOX_MAX_HERD_SIZE 6
-#define FOX_DIET list(/obj/item/reagent_containers/food/snacks/rogue/meat, /obj/item/reagent_containers/food/snacks/rogue/meat_rotten, /obj/item/reagent_containers/food/snacks/rogue/egg, /obj/item/organ, /obj/item/alch/viscera)
+#define FOX_DIET list(FEED_MEAT, FEED_OFFAL, FEED_EGGS)
 #define FOX_GROW_FOOD 4
 #define FOX_GROW_TIME (6 MINUTES)
 #define FOX_REPRODUCE_FOOD 2

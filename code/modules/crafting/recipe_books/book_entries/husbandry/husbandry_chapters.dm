@@ -89,6 +89,23 @@
 /datum/book_entry/husbandry/specialties/proc/starting_name(atom/thing)
 	return LOWER_TEXT(replacetext(replacetext(initial(thing.name), "\improper", ""), "\proper", ""))
 
+/datum/book_entry/husbandry/feed
+	name = "Feed"
+	category = "Guide"
+	book_priority = 93
+
+/datum/book_entry/husbandry/feed/inner_book_html(mob/user)
+	var/cell = "style='padding: 4px 14px; border-bottom: 1px dashed #6b5a3e; text-align: left; vertical-align: top;'"
+	var/html = "<div><table style='border-collapse: collapse; margin-top: 8px;'>"
+	html += "<tr><th [cell]>Feed</th><th [cell]>Includes</th></tr>"
+	for(var/feed in GLOB.feed_categories)
+		var/list/names = list()
+		for(var/atom/thing as anything in GLOB.feed_categories[feed])
+			names |= LOWER_TEXT(initial(thing.name))
+		html += "<tr><td [cell]>[capitalize(feed)]</td><td [cell]>[english_list(names)]</td></tr>"
+	html += "</table></div>"
+	return html
+
 /datum/book_entry/husbandry/tools
 	name = "Tools"
 	category = "Guide"
@@ -177,8 +194,8 @@
 	rows["Maximum herd size"] = profile.max_herd_size
 	rows["Feed capacity"] = "[profile.max_food_unit] handfuls"
 	var/list/eats = list()
-	for(var/path in diet)
-		eats |= display_name(path)
+	if(diet)
+		eats += diet
 	if(profile.grazes)
 		eats += list("tall grass", "hay bales")
 	if(eats_carcasses)
@@ -254,7 +271,7 @@
 	females = list(/mob/living/simple_animal/hostile/retaliate/rogue/cow)
 	males = list(/mob/living/simple_animal/hostile/retaliate/rogue/bull)
 	young = list(/mob/living/simple_animal/hostile/retaliate/rogue/cow/cowlet)
-	diet = /mob/living/simple_animal/hostile/retaliate/rogue/cow::food_type
+	diet = /mob/living/simple_animal/hostile/retaliate/rogue/cow::diet
 	carcass = /mob/living/simple_animal/hostile/retaliate/rogue/cow::butcher_results
 	notes = "Both type of cattle share one global population limit and it will use its mother's breed."
 
@@ -265,7 +282,7 @@
 	females = list(/mob/living/simple_animal/hostile/retaliate/rogue/cow/red)
 	males = list(/mob/living/simple_animal/hostile/retaliate/rogue/bull/red)
 	young = list(/mob/living/simple_animal/hostile/retaliate/rogue/cow/cowlet/red)
-	diet = /mob/living/simple_animal/hostile/retaliate/rogue/cow/red::food_type
+	diet = /mob/living/simple_animal/hostile/retaliate/rogue/cow/red::diet
 	carcass = /mob/living/simple_animal/hostile/retaliate/rogue/cow/red::butcher_results
 	notes = "Both type of cattle share one global population limit and it will use its mother's breed."
 
@@ -276,7 +293,7 @@
 	females = list(/mob/living/simple_animal/hostile/retaliate/rogue/goat)
 	males = list(/mob/living/simple_animal/hostile/retaliate/rogue/goatmale)
 	young = list(/mob/living/simple_animal/hostile/retaliate/rogue/goat/goatlet)
-	diet = /mob/living/simple_animal/hostile/retaliate/rogue/goat::food_type
+	diet = /mob/living/simple_animal/hostile/retaliate/rogue/goat::diet
 	carcass = /mob/living/simple_animal/hostile/retaliate/rogue/goat::butcher_results
 
 /datum/book_entry/husbandry/animal/swine
@@ -286,7 +303,7 @@
 	females = list(/mob/living/simple_animal/hostile/retaliate/rogue/swine)
 	males = list(/mob/living/simple_animal/hostile/retaliate/rogue/swine/hog)
 	young = list(/mob/living/simple_animal/hostile/retaliate/rogue/swine/piglet)
-	diet = /mob/living/simple_animal/hostile/retaliate/rogue/swine::food_type
+	diet = /mob/living/simple_animal/hostile/retaliate/rogue/swine::diet
 	eats_carcasses = TRUE
 	carcass = /mob/living/simple_animal/hostile/retaliate/rogue/swine::butcher_results
 
@@ -297,7 +314,7 @@
 	females = list(/mob/living/simple_animal/hostile/retaliate/rogue/chicken)
 	males = list(/mob/living/simple_animal/hostile/retaliate/rogue/chicken/rooster)
 	young = list(/mob/living/simple_animal/hostile/retaliate/rogue/chick)
-	diet = /mob/living/simple_animal/hostile/retaliate/rogue/chicken::food_type
+	diet = /mob/living/simple_animal/hostile/retaliate/rogue/chicken::diet
 	carcass = /mob/living/simple_animal/hostile/retaliate/rogue/chicken::butcher_results
 
 /datum/book_entry/husbandry/animal/saiga
@@ -307,7 +324,7 @@
 	females = list(/mob/living/simple_animal/hostile/retaliate/rogue/saiga)
 	males = list(/mob/living/simple_animal/hostile/retaliate/rogue/saiga/saigabuck)
 	young = list(/mob/living/simple_animal/hostile/retaliate/rogue/saiga/saigakid)
-	diet = /mob/living/simple_animal/hostile/retaliate/rogue/saiga::food_type
+	diet = /mob/living/simple_animal/hostile/retaliate/rogue/saiga::diet
 	carcass = /mob/living/simple_animal/hostile/retaliate/rogue/saiga::butcher_results
 
 /datum/book_entry/husbandry/animal/fogbeast
@@ -320,7 +337,7 @@
 		/mob/living/simple_animal/hostile/retaliate/rogue/fogbeast/kid,
 		/mob/living/simple_animal/hostile/retaliate/rogue/fogbeast/kid/male,
 	)
-	diet = /mob/living/simple_animal/hostile/retaliate/rogue/fogbeast::food_type
+	diet = /mob/living/simple_animal/hostile/retaliate/rogue/fogbeast::diet
 	carcass = /mob/living/simple_animal/hostile/retaliate/rogue/fogbeast::butcher_results
 
 /datum/book_entry/husbandry/animal/beespider
@@ -330,7 +347,7 @@
 	females = list(/mob/living/simple_animal/hostile/retaliate/rogue/spider/tame)
 	males = list(/mob/living/simple_animal/hostile/retaliate/rogue/spider/tame/male)
 	young = list(/mob/living/simple_animal/hostile/retaliate/rogue/spider/tame/spiderling)
-	diet = /mob/living/simple_animal/hostile/retaliate/rogue/spider/tame::food_type
+	diet = /mob/living/simple_animal/hostile/retaliate/rogue/spider/tame::diet
 	eats_carcasses = TRUE
 	carcass = /mob/living/simple_animal/hostile/retaliate/rogue/spider/tame::butcher_results
 
@@ -341,7 +358,7 @@
 	females = list(/mob/living/simple_animal/hostile/retaliate/rogue/fox/tame)
 	males = list(/mob/living/simple_animal/hostile/retaliate/rogue/fox/tame/male)
 	young = list(/mob/living/simple_animal/hostile/retaliate/rogue/fox/tame/kit)
-	diet = /mob/living/simple_animal/hostile/retaliate/rogue/fox/tame::food_type
+	diet = /mob/living/simple_animal/hostile/retaliate/rogue/fox/tame::diet
 	carcass = /mob/living/simple_animal/hostile/retaliate/rogue/fox/tame::butcher_results
 
 /datum/book_entry/husbandry/animal/cabbit
@@ -351,5 +368,5 @@
 	females = list(/mob/living/simple_animal/hostile/retaliate/rogue/mudcrab/cabbit/tame)
 	males = list(/mob/living/simple_animal/hostile/retaliate/rogue/mudcrab/cabbit/tame/male)
 	young = list(/mob/living/simple_animal/hostile/retaliate/rogue/mudcrab/cabbit/tame/kit)
-	diet = /mob/living/simple_animal/hostile/retaliate/rogue/mudcrab/cabbit/tame::food_type
+	diet = /mob/living/simple_animal/hostile/retaliate/rogue/mudcrab/cabbit/tame::diet
 	carcass = /mob/living/simple_animal/hostile/retaliate/rogue/mudcrab/cabbit/tame::butcher_results

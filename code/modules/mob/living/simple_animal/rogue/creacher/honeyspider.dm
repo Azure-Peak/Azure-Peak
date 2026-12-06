@@ -154,7 +154,8 @@
 	name = initial(domestic_type.name)
 	real_name = name
 	livestock_profile = domestic_profile
-	food_type = BEESPIDER_DIET
+	diet = BEESPIDER_DIET
+	food_type = feed_types(diet)
 	food_typecache = typecacheof(food_type)
 	AddComponent(/datum/component/domestic_animal, livestock_profile)
 	ai_controller?.set_blackboard_key(BB_BASIC_FOODS, food_typecache)
@@ -165,7 +166,7 @@
 	tame = TRUE
 	pet_passive = TRUE
 	livestock_profile = /datum/livestock_profile/beespider
-	food_type = BEESPIDER_DIET
+	diet = BEESPIDER_DIET
 	botched_butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/spider = 1)
 	butcher_results = list(
 		/obj/item/reagent_containers/food/snacks/rogue/meat/spider = 2,

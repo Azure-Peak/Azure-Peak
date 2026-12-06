@@ -19,7 +19,7 @@
 	butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/poultry = 1, /obj/item/natural/feather = 1, /obj/item/natural/bone = 1)
 	perfect_butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/poultry = 1, /obj/item/natural/feather = 2, /obj/item/natural/bone = 1)
 	var/egg_type = /obj/item/reagent_containers/food/snacks/rogue/egg
-	food_type = list(/obj/item/reagent_containers/food/snacks/grown/berries/rogue,/obj/item/natural/worms,/obj/item/seeds,/obj/item/reagent_containers/food/snacks/grown/wheat,/obj/item/reagent_containers/food/snacks/grown/oat,/obj/item/reagent_containers/food/snacks/grown/rice)
+	diet = list(FEED_GRAIN, FEED_FRUIT, FEED_SEEDS, FEED_GRUBS)
 	response_help_continuous = "pets"
 	response_help_simple = "pet"
 	response_disarm_continuous = "gently pushes aside"
@@ -194,7 +194,7 @@
 	tame = TRUE
 	adult_growth = /mob/living/simple_animal/hostile/retaliate/rogue/chicken
 	livestock_profile = /datum/livestock_profile/chicken
-	food_type = list(/obj/item/reagent_containers/food/snacks/grown/berries/rogue,/obj/item/natural/worms,/obj/item/seeds,/obj/item/reagent_containers/food/snacks/grown/wheat,/obj/item/reagent_containers/food/snacks/grown/oat,/obj/item/reagent_containers/food/snacks/grown/rice)
+	diet = list(FEED_GRAIN, FEED_FRUIT, FEED_SEEDS, FEED_GRUBS)
 	ai_controller = /datum/ai_controller/generic
 	move_base_delay = MOVEMENT_DELAY_SLOW
 
