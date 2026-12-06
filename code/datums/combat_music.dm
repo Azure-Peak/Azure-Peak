@@ -561,7 +561,7 @@ GLOBAL_LIST_INIT(cmode_tracks_by_type, build_cmode_tracks())
 
 /datum/combat_music/warscholar
 	name = "Warscholar, Naledi"
-	desc = "The wrath of Djinn and Daemons may be much to bare, but you will be worse. ENDURE for HIM, endure eternally as he DOES."
+	desc = "The wrath of Djinn and Daemons may be rife in the deserts gifted to your people by God; but you stand as proof of his eternity, unyielding, to lyve as HE does."
 	shortname = "Warscholar"
 	credits = "Butcher's Boulevard - Kristjan Thomas Haaristo"
 	musicpath = list('sound/music/warscholar.ogg')
