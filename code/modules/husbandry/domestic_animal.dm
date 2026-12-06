@@ -638,15 +638,15 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 		return FALSE
 	var/list/choices = list()
 	for(var/datum/livestock_task/task as anything in options)
-		choices[task.name] = task.menu_image(src)
+		choices[task.name] = label_menu_image(task.menu_image(src), task.name, task.label_color)
 	var/breed_choice = breeding ? "Stop Breeding" : "Breed"
 	if(breed)
-		choices[breed_choice] = breed.menu_image(src)
+		choices[breed_choice] = label_menu_image(breed.menu_image(src), breeding ? "No Breed" : breed_choice, breeding ? "#ff6b6b" : breed.label_color)
 	if(can_gather)
-		choices["Gather"] = herd_menu_image("Gather")
+		choices["Gather"] = herd_menu_image("Gather", "#7fd4ff")
 	if(can_separate)
-		choices["Separate"] = herd_menu_image("Separate")
-	var/choice = show_radial_menu(user, parent, choices, require_near = TRUE, tooltips = TRUE)
+		choices["Separate"] = herd_menu_image("Separate", "#c9a0ff")
+	var/choice = show_radial_menu(user, parent, choices, radius = 44, require_near = TRUE, tooltips = TRUE)
 	if(!choice || QDELETED(parent))
 		return TRUE
 	if(choice == "Gather")
@@ -757,10 +757,14 @@ GLOBAL_LIST_EMPTY(livestock_counts)
 		playsound(pawn, "plantcross", 60, TRUE)
 		user.visible_message(span_notice("[user] gathers the animals into \the [pawn]."), span_notice("I gather the animals into \the [pawn]."))
 
-/datum/component/domestic_animal/proc/herd_menu_image(label)
+/datum/component/domestic_animal/proc/herd_menu_image(label, label_color)
 	var/mob/living/simple_animal/pawn = parent
-	var/image/menu_image = image(icon = pawn.icon, icon_state = pawn.icon_living)
-	menu_image.maptext = MAPTEXT("<span style='text-align: center; -dm-text-outline: 1px black'>[label]</span>")
+	return label_menu_image(image(icon = pawn.icon, icon_state = pawn.icon_living), label, label_color)
+
+/datum/component/domestic_animal/proc/label_menu_image(image/menu_image, label, label_color = "#ffffff")
+	if(!istype(menu_image))
+		return menu_image
+	menu_image.maptext = MAPTEXT("<span style='text-align: center; color: [label_color]; -dm-text-outline: 1px black'>[uppertext(label)]</span>")
 	menu_image.maptext_width = 96
 	menu_image.maptext_x = -32
 	menu_image.maptext_y = -12

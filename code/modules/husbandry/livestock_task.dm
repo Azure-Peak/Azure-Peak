@@ -2,6 +2,7 @@ GLOBAL_LIST_INIT(livestock_tasks, init_subtypes_w_path_keys(/datum/livestock_tas
 
 /datum/livestock_task
 	var/name
+	var/label_color = "#ffffff"
 	var/is_active = FALSE
 	var/females_only = FALSE
 	var/active_text
@@ -52,6 +53,7 @@ GLOBAL_LIST_INIT(livestock_tasks, init_subtypes_w_path_keys(/datum/livestock_tas
 
 /datum/livestock_task/grow
 	name = "Grow"
+	label_color = "#a8e06c"
 	doing_text = "growing up"
 
 /datum/livestock_task/grow/can_start(datum/component/domestic_animal/animal)
@@ -80,6 +82,7 @@ GLOBAL_LIST_INIT(livestock_tasks, init_subtypes_w_path_keys(/datum/livestock_tas
 
 /datum/livestock_task/reproduce
 	name = "Breed"
+	label_color = "#ff9ecb"
 	females_only = TRUE
 	active_text = "a breeder"
 	active_text_herd = "breeders"
@@ -123,6 +126,7 @@ GLOBAL_LIST_INIT(livestock_tasks, init_subtypes_w_path_keys(/datum/livestock_tas
 
 /datum/livestock_task/reproduce/lay_eggs
 	name = "Lay"
+	label_color = "#fff2b0"
 	is_active = TRUE
 	active_text = "an egg-layer"
 	active_text_herd = "egg-layers"
@@ -197,6 +201,7 @@ GLOBAL_LIST_INIT(livestock_tasks, init_subtypes_w_path_keys(/datum/livestock_tas
 
 /datum/livestock_task/produce/honey
 	name = "Honey"
+	label_color = "#ffc233"
 	active_text = "a honeymaker"
 	active_text_herd = "honeymakers"
 	doing_text = "making honey"
@@ -204,6 +209,7 @@ GLOBAL_LIST_INIT(livestock_tasks, init_subtypes_w_path_keys(/datum/livestock_tas
 
 /datum/livestock_task/produce/shear
 	name = "Shear"
+	label_color = "#d9c7a0"
 	active_text = "in wool"
 	active_text_herd = "in wool"
 	doing_text = "growing wool"
@@ -218,6 +224,7 @@ GLOBAL_LIST_INIT(livestock_tasks, init_subtypes_w_path_keys(/datum/livestock_tas
 
 /datum/livestock_task/fatten
 	name = "Fatten"
+	label_color = "#ff8c42"
 	is_active = TRUE
 	active_text = "being fattened"
 	active_text_herd = "being fattened"
@@ -245,6 +252,7 @@ GLOBAL_LIST_INIT(livestock_tasks, init_subtypes_w_path_keys(/datum/livestock_tas
 
 /datum/livestock_task/idle
 	name = "Idle"
+	label_color = "#b0b0b0"
 	doing_text = "idle"
 
 /datum/livestock_task/idle/doing_examine(datum/component/domestic_animal/animal)
