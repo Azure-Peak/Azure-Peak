@@ -457,7 +457,7 @@
 	category = "Iron"
 	req_bar = /obj/item/ingot/iron
 	additional_items = list(/obj/item/ingot/iron)
-	created_item = /obj/item/folding_grill
+	created_item = /obj/item/folding_grill_stored
 	craftdiff = SKILL_LEVEL_APPRENTICE
 	display_category = ITEM_CAT_TOOLS_COOKWARE
 

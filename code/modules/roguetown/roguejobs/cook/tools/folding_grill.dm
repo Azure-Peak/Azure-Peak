@@ -1,4 +1,4 @@
-/obj/item/folding_grill
+/obj/item/folding_grill_stored
 	name = "folding grill"
 	desc = "A fold-out iron grill, made for cooking beneath the open sky in good company. Be it the deep woods of Dendor, the shores of Abyssor's realm, \
 	or the high walls of a keep beneath Astrata's bright light, the fire burns best with friends gathered around it. \
@@ -12,11 +12,11 @@
 	smeltresult = /obj/item/ingot/iron
 	var/stored_fuel = 0
 
-/obj/item/folding_grill/get_mechanics_examine(mob/user)
+/obj/item/folding_grill_stored/get_mechanics_examine(mob/user)
 	. = ..()
 	. += span_info("Middle-click folds it up for carrying, putting out the fire. The fuel stays inside and whatever was on the grill falls out.")
 
-/obj/item/folding_grill/attack_self(mob/user)
+/obj/item/folding_grill_stored/attack_self(mob/user)
 	. = ..()
 	var/turf/target_turf = get_step(user, user.dir)
 	if(!isopenturf(target_turf) || target_turf.is_blocked_turf(TRUE) || (locate(/mob/living) in target_turf))
@@ -166,7 +166,7 @@
 	emptyGrill()
 	if(on)
 		extinguish()
-	var/obj/item/folding_grill/folded = new(drop_location())
+	var/obj/item/folding_grill_stored/folded = new(drop_location())
 	folded.stored_fuel = fueluse
 	if(user && !user.put_in_hands(folded))
 		folded.forceMove(drop_location())
