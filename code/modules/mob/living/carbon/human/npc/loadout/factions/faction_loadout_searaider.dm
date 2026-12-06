@@ -1,6 +1,7 @@
 //** ARCHETYPES **//
 
 /datum/npc_archetype/searaider
+	tactics = NPC_TACTICS_BASIC
 	name = "Sea Raider"
 	stat_modifiers = list("perception" = -2, "strength" = 1)
 	job = "Sea Raider"

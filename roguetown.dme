@@ -724,6 +724,7 @@
 #include "code\datums\ai\idle_behaviors\idle_nothing.dm"
 #include "code\datums\ai\idle_behaviors\random_crab_walk.dm"
 #include "code\datums\ai\idle_behaviors\random_walk.dm"
+#include "code\datums\ai\npc_tactics.dm"
 #include "code\datums\ai\subtrees\__bow_base.dm"
 #include "code\datums\ai\subtrees\attack_adjacent_target.dm"
 #include "code\datums\ai\subtrees\attack_obstacle_in_path.dm"

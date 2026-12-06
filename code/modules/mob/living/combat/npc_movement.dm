@@ -51,7 +51,7 @@
 /mob/living/proc/npc_shuns_telegraph()
 	if(client || !ai_controller || stat != CONSCIOUS || throwing || pulledby)
 		return FALSE
-	if(STAINT < RANGED_EVADE_TELEGRAPH_MIN_INT || (locate(/obj/effect/temp_visual/telegraph) in loc))
+	if(!npc_evades() || (locate(/obj/effect/temp_visual/telegraph) in loc))
 		return FALSE
 	var/datum/component/ranged_evade/evade = GetComponent(/datum/component/ranged_evade)
 	return evade?.balks_at_telegraph(src)

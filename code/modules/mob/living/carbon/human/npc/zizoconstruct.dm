@@ -62,6 +62,7 @@
 	H.STAWIL = 20
 	H.STAPER = 8
 	H.STAINT = 1
+	H.npc_tactics = NPC_TACTICS_NONE
 	H.adjust_skillrank_up_to(/datum/skill/combat/unarmed, SKILL_LEVEL_MASTER, TRUE)
 	H.adjust_skillrank_up_to(/datum/skill/combat/wrestling, SKILL_LEVEL_MASTER, TRUE)
 	H.adjust_skillrank_up_to(/datum/skill/misc/swimming, SKILL_LEVEL_APPRENTICE, TRUE)
