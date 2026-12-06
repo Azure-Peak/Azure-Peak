@@ -38,9 +38,8 @@ GLOBAL_LIST_INIT(church_relic_colors, list(
 ))
 
 // Timer variables for various altar-related functions.
-#define CHURCH_SANCTUARY_TRAIT "church_sanctuary"
 #define CHURCH_GROUNDS_TRAIT "church_sacred_grounds"
-#define CHURCH_SANCTUARY_DURATION (10 MINUTES)
+#define CHURCH_SANCTUARY_DURATION (20 MINUTES)
 #define CHURCH_FAITH_INFLUENCE_BONUS 40
 #define CHURCH_FAITH_INFLUENCE_DURATION (20 MINUTES)
 #define CHURCH_SHEPHERD_COOLDOWN (5 MINUTES)
@@ -372,7 +371,7 @@ GLOBAL_LIST_INIT(church_relic_colors, list(
 	id = "sanctuary"
 	branch = "Sanctuary"
 	name = "Declare Sanctuary"
-	description = "Declare the church a sanctuary, pacifying any non-clergy members inside the church for the next half dae. One time use."
+	description = "For the next dae, the church's halls shall be sanctified against dark influences. Heretics shall find themselves greatly weakened within, and no inhumen miracle shall be permitted upon its grounds. One time use."
 	tier = 3
 	cost = 1000
 	prerequisites = list("sacred_grounds_2")
@@ -381,7 +380,7 @@ GLOBAL_LIST_INIT(church_relic_colors, list(
 	id = "let_there_be_light"
 	branch = "Radiance"
 	name = "LET THERE BE LIGHT!"
-	description = "Beckon Astrata's sun to rise. At night, immediately brings the next dawn and ends any forced night-time. One time use."
+	description = "Cast away the darkness and beckon Astrata's sun to rise. At night, immediately brings forth the next dawn and ends any forced night-time. One time use."
 	tier = 3
 	cost = 1000
 	prerequisites = list("sunlight_2")
@@ -411,7 +410,7 @@ GLOBAL_LIST_INIT(church_relic_colors, list(
 		end_faith_influence(group_id)
 	for(var/mob/living/affected as anything in sanctuary_affected)
 		if(!QDELETED(affected))
-			REMOVE_TRAIT(affected, TRAIT_PACIFISM, CHURCH_SANCTUARY_TRAIT)
+			affected.remove_status_effect(/datum/status_effect/debuff/church_sanctuary)
 	sanctuary_affected = null
 	for(var/mob/living/member as anything in grounds_affected)
 		if(!QDELETED(member))
@@ -509,7 +508,7 @@ GLOBAL_LIST_INIT(church_relic_colors, list(
 					RegisterSignal(SSdcs, COMSIG_GLOB_MOB_DEATH, PROC_REF(on_church_member_death))
 				update_sanctuary_mobs()
 				priority_announce(
-					"The Church of the Ten has been declared a sanctuary, the preservation of peace enforced by divine decree. No blood shall be spilt upon these consecrated grounds for the next half dae, thus is the will of the Ten divine.",
+					"The Church of the Ten has been declared a holy sanctuary, beyond the reach of the Ascendant's corruption. Let its halls be a place of refuge from their wicked influence, where their followers are weakened and the powers of their false gods are denied.",
 					"The Church Declares Sanctuary",
 					'sound/misc/bell.ogg',
 				)
@@ -664,6 +663,11 @@ GLOBAL_LIST_INIT(church_relic_colors, list(
 			update_sanctuary_mob(affected, get_area(affected))
 		else
 			sanctuary_affected -= affected
+	priority_announce(
+		"The divine ward upon the Church of the Ten fades, and its sanctuary is no more. The halls once shielded from the Ascendant's corruption are once again made vulnerable.",
+		"The Church's Sanctuary Ends",
+		'sound/misc/bell.ogg',
+	)
 
 /datum/church_devotion/proc/update_sanctuary_mobs()
 	for(var/mob/living/affected as anything in sanctuary_affected.Copy())
@@ -710,18 +714,33 @@ GLOBAL_LIST_INIT(church_relic_colors, list(
 
 /datum/church_devotion/proc/update_sanctuary_mob(mob/living/living_mob, area/current_area)
 	var/in_church = istype(current_area, /area/rogue/indoors/town/church) && living_mob.stat != DEAD
-	var/is_clergy = is_church_member(living_mob)
 	update_sacred_grounds(living_mob, current_area)
-	var/pacified = in_church && !is_clergy && sanctuary_until && world.time < sanctuary_until
-	if(pacified)
-		if(!HAS_TRAIT_FROM(living_mob, TRAIT_PACIFISM, CHURCH_SANCTUARY_TRAIT))
-			ADD_TRAIT(living_mob, TRAIT_PACIFISM, CHURCH_SANCTUARY_TRAIT)
-	else
-		REMOVE_TRAIT(living_mob, TRAIT_PACIFISM, CHURCH_SANCTUARY_TRAIT)
-	if(pacified)
+	var/sanctuary_active = sanctuary_until && world.time < sanctuary_until
+	var/is_inhumen_worshipper = istype(living_mob.patron, /datum/patron/inhumen)
+	var/is_excommunicated = GLOB.excommunicated_players.Find(living_mob.real_name) != 0
+	var/affected_by_sanctuary = in_church && sanctuary_active && (is_inhumen_worshipper || is_excommunicated)
+	if(affected_by_sanctuary)
+		if(!living_mob.has_status_effect(/datum/status_effect/debuff/church_sanctuary))
+			living_mob.apply_status_effect(/datum/status_effect/debuff/church_sanctuary)
 		sanctuary_affected |= living_mob
 	else
+		living_mob.remove_status_effect(/datum/status_effect/debuff/church_sanctuary)
 		sanctuary_affected -= living_mob
+
+/datum/church_devotion/proc/blocks_inhumen_miracles(mob/living/caster)
+	if(!caster || !sanctuary_until || world.time >= sanctuary_until)
+		return FALSE
+	if(!istype(get_area(caster), /area/rogue/indoors/town/church))
+		return FALSE
+	return istype(caster.patron, /datum/patron/inhumen)
+
+/datum/church_devotion/proc/is_inhumen_patron_miracle(spell_type)
+	var/list/inhumen_patrons = GLOB.patrons_by_faith[/datum/faith/inhumen]
+	for(var/patron_type in inhumen_patrons)
+		var/datum/patron/patron = inhumen_patrons[patron_type]
+		if(spell_type in patron.miracles)
+			return TRUE
+	return FALSE
 
 /area/rogue/indoors/town/church/Entered(atom/movable/arrived, atom/oldloc)
 	. = ..()
@@ -908,7 +927,6 @@ GLOBAL_LIST_INIT(church_relic_colors, list(
 		"upgrades" = upgrade_data,
 	)
 
-#undef CHURCH_SANCTUARY_TRAIT
 #undef CHURCH_GROUNDS_TRAIT
 #undef CHURCH_SANCTUARY_DURATION
 #undef CHURCH_FAITH_INFLUENCE_BONUS

@@ -745,6 +745,14 @@
 				owner.balloon_alert(owner, "The arcyne rejects what I am!")
 			return FALSE
 
+	var/mob/living/sanctuary_caster = owner
+	if(istype(sanctuary_caster))
+		if(GLOB.church_devotion?.blocks_inhumen_miracles(sanctuary_caster))
+			if(primary_resource_type == SPELL_COST_DEVOTION || GLOB.church_devotion.is_inhumen_patron_miracle(type))
+				if(feedback)
+					sanctuary_caster.balloon_alert(sanctuary_caster, "I stand on sacred ground! The ascendant's influence cannot reach here!")
+				return FALSE
+
 	// Vampires may only use T1 and lesser miracles, for self heal and disguise, more powerful miracles are denied - If you metacheck this I'll skrill you.
 	if(owner.mind?.has_antag_datum(/datum/antagonist/vampire))
 		var/vamp_miracle_tier = get_miracle_tier(type)

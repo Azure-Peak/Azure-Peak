@@ -446,5 +446,5 @@
 
 /atom/movable/screen/alert/status_effect/buff/sacred_grounds
 	name = "Sacred Grounds"
-	desc = "The Ten strengthen me within their church."
-	icon_state = "stressvg"
+	desc = "The Ten strengthen me within these hallowed halls."
+	icon_state = "ten_united"
