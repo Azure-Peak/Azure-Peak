@@ -269,7 +269,7 @@
 	name = "wooden barrel"
 	category = "Containers"
 	result = /obj/structure/fermentation_keg/crafted
-	reqs = list(/obj/item/grown/log/tree/small = 1)
+	reqs = list(/obj/item/natural/wood/plank = 1)
 	verbage_simple = "make"
 	verbage = "makes"
 	skillcraft = /datum/skill/craft/carpentry
@@ -277,7 +277,7 @@
 /datum/crafting_recipe/roguetown/structure/display_stand
 	name = "display stand"
 	category = "Displays"
-	reqs = list(/obj/item/grown/log/tree/small = 2, /obj/item/grown/log/tree/stick = 2)
+	reqs = list(/obj/item/natural/wood/plank = 2, /obj/item/grown/log/tree/stick/dowel = 2)
 	result = /obj/structure/mannequin
 	verbage_simple = "construct"
 	verbage = "constructs"
@@ -287,7 +287,7 @@
 /datum/crafting_recipe/roguetown/structure/mannequin_female
 	name = "mannequin (female)"
 	category = "Displays"
-	reqs = list(/obj/item/grown/log/tree/small = 2, /obj/item/grown/log/tree/stick = 2)
+	reqs = list(/obj/item/natural/wood/plank = 2, /obj/item/grown/log/tree/stick/dowel = 2)
 	result = /obj/structure/mannequin/male/female
 	verbage_simple = "construct"
 	verbage = "constructs"
@@ -297,7 +297,7 @@
 /datum/crafting_recipe/roguetown/structure/mannequin_male
 	name = "mannequin (male)"
 	category = "Displays"
-	reqs = list(/obj/item/grown/log/tree/small = 2, /obj/item/grown/log/tree/stick = 2)
+	reqs = list(/obj/item/natural/wood/plank = 2, /obj/item/grown/log/tree/stick/dowel = 2)
 	result = /obj/structure/mannequin/male
 	verbage_simple = "construct"
 	verbage = "constructs"
@@ -331,7 +331,7 @@
 	name = "wooden chair"
 	category = "Seats"
 	result = /obj/item/chair/rogue/crafted
-	reqs = list(/obj/item/grown/log/tree/small = 1)
+	reqs = list(/obj/item/natural/wood/plank = 1)
 	verbage_simple = "construct"
 	verbage = "constructs"
 	skillcraft = /datum/skill/craft/carpentry
@@ -767,7 +767,7 @@
 	result = /obj/structure/fluff/alch
 	reqs = list(/obj/item/natural/cloth = 2,
 				/obj/item/natural/stone = 4,
-				/obj/item/grown/log/tree/small = 1)
+				/obj/item/natural/wood/plank = 1)
 	skillcraft = /datum/skill/craft/alchemy
 	craftdiff = 0
 	verbage_simple = "assemble"
@@ -815,7 +815,7 @@
 	name = "wooden stairs (down)"
 	category = "Stairs"
 	result = /obj/structure/stairs/d
-	reqs = list(/obj/item/grown/log/tree/small = 2)
+	reqs = list(/obj/item/natural/wood/plank = 2)
 	skillcraft = /datum/skill/craft/carpentry
 	craftdiff = 2
 	verbage_simple = "construct"
@@ -902,7 +902,7 @@
 	name = "railing"
 	category = "Railings"
 	result = /obj/structure/fluff/railing/wood
-	reqs = list(/obj/item/grown/log/tree/small = 1)
+	reqs = list(/obj/item/natural/wood/plank = 1)
 	ontile = TRUE
 	verbage_simple = "construct"
 	verbage = "constructs"
@@ -1195,7 +1195,7 @@
 	name = "wooden table"
 	category = "Tables"
 	result = /obj/structure/table/wood/crafted
-	reqs = list(/obj/item/grown/log/tree/small = 1)
+	reqs = list(/obj/item/natural/wood/plank = 1)
 	verbage_simple = "construct"
 	verbage = "constructs"
 	skillcraft = /datum/skill/craft/carpentry
@@ -1344,7 +1344,7 @@
 	name = "operating table"
 	category = "Beds"
 	result = /obj/structure/table/optable
-	reqs = list(/obj/item/grown/log/tree/small = 2)
+	reqs = list(/obj/item/natural/wood/plank = 2)
 	verbage_simple = "construct"
 	verbage = "constructs"
 	skillcraft = /datum/skill/craft/carpentry
@@ -1532,7 +1532,7 @@
 	name = "potter's wheel, alternate"
 	category = "Misc"
 	result = /obj/structure/fluff/ceramicswheel
-	reqs = list(/obj/item/natural/stone = 2, /obj/item/grown/log/tree/small = 2, /obj/item/roguegear = 1)
+	reqs = list(/obj/item/natural/stone = 2, /obj/item/natural/wood/plank = 2, /obj/item/roguegear = 1)
 	verbage_simple = "construct"
 	craftdiff = 1
 	verbage = "constructs"
@@ -1712,7 +1712,7 @@
 	name = "chest (wooden)"
 	category = "Containers"
 	result = /obj/structure/closet/crate/roguecloset/inn/chest
-	reqs = list(/obj/item/grown/log/tree/small = 1)
+	reqs = list(/obj/item/natural/wood/plank = 1)
 	verbage_simple = "construct"
 	verbage = "constructs"
 	skillcraft = /datum/skill/craft/carpentry
@@ -1730,7 +1730,7 @@
 	name = "chest (wooden, sturdy)"
 	category = "Containers"
 	result = /obj/structure/closet/crate/chest/neu
-	reqs = list(/obj/item/grown/log/tree/small = 1)
+	reqs = list(/obj/item/natural/wood/plank = 1)
 	verbage_simple = "construct"
 	verbage = "constructs"
 	skillcraft = /datum/skill/craft/carpentry
@@ -1739,7 +1739,7 @@
 	name = "closet (wide, inn)"
 	category = "Containers"
 	result = /obj/structure/closet/crate/roguecloset/inn/south
-	reqs = list(/obj/item/grown/log/tree/small = 1)
+	reqs = list(/obj/item/natural/wood/plank = 1)
 	verbage_simple = "construct"
 	verbage = "constructs"
 	skillcraft = /datum/skill/craft/carpentry
@@ -1748,7 +1748,7 @@
 	name = "drawer (small)"
 	category = "Containers"
 	result = /obj/structure/closet/crate/drawer/inn
-	reqs = list(/obj/item/grown/log/tree/small = 1)
+	reqs = list(/obj/item/natural/wood/plank = 1)
 	verbage_simple = "construct"
 	verbage = "constructs"
 	skillcraft = /datum/skill/craft/carpentry
@@ -1982,7 +1982,7 @@
 	name = "cloth draped wooden table (beige)"
 	result = /obj/structure/table/wood/cloth/beige
 	reqs = list(
-		/obj/item/grown/log/tree/small = 1,
+		/obj/item/natural/wood/plank = 1,
 		/obj/item/natural/cloth = 2,
 	)
 	tools = list(/obj/item/rogueweapon/hammer)

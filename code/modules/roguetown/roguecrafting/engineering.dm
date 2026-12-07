@@ -392,7 +392,7 @@
 		/obj/item/ingot/steel = 1,
 		/obj/item/natural/fibers = 1,
 		/obj/item/natural/wood/plank = 1,
-		/obj/item/grown/log/tree/small = 1,
+		/obj/item/natural/wood/plank = 1,
 	)
 	structurecraft = /obj/structure/artificer_table
 	skillcraft = /datum/skill/craft/engineering
@@ -406,7 +406,7 @@
 		/obj/item/ingot/silver = 1,
 		/obj/item/natural/fibers = 1,
 		/obj/item/natural/wood/plank = 1,
-		/obj/item/grown/log/tree/small = 1,
+		/obj/item/natural/wood/plank = 1,
 	)
 	structurecraft = /obj/structure/artificer_table
 	skillcraft = /datum/skill/craft/engineering
@@ -753,7 +753,7 @@
 		/obj/item/rotation_contraption/shaft,
 		/obj/item/rotation_contraption/shaft,
 	)
-	reqs = list(/obj/item/grown/log/tree/small = 1)
+	reqs = list(/obj/item/natural/wood/plank = 2)
 	verbage_simple = "engineer"
 	verbage = "engineers"
 	skillcraft = /datum/skill/craft/engineering
