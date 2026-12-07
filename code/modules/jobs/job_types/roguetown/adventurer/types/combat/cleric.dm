@@ -799,17 +799,17 @@
 			if("Offensive Paintbrush")
 				r_hand = /obj/item/rogueweapon/woodstaff/quarterstaff/steel/paint
 	if(istype(H.patron, /datum/patron/divine))
-		H.mind?.AddSpell(new /datum/action/cooldown/spell/projectile/divine_blast)
+		if(HAS_TRAIT(H, TRAIT_INK_AFFINITY)) // this check NEEDS TO BE DOWN HERE because ink affinity is only granted after /datum/devotion/proc/grant_miracles is called above
+			H.mind?.AddSpell(new /datum/action/cooldown/spell/projectile/divine_bolt/painter)
+		else
+			H.mind?.AddSpell(new /datum/action/cooldown/spell/projectile/divine_bolt)
 	if(istype(H.patron, /datum/patron/inhumen))
-		H.mind?.AddSpell(new /datum/action/cooldown/spell/projectile/divine_blast/inhumen)
+		H.mind?.AddSpell(new /datum/action/cooldown/spell/projectile/divine_bolt/inhumen)
 	if(istype(H.patron, /datum/patron/old_god))
 		H.mind?.AddSpell(new /datum/action/cooldown/spell/psydon/enduring_blast) //99% rock chance, 1% boulder, hilarious.
+
 	neck = apply_cleric_pre_equip(H)
 	if(istype(H.patron, /datum/patron/divine/dendor)) // ONLY missionary gets this, its meant to be a limited language.
 		H.grant_language (/datum/language/beast)
-	if(HAS_TRAIT(H, TRAIT_INK_AFFINITY)) // TEMPORARY because doing this any other way would make this conflict with #10334 CHANGE THIS BEFORE FULLMERGE
-		H.mind?.RemoveSpell(/datum/action/cooldown/spell/projectile/divine_blast) // given on local
-		H.mind?.RemoveSpell(/datum/action/cooldown/spell/projectile/divine_bolt) // given on live as of current tm
-		H.mind?.AddSpell(new /datum/action/cooldown/spell/projectile/divine_bolt/painter) // and finally, the replacement
 
 	beltr = /obj/item/flashlight/flare/torch/lantern //post-belt application we put this onto your hip

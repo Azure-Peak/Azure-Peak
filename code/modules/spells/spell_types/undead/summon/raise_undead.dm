@@ -61,8 +61,8 @@
 	target.visible_message(span_warning("[target]'s eyes light up with an eerie glow!"))
 	record_round_statistic(STATS_DEADITES_WOKEN_UP)
 	addtimer(CALLBACK(target, TYPE_PROC_REF(/mob/living/carbon/human, choose_name_popup), "FORTIFIED SKELETON"), 3 SECONDS)
-	addtimer(CALLBACK(target, TYPE_PROC_REF(/mob/living/carbon/human, choose_pronouns_and_body)), 7 SECONDS)
-	addtimer(CALLBACK(target, TYPE_PROC_REF(/mob/living/carbon/human, select_skeleton_features)), 7 SECONDS)
+	add_verb(target, /mob/living/carbon/human/verb/choose_pronoun_body_verb)
+	add_verb(target, /mob/living/carbon/human/verb/select_skeleton_features_verb)
 	target.mind.AddSpell(new /obj/effect/proc_holder/spell/self/suicidebomb/lesser)
 	return TRUE
 

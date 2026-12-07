@@ -233,7 +233,7 @@ GLOBAL_LIST_EMPTY(chosen_names)
 	familiar_prefs = new /datum/familiar_prefs(src)
 
 	if(istype(C))
-		if(!IsGuestKey(C.key))
+		if(!IsGuestKey(C.key) || C.testing_bypass(TESTING_BYPASS_GUEST_SAVES))
 			load_path(C.ckey)
 			if(C.IsByondMember())
 				max_save_slots = 100

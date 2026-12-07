@@ -345,7 +345,7 @@
 	. = ..()
 	if(.)
 		var/damage = rand(M.melee_damage_lower, M.melee_damage_upper)
-		if(check_shields(M, damage, "the [M.name]", MELEE_ATTACK, M.armor_penetration))
+		if(check_shields(M, damage, "the [M.name]", MELEE_ATTACK))
 			return FALSE
 		var/zones = M.zone_selected
 		if(!M.ckey)
@@ -357,7 +357,10 @@
 		var/obj/item/bodypart/affecting = get_bodypart(M.ckey ? ran_zone(dam_zone) : check_zone(dam_zone))
 		if(!affecting)
 			affecting = get_bodypart(BODY_ZONE_CHEST)
-		var/armor = run_armor_check(affecting, M.d_type, armor_penetration = M.armor_penetration, damage = damage)
+		var/datum/intent/attack_intent = M.a_intent
+		var/d_type = attack_intent.item_d_type
+		var/pen_info = get_pen_info(src, M, get_best_worn_armor(affecting.body_zone, d_type), affecting.body_zone, d_type, attack_intent.penfactor)
+		var/armor = run_armor_check(affecting, d_type, armor_penetration = attack_intent.penfactor, damage = damage, blade_dulling = attack_intent.blade_class, pen_info = pen_info)
 		next_attack_msg.Cut()
 
 		var/nodmg = FALSE

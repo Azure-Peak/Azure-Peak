@@ -472,7 +472,7 @@
 
 		<p>It has a cooldown of [FEINT_RCLICK_CD / 10] seconds. Feinting someone who cannot see you does nothing at all and merely wastes five seconds. Someone you have already feinted cannot be feinted again while it lasts.</p>
 
-		<p>Feinting will cancel any yellow / red (Channelled) or telegraphed attacks (Those that creates a line of !!! that follows them) as they move from a caster and guarantee VULNERABLE, leaving you room to counterattack them.</p>
+		<p>Feinting will cancel any yellow / red (Channelled) attacks while it is being charged from a caster and make them VULNERABLE, leaving you room to counterattack them.</p>
 		</div>
 	"}
 
