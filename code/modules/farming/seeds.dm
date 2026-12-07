@@ -232,13 +232,6 @@
 /obj/item/seeds/hay
 	seed_identity = "hayseeds"
 	color = HAY_COLOR
-	var/static/list/sowable_turfs = typecacheof(list(
-		/turf/open/floor/rogue/grass,
-		/turf/open/floor/rogue/grassred,
-		/turf/open/floor/rogue/grassyel,
-		/turf/open/floor/rogue/grasscold,
-		/turf/open/floor/rogue/dirt,
-	)) - typecacheof(/turf/open/floor/rogue/dirt/road)
 
 /obj/item/seeds/hay/get_mechanics_examine(mob/user)
 	. = ..()
@@ -267,10 +260,17 @@
 /obj/item/seeds/hay/proc/sowable_tiles(mob/living/user)
 	. = list()
 	for(var/turf/open/tile in range(HAY_SEED_SOW_RANGE, user))
-		if(can_sow(tile))
+		if(can_sow_grass(tile))
 			. += tile
 
-/obj/item/seeds/hay/proc/can_sow(turf/open/tile)
+/proc/can_sow_grass(turf/open/tile)
+	var/static/list/sowable_turfs = typecacheof(list(
+		/turf/open/floor/rogue/grass,
+		/turf/open/floor/rogue/grassred,
+		/turf/open/floor/rogue/grassyel,
+		/turf/open/floor/rogue/grasscold,
+		/turf/open/floor/rogue/dirt,
+	)) - typecacheof(/turf/open/floor/rogue/dirt/road)
 	if(!sowable_turfs[tile.type])
 		return FALSE
 	var/area/tile_area = get_area(tile)

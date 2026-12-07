@@ -214,6 +214,7 @@
 	. = ..()
 	. += span_notice("Left-clicking a patch of dirt on the 'TILL' intent allows you to make a new plot, fit for planting-and-farming crops.")
 	. += span_notice("Left-clicking a plot with crops already planted on it will attempt to remove any weeds present. A deweeded crop is a healthy crop!")
+	. += span_notice("Left-click manure on the ground with a hoe or a pitchfork to work it into the soil. Each portion will plant short grass on one open tile beside it or on the tile itself.")
 
 /obj/item/rogueweapon/hoe/getonmobprop(tag)
 	. = ..()
@@ -370,6 +371,7 @@
 	. += span_notice("Once gathered, left-clicking an adjacent tile or unwielding the pitchfork will dump all gathered stalks out onto it.")
 	. += span_notice("With the 'SCOOP' intent, left-click hay to scoop up all the hay around it, up to [PITCHFORK_MAX_LOAD] portions.")
 	. += span_notice("Left-click a hay bale while carrying hay to pitch it in, or with no hay on the pitchfork to fork hay out of it.")
+	. += span_notice("Left-clicking nightsoil on the ground on any other intent works it in, planting short grass on the open tiles beside it.")
 
 /obj/item/rogueweapon/pitchfork/getonmobprop(tag)
 	. = ..()

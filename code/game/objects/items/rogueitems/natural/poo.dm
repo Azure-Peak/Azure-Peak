@@ -27,6 +27,17 @@
 	. += span_info("Nightsoil can be used as fertilizer, in order to improve a crop's health. To do so, left-click the crop or its soil while holding the nightsoil.")
 	. += span_info("Nightsoil can be piled together for easier carrying.")
 	. += span_info("Nightsoil can be burned as fuel in a fire.")
+	. += span_info("Left-click manure on the ground with a hoe or a pitchfork to work it into the soil. Each portion will plant short grass on one open tile beside it or on the tile itself.")
+
+/obj/item/natural/poo/attackby(obj/item/I, mob/living/user, params)
+	if(work_in_manure(src, I, user))
+		return TRUE
+	return ..()
+
+/obj/item/natural/bundle/poo/attackby(obj/item/I, mob/living/user)
+	if(work_in_manure(src, I, user))
+		return TRUE
+	return ..()
 
 /obj/item/natural/bundle/poo
 	name = "pile of nightsoil"
@@ -98,6 +109,43 @@
 		pile.amount = min(amount, pile.maxamount)
 		pile.update_bundle()
 		amount -= pile.amount
+
+/proc/work_in_manure(obj/item/manure, obj/item/tool, mob/living/user)
+	var/turf/center = manure.loc
+	if(!isturf(center))
+		return FALSE
+	if(!istype(tool, /obj/item/rogueweapon/hoe) && (!istype(tool, /obj/item/rogueweapon/pitchfork) || user.used_intent?.type == DUMP_INTENT))
+		return FALSE
+	user.changeNext_move(CLICK_CD_MELEE)
+	if(!length(manure_spread_tiles(center)))
+		to_chat(user, span_warning("There's no open ground here for grass."))
+		return TRUE
+	playsound(center, 'sound/items/dig_shovel.ogg', 100, TRUE)
+	if(!do_after(user, get_farming_do_time(user, MANURE_SPREAD_TIME), target = manure) || QDELETED(manure) || manure.loc != center)
+		return TRUE
+	var/obj/item/natural/bundle/pile = manure
+	var/portions = istype(pile) ? pile.amount : 1
+	var/sown = 0
+	for(var/turf/tile as anything in shuffle(manure_spread_tiles(center)))
+		if(sown >= portions)
+			break
+		new /obj/structure/flora/grass_stubble(tile)
+		sown++
+	if(!sown)
+		return TRUE
+	apply_farming_fatigue(user, 10)
+	user.visible_message(span_notice("[user] plows \the [manure] into the ground."), span_notice("I plow \the [manure] into the ground, creating [sown] tile[sown == 1 ? "" : "s"] of short grass."))
+	if(istype(pile))
+		pile.use(sown)
+	else
+		qdel(manure)
+	return TRUE
+
+/proc/manure_spread_tiles(turf/center)
+	. = list()
+	for(var/turf/open/tile in range(MANURE_SPREAD_RANGE, center))
+		if(can_sow_grass(tile))
+			. += tile
 
 /proc/is_poo_item(obj/item/I)
 	return istype(I, /obj/item/natural/poo) || istype(I, /obj/item/natural/bundle/poo)
