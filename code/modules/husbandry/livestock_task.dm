@@ -9,6 +9,10 @@ GLOBAL_LIST_INIT(livestock_tasks, init_subtypes_w_path_keys(/datum/livestock_tas
 	var/active_text_herd
 	var/doing_text
 	var/finish_text = "done in"
+	var/start_emote
+	var/start_emote_herd
+	var/done_emote
+	var/done_emote_herd
 	var/obj/item/menu_item
 
 /datum/livestock_task/proc/is_eligible(datum/component/domestic_animal/animal)
@@ -55,6 +59,8 @@ GLOBAL_LIST_INIT(livestock_tasks, init_subtypes_w_path_keys(/datum/livestock_tas
 	name = "Grow"
 	label_color = "#a8e06c"
 	doing_text = "growing up"
+	done_emote = "has grown up"
+	done_emote_herd = "have grown up"
 
 /datum/livestock_task/grow/can_start(datum/component/domestic_animal/animal)
 	var/mob/living/simple_animal/pawn = animal.parent
@@ -84,16 +90,19 @@ GLOBAL_LIST_INIT(livestock_tasks, init_subtypes_w_path_keys(/datum/livestock_tas
 			sibling_animal.set_brand(brand)
 			sibling_animal.local_stock = local_stock
 			grown.absorb(sibling_animal)
+	adult.overhead_emote(done_emote, done_emote_herd)
 	return TRUE
 
 /datum/livestock_task/reproduce
 	name = "Breed"
 	label_color = "#9fe6b8"
 	females_only = TRUE
-	active_text = "a breeder"
-	active_text_herd = "breeders"
+	active_text = "set to breed"
+	active_text_herd = "set to breed"
 	doing_text = "pregnant"
 	finish_text = "due in"
+	start_emote = "looks pregnant"
+	start_emote_herd = "look pregnant"
 
 /datum/livestock_task/reproduce/is_eligible(datum/component/domestic_animal/animal)
 	var/mob/living/simple_animal/pawn = animal.parent
@@ -112,32 +121,38 @@ GLOBAL_LIST_INIT(livestock_tasks, init_subtypes_w_path_keys(/datum/livestock_tas
 
 /datum/livestock_task/reproduce/complete(datum/component/domestic_animal/animal)
 	var/mob/living/simple_animal/pawn = animal.parent
-	var/born = 0
+	var/list/born = list()
+	var/list/plurals = list()
 	for(var/i in 1 to animal.breed_counts * animal.profile.young_per_birth)
 		var/mob/living/simple_animal/child = pawn.give_birth()
 		if(!child)
 			continue
-		born++
+		born[child.name]++
+		plurals[child.name] = child.plural_name || "[child.name]s"
 		var/datum/component/domestic_animal/child_animal = child.GetComponent(/datum/component/domestic_animal)
 		if(!child_animal)
 			continue
 		child_animal.set_brand(animal.brand)
 		child_animal.local_stock = TRUE
-	if(born)
-		pawn.visible_message(span_notice("\The [pawn] [animal.count > 1 ? "give" : "gives"] birth to [born] young."))
+	if(length(born))
+		var/list/young = list()
+		for(var/young_name in born)
+			young += born[young_name] > 1 ? "[born[young_name]] [plurals[young_name]]" : "\a [young_name]"
+		var/birth_text = "[animal.count > 1 ? "give" : "gives"] birth to [english_list(young)]"
+		pawn.visible_message(span_notice("\The [pawn] [birth_text]."), runechat_message = birth_text)
 	return TRUE
 
 /datum/livestock_task/reproduce/blocked_text(datum/component/domestic_animal/animal)
 	var/mob/living/simple_animal/pawn = animal.parent
+	var/herd_gender = animal.count > 1 ? PLURAL : null
 	if(!animal.brand)
-		var/herd_gender = animal.count > 1 ? PLURAL : null
 		return "[pawn.p_they(FALSE, herd_gender)] [pawn.p_are(herd_gender)] unbranded"
 	if(animal.brand.is_full())
 		return "[animal.brand.name]'s brand is used on too many herds"
 	if(animal.population_full())
 		return "there are too many branded herds"
 	if(!has_bedding(animal))
-		return "there is no hay or dirt underfoot"
+		return "[pawn.p_they(FALSE, herd_gender)] [pawn.p_are(herd_gender)] not standing on hay or dirt"
 	return pawn.breeding_blocker()
 
 /datum/livestock_task/reproduce/menu_image(datum/component/domestic_animal/animal)
@@ -149,8 +164,8 @@ GLOBAL_LIST_INIT(livestock_tasks, init_subtypes_w_path_keys(/datum/livestock_tas
 	name = "Lay"
 	label_color = "#fff2b0"
 	is_active = TRUE
-	active_text = "an egg-layer"
-	active_text_herd = "egg-layers"
+	active_text = "set to lay eggs"
+	active_text_herd = "set to lay eggs"
 	doing_text = "laying eggs"
 	finish_text = "done in"
 	menu_item = /obj/item/reagent_containers/food/snacks/rogue/egg
@@ -165,6 +180,7 @@ GLOBAL_LIST_INIT(livestock_tasks, init_subtypes_w_path_keys(/datum/livestock_tas
 /datum/livestock_task/reproduce/lay_eggs/complete(datum/component/domestic_animal/animal)
 	var/mob/living/simple_animal/hostile/retaliate/rogue/chicken/hen = animal.parent
 	if(!isturf(hen.loc) || !(locate(/obj/structure/fluff/nest) in hen.loc))
+		animal.repeat_emote("looks for a nest", "look for a nest")
 		return FALSE
 	var/eggs = animal.profile.eggs_per_lay
 	var/fertile_chance = CHICKEN_FERTILE_EGG_CHANCE
@@ -187,6 +203,8 @@ GLOBAL_LIST_INIT(livestock_tasks, init_subtypes_w_path_keys(/datum/livestock_tas
 
 /datum/livestock_task/produce
 	is_active = TRUE
+	var/full_emote
+	var/full_emote_herd
 
 /datum/livestock_task/produce/is_eligible(datum/component/domestic_animal/animal)
 	var/output = animal.profile.produce_output
@@ -209,31 +227,40 @@ GLOBAL_LIST_INIT(livestock_tasks, init_subtypes_w_path_keys(/datum/livestock_tas
 	if(ispath(output, /datum/reagent))
 		if(animal.udder)
 			animal.udder.reagents.add_reagent(output, amount)
+			if(animal.udder.reagents.total_volume >= animal.udder.reagents.maximum_volume)
+				var/mob/living/simple_animal/pawn = animal.parent
+				pawn.overhead_emote(full_emote, full_emote_herd)
 		return TRUE
 	return animal.drop_produce(output, amount)
 
 /datum/livestock_task/produce/milk
 	name = "Milk"
 	females_only = TRUE
-	active_text = "in milk"
-	active_text_herd = "in milk"
-	doing_text = "lactating"
+	active_text = "set to make milk"
+	active_text_herd = "set to make milk"
+	doing_text = "making milk"
+	full_emote = "shifts restlessly"
+	full_emote_herd = "shift restlessly"
 	menu_item = /obj/item/reagent_containers/glass/bucket
 
 /datum/livestock_task/produce/honey
 	name = "Honey"
 	label_color = "#ffc233"
-	active_text = "a honeymaker"
-	active_text_herd = "honeymakers"
+	active_text = "set to make honey"
+	active_text_herd = "set to make honey"
 	doing_text = "making honey"
+	done_emote = "secretes some honey"
+	done_emote_herd = "secrete some honey"
 	menu_item = /obj/item/reagent_containers/food/snacks/rogue/honey/spider
 
 /datum/livestock_task/produce/shear
 	name = "Shear"
 	label_color = "#d9c7a0"
-	active_text = "in wool"
-	active_text_herd = "in wool"
+	active_text = "set to grow wool"
+	active_text_herd = "set to grow wool"
 	doing_text = "growing wool"
+	done_emote = "grows a thicker fleece"
+	done_emote_herd = "grow thicker fleeces"
 	menu_item = /obj/item/rogueweapon/huntingknife/scissors
 
 /datum/livestock_task/produce/shear/can_start(datum/component/domestic_animal/animal)
@@ -250,6 +277,8 @@ GLOBAL_LIST_INIT(livestock_tasks, init_subtypes_w_path_keys(/datum/livestock_tas
 	active_text = "being fattened"
 	active_text_herd = "being fattened"
 	doing_text = "fattening"
+	done_emote = "has fattened up"
+	done_emote_herd = "have fattened up"
 	menu_item = /obj/item/reagent_containers/food/snacks/rogue/meat/steak
 
 /datum/livestock_task/fatten/is_eligible(datum/component/domestic_animal/animal)

@@ -143,7 +143,8 @@
 /mob/living/simple_animal/hostile/retaliate/rogue/chicken/proc/lay_eggs(count, can_be_fertile, fertile_chance = CHICKEN_FERTILE_EGG_CHANCE)
 	var/datum/component/domestic_animal/domestic = GetComponent(/datum/component/domestic_animal)
 	var/list/messages = domestic?.count > 1 ? FLOCK_EGG_LAYING_MESSAGES : layMessage
-	visible_message(span_alertalien("[src] [pick(messages)]"))
+	var/message = pick(messages)
+	visible_message(span_alertalien("[src] [message]"), runechat_message = message)
 	for(var/i in 1 to count)
 		var/obj/item/reagent_containers/food/snacks/rogue/egg/egg = new egg_type(get_turf(src))
 		egg.pixel_x = rand(-6, 6)

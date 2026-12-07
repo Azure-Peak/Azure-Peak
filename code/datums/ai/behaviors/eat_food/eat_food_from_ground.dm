@@ -31,7 +31,7 @@
 			return AI_BEHAVIOR_DELAY
 
 //Eat food below, dangerous, qdeletes
-		living_pawn.visible_message(span_danger("[living_pawn] munches on [target]!"))
+		living_pawn.visible_message(span_danger("[living_pawn] munches on [target]!"), runechat_message = "[mob.is_herd() ? "munch" : "munches"] on [target]")
 		if(do_after(mob, 5 SECONDS, target = target))
 			playsound(src,'sound/misc/eat.ogg', rand(30,60), TRUE)
 			if(domestic)

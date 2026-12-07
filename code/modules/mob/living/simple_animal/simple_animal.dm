@@ -1288,7 +1288,18 @@
 		return
 	if(!HAS_TRAIT(src, TRAIT_DOMESTIC_ANIMAL) && !tame)
 		return
+	if(world.time >= ai_controller.paused_until)
+		overhead_emote("holds still", "hold still")
 	ai_controller.PauseAi(LIVESTOCK_HANDLED_HOLD_TIME)
+
+/mob/living/simple_animal/proc/overhead_emote(text, herd_text)
+	if(herd_text && is_herd())
+		text = herd_text
+	if(!text || stat == DEAD)
+		return
+	for(var/mob/viewer in get_hearers_in_view(DEFAULT_MESSAGE_RANGE, src))
+		if(viewer.can_see_runechat(src) && !is_blind(viewer))
+			viewer.create_chat_message(src, raw_message = text, spans = list("emote"))
 
 /mob/living/simple_animal/proc/eat_plants()
 

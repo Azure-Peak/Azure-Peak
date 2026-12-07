@@ -49,7 +49,7 @@
 	var/mob/living/carbon/human/brander = user
 	if(istype(brander))
 		var/datum/livestock_brand/my_brand = brander.get_livestock_brand()
-		. += span_info("[length(my_brand.herds)] out of [my_brand.max_herds] herds bear my brand.")
+		. += span_info("I have branded [length(my_brand.herds)] out of [my_brand.max_herds] herds.")
 
 /obj/item/branding_iron/attack_self(mob/living/carbon/human/user)
 	. = ..()
@@ -57,7 +57,7 @@
 		return
 	var/datum/livestock_brand/my_brand = user.get_livestock_brand()
 	if(!length(my_brand.herds))
-		to_chat(user, span_warning("No animals bear my brand."))
+		to_chat(user, span_warning("I have not branded any animals."))
 		return
 	var/list/choices = list()
 	for(var/datum/component/domestic_animal/domestic as anything in my_brand.herds)
@@ -98,10 +98,10 @@
 		return
 	var/datum/livestock_brand/my_brand = user.get_livestock_brand()
 	if(domestic.brand == my_brand)
-		to_chat(user, span_warning("\The [animal] already [domestic.count > 1 ? "bear" : "bears"] my brand."))
+		to_chat(user, span_warning("\The [animal] [domestic.count > 1 ? "are" : "is"] already branded as mine."))
 		return
 	if(domestic.brand && !animal.is_animal_friend(user))
-		to_chat(user, span_warning("\The [animal] [domestic.count > 1 ? "bear" : "bears"] [domestic.brand.name]'s brand and [domestic.count > 1 ? "do" : "does"] not trust me."))
+		to_chat(user, span_warning("\The [animal] [domestic.count > 1 ? "are" : "is"] branded as [domestic.brand.name]'s and [domestic.count > 1 ? "do" : "does"] not trust me."))
 		return
 	user.visible_message(span_notice("[user] presses \the [src] to \the [animal]."), span_notice("I press \the [src] to \the [animal]."))
 	animal.hold_still()
@@ -109,4 +109,4 @@
 		return
 	domestic.set_brand(my_brand)
 	playsound(animal, 'sound/items/firesnuff.ogg', 60, TRUE)
-	to_chat(user, span_notice("\The [animal] [domestic.count > 1 ? "bear" : "bears"] my brand now. [length(my_brand.herds)] out of [my_brand.max_herds] herds."))
+	to_chat(user, span_notice("\The [animal] [domestic.count > 1 ? "are" : "is"] branded as mine now.[length(my_brand.herds)] out of [my_brand.max_herds] herds."))

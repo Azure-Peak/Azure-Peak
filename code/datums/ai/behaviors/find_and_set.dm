@@ -111,6 +111,8 @@ GLOBAL_LIST_INIT(find_and_set_interested_atoms, typecacheof(list(/obj/item, /mob
 		var/atom/thing = pick_n_take(found)
 		if(can_get_to(controller.pawn, thing))
 			return thing
+	var/mob/living/simple_animal/animal = controller.pawn
+	animal.overhead_emote("struggles to reach some food", "struggle to reach some food")
 
 /datum/ai_behavior/find_and_set/in_list/saiga
 	vision_range = 12

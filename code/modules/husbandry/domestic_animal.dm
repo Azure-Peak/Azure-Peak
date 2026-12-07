@@ -42,6 +42,7 @@ GLOBAL_VAR_INIT(branded_livestock_herds, 0)
 	var/scattered_until = 0
 	var/next_regroup = 0
 	var/next_alarm = 0
+	var/next_repeat_emote = 0
 	var/base_name
 	var/base_plural
 	var/losing_animals = FALSE
@@ -117,12 +118,15 @@ GLOBAL_VAR_INIT(branded_livestock_herds, 0)
 		LAZYREMOVE(pets_needed, key)
 		LAZYREMOVE(next_pet, key)
 		to_chat(user, span_notice("\The [pawn] [count > 1 ? "trust" : "trusts"] me now."))
+		pawn.overhead_emote("nuzzles [user]", "nuzzle [user]")
 		return
 	LAZYSET(pet_progress, key, pets)
 	if(pets * 2 >= needed)
 		to_chat(user, span_notice("\The [pawn] [count > 1 ? "are" : "is"] warming to me."))
+		pawn.overhead_emote("nuzzles closer", "nuzzle closer")
 	else
 		to_chat(user, span_notice("\The [pawn] [count > 1 ? "are" : "is"] still wary of me."))
+		pawn.overhead_emote("backs away from [user]", "back away from [user]")
 
 /datum/component/domestic_animal/proc/on_attacked(mob/living/simple_animal/victim, atom/attacker)
 	SIGNAL_HANDLER
@@ -139,7 +143,7 @@ GLOBAL_VAR_INIT(branded_livestock_herds, 0)
 		INVOKE_ASYNC(src, PROC_REF(charge), attacker)
 	else if(world.time >= next_alarm)
 		next_alarm = world.time + LIVESTOCK_ALARM_COOLDOWN
-		victim.visible_message(span_warning("The [victim.name] cries out in alarm!"))
+		victim.visible_message(span_warning("The [victim.name] cries out in alarm!"), runechat_message = "cries out in alarm!")
 	for(var/mob/living/simple_animal/defender in oview(LIVESTOCK_DEFEND_RANGE, victim))
 		if(defender == attacker)
 			continue
@@ -162,6 +166,7 @@ GLOBAL_VAR_INIT(branded_livestock_herds, 0)
 	if(hits < LIVESTOCK_ATTACKS_TO_BREAK_TRUST)
 		LAZYSET(betrayals, key, hits)
 		to_chat(attacker, span_warning("The [pawn.name] shies away from me."))
+		pawn.overhead_emote("shies away", "shy away")
 		return FALSE
 	forget_friend(attacker)
 	to_chat(attacker, span_warning("The [pawn.name] no longer trusts me."))
@@ -206,9 +211,9 @@ GLOBAL_VAR_INIT(branded_livestock_herds, 0)
 			animal.scattered_until = world.time + LIVESTOCK_REGROUP_GIVE_UP
 			animal.next_regroup = world.time + LIVESTOCK_REGROUP_DELAY
 	if(was_herd)
-		pawn.visible_message(span_danger("The [herd_name] splits up and charges [attacker]!"))
+		pawn.visible_message(span_danger("The [herd_name] splits up and charges [attacker]!"), runechat_message = "charges!")
 	else if(announce)
-		pawn.visible_message(span_danger("The [herd_name] charges [attacker]!"))
+		pawn.visible_message(span_danger("The [herd_name] charges [attacker]!"), runechat_message = "charges!")
 
 /datum/component/domestic_animal/proc/regroup()
 	var/mob/living/simple_animal/pawn = parent
@@ -455,7 +460,7 @@ GLOBAL_VAR_INIT(branded_livestock_herds, 0)
 	if(brand)
 		return
 	var/mob/living/simple_animal/pawn = parent
-	pawn.visible_message(span_warning("\The [pawn] [count > 1 ? "die" : "dies"], abandoned."))
+	pawn.visible_message(span_warning("The abandoned [pawn.name] [count > 1 ? "die" : "dies"]."))
 	pawn.death()
 
 /datum/component/domestic_animal/proc/sale_blocker()
@@ -645,6 +650,8 @@ GLOBAL_VAR_INIT(branded_livestock_herds, 0)
 		tended_at = world.time
 	breed_ends_at = world.time + time
 	hungry_since = 0
+	var/mob/living/simple_animal/pawn = parent
+	pawn.overhead_emote(task.start_emote, task.start_emote_herd)
 
 /datum/component/domestic_animal/proc/breed_examine()
 	var/datum/livestock_task/reproduce/task = breed_task()
@@ -818,7 +825,12 @@ GLOBAL_VAR_INIT(branded_livestock_herds, 0)
 			continue
 		if(!best || other.count > best.count)
 			best = other
-	best?.absorb(src)
+	if(!best)
+		return
+	var/mob/living/simple_animal/pawn = parent
+	var/mob/living/simple_animal/best_pawn = best.parent
+	best_pawn.overhead_emote("\a [pawn.name] joins")
+	best.absorb(src)
 
 /datum/component/domestic_animal/proc/gather(mob/user)
 	var/mob/living/simple_animal/pawn = parent
@@ -1032,12 +1044,23 @@ GLOBAL_VAR_INIT(branded_livestock_herds, 0)
 	return TRUE
 
 /datum/component/domestic_animal/proc/complete_task()
-	if(!current_task.complete(src) || QDELETED(parent))
+	var/datum/livestock_task/finished = current_task
+	if(!finished.complete(src) || QDELETED(parent))
 		return
+	var/mob/living/simple_animal/pawn = parent
+	pawn.overhead_emote(finished.done_emote, finished.done_emote_herd)
 	task_ends_at = 0
 	pick_task()
 
+/datum/component/domestic_animal/proc/repeat_emote(text, herd_text)
+	if(world.time < next_repeat_emote)
+		return
+	next_repeat_emote = world.time + LIVESTOCK_EMOTE_REPEAT_TIME
+	var/mob/living/simple_animal/pawn = parent
+	pawn.overhead_emote(text, herd_text)
+
 /datum/component/domestic_animal/proc/starve()
+	repeat_emote("looks around for food", "look around for food")
 	if(!hungry_since)
 		hungry_since = world.time
 		return
@@ -1064,8 +1087,8 @@ GLOBAL_VAR_INIT(branded_livestock_herds, 0)
 		var/mob/living/simple_animal/pawn = parent
 		return "[theyre()] unbranded. [pawn.p_they(TRUE, count > 1 ? PLURAL : null)] will not breed."
 	if(istype(user) && user.livestock_brand == brand)
-		return "[they_verb("bear")] my brand. [length(brand.herds)] out of [brand.max_herds]."
-	return "[they_verb("bear")] [brand.name]'s brand."
+		return "[theyre()] branded as mine. [length(brand.herds)] out of [brand.max_herds]."
+	return "[theyre()] branded as [brand.name]'s."
 
 /datum/component/domestic_animal/proc/on_examine(datum/source, mob/user, list/examine_list)
 	SIGNAL_HANDLER
