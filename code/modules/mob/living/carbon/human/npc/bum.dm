@@ -1,6 +1,3 @@
-GLOBAL_LIST_INIT(bum_quotes, world.file2list("strings/rt/bumlines.txt"))
-GLOBAL_LIST_INIT(bum_aggro, world.file2list("strings/rt/bumaggrolines.txt"))
-
 /mob/living/carbon/human/species/human/northern/bum
 	ai_controller = /datum/ai_controller/human_npc
 	d_intent = INTENT_PARRY
@@ -23,7 +20,7 @@ GLOBAL_LIST_INIT(bum_aggro, world.file2list("strings/rt/bumaggrolines.txt"))
 /mob/living/carbon/human/species/human/northern/bum/after_creation()
 	..()
 	AddComponent(/datum/component/ai_aggro_system)
-	SEND_SIGNAL(src, COMSIG_MOB_MODIFY_AGGRO_LINES, GLOB.bum_aggro, TRUE)
+	AddComponent(/datum/component/npc_barks, /datum/npc_voice/bum)
 	job = "Beggar"
 	ADD_TRAIT(src, TRAIT_NOMOOD, TRAIT_GENERIC)
 	ADD_TRAIT(src, TRAIT_NOHUNGER, TRAIT_GENERIC)

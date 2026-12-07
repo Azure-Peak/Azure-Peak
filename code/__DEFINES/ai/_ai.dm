@@ -6,6 +6,7 @@
 
 /// INT baseline at which NPC tactical chances are at 100%. Below scales down, above stays capped.
 #define AI_INT_BASELINE 10
+#define AI_PER_BASELINE 10
 /// Scales a probability by the pawn's INT relative to baseline. INT 4 = 40%, INT 10 = 100%. Capped at 100%.
 #define AI_INT_SCALE_PROB(pawn, chance) prob(min(chance, chance * pawn.STAINT / AI_INT_BASELINE))
 
@@ -81,6 +82,7 @@
 
 #define BB_FUTURE_MOVEMENT_PATH "BB_future_path"
 #define BB_RESISTING "BB_resisting"
+#define BB_RESISTING_GRAB "BB_resisting_grab"
 
 #define BB_MOB_AGGRO_TABLE "aggro_table" // Associative list of [mob] -> threat_level
 #define BB_AGGRO_DECAY_TIMER "aggro_decay_timer"
@@ -142,6 +144,7 @@
 #define BB_MELEE_CLOSE_IN_UNTIL			"melee_close_in_until"
 #define BB_NPC_WINDED					"npc_winded"
 #define BB_NPC_WINDED_AT				"npc_winded_at"
+#define BB_SPRINT_READY_AT				"sprint_ready_at"
 #define BB_STRAFE_SIDE					"strafe_side"
 #define BB_STRAFE_KEEP_DISTANCE			"strafe_keep_distance"
 #define BB_STRAFE_STEPS_LEFT			"strafe_steps_left"
@@ -249,6 +252,42 @@
 #define MELEE_NPC_REACTION_PER_STAT_POINT 12
 #define MELEE_NPC_WHIFF_FLOOR_CHANCE		8
 #define MELEE_NPC_TRACK_CEILING_CHANCE	40
+
+#define BB_EVADE_SHOOTER				"evade_shooter"
+#define BB_EVADE_UNTIL					"evade_until"
+#define BB_EVADE_ESCAPING				"evade_escaping"
+#define BB_EVADE_COMMIT_UNTIL			"evade_commit_until"
+#define RANGED_NPC_REACTION_TIME_BASE	5
+#define RANGED_NPC_REACTION_TIME_MIN	3
+#define RANGED_NPC_REACTION_PER_STAT_POINT 12
+#define RANGED_NPC_REACTION_JITTER		5
+#define RANGED_EVADE_SIDESTEP_COOLDOWN			(3 SECONDS)
+#define RANGED_EVADE_NOTICE_RANGE		10
+#define RANGED_EVADE_WINDOW_MARGIN		(2 SECONDS)
+#define RANGED_EVADE_NOTICE_BASE		60
+#define RANGED_EVADE_NOTICE_PER_STAT_POINT		5
+#define RANGED_EVADE_NOTICE_PERIPHERAL	20
+#define RANGED_EVADE_NOTICE_PER_ENEMY	10
+#define RANGED_EVADE_NOTICE_MIN			10
+#define RANGED_EVADE_NOTICE_MAX			95
+#define RANGED_EVADE_NOTICE_UNWATCHED_MULT 0.5
+#define RANGED_EVADE_TELEGRAPH_ESCAPE_STEPS 3
+#define RANGED_EVADE_TELEGRAPH_MIN_INT	8
+#define RANGED_EVADE_TELEGRAPH_RENOTICE	(1 SECONDS)
+#define RANGED_EVADE_BOW_REACTION_MULT	3
+#define RANGED_EVADE_JUKE_CHANCE		50
+#define RANGED_EVADE_TELEGRAPH_COMMIT_CHANCE	30
+#define RANGED_EVADE_TELEGRAPH_COMMIT_MELEE	25
+#define RANGED_EVADE_JUKE_TIMING_ERROR	3
+#define RANGED_EVADE_MISTAKE_BASE		30
+#define RANGED_EVADE_MISTAKE_PER_STAT_POINT	3
+#define RANGED_EVADE_MISTAKE_PER_ENEMY	10
+#define RANGED_EVADE_MISTAKE_MELEE		20
+#define RANGED_EVADE_MISTAKE_MIN		10
+#define RANGED_EVADE_MISTAKE_MAX		80
+#define RANGED_EVADE_MISTAKE_HESITATE_SHARE	50
+#define RANGED_EVADE_HESITATION			(0.5 SECONDS)
+
 #define PACK_SWING_SPACING				(0.6 SECONDS)
 
 #define THROW_NPC_REACTION_MIN			4
@@ -262,6 +301,7 @@
 #define AGGRO_CROWD_PENALTY_BASE		1
 #define AGGRO_CROWD_PENALTY_WARBAND	2.5
 #define AGGRO_CALL_FOR_HELP_THREAT	12
+#define AGGRO_THREAT_FOCUS_CALL		100
 
 #define AGGRO_THREAT_CAP				300
 #define AGGRO_THREAT_DECAY_MULT		0.75
