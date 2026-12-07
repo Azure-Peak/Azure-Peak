@@ -43,6 +43,14 @@ control_condition_static = "error"
 if_condition_determinate = "error"
 loop_condition_determinate = "error"
 
+# Raised by Lexer
+integer_precision_loss = "error"
+
+# Raised by Parser
+duplicate_include = "error"
+macro_redefined = "error"
+macro_undefined_no_definition = "error"
+
 [map_renderer]
 # Objects inside this list will never render
 hide_invisible = [
@@ -55,13 +63,3 @@ hide_invisible = [
 [map_renderer.render_passes]
 icon-smoothing = true
 icon-smoothing-2016 = false
-
-
-# Raised by Lexer
-integer_precision_loss = "error"
-
-# Raised by Parser
-duplicate_include = "error"
-macro_redefined = "error"
-macro_undefined_no_definition = "error"
-
