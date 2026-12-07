@@ -13,6 +13,7 @@ import {
   INK_SOFT,
   inkButtonStyle,
   inkInputStyle,
+  SEAL_AMBER,
   SEAL_BLUE,
   SEAL_GREEN,
   SEAL_RED,
@@ -394,13 +395,164 @@ const TradePanel = (props: {
   );
 };
 
+const RoyalBuyPanel = (props: { row: MarketRow; onClose: () => void }) => {
+  const { act, data } = useBackend<Data>();
+  const { row, onClose } = props;
+  const active = row.royal_buy_units > 0;
+  const toStep = (n: number) => Math.round(n * 10) / 10;
+  const [priceText, setPriceText] = useState(
+    String(
+      active
+        ? row.royal_buy_price
+        : toStep(row.market_sell + data.royal_buy_default_premium),
+    ),
+  );
+  const [text, setText] = useState(String(row.royal_buy_units || 10));
+  const units = Math.min(
+    Math.max(0, parseInt(text, 10) || 0),
+    data.royal_buy_max_units,
+  );
+  const price = Math.min(
+    Math.max(row.market_sell, toStep(parseFloat(priceText) || 0)),
+    toStep(row.market_sell * data.royal_buy_max_price_mult),
+  );
+  const premium = toStep(price - row.market_sell);
+  const outbid = active && row.royal_buy_price < row.market_sell;
+  const cost = Math.round(price * units * 100) / 100;
+  const pctPrice = (pct: number) => toStep(row.market_sell * (1 + pct / 100));
+  const onKey = (e: React.KeyboardEvent) => {
+    if (e.key === 'Enter' && units > 0) {
+      send(units);
+    } else if (e.key === 'Escape') {
+      onClose();
+    }
+  };
+  const tooDear = cost > data.treasury;
+
+  const send = (amount: number) => {
+    act('set_royal_buy', {
+      good_id: row.good_id,
+      units: amount,
+      price,
+    });
+    onClose();
+  };
+
+  return (
+    <div style={tradePanelStyle}>
+      <span style={{ color: SEAL_AMBER, fontWeight: 'bold' }}>Royal Buy</span>
+      <span style={stripCellStyle}>
+        Price:
+        <input
+          type="number"
+          autoFocus
+          min={row.market_sell}
+          step={0.1}
+          value={priceText}
+          onChange={(e) => setPriceText(e.target.value)}
+          onBlur={() => setPriceText(String(price))}
+          onFocus={(e) => e.currentTarget.select()}
+          onKeyDown={onKey}
+          style={{ ...inkInputStyle, width: 64, textAlign: 'right' }}
+          title={`What the Crown pays for each. It can't go below the market's ${formatMammon(row.market_sell)}m.`}
+        />
+        m
+      </span>
+      <span style={stripCellStyle}>
+        {[0, ...data.royal_buy_percents].map((pct) => (
+          <button
+            key={pct}
+            type="button"
+            style={{
+              ...compactButtonStyle({
+                color: pctPrice(pct) === price ? SEAL_AMBER : INK,
+              }),
+              opacity: pctPrice(pct) === price ? 1 : 0.7,
+            }}
+            onClick={() => setPriceText(String(pctPrice(pct)))}
+            title={
+              pct
+                ? `Pay ${pct}% over what the market pays.`
+                : 'Pay what the market pays.'
+            }
+          >
+            {pct ? `+${pct}%` : 'Market'}
+          </button>
+        ))}
+      </span>
+      <span style={stripCellStyle}>
+        Units:
+        <input
+          type="number"
+          min={1}
+          max={data.royal_buy_max_units}
+          step={1}
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+          onFocus={(e) => e.currentTarget.select()}
+          onKeyDown={onKey}
+          style={{ ...inkInputStyle, width: 56, textAlign: 'right' }}
+        />
+      </span>
+      <span style={stripCellStyle}>
+        Over market:{' '}
+        <span style={stripValueStyle}>+{formatMammon(premium)}m</span>
+      </span>
+      <div style={{ flex: '1 0 100%', height: 0 }} />
+      <span
+        style={stripCellStyle}
+        title="The price is fixed. If the market comes to pay more, sales go to the market until it drops again. Goods bought go straight into the royal stockpile and are paid for by the Treasury as they come in."
+      >
+        Cost at this price:{' '}
+        <span style={{ ...stripValueStyle, color: tooDear ? SEAL_RED : INK }}>
+          {formatMammon(cost)}m
+        </span>
+      </span>
+      {active && (
+        <span style={stripCellStyle}>
+          Buying now:{' '}
+          <span style={stripValueStyle}>
+            {row.royal_buy_units} at {formatMammon(row.royal_buy_price)}m
+            {outbid && ' (the market pays more)'}
+          </span>
+        </span>
+      )}
+      <span style={{ display: 'flex', gap: '4px', marginLeft: 'auto' }}>
+        <button
+          type="button"
+          style={inkButtonStyle({ color: SEAL_AMBER, disabled: units <= 0 })}
+          disabled={units <= 0}
+          onClick={() => send(units)}
+        >
+          Buy {units}
+        </button>
+        {active && (
+          <button
+            type="button"
+            style={inkButtonStyle({ color: SEAL_RED })}
+            onClick={() => send(0)}
+          >
+            Stop Buying
+          </button>
+        )}
+        <button type="button" style={inkButtonStyle()} onClick={onClose}>
+          Cancel
+        </button>
+      </span>
+    </div>
+  );
+};
+
 const StockpileStrip = (props: { row: MarketRow }) => {
   const { row } = props;
-  const [mode, setMode] = useState<TradeMode | null>(null);
+  const [mode, setMode] = useState<TradeMode | 'royal' | null>(null);
   const cannotSell = !!row.never_supplied || row.stock <= 0;
   const cannotBuy = !!row.never_supplied || !!row.sold_out;
+  const cannotRoyalBuy = !!row.never_bought;
   const openMode =
-    (mode === 'buy' && cannotBuy) || (mode === 'sell' && cannotSell)
+    (mode === 'buy' && cannotBuy) ||
+    (mode === 'sell' && cannotSell) ||
+    (mode === 'royal' && cannotRoyalBuy)
       ? null
       : mode;
 
@@ -409,59 +561,82 @@ const StockpileStrip = (props: { row: MarketRow }) => {
 
   return (
     <>
-    <div style={stripStyle}>
-      <span style={stripCellStyle}>
-        Market: <MarketBand label={row.market_label} />
-        <span style={stripValueStyle}>
-          {row.market_stock}/{row.market_target}
+      <div style={stripStyle}>
+        <span style={stripCellStyle}>
+          Market: <MarketBand label={row.market_label} />
+          <span style={stripValueStyle}>
+            {row.market_stock}/{row.market_target}
+          </span>
         </span>
-      </span>
-      <span style={stripCellStyle}>
-        Buy:{' '}
-        <span style={stripValueStyle}>{formatMammon(row.market_buy)}m</span>
-      </span>
-      <span style={stripCellStyle}>
-        Sell:{' '}
-        <span style={stripValueStyle}>{formatMammon(row.market_sell)}m</span>
-      </span>
-      <DawnForecast row={row} />
-      <button
-        type="button"
-        style={inkButtonStyle({ color: SEAL_GREEN, disabled: cannotSell })}
-        disabled={cannotSell}
-        onClick={sellToMarket}
-        title={
-          row.never_supplied
-            ? 'The market is closed.'
-            : `Sell royal stock to the market. The first sells for ${formatMammon(row.market_sell)}m.`
-        }
-      >
-        Sell to Market
-      </button>
-      <button
-        type="button"
-        style={inkButtonStyle({ color: SEAL_BLUE, disabled: cannotBuy })}
-        disabled={cannotBuy}
-        onClick={buyFromMarket}
-        title={
-          row.never_supplied
-            ? 'The market is closed.'
-            : row.sold_out
-              ? 'The market is out of stock.'
-              : `Buy from the market into royal stock, paid by the Treasury. The first costs ${formatMammon(row.market_buy)}m.`
-        }
-      >
-        Buy from Market
-      </button>
-    </div>
-    {openMode && (
-      <TradePanel
-        key={openMode}
-        row={row}
-        mode={openMode}
-        onClose={() => setMode(null)}
-      />
-    )}
+        <span style={stripCellStyle}>
+          Buy:{' '}
+          <span style={stripValueStyle}>{formatMammon(row.market_buy)}m</span>
+        </span>
+        <span style={stripCellStyle}>
+          Sell:{' '}
+          <span style={stripValueStyle}>{formatMammon(row.market_sell)}m</span>
+        </span>
+        <DawnForecast row={row} />
+        <button
+          type="button"
+          style={inkButtonStyle({ color: SEAL_GREEN, disabled: cannotSell })}
+          disabled={cannotSell}
+          onClick={sellToMarket}
+          title={
+            row.never_supplied
+              ? 'The market is closed.'
+              : `Sell royal stock to the market. The first sells for ${formatMammon(row.market_sell)}m.`
+          }
+        >
+          Sell to Market
+        </button>
+        <button
+          type="button"
+          style={inkButtonStyle({ color: SEAL_BLUE, disabled: cannotBuy })}
+          disabled={cannotBuy}
+          onClick={buyFromMarket}
+          title={
+            row.never_supplied
+              ? 'The market is closed.'
+              : row.sold_out
+                ? 'The market is out of stock.'
+                : `Buy from the market into royal stock, paid by the Treasury. The first costs ${formatMammon(row.market_buy)}m.`
+          }
+        >
+          Buy from Market
+        </button>
+        <button
+          type="button"
+          style={inkButtonStyle({
+            color: SEAL_AMBER,
+            disabled: cannotRoyalBuy,
+          })}
+          disabled={cannotRoyalBuy}
+          onClick={() => setMode(openMode === 'royal' ? null : 'royal')}
+          title={
+            cannotRoyalBuy
+              ? 'The stockpile does not take this.'
+              : row.royal_buy_units > 0
+                ? row.royal_buy_price < row.market_sell
+                  ? `The royal stockpile wants ${row.royal_buy_units} more at ${formatMammon(row.royal_buy_price)}m, but the market pays more. Sales go to the market.`
+                  : `The royal stockpile is buying ${row.royal_buy_units} more at ${formatMammon(row.royal_buy_price)}m.`
+                : 'Outbid the market for goods sold at the stockpile. They go straight into the royal stockpile.'
+          }
+        >
+          Royal Buy{row.royal_buy_units > 0 && ` (${row.royal_buy_units})`}
+        </button>
+      </div>
+      {openMode === 'royal' && (
+        <RoyalBuyPanel row={row} onClose={() => setMode(null)} />
+      )}
+      {openMode && openMode !== 'royal' && (
+        <TradePanel
+          key={openMode}
+          row={row}
+          mode={openMode}
+          onClose={() => setMode(null)}
+        />
+      )}
     </>
   );
 };
