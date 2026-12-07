@@ -1,0 +1,67 @@
+name: "Sensitive Files"
+on:
+  pull_request_target:
+    types: [opened, reopened, synchronize, labeled, unlabeled]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: sensitive-files-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  sensitive_files:
+    name: Sensitive Files
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      PR: ${{ github.event.pull_request.number }}
+      ACTION: ${{ github.event.action }}
+      APPROVAL_LABEL: "Sensitive Change Approved"
+      SENSITIVE_PATTERN: '(\.(dll|so|exe|pdb|dylib)$)|(^dependencies\.sh$)|(^\.tgs\.yml$)|(^tools/tgs_scripts/)|(^\.github/(workflows|actions)/)'
+    steps:
+      - name: Check changed files
+        run: |
+          set -euo pipefail
+
+          files=$(gh api --paginate "repos/$REPO/pulls/$PR/files" --jq '.[] | .filename, (.previous_filename // empty)')
+          hits=$(printf '%s\n' "$files" | grep -iE "$SENSITIVE_PATTERN" | sort -u || true)
+
+          if [ -z "$hits" ]; then
+            echo "No sensitive files changed."
+            exit 0
+          fi
+
+          {
+            echo "### Sensitive files changed"
+            echo
+            echo "This pull request changes binaries or files that control what the server builds and runs:"
+            echo
+            printf '%s\n' "$hits" | sed 's/^/- `/; s/$/`/'
+            echo
+          } >> "$GITHUB_STEP_SUMMARY"
+          printf '%s\n' "$hits" | while IFS= read -r file; do
+            echo "::warning file=$file::Sensitive file changed"
+          done
+
+          approved=false
+          if gh api --paginate "repos/$REPO/issues/$PR/labels" --jq '.[].name' | grep -Fxq "$APPROVAL_LABEL"; then
+            approved=true
+          fi
+
+          if [ "$approved" = true ] && [ "$ACTION" = "synchronize" ]; then
+            gh api -X DELETE "repos/$REPO/issues/$PR/labels/${APPROVAL_LABEL// /%20}" > /dev/null
+            echo "::error::New commits were pushed after approval. The '$APPROVAL_LABEL' label was removed and must be applied again."
+            exit 1
+          fi
+
+          if [ "$approved" = true ]; then
+            echo "Approved with the '$APPROVAL_LABEL' label."
+            exit 0
+          fi
+
+          echo "::error::Do not test merge or merge until a maintainer has checked these files and applied the '$APPROVAL_LABEL' label."
+          exit 1
