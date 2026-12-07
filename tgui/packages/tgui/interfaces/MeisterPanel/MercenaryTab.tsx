@@ -77,12 +77,6 @@ export const MercenaryTab = ({ data, act }: TabProps) => {
               {hired ? 'Under contract' : 'Not under contract'}
             </div>
           </div>
-          {!!merc.cooldown_text && (
-            <div style={fieldRowStyle}>
-              <div style={fieldLabelStyle}>Cooldown</div>
-              <div style={fieldValueStyle}>{merc.cooldown_text}</div>
-            </div>
-          )}
           <div style={{ marginTop: 6, color: INK_SOFT }}>
             Print a new contract here once your last one has ended. Printing
             one voids any unsigned contract you still have, wherever it is.
