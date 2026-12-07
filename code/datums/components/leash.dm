@@ -311,13 +311,13 @@
 	for(var/turf/to_move as anything in path)
 		dist--
 		if(dist == 0)
-			beams += new_host.Beam(to_move, beam_icon_state, beam_icon, time = INFINITY, beam_color = beam_color, emissive = FALSE)
+			beams += new_host.Beam(to_move, beam_icon_state, beam_icon, time = INFINITY, beam_color = beam_color, emissive = FALSE, beam_plane = GAME_PLANE_FOV_HIDDEN)
 			normal_direction = get_dir(new_host, to_move)
 			new_host = to_move
 
 		else if((get_dir(new_host, to_move) == normal_direction))
 			continue
 
-		beams += new_host.Beam(to_move, beam_icon_state, beam_icon, time = INFINITY, beam_color = beam_color, emissive = FALSE)
+		beams += new_host.Beam(to_move, beam_icon_state, beam_icon, time = INFINITY, beam_color = beam_color, emissive = FALSE, beam_plane = GAME_PLANE_FOV_HIDDEN)
 		normal_direction = get_dir(new_host, to_move)
 		new_host = to_move
