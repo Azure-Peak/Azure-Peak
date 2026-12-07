@@ -256,7 +256,6 @@
 	outfit = /datum/outfit/job/roguetown/adventurer/barbarian
 	cmode_music = 'sound/music/cmode/antag/combat_darkstar.ogg'
 	traits_applied = list(TRAIT_STEELHEARTED, TRAIT_IGNOREDAMAGESLOWDOWN, TRAIT_BLOOD_RESISTANCE, TRAIT_NOPAINSTUN, TRAIT_RAGE)
-	extra_context = "This subclass gains access to the RAGE ability."
 	subclass_choices = list(
 		/datum/class_choice/barbarian_weapon,
 		/datum/class_choice/barbarian_armor,
@@ -278,16 +277,13 @@
 		/datum/skill/misc/athletics = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/misc/climbing = SKILL_LEVEL_JOURNEYMAN,
 	)
-	extra_context = "This subclass has three disciplines to choose from: one provides Expert skills in fistfighting and the 'Expert Pugilist' trait, the other provides unique equipment and a one-point exchange of Speed for Perception,\
-						and the final one grants you a greatsword and a special form of armor while taking away three points of intelligence."
+	subclass_spells = list(/datum/action/cooldown/spell/rage)
 
 /datum/outfit/job/roguetown/adventurer/barbarian/pre_equip(mob/living/carbon/human/H, visualsOnly)
 	..()
 	to_chat(H, span_warning("You are a brutal warrior, who has foregone armor in favor of pure strength. Crush your enemies, see them driven before you, and hear the lamentations of their women! Oh, and you can specialize in unarmed combat and wrestling."))
 	H.dna.species.soundpack_m = GLOB.voice_packs[/datum/voicepack/male/warrior]
 	H.set_blindness(0)
-	if(H.mind)
-		H.mind.AddSpell(new /datum/action/cooldown/spell/rage)
 	belt = /obj/item/storage/belt/rogue/leather/battleskirt/barbarian
 	pants = /obj/item/clothing/under/roguetown/heavy_leather_pants/bronzeskirt
 	shoes = /obj/item/clothing/shoes/roguetown/boots/furlinedboots
@@ -344,13 +340,10 @@
 		"Unarmed" = list(
 			"skills" = list(/datum/skill/combat/unarmed = SKILL_LEVEL_EXPERT),
 			"traits" = list(TRAIT_CIVILIZEDBARBARIAN),
-			"armor" = /obj/item/clothing/suit/roguetown/armor/manual/resting/chest/barbarian, //a leather armor.
-			"shirt" = /obj/item/clothing/suit/roguetown/armor/manual/resting/body/barbarian, //a gambeson. The skin armor options start better protected, but cannot upgrade. A basic gamby + leather armor will match them, and heavy gamby + light brig will eclipse them significantly.
 			"gloves" = /obj/item/clothing/gloves/roguetown/bandages/weighted,
 		),
-		"Greatsword - Bodybuilder" = list( //Better starting protection than the bronze sword option, but cannot upgrade to brigandine.
+		"Greatsword" = list(
 			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_JOURNEYMAN),
-			"shirt" = /obj/item/clothing/suit/roguetown/armor/manual/pushups/barbarian, //a fullbody leather armor.
 			"r_hand" = /obj/item/rogueweapon/greatsword/iron,
 			"backr" = /obj/item/rogueweapon/scabbard/gwstrap,
 		),
@@ -364,15 +357,17 @@
 			"armor" = /obj/item/clothing/suit/roguetown/armor/leather/hide,
 			"femme" = list("armor" = /obj/item/clothing/suit/roguetown/armor/leather/bikini),
 		),
-		"Muscles" = list(
+		"Skin" = list( //Better starting protection than Hide, cannot upgrade
+			"head" = /obj/item/clothing/head/roguetown/helmet/leather/volfhelm,
 			"armor" = /obj/item/clothing/suit/roguetown/armor/manual/resting/chest/barbarian, //a leather armor.
+			"shirt" = /obj/item/clothing/suit/roguetown/armor/manual/resting/body/barbarian, //a gambeson. The skin armor options start better protected, but cannot upgrade. A basic gamby + leather armor will match them, and heavy gamby + light brig will eclipse them significantly.
+		),
+		"Muscles - Bodybuilder" = list( //More tedious to maintain than Skin, cannot upgrade
+			"head" = /obj/item/clothing/head/roguetown/helmet/leather/volfhelm,
+			"armor" = /obj/item/clothing/suit/roguetown/armor/manual/resting/chest/barbarian, //a leather armor.
+			"shirt" = /obj/item/clothing/suit/roguetown/armor/manual/pushups/barbarian, //a fullbody leather armor.
 		),
 	)
-
-/datum/class_choice/barbarian_armor/apply(mob/living/carbon/human/H, datum/outfit/outfit, option)
-	..()
-	if(option == "Muscles" && outfit.class_answers["Weapon"] != "Greatsword - Bodybuilder")
-		outfit.shirt = /obj/item/clothing/suit/roguetown/armor/manual/resting/body/barbarian //a gambeson. The skin armor options start better protected, but cannot upgrade. A basic gamby + leather armor will match them, and heavy gamby + light brig will eclipse them significantly.
 
 /datum/advclass/sfighter/ironclad
 	name = "Ironclad"
@@ -563,7 +558,6 @@
 		/datum/skill/craft/alchemy = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/misc/hunting = SKILL_LEVEL_APPRENTICE,
 		)
-	extra_context = "This subclass can choose a silver weapon to spawn with, and has three disciplines to pick from: each one provides a different level of armor training, a unique trait, and a minor one-point boon to certain stats. 'Old' characters are more proficient in this subclass."
 
 /datum/outfit/job/roguetown/adventurer/mhunter/pre_equip(mob/living/carbon/human/H, visualsOnly)
 	..()
