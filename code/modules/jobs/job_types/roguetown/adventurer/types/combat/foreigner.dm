@@ -400,6 +400,7 @@
 	backl = /obj/item/storage/backpack/rogue/backpack
 	backpack_contents = list(
 						/obj/item/flashlight/flare/torch = 1,
+						/obj/item/halter = 1,
 						)
 
 /datum/advclass/foreigner/fencerguy

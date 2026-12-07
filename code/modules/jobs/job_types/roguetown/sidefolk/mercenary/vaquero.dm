@@ -59,7 +59,8 @@
 					/obj/item/lockpick = 1,
 					/obj/item/flashlight/flare/torch/lantern = 1,
 					/obj/item/roguekey/mercenary = 1,
-					/obj/item/rogueweapon/scabbard/sheath = 1
+					/obj/item/rogueweapon/scabbard/sheath = 1,
+					/obj/item/halter = 1,
 					)
 	if(H.mind)
 		var/instruments = list("Harp","Lute","Accordion","Guitar","Hurdy-Gurdy","Viola","Vocal Talisman", "Psyaltery", "Flute", "Drum", "Shamisen")
