@@ -520,11 +520,14 @@
 	amount = 10
 
 /obj/item/natural/bundle/stick/attackby(obj/item/W, mob/living/user)
+	if(istype(W, /obj/item/grown/log/tree/stick) && W.type != stacktype)
+		to_chat(user, span_info("You cannot bundle dowels with sticks! Unthinkable!"))
+		return
 	. = ..()
 	user.changeNext_move(CLICK_CD_MELEE)
 	if(user.used_intent?.blade_class == BCLASS_CUT)
 		playsound(get_turf(src.loc), 'sound/items/wood_sharpen.ogg', 100)
-		user.visible_message(span_info("[user] starts sharpening the sticks in [src]..."), span_info("I start sharpening the sticks in [src]...."))
+		user.visible_message(span_info("[user] starts sharpening the [stackname] in [src]..."), span_info("I start sharpening the [stackname] in [src]...."))
 		for(var/i in 1 to (amount - 1))
 			if(!do_after(user, 20))
 				break
