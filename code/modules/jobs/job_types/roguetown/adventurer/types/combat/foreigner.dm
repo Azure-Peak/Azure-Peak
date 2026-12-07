@@ -361,7 +361,7 @@
 	subclass_languages = list(/datum/language/aavnic)
 	forbidden_races = list()
 	outfit = /datum/outfit/job/roguetown/adventurer/freishepherd
-	traits_applied = list()
+	traits_applied = list(TRAIT_HERDSMAN)
 	cmode_music = 'sound/music/frei_shepherd.ogg'
 	subclass_stats = list(
 		STATKEY_WIL = 1,
