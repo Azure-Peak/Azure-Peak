@@ -112,13 +112,19 @@ GLOBAL_LIST_INIT(livestock_tasks, init_subtypes_w_path_keys(/datum/livestock_tas
 
 /datum/livestock_task/reproduce/complete(datum/component/domestic_animal/animal)
 	var/mob/living/simple_animal/pawn = animal.parent
+	var/born = 0
 	for(var/i in 1 to animal.breed_counts * animal.profile.young_per_birth)
 		var/mob/living/simple_animal/child = pawn.give_birth()
-		var/datum/component/domestic_animal/child_animal = child?.GetComponent(/datum/component/domestic_animal)
+		if(!child)
+			continue
+		born++
+		var/datum/component/domestic_animal/child_animal = child.GetComponent(/datum/component/domestic_animal)
 		if(!child_animal)
 			continue
 		child_animal.set_brand(animal.brand)
 		child_animal.local_stock = TRUE
+	if(born)
+		pawn.visible_message(span_notice("\The [pawn] [animal.count > 1 ? "give" : "gives"] birth to [born] young."))
 	return TRUE
 
 /datum/livestock_task/reproduce/blocked_text(datum/component/domestic_animal/animal)
