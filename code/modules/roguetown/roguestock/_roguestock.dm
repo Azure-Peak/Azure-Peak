@@ -233,6 +233,7 @@
 			"from" = step == MARKET_STEP_VERY_SCARCE ? market_out_of_stock_level() : market_step_min_stock(step),
 			"to" = step == MARKET_STEP_OVERSTOCKED ? null : market_step_min_stock(step - 1) - 1,
 			"price" = market_step_unit_ask(shown),
+			"bid" = stockpile_price(market_step_unit_ask(shown) * STOCKPILE_BID_RATIO),
 		))
 	market_segments_key = key
 	market_segments_cache = segments

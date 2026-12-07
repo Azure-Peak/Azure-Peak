@@ -12,14 +12,16 @@ import {
   INK_FAINT,
   INK_SOFT,
   inkButtonStyle,
+  inkInputStyle,
   SEAL_BLUE,
   SEAL_GREEN,
+  SEAL_RED,
   sectionHeaderStyle,
   subTabBarStyle,
   subTabStyle,
 } from '../common/parchment';
 import { groupByCategory } from './helpers';
-import type { Data, MarketRow } from './types';
+import type { Data, MarketRow, MarketSegment } from './types';
 import { formatMammon } from '../common/format';
 
 export const MarketView = (props: { data: Data }) => {
@@ -186,39 +188,227 @@ const stripValueStyle: React.CSSProperties = {
   fontWeight: 'bold',
 };
 
-const StockpileStrip = (props: { row: MarketRow }) => {
-  const { act, data } = useBackend<Data>();
-  const { row } = props;
-  const goodId = row.good_id;
-  const goodName = data.good_catalog[goodId]?.name ?? goodId;
-  const cannotSell = !!row.never_supplied || row.stock <= 0;
-  const cannotBuy = !!row.never_supplied || !!row.sold_out;
+type TradeMode = 'buy' | 'sell';
 
-  const sellToMarket = () => {
-    if (cannotSell) return;
-    const raw = window.prompt(
-      `Sell how many ${goodName} to the market? Royal stock: ${row.stock}.`,
-      '1',
-    );
-    if (raw === null) return;
-    const n = parseInt(raw, 10);
-    if (Number.isNaN(n) || n <= 0) return;
-    act('sell_to_market', { good_id: goodId, quantity: n });
+const TRADE_PRESETS = [1, 5, 10, 25];
+
+const segmentAt = (segments: MarketSegment[], stock: number) => {
+  let found = segments[0];
+  for (const seg of segments) {
+    if (seg.from <= stock) {
+      found = seg;
+    }
+  }
+  return found;
+};
+
+const quoteTrade = (row: MarketRow, mode: TradeMode, units: number) => {
+  const segments = row.segments || [];
+  const dir = mode === 'buy' ? -1 : 1;
+  let total = 0;
+  let first = 0;
+  let last = 0;
+  if (!segments.length) {
+    return { total, first, last, label: row.market_label };
+  }
+  for (let i = 1; i <= units; i++) {
+    const seg = segmentAt(segments, row.market_stock + dir * i);
+    last = mode === 'buy' ? seg.price : seg.bid;
+    if (i === 1) {
+      first = last;
+    }
+    total += last;
+  }
+  return {
+    total: Math.round(total * 100) / 100,
+    first,
+    last,
+    label: segmentAt(segments, row.market_stock + dir * units).label,
   };
+};
 
-  const buyFromMarket = () => {
-    if (cannotBuy) return;
-    const raw = window.prompt(
-      `Buy how many ${goodName} from the market? ${row.market_left} left before it is out of stock. This is paid from the treasury.`,
-      '1',
-    );
-    if (raw === null) return;
-    const n = parseInt(raw, 10);
-    if (Number.isNaN(n) || n <= 0) return;
-    act('buy_from_market', { good_id: goodId, quantity: n });
+const tradePanelStyle: React.CSSProperties = {
+  display: 'flex',
+  flexWrap: 'wrap',
+  alignItems: 'center',
+  gap: '6px 10px',
+  marginTop: '6px',
+  padding: '6px 8px',
+  border: `1px dashed ${INK_FAINT}`,
+  fontSize: FONT_BODY,
+  color: INK_SOFT,
+};
+
+const TradePanel = (props: {
+  row: MarketRow;
+  mode: TradeMode;
+  onClose: () => void;
+}) => {
+  const { act, data } = useBackend<Data>();
+  const { row, mode, onClose } = props;
+  const [text, setText] = useState('1');
+  const buying = mode === 'buy';
+  const color = buying ? SEAL_BLUE : SEAL_GREEN;
+
+  const stockMax = Math.min(
+    buying ? row.market_left : row.stock,
+    data.trade_max_bulk_units,
+  );
+  let max = stockMax;
+  if (buying) {
+    while (max > 0 && quoteTrade(row, mode, max).total > data.treasury) {
+      max--;
+    }
+  }
+  const wanted = Math.max(0, parseInt(text, 10) || 0);
+  const units = Math.min(wanted, stockMax);
+  const quote = quoteTrade(row, mode, units);
+  const tooDear = buying && quote.total > data.treasury;
+  const blocked = units <= 0 || tooDear;
+
+  const confirm = () => {
+    if (blocked) return;
+    act(buying ? 'buy_from_market' : 'sell_to_market', {
+      good_id: row.good_id,
+      quantity: units,
+    });
+    onClose();
   };
 
   return (
+    <div style={tradePanelStyle}>
+      <span style={{ color, fontWeight: 'bold' }}>
+        {buying ? 'Buy from Market' : 'Sell to Market'}
+      </span>
+      <span style={stripCellStyle}>
+        <button
+          type="button"
+          style={compactButtonStyle({ disabled: units <= 1 })}
+          disabled={units <= 1}
+          onClick={() => setText(String(units - 1))}
+        >
+          -
+        </button>
+        <input
+          type="number"
+          autoFocus
+          min={1}
+          max={stockMax}
+          step={1}
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+          onFocus={(e) => e.currentTarget.select()}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter') {
+              confirm();
+            } else if (e.key === 'Escape') {
+              onClose();
+            }
+          }}
+          style={{ ...inkInputStyle, width: 56, textAlign: 'right' }}
+        />
+        <button
+          type="button"
+          style={compactButtonStyle({ disabled: units >= stockMax })}
+          disabled={units >= stockMax}
+          onClick={() => setText(String(units + 1))}
+        >
+          +
+        </button>
+      </span>
+      <span style={stripCellStyle}>
+        {TRADE_PRESETS.filter((n) => n < max).map((n) => (
+          <button
+            key={n}
+            type="button"
+            style={compactButtonStyle()}
+            onClick={() => setText(String(n))}
+          >
+            {n}
+          </button>
+        ))}
+        <button
+          type="button"
+          style={compactButtonStyle({ disabled: max <= 0 })}
+          disabled={max <= 0}
+          onClick={() => setText(String(max))}
+          title={
+            buying
+              ? 'The most the market has left and the Treasury can pay for.'
+              : 'All the royal stock.'
+          }
+        >
+          Max {max}
+        </button>
+      </span>
+      <span style={stripCellStyle}>
+        {buying ? 'Cost:' : 'Revenue:'}{' '}
+        <span style={{ ...stripValueStyle, color: tooDear ? SEAL_RED : INK }}>
+          {formatMammon(quote.total)}m
+        </span>
+      </span>
+      <span style={stripCellStyle}>
+        Each:{' '}
+        <span style={stripValueStyle}>
+          {formatMammon(quote.first)}m
+          {quote.last !== quote.first && ` to ${formatMammon(quote.last)}m`}
+        </span>
+      </span>
+      <span style={stripCellStyle}>
+        Average:{' '}
+        <span style={stripValueStyle}>
+          {formatMammon(
+            units > 0 ? Math.round((quote.total / units) * 100) / 100 : 0,
+          )}
+          m
+        </span>
+      </span>
+      <div style={{ flex: '1 0 100%', height: 0 }} />
+      <span style={stripCellStyle}>
+        Market after: <MarketBand label={quote.label} />
+      </span>
+      <span style={stripCellStyle}>
+        Treasury after:{' '}
+        <span style={{ ...stripValueStyle, color: tooDear ? SEAL_RED : INK }}>
+          {formatMammon(
+            buying ? data.treasury - quote.total : data.treasury + quote.total,
+          )}
+          m
+        </span>
+      </span>
+      <span style={{ display: 'flex', gap: '4px', marginLeft: 'auto' }}>
+        <button
+          type="button"
+          style={inkButtonStyle({ color, disabled: blocked })}
+          disabled={blocked}
+          onClick={confirm}
+          title={tooDear ? "The Treasury can't afford this." : undefined}
+        >
+          {buying ? 'Buy' : 'Sell'} {units}
+        </button>
+        <button type="button" style={inkButtonStyle()} onClick={onClose}>
+          Cancel
+        </button>
+      </span>
+    </div>
+  );
+};
+
+const StockpileStrip = (props: { row: MarketRow }) => {
+  const { row } = props;
+  const [mode, setMode] = useState<TradeMode | null>(null);
+  const cannotSell = !!row.never_supplied || row.stock <= 0;
+  const cannotBuy = !!row.never_supplied || !!row.sold_out;
+  const openMode =
+    (mode === 'buy' && cannotBuy) || (mode === 'sell' && cannotSell)
+      ? null
+      : mode;
+
+  const sellToMarket = () => setMode(openMode === 'sell' ? null : 'sell');
+  const buyFromMarket = () => setMode(openMode === 'buy' ? null : 'buy');
+
+  return (
+    <>
     <div style={stripStyle}>
       <span style={stripCellStyle}>
         Market: <MarketBand label={row.market_label} />
@@ -264,5 +454,14 @@ const StockpileStrip = (props: { row: MarketRow }) => {
         Buy from Market
       </button>
     </div>
+    {openMode && (
+      <TradePanel
+        key={openMode}
+        row={row}
+        mode={openMode}
+        onClose={() => setMode(null)}
+      />
+    )}
+    </>
   );
 };

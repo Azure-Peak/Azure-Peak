@@ -133,6 +133,7 @@
 	data["rental_rate"] = MARKET_DAY_RENTAL_RATE
 	data["market_day_base_rate"] = MARKET_DAY_RATE
 	data["market_day_floor"] = MARKET_DAY_FLOOR
+	data["trade_max_bulk_units"] = TRADE_MAX_BULK_UNITS
 
 	return data
 
@@ -442,6 +443,7 @@
 			"never_supplied" = entry.market_never_supplies ? TRUE : FALSE,
 			"market_left" = entry.market_available(),
 			"sold_out" = entry.market_available() <= 0 ? TRUE : FALSE,
+			"segments" = entry.market_segments(),
 			"event_tag" = event_tag,
 			"dawn_change" = dawn["dawn_change"],
 			"raided_supply" = dawn["raided_supply"],
