@@ -515,7 +515,7 @@
 	. = ..()
 	assigned_beast_name = incoming_name
 	linked_rune = source_rune
-	var/mob/living/path_cast = /mob/living/carbon/human/species/wildshape/terrorhog
+	var/mob/living/path_cast = /mob/living/simple_animal/hostile/retaliate/rogue/terrorhog
 	src.icon = initial(path_cast.icon)
 	src.icon_state = initial(path_cast.icon_state)
 	src.pixel_x = initial(path_cast.pixel_x)
@@ -528,19 +528,13 @@
 /obj/effect/temp_visual/hunting_phantom/terrorhog_bound/proc/finalize_spawn_terrorhog()
 	var/turf/spawn_tile = get_turf(src)
 	if(spawn_tile)
-		var/mob/living/carbon/human/species/wildshape/terrorhog/H = new(spawn_tile)
-		if(istype(H))
-			if(assigned_beast_name != "")
-				addtimer(CALLBACK(src, PROC_REF(apply_name_async), H, assigned_beast_name), 11)
-			H.faction |= FACTION_UNDEAD
+		var/mob/living/simple_animal/hostile/retaliate/rogue/terrorhog/H = new(spawn_tile)
+		if(assigned_beast_name != "")
+			H.real_name = assigned_beast_name
+			H.name = assigned_beast_name
+		H.faction |= FACTION_UNDEAD
 		spawn_tile.visible_message(span_boldwarning("With a horrid squeal, the [H.name] lunges out from the shadows!"))
 		playsound(spawn_tile, 'sound/items/seedextract.ogg', 100, TRUE)
 	if(linked_rune)
 		qdel(linked_rune)
-
-/obj/effect/temp_visual/hunting_phantom/terrorhog_bound/proc/apply_name_async(mob/living/carbon/human/species/wildshape/terrorhog/H, name_to_set)
-	if(QDELETED(H))
-		return
-	H.real_name = name_to_set
-	H.name = name_to_set
 	qdel(src)

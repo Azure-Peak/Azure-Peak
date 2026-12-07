@@ -7,7 +7,7 @@
 /mob/proc/update_icons()
 	return
 
-/mob/proc/update_transform()
+/mob/proc/update_transform(forcepixel, animate_offsets = FALSE, offset_time)
 	return
 
 /mob/proc/update_inv_handcuffed()

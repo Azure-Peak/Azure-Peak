@@ -312,6 +312,10 @@ SUBSYSTEM_DEF(migrants)
 
 	var/mob/living/character = newplayer.create_character(TRUE)	//creates the human and transfers vars and mind
 
+	if(role.political_faction && ishuman(character))
+		var/mob/living/carbon/human/faction_human = character
+		faction_human.political_faction = role.political_faction
+
 	character.islatejoin = TRUE
 	SSjob.EquipRank(character, rank, TRUE)
 	// We don't want latejoiner to get hit by poll levies when they haven't participated in the round, which feels unfair
@@ -432,7 +436,7 @@ SUBSYSTEM_DEF(migrants)
 	if(!job || is_banned_from(player.ckey, job.title) || !job.player_old_enough(player) || job.required_playtime_remaining(player))
 		return FALSE
 	#ifdef USES_PQ
-	if(!isnull(job.min_pq) && (get_playerquality(player.ckey) < job.min_pq))
+	if(job.below_min_pq(player.ckey))
 		return FALSE
 	#endif
 	var/datum/preferences/prefs = player.prefs

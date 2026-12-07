@@ -57,7 +57,7 @@
 		)
 	if(H.mind)
 		var/weapons = list("Sabre","Whip")
-		var/weapon_choice = input(H, "Choose your weapon.", "TAKE UP ARMS") as anything in weapons
+		var/weapon_choice = tgui_input_list(H, "Choose your weapon.", "TAKE UP ARMS", weapons)
 		H.set_blindness(0)
 		switch(weapon_choice)
 			if("Sabre")
@@ -74,7 +74,7 @@
 	outfit = /datum/outfit/job/roguetown/adventurer/thief
 	subclass_languages = list(/datum/language/thievescant)
 	cmode_music = 'sound/music/cmode/antag/combat_cutpurse.ogg'
-	traits_applied = list(TRAIT_DODGEEXPERT)
+	traits_applied = list(TRAIT_DODGEEXPERT, TRAIT_DARKVISION) //intended to be the only adv rogue that gets darkvision 4 free
 	subclass_stats = list(
 		STATKEY_STR = -1,
 		STATKEY_INT = 1,
@@ -91,7 +91,6 @@
 	subclass_skills = list(
 		/datum/skill/misc/tracking = SKILL_LEVEL_EXPERT,
 		/datum/skill/combat/knives = SKILL_LEVEL_JOURNEYMAN,
-		/datum/skill/combat/bows = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/combat/maces = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/misc/swimming = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/combat/wrestling = SKILL_LEVEL_APPRENTICE,
@@ -108,24 +107,38 @@
 	..()
 	to_chat(H, span_warning("You are a scoundrel and a thief. A master in getting into places you shouldn't be and taking things that aren't rightfully yours."))
 	armor = /obj/item/clothing/suit/roguetown/armor/leather
-	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson
+	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/dark
 	backl = /obj/item/storage/backpack/rogue/backpack
-	backr = /obj/item/gun/ballistic/revolver/grenadelauncher/bow
-	pants = /obj/item/clothing/under/roguetown/trou/leather
+	pants = /obj/item/clothing/under/roguetown/trou/leather/mourning
 	shoes = /obj/item/clothing/shoes/roguetown/boots
-	neck = /obj/item/storage/belt/rogue/pouch/coins/poor
+	neck = /obj/item/clothing/neck/roguetown/coif
 	wrists = /obj/item/clothing/wrists/roguetown/bracers/leather
 	gloves = /obj/item/clothing/gloves/roguetown/fingerless
-	belt = /obj/item/storage/belt/rogue/leather/tossbelt/blade/iron
-	cloak = /obj/item/clothing/cloak/raincloak/mortus
-	beltl = /obj/item/quiver/Warrows
+	belt = /obj/item/storage/belt/rogue/leather/tossbelt/blade/black/iron
 	beltr = /obj/item/rogueweapon/mace/cudgel
 	backpack_contents = list(
 		/obj/item/flashlight/flare/torch = 1,
 		/obj/item/rogueweapon/huntingknife/idagger/steel = 1,
 		/obj/item/lockpickring/mundane = 1,
-		/obj/item/rogueweapon/scabbard/sheath = 1
+		/obj/item/rogueweapon/scabbard/sheath = 1,
+		/obj/item/storage/belt/rogue/pouch/coins/poor = 1
 		)
+	if(H.mind)
+		var/tools = list("Water arrows","Climbing Gear","Beltpack + Padded Mask")
+		var/tools_choice = tgui_input_list(H, "Choose your tools of trade.", "A GLIMMER IN THE NITE", tools)
+		switch(tools_choice)
+			if("Water arrows") //we really need to buff water arrows
+				beltl = /obj/item/quiver/Warrows
+				backr = /obj/item/gun/ballistic/revolver/grenadelauncher/bow
+				H.adjust_skillrank_up_to(/datum/skill/combat/bows, SKILL_LEVEL_APPRENTICE, TRUE) // keep it low, we're not a ranger
+				cloak = /obj/item/clothing/cloak/raincloak/mortus
+			if("Climbing Gear")
+				backr = /obj/item/clothing/climbing_gear
+				cloak = /obj/item/clothing/cloak/raincloak/mortus
+			if("Beltpack + Padded Mask")
+				cloak = /obj/item/storage/backpack/rogue/satchel/beltpack
+				mask = /obj/item/clothing/mask/rogue/facemask/padded
+				head = /obj/item/clothing/head/roguetown/roguehood/black
 
 /datum/advclass/rogue/bard
 	name = "Bard"
@@ -316,7 +329,7 @@
 
 	if(H.mind)
 		var/weapons = list("Parrying Dagger","Whip", "Short Spear")
-		var/weapon_choice = input(H, "Choose your weapon.", "TAKE UP ARMS") as anything in weapons
+		var/weapon_choice = tgui_input_list(H, "Choose your weapon.", "TAKE UP ARMS", weapons)
 		H.set_blindness(0)
 		H.mind.AddSpell(new /datum/action/cooldown/spell/matthios/barter_secular)
 		H.mind.AddSpell(new /obj/effect/proc_holder/spell/invoked/fortifyingvapors)
@@ -335,12 +348,12 @@
 				backr = /obj/item/rogueweapon/scabbard/gwstrap
 
 		var/utility = list("Enchanted Ring","Sling","Arcyne Affinity")
-		var/utility_choice = input(H, "Choose your utility.", "A RARE GIFT") as anything in utility
+		var/utility_choice = tgui_input_list(H, "Choose your utility.", "A RARE GIFT", utility)
 		H.set_blindness(0)
 		switch(utility_choice)
 			if("Enchanted Ring")
 				var/rings = list("Swiftness","Vitality","Wisdom") //no courage because it gives unbound strength
-				var/ring_choice = input(H, "What enchantment?", "A RARE GIFT") as anything in rings
+				var/ring_choice = tgui_input_list(H, "What enchantment?", "A RARE GIFT", rings)
 				H.set_blindness(0)
 				switch(ring_choice)
 					if("Swiftness")
@@ -349,7 +362,7 @@
 						switch(H.patron?.type)
 							if(/datum/patron/inhumen/baotha)
 								var/baotharing = list("Ring of Vitality","Rosa Ring")
-								var/baotharing_choice = input(H, "A discrete ring, or one of your faith?", "A RARE GIFT") as anything in baotharing
+								var/baotharing_choice = tgui_input_list(H, "A discrete ring, or one of your faith?", "A RARE GIFT", baotharing)
 								H.set_blindness(0)
 								switch(baotharing_choice)
 									if("Ring of Vitality")

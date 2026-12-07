@@ -1,7 +1,7 @@
 // WOE: SPELLBLADE DODGE EXPERT POLEARM BUILD UPON YE.
 /datum/advclass/wretch/pariah
 	name = "Black Oaken Pariah"
-	tutorial = "Carrying extreme beliefs not even befit of the Black Oaks, you have decided to secede yourself from the group and everyone else. This land was once great...and now, wave after wave of monsters and outsiders trample your home. Your people were the ones that settled these lands, and the foreign-backed Crown, deceitful and arrogant, has denied your people the rewards they deserve! Your extensive training in the Black Oaks has given you skill in both blades and magycks. A bounty from the crown follows you, as you had already done enough to be officially condemned by the group that was not committed to the cause due to the lure of coin."
+	tutorial = "Most of the Oaks have long made peace with the status quo of Azuria. The Azurians have won, they outnumber the elves eight to one, and they will hold the throne, for now, and further conflicts will only lead to the destruction of the Rossans. Not you, however. Carrying the pure determination and skills not seen in the rest of the Oaks, you have seceded and taken your training of the arcyne and martial beyond the others would teach. The lineage of Rosawood is the true ruler of Azuria, and the holy land shall be shepherded by the wise rule of the Rossan elves, the kinsmen of the Taricheans of old. Remember the twins! Death to the tyrant! Death to the kinslayer!"
 	allowed_sexes = list(MALE, FEMALE)
 	forbidden_races = list(RACES_BLACKOAK)
 	outfit = /datum/outfit/job/roguetown/wretch/pariah
@@ -9,7 +9,7 @@
 	maximum_possible_slots = 1
 	class_select_category = CLASS_CAT_RACIAL
 	category_tags = list(CTAG_WRETCH)
-	traits_applied = list(TRAIT_AZURENATIVE, TRAIT_OUTDOORSMAN, TRAIT_BLACKOAK, TRAIT_ARCYNE, TRAIT_WOODWALKER, TRAIT_EXPERT_HUNTER)
+	traits_applied = list(TRAIT_AZURENATIVE, TRAIT_OUTDOORSMAN, TRAIT_ARCYNE, TRAIT_WOODWALKER, TRAIT_EXPERT_HUNTER)
 	//lower-than-avg stats for wretch but their traits are insanely good
 	subclass_stats = list(
 		STATKEY_INT = 1,
@@ -44,7 +44,7 @@
 		"Sewing Kit" =	/obj/item/repair_kit,
 		"Stashed Funds" = /obj/item/roguecoin/silver/pile/wretchpile,
 	)
-	extra_context = "This class is restricted to the Elf, Half-Elf, and Dark Elf species."
+	extra_context = "This class is restricted to the Elf and Half-Elf species."
 
 
 /datum/outfit/job/roguetown/wretch/pariah
@@ -83,10 +83,10 @@
 		"Elven Barbute"				= /obj/item/clothing/head/roguetown/helmet/elvenbarbute/blackoak,
 		"Winged Elven Barbute"		= /obj/item/clothing/head/roguetown/helmet/elvenbarbute/winged/blackoak,
 	)
-	var/helmchoice = input(H, "Choose your HELMET.", "LEAVES OVER STEEL.") as anything in helmets
+	var/helmchoice = tgui_input_list(H, "Choose your HELMET.", "LEAVES OVER STEEL.", helmets)
 	head = helmets[helmchoice]
 	var/armor_style = list("Haste (Light Armor, +1 Spd)", "Heritage (Medium Armor, +1 Wil/Con)")
-	var/armor_choice = input(H, "Choose your ARMOR.", "FOR THE OAKS AND THE PEAKS") as anything in armor_style
+	var/armor_choice = tgui_input_list(H, "Choose your ARMOR.", "FOR THE OAKS AND THE PEAKS", armor_style)
 	switch(armor_choice)
 		if("Haste (Light Armor, +1 Spd)")
 			ADD_TRAIT(H, TRAIT_DODGEEXPERT, TRAIT_GENERIC)
@@ -104,7 +104,7 @@
 	switch(spellblade_chant_selected)
 		if("blade")
 			var/weapons = list("Elvish Longsword", "Elvish sabre", "Elvish Curveblade", "Elvish Dirk")
-			var/weapon_choice = input(H, "Choose your WEAPON.", "FOR THE OAKS AND THE PEAKS.") as anything in weapons
+			var/weapon_choice = tgui_input_list(H, "Choose your WEAPON.", "FOR THE OAKS AND THE PEAKS.", weapons)
 			switch(weapon_choice)
 				if("Elvish Longsword")
 					r_hand = granted_weapon = /obj/item/rogueweapon/sword/long/elvish
@@ -126,7 +126,7 @@
 		if("macebearer")
 			backr = /obj/item/rogueweapon/shield/wood
 			var/mace_weapons = list("Steel Mace", "Steel Warhammer", "Grand Mace", "Battle Axe", "Steel Greataxe")
-			var/mace_choice = input(H, "Choose your WEAPON.", "FOR THE OAKS AND THE PEAKS.") as anything in mace_weapons
+			var/mace_choice = tgui_input_list(H, "Choose your WEAPON.", "FOR THE OAKS AND THE PEAKS.", mace_weapons)
 			switch(mace_choice)
 				if("Steel Mace")
 					r_hand = granted_weapon = /obj/item/rogueweapon/mace/steel

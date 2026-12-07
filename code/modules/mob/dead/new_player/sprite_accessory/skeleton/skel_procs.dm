@@ -14,7 +14,7 @@
 		var/datum/sprite_accessory/skull = new skull_path()
 		valid_skulls[skull.name] = skull_path
 
-	var/skull_choice = input(H, "Choose your skull structure", "Skull Customization") as null|anything in valid_skulls
+	var/skull_choice = tgui_input_list(H, "Choose your skull structure", "Skull Customization", null|valid_skulls)
 	if(skull_choice)
 		// Remove any existing accessory feature
 		for(var/datum/bodypart_feature/accessory/old_acc in head.bodypart_features)
@@ -35,7 +35,7 @@
 		var/datum/sprite_accessory/tail/T = new tail_path()
 		valid_tails[T.name] = tail_path
 
-	var/tail_choice = input(H, "Choose your tail", "Tail Customization") as null|anything in valid_tails
+	var/tail_choice = tgui_input_list(H, "Choose your tail", "Tail Customization", null|valid_tails)
 	if(tail_choice)
 		var/obj/item/organ/tail/tail_organ = H.getorganslot(ORGAN_SLOT_TAIL)
 		if(tail_choice == "none")
@@ -54,3 +54,10 @@
 	H.update_hair()
 	H.update_body()
 	H.update_body_parts()
+
+/mob/living/carbon/human/verb/select_skeleton_features_verb()
+	set name = "Choose Skelelon Features"
+	set category = "RoleUnique.Skelelon"
+
+	remove_verb(src, /mob/living/carbon/human/verb/select_skeleton_features_verb)
+	src.select_skeleton_features()

@@ -598,7 +598,7 @@ GLOBAL_LIST_INIT(convert_incantations, list(
 			if(istype(patron, old_patron.type))
 				continue // no converting astratans to astrata
 			patrons_named[patron.name] = patron.type
-		new_patron = patrons_named[input(new_convert, "Which of the Ten calls to you most?", "THE GODS SMILE") as anything in patrons_named]
+		new_patron = patrons_named[tgui_input_list(new_convert, "Which of the Ten calls to you most?", "THE GODS SMILE", patrons_named)]
 
 	if(ispath(new_patron, /datum/patron/divine/xylix))
 		caster.say(pick_assoc(GLOB.convert_incantations)) // just like torturing a xylixian has random lines from all the other gods, converting someone TO xylix will troll you as well
@@ -620,7 +620,7 @@ GLOBAL_LIST_INIT(convert_incantations, list(
 	var/saved_level = CLERIC_T0
 	var/saved_max_progression = CLERIC_T1
 	var/saved_devotion_gain = CLERIC_REGEN_MINOR
-	var/had_blast = FALSE
+	var/had_bolt = FALSE
 	var/was_cleric = FALSE
 
 	if(new_convert.devotion)
@@ -639,13 +639,13 @@ GLOBAL_LIST_INIT(convert_incantations, list(
 			new_convert.mind.RemoveSpell(/datum/action/cooldown/spell/minion_mark)
 			new_convert.mind.RemoveSpell(/datum/action/cooldown/spell/minion_order)
 
-		if(new_convert.mind.has_spell(/datum/action/cooldown/spell/projectile/divine_blast))
-			had_blast = TRUE
-			new_convert.mind.RemoveSpell(/datum/action/cooldown/spell/projectile/divine_blast)
+		if(new_convert.mind.has_spell(/datum/action/cooldown/spell/projectile/divine_bolt))
+			had_bolt = TRUE
+			new_convert.mind.RemoveSpell(/datum/action/cooldown/spell/projectile/divine_bolt)
 
-		if(new_convert.mind.has_spell(/datum/action/cooldown/spell/projectile/unholy_blast))
-			had_blast = TRUE
-			new_convert.mind.RemoveSpell(/datum/action/cooldown/spell/projectile/unholy_blast)
+		if(new_convert.mind.has_spell(/datum/action/cooldown/spell/projectile/divine_bolt/inhumen))
+			had_bolt = TRUE
+			new_convert.mind.RemoveSpell(/datum/action/cooldown/spell/projectile/divine_bolt/inhumen)
 
 		// cleric traits are removed here
 		new_convert.devotion.Destroy()
@@ -661,9 +661,9 @@ GLOBAL_LIST_INIT(convert_incantations, list(
 		new_convert.devotion = new_devotion
 		if(!istype(new_convert.patron, /datum/patron/old_god)) // psydonites don't get new miracles, since psydonite "miracles" don't work like real miracles
 			new_devotion.grant_miracles(new_convert, saved_level, saved_devotion_gain, saved_max_progression)
-			if(had_blast)
-				var/blast_to_grant = (istype(new_convert.patron, /datum/patron/inhumen) ? /datum/action/cooldown/spell/projectile/divine_blast : /datum/action/cooldown/spell/projectile/unholy_blast)
-				new_convert.mind.AddSpell(new blast_to_grant)
+			if(had_bolt)
+				var/bolt_to_grant = (istype(new_convert.patron, /datum/patron/inhumen) ? /datum/action/cooldown/spell/projectile/divine_bolt/inhumen : /datum/action/cooldown/spell/projectile/divine_bolt)
+				new_convert.mind.AddSpell(new bolt_to_grant)
 			// why are you like this
 			if(saved_level >= 3 && istype(new_convert.patron, /datum/patron/inhumen/zizo) && !new_convert.mind.has_spell(/datum/action/cooldown/spell/minion_mark))
 				new_convert.mind.AddSpell(new /datum/action/cooldown/spell/minion_mark)

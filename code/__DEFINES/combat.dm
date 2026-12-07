@@ -478,8 +478,7 @@ GLOBAL_LIST_INIT(shove_disarming_types, typecacheof(list(
 
 /// TRAIT_MONSTER_HUNTER modifiers. Meant for HUNTER TOWNERS. To make them good at their job. Only vs simple animals (including cliented one).
 #define MONSTER_HUNTER_ACCURACY_BONUS 20
-#define MONSTER_HUNTER_PART_DAMAGE_MULT 1.5 // Melee multiplier should be as strong as the ranged counterpart
-#define MONSTER_HUNTER_RANGED_PART_MULT (1 / RANGED_PART_CONTRIBUTION) // Monster Hunter basically exactly cancels out the 0.66x part damage modifier. On top of anti-beast + precision bonus, this should makes them effective at killing simples and weakening them.
+#define MONSTER_HUNTER_PART_DAMAGE_MULT 1.5
 
 #define PROJ_PARRY_TIMER	0.65 SECONDS	//The time after an attack (swinging in the air counts) when a thrown item would be deflected at a higher chance.
 
@@ -642,3 +641,9 @@ Medical defines
 
 // How long we can't use stealth & other misc. things for
 #define IN_COMBAT_DELAY 10 SECONDS
+
+/* ENVENOMED DEFINES */
+#define ENVENOMED_DURATION 8 SECONDS
+#define ENVENOMED_SLOWDOWN SLOWDOWN_SEVERITY_LIGHT
+#define ENVENOMED_ENERGY_DRAIN 2 // Its very very tiny on purpose
+#define ENVENOMED_STAT_PENALTY -1

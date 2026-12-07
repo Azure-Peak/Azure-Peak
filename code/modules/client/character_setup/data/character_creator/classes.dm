@@ -1,7 +1,4 @@
 /datum/preferences/proc/ui_data_character_creator_classes(mob/user)
-	if(joblessrole != RETURNTOLOBBY && joblessrole != BERANDOMJOB) // this is to catch those that used the previous definition and reset.
-		joblessrole = RETURNTOLOBBY
-
 	var/list/data = list(
 		"joblessrole" = joblessrole,
 		"classes" = list()
@@ -42,7 +39,7 @@
 		data["unavailable_details"] = "\[IN [(available_in_days)] DAYS\]"
 		return data
 	#ifdef USES_PQ
-	if(!isnull(job.min_pq) && (get_playerquality(user.ckey) < job.min_pq))
+	if(job.below_min_pq(user.ckey))
 		data["unavailable"] = JOB_UNAVAILABLE_PQ
 		data["unavailable_details"] = "(Min PQ: [job.min_pq])"
 		return data

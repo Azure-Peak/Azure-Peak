@@ -13,6 +13,7 @@ import {
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
+import { useIncrementalLimit } from './common/IncrementalList';
 
 type PreviewLayer = {
   icon: string;
@@ -287,6 +288,7 @@ const TweakRow = (props: {
                     backgroundColor: 'var(--color-base-end)',
                     border: '2px solid var(--section-separator-color)',
                   }}
+                  // biome-ignore lint/security/noDangerouslySetInnerHtml: encoded in DM
                   dangerouslySetInnerHTML={{
                     // yes yes i know. this is output from the markdown processor and is presanitized
                     __html: meta?.custom_name_parsed,
@@ -318,6 +320,7 @@ const TweakRow = (props: {
                 }}
                 overflowY="scroll"
                 height="60px"
+                // biome-ignore lint/security/noDangerouslySetInnerHtml: encoded in DM
                 dangerouslySetInnerHTML={{
                   // yes yes i know. this is output from the markdown processor and is presanitizeda
                   __html: meta?.custom_desc_parsed,
@@ -436,6 +439,11 @@ const LoadoutDisplay = () => {
     })
     .sort((a, b) => a.name.localeCompare(b.name));
 
+  const { limit, sentinel } = useIncrementalLimit(
+    filteredItems.length,
+    `${currentCategory}|${search}`,
+  );
+
   const tintKeys = compact
     ? []
     : Array.from(
@@ -517,7 +525,7 @@ const LoadoutDisplay = () => {
                 </Table.Cell>
                 <Table.Cell>Description</Table.Cell>
               </Table.Row>
-              {filteredItems.map((item) => {
+              {filteredItems.slice(0, limit).map((item) => {
                 const isSelected = selectedNames.has(item.name);
                 const meta = selectedMap.get(item.name);
 
@@ -596,6 +604,7 @@ const LoadoutDisplay = () => {
               })}
             </Table>
           )}
+          {sentinel}
         </Section>
       </Stack.Item>
 

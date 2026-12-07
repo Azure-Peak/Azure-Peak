@@ -8,8 +8,7 @@ GLOBAL_LIST_INIT(gm_category_rules, list(
 	/mob/living/simple_animal/hostile/retaliate/rogue/revenant = FACTION_UNDEAD,
 	/mob/living/simple_animal/hostile/retaliate/rogue/wolf_undead = FACTION_UNDEAD,
 	/mob/living/simple_animal/hostile/retaliate/rogue/headless = FACTION_UNDEAD,
-	/mob/living/simple_animal/hostile/retaliate/rogue/white_stag_corpse = FACTION_UNDEAD,
-	/mob/living/simple_animal/hostile/retaliate/rogue/terrorhog_corpse = FACTION_UNDEAD,
+	/mob/living/simple_animal/hostile/retaliate/rogue/terrorhog = FACTION_UNDEAD,
 	/mob/living/simple_animal/hostile/rogue/haunt = FACTION_UNDEAD,
 	/mob/living/simple_animal/hostile/retaliate/ghost = FACTION_UNDEAD,
 	/mob/living/simple_animal/hostile/rogue/spirit_vengeance = FACTION_UNDEAD,
@@ -34,7 +33,6 @@ GLOBAL_LIST_INIT(gm_category_rules, list(
 	/mob/living/carbon/human/species/elf/dark/drowraider = FACTION_DROW,
 	/mob/living/simple_animal/hostile/retaliate/rogue/drider = FACTION_DROW,
 	/mob/living/carbon/human/species/lizardfolk = FACTION_LIZARDS,
-	/mob/living/simple_animal/hostile/rogue/zardman_jailer_mage = FACTION_LIZARDS,
 
 	/mob/living/simple_animal/hostile/retaliate/rogue/infernal = FACTION_INFERNAL,
 	/mob/living/simple_animal/hostile/retaliate/rogue/fae = FACTION_FAE,
@@ -79,6 +77,7 @@ GLOBAL_LIST_INIT(gm_category_rules, list(
 	/mob/living/simple_animal/hostile/retaliate/goose = FACTION_ROGUEANIMAL,
 	/mob/living/simple_animal/hostile/retaliate/frog = FACTION_ROGUEANIMAL,
 	/mob/living/simple_animal/hostile/retaliate/rogue/minotaur = FACTION_ROGUEANIMAL,
+	/mob/living/simple_animal/hostile/retaliate/rogue/white_stag = FACTION_ROGUEANIMAL,
 
 	/mob/living/simple_animal/hostile/retaliate/rogue/werewolf_npc = FACTION_LEYLINE,
 	/mob/living/simple_animal/hostile/retaliate/rogue/leylinelycan = FACTION_LEYLINE,

@@ -4,6 +4,7 @@
         "platymuus.dm-langclient",
         "EditorConfig.EditorConfig",
         "esbenp.prettier-vscode",
-        "biomejs.biome"
+        "biomejs.biome",
+        "sohpea.auxtools"
     ]
 }
