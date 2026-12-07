@@ -1,6 +1,7 @@
 GLOBAL_LIST_INIT(valid_fogbeast_colors, list("White" = COLOR_WHITE, "Gray" = COLOR_GRAY, "Black" = COLOR_ALMOST_BLACK, "Brown" = COLOR_DARK_BROWN, "Chestnut" = COLOR_DARK_ORANGE))
 
 /mob/living/simple_animal/hostile/retaliate/rogue/fogbeast
+	mob_size = MOB_SIZE_LARGE
 	name = "fogbeast mare"
 	desc = "A distant cousin to the saiga, hailing from the mysterious islands of Kaizoku - rarer, but more strongly valued. Extensively used in the Steppes of Aavnr as pack animals and combat mounts."
 	icon = 'icons/roguetown/mob/monster/fogbeast.dmi'
