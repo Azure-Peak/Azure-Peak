@@ -1,5 +1,6 @@
 
 /mob/living/simple_animal/hostile/retaliate/rogue/cow
+	mob_size = MOB_SIZE_LARGE
 	icon = 'icons/roguetown/mob/monster/cow.dmi'
 	name = "pied cow"
 	desc = "A breed of cattle local to Azuria, known for its ability to produce a lot of milk. When they get too old, they are often fattened up for slaughter. Known for their spotted black and white patch. Cows are usually dehorned to make it easier to distinguish."

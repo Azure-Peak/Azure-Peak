@@ -1,5 +1,6 @@
 //Badgers are a little stronger than raccoons, but still weak compared to volfs and foxes.
 /mob/living/simple_animal/hostile/retaliate/rogue/badger
+	mob_size = MOB_SIZE_SMALL
 	attack_aim = MOB_AIM_LOW
 	anatomy_type = /datum/anatomy/quadruped/trash
 	icon = 'icons/roguetown/mob/monster/badger.dmi'

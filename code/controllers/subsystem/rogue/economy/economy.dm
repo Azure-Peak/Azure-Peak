@@ -13,7 +13,6 @@ SUBSYSTEM_DEF(economy)
 	var/list/event_path_cooldowns = list()
 	var/caravan_fleet = CARAVAN_FLEET_START
 	var/list/caravan_trips = list()
-	var/caravan_tally_timer
 	var/caravans_used_home = 0
 	var/remembered_caravans_left = CARAVAN_REMEMBERED_COUNT
 	var/caravan_rentals = 0
@@ -54,7 +53,6 @@ SUBSYSTEM_DEF(economy)
 
 	caravan_fleet = min(CARAVAN_FLEET_MAX, caravan_fleet + CARAVAN_FLEET_PER_DAY)
 	caravans_used_home = 0
-	schedule_caravan_tally()
 	restock_crown_imports()
 	restock_commissions()
 
@@ -550,7 +548,7 @@ SUBSYSTEM_DEF(economy)
 	to_chat(user, span_notice("Sold [quantity] [D.name] to the market for [format_mammon(revenue)]m."))
 	return revenue
 
-/datum/controller/subsystem/economy/proc/buy_from_market(mob/user, good_id, quantity, bulk_capped = TRUE)
+/datum/controller/subsystem/economy/proc/buy_from_market(mob/user, good_id, quantity, bulk_capped = TRUE, flow = TREASURY_FLOW_STOCKPILE)
 	var/datum/roguestock/D = find_stockpile_by_trade_good(good_id)
 	if(!D)
 		return 0
@@ -568,6 +566,7 @@ SUBSYSTEM_DEF(economy)
 	if(!SStreasury.burn(SStreasury.discretionary_fund, cost, "Market Purchase: [quantity] [D.name] by [user.real_name]", LEDGER_CROWN_EXP_STOCKPILE))
 		to_chat(user, span_warning("The Treasury can't afford this. It has [format_mammon(SStreasury.discretionary_fund.balance)]m and needs [format_mammon(cost)]m."))
 		return 0
+	record_treasury_expense(flow, treasury_role_of(user), cost)
 	D.market_stock -= quantity
 	D.royal_stock += quantity
 	D.check_glut_relief()

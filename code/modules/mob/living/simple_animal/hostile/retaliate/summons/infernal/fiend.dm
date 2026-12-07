@@ -1,4 +1,5 @@
 /mob/living/simple_animal/hostile/retaliate/rogue/infernal/fiend
+	mob_size = MOB_SIZE_LARGE
 	anatomy_type = /datum/anatomy/biped/tough/fiend
 	icon = 'icons/mob/summonable/32x32.dmi'
 	name = "fiend"

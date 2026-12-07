@@ -199,6 +199,7 @@
 /area/rogue/under/cave/minotaurcave
 	name = "Minotaur Cave"
 	loot_budget = LOOT_BUDGET_MINOTAUR_CAVE
+	ceiling_protected = TRUE
 	icon_state = "under"
 	first_time_text = "MINOTAUR CAVE"
 	droning_sound = 'sound/music/area/decap.ogg'
@@ -212,6 +213,7 @@
 /area/rogue/under/cave/taricheamanor
 	name = "Manor of Tarichea"
 	loot_budget = LOOT_BUDGET_TARICHEA_MANOR
+	ceiling_protected = TRUE
 	icon_state = "under"
 	first_time_text = "MANOR OF TARICHEA"
 	droning_sound = 'sound/music/area/decap.ogg'
