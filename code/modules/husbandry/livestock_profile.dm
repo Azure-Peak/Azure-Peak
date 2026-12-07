@@ -116,7 +116,6 @@ GLOBAL_LIST_INIT(livestock_profiles, init_subtypes_w_path_keys(/datum/livestock_
 	)
 
 /datum/livestock_profile/chicken
-	manure_type = /obj/item/natural/poo/horse
 	specialist_trait = TRAIT_POULTER
 	max_food_unit = CHICKEN_MAX_FOOD_UNIT
 	max_herd_size = CHICKEN_MAX_HERD_SIZE
@@ -216,7 +215,6 @@ GLOBAL_LIST_INIT(livestock_profiles, init_subtypes_w_path_keys(/datum/livestock_
 	)
 
 /datum/livestock_profile/cabbit
-	manure_type = /obj/item/natural/poo/horse
 	specialist_trait = TRAIT_WARRENER
 	young_per_birth = CABBIT_KITS_PER_BIRTH
 	specialist_slaughter_bonus = list(
