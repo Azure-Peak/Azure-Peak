@@ -43,6 +43,17 @@ control_condition_static = "error"
 if_condition_determinate = "error"
 loop_condition_determinate = "error"
 
+[map_renderer]
+# Objects inside this list will never render
+hide_invisible = [
+"/obj/effect/landmark",
+"/obj/effect/mapping_helpers",
+"/obj/effect/spawner/random_barrier",
+"/obj/structure/flora/roguegrass/herb/random",
+"/obj/effect/spawner/random_spawners",
+"/mob/",
+]
+
 # Raised by Lexer
 integer_precision_loss = "error"
 
@@ -52,5 +63,5 @@ macro_redefined = "error"
 macro_undefined_no_definition = "error"
 
 [map_renderer.render_passes]
-icon-smoothing = false
+icon-smoothing = true
 icon-smoothing-2016 = false
