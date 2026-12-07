@@ -1,0 +1,5 @@
+author: "WeNeedMorePhoron"
+delete-after: True
+changes:
+  - rscadd: "Animals are now classified as tiny -> small -> human-sized -> large -> massive. Kicking simple animals in circumstances that knock down human will stun them, according to their size and characteristics, just like normal human."
+  - rscadd: " Being stunned now have a status effect icon"

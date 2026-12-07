@@ -143,7 +143,7 @@ export type CaravanTrip = {
   tribute: string | null;
   sell_offer: BooleanLike;
   sell_tribute: BooleanLike;
-  return_seconds: number | null;
+  return_seconds: number;
 };
 
 export type CaravanSell = {
@@ -155,7 +155,6 @@ export type CaravanState = {
   fleet: number;
   home: number;
   rented: number;
-  return_seconds: number;
   remembered_left: number;
   remembered_minutes: number;
   trips: CaravanTrip[];

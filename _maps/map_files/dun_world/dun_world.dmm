@@ -62010,6 +62010,13 @@
 	},
 /turf/open/floor/rogue/concrete,
 /area/rogue/under/town/basement/keep)
+"kwp" = (
+/obj/effect/decal/edge{
+	color = "#3f3f3f"
+	},
+/obj/structure/roguemachine/noticeboard/wall/bulletinboard,
+/turf/open/floor/rogue/cobble/mossy,
+/area/rogue/outdoors/town)
 "kws" = (
 /obj/machinery/light/rogue/candle/r,
 /obj/effect/decal/cobbleedge{
@@ -78206,7 +78213,7 @@
 /turf/open/floor/rogue/concrete,
 /area/rogue/outdoors/town/roofs/keep)
 "nfC" = (
-/mob/living/simple_animal/hostile/retaliate/rogue/chicken/rooster,
+/mob/living/simple_animal/hostile/retaliate/rogue/chicken,
 /turf/open/floor/rogue/hay,
 /area/rogue/indoors/town)
 "nfI" = (
@@ -133930,7 +133937,7 @@
 "wqj" = (
 /obj/structure/fluff/railing/corner/south_east,
 /obj/structure/fluff/railing/corner/south_west,
-/mob/living/simple_animal/hostile/retaliate/rogue/chicken/rooster,
+/mob/living/simple_animal/hostile/retaliate/rogue/chicken,
 /turf/open/floor/rogue/hay,
 /area/rogue/indoors/town)
 "wqr" = (
@@ -302747,7 +302754,7 @@ hau
 hau
 fIQ
 fIQ
-lgD
+kwp
 exD
 mfC
 rkI

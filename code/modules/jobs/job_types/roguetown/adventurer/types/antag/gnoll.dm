@@ -48,6 +48,9 @@
 
 /datum/advclass/gnoll
 	tempo_capable = FALSE
+	subclass_choices = list(
+		/datum/class_choice/gnoll_pelt,
+	)
 
 /datum/job/roguetown/gnoll/special_job_check(mob/dead/new_player/player)
 	if(is_storyteller_soft_antag_blocked())
@@ -72,12 +75,7 @@
 
 /datum/outfit/job/roguetown/gnoll/proc/don_pelt(mob/living/carbon/human/H)
 	if(H.mind)
-		var/pelts = list("firepelt", "rotpelt", "whitepelt", "bloodpelt", "nightpelt", "darkpelt")
-		var/pelt_choice = tgui_input_list(H, "Choose your pelt.", "SPILL THEIR ENTRAILS.", pelts)
 		H.set_blindness(0)
-		H.icon_state = "[pelt_choice]"
-		H.dna?.species?.custom_base_icon = "[pelt_choice]"
-		H.regenerate_icons()
 		H.AddSpell(new /obj/effect/proc_holder/spell/self/claws/gnoll)
 		H.AddSpell(new /obj/effect/proc_holder/spell/self/howl/gnoll)
 		H.mind.AddSpell(new /datum/action/cooldown/spell/gnoll/consume)
@@ -99,6 +97,26 @@
 		else
 			to_chat(H, span_bignotice("Isolated from my pack, I am likely a lone soul this week. I should especially avoid getting killed, and look for my pack next week."))
 		to_chat(H, span_bignotice("Graggar is patient, and values good strategy. I mustn't be hasty, especially if my marks prove difficult to isolate.\n Perhaps there is merit in forging alliances, or setting up camp."))
+
+/datum/class_choice/gnoll_pelt
+	name = "Pelt"
+	desc = "SPILL THEIR ENTRAILS."
+	options = list(
+		"Fire Pelt" = "firepelt",
+		"Rot Pelt" = "rotpelt",
+		"White Pelt" = "whitepelt",
+		"Blood Pelt" = "bloodpelt",
+		"Night Pelt" = "nightpelt",
+		"Dark Pelt" = "darkpelt",
+	)
+
+/datum/class_choice/gnoll_pelt/apply(mob/living/carbon/human/H, datum/outfit/outfit, option)
+	if(!isgnoll(H))
+		return
+	var/pelt = options[option]
+	H.icon_state = pelt
+	H.dna.species.custom_base_icon = pelt
+	H.regenerate_icons()
 
 /// Population-scaled gnoll count for a scaling mode, capped at the mode's maximum (DYNAMIC 3, FLAT 2, SINGLE 1,
 /// NONE 0). Scales with population like wretch slots (+1 per 10 players above 40), just clamped lower.

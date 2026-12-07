@@ -37,18 +37,18 @@
 
 /datum/round_event/antagonist/solo/vampire/add_datum_to_mind(datum/mind/antag_mind)
 	if(!leader)
-		var/datum/job/J = SSjob.GetJob(antag_mind.current?.job)
-		J?.current_positions = max(J?.current_positions-1, 0)
 		var/datum/antagonist/vampire/lord/lorde = new /datum/antagonist/vampire/lord()
 		var/mob/living/carbon/human/H = antag_mind.current
-		if(H.client)
-			var/datum/class_select_handler/stale = SSrole_class_handler.class_select_handlers[H.client.ckey]
-			if(stale)
-				SSrole_class_handler.class_select_handlers.Remove(H.client.ckey)
-				qdel(stale)
-				SSjob.AssignRole(H, "Migrant")
-				H.job = "Migrant"
-		SSrole_class_handler.setup_class_handler(H, list(CTAG_NO_OUTFIT = 20))
+		var/datum/class_select_handler/stale = H.client ? SSrole_class_handler.class_select_handlers[H.client.ckey] : null
+		if(stale)
+			SSrole_class_handler.class_select_handlers.Remove(H.client.ckey)
+			qdel(stale)
+			SSjob.AssignRole(H, "Migrant")
+			H.job = "Migrant"
+			SSrole_class_handler.setup_class_handler(H, list(CTAG_NO_OUTFIT = 20))
+		else
+			var/datum/job/J = SSjob.GetJob(H.job)
+			J?.current_positions = max(J?.current_positions-1, 0)
 		H.set_advsetup(FALSE)
 		H.hud_used?.set_advclass()
 		//okay, we're finished w/ clearing away your role, now we make you into VL

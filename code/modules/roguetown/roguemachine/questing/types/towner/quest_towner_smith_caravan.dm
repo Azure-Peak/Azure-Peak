@@ -12,10 +12,6 @@
 		/datum/advclass/trader/jeweler,
 		/datum/advclass/heartfelt/retinue/armorer,
 	)
-	eligible_regions = list(
-		THREAT_REGION_AZURE_GROVE,
-		THREAT_REGION_AZUREAN_COAST,
-	)
 	varieties = list(
 		"iron" = list(
 			"label" = "Iron & Steel",

@@ -7,6 +7,9 @@
 	outfit = /datum/outfit/job/roguetown/mercenary/grudgebearer
 	class_select_category = CLASS_CAT_RACIAL
 	category_tags = list(CTAG_MERCENARY, CTAG_MERCPARTY_BULWARK)
+	subclass_choices = list(
+		/datum/class_choice/grudgebearer_smith_weapon,
+	)
 	cmode_music = 'sound/music/combat_dwarf.ogg'
 	extra_context = "This subclass is race-limited to: Dwarves."
 	traits_applied = list(TRAIT_MEDIUMARMOR, TRAIT_TRAINED_SMITH, TRAIT_SMITHING_EXPERT) //Another one off exception for a combat role
@@ -32,7 +35,6 @@
 
 /datum/outfit/job/roguetown/mercenary/grudgebearer/pre_equip(mob/living/carbon/human/H)
 	..()
-	has_loadout = TRUE
 	shoes = /obj/item/clothing/shoes/roguetown/boots/armor/dwarven
 	cloak = /obj/item/clothing/cloak/forrestercloak/snow
 	belt = /obj/item/storage/belt/rogue/leather
@@ -54,17 +56,19 @@
 		)
 	H.merctype = 8
 
-/datum/outfit/job/roguetown/mercenary/grudgebearer/choose_loadout(mob/living/carbon/human/H)
-	. = ..()
-	var/weapons = list("Spiked Maul", "Grand Mace")
-	var/weapon_choice = tgui_input_list(H, "Choose your WEAPON.", "FOR THE ANVIL AND THE CLAN.", weapons)
-	switch(weapon_choice)
-		if("Spiked Maul")
-			H.put_in_hands(new /obj/item/rogueweapon/mace/maul/spiked)
-			H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/gwstrap, SLOT_BACK_R, TRUE)
-		if("Grand Mace")
-			H.put_in_hands(new /obj/item/rogueweapon/mace/goden/steel)
-			H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/gwstrap, SLOT_BACK_R, TRUE)
+/datum/class_choice/grudgebearer_smith_weapon
+	name = "Weapon"
+	desc = "FOR THE ANVIL AND THE CLAN."
+	options = list(
+		"Spiked Maul" = list(
+			"r_hand" = /obj/item/rogueweapon/mace/maul/spiked,
+			"backr" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+		"Grand Mace" = list(
+			"r_hand" = /obj/item/rogueweapon/mace/goden/steel,
+			"backr" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+	)
 
 /datum/advclass/mercenary/grudgebearer_soldier
 	name = "Grudgebearer Soldier"
@@ -74,6 +78,9 @@
 	outfit = /datum/outfit/job/roguetown/mercenary/grudgebearer_soldier
 	class_select_category = CLASS_CAT_RACIAL
 	category_tags = list(CTAG_MERCENARY, CTAG_MERCPARTY_BULWARK)
+	subclass_choices = list(
+		/datum/class_choice/grudgebearer_soldier_weapon,
+	)
 	cmode_music = 'sound/music/combat_dwarf.ogg'
 	extra_context = "This subclass is race-limited to: Dwarves."
 	traits_applied = list(TRAIT_HEAVYARMOR)
@@ -98,7 +105,6 @@
 
 /datum/outfit/job/roguetown/mercenary/grudgebearer_soldier/pre_equip(mob/living/carbon/human/H)
 	..()
-	has_loadout = TRUE
 	shoes = /obj/item/clothing/shoes/roguetown/boots/armor/dwarven
 	cloak = /obj/item/clothing/cloak/forrestercloak/snow
 	belt = /obj/item/storage/belt/rogue/leather
@@ -118,32 +124,38 @@
 		)
 	H.merctype = 8
 
-/datum/outfit/job/roguetown/mercenary/grudgebearer_soldier/choose_loadout(mob/living/carbon/human/H)
-	. = ..()
-	var/weapons = list("Dwarven Warpick + Dwarven Shield", "Battle Axe + Dwarven Shield", "Flanged Mace + Dwarven Shield", "Dwarven Maul", "Grand Mace", "Great Axe")
-	var/weapon_choice = tgui_input_list(H, "Choose your WEAPON.", "REPAY THE GRUDGE.", weapons)
-	switch(weapon_choice)
-		if("Dwarven Warpick + Dwarven Shield")
-			H.equip_to_slot_or_del(new /obj/item/rogueweapon/shield/tower/metal/dwarf, SLOT_BACK_R, TRUE)
-			H.put_in_hands(new /obj/item/rogueweapon/pick/militia/steel/warpick)
-			H.adjust_skillrank_up_to(/datum/skill/combat/axes, SKILL_LEVEL_EXPERT, TRUE)
-		if("Battle Axe + Dwarven Shield")
-			H.equip_to_slot_or_del(new /obj/item/rogueweapon/shield/tower/metal/dwarf, SLOT_BACK_R, TRUE)
-			H.put_in_hands(new /obj/item/rogueweapon/stoneaxe/battle)
-			H.adjust_skillrank_up_to(/datum/skill/combat/axes, SKILL_LEVEL_EXPERT, TRUE)
-		if("Flanged Mace + Dwarven Shield")
-			H.equip_to_slot_or_del(new /obj/item/rogueweapon/shield/tower/metal/dwarf, SLOT_BACK_R, TRUE)
-			H.put_in_hands(new /obj/item/rogueweapon/mace/cudgel/flanged)
-			H.adjust_skillrank_up_to(/datum/skill/combat/maces, SKILL_LEVEL_EXPERT, TRUE)
-		if("Dwarven Maul")
-			H.put_in_hands(new /obj/item/rogueweapon/mace/maul/steel)
-			H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/gwstrap, SLOT_BACK_R, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/combat/maces, SKILL_LEVEL_EXPERT, TRUE)
-		if("Grand Mace")
-			H.put_in_hands(new /obj/item/rogueweapon/mace/goden/steel)
-			H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/gwstrap, SLOT_BACK_R, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/combat/maces, SKILL_LEVEL_EXPERT, TRUE)
-		if("Great Axe")
-			H.put_in_hands(new /obj/item/rogueweapon/greataxe/steel)
-			H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/gwstrap, SLOT_BACK_R, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/combat/axes, SKILL_LEVEL_EXPERT, TRUE)
+/datum/class_choice/grudgebearer_soldier_weapon
+	name = "Weapon"
+	desc = "REPAY THE GRUDGE."
+	options = list(
+		"Dwarven Warpick + Dwarven Shield" = list(
+			"skills" = list(/datum/skill/combat/axes = SKILL_LEVEL_EXPERT),
+			"backr" = /obj/item/rogueweapon/shield/tower/metal/dwarf,
+			"r_hand" = /obj/item/rogueweapon/pick/militia/steel/warpick,
+		),
+		"Battle Axe + Dwarven Shield" = list(
+			"skills" = list(/datum/skill/combat/axes = SKILL_LEVEL_EXPERT),
+			"backr" = /obj/item/rogueweapon/shield/tower/metal/dwarf,
+			"r_hand" = /obj/item/rogueweapon/stoneaxe/battle,
+		),
+		"Flanged Mace + Dwarven Shield" = list(
+			"skills" = list(/datum/skill/combat/maces = SKILL_LEVEL_EXPERT),
+			"backr" = /obj/item/rogueweapon/shield/tower/metal/dwarf,
+			"r_hand" = /obj/item/rogueweapon/mace/cudgel/flanged,
+		),
+		"Dwarven Maul" = list(
+			"skills" = list(/datum/skill/combat/maces = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/mace/maul/steel,
+			"backr" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+		"Grand Mace" = list(
+			"skills" = list(/datum/skill/combat/maces = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/mace/goden/steel,
+			"backr" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+		"Great Axe" = list(
+			"skills" = list(/datum/skill/combat/axes = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/greataxe/steel,
+			"backr" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+	)

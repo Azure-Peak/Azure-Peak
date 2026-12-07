@@ -7,6 +7,9 @@
 	subclass_languages = list(/datum/language/celestial)
 	class_select_category = CLASS_CAT_NALEDI
 	category_tags = list(CTAG_MERCENARY, CTAG_MERCPARTY_WARMAGE)
+	subclass_choices = list(
+		/datum/class_choice/naledi_color,
+	)
 	cmode_music = 'sound/music/warscholar.ogg'
 	traits_applied = list(TRAIT_ARCYNE, TRAIT_ALCHEMY_EXPERT, TRAIT_NALEDI)
 	subclass_stats = list(
@@ -40,24 +43,7 @@
 
 /datum/outfit/job/roguetown/mercenary/warscholar/pre_equip(mob/living/carbon/human/H)
 	..()
-	var/list/naledicolors = sortList(list(
-		"BLACK" = "#242526",
-		"BLUE" = "#A7B4F6",
-		"BRICK BROWN" = "#773626",
-		"GOLD" = "#C8BE6D",
-		"GREEN" = "#62a85f",
-		"LIGHT BLUE" = "#A9BFE0",
-		"MAROON" = "#5F1F34",
-		"ORANGE" = "#EDAF6D",
-		"PALE PURPLE" = "#9E93FF",
-		"PINK" = "#EDC1D5",
-		"PURPLE" = "#B542AC",
-		"RED" = "#ED6762",
-		"WHITE" = "#ffffff"
-	))
 	if(H.mind)
-		detailcolor = tgui_input_list(H, "Choose a color.", "NALEDIAN COLORPLEX", naledicolors)
-		detailcolor = naledicolors[detailcolor]
 		H.mind.AddSpell(new /datum/action/cooldown/spell/ley_lines)
 	r_hand = /obj/item/rogueweapon/woodstaff/implement/grand/naledi
 	head = /obj/item/clothing/head/roguetown/roguehood/hierophant
@@ -103,6 +89,9 @@
 	subclass_languages = list(/datum/language/celestial, /datum/language/thievescant)
 	class_select_category = CLASS_CAT_NALEDI
 	category_tags = list(CTAG_MERCENARY, CTAG_MERCPARTY_WARMAGE)
+	subclass_choices = list(
+		/datum/class_choice/naledi_color,
+	)
 	cmode_music = 'sound/music/warscholar.ogg'
 	traits_applied = list(TRAIT_CIVILIZEDBARBARIAN, TRAIT_ARCYNE, TRAIT_NALEDI)
 	subclass_stats = list(
@@ -141,24 +130,7 @@
 
 /datum/outfit/job/roguetown/mercenary/warscholar_pontifex/pre_equip(mob/living/carbon/human/H)
 	..()
-	var/list/naledicolors = sortList(list(
-		"BLACK" = "#242526",
-		"BLUE" = "#A7B4F6",
-		"BRICK BROWN" = "#773626",
-		"GOLD" = "#C8BE6D",
-		"GREEN" = "#62a85f",
-		"LIGHT BLUE" = "#A9BFE0",
-		"MAROON" = "#5F1F34",
-		"ORANGE" = "#EDAF6D",
-		"PALE PURPLE" = "#9E93FF",
-		"PINK" = "#EDC1D5",
-		"PURPLE" = "#B542AC",
-		"RED" = "#ED6762",
-		"WHITE" = "#ffffff"
-	))
 	if(H.mind)
-		detailcolor = tgui_input_list(H, "Choose a color.", "NALEDIAN COLORPLEX", naledicolors)
-		detailcolor = naledicolors[detailcolor]
 		H.mind.AddSpell(new /datum/action/cooldown/spell/fist_of_psydon)
 		H.mind.AddSpell(new /datum/action/cooldown/spell/grasp_of_psydon())
 		H.mind.AddSpell(new /datum/action/cooldown/spell/blink/shadowstep)
@@ -231,6 +203,10 @@
 	subclass_languages = list(/datum/language/celestial)
 	class_select_category = CLASS_CAT_NALEDI
 	category_tags = list(CTAG_MERCENARY, CTAG_MERCPARTY_WARMAGE)
+	subclass_choices = list(
+		/datum/class_choice/naledi_color,
+		/datum/class_choice/cantrip,
+	)
 	cmode_music = 'sound/music/warscholar.ogg'
 	traits_applied = list(TRAIT_ARCYNE, TRAIT_ALCHEMY_EXPERT, TRAIT_MEDICINE_EXPERT, TRAIT_NALEDI)
 	subclass_stats = list(
@@ -263,21 +239,6 @@
 
 /datum/outfit/job/roguetown/mercenary/warscholar_vizier/pre_equip(mob/living/carbon/human/H)
 	..()
-	var/list/naledicolors = sortList(list(
-		"BLACK" = "#242526",
-		"BLUE" = "#A7B4F6",
-		"BRICK BROWN" = "#773626",
-		"GOLD" = "#C8BE6D",
-		"GREEN" = "#62a85f",
-		"LIGHT BLUE" = "#A9BFE0",
-		"MAROON" = "#5F1F34",
-		"ORANGE" = "#EDAF6D",
-		"PALE PURPLE" = "#9E93FF",
-		"PINK" = "#EDC1D5",
-		"PURPLE" = "#B542AC",
-		"RED" = "#ED6762",
-		"WHITE" = "#ffffff"
-	))
 	r_hand = /obj/item/rogueweapon/woodstaff/implement/grand/naledi
 
 	head = /obj/item/clothing/head/roguetown/roguehood/hierophant
@@ -310,9 +271,6 @@
 
 
 	if(H.mind)
-		detailcolor = tgui_input_list(H, "Choose a color.", "NALEDIAN COLORPLEX", naledicolors)
-		detailcolor = naledicolors[detailcolor]
-		grant_poke_spell(H)
 		H.mind.AddSpell(new /datum/action/cooldown/spell/blink/shadowstep/vizier)
 		H.mind.AddSpell(new /obj/effect/proc_holder/spell/invoked/diminish)
 		H.mind.AddSpell(new /datum/action/cooldown/spell/vizier/restoration)
@@ -351,3 +309,22 @@
 			V.color = detailcolor
 			V.update_icon()
 	H.regenerate_icons()
+
+/datum/class_choice/naledi_color
+	name = "Color"
+	desc = "NALEDIAN COLORPLEX"
+	options = list(
+		"BLACK" = list("detailcolor" = "#242526"),
+		"BLUE" = list("detailcolor" = "#A7B4F6"),
+		"BRICK BROWN" = list("detailcolor" = "#773626"),
+		"GOLD" = list("detailcolor" = "#C8BE6D"),
+		"GREEN" = list("detailcolor" = "#62a85f"),
+		"LIGHT BLUE" = list("detailcolor" = "#A9BFE0"),
+		"MAROON" = list("detailcolor" = "#5F1F34"),
+		"ORANGE" = list("detailcolor" = "#EDAF6D"),
+		"PALE PURPLE" = list("detailcolor" = "#9E93FF"),
+		"PINK" = list("detailcolor" = "#EDC1D5"),
+		"PURPLE" = list("detailcolor" = "#B542AC"),
+		"RED" = list("detailcolor" = "#ED6762"),
+		"WHITE" = list("detailcolor" = "#ffffff"),
+	)

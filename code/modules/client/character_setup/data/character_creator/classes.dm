@@ -39,7 +39,7 @@
 		data["unavailable_details"] = "\[IN [(available_in_days)] DAYS\]"
 		return data
 	#ifdef USES_PQ
-	if(!isnull(job.min_pq) && (get_playerquality(user.ckey) < job.min_pq))
+	if(job.below_min_pq(user.ckey))
 		data["unavailable"] = JOB_UNAVAILABLE_PQ
 		data["unavailable_details"] = "(Min PQ: [job.min_pq])"
 		return data

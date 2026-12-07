@@ -1,0 +1,7 @@
+author: "WeNeedMorePhoron"
+delete-after: True
+changes:
+  - rscadd: "Migrated over 100+ classes multiple input into a singular choice modal. Most of these modals are mandatory and will reopen on close"
+  - rscadd: "Moved class preview to a new TGUI based interface with much better and prettier formatting, which also support the newly migrated classes."
+  - rscadd: "Changed motto in class selection to match the new lore for Bloak"
+  - bugfix: "Fixed an issue with vampire lord double counting, and lich improperly removing your old class selection leading to case where you can get miracles as say, a rounstart miracles class or fail to free up job slot"
