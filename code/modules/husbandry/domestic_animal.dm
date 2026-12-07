@@ -57,7 +57,7 @@ GLOBAL_VAR_INIT(branded_livestock_herds, 0)
 	var/tended_by_specialist = FALSE
 	var/datum/livestock_brand/brand
 	var/abandon_timer
-	var/local_stock = FALSE
+	var/local_count = 0
 
 /datum/component/domestic_animal/Initialize(profile_type, herd_size = 1)
 	if(!isanimal(parent))
@@ -69,7 +69,7 @@ GLOBAL_VAR_INIT(branded_livestock_herds, 0)
 	tasks = profile.tasks
 	active_task = default_task()
 	var/mob/living/simple_animal/pawn = parent
-	local_stock = !!pawn.adult_growth
+	local_count = pawn.adult_growth ? 1 : 0
 	base_name = pawn.name
 	base_plural = pawn.plural_name || "[base_name]s"
 	if(ispath(profile.produce_output, /datum/reagent) && pawn.gender == FEMALE && !pawn.adult_growth)
@@ -359,6 +359,9 @@ GLOBAL_VAR_INIT(branded_livestock_herds, 0)
 	var/was_fattened = fattened_count > 0
 	if(was_fattened)
 		fattened_count--
+	var/was_local = local_count >= count
+	if(was_local)
+		local_count--
 	var/damage_share = (pawn.maxHealth - pawn.health) / count
 	var/fleece_share = min(fleece, profile.produce_amount)
 	fleece -= fleece_share
@@ -378,6 +381,7 @@ GLOBAL_VAR_INIT(branded_livestock_herds, 0)
 		single_animal.active_task = active_task
 		single_animal.breeding = breeding
 		single_animal.fattened_count = was_fattened ? 1 : 0
+		single_animal.local_count = was_local ? 1 : 0
 		single_animal.fleece = fleece_share
 	if(damage_share > 0)
 		single.adjustHealth(damage_share, forced = TRUE)
@@ -417,6 +421,8 @@ GLOBAL_VAR_INIT(branded_livestock_herds, 0)
 		. += span_info("A herd attacks faster the larger it is.")
 	if(profile.export_price)
 		. += span_info("If it was bred or tamed here, it can be sold alive once branded and fattened. Put it beside the Navigator, or drag it onto the ship fulfillment crate.")
+		if(profile.max_herd_size > 1)
+			. += span_info("A herd can only be sold when every animal in it was bred or tamed here. Separate takes out the non-local first.")
 	. += span_info("Slaughter it with a knife's Butcher intent, at [LIVESTOCK_SLAUGHTER_MIN_SKILL_NAME] Butchering or better.")
 
 /datum/component/domestic_animal/proc/set_up_diet()
@@ -473,7 +479,7 @@ GLOBAL_VAR_INIT(branded_livestock_herds, 0)
 		return "is still haltered"
 	if(!brand)
 		return "is unbranded"
-	if(!local_stock)
+	if(local_count < count)
 		return "was not bred or tamed here"
 	if(fattened_count < count)
 		return "is not fattened"
@@ -792,7 +798,7 @@ GLOBAL_VAR_INIT(branded_livestock_herds, 0)
 	return "[pawn.p_they(TRUE, herd_gender)] [verb][pawn.p_s(herd_gender)]"
 
 /datum/component/domestic_animal/proc/can_gather_with(datum/component/domestic_animal/other)
-	if(other == src || other.profile != profile || other.brand != brand || other.local_stock != local_stock || count + other.count > profile.max_herd_size)
+	if(other == src || other.profile != profile || other.brand != brand || count + other.count > profile.max_herd_size)
 		return FALSE
 	var/mob/living/simple_animal/pawn = parent
 	var/mob/living/simple_animal/other_pawn = other.parent
@@ -876,6 +882,7 @@ GLOBAL_VAR_INIT(branded_livestock_herds, 0)
 	count += other.count
 	food_unit += other.food_unit
 	fattened_count += other.fattened_count
+	local_count += other.local_count
 	fleece += other.fleece
 	LAZYADD(member_looks, list(list(other_pawn.icon_living, other_pawn.icon_dead)))
 	if(other.member_looks)
@@ -891,6 +898,7 @@ GLOBAL_VAR_INIT(branded_livestock_herds, 0)
 	amount = clamp(amount, 1, profile.max_herd_size)
 	if(amount == count)
 		return
+	local_count = local_count >= count ? amount : min(local_count, amount)
 	count = amount
 	task_counts = min(task_counts, count)
 	breed_counts = min(breed_counts, count)
@@ -952,6 +960,8 @@ GLOBAL_VAR_INIT(branded_livestock_herds, 0)
 		var/was_fattened = fattened_count > 0
 		if(was_fattened)
 			fattened_count--
+		if(local_count >= count)
+			local_count--
 		count--
 		corpse = drop_corpse(was_fattened)
 	task_counts = min(task_counts, count)
@@ -976,7 +986,6 @@ GLOBAL_VAR_INIT(branded_livestock_herds, 0)
 	member.inherit_friends(pawn)
 	var/datum/component/domestic_animal/member_animal = member.GetComponent(/datum/component/domestic_animal)
 	member_animal?.set_brand(brand)
-	member_animal?.local_stock = local_stock
 	if(look)
 		member.icon_living = look[1]
 		member.icon_state = look[1]
@@ -1098,6 +1107,9 @@ GLOBAL_VAR_INIT(branded_livestock_herds, 0)
 		status += "[theyre()] fattened."
 	else if(fattened_count)
 		status += "[fattened_count] of them [fattened_count > 1 ? "are" : "is"] fattened."
+	if(local_count && local_count < count)
+		var/outsiders = count - local_count
+		status += "[outsiders] of them [outsiders > 1 ? "were" : "was"] not bred or tamed here."
 	if(pawn.stat != DEAD)
 		status += brand_examine(user)
 		if(active_task in tasks)

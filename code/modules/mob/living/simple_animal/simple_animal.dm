@@ -423,7 +423,7 @@
 	INVOKE_ASYNC(src, PROC_REF(emote), "lower_head", null, null, null, TRUE)
 	var/datum/component/domestic_animal/domestic = GetComponent(/datum/component/domestic_animal)
 	if(!tame && domestic)
-		domestic.local_stock = TRUE
+		domestic.local_count = domestic.count
 	tame = TRUE
 	if(user)
 		claim(user)

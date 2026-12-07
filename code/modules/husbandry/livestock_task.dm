@@ -70,7 +70,7 @@ GLOBAL_LIST_INIT(livestock_tasks, init_subtypes_w_path_keys(/datum/livestock_tas
 	var/mob/living/simple_animal/pawn = animal.parent
 	var/herd_size = animal.count
 	var/datum/livestock_brand/brand = animal.brand
-	var/local_stock = animal.local_stock
+	var/local_count = animal.local_count
 	var/mob/living/simple_animal/adult = pawn.grow_up()
 	if(!adult)
 		return FALSE
@@ -78,7 +78,6 @@ GLOBAL_LIST_INIT(livestock_tasks, init_subtypes_w_path_keys(/datum/livestock_tas
 	if(!grown)
 		return TRUE
 	grown.set_brand(brand)
-	grown.local_stock = local_stock
 	for(var/i in 2 to herd_size)
 		var/mob/living/simple_animal/sibling = new adult.type(adult.loc)
 		sibling.gender = adult.gender
@@ -88,8 +87,8 @@ GLOBAL_LIST_INIT(livestock_tasks, init_subtypes_w_path_keys(/datum/livestock_tas
 		if(sibling_animal)
 			sibling_animal.tried_joining = TRUE
 			sibling_animal.set_brand(brand)
-			sibling_animal.local_stock = local_stock
 			grown.absorb(sibling_animal)
+	grown.local_count = min(local_count, grown.count)
 	adult.overhead_emote(done_emote, done_emote_herd)
 	return TRUE
 
@@ -133,7 +132,7 @@ GLOBAL_LIST_INIT(livestock_tasks, init_subtypes_w_path_keys(/datum/livestock_tas
 		if(!child_animal)
 			continue
 		child_animal.set_brand(animal.brand)
-		child_animal.local_stock = TRUE
+		child_animal.local_count = child_animal.count
 	if(length(born))
 		var/list/young = list()
 		for(var/young_name in born)
