@@ -120,7 +120,6 @@ GLOBAL_LIST_INIT(special_traits, build_special_traits())
 		if((language_type && language_type != "None"))
 			character.grant_language(language_type)
 		if(origin_type.job_origin == TRUE)
-			apply_virtue(character, origin_type, VIRTUE_SOURCE_JOB)
 			player.prefs.virtue_origin = origin_type.last_origin
 		else
 			if(origin_check(origin_type, species))

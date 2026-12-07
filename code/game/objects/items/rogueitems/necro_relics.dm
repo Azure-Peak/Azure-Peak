@@ -110,9 +110,6 @@
 	active_skeletons += W
 
 	target.mind.AddSpell(new /obj/effect/proc_holder/spell/self/suicidebomb/lesser)
-	addtimer(CALLBACK(target, TYPE_PROC_REF(/mob/living/carbon/human, choose_name_popup), "GREATER SKELETON"), 3 SECONDS)
-	add_verb(target, /mob/living/carbon/human/verb/choose_pronoun_body_verb)
-	add_verb(target, /mob/living/carbon/human/verb/select_skeleton_features_verb)
 
 	if(current_charges <= 0)
 		to_chat(user, span_notice("The crystal dims, its power spent."))
@@ -131,11 +128,5 @@
 	if(alert(src, "Do you wish to change your frame?", "Body Type", "Yes", "No") == "Yes")
 		src.gender = (src.gender == MALE) ? FEMALE : MALE
 	src.regenerate_icons()
-
-/mob/living/carbon/human/verb/choose_pronoun_body_verb()
-	set name = "Choose Pronouns & Body Type"
-	set category = "RoleUnique.Skelelon"
-	remove_verb(src, /mob/living/carbon/human/verb/choose_pronoun_body_verb)
-	src.choose_pronouns_and_body()
 
 

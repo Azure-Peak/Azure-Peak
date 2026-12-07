@@ -19,7 +19,7 @@
 
 /datum/antagonist/unbound_spellblade/proc/skeletonize()
 	var/mob/living/carbon/human/L = owner.current
-	L.become_skeleton()
+	L.become_skeleton(FALSE)
 	ADD_TRAIT(L, TRAIT_MEDIUMARMOR, TRAIT_GENERIC)
 	ADD_TRAIT(L, TRAIT_ARCYNE, TRAIT_GENERIC)
 	ADD_TRAIT(L, TRAIT_SHATTER_KILL, TRAIT_GENERIC)
@@ -34,7 +34,7 @@
 	var/mob/living/carbon/human/H = owner.current
 	H.cmode_music = 'sound/music/combat_cult.ogg'
 	H.faction = list(FACTION_UNDEAD)
-	H.equipOutfit(/datum/outfit/job/roguetown/unbound_spellblade)
+	H.equip_outfit_async(/datum/outfit/job/roguetown/unbound_spellblade)
 
 /datum/antagonist/unbound_spellblade/greet()
 	sleep(5 SECONDS)
@@ -105,6 +105,14 @@
 	owner.announce_objectives()
 
 /datum/outfit/job/roguetown/unbound_spellblade
+	name = "Unbound Azurcaephan"
+	class_choices = list(
+		/datum/class_choice/unbound_helm,
+		/datum/class_choice/unbound_blade_weapon,
+		/datum/class_choice/unbound_phalangite_weapon,
+		/datum/class_choice/unbound_macebearer_weapon,
+		/datum/class_choice/unbound_cloak,
+	)
 
 /datum/outfit/job/roguetown/unbound_spellblade/pre_equip(mob/living/carbon/human/H)
 	..()
@@ -146,78 +154,13 @@
 	var/spellblade_chant_selected = prompt_spellblade_choice(H, get_spellblade_chant_html(src, H, "undead"))
 	var/datum/spellblade_chant/chant = GLOB.spellblade_chants[spellblade_chant_selected]
 	chant.apply_chant(H)
+	given_class_answers = list("Chant" = spellblade_chant_selected)
 
 	if(H.mind)
 		H.mind.setup_mage_aspects(list("mastery" = FALSE, "major" = 0, "minor" = 0, "utilities" = 5))
 
 	H.adjust_blindness(-3)
-	var/helmets = list(
-		"Pigface Bascinet"	= /obj/item/clothing/head/roguetown/helmet/bascinet/pigface/black,
-		"Guard Helmet"		= /obj/item/clothing/head/roguetown/helmet/heavy/guard/black,
-		"Bucket Helmet"		= /obj/item/clothing/head/roguetown/helmet/heavy/bucket/black,
-		"Knight Helmet"		= /obj/item/clothing/head/roguetown/helmet/heavy/knight/black,
-		"Visored Sallet"	= /obj/item/clothing/head/roguetown/helmet/sallet/visored/black,
-		"Armet"				= /obj/item/clothing/head/roguetown/helmet/heavy/knight/armet/black,
-		"Hounskull Bascinet"= /obj/item/clothing/head/roguetown/helmet/bascinet/pigface/hounskull/black,
-		"Etruscan Bascinet" = /obj/item/clothing/head/roguetown/helmet/bascinet/etruscan/black,
-		"Slitted Kettle"	= /obj/item/clothing/head/roguetown/helmet/heavy/knight/skettle/black,
-		"None",
-	)
-	var/helmchoice = tgui_input_list(H, "Choose your Helm.", "TAKE UP HELMS", helmets)
-	if(helmchoice != "None")
-		head = helmets[helmchoice]
-
-	// used to handle skill assignment automatically
-	var/obj/item/rogueweapon/granted_weapon = null
-	switch(spellblade_chant_selected)
-		if("blade")
-			var/weapons = list("Khopesh", "Sabre", "Steel Dagger")
-			var/weapon_choice = tgui_input_list(H, "Choose your WEAPON.", "TAKE UP ARMS", weapons)
-			switch(weapon_choice)
-				if("Khopesh")
-					beltr = granted_weapon = /obj/item/rogueweapon/sword/sabre/bronzekhopesh
-				if("Sabre")
-					beltr = granted_weapon = /obj/item/rogueweapon/sword/sabre
-				if("Steel Dagger")
-					beltr = granted_weapon = /obj/item/rogueweapon/huntingknife/idagger/steel
-		if("phalangite")
-			var/weapons = list("Spear", "Bardiche")
-			var/weapon_choice = tgui_input_list(H, "Choose your WEAPON.", "TAKE UP ARMS", weapons)
-			switch(weapon_choice)
-				if("Spear")
-					r_hand = granted_weapon = /obj/item/rogueweapon/spear
-					backr = /obj/item/rogueweapon/scabbard/gwstrap
-				if("Bardiche")
-					r_hand = granted_weapon = /obj/item/rogueweapon/halberd/bardiche
-					backr = /obj/item/rogueweapon/scabbard/gwstrap
-		if("macebearer")
-			var/weapons = list("Steel Mace", "Steel Warhammer", "Grand Mace", "Battle Axe", "Steel Greataxe")
-			var/weapon_choice = tgui_input_list(H, "Choose your WEAPON.", "TAKE UP ARMS", weapons)
-			switch(weapon_choice)
-				if("Steel Mace")
-					beltr = granted_weapon = /obj/item/rogueweapon/mace/steel
-				if("Steel Warhammer")
-					beltr = granted_weapon = /obj/item/rogueweapon/mace/warhammer/steel
-				if("Grand Mace")
-					r_hand = granted_weapon = /obj/item/rogueweapon/mace/goden/steel
-					backr = /obj/item/rogueweapon/scabbard/gwstrap
-				if("Battle Axe")
-					beltr = granted_weapon = /obj/item/rogueweapon/stoneaxe/battle
-				if("Steel Greataxe")
-					r_hand = granted_weapon = /obj/item/rogueweapon/greataxe/steel
-					backr = /obj/item/rogueweapon/scabbard/gwstrap
-	if(granted_weapon)
-		H.adjust_skillrank_up_to(granted_weapon::associated_skill, SKILL_LEVEL_EXPERT, TRUE)
-
 	H.set_blindness(0)
-
-	var/tabards = list("Black Tabard", "Black Jupon")
-	var/tabard_choice = tgui_input_list(H, "Choose your CLOAK.", "BEAR YOUR HERALDRY.", tabards)
-	switch(tabard_choice)
-		if("Black Jupon")
-			cloak = /obj/item/clothing/cloak/tabard/stabard/surcoat/lich
-		if("Black Tabard")
-			cloak = /obj/item/clothing/cloak/tabard/lich
 
 	// Reorder undead eyes action to the end
 	var/obj/item/organ/eyes/existing_eyes = H.getorganslot(ORGAN_SLOT_EYES)
@@ -226,7 +169,84 @@
 		existing_eyes.Insert(H)
 
 	H.energy = H.max_energy
-	H.select_skeleton_features()
+	var/datum/skeleton_features/features = new(H, FALSE, null, TRUE)
+	var/list/questions = list()
+	var/list/defaults = list()
+	var/list/validators = list()
+	var/list/descriptions = list()
+	features.add_questions(questions, defaults, validators, descriptions)
+	features.apply(H, ask_class_choices(H, questions, defaults, validators, descriptions))
+
+/datum/class_choice/unbound_blade_weapon
+	name = "Blade Weapon"
+	requires = list("Chant" = "blade")
+	options = list(
+		"Khopesh" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT),
+			"beltr" = /obj/item/rogueweapon/sword/sabre/bronzekhopesh,
+		),
+		"Sabre" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT),
+			"beltr" = /obj/item/rogueweapon/sword/sabre,
+		),
+		"Steel Dagger" = list(
+			"skills" = list(/datum/skill/combat/knives = SKILL_LEVEL_EXPERT),
+			"beltr" = /obj/item/rogueweapon/huntingknife/idagger/steel,
+		),
+	)
+
+/datum/class_choice/unbound_phalangite_weapon
+	name = "Phalangite Weapon"
+	requires = list("Chant" = "phalangite")
+	options = list(
+		"Spear" = list(
+			"skills" = list(/datum/skill/combat/polearms = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/spear,
+			"backr" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+		"Bardiche" = list(
+			"skills" = list(/datum/skill/combat/polearms = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/halberd/bardiche,
+			"backr" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+	)
+
+/datum/class_choice/unbound_macebearer_weapon
+	name = "Macebearer Weapon"
+	requires = list("Chant" = "macebearer")
+	options = list(
+		"Steel Mace" = list(
+			"skills" = list(/datum/skill/combat/maces = SKILL_LEVEL_EXPERT),
+			"beltr" = /obj/item/rogueweapon/mace/steel,
+		),
+		"Steel Warhammer" = list(
+			"skills" = list(/datum/skill/combat/maces = SKILL_LEVEL_EXPERT),
+			"beltr" = /obj/item/rogueweapon/mace/warhammer/steel,
+		),
+		"Grand Mace" = list(
+			"skills" = list(/datum/skill/combat/maces = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/mace/goden/steel,
+			"backr" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+		"Battle Axe" = list(
+			"skills" = list(/datum/skill/combat/axes = SKILL_LEVEL_EXPERT),
+			"beltr" = /obj/item/rogueweapon/stoneaxe/battle,
+		),
+		"Steel Greataxe" = list(
+			"skills" = list(/datum/skill/combat/axes = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/greataxe/steel,
+			"backr" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+	)
+
+/datum/class_choice/unbound_cloak
+	name = "Cloak"
+	desc = "BEAR YOUR HERALDRY."
+	slot = "cloak"
+	options = list(
+		"Black Tabard" = /obj/item/clothing/cloak/tabard/lich,
+		"Black Jupon" = /obj/item/clothing/cloak/tabard/stabard/surcoat/lich,
+	)
 
 /obj/item/clothing/suit/roguetown/armor/chainmail/hauberk/black
 	color = CLOTHING_BLACK
