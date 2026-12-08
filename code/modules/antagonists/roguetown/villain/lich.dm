@@ -69,6 +69,7 @@
 	SSmapping.retainer.liches |= owner
 	. = ..()
 	owner.special_role = name
+	leave_class_selection()
 	skele_look()
 	equip_lich()
 	save_stats()
@@ -81,6 +82,23 @@
 	owner.announce_objectives()
 	owner.current.playsound_local(get_turf(owner.current), 'sound/villain/lichintro.ogg', 80, FALSE, pressure_affected = FALSE)
 	..()
+
+/datum/antagonist/lich/proc/leave_class_selection()
+	var/mob/living/carbon/human/L = owner.current
+	QDEL_NULL(L.devotion)
+	owner.RemoveAllSpells()
+	if(!L.client)
+		return
+	var/datum/class_select_handler/stale = SSrole_class_handler.class_select_handlers[L.client.ckey]
+	if(!stale)
+		return
+	SSrole_class_handler.class_select_handlers.Remove(L.client.ckey)
+	qdel(stale)
+	SSjob.AssignRole(L, "Migrant")
+	L.job = "Migrant"
+	SSrole_class_handler.setup_class_handler(L, list(CTAG_NO_OUTFIT = 20))
+	L.set_advsetup(FALSE)
+	L.hud_used?.set_advclass()
 
 /datum/antagonist/lich/proc/save_stats()
 	STASTR = owner.current.STASTR
@@ -104,9 +122,7 @@
 	var/mob/living/carbon/human/L = owner.current
 	L.hairstyle = "Bald"
 	L.facial_hairstyle = "Shaved"
-	L.update_body()
-	L.update_hair()
-	L.update_body_parts(redraw = TRUE)
+	L.update_body(TRUE)
 	// Revenant's on_species_loss and on_head_destroyed both call death() — and the
 	// dullahan head's drop_limb assumes the owner is still dullahan, so it runtimes
 	// after a species swap. Replace the head with a vanilla one first under GODMODE,
@@ -227,8 +243,6 @@
 	H.ambushable = FALSE
 	H.dna.species.soundpack_m = GLOB.voice_packs[/datum/voicepack/other/lich]
 
-	addtimer(CALLBACK(H, TYPE_PROC_REF(/mob/living/carbon/human, choose_name_popup), "LICH"), 5 SECONDS)
-
 /datum/antagonist/lich/proc/replace_eyes(mob/living/carbon/human/L)
 	var/obj/item/organ/eyes/eyes = L.getorganslot(ORGAN_SLOT_EYES)
 	if (eyes)
@@ -256,7 +270,7 @@
 	lichman.phylacteries += new_phylactery
 	new_phylactery.possessor = lichman
 	H.equip_to_slot_or_del(new_phylactery,SLOT_IN_BACKPACK, TRUE)
-	H.select_skeleton_features()
+	INVOKE_ASYNC(H, TYPE_PROC_REF(/mob/living/carbon/human, select_skeleton_features), FALSE, list(), "LICH")
 
 /datum/antagonist/lich/proc/consume_phylactery(timer = 10 SECONDS)
 	if(phylacteries.len)

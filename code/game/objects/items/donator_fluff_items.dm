@@ -1737,6 +1737,16 @@
 	icon_state = "donatorsh"
 	icon = 'icons/obj/items/donor_weapons.dmi'
 
+/obj/item/rogueweapon/shield/tower/metal/woad
+	name = "\improper Rossan shield"
+	desc = "A shield designed and used by the peoples of Rosa and Eveswood. These kite shields bear the green of Black Oak cloaks \
+	and are made of a solid and hardy wood, specially prepared for this."
+	icon_state = "woadsh"
+	icon = 'icons/obj/items/donor_weapons.dmi'
+	possible_item_intents = list(SHIELD_BASH, SHIELD_BLOCK, SHIELD_SMASH)
+	attacked_sound = list('sound/combat/parry/shield/towershield (1).ogg','sound/combat/parry/shield/towershield (2).ogg','sound/combat/parry/shield/towershield (3).ogg')
+	parrysound = list('sound/combat/parry/shield/towershield (1).ogg','sound/combat/parry/shield/towershield (2).ogg','sound/combat/parry/shield/towershield (3).ogg')
+
 /obj/item/clothing/gloves/roguetown/knuckles/donator_elegant
 	name = "elegant knuckles"
 	desc = "An elegant pair of knuckledusters for an elegant wielder."
@@ -1830,6 +1840,14 @@
 	icon_state = "katzbalger"
 	sheathe_icon = "katzbalger"
 	icon = 'icons/obj/items/donor_weapons.dmi'
+
+/obj/item/rogueweapon/example/woadblade
+	name = "heirloom woadblade"
+	desc = "Ancient Lyving-Woad, these blades were long abandoned in favour of easier produced steel. Yet the few remnants of these Rossan blades \
+	are no less lethal. Solid lyving oak grows 'long the handle and into the form of a solid cleaver. Its blade abounds with the druidic magicks that brought it life."
+	icon_state = "woadblade"
+	icon = 'icons/obj/items/donor_weapons_64.dmi'
+	bigboy = TRUE
 
 // Donor Items, Specific.
 	// Like before, these are specifically locked to a CKEY (or series of CKEYs).

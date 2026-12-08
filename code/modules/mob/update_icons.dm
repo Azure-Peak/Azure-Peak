@@ -31,9 +31,6 @@
 /mob/proc/update_inv_wear_suit()
 	return
 
-/mob/proc/update_inv_w_uniform()
-	return
-
 /mob/proc/update_inv_belt()
 	return
 
@@ -43,10 +40,7 @@
 /mob/proc/update_inv_head()
 	return
 
-/mob/proc/update_body()
-	return
-
-/mob/proc/update_hair()
+/mob/proc/update_body(redraw = FALSE)
 	return
 
 /mob/proc/update_fire()
@@ -62,18 +56,6 @@
 	return
 
 /mob/proc/update_inv_shoes()
-	return
-
-/mob/proc/update_inv_glasses()
-	return
-
-/mob/proc/update_inv_s_store()
-	return
-
-/mob/proc/update_inv_pockets()
-	return
-
-/mob/proc/update_inv_ears()
 	return
 
 /mob/proc/update_inv_pants()

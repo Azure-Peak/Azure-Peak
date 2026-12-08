@@ -588,6 +588,11 @@ SUBSYSTEM_DEF(merchant_trade)
 /datum/controller/subsystem/merchant_trade/proc/export_licence_left()
 	return max(0, export_licence_allowance() - export_licence_spent)
 
+/datum/controller/subsystem/merchant_trade/proc/holds_export_licence(mob/user)
+	if(!user)
+		return FALSE
+	return (user.job in GLOB.atc_positions) || HAS_TRAIT(user, TRAIT_AGENT_MERCHANT)
+
 /datum/controller/subsystem/merchant_trade/proc/unlock_auto_hailer()
 	if(auto_hailer_unlocked)
 		return FALSE

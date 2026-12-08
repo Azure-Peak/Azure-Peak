@@ -31,6 +31,14 @@ type Variety = {
   poster_summaries: Record<Tier, string>;
 };
 
+type Region = {
+  name: string;
+  foes_pct: number;
+  haul_pct: number;
+};
+
+const signedPct = (pct: number) => `${pct >= 0 ? '+' : ''}${pct}%`;
+
 type Posting = {
   type: string;
   label: string;
@@ -50,6 +58,7 @@ type TownerData = {
   towner_pledge_balance: number;
   towner_can_pledge: BooleanLike;
   towner_postings: Posting[];
+  towner_regions: Region[];
   towner_crown_cost_mult: number;
   towner_company_cost_mult: number;
   towner_active_postings: number;
@@ -330,6 +339,7 @@ const ViewOnlyPostingCard = (props: { posting: Posting }) => {
 export const TownerPostingPanel = () => {
   const { act, data } = useBackend<TownerData>();
   const postings = data.towner_postings || [];
+  const [region, setRegion] = useState<string>('');
 
   const post = (
     postingType: string,
@@ -344,6 +354,7 @@ export const TownerPostingPanel = () => {
       delivery,
       variety,
       funding,
+      region,
     });
   };
 
@@ -393,6 +404,7 @@ export const TownerPostingPanel = () => {
       {yourPostings.length > 0 && (
         <>
           <div style={sectionStyle}>AVAILABLE TO YOU</div>
+          <TownerRegionBar region={region} onPick={setRegion} />
           <div className="ContractLedger__Grid">
             {yourPostings.map((p) => (
               <ActivePostingCard
@@ -422,6 +434,53 @@ export const TownerPostingPanel = () => {
             ))}
           </div>
         </>
+      )}
+
+    </div>
+  );
+};
+
+const TownerRegionBar = (props: {
+  region: string;
+  onPick: (region: string) => void;
+}) => {
+  const { data } = useBackend<TownerData>();
+  const regions = data.towner_regions || [];
+  const selectedRegion = regions.find((r) => r.name === props.region);
+  return (
+    <div
+      style={{
+        display: 'flex',
+        flexWrap: 'wrap',
+        alignItems: 'center',
+        gap: 4,
+        marginBottom: 8,
+      }}
+    >
+      <b>Region:</b>
+      <Button
+        selected={!selectedRegion}
+        onClick={() => props.onPick('')}
+        style={toggleStyle(!selectedRegion)}
+      >
+        Any
+      </Button>
+      {regions.map((r) => (
+        <Button
+          key={r.name}
+          selected={selectedRegion?.name === r.name}
+          onClick={() => props.onPick(r.name)}
+          style={toggleStyle(selectedRegion?.name === r.name)}
+          tooltip={`${signedPct(r.foes_pct)} foes, ${signedPct(r.haul_pct)} goods.`}
+        >
+          {r.name}
+        </Button>
+      ))}
+      {selectedRegion && (
+        <span style={{ opacity: 0.8 }}>
+          {signedPct(selectedRegion.foes_pct)} foes,{' '}
+          {signedPct(selectedRegion.haul_pct)} goods.
+        </span>
       )}
     </div>
   );

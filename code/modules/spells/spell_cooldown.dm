@@ -212,6 +212,7 @@
 	var/freeze_cast = FALSE
 	/// Sounds played as the wind-up begins. One is picked at random.
 	var/list/telegraph_sound
+	var/is_ranged_attack = FALSE
 	/// If TRUE, faction allies of the caster are skipped by this spell's area effects.
 	var/spare_allies = FALSE
 	/// Extra offsets for mob_charge_effect, on top of the rune's own. For oversized casters.
@@ -227,6 +228,8 @@
 
 	/// Lore/flavor text. Shown on hover in spell lists, always shown in detailed examine.
 	var/fluff_desc = ""
+	/// Detailed numerical mechanics shown in the encyclopedia and spell examine.
+	var/mechanics_desc = ""
 
 	/// If the spell creates visual effects.
 	var/has_visual_effects = TRUE
@@ -1216,6 +1219,9 @@
 			owner.nodirchange = TRUE
 		owner.channeling_spell = src
 		announce_telegraph(owner)
+		if(is_ranged_attack && isliving(owner))
+			var/mob/living/caster = owner
+			caster.notify_ranged_windup(charge_time)
 		apply_cast_freeze(owner, charge_time)
 	STOP_PROCESSING(SSfastprocess, src)
 	START_PROCESSING(SSmousecharge, src)
@@ -1532,6 +1538,10 @@
 	if(displayed_damage)
 		s_damage = "<tr><th>Damage</th><td>[displayed_damage]</td></tr>"
 
+	var/s_mechanics_html = ""
+	if(mechanics_desc)
+		s_mechanics_html = "<details><summary>Full Description</summary><br>[mechanics_desc]</details>"
+
 	var/html = {"
 		<h2>[name]</h2>
 		[desc ? "<div class='recipe-desc'>[desc]</div>" : ""]
@@ -1545,6 +1555,7 @@
 			<tr><th>Invocations</th><td>[s_invocations]</td></tr>
 			<tr><th>Invocation Type</th><td>[s_invocation_type]</td></tr>
 		</table>
+		[s_mechanics_html]
 	"}
 	return html
 
@@ -1683,6 +1694,8 @@
 		inspec += "\n[desc]"
 	if(fluff_desc)
 		inspec += "<br><details><summary><small>Learn More</small></summary><br>[span_notice(fluff_desc)]</details>"
+	if(mechanics_desc)
+		inspec += "<br><details><summary><small>Full Description</small></summary><br>[span_notice(mechanics_desc)]</details>"
 	var/list/stats = get_spell_statistics(user)
 	if(length(stats))
 		inspec += "<br>" + stats.Join("<br>")

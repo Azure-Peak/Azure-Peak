@@ -8,6 +8,7 @@
 	Cast on one of your minions: Toggle its stance between retaliate-only and attack-all-strangers.<br>\
 	<br>\
 	Does not affect carbon mobs."
+	mechanics_desc = "This command has a fixed 12-tile radius and a 1-second cooldown; it does not scale with a skill. It affects your non-client simple animals and conjured summons, but not carbon mobs. Targeting a turf sends them there, yourself recalls them, an enemy orders an attack, and one of your own minions toggles its stance."
 	button_icon = 'icons/mob/actions/roguespells.dmi'
 	button_icon_state = "raiseskele"
 	cast_range = 12

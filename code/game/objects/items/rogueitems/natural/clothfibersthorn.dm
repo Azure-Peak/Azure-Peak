@@ -520,11 +520,14 @@
 	amount = 10
 
 /obj/item/natural/bundle/stick/attackby(obj/item/W, mob/living/user)
+	if(istype(W, /obj/item/grown/log/tree/stick) && W.type != stacktype)
+		to_chat(user, span_info("You cannot bundle dowels with sticks! Unthinkable!"))
+		return
 	. = ..()
 	user.changeNext_move(CLICK_CD_MELEE)
 	if(user.used_intent?.blade_class == BCLASS_CUT)
 		playsound(get_turf(src.loc), 'sound/items/wood_sharpen.ogg', 100)
-		user.visible_message(span_info("[user] starts sharpening the sticks in [src]..."), span_info("I start sharpening the sticks in [src]...."))
+		user.visible_message(span_info("[user] starts sharpening the [stackname] in [src]..."), span_info("I start sharpening the [stackname] in [src]...."))
 		for(var/i in 1 to (amount - 1))
 			if(!do_after(user, 20))
 				break
@@ -552,6 +555,17 @@
 			S.pixel_x = rand(-3, 3)
 			S.pixel_y = rand(-3, 3)
 		return
+
+//Wood dowel subtype
+/obj/item/natural/bundle/stick/dowel
+	name = "bundle of wood dowels"
+	icon_state = "dowelbundle1"
+	desc = "A bundle of wood dowels. You know where to stick em'."
+	stacktype = /obj/item/grown/log/tree/stick/dowel
+	stackname = "dowels"
+	icon1 = "dowelbundle1"
+	icon2 = "dowelbundle2"
+	icon3 = "dowelbundle3"
 
 /obj/item/natural/bundle/bone
 	name = "stack of bones"

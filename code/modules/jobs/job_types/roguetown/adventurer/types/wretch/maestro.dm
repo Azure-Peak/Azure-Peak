@@ -35,6 +35,11 @@
 		"Sewing Kit" = /obj/item/repair_kit,
 		"Stashed Funds" = /obj/item/roguecoin/silver/pile/wretchpile,
 	)
+	subclass_choices = list(
+		/datum/class_choice/maestro_instrument,
+		/datum/class_choice/maestro_genre,
+		/datum/class_choice/cantrip/maestro,
+	)
 
 /datum/outfit/job/roguetown/wretch/maestro/pre_equip(mob/living/carbon/human/H)
 	..()
@@ -65,73 +70,84 @@
 
 	if(H.mind)
 		H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/vicious_mockery)
-
-		var/instruments = list("Harp","Lute","Accordion","Guitar","Hurdy-Gurdy","Viola","Vocal Talisman","Psyaltery","Flute","Drums")
-		var/instrument_choice = tgui_input_list(H, "Choose your instrument.", "Choose your instrument.", instruments)
 		H.set_blindness(0)
-		switch(instrument_choice)
-			if("Harp")
-				backr = /obj/item/rogue/instrument/harp
-			if("Lute")
-				backr = /obj/item/rogue/instrument/lute
-			if("Accordion")
-				backr = /obj/item/rogue/instrument/accord
-			if("Guitar")
-				backr = /obj/item/rogue/instrument/guitar
-			if("Hurdy-Gurdy")
-				backr = /obj/item/rogue/instrument/hurdygurdy
-			if("Viola")
-				backr = /obj/item/rogue/instrument/viola
-			if("Vocal Talisman")
-				backr = /obj/item/rogue/instrument/vocals
-			if("Psyaltery")
-				backr = /obj/item/rogue/instrument/psyaltery
-			if("Flute")
-				backr = /obj/item/rogue/instrument/flute
-			if("Drums")
-				backr = /obj/item/rogue/instrument/drum
+		wanted_bounty = new /datum/wanted_bounty/wretch(H)
 
-		var/paths = list("Busker", "Cacophonist", "Boomwhacker", "Chanter", "Cipher")
-		var/path_choice = tgui_input_list(H, "Choose your genre.", "Choose your genre", paths)
-		switch(path_choice)
-			if("Busker")
-				ADD_TRAIT(H, TRAIT_EMPATH, TRAIT_GENERIC)
+/datum/class_choice/maestro_instrument
+	name = "Instrument"
+	slot = "backr"
+	options = list(
+		"Harp" = /obj/item/rogue/instrument/harp,
+		"Lute" = /obj/item/rogue/instrument/lute,
+		"Accordion" = /obj/item/rogue/instrument/accord,
+		"Guitar" = /obj/item/rogue/instrument/guitar,
+		"Hurdy-Gurdy" = /obj/item/rogue/instrument/hurdygurdy,
+		"Viola" = /obj/item/rogue/instrument/viola,
+		"Vocal Talisman" = /obj/item/rogue/instrument/vocals,
+		"Psyaltery" = /obj/item/rogue/instrument/psyaltery,
+		"Flute" = /obj/item/rogue/instrument/flute,
+		"Drums" = /obj/item/rogue/instrument/drum,
+	)
 
-				ADD_TRAIT(H, TRAIT_DECEIVING_MEEKNESS, TRAIT_VIRTUE)
-				add_verb(H, /mob/living/carbon/human/proc/toggle_descriptors)
-				add_verb(H, /mob/living/carbon/human/proc/emote_ffsalute)
-				add_verb(H, /mob/living/carbon/human/proc/toggle_guarded)
+/datum/class_choice/maestro_genre
+	name = "Genre"
+	options = list(
+		"Busker" = list(
+			"traits" = list(TRAIT_EMPATH, TRAIT_LIGHT_STEP),
+			"skills" = list(
+				/datum/skill/misc/sneaking = SKILL_LEVEL_EXPERT,
+				/datum/skill/misc/lockpicking = SKILL_LEVEL_EXPERT,
+				/datum/skill/misc/climbing = SKILL_LEVEL_EXPERT,
+				/datum/skill/combat/knives = SKILL_LEVEL_EXPERT,
+			),
+			"beltr" = /obj/item/rogueweapon/huntingknife/idagger/steel/parrying,
+		),
+		"Cacophonist" = list(
+			"skills" = list(
+				/datum/skill/combat/swords = SKILL_LEVEL_EXPERT,
+				/datum/skill/combat/whipsflails = SKILL_LEVEL_EXPERT,
+			),
+			"r_hand" = /obj/item/rogueweapon/whip/triumph,
+			"l_hand" = /obj/item/rogueweapon/sword,
+			"beltl" = /obj/item/rogueweapon/scabbard/sword,
+		),
+		"Boomwhacker" = list(
+			"traits" = list(TRAIT_CIVILIZEDBARBARIAN),
+			"skills" = list(
+				/datum/skill/combat/unarmed = SKILL_LEVEL_EXPERT,
+				/datum/skill/combat/wrestling = SKILL_LEVEL_EXPERT,
+			),
+			"stats" = list(STATKEY_STR = 1),
+			"backpack_contents" = list(/obj/item/clothing/gloves/roguetown/knuckles = 1),
+			"beltl" = /obj/item/rogueweapon/katar,
+		),
+		"Chanter" = list(
+			"skills" = list(/datum/skill/magic/holy = SKILL_LEVEL_JOURNEYMAN),
+		),
+		"Cipher" = list(
+			"traits" = list(TRAIT_ARCYNE),
+			"skills" = list(/datum/skill/magic/arcane = SKILL_LEVEL_JOURNEYMAN),
+			"r_hand" = /obj/item/rogueweapon/spellbook,
+		),
+	)
 
-				ADD_TRAIT(H, TRAIT_LIGHT_STEP, TRAIT_GENERIC)
-				H.adjust_skillrank_up_to(/datum/skill/misc/sneaking,	SKILL_LEVEL_EXPERT, TRUE)
-				H.adjust_skillrank_up_to(/datum/skill/misc/lockpicking, SKILL_LEVEL_EXPERT, TRUE)
-				H.adjust_skillrank_up_to(/datum/skill/misc/climbing,	SKILL_LEVEL_EXPERT, TRUE)
-				H.adjust_skillrank_up_to(/datum/skill/combat/knives,	SKILL_LEVEL_EXPERT, TRUE)
-				beltr	= /obj/item/rogueweapon/huntingknife/idagger/steel/parrying
-			if("Cacophonist")
-				H.inspiration.bonus_rhythm_picks = 1 // 3 rhythm picks instead of T2 default 2
-				H.inspiration.maxsongs++				// 5 song slots instead of T2 default 4
-				H.adjust_skillrank_up_to(/datum/skill/combat/swords,		SKILL_LEVEL_EXPERT, TRUE)
-				H.adjust_skillrank_up_to(/datum/skill/combat/whipsflails, SKILL_LEVEL_EXPERT, TRUE)
-				r_hand = /obj/item/rogueweapon/whip/triumph
-				l_hand = /obj/item/rogueweapon/sword
-				beltl	= /obj/item/rogueweapon/scabbard/sword
-			if("Boomwhacker")
-				ADD_TRAIT(H, TRAIT_CIVILIZEDBARBARIAN, TRAIT_GENERIC)
-				H.adjust_skillrank_up_to(/datum/skill/combat/unarmed,	SKILL_LEVEL_EXPERT, TRUE)
-				H.adjust_skillrank_up_to(/datum/skill/combat/wrestling,	SKILL_LEVEL_EXPERT, TRUE)
-				H.change_stat(STATKEY_STR, 1)
-				backpack_contents[/obj/item/clothing/gloves/roguetown/knuckles] = 1
-				beltl	= /obj/item/rogueweapon/katar
-			if("Chanter")
-				H.adjust_skillrank_up_to(/datum/skill/magic/holy, SKILL_LEVEL_JOURNEYMAN, TRUE)
-				var/datum/devotion/D = new /datum/devotion(H, H.patron)
-				D.grant_miracles(H, cleric_tier = CLERIC_T1, passive_gain = CLERIC_REGEN_WEAK, devotion_limit = CLERIC_REQ_1)
-			if("Cipher")
-				ADD_TRAIT(H, TRAIT_ARCYNE, TRAIT_GENERIC)
-				H.adjust_skillrank_up_to(/datum/skill/magic/arcane, SKILL_LEVEL_JOURNEYMAN, TRUE)
-				H.mind.setup_mage_aspects(list("mastery" = FALSE, "major" = 0, "minor" = 1, "utilities" = 8))
-				r_hand = /obj/item/rogueweapon/spellbook
-				grant_poke_spell(H)
-
-		wretch_select_bounty(H)
+/datum/class_choice/maestro_genre/apply(mob/living/carbon/human/H, datum/outfit/outfit, option)
+	..()
+	if(!H.mind)
+		return
+	switch(option)
+		if("Busker")
+			ADD_TRAIT(H, TRAIT_DECEIVING_MEEKNESS, TRAIT_VIRTUE)
+			add_verb(H, list(
+				/mob/living/carbon/human/proc/toggle_descriptors,
+				/mob/living/carbon/human/proc/emote_ffsalute,
+				/mob/living/carbon/human/proc/toggle_guarded,
+			))
+		if("Cacophonist")
+			H.inspiration.bonus_rhythm_picks = 1 // 3 rhythm picks instead of T2 default 2
+			H.inspiration.maxsongs++ // 5 song slots instead of T2 default 4
+		if("Chanter")
+			var/datum/devotion/D = new /datum/devotion(H, H.patron)
+			D.grant_miracles(H, cleric_tier = CLERIC_T1, passive_gain = CLERIC_REGEN_WEAK, devotion_limit = CLERIC_REQ_1)
+		if("Cipher")
+			H.mind.setup_mage_aspects(list("mastery" = FALSE, "major" = 0, "minor" = 1, "utilities" = 8))

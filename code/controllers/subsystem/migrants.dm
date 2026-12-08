@@ -383,6 +383,16 @@ SUBSYSTEM_DEF(migrants)
 	if(spawn_on_location && !character.has_flaw(/datum/charflaw/forlorne))
 		character.forceMove(assignment.spawn_location)
 
+	var/datum/callback/finish_spawn = CALLBACK(src, PROC_REF(finish_migrant_spawn), character, role)
+	if(ishuman(character))
+		var/mob/living/carbon/human/spawned_human = character
+		spawned_human.invoke_after_loadout(finish_spawn)
+	else
+		finish_spawn.Invoke()
+
+/datum/controller/subsystem/migrants/proc/finish_migrant_spawn(mob/living/character, datum/migrant_role/role)
+	if(QDELETED(character))
+		return
 	if(role.grant_lit_torch)
 		grant_lit_torch(character)
 

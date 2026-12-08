@@ -77,12 +77,10 @@
 		/datum/skill/magic/arcane = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/craft/cooking = SKILL_LEVEL_NOVICE,
 	)
-
-/datum/outfit/job/roguetown/wapprentice/associate
-	var/starting_implement_tier = "greater"
-
-/datum/outfit/job/roguetown/wapprentice/associate/apprentice
-	starting_implement_tier = "lesser"
+	subclass_choices = list(
+		/datum/class_choice/implement/greater,
+		/datum/class_choice/wapprentice_specialty,
+	)
 
 /datum/outfit/job/roguetown/wapprentice/associate/pre_equip(mob/living/carbon/human/H)
 	shirt = /obj/item/clothing/suit/roguetown/shirt/undershirt
@@ -102,32 +100,27 @@
 		if(/datum/patron/inhumen/zizo)
 			H.cmode_music = 'sound/music/combat_heretic.ogg'
 	if(H.mind)
-		backr = choose_implement(H, starting_implement_tier)
 		SStreasury.grant_savings(ECONOMIC_LOWER_MIDDLE_CLASS, H)
 
-/datum/outfit/job/roguetown/wapprentice/associate/post_equip(mob/living/carbon/human/H, visualsOnly)
-	. = ..() 			// small bonus picks to get you into your field of study - also a good character-building tool. Not impactful enough to
-	var/list/choices = list( // be their own subclasses, by design; your choice will not lock you into anything it just gives you a headstart
-		"Arcyne Mastery",
-		"Alchemical Artistry",
+// small bonus picks to get you into your field of study - also a good character-building tool. Not impactful enough to
+// be their own subclasses, by design; your choice will not lock you into anything it just gives you a headstart
+/datum/class_choice/wapprentice_specialty
+	name = "Specialty"
+	desc = "Which path have your studies followed thus far?"
+	options = list(
+		"Arcyne Mastery" = list(
+			"traits" = list(TRAIT_LEYLINE_EXPERTISE),
+			"desc" = "Grants additional summoning charges, allowing you to fuel your various experiments more quickly.",
+		),
+		"Alchemical Artistry" = list(
+			"skills" = list(/datum/skill/craft/alchemy = SKILL_LEVEL_EXPERT),
+			"desc" = "Grants an extra level in alchemy skill, giving you a small head-start in such pursuits. Does not affect skill caps.",
+		),
 		// "Artificed Luxury" disabled until mgl3pt2 brings artificing to mage proper - also needs a better name
-		)
-	var/list/choice_descs = list(
-		"Arcyne Mastery" = "Grants additional summoning charges, allowing you to fuel your various experiments more quickly.",
-		"Alchemical Artistry" = "Grants an extra level in alchemy skill, giving you a small head-start in such pursuits. Does not affect skill caps.",
-		// "Artificed Luxury" = "Grants a bonus to engineering, giving you a head start in the study of artificery. Does not affect skill caps." disabled until mgl3pt2 brings artificing to mage proper
-		)
-	var/choice = tgui_input_list(H, "Which path have your studies followed thus far?", "CHOOSE YOUR SPECIALTY", choices, "Arcyne Mastery", descriptions = choice_descs)
-	switch(choice)
-		if("Arcyne Mastery")
-			ADD_TRAIT(H, TRAIT_LEYLINE_EXPERTISE, JOB_TRAIT)
-		if("Alchemical Artistry")
-			spawn(3 SECONDS) H.adjust_skillrank(/datum/skill/craft/alchemy, 1, TRUE) // otherwise this applies before advclass skills and does nothing
-		// if("Artificed Luxury") todo in part 2
+	)
 
 /datum/advclass/wapprentice/associate/apprentice // this has been maid less impactful on purpose - you lose a lot of combat power, but not skills/stats, so that you can actually be trained in the new gameplay loops
 	name = "Magician's Apprentice"
-	outfit = /datum/outfit/job/roguetown/wapprentice/associate/apprentice
 	tutorial = "The road to arcyne mastery is long and treacherous. Books, scrolls, gems, studies, \
 	singed hair, and summoning gone wrong. Expenses and death abound; it is not a path for the pauper \
 	or the coward. You, however, were given a place as an apprentice in the University of Azuria. \
@@ -135,6 +128,10 @@
 	to become a master of the arcyne arts. And even in the most rote of chores, there is knowledge to be found..."
 	subclass_mage_aspects = list("mastery" = FALSE, "major" = 1, "minor" = 1, "utilities" = 8, "ward" = TRUE) // lose arcyne power...
 	traits_applied = list(TRAIT_ARCYNE, TRAIT_SELF_RELIANCE) // ...but the rote tasks you've been doing add to your mundane skills, or at least your potential
+	subclass_choices = list(
+		/datum/class_choice/implement,
+		/datum/class_choice/wapprentice_specialty,
+	)
 
 // Here lies the grave of Azurcaephon Associate, removed because a good portion of mage players are using it as a validhunting class
 // And unlike adventurer, the University being technically keep aligned means they can jump in and gank antags and there's less admins can do about it.

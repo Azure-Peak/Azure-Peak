@@ -9,7 +9,8 @@
 		return COMPONENT_INCOMPATIBLE
 	src.center = center
 	src.range = range
-	last_inside = get_turf(parent)
+	var/turf/T = get_turf(parent)
+	last_inside = is_inside(T) ? T : center
 
 /datum/component/battleground_bound/RegisterWithParent()
 	RegisterSignal(parent, COMSIG_MOVABLE_PRE_MOVE, PROC_REF(check_step))
@@ -24,7 +25,7 @@
 	return ..()
 
 /datum/component/battleground_bound/proc/is_inside(turf/T)
-	return T && is_in_zweb(T.z, center.z) && max(abs(T.x - center.x), abs(T.y - center.y)) <= range
+	return in_battleground(T, center, range)
 
 /datum/component/battleground_bound/proc/check_step(atom/movable/source, atom/newloc)
 	SIGNAL_HANDLER
@@ -55,3 +56,12 @@
 		return
 	next_message = world.time + BATTLEGROUND_LEASH_MESSAGE_COOLDOWN
 	to_chat(parent, span_userdanger(message))
+
+/proc/in_battleground(turf/T, turf/center, range)
+	if(!T || !is_in_zweb(T.z, center.z) || max(abs(T.x - center.x), abs(T.y - center.y)) > range)
+		return FALSE
+	return !is_dungeon_turf(T) || is_dungeon_turf(center)
+
+/proc/is_dungeon_turf(turf/T)
+	var/area/rogue/A = T?.loc
+	return istype(A) && A.dungeon_area
