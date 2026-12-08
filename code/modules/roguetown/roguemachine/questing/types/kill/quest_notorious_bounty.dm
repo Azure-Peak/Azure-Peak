@@ -46,6 +46,9 @@
 	var/ground_active = FALSE
 	var/ground_tick_id
 	var/list/bound_hunters = list()
+	var/list/bound_intruders = list()
+	var/list/watched_fighters = list()
+	var/list/interference_strikes = list()
 	var/party_wiped = FALSE
 
 /datum/quest/kill/notorious_bounty/Destroy()
@@ -215,6 +218,7 @@
 	. += list(list("title" = "Ghost Bonus", "text" = "If a ghost possesses \a [quarry_noun], the reward rises by [NOTORIOUS_BOUNTY_PLAYER_BONUS_SOLO] mammon alone and [NOTORIOUS_BOUNTY_PLAYER_BONUS] in a fellowship, then by [NOTORIOUS_BOUNTY_PLAYER_BONUS_EXTRA] for each further [quarry_noun] possessed and [NOTORIOUS_BOUNTY_LIEUTENANT_BONUS] for each lieutenant."))
 	. += list(list("title" = "No Ghost", "text" = "For each [quarry_noun] that stays a NPC, they will be reinforced by NPC goons and the reward rises by [NOTORIOUS_BOUNTY_NPC_BONUS_SOLO] alone and [NOTORIOUS_BOUNTY_NPC_BONUS] in a fellowship."))
 	. += list(list("title" = "Leashing", "text" = "Once you enter the battleground, you must stay within it."))
+	. += list(list("title" = "Interference", "text" = "Interferers will be bound to the same leash after striking participants twice. Reinforcements will show up based on which sides they attacked, prioritizing them and then disappearing if they are downed."))
 	if(heals_hunters)
 		. += list(list("title" = "Healing", "text" = NOTORIOUS_BOUNTY_OOC_NOTE_LINE))
 
@@ -570,6 +574,8 @@
 	if(ground_active)
 		return
 	ground_active = TRUE
+	for(var/datum/component/notorious_combatant/combatant as anything in get_combatants())
+		watch_fighter(combatant.parent)
 	bind_hunters()
 	ground_tick_id = addtimer(CALLBACK(src, PROC_REF(bind_hunters)), NOTORIOUS_BOUNTY_GROUND_TICK, TIMER_STOPPABLE | TIMER_LOOP)
 
@@ -582,9 +588,52 @@
 		ground_tick_id = null
 	for(var/datum/weakref/W as anything in boss_refs + lieutenant_refs)
 		unbind(W.resolve())
-	for(var/datum/weakref/W as anything in bound_hunters)
+	for(var/datum/weakref/W as anything in bound_hunters + bound_intruders)
 		unbind(W.resolve())
 	bound_hunters.Cut()
+	bound_intruders.Cut()
+	interference_strikes.Cut()
+	for(var/datum/weakref/W as anything in watched_fighters)
+		var/mob/living/M = W.resolve()
+		if(QDELETED(M))
+			continue
+		UnregisterSignal(M, COMSIG_ATOM_WAS_ATTACKED)
+		M.release_attack_relay()
+	watched_fighters.Cut()
+
+/datum/quest/kill/notorious_bounty/proc/watch_fighter(mob/living/M)
+	var/datum/weakref/W = WEAKREF(M)
+	if(W in watched_fighters)
+		return
+	watched_fighters += W
+	M.request_attack_relay()
+	RegisterSignal(M, COMSIG_ATOM_WAS_ATTACKED, PROC_REF(on_fighter_attacked))
+
+/datum/quest/kill/notorious_bounty/proc/on_fighter_attacked(mob/living/victim, atom/attacker, damage)
+	SIGNAL_HANDLER
+	var/mob/living/intruder = attacker
+	if(!ground_active || !istype(intruder) || !intruder.client || intruder == victim)
+		return
+	if(intruder.GetComponent(/datum/component/battleground_bound) || intruder.GetComponent(/datum/component/notorious_combatant))
+		return
+	if(intruder in get_hunting_party())
+		return
+	var/datum/weakref/W = WEAKREF(intruder)
+	interference_strikes[W]++
+	if(interference_strikes[W] < NOTORIOUS_BOUNTY_INTERFERENCE_STRIKES)
+		to_chat(intruder, span_userdanger("You are interfering with a [quest_type] contract. Attack again and you will be leashed to the battleground until it ends."))
+		return
+	INVOKE_ASYNC(src, PROC_REF(bind_intruder), intruder)
+
+/datum/quest/kill/notorious_bounty/proc/bind_intruder(mob/living/intruder)
+	if(!ground_active || QDELETED(intruder) || intruder.GetComponent(/datum/component/battleground_bound))
+		return
+	if(!in_ground(intruder))
+		draw_in(intruder)
+	bound_intruders += WEAKREF(intruder)
+	intruder.AddComponent(/datum/component/battleground_bound, leash_origin, NOTORIOUS_BOUNTY_LEASH_RANGE)
+	to_chat(intruder, span_warning("You have entered the battleground. You cannot leave until the fight is over."))
+	message_admins("[key_name_admin(intruder)] was bound to the battleground of [quest_type] '[boss_name]' for attacking its fighters.")
 
 /datum/quest/kill/notorious_bounty/proc/unbind(mob/living/M)
 	var/datum/component/battleground_bound/leash = M?.GetComponent(/datum/component/battleground_bound)
@@ -608,6 +657,7 @@
 		if(!in_ground(M))
 			draw_in(M)
 		bound_hunters += W
+		watch_fighter(M)
 		M.AddComponent(/datum/component/battleground_bound, leash_origin, NOTORIOUS_BOUNTY_LEASH_RANGE)
 		to_chat(M, span_warning("You have entered the battleground. You cannot leave until the fight is over."))
 
