@@ -6,6 +6,7 @@
 	hunt_warn_text = "before the heretic escapes"
 	hunt_timeout_text = "<b>The heretic has escaped.</b> The scroll crumbles to ash."
 	quarry_noun = "heretic"
+	target_title = "Purge Bounty Target"
 	heals_hunters = FALSE
 	blood_marques_npc = PURGE_BLOOD_MARQUES_NPC
 	blood_marques_played = PURGE_BLOOD_MARQUES_PLAYED

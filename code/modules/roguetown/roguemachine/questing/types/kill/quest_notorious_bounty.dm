@@ -35,6 +35,7 @@
 	var/takeover_resolved = FALSE
 	var/heals_hunters = TRUE
 	var/quarry_noun = "outlaw"
+	var/target_title = "Notorious Bounty Target"
 	var/blood_marques_npc = 0
 	var/blood_marques_played = 0
 	var/takeover_bonus_mult = 1
@@ -462,17 +463,32 @@
 	for(var/datum/component/notorious_combatant/combatant as anything in get_combatants())
 		var/mob/living/outlaw = combatant.parent
 		if(combatant.lieutenant)
-			lieutenants += outlaw.real_name
+			lieutenants += name_with_class(outlaw.real_name, outlaw)
 		else if(combatant.combatant_name != boss_name)
-			others += combatant.combatant_name
-	if(!length(others) && !length(lieutenants))
-		return "Would you like to join as [leader]?"
-	if(!length(lieutenants))
-		return "Would you like to join as [leader], or one of the other [quarry_noun]s: [english_list(others)]?"
-	. = "Would you like to join as [leader], or one of their lieutenants?"
+			others += name_with_class(combatant.combatant_name, outlaw)
+		else
+			leader = name_with_class(leader, outlaw)
+	. = "Would you like to join as the [target_title], [leader], who is being hunted by [describe_hunters()]?"
 	if(length(others))
 		. += " Other [quarry_noun]s include: [english_list(others)]."
-	. += " Their lieutenants include: [english_list(lieutenants)]."
+	if(length(lieutenants))
+		. += " Their lieutenants include: [english_list(lieutenants)]."
+
+/datum/quest/kill/notorious_bounty/proc/name_with_class(shown_name, mob/living/outlaw)
+	var/datum/npc_archetype/archetype = get_npc_part(outlaw.npc_archetype)
+	if(!archetype?.name)
+		return shown_name
+	return "[shown_name] ([archetype.name])"
+
+/datum/quest/kill/notorious_bounty/proc/describe_hunters()
+	var/mob/living/bearer = quest_receiver_reference?.resolve()
+	if(!bearer)
+		return "bounty hunters"
+	var/mob/living/party_leader = bearer.current_fellowship?.get_leader()
+	var/mob/living/named = party_leader || bearer
+	. = named.job ? "[named.real_name] the [named.job]" : named.real_name
+	if(party_leader)
+		. = "a fellowship led by [.]"
 
 /datum/quest/kill/notorious_bounty/proc/offer_boss_control()
 	if(takeover_polled || complete || failed)

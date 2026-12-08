@@ -151,7 +151,7 @@
 	if(HAS_TRAIT(user, TRAIT_INQUISITION))
 		data["can_ask_purge"] = TRUE
 		data["ghost_count"] = count_ghosts()
-		data["purge_cooldown_remaining"] = max(0, round((SSquestpool.purge_ready_at - world.time) / 10))
+		data["purge_cooldown_remaining"] = SSquestpool.debug_mode ? 0 : max(0, round((SSquestpool.purge_ready_at - world.time) / 10))
 	data["scout_regions"] = SSregionthreat.build_scout_region_rows()
 	data["spoils_tax_rate"] = SStreasury.get_tax_rate(TAX_CATEGORY_RECOVERED_SPOILS)
 	data["tax_rate"] = SStreasury.get_tax_rate(TAX_CATEGORY_CONTRACT_LEVY)

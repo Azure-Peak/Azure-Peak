@@ -119,7 +119,7 @@ export const QuestDebugPanel = () => {
                 options={[0, 1, 2, 3, 4, 5, 6, 7, 8].map((size) => ({
                   value: String(size),
                   displayText:
-                    size === 0 ? 'Real party size' : `Count as ${size} hunters`,
+                    size === 0 ? 'Real party size' : `Count as ${size} fellows`,
                 }))}
                 onSelected={(value) => act('set_party_size', { size: value })}
               />
