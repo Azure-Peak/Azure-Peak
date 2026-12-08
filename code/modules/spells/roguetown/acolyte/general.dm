@@ -31,27 +31,27 @@
 
 /datum/action/cooldown/spell/miracle/heal
 	name = "Miracle"
-	desc = "Blesses the target with minor health regeneration. If casted in conjunction with the 'Fortify' blessing, its healing power is greatly \
-	increased. Most healing Miracles cannot affect devoted Psydonians.\
-	<br><br><b>Patron Conditions:</b>\
-	<ul>\
-	<li><b>Abyssor:</b> +16.67% healing when the target is standing in water.</li>\
-	<li><b>Astrata:</b> +16.67% healing during daytime. Up to +16.67% if the target has the Noble trait (bonuses do not stack)</li>\
-	<li><b>Dendor:</b> Up to +16.67% from nearby natural objects (grass, trees, mushrooms, soil).</li>\
-	<li><b>Eora:</b> +16.67% if the target is a pacifist. Up to +16.67% if the caster is also a pacifist. (bonuses do not stack)</li>\
-	<li><b>Malum:</b> Up to +16.67% scaling with nearby fire sources (torches, campfires, hearths, candles, forges).</li>\
-	<li><b>Necra:</b> +16.67% when the target is below 25% health. Up to +16.67% if the caster has Necran Mists active. (bonuses do not stack)</li>\
-	<li><b>Noc:</b> +16.67% healing during nighttime.</li>\
-	<li><b>Pestra:</b> +16.67% when the target is laying down (not buckled). Also restores blood and heals toxin damage.</li>\
-	<li><b>Ravox:</b> +16.67% if the target is using a strong attack intent. Up to +16.67% if holding a weapon. An infusion of blood if cast on self while at low blood (30s cooldown). (bonuses do not stack)</li>\
-	<li><b>Xylix:</b> 50% chance of a +16.67% bonus.</li>\
-	<li><b>Undivided:</b> Always +16.67% with no conditions.</li>\
-	<li><b>Baotha:</b> +16.67% if the target is drunk or on drugs. Up to +16.67% if experiencing withdrawal. Up to +16.67% from wound pain and bleeding. (bonuses do not stack)</li>\
-	<li><b>Graggar:</b> Up to +16.67% scaling with nearby blood decals.</li>\
-	<li><b>Matthios:</b> +16.67% if the target has the Freeman trait.</li>\
-	<li><b>Zizo:</b> Up to +16.67% scaling with nearby bones and bone bundles.</li>\
-	</ul>"
+	desc = "Blesses the target with minor health regeneration. Fortify makes the healing stronger, and some patron-specific conditions can strengthen it further. See the full description for details. Most healing Miracles cannot affect devoted Psydonites."
 	fluff_desc = "The lyfeline of any devotee, channeling restorative energies of their worshipped deity within mortal realm."
+	mechanics_desc = "The healing aura lasts 10 seconds and heals once per second. Each tick restores up to 3 blood volume and up to 3 points of wound, brute, burn, oxygen, toxin, brain, and clone damage, subject to normal healing limits. Fortify increases supported healing by 30%. Holy skill does not improve this Miracle.\
+	<br><br><b>Patron conditions:</b> Each patron's condition can add up to 0.5 healing per tick (up to 16.67% above the normal amount). The added healing is capped at 0.5 per tick.\
+	<ul>\
+	<li><b>Abyssor:</b> The target is standing in water.</li>\
+	<li><b>Astrata:</b> It is daytime, or the target is Noble. These bonuses do not stack.</li>\
+	<li><b>Dendor:</b> Natural objects such as grass, trees, mushrooms, or soil are nearby. More objects can increase the bonus.</li>\
+	<li><b>Eora:</b> The target or the caster is a pacifist. These bonuses do not stack.</li>\
+	<li><b>Malum:</b> Nearby fires, such as torches, campfires, hearths, candles, or forges, increase the bonus.</li>\
+	<li><b>Necra:</b> The target is below one-quarter health, or the caster has Necran Mists active. These bonuses do not stack.</li>\
+	<li><b>Noc:</b> It is nighttime.</li>\
+	<li><b>Pestra:</b> The target is lying down and not buckled. The healing also restores blood and reduces toxin damage.</li>\
+	<li><b>Ravox:</b> The target is using a strong attack stance, or the caster is holding a weapon. These bonuses do not stack. A self-cast at low blood also grants a blood infusion, once every 30 seconds.</li>\
+	<li><b>Xylix:</b> There is a 50% chance of receiving the bonus.</li>\
+	<li><b>Undivided:</b> The bonus always applies.</li>\
+	<li><b>Baotha:</b> The target is drunk or drugged, in withdrawal, or suffering wound pain and bleeding. These bonuses do not stack.</li>\
+	<li><b>Graggar:</b> Nearby blood decals increase the bonus.</li>\
+	<li><b>Matthios:</b> The target has the Freeman trait.</li>\
+	<li><b>Zizo:</b> Nearby bones and bone bundles increase the bonus.</li>\
+	</ul>Heartbeast research can change the healing amount: without healing upgrades, it is 15% weaker; <i>Awaken Divine Regeneration</i> restores it to normal strength, and <i>Enhance Divine Regeneration</i> raises it to 125%. Followers of Inhumen patrons receive half of the penalty or bonus."
 	button_icon_state = "heal"
 	sound = 'sound/magic/heal.ogg'
 
@@ -154,7 +154,7 @@
 		spelltarget.emote("agony")
 		return
 
-	spelltarget.apply_status_effect(/datum/status_effect/buff/healing, healing)
+	spelltarget.apply_status_effect(/datum/status_effect/buff/healing, healing) //Shouln't this also apply the is_inhumen flag??? otherwise it does not work?? Am I crazy?
 
 	// Edit - Overwriting the outgoing message here to prevent metagaming faith via message.
 	// Not getting rid of the messages in the code, we might want them for something else later.
@@ -170,8 +170,9 @@
 
 /datum/action/cooldown/spell/miracle/fortify
 	name = "Fortify"
-	desc = "Amplifies all incoming sources of healing by 30% for the chosen target. If the target already carries the buff they will instead recieve an instant heal. Undead take burn damage and get set on fire. Does not work on devout Psydonites or Constructs."
+	desc = "Increases most incoming healing by 30% for the chosen target. If the target already has Fortify, it instead heals them immediately. Undead take burn damage and catch fire. Does not work on devoted Psydonites or constructs."
 	fluff_desc = "The lyfeline of any devotee, channeling restorative energies of their worshipped deity within the mortal realm."
+	mechanics_desc = "Fortify lasts 60 seconds and increases most incoming healing by 30%. Holy skill does not improve it. Casting Fortify on someone who already has it instead immediately heals 25 brute, 25 burn, and 15 oxygen damage; this instant heal also works on other creatures. If your patron is hostile to the undead, an undead target instead takes 25 fire damage and catches fire. Psydonites and constructs cannot receive Fortify's normal benefit."
 	button_icon_state = "fortify"
 	sound = 'sound/magic/heal.ogg'
 
@@ -241,6 +242,7 @@
 	desc = "Blesses the chosen target's limb, healing all damage and wounds present on it. This can fix ruptured arteries, broken bones, and \
 	anything short of complete dismemberment. </br>Most healing Miracles cannot affect devoted Psydonians."
 	fluff_desc = "The most devout of Priests are taught in the old ways, able to reverse mortal wounds in blink of an eye where others would fail."
+	mechanics_desc = "After a 4.5-second channel, heals the selected limb. Each Holy-skill level shortens the channel by half a second. Leeches and surgical cheeles are allowed, but other embedded objects prevent the spell from working. It fully heals wounds that Miracles can treat, including eligible broken bones and ruptured arteries; it cannot restore a completely severed limb or heal wounds that resist Miracles. A repaired limb becomes organic again and its ability to function is recalculated. Devoted Psydonites are unaffected. The spell has a 2-minute cooldown."
 	button_icon_state = "woundheal"
 	sound = 'sound/magic/woundheal.ogg'
 
@@ -326,6 +328,7 @@
 	desc = "Transfers blood from the caster to the chosen target at a steady rate, staving off the lethal effects of blood loss. The amount of \
 	blood transfered with each heartbeat scales with the caster's Holy skill. </br>Most healing Miracles cannot affect devoted Psydonians."
 	fluff_desc = "Manipulation of lyfeblood is often seen as heretical and taboo thanks to its association with Lyckers & Liches. Due to its usefulness however this technique is one of the few sanctioned to be taught across Psydonia."
+	mechanics_desc = "The spell transfers blood in pulses every half-second, up to the target's normal blood capacity. At Novice Holy skill, each pulse gives the target 7 blood volume; each higher skill rank adds 1 more. The caster loses 5 blood volume per pulse at Novice, with the cost falling to 3.75 at Apprentice, 2.5 at Journeyman, 2 at Expert, 1.625 at Master, and 1.25 at Legendary. The channel ends if interrupted or if the caster falls below half of the blood needed to survive. The caster must have blood to give, and devoted Psydonites cannot receive it."
 	button_icon_state = "bloodheal"
 	sound = 'sound/magic/bloodheal.ogg'
 
@@ -424,6 +427,7 @@
 	name = "Ignition"
 	desc = "Ignite an object."
 	fluff_desc = "The first gift to men, a sliver of Her radiance at fingertips of those devoted to Her wae of lyfe. Some sae it was Matthios who forced Astrata's hand in relinquishing such force to lowly mortals."
+	mechanics_desc = "Ignites a non-living object within 4 tiles; it cannot be used to set living targets on fire. Holy skill does not improve it. Astrata's and Malum's versions have a 2-second cooldown; Undivided's Enkindle has a 6-second cooldown."
 	button_icon_state = "ignite"
 	sound = 'sound/items/firelight.ogg'
 	glow_intensity = GLOW_INTENSITY_LOW
@@ -470,6 +474,7 @@
 	name = "Sacred Ascendance"
 	desc = "Allows you to select miracles out of packs Focus (1 T4) or Diversity (2 T3) from static list."
 	fluff_desc = "They protect against the encroaching darkness, when He abandoned us we wept a thousand tears in His name. They liberated us from the sorrow, gave us a path to absolution denied to us - for this we will be grateful and obedient to Their machinations."
+	mechanics_desc = "This is a one-time choice of Miracles, not a combat spell. Focus lets you choose one available Tier 4 Miracle; Diversity lets you choose two available Tier 3 Miracles. They are added to your known spells, and Sacred Ascendance is then removed. Holy skill does not change the choices."
 	button_icon_state = "spellpack"
 	sound = 'sound/magic/undivided_bless.ogg'
 	glow_intensity = 0
@@ -561,6 +566,7 @@
 	name = "Anastasis"
 	desc = "Resurrect a person that is free of rot and decay, deadites (such as lyckers / skeletons) instead explode when it is attempted. Target must be adjacent to a STATIONARY CROSS."
 	fluff_desc = "The greatest feat any priest can manage is reversion of death, a true rebirth unlike the perversion Necromancers aspire to."
+	mechanics_desc = "Anastasis takes 5 seconds and requires the caster to remain still with a cross within 5 tiles. It clears the target's oxygen loss and brings them back without fully healing them. The revived target is weakened for a time, with all attributes reduced by 1. Undead can be permanently destroyed if the caster confirms a purge. Holy skill does not improve the spell. Astrata's version has a 5-minute cooldown; Undivided's Lesser Anastasis has a 15-minute cooldown."
 	button_icon_state = "revive"
 	sound = 'sound/magic/revive.ogg'
 	glow_intensity = GLOW_INTENSITY_VERY_HIGH
