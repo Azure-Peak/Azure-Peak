@@ -332,14 +332,15 @@
 	for(var/mob/living/M as anything in present)
 		fellowship_roster += WEAKREF(M)
 	roster_fellowship_ref = WEAKREF(bearer.current_fellowship)
-	fellowship_extras = max(0, length(present) - max(1, required_fellowship_size))
-	fellowship_missing = signed_at_ledger ? max(0, required_fellowship_size - length(present)) : 0
+	var/present_count = SSquestpool.debug_party_count(length(present))
+	fellowship_extras = max(0, present_count - max(1, required_fellowship_size))
+	fellowship_missing = signed_at_ledger ? max(0, required_fellowship_size - present_count) : 0
 	if(fellowship_missing)
 		fellowship_threat_mult = group_threat_mult(-fellowship_missing)
 		fellowship_reward_mult = 1
 		if(!is_directive && (fellowship_threat_rate || fellowship_reward_rate))
 			reward_amount = calculate_reward(reward_origin_turf, reward_target_turf)
-		scale_for_missing_crew(length(present))
+		scale_for_missing_crew(present_count)
 		return
 	if(fellowship_extras == before || (!fellowship_threat_rate && !fellowship_reward_rate))
 		return

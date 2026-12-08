@@ -20,6 +20,7 @@ SUBSYSTEM_DEF(questpool)
 	var/list/pool_weights = list()
 	var/kill_supply_mult = QUEST_POOL_SCARCE_MULT
 	var/debug_mode = FALSE
+	var/debug_party_size = 0
 	var/purge_ready_at = 0
 
 /datum/controller/subsystem/questpool/Initialize(mapload)
@@ -178,6 +179,11 @@ SUBSYSTEM_DEF(questpool)
 	for(var/region in kill_targets_by_region)
 		total += kill_targets_by_region[region]
 	return total
+
+/datum/controller/subsystem/questpool/proc/debug_party_count(real_count)
+	if(debug_mode && debug_party_size)
+		return debug_party_size
+	return real_count
 
 /datum/controller/subsystem/questpool/proc/count_kill_quests_in(region_name)
 	return kill_count_by_region[region_name] || 0

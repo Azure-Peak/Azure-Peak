@@ -466,7 +466,7 @@ GLOBAL_LIST_INIT(quest_prototypes, build_quest_prototypes())
 		. += M
 
 /datum/quest/proc/count_fellowship_extras(mob/living/user)
-	return max(0, length(available_fellowship_members(user)) - max(1, required_fellowship_size))
+	return max(0, SSquestpool.debug_party_count(length(available_fellowship_members(user))) - max(1, required_fellowship_size))
 
 /datum/quest/proc/count_fellowship_missing(mob/living/user)
 	return max(0, required_fellowship_size - length(available_fellowship_members(user)))
