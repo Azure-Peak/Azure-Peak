@@ -120,14 +120,10 @@ SUBSYSTEM_DEF(questpool)
 		landmarks_by_region[landmark.region] = (landmarks_by_region[landmark.region] || 0) + 1
 
 /datum/controller/subsystem/questpool/proc/region_has_pool_room(region_name)
-	var/free = count_notorious_quests_in(region_name)
 	for(var/obj/effect/landmark/quest_spawner/landmark as anything in GLOB.quest_landmarks_list)
 		if(QDELETED(landmark) || landmark.region != region_name)
 			continue
-		if(!landmark.is_available_for_quest())
-			continue
-		free++
-		if(free > QUEST_POOL_LANDMARK_RESERVE)
+		if(landmark.is_available_for_quest())
 			return TRUE
 	return FALSE
 
@@ -156,7 +152,7 @@ SUBSYSTEM_DEF(questpool)
 	for(var/datum/threat_region/TR as anything in SSregionthreat.threat_regions)
 		var/kill = region_allows_pool(TR, QUEST_POOL_KILL) ? TR.get_kill_target(pop, target_mult * kill_supply_mult) : 0
 		var/evergreen = region_allows_pool(TR, QUEST_POOL_EVERGREEN) ? TR.get_evergreen_target(target_mult) : 0
-		var/capacity = max(0, (landmarks_by_region[TR.region_name] || 0) - QUEST_POOL_LANDMARK_RESERVE)
+		var/capacity = landmarks_by_region[TR.region_name] || 0
 		if(kill + evergreen > capacity)
 			evergreen = capacity - round(capacity * kill / (kill + evergreen))
 		evergreen_targets_by_region[TR.region_name] = evergreen
