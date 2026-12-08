@@ -21,7 +21,7 @@
 /datum/economic_event/primary/shipbuilding_frenzy
 	name = "Shipbuilding Frenzy"
 	description = "All of Azuria seems to be rebuilding ships at once. Timber prices are up."
-	shortage_goods = list(TRADE_GOOD_WOOD, TRADE_GOOD_PLANKS)
+	shortage_goods = list(TRADE_GOOD_WOOD, )
 
 /datum/economic_event/primary/trappers_frost
 	name = "Trapper's Frost"
