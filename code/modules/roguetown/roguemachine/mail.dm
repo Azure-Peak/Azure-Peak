@@ -930,14 +930,39 @@
 	cut_overlays()
 	if(coin_loaded)
 		if(inqcoins > 0)
-			add_overlay(mutable_appearance(icon, "mail-i"))
+			add_overlay(mutable_appearance(icon, "[icon_state]-i"))
 			set_light(1, 1, 1, l_color = "#ffffff")
 		else
-			add_overlay(mutable_appearance(icon, "mail-f"))
+			add_overlay(mutable_appearance(icon, "[icon_state]-f"))
 			set_light(1, 1, 1, l_color = "#1b7bf1")
 	else
-		add_overlay(mutable_appearance(icon, "mail-s"))
+		add_overlay(mutable_appearance(icon, "[icon_state]-s"))
 		set_light(1, 1, 1, l_color = "#ff0d0d")
+
+/obj/structure/roguemachine/mail/receiver
+	name = "TERMES"
+	desc = "The end of the line for a HERMES letter. It cannot send, only receive: letters and parcels addressed to its number are left in the tray beside it."
+	icon_state = "mail_receiver"
+
+/obj/structure/roguemachine/mail/receiver/get_mechanics_examine(mob/user)
+	. = list()
+	. += span_info("Receives letters and parcels addressed to its number. Collect them from beside the machine.")
+	. += span_info("It cannot be used to write or send mail.")
+
+/obj/structure/roguemachine/mail/receiver/attack_hand(mob/user)
+	return
+
+/obj/structure/roguemachine/mail/receiver/attack_right(mob/user)
+	return
+
+/obj/structure/roguemachine/mail/receiver/ui_interact(mob/user, datum/tgui/ui)
+	return
+
+/obj/structure/roguemachine/mail/receiver/attackby(obj/item/P, mob/user, params)
+	to_chat(user, span_warning("This machine only receives mail."))
+
+/obj/structure/roguemachine/mail/receiver/inqlock()
+	return
 
 /obj/structure/roguemachine/mail/examine(mob/user)
 	. = ..()
