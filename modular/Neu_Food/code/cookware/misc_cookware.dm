@@ -114,6 +114,7 @@
 	grid_width = 32
 	grid_height = 32
 	icon_state = "hankerchief"
+	slot_flags = ITEM_SLOT_ARMOR //Intended to be an armor-specific cosmetic item.
 
 /obj/item/tablecloth/hankerchief/psy
 	icon_state = "hankerchief_psy"
