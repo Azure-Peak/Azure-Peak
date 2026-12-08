@@ -3,6 +3,7 @@ import { decodeHtmlEntities } from 'tgui-core/string';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
+import { sanitizeText } from '../sanitize';
 import {
   FONT_BODY,
   FONT_SMALL,
@@ -296,7 +297,8 @@ const SpellRow = (props: { spell: Spell }) => {
       {open && (
         <div
           style={{ ...noteStyle, paddingLeft: '10px' }}
-          dangerouslySetInnerHTML={{ __html: spell.desc }}
+          // biome-ignore lint/security/noDangerouslySetInnerHtml: sanitized
+          dangerouslySetInnerHTML={{ __html: sanitizeText(spell.desc) }}
         />
       )}
     </div>
