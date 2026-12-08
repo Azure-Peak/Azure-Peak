@@ -8,6 +8,7 @@
 	progress_noun = "heretics"
 	patron_name = "the Archenemy"
 	mob_types = list(
+		/mob/living/carbon/human/species/human/northern/heretical_fiend_no_gear/zizo_cultist = 60,
 		/mob/living/carbon/human/species/human/northern/highwayman/caster/boss/pyromancer = 6,
 		/mob/living/carbon/human/species/human/northern/highwayman/caster/boss/fulgurmancer = 6,
 		/mob/living/carbon/human/species/human/northern/highwayman/caster/boss/geomancer = 6,
