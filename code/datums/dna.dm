@@ -201,14 +201,12 @@
 
 /mob/living/carbon/human/set_species(datum/species/mrace, icon_update = TRUE, datum/preferences/pref_load = null)
 	set waitfor = 0
-	
+
 	if(pref_load)
 		skin_tone = pref_load.skin_tone
 	..()
 	if(icon_update)
-		update_body()
-		update_hair()
-		update_body_parts(TRUE)	
+		update_body(TRUE)
 
 /mob/proc/has_dna()
 	return
@@ -240,8 +238,6 @@
 
 	if(mrace || newfeatures || ui)
 		update_body()
-		update_hair()
-		update_body_parts()
 
 /mob/living/carbon/proc/create_dna()
 	dna = new /datum/dna(src)
@@ -273,9 +269,6 @@
 //	hairstyle = GLOB.hairstyles_list[deconstruct_block(getblock(structure, DNA_HAIRSTYLE_BLOCK), GLOB.hairstyles_list.len)]
 	if(icon_update)
 		update_body()
-		update_hair()
-		if(mutcolor_update)
-			update_body_parts()
 
 
 

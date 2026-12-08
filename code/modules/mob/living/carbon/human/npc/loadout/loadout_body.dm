@@ -90,6 +90,4 @@
 /datum/npc_body/proc/finish(mob/living/carbon/human/H)
 	if(!H)
 		return
-	H.update_hair()
-	H.update_body()
 	H.regenerate_icons()

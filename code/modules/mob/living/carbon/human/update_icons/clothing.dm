@@ -1,356 +1,4 @@
-	///////////////////////
-	//UPDATE_ICONS SYSTEM//
-	///////////////////////
-/* Keep these comments up-to-date if you -insist- on hurting my code-baby ;_;
-This system allows you to update individual mob-overlays, without regenerating them all each time.
-When we generate overlays we generate the standing version and then rotate the mob as necessary..
-
-As of the time of writing there are 20 layers within this list. Please try to keep this from increasing. //22 and counting, good job guys
-	var/overlays_standing[20]		//For the standing stance
-
-Most of the time we only wish to update one overlay:
-	e.g. - we dropped the fireaxe out of our left hand and need to remove its icon from our mob
-	e.g.2 - our hair colour has changed, so we need to update our hair icons on our mob
-In these cases, instead of updating every overlay using the old behaviour (regenerate_icons), we instead call
-the appropriate update_X proc.
-	e.g. - update_l_hand()
-	e.g.2 - update_hair()
-
-Note: Recent changes by aranclanos+carn:
-	update_icons() no longer needs to be called.
-	the system is easier to use. update_icons() should not be called unless you absolutely -know- you need it.
-	IN ALL OTHER CASES it's better to just call the specific update_X procs.
-
-Note: The defines for layer numbers is now kept exclusvely in __DEFINES/misc.dm instead of being defined there,
-	then redefined and undefiend everywhere else. If you need to change the layering of sprites (or add a new layer)
-	that's where you should start.
-
-All of this means that this code is more maintainable, faster and still fairly easy to use.
-
-There are several things that need to be remembered:
->	Whenever we do something that should cause an overlay to update (which doesn't use standard procs
-	( i.e. you do something like l_hand = /obj/item/something new(src), rather than using the helper procs)
-	You will need to call the relevant update_inv_* proc
-
-	All of these are named after the variable they update from. They are defined at the mob/ level like
-	update_clothing was, so you won't cause undefined proc runtimes with usr.update_inv_wear_id() if the usr is a
-	slime etc. Instead, it'll just return without doing any work. So no harm in calling it for slimes and such.
-
-
->	There are also these special cases:
-		update_damage_overlays()	//handles damage overlays for brute/burn damage
-		update_body()				//Handles updating your mob's body layer and mutant bodyparts
-									as well as sprite-accessories that didn't really fit elsewhere (underwear, undershirts, socks, lips, eyes)
-									//NOTE: update_mutantrace() is now merged into this!
-		update_hair()				//Handles updating your hair overlay (used to be update_face, but mouth and
-									eyes were merged into update_body())
-
-
-*/
-
-/mob/living/carbon/proc/get_limbloss_index(limbr, limbl)
-	var/jazz = 1
-	for(var/obj/item/bodypart/affecting as anything in bodyparts)
-		if(affecting.body_part == limbr)
-			jazz += 1
-		if(affecting.body_part == limbl)
-			jazz += 2
-	return jazz
-
-//HAIR OVERLAY
-/mob/living/carbon/human/update_hair()
-	rebuild_obscured_flags()
-	update_body_parts()
-	return
-
-/mob/living/carbon/human/proc/update_female_chest()
-	update_body_parts()
-
-/mob/living/carbon/human/proc/update_shirt_body()
-	update_body_parts()
-
-/mob/living/carbon/human/proc/update_mask_body()
-	update_body_parts(TRUE)
-
-/mob/living/carbon/human/update_body()
-	dna.species.handle_body(src)
-	..()
-
-#define VHESLYNFIRE_FILTER "vheslynfire_filter"
-
-/mob/living/carbon/human/update_fire()
-	var/datum/status_effect/fire_handler/fire_stacks/vheslyn_status = has_status_effect(/datum/status_effect/fire_handler/fire_stacks/vheslyn)
-	if(vheslyn_status?.on_fire)
-		var/filter = get_filter(VHESLYNFIRE_FILTER)
-		if(!filter)
-			add_filter(VHESLYNFIRE_FILTER, 2, list("type" = "outline", "color" = "#ff8c5f", "alpha" = 60, "size" = 2)) //lore-accurate w/ orchre-violet flames, this is the outline
-		if(!sunder_light_obj)
-			sunder_light_obj = mob_light("#e88dff", 5, 5) //on the violet flames
-		remove_overlay(SUNDER_LAYER)
-		var/mutable_appearance/new_fire_overlay = mutable_appearance('icons/mob/OnFire.dmi', "sunder_burning", -SUNDER_LAYER)
-		new_fire_overlay.appearance_flags = RESET_COLOR
-		overlays_standing[SUNDER_LAYER] = new_fire_overlay
-		apply_overlay(SUNDER_LAYER)
-		return
-	else
-		remove_filter(VHESLYNFIRE_FILTER)
-		remove_overlay(SUNDER_LAYER)
-		QDEL_NULL(sunder_light_obj)
-
-	if(fire_stacks < 10)
-		return ..("Generic_mob_burning")
-	else
-		var/burning = dna.species.enflamed_icon
-		if(!burning)
-			return ..("widefire")
-		return ..(burning)
-
-#undef VHESLYNFIRE_FILTER
-
-#define SUNDER_FILTER "sunder_filter"
-
-/mob/living/carbon/human/update_fire()
-	var/datum/status_effect/fire_handler/fire_stacks/sunder/sunder_status = has_status_effect(/datum/status_effect/fire_handler/fire_stacks/sunder)
-	var/datum/status_effect/fire_handler/fire_stacks/sunder/blessed/blessed_sunder = has_status_effect(/datum/status_effect/fire_handler/fire_stacks/sunder/blessed)
-	if(sunder_status?.on_fire || blessed_sunder?.on_fire)
-		var/filter = get_filter(SUNDER_FILTER)
-		if(!filter)
-			add_filter(SUNDER_FILTER, 2, list("type" = "outline", "color" = "#ffffff", "alpha" = 60, "size" = 1))
-		if(!sunder_light_obj)
-			sunder_light_obj = mob_light("#f5edda", 5, 5)
-		remove_overlay(SUNDER_LAYER)
-		var/mutable_appearance/new_fire_overlay = mutable_appearance('icons/mob/OnFire.dmi', "sunder_burning", -SUNDER_LAYER)
-		new_fire_overlay.appearance_flags = RESET_COLOR
-		overlays_standing[SUNDER_LAYER] = new_fire_overlay
-		apply_overlay(SUNDER_LAYER)
-		return
-	else
-		remove_filter(SUNDER_FILTER)
-		remove_overlay(SUNDER_LAYER)
-		QDEL_NULL(sunder_light_obj)
-
-	if(fire_stacks < 10)
-		return ..("Generic_mob_burning")
-	else
-		var/burning = dna.species.enflamed_icon
-		if(!burning)
-			return ..("widefire")
-		return ..(burning)
-
-#undef SUNDER_FILTER
-
-/mob/living/carbon/human/update_damage_overlays()
-	START_PROCESSING(SSdamoverlays,src)
-
-/mob/living/carbon/human/proc/update_damage_overlays_real()
-	if(dna.species)
-		if(dna.species.update_damage_overlays(src))
-			return
-	remove_overlay(DAMAGE_LAYER)
-	remove_overlay(LEG_DAMAGE_LAYER)
-	remove_overlay(ARM_DAMAGE_LAYER)
-
-	var/limb_icon = dna.species.dam_icon
-	var/hidechest = FALSE
-	var/list/limb_overlaysa = list()
-	var/list/limb_overlaysb = list()
-	var/list/limb_overlaysc = list()
-
-	if(!is_bulky_body())
-		limb_icon = dna.species.dam_icon_f
-
-		if(gender == MALE)
-			hidechest = TRUE
-
-		var/obj/item/bodypart/CH = get_bodypart(BODY_ZONE_CHEST)
-		if(CH && !hidechest)
-			if(wear_armor)
-				var/obj/item/I = wear_armor
-				if(I.flags_inv & HIDEBOOB)
-					hidechest = TRUE
-			if(wear_shirt)
-				var/obj/item/I = wear_shirt
-				if(I.flags_inv & HIDEBOOB)
-					hidechest = TRUE
-			if(cloak)
-				var/obj/item/I = cloak
-				if(I.flags_inv & HIDEBOOB)
-					hidechest = TRUE
-
-	for(var/obj/item/bodypart/BP as anything in bodyparts)
-		var/list/damage_overlays = list()
-		var/list/legdam_overlays = list()
-		var/list/armdam_overlays = list()
-		if(BP.body_zone == BODY_ZONE_HEAD)
-			update_hair()
-		var/bleed_checker = FALSE
-		var/list/wound_overlays
-		if(!BP.skeletonized)
-			if(BP.brutestate)
-				var/mutable_appearance/damage_overlay = mutable_appearance(limb_icon, "[BP.body_zone]_[BP.brutestate]0", -DAMAGE_LAYER)
-				damage_overlay.color = dna.species.blood_color
-				damage_overlays += damage_overlay
-				var/mutable_appearance/legdam_overlay = mutable_appearance(limb_icon, "legdam_[BP.body_zone]_[BP.brutestate]0", -LEG_DAMAGE_LAYER)
-				legdam_overlay.color = dna.species.blood_color
-				legdam_overlays += legdam_overlay
-				var/mutable_appearance/armdam_overlay = mutable_appearance(limb_icon, "armdam_[BP.body_zone]_[BP.brutestate]0", -ARM_DAMAGE_LAYER)
-				armdam_overlay.color = dna.species.blood_color
-				armdam_overlays += armdam_overlay
-			if(BP.burnstate)
-				var/mutable_appearance/damage_overlay = mutable_appearance(limb_icon, "[BP.body_zone]_0[BP.burnstate]", -DAMAGE_LAYER)
-				damage_overlays += damage_overlay
-				var/mutable_appearance/legdam_overlay = mutable_appearance(limb_icon, "legdam_[BP.body_zone]_0[BP.burnstate]", -LEG_DAMAGE_LAYER)
-				legdam_overlays += legdam_overlay
-				var/mutable_appearance/armdam_overlay = mutable_appearance(limb_icon, "armdam_[BP.body_zone]_0[BP.burnstate]", -ARM_DAMAGE_LAYER)
-				armdam_overlays += armdam_overlay
-			if(BP.get_bleed_rate())
-				bleed_checker = TRUE
-				if(BP.bandage)
-					var/mutable_appearance/damage_overlay = mutable_appearance(limb_icon, "[BP.body_zone]_b", -DAMAGE_LAYER)
-					damage_overlay.color = BP.bandage.color
-					damage_overlays += damage_overlay
-					var/mutable_appearance/legdam_overlay = mutable_appearance(limb_icon, "legdam_[BP.body_zone]_b", -LEG_DAMAGE_LAYER)
-					legdam_overlay.color = BP.bandage.color
-					legdam_overlays += legdam_overlay
-					var/mutable_appearance/armdam_overlay = mutable_appearance(limb_icon, "armdam_[BP.body_zone]_b", -ARM_DAMAGE_LAYER)
-					armdam_overlay.color = BP.bandage.color
-					armdam_overlays += armdam_overlay
-			wound_overlays = list()
-			for(var/datum/wound/wound as anything in BP.wounds)
-				if(!wound.mob_overlay)
-					continue
-				wound_overlays |= wound.mob_overlay
-			for(var/wound_overlay in wound_overlays)
-				var/mutable_appearance/damage_overlay = mutable_appearance(limb_icon, "[BP.body_zone]_[wound_overlay]", -DAMAGE_LAYER)
-				damage_overlays += damage_overlay
-				var/mutable_appearance/legdam_overlay = mutable_appearance(limb_icon, "legdam_[BP.body_zone]_[wound_overlay]", -LEG_DAMAGE_LAYER)
-				legdam_overlays += legdam_overlay
-				var/mutable_appearance/armdam_overlay = mutable_appearance(limb_icon, "armdam_[BP.body_zone]_[wound_overlay]", -ARM_DAMAGE_LAYER)
-				armdam_overlays += armdam_overlay
-		if(!bleed_checker && BP.bandage)
-			var/mutable_appearance/damage_overlay = mutable_appearance(limb_icon, "[BP.body_zone]_b", -DAMAGE_LAYER)
-			damage_overlay.color = BP.bandage.color
-			damage_overlays += damage_overlay
-			var/mutable_appearance/legdam_overlay = mutable_appearance(limb_icon, "legdam_[BP.body_zone]_b", -LEG_DAMAGE_LAYER)
-			legdam_overlay.color = BP.bandage.color
-			legdam_overlays += legdam_overlay
-			var/mutable_appearance/armdam_overlay = mutable_appearance(limb_icon, "armdam_[BP.body_zone]_b", -ARM_DAMAGE_LAYER)
-			armdam_overlay.color = BP.bandage.color
-			armdam_overlays += armdam_overlay
-		if(BP.aux_zone && !((BP.body_zone == BODY_ZONE_CHEST) && hidechest))
-			if(!BP.skeletonized)
-				if(BP.brutestate)
-					var/mutable_appearance/damage_overlay = mutable_appearance(limb_icon, "[BP.aux_zone]_[BP.brutestate]0", -DAMAGE_LAYER)
-					damage_overlays += damage_overlay
-					var/mutable_appearance/legdam_overlay = mutable_appearance(limb_icon, "legdam_[BP.aux_zone]_[BP.brutestate]0", -LEG_DAMAGE_LAYER)
-					legdam_overlays += legdam_overlay
-					var/mutable_appearance/armdam_overlay = mutable_appearance(limb_icon, "armdam_[BP.aux_zone]_[BP.brutestate]0", -ARM_DAMAGE_LAYER)
-					armdam_overlays += armdam_overlay
-				if(BP.burnstate)
-					var/mutable_appearance/damage_overlay = mutable_appearance(limb_icon, "[BP.aux_zone]_0[BP.burnstate]", -DAMAGE_LAYER)
-					damage_overlays += damage_overlay
-					var/mutable_appearance/legdam_overlay = mutable_appearance(limb_icon, "legdam_[BP.aux_zone]_0[BP.burnstate]", -LEG_DAMAGE_LAYER)
-					legdam_overlays += legdam_overlay
-					var/mutable_appearance/armdam_overlay = mutable_appearance(limb_icon, "armdam_[BP.aux_zone]_0[BP.burnstate]", -ARM_DAMAGE_LAYER)
-					armdam_overlays += armdam_overlay
-				if(bleed_checker)
-					if(BP.bandage)
-						var/mutable_appearance/damage_overlay = mutable_appearance(limb_icon, "[BP.aux_zone]_b", -DAMAGE_LAYER)
-						damage_overlay.color = BP.bandage.color
-						damage_overlays += damage_overlay
-						var/mutable_appearance/legdam_overlay = mutable_appearance(limb_icon, "legdam_[BP.aux_zone]_b", -LEG_DAMAGE_LAYER)
-						legdam_overlay.color = BP.bandage.color
-						legdam_overlays += legdam_overlay
-						var/mutable_appearance/armdam_overlay = mutable_appearance(limb_icon, "armdam_[BP.aux_zone]_b", -ARM_DAMAGE_LAYER)
-						armdam_overlay.color = BP.bandage.color
-						armdam_overlays += armdam_overlay
-				//We got the wound overlays before, it's all good
-				for(var/wound_overlay in wound_overlays)
-					var/mutable_appearance/damage_overlay = mutable_appearance(limb_icon, "[BP.aux_zone]_[wound_overlay]", -DAMAGE_LAYER)
-					damage_overlays += damage_overlay
-					var/mutable_appearance/legdam_overlay = mutable_appearance(limb_icon, "legdam_[BP.aux_zone]_[wound_overlay]", -LEG_DAMAGE_LAYER)
-					legdam_overlays += legdam_overlay
-					var/mutable_appearance/armdam_overlay = mutable_appearance(limb_icon, "armdam_[BP.aux_zone]_[wound_overlay]", -ARM_DAMAGE_LAYER)
-					armdam_overlays += armdam_overlay
-			if(!bleed_checker && BP.bandage)
-				var/mutable_appearance/damage_overlay = mutable_appearance(limb_icon, "[BP.aux_zone]_b", -DAMAGE_LAYER)
-				damage_overlay.color = BP.bandage.color
-				damage_overlays += damage_overlay
-				var/mutable_appearance/legdam_overlay = mutable_appearance(limb_icon, "legdam_[BP.aux_zone]_b", -LEG_DAMAGE_LAYER)
-				legdam_overlay.color = BP.bandage.color
-				legdam_overlays += legdam_overlay
-				var/mutable_appearance/armdam_overlay = mutable_appearance(limb_icon, "armdam_[BP.aux_zone]_b", -ARM_DAMAGE_LAYER)
-				armdam_overlay.color = BP.bandage.color
-				armdam_overlays += armdam_overlay
-
-		if(BP.body_zone == BODY_ZONE_CHEST)
-			var/datum/wound/gutwound = BP.has_wound(/datum/wound/slash/disembowel)
-			if(gutwound && !gutwound.is_sewn())
-				armdam_overlays += mutable_appearance('icons/effects/blood.dmi', "guts", -ARM_DAMAGE_LAYER)
-
-		var/used_offset = BP.offset
-		if(!is_bulky_offset())
-			used_offset = BP.offset_f
-
-		for(var/mutable_appearance/M in damage_overlays)
-			apply_offset(M, used_offset)
-			limb_overlaysa += M
-		for(var/mutable_appearance/M in legdam_overlays)
-			apply_offset(M, used_offset)
-			limb_overlaysb += M
-		for(var/mutable_appearance/M in armdam_overlays)
-			apply_offset(M, used_offset)
-			limb_overlaysc += M
-
-	overlays_standing[DAMAGE_LAYER] = limb_overlaysa
-	overlays_standing[LEG_DAMAGE_LAYER] = limb_overlaysb
-	overlays_standing[ARM_DAMAGE_LAYER] = limb_overlaysc
-
-	apply_overlay(DAMAGE_LAYER)
-	apply_overlay(LEG_DAMAGE_LAYER)
-	apply_overlay(ARM_DAMAGE_LAYER)
-
-/mob/living/carbon/human/proc/update_gargoyle_gender()
-	if(hud_used?.zone_select)
-		hud_used.zone_select.update_icon()
-
-
-/* --------------------------------------- */
-//For legacy support.
-/mob/living/carbon/human/regenerate_icons()
-	if(!..())
-		icon_render_key = null //invalidate bodyparts cache
-		if(dna.species)
-			if(dna.species.regenerate_icons(src))
-				return
-		update_body()
-		update_hair()
-//		update_inv_w_uniform()
-		update_inv_wear_id()
-		update_inv_gloves()
-//		update_inv_glasses()
-//		update_inv_ears()
-		update_inv_shoes()
-//		update_inv_s_store()
-		update_inv_wear_mask()
-		update_inv_head()
-		update_inv_belt()
-		update_inv_back()
-		update_inv_pants()
-//		update_inv_wear_suit()
-		update_inv_armor()
-		update_inv_pockets()
-		update_inv_neck()
-		update_inv_cloak()
-		update_inv_pants()
-		update_inv_shirt()
-		update_inv_mouth()
-		update_transform()
-		//damage overlays
-		update_damage_overlays()
-		// updates gargoyle type if it needs to be changed
-		update_gargoyle_gender()
-
+//! The largest module, rendering all of the different forms of clothing.
 
 /mob/proc/regenerate_clothes()
 	return
@@ -364,61 +12,11 @@ There are several things that need to be remembered:
 	update_inv_belt()
 	update_inv_back()
 	update_inv_armor()
-	update_inv_pockets()
 	update_inv_neck()
 	update_inv_cloak()
 	update_inv_pants()
 	update_inv_shirt()
 	update_inv_mouth()
-
-/* --------------------------------------- */
-//vvvvvv UPDATE_INV PROCS vvvvvv
-
-/mob/living/carbon/human/update_inv_w_uniform()
-	return
-/*
-	remove_overlay(PANTS_LAYER)
-
-	if(client && hud_used)
-		var/atom/movable/screen/inventory/inv = hud_used.inv_slots[SLOT_PANTS]
-		inv.update_icon()
-
-	if(istype(wear_pants, /obj/item/clothing/under))
-		var/obj/item/clothing/under/U = wear_pants
-		U.screen_loc = rogueui_pants
-		if(client && hud_used && hud_used.hud_shown)
-			if(hud_used.inventory_shown)
-				client.screen += wear_pants
-		update_observer_view(wear_pants,1)
-
-		if(wear_armor && (wear_armor.flags_inv & HIDEJUMPSUIT))
-			return
-
-
-		var/target_overlay = U.icon_state
-		if(U.adjusted == ALT_STYLE)
-			target_overlay = "[target_overlay]_d"
-		else if(U.adjusted == DIGITIGRADE_STYLE)
-			target_overlay = "[target_overlay]_l"
-
-
-		var/mutable_appearance/uniform_overlay
-
-		if(dna && dna.species.sexes)
-			if(gender == FEMALE && U.fitted != NO_FEMALE_UNIFORM)
-				uniform_overlay = U.build_worn_icon(default_layer = PANTS_LAYER, default_icon_file = 'icons/mob/clothing/under/default.dmi', isinhands = FALSE, femaleuniform = U.fitted, override_state = target_overlay)
-
-		if(!uniform_overlay)
-			uniform_overlay = U.build_worn_icon(default_layer = PANTS_LAYER, default_icon_file = 'icons/mob/clothing/under/default.dmi', isinhands = FALSE, override_state = target_overlay)
-
-		if(gender == MALE)
-			apply_offset(uniform_overlay, OFFSET_UNIFORM)
-
-		overlays_standing[PANTS_LAYER] = uniform_overlay
-
-	apply_overlay(PANTS_LAYER)
-*/
-
 
 
 /mob/living/carbon/human/update_inv_neck()
@@ -438,7 +36,6 @@ There are several things that need to be remembered:
 
 		update_hud_neck(wear_neck)
 	rebuild_obscured_flags()
-	update_hair()
 	// Snowflake check to stop species with custom body sprites of having ugly pouches appear on their sprite, unaccustomed to the shape.
 	if(dna.species.custom_base_icon)
 		return
@@ -573,59 +170,6 @@ There are several things that need to be remembered:
 	apply_overlay(WRISTS_LAYER)
 	apply_overlay(WRISTSLEEVE_LAYER)
 
-/mob/living/carbon/human/update_inv_glasses()
-	/*
-	remove_overlay(GLASSES_LAYER)
-
-	if(!get_bodypart(BODY_ZONE_HEAD)) //decapitated
-		return
-
-	if(client && hud_used)
-		var/atom/movable/screen/inventory/inv = hud_used.inv_slots[SLOT_GLASSES]
-		inv.update_icon()
-
-	if(glasses)
-		glasses.screen_loc = ui_glasses		//...draw the item in the inventory screen
-		if(client && hud_used && hud_used.hud_shown)
-			if(hud_used.inventory_shown)			//if the inventory is open ...
-				client.screen += glasses				//Either way, add the item to the HUD
-		update_observer_view(glasses,1)
-		if(!(head && (head.flags_inv & HIDEEYES)) && !(wear_mask && (wear_mask.flags_inv & HIDEEYES)))
-			overlays_standing[GLASSES_LAYER] = glasses.build_worn_icon(default_layer = GLASSES_LAYER, default_icon_file = 'icons/mob/clothing/eyes.dmi')
-
-		var/mutable_appearance/glasses_overlay = overlays_standing[GLASSES_LAYER]
-		if(glasses_overlay)
-			apply_offset(glasses_overlay, OFFSET_GLASSES)
-			overlays_standing[GLASSES_LAYER] = glasses_overlay
-	apply_overlay(GLASSES_LAYER)*/
-	return
-
-
-/mob/living/carbon/human/update_inv_ears()
-	/*
-	remove_overlay(MASK_LAYER)
-
-	if(!get_bodypart(BODY_ZONE_HEAD)) //decapitated
-		return
-
-	if(client && hud_used)
-		var/atom/movable/screen/inventory/inv = hud_used.inv_slots[SLOT_WEAR_MASK]
-		inv.update_icon()
-
-	if(ears)
-		ears.screen_loc = ui_ears	//move the item to the appropriate screen loc
-		if(client && hud_used && hud_used.hud_shown)
-			if(hud_used.inventory_shown)			//if the inventory is open
-				client.screen += ears					//add it to the client's screen
-		update_observer_view(ears,1)
-		overlays_standing[MASK_LAYER] = ears.build_worn_icon(default_layer = MASK_LAYER, default_icon_file = 'icons/mob/clothing/ears.dmi')
-		var/mutable_appearance/ears_overlay = overlays_standing[MASK_LAYER]
-		apply_offset(ears_overlay, OFFSET_EARS)
-		overlays_standing[MASK_LAYER] = ears_overlay
-	apply_overlay(MASK_LAYER)*/
-	return
-
-
 /mob/living/carbon/human/update_inv_shoes()
 	remove_overlay(SHOES_LAYER)
 	remove_overlay(SHOESLEEVE_LAYER)
@@ -670,30 +214,6 @@ There are several things that need to be remembered:
 	apply_overlay(SHOES_LAYER)
 	apply_overlay(SHOESLEEVE_LAYER)
 
-/mob/living/carbon/human/update_inv_s_store()
-/*
-	remove_overlay(BELT_LAYER)
-
-	if(client && hud_used)
-		var/atom/movable/screen/inventory/inv = hud_used.inv_slots[SLOT_S_STORE]
-		inv.update_icon()
-
-	if(s_store)
-		s_store.screen_loc = ui_sstore1
-		if(client && hud_used && hud_used.hud_shown)
-			client.screen += s_store
-		update_observer_view(s_store)
-		var/t_state = s_store.item_state
-		if(!t_state)
-			t_state = s_store.icon_state
-		overlays_standing[BELT_LAYER]	= mutable_appearance('icons/mob/clothing/belt_mirror.dmi', t_state, -BELT_LAYER)
-		var/mutable_appearance/s_store_overlay = overlays_standing[BELT_LAYER]
-		apply_offset(s_store_overlay, OFFSET_S_STORE)
-		overlays_standing[BELT_LAYER] = s_store_overlay
-	apply_overlay(BELT_LAYER)*/
-	return
-
-
 /mob/living/carbon/human/update_inv_head(hide_nonstandard = FALSE)
 	remove_overlay(HEAD_LAYER)
 
@@ -715,7 +235,6 @@ There are several things that need to be remembered:
 		apply_overlay(HEAD_LAYER)
 
 	rebuild_obscured_flags()
-	update_hair() //hoodies
 
 /mob/living/carbon/human/update_inv_belt(hide_experimental = FALSE)
 	remove_overlay(BELT_LAYER)
@@ -859,57 +378,10 @@ There are several things that need to be remembered:
 
 /mob/living/carbon/human/update_inv_wear_suit()
 	rebuild_obscured_flags()
-	update_body_parts(TRUE)
 	return
-/*
-	remove_overlay(ARMOR_LAYER)
-
-	if(client && hud_used)
-		var/atom/movable/screen/inventory/inv = hud_used.inv_slots[SLOT_ARMOR]
-		inv.update_icon()
-
-	if(istype(wear_armor, /obj/item/clothing/suit))
-		wear_armor.screen_loc = rogueui_armor
-		if(client && hud_used && hud_used.hud_shown)
-			if(hud_used.inventory_shown)
-				client.screen += wear_armor
-		update_observer_view(wear_armor,1)
-		overlays_standing[ARMOR_LAYER] = wear_armor.build_worn_icon(default_layer = ARMOR_LAYER, default_icon_file = 'icons/mob/clothing/suit.dmi')
-		var/mutable_appearance/suit_overlay = overlays_standing[ARMOR_LAYER]
-		apply_offset(suit_overlay, OFFSET_SUIT)
-		overlays_standing[ARMOR_LAYER] = suit_overlay
-	update_hair()
-
-	apply_overlay(ARMOR_LAYER)
-*/
-
-/mob/living/carbon/human/update_inv_pockets()
-	return/*
-	if(client && hud_used)
-		var/atom/movable/screen/inventory/inv
-
-		inv = hud_used.inv_slots[SLOT_L_STORE]
-		inv.update_icon()
-
-		inv = hud_used.inv_slots[SLOT_R_STORE]
-		inv.update_icon()
-
-		if(l_store)
-			l_store.screen_loc = ui_storage1
-			if(hud_used.hud_shown)
-				client.screen += l_store
-			update_observer_view(l_store)
-
-		if(r_store)
-			r_store.screen_loc = ui_storage2
-			if(hud_used.hud_shown)
-				client.screen += r_store
-			update_observer_view(r_store)*/
-
 
 /mob/living/carbon/human/update_inv_wear_mask()
 	..()
-	update_mask_body()
 	var/mutable_appearance/mask_overlay = overlays_standing[MASK_LAYER]
 	if(mask_overlay)
 		rebuild_obscured_flags()
@@ -1137,7 +609,6 @@ There are several things that need to be remembered:
 
 	overlays_standing[CLOAK_LAYER] = cloaklays
 	rebuild_obscured_flags()
-	update_inv_armor() //fixboob
 	apply_overlay(TABARD_LAYER)
 	apply_overlay(CLOAK_BEHIND_LAYER)
 	apply_overlay(UNDER_ARMOR_CACHE_INDEX)
@@ -1146,7 +617,6 @@ There are several things that need to be remembered:
 /mob/living/carbon/human/update_inv_shirt()
 	remove_overlay(SHIRT_LAYER)
 	remove_overlay(SHIRTSLEEVE_LAYER)
-	update_shirt_body()
 
 	var/obj/item/bodypart/taur/taur = get_taur_tail()
 	var/icon/c_mask = taur?.clip_mask
@@ -1186,10 +656,6 @@ There are several things that need to be remembered:
 				overlays_standing[SHIRTSLEEVE_LAYER] = sleeves
 
 	rebuild_obscured_flags()
-	if(gender == FEMALE && dna?.species)
-		update_female_chest()
-		dna.species.handle_body(src)
-	update_hair()
 
 	apply_overlay(SHIRT_LAYER)
 	apply_overlay(SHIRTSLEEVE_LAYER)
@@ -1251,12 +717,6 @@ There are several things that need to be remembered:
 				overlays_standing[ARMORSLEEVE_LAYER] = sleeves
 
 	rebuild_obscured_flags()
-	if(gender == FEMALE && dna?.species)
-		update_female_chest()
-		dna.species.handle_body(src)
-	update_hair()
-	update_inv_shirt() // fix boob
-
 	apply_overlay(ARMOR_LAYER)
 	apply_overlay(ARMORSLEEVE_LAYER)
 
@@ -1306,7 +766,6 @@ There are several things that need to be remembered:
 				overlays_standing[LEGSLEEVE_LAYER] = sleeves
 
 	rebuild_obscured_flags()
-	update_hair()
 	apply_overlay(PANTS_LAYER)
 	apply_overlay(LEGSLEEVE_LAYER)
 
@@ -1365,13 +824,6 @@ There are several things that need to be remembered:
 		apply_overlay(LEGCUFF_LAYER)
 		throw_alert("legcuffed", /atom/movable/screen/alert/restrained/legcuffed, new_master = src.legcuffed)
 
-/proc/wear_female_version(t_color, icon, layer, type)
-	var/index = t_color
-	var/icon/female_clothing_icon = GLOB.female_clothing_icons[index]
-	if(!female_clothing_icon)	//Create standing/laying icons if they don't exist
-		generate_female_clothing(index,t_color,icon,type)
-	return mutable_appearance(GLOB.female_clothing_icons[t_color], layer = -layer)
-
 /proc/wear_dismembered_version(t_color, icon, layer, sleeveindex, type)
 	var/index = "[t_color][sleeveindex]"
 	var/icon/clothing_icon = GLOB.dismembered_clothing_icons[index]
@@ -1379,76 +831,6 @@ There are several things that need to be remembered:
 		generate_dismembered_clothing(index,t_color,icon,sleeveindex, type)
 	return mutable_appearance(GLOB.dismembered_clothing_icons[index], layer = -layer)
 
-
-/mob/living/carbon/human/proc/get_overlays_copy(list/unwantedLayers)
-	var/list/out = new
-	for(var/i in 1 to TOTAL_LAYERS)
-		if(overlays_standing[i])
-			if(i in unwantedLayers)
-				continue
-			out += overlays_standing[i]
-	return out
-
-
-//human HUD updates for items in our inventory
-
-//update whether our head item appears on our hud.
-/mob/living/carbon/human/update_hud_head(obj/item/I)
-	I.screen_loc = rogueui_head
-	if(client && hud_used && hud_used.hud_shown)
-		if(hud_used.inventory_shown)
-			client.screen += I
-	update_observer_view(I,1)
-
-//update whether our mask item appears on our hud.
-/mob/living/carbon/human/update_hud_wear_mask(obj/item/I)
-	I.screen_loc = rogueui_mask
-	if(client && hud_used && hud_used.hud_shown)
-		if(hud_used.inventory_shown)
-			client.screen += I
-	update_observer_view(I,1)
-
-/mob/living/carbon/human/update_hud_mouth(obj/item/I)
-	I.screen_loc = rogueui_mouth
-	if(client && hud_used && hud_used.hud_shown)
-		if(hud_used.inventory_shown)
-			client.screen += I
-	update_observer_view(I,1)
-
-//update whether our neck item appears on our hud.
-/mob/living/carbon/human/update_hud_neck(obj/item/I)
-	I.screen_loc = rogueui_neck
-	if(client && hud_used && hud_used.hud_shown)
-		if(hud_used.inventory_shown)
-			client.screen += I
-	update_observer_view(I,1)
-
-//update whether our back item appears on our hud.
-/mob/living/carbon/human/update_hud_back(obj/item/I)
-	I.screen_loc = ui_back
-	if(client && hud_used && hud_used.hud_shown)
-		client.screen += I
-	update_observer_view(I)
-
-//update whether our back item appears on our hud.
-/mob/living/carbon/human/update_hud_backr(obj/item/I)
-	if(I.bigboy)
-		I.screen_loc = "WEST-4:-16,SOUTH+5:-16"
-	else
-		I.screen_loc = rogueui_backr
-	if(client && hud_used && hud_used.hud_shown)
-		client.screen += I
-	update_observer_view(I)
-
-//update whether our back item appears on our hud.
-/mob/living/carbon/human/update_hud_backl(obj/item/I)
-	if(I.bigboy)
-		I.screen_loc = "WEST-2:-16,SOUTH+5:-16"
-	else
-		I.screen_loc = rogueui_backl
-	if(client && hud_used && hud_used.hud_shown)
-		client.screen += I
-	update_observer_view(I)
 
 /*
 Does everything in relation to building the /mutable_appearance used in the mob's overlays list
@@ -1521,8 +903,6 @@ generate/load female uniform sprites matching all previously decided variables
 			sleeveindex -= 2
 
 	var/mutable_appearance/standing
-//	if(femaleuniform)
-//		standing = wear_female_version(t_state,file2use,layer2use,femaleuniform)
 	if(sleeved && sleevejazz && sleeveindex < 4) //cut out sleeves from north/south sprites
 		if(!nodismemsleeves)
 			standing = wear_dismembered_version(t_state,file2use,layer2use,sleeveindex,sleevejazz)
@@ -1758,203 +1138,11 @@ generate/load female uniform sprites matching all previously decided variables
 		else //No offsets or Unwritten number of hands
 			return list("x" = 0, "y" = 0)//Handle held offsets
 
-//produces a key based on the human's limbs
-/mob/living/carbon/human/generate_icon_render_key()
-	. = list(dna.species.limbs_id)
-
-	if(dna.species.use_skintones)
-		. += "coloured"
-		. += skin_tone
-	else if(dna.species.fixed_mut_color)
-		. += "coloured"
-		. += dna.species.fixed_mut_color
-	else if(dna.features["mcolor"])
-		. += "coloured"
-		. += dna.features["mcolor"]
-	else
-		. += "not_coloured"
-
-	. += gender
-	. += get_body_build()
-
-	for(var/obj/item/bodypart/BP as anything in bodyparts)
-		. += BP.body_zone
-		. += (BP.status == BODYPART_ORGANIC) ? "organic" : "robotic"
-		switch(BP.use_digitigrade)
-			if(FULL_DIGITIGRADE)
-				. += "digitigrade_full"
-			if(SQUISHED_DIGITIGRADE)
-				. += "digitigrade_squashed"
-		if(BP.rotted)
-			. += "rotted"
-		if(BP.skeletonized)
-			. += "skeletonized"
-		for(var/datum/bodypart_feature/feature as anything in BP.bodypart_features)
-			. += feature.get_cache_key(BP)
-		for(var/marking_name in BP.markings)
-			. += "mark[marking_name]-[BP.markings[marking_name]]"
-		for(var/marking_name in BP.aux_markings)
-			. += "auxmark[marking_name]-[BP.aux_markings[marking_name]]"
-
-	for(var/obj/item/organ/organ as anything in visible_organs)
-		. += organ.get_cache_key()
-	. += "[obscured_flags]"
-	if(HAS_TRAIT(src, TRAIT_HUSK))
-		. += "husk"
-	return jointext(., "-")
-
-/mob/living/carbon/human/load_limb_from_cache()
-	..()
-	update_hair()
-
-
-
-/mob/living/carbon/human/proc/update_observer_view(obj/item/I, inventory)
-	if(observers && observers.len)
-		for(var/M in observers)
-			var/mob/dead/observe = M
-			if(observe.client && observe.client.eye == src)
-				if(observe.hud_used)
-					if(inventory && !observe.hud_used.inventory_shown)
-						continue
-					observe.client.screen += I
-			else
-				observers -= observe
-				if(!observers.len)
-					observers = null
-					break
-
-/mob/living/carbon/human/update_body_parts(redraw = FALSE)
-	var/datum/component/ooze_color_shift/color_shift = GetComponent(/datum/component/ooze_color_shift)
-	if(color_shift?.shifting)
-		color_shift.update_shift_colors()
-		var/datum/component/amorphous_landing/landing = GetComponent(/datum/component/amorphous_landing)
-		if(landing?.is_landing)
-			return
-	//CHECK FOR UPDATE
-	var/oldkey = icon_render_key
-	icon_render_key = generate_icon_render_key()
-	if(oldkey == icon_render_key && !redraw)
-		return
-
-	if(color_shift?.shifting)
-		color_shift.clear_visuals()
-		redraw = TRUE
-	remove_overlay(BODYPARTS_LAYER)
-
-	for(var/obj/item/bodypart/BP as anything in bodyparts)
-		BP.update_limb()
-
-	//LOAD ICONS
-	if(!redraw)
-		if(limb_icon_cache[icon_render_key])
-			load_limb_from_cache()
-			return
-
-	//GENERATE NEW LIMBS
-	var/list/new_limbs = list()
-	var/hiden = FALSE //used to tell if we should hide boobs, basically
-	for(var/obj/item/bodypart/BP as anything in bodyparts)
-		if(BP.name == BODY_ZONE_CHEST)
-			if(wear_armor)
-				var/obj/item/I = wear_armor
-				if(I.flags_inv & HIDEBOOB)
-					hiden = TRUE
-			if(wear_shirt)
-				var/obj/item/I = wear_shirt
-				if(I.flags_inv & HIDEBOOB)
-					hiden = TRUE
-			if(cloak)
-				var/obj/item/I = cloak
-				if(I.flags_inv & HIDEBOOB)
-					hiden = TRUE
-			new_limbs += BP.get_limb_icon(hideaux = hiden)
-		else
-			new_limbs += BP.get_limb_icon()
-
-	if(isooze(src))
-		for(var/image/limb_alpha in new_limbs)
-			limb_alpha.alpha = 180
-
-	if(length(new_limbs))
-		overlays_standing[BODYPARTS_LAYER] = new_limbs
-		if(!color_shift?.shifting)
-			limb_icon_cache[icon_render_key] = new_limbs
-
-	apply_overlay(BODYPARTS_LAYER)
-	update_damage_overlays()
-
-/// The body build this character is rendering on (a BODY_BUILD_* value), or null if their species offers no
-/// builds and is drawn on its own limbs_icon_m/limbs_icon_f. Falls back to the species' default build whenever
-/// features["body_build"] is missing or names a build this species doesn't offer, so mobs that never went
-/// through character creation — NPCs, spawned humans, old savefiles — render on their species' native shape.
-/mob/living/carbon/proc/get_body_build()
-	var/datum/species/S = dna?.species
-	if(!S || !length(S.allowed_body_builds))
-		return null
-	var/build = dna.features?["body_build"]
-	if(S.is_body_build_valid(build, gender))
-		return build
-	return S.get_default_body_build(gender)
-
-/// Pixel nudge for a body marking on the given zone, from this character's build. Zero when the build lists no
-/// entry for that zone, or when the character is on no build at all.
-/mob/living/carbon/proc/get_marking_offset(zone)
-	var/datum/body_build/build = GLOB.body_builds[get_body_build()]
-	return build ? (build.marking_offsets?[zone] || 0) : 0
-
-/// Whether worn clothing should use its bulky (masculine) cut rather than its slim (feminine) one. The build
-/// decides it outright where a species offers builds — that's what separates the two silhouettes, and it's why
-/// a slim male wears the feminine cut exactly as elves always have. Species without builds fall back to
-/// use_f/use_m, which force one cut species-wide, and otherwise to plain gender.
-/mob/living/carbon/proc/is_bulky_body()
-	var/datum/body_build/build = GLOB.body_builds[get_body_build()]
-	if(build)
-		return build.bulky_cut
-	if(!dna?.species)
-		return (gender == MALE)
-	if(dna.species.use_f)
-		return FALSE
-	if(dna.species.use_m)
-		return TRUE
-	return (gender == MALE)
-
-/// Whether OFFSET_X (rather than OFFSET_X_F) should be used for pixel adjustments on worn clothing, held items,
-/// and body accessories (hair, horns, etc). This is a different question from is_bulky_body(): the offset keys
-/// track the body's own proportions, so they follow gender and never use_f/use_m — a male elf reads the
-/// masculine keys despite wearing feminine-cut clothes. The bulky build is the one exception, since its female
-/// body is pixel-identical to its male one and so shares the masculine keys.
-/mob/living/carbon/proc/is_bulky_offset()
-	var/datum/body_build/build = GLOB.body_builds[get_body_build()]
-	if(build?.bulky_cut)
-		return TRUE
-	return (gender == MALE)
-
-/// The offset table to read OFFSET_X/OFFSET_X_F pixel adjustments from. Offsets belong to the silhouette being
-/// drawn rather than to the species, so a character on a build reads that build's shared table and lines up
-/// with everyone else wearing the same body. Only species offering no builds fall back to their own
-/// offset_features.
-/// Shifts `appearance` by this character's pixel offset for one slot, reading the offset table once. Picks
-/// between the masculine and feminine key to match the body being drawn (see is_bulky_offset); pass a single
-/// key when the caller has already resolved which one applies. A no-op when the table has no entry for it.
-/mob/living/carbon/human/proc/apply_offset(mutable_appearance/appearance, masc_key, fem_key)
-	var/key = masc_key
-	if(fem_key && !is_bulky_offset())
-		key = fem_key
-	var/list/offset = get_offset_features()[key]
-	if(!offset)
-		return
-	appearance.pixel_x += offset[1]
-	appearance.pixel_y += offset[2]
-
-/mob/living/carbon/human/proc/get_offset_features()
-	var/datum/body_build/build = GLOB.body_builds[get_body_build()]
-	return build ? build.offset_features : dna.species.offset_features
-
-/mob/living/carbon/proc/has_boobed_overlay()
-	var/obj/item/organ/breasts/boobs = getorganslot(ORGAN_SLOT_BREASTS)
-	if(!boobs)
-		return FALSE
-	if(boobs.breast_size == 0)
-		return FALSE
-	return TRUE
+/mob/living/carbon/proc/get_limbloss_index(limbr, limbl)
+	var/jazz = 1
+	for(var/obj/item/bodypart/affecting as anything in bodyparts)
+		if(affecting.body_part == limbr)
+			jazz += 1
+		if(affecting.body_part == limbl)
+			jazz += 2
+	return jazz
