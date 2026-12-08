@@ -237,7 +237,7 @@ SUBSYSTEM_DEF(questpool)
 
 /datum/controller/subsystem/questpool/proc/regen_notorious_targets()
 	for(var/datum/threat_region/TR as anything in SSregionthreat.threat_regions)
-		var/needed = QUEST_NOTORIOUS_TARGET_PER_REGION - count_notorious_quests_in(TR.region_name)
+		var/needed = TR.notorious_target - count_notorious_quests_in(TR.region_name)
 		for(var/i in 1 to needed)
 			var/type = pick_pool_type_for(TR, QUEST_POOL_NOTORIOUS)
 			if(!type || !generate_one(type, TR))

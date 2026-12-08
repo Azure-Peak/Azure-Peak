@@ -114,7 +114,6 @@
 
 // NOTORIOUS pool - We don't want them to compete with regular quests or their landmarks.
 #define QUEST_POOL_WEIGHT_NOTORIOUS_BOUNTY 100
-#define QUEST_NOTORIOUS_TARGET_PER_REGION 1
 
 #define QUEST_POOL_UNDERSTOCK_WEIGHT_MULT 10
 

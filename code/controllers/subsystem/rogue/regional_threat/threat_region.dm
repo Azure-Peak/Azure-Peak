@@ -18,11 +18,12 @@
 	var/ambush_budget_pct = AMBUSH_BUDGET_PCT_REGULAR
 	var/kill_target_floor = 2
 	var/evergreen_target = 0
+	var/notorious_target = 0
 	// Mammons the region have stolen, for recovery
 	var/banditry_hoard = 0
 	var/datum/weakref/active_hoard_recovery_ref
 
-/datum/threat_region/New(_region_name, _latent_ambush, _min_ambush, _max_ambush, _fixed_ambush, _lowpop_tick, _highpop_tick, _ambush_budget_pct = AMBUSH_BUDGET_PCT_REGULAR, _faction_weights, _tp_budget_multiplier = 1.0, _kill_target_floor = 2, _evergreen_target = 0, _delivery_reward_multiplier = 1.0, _payout_multiplier = 1.0, _blockade_travel_fee = 0)
+/datum/threat_region/New(_region_name, _latent_ambush, _min_ambush, _max_ambush, _fixed_ambush, _lowpop_tick, _highpop_tick, _ambush_budget_pct = AMBUSH_BUDGET_PCT_REGULAR, _faction_weights, _tp_budget_multiplier = 1.0, _kill_target_floor = 2, _evergreen_target = 0, _notorious_target = 0, _delivery_reward_multiplier = 1.0, _payout_multiplier = 1.0, _blockade_travel_fee = 0)
 	region_name = _region_name
 	latent_ambush = _latent_ambush
 	min_ambush = _min_ambush
@@ -39,6 +40,7 @@
 	ambush_budget_pct = _ambush_budget_pct
 	kill_target_floor = _kill_target_floor
 	evergreen_target = _evergreen_target
+	notorious_target = _notorious_target
 
 /datum/threat_region/proc/has_active_blockade()
 	for(var/datum/blockade/B as anything in GLOB.active_blockades)
