@@ -571,6 +571,7 @@ const PurgeCallStrip = (props: {
   if (!data.can_ask_purge) return null;
   const cost = data.purge_cost || 0;
   const cooldown = data.purge_cooldown_remaining || 0;
+  const [pveOnly, setPveOnly] = useState(false);
   const blockReason = !data.has_account
     ? 'No bank account. Register with a Meister first.'
     : cooldown > 0
@@ -611,10 +612,17 @@ const PurgeCallStrip = (props: {
         <Button
           disabled={!!blockReason}
           tooltip={blockReason}
-          onClick={() => act('request_purge')}
+          onClick={() => act('request_purge', { pve_only: pveOnly ? 1 : 0 })}
         >
           Ask for a Purge
         </Button>
+        <Button.Checkbox
+          checked={pveOnly}
+          tooltip="Ghosts are not offered the heretics."
+          onClick={() => setPveOnly(!pveOnly)}
+        >
+          PVE only
+        </Button.Checkbox>
       </div>
     </div>
   );

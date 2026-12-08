@@ -39,6 +39,7 @@
 	var/blood_marques_npc = 0
 	var/blood_marques_played = 0
 	var/takeover_bonus_mult = 1
+	var/offers_takeover = TRUE
 	var/hunt_tick_id
 	var/party_down_since = 0
 	var/gang_settled = FALSE
@@ -467,12 +468,15 @@
 		else if(combatant.combatant_name != boss_name)
 			others += name_with_class(combatant.combatant_name, outlaw)
 		else
-			leader = name_with_class(leader, outlaw)
+			others.Insert(1, name_with_class(leader, outlaw))
 	. = "Would you like to join as the [target_title], [leader], who is being hunted by [describe_hunters()]?"
+	var/list/roster = list()
 	if(length(others))
-		. += " Other [quarry_noun]s include: [english_list(others)]."
+		roster += "[capitalize(quarry_noun)]s: [others.Join(", ")]"
 	if(length(lieutenants))
-		. += " Their lieutenants include: [english_list(lieutenants)]."
+		roster += "Lieutenants: [lieutenants.Join(", ")]"
+	if(length(roster))
+		. += "<br><span style='font-size:0.65em'>[roster.Join("<br>")]</span>"
 
 /datum/quest/kill/notorious_bounty/proc/name_with_class(shown_name, mob/living/outlaw)
 	var/datum/npc_archetype/archetype = get_npc_part(outlaw.npc_archetype)
@@ -494,7 +498,7 @@
 	if(takeover_polled || complete || failed)
 		return
 	takeover_polled = TRUE
-	var/list/candidates = pollGhostCandidates(get_takeover_question(), ROLE_NOTORIOUS_BOUNTY, null, null, NOTORIOUS_BOUNTY_POLL_TIME, POLL_IGNORE_NOTORIOUS_BOUNTY, poll_width = NOTORIOUS_BOUNTY_POLL_WIDTH, poll_height = NOTORIOUS_BOUNTY_POLL_HEIGHT)
+	var/list/candidates = !offers_takeover ? list() : pollGhostCandidates(get_takeover_question(), ROLE_NOTORIOUS_BOUNTY, null, null, NOTORIOUS_BOUNTY_POLL_TIME, POLL_IGNORE_NOTORIOUS_BOUNTY, poll_width = NOTORIOUS_BOUNTY_POLL_WIDTH, poll_height = NOTORIOUS_BOUNTY_POLL_HEIGHT)
 	if(complete || failed)
 		return
 	takeover_resolved = TRUE
@@ -523,7 +527,8 @@
 	spawn_reinforcements(unfilled)
 	spawn_lieutenant_goons(unfilled_lieutenants)
 	quest_scroll?.update_quest_text()
-	notify_spectators()
+	if(offers_takeover)
+		notify_spectators()
 
 /datum/quest/kill/notorious_bounty/proc/hand_over_boss(datum/component/notorious_combatant/combatant, mob/dead/chosen)
 	var/mob/living/outlaw = combatant.parent

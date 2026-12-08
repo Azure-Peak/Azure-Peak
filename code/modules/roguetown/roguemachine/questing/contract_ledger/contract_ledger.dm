@@ -369,7 +369,7 @@ GLOBAL_LIST_INIT(contract_issuer_roles, list(
 		if(TR.allows_quest_type(QUEST_PURGE))
 			. += TR.region_name
 
-/obj/structure/roguemachine/contractledger/proc/request_purge(mob/living/carbon/human/user)
+/obj/structure/roguemachine/contractledger/proc/request_purge(mob/living/carbon/human/user, pve_only = FALSE)
 	if(!ishuman(user) || !HAS_TRAIT(user, TRAIT_INQUISITION))
 		return
 	if(world.time < SSquestpool.purge_ready_at && !SSquestpool.debug_mode)
@@ -389,17 +389,18 @@ GLOBAL_LIST_INIT(contract_issuer_roles, list(
 	if(!SStreasury.burn(account, PURGE_POSTING_COST, "Purge ([TR.region_name])", LEDGER_CITIZEN_CONTRACT_PAID))
 		to_chat(user, span_warning("The cost could not be taken from your account."))
 		return
-	var/datum/quest/Q = SSquestpool.issue_player_quest(QUEST_PURGE, QUEST_SOURCE_INQUISITION, TR, null, TRUE, user)
+	var/datum/quest/kill/notorious_bounty/purge/Q = SSquestpool.issue_player_quest(QUEST_PURGE, QUEST_SOURCE_INQUISITION, TR, null, TRUE, user)
 	if(!Q)
 		SStreasury.mint(account, PURGE_POSTING_COST, "Purge refund (issue failure)", null, LEDGER_CITIZEN_CONTRACT_PAID)
 		to_chat(user, span_warning("No heretic can be found in [TR.region_name] right now. Your mammon is returned."))
 		return
 	Q.issuer_may_claim = TRUE
+	Q.offers_takeover = !pve_only
 	Q.add_funding(account, PURGE_POSTING_COST)
 	SSquestpool.purge_ready_at = world.time + PURGE_COOLDOWN
 	playsound(src, 'sound/items/inqslip_sealed.ogg', 50, TRUE, -1)
 	to_chat(user, span_notice("A heretic is found in [TR.region_name]."))
-	SSquestpool.log_event("purge_request", "[user.real_name] asked for a Purge in [TR.region_name] (cost [PURGE_POSTING_COST])")
+	SSquestpool.log_event("purge_request", "[user.real_name] asked for a [pve_only ? "PVE only " : ""]Purge in [TR.region_name] (cost [PURGE_POSTING_COST])")
 
 /obj/structure/roguemachine/contractledger/proc/build_pool_listing(mob/living/user)
 	var/list/listing = list()
@@ -575,7 +576,7 @@ GLOBAL_LIST_INIT(contract_issuer_roles, list(
 			request_hoard_recovery(user, params["region"])
 			return TRUE
 		if("request_purge")
-			request_purge(user)
+			request_purge(user, !!text2num("[params["pve_only"]]"))
 			return TRUE
 		if("cancel_issued")
 			cancel_issued_from_tgui(user, params["ref"])
