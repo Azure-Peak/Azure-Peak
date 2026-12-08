@@ -227,7 +227,7 @@
 	if(istype(task, /datum/livestock_task/reproduce))
 		return "[profile.young_per_birth] [names_of(young, " or ")]"
 	if(istype(task, /datum/livestock_task/produce))
-		return "[profile.produce_amount] [display_name(profile.produce_output)]"
+		return "[profile.task_amount(task.type)] [display_name(profile.task_output(task.type))]"
 	if(istype(task, /datum/livestock_task/fatten))
 		return counted_names(profile.fattened_butcher_bonus)
 	if(istype(task, /datum/livestock_task/grow))
@@ -344,7 +344,7 @@
 
 /datum/book_entry/husbandry/animal/beespider
 	name = "Beespiders"
-	description = "Beespider are hard to acquire, but like swine are omnivore and can eat worms or dead bodies. Both male and female beespiders produce honey, making them useful for turning waste into useful produce."
+	description = "Beespider are hard to acquire, but like swine are omnivore and can eat worms or dead bodies. Both male and female beespiders produce honey and silk, making them useful for turning waste into useful produce."
 	book_priority = 74
 	females = list(/mob/living/simple_animal/hostile/retaliate/rogue/spider/tame)
 	males = list(/mob/living/simple_animal/hostile/retaliate/rogue/spider/tame/male)

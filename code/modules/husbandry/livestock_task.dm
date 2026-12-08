@@ -206,7 +206,7 @@ GLOBAL_LIST_INIT(livestock_tasks, init_subtypes_w_path_keys(/datum/livestock_tas
 	var/full_emote_herd
 
 /datum/livestock_task/produce/is_eligible(datum/component/domestic_animal/animal)
-	var/output = animal.profile.produce_output
+	var/output = animal.task_output(src)
 	if(ispath(output, /datum/reagent))
 		return !!animal.udder
 	return ispath(output, /obj/item)
@@ -214,13 +214,13 @@ GLOBAL_LIST_INIT(livestock_tasks, init_subtypes_w_path_keys(/datum/livestock_tas
 /datum/livestock_task/produce/can_start(datum/component/domestic_animal/animal)
 	if(!is_eligible(animal))
 		return FALSE
-	if(!ispath(animal.profile.produce_output, /datum/reagent))
+	if(!ispath(animal.task_output(src), /datum/reagent))
 		return TRUE
 	return animal.udder.reagents.total_volume < animal.udder.reagents.maximum_volume
 
 /datum/livestock_task/produce/complete(datum/component/domestic_animal/animal)
-	var/output = animal.profile.produce_output
-	var/amount = animal.profile.produce_amount * animal.task_counts
+	var/output = animal.task_output(src)
+	var/amount = animal.task_amount(src) * animal.task_counts
 	if(animal.tended_by_specialist)
 		amount += animal.profile.specialist_produce_bonus * animal.task_counts
 	if(ispath(output, /datum/reagent))
@@ -251,6 +251,16 @@ GLOBAL_LIST_INIT(livestock_tasks, init_subtypes_w_path_keys(/datum/livestock_tas
 	done_emote = "secretes some honey"
 	done_emote_herd = "secrete some honey"
 	menu_item = /obj/item/reagent_containers/food/snacks/rogue/honey/spider
+
+/datum/livestock_task/produce/silk
+	name = "Silk"
+	label_color = "#e8e8f0"
+	active_text = "set to spin silk"
+	active_text_herd = "set to spin silk"
+	doing_text = "spinning silk"
+	done_emote = "spins some silk"
+	done_emote_herd = "spin some silk"
+	menu_item = /obj/item/natural/silk
 
 /datum/livestock_task/produce/shear
 	name = "Shear"

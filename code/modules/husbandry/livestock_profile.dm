@@ -28,6 +28,14 @@ GLOBAL_LIST_INIT(livestock_profiles, init_subtypes_w_path_keys(/datum/livestock_
 	if(!population_type)
 		population_type = type
 
+/datum/livestock_profile/proc/task_output(task_type)
+	var/list/entry = tasks[task_type]
+	return length(entry) >= LIVESTOCK_TASK_OUTPUT ? entry[LIVESTOCK_TASK_OUTPUT] : produce_output
+
+/datum/livestock_profile/proc/task_amount(task_type)
+	var/list/entry = tasks[task_type]
+	return length(entry) >= LIVESTOCK_TASK_AMOUNT ? entry[LIVESTOCK_TASK_AMOUNT] : produce_amount
+
 /datum/livestock_profile/cattle
 	max_food_unit = CATTLE_MAX_FOOD_UNIT
 	population_type = /datum/livestock_profile/cattle
@@ -186,11 +194,10 @@ GLOBAL_LIST_INIT(livestock_profiles, init_subtypes_w_path_keys(/datum/livestock_
 	tasks = list(
 		/datum/livestock_task/grow = list(BEESPIDER_GROW_FOOD, BEESPIDER_GROW_TIME),
 		/datum/livestock_task/reproduce = list(BEESPIDER_REPRODUCE_FOOD, BEESPIDER_REPRODUCE_TIME),
-		/datum/livestock_task/produce/honey = list(BEESPIDER_HONEY_FOOD, BEESPIDER_HONEY_TIME),
+		/datum/livestock_task/produce/honey = list(BEESPIDER_HONEY_FOOD, BEESPIDER_HONEY_TIME, /obj/item/reagent_containers/food/snacks/rogue/honey/spider, BEESPIDER_HONEY_PER_PRODUCE),
+		/datum/livestock_task/produce/silk = list(BEESPIDER_SILK_FOOD, BEESPIDER_SILK_TIME, /obj/item/natural/silk, BEESPIDER_SILK_PER_PRODUCE),
 		/datum/livestock_task/idle = list(BEESPIDER_IDLE_FOOD, BEESPIDER_IDLE_TIME),
 	)
-	produce_output = /obj/item/reagent_containers/food/snacks/rogue/honey/spider
-	produce_amount = BEESPIDER_HONEY_PER_PRODUCE
 
 /datum/livestock_profile/fox
 	specialist_trait = TRAIT_FURRIER

@@ -586,6 +586,12 @@ GLOBAL_VAR_INIT(branded_livestock_herds, 0)
 /datum/component/domestic_animal/proc/task_time(datum/livestock_task/task)
 	return tasks[task.type][LIVESTOCK_TASK_TIME]
 
+/datum/component/domestic_animal/proc/task_output(datum/livestock_task/task)
+	return profile.task_output(task.type)
+
+/datum/component/domestic_animal/proc/task_amount(datum/livestock_task/task)
+	return profile.task_amount(task.type)
+
 /datum/component/domestic_animal/proc/on_life(datum/source, seconds, times_fired)
 	SIGNAL_HANDLER
 	var/mob/living/simple_animal/pawn = parent
