@@ -137,25 +137,22 @@
 	else
 		if(cloak)
 			cloak.add_blood_DNA(blood_dna)
-			update_inv_cloak()
 		else if(wear_armor)
 			wear_armor.add_blood_DNA(blood_dna)
-			update_inv_armor()
 		else if(wear_shirt)
 			wear_shirt.add_blood_DNA(blood_dna)
-			update_inv_shirt()
 		else if(wear_pants)
 			wear_pants.add_blood_DNA(blood_dna)
-			update_inv_pants()
 	if(!from_splatter)
 		if(gloves)
 			var/obj/item/clothing/gloves/G = gloves
 			G.add_blood_DNA(blood_dna)
-			update_inv_gloves()
 		else if(length(blood_dna))
 			AddComponent(/datum/component/forensics, null, null, blood_dna)
+			var/clean = !bloody_hands
 			bloody_hands = rand(2, 4)
-	update_inv_gloves()	//handles bloody hands overlays and updating
+			if(clean)
+				update_inv_gloves()
 	return TRUE
 
 /atom/proc/transfer_fingerprints_to(atom/A)

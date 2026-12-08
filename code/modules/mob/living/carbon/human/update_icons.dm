@@ -293,12 +293,18 @@ There are several things that need to be remembered:
 			used_offset = BP.offset_f
 
 		for(var/mutable_appearance/M in damage_overlays)
+			if(!icon_exists(M.icon, M.icon_state))
+				continue
 			apply_offset(M, used_offset)
 			limb_overlaysa += M
 		for(var/mutable_appearance/M in legdam_overlays)
+			if(!icon_exists(M.icon, M.icon_state))
+				continue
 			apply_offset(M, used_offset)
 			limb_overlaysb += M
 		for(var/mutable_appearance/M in armdam_overlays)
+			if(!icon_exists(M.icon, M.icon_state))
+				continue
 			apply_offset(M, used_offset)
 			limb_overlaysc += M
 
@@ -486,15 +492,9 @@ There are several things that need to be remembered:
 			if(!is_bulky_body())
 				hand_state += "_f"
 
-		var/tint = bloody_hands_color || BLOOD_COLOR_RED
-		var/static/list/bloody_hands_cache = list()
-		var/cache_key = "[hand_state]-[tint]"
-		var/icon/tinted_icon = bloody_hands_cache[cache_key]
-		if(!tinted_icon)
-			tinted_icon = icon('icons/effects/blood.dmi', hand_state)
-			tinted_icon.Blend(tint, ICON_MULTIPLY)
-			bloody_hands_cache[cache_key] = fcopy_rsc(tinted_icon)
-		overlays_standing[GLOVESLEEVE_LAYER] = mutable_appearance(tinted_icon, -GLOVES_LAYER)
+		var/mutable_appearance/hands = mutable_appearance('icons/effects/blood.dmi', hand_state)
+		hands.color = bloody_hands_color || BLOOD_COLOR_RED
+		overlays_standing[GLOVESLEEVE_LAYER] = hands
 
 	if(gloves)
 		gloves.screen_loc = rogueui_gloves
@@ -1545,52 +1545,38 @@ generate/load female uniform sprites matching all previously decided variables
 	var/detail_state = get_detail_state(t_state)
 
 	if(get_detail_tag())
-		var/mutable_appearance/pic = mutable_appearance(icon(file2use, "[detail_state][get_detail_tag()]"), -layer2use)
+		var/mutable_appearance/pic = mutable_appearance(file2use, "[detail_state][get_detail_tag()]")
 		pic.appearance_flags = RESET_COLOR
 		if(get_detail_color())
 			pic.color = get_detail_color()
 		standing.overlays.Add(pic)
 		if(!isinhands && boobed_overlay && boobed_detail && boobed)
-			pic = mutable_appearance(icon(file2use, "[detail_state]_boob[get_detail_tag()]"), -layer2use)
+			pic = mutable_appearance(file2use, "[detail_state]_boob[get_detail_tag()]")
 			pic.appearance_flags = RESET_COLOR
 			if(get_detail_color())
 				pic.color = get_detail_color()
 			standing.overlays.Add(pic)
 
 	if(get_altdetail_tag())
-		var/mutable_appearance/pic = mutable_appearance(icon(file2use, "[detail_state][get_altdetail_tag()]"), -layer2use)
+		var/mutable_appearance/pic = mutable_appearance(file2use, "[detail_state][get_altdetail_tag()]")
 		pic.appearance_flags = RESET_COLOR
 		if(get_altdetail_color())
 			pic.color = get_altdetail_color()
 		standing.overlays.Add(pic)
 		if(!isinhands && boobed_overlay && boobed_detail && boobed)
-			pic = mutable_appearance(icon(file2use, "[detail_state]_boob[get_altdetail_tag()]"), -layer2use)
+			pic = mutable_appearance(file2use, "[detail_state]_boob[get_altdetail_tag()]")
 			pic.appearance_flags = RESET_COLOR
 			if(get_altdetail_color())
 				pic.color = get_altdetail_color()
 			standing.overlays.Add(pic)
 
 	var/datum/component/decal/blood/item_blood = GetComponent(/datum/component/decal/blood)
+	var/mutable_appearance/bloodpic
 	if(!isinhands && (HAS_BLOOD_DNA(src) || item_blood))
-		var/index = "[t_state][sleeveindex]"
 		var/mob/living/carbon/human/wearer = loc
-		var/blood_color = item_blood?.blood_color || (ishuman(wearer) ? wearer.get_blood_color() : "#C80000")
-		var/static/list/bloody_onmob = list()
-		var/cache_key = "[index][(boobed_overlay) ? "_boob" : ""]-[blood_color]"
-		var/icon/clothing_icon = bloody_onmob[cache_key]
-		if(!clothing_icon)
-			if(sleeved && sleeveindex < 4) //cut out sleeves from north/south sprites
-				clothing_icon = icon(GLOB.dismembered_clothing_icons[index])
-			else
-				clothing_icon = icon(file2use, t_state)
-			if(boobed_overlay && boobed)
-				clothing_icon.Blend(icon(file2use, "[t_state]_boob"), ICON_OVERLAY)
-			clothing_icon.Blend("#fff", ICON_ADD)			//fills the icon_state with white (except where it's transparent)
-			clothing_icon.Blend(icon(bloody_icon, bloody_icon_state), ICON_MULTIPLY) //adds blood and the remaining white areas become transparant
-			clothing_icon.Blend(blood_color, ICON_MULTIPLY) //tint the white blood mask to the source colour
-			bloody_onmob[cache_key] = fcopy_rsc(clothing_icon)
-		var/mutable_appearance/pic = mutable_appearance(clothing_icon, -layer2use)
-		standing.overlays.Add(pic)
+		bloodpic = mutable_appearance(bloody_icon, bloody_icon_state)
+		bloodpic.color = item_blood?.blood_color || (ishuman(wearer) ? wearer.get_blood_color() : "#C80000")
+		bloodpic.blend_mode = BLEND_INSET_OVERLAY
 
 	standing = center_image(standing, isinhands ? inhand_x_dimension : worn_x_dimension, isinhands ? inhand_y_dimension : worn_y_dimension)
 
@@ -1611,6 +1597,22 @@ generate/load female uniform sprites matching all previously decided variables
 
 	if(istype(clip_mask)) //For taur bodies/tails clipping off parts of uniforms and suits.
 		standing.filters += filter(type = "alpha", icon = clip_mask)
+
+	if(bloodpic)
+		if(istext(color))
+			var/list/b = rgb2num(bloodpic.color)
+			var/list/c = rgb2num(color)
+			bloodpic.color = rgb(b[1] * c[1] / 255, b[2] * c[2] / 255, b[3] * c[3] / 255)
+		var/mutable_appearance/wrap = new
+		wrap.layer = standing.layer
+		wrap.pixel_x = standing.pixel_x
+		wrap.pixel_y = standing.pixel_y
+		wrap.appearance_flags = KEEP_TOGETHER
+		standing.pixel_x = 0
+		standing.pixel_y = 0
+		wrap.overlays += standing
+		wrap.overlays += bloodpic
+		standing = wrap
 
 	return standing
 
@@ -1659,8 +1661,6 @@ generate/load female uniform sprites matching all previously decided variables
 	if(dna.species.custom_clothes)
 		racecustom = dna.species.clothes_id
 	var/index = "[I.icon_state][(!is_bulky_body()) ? "_f" : ""][racecustom ? "_[racecustom]" : ""]"
-	var/static/list/bloody_r = list()
-	var/static/list/bloody_l = list()
 	if(I.nodismemsleeves && sleeveindex) //armor pauldrons that show up above arms but don't get dismembered
 		sleeveindex = 4
 
@@ -1684,58 +1684,60 @@ generate/load female uniform sprites matching all previously decided variables
 		if(!sleeveindex)
 			if(rightused)
 				used = "xr_[index]"
+		var/list/parts = list()
 		var/mutable_appearance/r_sleeve = mutable_appearance(I.sleeved, used, layer=-layer2use)
 		r_sleeve.color = I.color
 		r_sleeve.alpha = I.alpha
-		sleeves += r_sleeve
+		parts += r_sleeve
 
 		if(I.get_detail_tag() && I.sleeved_detail)
-			var/mutable_appearance/pic = mutable_appearance(icon(I.sleeved, "[used][I.get_detail_tag()]"), layer=-layer2use)
+			var/mutable_appearance/pic = mutable_appearance(I.sleeved, "[used][I.get_detail_tag()]", layer=-layer2use)
 //			pic.appearance_flags = RESET_COLOR
 			if(I.get_detail_color())
 				pic.color = I.get_detail_color()
-			sleeves += pic
+			parts += pic
 
 		if(has_blood)
-			var/cache_key = "[used]-[blood_color]"
-			var/icon/blood_overlay = bloody_r[cache_key]
-			if(!blood_overlay)
-				blood_overlay = icon(I.sleeved, used)
-				blood_overlay.Blend("#fff", ICON_ADD)			//fills the icon_state with white (except where it's transparent)
-				blood_overlay.Blend(icon(I.bloody_icon, I.bloody_icon_state), ICON_MULTIPLY) //adds blood and the remaining white areas become transparant
-				blood_overlay.Blend(blood_color, ICON_MULTIPLY) //tint the white blood mask to the source colour
-				bloody_r[cache_key] = fcopy_rsc(blood_overlay)
-			var/mutable_appearance/pic = mutable_appearance(blood_overlay, layer=-layer2use)
-			sleeves += pic
+			var/mutable_appearance/pic = mutable_appearance(I.bloody_icon, I.bloody_icon_state)
+			pic.color = blood_color
+			pic.blend_mode = BLEND_INSET_OVERLAY
+			parts += pic
+			var/mutable_appearance/wrap = new
+			wrap.layer = -layer2use
+			wrap.appearance_flags = KEEP_TOGETHER
+			wrap.overlays = parts
+			parts = list(wrap)
+		sleeves += parts
 
 	if(sleeveindex == 3 || sleeveindex == 4 || !sleeveindex)
 		var/used = "l_[index]"
 		if(!sleeveindex)
 			if(leftused)
 				used = "xl_[index]"
+		var/list/parts = list()
 		var/mutable_appearance/l_sleeve = mutable_appearance(I.sleeved, used, layer=-layer2use)
 		l_sleeve.color = I.color
 		l_sleeve.alpha = I.alpha
-		sleeves += l_sleeve
+		parts += l_sleeve
 
 		if(I.get_detail_tag() && I.sleeved_detail)
-			var/mutable_appearance/pic = mutable_appearance(icon(I.sleeved, "[used][I.get_detail_tag()]"), layer=-layer2use)
+			var/mutable_appearance/pic = mutable_appearance(I.sleeved, "[used][I.get_detail_tag()]", layer=-layer2use)
 //			pic.appearance_flags = RESET_COLOR
 			if(I.get_detail_color())
 				pic.color = I.get_detail_color()
-			sleeves += pic
+			parts += pic
 
 		if(has_blood)
-			var/cache_key = "[used]-[blood_color]"
-			var/icon/blood_overlay = bloody_l[cache_key]
-			if(!blood_overlay)
-				blood_overlay = icon(I.sleeved, used)
-				blood_overlay.Blend("#fff", ICON_ADD)			//fills the icon_state with white (except where it's transparent)
-				blood_overlay.Blend(icon(I.bloody_icon, I.bloody_icon_state), ICON_MULTIPLY) //adds blood and the remaining white areas become transparant
-				blood_overlay.Blend(blood_color, ICON_MULTIPLY) //tint the white blood mask to the source colour
-				bloody_l[cache_key] = fcopy_rsc(blood_overlay)
-			var/mutable_appearance/pic = mutable_appearance(blood_overlay, layer=-layer2use)
-			sleeves += pic
+			var/mutable_appearance/pic = mutable_appearance(I.bloody_icon, I.bloody_icon_state)
+			pic.color = blood_color
+			pic.blend_mode = BLEND_INSET_OVERLAY
+			parts += pic
+			var/mutable_appearance/wrap = new
+			wrap.layer = -layer2use
+			wrap.appearance_flags = KEEP_TOGETHER
+			wrap.overlays = parts
+			parts = list(wrap)
+		sleeves += parts
 
 	return sleeves
 
