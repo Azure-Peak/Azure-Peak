@@ -14,6 +14,7 @@ type Member = {
 type OutgoingInvite = {
   name: string;
   expires_at: number;
+  ref: string;
 };
 
 type IncomingInvite = {
@@ -257,7 +258,7 @@ const FellowshipView = () => {
             ) : (
               <Table>
                 {outgoing.map((inv) => (
-                  <Table.Row key={inv.name}>
+                  <Table.Row key={inv.ref}>
                     <Table.Cell>
                       {inv.name}
                       <span style={{ opacity: 0.6 }}>
@@ -269,7 +270,7 @@ const FellowshipView = () => {
                     <Table.Cell collapsing>
                       <Button
                         icon="times"
-                        onClick={() => act('rescind', { name: inv.name })}
+                        onClick={() => act('rescind', { ref: inv.ref })}
                       >
                         Rescind
                       </Button>
