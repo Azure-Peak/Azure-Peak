@@ -97,6 +97,7 @@
 
 #define QUEST_POOL_KILL "kill"
 #define QUEST_POOL_EVERGREEN "evergreen"
+#define QUEST_POOL_NOTORIOUS "notorious"
 
 // Relative odds of each type to generate within their own pool
 // KILL pool (Kill quests dependent on regional threats to generate)
@@ -106,11 +107,14 @@
 #define QUEST_POOL_WEIGHT_INCURSION 10
 #define QUEST_POOL_WEIGHT_BOUNTY 15
 #define QUEST_POOL_WEIGHT_RECOVERY 5
-#define QUEST_POOL_WEIGHT_NOTORIOUS_BOUNTY 5
 
 // EVERGREEN pool (Fetch quests that will always be available)
 #define QUEST_POOL_WEIGHT_RETRIEVAL 55
 #define QUEST_POOL_WEIGHT_COURIER 45
+
+// NOTORIOUS pool - We don't want them to compete with regular quests or their landmarks.
+#define QUEST_POOL_WEIGHT_NOTORIOUS_BOUNTY 100
+#define QUEST_NOTORIOUS_TARGET_PER_REGION 1
 
 #define QUEST_POOL_UNDERSTOCK_WEIGHT_MULT 10
 

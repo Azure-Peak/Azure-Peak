@@ -34,6 +34,7 @@ SUBSYSTEM_DEF(questpool)
 	refresh_pool_targets(QUEST_POOL_ROUNDSTART_MULT)
 	regen_kill_targets(total_kill_target())
 	regen_fetch_targets()
+	regen_notorious_targets()
 	stagger_roundstart_lapses()
 	RegisterSignal(SSdcs, COMSIG_GLOB_MOB_DEATH, PROC_REF(on_mob_death))
 	return ..()
@@ -73,6 +74,7 @@ SUBSYSTEM_DEF(questpool)
 	reroll_stale()
 	regen_kill_targets(round(QUEST_KILL_REGEN_PER_TICK * kill_supply_mult))
 	regen_fetch_targets()
+	regen_notorious_targets()
 
 /// Bumps the region count for Q's kind by delta. Called whenever a quest enters
 /// or leaves the pool so count_*_in stays O(1). No-op if Q has no region set.
@@ -118,7 +120,7 @@ SUBSYSTEM_DEF(questpool)
 		landmarks_by_region[landmark.region] = (landmarks_by_region[landmark.region] || 0) + 1
 
 /datum/controller/subsystem/questpool/proc/region_has_pool_room(region_name)
-	var/free = 0
+	var/free = count_notorious_quests_in(region_name)
 	for(var/obj/effect/landmark/quest_spawner/landmark as anything in GLOB.quest_landmarks_list)
 		if(QDELETED(landmark) || landmark.region != region_name)
 			continue
@@ -186,6 +188,9 @@ SUBSYSTEM_DEF(questpool)
 /datum/controller/subsystem/questpool/proc/count_evergreen_quests_in(region_name)
 	return evergreen_count_by_region[region_name] || 0
 
+/datum/controller/subsystem/questpool/proc/count_notorious_quests_in(region_name)
+	return type_count_by_region[region_name]?[QUEST_NOTORIOUS_BOUNTY] || 0
+
 /// Returns the region furthest below its kill target by fill ratio, or null if all are at target.
 /datum/controller/subsystem/questpool/proc/pick_neediest_kill_region()
 	var/lowest_ratio = 1
@@ -233,6 +238,14 @@ SUBSYSTEM_DEF(questpool)
 			if(!type)
 				break
 			generate_one(type, TR)
+
+/datum/controller/subsystem/questpool/proc/regen_notorious_targets()
+	for(var/datum/threat_region/TR as anything in SSregionthreat.threat_regions)
+		var/needed = QUEST_NOTORIOUS_TARGET_PER_REGION - count_notorious_quests_in(TR.region_name)
+		for(var/i in 1 to needed)
+			var/type = pick_pool_type_for(TR, QUEST_POOL_NOTORIOUS)
+			if(!type || !generate_one(type, TR))
+				break
 
 /datum/controller/subsystem/questpool/proc/pick_pool_type_for(datum/threat_region/TR, pool_kind)
 	var/list/weights = list()
