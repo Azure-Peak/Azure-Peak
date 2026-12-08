@@ -62,7 +62,10 @@
 	armor = /obj/item/clothing/suit/roguetown/armor/plate/cuirass/iron/goblin
 	head = /obj/item/clothing/head/roguetown/helmet/goblin
 	belt = /obj/item/storage/belt/rogue/leather
-	var/loadout = rand(1, 4)
+	beltl = /obj/item/storage/belt/rogue/pouch/bombs
+	backr = /obj/item/storage/backpack/rogue/satchel
+	backpack_contents = list(/obj/item/explosive/fused/bottle = 6)
+	var/loadout = rand(1, 3)
 	switch(loadout)
 		if(1) // mace brute
 			r_hand = /obj/item/rogueweapon/mace/steel
@@ -73,9 +76,6 @@
 		if(3) // flail and shield
 			r_hand = /obj/item/rogueweapon/flail
 			l_hand = /obj/item/rogueweapon/shield/heater
-		if(4) // bottle bomber
-			r_hand = /obj/item/rogueweapon/mace/steel
-			neck = /obj/item/storage/belt/rogue/pouch/bombs
 	H.adjust_skillrank_up_to(/datum/skill/combat/maces, SKILL_LEVEL_EXPERT, TRUE)
 	H.adjust_skillrank_up_to(/datum/skill/combat/axes, SKILL_LEVEL_EXPERT, TRUE)
 	H.adjust_skillrank_up_to(/datum/skill/combat/shields, SKILL_LEVEL_JOURNEYMAN, TRUE)
