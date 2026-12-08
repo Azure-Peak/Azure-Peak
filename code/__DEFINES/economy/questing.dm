@@ -27,6 +27,7 @@
 #define QUEST_TOWNER_VALUABLES "Valuables"
 #define QUEST_TOWNER_FISHER_CARRIAGE "Fisher Carriage"
 #define QUEST_NOTORIOUS_BOUNTY "Notorious Bounty"
+#define QUEST_PURGE "Purge"
 #define QUEST_GM_KILL "Special Hunt"
 #define QUEST_GM_RECOVERY "Special Recovery"
 
@@ -36,11 +37,12 @@
 #define QUEST_CHRONICLE_ORDER_INCURSION 4
 #define QUEST_CHRONICLE_ORDER_BOUNTY 5
 #define QUEST_CHRONICLE_ORDER_NOTORIOUS_BOUNTY 6
-#define QUEST_CHRONICLE_ORDER_RECOVERY 7
-#define QUEST_CHRONICLE_ORDER_RETRIEVAL 8
-#define QUEST_CHRONICLE_ORDER_COURIER 9
-#define QUEST_CHRONICLE_ORDER_BLOCKADE_DEFENSE 10
-#define QUEST_CHRONICLE_ORDER_HOARD_RECOVERY 11
+#define QUEST_CHRONICLE_ORDER_PURGE 7
+#define QUEST_CHRONICLE_ORDER_RECOVERY 8
+#define QUEST_CHRONICLE_ORDER_RETRIEVAL 9
+#define QUEST_CHRONICLE_ORDER_COURIER 10
+#define QUEST_CHRONICLE_ORDER_BLOCKADE_DEFENSE 11
+#define QUEST_CHRONICLE_ORDER_HOARD_RECOVERY 12
 #define QUEST_CHRONICLE_ORDER_TOWNER 20
 #define QUEST_CHRONICLE_ORDER_GM 30
 #define QUEST_CHRONICLE_ORDER_DEFAULT 100
@@ -306,7 +308,7 @@
 #define NOTORIOUS_BOUNTY_LIEUTENANT_ESCORT_CAP 3
 // Roster entries below this are only made lieutenant when the faction has nothing better.
 #define NOTORIOUS_BOUNTY_LIEUTENANT_MIN_TP THREAT_LOW
-// Roster weight is multiplied by threat points to this power when picking a lieutenant.
+// Roster weight is multiplied by threat points when picking a lieutenant so we are biased toward the dangerous one.
 #define NOTORIOUS_BOUNTY_LIEUTENANT_THREAT_BIAS 2
 #define NOTORIOUS_BOUNTY_LIEUTENANT_SKILL_CAP SKILL_LEVEL_JOURNEYMAN
 
@@ -347,12 +349,21 @@
 #define BOSS_CLASS_SCOURGE "scourge"
 #define BOSS_CLASS_LICH "lich"
 #define BOSS_CLASS_WATCHER "watcher"
+#define BOSS_CLASS_HERETIC "heretic"
+#define BOSS_CLASS_ZIZITE "zizite"
+#define BOSS_CLASS_GRAGGARITE "graggarite"
 
 #define NOTORIOUS_BOUNTY_TRIUMPH 1
 #define NOTORIOUS_BOUNTY_ENGAGE_RANGE 10
 #define NOTORIOUS_BOUNTY_ENGAGED_TICKS 3
 // Grace period between the boss dying and the player being released to a ghost.
 #define NOTORIOUS_BOUNTY_DEATH_RELEASE (5 SECONDS)
+
+// Marques HERMES pays for an INDEXER of blood drawn from a Purge heretic.
+#define PURGE_BLOOD_MARQUES_PLAYED 12
+#define PURGE_BLOOD_MARQUES_NPC 2
+#define PURGE_POSTING_COST 100
+#define PURGE_COOLDOWN (15 MINUTES)
 
 
 #define QUEST_SOURCE_POOL "pool"
@@ -361,6 +372,7 @@
 #define QUEST_SOURCE_BLOCKADE "blockade"
 #define QUEST_SOURCE_TOWNER "towner"
 #define QUEST_SOURCE_GM "gm"
+#define QUEST_SOURCE_INQUISITION "inquisition"
 
 #define QUEST_DELIVERY_DISTANCE_DIVISOR 10 // Divides the distance for reward calculation
 #define QUEST_DELIVERY_DISTANCE_BONUS 1 // Adds a bonus for longer distances

@@ -18,6 +18,9 @@ GLOBAL_LIST_INIT(boss_class_titles, list(
 	BOSS_CLASS_SCOURGE = list("%N the Scourge", "%N the Venomed", "%N of the Shadow", "Matron %N", "%N the Spiderkin"),
 	BOSS_CLASS_LICH = list("%N the Deathknight", "%N the Unsleeping", "%N the Bound", "%N the Undying"),
 	BOSS_CLASS_WATCHER = list("%N the Watcher", "%N the Watchful", "%N of the Ember", "%N the Cinder Eye"),
+	BOSS_CLASS_HERETIC = list("%N the Heretic", "%N the Apostate", "%N the Forsworn", "%N the Defiler"),
+	BOSS_CLASS_ZIZITE = list("%N the Nuanced", "%N the Exarch", "%N the Ascended", "%N the Herald"),
+	BOSS_CLASS_GRAGGARITE = list("%N the Chainbreaker", "%N the Unsubtle", "%N the Extremely Angry", "%N the Liver Eater"),
 ))
 
 /proc/get_boss_class_titles(boss_type)

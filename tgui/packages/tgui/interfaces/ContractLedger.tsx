@@ -146,6 +146,10 @@ type ActiveContract = {
   proclaimed: BooleanLike;
 };
 
+type DetailsSection = { title?: string; text: string };
+
+type LedgerDetails = { title: string; sections: DetailsSection[] };
+
 type HoardRecoveryRegion = {
   region: string;
   hoard: number;
@@ -214,6 +218,11 @@ type ContractLedgerData = {
   hoard_recovery_pledge: number;
   hoard_recovery_fellowship_min: number;
   hoard_recovery_hoard_min: number;
+  can_ask_purge?: BooleanLike;
+  purge_cooldown_remaining?: number;
+  ghost_count?: number;
+  purge_cost: number;
+  purge_details?: DetailsSection[] | null;
   scout_regions: ScoutRegion[];
   spoils_tax_rate: number;
   tax_rate: number;
@@ -236,6 +245,7 @@ const FILTER_BUTTONS = [ALL_DIFFICULTIES, STANDING_FILTER, ...DIFFICULTIES];
 type LedgerMode =
   | { kind: 'contracts' }
   | { kind: 'scouts' }
+  | { kind: 'special' }
   | { kind: 'dynamic'; role: string };
 
 type StripTab = 'contracts' | 'postings';
@@ -279,9 +289,7 @@ const difficultyPinClass = (difficulty: string) => {
 export const ContractLedger = () => {
   const { data } = useBackend<ContractLedgerData>();
   const [mode, setMode] = useState<LedgerMode>({ kind: 'contracts' });
-  const [detailsContract, setDetailsContract] = useState<Contract | null>(
-    null,
-  );
+  const [details, setDetails] = useState<LedgerDetails | null>(null);
   const [activeRegion, setActiveRegion] = useState<string>(ALL_REGIONS);  const [activeDifficulty, setActiveDifficulty] =
     useState<string>(ALL_DIFFICULTIES);
 
@@ -294,6 +302,9 @@ export const ContractLedger = () => {
   const showingDynamic = mode.kind === 'dynamic';
   const showingContracts = mode.kind === 'contracts';
   const activeDynamicRole = mode.kind === 'dynamic' ? mode.role : null;
+  const hasSpecial =
+    (data.hoard_recovery_regions || []).length > 0 ||
+    !!data.can_ask_purge;
 
   const matchesRegion = (c: Contract) =>
     activeRegion === ALL_REGIONS || c.region === activeRegion;
@@ -344,6 +355,22 @@ export const ContractLedger = () => {
             >
               Scout Reports
             </span>
+            {hasSpecial && (
+              <span>
+                <span className="ContractLedger__HeaderSep">|</span>
+                <span
+                  className={
+                    'ContractLedger__HeaderMode ContractLedger__HeaderMode--special' +
+                    (mode.kind === 'special'
+                      ? ' ContractLedger__HeaderMode--active'
+                      : '')
+                  }
+                  onClick={() => setMode({ kind: 'special' })}
+                >
+                  Special
+                </span>
+              </span>
+            )}
             {dynamicRoles.map((role) => (
               <span key={role}>
                 <span className="ContractLedger__HeaderSep">|</span>
@@ -408,11 +435,14 @@ export const ContractLedger = () => {
             </div>
           )}
 
-          {showingContracts && <HoardRecoveryCallStrip />}
-
           <div className="ContractLedger__Board">
             {mode.kind === 'scouts' ? (
               <ScoutsPanel />
+            ) : mode.kind === 'special' ? (
+              <>
+                <HoardRecoveryCallStrip />
+                <PurgeCallStrip onShowDetails={setDetails} />
+              </>
             ) : showingDynamic && activeDynamicRole ? (
               renderDynamicPanel(activeDynamicRole)
             ) : filtered.length === 0 ? (
@@ -426,7 +456,12 @@ export const ContractLedger = () => {
                   <ContractCard
                     key={c.ref}
                     contract={c}
-                    onShowDetails={setDetailsContract}
+                    onShowDetails={(shown) =>
+                      setDetails({
+                        title: shown.title,
+                        sections: shown.explanation || [],
+                      })
+                    }
                   />
                 ))}
               </div>
@@ -438,19 +473,19 @@ export const ContractLedger = () => {
             activeMax={data.active_max}
             balance={data.balance}
           />
-          {!!detailsContract?.explanation && (
+          {!!details?.sections.length && (
             <Dialog
-              title={detailsContract.title}
+              title={details.title}
               width="420px"
-              onClose={() => setDetailsContract(null)}
+              onClose={() => setDetails(null)}
             >
               <div style={{ padding: '10px 14px', fontSize: '0.95em' }}>
-                {detailsContract.explanation.map((section) => (
+                {details.sections.map((section) => (
                   <div
-                    key={section.title}
+                    key={section.text}
                     className="ContractLedger__DetailsSection"
                   >
-                    <b>{section.title}</b>
+                    {!!section.title && <b>{section.title}</b>}
                     <div>{section.text}</div>
                   </div>
                 ))}
@@ -525,6 +560,62 @@ const HoardRecoveryCallStrip = () => {
           )}
         </div>
       ))}
+    </div>
+  );
+};
+
+const PurgeCallStrip = (props: {
+  onShowDetails: (details: LedgerDetails) => void;
+}) => {
+  const { act, data } = useBackend<ContractLedgerData>();
+  if (!data.can_ask_purge) return null;
+  const cost = data.purge_cost || 0;
+  const cooldown = data.purge_cooldown_remaining || 0;
+  const blockReason = !data.has_account
+    ? 'No bank account. Register with a Meister first.'
+    : cooldown > 0
+      ? `Another Purge can be prepared in ${Math.ceil(cooldown / 60)}m.`
+      : data.balance < cost
+        ? `You need ${cost} mammon in your account.`
+        : undefined;
+  return (
+    <div
+      style={{
+        margin: '0 8px 4px 8px',
+        padding: '5px 10px',
+        border: '1px solid #6b4a2a',
+        background: 'rgba(120, 60, 30, 0.12)',
+        fontSize: '0.95em',
+      }}
+    >
+      <div style={{ fontWeight: 'bold', marginBottom: '3px' }}>
+        For {cost}m, members of the Inquisition can ask for a location of a
+        wanted heretic. The number of heretics will scale up to the amount of
+        people in your fellowship and so does the challenge.
+      </div>
+      <div style={{ marginBottom: '3px' }}>
+        Number of ghosts and lobby-sitter: {data.ghost_count || 0}
+      </div>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px' }}>
+        <Button
+          icon="book-open"
+          onClick={() =>
+            props.onShowDetails({
+              title: 'Purge',
+              sections: data.purge_details || [],
+            })
+          }
+        >
+          Details
+        </Button>
+        <Button
+          disabled={!!blockReason}
+          tooltip={blockReason}
+          onClick={() => act('request_purge')}
+        >
+          Ask for a Purge
+        </Button>
+      </div>
     </div>
   );
 };

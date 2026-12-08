@@ -148,6 +148,10 @@
 	data["pool"] = build_pool_listing(user)
 	data["active"] = build_active_listing(user)
 	data["hoard_recovery_regions"] = build_hoard_recovery_region_listing()
+	if(HAS_TRAIT(user, TRAIT_INQUISITION))
+		data["can_ask_purge"] = TRUE
+		data["ghost_count"] = count_ghosts()
+		data["purge_cooldown_remaining"] = max(0, round((SSquestpool.purge_ready_at - world.time) / 10))
 	data["scout_regions"] = SSregionthreat.build_scout_region_rows()
 	data["spoils_tax_rate"] = SStreasury.get_tax_rate(TAX_CATEGORY_RECOVERED_SPOILS)
 	data["tax_rate"] = SStreasury.get_tax_rate(TAX_CATEGORY_CONTRACT_LEVY)
@@ -203,6 +207,9 @@
 	data["arrival_scan_range"] = QUEST_ARRIVAL_SCAN_RANGE
 	data["regions"] = build_region_listing()
 	data["hoard_recovery_pledge"] = HOARD_RECOVERY_PLEDGE
+	data["purge_cost"] = PURGE_POSTING_COST
+	var/datum/quest/purge_proto = GLOB.quest_prototypes[QUEST_PURGE]
+	data["purge_details"] = purge_proto?.get_extra_explanation()
 	data["hoard_recovery_fellowship_min"] = BLOCKADE_FELLOWSHIP_REQUIREMENT
 	data["hoard_recovery_hoard_min"] = HOARD_RECOVERY_HOARD_MINIMUM
 	data["townie_gate_minutes"] = CONTRACT_TOWNIE_GATE_TIME / (1 MINUTES)
@@ -350,6 +357,49 @@ GLOBAL_LIST_INIT(contract_issuer_roles, list(
 	playsound(src, 'sound/items/inqslip_sealed.ogg', 50, TRUE, -1)
 	to_chat(user, span_notice("Recovery scroll issued for [TR.region_name]."))
 	SSquestpool.log_event("hoard_recovery_request", "[user.real_name] called a hoard recovery on [TR.region_name] (hoard [TR.banditry_hoard], pledge [HOARD_RECOVERY_PLEDGE])")
+
+/obj/structure/roguemachine/contractledger/proc/count_ghosts()
+	. = 0
+	for(var/mob/dead/ghost in GLOB.player_list)
+		.++
+
+/obj/structure/roguemachine/contractledger/proc/build_purge_region_listing()
+	. = list()
+	for(var/datum/threat_region/TR as anything in SSregionthreat.threat_regions)
+		if(TR.allows_quest_type(QUEST_PURGE))
+			. += TR.region_name
+
+/obj/structure/roguemachine/contractledger/proc/request_purge(mob/living/carbon/human/user)
+	if(!ishuman(user) || !HAS_TRAIT(user, TRAIT_INQUISITION))
+		return
+	if(world.time < SSquestpool.purge_ready_at && !SSquestpool.debug_mode)
+		to_chat(user, span_warning("Another Purge can be prepared in [DisplayTimeText(SSquestpool.purge_ready_at - world.time, 1)]."))
+		return
+	var/list/regions = build_purge_region_listing()
+	if(!length(regions))
+		return
+	var/datum/threat_region/TR = SSregionthreat.get_region(pick(regions))
+	if(!SStreasury.has_account(user))
+		to_chat(user, span_warning("You have no bank account. Register with a Meister first."))
+		return
+	var/datum/fund/account = SStreasury.get_account(user)
+	if(SStreasury.get_balance(user) < PURGE_POSTING_COST)
+		to_chat(user, span_warning("You need [PURGE_POSTING_COST] mammon in your account."))
+		return
+	if(!SStreasury.burn(account, PURGE_POSTING_COST, "Purge ([TR.region_name])", LEDGER_CITIZEN_CONTRACT_PAID))
+		to_chat(user, span_warning("The cost could not be taken from your account."))
+		return
+	var/datum/quest/Q = SSquestpool.issue_player_quest(QUEST_PURGE, QUEST_SOURCE_INQUISITION, TR, null, TRUE, user)
+	if(!Q)
+		SStreasury.mint(account, PURGE_POSTING_COST, "Purge refund (issue failure)", null, LEDGER_CITIZEN_CONTRACT_PAID)
+		to_chat(user, span_warning("No heretic can be found in [TR.region_name] right now. Your mammon is returned."))
+		return
+	Q.issuer_may_claim = TRUE
+	Q.add_funding(account, PURGE_POSTING_COST)
+	SSquestpool.purge_ready_at = world.time + PURGE_COOLDOWN
+	playsound(src, 'sound/items/inqslip_sealed.ogg', 50, TRUE, -1)
+	to_chat(user, span_notice("A heretic is found in [TR.region_name]."))
+	SSquestpool.log_event("purge_request", "[user.real_name] asked for a Purge in [TR.region_name] (cost [PURGE_POSTING_COST])")
 
 /obj/structure/roguemachine/contractledger/proc/build_pool_listing(mob/living/user)
 	var/list/listing = list()
@@ -523,6 +573,9 @@ GLOBAL_LIST_INIT(contract_issuer_roles, list(
 			return TRUE
 		if("request_hoard_recovery")
 			request_hoard_recovery(user, params["region"])
+			return TRUE
+		if("request_purge")
+			request_purge(user)
 			return TRUE
 		if("cancel_issued")
 			cancel_issued_from_tgui(user, params["ref"])

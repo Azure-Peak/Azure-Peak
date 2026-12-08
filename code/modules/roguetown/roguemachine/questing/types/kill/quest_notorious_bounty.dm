@@ -34,6 +34,9 @@
 	var/player_bosses = 0
 	var/takeover_resolved = FALSE
 	var/heals_hunters = TRUE
+	var/quarry_noun = "outlaw"
+	var/blood_marques_npc = 0
+	var/blood_marques_played = 0
 	var/hunt_tick_id
 	var/party_down_since = 0
 	var/gang_settled = FALSE
@@ -187,7 +190,7 @@
 	if(title)
 		return title
 	if(!boss_name)
-		return "Bring down a notorious outlaw"
+		return "Bring down a notorious [quarry_noun]"
 	return "Bring down [boss_name]"
 
 
@@ -196,7 +199,7 @@
 	var/count = max(length(boss_refs), boss_count(hunters))
 	var/lieutenants = lieutenant_count(hunters)
 	if(count > 1)
-		. = "Slay [boss_name || "the outlaw"] and [count - 1] other outlaw\s. Each is rumored to be a truly formidable opponent!"
+		. = "Slay [boss_name || "the [quarry_noun]"] and [count - 1] other [quarry_noun]\s. Each is rumored to be a truly formidable opponent!"
 	else
 		. = "Slay the target, but be warned! They are rumored to be a truly formidable opponent! Bringing two is recommended."
 	if(lieutenants == 1)
@@ -206,8 +209,8 @@
 
 /datum/quest/kill/notorious_bounty/get_extra_explanation()
 	. = list()
-	. += list(list("title" = "Ghost Bonus", "text" = "If a ghost possesses an outlaw, the reward rises by [NOTORIOUS_BOUNTY_PLAYER_BONUS_SOLO] mammon alone and [NOTORIOUS_BOUNTY_PLAYER_BONUS] in a fellowship, then by [NOTORIOUS_BOUNTY_PLAYER_BONUS_EXTRA] for each further outlaw possessed and [NOTORIOUS_BOUNTY_LIEUTENANT_BONUS] for each lieutenant."))
-	. += list(list("title" = "No Ghost", "text" = "For each outlaw that stays a NPC, they will be reinforced by NPC goons and the reward rises by [NOTORIOUS_BOUNTY_NPC_BONUS_SOLO] alone and [NOTORIOUS_BOUNTY_NPC_BONUS] in a fellowship."))
+	. += list(list("title" = "Ghost Bonus", "text" = "If a ghost possesses \a [quarry_noun], the reward rises by [NOTORIOUS_BOUNTY_PLAYER_BONUS_SOLO] mammon alone and [NOTORIOUS_BOUNTY_PLAYER_BONUS] in a fellowship, then by [NOTORIOUS_BOUNTY_PLAYER_BONUS_EXTRA] for each further [quarry_noun] possessed and [NOTORIOUS_BOUNTY_LIEUTENANT_BONUS] for each lieutenant."))
+	. += list(list("title" = "No Ghost", "text" = "For each [quarry_noun] that stays a NPC, they will be reinforced by NPC goons and the reward rises by [NOTORIOUS_BOUNTY_NPC_BONUS_SOLO] alone and [NOTORIOUS_BOUNTY_NPC_BONUS] in a fellowship."))
 	. += list(list("title" = "Leashing", "text" = "Once you enter the battleground, you must stay within it."))
 	if(heals_hunters)
 		. += list(list("title" = "Healing", "text" = NOTORIOUS_BOUNTY_OOC_NOTE_LINE))
@@ -435,7 +438,7 @@
 	var/npc_bonus = (solo ? NOTORIOUS_BOUNTY_NPC_BONUS_SOLO : NOTORIOUS_BOUNTY_NPC_BONUS) * unfilled
 	reward_amount += npc_bonus
 	quest_scroll?.update_quest_text()
-	announce_to_bearer("<b>The outlaw's gang arrives.</b> The reward for [boss_name] grows by [npc_bonus] mammon.")
+	announce_to_bearer("<b>The [quarry_noun]'s gang arrives.</b> The reward for [boss_name] grows by [npc_bonus] mammon.")
 
 /datum/quest/kill/notorious_bounty/proc/spawn_lieutenant_goons(unfilled)
 	var/obj/effect/landmark/quest_spawner/landmark = pending_landmark_ref?.resolve()
@@ -455,7 +458,7 @@
 	if(takeover_polled || complete || failed)
 		return
 	takeover_polled = TRUE
-	var/question = length(boss_refs) + length(lieutenant_refs) > 1 ? "Bounty hunters are after [boss_name || "a notorious outlaw"] and their gang. Will you play one of them and fight the bounty hunters off?" : "Bounty hunters are after [boss_name || "a notorious outlaw"]. Will you play the outlaw and fight them off?"
+	var/question = length(boss_refs) + length(lieutenant_refs) > 1 ? "Bounty hunters are after [boss_name || "a notorious [quarry_noun]"] and their gang. Will you play one of them and fight the bounty hunters off?" : "Bounty hunters are after [boss_name || "a notorious [quarry_noun]"]. Will you play the [quarry_noun] and fight them off?"
 	var/list/candidates = pollGhostCandidates(question, ROLE_NOTORIOUS_BOUNTY, null, null, NOTORIOUS_BOUNTY_POLL_TIME, POLL_IGNORE_NOTORIOUS_BOUNTY, poll_width = NOTORIOUS_BOUNTY_POLL_WIDTH, poll_height = NOTORIOUS_BOUNTY_POLL_HEIGHT)
 	if(complete || failed)
 		return
@@ -513,7 +516,7 @@
 		return
 	var/mob/living/boss = bosses[1]
 	var/area_name = get_area_name(boss, TRUE)
-	notify_ghosts("Bounty hunters have found [boss_name || "a notorious outlaw"][area_name ? " in [area_name]" : ""].", source = boss, action = NOTIFY_ORBIT, header = "Notorious Bounty", ignore_key = POLL_IGNORE_NOTORIOUS_BOUNTY)
+	notify_ghosts("Bounty hunters have found [boss_name || "a notorious [quarry_noun]"][area_name ? " in [area_name]" : ""].", source = boss, action = NOTIFY_ORBIT, header = "Notorious Bounty", ignore_key = POLL_IGNORE_NOTORIOUS_BOUNTY)
 
 /datum/quest/kill/notorious_bounty/proc/start_ground()
 	if(!leash_origin)
@@ -611,7 +614,7 @@
 	if(!length(bosses) || QDELETED(quest_scroll))
 		return
 	var/mob/living/last_boss = bosses[1]
-	var/quarry = length(bosses) > 1 ? "the nearest outlaw" : (last_boss.real_name || "the outlaw")
+	var/quarry = length(bosses) > 1 ? "the nearest [quarry_noun]" : (last_boss.real_name || "the [quarry_noun]")
 	for(var/mob/living/M as anything in get_hunting_party())
 		if(M.stat == DEAD)
 			continue

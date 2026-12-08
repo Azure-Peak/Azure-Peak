@@ -15,6 +15,8 @@
 	a_intent = INTENT_HELP
 	d_intent = INTENT_PARRY
 	possible_mmb_intents = list(INTENT_BITE, INTENT_JUMP, INTENT_KICK, INTENT_SPECIAL)
+	threat_point = THREAT_APEX
+	boss_class = BOSS_CLASS_HERETIC
 	var/preset_lines = "hedgeknight"
 	var/preset_title ="the untitled"
 
@@ -23,6 +25,8 @@
 	gender = pick(MALE, FEMALE)
 	dna.species.random_character(src) //Now we just randomise here, MUST be called after both race + gender
 	cut_overlays()
+	ADD_TRAIT(src, TRAIT_DUSTABLE, TRAIT_GENERIC)
+	ADD_TRAIT(src, TRAIT_DUST_DELETE_GEAR, TRAIT_GENERIC)
 	if(!npc_archetype)
 		spawn(10) // To prevent dropping weapons
 			after_creation()
@@ -98,13 +102,11 @@
 			else
 				say("YOU ARE EVERRRRRYTHING!!!", forced = TRUE, npc_speech = TRUE)
 	emote("painscream")
-	. = ..()
-	if(!gibbed)
-		if(preset_lines == "matthios")
-			playsound(src, 'sound/effects/matth_barter.ogg', 100)
-			var/turf/T = get_turf(src)
-			new /obj/effect/temp_visual/barter_fx(T) //hilarious
-		dust(FALSE, FALSE, TRUE)
+	if(!gibbed && preset_lines == "matthios")
+		playsound(src, 'sound/effects/matth_barter.ogg', 100)
+		var/turf/T = get_turf(src)
+		new /obj/effect/temp_visual/barter_fx(T) //hilarious
+	return ..()
 /*
  * Goon preset
  * Intended to support knight, but should not have any special/overly expensive gear.
@@ -116,18 +118,22 @@
 /mob/living/carbon/human/species/human/northern/deranged_knight/zizo
 	npc_archetype = /datum/npc_archetype/deranged_knight/zizo/mixed
 	preset_lines = "zizo"
+	boss_class = BOSS_CLASS_ZIZITE
 
 /mob/living/carbon/human/species/human/northern/deranged_knight/zizo_heavy
 	npc_archetype = /datum/npc_archetype/deranged_knight/zizo_heavy/mixed
 	preset_lines = "zizo"
+	boss_class = BOSS_CLASS_ZIZITE
 
 /mob/living/carbon/human/species/human/northern/deranged_knight/graggar
 	npc_archetype = /datum/npc_archetype/deranged_knight/graggar
 	preset_lines = "graggar"
+	boss_class = BOSS_CLASS_GRAGGARITE
 
 /mob/living/carbon/human/species/human/northern/deranged_knight/graggar_heavy
 	npc_archetype = /datum/npc_archetype/deranged_knight/graggar_heavy
 	preset_lines = "graggar"
+	boss_class = BOSS_CLASS_GRAGGARITE
 
 /mob/living/carbon/human/species/human/northern/deranged_knight/matthios
 	npc_archetype = /datum/npc_archetype/deranged_knight/matthios_heavy

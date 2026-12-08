@@ -2,6 +2,7 @@
 	var/datum/quest/kill/notorious_bounty/quest
 	var/combatant_name
 	var/lieutenant = FALSE
+	var/blood_marques = 0
 	var/paid = FALSE
 	var/engaged_ticks = 0
 	var/hunter_mark_key
@@ -14,6 +15,8 @@
 	quest = _quest
 	combatant_name = _combatant_name
 	lieutenant = _lieutenant
+	if(!lieutenant)
+		blood_marques = quest.blood_marques_npc
 	hunter_mark_key = "notorious_hunter_[REF(src)]"
 
 /datum/component/notorious_combatant/Destroy()
@@ -34,6 +37,8 @@
 		QDEL_NULL(outlaw.ai_controller)
 	if(lieutenant)
 		combatant_name = outlaw.real_name
+	else
+		blood_marques = quest.blood_marques_played
 	temper()
 	RegisterSignal(outlaw, COMSIG_LIVING_DEATH, PROC_REF(on_death))
 	// Prevent the mob from getting instaambushed
@@ -149,7 +154,7 @@
 	if(fell)
 		to_chat(outlaw, span_danger("<b>You fought them and fell in glorious battle. You earn [NOTORIOUS_BOUNTY_TRIUMPH] TRIUMPH.</b>"))
 	else if(quest.complete)
-		to_chat(outlaw, span_danger("<b>The outlaws are dead, but you slip away and earn [NOTORIOUS_BOUNTY_TRIUMPH] TRIUMPH.</b>"))
+		to_chat(outlaw, span_danger("<b>The [quest.quarry_noun]s are dead, but you slip away and earn [NOTORIOUS_BOUNTY_TRIUMPH] TRIUMPH.</b>"))
 	else if(quest.party_wiped)
 		to_chat(outlaw, span_danger("<b>You are victorious, the bounty hunters are dead or maimed. You escape to safety and earn [NOTORIOUS_BOUNTY_TRIUMPH] TRIUMPH.</b>"))
 	else

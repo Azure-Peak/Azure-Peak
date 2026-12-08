@@ -1,0 +1,25 @@
+/datum/quest/kill/notorious_bounty/purge
+	quest_type = QUEST_PURGE
+	chronicle_order = QUEST_CHRONICLE_ORDER_PURGE
+	pool_weight = 0
+	rumor_cost = 0
+	hunt_warn_text = "before the heretic escapes"
+	hunt_timeout_text = "<b>The heretic has escaped.</b> The scroll crumbles to ash."
+	quarry_noun = "heretic"
+	heals_hunters = FALSE
+	blood_marques_npc = PURGE_BLOOD_MARQUES_NPC
+	blood_marques_played = PURGE_BLOOD_MARQUES_PLAYED
+	var/list/cult_factions = list(
+		QUEST_FACTION_ZIZITE_CULT,
+		QUEST_FACTION_GRAGGARITE_CULT,
+	)
+
+/datum/quest/kill/notorious_bounty/purge/pick_region_faction_for(datum/threat_region/TR)
+	return get_quest_faction(pick(cult_factions))
+
+/datum/quest/kill/notorious_bounty/purge/get_extra_explanation()
+	. = list()
+	. += list(list("text" = "Purge contracts are a variant on the normal Notorious quests, with more difficult opponents that assumes you are facing them with the full might of the Inquisition. To scale difficulty properly, invite fellow members of the Inquisition and mercenaries and adventurers to your entourage."))
+	. += list(list("text" = "It will spawn in heretic NPCs who are powerful and can be possessed by ghost. Their blood is worth [PURGE_BLOOD_MARQUES_NPC] marques if they are not taken over by a ghost, and [PURGE_BLOOD_MARQUES_PLAYED] otherwise."))
+	. += list(list("text" = "The selection of heretic you get is random, and currently only a Zizite cult and Graggarite cult is supported as heretic variant."))
+	. += list(list("text" = "Unlike normal Notorious quests, there's no healing on success or loss."))

@@ -20,6 +20,7 @@ SUBSYSTEM_DEF(questpool)
 	var/list/pool_weights = list()
 	var/kill_supply_mult = QUEST_POOL_SCARCE_MULT
 	var/debug_mode = FALSE
+	var/purge_ready_at = 0
 
 /datum/controller/subsystem/questpool/Initialize(mapload)
 	for(var/qtype in GLOB.quest_prototypes)
@@ -185,7 +186,10 @@ SUBSYSTEM_DEF(questpool)
 	return evergreen_count_by_region[region_name] || 0
 
 /datum/controller/subsystem/questpool/proc/count_notorious_quests_in(region_name)
-	return type_count_by_region[region_name]?[QUEST_NOTORIOUS_BOUNTY] || 0
+	. = 0
+	var/list/have = type_count_by_region[region_name]
+	for(var/qtype in pool_weights[QUEST_POOL_NOTORIOUS])
+		. += have?[qtype] || 0
 
 /// Returns the region furthest below its kill target by fill ratio, or null if all are at target.
 /datum/controller/subsystem/questpool/proc/pick_neediest_kill_region()
