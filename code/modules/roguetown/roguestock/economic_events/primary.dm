@@ -42,7 +42,7 @@
 /datum/economic_event/primary/rosawood_overcut
 	name = "Rosawood Overcut"
 	description = "Poor planning led to Rosawood and Eveswood lumber camps cutting far past quotas. Wood and planks are cheap."
-	glut_goods = list(TRADE_GOOD_WOOD, TRADE_GOOD_PLANKS)
+	glut_goods = list(TRADE_GOOD_WOOD, TRADE_GOOD_PLANK)
 
 /datum/economic_event/primary/unseasonal_fur
 	name = "Unseasonal Fur"
