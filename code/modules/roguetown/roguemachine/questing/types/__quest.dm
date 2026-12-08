@@ -83,6 +83,8 @@ GLOBAL_LIST_INIT(quest_prototypes, build_quest_prototypes())
 	var/signed_at_ledger = FALSE // Only contracts signed at the ledger should be subject to haircut
 	var/proclaimed = FALSE
 	var/proclamation_allowed = FALSE
+	var/proclaim_label = "Proclaim"
+	var/proclaim_help = QUEST_PROCLAMATION_HELP
 	var/fellowship_threat_mult = 1
 	var/fellowship_reward_mult = 1
 	var/fellowship_split_payout = FALSE
@@ -311,6 +313,9 @@ GLOBAL_LIST_INIT(quest_prototypes, build_quest_prototypes())
 /datum/quest/proc/mark_complete()
 	complete = TRUE
 	quest_scroll?.update_quest_text()
+
+/datum/quest/proc/get_extra_explanation()
+	return null
 
 /datum/quest/proc/fits_region(datum/threat_region/TR)
 	return TR.tp_budget_multiplier >= (get_difficulty_term("min_region_tp_mult") || 0)

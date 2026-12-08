@@ -307,7 +307,7 @@ GLOBAL_LIST_EMPTY(quest_scrolls)
 	data["fellowship_split"] = assigned_quest.fellowship_split_payout || assigned_quest.holder_fellowship_splits()
 	data["fellowship_threat_pct"] = round((assigned_quest.fellowship_threat_mult - 1) * 100)
 	data["fellowship_reward_pct"] = round((assigned_quest.fellowship_reward_mult - 1) * 100)
-	data["proclaimed"] = assigned_quest.proclaimed
+	data["proclaimed"] = assigned_quest.proclaimed && assigned_quest.proclamation_threat_mult() > 1
 	data["proclamation_threat_pct"] = round((QUEST_PROCLAMATION_THREAT_MULT - 1) * 100)
 	data["progress_current"] = assigned_quest.progress_current
 	data["complete"] = assigned_quest.complete

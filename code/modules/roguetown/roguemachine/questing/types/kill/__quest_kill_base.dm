@@ -57,7 +57,7 @@
 		return
 	start_leash_tick()
 	start_hunt_timer(hunt_duration)
-	announce_to_bearer("<b>The hunt has begun.</b> You have [DisplayTimeText(hunt_duration)] to kill them before they scatter and the contract fails.")
+	announce_to_bearer("<b>The battle has begun.</b> You have [DisplayTimeText(hunt_duration)] to kill them before they scatter and the contract fails.")
 
 /datum/quest/kill/may_trigger(turf/scroll_turf)
 	if(engaged)

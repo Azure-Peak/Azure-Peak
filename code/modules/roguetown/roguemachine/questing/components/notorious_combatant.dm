@@ -1,0 +1,198 @@
+/datum/component/notorious_combatant
+	var/datum/quest/kill/notorious_bounty/quest
+	var/combatant_name
+	var/lieutenant = FALSE
+	var/paid = FALSE
+	var/engaged_ticks = 0
+	var/hunter_mark_key
+	var/hunter_marks_seeded = FALSE
+	var/list/marked_hunters = list()
+
+/datum/component/notorious_combatant/Initialize(datum/quest/kill/notorious_bounty/_quest, _combatant_name, _lieutenant = FALSE)
+	if(!isliving(parent))
+		return COMPONENT_INCOMPATIBLE
+	quest = _quest
+	combatant_name = _combatant_name
+	lieutenant = _lieutenant
+	hunter_mark_key = "notorious_hunter_[REF(src)]"
+
+/datum/component/notorious_combatant/Destroy()
+	stand_down()
+	quest = null
+	return ..()
+
+/datum/component/notorious_combatant/UnregisterFromParent()
+	UnregisterSignal(parent, COMSIG_LIVING_DEATH)
+
+/datum/component/notorious_combatant/proc/take_control(mob/dead/chosen)
+	var/mob/living/carbon/human/outlaw = parent
+	if(istype(chosen, /mob/dead/new_player))
+		var/mob/dead/new_player/N = chosen
+		N.close_spawn_windows()
+	outlaw.key = chosen.key
+	if(outlaw.client && outlaw.ai_controller)
+		QDEL_NULL(outlaw.ai_controller)
+	if(lieutenant)
+		combatant_name = outlaw.real_name
+	temper()
+	RegisterSignal(outlaw, COMSIG_LIVING_DEATH, PROC_REF(on_death))
+	// Prevent the mob from getting instaambushed
+	outlaw.ambushable = FALSE
+	REMOVE_TRAIT(outlaw, TRAIT_NPC_EXAMINE, list(TRAIT_GENERIC, INNATE_TRAIT))
+	ADD_TRAIT(outlaw, TRAIT_TEMPO, TRAIT_GENERIC)
+	outlaw.adjust_skillrank(/datum/skill/misc/tracking, 6, TRUE) //You should be able to hunt your hunters back!
+	outlaw.adjust_skillrank(/datum/skill/misc/climbing, 4, TRUE)
+	outlaw.adjust_skillrank(/datum/skill/misc/swimming, 4, TRUE)
+	outlaw.adjust_skillrank(/datum/skill/misc/reading, 1, TRUE)
+	// Signals to hunters that a player has taken the reins.
+	outlaw.add_filter("notorious_bounty_outline", 1, list("type" = "drop_shadow", "color" = "#ffee00", "size" = 0.1))
+	outlaw.update_sight()
+	refresh_marks()
+	if(lieutenant)
+		to_chat(outlaw, span_danger("You are [combatant_name], lieutenant to [quest.boss_name]. Someone signed a contract for their head and the bounty hunters are on their way."))
+	else
+		to_chat(outlaw, span_danger("You are [combatant_name]. Someone signed a contract for your head and the bounty hunters are on their way."))
+	to_chat(outlaw, span_danger("You cannot leave this ground. Fight them [DisplayTimeText(timeleft(quest.hunt_timer_id), 1)] to earn [NOTORIOUS_BOUNTY_TRIUMPH] TRIUMPH. Success or failure does not matter, only that you have fought in glorious combat."))
+	to_chat(outlaw, span_boldnotice("You may kill them. Do not remove them from the round. Follow escalation rules. You may join any fight your gang has already started."))
+	to_chat(outlaw, span_boldnotice("The bounty hunters are marked. [quest.describe_hunting_party()]"))
+	var/list/allies = list()
+	for(var/datum/component/notorious_combatant/other as anything in quest.get_combatants())
+		if(other != src && other.combatant_name)
+			allies += other.combatant_name
+	if(length(allies))
+		to_chat(outlaw, span_boldnotice("[english_list(allies)] fight[length(allies) == 1 ? "s" : ""] beside you."))
+
+/datum/component/notorious_combatant/proc/temper()
+	var/mob/living/carbon/human/outlaw = parent
+	if(quest.is_untempered_boss_type(outlaw.type))
+		return
+	var/stat_cap = lieutenant ? NOTORIOUS_BOUNTY_LIEUTENANT_STAT_CAP : NOTORIOUS_BOUNTY_PLAYER_STAT_CAP
+	for(var/stat_key in MOBSTATS)
+		var/excess = outlaw.get_stat_level(stat_key) - stat_cap
+		if(excess > 0)
+			outlaw.change_stat(stat_key, -excess)
+	for(var/skill_type in subtypesof(/datum/skill/combat))
+		var/cap = NOTORIOUS_BOUNTY_PLAYER_COMBAT_SKILL_CAP
+		switch(skill_type)
+			if(/datum/skill/combat/shields)
+				cap = NOTORIOUS_BOUNTY_PLAYER_SHIELD_SKILL_CAP
+			if(/datum/skill/combat/wrestling)
+				cap = NOTORIOUS_BOUNTY_PLAYER_BRAWL_SKILL_CAP
+			if(/datum/skill/combat/unarmed)
+				if(!HAS_TRAIT(outlaw, TRAIT_CIVILIZEDBARBARIAN))
+					cap = NOTORIOUS_BOUNTY_PLAYER_BRAWL_SKILL_CAP
+		if(lieutenant)
+			cap = min(cap, NOTORIOUS_BOUNTY_LIEUTENANT_SKILL_CAP)
+		outlaw.adjust_skillrank_down_to(skill_type, cap, TRUE)
+	var/magic_cap = lieutenant ? min(NOTORIOUS_BOUNTY_PLAYER_MAGIC_SKILL_CAP, NOTORIOUS_BOUNTY_LIEUTENANT_SKILL_CAP) : NOTORIOUS_BOUNTY_PLAYER_MAGIC_SKILL_CAP
+	for(var/skill_type in subtypesof(/datum/skill/magic))
+		outlaw.adjust_skillrank_down_to(skill_type, magic_cap, TRUE)
+
+/datum/component/notorious_combatant/proc/hunt_tick()
+	var/mob/living/outlaw = parent
+	if(!outlaw.client)
+		return
+	if(outlaw.stat == DEAD)
+		release_dead()
+	refresh_marks()
+	if(outlaw.stat == DEAD || !outlaw.client || outlaw.client.inactivity >= NOTORIOUS_BOUNTY_HUNT_TICK)
+		return
+	if(quest.hunter_in_range(outlaw))
+		engaged_ticks++
+
+/datum/component/notorious_combatant/proc/on_death(datum/source, gibbed)
+	SIGNAL_HANDLER
+	var/mob/living/outlaw = parent
+	if(QDELETED(outlaw) || !outlaw.client)
+		return
+	if(gibbed)
+		INVOKE_ASYNC(src, PROC_REF(release_dead))
+		return
+	to_chat(outlaw, span_userdanger("Your lyfe and notoriety end here. Your spirit drifts away..."))
+	INVOKE_ASYNC(src, PROC_REF(pay_out))
+	addtimer(CALLBACK(src, PROC_REF(release_dead)), NOTORIOUS_BOUNTY_DEATH_RELEASE)
+
+/datum/component/notorious_combatant/proc/release()
+	var/mob/living/outlaw = parent
+	if(outlaw.stat == DEAD || !outlaw.client)
+		return
+	if(!pay_out())
+		if(!quest.hunt_engaged)
+			to_chat(outlaw, span_warning("The bounty hunters never came for you."))
+		to_chat(outlaw, span_warning("The bounty has lapsed. You escape to safety."))
+	stand_down()
+	outlaw.ghostize(FALSE)
+	ADD_TRAIT(outlaw, TRAIT_NPC_EXAMINE, TRAIT_GENERIC)
+
+/datum/component/notorious_combatant/proc/release_dead()
+	var/mob/living/outlaw = parent
+	if(QDELETED(outlaw) || !outlaw.client || outlaw.stat != DEAD)
+		return
+	pay_out()
+	UnregisterSignal(outlaw, COMSIG_LIVING_DEATH)
+	stand_down()
+	to_chat(outlaw, span_warning("Your spirit slips free. Watch the last of the battle, or move to Necra's embrace and dream of a new lyfe."))
+	message_admins("[key_name_admin(outlaw)] was released from notorious bounty '[combatant_name]' after dying to the hunting party")
+	outlaw.ghostize(FALSE)
+	ADD_TRAIT(outlaw, TRAIT_NPC_EXAMINE, TRAIT_GENERIC)
+
+//TODO(flavor): Boss outlasted the hunt and is paid. Should land as a win.
+/datum/component/notorious_combatant/proc/pay_out()
+	var/mob/living/outlaw = parent
+	if(paid || engaged_ticks < NOTORIOUS_BOUNTY_ENGAGED_TICKS)
+		return FALSE
+	if(QDELETED(outlaw) || !outlaw.client)
+		return FALSE
+	paid = TRUE
+	var/turf/outlaw_turf = get_turf(outlaw)
+	var/fell = outlaw.stat == DEAD
+	if(fell)
+		to_chat(outlaw, span_danger("<b>You fought them and fell in glorious battle. You earn [NOTORIOUS_BOUNTY_TRIUMPH] TRIUMPH.</b>"))
+	else if(quest.complete)
+		to_chat(outlaw, span_danger("<b>The outlaws are dead, but you slip away and earn [NOTORIOUS_BOUNTY_TRIUMPH] TRIUMPH.</b>"))
+	else if(quest.party_wiped)
+		to_chat(outlaw, span_danger("<b>You are victorious, the bounty hunters are dead or maimed. You escape to safety and earn [NOTORIOUS_BOUNTY_TRIUMPH] TRIUMPH.</b>"))
+	else
+		to_chat(outlaw, span_danger("<b>The bounty hunters fail to end you in time. You escape to safety and earn [NOTORIOUS_BOUNTY_TRIUMPH] TRIUMPH.</b>"))
+	outlaw.adjust_triumphs(NOTORIOUS_BOUNTY_TRIUMPH, TRUE, fell ? "notorious bounty: fought and died" : "notorious bounty: survived the bounty hunters")
+	message_admins("[key_name_admin(outlaw)] [fell ? "fought and died in" : (quest.party_wiped ? "wiped the hunting party in" : "outlasted")] notorious bounty '[combatant_name]' at [ADMIN_COORDJMP(outlaw_turf)] ([quest.region]).")
+	return TRUE
+
+/datum/component/notorious_combatant/proc/refresh_marks()
+	var/mob/living/outlaw = parent
+	if(!outlaw.client || quest.complete || quest.failed)
+		clear_marks()
+		return
+	var/list/party = quest.get_hunting_party()
+	var/list/kept = list()
+	for(var/datum/weakref/W as anything in marked_hunters)
+		var/mob/living/M = W.resolve()
+		if(QDELETED(M))
+			continue
+		if(M in party)
+			kept += W
+			continue
+		M.remove_alt_appearance(hunter_mark_key)
+	marked_hunters = kept
+	for(var/mob/living/M as anything in party)
+		if(LAZYACCESS(M.alternate_appearances, hunter_mark_key))
+			continue
+		var/image/mark = image('icons/mob/hud.dmi', M, "fugitive_hunter")
+		mark.appearance_flags = RESET_COLOR|RESET_TRANSFORM
+		M.add_alt_appearance(/datum/atom_hud/alternate_appearance/basic/onePerson, hunter_mark_key, mark, outlaw)
+		marked_hunters += WEAKREF(M)
+		if(hunter_marks_seeded)
+			to_chat(outlaw, span_boldnotice("[M.real_name] has joined the bounty hunters."))
+	hunter_marks_seeded = TRUE
+
+/datum/component/notorious_combatant/proc/clear_marks()
+	for(var/datum/weakref/W as anything in marked_hunters)
+		var/mob/living/M = W.resolve()
+		if(!QDELETED(M))
+			M.remove_alt_appearance(hunter_mark_key)
+	marked_hunters.Cut()
+
+/datum/component/notorious_combatant/proc/stand_down()
+	clear_marks()
+	var/mob/living/outlaw = parent
+	outlaw?.remove_filter("notorious_bounty_outline")

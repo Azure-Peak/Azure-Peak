@@ -275,6 +275,18 @@
   line-height: 1.25;
 }
 
+.ContractLedger .Dialog {
+  z-index: 10;
+}
+
+.ContractLedger__DetailsSection {
+  margin-bottom: 8px;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
 .ContractLedger__CardFooter {
   display: flex;
   justify-content: center;

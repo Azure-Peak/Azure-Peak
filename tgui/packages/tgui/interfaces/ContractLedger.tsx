@@ -111,6 +111,7 @@ type Contract = {
   area: string;
   region: string;
   objective: string;
+  explanation: { title: string; text: string }[] | null;
   threat_bands: number;
   levy_exempt: BooleanLike;
   guild_cut_rate: number;
@@ -123,6 +124,8 @@ type Contract = {
   required_fellowship_size: number;
   lapse_minutes: number | null;
   can_proclaim: BooleanLike;
+  proclaim_label: string;
+  proclaim_help: string;
   proclaimed: BooleanLike;
   proclaimed_reward: number | null;
   proclaimed_objective: string | null;
@@ -276,6 +279,9 @@ const difficultyPinClass = (difficulty: string) => {
 export const ContractLedger = () => {
   const { data } = useBackend<ContractLedgerData>();
   const [mode, setMode] = useState<LedgerMode>({ kind: 'contracts' });
+  const [detailsContract, setDetailsContract] = useState<Contract | null>(
+    null,
+  );
   const [activeRegion, setActiveRegion] = useState<string>(ALL_REGIONS);  const [activeDifficulty, setActiveDifficulty] =
     useState<string>(ALL_DIFFICULTIES);
 
@@ -417,7 +423,11 @@ export const ContractLedger = () => {
             ) : (
               <div className="ContractLedger__Grid">
                 {filtered.map((c) => (
-                  <ContractCard key={c.ref} contract={c} />
+                  <ContractCard
+                    key={c.ref}
+                    contract={c}
+                    onShowDetails={setDetailsContract}
+                  />
                 ))}
               </div>
             )}
@@ -428,6 +438,25 @@ export const ContractLedger = () => {
             activeMax={data.active_max}
             balance={data.balance}
           />
+          {!!detailsContract?.explanation && (
+            <Dialog
+              title={detailsContract.title}
+              width="420px"
+              onClose={() => setDetailsContract(null)}
+            >
+              <div style={{ padding: '10px 14px', fontSize: '0.95em' }}>
+                {detailsContract.explanation.map((section) => (
+                  <div
+                    key={section.title}
+                    className="ContractLedger__DetailsSection"
+                  >
+                    <b>{section.title}</b>
+                    <div>{section.text}</div>
+                  </div>
+                ))}
+              </div>
+            </Dialog>
+          )}
         </div>
       </Window.Content>
     </Window>
@@ -608,7 +637,10 @@ const ScoutsPanel = () => {
   );
 };
 
-const ContractCard = (props: { contract: Contract }) => {
+const ContractCard = (props: {
+  contract: Contract;
+  onShowDetails: (contract: Contract) => void;
+}) => {
   const { act, data } = useBackend<ContractLedgerData>();
   const c = props.contract;
   const noAccount = !data.has_account;
@@ -774,8 +806,8 @@ const ContractCard = (props: { contract: Contract }) => {
       {(!!c.can_proclaim || !!c.proclaimed) && (
         <div className="ContractLedger__CardRow">
           <span className="ContractLedger__CardLabel">
-            Proclaim
-            <Tooltip position="top" content={data.proclamation_help}>
+            {c.proclaim_label}
+            <Tooltip position="top" content={c.proclaim_help}>
               <Icon name="question-circle" ml={0.4} color="#7a6a4a" />
             </Tooltip>
           </span>
@@ -793,7 +825,7 @@ const ContractCard = (props: { contract: Contract }) => {
                 </Button.Checkbox>
                 {!proclaimed && c.proclaimed_reward != null && (
                   <span style={{ color: '#8a7a5a', marginLeft: '0.4em' }}>
-                    ({c.proclaimed_reward} if proclaimed)
+                    ({c.proclaimed_reward} if on)
                   </span>
                 )}
               </>
@@ -908,7 +940,16 @@ const ContractCard = (props: { contract: Contract }) => {
         </div>
       )}
       {objective && (
-        <div className="ContractLedger__CardObjective">{objective}</div>
+        <div className="ContractLedger__CardObjective">
+          {objective}
+        </div>
+      )}
+      {!!c.explanation?.length && (
+        <div className="ContractLedger__CardFooter">
+          <Button icon="book-open" onClick={() => props.onShowDetails(c)}>
+            Details
+          </Button>
+        </div>
       )}
       <div className="ContractLedger__CardFooter">
         <button

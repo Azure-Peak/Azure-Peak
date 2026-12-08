@@ -3231,6 +3231,7 @@
 #include "code\modules\roguetown\roguemachine\questing\questing_landmarks.dm"
 #include "code\modules\roguetown\roguemachine\questing\components\_quest_object.dm"
 #include "code\modules\roguetown\roguemachine\questing\components\battleground_bound.dm"
+#include "code\modules\roguetown\roguemachine\questing\components\notorious_combatant.dm"
 #include "code\modules\roguetown\roguemachine\questing\components\quest_object_courier.dm"
 #include "code\modules\roguetown\roguemachine\questing\components\quest_object_kill.dm"
 #include "code\modules\roguetown\roguemachine\questing\components\quest_object_mob_spawner.dm"

@@ -286,22 +286,33 @@
 #define BATTLEGROUND_LEASH_MESSAGE_COOLDOWN (3 SECONDS)
 #define NOTORIOUS_BOUNTY_HUNT_TICK (10 SECONDS)
 #define NOTORIOUS_BOUNTY_PARTY_DOWN_GRACE (20 SECONDS)
-#define NOTORIOUS_BOUNTY_GOON_CAP 3
-#define NOTORIOUS_BOUNTY_ESCORT_TP_PER_EXTRA 40
-#define NOTORIOUS_BOUNTY_ESCORT_CAP_PER_EXTRA 1
-// Extra goons compensate when no ghost answers the poll and the boss stays an NPC.
+
+// How many players is needed for each outlaw.
+#define NOTORIOUS_BOUNTY_HUNTERS_PER_BOSS 2
+#define NOTORIOUS_BOUNTY_HUNT_TIMER_PER_EXTRA_BOSS (2 MINUTES)
+#define NOTORIOUS_BOUNTY_NAME_ROLLS 5
+#define NOTORIOUS_BOUNTY_SKIRMISH_HELP "Provoke the gang of outlaws, ensuring that they will send their best instead of whatever lieutenants are present."
+
 #define NOTORIOUS_BOUNTY_REINFORCE_TP 140
 #define NOTORIOUS_BOUNTY_REINFORCE_CAP 7
 #define NOTORIOUS_BOUNTY_REINFORCE_TP_SOLO 70
 #define NOTORIOUS_BOUNTY_REINFORCE_CAP_SOLO 4
 #define NOTORIOUS_BOUNTY_PLAYER_BONUS 250
+#define NOTORIOUS_BOUNTY_PLAYER_BONUS_EXTRA 150
+#define NOTORIOUS_BOUNTY_LIEUTENANT_BONUS 90 // Its still a player
+#define NOTORIOUS_BOUNTY_LIEUTENANT_STAT_CAP 11
+#define NOTORIOUS_BOUNTY_LIEUTENANT_SKILL_CAP SKILL_LEVEL_JOURNEYMAN
+
+// When there's not enough goons, lieutenant will be compensated for with NPC goons
+#define NOTORIOUS_BOUNTY_LIEUTENANT_GOON_TP 25
+#define NOTORIOUS_BOUNTY_LIEUTENANT_GOON_CAP 2
+
 #define NOTORIOUS_BOUNTY_SUCCOUR_BLOOD 250
 #define NOTORIOUS_BOUNTY_SUCCOUR_DAMAGE 50
-#define NOTORIOUS_BOUNTY_OOC_NOTE_LINE "OOC: A Notorious Contract heals its participants when the contract ends, win or lose. But only to the point of survival. This is an OOC abstraction and should not be talked about. However, DNR / Last Legs will be respected and these characters will not receive any healing. Anyone who dies will receive the revived penalty."
+#define NOTORIOUS_BOUNTY_OOC_NOTE_LINE "A Notorious Contract heals its participants when the contract ends, win or lose. But only to the point of survival. This is an OOC abstraction and should not be talked about. However, DNR / Last Legs will be respected and these characters will not receive any healing. Anyone who dies will receive the revived penalty."
 #define NOTORIOUS_BOUNTY_NPC_BONUS 60
 #define NOTORIOUS_BOUNTY_SOLO_SHARE 0.4
 #define NOTORIOUS_BOUNTY_PLAYER_BONUS_SOLO round(NOTORIOUS_BOUNTY_PLAYER_BONUS * NOTORIOUS_BOUNTY_SOLO_SHARE, 1)
-#define NOTORIOUS_BOUNTY_PLAYER_BONUS_MAX round(NOTORIOUS_BOUNTY_PLAYER_BONUS * QUEST_FELLOWSHIP_REWARD_MULT_CAP, 1)
 #define NOTORIOUS_BOUNTY_NPC_BONUS_SOLO round(NOTORIOUS_BOUNTY_NPC_BONUS * NOTORIOUS_BOUNTY_SOLO_SHARE, 1)
 
 #define NOTORIOUS_BOUNTY_PLAYER_STAT_CAP 13

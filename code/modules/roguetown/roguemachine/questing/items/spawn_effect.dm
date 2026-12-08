@@ -131,7 +131,7 @@
 		var/datum/component/quest_object/quest_component = GetComponent(/datum/component/quest_object)
 		var/datum/quest/kill/notorious_bounty/quest = quest_component?.quest_ref?.resolve()
 		if(istype(quest))
-			INVOKE_ASYNC(quest, TYPE_PROC_REF(/datum/quest/kill/notorious_bounty, offer_boss_control), contained_atom)
+			INVOKE_ASYNC(quest, TYPE_PROC_REF(/datum/quest/kill/notorious_bounty, offer_boss_control))
 	return ..()
 
 /obj/effect/temp_visual/contract_phantom
