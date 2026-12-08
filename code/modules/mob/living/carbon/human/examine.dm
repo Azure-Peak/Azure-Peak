@@ -816,23 +816,28 @@
 		if(HAS_TRAIT(user, TRAIT_ASTRATAN_AFFINITY) && get_dist(user, src) <= 2)
 			if(!HAS_TRAIT(src, TRAIT_DECEIVING_MEEKNESS))
 				if(issunelf(src) || patron?.type == /datum/patron/divine/astrata)
-					astratan_symbol = icon2html('icons/misc/language.dmi', world, "celestial")
+					astratan_symbol = getExamineIconHtml("ten", user.client)
 					astratan_tooltip = SPAN_TOOLTIP("One of Astrata's [issunelf(src) ? "chosen" : "followers"]", astratan_symbol)
 		. += span_info("[pronoun] [wording] [origin]. [astratan_tooltip]")
+		var/origin_line_index = length(.)
+
+		var/list/examine_icons
+		if(user.client?.prefs?.examine_icons)
+			examine_icons = list()
 
 		if(HAS_TRAIT(src, TRAIT_WITCH))
 			if(HAS_TRAIT(user, TRAIT_NOBLE) || HAS_TRAIT(user, TRAIT_INQUISITION) || HAS_TRAIT(user, TRAIT_WITCH))
-				. += span_warning("A witch! Their presence brings an unsettling aura.")
+				addExamineDetail(., examine_icons, "witch", span_warning("A witch! Their presence brings an unsettling aura."))
 			else if(HAS_TRAIT(user, TRAIT_FREEMAN) || HAS_TRAIT(user, TRAIT_CABAL) || HAS_TRAIT(user, TRAIT_HORDE) || HAS_TRAIT(user, TRAIT_DEPRAVED))
-				. += span_notice("A practitioner of the old ways.")
+				addExamineDetail(., examine_icons, "witch", span_notice("A practitioner of the old ways."))
 			else
-				. += span_notice("Something about them seems... different.")
+				addExamineDetail(., examine_icons, "witch", span_notice("Something about them seems... different."))
 
 		if((HAS_TRAIT(user, TRAIT_ANCIENT_HAG) || HAS_TRAIT(user, TRAIT_FEYBOUND) || HAS_TRAIT(user, TRAIT_FEYTOUCHED) || istype(user, /mob/living/carbon/human/species/familiar/fae)) && (HAS_TRAIT(src, TRAIT_FEYBOUND) || HAS_TRAIT(src, TRAIT_FEYTOUCHED)))
-			. += span_nicegreen("Someone touched by, or created by fey. Perhaps a vessel of the past, or a deeply affected puppet.")
+			addExamineDetail(., examine_icons, "fey_touched", span_nicegreen("Someone touched by, or created by fey. Perhaps a vessel of the past, or a deeply affected puppet."))
 
 		if((HAS_TRAIT(user, TRAIT_FEYBOUND) || HAS_TRAIT(user, TRAIT_FEYTOUCHED) ||	istype(user, /mob/living/carbon/human/species/familiar/fae)) && HAS_TRAIT(src, TRAIT_ANCIENT_HAG))
-			. += span_nicegreen("A true force of the fey, the mossmother speaks to this one closely.")
+			addExamineDetail(., examine_icons, "mossmother", span_nicegreen("A true force of the fey, the mossmother speaks to this one closely."))
 
 		var/is_ruler = SSticker.rulermob == src
 		var/list/standing = list()
@@ -867,33 +872,33 @@
 			. += span_smallnotice(jointext(standing, " "))
 
 		if(HAS_TRAIT(src, TRAIT_RESIDENT))
-			. += span_notice("A chartered resident of Azuria.")
+			addExamineDetail(., examine_icons, "resident", span_notice("A chartered resident of Azuria."))
 
 		if(HAS_TRAIT(src, TRAIT_AGENT_MERCHANT))
-			. += span_notice("An agent of the Azurian Trading Company.")
+			addExamineDetail(., examine_icons, "merchant_agent", span_notice("An agent of the Azurian Trading Company."))
 
 		if(HAS_TRAIT_FROM(src, TRAIT_BADTRAINER, REF(user)))
-			. += span_nicegreen("This is my protégé.")
+			addExamineDetail(., examine_icons, "mentorship", span_nicegreen("This is my protégé."))
 		else if(HAS_TRAIT_FROM(user, TRAIT_BADTRAINER, REF(src)))
-			. += span_nicegreen("This is my mentor.")
+			addExamineDetail(., examine_icons, "mentorship", span_nicegreen("This is my mentor."))
 
 		// only bath-house workers and other bath-house agents can recognize bath-house agents
 		if(HAS_TRAIT(src, TRAIT_AGENT_BATHHOUSE) && ishuman(user))
 			var/mob/living/carbon/human/bath_viewer = user
 			if((bath_viewer.job in GLOB.bathhouse_positions) || HAS_TRAIT(bath_viewer, TRAIT_AGENT_BATHHOUSE))
-				. += span_notice("[m1] an agent of the Bathhouse.")
+				addExamineDetail(., examine_icons, "bathhouse_agent", span_notice("[m1] an agent of the Bathhouse."))
 
 		if(HAS_TRAIT(src, TRAIT_ARMOR_BREAK))
 			. += span_phobia("[capitalize(m2)] armor hangs on by a thread...")
 
 		if(src.job in GLOB.church_positions)
 			if(!HAS_TRAIT(user, TRAIT_CLERGY))
-				. += span_notice("A member of the Church of Azuria.")
+				addExamineDetail(., examine_icons, "ten", span_notice("A member of the Church of Azuria."))
 		else if(HAS_TRAIT(src, TRAIT_AGENT_CHURCH))
-			. += span_notice("A benefactor of the Church of Azuria.")
+			addExamineDetail(., examine_icons, "church_benefactor", span_notice("A benefactor of the Church of Azuria."))
 
 		if(src.job in GLOB.inquisition_positions && !HAS_TRAIT(user, TRAIT_INQUISITION))
-			. += span_notice("An adherent of the Holy Otavan Inquisition.")
+			addExamineDetail(., examine_icons, "psydon", span_notice("An adherent of the Holy Otavan Inquisition."))
 
 		if(HAS_TRAIT(src, TRAIT_DEBTOR))
 			if(ishuman(user))
@@ -957,7 +962,7 @@
 		if(ishuman(user))
 			var/mob/living/carbon/human/H = user
 			if(H.marriedto == name)
-				. += span_love("It's my spouse.")
+				addExamineDetail(., examine_icons, "spouse", span_love("It's my spouse."))
 
 		if(HAS_TRAIT(user, TRAIT_JUSTICARSIGHT) && !HAS_TRAIT(src, TRAIT_DECEIVING_MEEKNESS))
 			for(var/datum/bounty/b in GLOB.head_bounties)
@@ -972,44 +977,44 @@
 
 		if(user != src && !HAS_TRAIT(src, TRAIT_DECEIVING_MEEKNESS))
 			if(has_flaw(/datum/charflaw/addiction/lovefiend) && user.has_flaw(/datum/charflaw/addiction/lovefiend))
-				. += span_aiprivradio("[m1] as lovesick as I.")
+				addExamineDetail(., examine_icons, "lovesick", span_aiprivradio("[m1] as lovesick as I."))
 
 			if(has_flaw(/datum/charflaw/addiction/junkie) && user.has_flaw(/datum/charflaw/addiction/junkie))
-				. += span_deadsay("[m1] carrying the same dust marks on their nose as I.")
+				addExamineDetail(., examine_icons, "junkie", span_deadsay("[m1] carrying the same dust marks on their nose as I."))
 
 			if(has_flaw(/datum/charflaw/addiction/smoker) && user.has_flaw(/datum/charflaw/addiction/smoker))
-				. += span_suppradio("[m1] enveloped by the familiar, faint stench of smoke. I know it well.")
+				addExamineDetail(., examine_icons, "smoker", span_suppradio("[m1] enveloped by the familiar, faint stench of smoke. I know it well."))
 
 			if(has_flaw(/datum/charflaw/addiction/alcoholic) && user.has_flaw(/datum/charflaw/addiction/alcoholic))
-				. += span_syndradio("[m1] struggling to hide the hangover, and the stench of spirits. We're alike.")
+				addExamineDetail(., examine_icons, "alcoholic", span_syndradio("[m1] struggling to hide the hangover, and the stench of spirits. We're alike."))
 
 			if(user.has_flaw(/datum/charflaw/addiction/factionalist))
 				var/datum/charflaw/addiction/factionalist/pflaw = user.get_flaw(/datum/charflaw/addiction/factionalist)
 				if(ishuman(user))
 					if(has_flaw(/datum/charflaw/addiction/factionalist))
-						. += span_nicegreen("[m1] is the kind who sticks to their own. I understand.")
+						addExamineDetail(., examine_icons, "factionalist", span_nicegreen("[m1] is the kind who sticks to their own. I understand."))
 						user.sate_addiction(/datum/charflaw/addiction/factionalist)
 					else if(pflaw)
 						if(pflaw.check_faction(src))
-							. += span_nicegreen("One of my own.")
+							addExamineDetail(., examine_icons, "factionalist", span_nicegreen("One of my own."))
 							user.sate_addiction(/datum/charflaw/addiction/factionalist)
 						else
 							user.add_stress(/datum/stressevent/paracrowd)
 
 			if(has_flaw(/datum/charflaw/addiction/masochist) && user.has_flaw(/datum/charflaw/addiction/sadist))
-				. += span_secradio("[m1] marked by scars inflicted for pleasure. A delectable target for my urges.")
+				addExamineDetail(., examine_icons, "masochist", span_secradio("[m1] marked by scars inflicted for pleasure. A delectable target for my urges."))
 
 			if(has_flaw(/datum/charflaw/addiction/sadist) && user.has_flaw(/datum/charflaw/addiction/masochist))
-				. += span_secradio("[m1] looking with eyes filled with a desire to inflict pain. So exciting.")
+				addExamineDetail(., examine_icons, "sadist", span_secradio("[m1] looking with eyes filled with a desire to inflict pain. So exciting."))
 
 			if(has_flaw(/datum/charflaw/addiction/thrillseeker) && user.has_flaw(/datum/charflaw/addiction/thrillseeker))
-				. += span_rose("[m1] twitching for a thrilling fight. So am I.")
+				addExamineDetail(., examine_icons, "thrillseeker", span_rose("[m1] twitching for a thrilling fight. So am I."))
 
 			if(user.has_flaw(/datum/charflaw/averse))
 				var/datum/charflaw/averse/averseflaw = user.get_flaw(/datum/charflaw/averse)
 				if(averseflaw?.check_aversion(user, src))
 					user.add_stress(/datum/stressevent/averse)
-					. += span_secradio("One of <b>them...</b>")
+					addExamineDetail(., examine_icons, "averse", span_secradio("One of <b>them...</b>"))
 
 			if(user.has_flaw(/datum/charflaw/addiction/voyeur) && get_dist(src, user) <= 3)
 				if(charflaws.len)
@@ -1018,26 +1023,26 @@
 						if(cf.voyeur_descriptor)
 							vice_desc.Add(cf.voyeur_descriptor)
 					if(length(vice_desc))
-						. += span_voyeurvice("[m1] [english_list(vice_desc)]...")
+						addExamineDetail(., examine_icons, "voyeur", span_voyeurvice("[m1] [english_list(vice_desc)]..."))
 
 			if(has_flaw(/datum/charflaw/sleepless) && HAS_TRAIT(user, TRAIT_INK_AFFINITY))
-				. += span_secradio("[m1] forsaken by the Dream, sleep escapes them entirely.")
+				addExamineDetail(., examine_icons, "sleepless", span_secradio("[m1] forsaken by the Dream, sleep escapes them entirely."))
 
 			if(HAS_TRAIT(user, TRAIT_EMPATH) && HAS_TRAIT(src, TRAIT_PERMAMUTE))
-				. += span_notice("[m3] no voice. [m1] mute!") // [they have] no voice [they are] mute.
+				addExamineDetail(., examine_icons, "mute", span_notice("[m3] no voice. [m1] mute!")) // [they have] no voice [they are] mute.
 
 		var/villain_text = get_villain_text(user)
 		if(villain_text)
 			. += villain_text
 		var/heretic_text = get_heretic_text(user)
 		if(heretic_text)
-			. += span_notice(heretic_text)
+			addExamineDetail(., examine_icons, get_heretic_icon_key(), span_notice(heretic_text))
 		var/inquisition_text = get_inquisition_text(user)
 		if(inquisition_text)
-			. +=span_notice(inquisition_text)
+			addExamineDetail(., examine_icons, "psydon", span_notice(inquisition_text))
 		var/clergy_text = get_clergy_text(user)
 		if(clergy_text)
-			. +=span_notice(clergy_text)
+			addExamineDetail(., examine_icons, "ten", span_notice(clergy_text))
 
 		if (HAS_TRAIT(src, TRAIT_LEPROSY))
 			. += span_necrosis("A LEPER...")
@@ -1053,20 +1058,24 @@
 		if (HAS_TRAIT(src, TRAIT_BEAUTIFUL) || HAS_TRAIT(src, TRAIT_BEAUTIFUL_UNCANNY) || (issunelf(src) && issunelf(user)))
 			switch (pronouns)
 				if (HE_HIM)
-					. += span_beautiful_masc("[m1] handsome! [we_got_spooked ? "...Something is deeply wrong." : ""]")
+					addExamineDetail(., examine_icons, "beauty_masc", span_beautiful_masc("[m1] handsome! [we_got_spooked ? "...Something is deeply wrong." : ""]"))
 				if (SHE_HER)
-					. += span_beautiful_fem("[m1] beautiful! [we_got_spooked ? "...Something is deeply wrong." : ""]")
+					addExamineDetail(., examine_icons, "beauty_fem", span_beautiful_fem("[m1] beautiful! [we_got_spooked ? "...Something is deeply wrong." : ""]"))
 				if (THEY_THEM, IT_ITS)
-					. += span_beautiful_nb("[m1] good-looking! [we_got_spooked ? "...Something is deeply wrong." : ""]")
+					addExamineDetail(., examine_icons, "beauty_nb", span_beautiful_nb("[m1] good-looking! [we_got_spooked ? "...Something is deeply wrong." : ""]"))
 
 		if (HAS_TRAIT(src, TRAIT_UNSEEMLY))
 			switch (pronouns)
 				if (HE_HIM)
-					. += span_redtext("[m1] revolting!")
+					addExamineDetail(., examine_icons, "unseemly", span_redtext("[m1] revolting!"))
 				if (SHE_HER)
-					. += span_redtext("[m1] repugnant!")
+					addExamineDetail(., examine_icons, "unseemly", span_redtext("[m1] repugnant!"))
 				if (THEY_THEM, IT_ITS)
-					. += span_redtext("[m1] repulsive!")
+					addExamineDetail(., examine_icons, "unseemly", span_redtext("[m1] repulsive!"))
+
+		if(length(examine_icons))
+			var/list/examine_lines = .
+			examine_lines[origin_line_index] += " [renderExamineIcons(examine_icons, user.client)]"
 
 		var/datum/antagonist/vampire/vamp_inspect =src.mind?.has_antag_datum(/datum/antagonist/vampire)
 		if(vamp_inspect && (!SEND_SIGNAL(src, COMSIG_DISGUISE_STATUS)))
@@ -1209,6 +1218,40 @@
 		heretic_text += "🌳"
 
 	return heretic_text
+
+/mob/living/proc/get_heretic_icon_key()
+	if(HAS_TRAIT(src, TRAIT_FREEMAN))
+		return "matthios"
+	if(HAS_TRAIT(src, TRAIT_CABAL))
+		return "zizo"
+	if(HAS_TRAIT(src, TRAIT_HORDE))
+		return "graggar"
+	if(HAS_TRAIT(src, TRAIT_DEPRAVED))
+		return "baotha"
+	return "dustrunner"
+
+/**
+ * Adds an examine line as text, or queues it as an icon with a tooltip.
+ * examine_icons is null when the examiner has examine icons turned off.
+ */
+/proc/addExamineDetail(list/examine_lines, list/examine_icons, icon_key, text_line)
+	if(isnull(examine_icons))
+		examine_lines += text_line
+		return
+
+	examine_icons += list(list(icon_key, text_line))
+
+/proc/renderExamineIcons(list/examine_icons, client/target)
+	var/list/rendered_icons = list()
+	for(var/list/examine_icon as anything in examine_icons)
+		var/icon_html = getExamineIconHtml(examine_icon[1], target)
+		rendered_icons += SPAN_TOOLTIP_DANGEROUS_HTML(examine_icon[2], icon_html)
+
+	return jointext(rendered_icons, " ")
+
+/// Returns the HTML of an examine icon for the given client.
+/proc/getExamineIconHtml(icon_key, client/target)
+	return icon2html('icons/misc/examine.dmi', target, icon_key)
 
 /mob/living/proc/get_inquisition_text(mob/examiner)
 	var/inquisition_text

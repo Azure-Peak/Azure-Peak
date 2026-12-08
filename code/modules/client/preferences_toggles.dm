@@ -466,6 +466,18 @@
 		else
 			to_chat(src, "Examines will have some information behind dropdowns.")
 
+/client/verb/toggle_examine_icons()
+	set category = "Preferences.Options"
+	set name = "Toggle Examine Icons"
+	if(!prefs)
+		return
+	prefs.examine_icons = !prefs.examine_icons
+	prefs.save_preferences()
+	if(prefs.examine_icons)
+		to_chat(src, "Some examine details will be shown as icons with tooltips.")
+	else
+		to_chat(src, "Some examine details will be shown as text.")
+
 /client/verb/toggle_showooc()
 	set category = "Preferences.Options"
 	set name = "Show / Hide OOC"
