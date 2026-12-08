@@ -6,6 +6,7 @@
 	faction_tag = FACTION_DUNDEAD
 	category = FACTION_CAT_HUMANOID
 	progress_noun = "heretics"
+	patron_name = "the Archenemy"
 	mob_types = list(
 		/mob/living/carbon/human/species/human/northern/highwayman/caster/boss/pyromancer = 6,
 		/mob/living/carbon/human/species/human/northern/highwayman/caster/boss/fulgurmancer = 6,

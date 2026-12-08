@@ -9,6 +9,11 @@
 	heals_hunters = FALSE
 	blood_marques_npc = PURGE_BLOOD_MARQUES_NPC
 	blood_marques_played = PURGE_BLOOD_MARQUES_PLAYED
+	reward_bonus_mult = PURGE_REWARD_MULT
+	takeover_bonus_mult = PURGE_REWARD_MULT
+	writ_type = WRIT_TYPE_PURGE
+	levy_exempt = TRUE
+	guild_cut_rate = 0
 	var/list/cult_factions = list(
 		QUEST_FACTION_ZIZITE_CULT,
 		QUEST_FACTION_GRAGGARITE_CULT,

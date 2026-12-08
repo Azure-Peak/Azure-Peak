@@ -37,6 +37,7 @@
 	var/quarry_noun = "outlaw"
 	var/blood_marques_npc = 0
 	var/blood_marques_played = 0
+	var/takeover_bonus_mult = 1
 	var/hunt_tick_id
 	var/party_down_since = 0
 	var/gang_settled = FALSE
@@ -435,7 +436,7 @@
 	var/budget = round((solo ? NOTORIOUS_BOUNTY_REINFORCE_TP_SOLO : NOTORIOUS_BOUNTY_REINFORCE_TP) * share)
 	var/cap = max(1, round((solo ? NOTORIOUS_BOUNTY_REINFORCE_CAP_SOLO : NOTORIOUS_BOUNTY_REINFORCE_CAP) * share))
 	spawn_goons(landmark, budget, cap, immediate = TRUE)
-	var/npc_bonus = (solo ? NOTORIOUS_BOUNTY_NPC_BONUS_SOLO : NOTORIOUS_BOUNTY_NPC_BONUS) * unfilled
+	var/npc_bonus = round((solo ? NOTORIOUS_BOUNTY_NPC_BONUS_SOLO : NOTORIOUS_BOUNTY_NPC_BONUS) * unfilled * takeover_bonus_mult)
 	reward_amount += npc_bonus
 	quest_scroll?.update_quest_text()
 	announce_to_bearer("<b>The [quarry_noun]'s gang arrives.</b> The reward for [boss_name] grows by [npc_bonus] mammon.")
@@ -454,12 +455,30 @@
 	REMOVE_TRAIT(M, TRAIT_DUST_DELETE_GEAR, TRAIT_GENERIC)
 	REMOVE_TRAIT(M, TRAIT_DUST_LEAVE_HEAD, TRAIT_GENERIC)
 
+/datum/quest/kill/notorious_bounty/proc/get_takeover_question()
+	var/leader = boss_name || "a notorious [quarry_noun]"
+	var/list/others = list()
+	var/list/lieutenants = list()
+	for(var/datum/component/notorious_combatant/combatant as anything in get_combatants())
+		var/mob/living/outlaw = combatant.parent
+		if(combatant.lieutenant)
+			lieutenants += outlaw.real_name
+		else if(combatant.combatant_name != boss_name)
+			others += combatant.combatant_name
+	if(!length(others) && !length(lieutenants))
+		return "Would you like to join as [leader]?"
+	if(!length(lieutenants))
+		return "Would you like to join as [leader], or one of the other [quarry_noun]s: [english_list(others)]?"
+	. = "Would you like to join as [leader], or one of their lieutenants?"
+	if(length(others))
+		. += " Other [quarry_noun]s include: [english_list(others)]."
+	. += " Their lieutenants include: [english_list(lieutenants)]."
+
 /datum/quest/kill/notorious_bounty/proc/offer_boss_control()
 	if(takeover_polled || complete || failed)
 		return
 	takeover_polled = TRUE
-	var/question = length(boss_refs) + length(lieutenant_refs) > 1 ? "Bounty hunters are after [boss_name || "a notorious [quarry_noun]"] and their gang. Will you play one of them and fight the bounty hunters off?" : "Bounty hunters are after [boss_name || "a notorious [quarry_noun]"]. Will you play the [quarry_noun] and fight them off?"
-	var/list/candidates = pollGhostCandidates(question, ROLE_NOTORIOUS_BOUNTY, null, null, NOTORIOUS_BOUNTY_POLL_TIME, POLL_IGNORE_NOTORIOUS_BOUNTY, poll_width = NOTORIOUS_BOUNTY_POLL_WIDTH, poll_height = NOTORIOUS_BOUNTY_POLL_HEIGHT)
+	var/list/candidates = pollGhostCandidates(get_takeover_question(), ROLE_NOTORIOUS_BOUNTY, null, null, NOTORIOUS_BOUNTY_POLL_TIME, POLL_IGNORE_NOTORIOUS_BOUNTY, poll_width = NOTORIOUS_BOUNTY_POLL_WIDTH, poll_height = NOTORIOUS_BOUNTY_POLL_HEIGHT)
 	if(complete || failed)
 		return
 	takeover_resolved = TRUE
@@ -497,6 +516,7 @@
 	if(!combatant.lieutenant)
 		player_bonus = fellowship_extras <= 0 ? NOTORIOUS_BOUNTY_PLAYER_BONUS_SOLO : (player_bosses ? NOTORIOUS_BOUNTY_PLAYER_BONUS_EXTRA : NOTORIOUS_BOUNTY_PLAYER_BONUS)
 		player_bosses++
+	player_bonus = round(player_bonus * takeover_bonus_mult)
 	reward_amount += player_bonus
 	announce_to_bearer("<b>[combatant.combatant_name] has been warned of you.</b> The reward rises by [player_bonus] mammon.")
 	var/mob/living/bearer = quest_receiver_reference?.resolve()

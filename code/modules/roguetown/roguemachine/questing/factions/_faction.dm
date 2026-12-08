@@ -14,6 +14,7 @@ GLOBAL_LIST_EMPTY(quest_factions)
 	var/category = FACTION_CAT_HUMANOID
 	var/list/crime_weights
 	var/progress_noun = "malefactors"
+	var/patron_name
 	var/list/variant_chances
 	var/list/variant_factions
 	var/cached_average_tp

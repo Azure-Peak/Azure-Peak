@@ -51,6 +51,7 @@
 #define WRIT_TYPE_RECOVERY "recovery"
 #define WRIT_TYPE_CARRIAGE "carriage"
 #define WRIT_TYPE_TOWNER "towner"
+#define WRIT_TYPE_PURGE "purge"
 
 
 

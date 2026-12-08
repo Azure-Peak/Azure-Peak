@@ -269,6 +269,7 @@ GLOBAL_LIST_EMPTY(quest_scrolls)
 	data["faction_name_singular"] = F?.name_singular
 	data["faction_name_plural"] = F?.name_plural
 	data["faction_progress_noun"] = F?.progress_noun || "foes"
+	data["faction_patron"] = F?.patron_name
 	data["crimes"] = Q.rolled_crimes
 	data["sacral_invoked"] = Q.sacral_hook
 	data["oath_breach"] = Q.oath_breach
