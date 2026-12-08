@@ -298,21 +298,49 @@
 	if(QDELETED(landmark) || !faction)
 		return
 	var/list/pool = list()
+	var/list/weak_pool = list()
 	for(var/path in faction.mob_types)
-		if(ispath(path, /mob/living/carbon/human))
-			pool[path] = faction.mob_types[path]
+		if(!ispath(path, /mob/living/carbon/human) || is_untempered_boss_type(path))
+			continue
+		var/threat = max(initial_threat_point(path), 1)
+		var/weight = faction.mob_types[path] * (threat ** NOTORIOUS_BOUNTY_LIEUTENANT_THREAT_BIAS)
+		if(threat < NOTORIOUS_BOUNTY_LIEUTENANT_MIN_TP)
+			weak_pool[path] = weight
+		else
+			pool[path] = weight
+	if(!length(pool))
+		pool = weak_pool
 	if(!length(pool))
 		return
 	for(var/i in 1 to lieutenant_count(fellowship_extras + 1))
-		var/mob/living/lieutenant = spawn_hidden_mob(landmark, pickweight(pool), is_target = FALSE)
+		var/mob/living/lieutenant = spawn_goon(landmark, pickweight(pool), /obj/effect/quest_spawn)
 		if(!lieutenant)
 			break
-		grant_darkvision(lieutenant)
 		lieutenant.AddComponent(/datum/component/notorious_combatant, src, null, TRUE)
-		var/datum/weakref/lieutenant_ref = WEAKREF(lieutenant)
-		lieutenant_refs += lieutenant_ref
-		goon_refs += lieutenant_ref
-		total_spawned_tp += initial_threat_point(lieutenant.type)
+		lieutenant_refs += WEAKREF(lieutenant)
+		spawn_lieutenant_escort(landmark, NOTORIOUS_BOUNTY_LIEUTENANT_SLOT_TP - initial_threat_point(lieutenant.type))
+
+/datum/quest/kill/notorious_bounty/proc/spawn_lieutenant_escort(obj/effect/landmark/quest_spawner/landmark, budget)
+	for(var/i in 1 to NOTORIOUS_BOUNTY_LIEUTENANT_ESCORT_CAP)
+		var/list/affordable = list()
+		for(var/path in faction.mob_types)
+			if(max(initial_threat_point(path), 1) <= budget)
+				affordable[path] = faction.mob_types[path]
+		if(!length(affordable))
+			return
+		var/mob/living/escort = spawn_goon(landmark, pickweight(affordable), /obj/effect/quest_spawn)
+		if(!escort)
+			return
+		budget -= max(initial_threat_point(escort.type), 1)
+
+/datum/quest/kill/notorious_bounty/proc/spawn_goon(obj/effect/landmark/quest_spawner/landmark, goon_type, effect_type)
+	var/mob/living/goon = spawn_hidden_mob(landmark, goon_type, is_target = FALSE, effect_type = effect_type)
+	if(!goon)
+		return null
+	grant_darkvision(goon)
+	goon_refs += WEAKREF(goon)
+	total_spawned_tp += initial_threat_point(goon.type)
+	return goon
 
 /datum/quest/kill/notorious_bounty/estimate_mob_count()
 	return 1
@@ -393,12 +421,7 @@
 	if(length(to_spawn) > cap)
 		to_spawn.Cut(cap + 1)
 	for(var/goon_type in to_spawn)
-		var/mob/living/goon = spawn_hidden_mob(landmark, goon_type, is_target = FALSE, effect_type = immediate ? null : /obj/effect/quest_spawn)
-		if(!goon)
-			continue
-		grant_darkvision(goon)
-		goon_refs += WEAKREF(goon)
-		total_spawned_tp += initial_threat_point(goon.type)
+		spawn_goon(landmark, goon_type, immediate ? null : /obj/effect/quest_spawn)
 
 /datum/quest/kill/notorious_bounty/proc/spawn_reinforcements(unfilled)
 	var/obj/effect/landmark/quest_spawner/landmark = pending_landmark_ref?.resolve()

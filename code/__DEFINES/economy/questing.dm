@@ -301,6 +301,13 @@
 #define NOTORIOUS_BOUNTY_PLAYER_BONUS_EXTRA 150
 #define NOTORIOUS_BOUNTY_LIEUTENANT_BONUS 90 // Its still a player
 #define NOTORIOUS_BOUNTY_LIEUTENANT_STAT_CAP 11
+// A lieutenant worth less threat than this brings escorts to make up the difference.
+#define NOTORIOUS_BOUNTY_LIEUTENANT_SLOT_TP 30
+#define NOTORIOUS_BOUNTY_LIEUTENANT_ESCORT_CAP 3
+// Roster entries below this are only made lieutenant when the faction has nothing better.
+#define NOTORIOUS_BOUNTY_LIEUTENANT_MIN_TP THREAT_LOW
+// Roster weight is multiplied by threat points to this power when picking a lieutenant.
+#define NOTORIOUS_BOUNTY_LIEUTENANT_THREAT_BIAS 2
 #define NOTORIOUS_BOUNTY_LIEUTENANT_SKILL_CAP SKILL_LEVEL_JOURNEYMAN
 
 // When there's not enough goons, lieutenant will be compensated for with NPC goons
