@@ -8,6 +8,9 @@
 	outfit = /datum/outfit/job/roguetown/mercenary/desert_rider_sahir
 	class_select_category = CLASS_CAT_RANESHENI
 	category_tags = list(CTAG_MERCENARY, CTAG_MERCPARTY_WARMAGE)
+	subclass_choices = list(
+		/datum/class_choice/sahir_weapon,
+	)
 	cmode_music = 'sound/music/combat_desertrider.ogg'
 	subclass_languages = list(/datum/language/raneshi)
 	traits_applied = list(TRAIT_ARCYNE, TRAIT_ALCHEMY_EXPERT)
@@ -65,19 +68,23 @@
 
 	if(H.mind)
 		H.mind.AddSpell(new /datum/action/cooldown/spell/sahir_sandstorm)
-		var/weapons = list("Twin Shamshirs", "Greater Staff")
-		var/weapon_choice = tgui_input_list(H, "Choose your weapon.", "TAKE UP ARMS", weapons)
-		H.set_blindness(0)
-		switch(weapon_choice)
-			if("Twin Shamshirs")
-				beltl = /obj/item/rogueweapon/scabbard/sword
-				beltr = /obj/item/rogueweapon/scabbard/sword
-				r_hand = /obj/item/rogueweapon/sword/sabre/shamshir
-				l_hand = /obj/item/rogueweapon/sword/sabre/shamshir
-			if("Greater Staff")
-				r_hand = /obj/item/rogueweapon/woodstaff/implement/greater
+	H.set_blindness(0)
 
 	H.merctype = 4
+
+/datum/class_choice/sahir_weapon
+	name = "Weapon"
+	options = list(
+		"Twin Shamshirs" = list(
+			"beltl" = /obj/item/rogueweapon/scabbard/sword,
+			"beltr" = /obj/item/rogueweapon/scabbard/sword,
+			"r_hand" = /obj/item/rogueweapon/sword/sabre/shamshir,
+			"l_hand" = /obj/item/rogueweapon/sword/sabre/shamshir,
+		),
+		"Greater Staff" = list(
+			"r_hand" = /obj/item/rogueweapon/woodstaff/implement/greater,
+		),
+	)
 
 /datum/action/cooldown/spell/sahir_sandstorm
 	name = "Ziqa"

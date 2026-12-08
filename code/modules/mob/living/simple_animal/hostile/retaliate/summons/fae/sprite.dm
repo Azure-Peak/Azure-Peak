@@ -1,4 +1,5 @@
 /mob/living/simple_animal/hostile/retaliate/rogue/fae/sprite
+	mob_size = MOB_SIZE_SMALL
 	anatomy_type = /datum/anatomy/winged/trash
 	icon = 'icons/mob/summonable/32x32.dmi'
 	name = "sprite"

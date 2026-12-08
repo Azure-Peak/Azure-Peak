@@ -1,6 +1,5 @@
 GLOBAL_LIST_EMPTY(merc_contracts)
 GLOBAL_LIST_EMPTY(merc_contract_items)
-GLOBAL_LIST_EMPTY(merc_contract_cooldowns)
 GLOBAL_LIST_EMPTY(merc_days_served)
 
 GLOBAL_LIST_INIT(merc_hirer_categories, list(
@@ -109,8 +108,6 @@ GLOBAL_LIST_INIT(merc_hirer_categories, list(
 /proc/advance_merc_contracts_one_day()
 	for(var/datum/merc_contract/contract as anything in GLOB.merc_contracts.Copy())
 		contract.on_day_passed()
-	for(var/datum/mind/merc_mind as anything in GLOB.merc_contract_cooldowns)
-		GLOB.merc_contract_cooldowns[merc_mind] -= MERC_CONTRACT_DAY_LENGTH
 
 /proc/merc_contract_time_text(real_time)
 	return "[station_duration_text(real_time)] ([DisplayTimeText(real_time, 1)])"
@@ -119,11 +116,6 @@ GLOBAL_LIST_INIT(merc_hirer_categories, list(
 	for(var/obj/item/merc_contract/item as anything in GLOB.merc_contract_items.Copy())
 		if(!item.contract && item.merc_ref?.resolve() == merc)
 			qdel(item)
-
-/proc/merc_contract_cooldown_left(mob/living/merc)
-	if(!merc?.mind)
-		return 0
-	return max(0, (GLOB.merc_contract_cooldowns[merc.mind] || 0) - world.time)
 
 /proc/grant_merc_contract(mob/living/carbon/human/merc, in_hand = FALSE)
 	clear_unsigned_merc_contracts(merc)
@@ -159,11 +151,9 @@ GLOBAL_LIST_INIT(merc_hirer_categories, list(
 		))
 	if(!is_merc && !length(contracts))
 		return null
-	var/cooldown = merc_contract_cooldown_left(user)
 	return list(
 		"is_merc" = is_merc,
 		"hired" = hired,
-		"cooldown_text" = cooldown ? merc_contract_time_text(cooldown) : null,
 		"contracts" = contracts,
 	)
 
@@ -529,7 +519,7 @@ GLOBAL_LIST_INIT(merc_hirer_categories, list(
 		if(merc_dead)
 			to_chat(merc, span_notice("[hirer_name] has ended your contract."))
 		else
-			to_chat(merc, span_warning("[hirer_name] has ended your contract early. You cannot take a new contract for [merc_contract_time_text(MERC_CONTRACT_DAY_LENGTH)]."))
+			to_chat(merc, span_warning("[hirer_name] has ended your contract early."))
 		log_quest(merc.ckey, merc.mind, merc, "Contract ended early by [hirer_name][merc_dead ? " while dead" : ""]")
 	if(hirer)
 		to_chat(hirer, span_notice("You end your contract with [merc_name]."))
@@ -537,7 +527,7 @@ GLOBAL_LIST_INIT(merc_hirer_categories, list(
 	if(merc_dead)
 		pay_day()
 	pay_rate()
-	end_contract(merc_dead ? 0 : world.time + MERC_CONTRACT_DAY_LENGTH)
+	end_contract()
 
 /datum/merc_contract/proc/admin_complete()
 	if(day_timer_id)
@@ -556,7 +546,7 @@ GLOBAL_LIST_INIT(merc_hirer_categories, list(
 		to_chat(hirer, span_notice("Your contract with [merc_name] is complete."))
 	end_contract()
 
-/datum/merc_contract/proc/end_contract(cooldown_until = 0)
+/datum/merc_contract/proc/end_contract()
 	if(QDELETED(src))
 		return
 	var/obj/item/merc_contract/item = item_ref?.resolve()
@@ -564,8 +554,6 @@ GLOBAL_LIST_INIT(merc_hirer_categories, list(
 		qdel(item)
 	var/mob/living/carbon/human/merc = merc_ref?.resolve()
 	if(istype(merc))
-		if(cooldown_until && merc.mind)
-			GLOB.merc_contract_cooldowns[merc.mind] = cooldown_until
 		SSroguemachine.mercenary_statue?.sync_mercenary_status(merc, "Available")
 		to_chat(merc, span_notice("Visit a MEISTER to print a new mercenary contract."))
 	qdel(src)
@@ -642,7 +630,7 @@ GLOBAL_LIST_INIT(merc_hirer_categories, list(
 	. += "A mercenary may ask for a daily rate from the hirer. It is held from the hirer's MEISTER account one dae at a time at the start of each dae, and paid at the end of the dae."
 	. += "If the hirer cannot cover the next dae, the mercenary is told and can end the contract immediately without penalty."
 	. += "A mercenary can end their own contract with the \"End Mercenary Contract\" verb once the first dae has passed. They give up their rate and stipend for the dae in progress, but do not have to wait to be hired again."
-	. += "If the hirer ends the contract early, the dae in progress is still paid."
+	. += "If the hirer ends the contract early, the dae in progress is still paid, and the mercenary does not have to wait to be hired again."
 	. += "The hirer and the mercenary can both see the contract and end it from the Mercenary tab of a MEISTER."
 	. += "The hirer and the mercenary can agree to end the contract at any time. The hirer asks with the contract in hand, the mercenary with the \"End Mercenary Contract\" verb, and either can ask at a MEISTER. The rate for the dae in progress is paid, but not the stipend, and the mercenary does not have to wait to be hired again."
 	. += "While hired, contract rewards are split evenly among the fellowship."
@@ -859,9 +847,6 @@ GLOBAL_LIST_INIT(merc_hirer_categories, list(
 		return "A mercenary cannot hire another mercenary."
 	if(get_merc_contract(merc))
 		return "[merc_name] is already hired."
-	var/cooldown = merc_contract_cooldown_left(merc)
-	if(cooldown)
-		return "[merc_name] cannot take a new contract for [merc_contract_time_text(cooldown)]."
 	var/datum/fellowship/F = hirer.current_fellowship
 	if(!F || !F.is_leader(hirer))
 		return "Only a fellowship leader can hire a sellsword."

@@ -591,7 +591,8 @@
 
 /obj/item/clothing/climbing_gear/get_mechanics_examine(mob/living/carbon/human/user)
 	. = ..()
-	. += span_info("Adds the ability to jump/leap towards a wall and climb it.")
+	. += span_info("Adds the ability to jump/leap NEAR a wall and attach to it.")
+	. += span_info("Requires you to land on an openspace adjacent to the wall you are trying to attach to. Slamming into the wall will cause you to fall.")
 	. += span_info("Gives you the leaper trait.")
 
 /obj/item/clothing/climbing_gear/equipped(mob/living/carbon/human/user, slot)

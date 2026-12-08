@@ -1,4 +1,4 @@
-/mob/living/carbon/human/proc/become_skeleton()
+/mob/living/carbon/human/proc/become_skeleton(ask_flavor = TRUE)
 	// Revenant's on_species_loss and on_head_destroyed both call death() — and the
 	// dullahan head's drop_limb assumes the owner is still dullahan, so it runtimes
 	// after a species swap. Replace the head with a vanilla one first under GODMODE,
@@ -63,12 +63,15 @@
 
 
 	// Offer to clear flavor text / OOC notes since they likely don't match a skeleton
-	if(flavortext || ooc_notes)
-		var/clear_choice = alert(src, "Your character is now a skeleton. Would you like to clear your flavor text and OOC notes?", "Skeleton Transformation", "Clear Both", "Keep Both")
+	if(ask_flavor && (flavortext || ooc_notes))
+		var/clear_choice = alert(src, SKELETON_FLAVOR_QUESTION, "Skeleton Transformation", "Clear Both", "Keep Both")
 		if(clear_choice == "Clear Both")
-			if(flavortext)
-				flavortext = null
-				flavortext_cached = ""
-			if(ooc_notes)
-				ooc_notes = null
-				ooc_notes_cached = ""
+			clear_flavor_text()
+
+/mob/living/carbon/human/proc/clear_flavor_text()
+	if(flavortext)
+		flavortext = null
+		flavortext_cached = ""
+	if(ooc_notes)
+		ooc_notes = null
+		ooc_notes_cached = ""

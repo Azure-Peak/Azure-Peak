@@ -7,6 +7,9 @@
 	category_tags = list(CTAG_BANDIT)
 	maximum_possible_slots = 2
 	cmode_music = 'sound/music/combat_physician.ogg'
+	subclass_choices = list(
+		/datum/class_choice/hedgealchemist_armor,
+	)
 	traits_applied = list(TRAIT_MEDICINE_EXPERT, TRAIT_NOSTINK, TRAIT_ALCHEMY_EXPERT, TRAIT_EXPLOSIVE_SUPPLY, TRAIT_BOMBER_EXPERT)
 	subclass_stats = list(
 		STATKEY_INT = 4,
@@ -58,11 +61,10 @@
 					)
 	if(H.mind)
 		H.mind.AddSpell(new /obj/effect/proc_holder/spell/invoked/diagnose/secular)
-		var/armor_options = list("Light Armor", "Medium Armor")
-		var/armor_choice = tgui_input_list(H, "Choose your armor.", "TAKE UP ARMS", armor_options)
 
-		switch(armor_choice)
-			if("Light Armor")
-				ADD_TRAIT(H, TRAIT_DODGEEXPERT, TRAIT_GENERIC)
-			if("Medium Armor")
-				ADD_TRAIT(H, TRAIT_MEDIUMARMOR, TRAIT_GENERIC)
+/datum/class_choice/hedgealchemist_armor
+	name = "Armor"
+	options = list(
+		"Light Armor" = list("traits" = list(TRAIT_DODGEEXPERT)),
+		"Medium Armor" = list("traits" = list(TRAIT_MEDIUMARMOR)),
+	)

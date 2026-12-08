@@ -6,6 +6,9 @@
 	outfit = /datum/outfit/job/roguetown/mercenary/desert_rider
 	class_select_category = CLASS_CAT_RANESHENI
 	category_tags = list(CTAG_MERCENARY, CTAG_MERCPARTY_BULWARK)
+	subclass_choices = list(
+		/datum/class_choice/janissary_weapon,
+	)
 	cmode_music = 'sound/music/combat_desertrider.ogg'
 	subclass_languages = list(/datum/language/raneshi)
 	traits_applied = list(TRAIT_MEDIUMARMOR)
@@ -52,21 +55,24 @@
 		/obj/item/rogueweapon/scabbard/sheath,
 		/obj/item/storage/belt/rogue/pouch/coins/poor
 		)
-	var/weapons = list("Mace & Shield","Spear & Shield")
-	if(H.mind)
-		var/weapon_choice = tgui_input_list(H, "Choose your weapon.", "TAKE UP ARMS", weapons)
-		H.set_blindness(0)
-		switch(weapon_choice)
-			if("Mace & Shield")
-				H.adjust_skillrank_up_to(/datum/skill/combat/maces, 4, TRUE)
-				r_hand = /obj/item/rogueweapon/mace/goden/steel
-				backl = /obj/item/rogueweapon/shield/tower/raneshen
-			if("Spear & Shield")
-				H.adjust_skillrank_up_to(/datum/skill/combat/polearms, 4, TRUE)
-				r_hand = /obj/item/rogueweapon/spear
-				backl = /obj/item/rogueweapon/shield/tower/raneshen
+	H.set_blindness(0)
 	shoes = /obj/item/clothing/shoes/roguetown/shalal
 	belt = /obj/item/storage/belt/rogue/leather/shalal
 	beltl = /obj/item/rogueweapon/sword/long/marlin
 	beltr = /obj/item/rogueweapon/scabbard/sword
 	H.merctype = 4
+
+/datum/class_choice/janissary_weapon
+	name = "Weapon"
+	options = list(
+		"Mace & Shield" = list(
+			"skills" = list(/datum/skill/combat/maces = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/mace/goden/steel,
+			"backl" = /obj/item/rogueweapon/shield/tower/raneshen,
+		),
+		"Spear & Shield" = list(
+			"skills" = list(/datum/skill/combat/polearms = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/spear,
+			"backl" = /obj/item/rogueweapon/shield/tower/raneshen,
+		),
+	)

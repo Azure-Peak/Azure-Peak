@@ -403,7 +403,7 @@
 //** BODY **//
 
 /datum/npc_body/northern_commoner/soldier/highwayman
-	aggro_lines_file = "strings/rt/highwaymanaggrolines.txt"
+	voice = /datum/npc_voice/bandit
 
 /datum/npc_body/northern_commoner/soldier/highwayman/get_head_sellprice()
 	return HEAD_BOUNTY_HIGHWAYMAN

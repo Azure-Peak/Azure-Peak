@@ -101,3 +101,66 @@
       warscholars. The sovl of PSYDON, is back. ENDURE with it.
   - rscdel: non-guardian Psyvault staff no longer use any aggro lines, making them
       mute outside of spellcasting (necessary for the mobs to function)
+2026-12-07:
+  Ollanius:
+  - bugfix: Should allow VIsored Burgonets to be repaired.
+  WeNeedMorePhoron:
+  - rscdel: Removed divine blast
+  - rscadd: All missionaries regain Divine Bolt again, using the old-ish balance where
+      it is a shittier Arcyne Bolt at 25 damage
+  - balance: Divine Bolt will now refunds 75% devotion when you hit a NPC. This is
+      explicitly stated to be an OOC thing and not supposed to be mentioned in RP.
+  - balance: Remove the massive buff infestation got for PVE
+  - balance: Remove the 4x - 5x damage increase that Pestilent Blade's Pestilent Plague
+      gave vs NPC
+  - rscadd: Revert unatomized changes of blood volume regeneration +10 being applied
+      below 224 instead of 122 blood volume. NPC and PC should stop standing up way
+      more often while supposedly bleeding out.
+2026-12-08:
+  BobProductive:
+  - qol: Changed and clarified climbing gear's mechanics tab
+  Ryan180602:
+  - rscadd: rossan shield/woadblade donor item resprites by dakken
+  WeNeedMorePhoron:
+  - rscadd: Agency in ATC allows you to access export license. Export license can
+      be toggled on and off.
+  - rscadd: NPCs will now attempt to dodge out of the wave of projectiles and telegraphed
+      strikes. Their ability to do so is based on the charging time and the speed
+      of a projectile. Things like arrows and crossbow bolts are far less easy to
+      dodge. They will also attempt to proactively strafe.
+  - rscadd: Substantially refactored and redid how NPC voicelines are done so that
+      they appear more intelligent and they will speak out their action. Did I mention
+      they'll call out where they're hitting to make baiting extremely easy.
+  - rscadd: Added NPC tactics level which determine how smartly a NPC fight, independent
+      of their stats now.
+  - rscadd: Migrated over 100+ classes multiple input into a singular choice modal.
+      Most of these modals are mandatory and will reopen on close
+  - rscadd: Moved class preview to a new TGUI based interface with much better and
+      prettier formatting, which also support the newly migrated classes.
+  - rscadd: Changed motto in class selection to match the new lore for Bloak
+  - bugfix: Fixed an issue with vampire lord double counting, and lich improperly
+      removing your old class selection leading to case where you can get miracles
+      as say, a rounstart miracles class or fail to free up job slot
+  - rscadd: Animals are now classified as tiny -> small -> human-sized -> large ->
+      massive. Kicking simple animals in circumstances that knock down human will
+      stun them, according to their size and characteristics, just like normal human.
+  - rscadd: ' Being stunned now have a status effect icon'
+  - rscadd: Blockades now work on a two waves system, and you can call the second
+      wave early. Intermission is 2 minutes from 3 minutes.
+  - rscadd: Finishing a Blockade gives +1 Triumph to every online Steward and Clerk.
+      Triumphs for beating it goes from 1 to 3.
+  - rscadd: Incursion & Perilous reworked to work like the new blockade
+  - rscadd: Notorious healing now respects DNR and also heal to the point of recovery.
+      Changed some flavor texts.
+  - rscadd: Reflavored Veteran contracts as proclamation, and put in the IC fiction
+      of proclaiming you're hunting your enemies openly. This should make it easier
+      to talk about it in a non-gamey way. They also show how much rewards / threats
+      you will get OOCly.
+  - rscadd: Proclaiming a contract will also multiply the amount of threats cleared.
+  - rscadd: Towner contracts may select regions
+  - rscadd: Ending a contract unilaterally with a Merc no longer prevents them from
+      being rehired.
+  radarseas:
+  - rscadd: Added Cmode tracks to custom music that aren't added but used on some
+      classes + Some flavour text to most tracks.
+  - bugfix: Hotfixes disguised Matthios amulet
