@@ -76,7 +76,6 @@
 /mob/living/simple_animal/hostile/retaliate/rogue/werewolf_npc/f/Initialize(mapload)
 	. = ..()
 	regenerate_icons()
-	regenerate_icons()
 	ADD_TRAIT(src, TRAIT_SIMPLE_WOUNDS, TRAIT_GENERIC)
 	ADD_TRAIT(src, TRAIT_SILVER_WEAK, TRAIT_GENERIC)
 	ADD_TRAIT(src, TRAIT_NPC_EXAMINE, TRAIT_GENERIC)

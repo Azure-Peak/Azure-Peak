@@ -137,7 +137,6 @@
 	else
 		real_name = pick(world.file2list("strings/rt/names/elf/elfdm.txt"))
 
-	update_hair()
 	update_body()
 
 
