@@ -54,3 +54,24 @@
 /obj/item/tablecloth/silk/get_mechanics_examine(mob/user)
 	. = ..()
 	. += span_info("Tablecloths not only function like cloth - in regards to being able to clean messes, but can also be worn on the head in a pinch.")
+
+/obj/item/tablecloth/hankerchief
+	name = "silk hankerchief"
+	desc = "A section of silken cloth, and a vital piece of decor for any self-respecting party."
+	icon = 'modular/Neu_Food/icons/cookware/misc.dmi'
+	dropshrink = 0.5
+	grid_width = 32
+	grid_height = 32
+	icon_state = "hankerchief"
+
+/obj/item/tablecloth/hankerchief/psy
+	icon_state = "hankerchief_psy"
+
+/obj/item/tablecloth/hankerchief/rosa
+	icon_state = "hankerchief_rosa"
+
+/obj/item/tablecloth/hankerchief/azurosa
+	icon_state = "hankerchief_azurosa"
+
+/obj/item/tablecloth/hankerchief/fancy
+	icon_state = "hankerchief_fancy"
