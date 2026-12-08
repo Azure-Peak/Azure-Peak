@@ -455,8 +455,11 @@ GLOBAL_LIST_EMPTY(external_rsc_urls)
 		update_movement_keys()
 
 	if(alert_mob_dupe_login)
-		spawn()
-			alert(mob, "You have logged in already with another key this round, please log out of this one NOW or risk being banned!")
+		if(is_localhost())
+			to_chat(src, span_warning("You have logged in with the same key / IP that is already in round, but because you're in localhost there'll be no popup warning"))
+		else
+			spawn()
+				alert(mob, "You have logged in already with another key this round, please log out of this one NOW or risk being banned!")
 
 	tgui_panel.initialize()
 	stat_panel.initialize(
