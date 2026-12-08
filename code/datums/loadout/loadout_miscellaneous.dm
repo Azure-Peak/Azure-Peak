@@ -67,7 +67,6 @@
 	name = "Hankerchief"
 	path = /obj/item/tablecloth/hankerchief
 	sort_category = "Misc"
-	cost = 1
 
 /datum/loadout_item/hankerchieffancy
 	name = "Hankerchief, Fancy"
