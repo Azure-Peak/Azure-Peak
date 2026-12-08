@@ -1,20 +1,3 @@
-GLOBAL_LIST_INIT(ranger_aggro, list(
-	"Hold still.",
-	"You won't outrun my arrows.",
-	"I see you.",
-	"Nowhere to hide.",
-	"One shot is all I need.",
-	"Slow is smooth, smooth is fast",
-	"An arrow to your knee.",
-	"Take aim... and..-",
-	"Missing isn't something I do",
-	"Stay back if you value your life.",
-	"I don't miss.",
-	"That was a warning shot.",
-	"*laugh",
-	"*shake",
-))
-
 /mob/living/carbon/human/species/human/northern/outlaw_ranger
 	ai_controller = /datum/ai_controller/human_npc/archer
 	faction = list(FACTION_DUNDEAD)
@@ -35,7 +18,7 @@ GLOBAL_LIST_INIT(ranger_aggro, list(
 /mob/living/carbon/human/species/human/northern/outlaw_ranger/after_creation()
 	..()
 	AddComponent(/datum/component/ai_aggro_system)
-	SEND_SIGNAL(src, COMSIG_MOB_MODIFY_AGGRO_LINES, GLOB.ranger_aggro, TRUE)
+	AddComponent(/datum/component/npc_barks, /datum/npc_voice/bandit/ranger)
 	name = pick("the Marksman", "the Bowman", "the Deadeye", "the Hunter", "the Sharpshooter")
 	real_name = name
 	job = "Outlaw"
@@ -48,7 +31,6 @@ GLOBAL_LIST_INIT(ranger_aggro, list(
 	equipOutfit(new /datum/outfit/job/roguetown/npc/mini_boss/ranger)
 	update_hair()
 	update_body()
-	AddComponent(/datum/component/npc_death_line)
 	random_voice_NPC()
 	random_hair_NPC()
 	random_eye_color_NPC()

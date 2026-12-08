@@ -1,4 +1,0 @@
-author: "WeNeedMorePhoron"
-delete-after: True
-changes:
-  - rscadd: "Revert unatomized changes of blood volume regeneration +10 being applied below 224 instead of 122 blood volume. NPC and PC should stop standing up way more often while supposedly bleeding out."

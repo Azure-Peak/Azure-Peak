@@ -101,3 +101,18 @@
       warscholars. The sovl of PSYDON, is back. ENDURE with it.
   - rscdel: non-guardian Psyvault staff no longer use any aggro lines, making them
       mute outside of spellcasting (necessary for the mobs to function)
+2026-12-07:
+  Ollanius:
+  - bugfix: Should allow VIsored Burgonets to be repaired.
+  WeNeedMorePhoron:
+  - rscdel: Removed divine blast
+  - rscadd: All missionaries regain Divine Bolt again, using the old-ish balance where
+      it is a shittier Arcyne Bolt at 25 damage
+  - balance: Divine Bolt will now refunds 75% devotion when you hit a NPC. This is
+      explicitly stated to be an OOC thing and not supposed to be mentioned in RP.
+  - balance: Remove the massive buff infestation got for PVE
+  - balance: Remove the 4x - 5x damage increase that Pestilent Blade's Pestilent Plague
+      gave vs NPC
+  - rscadd: Revert unatomized changes of blood volume regeneration +10 being applied
+      below 224 instead of 122 blood volume. NPC and PC should stop standing up way
+      more often while supposedly bleeding out.

@@ -7,6 +7,11 @@
 	subclass_languages = list(/datum/language/kazengunese)
 	class_select_category = CLASS_CAT_KAZENGUN
 	category_tags = list(CTAG_MERCENARY, CTAG_MERCPARTY_VANGUARD)
+	subclass_choices = list(
+		/datum/class_choice/rumaclan_tattoos,
+		/datum/class_choice/rumaclan_attire,
+		/datum/class_choice/rumaclan_gunin_weapon,
+	)
 	traits_applied = list(TRAIT_BLOOD_RESISTANCE, TRAIT_NOPAINSTUN, TRAIT_HONORBOUND)
 	cmode_music = 'sound/music/combat_Kazengun_Runaway_Chariot.ogg' //'sound/music/combat_Kazengun_Overlord.ogg' also exists.
 	subclass_stats = list(
@@ -47,75 +52,94 @@
 		)
 	H.merctype = 9
 
-/datum/outfit/job/roguetown/mercenary/rumaclan/pre_equip(mob/living/carbon/human/H, visualsOnly)
-	..()
-	if(H.mind)
-		var/tattoos = list("Defiant (Blacksteel, fragile)","Harmonious (Plate, balanced)","Enduring (Padded, durable)")
-		var/tattoo_choice = tgui_input_list(H, "Choose your tattoos", "WHAT MARKS DO YOU CARRY?", tattoos)
-		switch(tattoo_choice)
-			if("Defiant (Blacksteel, fragile)")
-				armor = /obj/item/clothing/suit/roguetown/armor/manual/meditation/body/easttats/ruma/blacksteel //200 blacksteel
-			if("Harmonious (Plate, balanced)")
-				armor = /obj/item/clothing/suit/roguetown/armor/manual/meditation/body/easttats/ruma //250 plate
-			if("Enduring (Padded, durable)")
-				armor = /obj/item/clothing/suit/roguetown/armor/manual/meditation/body/easttats/ruma/padded //300 padded
-				H.adjust_skillrank_up_to(/datum/skill/misc/medicine, SKILL_LEVEL_NOVICE, TRUE) //you're going to need it.
-		var/clothing = list("White Shirt","Dark Shirt","Dress")
-		var/clothing_choice = tgui_input_list(H, "Choose your attire.", "WHAT SILK SWATHES YOU?", clothing)
-		switch(clothing_choice)
-			if("White Shirt")
-				l_hand = /obj/item/clothing/suit/roguetown/shirt/undershirt/eastshirt2
-			if("Dark Shirt")
-				l_hand = /obj/item/clothing/suit/roguetown/shirt/undershirt/eastshirt1
-			if("Dress")
-				l_hand = /obj/item/clothing/suit/roguetown/shirt/dress/captainrobe
-		var/weapons = list("Ruma Hwando (Onehanded sabre)","Golden Ruma Hwando","Ssangsudo (Heavy sword)", "Nodachi (Two-Handed sword)", "Naginata & Tanto (Polearm & dagger)","Kodachi & Tanto (Shortsword & dagger)","Longbow & Kodachi","Longbow & Tanto")
-		var/weapon_choice = tgui_input_list(H, "Choose your weapon.", "WHEN STEEL MUST SPEAK...", weapons)
-		switch(weapon_choice)
-			if("Ruma Hwando (Onehanded sabre)")
-				H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_EXPERT, TRUE)
-				beltr = /obj/item/rogueweapon/scabbard/sword/kazengun/steel
-				beltl = /obj/item/rogueweapon/sword/sabre/mulyeog/rumahench
-			if("Golden Ruma Hwando")
-				H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_EXPERT, TRUE)
-				beltr = /obj/item/rogueweapon/scabbard/sword/kazengun/gold
-				beltl = /obj/item/rogueweapon/sword/sabre/mulyeog/rumacaptain
-			if("Ssangsudo (Heavy sword)")
-				H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_EXPERT, TRUE)
-				beltr = /obj/item/rogueweapon/scabbard/sword/kazengun/noparry
-				beltl = /obj/item/rogueweapon/sword/long/kriegmesser/ssangsudo
-			if("Nodachi (Two-Handed sword)")
-				H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_EXPERT, TRUE)
-				r_hand = /obj/item/rogueweapon/greatsword/nodachi
-				backl = /obj/item/rogueweapon/scabbard/gwstrap/nodachi
-			if("Naginata & Tanto (Polearm & dagger)")
-				H.adjust_skillrank_up_to(/datum/skill/combat/polearms, SKILL_LEVEL_EXPERT, TRUE) //j-man suffices for the knife here.
-				r_hand = /obj/item/rogueweapon/spear/naginata
-				backl = /obj/item/rogueweapon/scabbard/gwstrap
-				beltr = /obj/item/rogueweapon/scabbard/sheath/kazengun
-				beltl = /obj/item/rogueweapon/huntingknife/idagger/steel/kazengun
-			if("Kodachi & Tanto (Shortsword & dagger)")
-				H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_EXPERT, TRUE) //Gets two expert skills due to taking the weaker sword.
-				H.adjust_skillrank_up_to(/datum/skill/combat/knives, SKILL_LEVEL_EXPERT, TRUE)
-				r_hand = /obj/item/rogueweapon/sword/short/kazengun
-				backl = /obj/item/rogueweapon/scabbard/sword/kazengun/kodachi
-				beltr = /obj/item/rogueweapon/scabbard/sheath/kazengun
-				beltl = /obj/item/rogueweapon/huntingknife/idagger/steel/kazengun
-			if("Longbow & Kodachi") //You lack the speed to skirmish, so engage with the bow and finish with the blade.
-				H.adjust_skillrank_up_to(/datum/skill/combat/bows, SKILL_LEVEL_JOURNEYMAN, TRUE) //Balancing for the hefty damage.
-				H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_EXPERT, TRUE)
-				beltr = /obj/item/quiver/arrows
-				backl = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/longbow //Note that you lack the perception to aim this well.
-				beltl = /obj/item/rogueweapon/scabbard/sword/kazengun/kodachi
-				r_hand = /obj/item/rogueweapon/sword/short/kazengun
-			if("Longbow & Tanto") //If you really want to lean into being a ranged combatant.
-				H.adjust_skillrank_up_to(/datum/skill/combat/bows, SKILL_LEVEL_EXPERT, TRUE) //Still not as good as a sasu with a recurve.
-				H.adjust_skillrank_up_to(/datum/skill/combat/knives, SKILL_LEVEL_EXPERT, TRUE)
-				beltr = /obj/item/quiver/arrows
-				backl = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/longbow
-				beltl = /obj/item/rogueweapon/scabbard/sheath/kazengun
-				r_hand = /obj/item/rogueweapon/huntingknife/idagger/steel/kazengun
+/datum/class_choice/rumaclan_tattoos
+	name = "Tattoos"
+	desc = "WHAT MARKS DO YOU CARRY?"
+	options = list(
+		"Defiant (Blacksteel, fragile)" = list(
+			"armor" = /obj/item/clothing/suit/roguetown/armor/manual/meditation/body/easttats/ruma/blacksteel, //200 blacksteel
+		),
+		"Harmonious (Plate, balanced)" = list(
+			"armor" = /obj/item/clothing/suit/roguetown/armor/manual/meditation/body/easttats/ruma, //250 plate
+		),
+		"Enduring (Padded, durable)" = list(
+			"armor" = /obj/item/clothing/suit/roguetown/armor/manual/meditation/body/easttats/ruma/padded, //300 padded
+			"skills" = list(/datum/skill/misc/medicine = SKILL_LEVEL_NOVICE), //you're going to need it.
+		),
+	)
 
+/datum/class_choice/rumaclan_attire
+	name = "Attire"
+	desc = "WHAT SILK SWATHES YOU?"
+	slot = "l_hand"
+	options = list(
+		"White Foreign Shirt" = /obj/item/clothing/suit/roguetown/shirt/undershirt/eastshirt2,
+		"Black Foreign Shirt" = /obj/item/clothing/suit/roguetown/shirt/undershirt/eastshirt1,
+		"Foreign Robes" = /obj/item/clothing/suit/roguetown/shirt/dress/captainrobe,
+	)
+
+/datum/class_choice/rumaclan_gunin_weapon
+	name = "Weapon"
+	desc = "WHEN STEEL MUST SPEAK..."
+	options = list(
+		"Ruma Hwando (Onehanded sabre)" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT),
+			"beltr" = /obj/item/rogueweapon/scabbard/sword/kazengun/steel,
+			"beltl" = /obj/item/rogueweapon/sword/sabre/mulyeog/rumahench,
+		),
+		"Samjeongdo" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT),
+			"beltr" = /obj/item/rogueweapon/scabbard/sword/kazengun/gold,
+			"beltl" = /obj/item/rogueweapon/sword/sabre/mulyeog/rumacaptain,
+		),
+		"Ssangsudo (Heavy sword)" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT),
+			"beltr" = /obj/item/rogueweapon/scabbard/sword/kazengun/noparry,
+			"beltl" = /obj/item/rogueweapon/sword/long/kriegmesser/ssangsudo,
+		),
+		"Nodachi (Two-Handed sword)" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/greatsword/nodachi,
+			"backl" = /obj/item/rogueweapon/scabbard/gwstrap/nodachi,
+		),
+		"Naginata & Tanto (Polearm & dagger)" = list(
+			"skills" = list(/datum/skill/combat/polearms = SKILL_LEVEL_EXPERT), //j-man suffices for the knife here.
+			"r_hand" = /obj/item/rogueweapon/spear/naginata,
+			"backl" = /obj/item/rogueweapon/scabbard/gwstrap,
+			"beltr" = /obj/item/rogueweapon/scabbard/sheath/kazengun,
+			"beltl" = /obj/item/rogueweapon/huntingknife/idagger/steel/kazengun,
+		),
+		"Kodachi & Tanto (Shortsword & dagger)" = list(
+			"skills" = list( //Gets two expert skills due to taking the weaker sword.
+				/datum/skill/combat/swords = SKILL_LEVEL_EXPERT,
+				/datum/skill/combat/knives = SKILL_LEVEL_EXPERT,
+			),
+			"r_hand" = /obj/item/rogueweapon/sword/short/kazengun,
+			"backl" = /obj/item/rogueweapon/scabbard/sword/kazengun/kodachi,
+			"beltr" = /obj/item/rogueweapon/scabbard/sheath/kazengun,
+			"beltl" = /obj/item/rogueweapon/huntingknife/idagger/steel/kazengun,
+		),
+		"Longbow & Kodachi" = list( //You lack the speed to skirmish, so engage with the bow and finish with the blade.
+			"skills" = list(
+				/datum/skill/combat/bows = SKILL_LEVEL_JOURNEYMAN, //Balancing for the hefty damage.
+				/datum/skill/combat/swords = SKILL_LEVEL_EXPERT,
+			),
+			"beltr" = /obj/item/quiver/arrows,
+			"backl" = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/longbow, //Note that you lack the perception to aim this well.
+			"beltl" = /obj/item/rogueweapon/scabbard/sword/kazengun/kodachi,
+			"r_hand" = /obj/item/rogueweapon/sword/short/kazengun,
+		),
+		"Longbow & Tanto" = list( //If you really want to lean into being a ranged combatant.
+			"skills" = list(
+				/datum/skill/combat/bows = SKILL_LEVEL_EXPERT, //Still not as good as a sasu with a recurve.
+				/datum/skill/combat/knives = SKILL_LEVEL_EXPERT,
+			),
+			"beltr" = /obj/item/quiver/arrows,
+			"backl" = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/longbow,
+			"beltl" = /obj/item/rogueweapon/scabbard/sheath/kazengun,
+			"r_hand" = /obj/item/rogueweapon/huntingknife/idagger/steel/kazengun,
+		),
+	)
 
 /datum/advclass/mercenary/rumaclan_sasu
 	name = "Ruma Clan Sasu"
@@ -126,6 +150,11 @@
 	subclass_languages = list(/datum/language/kazengunese)
 	class_select_category = CLASS_CAT_KAZENGUN
 	category_tags = list(CTAG_MERCENARY, CTAG_MERCPARTY_MARKSMAN)
+	subclass_choices = list(
+		/datum/class_choice/rumaclan_tattoos,
+		/datum/class_choice/rumaclan_attire,
+		/datum/class_choice/rumaclan_sasu_weapon,
+	)
 	traits_applied = list(TRAIT_BLOOD_RESISTANCE, TRAIT_NOPAINSTUN, TRAIT_HONORBOUND)
 	subclass_stats = list(
 		STATKEY_SPD = 4,
@@ -156,6 +185,7 @@
 	..()
 	H.set_blindness(0)
 	to_chat(H, span_warning("You are a skirmisher of the Clan, matchless with a bow. So long as the coin is good, you have no problem taking up most jobs on behalf of either yourself, your leading Seonjang, or the Clan as a whole."))
+	belt = /obj/item/storage/belt/rogue/leather
 	cloak = /obj/item/clothing/cloak/eastcloak1
 	shirt = /obj/item/clothing/suit/roguetown/armor/manual/meditation/chest/easttats/ruma //light brigadine.
 	pants = /obj/item/clothing/under/roguetown/heavy_leather_pants/eastpants2
@@ -169,89 +199,82 @@
 		)
 	H.merctype = 9
 
-/datum/outfit/job/roguetown/mercenary/rumaclan_sasu/pre_equip(mob/living/carbon/human/H, visualsOnly)
-	..()
-	if(H.mind)
-		var/tattoos = list("Defiant (Blacksteel, fragile)","Harmonious (Plate, balanced)","Enduring (Padded, durable)")
-		var/tattoo_choice = tgui_input_list(H, "Choose your tattoos", "WHAT MARKS DO YOU CARRY?", tattoos)
-		switch(tattoo_choice)
-			if("Defiant (Blacksteel, fragile)")
-				armor = /obj/item/clothing/suit/roguetown/armor/manual/meditation/body/easttats/ruma/blacksteel //200 blacksteel
-			if("Harmonious (Plate, balanced)")
-				armor = /obj/item/clothing/suit/roguetown/armor/manual/meditation/body/easttats/ruma //250 plate
-			if("Enduring (Padded, durable)")
-				armor = /obj/item/clothing/suit/roguetown/armor/manual/meditation/body/easttats/ruma/padded //300 padded
-				H.adjust_skillrank_up_to(/datum/skill/misc/medicine, SKILL_LEVEL_NOVICE, TRUE) //you're going to need it.
-		var/clothing = list("White Shirt","Dark Shirt","Dress")
-		var/clothing_choice = tgui_input_list(H, "Choose your attire.", "WHAT SILK SWATHES YOU?", clothing)
-		switch(clothing_choice)
-			if("White Shirt")
-				l_hand = /obj/item/clothing/suit/roguetown/shirt/undershirt/eastshirt2
-			if("Dark Shirt")
-				l_hand = /obj/item/clothing/suit/roguetown/shirt/undershirt/eastshirt1
-			if("Dress")
-				l_hand = /obj/item/clothing/suit/roguetown/shirt/dress/captainrobe
-		var/weapons = list("Bow & Tanto","Bow & Kodachi","Sling & Tanto","Sling & Kodachi","Kodachi & Tanto","Kodachi, Tanto, & Tossblades","Dual Tanto","Blacksteel Tanto")
-		var/weapon_choice = tgui_input_list(H, "Choose your weapon.", "WHEN STEEL MUST SPEAK...", weapons)
-		switch(weapon_choice)
-			if("Bow & Tanto")
-				H.adjust_skillrank_up_to(/datum/skill/combat/bows, SKILL_LEVEL_MASTER, TRUE) //Dedicated bow user, best skill there.
-				H.adjust_skillrank_up_to(/datum/skill/combat/knives, SKILL_LEVEL_EXPERT, TRUE)
-				belt = /obj/item/storage/belt/rogue/leather
-				beltr = /obj/item/quiver/arrows
-				backl = /obj/item/gun/ballistic/revolver/grenadelauncher/bow
-				beltl = /obj/item/rogueweapon/scabbard/sheath/kazengun
-				r_hand = /obj/item/rogueweapon/huntingknife/idagger/steel/kazengun
-			if("Bow & Kodachi")
-				H.adjust_skillrank_up_to(/datum/skill/combat/bows, SKILL_LEVEL_EXPERT, TRUE) //bit more of a hybrid, so a touch less bow skill.
-				H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_EXPERT, TRUE)
-				belt = /obj/item/storage/belt/rogue/leather
-				beltr = /obj/item/quiver/arrows
-				backl = /obj/item/gun/ballistic/revolver/grenadelauncher/bow
-				beltl = /obj/item/rogueweapon/scabbard/sword/kazengun/kodachi
-				r_hand = /obj/item/rogueweapon/sword/short/kazengun
-			if("Sling & Tanto")
-				H.adjust_skillrank_up_to(/datum/skill/combat/slings, SKILL_LEVEL_MASTER, TRUE) //Dedicated sling user, best skill there.
-				H.adjust_skillrank_up_to(/datum/skill/combat/knives, SKILL_LEVEL_EXPERT, TRUE)
-				belt = /obj/item/storage/belt/rogue/leather
-				beltr = /obj/item/quiver/sling/iron
-				beltl = /obj/item/gun/ballistic/revolver/grenadelauncher/sling
-				backl = /obj/item/rogueweapon/scabbard/sheath/kazengun
-				r_hand = /obj/item/rogueweapon/huntingknife/idagger/steel/kazengun
-			if("Sling & Kodachi")
-				H.adjust_skillrank_up_to(/datum/skill/combat/slings, SKILL_LEVEL_EXPERT, TRUE) //Another hybrid.
-				H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_EXPERT, TRUE)
-				belt = /obj/item/storage/belt/rogue/leather
-				beltr = /obj/item/quiver/sling/iron
-				beltl = /obj/item/gun/ballistic/revolver/grenadelauncher/sling
-				backl = /obj/item/rogueweapon/scabbard/sword/kazengun/kodachi
-				r_hand = /obj/item/rogueweapon/sword/short/kazengun
-			if("Kodachi & Tanto") //Melee versatility without sacrificing belt storage.
-				H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_EXPERT, TRUE)
-				H.adjust_skillrank_up_to(/datum/skill/combat/knives, SKILL_LEVEL_EXPERT, TRUE)
-				belt = /obj/item/storage/belt/rogue/leather
-				r_hand = /obj/item/rogueweapon/sword/short/kazengun
-				backl = /obj/item/rogueweapon/scabbard/sword/kazengun/kodachi
-				beltr = /obj/item/rogueweapon/scabbard/sheath/kazengun
-				beltl = /obj/item/rogueweapon/huntingknife/idagger/steel/kazengun
-			if("Kodachi, Tanto, & Tossblades") //Melee and a touch of ranged versatility, but not much spare belt-room.
-				H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_EXPERT, TRUE)
-				H.adjust_skillrank_up_to(/datum/skill/combat/knives, SKILL_LEVEL_EXPERT, TRUE)
-				belt = /obj/item/storage/belt/rogue/leather/tossbelt/blade/black/kazengun //uses iron throwing stars for now, no sprite for steel ones.
-				r_hand = /obj/item/rogueweapon/sword/short/kazengun
-				backl = /obj/item/rogueweapon/scabbard/sword/kazengun/kodachi
-				beltr = /obj/item/rogueweapon/scabbard/sheath/kazengun
-				beltl = /obj/item/rogueweapon/huntingknife/idagger/steel/kazengun
-			if("Dual Tanto") //Dual wield silliness, or simply to have a backup knife.
-				H.adjust_skillrank_up_to(/datum/skill/combat/knives, SKILL_LEVEL_EXPERT, TRUE)
-				ADD_TRAIT(H, TRAIT_DUALWIELDER, TRAIT_GENERIC) //Expect ~25% parry chance vs equal skill, good luck.
-				belt = /obj/item/storage/belt/rogue/leather
-				r_hand = /obj/item/rogueweapon/huntingknife/idagger/steel/kazengun
-				backl = /obj/item/rogueweapon/scabbard/sheath/kazengun
-				beltr = /obj/item/rogueweapon/scabbard/sheath/kazengun
-				beltl = /obj/item/rogueweapon/huntingknife/idagger/steel/kazengun
-			if("Blacksteel Tanto")
-				H.adjust_skillrank_up_to(/datum/skill/combat/knives, SKILL_LEVEL_EXPERT, TRUE)
-				belt = /obj/item/storage/belt/rogue/leather
-				beltr = /obj/item/rogueweapon/scabbard/sheath/kazengun
-				beltl = /obj/item/rogueweapon/huntingknife/idagger/blacksteel/kazengun
+/datum/class_choice/rumaclan_sasu_weapon
+	name = "Weapon"
+	desc = "WHEN STEEL MUST SPEAK..."
+	options = list(
+		"Bow & Tanto" = list(
+			"skills" = list(
+				/datum/skill/combat/bows = SKILL_LEVEL_MASTER, //Dedicated bow user, best skill there.
+				/datum/skill/combat/knives = SKILL_LEVEL_EXPERT,
+			),
+			"beltr" = /obj/item/quiver/arrows,
+			"backl" = /obj/item/gun/ballistic/revolver/grenadelauncher/bow,
+			"beltl" = /obj/item/rogueweapon/scabbard/sheath/kazengun,
+			"r_hand" = /obj/item/rogueweapon/huntingknife/idagger/steel/kazengun,
+		),
+		"Bow & Kodachi" = list(
+			"skills" = list(
+				/datum/skill/combat/bows = SKILL_LEVEL_EXPERT, //bit more of a hybrid, so a touch less bow skill.
+				/datum/skill/combat/swords = SKILL_LEVEL_EXPERT,
+			),
+			"beltr" = /obj/item/quiver/arrows,
+			"backl" = /obj/item/gun/ballistic/revolver/grenadelauncher/bow,
+			"beltl" = /obj/item/rogueweapon/scabbard/sword/kazengun/kodachi,
+			"r_hand" = /obj/item/rogueweapon/sword/short/kazengun,
+		),
+		"Sling & Tanto" = list(
+			"skills" = list(
+				/datum/skill/combat/slings = SKILL_LEVEL_MASTER, //Dedicated sling user, best skill there.
+				/datum/skill/combat/knives = SKILL_LEVEL_EXPERT,
+			),
+			"beltr" = /obj/item/quiver/sling/iron,
+			"beltl" = /obj/item/gun/ballistic/revolver/grenadelauncher/sling,
+			"backl" = /obj/item/rogueweapon/scabbard/sheath/kazengun,
+			"r_hand" = /obj/item/rogueweapon/huntingknife/idagger/steel/kazengun,
+		),
+		"Sling & Kodachi" = list(
+			"skills" = list(
+				/datum/skill/combat/slings = SKILL_LEVEL_EXPERT, //Another hybrid.
+				/datum/skill/combat/swords = SKILL_LEVEL_EXPERT,
+			),
+			"beltr" = /obj/item/quiver/sling/iron,
+			"beltl" = /obj/item/gun/ballistic/revolver/grenadelauncher/sling,
+			"backl" = /obj/item/rogueweapon/scabbard/sword/kazengun/kodachi,
+			"r_hand" = /obj/item/rogueweapon/sword/short/kazengun,
+		),
+		"Kodachi & Tanto" = list( //Melee versatility without sacrificing belt storage.
+			"skills" = list(
+				/datum/skill/combat/swords = SKILL_LEVEL_EXPERT,
+				/datum/skill/combat/knives = SKILL_LEVEL_EXPERT,
+			),
+			"r_hand" = /obj/item/rogueweapon/sword/short/kazengun,
+			"backl" = /obj/item/rogueweapon/scabbard/sword/kazengun/kodachi,
+			"beltr" = /obj/item/rogueweapon/scabbard/sheath/kazengun,
+			"beltl" = /obj/item/rogueweapon/huntingknife/idagger/steel/kazengun,
+		),
+		"Kodachi, Tanto, & Tossblades" = list( //Melee and a touch of ranged versatility, but not much spare belt-room.
+			"skills" = list(
+				/datum/skill/combat/swords = SKILL_LEVEL_EXPERT,
+				/datum/skill/combat/knives = SKILL_LEVEL_EXPERT,
+			),
+			"belt" = /obj/item/storage/belt/rogue/leather/tossbelt/blade/black/kazengun, //uses iron throwing stars for now, no sprite for steel ones.
+			"r_hand" = /obj/item/rogueweapon/sword/short/kazengun,
+			"backl" = /obj/item/rogueweapon/scabbard/sword/kazengun/kodachi,
+			"beltr" = /obj/item/rogueweapon/scabbard/sheath/kazengun,
+			"beltl" = /obj/item/rogueweapon/huntingknife/idagger/steel/kazengun,
+		),
+		"Dual Tanto" = list( //Dual wield silliness, or simply to have a backup knife.
+			"skills" = list(/datum/skill/combat/knives = SKILL_LEVEL_EXPERT),
+			"traits" = list(TRAIT_DUALWIELDER), //Expect ~25% parry chance vs equal skill, good luck.
+			"r_hand" = /obj/item/rogueweapon/huntingknife/idagger/steel/kazengun,
+			"backl" = /obj/item/rogueweapon/scabbard/sheath/kazengun,
+			"beltr" = /obj/item/rogueweapon/scabbard/sheath/kazengun,
+			"beltl" = /obj/item/rogueweapon/huntingknife/idagger/steel/kazengun,
+		),
+		"Blacksteel Tanto" = list(
+			"skills" = list(/datum/skill/combat/knives = SKILL_LEVEL_EXPERT),
+			"beltr" = /obj/item/rogueweapon/scabbard/sheath/kazengun,
+			"beltl" = /obj/item/rogueweapon/huntingknife/idagger/blacksteel/kazengun,
+		),
+	)

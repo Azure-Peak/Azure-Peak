@@ -11,11 +11,6 @@
 		/datum/advclass/homesteader,
 		/datum/advclass/elder,
 	)
-	eligible_regions = list(
-		THREAT_REGION_AZURE_GROVE,
-		THREAT_REGION_AZUREAN_COAST,
-		THREAT_REGION_UNDERDARK,
-	)
 	varieties = list(
 		"clay" = list(
 			"label" = "Pottery Materials",

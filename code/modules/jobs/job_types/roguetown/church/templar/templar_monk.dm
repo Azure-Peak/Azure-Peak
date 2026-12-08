@@ -29,6 +29,9 @@
 		"The Verses and Acts of the Ten" = /obj/item/book/rogue/bibble,
 	)
 	extra_context = "This subclass can choose from multiple disciplines. The further your chosen discipline strays from unarmed combat, however, the greater your skills in fistfighting and wrestling will atrophy. Taking a Quarterstaff provides a minor bonus to Perception, but removes the 'Dodge Expert' trait."
+	subclass_choices = list(
+		/datum/class_choice/templar_monk_weapon,
+	)
 
 /datum/outfit/job/roguetown/templar/monk/pre_equip(mob/living/carbon/human/H)
 	..()
@@ -110,44 +113,6 @@
 
 /datum/outfit/job/roguetown/templar/monk/choose_loadout(mob/living/carbon/human/H)
 	. = ..()
-	var/weapons = list("Pugilist","Katar","Knuckledusters","Quarterstaff")
-	switch(H.patron?.type)
-		if(/datum/patron/divine/eora)
-			weapons += "Close Caress"
-		if(/datum/patron/divine/abyssor)
-			weapons += "Barotrauma"
-		if(/datum/patron/divine/ravox)
-			weapons += "Arbiter"
-		if(/datum/patron/divine/astrata)
-			weapons += "Solar Scepter"
-		if(/datum/patron/divine/noc)
-			weapons += "Lunar Crescent"
-
-	var/weapon_choice = tgui_input_list(H,"Choose your weapon.", "TAKE UP ARMS", weapons)
-	switch(weapon_choice)
-		if("Pugilist")
-			H.adjust_skillrank_up_to(/datum/skill/misc/athletics, SKILL_LEVEL_MASTER, TRUE)
-			H.put_in_hands(new /obj/item/clothing/gloves/roguetown/bandages/pugilist(H))
-		if("Katar")
-			H.put_in_hands(new /obj/item/rogueweapon/katar(H))
-		if("Knuckledusters")
-			H.put_in_hands(new /obj/item/clothing/gloves/roguetown/knuckles(H))
-		if("Quarterstaff")
-			H.adjust_skillrank_up_to(/datum/skill/combat/staves, SKILL_LEVEL_EXPERT, TRUE)
-			H.put_in_hands(new /obj/item/rogueweapon/woodstaff/quarterstaff/steel/holysee(H))
-		if("Close Caress")
-			H.put_in_hands(new /obj/item/clothing/gloves/roguetown/knuckles/eora(H))
-		if("Barotrauma")
-			H.put_in_hands(new /obj/item/rogueweapon/katar/abyssor(H))
-		if("Arbiter")
-			H.put_in_hands(new /obj/item/rogueweapon/katar/ravox(H))
-		if("Solar Scepter")
-			H.adjust_skillrank_up_to(/datum/skill/combat/staves, SKILL_LEVEL_EXPERT, TRUE)
-			H.put_in_hands(new /obj/item/rogueweapon/woodstaff/quarterstaff/steel/astrata(H))
-		if("Lunar Crescent")
-			H.adjust_skillrank_up_to(/datum/skill/combat/staves, SKILL_LEVEL_EXPERT, TRUE)
-			H.put_in_hands(new /obj/item/rogueweapon/woodstaff/quarterstaff/steel/noc(H))
-
 	// -- Start of section for god specific bonuses --
 	if(H.patron?.type == /datum/patron/divine/undivided)
 		H.adjust_skillrank(/datum/skill/magic/holy, SKILL_LEVEL_NOVICE, TRUE)
@@ -198,3 +163,44 @@
 	if(H.patron?.type == /datum/patron/divine/ravox)
 		H.adjust_skillrank(/datum/skill/misc/athletics, SKILL_LEVEL_NOVICE, TRUE)
 	// -- End of section for god specific bonuses --
+
+/datum/class_choice/templar_monk_weapon
+	name = "Weapon"
+	options = list(
+		"Pugilist" = list(
+			"skills" = list(/datum/skill/misc/athletics = SKILL_LEVEL_MASTER),
+			"r_hand" = /obj/item/clothing/gloves/roguetown/bandages/pugilist,
+		),
+		"Katar" = list(
+			"r_hand" = /obj/item/rogueweapon/katar,
+		),
+		"Knuckledusters" = list(
+			"r_hand" = /obj/item/clothing/gloves/roguetown/knuckles,
+		),
+		"Quarterstaff" = list(
+			"skills" = list(/datum/skill/combat/staves = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/woodstaff/quarterstaff/steel/holysee,
+		),
+		"Close Caress" = list(
+			"patron" = /datum/patron/divine/eora,
+			"r_hand" = /obj/item/clothing/gloves/roguetown/knuckles/eora,
+		),
+		"Barotrauma" = list(
+			"patron" = /datum/patron/divine/abyssor,
+			"r_hand" = /obj/item/rogueweapon/katar/abyssor,
+		),
+		"Arbiter" = list(
+			"patron" = /datum/patron/divine/ravox,
+			"r_hand" = /obj/item/rogueweapon/katar/ravox,
+		),
+		"Solar Scepter" = list(
+			"patron" = /datum/patron/divine/astrata,
+			"skills" = list(/datum/skill/combat/staves = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/woodstaff/quarterstaff/steel/astrata,
+		),
+		"Lunar Crescent" = list(
+			"patron" = /datum/patron/divine/noc,
+			"skills" = list(/datum/skill/combat/staves = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/woodstaff/quarterstaff/steel/noc,
+		),
+	)

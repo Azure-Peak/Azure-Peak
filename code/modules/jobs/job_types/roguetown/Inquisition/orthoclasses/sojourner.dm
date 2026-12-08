@@ -10,6 +10,9 @@
 	outfit = /datum/outfit/job/roguetown/sojourner
 	subclass_languages = list(/datum/language/otavan, /datum/language/celestial)
 	category_tags = list(CTAG_ORTHODOXIST)
+	subclass_choices = list(
+		/datum/class_choice/sojourner_defense,
+	)
 	traits_applied = list(
 		TRAIT_CIVILIZEDBARBARIAN,
 		TRAIT_BLOOD_RESISTANCE,
@@ -50,7 +53,6 @@
 
 /datum/outfit/job/roguetown/sojourner/pre_equip(mob/living/carbon/human/H, visualsOnly)
 	..()
-	has_loadout = TRUE
 	if(H.mind)
 		H.mind.AddSpell(new /datum/action/cooldown/spell/fist_of_psydon)
 		H.mind.AddSpell(new /datum/action/cooldown/spell/grasp_of_psydon())
@@ -115,15 +117,18 @@
 
 	change_origin(H, /datum/virtue/origin/naledi, "Holy order")//These are Naledi we make them actually Naledi
 
-/datum/outfit/job/roguetown/sojourner/choose_loadout(mob/living/carbon/human/H)
-	. = ..()
-	var/list/armor_choices = list("Light Armor", "Bare Skin (Sewing Repair)", "Bare Skin (Meditation Repair)")
-	var/armor_choice = tgui_input_list(H,"Choose your DEFENSE.", "HOW WILL YOU ENDURE?", armor_choices)
-	switch(armor_choice)
-		if("Light Armor")
-			H.equip_to_slot_or_del(new /obj/item/clothing/suit/roguetown/armor/gambeson/heavy/pontifex, SLOT_ARMOR, TRUE)
-			H.equip_to_slot_or_del(new /obj/item/clothing/suit/roguetown/shirt/robe/pointfex, SLOT_SHIRT, TRUE) //Yes, the item is spelled this way in the code.
-		if("Bare Skin (Sewing Repair)") //does not get a chest-only skin layer, as ward layers there and is superior.
-			H.equip_to_slot_or_del(new /obj/item/clothing/suit/roguetown/armor/manual/tool/needle/body/disciple, SLOT_ARMOR, TRUE) //a heavy gambeson.
-		if("Bare Skin (Meditation Repair)")
-			H.equip_to_slot_or_del(new /obj/item/clothing/suit/roguetown/armor/manual/meditation/body/disciple, SLOT_ARMOR, TRUE) //Identical to other skin option aside from repair method.
+/datum/class_choice/sojourner_defense
+	name = "Defense"
+	desc = "HOW WILL YOU ENDURE?"
+	options = list(
+		"Light Armor" = list(
+			"armor" = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy/pontifex,
+			"shirt" = /obj/item/clothing/suit/roguetown/shirt/robe/pointfex, //Yes, the item is spelled this way in the code.
+		),
+		"Bare Skin (Sewing Repair)" = list( //does not get a chest-only skin layer, as ward layers there and is superior.
+			"armor" = /obj/item/clothing/suit/roguetown/armor/manual/tool/needle/body/disciple, //a heavy gambeson.
+		),
+		"Bare Skin (Meditation Repair)" = list(
+			"armor" = /obj/item/clothing/suit/roguetown/armor/manual/meditation/body/disciple, //Identical to other skin option aside from repair method.
+		),
+	)

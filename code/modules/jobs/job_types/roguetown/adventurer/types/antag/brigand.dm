@@ -6,6 +6,9 @@
 	outfit = /datum/outfit/job/roguetown/bandit/brigand
 	category_tags = list(CTAG_BANDIT)
 	cmode_music = 'sound/music/cmode/antag/combat_thewall.ogg'
+	subclass_choices = list(
+		/datum/class_choice/brigand_weapon,
+	)
 	traits_applied = list(TRAIT_MEDIUMARMOR)
 	subclass_stats = list(
 		STATKEY_STR = 4,//have you seen this idiot's starting gear and skill spread??
@@ -55,14 +58,17 @@
 	armor = /obj/item/clothing/suit/roguetown/armor/plate/cuirass/iron
 	id = /obj/item/mattcoin
 	H.adjust_blindness(-3)
-	var/weapons = list("Battleaxe & Cudgel","Flail & Shield")
-	if(H.mind)
-		var/weapon_choice = tgui_input_list(H, "Choose your weapon.", "TAKE UP ARMS", weapons)
-		H.set_blindness(0)
-		switch(weapon_choice)
-			if("Battleaxe & Cudgel") //one weapon to hurt people one weapon to kill people
-				backl= /obj/item/rogueweapon/stoneaxe/battle
-				beltr = /obj/item/rogueweapon/mace/cudgel
-			if("Flail & Shield") //plate users beware, you're in for a scare!
-				backl= /obj/item/rogueweapon/shield/wood
-				beltr = /obj/item/rogueweapon/flail
+	H.set_blindness(0)
+
+/datum/class_choice/brigand_weapon
+	name = "Weapon"
+	options = list(
+		"Battle Axe & Cudgel" = list( //one weapon to hurt people one weapon to kill people
+			"backl" = /obj/item/rogueweapon/stoneaxe/battle,
+			"beltr" = /obj/item/rogueweapon/mace/cudgel,
+		),
+		"Flail & Shield" = list( //plate users beware, you're in for a scare!
+			"backl" = /obj/item/rogueweapon/shield/wood,
+			"beltr" = /obj/item/rogueweapon/flail,
+		),
+	)

@@ -270,7 +270,7 @@ export const QuestDebugPanel = () => {
                       <Stack.Item>
                         <Button
                           icon="forward"
-                          tooltip="Fire the running timer now (hunt or wave timeout, end of intermission, blockade arrival)"
+                          tooltip="Fire the running timer now (hunt or wave timeout, end of intermission, blockade arrival, blockade final wave)"
                           disabled={!q.timer_label}
                           onClick={() => act('skip_timer', { ref: q.ref })}
                         />

@@ -32,6 +32,7 @@
 /datum/status_effect/incapacitating/stun
 	id = "stun"
 	alert_type = /atom/movable/screen/alert/status_effect/stun
+	mob_effect_icon_state = "eff_stunned"
 
 /atom/movable/screen/alert/status_effect/stun
 	name = "Stunned"

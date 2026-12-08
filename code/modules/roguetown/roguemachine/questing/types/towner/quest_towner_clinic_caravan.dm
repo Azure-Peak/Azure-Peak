@@ -17,10 +17,6 @@
 		/datum/advclass/elder,
 		/datum/advclass/heartfelt/retinue/physician,
 	)
-	eligible_regions = list(
-		THREAT_REGION_MOUNT_DECAP,
-		THREAT_REGION_AZUREAN_COAST,
-	)
 	varieties = list(
 		"potions" = list(
 			"label" = "Medical Supplies",
