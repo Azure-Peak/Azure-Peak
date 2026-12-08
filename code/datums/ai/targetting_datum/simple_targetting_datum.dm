@@ -62,6 +62,16 @@
 /datum/targetting_datum/basic/ignore_faction/faction_check(mob/living/living_mob, mob/living/the_target)
 	return FALSE
 
+/datum/targetting_datum/basic/marked
+	var/list/marks = list()
+
+/datum/targetting_datum/basic/marked/can_attack(mob/living/living_mob, atom/the_target)
+	if(!(WEAKREF(the_target) in marks))
+		var/list/aggro_table = living_mob.ai_controller?.blackboard[BB_MOB_AGGRO_TABLE]
+		if(!aggro_table?[the_target])
+			return FALSE
+	return ..()
+
 GLOBAL_DATUM_INIT(conjured_targetting, /datum/targetting_datum/basic/conjured, new)
 
 /datum/targetting_datum/basic/conjured

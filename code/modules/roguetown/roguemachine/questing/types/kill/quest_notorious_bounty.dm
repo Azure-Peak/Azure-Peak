@@ -49,6 +49,9 @@
 	var/list/bound_intruders = list()
 	var/list/watched_fighters = list()
 	var/list/interference_strikes = list()
+	var/list/interference_forces = list()
+	var/datum/targetting_datum/basic/marked/interference_targetting
+	var/interference_levy_type = /mob/living/carbon/human/species/human/northern/militia
 	var/party_wiped = FALSE
 
 /datum/quest/kill/notorious_bounty/Destroy()
@@ -593,6 +596,8 @@
 	bound_hunters.Cut()
 	bound_intruders.Cut()
 	interference_strikes.Cut()
+	for(var/datum/weakref/W as anything in interference_forces.Copy())
+		despawn_interference_force(W)
 	for(var/datum/weakref/W as anything in watched_fighters)
 		var/mob/living/M = W.resolve()
 		if(QDELETED(M))
@@ -623,9 +628,10 @@
 	if(interference_strikes[W] < NOTORIOUS_BOUNTY_INTERFERENCE_STRIKES)
 		to_chat(intruder, span_userdanger("You are interfering with a [quest_type] contract. Attack again and you will be leashed to the battleground until it ends."))
 		return
-	INVOKE_ASYNC(src, PROC_REF(bind_intruder), intruder)
+	var/struck_outlaws = !!victim.GetComponent(/datum/component/notorious_combatant)
+	INVOKE_ASYNC(src, PROC_REF(bind_intruder), intruder, struck_outlaws)
 
-/datum/quest/kill/notorious_bounty/proc/bind_intruder(mob/living/intruder)
+/datum/quest/kill/notorious_bounty/proc/bind_intruder(mob/living/intruder, struck_outlaws)
 	if(!ground_active || QDELETED(intruder) || intruder.GetComponent(/datum/component/battleground_bound))
 		return
 	if(!in_ground(intruder))
@@ -633,7 +639,78 @@
 	bound_intruders += WEAKREF(intruder)
 	intruder.AddComponent(/datum/component/battleground_bound, leash_origin, NOTORIOUS_BOUNTY_LEASH_RANGE)
 	to_chat(intruder, span_warning("You have entered the battleground. You cannot leave until the fight is over."))
-	message_admins("[key_name_admin(intruder)] was bound to the battleground of [quest_type] '[boss_name]' for attacking its fighters.")
+	message_admins("[key_name_admin(intruder)] was bound to the battleground of [quest_type] '[boss_name]' for attacking its [struck_outlaws ? "[quarry_noun]s" : "hunters"].")
+	spawn_interference_force(intruder, struck_outlaws)
+
+/datum/quest/kill/notorious_bounty/proc/pick_interference_force(struck_outlaws)
+	. = list()
+	var/budget = NOTORIOUS_BOUNTY_INTERFERENCE_TP
+	if(!struck_outlaws || !faction)
+		for(var/i in 1 to round(budget / NOTORIOUS_BOUNTY_INTERFERENCE_LEVY_TP))
+			. += interference_levy_type
+		return
+	while(length(.) < NOTORIOUS_BOUNTY_INTERFERENCE_CAP)
+		var/list/affordable = list()
+		for(var/path in faction.mob_types)
+			if(initial_threat_point(path) <= budget)
+				affordable[path] = faction.mob_types[path]
+		if(!length(affordable))
+			return
+		var/picked = pickweight(affordable)
+		. += picked
+		budget -= initial_threat_point(picked)
+
+/datum/quest/kill/notorious_bounty/proc/spawn_interference_force(mob/living/intruder, struck_outlaws)
+	var/list/spots = list()
+	for(var/turf/open/T in view(NOTORIOUS_BOUNTY_INTERFERENCE_SPAWN_RANGE, intruder))
+		if(in_ground(T) && !istype(T, /turf/open/transparent/openspace) && !is_blocked_turf(T, TRUE))
+			spots += T
+	if(!length(spots))
+		return
+	if(!interference_targetting)
+		interference_targetting = new
+	var/datum/weakref/intruder_ref = WEAKREF(intruder)
+	interference_targetting.marks |= intruder_ref
+	var/list/force = list()
+	for(var/path in pick_interference_force(struck_outlaws))
+		var/mob/living/M = new path(pick(spots))
+		if(struck_outlaws)
+			M.faction |= "quest"
+			if(faction.faction_tag)
+				M.faction |= faction.faction_tag
+			ADD_TRAIT(M, TRAIT_CONTRACT_HOSTILE, CONTRACT_SPAWN_TRAIT)
+		else
+			M.faction = list("quest")
+		M.mark_contract_spawned()
+		grant_darkvision(M)
+		M.add_filter(NOTORIOUS_BOUNTY_INTERFERENCE_FILTER, 2, list("type" = "outline", "color" = struck_outlaws ? NOTORIOUS_BOUNTY_INTERFERENCE_COLOR_OUTLAW : NOTORIOUS_BOUNTY_INTERFERENCE_COLOR_LEVY, "size" = 1))
+		force += WEAKREF(M)
+	interference_forces[intruder_ref] = force
+	update_interference_forces()
+
+/datum/quest/kill/notorious_bounty/proc/update_interference_forces()
+	for(var/datum/weakref/intruder_ref as anything in interference_forces.Copy())
+		var/mob/living/intruder = intruder_ref.resolve()
+		if(QDELETED(intruder) || intruder.stat != CONSCIOUS)
+			despawn_interference_force(intruder_ref)
+			continue
+		for(var/datum/weakref/W as anything in interference_forces[intruder_ref])
+			var/mob/living/M = W.resolve()
+			if(QDELETED(M) || M.stat == DEAD || !istype(M.ai_controller))
+				continue
+			if(M.ai_controller.blackboard[BB_TARGETTING_DATUM] != interference_targetting)
+				M.ai_controller.set_blackboard_key(BB_TARGETTING_DATUM, interference_targetting)
+			var/datum/component/ai_aggro_system/aggro = M.GetComponent(/datum/component/ai_aggro_system)
+			aggro?.add_threat_to_mob_capped(intruder, AGGRO_THREAT_CAP, AGGRO_THREAT_CAP)
+
+/datum/quest/kill/notorious_bounty/proc/despawn_interference_force(datum/weakref/intruder_ref)
+	for(var/datum/weakref/W as anything in interference_forces[intruder_ref])
+		var/mob/living/M = W.resolve()
+		if(QDELETED(M) || M.stat == DEAD)
+			continue
+		qdel(M)
+	interference_forces -= intruder_ref
+	interference_targetting?.marks -= intruder_ref
 
 /datum/quest/kill/notorious_bounty/proc/unbind(mob/living/M)
 	var/datum/component/battleground_bound/leash = M?.GetComponent(/datum/component/battleground_bound)
@@ -641,6 +718,7 @@
 		qdel(leash)
 
 /datum/quest/kill/notorious_bounty/proc/bind_hunters()
+	update_interference_forces()
 	var/list/party = get_hunting_party()
 	for(var/datum/weakref/W as anything in bound_hunters.Copy())
 		var/mob/living/M = W.resolve()
