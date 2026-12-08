@@ -27,3 +27,11 @@
 /obj/item/natural/bundle/cloth/bandage/full
 	icon_state = "bandageroll2"
 	amount = 4
+
+/obj/item/natural/cloth/hankerchief
+	name = "hankerchief"
+	desc = "A section of silken cloth"
+	icon = 'icons/roguetown/items/surgery.dmi'
+	icon_state = "hankerchief"
+	bundletype = null
+	bandage_health = 100 //Smaller than a strap of cloth. You probably shouldn't be using this to stop a throbbing wound.
