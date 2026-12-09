@@ -220,16 +220,6 @@
 	desc = "Typical fashion of the best engineers."
 	icon_state = "artishirt"
 
-/obj/item/clothing/suit/roguetown/shirt/apothshirt
-	name = "apothecary shirt"
-	desc = "When trudging through late-autumn forests, one needs to keep warm."
-	icon_state = "nbshirt"
-	item_state = "nbshirt"
-	r_sleeve_status = SLEEVE_NORMAL
-	l_sleeve_status = SLEEVE_NORMAL
-	body_parts_covered = CHEST|VITAL
-	boobed = FALSE
-
 //Royal clothing:
 //................ Royal Dress (Ball Gown)............... //
 /obj/item/clothing/suit/roguetown/shirt/dress/royal

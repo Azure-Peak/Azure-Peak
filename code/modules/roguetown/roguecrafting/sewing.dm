@@ -1757,7 +1757,7 @@
 	category = "Tabards"
 	result = list(/obj/item/clothing/suit/roguetown/armor/longcoat/snowcoat)
 	reqs = list(/obj/item/natural/cloth = 2,
-				obj/item/natural/hide/cured = 1,
+				/obj/item/natural/hide/cured = 1,
 				/obj/item/natural/fur = 1,
 				/obj/item/natural/fibers = 1)
 	craftdiff = 4
@@ -1767,7 +1767,7 @@
 	category = "Tabards"
 	result = list(/obj/item/clothing/suit/roguetown/armor/longcoat/snowdress)
 	reqs = list(/obj/item/natural/cloth = 2,
-				obj/item/natural/hide/cured = 1,
+				/obj/item/natural/hide/cured = 1,
 				/obj/item/natural/fur = 1,
 				/obj/item/natural/fibers = 1)
 	craftdiff = 4
