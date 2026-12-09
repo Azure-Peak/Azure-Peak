@@ -1881,3 +1881,15 @@
 	)
 	result_item = null
 	custom_name = TRUE
+
+// Grasshand
+/obj/item/enchantingkit/weapon/grasshand_gobstaff
+	name = "'Goblin Staff' morphing elixir"
+	desc = "A small container of special morphing dust, perfect to make a specific item. It can be used to alter the appearance of any Staffed Implement, or a Quarterstaff."
+	target_items = list(
+		/obj/item/rogueweapon/woodstaff/implement/grand,
+		/obj/item/rogueweapon/woodstaff/implement/greater,
+		/obj/item/rogueweapon/woodstaff/implement,
+		/obj/item/rogueweapon/woodstaff/quarterstaff
+	)
+	result_item = /obj/item/rogueweapon/example/goblinstaff

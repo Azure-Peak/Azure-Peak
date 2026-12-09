@@ -5538,3 +5538,11 @@
 	icon_state = "visoredburgeonetdec"
 	item_state = "visoredburgeonetdec"
 	anvilrepair = /datum/skill/craft/armorsmithing
+
+// Grasshand
+/obj/item/rogueweapon/example/goblinstaff
+	name = "goblin warstaff"
+	desc = "Hewn from a heartwood branch and topped with the skull of a giant zaw, this warstaff bares all the hallmarks \
+	of craftmanship from those who tread within the Terrorbog."
+	icon_state = "grasshand_gobstaff"
+	icon = 'icons/obj/items/donor_weapons_64.dmi'
