@@ -589,6 +589,8 @@ GLOBAL_VAR_INIT(farm_animals, FALSE)
 		// Spawn the item(s)
 		for(var/j in 1 to amount)
 			var/obj/item/I = new path(Tsec)
+			if(QDELETED(I))
+				continue
 			I.add_mob_blood(src)
 			if(istype(I,/obj/item/reagent_containers/food/snacks))
 				I.item_flags |= FRESH_FOOD_ITEM
@@ -648,6 +650,8 @@ GLOBAL_VAR_INIT(farm_animals, FALSE)
 
 		for(var/j in 1 to amount)
 			var/obj/item/I = new path(Tsec)
+			if(QDELETED(I))
+				continue
 			I.add_mob_blood(src)
 			if(istype(I, /obj/item/reagent_containers/food/snacks))
 				I.item_flags |= FRESH_FOOD_ITEM
