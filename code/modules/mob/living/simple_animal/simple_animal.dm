@@ -685,6 +685,8 @@
 		// Spawn the item(s)
 		for(var/j in 1 to amount)
 			var/obj/item/I = new path(Tsec)
+			if(QDELETED(I))
+				continue
 			I.add_mob_blood(src)
 			if(istype(I,/obj/item/reagent_containers/food/snacks))
 				I.item_flags |= FRESH_FOOD_ITEM
@@ -744,6 +746,8 @@
 
 		for(var/j in 1 to amount)
 			var/obj/item/I = new path(Tsec)
+			if(QDELETED(I))
+				continue
 			I.add_mob_blood(src)
 			if(istype(I, /obj/item/reagent_containers/food/snacks))
 				I.item_flags |= FRESH_FOOD_ITEM
@@ -1001,7 +1005,7 @@
 	update_transform()
 	update_mob_action_buttons()
 
-/mob/living/simple_animal/update_transform()
+/mob/living/simple_animal/update_transform(forcepixel, animate_offsets = FALSE, offset_time)
 	var/matrix/ntransform = matrix(transform) //aka transform.Copy()
 	var/changed = FALSE
 
