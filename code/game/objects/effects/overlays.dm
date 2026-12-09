@@ -63,3 +63,17 @@
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 	alpha = 0
 	vis_flags = NONE
+
+GLOBAL_DATUM_INIT(canopy_cutout, /obj/effect/overlay/canopy_cutout, new)
+
+/obj/effect/overlay/canopy_cutout
+	name = ""
+	icon = 'icons/effects/light_overlays/light_96.dmi'
+	icon_state = "light"
+	plane = CANOPY_CUTOUT_PLANE
+	pixel_x = -32
+	pixel_y = -32
+	appearance_flags = RESET_COLOR | TILE_BOUND
+	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+	alpha = CANOPY_CUTOUT_ALPHA
+	vis_flags = NONE

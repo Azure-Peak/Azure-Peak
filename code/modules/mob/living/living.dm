@@ -19,6 +19,7 @@
 		real_name = name
 	faction += "[REF(src)]"
 	GLOB.mob_living_list += src
+	vis_contents += GLOB.canopy_cutout
 	init_faith()
 
 /mob/living/Destroy()

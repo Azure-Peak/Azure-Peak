@@ -782,6 +782,7 @@
 		if(hud_used)
 			if(hud_used.cmode_button)
 				hud_used.cmode_button.update_icon()
+		update_canopy_plane()
 		return
 	if(cmode)
 		playsound_local(src, 'sound/misc/comboff.ogg', 100)
@@ -806,12 +807,19 @@
 	if(hud_used)
 		if(hud_used.cmode_button)
 			hud_used.cmode_button.update_icon()
+	update_canopy_plane()
 	on_cmode()
 
 #undef CMODE_SHAKE_ANIMATION
 
 /mob/proc/on_cmode()
 	return
+
+/mob/proc/update_canopy_plane()
+	if(!hud_used)
+		return
+	var/atom/movable/screen/plane_master/canopy/canopy = hud_used.plane_masters["[CANOPY_PLANE]"]
+	canopy?.backdrop(src)
 
 /mob
 	var/last_aimhchange = 0
