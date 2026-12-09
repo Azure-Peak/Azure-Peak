@@ -1455,7 +1455,6 @@
 		/datum/sprite_accessory/hair/facial/vox/neck,
 		)
 
-// Slime hair shouldn't be recolorable, should match body color. They're one big mass of goop.
 /datum/customizer/bodypart_feature/hair/head/humanoid/slime
 	customizer_choices = list(/datum/customizer_choice/bodypart_feature/hair/head/humanoid/slime)
 
@@ -1463,9 +1462,5 @@
 	customizer_choices = list(/datum/customizer_choice/bodypart_feature/hair/facial/humanoid/slime)
 
 /datum/customizer_choice/bodypart_feature/hair/head/humanoid/slime
-	custom_hair_color = FALSE
-	allows_accessory_color_customization = FALSE
 
 /datum/customizer_choice/bodypart_feature/hair/facial/humanoid/slime
-	allows_accessory_color_customization = FALSE
-	custom_hair_color = FALSE
