@@ -69,6 +69,10 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 	var/limbs_id		//this is used if you want to use a different species limb sprites. Mainly used for angels as they look like humans.
 	var/clothes_id //id for clothes
 	var/name	// this is the fluff name. these will be left generic (such as 'Lizardperson' for the lizard race) so servers can change them to whatever
+	/// Cosmetic race titles available in character creation.
+	var/list/race_titles
+	/// Selected cosmetic title for this particular body.
+	var/race_title
 	var/desc
 	var/desc_title
 	var/list/mechanics_explanations // if this species has unique mechanics, explain each of them here. try to keep separate mechanics separated as individual list items
@@ -413,7 +417,7 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 
 //Called when cloning, copies some vars that should be kept
 /datum/species/proc/copy_properties_from(datum/species/old_species)
-	return
+	race_title = sanitize_inlist_no_pick(old_species.race_title, race_titles, null)
 
 //Please override this locally if you want to define when what species qualifies for what rank if human authority is enforced.
 /datum/species/proc/qualifies_for_rank(rank, list/features)
@@ -522,6 +526,8 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 			var/datum/organ_dna/new_dna = neworgan.create_organ_dna()
 			C.dna.organ_dna[slot] = new_dna
 
+	C.update_body()
+
 /datum/species/proc/random_character(mob/living/carbon/human/H)
 	H.real_name = random_name(H.gender,1)
 //	H.age = pick(possible_ages)
@@ -539,12 +545,11 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 		H.dna.real_name = H.real_name
 		H.dna.features = get_random_features()
 		H.dna.body_markings = get_random_body_markings(H.dna.features)
-	H.update_body()
-	H.update_hair()
-	H.update_body_parts()
+	H.update_body(TRUE)
 
 
 /datum/species/proc/on_species_gain(mob/living/carbon/C, datum/species/old_species, datum/preferences/pref_load)
+	SHOULD_CALL_PARENT(TRUE)
 	// Drop the items the new species can't wear
 	if((AGENDER in species_traits))
 		C.gender = PLURAL
@@ -667,7 +672,7 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 
 /datum/species/proc/handle_body(mob/living/carbon/human/H)
 	H.remove_overlay(BODY_LAYER)
-	H.remove_overlay(ABOVE_BODY_FRONT_LAYER)
+	H.remove_overlay(BODY_FRONT_FRONT_LAYER)
 
 	var/list/standing = list()
 
@@ -693,7 +698,7 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 		H.overlays_standing[BODY_LAYER] = standing
 
 	H.apply_overlay(BODY_LAYER)
-	H.apply_overlay(ABOVE_BODY_FRONT_LAYER)
+	H.apply_overlay(BODY_FRONT_FRONT_LAYER)
 
 //This exists so sprite accessories can still be per-layer without having to include that layer's
 //number in their sprite name, which causes issues when those numbers change.
@@ -1230,7 +1235,7 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 	if(H.gender == FEMALE)
 		H.facial_hairstyle = "Nothing"
 	H.hairstyle = "Bald"
-	H.update_hair()
+	H.rebuild_obscured_flags()
 
 //////////////////
 // ATTACK PROCS //
@@ -2086,7 +2091,6 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 						H.update_inv_head()
 					if(H.glasses && prob(33))
 						H.glasses.add_mob_blood(H)
-						H.update_inv_glasses()
 
 			if(BODY_ZONE_CHEST)
 //				if(H.stat == CONSCIOUS && !I.get_sharpness() && armor_block < 50)

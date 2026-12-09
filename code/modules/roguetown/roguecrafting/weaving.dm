@@ -17,6 +17,14 @@
 	reqs = list(/obj/item/natural/silk = 2)
 	craftdiff = 1
 
+/datum/crafting_recipe/roguetown/weaving/shepardmask
+	name = "half-mask"
+	display_category = ITEM_CAT_CLOTH_MASK
+	result = list(/obj/item/clothing/mask/rogue/shepherd)
+	reqs = list(/obj/item/natural/cloth = 1,
+				/obj/item/natural/silk = 1)
+	craftdiff = 1
+
 /datum/crafting_recipe/roguetown/weaving/cloak
 	name = "silk half cloak"
 	result = list(/obj/item/clothing/cloak/half)
@@ -52,19 +60,41 @@
 	reqs = list(/obj/item/natural/silk = 5)
 	craftdiff = 3
 
-/datum/crafting_recipe/roguetown/weaving/shepardmask
-	name = "half-mask"
-	display_category = ITEM_CAT_CLOTH_MASK
-	result = list(/obj/item/clothing/mask/rogue/shepherd)
-	reqs = list(/obj/item/natural/cloth = 1,
-				/obj/item/natural/silk = 1)
-	craftdiff = 1
-
 /datum/crafting_recipe/roguetown/weaving/undividedrobe
 	name = "undivided robes"
 	result = list(/obj/item/clothing/suit/roguetown/shirt/robe/undivided)
 	reqs = list(/obj/item/natural/cloth = 3,
 				/obj/item/natural/silk = 1)
+	craftdiff = 4
+
+/datum/crafting_recipe/roguetown/weaving/hankerchief
+	name = "silk hankerchief"
+	result = list(/obj/item/tablecloth/hankerchief)
+	reqs = list(/obj/item/natural/silk = 2)
+	craftdiff = 3
+
+/datum/crafting_recipe/roguetown/weaving/hankerchieffancy
+	name = "silk hankerchief, fancy"
+	result = list(/obj/item/tablecloth/hankerchief/fancy)
+	reqs = list(/obj/item/natural/silk = 2)
+	craftdiff = 4
+
+/datum/crafting_recipe/roguetown/weaving/hankerchiefpsy
+	name = "silk hankerchief, psydonic"
+	result = list(/obj/item/tablecloth/hankerchief/psy)
+	reqs = list(/obj/item/natural/silk = 2)
+	craftdiff = 4
+
+/datum/crafting_recipe/roguetown/weaving/hankerchiefrosa
+	name = "silk hankerchief, rosa"
+	result = list(/obj/item/tablecloth/hankerchief/rosa)
+	reqs = list(/obj/item/natural/silk = 2)
+	craftdiff = 4
+
+/datum/crafting_recipe/roguetown/weaving/hankerchiefazurosa
+	name = "silk hankerchief, azurosa"
+	result = list(/obj/item/tablecloth/hankerchief/azurosa)
+	reqs = list(/obj/item/natural/silk = 2)
 	craftdiff = 4
 
 /datum/crafting_recipe/roguetown/weaving/undividedclericrobe

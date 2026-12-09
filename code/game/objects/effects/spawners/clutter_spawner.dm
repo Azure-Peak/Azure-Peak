@@ -177,6 +177,7 @@
 		/obj/item/clothing/ring/statrontz = 2,
 		/obj/item/clothing/neck/roguetown/psicross/malum/secret = 1,
 		/obj/item/clothing/neck/roguetown/psicross/weeping = 1,
+		/obj/item/cursed_item_spawner = 2,
 		/obj/item/clothing/neck/roguetown/carved/goldjade = 2,
 		/obj/item/clothing/neck/roguetown/carved/goldshell = 6,
 		/obj/item/clothing/neck/roguetown/carved/goldturq = 3,

@@ -343,6 +343,7 @@
 	category_tags = list(CTAG_ROYALGUARD)
 	subclass_choices = list(
 		/datum/class_choice/knight_mounted_weapon,
+		/datum/class_choice/knight_mounted_secondary,
 		/datum/class_choice/knight_helm/mounted,
 		/datum/class_choice/knight_armor,
 		/datum/class_choice/garrison_cloak/knight,
@@ -373,6 +374,7 @@
 		/datum/skill/combat/knives = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/misc/tracking = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/misc/hunting = SKILL_LEVEL_APPRENTICE,
+		/datum/skill/combat/shields = SKILL_LEVEL_APPRENTICE,
 	)
 	subclass_virtues = list(
 		/datum/virtue/utility/riding
@@ -399,40 +401,48 @@
 /datum/class_choice/knight_mounted_weapon
 	name = "Weapon"
 	options = list(
-		"Longsword + Crossbow" = list(
-			"beltl" = /obj/item/rogueweapon/scabbard/sword/noble,
+		"Longsword" = list(
 			"r_hand" = /obj/item/rogueweapon/sword/long,
-			"beltr" = /obj/item/quiver/bolt/standard,
-			"backl" = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow,
+			"beltl" = /obj/item/rogueweapon/scabbard/sword/noble,
 		),
-		"Billhook + Recurve Bow" = list(
+		"Billhook" = list(
 			"r_hand" = /obj/item/rogueweapon/spear/billhook,
 			"backl" = /obj/item/rogueweapon/scabbard/gwstrap,
-			"beltr" = /obj/item/quiver/arrows,
-			"beltl" = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/recurve,
 		),
-		"Grand Mace + Longbow" = list(
-			"backl" = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/longbow,
-			"beltr" = /obj/item/quiver/arrows,
+		"Grand Mace" = list(
 			"r_hand" = /obj/item/rogueweapon/mace/goden/steel,
-			"l_hand" = /obj/item/rogueweapon/scabbard/gwstrap,
-		),
-		"Sabre + Recurve Bow" = list(
-			"l_hand" = /obj/item/rogueweapon/scabbard/sword/noble,
-			"r_hand" = /obj/item/rogueweapon/sword/sabre,
-			"beltr" = /obj/item/quiver/arrows,
-			"beltl" = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/recurve,
-		),
-		"Lance + Kite Shield" = list(
-			"skills" = list(/datum/skill/combat/shields = SKILL_LEVEL_APPRENTICE), // Let them skip dummy hitting
-			"r_hand" = /obj/item/rogueweapon/spear/lance,
-			"backl" = /obj/item/rogueweapon/shield/tower/metal,
-		),
-		"Halberd + Crossbow" = list(
-			"r_hand" = /obj/item/rogueweapon/halberd,
-			"l_hand" = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow,
 			"backl" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+		"Sabre" = list(
+			"r_hand" = /obj/item/rogueweapon/sword/sabre,
+			"beltl" = /obj/item/rogueweapon/scabbard/sword/noble,
+		),
+		"Lance" = list(
+			"r_hand" = /obj/item/rogueweapon/spear/lance,
+		),
+		"Halberd" = list(
+			"r_hand" = /obj/item/rogueweapon/halberd,
+			"backl" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+	)
+
+/datum/class_choice/knight_mounted_secondary
+	name = "Secondary"
+	options = list(
+		"Crossbow" = list(
+			"l_hand" = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow,
 			"beltr" = /obj/item/quiver/bolt/standard,
+		),
+		"Recurve Bow" = list(
+			"l_hand" = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/recurve,
+			"beltr" = /obj/item/quiver/arrows,
+		),
+		"Longbow" = list(
+			"l_hand" = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/longbow,
+			"beltr" = /obj/item/quiver/arrows,
+		),
+		"Kite Shield" = list(
+			"l_hand" = /obj/item/rogueweapon/shield/tower/metal,
 		),
 	)
 
@@ -446,6 +456,7 @@
 	category_tags = list(CTAG_ROYALGUARD)
 	subclass_choices = list(
 		/datum/class_choice/knight_irregular_weapon,
+		/datum/class_choice/knight_irregular_secondary,
 		/datum/class_choice/knight_irregular_armor,
 		/datum/class_choice/knight_helm,
 		/datum/class_choice/garrison_cloak/knight,
@@ -475,6 +486,8 @@
 		/datum/skill/misc/reading = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/misc/tracking = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/misc/hunting = SKILL_LEVEL_APPRENTICE,
+		/datum/skill/combat/axes = SKILL_LEVEL_EXPERT,
+		/datum/skill/combat/slings = SKILL_LEVEL_EXPERT,
 	)
 
 
@@ -496,43 +509,52 @@
 /datum/class_choice/knight_irregular_weapon
 	name = "Weapon"
 	options = list(
-		"Rapier + Longbow" = list(
+		"Rapier" = list(
 			"r_hand" = /obj/item/rogueweapon/sword/rapier,
 			"beltl" = /obj/item/rogueweapon/scabbard/sword/noble,
-			"backl" = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/longbow,
-			"beltr" = /obj/item/quiver/arrows,
 		),
-		"Estoc + Recurve Bow" = list(
+		"Estoc" = list(
 			"r_hand" = /obj/item/rogueweapon/estoc,
 			"backl" = /obj/item/rogueweapon/scabbard/gwstrap,
-			"beltr" = /obj/item/quiver/arrows,
-			"beltl" = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/recurve,
 		),
-		"Stecher + Recurve Bow" = list(
+		"Stecher" = list(
 			"r_hand" = /obj/item/rogueweapon/sword/long/ap,
 			"backl" = /obj/item/rogueweapon/scabbard/sword/noble,
-			"beltr" = /obj/item/quiver/arrows,
-			"beltl" = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/recurve,
 		),
-		"Sabre + Buckler" = list(
-			"beltl" = /obj/item/rogueweapon/scabbard/sword/noble,
+		"Sabre" = list(
 			"r_hand" = /obj/item/rogueweapon/sword/sabre,
-			"backl" = /obj/item/rogueweapon/shield/buckler,
+			"beltl" = /obj/item/rogueweapon/scabbard/sword/noble,
 		),
-		"Whip + Crossbow" = list(
-			"beltl" = /obj/item/rogueweapon/whip,
-			"backl" = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow,
-			"beltr" = /obj/item/quiver/bolt/standard,
+		"Whip" = list(
+			"r_hand" = /obj/item/rogueweapon/whip,
 		),
-		"Poleaxe + Sling" = list(
-			"skills" = list(
-				/datum/skill/combat/slings = SKILL_LEVEL_EXPERT,
-				/datum/skill/combat/axes = SKILL_LEVEL_EXPERT,
-			),
+		"Poleaxe" = list(
 			"r_hand" = /obj/item/rogueweapon/greataxe/steel/knight,
 			"backl" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+	)
+
+/datum/class_choice/knight_irregular_secondary
+	name = "Secondary"
+	options = list(
+		"Longbow" = list(
+			"l_hand" = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/longbow,
+			"beltr" = /obj/item/quiver/arrows,
+		),
+		"Recurve Bow" = list(
+			"l_hand" = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/recurve,
+			"beltr" = /obj/item/quiver/arrows,
+		),
+		"Buckler" = list(
+			"l_hand" = /obj/item/rogueweapon/shield/buckler,
+		),
+		"Crossbow" = list(
+			"l_hand" = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow,
+			"beltr" = /obj/item/quiver/bolt/standard,
+		),
+		"Sling" = list(
+			"l_hand" = /obj/item/gun/ballistic/revolver/grenadelauncher/sling,
 			"beltr" = /obj/item/quiver/sling/iron,
-			"beltl" = /obj/item/gun/ballistic/revolver/grenadelauncher/sling,
 		),
 	)
 

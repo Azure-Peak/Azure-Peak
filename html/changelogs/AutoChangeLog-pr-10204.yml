@@ -1,0 +1,4 @@
+author: "crekulon"
+delete-after: True
+changes:
+  - rscadd: "Added new 'webspinner' greater quirk, allowing for webs to be crafted out of silk"

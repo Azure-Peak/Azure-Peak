@@ -120,7 +120,7 @@
 		languages += initial(language.name)
 	var/list/spells = list()
 	for(var/datum/action/spell as anything in subclass_spells)
-		spells += initial(spell.name)
+		spells += list(list("name" = initial(spell.name), "desc" = initial(spell.desc)))
 	var/list/virtues = list()
 	for(var/datum/virtue/virtue as anything in subclass_virtues)
 		virtues += initial(virtue.name)

@@ -334,3 +334,5 @@
 
 	/// cooldown for the next time this person can offer
 	COOLDOWN_DECLARE(offer_cooldown)
+	/// cooldown for certain chatspammy messages. currently, only used for the niche case of NODROP_LITE
+	COOLDOWN_DECLARE(chat_antispam)

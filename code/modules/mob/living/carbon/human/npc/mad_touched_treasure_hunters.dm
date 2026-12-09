@@ -54,8 +54,6 @@
 
 	real_name = pick(world.file2list("strings/rt/names/human/mad_touched_names.txt"))
 
-	update_hair()
-	update_body()
 	src.regenerate_icons() //Fixes the weird body
 
 /mob/living/carbon/human/species/human/northern/mad_touched_treasure_hunter/proc/roll_mad_touched_voice()

@@ -1,11 +1,18 @@
 //A hay bale that stops fall damage and can be hidden in, yes, asscreed style.
 
+#define HAYBALE_NEARLY_EMPTY 1
+#define HAYBALE_QUARTER 2
+#define HAYBALE_HALF 3
+#define HAYBALE_FULL 4
+#define HAYBALE_SPRITE_BASE 7
+#define HAYBALE_SPRITE_HEIGHT 20
+
 /obj/structure/haybale
 	name = "hay bale"
 	icon = 'icons/roguetown/misc/structure.dmi'
 	icon_state = "haybale"
 	density = TRUE
-	anchored = TRUE
+	anchored = FALSE
 	layer = TABLE_LAYER
 	climbable = TRUE
 	climb_offset = 10
@@ -15,15 +22,35 @@
 	sleepy = 2
 	resistance_flags = FLAMMABLE
 	max_integrity = 70
-	static_debris = list(/obj/item/natural/chaff/wheat = 3)
 	destroy_sound = "plantcross"
 	attacked_sound = "plantcross"
 	blade_dulling = DULLING_BASHCHOP
 	hidingspot = TRUE
 	var/mob/living/hiddenguy = null
+	var/feed = HAY_BALE_FEED
+
+/obj/structure/haybale/Initialize(mapload)
+	. = ..()
+	update_fill()
+
+/obj/structure/haybale/examine(mob/user)
+	. = ..()
+	switch(fill_level())
+		if(HAYBALE_FULL)
+			. += span_info("It is full.")
+		if(HAYBALE_HALF)
+			. += span_info("It is half full.")
+		if(HAYBALE_QUARTER)
+			. += span_info("It is quarter full.")
+		if(HAYBALE_NEARLY_EMPTY)
+			. += span_info("It is nearly empty.")
 
 /obj/structure/haybale/get_mechanics_examine(mob/user)
 	. = ..()
+	. += span_info("Grazing animals eat from a haybale until it is gone. It can be cut apart with a tool on CUT or CHOP intent to give back the hay left in it.")
+	. += span_info("Add hay or hay bundles to it to fill it, up to [HAY_BALE_MAX] hay.")
+	. += span_info("Right click it with an empty hand to stack the loose hay and hay bundles around it onto it.")
+	. += span_info("It can be pulled, or loaded into a cart.")
 	. += span_info("Click-dragging yourself onto a hay bale, while on the same tile, will 'buckle' you in; this represents your character laying down. Laying down gradually restores energy, and allows your character to begin sleeping.")
 	. += span_info("Some structures can be used as hiding places. Toggle the 'SNEAK' button on your HUD, then click the structure to hide in it. You can stop hiding by clicking the structure again, or by moving out of it.")
 
@@ -115,7 +142,14 @@
 		. ||= (mover.pass_flags & PASSTABLE)
 
 /obj/structure/haybale/attackby(obj/item/I, mob/user, params)
-	if(user.used_intent?.blade_class == BCLASS_CUT && !(flags_1 & NODECONSTRUCT_1))
+	if(is_hay_item(I))
+		if(add_hay(I))
+			to_chat(user, span_notice("I add the hay to [src]."))
+		else
+			to_chat(user, span_warning("[src] can't hold any more hay."))
+		return TRUE
+
+	if((user.used_intent?.blade_class == BCLASS_CUT || user.used_intent?.blade_class == BCLASS_CHOP) && !(flags_1 & NODECONSTRUCT_1))
 		to_chat(user, span_notice("I start disassembling [src]..."))
 		if(do_after(user, 20, target = src))
 			deconstruct(TRUE)
@@ -157,14 +191,118 @@
 		hidebale(AM)
 
 /obj/structure/haybale/burn()
+	feed = 0
 	static_debris = list(/obj/item/natural/ash = 1)
 	return ..()
 
 /obj/structure/haybale/deconstruct(disassembled = TRUE)
 	if(hiddenguy)
 		unhide(hiddenguy)
+	drop_hay()
 	if(islist(static_debris))
 		for(var/I in static_debris)
 			for(var/i in 1 to static_debris[I])
 				new I (get_turf(src))
 	qdel(src)
+
+/obj/structure/haybale/proc/take_feed(amount)
+	. = min(amount, feed)
+	feed -= .
+	if(feed > 0)
+		update_fill()
+		return
+	if(hiddenguy)
+		unhide(hiddenguy)
+	qdel(src)
+
+/obj/structure/haybale/attack_right(mob/user)
+	if(user.get_active_held_item())
+		return ..()
+	stack_nearby_hay(user)
+	return TRUE
+
+/obj/structure/haybale/proc/add_hay(obj/item/natural/hay_item)
+	var/room = HAY_BALE_MAX - feed
+	if(room <= 0)
+		return 0
+	var/added = 1
+	if(istype(hay_item, /obj/item/natural/bundle/hay))
+		var/obj/item/natural/bundle/hay/bundle = hay_item
+		added = min(bundle.amount, room)
+		bundle.use(added)
+	else
+		qdel(hay_item)
+	feed += added
+	update_fill()
+	return added
+
+/obj/structure/haybale/proc/stack_nearby_hay(mob/user)
+	if(feed >= HAY_BALE_MAX)
+		to_chat(user, span_warning("[src] can't hold any more hay."))
+		return
+	var/list/hay_items = list()
+	for(var/obj/item/natural/hay_item in range(1, src))
+		if(isturf(hay_item.loc) && is_hay_item(hay_item))
+			hay_items += hay_item
+	if(!length(hay_items))
+		to_chat(user, span_warning("There's no hay around [src] to stack."))
+		return
+	to_chat(user, span_info("I begin stacking hay onto [src]..."))
+	var/stacked = 0
+	for(var/obj/item/natural/hay_item as anything in hay_items)
+		if(feed >= HAY_BALE_MAX)
+			break
+		if(!do_after(user, get_farming_do_time(user, HAY_BALE_STACK_TIME), target = src))
+			break
+		if(QDELETED(hay_item) || !isturf(hay_item.loc) || get_dist(hay_item, src) > 1)
+			continue
+		stacked += add_hay(hay_item)
+	if(stacked)
+		to_chat(user, span_notice("I stack the hay onto [src]."))
+
+/obj/structure/haybale/proc/drop_hay()
+	var/turf/here = get_turf(src)
+	var/left = feed
+	feed = 0
+	while(left > 0 && here)
+		var/chunk = min(left, HAY_BUNDLE_MAX)
+		left -= chunk
+		if(chunk == 1)
+			new /obj/item/natural/hay(here)
+			continue
+		var/obj/item/natural/bundle/hay/bundle = new(here)
+		bundle.amount = chunk
+		bundle.update_bundle()
+
+/obj/structure/haybale/proc/fill_level()
+	var/fraction = feed / HAY_BALE_MAX
+	if(fraction > 0.75)
+		return HAYBALE_FULL
+	if(fraction > 0.375)
+		return HAYBALE_HALF
+	if(fraction > 0.125)
+		return HAYBALE_QUARTER
+	return HAYBALE_NEARLY_EMPTY
+
+/obj/structure/haybale/proc/update_fill()
+	var/static/list/fill_heights = list(4, 7, 12, HAYBALE_SPRITE_HEIGHT)
+	var/static/list/fill_icons = new /list(HAYBALE_FULL)
+	var/level = fill_level()
+	if(level == HAYBALE_FULL)
+		icon = initial(icon)
+		return
+	if(!fill_icons[level])
+		var/icon/bale = icon(initial(icon), initial(icon_state))
+		bale.Shift(SOUTH, HAYBALE_SPRITE_HEIGHT - fill_heights[level])
+		bale.DrawBox(null, 1, 1, world.icon_size, HAYBALE_SPRITE_BASE - 1)
+		var/icon/result = new
+		result.Insert(bale, initial(icon_state))
+		fill_icons[level] = fcopy_rsc(result)
+	icon = fill_icons[level]
+
+#undef HAYBALE_NEARLY_EMPTY
+#undef HAYBALE_QUARTER
+#undef HAYBALE_HALF
+#undef HAYBALE_FULL
+#undef HAYBALE_SPRITE_BASE
+#undef HAYBALE_SPRITE_HEIGHT

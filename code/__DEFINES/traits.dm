@@ -3,6 +3,7 @@
 
 // ROGUETRAITS (description when rmb skills button)
 #define TRAIT_WEBWALK "Webwalker"
+#define TRAIT_WEBSPINNER "Webspinner"
 #define TRAIT_NOSTINK "Dead Nose"
 #define TRAIT_JESTERPHOBIA "Jesterphobic"
 #define TRAIT_LEAPER "Leaper"
@@ -411,6 +412,8 @@
 #define TRAIT_BEAUTIFUL "Beautiful"
 #define TRAIT_BEAUTIFUL_UNCANNY "Eerie Beauty"
 #define TRAIT_SIMPLE_WOUNDS "simple_wounds"
+#define TRAIT_DOMESTIC_ANIMAL "domestic_animal"
+#define TRAIT_HALTERED "haltered"
 #define TRAIT_LIMPDICK "Limp Dick"
 #define TRAIT_STEELHEARTED "Steelhearted" //no bad mood from dismembering or seeing this
 #define TRAIT_NIHILIST "Nihilist" //no bad mood from dismembering only
@@ -451,6 +454,8 @@
 #define TRAIT_WHITE_STAG "Stag Protection"
 #define TRAIT_EDIT_DESCRIPTORS "Edit Descriptors"
 #define TRAIT_NIGHT_OWL_LESSER "Nocturnal" // inverted sleepcycle but no moodbuff
+#define TRAIT_IRON_WEAK "Iron Weakness" // iron items are uncomfy, and deal increased force to you
+#define TRAIT_LESSER_FAE "Lesser Fae" // for fae familiars. harsher ironweakness
 
 //Ecom Related traits
 #define TRAIT_DEBTOR "Default Debtor"
@@ -478,6 +483,18 @@
 #define TRAIT_SMITHING_EXPERT "Expert Forgehand" // X-Smithing, Smelting, Engineering, Mining, Pottery.
 #define TRAIT_SEWING_EXPERT "Expert Clothier" // Sewing, Skincrafting, Leathercraft and Butchering.
 #define TRAIT_SURVIVAL_EXPERT "Expert Survivalist" // Butchering, Cooking, Fishing & Skincraft, Sewing = Jman.
+
+// Specialist traits for soilson / farmers / herders
+#define TRAIT_HERDSMAN "Herdsman"
+#define TRAIT_SHEPHERD "Shepherd"
+#define TRAIT_SWINEHERD "Swineherd"
+#define TRAIT_COWHERD "Cowherd"
+#define TRAIT_POULTER "Poulter"
+#define TRAIT_SPIDERWARD "Spiderward"
+#define TRAIT_WARRENER "Warrener"
+#define TRAIT_FURRIER "Furrier"
+#define TRAIT_STUDMASTER "Studmaster"
+
 #define TRAIT_HOMESTEAD_EXPERT "Expert Homesteader" // Farming, Mining, Cooking, Fishing, Butchering, Lumberjacking (All Labor), Pottery. Skincraft + Sewing = Jman.
 #define TRAIT_SELF_SUSTENANCE "Self-Sustenance" // Unlocks all gated crafting skills to Jman and grants Squire Repair. Wretches & Antags only.
 #define TRAIT_SELF_RELIANCE "Self-Reliance" // Unlocks all gated crafting skills to Jman, only.
@@ -524,6 +541,7 @@ GLOBAL_LIST_INIT(roguetraits, list(
 	TRAIT_BATHHOUSE = span_info("I am a member of the bathhouse staff. I am aware of many proprietary secrets."),
 	TRAIT_CHOSEN = "Astrata choose you to represent her glory.",
 	TRAIT_WEBWALK = "I can move freely between webs.",
+	TRAIT_WEBSPINNER = "I can weave bundles of silk I find into sticky webs.",
 	TRAIT_NOSTINK = span_dead("My nose is numb to the smell of decay."),
 	TRAIT_ZJUMP = "Time to reach a new high.",
 	TRAIT_WARLOCK = span_dead("My arcane conduits are re-adjusted, I no longer suffer fatigue drawback from casting with a weapon."),
@@ -763,6 +781,15 @@ GLOBAL_LIST_INIT(roguetraits, list(
 	TRAIT_SMITHING_EXPERT = span_greentext("I'm experienced with the arts of smithing and engineering. Smithing, Smelting, Engineering, Mining, Masonry and Pottery can progress to Legendary levels."),
 	TRAIT_SEWING_EXPERT = span_greentext("I'm experienced with the arts of sewing and leathercraft. Sewing, Skincrafting and Butchering can progress to Legendary levels."),
 	TRAIT_SURVIVAL_EXPERT = span_greentext("I'm experienced with the arts of survival in the wild. Cooking, Fishing, Butchering and Skincrafting can progress to Legendary levels. Sewing can progress to Journeyman levels."),
+	TRAIT_HERDSMAN = span_greentext("I am good with livestocks. Animals I tend will work faster and animals I hand-feed will stay fattened for longer when unfed."),
+	TRAIT_SHEPHERD = span_greentext("I am a shepherd. Goats I tend to will grow faster and I can shear them quicker and for more wool."),
+	TRAIT_SWINEHERD = span_greentext("I am a swineherd. Swine I tend will grow faster and I can knock more acorns from trees for them to eat."),
+	TRAIT_COWHERD = span_greentext("I am a cowherd. Cattle I tend grow faster and I can milk them quicker and for more milk."),
+	TRAIT_SPIDERWARD = span_greentext("I am a spiderward. Beespiders I tend work faster and make more honey and silk."),
+	TRAIT_STUDMASTER = span_greentext("I am a studmaster. Saigas and fogbeasts I tend grow faster and I am better at taming them."),
+	TRAIT_FURRIER = span_greentext("I am a furrier. Venards I tend grow faster and I can sometimes harvest an extra fur from them."),
+	TRAIT_WARRENER = span_greentext("I am a warrener. Cabbits I tend grow faster and I can harvest more of their valuable fur and meat occasionally."),
+	TRAIT_POULTER = span_greentext("I am a poulter. Chickens I tend grow faster, lay more eggs, and more of their eggs hatch."),
 	TRAIT_HOMESTEAD_EXPERT = span_greentext("I'm experienced with the arts of homesteading. Farming, Mining, Cooking, Fishing, Butchering, Lumberjacking, Masonry and Pottery can progress to Legendary levels. Sewing and Skincrafting can progress to Journeyman levels."),
 	TRAIT_MASTERFUL_HUNTER = span_greentext("To hunt well, is to know the land. I have an advantage in becoming a masterful hunter here, for I know about the various watering holes, the feeding grounds, which thickets are bent by animal flanks."),
 	TRAIT_EXPERT_HUNTER = span_greentext("To hunt well, is to know the land. I have an advantage in becoming an expert hunter here, for I know about the various watering holes, the feeding grounds, which thickets are bent by animal flanks."),
@@ -803,6 +830,8 @@ GLOBAL_LIST_INIT(roguetraits, list(
 	TRAIT_FEYBOUND = span_info("I've been influenced or created by fey, after offering lux to a heartroot, I can use it to travel. I can gain the bog's blessing if I use pure lux instead."),
 	TRAIT_ROOT_WALKER = span_info("After offering lux, I can now travel along heartroot trees."),
 	TRAIT_FEYTOUCHED = span_info("I've been influenced or created by fey, I can recognize others of my kind and the ancients will know who I am."),
+	TRAIT_IRON_WEAK = span_info("Iron is my bane. Weapons forged of it will harm me more, and just holding it is rather uncomfortable."),
+	TRAIT_LESSER_FAE = span_info("I am a particularly weak faerie. Iron's effects on me are cruel and harsh; an iron shackle would be the end of my freedom."),
 	TRAIT_WHITE_STAG = span_info("The power of the white stag lives on inside of me!"),
 	TRAIT_EDIT_DESCRIPTORS = span_info("I can change my appearance at a magic mirror in a thorough manner."),
 	TRAIT_DUSTRUNNER = span_info("I run dust for the Thieves' Guild. Those in the trade know how to spot one of their own."),
@@ -989,6 +1018,7 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 
 //item traits
 #define TRAIT_NODROP			"nodrop"
+#define TRAIT_NODROP_LITE		"nodroplite" // prevents the item from being removed from your hands while unconscious, i.e. by sleeping/crit
 #define TRAIT_NOEMBED			"noembed"
 #define TRAIT_NO_TELEPORT		"no-teleport" //you just can't
 
@@ -1015,6 +1045,7 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 #define TRAIT_GAZE "gaze"
 #define TRAIT_NECRACON "necracon"
 #define TRAIT_HAG_BOON ""
+#define TRAIT_POSSESSED_ITEM "possessed_item"
 #define TRAIT_ADMIN "admin"
 #define MERCILESS_ROUND "merciless_round"
 #define UNCONSCIOUS_BLIND "unconscious_blind"

@@ -93,7 +93,7 @@ type Data = {
   conditions_count: number;
   bounties: Bounty[];
   no_deposit: BooleanLike;
-  export_licence?: { left: number; total: number };
+  export_licence?: { left: number; total: number; in_use: BooleanLike };
   next_market_day_minutes: number;
   title: string;
   subtitle: string;
@@ -231,7 +231,9 @@ const StockRowView = (props: {
             }
           >
             {row.never_bought
-              ? 'Closed'
+              ? embargoed
+                ? 'Closed'
+                : 'Buy only'
               : `Sell ${formatMammon(row.royal_buy_units > 0 ? row.royal_buy_price : row.deposit_price)}m`}
           </span>
         )}
@@ -256,7 +258,9 @@ const StockRowView = (props: {
           }
         >
           {embargoed
-            ? 'Closed'
+            ? row.never_bought
+              ? 'Closed'
+              : 'Sell only'
             : row.sold_out
               ? 'Out of stock'
               : `Buy ${formatMammon(row.withdraw_price)}m`}
@@ -384,6 +388,16 @@ export const Stockpile = () => {
               {data.next_market_day_minutes === 1 ? 'minute' : 'minutes'}
             </span>
             <div style={{ marginLeft: 'auto', display: 'flex', gap: '4px' }}>
+              {!!data.export_licence && (
+                <button
+                  type="button"
+                  style={inkButtonStyle()}
+                  title="While active, goods you buy here will use up the ATC's export license, which renews daily, and will not have the stockpile mark. This allows it and any ingots refined from it to be exported directly."
+                  onClick={() => act('toggle_export_licence')}
+                >
+                  {data.export_licence.in_use ? '[X]' : '[ ]'} Export license
+                </button>
+              )}
               <button
                 type="button"
                 style={inkButtonStyle({ disabled: data.budget <= 0 })}
@@ -437,13 +451,14 @@ export const Stockpile = () => {
               <>
                 The ATC holds a monopoly on re-export of town goods. Export
                 License: {formatMammon(data.export_licence.left)}m out of{' '}
-                {formatMammon(data.export_licence.total)}m left todae.
+                {formatMammon(data.export_licence.total)}m left todae. (Shared
+                with all ATC members)
               </>
             ) : (
               <>
                 Goods sold from the market CANNOT be re-exported at the
                 Navigator, the Black Market or the ship crates due to the law
-                against cabotage.
+                against cabotage. Seek Agency from the ATC to use their export license to re-export goods.
               </>
             )}
           </div>

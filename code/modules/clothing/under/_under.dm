@@ -43,7 +43,6 @@
 	..()
 	if(ismob(loc))
 		var/mob/M = loc
-		M.update_inv_w_uniform()
 		M.update_inv_pants()
 	if(has_sensor > NO_SENSORS)
 		has_sensor = BROKEN_SENSORS
@@ -74,7 +73,7 @@
 		var/mob/living/carbon/human/H = user
 		if(DIGITIGRADE in H.dna.species.species_traits)
 			adjusted = DIGITIGRADE_STYLE
-		H.update_inv_w_uniform()
+		H.update_inv_pants()
 
 	if(slot == SLOT_PANTS && freshly_laundered)
 		freshly_laundered = FALSE
@@ -122,7 +121,6 @@
 
 			if(ishuman(loc))
 				var/mob/living/carbon/human/H = loc
-				H.update_inv_w_uniform()
 				H.update_inv_wear_suit()
 
 			return TRUE
@@ -143,7 +141,6 @@
 
 		if(ishuman(loc))
 			var/mob/living/carbon/human/H = loc
-			H.update_inv_w_uniform()
 			H.update_inv_wear_suit()
 
 

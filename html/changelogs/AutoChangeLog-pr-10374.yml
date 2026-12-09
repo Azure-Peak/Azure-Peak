@@ -1,0 +1,4 @@
+author: "WeNeedMorePhoron"
+delete-after: True
+changes:
+  - rscadd: "Fellowship invites no longer reveal real name of someone before it is accepted."

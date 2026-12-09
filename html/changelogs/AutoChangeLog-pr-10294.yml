@@ -1,0 +1,9 @@
+author: "changelingonberry"
+delete-after: True
+changes:
+  - rscadd: "You can now roll skills in custom dice rolls"
+  - rscadd: "Adds more shorthands for rolling like *cont *contest *cha *char"
+  - qol: "Moved contested/stat rolls to use chat prompts"
+  - qol: "You no longer need to select an opponent for a contest when only one person is near."
+  - sound: "Adds dice_roll.ogg"
+  - admin: "Rolls now appear normal in the logs"

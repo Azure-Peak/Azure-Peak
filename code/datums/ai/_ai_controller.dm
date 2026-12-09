@@ -556,6 +556,8 @@ have ways of interacting with a specific atom and control it. They posses a blac
 /datum/ai_controller/proc/can_move()
 	if(QDELETED(pawn))
 		return
+	if(world.time < paused_until)
+		return FALSE
 	var/mob/living/living_pawn = pawn
 	if(living_pawn.client && !continue_processing_when_client)
 		return FALSE

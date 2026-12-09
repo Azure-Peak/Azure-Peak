@@ -537,7 +537,7 @@ GLOBAL_LIST_EMPTY(species_list)
 		if(M.stat != DEAD && !override)
 			continue
 
-		if(isobserver(M))
+		if(M.should_hear_dsay())
 			var/rendered_message = message
 
 			if(follow_target)
@@ -679,9 +679,12 @@ GLOBAL_LIST_EMPTY(species_list)
 	if(new_flags == obscured_flags)
 		return
 	obscured_flags = new_flags
-	if(ishuman(src))
-		var/mob/living/carbon/human/H = src
-		H.update_body_parts()
+
+// Note: historically update_body_parts was only called if flags -changed- but literally
+// every call site that uses this also wants update_body_parts called so
+/mob/living/carbon/human/rebuild_obscured_flags()
+	. = ..()
+	update_body_parts()
 
 /mob/proc/should_hear_dsay()
 	return FALSE

@@ -44,6 +44,7 @@
 /datum/action/cooldown/spell/zizo/snuff_lights
 	name = "Snuff Lights"
 	desc = "Extinguish most light sources within 2 range. For 5 seconds, you will also hone your Darksight. Both effects scale up from Miracle skill."
+	mechanics_desc = "Extinguishes lights within 2 + Holy-skill level tiles, except psycensers; flare lights are deleted. Grants Nightvision for 10 seconds + 30 seconds×max(skill−1, 0). Both range and duration scale without a code-defined cap."
 	fluff_desc = "Flame, light, purity... all arrogant lies of the Living. Wretched falsehoods peddled by the Ten to keep mortals fearful of the dark. They are intrusions; frail comforts that convince men they are safe from what waits beyond their sight. Zizo's first revelation was simple: light is not needed to see. Truth does not shine. It festers in the dark, waiting for those willing to behold it."
 	button_icon_state = "snufflight"
 	associated_stat = null
@@ -118,6 +119,7 @@
 /datum/action/cooldown/spell/projectile/zizo/profane
 	name = "Profane"
 	desc = "Launch a cursed bone shard that pierces any armor and always lodges into its victim."
+	mechanics_desc = "Fires a projectile up to 10 tiles for 15 brute damage with PEN_BSTEEL armor penetration. An unblocked hit on a carbon target has a 100% chance to embed a splinter in a random bodypart; it crumbles if it is no longer embedded. Antimagic blocks it. No skill scaling."
 	fluff_desc = "An early Cabal sacrament: bone, profaned through Zizo's teachings, proved a willing conduit for Avantyne's anti-life qualities. Splinters touched by Her grace pierce any ward and bury themselves deep in living flesh, a lasting testament to Her cruelty."
 	button_icon_state = "profane"
 	projectile_type = /obj/projectile/magic/profane
@@ -229,6 +231,7 @@
 /datum/action/cooldown/spell/conjure_summon/zizo/skeleton_swarm
 	name = "Raise Lesser Skeletons"
 	desc = "Invoke raw Enochian magicka to bind loose bones into two simple skeletal thralls. Their crude physiology is held together purely by magic; unable to be incapacitated, they shall stand until they crumble into spare bones. Toggle their armaments with Shift+G: Sword and Shield, Spear, or Two Daggers. Each one killed gives a partial recoil."
+	mechanics_desc = "Each cast summons 1 conjured skeleton, up to 4 at once, with a choice of Sword and Shield, Spear, or Two Daggers. Killed summons cause partial recoil, which can be reclaimed. No skill scaling or fixed duration is defined on this spell."
 	fluff_desc = "The faithful of Zizo do not raise the dead, they mock life by proving how little of it is truly required. Flesh decays, thought falters, and souls flee screaming into the arms of Necra, yet bone remains obedient. Through the language of ancient Enochian words of power, scattered remains are lashed together into a parody of mortal form, animated not by purpose or memory, but by the simple joy of defying the natural order."
 
 	button_icon = 'icons/mob/actions/zizomiracles.dmi'
@@ -322,6 +325,7 @@
 	primary_resource_cost = 100
 	spell_requirements = SPELL_REQUIRES_NO_ANTIMAGIC | SPELL_REQUIRES_HUMAN
 	charge_sound = 'sound/magic/chargingold.ogg'
+	mechanics_desc = "Within 4 tiles, a 5-second cast recruits a mindless undead creature to the caster's faction. Targets with a mind or TRAIT_NOZIZORECRUIT are rejected. Costs 100 stamina and has a 60-second cooldown. Holy skill does not scale the effect."
 
 
 ///////////////////////
@@ -397,6 +401,7 @@
 /datum/action/cooldown/spell/zizo/rituos
 	name = "Rituos"
 	desc = "Enact one of the Lesser Work of Zizo - a single, agonizing ritual that tears open a path to power. Choose Progress to gain arcyne knowledge, or Unlife to embrace undeath."
+	mechanics_desc = "A one-time, stationary ritual: five chant lines each inflict 15 brute damage and require 3 seconds of uninterrupted progress (75 brute and at least 15 seconds total), after a 10-second charge. Both paths grant Undead language, TRAIT_ARCYNE, and Arcane skill rank 3. Progress grants 2 minor aspects, 9 utility aspects, and Steelhearted, Jack-of-All-Trades, Self-Sustenance, Warlock, Unlyckerable, and NOWW traits. Unlife grants 2 minor and 5 utility aspects, skeletonizes the body except the head, adds undead traits, and grants Bonechill and Bonemend. No skill scaling."
 	fluff_desc = "The holiest of Zizo's Lesser Works among the Cabal. A rite of surrendering weakness and mortality to embrace your purpose in Her design. Through agony, the faithful offer either mind or flesh, allowing Zizo to strip away mortal frailty and shape them into reflections of her ascension. Some surrender thought for forbidden understanding. Others surrender flesh for the stillness of unlife. Few endure enough to become what She envisioned. When the gifts fade, the faithful are taught only one truth: they have not sacrificed enough."
 	button_icon_state = "rituos"
 	charge_sound = 'sound/magic/chargingold.ogg'
@@ -487,6 +492,7 @@
 /datum/action/cooldown/spell/zizo/bone_cataclysm
 	name = "Bone Cataclysm"
 	desc = "Detonate all of your nearby skeletons in a wave of profane bone shrapnel. You and marked allies will not be harmed by it.<br><br>If used outside Combat Mode, you will disintegrate them and restore your energy."
+	mechanics_desc = "Consumes your living conjured skeletons within 9 tiles. In Combat Mode, each explodes after a random 3–6 seconds; the caster and same-faction allies are spared. Splinters deal 10–20 brute damage and embed 3–4 times at 0–1 tiles, 1–3 times at 2 tiles, or 1–2 times at 3 tiles; victims also receive an 8-second click cooldown and 10-second Exposed effect. Outside Combat Mode, each skeleton is removed after 2–3 seconds, restoring 120 Energy and costing you 50 stamina. No skill scaling."
 	fluff_desc = "Zizo taught her faithful that the dead must always serve twice: once in unlife, and once more when their bones are shattered in her name."
 	button_icon_state = "cataclysm"
 	click_to_activate = FALSE

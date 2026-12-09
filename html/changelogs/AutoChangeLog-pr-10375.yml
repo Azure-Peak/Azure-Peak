@@ -1,0 +1,7 @@
+author: "mumblemancer"
+delete-after: True
+changes:
+  - rscadd: "orb of wisdom looks better"
+  - rscadd: "more orb of wisdom lines"
+  - bugfix: "orb of wisdom can no longer be clicked 50 billion times to use the proc 50 billion times"
+  - bugfix: "fixed some spelling/errant stuff in enchantments"

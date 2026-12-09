@@ -40,12 +40,10 @@
 	melee_damage_lower = 10
 	melee_damage_upper = 15
 	environment_smash = ENVIRONMENT_SMASH_NONE
-	milkies = FALSE
 	food_type = list(/obj/item/reagent_containers/food/snacks,
 					/obj/item/natural/bone,
 					/obj/item/natural/hide)
 	footstep_type = FOOTSTEP_MOB_BAREFOOT
-	pooptype = null
 	STACON = 4
 	STASTR = 4
 	STASPD = 18

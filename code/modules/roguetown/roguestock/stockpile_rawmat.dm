@@ -105,7 +105,6 @@
 	desc = "Cured Leather ready to be worked."
 	item_type = /obj/item/natural/hide/cured
 	trade_good_id = TRADE_GOOD_CURED_LEATHER
-	market_never_buys = TRUE // Shut down any cheap hide -> leather exploit
 
 /datum/roguestock/stockpile/hide
 	name = "Hide"

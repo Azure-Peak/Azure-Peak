@@ -33,7 +33,6 @@
 	environment_smash = ENVIRONMENT_SMASH_NONE
 	food_type = list()
 	footstep_type = null
-	pooptype = null
 	STACON = 6
 	STASTR = 13
 	STASPD = 10

@@ -1,6 +1,7 @@
 /obj/effect/proc_holder/spell/invoked/fleshcraft
 	name = "Fleshcraft"
 	desc = "Reshape flesh through divine craft."
+	mechanics_desc = "Targets a human within 1 tile and requires consent when reshaping another character. After a 10-second channel, the caster can change appearance features, colors, anatomy, or reset appearance. The target and caster must remain within 1 tile and the channel can be interrupted."
 	overlay_icon = 'icons/mob/actions/pestraspells.dmi'
 	overlay_state = "fleshcraft"
 	action_icon = 'icons/mob/actions/pestraspells.dmi'
@@ -341,9 +342,7 @@
 			should_update = fleshcraft_change_organ_color(H, chooser, ORGAN_SLOT_VAGINA, "Choose vagina color", "Vagina Color", 1)
 
 	if(should_update)
-		H.update_hair()
 		H.update_body()
-		H.update_body_parts()
 		return TRUE
 
 	return FALSE
@@ -380,9 +379,7 @@
 		H.mind.name = original_name
 	H.age = original_age
 
-	H.update_body()
-	H.update_hair()
-	H.update_body_parts(TRUE)
+	H.update_body(TRUE)
 
 	to_chat(H, span_notice("Your flesh has been reset to match your character preferences."))
 	if(H != chooser)
@@ -429,7 +426,7 @@
 
 	head.remove_bodypart_feature(current_hair)
 	head.add_bodypart_feature(new_hair)
-	H.update_hair()
+	H.rebuild_obscured_flags()
 	return TRUE
 
 /proc/fleshcraft_change_head_hair_color(mob/living/carbon/human/H, mob/living/carbon/human/chooser)
@@ -463,10 +460,7 @@
 	head.remove_bodypart_feature(current_hair)
 	head.add_bodypart_feature(new_hair)
 
-	H.dna.species.handle_body(H)
 	H.update_body()
-	H.update_hair()
-	H.update_body_parts()
 	return TRUE
 
 /proc/fleshcraft_change_facial_hair(mob/living/carbon/human/H, mob/living/carbon/human/chooser)
@@ -501,7 +495,7 @@
 
 	head.remove_bodypart_feature(current_facial)
 	head.add_bodypart_feature(new_facial)
-	H.update_hair()
+	H.rebuild_obscured_flags()
 	return TRUE
 
 /proc/fleshcraft_change_facial_hair_color(mob/living/carbon/human/H, mob/living/carbon/human/chooser)

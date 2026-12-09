@@ -1,6 +1,0 @@
-author: "WeNeedMorePhoron"
-delete-after: True
-changes:
-  - rscadd: "NPCs will now attempt to dodge out of the wave of projectiles and telegraphed strikes. Their ability to do so is based on the charging time and the speed of a projectile. Things like arrows and crossbow bolts are far less easy to dodge. They will also attempt to proactively strafe."
-  - rscadd: "Substantially refactored and redid how NPC voicelines are done so that they appear more intelligent and they will speak out their action. Did I mention they'll call out where they're hitting to make baiting extremely easy."
-  - rscadd: "Added NPC tactics level which determine how smartly a NPC fight, independent of their stats now."

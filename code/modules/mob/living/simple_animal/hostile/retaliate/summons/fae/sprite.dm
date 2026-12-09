@@ -31,7 +31,6 @@
 	simple_detect_bonus = 20
 	food_type = list()
 	movement_type = FLYING
-	pooptype = null
 	STAWIL = 6
 	STACON = 6
 	STASTR = 2

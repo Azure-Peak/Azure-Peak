@@ -72,7 +72,6 @@
 		real_name = "Taras Mura"
 	else
 		real_name = "[real_name] [preset_title]" //give us a fancy title. based on patron.
-	update_hair()
 	update_body()
 
 /mob/living/carbon/human/species/human/northern/deranged_knight/death(gibbed, nocutscene)
