@@ -1202,9 +1202,6 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 	. = ..(target, range, speed, thrower, spin, diagonals_first, callback, force)
 
 
-/obj/item/proc/zcross_telegraph(turf/center, atom/movable/shown)
-	new /obj/effect/temp_visual/telegraph/zcross(center, shown)
-
 /obj/item/proc/after_throw(datum/callback/callback)
 	if (callback) //call the original callback
 		. = callback.Invoke()

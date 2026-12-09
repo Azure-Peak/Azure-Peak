@@ -44,8 +44,6 @@
 	var/mob/thrower
 	/// Direct blast damage to every mob caught, players included
 	var/blastdmg = 40
-	/// Radius in which mobs take blast damage
-	var/blastrange = 0
 	var/tripcrit = 0
 	var/exploding = FALSE
 	/// Goes off when it lands after being thrown
@@ -90,14 +88,6 @@
 
 	qdel(src)
 	return TRUE
-
-/obj/item/explosive/zcross_telegraph(turf/center, atom/movable/shown)
-	. = ..()
-	if(!fragile)
-		return
-	for(var/turf/danger as anything in RANGE_TURFS(blastrange, center))
-		if(danger != center && !danger.density)
-			new /obj/effect/temp_visual/telegraph/zcross(danger)
 
 /obj/item/explosive/proc/crit(mob/living/target, damtype, armor)
 	playsound(get_turf(target), 'sound/combat/tf2crit.ogg', 100, FALSE)
@@ -224,7 +214,6 @@
 	flags_ai_inventory = AI_ITEM_THROWING
 	fragile = TRUE
 	prob2fail = 5
-	blastrange = 1
 	var/spawn_shard = FALSE
 	/// Radius of the weak fire left behind
 	var/firerange = 3
@@ -248,7 +237,7 @@
 
 	playsound(T, 'sound/items/firesnuff.ogg', 100)
 
-	for(var/mob/living/target in range(blastrange, T))
+	for(var/mob/living/target in range(1, T))
 		if(target == thrower && can_crit)
 			continue
 		if(target.mob_timers[MT_BOMB_HIT] && world.time < target.mob_timers[MT_BOMB_HIT] + BOMB_HIT_IMMUNITY_DURATION)
@@ -281,7 +270,8 @@
 /obj/item/explosive/fused/powder
 	abstract_type = /obj/item/explosive/fused/powder
 	blastdmg = 120
-	blastrange = 3
+	/// Radius in which mobs take blast damage, falling off with distance
+	var/blastrange = 3
 	/// Structures in the blast radius take damage too
 	explodes_in_sacks = TRUE
 	var/razes = FALSE

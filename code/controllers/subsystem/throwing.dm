@@ -109,13 +109,12 @@ SUBSYSTEM_DEF(throwing)
 /datum/thrownthing/proc/zcross_rise(turf/opening, spin)
 	if(target_turf.z != opening.z)
 		target_turf = locate(target_turf.x, target_turf.y, opening.z)
-	var/obj/item/rising = thrownthing
-	RegisterSignal(rising, COMSIG_PARENT_QDELETING, PROC_REF(on_thrownthing_qdel), override = TRUE)
-	rising.moveToNullspace()
-	rising.zcross_telegraph(target_turf)
-	new /obj/effect/temp_visual/telegraph/zcross(opening, rising)
+	RegisterSignal(thrownthing, COMSIG_PARENT_QDELETING, PROC_REF(on_thrownthing_qdel), override = TRUE)
+	thrownthing.moveToNullspace()
+	new /obj/effect/temp_visual/telegraph/zcross(target_turf)
+	new /obj/effect/temp_visual/telegraph/zcross(opening, thrownthing)
 	playsound(opening, "whiz", 100, FALSE)
-	opening.visible_message(span_warning("[rising] comes arcing up from below!"))
+	opening.visible_message(span_warning("[thrownthing] comes arcing up from below!"))
 	addtimer(CALLBACK(src, PROC_REF(zcross_emerge), opening, spin), ZCROSS_STRIKE_DELAY)
 
 /datum/thrownthing/proc/zcross_emerge(turf/opening, spin)
@@ -133,12 +132,11 @@ SUBSYSTEM_DEF(throwing)
 	if(landing == from)
 		return FALSE
 	SSthrowing.processing -= thrownthing
-	var/obj/item/falling = thrownthing
-	RegisterSignal(falling, COMSIG_PARENT_QDELETING, PROC_REF(on_thrownthing_qdel), override = TRUE)
-	falling.moveToNullspace()
-	falling.zcross_telegraph(landing, falling)
+	RegisterSignal(thrownthing, COMSIG_PARENT_QDELETING, PROC_REF(on_thrownthing_qdel), override = TRUE)
+	thrownthing.moveToNullspace()
+	new /obj/effect/temp_visual/telegraph/zcross(landing, thrownthing)
 	playsound(landing, "whiz", 100, FALSE)
-	landing.visible_message(span_warning("[falling] comes arcing down from above!"))
+	landing.visible_message(span_warning("[thrownthing] comes arcing down from above!"))
 	addtimer(CALLBACK(src, PROC_REF(zcross_land), landing), ZCROSS_STRIKE_DELAY)
 	return TRUE
 

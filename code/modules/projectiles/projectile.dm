@@ -513,7 +513,7 @@
 		finalize_hitscan_and_generate_tracers(FALSE)
 	STOP_PROCESSING(SSprojectiles, src)
 	moveToNullspace()
-	zcross_telegraph(landing, hitscan ? null : src, nondirectional_sprite ? 0 : 180)
+	new /obj/effect/temp_visual/telegraph/zcross(landing, hitscan ? null : src, nondirectional_sprite ? 0 : 180)
 	playsound(landing, "whiz", 100, FALSE)
 	landing.visible_message(span_warning("[src] comes arcing down from above!"))
 	addtimer(CALLBACK(src, PROC_REF(zcross_land), landing), ZCROSS_STRIKE_DELAY)
@@ -539,7 +539,7 @@
 		aimed = locate(aimed.x, aimed.y, opening.z)
 		original = aimed
 	moveToNullspace()
-	zcross_telegraph(aimed)
+	new /obj/effect/temp_visual/telegraph/zcross(aimed)
 	new /obj/effect/temp_visual/telegraph/zcross(opening, hitscan ? null : src, nondirectional_sprite ? 0 : Angle)
 	playsound(opening, "whiz", 100, FALSE)
 	opening.visible_message(span_warning("[src] comes arcing up from below!"))
@@ -551,13 +551,6 @@
 		return
 	forceMove(opening)
 	fire(angle, direct_target)
-
-/obj/projectile/proc/zcross_telegraph(turf/center, atom/movable/shown, shown_angle = 0)
-	for(var/turf/danger as anything in RANGE_TURFS(max(get_blast_radius(), 0), center))
-		if(danger == center)
-			new /obj/effect/temp_visual/telegraph/zcross(danger, shown, shown_angle)
-		else if(!danger.density)
-			new /obj/effect/temp_visual/telegraph/zcross(danger)
 
 /obj/projectile/proc/flight_warning_turfs()
 	var/turf/aimed_turf = get_turf(original)
