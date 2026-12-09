@@ -262,7 +262,7 @@
 	if(is_considered_sleeping())
 		woke_up = FALSE // Reset flag while sleeping so on_wake can fire on next transition
 		return
-	if(mind.current.eyesclosed)
+	if(mind.current?.eyesclosed)
 		return
 	on_wake()
 	close_ui()

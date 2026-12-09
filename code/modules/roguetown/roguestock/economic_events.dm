@@ -120,7 +120,7 @@
 /datum/economic_event/primary/shipbuilding_frenzy
 	name = "Shipbuilding Frenzy"
 	description = "All of Azuria seems to be rebuilding ships at once. Timber prices are up."
-	shortage_goods = list(TRADE_GOOD_WOOD)
+	shortage_goods = list(TRADE_GOOD_WOOD, TRADE_GOOD_PLANK)
 
 /datum/economic_event/primary/trappers_frost
 	name = "Trapper's Frost"
@@ -140,8 +140,8 @@
 
 /datum/economic_event/primary/rosawood_overcut
 	name = "Rosawood Overcut"
-	description = "Poor planning led to Rosawood and Eveswood lumber camps cutting far past quotas. Wood is cheap."
-	glut_goods = list(TRADE_GOOD_WOOD)
+	description = "Poor planning led to Rosawood and Eveswood lumber camps cutting far past quotas. Wood and planks are cheap."
+	glut_goods = list(TRADE_GOOD_WOOD, TRADE_GOOD_PLANK)
 
 /datum/economic_event/primary/unseasonal_fur
 	name = "Unseasonal Fur"

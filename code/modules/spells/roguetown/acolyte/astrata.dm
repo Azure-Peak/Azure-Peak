@@ -41,6 +41,7 @@
 	name = "Astratan Gaze"
 	desc = "Removes the limit on your vision, letting you see behind you for a time, lasts longer during the dae and gives a perception bonus to those skilled and holy arts."
 	fluff_desc = "The second gift to men, Her ability to discern evyl hiding in plain sight. Astrata's tireless gaze - a true boon in hands of mortals as well Her misbegotten children."
+	mechanics_desc = "Lets you see around yourself instead of only in front of you. It lasts 20 seconds per Holy-skill level, and twice as long at dawn, during the day, and at dusk. Apprentice Holy skill and above grants 1 Perception; those same times of day add another point. Night does not give the extra Perception."
 	button_icon_state = "gaze"
 	sound = 'sound/magic/astrata_choir.ogg'
 	glow_intensity = 0
@@ -129,6 +130,7 @@
 	desc = "Emit a bolt of holy fire that sunders a target, setting them on fire and slowing them down for 6 seconds. \
 	The CC effects cannot be reapplied to the same target within 15 seconds."
 	fluff_desc = "The fourth gift to men, sliver of Astrata's fury against the horrors of Psydonia, bringing evyl to its knees at hands of Her devoted."
+	mechanics_desc = "Fires a beam that deals 80 burn damage. If it hits a living target without being blocked, it adds 2 points of fire buildup (4 against a target weak to silver), intensifying the flames, and stops them moving for half a second. Non-living objects are affected by the spell's fire. Holy skill does not improve it."
 	background_icon = 'icons/mob/actions/astratamiracles.dmi'
 	button_icon = 'icons/mob/actions/astratamiracles.dmi'
 	button_icon_state = "bolt"
@@ -218,6 +220,7 @@
 ///////////////////////////
 
 /datum/action/cooldown/spell/miracle/fortify/astrata
+	mechanics_desc = "Fortify lasts 60 seconds and increases most incoming healing by 30%. Casting it on someone who already has Fortify instead immediately heals 25 brute, 25 burn, and 15 oxygen damage. Undead targets take 25 fire damage and catch fire. Psydonites and constructs cannot receive Fortify's normal benefit."
 	background_icon = 'icons/mob/actions/astratamiracles.dmi'
 	button_icon = 'icons/mob/actions/astratamiracles.dmi'
 
@@ -228,6 +231,7 @@
 /datum/action/cooldown/spell/astrata/miracle_pyre
 	name = "Solar Pyre"
 	desc = "Creates a pyre dedicated to Astrata, lasts 30 minutes."
+	mechanics_desc = "The pyre lasts 15 minutes, but can be kicked over or put out by wet ground. While it is lit, human followers of the Divine patrons within 2 tiles and line of sight receive 10 seconds of healing. In Combat Mode, it heals up to 3 brute, burn, oxygen, toxin, brain, and clone damage each second, plus wounds and blood up to a healthy level. Outside Combat Mode it does not heal, and it cannot heal Ironman targets. Holy skill does not improve it."
 	button_icon_state = "pyre"
 	sound = 'sound/magic/astrata_choir.ogg'
 	spell_color = PATRON_COLOR_ASTRATA
@@ -357,6 +361,7 @@
 	name = "Asbestine Cloak"
 	desc = "Cover yourself and adjacent targets in fire-resistant cloak."
 	fluff_desc = "The third gift to men, for the devout are granted the right to witness Her glorious radiance with their own eyes without burning up into pile of ash."
+	mechanics_desc = "Gives you and living creatures within 1 tile 2 minutes of fire resistance. Holy skill does not improve the effect."
 	button_icon_state = "cloak"
 	sound = 'sound/magic/haste.ogg'
 	glow_intensity = GLOW_INTENSITY_LOW
@@ -404,6 +409,7 @@
 	name = "Sunblessed Anastasis"
 	desc = "Resurrect a person that is free of rot and decay, deadites (such as lyckers / skeletons) instead explode when it is attempted."
 	fluff_desc = "The greatest feat any priest can manage is reversion of death, a true rebirth unlike the perversion Necromancers aspire to."
+	mechanics_desc = "Takes 5 seconds and requires you to stay still with a cross within 5 tiles. It clears the target's oxygen loss and revives them without fully healing them. They are weakened for a time, with all attributes reduced by 1. Rot or decay can prevent revival. Undead can be permanently destroyed if you confirm a purge. Holy skill does not improve this spell; it has a 5-minute cooldown."
 	background_icon = 'icons/mob/actions/astratamiracles.dmi'
 	button_icon = 'icons/mob/actions/astratamiracles.dmi'
 	spell_color = PATRON_COLOR_ASTRATA
@@ -576,6 +582,7 @@
 /obj/effect/proc_holder/spell/invoked/immolation
 	name = "Immolation"
 	desc = "Ignite a target in holy flames, burning those that surround them. The fire burns brighter within devout Astratans."
+	mechanics_desc = "After a 1-second channel, links you to another living creature for up to 6 minutes. You must stay conscious and within 7 tiles of them. Each second, the target takes brute damage. Other living creatures within 2 tiles share additional damage between them; more nearby creatures increases the total, and simple creatures take two and a half times a person's share. If nobody else is nearby, the target takes 1 brute damage per second instead. The target's own Holy skill and Astrata faith reduce the damage they take and increase the damage passed to nearby creatures. These benefits depend on the target, not the caster."
 	action_icon = 'icons/mob/actions/astratamiracles.dmi'
 	overlay_icon = 'icons/mob/actions/astratamiracles.dmi'
 	overlay_state = "immolation"

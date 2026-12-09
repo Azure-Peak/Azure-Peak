@@ -1,6 +1,7 @@
 /obj/effect/proc_holder/spell/self/wildshape
 	name = "Beast Form"
 	desc = "Take on the form of one of Dendor's sacred beasts."
+	mechanics_desc = "Choose one of 8 fixed forms: volf, direvolf, fox, cat, bear, cabbit, saiga, or spider. The transformation has a fixed devotion cost of 80 and does not scale with Holy skill. Transforming applies 3 seconds of stun and knockdown; the resulting form has its own fixed attributes. Casting again while transformed reverts you."
 	overlay_state = "tamebeast"
 	clothes_req = FALSE
 	human_req = FALSE

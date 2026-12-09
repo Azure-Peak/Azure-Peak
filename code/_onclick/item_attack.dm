@@ -84,15 +84,6 @@
 	if(istype(user.rmb_intent, /datum/rmb_intent/swift))
 		adf = max(round(adf * CLICK_CD_MOD_SWIFT), CLICK_CD_INTENTCAP)
 	user.changeNext_move(adf)
-	for(var/obj/item/clothing/worn_thing in get_equipped_items(include_pockets = TRUE))//checks clothing worn by src.
-	// Things that are supposed to be worn, being held = cannot block
-		if(isclothing(worn_thing))
-			if(worn_thing in held_items)
-				continue
-		// Things that are supposed to be held, being worn = cannot block
-		else if(!(worn_thing in held_items))
-			continue
-		worn_thing.hit_response(src, user) //checks if clothing has hit response. Refer to Items.dm
 	return I.attack(src, user)
 
 
@@ -507,6 +498,9 @@
 
 /obj/attacked_by(obj/item/I, mob/living/user)
 	user.changeNext_move(CLICK_CD_INTENTCAP)
+
+	if(SEND_SIGNAL(src, COMSIG_ITEM_ATTACK_OBJ_PRE, I, user) & COMPONENT_CANCEL_ATTACK_CHAIN)
+		return TRUE
 
 	if(I.damtype == BURN && (obj_flags & CLAMP_BREAK))
 		var/do_melt = FALSE

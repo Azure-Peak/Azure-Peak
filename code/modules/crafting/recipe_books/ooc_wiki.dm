@@ -32,7 +32,9 @@ GLOBAL_DATUM(recipe_wiki, /datum/recipe_wiki)
 		// Cache recipe data for all books, even those hidden from the library
 		if(!cached_book_recipes[book_key])
 			if(book_type == /obj/item/recipe_book/miracle_compendium)
-				cached_book_recipes[book_key] = build_miracle_list(book.types)
+				var/list/encyclopedia_entries = build_miracle_list(book.types)
+				encyclopedia_entries += build_ritual_list(book.types)
+				cached_book_recipes[book_key] = sortTim(encyclopedia_entries, GLOBAL_PROC_REF(cmp_miracle_entries))
 			else
 				cached_book_recipes[book_key] = build_recipe_list(book.types)
 		qdel(book)
@@ -320,6 +322,29 @@ GLOBAL_DATUM(recipe_wiki, /datum/recipe_wiki)
 		for(var/list/pentry in patrons)
 			var/tier = pentry["tier"]
 			var/tier_label = cleric_tier_to_short(tier)
+			entries += list(list(
+				"name" = "[s_name] ([tier_label])",
+				"path" = path_key,
+				"category" = pentry["patron"],
+				"tier" = tier
+			))
+	entries = sortTim(entries, GLOBAL_PROC_REF(cmp_miracle_entries))
+	return entries
+
+/// Build ritual list with entries duplicated per patron, sorted by tier then name.
+/datum/recipe_wiki/proc/build_ritual_list(list/types)
+	var/list/entries = list()
+	for(var/ritual_path in types)
+		var/path_key = "[ritual_path]"
+		var/list/patrons = GLOB.ritual_registry[path_key]
+		if(!length(patrons))
+			continue
+		var/s_name = initial(ritual_path:name)
+		if(!s_name)
+			continue
+		for(var/list/pentry in patrons)
+			var/tier = pentry["tier"]
+			var/tier_label = pentry["chalk_ritual"] ? "Rite" : cleric_tier_to_short(tier)
 			entries += list(list(
 				"name" = "[s_name] ([tier_label])",
 				"path" = path_key,

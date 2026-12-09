@@ -5,6 +5,7 @@
 /obj/effect/proc_holder/spell/invoked/spiderspeak
 	name = "Spider Speak"
 	desc = "Makes spiders not attack the target."
+	mechanics_desc = "At up to 2 tiles, applies Spider Speak for 2,700 seconds (45 minutes), adding the target to the spider faction for that duration. It has no Holy-skill scaling."
 	action_icon = 'icons/mob/actions/dendormiracles.dmi'
 	overlay_icon = 'icons/mob/actions/dendormiracles.dmi'
 	overlay_state = "tamebeast"
@@ -39,6 +40,7 @@
 /obj/effect/proc_holder/spell/targeted/blesscrop
 	name = "Bless Crops"
 	desc = "Bless up to five crops around you. Revives dead plants, gives them nutrition and water if low and boosts their growth."
+	mechanics_desc = "Blesses up to 5 soil plots within 4 tiles. Each soil is blessed for 15 minutes; dead plants revive at 10 health, nutrition and water are each raised to 30 only if below 30, and a planted crop gains 2 minutes of growth. No Holy-skill scaling is coded."
 	range = 5
 	action_icon = 'icons/mob/actions/dendormiracles.dmi'
 	overlay_icon = 'icons/mob/actions/dendormiracles.dmi'
@@ -137,6 +139,7 @@
 /obj/effect/proc_holder/spell/targeted/conjure_vines
 	name = "Vine Sprout"
 	desc = "Summon vines nearby."
+	mechanics_desc = "Creates up to 3 Dendor vines on the tile in front of the caster and the two tiles beside it, skipping any tile already containing a vine. It has no Holy-skill scaling."
 	action_icon = 'icons/mob/actions/dendormiracles.dmi'
 	overlay_icon = 'icons/mob/actions/dendormiracles.dmi'
 	overlay_state = "blesscrop"
@@ -174,6 +177,7 @@
 /obj/effect/proc_holder/spell/self/howl/call_of_the_moon
 	name = "Call of the Moon"
 	desc = "Draw upon the secrets of the hidden firmament to converse with the mooncursed."
+	mechanics_desc = "The cast checks time of day and, when accepted, permanently grants Beast language if the caster lacks it before running the inherited howl behavior. It has no Holy-skill scaling or timed buff."
 	action_icon = 'icons/mob/actions/dendormiracles.dmi'
 	overlay_icon = 'icons/mob/actions/dendormiracles.dmi'
 	overlay_state = "howl"
