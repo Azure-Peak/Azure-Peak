@@ -1284,6 +1284,49 @@
 				for(var/mob/M in buckled_mobs)
 					riding_datum.force_dismount(M)
 
+#define CMODE_SHAKE_ANIMATION "cmode_shake"
+
+/mob/living/proc/set_cmode(new_cmode)
+	new_cmode = !!new_cmode
+	if(new_cmode == !!cmode)
+		return FALSE
+	if(new_cmode && (IsSleeping() || surrendering))
+		return FALSE
+	dualwield_attack_count = 0
+	if(new_cmode)
+		cmode = TRUE
+		playsound_local(src, 'sound/misc/combon.ogg', 100)
+		play_cmode_music()
+		if(client && (HAS_TRAIT(src, TRAIT_PSYCHOSIS) || HAS_TRAIT(src, TRAIT_SCREENSHAKE)))
+			animate(client, pixel_y = 1, time = 1, loop = -1, flags = ANIMATION_RELATIVE, tag = CMODE_SHAKE_ANIMATION)
+			animate(pixel_y = -1, time = 1, flags = ANIMATION_RELATIVE)
+			if(HAS_TRAIT(src, TRAIT_PSYCHOSIS) && !HAS_TRAIT(src, TRAIT_SCREENSHAKE))
+				spawn(4 SECONDS)
+					if(cmode && client)
+						animate(client, tag = CMODE_SHAKE_ANIMATION)
+	else
+		playsound_local(src, 'sound/misc/comboff.ogg', 100)
+		if(client)
+			INVOKE_ASYNC(SSdroning, TYPE_PROC_REF(/datum/controller/subsystem/droning, play_area_sound), get_area(src), client)
+			animate(client, tag = CMODE_SHAKE_ANIMATION)
+		cmode = FALSE
+	hud_used?.cmode_button?.update_icon()
+	on_cmode()
+	return TRUE
+
+#undef CMODE_SHAKE_ANIMATION
+
+/mob/living/proc/play_cmode_music()
+	if(length(cmode_music_override))
+		SSdroning.play_combat_music(cmode_music_override, client)
+	else if(cmode_music)
+		SSdroning.play_combat_music(cmode_music, client)
+
+/mob/living/proc/cmode_change(input)
+	cmode_music = input
+	if(cmode)
+		play_cmode_music()
+
 /mob/living/proc/submit(instant = FALSE)
 	set name = "Yield"
 	set hidden = 1
@@ -1294,7 +1337,7 @@
 			return
 	surrendering = 1
 	record_round_statistic(STATS_YIELDS)
-	toggle_cmode()
+	set_cmode(FALSE)
 	changeNext_move(CLICK_CD_EXHAUSTED)
 	var/obj/effect/temp_visual/surrender/flaggy = new(src)
 	vis_contents += flaggy

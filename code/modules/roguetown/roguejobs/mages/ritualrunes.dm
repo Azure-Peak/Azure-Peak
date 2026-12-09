@@ -544,7 +544,7 @@ GLOBAL_LIST_INIT(t4rune_types, generate_t4rune_types())
 						var/obj/effect/proc_holder/spell/spell_instance = new spell_path
 						if(spell_instance)
 							mind_datum.AddSpell(spell_instance)
-			fam.cmode = FALSE
+			fam.set_cmode(FALSE)
 			fam.mind.i_know_person(user)
 			user.mind.i_know_person(fam)
 			fam.STASPD = min(user.STASPD + (fam.planar_origin=="fae" ? 3 : 0), 20) // so they can always keep up with their summoner

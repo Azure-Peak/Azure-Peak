@@ -31,6 +31,7 @@
 	if(istype(chosen, /mob/dead/new_player))
 		var/mob/dead/new_player/N = chosen
 		N.close_spawn_windows()
+	outlaw.set_cmode(FALSE)
 	outlaw.key = chosen.key
 	if(outlaw.client && outlaw.ai_controller)
 		QDEL_NULL(outlaw.ai_controller)

@@ -57,7 +57,7 @@
 		if(isconstruct(src))
 			record_round_statistic(STATS_CONSTRUCT_DEATHS)
 		if(mind)
-			cmode = FALSE
+			set_cmode(FALSE)
 			if(mind.assigned_role in GLOB.church_positions)
 				record_round_statistic(STATS_CLERGY_DEATHS)
 			if(mind.has_antag_datum(/datum/antagonist/vampire))
