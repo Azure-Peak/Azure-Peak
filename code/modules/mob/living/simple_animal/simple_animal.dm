@@ -1,4 +1,3 @@
-#define MAX_FARM_ANIMALS 20
 // How long it takes to start butchering as an unskilled person
 #define BUTCHERING_UNSKILLED_PRE_TIME 0.5 SECONDS
 // Time pre calculations
@@ -11,8 +10,11 @@
 #define BUTCHERING_EXP_PER_STEP 0.4
 // EXP for fully finishing a butchering process per int
 #define BUTCHERING_EXP_FINISH 2
-
-GLOBAL_VAR_INIT(farm_animals, FALSE)
+#define BUTCHERING_MEATHOOK_SKILL_BONUS 1
+#define BUTCHERING_MEATHOOK_EXTRA_JOURNEYMAN 0.1
+#define BUTCHERING_MEATHOOK_EXTRA_EXPERT 0.25
+#define BUTCHERING_MEATHOOK_EXTRA_MASTER 0.33
+#define BUTCHERING_MEATHOOK_EXTRA_LEGENDARY 0.5
 
 /mob/living/simple_animal
 	name = "animal"
@@ -81,12 +83,8 @@ GLOBAL_VAR_INIT(farm_animals, FALSE)
 	var/melee_damage_upper = 0
 	///how much damage this simple animal does to objects, if any.
 	var/obj_damage = 0
-	///How much armour they ignore, as a flat reduction from the targets armour value.
-	var/armor_penetration = 0
 	///Damage type of a simple mob's melee attack, should it do damage.
 	var/melee_damage_type = BRUTE
-	///Type of melee attack
-	var/d_type = "slash"
 	/// Height band this mob's melee attacks favors.
 	var/attack_aim = MOB_AIM_LEVEL
 	/// Explicit list that overrides attack_aim
@@ -118,9 +116,11 @@ GLOBAL_VAR_INIT(farm_animals, FALSE)
 	///Sorry, no spider+corgi buttbabies.
 	var/animal_species
 	var/adult_growth
-	var/growth_prog = 0
-	var/breedcd = 5 MINUTES
-	var/breedchildren = 3
+	var/breedcd = LIVESTOCK_BREED_COOLDOWN
+	// Used to enforce global breeding limit, per kind
+	var/livestock_profile
+	var/livestock_herd_size = 1
+	var/plural_name
 
 	///Simple_animal access.
 	var/list/lock_hashes
@@ -153,12 +153,14 @@ GLOBAL_VAR_INIT(farm_animals, FALSE)
 	var/tame = FALSE
 	///What the mob eats, typically used for taming or animal husbandry.
 	var/list/food_type
+	var/list/diet
 	///A typecache used for faster lookups of food_type.
 	var/list/food_typecache
 	///Starting success chance for taming.
 	var/tame_chance
 	///Added success chance after every failed tame attempt.
 	var/bonus_tame_chance
+	var/tame_assault_chance = 0
 
 	var/mob/owner = null
 
@@ -169,10 +171,9 @@ GLOBAL_VAR_INIT(farm_animals, FALSE)
 
 	var/food = 0	//increase to make poop
 	var/production = 0
-	var/pooptype = /obj/item/natural/poo/horse
-	var/pooprog = 0
 
 	var/swinging = FALSE
+	var/cleaving = FALSE
 
 	var/familiar_headshot_link = null
 	var/familiar_ooc_notes = null
@@ -201,6 +202,9 @@ GLOBAL_VAR_INIT(farm_animals, FALSE)
 
 /mob/living/simple_animal/get_mechanics_examine(mob/user)
 	. = ..()
+	var/datum/component/domestic_animal/domestic = GetComponent(/datum/component/domestic_animal)
+	if(domestic)
+		. += domestic.mechanics_examine()
 	var/datum/component/riding/R = GetComponent(/datum/component/riding)
 	if(!R || !can_buckle || !max_buckled_mobs)
 		return
@@ -235,7 +239,10 @@ GLOBAL_VAR_INIT(farm_animals, FALSE)
 		stack_trace("Simple animal being instantiated in nullspace")
 	apply_combat_skill()
 	apply_anatomy_traits()
-	if(length(food_type))
+	if(length(diet))
+		food_type = feed_types(diet)
+		food_typecache = feed_typecache(diet)
+	else if(length(food_type))
 		food_typecache = typecacheof(food_type)
 //	if(dextrous)
 //		AddComponent(/datum/component/personal_crafting)
@@ -243,6 +250,8 @@ GLOBAL_VAR_INIT(farm_animals, FALSE)
 		var/obj/effect/proc_holder/spell/newspell = new spell()
 		AddSpell(newspell)
 	initial_butcher_count = length(butcher_results)
+	if(livestock_profile)
+		AddComponent(/datum/component/domestic_animal, livestock_profile, livestock_herd_size)
 	add_verb(src, list(
 		/mob/living/proc/emote_squeak,
 		/mob/living/proc/emote_mrrp,
@@ -272,16 +281,34 @@ GLOBAL_VAR_INIT(farm_animals, FALSE)
 	bbarding = null
 	ccaparison = null
 
+/mob/living/simple_animal/proc/is_feed(obj/item/O)
+	if(O.refused_as_feed())
+		return FALSE
+	if(food_typecache?[O.type])
+		return TRUE
+	var/obj/item/natural/bundle/bundle = O
+	return istype(bundle) && food_typecache?[bundle.stacktype]
+
 /mob/living/simple_animal/attackby(obj/item/O, mob/user, params)
-	if(!food_typecache?[O.type])
+	if(!is_feed(O))
 		..()
 		return
 	else
 		if(!stat)
+			var/datum/component/domestic_animal/domestic = GetComponent(/datum/component/domestic_animal)
+			if(domestic?.is_full())
+				to_chat(user, span_warning("[src] isn't hungry."))
+				return
 			user.visible_message(span_info("[user] hand-feeds [O] to [src]."), span_notice("I hand-feed [O] to [src]."))
 			playsound(loc,'sound/misc/eat.ogg', rand(30,60), TRUE)
-			qdel(O)
-			food = min(food + 30, 100)
+			var/obj/item/natural/bundle/bundle = O
+			if(domestic)
+				domestic.hand_feed(O, user)
+			else if(istype(bundle))
+				bundle.use(1)
+			else
+				qdel(O)
+			food = min(food + LIVESTOCK_FOOD_PER_MEAL, LIVESTOCK_FOOD_CAP)
 			adjustHealth(-rand(10,20))
 			if(tame && owner == user)
 				return
@@ -291,11 +318,18 @@ GLOBAL_VAR_INIT(farm_animals, FALSE)
 				return
 			var/realchance = tame_chance
 			if(realchance)
-				if(prob(realchance))
+				var/handling_bonus = 0
+				if(HAS_TRAIT(user, TRAIT_MONSTER_HUNTER) || domestic?.is_specialist(user))
+					handling_bonus = TAMING_MONSTER_HUNTER_BONUS
+				else if(HAS_TRAIT(user, TRAIT_HERDSMAN))
+					handling_bonus = TAMING_HERDSMAN_BONUS
+				if(prob(realchance + handling_bonus))
 					tamed(user)
 					record_round_statistic(STATS_ANIMALS_TAMED)
 				else
 					tame_chance += bonus_tame_chance
+					if(!tame && prob(tame_assault_chance - (handling_bonus ? TAMING_ASSAULT_REDUCTION : 0)))
+						taming_assault(user)
 
 /mob/living/simple_animal/attack_right(mob/user, params)
 	if(ccaparison)
@@ -333,6 +367,9 @@ GLOBAL_VAR_INIT(farm_animals, FALSE)
 		S.forceMove(get_turf(src))
 		user.put_in_hands(S)
 		update_icon()
+		return
+	var/datum/component/domestic_animal/domestic = GetComponent(/datum/component/domestic_animal)
+	if(domestic && !stat && !user.get_active_held_item() && domestic.open_menu(user))
 		return
 	return ..()
 
@@ -384,13 +421,33 @@ GLOBAL_VAR_INIT(farm_animals, FALSE)
 ///Extra effects to add when the mob is tamed, such as adding a riding component
 /mob/living/simple_animal/proc/tamed(mob/user)
 	INVOKE_ASYNC(src, PROC_REF(emote), "lower_head", null, null, null, TRUE)
+	var/datum/component/domestic_animal/domestic = GetComponent(/datum/component/domestic_animal)
+	if(!tame && domestic)
+		domestic.local_count = domestic.count
 	tame = TRUE
 	if(user)
 		claim(user)
+		var/mob/living/carbon/human/tamer = user
+		if(istype(tamer) && domestic && !domestic.brand)
+			domestic.set_brand(tamer.get_livestock_brand())
 		if(gallops)
 			user.remove_stress(/datum/stressevent/precious_mob_died)
 		SEND_SIGNAL(user, COMSIG_ANIMAL_TAMED, src)
 	pet_passive = TRUE
+
+/mob/living/simple_animal/proc/taming_assault(mob/living/user)
+	if(!ai_controller)
+		return
+	visible_message(span_danger("[src] turns on [user]!"))
+	emote("aggro")
+	ai_controller.insert_blackboard_key_lazylist(BB_BASIC_MOB_RETALIATE_LIST, user)
+	ai_controller.set_blackboard_key(BB_LIVESTOCK_CORNERED_UNTIL, world.time + TAMING_ASSAULT_TIME)
+	addtimer(CALLBACK(src, PROC_REF(end_taming_assault), user), TAMING_ASSAULT_TIME)
+
+/mob/living/simple_animal/proc/end_taming_assault(mob/living/user)
+	var/list/grudges = ai_controller?.blackboard[BB_BASIC_MOB_RETALIATE_LIST]
+	if(islist(grudges) && (user in grudges))
+		ai_controller.remove_thing_from_blackboard_key(BB_BASIC_MOB_RETALIATE_LIST, user)
 
 //mob/living/simple_animal/examine(mob/user)
 //	. = ..()
@@ -533,8 +590,19 @@ GLOBAL_VAR_INIT(farm_animals, FALSE)
 
 	var/butchery_skill_level = user.get_skill_level(/datum/skill/labor/butchering)
 	var/time_per_cut = min(BUTCHERING_MAX_TIME_PER_STEP, BUTCHERING_BASE_TIME_PER_STEP - butchery_skill_level * BUTCHERING_TIME_REDUCTION_PER_SKILL) // 1.8 seconds for no skill, 0.2 seconds for legendary
+	var/hook_extra = 0
 	if(on_meathook)
 		time_per_cut *= 0.75
+		switch(butchery_skill_level)
+			if(SKILL_LEVEL_LEGENDARY to INFINITY)
+				hook_extra = BUTCHERING_MEATHOOK_EXTRA_LEGENDARY
+			if(SKILL_LEVEL_MASTER)
+				hook_extra = BUTCHERING_MEATHOOK_EXTRA_MASTER
+			if(SKILL_LEVEL_EXPERT)
+				hook_extra = BUTCHERING_MEATHOOK_EXTRA_EXPERT
+			if(SKILL_LEVEL_JOURNEYMAN)
+				hook_extra = BUTCHERING_MEATHOOK_EXTRA_JOURNEYMAN
+		butchery_skill_level = min(butchery_skill_level + BUTCHERING_MEATHOOK_SKILL_BONUS, SKILL_LEVEL_LEGENDARY)
 	var/botch_chance = 0
 	if(length(botched_butcher_results) && butchery_skill_level < SKILL_LEVEL_JOURNEYMAN)
 		botch_chance = 70 - (20 * butchery_skill_level) // 70% at unskilled, 20% lower for each level above it, 0% at journeyman or higher
@@ -550,6 +618,18 @@ GLOBAL_VAR_INIT(farm_animals, FALSE)
 				perfect_chance = 50
 			if(SKILL_LEVEL_MASTER to INFINITY)
 				perfect_chance = 100
+
+	var/list/fattened_bonus
+	var/fattened_mult = 1
+	var/datum/component/domestic_animal/domestic = GetComponent(/datum/component/domestic_animal)
+	if(domestic?.fattened_count)
+		fattened_bonus = domestic.profile.fattened_butcher_bonus
+		fattened_mult = min(LIVESTOCK_FATTENED_BONUS_BASE + butchery_skill_level * LIVESTOCK_FATTENED_BONUS_PER_SKILL, 1)
+		if(!domestic.fattened_cuts_added)
+			domestic.fattened_cuts_added = TRUE
+			for(var/bonus_path in fattened_bonus)
+				if(!(bonus_path in butcher_results))
+					butcher_results[bonus_path] = 0
 
 	var/rotstuff = FALSE
 	var/datum/component/rot/simple/CR = GetComponent(/datum/component/rot/simple)
@@ -583,15 +663,30 @@ GLOBAL_VAR_INIT(farm_animals, FALSE)
 		else if(length(perfect_butcher_results) && (path in perfect_butcher_results) && prob(perfect_chance))
 			amount = perfect_butcher_results[path]
 			perfect_count++
+			if(hook_extra && ispath(path, /obj/item/reagent_containers/food/snacks))
+				var/raw_extra = amount * hook_extra
+				var/extra = round(raw_extra)
+				if(prob((raw_extra - extra) * 100))
+					extra++
+				amount += extra
 
 		else
 			normal_count++
+
+		if(fattened_bonus)
+			var/raw_bonus = (fattened_bonus[path] || 0) * fattened_mult
+			var/bonus = FLOOR(raw_bonus, 1)
+			if(prob((raw_bonus - bonus) * 100))
+				bonus++
+			amount += bonus
 
 		butcher_results -= path
 
 		// Spawn the item(s)
 		for(var/j in 1 to amount)
 			var/obj/item/I = new path(Tsec)
+			if(QDELETED(I))
+				continue
 			I.add_mob_blood(src)
 			if(istype(I,/obj/item/reagent_containers/food/snacks))
 				I.item_flags |= FRESH_FOOD_ITEM
@@ -651,6 +746,8 @@ GLOBAL_VAR_INIT(farm_animals, FALSE)
 
 		for(var/j in 1 to amount)
 			var/obj/item/I = new path(Tsec)
+			if(QDELETED(I))
+				continue
 			I.add_mob_blood(src)
 			if(istype(I, /obj/item/reagent_containers/food/snacks))
 				I.item_flags |= FRESH_FOOD_ITEM
@@ -790,37 +887,82 @@ GLOBAL_VAR_INIT(farm_animals, FALSE)
 		setMovetype(initial(movement_type))
 
 /mob/living/simple_animal/proc/make_babies() // <3 <3 <3
-	if(gender != FEMALE || stat || next_scan_time > world.time || !childtype || !animal_species || !SSticker.IsRoundInProgress())
-		return
-	if(GLOB.farm_animals >= MAX_FARM_ANIMALS)
-		return
-	if(food < 10)
+	if(next_scan_time > world.time || food < 10)
 		return
 	if(next_scan_time == 0)
 		next_scan_time = world.time + breedcd
 		return
-	if(breedchildren <= 0)
-		childtype = null //we no longer can br33d bro
-		return
 	next_scan_time = world.time + breedcd
-	var/alone = TRUE
+	if(can_breed())
+		return give_birth()
+
+/mob/living/simple_animal/proc/can_breed()
+	return !breeding_blocker()
+
+/mob/living/simple_animal/proc/breeding_blocker()
+	if(gender != FEMALE || stat || !childtype || !animal_species || !SSticker.IsRoundInProgress())
+		return "breeding is not possible"
 	var/children = 0
-	var/mob/living/simple_animal/partner
+	var/has_partner = FALSE
 	for(var/mob/M in view(7, src))
-		if(M.stat != CONSCIOUS) //Check if it's conscious FIRST.
+		if(M.stat != CONSCIOUS)
 			continue
-		else if(istype(M, childtype)) //Check for children SECOND.
-			children++
-		else if(istype(M, animal_species))
-			if(M.ckey)
-				continue
-			else if(!istype(M, childtype) && M.gender == MALE && !(M.flags_1 & HOLOGRAM_1)) //Better safe than sorry ;_;
-				partner = M
-	if(alone && partner && children < 3)
-		var/childspawn = pickweight(childtype)
-		var/turf/target = get_turf(loc)
-		if(target)
-			return new childspawn(target)
+		if(is_type_in_list(M, childtype))
+			var/datum/component/domestic_animal/young_herd = M.GetComponent(/datum/component/domestic_animal)
+			children += young_herd ? young_herd.count : 1
+		else if(istype(M, animal_species) && !M.ckey && M.gender == MALE && !(M.flags_1 & HOLOGRAM_1))
+			has_partner = TRUE
+	if(children >= LIVESTOCK_MAX_YOUNG_NEARBY && !HAS_TRAIT(src, TRAIT_DOMESTIC_ANIMAL))
+		return "there are too many young nearby"
+	if(!has_partner)
+		return "there is no mate nearby"
+	return null
+
+/mob/living/simple_animal/proc/give_birth()
+	var/turf/target = get_turf(src)
+	if(!target)
+		return
+	var/childspawn = pickweight(childtype)
+	var/mob/living/simple_animal/child = new childspawn(target)
+	child.inherit_friends(src)
+	return child
+
+/mob/living/simple_animal/proc/animal_friends()
+	return null
+
+/mob/living/simple_animal/hostile/animal_friends()
+	return friends
+
+/mob/living/simple_animal/proc/is_animal_friend(mob/who)
+	var/list/known = animal_friends()
+	return known && (who in known)
+
+/mob/living/simple_animal/proc/add_animal_friend(mob/who)
+	return
+
+/mob/living/simple_animal/hostile/add_animal_friend(mob/who)
+	friends |= who
+
+/mob/living/simple_animal/proc/remove_animal_friend(mob/who)
+	return
+
+/mob/living/simple_animal/hostile/remove_animal_friend(mob/who)
+	friends -= who
+
+/mob/living/simple_animal/proc/inherit_friends(mob/living/simple_animal/from)
+	var/list/known = from?.animal_friends()
+	for(var/mob/friend as anything in known)
+		add_animal_friend(friend)
+
+/mob/living/simple_animal/proc/grow_up()
+	if(!adult_growth || !isturf(loc))
+		return FALSE
+	var/mob/living/simple_animal/adult = new adult_growth(loc)
+	if(tame)
+		adult.tame = TRUE
+	adult.inherit_friends(src)
+	qdel(src)
+	return adult
 
 /mob/living/simple_animal/canUseTopic(atom/movable/M, be_close=FALSE, no_dexterity=FALSE, no_tk=FALSE)
 	if(incapacitated())
@@ -863,7 +1005,7 @@ GLOBAL_VAR_INIT(farm_animals, FALSE)
 	update_transform()
 	update_mob_action_buttons()
 
-/mob/living/simple_animal/update_transform()
+/mob/living/simple_animal/update_transform(forcepixel, animate_offsets = FALSE, offset_time)
 	var/matrix/ntransform = matrix(transform) //aka transform.Copy()
 	var/changed = FALSE
 
@@ -1018,7 +1160,16 @@ GLOBAL_VAR_INIT(farm_animals, FALSE)
 	mounted_overlay.appearance_flags = RESET_ALPHA
 	add_overlay(mounted_overlay)
 
+/mob/living/simple_animal/proc/is_herd()
+	var/datum/component/domestic_animal/domestic = GetComponent(/datum/component/domestic_animal)
+	return domestic && domestic.count > 1
+
+/mob/living/simple_animal/proc/can_gallop()
+	return gallops && !is_herd()
+
 /mob/living/simple_animal/proc/adjust_speed(mob/living/driver)
+	if(is_herd())
+		return LIVESTOCK_HERD_RIDE_DELAY
 	var/delay = ride_move_delay
 	if(driver?.m_intent == MOVE_INTENT_RUN)
 		delay -= 1
@@ -1101,7 +1252,7 @@ GLOBAL_VAR_INIT(farm_animals, FALSE)
 		if(rider.restrained(TRUE) || rider.incapacitated(FALSE, TRUE))
 			continue
 		var/skill = ride_skill(rider)
-		if(gallops && rider.m_intent == MOVE_INTENT_RUN && skill < SKILL_LEVEL_MASTER)
+		if(can_gallop() && rider.m_intent == MOVE_INTENT_RUN && skill < SKILL_LEVEL_MASTER)
 			violent_dismount(rider)
 		else if((source == src || source == rider) && skill < SKILL_LEVEL_JOURNEYMAN && prob(min(damage, 25) * (SKILL_LEVEL_JOURNEYMAN - skill)))
 			violent_dismount(rider)
@@ -1136,12 +1287,30 @@ GLOBAL_VAR_INIT(farm_animals, FALSE)
 		return FALSE
 	return ..()
 
+/mob/living/simple_animal/proc/hold_still()
+	if(!ai_controller || ai_controller.has_aggro())
+		return
+	if(!HAS_TRAIT(src, TRAIT_DOMESTIC_ANIMAL) && !tame)
+		return
+	if(world.time >= ai_controller.paused_until)
+		overhead_emote("holds still", "hold still")
+	ai_controller.PauseAi(LIVESTOCK_HANDLED_HOLD_TIME)
+
+/mob/living/simple_animal/proc/overhead_emote(text, herd_text)
+	if(herd_text && is_herd())
+		text = herd_text
+	if(!text || stat == DEAD)
+		return
+	for(var/mob/viewer in get_hearers_in_view(DEFAULT_MESSAGE_RANGE, src))
+		if(viewer.can_see_runechat(src) && !is_blind(viewer))
+			viewer.create_chat_message(src, raw_message = text, spans = list("emote"))
+
 /mob/living/simple_animal/proc/eat_plants()
 
 	var/obj/item/reagent_containers/food/I = locate(/obj/item/reagent_containers/food) in loc
 	if(I && food_typecache?[I.type])
 		qdel(I)
-		food = max(food + 30, 100)
+		food = min(food + LIVESTOCK_FOOD_PER_MEAL, LIVESTOCK_FOOD_CAP)
 
 /mob/living/simple_animal/Login()
 	. = ..()
@@ -1154,18 +1323,8 @@ GLOBAL_VAR_INIT(farm_animals, FALSE)
 			handle_automated_speech()
 		if(food > 0)
 			food--
-			pooprog++
 			production++
 			production = min(production, 100)
-			if(pooprog >= 100)
-				pooprog = 0
-				poop()
-
-/mob/living/simple_animal/proc/poop()
-	if(pooptype)
-		if(isturf(loc))
-			playsound(src, "fart", 100, TRUE)
-			new pooptype(loc)
 
 //Flight related procs foy flying simple_animals
 /mob/living/simple_animal/proc/fly_up()
@@ -1212,10 +1371,14 @@ GLOBAL_VAR_INIT(farm_animals, FALSE)
 
 	return voicepack
 
-#undef MAX_FARM_ANIMALS
 #undef BUTCHERING_UNSKILLED_PRE_TIME
 #undef BUTCHERING_BASE_TIME_PER_STEP
 #undef BUTCHERING_MAX_TIME_PER_STEP
 #undef BUTCHERING_TIME_REDUCTION_PER_SKILL
 #undef BUTCHERING_EXP_PER_STEP
 #undef BUTCHERING_EXP_FINISH
+#undef BUTCHERING_MEATHOOK_SKILL_BONUS
+#undef BUTCHERING_MEATHOOK_EXTRA_JOURNEYMAN
+#undef BUTCHERING_MEATHOOK_EXTRA_EXPERT
+#undef BUTCHERING_MEATHOOK_EXTRA_MASTER
+#undef BUTCHERING_MEATHOOK_EXTRA_LEGENDARY

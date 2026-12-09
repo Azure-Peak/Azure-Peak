@@ -10,6 +10,7 @@
 	layer = BELOW_MOB_LAYER //so it isn't hidden behind objects when on the floor
 	var/mob/living/carbon/owner = null
 	var/mob/living/carbon/original_owner = null
+	var/from_player = FALSE
 	var/status = BODYPART_ORGANIC
 	var/needs_processing = FALSE
 
@@ -112,6 +113,9 @@
 
 /obj/item/bodypart/proc/operator""()
 	return "\proper"+name
+
+/obj/item/bodypart/refused_as_feed()
+	return from_player || status != BODYPART_ORGANIC
 
 /obj/item/bodypart/proc/adjust_marking_overlays(list/appearance_list)
 	return
@@ -494,7 +498,6 @@
 	if(owner)
 		owner.updatehealth()
 		owner.update_body() //if our head becomes robotic, we remove the lizard horns and human hair.
-		owner.update_hair()
 		owner.update_damage_overlays()
 
 /obj/item/bodypart/proc/is_organic_limb()

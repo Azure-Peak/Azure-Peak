@@ -203,6 +203,17 @@
 		return 0
 	return 1
 
+/obj/structure/fluff/railing/CanAStarPass(ID, to_dir, caller)
+	var/atom/movable/walker = caller
+	if(!istype(walker) || !walker.ai_controller || walker.ai_controller.can_climb_structures)
+		return ..()
+	if(icon_state == "woodrailing" && (dir in CORNERDIRS))
+		if(to_dir & dir)
+			return FALSE
+	else if(to_dir == dir)
+		return FALSE
+	return ..()
+
 /obj/structure/fluff/railing/proc/on_exit(datum/source, atom/movable/leaving, atom/new_location)
 	SIGNAL_HANDLER
 

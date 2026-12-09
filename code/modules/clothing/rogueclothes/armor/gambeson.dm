@@ -334,9 +334,10 @@
 
 /obj/item/clothing/suit/roguetown/armor/gambeson/heavy/pontifex/loadout
 	name = "aesthetic pontifex's kaftan"
-	armor = ARMOR_CLOTHING
-	max_integrity = ARMOR_INT_CHEST_CIVILIAN
-	armor_class = ARMOR_CLASS_NONE
+
+/obj/item/clothing/suit/roguetown/armor/gambeson/heavy/pontifex/loadout/Initialize(mapload)
+	. = ..()
+	loadoutize()
 
 /obj/item/clothing/suit/roguetown/armor/gambeson/heavy/inq
 	name = "inquisitorial leather tunic"
@@ -432,4 +433,4 @@
 	qdel(src)
 
 /obj/item/clothing/suit/roguetown/armor/gambeson/baotha/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_BAOTHA_ARMOR)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_BAOTHA_ARMOR))

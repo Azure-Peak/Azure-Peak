@@ -156,7 +156,7 @@ GLOBAL_LIST_INIT(quest_recovery_shipments, list(
 
 /datum/quest/kill/recovery/on_arrival(obj/effect/landmark/quest_spawner/landmark)
 	..()
-	if(!any_guardians_alive())
+	if(!streams && !any_guardians_alive())
 		release_parcel(landmark)
 
 /datum/quest/kill/recovery/mark_complete()
@@ -164,11 +164,20 @@ GLOBAL_LIST_INIT(quest_recovery_shipments, list(
 	despawn_live_hunt_mobs()
 
 /datum/quest/kill/recovery/on_guardian_killed()
+	if(streams)
+		stream_progress_update()
+		return
 	if(any_guardians_alive())
 		return
 	release_parcel()
-	if(!hunt_timer_id)
-		return
+	if(hunt_timer_id)
+		start_delivery_timer()
+
+/datum/quest/kill/recovery/on_stream_won()
+	release_parcel(stream_landmark_ref?.resolve())
+	start_delivery_timer()
+
+/datum/quest/kill/recovery/proc/start_delivery_timer()
 	hunt_timer_label = "Parcel must be delivered in"
 	hunt_warn_text = "to deliver the parcel"
 	hunt_timeout_text = "<b>The parcel was not delivered in time.</b> The scroll crumbles to ash in your hand."

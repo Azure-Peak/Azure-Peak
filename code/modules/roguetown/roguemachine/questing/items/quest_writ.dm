@@ -307,13 +307,22 @@ GLOBAL_LIST_EMPTY(quest_scrolls)
 	data["fellowship_split"] = assigned_quest.fellowship_split_payout || assigned_quest.holder_fellowship_splits()
 	data["fellowship_threat_pct"] = round((assigned_quest.fellowship_threat_mult - 1) * 100)
 	data["fellowship_reward_pct"] = round((assigned_quest.fellowship_reward_mult - 1) * 100)
-	data["veteran"] = assigned_quest.veteran
-	data["veteran_threat_pct"] = round((QUEST_VETERAN_THREAT_MULT - 1) * 100)
+	data["proclaimed"] = assigned_quest.proclaimed
+	data["proclamation_threat_pct"] = round((QUEST_PROCLAMATION_THREAT_MULT - 1) * 100)
 	data["progress_current"] = assigned_quest.progress_current
 	data["complete"] = assigned_quest.complete
 	data["levy_exempt"] = assigned_quest.levy_exempt
 	assigned_quest.populate_scroll_ui_data(data)
 	return data
+
+/obj/item/quest_writ/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
+	. = ..()
+	if(.)
+		return
+	if(action == "call_wave")
+		var/datum/quest/kill/blockade_defense/blockade_quest = assigned_quest
+		if(istype(blockade_quest))
+			return blockade_quest.call_next_wave(usr)
 
 /obj/item/quest_writ/proc/update_quest_text()
 	SStgui.update_uis(src)

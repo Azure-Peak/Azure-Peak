@@ -54,6 +54,7 @@
 	panel = "Spells"
 	click_to_activate = TRUE
 	unset_after_click = FALSE
+	selectable_on_cooldown = TRUE
 
 	/// Primary resource type: SPELL_COST_NONE, SPELL_COST_STAMINA, SPELL_COST_ENERGY, SPELL_COST_DEVOTION
 	var/primary_resource_type = SPELL_COST_STAMINA
@@ -147,9 +148,6 @@
 	var/charge_swingdelay_type = SWINGDELAY_NORMAL
 	/// If nonzero, overrides the charge swingdelay penalty/disrupt duration (deciseconds) instead of charge_time + 20.
 	var/charge_swingdelay_duration = 0
-	var/windup_breakable = TRUE
-	var/winding_up = FALSE
-	var/windup_broken = FALSE
 	/// Click spells only: a middle click on the target starts a do_after channel for charge_time instead of a mouse hold.
 	var/channel_cast = FALSE
 	/// Whether we're currently charging the spell.
@@ -214,6 +212,7 @@
 	var/freeze_cast = FALSE
 	/// Sounds played as the wind-up begins. One is picked at random.
 	var/list/telegraph_sound
+	var/is_ranged_attack = FALSE
 	/// If TRUE, faction allies of the caster are skipped by this spell's area effects.
 	var/spare_allies = FALSE
 	/// Extra offsets for mob_charge_effect, on top of the rune's own. For oversized casters.
@@ -229,6 +228,8 @@
 
 	/// Lore/flavor text. Shown on hover in spell lists, always shown in detailed examine.
 	var/fluff_desc = ""
+	/// Detailed numerical mechanics shown in the encyclopedia and spell examine.
+	var/mechanics_desc = ""
 
 	/// If the spell creates visual effects.
 	var/has_visual_effects = TRUE
@@ -1218,6 +1219,9 @@
 			owner.nodirchange = TRUE
 		owner.channeling_spell = src
 		announce_telegraph(owner)
+		if(is_ranged_attack && isliving(owner))
+			var/mob/living/caster = owner
+			caster.notify_ranged_windup(charge_time)
 		apply_cast_freeze(owner, charge_time)
 	STOP_PROCESSING(SSfastprocess, src)
 	START_PROCESSING(SSmousecharge, src)
@@ -1370,33 +1374,9 @@
 		SW.duration = max(SW.duration, world.time + (charge_swingdelay_duration || 20))
 
 /datum/action/cooldown/spell/proc/is_committed_channel()
-	if(winding_up)
-		return TRUE
 	if(charge_swingdelay_type == SWINGDELAY_NORMAL)
 		return FALSE
 	return currently_charging || charged
-
-/datum/action/cooldown/spell/proc/start_windup(mob/living/caster)
-	windup_broken = FALSE
-	if(!windup_breakable)
-		return
-	winding_up = TRUE
-	caster.channeling_spell = src
-
-/datum/action/cooldown/spell/proc/end_windup(mob/living/caster)
-	winding_up = FALSE
-	if(!QDELETED(caster) && caster.channeling_spell == src)
-		caster.channeling_spell = null
-
-/datum/action/cooldown/spell/proc/break_windup()
-	windup_broken = TRUE
-	var/mob/living/caster = owner
-	end_windup(caster)
-	if(isliving(caster))
-		caster.remove_status_effect(/datum/status_effect/swingdelay/penalty)
-		caster.remove_status_effect(/datum/status_effect/swingdelay/penalty/committed)
-		caster.remove_status_effect(/datum/status_effect/swingdelay/disrupt)
-	reset_spell_cooldown()
 
 /// Bypass the straining / mouse hold mechanics for NPC
 /datum/action/cooldown/spell/proc/is_held_ready()
@@ -1478,9 +1458,6 @@
 /datum/action/cooldown/spell/proc/cancel_casting(voluntary = FALSE, cost_mult_override = 0)
 	if(QDELETED(src)) // Timer
 		return
-	if(winding_up)
-		break_windup()
-		return FALSE
 	if(auto_cancel_timer)
 		deltimer(auto_cancel_timer)
 		auto_cancel_timer = null
@@ -1561,6 +1538,10 @@
 	if(displayed_damage)
 		s_damage = "<tr><th>Damage</th><td>[displayed_damage]</td></tr>"
 
+	var/s_mechanics_html = ""
+	if(mechanics_desc)
+		s_mechanics_html = "<details><summary>Full Description</summary><br>[mechanics_desc]</details>"
+
 	var/html = {"
 		<h2>[name]</h2>
 		[desc ? "<div class='recipe-desc'>[desc]</div>" : ""]
@@ -1574,6 +1555,7 @@
 			<tr><th>Invocations</th><td>[s_invocations]</td></tr>
 			<tr><th>Invocation Type</th><td>[s_invocation_type]</td></tr>
 		</table>
+		[s_mechanics_html]
 	"}
 	return html
 
@@ -1712,6 +1694,8 @@
 		inspec += "\n[desc]"
 	if(fluff_desc)
 		inspec += "<br><details><summary><small>Learn More</small></summary><br>[span_notice(fluff_desc)]</details>"
+	if(mechanics_desc)
+		inspec += "<br><details><summary><small>Full Description</small></summary><br>[span_notice(mechanics_desc)]</details>"
 	var/list/stats = get_spell_statistics(user)
 	if(length(stats))
 		inspec += "<br>" + stats.Join("<br>")

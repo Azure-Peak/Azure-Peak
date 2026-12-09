@@ -1,7 +1,7 @@
 GLOBAL_LIST_INIT(towner_posting_tiers, list(
 	TOWNER_POSTING_TIER_MEDIUM = list("cost" = TOWNER_POSTING_COST_MEDIUM, "difficulty" = QUEST_DIFFICULTY_MEDIUM, "reward_cap" = TOWNER_REWARD_CAP_MEDIUM, "flat_bonus" = TOWNER_FLAT_BONUS_MEDIUM),
 	TOWNER_POSTING_TIER_HARD = list("cost" = TOWNER_POSTING_COST_HARD, "difficulty" = QUEST_DIFFICULTY_HARD, "reward_cap" = TOWNER_REWARD_CAP_HARD, "flat_bonus" = TOWNER_FLAT_BONUS_HARD),
-	TOWNER_POSTING_TIER_PERILOUS = list("cost" = TOWNER_POSTING_COST_PERILOUS, "difficulty" = QUEST_DIFFICULTY_INCURSION, "reward_cap" = TOWNER_REWARD_CAP_PERILOUS, "flat_bonus" = TOWNER_FLAT_BONUS_PERILOUS, "fellowship" = QUEST_INCURSION_FELLOWSHIP_REQUIREMENT),
+	TOWNER_POSTING_TIER_PERILOUS = list("cost" = TOWNER_POSTING_COST_PERILOUS, "difficulty" = QUEST_DIFFICULTY_INCURSION, "reward_cap" = TOWNER_REWARD_CAP_PERILOUS, "flat_bonus" = TOWNER_FLAT_BONUS_PERILOUS, "fellowship" = QUEST_INCURSION_FELLOWSHIP_REQUIREMENT, "streams" = TRUE),
 ))
 
 /proc/get_towner_tier_term(tier, term)
@@ -18,6 +18,17 @@ GLOBAL_LIST_INIT(towner_posting_tiers, list(
 		if(get_towner_prototype(qtype))
 			.[qtype] = GLOB.quest_prototypes[qtype]
 
+GLOBAL_LIST_INIT(towner_region_haul_mults, list(
+	THREAT_REGION_AZURE_GROVE = TOWNER_HAUL_MULT_GROVE,
+	THREAT_REGION_AZUREAN_COAST = TOWNER_HAUL_MULT_COAST,
+	THREAT_REGION_TERRORBOG = TOWNER_HAUL_MULT_TERRORBOG,
+	THREAT_REGION_MOUNT_DECAP = TOWNER_HAUL_MULT_DECAP,
+	THREAT_REGION_UNDERDARK = TOWNER_HAUL_MULT_UNDERDARK,
+))
+
+/proc/get_towner_region_haul_mult(region_name)
+	return GLOB.towner_region_haul_mults[region_name] || 1
+
 /datum/quest/kill/recovery/towner
 	abstract_type = /datum/quest/kill/recovery/towner
 	chronicle_order = QUEST_CHRONICLE_ORDER_TOWNER
@@ -28,7 +39,7 @@ GLOBAL_LIST_INIT(towner_posting_tiers, list(
 	levy_exempt = TRUE
 	guild_cut_rate = 0
 	reward_bonus_mult = TOWNER_REWARD_MULT
-	max_region_tp_mult = null
+	max_region_tp_mult = TOWNER_MAX_REGION_TP_MULT
 	charges_deposit = FALSE
 	lapses = FALSE
 	takes_destination = FALSE
@@ -36,6 +47,7 @@ GLOBAL_LIST_INIT(towner_posting_tiers, list(
 	fellowship_reward_rate = 0
 	fellowship_threat_rate_first = null
 	required_fellowship_size = 0
+	stream_noun = "ambush"
 	var/posting_tier = TOWNER_POSTING_TIER_MEDIUM
 	var/loadout_variety
 	var/parcel_label = "sealed strongbox"
@@ -46,31 +58,22 @@ GLOBAL_LIST_INIT(towner_posting_tiers, list(
 		"The crate is magickally sealed. Only you can open it.",
 		"You don't need to travel along. The holder will bring the package to you or send it by HERMES to be opened at your leisure.",
 	)
-	eligible_regions = list()
+	eligible_regions = list(
+		THREAT_REGION_AZURE_GROVE,
+		THREAT_REGION_AZUREAN_COAST,
+		THREAT_REGION_TERRORBOG,
+		THREAT_REGION_MOUNT_DECAP,
+		THREAT_REGION_UNDERDARK,
+	)
 	var/list/postable_advclasses = list()
 	var/list/tier_tp_budgets = list(
-		TOWNER_POSTING_TIER_MEDIUM = list(TOWNER_CARAVAN_TP_BUDGET_MEDIUM),
-		TOWNER_POSTING_TIER_HARD = list(TOWNER_CARAVAN_TP_BUDGET_HARD),
-		TOWNER_POSTING_TIER_PERILOUS = list(TOWNER_PERILOUS_TP_BUDGET_FIRST, TOWNER_PERILOUS_TP_BUDGET_SECOND),
+		TOWNER_POSTING_TIER_MEDIUM = TOWNER_CARAVAN_TP_BUDGET_MEDIUM,
+		TOWNER_POSTING_TIER_HARD = TOWNER_CARAVAN_TP_BUDGET_HARD,
+		TOWNER_POSTING_TIER_PERILOUS = TOWNER_PERILOUS_TP_BUDGET,
 	)
 	var/list/varieties = list()
 	var/list/bundle_pools = list()
-	var/list/wave_budgets
-	var/current_wave = 1
-	var/intermission_timer_id
-	var/intermission_warn_id
-
-/datum/quest/kill/recovery/towner/Destroy()
-	clear_intermission_timers()
-	return ..()
-
-/datum/quest/kill/recovery/towner/proc/clear_intermission_timers()
-	if(intermission_timer_id)
-		deltimer(intermission_timer_id)
-		intermission_timer_id = null
-	if(intermission_warn_id)
-		deltimer(intermission_warn_id)
-		intermission_warn_id = null
+	var/haul_mult = 1
 
 /datum/quest/kill/recovery/towner/get_base_reward()
 	return TOWNER_REWARD_BASE
@@ -95,17 +98,8 @@ GLOBAL_LIST_INIT(towner_posting_tiers, list(
 	data["towner_intro"] = get_writ_intro()
 	data["towner_seal_note"] = get_writ_seal_note()
 
-/datum/quest/kill/recovery/towner/proc/get_tier_wave_budgets()
+/datum/quest/kill/recovery/towner/proc/get_tier_tp_budget()
 	return tier_tp_budgets[posting_tier] || tier_tp_budgets[TOWNER_POSTING_TIER_MEDIUM]
-
-/datum/quest/kill/recovery/towner/proc/wave_budget(wave)
-	var/datum/threat_region/TR = SSregionthreat.get_region(region)
-	return round(wave_budgets[wave] * (TR ? TR.tp_budget_multiplier : 1))
-
-/datum/quest/kill/recovery/towner/proc/unsent_wave_tp()
-	. = 0
-	for(var/wave in (current_wave + 1) to length(wave_budgets))
-		. += wave_budget(wave)
 
 /datum/quest/kill/recovery/towner/proc/get_tier_flat_bonus()
 	return get_towner_tier_term(posting_tier, "flat_bonus") || 0
@@ -132,9 +126,17 @@ GLOBAL_LIST_INIT(towner_posting_tiers, list(
 	if(!length(spec))
 		return bundle
 	for(var/list/entry in spec)
-		if(entry["prob"] != null && !prob(entry["prob"]))
-			continue
+		var/entry_mult = entry["no_scale"] ? 1 : haul_mult
+		var/entry_prob = entry["prob"]
 		var/count = rand(entry["min"], entry["max"])
+		if(entry_prob != null)
+			if(!prob(entry_prob * entry_mult))
+				continue
+		else
+			var/scaled = count * entry_mult
+			count = FLOOR(scaled, 1)
+			if(prob((scaled - count) * 100))
+				count++
 		if(count <= 0)
 			continue
 		var/pool = entry["pool"]
@@ -166,8 +168,8 @@ GLOBAL_LIST_INIT(towner_posting_tiers, list(
 		return FALSE
 	if(!(landmark.region in eligible_regions))
 		return FALSE
-	wave_budgets = get_tier_wave_budgets()
-	tp_budget = wave_budgets[1]
+	streams = !!get_towner_tier_term(posting_tier, "streams")
+	tp_budget = get_tier_tp_budget()
 	return ..()
 
 /datum/quest/kill/recovery/towner/pick_shipment()
@@ -175,66 +177,14 @@ GLOBAL_LIST_INIT(towner_posting_tiers, list(
 	return TRUE
 
 /datum/quest/kill/recovery/towner/get_additional_reward(turf/origin_turf, turf/target_turf)
-	return ..() + region_delivery_bonus() + get_tier_flat_bonus() + unsent_wave_tp() * QUEST_KILL_THREAT_MULT
-
-/datum/quest/kill/recovery/towner/on_guardian_killed()
-	if(current_wave >= length(wave_budgets))
-		return ..()
-	if(intermission_timer_id || any_guardians_alive())
-		return
-	clear_hunt_timers()
-	intermission_timer_id = addtimer(CALLBACK(src, PROC_REF(spawn_next_wave)), QUEST_INCURSION_INTERMISSION, TIMER_STOPPABLE)
-	intermission_warn_id = addtimer(CALLBACK(src, PROC_REF(warn_next_wave)), QUEST_INCURSION_INTERMISSION - QUEST_INCURSION_INTERMISSION_WARN, TIMER_STOPPABLE)
-	quest_scroll?.update_quest_text()
-	announce_to_bearer("Reinforcements will arrive in [DisplayTimeText(QUEST_INCURSION_INTERMISSION)].")
-
-/datum/quest/kill/recovery/towner/proc/warn_next_wave()
-	intermission_warn_id = null
-	if(complete || failed)
-		return
-	announce_to_bearer("[DisplayTimeText(QUEST_INCURSION_INTERMISSION_WARN)] remains.")
-
-/datum/quest/kill/recovery/towner/proc/spawn_next_wave()
-	intermission_timer_id = null
-	if(complete || failed)
-		return
-	var/obj/effect/landmark/quest_spawner/landmark = pending_landmark_ref?.resolve()
-	if(QDELETED(landmark))
-		return
-	current_wave++
-	var/saved_budget = tp_budget
-	tp_budget = roll_tp_budget(wave_budget(current_wave))
-	var/list/to_spawn = compose_warband()
-	tp_budget = saved_budget
-	var/spawned = 0
-	for(var/mob_path in to_spawn)
-		var/mob/living/new_mob = spawn_hidden_mob(landmark, mob_path)
-		if(!new_mob)
-			continue
-		total_spawned_tp += initial_threat_point(new_mob.type)
-		spawned++
-		sleep(1)
-	start_hunt_timer(hunt_duration)
-	quest_scroll?.update_quest_text()
-	if(!spawned)
-		on_guardian_killed()
-		return
-	announce_to_bearer("Reinforcements of [spawned] [faction?.name_plural || "foes"] have arrived, you have [DisplayTimeText(hunt_duration)] to dispatch of them.")
-
-/datum/quest/kill/recovery/towner/populate_scroll_ui_data(list/data)
-	if(intermission_timer_id)
-		var/left = timeleft(intermission_timer_id)
-		if(left > 0)
-			data["hunt_timer_label"] = "Next wave arrives in"
-			data["hunt_timer_seconds"] = round(left / 10)
-		return
-	return ..()
+	return ..() + region_delivery_bonus() + get_tier_flat_bonus()
 
 /datum/quest/kill/recovery/towner/on_claim(mob/user)
 	. = ..()
 	to_chat(user, span_warning("The [sealed_noun] is magickally sealed. Only [quest_giver_name] can open it."))
 
 /datum/quest/kill/recovery/towner/spawn_recovery_parcel(obj/effect/landmark/quest_spawner/landmark)
+	haul_mult = get_towner_region_haul_mult(landmark.region)
 	var/obj/item/parcel/towner_caravan/recovered = spawn_parcel(landmark, /obj/item/parcel/towner_caravan, build_bundle(), get_parcel_name(), get_parcel_desc())
 	if(!recovered)
 		return

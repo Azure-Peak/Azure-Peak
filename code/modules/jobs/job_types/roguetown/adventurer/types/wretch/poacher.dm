@@ -39,6 +39,9 @@
 		"Sewing Kit" =	/obj/item/repair_kit,
 		"Stashed Funds" = /obj/item/roguecoin/silver/pile/wretchpile,
 	)
+	subclass_choices = list(
+		/datum/class_choice/poacher_weapon,
+	)
 
 /datum/outfit/job/roguetown/wretch/poacher/pre_equip(mob/living/carbon/human/H)
 	head = /obj/item/clothing/head/roguetown/roguehood/darkgreen
@@ -64,21 +67,14 @@
 		/obj/item/reagent_containers/glass/bottle/alchemical/healthpot = 1,	//Small health vial
 		)
 	if(H.mind)
-		var/weapons = list("Dagger","Axe", "Cudgel", "My Bow Is Enough")
-		var/weapon_choice = tgui_input_list(H, "Choose your weapon.", "TAKE UP ARMS", weapons)
 		H.set_blindness(0)
-		switch(weapon_choice)
-			if("Dagger")
-				H.adjust_skillrank_up_to(/datum/skill/combat/knives, SKILL_LEVEL_EXPERT, TRUE)
-				beltr = /obj/item/rogueweapon/scabbard/sheath
-				r_hand = /obj/item/rogueweapon/huntingknife/idagger/steel
-			if("Axe")
-				H.adjust_skillrank_up_to(/datum/skill/combat/axes, SKILL_LEVEL_EXPERT, TRUE)
-				beltr = /obj/item/rogueweapon/stoneaxe/woodcut
-			if ("Cudgel")
-				H.adjust_skillrank_up_to(/datum/skill/combat/maces, SKILL_LEVEL_EXPERT, TRUE)
-				beltr = /obj/item/rogueweapon/mace/cudgel
-			if ("My Bow Is Enough")
-				H.adjust_skillrank_up_to(/datum/skill/combat/bows, SKILL_LEVEL_LEGENDARY, TRUE)
-				head = /obj/item/clothing/head/roguetown/helmet/kettle
-		wretch_select_bounty(H)
+		wanted_bounty = new /datum/wanted_bounty/wretch(H)
+
+/datum/class_choice/poacher_weapon
+	name = "Weapon"
+	options = list(
+		"Dagger" = list("skills" = list(/datum/skill/combat/knives = SKILL_LEVEL_EXPERT), "beltr" = /obj/item/rogueweapon/scabbard/sheath, "r_hand" = /obj/item/rogueweapon/huntingknife/idagger/steel),
+		"Axe" = list("skills" = list(/datum/skill/combat/axes = SKILL_LEVEL_EXPERT), "beltr" = /obj/item/rogueweapon/stoneaxe/woodcut),
+		"Cudgel" = list("skills" = list(/datum/skill/combat/maces = SKILL_LEVEL_EXPERT), "beltr" = /obj/item/rogueweapon/mace/cudgel),
+		"My Bow Is Enough" = list("skills" = list(/datum/skill/combat/bows = SKILL_LEVEL_LEGENDARY), "head" = /obj/item/clothing/head/roguetown/helmet/kettle),
+	)

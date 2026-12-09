@@ -7,6 +7,11 @@
 	subclass_languages = list(/datum/language/kazengunese)
 	class_select_category = CLASS_CAT_KAZENGUN
 	category_tags = list(CTAG_MERCENARY, CTAG_MERCPARTY_VANGUARD)
+	subclass_choices = list(
+		/datum/class_choice/hangyaku_weapon,
+		/datum/class_choice/hangyaku_armor,
+		/datum/class_choice/hangyaku_mask,
+	)
 	traits_applied = list(TRAIT_NOBLE) //i hate nobles but it's thematic
 	noble_rank = NOBLE_RANK_GENTRY
 	cmode_music = 'sound/music/combat_Kazengun_Firestorm.ogg'
@@ -38,7 +43,6 @@
 /datum/outfit/job/roguetown/mercenary/hangyaku/pre_equip(mob/living/carbon/human/H)
 	..()
 	H.adjust_blindness(-3)
-	has_loadout = TRUE
 	to_chat(H, span_warning("Rebel. Outlaw. Failure. Once, you served the upper echelons of Kazengun society as more than just a 'knight'- you were a champion, a beacon of virtue, a legend in the making. Now you wander distant Psydonia, seeking a fresh start... or fresh coin, at least."))
 	head = /obj/item/clothing/head/roguetown/helmet/heavy/kabuto
 	belt = /obj/item/storage/belt/rogue/leather/cloth/upgraded
@@ -57,55 +61,69 @@
 		)
 	H.merctype = 9
 
-/datum/outfit/job/roguetown/mercenary/hangyaku/choose_loadout(mob/living/carbon/human/H)
-	. = ..()
-	var/weapons = list("Sword & Bow","Kodachi","Great Mace","Spear", "Nodachi")
-	var/weapon_choice = tgui_input_list(H, "Choose your weapon.", "WHEN STEEL MUST SPEAK...", weapons)
-	switch(weapon_choice)
-		if("Sword & Bow")
-			H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_EXPERT, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/combat/bows, SKILL_LEVEL_EXPERT, TRUE)
-			H.put_in_hands(new /obj/item/rogueweapon/sword/long/kriegmesser/ssangsudo)
-			H.put_in_hands(new /obj/item/gun/ballistic/revolver/grenadelauncher/bow)
-			H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/sword/kazengun/noparry, SLOT_BELT_R, TRUE)
-			H.equip_to_slot_or_del(new /obj/item/quiver/arrows, SLOT_BELT_L, TRUE)
-		if("Kodachi")
-			H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_EXPERT, TRUE)
-			H.put_in_hands(new /obj/item/rogueweapon/sword/short/kazengun)
-			H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/sword/kazengun/kodachi, SLOT_BELT_L, TRUE)
-		if("Great Mace")
-			H.adjust_skillrank_up_to(/datum/skill/combat/maces, SKILL_LEVEL_EXPERT, TRUE)
-			H.put_in_hands(new /obj/item/rogueweapon/mace/goden/steel/kanabo)
-			H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/gwstrap, SLOT_BACK_R, TRUE)
-		if("Spear")
-			H.adjust_skillrank_up_to(/datum/skill/combat/polearms, SKILL_LEVEL_EXPERT, TRUE)
-			H.put_in_hands(new /obj/item/rogueweapon/spear/naginata)
-			H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/gwstrap, SLOT_BACK_R, TRUE)
-		if("Nodachi")
-			H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_EXPERT, TRUE)
-			H.put_in_hands(new /obj/item/rogueweapon/greatsword/nodachi)
-			H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/gwstrap/nodachi, SLOT_BACK_R, TRUE)
-	var/armors = list("Heavy Armor","Medium Armor")
-	var/armor_choice = tgui_input_list(H, "Choose your armor.", "...THE TONGUE MUST STAY QUIET.", armors)
-	switch(armor_choice)
-		if("Heavy Armor")
-			ADD_TRAIT(H, TRAIT_HEAVYARMOR, TRAIT_GENERIC)
-			H.equip_to_slot_or_del(new /obj/item/clothing/suit/roguetown/armor/brigandine/samsibsa, SLOT_ARMOR, TRUE)
-			H.equip_to_slot_or_del(new /obj/item/clothing/suit/roguetown/armor/chainmail/hauberk, SLOT_SHIRT, TRUE)
-			H.equip_to_slot_or_del(new /obj/item/clothing/under/roguetown/chainlegs, SLOT_PANTS, TRUE)
-		if("Medium Armor")
-			ADD_TRAIT(H, TRAIT_MEDIUMARMOR, TRAIT_GENERIC)
-			H.equip_to_slot_or_del(new /obj/item/clothing/suit/roguetown/armor/brigandine/haraate, SLOT_ARMOR, TRUE)
-			H.equip_to_slot_or_del(new /obj/item/clothing/suit/roguetown/armor/gambeson/heavy, SLOT_SHIRT, TRUE)
-			H.equip_to_slot_or_del(new /obj/item/clothing/under/roguetown/heavy_leather_pants/kazengun, SLOT_PANTS, TRUE)
-			H.change_stat(STATKEY_SPD, 1) //+1 speed for taking the worse armor, which is identical to mounted knight, but with worse armor
-	var/masks = list("Full Mask","Half-Mask")
-	var/mask_choice = tgui_input_list(H, "Choose your mask.", "GREET THE SUN?", masks)
-	switch(mask_choice)
-		if("Full Mask")
-			H.equip_to_slot_or_del(new /obj/item/clothing/mask/rogue/facemask/steel/kazengun/full, SLOT_WEAR_MASK, TRUE)
-		if("Half-Mask")
-			H.equip_to_slot_or_del(new /obj/item/clothing/mask/rogue/facemask/steel/kazengun, SLOT_WEAR_MASK, TRUE)
+/datum/class_choice/hangyaku_weapon
+	name = "Weapon"
+	desc = "WHEN STEEL MUST SPEAK..."
+	options = list(
+		"Sword & Bow" = list(
+			"skills" = list(
+				/datum/skill/combat/swords = SKILL_LEVEL_EXPERT,
+				/datum/skill/combat/bows = SKILL_LEVEL_EXPERT,
+			),
+			"r_hand" = /obj/item/rogueweapon/sword/long/kriegmesser/ssangsudo,
+			"l_hand" = /obj/item/gun/ballistic/revolver/grenadelauncher/bow,
+			"beltr" = /obj/item/rogueweapon/scabbard/sword/kazengun/noparry,
+			"beltl" = /obj/item/quiver/arrows,
+		),
+		"Kodachi" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/sword/short/kazengun,
+			"beltl" = /obj/item/rogueweapon/scabbard/sword/kazengun/kodachi,
+		),
+		"Kanabo" = list(
+			"skills" = list(/datum/skill/combat/maces = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/mace/goden/steel/kanabo,
+			"backr" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+		"Naginata" = list(
+			"skills" = list(/datum/skill/combat/polearms = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/spear/naginata,
+			"backr" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+		"Nodachi" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/greatsword/nodachi,
+			"backr" = /obj/item/rogueweapon/scabbard/gwstrap/nodachi,
+		),
+	)
+
+/datum/class_choice/hangyaku_armor
+	name = "Armor"
+	desc = "...THE TONGUE MUST STAY QUIET."
+	options = list(
+		"Heavy Armor" = list(
+			"traits" = list(TRAIT_HEAVYARMOR),
+			"armor" = /obj/item/clothing/suit/roguetown/armor/brigandine/samsibsa,
+			"shirt" = /obj/item/clothing/suit/roguetown/armor/chainmail/hauberk,
+			"pants" = /obj/item/clothing/under/roguetown/chainlegs,
+		),
+		"Medium Armor" = list(
+			"traits" = list(TRAIT_MEDIUMARMOR),
+			"armor" = /obj/item/clothing/suit/roguetown/armor/brigandine/haraate,
+			"shirt" = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy,
+			"pants" = /obj/item/clothing/under/roguetown/heavy_leather_pants/kazengun,
+			"stats" = list(STATKEY_SPD = 1), //+1 speed for taking the worse armor, which is identical to mounted knight, but with worse armor
+		),
+	)
+
+/datum/class_choice/hangyaku_mask
+	name = "Mask"
+	desc = "GREET THE SUN?"
+	slot = "mask"
+	options = list(
+		"Ogre Mask" = /obj/item/clothing/mask/rogue/facemask/steel/kazengun/full,
+		"Soldier's Half-Mask" = /obj/item/clothing/mask/rogue/facemask/steel/kazengun,
+	)
 
 /datum/advclass/mercenary/chonin
 	name = "Hangyaku-Chonin"
@@ -116,6 +134,9 @@
 	subclass_languages = list(/datum/language/kazengunese)
 	class_select_category = CLASS_CAT_KAZENGUN
 	category_tags = list(CTAG_MERCENARY, CTAG_MERCPARTY_VANGUARD)
+	subclass_choices = list(
+		/datum/class_choice/chonin_trade,
+	)
 	traits_applied = list(TRAIT_MEDIUMARMOR) //peasant levy turned mercenary. the underdog.
 	subclass_virtues = list(
 		/datum/virtue/combat/guarded
@@ -142,7 +163,6 @@
 /datum/outfit/job/roguetown/mercenary/chonin/pre_equip(mob/living/carbon/human/H)
 	..()
 	H.adjust_blindness(-3)
-	has_loadout = TRUE
 	to_chat(H, span_warning("Once, you were a farmer, a miner, a seamstress, a commoner. Now the sword is your plow and war your field. You’ve hammered your scythes into spears and recast your knives into swords. Past the door, your daimyo is calling - and destiny awaits."))
 	belt = /obj/item/storage/belt/rogue/leather
 	neck = /obj/item/clothing/neck/roguetown/gorget/steel/kazengun
@@ -161,57 +181,74 @@
 		)
 	H.merctype = 9
 
-/datum/outfit/job/roguetown/mercenary/chonin/choose_loadout(mob/living/carbon/human/H)
-	. = ..()
-	var/trades = list("Town Physician","Farmer","Tailor","Laborer","Merchant","Levy") //JMAN COMBAT SKILLS... AND TOWNER TRADES. GOD I HOPE THIS ISN'T A TERRIBLE IDEA.
-	var/trade_choice = tgui_input_list(H, "Choose your former trade.", "WHO ARE YOU?", trades)
-	switch(trade_choice)
-		if("Town Physician") //alchemy and medicine. that's pretty strong as-is, so...
-			ADD_TRAIT(H, TRAIT_MEDICINE_EXPERT, TRAIT_GENERIC)
-			ADD_TRAIT(H, TRAIT_ALCHEMY_EXPERT, TRAIT_GENERIC)
-			H.adjust_skillrank_up_to(/datum/skill/combat/polearms, SKILL_LEVEL_JOURNEYMAN, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/craft/alchemy, SKILL_LEVEL_APPRENTICE, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/misc/medicine, SKILL_LEVEL_APPRENTICE, TRUE)
-			H.put_in_hands(new /obj/item/rogueweapon/woodstaff/militia)
-			H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/gwstrap, SLOT_BACK_R, TRUE)
-		if("Farmer") //farming, cooking, butchery, fishing
-			ADD_TRAIT(H, TRAIT_SURVIVAL_EXPERT, TRAIT_GENERIC)
-			H.adjust_skillrank_up_to(/datum/skill/combat/polearms, SKILL_LEVEL_JOURNEYMAN, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/labor/farming, SKILL_LEVEL_APPRENTICE, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/craft/cooking, SKILL_LEVEL_APPRENTICE, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/labor/butchering, SKILL_LEVEL_APPRENTICE, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/craft/carpentry, SKILL_LEVEL_APPRENTICE, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/labor/fishing, SKILL_LEVEL_APPRENTICE, TRUE)
-			H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/gwstrap, SLOT_BACK_R, TRUE)
-			H.put_in_hands(new /obj/item/rogueweapon/spear/militia)
-		if("Tailor") // sewing/etc.
-			ADD_TRAIT(H, TRAIT_SEWING_EXPERT, TRAIT_GENERIC)
-			H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/sword, SLOT_BELT_R, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_JOURNEYMAN, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/craft/sewing, SKILL_LEVEL_APPRENTICE, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/craft/tanning, SKILL_LEVEL_APPRENTICE, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/labor/butchering, SKILL_LEVEL_APPRENTICE, TRUE)
-			H.put_in_hands(new /obj/item/rogueweapon/sword/falchion/militia)
-		if("Laborer") //physical labor; smelting, pottery, mining. you'll have to get the smithing yourself.
-			ADD_TRAIT(H, TRAIT_SMITHING_EXPERT, TRAIT_GENERIC)
-			H.adjust_skillrank_up_to(/datum/skill/combat/axes, SKILL_LEVEL_JOURNEYMAN, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/craft/smelting, SKILL_LEVEL_APPRENTICE, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/craft/ceramics, SKILL_LEVEL_APPRENTICE, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/craft/carpentry, SKILL_LEVEL_APPRENTICE, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/craft/masonry, SKILL_LEVEL_APPRENTICE, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/labor/mining, SKILL_LEVEL_APPRENTICE, TRUE)
-			H.put_in_hands(new /obj/item/rogueweapon/pick/militia/steel)
-		if("Merchant") //the sneaky one.
-			ADD_TRAIT(H, TRAIT_SEEPRICES, TRAIT_GENERIC)
-			H.adjust_skillrank_up_to(/datum/skill/combat/knives, SKILL_LEVEL_JOURNEYMAN, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/misc/sneaking, SKILL_LEVEL_JOURNEYMAN, TRUE)
-			H.equip_to_slot_or_del(new /obj/item/storage/belt/rogue/pouch/coins/mid, SLOT_BELT_L, TRUE)
-			H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/sheath/kazengun, SLOT_BELT_R, TRUE)
-			H.put_in_hands(new /obj/item/rogueweapon/huntingknife/idagger/steel/kazengun)
-		if("Levy") //straight-up fighter. gets a naginata AND a tanto.
-			H.adjust_skillrank_up_to(/datum/skill/combat/polearms, SKILL_LEVEL_EXPERT, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/combat/knives, SKILL_LEVEL_JOURNEYMAN, TRUE)
-			H.put_in_hands(new /obj/item/rogueweapon/spear/naginata)
-			H.put_in_hands(new /obj/item/rogueweapon/huntingknife/idagger/steel/kazengun)
-			H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/gwstrap, SLOT_BACK_R, TRUE)
-			H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/sheath/kazengun, SLOT_BELT_R, TRUE)
+/datum/class_choice/chonin_trade
+	name = "Former Trade"
+	desc = "WHO ARE YOU?"
+	options = list( //JMAN COMBAT SKILLS... AND TOWNER TRADES. GOD I HOPE THIS ISN'T A TERRIBLE IDEA.
+		"Town Physician" = list( //alchemy and medicine. that's pretty strong as-is, so...
+			"traits" = list(TRAIT_MEDICINE_EXPERT, TRAIT_ALCHEMY_EXPERT),
+			"skills" = list(
+				/datum/skill/combat/polearms = SKILL_LEVEL_JOURNEYMAN,
+				/datum/skill/craft/alchemy = SKILL_LEVEL_APPRENTICE,
+				/datum/skill/misc/medicine = SKILL_LEVEL_APPRENTICE,
+			),
+			"r_hand" = /obj/item/rogueweapon/woodstaff/militia,
+			"backr" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+		"Farmer" = list( //farming, cooking, butchery, fishing
+			"traits" = list(TRAIT_SURVIVAL_EXPERT),
+			"skills" = list(
+				/datum/skill/combat/polearms = SKILL_LEVEL_JOURNEYMAN,
+				/datum/skill/labor/farming = SKILL_LEVEL_APPRENTICE,
+				/datum/skill/craft/cooking = SKILL_LEVEL_APPRENTICE,
+				/datum/skill/labor/butchering = SKILL_LEVEL_APPRENTICE,
+				/datum/skill/craft/carpentry = SKILL_LEVEL_APPRENTICE,
+				/datum/skill/labor/fishing = SKILL_LEVEL_APPRENTICE,
+			),
+			"backr" = /obj/item/rogueweapon/scabbard/gwstrap,
+			"r_hand" = /obj/item/rogueweapon/spear/militia,
+		),
+		"Tailor" = list( // sewing/etc.
+			"traits" = list(TRAIT_SEWING_EXPERT),
+			"skills" = list(
+				/datum/skill/combat/swords = SKILL_LEVEL_JOURNEYMAN,
+				/datum/skill/craft/sewing = SKILL_LEVEL_APPRENTICE,
+				/datum/skill/craft/tanning = SKILL_LEVEL_APPRENTICE,
+				/datum/skill/labor/butchering = SKILL_LEVEL_APPRENTICE,
+			),
+			"r_hand" = /obj/item/rogueweapon/sword/falchion/militia,
+			"beltr" = /obj/item/rogueweapon/scabbard/sword,
+		),
+		"Laborer" = list( //physical labor; smelting, pottery, mining. you'll have to get the smithing yourself.
+			"traits" = list(TRAIT_SMITHING_EXPERT),
+			"skills" = list(
+				/datum/skill/combat/axes = SKILL_LEVEL_JOURNEYMAN,
+				/datum/skill/craft/smelting = SKILL_LEVEL_APPRENTICE,
+				/datum/skill/craft/ceramics = SKILL_LEVEL_APPRENTICE,
+				/datum/skill/craft/carpentry = SKILL_LEVEL_APPRENTICE,
+				/datum/skill/craft/masonry = SKILL_LEVEL_APPRENTICE,
+				/datum/skill/labor/mining = SKILL_LEVEL_APPRENTICE,
+			),
+			"r_hand" = /obj/item/rogueweapon/pick/militia/steel,
+		),
+		"Merchant" = list( //the sneaky one.
+			"traits" = list(TRAIT_SEEPRICES),
+			"skills" = list(
+				/datum/skill/combat/knives = SKILL_LEVEL_JOURNEYMAN,
+				/datum/skill/misc/sneaking = SKILL_LEVEL_JOURNEYMAN,
+			),
+			"beltl" = /obj/item/storage/belt/rogue/pouch/coins/mid,
+			"beltr" = /obj/item/rogueweapon/scabbard/sheath/kazengun,
+			"r_hand" = /obj/item/rogueweapon/huntingknife/idagger/steel/kazengun,
+		),
+		"Levy" = list( //straight-up fighter. gets a naginata AND a tanto.
+			"skills" = list(
+				/datum/skill/combat/polearms = SKILL_LEVEL_EXPERT,
+				/datum/skill/combat/knives = SKILL_LEVEL_JOURNEYMAN,
+			),
+			"r_hand" = /obj/item/rogueweapon/spear/naginata,
+			"l_hand" = /obj/item/rogueweapon/huntingknife/idagger/steel/kazengun,
+			"backr" = /obj/item/rogueweapon/scabbard/gwstrap,
+			"beltr" = /obj/item/rogueweapon/scabbard/sheath/kazengun,
+		),
+	)

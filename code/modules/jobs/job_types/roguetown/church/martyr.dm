@@ -1227,7 +1227,6 @@
 	boobed = TRUE
 	slot_flags = ITEM_SLOT_ARMOR|ITEM_SLOT_CLOAK
 	flags_inv = HIDECROTCH|HIDEBOOB
-	storage = null
 	sellprice = 300
 
 #undef STATE_SAFE

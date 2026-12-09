@@ -1,20 +1,3 @@
-GLOBAL_LIST_INIT(tank_aggro, list(
-	"You cannot break me.",
-	"Hit harder. I dare you.",
-	"Is that all?",
-	"I am the wall.",
-	"Give up! You won't break me.",
-	"You won't break me, I'll break YOU!",
-	"I'm fucking invincible!",
-	"Your blows mean nothing.",
-	"Come. Shatter yourself upon me.",
-	"I have endured worse.",
-	"You will tire before I fall.",
-	"*laugh",
-	"*chuckle",
-	"*grumble",
-))
-
 /mob/living/carbon/human/species/human/northern/outlaw_tank
 	ai_controller = /datum/ai_controller/human_npc
 	faction = list(FACTION_DUNDEAD)
@@ -35,7 +18,7 @@ GLOBAL_LIST_INIT(tank_aggro, list(
 /mob/living/carbon/human/species/human/northern/outlaw_tank/after_creation()
 	..()
 	AddComponent(/datum/component/ai_aggro_system)
-	SEND_SIGNAL(src, COMSIG_MOB_MODIFY_AGGRO_LINES, GLOB.tank_aggro, TRUE)
+	AddComponent(/datum/component/npc_barks, /datum/npc_voice/bandit/tank)
 	name = pick("the Bulwark", "the Immovable", "the Shieldwall", "the Ironclad", "the Unbreakable")
 	real_name = name
 	job = "Outlaw"
@@ -47,15 +30,12 @@ GLOBAL_LIST_INIT(tank_aggro, list(
 	ADD_TRAIT(src, TRAIT_BADTRAINER, TRAIT_GENERIC)
 	ADD_TRAIT(src, TRAIT_NPC_EXAMINE, TRAIT_GENERIC)
 	equipOutfit(new /datum/outfit/job/roguetown/npc/mini_boss/tank)
-	update_hair()
 	update_body()
 	def_intent_change(INTENT_PARRY)
-	AddComponent(/datum/component/npc_death_line)
 	random_voice_NPC()
 	random_hair_NPC()
 	random_eye_color_NPC()
 	correct_features_NPC()
-	dna.species.handle_body(src)
 	src.regenerate_icons() //Fixes the weird body with random genders for NPCs.
 
 /datum/outfit/job/roguetown/npc/mini_boss/tank/pre_equip(mob/living/carbon/human/H)

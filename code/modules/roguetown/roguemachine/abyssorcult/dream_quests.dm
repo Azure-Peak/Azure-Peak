@@ -365,7 +365,7 @@
 	var/list/candidate_turfs = list()
 	for(var/turf/open/candidate in candidates)
 		candidate_turfs += candidate
-	new /mob/living/carbon/human/species/wildshape/white_stag/noai(pick(candidate_turfs))
+	new /mob/living/simple_animal/hostile/retaliate/rogue/white_stag/noai(pick(candidate_turfs))
 
 /datum/vision_quest/tier_1/seven_daes_of_wrath
 	name = "The Sevenfold Reckoning"

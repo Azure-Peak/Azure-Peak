@@ -87,3 +87,8 @@
 	/datum/reagent/consumable/azurosa_tea, \
 	/datum/reagent/consumable/maizewash, \
 )
+
+#define MILK_SALTING_MINIMUM 15
+#define MILK_SALTED_PER_SALT 45
+#define MILK_PER_BUTTER 15
+#define MILK_PER_FRESH_CHEESE 5

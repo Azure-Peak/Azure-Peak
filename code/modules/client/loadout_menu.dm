@@ -4,8 +4,6 @@
 #define LOADOUT_MAX_POINTS 10
 #define LOADOUT_MAX_NAME_LEN 64
 #define LOADOUT_MAX_DESC_LEN 1024
-#define LOADOUT_TRIUMPH_DISCOUNT 3 // donators get this many triumph points free in loadout
-#define LOADOUT_DONATOR_BONUS 5 // donators get this many extra loadout points
 
 /datum/loadout_menu
 	var/client/owner
@@ -20,6 +18,12 @@
 /datum/loadout_menu/Destroy()
 	owner = null
 	return ..()
+
+/datum/loadout_menu/proc/donator_tier()
+	var/tier = get_donator_tier(owner?.ckey)
+	if(owner?.holder)
+		tier = max(tier, DONATOR_TIER_ONE)
+	return tier
 
 /datum/loadout_menu/ui_state(mob/user)
 	return GLOB.always_state
@@ -69,13 +73,13 @@
 			"preview_layers" = preview_layers
 		))
 
-	var/donator = (is_donator(user.ckey) || user.client?.holder)
+	var/tier = donator_tier()
 	data["categories"] = categories
 	data["items"] = items
-	data["max_points"] = LOADOUT_MAX_POINTS + (donator ? LOADOUT_DONATOR_BONUS : 0)
-	data["is_donator"] = donator
-	data["triumph_discount"] = donator ? LOADOUT_TRIUMPH_DISCOUNT : 0
-	data["donator_bonus"] = donator ? LOADOUT_DONATOR_BONUS : 0
+	data["max_points"] = LOADOUT_MAX_POINTS + donator_loadout_bonus(tier)
+	data["is_donator"] = tier > DONATOR_TIER_NONE
+	data["triumph_discount"] = donator_triumph_discount(tier)
+	data["donator_bonus"] = donator_loadout_bonus(tier)
 	return data
 
 /datum/loadout_menu/proc/preview_layers_for(obj/item/target)
@@ -133,7 +137,7 @@
 			"custom_desc_parsed" = meta["custom_desc_parsed"]
 		))
 
-	var/triumph_discount = (is_donator(user.ckey) || user?.client?.holder) ? LOADOUT_TRIUMPH_DISCOUNT : 0
+	var/triumph_discount = donator_triumph_discount(donator_tier())
 	data["selected"] = selected
 	data["total_cost"] = total_cost
 	data["total_triumph_cost"] = total_triumph_cost
@@ -161,7 +165,7 @@
 					var/datum/loadout_item/existing = GLOB.loadout_items_by_name[existing_name]
 					if(existing)
 						total_cost += existing.cost
-				var/max_points = LOADOUT_MAX_POINTS + ((is_donator(owner?.ckey) || owner?.holder) ? LOADOUT_DONATOR_BONUS : 0)
+				var/max_points = LOADOUT_MAX_POINTS + donator_loadout_bonus(donator_tier())
 				if((total_cost + LI.cost) <= max_points)
 					gear_list[item_name] = list()
 			return TRUE
@@ -250,5 +254,3 @@
 #undef LOADOUT_MAX_POINTS
 #undef LOADOUT_MAX_NAME_LEN
 #undef LOADOUT_MAX_DESC_LEN
-#undef LOADOUT_TRIUMPH_DISCOUNT
-#undef LOADOUT_DONATOR_BONUS

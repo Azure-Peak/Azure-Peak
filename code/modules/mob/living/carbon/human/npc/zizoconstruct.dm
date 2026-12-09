@@ -1,5 +1,3 @@
-GLOBAL_LIST_INIT(zizoconstruct_aggro, world.file2list("strings/rt/zconstructaggrolines.txt"))
-
 /mob/living/carbon/human/species/construct/metal/zizoconstruct
 
 	race = /datum/species/construct/metal
@@ -29,7 +27,7 @@ GLOBAL_LIST_INIT(zizoconstruct_aggro, world.file2list("strings/rt/zconstructaggr
 /mob/living/carbon/human/species/construct/metal/zizoconstruct/after_creation()
 	..()
 	AddComponent(/datum/component/ai_aggro_system)
-	SEND_SIGNAL(src, COMSIG_MOB_MODIFY_AGGRO_LINES, GLOB.zizoconstruct_aggro, TRUE)
+	AddComponent(/datum/component/npc_barks, /datum/npc_voice/zizo_construct)
 	job = "Zizo Construct"
 	ADD_TRAIT(src, TRAIT_NOMOOD, TRAIT_GENERIC)
 	ADD_TRAIT(src, TRAIT_BREADY, TRAIT_GENERIC)
@@ -41,18 +39,17 @@ GLOBAL_LIST_INIT(zizoconstruct_aggro, world.file2list("strings/rt/zconstructaggr
 	ADD_TRAIT(src, TRAIT_MEDIUMARMOR, TRAIT_GENERIC)
 	ADD_TRAIT(src, TRAIT_NPC_EXAMINE, TRAIT_GENERIC)
 	gender = pick(MALE, FEMALE)
-	regenerate_icons()
 	skin_tone = "e2a670"
 
 	if(gender == FEMALE)
 		real_name = pick("Bronze Construct")
 	else
 		real_name = pick("Bronze Construct")
-	update_body()
 	if(zc_outfit)
 		var/datum/outfit/OU = new zc_outfit
 		if(OU)
 			equipOutfit(OU)
+	regenerate_icons()
 
 /datum/outfit/job/roguetown/human/species/construct/metal/zizoconstruct/pre_equip(mob/living/carbon/human/H)
 	..()

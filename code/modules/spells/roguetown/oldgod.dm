@@ -32,6 +32,7 @@
 	name = "BOOTCHECK"
 	desc = "'Now, where did I put that..?' </br>Checks your boot - or failing that, your surroundings - for something of use.\
 	Scales with FORTUNE of the user."
+	mechanics_desc = "Every successful cast produces one coin: gold when Fortune is above 10 and stress is negative, silver when Fortune is at least 10 otherwise, and copper below 10. It then has a Fortune + Holy-skill percent chance to produce one additional item selected uniformly from the fixed loot pool. No item quantity or effect scales; the extra-item chance is the only skill/stat scaling. The cooldown is 10 minutes."
 	button_icon_state = "BOOTCHECK"
 	sound = null
 
@@ -129,6 +130,7 @@
 /datum/action/cooldown/spell/psydon/endure
 	name = "ENDURE"
 	desc = "Invoke an envigoring prayer for those who're faltering in willpower. </br>‎	</br>Mends minor wounds, dulls the target's pain, slows their bleeding, and helps to alleviate those who're struggling to breathe. Grievous wounds, such as broken bones and severed arteries, are beyond its reach. The more valuable a caster's psycross is, the more health that is restored unto the target - this is further increased if they have been mortally wounded."
+	mechanics_desc = "The target receives a 15-second healing effect starting at 3 power, plus 0.1-0.5 from the target's worn cross. It gains 0.3 power if brute + burn damage is at least 300 and another 0.3 if the target has more than 5 wounds (maximum 4.1). Each effect tick heals oxygen loss by 2.25 x power and heals moderate-or-lower wounds by the same amount; a wound's pain is reduced by power. The target also gains +3 Will for 15 seconds. These values do not scale with Holy skill. The cast has a 30-second cooldown; an Unforgivable target instead reflects the rite, dealing 25 brute damage and 8 fire stacks to the caster."
 	button_icon_state = "ENDURE"
 	sound = 'sound/magic/ENDVRE.ogg'
 
@@ -253,6 +255,7 @@
 /datum/action/cooldown/spell/psydon/prayer
 	name = "PRAYER"
 	desc = "Recite a psalm betwixt huffs, so that your wits do not succumb to more worldly ailments. </br>‎	</br>Provides minor health regeneration while standing still. The more damage that a caster has sustained - and the more valuable that their worn psycross is, the more health that they'll regenerate with each cycle."
+	mechanics_desc = "Prayer attempts up to 10 healing pulses, each after a 5-second uninterrupted do_after. Each pulse heals 5 brute and 5 burn, plus extra healing from the target's worn cross: wood +1, alloy +2, standard +4, silver +6, or gold +7. Brute and burn are calculated separately: above 100/150/200/300/350/400 damage, that type gains another 1/2/3/4/7/9 healing. Each pulse costs 15 devotion. Holy skill does not affect the amount; damage and the worn cross do. An Inhumen alloy cross instead makes the rite fail and deals 25 brute damage to the caster."
 	button_icon_state = "PRAYER"
 	sound = null
 
@@ -363,6 +366,7 @@
 /datum/action/cooldown/spell/psydon/respite
 	name = "RESPITE"
 	desc = "Gather yourself, so that you may ready yourself for whatever lies next. </br>‎	</br>Provides health regeneration while standing still. The more damage that a caster has sustained - and the more valuable that their worn psycross is, the more health that they'll regenerate with each cycle."
+	mechanics_desc = "Respite attempts up to 10 healing pulses, each after a 5-second uninterrupted do_after. Each pulse heals 7 brute and 7 burn, plus extra healing from the target's worn cross: wood +2, alloy +4, standard +5, silver +7, or gold +9. Brute and burn are calculated separately: above 100/150/200/300/350/400 damage, that type gains another 2/4/6/8/10/14 healing. Each pulse costs 25 devotion. Holy skill does not affect the amount; damage and the worn cross do. An Inhumen alloy cross instead makes the rite fail and deals 25 brute damage to the caster."
 	button_icon_state = "RESPITE"
 	sound = null
 
@@ -473,6 +477,7 @@
 /datum/action/cooldown/spell/psydon/persist
 	name = "PERSIST"
 	desc = "Gather yourself, so that you may ready yourself for whatever lies next. </br>‎	</br>Provides health regeneration while standing still. The more damage that a caster has sustained - and the more valuable that their worn psycross is, the more health that they'll regenerate with each cycle."
+	mechanics_desc = "Persist attempts up to 10 healing pulses, each after a 5-second uninterrupted do_after. Each pulse heals 14 brute and 14 burn, plus extra healing from the target's worn cross: wood +2, alloy +4, standard +5, silver +7, or gold +9. Brute and burn are calculated separately: above 100/150/200/300/350/400 damage, that type gains another 2/4/6/8/10/14 healing. Each pulse costs 50 devotion. Holy skill does not affect the amount; damage and the worn cross do. An Inhumen alloy cross instead makes the rite fail and deals 25 brute damage to the caster."
 	button_icon_state = "PERSIST"
 	sound = null
 

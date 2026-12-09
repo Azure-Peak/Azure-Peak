@@ -41,8 +41,6 @@
 		real_name = pick(world.file2list("strings/names/first_female.txt"))
 	else
 		real_name = pick(world.file2list("strings/names/first_male.txt"))
-	update_hair()
-	update_body()
 	src.regenerate_icons() //Fixes the weird body but lets check performance first
 	head.sellprice = HEAD_BOUNTY_THIEF
 

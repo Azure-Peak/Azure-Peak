@@ -1,6 +1,9 @@
-///////////////////
-// UNIVERSAL	 //
-///////////////////
+// Sister file to donator_modkit.dm.
+
+// Donor Items, Universal.
+	// Either the result of morphing elixirs that aren't CKEY-restricted, or through the Donator-exclusive Loadout tab.
+	// Some items here might already be folded into the game itself. If that's the case, that's okay.
+
 /obj/item/herbseed/rosa/azure
 	name = "azurosa seeds"
 	seed_identity = "azurosa seeds"
@@ -164,6 +167,61 @@
 	craftdiff = 0
 	verbage_simple = "arranged"
 	verbage = "arranges"
+
+/obj/item/clothing/shoes/roguetown/simpleshoes/heels
+	name = "high-heeled shoes"
+	desc = "Elegant shoes that're lightly elevated in the rear, providing a distinctive 'click' with each step. Allegedly, it's \
+	quite the fashion statement in Heartfelt's noble galas - a sentiment yet to be fully appreciated by Azuria's own."
+	icon_state = "heels"
+	item_state = "heels"
+	icon = 'icons/clothing/donor_clothes.dmi'
+	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
+	detail_tag = "_detail"
+	color = "#FFFFFF"
+	detail_color = "#FFFFFF"
+	var/picked = FALSE
+
+/obj/item/clothing/shoes/roguetown/simpleshoes/heels/attack_right(mob/user)
+	..()
+	if(!picked)
+		var/choice = tgui_input_list(user, "Choose a color.", "Uniform colors", COLOR_MAP)
+		var/playerchoice = COLOR_MAP[choice]
+		picked = TRUE
+		detail_color = playerchoice
+		detail_tag = "_detail"
+		update_icon()
+		if(loc == user && ishuman(user))
+			var/mob/living/carbon/H = user
+			H.update_inv_armor()
+			H.update_icon()
+
+/obj/item/clothing/shoes/roguetown/simpleshoes/heels/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/item_equipped_movement_rustle, SFX_HEELS, 2)
+	stepnoise_flag = STEPNOISE_HEELS // This will prevent default footstep noise from being made by the heels (sounds odd)
+
+/obj/item/clothing/shoes/roguetown/simpleshoes/heels/update_icon()
+	cut_overlays()
+	if(get_detail_tag())
+		var/mutable_appearance/pic = mutable_appearance(icon(icon, "[icon_state][detail_tag]"))
+		pic.appearance_flags = RESET_COLOR
+		if(get_detail_color())
+			pic.color = get_detail_color()
+		add_overlay(pic)
+
+/obj/item/clothing/shoes/roguetown/simpleshoes/heels/donator_gold
+	name = "high-heeled golden shoes"
+	desc = "Gold-laced shoes that're lightly elevated in the rear, providing a distinctive 'click' with each step. Allegedly, it's \
+	quite the fashion statement in Heartfelt's noble galas - a sentiment yet to be fully appreciated by Azuria's own."
+	icon_state = "goldheels"
+	item_state = "goldheels"
+
+/obj/item/clothing/shoes/roguetown/simpleshoes/heels/donator_silver
+	name = "high-heeled silver shoes"
+	desc = "Silver-laced shoes that're lightly elevated in the rear, providing a distinctive 'click' with each step. Allegedly, it's \
+	quite the fashion statement in Heartfelt's noble galas - a sentiment yet to be fully appreciated by Azuria's own."
+	icon_state = "silverheels"
+	item_state = "silverheels"
 
 /obj/item/clothing/suit/roguetown/armor/chainmail/hauberk/donator
 	name = "maillekini"
@@ -631,8 +689,6 @@
 	item_state = "ghalfplate"
 	icon_state = "ghalfplate"
 
-//
-
 /obj/item/clothing/suit/roguetown/armor/plate/cuirass/fluted/ornate/donator_ornate
 	name = "silvered gothic cuirass"
 	desc = "A magnificent ornate cuirass, assembled by an Azurian mastersmith. The intricate fluting and interlocked plates are clear \
@@ -650,8 +706,6 @@
 	craftdiff = 0
 	req_table = TRUE
 	bypass_dupe_test = TRUE
-
-//
 
 /obj/item/clothing/suit/roguetown/armor/plate/cuirass/iron/donator_gothic
 	name = "gothic iron cuirass"
@@ -850,16 +904,13 @@
 /obj/item/clothing/head/roguetown/decoration/orle
 	name = "noble striped decoration"
 	desc = "A delicate weaving of colored fabric, intended to be worn atop a helmet; a touch of elegance, indiscriminate of the alloy."
-	item_state = "d_stripes"
-	icon_state = "d_stripes"
+	item_state = "d_stripes" //Originally found in icons/roguetown/topadd/johnie/noldor.dmi. Full credit to Johnie, who - from what I might guess - was a very early contributor to Roguetown. Hi!
+	icon_state = "d_stripes" //Hatcheted implementation. If someone ever finds out how to use onmob offsets, use the sprites in onmob/donor_clothes with an offset of +7 Y instead.
 	slot_flags = ITEM_SLOT_HEAD|ITEM_SLOT_MASK
 	icon = 'icons/clothing/donor_clothes.dmi'
 	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
 	worn_offsets = list("x" = 0, "y" = 7) // Allows for dynamic offsets, so that headpieces normally requiring a 64x .dmi can fit in a 32x .dmi.
 	color = null
-
-	//Originally found in icons/roguetown/topadd/johnie/noldor.dmi. Full credit to Johnie, who - from what I might guess - was a very early contributor to Roguetown. Hi!
-	//Hatcheted implementation. If someone ever finds out how to use onmob offsets, use the sprites in onmob/donor_clothes with an offset of +7 Y instead.
 
 /obj/item/clothing/head/roguetown/decoration/orle/donator_oathkeeper
 	name = "oathkeeper's noble decoration"
@@ -991,61 +1042,6 @@
 	sleeved = 'icons/clothing/onmob/donor_sleeves_armor.dmi'
 	color = null
 	custom_design = TRUE
-
-/obj/item/clothing/shoes/roguetown/simpleshoes/heels
-	name = "high-heeled shoes"
-	desc = "Elegant shoes that're lightly elevated in the rear, providing a distinctive 'click' with each step. Allegedly, it's \
-	quite the fashion statement in Heartfelt's noble galas - a sentiment yet to be fully appreciated by Azuria's own."
-	icon_state = "heels"
-	item_state = "heels"
-	icon = 'icons/clothing/donor_clothes.dmi'
-	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
-	detail_tag = "_detail"
-	color = "#FFFFFF"
-	detail_color = "#FFFFFF"
-	var/picked = FALSE
-
-/obj/item/clothing/shoes/roguetown/simpleshoes/heels/attack_right(mob/user)
-	..()
-	if(!picked)
-		var/choice = tgui_input_list(user, "Choose a color.", "Uniform colors", COLOR_MAP)
-		var/playerchoice = COLOR_MAP[choice]
-		picked = TRUE
-		detail_color = playerchoice
-		detail_tag = "_detail"
-		update_icon()
-		if(loc == user && ishuman(user))
-			var/mob/living/carbon/H = user
-			H.update_inv_armor()
-			H.update_icon()
-
-/obj/item/clothing/shoes/roguetown/simpleshoes/heels/ComponentInitialize()
-	. = ..()
-	AddComponent(/datum/component/item_equipped_movement_rustle, SFX_HEELS, 2)
-	stepnoise_flag = STEPNOISE_HEELS // This will prevent default footstep noise from being made by the heels (sounds odd)
-
-/obj/item/clothing/shoes/roguetown/simpleshoes/heels/update_icon()
-	cut_overlays()
-	if(get_detail_tag())
-		var/mutable_appearance/pic = mutable_appearance(icon(icon, "[icon_state][detail_tag]"))
-		pic.appearance_flags = RESET_COLOR
-		if(get_detail_color())
-			pic.color = get_detail_color()
-		add_overlay(pic)
-
-/obj/item/clothing/shoes/roguetown/simpleshoes/heels/donator_gold
-	name = "high-heeled golden shoes"
-	desc = "Gold-laced shoes that're lightly elevated in the rear, providing a distinctive 'click' with each step. Allegedly, it's \
-	quite the fashion statement in Heartfelt's noble galas - a sentiment yet to be fully appreciated by Azuria's own."
-	icon_state = "goldheels"
-	item_state = "goldheels"
-
-/obj/item/clothing/shoes/roguetown/simpleshoes/heels/donator_silver
-	name = "high-heeled silver shoes"
-	desc = "Silver-laced shoes that're lightly elevated in the rear, providing a distinctive 'click' with each step. Allegedly, it's \
-	quite the fashion statement in Heartfelt's noble galas - a sentiment yet to be fully appreciated by Azuria's own."
-	icon_state = "silverheels"
-	item_state = "silverheels"
 
 /obj/item/clothing/mask/rogue/facemask/donator
 	name = "jade halfmask"
@@ -1179,7 +1175,7 @@
 	bloody_icon = 'icons/effects/blood64.dmi'
 
 /obj/item/clothing/head/roguetown/helmet/heavy/barbute/avantyne/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_ARMOR)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_ARMOR))
 
 /obj/item/clothing/head/roguetown/roguehood/shadedhat
 	name = "shaded hat"
@@ -1257,6 +1253,166 @@
 	desc = "Oversized steel pauldrons that protect the forearms and upper-arms. Surprisingly protective and durable, but heavy...!"
 	item_state = "steelpauldron"
 	icon_state = "steelpauldron"
+	icon = 'icons/clothing/donor_clothes.dmi'
+	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
+	sleeved = 'icons/clothing/onmob/donor_sleeves_armor.dmi'
+
+/obj/item/clothing/suit/roguetown/armor/gambeson/donator_arming
+	name = "jacketed gambeson"
+	icon_state = "darming"
+	item_state = "darming"
+	icon = 'icons/clothing/donor_clothes.dmi'
+	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
+	sleeved = 'icons/clothing/onmob/donor_sleeves_armor.dmi'
+
+/obj/item/clothing/suit/roguetown/armor/gambeson/donator_arming/attack_right(mob/user)
+	if(!shiftable)
+		return
+	if(shifted)
+		if(alert(user, "Would you like to wear your jacketed gambeson normally? This restores the new greyscaled style.",, "Yes", "No") != "No")
+			icon_state = "darming"
+			color = "#976E6B"
+			update_icon()
+			shifted = FALSE
+			if(user)
+				if(ishuman(user))
+					var/mob/living/carbon/H = user
+					H.update_inv_shirt()
+					H.update_inv_armor()
+			return
+	else
+		if(alert(user, "Would you like to wear your jacketed gambeson traditionally? This restores the original coloration.",, "Yes", "No") != "No")
+			icon_state = "darmingold"
+			color = null
+			update_icon()
+			shifted = TRUE
+			if(user)
+				if(ishuman(user))
+					var/mob/living/carbon/H = user
+					H.update_inv_shirt()
+					H.update_inv_armor()
+			return
+
+/obj/item/clothing/suit/roguetown/armor/gambeson/heavy/donator_arming
+	name = "heavy jacketed gambeson"
+	icon_state = "darming"
+	item_state = "darming"
+	icon = 'icons/clothing/donor_clothes.dmi'
+	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
+	sleeved = 'icons/clothing/onmob/donor_sleeves_armor.dmi'
+
+/obj/item/clothing/suit/roguetown/armor/gambeson/heavy/donator_arming/attack_right(mob/user)
+	if(!shiftable)
+		return
+	if(shifted)
+		if(alert(user, "Would you like to wear your heavy jacketed gambeson normally? This restores the new greyscaled style.",, "Yes", "No") != "No")
+			icon_state = "darming"
+			color = "#976E6B"
+			update_icon()
+			shifted = FALSE
+			if(user)
+				if(ishuman(user))
+					var/mob/living/carbon/H = user
+					H.update_inv_shirt()
+					H.update_inv_armor()
+			return
+	else
+		if(alert(user, "Would you like to wear your heavy jacketed gambeson traditionally? This restores the original coloration.",, "Yes", "No") != "No")
+			icon_state = "darmingold"
+			color = null
+			update_icon()
+			shifted = TRUE
+			if(user)
+				if(ishuman(user))
+					var/mob/living/carbon/H = user
+					H.update_inv_shirt()
+					H.update_inv_armor()
+			return
+
+/obj/item/clothing/suit/roguetown/armor/gambeson/light/donator_arming
+	name = "light jacketed gambeson"
+	icon_state = "darming"
+	item_state = "darming"
+	icon = 'icons/clothing/donor_clothes.dmi'
+	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
+	sleeved = 'icons/clothing/onmob/donor_sleeves_armor.dmi'
+
+/obj/item/clothing/suit/roguetown/armor/gambeson/donator_jacket
+	name = "jacketed gambeson"
+	icon_state = "djacket"
+	item_state = "djacket"
+	icon = 'icons/clothing/donor_clothes.dmi'
+	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
+	sleeved = 'icons/clothing/onmob/donor_sleeves_armor.dmi'
+
+/obj/item/clothing/suit/roguetown/armor/gambeson/donator_jacket/attack_right(mob/user)
+	if(!shiftable)
+		return
+	if(shifted)
+		if(alert(user, "Would you like to wear your jacketed gambeson normally? This restores the new greyscaled style.",, "Yes", "No") != "No")
+			icon_state = "djacket"
+			color = "#976E6B"
+			update_icon()
+			shifted = FALSE
+			if(user)
+				if(ishuman(user))
+					var/mob/living/carbon/H = user
+					H.update_inv_shirt()
+					H.update_inv_armor()
+			return
+	else
+		if(alert(user, "Would you like to wear your jacketed gambeson traditionally? This restores the original coloration.",, "Yes", "No") != "No")
+			icon_state = "djacketold"
+			color = null
+			update_icon()
+			shifted = TRUE
+			if(user)
+				if(ishuman(user))
+					var/mob/living/carbon/H = user
+					H.update_inv_shirt()
+					H.update_inv_armor()
+			return
+
+/obj/item/clothing/suit/roguetown/armor/gambeson/heavy/donator_jacket
+	name = "heavy jacketed gambeson"
+	icon_state = "djacket"
+	item_state = "djacket"
+	icon = 'icons/clothing/donor_clothes.dmi'
+	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
+	sleeved = 'icons/clothing/onmob/donor_sleeves_armor.dmi'
+
+/obj/item/clothing/suit/roguetown/armor/gambeson/heavy/donator_jacket/attack_right(mob/user)
+	if(!shiftable)
+		return
+	if(shifted)
+		if(alert(user, "Would you like to wear your heavy jacketed gambeson normally? This restores the new greyscaled style.",, "Yes", "No") != "No")
+			icon_state = "djacket"
+			color = "#976E6B"
+			update_icon()
+			shifted = FALSE
+			if(user)
+				if(ishuman(user))
+					var/mob/living/carbon/H = user
+					H.update_inv_shirt()
+					H.update_inv_armor()
+			return
+	else
+		if(alert(user, "Would you like to wear your heavy jacketed gambeson traditionally? This restores the original coloration.",, "Yes", "No") != "No")
+			icon_state = "djacketold"
+			color = null
+			update_icon()
+			shifted = TRUE
+			if(user)
+				if(ishuman(user))
+					var/mob/living/carbon/H = user
+					H.update_inv_shirt()
+					H.update_inv_armor()
+			return
+
+/obj/item/clothing/suit/roguetown/armor/gambeson/light/donator_jacket
+	name = "light jacketed gambeson"
+	icon_state = "djacket"
+	item_state = "djacket"
 	icon = 'icons/clothing/donor_clothes.dmi'
 	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
 	sleeved = 'icons/clothing/onmob/donor_sleeves_armor.dmi'
@@ -1346,8 +1502,6 @@
 			pic.color = get_detail_color()
 		add_overlay(pic)
 
-//
-
 /obj/item/rogueweapon/huntingknife/idagger/steel/donator
 	name = "cackledagger"
 	desc = "A curious iteration of the steel dagger, fitted with a wooden handle that's been carved in mimicry of a certain anatomical feature. While \
@@ -1374,8 +1528,6 @@
 	sheathe_icon = "longswordalt"
 	icon = 'icons/obj/items/donor_weapons_64.dmi'
 	bigboy = TRUE
-
-//
 
 /obj/item/rogueweapon/stoneaxe/woodcut/steel/donator_elegant
 	name = "elegant axe"
@@ -1585,6 +1737,16 @@
 	icon_state = "donatorsh"
 	icon = 'icons/obj/items/donor_weapons.dmi'
 
+/obj/item/rogueweapon/shield/tower/metal/woad
+	name = "\improper Rossan shield"
+	desc = "A shield designed and used by the peoples of Rosa and Eveswood. These kite shields bear the green of Black Oak cloaks \
+	and are made of a solid and hardy wood, specially prepared for this."
+	icon_state = "woadsh"
+	icon = 'icons/obj/items/donor_weapons.dmi'
+	possible_item_intents = list(SHIELD_BASH, SHIELD_BLOCK, SHIELD_SMASH)
+	attacked_sound = list('sound/combat/parry/shield/towershield (1).ogg','sound/combat/parry/shield/towershield (2).ogg','sound/combat/parry/shield/towershield (3).ogg')
+	parrysound = list('sound/combat/parry/shield/towershield (1).ogg','sound/combat/parry/shield/towershield (2).ogg','sound/combat/parry/shield/towershield (3).ogg')
+
 /obj/item/clothing/gloves/roguetown/knuckles/donator_elegant
 	name = "elegant knuckles"
 	desc = "An elegant pair of knuckledusters for an elegant wielder."
@@ -1626,19 +1788,6 @@
 	icon = 'icons/obj/items/donor_weapons_64.dmi'
 	bigboy = TRUE
 
-//
-
-/obj/item/rogueweapon/donator_imbuedlongsword
-	name = "imbued longsword"
-	desc = "A lethal and perfectly balanced weapon, imbued with decorative flair. The longsword is the protagonist of endless tales and myths \
-	all across Psydonia, seen in the hands of noblemen and an ever-decreasing quantity of master duelists. \
-	It has great cultural significance in the empires of Grenzelhoft and Etrusca, where legendary swordsmen \
-	have created and perfected many fighting techniques of todae."
-	icon_state = "longswordaltred"
-	sheathe_icon = "longswordaltred"
-	icon = 'icons/obj/items/donor_weapons_64.dmi'
-	bigboy = TRUE
-
 /obj/item/rogueweapon/example/donator_elegant_whip
 	name = "elegant whip"
 	desc = "An elegant whip for an elegant wielder."
@@ -1650,6 +1799,17 @@
 	desc = "An elegant urumi for an elegant wielder."
 	icon_state = "donator_urumi"
 	icon = 'icons/obj/items/donor_weapons.dmi'
+
+/obj/item/rogueweapon/donator_imbuedlongsword
+	name = "imbued longsword"
+	desc = "A lethal and perfectly balanced weapon, imbued with decorative flair. The longsword is the protagonist of endless tales and myths \
+	all across Psydonia, seen in the hands of noblemen and an ever-decreasing quantity of master duelists. \
+	It has great cultural significance in the empires of Grenzelhoft and Etrusca, where legendary swordsmen \
+	have created and perfected many fighting techniques of todae."
+	icon_state = "longswordaltred"
+	sheathe_icon = "longswordaltred"
+	icon = 'icons/obj/items/donor_weapons_64.dmi'
+	bigboy = TRUE
 
 /obj/item/rogueweapon/sword/donator_smallsword
 	name = "smallsword"
@@ -1681,26 +1841,33 @@
 	sheathe_icon = "katzbalger"
 	icon = 'icons/obj/items/donor_weapons.dmi'
 
-//
+/obj/item/rogueweapon/example/woadblade
+	name = "heirloom woadblade"
+	desc = "Ancient Lyving-Woad, these blades were long abandoned in favour of easier produced steel. Yet the few remnants of these Rossan blades \
+	are no less lethal. Solid lyving oak grows 'long the handle and into the form of a solid cleaver. Its blade abounds with the druidic magicks that brought it life."
+	icon_state = "woadblade"
+	icon = 'icons/obj/items/donor_weapons_64.dmi'
+	bigboy = TRUE
 
-///////////////////
-// CKEY SPECIFIC //
-///////////////////
-//Plexiant's donator item - rapier
+// Donor Items, Specific.
+	// Like before, these are specifically locked to a CKEY (or series of CKEYs).
+	// These should be kept exclusive to a reasonable degree. Any modifications to these items should be prefaced by talking to the CKEY(s) they're attached to, first.
+
+// Plexiant
 /obj/item/rogueweapon/sword/rapier/aliseo
 	name = "Rapier di Aliseo"
 	desc = "A rapier of sporting a steel blade and decorative silver-plating. Elaborately designed in classic intricate yet functional Etrucian style, the pommel appears to be embedded with a cut emerald with a family crest engraved in the fine leather grip of the handle."
 	icon_state = "plex"
 	icon = 'icons/obj/items/donor_weapons_64.dmi'
 
-//Ryebread's donator item - estoc
+// Ryebread
 /obj/item/rogueweapon/estoc/worttrager
 	name = "Wortträger"
 	desc = "An imported Grenzelhoftian panzerstecher, a superbly crafted implement devoid of armory marks- merely bearing a maker's mark and the Zenitstadt seal. This one has a grip of walnut wood, and a pale saffira set within the crossguard. The ricasso is engraved with Ravoxian scripture."
 	icon_state = "mansa"
 	icon = 'icons/obj/items/donor_weapons_64.dmi'
 
-//Srusu's donator item - dress
+// Srusu
 /obj/item/clothing/suit/roguetown/shirt/dress/emerald
 	name = "emerald dress"
 	desc = "A silky smooth emerald-green dress, only for the finest of ladies."
@@ -1719,7 +1886,7 @@
 	icon = 'icons/clothing/donor_clothes.dmi'
 	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
 
-//Funkymonke's donator item - dress
+// Funkymonke
 /obj/item/clothing/suit/roguetown/shirt/dress/funkydress
 	name = "padded dress"
 	desc = "A trimmed down version of a would be protective dress."
@@ -1730,7 +1897,7 @@
 	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
 	sleeved = 'icons/clothing/onmob/donor_sleeves_armor.dmi'
 
-//Lucine's donator item - violet silk gown
+// Lucine
 /obj/item/clothing/suit/roguetown/shirt/dress/silkdress/steward/donator_fregian_mage
 	name = "violet silk gown"
 	desc = "A gown of deep plum silk, seamed in silver thread, with a slate yoke rising to a high collar."
@@ -1740,7 +1907,7 @@
 	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
 	sleeved = 'icons/clothing/onmob/donor_sleeves_armor.dmi'
 
-//Strudles donator item - mage vest, xylix tabard, staff, and formfitted gambeson
+// Strudle
 /obj/item/clothing/cloak/tabard/stabard/surcoat/sofiavest
 	name = "grenzelhoftian mages vest"
 	desc = "A vest often worn by those of the Grenzelhoftian mages college."
@@ -1816,7 +1983,6 @@
 	icon_state = "fellowshippe"
 	icon = 'icons/obj/items/donor_weapons_64.dmi'
 
-
 /obj/item/clothing/suit/roguetown/armor/gambeson/heavy/strudels
 	name = "form-fitting padded gambeson"
 	desc = "A normal looking padded gambeson that seems to have been custom fitted to a specific body for more comfort."
@@ -1826,14 +1992,14 @@
 	icon = 'icons/clothing/donor_clothes.dmi'
 	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
 
-//Bat's donator item - custom harp sprite
+//Bat
 /obj/item/rogue/instrument/harp/handcarved
 	name = "handcrafted harp"
 	desc = "A handcrafted harp."
 	icon_state = "batharp"
 	icon = 'icons/obj/items/donor_objects.dmi'
 
-//Rebel0's donator item - visored sallet with a hood on under it. (Same as normal sallet)
+//Rebel0
 /obj/item/clothing/head/roguetown/helmet/sallet/visored/gilded
 	name = "gilded visored sallet"
 	desc = "A steel helmet with gilded trim which protects the ears, nose, and eyes."
@@ -1842,7 +2008,7 @@
 	icon = 'icons/clothing/donor_clothes.dmi'
 	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
 
-//Bigfoot's donator item - knight helmet with gilded pattern
+// Bigfoot
 /obj/item/clothing/head/roguetown/helmet/heavy/knight/gilded
 	name = "gilded knight's helmet"
 	desc = "A noble knight's helm made of steel and completed with a gilded trim."
@@ -1863,7 +2029,6 @@
 		var/mob/living/carbon/H = user
 		H.update_inv_head()
 
-//Bigfoot's donator item - steel great axe with gilded pattern
 /obj/item/rogueweapon/greataxe/steel/gilded
 	name = "Aureline"
 	desc = "An axe crafted of carefully forged steel, this weapon bears the mark of many hours toiling over a forge.	\
@@ -1877,8 +2042,7 @@
 	icon_state = "orin"
 	icon = 'icons/obj/items/donor_weapons_64.dmi'
 
-
-//Zydras donator items - ironclad baddie
+// Zydras
 /obj/item/clothing/suit/roguetown/armor/chainmail/hauberk/iron/heavy/zycuirass
 	name = "iron gardbrace and fauld"
 	desc = "An aged piece of damaged mailled cuirass, with only its skirt and a spiked shoulder remaining. It glimmers with a reddish hue."
@@ -1895,7 +2059,7 @@
 	icon = 'icons/obj/items/donor_weapons_64.dmi'
 	icon_state = "zy_greataxe"
 
-
+// Eiren
 /obj/item/clothing/suit/roguetown/armor/longcoat/eiren //Longcoat has no armor, ignore the /armor/ path.
 	name = "Darkwood's Embrace"
 	desc = "A tough leather coat, taken from one of the few remaining arcyne studies of Lord Darkwood. Ancient, but in remarkably good condition as the weight of memory and sin tries to drag you down."
@@ -1949,10 +2113,9 @@
 	icon = 'icons/clothing/donor_clothes.dmi'
 	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
 
-
 // ZoeTheOrc
 /obj/item/clothing/cloak/raincloak/feather_cloak
-	name = "Shroud of the Undermaiden"
+	name = "shroud of the Undermaiden"
 	desc = "A fine cloak made from the feathers of Necra's servants, each gifted to a favoured child of the Lady of Veils. While it offers no physical protection, perhaps it ensures that the Undermaiden's gaze is never far from its wearer..."
 	icon_state = "feather_cloak"
 	item_state = "feather_cloak"
@@ -1978,7 +2141,7 @@
 	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
 
 /obj/item/clothing/suit/roguetown/armor/longcoat/wyrd_cloak
-	name = "Cloak of the Wyrd"
+	name = "cloak of the Wyrd"
 	desc = "Sewn by ways unknown to the land, what may have been garbs fitting for royalty once now lays aged beyond measure. However, it would surely provide much-needed warmth for the cold and uncaring bog..."
 	icon_state = "wyrd_cloak"
 	item_state = "wyrd_cloak"
@@ -1992,7 +2155,7 @@
 	hoodtype = /obj/item/clothing/head/hooded/rainhood/wyrd_hood
 
 /obj/item/clothing/head/hooded/rainhood/wyrd_hood
-	name = "Hood of the Wyrd"
+	name = "hood of the Wyrd"
 	desc = "Heavy is the head that hides beneath this shadowy hood, for what knowledge lays inside ought to never come into the light..."
 	icon_state = "wyrd_hood"
 	item_state = "wyrd_hood"
@@ -2005,7 +2168,7 @@
 	icon = 'icons/clothing/donor_clothes.dmi'
 	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
 
-// DASFOX
+// DasFox
 /obj/item/rogueweapon/spear/lance/dasfox
 	name = "La Rosa de la Chevalerie"
 	desc = "A jousting lance, designed to look much like the flower- a softness backed by steel. \
@@ -2080,7 +2243,6 @@
 	icon = 'icons/clothing/donor_clothes.dmi'
 	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
 
-//DasFox - Black Oak Ranger
 /obj/item/clothing/suit/roguetown/armor/plate/elven_plate/dasfox_ranger
 	name = "ranger's woadmaille bodysleeve"
 	desc = "A bodysleeve seen among some of the members of the Black Oaks. This one is made of exceptionally lightweight maillerings, molded together \
@@ -2149,7 +2311,7 @@
 	allowed_sex = list(FEMALE)
 
 /obj/item/clothing/shoes/roguetown/boots/leather/reinforced/dasfox_ranger
-	name = "ranger's woadwoven stirruped schynbalds"
+	name = "ranger's woven stirruped schynbalds"
 	desc = "A stirruped, soleless pair of woven schynbalds seen among some of the members of the Black Oaks. Woadwoven leather is fitted to the form, \
 	to keep glancing blows away from the lower legs and feet. And for keeping your feet to the ground."
 	icon_state = "dasfox_elfboots"
@@ -2173,7 +2335,7 @@
 	body_parts_covered = CHEST|GROIN
 	allowed_sex = list(FEMALE)
 
-//IamCrystalClear
+// IamCrystalClear
 /obj/item/clothing/mask/rogue/iamcrystalclear
 	name = "porcelain mask"
 	desc = "A porcelain mask with black eyes and no mouth."
@@ -2200,9 +2362,7 @@
 	user.update_inv_head()
 	user.update_inv_wear_mask()
 
-
-
-//RYAN180602
+// Ryan180602
 /obj/item/caparison/ryan
 	name = "western estates caparison"
 	desc = "To the west, Grenzelhoft. The scrawny coastlines make it hard to lay anchor. The waters flow, regardless."
@@ -2242,7 +2402,7 @@
 	twirly = SKILL_LEVEL_JOURNEYMAN
 	twirl_speed = 6
 
-//KORUU
+// Koruu
 /obj/item/clothing/head/roguetown/mentorhat/koruu
 	name = "well-worn bamboo hat"
 	desc = "A bamboo hat, made from shaven rice straw and woven into place alongside a coating of lacquer. This particular hat seems worn with age, yet well maintained. The phrase, '葉隠' can be seen stitched in gold in the inner lining of the hat."
@@ -2297,16 +2457,15 @@
 	icon = 'icons/obj/items/donor_weapons.dmi'
 	sheathe_icon = "wazia_kukri_silver"
 
-/obj/item/rogueweapon/koruu/longsword
+/obj/item/rogueweapon/example/koruu_longsword
 	name = "Excaliber"
-	desc = "One day...I'll craft a legendary weapon, a truly legendary sword. One that shall be known. \
-As Excaliber."
+	desc = "One day...I'll craft a legendary weapon, a truly legendary sword. One that shall be known. As Excaliber."
 	icon_state = "wazialong"
 	icon = 'icons/obj/items/donor_weapons_64.dmi'
 	sheathe_icon = "wazialong"
 	bigboy = TRUE
 
-/obj/item/rogueweapon/koruu/etrusca
+/obj/item/rogueweapon/example/koruu_etrusca
 	name = "Colada"
 	desc = "The wounds received in battle bestow honor, they do not take it away..."
 	icon_state = "waziaetrusc"
@@ -2314,7 +2473,7 @@ As Excaliber."
 	sheathe_icon = "waziaetrusc"
 	bigboy = TRUE
 
-/obj/item/rogueweapon/koruu/judgement
+/obj/item/rogueweapon/example/koruu_judgement
 	name = "A Durthurian Tale"
 	desc = "Strength Above All. To Protect What We Love."
 	icon_state = "waziajudgement"
@@ -2322,7 +2481,72 @@ As Excaliber."
 	sheathe_icon = "waziajudgement"
 	bigboy = TRUE
 
-//DAKKEN12
+/obj/item/clothing/cloak/templar/ravoxcleric/koruu
+	name = "Sefirot's cloak"
+	desc = "A tattered red tabard dyed in the bold colors of Ravox. Its striking crimson fabric stands out on the front lines, signaling unyielding judgment. For a thousand yils, our ancestors have defied the darkness. May their descendants defy the darkness for a thousand more."
+	armor = ARMOR_CLOTHING
+
+/obj/item/clothing/head/roguetown/helmet/heavy/ravoxhelm/cleric/koruu
+	name = "Gebura"
+	desc = "Adorned with powerful ox horns and a seamless blindfold, this helm embodies the steadfast resolve of Ravox. Blind, is our justice. Ever-defying, is our tenacity."
+	icon_state = "ravoxclerichelmet"
+	item_state = "ravoxclerichelmet"
+
+/obj/item/clothing/cloak/templar/astratancleric/koruu
+	name = "cloak of the Order of the Sun"
+	desc = "A golden-colored cloak with frayed edges, bearing the radiant hues of Astrata. It marks the wearer as a beacon of light amidst the chaos of battle."
+	armor = ARMOR_CLOTHING
+
+/obj/item/clothing/head/roguetown/helmet/heavy/astratahelm/cleric/koruu
+	name = "Lux In Tenebris"
+	desc = "Topped with a magnificent plume, this helmet turns the wearer into a walking beacon of Astrata's wrath. Designed to cut a striking silhouette, it strikes terror into the hearts of nonbelievers from afar."
+	icon_state = "astrataclerichelm"
+	item_state = "astrataclerichelm"
+
+/obj/item/clothing/suit/roguetown/armor/plate/cuirass/bloakplate
+	name = "woad blessed cuirass"
+	desc = "A blend of the old and new. Tradition and innovation. Forgesteel, blessed with the creations of the Woad-Mother. Songs \
+	and dance learned over centuries now regrow yonder the surface, reclaiming what was theirs once more."
+	body_parts_covered = COVERAGE_VEST
+	slot_flags = ITEM_SLOT_ARMOR
+	icon_state = "bloak_plate"
+	item_state = "bloak_plate"
+
+/obj/item/clothing/suit/roguetown/armor/plate/elven_plate/bloakplate
+	name = "woad blessed cuirass"
+	desc = "A blend of the old and new. Tradition and innovation. Forgesteel, blessed with the creations of the Woad-Mother. Songs \
+	and dance learned over centuries now regrow yonder the surface, reclaiming what was theirs once more."
+	body_parts_covered = COVERAGE_VEST
+	slot_flags = ITEM_SLOT_ARMOR
+	icon_state = "bloak_plate"
+	item_state = "bloak_plate"
+	icon = 'icons/roguetown/clothing/armor.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/onmob/armor.dmi'
+	sleeved = 'icons/roguetown/clothing/onmob/helpers/sleeves_armor.dmi'
+
+/obj/item/clothing/head/roguetown/helmet/sallet/warden/bloakbarbute
+	name = "woad blessed barbute"
+	desc = "A blend of the old and new. Tradition and innovation. Forgesteel, blessed with the creations of the Woad-Mother. Songs \
+	and dance learned over centuries now regrow yonder the surface, rising to defend against the metal horde."
+	icon = 'icons/roguetown/clothing/special/warden.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/special/onmob/warden64.dmi'
+	icon_state = "bloak_barbute"
+	worn_x_dimension = 64
+	worn_y_dimension = 64
+	bloody_icon = 'icons/effects/blood64.dmi'
+
+/obj/item/clothing/head/roguetown/helmet/heavy/elven_helm/bloakbarbute
+	name = "woad blessed barbute"
+	desc = "A blend of the old and new. Tradition and innovation. Forgesteel, blessed with the creations of the Woad-Mother. Songs \
+	and dance learned over centuries now regrow yonder the surface, rising to defend against the metal horde."
+	icon = 'icons/roguetown/clothing/special/warden.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/special/onmob/warden64.dmi'
+	icon_state = "bloak_barbute"
+	worn_x_dimension = 64
+	worn_y_dimension = 64
+	bloody_icon = 'icons/effects/blood64.dmi'
+
+// Dakken12
 /obj/item/clothing/head/roguetown/helmet/bascinet/pigface/hounskull/dakken
 	name = "armoured avantyne barbute"
 	desc = "A heavy-metal barbute that seems to be more avantyne than steel. It carries a tormented lustre about it, glinting under the sun as threads of the dark metal wind through its visor."
@@ -2348,13 +2572,13 @@ As Excaliber."
 	bloody_icon = 'icons/effects/blood64.dmi'
 
 /obj/item/clothing/head/roguetown/helmet/bascinet/pigface/hounskull/dakken/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_AVANTYNE)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_AVANTYNE))
 
 /obj/item/clothing/head/roguetown/helmet/heavy/knight/armet/dakken/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_AVANTYNE)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_AVANTYNE))
 
 /obj/item/clothing/head/roguetown/helmet/heavy/barbute/visor/dakken/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_AVANTYNE)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_AVANTYNE))
 
 /obj/item/rogueweapon/sword/dakken_sword
 	name = "avantyne-threaded sword"
@@ -2364,7 +2588,7 @@ As Excaliber."
 	sheathe_icon = "alloybsword"
 
 /obj/item/rogueweapon/sword/dakken_sword/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_AVANTYNE)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_AVANTYNE))
 
 /obj/item/rogueweapon/sword/long/dakken_longsword
 	name = "avantyne-threaded longsword"
@@ -2374,7 +2598,7 @@ As Excaliber."
 	sheathe_icon = "alloybsword"
 
 /obj/item/rogueweapon/sword/long/dakken_longsword/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_AVANTYNE)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_AVANTYNE))
 
 /obj/item/rogueweapon/spear/boar/frei/pike/stinketh
 	name = "Kindness of Ravens Standard"
@@ -2382,7 +2606,7 @@ As Excaliber."
 	icon_state = "stinkethbanner"
 	icon = 'icons/obj/items/donor_weapons_64.dmi'
 
-//DRD21
+// DRD21
 /obj/item/rogueweapon/sword/long/drd
 	name = "ornate basket-hilted longsword"
 	desc = "A longsword, fitted with a basket-hilt. The grip is made out of a fine green-stained leather, with a piece of spiral-cared walnut connecting it to a lion-shaped pommel. A purple glowing rune sits atop the blade."
@@ -2420,7 +2644,7 @@ As Excaliber."
 	icon = 'icons/clothing/donor_clothes.dmi'
 	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
 
-//LMWEVIL
+// LMWEVIL
 /obj/item/clothing/mask/rogue/courtphysician/brassbeak
 	name = "\improper Society of the Brass Beak mask"
 	desc = "A plague mask fitted with a brass-embossed beak, indicating membership in an erudite society of like-minded physickers. \
@@ -2430,7 +2654,7 @@ As Excaliber."
 	icon = 'icons/clothing/donor_clothes.dmi'
 	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
 
-//SHUDDERFLY
+// Shudderfly
 /obj/item/rogueweapon/huntingknife/idagger/steel/shudderfly
 	name = "\improper Eoran Spike"
 	desc = "An ornately decorated steel dagger with the initials M.D. engraved on one side and the word Amor on the other. \
@@ -2439,7 +2663,7 @@ As Excaliber."
 	icon_state = "eoranspike"
 	icon = 'icons/obj/items/donor_weapons.dmi'
 
-//MAESUNE
+// Maesune
 /obj/item/clothing/suit/roguetown/shirt/maesune
 	name = "mercantile union's garb"
 	desc = "Baubles, Trinkets, Merchandise galore! Come seek your finest wares, store them in your many pockets! Made for the finery of the naturalistic entrepreneurs! Mercantilism, ho!"
@@ -2465,21 +2689,11 @@ As Excaliber."
 	icon_state = "maesune_shield"
 	icon = 'icons/obj/items/donor_weapons.dmi'
 
-//NEROCAVALIER
-/* -- REMOVED BY REQUEST. KEPT FOR POSTERITY. NOW USED AS "BLACKSTEEL LONGSWORD".
-/obj/item/rogueweapon/nerocavalier/flsword
-	name = "blacksteel longsword"
-	desc = "A sleek blade of a dark, and burnished hue. A handle carved from a rosawood branch. A pairing that should sing a melody sweeter than any harp as it parts the air.. and yet, beautiful it may be, it is not worthy of song."
-	icon_state = "flsword"
-	icon = 'icons/obj/items/donor_weapons_64.dmi'
-	bigboy = TRUE
-*/
-
-//WALKTHEWASTE
+// WalkTheWaste
 /obj/item/clothing/head/roguetown/mentorhat/walkthewaste
 	armor = ARMOR_CLOTHING
 
-//SCIDRAGON
+// SciDragon
 /obj/item/rogueweapon/sword/sabre/shamshir/dono_scidragon_flame
 	name = "flametongue"
 	desc = "An eternal flame dances and flickers across the blade of this shamshir, fueled by the passion of its wielder, promising to bring the heat of the long-away desert to its victims."
@@ -2500,7 +2714,7 @@ As Excaliber."
 	. = ..()
 	AddComponent(/datum/component/ignitable/fluff/sci_sand)
 
-//NAUTICALL
+// Nauticall
 /obj/item/rogueweapon/example/regnum
 	name = "Regnum"
 	desc = "<i>'In war, the moral is to the physical as three is to one.'</i> <br> \
@@ -2544,7 +2758,7 @@ As Excaliber."
 			pic.color = get_detail_color()
 		add_overlay(pic)
 
-//KETRAI
+// Ketrai
 /obj/item/clothing/head/roguetown/octopus
 	name = "octopus hat"
 	desc = "A deep red, slimy cephalopod that clings to your scalp. Its tentacles can be adjusted."
@@ -2558,7 +2772,7 @@ As Excaliber."
 	resistance_flags = FIRE_PROOF
 	sellprice = 30
 
-//spaz - Armet/Hounskull/Barbute
+// Spaz
 /obj/item/clothing/head/roguetown/helmet/heavy/barbute/visor/spaz
 	name = "hound-nosed bascinet"
 	desc = "A sturdy bascinet that seems to have been fitted with a long visor."
@@ -2682,7 +2896,6 @@ As Excaliber."
 	icon_state = "lime_swordspear"
 	icon = 'icons/obj/items/donor_weapons_64.dmi'
 
-// Same as halberd
 /obj/item/rogueweapon/greatsword/limetease/getonmobprop(tag)
 	. = ..()
 	if(tag)
@@ -2694,7 +2907,102 @@ As Excaliber."
 			if("onbelt")
 				return list("shrink" = 0.3,"sx" = -2,"sy" = -5,"nx" = 4,"ny" = -5,"wx" = 0,"wy" = -5,"ex" = 2,"ey" = -5,"nturn" = 0,"sturn" = 0,"wturn" = 0,"eturn" = 0,"nflip" = 0,"sflip" = 0,"wflip" = 0,"eflip" = 0,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0)
 
-// CASTORTROY23
+/obj/item/rogueweapon/sword/sabre/donator_limetease
+	name = "malevolent sabre"
+	desc = "A sinister-looking sabre with a deep malevolent aura. Its blade seems to pulse with an otherworldly energy only a god could imbue."
+	icon_state = "limesaber"
+	icon = 'icons/obj/items/donor_weapons.dmi'
+
+/obj/item/rogue/instrument/guitar/rosa_silveredguitar
+	name = "silvered rosa guitar"
+	desc = "A guitar adorned with rosas, silvered strings, and a mauve body, crafted by the finest luthiers of Rosawood. Its sound resonates with a clarity that can soothe even the most troubled soul."
+	icon = 'icons/obj/items/donor_music.dmi'
+	icon_state = "rosa_silveredguitar"
+
+/obj/item/rogue/instrument/guitar/silveredguitar
+	name = "silvered guitar"
+	desc = "A guitar adorned with silvered strings and a mauve body, crafted by the finest luthiers of Rosawood. Its sound resonates with a clarity that can soothe even the most troubled soul."
+	icon = 'icons/obj/items/donor_music.dmi'
+	icon_state = "silveredguitar"
+
+/obj/item/rogueweapon/sword/long/ap/yoshi_estoc
+	name = "Dénouement"
+	desc = "A peculiar take on the more traditional Azurian estoc, fastened to it's crossguard are two small bells and held in place by purple and green tassles.  It's blade is wrapped in cloth, a more personalised addition by the wielder rather than the smith. The bells jingle with every graceful chassé the wielder performs in the dance of lyfe and death.          The curtain call is nigh but the show must go on! Dance for the Gods! Make thy foe bleed and roll the die, their tyme is nigh."
+	icon_state = "yoshi_estoc"
+	icon = 'icons/obj/items/donor_weapons_64.dmi'
+
+/obj/item/clothing/cloak/tabard/limeastratatabard
+	name = "Astratan tabard"
+	desc = "A unique tabard adorned with the golden markings of the sun monarch, the wearers of this tabard are often."
+	icon_state = "limeastratatabard"
+	icon = 'icons/clothing/donor_clothes.dmi'
+	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
+
+/obj/item/clothing/cloak/tabard/limetabard
+	name = "leathery tabard"
+	desc = "A warm tabard that's snatched at the waist, inside that leathery coffin is ."
+	icon_state = "limetabard"
+	icon = 'icons/clothing/donor_clothes.dmi'
+	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
+
+/obj/item/clothing/head/roguetown/helmet/heavy/astratahelm/limeastratahelm
+	name = "the True Astratan Helmet"
+	desc = "An ornate steel cap, adorned with a firey sun crown. Optionally worn with a coif, this fashionable statement of faith is usually given to astratans who give their nobility up in the sake of faith."
+	item_state = "limeastratahelm"
+	icon_state = "limeastratahelm"
+	icon = 'icons/clothing/donor_clothes.dmi'
+	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
+	adjustable = CAN_CADJUST
+
+/obj/item/clothing/head/roguetown/helmet/heavy/astratahelm/limeastratahelm/ComponentInitialize()
+	..()
+	AddComponent(/datum/component/adjustable_clothing, \
+		(HEAD|EARS|HAIR), \
+		(HIDEEARS|HIDEHAIR),\
+		null, \
+		'sound/items/visor.ogg', \
+		null, \
+		UPD_HEAD)
+
+/obj/item/clothing/cloak/poncho/guidress
+	name = "kazengunite silken lounge jacket"
+	desc = "A fine silken jacket from the shores of Kazegun, although calling this garment a jacket is a stretch. Typically worn by courtesans or those of ill-repute. The long sleaves give an air of elegance while the low-cut in front bring the viewer's eyes to the wearer's more delicate 'assets'."
+	icon_state = "guidress"
+	icon = 'icons/clothing/donor_clothes.dmi'
+	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
+
+/obj/item/clothing/cloak/poncho/guidress/equipped(mob/user, slot)
+	. = ..()
+	if(ishuman(user))
+		var/mob/living/carbon/human/H = user
+		var/obj/item/organ/breasts/B = H.getorganslot(ORGAN_SLOT_BREASTS)
+
+		if(B && B.breast_size == 3)
+			flags_inv &= ~HIDEBOOB
+			boobed = TRUE
+			boobed_detail = TRUE
+		else
+			flags_inv |= HIDEBOOB
+			boobed = FALSE
+			boobed_detail = FALSE
+
+		H.update_inv_wear_suit()
+
+/obj/item/storage/belt/rogue/leather/ulqbelt
+	name = "belt of the Potionkeeper"
+	desc = "Gronnic leather adorned with a golden volf-esque symbol, this belt carries heavy sloshing potions that radiate a terrible feeling."
+	icon_state = "ulqbelt"
+	icon = 'icons/clothing/donor_clothes.dmi'
+	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
+
+/obj/item/storage/belt/rogue/leather/ulqsusbelt
+	name = "messy belt of the Potionkeeper"
+	desc = "Gronnic leather adorned with a golden volf-esque symbol, this belt carries heavy sloshing waste that exudes a freeky feeling."
+	icon_state = "ulqsusbelt"
+	icon = 'icons/clothing/donor_clothes.dmi'
+	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
+
+// CastorTroy23
 /obj/item/rogueweapon/example/darling
 	name = "Darling"
 	desc = "<i>'... since this is the basic tenet of swordsmanship: that a man is always in motion and never at rest.'</i> <br> \
@@ -2706,7 +3014,7 @@ As Excaliber."
 	sheathe_icon = "darling"
 	bigboy = TRUE
 
-//RIVERCADAVER
+// RiverCadaver
 /obj/item/rogueweapon/example/sumquoderis
 	name = "Sum Quod Eris"
 	desc = "<b>'I AM AS YOU WERE. YOU WILL BE AS I AM NOW.'</b> <br> \
@@ -2770,9 +3078,9 @@ As Excaliber."
 	AddComponent(/datum/component/armour_filtering/positive, TRAIT_FENCERDEXTERITY)
 	AddComponent(/datum/component/armour_filtering/positive, TRAIT_HONORBOUND)
 
-//MAGI1138
+// Magi1138
 /obj/item/clothing/cloak/magi1138
-	name = "reappropriated Xylixian Cloak"
+	name = "reappropriated Xylixian cloak"
 	desc = "A Xylixian Cloak, without all the bells and whistles."
 	icon_state = "magi_xylix"
 	item_state = "magi_xylix"
@@ -2826,7 +3134,6 @@ As Excaliber."
 	icon_state = "sylvan_sabre"
 	sheathe_icon = "sylvan_sabre"
 
-
 /obj/item/rogueweapon/example/nero_sylvandagger
 	name = "sylvan dagger"
 	desc = "A classic elvish dagger is a design of elegance and beauty; its blade of silver reminiscent of water crashing upon the shore. \
@@ -2836,8 +3143,16 @@ As Excaliber."
 	icon_state = "sylvan_dagger"
 	sheathe_icon = "sylvan_dagger"
 
-// DESMINUS
+/* -- REMOVED BY REQUEST. KEPT FOR POSTERITY. NOW USED AS "BLACKSTEEL LONGSWORD".
+/obj/item/rogueweapon/nerocavalier/flsword
+	name = "blacksteel longsword"
+	desc = "A sleek blade of a dark, and burnished hue. A handle carved from a rosawood branch. A pairing that should sing a melody sweeter than any harp as it parts the air.. and yet, beautiful it may be, it is not worthy of song."
+	icon_state = "flsword"
+	icon = 'icons/obj/items/donor_weapons_64.dmi'
+	bigboy = TRUE
+*/
 
+// Desminus
 /obj/item/rogueweapon/example/des_gaebolg
 	name = "Gae Bolg"
 	desc = "A double headed polearm with sharp curvacious edges that come to a point. \
@@ -2851,7 +3166,7 @@ As Excaliber."
 	icon_state = "gae_bolg"
 	bigboy = TRUE
 
-// INVERSERUN
+// Inverserun
 /obj/item/rogueweapon/example/arra_amdir
 	name = "Amdir"
 	desc = "This is a strange weapon, a mix of Elven steel, and obvious Otavan silversmithing. \
@@ -2865,7 +3180,14 @@ As Excaliber."
 	icon_state = "amdir"
 	bigboy = TRUE
 
-// PESSIME959
+/obj/item/rogueweapon/example/inverserun_greatsword
+	name = "Votive Thorns"
+	desc = "Promises hurt, but so does plucking rosa. Hoping hurts, but so does looking at the beauty of Astrata's light. Pick yourself back up. Remember your promise, despite the thorns."
+	icon_state = "inverse"
+	icon = 'icons/obj/items/donor_weapons_64.dmi'
+	bigboy = TRUE
+
+// Pessime959
 /obj/item/rogue/instrument/guitar/pes_guitar
 	name = "Red-Stained Guitar"
 	desc = "\"A song sang, love shared, and promise fulfilled. \
@@ -2873,7 +3195,7 @@ As Excaliber."
 	icon = 'icons/obj/items/donor_music.dmi'
 	icon_state = "redstainedguitar"
 
-// VAKIOVA
+// Vakiova
 /obj/item/clothing/cloak/vaki_gravetender
 	name = "\improper Gravetender's Winter Coat"
 	desc = "A fine woven coat that excels at protecting from the cold. It signifies the wearer as one who tends to those in her embrace."
@@ -2887,8 +3209,7 @@ As Excaliber."
 	slot_flags = ITEM_SLOT_CLOAK
 	flags_inv = HIDECROTCH|HIDEBOOB
 
-
-// SAKYUZO
+// Sakyuzo
 /obj/item/rogueweapon/sakuyzo/sword
 	name = "Hævatein"
 	desc = "A precious Relic of the highest rarity - a blacksteel sword coated in dragonfyre, found at the base of a river of lava. Inscribed with runic symbols, it is deeply attuned in the arcyne and serves any Spellblade as a vessel for channeling overwhelming power through it - Ironically, at the cost of requiring an aptitude to wield it."
@@ -2897,7 +3218,7 @@ As Excaliber."
 	sheathe_icon = "sakuyzo"
 	bigboy = TRUE
 
-// OLLANIUS
+// Ollanius
 /obj/item/clothing/suit/roguetown/armor/chainmail/ollanius_maille
 	name = "shoulderless haubergeon"
 	desc = "A maille shirt fashioned from hundreds of interlinked steel rings. This blouse covers all the little nooks-and-crannies \
@@ -2909,30 +3230,37 @@ As Excaliber."
 	icon_state = "ollanius_hoeburk"
 	flags_inv = HIDEBOOB
 
-/obj/item/rogueweapon/ollanius_sword
+/obj/item/rogueweapon/example/ollanius_sword
 	name = "azurosa-wrapped sword"
-	desc = "<font color='007FFF'>LIED TO YOU? TRICKED YOU? NOT I.</font> \
-	</br>‎ <font color='007FFF'>FOR I ANSWERED STRAIGHT. I TOLD YOU TRUE..</font> \
-	</br>‎ <font color='007FFF'>THE SCAFFOLD HAS BEEN RAISED FOR NONE BUT YOU.</font> \
-	</br>‎ <font color='007FFF'>FOR WHO HAS SERVED MORE FAITHFULLY THAN YOU?</font> \
-	</br>‎ <font color='007FFF'>AND WHERE ARE THE OTHERS THAT HAVE STOOD BY YOUR SIDE..</font> \
-	</br>‎ <font color='007FFF'>..ON YOUR SIDE, IN THE COMMON GOOD?</font> \
-	</br>‎ <font color='007FFF'>DEAD.</font> \
-	</br>‎ <font color='007FFF'>MURDERED.</font> \
-	</br>‎ <font color='007FFF'>I DID NO MORE THAN YOU LET ME DO.</font>"
+	desc = "<font color='007FFF'>I DID NO MORE THAN YOU LET ME DO.</font>"
 	icon_state = "ollanius_sword"
 	icon = 'icons/obj/items/donor_weapons.dmi'
 	sheathe_icon = "ollanius_sword"
 
-// JADEMANIQUE
+// JadeManique
 /obj/item/rogue/instrument/guitar/jade_guitar
-	name = "Gilbranzed Guitar"
+	name = "gilbranzed guitar"
 	desc = "\"A sturdy guitar with gilded strings, as well as numerous nicks and scratches, poorly hidden under loving maintenance \
 	The gilbranze fastens seem to be of museum quality, with a touchmark in the form of the initials 'AWE' on one end.\""
 	icon = 'icons/obj/items/donor_music.dmi'
 	icon_state = "gilbranzeguitar"
 
-// OLYMPUS7
+// Nicksone
+/obj/item/rogueweapon/example/ssangsudo_long
+	name = "Dark Delight"
+	desc = "A blade fashioned out of blackened steel with a red vein of some foreign material forged into it. An engraving in Kazengunese runs along the back of the blade. 'Relish. Relinquish. Remember.'"
+	icon_state = "sssangsudo_long"
+	icon = 'icons/obj/items/donor_weapons_64.dmi'
+	bigboy = TRUE
+
+// Stinkethstoneth
+/obj/item/rogueweapon/example/stinketh_sabre
+	name = "fencer's shashka"
+	desc = "A heirloom shashka with guardless hilt plated in silver and adorned	with a Mamuk hide grip. A sabre's blade has been added in place of the old one, affording it lethality and reach whilst dismounted."
+	icon_state = "stinketh_shashka"
+	icon = 'icons/obj/items/donor_weapons_64.dmi'
+
+// Olympus7
 /obj/item/rogueweapon/greatsword/olygsword
 	name = "Gre'as'anto d'Shar"
 	desc = "A profoundly lavish, late 14th century royal Yuethindrynn kriegsmesser, reforged with Hammerholdian bluntness into a \
@@ -2945,7 +3273,7 @@ As Excaliber."
 	icon_state = "olygsword"
 	bigboy = TRUE
 
-// SPARTANBOBBY
+// SpartanBobby
 /obj/item/clothing/head/roguetown/helmet/bascinet/pigface/spartanbobby
 	name = "holy astratan bascinet"
 	desc = "A silver bascinet with an ornate, golden klappvisier molded in HER image.</br>‎<font color='46bacf'>ASTRATA IMPRESSED.</font>"
@@ -2953,9 +3281,9 @@ As Excaliber."
 	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
 	icon_state = "astrata_impressed"
 
-// KADENCEKATARI
+// KadenceKatari
 /obj/item/clothing/head/roguetown/decoration/gazelleskull
-	name = "Gazelle Skull"
+	name = "gazelle skull"
 	desc = "A skull, carved from a gazelle that rests overhead. The tribal identity of the gazelle is seen as an omen of sorts. \
 	Known for being quick to act and fleetfooted, it symbolizes the need to be fast to react and the need to get out of danger. \
 	Sometimes, you will encounter an insurmountable threat, and in order to survive against such a threat, \
@@ -2969,7 +3297,7 @@ As Excaliber."
 	color = null
 
 /obj/item/clothing/cloak/longest_night
-	name = "Longest Night Cloak"
+	name = "Longest Night cloak"
 	desc = "A silver lined cloak, capable of quickly being wrapped around the arm for comfort. \
 	The Longest Night sect is an underground 'association,' those involved are often those who wish to be the least, and those who wish to be a part will never be. \
 	Few know of the sect, fewer of their secrets.\ </br>Inside the cloak, woven words preach,\ </br>‎<font color='c4c9d2'>Are those within the cave to be faulted, when all they know of reality are the shadows it casts on the wall?\
@@ -2986,7 +3314,7 @@ As Excaliber."
 	slot_flags = ITEM_SLOT_BACK_R|ITEM_SLOT_BACK_L
 
 /obj/item/rogueweapon/example/dussack/moonlight
-	name = "Moonlight Dussack"
+	name = "moonlight dussack"
 	desc = "A curved blade with a sharpened short-edge on the back. Originating in Grenzelhoft, dussack mostly refers to a training item for fechters, however \
 	sometimes seen are steel blades like these with a rounded-tip, a strong cutting weapon that permits some thrusting, not too dissimilar to the Aavnic's szabla sabres or the messer. This one is made of a unique alloy it seems, bearing hints of blue. \
 	Arcyne energy seems to travel through it quite a bit easier."
@@ -3027,7 +3355,7 @@ As Excaliber."
 	grid_width = 64
 	bigboy = TRUE
 
-// RACOBIO
+// Racobio
 /obj/item/rogueweapon/woodstaff/implement/racobio
 
 	base_implement_name = "Obsidian Tower"
@@ -3055,7 +3383,7 @@ As Excaliber."
 			if("wielded")
 				return list("shrink" = 0.8,"sx" = 8,"sy" = 0,"nx" = -1,"ny" = 0,"wx" = -5,"wy" = -1,"ex" = 3,"ey" = 0,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0,"nturn" = 7,"sturn" = -7,"wturn" = 16,"eturn" = -22,"nflip" = 8,"sflip" = 0,"wflip" = 8,"eflip" = 0)
 
-//COBB ANTI-CHRIST
+// Cobb Anti-Christ
 /obj/item/rogueweapon/sword/long/cobb
 	name = "\improper Conviction"
 	desc = "This longsword appears at first glance to be a replica of the silver-alloyed Psydonic Longsword of the Orthodoxy's many soldiers, though it is clearly made of steel and by a foreign smith imitating the design. \
@@ -3066,7 +3394,7 @@ As Excaliber."
 	icon_state = "jehanpsysword"
 	icon = 'icons/obj/items/donor_weapons_64.dmi'
 
-// ATHENA14
+// Athena14
 /obj/item/rogueweapon/sword/rapier/athena
 	name = "Solace"
 	desc = "A rapier bearing a glimmer of which only Psydonic silver can give, though it differs immensely from the standards seen within the Otavan Orthodoxy. \
@@ -3078,7 +3406,7 @@ As Excaliber."
 	icon_state = "athena_psyrapier"
 	icon = 'icons/obj/items/donor_weapons_64.dmi'
 
-// ATICIUS
+// Aticius
 /obj/item/rogueweapon/sword/long/aticius
 	name = "For Love's Sake"
 	desc = "An oversized cleaver, fashioned out of polished gilbranze. A psycruciform starguard fits at the hilt, where a strip of cloth has been tied, dyed in Eoran pink.<br>\
@@ -3093,9 +3421,24 @@ As Excaliber."
 	swingsound = BLADEWOOSH_HUGE
 
 /obj/item/rogueweapon/sword/long/aticius/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ODD, HERESYDESC_GILBRANZE_ARTIFICE)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ODD, HERESYDESC_GILBRANZE_ARTIFICE))
 
-// OCTUS
+// Waffai
+/obj/item/rogueweapon/example/waffai_broadsword
+	name = "Weeper's Lathe"
+	desc = "'This will happen again. It will all happen again, forever. We are mere vermin to be crushed upon the wheel of fate itself- over and over as She spins the wheel and LAUGHS AT GOD!'"
+	icon_state = "pretzelgsword"
+	icon = 'icons/obj/items/donor_weapons_64.dmi'
+	bigboy = TRUE
+
+/obj/item/rogueweapon/example/waffai_flamberge
+	name = "Xenolalia"
+	desc = "Excerpt, Ordres des Pauvres Chevaliers d'SYON, (16th Edition, published 1501): <br> 'Hark! This is my testament; if you truly believe in kindness, know this. It must be cultivated; it must be won, fiercely! And it must be defended- with every last drop of blood! God, called PSYDON, has entrusted us with the world itself- how can we be so prideful as to judge it?'"
+	icon_state = "pretzelflam"
+	icon = 'icons/obj/items/donor_weapons_64.dmi'
+	bigboy = TRUE
+
+// Octus
 /obj/item/rogueweapon/greatsword/falling_star
 	name = "Falling Star"
 	desc = "A curved executioner's blade designated as suicidal because of its ridiculously unwieldy nature. \
@@ -3104,7 +3447,7 @@ As Excaliber."
 	icon = 'icons/obj/items/donor_weapons_64.dmi'
 	icon_state = "fallingstar"
 
-// CHIVALRE
+// Oddbomber3768
 /obj/item/clothing/head/roguetown/halo
 	name = "halo"
 	desc = "<font color='FFFF00'>'Don't forget, I'm with you in the dark.'</font>"
@@ -3181,7 +3524,7 @@ As Excaliber."
 
 /obj/item/clothing/suit/roguetown/armor/plate/cuirass/aasimar
 	name = "aasimari cuirass"
-	desc = "A cuirass of polished gilbranze, tasseted and pauldroned. It has been meticulously sculpted to only fitthe physique of its wearer; \
+	desc = "A cuirass of polished gilbranze, tasseted and pauldroned. It has been meticulously sculpted to only fit the physique of its wearer; \
 	one of Astrata's divine legionnaires."
 	icon = 'icons/clothing/donor_clothes.dmi'
 	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
@@ -3192,7 +3535,7 @@ As Excaliber."
 
 /obj/item/clothing/suit/roguetown/armor/plate/cuirass/fluted/aasimar
 	name = "aasimari cuirass"
-	desc = "A cuirass of polished gilbranze, tasseted and pauldroned. It has been meticulously sculpted to only fitthe physique of its wearer; \
+	desc = "A cuirass of polished gilbranze, tasseted and pauldroned. It has been meticulously sculpted to only fit the physique of its wearer; \
 	one of Astrata's divine legionnaires."
 	icon = 'icons/clothing/donor_clothes.dmi'
 	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
@@ -3245,6 +3588,7 @@ As Excaliber."
 	chunkcolor = "#532e25"
 	allowed_sex = list(FEMALE)
 
+// Lagomorphica, Stalkerino
 /obj/item/clothing/head/roguetown/helmet/shadowplate
 	name = "scourge mantle"
 	desc = "Gilded fangs, darkened iron; a warning of the venom not held by itself, but by the one who has taken up this mantle."
@@ -3305,7 +3649,71 @@ As Excaliber."
 /obj/item/rogueweapon/flail/peasantwarflail/drow/alt
 	icon_state = "drowgreatflailb"
 
-//Truill
+/obj/item/rogueweapon/example/lagomorphica_obligatoire
+	name = "Obligatoire"
+	desc = "A refined, narrower sword of correction and punishment, a representation of the original symbolism of the blade: authority, judgement, and \
+	divine sanction. To draw it is to act in the name of the Sun-Tyrants order itself, and to know that you are just."
+	icon = 'icons/obj/items/donor_weapons_64.dmi'
+	icon_state = "lago_zestysword"
+	sheathe_icon = "lago_zestysword"
+	bigboy = TRUE
+
+/obj/item/rogueweapon/example/lagomorphica_delirante
+	name = "Delirante"
+	desc = "A slightly curved sword of Ranesheni origin, designed for cleaving bone and flesh alike to inflict punishment. A representation of the true nature of the blade: violence, combat, and \
+	war. To draw it is to act in the name of the Justicar, if one can convince themselves of that."
+	icon = 'icons/obj/items/donor_weapons_64.dmi'
+	icon_state = "lago_zestycleaver"
+	sheathe_icon = "lago_zestycleaver"
+	bigboy = TRUE
+
+/obj/item/rogueweapon/example/lagomorphica_traitresse
+	name = "Traitresse"
+	desc = "A large, singular piece of metal sharpened to a killing edge and embedded within a handle of wood. There is no representation or nature to this - it does not try to deceive, or pretend it \
+	is something it is not. To draw it is to act in the name of oneself, and to finally accept glorious purpose."
+	icon = 'icons/obj/items/donor_weapons_64.dmi'
+	icon_state = "lago_buriedpolearmwrapalt"
+	bigboy = TRUE
+
+/obj/item/rogueweapon/example/stalkerino_drowsword
+	name = "skikudic sword"
+	desc = "A rare combination of appearance and functionality, rare for the Drow that is. A wise matriarch shares the view of the past, one can't retain their nobility without a sword. As gilded and \
+	threatening it may be, it won't make your ears longer."
+	icon = 'icons/obj/items/donor_weapons_64.dmi'
+	icon_state = "stalkerino_drowsword"
+	sheathe_icon = "stalkerino_drowsword"
+	bigboy = TRUE
+	smeltresult = /obj/item/ingot/drow
+
+/obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/donator_stalkerino
+	name = "skikuldic crossbow"
+	desc = "A stripped down, yet metallic crossbow specifically made for the small engagement ranges of the Underdark and caverns. A practical Lady protects their image by never showing themselves - after \
+	all, your image is something to hide deep under a cave."
+	icon = 'icons/obj/items/donor_weapons.dmi'
+	icon_state = "stalkerino_crossbowalt0"
+	item_state = "stalkerino_crossbowalt"
+	smeltresult = /obj/item/ingot/drow
+
+/obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/slurbow/donator_stalkerino
+	name = "skikuldic slurbow"
+	desc = "A stripped down, yet metallic slurbow specifically made for the small engagement ranges of the Underdark and caverns. A practical Lady protects their image by never showing themselves - after \
+	all, your image is something to hide deep under a cave."
+	icon = 'icons/obj/items/donor_weapons.dmi'
+	icon_state = "stalkerino_crossbowalt0"
+	item_state = "stalkerino_crossbowalt"
+	smeltresult = /obj/item/ingot/drow
+
+/obj/item/clothing/head/roguetown/helmet/bascinet/pigface/donator_stalkerino
+	name = "skikudic savoyard"
+	desc = "A helmet forged in the great Underdark, no doubt a Duergar had a hand in making this. The material has started to lose its color under Astrata's gaze, yet one feature stands above all - a combination \
+	of a visor and gold that inspires happiness, or tries to. Lighten up, will you?"
+	icon_state = "stalkerino_smilehelm"
+	item_state = "stalkerino_smilehelm"
+	icon = 'icons/clothing/donor_clothes.dmi'
+	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
+	smeltresult = /obj/item/ingot/drow
+
+// Truill
 /obj/item/rogueweapon/sword/long/oldpsysword/donator_truill
 	name = "beflowered longsword"
 	desc = "A longsword belonging to the Order of Saint Eora, wrapped in thorny vines that prickle the hand-that-grasps. Rosas, calendulas, and \
@@ -3349,7 +3757,7 @@ As Excaliber."
 	to_chat(user, span_warning ("The thorns prick me."))
 	user.adjustBruteLoss(1)
 
-//RhynnRhynn
+// RhynnRhynn
 /obj/item/rogueweapon/woodstaff/implement/greater/blacksteel/donator_rhynn
 	base_implement_name = "celestial staff"
 	name = "celestial staff"
@@ -3451,7 +3859,7 @@ As Excaliber."
 			pic.color = get_detail_color()
 		add_overlay(pic)
 
-//Lamprey
+// Lamprey
 /obj/item/clothing/head/roguetown/helmet/heavy/aventail/donator_lamprey
 	name = "stechhelm"
 	desc = "The froggemund's battle-ready brother from another mother, offering excellent protection at the cost of less-than-excellent visibility."
@@ -3469,7 +3877,7 @@ As Excaliber."
 	flags_inv = HIDEEARS|HIDEFACE|HIDEHAIR|HIDESNOUT
 	icon_state = "lamprey_istechhelm"
 
-//Squidqueen
+// SquidQueen
 /obj/item/clothing/suit/roguetown/armor/longcoat/donator_squidqueen_alt
 	name = "frayed longcoat"
 	desc = "A longcoat that has been languishing without proper care for longer than you'd dare to \
@@ -3532,7 +3940,7 @@ As Excaliber."
 	color = null
 	custom_design = TRUE
 
-//Hellpossum
+// Hellpossum
 /obj/item/clothing/suit/roguetown/armor/plate/cuirass/fluted/apostle
 	name = "apostolic cuirass"
 	desc = "The one whom repents, whom has faith. </br> They whom remain unshaken, by the darkness of the world. </br> \
@@ -3876,7 +4284,7 @@ As Excaliber."
 			pic.color = get_detail_color()
 		add_overlay(pic)
 
-// ROSYSATURNIIDAE
+// RosySaturnidae
 /obj/item/clothing/mask/rogue/facemask/steel/maille/birdmask
 	name = "beaked mask"
 	desc = "A plated steel mask made to resemble a bird's beak.<br>\
@@ -3903,7 +4311,6 @@ As Excaliber."
 	detail_color = CLOTHING_GOLD
 	altdetail_color = CLOTHING_GOLD
 
-//ROSYSATURNIIDAE
 /obj/item/clothing/neck/roguetown/psicross/eora/rosecollar
 	name = "rosestone clasped collar"
 	desc = "A simple rigid collar fashioned out of rosestone.</br>\
@@ -3913,9 +4320,9 @@ As Excaliber."
 	icon_state = "rosecollar"
 
 /obj/item/clothing/neck/roguetown/psicross/eora/rosecollar/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ODD, HERESYDESC_AASIMAR_BINDING)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ODD, HERESYDESC_AASIMAR_BINDING))
 
-// NOIRE + CO.
+// Noire
 /obj/item/clothing/cloak/furcloak/woodland
 	name = "woodland mantle"
 	desc = "A flowing cloak that can be worn tighter or looser as the wearer deems fit. More than suitable for protection from the \
@@ -4155,231 +4562,6 @@ As Excaliber."
 /obj/item/clothing/suit/roguetown/armor/plate/cuirass/fluted/woodland/plackart
 	item_state = "woodwalkerbrigp"
 	icon_state = "woodwalkerbrigp"
-
-/obj/item/clothing/suit/roguetown/armor/gambeson/donator_arming
-	name = "jacketed gambeson"
-	icon_state = "darming"
-	item_state = "darming"
-	icon = 'icons/clothing/donor_clothes.dmi'
-	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
-	sleeved = 'icons/clothing/onmob/donor_sleeves_armor.dmi'
-
-/obj/item/clothing/suit/roguetown/armor/gambeson/donator_arming/attack_right(mob/user)
-	if(!shiftable)
-		return
-	if(shifted)
-		if(alert(user, "Would you like to wear your jacketed gambeson normally? This restores the new greyscaled style.",, "Yes", "No") != "No")
-			icon_state = "darming"
-			color = "#976E6B"
-			update_icon()
-			shifted = FALSE
-			if(user)
-				if(ishuman(user))
-					var/mob/living/carbon/H = user
-					H.update_inv_shirt()
-					H.update_inv_armor()
-			return
-	else
-		if(alert(user, "Would you like to wear your jacketed gambeson traditionally? This restores the original coloration.",, "Yes", "No") != "No")
-			icon_state = "darmingold"
-			color = null
-			update_icon()
-			shifted = TRUE
-			if(user)
-				if(ishuman(user))
-					var/mob/living/carbon/H = user
-					H.update_inv_shirt()
-					H.update_inv_armor()
-			return
-
-/obj/item/clothing/suit/roguetown/armor/gambeson/heavy/donator_arming
-	name = "heavy jacketed gambeson"
-	icon_state = "darming"
-	item_state = "darming"
-	icon = 'icons/clothing/donor_clothes.dmi'
-	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
-	sleeved = 'icons/clothing/onmob/donor_sleeves_armor.dmi'
-
-/obj/item/clothing/suit/roguetown/armor/gambeson/heavy/donator_arming/attack_right(mob/user)
-	if(!shiftable)
-		return
-	if(shifted)
-		if(alert(user, "Would you like to wear your heavy jacketed gambeson normally? This restores the new greyscaled style.",, "Yes", "No") != "No")
-			icon_state = "darming"
-			color = "#976E6B"
-			update_icon()
-			shifted = FALSE
-			if(user)
-				if(ishuman(user))
-					var/mob/living/carbon/H = user
-					H.update_inv_shirt()
-					H.update_inv_armor()
-			return
-	else
-		if(alert(user, "Would you like to wear your heavy jacketed gambeson traditionally? This restores the original coloration.",, "Yes", "No") != "No")
-			icon_state = "darmingold"
-			color = null
-			update_icon()
-			shifted = TRUE
-			if(user)
-				if(ishuman(user))
-					var/mob/living/carbon/H = user
-					H.update_inv_shirt()
-					H.update_inv_armor()
-			return
-
-/obj/item/clothing/suit/roguetown/armor/gambeson/light/donator_arming
-	name = "light jacketed gambeson"
-	icon_state = "darming"
-	item_state = "darming"
-	icon = 'icons/clothing/donor_clothes.dmi'
-	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
-	sleeved = 'icons/clothing/onmob/donor_sleeves_armor.dmi'
-
-/obj/item/clothing/suit/roguetown/armor/gambeson/donator_jacket
-	name = "jacketed gambeson"
-	icon_state = "djacket"
-	item_state = "djacket"
-	icon = 'icons/clothing/donor_clothes.dmi'
-	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
-	sleeved = 'icons/clothing/onmob/donor_sleeves_armor.dmi'
-
-/obj/item/clothing/suit/roguetown/armor/gambeson/donator_jacket/attack_right(mob/user)
-	if(!shiftable)
-		return
-	if(shifted)
-		if(alert(user, "Would you like to wear your jacketed gambeson normally? This restores the new greyscaled style.",, "Yes", "No") != "No")
-			icon_state = "djacket"
-			color = "#976E6B"
-			update_icon()
-			shifted = FALSE
-			if(user)
-				if(ishuman(user))
-					var/mob/living/carbon/H = user
-					H.update_inv_shirt()
-					H.update_inv_armor()
-			return
-	else
-		if(alert(user, "Would you like to wear your jacketed gambeson traditionally? This restores the original coloration.",, "Yes", "No") != "No")
-			icon_state = "djacketold"
-			color = null
-			update_icon()
-			shifted = TRUE
-			if(user)
-				if(ishuman(user))
-					var/mob/living/carbon/H = user
-					H.update_inv_shirt()
-					H.update_inv_armor()
-			return
-
-/obj/item/clothing/suit/roguetown/armor/gambeson/heavy/donator_jacket
-	name = "heavy jacketed gambeson"
-	icon_state = "djacket"
-	item_state = "djacket"
-	icon = 'icons/clothing/donor_clothes.dmi'
-	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
-	sleeved = 'icons/clothing/onmob/donor_sleeves_armor.dmi'
-
-/obj/item/clothing/suit/roguetown/armor/gambeson/heavy/donator_jacket/attack_right(mob/user)
-	if(!shiftable)
-		return
-	if(shifted)
-		if(alert(user, "Would you like to wear your heavy jacketed gambeson normally? This restores the new greyscaled style.",, "Yes", "No") != "No")
-			icon_state = "djacket"
-			color = "#976E6B"
-			update_icon()
-			shifted = FALSE
-			if(user)
-				if(ishuman(user))
-					var/mob/living/carbon/H = user
-					H.update_inv_shirt()
-					H.update_inv_armor()
-			return
-	else
-		if(alert(user, "Would you like to wear your heavy jacketed gambeson traditionally? This restores the original coloration.",, "Yes", "No") != "No")
-			icon_state = "djacketold"
-			color = null
-			update_icon()
-			shifted = TRUE
-			if(user)
-				if(ishuman(user))
-					var/mob/living/carbon/H = user
-					H.update_inv_shirt()
-					H.update_inv_armor()
-			return
-
-/obj/item/clothing/suit/roguetown/armor/gambeson/light/donator_jacket
-	name = "light jacketed gambeson"
-	icon_state = "djacket"
-	item_state = "djacket"
-	icon = 'icons/clothing/donor_clothes.dmi'
-	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
-	sleeved = 'icons/clothing/onmob/donor_sleeves_armor.dmi'
-
-// LAGOMORPHICA + STALKERINO
-/obj/item/rogueweapon/example/lagomorphica_obligatoire
-	name = "Obligatoire"
-	desc = "A refined, narrower sword of correction and punishment, a representation of the original symbolism of the blade: authority, judgement, and \
-	divine sanction. To draw it is to act in the name of the Sun-Tyrants order itself, and to know that you are just."
-	icon = 'icons/obj/items/donor_weapons_64.dmi'
-	icon_state = "lago_zestysword"
-	sheathe_icon = "lago_zestysword"
-	bigboy = TRUE
-
-/obj/item/rogueweapon/example/lagomorphica_delirante
-	name = "Delirante"
-	desc = "A slightly curved sword of Ranesheni origin, designed for cleaving bone and flesh alike to inflict punishment. A representation of the true nature of the blade: violence, combat, and \
-	war. To draw it is to act in the name of the Justicar, if one can convince themselves of that."
-	icon = 'icons/obj/items/donor_weapons_64.dmi'
-	icon_state = "lago_zestycleaver"
-	sheathe_icon = "lago_zestycleaver"
-	bigboy = TRUE
-
-/obj/item/rogueweapon/example/lagomorphica_traitresse
-	name = "Traitresse"
-	desc = "A large, singular piece of metal sharpened to a killing edge and embedded within a handle of wood. There is no representation or nature to this - it does not try to deceive, or pretend it \
-	is something it is not. To draw it is to act in the name of oneself, and to finally accept glorious purpose."
-	icon = 'icons/obj/items/donor_weapons_64.dmi'
-	icon_state = "lago_buriedpolearmwrapalt"
-	bigboy = TRUE
-
-/obj/item/rogueweapon/example/stalkerino_drowsword
-	name = "skikudic sword"
-	desc = "A rare combination of appearance and functionality, rare for the Drow that is. A wise matriarch shares the view of the past, one can't retain their nobility without a sword. As gilded and \
-	threatening it may be, it won't make your ears longer."
-	icon = 'icons/obj/items/donor_weapons_64.dmi'
-	icon_state = "stalkerino_drowsword"
-	sheathe_icon = "stalkerino_drowsword"
-	bigboy = TRUE
-	smeltresult = /obj/item/ingot/drow
-
-/obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/donator_stalkerino
-	name = "skikuldic crossbow"
-	desc = "A stripped down, yet metallic crossbow specifically made for the small engagement ranges of the Underdark and caverns. A practical Lady protects their image by never showing themselves - after \
-	all, your image is something to hide deep under a cave."
-	icon = 'icons/obj/items/donor_weapons.dmi'
-	icon_state = "stalkerino_crossbowalt0"
-	item_state = "stalkerino_crossbowalt"
-	smeltresult = /obj/item/ingot/drow
-
-/obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/slurbow/donator_stalkerino
-	name = "skikuldic slurbow"
-	desc = "A stripped down, yet metallic slurbow specifically made for the small engagement ranges of the Underdark and caverns. A practical Lady protects their image by never showing themselves - after \
-	all, your image is something to hide deep under a cave."
-	icon = 'icons/obj/items/donor_weapons.dmi'
-	icon_state = "stalkerino_crossbowalt0"
-	item_state = "stalkerino_crossbowalt"
-	smeltresult = /obj/item/ingot/drow
-
-/obj/item/clothing/head/roguetown/helmet/bascinet/pigface/donator_stalkerino
-	name = "skikudic savoyard"
-	desc = "A helmet forged in the great Underdark, no doubt a Duergar had a hand in making this. The material has started to lose its color under Astrata's gaze, yet one feature stands above all - a combination \
-	of a visor and gold that inspires happiness, or tries to. Lighten up, will you?"
-	icon_state = "stalkerino_smilehelm"
-	item_state = "stalkerino_smilehelm"
-	icon = 'icons/clothing/donor_clothes.dmi'
-	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
-	smeltresult = /obj/item/ingot/drow
 
 // FlyBrokenWings
 /obj/item/rogueweapon/mace/donator_flybrokenwings_parasol
@@ -4673,7 +4855,7 @@ As Excaliber."
 	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
 	sleeved = 'icons/clothing/onmob/donor_sleeves_armor.dmi'
 
-//TrueTerrydactyl
+// TrueTerrydactyl
 /obj/item/undies/bikini/shibari
 	name = "shibari ropes"
 	desc = "Strange smallclothes from stranger lands, consisting of a thin silk ropes that's decoratively wound across the body's more immodest points."
@@ -4718,7 +4900,7 @@ As Excaliber."
 /obj/item/rogueweapon/sword/rapier/terrydactyl_fatalis/get_examine_highlight_status()
 	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_VERYODD, "It whispers a terrible promise: that once it is drawn, a death will follow, whether a victim's or its bearer's"))
 
-//Guidesa
+// Guidesa
 /obj/item/rogueweapon/shield/buckler/guidesa_bonebuckler
 	name = "bone buckler"
 	desc = "A buckler adorned with an intricate arrangement of bones."
@@ -4746,31 +4928,9 @@ As Excaliber."
 	detail_color = CLOTHING_GOLD
 	altdetail_color = CLOTHING_GOLD
 
-/obj/item/clothing/cloak/templar/ravoxcleric/koruu
-	name = "Sefirot's Cloak"
-	desc = "A tattered red tabard dyed in the bold colors of Ravox. Its striking crimson fabric stands out on the front lines, signaling unyielding judgment. For a thousand yils, our ancestors have defied the darkness. May their descendants defy the darkness for a thousand more."
-	armor = ARMOR_CLOTHING
-
-/obj/item/clothing/head/roguetown/helmet/heavy/ravoxhelm/cleric/koruu
-	name = "Gebura"
-	desc = "Adorned with powerful ox horns and a seamless blindfold, this helm embodies the steadfast resolve of Ravox. Blind, is our justice. Ever-defying, is our tenacity."
-	icon_state = "ravoxclerichelmet"
-	item_state = "ravoxclerichelmet"
-
-/obj/item/clothing/cloak/templar/astratancleric/koruu
-	name = "Cloak of the Order of the Sun"
-	desc = "A golden-colored cloak with frayed edges, bearing the radiant hues of Astrata. It marks the wearer as a beacon of light amidst the chaos of battle."
-	armor = ARMOR_CLOTHING
-
-/obj/item/clothing/head/roguetown/helmet/heavy/astratahelm/cleric/koruu
-	name = "Lux In Tenebris"
-	desc = "Topped with a magnificent plume, this helmet turns the wearer into a walking beacon of Astrata's wrath. Designed to cut a striking silhouette, it strikes terror into the hearts of nonbelievers from afar."
-	icon_state = "astrataclerichelm"
-	item_state = "astrataclerichelm"
-
-// REZATHEDWARF
+// RezaTheDwarf
 /obj/item/clothing/cloak/half/donator_rezathedwarf
-	name = "Noah's Glimmering Cloak"
+	name = "Noah's glimmering cloak"
 	desc = "Cloak from the infamous Redcloaks, said to have dyed their cloaks in the blood of their first kills. Even now, it pulses \
 	and brightens with magical energy of wild color, perhaps of the dead souls that are rumored to be within it. If the old stories \
 	are true, anyone who wears this is sure to go insane."
@@ -4834,34 +4994,13 @@ As Excaliber."
 		add_overlay(pic2)
 
 /obj/item/rogueweapon/sword/sabre/donator_rezathedwarf
-	name = "The Enclave Blade"
+	name = "the Enclave Blade"
 	desc = "A decorated saber of gold and steel, with added gems to show wealth and majesty, heavily reinforced with blacksteel to \
 	keep its integrity and stopping power. Looted from the last living noble of an Astratan-blessed family. Taken after dueling the \
 	founder of the house in his days as a slave. On its handle reads, originally read, \"The Chosen Have Nothing to Fear,\" but a new \
 	line was added across the other side of the handle. \"Except the Conqueror.\""
 	icon_state = "rezasword"
 	icon = 'icons/obj/items/donor_weapons.dmi'
-
-// LIMETEASE
-/obj/item/rogueweapon/sword/sabre/donator_limetease
-	name = "Malevolent Sabre"
-	desc = "A sinister-looking sabre with a deep malevolent aura. Its blade seems to pulse with an otherworldly energy only a god could imbue."
-	icon_state = "limesaber"
-	icon = 'icons/obj/items/donor_weapons.dmi'
-
-// LIMETEASE
-/obj/item/rogue/instrument/guitar/rosa_silveredguitar
-	name = "Silvered Rosa Guitar"
-	desc = "A guitar adorned with rosas, silvered strings, and a mauve body, crafted by the finest luthiers of Rosawood. Its sound resonates with a clarity that can soothe even the most troubled soul."
-	icon = 'icons/obj/items/donor_music.dmi'
-	icon_state = "rosa_silveredguitar"
-
-// LIMETEASE
-/obj/item/rogue/instrument/guitar/silveredguitar
-	name = "Silvered Guitar"
-	desc = "A guitar adorned with silvered strings and a mauve body, crafted by the finest luthiers of Rosawood. Its sound resonates with a clarity that can soothe even the most troubled soul."
-	icon = 'icons/obj/items/donor_music.dmi'
-	icon_state = "silveredguitar"
 
 // Mystogen
 /obj/item/clothing/mask/rogue/facemask/goldmask/radiant
@@ -4873,101 +5012,16 @@ As Excaliber."
 	icon = 'icons/clothing/donor_clothes.dmi'
 	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
 
-// CYNTHIA
-/obj/item/rogueweapon/example/forgefiend_wrench
-	name = "forgefiend wrench"
-	desc = "Created through means of alloying known only to some families of the Hammerholdian Guild of Craft, the Sun-Scorched Brass of this massive tool seems to resonate vacantly with the user - loosening and tightening with ease, when the going gets tough.<br><i>Now, in a fancy-red handlebar, for the added price of custom fitting!</i>"
-	icon_state = "cynthiawrench"
-	icon = 'icons/obj/items/donor_weapons_64.dmi'
-	inhand_x_dimension = 64
-	inhand_y_dimension = 64
-	bigboy = TRUE
-
-// LIMETEASE
-/obj/item/rogueweapon/sword/long/ap/yoshi_estoc
-	name = "Dénouement"
-	desc = "A peculiar take on the more traditional Azurian estoc, fastened to it's crossguard are two small bells and held in place by purple and green tassles.  It's blade is wrapped in cloth, a more personalised addition by the wielder rather than the smith. The bells jingle with every graceful chassé the wielder performs in the dance of lyfe and death.          The curtain call is nigh but the show must go on! Dance for the Gods! Make thy foe bleed and roll the die, their tyme is nigh."
-	icon_state = "yoshi_estoc"
-	icon = 'icons/obj/items/donor_weapons_64.dmi'
-
-// LIMETEASE
-/obj/item/clothing/cloak/tabard/limeastratatabard
-	name = "Astratan Tabard"
-	desc = "A unique tabard adorned with the golden markings of the sun monarch, the wearers of this tabard are often."
-	icon_state = "limeastratatabard"
+/obj/item/clothing/mask/rogue/lordmask/naledi/radiant
+	name = "radiant gold mask"
+	desc = "A ceremonial mask that mimics Astrata's solar might. Relics like these were once commonplace across the Holy See's plains, as \
+	garments to be worn by village-acolytes during the summer solstice's many festivals. Nowadaes, they're a rare sight to see - at least, \
+	beyond the hands of wandering zealots and priests."
+	icon_state = "radiantgoldmask"
 	icon = 'icons/clothing/donor_clothes.dmi'
 	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
 
-// LIMETEASE
-/obj/item/clothing/cloak/tabard/limetabard
-	name = "Leathery Tabard"
-	desc = "A warm tabard that's snatched at the waist, inside that leathery coffin is ."
-	icon_state = "limetabard"
-	icon = 'icons/clothing/donor_clothes.dmi'
-	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
-
-// LIMETEASE
-/obj/item/clothing/head/roguetown/helmet/heavy/astratahelm/limeastratahelm
-	name = "The True Astratan Helmet"
-	desc = "An ornate steel cap, adorned with a firey sun crown. Optionally worn with a coif, this fashionable statement of faith is usually given to astratans who give their nobility up in the sake of faith."
-	item_state = "limeastratahelm"
-	icon_state = "limeastratahelm"
-	icon = 'icons/clothing/donor_clothes.dmi'
-	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
-	adjustable = CAN_CADJUST
-
-/obj/item/clothing/head/roguetown/helmet/heavy/astratahelm/limeastratahelm/ComponentInitialize()
-	..()
-	AddComponent(/datum/component/adjustable_clothing, \
-		(HEAD|EARS|HAIR), \
-		(HIDEEARS|HIDEHAIR),\
-		null, \
-		'sound/items/visor.ogg', \
-		null, \
-		UPD_HEAD)
-
-// LIMETEASE
-/obj/item/clothing/cloak/poncho/guidress
-	name = "Kazengun Silken Lounge Jacket"
-	desc = "A fine silken jacket from the shores of Kazegun, although calling this garment a jacket is a stretch. Typically worn by courtesans or those of ill-repute. The long sleaves give an air of elegance while the low-cut in front bring the viewer's eyes to the wearer's more delicate 'assets'."
-	icon_state = "guidress"
-	icon = 'icons/clothing/donor_clothes.dmi'
-	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
-
-/obj/item/clothing/cloak/poncho/guidress/equipped(mob/user, slot)
-	. = ..()
-	if(ishuman(user))
-		var/mob/living/carbon/human/H = user
-		var/obj/item/organ/breasts/B = H.getorganslot(ORGAN_SLOT_BREASTS)
-
-		if(B && B.breast_size == 3)
-			flags_inv &= ~HIDEBOOB
-			boobed = TRUE
-			boobed_detail = TRUE
-		else
-			flags_inv |= HIDEBOOB
-			boobed = FALSE
-			boobed_detail = FALSE
-
-		H.update_inv_wear_suit()
-
-// LIMETEASE
-/obj/item/storage/belt/rogue/leather/ulqbelt
-	name = "Belt of the Potionkeeper"
-	desc = "Gronnic leather adorned with a golden volf-esque symbol, this belt carries heavy sloshing potions that radiate a terrible feeling."
-	icon_state = "ulqbelt"
-	icon = 'icons/clothing/donor_clothes.dmi'
-	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
-
-// LIMETEASE
-/obj/item/storage/belt/rogue/leather/ulqsusbelt
-	name = "Messy Belt of the Potionkeeper"
-	desc = "Gronnic leather adorned with a golden volf-esque symbol, this belt carries heavy sloshing waste that exudes a freeky feeling."
-	icon_state = "ulqsusbelt"
-	icon = 'icons/clothing/donor_clothes.dmi'
-	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
-
-// Solar Dominion Cestus
+// Shaseng
 /obj/item/clothing/gloves/roguetown/knuckles/dominion_cestus
 	name = "Dominion cestus"
 	desc = "A sun-elven treasure, likely seized amid the rebellions in Raneshen. Intricately carved from dark onyxa and imbued with the strength of steel through arcyne craft."
@@ -5162,7 +5216,7 @@ As Excaliber."
 	AddComponent(/datum/component/dominion_cestus_cycle)
 
 /obj/item/clothing/mask/rogue/facemask/steel/confessor/mrsaxyman
-	name = "prototype strange mask"
+	name = "prototypical strange mask"
 	desc = "It doesn’t seem to serve it’s purpose well anymore, Aeon’s grip slowly fraying it’s structure. The inside of it is filled with scripture in an older, defunct Otavais tongue. Sometimes, it wheezes on its own, lending credence to the whispers of heresy surrounding its invention. Wearing it, you taste copper whenever you draw breath."
 	armor = null
 	smeltresult = null
@@ -5265,12 +5319,17 @@ As Excaliber."
 	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
 	icon_state = "lunarmuzzle"
 	item_state = "lunarmuzzle"
+	adjustable = CAN_CADJUST
+	toggle_icon_state = TRUE
 	resistance_flags = FIRE_PROOF
 	flags_inv = HIDEFACE|HIDESNOUT
 	body_parts_covered = FACE
 	block2add = FOV_DEFAULT
 	slot_flags = ITEM_SLOT_MASK|ITEM_SLOT_HEAD|ITEM_SLOT_MOUTH
 	experimental_onhip = TRUE
+
+/obj/item/clothing/mask/rogue/lunarmuzzle/ComponentInitialize()
+	AddComponent(/datum/component/adjustable_clothing, NECK, null, null, 'sound/foley/equip/rummaging-03.ogg', null, (UPD_HEAD|UPD_MASK))	//Standard mask
 
 /obj/item/clothing/mask/cigarette/pipe/donator_eastern
 	name = "ornate eastern pipe"
@@ -5303,8 +5362,7 @@ As Excaliber."
 	for(var/obj/item/clothing/mask/cigarette/rollie/R in contents)
 		. += mutable_appearance(icon, "zigbox_[istype(R, /obj/item/clothing/mask/cigarette/rollie/blunt) ? "blunt" : "zig"][++slot]")
 
-//Tamaya
-
+// Tamaya
 /obj/item/clothing/cloak/forgefiend
 	name = "robe of the metalworker's convent"
 	desc = "Burdensome robes, blossoming at the shoulders as a capelet and casting downwards as a slit-dress. <br>\
@@ -5333,3 +5391,158 @@ As Excaliber."
 	flags_inv = HIDEEARS|HIDEHAIR|HIDEFACIALHAIR
 	block2add = null
 	color = null
+
+/obj/item/rogueweapon/example/forgefiend_wrench
+	name = "forgefiend wrench"
+	desc = "Created through means of alloying known only to some families of the Hammerholdian Guild of Craft, the Sun-Scorched Brass of this massive tool seems to resonate vacantly with the user - loosening and tightening with ease, when the going gets tough.<br><i>Now, in a fancy-red handlebar, for the added price of custom fitting!</i>"
+	icon_state = "cynthiawrench"
+	icon = 'icons/obj/items/donor_weapons_64.dmi'
+	inhand_x_dimension = 64
+	inhand_y_dimension = 64
+	bigboy = TRUE
+
+// No_Originality
+/obj/item/clothing/cloak/raincloak/leaf
+	name = "leafed shroud"
+	desc = "A shoulderable tapestry of leaves, branches and mud."
+	icon_state = "leaf_cloak_spring" // Meant to be the unseen base. Original sprite's used with permission from the original owner, ZoeTheOrc.
+	item_state = "leaf_cloak_spring" // A little rough, but the eventual idea (if possible) is to make this automatically change
+	icon = 'icons/clothing/donor_clothes.dmi'
+	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
+	boobed = FALSE
+	sleeved = 'icons/clothing/onmob/donor_sleeves_armor.dmi'
+	sleevetype = "leaf_cloak_spring"
+	hoodtype = /obj/item/clothing/head/hooded/rainhood/leaf
+	var/leaf_season = FLORA_SEASON_SPRING
+	var/has_leaf_overlay = TRUE
+
+/obj/item/clothing/cloak/raincloak/leaf/proc/apply_flora_season(season)
+	if(!has_leaf_overlay)
+		return
+	update_icon()
+
+/obj/item/clothing/cloak/raincloak/leaf/proc/register_seasonal_flora(mapload)
+	GLOB.seasonal_flora_objs |= src
+	if(!mapload)
+		apply_flora_season(SSseason.get_target_flora_season())
+
+/obj/item/clothing/cloak/raincloak/leaf/proc/refresh_leaf_icon()
+	icon_state = "leaf_cloak_[leaf_season]"
+	sleevetype = "leaf_cloak_[leaf_season]"
+	update_icon()
+
+/obj/item/clothing/cloak/raincloak/leaf/apply_flora_season(season)
+	if(leaf_season == season)
+		return
+	leaf_season = season
+	refresh_leaf_icon()
+
+/obj/item/clothing/cloak/raincloak/leaf/Initialize(mapload)
+	. = ..()
+	refresh_leaf_icon()
+	register_seasonal_flora(mapload)
+
+/obj/item/clothing/cloak/raincloak/leaf/summer
+	leaf_season = FLORA_SEASON_SUMMER
+
+/obj/item/clothing/cloak/raincloak/leaf/fall
+	leaf_season = FLORA_SEASON_FALL
+
+/obj/item/clothing/cloak/raincloak/leaf/winter
+	leaf_season = FLORA_SEASON_WINTER
+
+/obj/item/clothing/head/hooded/rainhood/leaf
+	name = "leafed hood"
+	desc = "Halt the heart, steady the stance. Pray they don't notice you, yet."
+	icon_state = "leaf_hood_spring"
+	item_state = "leaf_hood_spring"
+	slot_flags = ITEM_SLOT_HEAD
+	dynamic_hair_suffix = ""
+	edelay_type = 1
+	body_parts_covered = HEAD
+	flags_inv = HIDEEARS|HIDEFACE|HIDEHAIR|HIDEFACIALHAIR|HIDETAIL
+	block2add = FOV_BEHIND
+	icon = 'icons/clothing/donor_clothes.dmi'
+	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
+	var/leaf_season = FLORA_SEASON_SPRING
+	var/has_leaf_overlay = TRUE
+
+/obj/item/clothing/head/hooded/rainhood/leaf/proc/apply_flora_season(season)
+	if(!has_leaf_overlay)
+		return
+	update_icon()
+
+/obj/item/clothing/head/hooded/rainhood/leaf/proc/register_seasonal_flora(mapload)
+	GLOB.seasonal_flora_objs |= src
+	if(!mapload)
+		apply_flora_season(SSseason.get_target_flora_season())
+
+/obj/item/clothing/head/hooded/rainhood/leaf/proc/refresh_leaf_icon()
+	icon_state = "leaf_hood_[leaf_season]"
+	update_icon()
+
+/obj/item/clothing/head/hooded/rainhood/leaf/apply_flora_season(season)
+	if(leaf_season == season)
+		return
+	leaf_season = season
+	refresh_leaf_icon()
+
+/obj/item/clothing/head/hooded/rainhood/leaf/Initialize(mapload)
+	. = ..()
+	refresh_leaf_icon()
+	register_seasonal_flora(mapload)
+
+/obj/item/clothing/head/hooded/rainhood/leaf/summer
+	leaf_season = FLORA_SEASON_SUMMER
+
+/obj/item/clothing/head/hooded/rainhood/leaf/fall
+	leaf_season = FLORA_SEASON_FALL
+
+/obj/item/clothing/head/hooded/rainhood/leaf/winter
+	leaf_season = FLORA_SEASON_WINTER
+
+/obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/heavy/decorated
+	name = "decorated siegebow"
+	desc = "A masterworked ballista that's been assembled with unmatched care, designed to accomodate the Naledian philosophy of 'celestial velocity'."
+	icon = 'icons/obj/items/donor_weapons.dmi'
+	icon_state = "norgi_siegebow0"
+	item_state = "norgi_siegebow"
+	hasloadedsprite = TRUE
+
+/obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/decorated
+	name = "decorated crossbow"
+	desc = "A masterworked crossbow that's been assembled with unmatched care, designed to accomodate the Naledian philosophy of 'celestial velocity'."
+	icon = 'icons/obj/items/donor_weapons.dmi'
+	icon_state = "norgi_crossbow0"
+	item_state = "norgi_crossbow"
+	hasloadedsprite = TRUE
+
+/obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/slurbow/decorated
+	name = "decorated slurbow"
+	desc = "A masterworked slurbow that's been assembled with unmatched care, designed to accomodate the Naledian philosophy of 'celestial velocity'."
+	icon = 'icons/obj/items/donor_weapons.dmi'
+	icon_state = "norgi_slurbow0"
+	item_state = "norgi_slurbow"
+
+/obj/item/clothing/head/roguetown/helmet/sallet/visored/donator_norgi_burgeonet
+	name = "visored burgeonet"
+	desc = "A vow of steel, made to never break."
+	icon_state = "visoredburgeonet"
+	item_state = "visoredburgeonet"
+	icon = 'icons/clothing/donor_clothes.dmi'
+	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
+	anvilrepair = /datum/skill/craft/armorsmithing
+
+/obj/item/clothing/head/roguetown/helmet/sallet/visored/donator_norgi_burgeonet/dec
+	name = "decorated burgeonet"
+	icon_state = "visoredburgeonetdec"
+	item_state = "visoredburgeonetdec"
+	anvilrepair = /datum/skill/craft/armorsmithing
+
+// Grasshand
+/obj/item/rogueweapon/example/goblinstaff
+	name = "goblin warstaff"
+	desc = "Hewn from a heartwood branch and topped with the skull of a giant zaw, this warstaff bares all the hallmarks \
+	of craftmanship from those who tread within the Terrorbog."
+	icon_state = "grasshand_gobstaff"
+	icon = 'icons/obj/items/donor_weapons_64.dmi'

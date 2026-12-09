@@ -55,7 +55,7 @@
 	loadouts = list(
 		/datum/npc_loadout/kit/psy_vault_guard_magemonk_flavor,
 		/datum/npc_loadout/kit/psytomb_mage_lesser,
-		/datum/npc_loadout/armor/medium/psy_vault_mage, //squishier if you limb-aim - naledi themed
+		/datum/npc_loadout/armor/medium/psy_vault_mage, //squishier if you limb-aim
 	)
 	ai_controller = /datum/ai_controller/human_npc/caster/melee
 
@@ -127,21 +127,21 @@
 		/datum/magic_aspect/telomancy,
 	)
 	spells = list(/datum/action/cooldown/spell/blink/shadowstep) //unique addition of shadowstep on TOP of their mage skillset
-	r_hand = /obj/item/rogueweapon/woodstaff/implement/grand/naledi
+	r_hand = /obj/item/rogueweapon/woodstaff/implement/grand
 
 /datum/npc_loadout/kit/cryomancer_psymonk
 	magic_aspects = list(
 		/datum/magic_aspect/telomancy,
 	)
 	spells = list(/datum/action/cooldown/spell/blink/shadowstep) //unique addition of shadowstep on TOP of their mage skillset
-	r_hand = /obj/item/rogueweapon/woodstaff/implement/grand/naledi
+	r_hand = /obj/item/rogueweapon/woodstaff/implement/grand
 
 /datum/npc_loadout/kit/fulgurmancer_psymonk
 	magic_aspects = list(
 		/datum/magic_aspect/telomancy,
 	)
 	spells = list(/datum/action/cooldown/spell/blink/shadowstep) //unique addition of shadowstep on TOP of their mage skillset
-	r_hand = /obj/item/rogueweapon/woodstaff/implement/grand/naledi
+	r_hand = /obj/item/rogueweapon/woodstaff/implement/grand
 
 //** FLAVOR **//
 
@@ -177,7 +177,7 @@
 	)
 
 /datum/npc_loadout/kit/psy_vault_guard_caster_flavor
-	belt = /obj/item/storage/belt/rogue/leather/rope/upgraded/dark
+	belt = /obj/item/storage/belt/rogue/leather/sash
 	beltr = list(
 		/obj/item/storage/belt/rogue/pouch/food = 15,
 		/obj/item/storage/belt/rogue/pouch/medicine = 15,
@@ -186,15 +186,12 @@
 		/obj/item/rope/chain = 30,
 		/obj/item/reagent_containers/glass/bottle/alchemical/healthpot = 20,
 	)
-	beltl = /obj/item/clothing/neck/roguetown/psicross/g
-	id = /obj/item/clothing/neck/roguetown/psicross/naledi
-	cloak = list(
-		/obj/item/clothing/cloak/hierophant = 2,
-		/obj/item/clothing/suit/roguetown/shirt/robe/pointfex = 1,
-	)
+	beltl = /obj/item/clothing/neck/roguetown/psicross
+	id = /obj/item/clothing/neck/roguetown/psicross/silver
+	cloak = /obj/item/clothing/cloak/absolutionistrobe/black
 
 /datum/npc_loadout/kit/psy_vault_guard_magemonk_flavor
-	belt = /obj/item/storage/belt/rogue/leather/rope/upgraded/dark
+	belt = /obj/item/storage/belt/rogue/leather/sash
 	beltr = list(
 		/obj/item/storage/belt/rogue/pouch/food = 15,
 		/obj/item/storage/belt/rogue/pouch/medicine = 15,
@@ -206,16 +203,12 @@
 	beltl = list(
 		/obj/item/clothing/neck/roguetown/psicross = 40,
 		/obj/item/book/rogue/bibble/psy = 40,
-		/obj/item/clothing/neck/roguetown/psicross/g = 20,
+		/obj/item/clothing/neck/roguetown/psicross/silver = 20,
 	)
 	id = list(
-		/obj/item/clothing/neck/roguetown/psicross/g = 30,
-		/obj/item/clothing/neck/roguetown/psicross/naledi = 40,
+		/obj/item/clothing/neck/roguetown/psicross/silver = 20,
+		/obj/item/clothing/neck/roguetown/psicross = 50,
 		NPC_NOTHING = 30,
-	)
-	cloak = list(
-		/obj/item/clothing/cloak/tabard/psydontabard/black = 1,
-		NPC_NOTHING = 15,
 	)
 
 //** WEAPONS **//
