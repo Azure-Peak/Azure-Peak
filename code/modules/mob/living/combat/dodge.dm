@@ -265,10 +265,6 @@
 			prob2defend *= 0.25
 			ignore_DE_bonus = TRUE
 
-		if(defender_human && HAS_TRAIT(defender_human, TRAIT_SENTINELOFWITS))
-			var/sentinel = defender_human.calculate_sentinel_bonus()
-			prob2defend += sentinel
-
 		if(attacker_human && HAS_TRAIT(attacker_human, TRAIT_ARMOUR_LIKED))
 			if(HAS_TRAIT(attacker_human, TRAIT_FENCERDEXTERITY))
 				prob2defend -= 10

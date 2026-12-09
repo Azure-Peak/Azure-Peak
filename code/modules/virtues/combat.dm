@@ -197,12 +197,6 @@
 	. = ..()
 	add_verb(recipient, /mob/living/carbon/human/proc/toggle_dual_wielder)
 
-/datum/virtue/combat/sharp
-	name = "Sentinel of Wits"
-	desc = "Whether it's by having an annoying sibling that kept prodding me with a stick, or years of study and observation, I've become adept at both parrying and dodging stronger opponents, by learning their moves and studying them."
-	ui_fa_icon = "user-ninja"
-	added_traits = list(TRAIT_SENTINELOFWITS)
-
 /datum/virtue/combat/combat_aware
 	name = "Combat Aware"
 	desc = "The opponent's flick of their wrist. The sound of maille snapping. The desperate breath as the opponent's stamina wanes. All of this is made more clear to you through intuition or experience."
