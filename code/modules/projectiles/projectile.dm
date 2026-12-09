@@ -157,6 +157,7 @@
 	var/ammo_type
 
 	var/arcshot = FALSE
+	var/zcross_delay = ZCROSS_STRIKE_DELAY
 	// Is this projectile blacklisted from crossing z-level
 	var/cannot_cross_z = 0
 	var/poisontype
@@ -513,10 +514,10 @@
 		finalize_hitscan_and_generate_tracers(FALSE)
 	STOP_PROCESSING(SSprojectiles, src)
 	moveToNullspace()
-	new /obj/effect/temp_visual/telegraph/zcross(landing, hitscan ? null : src, nondirectional_sprite ? 0 : 180)
+	new /obj/effect/temp_visual/telegraph/zcross(landing, hitscan ? null : src, nondirectional_sprite ? 0 : 180, zcross_delay)
 	playsound(landing, "whiz", 100, FALSE)
 	landing.visible_message(span_warning("[src] comes arcing down from above!"))
-	addtimer(CALLBACK(src, PROC_REF(zcross_land), landing), ZCROSS_STRIKE_DELAY)
+	addtimer(CALLBACK(src, PROC_REF(zcross_land), landing), zcross_delay)
 
 /obj/projectile/proc/zcross_land(turf/landing)
 	if(QDELETED(src))
@@ -539,11 +540,11 @@
 		aimed = locate(aimed.x, aimed.y, opening.z)
 		original = aimed
 	moveToNullspace()
-	new /obj/effect/temp_visual/telegraph/zcross(aimed)
-	new /obj/effect/temp_visual/telegraph/zcross(opening, hitscan ? null : src, nondirectional_sprite ? 0 : Angle)
+	new /obj/effect/temp_visual/telegraph/zcross(aimed, null, 0, zcross_delay)
+	new /obj/effect/temp_visual/telegraph/zcross(opening, hitscan ? null : src, nondirectional_sprite ? 0 : Angle, zcross_delay)
 	playsound(opening, "whiz", 100, FALSE)
 	opening.visible_message(span_warning("[src] comes arcing up from below!"))
-	addtimer(CALLBACK(src, PROC_REF(zcross_emerge), opening, angle, direct_target), ZCROSS_STRIKE_DELAY)
+	addtimer(CALLBACK(src, PROC_REF(zcross_emerge), opening, angle, direct_target), zcross_delay)
 	return TRUE
 
 /obj/projectile/proc/zcross_emerge(turf/opening, angle, atom/direct_target)

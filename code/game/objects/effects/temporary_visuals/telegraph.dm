@@ -29,8 +29,8 @@
 /obj/effect/temp_visual/telegraph/zcross
 	duration = ZCROSS_STRIKE_DELAY
 
-/obj/effect/temp_visual/telegraph/zcross/Initialize(mapload, atom/movable/incoming, incoming_angle = 0)
-	. = ..(mapload)
+/obj/effect/temp_visual/telegraph/zcross/Initialize(mapload, atom/movable/incoming, incoming_angle = 0, custom_duration)
+	. = ..(mapload, custom_duration)
 	if(!incoming)
 		return
 	icon_state = "warning_hollow"
