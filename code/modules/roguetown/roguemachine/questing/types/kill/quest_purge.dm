@@ -9,7 +9,8 @@
 	hunt_timeout_text = "<b>The heretic has escaped.</b> The scroll crumbles to ash."
 	quarry_noun = "heretic"
 	target_title = "Purge Bounty Target"
-	heals_hunters = FALSE
+	revive_text = "The power of the Allfather heals your wounds miraculously."
+	stabilise_text = "The power of the Allfather heals your wounds miraculously."
 	blood_marques_npc = PURGE_BLOOD_MARQUES_NPC
 	blood_marques_played = PURGE_BLOOD_MARQUES_PLAYED
 	dust_boss_corpse = TRUE
@@ -39,7 +40,7 @@
 	. += list(list("text" = "It will spawn in heretic NPCs who are powerful and can be possessed by ghost. Their blood is worth [PURGE_BLOOD_MARQUES_NPC] marques if they are not taken over by a ghost, and [PURGE_BLOOD_MARQUES_PLAYED] otherwise."))
 	. += list(list("text" = "Purge contracts do not give mammon rewards, except for a [PURGE_POSTING_COST]m refund if you succeed."))
 	. += list(list("text" = "The selection of heretic you get is random, and currently only a Zizite cult and Graggarite cult is supported as heretic variant."))
-	. += list(list("text" = "Unlike normal Notorious contracts, there's no healing on success or loss."))
+	. += list(list("text" = "Like normal Notorious contract, a moderate heal is applied to all participants whether it is won or lost."))
 	. += list(list("text" = "You are not immune to being escalated on or attacked for any valid reasons when you go out for a Purge contract as members of the Inquisition."))
 	. += list(list("text" = "PVE Only mode do not offer the heretics to ghost, but still expect a proper challenge from the NPCs."))
 	. += fleeing_explanation()

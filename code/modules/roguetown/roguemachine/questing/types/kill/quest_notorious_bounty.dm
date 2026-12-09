@@ -34,7 +34,8 @@
 	var/takeover_polled = FALSE
 	var/player_bosses = 0
 	var/takeover_resolved = FALSE
-	var/heals_hunters = TRUE
+	var/revive_text = "The scroll spends the last of its magicka dragging you back from Necra's door. You draw breath again."
+	var/stabilise_text = "The scroll spends the last of its magicka keeping you breathing. You come to."
 	var/quarry_noun = "outlaw"
 	var/target_title = "Notorious Bounty Target"
 	var/blood_marques_npc = 0
@@ -230,8 +231,7 @@
 	. += list(list("title" = "Skill Cap", "text" = "Notorious contract mobs are capped at Expert level skills."))
 	. += fleeing_explanation()
 	. += list(list("title" = "Interference", "text" = "Reinforcements will show up based on which sides they attacked, prioritizing them and then disappearing if they are downed."))
-	if(heals_hunters)
-		. += list(list("title" = "Healing", "text" = NOTORIOUS_BOUNTY_OOC_NOTE_LINE))
+	. += list(list("title" = "Healing", "text" = NOTORIOUS_BOUNTY_OOC_NOTE_LINE))
 
 /datum/quest/kill/notorious_bounty/proc/fleeing_explanation()
 	. = list()
@@ -893,7 +893,7 @@
 	return FALSE
 
 /datum/quest/kill/notorious_bounty/proc/succour_fallen_hunters()
-	if(!heals_hunters || !hunt_engaged || !leash_origin)
+	if(!hunt_engaged || !leash_origin)
 		return
 	for(var/mob/living/M as anything in get_hunting_party())
 		if(QDELETED(M) || M.stat == CONSCIOUS)
@@ -918,10 +918,10 @@
 			M.emote("breathgasp")
 			M.update_body()
 			M.apply_status_effect(/datum/status_effect/debuff/revived)
-			to_chat(M, span_boldnotice("The scroll spends the last of its magicka dragging you back from Necra's door. You draw breath again."))
+			to_chat(M, span_boldnotice(revive_text))
 			continue
 		stabilise_hunter(M)
-		to_chat(M, span_boldnotice("The scroll spends the last of its magicka keeping you breathing. You come to."))
+		to_chat(M, span_boldnotice(stabilise_text))
 
 /datum/quest/kill/notorious_bounty/proc/stabilise_hunter(mob/living/M)
 	for(var/datum/wound/wound as anything in M.get_wounds())
