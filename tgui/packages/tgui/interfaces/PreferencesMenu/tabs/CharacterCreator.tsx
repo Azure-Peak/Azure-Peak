@@ -20,12 +20,12 @@ import { SubtabPolitics } from './CharacterCreator/subtabs/Politics';
 import { SubtabVillain } from './CharacterCreator/subtabs/Villains';
 
 enum Subtab {
-  IDENTITY = 0,
-  APPEARANCE = 1,
-  DESCRIPTORS = 2,
-  CLASS = 3,
-  VILLAIN = 4,
-  POLITICS = 5,
+  IDENTITY = 'identity',
+  APPEARANCE = 'appearance',
+  DESCRIPTORS = 'descriptors',
+  CLASS = 'class',
+  VILLAIN = 'villain',
+  POLITICS = 'politics',
 }
 
 export const CharacterCreator = () => {
@@ -260,6 +260,7 @@ const Sidebar = () => {
                   icon="person-circle-check"
                   onClick={() => act('playerquality')}
                 >
+                  {/* biome-ignore lint/security/noDangerouslySetInnerHtml: text from code */}
                   PQ: <span dangerouslySetInnerHTML={{ __html: pq }} />
                 </Button>
               </Stack.Item>

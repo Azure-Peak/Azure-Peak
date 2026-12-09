@@ -63,8 +63,10 @@
 /datum/ai_behavior/targeted_mob_ability/spell_rotation/perform(seconds_per_tick, datum/ai_controller/controller, ability_key, target_key)
 	var/datum/action/cooldown/ability = controller.blackboard[ability_key]
 	var/atom/target = controller.blackboard[target_key]
-	if(istype(ability, /datum/action/cooldown/spell) && !QDELETED(target) && !controller.blackboard[BB_CASTER_MELEE])
-		INVOKE_ASYNC(src, PROC_REF(strafe_while_charging), controller, ability, target)
+	if(istype(ability, /datum/action/cooldown/spell) && !QDELETED(target))
+		SEND_SIGNAL(controller.pawn, COMSIG_LIVING_NPC_BARK, NPC_BARK_CAST, target)
+		if(!controller.blackboard[BB_CASTER_MELEE])
+			INVOKE_ASYNC(src, PROC_REF(strafe_while_charging), controller, ability, target)
 	. = ..()
 	var/datum/action/cooldown/spell/spell = ability
 	if(istype(spell) && spell.npc_aborted)

@@ -2,10 +2,13 @@
 	name = "Desert Rider Zeybek"
 	tutorial = "The Desert Riders are a band of mercenaries known for their loose morals and high effectiveness. From an evil, ignoble beginning as an infamous company meant to track down runaway slaves, they grew into a considerable force. Their skill with long and short blades are famed and feared the world over."
 	allowed_sexes = list(MALE, FEMALE)
-	
+
 	outfit = /datum/outfit/job/roguetown/mercenary/desert_rider_zeybek
 	class_select_category = CLASS_CAT_RANESHENI
 	category_tags = list(CTAG_MERCENARY, CTAG_MERCPARTY_MARKSMAN)
+	subclass_choices = list(
+		/datum/class_choice/zeybek_weapon,
+	)
 	cmode_music = 'sound/music/combat_desertrider.ogg'
 	subclass_languages = list(/datum/language/raneshi)
 	traits_applied = list(TRAIT_DODGEEXPERT)
@@ -61,23 +64,29 @@
 		/obj/item/flashlight/flare/torch,
 		/obj/item/storage/belt/rogue/pouch/coins/poor
 		)
-	var/weapons = list("Shamshirs and Javelin","Whips and Knives", "Recurve Bow")
-	if(H.mind)
-		var/weapon_choice = input(H, "Choose your weapon.", "TAKE UP ARMS") as anything in weapons
-		H.set_blindness(0)
-		switch(weapon_choice)
-			if("Shamshirs and Javelin")
-				ADD_TRAIT(H, TRAIT_DUALWIELDER, TRAIT_GENERIC)
-				H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_EXPERT, TRUE)
-				r_hand = /obj/item/rogueweapon/sword/sabre/shamshir
-				backl = /obj/item/quiver/javelin/iron
-			if("Whips and Knives")
-				H.adjust_skillrank_up_to(/datum/skill/combat/whipsflails, SKILL_LEVEL_EXPERT, TRUE)
-				H.adjust_skillrank_up_to(/datum/skill/combat/knives, SKILL_LEVEL_EXPERT, TRUE)
-				r_hand = /obj/item/rogueweapon/whip
-				beltr = /obj/item/rogueweapon/huntingknife/idagger/steel/parrying
-			if("Recurve Bow")
-				H.adjust_skillrank_up_to(/datum/skill/combat/bows, SKILL_LEVEL_EXPERT, TRUE)
-				r_hand = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/recurve
-				backl = /obj/item/quiver/arrows
+	H.set_blindness(0)
 	H.merctype = 4
+
+/datum/class_choice/zeybek_weapon
+	name = "Weapon"
+	options = list(
+		"Shamshirs and Javelin" = list(
+			"traits" = list(TRAIT_DUALWIELDER),
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/sword/sabre/shamshir,
+			"backl" = /obj/item/quiver/javelin/iron,
+		),
+		"Whips and Knives" = list(
+			"skills" = list(
+				/datum/skill/combat/whipsflails = SKILL_LEVEL_EXPERT,
+				/datum/skill/combat/knives = SKILL_LEVEL_EXPERT,
+			),
+			"r_hand" = /obj/item/rogueweapon/whip,
+			"beltr" = /obj/item/rogueweapon/huntingknife/idagger/steel/parrying,
+		),
+		"Recurve Bow" = list(
+			"skills" = list(/datum/skill/combat/bows = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/recurve,
+			"backl" = /obj/item/quiver/arrows,
+		),
+	)

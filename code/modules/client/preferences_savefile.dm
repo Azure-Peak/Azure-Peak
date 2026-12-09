@@ -585,6 +585,8 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 
 	//Species
 	_load_species(S)
+	race_title = null
+	S["race_title"] >> race_title
 
 	_load_virtue(S)
 	_load_quirk(S)
@@ -707,6 +709,7 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	gender = sanitize_gender(gender)
 
 	// names
+	race_title = sanitize_inlist_no_pick(race_title, pref_species.race_titles, null)
 	real_name = reject_bad_name(real_name)
 	if(!real_name)
 		real_name = random_unique_name(gender)
@@ -776,7 +779,7 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	song_title		= sanitize_text(song_title, initial(song_title))
 	rumour			= sanitize_text(rumour, initial(rumour))
 	noble_gossip	= sanitize_text(noble_gossip, initial(noble_gossip))
-	joblessrole		= sanitize_text(joblessrole, initial(joblessrole))
+	joblessrole		= sanitize_inlist(joblessrole, list(RETURNTOLOBBY, BERANDOMJOB), initial(joblessrole))
 	preset_bounty_crime = sanitize_text(preset_bounty_crime, initial(preset_bounty_crime))
 
 	// complex/other stuff
@@ -949,14 +952,15 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	WRITE_FILE(S["preset_bounty_severity_b_key"] , preset_bounty_severity_b_key)
 	WRITE_FILE(S["preset_bounty_severity_v_key"] , preset_bounty_severity_v_key)
 	WRITE_FILE(S["preset_bounty_crime"] , preset_bounty_crime)
-	WRITE_FILE(S["flavortext"] , html_decode(flavortext))
+	WRITE_FILE(S["flavortext"] , UNLINT(html_decode(flavortext)))
+	WRITE_FILE(S["race_title"] , race_title)
 	WRITE_FILE(S["pen_name"] , pen_name)
-	WRITE_FILE(S["ooc_notes"] , html_decode(ooc_notes))
+	WRITE_FILE(S["ooc_notes"] , UNLINT(html_decode(ooc_notes)))
 	WRITE_FILE(S["ooc_extra"] ,	ooc_extra)
-	WRITE_FILE(S["rumour"] , html_decode(rumour))
-	WRITE_FILE(S["noble_gossip"] , html_decode(noble_gossip))
+	WRITE_FILE(S["rumour"] , UNLINT(html_decode(rumour)))
+	WRITE_FILE(S["noble_gossip"] , UNLINT(html_decode(noble_gossip)))
 	WRITE_FILE(S["secrets"] , secrets)
-	WRITE_FILE(S["averse_chosen_faction"] , html_decode(averse_chosen_faction))
+	WRITE_FILE(S["averse_chosen_faction"] , UNLINT(html_decode(averse_chosen_faction)))
 	WRITE_FILE(S["charflaw_choices"], charflaw_choices)
 	WRITE_FILE(S["song_artist"] , song_artist)
 	WRITE_FILE(S["song_title"] , song_title)
@@ -980,9 +984,9 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	WRITE_FILE(S["combat_music"], combat_music.type)
 	WRITE_FILE(S["body_size"] , features["body_size"])
 	WRITE_FILE(S["body_build"] , features["body_build"])
-	WRITE_FILE(S["nsfwflavortext"] , html_decode(nsfwflavortext))
+	WRITE_FILE(S["nsfwflavortext"] , UNLINT(html_decode(nsfwflavortext)))
 	WRITE_FILE(S["show_nsfw_clothed"], show_nsfw_clothed)
-	WRITE_FILE(S["erpprefs"] , html_decode(erpprefs))
+	WRITE_FILE(S["erpprefs"] , UNLINT(html_decode(erpprefs)))
 	WRITE_FILE(S["img_gallery"] , img_gallery)
 	WRITE_FILE(S["nsfw_img_gallery"] , nsfw_img_gallery)
 	WRITE_FILE(S["ooc_extra_img"], ooc_extra_img)

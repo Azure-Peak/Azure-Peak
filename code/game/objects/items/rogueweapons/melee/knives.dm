@@ -590,7 +590,7 @@
 	AddComponent(/datum/component/cursed_item, TRAIT_CABAL, "DAGGER")
 
 /obj/item/rogueweapon/huntingknife/idagger/steel/zizo/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_WEAPON)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_WEAPON))
 
 /obj/item/rogueweapon/huntingknife/combat/graggar
 	name = "vicious seax"
@@ -609,7 +609,7 @@
 	AddComponent(/datum/component/cursed_item, TRAIT_HORDE, "DAGGER")
 
 /obj/item/rogueweapon/huntingknife/combat/graggar/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_GRAGGAR_WEAPON)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_GRAGGAR_WEAPON))
 
 /obj/item/rogueweapon/huntingknife/idagger/steel/matthios
 	name = "gilded knife"
@@ -628,7 +628,7 @@
 	AddComponent(/datum/component/cursed_item, TRAIT_FREEMAN, "DAGGER")
 
 /obj/item/rogueweapon/huntingknife/idagger/steel/matthios/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_MATTHIOS_WEAPON)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_MATTHIOS_WEAPON))
 
 /obj/item/rogueweapon/huntingknife/idagger/steel/baotha
 	name = "saccharine misericorde"
@@ -647,7 +647,7 @@
 	AddComponent(/datum/component/cursed_item, TRAIT_DEPRAVED, "DAGGER")
 
 /obj/item/rogueweapon/huntingknife/idagger/steel/baotha/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_BAOTHA_WEAPON)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_BAOTHA_WEAPON))
 
 //
 
@@ -664,7 +664,7 @@
 	smeltresult = /obj/item/ingot/avantyne
 
 /obj/item/rogueweapon/huntingknife/idagger/avantyne/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_WEAPON)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_WEAPON))
 
 /obj/item/rogueweapon/huntingknife/idagger/steel/holysee
 	name = "eclipsum dagger"
@@ -1279,7 +1279,7 @@
 		// Check if targeting the head or skull zone
 		if(user.zone_selected == BODY_ZONE_HEAD || user.zone_selected == BODY_ZONE_PRECISE_SKULL)
 			var/list/options = list("hairstyle", "facial hairstyle")
-			var/chosen = input(user, "What would you like to style?", "Hair Styling") as null|anything in options
+			var/chosen = tgui_input_list(user, "What would you like to style?", "Hair Styling", null|options)
 			if(!chosen)
 				return
 
@@ -1291,7 +1291,7 @@
 						var/datum/sprite_accessory/hair/head/hair = new hair_type()
 						valid_hairstyles[hair.name] = hair_type
 
-					var/new_style = input(user, "Choose their hairstyle", "Hair Styling") as null|anything in valid_hairstyles
+					var/new_style = tgui_input_list(user, "Choose their hairstyle", "Hair Styling", null|valid_hairstyles)
 					if(new_style)
 						user.visible_message(span_notice("[user] begins styling [H]'s hair..."), span_notice("You begin styling [H == user ? "your" : "[H]'s"] hair..."))
 						if(!do_after(user, 30 SECONDS, target = H))
@@ -1324,7 +1324,7 @@
 
 								head.remove_bodypart_feature(current_hair)
 								head.add_bodypart_feature(new_hair)
-								H.update_hair()
+								H.rebuild_obscured_flags()
 								playsound(src, 'sound/items/flint.ogg', 50, TRUE)
 								user.visible_message(span_notice("[user] finishes styling [H]'s hair."), span_notice("You finish styling [H == user ? "your" : "[H]'s"] hair."))
 
@@ -1338,7 +1338,7 @@
 						var/datum/sprite_accessory/hair/facial/facial = new facial_type()
 						valid_facial_hairstyles[facial.name] = facial_type
 
-					var/new_style = input(user, "Choose their facial hairstyle", "Hair Styling") as null|anything in valid_facial_hairstyles
+					var/new_style = tgui_input_list(user, "Choose their facial hairstyle", "Hair Styling", null|valid_facial_hairstyles)
 					if(new_style)
 						user.visible_message(span_notice("[user] begins styling [H]'s facial hair..."), span_notice("You begin styling [H == user ? "your" : "[H]'s"] facial hair..."))
 						if(!do_after(user, 60 SECONDS, target = H))
@@ -1363,7 +1363,7 @@
 
 								head.remove_bodypart_feature(current_facial)
 								head.add_bodypart_feature(new_facial)
-								H.update_hair()
+								H.rebuild_obscured_flags()
 								playsound(src, 'sound/items/flint.ogg', 50, TRUE)
 								user.visible_message(span_notice("[user] finishes styling [H]'s facial hair."), span_notice("You finish styling [H == user ? "your" : "[H]'s"] facial hair."))
 			return TRUE
@@ -1372,7 +1372,7 @@
 		if(ishuman(M))
 			var/mob/living/carbon/human/H = M
 			var/list/options = list("hairstyle", "facial hairstyle")
-			var/chosen = input(user, "What would you like to style?", "Hair Styling") as null|anything in options
+			var/chosen = tgui_input_list(user, "What would you like to style?", "Hair Styling", null|options)
 			if(!chosen)
 				return
 
@@ -1384,7 +1384,7 @@
 						var/datum/sprite_accessory/hair/head/hair = new hair_type()
 						valid_hairstyles[hair.name] = hair_type
 
-					var/new_style = input(user, "Choose their hairstyle", "Hair Styling") as null|anything in valid_hairstyles
+					var/new_style = tgui_input_list(user, "Choose their hairstyle", "Hair Styling", null|valid_hairstyles)
 					if(new_style)
 						user.visible_message(span_notice("[user] begins styling [H]'s hair..."), span_notice("You begin styling [H == user ? "your" : "[H]'s"] hair..."))
 						if(!do_after(user, 60 SECONDS, target = H))
@@ -1417,7 +1417,7 @@
 
 								head.remove_bodypart_feature(current_hair)
 								head.add_bodypart_feature(new_hair)
-								H.update_hair()
+								H.rebuild_obscured_flags()
 								playsound(src, 'sound/items/flint.ogg', 50, TRUE)
 								user.visible_message(span_notice("[user] finishes styling [H]'s hair."), span_notice("You finish styling [H == user ? "your" : "[H]'s"] hair."))
 
@@ -1431,7 +1431,7 @@
 						var/datum/sprite_accessory/hair/facial/facial = new facial_type()
 						valid_facial_hairstyles[facial.name] = facial_type
 
-					var/new_style = input(user, "Choose their facial hairstyle", "Hair Styling") as null|anything in valid_facial_hairstyles
+					var/new_style = tgui_input_list(user, "Choose their facial hairstyle", "Hair Styling", null|valid_facial_hairstyles)
 					if(new_style)
 						user.visible_message(span_notice("[user] begins styling [H]'s facial hair..."), span_notice("You begin styling [H == user ? "your" : "[H]'s"] facial hair..."))
 						if(!do_after(user, 60 SECONDS, target = H))
@@ -1456,7 +1456,7 @@
 
 								head.remove_bodypart_feature(current_facial)
 								head.add_bodypart_feature(new_facial)
-								H.update_hair()
+								H.rebuild_obscured_flags()
 								playsound(src, 'sound/items/flint.ogg', 50, TRUE)
 								user.visible_message(span_notice("[user] finishes styling [H]'s facial hair."), span_notice("You finish styling [H == user ? "your" : "[H]'s"] facial hair."))
 			return

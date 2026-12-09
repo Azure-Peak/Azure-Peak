@@ -1,0 +1,5 @@
+author: "Baneuus"
+delete-after: True
+changes:
+  - rscadd: "Added more forms to The Accursed"
+  - balance: "The Accursed got 1 additional strength"

@@ -36,17 +36,45 @@
 /datum/outfit/job/roguetown/manorguard
 	job_bitflag = BITFLAG_GARRISON
 
-/datum/job/roguetown/manorguard/after_spawn(mob/living/L, mob/M, latejoin = TRUE)
-	. = ..()
-	if(ishuman(L))
-		addtimer(CALLBACK(L, TYPE_PROC_REF(/mob, cloak_and_title_setup)), 50)
-
 /datum/outfit/job/roguetown/manorguard
 	shoes = /obj/item/clothing/shoes/roguetown/boots/leather/reinforced
 	saiga_shoes = /obj/item/clothing/shoes/roguetown/horseshoes
 	belt = /obj/item/storage/belt/rogue/leather
 	backr = /obj/item/storage/backpack/rogue/satchel
 	id = /obj/item/scomstone/bad/garrison
+
+/datum/class_choice/manatarms_armor
+	name = "Armor"
+	options = list(
+		"Light Brigandine Set" = list(
+			"armor" = /obj/item/clothing/suit/roguetown/armor/brigandine/light/retinue,
+			"shirt" = /obj/item/clothing/suit/roguetown/armor/gambeson,
+			"wrists" = /obj/item/clothing/wrists/roguetown/bracers/brigandine,
+			"pants" = /obj/item/clothing/under/roguetown/brigandinelegs,
+		),
+		"Maille Set" = list(
+			"armor" = /obj/item/clothing/suit/roguetown/armor/plate/scale,
+			"shirt" = /obj/item/clothing/suit/roguetown/armor/chainmail/iron,
+			"wrists" = /obj/item/clothing/wrists/roguetown/bracers,
+			"pants" = /obj/item/clothing/under/roguetown/chainlegs,
+		),
+	)
+
+/datum/class_choice/manatarms_helm
+	name = "Helm"
+	slot = "head"
+	options = list(
+		"Simple Helmet" = /obj/item/clothing/head/roguetown/helmet,
+		"Kettle Helmet" = /obj/item/clothing/head/roguetown/helmet/kettle,
+		"Bascinet Helmet" = /obj/item/clothing/head/roguetown/helmet/bascinet,
+		"Sallet Helmet" = /obj/item/clothing/head/roguetown/helmet/sallet,
+		"Winged Helmet" = /obj/item/clothing/head/roguetown/helmet/winged,
+		"Skull Cap" = /obj/item/clothing/head/roguetown/helmet/skullcap,
+		"None",
+	)
+
+/datum/class_choice/manatarms_helm/skirmisher
+	requires = list("Armor" = "Brigandine Armor")
 
 // Melee goon
 /datum/advclass/manorguard/footsman
@@ -80,6 +108,12 @@
 		/datum/skill/misc/swimming = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/misc/tracking = SKILL_LEVEL_NOVICE,
 	)
+	subclass_choices = list(
+		/datum/class_choice/manatarms_footman_weapon,
+		/datum/class_choice/manatarms_armor,
+		/datum/class_choice/manatarms_helm,
+		/datum/class_choice/garrison_cloak/manatarms,
+	)
 
 /datum/outfit/job/roguetown/manorguard/footsman/pre_equip(mob/living/carbon/human/H)
 	..()
@@ -88,32 +122,7 @@
 	gloves = /obj/item/clothing/gloves/roguetown/plate/iron
 	beltl = /obj/item/rogueweapon/mace/cudgel
 
-	H.adjust_blindness(-3)
-	if(H.mind)
-		var/weapons = list("Warhammer & Shield","Axe & Shield","Sword & Shield","Halberd & Sword","Greataxe & Sword")
-		var/weapon_choice = input(H, "Choose your weapon.", "TAKE UP ARMS") as anything in weapons
-		H.set_blindness(0)
-		switch(weapon_choice)
-			if("Warhammer & Shield")
-				beltr = /obj/item/rogueweapon/mace/warhammer
-				backl = /obj/item/rogueweapon/shield/iron
-			if("Axe & Shield")
-				beltr = /obj/item/rogueweapon/stoneaxe/woodcut/steel
-				backl = /obj/item/rogueweapon/shield/iron
-			if("Sword & Shield")
-				l_hand = /obj/item/rogueweapon/sword
-				beltr = /obj/item/rogueweapon/scabbard/sword
-				backl = /obj/item/rogueweapon/shield/iron
-			if("Halberd & Sword")
-				l_hand = /obj/item/rogueweapon/sword
-				r_hand = /obj/item/rogueweapon/halberd
-				backl = /obj/item/rogueweapon/scabbard/gwstrap
-				beltr = /obj/item/rogueweapon/scabbard/sword
-			if("Greataxe & Sword")
-				l_hand = /obj/item/rogueweapon/sword
-				r_hand = /obj/item/rogueweapon/greataxe
-				backl = /obj/item/rogueweapon/scabbard/gwstrap
-				beltr = /obj/item/rogueweapon/scabbard/sword
+	H.set_blindness(0)
 	backpack_contents = list(
 		/obj/item/rogueweapon/huntingknife/idagger/steel/special = 1,
 		/obj/item/rope/chain = 1,
@@ -122,38 +131,38 @@
 		/obj/item/reagent_containers/glass/bottle/rogue/healthpot = 1,
 		)
 	add_verb(H, /mob/proc/haltyell)
-
-	if(H.mind)
-		var/armor_options = list("Light Brigandine Set", "Maille Set")
-		var/armor_choice = input(H, "Choose your armor.", "TAKE UP ARMS") as anything in armor_options
-
-		switch(armor_choice)
-			if("Light Brigandine Set")
-				armor = /obj/item/clothing/suit/roguetown/armor/brigandine/light/retinue
-				shirt = /obj/item/clothing/suit/roguetown/armor/gambeson
-				wrists = /obj/item/clothing/wrists/roguetown/bracers/brigandine
-				pants = /obj/item/clothing/under/roguetown/brigandinelegs
-
-			if("Maille Set")
-				armor = /obj/item/clothing/suit/roguetown/armor/plate/scale
-				shirt = /obj/item/clothing/suit/roguetown/armor/chainmail/iron
-				wrists = /obj/item/clothing/wrists/roguetown/bracers
-				pants = /obj/item/clothing/under/roguetown/chainlegs
-
-		var/helmets = list(
-		"Simple Helmet"	= /obj/item/clothing/head/roguetown/helmet,
-		"Kettle Helmet"	= /obj/item/clothing/head/roguetown/helmet/kettle,
-		"Bascinet Helmet"	= /obj/item/clothing/head/roguetown/helmet/bascinet,
-		"Sallet Helmet"		= /obj/item/clothing/head/roguetown/helmet/sallet,
-		"Winged Helmet"	= /obj/item/clothing/head/roguetown/helmet/winged,
-		"Skull Cap"			= /obj/item/clothing/head/roguetown/helmet/skullcap,
-		"None"
-		)
-		var/helmchoice = input(H, "Choose your Helm.", "TAKE UP HELMS") as anything in helmets
-		if(helmchoice != "None")
-			head = helmets[helmchoice]
 	if(H.mind)
 		SStreasury.grant_savings(ECONOMIC_LOWER_MIDDLE_CLASS, H)
+
+/datum/class_choice/manatarms_footman_weapon
+	name = "Weapon"
+	options = list(
+		"Warhammer & Shield" = list(
+			"beltr" = /obj/item/rogueweapon/mace/warhammer,
+			"backl" = /obj/item/rogueweapon/shield/iron,
+		),
+		"Axe & Shield" = list(
+			"beltr" = /obj/item/rogueweapon/stoneaxe/woodcut/steel,
+			"backl" = /obj/item/rogueweapon/shield/iron,
+		),
+		"Sword & Shield" = list(
+			"l_hand" = /obj/item/rogueweapon/sword,
+			"beltr" = /obj/item/rogueweapon/scabbard/sword,
+			"backl" = /obj/item/rogueweapon/shield/iron,
+		),
+		"Halberd & Sword" = list(
+			"l_hand" = /obj/item/rogueweapon/sword,
+			"r_hand" = /obj/item/rogueweapon/halberd,
+			"backl" = /obj/item/rogueweapon/scabbard/gwstrap,
+			"beltr" = /obj/item/rogueweapon/scabbard/sword,
+		),
+		"Greataxe & Sword" = list(
+			"l_hand" = /obj/item/rogueweapon/sword,
+			"r_hand" = /obj/item/rogueweapon/greataxe,
+			"backl" = /obj/item/rogueweapon/scabbard/gwstrap,
+			"beltr" = /obj/item/rogueweapon/scabbard/sword,
+		),
+	)
 
 // Ranged weapons and daggers on the side - lighter armor, but fleet!
 /datum/advclass/manorguard/skirmisher
@@ -184,6 +193,13 @@
 		/datum/skill/misc/tracking = SKILL_LEVEL_APPRENTICE,
 	)
 	extra_context = "Chooses between Light Armor (Dodge Expert) & Medium Armor."
+	subclass_choices = list(
+		/datum/class_choice/manatarms_skirmisher_weapon,
+		/datum/class_choice/manatarms_skirmisher_armor,
+		/datum/class_choice/manatarms_skirmisher_sidearm,
+		/datum/class_choice/manatarms_helm/skirmisher,
+		/datum/class_choice/garrison_cloak/manatarms,
+	)
 
 /datum/outfit/job/roguetown/manorguard/skirmisher/pre_equip(mob/living/carbon/human/H)
 	..()
@@ -191,69 +207,65 @@
 	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson
 	gloves = /obj/item/clothing/gloves/roguetown/fingerless_leather
 
-	H.adjust_blindness(-3)
-	if(H.mind)
-		var/weapons = list("Crossbow","Bow","Sling")
-		var/weapon_choice = input(H, "Choose your weapon.", "TAKE UP ARMS") as anything in weapons
-		var/armor_options = list("Leather Armor", "Brigandine Armor")
-		var/armor_choice = input(H, "Choose your armor.", "TAKE UP ARMS") as anything in armor_options
-		H.set_blindness(0)
-		switch(weapon_choice)
-			if("Crossbow")
-				beltr = /obj/item/quiver/bolt/standard
-				backl = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow
-			if("Bow")
-				beltr = /obj/item/quiver/arrows
-				backl = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/watchman
-			if("Sling")
-				beltr = /obj/item/quiver/sling/iron
-				l_hand = /obj/item/gun/ballistic/revolver/grenadelauncher/sling
-
-		switch(armor_choice)
-			if("Leather Armor") //OG more or less RT guardsman archer
-				head = /obj/item/clothing/head/roguetown/roguehood/studded/retinue
-				armor = /obj/item/clothing/suit/roguetown/armor/leather/heavy
-				wrists = /obj/item/clothing/wrists/roguetown/bracers
-				pants = /obj/item/clothing/under/roguetown/heavy_leather_pants
-				beltl = /obj/item/rogueweapon/scabbard/sheath
-				H.adjust_skillrank_up_to(/datum/skill/combat/knives, SKILL_LEVEL_EXPERT, TRUE)
-				ADD_TRAIT(H, TRAIT_DODGEEXPERT, TRAIT_GENERIC)
-				var/sidearm = list(
-					"Dagger" = /obj/item/rogueweapon/huntingknife/idagger/steel/special,
-					"Messer" = /obj/item/rogueweapon/huntingknife/combat/messser,
-				)
-				var/sidearm_choice = input(H, "Choose your sidearm.", "TAKE UP ARMS") as anything in sidearm
-				r_hand = sidearm[sidearm_choice]
-			if("Brigandine Armor") //New MAA skirmisher
-				armor = /obj/item/clothing/suit/roguetown/armor/brigandine/light/retinue
-				wrists = /obj/item/clothing/wrists/roguetown/bracers/brigandine
-				pants = /obj/item/clothing/under/roguetown/brigandinelegs
-				beltl = /obj/item/rogueweapon/scabbard
-				r_hand = /obj/item/rogueweapon/sword/short
-				H.adjust_skillrank(/datum/skill/combat/swords, SKILL_LEVEL_EXPERT, TRUE)
-				ADD_TRAIT(H, TRAIT_MEDIUMARMOR, TRAIT_GENERIC)
-				var/helmets = list(
-				"Simple Helmet"	= /obj/item/clothing/head/roguetown/helmet,
-				"Kettle Helmet"	= /obj/item/clothing/head/roguetown/helmet/kettle,
-				"Bascinet Helmet"	= /obj/item/clothing/head/roguetown/helmet/bascinet,
-				"Sallet Helmet"		= /obj/item/clothing/head/roguetown/helmet/sallet,
-				"Winged Helmet"	= /obj/item/clothing/head/roguetown/helmet/winged,
-				"Skull Cap"			= /obj/item/clothing/head/roguetown/helmet/skullcap,
-				"None"
-				)
-				var/helmchoice = input(H, "Choose your Helm.", "TAKE UP HELMS") as anything in helmets
-				if(helmchoice != "None")
-					head = helmets[helmchoice]
-
-		backpack_contents = list(
-			/obj/item/rope/chain = 1,
-			/obj/item/storage/keyring/manatarms = 1,
-			/obj/item/reagent_containers/glass/bottle/rogue/healthpot = 1,
-			)
-		add_verb(H, /mob/proc/haltyell)
+	H.set_blindness(0)
+	backpack_contents = list(
+		/obj/item/rope/chain = 1,
+		/obj/item/storage/keyring/manatarms = 1,
+		/obj/item/reagent_containers/glass/bottle/rogue/healthpot = 1,
+		)
+	add_verb(H, /mob/proc/haltyell)
 
 	if(H.mind)
 		SStreasury.grant_savings(ECONOMIC_LOWER_MIDDLE_CLASS, H)
+
+/datum/class_choice/manatarms_skirmisher_weapon
+	name = "Weapon"
+	options = list(
+		"Crossbow" = list(
+			"beltr" = /obj/item/quiver/bolt/standard,
+			"backl" = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow,
+		),
+		"Bow" = list(
+			"beltr" = /obj/item/quiver/arrows,
+			"backl" = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/watchman,
+		),
+		"Sling" = list(
+			"beltr" = /obj/item/quiver/sling/iron,
+			"l_hand" = /obj/item/gun/ballistic/revolver/grenadelauncher/sling,
+		),
+	)
+
+/datum/class_choice/manatarms_skirmisher_armor
+	name = "Armor"
+	options = list(
+		"Leather Armor" = list( //OG more or less RT guardsman archer
+			"skills" = list(/datum/skill/combat/knives = SKILL_LEVEL_EXPERT),
+			"traits" = list(TRAIT_DODGEEXPERT),
+			"head" = /obj/item/clothing/head/roguetown/roguehood/studded/retinue,
+			"armor" = /obj/item/clothing/suit/roguetown/armor/leather/heavy,
+			"wrists" = /obj/item/clothing/wrists/roguetown/bracers,
+			"pants" = /obj/item/clothing/under/roguetown/heavy_leather_pants,
+			"beltl" = /obj/item/rogueweapon/scabbard/sheath,
+		),
+		"Brigandine Armor" = list( //New MAA skirmisher
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT),
+			"traits" = list(TRAIT_MEDIUMARMOR),
+			"armor" = /obj/item/clothing/suit/roguetown/armor/brigandine/light/retinue,
+			"wrists" = /obj/item/clothing/wrists/roguetown/bracers/brigandine,
+			"pants" = /obj/item/clothing/under/roguetown/brigandinelegs,
+			"beltl" = /obj/item/rogueweapon/scabbard,
+			"r_hand" = /obj/item/rogueweapon/sword/short,
+		),
+	)
+
+/datum/class_choice/manatarms_skirmisher_sidearm
+	name = "Sidearm"
+	slot = "r_hand"
+	requires = list("Armor" = "Leather Armor")
+	options = list(
+		"Dagger" = /obj/item/rogueweapon/huntingknife/idagger/steel/special,
+		"Messer" = /obj/item/rogueweapon/huntingknife/combat/messser,
+	)
 
 
 /datum/advclass/manorguard/cavalry
@@ -294,6 +306,11 @@
 	subclass_virtues = list(
 		/datum/virtue/utility/riding
 	)
+	subclass_choices = list(
+		/datum/class_choice/manatarms_cavalry_weapon,
+		/datum/class_choice/manatarms_helm,
+		/datum/class_choice/garrison_cloak/manatarms,
+	)
 
 /datum/outfit/job/roguetown/manorguard/cavalry/pre_equip(mob/living/carbon/human/H)
 	..()
@@ -305,49 +322,38 @@
 	pants = /obj/item/clothing/under/roguetown/chainlegs
 	beltl = /obj/item/rogueweapon/mace/cudgel
 
-	H.adjust_blindness(-3)
-	if(H.mind)
-		var/weapons = list("Sabre & Crossbow", "Flail & Shield","Lucerne & Whip")
-		var/weapon_choice = input(H, "Choose your weapon.", "TAKE UP ARMS") as anything in weapons
-		H.set_blindness(0)
-		switch(weapon_choice)
-			if("Sabre & Crossbow")
-				l_hand = /obj/item/rogueweapon/sword/sabre
-				r_hand = /obj/item/rogueweapon/scabbard/sword
-				backl = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow
-				beltr = /obj/item/quiver/bolt/standard
-			if("Flail & Shield")
-				beltr = /obj/item/rogueweapon/flail/sflail
-				backl = /obj/item/rogueweapon/shield/tower
-			if("Lucerne & Whip")
-				r_hand = /obj/item/rogueweapon/eaglebeak/lucerne
-				backl = /obj/item/rogueweapon/scabbard/gwstrap
-				beltr = /obj/item/rogueweapon/whip
-
-		backpack_contents = list(
-			/obj/item/rogueweapon/huntingknife/idagger/steel/special = 1,
-			/obj/item/rope/chain = 1,
-			/obj/item/storage/keyring/manatarms = 1,
-			/obj/item/rogueweapon/scabbard/sheath = 1,
-			/obj/item/reagent_containers/glass/bottle/rogue/healthpot = 1
-			)
-		add_verb(H, /mob/proc/haltyell)
-
-		var/helmets = list(
-		"Simple Helmet"	= /obj/item/clothing/head/roguetown/helmet,
-		"Kettle Helmet"	= /obj/item/clothing/head/roguetown/helmet/kettle,
-		"Bascinet Helmet"	= /obj/item/clothing/head/roguetown/helmet/bascinet,
-		"Sallet Helmet"		= /obj/item/clothing/head/roguetown/helmet/sallet,
-		"Winged Helmet"	= /obj/item/clothing/head/roguetown/helmet/winged,
-		"Skull Cap"			= /obj/item/clothing/head/roguetown/helmet/skullcap,
-		"None"
+	H.set_blindness(0)
+	backpack_contents = list(
+		/obj/item/rogueweapon/huntingknife/idagger/steel/special = 1,
+		/obj/item/rope/chain = 1,
+		/obj/item/storage/keyring/manatarms = 1,
+		/obj/item/rogueweapon/scabbard/sheath = 1,
+		/obj/item/reagent_containers/glass/bottle/rogue/healthpot = 1
 		)
-		var/helmchoice = input(H, "Choose your Helm.", "TAKE UP HELMS") as anything in helmets
-		if(helmchoice != "None")
-			head = helmets[helmchoice]
+	add_verb(H, /mob/proc/haltyell)
 
 	if(H.mind)
 		SStreasury.grant_savings(ECONOMIC_LOWER_MIDDLE_CLASS, H)
+
+/datum/class_choice/manatarms_cavalry_weapon
+	name = "Weapon"
+	options = list(
+		"Sabre & Crossbow" = list(
+			"l_hand" = /obj/item/rogueweapon/sword/sabre,
+			"r_hand" = /obj/item/rogueweapon/scabbard/sword,
+			"backl" = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow,
+			"beltr" = /obj/item/quiver/bolt/standard,
+		),
+		"Flail & Shield" = list(
+			"beltr" = /obj/item/rogueweapon/flail/sflail,
+			"backl" = /obj/item/rogueweapon/shield/tower,
+		),
+		"Lucerne & Whip" = list(
+			"r_hand" = /obj/item/rogueweapon/eaglebeak/lucerne,
+			"backl" = /obj/item/rogueweapon/scabbard/gwstrap,
+			"beltr" = /obj/item/rogueweapon/whip,
+		),
+	)
 
 // Unarmed goon - Dungeoneer replacement
 /datum/advclass/manorguard/bailiff
@@ -355,6 +361,9 @@
 	tutorial = "Once, you held the tasking of an executioner; yet the dungeons have grown quiet, and the nooses limply sway in the breeze. Now, you serve a lesser office in the Lord's name - as a master of the fist-and-flail."
 	outfit = /datum/outfit/job/roguetown/manorguard/bailiff
 	maximum_possible_slots = 1 //Had one dungeoneer before, this is how many we get to keep still.
+	subclass_choices = list(
+		/datum/class_choice/garrison_cloak/manatarms,
+	)
 
 	category_tags = list(CTAG_MENATARMS)
 	traits_applied = list(TRAIT_CIVILIZEDBARBARIAN, TRAIT_BLOOD_RESISTANCE, TRAIT_NOPAINSTUN)//This is surely going to be funny
@@ -448,6 +457,11 @@
 		/datum/skill/misc/tracking = SKILL_LEVEL_NOVICE,
 	)
 	maximum_possible_slots = 1 // Haha... no... unless...?
+	subclass_choices = list(
+		/datum/class_choice/manatarms_armor,
+		/datum/class_choice/manatarms_helm,
+		/datum/class_choice/garrison_cloak/manatarms,
+	)
 
 /datum/outfit/job/roguetown/manorguard/standard_bearer/pre_equip(mob/living/carbon/human/H)
 	..()
@@ -465,36 +479,7 @@
 	)
 	add_verb(H, /mob/proc/haltyell)
 
-	H.adjust_blindness(-3)
-	if(H.mind)
-		var/armor_options = list("Light Brigandine Set", "Maille Set")
-		var/armor_choice = input(H, "Choose your armor.", "TAKE UP ARMS") as anything in armor_options
-
-		switch(armor_choice)
-			if("Light Brigandine Set")
-				armor = /obj/item/clothing/suit/roguetown/armor/brigandine/light/retinue
-				shirt = /obj/item/clothing/suit/roguetown/armor/gambeson
-				wrists = /obj/item/clothing/wrists/roguetown/bracers/brigandine
-				pants = /obj/item/clothing/under/roguetown/brigandinelegs
-
-			if("Maille Set")
-				armor = /obj/item/clothing/suit/roguetown/armor/plate/scale
-				shirt = /obj/item/clothing/suit/roguetown/armor/chainmail/iron
-				wrists = /obj/item/clothing/wrists/roguetown/bracers
-				pants = /obj/item/clothing/under/roguetown/chainlegs
-
-		var/helmets = list(
-		"Simple Helmet"	= /obj/item/clothing/head/roguetown/helmet,
-		"Kettle Helmet"	= /obj/item/clothing/head/roguetown/helmet/kettle,
-		"Bascinet Helmet"	= /obj/item/clothing/head/roguetown/helmet/bascinet,
-		"Sallet Helmet"		= /obj/item/clothing/head/roguetown/helmet/sallet,
-		"Winged Helmet"	= /obj/item/clothing/head/roguetown/helmet/winged,
-		"Skull Cap"			= /obj/item/clothing/head/roguetown/helmet/skullcap,
-		"None"
-		)
-		var/helmchoice = input(H, "Choose your Helm.", "TAKE UP HELMS") as anything in helmets
-		if(helmchoice != "None")
-			head = helmets[helmchoice]
+	H.set_blindness(0)
 	if(H.mind)
 		SStreasury.grant_savings(ECONOMIC_LOWER_MIDDLE_CLASS, H) // It'd be soulful to give them a level up, but that's sergeant's already.
 

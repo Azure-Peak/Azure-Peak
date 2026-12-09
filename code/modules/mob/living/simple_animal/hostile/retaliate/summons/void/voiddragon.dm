@@ -68,7 +68,7 @@ It will also call down lightning strikes from the sky, and fling people with it'
 
 /mob/living/simple_animal/hostile/retaliate/rogue/voiddragon
 	name = "void drake"
-	mob_size = MOB_SIZE_LARGE
+	mob_size = MOB_SIZE_MASSIVE
 	desc = "An ancient creature from a bygone age. Now would be a good time to run."
 	health = 5000
 	maxHealth = 5000
@@ -123,6 +123,7 @@ It will also call down lightning strikes from the sky, and fling people with it'
 	blade_class = BCLASS_CHOP
 	hitsound = "genslash"
 	penfactor = PEN_HEAVY
+	item_d_type = "slash"
 	damfactor = 40
 	candodge = TRUE
 	canparry = TRUE

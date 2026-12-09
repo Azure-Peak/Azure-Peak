@@ -1,4 +1,5 @@
 /mob/living/simple_animal/hostile/retaliate/rogue/hag_shapeshift
+	mob_size = MOB_SIZE_LARGE
 	// Hopefully the type name will make mappers NOT use this.
 	// If you're a mapper and you've found your way here, ILU
 	icon = 'icons/mob/unique_shapeshifts/hag_shape.dmi'

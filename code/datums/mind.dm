@@ -1425,7 +1425,7 @@ GLOBAL_LIST_EMPTY(personal_objective_minds)
 /proc/handle_special_items_retrieval(mob/user, atom/host_object)
 	if(user.mind && isliving(user))
 		if(user.mind.special_items && user.mind.special_items.len)
-			var/item = input(user, "What will I take?", "STASH") as null|anything in user.mind.special_items
+			var/item = tgui_input_list(user, "What will I take?", "STASH", null|user.mind.special_items)
 			if(item)
 				if(user.Adjacent(host_object))
 					if(user.mind.special_items[item])
@@ -1437,7 +1437,7 @@ GLOBAL_LIST_EMPTY(personal_objective_minds)
 							LI = GLOB.loadout_items_by_name[base_name]
 						if(LI?.triumph_cost)
 							var/discounted_cost = max(0, LI.triumph_cost - user.mind.triumph_discount_remaining)
-							if(discounted_cost > 0 && user.get_triumphs() < discounted_cost)
+							if(discounted_cost > 0 && !SStriumphs.can_afford(user.ckey, discounted_cost))
 								to_chat(user, span_warning("I can't afford [item] — I'd need [discounted_cost] more triumph."))
 								return
 							user.mind.triumph_discount_remaining = max(0, user.mind.triumph_discount_remaining - LI.triumph_cost)

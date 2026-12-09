@@ -9299,6 +9299,7 @@
 	pixel_y = -5
 	},
 /obj/item/rogueweapon/sickle,
+/obj/item/rogueweapon/scythe,
 /turf/open/floor/rogue/cobble/mossy,
 /area/rogue/indoors/town/grim)
 "beo" = (
@@ -14794,6 +14795,7 @@
 /mob/living/simple_animal/hostile/retaliate/rogue/infernal/watcher,
 /obj/effect/decal/cleanable/roguerune/arcyne/summoning/max,
 /obj/structure/leyline/normal/decap,
+/obj/item/cursed_item_spawner,
 /turf/open/floor/rogue/church,
 /area/rogue/under/cave/goblinfort)
 "bNh" = (
@@ -28985,13 +28987,6 @@
 	},
 /turf/open/floor/rogue/ruinedwood/turned,
 /area/rogue/under/cave/grimspyre)
-"dwq" = (
-/obj/structure/fluff/railing/border{
-	dir = 4
-	},
-/mob/living/simple_animal/hostile/retaliate/rogue/trufflepig,
-/turf/open/floor/rogue/dirt/road,
-/area/rogue/indoors/town/grim)
 "dwt" = (
 /mob/living/simple_animal/hostile/retaliate/rogue/mudcrab/cabbit,
 /obj/effect/decal/mossy{
@@ -38670,10 +38665,6 @@
 /obj/structure/flora/roguegrass/water,
 /turf/open/water/cleanshallow,
 /area/rogue/outdoors/bog/south/grim/se)
-"eFG" = (
-/obj/structure/haybale,
-/turf/open/floor/rogue/dirt/road,
-/area/rogue/outdoors/exposed/town/keep/grim)
 "eFK" = (
 /obj/structure/fluff/railing/wood/north,
 /turf/open/floor/rogue/ruinedwood,
@@ -42261,10 +42252,6 @@
 "fch" = (
 /turf/open/floor/rogue/dirt,
 /area/rogue/outdoors/beach/north/grim)
-"fci" = (
-/obj/structure/haybale,
-/turf/open/floor/rogue/grass,
-/area/rogue/outdoors/town/grim)
 "fck" = (
 /obj/structure/roguewindow/openclose/reinforced,
 /turf/open/floor/rogue/ruinedwood/herringbone,
@@ -50888,11 +50875,7 @@
 /turf/closed/wall/mineral/rogue/roofwall/outercorner,
 /area/rogue/indoors/town/grim)
 "ggy" = (
-/obj/structure/bars{
-	color = "#755f48";
-	name = "rusted bars"
-	},
-/turf/open/floor/rogue/cobble/mossy,
+/turf/closed/wall/mineral/rogue/stone/window/unbreakable,
 /area/rogue/under/cave/his_vault)
 "ggC" = (
 /obj/effect/decal/cleanable/blood/gibs/up,
@@ -58201,7 +58184,6 @@
 	dir = 8
 	},
 /obj/machinery/light/rogue/torchholder/l,
-/obj/structure/haybale,
 /turf/open/floor/rogue/hay,
 /area/rogue/indoors/town/grim)
 "hat" = (
@@ -59947,16 +59929,6 @@
 	},
 /turf/open/floor/rogue/ruinedwood/spiral,
 /area/rogue/indoors/town/magician/grim)
-"hlr" = (
-/obj/structure/fluff/railing/border{
-	dir = 1
-	},
-/obj/structure/haybale{
-	pixel_x = -1;
-	pixel_y = -5
-	},
-/turf/open/floor/rogue/hay,
-/area/rogue/outdoors/exposed/town/keep/grim)
 "hlt" = (
 /obj/effect/decal/mossy{
 	dir = 8
@@ -63135,14 +63107,6 @@
 /obj/machinery/tanningrack,
 /turf/open/floor/rogue/ruinedwood/herringbone,
 /area/rogue/indoors/town/grim)
-"hFu" = (
-/obj/structure/bars{
-	color = "#755f48";
-	max_integrity = 9999;
-	name = "rusted bars"
-	},
-/turf/open/floor/rogue/cobble/mossy,
-/area/rogue/under/cave/his_vault/puzzle)
 "hFv" = (
 /obj/structure/fluff/statue,
 /turf/closed/wall/mineral/rogue/decostone/cand,
@@ -65286,7 +65250,6 @@
 /area/rogue/outdoors/town/roofs/grim)
 "hRD" = (
 /obj/structure/fluff/walldeco/vinez/l,
-/obj/structure/haybale,
 /turf/open/floor/rogue/cobblerock,
 /area/rogue/outdoors/beach/forest/hamlet/grim)
 "hRE" = (
@@ -71422,7 +71385,6 @@
 /obj/effect/decal/mossy{
 	dir = 4
 	},
-/obj/structure/haybale,
 /turf/open/floor/rogue/hay,
 /area/rogue/indoors/town/grim)
 "iCP" = (
@@ -75203,7 +75165,6 @@
 /obj/effect/decal/mossy{
 	dir = 4
 	},
-/obj/structure/haybale,
 /turf/open/floor/rogue/hay,
 /area/rogue/indoors/town/grim)
 "iZp" = (
@@ -87608,10 +87569,6 @@
 /obj/structure/table/wood/long_table/right,
 /turf/open/floor/rogue/churchbrick,
 /area/rogue/under/cave/scarymaze)
-"kzg" = (
-/obj/structure/haybale,
-/turf/open/floor/rogue/hay,
-/area/rogue/indoors/town/grim)
 "kzi" = (
 /obj/effect/decal/cleanable/blood,
 /mob/living/carbon/human/species/lizardfolk/psy_vault_guard,
@@ -119958,7 +119915,6 @@
 	dir = 1
 	},
 /obj/structure/fluff/railing/border,
-/obj/structure/haybale,
 /turf/open/floor/rogue/hay,
 /area/rogue/indoors/town/grim)
 "oyr" = (
@@ -147650,16 +147606,6 @@
 	},
 /turf/open/floor/rogue/concrete,
 /area/rogue/under/cave/orcdungeon)
-"rOM" = (
-/obj/structure/fluff/railing/border{
-	dir = 1
-	},
-/obj/structure/haybale{
-	pixel_x = 0;
-	pixel_y = -4
-	},
-/turf/open/floor/rogue/hay,
-/area/rogue/outdoors/exposed/town/keep/grim)
 "rOP" = (
 /obj/structure/barricade/crude/snow,
 /turf/closed/wall/mineral/rogue/wooddark/vertical,
@@ -170129,6 +170075,15 @@
 	},
 /turf/open/floor/rogue/concrete,
 /area/rogue/indoors/inq/chapel)
+"uvf" = (
+/obj/structure/vine,
+/obj/structure/mineral_door/wood/donjon{
+	dir = 8;
+	locked = 1;
+	lockid = "inquisition"
+	},
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/his_vault)
 "uvg" = (
 /obj/machinery/light/rogue/candle,
 /obj/structure/rack/rogue/shelf/big,
@@ -175436,10 +175391,6 @@
 	},
 /obj/effect/decal/mossy{
 	dir = 8
-	},
-/obj/structure/haybale{
-	pixel_x = 0;
-	pixel_y = 11
 	},
 /turf/open/floor/rogue/hay,
 /area/rogue/indoors/town/grim)
@@ -196225,14 +196176,6 @@
 	},
 /turf/open/floor/rogue/ruinedwood/spiral,
 /area/rogue/under/town/basement/keep/grim)
-"xxt" = (
-/obj/structure/bars{
-	color = "#755f48";
-	max_integrity = 9999;
-	name = "rusted bars"
-	},
-/turf/open/floor/rogue/cobble,
-/area/rogue/under/cave/his_vault/puzzle)
 "xxv" = (
 /turf/open/floor/rogue/cobble/mossy,
 /area/rogue/under/underdark/north/grim)
@@ -292943,8 +292886,8 @@ pTK
 oAu
 oWN
 bQa
-kwo
-kwo
+pBd
+dGh
 kwo
 kwo
 kwo
@@ -293324,9 +293267,9 @@ kwo
 dGh
 qmS
 dGh
-kwo
-kwo
-kwo
+dGh
+pBd
+dGh
 kwo
 kwo
 kwo
@@ -293707,8 +293650,8 @@ dGh
 hSZ
 dGh
 dGh
-kwo
-kwo
+pBd
+dGh
 kwo
 kwo
 kwo
@@ -294089,8 +294032,8 @@ dGh
 ggy
 dGh
 fOI
-fOI
-kwo
+uvf
+dGh
 kwo
 dGh
 dGh
@@ -297892,9 +297835,9 @@ kwo
 kwo
 pOB
 cyN
-hFu
-hFu
-hFu
+cyN
+cyN
+cyN
 pAA
 vmK
 pOB
@@ -300179,9 +300122,9 @@ aWH
 vmK
 vmK
 pAA
-xxt
-hFu
-hFu
+cyN
+cyN
+cyN
 cyN
 pOB
 pOB
@@ -300189,9 +300132,9 @@ lmh
 lmh
 lmh
 cyN
-hFu
-hFu
-hFu
+cyN
+cyN
+cyN
 pAA
 pOB
 mtA
@@ -500360,7 +500303,7 @@ oqW
 vOU
 vOU
 oqW
-fci
+vOU
 dfx
 dfx
 dfx
@@ -520164,7 +520107,7 @@ wtF
 iNm
 saf
 mWA
-rOM
+hHR
 aOV
 dFL
 epQ
@@ -522838,7 +522781,7 @@ wtF
 iNm
 saf
 eIJ
-hlr
+hHR
 lIM
 dFL
 geH
@@ -523579,7 +523522,7 @@ rvI
 xgr
 iNm
 njs
-eFG
+iNm
 rkw
 bBP
 vLn
@@ -527485,7 +527428,7 @@ aIL
 jmd
 cBG
 oCL
-dwq
+lMd
 lMd
 nuD
 ipx
@@ -646669,8 +646612,8 @@ wpU
 fhl
 wWZ
 fss
-kzg
-kzg
+mjO
+mjO
 qDJ
 cBG
 qjg

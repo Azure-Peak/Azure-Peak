@@ -62,11 +62,7 @@
 	data["wage_reserve"] = wage_reserve
 	data["below_reserve"] = (data["food_stipend"] && SStreasury.discretionary_fund.balance < wage_reserve) ? TRUE : FALSE
 	data["no_deposit"] = FALSE
-	if((user.job in GLOB.atc_positions) && SSmerchant_trade)
-		data["export_licence"] = list(
-			"left" = SSmerchant_trade.export_licence_left(),
-			"total" = SSmerchant_trade.export_licence_allowance(),
-		)
+	withdraw_tab.add_export_licence(data, user)
 	data["next_market_day_minutes"] = max(1, CEILING(seconds_until_market_day() / 60, 1))
 	data["title"] = ""
 	data["subtitle"] = ""
@@ -97,6 +93,9 @@
 			return TRUE
 		if("toggle_compact")
 			withdraw_tab.compact = !withdraw_tab.compact
+			return TRUE
+		if("toggle_export_licence")
+			withdraw_tab.toggle_export_licence(usr)
 			return TRUE
 		if("refund_budget")
 			if(withdraw_tab.refund_budget(usr))

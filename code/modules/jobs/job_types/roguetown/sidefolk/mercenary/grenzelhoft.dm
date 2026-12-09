@@ -6,6 +6,9 @@
 	outfit = /datum/outfit/job/roguetown/mercenary/grenzelhoft
 	class_select_category = CLASS_CAT_GRENZELHOFT
 	category_tags = list(CTAG_MERCENARY, CTAG_MERCPARTY_VANGUARD)
+	subclass_choices = list(
+		/datum/class_choice/doppelsoldner_weapon,
+	)
 	cmode_music = 'sound/music/combat_grenzelhoft.ogg'
 	subclass_languages = list(/datum/language/grenzelhoftian)
 	traits_applied = list(TRAIT_HEAVYARMOR)
@@ -38,16 +41,6 @@
 	to_chat(H, span_warning("You are a Doppelsoldner - \"Double-pay Mercenary\" - an experienced frontline swordsman trained by the Zenitstadt fencing guild."))
 	backl = /obj/item/rogueweapon/scabbard/gwstrap
 	armor = /obj/item/clothing/suit/roguetown/armor/plate/cuirass/blacksteel
-	if(H.mind)
-		var/weapons = list("Zweihander", "Kriegmesser & Buckler")
-		var/weapon_choice = input(H, "Choose your weapon.", "TAKE UP ARMS") as anything in weapons
-		switch(weapon_choice)
-			if("Zweihander")
-				r_hand = /obj/item/rogueweapon/greatsword/grenz
-			if("Kriegmesser & Buckler") // Buckler cuz they have no shield skill.
-				beltr = /obj/item/rogueweapon/scabbard/sword
-				r_hand = /obj/item/rogueweapon/sword/long/kriegmesser
-				l_hand = /obj/item/rogueweapon/shield/buckler
 	wrists = /obj/item/clothing/wrists/roguetown/bracers
 	belt = /obj/item/storage/belt/rogue/leather
 	neck = /obj/item/clothing/neck/roguetown/gorget
@@ -66,6 +59,19 @@
 		)
 	H.merctype = 7
 
+/datum/class_choice/doppelsoldner_weapon
+	name = "Weapon"
+	options = list(
+		"Zweihander" = list(
+			"r_hand" = /obj/item/rogueweapon/greatsword/grenz,
+		),
+		"Kriegsmesser & Buckler" = list( // Buckler cuz they have no shield skill.
+			"beltr" = /obj/item/rogueweapon/scabbard/sword,
+			"r_hand" = /obj/item/rogueweapon/sword/long/kriegmesser,
+			"l_hand" = /obj/item/rogueweapon/shield/buckler,
+		),
+	)
+
 /datum/advclass/mercenary/grenzelhoft_halberdier
 	name = "Halberdier"
 	tutorial = "You're an experienced soldier skilled in the use of polearms and axes. Your equals make up the bulk of the mercenary guild's forces."
@@ -74,6 +80,9 @@
 	outfit = /datum/outfit/job/roguetown/mercenary/grenzelhoft_halberdier
 	class_select_category = CLASS_CAT_GRENZELHOFT
 	category_tags = list(CTAG_MERCENARY, CTAG_MERCPARTY_VANGUARD)
+	subclass_choices = list(
+		/datum/class_choice/halberdier_weapon,
+	)
 	cmode_music = 'sound/music/combat_grenzelhoft.ogg'
 	subclass_languages = list(/datum/language/grenzelhoftian)
 	traits_applied = list(TRAIT_HEAVYARMOR)
@@ -105,14 +114,6 @@
 	to_chat(H, span_warning("You're an experienced soldier skilled in the use of polearms and axes. Your equals make up the bulk of the mercenary guild's forces."))
 	backl = /obj/item/rogueweapon/scabbard/gwstrap
 	armor = /obj/item/clothing/suit/roguetown/armor/plate/cuirass/blacksteel
-	if(H.mind)
-		var/weapons = list("Halberd", "Partizan")
-		var/weapon_choice = input(H, "Choose your weapon.", "TAKE UP ARMS") as anything in weapons
-		switch(weapon_choice)
-			if("Halberd")
-				r_hand = /obj/item/rogueweapon/halberd
-			if("Partizan")
-				r_hand = /obj/item/rogueweapon/spear/partizan
 	wrists = /obj/item/clothing/wrists/roguetown/bracers
 	belt = /obj/item/storage/belt/rogue/leather
 	neck = /obj/item/clothing/neck/roguetown/gorget
@@ -131,6 +132,14 @@
 		)
 	H.merctype = 7
 
+/datum/class_choice/halberdier_weapon
+	name = "Weapon"
+	slot = "r_hand"
+	options = list(
+		"Halberd" = /obj/item/rogueweapon/halberd,
+		"Partizan" = /obj/item/rogueweapon/spear/partizan,
+	)
+
 //crossbow and axe class. Rearguard. Utility skills, no medium armor, no dodge expert. This is NOT a go-face-first-into-war class.
 /datum/advclass/mercenary/grenzelhoft_crossbowman
 	name = "Armbrustschutze"
@@ -140,6 +149,10 @@
 	outfit = /datum/outfit/job/roguetown/mercenary/grenzelhoft_crossbowman
 	class_select_category = CLASS_CAT_GRENZELHOFT
 	category_tags = list(CTAG_MERCENARY, CTAG_MERCPARTY_MARKSMAN)
+	subclass_choices = list(
+		/datum/class_choice/armbrustschutze_armor,
+		/datum/class_choice/armbrustschutze_weapon,
+	)
 	cmode_music = 'sound/music/combat_grenzelhoft.ogg'
 	subclass_languages = list(/datum/language/grenzelhoftian)
 	traits_applied = list(TRAIT_DODGEEXPERT)
@@ -174,25 +187,6 @@
 	..()
 	to_chat(H, span_warning("You're a proved marksman with a crossbow, and learned how to set up camp and defenses in the wild. The guild needs you."))
 	beltl = /obj/item/rogueweapon/stoneaxe/woodcut/steel
-	if(H.mind)
-		var/armor_options = list("Light Brigandine", "Studded Leather Vest")
-		var/armor_choice = input(H, "Choose your armor.", "DRESS UP") as anything in armor_options
-		switch(armor_choice)
-			if("Light Brigandine")
-				armor = /obj/item/clothing/suit/roguetown/armor/brigandine/light	// find a smithy to fix it
-			if("Studded Leather Vest")
-				armor = /obj/item/clothing/suit/roguetown/armor/leather/studded		// or maintain it yourself!
-		var/weapons = list("Crossbow & 16 Bolts","Heavy Crossbow & 8 Heavy Bolts")
-		var/weapon_choice = input(H, "Choose your weapon.", "RENOCK AND REBOLT") as anything in weapons
-		switch(weapon_choice)
-			if("Crossbow & 16 Bolts")
-				beltr = /obj/item/quiver/bolt/standard
-				r_hand = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow
-			if("Heavy Crossbow & 8 Heavy Bolts")
-				beltr = /obj/item/quiver/bolt/heavy/standard/ //Eight bolts. More than enough to kill anything that moves.
-				r_hand = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/heavy
-				H.change_stat(STATKEY_STR, 1) //Without any statpack or racial modifier, this meets the bare minimum for using the Siegebow as a melee weapon.
-				H.change_stat(STATKEY_SPD, -1)
 	wrists = /obj/item/clothing/wrists/roguetown/bracers
 	belt = /obj/item/storage/belt/rogue/leather
 	neck = /obj/item/clothing/neck/roguetown/gorget
@@ -210,6 +204,32 @@
 		/obj/item/rogueweapon/scabbard/sheath = 1
 		)
 	H.merctype = 7
+
+/datum/class_choice/armbrustschutze_armor
+	name = "Armor"
+	slot = "armor"
+	options = list(
+		"Lightweight Brigandine" = /obj/item/clothing/suit/roguetown/armor/brigandine/light, // find a smithy to fix it
+		"Studded Leather Armor" = /obj/item/clothing/suit/roguetown/armor/leather/studded, // or maintain it yourself!
+	)
+
+/datum/class_choice/armbrustschutze_weapon
+	name = "Weapon"
+	desc = "RENOCK AND REBOLT"
+	options = list(
+		"Crossbow & 16 Bolts" = list(
+			"beltr" = /obj/item/quiver/bolt/standard,
+			"r_hand" = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow,
+		),
+		"Siegebow & 8 Heavy Bolts" = list(
+			"stats" = list(
+				STATKEY_STR = 1, //Without any statpack or racial modifier, this meets the bare minimum for using the Siegebow as a melee weapon.
+				STATKEY_SPD = -1,
+			),
+			"beltr" = /obj/item/quiver/bolt/heavy/standard, //Eight bolts. More than enough to kill anything that moves.
+			"r_hand" = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/heavy,
+		),
+	)
 
 /datum/advclass/mercenary/grenzelhoft_mage
 	name = "Gefechtsgelehrter"

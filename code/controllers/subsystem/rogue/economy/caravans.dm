@@ -75,6 +75,7 @@
 		if(user)
 			to_chat(user, span_warning("The Treasury can't afford this. It has [format_mammon(SStreasury.discretionary_fund.balance)]m and needs [format_mammon(fee)]m."))
 		return FALSE
+	record_treasury_expense(TREASURY_FLOW_ESCORT, treasury_role_of(user), fee)
 	escorted_subroutes[subroute] = ECONOMY_DAY
 	SStreasury.dirty_market_view()
 	log_game("CARAVAN ESCORT hired for [get_subroute_name(subroute)] by [user ? key_name(user) : "system"] (-[format_mammon(fee)]m)")
@@ -154,7 +155,7 @@
 					to_chat(user, span_warning("The Treasury can't afford this. It has [format_mammon(SStreasury.discretionary_fund.balance)]m and needs [format_mammon(needed)]m."))
 				return FALSE
 			for(var/good_id in plan)
-				buy_from_market(user, good_id, plan[good_id], FALSE)
+				buy_from_market(user, good_id, plan[good_id], FALSE, TREASURY_FLOW_CARAVAN_FILL)
 	var/list/scan
 	if(request)
 		scan = scan_order(request)
@@ -172,6 +173,7 @@
 			if(user)
 				to_chat(user, span_warning("The Treasury can't afford this. It has [format_mammon(SStreasury.discretionary_fund.balance)]m and needs [format_mammon(offer_price)]m."))
 			return FALSE
+		record_treasury_expense(TREASURY_FLOW_OFFER, treasury_role_of(user), offer_price)
 	var/datum/caravan_trip/trip = new()
 	trip.route = route
 	trip.sender_name = user?.real_name
@@ -193,39 +195,19 @@
 	var/remembered = remembered_caravans_left > 0
 	if(remembered)
 		remembered_caravans_left--
-		trip.return_at = world.time + CARAVAN_REMEMBERED_TIME
-		addtimer(CALLBACK(src, PROC_REF(return_remembered_caravan), trip), CARAVAN_REMEMBERED_TIME)
+	var/trip_time = remembered ? CARAVAN_REMEMBERED_TIME : CARAVAN_TRIP_TIME
+	trip.return_at = world.time + trip_time
+	addtimer(CALLBACK(src, PROC_REF(return_caravan), trip), trip_time)
 	SStreasury.dirty_market_view()
 	log_game("CARAVAN sent on [get_route_name(route)] by [user ? key_name(user) : "system"][remembered ? " (remembered)" : ""]: request [trip.request_name || "none"], offer [trip.offer_good_id || "none"][trip.sell_offer ? " (sell)" : ""], tribute [trip.tribute_region_id || "none"][trip.sell_tribute ? " (sell)" : ""]")
 	if(user)
 		if(remembered)
 			to_chat(user, span_notice("You remember sending a caravan to [get_route_name(route)] before the start of the week."))
 		else
-			to_chat(user, span_notice("A caravan sets out toward [get_route_name(route)]. It returns shortly before dawn."))
+			to_chat(user, span_notice("A caravan sets out toward [get_route_name(route)]. It returns in [CARAVAN_TRIP_TIME / (1 MINUTES)] minutes."))
 	return TRUE
 
-/datum/controller/subsystem/economy/proc/schedule_caravan_tally()
-	deltimer(caravan_tally_timer)
-	caravan_tally_timer = addtimer(CALLBACK(src, PROC_REF(caravan_tally)), max(1 SECONDS, seconds_until_dawn() * (1 SECONDS) - CARAVAN_TALLY_LEAD), TIMER_STOPPABLE)
-
-/datum/controller/subsystem/economy/proc/caravan_tally()
-	caravan_tally_timer = null
-	resolve_caravans()
-
-/datum/controller/subsystem/economy/proc/seconds_until_caravan_tally()
-	if(caravan_tally_timer)
-		return timeleft(caravan_tally_timer) / (1 SECONDS)
-	var/rate = SSticker?.station_time_rate_multiplier || 1
-	return seconds_until_dawn() + (MIDNIGHT_ROLLOVER / rate - CARAVAN_TALLY_LEAD) / (1 SECONDS)
-
-/datum/controller/subsystem/economy/proc/resolve_caravans()
-	for(var/datum/caravan_trip/trip as anything in caravan_trips)
-		resolve_trip(trip)
-	caravans_used_home += length(caravan_trips)
-	caravan_trips.Cut()
-	SStreasury.dirty_market_view()
-
-/datum/controller/subsystem/economy/proc/return_remembered_caravan(datum/caravan_trip/trip)
+/datum/controller/subsystem/economy/proc/return_caravan(datum/caravan_trip/trip)
 	if(!(trip in caravan_trips))
 		return
 	caravan_trips -= trip

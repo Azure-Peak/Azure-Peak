@@ -51,7 +51,7 @@
 	var/list/choices = list("Accessory", "Breast Quantity", "Breast Size", "Ears", "Ear Color One", "Ear Color Two", "Eye Color", "Skin Color", "Skin Color 2", "Skin Color 3", "Facial Hairstyle", "Facial Hair Color", "Face Detail", "Hairstyle", "Hair Primary Color", "Hair Secondary Gradient", "Hair Secondary Natural Color", "Hair Third Gradient", "Hair Third Dye Color", "Horns", "Horn Color", "Penis", "Penis Size", "Pubes", "Pits", "Tail", "Tail Color One", "Tail Color Two", "Tail Color Three", "Snout", "Snout Color One", "Snout Color Two", "Snout Color Three", "Fluff", "Fluff Color One", "Fluff Color Two", "Testicles", "Testicle Size", "Vagina", "Wings", "Wing Color")
 	if(HAS_TRAIT(H, TRAIT_EDIT_DESCRIPTORS))
 		choices += "Descriptors"
-	var/chosen = input(H, "Change what?", "Appearance") as null|anything in choices
+	var/chosen = tgui_input_list(H, "Change what?", "Appearance", null|choices)
 
 	if(!chosen)
 		return
@@ -64,7 +64,7 @@
 				var/datum/sprite_accessory/hair/head/hair = new hair_type()
 				valid_hairstyles[hair.name] = hair_type
 
-			var/new_style = input(H, "Choose your hairstyle", "Hair Styling") as null|anything in valid_hairstyles
+			var/new_style = tgui_input_list(H, "Choose your hairstyle", "Hair Styling", null|valid_hairstyles)
 			if(new_style)
 				var/obj/item/bodypart/head/head = H.get_bodypart(BODY_ZONE_HEAD)
 				if(head && head.bodypart_features)
@@ -92,7 +92,6 @@
 
 						head.remove_bodypart_feature(current_hair)
 						head.add_bodypart_feature(new_hair)
-						H.update_hair()
 						should_update = TRUE
 
 		if("Hair Primary Color")
@@ -122,11 +121,6 @@
 
 						head.remove_bodypart_feature(current_hair)
 						head.add_bodypart_feature(new_hair)
-
-						H.dna.species.handle_body(H)
-						H.update_body()
-						H.update_hair()
-						H.update_body_parts()
 						should_update = TRUE
 
 		if("Facial Hair Color")
@@ -169,7 +163,6 @@
 				H.eye_color = new_eye_color
 				H.dna.features["eye_color"] = new_eye_color
 				H.dna.update_ui_block(DNA_EYE_COLOR_BLOCK)
-				H.update_body_parts()
 				should_update = TRUE
 
 		if("Skin Color")
@@ -180,21 +173,18 @@
 					H.skin_tone = sanitize_hexcolor(new_skin_color, 6, FALSE)
 				else
 					H.dna.features["mcolor"] = sanitize_hexcolor(new_skin_color, 6, TRUE)
-				H.update_body_parts()
 				should_update = TRUE
 
 		if("Skin Color 2")
 			var/new_skin_color = color_pick_sanitized(H, "Choose your skin color", "Skin Color", H.dna.features["mcolor2"])
 			if(new_skin_color)
 				H.dna.features["mcolor2"] = sanitize_hexcolor(new_skin_color, 6, TRUE)
-			H.update_body_parts()
 			should_update = TRUE
 
 		if("Skin Color 3")
 			var/new_skin_color = color_pick_sanitized(H, "Choose your skin color", "Skin Color", H.dna.features["mcolor3"])
 			if(new_skin_color)
 				H.dna.features["mcolor3"] = sanitize_hexcolor(new_skin_color, 6, TRUE)
-			H.update_body_parts()
 			should_update = TRUE
 
 		if("Hair Secondary Gradient")
@@ -203,7 +193,7 @@
 			for(var/gradient_type in GLOB.hair_gradients)
 				valid_gradients[gradient_type] = gradient_type
 
-			var/new_style = input(H, "Choose your natural gradient", "Secondary Natural Hair Gradient") as null|anything in valid_gradients
+			var/new_style = tgui_input_list(H, "Choose your natural gradient", "Secondary Natural Hair Gradient", null|valid_gradients)
 			if(new_style)
 				var/obj/item/bodypart/head/head = H.get_bodypart(BODY_ZONE_HEAD)
 				if(head && head.bodypart_features)
@@ -265,7 +255,7 @@
 			for(var/gradient_type in GLOB.hair_gradients)
 				valid_gradients[gradient_type] = gradient_type
 
-			var/new_style = input(H, "Choose your dye gradient", "Hair Third Dye Gradient") as null|anything in valid_gradients
+			var/new_style = tgui_input_list(H, "Choose your dye gradient", "Hair Third Dye Gradient", null|valid_gradients)
 			if(new_style)
 				var/obj/item/bodypart/head/head = H.get_bodypart(BODY_ZONE_HEAD)
 				if(head && head.bodypart_features)
@@ -328,7 +318,7 @@
 				var/datum/sprite_accessory/hair/facial/facial = new facial_type()
 				valid_facial_hairstyles[facial.name] = facial_type
 
-			var/new_style = input(H, "Choose your facial hairstyle", "Hair Styling") as null|anything in valid_facial_hairstyles
+			var/new_style = tgui_input_list(H, "Choose your facial hairstyle", "Hair Styling", null|valid_facial_hairstyles)
 			if(new_style)
 				var/obj/item/bodypart/head/head = H.get_bodypart(BODY_ZONE_HEAD)
 				if(head && head.bodypart_features)
@@ -348,7 +338,6 @@
 
 						head.remove_bodypart_feature(current_facial)
 						head.add_bodypart_feature(new_facial)
-						H.update_hair()
 						should_update = TRUE
 
 		if("Accessory")
@@ -358,7 +347,7 @@
 				var/datum/sprite_accessory/accessory/acc = new accessory_type()
 				valid_accessories[acc.name] = accessory_type
 
-			var/new_style = input(H, "Choose your accessory", "Accessory Styling") as null|anything in valid_accessories
+			var/new_style = tgui_input_list(H, "Choose your accessory", "Accessory Styling", null|valid_accessories)
 			if(new_style)
 				var/obj/item/bodypart/head/head = H.get_bodypart(BODY_ZONE_HEAD)
 				if(head && head.bodypart_features)
@@ -379,7 +368,7 @@
 				var/datum/sprite_accessory/face_detail/detail = new detail_type()
 				valid_details[detail.name] = detail_type
 
-			var/new_detail = input(H, "Choose your face detail", "Face Detail") as null|anything in valid_details
+			var/new_detail = tgui_input_list(H, "Choose your face detail", "Face Detail", null|valid_details)
 			if(new_detail)
 				var/obj/item/bodypart/head/head = H.get_bodypart(BODY_ZONE_HEAD)
 				if(head && head.bodypart_features)
@@ -400,7 +389,7 @@
 				var/datum/sprite_accessory/pubes/pube_accessory = new pubes_type()
 				valid_pubes[pube_accessory.name] = pubes_type
 
-			var/new_pubes = input(H, "Style your pubic hair", "Pube Styling") as null|anything in valid_pubes
+			var/new_pubes = tgui_input_list(H, "Style your pubic hair", "Pube Styling", null|valid_pubes)
 			if(new_pubes)
 				var/obj/item/bodypart/chest = H.get_bodypart(BODY_ZONE_CHEST)
 				if(chest && chest.bodypart_features)
@@ -424,7 +413,7 @@
 				var/datum/sprite_accessory/pits/pits_accessory = new pits_type()
 				valid_pits[pits_accessory.name] = pits_type
 
-			var/new_pits = input(H, "Style your armpit hair", "Armpit Hair Styling") as null|anything in valid_pits
+			var/new_pits = tgui_input_list(H, "Style your armpit hair", "Armpit Hair Styling", null|valid_pits)
 			if(new_pits)
 				var/obj/item/bodypart/chest = H.get_bodypart(BODY_ZONE_CHEST)
 				if(chest && chest.bodypart_features)
@@ -447,14 +436,13 @@
 				var/datum/sprite_accessory/penis/penis = new penis_path()
 				valid_penis_types[penis.name] = penis_path
 
-			var/new_style = input(H, "Choose your penis type", "Penis Customization") as null|anything in valid_penis_types
+			var/new_style = tgui_input_list(H, "Choose your penis type", "Penis Customization", null|valid_penis_types)
 			if(new_style)
 				if(new_style == "none")
 					var/obj/item/organ/penis/penis = H.getorganslot(ORGAN_SLOT_PENIS)
 					if(penis)
 						penis.Remove(H)
 						qdel(penis)
-						H.update_body()
 						should_update = TRUE
 				else
 					var/obj/item/organ/penis/penis = H.getorganslot(ORGAN_SLOT_PENIS)
@@ -464,7 +452,6 @@
 					penis.accessory_type = valid_penis_types[new_style]
 					var/datum/sprite_accessory/penis/penis_type = SPRITE_ACCESSORY(penis.accessory_type)
 					penis.accessory_colors = penis_type.get_default_colors(color_key_source_list_from_carbon(H))
-					H.update_body()
 					should_update = TRUE
 
 		if("Testicles")
@@ -473,14 +460,13 @@
 				var/datum/sprite_accessory/testicles/testicles = new testicle_path()
 				valid_testicle_types[testicles.name] = testicle_path
 
-			var/new_style = input(H, "Choose your testicles type", "Testicles Customization") as null|anything in valid_testicle_types
+			var/new_style = tgui_input_list(H, "Choose your testicles type", "Testicles Customization", null|valid_testicle_types)
 			if(new_style)
 				if(new_style == "none")
 					var/obj/item/organ/testicles/testicles = H.getorganslot(ORGAN_SLOT_TESTICLES)
 					if(testicles)
 						testicles.Remove(H)
 						qdel(testicles)
-						H.update_body()
 						should_update = TRUE
 				else
 					var/obj/item/organ/testicles/testicles = H.getorganslot(ORGAN_SLOT_TESTICLES)
@@ -490,7 +476,6 @@
 					testicles.accessory_type = valid_testicle_types[new_style]
 					var/datum/sprite_accessory/testicles/testicles_type = SPRITE_ACCESSORY(testicles.accessory_type)
 					testicles_type.get_default_colors(color_key_source_list_from_carbon(H))
-					H.update_body()
 					should_update = TRUE
 
 		if("Breast Quantity")
@@ -499,7 +484,7 @@
 				var/datum/sprite_accessory/breasts/breasts = new breast_path()
 				valid_breast_types[breasts.name] = breast_path
 
-			var/new_style = input(H, "Choose your breast type", "Breast Customization") as null|anything in valid_breast_types
+			var/new_style = tgui_input_list(H, "Choose your breast type", "Breast Customization", null|valid_breast_types)
 
 			if(new_style)
 				if(new_style == "none")
@@ -507,7 +492,6 @@
 					if(breasts)
 						breasts.Remove(H)
 						qdel(breasts)
-						H.update_body()
 						should_update = TRUE
 				else
 					var/obj/item/organ/breasts/breasts = H.getorganslot(ORGAN_SLOT_BREASTS)
@@ -518,12 +502,11 @@
 					breasts.accessory_type = valid_breast_types[new_style]
 					var/datum/sprite_accessory/breasts/breasts_type = SPRITE_ACCESSORY(breasts.accessory_type)
 					breasts.accessory_colors = breasts_type.get_default_colors(color_key_source_list_from_carbon(H))
-					H.update_body()
 					should_update = TRUE
 
 		if("Vagina")
 			var/list/valid_vagina_types = list("none", "human", "hairy", "spade", "furred", "gaping", "cloaca")
-			var/new_style = input(H, "Choose your vagina type", "Vagina Customization") as null|anything in valid_vagina_types
+			var/new_style = tgui_input_list(H, "Choose your vagina type", "Vagina Customization", null|valid_vagina_types)
 
 			if(new_style)
 				if(new_style == "none")
@@ -531,7 +514,6 @@
 					if(vagina)
 						vagina.Remove(H)
 						qdel(vagina)
-						H.update_body()
 						should_update = TRUE
 				else
 					var/obj/item/organ/vagina/vagina = H.getorganslot(ORGAN_SLOT_VAGINA)
@@ -547,12 +529,11 @@
 						var/datum/sprite_accessory/vagina/vag_type = SPRITE_ACCESSORY(vagina.accessory_type)
 						vagina.color = vag_type.get_default_colors(color_key_source_list_from_carbon(H))
 
-					H.update_body()
 					should_update = TRUE
 
 		if("Breast Size")
 			var/list/breast_sizes = list("Flat", "Slight", "Small", "Moderate", "Large", "Generous", "Heavy", "Massive", "Heaping", "Obscene")
-			var/new_size = input(H, "Choose your breast size", "Breast Size") as null|anything in breast_sizes
+			var/new_size = tgui_input_list(H, "Choose your breast size", "Breast Size", null|breast_sizes)
 			if(new_size)
 				var/obj/item/organ/breasts/breasts = H.getorganslot(ORGAN_SLOT_BREASTS)
 				if(breasts)
@@ -580,12 +561,11 @@
 							size_num = 9
 
 					breasts.breast_size = size_num
-					H.update_body()
 					should_update = TRUE
 
 		if("Penis Size")
 			var/list/penis_sizes = list("small", "average", "large")
-			var/new_size = input(H, "Choose your penis size", "Penis Size") as null|anything in penis_sizes
+			var/new_size = tgui_input_list(H, "Choose your penis size", "Penis Size", null|penis_sizes)
 			if(new_size)
 				var/obj/item/organ/penis/penis = H.getorganslot(ORGAN_SLOT_PENIS)
 				if(penis)
@@ -599,12 +579,11 @@
 							size_num = 3
 
 					penis.penis_size = size_num
-					H.update_body()
 					should_update = TRUE
 
 		if("Testicle Size")
 			var/list/testicle_sizes = list("small", "average", "large")
-			var/new_size = input(H, "Choose your testicle size", "Testicle Size") as null|anything in testicle_sizes
+			var/new_size = tgui_input_list(H, "Choose your testicle size", "Testicle Size", null|testicle_sizes)
 			if(new_size)
 				var/obj/item/organ/testicles/testicles = H.getorganslot(ORGAN_SLOT_TESTICLES)
 				if(testicles)
@@ -618,7 +597,6 @@
 							size_num = 3
 
 					testicles.ball_size = size_num
-					H.update_body()
 					should_update = TRUE
 
 		if("Tail")
@@ -627,14 +605,13 @@
 				var/datum/sprite_accessory/tail/tail = new tail_path()
 				valid_tails[tail.name] = tail_path
 
-			var/new_style = input(H, "Choose your tail", "Tail Customization") as null|anything in valid_tails
+			var/new_style = tgui_input_list(H, "Choose your tail", "Tail Customization", null|valid_tails)
 			if(new_style)
 				if(new_style == "none")
 					var/obj/item/organ/tail/tail = H.getorganslot(ORGAN_SLOT_TAIL)
 					if(tail)
 						tail.Remove(H)
 						qdel(tail)
-						H.update_body()
 						should_update = TRUE
 				else
 					var/obj/item/organ/tail/tail = H.getorganslot(ORGAN_SLOT_TAIL)
@@ -644,7 +621,6 @@
 					tail.accessory_type = valid_tails[new_style]
 					var/datum/sprite_accessory/tail/tail_type = SPRITE_ACCESSORY(tail.accessory_type)
 					tail.accessory_colors = tail_type.get_default_colors(color_key_source_list_from_carbon(H))
-					H.update_body()
 					should_update = TRUE
 
 		if("Tail Color One")
@@ -662,7 +638,6 @@
 					tail.accessory_colors = color_list_to_string(colors)
 					tail.Insert(H, TRUE, FALSE)
 					H.dna.features["tail_color"] = colors[1]
-					H.update_body()
 					should_update = TRUE
 			else
 				to_chat(H, span_warning("You don't have a tail!"))
@@ -682,7 +657,6 @@
 					tail.accessory_colors = color_list_to_string(colors)
 					tail.Insert(H, TRUE, FALSE)
 					H.dna.features["tail_color2"] = colors[2]
-					H.update_body()
 					should_update = TRUE
 			else
 				to_chat(H, span_warning("You don't have a tail!"))
@@ -702,7 +676,6 @@
 					tail.accessory_colors = color_list_to_string(colors)
 					tail.Insert(H, TRUE, FALSE)
 					H.dna.features["tail_color2"] = colors[3]
-					H.update_body()
 					should_update = TRUE
 			else
 				to_chat(H, span_warning("You don't have a tail!"))
@@ -713,14 +686,13 @@
 				var/datum/sprite_accessory/snout/snout = new snout_path()
 				valid_snouts[snout.name] = snout_path
 
-			var/new_style = input(H, "Choose your snout", "Snout Customization") as null|anything in valid_snouts
+			var/new_style = tgui_input_list(H, "Choose your snout", "Snout Customization", null|valid_snouts)
 			if(new_style)
 				if(new_style == "none")
 					var/obj/item/organ/snout/snout = H.getorganslot(ORGAN_SLOT_SNOUT)
 					if(snout)
 						snout.Remove(H)
 						qdel(snout)
-						H.update_body()
 						should_update = TRUE
 				else
 					var/obj/item/organ/snout/snout = H.getorganslot(ORGAN_SLOT_SNOUT)
@@ -730,7 +702,6 @@
 					snout.accessory_type = valid_snouts[new_style]
 					var/datum/sprite_accessory/snout/snout_type = SPRITE_ACCESSORY(snout.accessory_type)
 					snout.accessory_colors = snout_type.get_default_colors(color_key_source_list_from_carbon(H))
-					H.update_body()
 					should_update = TRUE
 
 		if("Snout Color One")
@@ -748,7 +719,6 @@
 					snout.accessory_colors = color_list_to_string(colors)
 					snout.Insert(H, TRUE, FALSE)
 					H.dna.features["snout_color"] = colors[1]
-					H.update_body()
 					should_update = TRUE
 			else
 				to_chat(H, span_warning("You don't have a snout!"))
@@ -768,7 +738,6 @@
 					snout.accessory_colors = color_list_to_string(colors)
 					snout.Insert(H, TRUE, FALSE)
 					H.dna.features["snout_color2"] = colors[2]
-					H.update_body()
 					should_update = TRUE
 			else
 				to_chat(H, span_warning("You don't have a snout!"))
@@ -788,7 +757,6 @@
 					snout.accessory_colors = color_list_to_string(colors)
 					snout.Insert(H, TRUE, FALSE)
 					H.dna.features["snout_color2"] = colors[3]
-					H.update_body()
 					should_update = TRUE
 			else
 				to_chat(H, span_warning("You don't have a snout!"))
@@ -799,14 +767,13 @@
 				var/datum/sprite_accessory/neck_feature/neck_feature = new neck_feature_path()
 				valid_neck_features[neck_feature.name] = neck_feature_path
 
-			var/new_style = input(H, "Choose your fluff", "Fluff Customization") as null|anything in valid_neck_features
+			var/new_style = tgui_input_list(H, "Choose your fluff", "Fluff Customization", null|valid_neck_features)
 			if(new_style)
 				if(new_style == "none")
 					var/obj/item/organ/neck_feature/neck_feature = H.getorganslot(ORGAN_SLOT_NECK_FEATURE)
 					if(neck_feature)
 						neck_feature.Remove(H)
 						qdel(neck_feature)
-						H.update_body()
 						should_update = TRUE
 				else
 					var/obj/item/organ/neck_feature/neck_feature = H.getorganslot(ORGAN_SLOT_NECK_FEATURE)
@@ -816,7 +783,6 @@
 					neck_feature.accessory_type = valid_neck_features[new_style]
 					var/datum/sprite_accessory/neck_feature/neck_feature_type = SPRITE_ACCESSORY(neck_feature.accessory_type)
 					neck_feature.accessory_colors = neck_feature_type.get_default_colors(color_key_source_list_from_carbon(H))
-					H.update_body()
 					should_update = TRUE
 
 		if("Fluff Color One")
@@ -834,7 +800,6 @@
 					neck_feature.accessory_colors = color_list_to_string(colors)
 					neck_feature.Insert(H, TRUE, FALSE)
 					H.dna.features["neck_feature_color"] = colors[1]
-					H.update_body()
 					should_update = TRUE
 			else
 				to_chat(H, span_warning("You don't have fluff!"))
@@ -854,7 +819,6 @@
 					neck_feature.accessory_colors = color_list_to_string(colors)
 					neck_feature.Insert(H, TRUE, FALSE)
 					H.dna.features["neck_feature_color2"] = colors[2]
-					H.update_body()
 					should_update = TRUE
 			else
 				to_chat(H, span_warning("You don't have fluff!"))
@@ -865,14 +829,13 @@
 				var/datum/sprite_accessory/ears/ears = new ears_path()
 				valid_ears[ears.name] = ears_path
 
-			var/new_style = input(H, "Choose your ears", "Ears Customization") as null|anything in valid_ears
+			var/new_style = tgui_input_list(H, "Choose your ears", "Ears Customization", null|valid_ears)
 			if(new_style)
 				if(new_style == "none")
 					var/obj/item/organ/ears/ears = H.getorganslot(ORGAN_SLOT_EARS)
 					if(ears)
 						ears.Remove(H)
 						qdel(ears)
-						H.update_body()
 						should_update = TRUE
 				else
 					var/obj/item/organ/ears/ears = H.getorganslot(ORGAN_SLOT_EARS)
@@ -882,7 +845,6 @@
 					ears.accessory_type = valid_ears[new_style]
 					var/datum/sprite_accessory/ears/ears_type = SPRITE_ACCESSORY(ears.accessory_type)
 					ears.accessory_colors = ears_type.get_default_colors(color_key_source_list_from_carbon(H))
-					H.update_body()
 					should_update = TRUE
 
 		if("Ear Color One")
@@ -900,7 +862,6 @@
 					ears.accessory_colors = color_list_to_string(colors)
 					ears.Insert(H, TRUE, FALSE)
 					H.dna.features["ears_color"] = colors[1]
-					H.update_body()
 					should_update = TRUE
 			else
 				to_chat(H, span_warning("You don't have ears!"))
@@ -920,7 +881,6 @@
 					ears.accessory_colors = color_list_to_string(colors)
 					ears.Insert(H, TRUE, FALSE)
 					H.dna.features["ears_color2"] = colors[2]
-					H.update_body()
 					should_update = TRUE
 			else
 				to_chat(H, span_warning("You don't have ears!"))
@@ -931,14 +891,13 @@
 				var/datum/sprite_accessory/horns/horns = new horns_path()
 				valid_horns[horns.name] = horns_path
 
-			var/new_style = input(H, "Choose your horns", "Horns Customization") as null|anything in valid_horns
+			var/new_style = tgui_input_list(H, "Choose your horns", "Horns Customization", null|valid_horns)
 			if(new_style)
 				if(new_style == "none")
 					var/obj/item/organ/horns/horns = H.getorganslot(ORGAN_SLOT_HORNS)
 					if(horns)
 						horns.Remove(H)
 						qdel(horns)
-						H.update_body()
 						should_update = TRUE
 				else
 					var/obj/item/organ/horns/horns = H.getorganslot(ORGAN_SLOT_HORNS)
@@ -948,7 +907,6 @@
 					horns.accessory_type = valid_horns[new_style]
 					var/datum/sprite_accessory/horns/horns_type = SPRITE_ACCESSORY(horns.accessory_type)
 					horns.accessory_colors = horns_type.get_default_colors(color_key_source_list_from_carbon(H))
-					H.update_body()
 					should_update = TRUE
 
 		if("Horn Color")
@@ -966,7 +924,6 @@
 					horns.accessory_colors = color_list_to_string(colors)
 					horns.Insert(H, TRUE, FALSE)
 					H.dna.features["horns_color"] = colors[1]
-					H.update_body()
 					should_update = TRUE
 			else
 				to_chat(H, span_warning("You don't have horns!"))
@@ -977,14 +934,13 @@
 				var/datum/sprite_accessory/wings/wings = new wings_path()
 				valid_wings[wings.name] = wings_path
 
-			var/new_style = input(H, "Choose your wings", "Wings Customization") as null|anything in valid_wings
+			var/new_style = tgui_input_list(H, "Choose your wings", "Wings Customization", null|valid_wings)
 			if(new_style)
 				if(new_style == "none")
 					var/obj/item/organ/wings/wings = H.getorganslot(ORGAN_SLOT_WINGS)
 					if(wings)
 						wings.Remove(H)
 						qdel(wings)
-						H.update_body()
 						should_update = TRUE
 				else
 					var/obj/item/organ/wings/wings = H.getorganslot(ORGAN_SLOT_WINGS)
@@ -994,7 +950,6 @@
 					wings.accessory_type = valid_wings[new_style]
 					var/datum/sprite_accessory/wings/wings_type = SPRITE_ACCESSORY(wings.accessory_type)
 					wings.accessory_colors = wings_type.get_default_colors(color_key_source_list_from_carbon(H))
-					H.update_body()
 					should_update = TRUE
 
 		if("Wing Color")
@@ -1012,7 +967,6 @@
 					wings.accessory_colors = color_list_to_string(colors)
 					wings.Insert(H, TRUE, FALSE)
 					H.dna.features["wings_color"] = colors[1]
-					H.update_body()
 					should_update = TRUE
 			else
 				to_chat(H, span_warning("You don't have wings!"))
@@ -1026,7 +980,7 @@
 			for(var/path in species_choices)
 				var/datum/descriptor_choice/C = DESCRIPTOR_CHOICE(path)
 				choice_map[C.name] = path
-			var/choice_name = input(H, "Which feature do you want to describe?", "Standard Descriptors") as null|anything in choice_map
+			var/choice_name = tgui_input_list(H, "Which feature do you want to describe?", "Standard Descriptors", null|choice_map)
 			if(!choice_name)
 				return
 			var/choice_type = choice_map[choice_name]
@@ -1036,7 +990,7 @@
 				var/datum/mob_descriptor/descriptor = MOB_DESCRIPTOR(desc_type)
 				if(descriptor)
 					picklist[descriptor.name] = desc_type
-			var/picked_name = input(H, "Choose a new description for [choice_name]:", "Describe Myself") as null|anything in picklist
+			var/picked_name = tgui_input_list(H, "Choose a new description for [choice_name]:", "Describe Myself", null|picklist)
 			if(picked_name)
 				for(var/old_path in picklist)
 					H.remove_mob_descriptor(picklist[old_path])
@@ -1044,6 +998,4 @@
 				should_update = TRUE
 
 	if(should_update)
-		H.update_hair()
 		H.update_body()
-		H.update_body_parts()

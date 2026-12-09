@@ -257,7 +257,7 @@
 		return
 	if(I.stockpile_stamp_applies())
 		if(message)
-			to_chat(user, span_warning("[I] has  a stockpile stamp. The law against cabotage bars its re-export."))
+			to_chat(user, span_warning("[I] has a stockpile stamp. The law against cabotage bars its re-export."))
 		return
 	var/datum/component/unsellable/unsellable = I.GetComponent(/datum/component/unsellable)
 	if(unsellable)

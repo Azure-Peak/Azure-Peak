@@ -722,6 +722,7 @@ const HistoryBlock = (props: { history: HistoryEntry[] }) => {
           </div>
           <div
             style={{ color: INK, lineHeight: 1.5, fontSize: FONT_BODY }}
+            // biome-ignore lint/security/noDangerouslySetInnerHtml: encoded in DM
             dangerouslySetInnerHTML={{ __html: h.text }}
           />
         </div>

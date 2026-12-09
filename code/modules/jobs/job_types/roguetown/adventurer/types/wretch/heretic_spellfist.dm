@@ -100,4 +100,4 @@
 	C.grant_miracles(H, cleric_tier = CLERIC_T1, passive_gain = CLERIC_REGEN_MINOR, devotion_limit = CLERIC_REQ_1, start_maxed = TRUE)
 
 	H.cmode_music = 'sound/music/combat_heretic.ogg'
-	wretch_select_bounty(H)
+	wanted_bounty = new /datum/wanted_bounty/wretch(H)

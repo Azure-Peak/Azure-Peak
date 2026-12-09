@@ -46,11 +46,13 @@
 /area/rogue/under/cave/dukecourt
 	name = "Mad Duke's Manor"
 	loot_budget = LOOT_BUDGET_DUKE_COURT
+	ceiling_protected = TRUE
 	icon_state = "duke"
 	first_time_text = "MAD DUKE'S MANOR"
 	droning_sound = 'sound/music/area/dungeon2.ogg'
 	droning_sound_dusk = null
 	droning_sound_night = null
+	dungeon_area = TRUE
 	deathsight_message = "somewhere betwixt Abyssor's realm and Dendor's bounty"
 	threat_region = THREAT_REGION_AZUREAN_COAST
 	detail_text = DETAIL_TEXT_MAD_DUKE_COURT

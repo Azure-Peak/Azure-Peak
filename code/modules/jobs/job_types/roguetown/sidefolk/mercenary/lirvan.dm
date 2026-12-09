@@ -6,6 +6,10 @@
 	outfit = /datum/outfit/job/roguetown/mercenary/lirvanmerc
 	class_select_category = CLASS_CAT_RACIAL
 	category_tags = list(CTAG_MERCENARY, CTAG_MERCPARTY_VANGUARD)
+	subclass_choices = list(
+		/datum/class_choice/lirvan_weapon,
+		/datum/class_choice/lirvan_patron,
+	)
 	traits_applied = list(TRAIT_SEEPRICES, TRAIT_MEDIUMARMOR)
 	cmode_music = 'sound/music/combat_matthios.ogg'
 	maximum_possible_slots = 2
@@ -59,37 +63,45 @@
 	H.mind.AddSpell(new /obj/effect/proc_holder/spell/self/lirvan_tithe)
 	H.mind.AddSpell(new /datum/action/cooldown/spell/matthios/raze)
 
-	var/list/weapon_choices = list("Staff", "Unarmed")
-	var/weapon_choice = input(H, "Choose your weapon.", "TAKE UP ARMS") as anything in weapon_choices
-	switch(weapon_choice)
-		if("Staff")
-			gloves = /obj/item/clothing/gloves/roguetown/angle
-			shirt = /obj/item/clothing/suit/roguetown/armor/chainmail/hauberk/gold
-			l_hand = /obj/item/rogueweapon/woodstaff/quarterstaff/gold
-			H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_EXPERT, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/combat/staves, SKILL_LEVEL_EXPERT, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/combat/polearms, SKILL_LEVEL_EXPERT, TRUE)
-			H.mind.AddSpell(new /obj/effect/proc_holder/spell/invoked/saxtonhale)
-		if("Unarmed")
-			if(H.gender == FEMALE)
-				shirt = /obj/item/clothing/suit/roguetown/shirt/desertbra
-			gloves = /obj/item/clothing/gloves/roguetown/bandages/pugilist
-			ADD_TRAIT(H, TRAIT_CIVILIZEDBARBARIAN, TRAIT_GENERIC)
-			ADD_TRAIT(H, TRAIT_IGNOREDAMAGESLOWDOWN, TRAIT_GENERIC)
-			H.adjust_skillrank_up_to(/datum/skill/combat/unarmed, SKILL_LEVEL_EXPERT, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/combat/wrestling, SKILL_LEVEL_JOURNEYMAN, TRUE)
-			H.mind.AddSpell(new /obj/effect/proc_holder/spell/self/lirvan_talon)
+/datum/class_choice/lirvan_weapon
+	name = "Weapon"
+	options = list(
+		"Staff" = list(
+			"skills" = list(
+				/datum/skill/combat/swords = SKILL_LEVEL_EXPERT,
+				/datum/skill/combat/staves = SKILL_LEVEL_EXPERT,
+				/datum/skill/combat/polearms = SKILL_LEVEL_EXPERT,
+			),
+			"spells" = list(/obj/effect/proc_holder/spell/invoked/saxtonhale),
+			"gloves" = /obj/item/clothing/gloves/roguetown/angle,
+			"shirt" = /obj/item/clothing/suit/roguetown/armor/chainmail/hauberk/gold,
+			"l_hand" = /obj/item/rogueweapon/woodstaff/quarterstaff/gold,
+		),
+		"Unarmed" = list(
+			"skills" = list(
+				/datum/skill/combat/unarmed = SKILL_LEVEL_EXPERT,
+				/datum/skill/combat/wrestling = SKILL_LEVEL_JOURNEYMAN,
+			),
+			"traits" = list(TRAIT_CIVILIZEDBARBARIAN, TRAIT_IGNOREDAMAGESLOWDOWN),
+			"spells" = list(/obj/effect/proc_holder/spell/self/lirvan_talon),
+			"gloves" = /obj/item/clothing/gloves/roguetown/bandages/pugilist,
+			"femme" = list("shirt" = /obj/item/clothing/suit/roguetown/shirt/desertbra),
+		),
+	)
 
-	if(H.mind)
-		var/list/patron_choices = list("The ORDER and MONARCHY of Astrata", "The WEALTH and POWER of Matthios")
-		var/patron_choice = input(H, "What do you worship?", "Choose a Patron", "The WEALTH and POWER of Matthios") as anything in patron_choices
-		switch(patron_choice)
-			if("The ORDER and MONARCHY of Astrata")
-				H.set_patron(/datum/patron/divine/astrata)
-				H.adjust_skillrank_up_to(/datum/skill/misc/reading, SKILL_LEVEL_EXPERT, TRUE) //idfk what astratans do man
-			if("The WEALTH and POWER of Matthios")
-				H.set_patron(/datum/patron/inhumen/matthios)
-				H.adjust_skillrank_up_to(/datum/skill/misc/athletics, SKILL_LEVEL_JOURNEYMAN, TRUE)
+/datum/class_choice/lirvan_patron
+	name = "Patron"
+	desc = "What do you worship?"
+	options = list(
+		"The WEALTH and POWER of Matthios" = list(
+			"set_patron" = /datum/patron/inhumen/matthios,
+			"skills" = list(/datum/skill/misc/athletics = SKILL_LEVEL_JOURNEYMAN),
+		),
+		"The ORDER and MONARCHY of Astrata" = list(
+			"set_patron" = /datum/patron/divine/astrata,
+			"skills" = list(/datum/skill/misc/reading = SKILL_LEVEL_EXPERT), //idfk what astratans do man
+		),
+	)
 
 /*							,---.
 ,--.	,--.		,--.	,--.	|	|

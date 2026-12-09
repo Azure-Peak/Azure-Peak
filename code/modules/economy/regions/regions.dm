@@ -40,12 +40,14 @@
 	subroute = /datum/trade_subroute/eastern_shores
 	tribute_goods = list(
 		TRADE_GOOD_WOOD,
+		TRADE_GOOD_PLANK,
 		TRADE_GOOD_PORK,
 	)
 	estate_goods = list(
 		TRADE_GOOD_PORK = ESTATE_GOOD_REGULAR,
 		TRADE_GOOD_HAM = ESTATE_GOOD_REGULAR,
 		TRADE_GOOD_WOOD = ESTATE_GOOD_REGULAR,
+		TRADE_GOOD_PLANK = ESTATE_GOOD_REGULAR,
 		TRADE_GOOD_MUSHROOM = ESTATE_GOOD_REGULAR,
 		TRADE_GOOD_FAT = ESTATE_GOOD_OCCASIONAL,
 		TRADE_GOOD_CURED_LEATHER = ESTATE_GOOD_OCCASIONAL,
@@ -208,7 +210,7 @@
 /datum/economic_region/bleakisles
 	region_id = TRADE_REGION_BLEAKISLES
 	name = "Bleakisles"
-	description = "A series of rocky outcrops said to have been created when Comet Syon impacted near the Terrorbog, radiating outward and hurling the islands from the sea itself. What it lacks in fertile land it makes up for in the bounty of its seas. The isles are infested with pirates, the notorious Bleakisles Reavers, who prey on any merchant or fisherman that strays too far from shore."
+	description = "A series of rocky outcrops said to have been created when Comet Syon impacted offshore, radiating outward and hurling the islands from the sea itself. What it lacks in fertile land it makes up for in the bounty of its seas. The isles are infested with pirates, the notorious Bleakisles Reavers, who prey on any merchant or fisherman that strays too far from shore."
 	subroute = /datum/trade_subroute/southern_shore
 	tribute_goods = list(
 		TRADE_GOOD_FISH_FILET,
@@ -252,6 +254,7 @@
 		TRADE_GOOD_COPPER_ORE = ESTATE_GOOD_REGULAR,
 		TRADE_GOOD_TIN_ORE = ESTATE_GOOD_REGULAR,
 		TRADE_GOOD_WOOD = ESTATE_GOOD_REGULAR,
+		TRADE_GOOD_PLANK = ESTATE_GOOD_OCCASIONAL,
 		TRADE_GOOD_MUSHROOM = ESTATE_GOOD_OCCASIONAL,
 		TRADE_GOOD_BRONZE_INGOT = ESTATE_GOOD_OCCASIONAL,
 	)
@@ -347,6 +350,7 @@
 		TRADE_GOOD_MUSHROOM = ESTATE_GOOD_REGULAR,
 		TRADE_GOOD_ROCKNUT = ESTATE_GOOD_OCCASIONAL,
 		TRADE_GOOD_FAT = ESTATE_GOOD_OCCASIONAL,
+		TRADE_GOOD_PLANK = ESTATE_GOOD_OCCASIONAL,
 		TRADE_GOOD_POTATO = ESTATE_GOOD_OCCASIONAL,
 		TRADE_GOOD_TURNIP = ESTATE_GOOD_OCCASIONAL,
 	)

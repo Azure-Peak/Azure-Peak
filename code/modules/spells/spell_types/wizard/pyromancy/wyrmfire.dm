@@ -78,6 +78,9 @@
 	name = "arced fireball"
 	arcshot = TRUE
 
+/obj/projectile/magic/aoe/fireball/rogue/get_blast_radius()
+	return arcyne_aoe_radius
+
 /obj/projectile/magic/aoe/fireball/rogue/on_hit(target, blocked = FALSE)
 	..()
 	var/mob/living/M = ismob(target) ? target : null
@@ -128,7 +131,7 @@
 	if(arcyne_aoe_radius > 0)
 		var/struct_radius = structural_damage_radius ? structural_damage_radius : arcyne_aoe_radius
 		for(var/turf/T in range(struct_radius, epicenter))
-			T.fire_act()
+			T.fire_act(maxlevel = 1)
 			for(var/atom/A in T)
 				if(ismob(A))
 					continue
@@ -211,8 +214,8 @@
 	playsound(epicenter, pick('sound/misc/explode/incendiary (1).ogg', 'sound/misc/explode/incendiary (2).ogg'), 100, TRUE, 5)
 	for(var/turf/T as anything in turfs)
 		new /obj/effect/temp_visual/dragonfire(T)
-		new /obj/effect/curtain_fire(T, PILLAR_OF_FLAME_CURTAIN_LIFE, caster, aim_zone)
-		T.fire_act()
+		new /obj/effect/curtain_fire(T, PILLAR_OF_FLAME_CURTAIN_LIFE, caster, aim_zone, 1)
+		T.fire_act(maxlevel = 1)
 		for(var/atom/A in T)
 			A.fire_act()
 		for(var/mob/living/L in T)
@@ -414,9 +417,9 @@
 		new /obj/effect/temp_visual/fire(T)
 		if(prob(50))
 			new /obj/effect/temp_visual/explosion(T)
-		T.fire_act()
+		T.fire_act(maxlevel = 1)
 		if(prob(hotspot_chance))
-			new /obj/effect/curtain_fire(T, hotspot_life, caster)
+			new /obj/effect/curtain_fire(T, hotspot_life, caster, null, 1)
 		if(istype(T, /turf/closed/wall))
 			T.take_damage(blast_structural, BRUTE, "blunt", TRUE)
 		for(var/atom/A in T)

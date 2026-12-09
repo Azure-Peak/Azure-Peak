@@ -7,7 +7,7 @@
 	var/year_part = copytext(datestamp, 1, 5)
 	var/month_part = copytext(datestamp, 6, 8)
 	var/day = text2num(copytext(datestamp, 9, 11))
-	var/week_of_month = ((day - 1) / 7) + 1
+	var/week_of_month = round((day - 1) / 7) + 1
 	return "[year_part]-[month_part]-W[week_of_month]"
 
 /proc/chronicle_stats_file_path(realtime)
@@ -317,5 +317,6 @@
 	out += chronicle_kv("Revivals (Astrata / Lux)", "[GLOB.azure_round_stats[STATS_ASTRATA_REVIVALS]] / [GLOB.azure_round_stats[STATS_LUX_REVIVALS]]")
 	out += chronicle_kv("Crits / Parries / Yields / Warcries", "[GLOB.azure_round_stats[STATS_CRITS_MADE]] / [GLOB.azure_round_stats[STATS_PARRIES]] / [GLOB.azure_round_stats[STATS_YIELDS]] / [GLOB.azure_round_stats[STATS_WARCRIES]]")
 	out += chronicle_kv("People Smitten / Ankles Broken / Moat Fallers", "[GLOB.azure_round_stats[STATS_PEOPLE_SMITTEN]] / [GLOB.azure_round_stats[STATS_ANKLES_BROKEN]] / [GLOB.azure_round_stats[STATS_MOAT_FALLERS]]")
+	out += chronicle_kv("Exceitium rewards total", "[GLOB.azure_round_stats[STATS_BOUNTY_TOTAL_CLAIMED]]")
 	out += "\n"
 	return jointext(out, "")

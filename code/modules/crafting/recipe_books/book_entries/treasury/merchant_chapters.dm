@@ -325,7 +325,8 @@
 			margin, gnome unlock, pier rental, Harbor Crew, and the fund log remain
 			Merchant/Shophand only.</li> <li>Hails count against the Merchant's daily
 			allotment regardless of who spent them. The Merchant trusts the agent at
-			their own risk. The Writ of Charter can be revoked.</li>
+			their own risk. The Writ of Charter can be revoked.</li> <li>Agent is also
+			able to access export license.</li>
 		</ul>
 
 		<h3>Where it shows</h3>

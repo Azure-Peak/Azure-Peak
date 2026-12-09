@@ -81,12 +81,8 @@ GLOBAL_VAR_INIT(farm_animals, FALSE)
 	var/melee_damage_upper = 0
 	///how much damage this simple animal does to objects, if any.
 	var/obj_damage = 0
-	///How much armour they ignore, as a flat reduction from the targets armour value.
-	var/armor_penetration = 0
 	///Damage type of a simple mob's melee attack, should it do damage.
 	var/melee_damage_type = BRUTE
-	///Type of melee attack
-	var/d_type = "slash"
 	/// Height band this mob's melee attacks favors.
 	var/attack_aim = MOB_AIM_LEVEL
 	/// Explicit list that overrides attack_aim
@@ -173,6 +169,7 @@ GLOBAL_VAR_INIT(farm_animals, FALSE)
 	var/pooprog = 0
 
 	var/swinging = FALSE
+	var/cleaving = FALSE
 
 	var/familiar_headshot_link = null
 	var/familiar_ooc_notes = null
@@ -780,8 +777,9 @@ GLOBAL_VAR_INIT(farm_animals, FALSE)
 
 /mob/living/simple_animal/revive(full_heal = FALSE, admin_revive = FALSE)
 	if(..()) //successfully ressuscitated from death
-		icon = initial(icon)
-		icon_state = icon_living
+		if(icon_living)
+			icon = initial(icon)
+			icon_state = icon_living
 		density = initial(density)
 		mobility_flags = MOBILITY_FLAGS_DEFAULT
 		update_mobility()

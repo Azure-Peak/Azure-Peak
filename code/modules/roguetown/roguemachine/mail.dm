@@ -78,9 +78,10 @@
 			to_chat(user, span_warning("[capitalize(label)] is missing."))
 		if(length(held))
 			SStgui.update_uis(M)
-		else if(!length(missing) && H.has_status_effect(/datum/status_effect/ugotmail)) // we apparently got mail, but never got mail (hint: it was stolen by someone with access to the master mailer)
+		else if(!length(missing) && (H.has_status_effect(/datum/status_effect/ugotmail) || H.has_status_effect(/datum/status_effect/ugotmail/parcel))) // we apparently got mail, but never got mail (hint: it was stolen by someone with access to the master mailer)
 			to_chat(user, span_notice("I look inside the machine and find nothing, how strange."))
 		H.remove_status_effect(/datum/status_effect/ugotmail)
+		H.remove_status_effect(/datum/status_effect/ugotmail/parcel)
 	if(!ishuman(user))
 		return
 	if(claim_daily_supply(user, TRAIT_EXPLOSIVE_SUPPLY))
@@ -235,7 +236,7 @@
 	var/sender_desc = key_name(user)
 	user.log_message("[what][via] to [recipient_desc][signed][contents_note]", LOG_GAME)
 	var/link = archive_letter(recipient_desc, record?["content"], "[sender_desc][signed]", is_package)
-	message_admins("[sender_desc] [what][via] to [recipient_desc][signed][contents_note][link]")
+	message_admins("[html_encode(sender_desc)] [what][via] to [html_encode(recipient_desc)][html_encode(signed)][html_encode(contents_note)][link]")
 	return link
 
 /proc/mail_pen_name(mob/user)
@@ -270,7 +271,7 @@
 	if(pen)
 		choices["Pen name: [pen]"] = MAIL_SIGN_PEN
 	choices["Anonymous"] = MAIL_SIGN_ANON
-	var/picked = input(user, "Who is this from?", "ROGUETOWN") as null|anything in choices
+	var/picked = tgui_input_list(user, "Who is this from?", "ROGUETOWN", null|choices)
 	if(!picked)
 		return null
 	return mail_signature(user, choices[picked])
@@ -301,7 +302,7 @@
 	sender_key = posted_by
 
 /datum/letter_record/proc/show_letter(mob/user)
-	var/header = "[is_package ? "<b>PACKAGE</b> to " : "Letter to "]<b>[recipient]</b><br>From [sender_key]"
+	var/header = "[is_package ? "<b>PACKAGE</b> to " : "Letter to "]<b>[html_encode(recipient)]</b><br>From [html_encode(sender_key)]"
 	return show_parchment(user, "<div style='font-style:normal;font-family:Verdana,Arial,sans-serif;font-size:13px;color:#1a1208'>[header]<hr>[content]</div>", "letterlog")
 
 /proc/archive_letter(recipient, content, sender_key, package = FALSE)
@@ -323,7 +324,11 @@
 	if(!destination)
 		return null
 	for(var/mob/living/carbon/human/H in GLOB.human_list)
-		if(strip_diacritics(H.real_name) == strip_diacritics(destination))
+		if(H.real_name == destination)
+			return H
+	var/plain = strip_diacritics(destination)
+	for(var/mob/living/carbon/human/H in GLOB.human_list)
+		if(strip_diacritics(H.real_name) == plain)
 			return H
 	return null
 
@@ -331,7 +336,11 @@
 	if(!destination)
 		return null
 	for(var/mob/dead/observer/G in GLOB.dead_mob_list)
-		if(G.ckey && strip_diacritics(G.real_name) == strip_diacritics(destination))
+		if(G.ckey && G.real_name == destination)
+			return G
+	var/plain = strip_diacritics(destination)
+	for(var/mob/dead/observer/G in GLOB.dead_mob_list)
+		if(G.ckey && strip_diacritics(G.real_name) == plain)
 			return G
 	return null
 
@@ -388,6 +397,9 @@
 /proc/deliver_mail(obj/item/I, destination, sender, sender_log)
 	if(QDELETED(I) || !destination)
 		return FALSE
+	destination = sanitize_mail_destination(destination)
+	if(!destination)
+		return FALSE
 	if(findtext(destination, "#"))
 		var/obj/structure/roguemachine/mail/box = find_mail_box(destination)
 		if(!box)
@@ -416,22 +428,37 @@
 	var/noun = istype(I, /obj/item/paper) ? "letter" : "parcel"
 	send_ooc_note(sender == MAILER_ANONYMOUS ? "A new [noun] has arrived for you." : "New [noun] from <b>[sender]</b>.", name = destination)
 	if(H)
-		H.apply_status_effect(/datum/status_effect/ugotmail)
+		H.apply_status_effect(mail_alert_effect(I))
 		H.playsound_local(H, 'sound/misc/mail.ogg', 100, FALSE, -1)
 	return TRUE
 
 /proc/sanitize_mail_sender(sender)
 	return sanitize(sender) || MAILER_ANONYMOUS
 
+/// Accepts a HERMES box number ("#12") or a valid character name. Returns canonical text or null.
+/proc/sanitize_mail_destination(destination)
+	if(!istext(destination))
+		return null
+	destination = trim(destination)
+	if(!length(destination))
+		return null
+	if(copytext(destination, 1, 2) == "#")
+		var/static/regex/box_regex = regex(@"^#[0-9]{1,5}$")
+		if(!box_regex.Find(destination))
+			return null
+		var/box_number = text2num(copytext(destination, 2))
+		if(box_number <= 0)
+			return null
+		return "#[box_number]"
+	return reject_bad_name(destination, max_length = MAX_HERMES_NAME_LEN)
+
 /// sender is the optional signature; blank means the letter goes out anonymous.
 /proc/build_sanitized_letter(mob/user, recipient, content, sender)
 	var/obj/item/paper/P = new
-	var/parsed_content = parsemarkdown(html_encode(content), user)
+	var/parsed_content = write_langs(parsemarkdown(html_encode(content), user), user)
 	P.info += "<font face=\"[FOUNTAIN_PEN_FONT]\" color=#14103f>[parsed_content]</font>"
 	P.mailer = sanitize_mail_sender(sender)
-	if(!(findtext(recipient,"#")==1))
-		recipient = reject_bad_name(recipient, max_length=MAX_HERMES_NAME_LEN) // reject_bad_name doesn't let you use #s in names, so we only apply this if it's NOT a hermes number
-	P.mailedto = recipient
+	P.mailedto = sanitize_mail_destination(recipient)
 	P.reload_fields()
 	P.update_icon()
 	return P
@@ -477,7 +504,7 @@
 			var/obj/item/paper/P = build_sanitized_letter(user, params["recipient"], content, signed_as)
 			var/send2place = P.mailedto
 			if(!mail_exists(send2place))
-				to_chat(user, span_warning(mail_fail_msg(send2place)))
+				to_chat(user, span_warning(mail_fail_msg("[params["recipient"]]")))
 				qdel(P)
 				return TRUE
 			sign_mail(P, P.mailer)
@@ -836,9 +863,7 @@
 			to_chat(user, span_warning("The machine doesn't respond."))
 			return
 		if(alert(user, "Send Mail?",,"YES","NO") == "YES")
-			var/send2place = input(user, "Where to? (Person or #number)", "ROGUETOWN", null)
-			if(!(findtext(send2place,"#")==1))
-				send2place = reject_bad_name(send2place, max_length=MAX_HERMES_NAME_LEN) // reject_bad_name doesn't let you use #s in names, so we only apply this if it's NOT a hermes number
+			var/send2place = sanitize_mail_destination(input(user, "Where to? (Person or #number)", "ROGUETOWN", null))
 			if(!send2place)
 				return
 			if(!mail_exists(send2place))
@@ -948,6 +973,7 @@
 /obj/item/roguemachine/mastermail/get_mechanics_examine(mob/user)
 	. = ..()
 	. += span_info("All mail sent through the HERMES is stored here until collected. Opening it will allow one to intercept letters.")
+	. += span_info("Food inside here does not spoil, but it starts spoiling again once taken out.")
 	. += span_info("Any letters removed and read can be re-sealed by clicking this machine with them, which will put them back.")
 	. += span_info("If this is done before the recipient tries to withdraw the mail, they will never know.")
 
@@ -974,6 +1000,22 @@
 		update_icon()
 	SStgui.update_uis(src)
 
+/obj/item/roguemachine/mastermail/Entered(atom/movable/arrived, atom/old_loc)
+	. = ..()
+	for(var/obj/item/reagent_containers/food/snacks/S as anything in arrived.GetAllContents(/obj/item/reagent_containers/food/snacks))
+		if(S.datum_flags & SSobj.processing_flag)
+			STOP_PROCESSING(SSobj, S)
+			S.rot_paused = TRUE
+
+/obj/item/roguemachine/mastermail/Exited(atom/movable/gone, atom/newLoc)
+	. = ..()
+	if(QDELETED(gone))
+		return
+	for(var/obj/item/reagent_containers/food/snacks/S as anything in gone.GetAllContents(/obj/item/reagent_containers/food/snacks))
+		if(S.rot_paused)
+			S.rot_paused = FALSE
+			START_PROCESSING(SSobj, S)
+
 /obj/item/roguemachine/mastermail/proc/record_arrival(obj/item/I)
 	if(!I.mailedto)
 		return
@@ -999,6 +1041,9 @@
 	for(var/obj/item/I in contents)
 		if(I.mailedto == name)
 			. += I
+
+/proc/mail_alert_effect(obj/item/I)
+	return istype(I, /obj/item/paper) ? /datum/status_effect/ugotmail : /datum/status_effect/ugotmail/parcel
 
 /proc/mail_label(obj/item/I)
 	var/label = istype(I, /obj/item/paper) ? "a letter" : "\a [I.name]"
@@ -1067,9 +1112,10 @@
 			to_chat(user, span_warning("I carefully re-seal the letter and place it back in the machine, no one will know."))
 	if(!P.mailer || !P.mailedto)
 		return ..()
+	var/alert_effect = mail_alert_effect(P)
 	for(var/mob/living/carbon/human/H in GLOB.human_list)
-		if(H.real_name == P.mailedto && !H.has_status_effect(/datum/status_effect/ugotmail)) // quietly readd the status if they tried to check their mail while the letter was being spied on
-			H.apply_status_effect(/datum/status_effect/ugotmail)
+		if(H.real_name == P.mailedto && !H.has_status_effect(alert_effect)) // quietly readd the status if they tried to check their mail while the letter was being spied on
+			H.apply_status_effect(alert_effect)
 	if(user.transferItemToLoc(P, src))
 		receive_mail(P, FALSE)
 

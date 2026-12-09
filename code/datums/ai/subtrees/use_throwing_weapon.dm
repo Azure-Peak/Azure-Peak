@@ -85,6 +85,9 @@
 	if(pawn.incapacitated())
 		return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_FAILED
 
+	if(HAS_TRAIT(pawn, TRAIT_DEADITE)) //deadites don't use throwing knives.
+		return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_FAILED
+
 	pawn.face_atom(target)
 	var/min_dist = ai_min_throw_dist(throwingknife)
 	var/windup_until = controller.blackboard[BB_THROW_WINDUP_UNTIL]
@@ -109,6 +112,7 @@
 			return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_FAILED
 		controller.set_blackboard_key(BB_HELD_CONSUMABLE, usable)
 		controller.set_blackboard_key(BB_THROW_WINDUP_UNTIL, world.time + THROW_WINDUP_TIME)
+		SEND_SIGNAL(pawn, COMSIG_LIVING_NPC_BARK, NPC_BARK_THROW_ITEM, target)
 		return AI_BEHAVIOR_INSTANT
 
 	var/obj/item/in_hand = pawn.get_active_held_item()

@@ -7,10 +7,6 @@
 		/datum/advclass/fisher,
 		/datum/advclass/fishermaster,
 	)
-	eligible_regions = list(
-		THREAT_REGION_AZUREAN_COAST,
-		THREAT_REGION_TERRORBOG,
-	)
 	varieties = list(
 		"tackle" = list(
 			"label" = "Tackle",
