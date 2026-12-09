@@ -13,8 +13,7 @@
 	blood_marques_npc = PURGE_BLOOD_MARQUES_NPC
 	blood_marques_played = PURGE_BLOOD_MARQUES_PLAYED
 	dust_boss_corpse = TRUE
-	reward_bonus_mult = NOTORIOUS_BOUNTY_REWARD_MULT * PURGE_REWARD_MULT
-	takeover_bonus_mult = PURGE_REWARD_MULT
+	takeover_bonus_mult = 0
 	writ_type = WRIT_TYPE_PURGE
 	levy_exempt = TRUE
 	guild_cut_rate = 0
@@ -26,10 +25,18 @@
 /datum/quest/kill/notorious_bounty/purge/pick_region_faction_for(datum/threat_region/TR)
 	return get_quest_faction(pick(cult_factions))
 
+/datum/quest/kill/notorious_bounty/purge/calculate_reward(turf/origin_turf, turf/target_turf)
+	return 0
+
+/datum/quest/kill/notorious_bounty/purge/mark_complete()
+	..()
+	SSquestpool.refund_closed_posting(src, QUEST_ISSUE_STATUS_COMPLETED, PURGE_SUCCESS_REFUND, "Purge success refund", "succeeded")
+
 /datum/quest/kill/notorious_bounty/purge/get_extra_explanation()
 	. = list()
 	. += list(list("text" = "Purge contracts are a variant on the normal Notorious contracts, with more difficult opponents that assumes you are facing them with the full might of the Inquisition. To scale difficulty properly, invite fellow members of the Inquisition and mercenaries and adventurers to your entourage."))
 	. += list(list("text" = "It will spawn in heretic NPCs who are powerful and can be possessed by ghost. Their blood is worth [PURGE_BLOOD_MARQUES_NPC] marques if they are not taken over by a ghost, and [PURGE_BLOOD_MARQUES_PLAYED] otherwise."))
+	. += list(list("text" = "Purge contracts do not give mammon rewards, except for a [PURGE_POSTING_COST]m refund if you succeed."))
 	. += list(list("text" = "The selection of heretic you get is random, and currently only a Zizite cult and Graggarite cult is supported as heretic variant."))
 	. += list(list("text" = "Unlike normal Notorious contracts, there's no healing on success or loss."))
 	. += list(list("text" = "You are not immune to being escalated on or attacked for any valid reasons when you go out for a Purge contract as members of the Inquisition."))
