@@ -16,6 +16,8 @@
 	var/ournum
 	var/mailtag
 	var/obfuscated = FALSE
+	/// Whether parcels can be sent to this box or collected from it.
+	var/accepts_parcels = TRUE
 
 /obj/structure/roguemachine/mail/Initialize(mapload)
 	. = ..()
@@ -66,6 +68,15 @@
 		var/obj/item/roguemachine/mastermail/M = SSroguemachine.hermailermaster
 		var/mob/living/carbon/human/H = user
 		var/list/held = M.mail_for(H.real_name)
+		var/parcels_left = FALSE
+		if(!accepts_parcels)
+			var/list/letters = list()
+			for(var/obj/item/I as anything in held)
+				if(istype(I, /obj/item/paper))
+					letters += I
+				else
+					parcels_left = TRUE
+			held = letters
 		var/list/missing = M.collect_missing(H.real_name)
 		var/list/taken = list()
 		for(var/obj/item/I as anything in held)
@@ -78,10 +89,13 @@
 			to_chat(user, span_warning("[capitalize(label)] is missing."))
 		if(length(held))
 			SStgui.update_uis(M)
-		else if(!length(missing) && (H.has_status_effect(/datum/status_effect/ugotmail) || H.has_status_effect(/datum/status_effect/ugotmail/parcel))) // we apparently got mail, but never got mail (hint: it was stolen by someone with access to the master mailer)
+		else if(!parcels_left && !length(missing) && (H.has_status_effect(/datum/status_effect/ugotmail) || H.has_status_effect(/datum/status_effect/ugotmail/parcel))) // we apparently got mail, but never got mail (hint: it was stolen by someone with access to the master mailer)
 			to_chat(user, span_notice("I look inside the machine and find nothing, how strange."))
 		H.remove_status_effect(/datum/status_effect/ugotmail)
-		H.remove_status_effect(/datum/status_effect/ugotmail/parcel)
+		if(parcels_left)
+			to_chat(user, span_warning("[src] holds no parcels. Mine wait at another HERMES."))
+		else
+			H.remove_status_effect(/datum/status_effect/ugotmail/parcel)
 	if(!ishuman(user))
 		return
 	if(claim_daily_supply(user, TRAIT_EXPLOSIVE_SUPPLY))
@@ -403,6 +417,8 @@
 	if(findtext(destination, "#"))
 		var/obj/structure/roguemachine/mail/box = find_mail_box(destination)
 		if(!box)
+			return FALSE
+		if(!box.accepts_parcels && !istype(I, /obj/item/paper))
 			return FALSE
 		stamp_mail(I, destination, sender)
 		I.forceMove(box.loc)
@@ -869,6 +885,10 @@
 			if(!mail_exists(send2place))
 				to_chat(user, span_warning(mail_fail_msg(send2place)))
 				return
+			var/obj/structure/roguemachine/mail/target_box = find_mail_box(send2place)
+			if(target_box && !target_box.accepts_parcels && !istype(P, /obj/item/paper))
+				to_chat(user, span_warning("[target_box] takes no parcels."))
+				return
 			var/sentfrom = mail_signature_prompt(user)
 			if(!sentfrom)
 				return
@@ -939,30 +959,14 @@
 		add_overlay(mutable_appearance(icon, "[icon_state]-s"))
 		set_light(1, 1, 1, l_color = "#ff0d0d")
 
-/obj/structure/roguemachine/mail/receiver
-	name = "TERMES"
-	desc = "The end of the line for a HERMES letter. It cannot send, only receive: letters and parcels addressed to its number are left in the tray beside it."
+/obj/structure/roguemachine/mail/bad
+	desc = "Carrier zads have fallen severely out of fashion ever since the advent of this hydropneumatic mail system. This one is too narrow for parcels: it only takes letters."
 	icon_state = "mail_receiver"
+	accepts_parcels = FALSE
 
-/obj/structure/roguemachine/mail/receiver/get_mechanics_examine(mob/user)
-	. = list()
-	. += span_info("Receives letters and parcels addressed to its number. Collect them from beside the machine.")
-	. += span_info("It cannot be used to write or send mail.")
-
-/obj/structure/roguemachine/mail/receiver/attack_hand(mob/user)
-	return
-
-/obj/structure/roguemachine/mail/receiver/attack_right(mob/user)
-	return
-
-/obj/structure/roguemachine/mail/receiver/ui_interact(mob/user, datum/tgui/ui)
-	return
-
-/obj/structure/roguemachine/mail/receiver/attackby(obj/item/P, mob/user, params)
-	to_chat(user, span_warning("This machine only receives mail."))
-
-/obj/structure/roguemachine/mail/receiver/inqlock()
-	return
+/obj/structure/roguemachine/mail/bad/get_mechanics_examine(mob/user)
+	. = ..()
+	. += span_info("Parcels cannot be sent to this HERMES, and parcels addressed to you must be collected at another one. Letters work as usual.")
 
 /obj/structure/roguemachine/mail/examine(mob/user)
 	. = ..()
