@@ -9,19 +9,14 @@
 	patron_name = "the Archenemy"
 	mob_types = list(
 		/mob/living/carbon/human/species/human/northern/heretical_fiend_no_gear/zizo_cultist = 60,
-		/mob/living/carbon/human/species/human/northern/highwayman/caster/boss/pyromancer = 6,
-		/mob/living/carbon/human/species/human/northern/highwayman/caster/boss/fulgurmancer = 6,
-		/mob/living/carbon/human/species/human/northern/highwayman/caster/boss/geomancer = 6,
-		/mob/living/carbon/human/species/human/northern/highwayman/caster/boss/telomancer = 6,
-		/mob/living/carbon/human/species/human/northern/highwayman/caster/boss/cryomancer = 6,
-		/mob/living/carbon/human/species/human/northern/highwayman/spellblade/boss/blade = 5,
-		/mob/living/carbon/human/species/human/northern/highwayman/spellblade/boss/phalangite = 5,
-		/mob/living/carbon/human/species/human/northern/highwayman/spellblade/boss/macebearer = 5,
-		/mob/living/carbon/human/species/human/northern/highwayman/spellblade/boss/spellfist = 5,
+		/mob/living/carbon/human/species/skeleton/unstrippable_npc/zizo = 30,
+	)
+	lieutenant_mob_types = list(
+		/mob/living/carbon/human/species/human/northern/highwayman/spellblade/champion = 50,
+		/mob/living/carbon/human/species/skeleton/unstrippable_npc/zizo = 50,
 	)
 	boss_mob_types = list(
 		/mob/living/carbon/human/species/human/northern/deranged_knight/zizo = 20,
-		/mob/living/carbon/human/species/human/northern/deranged_knight/zizo_heavy = 15,
 	)
 	boss_name_file = "strings/rt/names/human/humnorm.txt"
 	crime_weights = list(

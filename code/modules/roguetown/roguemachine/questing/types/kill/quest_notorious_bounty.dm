@@ -333,7 +333,9 @@
 		if(!lieutenant)
 			break
 		lieutenant.AddComponent(/datum/component/notorious_combatant, src, null, TRUE)
-		lieutenant_refs += WEAKREF(lieutenant)
+		var/datum/weakref/lieutenant_ref = WEAKREF(lieutenant)
+		lieutenant_refs += lieutenant_ref
+		addtimer(CALLBACK(src, PROC_REF(preserve_boss_corpse), lieutenant_ref), QUEST_BOSS_RENAME_DELAY)
 		spawn_lieutenant_escort(landmark, lieutenant_slot_tp - initial_threat_point(lieutenant.type))
 
 /datum/quest/kill/notorious_bounty/proc/lieutenant_pool()
