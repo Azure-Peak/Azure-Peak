@@ -48,7 +48,7 @@
 		if(is_matthios_amulet(mimic_type))
 			return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_SUSPICIOUS, HERESYDESC_MATTHIOS_ICON)
 		if(is_gronn_amulet(mimic_type))
-			return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ODD, HERESYDESC_GRONN)
+			return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_SUSPICIOUS, HERESYDESC_GRONN)
 		// If it isn't disguised as anything heretical, present it as the "totally innocent" amulet it pretends to be
 		return null
 
