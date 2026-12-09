@@ -852,6 +852,22 @@
 			message += " ([quest_scroll.last_z_level_hint])"
 		to_chat(M, span_info("The scroll whispers to you: [quarry] is[message]."))
 
+/datum/quest/kill/notorious_bounty/proc/whisper_hunter_location(mob/living/outlaw)
+	if(QDELETED(quest_scroll))
+		return
+	var/list/hunters = list()
+	for(var/mob/living/M as anything in get_hunting_party())
+		if(M.stat != DEAD && get_turf(M) && !(WEAKREF(M) in fled_hunters))
+			hunters += M
+	var/mob/living/nearest = get_closest_atom(/mob/living, hunters, outlaw)
+	if(!nearest)
+		return
+	quest_scroll.update_compass(outlaw, get_turf(nearest))
+	var/message = quest_scroll.last_compass_direction
+	if(quest_scroll.last_z_level_hint)
+		message += " ([quest_scroll.last_z_level_hint])"
+	to_chat(outlaw, span_info("The nearest bounty hunter:[message]."))
+
 /datum/quest/kill/notorious_bounty/proc/describe_hunting_party()
 	var/mob/living/bearer = quest_receiver_reference?.resolve()
 	var/list/names = list()

@@ -92,7 +92,10 @@
 	if(outlaw.stat == DEAD)
 		release_dead()
 	refresh_marks()
-	if(outlaw.stat == DEAD || !outlaw.client || outlaw.client.inactivity >= NOTORIOUS_BOUNTY_HUNT_TICK)
+	if(outlaw.stat == DEAD || !outlaw.client)
+		return
+	quest.whisper_hunter_location(outlaw)
+	if(outlaw.client.inactivity >= NOTORIOUS_BOUNTY_HUNT_TICK)
 		return
 	if(quest.hunter_in_range(outlaw))
 		engaged_ticks++
