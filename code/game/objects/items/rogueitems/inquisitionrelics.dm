@@ -683,13 +683,13 @@ Inquisitorial armory down here
 		else
 			working = FALSE
 
-/obj/item/inqarticles/indexer/proc/draw_heretic_blood(mob/living/M, mob/living/user, datum/component/notorious_combatant/heretic)
+/obj/item/inqarticles/indexer/proc/draw_heretic_blood(mob/living/M, mob/living/user, datum/component/heretic_blood/blood)
 	visible_message(span_warning("[user] goes to jab [M] with [src]!"))
-	if(!do_after(user, 20, FALSE, M) || QDELETED(heretic) || !heretic.blood_marques)
+	if(!do_after(user, 20, FALSE, M) || QDELETED(blood))
 		return
 	playsound(M, 'sound/combat/hits/bladed/genstab (1).ogg', 30, FALSE, -1)
-	heretic_marques = heretic.blood_marques
-	heretic.blood_marques = 0
+	heretic_marques = blood.marques
+	qdel(blood)
 	full = TRUE
 	active = FALSE
 	desc = initial(desc)
@@ -716,9 +716,9 @@ Inquisitorial armory down here
 			if(M != subject)
 				return
 
-		var/datum/component/notorious_combatant/heretic = M.GetComponent(/datum/component/notorious_combatant)
-		if(heretic?.blood_marques)
-			draw_heretic_blood(M, user, heretic)
+		var/datum/component/heretic_blood/blood = M.GetComponent(/datum/component/heretic_blood)
+		if(blood)
+			draw_heretic_blood(M, user, blood)
 			return
 
 		if(istype(M, /mob/living/carbon/human/species/skeleton))
