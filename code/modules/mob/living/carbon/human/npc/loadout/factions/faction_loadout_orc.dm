@@ -110,6 +110,33 @@
 		/datum/npc_loadout/weapon/orc_warlord,
 	)
 
+/datum/npc_archetype/orc/warlord/graggarite
+	name = "Graggarite Warlord"
+	job = "Graggarite Warlord"
+	threat_point = THREAT_ELITE_PLUS
+	statpack = /datum/npc_statpack/heavy/t4
+	stat_modifiers = list("strength" = 1, "perception" = 1, "intelligence" = 1)
+	ai_controller = /datum/ai_controller/human_npc/caster/melee
+	loadouts = list(
+		/datum/npc_loadout/kit/graggar_knight_flavor,
+		/datum/npc_loadout/kit/orc_fur_flavor/warlord,
+		/datum/npc_loadout/armor/luxplate/graggar,
+		/datum/npc_loadout/weapon/graggar,
+	)
+
+/datum/npc_archetype/orc/warlord/juggernaut/graggarite
+	name = "Graggarite Juggernaut"
+	job = "Graggarite Juggernaut"
+	threat_point = THREAT_ELITE_PLUS
+	stat_modifiers = list("strength" = 1, "constitution" = 1, "perception" = 1, "intelligence" = 1)
+	ai_controller = /datum/ai_controller/human_npc/caster/melee
+	loadouts = list(
+		/datum/npc_loadout/kit/graggar_knight_flavor,
+		/datum/npc_loadout/kit/orc_fur_flavor/warlord,
+		/datum/npc_loadout/armor/luxplate/graggar_heavy,
+		/datum/npc_loadout/weapon/orc_warlord,
+	)
+
 //** BODY **//
 
 /datum/npc_body/orc/juggernaut/get_head_sellprice()

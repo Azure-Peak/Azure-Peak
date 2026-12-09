@@ -40,6 +40,7 @@
 	var/blood_marques_npc = 0
 	var/blood_marques_played = 0
 	var/dust_boss_corpse = FALSE
+	var/lieutenant_slot_tp = NOTORIOUS_BOUNTY_LIEUTENANT_SLOT_TP
 	var/takeover_bonus_mult = 1
 	var/offers_takeover = TRUE
 	var/hunt_tick_id
@@ -333,7 +334,7 @@
 			break
 		lieutenant.AddComponent(/datum/component/notorious_combatant, src, null, TRUE)
 		lieutenant_refs += WEAKREF(lieutenant)
-		spawn_lieutenant_escort(landmark, NOTORIOUS_BOUNTY_LIEUTENANT_SLOT_TP - initial_threat_point(lieutenant.type))
+		spawn_lieutenant_escort(landmark, lieutenant_slot_tp - initial_threat_point(lieutenant.type))
 
 /datum/quest/kill/notorious_bounty/proc/lieutenant_pool()
 	if(length(faction.lieutenant_mob_types))

@@ -13,6 +13,7 @@
 	blood_marques_npc = PURGE_BLOOD_MARQUES_NPC
 	blood_marques_played = PURGE_BLOOD_MARQUES_PLAYED
 	dust_boss_corpse = TRUE
+	lieutenant_slot_tp = PURGE_LIEUTENANT_SLOT_TP
 	takeover_bonus_mult = 0
 	writ_type = WRIT_TYPE_PURGE
 	levy_exempt = TRUE
