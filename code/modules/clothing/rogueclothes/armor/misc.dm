@@ -48,6 +48,7 @@
 	mob_overlay_icon = 'icons/roguetown/clothing/onmob/shirts.dmi'
 	sleeved = 'icons/roguetown/clothing/onmob/helpers/sleeves_shirts.dmi'
 	allowed_sex = list(MALE)
+	salvage_result = /obj/item/natural/fur
 
 /obj/item/clothing/suit/roguetown/armor/longcoat/snowdress
 	name = "snowdress"
@@ -60,6 +61,7 @@
 	sleeved = 'icons/roguetown/clothing/onmob/helpers/sleeves_shirts.dmi'
 	allowed_sex = list(FEMALE)
 	boobed = FALSE
+	salvage_result = /obj/item/natural/fur
 
 /obj/item/clothing/suit/roguetown/armor/workervest
 	name = "striped tunic"

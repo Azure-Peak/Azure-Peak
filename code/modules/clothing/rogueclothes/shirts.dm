@@ -1149,7 +1149,6 @@
 	item_state = "nshirt"
 	r_sleeve_status = SLEEVE_NORMAL
 	l_sleeve_status = SLEEVE_NORMAL
-	body_parts_covered = CHEST|VITAL
 	boobed = FALSE
 	color = CLOTHING_WHITE
 
@@ -1162,7 +1161,6 @@
 	item_state = "nshirt"
 	r_sleeve_status = SLEEVE_NORMAL
 	l_sleeve_status = SLEEVE_NORMAL
-	body_parts_covered = CHEST|VITAL
 	boobed = FALSE
 	color = CLOTHING_WHITE
 
