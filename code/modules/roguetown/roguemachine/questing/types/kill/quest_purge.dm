@@ -29,7 +29,6 @@
 	. = list()
 	. += list(list("text" = "Purge contracts are a variant on the normal Notorious contracts, with more difficult opponents that assumes you are facing them with the full might of the Inquisition. To scale difficulty properly, invite fellow members of the Inquisition and mercenaries and adventurers to your entourage."))
 	. += list(list("text" = "It will spawn in heretic NPCs who are powerful and can be possessed by ghost. Their blood is worth [PURGE_BLOOD_MARQUES_NPC] marques if they are not taken over by a ghost, and [PURGE_BLOOD_MARQUES_PLAYED] otherwise."))
-	. += list(list("text" = "Remember to INDEX the blood of the dead heretics and then send it through HERMES to receive your rewards."))
 	. += list(list("text" = "The selection of heretic you get is random, and currently only a Zizite cult and Graggarite cult is supported as heretic variant."))
 	. += list(list("text" = "Unlike normal Notorious contracts, there's no healing on success or loss."))
 	. += list(list("text" = "You are not immune to being escalated on or attacked for any valid reasons when you go out for a Purge contract as members of the Inquisition."))

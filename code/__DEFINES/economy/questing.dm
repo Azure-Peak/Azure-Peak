@@ -366,7 +366,7 @@
 // Grace period between the boss dying and the player being released to a ghost.
 #define NOTORIOUS_BOUNTY_DEATH_RELEASE (5 SECONDS)
 
-// Marques HERMES pays for an INDEXER of blood drawn from a Purge heretic.
+// Marques Otava mails to the Purge issuer when a Purge heretic dies.
 #define PURGE_BLOOD_MARQUES_PLAYED 12
 #define PURGE_BLOOD_MARQUES_NPC 2
 #define PURGE_POSTING_COST 100

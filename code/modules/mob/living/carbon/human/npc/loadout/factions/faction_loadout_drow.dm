@@ -174,6 +174,7 @@
 
 /datum/npc_loadout/weapon/drow_scourge
 	r_hand = /obj/item/rogueweapon/whip/spiderwhip
+	beltl = /obj/item/rogueweapon/huntingknife/idagger/steel/elvish
 
 /datum/npc_loadout/weapon/drow_drider
 	traits = list(TRAIT_DUALWIELDER)

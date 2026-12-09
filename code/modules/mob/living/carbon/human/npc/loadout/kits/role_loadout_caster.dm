@@ -107,5 +107,6 @@
 
 /datum/npc_loadout/kit/caster_magister
 	r_hand = /obj/item/rogueweapon/woodstaff/implement/greater
+	beltl = /obj/item/rogueweapon/huntingknife/idagger/steel
 	wrists = /obj/item/clothing/wrists/roguetown/bracers/leather
 	neck = /obj/item/clothing/neck/roguetown/coif

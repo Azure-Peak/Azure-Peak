@@ -696,14 +696,6 @@
 
 	if(istype(P, /obj/item/inqarticles/indexer))
 		if((HAS_TRAIT(user, TRAIT_INQUISITION) || HAS_TRAIT(user, TRAIT_PURITAN)))
-			var/obj/item/inqarticles/indexer/sample = P
-			if(sample.heretic_marques)
-				budget2change(sample.heretic_marques, user, "MARQUE")
-				record_round_statistic(STATS_MARQUES_MADE, sample.heretic_marques)
-				sample.fullreset(user)
-				visible_message(span_warning("[user] sends something."))
-				playsound(loc, 'sound/misc/disposalflush.ogg', 100, FALSE, -1)
-				return
 			to_chat(user, span_warning("It needs to be paired with a slip or confession."))
 			return
 

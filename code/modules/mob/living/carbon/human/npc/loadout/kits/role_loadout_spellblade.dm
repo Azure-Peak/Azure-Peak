@@ -79,9 +79,13 @@
 
 /datum/npc_loadout/kit/spellblade/spellfist/katar/expert
 	skills = list(/datum/skill/combat/unarmed = SKILL_LEVEL_EXPERT)
+	weapons = list(
+		list(/obj/item/rogueweapon/katar),
+	)
 
 /datum/npc_loadout/kit/spellblade/spellfist/knuckles/expert
 	skills = list(/datum/skill/combat/unarmed = SKILL_LEVEL_EXPERT)
+	gloves = /obj/item/clothing/gloves/roguetown/knuckles
 
 /datum/npc_loadout/kit/spellblade_champion
 	armor = list(
@@ -89,3 +93,31 @@
 		/obj/item/clothing/suit/roguetown/armor/plate/cuirass/iron = 50,
 	)
 	wrists = /obj/item/clothing/wrists/roguetown/bracers/iron
+
+/datum/npc_loadout/weapon/spellblade_boss
+	abstract_type = /datum/npc_loadout/weapon/spellblade_boss
+	clear_slots = list("l_hand", "r_hand")
+	beltl = /obj/item/rogueweapon/huntingknife/idagger/steel
+
+/datum/npc_loadout/weapon/spellblade_boss/blade
+	weapons = list(
+		list(/obj/item/rogueweapon/sword, /obj/item/rogueweapon/shield/heater),
+		list(/obj/item/rogueweapon/sword/sabre, /obj/item/rogueweapon/shield/buckler),
+		list(/obj/item/rogueweapon/sword/rapier, /obj/item/rogueweapon/shield/buckler),
+		list(/obj/item/rogueweapon/sword/long),
+	)
+
+/datum/npc_loadout/weapon/spellblade_boss/phalangite
+	weapons = list(
+		list(/obj/item/rogueweapon/spear/spellblade, /obj/item/rogueweapon/shield/heater),
+		list(/obj/item/rogueweapon/spear/spellblade),
+	)
+
+/datum/npc_loadout/weapon/spellblade_boss/macebearer
+	weapons = list(
+		list(/obj/item/rogueweapon/mace/steel, /obj/item/rogueweapon/shield/heater),
+		list(/obj/item/rogueweapon/mace/warhammer/steel, /obj/item/rogueweapon/shield/heater),
+		list(/obj/item/rogueweapon/stoneaxe/woodcut/steel, /obj/item/rogueweapon/shield/heater),
+		list(/obj/item/rogueweapon/mace/goden/steel),
+		list(/obj/item/rogueweapon/greataxe/steel),
+	)

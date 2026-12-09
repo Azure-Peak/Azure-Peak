@@ -15,7 +15,7 @@
 	combatant_name = _combatant_name
 	lieutenant = _lieutenant
 	if(!lieutenant && quest.blood_marques_npc)
-		parent.AddComponent(/datum/component/heretic_blood, quest.blood_marques_npc)
+		parent.AddComponent(/datum/component/heretic_blood, quest.blood_marques_npc, quest.quest_giver_name)
 	hunter_mark_key = "notorious_hunter_[REF(src)]"
 
 /datum/component/notorious_combatant/Destroy()
@@ -37,7 +37,7 @@
 	if(lieutenant)
 		combatant_name = outlaw.real_name
 	else if(quest.blood_marques_played)
-		outlaw.AddComponent(/datum/component/heretic_blood, quest.blood_marques_played)
+		outlaw.AddComponent(/datum/component/heretic_blood, quest.blood_marques_played, quest.quest_giver_name)
 	temper()
 	RegisterSignal(outlaw, COMSIG_LIVING_DEATH, PROC_REF(on_death))
 	// Prevent the mob from getting instaambushed

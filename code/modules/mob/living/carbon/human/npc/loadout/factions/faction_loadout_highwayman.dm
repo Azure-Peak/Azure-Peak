@@ -367,6 +367,7 @@
 		/datum/npc_loadout/kit/bandit_flavor,
 		/datum/npc_loadout/kit/spellblade/blade,
 		/datum/npc_loadout/kit/spellblade_champion,
+		/datum/npc_loadout/weapon/spellblade_boss/blade,
 	)
 
 /datum/npc_archetype/highwayman/spellblade/boss/phalangite
@@ -376,6 +377,7 @@
 		/datum/npc_loadout/kit/bandit_flavor,
 		/datum/npc_loadout/kit/spellblade/phalangite,
 		/datum/npc_loadout/kit/spellblade_champion,
+		/datum/npc_loadout/weapon/spellblade_boss/phalangite,
 	)
 
 /datum/npc_archetype/highwayman/spellblade/boss/macebearer
@@ -385,6 +387,7 @@
 		/datum/npc_loadout/kit/bandit_flavor,
 		/datum/npc_loadout/kit/spellblade/macebearer,
 		/datum/npc_loadout/kit/spellblade_champion,
+		/datum/npc_loadout/weapon/spellblade_boss/macebearer,
 	)
 
 /datum/npc_archetype/highwayman/spellblade/boss/spellfist

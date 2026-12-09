@@ -222,6 +222,7 @@
 	)
 
 /datum/npc_loadout/weapon/orc_warlord
+	backr = /obj/item/rogueweapon/stoneaxe/woodcut/steel
 	weapons = list(
 		list(/obj/item/rogueweapon/halberd/bardiche),
 		list(/obj/item/rogueweapon/halberd),

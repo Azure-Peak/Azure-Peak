@@ -506,7 +506,6 @@ Inquisitorial armory down here
 	sellprice = 0
 	verb_exclaim = "blares"
 	var/cursedblood
-	var/heretic_marques = 0
 	var/active
 	var/mob/living/carbon/subject
 	var/hasSubject = FALSE
@@ -604,7 +603,6 @@ Inquisitorial armory down here
 	possible_item_intents = list(/datum/intent/use)
 	user.update_a_intents()
 	cursedblood = initial(cursedblood)
-	heretic_marques = initial(heretic_marques)
 	working = initial(working)
 	subject = initial(subject)
 	hasSubject = FALSE
@@ -683,24 +681,6 @@ Inquisitorial armory down here
 		else
 			working = FALSE
 
-/obj/item/inqarticles/indexer/proc/draw_heretic_blood(mob/living/M, mob/living/user, datum/component/heretic_blood/blood)
-	visible_message(span_warning("[user] goes to jab [M] with [src]!"))
-	if(!do_after(user, 20, FALSE, M) || QDELETED(blood))
-		return
-	playsound(M, 'sound/combat/hits/bladed/genstab (1).ogg', 30, FALSE, -1)
-	heretic_marques = blood.marques
-	qdel(blood)
-	full = TRUE
-	active = FALSE
-	desc = initial(desc)
-	desc += span_notice(" It contains the blood of [M.real_name]!")
-	possible_item_intents = list(/datum/intent/use)
-	user.update_a_intents()
-	icon_state = "indexer_cursed"
-	update_icon()
-	playsound(src, 'sound/items/indexer_cursed.ogg', 100, FALSE, 3)
-	say("CURSED BLOOD!")
-
 /obj/item/inqarticles/indexer/attack(mob/living/M, mob/living/user)
 	. = ..()
 	if(HAS_TRAIT(user, TRAIT_INQUISITION))
@@ -715,11 +695,6 @@ Inquisitorial armory down here
 		if(subject)
 			if(M != subject)
 				return
-
-		var/datum/component/heretic_blood/blood = M.GetComponent(/datum/component/heretic_blood)
-		if(blood)
-			draw_heretic_blood(M, user, blood)
-			return
 
 		if(istype(M, /mob/living/carbon/human/species/skeleton))
 			visible_message(span_warning("[user] goes to jab [M] with [src]!"))

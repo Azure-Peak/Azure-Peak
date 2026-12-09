@@ -63,6 +63,7 @@
 	head = /obj/item/clothing/head/roguetown/helmet/goblin
 	belt = /obj/item/storage/belt/rogue/leather
 	beltl = /obj/item/storage/belt/rogue/pouch/bombs
+	beltr = /obj/item/rogueweapon/stoneaxe/handaxe
 	backr = /obj/item/storage/backpack/rogue/satchel
 	backpack_contents = list(/obj/item/explosive/fused/bottle = 6)
 	var/loadout = rand(1, 3)
