@@ -234,9 +234,6 @@ GLOBAL_VAR_INIT(branded_livestock_herds, 0)
 /datum/component/domestic_animal/proc/wants_milk(obj/item/item)
 	return udder && istype(item, /obj/item/reagent_containers/glass)
 
-/datum/component/domestic_animal/proc/is_husbandry_work(obj/item/item, mob/user)
-	return wants_slaughter(user) || wants_shear(item, user) || wants_milk(item)
-
 /datum/component/domestic_animal/proc/on_attackby(datum/source, obj/item/item, mob/user, params)
 	SIGNAL_HANDLER
 	if(wants_slaughter(user))
