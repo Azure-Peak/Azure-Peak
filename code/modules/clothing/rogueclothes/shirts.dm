@@ -1147,8 +1147,8 @@
 	desc = "'Light' in the relative sense, these tunics come from the hands of Gronnic pilgrims who've survived their trek to Azuria. The \
 	vibrant dyes lessen the chance of losing another's track in a blizzard; an unsurprisingly common issue to the north."
 	alternate_worn_layer = TABARD_LAYER
-	icon_state = "nshirt"
-	item_state = "nshirt"
+	icon_state = "nbshirt"
+	item_state = "nbshirt"
 	r_sleeve_status = SLEEVE_NORMAL
 	l_sleeve_status = SLEEVE_NORMAL
 	boobed = FALSE
