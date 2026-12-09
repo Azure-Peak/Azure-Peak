@@ -3,6 +3,8 @@
 	chronicle_order = QUEST_CHRONICLE_ORDER_PURGE
 	pool_weight = 0
 	rumor_cost = 0
+	hunt_duration = PURGE_HUNT_TIMER
+	hunt_overtime_max = QUEST_KILL_HUNT_OVERTIME_MAX
 	hunt_warn_text = "before the heretic escapes"
 	hunt_timeout_text = "<b>The heretic has escaped.</b> The scroll crumbles to ash."
 	quarry_noun = "heretic"

@@ -51,6 +51,7 @@
 	var/list/outside_warned = list()
 	var/list/watched_fighters = list()
 	var/list/interference_strikes = list()
+	var/list/interference_struck_at = list()
 	var/list/interference_forces = list()
 	var/datum/targetting_datum/basic/marked/interference_targetting
 	var/interference_levy_type = /mob/living/carbon/human/species/human/northern/militia
@@ -541,6 +542,7 @@
 		taken = TRUE
 	if(taken)
 		start_ground()
+		log_takeover()
 	spawn_reinforcements(unfilled)
 	spawn_lieutenant_goons(unfilled_lieutenants)
 	quest_scroll?.update_quest_text()
@@ -548,7 +550,6 @@
 		notify_spectators()
 
 /datum/quest/kill/notorious_bounty/proc/hand_over_boss(datum/component/notorious_combatant/combatant, mob/dead/chosen)
-	var/mob/living/outlaw = combatant.parent
 	combatant.take_control(chosen)
 	var/player_bonus = NOTORIOUS_BOUNTY_LIEUTENANT_BONUS
 	if(!combatant.lieutenant)
@@ -557,16 +558,17 @@
 	player_bonus = round(player_bonus * takeover_bonus_mult)
 	reward_amount += player_bonus
 	announce_to_bearer("<b>[combatant.combatant_name] has been warned of you.</b> The reward rises by [player_bonus] mammon.")
-	var/mob/living/bearer = quest_receiver_reference?.resolve()
-	var/datum/fellowship/F = bearer?.current_fellowship
-	var/mob/living/party_leader = F?.get_leader()
-	var/hunter_text = "an unknown party"
-	if(party_leader)
-		hunter_text = "a fellowship led by [key_name_admin(party_leader)]"
-	else if(bearer)
-		hunter_text = key_name_admin(bearer)
-	var/turf/outlaw_turf = get_turf(outlaw)
-	message_admins("[key_name_admin(outlaw)] has taken over notorious bounty '[combatant.combatant_name]' at [ADMIN_COORDJMP(outlaw_turf)] ([region]), fighting [hunter_text].")
+
+/datum/quest/kill/notorious_bounty/proc/log_takeover()
+	var/list/outlaws = list()
+	for(var/datum/component/notorious_combatant/combatant as anything in get_combatants())
+		var/mob/living/outlaw = combatant.parent
+		if(outlaw.client)
+			outlaws += "[key_name_admin(outlaw)] as [combatant.combatant_name][combatant.lieutenant ? " (lieutenant)" : ""]"
+	var/list/hunters = list()
+	for(var/mob/living/M as anything in get_hunting_party())
+		hunters += key_name_admin(M)
+	message_admins("[quest_type] '[boss_name]' at [ADMIN_COORDJMP(leash_origin)] ([region]) was taken over. Outlaws: [english_list(outlaws, nothing_text = "none")]. Hunters: [english_list(hunters, nothing_text = "none")].")
 
 /datum/quest/kill/notorious_bounty/proc/notify_spectators()
 	var/list/bosses = living_bosses()
@@ -596,6 +598,7 @@
 	time_outside.Cut()
 	outside_warned.Cut()
 	interference_strikes.Cut()
+	interference_struck_at.Cut()
 	for(var/datum/weakref/W as anything in interference_forces.Copy())
 		despawn_interference_force(W)
 	for(var/datum/weakref/W as anything in watched_fighters)
@@ -715,6 +718,9 @@
 	var/datum/weakref/W = WEAKREF(intruder)
 	if((W in engaged_hunters) || (W in fled_hunters) || interference_strikes[W] >= NOTORIOUS_BOUNTY_INTERFERENCE_STRIKES)
 		return
+	if((W in interference_struck_at) && world.time - interference_struck_at[W] < NOTORIOUS_BOUNTY_INTERFERENCE_STRIKE_GAP)
+		return
+	interference_struck_at[W] = world.time
 	interference_strikes[W]++
 	if(interference_strikes[W] < NOTORIOUS_BOUNTY_INTERFERENCE_STRIKES)
 		to_chat(intruder, span_userdanger("You are interfering with a [quest_type] contract. Attack again and reinforcements will be sent after you."))

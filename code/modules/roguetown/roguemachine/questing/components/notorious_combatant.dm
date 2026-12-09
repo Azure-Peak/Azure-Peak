@@ -136,7 +136,9 @@
 	UnregisterSignal(outlaw, COMSIG_LIVING_DEATH)
 	stand_down()
 	to_chat(outlaw, span_warning("Your spirit slips free. Watch the last of the battle, or move to Necra's embrace and dream of a new lyfe."))
-	message_admins("[key_name_admin(outlaw)] was released from notorious bounty '[combatant_name]' after dying to the hunting party")
+	if(!paid)
+		var/turf/outlaw_turf = get_turf(outlaw)
+		message_admins("[key_name_admin(outlaw)] died in notorious bounty '[combatant_name]' at [ADMIN_COORDJMP(outlaw_turf)] ([quest.region]) without earning TRIUMPH and was released.")
 	outlaw.ghostize(FALSE)
 	ADD_TRAIT(outlaw, TRAIT_NPC_EXAMINE, TRAIT_GENERIC)
 
