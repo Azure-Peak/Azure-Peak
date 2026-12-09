@@ -505,6 +505,34 @@
 		return null
 	return RANGE_TURFS(blast_radius, original)
 
+/obj/projectile/proc/zcross_drop(turf/below)
+	var/turf/landing = below
+	while(istype(landing, /turf/open/transparent/openspace) && GET_TURF_BELOW(landing))
+		landing = GET_TURF_BELOW(landing)
+	if(hitscan)
+		finalize_hitscan_and_generate_tracers(FALSE)
+	STOP_PROCESSING(SSprojectiles, src)
+	moveToNullspace()
+	var/blast_radius = get_blast_radius()
+	if(blast_radius > 0)
+		for(var/turf/danger as anything in RANGE_TURFS(blast_radius, landing))
+			if(danger != landing && !danger.density)
+				new /obj/effect/temp_visual/telegraph/zcross(danger)
+	new /obj/effect/temp_visual/telegraph/zcross(landing, hitscan ? null : src, nondirectional_sprite ? 0 : 180)
+	playsound(landing, "whiz", 100, FALSE)
+	landing.visible_message(span_warning("[src] comes arcing down from above!"))
+	addtimer(CALLBACK(src, PROC_REF(zcross_land), landing), ZCROSS_STRIKE_DELAY)
+
+/obj/projectile/proc/zcross_land(turf/landing)
+	if(QDELETED(src))
+		return
+	forceMove(landing)
+	original = landing
+	process_hit(landing, select_target(landing))
+	if(!QDELETED(src))
+		handle_drop()
+		qdel(src)
+
 /obj/projectile/proc/flight_warning_turfs()
 	var/turf/aimed_turf = get_turf(original)
 	if(arcshot)
@@ -642,6 +670,8 @@
 				SEND_SIGNAL(aimed_at, COMSIG_LIVING_PROJECTILE_INCOMING, src)
 	if(hitscan)
 		process_hitscan()
+		if(!loc)
+			return
 	if(!(datum_flags & PROCESSING_PROJECTILE))
 		START_PROCESSING(SSprojectiles, src)
 	pixel_move(1, FALSE)	//move it now!
@@ -730,7 +760,7 @@
 		process_homing()
 	var/forcemoved = FALSE
 	for(var/i in 1 to SSprojectiles.global_iterations_per_move)
-		if(QDELETED(src))
+		if(QDELETED(src) || !loc)
 			return
 		trajectory.increment(trajectory_multiplier)
 		var/turf/T = trajectory.return_turf()
@@ -753,7 +783,7 @@
 			step_towards(src, T)
 			hitscan_last = loc
 
-	if(QDELETED(src) || !trajectory)
+	if(QDELETED(src) || !trajectory || !loc)
 		return
 	if(!hitscanning && !forcemoved)
 		pixel_x = trajectory.return_px() - trajectory.mpx * trajectory_multiplier * SSprojectiles.global_iterations_per_move

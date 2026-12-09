@@ -25,3 +25,21 @@
 		var/target_alpha = alpha
 		alpha = 0
 		animate(src, alpha = target_alpha, time = duration)
+
+/obj/effect/temp_visual/telegraph/zcross
+	duration = ZCROSS_STRIKE_DELAY
+
+/obj/effect/temp_visual/telegraph/zcross/Initialize(mapload, atom/movable/incoming, incoming_angle = 0)
+	. = ..(mapload)
+	if(!incoming)
+		return
+	icon_state = "warning_hollow"
+	var/mutable_appearance/shown = new(incoming)
+	shown.plane = FLOAT_PLANE
+	shown.layer = FLOAT_LAYER
+	shown.pixel_x = 0
+	shown.pixel_y = 0
+	var/matrix/pointing = matrix()
+	pointing.Turn(incoming_angle)
+	shown.transform = pointing
+	add_overlay(shown)
