@@ -263,8 +263,10 @@
 	name = "Snowcloak"
 	path = /obj/item/clothing/suit/roguetown/armor/longcoat/snowcoat
 	sort_category = "Cloaks"
+	cost = 2
 
 /datum/loadout_item/gronndress
 	name = "Snowdress"
 	path = /obj/item/clothing/suit/roguetown/armor/longcoat/snowdress
 	sort_category = "Cloaks"
+	cost = 2
