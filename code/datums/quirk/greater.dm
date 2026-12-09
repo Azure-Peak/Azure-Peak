@@ -16,6 +16,12 @@
 	. = ..()
 	recipient.AddComponent(/datum/component/amorphous_landing)
 
+/datum/quirk/ambidextrous
+	name = "Ambidextrous"
+	desc = "I can use either hand comfortably!" // I got something to tell you, I am no left handed either!
+	added_traits = list(TRAIT_AMBIDEXTROUS)
+	ui_fa_icon = " fa-hands"
+
 /datum/quirk/noble
 	name = "Unlanded Noble"
 	desc = "By birth or deeds, I've a high place in Astrata's order. My holdings, however, are too small or too far away to grant much benefit beyond a title."
