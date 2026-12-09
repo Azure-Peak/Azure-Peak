@@ -2,6 +2,9 @@
 	name = "Wandering Servant"
 	tutorial = "A surviving servant of a destroyed dynasty, an exile, or a spy, one way or another, your skills will help you serve. The rest is to find your master."
 	outfit = /datum/outfit/job/roguetown/adventurer/servant
+	subclass_choices = list(
+		/datum/class_choice/servant_occupation,
+	)
 	allowed_sexes = list(MALE, FEMALE)
 	category_tags = list(CTAG_TRADER, CTAG_COURTAGENT, CTAG_LICKER_WRETCH)
 	class_select_category = CLASS_CAT_TRADER
@@ -28,23 +31,6 @@
 	..()
 	to_chat(H, span_warning("A surviving servant of a destroyed dynasty, an exile, or a spy, one way or another, your skills will help you serve. The rest is to find your master."))
 
-	var/choice_list = list("Butler", "Maid")
-	var/choice = tgui_input_list(H, "What are you?", "Occupation", choice_list)
-
-	switch(choice)
-		if("Maid")
-			head = /obj/item/clothing/head/roguetown/maidband
-			armor = /obj/item/clothing/suit/roguetown/shirt/dress/maidfancy
-			cloak = /obj/item/clothing/cloak/apron/waist/fancymaid
-			belt = /obj/item/storage/belt/rogue/leather/sash/maid
-			shoes = /obj/item/clothing/shoes/roguetown/simpleshoes
-		if("Butler")
-			pants = /obj/item/clothing/under/roguetown/tights/shorts
-			shirt = /obj/item/clothing/suit/roguetown/shirt/undershirt/formal
-			shoes = /obj/item/clothing/shoes/roguetown/shortboots
-			armor = /obj/item/clothing/suit/roguetown/armor/leather/vest/black
-			belt = /obj/item/storage/belt/rogue/leather/suspenders
-
 	backl = /obj/item/storage/backpack/rogue/satchel
 	beltl = /obj/item/storage/belt/rogue/pouch/coins/poor
 	beltr = /obj/item/flashlight/flare/torch/lantern
@@ -52,3 +38,22 @@
 		/obj/item/rogueweapon/huntingknife = 1,
 		/obj/item/rogueweapon/scabbard/sheath = 1
 		)
+
+/datum/class_choice/servant_occupation
+	name = "Occupation"
+	options = list(
+		"Butler" = list(
+			"pants" = /obj/item/clothing/under/roguetown/tights/shorts,
+			"shirt" = /obj/item/clothing/suit/roguetown/shirt/undershirt/formal,
+			"shoes" = /obj/item/clothing/shoes/roguetown/shortboots,
+			"armor" = /obj/item/clothing/suit/roguetown/armor/leather/vest/black,
+			"belt" = /obj/item/storage/belt/rogue/leather/suspenders,
+		),
+		"Maid" = list(
+			"head" = /obj/item/clothing/head/roguetown/maidband,
+			"armor" = /obj/item/clothing/suit/roguetown/shirt/dress/maidfancy,
+			"cloak" = /obj/item/clothing/cloak/apron/waist/fancymaid,
+			"belt" = /obj/item/storage/belt/rogue/leather/sash/maid,
+			"shoes" = /obj/item/clothing/shoes/roguetown/simpleshoes,
+		),
+	)

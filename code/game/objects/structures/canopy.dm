@@ -60,7 +60,7 @@
 /datum/crafting_recipe/roguetown/structure/display_booth01
 	name = "display booth"
 	result = list(/obj/structure/fluff/canopy, /obj/structure/table/wood/crafted)
-	reqs = list(/obj/item/grown/log/tree/small = 2,
+	reqs = list(/obj/item/natural/wood/plank = 2,
 				/obj/item/natural/cloth = 2)
 	verbage_simple = "construct"
 	verbage = "constructs"
@@ -68,7 +68,7 @@
 /datum/crafting_recipe/roguetown/structure/display_booth02
 	name = "display booth green"
 	result = list(/obj/structure/fluff/canopy/green, /obj/structure/table/wood/crafted)
-	reqs = list(/obj/item/grown/log/tree/small = 2,
+	reqs = list(/obj/item/natural/wood/plank = 2,
 				/obj/item/natural/cloth = 2)
 	verbage_simple = "construct"
 	verbage = "constructs"
@@ -77,7 +77,7 @@
 /datum/crafting_recipe/roguetown/structure/booth
 	name = "market booth"
 	result = list(/obj/structure/fluff/canopy/booth)
-	reqs = list(/obj/item/grown/log/tree/small = 1,
+	reqs = list(/obj/item/natural/wood/plank = 1,
 				/obj/item/natural/cloth = 2)
 	verbage_simple = "construct"
 	verbage = "constructs"
@@ -86,7 +86,7 @@
 /datum/crafting_recipe/roguetown/structure/booth02
 	name = "market booth"
 	result = list(/obj/structure/fluff/canopy/booth/booth02)
-	reqs = list(/obj/item/grown/log/tree/small = 1,
+	reqs = list(/obj/item/natural/wood/plank = 1,
 				/obj/item/natural/cloth = 2)
 	verbage_simple = "construct"
 	verbage = "constructs"
@@ -95,7 +95,7 @@
 /datum/crafting_recipe/roguetown/structure/booth_green
 	name = "green market booth"
 	result = list(/obj/structure/fluff/canopy/booth/booth_green)
-	reqs = list(/obj/item/grown/log/tree/small = 1,
+	reqs = list(/obj/item/natural/wood/plank = 1,
 				/obj/item/natural/cloth = 2)
 	verbage_simple = "construct"
 	verbage = "constructs"
@@ -104,7 +104,7 @@
 /datum/crafting_recipe/roguetown/structure/booth_green_02
 	name = "green market booth02"
 	result = list(/obj/structure/fluff/canopy/booth/booth_green02)
-	reqs = list(/obj/item/grown/log/tree/small = 1,
+	reqs = list(/obj/item/natural/wood/plank = 1,
 				/obj/item/natural/cloth = 2)
 	verbage_simple = "construct"
 	verbage = "constructs"
@@ -118,6 +118,6 @@
 		visible_message(span_notice("[usr] tears down [src]."))
 		if(do_after(usr, 30, target = src))
 			playsound(src,'sound/foley/dropsound/cloth_drop.ogg', 100, FALSE)
-			new /obj/item/grown/log/tree/small	(get_turf(src))
+			new /obj/item/natural/wood/plank	(get_turf(src))
 			new /obj/item/natural/cloth (get_turf(src))
 			qdel(src)

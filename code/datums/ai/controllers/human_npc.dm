@@ -38,6 +38,7 @@
 		/datum/ai_planning_subtree/tree_climb,
 		/datum/ai_planning_subtree/tree_descend,
 		/datum/ai_planning_subtree/aggro_find_target,
+		/datum/ai_planning_subtree/sprint_burst,
 		/datum/ai_planning_subtree/stamina_disengage,
 		/datum/ai_planning_subtree/attack_obstacle_in_path,
 		/datum/ai_planning_subtree/leap_attack,
@@ -50,12 +51,38 @@
 /datum/ai_controller/human_npc/TryPossessPawn(atom/new_pawn)
 	. = ..()
 	new_pawn.AddComponent(/datum/component/ai_inventory_manager)
-	new_pawn.AddComponent(/datum/component/combat_vocalizer)
+	new_pawn.AddComponent(/datum/component/ranged_evade)
 	force_cmode(new_pawn)
 
 /datum/ai_controller/human_npc/SelectBehaviors(delta_time)
 	force_cmode(pawn)
+	if(!blackboard[BB_BASIC_MOB_CURRENT_TARGET] && !blackboard[BB_TARGET_SEARCH_TURF])
+		SEND_SIGNAL(pawn, COMSIG_LIVING_NPC_BARK, NPC_BARK_IDLE)
 	return ..()
+
+/datum/ai_controller/human_npc/proc/hear_order(event, mob/living/speaker, atom/subject)
+	var/mob/living/living_pawn = pawn
+	switch(event)
+		if(NPC_BARK_SAW_CASTER, NPC_BARK_SAW_PRIEST, NPC_BARK_SAW_ARCHER)
+			var/atom/current_target = blackboard[BB_BASIC_MOB_CURRENT_TARGET]
+			if(!ismob(subject) || current_target == subject || (current_target && living_pawn.Adjacent(current_target)))
+				return
+			var/datum/component/ai_aggro_system/aggro = living_pawn.GetComponent(/datum/component/ai_aggro_system)
+			if(!aggro)
+				return
+			aggro.add_threat_to_mob_capped(subject, AGGRO_THREAT_FOCUS_CALL, AGGRO_THREAT_FOCUS_CALL)
+			AI_THINK(living_pawn, "ORDER: focusing [subject] on [speaker]'s call")
+		if(NPC_BARK_WEAKPOINT)
+			if(speaker == living_pawn || blackboard[BB_BASIC_MOB_CURRENT_TARGET] != subject)
+				return
+			var/list/own = blackboard[BB_HUMAN_NPC_WEAKPOINT]
+			if(length(own) >= 4 && own[3] == subject && world.time < own[2])
+				return
+			var/list/called = speaker.ai_controller?.blackboard[BB_HUMAN_NPC_WEAKPOINT]
+			if(length(called) < 4)
+				return
+			set_blackboard_key(BB_HUMAN_NPC_WEAKPOINT, called.Copy())
+			AI_THINK(living_pawn, "ORDER: aiming [called[1]] on [speaker]'s call")
 
 /datum/ai_controller/human_npc/proc/force_cmode(mob/living/living_pawn)
 	if(istype(living_pawn) && !living_pawn.client && !living_pawn.cmode)
@@ -64,8 +91,18 @@
 /datum/ai_controller/human_npc/UnpossessPawn(destroy)
 	var/mob/living/living_pawn = pawn
 	qdel(living_pawn.GetComponent(/datum/component/ai_inventory_manager))
-	qdel(living_pawn.GetComponent(/datum/component/combat_vocalizer))
+	qdel(living_pawn.GetComponent(/datum/component/ranged_evade))
+	stop_sprint("lost the body")
+	end_overshoot("lost the body")
 	return ..()
+
+/datum/ai_controller/human_npc/on_pawn_attacked(mob/living/source, atom/attacker, damage)
+	. = ..()
+	if(attacker == source || !isliving(attacker) || get_dist(source, attacker) <= 1)
+		return
+	blackboard["bb_last_ranged_hit_time"] = world.time
+	if(blackboard["bb_last_ranged_attacker"] != attacker)
+		set_blackboard_key("bb_last_ranged_attacker", attacker)
 
 /datum/ai_controller/human_npc/can_move()
 	. = ..()
@@ -105,6 +142,7 @@
 		/datum/ai_planning_subtree/tree_descend,
 		/datum/ai_planning_subtree/aggro_find_target,
 		/datum/ai_planning_subtree/spell_rotation,
+		/datum/ai_planning_subtree/sprint_burst,
 		/datum/ai_planning_subtree/stamina_disengage,
 		/datum/ai_planning_subtree/attack_obstacle_in_path,
 		/datum/ai_planning_subtree/leap_attack,
@@ -241,6 +279,7 @@
 		/datum/ai_planning_subtree/aggro_find_target,
 		/datum/ai_planning_subtree/attack_obstacle_in_path,
 		/datum/ai_planning_subtree/spell_rotation,
+		/datum/ai_planning_subtree/sprint_burst,
 		/datum/ai_planning_subtree/stamina_disengage,
 		/datum/ai_planning_subtree/leap_attack,
 		/datum/ai_planning_subtree/basic_melee_attack_subtree/human_npc,
@@ -267,6 +306,12 @@
 		/datum/ai_planning_subtree/find_weapon,
 		/datum/ai_planning_subtree/equip_item,
 		/datum/ai_planning_subtree/loot,
+	)
+
+/datum/ai_controller/human_npc/target_dummy
+	planning_subtrees = list(
+		/datum/ai_planning_subtree/generic_stand,
+		/datum/ai_planning_subtree/aggro_find_target,
 	)
 
 

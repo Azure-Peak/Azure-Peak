@@ -85,6 +85,14 @@
 	name = "Gift - Kit, Elegant Shield"
 	path = /obj/item/enchantingkit/donator_universal_shield
 
+/datum/loadout_item/donator/universal/woadshield
+	name = "Gift - Kit, Rossan Shield"
+	path = /obj/item/enchantingkit/donator_woadshield
+
+/datum/loadout_item/donator/universal/woadblade
+	name = "Gift - Kit, Heirloom Woadblade"
+	path = /obj/item/enchantingkit/weapon/donator_woadblade
+
 /datum/loadout_item/donator/universal/grenzshortsword
 	name = "Gift - Kit, Katzbalger Shortsword"
 	path = /obj/item/enchantingkit/weapon/donator_universal_grenzshortsword
@@ -1477,3 +1485,8 @@
 	name = "Donator Kit, Decorated Burgeonet"
 	path = /obj/item/enchantingkit/donator_norgi_burgeonetdec
 	ckeywhitelist = list("nooriginality", "elox2000", "bloom77")
+
+/datum/loadout_item/donator/grasshand_gobstaff
+	name = "Donator Kit, Goblin Warstaff"
+	path = /obj/item/enchantingkit/weapon/grasshand_gobstaff
+	ckeywhitelist = list("grasshand")

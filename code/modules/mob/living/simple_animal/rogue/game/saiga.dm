@@ -1,6 +1,7 @@
 //the saiga
 
 /mob/living/simple_animal/hostile/retaliate/rogue/saiga
+	mob_size = MOB_SIZE_LARGE
 	threat_point = THREAT_DEADLY
 	anatomy_type = /datum/anatomy/quadruped/standard
 	attack_aim = MOB_AIM_HIGH

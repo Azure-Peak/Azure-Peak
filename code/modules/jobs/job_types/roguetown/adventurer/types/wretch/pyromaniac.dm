@@ -36,6 +36,9 @@
 		"Armor Plates" = /obj/item/repair_kit/metal,
 		"Stashed Funds" = /obj/item/roguecoin/silver/pile/wretchpile,
 	)
+	subclass_choices = list(
+		/datum/class_choice/pyromaniac_weapon,
+	)
 
 /datum/outfit/job/roguetown/wretch/pyromaniac/pre_equip(mob/living/carbon/human/H)
 	ADD_TRAIT(H, TRAIT_BOMBER_EXPERT, ROUNDSTART_TRAIT) // to prevent us from lighting up in flames, oughghhh
@@ -59,21 +62,14 @@
 		/obj/item/reagent_containers/glass/bottle/alchemical/healthpot = 1,	//Small health vial
 		/obj/item/runicflask/charged = 1,
 		)
+	beltl = /obj/item/rogueweapon/huntingknife/combat
 	if(H.mind)
-		var/weapons = list("Archery", "Crossbows")
-		var/weapon_choice = tgui_input_list(H, "Choose your weapon.", "TAKE UP ARMS", weapons)
 		H.set_blindness(0)
-		switch(weapon_choice)
-			if("Archery")
-				H.adjust_skillrank_up_to(/datum/skill/combat/bows, 4, TRUE)
-				backr = /obj/item/gun/ballistic/revolver/grenadelauncher/bow
-				beltr = /obj/item/quiver/arrows
-				beltl = /obj/item/rogueweapon/huntingknife/combat
+		wanted_bounty = new /datum/wanted_bounty/wretch(H)
 
-			if("Crossbows")
-				H.adjust_skillrank_up_to(/datum/skill/combat/crossbows, 4, TRUE)
-				backr = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow
-				beltr = /obj/item/quiver/bolt/pyro
-				beltl = /obj/item/rogueweapon/huntingknife/combat
-
-		wretch_select_bounty(H)
+/datum/class_choice/pyromaniac_weapon
+	name = "Weapon"
+	options = list(
+		"Archery" = list("skills" = list(/datum/skill/combat/bows = SKILL_LEVEL_EXPERT), "backr" = /obj/item/gun/ballistic/revolver/grenadelauncher/bow, "beltr" = /obj/item/quiver/arrows),
+		"Crossbows" = list("skills" = list(/datum/skill/combat/crossbows = SKILL_LEVEL_EXPERT), "backr" = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow, "beltr" = /obj/item/quiver/bolt/pyro),
+	)

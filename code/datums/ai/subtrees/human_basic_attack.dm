@@ -112,9 +112,9 @@
 		return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_FAILED
 	if(ismob(target) && target:stat == DEAD)
 		AI_THINK(pawn, "ATTACK: target [target] is dead")
+		SEND_SIGNAL(pawn, COMSIG_LIVING_NPC_BARK, NPC_BARK_TARGET_DOWN, target)
 		return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_FAILED
 
-	SEND_SIGNAL(pawn, COMSIG_MOB_TRY_BARK)
 	var/hiding_target = td.find_hidden_mobs(pawn, target)
 	controller.set_blackboard_key(hiding_location_key, hiding_target)
 
@@ -164,6 +164,8 @@
 		return AI_BEHAVIOR_DELAY
 
 	controller.ai_interact(swing_at, TRUE, TRUE, modifiers)
+	if(swing_ready)
+		SEND_SIGNAL(pawn, COMSIG_LIVING_NPC_BARK, _swing_bark(target), target)
 
 	if(pawn.next_click < world.time)
 		var/recovery_mult = modifiers[RIGHT_CLICK] ? HUMAN_NPC_FEINT_RECOVERY_MULT : 1.0
@@ -183,6 +185,17 @@
 	. = ..()
 	var/mob/living/carbon/human/pawn = controller.pawn
 	SEND_SIGNAL(pawn, COMSIG_COMBAT_TARGET_SET, FALSE)
+
+/datum/ai_behavior/basic_melee_attack/human_npc/proc/_swing_bark(mob/living/target)
+	if(!isliving(target))
+		return NPC_BARK_TAUNT
+	if(target.stat != CONSCIOUS)
+		return NPC_BARK_TARGET_DOWN
+	if(!(target.mobility_flags & MOBILITY_STAND) || target.has_status_effect(/datum/status_effect/debuff/exposed) || target.has_status_effect(/datum/status_effect/debuff/vulnerable))
+		return NPC_BARK_TARGET_STAGGERED
+	if(target.get_bleed_rate() >= NPC_BARK_BLEEDING_RATE)
+		return NPC_BARK_WOUNDED_TARGET
+	return NPC_BARK_TAUNT
 
 /datum/ai_behavior/basic_melee_attack/human_npc/proc/_swing_ready(mob/living/carbon/human/pawn)
 	var/swing_at = world.time + pawn.npc_reaction_time()
@@ -230,9 +243,22 @@
 	var/list/possible_intents = npc_attack_intents(pawn)
 	if(length(possible_intents) < 2)
 		return
+	var/datum/intent/old_intent = pawn.a_intent
 	if(!npc_select_intent(pawn, _pick_attack_intent(pawn, target, possible_intents)))
 		return
 	AI_THINK(pawn, "INTENT: switched attack intent to [pawn.a_intent]")
+	var/obj/item/clothing/beaten_armor = _armor_switched_around(pawn, target, old_intent)
+	if(beaten_armor)
+		SEND_SIGNAL(pawn, COMSIG_LIVING_NPC_BARK, NPC_BARK_ARMOR_READ, target, pawn.a_intent.blade_class, beaten_armor)
+
+/datum/ai_behavior/basic_melee_attack/human_npc/proc/_armor_switched_around(mob/living/carbon/human/pawn, atom/target, datum/intent/old_intent)
+	if(!ishuman(target) || !old_intent)
+		return null
+	var/zone = pawn.zone_selected || BODY_ZONE_CHEST
+	if(!_intent_armor_blocked(old_intent, target, zone) || _intent_armor_blocked(pawn.a_intent, target, zone))
+		return null
+	var/mob/living/carbon/human/human_target = target
+	return human_target.get_best_worn_armor(zone, old_intent.item_d_type)
 
 /datum/ai_behavior/basic_melee_attack/human_npc/proc/_pick_attack_intent(mob/living/carbon/human/pawn, atom/target, list/possible_intents)
 	var/reads_armor = ishuman(target) && pawn.STAINT >= HUMAN_NPC_MIN_INT_FOR_TACTICS && pawn.get_wskill(pawn.get_active_held_item()) >= SKILL_LEVEL_NOVICE
@@ -439,7 +465,7 @@
 		return FALSE
 	if(!special.apply_cost(pawn))
 		return FALSE
-	SEND_SIGNAL(pawn, COMSIG_MOB_TRY_BARK, 100)
+	SEND_SIGNAL(pawn, COMSIG_LIVING_NPC_BARK, NPC_BARK_SPECIAL, target)
 	special.deploy(pawn, held_weapon, target)
 	controller.set_blackboard_key(BB_HUMAN_NPC_TECHNIQUE_CD, world.time + 3 SECONDS)
 	// AI penalty: re-stamp the special cooldown longer than the player baseline so NPCs
@@ -603,6 +629,7 @@ GLOBAL_LIST_INIT(npc_weakpoint_zone_weights, list(
 		target,
 		aimheight,
 	))
+	SEND_SIGNAL(pawn, COMSIG_LIVING_NPC_BARK, NPC_BARK_WEAKPOINT, target, chosen)
 
 
 /datum/ai_behavior/basic_melee_attack/human_npc/proc/_zone_to_aimheight(zone)

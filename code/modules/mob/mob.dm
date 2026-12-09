@@ -1431,3 +1431,12 @@ GLOBAL_VAR_INIT(mobids, 1)
 
 /mob/proc/check_equipment_mood_penalty()
 	return
+
+///Get the underworld spirit associated with this mob (from the mind)
+/mob/proc/get_spirit()
+	var/mind_key = key || mind?.key
+	if(!mind_key)
+		return
+	for(var/mob/dead/observer/spirit in GLOB.observer_list)
+		if((ckey(spirit.key) == ckey(mind_key)) || (ckey(spirit.mind?.key) == ckey(mind_key)))
+			return spirit

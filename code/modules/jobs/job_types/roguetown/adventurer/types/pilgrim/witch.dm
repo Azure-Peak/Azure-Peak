@@ -4,6 +4,13 @@
 	allowed_sexes = list(MALE, FEMALE)
 
 	outfit = /datum/outfit/job/roguetown/adventurer/witch
+	subclass_choices = list(
+		/datum/class_choice/witch_type,
+		/datum/class_choice/implement/witch,
+		/datum/class_choice/witch_form,
+		/datum/class_choice/witch_skills,
+		/datum/class_choice/cantrip/witch,
+	)
 	category_tags = list(CTAG_PILGRIM, CTAG_TOWNER)
 	subclass_spells = list(/obj/effect/proc_holder/spell/invoked/takeapprentice)
 	traits_applied = list(TRAIT_DEATHSIGHT, TRAIT_WITCH, TRAIT_ALCHEMY_EXPERT)
@@ -37,65 +44,31 @@
 	pants = /obj/item/clothing/under/roguetown/trou
 	shoes = /obj/item/clothing/shoes/roguetown/shortboots
 
-	var/list/prefs = H.client?.prefs?.job_subprefs
-	var/list/witchprefs
-	if(prefs)
-		witchprefs = prefs["Towner"]
-	var/classchoice
-	var/shapeshiftchoice
-	var/skillchoice
-	if(witchprefs && witchprefs["witch_type"])
-		classchoice = witchprefs["witch_type"]
-	if(witchprefs && witchprefs["witch_form"])
-		shapeshiftchoice = witchprefs["witch_form"]
-	if(witchprefs && witchprefs["witch_skills"])
-		skillchoice = witchprefs["witch_skills"]
-	if(!classchoice)
-		var/classes = list("Old Magick", "Godsblood", "Mystagogue")
-		classchoice = tgui_input_list(H, "How do your powers manifest?", "THE OLD WAYS", classes)
-	if(!shapeshiftchoice)
-		var/shapeshifts = list("Zad", "Cat", "Cat (Black)", "Bat", "Lesser Volf", "Cabbit", "Small Rous", "Lesser Venard")
-		shapeshiftchoice = tgui_input_list(H, "What form does your second skin take?", "THE OLD WAYS", shapeshifts)
-	if(!skillchoice)
-		var/skillsets = list("Herbalist", "Forager")
-		skillchoice = tgui_input_list(H, "Which practical skills have you learned?", "THE OLD WAYS", skillsets)
+	backl = /obj/item/storage/backpack/rogue/satchel
+	backpack_contents = list(
+		/obj/item/reagent_containers/glass/mortar = 1,
+		/obj/item/pestle = 1,
+		/obj/item/candle/yellow = 2,
+	)
 
-	switch(skillchoice)
-		if("Herbalist")
-			H.adjust_skillrank_up_to(/datum/skill/craft/cooking, SKILL_LEVEL_APPRENTICE, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/labor/farming, SKILL_LEVEL_APPRENTICE, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/craft/sewing, SKILL_LEVEL_APPRENTICE, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/craft/carpentry, SKILL_LEVEL_APPRENTICE, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/labor/butchering, SKILL_LEVEL_APPRENTICE, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/labor/lumberjacking, SKILL_LEVEL_NOVICE, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/craft/tanning, SKILL_LEVEL_NOVICE, TRUE)
-		if("Forager")
-			H.adjust_skillrank_up_to(/datum/skill/labor/fishing, SKILL_LEVEL_APPRENTICE, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/labor/butchering, SKILL_LEVEL_APPRENTICE, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/misc/tracking, SKILL_LEVEL_APPRENTICE, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/misc/climbing, SKILL_LEVEL_APPRENTICE, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/misc/swimming, SKILL_LEVEL_APPRENTICE, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/craft/tanning, SKILL_LEVEL_NOVICE, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/craft/sewing, SKILL_LEVEL_NOVICE, TRUE)
+	var/list/witchprefs = H.client?.prefs?.job_subprefs?["Towner"]
+	var/list/presets = list()
+	if(witchprefs?["witch_type"])
+		presets["Witch Type"] = witchprefs["witch_type"]
+	if(witchprefs?["witch_form"])
+		presets["Second Form"] = witchprefs["witch_form"]
+	if(witchprefs?["witch_skills"])
+		presets["Practical Skills"] = witchprefs["witch_skills"]
+	if(length(presets))
+		given_class_answers = presets
+	var/list/answers = ask_class_choices(H)
 
-	switch (classchoice)
+	switch(answers["Witch Type"])
 		if("Old Magick")
 			ADD_TRAIT(H, TRAIT_ARCYNE, TRAIT_GENERIC)
 			H.adjust_skillrank(/datum/skill/magic/arcane, SKILL_LEVEL_APPRENTICE, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/combat/arcyne, SKILL_LEVEL_JOURNEYMAN, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/combat/staves, SKILL_LEVEL_JOURNEYMAN, TRUE)
 			if(H.mind)
 				H.mind.setup_mage_aspects(list("mastery" = FALSE, "major" = 1, "minor" = 1, "utilities" = 8, "ward" = TRUE))
-			backl = /obj/item/storage/backpack/rogue/satchel
-			backr = choose_implement(H, "lesser")
-			backpack_contents = list(
-								/obj/item/rogueweapon/spellbook = 1,
-								/obj/item/reagent_containers/glass/mortar = 1,
-								/obj/item/pestle = 1,
-								/obj/item/candle/yellow = 2,
-								/obj/item/chalk = 1,
-								/obj/item/trans_table_upgrade = 1
-								)
 			if (H.age == AGE_OLD)
 				H.adjust_skillrank(/datum/skill/magic/arcane, SKILL_LEVEL_APPRENTICE, TRUE)
 		if("Godsblood")
@@ -108,13 +81,6 @@
 				if(H.mind)
 					H.mind.AddSpell(new /datum/action/cooldown/spell/minion_order)
 					H.mind.AddSpell(new /datum/action/cooldown/spell/minion_mark)
-			neck = /obj/item/clothing/neck/roguetown/psicross/wood
-			backl = /obj/item/storage/backpack/rogue/satchel
-			backpack_contents = list(
-								/obj/item/reagent_containers/glass/mortar = 1,
-								/obj/item/pestle = 1,
-								/obj/item/candle/yellow = 2
-								)
 			if (H.age == AGE_OLD)
 				H.adjust_skillrank(/datum/skill/magic/holy, SKILL_LEVEL_NOVICE, TRUE)
 		if("Mystagogue")
@@ -127,40 +93,9 @@
 			H.adjust_skillrank(/datum/skill/magic/arcane, SKILL_LEVEL_NOVICE, TRUE)
 			if(H.mind)
 				H.mind.setup_mage_aspects(list("mastery" = FALSE, "major" = 0, "minor" = 1, "utilities" = 5))
-			neck = /obj/item/clothing/neck/roguetown/psicross/wood
-			backl = /obj/item/storage/backpack/rogue/satchel
-			backpack_contents = list(
-								/obj/item/rogueweapon/spellbook = 1,
-								/obj/item/reagent_containers/glass/mortar = 1,
-								/obj/item/pestle = 1,
-								/obj/item/candle/yellow = 2,
-								/obj/item/chalk = 1,
-								/obj/item/trans_table_upgrade = 1
-								)
 			if (H.age == AGE_OLD)
 				H.adjust_skillrank(/datum/skill/magic/arcane, SKILL_LEVEL_NOVICE, TRUE)
 				H.adjust_skillrank(/datum/skill/magic/holy, SKILL_LEVEL_NOVICE, TRUE)
-	if(H.mind)
-		switch (shapeshiftchoice)
-			if("Zad")
-				H.mind.AddSpell(new /obj/effect/proc_holder/spell/targeted/shapeshift/witch/crow)
-			if("Cat")
-				H.mind.AddSpell(new /obj/effect/proc_holder/spell/targeted/shapeshift/witch/cat)
-			if("Cat (Black)")
-				H.mind.AddSpell(new /obj/effect/proc_holder/spell/targeted/shapeshift/witch/cat/black)
-			if("Bat")
-				H.mind.AddSpell(new /obj/effect/proc_holder/spell/targeted/shapeshift/witch/bat)
-			if("Lesser Volf")
-				H.mind.AddSpell(new /obj/effect/proc_holder/spell/targeted/shapeshift/witch/lesser_wolf)
-			if("Lesser Venard")
-				H.mind.AddSpell(new /obj/effect/proc_holder/spell/targeted/shapeshift/witch/lesser_vernard)
-			if("Small Rous")
-				H.mind.AddSpell(new /obj/effect/proc_holder/spell/targeted/shapeshift/witch/rous)
-			if("Cabbit")
-				H.mind.AddSpell(new /obj/effect/proc_holder/spell/targeted/shapeshift/witch/cabbit)
-		switch (classchoice)
-			if("Mystagogue")
-				grant_poke_spell(H)
 	if(H.gender == FEMALE)
 		armor = /obj/item/clothing/suit/roguetown/armor/corset
 		shirt = /obj/item/clothing/suit/roguetown/shirt/undershirt/lowcut
@@ -181,6 +116,76 @@
 			ADD_TRAIT(H, TRAIT_HERESIARCH, TRAIT_GENERIC)
 	if(H.mind)
 		SStreasury.grant_savings(ECONOMIC_LOWER_MIDDLE_CLASS, H)
+
+/datum/class_choice/witch_type
+	name = "Witch Type"
+	desc = "How do your powers manifest?"
+	options = list(
+		"Old Magick" = list(
+			"skills" = list(
+				/datum/skill/combat/arcyne = SKILL_LEVEL_JOURNEYMAN,
+				/datum/skill/combat/staves = SKILL_LEVEL_JOURNEYMAN,
+			),
+			"backpack_contents" = list(
+				/obj/item/rogueweapon/spellbook = 1,
+				/obj/item/chalk = 1,
+				/obj/item/trans_table_upgrade = 1,
+			),
+		),
+		"Godsblood" = list(
+			"neck" = /obj/item/clothing/neck/roguetown/psicross/wood,
+		),
+		"Mystagogue" = list(
+			"neck" = /obj/item/clothing/neck/roguetown/psicross/wood,
+			"backpack_contents" = list(
+				/obj/item/rogueweapon/spellbook = 1,
+				/obj/item/chalk = 1,
+				/obj/item/trans_table_upgrade = 1,
+			),
+		),
+	)
+
+/datum/class_choice/witch_form
+	name = "Second Form"
+	desc = "What form does your second skin take?"
+	options = list(
+		"Zad" = list("spells" = list(/obj/effect/proc_holder/spell/targeted/shapeshift/witch/crow)),
+		"Cat" = list("spells" = list(/obj/effect/proc_holder/spell/targeted/shapeshift/witch/cat)),
+		"Cat (Black)" = list("spells" = list(/obj/effect/proc_holder/spell/targeted/shapeshift/witch/cat/black)),
+		"Bat" = list("spells" = list(/obj/effect/proc_holder/spell/targeted/shapeshift/witch/bat)),
+		"Lesser Volf" = list("spells" = list(/obj/effect/proc_holder/spell/targeted/shapeshift/witch/lesser_wolf)),
+		"Cabbit" = list("spells" = list(/obj/effect/proc_holder/spell/targeted/shapeshift/witch/cabbit)),
+		"Small Rous" = list("spells" = list(/obj/effect/proc_holder/spell/targeted/shapeshift/witch/rous)),
+		"Lesser Venard" = list("spells" = list(/obj/effect/proc_holder/spell/targeted/shapeshift/witch/lesser_vernard)),
+	)
+
+/datum/class_choice/witch_skills
+	name = "Practical Skills"
+	desc = "Which practical skills have you learned?"
+	options = list(
+		"Herbalist" = list(
+			"skills" = list(
+				/datum/skill/craft/cooking = SKILL_LEVEL_APPRENTICE,
+				/datum/skill/labor/farming = SKILL_LEVEL_APPRENTICE,
+				/datum/skill/craft/sewing = SKILL_LEVEL_APPRENTICE,
+				/datum/skill/craft/carpentry = SKILL_LEVEL_APPRENTICE,
+				/datum/skill/labor/butchering = SKILL_LEVEL_APPRENTICE,
+				/datum/skill/labor/lumberjacking = SKILL_LEVEL_NOVICE,
+				/datum/skill/craft/tanning = SKILL_LEVEL_NOVICE,
+			),
+		),
+		"Forager" = list(
+			"skills" = list(
+				/datum/skill/labor/fishing = SKILL_LEVEL_APPRENTICE,
+				/datum/skill/labor/butchering = SKILL_LEVEL_APPRENTICE,
+				/datum/skill/misc/tracking = SKILL_LEVEL_APPRENTICE,
+				/datum/skill/misc/climbing = SKILL_LEVEL_APPRENTICE,
+				/datum/skill/misc/swimming = SKILL_LEVEL_APPRENTICE,
+				/datum/skill/craft/tanning = SKILL_LEVEL_NOVICE,
+				/datum/skill/craft/sewing = SKILL_LEVEL_NOVICE,
+			),
+		),
+	)
 
 /obj/effect/proc_holder/spell/targeted/shapeshift/witch
 	die_with_shapeshifted_form = FALSE

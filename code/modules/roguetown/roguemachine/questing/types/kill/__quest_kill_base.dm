@@ -1,6 +1,6 @@
 /datum/quest/kill
 	abstract_type = /datum/quest/kill
-	veteran_allowed = TRUE
+	proclamation_allowed = TRUE
 	var/tp_budget = 0
 	var/max_region_tp_mult
 	var/min_mobs = 1
@@ -29,23 +29,31 @@
 
 /datum/quest/kill/Destroy()
 	clear_hunt_timers()
+	clear_stream_timers()
 	stop_leash_tick()
 	return ..()
 
 /datum/quest/kill/mark_complete()
 	..()
 	clear_hunt_timers()
+	clear_stream_timers()
 	stop_leash_tick()
 	if(threat_bands_cleared <= 0 || !region)
 		return
 	var/datum/threat_region/TR = SSregionthreat.get_region(region)
 	if(!TR)
 		return
-	TR.reduce_latent_ambush(threat_bands_cleared * THREAT_POINTS_PER_BAND)
-	announce_to_bearer("<b>The road is safer.</b> This contract drove [threat_bands_cleared] band(s) of threat out of the region.")
+	var/bands = bands_to_clear()
+	if(bands <= 0)
+		return
+	TR.reduce_latent_ambush(bands * THREAT_POINTS_PER_BAND)
+	announce_to_bearer("<b>The road is safer.</b> This contract drove [bands] band(s) of threat out of the region.")
+
+/datum/quest/kill/proc/bands_to_clear()
+	return round(threat_bands_cleared * proclamation_threat_mult())
 
 /datum/quest/kill/on_first_pop()
-	if(hunt_timer_id || complete)
+	if(streams || hunt_timer_id || complete)
 		return
 	start_leash_tick()
 	start_hunt_timer(hunt_duration)
@@ -144,6 +152,7 @@
 	if(complete || failed)
 		return
 	clear_hunt_timers()
+	clear_stream_timers()
 	failed = TRUE
 	stop_leash_tick()
 	record_contract_stat(src, CONTRACT_STAT_FAILED)
@@ -249,6 +258,12 @@
 
 /datum/quest/kill/populate_scroll_ui_data(list/data)
 	data["armed"] = armed
+	if(streams && deadline_timer_id)
+		var/stream_left = timeleft(deadline_timer_id)
+		if(stream_left > 0)
+			data["hunt_timer_label"] = "Time to break the [stream_noun]"
+			data["hunt_timer_seconds"] = round(stream_left / 10)
+		return
 	if(!hunt_timer_id)
 		return
 	var/left = timeleft(hunt_timer_id)
@@ -263,10 +278,10 @@
 	return "[objective_verb] ~[progress_required] [faction.name_plural]."
 
 /datum/quest/kill/project_objective(extras, missing)
-	if(!kills_count_progress || (!veteran && ((!extras && !missing) || !fellowship_threat_rate)))
+	if(!kills_count_progress || (!proclaimed && ((!extras && !missing) || !fellowship_threat_rate)))
 		return get_objective_text()
 	var/saved_required = progress_required
-	var/scaled = estimate_mob_count(round(tp_budget * group_threat_mult(extras - missing) * veteran_threat_mult()))
+	var/scaled = estimate_mob_count(round(tp_budget * group_threat_mult(extras - missing) * proclamation_threat_mult()))
 	progress_required = missing ? scaled : min(max(scaled, estimate_mob_count() + extras), QUEST_KILL_MAX_MOBS)
 	. = get_objective_text()
 	progress_required = saved_required
@@ -299,6 +314,9 @@
 
 /datum/quest/kill/proc/on_arrival(obj/effect/landmark/quest_spawner/landmark)
 	settle_fellowship_arrival(landmark)
+	if(streams)
+		start_stream(landmark)
+		return
 	spawn_kill_mobs(landmark)
 	quest_scroll?.update_quest_text()
 
@@ -482,11 +500,11 @@
 	reward_amount = calculate_reward(reward_origin_turf, reward_target_turf)
 	return TRUE
 
-/datum/quest/kill/proc/build_foe_options(list/choices, party_size, can_veteran)
+/datum/quest/kill/proc/build_foe_options(list/choices, party_size, can_proclaim)
 	var/datum/quest_faction/held_faction = faction
 	var/held_required = progress_required
 	var/held_title = title
-	var/held_veteran = veteran
+	var/held_proclaimed = proclaimed
 	var/extras = extras_at_size(party_size)
 	var/missing = missing_at_size(party_size)
 	. = list()
@@ -500,10 +518,10 @@
 			title = ""
 			option["title"] = get_title()
 			option["objective"] = project_objective(extras, missing)
-			if(can_veteran)
-				veteran = TRUE
-				option["veteran_objective"] = project_objective(extras, missing)
-				veteran = held_veteran
+			if(can_proclaim)
+				proclaimed = TRUE
+				option["proclaimed_objective"] = project_objective(extras, missing)
+				proclaimed = held_proclaimed
 		. += list(option)
 	faction = held_faction
 	progress_required = held_required
@@ -516,7 +534,7 @@
 	return faction ? faction.average_threat_point() : 0
 
 /datum/quest/kill/proc/scaled_threat_budget(budget = tp_budget)
-	. = round(budget * fellowship_threat_mult * veteran_threat_mult())
+	. = round(budget * fellowship_threat_mult * proclamation_threat_mult())
 	var/max_tp = faction?.max_threat_point()
 	if(max_tp > 0)
 		. = min(., round(QUEST_KILL_MAX_MOBS * max_tp))
@@ -581,18 +599,18 @@
 
 /datum/quest/kill/proc/compose_candidates()
 	var/list/base = faction.mob_types.Copy()
-	if(!veteran)
-		return base
+	if(!proclaimed)
+		return streams ? archetype_weights(base) : base
 	var/avg_tp = average_threat_point()
 	var/list/out = list()
 	for(var/path in base)
 		var/weight = base[path]
 		if(avg_tp > 0)
-			weight *= (max(initial_threat_point(path), 1) / avg_tp) ** QUEST_VETERAN_ELITE_BIAS
+			weight *= (max(initial_threat_point(path), 1) / avg_tp) ** QUEST_PROCLAMATION_ELITE_BIAS
 		if(is_ranged_mob_type(path))
-			weight *= QUEST_VETERAN_RANGED_WEIGHT_MULT
+			weight *= QUEST_PROCLAMATION_RANGED_WEIGHT_MULT
 		out[path] = max(1, round(weight))
-	return out
+	return streams ? archetype_weights(out) : out
 
 /proc/is_ranged_mob_type(mob_path)
 	if(ispath(mob_path, /mob/living/simple_animal/hostile))
@@ -663,13 +681,15 @@
 		result[cheapest_index] = picked
 
 /datum/quest/kill/get_additional_reward(turf/origin_turf, turf/target_turf)
+	if(streams)
+		return kill_tp_reward(stream_threat_budget())
 	if(total_spawned_tp > 0)
 		return kill_tp_reward(total_spawned_tp)
 	// Preview-time estimate: assume we'll spend the full budget.
 	return kill_tp_reward(scaled_threat_budget())
 
 /datum/quest/kill/proc/kill_tp_reward(tp)
-	if(!veteran)
+	if(!proclaimed)
 		return tp * QUEST_KILL_THREAT_MULT
-	var/standard_tp = tp / QUEST_VETERAN_THREAT_MULT
-	return standard_tp * QUEST_KILL_THREAT_MULT + (tp - standard_tp) * QUEST_VETERAN_THREAT_REWARD_MULT
+	var/standard_tp = tp / QUEST_PROCLAMATION_THREAT_MULT
+	return standard_tp * QUEST_KILL_THREAT_MULT + (tp - standard_tp) * QUEST_PROCLAMATION_THREAT_REWARD_MULT

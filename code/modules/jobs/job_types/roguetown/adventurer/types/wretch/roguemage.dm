@@ -39,6 +39,9 @@
 		"Sewing Kit" =	/obj/item/repair_kit,
 		"Stashed Funds" = /obj/item/roguecoin/silver/pile/wretchpile,
 	)
+	subclass_choices = list(
+		/datum/class_choice/implement/greater,
+	)
 
 /datum/outfit/job/roguetown/wretch/roguemage/pre_equip(mob/living/carbon/human/H)
 	mask = /obj/item/clothing/mask/rogue/eyepatch // Chuunibyou up to 11.
@@ -67,5 +70,4 @@
 	)
 	H.dna.species.soundpack_m = GLOB.voice_packs[/datum/voicepack/male/wizard]
 	if(H.mind)
-		backr = choose_implement(H, "greater")
-		wretch_select_bounty(H)
+		wanted_bounty = new /datum/wanted_bounty/wretch(H)

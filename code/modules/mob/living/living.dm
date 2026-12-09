@@ -190,7 +190,7 @@
 			if(!move_failed)
 				return TRUE
 
-	if(m_intent == MOVE_INTENT_RUN && dir == get_dir(src, M))
+	if(m_intent == MOVE_INTENT_RUN && dir == get_dir(src, M) && !(ai_controller && !client && faction_check_mob(M)))
 		if(isliving(M))
 			var/sprint_distance = sprinted_tiles
 			var/instafail = FALSE
@@ -1561,10 +1561,6 @@
 		to_chat(src, span_warning("Someone is grabbing my arm!"))
 		return
 
-	if(istype(src, /mob/living/carbon/spirit))
-		to_chat(src, span_warning("Your hands pass right through \the [what]!"))
-		return
-
 	if(isliving(who))
 		var/mob/living/L = who
 		if(L.cmode && L.mobility_flags & MOBILITY_STAND && !L.restrained())
@@ -1617,10 +1613,6 @@
 
 	if(check_arm_grabbed(active_hand_index))
 		to_chat(src, span_warning("Someone is grabbing my arm!"))
-		return
-
-	if(istype(src, /mob/living/carbon/spirit))
-		to_chat(src, span_warning("My hands pass right through [target]!"))
 		return
 
 	if(!target.Adjacent(src))

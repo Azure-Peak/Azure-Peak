@@ -1,4 +1,5 @@
 /mob/living/simple_animal/hostile/retaliate/rogue/fae/dryad
+	mob_size = MOB_SIZE_LARGE
 	anatomy_type = /datum/anatomy/dryad
 	icon = 'icons/mob/summonable/32x64.dmi'
 	name = "dryad"

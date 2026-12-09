@@ -80,7 +80,6 @@
 	random_hair_NPC()
 	random_eye_color_NPC()
 	correct_features_NPC()
-	update_hair()
 	update_body()
 	var/obj/item/bodypart/head/head = get_bodypart(BODY_ZONE_HEAD)
 	head.sellprice = HEAD_BOUNTY_HERETICAL_FIEND

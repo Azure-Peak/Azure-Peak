@@ -121,8 +121,10 @@ NECRO SKELETONS
 
 	H.adjust_blindness(-3)
 	var/tabards = list("Black Jupon", "Black Tabard", "Black Cloak", "Black Toga")
-	var/tabard_choice = tgui_input_list(H, "Choose your CLOAK.", "BEAR YOUR HERALDRY.", tabards)
-	switch(tabard_choice)
+	var/weapons = list("Sword + Shield", "Spear", "Mace + Shield", "Axe + Shield", "Flail + Shield")
+	var/list/answers = H.select_skeleton_features(TRUE, list("Cloak" = tabards, "Weapon" = weapons), name_role = "GREATER SKELETON")
+	H.set_blindness(0)
+	switch(answers?["Cloak"])
 		if("Black Jupon")
 			cloak = /obj/item/clothing/cloak/tabard/stabard/surcoat/necro
 		if("Black Tabard")
@@ -131,9 +133,7 @@ NECRO SKELETONS
 			cloak = /obj/item/clothing/cloak/half/lich
 		if("Black Toga")
 			cloak = /obj/item/clothing/cloak/tabard/toga/lich
-	var/weapon_choice = tgui_input_list(H, "Choose your weapon.", "RISE AGAINST THE LYVING.", list("Sword + Shield", "Spear", "Mace + Shield", "Axe + Shield", "Flail + Shield"))
-	H.set_blindness(0)
-	switch(weapon_choice)
+	switch(answers?["Weapon"])
 		if("Sword + Shield")
 			beltr = /obj/item/rogueweapon/sword
 			backr = /obj/item/rogueweapon/shield/wood
@@ -204,17 +204,19 @@ NECRO SKELETONS
 
 	H.adjust_blindness(-3)
 	var/tabards = list("Black Jupon", "Black Tabard", "Black Cloak", "Black Toga")
-	var/tabard_choice = tgui_input_list(H, "Choose your CLOAK.", "BEAR YOUR HERALDRY.", tabards)
-	switch(tabard_choice)
+	var/weapons = list("Bow", "Sling", "Crossbow")
+	var/list/answers = H.select_skeleton_features(TRUE, list("Cloak" = tabards, "Weapon" = weapons), name_role = "GREATER SKELETON")
+	H.set_blindness(0)
+	switch(answers?["Cloak"])
 		if("Black Jupon")
 			cloak = /obj/item/clothing/cloak/tabard/stabard/surcoat/necro
 		if("Black Tabard")
 			cloak = /obj/item/clothing/cloak/tabard/necro
+		if("Black Cloak")
+			cloak = /obj/item/clothing/cloak/half/lich
 		if("Black Toga")
 			cloak = /obj/item/clothing/cloak/tabard/toga/lich
-	var/weapon_choice = tgui_input_list(H, "Choose your weapon.", "RISE AGAINST THE LYVING.", list("Bow", "Sling", "Crossbow"))
-	H.set_blindness(0)
-	switch(weapon_choice)
+	switch(answers?["Weapon"])
 		if("Bow")
 			backr = /obj/item/gun/ballistic/revolver/grenadelauncher/bow
 			beltl = /obj/item/quiver/arrows
@@ -286,12 +288,14 @@ NECRO SKELETONS
 		"None"
 		)
 	H.adjust_blindness(-3)
-	var/helmchoice = tgui_input_list(H, "Choose your Helm.", "TAKE UP HELMS", helmets)
-	if(helmchoice != "None")
-		head = helmets[helmchoice]
 	var/tabards = list("Black Jupon", "Black Tabard", "Black Cloak", "Black Toga")
-	var/tabard_choice = tgui_input_list(H, "Choose your CLOAK.", "BEAR YOUR HERALDRY.", tabards)
-	switch(tabard_choice)
+	var/weapons = list("Greatsword", "Spear", "Great Flail", "Warhammer + Shield")
+	var/list/answers = H.select_skeleton_features(TRUE, list("Helm" = helmets, "Cloak" = tabards, "Weapon" = weapons), name_role = "GREATER SKELETON")
+	H.set_blindness(0)
+	var/helmchoice = answers?["Helm"]
+	if(helmchoice && helmchoice != "None")
+		head = helmets[helmchoice]
+	switch(answers?["Cloak"])
 		if("Black Jupon")
 			cloak = /obj/item/clothing/cloak/tabard/stabard/surcoat/necro
 		if("Black Tabard")
@@ -300,9 +304,7 @@ NECRO SKELETONS
 			cloak = /obj/item/clothing/cloak/half/lich
 		if("Black Toga")
 			cloak = /obj/item/clothing/cloak/tabard/toga/lich
-	var/weapon_choice = tgui_input_list(H, "Choose your weapon.", "RISE AGAINST THE LYVING.", list("Greatsword", "Spear", "Great Flail", "Warhammer + Shield"))
-	H.set_blindness(0)
-	switch(weapon_choice)
+	switch(answers?["Weapon"])
 		if("Greatsword")
 			H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_JOURNEYMAN, TRUE)
 			r_hand = /obj/item/rogueweapon/greatsword/iron
@@ -383,8 +385,8 @@ NECRO SKELETONS
 	beltl = /obj/item/rogueweapon/pick
 
 	var/tabards = list("Black Jupon", "Black Tabard", "Black Cloak", "Black Toga")
-	var/tabard_choice = tgui_input_list(H, "Choose your CLOAK.", "BEAR YOUR HERALDRY.", tabards)
-	switch(tabard_choice)
+	var/list/answers = H.select_skeleton_features(TRUE, list("Cloak" = tabards), name_role = "GREATER SKELETON")
+	switch(answers?["Cloak"])
 		if("Black Jupon")
 			cloak = /obj/item/clothing/cloak/tabard/stabard/surcoat/necro
 		if("Black Tabard")

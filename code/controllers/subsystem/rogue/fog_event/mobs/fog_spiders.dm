@@ -28,6 +28,7 @@
 	ADD_TRAIT(src, TRAIT_NOPAINSTUN, TRAIT_GENERIC)
 
 /mob/living/simple_animal/hostile/retaliate/rogue/revenant/mirespider_lurker
+	mob_size = MOB_SIZE_LARGE
 	name = "mire lurker revenant"
 	desc = "A towering spectral arachnid. It no longer cares about the younglings, all that matters now is delivering death."
 	icon = 'icons/mob/mirespider_big.dmi'

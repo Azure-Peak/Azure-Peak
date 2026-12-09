@@ -26,8 +26,7 @@
 //** BODY **//
 
 /datum/npc_body/northern_commoner/soldier/militia
-	aggro_lines_file = "strings/rt/highwaymanaggrolines.txt"
-	death_line_chance = 25
+	voice = /datum/npc_voice/bandit
 
 /datum/npc_body/northern_commoner/soldier/militia/deserter/get_head_sellprice()
 	return HEAD_BOUNTY_GOBLIN
