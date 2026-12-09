@@ -308,9 +308,10 @@
 #define NOTORIOUS_BOUNTY_REINFORCE_CAP 7
 #define NOTORIOUS_BOUNTY_REINFORCE_TP_SOLO 70
 #define NOTORIOUS_BOUNTY_REINFORCE_CAP_SOLO 4
-#define NOTORIOUS_BOUNTY_PLAYER_BONUS 250
-#define NOTORIOUS_BOUNTY_PLAYER_BONUS_EXTRA 150
-#define NOTORIOUS_BOUNTY_LIEUTENANT_BONUS 90 // Its still a player
+#define NOTORIOUS_BOUNTY_REWARD_MULT 0.8
+#define NOTORIOUS_BOUNTY_PLAYER_BONUS 200
+#define NOTORIOUS_BOUNTY_PLAYER_BONUS_EXTRA 120
+#define NOTORIOUS_BOUNTY_LIEUTENANT_BONUS 72 // Its still a player
 // A lieutenant worth less threat than this brings escorts to make up the difference.
 #define NOTORIOUS_BOUNTY_LIEUTENANT_SLOT_TP 30
 #define NOTORIOUS_BOUNTY_LIEUTENANT_ESCORT_CAP 3
@@ -326,7 +327,7 @@
 #define NOTORIOUS_BOUNTY_SUCCOUR_BLOOD 250
 #define NOTORIOUS_BOUNTY_SUCCOUR_DAMAGE 50
 #define NOTORIOUS_BOUNTY_OOC_NOTE_LINE "A Notorious Contract heals its participants when the contract ends, win or lose. But only to the point of survival. This is an OOC abstraction and should not be talked about. However, DNR / Last Legs will be respected and these characters will not receive any healing. Anyone who dies will receive the revived penalty."
-#define NOTORIOUS_BOUNTY_NPC_BONUS 60
+#define NOTORIOUS_BOUNTY_NPC_BONUS 48
 #define NOTORIOUS_BOUNTY_SOLO_SHARE 0.4
 #define NOTORIOUS_BOUNTY_PLAYER_BONUS_SOLO round(NOTORIOUS_BOUNTY_PLAYER_BONUS * NOTORIOUS_BOUNTY_SOLO_SHARE, 1)
 #define NOTORIOUS_BOUNTY_NPC_BONUS_SOLO round(NOTORIOUS_BOUNTY_NPC_BONUS * NOTORIOUS_BOUNTY_SOLO_SHARE, 1)
@@ -367,10 +368,10 @@
 #define NOTORIOUS_BOUNTY_DEATH_RELEASE (5 SECONDS)
 
 // Marques Otava mails to the Purge issuer when a Purge heretic dies.
-#define PURGE_BLOOD_MARQUES_PLAYED 12
-#define PURGE_BLOOD_MARQUES_NPC 2
+#define PURGE_BLOOD_MARQUES_PLAYED 16
+#define PURGE_BLOOD_MARQUES_NPC 4
 #define PURGE_POSTING_COST 100
-#define PURGE_REWARD_MULT 0.5
+#define PURGE_REWARD_MULT 0.35
 #define PURGE_COOLDOWN (15 MINUTES)
 #define PURGE_HUNT_TIMER (20 MINUTES)
 

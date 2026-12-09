@@ -16,6 +16,7 @@
 	threat_bands_cleared = QUEST_BANDS_NOTORIOUS
 	fellowship_reward_rate = QUEST_FELLOWSHIP_REWARD_PER_EXTRA
 	solo_pay_share = NOTORIOUS_BOUNTY_SOLO_SHARE
+	reward_bonus_mult = NOTORIOUS_BOUNTY_REWARD_MULT
 	hunt_duration = NOTORIOUS_BOUNTY_HUNT_TIMER
 	hunt_overtime_max = 0
 	hunt_warn_text = "before the outlaw escapes"
