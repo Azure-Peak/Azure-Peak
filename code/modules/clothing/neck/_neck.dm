@@ -84,7 +84,7 @@
 		AddComponent(attachment_component)
 	if(ishuman(loc) && dynamic_hair_suffix)
 		var/mob/living/carbon/human/H = loc
-		H.update_hair()
+		H.update_body(TRUE)
 
 /obj/item/clothing/neck/get_mechanics_examine(mob/user)
 	. = ..()
