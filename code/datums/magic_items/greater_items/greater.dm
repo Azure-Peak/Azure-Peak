@@ -41,7 +41,7 @@
 
 /datum/magic_item/greater/lightning
 	name = "lightning"
-	description = "It has small arcs of electricity dance across it"
+	description = "It has small arcs of electricity dancing across it."
 	glow_color = "#FFFF00"
 	var/list/last_used = list()
 
@@ -144,7 +144,7 @@
 /datum/magic_item/greater/returningweapon/on_drop(obj/item/i, mob/living/user)
 	if(active_item)
 		user.mind.RemoveSpell(/obj/effect/proc_holder/spell/targeted/summonweapon)
-		to_chat(user, span_notice("the warmth of [i] fades away."))
+		to_chat(user, span_notice("The warmth of [i] fades away."))
 		active_item = FALSE
 
 /datum/magic_item/greater/archery
@@ -229,7 +229,7 @@
 			else
 				user.adjust_skillrank(/datum/skill/combat/slings, -2, TRUE)
 
-		to_chat(user, span_notice("I feel mundane once more"))
+		to_chat(user, span_notice("I feel mundane once more."))
 
 /datum/magic_item/greater/void
 	name = "void touched"
