@@ -699,18 +699,15 @@
 		if(TT.target_turf.z > curloc.z)
 			var/turf/above = get_step_multiz(curloc, UP)
 			if(istype(above, /turf/open/transparent/openspace))
+				if(isitem(src) && thrower)
+					TT.zcross_rise(above, spin)
+					return
 				forceMove(above)
-	if(spin && isitem(src))
-		var/obj/item/thrown_item = src
-		if(thrown_item.tumbles_when_thrown)
-			TT.start_item_spin()
-
-	SEND_SIGNAL(src, COMSIG_MOVABLE_POST_THROW, TT, spin)
-	SSthrowing.processing[src] = TT
-	if (SSthrowing.state == SS_PAUSED && length(SSthrowing.currentrun))
-		SSthrowing.currentrun[src] = TT
-	if(!TT.item_spinning)
-		TT.tick()
+		else if(TT.target_turf.z < curloc.z && isitem(src) && thrower)
+			var/turf/hole = locate(TT.target_turf.x, TT.target_turf.y, curloc.z)
+			if(istype(hole, /turf/open/transparent/openspace))
+				TT.target_turf = hole
+	TT.launch(spin)
 
 /atom/movable/proc/handle_buckled_mob_movement(newloc, direct, glide_size_override)
 	if(!has_buckled_mobs())

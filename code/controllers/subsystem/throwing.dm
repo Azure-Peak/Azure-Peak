@@ -94,6 +94,59 @@ SUBSYSTEM_DEF(throwing)
 		QDEL_NULL(callback) //It stores a reference to the thrownthing, its source. Let's clean that.
 	return ..()
 
+/datum/thrownthing/proc/launch(spin)
+	if(spin && isitem(thrownthing))
+		var/obj/item/thrown_item = thrownthing
+		if(thrown_item.tumbles_when_thrown)
+			start_item_spin()
+	SEND_SIGNAL(thrownthing, COMSIG_MOVABLE_POST_THROW, src, spin)
+	SSthrowing.processing[thrownthing] = src
+	if (SSthrowing.state == SS_PAUSED && length(SSthrowing.currentrun))
+		SSthrowing.currentrun[thrownthing] = src
+	if(!item_spinning)
+		tick()
+
+/datum/thrownthing/proc/zcross_rise(turf/opening, spin)
+	if(target_turf.z != opening.z)
+		target_turf = locate(target_turf.x, target_turf.y, opening.z)
+	var/obj/item/rising = thrownthing
+	RegisterSignal(rising, COMSIG_PARENT_QDELETING, PROC_REF(on_thrownthing_qdel), override = TRUE)
+	rising.moveToNullspace()
+	rising.zcross_telegraph(target_turf)
+	new /obj/effect/temp_visual/telegraph/zcross(opening, rising)
+	playsound(opening, "whiz", 100, FALSE)
+	opening.visible_message(span_warning("[rising] comes arcing up from below!"))
+	addtimer(CALLBACK(src, PROC_REF(zcross_emerge), opening, spin), ZCROSS_STRIKE_DELAY)
+
+/datum/thrownthing/proc/zcross_emerge(turf/opening, spin)
+	thrownthing.forceMove(opening)
+	start_time = world.time
+	launch(spin)
+
+/datum/thrownthing/proc/zcross_drop()
+	if(!isitem(thrownthing) || !thrower)
+		return FALSE
+	var/turf/from = get_turf(thrownthing)
+	var/turf/landing = from
+	while(istype(landing, /turf/open/transparent/openspace) && GET_TURF_BELOW(landing) && landing.can_zFall(thrownthing, 1, GET_TURF_BELOW(landing)))
+		landing = GET_TURF_BELOW(landing)
+	if(landing == from)
+		return FALSE
+	SSthrowing.processing -= thrownthing
+	var/obj/item/falling = thrownthing
+	RegisterSignal(falling, COMSIG_PARENT_QDELETING, PROC_REF(on_thrownthing_qdel), override = TRUE)
+	falling.moveToNullspace()
+	falling.zcross_telegraph(landing, falling)
+	playsound(landing, "whiz", 100, FALSE)
+	landing.visible_message(span_warning("[falling] comes arcing down from above!"))
+	addtimer(CALLBACK(src, PROC_REF(zcross_land), landing), ZCROSS_STRIKE_DELAY)
+	return TRUE
+
+/datum/thrownthing/proc/zcross_land(turf/landing)
+	thrownthing.forceMove(landing)
+	if(!hitcheck())
+		finalize()
+
 /datum/thrownthing/proc/start_item_spin()
 	var/turf/origin = get_turf(thrownthing)
 	if(!origin || !target_turf)
@@ -188,6 +241,8 @@ SUBSYSTEM_DEF(throwing)
 	set waitfor = FALSE
 	//done throwing, either because it hit something or it finished moving
 	if(!thrownthing)
+		return
+	if(!hit && zcross_drop())
 		return
 	end_item_spin()
 	var/landing_angle = item_landing_angle
