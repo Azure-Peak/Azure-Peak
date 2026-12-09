@@ -1485,3 +1485,8 @@
 	name = "Donator Kit, Decorated Burgeonet"
 	path = /obj/item/enchantingkit/donator_norgi_burgeonetdec
 	ckeywhitelist = list("nooriginality", "elox2000", "bloom77")
+
+/datum/loadout_item/donator/grasshand_gobstaff
+	name = "Donator Kit, Goblin Warstaff"
+	path = /obj/item/enchantingkit/weapon/grasshand_gobstaff
+	ckeywhitelist = list("grasshand")

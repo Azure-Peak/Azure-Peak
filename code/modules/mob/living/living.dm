@@ -1604,10 +1604,6 @@
 		to_chat(src, span_warning("Someone is grabbing my arm!"))
 		return
 
-	if(istype(src, /mob/living/carbon/spirit))
-		to_chat(src, span_warning("Your hands pass right through \the [what]!"))
-		return
-
 	if(isliving(who))
 		var/mob/living/L = who
 		if(L.cmode && L.mobility_flags & MOBILITY_STAND && !L.restrained())
@@ -1660,10 +1656,6 @@
 
 	if(check_arm_grabbed(active_hand_index))
 		to_chat(src, span_warning("Someone is grabbing my arm!"))
-		return
-
-	if(istype(src, /mob/living/carbon/spirit))
-		to_chat(src, span_warning("My hands pass right through [target]!"))
 		return
 
 	if(!target.Adjacent(src))

@@ -25,6 +25,7 @@ GLOBAL_LIST_INIT(mockery_insults, list(
 	source_aspect = /datum/magic_aspect/pseudo/bardic
 	name = "Vicious Mockery"
 	desc = "Hurl a musical insult at your target. Stacks up to 2 times, increasingly reducing their stats."
+	mechanics_desc = "The projectile deals no damage. A target that can hear it and is not protected by antimagic receives a 30-second debuff: each stack reduces Strength, Speed, Intelligence, and Will by 1. Stacks refresh their duration and cap at 2, for -2 to each stat at maximum. This Miracle does not scale with Holy skill; its cooldown is 20 seconds."
 	button_icon = 'icons/mob/actions/xylixmiracles.dmi'
 	button_icon_state = "mockery"
 	spell_color = GLOW_COLOR_BARDIC

@@ -4,6 +4,7 @@
 	icon_state = "tough"
 	icon_living = "tough"
 	icon_dead = "tough_dead"
+	livestock_profile = null
 
 	botched_butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 1,
 									/obj/item/reagent_containers/food/snacks/fat = 1,

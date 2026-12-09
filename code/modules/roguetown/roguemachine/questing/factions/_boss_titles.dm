@@ -13,7 +13,7 @@ GLOBAL_LIST_INIT(boss_class_titles, list(
 	BOSS_CLASS_SPELLFIST = list("%N the Spellfist", "%N the Magefist", "%N the Disciple of Naledi", "%N, Master of Arcyne Fist"),
 	BOSS_CLASS_GOBLIN_CHIEF = list("Chief %N", "Grug-%N", "%N-Biter", "Big %N"),
 	BOSS_CLASS_MOON_GOBLIN_CHIEF = list("Moonchief %N", "%N-Under-the-Dark", "%N the Pale", "%N of the Vaults"),
-	BOSS_CLASS_HELL_GOBLIN_CHIEF = list("Hellchief %N", "%N of the Ember", "%N the Scorched"),
+	BOSS_CLASS_HELL_GOBLIN_CHIEF = list("Hellchief %N", "Firechief %N", "%N-Coalbiter", "Big %N the Scorched"),
 	BOSS_CLASS_WARLORD = list("Warlord %N", "%N Skullcleaver", "%N the Mighty", "%N the Pillager", "Chieftain %N"),
 	BOSS_CLASS_SCOURGE = list("%N the Scourge", "%N the Venomed", "%N of the Shadow", "Matron %N", "%N the Spiderkin"),
 	BOSS_CLASS_LICH = list("%N the Deathknight", "%N the Unsleeping", "%N the Bound", "%N the Undying"),

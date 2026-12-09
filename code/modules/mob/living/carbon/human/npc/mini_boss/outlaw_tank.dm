@@ -30,14 +30,12 @@
 	ADD_TRAIT(src, TRAIT_BADTRAINER, TRAIT_GENERIC)
 	ADD_TRAIT(src, TRAIT_NPC_EXAMINE, TRAIT_GENERIC)
 	equipOutfit(new /datum/outfit/job/roguetown/npc/mini_boss/tank)
-	update_hair()
 	update_body()
 	def_intent_change(INTENT_PARRY)
 	random_voice_NPC()
 	random_hair_NPC()
 	random_eye_color_NPC()
 	correct_features_NPC()
-	dna.species.handle_body(src)
 	src.regenerate_icons() //Fixes the weird body with random genders for NPCs.
 
 /datum/outfit/job/roguetown/npc/mini_boss/tank/pre_equip(mob/living/carbon/human/H)

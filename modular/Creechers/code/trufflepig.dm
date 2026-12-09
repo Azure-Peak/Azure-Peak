@@ -95,14 +95,14 @@
 	botched_butcher_results = list(
 		/obj/item/reagent_containers/food/snacks/rogue/meat/fatty = 2,
 		/obj/item/alch/sinew = 2,
-		/obj/item/natural/bone = 4,
+		/obj/item/natural/bone = 2,
 		/obj/item/alch/viscera = 1,
 	)
 	butcher_results = list(
 		/obj/item/reagent_containers/food/snacks/rogue/meat/fatty = 4,
 		/obj/item/reagent_containers/food/snacks/rogue/meat/pork_belly = 1,
 		/obj/item/reagent_containers/food/snacks/fat = 2,
-		/obj/item/natural/bundle/bone/full = 1,
+		/obj/item/natural/bone = 2,
 		/obj/item/alch/sinew = 3,
 		/obj/item/alch/bone = 1,
 		/obj/item/alch/viscera = 2,
@@ -112,7 +112,7 @@
 		/obj/item/reagent_containers/food/snacks/rogue/meat/fatty = 6,
 		/obj/item/reagent_containers/food/snacks/rogue/meat/pork_belly = 2,
 		/obj/item/reagent_containers/food/snacks/fat = 4,
-		/obj/item/natural/bundle/bone/full = 1,
+		/obj/item/natural/bone = 2,
 		/obj/item/alch/sinew = 4,
 		/obj/item/alch/bone = 1,
 		/obj/item/alch/viscera = 2,
@@ -123,7 +123,6 @@
 	maxHealth = 80
 	food_type = list(/obj/item/reagent_containers/food/snacks/rogue/truffles)
 	footstep_type = FOOTSTEP_MOB_SHOE
-	pooptype = /obj/item/natural/poo/horse
 	faction = list("pigs")
 	attack_verb_continuous = "bites"
 	attack_verb_simple = "bites"
@@ -147,7 +146,7 @@
 /obj/effect/decal/remains/pig
 	name = "remains"
 	gender = PLURAL
-	icon_state = "skele"
+	icon_state = "bones"
 	icon = 'icons/roguetown/mob/monster/cow.dmi'
 
 /mob/living/simple_animal/hostile/retaliate/rogue/trufflepig/Life()

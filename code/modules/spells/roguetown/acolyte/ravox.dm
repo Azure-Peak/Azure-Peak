@@ -28,6 +28,7 @@
 /datum/action/cooldown/spell/ravox/judgement
 	name = "Judgement"
 	desc = "Bless your next strike to apply a debilitating pressure upon your enemy. On hit, applies a status that reduces their Movement Speed by 50% for 15 seconds. Attacking the mindless will cause them to be smited, dealing bonus damage."
+	mechanics_desc = "For 10 seconds, your next weapon or unarmed strike applies Weight of Sins, slowing the target for 10 seconds. A mindless target also takes 20 brute damage and 20 fire damage. The spell has a 1-minute cooldown and Holy skill does not improve it."
 	fluff_desc = "A miracle wrought from willpower tempered in another's moral compass. A servant of the Justicar may channel this force through their strikes, branding their prey with their own past burdens. So they can stand and fight. So they can face their sins head on. For justice is never good nor evil, but fair."
 	button_icon_state = "judgement"
 	sound = 'sound/magic/battletrance.ogg'
@@ -155,6 +156,7 @@
 /datum/action/cooldown/spell/projectile/ravox_tug
 	name = "Tug of War"
 	desc = "Divine wrought-iron is hurled out to tug back my opponent. I'm left exposed whilst I throw-and-pull."
+	mechanics_desc = "Fires a chain at your target. A hit on a living creature can pull them toward you and knock them off balance; a mindless target takes heavy damage instead. You are exposed while throwing and pulling the chain. Holy skill does not improve the spell."
 	fluff_desc = "One's worth is determined by weight of their soul in the afterlyfe, chains of sin pushing the scale downwards to inevitable pits of damnation."
 	background_icon = 'icons/mob/actions/ravoxmiracles.dmi'
 	button_icon = 'icons/mob/actions/ravoxmiracles.dmi'
@@ -383,6 +385,7 @@
 /datum/action/cooldown/spell/ravox/withstand
 	name = "Withstand"
 	desc = "Regain balance and become immune to any form of stun for the next 10 seconds."
+	mechanics_desc = "For 10 seconds, Withstand helps you hold your ground and clears any off-balance effect. At Journeyman Holy skill or higher, it also clears stun, sleep, paralysis, immobilization, knockdown, and resting. At Expert or higher, it gets you back on your feet as well. Holy skill does not improve the effect beyond these ranks."
 	button_icon_state = "withstand"
 	sound = 'sound/magic/ravox_withstand.ogg'
 	glow_intensity = GLOW_INTENSITY_LOW
@@ -444,6 +447,7 @@
 /datum/action/cooldown/spell/ravox/persistence
 	name = "Persistence"
 	desc = "Harms Undead and encourages the livings wounds to close faster."
+	mechanics_desc = "On a living target, this Miracle briefly speeds up clotting and wound closure. Against the undead, it harms them instead of helping them. Holy skill does not change the duration or strength."
 	button_icon_state = "persistence"
 	sound = 'sound/magic/persistence.ogg'
 
@@ -526,6 +530,7 @@
 /datum/action/cooldown/spell/ravox/battlecry
 	name = "Call to Arms"
 	desc = "Grants you and all allies nearby a buff to their strength, willpower, and constitution while taking away willpower and constitution from ascendant worshippers."
+	mechanics_desc = "For 3 minutes, living allies of your faction gain 1 Strength, 2 Willpower, and 2 Constitution. Followers of Inhumen patrons instead lose 2 Willpower and 2 Constitution. Psydonites, Vheslynites, and the undead are unaffected. Holy skill does not improve the effect."
 	fluff_desc = "A yell rings out across the battlefield! Your sergeant bellows a final order before they're claimed by Necra's grasp - leave none standing before the might of Ravox! So long as you draw breath, there shall be no defeat."
 	button_icon_state = "call_to_arms"
 	sound = 'sound/magic/battle_cry.ogg'
@@ -600,6 +605,7 @@
 /datum/action/cooldown/spell/ravox/challenge
 	name = "Challenge"
 	desc = "Bring an opponent with you to Ravoxian Trial. Engage in 3 minute combat. Both of us must be ready to fight.."
+	mechanics_desc = "Challenges one eligible opponent to a Ravoxian trial that can last up to 3 minutes, but ends early if either combatant dies. Both of you must accept the challenge before the duel begins. Holy skill does not change the trial."
 	button_icon_state = "ravoxchallenge"
 	sound = 'sound/magic/battletrance.ogg'
 

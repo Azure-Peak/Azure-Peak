@@ -6,7 +6,8 @@
 /obj/effect/proc_holder/spell/invoked/takeapprentice
 	name = "Take Apprentice"
 	desc = "You can take on an apprentice, giving them a trait and Novice in corresponding skills. You can only have one apprentice and you cannot take someone who already have a mentor as your apprentice. \n\
-	Should your apprentice disappears completely (e.g. leaving the round), you may take on another apprentice."
+	Should your apprentice disappears completely (e.g. leaving the round), you may take on another apprentice. \n\
+	It will also passes on special job related traits like Herdsman."
 	overlay_state = "craft_buff"
 	releasedrain = 50
 	chargedrain = 0
@@ -53,6 +54,11 @@
 			/datum/skill/misc/reading, // I dunno what skills to give them as this is not a true
 			/datum/skill/misc/lockpicking // Yes I hate thieves but this should come with something
 		)
+	)
+	var/list/traits_to_job_traits = list(
+		TRAIT_HOMESTEAD_EXPERT = list(
+			TRAIT_HERDSMAN,
+		),
 	)
 
 /obj/effect/proc_holder/spell/invoked/takeapprentice/cast(list/targets, mob/user = usr)
@@ -105,6 +111,9 @@
 
 	// Give the trait and skills.
 	ADD_TRAIT(L, chosen_trait, TRAIT_GENERIC)
+	for(var/job_trait in traits_to_job_traits[chosen_trait])
+		if(HAS_TRAIT(user, job_trait))
+			ADD_TRAIT(L, job_trait, TRAIT_GENERIC)
 	for(var/skill in traits_to_skills[chosen_trait])
 		// We can just skip the check because it only adjust up to 1 anyway
 		to_chat(L, span_greentext("[user] has taken you as an apprentice, teaching you the basics of being an [chosen_trait]."))

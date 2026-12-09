@@ -99,6 +99,7 @@
 
 	click_to_activate = FALSE
 	self_cast_possible = TRUE
+	charge_required = FALSE
 	cooldown_time = 45 SECONDS
 	spell_impact_intensity = SPELL_IMPACT_LOW
 	spell_requirements = SPELL_REQUIRES_NO_ANTIMAGIC | SPELL_REQUIRES_HUMAN

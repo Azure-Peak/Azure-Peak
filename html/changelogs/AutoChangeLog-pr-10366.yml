@@ -1,0 +1,6 @@
+author: "WeNeedMorePhoron"
+delete-after: True
+changes:
+  - rscadd: "Added a secondary weapon category to mounted and irregular knights' spawn loadout, meaning options such as \"Longsword + Crossbow\" are now \"Longsword\" with a secondary option being \"Crossbow\" among other things. - SpartanBobby"
+  - balance: "refactored Barbarian loadout options to fully separate armor from weapon. You can chose Hide, Skin, or Muscles - SomeDeviant"
+  - rscadd: "Subclass spell description can be viewed in class preview."

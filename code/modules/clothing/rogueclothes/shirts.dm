@@ -964,7 +964,6 @@
 	detail_tag = "_detail"
 	detail_color = CLOTHING_WHITE
 
-
 /obj/item/clothing/suit/roguetown/shirt/dress/green
 	slot_flags = ITEM_SLOT_ARMOR|ITEM_SLOT_SHIRT
 	name = "light green dress"
@@ -1013,7 +1012,6 @@
 	detail_color = "#996633"
 
 /obj/item/clothing/suit/roguetown/shirt/dress/courtesan
-	slot_flags = ITEM_SLOT_ARMOR|ITEM_SLOT_SHIRT
 	name = "courtesan dress"
 	desc = "A luxurious dress designed to attract attention, often worn by courtesans."
 	icon_state = "courtesandress"
@@ -1022,9 +1020,9 @@
 	detail_tag = "_detail"
 	color = "#FFFF00"
 	detail_color = "#FFFFFF"
+	slot_flags = ITEM_SLOT_ARMOR|ITEM_SLOT_SHIRT
 
 /obj/item/clothing/suit/roguetown/shirt/dress/nightgown
-	slot_flags = ITEM_SLOT_SHIRT|ITEM_SLOT_ARMOR
 	name = "nightgown"
 	desc = "An elegant and enticing nightgown, made for comfort and allure."
 	icon_state = "nightgown"
@@ -1035,14 +1033,15 @@
 	l_sleeve_status = SLEEVE_NOMOD
 	boobed = TRUE
 	color = "#FF0000"
+	slot_flags = ITEM_SLOT_SHIRT|ITEM_SLOT_ARMOR
 
 /obj/item/clothing/suit/roguetown/shirt/undershirt/blouse
-	slot_flags = ITEM_SLOT_ARMOR|ITEM_SLOT_SHIRT
 	name = "blouse"
 	desc = "A finely tailored blouse made from soft, lightweight fabric, with delicate buttons and subtly decorated cuffs."
 	icon_state = "blouse"
 	item_state = "blouse"
 	color = "#FFFFFF"
+	slot_flags = ITEM_SLOT_ARMOR|ITEM_SLOT_SHIRT
 
 /obj/item/clothing/suit/roguetown/shirt/tunic/winter
 	slot_flags = ITEM_SLOT_SHIRT|ITEM_SLOT_ARMOR|ITEM_SLOT_CLOAK
@@ -1130,6 +1129,30 @@
 /obj/item/clothing/suit/roguetown/shirt/tunic/rosacoat/four
 	name = "stately coat"
 	icon_state = "rosacoat10"
+
+/obj/item/clothing/suit/roguetown/shirt/tunic/heavy
+	name = "heavy tunic"
+	desc = "Linen and wool, packed thickly atop an undershirt to shield against the bitterly cold winds of Gronn. Though Azuria's \
+	winters have been far kinder to the northern pilgrims, it never hurts to double-up."
+	alternate_worn_layer = TABARD_LAYER
+	icon_state = "nshirt"
+	item_state = "nshirt"
+	r_sleeve_status = SLEEVE_NORMAL
+	l_sleeve_status = SLEEVE_NORMAL
+	boobed = FALSE
+	color = CLOTHING_WHITE
+
+/obj/item/clothing/suit/roguetown/shirt/tunic/light
+	name = "light tunic"
+	desc = "'Light' in the relative sense, these tunics come from the hands of Gronnic pilgrims who've survived their trek to Azuria. The \
+	vibrant dyes lessen the chance of losing another's track in a blizzard; an unsurprisingly common issue to the north."
+	alternate_worn_layer = TABARD_LAYER
+	icon_state = "nbshirt"
+	item_state = "nbshirt"
+	r_sleeve_status = SLEEVE_NORMAL
+	l_sleeve_status = SLEEVE_NORMAL
+	boobed = FALSE
+	color = CLOTHING_WHITE
 
 /obj/item/clothing/suit/roguetown/shirt/blamellar
 	name = "bronze lamellar vest"

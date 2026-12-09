@@ -71,7 +71,6 @@
 	trade_good_id = TRADE_GOOD_SILVER_ORE
 	market_stock = 0
 	market_target = MARKET_TARGET_RARE
-	market_never_supplies = TRUE
 
 /datum/roguestock/stockpile/cinnabar
 	market_target = MARKET_TARGET_MODEST
@@ -106,7 +105,6 @@
 	desc = "Cured Leather ready to be worked."
 	item_type = /obj/item/natural/hide/cured
 	trade_good_id = TRADE_GOOD_CURED_LEATHER
-	market_never_buys = TRUE // Shut down any cheap hide -> leather exploit
 
 /datum/roguestock/stockpile/hide
 	name = "Hide"

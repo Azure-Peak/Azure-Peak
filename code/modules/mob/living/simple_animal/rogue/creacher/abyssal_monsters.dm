@@ -189,6 +189,12 @@
 	new /obj/effect/decal/cleanable/dreamfiend_ichor/huge(loc)
 	qdel(src)
 
+/mob/living/simple_animal/hostile/rogue/dreamfiend/ancient/summoned/return_to_abyssor() // we don't want these to vanish if their target goes down, as that makes them unusable in PVE
+	pass()
+
+/mob/living/simple_animal/hostile/rogue/dreamfiend/major/summoned/return_to_abyssor() // ditto
+	pass()
+
 /obj/effect/decal/cleanable/dreamfiend_ichor
 	name = "vile ichor"
 	desc = "This dark shifting liquid looks impossibly deep."

@@ -23,9 +23,7 @@
 		/obj/item/reagent_containers/food/snacks/grown
 		)
 	var/food_max = 50
-	var/obj/item/udder/udder = null
 	footstep_type = FOOTSTEP_MOB_SHOE
-	var/milkies = FALSE
 	tame_chance = 0
 	dodge_sound = 'sound/combat/dodge.ogg'
 	dodge_prob = 0
@@ -44,7 +42,7 @@
 	//If you cant act and dont have a player stop moving.
 	if(!can_act && !client)
 		return FALSE
-	..()
+	return ..()
 
 /mob/living/simple_animal/hostile/retaliate/rogue/apply_damage(damage = 0,damagetype = BRUTE, def_zone = null, blocked = FALSE, forced = FALSE)
 	. = ..()
@@ -89,8 +87,6 @@
 
 /mob/living/simple_animal/hostile/retaliate/rogue/Initialize(mapload)
 	. = ..()
-	if(milkies)
-		udder = new()
 	if(tame)
 		tamed()
 	ADD_TRAIT(src, TRAIT_SIMPLE_WOUNDS, TRAIT_GENERIC)
@@ -107,10 +103,6 @@
 		friends |= user
 	..()
 
-/mob/living/simple_animal/hostile/retaliate/rogue/Destroy()
-	QDEL_NULL(udder)
-	return ..()
-
 /mob/living/simple_animal/hostile/retaliate/rogue/Life()
 	. = ..()
 	if(.)
@@ -124,27 +116,9 @@
 			if(prob(2)) //Plays an idle sound
 				emote("idle")
 
-			if(adult_growth)
-				growth_prog += 0.5
-				if(growth_prog >= 100)
-					if(isturf(loc))
-						var/mob/living/simple_animal/A = new adult_growth(loc)
-						if(tame)
-							A.tame = TRUE
-						qdel(src)
-						return
-			else
-				if(childtype)
-					make_babies()
-		if(udder)
-			if(production > 0)
-				production--
-				udder.generateMilk()
-
 /mob/living/simple_animal/hostile/retaliate/rogue/attackby(obj/item/O, mob/user, params)
 	if(!stat && istype(O, /obj/item/reagent_containers/glass))
-		if(udder)
-			udder.milkAnimal(O, user)
+		if(SEND_SIGNAL(src, COMSIG_PARENT_ATTACKBY, O, user, params) & COMPONENT_NO_AFTERATTACK)
 			return 1
 	else
 		return ..()

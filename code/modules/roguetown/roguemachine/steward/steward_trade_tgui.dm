@@ -133,6 +133,11 @@
 	data["rental_rate"] = MARKET_DAY_RENTAL_RATE
 	data["market_day_base_rate"] = MARKET_DAY_RATE
 	data["market_day_floor"] = MARKET_DAY_FLOOR
+	data["trade_max_bulk_units"] = TRADE_MAX_BULK_UNITS
+	data["royal_buy_percents"] = ROYAL_BUY_PERCENT_SHORTCUTS
+	data["royal_buy_max_price_mult"] = ROYAL_BUY_MAX_PRICE_MULT
+	data["royal_buy_default_premium"] = ROYAL_BUY_DEFAULT_PREMIUM
+	data["royal_buy_max_units"] = ROYAL_BUY_MAX_UNITS
 
 	return data
 
@@ -440,8 +445,12 @@
 			"market_buy" = entry.market_ask(1),
 			"market_sell" = entry.market_bid(1),
 			"never_supplied" = entry.market_never_supplies ? TRUE : FALSE,
+			"never_bought" = entry.market_never_buys ? TRUE : FALSE,
+			"royal_buy_units" = entry.royal_buy_units,
+			"royal_buy_price" = entry.royal_buy_price,
 			"market_left" = entry.market_available(),
 			"sold_out" = entry.market_available() <= 0 ? TRUE : FALSE,
+			"segments" = entry.market_segments(),
 			"event_tag" = event_tag,
 			"dawn_change" = dawn["dawn_change"],
 			"raided_supply" = dawn["raided_supply"],
@@ -459,6 +468,7 @@
 GLOBAL_LIST_INIT(steward_trade_sequestration_locked_actions, list(
 	"sell_to_market",
 	"buy_from_market",
+	"set_royal_buy",
 ))
 
 /obj/structure/roguemachine/steward/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
@@ -486,6 +496,9 @@ GLOBAL_LIST_INIT(steward_trade_sequestration_locked_actions, list(
 			var/quantity = text2num("[params["quantity"]]")
 			if(quantity)
 				SSeconomy.buy_from_market(usr, params["good_id"], quantity)
+			return TRUE
+		if("set_royal_buy")
+			SSeconomy.set_royal_buy(usr, params["good_id"], text2num("[params["units"]]"), text2num("[params["price"]]"))
 			return TRUE
 		if("petition_select")
 			var/template = text2path(params["template"])

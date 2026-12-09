@@ -283,12 +283,12 @@
 			detail_color = "#6a9295"
 			update_icon()
 	if(C.reagents.has_reagent(/datum/reagent/water/medicine, 10) && !medicine_amount)
-		to_chat(user, span_notice("You start soaking the [src] in Pestran Medicine..."))
+		to_chat(user, span_notice("You start soaking the [src] in Pestran medicine..."))
 		if(do_after(user, 3 SECONDS, target = src))
 			C.reagents.remove_reagent(/datum/reagent/water/medicine, 10)
 			medicine_quality = 0.6 //cheap yet not very common
 			medicine_amount += 30 // medicine_amount is equal to half the medication duration on a bandage, this will heal a total of 36 on a targeted area
-			desc += " It has been soaked in Pestran Medicine."
+			desc += " It has been soaked in Pestran medicine."
 			detail_color = "#428b42"
 			update_icon()
 
@@ -520,11 +520,14 @@
 	amount = 10
 
 /obj/item/natural/bundle/stick/attackby(obj/item/W, mob/living/user)
+	if(istype(W, /obj/item/grown/log/tree/stick) && W.type != stacktype)
+		to_chat(user, span_info("You cannot bundle dowels with sticks! Unthinkable!"))
+		return
 	. = ..()
 	user.changeNext_move(CLICK_CD_MELEE)
 	if(user.used_intent?.blade_class == BCLASS_CUT)
 		playsound(get_turf(src.loc), 'sound/items/wood_sharpen.ogg', 100)
-		user.visible_message(span_info("[user] starts sharpening the sticks in [src]..."), span_info("I start sharpening the sticks in [src]...."))
+		user.visible_message(span_info("[user] starts sharpening the [stackname] in [src]..."), span_info("I start sharpening the [stackname] in [src]...."))
 		for(var/i in 1 to (amount - 1))
 			if(!do_after(user, 20))
 				break
@@ -552,6 +555,17 @@
 			S.pixel_x = rand(-3, 3)
 			S.pixel_y = rand(-3, 3)
 		return
+
+//Wood dowel subtype
+/obj/item/natural/bundle/stick/dowel
+	name = "bundle of wood dowels"
+	icon_state = "dowelbundle1"
+	desc = "A bundle of wood dowels. You know where to stick em'."
+	stacktype = /obj/item/grown/log/tree/stick/dowel
+	stackname = "dowels"
+	icon1 = "dowelbundle1"
+	icon2 = "dowelbundle2"
+	icon3 = "dowelbundle3"
 
 /obj/item/natural/bundle/bone
 	name = "stack of bones"

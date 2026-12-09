@@ -9,7 +9,6 @@
 	. = ..()
 	if (!HAS_TRAIT(target, TRAIT_RELAYING_ATTACKER))
 		// Boy this sure is a lot of ways to tell us that someone tried to attack us
-		RegisterSignal(target, COMSIG_ATOM_ATTACKBY, PROC_REF(on_attackby))
 		RegisterSignals(target, list(COMSIG_ATOM_ATTACK_HAND), PROC_REF(on_attack_generic))
 		RegisterSignal(target, COMSIG_ATOM_ATTACK_ANIMAL, PROC_REF(on_attack_npc))
 		RegisterSignal(target, COMSIG_ATOM_BULLET_ACT, PROC_REF(on_bullet_act))
@@ -21,7 +20,6 @@
 /datum/element/relay_attackers/Detach(datum/source, ...)
 	. = ..()
 	UnregisterSignal(source, list(
-		COMSIG_ATOM_ATTACKBY,
 		COMSIG_ATOM_ATTACK_HAND,
 		COMSIG_ATOM_ATTACK_ANIMAL,
 		COMSIG_ATOM_BULLET_ACT,
@@ -31,14 +29,9 @@
 	))
 	REMOVE_TRAIT(source, TRAIT_RELAYING_ATTACKER, REF(src))
 
-/datum/element/relay_attackers/proc/on_attackby(atom/target, obj/item/weapon, mob/attacker, list/modifiers)
-	SIGNAL_HANDLER
-	if(weapon.force)
-		relay_attacker(target, attacker, get_complex_damage(weapon, attacker))
-
 /datum/element/relay_attackers/proc/on_attack_generic(atom/target, mob/living/attacker, list/modifiers)
 	SIGNAL_HANDLER
-	if(!attacker.cmode)
+	if(!attacker.cmode || ishuman(target))
 		return
 	relay_attacker(target, attacker, attacker.get_punch_dmg())
 

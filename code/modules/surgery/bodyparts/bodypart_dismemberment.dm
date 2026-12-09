@@ -230,6 +230,8 @@
 
 	var/atom/drop_location = owner.drop_location()
 	var/mob/living/carbon/was_owner = owner
+	if(was_owner.mind || was_owner.last_mind || was_owner.ckey)
+		from_player = TRUE
 	update_limb(dropping_limb = TRUE)
 
 	if(length(wounds))
@@ -278,7 +280,6 @@
 	if(hud_used?.zone_select)
 		hud_used.zone_select.rebuild_limbs()
 	was_owner.update_body()
-	was_owner.update_hair()
 	was_owner.update_mobility()
 
 	// drop_location = null happens when a "dummy human" used for rendering icons on prefs screen gets its limbs replaced.
@@ -513,7 +514,6 @@
 		C.add_movespeed_modifier("[src.type]_slow", update=TRUE, priority=100, flags=NONE, override=FALSE, multiplicative_slowdown=organ_slowdown, movetypes=GROUND, blacklisted_movetypes=NONE, conflict=FALSE)
 	C.updatehealth()
 	C.update_body()
-	C.update_hair()
 	C.update_damage_overlays()
 	C.update_mobility()
 	var/datum/hud/hud_used = C.hud_used
