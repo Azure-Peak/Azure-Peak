@@ -67,6 +67,7 @@
 #include "craftable_hardset_sellprice.dm"
 #include "create_and_destroy.dm"
 #include "focus_only_tests.dm"
+#include "food_recipe_clashes.dm"
 #include "nodupe_salvageresult.dm"
 #include "nodupe_smeltresult.dm"
 #include "reagent_id_typos.dm"
