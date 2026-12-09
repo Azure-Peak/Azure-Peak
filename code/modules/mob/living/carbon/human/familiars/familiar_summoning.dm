@@ -79,7 +79,7 @@
 				var/datum/action/cooldown/spell/spell_instance = new spell_path
 				if(spell_instance)
 					mind_datum.AddSpell(spell_instance)
-	fam.cmode = FALSE
+	fam.set_cmode(FALSE)
 	fam.mind.i_know_person(user)
 	user?.mind?.i_know_person(fam)
 	fam.STASPD = min((user?.STASPD || 10), 20) // so they can always keep up with their summoner
