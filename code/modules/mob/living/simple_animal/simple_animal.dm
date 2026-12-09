@@ -860,7 +860,7 @@ GLOBAL_VAR_INIT(farm_animals, FALSE)
 	update_transform()
 	update_mob_action_buttons()
 
-/mob/living/simple_animal/update_transform()
+/mob/living/simple_animal/update_transform(forcepixel, animate_offsets = FALSE, offset_time)
 	var/matrix/ntransform = matrix(transform) //aka transform.Copy()
 	var/changed = FALSE
 
