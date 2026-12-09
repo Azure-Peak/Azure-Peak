@@ -70,9 +70,8 @@
 	var/mob/living/carbon/human/outlaw = parent
 	if(quest.is_untempered_boss_type(outlaw.type))
 		return
-	var/stat_cap = lieutenant ? NOTORIOUS_BOUNTY_LIEUTENANT_STAT_CAP : NOTORIOUS_BOUNTY_PLAYER_STAT_CAP
 	for(var/stat_key in MOBSTATS)
-		var/excess = outlaw.get_stat_level(stat_key) - stat_cap
+		var/excess = outlaw.get_stat_level(stat_key) - NOTORIOUS_BOUNTY_PLAYER_STAT_CAP
 		if(excess > 0)
 			outlaw.change_stat(stat_key, -excess)
 	for(var/skill_type in subtypesof(/datum/skill/combat))
@@ -85,12 +84,9 @@
 			if(/datum/skill/combat/unarmed)
 				if(!HAS_TRAIT(outlaw, TRAIT_CIVILIZEDBARBARIAN))
 					cap = NOTORIOUS_BOUNTY_PLAYER_BRAWL_SKILL_CAP
-		if(lieutenant)
-			cap = min(cap, NOTORIOUS_BOUNTY_LIEUTENANT_SKILL_CAP)
 		outlaw.adjust_skillrank_down_to(skill_type, cap, TRUE)
-	var/magic_cap = lieutenant ? min(NOTORIOUS_BOUNTY_PLAYER_MAGIC_SKILL_CAP, NOTORIOUS_BOUNTY_LIEUTENANT_SKILL_CAP) : NOTORIOUS_BOUNTY_PLAYER_MAGIC_SKILL_CAP
 	for(var/skill_type in subtypesof(/datum/skill/magic))
-		outlaw.adjust_skillrank_down_to(skill_type, magic_cap, TRUE)
+		outlaw.adjust_skillrank_down_to(skill_type, NOTORIOUS_BOUNTY_PLAYER_MAGIC_SKILL_CAP, TRUE)
 
 /datum/component/notorious_combatant/proc/hunt_tick()
 	var/mob/living/outlaw = parent

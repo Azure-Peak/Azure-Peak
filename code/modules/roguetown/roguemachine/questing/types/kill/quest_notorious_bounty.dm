@@ -321,6 +321,20 @@
 	gang_settled = TRUE
 	if(QDELETED(landmark) || !faction)
 		return
+	var/list/pool = lieutenant_pool()
+	if(!length(pool))
+		return
+	for(var/i in 1 to lieutenant_count(fellowship_extras + 1))
+		var/mob/living/lieutenant = spawn_goon(landmark, pickweight(pool), /obj/effect/quest_spawn)
+		if(!lieutenant)
+			break
+		lieutenant.AddComponent(/datum/component/notorious_combatant, src, null, TRUE)
+		lieutenant_refs += WEAKREF(lieutenant)
+		spawn_lieutenant_escort(landmark, NOTORIOUS_BOUNTY_LIEUTENANT_SLOT_TP - initial_threat_point(lieutenant.type))
+
+/datum/quest/kill/notorious_bounty/proc/lieutenant_pool()
+	if(length(faction.lieutenant_mob_types))
+		return faction.lieutenant_mob_types
 	var/list/pool = list()
 	var/list/weak_pool = list()
 	for(var/path in faction.mob_types)
@@ -332,17 +346,7 @@
 			weak_pool[path] = weight
 		else
 			pool[path] = weight
-	if(!length(pool))
-		pool = weak_pool
-	if(!length(pool))
-		return
-	for(var/i in 1 to lieutenant_count(fellowship_extras + 1))
-		var/mob/living/lieutenant = spawn_goon(landmark, pickweight(pool), /obj/effect/quest_spawn)
-		if(!lieutenant)
-			break
-		lieutenant.AddComponent(/datum/component/notorious_combatant, src, null, TRUE)
-		lieutenant_refs += WEAKREF(lieutenant)
-		spawn_lieutenant_escort(landmark, NOTORIOUS_BOUNTY_LIEUTENANT_SLOT_TP - initial_threat_point(lieutenant.type))
+	return length(pool) ? pool : weak_pool
 
 /datum/quest/kill/notorious_bounty/proc/spawn_lieutenant_escort(obj/effect/landmark/quest_spawner/landmark, budget)
 	for(var/i in 1 to NOTORIOUS_BOUNTY_LIEUTENANT_ESCORT_CAP)

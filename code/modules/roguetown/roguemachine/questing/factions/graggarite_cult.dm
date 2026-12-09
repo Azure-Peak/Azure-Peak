@@ -20,6 +20,11 @@
 		/mob/living/carbon/human/species/human/northern/highwayman/bulwark = 8,
 		/mob/living/carbon/human/species/human/northern/highwayman/road_knight = 7,
 	)
+	lieutenant_mob_types = list(
+		/mob/living/carbon/human/species/orc/npc/juggernaut = 35,
+		/mob/living/carbon/human/species/orc/npc/warlord = 35,
+		/mob/living/carbon/human/species/human/northern/highwayman/road_knight = 30,
+	)
 	boss_mob_types = list(
 		/mob/living/carbon/human/species/human/northern/deranged_knight/graggar = 20,
 		/mob/living/carbon/human/species/human/northern/deranged_knight/graggar_heavy = 15,
