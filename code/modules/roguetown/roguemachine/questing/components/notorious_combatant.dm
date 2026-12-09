@@ -70,10 +70,6 @@
 	var/mob/living/carbon/human/outlaw = parent
 	if(quest.is_untempered_boss_type(outlaw.type))
 		return
-	for(var/stat_key in MOBSTATS)
-		var/excess = outlaw.get_stat_level(stat_key) - NOTORIOUS_BOUNTY_PLAYER_STAT_CAP
-		if(excess > 0)
-			outlaw.change_stat(stat_key, -excess)
 	for(var/skill_type in subtypesof(/datum/skill/combat))
 		var/cap = NOTORIOUS_BOUNTY_PLAYER_COMBAT_SKILL_CAP
 		switch(skill_type)

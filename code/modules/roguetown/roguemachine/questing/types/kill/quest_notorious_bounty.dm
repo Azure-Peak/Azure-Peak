@@ -225,6 +225,7 @@
 	. = list()
 	. += list(list("title" = "Ghost Bonus", "text" = "If a ghost possesses \a [quarry_noun], the reward rises by [NOTORIOUS_BOUNTY_PLAYER_BONUS_SOLO] mammon alone and [NOTORIOUS_BOUNTY_PLAYER_BONUS] in a fellowship, then by [NOTORIOUS_BOUNTY_PLAYER_BONUS_EXTRA] for each further [quarry_noun] possessed and [NOTORIOUS_BOUNTY_LIEUTENANT_BONUS] for each lieutenant."))
 	. += list(list("title" = "No Ghost", "text" = "For each [quarry_noun] that stays a NPC, they will be reinforced by NPC goons and the reward rises by [NOTORIOUS_BOUNTY_NPC_BONUS_SOLO] alone and [NOTORIOUS_BOUNTY_NPC_BONUS] in a fellowship."))
+	. += list(list("title" = "Skill Cap", "text" = "Notorious contract mobs are capped at Expert level skills."))
 	. += fleeing_explanation()
 	. += list(list("title" = "Interference", "text" = "Reinforcements will show up based on which sides they attacked, prioritizing them and then disappearing if they are downed."))
 	if(heals_hunters)
@@ -949,4 +950,4 @@
 	M.update_sight()
 
 /datum/quest/kill/notorious_bounty/faction_fits(datum/quest_faction/F, datum/threat_region/TR)
-	return ..() && length(F.get_playable_boss_types())
+	return ..() && F.can_notorious && length(F.get_playable_boss_types())

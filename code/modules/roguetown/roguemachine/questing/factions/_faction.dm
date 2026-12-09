@@ -12,6 +12,7 @@ GLOBAL_LIST_EMPTY(quest_factions)
 	var/boss_name_file
 	var/notorious_bounty_amount = 0
 	var/can_blockade = FALSE
+	var/can_notorious = TRUE
 	var/category = FACTION_CAT_HUMANOID
 	var/list/crime_weights
 	var/progress_noun = "malefactors"

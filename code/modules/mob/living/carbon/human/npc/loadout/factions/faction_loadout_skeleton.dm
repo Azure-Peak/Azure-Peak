@@ -399,11 +399,10 @@
 	intelligence = 5
 
 /datum/npc_statpack/skeleton/lich
-	strength = 20
+	strength = 15
 	speed = 10
-	constitution = 20
-	willpower = 20
-	perception = 20
+	constitution = 15
+	willpower = 13
 	intelligence = 1
 
 //** FLAVOR **//
