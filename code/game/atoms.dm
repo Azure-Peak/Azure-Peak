@@ -387,12 +387,22 @@
 	if(SEND_SIGNAL(src, COMSIG_ATOM_GET_EXAMINE_NAME, user, override) & COMPONENT_EXNAME_CHANGED)
 		. = override.Join("")
 
-	if(!icon)
-		return
-
-	var/icon_html = icon2base64html(src)
+	var/icon_html = get_examine_icon(user)
 	if(icon_html)
 		. = "[icon_html] [.]"
+
+/atom/proc/get_examine_icon(mob/user)
+	if(!icon)
+		return
+	return icon2base64html(src)
+
+/proc/getTypeExamineIcon(atom/disguise_type)
+	var/static/list/type_icons = list()
+	if(!type_icons[disguise_type])
+		var/disguise_state = initial(disguise_type.icon_state)
+		var/icon/disguise_icon = icon(initial(disguise_type.icon), disguise_state, SOUTH, 1)
+		type_icons[disguise_type] = "<img class='icon icon-[disguise_state]' src='data:image/png;base64,[icon2base64(disguise_icon)]'>"
+	return type_icons[disguise_type]
 
 ///Generate the full examine string of this atom (including icon for goonchat)
 /atom/proc/get_examine_string(mob/user, thats = FALSE)
