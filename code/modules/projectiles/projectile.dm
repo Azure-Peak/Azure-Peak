@@ -513,12 +513,7 @@
 		finalize_hitscan_and_generate_tracers(FALSE)
 	STOP_PROCESSING(SSprojectiles, src)
 	moveToNullspace()
-	var/blast_radius = get_blast_radius()
-	if(blast_radius > 0)
-		for(var/turf/danger as anything in RANGE_TURFS(blast_radius, landing))
-			if(danger != landing && !danger.density)
-				new /obj/effect/temp_visual/telegraph/zcross(danger)
-	new /obj/effect/temp_visual/telegraph/zcross(landing, hitscan ? null : src, nondirectional_sprite ? 0 : 180)
+	zcross_telegraph(landing, hitscan ? null : src, nondirectional_sprite ? 0 : 180)
 	playsound(landing, "whiz", 100, FALSE)
 	landing.visible_message(span_warning("[src] comes arcing down from above!"))
 	addtimer(CALLBACK(src, PROC_REF(zcross_land), landing), ZCROSS_STRIKE_DELAY)
@@ -532,6 +527,37 @@
 	if(!QDELETED(src))
 		handle_drop()
 		qdel(src)
+
+/obj/projectile/proc/zcross_rise(turf/from, angle, atom/direct_target)
+	var/turf/aimed = get_turf(original)
+	var/turf/opening = from
+	while(aimed && opening.z < aimed.z && istype(GET_TURF_ABOVE(opening), /turf/open/transparent/openspace))
+		opening = GET_TURF_ABOVE(opening)
+	if(opening == from)
+		return FALSE
+	if(opening.z != aimed.z)
+		aimed = locate(aimed.x, aimed.y, opening.z)
+		original = aimed
+	moveToNullspace()
+	zcross_telegraph(aimed)
+	new /obj/effect/temp_visual/telegraph/zcross(opening, hitscan ? null : src, nondirectional_sprite ? 0 : Angle)
+	playsound(opening, "whiz", 100, FALSE)
+	opening.visible_message(span_warning("[src] comes arcing up from below!"))
+	addtimer(CALLBACK(src, PROC_REF(zcross_emerge), opening, angle, direct_target), ZCROSS_STRIKE_DELAY)
+	return TRUE
+
+/obj/projectile/proc/zcross_emerge(turf/opening, angle, atom/direct_target)
+	if(QDELETED(src))
+		return
+	forceMove(opening)
+	fire(angle, direct_target)
+
+/obj/projectile/proc/zcross_telegraph(turf/center, atom/movable/shown, shown_angle = 0)
+	for(var/turf/danger as anything in RANGE_TURFS(max(get_blast_radius(), 0), center))
+		if(danger == center)
+			new /obj/effect/temp_visual/telegraph/zcross(danger, shown, shown_angle)
+		else if(!danger.density)
+			new /obj/effect/temp_visual/telegraph/zcross(danger)
 
 /obj/projectile/proc/flight_warning_turfs()
 	var/turf/aimed_turf = get_turf(original)
@@ -631,6 +657,8 @@
 	var/turf/starting = get_turf(src)
 	if(!starting)
 		qdel(src)
+		return
+	if(arcshot && zcross_rise(starting, angle, direct_target))
 		return
 	if(fired_from)
 		SEND_SIGNAL(fired_from, COMSIG_PROJECTILE_BEFORE_FIRE, src, original)
@@ -858,12 +886,7 @@
 	var/turf/start_loc = curloc
 
 	if(targloc && curloc)
-		if(arcshot && targloc.z > curloc.z)
-			var/turf/above = get_step_multiz(curloc, UP)
-			if(above)
-				curloc = above
-				start_loc = above
-		else if(arcshot && targloc.z < curloc.z)
+		if(arcshot && targloc.z < curloc.z)
 			var/turf/hole = locate(targloc.x, targloc.y, curloc.z)
 			if(istype(hole, /turf/open/transparent/openspace))
 				target = hole
