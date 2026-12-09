@@ -208,7 +208,9 @@ const StockRowView = (props: {
             }
           >
             {row.never_bought
-              ? 'Closed'
+              ? embargoed
+                ? 'Closed'
+                : 'Buy only'
               : `Sell ${formatMammon(row.deposit_price)}m`}
           </span>
         )}
@@ -233,7 +235,9 @@ const StockRowView = (props: {
           }
         >
           {embargoed
-            ? 'Closed'
+            ? row.never_bought
+              ? 'Closed'
+              : 'Sell only'
             : row.sold_out
               ? 'Out of stock'
               : `Buy ${formatMammon(row.withdraw_price)}m`}

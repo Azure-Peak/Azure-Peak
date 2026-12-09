@@ -266,6 +266,16 @@
 	wiki_only = TRUE
 	types = list(/datum/book_entry/fishing)
 
+/obj/item/recipe_book/husbandry_guide
+	name = "Animal Husbandry"
+	wiki_name = "Animal Husbandry"
+	wiki_section = "Guides"
+	icon_state = "basic_book_0"
+	base_icon_state = "basic_book"
+	can_spawn = FALSE
+	wiki_only = TRUE
+	types = list(/datum/book_entry/husbandry)
+
 /obj/item/recipe_book/combat_primer
 	name = "The Comprehensive Guide to Combat, 1508 Edition"
 	desc = "A scuffed manual of combat."

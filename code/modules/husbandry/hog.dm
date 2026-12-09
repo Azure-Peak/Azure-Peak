@@ -7,46 +7,23 @@
 	icon_dead = "piggie_dead"
 	icon_gib = "piggie_dead"
 	gender = FEMALE
+	livestock_profile = /datum/livestock_profile/swine
 	mob_biotypes = MOB_ORGANIC|MOB_BEAST
 	blood_toll_bucket = STATS_KILLED_LIVESTOCK
 	emote_see = list("eyes the surroundings.", "flicks its ears.")
 	speak_chance = 1
 	see_in_dark = 6
 	animal_species = /mob/living/simple_animal/hostile/retaliate/rogue/swine/hog
-	botched_butcher_results = list(
-		/obj/item/reagent_containers/food/snacks/rogue/meat/fatty = 2,
-		/obj/item/alch/sinew = 2,
-		/obj/item/natural/bone = 4,
-		/obj/item/alch/viscera = 1,
-	)
-	butcher_results = list(
-		/obj/item/reagent_containers/food/snacks/rogue/meat/fatty = 4,
-		/obj/item/reagent_containers/food/snacks/rogue/meat/pork_belly = 1,
-		/obj/item/reagent_containers/food/snacks/fat = 2,
-		/obj/item/natural/bundle/bone/full = 1,
-		/obj/item/alch/sinew = 3,
-		/obj/item/alch/bone = 1,
-		/obj/item/alch/viscera = 2,
-		/obj/item/reagent_containers/food/snacks/rogue/meat/ham = 2,
-	)
-	perfect_butcher_results = list(
-		/obj/item/reagent_containers/food/snacks/rogue/meat/fatty = 6,
-		/obj/item/reagent_containers/food/snacks/rogue/meat/pork_belly = 2,
-		/obj/item/reagent_containers/food/snacks/fat = 4,
-		/obj/item/natural/bundle/bone/full = 1,
-		/obj/item/alch/sinew = 4,
-		/obj/item/alch/bone = 1,
-		/obj/item/alch/viscera = 2,
-		/obj/item/reagent_containers/food/snacks/rogue/meat/ham = 2,
-	)//We get fat instead of hide - pig hide is terrible for much of anything.
+	botched_butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/fatty = 1, /obj/item/natural/bone = 2)
+	butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/fatty = 1, /obj/item/natural/bone = 2, /obj/item/alch/bone = 1)
+	perfect_butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/fatty = 1, /obj/item/natural/bone = 2, /obj/item/alch/bone = 1)//We get fat instead of hide - pig hide is terrible for much of anything.
 
 	health = 140
 	maxHealth = 140
-	food_type = list(/obj/item/reagent_containers/food/snacks/grown/wheat,/obj/item/reagent_containers/food/snacks/grown/oat,/obj/item/reagent_containers/food/snacks/grown/potato/rogue,/obj/item/reagent_containers/food/snacks/rogue/meat)//Omnivores / Give me your öats bröther for I am starving.
+	diet = list(FEED_GRAIN, FEED_VEGETABLES, FEED_MAST, FEED_MEAT, FEED_OFFAL, FEED_CARRION)
 	tame_chance = 25
 	bonus_tame_chance = 15
 	footstep_type = FOOTSTEP_MOB_SHOE
-	pooptype = /obj/item/natural/poo/horse
 	faction = list(FACTION_PIGS)
 	base_intents = list(/datum/intent/simple/headbutt/saiga)
 	attack_verb_simple = "ram"
@@ -57,12 +34,11 @@
 	STAWIL = 20//Beefy
 	STASTR = 12
 	STASPD = 8
-	milkies = FALSE //Do not the hog
-	childtype = list(/mob/living/simple_animal/hostile/retaliate/rogue/swine/piglet = 60, /mob/living/simple_animal/hostile/retaliate/rogue/swine/hog/piglet = 40)
+	childtype = list(/mob/living/simple_animal/hostile/retaliate/rogue/swine/piglet = 50, /mob/living/simple_animal/hostile/retaliate/rogue/swine/hog/piglet = 50)
 	remains_type = /obj/effect/decal/remains/pig
 
 	//new ai, old ai off
-	ai_controller = /datum/ai_controller/generic
+	ai_controller = /datum/ai_controller/generic/swine
 	move_base_delay = MOVEMENT_DELAY_SLOW
 
 /mob/living/simple_animal/hostile/retaliate/rogue/swine/get_sound(input)
@@ -77,6 +53,9 @@
 			return pick('modular/Creechers/sound/pig1.ogg','modular/Creechers/sound/pig2.ogg',)
 
 /mob/living/simple_animal/hostile/retaliate/rogue/swine/piglet
+	botched_butcher_results = null
+	butcher_results = list(/obj/item/natural/bone = 1)
+	perfect_butcher_results = null
 	name = "piglet"
 	desc = "An infant swine."
 	icon_state = "piggie_piglin"
@@ -89,7 +68,6 @@
 	pass_flags = PASSTABLE | PASSMOB
 	mob_size = MOB_SIZE_SMALL
 	maxHealth = 20
-	milkies = FALSE
 	melee_damage_lower = 1
 	melee_damage_upper = 6
 	STACON = 5
@@ -147,36 +125,14 @@
 	icon_dead = "piggie_dead"
 	icon_gib = "piggie_dead"
 	gender = MALE
+	ai_controller = /datum/ai_controller/generic/swine/hog
 	mob_biotypes = MOB_ORGANIC|MOB_BEAST
 	emote_see = list("eyes the surroundings.", "flicks its ears.")
 	speak_chance = 1
 	see_in_dark = 6
-	botched_butcher_results = list(
-		/obj/item/reagent_containers/food/snacks/rogue/meat/fatty = 2,
-		/obj/item/alch/sinew = 2,
-		/obj/item/natural/bone = 4,
-		/obj/item/alch/viscera = 1,
-	)
-	butcher_results = list(
-		/obj/item/reagent_containers/food/snacks/rogue/meat/fatty = 4,
-		/obj/item/reagent_containers/food/snacks/rogue/meat/pork_belly = 1,
-		/obj/item/reagent_containers/food/snacks/fat = 2,
-		/obj/item/natural/bundle/bone/full = 1,
-		/obj/item/alch/sinew = 3,
-		/obj/item/alch/bone = 1,
-		/obj/item/alch/viscera = 2,
-		/obj/item/reagent_containers/food/snacks/rogue/meat/ham = 2,
-	)
-	perfect_butcher_results = list(
-		/obj/item/reagent_containers/food/snacks/rogue/meat/fatty = 6,
-		/obj/item/reagent_containers/food/snacks/rogue/meat/pork_belly = 2,
-		/obj/item/reagent_containers/food/snacks/fat = 4,
-		/obj/item/natural/bundle/bone/full = 1,
-		/obj/item/alch/sinew = 4,
-		/obj/item/alch/bone = 1,
-		/obj/item/alch/viscera = 2,
-		/obj/item/reagent_containers/food/snacks/rogue/meat/ham = 2,
-	)//We get fat instead of hide - pig hide is terrible for much of anything.
+	botched_butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/fatty = 1, /obj/item/natural/bone = 2)
+	butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/fatty = 1, /obj/item/natural/bone = 2, /obj/item/alch/bone = 1)
+	perfect_butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/fatty = 1, /obj/item/natural/bone = 2, /obj/item/alch/bone = 1)//We get fat instead of hide - pig hide is terrible for much of anything.
 	faction = list(FACTION_PIGS)
 	mob_biotypes = MOB_ORGANIC|MOB_BEAST
 	base_intents = list(/datum/intent/simple/headbutt/saiga)
@@ -187,9 +143,8 @@
 	melee_damage_lower = 35
 	melee_damage_upper = 60
 	environment_smash = ENVIRONMENT_SMASH_NONE
-	food_type = list(/obj/item/reagent_containers/food/snacks/grown/wheat,/obj/item/reagent_containers/food/snacks/grown/oat,/obj/item/reagent_containers/food/snacks/grown/potato/rogue,/obj/item/reagent_containers/food/snacks/rogue/meat)//Omnivores / Give me your öats bröther for I am starving.
+	diet = list(FEED_GRAIN, FEED_VEGETABLES, FEED_MAST, FEED_MEAT, FEED_OFFAL, FEED_CARRION)
 	footstep_type = FOOTSTEP_MOB_SHOE
-	pooptype = /obj/item/natural/poo/horse
 	STACON = 15
 	STAWIL = 20//Beefy
 	STASTR = 12
@@ -241,6 +196,10 @@
 	return ..()
 
 /mob/living/simple_animal/hostile/retaliate/rogue/swine/hog/piglet
+	ai_controller = /datum/ai_controller/generic/swine
+	botched_butcher_results = null
+	butcher_results = list(/obj/item/natural/bone = 1)
+	perfect_butcher_results = null
 	name = "piglet"
 	desc = "An infant swine."
 	gender = MALE
@@ -266,7 +225,7 @@
 /mob/living/simple_animal/hostile/retaliate/rogue/swine/Initialize(mapload)
 	. = ..()
 	AddElement(/datum/element/ai_retaliate)
-	ai_controller.set_blackboard_key(BB_BASIC_FOODS, typecacheof(food_type))
+	ai_controller.set_blackboard_key(BB_BASIC_FOODS, food_typecache)
 
 /mob/living/simple_animal/hostile/retaliate/rogue/swine/taunted(mob/user)
 	emote("aggro")

@@ -400,6 +400,33 @@
 					if(!refused_announced)
 						refused_announced = TRUE
 						I.visible_message(span_warning("The balloon refuses [I]. That warehouse is full."))
+			for(var/mob/living/simple_animal/animal in T)
+				var/datum/component/domestic_animal/domestic = animal.GetComponent(/datum/component/domestic_animal)
+				if(!domestic || !domestic.profile.export_price || animal.ckey || animal.stat == DEAD)
+					continue
+				if(animal.ssaddle || animal.bbarding || animal.ccaparison || animal.has_buckled_mobs())
+					continue
+				var/blocker = domestic.sale_blocker()
+				if(blocker)
+					if(!refused_announced)
+						refused_announced = TRUE
+						animal.visible_message(span_warning("The balloon refuses [animal]. It [blocker]."))
+					continue
+				if(get_market_saturation(NAVIGATOR_BUCKET_MOUNTS) <= 0)
+					if(!refused_announced)
+						refused_announced = TRUE
+						animal.visible_message(span_warning("The balloon refuses [animal]. That warehouse is full."))
+					continue
+				var/base_price = domestic.profile.export_price * domestic.count
+				var/prize = round(base_price * (1 - fixed_tax))
+				if(prize < 1)
+					continue
+				play_sound = TRUE
+				budgie += prize
+				credit_pool(NAVIGATOR_BUCKET_MOUNTS, base_price)
+				record_material_flow(MATERIAL_FLOW_OUT, is_bm_export ? MATERIAL_SOURCE_BLACK_MARKET : MATERIAL_SOURCE_FOREIGN_EXPORT, animal.type, domestic.count, prize)
+				animal.visible_message(span_warning("[animal] is sucked into the air!"))
+				qdel(animal)
 			budgie = round(budgie)
 			record_round_statistic(is_bm_export ? STATS_TRADE_VALUE_EXPORTED_BM : STATS_TRADE_VALUE_EXPORTED, budgie)
 			if(budgie > 0)

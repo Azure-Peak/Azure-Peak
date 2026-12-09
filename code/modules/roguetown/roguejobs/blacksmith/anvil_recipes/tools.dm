@@ -509,6 +509,14 @@
 	created_item = /obj/item/rogueweapon/chisel
 	display_category = ITEM_CAT_TOOLS_WORKSHOP
 
+/datum/anvil_recipe/tools/iron/branding_iron
+	name = "Branding Iron"
+	category = "Iron"
+	req_bar = /obj/item/ingot/iron
+	created_item = /obj/item/branding_iron
+	display_category = ITEM_CAT_TOOLS_FIELD
+	i_type = "Tools"
+
 /datum/anvil_recipe/tools/iron/tongs
 	name = "Tongs, Iron"
 	category = "Iron"
