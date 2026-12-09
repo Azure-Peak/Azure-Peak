@@ -45,14 +45,17 @@
 	var/gang_settled = FALSE
 	var/ground_active = FALSE
 	var/ground_tick_id
-	var/list/bound_hunters = list()
-	var/list/bound_intruders = list()
+	var/list/engaged_hunters = list()
+	var/list/fled_hunters = list()
+	var/list/time_outside = list()
+	var/list/outside_warned = list()
 	var/list/watched_fighters = list()
 	var/list/interference_strikes = list()
 	var/list/interference_forces = list()
 	var/datum/targetting_datum/basic/marked/interference_targetting
 	var/interference_levy_type = /mob/living/carbon/human/species/human/northern/militia
 	var/party_wiped = FALSE
+	var/party_fled = FALSE
 
 /datum/quest/kill/notorious_bounty/Destroy()
 	stop_hunt_tick()
@@ -117,7 +120,7 @@
 	check_party_wipe()
 
 /datum/quest/kill/notorious_bounty/proc/check_party_wipe()
-	var/list/party = ground_active ? get_bound_hunters() : null
+	var/list/party = ground_active ? get_engaged_hunters() : null
 	if(!length(party))
 		party = get_hunting_party()
 	if(!length(party))
@@ -134,10 +137,10 @@
 	party_wiped = TRUE
 	fail_hunt("<b>The bounty hunters have fallen.</b> The scroll crumbles to ash.")
 
-/datum/quest/kill/notorious_bounty/proc/get_bound_hunters()
+/datum/quest/kill/notorious_bounty/proc/get_engaged_hunters()
 	. = list()
 	var/list/party = get_hunting_party()
-	for(var/datum/weakref/W as anything in bound_hunters)
+	for(var/datum/weakref/W as anything in engaged_hunters)
 		var/mob/living/M = W.resolve()
 		if(M in party)
 			. += M
@@ -220,10 +223,17 @@
 	. = list()
 	. += list(list("title" = "Ghost Bonus", "text" = "If a ghost possesses \a [quarry_noun], the reward rises by [NOTORIOUS_BOUNTY_PLAYER_BONUS_SOLO] mammon alone and [NOTORIOUS_BOUNTY_PLAYER_BONUS] in a fellowship, then by [NOTORIOUS_BOUNTY_PLAYER_BONUS_EXTRA] for each further [quarry_noun] possessed and [NOTORIOUS_BOUNTY_LIEUTENANT_BONUS] for each lieutenant."))
 	. += list(list("title" = "No Ghost", "text" = "For each [quarry_noun] that stays a NPC, they will be reinforced by NPC goons and the reward rises by [NOTORIOUS_BOUNTY_NPC_BONUS_SOLO] alone and [NOTORIOUS_BOUNTY_NPC_BONUS] in a fellowship."))
-	. += list(list("title" = "Leashing", "text" = "Once you enter the battleground, you must stay within it."))
-	. += list(list("title" = "Interference", "text" = "Interferers will be bound to the same leash after striking participants twice. Reinforcements will show up based on which sides they attacked, prioritizing them and then disappearing if they are downed."))
+	. += fleeing_explanation()
+	. += list(list("title" = "Interference", "text" = "Reinforcements will show up based on which sides they attacked, prioritizing them and then disappearing if they are downed."))
 	if(heals_hunters)
 		. += list(list("title" = "Healing", "text" = NOTORIOUS_BOUNTY_OOC_NOTE_LINE))
+
+/datum/quest/kill/notorious_bounty/proc/fleeing_explanation()
+	. = list()
+	. += list(list("title" = "Fleeing", "text" = "Both the target and the fellows must stay within a [NOTORIOUS_BOUNTY_LEASH_RANGE] tiles radius (z level not counting) of where the contract spawned. They can exit it for a total of [NOTORIOUS_BOUNTY_FLEE_TIME / (1 SECONDS)] seconds per contract, and if they exit for too long:"))
+	. += list(list("text" = "The target / lieutenant will have counted as fled and despawn, potentially handing a win over to the target. This is admin logged to prevent abuse."))
+	. += list(list("text" = "The fellow will no longer count for the rewards scaling and will not receive any rewards themselves. This is also admin logged."))
+	. += list(list("text" = "The rules for fleeing only apply if one or more ghost take over."))
 
 /datum/quest/kill/notorious_bounty/project_objective(extras, missing)
 	var/saved_extras = fellowship_extras
@@ -567,20 +577,13 @@
 	notify_ghosts("Bounty hunters have found [boss_name || "a notorious [quarry_noun]"][area_name ? " in [area_name]" : ""].", source = boss, action = NOTIFY_ORBIT, header = "Notorious Bounty", ignore_key = POLL_IGNORE_NOTORIOUS_BOUNTY)
 
 /datum/quest/kill/notorious_bounty/proc/start_ground()
-	if(!leash_origin)
-		return
-	for(var/datum/component/notorious_combatant/combatant as anything in get_combatants())
-		var/mob/living/boss = combatant.parent
-		if(!boss.client || boss.GetComponent(/datum/component/battleground_bound))
-			continue
-		boss.AddComponent(/datum/component/battleground_bound, leash_origin, NOTORIOUS_BOUNTY_LEASH_RANGE)
-	if(ground_active)
+	if(ground_active || !leash_origin)
 		return
 	ground_active = TRUE
 	for(var/datum/component/notorious_combatant/combatant as anything in get_combatants())
 		watch_fighter(combatant.parent)
-	bind_hunters()
-	ground_tick_id = addtimer(CALLBACK(src, PROC_REF(bind_hunters)), NOTORIOUS_BOUNTY_GROUND_TICK, TIMER_STOPPABLE | TIMER_LOOP)
+	ground_tick()
+	ground_tick_id = addtimer(CALLBACK(src, PROC_REF(ground_tick)), NOTORIOUS_BOUNTY_GROUND_TICK, TIMER_STOPPABLE | TIMER_LOOP)
 
 /datum/quest/kill/notorious_bounty/proc/end_ground()
 	if(!ground_active)
@@ -589,12 +592,9 @@
 	if(ground_tick_id)
 		deltimer(ground_tick_id)
 		ground_tick_id = null
-	for(var/datum/weakref/W as anything in boss_refs + lieutenant_refs)
-		unbind(W.resolve())
-	for(var/datum/weakref/W as anything in bound_hunters + bound_intruders)
-		unbind(W.resolve())
-	bound_hunters.Cut()
-	bound_intruders.Cut()
+	engaged_hunters.Cut()
+	time_outside.Cut()
+	outside_warned.Cut()
 	interference_strikes.Cut()
 	for(var/datum/weakref/W as anything in interference_forces.Copy())
 		despawn_interference_force(W)
@@ -605,6 +605,97 @@
 		UnregisterSignal(M, COMSIG_ATOM_WAS_ATTACKED)
 		M.release_attack_relay()
 	watched_fighters.Cut()
+
+/datum/quest/kill/notorious_bounty/proc/ground_tick()
+	update_interference_forces()
+	engage_hunters()
+	for(var/datum/component/notorious_combatant/combatant as anything in get_combatants())
+		var/mob/living/outlaw = combatant.parent
+		if(!outlaw.key || !tick_outside(outlaw))
+			continue
+		outlaw_fled(combatant)
+		if(!ground_active)
+			return
+	for(var/datum/weakref/W as anything in engaged_hunters.Copy())
+		var/mob/living/M = W.resolve()
+		if(QDELETED(M) || !tick_outside(M))
+			continue
+		hunter_fled(M)
+		if(!ground_active)
+			return
+
+/datum/quest/kill/notorious_bounty/proc/engage_hunters()
+	for(var/mob/living/M as anything in get_hunting_party())
+		var/datum/weakref/W = WEAKREF(M)
+		if(M.stat == DEAD || (W in engaged_hunters) || (W in fled_hunters) || !in_ground(M))
+			continue
+		engaged_hunters += W
+		watch_fighter(M)
+		to_chat(M, span_warning("You have entered the battleground. You can leave it for [NOTORIOUS_BOUNTY_FLEE_TIME / (1 SECONDS)] seconds in total before you count as having fled."))
+
+/datum/quest/kill/notorious_bounty/proc/tick_outside(mob/living/M)
+	var/datum/weakref/W = WEAKREF(M)
+	var/turf/T = get_turf(M)
+	if(!T || in_ground(T))
+		outside_warned -= W
+		return FALSE
+	if(M.stat == DEAD || M.pulledby)
+		return FALSE
+	var/time_left = NOTORIOUS_BOUNTY_FLEE_TIME - time_outside[W]
+	var/warn_step = CEILING(max(time_left, 0), NOTORIOUS_BOUNTY_FLEE_WARN_STEP)
+	if(!(W in outside_warned) || warn_step < outside_warned[W])
+		outside_warned[W] = warn_step
+		warn_outside(M, T, time_left)
+	if(time_left <= 0)
+		return TRUE
+	time_outside[W] += NOTORIOUS_BOUNTY_GROUND_TICK
+	return FALSE
+
+/datum/quest/kill/notorious_bounty/proc/warn_outside(mob/living/M, turf/T, time_left)
+	var/distance = max(abs(T.x - leash_origin.x), abs(T.y - leash_origin.y))
+	var/direction = get_precise_direction_between(T, leash_origin) || "unknown direction"
+	to_chat(M, span_danger("You are too far away from the center of the fight, which is [distance] tiles [direction] away. You have [max(time_left, 0) / (1 SECONDS)] seconds left before you count as having fled."))
+
+/datum/quest/kill/notorious_bounty/proc/outlaw_fled(datum/component/notorious_combatant/combatant)
+	var/mob/living/outlaw = combatant.parent
+	var/fled_name = combatant.combatant_name || outlaw.real_name
+	var/turf/outlaw_turf = get_turf(outlaw)
+	message_admins("[key_name_admin(outlaw)] fled the battleground of [quest_type] '[boss_name]' as [fled_name] at [ADMIN_COORDJMP(outlaw_turf)] ([region]) and was despawned.")
+	announce_to_party("<b>[fled_name] has fled the fight.</b>")
+	combatant.flee()
+
+/datum/quest/kill/notorious_bounty/proc/hunter_fled(mob/living/M)
+	var/datum/weakref/W = WEAKREF(M)
+	engaged_hunters -= W
+	fled_hunters += W
+	var/lost = 0
+	if(W in fellowship_roster)
+		lost = round(reward_amount / length(fellowship_roster))
+		reward_amount -= lost
+		fellowship_roster -= W
+		quest_scroll?.update_quest_text()
+	for(var/mob/living/P as anything in get_hunting_party() | M)
+		to_chat(P, span_notice("<b>[M.real_name] has fled the fight.</b>[lost ? " The reward drops by [lost] mammon." : ""]"))
+	var/turf/hunter_turf = get_turf(M)
+	message_admins("[key_name_admin(M)] fled the battleground of [quest_type] '[boss_name]' at [ADMIN_COORDJMP(hunter_turf)] ([region]). The reward drops by [lost] mammon to [reward_amount].")
+	if(length(get_engaged_hunters()))
+		return
+	party_fled = TRUE
+	hunt_engaged = TRUE
+	fail_hunt("<b>The bounty hunters have fled.</b> The scroll crumbles to ash.")
+
+/datum/quest/kill/notorious_bounty/is_reward_barred(mob/living/M)
+	return M && (WEAKREF(M) in fled_hunters)
+
+/datum/quest/kill/notorious_bounty/proc/in_ground(atom/A)
+	var/turf/T = get_turf(A)
+	if(!T || !leash_origin || !is_in_zweb(T.z, leash_origin.z) || max(abs(T.x - leash_origin.x), abs(T.y - leash_origin.y)) > NOTORIOUS_BOUNTY_LEASH_RANGE)
+		return FALSE
+	return !is_dungeon_turf(T) || is_dungeon_turf(leash_origin)
+
+/datum/quest/kill/notorious_bounty/proc/is_dungeon_turf(turf/T)
+	var/area/rogue/A = T.loc
+	return istype(A) && A.dungeon_area
 
 /datum/quest/kill/notorious_bounty/proc/watch_fighter(mob/living/M)
 	var/datum/weakref/W = WEAKREF(M)
@@ -619,28 +710,17 @@
 	var/mob/living/intruder = attacker
 	if(!ground_active || !istype(intruder) || !intruder.client || intruder == victim)
 		return
-	if(intruder.GetComponent(/datum/component/battleground_bound) || intruder.GetComponent(/datum/component/notorious_combatant))
-		return
-	if(intruder in get_hunting_party())
+	if(intruder.GetComponent(/datum/component/notorious_combatant) || (intruder in get_hunting_party()))
 		return
 	var/datum/weakref/W = WEAKREF(intruder)
+	if((W in engaged_hunters) || (W in fled_hunters) || interference_strikes[W] >= NOTORIOUS_BOUNTY_INTERFERENCE_STRIKES)
+		return
 	interference_strikes[W]++
 	if(interference_strikes[W] < NOTORIOUS_BOUNTY_INTERFERENCE_STRIKES)
-		to_chat(intruder, span_userdanger("You are interfering with a [quest_type] contract. Attack again and you will be leashed to the battleground until it ends."))
+		to_chat(intruder, span_userdanger("You are interfering with a [quest_type] contract. Attack again and reinforcements will be sent after you."))
 		return
 	var/struck_outlaws = !!victim.GetComponent(/datum/component/notorious_combatant)
-	INVOKE_ASYNC(src, PROC_REF(bind_intruder), intruder, struck_outlaws)
-
-/datum/quest/kill/notorious_bounty/proc/bind_intruder(mob/living/intruder, struck_outlaws)
-	if(!ground_active || QDELETED(intruder) || intruder.GetComponent(/datum/component/battleground_bound))
-		return
-	if(!in_ground(intruder))
-		draw_in(intruder)
-	bound_intruders += WEAKREF(intruder)
-	intruder.AddComponent(/datum/component/battleground_bound, leash_origin, NOTORIOUS_BOUNTY_LEASH_RANGE)
-	to_chat(intruder, span_warning("You have entered the battleground. You cannot leave until the fight is over."))
-	message_admins("[key_name_admin(intruder)] was bound to the battleground of [quest_type] '[boss_name]' for attacking its [struck_outlaws ? "[quarry_noun]s" : "hunters"].")
-	spawn_interference_force(intruder, struck_outlaws)
+	INVOKE_ASYNC(src, PROC_REF(spawn_interference_force), intruder, struck_outlaws)
 
 /datum/quest/kill/notorious_bounty/proc/pick_interference_force(struck_outlaws)
 	. = list()
@@ -661,9 +741,12 @@
 		budget -= initial_threat_point(picked)
 
 /datum/quest/kill/notorious_bounty/proc/spawn_interference_force(mob/living/intruder, struck_outlaws)
+	if(!ground_active || QDELETED(intruder))
+		return
+	message_admins("[key_name_admin(intruder)] drew an interference force in [quest_type] '[boss_name]' for attacking its [struck_outlaws ? "[quarry_noun]s" : "hunters"].")
 	var/list/spots = list()
 	for(var/turf/open/T in view(NOTORIOUS_BOUNTY_INTERFERENCE_SPAWN_RANGE, intruder))
-		if(in_ground(T) && !istype(T, /turf/open/transparent/openspace) && !is_blocked_turf(T, TRUE))
+		if(!istype(T, /turf/open/transparent/openspace) && !is_blocked_turf(T, TRUE))
 			spots += T
 	if(!length(spots))
 		return
@@ -711,46 +794,6 @@
 		qdel(M)
 	interference_forces -= intruder_ref
 	interference_targetting?.marks -= intruder_ref
-
-/datum/quest/kill/notorious_bounty/proc/unbind(mob/living/M)
-	var/datum/component/battleground_bound/leash = M?.GetComponent(/datum/component/battleground_bound)
-	if(leash?.center == leash_origin)
-		qdel(leash)
-
-/datum/quest/kill/notorious_bounty/proc/bind_hunters()
-	update_interference_forces()
-	var/list/party = get_hunting_party()
-	for(var/datum/weakref/W as anything in bound_hunters.Copy())
-		var/mob/living/M = W.resolve()
-		if(M in party)
-			continue
-		bound_hunters -= W
-		unbind(M)
-	for(var/mob/living/M as anything in party)
-		if(M.stat == DEAD)
-			continue
-		var/datum/weakref/W = WEAKREF(M)
-		if((W in bound_hunters) || M.GetComponent(/datum/component/battleground_bound) || !in_ground(M, NOTORIOUS_BOUNTY_DRAW_IN_RANGE))
-			continue
-		if(!in_ground(M))
-			draw_in(M)
-		bound_hunters += W
-		watch_fighter(M)
-		M.AddComponent(/datum/component/battleground_bound, leash_origin, NOTORIOUS_BOUNTY_LEASH_RANGE)
-		to_chat(M, span_warning("You have entered the battleground. You cannot leave until the fight is over."))
-
-/datum/quest/kill/notorious_bounty/proc/in_ground(atom/A, range = NOTORIOUS_BOUNTY_LEASH_RANGE)
-	return in_battleground(get_turf(A), leash_origin, range)
-
-/datum/quest/kill/notorious_bounty/proc/draw_in(mob/living/M)
-	var/turf/dest = leash_origin
-	for(var/turf/T as anything in get_line(get_turf(M), leash_origin))
-		if(in_ground(T) && isopenturf(T) && !istype(T, /turf/open/transparent/openspace) && !is_blocked_turf(T, TRUE))
-			dest = T
-			break
-	if(M.buckled)
-		M.buckled.unbuckle_mob(M, TRUE)
-	M.forceMove(dest)
 
 /datum/quest/kill/notorious_bounty/proc/release_bosses()
 	for(var/datum/component/notorious_combatant/combatant as anything in get_combatants())

@@ -495,6 +495,9 @@ GLOBAL_LIST_INIT(quest_prototypes, build_quest_prototypes())
 		return FALSE
 	return F.payout_mode == FELLOWSHIP_PAYOUT_SPLIT
 
+/datum/quest/proc/is_reward_barred(mob/living/M)
+	return FALSE
+
 /datum/quest/proc/fellowship_shares(amount, mob/living/fallback)
 	. = list()
 	if(holder_fellowship_splits())

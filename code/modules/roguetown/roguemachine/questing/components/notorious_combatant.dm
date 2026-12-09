@@ -57,7 +57,7 @@
 		to_chat(outlaw, span_danger("You are [combatant_name], lieutenant to [quest.boss_name]. Someone signed a contract for their head and the bounty hunters are on their way."))
 	else
 		to_chat(outlaw, span_danger("You are [combatant_name]. Someone signed a contract for your head and the bounty hunters are on their way."))
-	to_chat(outlaw, span_danger("You cannot leave this ground. Fight them [DisplayTimeText(timeleft(quest.hunt_timer_id), 1)] to earn [NOTORIOUS_BOUNTY_TRIUMPH] TRIUMPH. Success or failure does not matter, only that you have fought in glorious combat."))
+	to_chat(outlaw, span_danger("You can leave this ground for [NOTORIOUS_BOUNTY_FLEE_TIME / (1 SECONDS)] seconds in total before you count as having fled. Fight them [DisplayTimeText(timeleft(quest.hunt_timer_id), 1)] to earn [NOTORIOUS_BOUNTY_TRIUMPH] TRIUMPH. Success or failure does not matter, only that you have fought in glorious combat."))
 	to_chat(outlaw, span_boldnotice("You may kill them. Do not remove them from the round. Follow escalation rules. You may join any fight your gang has already started."))
 	to_chat(outlaw, span_boldnotice("The bounty hunters are marked. [quest.describe_hunting_party()]"))
 	var/list/allies = list()
@@ -141,6 +141,14 @@
 	outlaw.ghostize(FALSE)
 	ADD_TRAIT(outlaw, TRAIT_NPC_EXAMINE, TRAIT_GENERIC)
 
+/datum/component/notorious_combatant/proc/flee()
+	var/mob/living/outlaw = parent
+	paid = TRUE
+	to_chat(outlaw, span_userdanger("You have fled the fight. You earn no TRIUMPH."))
+	stand_down()
+	outlaw.ghostize(FALSE)
+	qdel(outlaw)
+
 //TODO(flavor): Boss outlasted the hunt and is paid. Should land as a win.
 /datum/component/notorious_combatant/proc/pay_out()
 	var/mob/living/outlaw = parent
@@ -157,10 +165,12 @@
 		to_chat(outlaw, span_danger("<b>The [quest.quarry_noun]s are dead, but you slip away and earn [NOTORIOUS_BOUNTY_TRIUMPH] TRIUMPH.</b>"))
 	else if(quest.party_wiped)
 		to_chat(outlaw, span_danger("<b>You are victorious, the bounty hunters are dead or maimed. You escape to safety and earn [NOTORIOUS_BOUNTY_TRIUMPH] TRIUMPH.</b>"))
+	else if(quest.party_fled)
+		to_chat(outlaw, span_danger("<b>The bounty hunters have fled. You escape to safety and earn [NOTORIOUS_BOUNTY_TRIUMPH] TRIUMPH.</b>"))
 	else
 		to_chat(outlaw, span_danger("<b>The bounty hunters fail to end you in time. You escape to safety and earn [NOTORIOUS_BOUNTY_TRIUMPH] TRIUMPH.</b>"))
 	outlaw.adjust_triumphs(NOTORIOUS_BOUNTY_TRIUMPH, TRUE, fell ? "notorious bounty: fought and died" : "notorious bounty: survived the bounty hunters")
-	message_admins("[key_name_admin(outlaw)] [fell ? "fought and died in" : (quest.party_wiped ? "wiped the hunting party in" : "outlasted")] notorious bounty '[combatant_name]' at [ADMIN_COORDJMP(outlaw_turf)] ([quest.region]).")
+	message_admins("[key_name_admin(outlaw)] [fell ? "fought and died in" : (quest.party_wiped ? "wiped the hunting party in" : (quest.party_fled ? "saw the hunting party flee in" : "outlasted"))] notorious bounty '[combatant_name]' at [ADMIN_COORDJMP(outlaw_turf)] ([quest.region]).")
 	return TRUE
 
 /datum/component/notorious_combatant/proc/refresh_marks()
