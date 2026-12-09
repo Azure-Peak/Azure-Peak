@@ -431,7 +431,7 @@
 /datum/crafting_recipe/roguetown/turfs/hay
 	name = "floor (hay)"
 	result = /turf/open/floor/rogue/hay
-	reqs = list(/obj/item/natural/chaff/wheat = 2)
+	reqs = list(/obj/item/natural/hay = 2)
 	skillcraft = /datum/skill/craft/crafting
 	verbage_simple = "assemble"
 	verbage = "assembles"

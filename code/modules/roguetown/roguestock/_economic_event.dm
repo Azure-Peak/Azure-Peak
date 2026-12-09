@@ -3,7 +3,8 @@ GLOBAL_LIST_EMPTY(active_economic_events)
 /datum/economic_event
 	var/name
 	var/description
-	var/fish_crops = FALSE // These are events that can handle fish and crops, which so far is the main type of goods where the producer role can switch production, therefore, they can occur everyday to add varieties
+	/// Fish, crops and livestock each keep one event active at all times, since their producers can switch what they make. Everything else shares the other slots.
+	var/kind = ECON_EVENT_KIND_OTHER
 	var/list/exclusive = list() // Events sharing a tag here can't be active at the same time
 	var/list/shortage_goods = list()
 	var/list/glut_goods = list()

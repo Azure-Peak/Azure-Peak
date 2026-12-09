@@ -90,6 +90,9 @@
 		QDEL_IN(src, time)
 
 /datum/beam/proc/Start()
+	if(!get_turf(origin) || !get_turf(target))
+		qdel(src)
+		return
 	visuals = new beam_type()
 	visuals.icon = icon
 	visuals.icon_state = icon_state

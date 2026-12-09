@@ -91,6 +91,8 @@
 		/datum/supply_pack/rogue/aavnr/freifechter_kit,
 		/datum/supply_pack/rogue/aavnr/saiga_sausage,
 		/datum/supply_pack/rogue/aavnr/coppiette,
+		/datum/supply_pack/rogue/aavnr/fogbeast_mare,
+		/datum/supply_pack/rogue/aavnr/fogbeast_stallion,
 		/datum/supply_pack/rogue/alcohol/avarmead,
 		/datum/supply_pack/rogue/alcohol/avarrice,
 		/datum/supply_pack/rogue/alcohol/saigamilk,

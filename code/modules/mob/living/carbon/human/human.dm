@@ -168,7 +168,7 @@
 		for(var/datum/weakref/W as anything in incoming_fellowship_invites)
 			var/datum/fellowship/F = W.resolve()
 			if(F)
-				F.remove_pending_invite(real_name)
+				F.remove_pending_invite(weak_reference)
 		incoming_fellowship_invites.Cut()
 	return ..()
 

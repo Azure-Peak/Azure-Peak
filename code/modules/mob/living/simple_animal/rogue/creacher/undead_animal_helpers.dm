@@ -73,7 +73,8 @@ GLOBAL_LIST_INIT(animal_to_undead, list(
 		return COMPONENT_INCOMPATIBLE
 
 	var/mob/living/simple_animal/mob = parent
-	if(mob.stat != DEAD || HAS_TRAIT(mob, TRAIT_DNR) || !get_undead_type(mob.type))
+	undead_to_spawn = get_undead_type(mob.type)
+	if(mob.stat != DEAD || HAS_TRAIT(mob, TRAIT_DNR) || !undead_to_spawn)
 		// Not an error, we don't want this logged.
 		return COMPONENT_INCOMPATIBLE_SILENT
 
@@ -123,8 +124,7 @@ GLOBAL_LIST_INIT(animal_to_undead, list(
 
 	playsound(mob, 'sound/combat/fracture/fracturewet (2).ogg', 100, TRUE)
 	animate(mob)
-	var/undead_type = GLOB.animal_to_undead[mob.type]
-	new undead_type(mob.loc)
+	new undead_to_spawn(mob.loc)
 	record_round_statistic(STATS_DEADITES_WOKEN_UP)
 	record_round_statistic(STATS_ANIMALS_DEADITED)
 	mob.visible_message(span_danger("[mob] walks again... As a terrifying deadite!"))
