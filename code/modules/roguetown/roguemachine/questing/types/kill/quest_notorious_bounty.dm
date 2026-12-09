@@ -39,6 +39,7 @@
 	var/target_title = "Notorious Bounty Target"
 	var/blood_marques_npc = 0
 	var/blood_marques_played = 0
+	var/dust_boss_corpse = FALSE
 	var/takeover_bonus_mult = 1
 	var/offers_takeover = TRUE
 	var/hunt_tick_id
@@ -392,7 +393,7 @@
 			. += boss
 
 /datum/quest/kill/notorious_bounty/proc/spawn_boss(obj/effect/landmark/quest_spawner/landmark, boss_type, outlaw_name)
-	var/mob/living/boss = spawn_hidden_mob(landmark, boss_type, effect_type = /obj/effect/quest_spawn/notorious, dust_corpse = FALSE)
+	var/mob/living/boss = spawn_hidden_mob(landmark, boss_type, effect_type = /obj/effect/quest_spawn/notorious, dust_corpse = dust_boss_corpse)
 	if(!boss)
 		return null
 	grant_darkvision(boss)
