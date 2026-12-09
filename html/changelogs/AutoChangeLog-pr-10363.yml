@@ -1,0 +1,7 @@
+author: "WeNeedMorePhoron"
+delete-after: True
+changes:
+  - rscadd: "Silver ore can be bought / sold at the stockpile. There is no external supply.  Removed silver ingots."
+  - rscadd: "Improved the UI for buy / sell from market for Steward"
+  - rscadd: "Changed name distribution of hell goblins to avoid confusion with Pyromancer notorious"
+  - rscadd: "Implemented the \"Royal Buy\" feature which I forgot to in Econ 4, allowing the steward / royal stokcpile to offer a price that is equal or higher than market at a certain unit count, prioritizing goods going into the stockpile instead"
