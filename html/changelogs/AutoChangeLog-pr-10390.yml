@@ -1,0 +1,4 @@
+author: "WeNeedMorePhoron"
+delete-after: True
+changes:
+  - bugfix: "Fixed druid beast form not giving you devotion leading to you being stuck in it forever."
