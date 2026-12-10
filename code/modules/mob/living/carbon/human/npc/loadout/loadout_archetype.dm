@@ -54,6 +54,7 @@ GLOBAL_LIST_INIT(npc_crafting_skills, list(
 	var/survival
 	var/athletics
 	var/crafting
+	var/tactics
 	var/list/skills
 	var/outfit_type = /datum/outfit/npc
 	var/list/loadouts
@@ -93,6 +94,8 @@ GLOBAL_LIST_INIT(npc_crafting_skills, list(
 		npc_statpack.apply(H)
 	apply_skills(H)
 	apply_armor_training(H)
+	if(!isnull(tactics) && H.npc_tactics == initial(H.npc_tactics))
+		H.npc_tactics = tactics
 	if(ai_controller)
 		H.upgrade_ai_controller(ai_controller)
 	// Before the outfit, as Taurize drops worn shoes

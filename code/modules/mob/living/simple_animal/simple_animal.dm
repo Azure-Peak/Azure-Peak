@@ -18,6 +18,7 @@
 
 /mob/living/simple_animal
 	name = "animal"
+	npc_tactics = NPC_TACTICS_BASIC
 	icon = 'icons/mob/animal.dmi'
 	health = 20
 	maxHealth = 20
@@ -237,6 +238,8 @@
 		real_name = name
 	if(!loc)
 		stack_trace("Simple animal being instantiated in nullspace")
+	if(threat_point >= THREAT_DANGEROUS && npc_tactics == NPC_TACTICS_BASIC)
+		npc_tactics = NPC_TACTICS_TRAINED
 	apply_combat_skill()
 	apply_anatomy_traits()
 	if(length(diet))

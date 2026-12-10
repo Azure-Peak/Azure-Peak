@@ -400,6 +400,7 @@
 	if(!boss)
 		return null
 	grant_darkvision(boss)
+	boss.npc_tactics = NPC_TACTICS_ELITE
 	boss.AddComponent(/datum/component/notorious_combatant, src, outlaw_name)
 	var/datum/weakref/boss_ref = WEAKREF(boss)
 	boss_refs += boss_ref

@@ -3,6 +3,7 @@
 /datum/npc_archetype/orc
 	abstract_type = /datum/npc_archetype/orc
 	stat_modifiers = list("intelligence" = -2, "strength" = 1)
+	tactics = NPC_TACTICS_BASIC
 	job = "Savage Orc"
 	category = FACTION_ORCS
 	faction_tag = "orcs"
@@ -83,6 +84,7 @@
 
 // Heavily armored orc with complete iron protection, heavy armor, and a two hander. Is able to do special attacks.
 /datum/npc_archetype/orc/warlord
+	tactics = NPC_TACTICS_TRAINED
 	name = "Orc Warlord"
 	threat_point = THREAT_DEADLY
 	statpack = /datum/npc_statpack/heavy/t3
