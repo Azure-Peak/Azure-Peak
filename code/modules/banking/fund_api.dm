@@ -219,7 +219,7 @@
 		return FALSE
 	if(HAS_TRAIT(payer, TRAIT_OUTLAW))
 		return FALSE
-	if(AS_TRAIT(payer, TRAIT_ROYAL_SUBSIDY))
+	if(HAS_TRAIT(payer, TRAIT_ROYAL_SUBSIDY))
 		return TRUE
 	for(var/id in decrees)
 		var/datum/decree/D = decrees[id]
