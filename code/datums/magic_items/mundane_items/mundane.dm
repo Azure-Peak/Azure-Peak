@@ -144,7 +144,7 @@
 
 /datum/magic_item/mundane/magnifiedlight/on_apply(obj/item/i)
 	. = ..()
-	var/new_range = max(i.light_outer_range * 2, i.light_outer_range + 4)
+	var/new_range = max(i.light_outer_range * 2, i.light_outer_range + 3)
 	var/new_inner = new_range / 4
 	if(i.light_system == MOVABLE_LIGHT)
 		i.light_inner_range = new_inner
