@@ -3,6 +3,7 @@ GLOBAL_LIST_INIT(npc_bark_rules, list(
 	NPC_BARK_FOUND_TARGET = list("chance" = NPC_BARK_OFTEN, "cooldown" = NPC_BARK_CD_MEDIUM),
 	NPC_BARK_LOST_TARGET = list("chance" = NPC_BARK_OFTEN, "cooldown" = NPC_BARK_CD_MEDIUM),
 	NPC_BARK_GAVE_UP = list("chance" = NPC_BARK_OFTEN, "cooldown" = NPC_BARK_CD_LONG),
+	NPC_BARK_LET_GO = list("chance" = NPC_BARK_ALWAYS, "cooldown" = NPC_BARK_CD_LONG, "urgent" = TRUE),
 	NPC_BARK_TARGET_FLED = list("chance" = NPC_BARK_OFTEN, "cooldown" = NPC_BARK_CD_MEDIUM),
 	NPC_BARK_CALL_HELP = list("chance" = NPC_BARK_ALWAYS, "cooldown" = NPC_BARK_CD_SHORT, "urgent" = TRUE),
 	NPC_BARK_SAW_CASTER = list("chance" = NPC_BARK_ALWAYS, "cooldown" = NPC_BARK_CD_MEDIUM, "urgent" = TRUE, "order" = TRUE),

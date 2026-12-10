@@ -88,6 +88,12 @@
 			return TRUE
 	return FALSE
 
+/datum/quest/kill/proc/is_party_member(mob/living/M)
+	var/mob/living/bearer = quest_receiver_reference?.resolve()
+	if(M == bearer || bearer?.current_fellowship?.has_member(M))
+		return TRUE
+	return WEAKREF(M) in fellowship_roster
+
 /datum/quest/kill/proc/warn_trigger_blocked(mob/living/target, datum/quest/blocker)
 	if(!target || world.time < last_trigger_block_warning + QUEST_TRIGGER_BLOCK_WARN_COOLDOWN)
 		return
@@ -591,6 +597,7 @@
 		new_mob.faction |= faction.faction_tag
 	new_mob.mark_contract_spawned(dust_corpse)
 	ADD_TRAIT(new_mob, TRAIT_CONTRACT_HOSTILE, CONTRACT_SPAWN_TRAIT)
+	new_mob.AddComponent(/datum/component/contract_soft_leash, src)
 	if(is_target)
 		new_mob.AddComponent(/datum/component/quest_object/kill, src)
 		add_tracked_atom(new_mob)

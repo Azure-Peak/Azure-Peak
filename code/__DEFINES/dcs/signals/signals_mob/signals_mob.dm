@@ -59,6 +59,9 @@
 /// Asks the NPC's npc_barks component to say a line for this event: (event, atom/subject, detail, obj/item/item)
 #define COMSIG_LIVING_NPC_BARK "living_npc_bark"
 	#define COMPONENT_NPC_BARKED (1<<0)
+/// Asks a mob whether its AI may target this mob, after the faction check passed: (mob/living/target)
+#define COMSIG_LIVING_AI_VET_TARGET "living_ai_vet_target"
+	#define COMPONENT_AI_REFUSE_TARGET (1<<0)
 /// Tells a mob it just parried or dodged a melee attack: (mob/living/attacker)
 #define COMSIG_LIVING_DEFENDED "living_defended"
 /// Tells a mob its melee attack was just parried or dodged: (mob/living/defender)

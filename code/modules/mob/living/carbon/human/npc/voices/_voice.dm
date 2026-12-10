@@ -69,7 +69,7 @@ GLOBAL_LIST_INIT(npc_voices, build_npc_voices())
 			return lost_target
 		if(NPC_BARK_FOUND_TARGET)
 			return found_target
-		if(NPC_BARK_GAVE_UP)
+		if(NPC_BARK_GAVE_UP, NPC_BARK_LET_GO)
 			return gave_up
 		if(NPC_BARK_TARGET_FLED)
 			return target_fled

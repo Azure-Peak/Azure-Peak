@@ -270,6 +270,8 @@
 #define QUEST_KILL_HUNT_WARN_EARLY (2 MINUTES)
 #define QUEST_KILL_HUNT_WARN_FINAL (30 SECONDS)
 #define QUEST_MOB_FRESHSPAWN_TIME (60 SECONDS)
+// Contract mobs let go of someone outside the contract's party after chasing them this long without being struck.
+#define QUEST_MOB_PURSUIT_LIMIT (15 SECONDS)
 // Rename after a delay so subtype after_creation() timers don't override it.
 #define QUEST_BOSS_RENAME_DELAY (2 SECONDS)
 #define QUEST_RINGLEADER_MAX_BUDGET_SHARE 0.5

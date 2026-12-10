@@ -48,6 +48,8 @@
 		// Short circuits the expensive faction check call if they are dead
 		if(L.stat || faction_check(living_mob, L))
 			return FALSE
+		if(SEND_SIGNAL(living_mob, COMSIG_LIVING_AI_VET_TARGET, L) & COMPONENT_AI_REFUSE_TARGET)
+			return FALSE
 		return TRUE
 
 	return FALSE

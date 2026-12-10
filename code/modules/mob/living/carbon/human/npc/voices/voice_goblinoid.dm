@@ -31,6 +31,11 @@
 		"HAHA! YOU SCARED!",
 		"NO RUN! COME BACK!",
 	)
+	gave_up = list(
+		"NO COME BACK!",
+		"CRAVEN!",
+		"ME LEGS HURTS! GO AWAY!",
+	)
 	weakpoint_by_part = list(
 		"head" = list("SWING HEAD! CRACK SKULL!"),
 		"legs" = list("GET THEIR LEGS! GET THEIR LEGS!"),

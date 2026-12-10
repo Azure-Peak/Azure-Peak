@@ -8,6 +8,7 @@
 #define NPC_BARK_LOST_TARGET "lost_target"
 #define NPC_BARK_FOUND_TARGET "found_target"
 #define NPC_BARK_GAVE_UP "gave_up"
+#define NPC_BARK_LET_GO "let_go"
 #define NPC_BARK_TARGET_FLED "target_fled"
 #define NPC_BARK_WEAKPOINT "weakpoint"
 #define NPC_BARK_ARMOR_READ "armor_read"

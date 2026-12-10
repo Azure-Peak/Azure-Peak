@@ -841,6 +841,9 @@
 				party |= M
 	return party
 
+/datum/quest/kill/notorious_bounty/is_party_member(mob/living/M)
+	return ..() || (WEAKREF(M) in engaged_hunters)
+
 /datum/quest/kill/notorious_bounty/proc/announce_to_party(msg)
 	for(var/mob/living/M as anything in get_hunting_party())
 		to_chat(M, span_notice(msg))
