@@ -61,7 +61,6 @@
 #define TRAIT_FOG_WARDED "Fog Warded"
 #define TRAIT_ARMOR_BREAK "Loose Straps"
 #define TRAIT_GOOD_MASSEUR "Good Masseur" // Makes massages give buffs. Massages without this buff give no mechanical benefit.
-#define TRAIT_STEADY_FOOTING "Steady Footing" // Gives a bonus versus tackles, defensive, but not offensive, doesnt stack with shields.
 
 //Redundant traits? Probably can shoot these later, future coder.
 #define TRAIT_XENOPHOBIC "Xenophobic"
@@ -552,7 +551,6 @@ GLOBAL_LIST_INIT(roguetraits, list(
 	TRAIT_NOBLE_UNLANDED = span_blue("I'm far from my holdings, or otherwise less protected than most nobles. I hold myself to a higher standard."),
 	TRAIT_PACIFISM = span_info("I cannot harm another living being."),
 	TRAIT_DEFILED_NOBLE = span_blue("I'm of noble blood but... Something feels off!"),
-	TRAIT_STEADY_FOOTING = span_blue("I can withstands tackles just fine, my legs are rooted to the floor!"),
 	TRAIT_EMPATH = span_info("I can notice when people are in pain."),
 	TRAIT_GOOD_MASSEUR = span_info("My massage skills are honed by years of practice. My massages will make my clients feel and perform better."),
 	TRAIT_EXPLOSIVE_SUPPLY = span_info("I have very good friends! I get explosives on my HERMES every day."),
