@@ -66,6 +66,12 @@
 			allies += other.combatant_name
 	if(length(allies))
 		to_chat(outlaw, span_boldnotice("[english_list(allies)] fight[length(allies) == 1 ? "s" : ""] beside you."))
+	to_chat(outlaw, span_notice("Nearly all non-mage Notorious Target starts with a vial of Health Pot and a Waterskin on their belt or in a storage. Make use of it as needed."))
+	if(length(quest.rolled_crimes))
+		var/list/accusations = list()
+		for(var/crime in quest.rolled_crimes)
+			accusations += "- [capitalize(crime)]"
+		to_chat(outlaw, "[span_boldnotice("You stand accused of:")]<br>[span_notice(jointext(accusations, "<br>"))]")
 
 /datum/component/notorious_combatant/proc/temper()
 	var/mob/living/carbon/human/outlaw = parent

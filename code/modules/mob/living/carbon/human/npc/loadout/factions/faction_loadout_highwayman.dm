@@ -506,6 +506,8 @@
 
 /datum/npc_loadout/kit/bandit_flavor/road_knight
 	cloak = /obj/item/clothing/cloak/raincloak/furcloak/brown
+	beltr = /obj/item/reagent_containers/glass/bottle/waterskin/water
+	beltl = /obj/item/reagent_containers/glass/bottle/alchemical/healthpot
 
 /datum/npc_loadout/kit/bandit_flavor/sharpshooter
 	cloak = /obj/item/clothing/cloak/raincloak/green

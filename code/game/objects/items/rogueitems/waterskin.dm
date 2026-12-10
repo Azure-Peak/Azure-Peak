@@ -31,6 +31,9 @@
 /obj/item/reagent_containers/glass/bottle/waterskin/milk // Filled subtype used by the cheesemaker
 	list_reagents = list(/datum/reagent/consumable/milk = 64)
 
+/obj/item/reagent_containers/glass/bottle/waterskin/water
+	list_reagents = list(/datum/reagent/water = 37.5)
+
 /obj/item/reagent_containers/glass/bottle/waterskin/purifier
 	name = "purifying waterskin"
 	desc = "Bronze tubes spiral about from the mouth of this waterskin in complex, dizzying patterns."

@@ -202,14 +202,9 @@
 
 /datum/npc_loadout/kit/orc_fur_flavor/warlord
 	belt = /obj/item/storage/belt/rogue/leather/battleskirt/black //Cosmetic + Holding repair kits for looting mostly.
-	beltl = list(
-		/obj/item/repair_kit/bad = 50, //So you can get repair kits easier from looting them
-		NPC_NOTHING = 50,
-	)
-	beltr = list(
-		/obj/item/reagent_containers/glass/bottle/alchemical/healthpot = 66, //Small heal to loot since they do a lot of damage
-		NPC_NOTHING = 34,
-	)
+	backpack_contents = list(/obj/item/repair_kit/bad)
+	beltl = /obj/item/reagent_containers/glass/bottle/waterskin/water
+	beltr = /obj/item/reagent_containers/glass/bottle/alchemical/healthpot
 	id = list(
 		/obj/item/clothing/neck/roguetown/psicross/inhumen/graggar = 60, //SHATTER MY BINDS
 		NPC_NOTHING = 40,

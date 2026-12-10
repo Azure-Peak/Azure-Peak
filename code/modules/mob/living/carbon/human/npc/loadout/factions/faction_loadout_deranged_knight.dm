@@ -290,6 +290,8 @@
 		/obj/item/storage/belt/rogue/leather,
 		/obj/item/storage/belt/rogue/leather/black,
 	)
+	beltl = /obj/item/reagent_containers/glass/bottle/waterskin/water
+	beltr = /obj/item/reagent_containers/glass/bottle/alchemical/healthpot
 	backl = /obj/item/storage/backpack/rogue/satchel/black // literally just flavor
 
 /datum/npc_loadout/kit/graggar_knight_flavor
@@ -307,6 +309,8 @@
 		/obj/item/storage/belt/rogue/leather,
 		/obj/item/storage/belt/rogue/leather/black,
 	)
+	beltl = /obj/item/reagent_containers/glass/bottle/waterskin/water
+	beltr = /obj/item/reagent_containers/glass/bottle/alchemical/healthpot
 	backl = /obj/item/storage/backpack/rogue/satchel //literally just flavor
 
 /datum/npc_loadout/kit/matthios_knight_flavor

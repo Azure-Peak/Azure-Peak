@@ -20,6 +20,7 @@
 	loadouts = list(
 		/datum/npc_loadout/armor/light/outlaw/duelist,
 		/datum/npc_loadout/weapon/outlaw_duelist,
+		/datum/npc_loadout/kit/outlaw_satchel,
 	)
 
 /datum/npc_archetype/outlaw/ranger
@@ -35,6 +36,7 @@
 	loadouts = list(
 		/datum/npc_loadout/armor/light/outlaw/ranger,
 		/datum/npc_loadout/weapon/outlaw_ranger,
+		/datum/npc_loadout/kit/outlaw_satchel,
 	)
 
 /datum/npc_archetype/outlaw/tank
@@ -90,6 +92,13 @@
 	neck = /obj/item/clothing/neck/roguetown/bevor/iron
 	gloves = /obj/item/clothing/gloves/roguetown/chain/iron
 
+/datum/npc_loadout/kit/outlaw_satchel
+	backl = /obj/item/storage/backpack/rogue/satchel
+	backpack_contents = list(
+		/obj/item/reagent_containers/glass/bottle/waterskin/water,
+		/obj/item/reagent_containers/glass/bottle/alchemical/healthpot,
+	)
+
 /datum/npc_loadout/weapon/outlaw_duelist
 	beltr = /obj/item/rogueweapon/scabbard/sword
 	beltl = /obj/item/rogueweapon/huntingknife/idagger/steel/parrying
@@ -100,12 +109,13 @@
 
 /datum/npc_loadout/weapon/outlaw_ranger
 	beltr = /obj/item/rogueweapon/scabbard/sword
-	beltl = /obj/item/rogueweapon/huntingknife/idagger/steel
+	beltl = /obj/item/quiver/npc
 	r_hand = /obj/item/rogueweapon/sword/rapier
 	backr = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/longbow
-	backl = /obj/item/quiver/npc
 
 /datum/npc_loadout/weapon/outlaw_tank
 	beltl = /obj/item/rogueweapon/mace/warhammer/steel
+	beltr = /obj/item/reagent_containers/glass/bottle/waterskin/water
+	backpack_contents = list(/obj/item/reagent_containers/glass/bottle/alchemical/healthpot)
 	r_hand = /obj/item/rogueweapon/mace/steel
 	l_hand = /obj/item/rogueweapon/shield/tower

@@ -281,7 +281,7 @@
 	beltl = /obj/item/reagent_containers/glass/bottle/alchemical/healthpot
 	beltr = /obj/item/rogueweapon/stoneaxe/handaxe
 	backr = /obj/item/storage/backpack/rogue/satchel
-	backpack_contents = list(/obj/item/reagent_containers/glass/bottle/waterskin)
+	backpack_contents = list(/obj/item/reagent_containers/glass/bottle/waterskin/water)
 
 /datum/npc_loadout/weapon/goblin_chief
 	abstract_type = /datum/npc_loadout/weapon/goblin_chief
