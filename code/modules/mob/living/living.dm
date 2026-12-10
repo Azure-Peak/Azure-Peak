@@ -222,13 +222,15 @@
 			// Shields matter
 			var/list/obj/item/user_inhand = get_held_items()
 			var/list/obj/item/target_inhand = L.get_held_items()
+			var/shield_bonus = 0
 
 			for(var/obj/I in user_inhand)
 				if(istype(I, /obj/item/rogueweapon/shield))
 					self_points += 2
 			for(var/obj/I in target_inhand)
 				if(istype(I, /obj/item/rogueweapon/shield))
-					target_points += 2
+					shield_bonus += 2
+			target_points += max(HAS_TRAIT(L, TRAIT_STEADY_FOOTING) ? 3 : 0, shield_bonus)
 
 			// Randomize con roll from -1 to +1 to make it less consistent
 			self_points += rand(-1, 1)
