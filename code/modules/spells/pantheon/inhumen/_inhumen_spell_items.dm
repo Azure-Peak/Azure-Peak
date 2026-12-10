@@ -1610,7 +1610,7 @@ GLOBAL_LIST_INIT(da_bubbles, list('sound/foley/bubb (1).ogg','sound/foley/bubb (
 
 /obj/item/clothing/neck/roguetown/psicross/inhumen/mgilded/equipped(mob/living/carbon/human/user, slot)
 	. = ..()
-	if(obj_broken || active_item)
+	if(obj_broken)
 		return
 	if(!HAS_TRAIT(user, TRAIT_FREEMAN))
 		return
