@@ -1,5 +1,0 @@
-author: "BobProductive"
-delete-after: True
-changes:
-  - bugfix: "fixes inputs not working after climbing onto ground while sneaking"
-  - bugfix: "fixes movement not being updated when going prone while wallpressing"
