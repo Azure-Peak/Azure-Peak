@@ -183,15 +183,15 @@
 	intelligence = 13
 
 /datum/npc_statpack/caster/t3
-	strength = 12
+	strength = 10
 	speed = 10
-	constitution = 8
+	constitution = 10
 	willpower = 10
 	perception = 13
 	intelligence = 14
 
 /datum/npc_statpack/caster/t4
-	strength = 12
+	strength = 10
 	speed = 10
 	constitution = 10
 	willpower = 12
