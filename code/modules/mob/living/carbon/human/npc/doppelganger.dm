@@ -8,8 +8,8 @@
 #define DOPPEL_NAME_PREFIX "Wyrd"
 #define DOPPEL_SIZE_UP_TIME (4 SECONDS)
 #define DOPPEL_FRESH_FACE_PATIENCE (12 SECONDS)
-#define DOPPEL_SKILL_DEFICIT 1
-#define DOPPEL_STAT_DEFICIT 1
+#define DOPPEL_MIRROR_WEAKER -1
+#define DOPPEL_MIRROR_EQUAL 0
 
 /mob/living/carbon/human/species/human/northern/doppelganger
 	ai_controller = /datum/ai_controller/human_npc
@@ -20,9 +20,9 @@
 	var/cloned_target = FALSE
 	var/clone_ready = FALSE
 	var/copied_name
-	var/datum/weakref/copied_target
 	var/first_sighting = 0
 	var/form_registered = FALSE
+	var/mirror_offset = DOPPEL_MIRROR_WEAKER
 	var/static/list/forms_worn = list()
 	var/static/list/ranged_skills = list(
 		/datum/skill/combat/bows,
@@ -85,6 +85,11 @@
 /mob/living/carbon/human/species/human/northern/doppelganger/ambush
 	threat_point = THREAT_DANGEROUS_PLUS // Ochre had it at 20, let's go for 35 since it copies you with a stat penalty
 	ambush_faction = "bandits"
+
+/mob/living/carbon/human/species/human/northern/doppelganger/equal
+	threat_point = THREAT_ELITE
+	boss_class = BOSS_CLASS_DOPPELGANGER
+	mirror_offset = DOPPEL_MIRROR_EQUAL
 
 /mob/living/carbon/human/species/human/northern/doppelganger/Initialize(mapload)
 	. = ..()
@@ -165,7 +170,6 @@
 	if(!target.dna?.species)
 		return FALSE
 	cloned_target = TRUE
-	copied_target = WEAKREF(target)
 	return_to_sight()
 	for(var/obj/item/shroud_item in get_equipped_items(TRUE) + held_items)
 		qdel(shroud_item)
@@ -185,6 +189,7 @@
 		if(controller_type)
 			upgrade_ai_controller(controller_type)
 	regenerate_icons()
+	SEND_SIGNAL(src, COMSIG_DOPPELGANGER_TOOK_FORM, target)
 	return TRUE
 
 /mob/living/carbon/human/species/human/northern/doppelganger/Login()
@@ -196,10 +201,6 @@
 	for(var/obj/item/weapon in GetAllContents(/obj/item))
 		REMOVE_TRAIT(weapon, TRAIT_NODROP, TRAIT_GENERIC)
 	if(cloned_target)
-		var/mob/living/carbon/human/target = copied_target?.resolve()
-		if(target)
-			mirror_stats(target)
-			mirror_training(target)
 		to_chat(src, span_notice("You are a doppelganger wearing the form of [copied_name]."))
 		return
 	if(!(locate(/datum/action/cooldown/doppel_take_form) in actions))
@@ -327,11 +328,10 @@
 	update_body()
 
 /mob/living/carbon/human/species/human/northern/doppelganger/proc/mirror_stats(mob/living/carbon/human/target)
-	var/deficit = client ? 0 : DOPPEL_STAT_DEFICIT
 	STASTR = target.STASTR
 	STASPD = target.STASPD
-	STACON = max(1, target.STACON - deficit)
-	STAWIL = max(1, target.STAWIL - deficit)
+	STACON = max(1, target.STACON + mirror_offset)
+	STAWIL = max(1, target.STAWIL + mirror_offset)
 	STAPER = target.STAPER
 	STAINT = target.STAINT
 	STALUC = target.STALUC
@@ -347,13 +347,12 @@
 			ADD_TRAIT(src, trait, source)
 
 /mob/living/carbon/human/species/human/northern/doppelganger/proc/mirror_training(mob/living/carbon/human/target)
-	var/deficit = client ? 0 : DOPPEL_SKILL_DEFICIT
 	for(var/skill in GLOB.npc_melee_skills + GLOB.npc_brawl_skills + GLOB.npc_athletics_skills + GLOB.npc_survival_skills + ranged_skills + /datum/skill/combat/arcyne)
-		var/their_level = max(SKILL_LEVEL_NONE, target.get_skill_level(skill) - deficit)
+		var/their_level = clamp(target.get_skill_level(skill) + mirror_offset, SKILL_LEVEL_NONE, SKILL_LEVEL_LEGENDARY)
 		adjust_skillrank_up_to(skill, their_level, TRUE)
 		adjust_skillrank_down_to(skill, their_level, TRUE)
 	for(var/skill in list(/datum/skill/magic/arcane, /datum/skill/magic/holy))
-		var/their_level = clamp(target.get_skill_level(skill) - deficit, SKILL_LEVEL_NONE, SKILL_LEVEL_EXPERT)
+		var/their_level = clamp(target.get_skill_level(skill) + mirror_offset, SKILL_LEVEL_NONE, SKILL_LEVEL_EXPERT)
 		adjust_skillrank_up_to(skill, their_level, TRUE)
 		adjust_skillrank_down_to(skill, their_level, TRUE)
 	for(var/trait in mirrored_traits)
@@ -591,5 +590,5 @@
 #undef DOPPEL_NAME_PREFIX
 #undef DOPPEL_SIZE_UP_TIME
 #undef DOPPEL_FRESH_FACE_PATIENCE
-#undef DOPPEL_SKILL_DEFICIT
-#undef DOPPEL_STAT_DEFICIT
+#undef DOPPEL_MIRROR_WEAKER
+#undef DOPPEL_MIRROR_EQUAL

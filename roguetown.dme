@@ -3267,6 +3267,7 @@
 #include "code\modules\roguetown\roguemachine\questing\factions\bog_deadite.dm"
 #include "code\modules\roguetown\roguemachine\questing\factions\bog_troll.dm"
 #include "code\modules\roguetown\roguemachine\questing\factions\bogman.dm"
+#include "code\modules\roguetown\roguemachine\questing\factions\doppelganger.dm"
 #include "code\modules\roguetown\roguemachine\questing\factions\drow.dm"
 #include "code\modules\roguetown\roguemachine\questing\factions\earth_elemental.dm"
 #include "code\modules\roguetown\roguemachine\questing\factions\forest_goblin.dm"

@@ -441,13 +441,17 @@
 	var/variance = scaled * QUEST_TP_BUDGET_VARIANCE
 	return round(scaled + rand(-variance, variance))
 
+/datum/quest/kill/proc/region_faction_weights(datum/threat_region/TR)
+	return TR.faction_weights
+
 /datum/quest/kill/proc/pick_region_faction_for(datum/threat_region/TR)
 	var/list/weights = list()
-	for(var/id in TR.faction_weights)
+	var/list/region_weights = region_faction_weights(TR)
+	for(var/id in region_weights)
 		var/datum/quest_faction/F = get_quest_faction(id)
 		if(!F || !faction_fits(F, TR))
 			continue
-		weights[id] = TR.faction_weights[id]
+		weights[id] = region_weights[id]
 	if(!length(weights))
 		return null
 	var/datum/quest_faction/picked = get_quest_faction(pickweight(weights))

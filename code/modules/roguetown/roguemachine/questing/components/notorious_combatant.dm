@@ -23,8 +23,15 @@
 	quest = null
 	return ..()
 
+/datum/component/notorious_combatant/RegisterWithParent()
+	RegisterSignal(parent, COMSIG_DOPPELGANGER_TOOK_FORM, PROC_REF(on_took_form))
+
 /datum/component/notorious_combatant/UnregisterFromParent()
-	UnregisterSignal(parent, COMSIG_LIVING_DEATH)
+	UnregisterSignal(parent, list(COMSIG_LIVING_DEATH, COMSIG_DOPPELGANGER_TOOK_FORM))
+
+/datum/component/notorious_combatant/proc/on_took_form(datum/source, mob/living/carbon/human/target)
+	SIGNAL_HANDLER
+	temper()
 
 /datum/component/notorious_combatant/proc/take_control(mob/dead/chosen)
 	var/mob/living/carbon/human/outlaw = parent

@@ -980,5 +980,10 @@
 	ADD_TRAIT(M, TRAIT_DARKVISION, "[type]")
 	M.update_sight()
 
+/datum/quest/kill/notorious_bounty/region_faction_weights(datum/threat_region/TR)
+	. = TR.faction_weights.Copy()
+	for(var/id in TR.notorious_faction_weights)
+		.[id] = TR.notorious_faction_weights[id]
+
 /datum/quest/kill/notorious_bounty/faction_fits(datum/quest_faction/F, datum/threat_region/TR)
 	return ..() && F.can_notorious && length(F.get_playable_boss_types())

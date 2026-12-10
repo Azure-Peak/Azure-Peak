@@ -38,10 +38,13 @@ SUBSYSTEM_DEF(regionthreat)
 				QUEST_FACTION_STRAY_DEADITE = 20,
 				QUEST_FACTION_WILD_BEAST = 10,
 			),
+			_notorious_faction_weights = list(
+				QUEST_FACTION_DOPPELGANGER = 20,
+			),
 			_tp_budget_multiplier = 1.0,
 			_delivery_reward_multiplier = 1.5,
 			_kill_target_floor = 10,
-			_notorious_target = 3,
+			_notorious_target = 6,
 			_evergreen_target = 6
 		),
 		new /datum/threat_region(
@@ -58,6 +61,9 @@ SUBSYSTEM_DEF(regionthreat)
 				QUEST_FACTION_BOG_DEADITE = 20,
 				QUEST_FACTION_BOG_TROLL = 10,
 				QUEST_FACTION_FOREST_GOBLIN = 5,
+			),
+			_notorious_faction_weights = list(
+				QUEST_FACTION_DOPPELGANGER = 20,
 			),
 			_tp_budget_multiplier = 1.5,
 			_delivery_reward_multiplier = 1.5,
@@ -80,6 +86,9 @@ SUBSYSTEM_DEF(regionthreat)
 				QUEST_FACTION_GRONNMAN = 20,
 				QUEST_FACTION_BLEAKISLE_REAVER = 15,
 				QUEST_FACTION_HIGHWAYMAN = 10,
+			),
+			_notorious_faction_weights = list(
+				QUEST_FACTION_DOPPELGANGER = 20,
 			),
 			_tp_budget_multiplier = 1.2,
 			_delivery_reward_multiplier = 1.8,
@@ -104,6 +113,9 @@ SUBSYSTEM_DEF(regionthreat)
 				QUEST_FACTION_MINOTAUR = 10,
 				QUEST_FACTION_GREAT_BEAST = 5,
 				QUEST_FACTION_MADMAN = 5,
+			),
+			_notorious_faction_weights = list(
+				QUEST_FACTION_DOPPELGANGER = 20,
 			),
 			_tp_budget_multiplier = 1.5,
 			_delivery_reward_multiplier = 2.0,

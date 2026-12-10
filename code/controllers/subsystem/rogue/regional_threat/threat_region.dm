@@ -9,6 +9,7 @@
 	var/last_natural_ambush_time = -AMBUSH_REGION_COOLDOWN // Pre-expired so start-of-round doesn't block ambushes
 	var/last_induced_ambush_time = 0 // Time between now and the previous ambush triggered by horn
 	var/list/faction_weights = list()
+	var/list/notorious_faction_weights = list()
 	var/tp_budget_multiplier = 1.0
 	var/delivery_reward_multiplier = 1.0
 	var/payout_multiplier = 1.0
@@ -23,7 +24,7 @@
 	var/banditry_hoard = 0
 	var/datum/weakref/active_hoard_recovery_ref
 
-/datum/threat_region/New(_region_name, _latent_ambush, _min_ambush, _max_ambush, _fixed_ambush, _lowpop_tick, _highpop_tick, _ambush_budget_pct = AMBUSH_BUDGET_PCT_REGULAR, _faction_weights, _tp_budget_multiplier = 1.0, _kill_target_floor = 2, _evergreen_target = 0, _notorious_target = 0, _delivery_reward_multiplier = 1.0, _payout_multiplier = 1.0, _blockade_travel_fee = 0)
+/datum/threat_region/New(_region_name, _latent_ambush, _min_ambush, _max_ambush, _fixed_ambush, _lowpop_tick, _highpop_tick, _ambush_budget_pct = AMBUSH_BUDGET_PCT_REGULAR, _faction_weights, _tp_budget_multiplier = 1.0, _kill_target_floor = 2, _evergreen_target = 0, _notorious_target = 0, _delivery_reward_multiplier = 1.0, _payout_multiplier = 1.0, _blockade_travel_fee = 0, _notorious_faction_weights)
 	region_name = _region_name
 	latent_ambush = _latent_ambush
 	min_ambush = _min_ambush
@@ -33,6 +34,8 @@
 	highpop_tick = _highpop_tick
 	if(_faction_weights)
 		faction_weights = _faction_weights
+	if(_notorious_faction_weights)
+		notorious_faction_weights = _notorious_faction_weights
 	tp_budget_multiplier = _tp_budget_multiplier
 	delivery_reward_multiplier = _delivery_reward_multiplier
 	payout_multiplier = _payout_multiplier
