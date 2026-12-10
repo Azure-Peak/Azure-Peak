@@ -5,6 +5,7 @@
 		bad_guard(span_warning("I hit myself."))
 		return
 	var/mob/living/carbon/human/H = user
+	SEND_SIGNAL(H, COMSIG_LIVING_RIPOSTED, src)
 	if(H.has_status_effect(/datum/status_effect/buff/clash))	//They also have Riposte active. It'll trigger the special event.
 		clash(user, IM, IU)
 		return
@@ -95,6 +96,7 @@
 	if(user == src)
 		bad_guard(span_warning("I hit myself."))
 		return
+	SEND_SIGNAL(L, COMSIG_LIVING_RIPOSTED, src)
 	if(!IM)
 		visible_message(span_warning("[src] deflects [L]'s strike with [p_their()] bare hands!"))
 		playsound(src, 'sound/combat/clash_struck.ogg', 100)

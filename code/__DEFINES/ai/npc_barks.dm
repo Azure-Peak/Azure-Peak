@@ -23,6 +23,8 @@
 #define NPC_BARK_TARGET_DOWN "target_down"
 #define NPC_BARK_DEFENDED "defended"
 #define NPC_BARK_ATTACK_EVADED "attack_evaded"
+#define NPC_BARK_OUTPLAYED "outplayed"
+#define NPC_BARK_CRIT_TAKEN "crit_taken"
 #define NPC_BARK_DODGED_SHOT "dodged_shot"
 #define NPC_BARK_HIT_HEAVY "hit_heavy"
 #define NPC_BARK_ARMOR_HELD "armor_held"

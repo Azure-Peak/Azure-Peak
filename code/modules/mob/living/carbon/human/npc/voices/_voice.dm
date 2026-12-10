@@ -38,6 +38,7 @@ GLOBAL_LIST_INIT(npc_voices, build_npc_voices())
 	var/list/target_down
 	var/list/defended
 	var/list/attack_evaded
+	var/list/outplayed
 	var/list/dodged_shot
 	var/list/hit_heavy
 	var/list/armor_held
@@ -99,9 +100,11 @@ GLOBAL_LIST_INIT(npc_voices, build_npc_voices())
 			return defended
 		if(NPC_BARK_ATTACK_EVADED)
 			return attack_evaded
+		if(NPC_BARK_OUTPLAYED)
+			return outplayed
 		if(NPC_BARK_DODGED_SHOT)
 			return dodged_shot
-		if(NPC_BARK_HIT_HEAVY)
+		if(NPC_BARK_HIT_HEAVY, NPC_BARK_CRIT_TAKEN)
 			return hit_heavy
 		if(NPC_BARK_ARMOR_HELD)
 			return armor_held

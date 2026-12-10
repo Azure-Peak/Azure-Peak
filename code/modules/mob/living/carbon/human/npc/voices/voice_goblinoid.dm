@@ -55,6 +55,10 @@
 	attack_evaded = list(
 		"HOLD STILL! HOLD STILL!",
 	)
+	outplayed = list(
+		"WHAT!",
+		"HOW!?",
+	)
 	dodged_shot = list(
 		"MISSED! MISSED!",
 	)

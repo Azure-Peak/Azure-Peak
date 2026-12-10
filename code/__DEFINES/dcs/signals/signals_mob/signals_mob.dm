@@ -66,5 +66,11 @@
 #define COMSIG_LIVING_DEFENDED "living_defended"
 /// Tells a mob its melee attack was just parried or dodged: (mob/living/defender)
 #define COMSIG_LIVING_ATTACK_DEFENDED "living_attack_defended"
+/// Tells a mob its strike was just caught by a riposte: (mob/living/riposter)
+#define COMSIG_LIVING_RIPOSTED "living_riposted"
+/// Tells a mob it just fell for a bait: (mob/living/baiter)
+#define COMSIG_LIVING_BAITED "living_baited"
+/// Tells a mob an attack just dealt it a critical wound: (mob/living/attacker)
+#define COMSIG_LIVING_CRIT_TAKEN "living_crit_taken"
 /// Tells a carbon how much of a hit got past its armor, zero included: (damage, damagetype, def_zone, blocked)
 #define COMSIG_CARBON_DAMAGE_AFTER_ARMOR "carbon_damage_after_armor"
