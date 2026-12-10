@@ -93,7 +93,7 @@ GLOBAL_LIST_INIT(orb_tint_messages, list(
 	name = "condensed light"
 	desc = "An orb of condensed light. (Right click to turn off.)"
 	w_class = WEIGHT_CLASS_SMALL
-	light_outer_range = 8
+	light_outer_range = 7
 	light_color = LIGHT_COLOR_WHITE
 	force = 10
 	icon = 'icons/roguetown/rav/obj/cult.dmi'

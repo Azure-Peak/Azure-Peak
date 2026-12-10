@@ -84,7 +84,7 @@
 		i.light_system = MOVABLE_LIGHT
 		if(!i.GetComponent(/datum/component/overlay_lighting))
 			i.AddComponent(/datum/component/overlay_lighting)
-		i.set_light_range(8)
+		i.set_light_range(7)
 		i.set_light_power(1)
 		i.set_light_color(LIGHT_COLOR_WHITE)
 		i.set_light_on(TRUE)
@@ -144,8 +144,8 @@
 
 /datum/magic_item/mundane/magnifiedlight/on_apply(obj/item/i)
 	. = ..()
-	var/new_range = max(i.light_outer_range * 2, i.light_outer_range + 3)
-	var/new_inner = new_range / 4
+	var/new_range = i.light_outer_range + 2
+	var/new_inner = new_range / 3
 	if(i.light_system == MOVABLE_LIGHT)
 		i.light_inner_range = new_inner
 		i.light_outer_range = new_range
