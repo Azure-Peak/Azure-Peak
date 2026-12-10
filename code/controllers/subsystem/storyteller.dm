@@ -16,6 +16,7 @@
 
 /// The gamemode preset datum governing this round (the roundstart pick, or the pending pick pre-round).
 /proc/active_preset()
+	RETURN_TYPE(/datum/storyteller)
 	return SSgamemode?.get_storyteller(TRUE)
 
 /proc/is_storyteller_villain_blocked()
@@ -41,11 +42,11 @@
 
 /proc/is_roundstart_roles_blocked_storyteller()
 	// The whole roundstart injection roll is only skipped when nothing can spawn at all - hard antags blocked
-	// AND no dreamwalker allowed. (No-Antag/Regular still runs the track so a dreamwalker can roll.)
+	// AND no lite antags listed in main_villains.
 	var/datum/storyteller/preset = active_preset()
 	if(!preset)
 		return FALSE
-	return preset.block_hard && !preset.allow_dreamwalker && !length(preset.lite_antags)
+	return preset.block_hard && !length(preset.main_villains)
 
 SUBSYSTEM_DEF(gamemode)
 	name = "Gamemode"
@@ -260,6 +261,8 @@ SUBSYSTEM_DEF(gamemode)
 	var/datum/round_event_control/antagonist/solo/current_roundstart_event
 	/// Event type of the last roundstart hard antag rolled
 	var/last_villain
+	/// Event type of the side villain picked this round.
+	var/side_pick
 	/// Has a roundstart event been run
 	var/ran_roundstart = FALSE
 	/// Are we able to run roundstart events
@@ -604,6 +607,21 @@ SUBSYSTEM_DEF(gamemode)
 		return
 	var/admin_control = !allow_vote
 	var/pop = get_correct_popcount()
+	if(!admin_control && length(preset.side_villains))
+		var/list/sides = list("none" = preset.side_none)
+		for(var/datum/round_event_control/antagonist/solo/ec in event_pools[EVENT_TRACK_CHARACTER_INJECTION])
+			if((ec.type in preset.side_villains) && !ec.occurrences)
+				sides[ec] = ec.weight
+		var/datum/round_event_control/antagonist/solo/side = pickweightAllowZero(sides)
+		if(!side || side == "none")
+			log_storyteller("Side villain roll picked nothing.")
+		else if(side.roundstart && !(side.canSpawnEvent(pop, fake_check = TRUE) && length(side.get_candidates())))
+			log_storyteller("Side villain roll picked [side.name], which cannot spawn.")
+		else
+			side_pick = side.type
+			log_storyteller("Side villain roll picked [side.name].")
+			if(side.roundstart)
+				TriggerEvent(side, TRUE)
 	for(var/datum/round_event_control/antagonist/solo/ec in event_pools[EVENT_TRACK_CHARACTER_INJECTION])
 		if(!ec.roundstart || ec.occurrences)
 			continue
@@ -616,11 +634,11 @@ SUBSYSTEM_DEF(gamemode)
 				spawn_it = TRUE
 		else if(preset.guaranteed_hard && !preset.block_soft)
 			// Guaranteed-villain preset: the villain took the main injection slot, so the allowed soft antags
-			// (assassin / dreamwalker) each get an independent RNG chance to spawn alongside it.
-			if(istype(ec, /datum/round_event_control/antagonist/solo/dreamwalker) && !preset.allow_dreamwalker)
+			// (assassin) each get an independent RNG chance to spawn alongside it.
+			if(!(ec.storyteller_antag_flags & STORYTELLER_ANTAG_SOFT))
 				continue
 			spawn_it = prob(50)
-		if(!spawn_it || !ec.canSpawnEvent(pop))
+		if(!spawn_it || !ec.canSpawnEvent(pop, fake_check = TRUE))
 			continue
 		log_storyteller("Spawning bonus roundstart soft antag [ec.name] alongside the main roll.")
 		TriggerEvent(ec, TRUE)
@@ -928,16 +946,16 @@ SUBSYSTEM_DEF(gamemode)
 		if(ec.storyteller_antag_flags & STORYTELLER_ANTAG_VILLAIN)
 			if(preset.block_hard)
 				continue
+			if(length(preset.main_villains) && !(ec.type in preset.main_villains) && !(ec.type in preset.side_villains))
+				continue
 		else
 			if(preset.block_soft)
 				continue
-			if((ec.storyteller_antag_flags & STORYTELLER_ANTAG_LITE) && !preset.lite_antags?[ec.type])
+			if((ec.storyteller_antag_flags & STORYTELLER_ANTAG_LITE) && !(ec.type in preset.main_villains))
 				continue
 			if(preset.starting_point_multipliers[EVENT_TRACK_CHARACTER_INJECTION] <= 0 && !preset.guaranteed_hard)
 				continue
-			if(istype(ec, /datum/round_event_control/antagonist/solo/dreamwalker) && !preset.allow_dreamwalker)
-				continue
-		var/cap = (ec.storyteller_antag_flags & STORYTELLER_ANTAG_LITE) ? preset.lite_antags[ec.type] : story_antag_slot_cap(antag_datum, roundstart = TRUE, storyteller_type = storyteller_type)
+		var/cap = story_antag_slot_cap(antag_datum, roundstart = TRUE, storyteller_type = storyteller_type)
 		if(cap <= 0)
 			cap = ec.maximum_antags
 		if(cap <= 0)
@@ -1096,6 +1114,9 @@ SUBSYSTEM_DEF(gamemode)
 	// guarantee a specific hard antag - that is driven by the block flags and the admin-opened slots instead.
 	if(storyteller_blocks_antag(event.storyteller_antag_flags, event.roundstart, storyteller_type))
 		return 0
+	var/datum/storyteller/preset = storytellers?[storyteller_type]
+	if(allow_vote && event.roundstart && (event.storyteller_antag_flags & STORYTELLER_ANTAG_VILLAIN) && length(preset?.main_villains) && !(event.type in preset.main_villains))
+		return 0
 	if(event.type == last_villain)
 		return CEILING(base_weight * LAST_VILLAIN_MULT, 1)
 	return base_weight
@@ -1111,6 +1132,11 @@ SUBSYSTEM_DEF(gamemode)
 		return failure_reason
 	if(storyteller_blocks_antag(event.storyteller_antag_flags, event.roundstart, storyteller_type))
 		return "blocked by gamemode preset"
+	var/datum/storyteller/preset = storytellers?[storyteller_type]
+	if(event.type in preset?.side_villains)
+		return "rolls alongside the main antag"
+	if(length(preset?.main_villains) && !(event.type in preset.main_villains))
+		return "not a main villain of this gamemode"
 	return "effective weight 0"
 
 /datum/controller/subsystem/gamemode/proc/story_combat_pop()

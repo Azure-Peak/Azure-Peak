@@ -40,10 +40,10 @@
 	. = ..()
 	if(!.)
 		return
-	if(storyteller_antag_flags & STORYTELLER_ANTAG_LITE)
-		var/datum/storyteller/preset = active_preset()
-		if(!preset?.lite_antags?[type])
-			return FALSE
+	if((storyteller_antag_flags & STORYTELLER_ANTAG_LITE) && !(type in active_preset()?.main_villains))
+		return FALSE
+	if(!roundstart && SSgamemode.allow_vote && SSgamemode.side_pick != type && (type in active_preset()?.side_villains))
+		return FALSE
 	var/is_hard_roundstart = roundstart && (storyteller_antag_flags & STORYTELLER_ANTAG_VILLAIN)
 	// Hard antags always require the population minimum - never bypassed, even by an admin-opened slot.
 	if(is_hard_roundstart && players_amt < HARD_ANTAG_MIN_POP)
@@ -63,8 +63,7 @@
 /datum/round_event_control/antagonist/solo/proc/get_antag_amount()
 	var/people = SSgamemode.get_correct_popcount()
 	if(storyteller_antag_flags & STORYTELLER_ANTAG_LITE)
-		var/datum/storyteller/preset = active_preset()
-		return min(base_antags + FLOOR(people / denominator, 1), preset?.lite_antags?[type] || 0)
+		return min(base_antags + FLOOR(people / denominator, 1), maximum_antags)
 	var/is_villain = (storyteller_antag_flags & STORYTELLER_ANTAG_VILLAIN)
 	var/admin_slot = SSgamemode.get_admin_slot(antag_datum, storyteller_slot_key)
 	if(!isnull(admin_slot))
@@ -94,13 +93,11 @@
 
 /datum/round_event_control/antagonist/solo/return_failure_string(players_amt)
 	. =..()
-	if(storyteller_antag_flags & STORYTELLER_ANTAG_LITE)
-		var/datum/storyteller/preset = active_preset()
-		if(!preset?.lite_antags?[type])
-			if(.)
-				. += ", "
-			. += "Not a lite antag of this gamemode"
-			return .
+	if((storyteller_antag_flags & STORYTELLER_ANTAG_LITE) && !(type in active_preset()?.main_villains))
+		if(.)
+			. += ", "
+		. += "Not a lite antag of this gamemode"
+		return .
 	var/is_hard_roundstart = roundstart && (storyteller_antag_flags & STORYTELLER_ANTAG_VILLAIN)
 	if(is_hard_roundstart && players_amt < HARD_ANTAG_MIN_POP)
 		if(.)
