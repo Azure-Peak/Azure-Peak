@@ -116,7 +116,7 @@
 	skills = list(
 		/datum/skill/combat/wrestling = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/combat/swords = SKILL_LEVEL_JOURNEYMAN,
-		/datum/skill/combat/bows = SKILL_LEVEL_MASTER,
+		/datum/skill/combat/bows = SKILL_LEVEL_EXPERT,
 	)
 	loadouts = list(
 		/datum/npc_loadout/kit/bandit_flavor/sharpshooter,
@@ -286,7 +286,7 @@
 	abstract_type = /datum/npc_archetype/highwayman/caster/boss
 	threat_point = THREAT_ELITE + THREAT_CASTER_PREMIUM
 	statpack = /datum/npc_statpack/caster/t4
-	magic = SKILL_LEVEL_MASTER
+	magic = SKILL_LEVEL_EXPERT
 
 /datum/npc_archetype/highwayman/caster/boss/mixed
 	name = "Highwayman Boss Mage"
@@ -348,7 +348,7 @@
 	threat_point = THREAT_ELITE + THREAT_CASTER_PREMIUM + THREAT_SPELLBLADE_PREMIUM
 	statpack = /datum/npc_statpack/spellblade/t4
 	armor_training = ARMOR_CLASS_MEDIUM
-	melee = SKILL_LEVEL_MASTER
+	melee = SKILL_LEVEL_EXPERT
 	magic = SKILL_LEVEL_EXPERT
 
 /datum/npc_archetype/highwayman/spellblade/boss/mixed
@@ -393,7 +393,7 @@
 /datum/npc_archetype/highwayman/spellblade/boss/spellfist
 	name = "Highwayman Boss Spellblade (Spellfist)"
 	job = "Highwayman Spellfist"
-	brawl = SKILL_LEVEL_MASTER
+	brawl = SKILL_LEVEL_EXPERT
 	loadouts = list(
 		/datum/npc_loadout/kit/bandit_flavor,
 		list(

@@ -37,7 +37,7 @@
 	job = "Drow Scourge"
 	statpack = /datum/npc_statpack/light/t4
 	traits = list(TRAIT_BADTRAINER)
-	skills = list(/datum/skill/combat/whipsflails = SKILL_LEVEL_MASTER)
+	skills = list(/datum/skill/combat/whipsflails = SKILL_LEVEL_EXPERT)
 	loadouts = list(
 		/datum/npc_loadout/armor/light/drow,
 		/datum/npc_loadout/kit/drow_flavor/scourge,
@@ -48,7 +48,7 @@
 	name = "Drow Drider"
 	job = "Drow Drider"
 	statpack = /datum/npc_statpack/light/t4
-	stat_modifiers = list("strength" = 3, "speed" = 2, "constitution" = 7)
+	stat_modifiers = list("strength" = 3, "constitution" = 2)
 	traits = list(TRAIT_BADTRAINER)
 	skills = list(/datum/skill/misc/climbing = SKILL_LEVEL_MASTER)
 	taur_type = /obj/item/bodypart/taur/spider/drider

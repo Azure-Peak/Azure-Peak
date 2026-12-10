@@ -102,8 +102,8 @@
 	body = /datum/npc_body/orc/juggernaut
 	statpack = /datum/npc_statpack/heavy/t4
 	traits = list(TRAIT_BADTRAINER)
-	melee = SKILL_LEVEL_MASTER
-	skills = list(/datum/skill/combat/wrestling = SKILL_LEVEL_MASTER)
+	melee = SKILL_LEVEL_EXPERT
+	skills = list(/datum/skill/combat/wrestling = SKILL_LEVEL_EXPERT)
 	loadouts = list(
 		/datum/npc_loadout/armor/heavy/iron_chain/full_plate/iron_coif,
 		/datum/npc_loadout/kit/orc_fur_flavor/warlord,

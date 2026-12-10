@@ -216,7 +216,7 @@
 	statpack = /datum/npc_statpack/light/t4
 	ai_controller = /datum/ai_controller/human_npc/caster/melee
 	//u can't have vices as an NPC, so her miracles are mostly useless - can still heal self
-	stat_modifiers = list("speed" = 2)
+	stat_modifiers = list("speed" = 1)
 	patron = /datum/patron/inhumen/baotha
 	armor_training = ARMOR_CLASS_LIGHT
 	loadouts = list(
