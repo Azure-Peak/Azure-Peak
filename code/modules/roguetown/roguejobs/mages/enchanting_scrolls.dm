@@ -248,44 +248,6 @@ T1 Enchantments below here*/
 	else
 		to_chat(user, span_notice("You don't think [O] will take to the enchantment. Best not to waste the ink."))
 
-/obj/item/enchantmentscroll/superior/steadyfooting
-	name = "runic tincture of steady footing"
-	desc = "A vial of quicksilver ink, imbued with an enchantment of steady footing. Makes one more resilent against tackles and increases one's health"
-	component = /datum/magic_item/superior/steadyfooting
-	apply_to_pretty = "Can be applied to boots or a ring."
-	effects_pretty = "Makes one more resilent against tackles and increases constitution."
-
-/obj/item/enchantmentscroll/superior/steadyfooting/attack_obj(obj/item/O, mob/living/user)
-	if(!..())
-		return
-	if(istype(O,/obj/item/clothing/shoes)||istype(O,/obj/item/clothing/ring))
-		to_chat(user, span_notice("You scribe intricate runes onto [O] with [src], imbuing it with an enchantment!"))
-		var/magiceffect= new component
-		O.AddComponent(/datum/component/magic_item, magiceffect)
-		O.name += " of steady footing"
-		qdel(src)
-	else
-		to_chat(user, span_notice("You don't think [O] will take to the enchantment. Best not to waste the ink."))
-
-/obj/item/enchantmentscroll/superior/acrobat
-	name = "runic tincture of the acrobat"
-	desc = "A vial of quicksilver ink, imbued with an enchantment of the acrobat. Allows you to control your jumps and fall more graciously."
-	component = /datum/magic_item/superior/acrobat
-	apply_to_pretty = "Can be applied to boots or a ring."
-	effects_pretty = "Allows you to jump more accurately and break short falls."
-
-/obj/item/enchantmentscroll/superior/acrobat/attack_obj(obj/item/O, mob/living/user)
-	if(!..())
-		return
-	if(istype(O,/obj/item/clothing/shoes)||istype(O,/obj/item/clothing/ring))
-		to_chat(user, span_notice("You scribe intricate runes onto [O] with [src], imbuing it with an enchantment!"))
-		var/magiceffect= new component
-		O.AddComponent(/datum/component/magic_item, magiceffect)
-		O.name += " of the acrobat"
-		qdel(src)
-	else
-		to_chat(user, span_notice("You don't think [O] will take to the enchantment. Best not to waste the ink."))
-
 /obj/item/enchantmentscroll/superior/greed
 	name = "runic tincture of greed"
 	desc = "A vial of quicksilver ink, imbued with an enchantment of greed. Allows you see things for what they are worth."
@@ -301,25 +263,6 @@ T1 Enchantments below here*/
 		var/magiceffect= new component
 		O.AddComponent(/datum/component/magic_item, magiceffect)
 		O.name += " of greed"
-		qdel(src)
-	else
-		to_chat(user, span_notice("You don't think [O] will take to the enchantment. Best not to waste the ink."))
-
-/obj/item/enchantmentscroll/superior/mending
-	name = "runic tincture of mending"
-	desc = "A vial of quicksilver ink, imbued with an enchantment of mending. It repairs by itself if squeezed."
-	component = /datum/magic_item/superior/mending
-	apply_to_pretty = "Can be applied to clothing, armors or weapons."
-	effects_pretty = "Allows you to repair the object by concentrating on its original form."
-
-/obj/item/enchantmentscroll/superior/mending/attack_obj(obj/item/O, mob/living/user)
-	if(!..())
-		return
-	if(istype(O,/obj/item/clothing)||istype(O,/obj/item/rogueweapon))
-		to_chat(user, span_notice("You scribe intricate runes onto [O] with [src], imbuing it with an enchantment!"))
-		var/magiceffect= new component
-		O.AddComponent(/datum/component/magic_item, magiceffect)
-		O.name += " of mending"
 		qdel(src)
 	else
 		to_chat(user, span_notice("You don't think [O] will take to the enchantment. Best not to waste the ink."))
