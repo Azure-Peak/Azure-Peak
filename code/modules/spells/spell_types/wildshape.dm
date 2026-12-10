@@ -46,6 +46,7 @@
 		return FALSE
 
 	var/list/choices = list()
+	var/list/shapes_by_name = list()
 
 	for(var/mob/living/carbon/human/species/wildshape/shape as anything in possible_shapes)
 		var/icon/icon = icon(shape.wildshape_icon, shape.wildshape_icon_state)
@@ -59,16 +60,17 @@
 		icon_img.pixel_y = -(size_y / 2) + 16
 
 		choices[shape.name] = icon_img
+		shapes_by_name[shape.name] = shape
 
-	var/new_wildshape_type = show_radial_menu(user, user, choices)
+	var/chosen_name = show_radial_menu(user, user, choices)
 
-	if(!new_wildshape_type)
+	if(!chosen_name)
 		revert_cast()
 		return FALSE
 
 	user.Stun(30)
 	user.Knockdown(30)
-	INVOKE_ASYNC(user, TYPE_PROC_REF(/mob/living/carbon/human, wildshape_transformation), GLOB.wildshapes[new_wildshape_type], allowed_equipment_type, disallowed_equipment_type)
+	INVOKE_ASYNC(user, TYPE_PROC_REF(/mob/living/carbon/human, wildshape_transformation), shapes_by_name[chosen_name], allowed_equipment_type, disallowed_equipment_type)
 
 	return TRUE
 
@@ -85,11 +87,15 @@
 	can_do_sex = FALSE
 
 /mob/living/carbon/human/species/wildshape/proc/gain_inherent_skills()
-	if(src.mind)
-		src.adjust_skillrank(/datum/skill/magic/holy, 3, TRUE) //Any dendorite using this should be a holy magic user
+	return
 
-		var/datum/devotion/C = new /datum/devotion(src, src.patron) //If we don't do this, Dendorites can't be clerics and they can't revert back to their true forms
-		C.grant_miracles(src, cleric_tier = CLERIC_T2, passive_gain = CLERIC_REGEN_MAJOR)	//Major regen as no matter the previous level, it gets reset on transform. More connection to dendor I guess? Can level up to T4.
+/mob/living/carbon/human/species/wildshape/proc/grant_wildshape_devotion()
+	if(!mind)
+		return
+	adjust_skillrank(/datum/skill/magic/holy, 3, TRUE) //Any dendorite using this should be a holy magic user
+
+	var/datum/devotion/C = new /datum/devotion(src, patron) //If we don't do this, Dendorites can't be clerics and they can't revert back to their true forms
+	C.grant_miracles(src, cleric_tier = CLERIC_T2, passive_gain = CLERIC_REGEN_MAJOR)	//Major regen as no matter the previous level, it gets reset on transform. More connection to dendor I guess? Can level up to T4.
 
 /mob/living/carbon/human/species/wildshape/update_inv_gloves() //Prevents weird blood overlays
 	remove_overlay(GLOVES_LAYER)
