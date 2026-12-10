@@ -1554,75 +1554,67 @@ GLOBAL_LIST_INIT(da_bubbles, list('sound/foley/bubb (1).ogg','sound/foley/bubb (
 	return TRUE
 
 //EQUIPPABLES
-/obj/item/clothing/neck/roguetown/psicross/inhumen/matthios/gilded
+/obj/item/clothing/neck/roguetown/psicross/inhumen/mgilded
 	name = "ornate amulet of Matthios"
 	desc = "He was ever the one to make you ask questions: Why are we still here? Just to suffer? Nae. We are here to make a change. And a change we shall make, together."
 	icon_state = "matthios"
 	resistance_flags = FIRE_PROOF
-	slot_flags = ITEM_SLOT_NECK | ITEM_SLOT_RING
 	smeltresult = /obj/item/natural/ash
 	aura_color = "#ffe761"
-	var/stolen_fyre = FALSE
 	var/grant_chant = FALSE
-	var/active_item = FALSE
-	var/swap_type = /obj/item/clothing/neck/roguetown/psicross/inhumen/matthios/gilded/astrata
+	var/active_item = TRUE
 	var/swap_message = "The gilded amulet transmutates to a different form. You feel a smile, as you profane Her fyre the same way as He did."
 	is_important = TRUE
 
-/obj/item/clothing/neck/roguetown/psicross/inhumen/matthios/gilded/proc/swap_form(mob/living/carbon/human/user)
-	var/obj/item/clothing/neck/roguetown/psicross/inhumen/matthios/gilded/new_amulet = new swap_type(user.loc)
-	if(user.is_holding(src))
-		user.temporarilyRemoveItemFromInventory(src)
-		user.put_in_hands(new_amulet)
-	else
-		new_amulet.forceMove(get_turf(user))
-	qdel(src)
-
-/obj/item/clothing/neck/roguetown/psicross/inhumen/matthios/gilded/examine(mob/user)
+/obj/item/clothing/neck/roguetown/psicross/inhumen/mgilded/examine(mob/user)
 	. = ..()
 	if(HAS_TRAIT(user, TRAIT_FREEMAN))
 		. += span_notice("<i>As coin begets coin, so too does Her pride beget ruin. She believes Her will absolute, yet She stands as anything but. The theft of Her fyre was merely the first proof. The future belongs to the free. To humenkind. Not to the rule of a weak tyrant and their blood-bound puppets.</i>")
 		. += span_warning("This amulet can be swapped into another form by using it on your hand.")
-		. += span_warning("Grants +1 LUC if you use it while undisguised.")
+		. += span_warning("When worn on the ring finger, wrists, or neck it grants Theives' cant.")
 
-/obj/item/clothing/neck/roguetown/psicross/inhumen/matthios/gilded/attack_self(mob/living/carbon/human/user)
+/obj/item/clothing/neck/roguetown/psicross/inhumen/mgilded/proc/swap_form(mob/living/carbon/human/user)
+	playsound(user.loc, 'sound/magic/swap.ogg', 25, TRUE, -2)
+	if(active_item) //Astrata Form
+		active_item = FALSE
+		swap_message = "The gilded amulet settles back into familiar weight. You feel a grin, as He commends you for your boldness."
+		name = "ornate amulet of Astrata"
+		desc = "Her command is absolute, and Her tyranny is unmarrable. Reclaim this world, child of mine, from those who'd seek to destroy it."
+	else //Matthios form
+		active_item = TRUE
+		swap_message = "The gilded amulet transmutates to a different form. You feel a smile, as you profane Her fyre the same way as He did."
+		name = "ornate amulet of Matthios"
+		desc = "He was ever the one to make you ask questions: Why are we still here? Just to suffer? Nae. We are here to make a change. And a change we shall make, together."
+	update_icon()
+
+/obj/item/clothing/neck/roguetown/psicross/inhumen/mgilded/update_icon()
+	if(active_item)
+		icon_state = "matthios"
+	else
+		icon_state = "astrata_g"
+
+/obj/item/clothing/neck/roguetown/psicross/inhumen/mgilded/attack_self(mob/living/carbon/human/user)
 	if(!HAS_TRAIT(user, TRAIT_FREEMAN))
 		return
+	to_chat(user, span_warning("I begin to shift the form of the amulet into another..."))
 	if(!do_after(user, 1 SECONDS))
 		return
-	playsound(user.loc, 'sound/magic/swap.ogg', 25, TRUE, -2)
-	if(findtext(LOWER_TEXT(name), "ruined"))
-		to_chat(user, span_warning("[src] crumbles into ash in your hands."))
-		new /obj/item/natural/ash(get_turf(src))
-		qdel(src)
-		return
-	to_chat(user, span_warning(swap_message))
 	swap_form(user)
+	to_chat(user, span_warning(swap_message))
 
-/obj/item/clothing/neck/roguetown/psicross/inhumen/matthios/gilded/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_MATTHIOS_ICON) //with ..() || it will break because it won't override
+/obj/item/clothing/neck/roguetown/psicross/inhumen/mgilded/get_examine_highlight_status()
+	if(active_item)
+		return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_SUSPICIOUS, HERESYDESC_MATTHIOS_ICON)
+	else
+		return ..()
 
-/obj/item/clothing/neck/roguetown/psicross/inhumen/matthios/gilded/astrata
-	name = "ornate amulet of Astrata"
-	desc = "Her command is absolute, and Her tyranny is unmarrable. Reclaim this world, child of mine, from those who'd seek to destroy it."
-	icon_state = "astrata_g"
-	aura_color = null
-	swap_type = /obj/item/clothing/neck/roguetown/psicross/inhumen/matthios/gilded
-	swap_message = "The gilded amulet settles back into familiar weight. You feel a grin, as He commends you for your boldness."
-	stolen_fyre = TRUE
-	is_important = TRUE
-
-/obj/item/clothing/neck/roguetown/psicross/inhumen/matthios/gilded/astrata/get_examine_highlight_status()
-	return list(null, null) //with ..() || it will break because it won't override
-
-/obj/item/clothing/neck/roguetown/psicross/inhumen/matthios/gilded/equipped(mob/living/carbon/human/user, slot)
+/obj/item/clothing/neck/roguetown/psicross/inhumen/mgilded/equipped(mob/living/carbon/human/user, slot)
 	. = ..()
 	if(obj_broken || active_item)
 		return
-	if((slot == SLOT_NECK || slot == SLOT_RING) && user.patron && (user.patron.type in ALL_INHUMEN_PATRONS))
-		if(!stolen_fyre && HAS_TRAIT(user, TRAIT_FREEMAN))
-			user.change_stat(STATKEY_LCK, 1, "matthios_boldness")
-		active_item = TRUE
+	if(!HAS_TRAIT(user, TRAIT_FREEMAN))
+		return
+	if((slot == SLOT_NECK || slot == SLOT_WRISTS || slot == SLOT_RING) && user.patron && (user.patron.type in ALL_INHUMEN_PATRONS))
 		if(!user.has_language(/datum/language/thievescant))
 			to_chat(user, span_info("You gain insight on Thieves' Cant.<br><br><i>Keep in mind these are 'words' that come out as gestures, so blend it between normal speech to make it not so obvious.<br><font color=yellow>(Prefix: ,y)</font></i>"))
 			user.grant_language(/datum/language/thievescant)
@@ -1630,13 +1622,11 @@ GLOBAL_LIST_INIT(da_bubbles, list('sound/foley/bubb (1).ogg','sound/foley/bubb (
 		else
 			to_chat(user, span_info("You already know Thieves' Cant, but praise be Matthios anyway!"))
 
-/obj/item/clothing/neck/roguetown/psicross/inhumen/matthios/gilded/dropped(mob/living/carbon/human/user)
+/obj/item/clothing/neck/roguetown/psicross/inhumen/mgilded/dropped(mob/living/carbon/human/user)
 	. = ..()
+	update_icon() //so we keep our disguise
 	if(!active_item)
 		return
-	active_item = FALSE
-	if(!stolen_fyre && HAS_TRAIT(user, TRAIT_FREEMAN))
-		user.change_stat(STATKEY_LCK, 0, "matthios_boldness")
 	if(grant_chant)
 		to_chat(user, span_info("The knowledge fades from my mind."))
 		user.remove_language(/datum/language/thievescant)
