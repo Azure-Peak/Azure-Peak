@@ -381,21 +381,43 @@
 	if(TR && TR.banditry_hoard > 0)
 		var/spoils = TR.banditry_hoard
 		TR.banditry_hoard = 0
-		if(lead && SStreasury.has_account(lead))
-			var/datum/fund/spoils_account = SStreasury.get_account(lead)
-			SStreasury.mint(spoils_account, spoils, "Recovered Spoils ([region])", null, LEDGER_CITIZEN_CONTRACTS)
-			var/spoils_tax = SStreasury.apply_tax(spoils_account, spoils, TAX_CATEGORY_RECOVERED_SPOILS, region)
-			if(spoils_tax > 0)
-				record_featured_stat(FEATURED_STATS_TAX_PAYERS, lead, spoils_tax)
-				record_round_statistic(STATS_TAXES_COLLECTED, spoils_tax)
-			announce_to_bearer("You seize the brigands' hoard of [spoils] mammon. The Crown takes [spoils_tax] as Recovered Spoils. You keep [spoils - spoils_tax] mammon.")
-		else
-			SStreasury.mint(SStreasury.discretionary_fund, spoils, "Recovered Spoils (unbanked holder, [region])", null, LEDGER_CROWN_REV_SPOILS)
-			announce_to_bearer("You have no bank account. The brigands' hoard of [spoils] mammon went to the Treasury.")
+		pay_spoils(spoils, lead)
 		GLOB.azure_round_stats[STATS_BANDITRY_HOARD_OUTSTANDING] = SSeconomy.total_banditry_hoard()
 	var/obj/item/quest_writ/S = quest_scroll
 	if(S && !QDELETED(S))
 		qdel(S)
+
+/datum/quest/kill/blockade_defense/proc/pay_spoils(spoils, mob/living/lead)
+	var/list/shares = fellowship_shares(spoils, lead)
+	var/paid_out = 0
+	for(var/mob/living/payee as anything in shares)
+		if(!SStreasury.has_account(payee))
+			continue
+		var/share = shares[payee]
+		var/spoils_tax = pay_spoils_share(payee, share)
+		paid_out += share
+		if(fellowship_split_payout)
+			to_chat(payee, span_notice("You seize your share of the brigands' hoard, [format_mammon(share)] mammon. The Crown takes [format_mammon(spoils_tax)] as Recovered Spoils. You keep [format_mammon(share - spoils_tax)] mammon."))
+		else
+			announce_to_bearer("You seize the brigands' hoard of [format_mammon(share)] mammon. The Crown takes [format_mammon(spoils_tax)] as Recovered Spoils. You keep [format_mammon(share - spoils_tax)] mammon.")
+	var/leftover = spoils - paid_out
+	if(leftover <= 0)
+		return
+	var/mob/living/sink = fellowship_leftover_sink(shares, lead)
+	if(sink && SStreasury.has_account(sink))
+		var/leftover_tax = pay_spoils_share(sink, leftover)
+		to_chat(sink, span_notice("[format_mammon(leftover)]m of the hoard belonged to fellows without an account. It has been deposited into yours. Tax: [format_mammon(leftover_tax)]m."))
+		return
+	SStreasury.mint(SStreasury.discretionary_fund, leftover, "Recovered Spoils (unbanked holder, [region])", null, LEDGER_CROWN_REV_SPOILS)
+	announce_to_bearer("You have no bank account. The brigands' hoard of [format_mammon(leftover)] mammon went to the Treasury.")
+
+/datum/quest/kill/blockade_defense/proc/pay_spoils_share(mob/living/payee, amount)
+	var/datum/fund/spoils_account = SStreasury.get_account(payee)
+	SStreasury.mint(spoils_account, amount, "Recovered Spoils ([region])", null, LEDGER_CITIZEN_CONTRACTS)
+	. = SStreasury.apply_tax(spoils_account, amount, TAX_CATEGORY_RECOVERED_SPOILS, region)
+	if(. > 0)
+		record_featured_stat(FEATURED_STATS_TAX_PAYERS, payee, .)
+		record_round_statistic(STATS_TAXES_COLLECTED, .)
 
 // The on-request Hoard Recovery: a writ raised at the Grand Contract Ledger (by a
 // Fellowship's own pledge, or commissioned by the Steward) once a region's banditry hoard

@@ -676,7 +676,7 @@
 	return FALSE
 
 /datum/quest/kill/notorious_bounty/proc/warn_outside(mob/living/M, distance, direction, time_left)
-	to_chat(M, span_danger("You are too far away from the center of the fight, which is [distance] tiles [direction] away. You have [max(time_left, 0) / (1 SECONDS)] seconds left before you count as having fled."))
+	to_chat(M, span_danger("You are too far away from the center of the fight, which is [distance] tiles [direction] away. You have [max(time_left, 0) / (1 SECONDS)] seconds left before you count as having fled. [NOTORIOUS_BOUNTY_FLEE_REFILL_LINE]"))
 
 /datum/quest/kill/notorious_bounty/proc/outlaw_fled(datum/component/notorious_combatant/combatant)
 	var/mob/living/outlaw = combatant.parent
