@@ -7,7 +7,7 @@
 //	where you would want the updater procs below to run
 
 //	This also works with decimals.
-#define SAVEFILE_VERSION_MAX	36
+#define SAVEFILE_VERSION_MAX	37
 
 /*
 SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Carn
@@ -51,6 +51,8 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	if(current_version < 31) // RAISE THIS TO SAVEFILE_VERSION_MAX (and make sure to add +1 to the version) EVERY TIME YOU ADD SERVER-CHANGING KEYBINDS LIKE CHANGING HOW SAY WORKS!!
 		force_reset_keybindings_direct()
 		addtimer(CALLBACK(src, PROC_REF(force_reset_keybindings_direct)), 30)
+	if(current_version < 37 && islist(key_bindings) && !key_bindings["F10"]) // Add the AntagOOC default without resetting custom keybinds
+		key_bindings["F10"] = list("AntagOOC")
 
 /datum/preferences/proc/update_character(current_version, savefile/S)
 	if(current_version < 30)
@@ -538,6 +540,8 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	S["clothes_pref"]		>> clothes_pref
 	S["voice_type"]			>> voice_type
 	S["voice_pack"]			>> voice_pack
+	S["estate_region"]		>> estate_region
+	S["political_faction"]	>> political_faction
 	S["nickname"]			>> nickname
 	S["highlight_color"]	>> highlight_color
 	S["taur_type"]			>> taur_type
@@ -581,6 +585,8 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 
 	//Species
 	_load_species(S)
+	race_title = null
+	S["race_title"] >> race_title
 
 	_load_virtue(S)
 	_load_quirk(S)
@@ -620,6 +626,8 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 		char_toggles = legacy_dnr ? CHAR_TOGGLE_DNR : NONE
 
 	S["update_mutant_colors"] >> update_mutant_colors
+	ooze_color_shifting = null
+	S["ooze_color_shifting"] >> ooze_color_shifting
 
 	S["headshot_link"]						>> headshot_link
 	S["headshot_artist_credit"]				>> headshot_artist_credit
@@ -643,6 +651,9 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	S["ooc_extra"]				>> ooc_extra
 	S["rumour"]					>> rumour
 	S["noble_gossip"]			>> noble_gossip
+	S["secrets"]				>> secrets
+	if(!islist(secrets))
+		secrets = list()
 	S["averse_chosen_faction"]	>> averse_chosen_faction
 	S["charflaw_choices"]		>> charflaw_choices
 	S["song_artist"]			>> song_artist
@@ -698,6 +709,7 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	gender = sanitize_gender(gender)
 
 	// names
+	race_title = sanitize_inlist_no_pick(race_title, pref_species.race_titles, null)
 	real_name = reject_bad_name(real_name)
 	if(!real_name)
 		real_name = random_unique_name(gender)
@@ -744,6 +756,9 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	clothes_pref	= sanitize_inlist(clothes_pref, GLOB.clothespref_list, CLOTHES_M)
 	voice_type		= sanitize_inlist(voice_type, GLOB.voice_types_list, VOICE_TYPE_MASC)
 	voice_pack		= sanitize_inlist(voice_pack, GLOB.voice_packs_list, VOICE_PACK_DEFAULT)
+	if(!estate_choice_name(estate_region))
+		estate_region	= TRADE_REGION_KINGSFIELD
+	political_faction	= sanitize_inlist(political_faction, GLOB.political_factions, POLITICAL_FACTION_NEUTRAL)
 	race_bonus		= sanitize_inlist_no_pick(race_bonus, pref_species.custom_selection, initial(race_bonus))
 	examine_theme	= sanitize_inlist_no_pick(examine_theme, GLOB.tgui_themes, initial(examine_theme))
 	taur_type		= sanitize_inlist_no_pick(taur_type, pref_species.get_taur_list(), null)
@@ -764,12 +779,13 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	song_title		= sanitize_text(song_title, initial(song_title))
 	rumour			= sanitize_text(rumour, initial(rumour))
 	noble_gossip	= sanitize_text(noble_gossip, initial(noble_gossip))
-	joblessrole		= sanitize_text(joblessrole, initial(joblessrole))
+	joblessrole		= sanitize_inlist(joblessrole, list(RETURNTOLOBBY, BERANDOMJOB), initial(joblessrole))
 	preset_bounty_crime = sanitize_text(preset_bounty_crime, initial(preset_bounty_crime))
 
 	// complex/other stuff
 	preset_bounty_enabled = sanitize_bool(preset_bounty_enabled, initial(preset_bounty_enabled))
 	update_mutant_colors = sanitize_bool(update_mutant_colors, initial(update_mutant_colors))
+	ooze_color_shifting = sanitize_bool(ooze_color_shifting, initial(ooze_color_shifting))
 
 	body_markings = SANITIZE_LIST(body_markings)
 	validate_body_markings()
@@ -858,6 +874,7 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	WRITE_FILE(S["gender"]				, gender)
 	WRITE_FILE(S["domhand"]				, domhand)
 	WRITE_FILE(S["age"]					, age)
+	WRITE_FILE(S["ooze_color_shifting"]	, ooze_color_shifting)
 	WRITE_FILE(S["vampire_skin"]		, vampire_skin)
 	WRITE_FILE(S["vampire_hair"]		, vampire_hair)
 	WRITE_FILE(S["vampire_eyes"]		, vampire_eyes)
@@ -935,19 +952,23 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	WRITE_FILE(S["preset_bounty_severity_b_key"] , preset_bounty_severity_b_key)
 	WRITE_FILE(S["preset_bounty_severity_v_key"] , preset_bounty_severity_v_key)
 	WRITE_FILE(S["preset_bounty_crime"] , preset_bounty_crime)
-	WRITE_FILE(S["flavortext"] , html_decode(flavortext))
+	WRITE_FILE(S["flavortext"] , UNLINT(html_decode(flavortext)))
+	WRITE_FILE(S["race_title"] , race_title)
 	WRITE_FILE(S["pen_name"] , pen_name)
-	WRITE_FILE(S["ooc_notes"] , html_decode(ooc_notes))
+	WRITE_FILE(S["ooc_notes"] , UNLINT(html_decode(ooc_notes)))
 	WRITE_FILE(S["ooc_extra"] ,	ooc_extra)
-	WRITE_FILE(S["rumour"] , html_decode(rumour))
-	WRITE_FILE(S["noble_gossip"] , html_decode(noble_gossip))
-	WRITE_FILE(S["averse_chosen_faction"] , html_decode(averse_chosen_faction))
+	WRITE_FILE(S["rumour"] , UNLINT(html_decode(rumour)))
+	WRITE_FILE(S["noble_gossip"] , UNLINT(html_decode(noble_gossip)))
+	WRITE_FILE(S["secrets"] , secrets)
+	WRITE_FILE(S["averse_chosen_faction"] , UNLINT(html_decode(averse_chosen_faction)))
 	WRITE_FILE(S["charflaw_choices"], charflaw_choices)
 	WRITE_FILE(S["song_artist"] , song_artist)
 	WRITE_FILE(S["song_title"] , song_title)
 	WRITE_FILE(S["examine_theme"] , examine_theme)
 	WRITE_FILE(S["voice_type"] , voice_type)
 	WRITE_FILE(S["voice_pack"] , voice_pack)
+	WRITE_FILE(S["estate_region"] , estate_region)
+	WRITE_FILE(S["political_faction"] , political_faction)
 	WRITE_FILE(S["pronouns"] , pronouns)
 	WRITE_FILE(S["titles_pref"] , titles_pref)
 	WRITE_FILE(S["clothes_pref"] , clothes_pref)
@@ -963,9 +984,9 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	WRITE_FILE(S["combat_music"], combat_music.type)
 	WRITE_FILE(S["body_size"] , features["body_size"])
 	WRITE_FILE(S["body_build"] , features["body_build"])
-	WRITE_FILE(S["nsfwflavortext"] , html_decode(nsfwflavortext))
+	WRITE_FILE(S["nsfwflavortext"] , UNLINT(html_decode(nsfwflavortext)))
 	WRITE_FILE(S["show_nsfw_clothed"], show_nsfw_clothed)
-	WRITE_FILE(S["erpprefs"] , html_decode(erpprefs))
+	WRITE_FILE(S["erpprefs"] , UNLINT(html_decode(erpprefs)))
 	WRITE_FILE(S["img_gallery"] , img_gallery)
 	WRITE_FILE(S["nsfw_img_gallery"] , nsfw_img_gallery)
 	WRITE_FILE(S["ooc_extra_img"], ooc_extra_img)

@@ -236,7 +236,7 @@
 	attacker.remove_status_effect(/datum/status_effect/debuff/exposed)
 	attacker.apply_status_effect(/datum/status_effect/debuff/exposed, 5 SECONDS)
 	attacker.apply_status_effect(/datum/status_effect/debuff/clickcd, 3 SECONDS)
-	attacker.Slowdown(3)
+	attacker.apply_slowdown(5 SECONDS)
 	var/datum/status_effect/buff/arcyne_momentum/momentum = attacker.has_status_effect(/datum/status_effect/buff/arcyne_momentum)
 	if(momentum && momentum.stacks > 0)
 		momentum.consume_all_stacks()
@@ -314,8 +314,8 @@
 
 /mob/living/proc/check_projectile_wounding(obj/projectile/P, def_zone)
 	var/mob/living/shooter = P.firer
-	var/part_mult = (istype(shooter) && shooter.is_monster_hunting(src)) ? MONSTER_HUNTER_RANGED_PART_MULT : 1
-	return simple_woundcritroll(P.woundclass, P.damage * P.antibeast_factor, null, def_zone, crit_message = TRUE, ranged = TRUE, penfactor = P.armor_penetration, part_mult = part_mult)
+	var/part_mult = (istype(shooter) && shooter.is_monster_hunting(src)) ? MONSTER_HUNTER_PART_DAMAGE_MULT : 1
+	return simple_woundcritroll(P.woundclass, P.damage * P.antibeast_factor, null, def_zone, crit_message = TRUE, penfactor = P.armor_penetration, part_mult = part_mult)
 
 /mob/living/proc/check_projectile_embed(obj/projectile/P, def_zone)
 	// Disable embeds on simples, allowing it to override on complex.
@@ -336,7 +336,7 @@
 		var/zone = throwingdatum?.target_zone || ran_zone(BODY_ZONE_CHEST, 65)
 		SEND_SIGNAL(I, COMSIG_MOVABLE_IMPACT_ZONE, src, zone)
 		if(SEND_SIGNAL(src, COMSIG_LIVING_IMPACT_ZONE, I, zone) & COMPONENT_CANCEL_THROW)
-			return FALSE
+			return TRUE
 		if(!blocked)
 			var/armor = run_armor_check(zone, damage_flag, "", "", armor_penetration = I.armor_penetration, damage = I.throwforce, used_weapon = I)
 			next_attack_msg.Cut()
@@ -358,7 +358,7 @@
 						affecting.bodypart_attacked_by(I.thrown_bclass, I.throwforce, throwee, affecting.body_zone, crit_message = TRUE, weapon = I)
 					I.do_special_attack_effect(I.thrownby, affecting, null, src, zone, thrown = TRUE)
 				else
-					simple_woundcritroll(I.thrown_bclass, I.throwforce, null, zone, crit_message = TRUE, ranged = TRUE, penfactor = I.armor_penetration)
+					simple_woundcritroll(I.thrown_bclass, I.throwforce, null, zone, crit_message = TRUE, penfactor = I.armor_penetration)
 					if(((throwingdatum ? throwingdatum.speed : I.throw_speed) >= EMBED_THROWSPEED_THRESHOLD) || I.embedding.embedded_ignore_throwspeed_threshold)
 						if(can_embed(I) && prob(I.embedding.embed_chance) && HAS_TRAIT(src, TRAIT_SIMPLE_WOUNDS) && !HAS_TRAIT(src, TRAIT_PIERCEIMMUNE))
 							simple_add_embedded_object(I, silent = FALSE, crit_message = TRUE)
@@ -416,14 +416,13 @@
 //proc to upgrade a simple pull into a more aggressive grab.
 /mob/living/proc/grippedby(mob/living/carbon/user, instant = FALSE)
 	var/clickcd = CLICK_CD_MELEE
-	if(mind && src != user)
+	if(src != user && !isanimal(src))
 		clickcd = CLICK_CD_WRESTLING
 	user.changeNext_move(clickcd)
 	var/skill_diff = 0
 	var/combat_modifier = 1
-	if(user.mind)
-		skill_diff += (user.get_skill_level(/datum/skill/combat/wrestling)) //NPCs don't use this
-	if(mind)
+	skill_diff += (user.get_skill_level(/datum/skill/combat/wrestling))
+	if(!isanimal(src))
 		skill_diff -= (get_skill_level(/datum/skill/combat/wrestling))
 
 	if(user == src)
@@ -467,7 +466,7 @@
 			to_chat(user, span_warning("I struggle with [src]!"))
 		playsound(src.loc, 'sound/foley/struggle.ogg', 100, FALSE, -1)
 		user.Immobilize(2 SECONDS)
-		user.changeNext_move((mind ? CLICK_CD_WRESTLING : CLICK_CD_MELEE))
+		user.changeNext_move(isanimal(src) ? CLICK_CD_MELEE : CLICK_CD_WRESTLING)
 		src.Immobilize(1 SECONDS)
 		src.changeNext_move(CLICK_CD_GRAB_RESIST)
 		if(user.badluck(5))
@@ -557,7 +556,8 @@
 	if(M.swinging)
 		return
 	M.swinging = TRUE
-	M.face_atom(src)
+	if(!M.cleaving)
+		M.face_atom(src)
 	if(M.melee_damage_upper == 0)
 		visible_message(span_notice("\The [M] [pick(M.a_intent.attack_verb)] [src]."), \
 						span_notice("\The [M] [pick(M.a_intent.attack_verb)] me!"), null, COMBAT_MESSAGE_RANGE)
@@ -569,18 +569,21 @@
 		to_chat(M, span_warning("Ah, Lux... I calm down considerably, but my hunger only increases."))
 		M.remove_status_effect(/datum/status_effect/debuff/deadite_grace)
 
-	M.do_attack_animation(src, visual_effect_icon = M.a_intent.animname)
-	playsound(get_turf(M), pick(M.attack_sound), 100, FALSE)
+	if(!M.cleaving)
+		M.do_attack_animation(src, visual_effect_icon = M.a_intent.animname)
+		playsound(get_turf(M), pick(M.attack_sound), 100, FALSE)
+		M.a_intent.cleave?.show_cleave_visuals(M, get_turf(src))
 
 	var/cached_intent = M.used_intent
 	if(cached_intent)
-		sleep(M.used_intent.swingdelay)
+		if(!M.cleaving)
+			sleep(M.used_intent.swingdelay)
 		M.swinging = FALSE
 		if(M.a_intent != cached_intent)
 			return FALSE
 		if(QDELETED(src) || QDELETED(M))
 			return FALSE
-		if(!M.CanReach(src)) // Possible performance hit.
+		if(!M.cleaving && !M.CanReach(src)) // Possible performance hit.
 			return FALSE
 		if(M.incapacitated())
 			return FALSE
@@ -597,7 +600,10 @@
 		if(M.attack_sound)
 			playsound(loc, M.a_intent.hitsound, 100, FALSE)
 
-		log_combat(M, src, "attacked", zone=M.zone_selected)
+		log_combat(M, src, M.cleaving ? "cleaved" : "attacked", zone=M.zone_selected)
+
+		if(!M.cleaving)
+			M.execute_cleave(src)
 
 	return TRUE
 

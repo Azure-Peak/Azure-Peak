@@ -1,4 +1,5 @@
 /mob/living/carbon/human/species/human/northern/conjured_champion
+	npc_tactics = NPC_TACTICS_ELITE
 	ai_controller = /datum/ai_controller/human_npc/melee
 	d_intent = INTENT_PARRY
 	faction = list(FACTION_NEUTRAL)
@@ -22,6 +23,8 @@
 	equipOutfit(outfit)
 	for(var/obj/item/equipped_item in get_equipped_items() + held_items)
 		equipped_item.AddComponent(/datum/component/item_on_drop/dust)
+		if(istype(equipped_item, /obj/item/rogueweapon) || istype(equipped_item, /obj/item/gun))
+			ADD_TRAIT(equipped_item, TRAIT_NODROP, TRAIT_GENERIC)
 	for(var/obj/item/held_item in held_items)
 		ADD_TRAIT(held_item, TRAIT_NODROP, TRAIT_GENERIC)
 
@@ -105,8 +108,6 @@
 	random_hair_NPC()
 	random_eye_color_NPC()
 	correct_features_NPC()
-	update_hair()
-	update_body()
 	regenerate_icons()
 
 /datum/outfit/job/roguetown/conjured_champion/proc/champion_tier(mob/living/carbon/human/H)

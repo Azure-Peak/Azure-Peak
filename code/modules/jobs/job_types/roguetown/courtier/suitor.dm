@@ -15,7 +15,7 @@
 
 	display_order = JDO_SUITOR
 	give_bank_account = 40
-	noble_income = 20
+	noble_rank = NOBLE_RANK_GENTRY
 	min_pq = 5
 	max_pq = null
 	round_contrib_points = 3
@@ -102,6 +102,11 @@
 		STATKEY_PER = 2,
 		STATKEY_LCK = 1
 	)
+	subclass_stashed_items = list(
+		"Wax Putty I" = /obj/item/waxputty,
+		"Wax Putty II" = /obj/item/waxputty,
+		"Wax Putty III" = /obj/item/waxputty,
+	)
 	subclass_skills = list(
 		/datum/skill/combat/knives = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/combat/wrestling = SKILL_LEVEL_NOVICE,
@@ -167,6 +172,9 @@
 		/datum/skill/misc/reading = SKILL_LEVEL_EXPERT,
 		/datum/skill/misc/riding = SKILL_LEVEL_JOURNEYMAN,
 	)
+	subclass_choices = list(
+		/datum/class_choice/gallant_weapon,
+	)
 
 /datum/outfit/job/roguetown/suitor/gallant/pre_equip(mob/living/carbon/human/H)
 	..()
@@ -184,7 +192,7 @@
 	neck = /obj/item/clothing/neck/roguetown/ornateamulet/noble
 	id = /obj/item/clothing/ring/signet
 	backpack_contents = list(
-		/obj/item/storage/belt/rogue/pouch/coins/mid = 1, 
+		/obj/item/storage/belt/rogue/pouch/coins/mid = 1,
 		/obj/item/roguekey/manor = 1,
 		/obj/item/flashlight/flare/torch/lantern = 1)
 	/*if(H.mind)
@@ -192,19 +200,16 @@
 		H.mind.add_antag_datum(new_antag)*/
 	if(H.mind)
 		SStreasury.grant_savings(ECONOMIC_RICH, H)
-	var/weapons = list( // All decorated/gilded weapons, rich pompous ass that you are trying to pretend to be.
-	"Sabre",
-	"Rapier",
-	"Arming Sword"
+
+/datum/class_choice/gallant_weapon
+	name = "Weapon"
+	desc = "ARMS TO INVITE ENVY"
+	slot = "r_hand"
+	options = list( // All decorated/gilded weapons, rich pompous ass that you are trying to pretend to be.
+		"Sabre" = /obj/item/rogueweapon/sword/sabre/dec,
+		"Decorated Rapier" = /obj/item/rogueweapon/sword/rapier/dec,
+		"Decorated Arming Sword" = /obj/item/rogueweapon/sword/decorated,
 	)
-	var/weapon_choice = input(H, "Choose your weapon.", "ARMS TO INVITE ENVY") as anything in weapons
-	switch(weapon_choice)
-		if("Sabre")
-			H.put_in_hands(new /obj/item/rogueweapon/sword/sabre/dec)
-		if("Rapier")
-			H.put_in_hands(new /obj/item/rogueweapon/sword/rapier/dec)
-		if("Arming Sword")
-			H.put_in_hands(new /obj/item/rogueweapon/sword/decorated)
 
 
 /obj/item/clothing/head/roguetown/roguehood/shalal/hijab/gallant

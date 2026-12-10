@@ -1,5 +1,6 @@
 /datum/npc_body/orc
 	species = /datum/species/orc
+	voice = /datum/npc_voice/goblinoid
 	randomise_character = FALSE
 	random_hair = FALSE
 	random_eyes = FALSE

@@ -50,6 +50,7 @@
 #define MOB_SIZE_SMALL 1
 #define MOB_SIZE_HUMAN 2
 #define MOB_SIZE_LARGE 3
+#define MOB_SIZE_MASSIVE 4
 
 //Ventcrawling defines
 #define VENTCRAWLER_NONE	0
@@ -250,8 +251,6 @@
 #define GALOSHES_DONT_HELP		(1<<2)
 #define SLIDE_ICE				(1<<3)
 #define SLIP_WHEN_CRAWLING		(1<<4) //clown planet ruin
-
-#define MAX_CHICKENS 50
 
 ///Flags used by the flags parameter of electrocute act.
 

@@ -39,6 +39,7 @@
 /datum/action/cooldown/spell/malum/reconstruction
 	name = "Reconstruction"
 	desc = "Restore integrity of any structure."
+	mechanics_desc = "Repairs a structure or mineral wall for 50 × caster Holy-skill level integrity, capped at its maximum; broken mineral doors/windows are also restored to their intact state. Repair channels for 150 deciseconds ÷ skill level (15 ÷ skill seconds). It has no additional scaling."
 	button_icon_state = "restoration"
 	sound = 'sound/magic/timestop.ogg'
 	glow_intensity = GLOW_INTENSITY_LOW
@@ -148,6 +149,7 @@
 	name = "Vigorous Exchange"
 	desc = "Restores the target's Energy, twice as effective on someone else."
 	fluff_desc = "Behind every great work is a hard-working master, diligent and patient yet not immune from intricacies of lyfe. Even Malum has once fallen to such after losing His hammer, exhausted and weak he was nursed back to health by Pestra so that even he may continue on. Now Their shared gift fuels the forges of Psydonia for no great work shall go unfinished so long as They maintain vigil."
+	mechanics_desc = "With caster Holy-skill level n, self-casting restores 100 × n energy. Casting on another living target (only if the caster currently has over 200 energy) costs the caster 200 × n energy and restores 400 × n to the target. No other scaling or cap is applied."
 	button_icon_state = "vigorousexchange"
 	sound = 'sound/magic/undivided_recuperation.ogg'
 	glow_intensity = GLOW_INTENSITY_LOW
@@ -203,6 +205,7 @@
 	expose_caster_on_deflect = FALSE
 	desc = "Heave a conjured maul overhead, then bring it crashing down on the ground before you, leaving any struck stumbling.\n\n\
 	Deals 50 brute damage and applies Immobilizes to everything in the smash. Against structures does triple damage."
+	mechanics_desc = "Strikes the 3×3 area in front of the caster after the telegraph, dealing 50 brute damage to mobs and 150 to structures and immobilizing hits for 2 seconds. It has no Holy-skill scaling."
 	background_icon = 'icons/mob/actions/malummiracles.dmi'
 	button_icon = 'icons/mob/actions/malummiracles.dmi'
 	button_icon_state = "hammerfall"
@@ -313,6 +316,7 @@
 /datum/action/cooldown/spell/malum/heatmetal
 	name = "Heat Metal"
 	desc= "Damages Armor, forces target to drop a metallic weapon, heats up an ingot in tongs or smelts a single item."
+	mechanics_desc = "The selected target limb/slot determines the metallic item affected. An eligible held metal item is dropped and deals 10 burn damage to the corresponding hand; eligible worn metal gear deals 20 burn damage to each covered bodypart (the chest portion is halved in one armor-only case). Tongs heat their ingot for 10 seconds, and a smeltable item is replaced by its smelt result. No Holy-skill scaling is coded."
 	button_icon_state = "heatmetal"
 	sound = 'sound/items/bsmithfail.ogg'
 	glow_intensity = GLOW_INTENSITY_LOW
@@ -493,6 +497,7 @@
 	desc = "Channel an immense surge of arcyne energy to erect a 5x5 fortress of arrow wards around yourself. \
 	Each wall segment blocks incoming projectiles from the outside while allowing you and allies to shoot out freely. \
 	The fortress lasts until its cooldown expires or until the walls are destroyed."
+	mechanics_desc = "Creates arrow wards on up to the 16 open perimeter tiles of a 5×5 square (range 2 from the caster); each has 200 integrity and lasts 90 seconds. Blocked perimeter tiles are skipped. No Holy-skill scaling is coded."
 	button_icon_state = "fortress"
 	sound = 'sound/magic/whiteflame.ogg'
 	glow_intensity = GLOW_INTENSITY_VERY_HIGH

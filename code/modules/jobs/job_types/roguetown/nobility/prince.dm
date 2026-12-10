@@ -16,10 +16,11 @@
 
 	display_order = JDO_PRINCE
 	give_bank_account = TRUE
-	noble_income = 20
+	noble_rank = NOBLE_RANK_ROYAL
 	min_pq = 1
 	max_pq = null
 	round_contrib_points = 3
+	quest_claim_barred = TRUE
 	cmode_music = 'sound/music/combat_noble.ogg'
 	job_traits = list(TRAIT_NOBLE)
 	job_subclasses = list(
@@ -99,7 +100,7 @@
 	"Rapier",
 	"Arming Sword"
 	)
-	var/weapon_choice = input(H, "Choose your weapon.", "ARMS TO INVITE ENVY") as anything in weapons
+	var/weapon_choice = tgui_input_list(H, "Choose your weapon.", "ARMS TO INVITE ENVY", weapons)
 	switch(weapon_choice)
 		if("Sabre")
 			H.put_in_hands(new /obj/item/rogueweapon/sword/sabre/dec)
@@ -289,6 +290,10 @@
 	STATKEY_WIL = 1,
 	STATKEY_LCK = 1,
 	)
+	subclass_stashed_items = list(
+		"Wax Putty I" = /obj/item/waxputty,
+		"Wax Putty II" = /obj/item/waxputty,
+	)
 	subclass_skills = list(
 		/datum/skill/misc/sneaking = SKILL_LEVEL_MASTER,
 		/datum/skill/misc/climbing = SKILL_LEVEL_EXPERT,
@@ -349,7 +354,7 @@
 		var/list/folksnearby = list()
 		for(var/mob/living/carbon/human/newchampionpotential in (view(1)))
 			folksnearby += newchampionpotential
-		var/target = input(src, "Choose a champion") as null|anything in folksnearby
+		var/target = tgui_input_list(src, "Choose a champion", "make your choice", null|folksnearby)
 		if(istype(target, /mob/living/carbon))
 			var/mob/living/carbon/guy = target
 			if(!guy)
@@ -379,7 +384,7 @@
 		for(var/mob/living/carbon/human/championremoval in (view(1)))
 			if(championremoval == src.mind.champion)
 				folksnearby += championremoval
-		var/mob/living/target = input(src, "Choose a champion") as null|anything in folksnearby
+		var/mob/living/target = tgui_input_list(src, "Choose a champion", "make your choice", null|folksnearby)
 		if(!target)
 			return
 

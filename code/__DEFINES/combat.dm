@@ -320,6 +320,9 @@ GLOBAL_LIST_INIT(ranged_draw_curve, list(1, 0.79, 0.58, 0.33, 0.17, 0.08, 0))
 #define SHOVE_KNOCKDOWN_HUMAN 30
 #define SHOVE_KNOCKDOWN_TABLE 30
 #define SHOVE_KNOCKDOWN_COLLATERAL 10
+#define KICK_STUN_ANIMAL (3 SECONDS)
+#define KICK_STUN_ANIMAL_COLLATERAL (2 SECONDS)
+#define KICK_STUN_MAX_SIZE MOB_SIZE_HUMAN
 #define SHOVE_CHAIN_PARALYZE 40
 
 //Shove slowdown
@@ -478,8 +481,7 @@ GLOBAL_LIST_INIT(shove_disarming_types, typecacheof(list(
 
 /// TRAIT_MONSTER_HUNTER modifiers. Meant for HUNTER TOWNERS. To make them good at their job. Only vs simple animals (including cliented one).
 #define MONSTER_HUNTER_ACCURACY_BONUS 20
-#define MONSTER_HUNTER_PART_DAMAGE_MULT 1.5 // Melee multiplier should be as strong as the ranged counterpart
-#define MONSTER_HUNTER_RANGED_PART_MULT (1 / RANGED_PART_CONTRIBUTION) // Monster Hunter basically exactly cancels out the 0.66x part damage modifier. On top of anti-beast + precision bonus, this should makes them effective at killing simples and weakening them.
+#define MONSTER_HUNTER_PART_DAMAGE_MULT 1.5
 
 #define PROJ_PARRY_TIMER	0.65 SECONDS	//The time after an attack (swinging in the air counts) when a thrown item would be deflected at a higher chance.
 
@@ -620,7 +622,7 @@ Medical defines
 	Melee Accuracy Defines. See resolve_aimed_zone() and melee_accuracy_check().
 */
 #define ACC_MAJOR_ZONE_BONUS 10			//Aiming at a major limb rather than one of its precise subzones.
-#define ACC_FACE_SUBZONE_PENALTY 24		//Aiming at a face subzone on a player.
+#define ACC_FACE_SUBZONE_PENALTY 24		//Aiming at a face subzone.
 #define ACC_PER_BONUS_PER_POINT 8		//Accuracy gained per PER above 10.
 #define ACC_PER_BONUS_CAP 40			//Ceiling on the PER bonus. Reached at PER 15.
 #define ACC_PER_PENALTY_PER_POINT 10	//Accuracy lost per PER below 10. Deliberately harsher than the bonus.
@@ -642,3 +644,9 @@ Medical defines
 
 // How long we can't use stealth & other misc. things for
 #define IN_COMBAT_DELAY 10 SECONDS
+
+/* ENVENOMED DEFINES */
+#define ENVENOMED_DURATION 8 SECONDS
+#define ENVENOMED_SLOWDOWN SLOWDOWN_SEVERITY_LIGHT
+#define ENVENOMED_ENERGY_DRAIN 2 // Its very very tiny on purpose
+#define ENVENOMED_STAT_PENALTY -1

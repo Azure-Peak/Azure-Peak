@@ -3,6 +3,7 @@
 /datum/npc_archetype/orc
 	abstract_type = /datum/npc_archetype/orc
 	stat_modifiers = list("intelligence" = -2, "strength" = 1)
+	tactics = NPC_TACTICS_BASIC
 	job = "Savage Orc"
 	category = FACTION_ORCS
 	faction_tag = "orcs"
@@ -83,6 +84,7 @@
 
 // Heavily armored orc with complete iron protection, heavy armor, and a two hander. Is able to do special attacks.
 /datum/npc_archetype/orc/warlord
+	tactics = NPC_TACTICS_TRAINED
 	name = "Orc Warlord"
 	threat_point = THREAT_DEADLY
 	statpack = /datum/npc_statpack/heavy/t3
@@ -120,6 +122,8 @@
 /datum/npc_loadout/kit/orc_flavor
 	shirt = /obj/item/clothing/suit/roguetown/shirt/undershirt/vagrant
 	shoes = /obj/item/clothing/shoes/roguetown/gladiator
+	mask = /obj/item/clothing/mask/rogue/skullmask
+	gloves = /obj/item/clothing/gloves/roguetown/fingerless_leather
 
 /datum/npc_loadout/kit/orc_flavor/archer
 	clear_slots = list("head", "mask", "neck")
@@ -146,6 +150,8 @@
 	)
 	pants = /obj/item/clothing/under/roguetown/loincloth
 	shoes = /obj/item/clothing/shoes/roguetown/gladiator
+	mask = /obj/item/clothing/mask/rogue/skullmask
+	gloves = /obj/item/clothing/gloves/roguetown/fingerless_leather
 
 /datum/npc_loadout/kit/orc_fur_flavor/marauder
 	beltl = list(

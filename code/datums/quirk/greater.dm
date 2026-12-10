@@ -3,6 +3,25 @@
  * You need to give up your statpack AND take a second vice to get access so they get to be _slightly_ stronger.
 */
 
+/datum/quirk/amorphous_landing
+	name = "Amorphous Landing"
+	desc = "My body yields to impact, spreading into a puddle before slowly reforming."
+	mechdesc = "After landing, you flatten into ooze and are knocked down. Prevents fall damage, but stuns you. The 'Acrobatic' virtue halves this stun time."
+	added_traits = list(TRAIT_AMORPHOUS_LANDING, TRAIT_NOFALLDAMAGE2)
+	allowed_species = list(/datum/species/ooze)
+	greater = TRUE
+	ui_fa_icon = "droplet"
+
+/datum/quirk/amorphous_landing/apply_to_human(mob/living/carbon/human/recipient)
+	. = ..()
+	recipient.AddComponent(/datum/component/amorphous_landing)
+
+/datum/quirk/ambidextrous
+	name = "Ambidextrous"
+	desc = "I can use either hand comfortably!" // I got something to tell you, I am no left handed either!
+	added_traits = list(TRAIT_AMBIDEXTROUS)
+	ui_fa_icon = " fa-hands"
+
 /datum/quirk/noble
 	name = "Unlanded Noble"
 	desc = "By birth or deeds, I've a high place in Astrata's order. My holdings, however, are too small or too far away to grant much benefit beyond a title."
@@ -16,7 +35,7 @@
 	name = "Wyld Metabolism"
 	desc = "Dendor's touch lies heavier upon me than most. I can eat things most would fail to stomach."
 	added_traits = list(TRAIT_WILD_EATER)
-	allowed_species = list(/datum/species/anthromorph, /datum/species/anthromorphsmall, /datum/species/lupian, /datum/species/tabaxi, /datum/species/akula, /datum/species/vulpkanin)
+	allowed_species = list(/datum/species/anthromorph, /datum/species/anthromorphsmall, /datum/species/lupian, /datum/species/tabaxi, /datum/species/akula, /datum/species/vulpkanin, /datum/species/elf/wood)
 	greater = TRUE
 	ui_fa_icon = "drumstick-bite"
 
@@ -64,3 +83,13 @@
 	var/datum/language/langpath = choices[tgui_input_list(recipient, "Which language do you study?", "LINGUISTIC BOON", choices)]
 	if(langpath && ispath(langpath, /datum/language))
 		holder.grant_language(langpath)
+
+
+/datum/quirk/webspinner
+	name = "Webspinner"
+	desc = "Through research or natural gifts, I know how to spin two pieces of silk into a sticky web. I still can't move through them gracefully."
+	added_traits = list(TRAIT_WEBSPINNER)
+	// anthro/moth/demihumen/drow (drider)/revenants bc they could reasonably be buggy/taurs, aasimar bc gods are weird, ooze because yucky goop
+	allowed_species = list(/datum/species/anthromorph, /datum/species/anthromorphsmall, /datum/species/elf/dark, /datum/species/demihuman, /datum/species/moth, /datum/species/aasimar, /datum/species/dullahan, /datum/species/ooze)
+	greater = TRUE
+	ui_fa_icon = "bugs"

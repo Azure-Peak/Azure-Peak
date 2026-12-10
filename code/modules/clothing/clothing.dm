@@ -253,6 +253,7 @@
 					body_parts_covered &= ~LEG_RIGHT
 				var/obj/item/Sr = new salvage_result(get_turf(src))
 				Sr.color = color
+				Sr.add_seals(get_seals())
 				user.put_in_hands(Sr)
 			else
 				user.visible_message(span_warning("[user] tries and fails to tear [src]."), span_warning("You try and fail to tear [src]."))
@@ -279,6 +280,7 @@
 					body_parts_covered &= ~LEG_LEFT
 				var/obj/item/Sr = new salvage_result(get_turf(src))
 				Sr.color = color
+				Sr.add_seals(get_seals())
 				user.put_in_hands(Sr)
 			else
 				user.visible_message(span_warning("[user] tries and fails to tear [src]."), span_warning("You try and fail to tear [src]."))
@@ -598,7 +600,6 @@ BLIND		// can't see anything
 		to_chat(usr, span_notice("I adjust the suit back to normal."))
 	if(ishuman(usr))
 		var/mob/living/carbon/human/H = usr
-		H.update_inv_w_uniform()
 		H.update_body()
 
 /obj/item/clothing/under/proc/toggle_jumpsuit_adjust()

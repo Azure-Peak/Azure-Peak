@@ -34,9 +34,12 @@ export type QuestScrollData = {
   reward?: number;
   fellowship_size?: number;
   fellowship_extras?: number;
+  fellowship_missing?: number;
   fellowship_split?: BooleanLike;
   fellowship_threat_pct?: number;
   fellowship_reward_pct?: number;
+  proclaimed?: BooleanLike;
+  proclamation_threat_pct?: number;
   levy_rate?: number;
   guild_cut_rate?: number;
   progress_required?: number;
@@ -52,9 +55,11 @@ export type QuestScrollData = {
   blockade_timer_label?: string;
   blockade_timer_seconds?: number;
   blockade_armed?: BooleanLike;
+  blockade_can_call_wave?: BooleanLike;
   armed?: BooleanLike;
   arrival_scan_range?: number;
   blockade_failed?: BooleanLike;
+  blockade_triumph_note?: string;
   hunt_timer_label?: string;
   hunt_timer_seconds?: number;
 };

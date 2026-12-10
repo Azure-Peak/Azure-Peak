@@ -148,6 +148,7 @@ GLOBAL_LIST_INIT(spells, typesof(/obj/effect/proc_holder/spell)) //needed for th
 /obj/effect/proc_holder/spell
 	name = "Spell"
 	desc = ""
+	var/mechanics_desc = ""
 	panel = "Spells"
 	var/sound = null //The sound the spell makes when it is cast
 	anchored = TRUE // Crap like fireball projectiles are proc_holders, this is needed so fireballs don't get blown back into your face via atmos etc.
@@ -788,7 +789,7 @@ GLOBAL_LIST_INIT(spells, typesof(/obj/effect/proc_holder/spell)) //needed for th
 				//Adds a safety check post-input to make sure those targets are actually in range.
 				var/mob/M
 				if(!random_target)
-					M = input(user, "Choose the target for the spell.", "Targeting") as null|mob in sortNames(possible_targets)
+					M = tgui_input_list(user, "Choose the target for the spell.", "Targeting", null|sortNames(possible_targets))
 				else
 					switch(random_target_priority)
 						if(TARGET_RANDOM)
@@ -970,6 +971,10 @@ GLOBAL_LIST_INIT(spells, typesof(/obj/effect/proc_holder/spell)) //needed for th
 	if(length(invocations))
 		s_invocations = invocations.Join(", ")
 
+	var/s_mechanics_html = ""
+	if(mechanics_desc)
+		s_mechanics_html = "<details><summary>Full Description</summary><br>[mechanics_desc]</details>"
+
 	var/html = {"
 		<h2>[name]</h2>
 		[desc ? "<div class='recipe-desc'>[desc]</div>" : ""]
@@ -982,6 +987,7 @@ GLOBAL_LIST_INIT(spells, typesof(/obj/effect/proc_holder/spell)) //needed for th
 			<tr><th>Invocations</th><td>[s_invocations]</td></tr>
 			<tr><th>Invocation Type</th><td>[s_invocation_type]</td></tr>
 		</table>
+		[s_mechanics_html]
 	"}
 	return html
 

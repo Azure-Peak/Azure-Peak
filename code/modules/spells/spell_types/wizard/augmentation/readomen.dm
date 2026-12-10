@@ -35,10 +35,10 @@
 
 	spell_requirements = SPELL_REQUIRES_NO_ANTIMAGIC | SPELL_REQUIRES_HUMAN | SPELL_REQUIRES_SAME_Z
 
-	var/current_mode = 1
-	var/list/modes = list(
-		list("name" = "Read Omen", "tag" = "OMEN", "icon" = "readomen", "invocation" = "Caelum Feri!"),
-		list("name" = "Orb of Wisdom", "tag" = "ORB", "icon" = "readomen", "invocation" = "Feri Fulmine Hostem!"),
+	default_maptext_x = 5
+	modes = list(
+		list("name" = "Read Omen", "tag" = "OMEN", "invocation" = "Miror cur!", "color" = GLOW_COLOR_LIGHTNING), // "I wonder why"
+		list("name" = "Orb of Wisdom", "tag" = "ORB", "invocation" = "Dic mihi cur!", "color" = GLOW_COLOR_LIGHTNING), // "Tell me why"
 	)
 
 	var/list/reign_messages = list(
@@ -60,38 +60,6 @@
 	)
 
 	var/obj/item/rogueweapon/conjured_orb = null
-
-/datum/action/cooldown/spell/readomen/Grant(mob/grant_to)
-	. = ..()
-	apply_mode(current_mode)
-
-/datum/action/cooldown/spell/readomen/proc/apply_mode(index)
-	var/list/mode = modes[index]
-	name = mode["name"]
-	button_icon_state = mode["icon"]
-	invocations = list(mode["invocation"])
-	build_all_button_icons()
-	update_mode_maptext(mode["tag"])
-
-/datum/action/cooldown/spell/readomen/toggle_alt_mode(mob/user)
-	current_mode = (current_mode % length(modes)) + 1
-	apply_mode(current_mode)
-	to_chat(user, span_notice("[name]: [modes[current_mode]["name"]] mode."))
-	return TRUE
-
-/datum/action/cooldown/spell/readomen/proc/update_mode_maptext(tag)
-	for(var/datum/hud/hud as anything in viewers)
-		var/atom/movable/screen/movable/action_button/B = viewers[hud]
-		var/atom/movable/screen/arc_maptext_holder/holder
-		for(var/atom/movable/screen/arc_maptext_holder/existing in B.vis_contents)
-			holder = existing
-			break
-		if(!holder)
-			holder = new(B)
-			B.vis_contents.Add(holder)
-		holder.maptext = MAPTEXT(tag)
-		holder.maptext_x = 5
-		holder.color = GLOW_COLOR_LIGHTNING
 
 /datum/action/cooldown/spell/readomen/cast()
 	. = ..()
@@ -149,26 +117,36 @@
 	lefthand_file = 'icons/mob/inhands/items_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/items_righthand.dmi'
 	possible_item_intents = list(/datum/intent/use)
+	var/answering = FALSE
 
 /obj/item/orbofwisdom/afterattack(atom/target, mob/user, proximity_flag, click_parameters)
 	. = ..()
+	if(src.answering)
+		to_chat(user, span_warning("The orb has already been shaken."))
+		return
+
+	if(!user)
+		return
+
+	src.answering = TRUE
+	visible_message(span_notice("[user] shakes the orb."), span_notice("I shake the orb."))
 
 	var/turf/T = get_turf(src)
-	var/list/florish_message = list("A brilliant question, truelee...", "Hrm... allow me to PONDER this question...", "BAH, to thynk my wisdom is wasted on such a question...", "I SUPPOSE I can contemplate this...", "You know I used to be a GRANDMASTER?", "I miss my wyfe...", "Hrm! Allow me to ponder... WOOOSHH WHHSHWOOOSH, WHOOSSSHH...", "Whatte? MUST I ponder this? Fyne...", "TO THINK my ABILITIES could be used for FAR BETTER THINGS THAN SUCH a SIMPLE QUESTION... alas...", "Yeeees, Yeeeeees. I will answer your question you fool...")
-	var/list/arcyne_wisdom = list("THE ANSWER IS YES.", "Maybe? It is uncertain.", "Yeeeeeeees.", "Absolutely not, now unhand me.", "No.", "I am so tired, ask me later.", "I COULD HAVE BEEN A LYCH AT THIS POINT BUT NO, I HAVE TO ANSWER YOUR FOOLISH QUESTI- sure whatever.", "Perhaps another Magos should ask.", "No, you weerdoe.", "PERHAPS. Perhaps...")
+	var/static/list/florish_message = list("A brilliant question, truelee...", "Hrm... allow me to PONDER this question...", "BAH, to thynk my wisdom is wasted on such a question...", "I SUPPOSE I can contemplate this...", "You know I used to be a GRANDMASTER?", "I miss my wyfe...", "Hrm! Allow me to ponder... WOOOSHH WHHSHWOOOSH, WHOOSSSHH...", "Whatte? MUST I ponder this? Fyne...", "TO THINK my ABILITIES could be used for FAR BETTER THINGS THAN SUCH a SIMPLE QUESTION... alas...", "Yeeees, Yeeeeees. I will answer your question you fool...")
+	var/static/list/arcyne_wisdom = list("THE ANSWER IS YES.", "Maybe? It is uncertain.", "Yeeeeeeees.", "Absolutely not, now unhand me.", "No.", "I am so tired, ask me later.", "I COULD HAVE BEEN A LYCH AT THIS POINT BUT NO, I HAVE TO ANSWER YOUR FOOLISH QUESTI- sure whatever.", "Perhaps another Magos should ask.", "No, you weerdoe.", "PERHAPS. Perhaps...", "Myees.", "Perchance...", "Only if Noc is risen.", "Only if Astrata is risen", "Only if you can see Jove.", "Only if you can see in the dark.", "Only if you have a tail.", "Have you seen a goblin todae?", "Find a book and read the first word of the first paragraph. THIS is your answer.", "You cannot HANDLE the truth.")
 
 	if(!HAS_TRAIT(user, TRAIT_ARCYNE))
-		visible_message(span_warningbig("FOOL, you are no Wyzard, I'm not LEGALLY BOUND to answer to your QUESTIONS, unhand me at this instant."))
+		visible_message(span_say("<span style='color:#72cbff'>[src]</span> screams, \"FOOL, you are no Wyzard! I'm not LEGALLY BOUND to answer to your QUESTIONS, unhand me at this INSTANT!\""))
 		user.dropItemToGround(src)
 		playsound(src, 'sound/combat/hits/onglass/glassbreak (2).ogg', 100)
 		qdel(src)
 		return
 	else
-		visible_message(span_say("[src] bellows \"[pick(florish_message)]\""))
+		visible_message(span_say("<span style='color:#72cbff'>[src]</span> bellows, \"[pick(florish_message)]\""))
 		sleep(rand(1 SECONDS, 5 SECONDS))
-		visible_message(span_say("[src] answers \"[pick(arcyne_wisdom)]\""))
+		visible_message(span_say("<span style='color:#72cbff'>[src]</span> answers, \"[pick(arcyne_wisdom)]\""))
 		sleep(2 SECONDS)
-		visible_message(span_say("[src] says \"NOW, I must AWAY. Other Wyzards need my wisdom.\""))
+		visible_message(span_say("<span style='color:#72cbff'>[src]</span> declares, \"NOW, I must AWAY. Other Wyzards need my wisdom.\""))
 		sleep(1 SECONDS)
 		playsound(src, 'sound/combat/tempo_loss.ogg', 100)
 		visible_message(span_emote("[src] poofs in a puff of smoke."))

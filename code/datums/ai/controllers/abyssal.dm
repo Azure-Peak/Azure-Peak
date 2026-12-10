@@ -93,7 +93,8 @@
 			dreamfiend.blink_to_target(target)
 			controller.set_blackboard_key(BB_BASIC_MOB_CURRENT_TARGET, main_target)
 		else if(main_target == null || main_target.stat != 0)
-			dreamfiend.return_to_abyssor()
+			spawn(0)
+				dreamfiend.return_to_abyssor()
 
 /datum/ai_planning_subtree/blink_if_far
 
@@ -167,7 +168,7 @@
 		target.Move(target_shove_turf, shove_dir)
 		if(get_turf(target) == target_oldturf)
 			if(stander)
-				target_table = has_table_surface(target_shove_turf.contents)
+				target_table = get_table_surface(target_shove_turf.contents)
 				shove_blocked = TRUE
 		else
 			if((stander && target.stamina >= target.max_stamina) || target.IsOffBalanced()) //if you are kicked while fatigued, you are knocked down no matter what
@@ -245,7 +246,8 @@
 			dreamfiend.blink_to_target(target)
 			controller.set_blackboard_key(BB_BASIC_MOB_CURRENT_TARGET, main_target)
 		else if(main_target == null || main_target.stat != 0)
-			dreamfiend.return_to_abyssor()
+			spawn(0)
+				dreamfiend.return_to_abyssor()
 
 /datum/ai_controller/dreamfiend_unbound
 	ai_movement = /datum/ai_movement/hybrid_pathing

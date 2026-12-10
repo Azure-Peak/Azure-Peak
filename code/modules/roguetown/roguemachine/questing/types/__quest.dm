@@ -64,6 +64,7 @@ GLOBAL_LIST_INIT(quest_prototypes, build_quest_prototypes())
 
 	var/obj/item/quest_writ/quest_scroll
 	var/datum/weakref/quest_scroll_ref
+	var/scroll_whispers = TRUE
 	var/list/datum/weakref/tracked_atoms = list()
 	var/datum/weakref/pending_landmark_ref
 	var/materialized = FALSE
@@ -74,11 +75,23 @@ GLOBAL_LIST_INIT(quest_prototypes, build_quest_prototypes())
 	var/required_fellowship_size = 0
 	var/fellowship_threat_rate = 0
 	var/fellowship_reward_rate = 0
+	var/solo_pay_share
+	var/fellowship_threat_rate_first
 	var/list/fellowship_roster
 	var/fellowship_extras = 0
+	var/fellowship_missing = 0
+	var/signed_at_ledger = FALSE // Only contracts signed at the ledger should be subject to haircut
+	var/proclaimed = FALSE
+	var/proclamation_allowed = FALSE
 	var/fellowship_threat_mult = 1
 	var/fellowship_reward_mult = 1
 	var/fellowship_split_payout = FALSE
+	var/projection_key
+	var/list/cached_size_table
+	var/list/cached_proclaimed_size_table
+	var/list/cached_objectives
+	var/list/cached_proclaimed_objectives
+	var/datum/weakref/roster_fellowship_ref
 	var/turf/reward_origin_turf
 	var/turf/reward_target_turf
 	var/issuer_may_claim = FALSE
@@ -104,6 +117,7 @@ GLOBAL_LIST_INIT(quest_prototypes, build_quest_prototypes())
 	var/deposit_paid = 0
 	var/posted_at = 0
 	var/signer_group
+	var/list/datum/weakref/contracted_mercs
 
 /datum/quest/New()
 	. = ..()
@@ -266,6 +280,12 @@ GLOBAL_LIST_INIT(quest_prototypes, build_quest_prototypes())
 /datum/quest/proc/on_first_pop()
 	return
 
+/datum/quest/proc/may_trigger(turf/scroll_turf)
+	return TRUE
+
+/datum/quest/proc/fight_underway_near(turf/T)
+	return FALSE
+
 /datum/quest/proc/materialize(obj/effect/landmark/quest_spawner/landmark)
 	return TRUE
 
@@ -314,11 +334,20 @@ GLOBAL_LIST_INIT(quest_prototypes, build_quest_prototypes())
 	return 0
 
 /datum/quest/proc/calculate_delivery_reward(turf/origin_turf, turf/target_turf)
+	return calculate_distance_reward(origin_turf, target_turf) + region_delivery_bonus()
+
+/datum/quest/proc/calculate_distance_reward(turf/origin_turf, turf/target_turf)
 	var/distance = CLAMP(get_dist(origin_turf, target_turf), 0, 200)
-	. = (distance / QUEST_DELIVERY_DISTANCE_DIVISOR) * QUEST_DELIVERY_DISTANCE_BONUS
+	return (distance / QUEST_DELIVERY_DISTANCE_DIVISOR) * QUEST_DELIVERY_DISTANCE_BONUS
+
+/datum/quest/proc/region_delivery_bonus()
 	var/datum/threat_region/TR = SSregionthreat.get_region(region)
-	if(TR)
-		. += max(0, (TR.delivery_reward_multiplier - 1.0) * QUEST_DELIVERY_THREAT_BONUS)
+	if(!TR)
+		return 0
+	return max(0, (TR.delivery_reward_multiplier - 1.0) * QUEST_DELIVERY_THREAT_BONUS)
+
+/datum/quest/proc/region_scale(datum/threat_region/TR)
+	return TR.delivery_reward_multiplier
 
 /datum/quest/proc/spawn_parcel(obj/effect/landmark/quest_spawner/landmark, parcel_type, list/bundle, parcel_name, parcel_desc, area/delivery_area)
 	var/turf/spawn_turf = landmark.get_safe_spawn_turf()
@@ -351,9 +380,15 @@ GLOBAL_LIST_INIT(quest_prototypes, build_quest_prototypes())
 	return round((base + additional + (get_difficulty_term("bonus") || 0)) * payout_mult)
 
 /datum/quest/proc/group_reward_mult(extras)
-	if(!extras || !fellowship_reward_rate)
-		return 1
-	return 1 + fellowship_reward_rate * extras
+	return min((1 + fellowship_reward_rate) ** extras, QUEST_FELLOWSHIP_REWARD_MULT_CAP)
+
+/datum/quest/proc/group_threat_mult(extras)
+	return 1 + fellowship_scale_bonus(extras, fellowship_threat_rate_first, fellowship_threat_rate)
+
+/proc/fellowship_scale_bonus(count, first_rate, rate)
+	if(count > 0 && !isnull(first_rate))
+		return first_rate + rate * (count - 1)
+	return rate * count
 
 /datum/quest/proc/get_difficulty_term(term)
 	var/list/terms = GLOB.quest_difficulty_terms[quest_difficulty]
@@ -410,9 +445,9 @@ GLOBAL_LIST_INIT(quest_prototypes, build_quest_prototypes())
 			return FALSE
 	return TRUE
 
-/datum/quest/proc/available_fellowship_members(mob/living/user)
+/proc/available_fellowship_members(mob/living/user)
 	. = list()
-	if(!user)
+	if(!isliving(user))
 		return
 	. += user
 	var/datum/fellowship/F = user.current_fellowship
@@ -428,6 +463,9 @@ GLOBAL_LIST_INIT(quest_prototypes, build_quest_prototypes())
 /datum/quest/proc/count_fellowship_extras(mob/living/user)
 	return max(0, length(available_fellowship_members(user)) - max(1, required_fellowship_size))
 
+/datum/quest/proc/count_fellowship_missing(mob/living/user)
+	return max(0, required_fellowship_size - length(available_fellowship_members(user)))
+
 /datum/quest/proc/lock_fellowship(mob/living/user)
 	if(fellowship_roster)
 		return
@@ -435,21 +473,35 @@ GLOBAL_LIST_INIT(quest_prototypes, build_quest_prototypes())
 	var/datum/fellowship/F = user?.current_fellowship
 	for(var/mob/living/M as anything in available_fellowship_members(user))
 		fellowship_roster += WEAKREF(M)
+	roster_fellowship_ref = WEAKREF(F)
 	fellowship_split_payout = F?.payout_mode == FELLOWSHIP_PAYOUT_SPLIT
 	fellowship_extras = count_fellowship_extras(user)
 	if(!fellowship_extras || (!fellowship_threat_rate && !fellowship_reward_rate))
 		return
-	fellowship_threat_mult = 1 + fellowship_threat_rate * fellowship_extras
+	fellowship_threat_mult = group_threat_mult(fellowship_extras)
 	fellowship_reward_mult = group_reward_mult(fellowship_extras)
 	if(!is_directive)
 		reward_amount = calculate_reward(reward_origin_turf, reward_target_turf)
 
+/datum/quest/proc/holder_fellowship_splits()
+	var/mob/living/holder = quest_receiver_reference?.resolve()
+	var/datum/fellowship/F = holder?.current_fellowship
+	if(!F || F != roster_fellowship_ref?.resolve())
+		return FALSE
+	return F.payout_mode == FELLOWSHIP_PAYOUT_SPLIT
+
 /datum/quest/proc/fellowship_shares(amount, mob/living/fallback)
 	. = list()
+	if(holder_fellowship_splits())
+		fellowship_split_payout = TRUE
 	var/list/payees = list()
 	for(var/datum/weakref/W as anything in fellowship_roster)
 		var/mob/living/M = W.resolve()
-		if(M && SStreasury.has_account(M))
+		if(!M)
+			continue
+		if(get_merc_contract(M))
+			fellowship_split_payout = TRUE
+		if(SStreasury.has_account(M))
 			payees |= M
 	if(fallback && !SStreasury.has_account(fallback) && length(payees))
 		fallback = payees[1]
@@ -457,7 +509,7 @@ GLOBAL_LIST_INIT(quest_prototypes, build_quest_prototypes())
 		if(fallback)
 			.[fallback] = amount
 		return
-	var/share = FLOOR(amount / length(fellowship_roster), 1)
+	var/share = mammon_round(floor(round(amount * 100 / length(fellowship_roster), MAMMON_PRECISION)) / 100)
 	for(var/mob/living/M as anything in payees)
 		.[M] = share
 
@@ -466,20 +518,102 @@ GLOBAL_LIST_INIT(quest_prototypes, build_quest_prototypes())
 		return fallback
 	return length(shares) ? shares[1] : null
 
-/datum/quest/proc/project_fellowship_objective(mob/living/user)
+/datum/quest/proc/project_objective(extras, missing)
 	return get_objective_text()
 
 /datum/quest/proc/project_fellowship_reward(mob/living/user)
-	var/extras = count_fellowship_extras(user)
-	if(!extras || is_directive || (!fellowship_threat_rate && !fellowship_reward_rate))
-		return reward_amount
-	var/saved_mult = fellowship_threat_mult
-	var/saved_extras = fellowship_extras
-	fellowship_threat_mult = 1 + fellowship_threat_rate * extras
-	fellowship_extras = extras
-	. = calculate_reward(reward_origin_turf, reward_target_turf)
-	fellowship_threat_mult = saved_mult
-	fellowship_extras = saved_extras
+	return project_reward(count_fellowship_extras(user), count_fellowship_missing(user))
+
+/datum/quest/proc/project_reward(extras, missing)
+	. = reward_amount
+	if(!is_directive && (extras || missing) && (fellowship_threat_rate || fellowship_reward_rate))
+		var/saved_mult = fellowship_threat_mult
+		var/saved_extras = fellowship_extras
+		fellowship_threat_mult = group_threat_mult(extras - missing)
+		fellowship_extras = extras
+		. = calculate_reward(reward_origin_turf, reward_target_turf)
+		fellowship_threat_mult = saved_mult
+		fellowship_extras = saved_extras
+	if(missing)
+		. = round(. * (required_fellowship_size - missing) / required_fellowship_size)
+
+/datum/quest/proc/scales_with_group()
+	return !is_directive && (fellowship_threat_rate || fellowship_reward_rate || required_fellowship_size > 1)
+
+/datum/quest/proc/build_size_table(as_proclaimed = FALSE)
+	var/saved_proclaimed = proclaimed
+	var/saved_amount = reward_amount
+	if(as_proclaimed)
+		proclaimed = TRUE
+		reward_amount = calculate_reward(reward_origin_turf, reward_target_turf)
+	var/list/rewards = list()
+	var/list/threat_pcts = list()
+	for(var/size in 1 to QUEST_FELLOWSHIP_SCALE_MAX)
+		var/extras = extras_at_size(size)
+		var/missing = missing_at_size(size)
+		rewards += project_reward(extras, missing)
+		threat_pcts += round(group_threat_mult(extras - missing) * proclamation_threat_mult() * 100, 1)
+	. = list("reward" = rewards, "threat_pct" = threat_pcts)
+	proclaimed = saved_proclaimed
+	reward_amount = saved_amount
+
+/datum/quest/proc/extras_at_size(size)
+	return max(0, size - max(1, required_fellowship_size))
+
+/datum/quest/proc/missing_at_size(size)
+	return max(0, required_fellowship_size - size)
+
+/datum/quest/proc/check_projection_key()
+	var/key = "[reward_amount]|[reward_bonus_mult]|[required_fellowship_size]|[proclaimed]|[is_directive]|[fellowship_extras]|[fellowship_threat_mult]"
+	if(key == projection_key)
+		return
+	projection_key = key
+	cached_size_table = null
+	cached_proclaimed_size_table = null
+	cached_objectives = null
+	cached_proclaimed_objectives = null
+
+/datum/quest/proc/get_size_table(as_proclaimed = FALSE)
+	check_projection_key()
+	if(as_proclaimed)
+		if(!cached_proclaimed_size_table)
+			cached_proclaimed_size_table = build_size_table(TRUE)
+		return cached_proclaimed_size_table
+	if(!cached_size_table)
+		cached_size_table = build_size_table()
+	return cached_size_table
+
+/datum/quest/proc/get_projected_objective(size, as_proclaimed = FALSE)
+	check_projection_key()
+	var/list/cache = as_proclaimed ? cached_proclaimed_objectives : cached_objectives
+	if(!cache)
+		cache = new /list(QUEST_FELLOWSHIP_SCALE_MAX)
+		if(as_proclaimed)
+			cached_proclaimed_objectives = cache
+		else
+			cached_objectives = cache
+	if(isnull(cache[size]))
+		var/saved_proclaimed = proclaimed
+		if(as_proclaimed)
+			proclaimed = TRUE
+		cache[size] = project_objective(extras_at_size(size), missing_at_size(size))
+		proclaimed = saved_proclaimed
+	return cache[size]
+
+/datum/quest/proc/can_be_proclaimed()
+	return proclamation_allowed && !is_directive && (source == QUEST_SOURCE_POOL || source == QUEST_SOURCE_RUMOR)
+
+/datum/quest/proc/proclamation_threat_mult()
+	return proclaimed ? QUEST_PROCLAMATION_THREAT_MULT : 1
+
+/datum/quest/proc/project_proclaimed_reward(mob/living/user)
+	var/saved_proclaimed = proclaimed
+	var/saved_amount = reward_amount
+	proclaimed = TRUE
+	reward_amount = calculate_reward(reward_origin_turf, reward_target_turf)
+	. = project_fellowship_reward(user)
+	proclaimed = saved_proclaimed
+	reward_amount = saved_amount
 
 /datum/quest/proc/claim_failure_reason(mob/living/user)
 	if(required_fellowship_size > 0)
@@ -500,6 +634,14 @@ GLOBAL_LIST_INIT(quest_prototypes, build_quest_prototypes())
 	record_contract_stat(src, CONTRACT_STAT_TAKEN)
 	record_contract_stat(src, CONTRACT_STAT_WAIT_DS, max(0, world.time - posted_at))
 	record_contract_signer(src, user.ckey)
+	record_contracted_mercs(user)
+
+/datum/quest/proc/record_contracted_mercs(mob/living/user)
+	if(!istype(user))
+		return
+	for(var/mob/living/member as anything in user.current_fellowship?.get_members())
+		if(get_merc_contract(member))
+			LAZYADD(contracted_mercs, WEAKREF(member))
 
 /datum/quest/proc/get_party_size()
 	if(fellowship_roster)
@@ -555,7 +697,7 @@ GLOBAL_LIST_INIT(quest_prototypes, build_quest_prototypes())
 	var/list/parts = list()
 	for(var/list/source as anything in funding_sources)
 		var/datum/fund/fund = source["fund"]
-		var/amount = round(source["amount"] * fraction)
+		var/amount = mammon_round(source["amount"] * fraction)
 		if(amount > 0)
 			parts += "[amount]m to [fund.name]"
 	var/rumor_points = round(funding_rumor_points * fraction, 0.1)
@@ -571,7 +713,7 @@ GLOBAL_LIST_INIT(quest_prototypes, build_quest_prototypes())
 	var/label = get_title() || quest_type
 	for(var/list/source as anything in funding_sources)
 		var/datum/fund/fund = source["fund"]
-		var/amount = round(source["amount"] * fraction)
+		var/amount = mammon_round(source["amount"] * fraction)
 		if(amount <= 0)
 			continue
 		SStreasury.mint(fund, amount, "[reason] - [label]", null, SStreasury.commitment_account(fund))

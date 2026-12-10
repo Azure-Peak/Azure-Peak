@@ -20,8 +20,7 @@
 		var/datum/quest/kill/blockade_defense/Q = B.active_quest_ref?.resolve()
 		if(!istype(Q) || QDELETED(Q))
 			continue
-		var/datum/economic_region/ER = B.get_region()
-		out += ER ? ER.name : B.region_id
+		out += B.get_name()
 	for(var/datum/threat_region/TR as anything in SSregionthreat.threat_regions)
 		var/datum/quest/kill/blockade_defense/Q = TR.active_hoard_recovery_ref?.resolve()
 		if(!istype(Q) || QDELETED(Q) || Q.failed || Q.complete)
@@ -50,7 +49,7 @@
 	for(var/list/draw as anything in draws)
 		Q.add_funding(draw["fund"], draw["amount"])
 
-/obj/structure/roguemachine/contractledger/proc/apply_commission_terms(datum/quest/Q, list/params, cost, list/draws, funding, is_directive, bonus_pay_level, is_alderman_acting, region_name, in_hands)
+/obj/structure/roguemachine/contractledger/proc/apply_commission_terms(datum/quest/Q, list/params, cost, list/draws, funding, is_directive, bonus_pay_level, region_name, in_hands)
 	attach_commission_draws(Q, draws)
 	var/bonus_mult = get_commission_bonus_pay_mult(bonus_pay_level)
 	if(bonus_mult != 1.0)
@@ -60,7 +59,7 @@
 		Q.reward_amount = 0
 		Q.is_directive = TRUE
 		directives_issued_today++
-	var/levy_exempt = (!is_directive && !is_alderman_acting && params["levy_exempt"]) ? TRUE : FALSE
+	var/levy_exempt = (!is_directive && params["levy_exempt"]) ? TRUE : FALSE
 	if(levy_exempt)
 		Q.levy_exempt = TRUE
 	var/list/log_entry = list(
@@ -88,16 +87,16 @@
 		names += (fund == SStreasury.burgher_pledge_fund) ? "the Pledge" : fund.name
 	return "from [english_list(names)]"
 
-/obj/structure/roguemachine/contractledger/proc/build_region_tp_multipliers()
+/obj/structure/roguemachine/contractledger/proc/build_region_scales_by_type()
 	var/list/out = list()
-	for(var/datum/threat_region/TR as anything in SSregionthreat.threat_regions)
-		out[TR.region_name] = TR.tp_budget_multiplier
-	return out
-
-/obj/structure/roguemachine/contractledger/proc/build_region_delivery_multipliers()
-	var/list/out = list()
-	for(var/datum/threat_region/TR as anything in SSregionthreat.threat_regions)
-		out[TR.region_name] = TR.delivery_reward_multiplier
+	for(var/qtype in GLOB.quest_prototypes)
+		var/datum/quest/proto = GLOB.quest_prototypes[qtype]
+		if(!proto.defense_cost && !proto.rumor_cost)
+			continue
+		var/list/scales = list()
+		for(var/datum/threat_region/TR as anything in SSregionthreat.threat_regions)
+			scales[TR.region_name] = proto.region_scale(TR)
+		out[qtype] = scales
 	return out
 
 /obj/structure/roguemachine/contractledger/proc/add_defense_types(list/data)
@@ -115,18 +114,29 @@
 /obj/structure/roguemachine/contractledger/proc/build_blockade_region_labels()
 	var/list/out = list()
 	for(var/datum/blockade/B as anything in GLOB.active_blockades)
-		var/datum/economic_region/ER = B.get_region()
-		if(!ER)
-			continue
 		var/datum/threat_region/TR = B.get_threat_region()
-		out[ER.name] = TR ? "[ER.name] ([TR.region_name])" : ER.name
+		var/label = "[B.get_name()]: [B.get_region_names()]"
+		out[B.get_name()] = TR ? "[label] ([TR.region_name])" : label
 	return out
+
+/obj/structure/roguemachine/contractledger/proc/build_writ_base_pay()
+	var/list/blockades = list()
+	for(var/datum/blockade/B as anything in GLOB.active_blockades)
+		var/datum/threat_region/TR = B.get_threat_region()
+		blockades[B.get_name()] = BLOCKADE_SCROLL_REWARD + (TR ? TR.blockade_travel_fee : 0)
+	var/list/hoards = list()
+	for(var/datum/threat_region/TR as anything in SSregionthreat.threat_regions)
+		hoards[TR.region_name] = BLOCKADE_SCROLL_REWARD + TR.blockade_travel_fee
+	. = list()
+	.[QUEST_BLOCKADE_DEFENSE] = blockades
+	.[QUEST_HOARD_RECOVERY] = hoards
 
 /obj/structure/roguemachine/contractledger/proc/commission_defense_from_tgui(mob/user, list/params)
 	if(!ishuman(user))
 		return
 	var/mob/living/carbon/human/steward = user
-	if(!can_commission(steward))
+	var/access = commission_access(steward)
+	if(!access)
 		return
 	if(!steward.Adjacent(src))
 		return
@@ -140,14 +150,15 @@
 		to_chat(steward, span_warning("The Crown doesn't issue that kind of contract."))
 		return
 
-	var/is_alderman_acting = SScity_assembly?.is_alderman(steward)
-	if(is_alderman_acting && steward.job == "Steward")
-		is_alderman_acting = FALSE
+	var/is_alderman_acting = access == COMMISSION_ACCESS_ALDERMAN
+	var/pledge_only = access != COMMISSION_ACCESS_FULL
 
 	var/funding = params["funding"] || "pledge"
-	if(is_alderman_acting && funding != "pledge")
-		to_chat(steward, span_warning("As Alderman, you can't use the Treasury or issue Requests."))
+	if(pledge_only && funding != "pledge")
+		to_chat(steward, span_warning(is_alderman_acting ? "As Alderman, you can't use the Treasury or issue Requests." : "As a Crown Official who is not the Steward, Grand Duke or Regent, you can't use the Treasury or issue Requests."))
 		return
+	if(pledge_only)
+		params["levy_exempt"] = null
 
 	var/cost = chosen_proto.defense_cost
 	var/bonus_pay_level = CLAMP(text2num("[params["bonus_pay_level"]]") || COMMISSION_BONUS_PAY_NONE, COMMISSION_BONUS_PAY_NONE, COMMISSION_BONUS_PAY_FULL)
@@ -183,17 +194,17 @@
 	var/list/draws = list()
 	if(source_fund && cost > 0)
 		var/topup_share = 0
-		if(source_fund == SStreasury.burgher_pledge_fund && source_fund.balance < cost && params["crown_topup"] && !is_alderman_acting)
+		if(source_fund == SStreasury.burgher_pledge_fund && source_fund.balance < cost && params["crown_topup"] && !pledge_only)
 			if(!SStreasury.discretionary_fund)
 				to_chat(steward, span_warning("The Treasury isn't open yet."))
 				return
 			topup_share = cost - max(0, source_fund.balance)
 			if(SStreasury.discretionary_fund.balance < topup_share)
-				to_chat(steward, span_warning("The Treasury can't cover the shortfall. Need [topup_share]m, have [SStreasury.discretionary_fund.balance]m."))
+				to_chat(steward, span_warning("The Treasury can't cover the shortfall. Need [topup_share]m, have [format_mammon(SStreasury.discretionary_fund.balance)]m."))
 				return
 			funding = "pledge_topup"
 		else if(source_fund.balance < cost)
-			to_chat(steward, span_warning("Insufficient [source_fund.name]. Need [cost]m, have [source_fund.balance]m."))
+			to_chat(steward, span_warning("Insufficient [source_fund.name]. Need [cost]m, have [format_mammon(source_fund.balance)]m."))
 			return
 		if(cost > topup_share)
 			draws += list(list("fund" = source_fund, "amount" = cost - topup_share))
@@ -231,7 +242,8 @@
 	var/in_hands = params["in_hands"] ? TRUE : FALSE
 	if(is_directive)
 		in_hands = TRUE
-	var/datum/quest/dispatched = SSquestpool.issue_player_quest(chosen_type, QUEST_SOURCE_DEFENSE, chosen_region, null, in_hands, steward)
+	var/proclaimed = (params["proclaimed"] && !is_directive) ? TRUE : FALSE
+	var/datum/quest/dispatched = SSquestpool.issue_player_quest(chosen_type, QUEST_SOURCE_DEFENSE, chosen_region, null, in_hands, steward, proclaimed)
 	if(!dispatched)
 		refund_commission_draws(draws, "Defense contract refund (landmark failure)")
 		// Restore the Alderman's warrant too - it was consumed above but the commission never issued.
@@ -244,26 +256,26 @@
 	dispatched.shows_commission_seal = TRUE
 	if(is_alderman_acting && cost > 0)
 		dispatched.warrant_consumed = cost
-	var/levy_exempt = apply_commission_terms(dispatched, params, cost, draws, funding, is_directive, bonus_pay_level, is_alderman_acting, chosen_region.region_name, in_hands)
+	var/levy_exempt = apply_commission_terms(dispatched, params, cost, draws, funding, is_directive, bonus_pay_level, chosen_region.region_name, in_hands)
 	var/bonus_label_text = get_commission_bonus_pay_label(bonus_pay_level)
-	SSquestpool.log_event("defense_issue", "[steward.real_name] commissioned [dispatched.quest_difficulty] [chosen_type] in [chosen_region.region_name] for [cost]m ([funding])[levy_exempt ? " (levy-exempt)" : ""][bonus_label_text ? " ([bonus_label_text])" : ""][in_hands ? " (in hand)" : ""]")
+	SSquestpool.log_event("defense_issue", "[steward.real_name] commissioned [dispatched.quest_difficulty] [chosen_type] in [chosen_region.region_name] for [cost]m ([funding])[levy_exempt ? " (levy-exempt)" : ""][bonus_label_text ? " ([bonus_label_text])" : ""][dispatched.proclaimed ? " (proclaimed)" : ""][in_hands ? " (in hand)" : ""]")
 	var/source_label = commission_source_label(is_directive, draws)
 	var/bonus_label =bonus_label_text ? " - <i>[bonus_label_text]</i>" : ""
+	var/proclaimed_label = dispatched.proclaimed ? " - <i>proclaimed</i>" : ""
 	if(in_hands)
-		to_chat(steward, span_notice("Contract issued [source_label] and placed in your hand: <b>[dispatched.title || dispatched.quest_type]</b> in [chosen_region.region_name][levy_exempt ? " - <i>levy exempt</i>" : ""][bonus_label]."))
+		to_chat(steward, span_notice("Contract issued [source_label] and placed in your hand: <b>[dispatched.title || dispatched.quest_type]</b> in [chosen_region.region_name][levy_exempt ? " - <i>levy exempt</i>" : ""][bonus_label][proclaimed_label]."))
 	else
-		to_chat(steward, span_notice("Contract posted [source_label]: <b>[dispatched.title || dispatched.quest_type]</b> in [chosen_region.region_name][levy_exempt ? " - <i>levy exempt</i>" : ""][bonus_label]."))
+		to_chat(steward, span_notice("Contract posted [source_label]: <b>[dispatched.title || dispatched.quest_type]</b> in [chosen_region.region_name][levy_exempt ? " - <i>levy exempt</i>" : ""][bonus_label][proclaimed_label]."))
 
 /obj/structure/roguemachine/contractledger/proc/commission_blockade_defense(mob/living/carbon/human/steward, list/params, cost, list/draws, funding, is_directive,bonus_pay_level = COMMISSION_BONUS_PAY_NONE, is_alderman_acting = FALSE)
 	var/region_name = params["region"]
 	var/datum/blockade/chosen
 	for(var/datum/blockade/B as anything in GLOB.active_blockades)
-		var/datum/economic_region/ER = B.get_region()
-		if(ER?.name == region_name)
+		if(B.get_name() == region_name)
 			chosen = B
 			break
 	if(!chosen)
-		to_chat(steward, span_warning("That region is not currently blockaded."))
+		to_chat(steward, span_warning("That road is not currently blockaded."))
 		return
 	if(chosen.has_active_scroll())
 		to_chat(steward, span_warning("A scroll is already in circulation for that blockade."))
@@ -271,7 +283,8 @@
 	if(!draw_commission_funds(draws, "Blockade defense scroll ([region_name])"))
 		to_chat(steward, span_warning("The payment didn't go through."))
 		return
-	var/datum/quest/kill/blockade_defense/Q = SSquestpool.issue_blockade_defense_quest(chosen, steward)
+	var/proclaimed = (params["proclaimed"] && !is_directive) ? TRUE : FALSE
+	var/datum/quest/kill/blockade_defense/Q = SSquestpool.issue_blockade_defense_quest(chosen, steward, proclaimed)
 	if(!Q)
 		refund_commission_draws(draws, "Blockade defense scroll refund (issue failure)")
 		SSquestpool.log_event("defense_refund", "landmark failure blockade [region_name] refunded [cost]m")
@@ -279,12 +292,12 @@
 		return
 	if(is_alderman_acting && cost > 0 && SScity_assembly.consume_defense(cost, steward, "blockade defense scroll ([region_name])"))
 		Q.warrant_consumed = cost
-	var/levy_exempt = apply_commission_terms(Q, params, cost, draws, funding, is_directive, bonus_pay_level, is_alderman_acting, region_name, TRUE)
+	var/levy_exempt = apply_commission_terms(Q, params, cost, draws, funding, is_directive, bonus_pay_level, region_name, TRUE)
 	var/bonus_label_text = get_commission_bonus_pay_label(bonus_pay_level)
-	SSquestpool.log_event("defense_issue", "[steward.real_name] commissioned blockade defense on [region_name] (faction [Q.faction_id]) for [cost]m ([funding])[levy_exempt ? " (levy-exempt)" : ""][bonus_label_text ? " ([bonus_label_text])" : ""]")
-	scom_announce("A blockade defense scroll has been issued for [region_name][bonus_label_text ? ". It carries [bonus_label_text]" : ""].")
+	SSquestpool.log_event("defense_issue", "[steward.real_name] commissioned blockade defense on [region_name] (faction [Q.faction_id]) for [cost]m ([funding])[levy_exempt ? " (levy-exempt)" : ""][bonus_label_text ? " ([bonus_label_text])" : ""][Q.proclaimed ? " (proclaimed)" : ""]")
+	scom_announce("A blockade defense scroll has been issued for [chosen.get_region_names()][bonus_label_text ? ". It carries [bonus_label_text]" : ""].")
 	var/source_label = commission_source_label(is_directive, draws)
-	to_chat(steward, span_notice("Blockade scroll issued [source_label] and placed in your hand: <b>[Q.get_title()]</b>[levy_exempt ? " - <i>levy exempt</i>" : ""][bonus_label_text ? " - <i>[bonus_label_text]</i>" : ""]."))
+	to_chat(steward, span_notice("Blockade scroll issued [source_label] and placed in your hand: <b>[Q.get_title()]</b>[levy_exempt ? " - <i>levy exempt</i>" : ""][bonus_label_text ? " - <i>[bonus_label_text]</i>" : ""][Q.proclaimed ? " - <i>proclaimed</i>" : ""]."))
 
 /obj/structure/roguemachine/contractledger/proc/commission_hoard_recovery(mob/living/carbon/human/steward, list/params, cost, list/draws, funding, is_directive,bonus_pay_level = COMMISSION_BONUS_PAY_NONE, is_alderman_acting = FALSE)
 	var/region_name = params["region"]
@@ -302,7 +315,8 @@
 	if(!draw_commission_funds(draws, "Hoard recovery scroll ([region_name])"))
 		to_chat(steward, span_warning("The payment didn't go through."))
 		return
-	var/datum/quest/kill/blockade_defense/Q = SSquestpool.issue_hoard_recovery_request(TR, steward, TRUE)
+	var/proclaimed = (params["proclaimed"] && !is_directive) ? TRUE : FALSE
+	var/datum/quest/kill/blockade_defense/Q = SSquestpool.issue_hoard_recovery_request(TR, steward, TRUE, proclaimed)
 	if(!Q)
 		refund_commission_draws(draws, "Hoard recovery scroll refund (issue failure)")
 		SSquestpool.log_event("defense_refund", "landmark failure hoard recovery [region_name] refunded [cost]m")
@@ -310,9 +324,9 @@
 		return
 	if(is_alderman_acting && cost > 0 && SScity_assembly.consume_defense(cost, steward, "hoard recovery scroll ([region_name])"))
 		Q.warrant_consumed = cost
-	var/levy_exempt = apply_commission_terms(Q, params, cost, draws, funding, is_directive, bonus_pay_level, is_alderman_acting, region_name, TRUE)
+	var/levy_exempt = apply_commission_terms(Q, params, cost, draws, funding, is_directive, bonus_pay_level, region_name, TRUE)
 	var/bonus_label_text = get_commission_bonus_pay_label(bonus_pay_level)
-	SSquestpool.log_event("defense_issue", "[steward.real_name] commissioned hoard recovery on [region_name] (faction [Q.faction_id], hoard [TR.banditry_hoard]) for [cost]m ([funding])[levy_exempt ? " (levy-exempt)" : ""][bonus_label_text ? " ([bonus_label_text])" : ""]")
+	SSquestpool.log_event("defense_issue", "[steward.real_name] commissioned hoard recovery on [region_name] (faction [Q.faction_id], hoard [TR.banditry_hoard]) for [cost]m ([funding])[levy_exempt ? " (levy-exempt)" : ""][bonus_label_text ? " ([bonus_label_text])" : ""][Q.proclaimed ? " (proclaimed)" : ""]")
 	scom_announce("A hoard recovery scroll has been issued for [region_name][bonus_label_text ? ". It carries [bonus_label_text]" : ""].")
 	var/source_label = commission_source_label(is_directive, draws)
-	to_chat(steward, span_notice("Hoard recovery scroll issued [source_label] and placed in your hand: <b>[Q.get_title()]</b>[levy_exempt ? " - <i>levy exempt</i>" : ""][bonus_label_text ? " - <i>[bonus_label_text]</i>" : ""]."))
+	to_chat(steward, span_notice("Hoard recovery scroll issued [source_label] and placed in your hand: <b>[Q.get_title()]</b>[levy_exempt ? " - <i>levy exempt</i>" : ""][bonus_label_text ? " - <i>[bonus_label_text]</i>" : ""][Q.proclaimed ? " - <i>proclaimed</i>" : ""]."))

@@ -17,6 +17,10 @@
 	character.dna.features = features.Copy()
 	character.gender = gender
 	character.set_species(chosen_species, icon_update = FALSE, pref_load = src)
+	character.dna.species.race_title = sanitize_inlist_no_pick(race_title, character.dna.species.race_titles, null)
+	var/datum/component/ooze_color_shift/color_shift = character.GetComponent(/datum/component/ooze_color_shift)
+	if(color_shift)
+		color_shift.apply_preferences(src)
 	character.dna.update_body_size()
 
 	if(roundstart_checks)
@@ -48,6 +52,8 @@
 	character.vampire_hair = vampire_hair
 	character.vampire_ears = vampire_ears
 	character.set_patron(selected_patron)
+	var/datum/political_faction/faction = GLOB.political_factions[political_faction]
+	character.political_faction = faction?.allows_patron(selected_patron) ? faction.id : POLITICAL_FACTION_NEUTRAL
 
 	// done in two loops just in case it matters
 	character.charflaws.Cut()
@@ -75,9 +81,10 @@
 	character.ooc_notes = ooc_notes
 	character.nsfwflavortext = nsfwflavortext
 	character.erpprefs = erpprefs
-	// Rumours / Noble gossip
+	// Rumours / Noble gossip / Secrets
 	character.rumour = rumour
 	character.noble_gossip = noble_gossip
+	character.secrets = secrets?.Copy()
 
 	// Copy the cached version
 	character.flavortext_cached = flavortext_cached
@@ -133,11 +140,9 @@
 		character.ensure_not_taur()
 
 	if(icon_updates)
-		character.update_body()
-		character.update_hair()
 		// we have to force a redraw at the end because the way we apply underwear
 		// is completely unhinged and causes race conditions with displaying genitals
-		character.update_body_parts(redraw = TRUE)
+		character.update_body(TRUE)
 
 	// Customizers are already applied inside set_species() (both the species-change path via
 	// on_species_gain, and the same-species short-circuit). Re-applying here doubled the work.

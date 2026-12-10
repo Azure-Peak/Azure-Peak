@@ -1,4 +1,5 @@
 /mob/living/simple_animal/hostile/retaliate/rogue/infernal/imp
+	mob_size = MOB_SIZE_SMALL
 	anatomy_type = /datum/anatomy/winged/infernal
 	threat_point = THREAT_LOW
 	icon = 'icons/mob/summonable/32x32.dmi'
@@ -26,7 +27,6 @@
 	simple_detect_bonus = 20
 	food_type = list()
 	movement_type = FLYING
-	pooptype = null
 	STACON = 7
 	STASTR = 6
 	STASPD = 12

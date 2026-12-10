@@ -65,6 +65,7 @@
 		list("typepath" = /obj/item/reagent_containers/food/snacks/rogue/meat/sausage/cooked, "qty_min" = VICTUALLING_QTY_LARGE_MIN, "qty_max" = VICTUALLING_QTY_LARGE_MAX, "price" = VICTUALLING_PRICE_SIMPLE),
 		list("typepath" = /obj/item/reagent_containers/food/snacks/rogue/bread, "qty_min" = VICTUALLING_QTY_LARGE_MIN, "qty_max" = VICTUALLING_QTY_LARGE_MAX, "price" = VICTUALLING_PRICE_BREAD),
 	)
+	livestock_demand_pool = list(SAIGA_SHIP_DEMAND)
 	victualling_drinks_pool = list(
 		list("recipe" = /datum/brewing_recipe/beer),
 		list("recipe" = /datum/brewing_recipe/jack_wine),
@@ -123,5 +124,7 @@
 
 		"Greetings from the Lampternshores! We've an abundance of weaponry for you!",
 
-		"STORIES FROM THE EMPIRE! Come drink with us, FACTOR!"
+		"STORIES FROM THE EMPIRE! Come drink with us, FACTOR!",
+
+		"Vinberg's factor said to give his greetings!",
 	)

@@ -190,7 +190,7 @@
 			if(!move_failed)
 				return TRUE
 
-	if(m_intent == MOVE_INTENT_RUN && dir == get_dir(src, M))
+	if(m_intent == MOVE_INTENT_RUN && dir == get_dir(src, M) && !(ai_controller && !client && faction_check_mob(M)))
 		if(isliving(M))
 			var/sprint_distance = sprinted_tiles
 			var/instafail = FALSE
@@ -564,7 +564,7 @@
 
 		update_pull_movespeed()
 		if(!target.is_shifted)
-			set_pull_offsets(target, state)
+			set_pull_offsets(target, grab_state)
 	else
 		if(!supress_message)
 			var/sound_to_play = 'sound/combat/shove.ogg'
@@ -592,78 +592,107 @@
 					span_warning("[src] grabs me."), span_hear("I hear shuffling."), null, src)
 	to_chat(src, span_info("I grab [target]."))
 
-/mob/living/proc/set_pull_offsets(mob/living/M, grab_state = GRAB_PASSIVE)
-	if(M.buckled)
-		return //don't make them change direction or offset them if they're buckled into something.
-	if(M.dir != turn(get_dir(M,src), 180))
-		if(!((cmode || M.cmode) && M.grab_state < GRAB_AGGRESSIVE))
-			M.setDir(get_dir(M, src))
-	var/offset = 0
+/mob/living/proc/set_pull_offsets(mob/living/target, grab_state = GRAB_PASSIVE, atom/movable/moving_mob)
+	if(target.buckled || target == src)
+		return
+	var/direction = get_dir(target, src)
+	if(!direction)
+		reset_pull_offsets(target)
+		return
+
+	var/offset = GRAB_PIXEL_SHIFT_PASSIVE
 	switch(grab_state)
-		if(GRAB_PASSIVE)
-			offset = GRAB_PIXEL_SHIFT_PASSIVE
 		if(GRAB_AGGRESSIVE)
 			offset = GRAB_PIXEL_SHIFT_AGGRESSIVE
-		if(GRAB_NECK)
+		if(GRAB_NECK, GRAB_KILL)
 			offset = GRAB_PIXEL_SHIFT_NECK
-		if(GRAB_KILL)
-			offset = GRAB_PIXEL_SHIFT_NECK
-	if((cmode || M.cmode) && M.grab_state < GRAB_AGGRESSIVE)
-		switch(get_dir(src, M))
-			if(NORTH)
-				set_mob_offsets("pulledby", 0, 0+offset)
-				layer = MOB_LAYER+0.05
-			if(SOUTH)
-				set_mob_offsets("pulledby", 0, 0-offset)
-				layer = MOB_LAYER-0.05
-			if(EAST)
-				set_mob_offsets("pulledby", 0+offset, 0)
-				layer = MOB_LAYER
-			if(WEST)
-				set_mob_offsets("pulledby", 0-offset, 0)
-				layer = MOB_LAYER
-	else
-		switch(get_dir(M, src))
-			if(NORTH)
-				M.set_mob_offsets("pulledby", 0, 0+offset)
-				M.layer = MOB_LAYER+0.05
-			if(SOUTH)
-				M.set_mob_offsets("pulledby", 0, 0-offset)
-				M.layer = MOB_LAYER-0.05
-			if(EAST)
-				M.set_mob_offsets("pulledby", 0+offset, 0)
-				M.layer = MOB_LAYER
-			if(WEST)
-				M.set_mob_offsets("pulledby", 0-offset, 0)
-				M.layer = MOB_LAYER
+	if(ISDIAGONALDIR(direction))
+		offset = round(offset * sqrt(0.5))
 
-/mob/living/proc/reset_pull_offsets(mob/living/M, override)
-	if(!override && M.buckled)
+	var/mob/living/offset_mob = target
+	var/offset_index = "pulledby"
+	if((cmode || target.cmode) && grab_state < GRAB_AGGRESSIVE && target.grab_state < GRAB_AGGRESSIVE)
+		target.clear_grab_offset("pulledby")
+		offset_mob = src
+		offset_index = "pulling"
+		direction = turn(direction, 180)
+	else
+		clear_grab_offset("pulling")
+		if(target.dir != turn(direction, 180))
+			target.setDir(direction)
+
+	var/x_offset = 0
+	var/y_offset = 0
+	if(direction & EAST)
+		x_offset = offset
+	else if(direction & WEST)
+		x_offset = -offset
+	if(direction & NORTH)
+		y_offset = offset
+	else if(direction & SOUTH)
+		y_offset = -offset
+	var/step_time
+	if(grab_state >= GRAB_AGGRESSIVE && offset_mob == moving_mob && offset_mob.glide_size > 0)
+		step_time = world.icon_size * world.tick_lag / offset_mob.glide_size
+	offset_mob.set_mob_offsets(offset_index, x_offset, y_offset, step_time)
+	offset_mob.layer = MOB_LAYER + 0.05 * SIGN(y_offset)
+
+/mob/living/proc/reset_pull_offsets(mob/living/target, override)
+	clear_grab_offset("pulling")
+	if(!override && target.buckled)
 		return
-	M.reset_offsets("pulledby")
-	M.layer = MOB_LAYER
-	//animate(M, pixel_x = 0 , pixel_y = 0, 1)
+	target.clear_grab_offset("pulledby")
 
 /mob/living
 	var/list/mob_offsets = list()
+	var/list/pending_grab_offsets
 
-/mob/living/proc/set_mob_offsets(index, _x = 0, _y = 0)
+/mob/living/proc/set_mob_offsets(index, _x = 0, _y = 0, step_time)
+	if(index == "pulledby" || index == "pulling")
+		queue_grab_offset(index, list("x" = _x, "y" = _y), step_time)
+		return
 	if(index)
 		if(mob_offsets[index])
 			reset_offsets(index)
-		mob_offsets[index] = list("x" = _x, "y" = _y)
-//		pixel_x = pixel_x + mob_offsets[index]["x"]
-//		pixel_y = pixel_y + mob_offsets[index]["y"]
+	mob_offsets[index] = list("x" = _x, "y" = _y)
 	update_transform()
 
 /mob/living/proc/reset_offsets(index)
-	if(index)
-		if(mob_offsets[index])
-//			animate(src, pixel_x = pixel_x - mob_offsets[index]["x"], pixel_y = pixel_y - mob_offsets[index]["y"], 1)
-//			pixel_x = pixel_x - mob_offsets[index]["x"]
-//			pixel_y = pixel_y - mob_offsets[index]["y"]
-			mob_offsets[index] = null
+	if(index == "pulledby" || index == "pulling")
+		clear_grab_offset(index)
+		return
+	if(index && mob_offsets[index])
+		mob_offsets[index] = null
 	update_transform()
+
+/mob/living/proc/clear_grab_offset(index)
+	if(!mob_offsets[index] && !pending_grab_offsets?[index])
+		return
+	queue_grab_offset(index, null)
+	layer = lying ? LYING_MOB_LAYER : MOB_LAYER
+
+/mob/living/proc/queue_grab_offset(index, list/new_offset, step_time)
+	LAZYSET(pending_grab_offsets, index, new_offset)
+	if(step_time)
+		apply_grab_offsets(step_time)
+		return
+	// Upgrading a grab can clear the old offset before setting the new one.
+	addtimer(CALLBACK(src, PROC_REF(apply_grab_offsets)), world.tick_lag, TIMER_UNIQUE)
+
+/mob/living/proc/apply_grab_offsets(step_time)
+	var/offset_changed = FALSE
+	for(var/index in pending_grab_offsets)
+		var/list/new_offset = pending_grab_offsets[index]
+		var/list/previous_offset = mob_offsets[index]
+		if(!new_offset && !previous_offset)
+			continue
+		if(new_offset && previous_offset && new_offset["x"] == previous_offset["x"] && new_offset["y"] == previous_offset["y"])
+			continue
+		mob_offsets[index] = new_offset
+		offset_changed = TRUE
+	pending_grab_offsets = null
+	if(offset_changed)
+		update_transform(animate_offsets = TRUE, offset_time = step_time)
 
 //mob verbs are a lot faster than object verbs
 //for more info on why this is not atom/pull, see examinate() in mob.dm
@@ -1034,7 +1063,7 @@
 	stuttering = 0
 	slurring = 0
 	jitteriness = 0
-	slowdown = 0
+	remove_status_effect(/datum/status_effect/debuff/slowed)
 	update_mobility()
 	stop_sound_channel(CHANNEL_HEARTBEAT)
 
@@ -1066,6 +1095,7 @@
 	if(buckled || lying)
 		wallpressed = FALSE
 		reset_offsets("wall_press")
+		update_wallpress_slowdown()
 		return FALSE
 	var/turf/newwall = get_step(newloc, wallpressed)
 	if(!T.Adjacent(newwall))
@@ -1107,19 +1137,29 @@
 		else
 			return FALSE
 
-	if(pulling)
+	var/atom/movable/pull_target = pulling
+	var/atom/old_pull_loc = pull_target?.loc
+	if(pull_target)
 		update_pull_movespeed()
 
 	. = ..()
 
 	update_sneak_invis()
 
+	if(. && isliving(pulling) && pulling != src)
+		// Let the moving sprite's tile glide carry the new offset.
+		var/atom/movable/moving_grab_mob = src
+		if(pulling == pull_target && pulling.loc != old_pull_loc)
+			moving_grab_mob = pulling
+		set_pull_offsets(pulling, grab_state, moving_grab_mob)
+
 	if(pulledby && moving_diagonally != FIRST_DIAG_STEP && get_dist(src, pulledby) > 1 && (pulledby != moving_from_pull))//separated from our puller and not in the middle of a diagonal move.
 		pulledby.stop_pulling()
 	else
-		if(isliving(pulledby))
-			var/mob/living/L = pulledby
-			L.set_pull_offsets(src, pulledby.grab_state)
+		if(isliving(pulledby) && pulledby != moving_from_pull)
+			var/mob/living/puller = pulledby
+			var/atom/movable/moving_grab_mob = . ? src : null
+			puller.set_pull_offsets(src, puller.grab_state, moving_grab_mob)
 
 //	if(active_storage && !(CanReach(active_storage.parent,view_only = TRUE)))
 	if(active_storage)
@@ -1522,10 +1562,6 @@
 		to_chat(src, span_warning("Someone is grabbing my arm!"))
 		return
 
-	if(istype(src, /mob/living/carbon/spirit))
-		to_chat(src, span_warning("Your hands pass right through \the [what]!"))
-		return
-
 	if(isliving(who))
 		var/mob/living/L = who
 		if(L.cmode && L.mobility_flags & MOBILITY_STAND && !L.restrained())
@@ -1578,10 +1614,6 @@
 
 	if(check_arm_grabbed(active_hand_index))
 		to_chat(src, span_warning("Someone is grabbing my arm!"))
-		return
-
-	if(istype(src, /mob/living/carbon/spirit))
-		to_chat(src, span_warning("My hands pass right through [target]!"))
 		return
 
 	if(!target.Adjacent(src))
@@ -1767,7 +1799,7 @@
 	return TRUE
 
 /mob/living/proc/can_use_guns(obj/item/G)//actually used for more than guns!
-	if(HAS_TRAIT(src, TRAIT_TINYPAWS))
+	if(HAS_TRAIT(src, TRAIT_WEAPONLESS))
 		to_chat(src, span_warning("I am unable to fire this!"))
 		return FALSE
 	if(G.trigger_guard == TRIGGER_GUARD_NONE)
@@ -2039,6 +2071,8 @@
 				lying = buckled.buckle_lying
 		if(!lying) //force them on the ground
 			lying = 90
+			if(dir & WEST)
+				lying = 270
 	else
 		mobility_flags |= MOBILITY_STAND
 		lying = 0
@@ -2216,6 +2250,22 @@ GLOBAL_LIST_INIT(sight_trait_signals, build_sight_trait_signals())
 		client.mouse_pointer_icon = ranged_ability.ranged_mousepointer
 
 /mob/living/vv_edit_var(var_name, var_value)
+	var/static/list/vv_stat_keys = list(
+		"STASTR" = STATKEY_STR,
+		"STAPER" = STATKEY_PER,
+		"STAINT" = STATKEY_INT,
+		"STACON" = STATKEY_CON,
+		"STAWIL" = STATKEY_WIL,
+		"STASPD" = STATKEY_SPD,
+		"STALUC" = STATKEY_LCK,
+	)
+	var/statkey = vv_stat_keys[var_name]
+	if(statkey)
+		if(!isnum(var_value))
+			return FALSE
+		change_stat(statkey, clamp(round(var_value), 1, 20) - get_stat(statkey))
+		datum_flags |= DF_VAR_EDITED
+		return TRUE
 	switch(var_name)
 		if ("maxHealth")
 			if (!isnum(var_value) || var_value <= 0)
@@ -2738,7 +2788,7 @@ GLOBAL_LIST_INIT(sight_trait_signals, build_sight_trait_signals())
 
 	if(stealthy)
 		to_chat(src, span_notice("I secretly offer [offered_item] to [offered_to]."))
-		to_chat(offered_to, span_notice("[offered_to] secretly offers [offered_item] to me..."))
+		to_chat(offered_to, span_notice("[src] secretly offers [offered_item] to me..."))
 	else if(!isnull(offered_glass_other) && istype(offered_glass_other) && offered_glass_other?.reagents?.maximum_volume > 0) // Credit to tmyqlfpir; allows for the clinking of everything up to blacksteel tankards.
 		playsound(src,offered_glass_other.reagents.maximum_volume > 50 ? 'sound/misc/clink_drink_big.ogg' : 'sound/misc/clink_drink.ogg', 100, TRUE) //Adds a new sound if the clinked container is above 50 drams in size.
 		addtimer(CALLBACK(src, PROC_REF(stop_offering_item)), 0.6 SECONDS)
@@ -2851,3 +2901,7 @@ GLOBAL_LIST_INIT(sight_trait_signals, build_sight_trait_signals())
 	if(QDELETED(src) || stat != DEAD) // skip if it was somehow revived in the meantime
 		return
 	dust()
+
+///the humanmob version of this proc accounts for hag names. in general, use real_name directly when you want to use it INTERNALLY. use get_unmasked_name if you want to display someone's "real name" to players
+/mob/living/proc/get_unmasked_name()
+	return real_name

@@ -1,6 +1,7 @@
 /mob/living/simple_animal/hostile/retaliate/rogue/infernal/watcher
 	anatomy_type = /datum/anatomy/orb
 	threat_point = 70
+	boss_class = BOSS_CLASS_WATCHER
 	icon = 'icons/mob/summonable/32x32.dmi'
 	name = "infernal watcher"
 	icon_state = "watcher"
@@ -28,7 +29,6 @@
 	simple_detect_bonus = 20
 	food_type = list()
 	footstep_type = FOOTSTEP_MOB_BAREFOOT
-	pooptype = null
 	STACON = 13
 	STASTR = 12
 	STASPD = 8

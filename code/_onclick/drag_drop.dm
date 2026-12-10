@@ -29,8 +29,13 @@
 		if(!(I.item_flags & ABSTRACT))
 			if(!L["icon-x"] || !L["icon-y"])
 				return
-			I.pixel_x = round(CLAMP(text2num(L["icon-x"]) - 16, -(world.icon_size/2), world.icon_size/2)/modifier, 1)
-			I.pixel_y = round(CLAMP(text2num(L["icon-y"]) - 16, -(world.icon_size/2), world.icon_size/2)/modifier, 1)
+			var/half_tile = world.icon_size / 2
+			var/click_x = text2num(L["icon-x"]) - half_tile
+			var/click_y = text2num(L["icon-y"]) - half_tile
+			var/target_x = I.base_pixel_x + round(clamp(click_x, -half_tile, half_tile) / modifier, 1)
+			var/target_y = I.base_pixel_y + round(clamp(click_y, -half_tile, half_tile) / modifier, 1)
+			var/duration = 0.4 SECONDS + rand(1, 2) * 0.1
+			animate(I, pixel_x = target_x, pixel_y = target_y, time = duration, easing = CUBIC_EASING)
 			return
 	return
 
@@ -311,6 +316,8 @@
 		charge_start_timeofday = REALTIMEOFDAY
 		sections = null //commented //From what I can tell, this used to be for the mouse icon changing per % of the cast.
 		goal = L.used_intent.get_chargetime() //How much charge to get in order to cast
+		if(L.used_intent.tranged && istype(L.used_intent.masteritem, /obj/item/gun))
+			L.notify_ranged_windup(goal, RANGED_EVADE_BOW_REACTION_MULT)
 		part = 1
 		lastplayed = 0
 		doneset = 0

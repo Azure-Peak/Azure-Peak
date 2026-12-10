@@ -219,8 +219,8 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 	if(client)
 		last_words = message
 		record_featured_stat(FEATURED_STATS_SPEAKERS, src)	//Yappin'
-	if(findtext(message, "Abyssor"))	//funni
-		record_round_statistic(STATS_ABYSSOR_REMEMBERED)
+	if(findtext(message, "Zizo"))	//scari
+		record_round_statistic(STATS_ZIZO_SAID)
 
 	spans |= speech_span
 
@@ -243,7 +243,7 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 	if(!message)
 		return
 
-	if(D.flags & SIGNLANG)
+	if(D?.flags & SIGNLANG)
 		send_speech_sign(message, message_range, src, bubble_type, spans, language, message_mode, original_message)
 	else
 		send_speech(message, message_range, src, bubble_type, spans, language, message_mode, original_message)
@@ -438,7 +438,8 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 				continue
 			if(get_dist(potential_listener, src) > message_range) //they're out of range of normal hearing
 				continue // don't check ghostwhisper prefs here, those are for admins
-			if(!is_in_zweb(src.z,potential_listener.z))
+			var/turf/potential_listener_turf = get_turf(potential_listener)
+			if(!is_in_zweb(speaker_turf.z,potential_listener_turf.z))
 				continue
 			listening |= potential_listener
 	// show to admins with ghostears/ghostwhisper on
@@ -451,7 +452,8 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 		if(get_dist(observer, src) > message_range) //they're out of range of normal hearing
 			if(eavesdropping_modes[message_mode] && !(admin.prefs.chat_toggles & CHAT_GHOSTWHISPER)) //they're whispering and we have hearing whispers at any range off
 				continue
-		if(!is_in_zweb(src.z,observer.z))
+		var/turf/observer_turf = get_turf(observer)
+		if(!is_in_zweb(speaker_turf.z,observer_turf.z))
 			continue
 		listening |= observer
 		admin_listeners[observer] = TRUE
@@ -479,7 +481,7 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 		if(istype(AM, /obj/item/listeningdevice)) // Very evil snowflake code.
 			hearall = TRUE
 		listener_has_ceiling = listener_ceiling && !istransparentturf(listener_ceiling)
-		if(!hearall && !Zs_too && !admin_listeners[AM] && AM.z != src.z)
+		if(!hearall && !Zs_too && !admin_listeners[AM] && speaker_turf.z != listener_turf.z)
 			continue
 		var/keenears = HAS_TRAIT(AM, TRAIT_KEENEARS)
 		if(!hearall && Zs_too && listener_turf.z != speaker_turf.z && !Zs_all)
@@ -624,7 +626,13 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 
 /mob/living/proc/treat_message(message, language, capitalize_message = TRUE)
 	if(HAS_TRAIT(src, TRAIT_ZOMBIE_SPEECH) && !ispath(language, /datum/language/undead))
-		message = "[repeat_string(rand(1, 3), "U")][repeat_string(rand(1, 6), "H")]..."
+		message = pick(
+		"[repeat_string(rand(1, 3), "U")][repeat_string(rand(1, 6), "H")]...",
+		"[repeat_string(rand(1, 3), "R")][repeat_string(rand(1, 2), "U")][repeat_string(rand(1, 3), "G")][repeat_string(rand(1, 2), "H")]...",
+		"G[repeat_string(rand(1, 4), "R")]G[repeat_string(rand(1, 2), "H")]...",
+		"[repeat_string(rand(1, 2), "U")][repeat_string(rand(1, 3), "R")][repeat_string(rand(1, 5), "H")]...",
+		"[repeat_string(rand(1, 3), "R")][repeat_string(rand(1, 2), "G")][repeat_string(rand(1, 4), "H")]...")
+		//five varients for non-zizocant! yippie! we are probably never going to use this outside of zombies but whatever.
 	else if(HAS_TRAIT(src, TRAIT_GARGLE_SPEECH))
 		message = vocal_cord_torn(message)
 

@@ -56,8 +56,7 @@
 	H.STAPER = 10
 	H.STAINT = 1
 
-	H.become_skeleton() //Ensures no matter what, we become a skeleton correctly.
-	H.choose_name_popup("Decrepit Feral")
+	H.become_skeleton(FALSE) //Ensures no matter what, we become a skeleton correctly.
 	to_chat(H, span_danger("You are a disposable antagonist, expect to die rather quickly. Now go cause problems and stir some conflict! Remember to roleplay where possible."))
 
 	ADD_TRAIT(H, TRAIT_MEDIUMARMOR, TRAIT_GENERIC)
@@ -86,9 +85,10 @@
 	l_hand = /obj/item/rogueweapon/shield/tower/metal/alloy //guarrenteed ancient shield, its going to break pretty fast.
 	H.adjust_blindness(-3)
 	var/weapons = list("Gladius","Spear","Flail","Khopesh","Axe","Mace")
-	var/weapon_choice = input(H, "Choose your DECREPIT WEAPON.", "RAGE AGAINST THE LYVING.") as anything in weapons
+	var/tabards = list("Black Jupon", "Black Tabard", "Black Cloak", "Black Toga")
+	var/list/answers = H.select_skeleton_features(FALSE, list("Weapon" = weapons, "Cloak" = tabards), "Decrepit Feral", TRUE)
 	H.set_blindness(0)
-	switch(weapon_choice)
+	switch(answers?["Weapon"])
 		if("Gladius")
 			r_hand = /obj/item/rogueweapon/sword/short/gladius/agladius
 			H.adjust_skillrank(/datum/skill/combat/swords, 1, TRUE)
@@ -108,9 +108,7 @@
 			beltr = /obj/item/rogueweapon/mace/alloy
 			H.adjust_skillrank(/datum/skill/combat/maces, 1, TRUE)
 
-	var/tabards = list("Black Jupon", "Black Tabard", "Black Cloak", "Black Toga")
-	var/tabard_choice = input(H, "Choose your CLOAK.", "BEAR YOUR HERALDRY.") as anything in tabards
-	switch(tabard_choice)
+	switch(answers?["Cloak"])
 		if("Black Jupon")
 			cloak = /obj/item/clothing/cloak/tabard/stabard/surcoat/necro
 		if("Black Tabard")
@@ -142,8 +140,7 @@
 	H.STAPER = 12 //Players are smarter than NPCs, so they don't get much if, any range at all.
 	H.STAINT = 1
 
-	H.become_skeleton() //Ensures no matter what, we become a skeleton correctly.
-	H.choose_name_popup("Decrepit Feral")
+	H.become_skeleton(FALSE) //Ensures no matter what, we become a skeleton correctly.
 	to_chat(H, span_danger("You are a disposable antagonist, expect to die rather quickly. Now go cause problems and stir some conflict! Remember to roleplay where possible."))
 
 	ADD_TRAIT(H, TRAIT_MEDIUMARMOR, TRAIT_GENERIC)
@@ -168,8 +165,8 @@
 	//Knife is default softlock protection sidearm, difference is you don't suck at it here as much.
 
 	var/tabards = list("Black Jupon", "Black Tabard", "Black Cloak", "Black Toga")
-	var/tabard_choice = input(H, "Choose your CLOAK.", "BEAR YOUR HERALDRY.") as anything in tabards
-	switch(tabard_choice)
+	var/list/answers = H.select_skeleton_features(FALSE, list("Cloak" = tabards), "Decrepit Feral", TRUE)
+	switch(answers?["Cloak"])
 		if("Black Jupon")
 			cloak = /obj/item/clothing/cloak/tabard/stabard/surcoat/necro
 		if("Black Tabard")
@@ -201,8 +198,7 @@
 	H.STAPER = 9
 	H.STAINT = 1
 
-	H.become_skeleton() //Ensures no matter what, we become a skeleton correctly.
-	H.choose_name_popup("Decrepit Feral")
+	H.become_skeleton(FALSE) //Ensures no matter what, we become a skeleton correctly.
 	to_chat(H, span_danger("You are a disposable antagonist, expect to die rather quickly. Now go cause problems and stir some conflict! Remember to roleplay where possible."))
 
 	ADD_TRAIT(H, TRAIT_HEAVYARMOR, TRAIT_GENERIC)
@@ -223,19 +219,19 @@
 	gloves = /obj/item/clothing/gloves/roguetown/plate/aalloy
 	H.adjust_blindness(-3)
 	var/weapons = list("Greatsword","Grand Mace")
-	var/weapon_choice = input(H, "Choose your DECREPIT WEAPON.", "RAGE AGAINST THE LYVING.") as anything in weapons
+	var/armors = list("Savoyard + Cuirass & Hauberk", "Bascinet + Heavy Hauberk")
+	var/tabards = list("Black Jupon", "Black Tabard", "Black Cloak", "Black Toga")
+	var/list/answers = H.select_skeleton_features(FALSE, list("Weapon" = weapons, "Plate" = armors, "Cloak" = tabards), "Decrepit Feral", TRUE)
 	H.set_blindness(0)
-	switch(weapon_choice)
+	switch(answers?["Weapon"])
 		if("Greatsword")
 			r_hand = /obj/item/rogueweapon/greatsword/aalloy
 			H.adjust_skillrank(/datum/skill/combat/swords, 1, TRUE)
 		if("Grand Mace")
 			r_hand = /obj/item/rogueweapon/mace/goden/aalloy
 			H.adjust_skillrank(/datum/skill/combat/maces, 1, TRUE)
-	var/armors = list("Sayovard + Cuirass & Hauberk", "Bascinet + Heavy Hauberk")
-	var/armor_choice = input(H, "Choose your PLATE.", "SHRUG OFF THINE BLOWS.") as anything in armors
-	switch(armor_choice)
-		if("Sayovard + Cuirass & Hauberk")
+	switch(answers?["Plate"])
+		if("Savoyard + Cuirass & Hauberk")
 			head = /obj/item/clothing/head/roguetown/helmet/heavy/guard/aalloy
 			shirt = /obj/item/clothing/suit/roguetown/armor/chainmail/hauberk/aalloy
 			wrists = /obj/item/clothing/wrists/roguetown/bracers/aalloy
@@ -245,9 +241,7 @@
 			wrists = /obj/item/clothing/wrists/roguetown/bracers/aalloy/chain
 			shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/light
 			armor = /obj/item/clothing/suit/roguetown/armor/chainmail/hauberk/aalloy/heavy
-	var/tabards = list("Black Jupon", "Black Tabard", "Black Cloak", "Black Toga")
-	var/tabard_choice = input(H, "Choose your CLOAK.", "BEAR YOUR HERALDRY.") as anything in tabards
-	switch(tabard_choice)
+	switch(answers?["Cloak"])
 		if("Black Jupon")
 			cloak = /obj/item/clothing/cloak/tabard/stabard/surcoat/necro
 		if("Black Tabard")

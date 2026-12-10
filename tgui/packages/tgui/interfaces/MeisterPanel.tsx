@@ -13,10 +13,12 @@ import {
 } from './common/parchment';
 import { InstitutionalTab } from './MeisterPanel/InstitutionalTab';
 import { LedgerTab } from './MeisterPanel/LedgerTab';
+import { MercenaryTab } from './MeisterPanel/MercenaryTab';
 import { PatronageTab } from './MeisterPanel/PatronageTab';
 import { PersonalTab } from './MeisterPanel/PersonalTab';
 import { PollLevyTab } from './MeisterPanel/PollLevyTab';
 import type { Data, TabKey } from './MeisterPanel/types';
+import { formatMammon } from './common/format';
 
 export const MeisterPanel = () => {
   const { data, act } = useBackend<Data>();
@@ -37,7 +39,7 @@ export const MeisterPanel = () => {
           <div style={subtitleStyle}>
             Day {data.day} &middot; Personal balance:{' '}
             <span style={{ color: SEAL_AMBER, fontWeight: 'bold' }}>
-              {data.account_balance}m
+              {formatMammon(data.account_balance)}m
             </span>
           </div>
           <hr style={rulerStyle} />
@@ -77,6 +79,14 @@ export const MeisterPanel = () => {
             >
               Ledger
             </div>
+            {!!data.merc && (
+              <div
+                style={tabStyle(tab === 'mercenary')}
+                onClick={() => setTab('mercenary')}
+              >
+                Mercenary
+              </div>
+            )}
           </div>
 
           {tab === 'personal' && <PersonalTab data={data} act={act} />}
@@ -88,6 +98,9 @@ export const MeisterPanel = () => {
           )}
           {tab === 'polllevy' && <PollLevyTab data={data} act={act} />}
           {tab === 'ledger' && <LedgerTab data={data} act={act} />}
+          {tab === 'mercenary' && !!data.merc && (
+            <MercenaryTab data={data} act={act} />
+          )}
         </div>
       </Window.Content>
     </Window>

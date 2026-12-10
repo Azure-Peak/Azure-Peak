@@ -27,8 +27,8 @@
 		real_name = "direvolf" //So we don't get a random name
 		faction += "wolfs" // It IS a wolf
 
-/mob/living/carbon/human/species/wildshape/direvolf/buckle_mob(mob/living/target, force = TRUE, check_loc = TRUE, lying_buckle = FALSE, hands_needed = 0, target_hands_needed = 0)
-	. = ..(target, force, check_loc, lying_buckle, hands_needed, target_hands_needed)
+/mob/living/carbon/human/species/wildshape/direvolf/buckle_mob(mob/living/target, force = TRUE, check_loc = TRUE, lying_buckle = FALSE)
+	. = ..(target, force, check_loc, lying_buckle)
 
 /datum/species/shapedirewolf
 	name = "direwolf"
@@ -117,7 +117,7 @@
 	item_state = null
 	lefthand_file = null
 	righthand_file = null
-	icon = 'icons/roguetown/weapons/misc32.dmi'
+	icon = 'icons/roguetown/weapons/unarmed32.dmi'
 	max_blade_int = 600
 	max_integrity = 600
 	force = 25

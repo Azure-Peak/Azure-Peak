@@ -1,6 +1,7 @@
 //** ARCHETYPES **//
 
 /datum/npc_archetype/searaider
+	tactics = NPC_TACTICS_BASIC
 	name = "Sea Raider"
 	stat_modifiers = list("perception" = -2, "strength" = 1)
 	job = "Sea Raider"
@@ -41,14 +42,6 @@
 	)
 	ai_controller = /datum/ai_controller/human_npc/archer
 
-/datum/npc_archetype/searaider/archer/scarce
-	name = "Sea Raider Archer (Scarce Arrows)"
-	loadouts = list(
-		/datum/npc_loadout/armor/medium/scavenged/archer,
-		/datum/npc_loadout/kit/searaider_flavor/archer,
-		/datum/npc_loadout/weapon/searaider_bow/scarce,
-	)
-
 /datum/npc_archetype/searaider/archer/reaver
 	name = "Sea Raider Archer (Reaver Arrows)"
 	loadouts = list(
@@ -65,7 +58,7 @@
 	traits = list(TRAIT_BADTRAINER)
 	brawl = SKILL_LEVEL_EXPERT
 	skills = list(
-		/datum/skill/combat/swords = SKILL_LEVEL_MASTER,
+		/datum/skill/combat/swords = SKILL_LEVEL_EXPERT,
 		/datum/skill/combat/axes = SKILL_LEVEL_EXPERT,
 	)
 	loadouts = list(
@@ -131,7 +124,7 @@
 /datum/npc_body/northern_commoner/searaider
 	male_name_file = "strings/rt/names/human/vikingm.txt"
 	female_name_file = "strings/rt/names/human/vikingf.txt"
-	aggro_lines_file = "strings/rt/searaideraggrolines.txt"
+	voice = /datum/npc_voice/sea_raider
 	voicepack_chance = 100
 	voicepacks = list(
 		list(/datum/voicepack/male/warrior, /datum/voicepack/female/warrior),
@@ -165,6 +158,10 @@
 	shoes = list(
 		/obj/item/clothing/shoes/roguetown/boots/leather/reinforced = 70,
 		/obj/item/clothing/shoes/roguetown/boots/furlinedboots = 30,
+	)
+	mask = list(
+		/obj/item/clothing/mask/rogue/skullmask = 1,
+		/obj/item/clothing/mask/rogue/facemask/padded/shoddy = 1,
 	)
 
 /datum/npc_loadout/kit/searaider_flavor/archer
@@ -226,9 +223,6 @@
 	r_hand = /obj/item/rogueweapon/sword/iron
 	backr = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/recurve
 	backl = /obj/item/quiver/npc
-
-/datum/npc_loadout/weapon/searaider_bow/scarce
-	backl = /obj/item/quiver/arrows/scarce
 
 /datum/npc_loadout/weapon/searaider_bow/reaver
 	backl = /obj/item/quiver/randomfill/reaver

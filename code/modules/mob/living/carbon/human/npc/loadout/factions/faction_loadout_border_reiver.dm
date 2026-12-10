@@ -9,6 +9,7 @@
 	traits = list(TRAIT_STEELHEARTED)
 
 /datum/npc_archetype/border_reiver/lowgear
+	tactics = NPC_TACTICS_BASIC
 	name = "Border Reiver (Low Gear)"
 	statpack = /datum/npc_statpack/light/t2
 	melee = SKILL_LEVEL_JOURNEYMAN
@@ -51,7 +52,7 @@
 /datum/npc_body/border_reiver
 	species_pool = NPC_RACES_TYPES
 	beards = FALSE
-	aggro_lines_file = "strings/rt/highwaymanaggrolines.txt"
+	voice = /datum/npc_voice/bandit
 
 /datum/npc_body/border_reiver/get_head_sellprice()
 	return HEAD_BOUNTY_REIVER
@@ -101,11 +102,16 @@
 	)
 	pants = /obj/item/clothing/under/roguetown/tights
 	shoes = /obj/item/clothing/shoes/roguetown/boots
+	mask = list(
+		/obj/item/clothing/mask/rogue/facemask/padded/shoddy = 2,
+		/obj/item/clothing/mask/rogue/ragmask/black = 1,
+	)
+	gloves = /obj/item/clothing/gloves/roguetown/fingerless_leather
 
 /datum/npc_loadout/kit/reiver_flavor/mounted
 	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/lord
 	neck = /obj/item/clothing/neck/roguetown/leather
-	mask = /obj/item/clothing/head/roguetown/armingcap/padded
+	mask = /obj/item/clothing/mask/rogue/facemask/padded/shoddy
 	gloves = /obj/item/clothing/gloves/roguetown/angle
 	shoes = /obj/item/clothing/shoes/roguetown/ridingboots
 

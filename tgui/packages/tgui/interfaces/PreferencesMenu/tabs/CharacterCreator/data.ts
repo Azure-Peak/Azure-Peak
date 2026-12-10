@@ -210,6 +210,8 @@ export type ExamineData = {
   erpprefs: string | null; // null indicates unset
   rumour: string | null; // null indicates unset
   noble_gossip: string | null; // null indicates unset
+  secrets: Record<string, string | null>; // null indicates unset
+  secrets_cached: Record<string, TrustedHTML | null>;
 
   flavortext_cached: TrustedHTML | null; // null indicates unset
   nsfwflavortext_cached: TrustedHTML | null; // null indicates unset
@@ -233,6 +235,7 @@ export type IdentityData = {
   species_base_name: string;
   species_sub_name: string;
   species_check: BooleanLike;
+  race_title: string | null;
   race_bonus: string | null; // null indicates no race bonus
 
   nickname: string;
@@ -327,6 +330,13 @@ export type CharFlaw = {
   warning: BooleanLike;
   max_choices: number;
   picked_choices: { index: number; choice: string }[];
+};
+
+// --------------- PoliticsData ---------------
+export type PoliticsData = {
+  political_faction: string;
+  estate_region: string;
+  psydonite: BooleanLike;
 };
 
 // --------------- VillainData ---------------

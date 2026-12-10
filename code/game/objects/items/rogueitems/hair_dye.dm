@@ -14,7 +14,7 @@
 	var/mob/living/carbon/human/H = M
 
 	var/list/choices = list("hair color", "facial hair color", "natural gradient", "natural gradient color", "dye gradient", "dye gradient color")
-	var/chosen = input(user, "What would you like to dye?", "Hair Dye") as null|anything in choices
+	var/chosen = tgui_input_list(user, "What would you like to dye?", "Hair Dye", null|choices)
 
 	if(!chosen || !user.canUseTopic(src, BE_CLOSE, FALSE, NO_TK))
 		return
@@ -54,10 +54,7 @@
 						head.remove_bodypart_feature(current_hair)
 						head.add_bodypart_feature(new_hair)
 						use_cream()
-						H.dna.species.handle_body(H)
 						H.update_body()
-						H.update_hair()
-						H.update_body_parts()
 						user.visible_message(span_notice("[user] dyes [H]'s hair."), span_notice("You dye [H == user ? "your" : "[H]'s"] hair."))
 
 		if("facial hair color")
@@ -90,8 +87,6 @@
 						head.add_bodypart_feature(new_facial)
 						use_cream()
 						H.update_body()
-						H.update_hair()
-						H.update_body_parts()
 						user.visible_message(span_notice("[user] dyes [H]'s facial hair."), span_notice("You dye [H == user ? "your" : "[H]'s"] facial hair."))
 
 		if("natural gradient")
@@ -100,7 +95,7 @@
 			for(var/gradient_type in GLOB.hair_gradients)
 				valid_gradients[gradient_type] = gradient_type
 
-			var/new_style = input(user, "Choose your natural gradient", "Hair Gradient") as null|anything in valid_gradients
+			var/new_style = tgui_input_list(user, "Choose your natural gradient", "Hair Gradient", null|valid_gradients)
 			if(new_style)
 				if(!do_after(user, 30 SECONDS, target = H))
 					to_chat(user, span_warning("The dyeing was interrupted!"))
@@ -128,7 +123,7 @@
 						head.remove_bodypart_feature(current_hair)
 						head.add_bodypart_feature(new_hair)
 						use_cream()
-						H.update_hair()
+						H.rebuild_obscured_flags()
 						user.visible_message(span_notice("[user] dyes [H]'s natural gradient."), span_notice("You dye [H == user ? "your" : "[H]'s"] natural gradient."))
 
 		if("natural gradient color")
@@ -163,7 +158,7 @@
 						head.remove_bodypart_feature(current_hair)
 						head.add_bodypart_feature(new_hair)
 						use_cream()
-						H.update_hair()
+						H.rebuild_obscured_flags()
 						user.visible_message(span_notice("[user] dyes [H]'s natural gradient."), span_notice("You dye [H == user ? "your" : "[H]'s"] natural gradient."))
 
 		if("dye gradient")
@@ -172,7 +167,7 @@
 			for(var/gradient_type in GLOB.hair_gradients)
 				valid_gradients[gradient_type] = gradient_type
 
-			var/new_style = input(user, "Choose your dye gradient", "Hair Gradient") as null|anything in valid_gradients
+			var/new_style = tgui_input_list(user, "Choose your dye gradient", "Hair Gradient", null|valid_gradients)
 			if(new_style)
 				if(!do_after(user, 30 SECONDS, target = H))
 					to_chat(user, span_warning("The dyeing was interrupted!"))
@@ -200,7 +195,7 @@
 						head.remove_bodypart_feature(current_hair)
 						head.add_bodypart_feature(new_hair)
 						use_cream()
-						H.update_hair()
+						H.rebuild_obscured_flags()
 						user.visible_message(span_notice("[user] dyes [H]'s gradient."), span_notice("You dye [H == user ? "your" : "[H]'s"] gradient."))
 
 		if("dye gradient color")
@@ -235,7 +230,7 @@
 						head.remove_bodypart_feature(current_hair)
 						head.add_bodypart_feature(new_hair)
 						use_cream()
-						H.update_hair()
+						H.rebuild_obscured_flags()
 						user.visible_message(span_notice("[user] dyes [H]'s gradient."), span_notice("You dye [H == user ? "your" : "[H]'s"] gradient."))
 
 /obj/item/hair_dye_cream/proc/use_cream()

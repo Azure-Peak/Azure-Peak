@@ -345,7 +345,7 @@
 	. = ..()
 	if(.)
 		var/damage = rand(M.melee_damage_lower, M.melee_damage_upper)
-		if(check_shields(M, damage, "the [M.name]", MELEE_ATTACK, M.armor_penetration))
+		if(check_shields(M, damage, "the [M.name]", MELEE_ATTACK))
 			return FALSE
 		var/zones = M.zone_selected
 		if(!M.ckey)
@@ -357,7 +357,10 @@
 		var/obj/item/bodypart/affecting = get_bodypart(M.ckey ? ran_zone(dam_zone) : check_zone(dam_zone))
 		if(!affecting)
 			affecting = get_bodypart(BODY_ZONE_CHEST)
-		var/armor = run_armor_check(affecting, M.d_type, armor_penetration = M.armor_penetration, damage = damage)
+		var/datum/intent/attack_intent = M.a_intent
+		var/d_type = attack_intent.item_d_type
+		var/pen_info = get_pen_info(src, M, get_best_worn_armor(affecting.body_zone, d_type), affecting.body_zone, d_type, attack_intent.penfactor)
+		var/armor = run_armor_check(affecting, d_type, armor_penetration = attack_intent.penfactor, damage = damage, blade_dulling = attack_intent.blade_class, pen_info = pen_info)
 		next_attack_msg.Cut()
 
 		var/nodmg = FALSE
@@ -506,7 +509,6 @@
 		if(head_clothes)
 			if(!(head_clothes.resistance_flags & UNACIDABLE))
 				head_clothes.acid_act(acidpwr, acid_volume)
-				update_inv_glasses()
 				update_inv_wear_mask()
 				update_inv_neck()
 				update_inv_head()
@@ -529,7 +531,6 @@
 		if(chest_clothes)
 			if(!(chest_clothes.resistance_flags & UNACIDABLE))
 				chest_clothes.acid_act(acidpwr, acid_volume)
-				update_inv_w_uniform()
 				update_inv_wear_suit()
 			else
 				to_chat(src, span_notice("My [chest_clothes.name] protects my body from the acid!"))
@@ -561,7 +562,6 @@
 			if(!(arm_clothes.resistance_flags & UNACIDABLE))
 				arm_clothes.acid_act(acidpwr, acid_volume)
 				update_inv_gloves()
-				update_inv_w_uniform()
 				update_inv_wear_suit()
 			else
 				to_chat(src, span_notice("My [arm_clothes.name] protects my arms and hands from the acid!"))
@@ -587,7 +587,6 @@
 			if(!(leg_clothes.resistance_flags & UNACIDABLE))
 				leg_clothes.acid_act(acidpwr, acid_volume)
 				update_inv_shoes()
-				update_inv_w_uniform()
 				update_inv_wear_suit()
 			else
 				to_chat(src, span_notice("My [leg_clothes.name] protects my legs and feet from the acid!"))
@@ -610,7 +609,7 @@
 				emote("scream")
 				facial_hairstyle = "Shaved"
 				hairstyle = "Bald"
-				update_hair()
+				rebuild_obscured_flags()
 				ADD_TRAIT(src, TRAIT_DISFIGURED, TRAIT_GENERIC)
 
 		update_damage_overlays()

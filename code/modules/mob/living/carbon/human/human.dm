@@ -13,7 +13,7 @@
 					user.visible_message("<span class='danger'>[user] starts to shave [src]'s stubble with [held_item].</span>")
 				if(do_after(user, 50, needhand = 1, target = src))
 					has_stubble = FALSE
-					update_hair()
+					rebuild_obscured_flags()
 				else
 					held_item.melee_attack_chain(user, src, params)
 			else if(facial_hairstyle != "None")
@@ -23,7 +23,7 @@
 					user.visible_message("<span class='danger'>[user] starts to shave [src]'s facehairs with [held_item].</span>")
 				if(do_after(user, 50, needhand = 1, target = src))
 					facial_hairstyle = "None"
-					update_hair()
+					rebuild_obscured_flags()
 					record_round_statistic(STATS_BEARDS_SHAVED)
 					if(dna?.species)
 						if(dna.species.id == "dwarf")
@@ -32,7 +32,7 @@
 					held_item.melee_attack_chain(user, src, params)
 		return
 	if(user == src)
-		if(get_num_arms(FALSE) < 1)
+		if(get_num_arms(FALSE) < 1 || cmode)
 			return
 		if(user.zone_selected == BODY_ZONE_PRECISE_GROIN)
 			if(get_location_accessible(src, BODY_ZONE_PRECISE_GROIN, skipundies = TRUE))
@@ -59,10 +59,11 @@
 		if(user.zone_selected == BODY_ZONE_CHEST)
 			if(!piercings_item)
 				return
-			var/under_clothes = get_location_accessible(src, BODY_ZONE_CHEST, skipundies = TRUE)
-			src.visible_message(span_notice("[src] begins to take off [piercings_item][under_clothes ? " from under their clothes" : ""]..."))
-			var/delay = under_clothes ? 25 : 40
-			if(do_after(user, delay, target = src))
+			if(!get_location_accessible(src, BODY_ZONE_CHEST))
+				to_chat(src, span_warning("My chest is covered."))
+				return
+			src.visible_message(span_notice("[src] begins to take off [piercings_item]..."))
+			if(do_after(user, 25, target = src))
 				var/obj/item/bodypart/chest = get_bodypart(BODY_ZONE_CHEST)
 				chest.remove_bodypart_feature(piercings_item.piercings_feature)
 				piercings_item.forceMove(get_turf(src))
@@ -167,7 +168,7 @@
 		for(var/datum/weakref/W as anything in incoming_fellowship_invites)
 			var/datum/fellowship/F = W.resolve()
 			if(F)
-				F.remove_pending_invite(real_name)
+				F.remove_pending_invite(weak_reference)
 		incoming_fellowship_invites.Cut()
 	return ..()
 
@@ -371,7 +372,6 @@
 		facial_hairstyle = "Shaved"
 	hairstyle = pick("Bedhead", "Bedhead 2", "Bedhead 3")
 	update_body()
-	update_hair()
 
 /mob/living/carbon/human/proc/do_cpr(mob/living/carbon/C)
 	CHECK_DNA_AND_SPECIES(C)
@@ -599,96 +599,18 @@
 			else
 				hud_used.healthdoll.icon_state = "healthdoll_DEAD"*/
 
-		if(hud_used.stamina)
-			if(stat != DEAD)
-				. = 1
-				if(stamina >= max_stamina)
-					hud_used.stamina.icon_state = "stam0"
-				else if(stamina > max_stamina*0.95)
-					hud_used.stamina.icon_state = "stam5"
-				else if(stamina > max_stamina*0.90)
-					hud_used.stamina.icon_state = "stam10"
-				else if(stamina > max_stamina*0.85)
-					hud_used.stamina.icon_state = "stam15"
-				else if(stamina > max_stamina*0.80)
-					hud_used.stamina.icon_state = "stam20"
-				else if(stamina > max_stamina*0.75)
-					hud_used.stamina.icon_state = "stam25"
-				else if(stamina > max_stamina*0.70)
-					hud_used.stamina.icon_state = "stam30"
-				else if(stamina > max_stamina*0.65)
-					hud_used.stamina.icon_state = "stam35"
-				else if(stamina > max_stamina*0.60)
-					hud_used.stamina.icon_state = "stam40"
-				else if(stamina > max_stamina*0.55)
-					hud_used.stamina.icon_state = "stam45"
-				else if(stamina > max_stamina*0.50)
-					hud_used.stamina.icon_state = "stam50"
-				else if(stamina > max_stamina*0.45)
-					hud_used.stamina.icon_state = "stam55"
-				else if(stamina > max_stamina*0.40)
-					hud_used.stamina.icon_state = "stam60"
-				else if(stamina > max_stamina*0.35)
-					hud_used.stamina.icon_state = "stam65"
-				else if(stamina > max_stamina*0.30)
-					hud_used.stamina.icon_state = "stam70"
-				else if(stamina > max_stamina*0.25)
-					hud_used.stamina.icon_state = "stam75"
-				else if(stamina > max_stamina*0.20)
-					hud_used.stamina.icon_state = "stam80"
-				else if(stamina > max_stamina*0.15)
-					hud_used.stamina.icon_state = "stam85"
-				else if(stamina > max_stamina*0.10)
-					hud_used.stamina.icon_state = "stam90"
-				else if(stamina > max_stamina*0.05)
-					hud_used.stamina.icon_state = "stam95"
-				else if(stamina >= 0)
-					hud_used.stamina.icon_state = "stam100"
-		if(hud_used.energy)
-			if(stat != DEAD)
-				. = 1
-				if(energy <= 0)
-					hud_used.energy.icon_state = "energy0"
-				else if(energy > max_energy*0.95)
-					hud_used.energy.icon_state = "energy100"
-				else if(energy > max_energy*0.90)
-					hud_used.energy.icon_state = "energy95"
-				else if(energy > max_energy*0.85)
-					hud_used.energy.icon_state = "energy90"
-				else if(energy > max_energy*0.80)
-					hud_used.energy.icon_state = "energy85"
-				else if(energy > max_energy*0.75)
-					hud_used.energy.icon_state = "energy80"
-				else if(energy > max_energy*0.70)
-					hud_used.energy.icon_state = "energy75"
-				else if(energy > max_energy*0.65)
-					hud_used.energy.icon_state = "energy70"
-				else if(energy > max_energy*0.60)
-					hud_used.energy.icon_state = "energy65"
-				else if(energy > max_energy*0.55)
-					hud_used.energy.icon_state = "energy60"
-				else if(energy > max_energy*0.50)
-					hud_used.energy.icon_state = "energy55"
-				else if(energy > max_energy*0.45)
-					hud_used.energy.icon_state = "energy50"
-				else if(energy > max_energy*0.40)
-					hud_used.energy.icon_state = "energy45"
-				else if(energy > max_energy*0.35)
-					hud_used.energy.icon_state = "energy40"
-				else if(energy > max_energy*0.30)
-					hud_used.energy.icon_state = "energy35"
-				else if(energy > max_energy*0.25)
-					hud_used.energy.icon_state = "energy30"
-				else if(energy > max_energy*0.20)
-					hud_used.energy.icon_state = "energy25"
-				else if(energy > max_energy*0.15)
-					hud_used.energy.icon_state = "energy20"
-				else if(energy > max_energy*0.10)
-					hud_used.energy.icon_state = "energy15"
-				else if(energy > max_energy*0.05)
-					hud_used.energy.icon_state = "energy10"
-				else if(energy > 0)
-					hud_used.energy.icon_state = "energy5"
+		update_stamina_hud()
+		update_energy_hud()
+
+/mob/living/carbon/human/update_stamina_hud()
+	if(!client || !hud_used?.stamina || stat == DEAD)
+		return
+	hud_used.stamina.set_meter_fill(max_stamina ? 1 - stamina / max_stamina : 0)
+
+/mob/living/carbon/human/update_energy_hud()
+	if(!client || !hud_used?.energy || stat == DEAD)
+		return
+	hud_used.energy.set_meter_fill(max_energy ? energy / max_energy : 0)
 
 /mob/living/carbon/human/fully_heal(admin_revive = FALSE, break_restraints = FALSE)
 	dna?.species.spec_fully_heal(src)
@@ -772,6 +694,8 @@
 							return
 					client.prefs?.save_preferences()
 					client.prefs?.save_character()
+					message_admins(span_danger("[key_name_admin(usr)] purged the [choice] portion of [key_name_admin(src)]'s saved slot."))
+					log_message("had the [choice] portion of their saved slot purged by [key_name(usr)]", LOG_ADMIN)
 
 	if(href_list[VV_HK_PURGE_SLOT])
 		if(!check_rights(R_SPAWN))
@@ -780,6 +704,8 @@
 			return
 		if(alert(usr,"This will irreversibly purge this ENTIRE character's slot (OOC, FT, OOC Ex.)","PURGE","PURGE","Nevermind") == "PURGE")
 			if(alert(usr,"This cannot be undone. Are you sure?","DON'T FATFINGER THIS","Yes","No") == "Yes")
+				message_admins(span_danger("[key_name_admin(usr)] purged the entire saved slot of [key_name_admin(src)]."))
+				log_message("had their entire saved slot purged by [key_name(usr)]", LOG_ADMIN)
 				flavortext = null
 				nsfwflavortext = null
 				erpprefs = null
@@ -809,14 +735,18 @@
 			return
 		if(!client || !client.prefs)
 			return
+		message_admins(span_danger("[key_name_admin(usr)] reapplied the preferences of [key_name_admin(src)]."))
+		log_message("had their preferences reapplied by [key_name(usr)]", LOG_ADMIN)
 		client.prefs.copy_to(src, TRUE, FALSE)
 	if(href_list[VV_HK_SET_SPECIES])
 		if(!check_rights(R_SPAWN))
 			return
-		var/result = input(usr, "Please choose a new species","Species") as null|anything in GLOB.species_list
+		var/result = tgui_input_list(usr, "Please choose a new species","Species", null|GLOB.species_list)
 		if(result)
 			var/newtype = GLOB.species_list[result]
 			admin_ticket_log("[key_name_admin(usr)] has modified the bodyparts of [src] to [result]")
+			message_admins(span_danger("[key_name_admin(usr)] set the species of [key_name_admin(src)] to [result]."))
+			log_message("had their species set to [result] by [key_name(usr)]", LOG_ADMIN)
 			set_species(newtype)
 
 /mob/living/carbon/human/MouseDrop_T(atom/dragged, mob/living/user)
@@ -884,7 +814,7 @@
 		if(do_after(src, carrydelay, TRUE, target))
 			//Second check to make sure they're still valid to be carried
 			if(can_be_firemanned(target) && !incapacitated(FALSE, TRUE))
-				buckle_mob(target, TRUE, TRUE, 90, 0, 0)
+				buckle_mob(target, TRUE, TRUE, 90)
 				return
 	to_chat(src, span_warning("I fail to carry [target]."))
 
@@ -896,48 +826,23 @@
 				if(target.incapacitated(FALSE, TRUE) || incapacitated(FALSE, TRUE))
 					to_chat(target, span_warning("I can't piggyback ride [src]."))
 					return
-				if(buckle_mob(target, TRUE, TRUE, FALSE, 0, 0) && HAS_TRAIT(src, TRAIT_MOUNTABLE))
-					var/datum/component/riding/human/riding_datum = LoadComponent(/datum/component/riding/human)
-					riding_datum.vehicle_move_delay = 4
-					if(target.mind)
-						var/riding_skill = target.get_skill_level(/datum/skill/misc/riding)
-						if(riding_skill)
-							riding_datum.vehicle_move_delay = max(1, 3 - (riding_skill * 0.2))
+				buckle_mob(target, TRUE, TRUE, FALSE)
 	else
 		to_chat(target, span_warning("I can't piggyback ride [src]."))
 
-/mob/living/carbon/human/buckle_mob(mob/living/target, force = FALSE, check_loc = TRUE, lying_buckle = FALSE, hands_needed = 0, target_hands_needed = 0)
+/mob/living/carbon/human/buckle_mob(mob/living/target, force = FALSE, check_loc = TRUE, lying_buckle = FALSE)
 	if(!force)//humans are only meant to be ridden through piggybacking and special cases
-		return
+		return FALSE
 	if(!is_type_in_typecache(target, can_ride_typecache))
 		target.visible_message(span_warning("[target] really can't seem to mount [src]..."))
-		return
+		return FALSE
+	if(buckled || target.buckled || LAZYLEN(buckled_mobs) >= max_buckled_mobs)
+		return FALSE
 	buckle_lying = lying_buckle
 	var/datum/component/riding/human/riding_datum = LoadComponent(/datum/component/riding/human)
-	if(target_hands_needed)
-		riding_datum.ride_check_rider_restrained = TRUE
-	if(buckled_mobs && ((target in buckled_mobs) || (buckled_mobs.len >= max_buckled_mobs)) || buckled)
-		return
-	var/equipped_hands_self
-	var/equipped_hands_target
-	if(hands_needed)
-		equipped_hands_self = riding_datum.equip_buckle_inhands(src, hands_needed, target)
-	if(target_hands_needed)
-		equipped_hands_target = riding_datum.equip_buckle_inhands(target, target_hands_needed)
-
-	if(hands_needed || target_hands_needed)
-		if(hands_needed && !equipped_hands_self)
-			src.visible_message(span_warning("[src] can't get a grip on [target] because their hands are full!"),
-				span_warning("I can't get a grip on [target] because your hands are full!"))
-			return
-		else if(target_hands_needed && !equipped_hands_target)
-			target.visible_message(span_warning("[target] can't get a grip on [src] because their hands are full!"),
-				span_warning("I can't get a grip on [src] because your hands are full!"))
-			return
-
-	//stop_pulling()
-	riding_datum.handle_vehicle_layer()
 	. = ..(target, force, check_loc)
+	if(. && riding_datum.driver == target)
+		riding_datum.vehicle_move_delay = max(1, 2 - target.get_skill_level(/datum/skill/misc/riding) * 0.2)
 
 /mob/living/carbon/human/proc/is_shove_knockdown_blocked() //If you want to add more things that block shove knockdown, extend this
 	var/list/body_parts = list(head, wear_mask, wear_armor, wear_pants, back, gloves, shoes, belt, s_store, glasses, ears, wear_ring) //Everything but pockets. Pockets are l_store and r_store. (if pockets were allowed, putting something armored, gloves or hats for example, would double up on the armor)
@@ -1184,13 +1089,20 @@
 	apply_voicepacks(src, client)
 	return TRUE
 
+///accounts for hag names. in general, use real_name directly when you want to use it INTERNALLY. use get_unmasked_name if you want to display someone's "real name" to players
+/mob/living/carbon/human/get_unmasked_name()
+	var/datum/component/hag_name/ID = GetComponent(/datum/component/hag_name)
+	if(ID)
+		return ID.identity.name
+	return real_name
+
 // mood penalties for poor equipment as a noble: if they're not spawn equipment and are poor quality, mood debuff. if you're covered in blood, mood debuff
 /mob/living/carbon/human/check_equipment_mood_penalty()
 	if(HAS_TRAIT(src, TRAIT_NOBLE_UNLANDED))
 		var/any_bad = FALSE
 		var/any_bloody = FALSE
 		for(var/obj/item/I in get_equipped_items())
-			if((I.item_quality != ITEM_QUALITY_WORN) && (I.item_quality < ITEM_QUALITY_STANDARD))
+			if((I.item_quality != ITEM_QUALITY_WORN) && (I.item_quality != ITEM_QUALITY_GIFT) && (I.item_quality < ITEM_QUALITY_STANDARD))
 				any_bad = TRUE
 			if(!cmode && (HAS_BLOOD_DNA(I) || I.GetComponent(/datum/component/decal/blood)))
 				any_bloody = TRUE

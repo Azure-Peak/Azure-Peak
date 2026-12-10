@@ -35,6 +35,7 @@
 	return list(
 		"server_time" = world.time,
 		"payout_mode" = F?.payout_mode,
+		"payout_locked" = !!(F && get_fellowship_merc_contract(F)),
 		"debug_local" = !!holder.client?.is_localhost(),
 	)
 
@@ -67,33 +68,34 @@
 	data["members"] = member_data
 	data["total_summons"] = F.count_summons()
 	var/list/invite_data = list()
-	for(var/invitee_name in F.pending_invites)
-		var/list/entry = F.pending_invites[invitee_name]
+	for(var/datum/weakref/invitee_ref as anything in F.pending_invites)
+		var/datum/fellowship_invite/entry = F.pending_invites[invitee_ref]
 		invite_data += list(list(
-			"name" = invitee_name,
-			"expires_at" = entry[1],
+			"name" = entry.invitee_seen_as,
+			"expires_at" = entry.expires_at,
+			"ref" = REF(invitee_ref),
 		))
 	data["outgoing_invites"] = invite_data
 	return data
 
 /datum/fellowship_ui/proc/get_pending_invites_for(mob/living/user)
 	var/list/invites = list()
+	var/datum/weakref/user_ref = WEAKREF(user)
 	for(var/datum/weakref/W as anything in user.incoming_fellowship_invites)
 		var/datum/fellowship/F = W.resolve()
-		if(QDELETED(F) || !(user.real_name in F.pending_invites))
+		if(QDELETED(F) || !(user_ref in F.pending_invites))
 			user.incoming_fellowship_invites -= W
 			continue
-		var/list/entry = F.pending_invites[user.real_name]
-		if(entry[1] < world.time)
-			F.remove_pending_invite(user.real_name)
+		var/datum/fellowship_invite/entry = F.pending_invites[user_ref]
+		if(entry.expires_at < world.time)
+			F.remove_pending_invite(user_ref)
 			continue
-		var/mob/living/lead = F.get_leader()
 		invites += list(list(
 			"fellowship_name" = F.name,
-			"leader_name" = lead ? lead.real_name : "Unknown",
+			"leader_name" = entry.inviter_seen_as,
 			"member_count" = length(F.get_members()),
 			"max_members" = FELLOWSHIP_MAX_MEMBERS,
-			"expires_at" = entry[1],
+			"expires_at" = entry.expires_at,
 			"ref" = REF(F),
 		))
 	return invites
@@ -167,6 +169,9 @@
 	var/datum/fellowship/F = holder.current_fellowship
 	if(!F || !F.is_leader(holder))
 		return TRUE
+	if(get_fellowship_merc_contract(F))
+		to_chat(holder, span_warning("Rewards must be split while a sellsword is under contract."))
+		return TRUE
 	F.payout_mode = (F.payout_mode == FELLOWSHIP_PAYOUT_SPLIT) ? FELLOWSHIP_PAYOUT_LEADER : FELLOWSHIP_PAYOUT_SPLIT
 	if(F.payout_mode == FELLOWSHIP_PAYOUT_SPLIT)
 		F.notify_members("Contract rewards will now be split evenly among fellowship members.")
@@ -208,7 +213,7 @@
 	for(var/mob/living/carbon/human/H in view(7, holder))
 		if(H == holder)
 			continue
-		if(H.current_fellowship)
+		if(H.current_fellowship || HAS_TRAIT(H, TRAIT_CONJURED_SUMMON))
 			continue
 		if(F.has_member(H))
 			continue
@@ -250,7 +255,13 @@
 	var/datum/fellowship/F = holder.current_fellowship
 	if(!F || !F.is_leader(holder))
 		return TRUE
-	F.rescind_invite(holder, params["name"])
+	var/ref = params["ref"]
+	if(!ref)
+		return TRUE
+	var/datum/weakref/invitee_ref = locate(ref) in F.pending_invites
+	if(!invitee_ref)
+		return TRUE
+	F.rescind_invite(holder, invitee_ref)
 	return TRUE
 
 /datum/fellowship_ui/proc/handle_accept(list/params)

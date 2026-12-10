@@ -33,6 +33,7 @@ GLOBAL_LIST_INIT(reagents_by_drink_type, build_reagents_by_drink_type())
 /datum/reagent
 	var/name = "Reagent"
 	var/description = ""
+	var/plainly_recognised = FALSE
 	var/specific_heat = SPECIFIC_HEAT_DEFAULT		//J/(K*mol)
 	var/taste_description = ""
 	var/scent_description = ""

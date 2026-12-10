@@ -302,19 +302,25 @@ SUBSYSTEM_DEF(migrants)
 	return turfs
 
 /datum/controller/subsystem/migrants/proc/spawn_migrant(datum/migrant_wave/wave, datum/migrant_assignment/assignment, spawn_on_location, greet_text)
-	var/rank = "Migrant"
+	var/datum/migrant_role/role = MIGRANT_ROLE(assignment.role_type)
+	var/datum/job/role_job = SSjob.GetJobType(role.job_type)
+	var/rank = role_job.title
 	var/mob/dead/new_player/newplayer = assignment.client.mob
 
-	SSjob.AssignRole(newplayer, rank, TRUE)
+	if(SSjob.AssignRole(newplayer, rank, TRUE))
+		role_job.current_positions = max(role_job.current_positions - 1, 0)
 
 	var/mob/living/character = newplayer.create_character(TRUE)	//creates the human and transfers vars and mind
+
+	if(role.political_faction && ishuman(character))
+		var/mob/living/carbon/human/faction_human = character
+		faction_human.political_faction = role.political_faction
 
 	character.islatejoin = TRUE
 	SSjob.EquipRank(character, rank, TRUE)
 	// We don't want latejoiner to get hit by poll levies when they haven't participated in the round, which feels unfair
 	SStreasury.waive_past_poll_levies(character)
 
-	var/datum/migrant_role/role = MIGRANT_ROLE(assignment.role_type)
 	character.migrant_type = assignment.role_type
 
 
@@ -373,9 +379,20 @@ SUBSYSTEM_DEF(migrants)
 		character.mind.add_antag_datum(role.antag_datum)
 
 	// Adding antag datums can move your character to places, so here's a bandaid
-	if(spawn_on_location)
+	// Skipped for Forlorne, which already relocated them during outfit equip
+	if(spawn_on_location && !character.has_flaw(/datum/charflaw/forlorne))
 		character.forceMove(assignment.spawn_location)
 
+	var/datum/callback/finish_spawn = CALLBACK(src, PROC_REF(finish_migrant_spawn), character, role)
+	if(ishuman(character))
+		var/mob/living/carbon/human/spawned_human = character
+		spawned_human.invoke_after_loadout(finish_spawn)
+	else
+		finish_spawn.Invoke()
+
+/datum/controller/subsystem/migrants/proc/finish_migrant_spawn(mob/living/character, datum/migrant_role/role)
+	if(QDELETED(character))
+		return
 	if(role.grant_lit_torch)
 		grant_lit_torch(character)
 
@@ -425,6 +442,13 @@ SUBSYSTEM_DEF(migrants)
 		return FALSE
 	if(!player.prefs)
 		return FALSE
+	var/datum/job/job = SSjob.GetJobType(role.job_type)
+	if(!job || is_banned_from(player.ckey, job.title) || !job.player_old_enough(player) || job.required_playtime_remaining(player))
+		return FALSE
+	#ifdef USES_PQ
+	if(job.below_min_pq(player.ckey))
+		return FALSE
+	#endif
 	var/datum/preferences/prefs = player.prefs
 	if(role.forbidden_races && (prefs.pref_species.type in role.forbidden_races))
 		return FALSE

@@ -14,6 +14,7 @@ type Member = {
 type OutgoingInvite = {
   name: string;
   expires_at: number;
+  ref: string;
 };
 
 type IncomingInvite = {
@@ -37,6 +38,7 @@ type FellowshipData = {
   fellowship_name?: string;
   is_leader?: BooleanLike;
   payout_mode?: string;
+  payout_locked?: BooleanLike;
   debug_local?: BooleanLike;
   leader_name?: string | null;
   leader_present?: BooleanLike;
@@ -180,7 +182,12 @@ const FellowshipView = () => {
           buttons={
             <Button
               icon={split ? 'users' : 'user'}
-              disabled={!isLeader}
+              disabled={!isLeader || !!data.payout_locked}
+              tooltip={
+                data.payout_locked
+                  ? 'Rewards must be split while a sellsword is under contract.'
+                  : undefined
+              }
               onClick={() => act('payout_mode')}
             >
               {split ? 'Split evenly' : 'Whoever turns in'}
@@ -251,7 +258,7 @@ const FellowshipView = () => {
             ) : (
               <Table>
                 {outgoing.map((inv) => (
-                  <Table.Row key={inv.name}>
+                  <Table.Row key={inv.ref}>
                     <Table.Cell>
                       {inv.name}
                       <span style={{ opacity: 0.6 }}>
@@ -263,7 +270,7 @@ const FellowshipView = () => {
                     <Table.Cell collapsing>
                       <Button
                         icon="times"
-                        onClick={() => act('rescind', { name: inv.name })}
+                        onClick={() => act('rescind', { ref: inv.ref })}
                       >
                         Rescind
                       </Button>

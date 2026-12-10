@@ -25,8 +25,11 @@ type InnkeeperData = {
   rumor_destinations: string[];
   rumor_log: RumorLogEntry[];
   rumor_lucrative_mult: number;
-  region_tp_multipliers: Record<string, number>;
-  region_delivery_multipliers: Record<string, number>;
+  region_scales_by_type: Record<string, Record<string, number>>;
+  proclamation_types: string[];
+  proclamation_help: string;
+  proclamation_threat_pct: number;
+  proclamation_pay_pct: number;
 };
 
 type DispatchMode = 'board' | 'hands';
@@ -135,8 +138,11 @@ const ComposeView = () => {
   const [destination, setDestination] = useState<string>('');
   const [mode, setMode] = useState<DispatchMode>('board');
   const [lucrative, setLucrative] = useState<boolean>(false);
+  const [proclaimed, setProclaimed] = useState<boolean>(false);
   const [inflight, setInflight] = useState<boolean>(false);
 
+  const canProclaim = (data.proclamation_types || []).includes(type);
+  const useProclaimed = canProclaim && proclaimed;
   const regionsForType = data.rumor_regions_by_type?.[type] || [];
   const baseCost = data.rumor_costs?.[type] ?? 0;
   const lucrativeMult = data.rumor_lucrative_mult ?? 1.5;
@@ -171,6 +177,7 @@ const ComposeView = () => {
       destination: needsDestination ? destination : null,
       in_hands: mode === 'hands' ? 1 : 0,
       lucrative: lucrative ? 1 : 0,
+      proclaimed: useProclaimed ? 1 : 0,
     });
     setTimeout(() => setInflight(false), DISPATCH_DEBOUNCE_MS);
   };
@@ -209,10 +216,7 @@ const ComposeView = () => {
               : '- pick a region -'}
           </option>
           {regionsForType.map((r) => {
-            const mult =
-              type === RECOVERY_TYPE
-                ? data.region_delivery_multipliers?.[r]
-                : data.region_tp_multipliers?.[r];
+            const mult = data.region_scales_by_type?.[type]?.[r];
             const suffix =
               typeof mult === 'number' && mult !== 1
                 ? ` (×${mult} reward)`
@@ -229,10 +233,7 @@ const ComposeView = () => {
 
       {region &&
         (() => {
-          const mult =
-            type === RECOVERY_TYPE
-              ? data.region_delivery_multipliers?.[region]
-              : data.region_tp_multipliers?.[region];
+          const mult = data.region_scales_by_type?.[type]?.[region];
           const flavor = regionRewardFlavor(region, mult);
           if (!flavor) return null;
           return (
@@ -291,6 +292,26 @@ const ComposeView = () => {
         </label>
       </FormRow>
 
+      {canProclaim && (
+        <FormRow label="Proclaim">
+          <label>
+            <input
+              type="checkbox"
+              checked={proclaimed}
+              onChange={(e) => setProclaimed(e.target.checked)}
+            />
+            &nbsp;+{data.proclamation_threat_pct}% threat, up to +
+            {data.proclamation_pay_pct}% pay{' '}
+            <span
+              title={data.proclamation_help}
+              style={{ cursor: 'help', fontWeight: 'bold' }}
+            >
+              (?)
+            </span>
+          </label>
+        </FormRow>
+      )}
+
       <div className="ContractLedger__InnkeeperFormFooter">
         <button
           type="button"
@@ -300,6 +321,7 @@ const ComposeView = () => {
           onClick={dispatch}
         >
           Whisper Rumor ({pts(cost)}){lucrative ? ' - lucrative' : ''}
+          {useProclaimed ? ' - proclaimed' : ''}
         </button>
       </div>
     </>

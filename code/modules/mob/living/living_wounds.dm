@@ -59,12 +59,14 @@
 		return wound
 
 /// Loops through our list of wounds healing them until we run out of healing or all wounds are healed
-/mob/living/proc/heal_wounds(heal_amount, list/specific_types, psydonite = FALSE, maxsev)
+/mob/living/proc/heal_wounds(heal_amount, list/specific_types, psydonite = FALSE, maxsev, list/excluded_types)
 	var/healed_any = FALSE
 	if(has_status_effect(/datum/status_effect/buff/fortify))
 		heal_amount *= 1.3
 	for(var/datum/wound/wound as anything in get_wounds())
 		if(isnull(wound))
+			continue
+		if(is_type_in_list(wound, excluded_types))
 			continue
 		if(!isnull(maxsev) && wound.severity > maxsev)
 			continue
@@ -119,10 +121,10 @@
 		qdel(wound)
 
 /// Simple version of crit rolling, attempts to do a critical hit on a mob that uses simple wounds - DO NOT CALL THIS ON CARBON MOBS, THEY HAVE BODYPARTS!
-/mob/living/proc/simple_woundcritroll(bclass = BCLASS_BLUNT, dam, mob/living/user, zone_precise = BODY_ZONE_CHEST, silent = FALSE, crit_message = FALSE, obj/item/weapon, ranged = FALSE, penfactor = PEN_NONE, part_mult = 1)
+/mob/living/proc/simple_woundcritroll(bclass = BCLASS_BLUNT, dam, mob/living/user, zone_precise = BODY_ZONE_CHEST, silent = FALSE, crit_message = FALSE, obj/item/weapon, penfactor = PEN_NONE, part_mult = 1)
 	if(!bclass || !dam || (status_flags & GODMODE) || !HAS_TRAIT(src, TRAIT_SIMPLE_WOUNDS))
 		return FALSE
-	register_part_damage(zone_precise, dam, user, weapon, ranged, bclass, penfactor, part_mult)
+	register_part_damage(zone_precise, dam, user, weapon, bclass, penfactor, part_mult)
 	if(user?.goodluck(2))
 		dam += 10
 	var/added_wound

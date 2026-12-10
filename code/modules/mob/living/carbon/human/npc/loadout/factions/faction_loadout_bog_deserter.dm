@@ -185,8 +185,7 @@
 //** BODY **//
 
 /datum/npc_body/northern_commoner/soldier/bog_deserter
-	aggro_lines_file = "strings/rt/highwaymanaggrolines.txt"
-	death_line_chance = 25
+	voice = /datum/npc_voice/bandit
 
 /datum/npc_body/northern_commoner/soldier/bog_deserter/get_head_sellprice()
 	return HEAD_BOUNTY_DESERTER
@@ -224,6 +223,7 @@
 
 /datum/npc_loadout/kit/deserter_flavor/ranged
 	shoes = /obj/item/clothing/shoes/roguetown/boots/leather/reinforced
+	mask = /obj/item/clothing/mask/rogue/facemask/padded/shoddy
 
 //** WEAPONS **//
 

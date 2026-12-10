@@ -67,7 +67,7 @@
 				if(isturf(loc))
 					var/stuff = 0
 					for(var/obj/item/natural/chaff/R in loc)
-						if(W.forked.len <= 19)
+						if(W.load_count() < PITCHFORK_MAX_LOAD)
 							R.forceMove(W)
 							W.forked += R
 							stuff++

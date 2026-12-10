@@ -13,13 +13,14 @@
 	outfit = /datum/outfit/job/roguetown/druid
 	tutorial = "You have always been drawn to the wild, and the wild drawn to you. When your calling came, it was from Dendor. Your patron claims dominion over all nature--promising bounties to those who act in his name to bring balance to His domain. The forest is the most comfortable place for you, toiling alongside soilsons and soilbrides...although sometimes what lies beyond the gates fills your soul with a feral yearning."
 
-	spells = list(/datum/action/cooldown/spell/projectile/divine_blast)
+	spells = list(/datum/action/cooldown/spell/projectile/divine_bolt)
 
 	display_order = JDO_DRUID
 	give_bank_account = TRUE
 	min_pq = 0
 	max_pq = null
 	round_contrib_points = 2
+	quest_claim_barred = TRUE
 	cmode_music = 'sound/music/cmode/garrison/combat_warden.ogg' // this was originally druid music. i think its ok to have druids share it w/ wardens.
 
 	//You're.. not REALLY a full-on church member, but being a druid implies you became a clergy-man of some sort; even if it's non-organized. So, still shouldn't be noble.
@@ -98,7 +99,7 @@
 	shoes = /obj/item/clothing/shoes/roguetown/sandals
 
 	var/helms = list("Briar Mask (Classic)","Saiga Skull","Antler Hood")
-	var/helm_choice = input(H, "Choose your HEADWEAR.", "DENDOR. FATHER. SPIRIT-GUIDE.") as anything in helms
+	var/helm_choice = tgui_input_list(H, "Choose your HEADWEAR.", "DENDOR. FATHER. SPIRIT-GUIDE.", helms)
 	switch(helm_choice)
 		if("Briar Mask (Classic)")
 			head = /obj/item/clothing/head/roguetown/dendormask

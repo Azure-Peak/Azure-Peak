@@ -124,7 +124,7 @@ GLOBAL_LIST_EMPTY(quest_scrolls)
 		return FALSE
 	Q.lock_fellowship(user)
 	if(!Q.materialized)
-		var/obj/effect/landmark/quest_spawner/landmark = Q.pending_landmark_ref?.resolve()
+		var/obj/effect/landmark/quest_spawner/landmark = SSquestpool.resolve_or_repick_landmark(Q)
 		if(!landmark || !Q.materialize(landmark))
 			to_chat(user, span_warning("Odd. It appears no landmark is available for this contract!"))
 			return FALSE
@@ -142,7 +142,7 @@ GLOBAL_LIST_EMPTY(quest_scrolls)
 	return null
 
 /obj/item/quest_writ/proc/target_whisper()
-	if(!assigned_quest || assigned_quest.complete)
+	if(!assigned_quest || assigned_quest.complete || !assigned_quest.scroll_whispers)
 		return
 	var/mob/living/quest_bearer = get_carrying_bearer()
 	if(opened && quest_bearer)
@@ -303,14 +303,26 @@ GLOBAL_LIST_EMPTY(quest_scrolls)
 	data["reward"] = assigned_quest.reward_amount
 	data["fellowship_size"] = length(assigned_quest.fellowship_roster)
 	data["fellowship_extras"] = assigned_quest.fellowship_extras
-	data["fellowship_split"] = assigned_quest.fellowship_split_payout
+	data["fellowship_missing"] = assigned_quest.fellowship_missing
+	data["fellowship_split"] = assigned_quest.fellowship_split_payout || assigned_quest.holder_fellowship_splits()
 	data["fellowship_threat_pct"] = round((assigned_quest.fellowship_threat_mult - 1) * 100)
 	data["fellowship_reward_pct"] = round((assigned_quest.fellowship_reward_mult - 1) * 100)
+	data["proclaimed"] = assigned_quest.proclaimed
+	data["proclamation_threat_pct"] = round((QUEST_PROCLAMATION_THREAT_MULT - 1) * 100)
 	data["progress_current"] = assigned_quest.progress_current
 	data["complete"] = assigned_quest.complete
 	data["levy_exempt"] = assigned_quest.levy_exempt
 	assigned_quest.populate_scroll_ui_data(data)
 	return data
+
+/obj/item/quest_writ/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
+	. = ..()
+	if(.)
+		return
+	if(action == "call_wave")
+		var/datum/quest/kill/blockade_defense/blockade_quest = assigned_quest
+		if(istype(blockade_quest))
+			return blockade_quest.call_next_wave(usr)
 
 /obj/item/quest_writ/proc/update_quest_text()
 	SStgui.update_uis(src)

@@ -90,9 +90,10 @@ GLOBAL_LIST_INIT(quest_debug_unissuable_types, list(
 		else if(BQ.wave_timer_id)
 			timer_label = "Wave [BQ.current_wave] timeout"
 			timer_id = BQ.wave_timer_id
-	else if(get_intermission_timer(Q))
-		timer_label = "Intermission before next wave"
-		timer_id = get_intermission_timer(Q)
+	else if(KQ?.streams)
+		if(KQ.deadline_timer_id)
+			timer_label = KQ.final_wave_started ? "Stream timeout" : "Stream timeout (final wave not started)"
+			timer_id = KQ.deadline_timer_id
 	else if(KQ?.hunt_timer_id)
 		timer_label = "Hunt timeout"
 		timer_id = KQ.hunt_timer_id
@@ -129,36 +130,15 @@ GLOBAL_LIST_INIT(quest_debug_unissuable_types, list(
 		var/atom/A = W.resolve()
 		if(A && !QDELETED(A))
 			return get_turf(A)
-	if(istype(Q, /datum/quest/kill/blockade_defense))
-		var/datum/quest/kill/blockade_defense/BQ = Q
-		var/obj/effect/landmark/quest_spawner/wave_landmark = BQ.wave_landmark_ref?.resolve()
-		if(wave_landmark)
-			return get_turf(wave_landmark)
+	if(istype(Q, /datum/quest/kill))
+		var/datum/quest/kill/KQ = Q
+		var/obj/effect/landmark/quest_spawner/stream_landmark = KQ.stream_landmark_ref?.resolve()
+		if(stream_landmark)
+			return get_turf(stream_landmark)
 	var/obj/effect/landmark/quest_spawner/landmark = Q.pending_landmark_ref?.resolve()
 	return landmark ? get_turf(landmark) : null
 
-/datum/quest_debug_panel/proc/get_intermission_timer(datum/quest/Q)
-	if(istype(Q, /datum/quest/kill/incursion))
-		var/datum/quest/kill/incursion/IQ = Q
-		return IQ.intermission_timer_id
-	if(istype(Q, /datum/quest/kill/recovery/towner))
-		var/datum/quest/kill/recovery/towner/TQ = Q
-		return TQ.intermission_timer_id
-	return null
-
 /datum/quest_debug_panel/proc/skip_timer(datum/quest/Q)
-	if(istype(Q, /datum/quest/kill/incursion))
-		var/datum/quest/kill/incursion/IQ = Q
-		if(IQ.intermission_timer_id)
-			IQ.clear_intermission_timers()
-			IQ.spawn_second_wave()
-			return "admin ended an incursion intermission"
-	if(istype(Q, /datum/quest/kill/recovery/towner))
-		var/datum/quest/kill/recovery/towner/TQ = Q
-		if(TQ.intermission_timer_id)
-			TQ.clear_intermission_timers()
-			TQ.spawn_next_wave()
-			return "admin ended a towner intermission (wave [TQ.current_wave])"
 	var/datum/quest/kill/KQ = istype(Q, /datum/quest/kill) ? Q : null
 	if(KQ?.armed)
 		KQ.check_arrival()
@@ -175,11 +155,18 @@ GLOBAL_LIST_INIT(quest_debug_unissuable_types, list(
 			BQ.clear_wave_timers()
 			BQ.on_wave_timeout(wave)
 			return "admin fired wave [wave] timeout"
-		return null
+	if(KQ?.streams)
+		if(KQ.fight_started && !KQ.final_wave_started)
+			KQ.start_final_wave()
+			return "admin started the final wave"
+		if(KQ.deadline_timer_id)
+			KQ.clear_stream_timers()
+			KQ.on_stream_timeout()
+			return "admin fired the stream timeout"
 	if(!KQ?.hunt_timer_id)
 		return null
 	deltimer(KQ.hunt_timer_id)
-	KQ.on_hunt_timeout()
+	KQ.on_hunt_timeout(TRUE)
 	return "admin fired hunt timeout"
 
 /datum/quest_debug_panel/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
@@ -245,7 +232,7 @@ GLOBAL_LIST_INIT(quest_debug_unissuable_types, list(
 		var/tier = params["tier"]
 		if(!(tier in GLOB.towner_posting_tiers))
 			tier = TOWNER_POSTING_TIER_MEDIUM
-		Q = SSquestpool.issue_towner_quest(qtype, H, tier, in_hand)
+		Q = SSquestpool.issue_towner_quest(qtype, H, tier, in_hand, null, TR)
 	else if(qtype == QUEST_HOARD_RECOVERY)
 		if(!TR)
 			to_chat(user, span_warning("Pick a region for a Hoard Recovery."))

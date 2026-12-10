@@ -6,11 +6,6 @@
 //seems somewhat useful
 #define COMSIG_MOB_STATCHANGE "mob_statchange"
 
-/// Sent from /proc/do_after if someone starts a do_after action bar.
-#define COMSIG_DO_AFTER_BEGAN "mob_do_after_began"
-/// Sent from /proc/do_after once a do_after action completes, whether via the bar filling or via interruption.
-#define COMSIG_DO_AFTER_ENDED "mob_do_after_ended"
-
 /// Return value to cancel an attack chain from a signal handler.
 #define COMPONENT_CANCEL_ATTACK_CHAIN (1<<0)
 
@@ -49,5 +44,24 @@
 /// From /obj/item/organ/proc/Remove() (mob/living/carbon/lost_organ, obj/item/organ/removed, special, drop_if_replaced)
 #define COMSIG_MOB_ORGAN_REMOVED "mob_organ_removed"
 
+/// From /datum/reagents/proc/metabolize() when a reagent starts metabolizing: (datum/reagent)
+#define COMSIG_MOB_REAGENT_METABOLIZED "mob_reagent_metabolized"
+
 /// From /mob/proc/get_status_tab_items(): (list/items)
 #define COMSIG_MOB_GET_STATUS_TAB_ITEMS "mob_get_status_tab_items"
+
+/// Tells a mob that a shooter it can see started winding up a ranged attack: (mob/living/shooter, windup, reaction_mult)
+#define COMSIG_LIVING_RANGED_WINDUP_SEEN "living_ranged_windup_seen"
+/// Tells a mob that a projectile was just fired at the turf it stands on: (obj/projectile/incoming)
+#define COMSIG_LIVING_PROJECTILE_INCOMING "living_projectile_incoming"
+/// Tells a mob that a telegraph appeared on the turf it stands on: (obj/effect/temp_visual/telegraph/telegraph)
+#define COMSIG_LIVING_TELEGRAPH_UNDER "living_telegraph_under"
+/// Asks the NPC's npc_barks component to say a line for this event: (event, atom/subject, detail, obj/item/item)
+#define COMSIG_LIVING_NPC_BARK "living_npc_bark"
+	#define COMPONENT_NPC_BARKED (1<<0)
+/// Tells a mob it just parried or dodged a melee attack: (mob/living/attacker)
+#define COMSIG_LIVING_DEFENDED "living_defended"
+/// Tells a mob its melee attack was just parried or dodged: (mob/living/defender)
+#define COMSIG_LIVING_ATTACK_DEFENDED "living_attack_defended"
+/// Tells a carbon how much of a hit got past its armor, zero included: (damage, damagetype, def_zone, blocked)
+#define COMSIG_CARBON_DAMAGE_AFTER_ARMOR "carbon_damage_after_armor"

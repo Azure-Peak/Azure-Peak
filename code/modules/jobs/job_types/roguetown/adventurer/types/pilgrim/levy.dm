@@ -39,6 +39,12 @@
 		/datum/skill/labor/farming = SKILL_LEVEL_NOVICE,
 		/datum/skill/labor/butchering = SKILL_LEVEL_APPRENTICE,
 	)
+	subclass_choices = list(
+		/datum/class_choice/levy_weapon,
+		/datum/class_choice/levy_helm,
+		/datum/class_choice/levy_cloak,
+		/datum/class_choice/levy_armor,
+	)
 
 /datum/outfit/job/roguetown/adventurer/levy/pre_equip(mob/living/carbon/human/H)
 	..()
@@ -47,6 +53,7 @@
 	wrists = /obj/item/clothing/wrists/roguetown/bracers/leather
 	pants = /obj/item/clothing/under/roguetown/trou/leather
 	shoes = /obj/item/clothing/shoes/roguetown/boots
+	gloves = /obj/item/clothing/gloves/roguetown/leather
 	backl = /obj/item/storage/backpack/rogue/satchel
 	belt = /obj/item/storage/belt/rogue/leather
 	beltl = /obj/item/flashlight/flare/torch/lantern
@@ -57,168 +64,139 @@
 		/obj/item/rogueweapon/huntingknife/throwingknife/triumph = 1,
 		/obj/item/signal_horn = 1,
 		/obj/item/paper/vinegar_healpot_recipe = 1,
+		/obj/item/bog_cream = 1,
 	)
-
-	to_chat(H, span_notice("<b>THE WEAPON I COULD SCROUNGE UP:</b>"))
-	to_chat(H, span_info("<b>THE FAMILY SWORD</b> - Journeyman Swords. Comes with a militia falchion."))
-	to_chat(H, span_info("<b>A BIG KNIFE</b> - Journeyman Daggers. Comes with a Combat Knife."))
-	to_chat(H, span_info("<b>THE LEGENDARY BOG-STICK</b> - Journeyman Maces. Comes with a militia club."))
-	to_chat(H, span_info("<b>AN OLDE CATTLE LASH</b> - Journeyman Whips & Flails. Comes with a whip."))
-	to_chat(H, span_info("<b>THE FINEST PITCHFORK</b> - Journeyman Polearms. Comes with a militia spear."))
-	to_chat(H, span_info("<b>THE GOOD DAE'S GREETINGS</b> - Journeyman Polearms. Comes with a militia Goedendag."))
-	to_chat(H, span_info("<b>MINE THRESHER</b> - Journeyman Whips & Flails. Comes with a militia flail."))
-	to_chat(H, span_info("<b>A GOOD SHOVEL</b> - Journeyman Axes. Comes with a militia greataxe."))
-	to_chat(H, span_info("<b>THE MINER'S PICKAXE</b> - Journeyman Mining. Comes with a militia pickaxe."))
-	to_chat(H, span_info("<b>MINE SCYTHE</b> - Journeyman Farming. Comes with a militia scythe."))
-	to_chat(H, span_info("<b>THE WHOLE KITCHEN</b> - Journeyman Cooking and Knives. Comes with a mess kit and cleaver."))
-	to_chat(H, span_info("<b>THESE GODS-GIVEN FISTS</b> - Journeyman Unarmed & Wrestling. Comes with handwraps."))
-
-	if(H.mind)
-		var/list/weapons = list(
-			"THE FAMILY SWORD (Sword)",
-			"A BIG KNIFE (Dagger)",
-			"THE LEGENDARY BOG-STICK (Club)",
-			"THE BOGMAN'S BOW (Sling)",
-			"AN OLDE CATTLE LASH (Whip)",
-			"THE FINEST PITCHFORK (Polearm)",
-			"THE GOOD DAE'S GREETINGS (Polearm)",
-			"MINE THRESHER (Flail)",
-			"MINE WAR THRESHER (Flail, 2H)",
-			"A GOOD SHOVEL (Axe)",
-			"THE MINER'S PICKAXE (Pickaxe)",
-			"MINE SCYTHE (Scythe)",
-			"THE RELIABLE VOLFKILLER (Staff)",
-			"THE WHOLE KITCHEN (Mess Kit + Cleaver)",
-			"THESE GODS-GIVEN FISTS (Unarmed & Wrestling)",
-		)
-
-		var/weapon_choice = tgui_input_list(H, "Choose what you could nab and turn into a weapon.", "WHAT IS YOUR WEAPON?", weapons)
-		H.set_blindness(0)
-		switch(weapon_choice)
-
-			if ("THE FAMILY SWORD (Sword)")
-				H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_JOURNEYMAN, TRUE)
-				r_hand = /obj/item/rogueweapon/sword/falchion/militia
-				gloves = /obj/item/clothing/gloves/roguetown/leather
-				backr = /obj/item/rogueweapon/scabbard/sword
-
-			if ("THE LEGENDARY BOG-STICK (Club)")
-				H.adjust_skillrank_up_to(/datum/skill/combat/maces, SKILL_LEVEL_JOURNEYMAN, TRUE)
-				r_hand = /obj/item/rogueweapon/mace/woodclub/militia
-				gloves = /obj/item/clothing/gloves/roguetown/leather
-
-			if ("AN OLDE CATTLE LASH (Whip)")
-				H.adjust_skillrank_up_to(/datum/skill/combat/whipsflails, SKILL_LEVEL_JOURNEYMAN, TRUE)
-				r_hand = /obj/item/rogueweapon/whip
-				gloves = /obj/item/clothing/gloves/roguetown/leather
-
-			if("THE FINEST PITCHFORK (Polearm)")
-				H.adjust_skillrank_up_to(/datum/skill/combat/polearms, SKILL_LEVEL_JOURNEYMAN, TRUE)
-				r_hand = /obj/item/rogueweapon/spear/militia
-				gloves = /obj/item/clothing/gloves/roguetown/leather
-				backr = /obj/item/rogueweapon/scabbard/gwstrap
-
-			if("MINE THRESHER (Flail)")
-				H.adjust_skillrank_up_to(/datum/skill/combat/whipsflails, SKILL_LEVEL_JOURNEYMAN, TRUE)
-				r_hand = /obj/item/rogueweapon/flail/militia
-				gloves = /obj/item/clothing/gloves/roguetown/leather
-
-			if("MINE WAR THRESHER (Flail, 2H)")
-				H.adjust_skillrank_up_to(/datum/skill/combat/whipsflails, SKILL_LEVEL_JOURNEYMAN, TRUE)
-				r_hand = /obj/item/rogueweapon/flail/peasantwarflail
-				backr = /obj/item/rogueweapon/scabbard/gwstrap
-				gloves = /obj/item/clothing/gloves/roguetown/leather
-
-			if("THE GOOD DAE'S GREETINGS (Polearm)")
-				H.adjust_skillrank_up_to(/datum/skill/combat/polearms, SKILL_LEVEL_JOURNEYMAN, TRUE)
-				r_hand = /obj/item/rogueweapon/woodstaff/militia
-				backr = /obj/item/rogueweapon/scabbard/gwstrap
-				gloves = /obj/item/clothing/gloves/roguetown/leather
-
-			if ("A GOOD SHOVEL (Axe)")
-				H.adjust_skillrank_up_to(/datum/skill/combat/axes, SKILL_LEVEL_JOURNEYMAN, TRUE)
-				r_hand = /obj/item/rogueweapon/greataxe/militia
-				gloves = /obj/item/clothing/gloves/roguetown/leather
-				backr = /obj/item/rogueweapon/scabbard/gwstrap
-
-			if ("THE MINER'S PICKAXE (Pickaxe)")
-				H.adjust_skillrank_up_to(/datum/skill/labor/mining, SKILL_LEVEL_JOURNEYMAN, TRUE)
-				r_hand = /obj/item/rogueweapon/pick/militia
-				gloves = /obj/item/clothing/gloves/roguetown/leather
-
-			if ("MINE SCYTHE (Scythe)")
-				H.adjust_skillrank_up_to(/datum/skill/labor/farming, SKILL_LEVEL_JOURNEYMAN, TRUE)
-				r_hand = /obj/item/rogueweapon/scythe/militia
-				gloves = /obj/item/clothing/gloves/roguetown/leather
-				backr = /obj/item/rogueweapon/scabbard/gwstrap
-
-			if ("A BIG KNIFE (Dagger)")
-				H.adjust_skillrank_up_to(/datum/skill/combat/knives, SKILL_LEVEL_JOURNEYMAN, TRUE)
-				l_hand = /obj/item/rogueweapon/huntingknife/combat/iron
-				backr = /obj/item/rogueweapon/scabbard/sheath
-				gloves = /obj/item/clothing/gloves/roguetown/leather
-
-			if ("THE WHOLE KITCHEN (Mess Kit + Cleaver)")
-				H.adjust_skillrank_up_to(/datum/skill/craft/cooking, SKILL_LEVEL_JOURNEYMAN, TRUE)
-				H.adjust_skillrank_up_to(/datum/skill/combat/knives, SKILL_LEVEL_JOURNEYMAN, TRUE)
-				r_hand = /obj/item/storage/gadget/messkit
-				l_hand = /obj/item/rogueweapon/huntingknife/chefknife/cleaver
-				gloves = /obj/item/clothing/gloves/roguetown/leather
-
-			if ("THE BOGMAN'S BOW (Sling)")
-				H.adjust_skillrank_up_to(/datum/skill/combat/slings, SKILL_LEVEL_JOURNEYMAN, TRUE)
-				gloves = /obj/item/clothing/gloves/roguetown/leather
-				r_hand = /obj/item/quiver/sling/iron
-				l_hand = /obj/item/quiver/sling/iron
-				backr = /obj/item/gun/ballistic/revolver/grenadelauncher/sling/wood/bog
-
-			if ("THE RELIABLE VOLFKILLER (Staff)")
-				H.adjust_skillrank_up_to(/datum/skill/combat/staves, SKILL_LEVEL_JOURNEYMAN, TRUE)
-				gloves = /obj/item/clothing/gloves/roguetown/leather
-				backr = /obj/item/rogueweapon/woodstaff/quarterstaff/virtue
-
-			if ("THESE GODS-GIVEN FISTS (Unarmed & Wrestling)")
-				ADD_TRAIT(H, TRAIT_CIVILIZEDBARBARIAN, TRAIT_GENERIC)
-				H.adjust_skillrank_up_to(/datum/skill/combat/unarmed, SKILL_LEVEL_JOURNEYMAN, TRUE)
-				H.adjust_skillrank_up_to(/datum/skill/combat/wrestling, SKILL_LEVEL_JOURNEYMAN, TRUE)
-				gloves = /obj/item/clothing/gloves/roguetown/bandages/weighted
-
-		var/helmets = list(
-		"Nasal Helmet"	= /obj/item/clothing/head/roguetown/helmet/nasal/iron,
-		"Kettle Helmet"	= /obj/item/clothing/head/roguetown/helmet/kettle/iron,
-		"Leather Helmet"	= /obj/item/clothing/head/roguetown/helmet/leather,
-		"Sallet Helmet"		= /obj/item/clothing/head/roguetown/helmet/sallet/iron,
-		"Skull Cap"			= /obj/item/clothing/head/roguetown/helmet/skullcap,
-		"Chain coif"		= /obj/item/clothing/neck/roguetown/chaincoif/iron,
-		"None"
-		)
-		var/helmchoice = input(H, "Choose yer nogginpad.", "TAKE UP HELMS") as anything in helmets
-		if(helmchoice != "None")
-			head = helmets[helmchoice]
-
-	var/tabards = list("Levy Tabard", "Levy hood")
-	var/tabard_choice = input(H, "Choose your CLOAK.", "BARE YOUR MASTER'S HERALDRY.") as anything in tabards
-	switch(tabard_choice)
-		if("Levy Tabard")
-			cloak = /obj/item/clothing/cloak/tabard/stabard/bog/levy
-		if("Levy hood")
-			cloak = /obj/item/clothing/cloak/tabard/stabard/bog/levy/hood
-
-	if(H.mind)
-		var/armor_options = list("Leather Armor", "Gambeson Armor")
-		var/armor_choice = input(H, "Put your clothes on!", "TAKE UP ARMAMENTS!") as anything in armor_options
-
-		switch(armor_choice)
-			if("Leather Armor")
-				armor = /obj/item/clothing/suit/roguetown/armor/leather
-				pants = /obj/item/clothing/under/roguetown/tights/clothlegs
-
-			if("Gambeson Armor")
-				armor = /obj/item/clothing/suit/roguetown/armor/gambeson
-				pants = /obj/item/clothing/under/roguetown/trou/leather
-
+	H.set_blindness(0)
 	if(H.mind)
 		SStreasury.grant_savings(ECONOMIC_DESTITUTE, H)
+
+/datum/class_choice/levy_weapon
+	name = "Weapon"
+	options = list(
+		"THE FAMILY SWORD (Sword)" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_JOURNEYMAN),
+			"r_hand" = /obj/item/rogueweapon/sword/falchion/militia,
+			"backr" = /obj/item/rogueweapon/scabbard/sword,
+			"desc" = "Comes with a militia falchion.",
+		),
+		"A BIG KNIFE (Dagger)" = list(
+			"skills" = list(/datum/skill/combat/knives = SKILL_LEVEL_JOURNEYMAN),
+			"l_hand" = /obj/item/rogueweapon/huntingknife/combat/iron,
+			"backr" = /obj/item/rogueweapon/scabbard/sheath,
+			"desc" = "Comes with a Combat Knife.",
+		),
+		"THE LEGENDARY BOG-STICK (Club)" = list(
+			"skills" = list(/datum/skill/combat/maces = SKILL_LEVEL_JOURNEYMAN),
+			"r_hand" = /obj/item/rogueweapon/mace/woodclub/militia,
+			"desc" = "Comes with a militia club.",
+		),
+		"THE BOGMAN'S BOW (Sling)" = list(
+			"skills" = list(/datum/skill/combat/slings = SKILL_LEVEL_JOURNEYMAN),
+			"r_hand" = /obj/item/quiver/sling/iron,
+			"l_hand" = /obj/item/quiver/sling/iron,
+			"backr" = /obj/item/gun/ballistic/revolver/grenadelauncher/sling/wood/bog,
+		),
+		"AN OLDE CATTLE LASH (Whip)" = list(
+			"skills" = list(/datum/skill/combat/whipsflails = SKILL_LEVEL_JOURNEYMAN),
+			"r_hand" = /obj/item/rogueweapon/whip,
+			"desc" = "Comes with a whip.",
+		),
+		"THE FINEST PITCHFORK (Polearm)" = list(
+			"skills" = list(/datum/skill/combat/polearms = SKILL_LEVEL_JOURNEYMAN),
+			"r_hand" = /obj/item/rogueweapon/spear/militia,
+			"backr" = /obj/item/rogueweapon/scabbard/gwstrap,
+			"desc" = "Comes with a militia spear.",
+		),
+		"THE GOOD DAE'S GREETINGS (Polearm)" = list(
+			"skills" = list(/datum/skill/combat/polearms = SKILL_LEVEL_JOURNEYMAN),
+			"r_hand" = /obj/item/rogueweapon/woodstaff/militia,
+			"backr" = /obj/item/rogueweapon/scabbard/gwstrap,
+			"desc" = "Comes with a militia Goedendag.",
+		),
+		"MINE THRESHER (Flail)" = list(
+			"skills" = list(/datum/skill/combat/whipsflails = SKILL_LEVEL_JOURNEYMAN),
+			"r_hand" = /obj/item/rogueweapon/flail/militia,
+			"desc" = "Comes with a militia flail.",
+		),
+		"MINE WAR THRESHER (Flail, 2H)" = list(
+			"skills" = list(/datum/skill/combat/whipsflails = SKILL_LEVEL_JOURNEYMAN),
+			"r_hand" = /obj/item/rogueweapon/flail/peasantwarflail,
+			"backr" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+		"A GOOD SHOVEL (Axe)" = list(
+			"skills" = list(/datum/skill/combat/axes = SKILL_LEVEL_JOURNEYMAN),
+			"r_hand" = /obj/item/rogueweapon/greataxe/militia,
+			"backr" = /obj/item/rogueweapon/scabbard/gwstrap,
+			"desc" = "Comes with a militia greataxe.",
+		),
+		"THE MINER'S PICKAXE (Pickaxe)" = list(
+			"skills" = list(/datum/skill/labor/mining = SKILL_LEVEL_JOURNEYMAN),
+			"r_hand" = /obj/item/rogueweapon/pick/militia,
+			"desc" = "Comes with a militia pickaxe.",
+		),
+		"MINE SCYTHE (Scythe)" = list(
+			"skills" = list(/datum/skill/labor/farming = SKILL_LEVEL_JOURNEYMAN),
+			"r_hand" = /obj/item/rogueweapon/scythe/militia,
+			"backr" = /obj/item/rogueweapon/scabbard/gwstrap,
+			"desc" = "Comes with a militia scythe.",
+		),
+		"THE RELIABLE VOLFKILLER (Staff)" = list(
+			"skills" = list(/datum/skill/combat/staves = SKILL_LEVEL_JOURNEYMAN),
+			"backr" = /obj/item/rogueweapon/woodstaff/quarterstaff/virtue,
+		),
+		"THE WHOLE KITCHEN (Mess Kit + Cleaver)" = list(
+			"skills" = list(
+				/datum/skill/craft/cooking = SKILL_LEVEL_JOURNEYMAN,
+				/datum/skill/combat/knives = SKILL_LEVEL_JOURNEYMAN,
+			),
+			"r_hand" = /obj/item/storage/gadget/messkit,
+			"l_hand" = /obj/item/rogueweapon/huntingknife/chefknife/cleaver,
+			"desc" = "Comes with a mess kit and cleaver.",
+		),
+		"THESE GODS-GIVEN FISTS (Unarmed & Wrestling)" = list(
+			"skills" = list(
+				/datum/skill/combat/unarmed = SKILL_LEVEL_JOURNEYMAN,
+				/datum/skill/combat/wrestling = SKILL_LEVEL_JOURNEYMAN,
+			),
+			"traits" = list(TRAIT_CIVILIZEDBARBARIAN),
+			"gloves" = /obj/item/clothing/gloves/roguetown/bandages/weighted,
+			"desc" = "Comes with handwraps.",
+		),
+	)
+
+/datum/class_choice/levy_helm
+	name = "Helm"
+	slot = "head"
+	options = list(
+		"Nasal Helmet" = /obj/item/clothing/head/roguetown/helmet/nasal/iron,
+		"Kettle Helmet" = /obj/item/clothing/head/roguetown/helmet/kettle/iron,
+		"Leather Helmet" = /obj/item/clothing/head/roguetown/helmet/leather,
+		"Sallet Helmet" = /obj/item/clothing/head/roguetown/helmet/sallet/iron,
+		"Skull Cap" = /obj/item/clothing/head/roguetown/helmet/skullcap,
+		"Chain coif" = /obj/item/clothing/neck/roguetown/chaincoif/iron,
+		"None",
+	)
+
+/datum/class_choice/levy_cloak
+	name = "Cloak"
+	slot = "cloak"
+	options = list(
+		"Levy Tabard" = /obj/item/clothing/cloak/tabard/stabard/bog/levy,
+		"Levy hood" = /obj/item/clothing/cloak/tabard/stabard/bog/levy/hood,
+	)
+
+/datum/class_choice/levy_armor
+	name = "Armor"
+	options = list(
+		"Leather Armor" = list(
+			"armor" = /obj/item/clothing/suit/roguetown/armor/leather,
+			"pants" = /obj/item/clothing/under/roguetown/tights/clothlegs,
+		),
+		"Gambeson Armor" = list(
+			"armor" = /obj/item/clothing/suit/roguetown/armor/gambeson,
+			"pants" = /obj/item/clothing/under/roguetown/trou/leather,
+		),
+	)
 
 //A note for the Doc!
 /obj/item/paper/vinegar_healpot_recipe

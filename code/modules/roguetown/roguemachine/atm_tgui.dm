@@ -202,6 +202,7 @@
 				"patrons" = roster_data,
 			)
 	data["patron_rosters"] = patron_rosters
+	data["merc"] = merc_meister_data(H)
 
 	return data
 
@@ -255,6 +256,37 @@
 			handle_toggle_withdrawals(H, params)
 			SStgui.update_uis(src)
 			return TRUE
+		if("request_merc_contract")
+			handle_request_merc_contract(H)
+			SStgui.update_uis(src)
+			return TRUE
+		if("merc_end_contract")
+			handle_merc_end_contract(H, params, FALSE)
+			return TRUE
+		if("merc_propose_end")
+			handle_merc_end_contract(H, params, TRUE)
+			SStgui.update_uis(src)
+			return TRUE
+
+/obj/structure/roguemachine/atm/proc/handle_merc_end_contract(mob/living/carbon/human/H, list/params, agreed)
+	var/datum/merc_contract/contract = locate(params["ref"])
+	if(!istype(contract) || !(contract in GLOB.merc_contracts))
+		return
+	if(agreed)
+		contract.propose_agreed_end(H)
+		return
+	INVOKE_ASYNC(contract, TYPE_PROC_REF(/datum/merc_contract, try_end_early), H)
+
+/obj/structure/roguemachine/atm/proc/handle_request_merc_contract(mob/living/carbon/human/H)
+	if(!is_mercenary_job(H))
+		return
+	var/datum/merc_contract/contract = get_merc_contract(H)
+	if(contract)
+		to_chat(H, span_warning("You are under contract with [contract.hirer_name]."))
+		return
+	grant_merc_contract(H, in_hand = TRUE)
+	playsound(src, 'sound/misc/machinetalk.ogg', 100, FALSE, -1)
+	say("A new mercenary contract for [H.real_name].")
 
 /obj/structure/roguemachine/atm/proc/handle_toggle_bathhouse_ordinance(mob/living/carbon/human/H)
 	if(!istype(H))
@@ -358,13 +390,16 @@
 	if(!L)
 		say("No active loan on record.")
 		return
-	var/pay_amt = round(text2num("[params["amount"]]"))
-	if(isnull(pay_amt) || pay_amt < 1)
+	var/pay_amt = text2num("[params["amount"]]")
+	if(isnull(pay_amt))
+		return
+	pay_amt = mammon_round(pay_amt)
+	if(pay_amt <= 0)
 		return
 	var/outstanding = L.get_remaining_due()
 	var/balance = SStreasury.get_balance(H)
-	pay_amt = min(pay_amt, outstanding, balance)
-	if(pay_amt < 1)
+	pay_amt = mammon_round(min(pay_amt, outstanding, balance))
+	if(pay_amt <= 0)
 		say("Nothing to repay with.")
 		playsound(src, 'sound/misc/machineno.ogg', 100, FALSE, -1)
 		return
@@ -375,10 +410,10 @@
 		return
 	playsound(src, 'sound/misc/coininsert.ogg', 100, FALSE, -1)
 	if(!SStreasury.get_loan_for(H))
-		say("Loan repaid in full. [paid]m transferred.")
+		say("Loan repaid in full. [format_mammon(paid)]m transferred.")
 	else
 		var/datum/loan/still = SStreasury.get_loan_for(H)
-		say("[paid]m transferred. [still.get_remaining_due()]m remains.")
+		say("[format_mammon(paid)]m transferred. [format_mammon(still.get_remaining_due())]m remains.")
 
 /obj/structure/roguemachine/atm/proc/handle_withdraw_institutional(mob/living/carbon/human/H, list/params)
 	var/fund_id = "[params["fund_id"]]"

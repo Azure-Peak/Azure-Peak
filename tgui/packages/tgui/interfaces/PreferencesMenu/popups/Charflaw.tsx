@@ -195,6 +195,7 @@ const CharflawButton = (props: CharflawButtonProps) => {
             </Stack>
           </Stack.Item>
           <Stack.Item grow>
+            {/* biome-ignore lint/security/noDangerouslySetInnerHtml: text from code */}
             <div dangerouslySetInnerHTML={{ __html: cf.desc }} />
           </Stack.Item>
         </Stack>

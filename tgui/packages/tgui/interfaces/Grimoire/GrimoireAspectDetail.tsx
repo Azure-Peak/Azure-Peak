@@ -90,6 +90,7 @@ export const GrimoireAspectDetail = ({
         {aspect.desc && aspect.desc !== 'TODO' && (
           <div
             className="AspectPicker__desc"
+            // biome-ignore lint/security/noDangerouslySetInnerHtml: text from code
             dangerouslySetInnerHTML={{ __html: aspect.desc }}
           />
         )}
@@ -148,6 +149,7 @@ export const GrimoireAspectDetail = ({
             getPointbuyUsed={getPointbuyUsed}
             act={act}
             readOnly={readOnly}
+            isPendingUnbind={isPendingUnbind}
           />
         )}
       </div>

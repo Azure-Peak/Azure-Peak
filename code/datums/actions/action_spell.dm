@@ -54,6 +54,8 @@
 		inspec += "\n[desc]"
 	var/obj/effect/proc_holder/spell/S = target
 	if(istype(S))
+		if(S.mechanics_desc)
+			inspec += "<br><details><summary><small>Full Description</small></summary><br>[span_notice(S.mechanics_desc)]</details>"
 		var/list/stats = S.get_spell_statistics(user)
 		if(length(stats))
 			inspec += "<br>" + stats.Join("<br>")
