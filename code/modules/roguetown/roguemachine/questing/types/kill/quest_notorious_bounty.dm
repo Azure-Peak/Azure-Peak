@@ -235,7 +235,7 @@
 
 /datum/quest/kill/notorious_bounty/proc/fleeing_explanation()
 	. = list()
-	. += list(list("title" = "Fleeing", "text" = "Both the target and the fellows must stay within a [NOTORIOUS_BOUNTY_LEASH_RANGE] tiles radius (z level not counting) of where the contract spawned. They can exit it for a total of [NOTORIOUS_BOUNTY_FLEE_TIME / (1 SECONDS)] seconds per contract, and if they exit for too long:"))
+	. += list(list("title" = "Fleeing", "text" = "Both the target and the fellows must stay within a [NOTORIOUS_BOUNTY_LEASH_RANGE] tiles radius (z level not counting) of where the contract spawned. They can exit it for a total of [NOTORIOUS_BOUNTY_FLEE_TIME / (1 SECONDS)] seconds per contract. [NOTORIOUS_BOUNTY_FLEE_REFILL_LINE] If they exit for too long:"))
 	. += list(list("text" = "The target / lieutenant will have counted as fled and despawn, potentially handing a win over to the target. This is admin logged to prevent abuse."))
 	. += list(list("text" = "The fellow will no longer count for the rewards scaling and will not receive any rewards themselves. This is also admin logged."))
 	. += list(list("text" = "The rules for fleeing only apply if one or more ghost take over."))
@@ -648,7 +648,7 @@
 			continue
 		engaged_hunters += W
 		watch_fighter(M)
-		to_chat(M, span_warning("You have entered the battleground. You can leave it for [NOTORIOUS_BOUNTY_FLEE_TIME / (1 SECONDS)] seconds in total before you count as having fled."))
+		to_chat(M, span_warning("You have entered the battleground. You can leave it for [NOTORIOUS_BOUNTY_FLEE_TIME / (1 SECONDS)] seconds in total before you count as having fled. [NOTORIOUS_BOUNTY_FLEE_REFILL_LINE]"))
 
 /datum/quest/kill/notorious_bounty/proc/tick_outside(mob/living/M)
 	var/datum/weakref/W = WEAKREF(M)
@@ -656,6 +656,8 @@
 	if(!T || in_ground(T))
 		outside_warned -= W
 		M.remove_status_effect(/datum/status_effect/debuff/notorious_fleeing)
+		if(time_outside[W])
+			time_outside[W] = max(time_outside[W] - NOTORIOUS_BOUNTY_GROUND_TICK * NOTORIOUS_BOUNTY_FLEE_REFILL_RATE, 0)
 		return FALSE
 	if(M.stat == DEAD || M.pulledby)
 		return FALSE

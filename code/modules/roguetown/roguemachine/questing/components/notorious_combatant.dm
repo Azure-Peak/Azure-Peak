@@ -57,7 +57,7 @@
 		to_chat(outlaw, span_danger("You are [combatant_name], lieutenant to [quest.boss_name]. Someone signed a contract for their head and the bounty hunters are on their way."))
 	else
 		to_chat(outlaw, span_danger("You are [combatant_name]. Someone signed a contract for your head and the bounty hunters are on their way."))
-	to_chat(outlaw, span_danger("You can leave this ground for [NOTORIOUS_BOUNTY_FLEE_TIME / (1 SECONDS)] seconds in total before you count as having fled. Fight them [DisplayTimeText(timeleft(quest.hunt_timer_id), 1)] to earn [NOTORIOUS_BOUNTY_TRIUMPH] TRIUMPH. Success or failure does not matter, only that you have fought in glorious combat."))
+	to_chat(outlaw, span_danger("You can leave this ground for [NOTORIOUS_BOUNTY_FLEE_TIME / (1 SECONDS)] seconds in total before you count as having fled. [NOTORIOUS_BOUNTY_FLEE_REFILL_LINE] Fight them [DisplayTimeText(timeleft(quest.hunt_timer_id), 1)] to earn [NOTORIOUS_BOUNTY_TRIUMPH] TRIUMPH. Success or failure does not matter, only that you have fought in glorious combat."))
 	to_chat(outlaw, span_boldnotice("You may kill them. Do not remove them from the round. Follow escalation rules. You may join any fight your gang has already started."))
 	to_chat(outlaw, span_boldnotice("The bounty hunters are marked. [quest.describe_hunting_party()]"))
 	var/list/allies = list()
