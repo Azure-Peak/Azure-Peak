@@ -15,8 +15,6 @@
 #define KICK_EXHAUSTED_CHANCE		35	// target is fatigued - kick guarantees knockdown
 #define KICK_EXHAUSTED_THRESHOLD	1 // 1 = fully exhausted, guarantees knockdown per species.dm
 #define KICK_CHOKEPOINT_THRESHOLD	2	// minimum dense cardinal neighbors to count as chokepoint
-#define GRAB_REACTION_BASE			20	// deciseconds; reduced by (STAINT + STAPER)
-#define GRAB_REACTION_MIN			3	// floor so even maxed stats can't be frame-perfect
 #define GRAB_REACTION_JITTER		2	// +/- deciseconds of randomness
 
 /datum/ai_planning_subtree/kick_attack
@@ -66,13 +64,14 @@
 	var/should_kick = FALSE
 	var/grab_reaction = FALSE
 
-	// Situation 0: Being passive-grabbed - instinctive self-preservation. Skill-gated
-	// reaction delay so a dim goblin (low INT+PER) is slow to respond; sharp NPCs react fast.
+	// Situation 0: Being passive-grabbed - instinctive self-preservation. Tactics-tier
+	// reaction delay so a dim goblin is slow to respond; sharp NPCs react fast.
 	var/mob/stored_grabber = controller.blackboard[BB_GRAB_REACTION_GRABBER]
 	if(pawn.pulledby == target && pawn.pulledby.grab_state < GRAB_AGGRESSIVE)
 		if(stored_grabber != pawn.pulledby)
 			// Newly grabbed (or grabber changed) - roll a fresh reaction timer.
-			var/reaction_delay = max(GRAB_REACTION_MIN, GRAB_REACTION_BASE - (pawn.STAINT + pawn.STAPER))
+			var/datum/npc_tactics/tactics = pawn.get_npc_tactics()
+			var/reaction_delay = tactics.grab_reaction
 			reaction_delay += rand(-GRAB_REACTION_JITTER, GRAB_REACTION_JITTER)
 			controller.set_blackboard_key(BB_GRAB_REACTION_AT, world.time + reaction_delay)
 			controller.set_blackboard_key(BB_GRAB_REACTION_GRABBER, pawn.pulledby)
@@ -98,9 +97,9 @@
 	if(dense_neighbors >= KICK_CHOKEPOINT_THRESHOLD && prob(KICK_CHOKEPOINT_CHANCE))
 		should_kick = TRUE
 
-	// Situation 2+: Tactical kicks require INT 8+
+	// Situation 2+: Tactical kicks require a tactics tier above none
 	var/turf/behind_target = get_step(target_turf, kick_dir)
-	if(!should_kick && pawn.STAINT >= 8)
+	if(!should_kick && pawn.npc_uses_tactics())
 		// Target against a wall
 		var/walled = FALSE
 		if(!behind_target || behind_target.density)
@@ -110,7 +109,7 @@
 				if(S.density)
 					walled = TRUE
 					break
-		if(walled && AI_INT_SCALE_PROB(pawn, KICK_WALLED_CHANCE))
+		if(walled && pawn.npc_tactic_prob(KICK_WALLED_CHANCE))
 			should_kick = TRUE
 
 		// Two non-allied enemies stacked - kick one into the other
@@ -120,20 +119,20 @@
 					continue
 				if(pawn.faction_check_mob(M))
 					continue
-				if(AI_INT_SCALE_PROB(pawn, KICK_STACKED_ENEMY_CHANCE))
+				if(pawn.npc_tactic_prob(KICK_STACKED_ENEMY_CHANCE))
 					should_kick = TRUE
 					break
 
 		// Opportunistic - target is vulnerable (prone handled by the global gate above)
 		if(!should_kick)
 			if(target.IsOffBalanced() || target.IsStun())
-				if(AI_INT_SCALE_PROB(pawn, KICK_OPPORTUNISTIC_CHANCE))
+				if(pawn.npc_tactic_prob(KICK_OPPORTUNISTIC_CHANCE))
 					should_kick = TRUE
 
 		// Target is exhausted
 		if(!should_kick)
 			if(target.stamina >= target.max_stamina * KICK_EXHAUSTED_THRESHOLD)
-				if(AI_INT_SCALE_PROB(pawn, KICK_EXHAUSTED_CHANCE))
+				if(pawn.npc_tactic_prob(KICK_EXHAUSTED_CHANCE))
 					should_kick = TRUE
 
 	if(!should_kick)
@@ -211,6 +210,4 @@
 #undef KICK_EXHAUSTED_CHANCE
 #undef KICK_EXHAUSTED_THRESHOLD
 #undef KICK_CHOKEPOINT_THRESHOLD
-#undef GRAB_REACTION_BASE
-#undef GRAB_REACTION_MIN
 #undef GRAB_REACTION_JITTER
