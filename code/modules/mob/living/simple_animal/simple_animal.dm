@@ -312,6 +312,9 @@
 			adjustHealth(-rand(10,20))
 			if(tame && owner == user)
 				return
+			var/mob/living/carbon/human/feeder = user
+			if(domestic?.brand && (!istype(feeder) || feeder.livestock_brand != domestic.brand))
+				return
 			var/mob/living/simple_animal/steed = user.mind?.steed?.resolve()
 			if(gallops && steed && steed != src && steed.stat != DEAD)
 				to_chat(user, span_warning("I already have a steed in [steed]."))
