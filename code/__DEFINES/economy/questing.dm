@@ -328,7 +328,7 @@
 
 #define NOTORIOUS_BOUNTY_SUCCOUR_BLOOD 250
 #define NOTORIOUS_BOUNTY_SUCCOUR_DAMAGE 50
-#define NOTORIOUS_BOUNTY_OOC_NOTE_LINE "A Notorious Contract heals its participants when the contract ends, win or lose. But only to the point of survival. This is an OOC abstraction and should not be talked about. However, DNR / Last Legs will be respected and these characters will not receive any healing. Anyone who dies will receive the revived penalty."
+#define NOTORIOUS_BOUNTY_OOC_NOTE_LINE "A Notorious Contract heals its participants when the contract ends, win or lose. But only to the point of survival. This is an OOC abstraction and should not be talked about. DNR will be respected and these characters will not receive any revival. Anyone who dies will receive the revived penalty."
 #define NOTORIOUS_BOUNTY_NPC_BONUS 48
 #define NOTORIOUS_BOUNTY_SOLO_SHARE 0.4
 #define NOTORIOUS_BOUNTY_PLAYER_BONUS_SOLO round(NOTORIOUS_BOUNTY_PLAYER_BONUS * NOTORIOUS_BOUNTY_SOLO_SHARE, 1)
