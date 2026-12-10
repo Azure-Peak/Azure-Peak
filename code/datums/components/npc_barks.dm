@@ -9,7 +9,7 @@ GLOBAL_LIST_INIT(npc_bark_rules, list(
 	NPC_BARK_SAW_CASTER = list("chance" = NPC_BARK_ALWAYS, "cooldown" = NPC_BARK_CD_MEDIUM, "urgent" = TRUE, "order" = TRUE),
 	NPC_BARK_SAW_PRIEST = list("chance" = NPC_BARK_ALWAYS, "cooldown" = NPC_BARK_CD_MEDIUM, "urgent" = TRUE, "order" = TRUE),
 	NPC_BARK_SAW_ARCHER = list("chance" = NPC_BARK_ALWAYS, "cooldown" = NPC_BARK_CD_MEDIUM, "urgent" = TRUE, "order" = TRUE),
-	NPC_BARK_WEAKPOINT = list("chance" = NPC_BARK_OFTEN, "cooldown" = NPC_BARK_CD_MEDIUM, "order" = TRUE),
+	NPC_BARK_WEAKPOINT = list("chance" = NPC_BARK_ALWAYS, "cooldown" = NPC_BARK_CD_MEDIUM, "urgent" = TRUE, "order" = TRUE),
 	NPC_BARK_ARMOR_READ = list("chance" = NPC_BARK_OFTEN, "cooldown" = NPC_BARK_CD_MEDIUM),
 	NPC_BARK_AIM = list("chance" = NPC_BARK_SOMETIMES, "cooldown" = NPC_BARK_CD_MEDIUM),
 	NPC_BARK_CAST = list("chance" = NPC_BARK_SOMETIMES, "cooldown" = NPC_BARK_CD_MEDIUM),

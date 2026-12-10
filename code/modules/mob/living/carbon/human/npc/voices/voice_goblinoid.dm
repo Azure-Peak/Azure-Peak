@@ -36,6 +36,9 @@
 		"CRAVEN!",
 		"ME LEGS HURTS! GO AWAY!",
 	)
+	weakpoint = list(
+		"GET %THEIR %PART!",
+	)
 	weakpoint_by_part = list(
 		"head" = list("SWING HEAD! CRACK SKULL!"),
 		"legs" = list("GET THEIR LEGS! GET THEIR LEGS!"),
