@@ -36,6 +36,7 @@
 	var/takeover_resolved = FALSE
 	var/revive_text = "The scroll spends the last of its magicka dragging you back from Necra's door. You draw breath again."
 	var/stabilise_text = "The scroll spends the last of its magicka keeping you breathing. You come to."
+	var/staunch_text = "The scroll spends the last of its magicka staunching your wounds."
 	var/quarry_noun = "outlaw"
 	var/target_title = "Notorious Bounty Target"
 	var/blood_marques_npc = 0
@@ -926,7 +927,7 @@
 	if(!hunt_engaged || !leash_origin)
 		return
 	for(var/mob/living/M as anything in get_hunting_party())
-		if(QDELETED(M) || M.stat == CONSCIOUS)
+		if(QDELETED(M))
 			continue
 		var/turf/hunter_turf = get_turf(M)
 		if(!hunter_turf)
@@ -950,19 +951,28 @@
 			M.apply_status_effect(/datum/status_effect/debuff/revived)
 			to_chat(M, span_boldnotice(revive_text))
 			continue
-		stabilise_hunter(M)
-		to_chat(M, span_boldnotice(stabilise_text))
+		var/was_down = M.stat != CONSCIOUS
+		if(stabilise_hunter(M) || was_down)
+			to_chat(M, span_boldnotice(was_down ? stabilise_text : staunch_text))
 
 /datum/quest/kill/notorious_bounty/proc/stabilise_hunter(mob/living/M)
+	. = FALSE
 	for(var/datum/wound/wound as anything in M.get_wounds())
 		if(!wound.bleed_rate)
 			continue
+		. = TRUE
 		wound.heal_wound(wound.whp)
 		if(!QDELETED(wound))
 			wound.set_bleed_rate(0)
-	M.blood_volume = max(M.blood_volume, NOTORIOUS_BOUNTY_SUCCOUR_BLOOD)
-	M.setOxyLoss(min(M.getOxyLoss(), NOTORIOUS_BOUNTY_SUCCOUR_DAMAGE), FALSE)
-	M.setToxLoss(min(M.getToxLoss(), NOTORIOUS_BOUNTY_SUCCOUR_DAMAGE), FALSE)
+	if(M.blood_volume < NOTORIOUS_BOUNTY_SUCCOUR_BLOOD)
+		M.blood_volume = NOTORIOUS_BOUNTY_SUCCOUR_BLOOD
+		. = TRUE
+	if(M.getOxyLoss() > NOTORIOUS_BOUNTY_SUCCOUR_DAMAGE)
+		M.setOxyLoss(NOTORIOUS_BOUNTY_SUCCOUR_DAMAGE, FALSE)
+		. = TRUE
+	if(M.getToxLoss() > NOTORIOUS_BOUNTY_SUCCOUR_DAMAGE)
+		M.setToxLoss(NOTORIOUS_BOUNTY_SUCCOUR_DAMAGE, FALSE)
+		. = TRUE
 	M.updatehealth()
 
 /datum/quest/kill/notorious_bounty/proc/reattach_head(mob/living/carbon/human/M)

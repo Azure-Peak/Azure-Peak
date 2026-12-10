@@ -11,6 +11,7 @@
 	target_title = "Purge Bounty Target"
 	revive_text = "The power of the Allfather heals your wounds miraculously."
 	stabilise_text = "The power of the Allfather heals your wounds miraculously."
+	staunch_text = "The power of the Allfather heals your wounds miraculously."
 	blood_marques_npc = PURGE_BLOOD_MARQUES_NPC
 	blood_marques_played = PURGE_BLOOD_MARQUES_PLAYED
 	dust_boss_corpse = TRUE
