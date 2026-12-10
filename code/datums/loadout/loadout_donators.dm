@@ -1490,3 +1490,8 @@
 	name = "Donator Kit, Goblin Warstaff"
 	path = /obj/item/enchantingkit/weapon/grasshand_gobstaff
 	ckeywhitelist = list("grasshand")
+
+/datum/loadout_item/donator/litepurple_longsword
+	name = "Donator Kit, Swept-hilt Longsword"
+	path = /obj/item/enchantingkit/weapon/litepurple_longsword
+	ckeywhitelist = list("purplepineapple")
