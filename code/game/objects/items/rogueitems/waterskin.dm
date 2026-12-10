@@ -14,7 +14,7 @@
 	fillsounds = list('sound/items/fillcup.ogg')
 	poursounds = list('sound/items/fillbottle.ogg')
 	sewrepair = TRUE
-	desc_uncorked = "A leather waterskin. The cap on the mouth is off."
+	desc_uncorked = span_redinfo("\nThe cap on the mouth is off.")
 
 /obj/item/reagent_containers/glass/bottle/waterskin/Initialize(mapload)
 	. = ..()
@@ -36,7 +36,6 @@
 	desc = "Bronze tubes spiral about from the mouth of this waterskin in complex, dizzying patterns."
 	icon_state = "waterpurifier"
 	volume = 150 //doubling the amount due to the cost
-	desc_uncorked = "Bronze tubes spiral about from the mouth of this waterskin in complex, dizzying patterns. The cap on the mouth is off."
 	var/filtered_reagents = list(/datum/reagent/water/gross,
 								/datum/reagent/water/bathwater,
 								/datum/reagent/water/salty) // List of liquids it turns into drinkable water
