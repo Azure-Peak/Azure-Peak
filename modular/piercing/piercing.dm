@@ -33,10 +33,25 @@
 			tag = tag + "-4"
 		if(breasts.breast_size == 5)
 			tag = tag + "-5"
+		if(breasts.breast_size == 6)
+			tag = tag + "-6"
+		if(breasts.breast_size == 7)
+			tag = tag + "-7"
+		if(breasts.breast_size == 8)
+			tag = tag + "-8"
+		if(breasts.breast_size == 9)
+			tag = tag + "-9"
+		if(breasts.breast_size == 10)
+			tag = tag + "-10"
+		if(breasts.breast_size == 11)
+			tag = tag + "-11"
+		if(breasts.breast_size == 12)
+			tag = tag + "-12"
 		return tag
 	else
 		var/tag = icon_state + "-1"
 		return tag
+
 
 /*
 /datum/sprite_accessory/piercing/get_icon_state(obj/item/organ/organ, obj/item/bodypart/bodypart, mob/living/carbon/owner)
