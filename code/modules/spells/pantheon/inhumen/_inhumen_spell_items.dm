@@ -1553,6 +1553,8 @@ GLOBAL_LIST_INIT(da_bubbles, list('sound/foley/bubb (1).ogg','sound/foley/bubb (
 
 	return TRUE
 
+#define MGUILDED_FILTER "stolen_fyre_amulet"
+
 //EQUIPPABLES
 /obj/item/clothing/neck/roguetown/psicross/inhumen/mgilded
 	name = "ornate amulet of Matthios"
@@ -1560,11 +1562,15 @@ GLOBAL_LIST_INIT(da_bubbles, list('sound/foley/bubb (1).ogg','sound/foley/bubb (
 	icon_state = "matthios"
 	resistance_flags = FIRE_PROOF
 	smeltresult = /obj/item/natural/ash
-	aura_color = "#ffe761"
-	var/grant_chant = FALSE
-	var/active_item = TRUE
+	var/fortune_buffing = FALSE //are we buffing w/ +1 FOR
+	var/grant_chant = FALSE //can we give them cant
+	var/active_item = TRUE //Matthios == TRVE
 	var/swap_message = "The gilded amulet transmutates to a different form. You feel a smile, as you profane Her fyre the same way as He did."
 	is_important = TRUE
+
+/obj/item/clothing/neck/roguetown/psicross/inhumen/mgilded/Initialize(mapload)
+	..()
+	add_filter(MGUILDED_FILTER, 2, list("type" = "outline", "color" = "#ffe761", "alpha" = 40, "size" = 2)) //Enchanted look.
 
 /obj/item/clothing/neck/roguetown/psicross/inhumen/mgilded/examine(mob/user)
 	. = ..()
@@ -1572,6 +1578,7 @@ GLOBAL_LIST_INIT(da_bubbles, list('sound/foley/bubb (1).ogg','sound/foley/bubb (
 		. += span_notice("<i>As coin begets coin, so too does Her pride beget ruin. She believes Her will absolute, yet She stands as anything but. The theft of Her fyre was merely the first proof. The future belongs to the free. To humenkind. Not to the rule of a weak tyrant and their blood-bound puppets.</i>")
 		. += span_warning("This amulet can be swapped into another form by using it on your hand.")
 		. += span_warning("When worn on the ring finger, wrists, or neck it grants Theives' cant.")
+		. += span_warning("Undisguised and worn in these slots also grants +1 FOR.")
 
 /obj/item/clothing/neck/roguetown/psicross/inhumen/mgilded/proc/swap_form(mob/living/carbon/human/user)
 	playsound(user.loc, 'sound/magic/swap.ogg', 25, TRUE, -2)
@@ -1580,11 +1587,13 @@ GLOBAL_LIST_INIT(da_bubbles, list('sound/foley/bubb (1).ogg','sound/foley/bubb (
 		swap_message = "The gilded amulet settles back into familiar weight. You feel a grin, as He commends you for your boldness."
 		name = "ornate amulet of Astrata"
 		desc = "Her command is absolute, and Her tyranny is unmarrable. Reclaim this world, child of mine, from those who'd seek to destroy it."
+		remove_filter(MGUILDED_FILTER)
 	else //Matthios form
 		active_item = TRUE
 		swap_message = "The gilded amulet transmutates to a different form. You feel a smile, as you profane Her fyre the same way as He did."
 		name = "ornate amulet of Matthios"
 		desc = "He was ever the one to make you ask questions: Why are we still here? Just to suffer? Nae. We are here to make a change. And a change we shall make, together."
+		add_filter(MGUILDED_FILTER, 2, list("type" = "outline", "color" = "#ffe761", "alpha" = 40, "size" = 2)) //Enchanted look.
 	update_icon()
 
 /obj/item/clothing/neck/roguetown/psicross/inhumen/mgilded/update_icon()
@@ -1604,7 +1613,7 @@ GLOBAL_LIST_INIT(da_bubbles, list('sound/foley/bubb (1).ogg','sound/foley/bubb (
 
 /obj/item/clothing/neck/roguetown/psicross/inhumen/mgilded/get_examine_highlight_status()
 	if(active_item)
-		return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_SUSPICIOUS, HERESYDESC_MATTHIOS_ICON)
+		return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_MATTHIOS_ICON)
 	else
 		return ..()
 
@@ -1615,6 +1624,9 @@ GLOBAL_LIST_INIT(da_bubbles, list('sound/foley/bubb (1).ogg','sound/foley/bubb (
 	if(!HAS_TRAIT(user, TRAIT_FREEMAN))
 		return
 	if((slot == SLOT_NECK || slot == SLOT_WRISTS || slot == SLOT_RING) && user.patron && (user.patron.type in ALL_INHUMEN_PATRONS))
+		if(active_item)
+			user.change_stat(STATKEY_LCK, 1, "matthios_boldness")
+			fortune_buffing = TRUE
 		if(!user.has_language(/datum/language/thievescant))
 			to_chat(user, span_info("You gain insight on Thieves' Cant.<br><br><i>Keep in mind these are 'words' that come out as gestures, so blend it between normal speech to make it not so obvious.<br><font color=yellow>(Prefix: ,y)</font></i>"))
 			user.grant_language(/datum/language/thievescant)
@@ -1625,12 +1637,17 @@ GLOBAL_LIST_INIT(da_bubbles, list('sound/foley/bubb (1).ogg','sound/foley/bubb (
 /obj/item/clothing/neck/roguetown/psicross/inhumen/mgilded/dropped(mob/living/carbon/human/user)
 	. = ..()
 	update_icon() //so we keep our disguise
-	if(!active_item)
-		return
+	if(fortune_buffing)
+		user.change_stat(STATKEY_LCK, 0, "matthios_boldness")
+		fortune_buffing = FALSE
 	if(grant_chant)
 		to_chat(user, span_info("The knowledge fades from my mind."))
 		user.remove_language(/datum/language/thievescant)
 		grant_chant = FALSE
+
+#undef MGUILDED_FILTER
+
+// everything else I guess
 
 /obj/item/clothing/gloves/roguetown/fingerless_leather/muffle_matthios
 	name = "gilded fingerless gloves"
