@@ -40,13 +40,8 @@
 
 /datum/outfit/job/roguetown/npc/mini_boss/tank/pre_equip(mob/living/carbon/human/H)
 	..()
-	H.STASTR = 15
-	H.STASPD = 10
-	H.STACON = 15
-	H.STAWIL = 14
-	H.STAPER = 12
-	H.STAINT = 12
-	H.STALUC = 10
+	var/datum/npc_statpack/statpack = get_npc_part(/datum/npc_statpack/heavy/t4)
+	statpack.apply(H)
 	shirt = /obj/item/clothing/suit/roguetown/armor/chainmail/hauberk/iron
 	armor = /obj/item/clothing/suit/roguetown/armor/plate/cuirass/iron
 	pants = /obj/item/clothing/under/roguetown/chainlegs/iron

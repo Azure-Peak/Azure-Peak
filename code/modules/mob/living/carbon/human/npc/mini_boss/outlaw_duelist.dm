@@ -40,13 +40,8 @@
 
 /datum/outfit/job/roguetown/npc/mini_boss/duelist/pre_equip(mob/living/carbon/human/H)
 	..()
-	H.STASTR = 13
-	H.STASPD = 16
-	H.STACON = 12
-	H.STAWIL = 12
-	H.STAPER = 14
-	H.STAINT = 13
-	H.STALUC = 12
+	var/datum/npc_statpack/statpack = get_npc_part(/datum/npc_statpack/light/t4)
+	statpack.apply(H)
 	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson
 	armor = /obj/item/clothing/suit/roguetown/armor/brigandine/light
 	pants = /obj/item/clothing/under/roguetown/heavy_leather_pants
@@ -60,7 +55,7 @@
 	beltl = /obj/item/rogueweapon/huntingknife/idagger/steel/parrying
 	r_hand = pick(/obj/item/rogueweapon/sword/rapier, /obj/item/rogueweapon/sword/sabre)
 	l_hand = /obj/item/rogueweapon/shield/buckler
-	H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_MASTER, TRUE)
+	H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_EXPERT, TRUE)
 	H.adjust_skillrank_up_to(/datum/skill/combat/knives, SKILL_LEVEL_EXPERT, TRUE)
 	H.adjust_skillrank_up_to(/datum/skill/combat/shields, SKILL_LEVEL_EXPERT, TRUE)
 	H.adjust_skillrank_up_to(/datum/skill/combat/wrestling, SKILL_LEVEL_EXPERT, TRUE)

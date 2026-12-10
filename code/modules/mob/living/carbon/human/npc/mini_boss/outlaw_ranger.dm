@@ -38,13 +38,8 @@
 
 /datum/outfit/job/roguetown/npc/mini_boss/ranger/pre_equip(mob/living/carbon/human/H)
 	..()
-	H.STASTR = 13
-	H.STASPD = 14
-	H.STACON = 12
-	H.STAWIL = 12
-	H.STAPER = 14
-	H.STAINT = 12
-	H.STALUC = 12
+	var/datum/npc_statpack/statpack = get_npc_part(/datum/npc_statpack/marksman/t4)
+	statpack.apply(H)
 	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson
 	armor = /obj/item/clothing/suit/roguetown/armor/brigandine/light
 	pants = /obj/item/clothing/under/roguetown/heavy_leather_pants
