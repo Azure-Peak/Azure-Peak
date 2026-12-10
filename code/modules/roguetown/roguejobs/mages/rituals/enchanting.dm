@@ -39,6 +39,14 @@
 	required_atoms = list(/obj/item/rogueore/cinnabar = 1, /obj/item/reagent_containers/glass/bottle/alchemical = 1, /obj/item/magic/elemental/mote = 4)
 	result_atoms = list(/obj/item/enchantmentscroll/basic/mining)
 
+/datum/runeritual/enchanting/plenty
+	name = "Plenty"
+	desc = "Bottoms up!"
+	blacklisted = FALSE
+	tier = 1
+	required_atoms = list(/obj/item/rogueore/cinnabar = 1, /obj/item/reagent_containers/glass/bottle/alchemical = 1, /obj/item/magic/elemental/mote = 4)
+	result_atoms = list(/obj/item/enchantmentscroll/basic/plenty)
+
 /datum/runeritual/enchanting/xylix
 	name = "Xylix's Grace"
 	desc = "How fortunate!"
@@ -121,6 +129,38 @@
 	tier = 2
 	required_atoms = list(/obj/item/rogueore/cinnabar = 1, /obj/item/reagent_containers/glass/bottle/alchemical = 1, /obj/item/magic/elemental/shard = 2)
 	result_atoms = list(/obj/item/enchantmentscroll/superior/smithing)
+
+/datum/runeritual/enchanting/steadyfooting
+	name = "Steady Footing"
+	desc = "Makes you harder to tumble!"
+	blacklisted = FALSE
+	tier = 2
+	required_atoms = list(/obj/item/rogueore/cinnabar = 1, /obj/item/reagent_containers/glass/bottle/alchemical = 1, /obj/item/magic/elemental/shard = 2)
+	result_atoms = list(/obj/item/enchantmentscroll/superior/steadyfooting)
+
+/datum/runeritual/enchanting/acrobat
+	name = "Acrobatic"
+	desc = "Better jumping and landing!"
+	blacklisted = FALSE
+	tier = 2
+	required_atoms = list(/obj/item/rogueore/cinnabar = 1, /obj/item/reagent_containers/glass/bottle/alchemical = 1, /obj/item/magic/fae/iridescentscale = 2)
+	result_atoms = list(/obj/item/enchantmentscroll/superior/acrobat)
+
+/datum/runeritual/enchanting/greed
+	name = "Greed"
+	desc = "Greedfull eyes!"
+	blacklisted = FALSE
+	tier = 2
+	required_atoms = list(/obj/item/rogueore/cinnabar = 1, /obj/item/reagent_containers/glass/bottle/alchemical = 1, /obj/item/magic/infernal/fang = 2)
+	result_atoms = list(/obj/item/enchantmentscroll/superior/greed)
+
+/datum/runeritual/enchanting/mending
+	name = "Mending"
+	desc = "Repairing Item!"
+	blacklisted = FALSE
+	tier = 2
+	required_atoms = list(/obj/item/rogueore/cinnabar = 1, /obj/item/reagent_containers/glass/bottle/alchemical = 1, /obj/item/magic/voidstone = 1)
+	result_atoms = list(/obj/item/enchantmentscroll/superior/mending)
 
 // ----- T3 Enchantments (1x T3 realm mat + cinnabar + scroll + leyline shard) -----
 
