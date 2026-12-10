@@ -605,6 +605,10 @@
 		deltimer(ground_tick_id)
 		ground_tick_id = null
 	engaged_hunters.Cut()
+	for(var/datum/weakref/W as anything in outside_warned)
+		var/mob/living/M = W.resolve()
+		if(!QDELETED(M))
+			M.remove_status_effect(/datum/status_effect/debuff/notorious_fleeing)
 	time_outside.Cut()
 	outside_warned.Cut()
 	interference_strikes.Cut()
@@ -651,22 +655,25 @@
 	var/turf/T = get_turf(M)
 	if(!T || in_ground(T))
 		outside_warned -= W
+		M.remove_status_effect(/datum/status_effect/debuff/notorious_fleeing)
 		return FALSE
 	if(M.stat == DEAD || M.pulledby)
 		return FALSE
 	var/time_left = NOTORIOUS_BOUNTY_FLEE_TIME - time_outside[W]
+	var/distance = max(abs(T.x - leash_origin.x), abs(T.y - leash_origin.y))
+	var/direction = get_precise_direction_between(T, leash_origin) || "unknown direction"
+	var/datum/status_effect/debuff/notorious_fleeing/clock = M.has_status_effect(/datum/status_effect/debuff/notorious_fleeing) || M.apply_status_effect(/datum/status_effect/debuff/notorious_fleeing)
+	clock?.update_clock(time_left, distance, direction)
 	var/warn_step = CEILING(max(time_left, 0), NOTORIOUS_BOUNTY_FLEE_WARN_STEP)
 	if(!(W in outside_warned) || warn_step < outside_warned[W])
 		outside_warned[W] = warn_step
-		warn_outside(M, T, time_left)
+		warn_outside(M, distance, direction, time_left)
 	if(time_left <= 0)
 		return TRUE
 	time_outside[W] += NOTORIOUS_BOUNTY_GROUND_TICK
 	return FALSE
 
-/datum/quest/kill/notorious_bounty/proc/warn_outside(mob/living/M, turf/T, time_left)
-	var/distance = max(abs(T.x - leash_origin.x), abs(T.y - leash_origin.y))
-	var/direction = get_precise_direction_between(T, leash_origin) || "unknown direction"
+/datum/quest/kill/notorious_bounty/proc/warn_outside(mob/living/M, distance, direction, time_left)
 	to_chat(M, span_danger("You are too far away from the center of the fight, which is [distance] tiles [direction] away. You have [max(time_left, 0) / (1 SECONDS)] seconds left before you count as having fled."))
 
 /datum/quest/kill/notorious_bounty/proc/outlaw_fled(datum/component/notorious_combatant/combatant)
@@ -681,6 +688,7 @@
 	var/datum/weakref/W = WEAKREF(M)
 	engaged_hunters -= W
 	fled_hunters += W
+	M.remove_status_effect(/datum/status_effect/debuff/notorious_fleeing)
 	var/lost = 0
 	if(W in fellowship_roster)
 		lost = round(reward_amount / length(fellowship_roster))
@@ -921,10 +929,10 @@
 			continue
 		if(M.stat == DEAD && ishuman(M) && !M.get_bodypart(BODY_ZONE_HEAD))
 			reattach_head(M)
-		if(HAS_TRAIT(M, TRAIT_DNR) || HAS_TRAIT(M, TRAIT_LASTLEGS))
-			to_chat(M, span_boldnotice("You have fallen or been wounded. But this is your last connection to this world.."))
-			continue
 		if(M.stat == DEAD)
+			if(HAS_TRAIT(M, TRAIT_DNR))
+				to_chat(M, span_boldnotice("You have fallen or been wounded. But this is your last connection to this world.."))
+				continue
 			if(M.mind?.current != M || HAS_TRAIT(M, TRAIT_NECRAS_VOW))
 				continue
 			stabilise_hunter(M)
