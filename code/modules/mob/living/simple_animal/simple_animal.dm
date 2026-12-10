@@ -1125,6 +1125,13 @@
 	if(M?.steed?.resolve() == src)
 		M.steed = null
 
+/mob/living/simple_animal/proc/brand_starting_mount(mob/living/carbon/human/keeper)
+	var/datum/component/domestic_animal/domestic = GetComponent(/datum/component/domestic_animal)
+	if(!domestic || !istype(keeper))
+		return
+	domestic.set_brand(keeper.get_livestock_brand())
+	domestic.breeding = FALSE
+
 /mob/living/simple_animal/proc/get_mount_time(mob/living/M, default_fail)
 	var/time2mount = 12
 	if(M.mind)

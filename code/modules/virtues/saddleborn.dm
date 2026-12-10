@@ -120,8 +120,7 @@ GLOBAL_LIST_INIT(virtue_mount_choices_anthrax, (list(
 	original_mount.AddComponent(/datum/component/precious_creature, user)
 	user.saddleborn_mount = WEAKREF(original_mount)
 	original_mount.claim(user)
-	var/datum/component/domestic_animal/domestic = original_mount.GetComponent(/datum/component/domestic_animal)
-	domestic?.set_brand(user.get_livestock_brand())
+	original_mount.brand_starting_mount(user)
 	user.mind?.steed = WEAKREF(original_mount)
 	if(istype(original_mount, /mob/living/simple_animal/hostile))
 		var/mob/living/simple_animal/hostile/friendly_horse = original_mount
