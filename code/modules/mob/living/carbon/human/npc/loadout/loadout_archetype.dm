@@ -254,6 +254,7 @@ GLOBAL_LIST_INIT(npc_crafting_skills, list(
 	if(!length(god?.miracles))
 		return FALSE
 	var/datum/devotion/holder = devotion || new /datum/devotion(src, god)
+	holder.npc_granted = TRUE
 	holder.level = tier
 	holder.max_devotion = tier >= CLERIC_T3 ? CLERIC_REQ_2 : CLERIC_REQ_1
 	holder.devotion = holder.max_devotion
@@ -268,7 +269,20 @@ GLOBAL_LIST_INIT(npc_crafting_skills, list(
 			continue
 		var/datum/action/cooldown/spell/miracle = new spell_type(src)
 		miracle.Grant(src)
+	if(client)
+		holder.on_player_takeover()
 	return TRUE
+
+// Lock down the progression and then update devotion and add in a devotion bars and verb, which is not built for NPC usage.
+/datum/devotion/proc/on_player_takeover()
+	if(!holder?.client)
+		return
+	lock_down_progression()
+	if(holder.hud_used && !holder.hud_used.bloodpool)
+		holder.hud_used.initialize_bloodpool()
+		holder.hud_used.bloodpool.set_fill_color("#3C41A4")
+	update_devotion(0, 0, silent = TRUE)
+	add_verb(holder, list(/mob/living/carbon/human/proc/devotionreport, /mob/living/carbon/human/proc/clericpray))
 
 /datum/npc_archetype/proc/apply_skills(mob/living/carbon/human/H)
 	apply_skill_group(H, GLOB.npc_melee_skills, melee)

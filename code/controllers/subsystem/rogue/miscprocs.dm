@@ -35,6 +35,8 @@
 	var/able_to_progress = TRUE
 	/// Whether the prompt is active
 	var/path_choice_prompt = FALSE
+	/// Granted by a NPC - a reminder to recreate the HUD and button when a player take over
+	var/npc_granted = FALSE
 
 /datum/devotion/New(mob/living/carbon/human/holder, datum/patron/patron)
 	. = ..()
