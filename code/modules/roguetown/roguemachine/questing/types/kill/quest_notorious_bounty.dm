@@ -949,6 +949,8 @@
 			M.grab_ghost(force = TRUE)
 			M.emote("breathgasp")
 			M.update_body()
+			M.mind.remove_antag_datum(/datum/antagonist/zombie)
+			M.remove_status_effect(/datum/status_effect/debuff/rotted_zombie)
 			M.apply_status_effect(/datum/status_effect/debuff/revived)
 			to_chat(M, span_boldnotice(revive_text))
 			continue
