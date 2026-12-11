@@ -1557,19 +1557,15 @@ GLOBAL_LIST_INIT(da_bubbles, list('sound/foley/bubb (1).ogg','sound/foley/bubb (
 
 //EQUIPPABLES
 /obj/item/clothing/neck/roguetown/psicross/inhumen/mgilded
-	name = "ornate amulet of Matthios"
-	desc = "He was ever the one to make you ask questions: Why are we still here? Just to suffer? Nae. We are here to make a change. And a change we shall make, together."
-	icon_state = "matthios"
+	name = "ornate amulet of Astrata"
+	desc = "Her command is absolute, and Her tyranny is unmarrable. Reclaim this world, child of mine, from those who'd seek to destroy it."
+	icon_state = "astrata_g"
 	resistance_flags = FIRE_PROOF
 	smeltresult = /obj/item/natural/ash
-	var/fortune_buffing = FALSE //are we buffing w/ +1 FOR
-	var/grant_chant = FALSE //can we give them cant
-	var/active_item = TRUE //Matthios == TRVE
+	var/fortune_buffing = FALSE
+	var/grant_chant = FALSE
+	var/active_item = FALSE //Matthios == TRVE?
 	is_important = TRUE
-
-/obj/item/clothing/neck/roguetown/psicross/inhumen/mgilded/Initialize(mapload)
-	..()
-	add_filter(MGUILDED_FILTER, 2, list("type" = "outline", "color" = "#ffe761", "alpha" = 40, "size" = 2)) //Enchanted look.
 
 /obj/item/clothing/neck/roguetown/psicross/inhumen/mgilded/examine(mob/user)
 	. = ..()
@@ -1590,7 +1586,7 @@ GLOBAL_LIST_INIT(da_bubbles, list('sound/foley/bubb (1).ogg','sound/foley/bubb (
 		active_item = TRUE
 		name = "ornate amulet of Matthios"
 		desc = "He was ever the one to make you ask questions: Why are we still here? Just to suffer? Nae. We are here to make a change. And a change we shall make, together."
-		add_filter(MGUILDED_FILTER, 2, list("type" = "outline", "color" = "#ffe761", "alpha" = 40, "size" = 2)) //Enchanted look.
+		add_filter(MGUILDED_FILTER, 2, list("type" = "outline", "color" = "#ffe761", "alpha" = 40, "size" = 2))
 	update_icon()
 
 /obj/item/clothing/neck/roguetown/psicross/inhumen/mgilded/update_icon()
