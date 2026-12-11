@@ -51422,7 +51422,7 @@
 /area/rogue/under/cave/scarymaze)
 "iHK" = (
 /obj/structure/roguemachine/scomm{
-	scom_tag = "Cathedral - Bell Chamber"
+	scom_tag = "Cathedral - Requisitions"
 	},
 /turf/open/floor/rogue/metal{
 	icon_state = "plating2"
