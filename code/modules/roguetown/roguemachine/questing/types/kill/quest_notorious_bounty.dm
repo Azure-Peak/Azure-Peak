@@ -51,6 +51,7 @@
 	var/ground_active = FALSE
 	var/ground_tick_id
 	var/list/engaged_hunters = list()
+	var/list/fought_hunters = list()
 	var/list/fled_hunters = list()
 	var/list/time_outside = list()
 	var/list/outside_warned = list()
@@ -649,6 +650,7 @@
 		if(M.stat == DEAD || (W in engaged_hunters) || (W in fled_hunters) || !in_ground(M))
 			continue
 		engaged_hunters += W
+		fought_hunters |= W
 		watch_fighter(M)
 		to_chat(M, span_warning("You have entered the battleground. You can leave it for [NOTORIOUS_BOUNTY_FLEE_TIME / (1 SECONDS)] seconds in total before you count as having fled. [NOTORIOUS_BOUNTY_FLEE_REFILL_LINE]"))
 
@@ -661,7 +663,7 @@
 		if(time_outside[W])
 			time_outside[W] = max(time_outside[W] - NOTORIOUS_BOUNTY_GROUND_TICK * NOTORIOUS_BOUNTY_FLEE_REFILL_RATE, 0)
 		return FALSE
-	if(M.stat == DEAD || M.pulledby)
+	if(M.stat >= UNCONSCIOUS || M.pulledby)
 		return FALSE
 	var/time_left = NOTORIOUS_BOUNTY_FLEE_TIME - time_outside[W]
 	var/distance = max(abs(T.x - leash_origin.x), abs(T.y - leash_origin.y))
@@ -923,22 +925,21 @@
 			return TRUE
 	return FALSE
 
-/datum/quest/kill/notorious_bounty/proc/succour_fallen_hunters()
-	if(!hunt_engaged || !leash_origin)
+/datum/quest/kill/notorious_bounty/proc/succour_fallen_hunters(recheck = TRUE)
+	if(!leash_origin || (!hunt_engaged && !length(fought_hunters)))
 		return
+	// Bleeds, failing organs and knockouts can drop a hunter again right after the first pass.
+	if(recheck)
+		addtimer(CALLBACK(src, PROC_REF(succour_fallen_hunters), FALSE), NOTORIOUS_BOUNTY_SUCCOUR_RECHECK)
 	for(var/mob/living/M as anything in get_hunting_party())
-		if(QDELETED(M))
-			continue
-		var/turf/hunter_turf = get_turf(M)
-		if(!hunter_turf)
-			continue
-		if(max(abs(hunter_turf.x - leash_origin.x), abs(hunter_turf.y - leash_origin.y)) > NOTORIOUS_BOUNTY_LEASH_RANGE)
+		if(QDELETED(M) || (WEAKREF(M) in fled_hunters) || !in_ground(M))
 			continue
 		if(M.stat == DEAD && ishuman(M) && !M.get_bodypart(BODY_ZONE_HEAD))
 			reattach_head(M)
 		if(M.stat == DEAD)
 			if(HAS_TRAIT(M, TRAIT_DNR))
-				to_chat(M, span_boldnotice("You have fallen or been wounded. But this is your last connection to this world.."))
+				if(recheck)
+					to_chat(M, span_boldnotice("You have fallen or been wounded. But this is your last connection to this world.."))
 				continue
 			if(M.mind?.current != M || HAS_TRAIT(M, TRAIT_NECRAS_VOW))
 				continue
@@ -964,6 +965,25 @@
 		wound.heal_wound(wound.whp)
 		if(!QDELETED(wound))
 			wound.set_bleed_rate(0)
+	if(M.has_embedded_objects())
+		M.spill_embedded_objects()
+		. = TRUE
+	if(iscarbon(M))
+		var/mob/living/carbon/C = M
+		for(var/obj/item/organ/organ as anything in C.internal_organs)
+			if(organ.damage <= organ.high_threshold)
+				continue
+			organ.setOrganDamage(organ.high_threshold)
+			organ.organ_flags &= ~ORGAN_FAILING
+			. = TRUE
+		var/obj/item/organ/heart/heart = C.getorganslot(ORGAN_SLOT_HEART)
+		if(heart && !heart.beating)
+			heart.Restart()
+			. = TRUE
+	if(M.IsUnconscious() || M.IsSleeping())
+		M.SetUnconscious(0)
+		M.SetSleeping(0)
+		. = TRUE
 	if(M.blood_volume < NOTORIOUS_BOUNTY_SUCCOUR_BLOOD)
 		M.blood_volume = NOTORIOUS_BOUNTY_SUCCOUR_BLOOD
 		. = TRUE
