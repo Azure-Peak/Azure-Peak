@@ -274,6 +274,8 @@
 #define QUEST_MOB_PURSUIT_LIMIT (15 SECONDS)
 // Rename after a delay so subtype after_creation() timers don't override it.
 #define QUEST_BOSS_RENAME_DELAY (2 SECONDS)
+// Delay for marking the contract gears
+#define CONTRACT_GEAR_MARK_DELAY (3 SECONDS)
 #define QUEST_RINGLEADER_MAX_BUDGET_SHARE 0.5
 
 #define QUEST_LANDMARK_MAX_LOCK_DURATION (60 MINUTES)

@@ -3247,6 +3247,7 @@
 #include "code\modules\roguetown\roguemachine\questing\questing_landmarks.dm"
 #include "code\modules\roguetown\roguemachine\questing\components\_quest_object.dm"
 #include "code\modules\roguetown\roguemachine\questing\components\contract_soft_leash.dm"
+#include "code\modules\roguetown\roguemachine\questing\components\contract_spawn.dm"
 #include "code\modules\roguetown\roguemachine\questing\components\heretic_blood.dm"
 #include "code\modules\roguetown\roguemachine\questing\components\notorious_combatant.dm"
 #include "code\modules\roguetown\roguemachine\questing\components\quest_object_courier.dm"

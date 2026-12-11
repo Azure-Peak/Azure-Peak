@@ -293,7 +293,7 @@
 		qdel(src)
 		return TRUE
 
-	if(!special && was_owner?.contract_spawned)
+	if(!special && was_owner && HAS_TRAIT(was_owner, TRAIT_CONTRACT_SPAWNED))
 		sellprice = 0
 		addtimer(CALLBACK(src, PROC_REF(dust_contract_limb)), QUEST_HEAD_DUST_DELAY)
 

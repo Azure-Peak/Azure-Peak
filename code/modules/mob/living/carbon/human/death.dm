@@ -86,6 +86,8 @@
 				head.drop_limb()
 		var/delete_gear = HAS_TRAIT(src, TRAIT_DUST_DELETE_GEAR)
 		if(delete_gear)
+			var/datum/component/contract_spawn/contract = GetComponent(/datum/component/contract_spawn)
+			contract?.drop_foreign_gear()
 			for(var/obj/item/gear in get_equipped_items(TRUE) + held_items)
 				qdel(gear)
 		dust(just_ash=TRUE, drop_items=!delete_gear)

@@ -720,8 +720,6 @@
 			if(rotstuff)
 				head_quality = -1
 			head.scale_butchering_quality(head_quality)
-			if(no_head_bounty)
-				head.sellprice = 0
 		to_chat(user, "<span class='notice'>I finish butchering: [butcher_summary(botch_count, normal_count, perfect_count, botch_chance, perfect_chance)].</span>")
 		if(user.mind)
 			user.mind.add_sleep_experience(/datum/skill/labor/butchering, user.STAINT * BUTCHERING_EXP_FINISH)
@@ -766,8 +764,6 @@
 		if(rotstuff)
 			head_quality = -1
 		head.scale_butchering_quality(head_quality)
-		if(no_head_bounty)
-			head.sellprice = 0
 	gib()
 
 /mob/living/simple_animal/mark_contract_spawned(dust_corpse = TRUE)

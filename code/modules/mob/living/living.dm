@@ -1,8 +1,5 @@
 /mob/living
 	var/pain_threshold = 0
-	var/no_head_bounty = FALSE
-	var/contract_spawned = FALSE
-	var/contract_dust_scheduled = FALSE
 
 
 /mob/living/Initialize(mapload)
@@ -2920,30 +2917,15 @@ GLOBAL_LIST_INIT(sight_trait_signals, build_sight_trait_signals())
 /// Marks a freshly-spawned mob as belonging to a contract/quest: strips its head bounty so it
 /// can't be farmed at a HEADEATER, and arranges for the corpse to dust shortly after death.
 /mob/living/proc/mark_contract_spawned(dust_corpse = TRUE)
-	no_head_bounty = TRUE
-	contract_spawned = TRUE
+	ADD_TRAIT(src, TRAIT_CONTRACT_SPAWNED, CONTRACT_SPAWN_TRAIT)
 	ADD_TRAIT(src, TRAIT_ZOMBIE_IMMUNE, CONTRACT_SPAWN_TRAIT)
-	if(dust_corpse)
-		RegisterSignal(src, COMSIG_LIVING_DEATH, PROC_REF(on_contract_death))
+	AddComponent(/datum/component/contract_spawn, dust_corpse)
 
 /mob/living/carbon/mark_contract_spawned(dust_corpse = TRUE)
 	. = ..()
 	var/obj/item/bodypart/head/head = get_bodypart(BODY_ZONE_HEAD)
 	if(istype(head))
 		head.no_head_bounty = TRUE
-
-/mob/living/proc/on_contract_death(datum/source, gibbed)
-	SIGNAL_HANDLER
-	if(gibbed || contract_dust_scheduled) // already torn apart, or a timer is already pending
-		return
-	contract_dust_scheduled = TRUE
-	addtimer(CALLBACK(src, PROC_REF(dust_contract_corpse)), QUEST_MOB_DUST_DELAY)
-
-/mob/living/proc/dust_contract_corpse()
-	contract_dust_scheduled = FALSE
-	if(QDELETED(src) || stat != DEAD) // skip if it was somehow revived in the meantime
-		return
-	dust()
 
 ///the humanmob version of this proc accounts for hag names. in general, use real_name directly when you want to use it INTERNALLY. use get_unmasked_name if you want to display someone's "real name" to players
 /mob/living/proc/get_unmasked_name()
