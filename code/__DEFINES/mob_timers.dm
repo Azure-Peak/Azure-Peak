@@ -2,3 +2,4 @@
 #define MT_PSYPRAY "2"
 #define MT_FOUNDSNEAK "3"	
 #define MT_INVISIBILITY "4"
+#define MT_CRUSHED_UNDERFOOT "crushed_underfoot"

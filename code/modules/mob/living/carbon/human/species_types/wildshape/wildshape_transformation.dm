@@ -29,7 +29,7 @@
 		else if(I.has_armor_value()) //Drop armor
 			dropItemToGround(I)
 
-/mob/living/carbon/human/proc/wildshape_transformation(shapepath, list/allowed_equipment, list/disallowed_equipment)
+/mob/living/carbon/human/proc/wildshape_transformation(shapepath, list/allowed_equipment, list/disallowed_equipment, grant_devotion = TRUE)
 	if(!mind)
 		log_runtime("NO MIND ON [src.name] WHEN TRANSFORMING")
 	Paralyze(1, ignore_canstun = TRUE)
@@ -132,6 +132,8 @@
 	src.status_flags |= GODMODE // so they won't die by any means
 	invisibility = oldinv
 
+	if(grant_devotion)
+		W.grant_wildshape_devotion()
 	W.gain_inherent_skills()
 
 /mob/living/carbon/human/proc/wildshape_untransform(dead,gibbed)

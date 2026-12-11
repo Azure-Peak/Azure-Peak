@@ -7,6 +7,7 @@
 	droning_sound_dusk = null
 	droning_sound_night = null
 	ceiling_protected = TRUE
+	dungeon_area = TRUE
 	detail_text = DETAIL_TEXT_WATER_TEMPLE
 
 /area/rogue/under/cave/water_temple/one

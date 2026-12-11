@@ -3,6 +3,7 @@
 
 // ROGUETRAITS (description when rmb skills button)
 #define TRAIT_WEBWALK "Webwalker"
+#define TRAIT_WEBSPINNER "Webspinner"
 #define TRAIT_NOSTINK "Dead Nose"
 #define TRAIT_JESTERPHOBIA "Jesterphobic"
 #define TRAIT_LEAPER "Leaper"
@@ -153,6 +154,7 @@
 #define TRAIT_HEARTFELT "Heartfelt"
 #define TRAIT_INQUISITION "Otavan Adherent"
 #define TRAIT_CLERGY "Clergy of the Azurian Church"
+#define TRAIT_BATHHOUSE "Bathhouse Employee" // Just used for the vault, so far. Can potentially see expansion.
 
 //Edge case Factionals
 #define TRAIT_UNCONVERTIBLE "Unconvertible" //patron-change related, unconvertable.
@@ -167,6 +169,8 @@
 #define TRAIT_WYRD_LABOURER "Wyrd Labourer" // Hag boon
 #define TRAIT_CURSE_SCAR "Curse Scar"
 #define TRAIT_BOGWALKER "Bogwalker"
+#define TRAIT_NONAMESTEAL "Onomastic Freeze"
+#define TRAIT_POSSESSED "Vessel"
 
 //Deadites - Handles self healing + Examines + Combat/Mobility Shutdowns
 #define TRAIT_DEADITE "Deadite"
@@ -218,6 +222,7 @@
 //Abyssor
 #define TRAIT_ABYSSOR_SWIM "Blessing of Abyssor" //less base fatigue drain when swimming
 #define TRAIT_DEEP_DREAMER "Deep Dreamer" //Abyssor's blessing lets the sleeper drift deeper into the unknowable depths of dream, granting 1-2 extra dream points each night.
+#define TRAIT_DREAM_FRAGMENTS "Dream Fragments" // T3+ painter path only: access to the 'dream fragments' mechanic which gives them flavorful dreams that can bestow buffs to others
 //Xylix
 #define TRAIT_XYLIX "Blessing of Xylix" // secret thieves cant language
 #define TRAIT_XYLIX_DEVOTEE "Xylixian Fateweaver" // fate-weaving and luck-based bonuses
@@ -302,6 +307,7 @@
 
 #define TRAIT_NOFALLDAMAGE1 "Fall Damage Reduction"
 #define TRAIT_NOFALLDAMAGE2 "Fall Damage Immunity"
+#define TRAIT_AMORPHOUS_LANDING "Amorphous Landing"
 
 #define TRAIT_STRONGBITE "Strong Bite" //Higher critrate + damage
 #define TRAIT_STRONGKICK "Strong Kick" //Knockdown to the floor guarrenteed if it hits + knockback a tile
@@ -316,7 +322,6 @@
 #define TRAIT_WOODWALKER "Woodwalker" //Boak/Virtue
 
 //Role Unique flavor traits
-#define TRAIT_BLACKOAK "Heritage Vision" //Used to make the black oaken elves only like fellow non-sun elves
 #define TRAIT_MANORKEEPER "Manorkeeper" // Flavortext-related for the Absolver.
 #define TRAIT_MANIAC_AWOKEN "Awoken" //Trey Liam. No, He doesn't exist.
 
@@ -409,6 +414,8 @@
 #define TRAIT_BEAUTIFUL "Beautiful"
 #define TRAIT_BEAUTIFUL_UNCANNY "Eerie Beauty"
 #define TRAIT_SIMPLE_WOUNDS "simple_wounds"
+#define TRAIT_DOMESTIC_ANIMAL "domestic_animal"
+#define TRAIT_HALTERED "haltered"
 #define TRAIT_LIMPDICK "Limp Dick"
 #define TRAIT_STEELHEARTED "Steelhearted" //no bad mood from dismembering or seeing this
 #define TRAIT_NIHILIST "Nihilist" //no bad mood from dismembering only
@@ -424,6 +431,7 @@
 #define TRAIT_WELLKNOWN "Well Known"
 #define TRAIT_UNSEEMLY "Ugly"
 #define TRAIT_DUALWIELDER "Dual Wielder"
+#define TRAIT_AMBIDEXTROUS "Ambidextrous"
 #define TRAIT_SENTINELOFWITS "Sentinel of Wits"
 #define TRAIT_KEENEARS "Keen Ears"
 #define TRAIT_CICERONE "Cicerone"
@@ -448,6 +456,8 @@
 #define TRAIT_WHITE_STAG "Stag Protection"
 #define TRAIT_EDIT_DESCRIPTORS "Edit Descriptors"
 #define TRAIT_NIGHT_OWL_LESSER "Nocturnal" // inverted sleepcycle but no moodbuff
+#define TRAIT_IRON_WEAK "Iron Weakness" // iron items are uncomfy, and deal increased force to you
+#define TRAIT_LESSER_FAE "Lesser Fae" // for fae familiars. harsher ironweakness
 
 //Ecom Related traits
 #define TRAIT_DEBTOR "Default Debtor"
@@ -475,6 +485,18 @@
 #define TRAIT_SMITHING_EXPERT "Expert Forgehand" // X-Smithing, Smelting, Engineering, Mining, Pottery.
 #define TRAIT_SEWING_EXPERT "Expert Clothier" // Sewing, Skincrafting, Leathercraft and Butchering.
 #define TRAIT_SURVIVAL_EXPERT "Expert Survivalist" // Butchering, Cooking, Fishing & Skincraft, Sewing = Jman.
+
+// Specialist traits for soilson / farmers / herders
+#define TRAIT_HERDSMAN "Herdsman"
+#define TRAIT_SHEPHERD "Shepherd"
+#define TRAIT_SWINEHERD "Swineherd"
+#define TRAIT_COWHERD "Cowherd"
+#define TRAIT_POULTER "Poulter"
+#define TRAIT_SPIDERWARD "Spiderward"
+#define TRAIT_WARRENER "Warrener"
+#define TRAIT_FURRIER "Furrier"
+#define TRAIT_STUDMASTER "Studmaster"
+
 #define TRAIT_HOMESTEAD_EXPERT "Expert Homesteader" // Farming, Mining, Cooking, Fishing, Butchering, Lumberjacking (All Labor), Pottery. Skincraft + Sewing = Jman.
 #define TRAIT_SELF_SUSTENANCE "Self-Sustenance" // Unlocks all gated crafting skills to Jman and grants Squire Repair. Wretches & Antags only.
 #define TRAIT_SELF_RELIANCE "Self-Reliance" // Unlocks all gated crafting skills to Jman, only.
@@ -518,8 +540,10 @@ GLOBAL_LIST_INIT(roguetraits, list(
 	TRAIT_INSPIRING_MUSICIAN = span_info("The flow of battle dances to my song!"),
 	TRAIT_INQUISITION = span_info("I serve the Holy Otavan Inquisition. From a passing glance, I can recognize all other adherents within the local sect."),
 	TRAIT_CLERGY = span_info("I serve the Church of the Ten in Azuria. From a passing glance, I can recognize all other clergy of this Church."),
+	TRAIT_BATHHOUSE = span_info("I am a member of the bathhouse staff. I am aware of many proprietary secrets."),
 	TRAIT_CHOSEN = "Astrata choose you to represent her glory.",
 	TRAIT_WEBWALK = "I can move freely between webs.",
+	TRAIT_WEBSPINNER = "I can weave bundles of silk I find into sticky webs.",
 	TRAIT_NOSTINK = span_dead("My nose is numb to the smell of decay."),
 	TRAIT_ZJUMP = "Time to reach a new high.",
 	TRAIT_WARLOCK = span_dead("My arcane conduits are re-adjusted, I no longer suffer fatigue drawback from casting with a weapon."),
@@ -595,6 +619,7 @@ GLOBAL_LIST_INIT(roguetraits, list(
 	TRAIT_VEGAN = "I refuse to eat the flesh or byproducts of any living being.",
 	TRAIT_NOFALLDAMAGE1 = span_warning("I can easily handle minor falls."),
 	TRAIT_NOFALLDAMAGE2 = span_warning("I can handle a fall from any height."),
+	TRAIT_AMORPHOUS_LANDING = span_warning("I flatten into a puddle of ooze when I land from a fall."),
 	TRAIT_GRABIMMUNE = span_warning("My great strength, or slippery agility, prevents others from getting ahold of me!"),
 	TRAIT_DISFIGURED = span_warning("No one can recognize me..."),
 	TRAIT_MISSING_NOSE = span_warning("I struggle to breathe."),
@@ -624,6 +649,7 @@ GLOBAL_LIST_INIT(roguetraits, list(
 	TRAIT_NUDE_SLEEPER = span_warning("I can't fall asleep unless I'm nude and in bed."),
 	TRAIT_ABYSSOR_SWIM = span_info("I get far less tired when swimming than my peers. I also find mirth in rain and in the midst of storms."),
 	TRAIT_DEEP_DREAMER = span_info("My dreams run deeper than those of my peers, and I often find myself drifting into strange and unknowable places while I sleep. (Grants between 1-2 extra points of Dream per rest)."),
+	TRAIT_DREAM_FRAGMENTS = span_purple("My connection to the Divine Dream grants me true visions when I sleep, and I can remember fragments of them when I wake."),
 	TRAIT_LONGSTRIDER = span_info("Each of my steps finds its footing no matter how treacherous the terrain is."),
 	TRAIT_TRAINED_SMITH = span_info("I've spent long training, and with some more, I will be able to smith legendary items."),
 	TRAIT_EXPERT_FISHER = span_info("I am experienced at fishing, and fish come to my hands more easily than most. I can tell which fishes swim in a body of water at a glance, and I know ahead of time when something hostile takes the hook."),
@@ -661,14 +687,15 @@ GLOBAL_LIST_INIT(roguetraits, list(
 	TRAIT_COUNTERCOUNTERSPELL = span_info("I automatically know when to counter Counterspells, and can do so without even thinking about it."),
 	TRAIT_UNSEEMLY = span_info("My face is ugly and makes everyone who looks at me miserable."),
 	TRAIT_HERETIC_SEER = span_info("I can tell other Ascendant followers without sharing their faith."),
-	TRAIT_DUALWIELDER = span_info("While wielding two one-hand weapons with at least Journeyman skill on each, I alternate attacks between them. After 4 strikes, I'll attack with both at once. My parry and dodge are reduced by 5% while holding two weapons."),
+	TRAIT_DUALWIELDER = span_info("While wielding two one-hand weapons with at least Journeyman skill on each, I alternate attacks between them. After 4 strikes, I'll attack with both at once. My parry and dodge are reduced by 5% while holding two weapons (or no weapons)."),
+	TRAIT_AMBIDEXTROUS = span_info("I can use either hand at full strength."),
 	TRAIT_SENTINELOFWITS = span_info("My Intelligence aids in my defense. Every 2 points above 10 INT become an additional 10% chance to dodge or parry. Does not count positive buffs from potions or substances."),
 	TRAIT_KEENEARS = span_info("I've a good pair of ears, and can tell who is speaking, even when they're out of sight. I can also hear whispers from further away."),
 	TRAIT_SCREENSHAKE = span_suicide("I don't feel very steady anymore..."),
 	TRAIT_GRAVEROBBER = span_info("My experience with 'post-mortem artifact recovery' has allowed me to resist Necra's curse placed upon those who disturb resting places."),
 	TRAIT_PURITAN = span_info("I am an emissary of the Holy Otavan Inquisition, and the one who shepherds the local sect. With a silver psycross, I can force restrained heathens to kneel before a crucifix and proclaim their true allegiance."),
 	TRAIT_PURITAN_ADVENTURER = span_info("With a silver psycross, I can force the restrained to kneel before a crucifix and proclaim their true allegiance."),
-	TRAIT_HEARTFELT = span_info("I serve the interests of the Lord of Heartfelt."),
+	TRAIT_HEARTFELT = span_info("I serve the interests of the Count of Heartfelt."),
 	TRAIT_MIRROR_MAGIC = span_info("Mirror, mirror on the wall, who's the fairest of them all?"),
 	TRAIT_JUSTICARSIGHT = span_info("I am able to remember someone's crimes by looking at them, and how much their bounty is."),
 	TRAIT_CICERONE = span_info("I am well-versed in the differences of brews and spirits, and can tell them apart at a glance."),
@@ -708,6 +735,7 @@ GLOBAL_LIST_INIT(roguetraits, list(
 	TRAIT_BOGWALKER = span_info("The bog's blessing graces me. Kneestingers and leeches will not harm me, and I cannot trigger ambushes within the bog unless sprinting."),
 	TRAIT_NO_AMBUSH = span_info("I cannot be ambushed."),
 	TRAIT_NOPVE = span_info("I am a true force of nature. No critter or creechur would dare harm me, and I can exert enough influence to deflect the ire of simple-minded mortals as well."),
+	TRAIT_POSSESSED = span_warning("This vessel is not empty; my possession of it is temporary. Should it perish, I will return to my original body."),
 	TRAIT_HARDSHELL = span_info("The bulk of this armor prevents me from parrying effectively, but I can still move out of the way."),
 	TRAIT_MATTHIOS_EYES = span_notice("I have a sense for what the most valuable item someone has is. I can also tell if someone is hoarding mammons, and with blessed gilded spectacles, I can even see how much they have in their bank."),
 	TRAIT_WOODWALKER = span_notice("I can climb trees quicker, and gain climbing experience twice as quickly. I can step on thorns and branches safely in the woods. I can stand on leaves in trees safely."),
@@ -754,6 +782,15 @@ GLOBAL_LIST_INIT(roguetraits, list(
 	TRAIT_SMITHING_EXPERT = span_greentext("I'm experienced with the arts of smithing and engineering. Smithing, Smelting, Engineering, Mining, Masonry and Pottery can progress to Legendary levels."),
 	TRAIT_SEWING_EXPERT = span_greentext("I'm experienced with the arts of sewing and leathercraft. Sewing, Skincrafting and Butchering can progress to Legendary levels."),
 	TRAIT_SURVIVAL_EXPERT = span_greentext("I'm experienced with the arts of survival in the wild. Cooking, Fishing, Butchering and Skincrafting can progress to Legendary levels. Sewing can progress to Journeyman levels."),
+	TRAIT_HERDSMAN = span_greentext("I am good with livestocks. Animals I tend will work faster and animals I hand-feed will stay fattened for longer when unfed."),
+	TRAIT_SHEPHERD = span_greentext("I am a shepherd. Goats I tend to will grow faster and I can shear them quicker and for more wool."),
+	TRAIT_SWINEHERD = span_greentext("I am a swineherd. Swine I tend will grow faster and I can knock more acorns from trees for them to eat."),
+	TRAIT_COWHERD = span_greentext("I am a cowherd. Cattle I tend grow faster and I can milk them quicker and for more milk."),
+	TRAIT_SPIDERWARD = span_greentext("I am a spiderward. Beespiders I tend work faster and make more honey and silk."),
+	TRAIT_STUDMASTER = span_greentext("I am a studmaster. Saigas and fogbeasts I tend grow faster and I am better at taming them."),
+	TRAIT_FURRIER = span_greentext("I am a furrier. Venards I tend grow faster and I can sometimes harvest an extra fur from them."),
+	TRAIT_WARRENER = span_greentext("I am a warrener. Cabbits I tend grow faster and I can harvest more of their valuable fur and meat occasionally."),
+	TRAIT_POULTER = span_greentext("I am a poulter. Chickens I tend grow faster, lay more eggs, and more of their eggs hatch."),
 	TRAIT_HOMESTEAD_EXPERT = span_greentext("I'm experienced with the arts of homesteading. Farming, Mining, Cooking, Fishing, Butchering, Lumberjacking, Masonry and Pottery can progress to Legendary levels. Sewing and Skincrafting can progress to Journeyman levels."),
 	TRAIT_MASTERFUL_HUNTER = span_greentext("To hunt well, is to know the land. I have an advantage in becoming a masterful hunter here, for I know about the various watering holes, the feeding grounds, which thickets are bent by animal flanks."),
 	TRAIT_EXPERT_HUNTER = span_greentext("To hunt well, is to know the land. I have an advantage in becoming an expert hunter here, for I know about the various watering holes, the feeding grounds, which thickets are bent by animal flanks."),
@@ -764,7 +801,6 @@ GLOBAL_LIST_INIT(roguetraits, list(
 	TRAIT_SILVER_WEAK = span_warning("Silver is the greatest threat to my lyfe. Blows from silver weapons will set me alight, inhibit my ability to regenerate, and - if blessed - can outright destroy my vessel."),
 	TRAIT_COMBAT_AWARE = span_notice("My honed senses and intuition allow me to spot notable things in the midst of battle with ease."),
 	TRAIT_TEMPO	= span_greentext("I can keep up with multiple opponents at once."),
-	TRAIT_BLACKOAK = span_warning("The Black Oaks can spot <b>any</b> foreigners and outsiders, no matter how long they've lived in Azuria. I can spot an invader at a glance."),
 	TRAIT_DREAMWALKER = span_warning("I walk the dream and reality at the same time. My mind frays, but my vision shall be reality."),
 	TRAIT_ENGINEERING_GOGGLES = span_warning("I can see structural details others can't."),
 	TRAIT_ASSASSIN = span_cult("Holy my Hecatomb. Holy my Hunger. Wholly I offer my flesh. The Sinistar has chosen me to be one of his huntsmen."),
@@ -795,12 +831,14 @@ GLOBAL_LIST_INIT(roguetraits, list(
 	TRAIT_FEYBOUND = span_info("I've been influenced or created by fey, after offering lux to a heartroot, I can use it to travel. I can gain the bog's blessing if I use pure lux instead."),
 	TRAIT_ROOT_WALKER = span_info("After offering lux, I can now travel along heartroot trees."),
 	TRAIT_FEYTOUCHED = span_info("I've been influenced or created by fey, I can recognize others of my kind and the ancients will know who I am."),
+	TRAIT_IRON_WEAK = span_info("Iron is my bane. Weapons forged of it will harm me more, and just holding it is rather uncomfortable."),
+	TRAIT_LESSER_FAE = span_info("I am a particularly weak faerie. Iron's effects on me are cruel and harsh; an iron shackle would be the end of my freedom."),
 	TRAIT_WHITE_STAG = span_info("The power of the white stag lives on inside of me!"),
 	TRAIT_EDIT_DESCRIPTORS = span_info("I can change my appearance at a magic mirror in a thorough manner."),
 	TRAIT_DUSTRUNNER = span_info("I run dust for the Thieves' Guild. Those in the trade know how to spot one of their own."),
 	TRAIT_INK_AFFINITY = span_info("I can thread sacred abyssorite paint splotches safely, and benefit from them."),
 	TRAIT_BLEED_PAINT = span_info("I bleed sacred abyssorite paint when I'm injured, as long as I can bleed."),
-	TRAIT_REGROW_LIMBS = span_info("I can regrow my limbs in my sleep, but doing so will make me hungry."),
+	TRAIT_REGROW_LIMBS = span_info("I can regrow my limbs, either by falling asleep or concetrating while awake. Doing so will make me hungry."),
 	TRAIT_MUSES_GRACE = span_info("I feel a sudden and powerful urge to break out into song."),
 	TRAIT_NOHEAL = span_artery("I cannot be healed by supernatural means. Healing magic has no effect."),
 	TRAIT_NOREGEN = span_artery("I cannot be healed by natural means. Rest and potions have no effect."),
@@ -896,8 +934,7 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 #define TRAIT_CLUMSY			"clumsy"
 #define TRAIT_CHUNKYFINGERS		"chunkyfingers" //means that you can't use weapons with normal trigger guards.
 #define TRAIT_GNARLYDIGITS		"gnarlydigits" //less aggressive version of chunky fingers to allow -some- fun.
-#define TRAIT_TINYPAWS			"tinypaws" // even less aggressive version of chunky fingers to allow familiars to perform repairs.
-#define TRAIT_WEAPONLESS		"weaponless" // reskinned variant of the above.
+#define TRAIT_WEAPONLESS		"weaponless" // even less aggressive version of chunky fingers to allow noncombat "weapon" use (think cutting down trees).
 #define TRAIT_NOTIGHTGRABMESSAGE "notightgrabmessage" // Hides grab tightening messages.
 #define TRAIT_NOSSDINDICATOR "nossdindicator" // Hides the SSD indicator. Used with scrying.
 #define TRAIT_NOSTRUGGLE "nostruggle" // Instant grabs on someone else.
@@ -912,6 +949,7 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 #define TRAIT_RIGIDMOVEMENT		"Ignore Natural Health Slowdown"
 #define TRAIT_DEATHCOMA			"Death Coma" //Causes death-like unconsciousness
 #define TRAIT_FRESHSPAWN "freshspawn"
+#define TRAIT_CONTRACT_HOSTILE "contract_hostile"
 #define TRAIT_RELAYING_ATTACKER "relaying_attacker"
 #define TRAIT_CHARGE_AIRBORNE "charge_airborne"
 #define TRAIT_FAKEDEATH			"Fake Death" //Makes the owner appear as dead to most forms of medical examination
@@ -982,6 +1020,7 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 
 //item traits
 #define TRAIT_NODROP			"nodrop"
+#define TRAIT_NODROP_LITE		"nodroplite" // prevents the item from being removed from your hands while unconscious, i.e. by sleeping/crit
 #define TRAIT_NOEMBED			"noembed"
 #define TRAIT_NO_TELEPORT		"no-teleport" //you just can't
 
@@ -1007,7 +1046,8 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 #define TRAIT_RITUAL "ritual"
 #define TRAIT_GAZE "gaze"
 #define TRAIT_NECRACON "necracon"
-#define TRAIT_HAG_BOON "hag boon"
+#define TRAIT_HAG_BOON ""
+#define TRAIT_POSSESSED_ITEM "possessed_item"
 #define TRAIT_ADMIN "admin"
 #define MERCILESS_ROUND "merciless_round"
 #define UNCONSCIOUS_BLIND "unconscious_blind"

@@ -1,6 +1,7 @@
 //** ARCHETYPES **//
 
 /datum/npc_archetype/highwayman
+	tactics = NPC_TACTICS_BASIC
 	name = "Highwayman"
 	job = "Highwayman"
 	category = FACTION_BANDITS
@@ -97,7 +98,7 @@
 	brawl = SKILL_LEVEL_JOURNEYMAN
 	skills = list(
 		/datum/skill/combat/wrestling = SKILL_LEVEL_EXPERT,
-		/datum/skill/combat/swords = SKILL_LEVEL_MASTER,
+		/datum/skill/combat/swords = SKILL_LEVEL_EXPERT,
 		/datum/skill/combat/shields = SKILL_LEVEL_EXPERT,
 	)
 	loadouts = list(
@@ -193,6 +194,7 @@
 	ai_controller = /datum/ai_controller/human_npc/caster/melee
 
 /datum/npc_archetype/highwayman/caster/magister
+	tactics = NPC_TACTICS_TRAINED
 	name = "Highwayman Magister"
 	job = "Highwayman Magister"
 	threat_point = THREAT_DEADLY
@@ -263,6 +265,7 @@
 	)
 
 /datum/npc_archetype/highwayman/spellblade/champion
+	tactics = NPC_TACTICS_TRAINED
 	name = "Highwayman Spellblade Champion"
 	job = "Highwayman Spellblade Champion"
 	threat_point = THREAT_DEADLY + THREAT_SPELLBLADE_PREMIUM
@@ -282,10 +285,130 @@
 		/datum/npc_loadout/kit/spellblade_champion,
 	)
 
+/datum/npc_archetype/highwayman/caster/boss
+	tactics = NPC_TACTICS_TRAINED
+	abstract_type = /datum/npc_archetype/highwayman/caster/boss
+	threat_point = THREAT_ELITE + THREAT_CASTER_PREMIUM
+	statpack = /datum/npc_statpack/caster/t4
+	magic = SKILL_LEVEL_MASTER
+
+/datum/npc_archetype/highwayman/caster/boss/mixed
+	name = "Highwayman Boss Mage"
+	variants = list(
+		/datum/npc_archetype/highwayman/caster/boss/pyromancer = 1,
+		/datum/npc_archetype/highwayman/caster/boss/fulgurmancer = 1,
+		/datum/npc_archetype/highwayman/caster/boss/geomancer = 1,
+		/datum/npc_archetype/highwayman/caster/boss/telomancer = 1,
+		/datum/npc_archetype/highwayman/caster/boss/cryomancer = 1,
+	)
+
+/datum/npc_archetype/highwayman/caster/boss/pyromancer
+	name = "Highwayman Boss Mage (Pyromancer)"
+	job = "Highwayman Pyromancer"
+	loadouts = list(
+		/datum/npc_loadout/kit/bandit_flavor,
+		/datum/npc_loadout/kit/caster/pyromancer,
+		/datum/npc_loadout/kit/caster_magister,
+	)
+
+/datum/npc_archetype/highwayman/caster/boss/fulgurmancer
+	name = "Highwayman Boss Mage (Fulgurmancer)"
+	job = "Highwayman Fulgurmancer"
+	loadouts = list(
+		/datum/npc_loadout/kit/bandit_flavor,
+		/datum/npc_loadout/kit/caster/fulgurmancer,
+		/datum/npc_loadout/kit/caster_magister,
+	)
+
+/datum/npc_archetype/highwayman/caster/boss/geomancer
+	name = "Highwayman Boss Mage (Geomancer)"
+	job = "Highwayman Geomancer"
+	loadouts = list(
+		/datum/npc_loadout/kit/bandit_flavor,
+		/datum/npc_loadout/kit/caster/geomancer,
+		/datum/npc_loadout/kit/caster_magister,
+	)
+
+/datum/npc_archetype/highwayman/caster/boss/telomancer
+	name = "Highwayman Boss Mage (Telomancer)"
+	job = "Highwayman Telomancer"
+	loadouts = list(
+		/datum/npc_loadout/kit/bandit_flavor,
+		/datum/npc_loadout/kit/caster/telomancer,
+		/datum/npc_loadout/kit/caster_magister,
+	)
+
+/datum/npc_archetype/highwayman/caster/boss/cryomancer
+	name = "Highwayman Boss Mage (Cryomancer)"
+	job = "Highwayman Cryomancer"
+	loadouts = list(
+		/datum/npc_loadout/kit/bandit_flavor,
+		/datum/npc_loadout/kit/caster/cryomancer,
+		/datum/npc_loadout/kit/caster_magister,
+	)
+
+/datum/npc_archetype/highwayman/spellblade/boss
+	tactics = NPC_TACTICS_TRAINED
+	abstract_type = /datum/npc_archetype/highwayman/spellblade/boss
+	threat_point = THREAT_ELITE + THREAT_CASTER_PREMIUM + THREAT_SPELLBLADE_PREMIUM
+	statpack = /datum/npc_statpack/spellblade/t4
+	armor_training = ARMOR_CLASS_MEDIUM
+	melee = SKILL_LEVEL_MASTER
+	magic = SKILL_LEVEL_EXPERT
+
+/datum/npc_archetype/highwayman/spellblade/boss/mixed
+	name = "Highwayman Boss Spellblade"
+	variants = list(
+		/datum/npc_archetype/highwayman/spellblade/boss/blade = 1,
+		/datum/npc_archetype/highwayman/spellblade/boss/phalangite = 1,
+		/datum/npc_archetype/highwayman/spellblade/boss/macebearer = 1,
+		/datum/npc_archetype/highwayman/spellblade/boss/spellfist = 1,
+	)
+
+/datum/npc_archetype/highwayman/spellblade/boss/blade
+	name = "Highwayman Boss Spellblade (Blade)"
+	job = "Highwayman Spellblade"
+	loadouts = list(
+		/datum/npc_loadout/kit/bandit_flavor,
+		/datum/npc_loadout/kit/spellblade/blade,
+		/datum/npc_loadout/kit/spellblade_champion,
+	)
+
+/datum/npc_archetype/highwayman/spellblade/boss/phalangite
+	name = "Highwayman Boss Spellblade (Phalangite)"
+	job = "Highwayman Phalangite"
+	loadouts = list(
+		/datum/npc_loadout/kit/bandit_flavor,
+		/datum/npc_loadout/kit/spellblade/phalangite,
+		/datum/npc_loadout/kit/spellblade_champion,
+	)
+
+/datum/npc_archetype/highwayman/spellblade/boss/macebearer
+	name = "Highwayman Boss Spellblade (Macebearer)"
+	job = "Highwayman Macebearer"
+	loadouts = list(
+		/datum/npc_loadout/kit/bandit_flavor,
+		/datum/npc_loadout/kit/spellblade/macebearer,
+		/datum/npc_loadout/kit/spellblade_champion,
+	)
+
+/datum/npc_archetype/highwayman/spellblade/boss/spellfist
+	name = "Highwayman Boss Spellblade (Spellfist)"
+	job = "Highwayman Spellfist"
+	brawl = SKILL_LEVEL_MASTER
+	loadouts = list(
+		/datum/npc_loadout/kit/bandit_flavor,
+		list(
+			/datum/npc_loadout/kit/spellblade/spellfist/katar/expert = 1,
+			/datum/npc_loadout/kit/spellblade/spellfist/knuckles/expert = 1,
+		),
+		/datum/npc_loadout/kit/spellblade_champion,
+	)
+
 //** BODY **//
 
 /datum/npc_body/northern_commoner/soldier/highwayman
-	aggro_lines_file = "strings/rt/highwaymanaggrolines.txt"
+	voice = /datum/npc_voice/bandit
 
 /datum/npc_body/northern_commoner/soldier/highwayman/get_head_sellprice()
 	return HEAD_BOUNTY_HIGHWAYMAN
@@ -317,8 +440,7 @@
 	mask = list(
 		/obj/item/clothing/mask/rogue/ragmask/red = 1,
 		/obj/item/clothing/mask/rogue/ragmask/black = 1,
-		/obj/item/clothing/mask/rogue/skullmask = 1,
-		NPC_NOTHING = 3,
+		/obj/item/clothing/mask/rogue/facemask/padded/shoddy = 4,
 	)
 	head = list(
 		/obj/item/clothing/head/roguetown/helmet/leather = 20,

@@ -14,9 +14,6 @@
 /mob/living/carbon/human/species/human/northern/searaider/archer
 	npc_archetype = /datum/npc_archetype/searaider/archer
 
-/mob/living/carbon/human/species/human/northern/searaider/archer/scarce
-	npc_archetype = /datum/npc_archetype/searaider/archer/scarce
-
 /mob/living/carbon/human/species/human/northern/searaider/archer/ambush
 	threat_point = THREAT_TOUGH
 	ambush_faction = "raiders"

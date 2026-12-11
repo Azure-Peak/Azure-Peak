@@ -57,40 +57,15 @@
 		/datum/skill/misc/climbing= SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/misc/reading= SKILL_LEVEL_JOURNEYMAN,
 	)
+	subclass_choices = list(
+		/datum/class_choice/kj_knight_helm,
+		/datum/class_choice/kj_knight_armor,
+		/datum/class_choice/kj_knight_weapon,
+	)
 	horse = /mob/living/simple_animal/hostile/retaliate/rogue/saiga/saigabuck/tame/saddled
 
 /datum/outfit/job/roguetown/adventurer/knighte_expert/pre_equip(mob/living/carbon/human/H)
 	..()
-	var/helmets = list(
-		"Pigface Bascinet"	= /obj/item/clothing/head/roguetown/helmet/bascinet/pigface,
-		"Guard Helmet"		= /obj/item/clothing/head/roguetown/helmet/heavy/guard,
-		"Barred Helmet"		= /obj/item/clothing/head/roguetown/helmet/heavy/sheriff,
-		"Bucket Helmet"		= /obj/item/clothing/head/roguetown/helmet/heavy/bucket,
-		"Knight Helmet"		= /obj/item/clothing/head/roguetown/helmet/heavy/knight,
-		"Visored Sallet"			= /obj/item/clothing/head/roguetown/helmet/sallet/visored,
-		"Snouted Visored Sallet"			= /obj/item/clothing/head/roguetown/helmet/sallet/visored/snouted,
-		"Armet"				= /obj/item/clothing/head/roguetown/helmet/heavy/knight/armet,
-		"Snouted Armet"				= /obj/item/clothing/head/roguetown/helmet/heavy/knight/armet/snouted,
-		"Hounskull Bascinet"		= /obj/item/clothing/head/roguetown/helmet/bascinet/pigface/hounskull,
-		"Etruscan Bascinet"		= /obj/item/clothing/head/roguetown/helmet/bascinet/etruscan,
-		"Slitted Kettle"		= /obj/item/clothing/head/roguetown/helmet/heavy/knight/skettle,
-		"Volfskulle Bascinet"		= /obj/item/clothing/head/roguetown/helmet/heavy/volfplate,
-		"None"
-		)
-	var/helmchoice = input(H, "Choose your Helm.", "TAKE UP HELMS") as anything in helmets
-	if(helmchoice != "None")
-		head = helmets[helmchoice]
-
-	var/armors = list(
-		"Brigandine"		= /obj/item/clothing/suit/roguetown/armor/brigandine,
-		"Coat of Plates"	= /obj/item/clothing/suit/roguetown/armor/brigandine/heavy,
-		"Steel Cuirass"		= /obj/item/clothing/suit/roguetown/armor/plate/cuirass,
-		"Fluted Cuirass"	= /obj/item/clothing/suit/roguetown/armor/plate/cuirass/fluted,
-		"Scalemail"		= /obj/item/clothing/suit/roguetown/armor/plate/scale,
-		)
-	var/armorchoice = input(H, "Choose your armor.", "TAKE UP ARMOR") as anything in armors
-	armor = armors[armorchoice]
-
 	gloves = /obj/item/clothing/gloves/roguetown/chain
 	pants = /obj/item/clothing/under/roguetown/chainlegs
 	cloak = /obj/item/clothing/cloak/tabard/stabard
@@ -106,41 +81,89 @@
 		)
 	H.dna.species.soundpack_m = GLOB.voice_packs[/datum/voicepack/male/knight]
 	H.set_blindness(0)
-	var/weapons = list("Longsword + Shield","Mace + Shield","Flail + Shield","Billhook","Lance + Kite Shield","Battle Axe","Greataxe")
-	var/weapon_choice = input(H, "Choose your weapon.", "TAKE UP ARMS") as anything in weapons
-	switch(weapon_choice)
-		if("Longsword + Shield")
-			H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_EXPERT, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/combat/shields, SKILL_LEVEL_MASTER, TRUE)
-			beltr = /obj/item/rogueweapon/sword/long
-			r_hand = /obj/item/rogueweapon/scabbard/sword
-			backr = /obj/item/rogueweapon/shield/tower/metal
-		if("Mace + Shield")
-			H.adjust_skillrank_up_to(/datum/skill/combat/maces, SKILL_LEVEL_EXPERT, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/combat/shields, SKILL_LEVEL_MASTER, TRUE)
-			beltr = /obj/item/rogueweapon/mace
-			backr = /obj/item/rogueweapon/shield/tower/metal
-		if("Flail + Shield")
-			H.adjust_skillrank_up_to(/datum/skill/combat/whipsflails, SKILL_LEVEL_EXPERT, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/combat/shields, SKILL_LEVEL_MASTER, TRUE)
-			beltr = /obj/item/rogueweapon/flail
-			backr = /obj/item/rogueweapon/shield/tower/metal
-		if("Billhook")
-			H.adjust_skillrank_up_to(/datum/skill/combat/polearms, SKILL_LEVEL_EXPERT, TRUE)
-			r_hand = /obj/item/rogueweapon/spear/billhook
-			backr = /obj/item/rogueweapon/scabbard/gwstrap
-		if("Lance + Kite Shield")
-			H.adjust_skillrank_up_to(/datum/skill/combat/polearms, SKILL_LEVEL_EXPERT, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/combat/shields, SKILL_LEVEL_MASTER, TRUE)
-			r_hand = /obj/item/rogueweapon/spear/lance
-			backr = /obj/item/rogueweapon/shield/tower/metal
-		if("Battle Axe")
-			H.adjust_skillrank_up_to(/datum/skill/combat/axes, SKILL_LEVEL_EXPERT, TRUE)
-			r_hand = /obj/item/rogueweapon/stoneaxe/battle
-		if("Greataxe")
-			H.adjust_skillrank_up_to(/datum/skill/combat/axes, SKILL_LEVEL_EXPERT, TRUE)
-			r_hand = /obj/item/rogueweapon/greataxe
-			backr = /obj/item/rogueweapon/scabbard/gwstrap
+
+/datum/class_choice/kj_knight_helm
+	name = "Helm"
+	slot = "head"
+	options = list(
+		"Pigface Bascinet" = /obj/item/clothing/head/roguetown/helmet/bascinet/pigface,
+		"Steel Savoyard" = /obj/item/clothing/head/roguetown/helmet/heavy/guard,
+		"Barred Helmet" = /obj/item/clothing/head/roguetown/helmet/heavy/sheriff,
+		"Bucket Helmet" = /obj/item/clothing/head/roguetown/helmet/heavy/bucket,
+		"Knight Helmet" = /obj/item/clothing/head/roguetown/helmet/heavy/knight,
+		"Visored Sallet" = /obj/item/clothing/head/roguetown/helmet/sallet/visored,
+		"Snouted Visored Sallet" = /obj/item/clothing/head/roguetown/helmet/sallet/visored/snouted,
+		"Armet" = /obj/item/clothing/head/roguetown/helmet/heavy/knight/armet,
+		"Snouted Armet" = /obj/item/clothing/head/roguetown/helmet/heavy/knight/armet/snouted,
+		"Hounskull Bascinet" = /obj/item/clothing/head/roguetown/helmet/bascinet/pigface/hounskull,
+		"Klappvisier Bascinet" = /obj/item/clothing/head/roguetown/helmet/bascinet/etruscan,
+		"Slitted Kettle" = /obj/item/clothing/head/roguetown/helmet/heavy/knight/skettle,
+		"Volfskulle Bascinet" = /obj/item/clothing/head/roguetown/helmet/heavy/volfplate,
+		"None",
+	)
+
+/datum/class_choice/kj_knight_armor
+	name = "Armor"
+	slot = "armor"
+	options = list(
+		"Brigandine" = /obj/item/clothing/suit/roguetown/armor/brigandine,
+		"Coat of Plates" = /obj/item/clothing/suit/roguetown/armor/brigandine/heavy,
+		"Steel Cuirass" = /obj/item/clothing/suit/roguetown/armor/plate/cuirass,
+		"Fluted Cuirass" = /obj/item/clothing/suit/roguetown/armor/plate/cuirass/fluted,
+		"Scalemail" = /obj/item/clothing/suit/roguetown/armor/plate/scale,
+	)
+
+/datum/class_choice/kj_knight_weapon
+	name = "Weapon"
+	options = list(
+		"Longsword + Shield" = list(
+			"skills" = list(
+				/datum/skill/combat/swords = SKILL_LEVEL_EXPERT,
+				/datum/skill/combat/shields = SKILL_LEVEL_MASTER,
+			),
+			"beltr" = /obj/item/rogueweapon/sword/long,
+			"r_hand" = /obj/item/rogueweapon/scabbard/sword,
+			"backr" = /obj/item/rogueweapon/shield/tower/metal,
+		),
+		"Mace + Shield" = list(
+			"skills" = list(
+				/datum/skill/combat/maces = SKILL_LEVEL_EXPERT,
+				/datum/skill/combat/shields = SKILL_LEVEL_MASTER,
+			),
+			"beltr" = /obj/item/rogueweapon/mace,
+			"backr" = /obj/item/rogueweapon/shield/tower/metal,
+		),
+		"Flail + Shield" = list(
+			"skills" = list(
+				/datum/skill/combat/whipsflails = SKILL_LEVEL_EXPERT,
+				/datum/skill/combat/shields = SKILL_LEVEL_MASTER,
+			),
+			"beltr" = /obj/item/rogueweapon/flail,
+			"backr" = /obj/item/rogueweapon/shield/tower/metal,
+		),
+		"Billhook" = list(
+			"skills" = list(/datum/skill/combat/polearms = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/spear/billhook,
+			"backr" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+		"Lance + Kite Shield" = list(
+			"skills" = list(
+				/datum/skill/combat/polearms = SKILL_LEVEL_EXPERT,
+				/datum/skill/combat/shields = SKILL_LEVEL_MASTER,
+			),
+			"r_hand" = /obj/item/rogueweapon/spear/lance,
+			"backr" = /obj/item/rogueweapon/shield/tower/metal,
+		),
+		"Battle Axe" = list(
+			"skills" = list(/datum/skill/combat/axes = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/stoneaxe/battle,
+		),
+		"Greataxe" = list(
+			"skills" = list(/datum/skill/combat/axes = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/greataxe,
+			"backr" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+	)
 
 /datum/migrant_role/kj_squire
 	name = "Squire"
@@ -175,6 +198,11 @@
 		/datum/skill/misc/climbing = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/misc/reading = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/misc/riding = SKILL_LEVEL_APPRENTICE,
+	)
+	subclass_choices = list(
+		/datum/class_choice/squire_armor,
+		/datum/class_choice/squire_weapon,
+		/datum/class_choice/squire_helm,
 	)
 #undef CTAG_KJ_KNIGHT
 #undef CTAG_KG_SQUIRE

@@ -106,9 +106,11 @@ export const FlavorTextPage = () => {
                 }
               >
                 {oocNotesIndex === 'SFW' && (
+                  // biome-ignore lint/security/noDangerouslySetInnerHtml: encoded in DM
                   <Box dangerouslySetInnerHTML={oocHTML} />
                 )}
                 {oocNotesIndex === 'NSFW' && (
+                  // biome-ignore lint/security/noDangerouslySetInnerHtml: encoded in DM
                   <Box dangerouslySetInnerHTML={oocnsfwHTML} />
                 )}
               </Section>
@@ -148,6 +150,7 @@ export const FlavorTextPage = () => {
         >
           {flavorTextIndex === 'SFW' && (
             <>
+              {/* biome-ignore lint/security/noDangerouslySetInnerHtml: encoded in DM */}
               <Box dangerouslySetInnerHTML={flavorHTML} />
               {ooc_extra_image && (
                 <Box mt={1} textAlign="center">
@@ -158,6 +161,7 @@ export const FlavorTextPage = () => {
           )}
           {flavorTextIndex === 'NSFW' && (
             <>
+              {/* biome-ignore lint/security/noDangerouslySetInnerHtml: encoded in DM */}
               <Box dangerouslySetInnerHTML={nsfwHTML} />
               {canViewNsfwFlavorText && nsfw_ooc_extra_image && (
                 <Box mt={1} textAlign="center">

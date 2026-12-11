@@ -12,6 +12,7 @@
 		/datum/advclass/soilson,
 		/datum/advclass/masterchef,
 		/datum/advclass/farmermaster,
+		/datum/advclass/homesteader,
 		/datum/advclass/trader/cuisiner,
 		/datum/advclass/seneschal/seneschal,
 		/datum/advclass/seneschal/headmaid,
@@ -19,10 +20,6 @@
 		/datum/advclass/servant/servant,
 		/datum/advclass/servant/maid,
 		/datum/advclass/servant/manservant,
-	)
-	eligible_regions = list(
-		THREAT_REGION_AZURE_GROVE,
-		THREAT_REGION_TERRORBOG,
 	)
 	varieties = list(
 		"food" = list(

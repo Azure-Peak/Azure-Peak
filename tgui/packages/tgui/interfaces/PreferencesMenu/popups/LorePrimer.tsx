@@ -30,5 +30,6 @@ const PopupLorePrimerInner = (props: { constantData: ConstantData }) => {
   const { constantData } = props;
   const { lore_primer } = constantData;
 
+  // biome-ignore lint/security/noDangerouslySetInnerHtml: text from code
   return <Box m={2} dangerouslySetInnerHTML={{ __html: lore_primer }} />;
 };

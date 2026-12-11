@@ -56,9 +56,8 @@
 	baseturfs = /turf/open/floor/rogue/ruinedwood
 	neighborlay = "dirtedge"
 	climbdiff = 3
-
-	burn_power = 20
-	spread_chance = 4
+	burn_power = 40
+	spread_chance = 1
 
 /turf/closed/wall/mineral/rogue/wood/window
 	name = "wooden window"
@@ -91,8 +90,8 @@
 	baseturfs = /turf/open/floor/rogue/ruinedwood
 	neighborlay = "dirtedge"
 	climbdiff = 3
-	burn_power = 20
-	spread_chance = 4
+	burn_power = 40
+	spread_chance = 1
 
 /turf/closed/wall/mineral/rogue/wooddark/horizontal
 	icon_state = "horizwooddark"
@@ -129,8 +128,8 @@
 	baseturfs = /turf/open/floor/rogue/ruinedwood
 	neighborlay = "dirtedge"
 	climbdiff = 3
-	burn_power = 20
-	spread_chance = 4
+	burn_power = 40
+	spread_chance = 1
 
 /turf/closed/wall/mineral/rogue/woodbark/Initialize(mapload)
 	dir = pick(NORTH, SOUTH, EAST, WEST)
@@ -172,8 +171,8 @@
 	baseturfs = /turf/open/floor/rogue/ruinedwood
 	neighborlay = "dirtedge"
 	climbdiff = 3
-	burn_power = 20
-	spread_chance = 4
+	burn_power = 40
+	spread_chance = 1
 
 /turf/closed/wall/mineral/rogue/roofwall/center
 	icon_state = "roofTurf_I"
@@ -229,8 +228,8 @@
 	baseturfs = /turf/open/floor/rogue/ruinedwood
 	neighborlay = "dirtedge"
 	climbdiff = 3
-	burn_power = 20
-	spread_chance = 4
+	burn_power = 40
+	spread_chance = 1
 
 /turf/closed/wall/mineral/rogue/decowood/Initialize(mapload)
 	. = ..()
@@ -567,9 +566,8 @@
 	baseturfs = /turf/open/floor/rogue/twig
 	neighborlay = "dirtedge"
 	climbdiff = 1
-
 	burn_power = 20
-	spread_chance = 9
+	spread_chance = 6
 
 /turf/closed/wall/shroud //vines
 	name = "thick treetop"
@@ -623,3 +621,69 @@
 	var/turf/open/transparent/openspace/target = get_step_multiz(src, UP)
 	if(istype(target))
 		target.ChangeTurf(/turf/open/floor/rogue/dirt/road)
+
+/turf/closed/wall/mineral/rogue/tent/blue
+	icon_state = "tent_blue"
+	name = "blue tent wall"
+	desc = "A colourful tent wall."
+
+/turf/closed/wall/mineral/rogue/tent/cyan
+	icon_state = "tent_cyan"
+	name = "cyan tent wall"
+	desc = "A colourful tent wall."
+
+/turf/closed/wall/mineral/rogue/tent/brown
+	icon_state = "tent_brown"
+	name = "brown tent wall"
+	desc = "A colourful tent wall."
+
+/turf/closed/wall/mineral/rogue/tent/green
+	icon_state = "tent_green"
+	name = "green tent wall"
+	desc = "A colourful tent wall."
+
+/turf/closed/wall/mineral/rogue/tent/purple
+	icon_state = "tent_purple"
+	name = "purple tent wall"
+	desc = "A colourful tent wall."
+
+/turf/closed/wall/mineral/rogue/tent/red
+	icon_state = "tent_red"
+	name = "red tent wall"
+	desc = "A colourful tent wall."
+
+/turf/closed/wall/mineral/rogue/tent/reddeco
+	icon_state = "tent_red_deco"
+	name = "decorated red tent wall"
+	desc = "A colourful tent wall embossed with gold."
+
+/turf/closed/wall/mineral/rogue/tent/purpledeco
+	icon_state = "tent_purple_deco"
+	name = "decorated purple tent wall"
+	desc = "A colourful tent wall embossed with gold."
+
+/turf/closed/wall/mineral/rogue/tent/greendeco
+	icon_state = "tent_green_deco"
+	name = "decorated green tent wall"
+	desc = "A colourful tent wall embossed with gold."
+
+/turf/closed/wall/mineral/rogue/tent/browndeco
+	icon_state = "tent_brown_deco"
+	name = "decorated brown tent wall"
+	desc = "A colourful tent wall embossed with gold."
+
+/turf/closed/wall/mineral/rogue/tent/cyandeco
+	icon_state = "tent_cyan_deco"
+	name = "decorated cyan tent wall"
+	desc = "A colourful tent wall embossed with gold."
+
+/turf/closed/wall/mineral/rogue/tent/bluedeco
+	icon_state = "tent_blue_deco"
+	name = "decorated blue tent wall"
+	desc = "A colourful tent wall embossed with gold."
+
+/turf/closed/wall/mineral/rogue/tent/noc
+	icon_state = "tent_noc"
+	name = "decorated navy tent wall"
+	desc = "A colourful tent wall embossed with silver, popular amongst \
+		Noccites."

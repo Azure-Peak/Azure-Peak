@@ -29,6 +29,8 @@ GLOBAL_LIST_EMPTY(prayers)
 	var/list/mob_traits
 	/// Assoc list of miracles it grants. Type = Cleric_Tier
 	var/list/miracles = list()
+	/// Assoc list of rituals it grants. Type = Cleric_Tier (or 0 for no tier restriction)
+	var/list/rituals = list()
 	/// List of words that this god considers profane. (Master for all faiths. Inhumen have their own list.)
 	var/list/profane_words = list("zizo","matthios","graggar","baotha","cock","dick","fuck","shit","pussy","cuck","cunt","asshole","pintle","vheslyn")
 
@@ -108,12 +110,11 @@ GLOBAL_LIST_EMPTY(prayers)
 	if(!patron_name)
 		CRASH("check_prayer called with null patron")
 
-	if(follower.mob_timers[MT_PSYPRAY])
-		if(world.time < follower.mob_timers[MT_PSYPRAY] + 1 MINUTES)
-			follower.mob_timers[MT_PSYPRAY] = world.time
-			return FALSE
-	else
-		follower.mob_timers[MT_PSYPRAY] = world.time
+	var/last_prayer = follower.mob_timers[MT_PSYPRAY]
+	if(!isnull(last_prayer) && world.time < last_prayer + 1 MINUTES)
+		to_chat(follower, span_warning("I must wait [DisplayTimeText(last_prayer + 1 MINUTES - world.time)] before another prayer can be answered."))
+		return FALSE
+	follower.mob_timers[MT_PSYPRAY] = world.time
 
 	. = TRUE //the prayer has succeeded by this point forward
 	GLOB.prayers |= prayer

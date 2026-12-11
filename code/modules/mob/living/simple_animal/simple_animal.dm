@@ -1,4 +1,3 @@
-#define MAX_FARM_ANIMALS 20
 // How long it takes to start butchering as an unskilled person
 #define BUTCHERING_UNSKILLED_PRE_TIME 0.5 SECONDS
 // Time pre calculations
@@ -11,11 +10,15 @@
 #define BUTCHERING_EXP_PER_STEP 0.4
 // EXP for fully finishing a butchering process per int
 #define BUTCHERING_EXP_FINISH 2
-
-GLOBAL_VAR_INIT(farm_animals, FALSE)
+#define BUTCHERING_MEATHOOK_SKILL_BONUS 1
+#define BUTCHERING_MEATHOOK_EXTRA_JOURNEYMAN 0.1
+#define BUTCHERING_MEATHOOK_EXTRA_EXPERT 0.25
+#define BUTCHERING_MEATHOOK_EXTRA_MASTER 0.33
+#define BUTCHERING_MEATHOOK_EXTRA_LEGENDARY 0.5
 
 /mob/living/simple_animal
 	name = "animal"
+	npc_tactics = NPC_TACTICS_BASIC
 	icon = 'icons/mob/animal.dmi'
 	health = 20
 	maxHealth = 20
@@ -81,12 +84,8 @@ GLOBAL_VAR_INIT(farm_animals, FALSE)
 	var/melee_damage_upper = 0
 	///how much damage this simple animal does to objects, if any.
 	var/obj_damage = 0
-	///How much armour they ignore, as a flat reduction from the targets armour value.
-	var/armor_penetration = 0
 	///Damage type of a simple mob's melee attack, should it do damage.
 	var/melee_damage_type = BRUTE
-	///Type of melee attack
-	var/d_type = "slash"
 	/// Height band this mob's melee attacks favors.
 	var/attack_aim = MOB_AIM_LEVEL
 	/// Explicit list that overrides attack_aim
@@ -110,6 +109,7 @@ GLOBAL_VAR_INIT(farm_animals, FALSE)
 	var/run_multiplier = SIMPLEMOB_RUN_MULTIPLIER
 	var/sneak_multiplier = SIMPLEMOB_SNEAK_MULTIPLIER
 	var/ride_move_delay = 3
+	var/gallops = FALSE
 
 	///Hot simple_animal baby making vars.
 	var/list/childtype = null
@@ -117,9 +117,11 @@ GLOBAL_VAR_INIT(farm_animals, FALSE)
 	///Sorry, no spider+corgi buttbabies.
 	var/animal_species
 	var/adult_growth
-	var/growth_prog = 0
-	var/breedcd = 5 MINUTES
-	var/breedchildren = 3
+	var/breedcd = LIVESTOCK_BREED_COOLDOWN
+	// Used to enforce global breeding limit, per kind
+	var/livestock_profile
+	var/livestock_herd_size = 1
+	var/plural_name
 
 	///Simple_animal access.
 	var/list/lock_hashes
@@ -152,12 +154,14 @@ GLOBAL_VAR_INIT(farm_animals, FALSE)
 	var/tame = FALSE
 	///What the mob eats, typically used for taming or animal husbandry.
 	var/list/food_type
+	var/list/diet
 	///A typecache used for faster lookups of food_type.
 	var/list/food_typecache
 	///Starting success chance for taming.
 	var/tame_chance
 	///Added success chance after every failed tame attempt.
 	var/bonus_tame_chance
+	var/tame_assault_chance = 0
 
 	var/mob/owner = null
 
@@ -168,10 +172,9 @@ GLOBAL_VAR_INIT(farm_animals, FALSE)
 
 	var/food = 0	//increase to make poop
 	var/production = 0
-	var/pooptype = /obj/item/natural/poo/horse
-	var/pooprog = 0
 
 	var/swinging = FALSE
+	var/cleaving = FALSE
 
 	var/familiar_headshot_link = null
 	var/familiar_ooc_notes = null
@@ -200,12 +203,29 @@ GLOBAL_VAR_INIT(farm_animals, FALSE)
 
 /mob/living/simple_animal/get_mechanics_examine(mob/user)
 	. = ..()
-	if(can_buckle && max_buckled_mobs)
-		. += span_info("This can carry up to [max_buckled_mobs] rider[max_buckled_mobs == 1 ? "" : "s"].")
-		. += span_info("To mount an incapacitated or tied up mob, a rider must be present on the mount.")
-		. += span_info("To dismount an incapacitated or tied up mob, all riders must dismount, first.")
-		if(ssaddle)
-			. += span_info("Use middle-mouse button on the mount to open its inventory.")
+	var/datum/component/domestic_animal/domestic = GetComponent(/datum/component/domestic_animal)
+	if(domestic)
+		. += domestic.mechanics_examine()
+	var/datum/component/riding/R = GetComponent(/datum/component/riding)
+	if(!R || !can_buckle || !max_buckled_mobs)
+		return
+	. += span_info("This can carry up to [max_buckled_mobs] rider[max_buckled_mobs == 1 ? "" : "s"].")
+	. += span_info("Drag yourself onto the mount to ride it, and press the 'RESIST' hotkey to get off. Riding skill shortens mounting, and Expert riders mount instantly.")
+	. += span_info("The first conscious rider takes the reins. If the driver gets off, passengers keep their seats, and a passenger who steers takes the empty reins.")
+	. += span_info("Mounts start slow and reach full speed after [R.ramp] tiles of travel. Turning around or running into something loses all speed, and while galloping any turn sheds speed.")
+	. += span_info("Riders can parry, but cannot dodge.")
+	. += span_info("Riders below Journeyman in Riding may be thrown off whenever they or their mount take damage. The harder the hit and the lower the skill, the likelier the fall.")
+	. += span_info("Riding a mount that is not bonded to you counts your Riding skill as Apprentice at most. Feeding a mount until it takes to you bonds it to you.")
+	. += span_info("Riding through a door that is not wide enough throws off anyone without the Saddleborn virtue.")
+	if(gallops)
+		. += span_info("Activate the 'RUN' button to gallop after a short wind-up that skill shortens. Galloping riders below Master are thrown off when they or their mount are hurt.")
+		. += span_info("A person can own only one steed at a time. Taming a new one is only possible once the old one has died, and it eases the grief of a lost Saddleborn mount.")
+	. += span_info("Drag an incapacitated or tied up mob onto the mount to load them as a passenger.")
+	. += span_info("Click the mount on help intent to pull an incapacitated or tied up passenger off.")
+	if(ssaddle)
+		. += span_info("Use middle-mouse button on the mount to open its inventory.")
+	if(owner && user != owner)
+		. += span_warning("This mount belongs to [owner.real_name].")
 
 /mob/living/simple_animal/get_blood_color()
 	return blood_color
@@ -218,9 +238,14 @@ GLOBAL_VAR_INIT(farm_animals, FALSE)
 		real_name = name
 	if(!loc)
 		stack_trace("Simple animal being instantiated in nullspace")
+	if(threat_point >= THREAT_DANGEROUS && npc_tactics == NPC_TACTICS_BASIC)
+		npc_tactics = NPC_TACTICS_TRAINED
 	apply_combat_skill()
 	apply_anatomy_traits()
-	if(length(food_type))
+	if(length(diet))
+		food_type = feed_types(diet)
+		food_typecache = feed_typecache(diet)
+	else if(length(food_type))
 		food_typecache = typecacheof(food_type)
 //	if(dextrous)
 //		AddComponent(/datum/component/personal_crafting)
@@ -228,6 +253,8 @@ GLOBAL_VAR_INIT(farm_animals, FALSE)
 		var/obj/effect/proc_holder/spell/newspell = new spell()
 		AddSpell(newspell)
 	initial_butcher_count = length(butcher_results)
+	if(livestock_profile)
+		AddComponent(/datum/component/domestic_animal, livestock_profile, livestock_herd_size)
 	add_verb(src, list(
 		/mob/living/proc/emote_squeak,
 		/mob/living/proc/emote_mrrp,
@@ -240,40 +267,72 @@ GLOBAL_VAR_INIT(farm_animals, FALSE)
 		nest.spawned_mobs -= src
 		nest = null
 
-	if(ssaddle)
-		QDEL_NULL(ssaddle)
-		ssaddle = null
-
-	if(ccaparison)
-		QDEL_NULL(ccaparison)
-		ccaparison = null
-
-	if(bbarding)
-		QDEL_NULL(bbarding)
-		bbarding = null
+	drop_tack()
+	QDEL_NULL(ssaddle)
+	QDEL_NULL(ccaparison)
+	QDEL_NULL(bbarding)
 
 	return ..()
 
+/mob/living/simple_animal/proc/drop_tack()
+	var/turf/T = get_turf(src)
+	if(!T)
+		return
+	for(var/obj/item/gear as anything in list(ssaddle, bbarding, ccaparison))
+		gear?.forceMove(T)
+	ssaddle = null
+	bbarding = null
+	ccaparison = null
+
+/mob/living/simple_animal/proc/is_feed(obj/item/O)
+	if(O.refused_as_feed())
+		return FALSE
+	if(food_typecache?[O.type])
+		return TRUE
+	var/obj/item/natural/bundle/bundle = O
+	return istype(bundle) && food_typecache?[bundle.stacktype]
+
 /mob/living/simple_animal/attackby(obj/item/O, mob/user, params)
-	if(!food_typecache?[O.type])
+	if(!is_feed(O))
 		..()
 		return
 	else
 		if(!stat)
+			var/datum/component/domestic_animal/domestic = GetComponent(/datum/component/domestic_animal)
+			if(domestic?.is_full())
+				to_chat(user, span_warning("[src] isn't hungry."))
+				return
 			user.visible_message(span_info("[user] hand-feeds [O] to [src]."), span_notice("I hand-feed [O] to [src]."))
 			playsound(loc,'sound/misc/eat.ogg', rand(30,60), TRUE)
-			qdel(O)
-			food = min(food + 30, 100)
+			var/obj/item/natural/bundle/bundle = O
+			if(domestic)
+				domestic.hand_feed(O, user)
+			else if(istype(bundle))
+				bundle.use(1)
+			else
+				qdel(O)
+			food = min(food + LIVESTOCK_FOOD_PER_MEAL, LIVESTOCK_FOOD_CAP)
 			adjustHealth(-rand(10,20))
 			if(tame && owner == user)
 				return
+			var/mob/living/simple_animal/steed = user.mind?.steed?.resolve()
+			if(gallops && steed && steed != src && steed.stat != DEAD)
+				to_chat(user, span_warning("I already have a steed in [steed]."))
+				return
 			var/realchance = tame_chance
 			if(realchance)
-				if(prob(realchance))
+				var/handling_bonus = 0
+				if(HAS_TRAIT(user, TRAIT_MONSTER_HUNTER) || domestic?.is_specialist(user))
+					handling_bonus = TAMING_MONSTER_HUNTER_BONUS
+				else if(HAS_TRAIT(user, TRAIT_HERDSMAN))
+					handling_bonus = TAMING_HERDSMAN_BONUS
+				if(prob(realchance + handling_bonus))
 					tamed(user)
 					record_round_statistic(STATS_ANIMALS_TAMED)
 				else
 					tame_chance += bonus_tame_chance
+					if(!tame && prob(tame_assault_chance - (handling_bonus ? TAMING_ASSAULT_REDUCTION : 0)))
+						taming_assault(user)
 
 /mob/living/simple_animal/attack_right(mob/user, params)
 	if(ccaparison)
@@ -311,6 +370,9 @@ GLOBAL_VAR_INIT(farm_animals, FALSE)
 		S.forceMove(get_turf(src))
 		user.put_in_hands(S)
 		update_icon()
+		return
+	var/datum/component/domestic_animal/domestic = GetComponent(/datum/component/domestic_animal)
+	if(domestic && !stat && !user.get_active_held_item() && domestic.open_menu(user))
 		return
 	return ..()
 
@@ -362,11 +424,33 @@ GLOBAL_VAR_INIT(farm_animals, FALSE)
 ///Extra effects to add when the mob is tamed, such as adding a riding component
 /mob/living/simple_animal/proc/tamed(mob/user)
 	INVOKE_ASYNC(src, PROC_REF(emote), "lower_head", null, null, null, TRUE)
+	var/datum/component/domestic_animal/domestic = GetComponent(/datum/component/domestic_animal)
+	if(!tame && domestic)
+		domestic.local_count = domestic.count
 	tame = TRUE
 	if(user)
-		owner = user
+		claim(user)
+		var/mob/living/carbon/human/tamer = user
+		if(istype(tamer) && domestic && !domestic.brand)
+			domestic.set_brand(tamer.get_livestock_brand())
+		if(gallops)
+			user.remove_stress(/datum/stressevent/precious_mob_died)
 		SEND_SIGNAL(user, COMSIG_ANIMAL_TAMED, src)
 	pet_passive = TRUE
+
+/mob/living/simple_animal/proc/taming_assault(mob/living/user)
+	if(!ai_controller)
+		return
+	visible_message(span_danger("[src] turns on [user]!"))
+	emote("aggro")
+	ai_controller.insert_blackboard_key_lazylist(BB_BASIC_MOB_RETALIATE_LIST, user)
+	ai_controller.set_blackboard_key(BB_LIVESTOCK_CORNERED_UNTIL, world.time + TAMING_ASSAULT_TIME)
+	addtimer(CALLBACK(src, PROC_REF(end_taming_assault), user), TAMING_ASSAULT_TIME)
+
+/mob/living/simple_animal/proc/end_taming_assault(mob/living/user)
+	var/list/grudges = ai_controller?.blackboard[BB_BASIC_MOB_RETALIATE_LIST]
+	if(islist(grudges) && (user in grudges))
+		ai_controller.remove_thing_from_blackboard_key(BB_BASIC_MOB_RETALIATE_LIST, user)
 
 //mob/living/simple_animal/examine(mob/user)
 //	. = ..()
@@ -377,6 +461,9 @@ GLOBAL_VAR_INIT(farm_animals, FALSE)
 	..()
 	update_damage_overlays()
 	show_damage_stage()
+	if(istype(hud_used, /datum/hud/dextrous/oozeling))
+		var/datum/hud/dextrous/oozeling/oozeling_hud = hud_used
+		oozeling_hud.update_health_indicator(src)
 
 /mob/living/simple_animal/hostile/forceMove(turf/T)
 	var/list/BM = list()
@@ -502,14 +589,23 @@ GLOBAL_VAR_INIT(farm_animals, FALSE)
 	..()
 
 /mob/living/simple_animal/proc/butcher(mob/living/user, on_meathook = FALSE)
-	if(ssaddle)
-		ssaddle.forceMove(get_turf(src))
-		ssaddle = null
+	drop_tack()
 
 	var/butchery_skill_level = user.get_skill_level(/datum/skill/labor/butchering)
 	var/time_per_cut = min(BUTCHERING_MAX_TIME_PER_STEP, BUTCHERING_BASE_TIME_PER_STEP - butchery_skill_level * BUTCHERING_TIME_REDUCTION_PER_SKILL) // 1.8 seconds for no skill, 0.2 seconds for legendary
+	var/hook_extra = 0
 	if(on_meathook)
 		time_per_cut *= 0.75
+		switch(butchery_skill_level)
+			if(SKILL_LEVEL_LEGENDARY to INFINITY)
+				hook_extra = BUTCHERING_MEATHOOK_EXTRA_LEGENDARY
+			if(SKILL_LEVEL_MASTER)
+				hook_extra = BUTCHERING_MEATHOOK_EXTRA_MASTER
+			if(SKILL_LEVEL_EXPERT)
+				hook_extra = BUTCHERING_MEATHOOK_EXTRA_EXPERT
+			if(SKILL_LEVEL_JOURNEYMAN)
+				hook_extra = BUTCHERING_MEATHOOK_EXTRA_JOURNEYMAN
+		butchery_skill_level = min(butchery_skill_level + BUTCHERING_MEATHOOK_SKILL_BONUS, SKILL_LEVEL_LEGENDARY)
 	var/botch_chance = 0
 	if(length(botched_butcher_results) && butchery_skill_level < SKILL_LEVEL_JOURNEYMAN)
 		botch_chance = 70 - (20 * butchery_skill_level) // 70% at unskilled, 20% lower for each level above it, 0% at journeyman or higher
@@ -526,9 +622,21 @@ GLOBAL_VAR_INIT(farm_animals, FALSE)
 			if(SKILL_LEVEL_MASTER to INFINITY)
 				perfect_chance = 100
 
+	var/list/fattened_bonus
+	var/fattened_mult = 1
+	var/datum/component/domestic_animal/domestic = GetComponent(/datum/component/domestic_animal)
+	if(domestic?.fattened_count)
+		fattened_bonus = domestic.profile.fattened_butcher_bonus
+		fattened_mult = min(LIVESTOCK_FATTENED_BONUS_BASE + butchery_skill_level * LIVESTOCK_FATTENED_BONUS_PER_SKILL, 1)
+		if(!domestic.fattened_cuts_added)
+			domestic.fattened_cuts_added = TRUE
+			for(var/bonus_path in fattened_bonus)
+				if(!(bonus_path in butcher_results))
+					butcher_results[bonus_path] = 0
+
 	var/rotstuff = FALSE
 	var/datum/component/rot/simple/CR = GetComponent(/datum/component/rot/simple)
-	if(CR && CR.amount >= 10 MINUTES)
+	if(CR && CR.amount >= CR.rot_start)
 		rotstuff = TRUE
 	var/atom/Tsec = drop_location()
 
@@ -558,15 +666,30 @@ GLOBAL_VAR_INIT(farm_animals, FALSE)
 		else if(length(perfect_butcher_results) && (path in perfect_butcher_results) && prob(perfect_chance))
 			amount = perfect_butcher_results[path]
 			perfect_count++
+			if(hook_extra && ispath(path, /obj/item/reagent_containers/food/snacks))
+				var/raw_extra = amount * hook_extra
+				var/extra = round(raw_extra)
+				if(prob((raw_extra - extra) * 100))
+					extra++
+				amount += extra
 
 		else
 			normal_count++
+
+		if(fattened_bonus)
+			var/raw_bonus = (fattened_bonus[path] || 0) * fattened_mult
+			var/bonus = FLOOR(raw_bonus, 1)
+			if(prob((raw_bonus - bonus) * 100))
+				bonus++
+			amount += bonus
 
 		butcher_results -= path
 
 		// Spawn the item(s)
 		for(var/j in 1 to amount)
 			var/obj/item/I = new path(Tsec)
+			if(QDELETED(I))
+				continue
 			I.add_mob_blood(src)
 			if(istype(I,/obj/item/reagent_containers/food/snacks))
 				I.item_flags |= FRESH_FOOD_ITEM
@@ -610,7 +733,7 @@ GLOBAL_VAR_INIT(farm_animals, FALSE)
 	var/botch_chance = 50
 	var/rotstuff = FALSE
 	var/datum/component/rot/simple/CR = GetComponent(/datum/component/rot/simple)
-	if(CR && CR.amount >= 10 MINUTES)
+	if(CR && CR.amount >= CR.rot_start)
 		rotstuff = TRUE
 
 	for(var/path in butcher_results)
@@ -626,6 +749,8 @@ GLOBAL_VAR_INIT(farm_animals, FALSE)
 
 		for(var/j in 1 to amount)
 			var/obj/item/I = new path(Tsec)
+			if(QDELETED(I))
+				continue
 			I.add_mob_blood(src)
 			if(istype(I, /obj/item/reagent_containers/food/snacks))
 				I.item_flags |= FRESH_FOOD_ITEM
@@ -718,6 +843,8 @@ GLOBAL_VAR_INIT(farm_animals, FALSE)
 		new i(loc)
 
 /mob/living/simple_animal/death(gibbed)
+	unbuckle_all_mobs()
+	free_steed()
 	movement_type &= ~FLYING
 	if(nest)
 		nest.spawned_mobs -= src
@@ -753,8 +880,9 @@ GLOBAL_VAR_INIT(farm_animals, FALSE)
 
 /mob/living/simple_animal/revive(full_heal = FALSE, admin_revive = FALSE)
 	if(..()) //successfully ressuscitated from death
-		icon = initial(icon)
-		icon_state = icon_living
+		if(icon_living)
+			icon = initial(icon)
+			icon_state = icon_living
 		density = initial(density)
 		mobility_flags = MOBILITY_FLAGS_DEFAULT
 		update_mobility()
@@ -762,37 +890,82 @@ GLOBAL_VAR_INIT(farm_animals, FALSE)
 		setMovetype(initial(movement_type))
 
 /mob/living/simple_animal/proc/make_babies() // <3 <3 <3
-	if(gender != FEMALE || stat || next_scan_time > world.time || !childtype || !animal_species || !SSticker.IsRoundInProgress())
-		return
-	if(GLOB.farm_animals >= MAX_FARM_ANIMALS)
-		return
-	if(food < 10)
+	if(next_scan_time > world.time || food < 10)
 		return
 	if(next_scan_time == 0)
 		next_scan_time = world.time + breedcd
 		return
-	if(breedchildren <= 0)
-		childtype = null //we no longer can br33d bro
-		return
 	next_scan_time = world.time + breedcd
-	var/alone = TRUE
+	if(can_breed())
+		return give_birth()
+
+/mob/living/simple_animal/proc/can_breed()
+	return !breeding_blocker()
+
+/mob/living/simple_animal/proc/breeding_blocker()
+	if(gender != FEMALE || stat || !childtype || !animal_species || !SSticker.IsRoundInProgress())
+		return "breeding is not possible"
 	var/children = 0
-	var/mob/living/simple_animal/partner
+	var/has_partner = FALSE
 	for(var/mob/M in view(7, src))
-		if(M.stat != CONSCIOUS) //Check if it's conscious FIRST.
+		if(M.stat != CONSCIOUS)
 			continue
-		else if(istype(M, childtype)) //Check for children SECOND.
-			children++
-		else if(istype(M, animal_species))
-			if(M.ckey)
-				continue
-			else if(!istype(M, childtype) && M.gender == MALE && !(M.flags_1 & HOLOGRAM_1)) //Better safe than sorry ;_;
-				partner = M
-	if(alone && partner && children < 3)
-		var/childspawn = pickweight(childtype)
-		var/turf/target = get_turf(loc)
-		if(target)
-			return new childspawn(target)
+		if(is_type_in_list(M, childtype))
+			var/datum/component/domestic_animal/young_herd = M.GetComponent(/datum/component/domestic_animal)
+			children += young_herd ? young_herd.count : 1
+		else if(istype(M, animal_species) && !M.ckey && M.gender == MALE && !(M.flags_1 & HOLOGRAM_1))
+			has_partner = TRUE
+	if(children >= LIVESTOCK_MAX_YOUNG_NEARBY && !HAS_TRAIT(src, TRAIT_DOMESTIC_ANIMAL))
+		return "there are too many young nearby"
+	if(!has_partner)
+		return "there is no mate nearby"
+	return null
+
+/mob/living/simple_animal/proc/give_birth()
+	var/turf/target = get_turf(src)
+	if(!target)
+		return
+	var/childspawn = pickweight(childtype)
+	var/mob/living/simple_animal/child = new childspawn(target)
+	child.inherit_friends(src)
+	return child
+
+/mob/living/simple_animal/proc/animal_friends()
+	return null
+
+/mob/living/simple_animal/hostile/animal_friends()
+	return friends
+
+/mob/living/simple_animal/proc/is_animal_friend(mob/who)
+	var/list/known = animal_friends()
+	return known && (who in known)
+
+/mob/living/simple_animal/proc/add_animal_friend(mob/who)
+	return
+
+/mob/living/simple_animal/hostile/add_animal_friend(mob/who)
+	friends |= who
+
+/mob/living/simple_animal/proc/remove_animal_friend(mob/who)
+	return
+
+/mob/living/simple_animal/hostile/remove_animal_friend(mob/who)
+	friends -= who
+
+/mob/living/simple_animal/proc/inherit_friends(mob/living/simple_animal/from)
+	var/list/known = from?.animal_friends()
+	for(var/mob/friend as anything in known)
+		add_animal_friend(friend)
+
+/mob/living/simple_animal/proc/grow_up()
+	if(!adult_growth || !isturf(loc))
+		return FALSE
+	var/mob/living/simple_animal/adult = new adult_growth(loc)
+	if(tame)
+		adult.tame = TRUE
+	adult.inherit_friends(src)
+	qdel(src)
+	return adult
 
 /mob/living/simple_animal/canUseTopic(atom/movable/M, be_close=FALSE, no_dexterity=FALSE, no_tk=FALSE)
 	if(incapacitated())
@@ -835,7 +1008,7 @@ GLOBAL_VAR_INIT(farm_animals, FALSE)
 	update_transform()
 	update_mob_action_buttons()
 
-/mob/living/simple_animal/update_transform()
+/mob/living/simple_animal/update_transform(forcepixel, animate_offsets = FALSE, offset_time)
 	var/matrix/ntransform = matrix(transform) //aka transform.Copy()
 	var/changed = FALSE
 
@@ -934,10 +1107,31 @@ GLOBAL_VAR_INIT(farm_animals, FALSE)
 
 //ANIMAL RIDING
 
+/datum/mind
+	/// The steed this player tamed. A player may only keep one at a time
+	var/datum/weakref/steed
+
+/mob/living/simple_animal/proc/ride_skill(mob/living/M)
+	. = M.get_skill_level(/datum/skill/misc/riding)
+	if(owner != M)
+		. = min(., SKILL_LEVEL_APPRENTICE)
+
+/mob/living/simple_animal/proc/claim(mob/user)
+	if(owner != user)
+		free_steed()
+	owner = user
+	if(gallops && user.mind)
+		user.mind.steed = WEAKREF(src)
+
+/mob/living/simple_animal/proc/free_steed()
+	var/datum/mind/M = owner?.mind
+	if(M?.steed?.resolve() == src)
+		M.steed = null
+
 /mob/living/simple_animal/proc/get_mount_time(mob/living/M, default_fail)
 	var/time2mount = 12
 	if(M.mind)
-		var/amt = M.get_skill_level(/datum/skill/misc/riding)
+		var/amt = ride_skill(M)
 		if(amt)
 			if(amt > 3)
 				return 0
@@ -949,11 +1143,8 @@ GLOBAL_VAR_INIT(farm_animals, FALSE)
 	if(!can_buckle)
 		return
 	var/datum/component/riding/D = LoadComponent(/datum/component/riding/no_ocean)
-	D.set_riding_offsets(RIDING_OFFSET_ALL, riding_offsets)
-	D.set_vehicle_dir_layer(SOUTH, south_layer)
-	D.set_vehicle_dir_layer(NORTH, north_layer)
-	D.set_vehicle_dir_layer(EAST, east_layer)
-	D.set_vehicle_dir_layer(WEST, west_layer)
+	D.riding_offsets[RIDING_OFFSET_ALL] = riding_offsets
+	D.directional_vehicle_layers = list(TEXT_NORTH = north_layer, TEXT_SOUTH = south_layer, TEXT_EAST = east_layer, TEXT_WEST = west_layer)
 
 /mob/living/simple_animal/proc/add_saddleicon(saddle_above_state, saddle_state, overlay_layer = 4.3)
 	if(!ssaddle)
@@ -972,12 +1163,21 @@ GLOBAL_VAR_INIT(farm_animals, FALSE)
 	mounted_overlay.appearance_flags = RESET_ALPHA
 	add_overlay(mounted_overlay)
 
+/mob/living/simple_animal/proc/is_herd()
+	var/datum/component/domestic_animal/domestic = GetComponent(/datum/component/domestic_animal)
+	return domestic && domestic.count > 1
+
+/mob/living/simple_animal/proc/can_gallop()
+	return gallops && !is_herd()
+
 /mob/living/simple_animal/proc/adjust_speed(mob/living/driver)
+	if(is_herd())
+		return LIVESTOCK_HERD_RIDE_DELAY
 	var/delay = ride_move_delay
 	if(driver?.m_intent == MOVE_INTENT_RUN)
 		delay -= 1
 	if(driver?.mind)
-		var/amt = driver.get_skill_level(/datum/skill/misc/riding)
+		var/amt = ride_skill(driver)
 		if(amt)
 			delay -= 5 + amt/6
 		else
@@ -986,129 +1186,91 @@ GLOBAL_VAR_INIT(farm_animals, FALSE)
 
 /mob/living/simple_animal/user_unbuckle_mob(mob/living/M, mob/user)
 	if(user != M)
-		return
-	var/time2mount = get_mount_time(M, 30)
-	if(ssaddle)
-		playsound(src, 'sound/foley/saddledismount.ogg', 100, TRUE)
-	if(!move_after(M,time2mount, target = src))
-		M.Paralyze(50)
-		M.Stun(50)
-		playsound(src.loc, 'sound/foley/zfall.ogg', 100, FALSE)
-		M.visible_message(span_danger("[M] falls off [src]!"))
-	..()
+		if(!M.restrained(TRUE) && !M.incapacitated(FALSE, TRUE))
+			to_chat(user, span_warning("[M] keeps [M.p_their()] seat on [src]."))
+			return
+	else
+		if(ssaddle)
+			playsound(src, 'sound/foley/saddledismount.ogg', 100, TRUE)
+		if(!move_after(M, get_mount_time(M, 30), target = src))
+			M.Paralyze(50)
+			M.Stun(50)
+			playsound(src.loc, 'sound/foley/zfall.ogg', 100, FALSE)
+			M.visible_message(span_danger("[M] falls off [src]!"))
+	. = ..()
 	update_icon()
 
 /mob/living/simple_animal/user_buckle_mob(mob/living/M, mob/user)
+	if(!GetComponent(/datum/component/riding) || M == src)
+		return FALSE
 	if(user != M)
-		return ..()
-
-	var/datum/component/riding/riding_datum = GetComponent(/datum/component/riding/no_ocean)
-	if(!riding_datum)
-		return
-	var/time2mount = get_mount_time(M, 50)
-	riding_datum.vehicle_move_delay = adjust_speed(M)
-	if(!move_after(M,time2mount, target = src))
-		return
-	if(user.incapacitated())
-		return
-	M.forceMove(get_turf(src))
-	if(ssaddle)
-		playsound(src, 'sound/foley/saddlemount.ogg', 100, TRUE)
-	..()
-	update_icon()
-
-/mob/living/simple_animal/hostile/user_buckle_mob(mob/living/M, mob/user)
-	if(user != M)
-		if(!has_buckled_mobs())
-			return FALSE
-		var/mob/living/driver = buckled_mobs[1]
-		if(driver == user)
-			to_chat(user, span_warning("I need someone else's help to hoist [M]!"))
-			return FALSE
-		if(buckled_mobs.len >= max_buckled_mobs)
-			to_chat(user, span_warning("[src] has no more room!"))
-			return FALSE
-		if(!M || M == src)
-			return FALSE
-		if(!in_range(M, src))
+		if(!in_range(user, src) || !in_range(M, src) || user.incapacitated() || M.buckled || M.anchored)
 			return FALSE
 		if(!M.restrained(TRUE) && !M.incapacitated(FALSE, TRUE))
 			to_chat(user, span_warning("[M] needs to be incapacitated or chained!"))
 			return FALSE
-		if(M.buckled || M.anchored)
+		if(length(buckled_mobs) >= max_buckled_mobs)
+			to_chat(user, span_warning("[src] has no more room!"))
 			return FALSE
-		if(M.loc != loc)
-			var/turf/T = get_turf(src)
-			if(!T)
-				return FALSE
-			M.forceMove(T)
-		if(!buckle_mob(M, FALSE, FALSE))
+		M.forceMove(loc)
+		if(!buckle_mob(M, check_loc = FALSE))
 			return FALSE
-		M.visible_message(span_warning("[user] hoists [M] onto [src]!"),\
-			span_warning("[user] hoists me onto [src]!"))
+		M.visible_message(span_warning("[user] hoists [M] onto [src]!"), span_warning("[user] hoists me onto [src]!"))
+		update_icon()
 		return TRUE
-	return ..()
-
-/mob/living/simple_animal/hostile/proc/dismount_incap()
-	if(!has_buckled_mobs())
-		return
-	if(LAZYLEN(buckled_mobs) != 1)
-		return
-	var/mob/living/L = buckled_mobs[1]
-	if(!istype(L))
-		return
-	if(!L.restrained(TRUE) && !L.incapacitated(FALSE, TRUE))
-		return
-	unbuckle_mob(L, TRUE)
-
-/mob/living/simple_animal/hostile/post_buckle_mob(mob/living/M)
+	if(!move_after(M, get_mount_time(M, 50), target = src) || M.incapacitated())
+		return FALSE
+	M.forceMove(get_turf(src))
+	if(ssaddle)
+		playsound(src, 'sound/foley/saddlemount.ogg', 100, TRUE)
 	. = ..()
-	dismount_incap()
-
-/mob/living/simple_animal/hostile/post_unbuckle_mob(mob/living/M)
-	. = ..()
-	dismount_incap()
+	update_icon()
 
 /mob/living/simple_animal/relaymove(mob/user, direction)
-	if (stat == DEAD)
+	var/datum/component/riding/riding_datum = GetComponent(/datum/component/riding)
+	if(stat == DEAD || !tame || !riding_datum)
 		return
 	var/oldloc = loc
-	var/datum/component/riding/riding_datum = GetComponent(/datum/component/riding/no_ocean)
-	if(!tame || !riding_datum)
+	riding_datum.vehicle_move_delay = adjust_speed(user)
+	if(!riding_datum.handle_ride(user, direction) || loc == oldloc)
 		return
-
-	var/mob/living/driver = null
-	if(buckled_mobs && buckled_mobs.len)
-		driver = buckled_mobs[1]
-	if(!driver || user != driver)
-		return
-
-	riding_datum.vehicle_move_delay = adjust_speed(driver)
-	if(riding_datum.handle_ride(driver, direction))
-		riding_datum.vehicle_move_delay = adjust_speed(driver)
-		if(driver && user == driver && driver.m_intent == MOVE_INTENT_RUN)
-			if(loc != oldloc)
-				var/turf/open/T = loc
-				if(!do_footstep && T.footstep)
-					do_footstep = TRUE
-					playsound(loc,pick('sound/foley/footsteps/hoof/horserun (1).ogg','sound/foley/footsteps/hoof/horserun (2).ogg','sound/foley/footsteps/hoof/horserun (3).ogg'), 100, TRUE)
-				else
-					do_footstep = FALSE
+	var/turf/open/T = loc
+	if(do_footstep || !T.footstep)
+		do_footstep = FALSE
+	else
+		do_footstep = TRUE
+		if(user.m_intent == MOVE_INTENT_RUN)
+			playsound(loc, pick('sound/foley/footsteps/hoof/horserun (1).ogg','sound/foley/footsteps/hoof/horserun (2).ogg','sound/foley/footsteps/hoof/horserun (3).ogg'), 100, TRUE)
 		else
-			if(loc != oldloc)
-				var/turf/open/T = loc
-				if(!do_footstep && T.footstep)
-					do_footstep = TRUE
-					playsound(loc,pick('sound/foley/footsteps/hoof/horsewalk (1).ogg','sound/foley/footsteps/hoof/horsewalk (2).ogg','sound/foley/footsteps/hoof/horsewalk (3).ogg'), 100, TRUE)
-				else
-					do_footstep = FALSE
-		if(loc != oldloc)
-			var/obj/structure/mineral_door/MD = locate() in loc
-			if(MD && !MD.ridethrough)
-				for(var/mob/living/carbon/mountee in buckled_mobs)
-					if(HAS_TRAIT(mountee, TRAIT_EQUESTRIAN))
-						continue
-					violent_dismount(mountee)
+			playsound(loc, pick('sound/foley/footsteps/hoof/horsewalk (1).ogg','sound/foley/footsteps/hoof/horsewalk (2).ogg','sound/foley/footsteps/hoof/horsewalk (3).ogg'), 100, TRUE)
+	var/obj/structure/mineral_door/MD = locate() in loc
+	if(MD && !MD.ridethrough)
+		for(var/mob/living/carbon/mountee in buckled_mobs)
+			if(!HAS_TRAIT(mountee, TRAIT_EQUESTRIAN))
+				violent_dismount(mountee)
+
+/mob/living/simple_animal/proc/rider_hurt(mob/living/source, damage)
+	SIGNAL_HANDLER
+	for(var/mob/living/carbon/human/rider in buckled_mobs)
+		if(rider.restrained(TRUE) || rider.incapacitated(FALSE, TRUE))
+			continue
+		var/skill = ride_skill(rider)
+		if(can_gallop() && rider.m_intent == MOVE_INTENT_RUN && skill < SKILL_LEVEL_MASTER)
+			violent_dismount(rider)
+		else if((source == src || source == rider) && skill < SKILL_LEVEL_JOURNEYMAN && prob(min(damage, 25) * (SKILL_LEVEL_JOURNEYMAN - skill)))
+			violent_dismount(rider)
+
+/mob/living/simple_animal/post_buckle_mob(mob/living/M)
+	. = ..()
+	RegisterSignal(M, COMSIG_MOB_APPLY_DAMGE, PROC_REF(rider_hurt))
+	if(length(buckled_mobs) == 1)
+		RegisterSignal(src, COMSIG_MOB_APPLY_DAMGE, PROC_REF(rider_hurt))
+
+/mob/living/simple_animal/post_unbuckle_mob(mob/living/M)
+	. = ..()
+	UnregisterSignal(M, COMSIG_MOB_APPLY_DAMGE)
+	if(!has_buckled_mobs())
+		UnregisterSignal(src, COMSIG_MOB_APPLY_DAMGE)
 
 /mob/living/simple_animal/proc/violent_dismount(mob/living/user)
 	if(!isliving(user))
@@ -1123,21 +1285,35 @@ GLOBAL_VAR_INIT(farm_animals, FALSE)
 
 	return TRUE
 
-/mob/living/simple_animal/buckle_mob(mob/living/buckled_mob, force = 0, check_loc = 1)
-	. = ..()
-	LoadComponent(/datum/component/riding)
-
 /mob/living/simple_animal/Move(NewLoc, Dir, step_x, step_y)
 	if(binded)
 		return FALSE
 	return ..()
+
+/mob/living/simple_animal/proc/hold_still()
+	if(!ai_controller || ai_controller.has_aggro())
+		return
+	if(!HAS_TRAIT(src, TRAIT_DOMESTIC_ANIMAL) && !tame)
+		return
+	if(world.time >= ai_controller.paused_until)
+		overhead_emote("holds still", "hold still")
+	ai_controller.PauseAi(LIVESTOCK_HANDLED_HOLD_TIME)
+
+/mob/living/simple_animal/proc/overhead_emote(text, herd_text)
+	if(herd_text && is_herd())
+		text = herd_text
+	if(!text || stat == DEAD)
+		return
+	for(var/mob/viewer in get_hearers_in_view(DEFAULT_MESSAGE_RANGE, src))
+		if(viewer.can_see_runechat(src) && !is_blind(viewer))
+			viewer.create_chat_message(src, raw_message = text, spans = list("emote"))
 
 /mob/living/simple_animal/proc/eat_plants()
 
 	var/obj/item/reagent_containers/food/I = locate(/obj/item/reagent_containers/food) in loc
 	if(I && food_typecache?[I.type])
 		qdel(I)
-		food = max(food + 30, 100)
+		food = min(food + LIVESTOCK_FOOD_PER_MEAL, LIVESTOCK_FOOD_CAP)
 
 /mob/living/simple_animal/Login()
 	. = ..()
@@ -1150,18 +1326,8 @@ GLOBAL_VAR_INIT(farm_animals, FALSE)
 			handle_automated_speech()
 		if(food > 0)
 			food--
-			pooprog++
 			production++
 			production = min(production, 100)
-			if(pooprog >= 100)
-				pooprog = 0
-				poop()
-
-/mob/living/simple_animal/proc/poop()
-	if(pooptype)
-		if(isturf(loc))
-			playsound(src, "fart", 100, TRUE)
-			new pooptype(loc)
 
 //Flight related procs foy flying simple_animals
 /mob/living/simple_animal/proc/fly_up()
@@ -1208,10 +1374,14 @@ GLOBAL_VAR_INIT(farm_animals, FALSE)
 
 	return voicepack
 
-#undef MAX_FARM_ANIMALS
 #undef BUTCHERING_UNSKILLED_PRE_TIME
 #undef BUTCHERING_BASE_TIME_PER_STEP
 #undef BUTCHERING_MAX_TIME_PER_STEP
 #undef BUTCHERING_TIME_REDUCTION_PER_SKILL
 #undef BUTCHERING_EXP_PER_STEP
 #undef BUTCHERING_EXP_FINISH
+#undef BUTCHERING_MEATHOOK_SKILL_BONUS
+#undef BUTCHERING_MEATHOOK_EXTRA_JOURNEYMAN
+#undef BUTCHERING_MEATHOOK_EXTRA_EXPERT
+#undef BUTCHERING_MEATHOOK_EXTRA_MASTER
+#undef BUTCHERING_MEATHOOK_EXTRA_LEGENDARY

@@ -9,6 +9,7 @@
 	<b>Fill</b>: Beseech your Divine to create a small quantity of water in a container that you touch for some devotion. Pestrans create foul-tasting medicine. Baothans create sweet, soothing wine. \n \
 	<b>Voice</b>: Direct a sliver of divine thaumaturgy into your being, causing your voice to become LOUD when you next speak. Known to sometimes scare the rats inside the SCOMlines. Can be used on light sources at range, and it will cause them flicker.\n \
 	<b>Bless</b>: Utter a prayer for redemption to your Divine to bring a repentant soul into their flock. The close bonds of the Ten uniquely allow an initiate to choose whichever they feel closest to. THIS IS ONLY TO BE USED AFTER A CONVERSION IN ROLEPLAY. DO NOT USE THIS WITHOUT A ROLEPLAY BASIS OR THERE WILL BE DIRE CONSEQUENCES."
+	mechanics_desc = "Orison has four intents and their numerical scaling differs. <b>Light:</b> On an adjacent living target, the cast takes 35 minus 3 deciseconds per Holy-skill level. It grants a 5-minute light effect with power clamp(4 + Holy skill - 3, 4, 7); recasting adds another 5 minutes and can raise the power, up to 7. <b>Voice:</b> On yourself, the cast takes 50 minus 5 deciseconds per Holy level and gives a 30-second buff whose potency equals Holy skill. Your next spoken line gains 5 + potency tiles of range, and each speaking SCOM has a potency x 3% chance to repeat it. Targeting lights instead affects lights within 3 + Holy-skill tiles and calls their flicker effect with a Holy-skill x 5 value. <b>Fill:</b> Each 1.5-second channel pulse adds 5 x Holy skill units of the patron's liquid to a refillable container, up to its capacity; the liquid is blessed water, cursed water, Pestran medicine, or Lover's Ruin depending on patron. On cloth, wetness is set to 5 x Holy skill. Flour, rice, and mineral powders are wetted without a skill-scaled amount. <b>Bless</b> performs the conversion action described above; it has no numeric scaling."
 
 	background_icon = 'icons/mob/actions/genericmiracles.dmi'
 	button_icon = 'icons/mob/actions/genericmiracles.dmi'
@@ -522,7 +523,7 @@ GLOBAL_LIST_INIT(convert_incantations, list(
 		return FALSE
 
 	// no converting NPCs. if they're SSD this may also trigger, but why are you trying to convert ssd players. also, no ping-ponging back and forth in a single round or converting patron-locked roles
-	if(!new_convert.client || HAS_TRAIT(new_convert, TRAIT_RECENT_CONVERT) || HAS_TRAIT(new_convert, TRAIT_UNCONVERTIBLE))
+	if(!new_convert.client || HAS_TRAIT(new_convert, TRAIT_RECENT_CONVERT) || HAS_TRAIT(new_convert, TRAIT_UNCONVERTIBLE) || HAS_TRAIT(new_convert, TRAIT_POSSESSED))
 		to_chat(caster, span_info("They don't seem like they'll be receptive to my proselytizing..."))
 		return FALSE
 
@@ -598,7 +599,7 @@ GLOBAL_LIST_INIT(convert_incantations, list(
 			if(istype(patron, old_patron.type))
 				continue // no converting astratans to astrata
 			patrons_named[patron.name] = patron.type
-		new_patron = patrons_named[input(new_convert, "Which of the Ten calls to you most?", "THE GODS SMILE") as anything in patrons_named]
+		new_patron = patrons_named[tgui_input_list(new_convert, "Which of the Ten calls to you most?", "THE GODS SMILE", patrons_named)]
 
 	if(ispath(new_patron, /datum/patron/divine/xylix))
 		caster.say(pick_assoc(GLOB.convert_incantations)) // just like torturing a xylixian has random lines from all the other gods, converting someone TO xylix will troll you as well
@@ -620,7 +621,7 @@ GLOBAL_LIST_INIT(convert_incantations, list(
 	var/saved_level = CLERIC_T0
 	var/saved_max_progression = CLERIC_T1
 	var/saved_devotion_gain = CLERIC_REGEN_MINOR
-	var/had_blast = FALSE
+	var/had_bolt = FALSE
 	var/was_cleric = FALSE
 
 	if(new_convert.devotion)
@@ -639,13 +640,13 @@ GLOBAL_LIST_INIT(convert_incantations, list(
 			new_convert.mind.RemoveSpell(/datum/action/cooldown/spell/minion_mark)
 			new_convert.mind.RemoveSpell(/datum/action/cooldown/spell/minion_order)
 
-		if(new_convert.mind.has_spell(/datum/action/cooldown/spell/projectile/divine_blast))
-			had_blast = TRUE
-			new_convert.mind.RemoveSpell(/datum/action/cooldown/spell/projectile/divine_blast)
+		if(new_convert.mind.has_spell(/datum/action/cooldown/spell/projectile/divine_bolt))
+			had_bolt = TRUE
+			new_convert.mind.RemoveSpell(/datum/action/cooldown/spell/projectile/divine_bolt)
 
-		if(new_convert.mind.has_spell(/datum/action/cooldown/spell/projectile/unholy_blast))
-			had_blast = TRUE
-			new_convert.mind.RemoveSpell(/datum/action/cooldown/spell/projectile/unholy_blast)
+		if(new_convert.mind.has_spell(/datum/action/cooldown/spell/projectile/divine_bolt/inhumen))
+			had_bolt = TRUE
+			new_convert.mind.RemoveSpell(/datum/action/cooldown/spell/projectile/divine_bolt/inhumen)
 
 		// cleric traits are removed here
 		new_convert.devotion.Destroy()
@@ -661,9 +662,9 @@ GLOBAL_LIST_INIT(convert_incantations, list(
 		new_convert.devotion = new_devotion
 		if(!istype(new_convert.patron, /datum/patron/old_god)) // psydonites don't get new miracles, since psydonite "miracles" don't work like real miracles
 			new_devotion.grant_miracles(new_convert, saved_level, saved_devotion_gain, saved_max_progression)
-			if(had_blast)
-				var/blast_to_grant = (istype(new_convert.patron, /datum/patron/inhumen) ? /datum/action/cooldown/spell/projectile/divine_blast : /datum/action/cooldown/spell/projectile/unholy_blast)
-				new_convert.mind.AddSpell(new blast_to_grant)
+			if(had_bolt)
+				var/bolt_to_grant = (istype(new_convert.patron, /datum/patron/inhumen) ? /datum/action/cooldown/spell/projectile/divine_bolt/inhumen : /datum/action/cooldown/spell/projectile/divine_bolt)
+				new_convert.mind.AddSpell(new bolt_to_grant)
 			// why are you like this
 			if(saved_level >= 3 && istype(new_convert.patron, /datum/patron/inhumen/zizo) && !new_convert.mind.has_spell(/datum/action/cooldown/spell/minion_mark))
 				new_convert.mind.AddSpell(new /datum/action/cooldown/spell/minion_mark)

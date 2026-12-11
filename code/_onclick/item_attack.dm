@@ -10,7 +10,7 @@
 	*afterattack. The return value does not matter.
 	*/
 /obj/item/proc/melee_attack_chain(mob/user, atom/target, params)
-	if(user.check_arm_grabbed(user.active_hand_index))
+	if(user.check_arm_grabbed(user.active_hand_index) || (wielded && user.check_arm_grabbed(user.get_inactive_hand_index())))
 		to_chat(user, span_notice("I can't move my arm!"))
 		return
 	if(!user.has_hand_for_held_index(user.active_hand_index, TRUE)) //we obviously have a hadn, but we need to check for fingers/prosthetics
@@ -28,18 +28,6 @@
 				to_chat(user, span_warning("My fingers are too misshapen to use this puny implement."))
 				return
 		// even less aggressive; allows use of tools but not weapons
-		if(HAS_TRAIT(user, TRAIT_TINYPAWS))
-			var/obj/item/rogueweapon/weapon = src
-			if(istype(weapon) && (!weapon.is_tool || ismob(target)))
-				var/exception = FALSE
-				if(weapon.is_tool && istype(user, /mob/living/carbon/human/species/familiar/elemental))
-					var/datum/action/cooldown/spell/arcyne_forge/elementalt2/spell = user.mind?.get_spell(/datum/action/cooldown/spell/arcyne_forge/elementalt2, TRUE)
-					if(spell && (spell.conjured_item == src))
-						exception = TRUE // elemental familiars can swing, but ONLY their conjured shittyiron weapons.
-				if(!exception)
-					to_chat(user, span_warning("I am too small to properly wield a weapon."))
-					return
-		// Uniquely reskinned variant, for those who don't happen to be familiars.Add a comment on	line R34Add diff commentMarkdown input:	edit mode selected.WritePreviewAdd a suggestionHeadingBoldItalicQuoteCodeLinkUnordered listNumbered listTask listMentionReferenceMore Formatting tools items 0Saved repliesAdd FilesPaste, drop, or click to add filesCancelCommentStart a review
 		if(HAS_TRAIT(user, TRAIT_WEAPONLESS))
 			var/obj/item/rogueweapon/weapon = src
 			if(istype(weapon) && (!weapon.is_tool || ismob(target)))
@@ -96,15 +84,6 @@
 	if(istype(user.rmb_intent, /datum/rmb_intent/swift))
 		adf = max(round(adf * CLICK_CD_MOD_SWIFT), CLICK_CD_INTENTCAP)
 	user.changeNext_move(adf)
-	for(var/obj/item/clothing/worn_thing in get_equipped_items(include_pockets = TRUE))//checks clothing worn by src.
-	// Things that are supposed to be worn, being held = cannot block
-		if(isclothing(worn_thing))
-			if(worn_thing in held_items)
-				continue
-		// Things that are supposed to be held, being worn = cannot block
-		else if(!(worn_thing in held_items))
-			continue
-		worn_thing.hit_response(src, user) //checks if clothing has hit response. Refer to Items.dm
 	return I.attack(src, user)
 
 
@@ -519,6 +498,9 @@
 
 /obj/attacked_by(obj/item/I, mob/living/user)
 	user.changeNext_move(CLICK_CD_INTENTCAP)
+
+	if(SEND_SIGNAL(src, COMSIG_ITEM_ATTACK_OBJ_PRE, I, user) & COMPONENT_CANCEL_ATTACK_CHAIN)
+		return TRUE
 
 	if(I.damtype == BURN && (obj_flags & CLAMP_BREAK))
 		var/do_melt = FALSE

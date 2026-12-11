@@ -37,11 +37,17 @@
 	tempo_capable = FALSE //already removed by being a skeleton, in case we add it to the UI in future.
 	adv_stat_ceiling = list(STAT_INTELLIGENCE = 8, STAT_SPEED = 9, STAT_CONSTITUTION = 10, STAT_WILLPOWER = 12) //infinite fatigue + decent skills vs vamp
 	extra_context = "This class is unable to be revived and all forms of death will gib you."
+	subclass_choices = list(
+		/datum/class_choice/ancient_deathknight_helm,
+		/datum/class_choice/ancient_deathknight_armor,
+		/datum/class_choice/ancient_deathknight_weapon,
+		/datum/class_choice/ancient_cloak,
+	)
 
 /datum/outfit/job/roguetown/wretch/ancient_deathknight/pre_equip(mob/living/carbon/human/H)
 	..()
 
-	H.become_skeleton()
+	H.become_skeleton(FALSE)
 	H.can_do_sex = FALSE
 	change_origin(H, /datum/virtue/origin/unselectable/skeleton, "Legion")
 
@@ -58,8 +64,6 @@
 	if(H.mind)
 		H.mind.add_antag_datum(new /datum/antagonist/skeleton())
 
-	H.choose_name_popup("Unbound Ancient Death Knight")
-
 	H.cmode_music = 'sound/music/combat_weird.ogg'
 
 	// Equipment — gilbranze loadout loosely matching lich skeleton death knight/bulwark -> helm picks and stuff come later
@@ -75,63 +79,6 @@
 
 	H.adjust_blindness(-3)
 
-	var/helmets = list(
-		"Gilbranze Knight Helmet"	= /obj/item/clothing/head/roguetown/helmet/heavy/knight/paalloy,
-		"Gilbranze Sayovard Helmet"	= /obj/item/clothing/head/roguetown/helmet/heavy/guard/paalloy,
-	)
-	var/helmchoice = input(H, "Choose your Helm.", "A VISAGE UNBOUND.") as anything in helmets
-	if(helmchoice != "None")
-		head = helmets[helmchoice]
-
-	var/armor_choice = input(H, "Choose your Armor.", "A BULWARK TO LAST FOREVER.") as anything in list("Halfplate", "Cuirass & Haulberk", "Heavy Haulberk")
-	switch(armor_choice)
-		if("Halfplate")
-			shirt = /obj/item/clothing/suit/roguetown/armor/gambeson
-			armor = /obj/item/clothing/suit/roguetown/armor/plate/paalloy
-			wrists = /obj/item/clothing/wrists/roguetown/bracers/paalloy
-		if("Cuirass & Haulberk")
-			shirt = /obj/item/clothing/suit/roguetown/armor/chainmail/hauberk/paalloy
-			armor = /obj/item/clothing/suit/roguetown/armor/plate/cuirass/paalloy
-			wrists = /obj/item/clothing/wrists/roguetown/bracers/paalloy
-		if("Heavy Haulberk")
-			shirt = /obj/item/clothing/suit/roguetown/armor/gambeson
-			armor = /obj/item/clothing/suit/roguetown/armor/chainmail/hauberk/paalloy/heavy
-			wrists = /obj/item/clothing/wrists/roguetown/bracers/paalloy/chain
-
-	var/weapon_choice = input(H, "Choose your WEAPON.", "RAGE AGAINST THE LYVING.") as anything in list("Ancient Longsword + Shield", "Ancient Greatsword", "Ancient Axe + Shield", "Ancient Mace + Shield", "Ancient Flail + Shield", "Ancient Warhammer + Shield", "Bardiche", "Grand Mace")
-	switch(weapon_choice)
-		if("Ancient Longsword + Shield")
-			beltl = /obj/item/rogueweapon/scabbard/sword
-			l_hand = /obj/item/rogueweapon/sword/long/palloy //role unique
-			backl = /obj/item/rogueweapon/shield/tower/metal/palloy
-			H.adjust_skillrank_up_to(/datum/skill/combat/swords, 4, TRUE)
-		if("Ancient Greatsword") //No Flameberge, go be a REAL death knight for that.
-			r_hand = /obj/item/rogueweapon/greatsword/paalloy
-			H.adjust_skillrank_up_to(/datum/skill/combat/swords, 4, TRUE)
-		if("Ancient Axe + Shield")
-			beltl = /obj/item/rogueweapon/stoneaxe/woodcut/steel/paaxe
-			backl = /obj/item/rogueweapon/shield/tower/metal/palloy
-			H.adjust_skillrank_up_to(/datum/skill/combat/axes, 4, TRUE)
-		if("Ancient Mace + Shield")
-			beltr = /obj/item/rogueweapon/mace/steel/palloy
-			backl = /obj/item/rogueweapon/shield/tower/metal/palloy
-			H.adjust_skillrank_up_to(/datum/skill/combat/maces, 4, TRUE)
-		if("Ancient Flail + Shield")
-			beltr = /obj/item/rogueweapon/flail/sflail/paflail
-			backl = /obj/item/rogueweapon/shield/tower/metal/palloy
-			H.adjust_skillrank_up_to(/datum/skill/combat/whipsflails, 4, TRUE)
-		if("Ancient Warhammer + Shield")
-			beltr = /obj/item/rogueweapon/mace/warhammer/steel/paalloy
-			backl = /obj/item/rogueweapon/shield/tower/metal/palloy
-			H.adjust_skillrank_up_to(/datum/skill/combat/maces, 4, TRUE)
-		if("Bardiche")
-			backl = /obj/item/rogueweapon/scabbard/gwstrap
-			r_hand = /obj/item/rogueweapon/halberd/bardiche/paalloy
-			H.adjust_skillrank_up_to(/datum/skill/combat/polearms, 4, TRUE)
-		if("Grand Mace") //Arguably amongst the stronger picks.
-			r_hand = /obj/item/rogueweapon/mace/goden/steel/paalloy
-			H.adjust_skillrank_up_to(/datum/skill/combat/maces, 4, TRUE)
-
 	backpack_contents = list(
 		/obj/item/rogueweapon/huntingknife/idagger/steel/padagger = 1,
 		/obj/item/rogueweapon/scabbard/sheath = 1,
@@ -146,19 +93,85 @@
 
 	H.set_blindness(0)
 
-	var/tabards = list("Black Jupon", "Black Tabard", "Black Cloak", "Black Toga")
-	var/tabard_choice = input(H, "Choose your CLOAK.", "BEAR YOUR HERALDRY.") as anything in tabards
-	switch(tabard_choice)
-		if("Black Jupon")
-			cloak = /obj/item/clothing/cloak/tabard/stabard/surcoat/necro
-		if("Black Tabard")
-			cloak = /obj/item/clothing/cloak/tabard/necro
-		if("Black Cloak")
-			cloak = /obj/item/clothing/cloak/half/lich
-		if("Black Toga")
-			cloak = /obj/item/clothing/cloak/tabard/toga/lich
-
 	H.energy = H.max_energy
 
 	to_chat(H, span_danger("You are playing an Antagonist role. Your very existence is an abomination — everyone is justified in laying you down. You are an ancient warrior risen from death, not a comedic skeleton. Having fun with your character is encouraged, but do not use the role to grief or disregard the setting — play it with gravitas and create memorable moments. Failure to maintain High Roleplay standards may result in punishment."))
-	H.select_skeleton_features()
+	var/datum/skeleton_features/features = new(H, FALSE, "Unbound Ancient Death Knight", TRUE)
+	var/list/questions = list()
+	var/list/defaults = list()
+	var/list/validators = list()
+	var/list/descriptions = list()
+	features.add_questions(questions, defaults, validators, descriptions)
+	features.apply(H, ask_class_choices(H, questions, defaults, validators, descriptions))
+
+/datum/class_choice/ancient_deathknight_helm
+	name = "Helm"
+	slot = "head"
+	options = list(
+		"Gilbranze Knight Helmet" = /obj/item/clothing/head/roguetown/helmet/heavy/knight/paalloy,
+		"Gilbranze Sayovard Helmet" = /obj/item/clothing/head/roguetown/helmet/heavy/guard/paalloy,
+	)
+
+/datum/class_choice/ancient_deathknight_armor
+	name = "Armor"
+	options = list(
+		"Halfplate" = list(
+			"shirt" = /obj/item/clothing/suit/roguetown/armor/gambeson,
+			"armor" = /obj/item/clothing/suit/roguetown/armor/plate/paalloy,
+			"wrists" = /obj/item/clothing/wrists/roguetown/bracers/paalloy,
+		),
+		"Cuirass & Haulberk" = list(
+			"shirt" = /obj/item/clothing/suit/roguetown/armor/chainmail/hauberk/paalloy,
+			"armor" = /obj/item/clothing/suit/roguetown/armor/plate/cuirass/paalloy,
+			"wrists" = /obj/item/clothing/wrists/roguetown/bracers/paalloy,
+		),
+		"Heavy Haulberk" = list(
+			"shirt" = /obj/item/clothing/suit/roguetown/armor/gambeson,
+			"armor" = /obj/item/clothing/suit/roguetown/armor/chainmail/hauberk/paalloy/heavy,
+			"wrists" = /obj/item/clothing/wrists/roguetown/bracers/paalloy/chain,
+		),
+	)
+
+/datum/class_choice/ancient_deathknight_weapon
+	name = "Weapon"
+	options = list(
+		"Ancient Longsword + Shield" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT),
+			"beltl" = /obj/item/rogueweapon/scabbard/sword,
+			"l_hand" = /obj/item/rogueweapon/sword/long/palloy, //role unique
+			"backl" = /obj/item/rogueweapon/shield/tower/metal/palloy,
+		),
+		"Ancient Greatsword" = list( //No Flameberge, go be a REAL death knight for that.
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/greatsword/paalloy,
+		),
+		"Ancient Axe + Shield" = list(
+			"skills" = list(/datum/skill/combat/axes = SKILL_LEVEL_EXPERT),
+			"beltl" = /obj/item/rogueweapon/stoneaxe/woodcut/steel/paaxe,
+			"backl" = /obj/item/rogueweapon/shield/tower/metal/palloy,
+		),
+		"Ancient Mace + Shield" = list(
+			"skills" = list(/datum/skill/combat/maces = SKILL_LEVEL_EXPERT),
+			"beltr" = /obj/item/rogueweapon/mace/steel/palloy,
+			"backl" = /obj/item/rogueweapon/shield/tower/metal/palloy,
+		),
+		"Ancient Flail + Shield" = list(
+			"skills" = list(/datum/skill/combat/whipsflails = SKILL_LEVEL_EXPERT),
+			"beltr" = /obj/item/rogueweapon/flail/sflail/paflail,
+			"backl" = /obj/item/rogueweapon/shield/tower/metal/palloy,
+		),
+		"Ancient Warhammer + Shield" = list(
+			"skills" = list(/datum/skill/combat/maces = SKILL_LEVEL_EXPERT),
+			"beltr" = /obj/item/rogueweapon/mace/warhammer/steel/paalloy,
+			"backl" = /obj/item/rogueweapon/shield/tower/metal/palloy,
+		),
+		"Bardiche" = list(
+			"skills" = list(/datum/skill/combat/polearms = SKILL_LEVEL_EXPERT),
+			"backl" = /obj/item/rogueweapon/scabbard/gwstrap,
+			"r_hand" = /obj/item/rogueweapon/halberd/bardiche/paalloy,
+		),
+		"Grand Mace" = list( //Arguably amongst the stronger picks.
+			"skills" = list(/datum/skill/combat/maces = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/mace/goden/steel/paalloy,
+		),
+	)

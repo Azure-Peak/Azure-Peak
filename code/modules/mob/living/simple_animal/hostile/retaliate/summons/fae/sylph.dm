@@ -29,7 +29,6 @@
 	food_type = list()
 	movement_type = FLYING
 	footstep_type = FOOTSTEP_MOB_BAREFOOT
-	pooptype = null
 	STACON = 13
 	STASTR = 12
 	STASPD = 8

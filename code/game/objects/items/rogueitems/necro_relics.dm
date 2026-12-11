@@ -60,7 +60,7 @@
 
 	// Ask the Necromancer for a task for the skeleton BEFORE the timer
 	var/tasks = list("TOIL","FIGHT","GUARD","SEEK")
-	var/tasks_choice = input(user, "WHAT IS THY BIDDING?", "IN HER NAME") as anything in tasks
+	var/tasks_choice = tgui_input_list(user, "WHAT IS THY BIDDING?", "IN HER NAME", tasks)
 	if(!tasks_choice)
 		to_chat(user, span_warning("You must assign a task for your skeleton!"))
 		return FALSE
@@ -105,13 +105,11 @@
 	current_charges--
 	SSjob.EquipRank(target, "Greater Skeleton", TRUE)
 	target.visible_message(span_warning("[target]'s eyes light up with an eerie glow!"))
+	record_round_statistic(STATS_DEADITES_WOKEN_UP)
 	var/datum/weakref/W = WEAKREF(target)
 	active_skeletons += W
 
 	target.mind.AddSpell(new /obj/effect/proc_holder/spell/self/suicidebomb/lesser)
-	addtimer(CALLBACK(target, TYPE_PROC_REF(/mob/living/carbon/human, choose_name_popup), "GREATER SKELETON"), 3 SECONDS)
-	addtimer(CALLBACK(target, TYPE_PROC_REF(/mob/living/carbon/human, choose_pronouns_and_body)), 7 SECONDS)
-	addtimer(CALLBACK(target, TYPE_PROC_REF(/mob/living/carbon/human, select_skeleton_features)), 7 SECONDS)
 
 	if(current_charges <= 0)
 		to_chat(user, span_notice("The crystal dims, its power spent."))
@@ -124,9 +122,11 @@
 	return TRUE
 
 /mob/living/carbon/human/proc/choose_pronouns_and_body()
-	var/p_input = input(src, "Choose your character's pronouns", "Pronouns") as anything in GLOB.pronouns_list
+	var/p_input = tgui_input_list(src, "Choose your character's pronouns", "Pronouns", GLOB.pronouns_list)
 	if(p_input)
 		src.pronouns = p_input
 	if(alert(src, "Do you wish to change your frame?", "Body Type", "Yes", "No") == "Yes")
 		src.gender = (src.gender == MALE) ? FEMALE : MALE
 	src.regenerate_icons()
+
+

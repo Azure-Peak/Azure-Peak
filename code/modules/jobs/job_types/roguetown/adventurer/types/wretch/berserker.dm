@@ -37,6 +37,14 @@
 		"Sewing Kit" =	/obj/item/repair_kit,
 		"Stashed Funds" = /obj/item/roguecoin/silver/pile/wretchpile,
 	)
+	subclass_choices = list(
+		/datum/class_choice/berserker_defense,
+		/datum/class_choice/berserker_violence,
+		/datum/class_choice/berserker_punch,
+		/datum/class_choice/berserker_weapon,
+		/datum/class_choice/berserker_sidearm,
+		/datum/class_choice/berserker_helmet,
+	)
 
 /datum/outfit/job/roguetown/wretch/berserker/pre_equip(mob/living/carbon/human/H)
 	cloak = /obj/item/clothing/cloak/raincloak/furcloak/brown
@@ -58,69 +66,89 @@
 	H.dna.species.soundpack_m = GLOB.voice_packs[/datum/voicepack/male/warrior]
 	if(H.mind)
 		H.set_blindness(0)
-		H.mind.AddSpell(new /obj/effect/proc_holder/spell/self/rage)
-		var/list/armor_choices = list("Light Armor", "Bare Skin")
-		var/armor_choice = input(H,"Choose your DEFENSE.", "I CAN TAKE IT!!") as anything in armor_choices
-		switch(armor_choice)
-			if("Light Armor")
-				armor = /obj/item/clothing/suit/roguetown/armor/leather/heavy/coat
-			if("Bare Skin")
-				armor = /obj/item/clothing/suit/roguetown/armor/manual/resting/chest/berzerker //light steel maille
-				shirt = /obj/item/clothing/suit/roguetown/armor/manual/resting/body/berzerker //fullbody leather armor
-		var/list/main_choices = list("Unarmed Master", "Martial Expert") // Unarmed focuses on master punching and wrestling moves, Martial gives you two expert weapon skills to be flexible
-		var/category_choice = input(H, "Choose your MEANS OF VIOLENCE.", "SMASH OR SLASH!!") as anything in main_choices
-		switch(category_choice)
-			if("Unarmed Master") //still incredibly strong btw, apply punch to skull
-				H.adjust_skillrank_up_to(/datum/skill/combat/unarmed, SKILL_LEVEL_EXPERT, TRUE)
-				ADD_TRAIT(H, TRAIT_CIVILIZEDBARBARIAN, TRAIT_GENERIC)
-				gloves = /obj/item/clothing/gloves/roguetown/bandages/weighted // apperantly normal barb gets em so for consistency sake
-				var/list/unarmed_options = list("Katar", "Knuckledusters", "Punch Dagger")
-				var/weapon_choice = input(H, "Choose how you PUNCH!", "BREAK THEIR BONES.") as anything in unarmed_options
-				switch(weapon_choice)
-					if("Katar")
-						beltr = /obj/item/rogueweapon/katar
-					if("Knuckledusters")
-						gloves = /obj/item/clothing/gloves/roguetown/knuckles
-					if("Punch Dagger")
-						beltr = /obj/item/rogueweapon/katar/punchdagger
-			if("Martial Expert") // designed to compete with unarmed by giving you alternatives to approaching fights- only expert
-				var/list/martial_options = list("Greatsword", "Battle Axe", "Grand Mace", "Longsword")
-				var/weapon_choice = input(H, "Choose your WEAPONS of WAR!", "SPILL THEIR ENTRAILS.") as anything in martial_options
-				switch(weapon_choice)
-					if("Greatsword") //Actually not a meme anymore
-						H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_EXPERT, TRUE)
-						r_hand = /obj/item/rogueweapon/greatsword/paalloy
-						backl = /obj/item/rogueweapon/scabbard/gwstrap
-					if("Battle Axe")
-						H.adjust_skillrank_up_to(/datum/skill/combat/axes, SKILL_LEVEL_EXPERT, TRUE)
-						beltr = /obj/item/rogueweapon/stoneaxe/battle
-					if("Grand Mace")
-						H.adjust_skillrank_up_to(/datum/skill/combat/maces, SKILL_LEVEL_EXPERT, TRUE)
-						r_hand = /obj/item/rogueweapon/mace/goden/steel
-						backl = /obj/item/rogueweapon/scabbard/gwstrap
-					if("Longsword") //Swapped out the falx for this, it's a primary weapon afterall
-						H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_EXPERT, TRUE)
-						beltr = /obj/item/rogueweapon/scabbard/sword
-						r_hand = /obj/item/rogueweapon/sword/falx
-				var/list/sidearm_options = list("Iron Arming Sword", "Iron Axe", "Mace")
-				var/sidearm_choice = input(H, "Choose your secondary WEAPON!", "SPILL THEIR ENTRAILS.") as anything in sidearm_options
-				switch(sidearm_choice)
-					if("Iron Arming Sword")
-						H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_EXPERT, TRUE)
-						beltl = /obj/item/rogueweapon/sword/iron
-					if("Iron Axe")
-						H.adjust_skillrank_up_to(/datum/skill/combat/axes, SKILL_LEVEL_EXPERT, TRUE)
-						beltl = /obj/item/rogueweapon/stoneaxe/woodcut
-					if("Mace")
-						H.adjust_skillrank_up_to(/datum/skill/combat/maces, SKILL_LEVEL_EXPERT, TRUE)
-						beltl = /obj/item/rogueweapon/mace
+		H.mind.AddSpell(new /datum/action/cooldown/spell/rage)
+		wanted_bounty = new /datum/wanted_bounty/wretch(H)
 
-		var/helmets = list("Berserker's Volfskulle Bascinet","Steel Kettle + Wildguard")
-		var/helmet_choice = input(H, "Choose your HELMET.", "STEEL YOURSELF.") as anything in helmets
-		switch(helmet_choice)
-			if("Berserker's Volfskulle Bascinet")
-				head = /obj/item/clothing/head/roguetown/helmet/heavy/volfplate/berserker //Pseudoantagonistic-exclusive. Light AC with an on-wear trait for HELMBITING.
-			if("Steel Kettle + Wildguard")
-				head = /obj/item/clothing/head/roguetown/helmet/kettle
-				mask = /obj/item/clothing/mask/rogue/wildguard
-		wretch_select_bounty(H)
+/datum/class_choice/berserker_defense
+	name = "Defense"
+	options = list(
+		"Light Armor" = list("armor" = /obj/item/clothing/suit/roguetown/armor/leather/heavy/coat),
+		"Bare Skin" = list(
+			"armor" = /obj/item/clothing/suit/roguetown/armor/manual/resting/chest/berzerker, //light steel maille
+			"shirt" = /obj/item/clothing/suit/roguetown/armor/manual/resting/body/berzerker, //fullbody leather armor
+		),
+	)
+
+// Unarmed focuses on master punching and wrestling moves, Martial gives you two expert weapon skills to be flexible
+/datum/class_choice/berserker_violence
+	name = "Means of Violence"
+	options = list(
+		"Unarmed Master" = list( //still incredibly strong btw, apply punch to skull
+			"skills" = list(/datum/skill/combat/unarmed = SKILL_LEVEL_EXPERT),
+			"traits" = list(TRAIT_CIVILIZEDBARBARIAN),
+			"gloves" = /obj/item/clothing/gloves/roguetown/bandages/weighted, // apperantly normal barb gets em so for consistency sake
+		),
+		"Martial Expert", // designed to compete with unarmed by giving you alternatives to approaching fights- only expert
+	)
+
+/datum/class_choice/berserker_punch
+	name = "Punch"
+	requires = list("Means of Violence" = "Unarmed Master")
+	options = list(
+		"Katar" = list("beltr" = /obj/item/rogueweapon/katar),
+		"Knuckledusters" = list("gloves" = /obj/item/clothing/gloves/roguetown/knuckles),
+		"Punch Dagger" = list("beltr" = /obj/item/rogueweapon/katar/punchdagger),
+	)
+
+/datum/class_choice/berserker_weapon
+	name = "Weapon"
+	requires = list("Means of Violence" = "Martial Expert")
+	options = list(
+		"Greatsword" = list( //Actually not a meme anymore
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/greatsword/paalloy,
+			"backl" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+		"Battle Axe" = list(
+			"skills" = list(/datum/skill/combat/axes = SKILL_LEVEL_EXPERT),
+			"beltr" = /obj/item/rogueweapon/stoneaxe/battle,
+		),
+		"Grand Mace" = list(
+			"skills" = list(/datum/skill/combat/maces = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/mace/goden/steel,
+			"backl" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+		"Longsword" = list( //Swapped out the falx for this, it's a primary weapon afterall
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT),
+			"beltr" = /obj/item/rogueweapon/scabbard/sword,
+			"r_hand" = /obj/item/rogueweapon/sword/falx,
+		),
+	)
+
+/datum/class_choice/berserker_sidearm
+	name = "Sidearm"
+	requires = list("Means of Violence" = "Martial Expert")
+	options = list(
+		"Iron Arming Sword" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT),
+			"beltl" = /obj/item/rogueweapon/sword/iron,
+		),
+		"Iron Axe" = list(
+			"skills" = list(/datum/skill/combat/axes = SKILL_LEVEL_EXPERT),
+			"beltl" = /obj/item/rogueweapon/stoneaxe/woodcut,
+		),
+		"Mace" = list(
+			"skills" = list(/datum/skill/combat/maces = SKILL_LEVEL_EXPERT),
+			"beltl" = /obj/item/rogueweapon/mace,
+		),
+	)
+
+/datum/class_choice/berserker_helmet
+	name = "Helmet"
+	options = list(
+		"Berserker's Volfskulle Bascinet" = list("head" = /obj/item/clothing/head/roguetown/helmet/heavy/volfplate/berserker), //Pseudoantagonistic-exclusive. Light AC with an on-wear trait for HELMBITING.
+		"Steel Kettle + Wildguard" = list(
+			"head" = /obj/item/clothing/head/roguetown/helmet/kettle,
+			"mask" = /obj/item/clothing/mask/rogue/wildguard,
+		),
+	)

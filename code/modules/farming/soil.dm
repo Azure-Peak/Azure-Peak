@@ -55,6 +55,8 @@ GLOBAL_LIST_EMPTY(soil_list)
 	var/fertilized_time = 0
 	///Cached var to determine whether we need to call an icon update or not.
 	var/needs_icon_update = FALSE
+	/// Bandaid. Has an herb seed been used on it?
+	var/herb_planted = FALSE
 	//List of tools/weapons that can instantly harvest the produce
 	var/list/instant_harvest_tools = list(
 		/obj/item/rogueweapon/sickle,
@@ -126,6 +128,10 @@ GLOBAL_LIST_EMPTY(soil_list)
 		var/obj/item/seeds/seeds = attacking_item
 		seeds.try_plant_seed(user, src)
 		return TRUE
+	else if(istype(attacking_item, /obj/item/herbseed))
+		var/obj/item/herbseed/herbs = attacking_item
+		herbs.try_plant_seed(user, src)
+		return TRUE
 	return FALSE
 
 /obj/structure/soil/proc/try_handle_uprooting(obj/item/attacking_item, mob/user, params)
@@ -189,7 +195,7 @@ GLOBAL_LIST_EMPTY(soil_list)
 	var/fertilize_amount = 0
 	if(is_ash_item(attacking_item))
 		fertilize_amount = 80
-	else if (istype(attacking_item, /obj/item/natural/poo))
+	else if (is_poo_item(attacking_item))
 		fertilize_amount = 150
 	else if (istype(attacking_item, /obj/item/compost))
 		fertilize_amount = 150
@@ -681,7 +687,7 @@ GLOBAL_LIST_EMPTY(soil_list)
 
 /obj/structure/soil/proc/process_soil(dt)
 	// If plant exists and is not dead, nutriment or water is not zero, reset the decay timer
-	if(nutrition > 0 || water > 0 || (plant != null && plant_health > 0))
+	if(nutrition > 0 || water > 0 || (plant != null && plant_health > 0) || herb_planted)
 		soil_decay_time = SOIL_DECAY_TIME
 	else
 		// Otherwise, "decay" the soil

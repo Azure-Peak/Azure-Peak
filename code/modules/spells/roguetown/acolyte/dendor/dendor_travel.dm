@@ -23,6 +23,7 @@
 /obj/effect/proc_holder/spell/invoked/root_affinity
 	name = "Root Affinity"
 	desc = "Temporarily grant yourself or an ally communion with the heartroot trees commonly found in the bog, allowing them travel between them."
+	mechanics_desc = "Grants Bog Communion for 2 minutes, allowing root-walking through heartroot paths. It can target any living mob except an Ancient Hag and has no Holy-skill scaling."
 	invocations = list("The roots shall part to grant passage!")
 	recharge_time = 15 MINUTES
 	chargetime = 0.5 SECONDS

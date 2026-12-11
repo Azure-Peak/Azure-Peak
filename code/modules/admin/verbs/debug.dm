@@ -218,6 +218,8 @@ But you can call procs that are of type /mob/living/carbon/human/proc/ for that 
 
 	var/mob/living/carbon/human/H
 	if(isobserver(M))
+		message_admins(span_danger("[key_name_admin(usr)] turned the observer [key_name_admin(M)] into a new human via the Loadout Manager."))
+		log_admin("[key_name(usr)] turned the observer [key_name(M)] into a new human via the Loadout Manager.")
 		H = M.change_mob_type(/mob/living/carbon/human, null, null, TRUE)
 		// Ensure the new human inherits the ckey from the observer
 		if(!H.ckey && M.ckey)
@@ -632,7 +634,7 @@ GLOBAL_LIST_EMPTY(loadout_selected_advclasses)
 
 /client/proc/robust_dress_shop()
 
-	var/list/baseoutfits = list("Naked","Custom", "As Roguetown Job...", "Search Jobs...")
+	var/list/baseoutfits = list("Naked","Custom")
 	var/list/outfits = list()
 	var/list/paths = subtypesof(/datum/outfit) - typesof(/datum/outfit/job)	- typesof(/datum/outfit/job/roguetown)
 
@@ -657,45 +659,6 @@ GLOBAL_LIST_EMPTY(loadout_selected_advclasses)
 		if(isnull(dresscode))
 			return
 
-	if (dresscode == "Search Jobs...")
-		var/search_term = input(usr, "Search for a job (enter keywords):", "Job Search") as text|null
-		if(!search_term)
-			return
-
-		var/list/roguejob_paths = subtypesof(/datum/outfit/job/roguetown)
-		var/list/matching_jobs = list()
-
-		for(var/path in roguejob_paths)
-			var/datum/outfit/O = path
-			var/path_string = "[path]"
-			if(findtext(LOWER_TEXT(path_string), LOWER_TEXT(search_term)))
-				if(initial(O.can_be_admin_equipped))
-					matching_jobs["[path]"] = path
-
-		if(!matching_jobs.len)
-			to_chat(usr, span_warning("No jobs found matching '[search_term]'."))
-			return
-
-		dresscode = input(usr, "Select job (found [matching_jobs.len] matches)", "Job Search Results") as null|anything in sortList(matching_jobs)
-		dresscode = matching_jobs[dresscode]
-		if(isnull(dresscode))
-			return
-
-	if (dresscode == "As Roguetown Job...")
-		var/list/roguejob_paths = subtypesof(/datum/outfit/job/roguetown)
-		var/list/roguejob_outfits = list()
-		for(var/path in roguejob_paths)
-			var/datum/outfit/O = path
-			//roguetown coders are morons and didn't give ANY outfits proper fucking names
-			if(initial(O.can_be_admin_equipped))
-				roguejob_outfits["[path]"] = path
-
-		dresscode = input(usr, "Select job equipment", "Robust quick dress shop") as null|anything in sortList(roguejob_outfits)
-		dresscode = roguejob_outfits[dresscode]
-		if(isnull(dresscode))
-			return
-
-
 	return dresscode
 
 // Apply full job loadout including stats, skills, traits, and spells
@@ -712,6 +675,7 @@ GLOBAL_LIST_EMPTY(loadout_selected_advclasses)
 	var/datum/outfit/outfit_path = null
 	var/datum/outfit/actual_outfit = null
 	var/advclass_path = GLOB.loadout_selected_advclasses[REF(H)]
+	var/datum/advclass/outfit_advclass = null
 
 	if(is_migrant)
 		// Get outfit from migrant role - check if it uses advclass_cat_rolls or direct outfit
@@ -726,6 +690,7 @@ GLOBAL_LIST_EMPTY(loadout_selected_advclasses)
 			var/datum/advclass/advclass_datum = new advclass_path()
 			if(advclass_datum.outfit)
 				actual_outfit = advclass_datum.outfit
+				outfit_advclass = advclass_datum
 		else if(MR.advclass_cat_rolls)
 			to_chat(usr, span_warning("No advclass selected for this migrant role. Use the Advclass button to select one."))
 		qdel(MR)
@@ -742,10 +707,13 @@ GLOBAL_LIST_EMPTY(loadout_selected_advclasses)
 			advclass_datum = new advclass_path()
 			if(advclass_datum.outfit)
 				actual_outfit = advclass_datum.outfit
+				outfit_advclass = advclass_datum
 
 	// Equip the outfit if available - equipOutfit handles pre_equip and post_equip internally
 	if(actual_outfit)
-		H.equipOutfit(actual_outfit)
+		var/datum/outfit/outfit_instance = new actual_outfit()
+		outfit_instance.advclass = outfit_advclass
+		H.equipOutfit(outfit_instance)
 	else
 		to_chat(usr, span_warning("No outfit available for this [is_migrant ? "migrant role" : "job"]."))
 
@@ -887,6 +855,7 @@ GLOBAL_LIST_EMPTY(loadout_selected_advclasses)
 	var/datum/outfit/outfit_path = null
 	var/datum/outfit/actual_outfit = null
 	var/advclass_path = GLOB.loadout_selected_advclasses[REF(H)]
+	var/datum/advclass/outfit_advclass = null
 
 	if(is_migrant)
 		// Get outfit from migrant role - check if it uses advclass_cat_rolls or direct outfit
@@ -901,6 +870,7 @@ GLOBAL_LIST_EMPTY(loadout_selected_advclasses)
 			var/datum/advclass/advclass_datum = new advclass_path()
 			if(advclass_datum.outfit)
 				actual_outfit = advclass_datum.outfit
+				outfit_advclass = advclass_datum
 		else if(MR.advclass_cat_rolls)
 			to_chat(usr, span_warning("No advclass selected for this migrant role. Use the Advclass button to select one."))
 		qdel(MR)
@@ -916,6 +886,7 @@ GLOBAL_LIST_EMPTY(loadout_selected_advclasses)
 			var/datum/advclass/advclass_datum = new advclass_path()
 			if(advclass_datum.outfit)
 				actual_outfit = advclass_datum.outfit
+				outfit_advclass = advclass_datum
 
 	// Clear existing equipment and spells if requested
 	if(delete_existing)
@@ -934,7 +905,9 @@ GLOBAL_LIST_EMPTY(loadout_selected_advclasses)
 	// Equip the outfit if available - equipOutfit handles pre_equip and post_equip internally
 	// Note: pre_equip hooks may grant spells as part of the equipment process
 	if(actual_outfit)
-		H.equipOutfit(actual_outfit)
+		var/datum/outfit/outfit_instance = new actual_outfit()
+		outfit_instance.advclass = outfit_advclass
+		H.equipOutfit(outfit_instance)
 		H.regenerate_icons()
 
 	// For migrant roles, spells are already applied via the outfit

@@ -431,13 +431,23 @@
 				else //Otherwise, just show the total volume
 					var/total_volume = 0
 					var/reagent_color
+					var/list/unknown = list()
+					var/list/known_lines = list()
 					for(var/datum/reagent/R in reagents.reagent_list)
+						if(R.plainly_recognised)
+							known_lines += reagents.examine_line(R)
+							continue
+						unknown += R
 						total_volume += R.volume
-					reagent_color = mix_color_from_reagents(reagents.reagent_list)
-					if(total_volume < 1)
-						. += "It contains less than 1 [UNIT_FORM_STRING(1)] of <font color=[reagent_color]>something.</font>"
-					else
-						. += "It contains [round(total_volume)] [UNIT_FORM_STRING(round(total_volume))] of <font color=[reagent_color]>something.</font>"
+					if(length(known_lines))
+						. += "It contains:"
+						. += known_lines
+					if(length(unknown))
+						reagent_color = mix_color_from_reagents(unknown)
+						if(total_volume < 1)
+							. += "It contains less than 1 [UNIT_FORM_STRING(1)] of <font color=[reagent_color]>something.</font>"
+						else
+							. += "It contains [round(total_volume)] [UNIT_FORM_STRING(round(total_volume))] of <font color=[reagent_color]>something.</font>"
 			else
 				. += "Nothing."
 		else if(reagents.flags & AMOUNT_VISIBLE)
@@ -964,6 +974,8 @@
 			log_whisper(log_text)
 		if(LOG_EMOTE)
 			log_emote(log_text)
+		if(LOG_SUBTLE)
+			log_subtle(log_text)
 		if(LOG_DSAY)
 			log_dsay(log_text)
 		if(LOG_PDA)
@@ -987,7 +999,7 @@
 		if(LOG_OWNERSHIP)
 			log_game(log_text)
 		if(LOG_CRAFT)
-			log_game(log_text)
+			log_craft(log_text)
 		if(LOG_GAME)
 			log_game(log_text)
 		if(LOG_MECHA)

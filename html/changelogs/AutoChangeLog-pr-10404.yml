@@ -1,0 +1,4 @@
+author: "Quinalion"
+delete-after: True
+changes:
+  - bugfix: "Fixed an incorrect slot selection in the Noccian Acolyte's loadout."

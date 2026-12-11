@@ -293,13 +293,14 @@
 
 /obj/structure/table/wood
 	name = "wooden table"
+	jump_landing_sound = 'sound/foley/jumpland/woodland.wav'
 	icon = 'icons/roguetown/misc/tables.dmi'
 	icon_state = "tablewood"
 	resistance_flags = FLAMMABLE
 	max_integrity = 70
 	smooth = 0
 	climb_offset = 10
-	buildstack = /obj/item/grown/log/tree/small
+	buildstack = /obj/item/natural/wood/plank
 
 /obj/structure/table/wood/crafted/Initialize(mapload)
 	. = ..()
@@ -467,7 +468,7 @@
 	resistance_flags = FLAMMABLE
 	max_integrity = 40
 	smooth = 0
-	debris = list(/obj/item/grown/log/tree/small = 2)
+	debris = list(/obj/item/natural/wood/plank = 2)
 	climb_offset = 10
 
 /obj/structure/table/finer
@@ -484,7 +485,7 @@
 	resistance_flags = FLAMMABLE
 	max_integrity = 40 //making this weak, its fragile
 	smooth = 0
-	debris = list(/obj/item/grown/log/tree/small, /obj/item/roguegear)
+	debris = list(/obj/item/natural/wood/plank, /obj/item/roguegear)
 	climb_offset = 10
 	stakeable = FALSE
 
@@ -508,7 +509,8 @@
 		/obj/structure/table/wood/fancy/purple,
 		/obj/structure/table/wood/fancy/red,
 		/obj/structure/table/wood/fancy/royalblack,
-		/obj/structure/table/wood/fancy/royalblue)
+		/obj/structure/table/wood/fancy/royalblue,
+		/obj/structure/table/wood/fancy/navy)
 	var/smooth_icon = 'icons/obj/smooth_structures/fancy_table.dmi' // see Initialize()
 
 /obj/structure/table/wood/fancy/Initialize(mapload)
@@ -576,7 +578,7 @@
 	resistance_flags = FLAMMABLE
 	max_integrity = 50
 	smooth = 0
-	debris = list(/obj/item/grown/log/tree/small = 1)
+	debris = list(/obj/item/natural/wood/plank = 1)
 	climbable = TRUE
 	climb_offset = 10
 	stakeable = FALSE
@@ -681,7 +683,7 @@
 	// These aren't dense, so they shouldn't have an offset!
 	climb_offset = 0
 	pixel_y = 32
-	
+
 /obj/structure/rack/rogue/shelf/wall
 	icon = 'icons/roguetown/misc/structure.dmi'
 	icon_state = "shelf"
@@ -691,7 +693,7 @@
 	// These aren't dense, so they shouldn't have an offset!
 	climb_offset = 0
 	pixel_y = 32
-	
+
 /obj/structure/rack/rogue/shelf/wall/OnCrafted(dirin)
 	pixel_x = 0
 	pixel_y = 0
@@ -780,3 +782,36 @@
 	else
 		patient = null
 		return FALSE
+
+/obj/structure/table/wood/smooth
+	icon = 'icons/obj/smooth_structures/tablewood_smooth.dmi'
+	icon_state = "tablewood_smooth"
+	smooth = SMOOTH_TRUE
+	canSmoothWith = list(/obj/structure/table/wood/smooth)
+
+/obj/structure/table/wood/cloth
+	name = "cloth-draped wooden table"
+	desc = "A sturdy wooden table covered with a linen cloth."
+	icon_state = "tablewood_brown"
+
+/obj/structure/table/wood/cloth/beige
+	icon_state = "tablewood_beige"
+
+/obj/structure/table/wood/cloth/red
+	icon_state = "tablewood_red"
+
+/obj/structure/table/wood/cloth/blue
+	icon_state = "tablewood_blue"
+
+/obj/structure/table/wood/cloth/green
+	icon_state = "tablewood_green"
+
+/obj/structure/table/wood/cloth/purple
+	icon_state = "tablewood_purple"
+
+/obj/structure/table/wood/round
+	icon_state = "tablewood_round"
+
+/obj/structure/table/wood/fancy/navy
+	icon_state = "fancy_table_navy"
+	smooth_icon = 'icons/obj/smooth_structures/fancy_table_navy.dmi'

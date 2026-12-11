@@ -104,6 +104,7 @@
 
 /datum/action/cooldown/spell/arcyne_forge/miracle
 	name = "Divine Forge"
+	mechanics_desc = "Choose from the forge's 20 fixed tools and weapons. The created item has half its normal maximum durability, cannot be smelted or salvaged, and replaces any prior conjured item from this spell. The miracle variant has no Arcane- or Holy-skill scaling; its 2-second charge and other costs are listed in the stats."
 	background_icon = 'icons/mob/actions/malummiracles.dmi'
 	button_icon = 'icons/mob/actions/malummiracles.dmi'
 	button_icon_state = "forge"

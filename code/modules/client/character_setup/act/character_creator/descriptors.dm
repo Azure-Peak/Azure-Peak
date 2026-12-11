@@ -393,7 +393,7 @@
 			to_chat(user, span_notice("If the song doesn't play properly, ensure that it's a direct link that opens properly in a browser."))
 			to_chat(user, "<font color='#d6d6d6'>Leave blank to clear your current song.</font>")
 			to_chat(user, span_danger("Abuse of this will get you banned."))
-			var/new_extra_link = tgui_input_text(user, "Input the accessory link (https, hosts: discord, catbox):", "Song URL", ooc_extra, max_length = MAX_MESSAGE_LEN, encode = FALSE)
+			var/new_extra_link = tgui_input_text(user, "Input the accessory link (https, hosts: catbox, file garden):", "Song URL", ooc_extra, max_length = MAX_MESSAGE_LEN, encode = FALSE)
 			if(new_extra_link == null)
 				return CHARACTER_ACT_DATA_UPDATE
 			if(new_extra_link == "")
@@ -463,13 +463,13 @@
 			to_chat(user, span_notice("You can only have a maximum of [span_bold("THREE IMAGES")] in your gallery at a time."))
 
 	// Get input
-	var/new_galleryimg = tgui_input_text(user, "Input the image link (https, hosts: gyazo, discord, lensdump, imgbox, catbox, file garden) (empty clears):", "[gallery_name] Image", default, max_length = MAX_MESSAGE_LEN, encode = FALSE)
+	var/new_galleryimg = tgui_input_text(user, "Input the image link (https, hosts: gyazo, lensdump, imgbox, catbox, file garden) (empty clears):", "[gallery_name] Image", default, max_length = MAX_MESSAGE_LEN, encode = FALSE)
 
 	if(new_galleryimg == null || new_galleryimg == "")
 		return new_galleryimg
 
 	if(!valid_headshot_link(user, new_galleryimg, FALSE, valid_extensions))
-		to_chat(user, span_notice("Invalid image link. Make sure it's a direct link from a valid host (gyazo, discord, lensdump, imgbox, catbox, file garden)."))
+		to_chat(user, span_notice("Invalid image link. Make sure it's a direct link from a valid host (gyazo, lensdump, imgbox, catbox, file garden)."))
 		return null
 
 	return new_galleryimg

@@ -41,10 +41,7 @@
 /mob/living/toggle_rogmove_intent()
 	. = ..()
 	update_move_intent_slowdown()
-/*
-/mob/living/update_sneak_invis()
-	if(m_intent = MOVE_INTENT_SNEAK)
-*/
+
 /mob/living/def_intent_change()
 	. = ..()
 	update_move_intent_slowdown()

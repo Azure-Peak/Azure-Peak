@@ -27,6 +27,10 @@
 		/datum/advclass/jester
 	)
 
+/datum/job/roguetown/jester/get_preview_data()
+	. = ..()
+	.["obscured"] = "Come one, come all, where Psydon Lies!\nLet Xylix roll the dice,\nunto our untimely demise!\nAhahaha!"
+
 /datum/advclass/jester
 	name = "Jester"
 	tutorial = "The Grenzelhofts were known for their Jesters, wisemen with a tongue just as sharp as their wit. \

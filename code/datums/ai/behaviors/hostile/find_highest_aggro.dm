@@ -44,18 +44,25 @@
 				controller.clear_blackboard_key(BB_HIGHEST_THREAT_MOB)
 				current_target = null
 
-			if(current_target && get_dist(living_mob, living_target) > maintain_range)
-				// Hot-pursuit grace: if we were recently shot by this exact mob, keep them as
-				// our threat regardless of melee-leash distance so we chase the sniper.
-				var/last_hit = controller.blackboard["bb_last_ranged_hit_time"] || 0
-				var/mob/last_shooter = controller.blackboard["bb_last_ranged_attacker"]
-				var/in_grace = (last_shooter == current_target) && (world.time - last_hit < 15 SECONDS)
-				if(!in_grace)
-					controller.clear_blackboard_key(BB_HIGHEST_THREAT_MOB)
-					current_target = null
+			// Hot-pursuit grace: if we were recently shot by this exact mob, keep them as
+			// our threat regardless of melee-leash distance so we chase the sniper.
+			if(current_target && get_dist(living_mob, living_target) > maintain_range && !controller.in_hot_pursuit(current_target))
+				controller.clear_blackboard_key(BB_HIGHEST_THREAT_MOB)
+				current_target = null
+
+	if(current_target && !controller.track_target_sight(current_target))
+		if(!controller.target_sight_lapsed(current_target) || controller.in_hot_pursuit(current_target))
+			controller.search_for_target(current_target)
+			return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_FAILED
+		AI_THINK(living_mob, "SIGHT: lost track of [current_target]")
+		controller.forget_target(current_target)
+		current_target = null
 
 	if(current_target)
+		controller.clear_blackboard_key(BB_TARGET_SEARCH_TURF)
 		if(current_target == controller.blackboard[target_key])
+			if(target_running_away(living_mob, current_target))
+				SEND_SIGNAL(living_mob, COMSIG_LIVING_NPC_BARK, NPC_BARK_TARGET_FLED, current_target)
 			return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_FAILED
 		AI_THINK(living_mob, "SCAN: locking [current_target]")
 		AI_WORLD_THINK(living_mob, "LOCKED target [current_target]")
@@ -70,6 +77,7 @@
 		return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_SUCCEEDED
 
 	controller.clear_blackboard_key(target_key)
+	controller.clear_blackboard_key(BB_TARGET_SEARCH_TURF)
 
 	if(living_mob.pet_passive)
 		return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_FAILED
@@ -138,6 +146,7 @@
 	else if(chosen_target && !QDELETED(chosen_target))
 		controller.set_blackboard_key(BB_HIGHEST_THREAT_MOB, chosen_target)
 		controller.set_blackboard_key(target_key, chosen_target)
+		controller.remember_target_at(chosen_target)
 		var/atom/potential_hiding_location = find_hiding_location(living_mob, chosen_target)
 		if(potential_hiding_location)
 			controller.set_blackboard_key(hiding_location_key, potential_hiding_location)
@@ -166,6 +175,13 @@
 /datum/ai_behavior/find_aggro_targets/proc/failed_to_find_anyone(datum/ai_controller/controller, target_key, targeting_strategy_key, hiding_location_key)
 	return
 
+/datum/ai_behavior/find_aggro_targets/proc/target_running_away(mob/living/chaser, mob/living/target)
+	if(!isliving(target) || get_dist(chaser, target) < NPC_BARK_FLEE_DISTANCE)
+		return FALSE
+	if(HAS_TRAIT(target, TRAIT_RUN_FOR_IT))
+		return TRUE
+	return target.m_intent == MOVE_INTENT_RUN && (target.dir & get_dir(chaser, target))
+
 /datum/ai_behavior/find_aggro_targets/proc/find_hiding_location(mob/living/source, mob/living/target)
 	if(!target)
 		return null
@@ -182,12 +198,6 @@
 		controller.CancelActions()
 		controller.modify_cooldown(src, world.time + get_cooldown(controller))
 
-/datum/ai_behavior/find_aggro_targets/bum/finish_action(datum/ai_controller/controller, succeeded, ...)
-	. = ..()
-	if(succeeded)
-		var/mob/living/pawn = controller.pawn
-		pawn.say(pick(GLOB.bum_aggro))
-
 /datum/ai_behavior/find_aggro_targets/species_hostile/finish_action(datum/ai_controller/controller, succeeded, ...)
 	. = ..()
 	if(succeeded)
@@ -195,9 +205,3 @@
 		pawn.emote("rage")
 		// TODO: Port species_hostile aggro lines for corrupted/feral human NPCs
 		// pawn.say(pick(GLOB.species_hostile))
-
-/datum/ai_behavior/find_aggro_targets/species_hostile/failed_to_find_anyone(datum/ai_controller/controller, target_key, targeting_strategy_key, hiding_location_key)
-	. = ..()
-	var/mob/living/pawn = controller.pawn
-	if(pawn)
-		pawn.cmode = FALSE

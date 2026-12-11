@@ -32,6 +32,7 @@
 	var/desummon_timer = 8 SECONDS
 
 /mob/living/simple_animal/hostile/rogue/dreamfiend/major
+	mob_size = MOB_SIZE_LARGE
 	threat_point = THREAT_ELITE
 	icon = 'icons/mob/abyssal_medium.dmi'
 	name = "major dream fiend"
@@ -50,6 +51,7 @@
 	attack_sound = list('sound/mobs/abyssal/abyssal_attack.ogg','sound/mobs/abyssal/abyssal_attack2.ogg')
 
 /mob/living/simple_animal/hostile/rogue/dreamfiend/ancient
+	mob_size = MOB_SIZE_LARGE
 	threat_point = THREAT_APEX
 	icon = 'icons/mob/abyssal_large.dmi'
 	name = "ancient dream fiend"
@@ -151,7 +153,7 @@
 	return FALSE
 
 /mob/living/simple_animal/hostile/rogue/dreamfiend/proc/return_to_abyssor()
-	src.visible_message(span_notice("The [src] starts to fade out of reality!"))
+	src.visible_message(span_notice("\The [src] starts to fade out of reality!"))
 	if(do_after(src, desummon_timer, FALSE, target = src))
 		qdel(src)
 
@@ -172,7 +174,7 @@
 		F.ai_controller.set_blackboard_key(BB_BASIC_MOB_CURRENT_TARGET, main_target)
 		F.ai_controller.set_blackboard_key(BB_MAIN_TARGET, main_target)
 	if(main_target)
-		src.visible_message(span_notice("some dreamfiends split forth front the body of the [src] following after [main_target]... countless teeth bared with hostility!"))
+		src.visible_message(span_notice("Some dreamfiends split forth front the body of \the [src] following after [main_target]... countless teeth bared with hostility!"))
 	qdel(src)
 
 /mob/living/simple_animal/hostile/rogue/dreamfiend/ancient/death()
@@ -181,8 +183,17 @@
 			new /obj/item/rogueweapon/greataxe/dreamscape/active(loc)
 		else
 			new /obj/effect/spawner/lootdrop/roguetown/abyssor(loc)
+	qdel(src)
+
+/mob/living/simple_animal/hostile/rogue/dreamfiend/ancient/summoned/death() // don't use these to farm dreamweapons, please
 	new /obj/effect/decal/cleanable/dreamfiend_ichor/huge(loc)
 	qdel(src)
+
+/mob/living/simple_animal/hostile/rogue/dreamfiend/ancient/summoned/return_to_abyssor() // we don't want these to vanish if their target goes down, as that makes them unusable in PVE
+	pass()
+
+/mob/living/simple_animal/hostile/rogue/dreamfiend/major/summoned/return_to_abyssor() // ditto
+	pass()
 
 /obj/effect/decal/cleanable/dreamfiend_ichor
 	name = "vile ichor"
@@ -210,6 +221,7 @@
 	blade_class = BCLASS_CHOP
 	hitsound = list('sound/mobs/abyssal/abyssal_attack.ogg','sound/mobs/abyssal/abyssal_attack2.ogg')
 	penfactor = PEN_MEDIUM
+	item_d_type = "slash"
 
 // EVENT mobs and mappable mobs. (USE SPARINGLY)
 /mob/living/simple_animal/hostile/rogue/dreamfiend/unbound
