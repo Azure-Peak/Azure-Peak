@@ -49,11 +49,15 @@
 	var/food_type = /obj/item/reagent_containers/food/snacks/organ
 	/// Whether this organ has ever been inside a mob
 	var/had_owner = FALSE
+	var/from_player = FALSE
 
 	embedding = list("embed_chance" = 0) // ...they're not sharp
 
 	grid_width = 32
 	grid_height = 32
+
+/obj/item/organ/refused_as_feed()
+	return from_player
 
 /obj/item/organ/proc/Insert(mob/living/carbon/M, special = 0, drop_if_replaced = TRUE)
 	if(!iscarbon(M) || owner == M)
@@ -91,6 +95,8 @@
 	SEND_SIGNAL(owner, COMSIG_MOB_ORGAN_REMOVED, src, special, drop_if_replaced)
 	owner = null
 	if(M)
+		if(M.mind || M.last_mind || M.ckey)
+			from_player = TRUE
 		if (visible_organ)
 			M.visible_organs -= src
 

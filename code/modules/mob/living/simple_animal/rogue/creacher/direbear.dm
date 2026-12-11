@@ -40,9 +40,7 @@
 	melee_damage_lower = 50		// Ey, bo-bo!
 	melee_damage_upper = 60		// We're gonna take his pick-in-ick basket!
 	environment_smash = ENVIRONMENT_SMASH_STRUCTURES // silly furniture won't stop our boy
-	milkies = FALSE
 	footstep_type = FOOTSTEP_MOB_BAREFOOT
-	pooptype = null
 	health = BEAR_HEALTH	//volf is 120, saigabuck is 400
 	maxHealth = BEAR_HEALTH
 	food_type = list(/obj/item/reagent_containers/food/snacks,

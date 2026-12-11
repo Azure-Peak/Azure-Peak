@@ -1881,3 +1881,23 @@
 	)
 	result_item = null
 	custom_name = TRUE
+
+// Grasshand
+/obj/item/enchantingkit/weapon/grasshand_gobstaff
+	name = "'Goblin Staff' morphing elixir"
+	desc = "A small container of special morphing dust, perfect to make a specific item. It can be used to alter the appearance of any Staffed Implement, or a Quarterstaff."
+	target_items = list(
+		/obj/item/rogueweapon/woodstaff/implement/grand,
+		/obj/item/rogueweapon/woodstaff/implement/greater,
+		/obj/item/rogueweapon/woodstaff/implement,
+		/obj/item/rogueweapon/woodstaff/quarterstaff
+	)
+	result_item = /obj/item/rogueweapon/example/goblinstaff
+
+// PurplePineapple
+/obj/item/enchantingkit/weapon/litepurple_longsword
+	name = "'swept-hilt longsword' morphin elixer"
+	desc = "A small container of special morphing dust, perfect to make a specific item. It can be used to alter the appearance of any Longsword."
+	target_items = list(/obj/item/rogueweapon/sword/long)
+	result_item = /obj/item/rogueweapon/sword/long/litepurple
+	custom_name = TRUE

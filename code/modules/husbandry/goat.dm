@@ -1,14 +1,9 @@
 /mob/living/simple_animal/hostile/retaliate/rogue/goat/Initialize(mapload)
 	. = ..()
-	GLOB.farm_animals++
 	if(tame)
 		tamed()
 	AddElement(/datum/element/ai_retaliate)
-	ai_controller.set_blackboard_key(BB_BASIC_FOODS, typecacheof(food_type))
-
-/mob/living/simple_animal/hostile/retaliate/rogue/goat/Destroy()
-	GLOB.farm_animals = max(GLOB.farm_animals - 1, 0)
-	return ..()
+	ai_controller.set_blackboard_key(BB_BASIC_FOODS, food_typecache)
 
 /mob/living/simple_animal/hostile/retaliate/rogue/goat/tamed()
 	..()
@@ -40,14 +35,14 @@
 
 /mob/living/simple_animal/hostile/retaliate/rogue/goat
 	icon = 'icons/roguetown/mob/monster/gote.dmi'
-	name = "goat"
-	desc = "Renowned for their mountaineering skills and their resilience, goats are said to have been one of the first animals \
-	domesticated by the children of Psydon and remain the key livestock to pastoralist communities across the known world."
+	name = "nanny goat"
+	desc = "Renowned for their mountaineering skills and their resilience. Goats are a type of grazing animal kept by communities around the world, particularly the Earii, who live in the Syons. They provide good insulating fur, a decent amount of meat, and are often sheared for a sustainable source of wool to make clothes with. The Syonic goat generally produces very little milk, to the point it is considered uneconomical."
 	icon_state = "goat"
 	icon_living = "goat"
 	icon_dead = "goat_dead"
 	icon_gib = "goat_gib"
 	gender = FEMALE
+	livestock_profile = /datum/livestock_profile/goat
 	blood_toll_bucket = STATS_KILLED_LIVESTOCK
 	mob_biotypes = MOB_ORGANIC|MOB_BEAST
 	emote_see = list("shakes her head.", "chews her cud.")
@@ -55,35 +50,17 @@
 	see_in_dark = 6
 	ride_move_delay = 8
 	animal_species = /mob/living/simple_animal/hostile/retaliate/rogue/goatmale
-	botched_butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 2,
-									/obj/item/reagent_containers/food/snacks/fat = 1,
-									/obj/item/alch/viscera = 1,
-									/obj/item/alch/sinew = 2)
-	butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 3,
-						/obj/item/reagent_containers/food/snacks/fat = 2,
-						/obj/item/natural/hide = 1,
-						/obj/item/natural/fur/goat = 1,
-						/obj/item/natural/bundle/bone/full = 1, /obj/item/alch/sinew = 4, /obj/item/alch/bone = 1, /obj/item/alch/viscera = 2)
-	perfect_butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 4,
-						/obj/item/reagent_containers/food/snacks/fat = 2,
-						/obj/item/natural/hide = 2,
-						/obj/item/natural/fur/goat = 1,
-						/obj/item/natural/bundle/bone/full = 1, /obj/item/alch/sinew = 4, /obj/item/alch/bone = 1, /obj/item/alch/viscera = 2)
+	botched_butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 1)
+	butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 1, /obj/item/natural/bone = 1, /obj/item/alch/bone = 1)
+	perfect_butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 1, /obj/item/natural/bone = 2, /obj/item/alch/bone = 1)
 	head_butcher = /obj/item/natural/head/goat
 	base_intents = list(/datum/intent/simple/headbutt)
 	health = 80
 	maxHealth = 80
-	food_type = list(
-		/obj/item/reagent_containers/food/snacks/grown/wheat,
-		/obj/item/reagent_containers/food/snacks/grown/oat,
-		/obj/item/reagent_containers/food/snacks/grown/apple,
-		/obj/item/reagent_containers/food/snacks/grown/berries/rogue,
-		)
+	diet = list(FEED_GRAIN, FEED_FRUIT, FEED_HAY)
 	tame_chance = 25
 	bonus_tame_chance = 15
 	footstep_type = FOOTSTEP_MOB_SHOE
-	pooptype = /obj/item/natural/poo/horse
-	milkies = TRUE
 	faction = list(FACTION_GOATS)
 	attack_verb_continuous = "headbutts"
 	attack_verb_simple = "headbutt"
@@ -92,7 +69,7 @@
 	STASPD = 10
 	STACON = 8
 	STASTR = 12
-	childtype = list(/mob/living/simple_animal/hostile/retaliate/rogue/goat/goatlet = 90, /mob/living/simple_animal/hostile/retaliate/rogue/goat/goatletboy = 10)
+	childtype = list(/mob/living/simple_animal/hostile/retaliate/rogue/goat/goatlet = 50, /mob/living/simple_animal/hostile/retaliate/rogue/goat/goatletboy = 50)
 	can_buckle = TRUE
 	buckle_lying = 0
 	can_saddle = TRUE
@@ -124,8 +101,12 @@
 
 
 /mob/living/simple_animal/hostile/retaliate/rogue/goat/goatlet
+	botched_butcher_results = null
+	butcher_results = list(/obj/item/natural/bone = 1)
+	perfect_butcher_results = null
+	head_butcher = null
 	icon = 'icons/roguetown/mob/monster/gote.dmi'
-	name = "goatlet"
+	name = "goat kid"
 	icon_state = "goatlet"
 	icon_living = "goatlet"
 	icon_dead = "goatlet_dead"
@@ -136,7 +117,6 @@
 	pass_flags = PASSTABLE | PASSMOB
 	mob_size = MOB_SIZE_SMALL
 	maxHealth = 20
-	milkies = FALSE
 	gender = FEMALE
 	melee_damage_lower = 1
 	melee_damage_upper = 6
@@ -191,33 +171,22 @@
 
 /mob/living/simple_animal/hostile/retaliate/rogue/goatmale
 	icon = 'icons/roguetown/mob/monster/gote.dmi'
-	name = "goat"
-	desc = "Renowned for their mountaineering skills and their resilience, goats are said to have been one of the first animals \
-	domesticated by the children of Psydon and remain the key livestock to pastoralist communities across the known world."
+	name = "billy goat"
+	desc = "Renowned for their mountaineering skills and their resilience. Goats are a type of grazing animal kept by communities around the world, particularly the Earii, who live in the Syons. They provide good insulating fur, a decent amount of meat, and are often sheared for a sustainable source of wool to make clothes with. The Syonic goat generally produces very little milk, to the point it is considered uneconomical."
 	icon_state = "goatmale"
 	icon_living = "goatmale"
 	icon_dead = "goatmale_dead"
 	icon_gib = "goatmale_gib"
 	gender = MALE
+	livestock_profile = /datum/livestock_profile/goat
 	emote_see = list("shakes his head.", "chews his cud.")
 	speak_chance = 1
 	see_in_dark = 6
 	ride_move_delay = 8
 	base_intents = list(/datum/intent/simple/headbutt)
-	botched_butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 2,
-									/obj/item/reagent_containers/food/snacks/fat = 1,
-									/obj/item/alch/viscera = 1,
-									/obj/item/alch/sinew = 2)
-	butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 3,
-						/obj/item/reagent_containers/food/snacks/fat = 2,
-						/obj/item/natural/hide = 1,
-						/obj/item/natural/fur/goat = 1,
-						/obj/item/natural/bundle/bone/full = 1, /obj/item/alch/sinew = 4, /obj/item/alch/bone = 1, /obj/item/alch/viscera = 2)
-	perfect_butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 4,
-						/obj/item/reagent_containers/food/snacks/fat = 2,
-						/obj/item/natural/hide = 2,
-						/obj/item/natural/fur/goat = 1,
-						/obj/item/natural/bundle/bone/full = 1, /obj/item/alch/sinew = 4, /obj/item/alch/bone = 1, /obj/item/alch/viscera = 2)
+	botched_butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 1)
+	butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 1, /obj/item/natural/bone = 1, /obj/item/alch/bone = 1)
+	perfect_butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 1, /obj/item/natural/bone = 2, /obj/item/alch/bone = 1)
 	head_butcher = /obj/item/natural/head/goat
 	faction = list(FACTION_GOATS)
 	mob_biotypes = MOB_ORGANIC|MOB_BEAST
@@ -228,15 +197,8 @@
 	melee_damage_lower = 25
 	melee_damage_upper = 50
 	environment_smash = ENVIRONMENT_SMASH_NONE
-	milkies = FALSE
-	food_type = list(
-		/obj/item/reagent_containers/food/snacks/grown/wheat,
-		/obj/item/reagent_containers/food/snacks/grown/oat,
-		/obj/item/reagent_containers/food/snacks/grown/apple,
-		/obj/item/reagent_containers/food/snacks/grown/berries/rogue,
-		)
+	diet = list(FEED_GRAIN, FEED_FRUIT, FEED_HAY)
 	footstep_type = FOOTSTEP_MOB_SHOE
-	pooptype = /obj/item/natural/poo/horse
 	STACON = 7
 	STASTR = 12
 	STASPD = 14
@@ -248,7 +210,7 @@
 	remains_type = /obj/effect/decal/remains/cow
 
 	//new ai, old ai off
-	ai_controller = /datum/ai_controller/generic
+	ai_controller = /datum/ai_controller/generic/retaliate
 	move_base_delay = MOVEMENT_DELAY_SLOW
 
 /mob/living/simple_animal/hostile/retaliate/rogue/goatmale/tame
@@ -276,15 +238,10 @@
 
 /mob/living/simple_animal/hostile/retaliate/rogue/goatmale/Initialize(mapload)
 	. = ..()
-	GLOB.farm_animals++
 	if(tame)
 		tamed()
 	AddElement(/datum/element/ai_retaliate)
-	ai_controller.set_blackboard_key(BB_BASIC_FOODS, typecacheof(food_type))
-
-/mob/living/simple_animal/hostile/retaliate/rogue/goatmale/Destroy()
-	..()
-	GLOB.farm_animals = max(GLOB.farm_animals - 1, 0)
+	ai_controller.set_blackboard_key(BB_BASIC_FOODS, food_typecache)
 
 /mob/living/simple_animal/hostile/retaliate/rogue/goatmale/get_sound(input)
 	switch(input)
@@ -307,7 +264,7 @@
 	var/obj/structure/vine/SV = locate(/obj/structure/vine) in loc
 	if(SV)
 		SV.eat(src)
-		food = max(food + 30, 100)
+		food = min(food + LIVESTOCK_FOOD_PER_MEAL, LIVESTOCK_FOOD_CAP)
 
 /mob/living/simple_animal/hostile/retaliate/rogue/goatmale/Life()
 	..()
@@ -361,8 +318,12 @@
 
 
 /mob/living/simple_animal/hostile/retaliate/rogue/goat/goatletboy
+	botched_butcher_results = null
+	butcher_results = list(/obj/item/natural/bone = 1)
+	perfect_butcher_results = null
+	head_butcher = null
 	icon = 'icons/roguetown/mob/monster/gote.dmi'
-	name = "goatlet"
+	name = "goat kid"
 	gender = MALE
 	icon_state = "goatletboy"
 	icon_living = "goatletboy"
@@ -374,7 +335,6 @@
 	maxHealth = 20
 	pass_flags = PASSTABLE | PASSMOB
 	mob_size = MOB_SIZE_SMALL
-	milkies = FALSE
 	melee_damage_lower = 1
 	melee_damage_upper = 6
 	STACON = 5

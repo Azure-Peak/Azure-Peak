@@ -471,14 +471,14 @@
 
 /obj/projectile/bullet/reusable/arrow/iron/paint/coat/on_hit(atom/target, blocked = 0, piercing_hit = FALSE)
 	var/mob/living/carbon/human/H = target
-	// If not primed, or if it didn't hit a living mob, or they have skin armor/ward already, act like a standard arrow
-	if(!primed || !ishuman(target) || H.skin_armor)
+	// If not primed, or if it didn't hit a living ally, or they have skin armor/ward already, act like a standard arrow
+	if(!primed || !ishuman(target) || H.skin_armor || !HAS_TRAIT(target, TRAIT_INK_AFFINITY))
 		return ..()
 
 	var/obj/item/clothing/suit/roguetown/armor/manual/arcyne_ward/bestowed/paint/ward = new /obj/item/clothing/suit/roguetown/armor/manual/arcyne_ward/bestowed/paint(H)
 	H.skin_armor = ward
 	ward.setup_ward(H)
-	ward.set_duration(15 SECONDS) // shouldn't be impossible to wait out but mostly you just want to whack them
+	ward.set_duration(30 SECONDS) // shouldn't be impossible to wait out but mostly you just want to whack them
 
 	H.visible_message(span_notice("[H] is coated in protective - but fragile - ink!"))
 

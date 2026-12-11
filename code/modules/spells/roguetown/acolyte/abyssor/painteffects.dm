@@ -6,8 +6,7 @@
 // 1.5/2/2.5/3/3.5/4
 #define INK_HEAL_BASE				1
 #define INK_HEAL_PER_STACK			0.5
-#define INK_SPIKE_MINDLESS_DAMAGE 60
-#define INK_SPIKE_CONSCIOUS_DAMAGE 30
+#define INK_SPIKE_DAMAGE 30
 #define INK_SPIKE_AFFINITY_DAMAGE 6
 
 /obj/effect/ink_trail
@@ -50,6 +49,8 @@
 
 	// We use a filter to make it cheaper for del() to clean these up!
 	start_filter_fade()
+	for(var/mob/living/L in loc) // we want this to apply if paint trails spawn on someone - so we do this check immediately
+		trigger_ink_effect(L)
 
 /obj/effect/ink_trail/proc/start_filter_fade(new_duration = duration)
 	if(src.filters && src.filters.len)
@@ -94,6 +95,9 @@
 	if(AM.throwing || !isliving(AM))
 		return
 	var/mob/living/L = AM
+	if(L.has_status_effect(/datum/status_effect/debuff/oneiric_mark) && !L.has_status_effect(/datum/status_effect/debuff/ink_spike))
+		L.apply_status_effect(/datum/status_effect/debuff/ink_spike)
+		return
 	// If configured, attempt to hit the pulled mob first
 	if(apply_to_pulled && isliving(L.pulling))
 		var/mob/living/pulled_mob = L.pulling
@@ -375,12 +379,22 @@
 	desc = "Pure abyssal ink is surging through my wounds. Taking damage will break down the concentration faster."
 	icon_state = "buff"
 
+/datum/status_effect/debuff/oneiric_mark
+	id = "oneiric_mark"
+	duration = 10 SECONDS // the spell itself is reasonably spammable, so we keep the debuff relatively short
+	alert_type = /atom/movable/screen/alert/status_effect/debuff/oneiric_mark
+
+/atom/movable/screen/alert/status_effect/debuff/oneiric_mark
+	name = "Oneiric Mark"
+	desc = "The abyssal paints mark me foe and grant me no quarter."
+	icon_state = "debuff"
+
 /datum/status_effect/debuff/ink_spike
 	id = "ink_spike"
 	// As long as you have the status, you can't be hit by the puddles again.
 	duration = 10 SECONDS
 	alert_type = /atom/movable/screen/alert/status_effect/debuff/ink_spike
-	var/ink_damage = INK_SPIKE_CONSCIOUS_DAMAGE
+	var/ink_damage = INK_SPIKE_DAMAGE
 
 /datum/status_effect/debuff/ink_spike/weak
 	ink_damage = INK_SPIKE_AFFINITY_DAMAGE
@@ -403,17 +417,14 @@
 
 	if(isanimal(target))
 		target.visible_message(span_purple("Erupting paint spikes tear violently through the [target]!"))
-		target.adjustBruteLoss(INK_SPIKE_MINDLESS_DAMAGE)
+		target.adjustBruteLoss(ink_damage)
 		return
 
-	var/damage_to_deal = ink_damage
 	if(ishuman(target))
 		var/mob/living/carbon/human/C = target
 		var/chosen_zone = pick(BODY_ZONE_CHEST, BODY_ZONE_L_LEG, BODY_ZONE_R_LEG)
 		chosen_zone = check_zone(chosen_zone)
 		var/obj/item/bodypart/hit_part = C.get_bodypart(chosen_zone)
-		if(!target.mind || !target.ckey)
-			damage_to_deal = INK_SPIKE_MINDLESS_DAMAGE
 
 		if(!hit_part)
 			hit_part = C.get_bodypart(BODY_ZONE_CHEST)
@@ -433,26 +444,25 @@
 			if(armor_tier > 0)
 				var/obj/item/clothing/armor_piece = C.get_best_worn_armor(chosen_zone, BCLASS_PICK)
 				if(armor_piece)
-					armor_piece.take_damage(damage_to_deal, BRUTE, bclass_to_use, 0)
+					armor_piece.take_damage(ink_damage, BRUTE, bclass_to_use, 0)
 
 			// If unarmored, stab whoever walked on us.
 			if(!armor_tier)
-				hit_part.receive_damage(brute = damage_to_deal)
+				hit_part.receive_damage(brute = ink_damage)
 				hit_part.bodypart_attacked_by(
 					bclass = bclass_to_use,
-					dam = damage_to_deal,
+					dam = ink_damage,
 					user = null,
 					zone_precise = chosen_zone,
 					silent = FALSE,
 					crit_message = TRUE
 				)
 		else
-			C.take_bodypart_damage(brute = damage_to_deal)
+			C.take_bodypart_damage(brute = ink_damage)
 	else
-		target.adjustBruteLoss(damage_to_deal)
+		target.adjustBruteLoss(ink_damage)
 
-#undef INK_SPIKE_MINDLESS_DAMAGE
-#undef INK_SPIKE_CONSCIOUS_DAMAGE
+#undef INK_SPIKE_DAMAGE
 #undef INK_SPIKE_AFFINITY_DAMAGE
 
 #undef COLOR_LUMINOUS_ABYSSAL_INK

@@ -228,3 +228,59 @@
 	seed_identity = "lentil seeds"
 	juice_results = list(/datum/reagent/consumable/oil/seed = 5)
 	plant_def_type = /datum/plant_def/bush/lentils
+
+/obj/item/seeds/hay
+	seed_identity = "hayseeds"
+	color = HAY_COLOR
+
+/obj/item/seeds/hay/get_mechanics_examine(mob/user)
+	. = ..()
+	. += span_info("Use it in hand to broadcast (scatter) it over open ground around you, planting grass in up to [HAY_SEED_SPROUTS] tiles around you where they will grow into tall grass after a while.")
+
+/obj/item/seeds/hay/attack_turf(turf/T, mob/living/user)
+	return FALSE
+
+/obj/item/seeds/hay/attack_self(mob/living/user)
+	if(!length(sowable_tiles(user)))
+		to_chat(user, span_warning("There's not enough open ground around me to sow."))
+		return
+	if(!do_after(user, get_farming_do_time(user, HAY_SEED_SOW_TIME), target = user))
+		return
+	var/sown = 0
+	for(var/turf/tile as anything in shuffle(sowable_tiles(user)))
+		if(sown >= HAY_SEED_SPROUTS)
+			break
+		new /obj/structure/flora/grass_stubble(tile)
+		sown++
+	if(!sown)
+		return
+	user.visible_message(span_notice("[user] scatters hayseed over the ground."), span_notice("I scatter hayseed over the ground."))
+	qdel(src)
+
+/obj/item/seeds/hay/proc/sowable_tiles(mob/living/user)
+	. = list()
+	for(var/turf/open/tile in range(HAY_SEED_SOW_RANGE, user))
+		if(can_sow_grass(tile))
+			. += tile
+
+/proc/can_sow_grass(turf/open/tile)
+	var/static/list/sowable_turfs = typecacheof(list(
+		/turf/open/floor/rogue/grass,
+		/turf/open/floor/rogue/grassred,
+		/turf/open/floor/rogue/grassyel,
+		/turf/open/floor/rogue/grasscold,
+		/turf/open/floor/rogue/dirt,
+	)) - typecacheof(/turf/open/floor/rogue/dirt/road)
+	if(!sowable_turfs[tile.type])
+		return FALSE
+	var/area/tile_area = get_area(tile)
+	if(!tile_area?.outdoors)
+		return FALSE
+	if(locate(/obj/structure/flora) in tile)
+		return FALSE
+	if(get_soil_on_turf(tile))
+		return FALSE
+	for(var/obj/thing in tile)
+		if(thing.density)
+			return FALSE
+	return TRUE
