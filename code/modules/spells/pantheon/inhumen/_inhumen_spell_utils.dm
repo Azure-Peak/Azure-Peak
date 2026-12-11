@@ -178,6 +178,7 @@
 
 /datum/action/cooldown/spell/zizo/rituos/proc/apply_progress_path(mob/living/carbon/human/user)
 	user.adjust_skillrank(/datum/skill/magic/arcane, 3, TRUE)
+	user.adjust_skillrank_up_to(/datum/skill/combat/battlemagic, SKILL_LEVEL_JOURNEYMAN, TRUE)
 
 	if(user.mind)
 		user.mind.setup_mage_aspects(list("mastery" = FALSE, "major" = 0, "minor" = 2, "utilities" = 9))
@@ -240,7 +241,8 @@
 	user.base_intents = list(INTENT_HELP, INTENT_DISARM, INTENT_GRAB, /datum/intent/unarmed/claw) //skeleton hands, buffs your punches into clawing at people.
 	user.update_a_intents()
 
-	user.adjust_skillrank(/datum/skill/magic/arcane, 3, TRUE)
+	user.adjust_skillrank(/datum/skill/magic/arcane, SKILL_LEVEL_JOURNEYMAN, TRUE)
+	user.adjust_skillrank_up_to(/datum/skill/combat/battlemagic, SKILL_LEVEL_JOURNEYMAN, TRUE)
 
 	if(user.mind)
 		user.mind.setup_mage_aspects(list("mastery" = FALSE, "major" = 0, "minor" = 2, "utilities" = 5))
