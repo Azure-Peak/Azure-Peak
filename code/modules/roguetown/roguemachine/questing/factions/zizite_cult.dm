@@ -10,11 +10,11 @@
 	cmode_music = 'sound/music/combat_heretic.ogg'
 	mob_types = list(
 		/mob/living/carbon/human/species/human/northern/heretical_fiend_no_gear/zizo_cultist = 60,
-		/mob/living/carbon/human/species/skeleton/unstrippable_npc/zizo = 30,
+		/mob/living/carbon/human/species/skeleton/npc/medium = 30,
 	)
 	lieutenant_mob_types = list(
 		/mob/living/carbon/human/species/human/northern/highwayman/spellblade/champion = 50,
-		/mob/living/carbon/human/species/skeleton/unstrippable_npc/zizo = 50,
+		/mob/living/carbon/human/species/skeleton/npc/hard = 50,
 	)
 	boss_mob_types = list(
 		/mob/living/carbon/human/species/human/northern/deranged_knight/zizo = 20,
