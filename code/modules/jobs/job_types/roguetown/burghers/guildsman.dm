@@ -128,6 +128,7 @@
 		/datum/skill/combat/maces = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/combat/wrestling = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/combat/unarmed = SKILL_LEVEL_APPRENTICE,
+		/datum/skill/combat/battlemagic = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/craft/crafting = SKILL_LEVEL_APPRENTICE, //reduced for tradeoff
 		/datum/skill/craft/carpentry = SKILL_LEVEL_JOURNEYMAN, //they are builders, but not as good as craftsmen
 		/datum/skill/craft/masonry = SKILL_LEVEL_APPRENTICE,

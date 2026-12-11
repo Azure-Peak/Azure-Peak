@@ -28,6 +28,7 @@
 		/datum/skill/misc/climbing	= SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/misc/reading		= SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/combat/knives	= SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/combat/battlemagic = SKILL_LEVEL_EXPERT,
 		/datum/skill/misc/swimming	= SKILL_LEVEL_APPRENTICE,
 		/datum/skill/craft/traps		= SKILL_LEVEL_APPRENTICE,
 	)
