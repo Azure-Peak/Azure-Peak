@@ -40,8 +40,12 @@
 		N.close_spawn_windows()
 	outlaw.set_cmode(FALSE)
 	outlaw.key = chosen.key
+	outlaw.stop_sound_channel(CHANNEL_LOBBYMUSIC)
 	if(outlaw.client && outlaw.ai_controller)
 		QDEL_NULL(outlaw.ai_controller)
+	if(quest.faction?.cmode_music)
+		outlaw.cmode_music = quest.faction.cmode_music
+	outlaw.set_cmode(TRUE)
 	if(lieutenant)
 		combatant_name = outlaw.real_name
 	else if(quest.blood_marques_played)

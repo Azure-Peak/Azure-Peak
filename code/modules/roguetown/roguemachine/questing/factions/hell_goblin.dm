@@ -6,6 +6,7 @@
 	faction_tag = FACTION_INFERNAL
 	can_blockade = FALSE
 	category = FACTION_CAT_GOBLINOID
+	cmode_music = 'sound/music/combat_shaman2.ogg'
 	mob_types = list(
 		/mob/living/carbon/human/species/goblin/npc/ambush/hell = 39,
 		/mob/living/carbon/human/species/goblin/npc/archer/hell = 9, // ~30% ranged/special mix

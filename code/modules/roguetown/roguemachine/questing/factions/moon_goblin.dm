@@ -6,6 +6,7 @@
 	faction_tag = FACTION_ORCS
 	can_blockade = FALSE
 	category = FACTION_CAT_GOBLINOID
+	cmode_music = 'sound/music/combat_shaman2.ogg'
 	mob_types = list(
 		/mob/living/carbon/human/species/goblin/npc/ambush/moon = 56,
 		/mob/living/carbon/human/species/goblin/npc/archer/moon = 12, // ~30% ranged/special mix

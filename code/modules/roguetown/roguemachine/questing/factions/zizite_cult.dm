@@ -7,6 +7,7 @@
 	category = FACTION_CAT_HUMANOID
 	progress_noun = "heretics"
 	patron_name = "the Archenemy"
+	cmode_music = 'sound/music/combat_heretic.ogg'
 	mob_types = list(
 		/mob/living/carbon/human/species/human/northern/heretical_fiend_no_gear/zizo_cultist = 60,
 		/mob/living/carbon/human/species/skeleton/unstrippable_npc/zizo = 30,

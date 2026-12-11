@@ -7,6 +7,7 @@
 	category = FACTION_CAT_HUMANOID
 	progress_noun = "heretics"
 	patron_name = "the Dark Star"
+	cmode_music = 'sound/music/cmode/antag/combat_darkstar.ogg'
 	mob_types = list(
 		/mob/living/carbon/human/species/orc/npc/footsoldier = 15,
 		/mob/living/carbon/human/species/orc/npc/berserker = 15,

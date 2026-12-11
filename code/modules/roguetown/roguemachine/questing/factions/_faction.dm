@@ -17,6 +17,7 @@ GLOBAL_LIST_EMPTY(quest_factions)
 	var/list/crime_weights
 	var/progress_noun = "malefactors"
 	var/patron_name
+	var/cmode_music = 'sound/music/cmode/antag/combat_thewall.ogg'
 	var/list/variant_chances
 	var/list/variant_factions
 	var/cached_average_tp
