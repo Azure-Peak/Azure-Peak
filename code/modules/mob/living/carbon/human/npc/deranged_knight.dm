@@ -115,12 +115,12 @@
 	faction = list(FACTION_DUNDEAD)
 
 /mob/living/carbon/human/species/human/northern/deranged_knight/zizo
-	npc_archetype = /datum/npc_archetype/deranged_knight/zizo/mixed
+	npc_archetype = /datum/npc_archetype/deranged_knight/zizo
 	preset_lines = "zizo"
 	boss_class = BOSS_CLASS_ZIZITE
 
 /mob/living/carbon/human/species/human/northern/deranged_knight/zizo_heavy
-	npc_archetype = /datum/npc_archetype/deranged_knight/zizo_heavy/mixed
+	npc_archetype = /datum/npc_archetype/deranged_knight/zizo_heavy
 	preset_lines = "zizo"
 	boss_class = BOSS_CLASS_ZIZITE
 
