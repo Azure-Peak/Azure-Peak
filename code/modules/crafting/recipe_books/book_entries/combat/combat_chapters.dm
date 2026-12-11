@@ -236,7 +236,7 @@
 		<h3>Ranged and Spells</h3>
 		<p>Ranged accuracy is simpler than melee. Your weapon skill determines your accuracy, at [ACC_RANGED_BASE] plus [ACC_RANGED_PER_SKILL] per level.</p>
 
-		<p>Spells use Arcyne Armament in place of weapon skill, at [ACC_SPELL_BASE] plus [ACC_SPELL_SKILL_STEP] per level, Perception contributes the same as it does in melee (+8, up to 15). As in melee, a shot or spell aims better at a target who is prone(+[ACC_PRONE_TARGET_BONUS]), Exposed or Vulnerable (+[ACC_OPENED_TARGET_BONUS]), or held in a grab (+[ACC_GRABBED_BONUS], or +[ACC_AGGRESSIVE_GRAB_BONUS] if aggressive).</p>
+		<p>Spells use Battle Magic in place of weapon skill, at [ACC_SPELL_BASE] plus [ACC_SPELL_SKILL_STEP] per level, Perception contributes the same as it does in melee (+8, up to 15). As in melee, a shot or spell aims better at a target who is prone(+[ACC_PRONE_TARGET_BONUS]), Exposed or Vulnerable (+[ACC_OPENED_TARGET_BONUS]), or held in a grab (+[ACC_GRABBED_BONUS], or +[ACC_AGGRESSIVE_GRAB_BONUS] if aggressive).</p>
 
 		<p>Some weapons are more accurate than usual and others are less accurate..</p>
 

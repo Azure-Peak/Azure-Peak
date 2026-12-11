@@ -260,7 +260,7 @@
 				/datum/skill/misc/reading = SKILL_LEVEL_EXPERT,
 				/datum/skill/craft/alchemy = SKILL_LEVEL_JOURNEYMAN,
 				/datum/skill/combat/staves = SKILL_LEVEL_JOURNEYMAN,
-				/datum/skill/combat/arcyne = SKILL_LEVEL_JOURNEYMAN,
+				/datum/skill/combat/battlemagic = SKILL_LEVEL_JOURNEYMAN,
 				/datum/skill/misc/sneaking = SKILL_LEVEL_NOVICE,
 				/datum/skill/misc/athletics = SKILL_LEVEL_NOVICE,
 			),

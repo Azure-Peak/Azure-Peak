@@ -45,7 +45,7 @@
 	charge_sound = 'sound/magic/charging.ogg'
 	cooldown_time = 2 MINUTES
 
-	associated_skill = /datum/skill/combat/arcyne
+	associated_skill = /datum/skill/combat/battlemagic
 	spell_tier = 3
 	spell_impact_intensity = SPELL_IMPACT_NONE
 	point_cost = 6
@@ -160,7 +160,7 @@
 	return
 
 /datum/action/cooldown/spell/conjure_summon/proc/get_summon_tier(mob/living/user)
-	var/lvl = user?.get_skill_level(/datum/skill/combat/arcyne)
+	var/lvl = user?.get_skill_level(/datum/skill/combat/battlemagic)
 	if(lvl >= SKILL_LEVEL_MASTER)
 		return 3
 	if(lvl >= SKILL_LEVEL_EXPERT)

@@ -1,7 +1,7 @@
 /datum/action/cooldown/spell/conjure_summon/primordial
 	name = "Conjure Primordial"
 	desc = "Conjure a Primordial to fight at your side. Toggle its element with Shift+G while the spell is selected: Flame, Water, or Air. \
-	It grows mightier with your skill at Arcyne Armament - upgrading at Expert, and further at Master.\
+	The primordial grows in power with your skill at Battle Magic - upgrading at Expert, and further at Master.\
 	You may summon three types of Primordial:\n\
 	- Flame - An elemental of moderate health and damage, able to breathe a searing blast of fire in front of them.\n\
 	- Water - A slow elemental with high health able to flood the ground and bog down enemies\n\

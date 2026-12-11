@@ -1,6 +1,6 @@
 /datum/action/cooldown/spell/bind_armament
 	name = "Bind Armament"
-	desc = "Bind a weapon, changing its skills to Arcyne Armament instead of its original skill. Once it is unbound, it returns to the original skill. Cast with an empty hand to release the bond. If another takes up the weapon, the bond snaps."
+	desc = "Bind a weapon, changing its skills to Battle Magic instead of its original skill. Once it is unbound, it returns to the original skill. Cast with an empty hand to release the bond. If another takes up the weapon, the bond snaps."
 	button_icon = 'icons/mob/actions/classuniquespells/spellblade.dmi'
 	button_icon_state = "bind_weapon"
 	spell_color = GLOW_COLOR_ARCANE
@@ -28,7 +28,7 @@
 	point_cost = 2
 	spell_requirements = SPELL_REQUIRES_NO_ANTIMAGIC | SPELL_REQUIRES_HUMAN
 
-	var/bind_skill = /datum/skill/combat/arcyne
+	var/bind_skill = /datum/skill/combat/battlemagic
 	var/obj/item/bound
 
 /datum/action/cooldown/spell/bind_armament/Destroy()

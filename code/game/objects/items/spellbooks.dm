@@ -26,7 +26,7 @@ Intended to be a reward or a goal for pure mage, allowing them to rebind their a
 	integrity_failure = 0.3
 	sewrepair = TRUE
 	anvilrepair = null
-	associated_skill = /datum/skill/combat/arcyne
+	associated_skill = /datum/skill/combat/battlemagic
 	is_implement = TRUE
 	possible_item_intents = list(/datum/intent/mace/strike/wood, /datum/intent/mace/smash/wood)
 	name = "\improper lesser tome of the arcyne"

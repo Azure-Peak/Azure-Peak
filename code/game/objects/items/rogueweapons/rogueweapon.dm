@@ -155,7 +155,7 @@
 	return ..()
 
 /obj/item/rogueweapon/twirl_skill_needed()
-	return twirly - ((associated_skill == /datum/skill/combat/arcyne) ? 1 : 0)
+	return twirly - ((associated_skill == /datum/skill/combat/battlemagic) ? 1 : 0)
 
 /obj/item/shaft
 	name = "debug shaft"

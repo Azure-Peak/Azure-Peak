@@ -343,7 +343,7 @@
 	name = "infernal blade"
 	desc = "A sinister blade of hellish origin, its wicked edge thirsts for blood. It was clearly crafted by no human hands, yet it is well-balanced."
 	icon_state = "blksword"
-	secondary_skills = list(/datum/skill/combat/arcyne = 1) // swords and arc armament at equal scaling
+	secondary_skills = list(/datum/skill/combat/battlemagic = 1) // swords and arc armament at equal scaling
 
 /datum/action/cooldown/spell/infernal_possession
 	name = "Infernal Possession"

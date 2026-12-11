@@ -123,7 +123,7 @@
 	options = list(
 		"Old Magick" = list(
 			"skills" = list(
-				/datum/skill/combat/arcyne = SKILL_LEVEL_JOURNEYMAN,
+				/datum/skill/combat/battlemagic = SKILL_LEVEL_JOURNEYMAN,
 				/datum/skill/combat/staves = SKILL_LEVEL_JOURNEYMAN,
 			),
 			"backpack_contents" = list(

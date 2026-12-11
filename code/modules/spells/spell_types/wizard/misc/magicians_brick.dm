@@ -69,7 +69,7 @@
 	obj_flags = null
 	w_class = WEIGHT_CLASS_TINY
 	possible_item_intents = list(/datum/intent/mace/strike) // Not giving it smash so it don't become competetive with conjure weapon (as a melee weapon)
-	associated_skill = /datum/skill/combat/arcyne // what could go wrong...
+	associated_skill = /datum/skill/combat/battlemagic // what could go wrong...
 	is_implement = TRUE
 	hitsound = list('sound/combat/hits/blunt/brick.ogg')
 	twirly = SKILL_LEVEL_JOURNEYMAN

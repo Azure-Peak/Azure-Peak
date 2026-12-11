@@ -3,7 +3,7 @@
 
 /datum/action/cooldown/spell/conjure_aegis
 	name = "Arcyne Aegis"
-	desc = "Project a shield of arcyne force into your offhand, or your main hand if the offhand is full. It scales to Arcyne Armament rather than Shields. It stays until dispelled, destroyed, or you are parted from it for too long. Cast again with a free hand to renew it."
+	desc = "Project a shield of arcyne force into your offhand, or your main hand if the offhand is full. It scales to Battle Magic rather than Shields. It stays until dispelled, destroyed, or you are parted from it for too long. Cast again with a free hand to renew it."
 	button_icon = 'icons/mob/actions/mage_conjure.dmi'
 	button_icon_state = "conjure_aegis"
 	sound = 'sound/magic/whiteflame.ogg'
@@ -122,7 +122,7 @@
 	sellprice = 0
 	static_price = TRUE
 	parrysound = list('sound/combat/parry/shield/magicshield (1).ogg', 'sound/combat/parry/shield/magicshield (2).ogg', 'sound/combat/parry/shield/magicshield (3).ogg')
-	associated_skill = /datum/skill/combat/arcyne
+	associated_skill = /datum/skill/combat/battlemagic
 
 /obj/item/rogueweapon/shield/arcyne_aegis/obj_break(damage_flag)
 	. = ..()

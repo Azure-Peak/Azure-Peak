@@ -348,7 +348,7 @@
 
 /mob/living/carbon/human/species/human/northern/doppelganger/proc/mirror_training(mob/living/carbon/human/target)
 	var/deficit = client ? 0 : DOPPEL_SKILL_DEFICIT
-	for(var/skill in GLOB.npc_melee_skills + GLOB.npc_brawl_skills + GLOB.npc_athletics_skills + GLOB.npc_survival_skills + ranged_skills + /datum/skill/combat/arcyne)
+	for(var/skill in GLOB.npc_melee_skills + GLOB.npc_brawl_skills + GLOB.npc_athletics_skills + GLOB.npc_survival_skills + ranged_skills + /datum/skill/combat/battlemagic)
 		var/their_level = max(SKILL_LEVEL_NONE, target.get_skill_level(skill) - deficit)
 		adjust_skillrank_up_to(skill, their_level, TRUE)
 		adjust_skillrank_down_to(skill, their_level, TRUE)

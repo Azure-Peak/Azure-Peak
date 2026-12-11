@@ -188,9 +188,9 @@
 /mob/living/proc/apply_spell_accuracy(obj/projectile/P)
 	if(!P)
 		return
-	// We'll use AA level since that determines the class budget
-	var/arcyne_armament_lv = get_skill_level(/datum/skill/combat/arcyne)
-	P.aim_peak = ACC_SPELL_BASE + (arcyne_armament_lv * ACC_SPELL_SKILL_STEP) + get_per_accuracy_mod()
+	// We'll use Battle Magic level since that determines the class budget
+	var/battlemagic_lv = get_skill_level(/datum/skill/combat/battlemagic)
+	P.aim_peak = ACC_SPELL_BASE + (battlemagic_lv * ACC_SPELL_SKILL_STEP) + get_per_accuracy_mod()
 
 /// aim_stat defaults to Perception, the archery case. Spells pass Intelligence.
 /mob/living/proc/get_ranged_lead_error(moved, aim_stat, error_bonus = 0)

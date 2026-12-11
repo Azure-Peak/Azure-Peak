@@ -16,7 +16,7 @@ GLOBAL_LIST_INIT(npc_brawl_skills, list(
 
 GLOBAL_LIST_INIT(npc_magic_skills, list(
 	/datum/skill/magic/arcane,
-	/datum/skill/combat/arcyne,
+	/datum/skill/combat/battlemagic,
 ))
 
 GLOBAL_LIST_INIT(npc_survival_skills, list(

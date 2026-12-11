@@ -8,7 +8,7 @@
 	unenchantable = TRUE
 	anvilrepair = null
 	smeltresult = null
-	associated_skill = /datum/skill/combat/arcyne
+	associated_skill = /datum/skill/combat/battlemagic
 	is_implement = TRUE
 
 /obj/item/rogueweapon/huntingknife/idagger/steel/ferramancy
@@ -19,7 +19,7 @@
 	unenchantable = TRUE
 	anvilrepair = null
 	smeltresult = null
-	associated_skill = /datum/skill/combat/arcyne
+	associated_skill = /datum/skill/combat/battlemagic
 	is_implement = TRUE
 
 /obj/item/rogueweapon/greatsword/ferramancy
@@ -30,7 +30,7 @@
 	unenchantable = TRUE
 	anvilrepair = null
 	smeltresult = null
-	associated_skill = /datum/skill/combat/arcyne
+	associated_skill = /datum/skill/combat/battlemagic
 	is_implement = TRUE
 
 /obj/item/rogueweapon/greataxe/steel/doublehead/ferramancy
@@ -41,7 +41,7 @@
 	unenchantable = TRUE
 	anvilrepair = null
 	smeltresult = null
-	associated_skill = /datum/skill/combat/arcyne
+	associated_skill = /datum/skill/combat/battlemagic
 	is_implement = TRUE
 
 /obj/item/rogueweapon/halberd/ferramancy
@@ -52,5 +52,5 @@
 	unenchantable = TRUE
 	anvilrepair = null
 	smeltresult = null
-	associated_skill = /datum/skill/combat/arcyne
+	associated_skill = /datum/skill/combat/battlemagic
 	is_implement = TRUE

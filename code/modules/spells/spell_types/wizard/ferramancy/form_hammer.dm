@@ -17,5 +17,5 @@
 	unenchantable = TRUE
 	anvilrepair = null
 	smeltresult = null
-	associated_skill = /datum/skill/combat/arcyne
+	associated_skill = /datum/skill/combat/battlemagic
 	is_implement = TRUE
