@@ -1565,7 +1565,6 @@ GLOBAL_LIST_INIT(da_bubbles, list('sound/foley/bubb (1).ogg','sound/foley/bubb (
 	var/fortune_buffing = FALSE //are we buffing w/ +1 FOR
 	var/grant_chant = FALSE //can we give them cant
 	var/active_item = TRUE //Matthios == TRVE
-	var/swap_message = "The gilded amulet transmutates to a different form. You feel a smile, as you profane Her fyre the same way as He did."
 	is_important = TRUE
 
 /obj/item/clothing/neck/roguetown/psicross/inhumen/mgilded/Initialize(mapload)
@@ -1584,13 +1583,11 @@ GLOBAL_LIST_INIT(da_bubbles, list('sound/foley/bubb (1).ogg','sound/foley/bubb (
 	playsound(user.loc, 'sound/magic/swap.ogg', 25, TRUE, -2)
 	if(active_item) //Astrata Form
 		active_item = FALSE
-		swap_message = "The gilded amulet settles back into familiar weight. You feel a grin, as He commends you for your boldness."
 		name = "ornate amulet of Astrata"
 		desc = "Her command is absolute, and Her tyranny is unmarrable. Reclaim this world, child of mine, from those who'd seek to destroy it."
 		remove_filter(MGUILDED_FILTER)
 	else //Matthios form
 		active_item = TRUE
-		swap_message = "The gilded amulet transmutates to a different form. You feel a smile, as you profane Her fyre the same way as He did."
 		name = "ornate amulet of Matthios"
 		desc = "He was ever the one to make you ask questions: Why are we still here? Just to suffer? Nae. We are here to make a change. And a change we shall make, together."
 		add_filter(MGUILDED_FILTER, 2, list("type" = "outline", "color" = "#ffe761", "alpha" = 40, "size" = 2)) //Enchanted look.
@@ -1609,7 +1606,10 @@ GLOBAL_LIST_INIT(da_bubbles, list('sound/foley/bubb (1).ogg','sound/foley/bubb (
 	if(!do_after(user, 1 SECONDS))
 		return
 	swap_form(user)
-	to_chat(user, span_warning(swap_message))
+	if(active_item)
+		to_chat(user, span_warning("The gilded amulet settles back into familiar weight. You feel a grin, as He commends you for your boldness."))
+	else
+		to_chat(user, span_warning("The gilded amulet transmutates to a different form. You feel a smile, as you profane Her fyre the same way as He did."))
 
 /obj/item/clothing/neck/roguetown/psicross/inhumen/mgilded/get_examine_highlight_status()
 	if(active_item)
