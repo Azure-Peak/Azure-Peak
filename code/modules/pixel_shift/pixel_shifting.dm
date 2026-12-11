@@ -41,7 +41,7 @@
 /mob/proc/pixel_shift(direction)
 	return
 
-/mob/living/set_pull_offsets(mob/living/pull_target, grab_state)
+/mob/living/set_pull_offsets(mob/living/pull_target, grab_state, atom/movable/moving_mob)
 	pull_target.unpixel_shift()
 	return ..()
 

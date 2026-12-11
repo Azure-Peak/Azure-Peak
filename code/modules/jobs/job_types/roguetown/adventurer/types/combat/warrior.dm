@@ -10,6 +10,10 @@
 	category_tags = list(CTAG_ADVENTURER, CTAG_COURTAGENT, CTAG_LICKER_WRETCH)
 	townie_contract_gate_exempt = TRUE
 	townie_contract_gate_hide_in_list = TRUE
+	subclass_choices = list(
+		/datum/class_choice/battlemaster_weapon,
+		/datum/class_choice/battlemaster_armor,
+	)
 	subclass_stats = list(
 		STATKEY_STR = 2,
 		STATKEY_WIL = 1,
@@ -34,88 +38,6 @@
 	to_chat(H, span_warning("You are a seasoned weapon specialist, clad in maille, with years of experience in warfare and battle under your belt."))
 	H.dna.species.soundpack_m = GLOB.voice_packs[/datum/voicepack/male/warrior]
 	H.set_blindness(0)
-	if(H.mind)
-		var/weapons = list("Short Sword & Iron Shield","Arming Sword & Wood Shield","Longsword & +1 Wrestling","Stecher & +1 Wrestling","Broadsword & +1 Wrestling","Battle Axe & Wood Shield","Mace & Iron Shield","Flail & Iron Shield","Billhook","Greatflail")
-		var/weapon_choice = tgui_input_list(H, "Choose your weapon.", "TAKE UP ARMS", weapons)
-		switch(weapon_choice)
-			if("Short Sword & Iron Shield")
-				H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_EXPERT, TRUE)
-				H.adjust_skillrank_up_to(/datum/skill/combat/shields, SKILL_LEVEL_JOURNEYMAN, TRUE)
-				backr = /obj/item/rogueweapon/shield/iron
-				beltr = /obj/item/rogueweapon/scabbard/sword
-				r_hand = /obj/item/rogueweapon/sword/short
-			if("Arming Sword & Wood Shield")
-				H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_EXPERT, TRUE)
-				H.adjust_skillrank_up_to(/datum/skill/combat/shields, SKILL_LEVEL_JOURNEYMAN, TRUE)
-				beltr = /obj/item/rogueweapon/scabbard/sword
-				backr = /obj/item/rogueweapon/shield/wood
-				r_hand = /obj/item/rogueweapon/sword
-			if("Longsword & +1 Wrestling")
-				H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_EXPERT, TRUE)
-				H.adjust_skillrank_up_to(/datum/skill/combat/wrestling, SKILL_LEVEL_JOURNEYMAN, TRUE)
-				backr = /obj/item/rogueweapon/sword/long
-				beltr = /obj/item/rogueweapon/scabbard/sword
-			if("Stecher & +1 Wrestling")
-				H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_EXPERT, TRUE)
-				H.adjust_skillrank_up_to(/datum/skill/combat/wrestling, SKILL_LEVEL_JOURNEYMAN, TRUE)
-				backr = /obj/item/rogueweapon/sword/long/ap
-				beltr = /obj/item/rogueweapon/scabbard/sword
-			if("Broadsword & +1 Wrestling")
-				H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_EXPERT, TRUE)
-				H.adjust_skillrank_up_to(/datum/skill/combat/wrestling, SKILL_LEVEL_JOURNEYMAN, TRUE)
-				backr = /obj/item/rogueweapon/sword/long/broadsword/steel
-				beltr = /obj/item/rogueweapon/scabbard/sword
-			if("Battle Axe & Wood Shield")
-				H.adjust_skillrank_up_to(/datum/skill/combat/axes, SKILL_LEVEL_EXPERT, TRUE)
-				H.adjust_skillrank_up_to(/datum/skill/combat/shields, SKILL_LEVEL_JOURNEYMAN, TRUE)
-				backr = /obj/item/rogueweapon/shield/wood
-				beltr = /obj/item/rogueweapon/stoneaxe/battle
-			if("Mace & Iron Shield")
-				H.adjust_skillrank_up_to(/datum/skill/combat/maces, SKILL_LEVEL_EXPERT, TRUE)
-				H.adjust_skillrank_up_to(/datum/skill/combat/shields, SKILL_LEVEL_JOURNEYMAN, TRUE)
-				beltr = /obj/item/rogueweapon/mace/steel //All the other weapons are steel too.
-				backr = /obj/item/rogueweapon/shield/iron
-			if("Flail & Iron Shield")
-				H.adjust_skillrank_up_to(/datum/skill/combat/whipsflails, SKILL_LEVEL_EXPERT, TRUE)
-				H.adjust_skillrank_up_to(/datum/skill/combat/shields, SKILL_LEVEL_JOURNEYMAN, TRUE)
-				beltr = /obj/item/rogueweapon/flail/sflail
-				backr = /obj/item/rogueweapon/shield/iron
-			if("Billhook")
-				H.adjust_skillrank_up_to(/datum/skill/combat/polearms, SKILL_LEVEL_EXPERT, TRUE)
-				r_hand = /obj/item/rogueweapon/spear/billhook
-				backr = /obj/item/rogueweapon/scabbard/gwstrap
-			if("Greatflail")
-				H.adjust_skillrank_up_to(/datum/skill/combat/whipsflails, SKILL_LEVEL_EXPERT, TRUE)
-				r_hand = /obj/item/rogueweapon/flail/peasantwarflail/iron
-				backr = /obj/item/rogueweapon/scabbard/gwstrap
-		var/armors = list("Chainmaille Set","Iron Breastplate","Gambeson & Helmet","Light Raneshi Armor")
-		var/armor_choice = tgui_input_list(H, "Choose your armor.", "TAKE UP ARMOR", armors)
-		switch(armor_choice)
-			if("Chainmaille Set")
-				armor = /obj/item/clothing/suit/roguetown/armor/chainmail/iron
-				shirt = /obj/item/clothing/suit/roguetown/shirt/tunic/random//giving them something to wear under their armors
-				pants = /obj/item/clothing/under/roguetown/chainlegs/iron
-				neck = /obj/item/clothing/neck/roguetown/chaincoif/iron
-				gloves = /obj/item/clothing/gloves/roguetown/chain/iron
-			if("Iron Breastplate")
-				armor = /obj/item/clothing/suit/roguetown/armor/plate/cuirass/iron
-				neck = /obj/item/clothing/neck/roguetown/coif/heavypadding
-				shirt = /obj/item/clothing/suit/roguetown/shirt/tunic/random
-				pants = /obj/item/clothing/under/roguetown/splintlegs
-				gloves = /obj/item/clothing/gloves/roguetown/angle
-			if("Gambeson & Helmet")
-				armor = /obj/item/clothing/suit/roguetown/armor/gambeson
-				neck = /obj/item/clothing/neck/roguetown/coif/padded//neck cover
-				shirt = /obj/item/clothing/suit/roguetown/shirt/tunic/random
-				wrists = /obj/item/clothing/wrists/roguetown/bracers/splint//adding it since this set feels far too weak compared to the other two, gets one helmet and arm cover at least
-				pants = /obj/item/clothing/under/roguetown/trou/leather
-				head = /obj/item/clothing/head/roguetown/helmet/kettle
-				gloves = /obj/item/clothing/gloves/roguetown/angle
-			if("Light Raneshi Armor")
-				shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy/raneshen
-				pants = /obj/item/clothing/under/roguetown/trou/leather/pontifex/raneshen
-				head = /obj/item/clothing/head/roguetown/roguehood/shalal/hijab
-				gloves = /obj/item/clothing/gloves/roguetown/angle
 	belt = /obj/item/storage/belt/rogue/leather
 	backl = /obj/item/storage/backpack/rogue/satchel
 	beltl = /obj/item/storage/belt/rogue/pouch/coins/poor
@@ -128,6 +50,97 @@
 		/obj/item/rogueweapon/scabbard/sheath = 1
 		)
 
+/datum/class_choice/battlemaster_weapon
+	name = "Weapon"
+	options = list(
+		"Steel Shortsword & Iron Shield" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT, /datum/skill/combat/shields = SKILL_LEVEL_JOURNEYMAN),
+			"backr" = /obj/item/rogueweapon/shield/iron,
+			"beltr" = /obj/item/rogueweapon/scabbard/sword,
+			"r_hand" = /obj/item/rogueweapon/sword/short,
+		),
+		"Arming Sword & Wooden Shield" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT, /datum/skill/combat/shields = SKILL_LEVEL_JOURNEYMAN),
+			"beltr" = /obj/item/rogueweapon/scabbard/sword,
+			"backr" = /obj/item/rogueweapon/shield/wood,
+			"r_hand" = /obj/item/rogueweapon/sword,
+		),
+		"Longsword" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT, /datum/skill/combat/wrestling = SKILL_LEVEL_JOURNEYMAN),
+			"backr" = /obj/item/rogueweapon/sword/long,
+			"beltr" = /obj/item/rogueweapon/scabbard/sword,
+		),
+		"Stecher" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT, /datum/skill/combat/wrestling = SKILL_LEVEL_JOURNEYMAN),
+			"backr" = /obj/item/rogueweapon/sword/long/ap,
+			"beltr" = /obj/item/rogueweapon/scabbard/sword,
+		),
+		"Steel Broadsword" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT, /datum/skill/combat/wrestling = SKILL_LEVEL_JOURNEYMAN),
+			"backr" = /obj/item/rogueweapon/sword/long/broadsword/steel,
+			"beltr" = /obj/item/rogueweapon/scabbard/sword,
+		),
+		"Battle Axe & Wooden Shield" = list(
+			"skills" = list(/datum/skill/combat/axes = SKILL_LEVEL_EXPERT, /datum/skill/combat/shields = SKILL_LEVEL_JOURNEYMAN),
+			"backr" = /obj/item/rogueweapon/shield/wood,
+			"beltr" = /obj/item/rogueweapon/stoneaxe/battle,
+		),
+		"Steel Mace & Iron Shield" = list(
+			"skills" = list(/datum/skill/combat/maces = SKILL_LEVEL_EXPERT, /datum/skill/combat/shields = SKILL_LEVEL_JOURNEYMAN),
+			"beltr" = /obj/item/rogueweapon/mace/steel, //All the other weapons are steel too.
+			"backr" = /obj/item/rogueweapon/shield/iron,
+		),
+		"Flail & Iron Shield" = list(
+			"skills" = list(/datum/skill/combat/whipsflails = SKILL_LEVEL_EXPERT, /datum/skill/combat/shields = SKILL_LEVEL_JOURNEYMAN),
+			"beltr" = /obj/item/rogueweapon/flail/sflail,
+			"backr" = /obj/item/rogueweapon/shield/iron,
+		),
+		"Billhook" = list(
+			"skills" = list(/datum/skill/combat/polearms = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/spear/billhook,
+			"backr" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+		"Greatflail" = list(
+			"skills" = list(/datum/skill/combat/whipsflails = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/flail/peasantwarflail/iron,
+			"backr" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+	)
+
+/datum/class_choice/battlemaster_armor
+	name = "Armor"
+	options = list(
+		"Chainmaille Set" = list(
+			"armor" = /obj/item/clothing/suit/roguetown/armor/chainmail/iron,
+			"shirt" = /obj/item/clothing/suit/roguetown/shirt/tunic/random, //giving them something to wear under their armors
+			"pants" = /obj/item/clothing/under/roguetown/chainlegs/iron,
+			"neck" = /obj/item/clothing/neck/roguetown/chaincoif/iron,
+			"gloves" = /obj/item/clothing/gloves/roguetown/chain/iron,
+		),
+		"Iron Breastplate" = list(
+			"armor" = /obj/item/clothing/suit/roguetown/armor/plate/cuirass/iron,
+			"neck" = /obj/item/clothing/neck/roguetown/coif/heavypadding,
+			"shirt" = /obj/item/clothing/suit/roguetown/shirt/tunic/random,
+			"pants" = /obj/item/clothing/under/roguetown/splintlegs,
+			"gloves" = /obj/item/clothing/gloves/roguetown/angle,
+		),
+		"Gambeson & Helmet" = list(
+			"armor" = /obj/item/clothing/suit/roguetown/armor/gambeson,
+			"neck" = /obj/item/clothing/neck/roguetown/coif/padded, //neck cover
+			"shirt" = /obj/item/clothing/suit/roguetown/shirt/tunic/random,
+			"wrists" = /obj/item/clothing/wrists/roguetown/bracers/splint, //adding it since this set feels far too weak compared to the other two, gets one helmet and arm cover at least
+			"pants" = /obj/item/clothing/under/roguetown/trou/leather,
+			"head" = /obj/item/clothing/head/roguetown/helmet/kettle,
+			"gloves" = /obj/item/clothing/gloves/roguetown/angle,
+		),
+		"Light Raneshi Armor" = list(
+			"shirt" = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy/raneshen,
+			"pants" = /obj/item/clothing/under/roguetown/trou/leather/pontifex/raneshen,
+			"head" = /obj/item/clothing/head/roguetown/roguehood/shalal/hijab,
+			"gloves" = /obj/item/clothing/gloves/roguetown/angle,
+		),
+	)
+
 /datum/advclass/sfighter/duelist
 	name = "Duelist"
 	tutorial = "You are an esteemed swordsman who foregoes armor in exchange for a more nimble fighting style."
@@ -136,6 +149,10 @@
 	traits_applied = list(TRAIT_STEELHEARTED, TRAIT_DODGEEXPERT)
 	subclass_virtues = list(
 		/datum/virtue/combat/guarded
+	)
+	subclass_choices = list(
+		/datum/class_choice/duelist_weapon,
+		/datum/class_choice/duelist_armor,
 	)
 	subclass_stats = list(
 		STATKEY_INT = 2,
@@ -159,59 +176,6 @@
 	..()
 	to_chat(H, span_warning("You are an esteemed swordsman who foregoes armor in exchange for a more nimble fighting style."))
 	H.set_blindness(0)
-	if(H.mind)
-		var/weapons = list("Rapier & Parrying Dagger","Sabre & Buckler","Messer & Buckler","Dagger & Parrying Dagger","Dual Wield Shortswords","Heavy Dagger & +1 Unarmed")
-		var/weapon_choice = tgui_input_list(H, "Choose your weapon.", "TAKE UP ARMS", weapons)
-		switch(weapon_choice)
-			if("Rapier & Parrying Dagger")
-				H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_EXPERT, TRUE)
-				H.adjust_skillrank_up_to(/datum/skill/combat/knives, SKILL_LEVEL_JOURNEYMAN, TRUE)//So it actually parries with said dagger.
-				l_hand = /obj/item/rogueweapon/sword/rapier
-				r_hand = /obj/item/rogueweapon/huntingknife/idagger/steel/parrying
-				backr = /obj/item/rogueweapon/scabbard/sword
-			if("Sabre & Buckler")
-				H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_EXPERT, TRUE)
-				l_hand = /obj/item/rogueweapon/sword/sabre
-				r_hand = /obj/item/rogueweapon/shield/buckler
-				beltr = /obj/item/rogueweapon/scabbard/sword
-			if("Messer & Buckler")
-				H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_EXPERT, TRUE)
-				l_hand = /obj/item/rogueweapon/sword/short/messer/duelist
-				r_hand = /obj/item/rogueweapon/shield/buckler
-				beltr = /obj/item/rogueweapon/scabbard/sword
-			if("Dagger & Parrying Dagger")
-				H.adjust_skillrank_up_to(/datum/skill/combat/knives, SKILL_LEVEL_EXPERT, TRUE)
-				l_hand = /obj/item/rogueweapon/huntingknife/idagger/steel
-				r_hand = /obj/item/rogueweapon/huntingknife/idagger/steel/parrying
-				beltr = /obj/item/rogueweapon/scabbard/sheath
-			if("Heavy Dagger & +1 Unarmed")
-				H.adjust_skillrank_up_to(/datum/skill/combat/knives, SKILL_LEVEL_EXPERT, TRUE)
-				H.adjust_skillrank_up_to(/datum/skill/combat/unarmed, SKILL_LEVEL_JOURNEYMAN, TRUE)
-				l_hand = /obj/item/rogueweapon/huntingknife/combat
-				beltr = /obj/item/rogueweapon/scabbard/sheath
-			if("Dual Wield Shortswords")
-				H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_EXPERT, TRUE)
-				ADD_TRAIT(H, TRAIT_DUALWIELDER, TRAIT_GENERIC)
-				l_hand = /obj/item/rogueweapon/sword/short
-				r_hand = /obj/item/rogueweapon/sword/short
-				beltr = /obj/item/rogueweapon/scabbard/sword
-				beltl = /obj/item/rogueweapon/scabbard/sword
-
-		var/armors = list("Classical Set","Cuirass Set")
-		var/armor_choice = tgui_input_list(H, "Choose your armor.", "TAKE UP ARMOR", armors)
-		switch(armor_choice)
-			if("Classical Set")
-				mask = /obj/item/clothing/mask/rogue/duelmask
-				cloak = /obj/item/clothing/cloak/half
-				armor = /obj/item/clothing/suit/roguetown/armor/leather
-				shirt = /obj/item/clothing/suit/roguetown/shirt/undershirt/black
-				gloves = /obj/item/clothing/gloves/roguetown/fingerless_leather
-			if("Cuirass Set")
-				cloak = /obj/item/clothing/suit/roguetown/armor/longcoat
-				armor = /obj/item/clothing/suit/roguetown/armor/leather/cuirass
-				shirt = /obj/item/clothing/suit/roguetown/shirt/tunic/white
-				gloves = /obj/item/clothing/gloves/roguetown/leather
-
 	head = /obj/item/clothing/head/roguetown/duelhat
 	neck = /obj/item/clothing/neck/roguetown/gorget
 	wrists = /obj/item/clothing/wrists/roguetown/bracers/leather
@@ -226,13 +190,76 @@
 		/obj/item/rogueweapon/scabbard/sheath = 1
 		)
 
+/datum/class_choice/duelist_weapon
+	name = "Weapon"
+	options = list(
+		"Rapier & Parrying Dagger" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT, /datum/skill/combat/knives = SKILL_LEVEL_JOURNEYMAN), //So it actually parries with said dagger.
+			"l_hand" = /obj/item/rogueweapon/sword/rapier,
+			"r_hand" = /obj/item/rogueweapon/huntingknife/idagger/steel/parrying,
+			"backr" = /obj/item/rogueweapon/scabbard/sword,
+		),
+		"Sabre & Buckler" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT),
+			"l_hand" = /obj/item/rogueweapon/sword/sabre,
+			"r_hand" = /obj/item/rogueweapon/shield/buckler,
+			"beltr" = /obj/item/rogueweapon/scabbard/sword,
+		),
+		"Messer & Buckler" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT),
+			"l_hand" = /obj/item/rogueweapon/sword/short/messer/duelist,
+			"r_hand" = /obj/item/rogueweapon/shield/buckler,
+			"beltr" = /obj/item/rogueweapon/scabbard/sword,
+		),
+		"Dagger & Parrying Dagger" = list(
+			"skills" = list(/datum/skill/combat/knives = SKILL_LEVEL_EXPERT),
+			"l_hand" = /obj/item/rogueweapon/huntingknife/idagger/steel,
+			"r_hand" = /obj/item/rogueweapon/huntingknife/idagger/steel/parrying,
+			"beltr" = /obj/item/rogueweapon/scabbard/sheath,
+		),
+		"Dual Wield Shortswords" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT),
+			"traits" = list(TRAIT_DUALWIELDER),
+			"l_hand" = /obj/item/rogueweapon/sword/short,
+			"r_hand" = /obj/item/rogueweapon/sword/short,
+			"beltr" = /obj/item/rogueweapon/scabbard/sword,
+			"beltl" = /obj/item/rogueweapon/scabbard/sword,
+		),
+		"Seax" = list(
+			"skills" = list(/datum/skill/combat/knives = SKILL_LEVEL_EXPERT, /datum/skill/combat/unarmed = SKILL_LEVEL_JOURNEYMAN),
+			"l_hand" = /obj/item/rogueweapon/huntingknife/combat,
+			"beltr" = /obj/item/rogueweapon/scabbard/sheath,
+		),
+	)
+
+/datum/class_choice/duelist_armor
+	name = "Armor"
+	options = list(
+		"Classical Set" = list(
+			"mask" = /obj/item/clothing/mask/rogue/duelmask,
+			"cloak" = /obj/item/clothing/cloak/half,
+			"armor" = /obj/item/clothing/suit/roguetown/armor/leather,
+			"shirt" = /obj/item/clothing/suit/roguetown/shirt/undershirt/black,
+			"gloves" = /obj/item/clothing/gloves/roguetown/fingerless_leather,
+		),
+		"Cuirass Set" = list(
+			"cloak" = /obj/item/clothing/suit/roguetown/armor/longcoat,
+			"armor" = /obj/item/clothing/suit/roguetown/armor/leather/cuirass,
+			"shirt" = /obj/item/clothing/suit/roguetown/shirt/tunic/white,
+			"gloves" = /obj/item/clothing/gloves/roguetown/leather,
+		),
+	)
+
 /datum/advclass/sfighter/barbarian
 	name = "Barbarian"
 	tutorial = "You are a brutal warrior, who has foregone armor in favor of pure strength. Crush your enemies, see them driven before you, and hear the lamentations of their women! Oh, and you can specialize in unarmed combat and wrestling."
 	outfit = /datum/outfit/job/roguetown/adventurer/barbarian
 	cmode_music = 'sound/music/cmode/antag/combat_darkstar.ogg'
 	traits_applied = list(TRAIT_STEELHEARTED, TRAIT_IGNOREDAMAGESLOWDOWN, TRAIT_BLOOD_RESISTANCE, TRAIT_NOPAINSTUN, TRAIT_RAGE)
-	extra_context = "This subclass gains access to the RAGE ability."
+	subclass_choices = list(
+		/datum/class_choice/barbarian_weapon,
+		/datum/class_choice/barbarian_armor,
+	)
 	subclass_stats = list(
 		STATKEY_STR = 3,
 		STATKEY_CON = 2,
@@ -250,83 +277,20 @@
 		/datum/skill/misc/athletics = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/misc/climbing = SKILL_LEVEL_JOURNEYMAN,
 	)
-	extra_context = "This subclass has three disciplines to choose from: one provides Expert skills in fistfighting and the 'Expert Pugilist' trait, the other provides unique equipment and a one-point exchange of Speed for Perception,\
-						and the final one grants you a greatsword and a special form of armor while taking away three points of intelligence."
+	subclass_spells = list(/datum/action/cooldown/spell/rage)
 
 /datum/outfit/job/roguetown/adventurer/barbarian/pre_equip(mob/living/carbon/human/H, visualsOnly)
 	..()
 	to_chat(H, span_warning("You are a brutal warrior, who has foregone armor in favor of pure strength. Crush your enemies, see them driven before you, and hear the lamentations of their women! Oh, and you can specialize in unarmed combat and wrestling."))
 	H.dna.species.soundpack_m = GLOB.voice_packs[/datum/voicepack/male/warrior]
 	H.set_blindness(0)
-	H.mind.AddSpell(new /datum/action/cooldown/spell/rage)
-	if(!H.mind)
-		return
-
-	var/weapons = list("Bronze Katar","Bronze Sword","Bronze Axe","Bronze Mace","Bronze Spear","Bronze Flail","Whiphunter (+I PER / -I SPD)","Unarmed","Greatsword - Bodybuilder")
-	var/weapon_choice = tgui_input_list(H, "Choose your WEAPON.", "TAKE UP ARMS.", weapons)
-	switch(weapon_choice)
-		if("Bronze Katar")
-			H.adjust_skillrank_up_to(/datum/skill/combat/unarmed, SKILL_LEVEL_EXPERT, TRUE)
-			r_hand = /obj/item/rogueweapon/katar/bronze
-		if("Bronze Axe")
-			H.adjust_skillrank_up_to(/datum/skill/combat/axes, SKILL_LEVEL_JOURNEYMAN, TRUE)
-			r_hand = /obj/item/rogueweapon/stoneaxe/woodcut/bronze
-		if("Bronze Sword")
-			H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_JOURNEYMAN, TRUE)
-			beltr = /obj/item/rogueweapon/scabbard/sword
-			r_hand = /obj/item/rogueweapon/sword/bronze
-		if("Bronze Mace")
-			H.adjust_skillrank_up_to(/datum/skill/combat/maces, SKILL_LEVEL_JOURNEYMAN, TRUE)
-			r_hand = /obj/item/rogueweapon/mace/bronze
-		if("Bronze Spear")
-			// Boar huntah
-			H.adjust_skillrank_up_to(/datum/skill/combat/polearms, SKILL_LEVEL_JOURNEYMAN, TRUE)
-			H.adjust_skillrank(/datum/skill/misc/hunting, SKILL_LEVEL_NOVICE, TRUE)
-			H.adjust_skillrank(/datum/skill/labor/butchering, SKILL_LEVEL_NOVICE, TRUE)
-			ADD_TRAIT(H, TRAIT_EXPERT_HUNTER, TRAIT_GENERIC)
-			r_hand = /obj/item/rogueweapon/spear/bronze
-			backr = /obj/item/rogueweapon/scabbard/gwstrap
-		if("Bronze Flail")
-			H.adjust_skillrank_up_to(/datum/skill/combat/whipsflails, SKILL_LEVEL_JOURNEYMAN, TRUE)
-			r_hand = /obj/item/rogueweapon/flail/bronze
-		if("Whiphunter (+I PER / -I SPD)")
-			H.adjust_skillrank_up_to(/datum/skill/combat/whipsflails, SKILL_LEVEL_JOURNEYMAN, TRUE)
-			r_hand = /obj/item/rogueweapon/whip/bronze
-			H.change_stat(STATKEY_SPD, -1) //Little more protection, little less speed.
-			H.change_stat(STATKEY_PER, 1) //Allows for more critical usage of the Whip's strengths.
-		if ("Unarmed")
-			H.adjust_skillrank_up_to(/datum/skill/combat/unarmed, SKILL_LEVEL_EXPERT, TRUE)
-			ADD_TRAIT(H, TRAIT_CIVILIZEDBARBARIAN, TRAIT_GENERIC)
-			armor = /obj/item/clothing/suit/roguetown/armor/manual/resting/chest/barbarian //a leather armor.
-			shirt = /obj/item/clothing/suit/roguetown/armor/manual/resting/body/barbarian //a gambeson. The skin armor options start better protected, but cannot upgrade. A basic gamby + leather armor will match them, and heavy gamby + light brig will eclipse them significantly.
-		if ("Greatsword - Bodybuilder") //Better starting protection than the bronze sword option, but cannot upgrade to brigandine.
-			H.adjust_skillrank_up_to(/datum/skill.combat/swords, SKILL_LEVEL_JOURNEYMAN, TRUE)
-			shirt = /obj/item/clothing/suit/roguetown/armor/manual/pushups/barbarian //a fullbody leather armor.
-			r_hand = /obj/item/rogueweapon/greatsword/iron
-			backr = /obj/item/rogueweapon/scabbard/gwstrap
 	belt = /obj/item/storage/belt/rogue/leather/battleskirt/barbarian
 	pants = /obj/item/clothing/under/roguetown/heavy_leather_pants/bronzeskirt
 	shoes = /obj/item/clothing/shoes/roguetown/boots/furlinedboots
 	wrists = /obj/item/clothing/wrists/roguetown/bracers/leather
+	gloves = /obj/item/clothing/gloves/roguetown/bandages
 	if(should_wear_masc_clothes(H))
 		H.dna.species.soundpack_m = GLOB.voice_packs[/datum/voicepack/male/warrior]
-	var/armors = list("Hides","Muscles")
-	var/armor_choice = input(H, "Choose your armor.", "TAKE UP ARMOR") as anything in armors
-	switch(armor_choice)
-		if("Hides")
-			head = /obj/item/clothing/head/roguetown/helmet/leather/volfhelm
-			if(should_wear_femme_clothes(H))
-				armor = /obj/item/clothing/suit/roguetown/armor/leather/bikini
-			else
-				armor = /obj/item/clothing/suit/roguetown/armor/leather/hide
-		if("Muscles")
-			armor = /obj/item/clothing/suit/roguetown/armor/manual/resting/chest/barbarian //a leather armor.
-			if(weapon_choice != "Greatsword - Bodybuilder")
-				shirt = /obj/item/clothing/suit/roguetown/armor/manual/resting/body/barbarian //a gambeson. The skin armor options start better protected, but cannot upgrade. A basic gamby + leather armor will match them, and heavy gamby + light brig will eclipse them significantly.
-	if(weapon_choice == "Unarmed")
-		gloves = /obj/item/clothing/gloves/roguetown/bandages/weighted
-	else
-		gloves = /obj/item/clothing/gloves/roguetown/bandages
 	backl = /obj/item/storage/backpack/rogue/satchel
 	backpack_contents = list(
 		/obj/item/flashlight/flare/torch = 1,
@@ -335,11 +299,86 @@
 		/obj/item/rogueweapon/huntingknife/bronze = 1,
 		)
 
+/datum/class_choice/barbarian_weapon
+	name = "Weapon"
+	options = list(
+		"Bronze Katar" = list(
+			"skills" = list(/datum/skill/combat/unarmed = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/katar/bronze,
+		),
+		"Bronze Arming Sword" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_JOURNEYMAN),
+			"beltr" = /obj/item/rogueweapon/scabbard/sword,
+			"r_hand" = /obj/item/rogueweapon/sword/bronze,
+		),
+		"Bronze Axe" = list(
+			"skills" = list(/datum/skill/combat/axes = SKILL_LEVEL_JOURNEYMAN),
+			"r_hand" = /obj/item/rogueweapon/stoneaxe/woodcut/bronze,
+		),
+		"Bronze Mace" = list(
+			"skills" = list(/datum/skill/combat/maces = SKILL_LEVEL_JOURNEYMAN),
+			"r_hand" = /obj/item/rogueweapon/mace/bronze,
+		),
+		"Bronze Spear" = list( // Boar huntah
+			"skills" = list(/datum/skill/combat/polearms = SKILL_LEVEL_JOURNEYMAN, /datum/skill/misc/hunting = SKILL_LEVEL_NOVICE, /datum/skill/labor/butchering = SKILL_LEVEL_NOVICE),
+			"traits" = list(TRAIT_EXPERT_HUNTER),
+			"r_hand" = /obj/item/rogueweapon/spear/bronze,
+			"backr" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+		"Bronze Flail" = list(
+			"skills" = list(/datum/skill/combat/whipsflails = SKILL_LEVEL_JOURNEYMAN),
+			"r_hand" = /obj/item/rogueweapon/flail/bronze,
+		),
+		"Whiphunter" = list(
+			"skills" = list(/datum/skill/combat/whipsflails = SKILL_LEVEL_JOURNEYMAN),
+			"r_hand" = /obj/item/rogueweapon/whip/bronze,
+			"stats" = list(
+				STATKEY_SPD = -1, //Little more protection, little less speed.
+				STATKEY_PER = 1, //Allows for more critical usage of the Whip's strengths.
+			),
+		),
+		"Unarmed" = list(
+			"skills" = list(/datum/skill/combat/unarmed = SKILL_LEVEL_EXPERT),
+			"traits" = list(TRAIT_CIVILIZEDBARBARIAN),
+			"gloves" = /obj/item/clothing/gloves/roguetown/bandages/weighted,
+		),
+		"Greatsword" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_JOURNEYMAN),
+			"r_hand" = /obj/item/rogueweapon/greatsword/iron,
+			"backr" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+	)
+
+/datum/class_choice/barbarian_armor
+	name = "Armor"
+	options = list(
+		"Hides" = list(
+			"head" = /obj/item/clothing/head/roguetown/helmet/leather/volfhelm,
+			"armor" = /obj/item/clothing/suit/roguetown/armor/leather/hide,
+			"femme" = list("armor" = /obj/item/clothing/suit/roguetown/armor/leather/bikini),
+		),
+		"Skin" = list( //Better starting protection than Hide, cannot upgrade
+			"head" = /obj/item/clothing/head/roguetown/helmet/leather/volfhelm,
+			"armor" = /obj/item/clothing/suit/roguetown/armor/manual/resting/chest/barbarian, //a leather armor.
+			"shirt" = /obj/item/clothing/suit/roguetown/armor/manual/resting/body/barbarian, //a gambeson. The skin armor options start better protected, but cannot upgrade. A basic gamby + leather armor will match them, and heavy gamby + light brig will eclipse them significantly.
+		),
+		"Muscles - Bodybuilder" = list( //More tedious to maintain than Skin, cannot upgrade
+			"head" = /obj/item/clothing/head/roguetown/helmet/leather/volfhelm,
+			"armor" = /obj/item/clothing/suit/roguetown/armor/manual/resting/chest/barbarian, //a leather armor.
+			"shirt" = /obj/item/clothing/suit/roguetown/armor/manual/pushups/barbarian, //a fullbody leather armor.
+		),
+	)
+
 /datum/advclass/sfighter/ironclad
 	name = "Ironclad"
 	tutorial = "You are a warrior who puts their trust in durable armor. The best offense is a good defense."
 	outfit = /datum/outfit/job/roguetown/adventurer/ironclad
 	traits_applied = list(TRAIT_STEELHEARTED, TRAIT_HEAVYARMOR)
+	subclass_choices = list(
+		/datum/class_choice/ironclad_helm,
+		/datum/class_choice/ironclad_armor,
+		/datum/class_choice/ironclad_weapon,
+	)
 	subclass_stats = list(
 		STATKEY_STR = 2,
 		STATKEY_WIL = 2,
@@ -364,59 +403,6 @@
 	..()
 	if(H.mind)
 		to_chat(H, span_warning("You put your trust into your durable armor. The best offense is a good defense."))
-		var/helmets = list(
-			"Sallet"			= /obj/item/clothing/head/roguetown/helmet/sallet/iron,
-			"Visored Sallet"	= /obj/item/clothing/head/roguetown/helmet/sallet/visored/iron,
-			"Snouted Visored Sallet"	= /obj/item/clothing/head/roguetown/helmet/sallet/visored/iron/snouted,
-			"Kettle Helmet"		= /obj/item/clothing/head/roguetown/helmet/kettle/iron,
-			"Slitted Kettle Helmet"		= /obj/item/clothing/head/roguetown/helmet/heavy/knight/skettle/iron,
-			"Barbute"		= /obj/item/clothing/head/roguetown/helmet/heavy/barbute/iron,
-			"Visored Barbute"		= /obj/item/clothing/head/roguetown/helmet/heavy/barbute/visor/iron,
-			"Pigface Bascinet"		= /obj/item/clothing/head/roguetown/helmet/bascinet/pigface/iron,
-			"Hounskull Bascinet"		= /obj/item/clothing/head/roguetown/helmet/bascinet/pigface/hounskull/iron,
-			"Roundface Bascinet"		= /obj/item/clothing/head/roguetown/helmet/bascinet/pigface/roundface/iron,
-			"Snouted Roundface Bascinet"		= /obj/item/clothing/head/roguetown/helmet/bascinet/pigface/roundface/iron/snouted,
-			"Etruscan Bascinet"		= /obj/item/clothing/head/roguetown/helmet/bascinet/etruscan/iron,
-			"Aventailed Bascinet"		= /obj/item/clothing/head/roguetown/helmet/heavy/aventail/iron,
-			"Bucket Helmet"		= /obj/item/clothing/head/roguetown/helmet/heavy/bucket/iron,
-			"Bucket Helmet, Sugarloafed"		= /obj/item/clothing/head/roguetown/helmet/heavy/bucket/iron/classic,
-			"Sayovard"		= /obj/item/clothing/head/roguetown/helmet/heavy/guard/iron,
-			"Barred Helmet"		= /obj/item/clothing/head/roguetown/helmet/heavy/sheriff/iron,
-			"Knight's Helmet"		= /obj/item/clothing/head/roguetown/helmet/heavy/knight/old/iron,
-			"Knight's Greatplumed Armet"		= /obj/item/clothing/head/roguetown/helmet/heavy/knight/iron/greatplume,
-			"Banded Iron Helmet"			=	/obj/item/clothing/head/roguetown/helmet/sallet/iron/banded,
-			"None"
-			)
-		var/helmchoice = tgui_input_list(H, "Choose your Helm.", "TAKE UP HELMS", helmets)
-		if(helmchoice != "None")
-			head = helmets[helmchoice]
-
-		var/armors = list(
-			"Breastplate, Hauberk, & Kilt",
-			"Half-Plate, Gambeson, & Chausses",
-			"Banded Iron, Light Gambeson, & Pants"
-			)
-		var/armorchoice = tgui_input_list(H, "Choose your armor.", "TAKE UP ARMOR", armors)
-		switch(armorchoice)
-			if("Breastplate, Hauberk, & Kilt")
-				armor = /obj/item/clothing/suit/roguetown/armor/plate/cuirass/iron
-				shirt = /obj/item/clothing/suit/roguetown/armor/chainmail/hauberk/iron
-				gloves = /obj/item/clothing/gloves/roguetown/chain/iron
-				neck = /obj/item/clothing/neck/roguetown/bevor/iron
-				pants = /obj/item/clothing/under/roguetown/chainlegs/iron/kilt
-			if("Half-Plate, Gambeson, & Chausses")
-				armor = /obj/item/clothing/suit/roguetown/armor/plate/iron
-				shirt = /obj/item/clothing/suit/roguetown/armor/gambeson
-				gloves = /obj/item/clothing/gloves/roguetown/chain/iron
-				neck = /obj/item/clothing/neck/roguetown/bevor/iron
-				pants = /obj/item/clothing/under/roguetown/chainlegs/iron
-			if("Banded Iron, Light Gambeson, & Pants")
-				armor = /obj/item/clothing/suit/roguetown/armor/plate/iron/banded
-				shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/light
-				gloves = /obj/item/clothing/gloves/roguetown/plate/iron/banded
-				neck = /obj/item/clothing/neck/roguetown/gorget
-				pants = /obj/item/clothing/under/roguetown/tights/black
-
 	wrists = /obj/item/clothing/wrists/roguetown/bracers/iron
 	shoes = /obj/item/clothing/shoes/roguetown/boots/armor/iron
 	belt = /obj/item/storage/belt/rogue/leather/battleskirt/black
@@ -430,53 +416,113 @@
 		)
 	H.dna.species.soundpack_m = GLOB.voice_packs[/datum/voicepack/male/warrior]
 	H.set_blindness(0)
-	if(H.mind)
-		var/weapons = list("Executioner's Sword","Bastard Sword","Broadsword","Warhammer + Shield","Flail + Shield","Studded Flail + Shield","Lucerne","Greataxe","Greatflail","Banded Sword + Shield")
-		var/weapon_choice = tgui_input_list(H, "Choose your weapon.", "TAKE UP ARMS", weapons)
-		switch(weapon_choice)
-			if("Executioner's Sword")
-				H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_JOURNEYMAN, TRUE)
-				backr = /obj/item/rogueweapon/sword/long/exe
-			if("Broadsword")
-				H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_JOURNEYMAN, TRUE)
-				beltr = /obj/item/rogueweapon/scabbard/sword
-				backr = /obj/item/rogueweapon/sword/long/broadsword
-			if("Bastard Sword")
-				H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_JOURNEYMAN, TRUE)
-				beltr = /obj/item/rogueweapon/scabbard/sword
-				backr = /obj/item/rogueweapon/sword/long/iron
-			if("Warhammer + Shield")
-				H.adjust_skillrank_up_to(/datum/skill/combat/maces, SKILL_LEVEL_JOURNEYMAN, TRUE)
-				H.adjust_skillrank_up_to(/datum/skill/combat/shields, SKILL_LEVEL_JOURNEYMAN, TRUE)
-				beltr = /obj/item/rogueweapon/mace/warhammer
-				backr = /obj/item/rogueweapon/shield/iron
-			if("Flail + Shield")
-				H.adjust_skillrank_up_to(/datum/skill/combat/whipsflails, SKILL_LEVEL_JOURNEYMAN, TRUE)
-				H.adjust_skillrank_up_to(/datum/skill/combat/shields, SKILL_LEVEL_JOURNEYMAN, TRUE)
-				beltr = /obj/item/rogueweapon/flail
-				backr = /obj/item/rogueweapon/shield/iron
-			if("Studded Flail + Shield")
-				H.adjust_skillrank_up_to(/datum/skill/combat/whipsflails, SKILL_LEVEL_JOURNEYMAN, TRUE)
-				H.adjust_skillrank_up_to(/datum/skill/combat/shields, SKILL_LEVEL_JOURNEYMAN, TRUE)
-				beltr = /obj/item/rogueweapon/flail/alt
-				backr = /obj/item/rogueweapon/shield/iron
-			if("Greatflail")
-				H.adjust_skillrank_up_to(/datum/skill/combat/whipsflails, SKILL_LEVEL_JOURNEYMAN, TRUE)
-				r_hand = /obj/item/rogueweapon/flail/peasantwarflail/iron
-				backr = /obj/item/rogueweapon/scabbard/gwstrap
-			if("Lucerne")
-				H.adjust_skillrank_up_to(/datum/skill/combat/polearms, SKILL_LEVEL_JOURNEYMAN, TRUE)
-				r_hand = /obj/item/rogueweapon/eaglebeak/lucerne
-				backr = /obj/item/rogueweapon/scabbard/gwstrap
-			if("Greataxe")
-				H.adjust_skillrank_up_to(/datum/skill/combat/axes, SKILL_LEVEL_JOURNEYMAN, TRUE)
-				r_hand = /obj/item/rogueweapon/greataxe
-				backr = /obj/item/rogueweapon/scabbard/gwstrap
-			if("Banded Sword + Shield")
-				H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_JOURNEYMAN, TRUE)
-				H.adjust_skillrank_up_to(/datum/skill/combat/shields, SKILL_LEVEL_JOURNEYMAN, TRUE)
-				beltr = /obj/item/rogueweapon/sword/short/iron/banded
-				backr = /obj/item/rogueweapon/shield/iron
+
+/datum/class_choice/ironclad_helm
+	name = "Helmet"
+	slot = "head"
+	options = list(
+		"Iron Sallet" = /obj/item/clothing/head/roguetown/helmet/sallet/iron,
+		"Iron Visored Sallet" = /obj/item/clothing/head/roguetown/helmet/sallet/visored/iron,
+		"Iron Snouted Visored Sallet" = /obj/item/clothing/head/roguetown/helmet/sallet/visored/iron/snouted,
+		"Iron Kettle Helmet" = /obj/item/clothing/head/roguetown/helmet/kettle/iron,
+		"Slitted Iron Kettle Helm" = /obj/item/clothing/head/roguetown/helmet/heavy/knight/skettle/iron,
+		"Iron Barbute" = /obj/item/clothing/head/roguetown/helmet/heavy/barbute/iron,
+		"Visored Iron Barbute" = /obj/item/clothing/head/roguetown/helmet/heavy/barbute/visor/iron,
+		"Iron Pigface Bascinet" = /obj/item/clothing/head/roguetown/helmet/bascinet/pigface/iron,
+		"Iron Hounskull Bascinet" = /obj/item/clothing/head/roguetown/helmet/bascinet/pigface/hounskull/iron,
+		"Iron Roundface Bascinet" = /obj/item/clothing/head/roguetown/helmet/bascinet/pigface/roundface/iron,
+		"Iron Snouted Roundface Bascinet" = /obj/item/clothing/head/roguetown/helmet/bascinet/pigface/roundface/iron/snouted,
+		"Iron Klappvisier Bascinet" = /obj/item/clothing/head/roguetown/helmet/bascinet/etruscan/iron,
+		"Iron Hounskull with Aventail" = /obj/item/clothing/head/roguetown/helmet/heavy/aventail/iron,
+		"Iron Bucket Helm" = /obj/item/clothing/head/roguetown/helmet/heavy/bucket/iron,
+		"Iron Bucket Helmet, Sugarloafed" = /obj/item/clothing/head/roguetown/helmet/heavy/bucket/iron/classic,
+		"Savoyard" = /obj/item/clothing/head/roguetown/helmet/heavy/guard/iron,
+		"Barred Iron Helmet" = /obj/item/clothing/head/roguetown/helmet/heavy/sheriff/iron,
+		"Iron Knight's Helmet" = /obj/item/clothing/head/roguetown/helmet/heavy/knight/old/iron,
+		"Iron Greatplumed Armet" = /obj/item/clothing/head/roguetown/helmet/heavy/knight/iron/greatplume,
+		"Banded Iron Helmet" = /obj/item/clothing/head/roguetown/helmet/sallet/iron/banded,
+		"None",
+	)
+
+/datum/class_choice/ironclad_armor
+	name = "Armor"
+	options = list(
+		"Breastplate, Hauberk, & Kilt" = list(
+			"armor" = /obj/item/clothing/suit/roguetown/armor/plate/cuirass/iron,
+			"shirt" = /obj/item/clothing/suit/roguetown/armor/chainmail/hauberk/iron,
+			"gloves" = /obj/item/clothing/gloves/roguetown/chain/iron,
+			"neck" = /obj/item/clothing/neck/roguetown/bevor/iron,
+			"pants" = /obj/item/clothing/under/roguetown/chainlegs/iron/kilt,
+		),
+		"Half-Plate, Gambeson, & Chausses" = list(
+			"armor" = /obj/item/clothing/suit/roguetown/armor/plate/iron,
+			"shirt" = /obj/item/clothing/suit/roguetown/armor/gambeson,
+			"gloves" = /obj/item/clothing/gloves/roguetown/chain/iron,
+			"neck" = /obj/item/clothing/neck/roguetown/bevor/iron,
+			"pants" = /obj/item/clothing/under/roguetown/chainlegs/iron,
+		),
+		"Banded Iron, Light Gambeson, & Pants" = list(
+			"armor" = /obj/item/clothing/suit/roguetown/armor/plate/iron/banded,
+			"shirt" = /obj/item/clothing/suit/roguetown/armor/gambeson/light,
+			"gloves" = /obj/item/clothing/gloves/roguetown/plate/iron/banded,
+			"neck" = /obj/item/clothing/neck/roguetown/gorget,
+			"pants" = /obj/item/clothing/under/roguetown/tights/black,
+		),
+	)
+
+/datum/class_choice/ironclad_weapon
+	name = "Weapon"
+	options = list(
+		"Executioner's Sword" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_JOURNEYMAN),
+			"backr" = /obj/item/rogueweapon/sword/long/exe,
+		),
+		"Bastard Sword" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_JOURNEYMAN),
+			"beltr" = /obj/item/rogueweapon/scabbard/sword,
+			"backr" = /obj/item/rogueweapon/sword/long/iron,
+		),
+		"Broadsword" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_JOURNEYMAN),
+			"beltr" = /obj/item/rogueweapon/scabbard/sword,
+			"backr" = /obj/item/rogueweapon/sword/long/broadsword,
+		),
+		"Warhammer + Shield" = list(
+			"skills" = list(/datum/skill/combat/maces = SKILL_LEVEL_JOURNEYMAN, /datum/skill/combat/shields = SKILL_LEVEL_JOURNEYMAN),
+			"beltr" = /obj/item/rogueweapon/mace/warhammer,
+			"backr" = /obj/item/rogueweapon/shield/iron,
+		),
+		"Flail + Shield" = list(
+			"skills" = list(/datum/skill/combat/whipsflails = SKILL_LEVEL_JOURNEYMAN, /datum/skill/combat/shields = SKILL_LEVEL_JOURNEYMAN),
+			"beltr" = /obj/item/rogueweapon/flail,
+			"backr" = /obj/item/rogueweapon/shield/iron,
+		),
+		"Studded Flail + Shield" = list(
+			"skills" = list(/datum/skill/combat/whipsflails = SKILL_LEVEL_JOURNEYMAN, /datum/skill/combat/shields = SKILL_LEVEL_JOURNEYMAN),
+			"beltr" = /obj/item/rogueweapon/flail/alt,
+			"backr" = /obj/item/rogueweapon/shield/iron,
+		),
+		"Lucerne" = list(
+			"skills" = list(/datum/skill/combat/polearms = SKILL_LEVEL_JOURNEYMAN),
+			"r_hand" = /obj/item/rogueweapon/eaglebeak/lucerne,
+			"backr" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+		"Greataxe" = list(
+			"skills" = list(/datum/skill/combat/axes = SKILL_LEVEL_JOURNEYMAN),
+			"r_hand" = /obj/item/rogueweapon/greataxe,
+			"backr" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+		"Greatflail" = list(
+			"skills" = list(/datum/skill/combat/whipsflails = SKILL_LEVEL_JOURNEYMAN),
+			"r_hand" = /obj/item/rogueweapon/flail/peasantwarflail/iron,
+			"backr" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+		"Banded Iron Sword + Shield" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_JOURNEYMAN, /datum/skill/combat/shields = SKILL_LEVEL_JOURNEYMAN),
+			"beltr" = /obj/item/rogueweapon/sword/short/iron/banded,
+			"backr" = /obj/item/rogueweapon/shield/iron,
+		),
+	)
 
 /datum/advclass/sfighter/mhunter
 	name = "Exorcist"
@@ -487,6 +533,12 @@
 	traits_applied = list(TRAIT_STEELHEARTED, TRAIT_PURITAN_ADVENTURER, TRAIT_ALCHEMY_EXPERT, TRAIT_EXPERT_HUNTER)
 	maximum_possible_slots = 5 //Not a Wretch or Towner, but still conditionally lethal for an Adventurer - especially with steel coverage and round-start access to silver weapons. Adjust the amount of available slots as needed.
 	vice_limits = list(/datum/charflaw/silverweakness)
+	subclass_choices = list(
+		/datum/class_choice/exorcist_weapon,
+		/datum/class_choice/exorcist_sidearm,
+		/datum/class_choice/exorcist_discipline,
+		/datum/class_choice/exorcist_helm,
+	)
 	subclass_stats = list(
 		STATKEY_STR = 2,
 		STATKEY_PER = 2,
@@ -506,7 +558,6 @@
 		/datum/skill/craft/alchemy = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/misc/hunting = SKILL_LEVEL_APPRENTICE,
 		)
-	extra_context = "This subclass can choose a silver weapon to spawn with, and has three disciplines to pick from: each one provides a different level of armor training, a unique trait, and a minor one-point boon to certain stats. 'Old' characters are more proficient in this subclass."
 
 /datum/outfit/job/roguetown/adventurer/mhunter/pre_equip(mob/living/carbon/human/H, visualsOnly)
 	..()
@@ -514,179 +565,6 @@
 	to_chat(H, span_warning("You are a specialist who hunts terrible monsters; nitebeasts, vampyres, deadites and more. Your humenity might be limiting - but with silver weapons and steel maille, you may yet slight the odds in your favor."))
 	add_verb(H, /mob/living/carbon/human/proc/faith_test) //Allows the Exorcist to interrogate others for their faith. Trait's agnostically worded, to allow more flexiable usage by Pantheoneers and Ascendants in this role.
 	add_verb(H, /mob/living/carbon/human/proc/torture_victim) //Not as scary as it sounds. Mostly. Okay, just a little bit.
-	if(H.mind)
-		var/silver = list("Silver Dagger","Silver Shortsword","Silver Arming Sword","Silver Rapier","Silver Longsword","Silver Broadsword","Silver Executioner Sword","Silver Mace","Silver Warhammer","Silver Morningstar","Silver Whip","Silver War Axe","Silver Tomahawk","Silver Poleaxe","Silver Spear","Silver Halberd","Silver Quarterstaff","Silver Katar (+1 Athletics)","Silver Claws (+1 Athletics)","Silver Knuckledusters (+1 Athletics)", "Stake Launcher + 24 Shotstakes")
-		var/silver_choice = tgui_input_list(H, "Choose your WEAPON.", "PREPARE YOUR ARMS.", silver) //Trim down to five or six choices, later? See what's the most popular, first. Gives people a chance to experiment with all of the new silver weapons.
-		switch(silver_choice)
-			if("Silver Dagger")
-				H.adjust_skillrank_up_to(/datum/skill/combat/knives, SKILL_LEVEL_JOURNEYMAN, TRUE)
-				r_hand = /obj/item/rogueweapon/huntingknife/idagger/steel/silver
-				beltr = /obj/item/rogueweapon/scabbard/sheath
-			if("Silver Shortsword")
-				H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_JOURNEYMAN, TRUE)
-				r_hand = /obj/item/rogueweapon/sword/short/silver
-				beltr = /obj/item/rogueweapon/scabbard/sword
-			if("Silver Arming Sword")
-				H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_JOURNEYMAN, TRUE)
-				r_hand = /obj/item/rogueweapon/sword/silver
-				beltr = /obj/item/rogueweapon/scabbard/sword
-			if("Silver Rapier")
-				H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_JOURNEYMAN, TRUE)
-				r_hand = /obj/item/rogueweapon/sword/rapier/silver
-				beltr = /obj/item/rogueweapon/scabbard/sword
-			if("Silver Longsword")
-				H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_JOURNEYMAN, TRUE)
-				r_hand = /obj/item/rogueweapon/sword/long/silver
-				beltr = /obj/item/rogueweapon/scabbard/sword
-			if("Silver Broadsword")
-				H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_JOURNEYMAN, TRUE)
-				r_hand = /obj/item/rogueweapon/sword/long/broadsword/silver
-				beltr = /obj/item/rogueweapon/scabbard/sword
-			if("Silver Executioner Sword")
-				H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_JOURNEYMAN, TRUE)
-				r_hand = /obj/item/rogueweapon/sword/long/exe/silver
-			if("Silver Mace")
-				H.adjust_skillrank_up_to(/datum/skill/combat/maces, SKILL_LEVEL_JOURNEYMAN, TRUE)
-				r_hand = /obj/item/rogueweapon/mace/steel/silver
-			if("Silver Warhammer")
-				H.adjust_skillrank_up_to(/datum/skill/combat/maces, SKILL_LEVEL_JOURNEYMAN, TRUE)
-				r_hand = /obj/item/rogueweapon/mace/warhammer/steel/silver
-			if("Silver Morningstar")
-				H.adjust_skillrank_up_to(/datum/skill/combat/whipsflails, SKILL_LEVEL_JOURNEYMAN, TRUE)
-				r_hand = /obj/item/rogueweapon/flail/sflail/silver
-			if("Silver Whip")
-				H.adjust_skillrank_up_to(/datum/skill/combat/whipsflails, SKILL_LEVEL_JOURNEYMAN, TRUE)
-				r_hand = /obj/item/rogueweapon/whip/silver
-			if("Silver War Axe")
-				H.adjust_skillrank_up_to(/datum/skill/combat/axes, SKILL_LEVEL_JOURNEYMAN, TRUE)
-				r_hand = /obj/item/rogueweapon/stoneaxe/battle/silver
-			if("Silver Tomahawk")
-				H.adjust_skillrank_up_to(/datum/skill/combat/axes, SKILL_LEVEL_JOURNEYMAN, TRUE)
-				r_hand = /obj/item/rogueweapon/stoneaxe/handaxe/silver
-			if("Silver Poleaxe")
-				H.adjust_skillrank_up_to(/datum/skill/combat/axes, SKILL_LEVEL_JOURNEYMAN, TRUE)
-				r_hand = /obj/item/rogueweapon/greataxe/steel/knight/silver
-				backr = /obj/item/rogueweapon/scabbard/gwstrap
-			if("Silver Spear")
-				H.adjust_skillrank_up_to(/datum/skill/combat/polearms, SKILL_LEVEL_JOURNEYMAN, TRUE)
-				r_hand = /obj/item/rogueweapon/spear/silver
-				backr = /obj/item/rogueweapon/scabbard/gwstrap
-			if("Silver Halberd")
-				H.adjust_skillrank_up_to(/datum/skill/combat/polearms, SKILL_LEVEL_JOURNEYMAN, TRUE)
-				r_hand = /obj/item/rogueweapon/halberd/silver
-				backr = /obj/item/rogueweapon/scabbard/gwstrap
-			if("Silver Quarterstaff")
-				H.adjust_skillrank_up_to(/datum/skill/combat/staves, SKILL_LEVEL_JOURNEYMAN, TRUE)
-				r_hand = /obj/item/rogueweapon/woodstaff/quarterstaff/steel/silver
-				backr = /obj/item/rogueweapon/scabbard/gwstrap
-			if("Silver Katar (+1 Athletics)")	//For these 2 unarmed weapon options, get a level of athletics as a consolation prize, since this class gets jman unarmed already, and expert would be OP.
-				if(H.age != AGE_OLD)	//BUT ONLY IF THE CHARACTER IS NOT OLD, because old exorcists get expert EVERYTHING anyway, no need for compensation.
-					H.adjust_skillrank_up_to(/datum/skill/misc/athletics, SKILL_LEVEL_EXPERT, TRUE)
-				r_hand = /obj/item/rogueweapon/katar/silver
-			if("Silver Claws (+1 Athletics)")
-				if(H.age != AGE_OLD)
-					H.adjust_skillrank_up_to(/datum/skill/misc/athletics, SKILL_LEVEL_EXPERT, TRUE)
-				r_hand = /obj/item/rogueweapon/handclaw/gronn/silver
-			if("Silver Knuckledusters (+1 Athletics)")
-				if(H.age != AGE_OLD)
-					H.adjust_skillrank_up_to(/datum/skill/misc/athletics, SKILL_LEVEL_EXPERT, TRUE)
-				r_hand = /obj/item/clothing/gloves/roguetown/knuckles/silver
-			if("Stake Launcher + 24 Shotstakes")
-				H.adjust_skillrank_up_to(/datum/skill/combat/crossbows, SKILL_LEVEL_JOURNEYMAN, TRUE)
-				r_hand = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/staker
-				beltr = /obj/item/quiver/bolt/stake/standard
-
-		var/sidearm = list("Dagger", "Parrying Dagger", "Heavy Dagger", "Broadsword", "Greatshield", "Stake Launcher", "Blessed Silver Stake", "Blessed Silver Hunting Knife", "Blessed Silver Shovel")
-		var/sidearm_choice = tgui_input_list(H, "Choose your SIDEARM.", "SAY YOUR PRAYERS.", sidearm)
-		switch(sidearm_choice)
-			if("Dagger")
-				l_hand = /obj/item/rogueweapon/huntingknife/idagger/steel
-				H.adjust_skillrank_up_to(/datum/skill/combat/knives, SKILL_LEVEL_JOURNEYMAN, TRUE)
-			if("Parrying Dagger")
-				l_hand = /obj/item/rogueweapon/huntingknife/idagger/steel/parrying
-				H.adjust_skillrank_up_to(/datum/skill/combat/knives, SKILL_LEVEL_JOURNEYMAN, TRUE)
-			if("Heavy Dagger")
-				l_hand = /obj/item/rogueweapon/huntingknife/combat
-				H.adjust_skillrank_up_to(/datum/skill/combat/knives, SKILL_LEVEL_JOURNEYMAN, TRUE)
-			if("Broadsword")
-				H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_JOURNEYMAN, TRUE)
-				l_hand = /obj/item/rogueweapon/sword/long/broadsword/steel
-			if("Greatshield")
-				if(ispath(r_hand, /obj/item/rogueweapon/handclaw) || ispath(r_hand, /obj/item/rogueweapon/katar))
-					backr = /obj/item/rogueweapon/shield/tower/metal
-				else
-					l_hand = /obj/item/rogueweapon/shield/tower/metal
-				H.adjust_skillrank_up_to(/datum/skill/combat/shields, SKILL_LEVEL_JOURNEYMAN, TRUE)
-			if("Stake Launcher")
-				l_hand = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/staker
-				H.adjust_skillrank_up_to(/datum/skill/combat/crossbows, SKILL_LEVEL_JOURNEYMAN, TRUE)
-			if("Blessed Silver Stake")
-				l_hand = /obj/item/rogueweapon/huntingknife/idagger/steel/silver/stake/preblessed
-				H.adjust_skillrank_up_to(/datum/skill/combat/knives, SKILL_LEVEL_JOURNEYMAN, TRUE)
-			if("Blessed Silver Hunting Knife")
-				l_hand = /obj/item/rogueweapon/huntingknife/combat/silver/preblessed
-				H.adjust_skillrank_up_to(/datum/skill/combat/knives, SKILL_LEVEL_JOURNEYMAN, TRUE)
-			if("Blessed Silver Shovel")
-				l_hand = /obj/item/rogueweapon/shovel/silver/preblessed //Unlocks the secret 'Shovel Knight' subclass. No dagger skills if you take this. Doesn't scale off anything, I think. Raw style.
-
-		var/discipline = list("Sanguine - Silverblooded (+I INT)", "Swiftfooted - Dodgemaster (+I SPD)", "Stalwart - Platearmorable (+I CON / -I SPD)")
-		var/discipline_choice = tgui_input_list(H, "Choose your DISCIPLINE.", "FACE YOUR NIGHTMARE.", discipline)
-		switch(discipline_choice)
-			if("Sanguine - Silverblooded (+I INT)")
-				ADD_TRAIT(H, TRAIT_MEDIUMARMOR, TRAIT_GENERIC)
-				ADD_TRAIT(H, TRAIT_SILVER_BLESSED, TRAIT_GENERIC) //'Witcher' archetype. Well-rounded, and vamp immune, but not exceptional in any particular field.
-				H.change_stat(STATKEY_INT, 1)
-				head = /obj/item/clothing/head/roguetown/puritan/armored
-				armor = /obj/item/clothing/suit/roguetown/shirt/undershirt/puritan
-				shirt = /obj/item/clothing/suit/roguetown/armor/chainmail/hauberk
-				belt = /obj/item/storage/belt/rogue/leather/black
-			if("Swiftfooted - Dodgemaster (+I SPD)")
-				ADD_TRAIT(H, TRAIT_DODGEEXPERT, TRAIT_GENERIC) //'Puritan' archetype. Closer to the Roguetown-era Inquisitor in portrayal. No armor training, but overprepared with silver throwing daggers and excellent evasive maneuvers.
-				H.change_stat(STATKEY_SPD, 1)
-				H.adjust_skillrank_up_to(/datum/skill/misc/sneaking, SKILL_LEVEL_JOURNEYMAN, TRUE)
-				head = /obj/item/clothing/head/roguetown/puritan
-				armor = /obj/item/clothing/suit/roguetown/shirt/undershirt/puritan
-				shirt = /obj/item/clothing/suit/roguetown/armor/chainmail/besilked
-				belt = /obj/item/storage/belt/rogue/leather/tossbelt/blade/black/silver
-			if("Stalwart - Platearmorable (+I CON / -I SPD)")
-				ADD_TRAIT(H, TRAIT_HEAVYARMOR, TRAIT_GENERIC)
-				ADD_TRAIT(H, TRAIT_ZOMBIE_IMMUNE, TRAIT_GENERIC) //'Templar' archetype. Blessings protect from the Rot, while opening the opportunity for heavy armor usage. Well-protected and resilient, but slower and visibly identifiable as a prioritable threat.
-				H.change_stat(STATKEY_CON, 1)
-				H.change_stat(STATKEY_SPD, -1)
-				armor = /obj/item/clothing/suit/roguetown/armor/plate/cuirass/fluted
-				shirt = /obj/item/clothing/suit/roguetown/shirt/undershirt/puritan
-				belt = /obj/item/storage/belt/rogue/leather/black
-				var/helmets = list("Puritan's Armored Hat", "Visored Sallet","Snouted Visored Sallet", "Volfskulle Bascinet", "Fluted Armet", "Fluted Armet With Greatplume", "Sugarloaf Greathelm", "Barbute Greathelm", "Snouted Burgonet", "Pigface Bascinet", "Roundface Bascinet","Snouted Roundface Bascinet")
-				var/helmet_choice = tgui_input_list(H, "Choose your VISAGE.", "GET PSYCHED.", helmets)
-				switch(helmet_choice)
-					if("Puritan's Armored Hat")
-						head = /obj/item/clothing/head/roguetown/puritan/armored
-					if("Visored Sallet")
-						head = /obj/item/clothing/head/roguetown/helmet/sallet/visored
-					if("Snouted Visored Sallet")
-						head = /obj/item/clothing/head/roguetown/helmet/sallet/visored/snouted
-					if("Volfskulle Bascinet")
-						head = /obj/item/clothing/head/roguetown/helmet/heavy/volfplate/light
-					if("Fluted Armet")
-						head = /obj/item/clothing/head/roguetown/helmet/heavy/knight/fluted
-					if("Fluted Armet With Greatplume")
-						head = /obj/item/clothing/head/roguetown/helmet/heavy/knight/greatplume/fluted
-					if("Sugarloaf Greathelm")
-						head = /obj/item/clothing/head/roguetown/helmet/heavy/bucket/crusader
-					if("Barbute Greathelm")
-						head = /obj/item/clothing/head/roguetown/helmet/heavy/barbute/great
-					if("Snouted Burgonet")
-						head = /obj/item/clothing/head/roguetown/helmet/heavy/burgonet
-					if("Pigface Bascinet")
-						head = /obj/item/clothing/head/roguetown/helmet/bascinet/pigface
-					if("Roundface Bascinet")
-						head = /obj/item/clothing/head/roguetown/helmet/bascinet/pigface/roundface
-					if("Snouted Roundface Bascinet")
-						head = /obj/item/clothing/head/roguetown/helmet/bascinet/pigface/roundface/snouted
-		if(r_hand == /obj/item/rogueweapon/stoneaxe/handaxe/silver && belt == /obj/item/storage/belt/rogue/leather/black)
-			r_hand = null
-			belt = /obj/item/storage/belt/rogue/leather/tossbelt/tomahawk/black/silver
-
 	shoes = /obj/item/clothing/shoes/roguetown/boots/leather/reinforced
 	pants = /obj/item/clothing/under/roguetown/tights/puritan
 	cloak = /obj/item/clothing/cloak/cape/puritan
@@ -715,6 +593,217 @@
 
 	//Old people get the option to become glass cannons. Expert Knives + Expert in their chosen weapon, but a permenant -I STR, -I PER, -2 SPD and -2 CON debuff.
 
+/datum/class_choice/exorcist_weapon
+	name = "Weapon"
+	desc = "PREPARE YOUR ARMS."
+	options = list( //Trim down to five or six choices, later? See what's the most popular, first. Gives people a chance to experiment with all of the new silver weapons.
+		"Silver Dagger" = list(
+			"skills" = list(/datum/skill/combat/knives = SKILL_LEVEL_JOURNEYMAN),
+			"r_hand" = /obj/item/rogueweapon/huntingknife/idagger/steel/silver,
+			"beltr" = /obj/item/rogueweapon/scabbard/sheath,
+		),
+		"Silver Shortsword" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_JOURNEYMAN),
+			"r_hand" = /obj/item/rogueweapon/sword/short/silver,
+			"beltr" = /obj/item/rogueweapon/scabbard/sword,
+		),
+		"Silver Arming Sword" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_JOURNEYMAN),
+			"r_hand" = /obj/item/rogueweapon/sword/silver,
+			"beltr" = /obj/item/rogueweapon/scabbard/sword,
+		),
+		"Silver Rapier" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_JOURNEYMAN),
+			"r_hand" = /obj/item/rogueweapon/sword/rapier/silver,
+			"beltr" = /obj/item/rogueweapon/scabbard/sword,
+		),
+		"Silver Longsword" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_JOURNEYMAN),
+			"r_hand" = /obj/item/rogueweapon/sword/long/silver,
+			"beltr" = /obj/item/rogueweapon/scabbard/sword,
+		),
+		"Silver Broadsword" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_JOURNEYMAN),
+			"r_hand" = /obj/item/rogueweapon/sword/long/broadsword/silver,
+			"beltr" = /obj/item/rogueweapon/scabbard/sword,
+		),
+		"Silver Executioner Sword" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_JOURNEYMAN),
+			"r_hand" = /obj/item/rogueweapon/sword/long/exe/silver,
+		),
+		"Silver Mace" = list(
+			"skills" = list(/datum/skill/combat/maces = SKILL_LEVEL_JOURNEYMAN),
+			"r_hand" = /obj/item/rogueweapon/mace/steel/silver,
+		),
+		"Silver Warhammer" = list(
+			"skills" = list(/datum/skill/combat/maces = SKILL_LEVEL_JOURNEYMAN),
+			"r_hand" = /obj/item/rogueweapon/mace/warhammer/steel/silver,
+		),
+		"Silver Morningstar" = list(
+			"skills" = list(/datum/skill/combat/whipsflails = SKILL_LEVEL_JOURNEYMAN),
+			"r_hand" = /obj/item/rogueweapon/flail/sflail/silver,
+		),
+		"Silver Whip" = list(
+			"skills" = list(/datum/skill/combat/whipsflails = SKILL_LEVEL_JOURNEYMAN),
+			"r_hand" = /obj/item/rogueweapon/whip/silver,
+		),
+		"Silver War Axe" = list(
+			"skills" = list(/datum/skill/combat/axes = SKILL_LEVEL_JOURNEYMAN),
+			"r_hand" = /obj/item/rogueweapon/stoneaxe/battle/silver,
+		),
+		"Silver Tomahawk" = list(
+			"skills" = list(/datum/skill/combat/axes = SKILL_LEVEL_JOURNEYMAN),
+			"r_hand" = /obj/item/rogueweapon/stoneaxe/handaxe/silver,
+		),
+		"Silver Poleaxe" = list(
+			"skills" = list(/datum/skill/combat/axes = SKILL_LEVEL_JOURNEYMAN),
+			"r_hand" = /obj/item/rogueweapon/greataxe/steel/knight/silver,
+			"backr" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+		"Silver Spear" = list(
+			"skills" = list(/datum/skill/combat/polearms = SKILL_LEVEL_JOURNEYMAN),
+			"r_hand" = /obj/item/rogueweapon/spear/silver,
+			"backr" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+		"Silver Halberd" = list(
+			"skills" = list(/datum/skill/combat/polearms = SKILL_LEVEL_JOURNEYMAN),
+			"r_hand" = /obj/item/rogueweapon/halberd/silver,
+			"backr" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+		"Silver Quarterstaff" = list(
+			"skills" = list(/datum/skill/combat/staves = SKILL_LEVEL_JOURNEYMAN),
+			"r_hand" = /obj/item/rogueweapon/woodstaff/quarterstaff/steel/silver,
+			"backr" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+		"Silver Katar" = list(
+			"desc" = "+1 Athletics",
+			"r_hand" = /obj/item/rogueweapon/katar/silver,
+		),
+		"Silver Ravager Claws" = list(
+			"desc" = "+1 Athletics",
+			"r_hand" = /obj/item/rogueweapon/handclaw/gronn/silver,
+		),
+		"Silver Knuckles" = list(
+			"desc" = "+1 Athletics",
+			"r_hand" = /obj/item/clothing/gloves/roguetown/knuckles/silver,
+		),
+		"Stake Launcher + 24 Shotstakes" = list(
+			"skills" = list(/datum/skill/combat/crossbows = SKILL_LEVEL_JOURNEYMAN),
+			"r_hand" = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/staker,
+			"beltr" = /obj/item/quiver/bolt/stake/standard,
+		),
+	)
+
+/datum/class_choice/exorcist_weapon/apply(mob/living/carbon/human/H, datum/outfit/outfit, option)
+	..()
+	if(!(option in list("Silver Katar", "Silver Ravager Claws", "Silver Knuckles")))	//For these 2 unarmed weapon options, get a level of athletics as a consolation prize, since this class gets jman unarmed already, and expert would be OP.
+		return
+	if(H.age != AGE_OLD)	//BUT ONLY IF THE CHARACTER IS NOT OLD, because old exorcists get expert EVERYTHING anyway, no need for compensation.
+		H.adjust_skillrank_up_to(/datum/skill/misc/athletics, SKILL_LEVEL_EXPERT, TRUE)
+
+/datum/class_choice/exorcist_sidearm
+	name = "Sidearm"
+	desc = "SAY YOUR PRAYERS."
+	options = list(
+		"Steel Dagger" = list(
+			"skills" = list(/datum/skill/combat/knives = SKILL_LEVEL_JOURNEYMAN),
+			"l_hand" = /obj/item/rogueweapon/huntingknife/idagger/steel,
+		),
+		"Steel Parrying Dagger" = list(
+			"skills" = list(/datum/skill/combat/knives = SKILL_LEVEL_JOURNEYMAN),
+			"l_hand" = /obj/item/rogueweapon/huntingknife/idagger/steel/parrying,
+		),
+		"Seax" = list(
+			"skills" = list(/datum/skill/combat/knives = SKILL_LEVEL_JOURNEYMAN),
+			"l_hand" = /obj/item/rogueweapon/huntingknife/combat,
+		),
+		"Steel Broadsword" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_JOURNEYMAN),
+			"l_hand" = /obj/item/rogueweapon/sword/long/broadsword/steel,
+		),
+		"Kite Shield" = list(
+			"skills" = list(/datum/skill/combat/shields = SKILL_LEVEL_JOURNEYMAN),
+			"l_hand" = /obj/item/rogueweapon/shield/tower/metal,
+		),
+		"Stake Launcher" = list(
+			"skills" = list(/datum/skill/combat/crossbows = SKILL_LEVEL_JOURNEYMAN),
+			"l_hand" = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/staker,
+		),
+		"Blessed Silver Stake" = list(
+			"skills" = list(/datum/skill/combat/knives = SKILL_LEVEL_JOURNEYMAN),
+			"l_hand" = /obj/item/rogueweapon/huntingknife/idagger/steel/silver/stake/preblessed,
+		),
+		"Blessed Silver Hunting Knife" = list(
+			"skills" = list(/datum/skill/combat/knives = SKILL_LEVEL_JOURNEYMAN),
+			"l_hand" = /obj/item/rogueweapon/huntingknife/combat/silver/preblessed,
+		),
+		"Blessed Silver Shovel" = list(
+			"l_hand" = /obj/item/rogueweapon/shovel/silver/preblessed, //Unlocks the secret 'Shovel Knight' subclass. No dagger skills if you take this. Doesn't scale off anything, I think. Raw style.
+		),
+	)
+
+/datum/class_choice/exorcist_sidearm/apply(mob/living/carbon/human/H, datum/outfit/outfit, option)
+	..()
+	if(option == "Kite Shield" && (ispath(outfit.r_hand, /obj/item/rogueweapon/handclaw) || ispath(outfit.r_hand, /obj/item/rogueweapon/katar)))
+		outfit.l_hand = null
+		outfit.backr = /obj/item/rogueweapon/shield/tower/metal
+
+/datum/class_choice/exorcist_discipline
+	name = "Discipline"
+	desc = "FACE YOUR NIGHTMARE."
+	options = list(
+		"Sanguine - Silverblooded" = list(
+			"traits" = list(TRAIT_MEDIUMARMOR, TRAIT_SILVER_BLESSED), //'Witcher' archetype. Well-rounded, and vamp immune, but not exceptional in any particular field.
+			"stats" = list(STATKEY_INT = 1),
+			"head" = /obj/item/clothing/head/roguetown/puritan/armored,
+			"armor" = /obj/item/clothing/suit/roguetown/shirt/undershirt/puritan,
+			"shirt" = /obj/item/clothing/suit/roguetown/armor/chainmail/hauberk,
+			"belt" = /obj/item/storage/belt/rogue/leather/black,
+		),
+		"Swiftfooted - Dodgemaster" = list(
+			"traits" = list(TRAIT_DODGEEXPERT), //'Puritan' archetype. Closer to the Roguetown-era Inquisitor in portrayal. No armor training, but overprepared with silver throwing daggers and excellent evasive maneuvers.
+			"stats" = list(STATKEY_SPD = 1),
+			"skills" = list(/datum/skill/misc/sneaking = SKILL_LEVEL_JOURNEYMAN),
+			"head" = /obj/item/clothing/head/roguetown/puritan,
+			"armor" = /obj/item/clothing/suit/roguetown/shirt/undershirt/puritan,
+			"shirt" = /obj/item/clothing/suit/roguetown/armor/chainmail/besilked,
+			"belt" = /obj/item/storage/belt/rogue/leather/tossbelt/blade/black/silver,
+		),
+		"Stalwart - Platearmorable" = list(
+			"traits" = list(TRAIT_HEAVYARMOR, TRAIT_ZOMBIE_IMMUNE), //'Templar' archetype. Blessings protect from the Rot, while opening the opportunity for heavy armor usage. Well-protected and resilient, but slower and visibly identifiable as a prioritable threat.
+			"stats" = list(STATKEY_CON = 1, STATKEY_SPD = -1),
+			"armor" = /obj/item/clothing/suit/roguetown/armor/plate/cuirass/fluted,
+			"shirt" = /obj/item/clothing/suit/roguetown/shirt/undershirt/puritan,
+			"belt" = /obj/item/storage/belt/rogue/leather/black,
+		),
+	)
+
+/datum/class_choice/exorcist_discipline/apply(mob/living/carbon/human/H, datum/outfit/outfit, option)
+	..()
+	if(outfit.r_hand == /obj/item/rogueweapon/stoneaxe/handaxe/silver && outfit.belt == /obj/item/storage/belt/rogue/leather/black)
+		outfit.r_hand = null
+		outfit.belt = /obj/item/storage/belt/rogue/leather/tossbelt/tomahawk/black/silver
+
+/datum/class_choice/exorcist_helm
+	name = "Helmet"
+	desc = "GET PSYCHED."
+	slot = "head"
+	requires = list("Discipline" = "Stalwart - Platearmorable")
+	options = list(
+		"Puritan's Armored Hat" = /obj/item/clothing/head/roguetown/puritan/armored,
+		"Visored Sallet" = /obj/item/clothing/head/roguetown/helmet/sallet/visored,
+		"Snouted Visored Sallet" = /obj/item/clothing/head/roguetown/helmet/sallet/visored/snouted,
+		"Volfskulle Bascinet" = /obj/item/clothing/head/roguetown/helmet/heavy/volfplate/light,
+		"Fluted Armet" = /obj/item/clothing/head/roguetown/helmet/heavy/knight/fluted,
+		"Fluted Armet with Greatplume" = /obj/item/clothing/head/roguetown/helmet/heavy/knight/greatplume/fluted,
+		"Sugarloaf Helmet" = /obj/item/clothing/head/roguetown/helmet/heavy/bucket/crusader,
+		"Great Barbute" = /obj/item/clothing/head/roguetown/helmet/heavy/barbute/great,
+		"Snouted Burgonet" = /obj/item/clothing/head/roguetown/helmet/heavy/burgonet,
+		"Pigface Bascinet" = /obj/item/clothing/head/roguetown/helmet/bascinet/pigface,
+		"Roundface Bascinet" = /obj/item/clothing/head/roguetown/helmet/bascinet/pigface/roundface,
+		"Snouted Roundface Bascinet" = /obj/item/clothing/head/roguetown/helmet/bascinet/pigface/roundface/snouted,
+	)
+
 /datum/advclass/sfighter/deprived
 	name = "Deprived"
 	tutorial = "You are a vagrant. Your skin itches at the thought of wearing proper armor. Not after everything was taken from you. Armed with a piece of wood, it's only through your body that you endure. At least you aren't bothered by the lack of comfort like most others."
@@ -737,6 +826,9 @@
 		/datum/skill/combat/shields = SKILL_LEVEL_JOURNEYMAN
 	)
 	extra_context = "Challenge class. You don't get natural armor nor possessions save for a club and a wooden shield. You are ascetic in nature, requiring little for comfort."
+	subclass_choices = list(
+		/datum/class_choice/deprived_weapon,
+	)
 
 /datum/outfit/job/roguetown/adventurer/deprived/pre_equip(mob/living/carbon/human/H, visualsOnly)
 	..()
@@ -745,12 +837,16 @@
 	if(H.mind)
 		l_hand = /obj/item/rogueweapon/shield/wood/deprived
 		pants = /obj/item/clothing/under/roguetown/loincloth/deprived
-	var/weapons = list("Broken Blade","Ghastly Club")
-	var/weapon_choice = tgui_input_list(H, "Choose your..... WEAPON.", "TAKE UP ARMS.", weapons)
-	switch(weapon_choice)
-		if("Broken Blade")
-			H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_JOURNEYMAN, TRUE)
-			r_hand = /obj/item/rogueweapon/sword/broken
-		if("Ghastly Club")
-			H.adjust_skillrank_up_to(/datum/skill/combat/maces, SKILL_LEVEL_JOURNEYMAN, TRUE)
-			r_hand = /obj/item/rogueweapon/mace/woodclub/deprived
+
+/datum/class_choice/deprived_weapon
+	name = "Weapon"
+	options = list(
+		"Broken Sword" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_JOURNEYMAN),
+			"r_hand" = /obj/item/rogueweapon/sword/broken,
+		),
+		"Warped Club" = list(
+			"skills" = list(/datum/skill/combat/maces = SKILL_LEVEL_JOURNEYMAN),
+			"r_hand" = /obj/item/rogueweapon/mace/woodclub/deprived,
+		),
+	)

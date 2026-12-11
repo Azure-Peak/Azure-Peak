@@ -12,10 +12,13 @@
 	var/is_infinite = FALSE
 	materia = list(/datum/materia_aspect/water)
 	var/closed = FALSE // DO NOT rely on this, use reagent_flags/spillable instead. Originally from /bottle, moved here to reduce istype() checks.
+	var/widesplash = FALSE
 
 /obj/item/reagent_containers/glass/get_mechanics_examine(mob/user)
 	. = ..()
 	. += span_info("Right click on someone to offer your glass to them. If someone else offers a glass to you in response, they'll clink together in celebration!")
+	if(widesplash)
+		. += span_info("Splashing this soaks the target and also wets everything on the tiles around it, putting out fires there.")
 
 /obj/item/reagent_containers/glass/examine(mob/user)
 	. = ..()
@@ -25,6 +28,18 @@
 			return
 		if(is_infinite)
 			. += span_notice("It's been touched by the Lady... it won't run dry, for now.")
+
+/obj/item/reagent_containers/glass/proc/splash(atom/target, mob/user)
+	if(widesplash)
+		for(var/turf/T in range(1, get_turf(target)))
+			if(T != target)
+				reagents.reaction(T, TOUCH, 1/9)
+			for(var/atom/movable/AM as anything in T)
+				if(AM != target && AM != user)
+					reagents.reaction(AM, TOUCH, 1/9)
+	reagents.reaction(target, TOUCH)
+	reagents.clear_reagents()
+
 /obj/item/reagent_containers/glass/proc/reset_infinite()
 	is_infinite = FALSE
 
@@ -85,9 +100,8 @@
 		if(isturf(target) && reagents.reagent_list.len && thrownby)
 			log_combat(thrownby, target, "splashed (thrown) [english_list(reagents.reagent_list)]")
 			message_admins("[ADMIN_LOOKUPFLW(thrownby)] splashed (thrown) [english_list(reagents.reagent_list)] on [target] at [ADMIN_VERBOSEJMP(target)].")
-		reagents.reaction(M, TOUCH)
 		log_combat(user, M, "splashed", R)
-		reagents.clear_reagents()
+		splash(M, user)
 		return
 	else if(user.used_intent.type == INTENT_POUR)
 		if(!canconsume(M, user))
@@ -222,8 +236,7 @@
 		if(reagents.total_volume && user.used_intent.type == INTENT_SPLASH)
 			user.visible_message(span_danger("[user] splashes the contents of [src] onto [target]!"), \
 								span_notice("I splash the contents of [src] onto [target]."))
-			reagents.reaction(target, TOUCH)
-			reagents.clear_reagents()
+			splash(target, user)
 			return
 
 /obj/item/reagent_containers/glass/afterattack(obj/target, mob/user, proximity)
@@ -245,8 +258,7 @@
 		if(reagents.total_volume && user.used_intent.type == INTENT_SPLASH)
 			user.visible_message(span_danger("[user] splashes the contents of [src] onto [target]!"), \
 								span_notice("I splash the contents of [src] onto [target]."))
-			reagents.reaction(target, TOUCH)
-			reagents.clear_reagents()
+			splash(target, user)
 			return
 
 /obj/item/reagent_containers/glass/attackby(obj/item/I, mob/user, params)
@@ -305,12 +317,12 @@
 	amount_per_transfer_from_this = 25
 	possible_transfer_amounts = list(25)
 	volume = 120
-	flags_inv = HIDEHAIR
 	reagent_flags = OPENCONTAINER
 	obj_flags = CAN_BE_HIT
 	gripped_intents = list(INTENT_POUR)
+	widesplash = TRUE
 	dropshrink = 0.8
-	slot_flags = null
+	slot_flags = ITEM_SLOT_HIP
 	resistance_flags = NONE
 	armor = ARMOR_BUCKET
 	slot_equipment_priority = list( \
@@ -330,6 +342,8 @@
 		switch(tag)
 			if("gen")
 				return list("shrink" = 0.5,"sx" = -5,"sy" = -8,"nx" = 7,"ny" = -9,"wx" = -1,"wy" = -8,"ex" = -1,"ey" = -8,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0,"nturn" = 0,"sturn" = 0,"wturn" = 0,"eturn" = 0,"nflip" = 0,"sflip" = 0,"wflip" = 0,"eflip" = 0)
+			if("onbelt")
+				return list("shrink" = 0.4,"sx" = -4,"sy" = -6,"nx" = 5,"ny" = -6,"wx" = 0,"wy" = -6,"ex" = -1,"ey" = -6,"nturn" = 0,"sturn" = 0,"wturn" = 0,"eturn" = 0,"nflip" = 0,"sflip" = 0,"wflip" = 0,"eflip" = 0,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0)
 
 /obj/item/reagent_containers/glass/bucket/update_icon(dont_fill=FALSE)
 	if(dont_fill)

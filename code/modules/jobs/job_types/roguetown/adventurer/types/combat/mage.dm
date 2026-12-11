@@ -16,6 +16,9 @@
 	)
 	age_mod = /datum/class_age_mod/adv_mage
 	subclass_mage_aspects = list("mastery" = FALSE, "major" = 1, "minor" = 2, "utilities" = 8, "ward" = TRUE)
+	subclass_choices = list(
+		/datum/class_choice/implement,
+	)
 	subclass_skills = list(
 		/datum/skill/combat/staves = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/combat/arcyne = SKILL_LEVEL_JOURNEYMAN,
@@ -45,7 +48,6 @@
 	backl = /obj/item/storage/backpack/rogue/satchel
 	H.dna.species.soundpack_m = GLOB.voice_packs[/datum/voicepack/male/wizard]
 	if(H.mind)
-		backr = choose_implement(H, "lesser")
 		backpack_contents = list(
 			/obj/item/rogueweapon/spellbook = 1,
 			/obj/item/chalk = 1,
@@ -75,6 +77,9 @@
 	)
 	age_mod = /datum/class_age_mod/apprentice_alchemist
 	subclass_mage_aspects = list("mastery" = FALSE, "major" = 1, "minor" = 1, "utilities" = 6, "ward" = TRUE)
+	subclass_choices = list(
+		/datum/class_choice/implement,
+	)
 	subclass_skills = list(
 		/datum/skill/combat/polearms = SKILL_LEVEL_NOVICE,
 		/datum/skill/combat/staves = SKILL_LEVEL_JOURNEYMAN,
@@ -108,8 +113,6 @@
 	beltl = /obj/item/rogueweapon/huntingknife
 	backl = /obj/item/storage/backpack/rogue/satchel
 	H.dna.species.soundpack_m = GLOB.voice_packs[/datum/voicepack/male/wizard]
-	if(H.mind)
-		backr = choose_implement(H, "lesser")
 	backpack_contents = list(
 			/obj/item/rogueweapon/spellbook = 1,
 			/obj/item/chalk = 1,
@@ -139,6 +142,11 @@
 		STATKEY_WIL = 2,
 	)
 	subclass_mage_aspects = list("mastery" = FALSE, "major" = 0, "minor" = 0, "utilities" = 5)
+	subclass_choices = list(
+		/datum/class_choice/spellblade_blade_weapon,
+		/datum/class_choice/spellblade_phalangite_weapon,
+		/datum/class_choice/spellblade_macebearer_weapon,
+	)
 	subclass_skills = list(
 		/datum/skill/misc/climbing = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/combat/shields = SKILL_LEVEL_APPRENTICE,
@@ -171,77 +179,112 @@
 	var/spellblade_chant_selected = prompt_spellblade_choice(H, get_spellblade_chant_html(src, H, "conventional"))
 	var/datum/spellblade_chant/chant = GLOB.spellblade_chants[spellblade_chant_selected]
 	chant.apply_chant(H)
+	given_class_answers = list("Chant" = spellblade_chant_selected)
 
 	armor = /obj/item/clothing/suit/roguetown/armor/leather/heavy/coat
 	backr = /obj/item/rogueweapon/shield/wood
-
-	// used to handle skill assignment automatically
-	var/obj/item/rogueweapon/granted_weapon = null
-	switch(spellblade_chant_selected)
-		if("blade")
-			var/weapons = list("Longsword", "Rapier", "Sabre", "Iron Arming Sword", "Shortsword", "Hwando", "Steel Dagger")
-			var/weapon_choice = tgui_input_list(H, "Choose your weapon.", "TAKE UP ARMS", weapons)
-			beltr = /obj/item/rogueweapon/scabbard/sword
-			switch(weapon_choice)
-				if("Longsword")
-					r_hand = granted_weapon = /obj/item/rogueweapon/sword/long
-				if("Rapier")
-					r_hand = granted_weapon = /obj/item/rogueweapon/sword/rapier
-				if("Sabre")
-					r_hand = granted_weapon = /obj/item/rogueweapon/sword/sabre
-				if("Iron Arming Sword")
-					r_hand = granted_weapon = /obj/item/rogueweapon/sword/iron
-				if("Shortsword")
-					r_hand = granted_weapon = /obj/item/rogueweapon/sword/short
-				if("Hwando")
-					r_hand = granted_weapon = /obj/item/rogueweapon/sword/sabre/mulyeog
-					armor = /obj/item/clothing/suit/roguetown/armor/basiceast
-					gloves = /obj/item/clothing/gloves/roguetown/eastgloves1
-					pants = /obj/item/clothing/under/roguetown/heavy_leather_pants/eastpants1
-					head = /obj/item/clothing/head/roguetown/mentorhat
-					backr = null
-					beltr = /obj/item/rogueweapon/scabbard/sword/kazengun
-				if("Steel Dagger")
-					beltr = granted_weapon = /obj/item/rogueweapon/huntingknife/idagger/steel
-		if("phalangite")
-			var/spear_weapons = list("Spear", "Dory", "Naginata")
-			var/spear_choice = tgui_input_list(H, "Choose your weapon.", "TAKE UP ARMS", spear_weapons)
-			switch(spear_choice)
-				if("Spear")
-					r_hand = granted_weapon = /obj/item/rogueweapon/spear
-					backr = /obj/item/rogueweapon/scabbard/gwstrap
-				if("Dory")
-					r_hand = granted_weapon = /obj/item/rogueweapon/spear/spellblade
-				if("Naginata")
-					r_hand = granted_weapon = /obj/item/rogueweapon/spear/naginata
-					backr = /obj/item/rogueweapon/scabbard/gwstrap
-					armor = /obj/item/clothing/suit/roguetown/armor/basiceast
-					gloves = /obj/item/clothing/gloves/roguetown/eastgloves1
-					pants = /obj/item/clothing/under/roguetown/heavy_leather_pants/eastpants1
-					head = /obj/item/clothing/head/roguetown/mentorhat
-		if("macebearer")
-			var/mace_weapons = list("Mace", "Warhammer", "Goedendag", "Iron Axe", "Greataxe")
-			var/mace_choice = tgui_input_list(H, "Choose your weapon.", "TAKE UP ARMS", mace_weapons)
-			switch(mace_choice)
-				if("Mace")
-					r_hand = granted_weapon = /obj/item/rogueweapon/mace
-				if("Warhammer")
-					r_hand = granted_weapon = /obj/item/rogueweapon/mace/warhammer
-				if("Goedendag")
-					r_hand = granted_weapon = /obj/item/rogueweapon/mace/goden
-					backr = /obj/item/rogueweapon/scabbard/gwstrap
-				if("Iron Axe")
-					r_hand = granted_weapon = /obj/item/rogueweapon/stoneaxe/woodcut
-				if("Greataxe")
-					r_hand = granted_weapon = /obj/item/rogueweapon/greataxe
-					backr = /obj/item/rogueweapon/scabbard/gwstrap
-	if(granted_weapon)
-		H.adjust_skillrank_up_to(granted_weapon::associated_skill, SKILL_LEVEL_JOURNEYMAN, TRUE)
 
 	H.cmode_music = 'sound/music/cmode/adventurer/combat_outlander3.ogg'
 	switch(H.patron?.type)
 		if(/datum/patron/inhumen/zizo)
 			H.cmode_music = 'sound/music/combat_heretic.ogg'
+
+/datum/class_choice/spellblade_blade_weapon
+	name = "Blade Weapon"
+	requires = list("Chant" = "blade")
+	options = list(
+		"Longsword" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_JOURNEYMAN),
+			"r_hand" = /obj/item/rogueweapon/sword/long,
+			"beltr" = /obj/item/rogueweapon/scabbard/sword,
+		),
+		"Rapier" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_JOURNEYMAN),
+			"r_hand" = /obj/item/rogueweapon/sword/rapier,
+			"beltr" = /obj/item/rogueweapon/scabbard/sword,
+		),
+		"Sabre" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_JOURNEYMAN),
+			"r_hand" = /obj/item/rogueweapon/sword/sabre,
+			"beltr" = /obj/item/rogueweapon/scabbard/sword,
+		),
+		"Iron Arming Sword" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_JOURNEYMAN),
+			"r_hand" = /obj/item/rogueweapon/sword/iron,
+			"beltr" = /obj/item/rogueweapon/scabbard/sword,
+		),
+		"Steel Shortsword" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_JOURNEYMAN),
+			"r_hand" = /obj/item/rogueweapon/sword/short,
+			"beltr" = /obj/item/rogueweapon/scabbard/sword,
+		),
+		"Hwando" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_JOURNEYMAN),
+			"r_hand" = /obj/item/rogueweapon/sword/sabre/mulyeog,
+			"armor" = /obj/item/clothing/suit/roguetown/armor/basiceast,
+			"gloves" = /obj/item/clothing/gloves/roguetown/eastgloves1,
+			"pants" = /obj/item/clothing/under/roguetown/heavy_leather_pants/eastpants1,
+			"head" = /obj/item/clothing/head/roguetown/mentorhat,
+			"backr" = null,
+			"beltr" = /obj/item/rogueweapon/scabbard/sword/kazengun,
+		),
+		"Steel Dagger" = list(
+			"skills" = list(/datum/skill/combat/knives = SKILL_LEVEL_JOURNEYMAN),
+			"beltr" = /obj/item/rogueweapon/huntingknife/idagger/steel,
+		),
+	)
+
+/datum/class_choice/spellblade_phalangite_weapon
+	name = "Phalangite Weapon"
+	requires = list("Chant" = "phalangite")
+	options = list(
+		"Spear" = list(
+			"skills" = list(/datum/skill/combat/polearms = SKILL_LEVEL_JOURNEYMAN),
+			"r_hand" = /obj/item/rogueweapon/spear,
+			"backr" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+		"Dory" = list(
+			"skills" = list(/datum/skill/combat/polearms = SKILL_LEVEL_JOURNEYMAN),
+			"r_hand" = /obj/item/rogueweapon/spear/spellblade,
+		),
+		"Naginata" = list(
+			"skills" = list(/datum/skill/combat/polearms = SKILL_LEVEL_JOURNEYMAN),
+			"r_hand" = /obj/item/rogueweapon/spear/naginata,
+			"backr" = /obj/item/rogueweapon/scabbard/gwstrap,
+			"armor" = /obj/item/clothing/suit/roguetown/armor/basiceast,
+			"gloves" = /obj/item/clothing/gloves/roguetown/eastgloves1,
+			"pants" = /obj/item/clothing/under/roguetown/heavy_leather_pants/eastpants1,
+			"head" = /obj/item/clothing/head/roguetown/mentorhat,
+		),
+	)
+
+/datum/class_choice/spellblade_macebearer_weapon
+	name = "Macebearer Weapon"
+	requires = list("Chant" = "macebearer")
+	options = list(
+		"Mace" = list(
+			"skills" = list(/datum/skill/combat/maces = SKILL_LEVEL_JOURNEYMAN),
+			"r_hand" = /obj/item/rogueweapon/mace,
+		),
+		"Warhammer" = list(
+			"skills" = list(/datum/skill/combat/maces = SKILL_LEVEL_JOURNEYMAN),
+			"r_hand" = /obj/item/rogueweapon/mace/warhammer,
+		),
+		"Goedendag" = list(
+			"skills" = list(/datum/skill/combat/maces = SKILL_LEVEL_JOURNEYMAN),
+			"r_hand" = /obj/item/rogueweapon/mace/goden,
+			"backr" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+		"Iron Axe" = list(
+			"skills" = list(/datum/skill/combat/axes = SKILL_LEVEL_JOURNEYMAN),
+			"r_hand" = /obj/item/rogueweapon/stoneaxe/woodcut,
+		),
+		"Greataxe" = list(
+			"skills" = list(/datum/skill/combat/axes = SKILL_LEVEL_JOURNEYMAN),
+			"r_hand" = /obj/item/rogueweapon/greataxe,
+			"backr" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+	)
 
 /datum/advclass/mage/spellsinger
 	name = "Spellsinger"
@@ -255,6 +298,9 @@
 	)
 	// TODO // FULL ON REWORK Bard.
 	subclass_mage_aspects = list("mastery" = FALSE, "major" = 0, "minor" = 2, "utilities" = 8)
+	subclass_choices = list(
+		/datum/class_choice/cantrip,
+	)
 	subclass_skills = list(
 		/datum/skill/misc/climbing = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/misc/music = SKILL_LEVEL_EXPERT,
@@ -289,7 +335,6 @@
 		H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/vicious_mockery)
 		H.mind.AddSpell(new /datum/action/cooldown/spell/arcyne_forge)
 		H.mind.AddSpell(new /datum/action/cooldown/spell/conjure_instrument)
-		grant_poke_spell(H)
 
 	H.cmode_music = 'sound/music/cmode/adventurer/combat_outlander3.ogg'
 	switch(H.patron?.type)
@@ -307,6 +352,9 @@
 		STATKEY_CON = 2
 	)
 	subclass_mage_aspects = list("mastery" = FALSE, "major" = 0, "minor" = 0, "utilities" = 5, ward = TRUE)
+	subclass_choices = list(
+		/datum/class_choice/spellfist_origin,
+	)
 	subclass_skills = list(
 		/datum/skill/combat/wrestling = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/combat/unarmed = SKILL_LEVEL_JOURNEYMAN,
@@ -349,11 +397,6 @@
 		/obj/item/chalk = 1,
 	)
 
-	var/origin = tgui_input_list(H, "Did you study under the Naledi Yogis?", "ORIGIN", list("Yes", "No"))
-	if(origin == "Yes")
-		head = /obj/item/clothing/head/roguetown/roguehood/shalal/hijab/black
-		armor = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy/hierophant/civilian
-
 	if(H.mind)
 		H.mind.AddSpell(new /datum/action/cooldown/spell/fist_of_psydon)
 		H.mind.AddSpell(new /datum/action/cooldown/spell/grasp_of_psydon)
@@ -387,6 +430,17 @@
 
 	H.cmode_music = 'sound/music/cmode/adventurer/combat_outlander3.ogg'
 
+/datum/class_choice/spellfist_origin
+	name = "Origin"
+	desc = "Did you study under the Naledi Yogis?"
+	options = list(
+		"Yes" = list(
+			"head" = /obj/item/clothing/head/roguetown/roguehood/shalal/hijab/black,
+			"armor" = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy/hierophant/civilian,
+		),
+		"No",
+	)
+
 /datum/advclass/mage/spellthief
 	name = "Arcyne Trickster"
 	tutorial = "You are an Arcyne Trickster, a thief and hooligan gifted in the arcyne arts."
@@ -395,6 +449,9 @@
 	cmode_music = 'sound/music/cmode/antag/combat_cutpurse.ogg'
 	traits_applied = list(TRAIT_ARCYNE)
 	subclass_mage_aspects = list("mastery" = FALSE, "major" = 0, "minor" = 2, "utilities" = 8)
+	subclass_choices = list(
+		/datum/class_choice/spellthief_origin,
+	)
 	subclass_stats = list(
 		STATKEY_INT = 2,
 		STATKEY_SPD = 2,
@@ -428,21 +485,22 @@
 	beltr = /obj/item/rogueweapon/huntingknife/idagger/steel
 	backpack_contents = list(/obj/item/flashlight/flare/torch = 1, /obj/item/chalk = 1, /obj/item/rogueweapon/spellbook = 1)
 
-	// This just changes your starting cantrips and if you wear snazzy blue or edgy black.
-	var/origin = tgui_input_list(H, "Arcyne Thief or a Magos Hooligan?", "ORIGIN", list("Arcyne Thief (Aetherknife)", "Magos Hooligan (Magician's Brick)"))
-	if(origin == "Arcyne Thief (Aetherknife)")
-		head = /obj/item/clothing/head/roguetown/headband/monk/barbarian
-		wrists = /obj/item/clothing/wrists/roguetown/bracers/cloth/gladiator
-		cloak = /obj/item/clothing/cloak/raincloak/mortus
-		if(H.mind)
-			H.mind.AddSpell(new /datum/action/cooldown/spell/aetherknife)
-			H.mind.AddSpell(new /datum/action/cooldown/spell/lesser_knock)
-	else
-		head = /obj/item/clothing/head/roguetown/witchhat/mageblue
-		wrists = /obj/item/clothing/wrists/roguetown/bracers/leather
-		cloak = /obj/item/clothing/cloak/raincloak/mageblue
-		if(H.mind)
-			H.mind.AddSpell(new /datum/action/cooldown/spell/magicians_brick)
-			H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/waterbolt)
 	if(H.mind)
 		H.mind.AddSpell(new /datum/action/cooldown/spell/blink)
+
+/datum/class_choice/spellthief_origin
+	name = "Origin"
+	options = list( // This just changes your starting cantrips and if you wear snazzy blue or edgy black.
+		"Arcyne Thief" = list(
+			"head" = /obj/item/clothing/head/roguetown/headband/monk/barbarian,
+			"wrists" = /obj/item/clothing/wrists/roguetown/bracers/cloth/gladiator,
+			"cloak" = /obj/item/clothing/cloak/raincloak/mortus,
+			"spells" = list(/datum/action/cooldown/spell/aetherknife, /datum/action/cooldown/spell/lesser_knock),
+		),
+		"Magos Hooligan" = list(
+			"head" = /obj/item/clothing/head/roguetown/witchhat/mageblue,
+			"wrists" = /obj/item/clothing/wrists/roguetown/bracers/leather,
+			"cloak" = /obj/item/clothing/cloak/raincloak/mageblue,
+			"spells" = list(/datum/action/cooldown/spell/magicians_brick, /datum/action/cooldown/spell/projectile/waterbolt),
+		),
+	)

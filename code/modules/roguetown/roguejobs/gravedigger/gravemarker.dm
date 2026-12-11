@@ -87,25 +87,61 @@
 		to_chat(user, span_notice("I've given the deceased a proper burial. I feel the gods smile upon my actions."))
 	return ..()
 
-/obj/structure/gravemarker/proc/award_burial_favor(atom/movable/container)
-	var/awarded = FALSE
-	for(var/atom/movable/content in container)
-		if(ishuman(content))
-			var/mob/living/carbon/human/corpse = content
-			var/datum/mind/character = corpse.mind || corpse.last_mind
-			if(corpse.stat != DEAD || !character?.key || character.church_burial_favor_given)
+/// Proc that will search inside a given atom for any corpses, and return TRUE if it finds one.
+/proc/pacify_coffin(atom/movable/coffin, mob/user, deep = TRUE)
+	if(!coffin)
+		return FALSE
+	var/success = FALSE
+
+	if(isliving(coffin))
+		if(pacify_corpse(coffin, user))
+			success = TRUE
+
+	for(var/mob/living/corpse in coffin)
+		if(pacify_corpse(corpse, user))
+			success = TRUE
+
+	for(var/obj/item/bodypart/head/head in coffin)
+		if(!head.brainmob)
+			continue
+		if(pacify_corpse(head.brainmob, user))
+			success = TRUE
+
+	// If this is a deep search, we will also search the contents of the coffin to pacify
+	// (EXCEPT MOBS, SINCE WE HANDLED THOSE)
+	if(deep)
+		for(var/atom/movable/stuffing in coffin)
+			if(isliving(stuffing) || istype(stuffing, /obj/item/bodypart/head))
 				continue
-			var/dnr = HAS_TRAIT(corpse, TRAIT_DNR)
-			if(!dnr && character.current == corpse)
-				for(var/mob/dead/observer/ghost in GLOB.observer_list)
-					if(ghost.mind == character && !ghost.can_reenter_corpse)
-						dnr = TRUE
-						break
-			if(dnr)
-				character.church_burial_favor_given = TRUE
-				GLOB.church_favor.earn(50, "NECRA - BURIAL RITES GIVEN")
-				awarded = TRUE
-		else if(!ismob(content))
-			if(award_burial_favor(content))
-				awarded = TRUE
-	return awarded
+			if(pacify_coffin(stuffing, user, deep))
+				success = TRUE
+
+	return success
+
+/// Proc responsible for handling the logic for Necran coins, and for verifying that a corpse isn't still alive.
+/// Needs to exist to be called by pacify_coffin.
+/proc/pacify_corpse(mob/living/corpse, mob/user)
+	// Our quick-and-dirty check to make sure they're really dead.
+	if((corpse.stat != DEAD))
+		return FALSE
+
+	if(ishuman(corpse))
+		var/mob/living/carbon/human/human_corpse = corpse
+		human_corpse.buried = TRUE
+		human_corpse.funeral = TRUE
+		if(istype(human_corpse.mouth, /obj/item/roguecoin) && !HAS_TRAIT(corpse, TRAIT_BURIED_COIN_GIVEN))
+			var/obj/item/roguecoin/coin = human_corpse.mouth
+
+			if(coin.quantity >= 1) // stuffing their mouth full of a fuck ton of coins wont do shit
+				ADD_TRAIT(human_corpse, TRAIT_BURIED_COIN_GIVEN, TRAIT_GENERIC)
+
+				for(var/obj/effect/landmark/underworld/coin_spawn in GLOB.landmarks_list)
+					var/turf/fallen = get_turf(coin_spawn)
+					fallen = locate(fallen.x + rand(-3, 3), fallen.y + rand(-3, 3), fallen.z)
+					new /obj/item/underworld/coin/notracking(fallen)
+					fallen.visible_message(span_warning("A coin falls from above!"))
+					qdel(human_corpse.mouth)
+					human_corpse.update_inv_mouth()
+
+	// If we haven't returned by now, everything looks alright and we return TRUE.
+	return TRUE

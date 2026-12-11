@@ -90,7 +90,7 @@
 		if(string)
 			string += ","
 		string += "Cap Reached"
-	if(earliest_start >= world.time-SSticker.round_start_time)
+	if(earliest_start > world.time-SSticker.round_start_time)
 		if(string)
 			string += ","
 		string +="Too Soon"
@@ -124,7 +124,7 @@
 		return FALSE
 	if(occurrences >= max_occurrences)
 		return FALSE
-	if(earliest_start >= world.time-SSticker.round_start_time)
+	if(earliest_start > world.time-SSticker.round_start_time)
 		return FALSE
 	if(wizardevent != SSevents.wizardmode)
 		return FALSE

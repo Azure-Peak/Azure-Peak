@@ -39,13 +39,11 @@
 	melee_damage_lower = 19
 	melee_damage_upper = 29
 	environment_smash = ENVIRONMENT_SMASH_STRUCTURES
-	milkies = FALSE
 	food_type = list(/obj/item/reagent_containers/food/snacks/rogue/meat,
 	//obj/item/bodypart,
 	//obj/item/organ
 	)
 	footstep_type = FOOTSTEP_MOB_BAREFOOT
-	pooptype = null
 	STACON = 7
 	STASTR = 20
 	STASPD = 13

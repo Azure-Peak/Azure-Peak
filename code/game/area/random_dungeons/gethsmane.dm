@@ -6,7 +6,9 @@
 	droning_sound = 'sound/music/area/magiciantower.ogg'
 	droning_sound_dusk = null
 	droning_sound_night = null
+	dungeon_area = TRUE
 	detail_text = DETAIL_TEXT_SPILLWAY
+	ceiling_protected = TRUE
 
 /area/rogue/under/cave/dungeon1/gethsmane/inner
 	name = "Gethsmane"

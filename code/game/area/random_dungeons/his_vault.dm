@@ -8,6 +8,7 @@
 	droning_sound_dusk = null
 	droning_sound_night = null
 	ceiling_protected = TRUE
+	dungeon_area = TRUE
 	detail_text = DETAIL_TEXT_HIS_VAULT
 
 /area/rogue/under/cave/his_vault/one

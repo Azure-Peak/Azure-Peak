@@ -111,47 +111,6 @@
 			return FALSE
 	return TRUE
 
-/mob/living/proc/combat_sidestep(atom/target, list/offsets, prefer_flank = FALSE)
-	if(QDELETED(target) || !isturf(loc) || !isturf(target.loc))
-		return FALSE
-	if(!(mobility_flags & MOBILITY_STAND))
-		return FALSE
-	var/target_dir = get_dir(src, target)
-	if(!target_dir)
-		return FALSE
-	var/static/list/lateral_offsets = list(-90, -45, 45, 90)
-	if(!length(offsets))
-		offsets = lateral_offsets
-	var/list/candidates = list()
-	for(var/offset in offsets)
-		var/turf/candidate = get_step(src, turn(target_dir, offset))
-		if(check_dodge_turf(candidate))
-			candidates += candidate
-	if(!length(candidates))
-		return FALSE
-	if(prefer_flank && ismob(target))
-		var/mob/victim = target
-		var/list/frontal = list(victim.dir, turn(victim.dir, 45), turn(victim.dir, -45))
-		var/list/flanking = list()
-		for(var/turf/candidate as anything in candidates)
-			if(!(get_dir(victim, candidate) in frontal))
-				flanking += candidate
-		if(length(flanking))
-			candidates = flanking
-	var/turf/step_to = pick(candidates)
-	var/was_fixedeye = fixedeye
-	tempfixeye = TRUE
-	nodirchange = TRUE
-	fixedeye = TRUE
-	var/moved = Move(step_to, get_dir(src, step_to))
-	nodirchange = FALSE
-	tempfixeye = FALSE
-	fixedeye = was_fixedeye
-	face_atom(target)
-	if(moved)
-		ai_controller?.advance_movement_cooldown()
-	return TRUE
-
 /mob/proc/do_dodge(mob/user, turf/dodge_turf)
 	if(dodgecd)
 		return FALSE

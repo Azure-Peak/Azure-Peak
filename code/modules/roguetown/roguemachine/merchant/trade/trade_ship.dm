@@ -65,7 +65,21 @@ GLOBAL_LIST_EMPTY(brewing_recipe_by_reagent)
 	src.expected_favor = round(TRADE_SHIP_EXPECTED_FAVOR * tonnage_scale_mult())
 	roll_bulk_lines(realm)
 	roll_victualling_lines(realm)
+	roll_livestock_lines(realm)
 	roll_cultural_stock(realm)
+
+/datum/trade_ship/proc/roll_livestock_lines(datum/foreign_realm/realm)
+	for(var/list/entry as anything in realm.livestock_demand_pool)
+		if(!prob(LIVESTOCK_SHIP_DEMAND_CHANCE))
+			continue
+		bulk_demands += list(list(
+			"typepath" = "[entry["profile"]]",
+			"good_name" = entry["name"],
+			"qty_target" = rand(entry["qty_min"], entry["qty_max"]),
+			"qty_fulfilled" = 0,
+			"offered_price" = entry["price"],
+			"tag" = TRADE_DEMAND_TAG_LIVESTOCK,
+		))
 
 /datum/trade_ship/proc/tonnage_scale_mult()
 	var/raw = 1.0 + (tonnage - TRADE_SHIP_DEFAULT_TONNAGE) / TRADE_SHIP_TONNAGE_SCALE_SPAN

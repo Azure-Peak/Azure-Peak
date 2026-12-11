@@ -89,6 +89,7 @@
 	var/tokenclaimed = FALSE // Check for having received my medal. FUTURE: Persistent medals.
 
 	var/datum/physiology/physiology
+	var/datum/livestock_brand/livestock_brand
 
 	var/list/datum/bioware = list()
 

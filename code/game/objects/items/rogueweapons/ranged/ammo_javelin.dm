@@ -2,6 +2,7 @@
 //Javelins - Basically spears, but to get them working as proper javelins and able to fit in a bag, they are 'ammo'. (Maybe make an atlatl later?)
 //Only ammo casing, no 'projectiles'. You throw the casing, as weird as it is.
 /obj/item/ammo_casing/caseless/rogue/javelin
+	tumbles_when_thrown = FALSE
 	force = 14
 	throw_speed = 4
 	ammo_weight = 5 // Javelins are bulky — 5 weight each in a javelinbag

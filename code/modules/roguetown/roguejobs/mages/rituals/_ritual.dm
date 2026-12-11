@@ -147,11 +147,13 @@ GLOBAL_LIST_INIT(familiarbindingrituallist, generate_familiarbinding_rituallist(
 	var/category = "Other"
 	var/list/required_atoms = list()
 	var/list/result_atoms = list()
+	var/mechanics_desc
 	var/list/banned_atom_types = list()
 	var/mob_to_summon
 	var/blacklisted = FALSE
 	var/tier = 0				/// Tier var is used for 'tier' of ritual, if the ritual has tiers. EX: Summoning rituals. If it doesn't have tiers, set tier to 0.
 	var/req_invokers = 1		/// Minimum number of invokers required to perform this ritual. 1 = solo.
+	var/patron = "None"
 
 /datum/runeritual/proc/show_menu(mob/user)
 	user << browse(generate_html(user),"window=recipe;size=500x810")
@@ -171,6 +173,7 @@ GLOBAL_LIST_INIT(familiarbindingrituallist, generate_familiarbinding_rituallist(
 		<body>
 			<div>
 			<h1>[name]</h1>
+			<h3>Patron: [patron]</h3>
 			<div>
 				[desc ? "<div class='recipe-desc'>[desc]</div>" : ""]
 				<h2>Complexity Tier: [tier] </h2>

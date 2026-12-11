@@ -4,6 +4,7 @@
 	come with resurrecting the chosen target. </br>Casting this on an undead or unholy target will smite them with explosive results. </br>Depending on how far gone \
 	the spirit is, the 'Anastasis' blessing might need to be casted multiple times before successfully resurrecting them. </br>Unlike a regular Healing miracle, this \
 	can affect - and resurrect - devout Psydonians as well."
+	mechanics_desc = "Revives a valid dead target. Requirements differ by patron: check the listed offerings and nearby holy structure unless a variant says otherwise. The 5-second cast asks the target or their spirit for consent, clears oxygen loss, and brings them back without fully healing them. They receive healing over time and a temporary weakness that lowers all attributes by 1. The spell removes zombie status and grants revival credit once. Unhallowed undead can instead be permanently destroyed if you confirm a purge. If the revived person dies again within 5 minutes, they risk permanent death. This Miracle can affect devoted Psydonites."
 	overlay_state = "revive"
 	releasedrain = 90
 	chargedrain = 0

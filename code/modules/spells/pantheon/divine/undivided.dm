@@ -50,6 +50,7 @@
 /datum/action/cooldown/spell/undivided/recuperation
 	name = "Recuperation"
 	desc = "Restores the targets Energy and provides brief regeneration to it. Twice as effective on target other than yourself."
+	mechanics_desc = "Affects living targets within 7 tiles. Casting on yourself immediately restores 50 Energy per Holy-skill level. Casting on someone else restores 200 Energy per level and costs you 100 Energy per level; you need more than 100 Energy to do this. The target then continues to regain 5 Energy periodically for 10 seconds, or 20 seconds if you cast it on someone else. This regeneration lasts twice as long outside Combat Mode. Higher Holy skill continues to increase the immediate restoration."
 	fluff_desc = "Behind every great work is a hard-working master, diligent and patient yet not immune from intricacies of lyfe. Even Malum has once fallen to such after losing His hammer, exhausted and weak he was nursed back to health by Pestra so that even he may continue on. Now Their shared gift fuels the forges of Psydonia for no great work shall go unfinished so long as They maintain vigil."
 	button_icon_state = "calming_respite"
 	sound = 'sound/magic/undivided_recuperation.ogg'
@@ -140,6 +141,7 @@
 /datum/action/cooldown/spell/undivided/twinned_gaze
 	name = "Twinned Gaze"
 	desc = "Removes the limit on your vision, letting you see behind you for a time, as well varying degrees of night vision. Duration & Darksight scales off holy skill and time of dae."
+	mechanics_desc = "Removes the limit of your forward vision so you can see around you. It lasts 20 seconds per Holy-skill level and lasts twice as long during daytime or at night. Apprentice Holy skill grants Darkvision, letting you see in the dark; above Expert, you gain the stronger Nightvision. No other effect improves with skill."
 	fluff_desc = "Astrata's gift altered by Noc's meddling piercing through dae and nite with ease, rival siblings sharing Their powers to lowly mortals in hopes that they succeed in their duty."
 	button_icon_state = "twinned_gaze"
 	sound = 'sound/magic/undivided_bless.ogg'
@@ -227,6 +229,7 @@
 /datum/action/cooldown/spell/undivided/undivided_spellpack
 	name = "Divine Inspiration"
 	desc = "Allows you to pick out 2 miracles from three different sets - Generalist, Acolyte, Templar."
+	mechanics_desc = "Choose one bundle of Miracles: Generalists choose from 3 options, while Acolytes and Templars choose from 2. Miracles you already know are not offered. Holy skill does not change the choices."
 	fluff_desc = "They protect against the encroaching darkness, when He abandoned us we wept a thousand tears in His name. They liberated us from the sorrow, gave us a path to absolution denied to us - for this we will be grateful and obedient to Their machinations."
 	button_icon_state = "inspiration"
 	sound = 'sound/magic/undivided_bless.ogg'
@@ -319,6 +322,7 @@
 /datum/action/cooldown/spell/undivided/perseverance
 	name = "Perseverance"
 	desc = "Slow down the bleed rate, increase clotting speed and decrease pain of wounds on a targeted limb, as well giving slight stress reduction to living beings."
+	mechanics_desc = "Targets a living being within 5 tiles and treats the selected limb. It reduces pain from each wound according to the caster's Holy skill, but never below the pain that remains after the wound is sewn. Bleeding is reduced to the wound's clotting threshold. A target with a mind also loses 4 stress for 2 minutes. Higher Holy skill continues to affect the pain reduction."
 	fluff_desc = "Born of an union between compassion of Eora and persistence of Ravox, the couple heeds pleas of dying warriors as well the innocents lost to ravages of war offering them but a mote of respite and chance at lyfe."
 	button_icon_state = "perseverance"
 	sound = 'sound/magic/undivided_perserverance.ogg'
@@ -392,6 +396,7 @@
 /datum/action/cooldown/spell/projectile/gallows_humor
 	name = "Gallows Humor"
 	desc = "Share a terrible secret of lyfe with your target stressing them out. Mindless creechers get immobilized for 5 seconds."
+	mechanics_desc = "Fires a projectile at a target up to 7 tiles away. A living target with a mind gains 6 stress for 5 minutes and a bad mood for 2 minutes; that target cannot be affected again until the bad mood ends. A mindless living target is immobilized for 5 seconds instead. Anti-magic blocks the spell, and Holy skill does not improve it."
 	fluff_desc = "Psydonia is a place of many joys but underneath the facade lies true terror, lying in wait for another to stumble upon it. During his antics in the underworld Xylix stumbled upon one such horror, deep within realm of Necra laid great archive from times of Psydon filled to the brim with knowledge not meant for the eyes of mortals. Ignoring warnings given by Noc he bestowed such a gift towards his followers in hopes they use it well, for one only underestimates the poet once."
 	background_icon = 'icons/mob/actions/undividedmiracles.dmi'
 	button_icon = 'icons/mob/actions/undividedmiracles.dmi'
@@ -503,6 +508,7 @@
 /datum/action/cooldown/spell/undivided/undivided_battlecry
 	name = "Ten United"
 	desc = "Rally the faithful to fight by your side, providing a buff (CONSTITUTION 2, WILLPOWER 2, FORTUNE 4) to Divine worshippers and prevents Panic/Heart attacks."
+	mechanics_desc = "For 3 minutes, Divine-patron followers within 4 tiles gain 2 Constitution, 2 Willpower, and 4 Luck. They also become Rallied, which prevents panic and heart attacks. You gain Guiding Light for 3 minutes, adding 1 Luck. Holy skill does not improve the effect."
 	fluff_desc = "From one whole they were created, molded by each other into the beings they are now, alone they would wither away and die by encroaching darkness."
 	button_icon_state = "united"
 	sound = 'sound/magic/battle_cry_undivided.ogg'
@@ -572,6 +578,7 @@
 	name = "Lesser Anastasis"
 	desc = "Resurrect a person that is free of rot and decay, deadites (such as lyckers / skeletons) instead explode when it is attempted."
 	fluff_desc = "The greatest feat any priest can manage is reversion of death, a true rebirth unlike the perversion Necromancers aspire to."
+	mechanics_desc = "Takes 5 seconds and requires the caster to remain still with a cross within 5 tiles. It clears the target's oxygen loss and brings them back without fully healing them. The revived target is weakened for a time, with all attributes reduced by 1. Undead can be permanently destroyed if the caster confirms a purge. Holy skill does not improve it. This version has a 15-minute cooldown."
 	background_icon = 'icons/mob/actions/undividedmiracles.dmi'
 	button_icon = 'icons/mob/actions/undividedmiracles.dmi'
 	spell_color = PATRON_COLOR_UNDIVIDED

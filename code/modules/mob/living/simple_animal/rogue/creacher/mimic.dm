@@ -33,7 +33,6 @@
 
 	food_type = list(/obj/item/reagent_containers/food/snacks/rogue/meat, /obj/item/bodypart, /obj/item/organ)
 	food = 0
-	pooptype = null
 
 	STACON = 15
 	STASTR = 15
@@ -106,6 +105,7 @@
 
 /mob/living/simple_animal/hostile/retaliate/rogue/mimic/death()
 	// Drop loot onto tile.
+	undisguise()
 	for(var/obj/O in src)
 		O.forceMove(loc)
 	..()

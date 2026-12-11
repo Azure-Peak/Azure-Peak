@@ -39,6 +39,10 @@
 	)
 	extra_context = "This subclass gains addition stat points from weapon selection, and is race-limited from: Constructs. It may only be picked by characters originating from: Kazengun, Lingyue. This class is incompatible with the following Virtue: Rotcured."
 	adv_stat_ceiling = list(STAT_STRENGTH = 14, STAT_CONSTITUTION = 14, STAT_SPEED = 14) //WIL does basically nothing, so we cap SPD instead
+	subclass_choices = list(
+		/datum/class_choice/mistwalker_armor,
+		/datum/class_choice/mistwalker_weapon,
+	)
 
 /datum/advclass/wretch/mistwalker/check_requirements(mob/living/carbon/human/H)
 	var/client/player = H?.client
@@ -63,88 +67,89 @@
 		/obj/item/reagent_containers/glass/bottle/alchemical/healthpot = 1,	//Small health vial
 		)
 
+	if(H.dna.species.type in NON_DWARVEN_RACE_TYPES)
+		pants = /obj/item/clothing/under/roguetown/heavy_leather_pants/kazengun/black
+		gloves = /obj/item/clothing/gloves/roguetown/eastgloves1
+		shoes = /obj/item/clothing/shoes/roguetown/armor/rumaclan
+	else
+		pants = /obj/item/clothing/under/roguetown/heavy_leather_pants
+		gloves = /obj/item/clothing/gloves/roguetown/angle
+		shoes = /obj/item/clothing/shoes/roguetown/boots/leather/reinforced //dwarves like to blow up my patience
 	if(H.mind)
-		var/armor_options = list("Ceremonial Robes", "Enchanted Inks")
-		var/armor_choice = tgui_input_list(H, "Choose your armor.", "TAKE UP ARMOR", armor_options)
-		var/weapons = list("Ssangsudo +2 CON, +2 INT", "Nodachi +2 CON, +2 INT", "Kanabo +1 STR, +2 CON", "Naginata +2 PER, +2 INT", "Hwando +2 INT, +1 SPD", "Longbow +2 PER, +1 SPD", "Kodachi +2 SPD")
-		var/weapon_choice = tgui_input_list(H, "Choose your weapon.", "TAKE UP ARMS", weapons)
 		H.set_blindness(0)
 		H.mind.AddSpell(new /obj/effect/proc_holder/spell/self/bloodlet)
-		switch(armor_choice)
-			if("Ceremonial Robes")
-				neck = /obj/item/clothing/neck/roguetown/gorget/steel/kazengun
-				shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy/black
-				wrists = /obj/item/clothing/wrists/roguetown/bracers/black
-				if(H.dna.species.type in NON_DWARVEN_RACE_TYPES)
-					armor = /obj/item/clothing/suit/roguetown/armor/basiceast/mentorsuit
-					pants = /obj/item/clothing/under/roguetown/heavy_leather_pants/kazengun/black
-					gloves = /obj/item/clothing/gloves/roguetown/eastgloves1
-					shoes = /obj/item/clothing/shoes/roguetown/armor/rumaclan
-				else
-					armor = /obj/item/clothing/suit/roguetown/armor/leather/heavy/jacket/black
-					pants = /obj/item/clothing/under/roguetown/heavy_leather_pants
-					gloves = /obj/item/clothing/gloves/roguetown/angle
-					shoes = /obj/item/clothing/shoes/roguetown/boots/leather/reinforced //dwarves like to blow up my patience
-			if("Enchanted Inks")
-				neck = /obj/item/clothing/neck/roguetown/leather
-				armor = /obj/item/clothing/suit/roguetown/armor/manual/meditation/body/easttats/mistwalker //a full-body leather armor with 150% integ.
-				shirt = /obj/item/clothing/suit/roguetown/armor/manual/meditation/chest/easttats/mistwalker //another chest-only leather armor.
-				l_hand = /obj/item/clothing/suit/roguetown/shirt/undershirt/eastshirt1
-				wrists = /obj/item/clothing/wrists/roguetown/bracers/leather/heavy
-				ADD_TRAIT(H, TRAIT_HONORBOUND, TRAIT_GENERIC)
-				if(H.dna.species.type in NON_DWARVEN_RACE_TYPES)
-					pants = /obj/item/clothing/under/roguetown/heavy_leather_pants/kazengun/black
-					gloves = /obj/item/clothing/gloves/roguetown/eastgloves1
-					shoes = /obj/item/clothing/shoes/roguetown/armor/rumaclan
-				else
-					pants = /obj/item/clothing/under/roguetown/heavy_leather_pants
-					gloves = /obj/item/clothing/gloves/roguetown/angle
-					shoes = /obj/item/clothing/shoes/roguetown/boots/leather/reinforced
-		switch(weapon_choice)
-			if("Ssangsudo +2 CON, +2 INT")
-				H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_EXPERT, TRUE)
-				r_hand = /obj/item/rogueweapon/sword/long/kriegmesser/ssangsudo
-				beltr = /obj/item/rogueweapon/scabbard/sword/kazengun/noparry
-				H.change_stat(STATKEY_CON, 2)
-				H.change_stat(STATKEY_INT, 2)
-			if("Nodachi +2 CON, +2 INT")
-				H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_EXPERT, TRUE)
-				r_hand = /obj/item/rogueweapon/greatsword/nodachi
-				backr = /obj/item/rogueweapon/scabbard/gwstrap/nodachi
-				H.change_stat(STATKEY_CON, 2)
-				H.change_stat(STATKEY_INT, 2)
-			if("Kanabo +1 STR, +2 CON")
-				H.adjust_skillrank_up_to(/datum/skill/combat/maces, SKILL_LEVEL_EXPERT, TRUE)
-				r_hand = /obj/item/rogueweapon/mace/goden/steel/kanabo
-				backr = /obj/item/rogueweapon/scabbard/gwstrap
-				H.change_stat(STATKEY_STR, 1)
-				H.change_stat(STATKEY_CON, 2)
-			if("Naginata +2 PER, +2 INT")
-				H.adjust_skillrank_up_to(/datum/skill/combat/polearms, SKILL_LEVEL_EXPERT, TRUE)
-				r_hand = /obj/item/rogueweapon/spear/naginata
-				backr = /obj/item/rogueweapon/scabbard/gwstrap
-				H.change_stat(STATKEY_PER, 2)
-				H.change_stat(STATKEY_INT, 2)
-			if("Hwando +2 INT, +1 SPD") // I know what you are.
-				H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_EXPERT, TRUE)
-				r_hand = /obj/item/rogueweapon/sword/sabre/mulyeog
-				beltr = /obj/item/rogueweapon/scabbard/sword/kazengun
-				H.change_stat(STATKEY_INT, 2)
-				H.change_stat(STATKEY_SPD, 1)
-			if("Longbow +2 PER, +1 SPD") //they still have the expert knives for melee
-				H.adjust_skillrank_up_to(/datum/skill/combat/bows, SKILL_LEVEL_EXPERT, TRUE)
-				r_hand = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/longbow
-				beltr = /obj/item/quiver/arrows
-				H.change_stat(STATKEY_PER, 2)
-				H.change_stat(STATKEY_SPD, 1)
-			if("Kodachi +2 SPD")
-				H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_EXPERT, TRUE)
-				r_hand = /obj/item/rogueweapon/sword/short/kazengun
-				beltr = /obj/item/rogueweapon/scabbard/sword/kazengun/kodachi
-				H.change_stat(STATKEY_SPD, 2)
+		wanted_bounty = new /datum/wanted_bounty/wretch(H)
 
-		wretch_select_bounty(H)
+/datum/class_choice/mistwalker_armor
+	name = "Armor"
+	options = list(
+		"Ceremonial Robes" = list(
+			"neck" = /obj/item/clothing/neck/roguetown/gorget/steel/kazengun,
+			"shirt" = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy/black,
+			"wrists" = /obj/item/clothing/wrists/roguetown/bracers/black,
+			"armor" = /obj/item/clothing/suit/roguetown/armor/basiceast/mentorsuit,
+		),
+		"Enchanted Inks" = list(
+			"neck" = /obj/item/clothing/neck/roguetown/leather,
+			"armor" = /obj/item/clothing/suit/roguetown/armor/manual/meditation/body/easttats/mistwalker, //a full-body leather armor with 150% integ.
+			"shirt" = /obj/item/clothing/suit/roguetown/armor/manual/meditation/chest/easttats/mistwalker, //another chest-only leather armor.
+			"l_hand" = /obj/item/clothing/suit/roguetown/shirt/undershirt/eastshirt1,
+			"wrists" = /obj/item/clothing/wrists/roguetown/bracers/leather/heavy,
+			"traits" = list(TRAIT_HONORBOUND),
+		),
+	)
 
+/datum/class_choice/mistwalker_armor/apply(mob/living/carbon/human/H, datum/outfit/outfit, option)
+	..()
+	if(option == "Ceremonial Robes" && !(H.dna.species.type in NON_DWARVEN_RACE_TYPES))
+		outfit.armor = /obj/item/clothing/suit/roguetown/armor/leather/heavy/jacket/black
+
+/datum/class_choice/mistwalker_weapon
+	name = "Weapon"
+	options = list(
+		"Ssangsudo" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/sword/long/kriegmesser/ssangsudo,
+			"beltr" = /obj/item/rogueweapon/scabbard/sword/kazengun/noparry,
+			"stats" = list(STATKEY_CON = 2, STATKEY_INT = 2),
+		),
+		"Nodachi" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/greatsword/nodachi,
+			"backr" = /obj/item/rogueweapon/scabbard/gwstrap/nodachi,
+			"stats" = list(STATKEY_CON = 2, STATKEY_INT = 2),
+		),
+		"Kanabo" = list(
+			"skills" = list(/datum/skill/combat/maces = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/mace/goden/steel/kanabo,
+			"backr" = /obj/item/rogueweapon/scabbard/gwstrap,
+			"stats" = list(STATKEY_STR = 1, STATKEY_CON = 2),
+		),
+		"Naginata" = list(
+			"skills" = list(/datum/skill/combat/polearms = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/spear/naginata,
+			"backr" = /obj/item/rogueweapon/scabbard/gwstrap,
+			"stats" = list(STATKEY_PER = 2, STATKEY_INT = 2),
+		),
+		"Hwando" = list( // I know what you are.
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/sword/sabre/mulyeog,
+			"beltr" = /obj/item/rogueweapon/scabbard/sword/kazengun,
+			"stats" = list(STATKEY_INT = 2, STATKEY_SPD = 1),
+		),
+		"Yew Longbow" = list( //they still have the expert knives for melee
+			"skills" = list(/datum/skill/combat/bows = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/longbow,
+			"beltr" = /obj/item/quiver/arrows,
+			"stats" = list(STATKEY_PER = 2, STATKEY_SPD = 1),
+		),
+		"Kodachi" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/sword/short/kazengun,
+			"beltr" = /obj/item/rogueweapon/scabbard/sword/kazengun/kodachi,
+			"stats" = list(STATKEY_SPD = 2),
+		),
+	)
 
 /obj/effect/proc_holder/spell/self/bloodlet
 	source_aspect = /datum/magic_aspect/pseudo/mistwalker

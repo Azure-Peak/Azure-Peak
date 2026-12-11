@@ -68,7 +68,7 @@
 		AddComponent(attachment_component)
 	if(ishuman(loc) && dynamic_hair_suffix)
 		var/mob/living/carbon/human/H = loc
-		H.update_hair()
+		H.rebuild_obscured_flags()
 
 /obj/item/clothing/head/get_examine_name(mob/user)
 	var/default_examine_name = ..()

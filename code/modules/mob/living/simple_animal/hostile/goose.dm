@@ -1,6 +1,7 @@
 #define GOOSE_SATIATED 50
 
 /mob/living/simple_animal/hostile/retaliate/goose
+	mob_size = MOB_SIZE_SMALL
 	name = "goose"
 	desc = "This thing looks aggressive."
 	icon_state = "goose" // sprites by cogwerks from goonstation, used with permission

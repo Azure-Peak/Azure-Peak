@@ -21,11 +21,6 @@
 	var/list/broken_states
 	var/list/burnt_states
 
-	///the chance this turf has to spread, basically 3% by default
-	spread_chance = 3
-	///means fires last at base 15 seconds
-	burn_power = 15
-
 	tiled_dirt = TRUE
 
 /turf/open/floor/Initialize(mapload)
@@ -164,4 +159,8 @@
 		if(L.has_status_effect(/datum/status_effect/debuff/climbing_lfwb))
 			if(do_after(L, 10, target = src))
 				L.forceMove(src)
+				if(L.wallpressed) //when we climb onto solid ground we remove the wallpressed things
+					L.wallpressed = FALSE
+					L.reset_offsets("wall_press")
+					L.update_wallpress_slowdown()
 				return

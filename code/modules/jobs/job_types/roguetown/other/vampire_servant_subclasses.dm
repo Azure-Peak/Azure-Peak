@@ -48,6 +48,9 @@
 		/datum/skill/labor/lumberjacking = SKILL_LEVEL_EXPERT, //Sunlight limits their time outside, higher than forgemaster so they can supply them better
 		//They do not get mining or engineering talent, go forgemaster for that
 	)
+	subclass_choices = list(
+		/datum/class_choice/vampservant_occupation,
+	)
 
 
 /datum/outfit/job/roguetown/other/vampservant/pre_equip(mob/living/carbon/human/H)
@@ -55,22 +58,6 @@
 	to_chat(H, span_warning("Servitude unto death, was your motto; O' how long it has been since you've died, how sweet the taste of blood; yet you still serve your master's tireless chores. Tend the mansion, heed your lord's command, assist with construction, their will be done."))
 	if(H.mind)
 		H.set_blindness(0)
-		var/choice_list = list("Butler", "Maid")
-		var/choice = tgui_input_list(H, "What is your occupation?", "WHAT MASQUERADE DO YOU BEAR?", choice_list)
-
-		switch(choice)
-			if("Maid")
-				head = /obj/item/clothing/head/roguetown/maidband
-				armor = /obj/item/clothing/suit/roguetown/shirt/dress/maidfancy
-				cloak = /obj/item/clothing/cloak/apron/waist/fancymaid
-				belt = /obj/item/storage/belt/rogue/leather/sash/maid
-				shoes = /obj/item/clothing/shoes/roguetown/simpleshoes
-			if("Butler")
-				pants = /obj/item/clothing/under/roguetown/tights/formalfancy
-				shirt = /obj/item/clothing/suit/roguetown/shirt/undershirt/formal
-				shoes = /obj/item/clothing/shoes/roguetown/shortboots
-				armor = /obj/item/clothing/suit/roguetown/armor/leather/vest/black
-				belt = /obj/item/storage/belt/rogue/leather/suspenders
 
 	backr = /obj/item/storage/backpack/rogue/satchel
 	beltl = /obj/item/flashlight/flare/torch/lantern //useful for lighting the candles when the lord kills the sun
@@ -84,6 +71,26 @@
 		/obj/item/reagent_containers/peppermill = 1,
 		/obj/item/rogueweapon/scabbard/sheath = 1
 		)
+
+/datum/class_choice/vampservant_occupation
+	name = "Occupation"
+	desc = "WHAT MASQUERADE DO YOU BEAR?"
+	options = list(
+		"Butler" = list(
+			"pants" = /obj/item/clothing/under/roguetown/tights/formalfancy,
+			"shirt" = /obj/item/clothing/suit/roguetown/shirt/undershirt/formal,
+			"shoes" = /obj/item/clothing/shoes/roguetown/shortboots,
+			"armor" = /obj/item/clothing/suit/roguetown/armor/leather/vest/black,
+			"belt" = /obj/item/storage/belt/rogue/leather/suspenders,
+		),
+		"Maid" = list(
+			"head" = /obj/item/clothing/head/roguetown/maidband,
+			"armor" = /obj/item/clothing/suit/roguetown/shirt/dress/maidfancy,
+			"cloak" = /obj/item/clothing/cloak/apron/waist/fancymaid,
+			"belt" = /obj/item/storage/belt/rogue/leather/sash/maid,
+			"shoes" = /obj/item/clothing/shoes/roguetown/simpleshoes,
+		),
+	)
 
 /datum/advclass/vampforgemaster
 	name = "Vampiric Forgemaster"
@@ -122,6 +129,9 @@
 		/datum/skill/labor/lumberjacking = SKILL_LEVEL_JOURNEYMAN, //Capable but often better supplied
 		// They do not much for farming, nor any medical talent or the jack-of-all-trades of servants, pick that if you want those quirks.
 	)
+	subclass_choices = list(
+		/datum/class_choice/vampforgemaster_occupation,
+	)
 
 
 /datum/outfit/job/roguetown/other/vampforgemaster/pre_equip(mob/living/carbon/human/H)
@@ -129,24 +139,6 @@
 	to_chat(H, span_warning("You were promised forever to perfect your craft and you received it, at a cost of eternal servitude and a never-ending taste for blood. Now you solely smith for your lord's army and allies, their will be done."))
 	if(H.mind)
 		H.set_blindness(0)
-		var/choice_list = list("Smith", "Artificer") //Doesn't get arcayne, inherently. Sorry but I'm not having servants do enchantments.
-		var/choice = tgui_input_list(H, "What is your occupation?", "WHAT MASQUERADE DO YOU BEAR?", choice_list)
-
-		switch(choice)
-			if("Smith") //Similar to towner blacksmith in appearance
-				head = /obj/item/clothing/head/roguetown/hatblu
-				cloak = /obj/item/clothing/cloak/apron/blacksmith
-				armor = /obj/item/clothing/suit/roguetown/armor/leather/vest
-				pants = /obj/item/clothing/under/roguetown/trou //More rugged appearance
-				shoes = /obj/item/clothing/shoes/roguetown/boots/leather
-				shirt = /obj/item/clothing/suit/roguetown/shirt/shortshirt
-			if("Artificer") //Pretty much town artificer in appearance
-				head = /obj/item/clothing/head/roguetown/articap
-				armor = /obj/item/clothing/suit/roguetown/armor/leather/jacket/artijacket
-				cloak = /obj/item/clothing/cloak/apron/waist/brown
-				pants = /obj/item/clothing/under/roguetown/trou/artipants
-				shirt = /obj/item/clothing/suit/roguetown/shirt/undershirt/artificer
-				shoes = /obj/item/clothing/shoes/roguetown/boots/leather
 
 	gloves = /obj/item/clothing/gloves/roguetown/angle/grenzelgloves/blacksmith
 	beltl = /obj/item/rogueweapon/pick //intended, you'll be upgrading that pretty fast.
@@ -164,6 +156,28 @@
 		/obj/item/rogueweapon/tongs = 1,
 		/obj/item/flint = 1
 		)
+
+/datum/class_choice/vampforgemaster_occupation
+	name = "Occupation"
+	desc = "WHAT MASQUERADE DO YOU BEAR?"
+	options = list( //Doesn't get arcayne, inherently. Sorry but I'm not having servants do enchantments.
+		"Smith" = list( //Similar to towner blacksmith in appearance
+			"head" = /obj/item/clothing/head/roguetown/hatblu,
+			"cloak" = /obj/item/clothing/cloak/apron/blacksmith,
+			"armor" = /obj/item/clothing/suit/roguetown/armor/leather/vest,
+			"pants" = /obj/item/clothing/under/roguetown/trou, //More rugged appearance
+			"shoes" = /obj/item/clothing/shoes/roguetown/boots/leather,
+			"shirt" = /obj/item/clothing/suit/roguetown/shirt/shortshirt,
+		),
+		"Artificer" = list( //Pretty much town artificer in appearance
+			"head" = /obj/item/clothing/head/roguetown/articap,
+			"armor" = /obj/item/clothing/suit/roguetown/armor/leather/jacket/artijacket,
+			"cloak" = /obj/item/clothing/cloak/apron/waist/brown,
+			"pants" = /obj/item/clothing/under/roguetown/trou/artipants,
+			"shirt" = /obj/item/clothing/suit/roguetown/shirt/undershirt/artificer,
+			"shoes" = /obj/item/clothing/shoes/roguetown/boots/leather,
+		),
+	)
 
 //Exists so vampires have something to revive people they accidentally kill from feeding, any allies or potentally slip into the clinic and process their vamp allies through. Weakest of laboring outside of their medical niché vs other servants
 /datum/advclass/vampphysician

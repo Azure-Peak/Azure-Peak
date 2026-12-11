@@ -35,6 +35,9 @@
 		/datum/skill/misc/sneaking = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/misc/hunting = SKILL_LEVEL_APPRENTICE,
 	)
+	subclass_choices = list(
+		/datum/class_choice/ranger_weapon,
+	)
 
 /datum/outfit/job/roguetown/adventurer/ranger/pre_equip(mob/living/carbon/human/H)
 	..()
@@ -56,19 +59,22 @@
 		/obj/item/rogueweapon/huntingknife/combat = 1,
 		/obj/item/rogueweapon/scabbard/sheath = 1
 		)
-	if(H.mind)
-		var/weapons = list("Bow","Crossbow")
-		var/weapon_choice = tgui_input_list(H, "Choose your weapon.", "TAKE UP ARMS", weapons)
-		H.set_blindness(0)
-		switch(weapon_choice)
-			if("Bow")
-				H.adjust_skillrank_up_to(/datum/skill/combat/bows, SKILL_LEVEL_EXPERT, TRUE)
-				backr = /obj/item/gun/ballistic/revolver/grenadelauncher/bow
-				beltl = /obj/item/quiver/arrows
-			if("Crossbow")
-				H.adjust_skillrank_up_to(/datum/skill/combat/crossbows, SKILL_LEVEL_EXPERT, TRUE)
-				backr = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow
-				beltl = /obj/item/quiver/bolt/standard
+	H.set_blindness(0)
+
+/datum/class_choice/ranger_weapon
+	name = "Weapon"
+	options = list(
+		"Bow" = list(
+			"skills" = list(/datum/skill/combat/bows = SKILL_LEVEL_EXPERT),
+			"backr" = /obj/item/gun/ballistic/revolver/grenadelauncher/bow,
+			"beltl" = /obj/item/quiver/arrows,
+		),
+		"Crossbow" = list(
+			"skills" = list(/datum/skill/combat/crossbows = SKILL_LEVEL_EXPERT),
+			"backr" = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow,
+			"beltl" = /obj/item/quiver/bolt/standard,
+		),
+	)
 
 /datum/advclass/ranger/wayfarer
 	name = "Wayfarer"
@@ -99,6 +105,7 @@
 		/datum/skill/misc/tracking = SKILL_LEVEL_EXPERT,
 		/datum/skill/misc/lockpicking = SKILL_LEVEL_APPRENTICE,
 	)
+	subclass_choices = list()
 
 /datum/outfit/job/roguetown/adventurer/assassin/pre_equip(mob/living/carbon/human/H)
 	..()
@@ -148,6 +155,9 @@
 		/datum/skill/craft/engineering = SKILL_LEVEL_EXPERT,
 		/datum/skill/craft/smelting = SKILL_LEVEL_JOURNEYMAN,
 	)
+	subclass_choices = list(
+		/datum/class_choice/bombardier_defense,
+	)
 
 /datum/outfit/job/roguetown/adventurer/bombardier/pre_equip(mob/living/carbon/human/H)
 	..()
@@ -163,42 +173,38 @@
 	backr = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/slurbow
 	backl = /obj/item/twstrap/bombstrap/firebomb
 	beltr = /obj/item/quiver/bolt/light
-
-	if(H.mind)
-		var/defense_choice = tgui_input_list(H, "Choose your defensive training.", "DEFENSIVE TRAINING", list("Dodge Expert", "Medium Armor"))
-		switch(defense_choice)
-			if("Dodge Expert")
-				ADD_TRAIT(H, TRAIT_DODGEEXPERT, TRAIT_GENERIC)
-				beltl = /obj/item/rogueweapon/huntingknife/combat
-				shirt = /obj/item/clothing/suit/roguetown/armor/gambeson
-				pants = /obj/item/clothing/under/roguetown/trou/leather
-				backpack_contents = list(
-					/obj/item/natural/bundle/fibers/full = 1,
-					/obj/item/reagent_containers/food/snacks/grown/rogue/fyritius = 1,
-					/obj/item/flashlight/flare/torch/lantern = 1,
-					/obj/item/explosive/fused/bottle = 4,
-					/obj/item/flint = 1,
-					)
-				H.change_stat(STATKEY_SPD, 2)
-				H.change_stat(STATKEY_STR, -2)
-				H.change_stat(STATKEY_WIL, 1)
-
-			if("Medium Armor")
-				ADD_TRAIT(H, TRAIT_MEDIUMARMOR, TRAIT_GENERIC)
-				beltl = /obj/item/rogueweapon/mace
-				shirt = /obj/item/clothing/suit/roguetown/armor/chainmail/hauberk/iron
-				pants = /obj/item/clothing/under/roguetown/chainlegs/iron
-				backpack_contents = list(
-					/obj/item/natural/bundle/fibers/full = 1,
-					/obj/item/reagent_containers/food/snacks/grown/rogue/fyritius = 1,
-					/obj/item/flashlight/flare/torch/lantern = 1,
-					/obj/item/explosive/fused/bottle = 4,
-					/obj/item/flint = 1,
-					/obj/item/rogueweapon/huntingknife = 1,
-					)
-				H.change_stat(STATKEY_CON, 1)
-
+	backpack_contents = list(
+		/obj/item/natural/bundle/fibers/full = 1,
+		/obj/item/reagent_containers/food/snacks/grown/rogue/fyritius = 1,
+		/obj/item/flashlight/flare/torch/lantern = 1,
+		/obj/item/explosive/fused/bottle = 4,
+		/obj/item/flint = 1,
+		)
 	H.set_blindness(0)
+
+/datum/class_choice/bombardier_defense
+	name = "Defense"
+	options = list(
+		"Dodge Expert" = list(
+			"traits" = list(TRAIT_DODGEEXPERT),
+			"stats" = list(
+				STATKEY_SPD = 2,
+				STATKEY_STR = -2,
+				STATKEY_WIL = 1,
+			),
+			"beltl" = /obj/item/rogueweapon/huntingknife/combat,
+			"shirt" = /obj/item/clothing/suit/roguetown/armor/gambeson,
+			"pants" = /obj/item/clothing/under/roguetown/trou/leather,
+		),
+		"Medium Armor" = list(
+			"traits" = list(TRAIT_MEDIUMARMOR),
+			"stats" = list(STATKEY_CON = 1),
+			"beltl" = /obj/item/rogueweapon/mace,
+			"shirt" = /obj/item/clothing/suit/roguetown/armor/chainmail/hauberk/iron,
+			"pants" = /obj/item/clothing/under/roguetown/chainlegs/iron,
+			"backpack_contents" = list(/obj/item/rogueweapon/huntingknife = 1),
+		),
+	)
 
 /datum/advclass/ranger/bwanderer
 	name = "Biome Wanderer"
@@ -234,6 +240,15 @@
 		/datum/skill/misc/hunting = SKILL_LEVEL_APPRENTICE,
 	)
 	extra_context = "Choose an iron melee weapon, then a bow, crossbow, sling, or no ranged weapon (+1 CON). Your Wits relies on iron javelins, tossblades, a net, padded wrappings, and iron knuckles; it grants Journeyman wrestling and unarmed, Apprentice polearms and knives, plus Expert Pugilist. Light armor grants Dodge Expert and +1 SPD; medium armor grants Maille Training and +1 STR. Each armor tier has two equipment sets."
+	subclass_choices = list(
+		/datum/class_choice/bwanderer_weapon,
+		/datum/class_choice/bwanderer_ranged,
+		/datum/class_choice/bwanderer_armor_weight,
+		/datum/class_choice/bwanderer_light_armor,
+		/datum/class_choice/bwanderer_medium_armor,
+	)
+
+#define BWANDERER_WITS "Your Wits - javelins, tossblades, net & knuckles (Expert Pugilist)"
 
 /datum/outfit/job/roguetown/adventurer/bwanderer/pre_equip(mob/living/carbon/human/H)
 	..()
@@ -260,94 +275,122 @@
 		/obj/item/rope = 1,
 		)
 	H.set_blindness(0)
-	if(H.mind)
-		var/weapons = list("Iron Axe", "Iron Hunting Sword", "Iron Bastard Sword", "Iron Short Spear", "Iron Quarterstaff", "Your Wits - javelins, tossblades, net & knuckles (Expert Pugilist)")
-		var/weapon_choice = tgui_input_list(H, "Choose your weapon.\nYour Wits: iron javelins, a tossblade belt, a net, padded wrappings, and iron knuckles. Grants Journeyman Wrestling and Unarmed, Apprentice Polearms and Knives, plus Expert Pugilist. This kit replaces the separate ranged weapon choice.", "TAKE UP ARMS", weapons)
-		var/uses_wits = (weapon_choice == "Your Wits - javelins, tossblades, net & knuckles (Expert Pugilist)")
-		var/long_weapon = FALSE
-		switch(weapon_choice)
-			if("Iron Axe")
-				H.adjust_skillrank_up_to(/datum/skill/combat/axes, SKILL_LEVEL_JOURNEYMAN, TRUE)
-				beltr = /obj/item/rogueweapon/stoneaxe/woodcut
-			if("Iron Hunting Sword")
-				H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_JOURNEYMAN, TRUE)
-				beltr = /obj/item/rogueweapon/sword/short/messer/hunting
-			if("Iron Bastard Sword")
-				H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_JOURNEYMAN, TRUE)
-				r_hand = /obj/item/rogueweapon/sword/long/iron
-				long_weapon = TRUE
-			if("Iron Short Spear")
-				H.adjust_skillrank_up_to(/datum/skill/combat/polearms, SKILL_LEVEL_JOURNEYMAN, TRUE)
-				r_hand = /obj/item/rogueweapon/spear/short
-				long_weapon = TRUE
-			if("Iron Quarterstaff")
-				H.adjust_skillrank_up_to(/datum/skill/combat/staves, SKILL_LEVEL_JOURNEYMAN, TRUE)
-				r_hand = /obj/item/rogueweapon/woodstaff/quarterstaff/iron
-				long_weapon = TRUE
-			if("Your Wits - javelins, tossblades, net & knuckles (Expert Pugilist)")
-				to_chat(H, span_notice("You trust your wits over a single weapon: snare your quarry with a net, harry it with javelins and tossblades, then close in with wrapped arms and iron knuckles."))
-				H.adjust_skillrank_up_to(/datum/skill/combat/wrestling, SKILL_LEVEL_JOURNEYMAN, TRUE)
-				H.adjust_skillrank_up_to(/datum/skill/combat/unarmed, SKILL_LEVEL_JOURNEYMAN, TRUE)
-				H.adjust_skillrank_up_to(/datum/skill/combat/polearms, SKILL_LEVEL_APPRENTICE, TRUE)
-				H.adjust_skillrank_up_to(/datum/skill/combat/knives, SKILL_LEVEL_APPRENTICE, TRUE)
-				ADD_TRAIT(H, TRAIT_CIVILIZEDBARBARIAN, TRAIT_GENERIC)
-				belt = /obj/item/storage/belt/rogue/leather/tossbelt/blade/iron
-				beltl = /obj/item/quiver/javelin/iron
-				beltr = /obj/item/net
-		if(!uses_wits)
-			var/ranged_weapons = list("Bow", "Crossbow", "Sling", "No Ranged Weapon (+1 CON)")
-			var/ranged_choice = tgui_input_list(H, "Choose your ranged weapon.", "TAKE UP ARMS", ranged_weapons)
-			switch(ranged_choice)
-				if("Bow")
-					H.adjust_skillrank_up_to(/datum/skill/combat/bows, SKILL_LEVEL_JOURNEYMAN, TRUE)
-					backr = /obj/item/gun/ballistic/revolver/grenadelauncher/bow
-					beltl = /obj/item/quiver/arrows
-				if("Sling")
-					H.adjust_skillrank_up_to(/datum/skill/combat/slings, SKILL_LEVEL_JOURNEYMAN, TRUE)
-					beltl = /obj/item/quiver/sling/iron
-					l_hand = /obj/item/gun/ballistic/revolver/grenadelauncher/sling
-				if("Crossbow")
-					H.adjust_skillrank_up_to(/datum/skill/combat/crossbows, SKILL_LEVEL_JOURNEYMAN, TRUE)
-					backr = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow
-					beltl = /obj/item/quiver/bolt/standard
-				if("No Ranged Weapon (+1 CON)")
-					H.change_stat(STATKEY_CON, 1)
-			if(long_weapon)
-				if(backr)
-					l_hand = backr
-				backr = /obj/item/rogueweapon/scabbard/gwstrap
-		var/armor_tiers = list("Light Armor", "Medium Armor")
-		var/armor_tier = tgui_input_list(H, "Choose your armor weight.", "TAKE UP ARMOR", armor_tiers)
-		switch(armor_tier)
-			if("Light Armor")
-				ADD_TRAIT(H, TRAIT_DODGEEXPERT, TRAIT_GENERIC)
-				H.change_stat(STATKEY_SPD, 1)
-				var/light_sets = list("Hide Armor", "Padded Gambeson")
-				var/light_choice = tgui_input_list(H, "Choose your light armor.", "TAKE UP ARMOR", light_sets)
-				switch(light_choice)
-					if("Hide Armor")
-						armor = /obj/item/clothing/suit/roguetown/armor/leather/hide
-						pants = /obj/item/clothing/under/roguetown/heavy_leather_pants
-					if("Padded Gambeson")
-						armor = /obj/item/clothing/suit/roguetown/armor/gambeson
-						pants = /obj/item/clothing/under/roguetown/trou/leather
-						head = /obj/item/clothing/head/roguetown/armingcap/padded
-			if("Medium Armor")
-				ADD_TRAIT(H, TRAIT_MEDIUMARMOR, TRAIT_GENERIC)
-				H.change_stat(STATKEY_STR, 1)
-				head = /obj/item/clothing/head/roguetown/helmet/kettle/iron
-				pants = /obj/item/clothing/under/roguetown/chainlegs/iron
-				var/medium_sets = list("Iron Mail", "Iron Breastplate")
-				var/medium_choice = tgui_input_list(H, "Choose your medium armor.", "TAKE UP ARMOR", medium_sets)
-				switch(medium_choice)
-					if("Iron Mail")
-						armor = /obj/item/clothing/suit/roguetown/armor/chainmail/iron
-						neck = /obj/item/clothing/neck/roguetown/chaincoif/iron
-						gloves = /obj/item/clothing/gloves/roguetown/chain/iron
-					if("Iron Breastplate")
-						armor = /obj/item/clothing/suit/roguetown/armor/plate/cuirass/iron
-						shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/light
-						neck = /obj/item/clothing/neck/roguetown/coif/padded
-		if(uses_wits)
-			wrists = /obj/item/clothing/wrists/roguetown/bracers/cloth/monk
-			gloves = /obj/item/clothing/gloves/roguetown/bandages/weighted
+	var/list/answers = ask_class_choices(H)
+	if(answers["Weapon"] == BWANDERER_WITS)
+		to_chat(H, span_notice("You trust your wits over a single weapon: snare your quarry with a net, harry it with javelins and tossblades, then close in with wrapped arms and iron knuckles."))
+		wrists = /obj/item/clothing/wrists/roguetown/bracers/cloth/monk
+		gloves = /obj/item/clothing/gloves/roguetown/bandages/weighted
+	else if(answers["Weapon"] in list("Iron Bastard Sword", "Iron Short Spear", "Iron Quarterstaff"))
+		if(backr)
+			l_hand = backr
+		backr = /obj/item/rogueweapon/scabbard/gwstrap
+
+/datum/class_choice/bwanderer_weapon
+	name = "Weapon"
+	options = list(
+		"Iron Axe" = list(
+			"skills" = list(/datum/skill/combat/axes = SKILL_LEVEL_JOURNEYMAN),
+			"beltr" = /obj/item/rogueweapon/stoneaxe/woodcut,
+		),
+		"Iron Hunting Sword" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_JOURNEYMAN),
+			"beltr" = /obj/item/rogueweapon/sword/short/messer/hunting,
+		),
+		"Iron Bastard Sword" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_JOURNEYMAN),
+			"r_hand" = /obj/item/rogueweapon/sword/long/iron,
+		),
+		"Iron Short Spear" = list(
+			"skills" = list(/datum/skill/combat/polearms = SKILL_LEVEL_JOURNEYMAN),
+			"r_hand" = /obj/item/rogueweapon/spear/short,
+		),
+		"Iron Quarterstaff" = list(
+			"skills" = list(/datum/skill/combat/staves = SKILL_LEVEL_JOURNEYMAN),
+			"r_hand" = /obj/item/rogueweapon/woodstaff/quarterstaff/iron,
+		),
+		BWANDERER_WITS = list(
+			"skills" = list(
+				/datum/skill/combat/wrestling = SKILL_LEVEL_JOURNEYMAN,
+				/datum/skill/combat/unarmed = SKILL_LEVEL_JOURNEYMAN,
+				/datum/skill/combat/polearms = SKILL_LEVEL_APPRENTICE,
+				/datum/skill/combat/knives = SKILL_LEVEL_APPRENTICE,
+			),
+			"traits" = list(TRAIT_CIVILIZEDBARBARIAN),
+			"belt" = /obj/item/storage/belt/rogue/leather/tossbelt/blade/iron,
+			"beltl" = /obj/item/quiver/javelin/iron,
+			"beltr" = /obj/item/net,
+			"desc" = "Iron javelins, a tossblade belt, a net, padded wrappings, and iron knuckles.",
+		),
+	)
+
+/datum/class_choice/bwanderer_ranged
+	name = "Ranged Weapon"
+	requires = list("Weapon" = list("Iron Axe", "Iron Hunting Sword", "Iron Bastard Sword", "Iron Short Spear", "Iron Quarterstaff"))
+	options = list(
+		"Bow" = list(
+			"skills" = list(/datum/skill/combat/bows = SKILL_LEVEL_JOURNEYMAN),
+			"backr" = /obj/item/gun/ballistic/revolver/grenadelauncher/bow,
+			"beltl" = /obj/item/quiver/arrows,
+		),
+		"Crossbow" = list(
+			"skills" = list(/datum/skill/combat/crossbows = SKILL_LEVEL_JOURNEYMAN),
+			"backr" = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow,
+			"beltl" = /obj/item/quiver/bolt/standard,
+		),
+		"Sling" = list(
+			"skills" = list(/datum/skill/combat/slings = SKILL_LEVEL_JOURNEYMAN),
+			"beltl" = /obj/item/quiver/sling/iron,
+			"l_hand" = /obj/item/gun/ballistic/revolver/grenadelauncher/sling,
+		),
+		"No Ranged Weapon (+1 CON)" = list(
+			"stats" = list(STATKEY_CON = 1),
+		),
+	)
+
+/datum/class_choice/bwanderer_armor_weight
+	name = "Armor Weight"
+	options = list(
+		"Light Armor" = list(
+			"traits" = list(TRAIT_DODGEEXPERT),
+			"stats" = list(STATKEY_SPD = 1),
+		),
+		"Medium Armor" = list(
+			"traits" = list(TRAIT_MEDIUMARMOR),
+			"stats" = list(STATKEY_STR = 1),
+			"head" = /obj/item/clothing/head/roguetown/helmet/kettle/iron,
+			"pants" = /obj/item/clothing/under/roguetown/chainlegs/iron,
+		),
+	)
+
+/datum/class_choice/bwanderer_light_armor
+	name = "Light Armor"
+	requires = list("Armor Weight" = "Light Armor")
+	options = list(
+		"Hide Armor" = list(
+			"armor" = /obj/item/clothing/suit/roguetown/armor/leather/hide,
+			"pants" = /obj/item/clothing/under/roguetown/heavy_leather_pants,
+		),
+		"Padded Gambeson" = list(
+			"armor" = /obj/item/clothing/suit/roguetown/armor/gambeson,
+			"pants" = /obj/item/clothing/under/roguetown/trou/leather,
+			"head" = /obj/item/clothing/head/roguetown/armingcap/padded,
+		),
+	)
+
+/datum/class_choice/bwanderer_medium_armor
+	name = "Medium Armor"
+	requires = list("Armor Weight" = "Medium Armor")
+	options = list(
+		"Iron Mail" = list(
+			"armor" = /obj/item/clothing/suit/roguetown/armor/chainmail/iron,
+			"neck" = /obj/item/clothing/neck/roguetown/chaincoif/iron,
+			"gloves" = /obj/item/clothing/gloves/roguetown/chain/iron,
+		),
+		"Iron Breastplate" = list(
+			"armor" = /obj/item/clothing/suit/roguetown/armor/plate/cuirass/iron,
+			"shirt" = /obj/item/clothing/suit/roguetown/armor/gambeson/light,
+			"neck" = /obj/item/clothing/neck/roguetown/coif/padded,
+		),
+	)
+
+#undef BWANDERER_WITS

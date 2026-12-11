@@ -112,6 +112,7 @@
 			return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_FAILED
 		controller.set_blackboard_key(BB_HELD_CONSUMABLE, usable)
 		controller.set_blackboard_key(BB_THROW_WINDUP_UNTIL, world.time + THROW_WINDUP_TIME)
+		SEND_SIGNAL(pawn, COMSIG_LIVING_NPC_BARK, NPC_BARK_THROW_ITEM, target)
 		return AI_BEHAVIOR_INSTANT
 
 	var/obj/item/in_hand = pawn.get_active_held_item()
@@ -119,7 +120,7 @@
 		return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_FAILED // lost the throwable mid-windup, bail and restore
 	var/turf/target_turf = get_turf(target)
 	var/turf/aim = controller.blackboard[BB_THROW_AIM_TURF] || target_turf
-	if(aim != target_turf && AI_INT_SCALE_PROB(pawn, THROW_NPC_TRACK_CHANCE))
+	if(aim != target_turf && pawn.npc_tactic_prob(THROW_NPC_TRACK_CHANCE))
 		aim = target_turf
 	pawn.throw_item(aim)
 	return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_SUCCEEDED

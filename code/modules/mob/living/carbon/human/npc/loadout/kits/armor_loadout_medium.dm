@@ -180,7 +180,7 @@
 	shoes = /obj/item/clothing/shoes/roguetown/boots/psydonboots
 	gloves = /obj/item/clothing/gloves/roguetown/chain/psydon
 
-/datum/npc_loadout/armor/medium/psy_vault_lighter //Otavan themed
+/datum/npc_loadout/armor/medium/psy_vault_lighter //lightly more armor for archers + entry guards
 	wrists = list(
 		/obj/item/clothing/neck/roguetown/psicross = 65,
 		/obj/item/clothing/neck/roguetown/psicross/silver = 35,
@@ -193,15 +193,14 @@
 	shoes = /obj/item/clothing/shoes/roguetown/sandals
 	gloves = /obj/item/clothing/gloves/roguetown/otavan/psygloves
 
-/datum/npc_loadout/armor/medium/psy_vault_mage //Naledi themed
+/datum/npc_loadout/armor/medium/psy_vault_mage
 	wrists = list(
-		/obj/item/clothing/wrists/roguetown/bracers/cloth/naledi = 75,
-		/obj/item/clothing/neck/roguetown/psicross/g = 25,
+		/obj/item/clothing/neck/roguetown/psicross = 75,
+		/obj/item/clothing/neck/roguetown/psicross/silver = 25,
 	)
-	mask = /obj/item/clothing/mask/rogue/lordmask/naledi/lesser //no merc exclusive one please, intended to be the weaker varient
 	shirt = /obj/item/clothing/suit/roguetown/armor/chainmail
 	armor = /obj/item/clothing/suit/roguetown/armor/vestments_padded
-	head = /obj/item/clothing/head/roguetown/headband/monk/psy_vault_guard
+	head = /obj/item/clothing/head/roguetown/roguehood/psydon
 	neck = /obj/item/clothing/neck/roguetown/coif
 	pants = /obj/item/clothing/under/roguetown/trou/leather
 	shoes = /obj/item/clothing/shoes/roguetown/sandals

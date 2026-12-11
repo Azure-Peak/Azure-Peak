@@ -548,8 +548,10 @@
 
 /obj/item/reagent_containers/food/snacks/fish/creepy_squid/examine(mob/user)
 	. = ..()
+	if(!ishuman(user))
+		return
 	var/mob/living/carbon/human/H = user
-	if(ishuman(H) && !HAS_TRAIT(H, TRAIT_NOMOOD) && H.patron.type != /datum/patron/divine/abyssor)
+	if(!HAS_TRAIT(H, TRAIT_NOMOOD) && H.patron.type != /datum/patron/divine/abyssor)
 		. += span_danger("As I behold the squid closely, I can see its body extend into the spectral shape of a vicious, horrific creature. Countless tentacles lead into innumerable spiny limbs with vicious looking spikes. A singular, gigantic eye stares back at me. The image fades...")
 		H.add_stress(/datum/stressevent/creepy_squid)
 		H.emote("scream")

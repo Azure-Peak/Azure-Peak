@@ -1,4 +1,5 @@
 /mob/living/carbon/human/species/human/northern/conjured_peasant
+	npc_tactics = NPC_TACTICS_ELITE
 	ai_controller = /datum/ai_controller/human_npc/melee
 	d_intent = INTENT_PARRY
 	faction = list(FACTION_NEUTRAL)
@@ -64,8 +65,6 @@
 	random_hair_NPC()
 	random_eye_color_NPC()
 	correct_features_NPC()
-	update_hair()
-	update_body()
 	regenerate_icons()
 
 /datum/outfit/job/roguetown/conjured_peasant/pre_equip(mob/living/carbon/human/H, visualsOnly)

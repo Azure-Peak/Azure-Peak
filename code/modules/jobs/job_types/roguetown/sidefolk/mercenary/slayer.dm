@@ -4,6 +4,9 @@
 	forbidden_races = list(RACES_GRUDGE)
 	outfit = /datum/outfit/job/roguetown/mercenary/trollslayer
 	category_tags = list(CTAG_MERCENARY, CTAG_MERCPARTY_BULWARK)
+	subclass_choices = list(
+		/datum/class_choice/slayer_weapon,
+	)
 	class_select_category = CLASS_CAT_RACIAL
 	cmode_music = 'sound/music/combat_dwarf.ogg'
 	extra_context = "Only the dwarves who swore an Oath to the ten may become Trollslayers." // dwarf exclusive and will force Ravox
@@ -48,15 +51,6 @@
 			/obj/item/roguekey/mercenary = 1,
 			/obj/item/rope/chain = 1
 		)
-		var/weapons = list("Hatchets", "Greataxe")
-		var/weapon_choice = tgui_input_list(H, "Choose your weapon", "How will you channel your rage?", weapons)
-		switch(weapon_choice)
-			if("Greataxe")
-				backl = /obj/item/rogueweapon/stoneaxe/battle/slayer
-			if("Hatchets")
-				backl = /obj/item/rogueweapon/stoneaxe/woodcut/steel/slayer
-				beltl = /obj/item/rogueweapon/stoneaxe/woodcut/steel/slayer
-				ADD_TRAIT(H, TRAIT_DUALWIELDER, TRAIT_GENERIC)
 
 /datum/outfit/job/roguetown/mercenary/trollslayer/post_equip(mob/living/carbon/human/H, visualsOnly = FALSE)
 	. = ..()
@@ -66,6 +60,20 @@
 	var/obj/item/hook = H.get_item_by_slot(SLOT_BELT_R)
 	if(!hook || !SEND_SIGNAL(hook, COMSIG_TRY_STORAGE_INSERT, trophy, null, TRUE, TRUE))
 		H.put_in_hands(trophy)
+
+/datum/class_choice/slayer_weapon
+	name = "Weapon"
+	desc = "How will you channel your rage?"
+	options = list(
+		"Hatchets" = list(
+			"traits" = list(TRAIT_DUALWIELDER),
+			"backl" = /obj/item/rogueweapon/stoneaxe/woodcut/steel/slayer,
+			"beltl" = /obj/item/rogueweapon/stoneaxe/woodcut/steel/slayer,
+		),
+		"Greataxe" = list(
+			"backl" = /obj/item/rogueweapon/stoneaxe/battle/slayer,
+		),
+	)
 
 /obj/item/clothing/suit/roguetown/armor/manual/pushups/slayer
 	name = "rough skin"

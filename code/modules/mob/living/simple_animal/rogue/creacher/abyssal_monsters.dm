@@ -32,6 +32,7 @@
 	var/desummon_timer = 8 SECONDS
 
 /mob/living/simple_animal/hostile/rogue/dreamfiend/major
+	mob_size = MOB_SIZE_LARGE
 	threat_point = THREAT_ELITE
 	icon = 'icons/mob/abyssal_medium.dmi'
 	name = "major dream fiend"
@@ -50,6 +51,7 @@
 	attack_sound = list('sound/mobs/abyssal/abyssal_attack.ogg','sound/mobs/abyssal/abyssal_attack2.ogg')
 
 /mob/living/simple_animal/hostile/rogue/dreamfiend/ancient
+	mob_size = MOB_SIZE_LARGE
 	threat_point = THREAT_APEX
 	icon = 'icons/mob/abyssal_large.dmi'
 	name = "ancient dream fiend"
@@ -187,6 +189,12 @@
 	new /obj/effect/decal/cleanable/dreamfiend_ichor/huge(loc)
 	qdel(src)
 
+/mob/living/simple_animal/hostile/rogue/dreamfiend/ancient/summoned/return_to_abyssor() // we don't want these to vanish if their target goes down, as that makes them unusable in PVE
+	pass()
+
+/mob/living/simple_animal/hostile/rogue/dreamfiend/major/summoned/return_to_abyssor() // ditto
+	pass()
+
 /obj/effect/decal/cleanable/dreamfiend_ichor
 	name = "vile ichor"
 	desc = "This dark shifting liquid looks impossibly deep."
@@ -213,6 +221,7 @@
 	blade_class = BCLASS_CHOP
 	hitsound = list('sound/mobs/abyssal/abyssal_attack.ogg','sound/mobs/abyssal/abyssal_attack2.ogg')
 	penfactor = PEN_MEDIUM
+	item_d_type = "slash"
 
 // EVENT mobs and mappable mobs. (USE SPARINGLY)
 /mob/living/simple_animal/hostile/rogue/dreamfiend/unbound
