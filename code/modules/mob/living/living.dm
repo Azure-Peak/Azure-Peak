@@ -1095,6 +1095,7 @@
 	if(buckled || lying)
 		wallpressed = FALSE
 		reset_offsets("wall_press")
+		update_wallpress_slowdown()
 		return FALSE
 	var/turf/newwall = get_step(newloc, wallpressed)
 	if(!T.Adjacent(newwall))

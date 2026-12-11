@@ -1,6 +1,7 @@
 //** ARCHETYPES **//
 
 /datum/npc_archetype/militia
+	tactics = NPC_TACTICS_BASIC
 	name = "Militia"
 	job = "Militia"
 	category = FACTION_STATION

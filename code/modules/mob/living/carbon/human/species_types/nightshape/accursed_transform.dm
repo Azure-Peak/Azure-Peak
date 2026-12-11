@@ -4,22 +4,18 @@
 	var/untransforming = FALSE
 	var/chosen_form_path
 	var/datum/mind/owner_mind
-	var/random_form = FALSE
 
 	var/static/list/possible_forms = list(
-		"Wolf" = /mob/living/carbon/human/species/wildshape/night_volf,
-		"Vernard" = /mob/living/carbon/human/species/wildshape/night_fox,
-		"Saiga" = /mob/living/carbon/human/species/wildshape/night_saiga,
-		"Cat" = /mob/living/carbon/human/species/wildshape/night_cat)
-
-	var/static/list/form_paths = list(
-		/mob/living/carbon/human/species/wildshape/night_volf,
-		/mob/living/carbon/human/species/wildshape/night_fox,
-		/mob/living/carbon/human/species/wildshape/night_saiga,
-		/mob/living/carbon/human/species/wildshape/night_cat
+		"Wolf" = /mob/living/carbon/human/species/wildshape/volf/accursed,
+		"Vernard" = /mob/living/carbon/human/species/wildshape/fox/accursed,
+		"Saiga" = /mob/living/carbon/human/species/wildshape/saiga/accursed,
+		"Cat" = /mob/living/carbon/human/species/wildshape/cat,
+		"Spider" = /mob/living/carbon/human/species/wildshape/spider,
+		"Direvolf" = /mob/living/carbon/human/species/wildshape/direvolf/accursed,
+		"Direbear" = /mob/living/carbon/human/species/wildshape/bear,
 	)
 
-/datum/component/night_form/Initialize(mapload)
+/datum/component/night_form/Initialize()
 	if(!istype(parent, /datum/mind))
 		return COMPONENT_INCOMPATIBLE
 
@@ -29,41 +25,29 @@
 	if(!istype(H))
 		return COMPONENT_INCOMPATIBLE
 
-	choose_form(H)
+	INVOKE_ASYNC(src, PROC_REF(choose_form), H)
 	START_PROCESSING(SSprocessing, src)
 
 /datum/component/night_form/proc/choose_form(mob/living/carbon/human/H)
 	if(!H.client)
-		random_form = TRUE
-		chosen_form_path = null
 		return
 
-	var/list/options = list()
-	for(var/name in possible_forms)
-		options[name] = possible_forms[name]
-	options["Random each time"] = "RANDOM"
-
-	var/chosen_name = tgui_input_list(H, "What shape did the Wild One force upon your soul?", "Bestial Form", null|options)
+	var/chosen_name = tgui_input_list(H, "What shape did the Wild One force upon your soul?", "Bestial Form", possible_forms + "Random each time")
+	if(QDELETED(src))
+		return
 
 	if(!chosen_name)
-		random_form = TRUE
-		chosen_form_path = null
 		to_chat(H, span_warning("You hesitated, and the wilds chose for you. Your form shall be unpredictable."))
 		return
 
-	if(options[chosen_name] == "RANDOM")
-		random_form = TRUE
-		chosen_form_path = null
-		to_chat(H, span_notice("You have chosen an unpredictable nature. Each night you shall take a different form."))
-	else
-		random_form = FALSE
-		chosen_form_path = options[chosen_name]
+	chosen_form_path = possible_forms[chosen_name]
+	if(chosen_form_path)
 		to_chat(H, span_notice("You have chosen the path of the [chosen_name]."))
+	else
+		to_chat(H, span_notice("You have chosen an unpredictable nature. Each night you shall take a different form."))
 
 /datum/component/night_form/proc/get_transform_path()
-	if(random_form)
-		return pick(form_paths)
-	return chosen_form_path
+	return chosen_form_path || possible_forms[pick(possible_forms)]
 
 /datum/component/night_form/process()
 	if(!owner_mind)
@@ -97,8 +81,7 @@
 
 	else if(transforming)
 		if(world.time >= transforming + 20 SECONDS)
-			var/form_to_use = get_transform_path()
-			H.wildshape_transformation(form_to_use)
+			H.wildshape_transformation(get_transform_path(), grant_devotion = FALSE)
 			transforming = FALSE
 			transformed = TRUE
 			untransforming = FALSE

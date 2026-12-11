@@ -10,6 +10,8 @@
 	// Only the stockpile can ever purchase these goods. The market will never supply them
 	var/market_never_supplies = FALSE
 	var/market_never_buys = FALSE
+	var/royal_buy_units = 0
+	var/royal_buy_price = 0
 	var/payout_price = 1
 	var/withdraw_price = 1
 	var/category = "Raw Materials"
@@ -233,6 +235,7 @@
 			"from" = step == MARKET_STEP_VERY_SCARCE ? market_out_of_stock_level() : market_step_min_stock(step),
 			"to" = step == MARKET_STEP_OVERSTOCKED ? null : market_step_min_stock(step - 1) - 1,
 			"price" = market_step_unit_ask(shown),
+			"bid" = stockpile_price(market_step_unit_ask(shown) * STOCKPILE_BID_RATIO),
 		))
 	market_segments_key = key
 	market_segments_cache = segments
@@ -259,6 +262,9 @@
 	for(var/i in 1 to units)
 		total += stockpile_price(market_unit_ask(market_stock + offset + i) * STOCKPILE_BID_RATIO)
 	return mammon_round(total)
+
+/datum/roguestock/proc/royal_buy_active()
+	return royal_buy_units > 0 && !market_never_buys && royal_buy_price >= market_bid(1) && !SStreasury.is_in_receivership()
 
 /datum/roguestock/proc/check_item(obj/item/I)
 	if(I.GetComponent(/datum/component/unsellable))
@@ -351,6 +357,9 @@
 		"market_label" = market_step_label(market_step(market_stock)),
 		"withdraw_price" = market_ask(1),
 		"deposit_price" = market_bid(1),
+		"royal_buy_units" = royal_buy_active() ? royal_buy_units : 0,
+		"royal_buy_price" = royal_buy_price,
+		"royal_buy_premium" = mammon_round(royal_buy_price - market_bid(1)),
 		"event_tag" = get_event_label(),
 		"shortage_progress" = shortage ? shortage["progress"] : 0,
 		"shortage_target" = shortage ? shortage["target"] : 0,

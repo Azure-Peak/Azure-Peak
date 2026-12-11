@@ -172,12 +172,17 @@
 			qdel(B)
 			. = TRUE
 			SStreasury.dirty_market_view(R)
+			var/subsidised = HAS_TRAIT(H, TRAIT_ROYAL_SUBSIDY)
+			var/royal_units = subsidised ? 0 : royal_buy(R, bundle_amt, R.royal_buy_price, H, "from selling [R.name]. Sold to the Royal Stockpile.")
 			if(message == TRUE)
-				stock_announce("[bundle_amt] units of [R.name] have been stockpiled.")
+				stock_announce("[bundle_amt] units of [R.name] have been stockpiled.[royal_units ? " Sold to the Royal Stockpile." : ""]")
 			if(sound == TRUE)
 				playsound(loc, 'sound/misc/hiss.ogg', 100, FALSE, -1)
-			if(HAS_TRAIT(H, TRAIT_ROYAL_SUBSIDY))
+			if(subsidised)
 				deposit_to_royal_stock(R, bundle_amt, H)
+				return
+			bundle_amt -= royal_units
+			if(bundle_amt <= 0)
 				return
 			var/amt = R.market_bid(bundle_amt)
 			R.market_stock += bundle_amt
@@ -193,7 +198,15 @@
 					say("The market does not buy [R.name].")
 				return
 			R.refresh_auto_price()
-			var/list/settlement = R.get_quality_settlement(I, R.market_bid(1))
+			var/royal = R.royal_buy_active() && !HAS_TRAIT(H, TRAIT_ROYAL_SUBSIDY)
+			if(royal && I.stockpile_stamped)
+				royal = FALSE
+				if(message)
+					say("[I.name] is bought from the stockpile, it has been sold to the market instead.")
+			var/list/settlement = R.get_quality_settlement(I, royal ? R.royal_buy_price : R.market_bid(1))
+			if(royal && mammon_round(SStreasury.discretionary_fund.balance) < settlement["seller_payout"])
+				royal = FALSE
+				settlement = R.get_quality_settlement(I, R.market_bid(1))
 			var/amt = settlement["seller_payout"]
 			var/quality_baseline = settlement["baseline"]
 			var/true_value = I.get_real_price()
@@ -206,19 +219,22 @@
 			. = TRUE
 			SStreasury.dirty_market_view(R)
 			if(message == TRUE)
-				stock_announce("[R.name] has been stockpiled.")
+				stock_announce("[R.name] has been stockpiled.[royal ? " Sold to the Royal Stockpile." : ""]")
 			if(sound == TRUE)
 				playsound(loc, 'sound/misc/hiss.ogg', 100, FALSE, -1)
 			if(HAS_TRAIT(H, TRAIT_ROYAL_SUBSIDY))
 				deposit_to_royal_stock(R, 1, H)
 				return
-			R.market_stock += 1
-			credit_economic_event_saturation(R.trade_good_id, 1)
-			SStreasury.economic_output += true_value
 			var/reason = "from selling [R.name]"
 			var/seller_delta = mammon_round(amt - quality_baseline)
 			if(seller_delta)
-				reason = "from selling [R.name] (quality [seller_delta > 0 ? "+" : ""][format_mammon(seller_delta)]m against the usual [format_mammon(quality_baseline)]m)"
+				reason += " (quality [seller_delta > 0 ? "+" : ""][format_mammon(seller_delta)]m against the usual [format_mammon(quality_baseline)]m)"
+			if(royal && royal_buy(R, 1, amt, H, "[reason]. Sold to the Royal Stockpile."))
+				SStreasury.economic_output += true_value
+				return
+			R.market_stock += 1
+			credit_economic_event_saturation(R.trade_good_id, 1)
+			SStreasury.economic_output += true_value
 			pay_seller(H, amt, reason)
 			record_round_statistic(STATS_STOCKPILE_REVENUE, true_value)
 			return
@@ -234,6 +250,20 @@
 	SStreasury.give_money_account(amount, H, "+[format_mammon(amount)]m [reason]", mint_new = TRUE, mint_label = "the market", income_acct = LEDGER_CITIZEN_SALES)
 	record_round_statistic(STATS_STOCKPILE_EXPANSES, amount)
 	return amount
+
+/obj/structure/roguemachine/stockpile/proc/royal_buy(datum/roguestock/R, units, unit_price, mob/H, reason)
+	if(!R.royal_buy_active() || unit_price <= 0)
+		return 0
+	units = min(units, R.royal_buy_units, round(SStreasury.discretionary_fund.balance / unit_price))
+	if(units <= 0)
+		return 0
+	var/cost = mammon_round(units * unit_price)
+	if(!SStreasury.give_money_account(cost, H, "+[format_mammon(cost)]m [reason]", expense_acct = LEDGER_CROWN_EXP_STOCKPILE, income_acct = LEDGER_CITIZEN_SALES, flow = TREASURY_FLOW_STOCKPILE))
+		return 0
+	R.royal_buy_units -= units
+	R.royal_stock += units
+	SStreasury.dirty_market_view(R)
+	return units
 
 /obj/structure/roguemachine/stockpile/proc/deposit_to_royal_stock(datum/roguestock/R, units, mob/H)
 	R.royal_stock += units

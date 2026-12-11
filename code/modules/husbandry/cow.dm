@@ -2,13 +2,14 @@
 /mob/living/simple_animal/hostile/retaliate/rogue/cow
 	mob_size = MOB_SIZE_LARGE
 	icon = 'icons/roguetown/mob/monster/cow.dmi'
-	name = "cow"
-	desc = "Cattle are a staple of animal husbandry across the world, both for their milk and for their meat."
-	icon_state = "cow"
-	icon_living = "cow"
-	icon_dead = "cow_dead"
+	name = "pied cow"
+	desc = "A breed of cattle local to Azuria, known for its ability to produce a lot of milk. When they get too old, they are often fattened up for slaughter. Known for their spotted black and white patch. Cows are usually dehorned to make it easier to distinguish."
+	icon_state = "piedcow"
+	icon_living = "piedcow"
+	icon_dead = "piedcow_dead"
 	icon_gib = "cow_gib"
 	gender = FEMALE
+	livestock_profile = /datum/livestock_profile/cattle/pied
 	mob_biotypes = MOB_ORGANIC|MOB_BEAST
 	blood_toll_bucket = STATS_KILLED_LIVESTOCK
 	emote_hear = list("brays.")
@@ -16,20 +17,16 @@
 	speak_chance = 1
 	see_in_dark = 6
 	animal_species = /mob/living/simple_animal/hostile/retaliate/rogue/bull
-	botched_butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 2, /obj/item/alch/sinew = 2, /obj/item/natural/bone = 4, /obj/item/alch/viscera = 1)
-	butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 4,
-						/obj/item/natural/hide=1, /obj/item/natural/bundle/bone/full = 1, /obj/item/alch/sinew = 3, /obj/item/alch/bone = 1, /obj/item/alch/viscera = 2)
-	perfect_butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 6,
-						/obj/item/natural/hide=2, /obj/item/natural/bundle/bone/full = 1, /obj/item/alch/sinew = 4, /obj/item/alch/bone = 1, /obj/item/alch/viscera = 2)
+	botched_butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 1, /obj/item/natural/bone = 2)
+	butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 1, /obj/item/natural/bone = 2, /obj/item/alch/bone = 1)
+	perfect_butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 1, /obj/item/natural/bone = 2, /obj/item/alch/bone = 1)
 	base_intents = list(/datum/intent/simple/headbutt)
 	health = 80
 	maxHealth = 80
-	food_type = list(/obj/item/reagent_containers/food/snacks/grown/wheat,/obj/item/reagent_containers/food/snacks/grown/oat,/obj/item/reagent_containers/food/snacks/grown/maize)
+	diet = list(FEED_GRAIN, FEED_HAY)
 	tame_chance = 25
 	bonus_tame_chance = 15
 	footstep_type = FOOTSTEP_MOB_SHOE
-	pooptype = /obj/item/natural/poo/cow
-	milkies = TRUE
 	faction = list(FACTION_COWS)
 	attack_verb_continuous = "headbutts"
 	attack_verb_simple = "headbutt"
@@ -38,8 +35,11 @@
 	STASPD = 2
 	STACON = 20
 	STASTR = 12
-	childtype = list(/mob/living/simple_animal/hostile/retaliate/rogue/cow/cowlet = 95, /mob/living/simple_animal/hostile/retaliate/rogue/cow/bullet = 5)
+	childtype = list(/mob/living/simple_animal/hostile/retaliate/rogue/cow/cowlet = 50, /mob/living/simple_animal/hostile/retaliate/rogue/cow/bullet = 50)
 	remains_type = /obj/effect/decal/remains/cow
+	can_buckle = TRUE
+	buckle_lying = 0
+	ride_move_delay = CATTLE_RIDE_MOVE_DELAY
 
 //new ai, old ai off
 	ai_controller = /datum/ai_controller/generic
@@ -48,7 +48,7 @@
 /obj/effect/decal/remains/cow
 	name = "remains"
 	gender = PLURAL
-	icon_state = "skele"
+	icon_state = "bones"
 	icon = 'icons/roguetown/mob/monster/cow.dmi'
 
 /mob/living/simple_animal/hostile/retaliate/rogue/cow/get_sound(input)
@@ -64,10 +64,14 @@
 
 
 /mob/living/simple_animal/hostile/retaliate/rogue/cow/cowlet
-	name = "calf"
-	icon_state = "cowlet"
-	icon_living = "cowlet"
-	icon_dead = "cowlet_dead"
+	botched_butcher_results = null
+	butcher_results = list(/obj/item/natural/bone = 1)
+	perfect_butcher_results = null
+	name = "pied calf"
+	plural_name = "pied calves"
+	icon_state = "piedlet"
+	icon_living = "piedlet"
+	icon_dead = "piedlet_dead"
 	icon_gib = "cowlet_gib"
 	animal_species = null
 	base_intents = list(/datum/intent/simple/headbutt)
@@ -75,12 +79,12 @@
 	pass_flags = PASSTABLE | PASSMOB
 	mob_size = MOB_SIZE_SMALL
 	maxHealth = 20
-	milkies = FALSE
 	melee_damage_lower = 1
 	melee_damage_upper = 6
 	STACON = 5
 	STASTR = 5
 	STASPD = 5
+	can_buckle = FALSE
 	adult_growth = /mob/living/simple_animal/hostile/retaliate/rogue/cow
 
 /mob/living/simple_animal/hostile/retaliate/rogue/cow/simple_limb_hit(zone)
@@ -124,39 +128,25 @@
 
 	return ..()
 
-/mob/living/simple_animal/hostile/retaliate/rogue/cow/attack_hand(mob/living/carbon/M)
-	if(!stat && M.used_intent.type == INTENT_DISARM && icon_state != icon_dead && !has_buckled_mobs())
-		M.visible_message(span_warning("[M] tips over [src]."),
-			span_notice("I tip over [src]."))
-		to_chat(src, span_danger("I am tipped over by [M]!"))
-		Paralyze(60, ignore_canstun = TRUE)
-		icon_state = "[initial(icon_state)]_tip"
-		spawn(60)
-			if(!stat && M)
-				icon_state = icon_living
-	else
-		..()
-
 /mob/living/simple_animal/hostile/retaliate/rogue/bull
 	icon = 'icons/roguetown/mob/monster/cow.dmi'
-	name = "bull"
+	name = "pied bull"
 	mob_size = MOB_SIZE_LARGE
-	desc = "Cattle are a staple of animal husbandry across the world, both for their milk and for their meat."
-	icon_state = "bull"
-	icon_living = "bull"
-	icon_dead = "bull_dead"
+	desc = "A breed of cattle local to Azuria, known for its ability to produce a lot of milk. When they get too old, they are often fattened up for slaughter. Known for their spotted black and white patch."
+	icon_state = "piedbull"
+	icon_living = "piedbull"
+	icon_dead = "piedbull_dead"
 	icon_gib = "bull_gib"
 	gender = MALE
+	livestock_profile = /datum/livestock_profile/cattle/pied
 	emote_hear = list("chews.")
 	emote_see = list("shakes his head.", "chews his cud.")
 	speak_chance = 1
 	see_in_dark = 6
 	base_intents = list(/datum/intent/simple/headbutt)
-	botched_butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 2, /obj/item/alch/sinew = 2, /obj/item/natural/bone = 4, /obj/item/alch/viscera = 1)
-	butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 4,
-						/obj/item/natural/hide=1, /obj/item/natural/bundle/bone/full = 1, /obj/item/alch/sinew = 3, /obj/item/alch/bone = 1, /obj/item/alch/viscera = 2)
-	perfect_butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 6,
-						/obj/item/natural/hide=2, /obj/item/natural/bundle/bone/full = 1, /obj/item/alch/sinew = 4, /obj/item/alch/bone = 1, /obj/item/alch/viscera = 2)
+	botched_butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 1, /obj/item/natural/bone = 2)
+	butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 1, /obj/item/natural/bone = 2, /obj/item/alch/bone = 1)
+	perfect_butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 1, /obj/item/natural/bone = 2, /obj/item/alch/bone = 1)
 	faction = list(FACTION_COWS)
 	mob_biotypes = MOB_ORGANIC|MOB_BEAST
 	attack_verb_continuous = "headbutts"
@@ -166,17 +156,18 @@
 	melee_damage_lower = 25
 	melee_damage_upper = 50
 	environment_smash = ENVIRONMENT_SMASH_NONE
-	milkies = FALSE
-	food_type = list(/obj/item/reagent_containers/food/snacks/grown/wheat,/obj/item/reagent_containers/food/snacks/grown/oat)
+	diet = list(FEED_GRAIN, FEED_HAY)
 	footstep_type = FOOTSTEP_MOB_SHOE
-	pooptype = /obj/item/natural/poo/cow
 	STACON = 20
 	STASTR = 12
 	STASPD = 2
 	remains_type = /obj/effect/decal/remains/cow
+	can_buckle = TRUE
+	buckle_lying = 0
+	ride_move_delay = CATTLE_RIDE_MOVE_DELAY
 
 	//new ai, old ai off
-	ai_controller = /datum/ai_controller/generic
+	ai_controller = /datum/ai_controller/generic/retaliate
 	move_base_delay = MOVEMENT_DELAY_SLOW
 
 /mob/living/simple_animal/hostile/retaliate/rogue/bull/get_sound(input)
@@ -237,33 +228,84 @@
 
 /mob/living/simple_animal/hostile/retaliate/rogue/bull/Initialize(mapload)
 	. = ..()
+	setup_mount()
 	AddElement(/datum/element/ai_retaliate)
-	ai_controller.set_blackboard_key(BB_BASIC_FOODS, typecacheof(food_type))
+	ai_controller.set_blackboard_key(BB_BASIC_FOODS, food_typecache)
 
 /mob/living/simple_animal/hostile/retaliate/rogue/cow/bullet
-	name = "calf"
+	botched_butcher_results = null
+	butcher_results = list(/obj/item/natural/bone = 1)
+	perfect_butcher_results = null
+	name = "pied calf"
+	plural_name = "pied calves"
 	gender = MALE
-	icon_state = "bullet"
-	icon_living = "bullet"
-	icon_dead = "bullet_dead"
-	icon_gib = "bullet_gib"
+	icon_state = "piedlet"
+	icon_living = "piedlet"
+	icon_dead = "piedlet_dead"
+	icon_gib = "cowlet_gib"
 	animal_species = null
 	base_intents = list(/datum/intent/simple/headbutt)
 	health = 20
 	maxHealth = 20
 	pass_flags = PASSTABLE | PASSMOB
 	mob_size = MOB_SIZE_SMALL
-	milkies = FALSE
 	melee_damage_lower = 1
 	melee_damage_upper = 6
 	STACON = 5
 	STASTR = 5
 	STASPD = 5
+	can_buckle = FALSE
 	adult_growth = /mob/living/simple_animal/hostile/retaliate/rogue/bull
 
 /mob/living/simple_animal/hostile/retaliate/rogue/cow/Initialize(mapload)
 	. = ..()
+	setup_mount()
 	AddElement(/datum/element/ai_retaliate)
-	ai_controller.set_blackboard_key(BB_BASIC_FOODS, typecacheof(food_type))
+	ai_controller.set_blackboard_key(BB_BASIC_FOODS, food_typecache)
 
+/mob/living/simple_animal/hostile/retaliate/rogue/cow/red
+	name = "red cow"
+	desc = "A breed of cattle from Aavnr, known for their hardiness and the delicious meat they produce. They're larger and produce more delicious and firm meat, but produce very little milk. Cows are usually dehorned to make it easier to distinguish."
+	icon_state = "redcow"
+	icon_living = "redcow"
+	icon_dead = "redcow_dead"
+	livestock_profile = /datum/livestock_profile/cattle/red
+	health = 100
+	maxHealth = 100
+	botched_butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 1, /obj/item/natural/bone = 2)
+	butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 1, /obj/item/natural/bone = 2, /obj/item/alch/bone = 1)
+	perfect_butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 1, /obj/item/natural/bone = 2, /obj/item/alch/bone = 1)
+	childtype = list(/mob/living/simple_animal/hostile/retaliate/rogue/cow/cowlet/red = 50, /mob/living/simple_animal/hostile/retaliate/rogue/cow/bullet/red = 50)
 
+/mob/living/simple_animal/hostile/retaliate/rogue/cow/cowlet/red
+	name = "red calf"
+	plural_name = "red calves"
+	desc = "A breed of cattle from Aavnr, known for their hardiness and the delicious meat they produce. They're larger and produce more delicious and firm meat, but produce very little milk."
+	icon_state = "redlet"
+	icon_living = "redlet"
+	icon_dead = "redlet_dead"
+	livestock_profile = /datum/livestock_profile/cattle/red
+	adult_growth = /mob/living/simple_animal/hostile/retaliate/rogue/cow/red
+
+/mob/living/simple_animal/hostile/retaliate/rogue/cow/bullet/red
+	name = "red calf"
+	plural_name = "red calves"
+	desc = "A breed of cattle from Aavnr, known for their hardiness and the delicious meat they produce. They're larger and produce more delicious and firm meat, but produce very little milk."
+	icon_state = "redlet"
+	icon_living = "redlet"
+	icon_dead = "redlet_dead"
+	livestock_profile = /datum/livestock_profile/cattle/red
+	adult_growth = /mob/living/simple_animal/hostile/retaliate/rogue/bull/red
+
+/mob/living/simple_animal/hostile/retaliate/rogue/bull/red
+	name = "red bull"
+	desc = "A breed of cattle from Aavnr, known for their hardiness and the delicious meat they produce. They're larger and produce more delicious and firm meat, but produce very little milk."
+	icon_state = "redbull"
+	icon_living = "redbull"
+	icon_dead = "redbull_dead"
+	livestock_profile = /datum/livestock_profile/cattle/red
+	health = 180
+	maxHealth = 180
+	botched_butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 1, /obj/item/natural/bone = 2)
+	butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 1, /obj/item/natural/bone = 2, /obj/item/alch/bone = 1)
+	perfect_butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 1, /obj/item/natural/bone = 2, /obj/item/alch/bone = 1)

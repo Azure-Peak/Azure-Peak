@@ -5,6 +5,7 @@
 	STASPD = 5
 	icon_state = "fatty"
 	icon_living = "fatty"
+	livestock_profile = null
 
 	botched_butcher_results = list(
 		/obj/item/reagent_containers/food/snacks/rogue/meat/saiga = 1,

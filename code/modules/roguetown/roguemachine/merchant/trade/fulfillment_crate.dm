@@ -31,6 +31,7 @@
 	. += span_info("Left-click with an item to deposit it for matching ship demands. You need a MEISTER account to deposit.")
 	. += span_info("Right-click to dump everything on your tile into the crate at once.")
 	. += span_info("Certain items like kegs can be click dragged or offloaded in hand.")
+	. += span_info("Click-drag a branded, fattened saiga or fogbeast onto the crate to sell it alive. Only animals bred or tamed locally can be sold.")
 	. += span_info("Stacks, handcarts, and bins are unloaded automatically.")
 
 /obj/structure/roguemachine/ship_fulfillment/examine(mob/user)
@@ -141,11 +142,15 @@
 /obj/structure/roguemachine/ship_fulfillment/MouseDrop_T(atom/dropped, mob/living/user)
 	if(!ishuman(user))
 		return
-	if(!istype(dropped, /obj/structure/fermentation_keg))
+	var/is_keg = istype(dropped, /obj/structure/fermentation_keg)
+	if(!is_keg && !isanimal(dropped))
 		return ..()
 	if(!user.Adjacent(src) || !user.Adjacent(dropped))
 		return
-	attempt_deposit_keg(dropped, user)
+	if(is_keg)
+		attempt_deposit_keg(dropped, user)
+	else
+		attempt_deposit_animal(dropped, user)
 
 /obj/structure/roguemachine/ship_fulfillment/attack_right(mob/user)
 	if(!ishuman(user))
@@ -381,6 +386,36 @@
 	line["qty_fulfilled"]++
 	qdel(keg)
 	settle_payout(line["offered_price"], user, ship, line["good_name"], 1, TRUE, TRUE)
+
+/obj/structure/roguemachine/ship_fulfillment/proc/attempt_deposit_animal(mob/living/simple_animal/animal, mob/user)
+	if(!SSmerchant_trade)
+		return
+	if(!SStreasury.has_account(user))
+		say("No account found for [user]. Submit your fingers to a Meister for inspection.")
+		return
+	var/datum/component/domestic_animal/domestic = animal.GetComponent(/datum/component/domestic_animal)
+	if(!domestic || !domestic.profile.export_price || animal.ckey)
+		to_chat(user, span_warning("No vessel here is buying [animal]."))
+		return
+	var/blocker = domestic.sale_blocker()
+	if(blocker)
+		to_chat(user, span_warning("[animal] [blocker]. No captain will buy it."))
+		return
+	var/list/match = find_dish_match(domestic.profile.type)
+	if(!match)
+		to_chat(user, span_warning("No vessel here is buying [animal]."))
+		return
+	var/datum/trade_ship/ship = match["ship"]
+	var/list/line = match["line"]
+	var/head = domestic.count
+	var/wanted = line["qty_target"] - line["qty_fulfilled"]
+	if(head > wanted)
+		to_chat(user, span_warning("The [ship.ship_name] only wants [wanted] more. Separate the herd first."))
+		return
+	line["qty_fulfilled"] += head
+	animal.visible_message(span_notice("[animal] [head > 1 ? "are" : "is"] led aboard the [ship.ship_name]."))
+	qdel(animal)
+	settle_payout(line["offered_price"] * head, user, ship, line["good_name"], head, TRUE, TRUE)
 
 /obj/structure/roguemachine/ship_fulfillment/proc/settle_payout(gross, mob/user, datum/trade_ship/ship, good_name, qty, message, sound, list/tally, quality_delta = 0)
 	if(gross <= 0)

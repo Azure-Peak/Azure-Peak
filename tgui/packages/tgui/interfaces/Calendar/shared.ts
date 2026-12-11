@@ -31,6 +31,21 @@ export type CalendarData = {
   wrap_count: number;
 };
 
+export const IRL_MONTHS = [
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December',
+  'January',
+  'February',
+];
+
 export const MAX_BARS_PER_DAY = 3;
 
 export const eventsForDay = (

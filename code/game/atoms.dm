@@ -448,13 +448,23 @@
 				else //Otherwise, just show the total volume
 					var/total_volume = 0
 					var/reagent_color
+					var/list/unknown = list()
+					var/list/known_lines = list()
 					for(var/datum/reagent/R in reagents.reagent_list)
+						if(R.plainly_recognised)
+							known_lines += reagents.examine_line(R)
+							continue
+						unknown += R
 						total_volume += R.volume
-					reagent_color = mix_color_from_reagents(reagents.reagent_list)
-					if(total_volume < 1)
-						. += "It contains less than 1 [UNIT_FORM_STRING(1)] of <font color=[reagent_color]>something.</font>"
-					else
-						. += "It contains [round(total_volume)] [UNIT_FORM_STRING(round(total_volume))] of <font color=[reagent_color]>something.</font>"
+					if(length(known_lines))
+						. += "It contains:"
+						. += known_lines
+					if(length(unknown))
+						reagent_color = mix_color_from_reagents(unknown)
+						if(total_volume < 1)
+							. += "It contains less than 1 [UNIT_FORM_STRING(1)] of <font color=[reagent_color]>something.</font>"
+						else
+							. += "It contains [round(total_volume)] [UNIT_FORM_STRING(round(total_volume))] of <font color=[reagent_color]>something.</font>"
 			else
 				. += "Nothing."
 		else if(reagents.flags & AMOUNT_VISIBLE)

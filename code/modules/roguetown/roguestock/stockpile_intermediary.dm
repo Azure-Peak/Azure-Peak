@@ -45,16 +45,6 @@
 	market_target = MARKET_TARGET_RARE
 	category = "Refined"
 
-/datum/roguestock/stockpile/silver_ingot
-	name = "Silver Ingot"
-	desc = "A bar of refined silver."
-	item_type = /obj/item/ingot/silver
-	trade_good_id = TRADE_GOOD_SILVER_INGOT
-	market_stock = 0
-	market_target = MARKET_TARGET_RARE
-	category = "Refined"
-	market_never_supplies = TRUE
-
 /datum/roguestock/stockpile/bronze_ingot
 	name = "Bronze Ingot"
 	desc = "A smelted bar of bronze for making gadgets and contraptions."
