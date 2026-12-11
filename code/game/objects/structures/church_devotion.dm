@@ -8,11 +8,15 @@ GLOBAL_LIST_INIT(church_relic_patrons, list(
 	/obj/item/rogueweapon/sword/long/exe/astrata = /datum/patron/divine/astrata,
 	/obj/item/rogueweapon/sword/long/undivided/absolutio = /datum/patron/divine/astrata,
 	/obj/item/rogueweapon/mace/steel/holyseemace/sunburst = /datum/patron/divine/astrata,
+	/obj/item/rogueweapon/woodstaff/quarterstaff/steel/astrata = /datum/patron/divine/astrata,
 	/obj/item/rogueweapon/sword/sabre/nockhopesh = /datum/patron/divine/noc,
 	/obj/item/rogueweapon/sword/long/kriegmesser/noc = /datum/patron/divine/noc,
+	/obj/item/rogueweapon/woodstaff/quarterstaff/steel/noc = /datum/patron/divine/noc,
 	/obj/item/rogueweapon/stoneaxe/battle/abyssoraxe = /datum/patron/divine/abyssor,
+	/obj/item/rogueweapon/katar/abyssor = /datum/patron/divine/abyssor,
 	/obj/item/rogueweapon/halberd/bardiche/scythe = /datum/patron/divine/dendor,
 	/obj/item/rogueweapon/sword/rapier/eora = /datum/patron/divine/eora,
+	/obj/item/clothing/gloves/roguetown/knuckles/eora = /datum/patron/divine/eora,
 	/obj/item/rogueweapon/greatsword/grenz/flamberge/malum = /datum/patron/divine/malum,
 	/obj/item/rogueweapon/mace/maul/grand/malum = /datum/patron/divine/malum,
 	/obj/item/rogueweapon/huntingknife/idagger/steel/necra_osteotome = /datum/patron/divine/necra,
@@ -20,6 +24,8 @@ GLOBAL_LIST_INIT(church_relic_patrons, list(
 	/obj/item/rogueweapon/sword/long/kriegmesser/pestran = /datum/patron/divine/pestra,
 	/obj/item/rogueweapon/mace/goden/steel/ravox = /datum/patron/divine/ravox,
 	/obj/item/rogueweapon/greatsword/grenz/flamberge/ravox = /datum/patron/divine/ravox,
+	/obj/item/rogueweapon/katar/ravox = /datum/patron/divine/ravox,
+	/obj/item/clothing/gloves/roguetown/knuckles/ravox = /datum/patron/divine/ravox,
 	/obj/item/rogueweapon/whip/xylix = /datum/patron/divine/xylix,
 ))
 
@@ -483,7 +489,7 @@ GLOBAL_LIST_INIT(church_relic_colors, list(
 		"time" = max(0, world.time - SSticker.round_start_time),
 	))
 	if(is_arms_upgrade)
-		for(var/obj/item/rogueweapon/relic as anything in GLOB.church_relic_weapons)
+		for(var/obj/item/relic as anything in GLOB.church_relic_weapons)
 			if(relic.church_relic_patron == fragmented_patron.type)
 				update_relic(relic)
 	if(fragmented_patron && (is_miracles_upgrade || is_revival_upgrade || istype(upgrade, /datum/church_devotion_upgrade/fragmented/faith)))
@@ -776,7 +782,7 @@ GLOBAL_LIST_INIT(church_relic_colors, list(
 		return spell_type in abyssor.paint_miracles
 	return FALSE
 
-/datum/church_devotion/proc/update_relic(obj/item/rogueweapon/relic)
+/datum/church_devotion/proc/update_relic(obj/item/relic)
 	var/datum/patron/patron = GLOB.patronlist[relic.church_relic_patron]
 	if(!patron)
 		return
@@ -784,7 +790,7 @@ GLOBAL_LIST_INIT(church_relic_colors, list(
 		var/relic_color = "[GLOB.church_relic_colors[patron.type]]CC"
 		relic.add_filter("church_relic_outline", 2, list("type" = "outline", "color" = relic_color, "size" = 1))
 		relic.church_relic_light = new(relic.loc, relic_color, 3, 1)
-		relic.RegisterSignal(relic, COMSIG_MOVABLE_MOVED, TYPE_PROC_REF(/obj/item/rogueweapon, move_church_relic_light))
+		relic.RegisterSignal(relic, COMSIG_MOVABLE_MOVED, TYPE_PROC_REF(/obj/item, move_church_relic_light))
 		relic.move_church_relic_light()
 	if(has_fragmented_upgrade(patron, "arms_2"))
 		relic.is_silver = TRUE
@@ -794,11 +800,11 @@ GLOBAL_LIST_INIT(church_relic_colors, list(
 		else
 			relic.AddComponent(/datum/component/silverbless, BLESSING_NONE, SILVER_TENNITE)
 	if(has_fragmented_upgrade(patron, "arms_3") && !relic.church_relic_guarded)
-		relic.RegisterSignal(relic, COMSIG_ITEM_EQUIPPED, TYPE_PROC_REF(/obj/item/rogueweapon, on_church_relic_equipped))
+		relic.RegisterSignal(relic, COMSIG_ITEM_EQUIPPED, TYPE_PROC_REF(/obj/item, on_church_relic_equipped))
 		relic.church_relic_guarded = TRUE
 		if(isliving(relic.loc))
 			var/mob/living/holder = relic.loc
-			if(holder.is_holding(relic))
+			if(holder.is_holding(relic) || holder.get_item_by_slot(SLOT_GLOVES) == relic)
 				relic.reject_church_relic_holder(holder)
 
 /obj/effect/dummy/lighting_obj/church_relic
