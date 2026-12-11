@@ -19,7 +19,6 @@
 	block_hard = TRUE
 	block_soft = TRUE
 	allow_dreamwalker = FALSE
-	preferred_gnoll_mode = GNOLL_SCALING_NONE
 	wretch_slot_cap = 0
 	roundstart_prob = 0
 	starting_point_multipliers = list(
@@ -84,7 +83,7 @@
 /datum/storyteller/gamemode/guaranteed_antag
 	name = "High Intensity"
 	vote_desc = "Guaranteed hard antagonist. Some soft antagonists remain."
-	desc = "Guaranteed roundstart hard antag. Wretches up to 9. Gnolls max 2. Hag present. Dreamwalker may roll."
+	desc = "Guaranteed roundstart hard antag. Wretches up to 9. Hag present. Dreamwalker may roll."
 	welcome_text = "A cold dread settles over the town.."
 	color_theme = "#a43c3c"
 	preset_pool = GAMEMODE_POOL_GUARANTEED
@@ -94,7 +93,6 @@
 	block_soft = FALSE
 	allow_dreamwalker = TRUE
 	midround_renegades = RENEGADE_MIDROUND_COUNT
-	preferred_gnoll_mode = GNOLL_SCALING_FLAT	// max 2
 	wretch_slot_cap = 9
 
 // ----------------------------------------------------------------------------------------------------------
@@ -103,7 +101,7 @@
 /datum/storyteller/gamemode/no_antag	// DEFAULT (inconclusive-vote fallback)
 	name = "Medium Intensity"
 	vote_desc = "No hard antagonists. Soft antagonists scale reasonably."
-	desc = "No hard antags. Wretches scale normally (5 -> 12). Gnolls max 3. Hag present. No dreamwalker."
+	desc = "No hard antags. Wretches scale normally (5 -> 12). Hag present. No dreamwalker."
 	welcome_text = "The warmth of daelight rouses you from your slumber.."
 	color_theme = "#2b8c87"
 	preset_pool = GAMEMODE_POOL_NOANTAG
@@ -115,19 +113,17 @@
 		/datum/round_event_control/antagonist/solo/renegade/lite = 1,
 	)
 	midround_renegades = 1
-	preferred_gnoll_mode = GNOLL_SCALING_DYNAMIC	// max 3
 	wretch_slot_cap = 12
 	roundstart_prob = 50
 
 /datum/storyteller/gamemode/no_antag/standard
 	name = "Standard Intensity"
 	vote_desc = "No hard antagonists. A moderate spread of soft antagonists."
-	desc = "No hard antags. Wretches up to 6. Gnolls max 2. Hag present. No dreamwalker."
+	desc = "No hard antags. Wretches up to 6. Hag present. No dreamwalker."
 	color_theme = "#37b3a6"
 	allow_dreamwalker = FALSE
 	lite_antags = null
 	midround_renegades = 0
-	preferred_gnoll_mode = GNOLL_SCALING_FLAT	// max 2
 	wretch_slot_cap = 6
 
 // Low Intensity - votes in the PSYDON pool (see preset_pool) despite being a no_antag subtype.
@@ -140,7 +136,6 @@
 	allow_dreamwalker = FALSE
 	lite_antags = null
 	midround_renegades = 0
-	preferred_gnoll_mode = GNOLL_SCALING_NONE
 	wretch_slot_cap = 4
 	roundstart_prob = 0
 
