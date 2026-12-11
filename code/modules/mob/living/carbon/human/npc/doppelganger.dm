@@ -101,7 +101,7 @@
 		return
 	equipOutfit(new /datum/outfit/doppelganger_shroud)
 	for(var/obj/item/shroud_item in get_equipped_items(TRUE))
-		shroud_item.AddComponent(/datum/component/item_on_drop/dust)
+		shroud_item.AddComponent(/datum/component/doppel_copy, src)
 
 /mob/living/carbon/human/species/human/northern/doppelganger/after_creation()
 	..()
@@ -182,12 +182,8 @@
 	var/controller_type = mirror_magic(target)
 	if(!controller_type && _find_archer_bow(src))
 		controller_type = /datum/ai_controller/human_npc/archer
-	if(!client)
-		for(var/obj/item/weapon in GetAllContents(/obj/item))
-			if((ai_is_melee_weapon(weapon) && !istype(weapon, /obj/item/rogueweapon/scabbard)) || istype(weapon, /obj/item/gun))
-				ADD_TRAIT(weapon, TRAIT_NODROP, TRAIT_GENERIC)
-		if(controller_type)
-			upgrade_ai_controller(controller_type)
+	if(!client && controller_type)
+		upgrade_ai_controller(controller_type)
 	regenerate_icons()
 	SEND_SIGNAL(src, COMSIG_DOPPELGANGER_TOOK_FORM, target)
 	return TRUE
@@ -198,8 +194,6 @@
 		return
 	if(istype(ai_controller))
 		QDEL_NULL(ai_controller)
-	for(var/obj/item/weapon in GetAllContents(/obj/item))
-		REMOVE_TRAIT(weapon, TRAIT_NODROP, TRAIT_GENERIC)
 	if(cloned_target)
 		to_chat(src, span_notice("You are a doppelganger wearing the form of [copied_name]."))
 		return
@@ -401,7 +395,7 @@
 	if(QDELETED(copy))
 		return null
 	copy.color = original.color
-	copy.AddComponent(/datum/component/item_on_drop/dust)
+	copy.AddComponent(/datum/component/doppel_copy, src)
 
 	var/datum/component/holster/their_holster = original.GetComponent(/datum/component/holster)
 	var/datum/component/holster/our_holster = copy.GetComponent(/datum/component/holster)
@@ -569,6 +563,29 @@
 	. = ..()
 	if(!gibbed)
 		dust(FALSE, FALSE, TRUE)
+
+/datum/component/doppel_copy
+
+/datum/component/doppel_copy/Initialize(mob/living/doppel)
+	if(!isitem(parent) || !istype(doppel))
+		return COMPONENT_INCOMPATIBLE
+	var/obj/item/copy = parent
+	copy.sellprice = 0
+	copy.static_price = TRUE
+	copy.smeltresult = null
+	copy.salvage_result = null
+	copy.fiber_salvage = FALSE
+	copy.craft_blocked = TRUE
+	RegisterSignal(parent, COMSIG_PARENT_EXAMINE, PROC_REF(on_examine))
+	RegisterSignal(doppel, COMSIG_PARENT_QDELETING, PROC_REF(on_doppel_gone))
+
+/datum/component/doppel_copy/proc/on_examine(datum/source, mob/user, list/examine_list)
+	SIGNAL_HANDLER
+	examine_list += "There's a weird, unnatural shimmer to this item, as if it is not of this world or it will disappear with a touch."
+
+/datum/component/doppel_copy/proc/on_doppel_gone(datum/source)
+	SIGNAL_HANDLER
+	qdel(parent)
 
 /obj/item/doppel_heart
 	name = "doppel heart"
