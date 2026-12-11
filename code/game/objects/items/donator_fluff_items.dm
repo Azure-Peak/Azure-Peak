@@ -5331,13 +5331,13 @@
 /obj/item/clothing/mask/rogue/lunarmuzzle/ComponentInitialize()
 	AddComponent(/datum/component/adjustable_clothing, NECK, null, null, 'sound/foley/equip/rummaging-03.ogg', null, (UPD_HEAD|UPD_MASK))	//Standard mask
 
-/obj/item/clothing/mask/rogue/muzzle
+/obj/item/clothing/mask/rogue/cmuzzle
 	name = "muzzle"
 	desc = "A common old muzzle for aggressive individuals, keeps them from biting you, offers no protection."
 	icon = 'icons/clothing/donor_clothes.dmi'
 	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
-	icon_state = "muzzle"
-	item_state = "muzzle"
+	icon_state = "clemmuzzle"
+	item_state = "clemmuzzle"
 	resistance_flags = FIRE_PROOF
 	flags_inv = HIDEFACE
 	body_parts_covered = FACE
