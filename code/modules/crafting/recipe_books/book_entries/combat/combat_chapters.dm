@@ -234,9 +234,13 @@
 		<p>A target you have Exposed, made Vulnerable, or held in an aggressive grab is far easier to strike precisely. Someone off their feet is easier to aim at, too. SHORT weapons also aim better, at +[ACC_SHORT_WEAPON_BONUS].</p>
 
 		<h3>Ranged and Spells</h3>
-		<p>Ranged accuracy is simpler than melee. Your weapon skill sets the ceiling, at [ACC_RANGED_BASE] plus [ACC_RANGED_PER_SKILL] per level. Spells read Perception in place of any skill, each point above [ACC_SPELL_PER_BASELINE] worth as much as a level of training - and each point below it costing the same. Some weapons multiply the result, and some ammunition, sling shot above all, takes a flat amount off it.</p>
+		<p>Ranged accuracy is simpler than melee. Your weapon skill determines your accuracy, at [ACC_RANGED_BASE] plus [ACC_RANGED_PER_SKILL] per level.</p>
 
-		<p>Shoot closer than a projectile's minimum range, or past its maximum, and the shot can only land on the chest. Past [ACC_RANGED_VISUAL_REACH] tiles, about as far as you can see, accuracy falls by [ACC_RANGED_FARSIGHT_PENALTY] for every further tile, so only a practiced shot keeps any of it at that distance. Loosing at a floor above or below costs another [ACC_RANGED_ZCROSS_PENALTY].</p>
+		<p>Spells use Arcyne Armament in place of weapon skill, at [ACC_SPELL_BASE] plus [ACC_SPELL_SKILL_STEP] per level, Perception contributes the same as it does in melee (+8, up to 15). As in melee, a shot or spell aims better at a target who is prone(+[ACC_PRONE_TARGET_BONUS]), Exposed or Vulnerable (+[ACC_OPENED_TARGET_BONUS]), or held in a grab (+[ACC_GRABBED_BONUS], or +[ACC_AGGRESSIVE_GRAB_BONUS] if aggressive).</p>
+
+		<p>Some weapons are more accurate than usual and others are less accurate..</p>
+
+		<p>If a projectile is closer than minimum range or past the maximum, it will only land on the chest. Past [ACC_RANGED_VISUAL_REACH] tiles, accuracy falls by [ACC_RANGED_FARSIGHT_PENALTY] for every tile. Shooting at a floor above or below costs another [ACC_RANGED_ZCROSS_PENALTY].</p>
 
 		<p>Bows and crossbows aim at any part of the body as easily as the chest. Slings and spells are clumsier. A limb or the head costs them [-RANGED_PRECISE_HIT_PENALTY] and can never exceed [RANGED_MAX_PRECISE_HIT_CHANCE]%. Hands and feet cost them [-RANGED_ULTRA_PRECISE_HIT_PENALTY] and a face zone [-(RANGED_ULTRA_PRECISE_HIT_PENALTY + RANGED_PRECISE_HIT_PENALTY)]. As in melee, a shot aimed at the chest always lands there.</p>
 		</div>

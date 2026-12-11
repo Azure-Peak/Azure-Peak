@@ -3,6 +3,20 @@
 #define NO_PENALTY_ZONE 3
 #define PRECISE_FACE_ZONE 4
 
+/mob/living/proc/get_per_accuracy_mod()
+	if(STAPER > 10)
+		return min((STAPER - 10) * ACC_PER_BONUS_PER_POINT, ACC_PER_BONUS_CAP)
+	return (STAPER - 10) * ACC_PER_PENALTY_PER_POINT
+
+/mob/living/proc/get_target_state_accuracy_bonus()
+	. = 0
+	if(pulledby || pulling)
+		. += pulledby?.grab_state > GRAB_PASSIVE ? ACC_AGGRESSIVE_GRAB_BONUS : ACC_GRABBED_BONUS
+	if(!(mobility_flags & MOBILITY_STAND))
+		. += ACC_PRONE_TARGET_BONUS
+	if(has_status_effect(/datum/status_effect/debuff/exposed) || has_status_effect(/datum/status_effect/debuff/vulnerable))
+		. += ACC_OPENED_TARGET_BONUS
+
 /// Shared zone resolution used by melee and weapon specials
 /proc/resolve_aimed_zone(zone, mob/living/user, mob/living/target, accuracy_bonus = 0)
 	if(!zone)
@@ -22,23 +36,12 @@
 	if(check_face_subzone(zone))
 		chance2hit -= ACC_FACE_SUBZONE_PENALTY
 
-	if(user.STAPER > 10)
-		chance2hit += (min((user.STAPER - 10) * ACC_PER_BONUS_PER_POINT, ACC_PER_BONUS_CAP))
-
-	if(user.STAPER < 10)
-		chance2hit -= ((10 - user.STAPER) * ACC_PER_PENALTY_PER_POINT)
+	chance2hit += user.get_per_accuracy_mod()
 
 	if(HAS_TRAIT(user, TRAIT_CURSE_RAVOX))
 		chance2hit -= 40
 
-	if(target.pulledby || target.pulling)
-		chance2hit += target.pulledby?.grab_state > GRAB_PASSIVE ? ACC_AGGRESSIVE_GRAB_BONUS : ACC_GRABBED_BONUS
-
-	if(!(target.mobility_flags & MOBILITY_STAND))
-		chance2hit += ACC_PRONE_TARGET_BONUS
-
-	if(target.has_status_effect(/datum/status_effect/debuff/exposed) || target.has_status_effect(/datum/status_effect/debuff/vulnerable))
-		chance2hit += ACC_OPENED_TARGET_BONUS
+	chance2hit += target.get_target_state_accuracy_bonus()
 
 	if(!(user.mobility_flags & MOBILITY_STAND) && (zone in list(BODY_ZONE_L_LEG, BODY_ZONE_R_LEG, BODY_ZONE_PRECISE_R_FOOT, BODY_ZONE_PRECISE_L_FOOT)))
 		chance2hit += ACC_PRONE_ATTACKER_LEG_BONUS
@@ -144,6 +147,9 @@
 /mob/living/proc/bullet_hit_accuracy_check(final_accuracy, def_zone = BODY_ZONE_CHEST, list/roll_out, obj/projectile/P)
 	var/zone_type = ranged_zone_difficulty(def_zone)
 	var/chance2hit = final_accuracy + get_zone_ranged_hit_bonus(def_zone, P.firer)
+	// Out of range stays chest-only, as get_aim_at() intends.
+	if(!P.check_range(get_turf(src)))
+		chance2hit += get_target_state_accuracy_bonus()
 
 	if(P.steady_aim)
 		zone_type = NO_PENALTY_ZONE
@@ -182,7 +188,10 @@
 /mob/living/proc/apply_spell_accuracy(obj/projectile/P)
 	if(!P)
 		return
-	P.aim_peak = ACC_RANGED_BASE + ((STAPER - ACC_SPELL_PER_BASELINE) * ACC_SPELL_PER_STEP)
+	// We'll use AA level since that determines the class budget
+	var/arcyne_armament_lv = get_skill_level(/datum/skill/combat/arcyne)
+	P.aim_peak = ACC_SPELL_BASE + (arcyne_armament_lv * ACC_SPELL_SKILL_STEP) + get_per_accuracy_mod()
+
 /// aim_stat defaults to Perception, the archery case. Spells pass Intelligence.
 /mob/living/proc/get_ranged_lead_error(moved, aim_stat, error_bonus = 0)
 	// If you have not moved, they don't miss
