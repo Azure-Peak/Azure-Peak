@@ -147,7 +147,7 @@ GLOBAL_LIST_EMPTY(respawncounts)
 
 	if(href_list["viewchronicle"])
 		var/tab = href_list["chronicletab"] || "The Realm"
-		show_chronicle(tab)
+		show_chronicle(tab, href_list["church_group"])
 		return
 
 	if(href_list["vieweconomics"])

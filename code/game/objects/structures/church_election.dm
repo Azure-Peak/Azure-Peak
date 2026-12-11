@@ -10,6 +10,9 @@ GLOBAL_DATUM_INIT(church_election, /datum/church_election, new)
 	var/mob/living/carbon/human/vicar_body
 	var/list/granted_verbs = list()
 	var/list/granted_spells = list()
+	var/list/election_history = list()
+	var/list/current_election
+	var/list/candidate_records = list()
 
 /datum/church_election/proc/living_bishop()
 	for(var/mob/living/carbon/human/bishop in GLOB.human_list)
@@ -32,6 +35,13 @@ GLOBAL_DATUM_INIT(church_election, /datum/church_election, new)
 	var/starting_election = !length(candidates)
 	candidates += user.mind
 	if(starting_election)
+		current_election = list(
+			"started" = max(0, world.time - SSticker.round_start_time),
+			"status" = "In progress",
+			"candidates" = list(),
+		)
+		election_history += list(current_election)
+		candidate_records = list()
 		election_ends = world.time + VICAR_ELECTION_DURATION
 		votes = list()
 		START_PROCESSING(SSobj, src)
@@ -39,6 +49,10 @@ GLOBAL_DATUM_INIT(church_election, /datum/church_election, new)
 			if(church_member.client && eligible(church_member))
 				to_chat(church_member, span_honeyyellow("The bishop is absent. An election for the Vicar has begun. Vote at the church altar within 15 minutes."))
 				GLOB.church_devotion.play_church_chime(church_member)
+	var/list/candidate_record = list("name" = user.real_name, "votes" = 0, "withdrawn" = FALSE)
+	var/list/recorded_candidates = current_election["candidates"]
+	recorded_candidates += list(candidate_record)
+	candidate_records[user.mind] = candidate_record
 	return TRUE
 
 /datum/church_election/proc/cast_vote(mob/user, datum/mind/choice)
@@ -47,8 +61,20 @@ GLOBAL_DATUM_INIT(church_election, /datum/church_election, new)
 		to_chat(user, span_warning("You cannot vote in this election."))
 		return FALSE
 	votes[user.mind] = choice
+	update_recorded_votes()
 	to_chat(user, span_notice("Your vote has been recorded."))
 	return TRUE
+
+/datum/church_election/proc/update_recorded_votes()
+	for(var/datum/mind/candidate as anything in candidates)
+		var/list/candidate_record = candidate_records[candidate]
+		if(!candidate_record)
+			continue
+		var/candidate_votes = 0
+		for(var/datum/mind/voter as anything in votes)
+			if(votes[voter] == candidate)
+				candidate_votes++
+		candidate_record["votes"] = candidate_votes
 
 /datum/church_election/process()
 	update_state()
@@ -66,6 +92,9 @@ GLOBAL_DATUM_INIT(church_election, /datum/church_election, new)
 		return
 	for(var/datum/mind/candidate as anything in candidates.Copy())
 		if(QDELETED(candidate) || !eligible(candidate.current))
+			var/list/candidate_record = candidate_records[candidate]
+			if(candidate_record)
+				candidate_record["withdrawn"] = TRUE
 			candidates -= candidate
 			for(var/datum/mind/voter as anything in votes.Copy())
 				if(votes[voter] == candidate)
@@ -78,6 +107,11 @@ GLOBAL_DATUM_INIT(church_election, /datum/church_election, new)
 		finish_election()
 
 /datum/church_election/proc/cancel_election()
+	if(current_election)
+		current_election["status"] = "Cancelled"
+		current_election["ended"] = max(0, world.time - SSticker.round_start_time)
+		current_election = null
+	candidate_records = list()
 	candidates = list()
 	election_ends = null
 	votes = list()
@@ -104,6 +138,14 @@ GLOBAL_DATUM_INIT(church_election, /datum/church_election, new)
 			leaders += candidate
 
 	var/datum/mind/winner = pick(leaders)
+	if(current_election)
+		var/list/winner_record = candidate_records[winner]
+		current_election["status"] = "Completed"
+		current_election["winner"] = winner_record["name"]
+		current_election["tie"] = length(leaders) > 1
+		current_election["ended"] = max(0, world.time - SSticker.round_start_time)
+		current_election = null
+	candidate_records = list()
 	candidates.Cut()
 	election_ends = null
 	votes.Cut()

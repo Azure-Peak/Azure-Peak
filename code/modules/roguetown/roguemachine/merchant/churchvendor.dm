@@ -133,7 +133,7 @@
 				qdel(delivery)
 			for(var/obj/item/spawned in deliveries)
 				qdel(spawned)
-			GLOB.church_favor.add(cost, "GRENZELHOFT - REQUISITION REFUND")
+			GLOB.church_favor.add(cost, "GRENZELHOFT - REQUISITION REFUND", count_as_earned = FALSE)
 			to_chat(user, span_warning("The requisition could not be delivered. Divine favor has been refunded."))
 			return FALSE
 		ADD_TRAIT(delivery, TRAIT_CHURCH_IMPORTED, TRAIT_GENERIC)

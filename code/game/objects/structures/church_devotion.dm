@@ -389,6 +389,7 @@ GLOBAL_LIST_INIT(church_relic_colors, list(
 	var/list/paths = list()
 	var/datum/church_devotion_path/selected_path
 	var/list/purchased = list()
+	var/list/purchase_history = list()
 	var/list/sanctuary_affected = list()
 	var/list/grounds_affected = list()
 	var/sanctuary_until = 0
@@ -475,6 +476,12 @@ GLOBAL_LIST_INIT(church_relic_colors, list(
 		to_chat(user, span_warning("The Church does not have enough divine favor."))
 		return FALSE
 	purchased += upgrade_id
+	purchase_history += list(list(
+		"name" = upgrade.name,
+		"group" = upgrade.group_id ? selected_path.groups[upgrade.group_id] : null,
+		"branch" = upgrade.branch,
+		"time" = max(0, world.time - SSticker.round_start_time),
+	))
 	if(is_arms_upgrade)
 		for(var/obj/item/rogueweapon/relic as anything in GLOB.church_relic_weapons)
 			if(relic.church_relic_patron == fragmented_patron.type)
