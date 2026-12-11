@@ -40,7 +40,7 @@
 /obj/effect/proc_holder/spell/targeted/blesscrop
 	name = "Bless Crops"
 	desc = "Bless up to five crops around you. Revives dead plants, gives them nutrition and water if low and boosts their growth."
-	mechanics_desc = "Blesses up to 5 soil plots within 4 tiles. Each soil is blessed for 15 minutes; dead plants revive at 10 health, nutrition and water are each raised to 30 only if below 30, and a planted crop gains 2 minutes of growth. No Holy-skill scaling is coded."
+	mechanics_desc = "Blesses up to 5 soil plots within 4 tiles. Each soil is blessed for 15 minutes; dead plants revive at 10 health, nutrition and water are each raised to 30 only if below 30, and a planted crop gains 2 minutes of growth. No Holy-skill scaling is coded. Blessing soil with crops planted awards a small amount of divine favor for the church."
 	range = 5
 	action_icon = 'icons/mob/actions/dendormiracles.dmi'
 	overlay_icon = 'icons/mob/actions/dendormiracles.dmi'

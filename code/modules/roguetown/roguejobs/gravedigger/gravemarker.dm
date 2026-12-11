@@ -87,6 +87,28 @@
 		to_chat(user, span_notice("I've given the deceased a proper burial. I feel the gods smile upon my actions."))
 	return ..()
 
+/obj/structure/gravemarker/proc/award_burial_favor(atom/movable/container)
+	var/awarded = FALSE
+	for(var/atom/movable/content in container)
+		if(ishuman(content))
+			var/mob/living/carbon/human/corpse = content
+			var/datum/mind/character = corpse.mind || corpse.last_mind
+			if(corpse.stat != DEAD || !character?.key || character.church_burial_favor_given)
+				continue
+			var/dnr = HAS_TRAIT(corpse, TRAIT_DNR)
+			if(!dnr && character.current == corpse)
+				for(var/mob/dead/observer/ghost in GLOB.observer_list)
+					if(ghost.mind == character && !ghost.can_reenter_corpse)
+						dnr = TRUE
+						break
+			if(dnr)
+				character.church_burial_favor_given = TRUE
+				GLOB.church_favor.earn(50, "NECRA - PROPER BURIAL")
+				awarded = TRUE
+		else if(!ismob(content) && award_burial_favor(content))
+			awarded = TRUE
+	return awarded
+
 /// Proc that will search inside a given atom for any corpses, and return TRUE if it finds one.
 /proc/pacify_coffin(atom/movable/coffin, mob/user, deep = TRUE)
 	if(!coffin)

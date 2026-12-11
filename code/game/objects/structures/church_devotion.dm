@@ -226,7 +226,7 @@ GLOBAL_LIST_INIT(church_relic_colors, list(
 	id = "miracles_2"
 	branch = "Miracles"
 	name = "Miracles II"
-	description = "Replaces Divine Bolt with Divine Blast for acolytes of %PATRON%."
+	description = "Does nothing"
 	tier = 2
 	cost = 100
 	prerequisites = list("miracles")
@@ -479,9 +479,6 @@ GLOBAL_LIST_INIT(church_relic_colors, list(
 		for(var/obj/item/rogueweapon/relic as anything in GLOB.church_relic_weapons)
 			if(relic.church_relic_patron == fragmented_patron.type)
 				update_relic(relic)
-	if(istype(upgrade, /datum/church_devotion_upgrade/fragmented/miracles_2))
-		for(var/mob/living/carbon/human/acolyte in get_patron_role_recipients(fragmented_patron, "Acolyte"))
-			update_acolyte_divine_spell(acolyte)
 	if(fragmented_patron && (is_miracles_upgrade || is_revival_upgrade || istype(upgrade, /datum/church_devotion_upgrade/fragmented/faith)))
 		for(var/mob/living/carbon/human/member in GLOB.human_list)
 			if(member.patron?.type == fragmented_patron.type)
@@ -538,10 +535,6 @@ GLOBAL_LIST_INIT(church_relic_colors, list(
 		else if(is_miracles_upgrade)
 			if(upgrade.tier == 1)
 				notify_patron_clerics(fragmented_patron, "Your healing miracles draw greater strength from the blessings of [fragmented_patron.name].")
-			else
-				var/message = "Acolytes devoted to [fragmented_patron.name] can now call upon Divine Blast in place of Divine Bolt."
-				notify_patron_role(fragmented_patron, "Acolyte", message)
-				notify_patron_role(fragmented_patron, "Bishop", message)
 		else if(istype(upgrade, /datum/church_devotion_upgrade/fragmented/faith_3))
 			faith_storyteller.bonus_points += CHURCH_FAITH_INFLUENCE_BONUS
 			faith_influence_storytellers[upgrade.group_id] = faith_storyteller
@@ -761,42 +754,6 @@ GLOBAL_LIST_INIT(church_relic_colors, list(
 		if(fragmented_path.patron_types[group_id] == patron.type)
 			return "[group_id]:[upgrade_id]" in purchased
 	return FALSE
-
-/datum/church_devotion/proc/update_acolyte_divine_spell(mob/living/carbon/human/acolyte)
-	if(acolyte.job != "Acolyte" || !acolyte.mind)
-		return
-	var/datum/mind/mind = acolyte.mind
-	var/datum/action/cooldown/spell/projectile/divine_bolt/bolt = mind.get_spell(/datum/action/cooldown/spell/projectile/divine_bolt, TRUE)
-	var/datum/action/cooldown/spell/projectile/divine_blast/blast = mind.get_spell(/datum/action/cooldown/spell/projectile/divine_blast, TRUE)
-	var/upgrade_active = has_fragmented_upgrade(acolyte.patron, "miracles_2")
-	var/datum/action/cooldown/spell/old_spell
-	var/datum/action/cooldown/spell/new_spell
-	if(upgrade_active && bolt)
-		old_spell = bolt
-		if(!blast)
-			blast = new
-			blast.church_replaces_divine_bolt = TRUE
-			new_spell = blast
-	else if(!upgrade_active && blast && blast.church_replaces_divine_bolt)
-		old_spell = blast
-		if(!bolt)
-			new_spell = new /datum/action/cooldown/spell/projectile/divine_bolt
-	if(!old_spell)
-		return
-	mind.sync_spell_list_to_actions()
-	var/old_index = mind.spell_list.Find(old_spell)
-	var/remaining_cooldown = max(old_spell.next_use_time - world.time, 0)
-	if(new_spell)
-		new_spell.next_use_time = old_spell.next_use_time
-	mind.RemoveSpell(old_spell)
-	if(new_spell)
-		mind.AddSpell(new_spell)
-		if(new_spell in mind.spell_list)
-			if(remaining_cooldown)
-				new_spell.StartCooldownSelf(remaining_cooldown)
-			mind.spell_list -= new_spell
-			mind.spell_list.Insert(old_index, new_spell)
-			mind.rebuild_action_order()
 
 /datum/church_devotion/proc/update_relic(obj/item/rogueweapon/relic)
 	var/datum/patron/patron = GLOB.patronlist[relic.church_relic_patron]
