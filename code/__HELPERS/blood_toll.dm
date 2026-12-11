@@ -4,6 +4,14 @@
 #define BLOOD_TOLL_THRESHOLD_A 12
 #define BLOOD_TOLL_THRESHOLD_S 20
 
+/// Must be anonymous
+GLOBAL_LIST_EMPTY(notorious_plays)
+
+/proc/record_notorious_play(ckey)
+	if(!ckey || SSticker.current_state == GAME_STATE_FINISHED)
+		return
+	GLOB.notorious_plays[ckey] = (GLOB.notorious_plays[ckey] || 0) + 1
+
 /proc/count_blood_toll_capita()
 	var/count = 0
 	for(var/datum/mind/mind in SSticker.minds)
@@ -84,9 +92,40 @@
 	data += blood_toll_minor_card("Lesser Beasts", lesser)
 	data += "</div>"
 
+	data += render_blood_toll_notorious(stats)
+
 	data += "<div style='text-align: center; color: #999; font-style: italic; margin: 15px auto; font-size: 0.9em;'>Livestock slaughtered: [livestock]</div>"
 
 	return data.Join()
+
+/proc/render_blood_toll_notorious(list/stats)
+	var/outlaw_pc = stats[STATS_KILLED_NOTORIOUS_OUTLAW_PC] || 0
+	var/outlaw_npc = stats[STATS_KILLED_NOTORIOUS_OUTLAW_NPC] || 0
+	var/lieutenant_pc = stats[STATS_KILLED_NOTORIOUS_LIEUTENANT_PC] || 0
+	var/lieutenant_npc = stats[STATS_KILLED_NOTORIOUS_LIEUTENANT_NPC] || 0
+	var/list/plays = list()
+	var/total_plays = 0
+	for(var/ckey in GLOB.notorious_plays)
+		plays += GLOB.notorious_plays[ckey]
+		total_plays += GLOB.notorious_plays[ckey]
+	var/players = length(plays)
+	var/average = players ? round(total_plays / players * 100) / 100 : 0
+
+	var/list/out = list()
+	out += "<div style='text-align: center; color: #c4c4b4; font-size: 1.05em; font-weight: bold; letter-spacing: 0.1em; margin: 25px auto 10px auto;'>NOTORIOUS</div>"
+	out += "<div style='border-top: 1px solid #6a6a5a; margin: 0 auto 15px auto; width: 60%;'></div>"
+	out += "<div style='display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin: 0 auto 18px auto; width: 90%;'>"
+	out += blood_toll_aggregate_card("OUTLAWS SLAIN", outlaw_pc + outlaw_npc, list("Taken Over" = outlaw_pc, "NPC" = outlaw_npc), "#c87a3a")
+	out += blood_toll_aggregate_card("LIEUTENANTS SLAIN", lieutenant_pc + lieutenant_npc, list("Taken Over" = lieutenant_pc, "NPC" = lieutenant_npc), "#c87a3a")
+	out += "</div>"
+	out += "<div style='display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 0 auto 10px auto; width: 90%;'>"
+	out += blood_toll_minor_card("Unique Players", players)
+	out += blood_toll_minor_card("Average Played Each", average)
+	out += "</div>"
+	if(players)
+		sortTim(plays, GLOBAL_PROC_REF(cmp_numeric_dsc))
+		out += "<div style='text-align: center; color: #999; font-size: 0.85em; margin: 0 auto 15px auto;'>Played per player: [jointext(plays, ", ")]</div>"
+	return out.Join()
 
 /proc/blood_toll_aggregate_card(label, total, list/buckets, color)
 	var/list/out = list()

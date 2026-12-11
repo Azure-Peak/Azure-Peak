@@ -7,6 +7,8 @@
 	var/hunter_mark_key
 	var/hunter_marks_seeded = FALSE
 	var/list/marked_hunters = list()
+	var/death_tallied = FALSE
+	var/taken_over = FALSE
 
 /datum/component/notorious_combatant/Initialize(datum/quest/kill/notorious_bounty/_quest, _combatant_name, _lieutenant = FALSE)
 	if(!isliving(parent))
@@ -25,6 +27,7 @@
 
 /datum/component/notorious_combatant/RegisterWithParent()
 	RegisterSignal(parent, COMSIG_DOPPELGANGER_TOOK_FORM, PROC_REF(on_took_form))
+	RegisterSignal(parent, COMSIG_LIVING_DEATH, PROC_REF(on_death))
 
 /datum/component/notorious_combatant/UnregisterFromParent()
 	UnregisterSignal(parent, list(COMSIG_LIVING_DEATH, COMSIG_DOPPELGANGER_TOOK_FORM))
@@ -40,6 +43,8 @@
 		N.close_spawn_windows()
 	outlaw.set_cmode(FALSE)
 	outlaw.key = chosen.key
+	taken_over = TRUE
+	record_notorious_play(outlaw.ckey)
 	outlaw.stop_sound_channel(CHANNEL_LOBBYMUSIC)
 	if(outlaw.client && outlaw.ai_controller)
 		QDEL_NULL(outlaw.ai_controller)
@@ -51,7 +56,6 @@
 	else if(quest.blood_marques_played)
 		outlaw.AddComponent(/datum/component/heretic_blood, quest.blood_marques_played, quest.quest_giver_name)
 	temper()
-	RegisterSignal(outlaw, COMSIG_LIVING_DEATH, PROC_REF(on_death))
 	// Prevent the mob from getting instaambushed
 	outlaw.ambushable = FALSE
 	REMOVE_TRAIT(outlaw, TRAIT_NPC_EXAMINE, list(TRAIT_GENERIC, INNATE_TRAIT))
@@ -119,6 +123,12 @@
 
 /datum/component/notorious_combatant/proc/on_death(datum/source, gibbed)
 	SIGNAL_HANDLER
+	if(!death_tallied)
+		death_tallied = TRUE
+		if(lieutenant)
+			record_round_statistic(taken_over ? STATS_KILLED_NOTORIOUS_LIEUTENANT_PC : STATS_KILLED_NOTORIOUS_LIEUTENANT_NPC)
+		else
+			record_round_statistic(taken_over ? STATS_KILLED_NOTORIOUS_OUTLAW_PC : STATS_KILLED_NOTORIOUS_OUTLAW_NPC)
 	var/mob/living/outlaw = parent
 	if(QDELETED(outlaw) || !outlaw.client)
 		return
