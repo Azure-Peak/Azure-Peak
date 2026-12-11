@@ -5331,6 +5331,20 @@
 /obj/item/clothing/mask/rogue/lunarmuzzle/ComponentInitialize()
 	AddComponent(/datum/component/adjustable_clothing, NECK, null, null, 'sound/foley/equip/rummaging-03.ogg', null, (UPD_HEAD|UPD_MASK))	//Standard mask
 
+/obj/item/clothing/mask/rogue/cmuzzle
+	name = "muzzle"
+	desc = "A common old muzzle for aggressive individuals, keeps them from biting you, offers no protection."
+	icon = 'icons/clothing/donor_clothes.dmi'
+	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
+	icon_state = "clemmuzzle"
+	item_state = "clemmuzzle"
+	resistance_flags = FIRE_PROOF
+	flags_inv = HIDEFACE
+	body_parts_covered = FACE
+	block2add = FOV_DEFAULT
+	slot_flags = ITEM_SLOT_MASK|ITEM_SLOT_HEAD|ITEM_SLOT_MOUTH
+	experimental_onhip = TRUE
+
 /obj/item/clothing/mask/cigarette/pipe/donator_eastern
 	name = "ornate eastern pipe"
 	desc = "\"More evil gets done in the name of righteousness than any other way.\""
