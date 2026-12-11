@@ -309,6 +309,7 @@
 		/datum/npc_loadout/kit/bandit_flavor,
 		/datum/npc_loadout/kit/caster/pyromancer,
 		/datum/npc_loadout/kit/caster_magister,
+		/datum/npc_loadout/kit/caster_boss,
 	)
 
 /datum/npc_archetype/highwayman/caster/boss/fulgurmancer
@@ -318,6 +319,7 @@
 		/datum/npc_loadout/kit/bandit_flavor,
 		/datum/npc_loadout/kit/caster/fulgurmancer,
 		/datum/npc_loadout/kit/caster_magister,
+		/datum/npc_loadout/kit/caster_boss,
 	)
 
 /datum/npc_archetype/highwayman/caster/boss/geomancer
@@ -327,6 +329,7 @@
 		/datum/npc_loadout/kit/bandit_flavor,
 		/datum/npc_loadout/kit/caster/geomancer,
 		/datum/npc_loadout/kit/caster_magister,
+		/datum/npc_loadout/kit/caster_boss,
 	)
 
 /datum/npc_archetype/highwayman/caster/boss/telomancer
@@ -336,6 +339,7 @@
 		/datum/npc_loadout/kit/bandit_flavor,
 		/datum/npc_loadout/kit/caster/telomancer,
 		/datum/npc_loadout/kit/caster_magister,
+		/datum/npc_loadout/kit/caster_boss,
 	)
 
 /datum/npc_archetype/highwayman/caster/boss/cryomancer
@@ -345,6 +349,7 @@
 		/datum/npc_loadout/kit/bandit_flavor,
 		/datum/npc_loadout/kit/caster/cryomancer,
 		/datum/npc_loadout/kit/caster_magister,
+		/datum/npc_loadout/kit/caster_boss,
 	)
 
 /datum/npc_archetype/highwayman/spellblade/boss
@@ -507,7 +512,11 @@
 /datum/npc_loadout/kit/bandit_flavor/road_knight
 	cloak = /obj/item/clothing/cloak/raincloak/furcloak/brown
 	beltr = /obj/item/reagent_containers/glass/bottle/waterskin/water
-	beltl = /obj/item/reagent_containers/glass/bottle/alchemical/healthpot
+	beltl = /obj/item/flashlight/flare/torch/lantern/prelit
+	backpack_contents = list(
+		/obj/item/reagent_containers/glass/bottle/alchemical/healthpot,
+		/obj/item/natural/whetstone,
+	)
 
 /datum/npc_loadout/kit/bandit_flavor/sharpshooter
 	cloak = /obj/item/clothing/cloak/raincloak/green

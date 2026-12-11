@@ -708,6 +708,8 @@
 
 /datum/npc_loadout/weapon/lich_knight
 	beltl = /obj/item/rogueweapon/sword
+	beltr = /obj/item/flashlight/flare/torch/lantern/prelit
+	backpack_contents = list(/obj/item/natural/whetstone)
 	weapons = list(
 		list(/obj/item/rogueweapon/eaglebeak/lucerne),
 		list(/obj/item/rogueweapon/greatsword/zwei),

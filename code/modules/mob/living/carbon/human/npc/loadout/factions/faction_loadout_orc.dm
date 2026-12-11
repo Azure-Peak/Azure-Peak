@@ -121,7 +121,7 @@
 	ai_controller = /datum/ai_controller/human_npc/caster/melee
 	loadouts = list(
 		/datum/npc_loadout/kit/graggar_knight_flavor,
-		/datum/npc_loadout/kit/orc_fur_flavor/warlord,
+		/datum/npc_loadout/kit/orc_fur_flavor/warlord/graggarite,
 		/datum/npc_loadout/armor/luxplate/graggar,
 		/datum/npc_loadout/weapon/graggar,
 	)
@@ -134,7 +134,7 @@
 	ai_controller = /datum/ai_controller/human_npc/caster/melee
 	loadouts = list(
 		/datum/npc_loadout/kit/graggar_knight_flavor,
-		/datum/npc_loadout/kit/orc_fur_flavor/warlord,
+		/datum/npc_loadout/kit/orc_fur_flavor/warlord/graggarite,
 		/datum/npc_loadout/armor/luxplate/graggar_heavy,
 		/datum/npc_loadout/weapon/orc_warlord,
 	)
@@ -202,13 +202,21 @@
 
 /datum/npc_loadout/kit/orc_fur_flavor/warlord
 	belt = /obj/item/storage/belt/rogue/leather/battleskirt/black //Cosmetic + Holding repair kits for looting mostly.
-	backpack_contents = list(/obj/item/repair_kit/bad)
+	backpack_contents = list(
+		/obj/item/repair_kit/bad,
+		/obj/item/reagent_containers/glass/bottle/alchemical/healthpot,
+		/obj/item/natural/whetstone,
+	)
 	beltl = /obj/item/reagent_containers/glass/bottle/waterskin/water
-	beltr = /obj/item/reagent_containers/glass/bottle/alchemical/healthpot
+	beltr = /obj/item/flashlight/flare/torch/lantern/prelit
 	id = list(
 		/obj/item/clothing/neck/roguetown/psicross/inhumen/graggar = 60, //SHATTER MY BINDS
 		NPC_NOTHING = 40,
 	)
+
+// graggar_knight_flavor already packs the vial and whetstone; backpack_contents stack across loadouts.
+/datum/npc_loadout/kit/orc_fur_flavor/warlord/graggarite
+	backpack_contents = list(/obj/item/repair_kit/bad)
 
 //** WEAPONS **//
 

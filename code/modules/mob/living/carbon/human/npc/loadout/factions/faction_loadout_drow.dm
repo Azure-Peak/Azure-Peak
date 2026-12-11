@@ -175,8 +175,13 @@
 /datum/npc_loadout/weapon/drow_scourge
 	r_hand = /obj/item/rogueweapon/whip/spiderwhip
 	beltl = /obj/item/rogueweapon/huntingknife/idagger/steel/elvish
-	beltr = /obj/item/reagent_containers/glass/bottle/waterskin/water
-	backpack_contents = list(/obj/item/reagent_containers/glass/bottle/alchemical/healthpot)
+	beltr = /obj/item/flashlight/flare/torch/lantern/prelit
+	backl = /obj/item/storage/backpack/rogue/satchel/black
+	backpack_contents = list(
+		/obj/item/reagent_containers/glass/bottle/waterskin/water,
+		/obj/item/reagent_containers/glass/bottle/alchemical/healthpot,
+		/obj/item/natural/whetstone,
+	)
 
 /datum/npc_loadout/weapon/drow_drider
 	traits = list(TRAIT_DUALWIELDER)

@@ -291,8 +291,12 @@
 		/obj/item/storage/belt/rogue/leather/black,
 	)
 	beltl = /obj/item/reagent_containers/glass/bottle/waterskin/water
-	beltr = /obj/item/reagent_containers/glass/bottle/alchemical/healthpot
-	backl = /obj/item/storage/backpack/rogue/satchel/black // literally just flavor
+	beltr = /obj/item/flashlight/flare/torch/lantern/prelit
+	backl = /obj/item/storage/backpack/rogue/satchel/black
+	backpack_contents = list(
+		/obj/item/reagent_containers/glass/bottle/alchemical/healthpot,
+		/obj/item/natural/whetstone,
+	)
 
 /datum/npc_loadout/kit/graggar_knight_flavor
 	miracle_tier = CLERIC_T2 //able to FULLY use this, fear them
@@ -310,8 +314,12 @@
 		/obj/item/storage/belt/rogue/leather/black,
 	)
 	beltl = /obj/item/reagent_containers/glass/bottle/waterskin/water
-	beltr = /obj/item/reagent_containers/glass/bottle/alchemical/healthpot
-	backl = /obj/item/storage/backpack/rogue/satchel //literally just flavor
+	beltr = /obj/item/flashlight/flare/torch/lantern/prelit
+	backl = /obj/item/storage/backpack/rogue/satchel
+	backpack_contents = list(
+		/obj/item/reagent_containers/glass/bottle/alchemical/healthpot,
+		/obj/item/natural/whetstone,
+	)
 
 /datum/npc_loadout/kit/matthios_knight_flavor
 	miracle_tier = CLERIC_T2 //currently only can do lesser miracle

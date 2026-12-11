@@ -77,7 +77,7 @@
 			allies += other.combatant_name
 	if(length(allies))
 		to_chat(outlaw, span_boldnotice("[english_list(allies)] fight[length(allies) == 1 ? "s" : ""] beside you."))
-	to_chat(outlaw, span_notice("Nearly all non-mage Notorious Target starts with a vial of Health Pot and a Waterskin on their belt or in a storage. Make use of it as needed."))
+	to_chat(outlaw, span_notice("Nearly all Notorious Contract target starts with a whetstone, a single alchemical vial and a waterskin. Somewhere on them. Make use of them."))
 	if(length(quest.rolled_crimes))
 		var/list/accusations = list()
 		for(var/crime in quest.rolled_crimes)

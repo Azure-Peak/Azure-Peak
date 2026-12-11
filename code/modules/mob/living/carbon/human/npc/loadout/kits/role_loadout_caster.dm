@@ -105,6 +105,10 @@
 		NPC_NOTHING = 15,
 	)
 
+/datum/npc_loadout/kit/caster_boss
+	beltr = /obj/item/flashlight/flare/torch/lantern/prelit
+	backpack_contents = list(/obj/item/natural/whetstone)
+
 /datum/npc_loadout/kit/caster_magister
 	r_hand = /obj/item/rogueweapon/woodstaff/implement/greater
 	beltl = /obj/item/rogueweapon/huntingknife/idagger/steel

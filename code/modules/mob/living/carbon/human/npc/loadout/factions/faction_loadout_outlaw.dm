@@ -36,7 +36,6 @@
 	loadouts = list(
 		/datum/npc_loadout/armor/light/outlaw/ranger,
 		/datum/npc_loadout/weapon/outlaw_ranger,
-		/datum/npc_loadout/kit/outlaw_satchel,
 	)
 
 /datum/npc_archetype/outlaw/tank
@@ -51,6 +50,7 @@
 	loadouts = list(
 		/datum/npc_loadout/armor/heavy/iron_chain/cuirass/outlaw_tank,
 		/datum/npc_loadout/weapon/outlaw_tank,
+		/datum/npc_loadout/kit/outlaw_satchel,
 	)
 
 /datum/npc_body/northern_commoner/outlaw
@@ -87,6 +87,7 @@
 	head = /obj/item/clothing/head/roguetown/helmet/kettle/iron
 	neck = /obj/item/clothing/neck/roguetown/gorget
 	mask = /obj/item/clothing/mask/rogue/facemask/steel
+	cloak = /obj/item/clothing/cloak/raincloak/green
 
 /datum/npc_loadout/armor/heavy/iron_chain/cuirass/outlaw_tank
 	neck = /obj/item/clothing/neck/roguetown/bevor/iron
@@ -97,25 +98,33 @@
 	backpack_contents = list(
 		/obj/item/reagent_containers/glass/bottle/waterskin/water,
 		/obj/item/reagent_containers/glass/bottle/alchemical/healthpot,
+		/obj/item/natural/whetstone,
 	)
 
 /datum/npc_loadout/weapon/outlaw_duelist
 	beltr = /obj/item/rogueweapon/scabbard/sword
-	beltl = /obj/item/rogueweapon/huntingknife/idagger/steel/parrying
+	beltl = /obj/item/flashlight/flare/torch/lantern/prelit
+	backpack_contents = list(/obj/item/rogueweapon/huntingknife/idagger/steel/parrying)
 	weapons = list(
 		list(/obj/item/rogueweapon/sword/rapier, /obj/item/rogueweapon/shield/buckler),
 		list(/obj/item/rogueweapon/sword/sabre, /obj/item/rogueweapon/shield/buckler),
 	)
 
+// Bow, quiver, scabbard and lamptern fill every hip and back slot, so the waterskin rides in the cloak.
 /datum/npc_loadout/weapon/outlaw_ranger
 	beltr = /obj/item/rogueweapon/scabbard/sword
-	beltl = /obj/item/quiver/npc
+	beltl = /obj/item/flashlight/flare/torch/lantern/prelit
 	r_hand = /obj/item/rogueweapon/sword/rapier
 	backr = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/longbow
+	backl = /obj/item/quiver/npc
+	backpack_contents = list(
+		/obj/item/reagent_containers/glass/bottle/waterskin/water,
+		/obj/item/reagent_containers/glass/bottle/alchemical/healthpot,
+		/obj/item/natural/whetstone,
+	)
 
 /datum/npc_loadout/weapon/outlaw_tank
 	beltl = /obj/item/rogueweapon/mace/warhammer/steel
-	beltr = /obj/item/reagent_containers/glass/bottle/waterskin/water
-	backpack_contents = list(/obj/item/reagent_containers/glass/bottle/alchemical/healthpot)
+	beltr = /obj/item/flashlight/flare/torch/lantern/prelit
 	r_hand = /obj/item/rogueweapon/mace/steel
 	l_hand = /obj/item/rogueweapon/shield/tower

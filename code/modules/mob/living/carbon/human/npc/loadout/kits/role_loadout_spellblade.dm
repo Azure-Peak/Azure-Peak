@@ -93,8 +93,13 @@
 		/obj/item/clothing/suit/roguetown/armor/plate/cuirass/iron = 50,
 	)
 	wrists = /obj/item/clothing/wrists/roguetown/bracers/iron
-	beltr = /obj/item/reagent_containers/glass/bottle/waterskin/water
-	backpack_contents = list(/obj/item/reagent_containers/glass/bottle/alchemical/healthpot)
+	beltr = /obj/item/flashlight/flare/torch/lantern/prelit
+	backl = /obj/item/storage/backpack/rogue/satchel
+	backpack_contents = list(
+		/obj/item/reagent_containers/glass/bottle/waterskin/water,
+		/obj/item/reagent_containers/glass/bottle/alchemical/healthpot,
+		/obj/item/natural/whetstone,
+	)
 
 /datum/npc_loadout/weapon/spellblade_boss
 	abstract_type = /datum/npc_loadout/weapon/spellblade_boss

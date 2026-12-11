@@ -278,10 +278,14 @@
 	armor = /obj/item/clothing/suit/roguetown/armor/plate/cuirass/iron/goblin
 	head = /obj/item/clothing/head/roguetown/helmet/goblin
 	belt = /obj/item/storage/belt/rogue/leather
-	beltl = /obj/item/reagent_containers/glass/bottle/alchemical/healthpot
+	beltl = /obj/item/flashlight/flare/torch/lantern/prelit
 	beltr = /obj/item/rogueweapon/stoneaxe/handaxe
 	backr = /obj/item/storage/backpack/rogue/satchel
-	backpack_contents = list(/obj/item/reagent_containers/glass/bottle/waterskin/water)
+	backpack_contents = list(
+		/obj/item/reagent_containers/glass/bottle/waterskin/water,
+		/obj/item/reagent_containers/glass/bottle/alchemical/healthpot,
+		/obj/item/natural/whetstone,
+	)
 
 /datum/npc_loadout/weapon/goblin_chief
 	abstract_type = /datum/npc_loadout/weapon/goblin_chief
