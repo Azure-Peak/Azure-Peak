@@ -193,14 +193,14 @@ GLOBAL_LIST_INIT(church_relic_colors, list(
 	branch = "Miracles"
 	name = "Miracles"
 	description = "Doubles %PATRON%'s potential conditional healing bonus."
-	cost = 50
+	cost = 100
 
 /datum/church_devotion_upgrade/fragmented/faith
 	id = "faith"
 	branch = "Faith"
 	name = "Faith"
 	description = "Doubles the miracle cooldown reduction bonus brought on by dominant faith for %PATRON%'s followers."
-	cost = 50
+	cost = 100
 
 /datum/church_devotion_upgrade/fragmented/revival
 	id = "revival"
@@ -226,9 +226,9 @@ GLOBAL_LIST_INIT(church_relic_colors, list(
 	id = "miracles_2"
 	branch = "Miracles"
 	name = "Miracles II"
-	description = "Does nothing"
+	description = "The connection to %PATRON% is strengthened. Followers no longer need to carry a psycross to cast their patron's miracles, and resist apostasy and divine curses."
 	tier = 2
-	cost = 100
+	cost = 250
 	prerequisites = list("miracles")
 
 /datum/church_devotion_upgrade/fragmented/faith_2
@@ -237,7 +237,7 @@ GLOBAL_LIST_INIT(church_relic_colors, list(
 	name = "Faith II"
 	description = "Increases passive devotion gain for all clerics of %PATRON%."
 	tier = 2
-	cost = 100
+	cost = 250
 	prerequisites = list("faith")
 
 /datum/church_devotion_upgrade/fragmented/revival_2
@@ -535,6 +535,8 @@ GLOBAL_LIST_INIT(church_relic_colors, list(
 		else if(is_miracles_upgrade)
 			if(upgrade.tier == 1)
 				notify_patron_clerics(fragmented_patron, "Your healing miracles draw greater strength from the blessings of [fragmented_patron.name].")
+			else
+				notify_patron_followers(fragmented_patron, "Your connection to [fragmented_patron.name] strengthens. You no longer need a psycross to cast your patron's miracles, and are shielded from divine curses.")
 		else if(istype(upgrade, /datum/church_devotion_upgrade/fragmented/faith_3))
 			faith_storyteller.bonus_points += CHURCH_FAITH_INFLUENCE_BONUS
 			faith_influence_storytellers[upgrade.group_id] = faith_storyteller
@@ -753,6 +755,18 @@ GLOBAL_LIST_INIT(church_relic_colors, list(
 	for(var/group_id in fragmented_path.patron_types)
 		if(fragmented_path.patron_types[group_id] == patron.type)
 			return "[group_id]:[upgrade_id]" in purchased
+	return FALSE
+
+/datum/church_devotion/proc/waives_miracle_psycross(mob/living/caster, spell_type, item_type)
+	if(!istype(caster) || !ispath(item_type, /obj/item/clothing/neck/roguetown/psicross))
+		return FALSE
+	if(!has_fragmented_upgrade(caster.patron, "miracles_2"))
+		return FALSE
+	if(spell_type in caster.patron.miracles)
+		return TRUE
+	if(istype(caster.patron, /datum/patron/divine/abyssor))
+		var/datum/patron/divine/abyssor/abyssor = caster.patron
+		return spell_type in abyssor.paint_miracles
 	return FALSE
 
 /datum/church_devotion/proc/update_relic(obj/item/rogueweapon/relic)

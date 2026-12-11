@@ -823,6 +823,10 @@
 	if(LAZYLEN(required_items))
 		if(!HAS_TRAIT(owner, TRAIT_HALLOWED))
 			var/found = FALSE
+			for(var/item_type in required_items)
+				if(GLOB.church_devotion?.waives_miracle_psycross(owner, type, item_type))
+					found = TRUE
+					break
 			for(var/obj/item/I in owner.contents)
 				if(is_type_in_list(I, required_items))
 					found = TRUE

@@ -442,6 +442,9 @@ GLOBAL_LIST_INIT(spells, typesof(/obj/effect/proc_holder/spell)) //needed for th
 		var/met_requirement = FALSE
 		for(var/I in req_items)
 			met_requirement = FALSE
+			if(GLOB.church_devotion?.waives_miracle_psycross(user, type, I))
+				met_requirement = TRUE
+				continue
 			for(var/obj/item/IN in user.contents)
 				if(istype(IN, I))
 					met_requirement = TRUE
