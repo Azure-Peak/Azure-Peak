@@ -41,7 +41,6 @@
 	dodgetime = 40
 	environment_smash = ENVIRONMENT_SMASH_NONE
 	footstep_type = FOOTSTEP_MOB_BAREFOOT
-	pooptype = null
 	STACON = 7
 	STASTR = 7
 	STASPD = 12

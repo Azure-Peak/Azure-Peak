@@ -18,6 +18,7 @@
 
 /datum/action/cooldown/spell/lacrima/zizo
 	background_icon = 'icons/mob/actions/zizomiracles.dmi'
+	mechanics_desc = "This variant costs 100 devotion and 100 stamina and has a 1-minute cooldown; it does not scale with Holy skill. It requires an adjacent, living, prone target held in an aggressive grab. If the chest is not already fractured, the first 13-second channel inflicts 50 brute damage and fractures it; a further 7-second channel extracts one Lux. An Aasimar yields refined Lux and a greater Devitalised effect; other eligible targets yield impure Lux. Undead, already-devitalised, dead, and non-extractable targets are rejected. Extracting from an Unforgivable target instead backfires, applying 20 fire stacks, 60 fire damage, a 20-decisecond knockdown, and a 5-decisecond stun to the caster."
 	primary_resource_type = SPELL_COST_DEVOTION
 	primary_resource_cost = 100
 	secondary_resource_type = SPELL_COST_ENERGY

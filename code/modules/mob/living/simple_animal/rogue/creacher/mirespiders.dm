@@ -36,7 +36,6 @@
 	melee_damage_lower = 17
 	melee_damage_upper = 26
 	environment_smash = ENVIRONMENT_SMASH_NONE
-	milkies = FALSE
 
 	STACON = 7
 	STASTR = 7
@@ -97,6 +96,7 @@
 		ai_controller?.force_aggro(pulledby)
 
 /mob/living/simple_animal/hostile/rogue/mirespider_lurker
+	mob_size = MOB_SIZE_LARGE
 	anatomy_type = /datum/anatomy/spider/spitter
 	attack_aim = MOB_AIM_HIGH // BIG spidah with tall sprite
 	icon = 'icons/mob/mirespider_new.dmi'

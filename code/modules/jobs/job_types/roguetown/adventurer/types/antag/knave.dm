@@ -6,6 +6,9 @@
 	outfit = /datum/outfit/job/roguetown/bandit/knave
 	category_tags = list(CTAG_BANDIT)
 	cmode_music = 'sound/music/cmode/antag/combat_cutpurse.ogg'
+	subclass_choices = list(
+		/datum/class_choice/knave_path,
+	)
 	traits_applied = list(TRAIT_DODGEEXPERT)//gets dodge expert but no medium armor training - gotta stay light
 	subclass_stats = list(
 		STATKEY_SPD = 3,//It's all about speed and perception
@@ -58,41 +61,43 @@
 	neck = /obj/item/clothing/neck/roguetown/coif
 	armor = /obj/item/clothing/suit/roguetown/armor/leather
 	id = /obj/item/mattcoin
+	backr = /obj/item/storage/backpack/rogue/satchel
+	backpack_contents = list(
+		/obj/item/needle/thorn = 1,
+		/obj/item/natural/cloth = 1,
+		/obj/item/flashlight/flare/torch = 1,
+	)
 	H.adjust_blindness(-3)
-	var/subtype = list("Rogue", "Poacher")
-	if(H.mind)
-		var/subtype_choice = input(H, "Choose your path.", "TAKE UP ARMS") as anything in subtype
-		H.set_blindness(0)
-		switch(subtype_choice)
-			if("Rogue") //Rogue
-				backl= /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow //we really need to make this not a grenade launcher subtype
-				beltr = /obj/item/quiver/bolt/standard
-				cloak = /obj/item/clothing/cloak/raincloak/mortus //cool cloak
-				l_hand = /obj/item/rogueweapon/sword/short
-				beltl = /obj/item/rogueweapon/scabbard/sword
-				backr = /obj/item/storage/backpack/rogue/satchel
-				backpack_contents = list(
-							/obj/item/needle/thorn = 1,
-							/obj/item/natural/cloth = 1,
-							/obj/item/lockpickring/mundane = 1,
-							/obj/item/flashlight/flare/torch = 1,
-							/obj/item/rogueweapon/scabbard/sheath = 1
-							) //rogue gets lockpicks
-				H.adjust_skillrank_up_to(/datum/skill/combat/crossbows, SKILL_LEVEL_MASTER, TRUE)
-				H.adjust_skillrank_up_to(/datum/skill/misc/sneaking, SKILL_LEVEL_MASTER, TRUE)
-				H.adjust_skillrank_up_to(/datum/skill/misc/lockpicking, SKILL_LEVEL_MASTER, TRUE)
-			if("Poacher") //Poacher
-				backl= /obj/item/gun/ballistic/revolver/grenadelauncher/bow
-				beltr = /obj/item/quiver/arrows
-				head = /obj/item/clothing/head/roguetown/helmet/leather/volfhelm //cool hat
-				beltl = /obj/item/rogueweapon/huntingknife/idagger/steel
-				backr = /obj/item/storage/backpack/rogue/satchel
-				backpack_contents = list(
-							/obj/item/needle/thorn = 1,
-							/obj/item/natural/cloth = 1,
-							/obj/item/restraints/legcuffs/beartrap = 2,
-							/obj/item/flashlight/flare/torch = 1,
-							) //poacher gets mantraps
-				H.adjust_skillrank_up_to(/datum/skill/combat/bows, SKILL_LEVEL_LEGENDARY, TRUE)
-				H.change_stat(STATKEY_PER, 2)
-				H.change_stat(STATKEY_SPD, -1)
+	H.set_blindness(0)
+
+/datum/class_choice/knave_path
+	name = "Path"
+	options = list(
+		"Rogue" = list(
+			"skills" = list(
+				/datum/skill/combat/crossbows = SKILL_LEVEL_MASTER,
+				/datum/skill/misc/sneaking = SKILL_LEVEL_MASTER,
+				/datum/skill/misc/lockpicking = SKILL_LEVEL_MASTER,
+			),
+			"backl" = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow, //we really need to make this not a grenade launcher subtype
+			"beltr" = /obj/item/quiver/bolt/standard,
+			"cloak" = /obj/item/clothing/cloak/raincloak/mortus, //cool cloak
+			"l_hand" = /obj/item/rogueweapon/sword/short,
+			"beltl" = /obj/item/rogueweapon/scabbard/sword,
+			"backpack_contents" = list(
+				/obj/item/lockpickring/mundane = 1,
+				/obj/item/rogueweapon/scabbard/sheath = 1,
+			), //rogue gets lockpicks
+		),
+		"Poacher" = list(
+			"skills" = list(/datum/skill/combat/bows = SKILL_LEVEL_LEGENDARY),
+			"stats" = list(STATKEY_PER = 2, STATKEY_SPD = -1),
+			"backl" = /obj/item/gun/ballistic/revolver/grenadelauncher/bow,
+			"beltr" = /obj/item/quiver/arrows,
+			"head" = /obj/item/clothing/head/roguetown/helmet/leather/volfhelm, //cool hat
+			"beltl" = /obj/item/rogueweapon/huntingknife/idagger/steel,
+			"backpack_contents" = list(
+				/obj/item/restraints/legcuffs/beartrap = 2,
+			), //poacher gets mantraps
+		),
+	)

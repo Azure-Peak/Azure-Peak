@@ -1,4 +1,5 @@
 /mob/living/simple_animal/hostile/retaliate/rogue/elemental/colossus
+	mob_size = MOB_SIZE_MASSIVE
 	anatomy_type = /datum/anatomy/construct/apex
 	icon = 'icons/mob/summonable/64x64.dmi'
 	name = "earthen colossus"
@@ -30,7 +31,6 @@
 	simple_detect_bonus = 20
 	food_type = list()
 	footstep_type = FOOTSTEP_MOB_BAREFOOT
-	pooptype = null
 	simple_detect_bonus = 20
 	deaggroprob = 0
 	canparry = TRUE

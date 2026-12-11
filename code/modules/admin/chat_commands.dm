@@ -368,7 +368,7 @@ GLOBAL_LIST(round_end_notifiees)
 /proc/relay_asay_to_chat(sender_name, msg)
 	if(!CONFIG_GET(string/chat_asay))
 		return
-	msg = html_decode(strip_html_simple("[msg]", MAX_MESSAGE_LEN))
+	msg = UNLINT(html_decode(strip_html_simple("[msg]", MAX_MESSAGE_LEN)))
 	msg = replacetext(msg, "@", "@[ascii2text(8203)]")
 	send2chat(new /datum/tgs_message_content("**ASAY:** [sender_name]: [msg]"), CONFIG_GET(string/chat_asay))
 

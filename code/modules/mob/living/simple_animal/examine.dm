@@ -6,6 +6,10 @@
 	. = list("<span class='info'>✠ ------------ ✠\nThis is \a <EM>[src]</EM>.")
 	if(desc)
 		. += desc
+	if(mob_size > KICK_STUN_MAX_SIZE)
+		. += "This looks like a [get_size_name()] creature. (Kicking it will not stun it.)"
+	else
+		. += "This looks like a [get_size_name()] creature."
 
 	var/m1 = "[t_He] [t_is]"
 	var/m2 = "[t_his]"
@@ -133,4 +137,5 @@
 	if(bbarding)
 		. += span_notice("This animal is wearing a bard: ([bbarding.name]).")
 
+	SEND_SIGNAL(src, COMSIG_PARENT_EXAMINE, user, .)
 	. += "✠ ------------ ✠</span>"

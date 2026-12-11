@@ -1,5 +1,6 @@
 /datum/job/roguetown/inquisitor
 	title = "Inquisitor"
+	political_faction = POLITICAL_FACTION_BENEDICTUS
 	flag = INQUISITOR
 	department_flag = INQUISITION
 	faction = "Station"
@@ -44,6 +45,9 @@
 	outfit = /datum/outfit/job/roguetown/inquisitor/inspector
 	subclass_languages = list(/datum/language/otavan)
 	category_tags = list(CTAG_INQUSITOR)
+	subclass_choices = list(
+		/datum/class_choice/inquisitor_weapon,
+	)
 	traits_applied = list(
 		TRAIT_STEELHEARTED,
 		TRAIT_DODGEEXPERT,
@@ -77,6 +81,7 @@
 		/datum/skill/misc/medicine = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/misc/swimming = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/craft/sewing = SKILL_LEVEL_APPRENTICE,
+		/datum/skill/magic/holy = SKILL_LEVEL_NOVICE,
 	)
 	subclass_stashed_items = list(
 		"The Book" = /obj/item/book/rogue/bibble/psy
@@ -86,7 +91,6 @@
 
 /datum/outfit/job/roguetown/inquisitor/inspector/pre_equip(mob/living/carbon/human/H)
 	..()
-	has_loadout = TRUE
 	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy/inq
 	belt = /obj/item/storage/belt/rogue/leather/tossbelt/blade/black/silver/psy/preblessed
 	neck = /obj/item/clothing/neck/roguetown/gorget/steel
@@ -123,59 +127,70 @@
 
 	change_origin(H, /datum/virtue/origin/otava, "Holy order")
 
-/datum/outfit/job/roguetown/inquisitor/inspector/choose_loadout(mob/living/carbon/human/H)
-	. = ..()
-	var/weapons = list("Relic, 'Stigmata' (Halberd)", "Relic, 'Eucharist' (Rapier)", "Relic, 'Providence' (Siegebow)", "Psydonic Tomahawk", "Psydonic Longsword", "Psydonic Rapier", "Psydonic Cudgel", "Psydonic Flanged Mace", "Your Faith (Expertise With Most Weapons)")
-	var/weapon_choice = input(H,"FLOURISH YOUR SILVER.", "WIELD THEM IN HIS NAME.") as anything in weapons
-	switch(weapon_choice)
-		if("Relic, 'Stigmata' (Halberd)")
-			H.put_in_hands(new /obj/item/rogueweapon/halberd/silver/psy/relic(H))
-			H.put_in_hands(new /obj/item/rogueweapon/scabbard/gwstrap(H))
-			H.equip_to_slot_or_del(new /obj/item/quiver/bolt/standard, SLOT_BELT_R, TRUE)
-			H.equip_to_slot_or_del(new /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow, SLOT_BACK_L, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/combat/polearms, SKILL_LEVEL_EXPERT, TRUE)
-		if("Relic, 'Eucharist' (Rapier)")
-			H.put_in_hands(new /obj/item/rogueweapon/sword/rapier/silver/psy/relic(H))
-			H.put_in_hands(new /obj/item/rogueweapon/scabbard/sword/noble(H))
-			H.equip_to_slot_or_del(new /obj/item/quiver/bolt/standard, SLOT_BELT_R, TRUE)
-			H.equip_to_slot_or_del(new /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow, SLOT_BACK_L, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_EXPERT, TRUE)
-		if("Relic, 'Providence' (Siegebow)")
-			H.equip_to_slot_or_del(new /obj/item/quiver/bolt/heavy/stake_silver, SLOT_BELT_R, TRUE)
-			H.equip_to_slot_or_del(new /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/heavy/relic, SLOT_BACK_L, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/combat/crossbows, SKILL_LEVEL_MASTER, TRUE)
-		if("Psydonic Longsword")
-			H.put_in_hands(new /obj/item/rogueweapon/sword/long/silver/psy(H))
-			H.put_in_hands(new /obj/item/rogueweapon/scabbard/sword/noble(H))
-			H.equip_to_slot_or_del(new /obj/item/quiver/bolt/standard, SLOT_BELT_R, TRUE)
-			H.equip_to_slot_or_del(new /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow, SLOT_BACK_L, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_EXPERT, TRUE)
-		if("Psydonic Tomahawk")
-			H.put_in_hands(new /obj/item/rogueweapon/stoneaxe/handaxe/silver/psy(H))
-			H.adjust_skillrank_up_to(/datum/skill/combat/axes, SKILL_LEVEL_EXPERT, TRUE)
-			H.equip_to_slot_or_del(new /obj/item/quiver/bolt/standard, SLOT_BELT_R, TRUE)
-			H.equip_to_slot_or_del(new /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow, SLOT_BACK_L, TRUE)
-		if("Psydonic Rapier")
-			H.put_in_hands(new /obj/item/rogueweapon/sword/rapier/silver/psy(H))
-			H.put_in_hands(new /obj/item/rogueweapon/scabbard/sword/noble(H))
-			H.equip_to_slot_or_del(new /obj/item/quiver/bolt/standard, SLOT_BELT_R, TRUE)
-			H.equip_to_slot_or_del(new /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow, SLOT_BACK_L, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_EXPERT, TRUE)
-		if("Psydonic Cudgel")
-			H.put_in_hands(new /obj/item/rogueweapon/mace/cudgel/psy(H))
-			H.adjust_skillrank_up_to(/datum/skill/combat/maces, SKILL_LEVEL_EXPERT, TRUE)
-		if("Psydonic Flanged Mace")
-			H.put_in_hands(new /obj/item/rogueweapon/mace/cudgel/flanged/silver/psy(H))
-			H.adjust_skillrank_up_to(/datum/skill/combat/maces, SKILL_LEVEL_EXPERT, TRUE)
-		if("Your Faith (Expertise With Most Weapons)")
-			H.equip_to_slot_or_del(new /obj/item/quiver/bolt/standard, SLOT_BELT_R, TRUE)
-			H.equip_to_slot_or_del(new /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow, SLOT_BACK_L, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_EXPERT, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/combat/polearms, SKILL_LEVEL_EXPERT, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/combat/axes, SKILL_LEVEL_EXPERT, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/combat/maces, SKILL_LEVEL_EXPERT, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/combat/unarmed, SKILL_LEVEL_EXPERT, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/combat/shields, SKILL_LEVEL_JOURNEYMAN, TRUE)
+/datum/class_choice/inquisitor_weapon
+	name = "Weapon"
+	desc = "WIELD THEM IN HIS NAME."
+	options = list(
+		"Relic, 'Stigmata' (Halberd)" = list(
+			"skills" = list(/datum/skill/combat/polearms = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/halberd/silver/psy/relic,
+			"l_hand" = /obj/item/rogueweapon/scabbard/gwstrap,
+			"beltr" = /obj/item/quiver/bolt/standard,
+			"backl" = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow,
+		),
+		"Relic, 'Eucharist' (Rapier)" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/sword/rapier/silver/psy/relic,
+			"l_hand" = /obj/item/rogueweapon/scabbard/sword/noble,
+			"beltr" = /obj/item/quiver/bolt/standard,
+			"backl" = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow,
+		),
+		"Relic, 'Providence' (Siegebow)" = list(
+			"skills" = list(/datum/skill/combat/crossbows = SKILL_LEVEL_MASTER),
+			"beltr" = /obj/item/quiver/bolt/heavy/stake_silver,
+			"backl" = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/heavy/relic,
+		),
+		"Psydonic Tomahawk" = list(
+			"skills" = list(/datum/skill/combat/axes = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/stoneaxe/handaxe/silver/psy,
+			"beltr" = /obj/item/quiver/bolt/standard,
+			"backl" = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow,
+		),
+		"Psydonic Longsword" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/sword/long/silver/psy,
+			"l_hand" = /obj/item/rogueweapon/scabbard/sword/noble,
+			"beltr" = /obj/item/quiver/bolt/standard,
+			"backl" = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow,
+		),
+		"Psydonic Rapier" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/sword/rapier/silver/psy,
+			"l_hand" = /obj/item/rogueweapon/scabbard/sword/noble,
+			"beltr" = /obj/item/quiver/bolt/standard,
+			"backl" = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow,
+		),
+		"Psydonic Handmace" = list(
+			"skills" = list(/datum/skill/combat/maces = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/mace/cudgel/psy,
+		),
+		"Psydonic Flanged Mace" = list(
+			"skills" = list(/datum/skill/combat/maces = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/mace/cudgel/flanged/silver/psy,
+		),
+		"Your Faith" = list(
+			"skills" = list(
+				/datum/skill/combat/swords = SKILL_LEVEL_EXPERT,
+				/datum/skill/combat/polearms = SKILL_LEVEL_EXPERT,
+				/datum/skill/combat/axes = SKILL_LEVEL_EXPERT,
+				/datum/skill/combat/maces = SKILL_LEVEL_EXPERT,
+				/datum/skill/combat/unarmed = SKILL_LEVEL_EXPERT,
+				/datum/skill/combat/shields = SKILL_LEVEL_JOURNEYMAN,
+			),
+			"beltr" = /obj/item/quiver/bolt/standard,
+			"backl" = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow,
+		),
+	)
 
 ///The Inquisitor's 'martial' archetype. Portrayed similarly to a Hollywood knight; remarkably strong and skilled, but cripplingly slow and vulnerable to the environment. Superb for one-on-one clashes, but relies on a full sect - and a saiga - for maximum effectiveness.
 
@@ -189,6 +204,9 @@
 	cmode_music = 'sound/music/combat_inqordinator.ogg'
 
 	category_tags = list(CTAG_INQUSITOR)
+	subclass_choices = list(
+		/datum/class_choice/ordinator_weapon,
+	)
 	traits_applied = list(
 		TRAIT_STEELHEARTED,
 		TRAIT_HEAVYARMOR,
@@ -225,7 +243,6 @@
 
 /datum/outfit/job/roguetown/inquisitor/ordinator/pre_equip(mob/living/carbon/human/H)
 	..()
-	has_loadout = TRUE
 	shirt = /obj/item/clothing/suit/roguetown/armor/leather/studded/cuirbouilli
 	armor = /obj/item/clothing/suit/roguetown/armor/plate/full/fluted/ornate/ordinator
 	belt = /obj/item/storage/belt/rogue/leather/steel/tasset
@@ -259,49 +276,65 @@
 
 	change_origin(H, /datum/virtue/origin/otava, "Holy order")
 
-/datum/outfit/job/roguetown/inquisitor/ordinator/choose_loadout(mob/living/carbon/human/H)
-	. = ..()
-	var/weapons = list("Relic, 'Apocrypha' (Greatsword)", "Relic, 'Creed & Covenant' (Broadsword + Greatshield)", "Relic, 'Consecratia & Covenant' (Flail + Greatshield)", "Relic, 'Stigmata & Covenant' (Halberd + Greatshield)", "Relic, 'Covenant' (Greatshield) + Psydonic War Axe", "Psydonic Grand Mace", "Psydonic Broadsword", "Psydonic Poleaxe")
-	var/weapon_choice = input(H,"CHOOSE YOUR RELIQUARY PIECE.", "WIELD THEM IN HIS NAME.") as anything in weapons
-	switch(weapon_choice)
-		if("Relic, 'Apocrypha' (Greatsword)")
-			H.put_in_hands(new /obj/item/rogueweapon/greatsword/silver/psy/relic(H))
-			H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/gwstrap, SLOT_BACK_R, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_MASTER, TRUE)
-		if("Relic, 'Creed & Covenant' (Broadsword + Greatshield)")
-			H.put_in_hands(new /obj/item/rogueweapon/sword/long/broadsword/silver/psy/forgotten/relic(H))
-			H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/sword/noble, SLOT_BELT_L, TRUE)
-			H.equip_to_slot_or_del(new /obj/item/rogueweapon/shield/tower/metal/psy, SLOT_BACK_R, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_MASTER, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/combat/shields, SKILL_LEVEL_EXPERT, TRUE)
-		if("Relic, 'Consecratia & Covenant' (Flail + Greatshield)")
-			H.put_in_hands(new /obj/item/rogueweapon/flail/sflail/silver/psy/relic(H))
-			H.put_in_hands(new /obj/item/rogueweapon/shield/tower/metal/psy(H))
-			H.adjust_skillrank_up_to(/datum/skill/combat/whipsflails, SKILL_LEVEL_MASTER, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/combat/shields, SKILL_LEVEL_EXPERT, TRUE)
-		if("Relic, 'Stigmata & Covenant' (Halberd + Greatshield)")
-			H.put_in_hands(new /obj/item/rogueweapon/halberd/silver/psy/relic(H))
-			H.put_in_hands(new /obj/item/rogueweapon/shield/tower/metal/psy(H))
-			H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/gwstrap, SLOT_BACK_R, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/combat/polearms, SKILL_LEVEL_MASTER, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/combat/shields, SKILL_LEVEL_EXPERT, TRUE)
-		if("Relic, 'Covenant' (Greatshield) + Psydonic War Axe")
-			H.put_in_hands(new /obj/item/rogueweapon/stoneaxe/battle/silver/psy(H))
-			H.put_in_hands(new /obj/item/rogueweapon/shield/tower/metal/psy(H))
-			H.adjust_skillrank_up_to(/datum/skill/combat/axes, SKILL_LEVEL_MASTER, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/combat/shields, SKILL_LEVEL_EXPERT, TRUE)
-		if("Psydonic Broadsword")
-			H.put_in_hands(new /obj/item/rogueweapon/sword/long/broadsword/silver/psy(H))
-			H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/sword/noble, SLOT_BELT_L, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_MASTER, TRUE)
-		if("Psydonic Poleaxe")
-			H.put_in_hands(new /obj/item/rogueweapon/greataxe/steel/knight/silver/psy(H))
-			H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/gwstrap, SLOT_BACK_R, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/combat/axes, SKILL_LEVEL_MASTER, TRUE)
-		if("Psydonic Grand Mace")
-			H.put_in_hands(new /obj/item/rogueweapon/mace/goden/psy(H))
-			H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/gwstrap, SLOT_BACK_R, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/combat/maces, SKILL_LEVEL_MASTER, TRUE)
+/datum/class_choice/ordinator_weapon
+	name = "Weapon"
+	desc = "WIELD THEM IN HIS NAME."
+	options = list(
+		"Relic, 'Apocrypha' (Greatsword)" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_MASTER),
+			"r_hand" = /obj/item/rogueweapon/greatsword/silver/psy/relic,
+			"backr" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+		"Relic, 'Creed & Covenant' (Broadsword + Greatshield)" = list(
+			"skills" = list(
+				/datum/skill/combat/swords = SKILL_LEVEL_MASTER,
+				/datum/skill/combat/shields = SKILL_LEVEL_EXPERT,
+			),
+			"r_hand" = /obj/item/rogueweapon/sword/long/broadsword/silver/psy/forgotten/relic,
+			"beltl" = /obj/item/rogueweapon/scabbard/sword/noble,
+			"backr" = /obj/item/rogueweapon/shield/tower/metal/psy,
+		),
+		"Relic, 'Consecratia & Covenant' (Flail + Greatshield)" = list(
+			"skills" = list(
+				/datum/skill/combat/whipsflails = SKILL_LEVEL_MASTER,
+				/datum/skill/combat/shields = SKILL_LEVEL_EXPERT,
+			),
+			"r_hand" = /obj/item/rogueweapon/flail/sflail/silver/psy/relic,
+			"l_hand" = /obj/item/rogueweapon/shield/tower/metal/psy,
+		),
+		"Relic, 'Stigmata & Covenant' (Halberd + Greatshield)" = list(
+			"skills" = list(
+				/datum/skill/combat/polearms = SKILL_LEVEL_MASTER,
+				/datum/skill/combat/shields = SKILL_LEVEL_EXPERT,
+			),
+			"r_hand" = /obj/item/rogueweapon/halberd/silver/psy/relic,
+			"l_hand" = /obj/item/rogueweapon/shield/tower/metal/psy,
+			"backr" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+		"Relic, 'Covenant' (Greatshield) + Psydonic War Axe" = list(
+			"skills" = list(
+				/datum/skill/combat/axes = SKILL_LEVEL_MASTER,
+				/datum/skill/combat/shields = SKILL_LEVEL_EXPERT,
+			),
+			"r_hand" = /obj/item/rogueweapon/stoneaxe/battle/silver/psy,
+			"l_hand" = /obj/item/rogueweapon/shield/tower/metal/psy,
+		),
+		"Psydonic Mace" = list(
+			"skills" = list(/datum/skill/combat/maces = SKILL_LEVEL_MASTER),
+			"r_hand" = /obj/item/rogueweapon/mace/goden/psy,
+			"backr" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+		"Psydonic Broadsword" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_MASTER),
+			"r_hand" = /obj/item/rogueweapon/sword/long/broadsword/silver/psy,
+			"beltl" = /obj/item/rogueweapon/scabbard/sword/noble,
+		),
+		"Psydonic Poleaxe" = list(
+			"skills" = list(/datum/skill/combat/axes = SKILL_LEVEL_MASTER),
+			"r_hand" = /obj/item/rogueweapon/greataxe/steel/knight/silver/psy,
+			"backr" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+	)
 
 /mob/living/carbon/human/proc/faith_test()
 	set name = "Test Faith"

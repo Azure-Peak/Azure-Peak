@@ -16,6 +16,7 @@ SUBSYSTEM_DEF(job)
 	var/list/level_order = list(JP_HIGH,JP_MEDIUM,JP_LOW)
 
 	var/list/roll_outcomes = list()
+	var/list/readyup_bonus_claimed = list()
 
 /datum/controller/subsystem/job/Initialize(timeofday)
 	SSmapping.HACK_LoadMapConfig()
@@ -199,7 +200,7 @@ SUBSYSTEM_DEF(job)
 			JobDebug("FOC incompatible with PATREON LEVEL, Player: [player], Job: [job.title], Race: [player.client.prefs.pref_species.name]")
 			continue
 		#ifdef USES_PQ
-		if(!isnull(job.min_pq) && (get_playerquality(player.ckey) < job.min_pq))
+		if(job.below_min_pq(player.ckey))
 			continue
 		if(!isnull(job.max_pq) && (get_playerquality(player.ckey) > job.max_pq))
 			continue
@@ -303,7 +304,7 @@ SUBSYSTEM_DEF(job)
 			continue
 
 		#ifdef USES_PQ
-		if(!isnull(job.min_pq) && (get_playerquality(player.ckey) < job.min_pq))
+		if(job.below_min_pq(player.ckey))
 			JobDebug("GRJ incompatible with minPQ, Player: [player], Job: [job.title]")
 			continue
 		#endif
@@ -373,6 +374,15 @@ SUBSYSTEM_DEF(job)
 			prefs.roll_tokens = 0
 			prefs.save_preferences()
 			to_chat(prefs.parent, span_notice("My roll tokens were spent winning my roll."))
+
+/datum/controller/subsystem/job/proc/claim_readyup_bonus(ckey, latejoin)
+	if(latejoin)
+		if(readyup_bonus_claimed[ckey])
+			return FALSE
+		if(!(roll_outcomes[ckey] & ROLL_OUTCOME_LOST))
+			return FALSE
+	readyup_bonus_claimed[ckey] = TRUE
+	return TRUE
 
 
 //This proc is called before the level loop of DivideOccupations() and will try to select a head, ignoring ALL non-head preferences for every level until
@@ -615,7 +625,7 @@ SUBSYSTEM_DEF(job)
 		return FALSE
 
 	#ifdef USES_PQ
-	if(!isnull(job.min_pq) && (get_playerquality(player.ckey) < job.min_pq))
+	if(job.below_min_pq(player.ckey))
 		return FALSE
 
 	if(!isnull(job.max_pq) && (get_playerquality(player.ckey) > job.max_pq))
@@ -695,7 +705,7 @@ SUBSYSTEM_DEF(job)
 					continue
 
 				#ifdef USES_PQ
-				if(!isnull(job.min_pq) && (get_playerquality(player.ckey) < job.min_pq) && level != JP_LOW) //since its required people on low can roll for it
+				if(job.below_min_pq(player.ckey) && level != JP_LOW) //since its required people on low can roll for it
 					continue
 				#endif
 
@@ -809,7 +819,11 @@ SUBSYSTEM_DEF(job)
 		H.mind.assigned_role = rank
 
 	if(job)
+		var/mob/living/carbon/human/tracked = ishuman(H) ? H : null
+		var/list/snapshot = tracked?.snapshot_build()
 		var/new_mob = job.equip(H, null, null, joined_late , null, M.client)
+		if(!ismob(new_mob) || new_mob == tracked)
+			tracked?.record_build_changes(BUILD_SOURCE_JOB, snapshot)
 		if(ismob(new_mob))
 			H = new_mob
 			if(!joined_late)
@@ -838,8 +852,9 @@ SUBSYSTEM_DEF(job)
 	if(related_policy)
 		to_chat(M,related_policy)
 	if(job && H)
-		if(H.client && H.mind)
-			H.mind.job_subprefs = H.client.prefs?.job_subprefs?.Copy()
+		var/client/C = H.client || M.client
+		if(C && H.mind)
+			H.mind.job_subprefs = C.prefs?.job_subprefs?.Copy() || list()
 		job.after_spawn(H, M, joined_late) // note: this happens before the mob has a key! M will always have a client, H might not.
 
 	if(ishuman(H))
@@ -1034,6 +1049,8 @@ SUBSYSTEM_DEF(job)
 			key = "Inquisition"
 		if(BURGHERS)
 			key = "Burghers"
+		if(ATC)
+			key = "Azurian Trading Company"
 		if(GUILDSMAN)
 			key = "Guildsmen"
 		if(PEASANTS)

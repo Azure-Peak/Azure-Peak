@@ -4,7 +4,7 @@ import type { BooleanLike } from 'tgui-core/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
-import { formatRatioPct } from './common/format';
+import { formatMammon, formatRatioPct } from './common/format';
 import { InnkeeperRumorPanel } from './ContractLedgerInnkeeper';
 import {
   type IssuedContract,
@@ -93,7 +93,7 @@ type FoeOption = {
   label: string;
   title?: string;
   objective?: string;
-  veteran_objective?: string | null;
+  proclaimed_objective?: string | null;
 };
 
 type Contract = {
@@ -106,7 +106,7 @@ type Contract = {
   fellowship_reward_rate: number;
   solo_pay_share: number | null;
   size_table: SizeTableData | null;
-  veteran_size_table: SizeTableData | null;
+  proclaimed_size_table: SizeTableData | null;
   deposit: number;
   area: string;
   region: string;
@@ -122,10 +122,10 @@ type Contract = {
   is_standing: BooleanLike;
   required_fellowship_size: number;
   lapse_minutes: number | null;
-  can_veteran: BooleanLike;
-  veteran: BooleanLike;
-  veteran_reward: number | null;
-  veteran_objective: string | null;
+  can_proclaim: BooleanLike;
+  proclaimed: BooleanLike;
+  proclaimed_reward: number | null;
+  proclaimed_objective: string | null;
   foes: string | null;
   foe_options: FoeOption[] | null;
 };
@@ -140,7 +140,7 @@ type ActiveContract = {
   progress_current: number;
   progress_required: number;
   complete: BooleanLike;
-  veteran: BooleanLike;
+  proclaimed: BooleanLike;
 };
 
 type HoardRecoveryRegion = {
@@ -150,16 +150,21 @@ type HoardRecoveryRegion = {
   active: BooleanLike;
 };
 
+type ScoutBlockade = {
+  gathering: BooleanLike;
+  writ_out: BooleanLike;
+  faction_label: string;
+  region_label: string;
+  days_active: number;
+};
+
 type ScoutRegion = {
   region_name: string;
   danger_level: string;
   danger_color: string;
   ic_descriptions: string[];
   blockaded: BooleanLike;
-  blockade_writ_out: BooleanLike;
-  blockade_faction_label: string;
-  blockade_region_label: string;
-  blockade_days_active: number;
+  blockades: ScoutBlockade[];
 };
 
 type ContractLedgerData = {
@@ -180,7 +185,7 @@ type ContractLedgerData = {
   quest_claim_towner_jobs: string[];
   quest_claim_lowpop_jobs: string[];
   quest_claim_lowpop_active: BooleanLike;
-  veteran_threat_pct: number;
+  proclamation_help: string;
   take_cooldown_remaining: number;
   user_fellowship_size: number;
   user_is_fellowship_leader: BooleanLike;
@@ -271,8 +276,7 @@ const difficultyPinClass = (difficulty: string) => {
 export const ContractLedger = () => {
   const { data } = useBackend<ContractLedgerData>();
   const [mode, setMode] = useState<LedgerMode>({ kind: 'contracts' });
-  const [activeRegion, setActiveRegion] = useState<string>(ALL_REGIONS);
-  const [activeDifficulty, setActiveDifficulty] =
+  const [activeRegion, setActiveRegion] = useState<string>(ALL_REGIONS);  const [activeDifficulty, setActiveDifficulty] =
     useState<string>(ALL_DIFFICULTIES);
 
   const dynamicRoles =
@@ -550,28 +554,37 @@ const ScoutsPanel = () => {
               </td>
               <td style={scoutCellStyle}>
                 {r.blockaded ? (
-                  <>
-                    <div style={{ color: '#8b1a1a', fontWeight: 'bold' }}>
-                      {r.blockade_faction_label || 'unknown raiders'}
-                      <span
-                        style={{
-                          marginLeft: 6,
-                          fontWeight: 'normal',
-                          color: '#7a6a4a',
-                        }}
-                      >
-                        {r.blockade_days_active}d
-                      </span>
-                    </div>
-                    {!!r.blockade_region_label && (
-                      <div style={{ color: '#7a6a4a' }}>
-                        blocking {r.blockade_region_label}
+                  r.blockades.map((b, i) => (
+                    <div key={i} style={{ marginTop: i === 0 ? 0 : 6 }}>
+                      <div style={{ color: '#8b1a1a', fontWeight: 'bold' }}>
+                        {b.faction_label || 'unknown raiders'}
+                        {!b.gathering && (
+                          <span
+                            style={{
+                              marginLeft: 6,
+                              fontWeight: 'normal',
+                              color: '#7a6a4a',
+                            }}
+                          >
+                            {b.days_active}d
+                          </span>
+                        )}
                       </div>
-                    )}
-                    <div style={{ color: '#a06000' }}>
-                      {r.blockade_writ_out ? 'Scroll out' : 'Awaiting scroll'}
+                      {!!b.region_label && (
+                        <div style={{ color: '#7a6a4a' }}>
+                          {b.gathering ? 'massing on the road to' : 'blocking'}{' '}
+                          {b.region_label}
+                        </div>
+                      )}
+                      {b.gathering ? (
+                        <div style={{ color: '#8b1a1a' }}>Strikes at dawn</div>
+                      ) : (
+                        <div style={{ color: '#a06000' }}>
+                          {b.writ_out ? 'Scroll out' : 'Awaiting scroll'}
+                        </div>
+                      )}
                     </div>
-                  </>
+                  ))
                 ) : (
                   <span style={{ color: '#7a6a4a' }}>-</span>
                 )}
@@ -625,9 +638,9 @@ const ContractCard = (props: { contract: Contract }) => {
     cantAfford ||
     fellowshipShort ||
     notLeader;
-  const [veteran, setVeteran] = useState(false);
+  const [proclaimed, setProclaimed] = useState(false);
   const [foes, setFoes] = useState<string | null>(null);
-  const useVeteran = veteran && !!c.can_veteran;
+  const useProclaimed = proclaimed && !!c.can_proclaim;
   const foeOptions = c.foe_options || [];
   const pickedFoes = foeOptions.find(
     (o) => o.key === (foes ?? c.foes),
@@ -637,11 +650,11 @@ const ContractCard = (props: { contract: Contract }) => {
     const index = pickedFoes ? foeOptions.indexOf(pickedFoes) : 0;
     setFoes(foeOptions[(index + step + count) % count].key);
   };
-  const payout = useVeteran
-    ? (c.veteran_reward ?? c.reward)
+  const payout = useProclaimed
+    ? (c.proclaimed_reward ?? c.reward)
     : (c.projected_reward ?? c.reward);
-  const objective = useVeteran
-    ? pickedFoes?.veteran_objective || c.veteran_objective || c.objective
+  const objective = useProclaimed
+    ? pickedFoes?.proclaimed_objective || c.proclaimed_objective || c.objective
     : pickedFoes?.objective || c.objective;
   const title = noAccount
     ? 'No bank account. Register with a Meister first.'
@@ -758,28 +771,32 @@ const ContractCard = (props: { contract: Contract }) => {
           </span>
         </div>
       )}
-      {(!!c.can_veteran || !!c.veteran) && (
+      {(!!c.can_proclaim || !!c.proclaimed) && (
         <div className="ContractLedger__CardRow">
           <span className="ContractLedger__CardLabel">
-            Veteran
-            <Tooltip
-              position="top"
-              content={`Increases threat by ${data.veteran_threat_pct}% and rewards by that proportionally.`}
-            >
+            Proclaim
+            <Tooltip position="top" content={data.proclamation_help}>
               <Icon name="question-circle" ml={0.4} color="#7a6a4a" />
             </Tooltip>
           </span>
           <span className="ContractLedger__CardValue">
-            {c.veteran ? (
+            {c.proclaimed ? (
               'On'
             ) : (
-              <Button.Checkbox
-                compact
-                checked={veteran}
-                onClick={() => setVeteran(!veteran)}
-              >
-                {veteran ? 'On' : 'Off'}
-              </Button.Checkbox>
+              <>
+                <Button.Checkbox
+                  compact
+                  checked={proclaimed}
+                  onClick={() => setProclaimed(!proclaimed)}
+                >
+                  {proclaimed ? 'On' : 'Off'}
+                </Button.Checkbox>
+                {!proclaimed && c.proclaimed_reward != null && (
+                  <span style={{ color: '#8a7a5a', marginLeft: '0.4em' }}>
+                    ({c.proclaimed_reward} if proclaimed)
+                  </span>
+                )}
+              </>
             )}
           </span>
         </div>
@@ -791,7 +808,7 @@ const ContractCard = (props: { contract: Contract }) => {
         const guild = Math.round(payout * guildRate);
         const purse = payout - levy - guild;
         const sizeTable =
-          (useVeteran && c.veteran_size_table) || c.size_table;
+          (useProclaimed && c.proclaimed_size_table) || c.size_table;
         const sizeRows = sizeTable
           ? toSizeRows(sizeTable, c.required_fellowship_size)
           : null;
@@ -902,7 +919,7 @@ const ContractCard = (props: { contract: Contract }) => {
           onClick={() =>
             act('sign', {
               ref: c.ref,
-              veteran: useVeteran ? 1 : 0,
+              proclaimed: useProclaimed ? 1 : 0,
               foes: pickedFoes?.key,
             })
           }
@@ -1004,7 +1021,7 @@ const ActiveStrip = (props: {
             </>
           )}
         </span>
-        <span>Balance: {props.balance} mammon</span>
+        <span>Balance: {formatMammon(props.balance)} mammon</span>
       </div>
       {showFellowshipHelp && (
         <Dialog
@@ -1180,7 +1197,7 @@ const ActiveStrip = (props: {
                 </span>
                 <span className="ContractLedger__ActiveRow__Meta">
                   {a.type} &middot; {a.difficulty}
-                  {!!a.veteran && ' (Veteran)'} &middot;{' '}
+                  {!!a.proclaimed && ' (Proclaimed)'} &middot;{' '}
                   {a.region || a.area || 'Unknown'}
                   {a.progress_required > 1 &&
                     ` - ${a.progress_current}/${a.progress_required}`}

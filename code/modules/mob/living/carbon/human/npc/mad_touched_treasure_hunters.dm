@@ -27,6 +27,7 @@
 /mob/living/carbon/human/species/human/northern/mad_touched_treasure_hunter/after_creation()
 	..()
 	AddComponent(/datum/component/ai_aggro_system)
+	AddComponent(/datum/component/npc_barks, /datum/npc_voice/fighter)
 	ADD_TRAIT(src, TRAIT_NOMOOD, TRAIT_GENERIC)
 	ADD_TRAIT(src, TRAIT_NOHUNGER, TRAIT_GENERIC)
 	ADD_TRAIT(src, TRAIT_MEDIUMARMOR, TRAIT_GENERIC)
@@ -53,8 +54,6 @@
 
 	real_name = pick(world.file2list("strings/rt/names/human/mad_touched_names.txt"))
 
-	update_hair()
-	update_body()
 	src.regenerate_icons() //Fixes the weird body
 
 /mob/living/carbon/human/species/human/northern/mad_touched_treasure_hunter/proc/roll_mad_touched_voice()

@@ -1,10 +1,9 @@
 GLOBAL_LIST_EMPTY(merc_contracts)
 GLOBAL_LIST_EMPTY(merc_contract_items)
-GLOBAL_LIST_EMPTY(merc_contract_cooldowns)
 GLOBAL_LIST_EMPTY(merc_days_served)
 
 GLOBAL_LIST_INIT(merc_hirer_categories, list(
-	MERC_HIRER_TOWNER = list("label" = "Burghers and Peasants, except the Innkeeper, Tapster and Cook","stipend" = MERC_STIPEND_TOWNER, "payer" = "the Burghers of the realm"),
+	MERC_HIRER_TOWNER = list("label" = "Burghers and Peasants, except the Innkeeper, Tapster, Cook, and members of the ATC","stipend" = MERC_STIPEND_TOWNER, "payer" = "the Burghers of the realm"),
 	MERC_HIRER_OUTLAW = list("label" = "Outlaws", "stipend" = MERC_STIPEND_OUTLAW, "payer" = "a Mysterious Benefactor", "by_mail" = TRUE),
 	MERC_HIRER_INQUISITION = list("label" = "The Inquisition", "stipend" = MERC_STIPEND_INQUISITION, "payer" = "Otava"),
 	MERC_HIRER_UNIVERSITY = list("label" = "The University ([english_list(POLL_LEVY_SCHOLAR_JOBS)])", "stipend" = MERC_STIPEND_UNIVERSITY, "payer" = "the University of Azuria"),
@@ -109,8 +108,6 @@ GLOBAL_LIST_INIT(merc_hirer_categories, list(
 /proc/advance_merc_contracts_one_day()
 	for(var/datum/merc_contract/contract as anything in GLOB.merc_contracts.Copy())
 		contract.on_day_passed()
-	for(var/datum/mind/merc_mind as anything in GLOB.merc_contract_cooldowns)
-		GLOB.merc_contract_cooldowns[merc_mind] -= MERC_CONTRACT_DAY_LENGTH
 
 /proc/merc_contract_time_text(real_time)
 	return "[station_duration_text(real_time)] ([DisplayTimeText(real_time, 1)])"
@@ -119,11 +116,6 @@ GLOBAL_LIST_INIT(merc_hirer_categories, list(
 	for(var/obj/item/merc_contract/item as anything in GLOB.merc_contract_items.Copy())
 		if(!item.contract && item.merc_ref?.resolve() == merc)
 			qdel(item)
-
-/proc/merc_contract_cooldown_left(mob/living/merc)
-	if(!merc?.mind)
-		return 0
-	return max(0, (GLOB.merc_contract_cooldowns[merc.mind] || 0) - world.time)
 
 /proc/grant_merc_contract(mob/living/carbon/human/merc, in_hand = FALSE)
 	clear_unsigned_merc_contracts(merc)
@@ -159,11 +151,9 @@ GLOBAL_LIST_INIT(merc_hirer_categories, list(
 		))
 	if(!is_merc && !length(contracts))
 		return null
-	var/cooldown = merc_contract_cooldown_left(user)
 	return list(
 		"is_merc" = is_merc,
 		"hired" = hired,
-		"cooldown_text" = cooldown ? merc_contract_time_text(cooldown) : null,
 		"contracts" = contracts,
 	)
 
@@ -185,10 +175,7 @@ GLOBAL_LIST_INIT(merc_hirer_categories, list(
 	var/list/end_ask_ready_at = list()
 	var/hirer_category
 	var/day_timer_id
-	var/presence_timer_id
-	var/day_started_at
-	var/last_presence_check
-	var/presence_time = 0
+	var/hold_retry_timer_id
 
 /datum/merc_contract/New(mob/living/merc, mob/living/hirer, datum/fellowship/F, obj/item/merc_contract/item, days, rate)
 	merc_ref = WEAKREF(merc)
@@ -203,9 +190,8 @@ GLOBAL_LIST_INIT(merc_hirer_categories, list(
 		take_hold(hirer)
 	hirer_category = get_merc_hirer_category(hirer)
 	day_timer_id = addtimer(CALLBACK(src, PROC_REF(on_day_passed)), MERC_CONTRACT_DAY_LENGTH, TIMER_STOPPABLE | TIMER_LOOP | TIMER_DELETE_ME)
-	day_started_at = world.time
-	last_presence_check = world.time
-	presence_timer_id = addtimer(CALLBACK(src, PROC_REF(on_presence_tick)), MERC_CONTRACT_PRESENCE_INTERVAL, TIMER_STOPPABLE | TIMER_LOOP)
+	if(src.rate)
+		hold_retry_timer_id = addtimer(CALLBACK(src, PROC_REF(retry_hold)), MERC_CONTRACT_HOLD_RETRY_INTERVAL, TIMER_STOPPABLE | TIMER_LOOP)
 	RegisterSignal(F, COMSIG_PARENT_QDELETING, PROC_REF(on_fellowship_deleted))
 	RegisterSignal(merc, COMSIG_PARENT_QDELETING, PROC_REF(on_merc_deleted))
 	GLOB.merc_contracts += src
@@ -223,9 +209,9 @@ GLOBAL_LIST_INIT(merc_hirer_categories, list(
 	if(day_timer_id)
 		deltimer(day_timer_id)
 		day_timer_id = null
-	if(presence_timer_id)
-		deltimer(presence_timer_id)
-		presence_timer_id = null
+	if(hold_retry_timer_id)
+		deltimer(hold_retry_timer_id)
+		hold_retry_timer_id = null
 	var/datum/fellowship/F = fellowship_ref?.resolve()
 	if(F)
 		UnregisterSignal(F, COMSIG_PARENT_QDELETING)
@@ -263,28 +249,21 @@ GLOBAL_LIST_INIT(merc_hirer_categories, list(
 /datum/merc_contract/proc/on_day_passed()
 	days_served++
 	credit_served_day()
-	check_presence()
-	var/presence = get_presence_share()
-	presence_time = 0
-	day_started_at = world.time
 	var/mob/living/merc = merc_ref?.resolve()
 	var/mob/living/hirer = hirer_ref?.resolve()
 	var/merc_dead = merc?.stat == DEAD
 	var/hirer_dead = hirer?.stat == DEAD
 	pay_rate()
-	if(merc_dead || hirer_dead)
-		presence = null
 	if(days_served >= days)
-		pay_day(presence)
+		pay_day()
 		complete_term()
 	else if(merc_dead || hirer_dead)
 		end_by_death(merc_dead ? merc_name : hirer_name)
 	else
-		pay_day(presence)
+		pay_day()
 		refresh_hold()
 
-/datum/merc_contract/proc/on_presence_tick()
-	check_presence()
+/datum/merc_contract/proc/retry_hold()
 	if(unpaid)
 		refresh_hold()
 
@@ -297,20 +276,8 @@ GLOBAL_LIST_INIT(merc_hirer_categories, list(
 		log_quest(merc.ckey, merc.mind, merc, "Contract with [hirer_name] completed early by [dead_name]'s death")
 	if(hirer)
 		to_chat(hirer, message)
-	pay_day(null)
+	pay_day()
 	end_contract()
-
-/datum/merc_contract/proc/check_presence()
-	var/elapsed = world.time - last_presence_check
-	last_presence_check = world.time
-	if(is_with_employer())
-		presence_time += elapsed
-
-/datum/merc_contract/proc/get_presence_share()
-	return presence_time / max(world.time - day_started_at, 1)
-
-/datum/merc_contract/proc/get_day_presence_share()
-	return min(1, presence_time / MERC_CONTRACT_DAY_LENGTH)
 
 /datum/merc_contract/proc/status_lines(mob/viewer)
 	. = list()
@@ -326,9 +293,10 @@ GLOBAL_LIST_INIT(merc_hirer_categories, list(
 	. += "[merc_name] can end it once the first dae has passed, or at any time while a dae's rate is not covered."
 	. += "Either can end it with the contract in hand, at a MEISTER, or with the \"End Mercenary Contract\" verb."
 	if(hirer_category)
-		var/share = get_day_presence_share()
-		var/enough = share >= MERC_CONTRACT_PRESENCE_SHARE ? " This is enough." : ""
-		. += "[merc_name] has spent [round(share * 100)]% of this dae with their employer. [round(MERC_CONTRACT_PRESENCE_SHARE * 100)]% is needed for the dae's stipend.[enough]"
+		var/list/terms = GLOB.merc_hirer_categories[hirer_category]
+		if(terms?["stipend"])
+			. += "[capitalize(terms["payer"])] pays [merc_name] [terms["stipend"]] mammon a dae."
+		. += MERC_CONTRACT_OOC_NOTE_LINE
 
 /datum/merc_contract/proc/try_end_early(mob/living/user)
 	var/is_hirer = user == hirer_ref?.resolve()
@@ -349,27 +317,7 @@ GLOBAL_LIST_INIT(merc_hirer_categories, list(
 	else
 		end_early_by_merc()
 
-/datum/merc_contract/proc/is_with_employer()
-	var/mob/living/merc = merc_ref?.resolve()
-	var/turf/merc_turf = get_turf(merc)
-	if(!merc_turf)
-		return FALSE
-	var/mob/living/hirer = hirer_ref?.resolve()
-	if(is_near_merc(hirer, merc_turf))
-		return TRUE
-	var/datum/fellowship/F = fellowship_ref?.resolve()
-	for(var/mob/living/member as anything in F?.get_members())
-		if(member != merc && member != hirer && is_near_merc(member, merc_turf))
-			return TRUE
-	return FALSE
-
-/datum/merc_contract/proc/is_near_merc(mob/living/member, turf/merc_turf)
-	var/turf/member_turf = get_turf(member)
-	if(!member_turf)
-		return FALSE
-	return max(abs(member_turf.x - merc_turf.x), abs(member_turf.y - merc_turf.y)) <= MERC_CONTRACT_PRESENCE_RANGE
-
-/datum/merc_contract/proc/pay_day(presence)
+/datum/merc_contract/proc/pay_day()
 	if(!hirer_category)
 		return
 	var/list/terms = GLOB.merc_hirer_categories[hirer_category]
@@ -378,11 +326,6 @@ GLOBAL_LIST_INIT(merc_hirer_categories, list(
 	if(!stipend || !merc)
 		return
 	var/payer = terms["payer"]
-	var/presence_text = isnull(presence) ? "presence waived on death" : "[round(presence * 100)]% with employer"
-	if(!isnull(presence) && presence < MERC_CONTRACT_PRESENCE_SHARE)
-		to_chat(merc, span_warning("Your stipend from [payer] is not paid. You spent too little of the dae with your employer."))
-		log_quest(merc.ckey, merc.mind, merc, "Contract stipend withheld by [payer], [presence_text] (day [days_served] of [days] with [hirer_name])")
-		return
 	var/datum/fund/account = SStreasury.get_account(merc)
 	if(account && !terms["by_mail"])
 		SStreasury.mint(account, stipend, "Mercenary contract with [hirer_name]", payer, LEDGER_CITIZEN_CONTRACTS)
@@ -390,7 +333,7 @@ GLOBAL_LIST_INIT(merc_hirer_categories, list(
 	else
 		mail_merc_cash(merc, stipend, capitalize(payer))
 		to_chat(merc, span_notice("You receive [stipend] mammon by HERMES from [payer] for your contract with [hirer_name]."))
-	log_quest(merc.ckey, merc.mind, merc, "Contract stipend [stipend] from [payer], [presence_text] (day [days_served] of [days] with [hirer_name])")
+	log_quest(merc.ckey, merc.mind, merc, "Contract stipend [stipend] from [payer] (day [days_served] of [days] with [hirer_name])")
 
 /datum/merc_contract/proc/take_hold(mob/living/hirer)
 	hold = new /datum/fund("[merc_name] contract hold", null, 0, CURRENCY_MAMMON)
@@ -576,15 +519,15 @@ GLOBAL_LIST_INIT(merc_hirer_categories, list(
 		if(merc_dead)
 			to_chat(merc, span_notice("[hirer_name] has ended your contract."))
 		else
-			to_chat(merc, span_warning("[hirer_name] has ended your contract early. You cannot take a new contract for [merc_contract_time_text(MERC_CONTRACT_DAY_LENGTH)]."))
+			to_chat(merc, span_warning("[hirer_name] has ended your contract early."))
 		log_quest(merc.ckey, merc.mind, merc, "Contract ended early by [hirer_name][merc_dead ? " while dead" : ""]")
 	if(hirer)
 		to_chat(hirer, span_notice("You end your contract with [merc_name]."))
 		log_quest(hirer.ckey, hirer.mind, hirer, "End contract with mercenary [merc_name] early[merc_dead ? " while they are dead" : ""]")
 	if(merc_dead)
-		pay_day(null)
+		pay_day()
 	pay_rate()
-	end_contract(merc_dead ? 0 : world.time + MERC_CONTRACT_DAY_LENGTH)
+	end_contract()
 
 /datum/merc_contract/proc/admin_complete()
 	if(day_timer_id)
@@ -603,7 +546,7 @@ GLOBAL_LIST_INIT(merc_hirer_categories, list(
 		to_chat(hirer, span_notice("Your contract with [merc_name] is complete."))
 	end_contract()
 
-/datum/merc_contract/proc/end_contract(cooldown_until = 0)
+/datum/merc_contract/proc/end_contract()
 	if(QDELETED(src))
 		return
 	var/obj/item/merc_contract/item = item_ref?.resolve()
@@ -611,8 +554,6 @@ GLOBAL_LIST_INIT(merc_hirer_categories, list(
 		qdel(item)
 	var/mob/living/carbon/human/merc = merc_ref?.resolve()
 	if(istype(merc))
-		if(cooldown_until && merc.mind)
-			GLOB.merc_contract_cooldowns[merc.mind] = cooldown_until
 		SSroguemachine.mercenary_statue?.sync_mercenary_status(merc, "Available")
 		to_chat(merc, span_notice("Visit a MEISTER to print a new mercenary contract."))
 	qdel(src)
@@ -685,10 +626,11 @@ GLOBAL_LIST_INIT(merc_hirer_categories, list(
 
 /obj/item/merc_contract/proc/rule_lines()
 	. = list()
+	. += "A mercenary cannot hire another mercenary."
 	. += "A mercenary may ask for a daily rate from the hirer. It is held from the hirer's MEISTER account one dae at a time at the start of each dae, and paid at the end of the dae."
 	. += "If the hirer cannot cover the next dae, the mercenary is told and can end the contract immediately without penalty."
 	. += "A mercenary can end their own contract with the \"End Mercenary Contract\" verb once the first dae has passed. They give up their rate and stipend for the dae in progress, but do not have to wait to be hired again."
-	. += "If the hirer ends the contract early, the dae in progress is still paid."
+	. += "If the hirer ends the contract early, the dae in progress is still paid, and the mercenary does not have to wait to be hired again."
 	. += "The hirer and the mercenary can both see the contract and end it from the Mercenary tab of a MEISTER."
 	. += "The hirer and the mercenary can agree to end the contract at any time. The hirer asks with the contract in hand, the mercenary with the \"End Mercenary Contract\" verb, and either can ask at a MEISTER. The rate for the dae in progress is paid, but not the stipend, and the mercenary does not have to wait to be hired again."
 	. += "While hired, contract rewards are split evenly among the fellowship."
@@ -699,8 +641,7 @@ GLOBAL_LIST_INIT(merc_hirer_categories, list(
 		var/list/terms = GLOB.merc_hirer_categories[category]
 		. += "- [terms["label"]]: [terms["stipend"]] mammon from [terms["payer"]]"
 	. += "- Anyone else: nothing extra"
-	. += "To receive the stipend, spend at least [round(MERC_CONTRACT_PRESENCE_SHARE * 100)]% of each dae within [MERC_CONTRACT_PRESENCE_RANGE] tiles of your employer or a member of their fellowship."
-	. += "The hirer's daily rate and the Guild's share bonus are always paid no matter where you spend the dae. Any pay negotiated outside of the contract is also unaffected by the presence requirements. Only the stipend are."
+	. += MERC_CONTRACT_OOC_NOTE_LINE
 
 /obj/item/merc_contract/proc/offer_lines()
 	. = list("They will join your fellowship.")
@@ -902,11 +843,10 @@ GLOBAL_LIST_INIT(merc_hirer_categories, list(
 		return "This contract has already been signed."
 	if(QDELETED(merc) || merc.stat == DEAD)
 		return "[merc_name] is dead or gone."
+	if(is_mercenary_job(hirer))
+		return "A mercenary cannot hire another mercenary."
 	if(get_merc_contract(merc))
 		return "[merc_name] is already hired."
-	var/cooldown = merc_contract_cooldown_left(merc)
-	if(cooldown)
-		return "[merc_name] cannot take a new contract for [merc_contract_time_text(cooldown)]."
 	var/datum/fellowship/F = hirer.current_fellowship
 	if(!F || !F.is_leader(hirer))
 		return "Only a fellowship leader can hire a sellsword."

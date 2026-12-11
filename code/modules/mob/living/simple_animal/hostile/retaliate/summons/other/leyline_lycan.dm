@@ -6,6 +6,7 @@
 	ADD_TRAIT(src, TRAIT_TOXIMMUNE, TRAIT_GENERIC)
 
 /mob/living/simple_animal/hostile/retaliate/rogue/leylinelycan
+	mob_size = MOB_SIZE_LARGE
 	icon = 'icons/mob/summonable/32x32.dmi'
 	name = "Leyline Lycan"
 	desc = "A creature made of leyline energy. It is highly territorial and guards its home leyline jealously."

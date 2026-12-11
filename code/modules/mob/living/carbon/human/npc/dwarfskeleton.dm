@@ -1,5 +1,3 @@
-GLOBAL_LIST_INIT(dwarfskeleton_aggro, world.file2list("strings/rt/dskeletonaggrolines.txt"))
-
 /mob/living/carbon/human/species/dwarfskeleton
 
 	race = /datum/species/dwarf/mountain
@@ -38,7 +36,7 @@ GLOBAL_LIST_INIT(dwarfskeleton_aggro, world.file2list("strings/rt/dskeletonaggro
 		B.skeletonize(FALSE)
 	..()
 	AddComponent(/datum/component/ai_aggro_system)
-	SEND_SIGNAL(src, COMSIG_MOB_MODIFY_AGGRO_LINES, GLOB.dwarfskeleton_aggro, TRUE)
+	AddComponent(/datum/component/npc_barks, /datum/npc_voice/dwarf_skeleton)
 	if(src.dna && src.dna.species)
 		src.dna.species.species_traits |= NOBLOOD
 		src.dna.species.soundpack_m = GLOB.voice_packs[/datum/voicepack/skeleton]

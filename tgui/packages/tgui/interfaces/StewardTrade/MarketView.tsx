@@ -1,15 +1,18 @@
 import { useState } from 'react';
 
 import { useBackend } from '../../backend';
+import { DawnForecast } from '../common/DawnForecast';
+import { MarketBand } from '../common/MarketBand';
+import { MinutesLeft } from '../common/MinutesLeft';
 import {
-  BUTTON_BG,
-  badgeStyle,
   cardStyle,
+  compactButtonStyle,
   FONT_BODY,
   INK,
   INK_FAINT,
   INK_SOFT,
   inkButtonStyle,
+  inkInputStyle,
   SEAL_AMBER,
   SEAL_BLUE,
   SEAL_GREEN,
@@ -19,186 +22,24 @@ import {
   subTabStyle,
 } from '../common/parchment';
 import { groupByCategory } from './helpers';
-import type { Data, MarketRegionOption, MarketRow } from './types';
+import type { Data, MarketRow, MarketSegment } from './types';
+import { formatMammon } from '../common/format';
 
-type Side = 'import' | 'export';
-
-type OnTrade = (req: { side: Side; regionId: string; goodId: string }) => void;
-
-const promptNumber = (label: string, current: number): number | null => {
-  const raw = window.prompt(label, String(current));
-  if (raw === null) return null;
-  const n = parseInt(raw, 10);
-  if (Number.isNaN(n) || n < 0) return null;
-  return n;
-};
-
-const promptMultiplier = (label: string): number | null => {
-  const raw = window.prompt(label, '1.0');
-  if (raw === null) return null;
-  const n = parseFloat(raw);
-  if (Number.isNaN(n) || n <= 0) return null;
-  return n;
-};
-
-export const MarketView = (props: { data: Data; onTrade: OnTrade }) => {
-  const { act } = useBackend<Data>();
-  const {
-    market_rows,
-    good_catalog,
-    total_arbitrage_potential,
-    autoexport_percentage,
-  } = props.data;
-  const { onTrade } = props;
-  const aldermanActing = !!props.data.is_alderman_acting;
-  const aldermanBlockTitle =
-    "As Alderman, you can't change this.";
+export const MarketView = (props: { data: Data }) => {
+  const { market_rows, good_catalog } = props.data;
 
   const groups = groupByCategory(market_rows, good_catalog);
   const [activeCategory, setActiveCategory] = useState<string>(
     groups[0]?.category ?? '',
   );
-  const [expanded, setExpanded] = useState<Set<string>>(new Set());
 
   const activeGroup =
     groups.find((g) => g.category === activeCategory) ?? groups[0];
 
-  const toggleExpanded = (key: string) => {
-    setExpanded((prev) => {
-      const next = new Set(prev);
-      if (next.has(key)) next.delete(key);
-      else next.add(key);
-      return next;
-    });
-  };
-
   return (
     <div>
+      <MarketDae data={props.data} />
       <div style={sectionHeaderStyle}>Market</div>
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: '12px',
-          marginBottom: '6px',
-          fontSize: FONT_BODY,
-        }}
-      >
-        <div style={{ color: INK_SOFT }}>
-          Arbitrage potential:{' '}
-          <span style={{ color: SEAL_AMBER, fontWeight: 'bold' }}>
-            {total_arbitrage_potential}m
-          </span>
-        </div>
-        <div style={{ display: 'flex', gap: '6px' }}>
-          <button
-            type="button"
-            style={inkButtonStyle({
-              color: SEAL_AMBER,
-              disabled: aldermanActing,
-            })}
-            disabled={aldermanActing}
-            onClick={() => {
-              const raw = window.prompt(
-                "Surplus threshold (0-100%). Anything above this share of a good's limit is surplus. It is sold abroad each dawn, or when you press Export Surplus, up to what the best paying region still wants. Lower means more gets sold.",
-                String(autoexport_percentage),
-              );
-              if (raw === null) return;
-              const n = parseInt(raw, 10);
-              if (Number.isNaN(n) || n < 0 || n > 100) return;
-              act('set_autoexport_percentage', { pct: n });
-            }}
-            title={aldermanActing ? aldermanBlockTitle : undefined}
-          >
-            Threshold {autoexport_percentage}%
-          </button>
-          <button
-            type="button"
-            style={inkButtonStyle({
-              color: SEAL_GREEN,
-              disabled: aldermanActing,
-            })}
-            disabled={aldermanActing}
-            onClick={() => act('export_surplus_all')}
-            title={
-              aldermanActing
-                ? aldermanBlockTitle
-                : "Sell the surplus of every autopriced good to whichever region pays most, up to what it still wants today. Goods you priced by hand are skipped."
-            }
-          >
-            Export Surplus
-          </button>
-          <button
-            type="button"
-            style={inkButtonStyle({ color: INK, disabled: aldermanActing })}
-            disabled={aldermanActing}
-            onClick={() => act('autoprice_all')}
-            title={
-              aldermanActing
-                ? aldermanBlockTitle
-                : 'Put every good back on automatic pricing.'
-            }
-          >
-            Autoprice All
-          </button>
-          <button
-            type="button"
-            style={inkButtonStyle({ color: INK, disabled: aldermanActing })}
-            disabled={aldermanActing}
-            onClick={() => act('autolimit_all')}
-            title={
-              aldermanActing
-                ? aldermanBlockTitle
-                : `Recompute every stockpile limit from ${props.data.auto_limit_days} days of total demand.`
-            }
-          >
-            Autolimit All
-          </button>
-          <button
-            type="button"
-            style={inkButtonStyle({
-              color: SEAL_BLUE,
-              disabled: aldermanActing,
-            })}
-            disabled={aldermanActing}
-            onClick={() => {
-              const m = promptMultiplier(
-                'Multiply ALL buy prices. Sets each entry to manual.',
-              );
-              if (m !== null) act('multiply_all_buy', { multiplier: m });
-            }}
-            title={
-              aldermanActing
-                ? aldermanBlockTitle
-                : "Multiply all buy prices. Sets each entry to manual."
-            }
-          >
-            Buy ×
-          </button>
-          <button
-            type="button"
-            style={inkButtonStyle({
-              color: SEAL_GREEN,
-              disabled: aldermanActing,
-            })}
-            disabled={aldermanActing}
-            onClick={() => {
-              const m = promptMultiplier(
-                'Multiply ALL sell prices. Sets each entry to manual.',
-              );
-              if (m !== null) act('multiply_all_sell', { multiplier: m });
-            }}
-            title={
-              aldermanActing
-                ? aldermanBlockTitle
-                : "Multiply all sell prices. Sets each entry to manual."
-            }
-          >
-            Sell ×
-          </button>
-        </div>
-      </div>
       {market_rows.length === 0 ? (
         <div style={{ textAlign: 'center', color: INK_SOFT }}>
           The stockpile isn&apos;t taking any goods right now.
@@ -218,314 +59,27 @@ export const MarketView = (props: { data: Data; onTrade: OnTrade }) => {
           </div>
           {activeGroup && (
             <div style={{ marginTop: '6px', minHeight: '650px' }}>
-              <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'flex-start',
-                  gap: '6px',
-                  flexWrap: 'wrap',
-                  marginBottom: '6px',
-                  fontSize: FONT_BODY,
-                  color: INK_SOFT,
-                }}
-              >
-                <span>Actions:</span>
-                <button
-                  type="button"
-                  style={inkButtonStyle({
-                    color: SEAL_GREEN,
-                    disabled: aldermanActing,
-                  })}
-                  disabled={aldermanActing}
-                  onClick={() =>
-                    act('export_surplus_category', {
-                      category: activeGroup.category,
-                    })
-                  }
-                  title={
-                    aldermanActing
-                      ? aldermanBlockTitle
-                      : `Sell ${activeGroup.label} surplus to whichever regions pay most.`
-                  }
-                >
-                  Export Surplus
-                </button>
-                <button
-                  type="button"
-                  style={inkButtonStyle({
-                    color: INK,
-                    disabled: aldermanActing,
-                  })}
-                  disabled={aldermanActing}
-                  onClick={() =>
-                    act('autoprice_category', {
-                      category: activeGroup.category,
-                    })
-                  }
-                  title={
-                    aldermanActing
-                      ? aldermanBlockTitle
-                      : `Put all ${activeGroup.label} back on automatic pricing.`
-                  }
-                >
-                  Autoprice
-                </button>
-                <button
-                  type="button"
-                  style={inkButtonStyle({
-                    color: INK,
-                    disabled: aldermanActing,
-                  })}
-                  disabled={aldermanActing}
-                  onClick={() =>
-                    act('autolimit_category', {
-                      category: activeGroup.category,
-                    })
-                  }
-                  title={
-                    aldermanActing
-                      ? aldermanBlockTitle
-                      : `Set all ${activeGroup.label} limits back to automatic.`
-                  }
-                >
-                  Autolimit
-                </button>
-                <button
-                  type="button"
-                  style={inkButtonStyle({
-                    color: SEAL_BLUE,
-                    disabled: aldermanActing,
-                  })}
-                  disabled={aldermanActing}
-                  onClick={() => {
-                    const m = promptMultiplier(
-                      `Multiply ${activeGroup.label} buy prices. Sets each to manual.`,
-                    );
-                    if (m !== null)
-                      act('multiply_category_buy', {
-                        category: activeGroup.category,
-                        multiplier: m,
-                      });
-                  }}
-                  title={
-                    aldermanActing
-                      ? aldermanBlockTitle
-                      : `Multiply ${activeGroup.label} buy prices. Sets each to manual.`
-                  }
-                >
-                  Buy ×
-                </button>
-                <button
-                  type="button"
-                  style={inkButtonStyle({
-                    color: SEAL_GREEN,
-                    disabled: aldermanActing,
-                  })}
-                  disabled={aldermanActing}
-                  onClick={() => {
-                    const m = promptMultiplier(
-                      `Multiply ${activeGroup.label} sell prices. Sets each to manual.`,
-                    );
-                    if (m !== null)
-                      act('multiply_category_sell', {
-                        category: activeGroup.category,
-                        multiplier: m,
-                      });
-                  }}
-                  title={
-                    aldermanActing
-                      ? aldermanBlockTitle
-                      : `Multiply ${activeGroup.label} sell prices. Sets each to manual.`
-                  }
-                >
-                  Sell ×
-                </button>
-              </div>
-              <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'flex-start',
-                  gap: '6px',
-                  flexWrap: 'wrap',
-                  marginBottom: '6px',
-                  fontSize: FONT_BODY,
-                  color: INK_SOFT,
-                }}
-              >
-                <span>Permissions:</span>
-                <button
-                  type="button"
-                  style={inkButtonStyle({
-                    color: SEAL_GREEN,
-                    disabled: aldermanActing,
-                  })}
-                  disabled={aldermanActing}
-                  onClick={() =>
-                    act('accept_category', { category: activeGroup.category })
-                  }
-                  title={
-                    aldermanActing
-                      ? aldermanBlockTitle
-                      : `Accept deposits for all ${activeGroup.label}.`
-                  }
-                >
-                  Open All
-                </button>
-                <button
-                  type="button"
-                  style={inkButtonStyle({
-                    color: SEAL_RED,
-                    disabled: aldermanActing,
-                  })}
-                  disabled={aldermanActing}
-                  onClick={() =>
-                    act('reject_category', { category: activeGroup.category })
-                  }
-                  title={
-                    aldermanActing
-                      ? aldermanBlockTitle
-                      : `Reject deposits for all ${activeGroup.label}.`
-                  }
-                >
-                  Close All
-                </button>
-                <button
-                  type="button"
-                  style={inkButtonStyle({
-                    color: SEAL_GREEN,
-                    disabled: aldermanActing,
-                  })}
-                  disabled={aldermanActing}
-                  onClick={() =>
-                    act('allow_withdraw_category', {
-                      category: activeGroup.category,
-                    })
-                  }
-                  title={
-                    aldermanActing
-                      ? aldermanBlockTitle
-                      : `Allow withdrawals for all ${activeGroup.label}.`
-                  }
-                >
-                  Withdrawals On
-                </button>
-                <button
-                  type="button"
-                  style={inkButtonStyle({
-                    color: SEAL_RED,
-                    disabled: aldermanActing,
-                  })}
-                  disabled={aldermanActing}
-                  onClick={() =>
-                    act('bar_withdraw_category', {
-                      category: activeGroup.category,
-                    })
-                  }
-                  title={
-                    aldermanActing
-                      ? aldermanBlockTitle
-                      : `Bar withdrawals for all ${activeGroup.label}.`
-                  }
-                >
-                  Withdrawals Off
-                </button>
-                <button
-                  type="button"
-                  style={inkButtonStyle({
-                    color: SEAL_GREEN,
-                    disabled: aldermanActing,
-                  })}
-                  disabled={aldermanActing}
-                  onClick={() =>
-                    act('allow_autoexport_category', {
-                      category: activeGroup.category,
-                    })
-                  }
-                  title={
-                    aldermanActing
-                      ? aldermanBlockTitle
-                      : `Let the daily autoexport ship ${activeGroup.label} surplus abroad.`
-                  }
-                >
-                  Autoexport On
-                </button>
-                <button
-                  type="button"
-                  style={inkButtonStyle({
-                    color: SEAL_RED,
-                    disabled: aldermanActing,
-                  })}
-                  disabled={aldermanActing}
-                  onClick={() =>
-                    act('bar_autoexport_category', {
-                      category: activeGroup.category,
-                    })
-                  }
-                  title={
-                    aldermanActing
-                      ? aldermanBlockTitle
-                      : `Stop autoexporting ${activeGroup.label} surplus.`
-                  }
-                >
-                  Autoexport Off
-                </button>
-              </div>
               {activeGroup.rows.map((row) => {
                 const good = good_catalog[row.good_id];
                 const name = good?.name ?? row.good_id;
-                const importable = !!good?.importable;
-                const eventColor =
-                  row.event_tag === 'SHORTAGE'
-                    ? SEAL_RED
-                    : row.event_tag === 'GLUT'
-                      ? SEAL_GREEN
-                      : null;
                 return (
                   <div key={row.good_id} style={cardStyle}>
                     <div style={{ marginBottom: '4px' }}>
                       <span style={{ fontWeight: 'bold' }}>{name}</span>
-                      {eventColor && (
-                        <span style={badgeStyle(eventColor)}>
-                          {row.event_tag}
-                        </span>
-                      )}
                       <span
                         style={{
-                          color: INK_FAINT,
+                          color: INK_SOFT,
                           marginLeft: '8px',
                           fontSize: FONT_BODY,
                         }}
                       >
-                        Stock: {row.stock}/{row.stock_limit}
+                        Royal stock:{' '}
+                        <span style={{ color: INK, fontWeight: 'bold' }}>
+                          {row.stock}
+                        </span>
                       </span>
                     </div>
-                    <SideBlock
-                      side="import"
-                      label="Buy"
-                      color={SEAL_BLUE}
-                      regions={row.import_regions}
-                      unavailableLabel={
-                        importable ? 'no producing region' : 'not importable'
-                      }
-                      goodId={row.good_id}
-                      expanded={expanded.has(`${row.good_id}-import`)}
-                      onToggle={() => toggleExpanded(`${row.good_id}-import`)}
-                      onTrade={onTrade}
-                    />
-                    <SideBlock
-                      side="export"
-                      label="Sell"
-                      color={SEAL_GREEN}
-                      regions={row.export_regions}
-                      unavailableLabel="no demanding region"
-                      goodId={row.good_id}
-                      expanded={expanded.has(`${row.good_id}-export`)}
-                      onToggle={() => toggleExpanded(`${row.good_id}-export`)}
-                      onTrade={onTrade}
-                    />
-                    <StockpileStrip row={row} aldermanActing={aldermanActing} />
+                    <StockpileStrip row={row} />
                   </div>
                 );
               })}
@@ -537,191 +91,79 @@ export const MarketView = (props: { data: Data; onTrade: OnTrade }) => {
   );
 };
 
-const SideBlock = (props: {
-  side: Side;
-  label: string;
-  color: string;
-  regions: MarketRegionOption[];
-  unavailableLabel: string;
-  goodId: string;
-  expanded: boolean;
-  onToggle: () => void;
-  onTrade: OnTrade;
-}) => {
+const MarketDae = (props: { data: Data }) => {
+  const { act } = useBackend<Data>();
   const {
-    side,
-    label,
-    color,
-    regions,
-    unavailableLabel,
-    goodId,
-    expanded,
-    onToggle,
-    onTrade,
-  } = props;
-
-  if (regions.length === 0) {
-    return (
-      <div style={sideLineStyle}>
-        <span style={{ color: INK_FAINT, width: '34px' }}>{label}:</span>
-        <span
-          style={{ fontStyle: 'italic', color: INK_FAINT, marginLeft: '6px' }}
-        >
-          {unavailableLabel}
-        </span>
-      </div>
-    );
-  }
-
-  const best = regions[0];
-  const others = regions.slice(1);
-
+    market_dae: dae,
+    rental_pay,
+    rental_rate,
+    market_day_base_rate,
+    market_day_floor,
+    is_steward_role,
+  } = props.data;
+  const midday = dae.rate - 100;
+  const tradeHover = `Every dae, traders will come in and replenish stock toward the target, or remove excessive stock and move it toward the market target. A minimum of ${market_day_floor}% movement will be done, but otherwise, ${market_day_base_rate}% of the gap between the target and the current stock will be adjusted. Every rented caravan increases this by ${rental_rate}%, and if it exceeds 100%, then there will be a midday trade too.`;
+  const rentBlocker = !is_steward_role
+    ? 'Only Crown officials can rent out caravans.'
+    : dae.rent_blocker;
+  const returnBlocker = !is_steward_role
+    ? 'Only Crown officials can take back caravans.'
+    : dae.returnable <= 0
+      ? dae.rented > 0
+        ? "A caravan rented today can't be taken back before dawn."
+        : 'No caravans are rented.'
+      : '';
   return (
-    <>
-      <div style={sideLineStyle}>
-        <span style={{ color: INK_FAINT, width: '34px' }}>{label}:</span>
-        <RegionRow
-          side={side}
-          color={color}
-          region={best}
-          goodId={goodId}
-          isPrimary
-          onTrade={onTrade}
-        />
-        <span
-          style={{ color: INK_FAINT, fontSize: FONT_BODY, marginLeft: '8px' }}
-        >
-          ({regions.length} region{regions.length === 1 ? '' : 's'})
+    <div>
+      <div style={sectionHeaderStyle}>Market Dae</div>
+      <div style={{ color: INK, marginBottom: '4px' }}>
+        Next market dae in <MinutesLeft seconds={dae.next_seconds} />.{' '}
+        <span title={tradeHover} style={{ cursor: 'help' }}>
+          Trade {dae.rate}%
+          {midday > 0 ? `, then ${midday}% more at midday` : ''}.
         </span>
-        {others.length > 0 && (
+        {dae.midday_rate > 0 &&
+          ` A ${dae.midday_rate}% midday trade is due today.`}
+      </div>
+      <div
+        style={{
+          display: 'flex',
+          flexWrap: 'wrap',
+          alignItems: 'baseline',
+          gap: '4px 12px',
+          color: INK_SOFT,
+        }}
+      >
+        <span>
+          {dae.rented} caravan{dae.rented === 1 ? '' : 's'} rented, paying{' '}
+          {formatMammon(dae.rented * rental_pay)}m at dawn.
+        </span>
+        <span style={{ display: 'flex', gap: '4px', marginLeft: 'auto' }}>
           <button
             type="button"
-            style={chevronStyle}
-            onClick={onToggle}
-            title={expanded ? 'Hide other regions' : 'Show other regions'}
-          >
-            {expanded ? '▲' : '▼'}
-          </button>
-        )}
-      </div>
-      {expanded &&
-        others.map((r) => (
-          <div
-            key={r.region_id}
-            style={{ ...sideLineStyle, marginLeft: '40px' }}
-          >
-            <RegionRow
-              side={side}
-              color={color}
-              region={r}
-              goodId={goodId}
-              isPrimary={false}
-              onTrade={onTrade}
-            />
-          </div>
-        ))}
-    </>
-  );
-};
-
-const RegionRow = (props: {
-  side: Side;
-  color: string;
-  region: MarketRegionOption;
-  goodId: string;
-  isPrimary: boolean;
-  onTrade: OnTrade;
-}) => {
-  const { data } = useBackend<Data>();
-  const { region_catalog } = data;
-  const { side, color, region, goodId, onTrade } = props;
-  const regionName = region_catalog[region.region_id]?.name ?? region.region_id;
-  const saturated = region.capacity_today <= 0;
-  const actionLabel = side === 'import' ? 'Import' : 'Export';
-  const capacityColor = saturated
-    ? INK_FAINT
-    : side === 'import'
-      ? SEAL_BLUE
-      : SEAL_GREEN;
-  return (
-    <span
-      style={{
-        display: 'flex',
-        alignItems: 'center',
-        gap: '4px',
-        flexWrap: 'wrap',
-      }}
-    >
-      <span>
-        {regionName} @{' '}
-        <span style={{ color: SEAL_AMBER }}>{region.unit_price}m/u</span>
-        {region.capacity_total > 0 && (
-          <span
+            disabled={!!rentBlocker}
             title={
-              side === 'import'
-                ? `${region.capacity_today} of ${region.capacity_total} units left today at this price, up to ${region.batch_capacity} per shipment. Buying beyond that increases the price.`
-                : `${region.capacity_today} of ${region.capacity_total} units of demand left today at this price, up to ${region.batch_capacity} per shipment. Selling beyond that drops the price.`
+              rentBlocker ||
+              `${rental_pay}m at each dawn and +${rental_rate}% trade. It stays out until taken back, at least until dawn.`
             }
-            style={{
-              color: capacityColor,
-              marginLeft: '4px',
-              fontSize: FONT_BODY,
-            }}
+            onClick={() => act('rent_caravan')}
+            style={compactButtonStyle({ disabled: !!rentBlocker })}
           >
-            [{region.capacity_today}/{region.capacity_total}]
-          </span>
-        )}
-      </span>
-      {!!region.is_blockaded && (
-        <span style={badgeStyle(SEAL_RED)}>BLOCKADED</span>
-      )}
-      {saturated && (
-        <span
-          style={badgeStyle(INK_FAINT)}
-          title={
-            side === 'import'
-              ? 'No supply left today. Further purchases cost more.'
-              : 'No demand left today. Further sales pay less.'
-          }
-        >
-          {side === 'import' ? 'NO SUPPLY' : 'NO DEMAND'}
+            Rent out
+          </button>
+          <button
+            type="button"
+            disabled={!!returnBlocker}
+            title={returnBlocker || undefined}
+            onClick={() => act('return_rental')}
+            style={compactButtonStyle({ disabled: !!returnBlocker })}
+          >
+            Take back
+          </button>
         </span>
-      )}
-      <button
-        type="button"
-        style={inkButtonStyle({ color })}
-        onClick={() =>
-          onTrade({
-            side,
-            regionId: region.region_id,
-            goodId,
-          })
-        }
-      >
-        {actionLabel}
-      </button>
-    </span>
+      </div>
+    </div>
   );
-};
-
-const sideLineStyle = {
-  display: 'flex',
-  flexWrap: 'wrap' as const,
-  alignItems: 'center',
-  fontSize: FONT_BODY,
-  marginBottom: '3px',
-};
-
-const chevronStyle = {
-  fontFamily: 'inherit',
-  fontSize: FONT_BODY,
-  padding: '1px 6px',
-  marginLeft: '6px',
-  border: `1px solid ${INK_FAINT}`,
-  background: BUTTON_BG,
-  color: INK_SOFT,
-  cursor: 'pointer',
-  borderRadius: '2px',
 };
 
 const stripStyle: React.CSSProperties = {
@@ -747,173 +189,454 @@ const stripValueStyle: React.CSSProperties = {
   fontWeight: 'bold',
 };
 
-const stripValueButtonStyle: React.CSSProperties = {
-  ...stripValueStyle,
-  background: 'transparent',
-  border: 'none',
-  padding: '0 2px',
-  cursor: 'pointer',
-  textDecoration: 'underline dotted',
-  fontFamily: 'inherit',
-  fontSize: FONT_BODY,
+type TradeMode = 'buy' | 'sell';
+
+const TRADE_PRESETS = [1, 5, 10, 25];
+
+const segmentAt = (segments: MarketSegment[], stock: number) => {
+  let found = segments[0];
+  for (const seg of segments) {
+    if (seg.from <= stock) {
+      found = seg;
+    }
+  }
+  return found;
 };
 
-const flagPillStyle = (active: boolean): React.CSSProperties => ({
+const quoteTrade = (row: MarketRow, mode: TradeMode, units: number) => {
+  const segments = row.segments || [];
+  const dir = mode === 'buy' ? -1 : 1;
+  let total = 0;
+  let first = 0;
+  let last = 0;
+  if (!segments.length) {
+    return { total, first, last, label: row.market_label };
+  }
+  for (let i = 1; i <= units; i++) {
+    const seg = segmentAt(segments, row.market_stock + dir * i);
+    last = mode === 'buy' ? seg.price : seg.bid;
+    if (i === 1) {
+      first = last;
+    }
+    total += last;
+  }
+  return {
+    total: Math.round(total * 100) / 100,
+    first,
+    last,
+    label: segmentAt(segments, row.market_stock + dir * units).label,
+  };
+};
+
+const tradePanelStyle: React.CSSProperties = {
+  display: 'flex',
+  flexWrap: 'wrap',
+  alignItems: 'center',
+  gap: '6px 10px',
+  marginTop: '6px',
+  padding: '6px 8px',
+  border: `1px dashed ${INK_FAINT}`,
   fontSize: FONT_BODY,
-  padding: '0 4px',
-  border: `1px solid ${active ? SEAL_GREEN : INK_FAINT}`,
-  color: active ? SEAL_GREEN : INK_FAINT,
-  borderRadius: '2px',
-  cursor: 'pointer',
-  background: 'transparent',
-  fontFamily: 'inherit',
-});
+  color: INK_SOFT,
+};
 
-const StockpileStrip = (props: { row: MarketRow; aldermanActing: boolean }) => {
+const TradePanel = (props: {
+  row: MarketRow;
+  mode: TradeMode;
+  onClose: () => void;
+}) => {
   const { act, data } = useBackend<Data>();
-  const { row, aldermanActing } = props;
-  const goodId = row.good_id;
-  const goodName = data.good_catalog[goodId]?.name ?? goodId;
-  const isAuto = !!row.automatic_price;
-  const limitAuto = !!row.automatic_limit;
-  const accepting = !!row.accepting;
-  const withdrawDisabled = !!row.withdraw_disabled;
-  const autoexportDisabled = !!row.autoexport_disabled;
-  const margin = row.margin_per_unit;
-  const potential = row.arbitrage_potential;
-  const blockTitle =
-    "As Alderman, you can't change this.";
-  const stripStyleEffective: React.CSSProperties = aldermanActing
-    ? { ...stripStyle, opacity: 0.55, textDecoration: 'line-through' }
-    : stripStyle;
-  const valueBtnStyle: React.CSSProperties = aldermanActing
-    ? { ...stripValueButtonStyle, cursor: 'not-allowed' }
-    : stripValueButtonStyle;
+  const { row, mode, onClose } = props;
+  const [text, setText] = useState('1');
+  const buying = mode === 'buy';
+  const color = buying ? SEAL_BLUE : SEAL_GREEN;
 
-  const editBuy = () => {
-    if (aldermanActing) return;
-    const n = promptNumber(`Set buy price for ${goodName}`, row.buy_price);
-    if (n !== null) act('set_buy_price', { good_id: goodId, price: n });
-  };
-  const editSell = () => {
-    if (aldermanActing) return;
-    const n = promptNumber(`Set sell price for ${goodName}`, row.sell_price);
-    if (n !== null) act('set_sell_price', { good_id: goodId, price: n });
-  };
-  const editLimit = () => {
-    if (aldermanActing) return;
-    const n = promptNumber(
-      `Set stockpile limit for ${goodName}`,
-      row.stock_limit,
-    );
-    if (n !== null) act('set_stockpile_limit', { good_id: goodId, limit: n });
+  const stockMax = Math.min(
+    buying ? row.market_left : row.stock,
+    data.trade_max_bulk_units,
+  );
+  let max = stockMax;
+  if (buying) {
+    while (max > 0 && quoteTrade(row, mode, max).total > data.treasury) {
+      max--;
+    }
+  }
+  const wanted = Math.max(0, parseInt(text, 10) || 0);
+  const units = Math.min(wanted, stockMax);
+  const quote = quoteTrade(row, mode, units);
+  const tooDear = buying && quote.total > data.treasury;
+  const blocked = units <= 0 || tooDear;
+
+  const confirm = () => {
+    if (blocked) return;
+    act(buying ? 'buy_from_market' : 'sell_to_market', {
+      good_id: row.good_id,
+      quantity: units,
+    });
+    onClose();
   };
 
   return (
-    <div
-      style={stripStyleEffective}
-      title={aldermanActing ? blockTitle : undefined}
-    >
+    <div style={tradePanelStyle}>
+      <span style={{ color, fontWeight: 'bold' }}>
+        {buying ? 'Buy from Market' : 'Sell to Market'}
+      </span>
       <span style={stripCellStyle}>
-        Buy:{' '}
         <button
           type="button"
-          style={valueBtnStyle}
-          disabled={aldermanActing}
-          onClick={editBuy}
+          style={compactButtonStyle({ disabled: units <= 1 })}
+          disabled={units <= 1}
+          onClick={() => setText(String(units - 1))}
         >
-          {row.buy_price}m
+          -
         </button>
+        <input
+          type="number"
+          autoFocus
+          min={1}
+          max={stockMax}
+          step={1}
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+          onFocus={(e) => e.currentTarget.select()}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter') {
+              confirm();
+            } else if (e.key === 'Escape') {
+              onClose();
+            }
+          }}
+          style={{ ...inkInputStyle, width: 56, textAlign: 'right' }}
+        />
         <button
           type="button"
-          style={flagPillStyle(isAuto)}
-          disabled={aldermanActing}
-          onClick={() => act('toggle_auto_price', { good_id: goodId })}
+          style={compactButtonStyle({ disabled: units >= stockMax })}
+          disabled={units >= stockMax}
+          onClick={() => setText(String(units + 1))}
+        >
+          +
+        </button>
+      </span>
+      <span style={stripCellStyle}>
+        {TRADE_PRESETS.filter((n) => n < max).map((n) => (
+          <button
+            key={n}
+            type="button"
+            style={compactButtonStyle()}
+            onClick={() => setText(String(n))}
+          >
+            {n}
+          </button>
+        ))}
+        <button
+          type="button"
+          style={compactButtonStyle({ disabled: max <= 0 })}
+          disabled={max <= 0}
+          onClick={() => setText(String(max))}
           title={
-            aldermanActing
-              ? blockTitle
-              : isAuto
-                ? 'Automatic: follows the going rate.'
-                : undefined
+            buying
+              ? 'The most the market has left and the Treasury can pay for.'
+              : 'All the royal stock.'
           }
         >
-          {isAuto ? 'Auto' : 'Manual'}
+          Max {max}
         </button>
       </span>
       <span style={stripCellStyle}>
-        Sell:{' '}
-        <button
-          type="button"
-          style={valueBtnStyle}
-          disabled={aldermanActing}
-          onClick={editSell}
-        >
-          {row.sell_price}m
-        </button>
+        {buying ? 'Cost:' : 'Revenue:'}{' '}
+        <span style={{ ...stripValueStyle, color: tooDear ? SEAL_RED : INK }}>
+          {formatMammon(quote.total)}m
+        </span>
       </span>
       <span style={stripCellStyle}>
-        Limit:{' '}
+        Each:{' '}
+        <span style={stripValueStyle}>
+          {formatMammon(quote.first)}m
+          {quote.last !== quote.first && ` to ${formatMammon(quote.last)}m`}
+        </span>
+      </span>
+      <span style={stripCellStyle}>
+        Average:{' '}
+        <span style={stripValueStyle}>
+          {formatMammon(
+            units > 0 ? Math.round((quote.total / units) * 100) / 100 : 0,
+          )}
+          m
+        </span>
+      </span>
+      <div style={{ flex: '1 0 100%', height: 0 }} />
+      <span style={stripCellStyle}>
+        Market after: <MarketBand label={quote.label} />
+      </span>
+      <span style={stripCellStyle}>
+        Treasury after:{' '}
+        <span style={{ ...stripValueStyle, color: tooDear ? SEAL_RED : INK }}>
+          {formatMammon(
+            buying ? data.treasury - quote.total : data.treasury + quote.total,
+          )}
+          m
+        </span>
+      </span>
+      <span style={{ display: 'flex', gap: '4px', marginLeft: 'auto' }}>
         <button
           type="button"
-          style={valueBtnStyle}
-          disabled={aldermanActing}
-          onClick={editLimit}
+          style={inkButtonStyle({ color, disabled: blocked })}
+          disabled={blocked}
+          onClick={confirm}
+          title={tooDear ? "The Treasury can't afford this." : undefined}
         >
-          {row.stock_limit}
+          {buying ? 'Buy' : 'Sell'} {units}
         </button>
-        <button
-          type="button"
-          style={flagPillStyle(limitAuto)}
-          disabled={aldermanActing}
-          onClick={() => act('toggle_auto_limit', { good_id: goodId })}
-          title={
-            aldermanActing
-              ? blockTitle
-              : limitAuto
-                ? `Automatic: ${data.auto_limit_days} days of demand, more when the town is livelier.`
-                : undefined
-          }
-        >
-          {limitAuto ? 'Auto' : 'Manual'}
+        <button type="button" style={inkButtonStyle()} onClick={onClose}>
+          Cancel
         </button>
       </span>
-      {margin > 0 && (
-        <span style={{ ...stripCellStyle, color: SEAL_AMBER }}>
-          +{margin}m/u → {potential}m
+    </div>
+  );
+};
+
+const RoyalBuyPanel = (props: { row: MarketRow; onClose: () => void }) => {
+  const { act, data } = useBackend<Data>();
+  const { row, onClose } = props;
+  const active = row.royal_buy_units > 0;
+  const toStep = (n: number) => Math.round(n * 10) / 10;
+  const [priceText, setPriceText] = useState(
+    String(
+      active
+        ? row.royal_buy_price
+        : toStep(row.market_sell + data.royal_buy_default_premium),
+    ),
+  );
+  const [text, setText] = useState(String(row.royal_buy_units || 10));
+  const units = Math.min(
+    Math.max(0, parseInt(text, 10) || 0),
+    data.royal_buy_max_units,
+  );
+  const price = Math.min(
+    Math.max(row.market_sell, toStep(parseFloat(priceText) || 0)),
+    toStep(row.market_sell * data.royal_buy_max_price_mult),
+  );
+  const premium = toStep(price - row.market_sell);
+  const outbid = active && row.royal_buy_price < row.market_sell;
+  const cost = Math.round(price * units * 100) / 100;
+  const pctPrice = (pct: number) => toStep(row.market_sell * (1 + pct / 100));
+  const onKey = (e: React.KeyboardEvent) => {
+    if (e.key === 'Enter' && units > 0) {
+      send(units);
+    } else if (e.key === 'Escape') {
+      onClose();
+    }
+  };
+  const tooDear = cost > data.treasury;
+
+  const send = (amount: number) => {
+    act('set_royal_buy', {
+      good_id: row.good_id,
+      units: amount,
+      price,
+    });
+    onClose();
+  };
+
+  return (
+    <div style={tradePanelStyle}>
+      <span style={{ color: SEAL_AMBER, fontWeight: 'bold' }}>Royal Buy</span>
+      <span style={stripCellStyle}>
+        Price:
+        <input
+          type="number"
+          autoFocus
+          min={row.market_sell}
+          step={0.1}
+          value={priceText}
+          onChange={(e) => setPriceText(e.target.value)}
+          onBlur={() => setPriceText(String(price))}
+          onFocus={(e) => e.currentTarget.select()}
+          onKeyDown={onKey}
+          style={{ ...inkInputStyle, width: 64, textAlign: 'right' }}
+          title={`What the Crown pays for each. It can't go below the market's ${formatMammon(row.market_sell)}m.`}
+        />
+        m
+      </span>
+      <span style={stripCellStyle}>
+        {[0, ...data.royal_buy_percents].map((pct) => (
+          <button
+            key={pct}
+            type="button"
+            style={{
+              ...compactButtonStyle({
+                color: pctPrice(pct) === price ? SEAL_AMBER : INK,
+              }),
+              opacity: pctPrice(pct) === price ? 1 : 0.7,
+            }}
+            onClick={() => setPriceText(String(pctPrice(pct)))}
+            title={
+              pct
+                ? `Pay ${pct}% over what the market pays.`
+                : 'Pay what the market pays.'
+            }
+          >
+            {pct ? `+${pct}%` : 'Market'}
+          </button>
+        ))}
+      </span>
+      <span style={stripCellStyle}>
+        Units:
+        <input
+          type="number"
+          min={1}
+          max={data.royal_buy_max_units}
+          step={1}
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+          onFocus={(e) => e.currentTarget.select()}
+          onKeyDown={onKey}
+          style={{ ...inkInputStyle, width: 56, textAlign: 'right' }}
+        />
+      </span>
+      <span style={stripCellStyle}>
+        Over market:{' '}
+        <span style={stripValueStyle}>+{formatMammon(premium)}m</span>
+      </span>
+      <div style={{ flex: '1 0 100%', height: 0 }} />
+      <span
+        style={stripCellStyle}
+        title="The price is fixed. If the market comes to pay more, sales go to the market until it drops again. Goods bought go straight into the royal stockpile and are paid for by the Treasury as they come in."
+      >
+        Cost at this price:{' '}
+        <span style={{ ...stripValueStyle, color: tooDear ? SEAL_RED : INK }}>
+          {formatMammon(cost)}m
+        </span>
+      </span>
+      {active && (
+        <span style={stripCellStyle}>
+          Buying now:{' '}
+          <span style={stripValueStyle}>
+            {row.royal_buy_units} at {formatMammon(row.royal_buy_price)}m
+            {outbid && ' (the market pays more)'}
+          </span>
         </span>
       )}
-      <span style={{ flex: 1 }} />
-      <button
-        type="button"
-        style={flagPillStyle(accepting)}
-        disabled={aldermanActing}
-        onClick={() => act('toggle_stockpile_accept', { good_id: goodId })}
-        title={aldermanActing ? blockTitle : 'Let people deposit this good.'}
-      >
-        {accepting ? 'Accept' : 'Reject'}
-      </button>
-      <button
-        type="button"
-        style={flagPillStyle(!withdrawDisabled)}
-        disabled={aldermanActing}
-        onClick={() => act('toggle_withdraw_disabled', { good_id: goodId })}
-        title={aldermanActing ? blockTitle : 'Let people withdraw this good.'}
-      >
-        {withdrawDisabled ? 'No-W' : 'W-OK'}
-      </button>
-      <button
-        type="button"
-        style={flagPillStyle(!autoexportDisabled)}
-        disabled={aldermanActing}
-        onClick={() => act('toggle_autoexport_disabled', { good_id: goodId })}
-        title={
-          aldermanActing
-            ? blockTitle
-            : 'Toggle Autoexport. When off, surplus stays in the stockpile.'
-        }
-      >
-        {autoexportDisabled ? 'No-X' : 'X-OK'}
-      </button>
+      <span style={{ display: 'flex', gap: '4px', marginLeft: 'auto' }}>
+        <button
+          type="button"
+          style={inkButtonStyle({ color: SEAL_AMBER, disabled: units <= 0 })}
+          disabled={units <= 0}
+          onClick={() => send(units)}
+        >
+          Buy {units}
+        </button>
+        {active && (
+          <button
+            type="button"
+            style={inkButtonStyle({ color: SEAL_RED })}
+            onClick={() => send(0)}
+          >
+            Stop Buying
+          </button>
+        )}
+        <button type="button" style={inkButtonStyle()} onClick={onClose}>
+          Cancel
+        </button>
+      </span>
     </div>
+  );
+};
+
+const StockpileStrip = (props: { row: MarketRow }) => {
+  const { row } = props;
+  const [mode, setMode] = useState<TradeMode | 'royal' | null>(null);
+  const cannotSell = !!row.never_supplied || row.stock <= 0;
+  const cannotBuy = !!row.never_supplied || !!row.sold_out;
+  const cannotRoyalBuy = !!row.never_bought;
+  const openMode =
+    (mode === 'buy' && cannotBuy) ||
+    (mode === 'sell' && cannotSell) ||
+    (mode === 'royal' && cannotRoyalBuy)
+      ? null
+      : mode;
+
+  const sellToMarket = () => setMode(openMode === 'sell' ? null : 'sell');
+  const buyFromMarket = () => setMode(openMode === 'buy' ? null : 'buy');
+
+  return (
+    <>
+      <div style={stripStyle}>
+        <span style={stripCellStyle}>
+          Market: <MarketBand label={row.market_label} />
+          <span style={stripValueStyle}>
+            {row.market_stock}/{row.market_target}
+          </span>
+        </span>
+        <span style={stripCellStyle}>
+          Buy:{' '}
+          <span style={stripValueStyle}>{formatMammon(row.market_buy)}m</span>
+        </span>
+        <span style={stripCellStyle}>
+          Sell:{' '}
+          <span style={stripValueStyle}>{formatMammon(row.market_sell)}m</span>
+        </span>
+        <DawnForecast row={row} />
+        <button
+          type="button"
+          style={inkButtonStyle({ color: SEAL_GREEN, disabled: cannotSell })}
+          disabled={cannotSell}
+          onClick={sellToMarket}
+          title={
+            row.never_supplied
+              ? 'The market is closed.'
+              : `Sell royal stock to the market. The first sells for ${formatMammon(row.market_sell)}m.`
+          }
+        >
+          Sell to Market
+        </button>
+        <button
+          type="button"
+          style={inkButtonStyle({ color: SEAL_BLUE, disabled: cannotBuy })}
+          disabled={cannotBuy}
+          onClick={buyFromMarket}
+          title={
+            row.never_supplied
+              ? 'The market is closed.'
+              : row.sold_out
+                ? 'The market is out of stock.'
+                : `Buy from the market into royal stock, paid by the Treasury. The first costs ${formatMammon(row.market_buy)}m.`
+          }
+        >
+          Buy from Market
+        </button>
+        <button
+          type="button"
+          style={inkButtonStyle({
+            color: SEAL_AMBER,
+            disabled: cannotRoyalBuy,
+          })}
+          disabled={cannotRoyalBuy}
+          onClick={() => setMode(openMode === 'royal' ? null : 'royal')}
+          title={
+            cannotRoyalBuy
+              ? 'The stockpile does not take this.'
+              : row.royal_buy_units > 0
+                ? row.royal_buy_price < row.market_sell
+                  ? `The royal stockpile wants ${row.royal_buy_units} more at ${formatMammon(row.royal_buy_price)}m, but the market pays more. Sales go to the market.`
+                  : `The royal stockpile is buying ${row.royal_buy_units} more at ${formatMammon(row.royal_buy_price)}m.`
+                : 'Outbid the market for goods sold at the stockpile. They go straight into the royal stockpile.'
+          }
+        >
+          Royal Buy{row.royal_buy_units > 0 && ` (${row.royal_buy_units})`}
+        </button>
+      </div>
+      {openMode === 'royal' && (
+        <RoyalBuyPanel row={row} onClose={() => setMode(null)} />
+      )}
+      {openMode && openMode !== 'royal' && (
+        <TradePanel
+          key={openMode}
+          row={row}
+          mode={openMode}
+          onClose={() => setMode(null)}
+        />
+      )}
+    </>
   );
 };

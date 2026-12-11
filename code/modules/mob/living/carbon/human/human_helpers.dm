@@ -22,7 +22,16 @@
 			missing_organs += initial(organ_type.name)
 	return missing_organs
 
+/mob/living/carbon/human/proc/get_livestock_brand()
+	if(!livestock_brand)
+		livestock_brand = new(real_name)
+	livestock_brand.max_herds = HAS_TRAIT(src, TRAIT_HERDSMAN) ? LIVESTOCK_BRAND_MAX_HERDS_HERDSMAN : LIVESTOCK_BRAND_MAX_HERDS
+	return livestock_brand
+
 /mob/living/carbon/human/proc/change_name(new_name)
+	new_name = reject_bad_name(new_name, max_length = MAX_NAME_LEN)
+	if(!new_name)
+		return FALSE
 	for(var/mob/living/carbon/human/H in GLOB.player_list)
 		var/datum/mind/M = H.mind
 		if(M && (real_name in M.known_people))
@@ -30,6 +39,7 @@
 			M.known_people.Remove(real_name)
 	real_name = new_name
 	SStreasury?.rename_account(src, new_name)
+	return TRUE
 
 /mob/living/carbon/human/restrained(ignore_grab = TRUE)
 	. = ((wear_armor && wear_armor.breakouttime) || ..())

@@ -53,42 +53,42 @@ GLOBAL_LIST_INIT(cmode_tracks_by_type, build_cmode_tracks())
 
 /datum/combat_music/acolyte
 	name = "Acolyte"
-	desc = ""
+	desc = "Hallowed Ten! Light unbroken, standing stalwart against the darkness, they will not divide us!"
 	shortname = "Acolyte"
 	credits = "T-87 SULFURHEAD - Hellions (https://www.youtube.com/@T87-Sulfurhead)"
 	musicpath = list('sound/music/cmode/church/combat_acolyte.ogg')
 
 /datum/combat_music/adjudicator
 	name = "Adjudicator"
-	desc = ""
+	desc = "PSYDON LYVES, PSYDON ENDURES! STAND FOR HIM! ENDURE FOR HIM! FIGHT FOR HIM! DIE FOR HIM!"
 	shortname = "Adjudicator"
 	credits = "Chivalry 2 OST: Duty and Honor II (with Ryan Patrick Buckley)"
 	musicpath = list('sound/music/templarofpsydonia.ogg')
 
 /datum/combat_music/adventurer_default
 	name = "Adventurer Default (Warriors)"
-	desc = ""
+	desc = "Ready to fight for a sylver of coin and fame? You'll die a good cause, but will yours be forgotten or remembered?"
 	shortname = "Adv. Default"
 	credits = "T-87 SULFURHEAD - Men at War (https://www.youtube.com/@T87-Sulfurhead)"
 	musicpath = list('sound/music/cmode/adventurer/combat_outlander2.ogg')
 
 /datum/combat_music/adventurer_2
 	name = "Adventurer 2 (Assassin)"
-	desc = ""
+	desc = "Silent killer, shadow in the night. Your blade speaks louder than words."
 	shortname = "Adv. 2"
 	credits = "T-87 SULFURHEAD - Ninth Circle (https://www.youtube.com/@T87-Sulfurhead)"
 	musicpath = list('sound/music/cmode/adventurer/combat_outlander.ogg')
 
 /datum/combat_music/adventurer_3
 	name = "Adventurer 3 (Rogue/Mage Classes)"
-	desc = ""
+	desc = "Arcana, steel and might, or blade in the night; its tyme to make your talents shine."
 	shortname = "Adv. 3"
 	credits = "T-87 SULFURHEAD - MORTEM OBIRE (https://www.youtube.com/@T87-Sulfurhead)"
 	musicpath = list('sound/music/cmode/adventurer/combat_outlander3.ogg')
 
 /datum/combat_music/adventurer_4
 	name = "Adventurer 4"
-	desc = ""
+	desc = "A crack of spine, into the rasped breath of a brigand choked out into silence is but another swan-song to the absolute status quo of Psydonia, isn't it?"
 	shortname = "Adv. 4"
 	credits = "T-87 SULFURHEAD - Snicker Snacker (https://www.youtube.com/@T87-Sulfurhead)"
 	musicpath = list('sound/music/cmode/adventurer/combat_outlander4.ogg')
@@ -109,28 +109,28 @@ GLOBAL_LIST_INIT(cmode_tracks_by_type, build_cmode_tracks())
 
 /datum/combat_music/astrata
 	name = "Astratan Light"
-	desc = ""
+	desc = "Order, Tyrany, Absolution. Make them kneel to her light, drag them into redemption or burn them in the fires of her wrath."
 	shortname = "Astrata"
 	credits = "T-87 SULFURHEAD - Heliotrix (https://www.youtube.com/@T87-Sulfurhead)"
 	musicpath = list('sound/music/cmode/church/combat_astrata.ogg')
 
 /datum/combat_music/bandit_default
 	name = "Bandit Default"
-	desc = ""
+	desc = "Criminals, brigands, and outlaws of all walks of lyfe. Psydonia is a cruel place, and you are a reminder of that fact."
 	shortname = "Bandit Def."
 	credits = "T-87 SULFURHEAD - Deadly Shadows (https://www.youtube.com/@T87-Sulfurhead)"
 	musicpath = list('sound/music/cmode/antag/combat_deadlyshadows.ogg')
 
 /datum/combat_music/bandit_soldier
 	name = "Bandit Soldier (Deserter/Outlaw)"
-	desc = ""
+	desc = "Drop the fucking mammons! Pay the toll! Hands behind your head!"
 	shortname = "Bandit Sold."
 	credits = "T-87 SULFURHEAD - The Wall (https://www.youtube.com/@T87-Sulfurhead)"
 	musicpath = list('sound/music/cmode/antag/combat_thewall.ogg')
 
 /datum/combat_music/bandit_rogue
 	name = "Bandit Rogue (Sellsword/Cutpurse)"
-	desc = ""
+	desc = "Fate and robbery is a intertwined marrage in this lyfe, with a dagger in the nite its tyme to claim your share or die trying."
 	shortname = "Bandit Rogue"
 	credits = "T-87 SULFURHEAD - Cutpurse (https://www.youtube.com/@T87-Sulfurhead)"
 	musicpath = list('sound/music/cmode/antag/combat_cutpurse.ogg')
@@ -144,39 +144,39 @@ GLOBAL_LIST_INIT(cmode_tracks_by_type, build_cmode_tracks())
 
 /datum/combat_music/barbarian
 	name = "Barbarian"
-	desc = ""
+	desc = "PAIN MAKES ME ANGRY AND ANGER MAKES ME STRONGER!"
 	shortname = "Barbarian"
 	musicpath = list('sound/music/combat_gronn.ogg')
 
 /datum/combat_music/blackoak
 	name = "Black Oak's Guardian"
-	desc = ""
+	desc = "Azuria's forests are a pride of your people, remind them of the pride of your traditional homelands. O' Pariah or loyalist, mercenary or aspirant."
 	shortname = "Black Oak"
 	musicpath = list('sound/music/combat_blackoak.ogg')
 
 /datum/combat_music/beggar
 	name = "Beggar"
-	desc = ""
+	desc = "TROG!"
 	shortname = "Beggar"
 	credits = "Pathologic (Classic) - Most Combat Theme"
 	musicpath = list('sound/music/combat_bum.ogg')
 
 /datum/combat_music/conddottiero
 	name = "Condottiero Guildsman"
-	desc = ""
+	desc = "Etrusia may be short in wars and coin, but out here. There's plenty of purpose and trouble to be had, just try not to lose your head now."
 	shortname = "Condottiero"
 	musicpath = list('sound/music/combat_condottiero.ogg')
 
 /datum/combat_music/cultic
 	name = "Cultic Witchcraft"
-	desc = ""
+	desc = "LOOK UPON MYNE WORKS THEE MIGHTY, AND DESPAIR!"
 	shortname = "Cultic"
 	credits = "Igor Kornelyuk - Воланд (\"Voland\")"
 	musicpath = list('sound/music/combat_cult.ogg')
 
 /datum/combat_music/combat
 	name = "Combat Classic (Adventurer)"
-	desc = ""
+	desc = "Taking a stroll are we now? Prepare thyself traveller, for the world is a cruel place and you either come out rich and famous or stay forgotten from the pages of history."
 	shortname = "Combat Classic"
 	musicpath = list('sound/music/combat.ogg')
 
@@ -189,42 +189,42 @@ GLOBAL_LIST_INIT(cmode_tracks_by_type, build_cmode_tracks())
 */
 
 /datum/combat_music/darkstar
-	name = "Dark Star (Verewolf/Barbarian/Berserker)"
-	desc = ""
+	name = "Dark Star (Barbarian/Berserker)"
+	desc = "Might makes right, the world is a cruel place and you're a reminder of why the weak know their place."
 	shortname = "Dark Star"
 	credits = " T-87 SULFURHEAD - Archetype of the Dark Star (https://www.youtube.com/@T87-Sulfurhead)"
 	musicpath = list('sound/music/cmode/antag/combat_darkstar.ogg')
 
 /datum/combat_music/deadite
 	name = "Deadite"
-	desc = ""
+	desc = "RAGE AGAINST THE LYVING!"
 	shortname = "Deadite"
 	musicpath = list('sound/music/combat_weird.ogg')
 
 /datum/combat_music/dendor
 	name = "Dendorite Clergy (Warden)"
-	desc = ""
+	desc = "The call of the wylds is a madness they say, but instinct and survival is to you but a close friend, you know the wylds, and they know you."
 	shortname = "Dendor"
 	credits = "T87-Sulfurhead - Metamorphosis (https://www.youtube.com/@T87-Sulfurhead)"
 	musicpath = list('sound/music/cmode/garrison/combat_warden.ogg')
 
 /datum/combat_music/desertrider
 	name = "Desert Rider Mercenary"
-	desc = ""
+	desc = "You ain't down, and to be fighting you now, they're sure as hell out of luck."
 	shortname = "Desert Rider"
 	credits = "Two Fingers - You Ain't Down"
 	musicpath = list('sound/music/combat_desertrider.ogg')
 
 /datum/combat_music/dungeoneer
 	name = "Dungeoneer"
-	desc = ""
+	desc = "Every cell has its shackles, its chains and those who have yet to be bound and broken."
 	shortname = "Dungeoneer"
 	credits = "T87-Sulfurhead - RATEATER (https://www.youtube.com/@T87-Sulfurhead)"
 	musicpath = list('sound/music/combat_dungeoneer.ogg')
 
 /datum/combat_music/dwarf
 	name = "Dwarven Grudgebearer"
-	desc = ""
+	desc = "A hammer always finds its mark, just as any dwarf finds his vengeance. The only question is whether your steel will fall first, or your enemy."
 	shortname = "Dwarf"
 	musicpath = list('sound/music/combat_dwarf.ogg')
 
@@ -237,34 +237,34 @@ GLOBAL_LIST_INIT(cmode_tracks_by_type, build_cmode_tracks())
 
 /datum/combat_music/forlorn
 	name = "Forlorn Hope Mercenary"
-	desc = ""
+	desc = "your shackles are broken, and your chains are shattered. But the cost of that freedom is oft paid in blood."
 	shortname = "Forlorn Hope"
 	musicpath = list('sound/music/combat_blackstar.ogg')
 
 /datum/combat_music/grenzelhoft
 	name = "Grenzelhoft Mercenary"
-	desc = ""
+	desc = "Forwards, in the name of Grenzelhoft's fynest, and for the glory of the company, we march!"
 	shortname = "Grenzelhoft"
 	credits = "Helbrede - Sons of Tyr"
 	musicpath = list('sound/music/combat_grenzelhoft.ogg')
 
 /datum/combat_music/heretic_zizo
 	name = "Heretic - Zizo (Lich)"
-	desc = ""
+	desc = "The truth is that fate was never set in stone, Progress commands sacrifice. Make your choices, and carve your future. There is no going back."
 	shortname = "Zizo"
 	credits = "T87-Sulfurhead - DEMESNE (https://www.youtube.com/@T87-Sulfurhead)"
 	musicpath = list('sound/music/combat_heretic.ogg')
 
 /datum/combat_music/heretic_matthios
 	name = "Heretic - Matthios"
-	desc = ""
+	desc = "Are you ready to make a deal with the lord? Because I am."
 	shortname = "Matthios"
 	credits = "T87-Sulfurhead - Amontillado (https://www.youtube.com/@T87-Sulfurhead)"
 	musicpath = list('sound/music/combat_matthios.ogg')
 
 /datum/combat_music/heretic_graggar
 	name = "Heretic - Graggar"
-	desc = ""
+	desc = "Violence is the only language that the world truely understands, and you are fluent in it."
 	shortname = "Graggar"
 	credits = "T87-Sulfurhead - Black Powder (https://www.youtube.com/@T87-Sulfurhead)"
 	musicpath = list('sound/music/combat_graggar.ogg')
@@ -285,14 +285,14 @@ GLOBAL_LIST_INIT(cmode_tracks_by_type, build_cmode_tracks())
 
 /datum/combat_music/heretic_baotha
 	name = "Heretic - Baotha"
-	desc = ""
+	desc = "THOU ARE EVERYTHING, RELEASE THY LOVE UNTO ME!"
 	shortname = "Baotha"
 	credits = "T87-Sulfurhead - Love Within You (Rough Mix) (https://www.youtube.com/@T87-Sulfurhead)"
 	musicpath = list('sound/music/combat_baotha.ogg')
 
 /datum/combat_music/iconoclast
 	name = "Iconoclast"
-	desc = ""
+	desc = "THE FREE GOD REBUKES, YOUR FINAL TRANSACTION!"
 	shortname = "Iconoclast"
 	credits = "Valley of Judgement- Lateralis"
 	musicpath = list('sound/music/Iconoclast.ogg')
@@ -306,7 +306,7 @@ GLOBAL_LIST_INIT(cmode_tracks_by_type, build_cmode_tracks())
 
 /datum/combat_music/inquis_ordinator
 	name = "Inquisitor ('Ordinator' Mix)"
-	desc = ""
+	desc = "One last stand before the end of the world. Withstand the onslaught, endure for HIM."
 	shortname = "Inq. Ordinator"
 	musicpath = list('sound/music/combat_inqordinator.ogg')
 
@@ -319,14 +319,14 @@ GLOBAL_LIST_INIT(cmode_tracks_by_type, build_cmode_tracks())
 
 /datum/combat_music/jester
 	name = "Jester"
-	desc = ""
+	desc = "Every good fool knows that a smile cuts deeper than any dagger, a silvered tongue is the deadliest weapon of all."
 	shortname = "Jester"
 	credits = "Alias Conrad Coldwood - Pepper Steak (OFF OST)"
 	musicpath = list('sound/music/combat_jester.ogg')
 
 /datum/combat_music/kazengite
 	name = "Kazengite"
-	desc = ""
+	desc = "A blade and by honor, fight for your glory. Aisata and her children watch over you."
 	shortname = "Kazengite"
 	musicpath = list('sound/music/combat_kazengite.ogg')
 
@@ -350,14 +350,14 @@ GLOBAL_LIST_INIT(cmode_tracks_by_type, build_cmode_tracks())
 
 /datum/combat_music/knight
 	name = "Knight (Noble)"
-	desc = ""
+	desc = "What are you O' knight of chivalry? A noble of the realms, a disgraced brigand in steel, a protector of Astrata's blessed monarchy, or just another errant with a sword and a dream?"
 	shortname = "Knight"
 	credits = "T87-Sulfurhead - Durandal (https://www.youtube.com/@T87-Sulfurhead)"
 	musicpath = list('sound/music/combat_knight.ogg')
 
 /datum/combat_music/man_at_arms
-	name = "Man at Arms (Sergeant)"
-	desc = ""
+	name = "Man at Arms"
+	desc = "Crossbow in the window, warhammer at the gate. Every day is a fight for Azuria's glory!"
 	shortname = ""
 	credits = "T87-Sulfurhead - Ready or Not (https://www.youtube.com/@T87-Sulfurhead)"
 	musicpath = list('sound/music/combat_ManAtArms.ogg')
@@ -366,10 +366,17 @@ GLOBAL_LIST_INIT(cmode_tracks_by_type, build_cmode_tracks())
 // Maniac code has this track uncommented so this is free. And tbh it should remain here. Banger.
 /datum/combat_music/maniac
 	name = "Maniac"
-	desc = ""
+	desc = "SEE THE TRUTH BEYOND THE STARS, WILL IT BREAK YOU OR MAKE YOU?"
 	shortname = "Maniac"
 	credits = "Thomas Bangalter - Stress"
 	musicpath = list('sound/music/combat_maniac2.ogg')
+
+/datum/combat_music/masked_lunatic
+	name = "Masked Lunatic"
+	desc = "FREE, FREE, FREE MY MYND."
+	shortname = "Lunatic"
+	credits = "Thomas Bangalter - Stress"
+	musicpath = list('sound/music/combat_maniac.ogg')
 
 /* Unused
 /datum/combat_music/maniac_old
@@ -381,7 +388,7 @@ GLOBAL_LIST_INIT(cmode_tracks_by_type, build_cmode_tracks())
 
 /datum/combat_music/martyr
 	name = "Martyr"
-	desc = ""
+	desc = "THE TEN, UNDIVIDED. RESPLENDANT EVERMORE!"
 	shortname = "Martyr"
 	musicpath = list('sound/music/combat_martyrsafe.ogg')
 
@@ -389,137 +396,137 @@ GLOBAL_LIST_INIT(cmode_tracks_by_type, build_cmode_tracks())
 
 /datum/combat_music/magician
 	name = "Magicians, Court"
-	desc = ""
+	desc = "You call that magic apprentice? Here's how a true Wyzard gets it done!"
 	shortname = "Magicians"
 	credits = "T-87 SULFURHEAD - MANASURGE (https://www.youtube.com/@T87-Sulfurhead)"
 	musicpath = list('sound/music/cmode/nobility/combat_courtmage.ogg')
 
 /datum/combat_music/monastic
 	name = "Monastic Zeal"
-	desc = ""
+	desc = "Get ready to recieve some holy spirit."
 	shortname = "Monastic"
 	credits = "Jesper Kyd - Light of the Imperium"
 	musicpath = list('sound/music/combat_holy.ogg')
 
 /datum/combat_music/necra
 	name = "Necran Clergy"
-	desc = ""
+	desc = "THE UNDERMAIDEN REBUKES!"
 	shortname = "Necra"
 	credits = "T-87 SULFURHEAD - Formerly Known as Toulouse Lautrec (https://www.youtube.com/@T87-Sulfurhead)"
 	musicpath = list('sound/music/cmode/church/combat_necra.ogg')
 
 /datum/combat_music/noble
-	name = "Noble (Merchant)"
-	desc = ""
+	name = "Noble"
+	desc = "Away with you vyle commonblood!"
 	shortname = "Noble"
 	musicpath = list('sound/music/combat_noble.ogg')
 
 /datum/combat_music/ozium
 	name = "Ozium Abuse (loud!)"
-	desc = ""
+	desc = "I'M FUCKING UNBREAKABLE, I AM THE WALL."
 	shortname = "Ozium"
 	credits = "Light Club - FAHKEET"
 	musicpath = list('sound/music/combat_ozium.ogg')
 
 /datum/combat_music/physician
 	name = "Physician (Alchemist)"
-	desc = ""
+	desc = "Every strike if you think about it is just a less-careful incision. Right?"
 	shortname = "Physician"
 	credits = "Pathologic (Classic) - Utroba Aggression"
 	musicpath = list('sound/music/combat_physician.ogg')
 
 /datum/combat_music/poacher
 	name = "Poacher Wretch"
-	desc = ""
+	desc = "I hunt as I want! I lyve as I choose!"
 	shortname = "Poacher"
 	musicpath = list('sound/music/combat_poacher.ogg')
 
 /datum/combat_music/reckoning
 	name = "Reckoning (Clergy, Offense)"
-	desc = ""
+	desc = "My god stands with me! Do not lose hope and we will make it through!"
 	shortname = "Reckoning"
 	credits = "T-87 SULFURHEAD - The Reckoning (https://www.youtube.com/@T87-Sulfurhead)"
 	musicpath = list('sound/music/cmode/church/combat_reckoning.ogg')
 
 /datum/combat_music/routier
 	name = "Routier, Otavan"
-	desc = ""
+	desc = "Noble or not, true chivalry is in the heart, not the title of blood."
 	shortname = "Rogue"
 	musicpath = list('sound/music/combat_routier.ogg')
 
 /datum/combat_music/shaman
 	name = "Shaman, Atgervi"
-	desc = ""
+	desc = "Battle is a dance with lyfe and death, as it is flames of fyre."
 	shortname = "Shaman"
 	credits = "Heilung - Elddansurin"
 	musicpath = list('sound/music/combat_shaman2.ogg')
 
 /datum/combat_music/spymaster
 	name = "Spymaster"
-	desc = ""
+	desc = "Would you like to know more?"
 	shortname = "Spymaster"
 	credits = "T-87 SULFURHEAD - ABedofMoss (https://www.youtube.com/@T87-Sulfurhead)"
 	musicpath = list('sound/music/cmode/nobility/combat_spymaster.ogg')
 
 /datum/combat_music/squire
 	name = "Squire"
-	desc = ""
+	desc = "I don't want to die, Ser!"
 	shortname = "Squire"
 	credits = "Dragon's Dogma OST: Tense Combat"
 	musicpath = list('sound/music/combat_squire.ogg')
 
 /datum/combat_music/starsugar
 	name = "Starsugar Abuse (loud!)"
-	desc = ""
+	desc = "HEARTACHE, MELANCHOLY, MANIA!"
 	shortname = "Starsugar"
 	credits = "FEMTANYL - DOGMATICA"
 	musicpath = list('sound/music/combat_starsugar.ogg')
 
 /datum/combat_music/steppe
 	name = "Steppesman"
-	desc = ""
+	desc = "Ride free and die hard, there's no better lyfe than one with the three things worth lyving for; saigas, freedom, and money."
 	shortname = "Steppe"
 	credits = "MusicImaginary - Tatars"
 	musicpath = list('sound/music/combat_steppe.ogg')
 
 /datum/combat_music/town_dirt
 	name = "Town Dirt (Default)"
-	desc = ""
+	desc = "I didn't sign up to fight for this! I just wanted to make it through the yil!"
 	shortname = "Town Dirt"
 	credits = "T-87 SULFURHEAD - Catharsis (https://www.youtube.com/@T87-Sulfurhead)"
 	musicpath = list('sound/music/cmode/towner/combat_towner.ogg')
 
 /datum/combat_music/town_heavyweights
 	name = "Town Heavyweights"
-	desc = ""
+	desc = "I didn't sign up to fight lyke this! I just wanted to make it through the yil!"
 	shortname = "Town Heavies"
 	credits = "T-87 SULFURHEAD - Burning Hovel (https://www.youtube.com/@T87-Sulfurhead)"
 	musicpath = list('sound/music/cmode/towner/combat_towner2.ogg')
 
 /datum/combat_music/town_skilled
 	name = "Town Skilled"
-	desc = ""
+	desc = "Every day is a toil of myndless labor, but that doesn't mean you don't know how to pick a skull open either."
 	shortname = "Town Skills"
 	credits = "combat_towner3.ogg: T-87 SULFURHEAD - Knowledge & Pain (https://www.youtube.com/@T87-Sulfurhead)"
 	musicpath = list('sound/music/cmode/towner/combat_towner3.ogg')
 
 /datum/combat_music/town_leaders
 	name = "Town Leaders"
-	desc = "Innkeeper, Guildmaster, Village Chief, Normal Veteran."
+	desc = "The weight of the commonfolk united is heavier than the swing of a brigand's mace and a knight's boot."
 	shortname = "Town Leads"
 	credits = "T-87 SULFURHEAD - How Sausage is Made (https://www.youtube.com/@T87-Sulfurhead)"
 	musicpath = list('sound/music/cmode/towner/combat_retired.ogg')
 
 /datum/combat_music/varangian
 	name = "Varangian"
-	desc = ""
+	desc = "Raneshen was one battle long ago, tyme to remind the world why you are warriors still worthy of tale."
 	shortname = "Varangian"
 	credits = "Heilung - Svanrand"
 	musicpath = list('sound/music/combat_vagarian.ogg')
 
 /datum/combat_music/vampire
 	name = "Vampire"
-	desc = ""
+	desc = "THE CRIMSON CALLS!"
 	shortname = "Vampire"
 	credits = "T-87 SULFURHEAD - STOLEN SKY (https://www.youtube.com/@T87-Sulfurhead)"
 	musicpath = list('sound/music/cmode/antag/combat_thrall.ogg')
@@ -534,23 +541,36 @@ GLOBAL_LIST_INIT(cmode_tracks_by_type, build_cmode_tracks())
 
 /datum/combat_music/vaquero
 	name = "Vaquero"
-	desc = ""
+	desc = "Lyfe is a canvas and yours is unwritten. What better lyfe to lyve and die than one immortalising itself into a story of legends."
 	shortname = "Vaquero"
 	musicpath = list('sound/music/combat_vaquero.ogg')
 
 /datum/combat_music/veteran
 	name = "Veteran"
-	desc = ""
+	desc = "Good men die young, but you're anything but a good person now. The weight of everything including aeon grasp itself weighs 'pon your shoulders. The burdon is yours to bare and the knowledge is yours to spare."
 	shortname = "Veteran"
 	credits = "T87-Sulfurhead - Good Men Die Young (https://www.youtube.com/@T87-Sulfurhead)"
 	musicpath = list('sound/music/combat_veteran.ogg')
 
+/datum/combat_music/lamplighter
+	name = "Lamplighter"
+	desc = "Let me light the way!"
+	shortname = ""
+	credits = "https://www.youtube.com/watch?v=O35e6sOctmk - Verisimilitude III - burialgoods"
+	musicpath = list('sound/music/cmode/adventurer/combat_lamplighter.ogg')
+
 /datum/combat_music/warscholar
 	name = "Warscholar, Naledi"
-	desc = ""
+	desc = "The wrath of Djinn and Daemons may be rife in the deserts gifted to your people by God; but you stand as proof of his eternity, unyielding, to lyve as HE does."
 	shortname = "Warscholar"
 	credits = "Butcher's Boulevard - Kristjan Thomas Haaristo"
 	musicpath = list('sound/music/warscholar.ogg')
+
+/datum/combat_music/delf
+	name = "Anthrax"
+	desc = "Know your place barbarian! You don't belong in these caves!"
+	shortname = ""
+	musicpath = list('sound/music/combat_delf.ogg')
 
 /datum/combat_music/freifencer
 	name = "Freifechter, Fencer"

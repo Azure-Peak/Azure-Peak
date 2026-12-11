@@ -76,6 +76,10 @@ have ways of interacting with a specific atom and control it. They posses a blac
 	var/next_climb_time = 0
 	///Delay between climb attempts so AI doesn't rapidly hop back and forth across fences.
 	var/climb_interval = 10 SECONDS
+	var/climb_windup = 0
+	var/turf/climb_windup_turf
+	var/climb_ready_time = 0
+	var/turf/climb_failed_turf
 	///
 	var/movement_displacement_time = 0
 
@@ -238,6 +242,15 @@ have ways of interacting with a specific atom and control it. They posses a blac
 	SHOULD_CALL_PARENT(TRUE)
 	return !QDELETED(pawn)
 
+/datum/ai_controller/proc/climb_windup_done(turf/climb_turf)
+	if(!climb_windup)
+		return TRUE
+	if(climb_windup_turf != climb_turf)
+		climb_windup_turf = climb_turf
+		climb_ready_time = world.time + climb_windup
+		return FALSE
+	return world.time >= climb_ready_time
+
 ///Interact with objects
 /datum/ai_controller/proc/ai_interact(target, combat_mode, nextmove = FALSE, list/modifiers)
 	if(!ai_can_interact())
@@ -338,8 +351,11 @@ have ways of interacting with a specific atom and control it. They posses a blac
 	AI_THINK(pawn, "SIGHT: lost sight of [target], searching [last_seen]")
 	clear_blackboard_key(BB_BASIC_MOB_CURRENT_TARGET)
 	clear_blackboard_key(BB_BASIC_MOB_CURRENT_TARGET_HIDING_LOCATION)
+	SEND_SIGNAL(pawn, COMSIG_LIVING_NPC_BARK, NPC_BARK_LOST_TARGET, target)
 
 /datum/ai_controller/proc/forget_target(atom/target)
+	if(blackboard[BB_TARGET_LAST_SEEN] == target)
+		SEND_SIGNAL(pawn, COMSIG_LIVING_NPC_BARK, NPC_BARK_GAVE_UP, target)
 	clear_blackboard_key(BB_TARGET_SEARCH_TURF)
 	if(blackboard[BB_TARGET_LAST_SEEN] == target)
 		clear_blackboard_key(BB_TARGET_LAST_SEEN)
@@ -540,6 +556,8 @@ have ways of interacting with a specific atom and control it. They posses a blac
 /datum/ai_controller/proc/can_move()
 	if(QDELETED(pawn))
 		return
+	if(world.time < paused_until)
+		return FALSE
 	var/mob/living/living_pawn = pawn
 	if(living_pawn.client && !continue_processing_when_client)
 		return FALSE

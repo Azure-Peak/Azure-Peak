@@ -43,8 +43,5 @@
 	controller.queue_behavior(find_behavior, BB_BASIC_MOB_CURRENT_TARGET, BB_TARGETTING_DATUM, BB_BASIC_MOB_CURRENT_TARGET_HIDING_LOCATION)
 	return plan_target_sight(controller)
 
-/datum/ai_planning_subtree/aggro_find_target/bum
-	find_behavior = /datum/ai_behavior/find_aggro_targets/bum
-
 /datum/ai_planning_subtree/aggro_find_target/species_hostile
 	find_behavior = /datum/ai_behavior/find_aggro_targets/species_hostile

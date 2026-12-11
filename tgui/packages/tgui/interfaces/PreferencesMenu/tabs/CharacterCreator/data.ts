@@ -235,6 +235,7 @@ export type IdentityData = {
   species_base_name: string;
   species_sub_name: string;
   species_check: BooleanLike;
+  race_title: string | null;
   race_bonus: string | null; // null indicates no race bonus
 
   nickname: string;
@@ -329,6 +330,13 @@ export type CharFlaw = {
   warning: BooleanLike;
   max_choices: number;
   picked_choices: { index: number; choice: string }[];
+};
+
+// --------------- PoliticsData ---------------
+export type PoliticsData = {
+  political_faction: string;
+  estate_region: string;
+  psydonite: BooleanLike;
 };
 
 // --------------- VillainData ---------------
