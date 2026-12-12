@@ -38142,6 +38142,10 @@
 /obj/structure/fluff/railing/border,
 /turf/open/floor/rogue/cobblerock,
 /area/rogue/outdoors/town/grim)
+"eCy" = (
+/obj/structure/roguemachine/contractledger,
+/turf/open/floor/rogue/carpet,
+/area/rogue/indoors/town/shop)
 "eCC" = (
 /obj/effect/spawner/lootdrop/roguetown/sewers,
 /turf/open/floor/rogue/concrete{
@@ -505604,7 +505608,7 @@ mIm
 jul
 ble
 ble
-ble
+eCy
 dnL
 aDp
 aDp
