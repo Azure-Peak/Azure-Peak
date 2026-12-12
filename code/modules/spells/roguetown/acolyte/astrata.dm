@@ -334,7 +334,6 @@
 
 /datum/status_effect/buff/pyre/tick()
 	if(!owner.cmode)
-		healing_on_tick_pyre *= 2
 		return
 	if(HAS_TRAIT(owner, TRAIT_IRONMAN))
 		return
