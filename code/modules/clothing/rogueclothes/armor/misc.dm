@@ -23,7 +23,6 @@
 	sewrepair = TRUE
 	r_sleeve_status = SLEEVE_NORMAL
 	l_sleeve_status = SLEEVE_NORMAL
-	allowed_sex = list(MALE, FEMALE)
 	grid_width = 64
 	grid_height = 64
 	attachment_component = null
@@ -48,6 +47,7 @@
 	mob_overlay_icon = 'icons/roguetown/clothing/onmob/shirts.dmi'
 	sleeved = 'icons/roguetown/clothing/onmob/helpers/sleeves_shirts.dmi'
 	salvage_result = /obj/item/natural/fur
+	boobed = FALSE
 
 /obj/item/clothing/suit/roguetown/armor/longcoat/snowdress
 	name = "snowdress"
