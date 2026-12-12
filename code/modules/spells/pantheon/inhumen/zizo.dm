@@ -491,8 +491,8 @@
 // Explode your summoned skeletons if you are in combat mode, or absorb them into energy if not.
 /datum/action/cooldown/spell/zizo/bone_cataclysm
 	name = "Bone Cataclysm"
-	desc = "Detonate all of your nearby skeletons in a wave of profane bone shrapnel. You and marked allies will not be harmed by it.<br><br>If used outside Combat Mode, you will disintegrate them and restore your energy."
-	mechanics_desc = "Consumes your living conjured skeletons within 9 tiles. In Combat Mode, each explodes after a random 3–6 seconds; the caster and same-faction allies are spared. Splinters deal 10–20 brute damage and embed 3–4 times at 0–1 tiles, 1–3 times at 2 tiles, or 1–2 times at 3 tiles; victims also receive an 8-second click cooldown and 10-second Exposed effect. Outside Combat Mode, each skeleton is removed after 2–3 seconds, restoring 120 Energy and costing you 50 stamina. No skill scaling."
+	desc = "Detonate all of your nearby skeletons in a wave of profane bone shrapnel.<br><br>If used outside Combat Mode, you will disintegrate them and restore your energy."
+	mechanics_desc = "Consumes your living conjured skeletons within 9 tiles. In Combat Mode, each is pinned in place for 5 seconds and then explodes as a Lesser Calcic Outburst. Everyone within 1 tile takes five blunt and five burn hits of 20–50 damage each; everyone within 3 tiles takes five blunt hits of 3–12 and five burn hits of 5–18. Armor reduces each hit. The blast does not spare you or your allies and can damage structures. Outside Combat Mode, each skeleton is removed after 2–3 seconds, restoring 120 Energy and costing you 50 stamina. No skill scaling."
 	fluff_desc = "Zizo taught her faithful that the dead must always serve twice: once in unlife, and once more when their bones are shattered in her name."
 	button_icon_state = "cataclysm"
 	click_to_activate = FALSE
@@ -508,6 +508,12 @@
 	invocation_type = INVOCATION_SHOUT
 	sound = 'sound/magic/swap.ogg'
 	spell_requirements = SPELL_REQUIRES_NO_ANTIMAGIC | SPELL_REQUIRES_HUMAN
+	var/fuse_time = 3 SECONDS
+	var/exp_extreme = 1
+	var/exp_heavy = 0
+	var/exp_light = 3
+	var/exp_flash = 3
+	var/exp_fire = 0
 
 /datum/action/cooldown/spell/zizo/bone_cataclysm/cast(atom/cast_on)
 	. = ..()
@@ -541,11 +547,13 @@
 			if(QDELETED(S))
 				continue
 
+			S.Immobilize(fuse_time)
+			S.Knockdown(fuse_time)
 			S.Jitter(100)
+			S.emote("scream")
 
-			var/delay = rand(3 SECONDS, 6 SECONDS)
-			var/datum/beam/B = caster.Beam(S, icon_state = "necra_beam", time = delay, max_distance = 20)
-			spawn(delay)
+			var/datum/beam/B = caster.Beam(S, icon_state = "necra_beam", time = fuse_time, max_distance = 20)
+			spawn(fuse_time)
 				explode_skeleton(S, caster, B)
 
 		return TRUE
