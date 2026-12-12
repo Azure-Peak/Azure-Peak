@@ -18,7 +18,7 @@
 	denominator = 20
 
 	base_antags = 0
-	maximum_antags = 6
+	maximum_antags = 3
 
 	earliest_start = 0 SECONDS
 
