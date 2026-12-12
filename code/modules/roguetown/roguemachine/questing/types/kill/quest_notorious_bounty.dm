@@ -276,9 +276,6 @@
 	. = get_objective_text()
 	fellowship_extras = saved_extras
 
-/datum/quest/kill/notorious_bounty/can_be_proclaimed()
-	return ..() && !is_untempered_boss_type(target_mob_type)
-
 /datum/quest/kill/notorious_bounty/proclamation_threat_mult()
 	return 1
 
@@ -286,7 +283,7 @@
 	return ispath(boss_type, /mob/living/carbon/human/species/goblin/npc/large)
 
 /datum/quest/kill/notorious_bounty/proc/is_skirmish()
-	return proclaimed && !is_untempered_boss_type(target_mob_type)
+	return proclaimed
 
 /datum/quest/kill/notorious_bounty/proc/boss_count(hunters)
 	hunters = clamp(hunters, 1, QUEST_FELLOWSHIP_SCALE_MAX)
