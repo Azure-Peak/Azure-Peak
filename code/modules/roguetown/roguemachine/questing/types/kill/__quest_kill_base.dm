@@ -62,31 +62,37 @@
 /datum/quest/kill/may_trigger(turf/scroll_turf)
 	if(engaged)
 		return TRUE
-	var/mob/living/carrier = get(quest_scroll_ref?.resolve(), /mob/living)
-	var/mob/living/receiver = quest_receiver_reference?.resolve()
+	var/list/party = get_party_mobs()
 	for(var/obj/item/quest_writ/other as anything in GLOB.quest_scrolls)
-		var/datum/quest/other_quest = other.assigned_quest
-		if(!other_quest || other_quest == src)
+		var/datum/quest/kill/other_quest = other.assigned_quest
+		if(!istype(other_quest) || other_quest == src || !other_quest.fight_underway() || !other_quest.involves_any(party))
 			continue
-		if(!(carrier && get(other, /mob/living) == carrier) && !(receiver && other_quest.quest_receiver_reference?.resolve() == receiver))
-			continue
-		if(!other_quest.fight_underway_near(scroll_turf))
-			continue
-		warn_trigger_blocked(carrier || receiver, other_quest)
+		warn_trigger_blocked(get(quest_scroll_ref?.resolve(), /mob/living) || quest_receiver_reference?.resolve(), other_quest)
 		return FALSE
 	return TRUE
 
-/datum/quest/kill/fight_underway_near(turf/T)
-	if(!T || !engaged || complete || failed)
+/datum/quest/kill/proc/fight_underway()
+	if(!engaged || complete || failed)
 		return FALSE
-	for(var/datum/weakref/W in tracked_atoms)
-		var/mob/living/M = W.resolve()
-		if(!istype(M) || M.stat == DEAD)
-			continue
-		var/turf/MT = get_turf(M)
-		if(MT && MT.z == T.z && get_dist(MT, T) <= QUEST_TRIGGER_BLOCK_RANGE)
+	return (streams && !stream_won) || any_guardians_alive()
+
+/datum/quest/kill/proc/get_party_mobs()
+	. = list()
+	var/mob/living/receiver = quest_receiver_reference?.resolve()
+	if(receiver)
+		. |= receiver
+		if(receiver.current_fellowship)
+			. |= receiver.current_fellowship.get_members()
+	var/mob/living/carrier = get(quest_scroll_ref?.resolve(), /mob/living)
+	if(carrier)
+		. |= carrier
+
+/datum/quest/kill/proc/involves_any(list/mobs)
+	for(var/mob/living/M as anything in mobs)
+		if(is_party_member(M))
 			return TRUE
-	return FALSE
+	var/mob/living/carrier = get(quest_scroll_ref?.resolve(), /mob/living)
+	return carrier && (carrier in mobs)
 
 /datum/quest/kill/proc/is_party_member(mob/living/M)
 	var/mob/living/bearer = quest_receiver_reference?.resolve()
@@ -98,7 +104,7 @@
 	if(!target || world.time < last_trigger_block_warning + QUEST_TRIGGER_BLOCK_WARN_COOLDOWN)
 		return
 	last_trigger_block_warning = world.time
-	to_chat(target, span_warning("You have another contract underway nearby. Finish <b>[blocker.get_title()]</b> before <b>[get_title()]</b> can begin."))
+	to_chat(target, span_warning("Another of your contracts is underway. Finish <b>[blocker.get_title()]</b> before <b>[get_title()]</b> can begin."))
 
 /datum/quest/kill/proc/start_hunt_timer(duration)
 	clear_hunt_timers()

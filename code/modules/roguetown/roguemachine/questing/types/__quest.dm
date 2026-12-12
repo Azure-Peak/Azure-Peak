@@ -285,9 +285,6 @@ GLOBAL_LIST_INIT(quest_prototypes, build_quest_prototypes())
 /datum/quest/proc/may_trigger(turf/scroll_turf)
 	return TRUE
 
-/datum/quest/proc/fight_underway_near(turf/T)
-	return FALSE
-
 /datum/quest/proc/materialize(obj/effect/landmark/quest_spawner/landmark)
 	return TRUE
 

@@ -154,28 +154,54 @@
 			. += M
 
 /datum/quest/kill/notorious_bounty/can_claim(mob/living/user)
-	if(!SSquestpool.debug_mode && party_has_notorious(user))
+	if(!SSquestpool.debug_mode && party_notorious_full(user))
 		return FALSE
 	return ..()
 
 /datum/quest/kill/notorious_bounty/claim_failure_reason(mob/living/user)
-	if(party_has_notorious(user))
-		return "[user.current_fellowship ? "Your fellowship already has" : "You already have"] a Notorious Bounty. Finish it before signing another."
+	if(party_notorious_full(user))
+		return "[user.current_fellowship ? "Your fellowship already has" : "You already have"] [NOTORIOUS_BOUNTY_MAX_PER_PARTY] Notorious Bounties. Finish one before signing another."
 	return ..()
 
-/datum/quest/kill/notorious_bounty/proc/party_has_notorious(mob/living/user)
+/datum/quest/kill/notorious_bounty/proc/party_notorious_full(mob/living/user)
 	if(!istype(user))
 		return FALSE
 	var/list/party = list(user)
 	if(user.current_fellowship)
 		party |= user.current_fellowship.get_members()
+	return length(get_notorious_contracts(party) - src) >= NOTORIOUS_BOUNTY_MAX_PER_PARTY
+
+/datum/quest/kill/notorious_bounty/get_party_mobs()
+	return ..() | get_hunting_party()
+
+/datum/quest/kill/notorious_bounty/involves_any(list/mobs)
+	return length(get_hunting_party() & mobs) || ..()
+
+/proc/get_notorious_contracts(list/mobs)
+	. = list()
 	for(var/obj/item/quest_writ/scroll as anything in GLOB.quest_scrolls)
 		var/datum/quest/kill/notorious_bounty/Q = scroll.assigned_quest
-		if(!istype(Q) || Q == src || Q.complete || Q.failed)
-			continue
-		if(length(Q.get_hunting_party() & party))
-			return TRUE
-	return FALSE
+		if(istype(Q) && !Q.complete && !Q.failed && Q.involves_any(mobs))
+			. |= Q
+
+/proc/notorious_join_block_reason(datum/fellowship/F, mob/living/joiner)
+	var/list/members = F.get_members()
+	if(!length(members))
+		return null
+	var/list/held = get_notorious_contracts(members)
+	var/list/brought = get_notorious_contracts(list(joiner)) - held
+	if(!length(brought))
+		return null
+	var/list/combined = held + brought
+	if(length(combined) > NOTORIOUS_BOUNTY_MAX_PER_PARTY)
+		return "Joining would put more than [NOTORIOUS_BOUNTY_MAX_PER_PARTY] Notorious Bounties in one fellowship."
+	var/underway = 0
+	for(var/datum/quest/kill/notorious_bounty/Q as anything in combined)
+		if(Q.fight_underway())
+			underway++
+	if(underway > 1)
+		return "Joining would put two Notorious Bounties underway in one fellowship."
+	return null
 
 /datum/quest/kill/notorious_bounty/on_claim(mob/user)
 	. = ..()
