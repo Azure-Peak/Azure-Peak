@@ -58,6 +58,10 @@
 	icon_state = "claw_l"
 	wlength = WLENGTH_SHORT
 
+/obj/item/rogueweapon/werewolf_claw/gnoll/Initialize(mapload)
+	. = ..()
+	ADD_TRAIT(src, TRAIT_NODROP, TRAIT_GENERIC)
+
 /datum/intent/simple/werewolf/gnoll
 	name = "claw"
 	icon_state = "inchop"
