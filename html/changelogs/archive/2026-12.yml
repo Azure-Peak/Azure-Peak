@@ -365,3 +365,31 @@
   WeNeedMorePhoron:
   - rscadd: Added reminder for what is the Northern Hemisphere Meteorlogical Season
       equiivalence of the IC months.
+2026-12-12:
+  Clem-The-Duck:
+  - rscadd: Added another ckey locked donator muzzle
+  Dunn:
+  - qol: Item examines always provide detailed subzones for the face instead of always
+      giving face protection knowledge that's inaccurate. This applies to encyclopedia
+      entries as well.
+  - qol: Item examines now reflect the adjusted state of an item when applicable.
+  JustSomeGal:
+  - rscadd: Wildshaping into a form that has Dodge Expert will now set your defense
+      mode to parry (it reverts to whatever it was before when you shift back)
+  Ollanius:
+  - bugfix: Tweaks the offset of the Warstaff, Grasshand's one, to be more displaced
+      when held in one hand. If this looks wonky, let me know.
+  - rscadd: Gendered sprites for the snowcoat and snowdress. The old gendered requirements
+      (forked from the longcoat) are removed too, as they're no longer necessary.
+  Quinalion:
+  - bugfix: Fixed an incorrect slot selection in the Noccian Acolyte's loadout.
+  Ryan180602:
+  - rscadd: donor items for ckey
+  - rscadd: ckeys to existing donor item
+  WeNeedMorePhoron:
+  - bugfix: Removed a line that multiplied healing that doesn't work
+  mumblemancer:
+  - image: alchemical mortars have fillsprites now and display when theyre filled.
+      awesome
+  - qol: corked/uncorked status should be easier to read
+  - qol: you can see whats inside cauldrons now if youre like an alchemist or whatever

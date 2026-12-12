@@ -1,6 +1,0 @@
-author: "mumblemancer"
-delete-after: True
-changes:
-  - image: "alchemical mortars have fillsprites now and display when theyre filled. awesome"
-  - qol: "corked/uncorked status should be easier to read"
-  - qol: "you can see whats inside cauldrons now if youre like an alchemist or whatever"
