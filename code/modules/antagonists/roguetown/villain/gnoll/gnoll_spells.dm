@@ -305,7 +305,7 @@
 
 /datum/action/cooldown/spell/gnoll/consume
 	name = "Consume"
-	desc = "Feast on flesh, bones, or bodies to recover from battle. Cast on yourself to consume items in hand, or on a corpse to begin to consume it. More effective on animal corpses. Can heal others when targeting them."
+	desc = "Feast on bodies to recover from battle. Cast on a corpse to begin to consume it. More effective on animal corpses."
 	fluff_desc = "The hunger for flesh is eternal in Gnolls. They hunt to sate this desire, endlessly, for they are Graggar's chosen."
 	button_icon = 'icons/mob/actions/gnollmiracles.dmi'
 	button_icon_state = "consume"
@@ -326,9 +326,6 @@
 	cooldown_time = 10 SECONDS
 
 	spell_requirements = SPELL_REQUIRES_HUMAN | SPELL_REQUIRES_SAME_Z
-
-	/// Internal counter for meat consumption loops
-	var/consume_counter = 0
 
 /datum/action/cooldown/spell/gnoll/consume/cast(atom/cast_on)
 	. = ..()
@@ -363,84 +360,8 @@
 					restore_armor_integrity(H, 35)
 			return TRUE
 
-	// Healing others and self.
-	var/obj/item/reagent_containers/food/snacks/rogue/meat_to_eat = null
-	var/meat_base_armor_heal = 3
-	var/meat_base_heal = 7
-	var/obj/item/held_item = owner.get_active_held_item()
-	if(istype(held_item, /obj/item/reagent_containers/food/snacks/rogue/meat) || istype(held_item, /obj/item/reagent_containers/food/snacks/rogue/meat_rotten))
-		meat_to_eat = held_item
-
-	if(istype(meat_to_eat, /obj/item/reagent_containers/food/snacks/rogue/meat_rotten))
-		meat_base_armor_heal = 1.5
-		meat_base_heal = 3.5
-
-	if(!meat_to_eat)
-		to_chat(H, span_warning("You need to target corpses, yourself, or an ally while holding meat to eat or feed!"))
-		return FALSE
-
-	var/mob/living/carbon/human/receiver = owner
-	if(ishuman(cast_on) && cast_on != owner)
-		receiver = cast_on
-
-	var/holy_level = owner.get_skill_level(/datum/skill/magic/holy)
-	var/heal_multiplier = 1
-
-	if(receiver != owner)
-		if(holy_level > 4)
-			heal_multiplier = 1.3
-		else if(holy_level > 2)
-			heal_multiplier = 1.0
-		else
-			heal_multiplier = 0.6
-	var/receiver_is_gnoll = (receiver.dna?.species?.type == /datum/species/gnoll)
-
-	if(consume_counter == 0)
-		if(receiver == owner)
-			to_chat(owner, span_notice("You begin to consume the [meat_to_eat.name], savoring the taste of fresh meat."))
-		else
-			to_chat(owner, span_notice("You begin feeding the [meat_to_eat.name] to [receiver.name]."))
-			to_chat(receiver, span_notice("[owner.name] begins feeding you [meat_to_eat.name]."))
-	else
-		to_chat(owner, span_notice("You continue consuming the [meat_to_eat.name]... ([consume_counter]/10)"))
-
-	while(consume_counter < 10)
-		if(QDELETED(meat_to_eat) || (meat_to_eat.loc != owner && meat_to_eat != cast_on))
-			to_chat(owner, span_warning("You stop consuming - the meat is gone!"))
-			return FALSE
-		if(!do_after(owner, 2 SECONDS, receiver))
-			to_chat(owner, span_warning("The feeding process was interrupted."))
-			return FALSE
-
-		consume_counter++
-		if(prob(40))
-			playsound(receiver.loc, 'sound/misc/eat.ogg', rand(30,60), TRUE)
-
-		heal_gnoll(receiver, meat_base_heal * heal_multiplier)
-		if(receiver_is_gnoll)
-			restore_armor_integrity(receiver, meat_base_armor_heal * heal_multiplier)
-
-		var/obj/effect/temp_visual/heal/heal_effect = new /obj/effect/temp_visual/heal_rogue(get_turf(receiver))
-		heal_effect.color = "#FF0000"
-
-		if(consume_counter < 10 && prob(25))
-			if(receiver == owner)
-				to_chat(owner, span_notice("You continue consuming the [meat_to_eat.name]..."))
-			else
-				to_chat(owner, span_notice("You continue feeding [receiver.name]..."))
-
-	var/meat_name = meat_to_eat ? meat_to_eat.name : "meat"
-	if(!QDELETED(meat_to_eat))
-		qdel(meat_to_eat)
-
-	if(receiver == owner)
-		to_chat(owner, span_notice("You gluttonously gobble down the [meat_name], feeling reinvigorated."))
-	else
-		to_chat(owner, span_notice("You finish feeding the [meat_name] to [receiver.name]."))
-		to_chat(receiver, span_notice("[owner.name] finishes feeding you the [meat_name], leaving you reinvigorated."))
-
-	consume_counter = 0
-	return TRUE
+	to_chat(H, span_warning("You need to target a corpse!"))
+	return FALSE
 
 /datum/action/cooldown/spell/gnoll/consume/proc/heal_gnoll(mob/living/carbon/human/H, heal_amt = 7)
 	if(!H)
@@ -458,7 +379,6 @@
 	H.adjustToxLoss(-heal_amt, 0)
 	H.adjustOrganLoss(ORGAN_SLOT_BRAIN, -heal_amt)
 	H.adjustCloneLoss(-heal_amt, 0)
-	// 280 for a full piece of meat.
 	// 400 for a corpse.
 	H.energy_add(heal_amt * 4)
 
