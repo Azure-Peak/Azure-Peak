@@ -35,15 +35,11 @@
 
 /datum/outfit/job/roguetown/gnoll/shaman
 	vamp_armor_type = /obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/shaman
-	max_fury_stacks = 79
-	shard_threshold = 44
-	shard_repair_value = 20
 
 /datum/outfit/job/roguetown/gnoll/shaman/pre_equip(mob/living/carbon/human/H)
 	if(H.mind)
 		H.set_species(/datum/species/gnoll)
 		H.skin_armor = new vamp_armor_type(H)
-		H.AddComponent(/datum/component/vampiric_striker, shard_threshold, shard_repair_value, max_fury_stacks)
 		neck = /obj/item/storage/belt/rogue/pouch/healing
 		backr = /obj/item/storage/backpack/rogue/satchel/gnoll
 		r_hand = /obj/item/ritechalk

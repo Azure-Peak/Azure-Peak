@@ -33,9 +33,6 @@
 /datum/outfit/job/roguetown/gnoll_impure
 	name_role = "GNOLL"
 	var/vamp_armor_type = /obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/impure
-	var/max_fury_stacks = 60
-	var/shard_threshold = 44
-	var/shard_repair_value = 20
 
 /datum/outfit/job/roguetown/gnoll_impure/pre_equip(mob/living/carbon/human/H)
 	if(H.mind && !H.mind.has_antag_datum(/datum/antagonist/gnoll))
@@ -44,7 +41,6 @@
 		add_verb(H, /mob/living/carbon/human/proc/gnoll_inspect_skin)
 	H.set_species(/datum/species/gnoll)
 	H.skin_armor = new vamp_armor_type(H)
-	H.AddComponent(/datum/component/vampiric_striker, shard_threshold, shard_repair_value, max_fury_stacks)
 	don_pelt(H)
 	if(H.mind)
 		ask_class_choices(H, extra_defaults = list("Name" = "[pick(GLOB.wolf_prefixes)] [pick(GLOB.wolf_suffixes)]"))

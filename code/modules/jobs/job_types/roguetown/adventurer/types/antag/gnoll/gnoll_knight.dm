@@ -31,15 +31,11 @@
 
 /datum/outfit/job/roguetown/gnoll/knight
 	vamp_armor_type = /obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/knight
-	max_fury_stacks = 100
-	shard_threshold = 44
-	shard_repair_value = 20
 
 /datum/outfit/job/roguetown/gnoll/knight/pre_equip(mob/living/carbon/human/H)
 	if(H.mind)
 		H.set_species(/datum/species/gnoll)
 		H.skin_armor = new vamp_armor_type(H)
-		H.AddComponent(/datum/component/vampiric_striker, shard_threshold, shard_repair_value, max_fury_stacks)
 		neck = /obj/item/storage/belt/rogue/pouch/healing
 		backr = /obj/item/storage/backpack/rogue/satchel/gnoll
 		don_pelt(H)
