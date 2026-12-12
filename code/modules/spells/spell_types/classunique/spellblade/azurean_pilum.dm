@@ -40,6 +40,9 @@
 	var/cached_damage = 0
 	var/cached_empowered = FALSE
 
+/datum/action/cooldown/spell/projectile/azurean_pilum/momentum_empower_threshold()
+	return momentum_cost
+
 /datum/action/cooldown/spell/projectile/azurean_pilum/cast(atom/cast_on)
 	var/mob/living/carbon/human/H = owner
 	if(!istype(H))

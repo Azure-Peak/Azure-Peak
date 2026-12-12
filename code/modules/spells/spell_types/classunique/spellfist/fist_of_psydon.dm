@@ -42,6 +42,9 @@
 	var/area_of_effect = 1 // 1-tile radius = 3x3
 	var/telegraph_delay = TELEGRAPH_DODGEABLE
 
+/datum/action/cooldown/spell/fist_of_psydon/momentum_empower_threshold()
+	return momentum_cost
+
 /datum/action/cooldown/spell/fist_of_psydon/get_spell_statistics(mob/living/user)
 	var/list/stats = ..()
 	stats += span_info("Damage: [base_damage] blunt ([base_damage * empowered_mult] at [momentum_cost]+ momentum)")

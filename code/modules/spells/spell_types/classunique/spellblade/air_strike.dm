@@ -42,6 +42,9 @@
 	var/empowered_mult = 2
 	var/momentum_cost = 3
 
+/datum/action/cooldown/spell/air_strike/momentum_empower_threshold()
+	return momentum_cost
+
 /datum/action/cooldown/spell/air_strike/cast(atom/cast_on)
 	. = ..()
 	var/mob/living/carbon/human/H = owner
