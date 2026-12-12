@@ -53,6 +53,7 @@
 	var/list/engaged_hunters = list()
 	var/list/fought_hunters = list()
 	var/list/fled_hunters = list()
+	var/list/severed_limbs = list()
 	var/list/time_outside = list()
 	var/list/outside_warned = list()
 	var/list/watched_fighters = list()
@@ -622,7 +623,7 @@
 		var/mob/living/M = W.resolve()
 		if(QDELETED(M))
 			continue
-		UnregisterSignal(M, COMSIG_ATOM_WAS_ATTACKED)
+		UnregisterSignal(M, list(COMSIG_ATOM_WAS_ATTACKED, COMSIG_CARBON_REMOVE_LIMB))
 		M.release_attack_relay()
 	watched_fighters.Cut()
 
@@ -652,7 +653,19 @@
 		engaged_hunters += W
 		fought_hunters |= W
 		watch_fighter(M)
+		RegisterSignal(M, COMSIG_CARBON_REMOVE_LIMB, PROC_REF(on_hunter_lost_limb))
 		to_chat(M, span_warning("You have entered the battleground. You can leave it for [NOTORIOUS_BOUNTY_FLEE_TIME / (1 SECONDS)] seconds in total before you count as having fled. [NOTORIOUS_BOUNTY_FLEE_REFILL_LINE]"))
+
+/datum/quest/kill/notorious_bounty/proc/on_hunter_lost_limb(mob/living/carbon/hunter, obj/item/bodypart/lost_limb, special)
+	SIGNAL_HANDLER
+	if(special || lost_limb.body_zone == BODY_ZONE_HEAD)
+		return
+	var/datum/weakref/W = WEAKREF(hunter)
+	var/list/lost = severed_limbs[W]
+	if(!lost)
+		lost = list()
+		severed_limbs[W] = lost
+	lost[lost_limb.body_zone] = WEAKREF(lost_limb)
 
 /datum/quest/kill/notorious_bounty/proc/tick_outside(mob/living/M)
 	var/datum/weakref/W = WEAKREF(M)
@@ -934,8 +947,11 @@
 	for(var/mob/living/M as anything in get_hunting_party())
 		if(QDELETED(M) || (WEAKREF(M) in fled_hunters) || !in_ground(M))
 			continue
-		if(M.stat == DEAD && ishuman(M) && !M.get_bodypart(BODY_ZONE_HEAD))
-			reattach_head(M)
+		var/limbs_restored = FALSE
+		if(ishuman(M))
+			if(M.stat == DEAD && !M.get_bodypart(BODY_ZONE_HEAD))
+				reattach_head(M)
+			limbs_restored = restore_limbs(M)
 		if(M.stat == DEAD)
 			if(HAS_TRAIT(M, TRAIT_DNR))
 				if(recheck)
@@ -955,7 +971,7 @@
 			to_chat(M, span_boldnotice(revive_text))
 			continue
 		var/was_down = M.stat != CONSCIOUS
-		if(stabilise_hunter(M) || was_down)
+		if(stabilise_hunter(M) || was_down || limbs_restored)
 			to_chat(M, span_boldnotice(was_down ? stabilise_text : staunch_text))
 
 /datum/quest/kill/notorious_bounty/proc/stabilise_hunter(mob/living/M)
@@ -1008,6 +1024,26 @@
 		var/mob/holder = H.loc
 		holder.temporarilyRemoveItemFromInventory(H, TRUE)
 	return H.attach_limb(M)
+
+/datum/quest/kill/notorious_bounty/proc/restore_limbs(mob/living/carbon/human/M)
+	. = FALSE
+	var/list/lost = severed_limbs[WEAKREF(M)]
+	for(var/zone in lost)
+		if(M.get_bodypart(zone))
+			continue
+		var/datum/weakref/limb_ref = lost[zone]
+		var/obj/item/bodypart/limb = limb_ref.resolve()
+		if(QDELETED(limb))
+			if(M.regenerate_limb(zone))
+				. = TRUE
+			continue
+		if(limb.owner)
+			continue
+		if(ismob(limb.loc))
+			var/mob/holder = limb.loc
+			holder.temporarilyRemoveItemFromInventory(limb, TRUE)
+		if(limb.attach_limb(M))
+			. = TRUE
 
 /datum/quest/kill/notorious_bounty/proc/grant_darkvision(mob/living/M)
 	if(QDELETED(M))

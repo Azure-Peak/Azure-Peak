@@ -230,6 +230,7 @@
 
 	var/atom/drop_location = owner.drop_location()
 	var/mob/living/carbon/was_owner = owner
+	SEND_SIGNAL(was_owner, COMSIG_CARBON_REMOVE_LIMB, src, special)
 	if(was_owner.mind || was_owner.last_mind || was_owner.ckey)
 		from_player = TRUE
 	update_limb(dropping_limb = TRUE)
