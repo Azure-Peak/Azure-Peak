@@ -100,9 +100,10 @@ GLOBAL_LIST_INIT(ranged_draw_curve, list(1, 0.79, 0.58, 0.33, 0.17, 0.08, 0))
 // For archer, whose damage scales massively with PER, we make skill their main determinator of accuracy and ROF, while decoupling PER from accuracy and making it scale damage.
 #define ACC_RANGED_BASE 15
 #define ACC_RANGED_PER_SKILL 15
-// While for Mage, INT is the CDR and cost scalar, so Battle Magic stands in for weapon skill (it sets the class budget) and PER uses the melee curve (ACC_PER_*). We will reuse the PER curve for melee for their case.
+// While for Mage, INT is the CDR and cost scalar, so Battle Magic stands in for weapon skill (it sets the class budget) and PER has its own linear curve, separate from melee.
 #define ACC_SPELL_BASE 25 // Made it 25 for a good base
 #define ACC_SPELL_SKILL_STEP 8
+#define ACC_SPELL_PER_POINT 10
 #define ACC_RANGED_FLOOR 0
 #define ACC_RANGED_VISUAL_REACH 7
 #define ACC_RANGED_FARSIGHT_PENALTY 10

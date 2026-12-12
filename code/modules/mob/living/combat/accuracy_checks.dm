@@ -190,7 +190,7 @@
 		return
 	// We'll use Battle Magic level since that determines the class budget
 	var/battlemagic_lv = get_skill_level(/datum/skill/combat/battlemagic)
-	P.aim_peak = ACC_SPELL_BASE + (battlemagic_lv * ACC_SPELL_SKILL_STEP) + get_per_accuracy_mod()
+	P.aim_peak = ACC_SPELL_BASE + (battlemagic_lv * ACC_SPELL_SKILL_STEP) + ((STAPER - 10) * ACC_SPELL_PER_POINT)
 
 /// aim_stat defaults to Perception, the archery case. Spells pass Intelligence.
 /mob/living/proc/get_ranged_lead_error(moved, aim_stat, error_bonus = 0)
