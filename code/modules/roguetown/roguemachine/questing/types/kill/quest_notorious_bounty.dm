@@ -331,7 +331,7 @@
 	if(!length(pool))
 		return
 	for(var/i in 1 to lieutenant_count(fellowship_extras + 1))
-		var/mob/living/lieutenant = spawn_goon(landmark, pickweight(pool), /obj/effect/quest_spawn)
+		var/mob/living/lieutenant = spawn_goon(landmark, pickweight(pool), /obj/effect/quest_spawn/notorious)
 		if(!lieutenant)
 			break
 		lieutenant.AddComponent(/datum/component/notorious_combatant, src, null, TRUE)

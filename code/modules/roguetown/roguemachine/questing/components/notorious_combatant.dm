@@ -41,6 +41,7 @@
 	if(istype(chosen, /mob/dead/new_player))
 		var/mob/dead/new_player/N = chosen
 		N.close_spawn_windows()
+	free_from_grabs_and_stuns()
 	outlaw.set_cmode(FALSE)
 	outlaw.key = chosen.key
 	taken_over = TRUE
@@ -56,6 +57,8 @@
 	else if(quest.blood_marques_played)
 		outlaw.AddComponent(/datum/component/heretic_blood, quest.blood_marques_played, quest.quest_giver_name)
 	temper()
+	if(isturf(outlaw.loc))
+		arrival_repulse()
 	// Prevent the mob from getting instaambushed
 	outlaw.ambushable = FALSE
 	REMOVE_TRAIT(outlaw, TRAIT_NPC_EXAMINE, list(TRAIT_GENERIC, INNATE_TRAIT))
@@ -87,6 +90,28 @@
 		for(var/crime in quest.rolled_crimes)
 			accusations += "- [capitalize(crime)]"
 		to_chat(outlaw, "[span_boldnotice("You stand accused of:")]<br>[span_notice(jointext(accusations, "<br>"))]")
+
+/datum/component/notorious_combatant/proc/free_from_grabs_and_stuns()
+	var/mob/living/outlaw = parent
+	outlaw.pulledby?.stop_pulling()
+	outlaw.SetStun(0)
+	outlaw.SetKnockdown(0)
+	outlaw.SetParalyzed(0)
+	outlaw.SetImmobilized(0)
+
+/datum/component/notorious_combatant/proc/arrival_repulse()
+	var/mob/living/outlaw = parent
+	var/turf/center = get_turf(outlaw)
+	if(!center)
+		return
+	free_from_grabs_and_stuns()
+	playsound(center, 'sound/magic/repulse.ogg', 80, TRUE)
+	for(var/mob/living/M in range(NOTORIOUS_BOUNTY_ARRIVAL_REPULSE_RANGE, center))
+		if(M == outlaw || M.stat == DEAD || M.anchored || M.buckled || HAS_TRAIT(M, TRAIT_CONTRACT_SPAWNED))
+			continue
+		var/push_dir = get_dir(center, M) || pick(GLOB.alldirs)
+		new /obj/effect/temp_visual/gravpush(get_turf(M), push_dir)
+		M.safe_throw_at(get_edge_target_turf(center, push_dir), NOTORIOUS_BOUNTY_ARRIVAL_REPULSE_THROW, 1, outlaw, force = MOVE_FORCE_EXTREMELY_STRONG)
 
 /datum/component/notorious_combatant/proc/temper()
 	var/mob/living/carbon/human/outlaw = parent
