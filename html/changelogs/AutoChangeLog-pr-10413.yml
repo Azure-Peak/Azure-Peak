@@ -1,0 +1,5 @@
+author: "Ollanius"
+delete-after: True
+changes:
+  - bugfix: "Tweaks the offset of the Warstaff, Grasshand's one, to be more displaced when held in one hand. If this looks wonky, let me know."
+  - rscadd: "Gendered sprites for the snowcoat and snowdress. The old gendered requirements (forked from the longcoat) are removed too, as they're no longer necessary."
