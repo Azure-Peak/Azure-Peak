@@ -300,9 +300,7 @@
 	var/datum/component/possessed_item/cursed = GetComponent(/datum/component/possessed_item)
 	if(cursed && cursed.heresy_severity && cursed.heresy_desc)
 		return list(cursed.heresy_severity, cursed.heresy_desc)
-	if(examine_highlight_severity && examine_highlight_desc)
-		return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ODD, HERESYDESC_GRONN)
-	return null
+	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ODD, HERESYDESC_GRONN)
 
 /obj/item/clothing/neck/roguetown/psicross/inhumen/graggar/gronn
 	name = "grinning talisman" //grinning talisman
@@ -315,9 +313,7 @@
 	var/datum/component/possessed_item/cursed = GetComponent(/datum/component/possessed_item)
 	if(cursed && cursed.heresy_severity && cursed.heresy_desc)
 		return list(cursed.heresy_severity, cursed.heresy_desc)
-	if(examine_highlight_severity && examine_highlight_desc)
-		return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ODD, HERESYDESC_GRONN)
-	return null
+	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ODD, HERESYDESC_GRONN)
 
 /obj/item/clothing/neck/roguetown/psicross/dendor/gronn
 	name = "volfskinned talisman" //volfskinned talisman
