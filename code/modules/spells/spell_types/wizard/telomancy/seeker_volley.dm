@@ -27,6 +27,9 @@
 	if(QDELETED(homing_target))
 		homing = FALSE
 		return FALSE
+	if(loc == homing_target)
+		qdel(src)
+		return FALSE
 	var/desired_angle = Get_Angle(src, homing_target)
 	var/diff = closer_angle_difference(Angle, desired_angle)
 	if(!isnum(diff))

@@ -97,21 +97,10 @@
 	. = ..()
 	if(istype(to_fire, /obj/projectile/magic/seeker_orb))
 		var/obj/projectile/magic/seeker_orb/orb = to_fire
-		var/mob/living/mark = isliving(target) ? target : pick_seeker_target(user)
-		if(mark)
-			orb.set_homing_target(mark)
-			orb.original = mark
+		orb.set_homing_target(isliving(target) ? target : get_turf(target))
 		orb.Angle += ((iteration - (projectiles_per_fire + 1) / 2) * 60)
 		if(iteration != (projectiles_per_fire + 1) / 2)
 			orb.woundclass = null
-
-/datum/action/cooldown/spell/projectile/arcyne_volley/proc/pick_seeker_target(mob/user)
-	var/list/mob/living/pool = list()
-	for(var/mob/living/M in view(cast_range, user))
-		if(M.stat == DEAD)
-			continue
-		pool += M
-	return length(pool) ? pick(pool) : null
 
 /datum/action/cooldown/spell/projectile/arcyne_volley/get_spell_statistics(mob/living/user)
 	var/list/stats = ..()
