@@ -203,7 +203,14 @@ GLOBAL_DATUM_INIT(openspace_backdrop_one_for_all, /atom/movable/openspace_backdr
 
 /turf/open/transparent/openspace/proc/jump_wallpress(mob/living/carbon/human/climber)
 	var/turf/fucking_turf = get_turf(climber)
-	if(!istype(fucking_turf, /turf/open/transparent/openspace/)) //oh yeah, if u land on anything which isnt openspace, you should probably fall
+	var/list/random_shit_under_climber = list() //ripped from climbing_lfwb debuff
+	for(var/obj/structure/flora/newbranch/branch in fucking_turf)
+		random_shit_under_climber += branch
+	for(var/obj/machinery/light/rogue/chand/chandelier in fucking_turf)
+		random_shit_under_climber += chandelier
+	for(var/obj/structure/kybraxor/fucking_hatch in fucking_turf)
+		random_shit_under_climber += fucking_hatch
+	if(!istype(fucking_turf, /turf/open/transparent/openspace) || random_shit_under_climber.len) //oh yeah, if u land on anything which isnt openspace, you should probably fall
 		climber.zfalling = FALSE
 	if(fucking_turf == src) //if we are still on the same turf, climb, other wise no climb.
 		wallpress(climber, TRUE) //tell the proc that we need to quick climb.
