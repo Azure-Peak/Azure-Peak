@@ -1,0 +1,4 @@
+author: "JustSomeGal"
+delete-after: True
+changes:
+  - rscadd: "Wildshaping into a form that has Dodge Expert will now set your defense mode to parry (it reverts to whatever it was before when you shift back)"
