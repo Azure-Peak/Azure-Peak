@@ -179,16 +179,17 @@
 		"Vis, a me discede!",
 	)
 	fixed_spells = list(
-		/datum/action/cooldown/spell/projectile/basic_offensive,
-		/datum/action/cooldown/spell/crush,
-		/datum/action/cooldown/spell/gravity,
-		/datum/action/cooldown/spell/telegraphed_strike/kinetic_burst,
-		/datum/action/cooldown/spell/arcyne_forge,
+		/datum/action/cooldown/spell/breach,
+		/datum/action/cooldown/spell/kinetic_pulse,
+		/datum/action/cooldown/spell/mass_displace/fetch,
+		/datum/action/cooldown/spell/mass_displace/repel,
+		/datum/action/cooldown/spell/projectile/fetch,
+		/datum/action/cooldown/spell/projectile/repel,
 		/datum/action/cooldown/spell/levitation,
 	)
 	variants = list(
 		"mastery" = list(
-			VARIANT_ADDITIVE =/datum/action/cooldown/spell/mass_crush,
+			VARIANT_ADDITIVE =/datum/action/cooldown/spell/breach_storm,
 		),
 	)
 

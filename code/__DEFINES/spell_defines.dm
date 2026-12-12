@@ -206,9 +206,9 @@
 #define LIGHTNING_ADAPTATION_COOLDOWN 15 SECONDS
 #define MT_LIGHTNING_ADAPTATION "lightning_adaptation"
 
-// Gravity Specific constants
-#define GRAVITY_ADAPTATION_COOLDOWN 15 SECONDS
-#define MT_GRAVITY_ADAPTATION "gravity_adaptation"
+// Kinesis Specific constants
+#define KINETIC_ADAPTATION_COOLDOWN 15 SECONDS
+#define MT_KINETIC_ADAPTATION "kinetic_adaptation"
 
 // Temporary — move back to components.dm once PR #6301 merges
 #define COMSIG_MOB_KICKED_SUCCESSFUL "mob_kicked_successful" //from /mob/living/proc/try_kick(). Sent to target after a kick lands (past dodge/parry).
