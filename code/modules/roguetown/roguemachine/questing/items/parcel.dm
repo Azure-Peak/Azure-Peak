@@ -58,7 +58,7 @@
 	return area_jobs[area_type] || list("Steward", "Merchant")
 
 /obj/item/parcel/attackby(obj/item/I, mob/user)
-	if(istype(I, /obj/item/parcel) || I.w_class > WEIGHT_CLASS_BULKY || length(contained_items))
+	if(istype(I, /obj/item/parcel) || I.w_class > WEIGHT_CLASS_BULKY || length(contained_items) || (istype(I, /obj/item/cooking/platter) && length(I.contents)))
 		to_chat(user, span_warning("You can't wrap this in [src]."))
 		return
 
