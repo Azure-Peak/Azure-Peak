@@ -23,9 +23,6 @@ T1 Enchantments below here*/
 	. += span_info(effects_pretty)
 
 /obj/item/enchantmentscroll/attack_obj(obj/item/O, mob/living/user)
-	if(!isarcyne(user))
-		to_chat(user, span_warning("You've no idea how to draw the runes needed to use this."))
-		return FALSE
 	if(O.unenchantable)
 		to_chat(user, span_warning("You cannot enchant this item."))
 		return FALSE
