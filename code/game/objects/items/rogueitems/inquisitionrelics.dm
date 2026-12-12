@@ -456,7 +456,7 @@ Inquisitorial armory down here
 
 	if(ishuman(A) && on && (user.used_intent.type == /datum/intent/bless))
 		var/mob/living/carbon/human/H = A
-		if(!user.mind?.assigned_role == "Absolver")
+		if(user.mind?.assigned_role != "Absolver")
 			to_chat(user, span_warning("The Golgatha feels... heavier than it should. Why? Why would I do this? Did He not suffer enough?"))
 			user.emote("cry")
 			return

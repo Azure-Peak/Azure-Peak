@@ -61,6 +61,9 @@
 		to_chat(owner, span_warning("You see no holy nor profane cross through which to work this exchange."))
 		return FALSE
 
+	if(!target.check_revive(owner))
+		return FALSE
+
 	// Check whether the soul can actually be revived, cos i revived someone who was pmuch departed lol oops!!
 	if(!target.revive_check(owner))
 		return FALSE
@@ -125,6 +128,7 @@
 	target.mind.remove_antag_datum(/datum/antagonist/zombie)
 	target.remove_status_effect(/datum/status_effect/debuff/rotted_zombie)
 	target.apply_status_effect(/datum/status_effect/debuff/revived)
+	addtimer(CALLBACK(target, GLOBAL_PROC_REF(deathmark), target), DEATHMARK_GRACE_PERIOD)
 
 	// any additional flavortext goes here
 	if(choice == "Waiver")
