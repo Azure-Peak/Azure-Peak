@@ -209,6 +209,7 @@
 	character.adjust_skillrank_up_to(/datum/skill/misc/riding, 4, TRUE)
 	var/mob/living/simple_animal/hostile/retaliate/rogue/saiga/tame/saddled/steed = new(get_turf(character))
 	steed.claim(character)
+	steed.brand_starting_mount(character)
 
 /datum/special_trait/spring_in_my_step
 	name = "Spring in my Step"
