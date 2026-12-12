@@ -75,3 +75,30 @@
 		"HA! IS THAT ALL?!",
 		"MISSED!",
 	)
+
+/datum/npc_voice/sea_raider/orc
+	engage = list(
+		"MURDER AND PILLAGE!",
+		"FOR THE CHIEF!",
+		"PRAY TO YOUR FALSE GODS FOR A QUICK DEATH!",
+		"IN THE NAME OF THE CHIEF!",
+		"PLUNDER AND KILL!",
+		"MAIM AND PILLAGE!",
+		"LAMBS TO THE SLAUGHTER!",
+		"BEG YOUR FALSE GODS FOR A SWIFT RELEASE!",
+		"*rage",
+		"Beware!",
+	)
+	idle = list(
+		"Praise be Graggar!",
+		"Long live the Chief!",
+		"So far away from home...",
+		"The Chief would be proud of us.",
+		"We'll find a nice slave.",
+		"Keep your blade sharp.",
+		"Bah, stupid land... stupid weather.",
+		"I spit on these so called Divine Pantheons.",
+		"Raining again...",
+		"So Hungry...",
+		"I need more moondust...",
+	)
