@@ -1,4 +1,3 @@
-#define GNOLL_STEALTH_TIMER 60 SECONDS
 #define GNOLL_ABDUCT_TIMER 20 SECONDS
 #define GNOLL_ABDUCT_DAMAGE_TRESHOLD 100
 
@@ -296,63 +295,11 @@
 		gnoll.visible_message(span_notice("A piece of [loot.name] is put down by a bloody ethereal hand, poised neatly by the gnoll's corpse."))
 		death_loot_given = TRUE
 
-/datum/component/gnoll_combat_tracker/proc/can_cast_stealth()
-	// Returns TRUE if 1 minute has passed
-	var/mob/living/carbon/human/H = parent
-	var/datum/status_effect/vampiric_fury/F = H.has_status_effect(/datum/status_effect/vampiric_fury)
-	if(F)
-		to_chat(H, span_userdanger("You are too furious to concentrate on stealth!"))
-		return FALSE
-	return (world.time >= last_damage_time + GNOLL_STEALTH_TIMER)
-
 /datum/component/gnoll_combat_tracker/proc/get_recent_damage()
 	if(world.time >= last_damage_time + GNOLL_ABDUCT_TIMER)
 		damage_taken = 0
 	return damage_taken
 
-/obj/effect/proc_holder/spell/invoked/invisibility/gnoll
-	name = "Stalk"
-	desc = "Fade from view. Lasts until you attack. Taking damage makes it impossible to go invisible for a minute."
-	var/obj/effect/proc_holder/spell/invoked/gnoll_sniff/sniff_spell
-	recharge_time = 2 MINUTES
-	overlay_icon = 'icons/mob/actions/gnollmiracles.dmi'
-	action_icon = 'icons/mob/actions/gnollmiracles.dmi'
-	overlay_state = "stalk"
-	action_icon_state = "stalk"
-	ignore_combat_tag = TRUE
-
-/obj/effect/proc_holder/spell/invoked/invisibility/gnoll/cast(list/targets, mob/living/user)
-	var/mob/living/target = user
-	if(!isliving(target))
-		revert_cast()
-		return FALSE
-
-	// Check Damage Tracker Component
-	var/datum/component/gnoll_combat_tracker/tracker = user.GetComponent(/datum/component/gnoll_combat_tracker)
-	if(tracker && !tracker.can_cast_stealth())
-		var/wait = (tracker.last_damage_time + 60 SECONDS - world.time) / 10
-		to_chat(user, span_warning("Your blood is pumping too fast to use it to shroud yourself! Wait [round(wait)] seconds."))
-		revert_cast()
-		return FALSE
-
-	if(target.anti_magic_check(TRUE, TRUE))
-		revert_cast()
-		return FALSE
-
-	// Practically indefinite
-	var/base_dur = 999 MINUTES
-
-	target.visible_message(span_warning("[target] vanishes into the scent of the hunt!"), span_notice("You vanish, the hunt guides your shadows."))
-
-	animate(target, alpha = 0, time = 1 SECONDS, easing = EASE_IN)
-	target.mob_timers[MT_INVISIBILITY] = world.time + base_dur
-
-	addtimer(CALLBACK(target, TYPE_PROC_REF(/mob/living, update_sneak_invis), TRUE), base_dur)
-	addtimer(CALLBACK(target, TYPE_PROC_REF(/atom/movable, visible_message), span_warning("[target] lunges out of the shadows!"), span_notice("Your invisibility fades.")), base_dur)
-
-	return TRUE
-
-#undef GNOLL_STEALTH_TIMER
 #undef GNOLL_ABDUCT_TIMER
 #undef GNOLL_ABDUCT_DAMAGE_TRESHOLD
 
