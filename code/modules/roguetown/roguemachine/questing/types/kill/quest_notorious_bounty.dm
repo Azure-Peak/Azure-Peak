@@ -59,6 +59,7 @@
 	var/list/watched_fighters = list()
 	var/list/interference_strikes = list()
 	var/list/interference_struck_at = list()
+	var/list/interference_hunted_warned = list()
 	var/list/interference_forces = list()
 	var/datum/targetting_datum/basic/marked/interference_targetting
 	var/interference_levy_type = /mob/living/carbon/human/species/human/northern/militia
@@ -643,6 +644,7 @@
 	outside_warned.Cut()
 	interference_strikes.Cut()
 	interference_struck_at.Cut()
+	interference_hunted_warned.Cut()
 	for(var/datum/weakref/W as anything in interference_forces.Copy())
 		despawn_interference_force(W)
 	for(var/datum/weakref/W as anything in watched_fighters)
@@ -780,6 +782,11 @@
 		return
 	var/datum/weakref/W = WEAKREF(intruder)
 	if((W in engaged_hunters) || (W in fled_hunters) || interference_strikes[W] >= NOTORIOUS_BOUNTY_INTERFERENCE_STRIKES)
+		return
+	if(victim.has_flaw(/datum/charflaw/hunted))
+		if(!(W in interference_hunted_warned))
+			interference_hunted_warned += W
+			to_chat(intruder, span_warning("You're interfering in a Notorious Contract, but the target is HUNTED. No reinforcements will appear so long as you only attack them."))
 		return
 	if((W in interference_struck_at) && world.time - interference_struck_at[W] < NOTORIOUS_BOUNTY_INTERFERENCE_STRIKE_GAP)
 		return

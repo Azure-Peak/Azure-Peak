@@ -179,6 +179,7 @@
 	forms_worn += copied_name
 	form_registered = TRUE
 	mirror_gear(target)
+	mirror_traits(target, TRUE)
 	var/controller_type = mirror_magic(target)
 	if(!controller_type && _find_archer_bow(src))
 		controller_type = /datum/ai_controller/human_npc/archer
@@ -331,11 +332,14 @@
 	STALUC = target.STALUC
 	recalculate_pain_threshold()
 
-/mob/living/carbon/human/species/human/northern/doppelganger/proc/mirror_traits(mob/living/carbon/human/target)
+/mob/living/carbon/human/species/human/northern/doppelganger/proc/mirror_traits(mob/living/carbon/human/target, dressed = FALSE)
 	var/static/list/copied_sources = list(JOB_TRAIT, TRAIT_VIRTUE, TRAIT_GENERIC)
 	var/static/list/uncopied_traits = list(TRAIT_PACIFISM)
+	var/static/list/dress_refusals = list(TRAIT_NUDIST, TRAIT_SHIRTLESS, TRAIT_INHUMEN_ANATOMY)
 	for(var/trait in target.status_traits)
 		if(trait in uncopied_traits)
+			continue
+		if(dressed != (trait in dress_refusals))
 			continue
 		for(var/source in target.status_traits[trait] & copied_sources)
 			ADD_TRAIT(src, trait, source)
@@ -387,6 +391,8 @@
 		var/obj/item/copy = copy_item(target.held_items[hand_index])
 		if(copy && !put_in_hand(copy, hand_index))
 			qdel(copy)
+	if(target.skin_armor && !istype(target.skin_armor, /obj/item/clothing/suit/roguetown/armor/manual/arcyne_ward))
+		skin_armor = copy_item(target.skin_armor)
 
 /mob/living/carbon/human/species/human/northern/doppelganger/proc/copy_item(obj/item/original)
 	if(!istype(original) || (original.item_flags & ABSTRACT) || istype(original, /obj/item/grabbing))
