@@ -225,7 +225,7 @@
 		. += thing?.slowdown
 
 /mob/living/carbon/human/doUnEquip(obj/item/I, force, newloc, no_move, invdrop = TRUE, silent = FALSE)
-	if(I && no_move && !force && HAS_TRAIT(I, TRAIT_NODROP) && HAS_TRAIT(src, TRAIT_CONJURED_SUMMON))
+	if(I && no_move && !force && HAS_TRAIT(I, TRAIT_NODROP) && (HAS_TRAIT(src, TRAIT_CONJURED_SUMMON) || I.GetComponent(/datum/component/item_on_drop/dust)))
 		force = TRUE
 	var/index = get_held_index_of_item(I)
 	. = ..() //See mob.dm for an explanation on this and some rage about people copypasting instead of calling ..() like they should.

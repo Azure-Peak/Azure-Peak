@@ -21,6 +21,9 @@
 #define QUEST_FACTION_MOUNTAIN_TROLL "mountain_troll"
 #define QUEST_FACTION_BOG_TROLL "bog_troll"
 #define QUEST_FACTION_EARTH_ELEMENTAL "earth_elemental"
+#define QUEST_FACTION_ZIZITE_CULT "zizite_cult"
+#define QUEST_FACTION_GRAGGARITE_CULT "graggarite_cult"
+#define QUEST_FACTION_DOPPELGANGER "doppelganger"
 #define QUEST_FACTION_GM "gm"
 
 #define FACTION_CAT_HUMANOID "humanoid"
@@ -49,6 +52,7 @@
 #define WRIT_TYPE_RECOVERY "recovery"
 #define WRIT_TYPE_CARRIAGE "carriage"
 #define WRIT_TYPE_TOWNER "towner"
+#define WRIT_TYPE_PURGE "purge"
 
 
 

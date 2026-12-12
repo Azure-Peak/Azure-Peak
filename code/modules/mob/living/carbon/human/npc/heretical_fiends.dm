@@ -61,6 +61,7 @@
 	a_intent = INTENT_HELP
 	d_intent = INTENT_DODGE
 	possible_mmb_intents = list(INTENT_BITE, INTENT_JUMP, INTENT_KICK, INTENT_SPECIAL)
+	threat_point = THREAT_TRASH
 
 /mob/living/carbon/human/species/human/northern/heretical_fiend_no_gear/zizo_cultist/ambush
 

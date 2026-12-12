@@ -126,6 +126,51 @@
 	melee = SKILL_LEVEL_JOURNEYMAN
 	athletics = SKILL_LEVEL_APPRENTICE
 
+/datum/npc_archetype/goblin/chief
+	name = "Goblin Chief"
+	job = "Goblin Chief"
+	threat_point = THREAT_ELITE
+	statpack = /datum/npc_statpack/goblin/chief
+	stat_modifiers = null
+	armor_training = ARMOR_CLASS_HEAVY
+	brawl = SKILL_LEVEL_EXPERT
+	traits = list(
+		TRAIT_BIGGUY,
+		TRAIT_NOMOOD,
+		TRAIT_NOHUNGER,
+		TRAIT_LEECHIMMUNE,
+		TRAIT_BREADY,
+		TRAIT_NOPAIN,
+		TRAIT_NOPAINSTUN,
+		TRAIT_RAGE,
+	)
+	skills = list(
+		/datum/skill/combat/maces = SKILL_LEVEL_EXPERT,
+		/datum/skill/combat/axes = SKILL_LEVEL_EXPERT,
+		/datum/skill/combat/whipsflails = SKILL_LEVEL_EXPERT,
+		/datum/skill/combat/shields = SKILL_LEVEL_JOURNEYMAN,
+	)
+	loadouts = list(
+		/datum/npc_loadout/kit/goblin_chief,
+		list(
+			/datum/npc_loadout/weapon/goblin_chief/mace,
+			/datum/npc_loadout/weapon/goblin_chief/greataxe,
+			/datum/npc_loadout/weapon/goblin_chief/flail,
+		),
+	)
+
+/datum/npc_statpack/goblin
+	abstract_type = /datum/npc_statpack/goblin
+
+/datum/npc_statpack/goblin/chief
+	strength = 16
+	speed = 12
+	constitution = 20
+	willpower = 12
+	perception = 6
+	intelligence = 8
+	luck = 10
+
 //** GEAR **//
 
 /datum/npc_loadout/kit/goblin_spear
@@ -228,6 +273,34 @@
 /datum/npc_loadout/kit/goblin_aetherknife
 	armor = /obj/item/clothing/suit/roguetown/armor/leather/hide/goblin
 	spells = list(/datum/action/cooldown/spell/aetherknife)
+
+/datum/npc_loadout/kit/goblin_chief
+	armor = /obj/item/clothing/suit/roguetown/armor/plate/cuirass/iron/goblin
+	head = /obj/item/clothing/head/roguetown/helmet/goblin
+	belt = /obj/item/storage/belt/rogue/leather
+	beltl = /obj/item/flashlight/flare/torch/lantern/prelit
+	beltr = /obj/item/rogueweapon/stoneaxe/handaxe
+	backr = /obj/item/storage/backpack/rogue/satchel
+	backpack_contents = list(
+		/obj/item/reagent_containers/glass/bottle/waterskin/water,
+		/obj/item/reagent_containers/glass/bottle/alchemical/healthpot,
+		/obj/item/natural/whetstone,
+	)
+
+/datum/npc_loadout/weapon/goblin_chief
+	abstract_type = /datum/npc_loadout/weapon/goblin_chief
+
+/datum/npc_loadout/weapon/goblin_chief/mace
+	r_hand = /obj/item/rogueweapon/mace/steel
+	l_hand = /obj/item/rogueweapon/shield/heater
+
+/datum/npc_loadout/weapon/goblin_chief/greataxe
+	r_hand = /obj/item/rogueweapon/greataxe
+	backl = /obj/item/rogueweapon/scabbard/gwstrap
+
+/datum/npc_loadout/weapon/goblin_chief/flail
+	r_hand = /obj/item/rogueweapon/flail
+	l_hand = /obj/item/rogueweapon/shield/heater
 
 //** HOBGOBLIN **//
 

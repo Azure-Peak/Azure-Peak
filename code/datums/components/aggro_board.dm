@@ -23,9 +23,11 @@
 		return COMPONENT_INCOMPATIBLE
 
 	var/mob/living/living_mob = parent
-	living_mob.AddElement(/datum/element/relay_attackers)
+	if(HAS_TRAIT(living_mob, TRAIT_AI_DISABLED))
+		return COMPONENT_INCOMPATIBLE_SILENT
 	if(!living_mob.ai_controller)
 		return COMPONENT_INCOMPATIBLE
+	living_mob.AddElement(/datum/element/relay_attackers)
 
 	// Initialize the aggro table
 	living_mob.ai_controller.blackboard[BB_MOB_AGGRO_TABLE] = list()

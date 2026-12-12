@@ -83,6 +83,8 @@ GLOBAL_LIST_INIT(quest_prototypes, build_quest_prototypes())
 	var/signed_at_ledger = FALSE // Only contracts signed at the ledger should be subject to haircut
 	var/proclaimed = FALSE
 	var/proclamation_allowed = FALSE
+	var/proclaim_label = "Proclaim"
+	var/proclaim_help = QUEST_PROCLAMATION_HELP
 	var/fellowship_threat_mult = 1
 	var/fellowship_reward_mult = 1
 	var/fellowship_split_payout = FALSE
@@ -283,9 +285,6 @@ GLOBAL_LIST_INIT(quest_prototypes, build_quest_prototypes())
 /datum/quest/proc/may_trigger(turf/scroll_turf)
 	return TRUE
 
-/datum/quest/proc/fight_underway_near(turf/T)
-	return FALSE
-
 /datum/quest/proc/materialize(obj/effect/landmark/quest_spawner/landmark)
 	return TRUE
 
@@ -311,6 +310,9 @@ GLOBAL_LIST_INIT(quest_prototypes, build_quest_prototypes())
 /datum/quest/proc/mark_complete()
 	complete = TRUE
 	quest_scroll?.update_quest_text()
+
+/datum/quest/proc/get_extra_explanation()
+	return null
 
 /datum/quest/proc/fits_region(datum/threat_region/TR)
 	return TR.tp_budget_multiplier >= (get_difficulty_term("min_region_tp_mult") || 0)
@@ -461,7 +463,7 @@ GLOBAL_LIST_INIT(quest_prototypes, build_quest_prototypes())
 		. += M
 
 /datum/quest/proc/count_fellowship_extras(mob/living/user)
-	return max(0, length(available_fellowship_members(user)) - max(1, required_fellowship_size))
+	return max(0, SSquestpool.debug_party_count(length(available_fellowship_members(user))) - max(1, required_fellowship_size))
 
 /datum/quest/proc/count_fellowship_missing(mob/living/user)
 	return max(0, required_fellowship_size - length(available_fellowship_members(user)))
@@ -489,6 +491,9 @@ GLOBAL_LIST_INIT(quest_prototypes, build_quest_prototypes())
 	if(!F || F != roster_fellowship_ref?.resolve())
 		return FALSE
 	return F.payout_mode == FELLOWSHIP_PAYOUT_SPLIT
+
+/datum/quest/proc/is_reward_barred(mob/living/M)
+	return FALSE
 
 /datum/quest/proc/fellowship_shares(amount, mob/living/fallback)
 	. = list()

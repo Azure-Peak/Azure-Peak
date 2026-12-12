@@ -353,9 +353,9 @@ have ways of interacting with a specific atom and control it. They posses a blac
 	clear_blackboard_key(BB_BASIC_MOB_CURRENT_TARGET_HIDING_LOCATION)
 	SEND_SIGNAL(pawn, COMSIG_LIVING_NPC_BARK, NPC_BARK_LOST_TARGET, target)
 
-/datum/ai_controller/proc/forget_target(atom/target)
-	if(blackboard[BB_TARGET_LAST_SEEN] == target)
-		SEND_SIGNAL(pawn, COMSIG_LIVING_NPC_BARK, NPC_BARK_GAVE_UP, target)
+/datum/ai_controller/proc/forget_target(atom/target, bark_event = NPC_BARK_GAVE_UP)
+	if(bark_event && blackboard[BB_TARGET_LAST_SEEN] == target)
+		SEND_SIGNAL(pawn, COMSIG_LIVING_NPC_BARK, bark_event, target)
 	clear_blackboard_key(BB_TARGET_SEARCH_TURF)
 	if(blackboard[BB_TARGET_LAST_SEEN] == target)
 		clear_blackboard_key(BB_TARGET_LAST_SEEN)

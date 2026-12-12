@@ -89,7 +89,7 @@ GLOBAL_LIST_EMPTY(last_words)
 #undef DUST_ANIMATION_TIME
 
 /mob/living/proc/spawn_dust(just_ash = FALSE)
-	if(contract_spawned)
+	if(HAS_TRAIT(src, TRAIT_CONTRACT_SPAWNED))
 		return
 	for(var/i in 1 to 3)
 		new /obj/item/natural/ash(loc)
@@ -196,7 +196,7 @@ GLOBAL_LIST_EMPTY(last_words)
 		gib()
 		return TRUE
 
-	if(client && !contract_spawned && !gibbed)
+	if(client && !HAS_TRAIT(src, TRAIT_CONTRACT_SPAWNED) && !gibbed)
 		if(!mind?.has_antag_datum(/datum/antagonist/skeleton) && !HAS_TRAIT(src, TRAIT_SECONDLIFE) && !HAS_TRAIT(src, TRAIT_IWASROTCURED) && !HAS_TRAIT(src, TRAIT_UNFORGIVABLE))
 			for(var/mob/living/player in GLOB.player_list)
 				if(player.stat == DEAD)

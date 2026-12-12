@@ -430,6 +430,8 @@
 #define COMSIG_HUMAN_DISARM_HIT	"human_disarm_hit"	//Hit by successful disarm attack (mob/living/carbon/human/attacker,zone_targeted)
 #define COMSIG_JOB_RECEIVED "job_received"										//Whenever EquipRanked is called, called after job is set
 #define COMSIG_HUMAN_LIFE "human_life"
+/// Tells the receiver that a doppelganger has taken someone's form: (mob/living/carbon/human/target)
+#define COMSIG_DOPPELGANGER_TOOK_FORM "doppelganger_took_form"
 
 // /datum/species signals
 #define COMSIG_SPECIES_GAIN "species_gain"						//from datum/species/on_species_gain(): (datum/species/new_species, datum/species/old_species)

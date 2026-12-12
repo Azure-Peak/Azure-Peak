@@ -405,11 +405,10 @@
 	intelligence = 5
 
 /datum/npc_statpack/skeleton/lich
-	strength = 20
+	strength = 15
 	speed = 10
-	constitution = 20
-	willpower = 20
-	perception = 20
+	constitution = 15
+	willpower = 13
 	intelligence = 1
 
 //** FLAVOR **//
@@ -708,6 +707,9 @@
 	l_hand = /obj/item/rogueweapon/shield/tower/metal/alloy
 
 /datum/npc_loadout/weapon/lich_knight
+	beltl = /obj/item/rogueweapon/sword
+	beltr = /obj/item/flashlight/flare/torch/lantern/prelit
+	backpack_contents = list(/obj/item/natural/whetstone)
 	weapons = list(
 		list(/obj/item/rogueweapon/eaglebeak/lucerne),
 		list(/obj/item/rogueweapon/greatsword/zwei),

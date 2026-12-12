@@ -25,10 +25,13 @@ export type QuestRow = {
   timer_label: string | null;
   timer_seconds: number;
   is_kill: boolean;
+  open_outlaws: number;
 };
 
 type Data = {
   debug_mode: boolean;
+  debug_party_size: number;
+  can_return: boolean;
   quests: QuestRow[];
   quest_types: string[];
   towner_types: string[];
@@ -108,6 +111,32 @@ export const QuestDebugPanel = () => {
               Remove the fellowship size and self issue checks.
             </Box>
           )}
+          <Stack align="center" mt={1}>
+            <Stack.Item>
+              <Dropdown
+                width="14em"
+                selected={String(data.debug_party_size || 0)}
+                options={[0, 1, 2, 3, 4, 5, 6, 7, 8].map((size) => ({
+                  value: String(size),
+                  displayText:
+                    size === 0 ? 'Real party size' : `Count as ${size} fellows`,
+                }))}
+                onSelected={(value) => act('set_party_size', { size: value })}
+              />
+            </Stack.Item>
+            <Stack.Item color="label">
+              Only applies while debug mode is on.
+            </Stack.Item>
+            <Stack.Item>
+              <Button
+                icon="person-walking-arrow-loop-left"
+                disabled={!data.can_return}
+                onClick={() => act('return_body')}
+              >
+                Return to body
+              </Button>
+            </Stack.Item>
+          </Stack>
         </Section>
 
         <Section title="Issue Contract">
@@ -273,6 +302,14 @@ export const QuestDebugPanel = () => {
                           tooltip="Fire the running timer now (hunt or wave timeout, end of intermission, blockade arrival, blockade final wave)"
                           disabled={!q.timer_label}
                           onClick={() => act('skip_timer', { ref: q.ref })}
+                        />
+                      </Stack.Item>
+                      <Stack.Item>
+                        <Button
+                          icon="mask"
+                          tooltip="Take control of one of this contract's outlaws or lieutenants, as a ghost would"
+                          disabled={!q.open_outlaws}
+                          onClick={() => act('play_outlaw', { ref: q.ref })}
                         />
                       </Stack.Item>
                       <Stack.Item>

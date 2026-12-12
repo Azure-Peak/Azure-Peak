@@ -307,7 +307,7 @@ GLOBAL_LIST_INIT(melee_combat_skills, list( \
 	for(var/mob/living/L in range(AMBUSH_FIGHT_RANGE, src))
 		if(L == src || L.stat == DEAD)
 			continue
-		if(L.contract_spawned)
+		if(HAS_TRAIT(L, TRAIT_CONTRACT_SPAWNED))
 			return TRUE
 		var/mob/living/fighting
 		if(istype(L.ai_controller, /datum/ai_controller))

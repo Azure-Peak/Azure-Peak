@@ -27,6 +27,7 @@
 #define QUEST_TOWNER_VALUABLES "Valuables"
 #define QUEST_TOWNER_FISHER_CARRIAGE "Fisher Carriage"
 #define QUEST_NOTORIOUS_BOUNTY "Notorious Bounty"
+#define QUEST_PURGE "Purge"
 #define QUEST_GM_KILL "Special Hunt"
 #define QUEST_GM_RECOVERY "Special Recovery"
 
@@ -36,11 +37,12 @@
 #define QUEST_CHRONICLE_ORDER_INCURSION 4
 #define QUEST_CHRONICLE_ORDER_BOUNTY 5
 #define QUEST_CHRONICLE_ORDER_NOTORIOUS_BOUNTY 6
-#define QUEST_CHRONICLE_ORDER_RECOVERY 7
-#define QUEST_CHRONICLE_ORDER_RETRIEVAL 8
-#define QUEST_CHRONICLE_ORDER_COURIER 9
-#define QUEST_CHRONICLE_ORDER_BLOCKADE_DEFENSE 10
-#define QUEST_CHRONICLE_ORDER_HOARD_RECOVERY 11
+#define QUEST_CHRONICLE_ORDER_PURGE 7
+#define QUEST_CHRONICLE_ORDER_RECOVERY 8
+#define QUEST_CHRONICLE_ORDER_RETRIEVAL 9
+#define QUEST_CHRONICLE_ORDER_COURIER 10
+#define QUEST_CHRONICLE_ORDER_BLOCKADE_DEFENSE 11
+#define QUEST_CHRONICLE_ORDER_HOARD_RECOVERY 12
 #define QUEST_CHRONICLE_ORDER_TOWNER 20
 #define QUEST_CHRONICLE_ORDER_GM 30
 #define QUEST_CHRONICLE_ORDER_DEFAULT 100
@@ -97,6 +99,7 @@
 
 #define QUEST_POOL_KILL "kill"
 #define QUEST_POOL_EVERGREEN "evergreen"
+#define QUEST_POOL_NOTORIOUS "notorious"
 
 // Relative odds of each type to generate within their own pool
 // KILL pool (Kill quests dependent on regional threats to generate)
@@ -106,11 +109,13 @@
 #define QUEST_POOL_WEIGHT_INCURSION 10
 #define QUEST_POOL_WEIGHT_BOUNTY 15
 #define QUEST_POOL_WEIGHT_RECOVERY 5
-#define QUEST_POOL_WEIGHT_NOTORIOUS_BOUNTY 5
 
 // EVERGREEN pool (Fetch quests that will always be available)
 #define QUEST_POOL_WEIGHT_RETRIEVAL 55
 #define QUEST_POOL_WEIGHT_COURIER 45
+
+// NOTORIOUS pool - We don't want them to compete with regular quests or their landmarks.
+#define QUEST_POOL_WEIGHT_NOTORIOUS_BOUNTY 100
 
 #define QUEST_POOL_UNDERSTOCK_WEIGHT_MULT 10
 
@@ -225,7 +230,6 @@
 #define QUEST_POOL_ROUNDSTART_MULT 1.5
 #define QUEST_POOL_ROUNDSTART_GRACE (10 MINUTES)
 #define QUEST_POOL_ROUNDSTART_JITTER (30 MINUTES)
-#define QUEST_POOL_LANDMARK_RESERVE 2
 
 #define QUEST_POOL_SCARCE_MULT 0.5
 #define QUEST_POOL_SCARCITY_TIME (90 MINUTES)
@@ -241,6 +245,7 @@
 #define QUEST_ISSUE_STATUS_WITHDRAWN "withdrawn"
 #define QUEST_ISSUE_STATUS_FAILED "failed"
 #define QUEST_ISSUE_STATUS_ABANDONED "abandoned"
+#define QUEST_ISSUE_STATUS_COMPLETED "completed"
 
 // Per CKEY cap
 #define QUEST_TAKE_COOLDOWN (10 MINUTES)
@@ -259,50 +264,85 @@
 #define QUEST_GUARDIAN_LEASH_GRACE (2 MINUTES)
 #define QUEST_GUARDIAN_LEASH_TICK (10 SECONDS)
 #define QUEST_GUARDIAN_LEASH_WATCH_RANGE 9
-#define QUEST_TRIGGER_BLOCK_RANGE 15
 #define QUEST_TRIGGER_BLOCK_WARN_COOLDOWN (20 SECONDS)
 // Measured as the time deducted from the timer
 #define QUEST_KILL_HUNT_WARN_EARLY (2 MINUTES)
 #define QUEST_KILL_HUNT_WARN_FINAL (30 SECONDS)
 #define QUEST_MOB_FRESHSPAWN_TIME (60 SECONDS)
+// Contract mobs let go of someone outside the contract's party after chasing them this long without being struck.
+#define QUEST_MOB_PURSUIT_LIMIT (15 SECONDS)
 // Rename after a delay so subtype after_creation() timers don't override it.
 #define QUEST_BOSS_RENAME_DELAY (2 SECONDS)
+// Delay for marking the contract gears
+#define CONTRACT_GEAR_MARK_DELAY (3 SECONDS)
 #define QUEST_RINGLEADER_MAX_BUDGET_SHARE 0.5
 
 #define QUEST_LANDMARK_MAX_LOCK_DURATION (60 MINUTES)
 
 
-#define NOTORIOUS_BOUNTY_POLL_TIME (15 SECONDS)
+#define NOTORIOUS_BOUNTY_POLL_TIME (10 SECONDS)
 #define NOTORIOUS_BOUNTY_POLL_WIDTH 520
 #define NOTORIOUS_BOUNTY_POLL_HEIGHT 260
 #define NOTORIOUS_BOUNTY_PROX_RANGE 35
+#define NOTORIOUS_BOUNTY_ARRIVAL_REPULSE_RANGE 2
+#define NOTORIOUS_BOUNTY_ARRIVAL_REPULSE_THROW 3
 
 #define NOTORIOUS_BOUNTY_HUNT_TIMER (12 MINUTES)
-#define NOTORIOUS_BOUNTY_LEASH_RANGE 21 // 3 screens
-#define NOTORIOUS_BOUNTY_DRAW_IN_RANGE (NOTORIOUS_BOUNTY_LEASH_RANGE + 9)
+#define NOTORIOUS_BOUNTY_MAX_PER_PARTY 2
+#define NOTORIOUS_BOUNTY_LEASH_RANGE 40
 #define NOTORIOUS_BOUNTY_GROUND_TICK (2 SECONDS)
-#define BATTLEGROUND_LEASH_MESSAGE_COOLDOWN (3 SECONDS)
+#define NOTORIOUS_BOUNTY_FLEE_TIME (60 SECONDS)
+#define NOTORIOUS_BOUNTY_FLEE_REFILL_RATE 0.5
+#define NOTORIOUS_BOUNTY_FLEE_REFILL_LINE "Being near the center will replenish [NOTORIOUS_BOUNTY_GROUND_TICK * NOTORIOUS_BOUNTY_FLEE_REFILL_RATE / (1 SECONDS)] second of time per [NOTORIOUS_BOUNTY_GROUND_TICK / (1 SECONDS)] seconds inside."
+#define NOTORIOUS_BOUNTY_FLEE_WARN_STEP (10 SECONDS)
+#define NOTORIOUS_BOUNTY_FLEE_SOUND 'sound/misc/boatbell.ogg'
+#define NOTORIOUS_BOUNTY_INTERFERENCE_STRIKES 3
+#define NOTORIOUS_BOUNTY_INTERFERENCE_STRIKE_GAP (2 SECONDS)
+#define NOTORIOUS_BOUNTY_INTERFERENCE_TP 60
+#define NOTORIOUS_BOUNTY_INTERFERENCE_CAP 6
+#define NOTORIOUS_BOUNTY_INTERFERENCE_LEVY_TP THREAT_MODERATE
+#define NOTORIOUS_BOUNTY_INTERFERENCE_SPAWN_RANGE 4
+#define NOTORIOUS_BOUNTY_INTERFERENCE_FILTER "interference_outline"
+#define NOTORIOUS_BOUNTY_INTERFERENCE_COLOR_LEVY "#3b82f6"
+#define NOTORIOUS_BOUNTY_INTERFERENCE_COLOR_OUTLAW "#dc2626"
 #define NOTORIOUS_BOUNTY_HUNT_TICK (10 SECONDS)
 #define NOTORIOUS_BOUNTY_PARTY_DOWN_GRACE (20 SECONDS)
-#define NOTORIOUS_BOUNTY_GOON_CAP 3
-#define NOTORIOUS_BOUNTY_ESCORT_TP_PER_EXTRA 40
-#define NOTORIOUS_BOUNTY_ESCORT_CAP_PER_EXTRA 1
-// Extra goons compensate when no ghost answers the poll and the boss stays an NPC.
+
+// How many players is needed for each outlaw.
+#define NOTORIOUS_BOUNTY_HUNTERS_PER_BOSS 2
+#define NOTORIOUS_BOUNTY_HUNT_TIMER_PER_EXTRA_BOSS (2 MINUTES)
+#define NOTORIOUS_BOUNTY_NAME_ROLLS 5
+#define NOTORIOUS_BOUNTY_SKIRMISH_HELP "Provoke the gang of outlaws, ensuring that they will send their best instead of whatever lieutenants are present."
+
 #define NOTORIOUS_BOUNTY_REINFORCE_TP 140
 #define NOTORIOUS_BOUNTY_REINFORCE_CAP 7
 #define NOTORIOUS_BOUNTY_REINFORCE_TP_SOLO 70
 #define NOTORIOUS_BOUNTY_REINFORCE_CAP_SOLO 4
-#define NOTORIOUS_BOUNTY_PLAYER_BONUS 250
+#define NOTORIOUS_BOUNTY_REWARD_MULT 0.8
+#define NOTORIOUS_BOUNTY_PLAYER_BONUS 200
+#define NOTORIOUS_BOUNTY_PLAYER_BONUS_EXTRA 120
+#define NOTORIOUS_BOUNTY_LIEUTENANT_BONUS 72 // Its still a player
+// A lieutenant worth less threat than this brings escorts to make up the difference.
+#define NOTORIOUS_BOUNTY_LIEUTENANT_SLOT_TP 30
+#define NOTORIOUS_BOUNTY_LIEUTENANT_ESCORT_CAP 3
+// Roster entries below this are only made lieutenant when the faction has nothing better.
+#define NOTORIOUS_BOUNTY_LIEUTENANT_MIN_TP THREAT_LOW
+// Roster weight is multiplied by threat points when picking a lieutenant so we are biased toward the dangerous one.
+#define NOTORIOUS_BOUNTY_LIEUTENANT_THREAT_BIAS 2
+
+// When there's not enough goons, lieutenant will be compensated for with NPC goons
+#define NOTORIOUS_BOUNTY_LIEUTENANT_GOON_TP 25
+#define NOTORIOUS_BOUNTY_LIEUTENANT_GOON_CAP 2
+
 #define NOTORIOUS_BOUNTY_SUCCOUR_BLOOD 250
 #define NOTORIOUS_BOUNTY_SUCCOUR_DAMAGE 50
-#define NOTORIOUS_BOUNTY_OOC_NOTE_LINE "OOC: A Notorious Contract heals its participants when the contract ends, win or lose. But only to the point of survival. This is an OOC abstraction and should not be talked about. However, DNR / Last Legs will be respected and these characters will not receive any healing. Anyone who dies will receive the revived penalty."
-#define NOTORIOUS_BOUNTY_NPC_BONUS 60
+#define NOTORIOUS_BOUNTY_SUCCOUR_RECHECK (5 SECONDS)
+#define NOTORIOUS_BOUNTY_OOC_NOTE_LINE "A Notorious Contract heals its participants when the contract ends, win or lose. But only to the point of survival. This is an OOC abstraction and should not be talked about. DNR will be respected and these characters will not receive any revival. Anyone who dies will receive the revived penalty."
+#define NOTORIOUS_BOUNTY_NPC_BONUS 48
 #define NOTORIOUS_BOUNTY_SOLO_SHARE 0.4
 #define NOTORIOUS_BOUNTY_PLAYER_BONUS_SOLO round(NOTORIOUS_BOUNTY_PLAYER_BONUS * NOTORIOUS_BOUNTY_SOLO_SHARE, 1)
-#define NOTORIOUS_BOUNTY_PLAYER_BONUS_MAX round(NOTORIOUS_BOUNTY_PLAYER_BONUS * QUEST_FELLOWSHIP_REWARD_MULT_CAP, 1)
 #define NOTORIOUS_BOUNTY_NPC_BONUS_SOLO round(NOTORIOUS_BOUNTY_NPC_BONUS * NOTORIOUS_BOUNTY_SOLO_SHARE, 1)
 
-#define NOTORIOUS_BOUNTY_PLAYER_STAT_CAP 13
 #define NOTORIOUS_BOUNTY_PLAYER_COMBAT_SKILL_CAP SKILL_LEVEL_EXPERT
 #define NOTORIOUS_BOUNTY_PLAYER_SHIELD_SKILL_CAP SKILL_LEVEL_JOURNEYMAN
 #define NOTORIOUS_BOUNTY_PLAYER_BRAWL_SKILL_CAP SKILL_LEVEL_JOURNEYMAN
@@ -327,12 +367,25 @@
 #define BOSS_CLASS_SCOURGE "scourge"
 #define BOSS_CLASS_LICH "lich"
 #define BOSS_CLASS_WATCHER "watcher"
+#define BOSS_CLASS_HERETIC "heretic"
+#define BOSS_CLASS_ZIZITE "zizite"
+#define BOSS_CLASS_GRAGGARITE "graggarite"
+#define BOSS_CLASS_DOPPELGANGER "doppelganger"
 
 #define NOTORIOUS_BOUNTY_TRIUMPH 1
 #define NOTORIOUS_BOUNTY_ENGAGE_RANGE 10
 #define NOTORIOUS_BOUNTY_ENGAGED_TICKS 3
 // Grace period between the boss dying and the player being released to a ghost.
 #define NOTORIOUS_BOUNTY_DEATH_RELEASE (5 SECONDS)
+
+// Marques Otava mails to the Purge issuer when a Purge heretic dies.
+#define PURGE_BLOOD_MARQUES_PLAYED 8
+#define PURGE_BLOOD_MARQUES_NPC 2
+#define PURGE_POSTING_COST 100
+#define PURGE_SUCCESS_REFUND 1
+#define PURGE_LIEUTENANT_SLOT_TP 65
+#define PURGE_COOLDOWN (15 MINUTES)
+#define PURGE_HUNT_TIMER (20 MINUTES)
 
 
 #define QUEST_SOURCE_POOL "pool"
@@ -341,6 +394,7 @@
 #define QUEST_SOURCE_BLOCKADE "blockade"
 #define QUEST_SOURCE_TOWNER "towner"
 #define QUEST_SOURCE_GM "gm"
+#define QUEST_SOURCE_INQUISITION "inquisition"
 
 #define QUEST_DELIVERY_DISTANCE_DIVISOR 10 // Divides the distance for reward calculation
 #define QUEST_DELIVERY_DISTANCE_BONUS 1 // Adds a bonus for longer distances

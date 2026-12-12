@@ -20,6 +20,8 @@ SUBSYSTEM_DEF(questpool)
 	var/list/pool_weights = list()
 	var/kill_supply_mult = QUEST_POOL_SCARCE_MULT
 	var/debug_mode = FALSE
+	var/debug_party_size = 0
+	var/purge_ready_at = 0
 
 /datum/controller/subsystem/questpool/Initialize(mapload)
 	for(var/qtype in GLOB.quest_prototypes)
@@ -34,6 +36,7 @@ SUBSYSTEM_DEF(questpool)
 	refresh_pool_targets(QUEST_POOL_ROUNDSTART_MULT)
 	regen_kill_targets(total_kill_target())
 	regen_fetch_targets()
+	regen_notorious_targets()
 	stagger_roundstart_lapses()
 	RegisterSignal(SSdcs, COMSIG_GLOB_MOB_DEATH, PROC_REF(on_mob_death))
 	return ..()
@@ -73,6 +76,7 @@ SUBSYSTEM_DEF(questpool)
 	reroll_stale()
 	regen_kill_targets(round(QUEST_KILL_REGEN_PER_TICK * kill_supply_mult))
 	regen_fetch_targets()
+	regen_notorious_targets()
 
 /// Bumps the region count for Q's kind by delta. Called whenever a quest enters
 /// or leaves the pool so count_*_in stays O(1). No-op if Q has no region set.
@@ -118,14 +122,10 @@ SUBSYSTEM_DEF(questpool)
 		landmarks_by_region[landmark.region] = (landmarks_by_region[landmark.region] || 0) + 1
 
 /datum/controller/subsystem/questpool/proc/region_has_pool_room(region_name)
-	var/free = 0
 	for(var/obj/effect/landmark/quest_spawner/landmark as anything in GLOB.quest_landmarks_list)
 		if(QDELETED(landmark) || landmark.region != region_name)
 			continue
-		if(!landmark.is_available_for_quest())
-			continue
-		free++
-		if(free > QUEST_POOL_LANDMARK_RESERVE)
+		if(landmark.is_available_for_quest())
 			return TRUE
 	return FALSE
 
@@ -154,7 +154,7 @@ SUBSYSTEM_DEF(questpool)
 	for(var/datum/threat_region/TR as anything in SSregionthreat.threat_regions)
 		var/kill = region_allows_pool(TR, QUEST_POOL_KILL) ? TR.get_kill_target(pop, target_mult * kill_supply_mult) : 0
 		var/evergreen = region_allows_pool(TR, QUEST_POOL_EVERGREEN) ? TR.get_evergreen_target(target_mult) : 0
-		var/capacity = max(0, (landmarks_by_region[TR.region_name] || 0) - QUEST_POOL_LANDMARK_RESERVE)
+		var/capacity = landmarks_by_region[TR.region_name] || 0
 		if(kill + evergreen > capacity)
 			evergreen = capacity - round(capacity * kill / (kill + evergreen))
 		evergreen_targets_by_region[TR.region_name] = evergreen
@@ -180,11 +180,22 @@ SUBSYSTEM_DEF(questpool)
 		total += kill_targets_by_region[region]
 	return total
 
+/datum/controller/subsystem/questpool/proc/debug_party_count(real_count)
+	if(debug_mode && debug_party_size)
+		return debug_party_size
+	return real_count
+
 /datum/controller/subsystem/questpool/proc/count_kill_quests_in(region_name)
 	return kill_count_by_region[region_name] || 0
 
 /datum/controller/subsystem/questpool/proc/count_evergreen_quests_in(region_name)
 	return evergreen_count_by_region[region_name] || 0
+
+/datum/controller/subsystem/questpool/proc/count_notorious_quests_in(region_name)
+	. = 0
+	var/list/have = type_count_by_region[region_name]
+	for(var/qtype in pool_weights[QUEST_POOL_NOTORIOUS])
+		. += have?[qtype] || 0
 
 /// Returns the region furthest below its kill target by fill ratio, or null if all are at target.
 /datum/controller/subsystem/questpool/proc/pick_neediest_kill_region()
@@ -233,6 +244,14 @@ SUBSYSTEM_DEF(questpool)
 			if(!type)
 				break
 			generate_one(type, TR)
+
+/datum/controller/subsystem/questpool/proc/regen_notorious_targets()
+	for(var/datum/threat_region/TR as anything in SSregionthreat.threat_regions)
+		var/needed = TR.notorious_target - count_notorious_quests_in(TR.region_name)
+		for(var/i in 1 to needed)
+			var/type = pick_pool_type_for(TR, QUEST_POOL_NOTORIOUS)
+			if(!type || !generate_one(type, TR))
+				break
 
 /datum/controller/subsystem/questpool/proc/pick_pool_type_for(datum/threat_region/TR, pool_kind)
 	var/list/weights = list()

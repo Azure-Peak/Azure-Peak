@@ -8,12 +8,16 @@ GLOBAL_LIST_EMPTY(quest_factions)
 	var/faction_tag
 	var/list/mob_types = list()
 	var/list/boss_mob_types = list()
+	var/list/lieutenant_mob_types
 	var/boss_name_file
 	var/notorious_bounty_amount = 0
 	var/can_blockade = FALSE
+	var/can_notorious = TRUE
 	var/category = FACTION_CAT_HUMANOID
 	var/list/crime_weights
 	var/progress_noun = "malefactors"
+	var/patron_name
+	var/cmode_music = 'sound/music/cmode/antag/combat_thewall.ogg'
 	var/list/variant_chances
 	var/list/variant_factions
 	var/cached_average_tp

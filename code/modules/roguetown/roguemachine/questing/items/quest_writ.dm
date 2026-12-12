@@ -269,6 +269,7 @@ GLOBAL_LIST_EMPTY(quest_scrolls)
 	data["faction_name_singular"] = F?.name_singular
 	data["faction_name_plural"] = F?.name_plural
 	data["faction_progress_noun"] = F?.progress_noun || "foes"
+	data["faction_patron"] = F?.patron_name
 	data["crimes"] = Q.rolled_crimes
 	data["sacral_invoked"] = Q.sacral_hook
 	data["oath_breach"] = Q.oath_breach
@@ -307,7 +308,7 @@ GLOBAL_LIST_EMPTY(quest_scrolls)
 	data["fellowship_split"] = assigned_quest.fellowship_split_payout || assigned_quest.holder_fellowship_splits()
 	data["fellowship_threat_pct"] = round((assigned_quest.fellowship_threat_mult - 1) * 100)
 	data["fellowship_reward_pct"] = round((assigned_quest.fellowship_reward_mult - 1) * 100)
-	data["proclaimed"] = assigned_quest.proclaimed
+	data["proclaimed"] = assigned_quest.proclaimed && assigned_quest.proclamation_threat_mult() > 1
 	data["proclamation_threat_pct"] = round((QUEST_PROCLAMATION_THREAT_MULT - 1) * 100)
 	data["progress_current"] = assigned_quest.progress_current
 	data["complete"] = assigned_quest.complete
@@ -333,7 +334,7 @@ GLOBAL_LIST_EMPTY(quest_scrolls)
 	update_compass(user)
 	return last_compass_direction ? TRUE : FALSE
 
-/obj/item/quest_writ/proc/update_compass(mob/user)
+/obj/item/quest_writ/proc/update_compass(mob/user, turf/target_turf)
 	if(!assigned_quest || assigned_quest.complete)
 		return
 
@@ -346,7 +347,7 @@ GLOBAL_LIST_EMPTY(quest_scrolls)
 	last_compass_direction = " Searching for target..."
 	last_z_level_hint = ""
 
-	var/turf/target_turf = assigned_quest.get_target_location()
+	target_turf ||= assigned_quest.get_target_location()
 	if(!target_turf)
 		last_compass_direction = " nowhere to be found"
 		last_z_level_hint = ""

@@ -423,7 +423,11 @@ This is the proc mobs get to turn into a ghost. Forked from ghostize due to comp
 		remove_verb(client, GLOB.ghost_verbs)
 	client?.init_verbs()
 	SStgui.on_transfer(src, mind.current) // Transfer NanoUIs.
-	mind.current.key = key
+	var/mob/body = mind.current
+	body.key = key
+	var/area/body_area = get_area(body)
+	if(body_area && body.stat != DEAD)
+		body_area.reconnect_game(body)
 	return TRUE
 
 /mob/dead/observer/returntolobby(modifier as num)

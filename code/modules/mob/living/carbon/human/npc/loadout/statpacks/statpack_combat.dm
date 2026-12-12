@@ -74,12 +74,12 @@
 	intelligence = 12
 
 /datum/npc_statpack/light/t4
-	strength = 12
-	speed = 12
+	strength = 10
+	speed = 14
 	constitution = 10
-	willpower = 11
-	perception = 13
-	intelligence = 13
+	willpower = 12
+	perception = 14
+	intelligence = 11
 
 //** MARKSMAN **//
 
@@ -103,7 +103,7 @@
 	intelligence = 8
 
 /datum/npc_statpack/marksman/t2
-	strength = 11
+	strength = 10
 	speed = 10
 	constitution = 8
 	willpower = 7
@@ -111,12 +111,20 @@
 	intelligence = 9
 
 /datum/npc_statpack/marksman/t3
-	strength = 12
+	strength = 10
 	speed = 10
 	constitution = 10
-	willpower = 9
+	willpower = 10
 	perception = 15
 	intelligence = 11
+
+/datum/npc_statpack/marksman/t4
+	strength = 10
+	speed = 10
+	constitution = 12
+	willpower = 13
+	perception = 15
+	intelligence = 12
 
 //** HEAVY **//
 
@@ -175,15 +183,15 @@
 	intelligence = 13
 
 /datum/npc_statpack/caster/t3
-	strength = 12
+	strength = 10
 	speed = 10
-	constitution = 8
+	constitution = 10
 	willpower = 10
 	perception = 13
 	intelligence = 14
 
 /datum/npc_statpack/caster/t4
-	strength = 12
+	strength = 10
 	speed = 10
 	constitution = 10
 	willpower = 12

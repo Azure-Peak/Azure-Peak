@@ -3,12 +3,13 @@ GLOBAL_LIST_INIT(npc_bark_rules, list(
 	NPC_BARK_FOUND_TARGET = list("chance" = NPC_BARK_OFTEN, "cooldown" = NPC_BARK_CD_MEDIUM),
 	NPC_BARK_LOST_TARGET = list("chance" = NPC_BARK_OFTEN, "cooldown" = NPC_BARK_CD_MEDIUM),
 	NPC_BARK_GAVE_UP = list("chance" = NPC_BARK_OFTEN, "cooldown" = NPC_BARK_CD_LONG),
+	NPC_BARK_LET_GO = list("chance" = NPC_BARK_ALWAYS, "cooldown" = NPC_BARK_CD_LONG, "urgent" = TRUE),
 	NPC_BARK_TARGET_FLED = list("chance" = NPC_BARK_OFTEN, "cooldown" = NPC_BARK_CD_MEDIUM),
 	NPC_BARK_CALL_HELP = list("chance" = NPC_BARK_ALWAYS, "cooldown" = NPC_BARK_CD_SHORT, "urgent" = TRUE),
 	NPC_BARK_SAW_CASTER = list("chance" = NPC_BARK_ALWAYS, "cooldown" = NPC_BARK_CD_MEDIUM, "urgent" = TRUE, "order" = TRUE),
 	NPC_BARK_SAW_PRIEST = list("chance" = NPC_BARK_ALWAYS, "cooldown" = NPC_BARK_CD_MEDIUM, "urgent" = TRUE, "order" = TRUE),
 	NPC_BARK_SAW_ARCHER = list("chance" = NPC_BARK_ALWAYS, "cooldown" = NPC_BARK_CD_MEDIUM, "urgent" = TRUE, "order" = TRUE),
-	NPC_BARK_WEAKPOINT = list("chance" = NPC_BARK_OFTEN, "cooldown" = NPC_BARK_CD_MEDIUM, "order" = TRUE),
+	NPC_BARK_WEAKPOINT = list("chance" = NPC_BARK_ALWAYS, "cooldown" = NPC_BARK_CD_MEDIUM, "urgent" = TRUE, "order" = TRUE),
 	NPC_BARK_ARMOR_READ = list("chance" = NPC_BARK_OFTEN, "cooldown" = NPC_BARK_CD_MEDIUM),
 	NPC_BARK_AIM = list("chance" = NPC_BARK_SOMETIMES, "cooldown" = NPC_BARK_CD_MEDIUM),
 	NPC_BARK_CAST = list("chance" = NPC_BARK_SOMETIMES, "cooldown" = NPC_BARK_CD_MEDIUM),
@@ -20,7 +21,9 @@ GLOBAL_LIST_INIT(npc_bark_rules, list(
 	NPC_BARK_WOUNDED_TARGET = list("chance" = NPC_BARK_SOMETIMES, "cooldown" = NPC_BARK_CD_MEDIUM),
 	NPC_BARK_TARGET_DOWN = list("chance" = NPC_BARK_OFTEN, "cooldown" = NPC_BARK_CD_LONG),
 	NPC_BARK_DEFENDED = list("chance" = NPC_BARK_SOMETIMES, "cooldown" = NPC_BARK_CD_MEDIUM),
-	NPC_BARK_ATTACK_EVADED = list("chance" = NPC_BARK_SOMETIMES, "cooldown" = NPC_BARK_CD_MEDIUM),
+	NPC_BARK_ATTACK_EVADED = list("chance" = NPC_BARK_ALWAYS, "cooldown" = NPC_BARK_CD_MEDIUM, "urgent" = TRUE),
+	NPC_BARK_OUTPLAYED = list("chance" = NPC_BARK_ALWAYS, "cooldown" = NPC_BARK_CD_MEDIUM, "urgent" = TRUE),
+	NPC_BARK_CRIT_TAKEN = list("chance" = NPC_BARK_ALWAYS, "cooldown" = NPC_BARK_CD_MEDIUM, "urgent" = TRUE),
 	NPC_BARK_DODGED_SHOT = list("chance" = NPC_BARK_OFTEN, "cooldown" = NPC_BARK_CD_MEDIUM),
 	NPC_BARK_HIT_HEAVY = list("chance" = NPC_BARK_OFTEN, "cooldown" = NPC_BARK_CD_MEDIUM),
 	NPC_BARK_ARMOR_HELD = list("chance" = NPC_BARK_SOMETIMES, "cooldown" = NPC_BARK_CD_MEDIUM),
@@ -35,6 +38,7 @@ GLOBAL_LIST_INIT(npc_bark_rules, list(
 /datum/component/npc_barks
 	var/datum/npc_voice/voice
 	var/next_bark_at = 0
+	var/last_spoke_at = -1
 	var/hushed_until = 0
 	var/engage_ready_at = 0
 	var/datum/weakref/held_target_ref
@@ -58,6 +62,8 @@ GLOBAL_LIST_INIT(npc_bark_rules, list(
 	RegisterSignal(parent, COMSIG_MOB_DEATH, PROC_REF(on_death))
 	RegisterSignal(parent, COMSIG_LIVING_DEFENDED, PROC_REF(on_defended))
 	RegisterSignal(parent, COMSIG_LIVING_ATTACK_DEFENDED, PROC_REF(on_attack_defended))
+	RegisterSignals(parent, list(COMSIG_LIVING_RIPOSTED, COMSIG_LIVING_BAITED), PROC_REF(on_outplayed))
+	RegisterSignal(parent, COMSIG_LIVING_CRIT_TAKEN, PROC_REF(on_crit_taken))
 	RegisterSignal(parent, COMSIG_CARBON_DAMAGE_AFTER_ARMOR, PROC_REF(on_damage_after_armor))
 
 /datum/component/npc_barks/UnregisterFromParent()
@@ -68,6 +74,9 @@ GLOBAL_LIST_INIT(npc_bark_rules, list(
 		COMSIG_MOB_DEATH,
 		COMSIG_LIVING_DEFENDED,
 		COMSIG_LIVING_ATTACK_DEFENDED,
+		COMSIG_LIVING_RIPOSTED,
+		COMSIG_LIVING_BAITED,
+		COMSIG_LIVING_CRIT_TAKEN,
 		COMSIG_CARBON_DAMAGE_AFTER_ARMOR,
 	))
 
@@ -104,6 +113,14 @@ GLOBAL_LIST_INIT(npc_bark_rules, list(
 /datum/component/npc_barks/proc/on_attack_defended(mob/living/source, mob/living/defender)
 	SIGNAL_HANDLER
 	bark(NPC_BARK_ATTACK_EVADED, defender)
+
+/datum/component/npc_barks/proc/on_outplayed(mob/living/source, mob/living/opponent)
+	SIGNAL_HANDLER
+	bark(NPC_BARK_OUTPLAYED, opponent)
+
+/datum/component/npc_barks/proc/on_crit_taken(mob/living/source, mob/living/attacker)
+	SIGNAL_HANDLER
+	bark(NPC_BARK_CRIT_TAKEN, attacker)
 
 /datum/component/npc_barks/proc/on_damage_after_armor(mob/living/source, damage, damagetype, def_zone, blocked)
 	SIGNAL_HANDLER
@@ -145,7 +162,7 @@ GLOBAL_LIST_INIT(npc_bark_rules, list(
 
 /datum/component/npc_barks/proc/bark(event, atom/subject, detail, obj/item/item, atom/point_at)
 	var/mob/living/speaker = parent
-	if(speaker.client || speaker.stat != CONSCIOUS || speaker.rogue_sneaking)
+	if(speaker.client || speaker.stat != CONSCIOUS || speaker.rogue_sneaking || world.time == last_spoke_at)
 		return FALSE
 	var/list/rules = GLOB.npc_bark_rules[event]
 	if(!rules || world.time < event_ready_at[event] || world.time < heard_until["[event][REF(subject)]"])
@@ -163,6 +180,7 @@ GLOBAL_LIST_INIT(npc_bark_rules, list(
 		point_at = subject
 	event_ready_at[event] = world.time + rules["cooldown"]
 	next_bark_at = world.time + NPC_BARK_PERSONAL_GAP
+	last_spoke_at = world.time
 	spread_bark(speaker, event, subject, rules["order"])
 	AI_THINK(speaker, "BARK: [event] \"[line]\"")
 	INVOKE_ASYNC(src, PROC_REF(speak), line, point_at)

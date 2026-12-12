@@ -48,7 +48,8 @@
 	. += span_info("Some <b>townsfolk</b> can post contracts of their own and pay for them with their own money, up to [TOWNER_MAX_ACTIVE_POSTINGS] at a time. They can pin them to the Ledger or hand them over in person. The <b>[english_list(GLOB.crown_authority_roles)]</b> can post any of them. The Treasury pays [TOWNER_POSTING_CROWN_COST_MULT] times the price. The <b>[english_list(GLOB.atc_positions)]</b> can post any of them from the ATC's treasury at [TOWNER_POSTING_COMPANY_COST_MULT] times the price. Only the poster can open what is recovered.")
 	. += span_info("Your <b>fellowship</b> can turn in contracts you hold if you fall in battle. By default the reward is split evenly between everyone in the fellowship when the contract was taken. Each member's levy exemption applies to their own share. The leader can switch to paying whoever turns it in. Contracts taken while rewards were split stay split.")
 	. += span_info("A <b>fellowship of [BLOCKADE_FELLOWSHIP_REQUIREMENT] or more</b> can put up a stake of <b>[HOARD_RECOVERY_PLEDGE] mammon</b> to call for a <b>Hoard Recovery</b> in a region whose brigand hoard has reached <b>[HOARD_RECOVERY_HOARD_MINIMUM] mammon</b>. It pays the usual blockade reward. The Crown taxes the recovered hoard as <b>Recovered Spoils</b>. Crown officials can also issue a hoard recovery scroll like any other defense scroll.")
-	. += span_info("A ghost may take up a <b>Notorious Bounty</b> and play the outlaw fighting against you. Its reward then rises by <b>[NOTORIOUS_BOUNTY_PLAYER_BONUS_SOLO] mammon</b> alone, <b>[NOTORIOUS_BOUNTY_PLAYER_BONUS]</b> for two and up to <b>[NOTORIOUS_BOUNTY_PLAYER_BONUS_MAX]</b> in a larger fellowship. If no one answers, it rises by <b>[NOTORIOUS_BOUNTY_NPC_BONUS_SOLO]</b> alone and <b>[NOTORIOUS_BOUNTY_NPC_BONUS]</b> in a fellowship.")
+	. += span_info("A ghost may take up a <b>Notorious Bounty</b> and play an outlaw fighting against you. If a ghost plays an outlaw, the reward rises by <b>[NOTORIOUS_BOUNTY_PLAYER_BONUS_SOLO] mammon</b> alone and <b>[NOTORIOUS_BOUNTY_PLAYER_BONUS]</b> in a fellowship, then by <b>[NOTORIOUS_BOUNTY_PLAYER_BONUS_EXTRA]</b> for each additional outlaw played by a ghost. If it is taken by a NPC, the reward rises by <b>[NOTORIOUS_BOUNTY_NPC_BONUS_SOLO]</b> alone and <b>[NOTORIOUS_BOUNTY_NPC_BONUS]</b> in a fellowship.")
+	. += span_info("A Notorious Bounty will send an outlaw and lieutenant for every additional player hunting them down. A ghost playing a lieutenant adds <b>[NOTORIOUS_BOUNTY_LIEUTENANT_BONUS]</b> If it is a <b>Skirmish</b>, every one of them is an outlaw. On average, Lieutenants are weaker than the leaders they serve.")
 	. += span_info("The <b>[english_list(GLOB.contract_proxy_officials)]</b> may turn in any completed contract on the holder's behalf. The reward goes to the holder's own account. They take no cut.")
 
 /obj/structure/roguemachine/contractledger/attackby(obj/item/P, mob/living/carbon/human/user, params)
@@ -147,6 +148,10 @@
 	data["pool"] = build_pool_listing(user)
 	data["active"] = build_active_listing(user)
 	data["hoard_recovery_regions"] = build_hoard_recovery_region_listing()
+	if(HAS_TRAIT(user, TRAIT_INQUISITION))
+		data["can_ask_purge"] = TRUE
+		data["ghost_count"] = count_ghosts()
+		data["purge_cooldown_remaining"] = SSquestpool.debug_mode ? 0 : max(0, round((SSquestpool.purge_ready_at - world.time) / 10))
 	data["scout_regions"] = SSregionthreat.build_scout_region_rows()
 	data["spoils_tax_rate"] = SStreasury.get_tax_rate(TAX_CATEGORY_RECOVERED_SPOILS)
 	data["tax_rate"] = SStreasury.get_tax_rate(TAX_CATEGORY_CONTRACT_LEVY)
@@ -202,6 +207,9 @@
 	data["arrival_scan_range"] = QUEST_ARRIVAL_SCAN_RANGE
 	data["regions"] = build_region_listing()
 	data["hoard_recovery_pledge"] = HOARD_RECOVERY_PLEDGE
+	data["purge_cost"] = PURGE_POSTING_COST
+	var/datum/quest/purge_proto = GLOB.quest_prototypes[QUEST_PURGE]
+	data["purge_details"] = purge_proto?.get_extra_explanation()
 	data["hoard_recovery_fellowship_min"] = BLOCKADE_FELLOWSHIP_REQUIREMENT
 	data["hoard_recovery_hoard_min"] = HOARD_RECOVERY_HOARD_MINIMUM
 	data["townie_gate_minutes"] = CONTRACT_TOWNIE_GATE_TIME / (1 MINUTES)
@@ -350,6 +358,50 @@ GLOBAL_LIST_INIT(contract_issuer_roles, list(
 	to_chat(user, span_notice("Recovery scroll issued for [TR.region_name]."))
 	SSquestpool.log_event("hoard_recovery_request", "[user.real_name] called a hoard recovery on [TR.region_name] (hoard [TR.banditry_hoard], pledge [HOARD_RECOVERY_PLEDGE])")
 
+/obj/structure/roguemachine/contractledger/proc/count_ghosts()
+	. = 0
+	for(var/mob/dead/ghost in GLOB.player_list)
+		.++
+
+/obj/structure/roguemachine/contractledger/proc/build_purge_region_listing()
+	. = list()
+	for(var/datum/threat_region/TR as anything in SSregionthreat.threat_regions)
+		if(TR.allows_quest_type(QUEST_PURGE))
+			. += TR.region_name
+
+/obj/structure/roguemachine/contractledger/proc/request_purge(mob/living/carbon/human/user, pve_only = FALSE)
+	if(!ishuman(user) || !HAS_TRAIT(user, TRAIT_INQUISITION))
+		return
+	if(world.time < SSquestpool.purge_ready_at && !SSquestpool.debug_mode)
+		to_chat(user, span_warning("Another Purge can be prepared in [DisplayTimeText(SSquestpool.purge_ready_at - world.time, 1)]."))
+		return
+	var/list/regions = build_purge_region_listing()
+	if(!length(regions))
+		return
+	var/datum/threat_region/TR = SSregionthreat.get_region(pick(regions))
+	if(!SStreasury.has_account(user))
+		to_chat(user, span_warning("You have no bank account. Register with a Meister first."))
+		return
+	var/datum/fund/account = SStreasury.get_account(user)
+	if(SStreasury.get_balance(user) < PURGE_POSTING_COST)
+		to_chat(user, span_warning("You need [PURGE_POSTING_COST] mammon in your account."))
+		return
+	if(!SStreasury.burn(account, PURGE_POSTING_COST, "Purge ([TR.region_name])", LEDGER_CITIZEN_CONTRACT_PAID))
+		to_chat(user, span_warning("The cost could not be taken from your account."))
+		return
+	var/datum/quest/kill/notorious_bounty/purge/Q = SSquestpool.issue_player_quest(QUEST_PURGE, QUEST_SOURCE_INQUISITION, TR, null, TRUE, user)
+	if(!Q)
+		SStreasury.mint(account, PURGE_POSTING_COST, "Purge refund (issue failure)", null, LEDGER_CITIZEN_CONTRACT_PAID)
+		to_chat(user, span_warning("No heretic can be found in [TR.region_name] right now. Your mammon is returned."))
+		return
+	Q.issuer_may_claim = TRUE
+	Q.offers_takeover = !pve_only
+	Q.add_funding(account, PURGE_POSTING_COST)
+	SSquestpool.purge_ready_at = world.time + PURGE_COOLDOWN
+	playsound(src, 'sound/items/inqslip_sealed.ogg', 50, TRUE, -1)
+	to_chat(user, span_notice("A heretic is found in [TR.region_name]."))
+	SSquestpool.log_event("purge_request", "[user.real_name] asked for a [pve_only ? "PVE only " : ""]Purge in [TR.region_name] (cost [PURGE_POSTING_COST])")
+
 /obj/structure/roguemachine/contractledger/proc/build_pool_listing(mob/living/user)
 	var/list/listing = list()
 	var/claim_barred = is_quest_claim_barred(user)
@@ -397,6 +449,7 @@ GLOBAL_LIST_INIT(contract_issuer_roles, list(
 			"area" = Q.target_spawn_area,
 			"region" = Q.region,
 			"objective" = Q.get_projected_objective(party_size),
+			"explanation" = Q.get_extra_explanation(),
 			"threat_bands" = threat_bands,
 			"levy_exempt" = Q.levy_exempt,
 			"guild_cut_rate" = Q.guild_cut_rate,
@@ -409,6 +462,8 @@ GLOBAL_LIST_INIT(contract_issuer_roles, list(
 			"required_fellowship_size" = Q.required_fellowship_size,
 			"lapse_minutes" = lapse_minutes,
 			"can_proclaim" = can_proclaim,
+			"proclaim_label" = Q.proclaim_label,
+			"proclaim_help" = Q.proclaim_help,
 			"proclaimed" = Q.proclaimed,
 			"proclaimed_reward" = proclaimed_reward,
 			"proclaimed_objective" = can_proclaim ? Q.get_projected_objective(party_size, TRUE) : null,
@@ -519,6 +574,9 @@ GLOBAL_LIST_INIT(contract_issuer_roles, list(
 			return TRUE
 		if("request_hoard_recovery")
 			request_hoard_recovery(user, params["region"])
+			return TRUE
+		if("request_purge")
+			request_purge(user, !!text2num("[params["pve_only"]]"))
 			return TRUE
 		if("cancel_issued")
 			cancel_issued_from_tgui(user, params["ref"])

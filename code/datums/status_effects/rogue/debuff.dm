@@ -1418,3 +1418,21 @@
 
 /atom/movable/screen/alert/status_effect/debuff/knockout
 	name = "Drowsy"
+
+/datum/status_effect/debuff/notorious_fleeing
+	id = "notorious_fleeing"
+	alert_type = /atom/movable/screen/alert/status_effect/debuff/notorious_fleeing
+	needs_processing = FALSE
+
+/datum/status_effect/debuff/notorious_fleeing/on_apply()
+	. = ..()
+	owner.playsound_local(get_turf(owner), NOTORIOUS_BOUNTY_FLEE_SOUND, 100, FALSE, pressure_affected = FALSE)
+
+/datum/status_effect/debuff/notorious_fleeing/proc/update_clock(time_left, distance, direction)
+	if(!linked_alert)
+		return
+	linked_alert.update_countdown(max(time_left, 0))
+	linked_alert.desc = "The center of the fight is [distance] tiles [direction]."
+
+/atom/movable/screen/alert/status_effect/debuff/notorious_fleeing
+	name = "Fleeing"

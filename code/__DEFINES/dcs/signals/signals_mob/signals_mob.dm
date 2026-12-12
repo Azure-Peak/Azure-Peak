@@ -34,6 +34,8 @@
 /// Called from the base of '/obj/item/bodypart/proc/drop_limb(special)' ()
 #define COMSIG_MOB_DISMEMBER "mob_drop_limb"
 	#define COMPONENT_CANCEL_DISMEMBER (1<<0) //cancel the drop limb
+/// Tells a carbon one of its limbs just came off: (obj/item/bodypart/lost_limb, special)
+#define COMSIG_CARBON_REMOVE_LIMB "carbon_remove_limb"
 
 ///From living/Life() (seconds, times_fired)
 #define COMSIG_LIVING_LIFE "living_life"
@@ -59,9 +61,18 @@
 /// Asks the NPC's npc_barks component to say a line for this event: (event, atom/subject, detail, obj/item/item)
 #define COMSIG_LIVING_NPC_BARK "living_npc_bark"
 	#define COMPONENT_NPC_BARKED (1<<0)
+/// Asks a mob whether its AI may target this mob, after the faction check passed: (mob/living/target)
+#define COMSIG_LIVING_AI_VET_TARGET "living_ai_vet_target"
+	#define COMPONENT_AI_REFUSE_TARGET (1<<0)
 /// Tells a mob it just parried or dodged a melee attack: (mob/living/attacker)
 #define COMSIG_LIVING_DEFENDED "living_defended"
 /// Tells a mob its melee attack was just parried or dodged: (mob/living/defender)
 #define COMSIG_LIVING_ATTACK_DEFENDED "living_attack_defended"
+/// Tells a mob its strike was just caught by a riposte: (mob/living/riposter)
+#define COMSIG_LIVING_RIPOSTED "living_riposted"
+/// Tells a mob it just fell for a bait: (mob/living/baiter)
+#define COMSIG_LIVING_BAITED "living_baited"
+/// Tells a mob an attack just dealt it a critical wound: (mob/living/attacker)
+#define COMSIG_LIVING_CRIT_TAKEN "living_crit_taken"
 /// Tells a carbon how much of a hit got past its armor, zero included: (damage, damagetype, def_zone, blocked)
 #define COMSIG_CARBON_DAMAGE_AFTER_ARMOR "carbon_damage_after_armor"
