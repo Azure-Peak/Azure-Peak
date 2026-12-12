@@ -261,6 +261,9 @@
 	if(!newloc || newloc == loc)
 		return
 
+	// A mid-movement... movement... occured, resolve that first.
+	RESOLVE_ACTIVE_MOVEMENT
+
 	if(!direct)
 		direct = get_dir(src, newloc)
 	if(!nodirchange && !throwing)
@@ -279,6 +282,8 @@
 	var/atom/oldloc = loc
 	var/area/oldarea = get_area(oldloc)
 	var/area/newarea = get_area(newloc)
+
+	SET_ACTIVE_MOVEMENT(oldloc, direct, FALSE, null)
 	loc = newloc
 	. = TRUE
 	if(oldloc)
@@ -302,6 +307,8 @@
 			continue
 		var/atom/movable/thing = i
 		thing.Crossed(src)
+
+	RESOLVE_ACTIVE_MOVEMENT
 
 ////////////////////////////////////////
 
@@ -392,7 +399,6 @@
 		return
 
 	if(.)
-		Moved(oldloc, direct)
 		if(has_buckled_mobs() && !handle_buckled_mob_movement(loc, direct, glide_size_override)) //movement failed due to buckled mob(s)
 			return FALSE
 	if(. && pulled && pulledby == pulled && pulled.cmode && pulled.grab_state < GRAB_AGGRESSIVE) //NICHE case of being in a first tier grab state.
@@ -457,7 +463,8 @@
 			|| GET_SPATIAL_INDEX(old_turf.y) != GET_SPATIAL_INDEX(new_turf.y)))
 
 			SSspatial_grid.exit_cell(src, old_turf)
-			SSspatial_grid.enter_cell(src, new_turf)
+			if(!QDELING(src))
+				SSspatial_grid.enter_cell(src, new_turf)
 
 		else if(old_turf && !new_turf)
 			SSspatial_grid.exit_cell(src, old_turf)
@@ -575,7 +582,6 @@
 					continue
 				AM.Crossed(src, oldloc)
 
-		Moved(oldloc, NONE, TRUE)
 		. = TRUE
 
 	//If no destination, move the atom into nullspace (don't do this unless you know what you're doing)
@@ -586,7 +592,6 @@
 			oldloc.Exited(src, null)
 			if(old_area)
 				old_area.Exited(src, null)
-			Moved(oldloc, NONE, TRUE)
 		loc = null
 	RESOLVE_ACTIVE_MOVEMENT
 
