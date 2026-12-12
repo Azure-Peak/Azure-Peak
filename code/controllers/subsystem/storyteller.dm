@@ -400,6 +400,8 @@ SUBSYSTEM_DEF(gamemode)
 				continue
 			if(HAS_TRAIT(player, TRAIT_POSSESSED)) // no rolling dreamwalker/etc while possessed
 				continue
+			if(HAS_TRAIT(player, TRAIT_CONTRACT_SPAWNED))
+				continue
 			candidate_candidates += player
 
 	for(var/mob/candidate as anything in candidate_candidates)
