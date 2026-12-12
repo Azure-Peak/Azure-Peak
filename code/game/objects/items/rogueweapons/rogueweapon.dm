@@ -49,8 +49,6 @@
 	/// sigh
 	var/hoe_damage = null //the durability damage received for every work cycle
 	var/work_time = 3 SECONDS // the time it takes to make new soil or till soil
-
-
 /obj/item/rogueweapon/Initialize(mapload)
 	. = ..()
 	if(!destroy_message)
@@ -61,11 +59,55 @@
 			materia = list(/datum/materia_aspect/tool)
 		else
 			materia = list(/datum/materia_aspect/weapon)
+	initialize_church_relic()
 
 /obj/item/rogueweapon/Destroy()
+	cleanup_church_relic()
 	if(!ispath(special))
 		QDEL_NULL(special)
 	return ..()
+
+/obj/item/proc/initialize_church_relic()
+	church_relic_patron = GLOB.church_relic_patrons[type]
+	if(church_relic_patron)
+		GLOB.church_relic_weapons += src
+		GLOB.church_devotion?.update_relic(src)
+
+/obj/item/proc/cleanup_church_relic()
+	if(church_relic_patron)
+		GLOB.church_relic_weapons -= src
+		QDEL_NULL(church_relic_light)
+
+/obj/item/proc/move_church_relic_light()
+	SIGNAL_HANDLER
+	if(loc)
+		church_relic_light.forceMove(loc)
+	else
+		church_relic_light.moveToNullspace()
+	church_relic_light.set_light_on(isturf(loc) || ismob(loc))
+
+/obj/item/proc/on_church_relic_equipped(datum/source, mob/living/user, slot)
+	SIGNAL_HANDLER
+	if((slot != ITEM_SLOT_HANDS && !(slot == SLOT_GLOVES && istype(src, /obj/item/clothing/gloves/roguetown/knuckles))) || !isliving(user) || user.patron?.type == church_relic_patron)
+		return
+	burn_church_relic_holder(user)
+	// Equipment signals fire before the hand insertion has finished.
+	addtimer(CALLBACK(src, PROC_REF(drop_church_relic), user), 0)
+
+/obj/item/proc/reject_church_relic_holder(mob/living/user)
+	if((!user.is_holding(src) && user.get_item_by_slot(SLOT_GLOVES) != src) || user.patron?.type == church_relic_patron)
+		return
+	burn_church_relic_holder(user)
+	drop_church_relic(user)
+
+/obj/item/proc/burn_church_relic_holder(mob/living/user)
+	to_chat(user, span_danger("Divine flames reject my unworthy grasp on [src]!"))
+	user.adjust_fire_stacks(5)
+	user.ignite_mob()
+
+/obj/item/proc/drop_church_relic(mob/living/user)
+	if(!QDELETED(user) && (user.is_holding(src) || user.get_item_by_slot(SLOT_GLOVES) == src) && user.patron?.type != church_relic_patron)
+		user.dropItemToGround(src, force = TRUE)
 
 /obj/item/rogueweapon/proc/get_special()
 	RETURN_TYPE(/datum/special_intent)

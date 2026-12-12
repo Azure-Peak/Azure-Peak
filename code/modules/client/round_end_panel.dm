@@ -29,6 +29,7 @@
 	data += "</div>"
 	data += "<div style='width: 100%; text-align: center; margin: 18px 0 15px 0;'>"
 	data += "<a href='byond://?src=[REF(src)];viewchronicle=1;chronicletab=Blood Toll' style='display: inline-block; width: 140px; padding: 7px 12px; margin: 0 5px; background: linear-gradient(to bottom, #8a1010, #3a0606); border: 1px solid #c43030; border-bottom: 2px solid #ff5a5a; color: #ffe0e0; font-weight: bold; text-decoration: none; border-radius: 2px; font-size: 0.85em; letter-spacing: 0.08em; box-shadow: 0 1px 4px rgba(180,30,30,0.4);'>BLOOD TOLL</a>"
+	data += "<a href='byond://?src=[REF(src)];viewchronicle=1;chronicletab=Church' style='display: inline-block; width: 140px; padding: 7px 12px; margin: 0 5px; background: linear-gradient(to bottom, #6a5420, #30230a); border: 1px solid #aa8a38; border-bottom: 2px solid #e6c46a; color: #f5e6b5; font-weight: bold; text-decoration: none; border-radius: 2px; font-size: 0.85em;'>CHURCH</a>"
 	data += "</div>"
 
 	// Content
@@ -227,7 +228,7 @@
 	popup.open()
 
 /// Shows chronicle page
-/client/proc/show_chronicle(tab = "The Realm")
+/client/proc/show_chronicle(tab = "The Realm", church_group = null)
 	if(SSticker.current_state != GAME_STATE_FINISHED && !check_rights(R_ADMIN|R_DEBUG))
 		return
 
@@ -257,6 +258,7 @@
 	data += "</div>"
 	data += "<div style='width: 100%; text-align: center; margin: 18px 0 15px 0;'>"
 	data += "<a href='byond://?src=[REF(src)];viewchronicle=1;chronicletab=Blood Toll' style='display: inline-block; width: 140px; padding: 7px 12px; margin: 0 5px; background: linear-gradient(to bottom, #8a1010, #3a0606); border: 1px solid #c43030; border-bottom: 2px solid #ff5a5a; color: #ffe0e0; font-weight: bold; text-decoration: none; border-radius: 2px; font-size: 0.85em; letter-spacing: 0.08em; box-shadow: 0 1px 4px rgba(180,30,30,0.4);'>BLOOD TOLL</a>"
+	data += "<a href='byond://?src=[REF(src)];viewchronicle=1;chronicletab=Church' style='display: inline-block; width: 140px; padding: 7px 12px; margin: 0 5px; background: linear-gradient(to bottom, #6a5420, #30230a); border: 1px solid #aa8a38; border-bottom: 2px solid #e6c46a; color: #f5e6b5; font-weight: bold; text-decoration: none; border-radius: 2px; font-size: 0.85em;'>CHURCH</a>"
 	data += "</div>"
 
 	// Content
@@ -823,12 +825,132 @@
 
 		if("Blood Toll")
 			data += render_blood_toll_chronicle()
+		if("Church")
+			data += render_church_chronicle(REF(src), church_group)
 	data += "</div>"
 
 	src.mob << browse(null, "window=vanderlin_influences")
 	var/datum/browser/popup = new(src.mob, "azure_roundend", "<center>The Chronicle</center>", 1325, 875)
 	popup.set_content(data.Join())
 	popup.open()
+
+/// Render the church's round-long devotion, election, and favor history.
+/proc/render_church_chronicle(viewer_ref, selected_group)
+	var/list/data = list()
+	var/datum/church_devotion/devotion = GLOB.church_devotion
+	var/datum/church_election/election = GLOB.church_election
+	var/datum/church_favor/favor = GLOB.church_favor
+
+	data += "<div style='max-width: 850px; margin: 0 auto; padding: 20px; background: #0c0b09; border: 1px solid #6a542b; border-radius: 8px; color: #e8dfc7;'>"
+	data += "<div style='text-align: center; padding: 0 0 18px; border-bottom: 1px solid #6a542b;'>"
+	data += "<div style='color: #d6b85f; font-size: 1.3em; font-weight: bold; letter-spacing: 0.06em;'>THE CHURCH</div>"
+	data += "<div style='margin-top: 8px; color: #9c8b63; font-size: 0.85em;'>ECCLESIASTICAL RECORD &middot; END OF ROUND</div></div>"
+	data += "<div style='padding: 20px 0; border-bottom: 1px solid #6a542b;'>"
+	data += "<div style='margin-bottom: 14px;'><span style='float: right; padding: 3px 8px; border-radius: 10px; background: #102b1c; color: #8bc59a; font-size: 0.8em;'>[length(devotion.purchase_history)] PURCHASED</span>"
+	data += "<b style='color: #e5dfd0;'>DEVOTION UPGRADES</b></div>"
+	data += "<div style='text-align: center;'><div style='color: #b6a36e; font-size: 0.9em;'>Chosen Path</div>"
+	if(devotion.selected_path)
+		data += "<div style='margin-top: 6px; font-weight: bold;'>[html_encode(devotion.selected_path.name)]</div>"
+	else
+		data += "<div style='margin-top: 6px; color: #a89c83;'>No devotion path was chosen.</div>"
+	data += "</div>"
+	var/list/path_groups = devotion.selected_path?.groups
+	if(length(path_groups))
+		if(!selected_group || !(selected_group in path_groups))
+			selected_group = path_groups[1]
+			var/found_purchase = FALSE
+			for(var/group_id in path_groups)
+				var/group_name = path_groups[group_id]
+				for(var/list/purchase as anything in devotion.purchase_history)
+					if(purchase["group"] == group_name)
+						selected_group = group_id
+						found_purchase = TRUE
+						break
+				if(found_purchase)
+					break
+		data += "<div style='margin: 16px 0 10px; text-align: center;'>"
+		for(var/group_id in path_groups)
+			var/active = group_id == selected_group
+			var/tab_background = active ? "#6a5420" : "#211d14"
+			var/tab_border = active ? "#d6b85f" : "#61512e"
+			var/current = active ? " aria-current='page'" : ""
+			data += "<a href='byond://?src=[viewer_ref];viewchronicle=1;chronicletab=Church;church_group=[url_encode(group_id)]'[current] style='display: inline-block; margin: 3px; padding: 6px 10px; border: 1px solid [tab_border]; border-radius: 3px; background: [tab_background]; color: #e8dfc7; text-decoration: none; font-weight: bold;'>[html_encode(path_groups[group_id])]</a>"
+		data += "</div>"
+	if(length(devotion.purchase_history))
+		var/list/groups = list()
+		for(var/list/purchase as anything in devotion.purchase_history)
+			var/group = purchase["group"] ? purchase["group"] : "Church"
+			var/branch = purchase["branch"] ? purchase["branch"] : "Other Upgrades"
+			var/list/branches = groups[group]
+			if(!branches)
+				branches = list()
+				groups[group] = branches
+			var/list/branch_purchases = branches[branch]
+			if(!branch_purchases)
+				branch_purchases = list()
+				branches[branch] = branch_purchases
+			branch_purchases += list(purchase)
+		var/visible_group = length(path_groups) ? path_groups[selected_group] : null
+		var/showing_upgrades = FALSE
+		for(var/group in groups)
+			if(length(path_groups) && group != visible_group)
+				continue
+			showing_upgrades = TRUE
+			var/list/branches = groups[group]
+			if(group != "Church" && !length(path_groups))
+				data += "<div style='margin: 20px 0 10px; padding-bottom: 7px; border-bottom: 1px solid #45391e; color: #d6b85f; font-weight: bold;'>[html_encode(group)]</div>"
+			else
+				data += "<div style='margin-top: 16px;'></div>"
+			for(var/branch in branches)
+				var/list/branch_purchases = branches[branch]
+				data += "<div style='display: inline-block; vertical-align: top; box-sizing: border-box; width: 48%; margin: 0 1% 14px; padding: 10px; border: 1px solid #514323; border-radius: 3px; background: #17140e;'>"
+				data += "<div style='margin-bottom: 9px; text-align: center; color: #c9ab5d; font-weight: bold; letter-spacing: 0.04em;'>[html_encode(branch)]</div>"
+				for(var/list/purchase as anything in branch_purchases)
+					var/timestamp = time2text(purchase["time"], "hh:mm:ss", 0)
+					data += "<div style='margin-top: 6px; padding: 9px 10px; border: 1px solid #61512e; border-left: 3px solid #a68a45; border-radius: 2px; background: #211d14;'>"
+					data += "<div style='color: #eee4cc; font-weight: bold;'>[html_encode(purchase["name"])]</div>"
+					data += "<div style='margin-top: 4px; color: #aa9971; font-size: 0.8em;'>Purchased at [timestamp]</div></div>"
+				data += "</div>"
+		if(!showing_upgrades)
+			data += "<div style='margin-top: 16px; padding: 14px; text-align: center; background: #19160f; color: #aa9971; border-radius: 4px;'>No upgrades were purchased for [html_encode(visible_group)].</div>"
+	else
+		data += "<div style='margin-top: 16px; padding: 14px; text-align: center; background: #19160f; color: #aa9971; border-radius: 4px;'>No upgrades were purchased.</div>"
+	data += "</div>"
+
+	data += "<div style='padding: 20px 0; border-bottom: 1px solid #6a542b;'><div style='text-align: center;'><b style='color: #e5dfd0;'>VICAR ELECTIONS</b></div>"
+	if(length(election.election_history))
+		var/election_number = 0
+		for(var/list/result as anything in election.election_history)
+			election_number++
+			var/start_time = time2text(result["started"], "hh:mm:ss", 0)
+			data += "<div style='margin-top: 12px; padding: 12px; background: #19160f; border-left: 3px solid #a68a45; border-radius: 3px; line-height: 1.6;'>"
+			data += "<b style='color: #d6b85f;'>Election [election_number]</b> <span style='color: #aa9971;'>&mdash; started [start_time] &mdash; [html_encode(result["status"])]</span><br>"
+			if(result["winner"])
+				var/winner = html_encode(result["winner"])
+				if(result["tie"])
+					data += "<b>[winner]</b> was randomly chosen to break a tie.<br>"
+				else
+					data += "<b>[winner]</b> was elected Vicar.<br>"
+			var/list/election_candidates = result["candidates"]
+			for(var/list/candidate as anything in election_candidates)
+				var/vote_count = candidate["votes"]
+				var/withdrawn = candidate["withdrawn"] ? " (withdrew; votes discarded)" : ""
+				data += "[html_encode(candidate["name"])]: [vote_count] vote[vote_count == 1 ? "" : "s"][withdrawn]<br>"
+			data += "</div>"
+	else
+		data += "<div style='margin-top: 12px; padding: 14px; text-align: center; background: #19160f; color: #aa9971; border-radius: 4px;'>No Vicar elections took place.</div>"
+	data += "</div>"
+
+	data += "<div style='padding-top: 20px;'><div style='text-align: center;'><b style='color: #e5dfd0;'>DIVINE FAVOR EARNED</b></div>"
+	data += "<div style='margin-top: 12px; text-align: center; color: #d6b85f; font-size: 1.6em; font-weight: bold;'>[favor.total_earned]</div>"
+	data += "<div style='margin: 5px 0 14px; text-align: center; color: #9c8b63; font-size: 0.8em;'>TOTAL DIVINE FAVOR GENERATED</div>"
+	if(length(favor.earned_by_source))
+		for(var/source in favor.earned_by_source)
+			data += "<div style='padding: 9px 0; border-top: 1px solid #3e341e;'><span style='float: right; color: #e8dfc7; font-weight: bold;'>[favor.earned_by_source[source]]</span><span style='color: #c6b995;'>[html_encode(source)]</span></div>"
+	else
+		data += "<div style='padding: 12px; text-align: center; background: #19160f; color: #aa9971; border-radius: 4px;'>No divine favor was earned.</div>"
+	data += "</div></div>"
+	return data.Join()
 
 /// Shows Gods influences menu
 /client/proc/show_influences(debug = FALSE)
@@ -863,6 +985,7 @@
 	data += "</div>"
 	data += "<div style='width: 100%; text-align: center; margin: 18px 0 15px 0;'>"
 	data += "<a href='byond://?src=[REF(src)];viewchronicle=1;chronicletab=Blood Toll' style='display: inline-block; width: 140px; padding: 7px 12px; margin: 0 5px; background: linear-gradient(to bottom, #8a1010, #3a0606); border: 1px solid #c43030; border-bottom: 2px solid #ff5a5a; color: #ffe0e0; font-weight: bold; text-decoration: none; border-radius: 2px; font-size: 0.85em; letter-spacing: 0.08em; box-shadow: 0 1px 4px rgba(180,30,30,0.4);'>BLOOD TOLL</a>"
+	data += "<a href='byond://?src=[REF(src)];viewchronicle=1;chronicletab=Church' style='display: inline-block; width: 140px; padding: 7px 12px; margin: 0 5px; background: linear-gradient(to bottom, #6a5420, #30230a); border: 1px solid #aa8a38; border-bottom: 2px solid #e6c46a; color: #f5e6b5; font-weight: bold; text-decoration: none; border-radius: 2px; font-size: 0.85em;'>CHURCH</a>"
 	data += "</div>"
 
 	// Content

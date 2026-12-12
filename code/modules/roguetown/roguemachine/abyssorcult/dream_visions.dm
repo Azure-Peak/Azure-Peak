@@ -191,6 +191,8 @@
 	return cleaned
 
 /datum/component/vision_quest_tracker/proc/complete_quest()
+	if(seeker.patron?.type == /datum/patron/divine/abyssor)
+		GLOB.church_favor.earn(25, "ABYSSOR - DREAM VISIONS FORETOLD")
 	var/obj/structure/roguemachine/ritual_rune/rune = reward_rune_ref?.resolve()
 	if(rune && !QDELETED(rune))
 		var/turf/T = get_turf(rune)

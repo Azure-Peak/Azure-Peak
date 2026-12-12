@@ -492,6 +492,7 @@ GLOBAL_LIST_EMPTY(bloody_footprints_cache)
 #define EMOTE_AUDIBLE 2
 
 #define GARRISON_SCOM_COLOR "#FF4242"
+#define CHURCH_SCOM_COLOR "#FFD700"
 
 // Zombie infection defines
 #define ZOMBIE_INFECTION_PROBABILITY 20	/// Zombie infection probability for bites on a wound

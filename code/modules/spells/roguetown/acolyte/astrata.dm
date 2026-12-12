@@ -406,12 +406,38 @@
 
 /datum/action/cooldown/spell/miracle/anastasis/astrata
 	name = "Sunblessed Anastasis"
-	desc = "Resurrect a person that is free of rot and decay, deadites (such as lyckers / skeletons) instead explode when it is attempted."
+	desc = "Resurrect a person free of rot and decay. Deadites (such as lyckers or skeletons) instead explode when revival is attempted."
 	fluff_desc = "The greatest feat any priest can manage is reversion of death, a true rebirth unlike the perversion Necromancers aspire to."
 	mechanics_desc = "Takes 5 seconds and requires you to stay still with a cross within 5 tiles. It clears the target's oxygen loss and revives them without fully healing them. They are weakened for a time, with all attributes reduced by 1. Rot or decay can prevent revival. Undead can be permanently destroyed if you confirm a purge. Holy skill does not improve this spell; it has a 5-minute cooldown."
 	background_icon = 'icons/mob/actions/astratamiracles.dmi'
 	button_icon = 'icons/mob/actions/astratamiracles.dmi'
 	spell_color = PATRON_COLOR_ASTRATA
+
+/datum/action/cooldown/spell/miracle/anastasis/astrata/get_display_desc(mob/user)
+	. = ..()
+	var/mob/living/caster = isliving(user) ? user : null
+	var/is_astrata = caster?.patron?.type == /datum/patron/divine/astrata
+	if(is_astrata && GLOB.church_devotion?.has_fragmented_upgrade(caster.patron, "revival"))
+		. += "<br>" + span_honeyyellow("<b>Revival I:</b> The psycross no longer flashes at night.")
+	else
+		. += "<br>Nearby psycrosses flash at night."
+	if(is_astrata && GLOB.church_devotion?.has_fragmented_upgrade(caster.patron, "revival_2"))
+		. += "<br>" + span_honeyyellow("<b>Revival II:</b> Cooldown is halved.")
+
+/datum/action/cooldown/spell/miracle/anastasis/astrata/get_adjusted_cooldown()
+	var/mob/living/caster = isliving(owner) ? owner : null
+	if(caster?.patron?.type == /datum/patron/divine/astrata && GLOB.church_devotion?.has_fragmented_upgrade(caster.patron, "revival_2"))
+		return cooldown_time / 2
+	return cooldown_time
+
+/datum/action/cooldown/spell/miracle/anastasis/astrata/StartCooldown(override_cooldown_time)
+	StartCooldownSelf(get_adjusted_cooldown())
+
+/datum/action/cooldown/spell/miracle/anastasis/astrata/get_cooldown_breakdown(mob/living/user)
+	var/list/breakdown = list()
+	if(user?.patron?.type == /datum/patron/divine/astrata && GLOB.church_devotion?.has_fragmented_upgrade(user.patron, "revival_2"))
+		breakdown += span_smallgreen("	Revival II: -[DisplayTimeText(cooldown_time / 2)]")
+	return breakdown
 
 // =====================
 // Immolation Component

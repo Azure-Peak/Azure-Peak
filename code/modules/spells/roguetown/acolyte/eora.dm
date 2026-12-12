@@ -90,6 +90,7 @@
 /////////////////////
 
 #define BLESSED_FOOD_FILTER "blessedfood"
+#define TRAIT_BLESSED_FOOD_FAVOR_GIVEN "blessed_food_favor_given"
 
 /datum/component/blessed_food
 	dupe_mode = COMPONENT_DUPE_UNIQUE
@@ -120,6 +121,9 @@
 
 /datum/component/blessed_food/proc/on_food_eaten(datum/source, mob/living/eater, mob/living/feeder)
 	SIGNAL_HANDLER
+	if(eater.nutrition <= NUTRITION_LEVEL_HUNGRY && !HAS_TRAIT(eater, TRAIT_NOHUNGER) && !HAS_TRAIT(parent, TRAIT_BLESSED_FOOD_FAVOR_GIVEN))
+		ADD_TRAIT(parent, TRAIT_BLESSED_FOOD_FAVOR_GIVEN, TRAIT_GENERIC)
+		GLOB.church_favor.earn(2, "EORA - BLESSED ALMS")
 	if(eater == caster)
 		eater.visible_message(span_notice("The divine energy fizzles harmlessly around [caster]."))
 		return
@@ -127,6 +131,8 @@
 	eater.apply_status_effect(/datum/status_effect/buff/healing, (quality + (skill / 5)) * bitesize_mod)
 	if(skill > 4 && patron.type == /datum/patron/divine/eora)
 		eater.apply_status_effect(/datum/status_effect/buff/attune_haste, 15 SECONDS)
+
+#undef TRAIT_BLESSED_FOOD_FAVOR_GIVEN
 
 /obj/effect/proc_holder/spell/invoked/bless_food
 	name = "Bless Food"
@@ -520,7 +526,7 @@
 	name = "Amaranth Sanctuary"
 	invocations = list("Eora, provide sanctuary for your beauty!")
 	desc = "Grow a pomegranate tree that when tended to grows Aurils with variety of effects. Additionally heals beautiful people and HEAVILY debuffs both STR and PER for everyone in visible range."
-	mechanics_desc = "After a 30-second channel, grows one tree on open grass/dirt; only one tree per spell instance. Growth to the first fruit takes 7.5 minutes, then fruit ripens in another 10–15 seconds; later harvests regrow over 6 minutes. At 40 minutes old, each harvest doubles its arils. Happiness tiers are <50/50/75/100 for tiers 1–4, yielding 0/5/5/6 random tier-specific arils (doubled on mature trees). Care can raise happiness to 100: watering and fertilizer each cap at +25, gain min(10 + 5 × farming skill, remaining cap); pruning adds up to 20, with farming skill 3+ pruning two branches per action; up to 3 unique offerings add 10 each. From 50% growth, the tree affects visible mobs within 7 tiles (ash reduces range after 15 seconds and silences it after 30). STR/PER penalties are −8/−8 generally, −6/−6 for Eora followers below Holy 1, and −4/−2 for Eora followers at Holy 1+. On each status tick, Beautiful targets have a 10% chance to heal 1; Eora-cursed targets have a 2% chance to take 10 brute and dizziness/blur, while Unsightly or leprous targets have a 1% chance to heal 1. Dead targets lose 10 blood per tick. Picking requires an Eora follower or Chosen trait and causes 10 seconds of 0.5× movement speed. Tree effects do not scale with the caster's Holy skill."
+	mechanics_desc = "After a 30-second channel, grows one tree on open grass/dirt; only one tree per spell instance. Growth to the first fruit takes 7.5 minutes, then fruit ripens in another 10–15 seconds; later harvests regrow over 6 minutes. At 40 minutes old, each harvest doubles its arils. Happiness tiers are <50/50/75/100 for tiers 1–4, yielding 0/5/5/6 random tier-specific arils (doubled on mature trees). Care can raise happiness to 100: watering and fertilizer each cap at +25, gain min(10 + 5 × farming skill, remaining cap); pruning adds up to 20, with farming skill 3+ pruning two branches per action; up to 3 unique offerings add 10 each. From 50% growth, the tree affects visible mobs within 7 tiles (ash reduces range after 15 seconds and silences it after 30). STR/PER penalties are −8/−8 generally, −6/−6 for Eora followers below Holy 1, and −4/−2 for Eora followers at Holy 1+. On each status tick, Beautiful targets have a 10% chance to heal 1; Eora-cursed targets have a 2% chance to take 10 brute and dizziness/blur, while Unsightly or leprous targets have a 1% chance to heal 1. Dead targets lose 10 blood per tick. Picking requires an Eora follower or Chosen trait and causes 10 seconds of 0.5× movement speed. Tree effects do not scale with the caster's Holy skill. Keeping the tree happy passively awards divine favor for the church."
 	sound = 'sound/magic/magnet.ogg'
 	req_items = list(/obj/item/clothing/neck/roguetown/psicross)
 	devotion_cost = 500
@@ -592,6 +598,8 @@
 	var/prune_count = 0
 	var/list/tree_offerings = list()
 	var/happiness_tier = 1
+	/// Start of the current five-minute interval at happiness tier 3 or higher.
+	var/favor_interval_start
 
 	/// Range of the aura
 	var/aura_range = 7
@@ -614,6 +622,20 @@
 		happiness_tier = 2
 	else
 		happiness_tier = 1
+
+	if(happiness_tier >= 3 && isnull(favor_interval_start))
+		favor_interval_start = world.time
+	else if(happiness_tier < 3 && !isnull(favor_interval_start))
+		accrue_favor()
+		favor_interval_start = null
+
+/obj/structure/eoran_pomegranate_tree/proc/accrue_favor()
+	if(isnull(favor_interval_start))
+		return
+	var/intervals = floor((world.time - favor_interval_start) / (5 MINUTES))
+	if(intervals > 0)
+		GLOB.church_favor.earn(10 * intervals, "EORA - POMEGRANATE TREE")
+		favor_interval_start += intervals * (5 MINUTES)
 
 /obj/structure/eoran_pomegranate_tree/attackby(obj/item/I, mob/user)
 	if(istype(I, /obj/item/reagent_containers/food/snacks/eoran_aril/crimson))
@@ -846,6 +868,8 @@
 	var/delta_seconds = delta_time / 10 // Convert delta_time (ticks) to seconds Delta time is the amount of time that has passed since the last time process was called.
 
 	var/target_growth_rate_per_second = 0
+
+	accrue_favor()
 
 	if(ash_offered)
 		var/time_since_ash = world.time - ash_effect_start_time
