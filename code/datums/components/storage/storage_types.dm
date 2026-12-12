@@ -363,6 +363,12 @@
 	insert_verb = "place"
 	insert_preposition = "on"
 
+/datum/component/storage/concrete/grid/food/cooking/grill
+	screen_max_rows = 3
+	screen_max_columns = 2
+	insert_verb = "lay"
+	insert_preposition = "on"
+
 /datum/component/storage/concrete/grid/food/cooking/oven
 	screen_max_rows = 2
 	screen_max_columns = 3

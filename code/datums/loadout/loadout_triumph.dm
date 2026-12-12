@@ -392,6 +392,12 @@
 	triumph_cost = 7
 	sort_category = "Triumphs"
 
+/datum/loadout_item/triumph_foldgrill
+	name = "Folding Grill"
+	path = /obj/item/folding_grill_stored
+	triumph_cost = 7
+	sort_category = "Triumphs"
+
 //////////////////
 //	RESKINS	!	//
 //////////////////
