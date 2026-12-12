@@ -1037,4 +1037,19 @@
 		if(ckey(chem_name) == ckey(LOWER_TEXT(R.name)))
 			return X
 
+/obj/item/reagent_containers/proc/set_capacity(new_volume)
+	volume = new_volume
+	if(reagents)
+		reagents.maximum_volume = new_volume
+
+/obj/item/reagent_containers/proc/add_reagent_flags(new_flags)
+	reagent_flags |= new_flags
+	if(reagents)
+		reagents.flags |= new_flags
+
+/obj/item/reagent_containers/proc/remove_reagent_flags(old_flags)
+	reagent_flags &= ~old_flags
+	if(reagents)
+		reagents.flags &= ~old_flags
+
 #undef CHEMICAL_QUANTISATION_LEVEL

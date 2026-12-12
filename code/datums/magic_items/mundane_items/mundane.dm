@@ -124,6 +124,19 @@
 		STR.max_w_class++
 	STR.screen_max_columns = STR.screen_max_columns + 2
 
+/datum/magic_item/mundane/plenty
+	name = "plenty"
+	description = "It has a sigil of Eora's heart."
+	glow_color = "#d070b0"
+
+/datum/magic_item/mundane/plenty/on_apply(obj/item/i)
+	. = ..()
+	var/obj/item/reagent_containers/vessel = i
+	if(!istype(vessel))
+		return
+	vessel.set_capacity(vessel.volume * 2)
+	vessel.add_reagent_flags(IDENTIFIABLE)
+
 /datum/magic_item/mundane/magnifiedlight
 	name = "magnified light"
 	description = "Its light is painfully bright."
