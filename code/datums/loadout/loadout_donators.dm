@@ -1495,3 +1495,18 @@
 	name = "Donator Kit, Swept-hilt Longsword"
 	path = /obj/item/enchantingkit/weapon/litepurple_longsword
 	ckeywhitelist = list("purplepineapple")
+
+/datum/loadout_item/donator/teoti_gloves
+	name = "Donator Item - Stately Gloves"
+	path = /obj/item/clothing/gloves/roguetown/rosa/ten
+	ckeywhitelist = list("teoti")
+
+/datum/loadout_item/donator/teoti_shoes
+	name = "Donator Item - Stately Shoes"
+	path = /obj/item/clothing/shoes/roguetown/rosa/ten
+	ckeywhitelist = list("teoti")
+
+/datum/loadout_item/donator/teoti_coat
+	name = "Donator Item - Stately Coat"
+	path = /obj/item/clothing/suit/roguetown/shirt/tunic/rosacoat/four
+	ckeywhitelist = list("teoti")
