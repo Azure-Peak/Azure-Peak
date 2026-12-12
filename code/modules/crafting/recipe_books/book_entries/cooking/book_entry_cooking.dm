@@ -36,7 +36,8 @@
 	</div>
 	<div>
 	<h2>Platter</h2>
-	Food on platter does not rot. Clicking a platter with a feather allows you to rename the name and description of the dish, which is cosmetic only but allows you to roleplay it as a different or similar dish you want!
+	Food on platter does not rot. Clicking a platter with a feather allows you to rename the name and description of the dish, which is cosmetic only but allows you to roleplay it as a different or similar dish you want!<br>
+	A platter with food on it is too big to stow in a bag. Carry it by hand or on a tray.
 	</div>
 	<div>
 	<h2>Spoilage</h2>

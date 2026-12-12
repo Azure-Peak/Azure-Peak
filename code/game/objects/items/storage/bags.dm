@@ -15,6 +15,8 @@
 	throw_range = 5
 	w_class = WEIGHT_CLASS_BULKY
 	flags_1 = CONDUCT_1
+	slot_flags = NONE
+	grid = FALSE
 	component_type = /datum/component/storage/concrete/tray
 	var/tray_display_dummies = list()
 
