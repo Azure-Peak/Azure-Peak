@@ -37,6 +37,7 @@
 	var/flurry_shots = 4
 	var/flurry_shot_delay = 2
 	var/flurry_spread = 10
+	var/seeker_max_spread = 90
 	modes = list(
 		list("name" = "Cascade", "tag" = "CASC", "fire" = "stream", "proj" = /obj/projectile/magic/greater_arcyne_bolt/flurry, "per_fire" = 1, "cost" = SPELLCOST_MINOR_PROJECTILE, "cooldown" = 5.5 SECONDS, "charge" = CHARGETIME_POKE, "slowdown" = CHARGING_SLOWDOWN_SMALL, "color" = "#00ccff", "sound" = 'sound/magic/vlightning.ogg', "invocation" = "Telum Magistri!", "icon" = "arcyne_bolt"),
 		list("name" = "Seeker", "tag" = "SEEK", "fire" = "homing", "proj" = /obj/projectile/magic/seeker_orb/greater, "per_fire" = 5, "cost" = SPELLCOST_MINOR_PROJECTILE, "cooldown" = 5.5 SECONDS, "charge" = CHARGETIME_POKE, "slowdown" = CHARGING_SLOWDOWN_SMALL, "color" = "#00ccff", "sound" = 'sound/magic/vlightning.ogg', "invocation" = "Sequere, Telum!", "icon" = "seeker"),
@@ -98,7 +99,7 @@
 	if(istype(to_fire, /obj/projectile/magic/seeker_orb))
 		var/obj/projectile/magic/seeker_orb/orb = to_fire
 		orb.set_homing_target(isliving(target) ? target : get_turf(target))
-		orb.Angle += ((iteration - (projectiles_per_fire + 1) / 2) * 60)
+		orb.Angle += clamp((iteration - (projectiles_per_fire + 1) / 2) * 60, -seeker_max_spread, seeker_max_spread)
 		if(iteration != (projectiles_per_fire + 1) / 2)
 			orb.woundclass = null
 
