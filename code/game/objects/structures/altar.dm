@@ -122,6 +122,7 @@ SUBSYSTEM_DEF(church_altar)
 	. += span_info("Faithful who donate to the altar receive the Ten's blessing and peace of mind.")
 	. += span_info("The gods will frown upon tennites who steal from the altar.")
 	. += span_info("In the absence of a living Bishop, the church can also use the altar to elect a Vicar to temporarily assume leadership of the clergy.")
+	. += span_info("If the Vicar dies, they lose their place as Vicar and a new election can be started at the altar.")
 	. += span_info("The Bishop or Vicar may choose a path of devotion and spend divine favor on upgrades for the church in line with their chosen path.")
 
 /obj/structure/altar/proc/is_decorated_weapon(obj/item/offering)
