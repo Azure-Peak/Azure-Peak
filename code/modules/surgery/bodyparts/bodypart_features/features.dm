@@ -5,6 +5,8 @@
 	var/hair_dye_gradient = /datum/hair_gradient/none
 	var/hair_dye_color = "#FFFFFF"
 	var/list/colormasks
+	/// Pixels cut out of the base hairstyle, as direction -> 256 character mask.
+	var/list/erasemasks
 	/// Incremented by the customizer entry whenever custom masks change.
 	var/custom_mask_version = 0
 	/// Cached composed custom hair overlay for the current `colormasks` list.
@@ -15,6 +17,12 @@
 	var/custom_overlay_key = -1
 	/// Fallback reference check in case future code mutates masks without bumping a version.
 	var/list/custom_overlay_ref
+	/// Same reference check for `erasemasks`.
+	var/list/custom_erase_ref
+	/// Cached content fingerprint of `erasemasks`, see getEraseMaskHash().
+	var/erase_mask_hash
+	/// Base hair icons with the erased pixels already cut out, keyed by source.
+	var/list/erased_icon_cache
 
 /datum/bodypart_feature/hair/copy_feature()
 	var/datum/bodypart_feature/hair/copy = ..()
@@ -24,10 +32,18 @@
 	copy.hair_dye_gradient = hair_dye_gradient
 	copy.hair_dye_color = hair_dye_color
 	copy.colormasks = colormasks?.Copy()
+	copy.erasemasks = erasemasks?.Copy()
 	return copy
 
 /datum/bodypart_feature/hair/bodypart_icon(mutable_appearance/standing)
-	return
+	if(!getEraseMaskHash())
+		return
+	var/cache_key = "base|[accessory_type]|[accessory_colors]|[standing.icon_state]|[standing.pixel_x]|[standing.pixel_y]"
+	var/icon/erased_icon = getErasedIcon(standing.icon, standing.icon_state, standing.pixel_x, standing.pixel_y, cache_key)
+	if(!erased_icon)
+		return
+	standing.icon = erased_icon
+	standing.icon_state = null
 
 /datum/bodypart_feature/hair/bodypart_overlays(mutable_appearance/standing)
 	add_gradient_overlay(standing, natural_gradient, natural_color)
@@ -73,18 +89,22 @@
 /datum/bodypart_feature/hair/get_cache_key(obj/item/bodypart/bodypart)
 	. = "[accessory_type]-[accessory_colors]-[natural_gradient]-[natural_color]-[hair_dye_gradient]-[hair_dye_color]"
 	var/mask_hash = get_custom_mask_hash()
-	if(!mask_hash)
+	var/erase_hash = getEraseMaskHash()
+	if(!mask_hash && !erase_hash)
 		return .
-	return "[.]-[mask_hash]-[get_custom_hair_pixel_layer(bodypart)]"
+	return "[.]-[mask_hash]-[erase_hash]-[get_custom_hair_pixel_layer(bodypart)]"
 
 /// Drops the cached mask derivatives when they no longer describe the current mask data.
 /datum/bodypart_feature/hair/proc/validate_custom_cache()
-	if(custom_overlay_key == custom_mask_version && custom_overlay_ref == colormasks)
+	if(custom_overlay_key == custom_mask_version && custom_overlay_ref == colormasks && custom_erase_ref == erasemasks)
 		return
 	custom_overlay_icon = null
 	custom_mask_hash = null
+	erase_mask_hash = null
+	erased_icon_cache = null
 	custom_overlay_key = custom_mask_version
 	custom_overlay_ref = colormasks
+	custom_erase_ref = erasemasks
 
 /// Fingerprint of the painted pixels. The limb icon cache this feeds is shared by every mob on the
 /// server, so the key has to describe the actual mask content: an edit counter collides between any
@@ -97,7 +117,26 @@
 		custom_mask_hash = md5(json_encode(colormasks))
 	return custom_mask_hash
 
-/// Composes (and caches) the painted pixels of every direction into a single directional icon.
+/datum/bodypart_feature/hair/proc/getEraseMaskHash()
+	if(!length(erasemasks))
+		return null
+	validate_custom_cache()
+	if(!erase_mask_hash)
+		erase_mask_hash = md5(json_encode(erasemasks))
+	return erase_mask_hash
+
+/datum/bodypart_feature/hair/proc/getErasedIcon(icon/source_icon, source_state, shift_x, shift_y, cache_key)
+	if(!source_icon || !length(erasemasks))
+		return source_icon
+	validate_custom_cache()
+	if(!erased_icon_cache)
+		erased_icon_cache = list()
+	var/icon/erased_icon = erased_icon_cache[cache_key]
+	if(!erased_icon)
+		erased_icon = hairmaskEraseIcon(source_icon, source_state, erasemasks, shift_x, shift_y)
+		erased_icon_cache[cache_key] = erased_icon
+	return erased_icon
+
 /datum/bodypart_feature/hair/proc/get_custom_overlay_icon()
 	if(!length(colormasks))
 		return null
@@ -148,6 +187,9 @@
 		blended_gradient = gradient_icon
 		blended_gradient_cache[cache_key] = blended_gradient
 		trim_cache(blended_gradient_cache, HAIR_GRADIENT_ICON_CACHE_LEN)
+	if(getEraseMaskHash())
+		var/erased_key = "gradient|[cache_key]|[standing.pixel_x]|[standing.pixel_y]"
+		blended_gradient = getErasedIcon(blended_gradient, gradient.icon_state, standing.pixel_x, standing.pixel_y, erased_key) || blended_gradient
 	var/mutable_appearance/gradient_appear = mutable_appearance(blended_gradient)
 	gradient_appear.color = sanitize_hexcolor(gradient_color, 6, TRUE, "#FFFFFF")
 	standing.overlays += gradient_appear
