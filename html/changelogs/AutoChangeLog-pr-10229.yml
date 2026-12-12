@@ -1,0 +1,5 @@
+author: "Dunn"
+delete-after: True
+changes:
+  - qol: "Item examines always provide detailed subzones for the face instead of always giving face protection knowledge that's inaccurate. This applies to encyclopedia entries as well."
+  - qol: "Item examines now reflect the adjusted state of an item when applicable."
