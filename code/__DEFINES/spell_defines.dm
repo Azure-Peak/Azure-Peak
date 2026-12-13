@@ -16,6 +16,11 @@
 #define GLOW_COLOR_WARD "#D4A844" // Warm amber-gold, for battlewardry / protective ward spells
 #define GLOW_COLOR_BARDIC "#E8837C" // Warm rose, for bardic songs and cadences
 
+#define TELEGRAPH_COLOR_EARTHEN "#CDAA6D"
+#define TELEGRAPH_COLOR_ARCANE "#4F9BFF"
+#define TELEGRAPH_COLOR_KINESIS "#9B6BFF"
+#define TELEGRAPH_COLOR_MALUM "#D9722A"
+
 // Constants for spell glow intensity. These are literally 1 2 3 4 but it is for documenting design purposes
 #define GLOW_INTENSITY_LOW 1 // For spam projectiles or generic buffs
 #define GLOW_INTENSITY_MEDIUM 2 // Anything that would hurt quite a bit

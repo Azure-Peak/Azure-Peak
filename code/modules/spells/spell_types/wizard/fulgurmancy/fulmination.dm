@@ -121,7 +121,7 @@
 
 /datum/action/cooldown/spell/fulmination/proc/cast_thunderstrike(turf/centerpoint)
 	for(var/turf/T as anything in get_impact_turfs(centerpoint))
-		new /obj/effect/temp_visual/telegraph/pillar/fadein(T, ts_telegraph)
+		new /obj/effect/temp_visual/telegraph/thunderstrike/fadein(T, ts_telegraph)
 	playsound(centerpoint, 'sound/magic/charging.ogg', 80, TRUE)
 	addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(thunderstrike_erupt), centerpoint, owner, ts_radius, ts_damage, src, "Thunderstrike", SPELL_DAMAGE_INTEGRITY_MODIFIER), ts_telegraph)
 

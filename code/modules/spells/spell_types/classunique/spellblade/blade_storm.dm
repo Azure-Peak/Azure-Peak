@@ -196,6 +196,7 @@
 	return ring
 
 /obj/effect/temp_visual/telegraph/blade_storm
+	light_color = GLOW_COLOR_METAL
 	light_outer_range = 1
 	duration = 8
 

@@ -108,5 +108,5 @@
 			V.dir = get_dir(center, T) || facing
 
 /obj/effect/temp_visual/telegraph/arcyne
-	light_color = GLOW_COLOR_ARCANE
+	light_color = GLOW_COLOR_METAL
 	duration = 3 SECONDS

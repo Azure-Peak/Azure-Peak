@@ -10,7 +10,7 @@
 	light_color = GLOW_COLOR_KINESIS
 
 /obj/effect/temp_visual/telegraph/kinesis
-	light_color = GLOW_COLOR_KINESIS
+	light_color = TELEGRAPH_COLOR_KINESIS
 	duration = 3 SECONDS
 
 /obj/effect/temp_visual/telegraph/kinesis/Initialize(mapload, custom_duration)

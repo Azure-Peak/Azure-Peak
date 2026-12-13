@@ -187,7 +187,7 @@
 	on_impact?.Invoke()
 
 /obj/effect/temp_visual/telegraph/meteor
-	light_color = GLOW_COLOR_EARTHEN
+	light_color = TELEGRAPH_COLOR_EARTHEN
 	duration = METEOR_TELEGRAPH_TIME
 
 #undef METEOR_STRIKE_RADIUS

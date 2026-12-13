@@ -62,7 +62,7 @@
 		return FALSE
 
 	for(var/turf/T as anything in get_impact_turfs(centerpoint))
-		new /obj/effect/temp_visual/telegraph/pillar/fadein(T, GTSTRIKE_TELEGRAPH)
+		new /obj/effect/temp_visual/telegraph/thunderstrike/fadein(T, GTSTRIKE_TELEGRAPH)
 
 	H.visible_message(span_boldwarning("[H] calls down a massive storm of lightning!"))
 	playsound(centerpoint, 'sound/magic/charging.ogg', 80, TRUE, 6)

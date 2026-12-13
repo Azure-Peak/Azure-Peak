@@ -74,7 +74,7 @@
 #undef ROCKSHOT_DR_DURATION
 
 /obj/effect/temp_visual/telegraph/geomancy
-	light_color = GLOW_COLOR_EARTHEN
+	light_color = TELEGRAPH_COLOR_EARTHEN
 	duration = 4 SECONDS
 
 /obj/structure/earthen_pillar

@@ -207,5 +207,8 @@
 #undef VOID_BEAM_SLOWDOWN_ID
 
 /obj/effect/temp_visual/telegraph/telomancy
-	light_color = GLOW_COLOR_ARCANE
+	light_color = TELEGRAPH_COLOR_ARCANE
 	duration = 3 SECONDS
+
+/obj/effect/temp_visual/telegraph/telomancy/fadein
+	fade_in = TRUE
