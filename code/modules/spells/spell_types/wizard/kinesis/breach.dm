@@ -80,13 +80,13 @@
 
 	for(var/turf/affected as anything in get_impact_turfs(T))
 		new /obj/effect/temp_visual/telegraph/kinesis/breach(affected, telegraph_delay)
-	playsound(T, 'sound/magic/gravity.ogg', 60, TRUE, soundping = FALSE)
+	playsound(T, 'sound/magic/gravity.ogg', 40, TRUE, soundping = FALSE)
 	addtimer(CALLBACK(src, PROC_REF(breach_strike), T, H), telegraph_delay)
 	return TRUE
 
 /datum/action/cooldown/spell/breach/proc/breach_strike(turf/T, mob/living/carbon/human/caster)
 	if(QDELETED(caster))
 		return
-	playsound(T, 'sound/magic/repulse.ogg', 100, TRUE, soundping = FALSE)
+	kinetic_impact_sound(T)
 	for(var/turf/affected as anything in get_impact_turfs(T))
 		kinetic_breach(src, affected, caster, breach_damage, null, vulnerable_time, caster.zone_selected, 0)

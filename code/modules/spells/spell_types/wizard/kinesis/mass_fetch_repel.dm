@@ -104,7 +104,7 @@
 			continue
 		var/obj/effect/temp_visual/telegraph/kinesis/push/marker = new(T, telegraph_delay)
 		marker.setDir(throw_dir)
-	playsound(centre, 'sound/magic/gravity.ogg', 80, TRUE, soundping = FALSE)
+	playsound(centre, 'sound/magic/gravity.ogg', 40, TRUE, soundping = FALSE)
 	addtimer(CALLBACK(src, PROC_REF(displace_strike), centre, H, anchor, cast_dir), telegraph_delay)
 	return TRUE
 
@@ -118,7 +118,7 @@
 /datum/action/cooldown/spell/mass_displace/proc/displace_strike(turf/centre, mob/living/carbon/human/caster, turf/anchor, cast_dir)
 	if(QDELETED(caster) || !anchor)
 		return
-	playsound(centre, 'sound/magic/repulse.ogg', 100, TRUE, soundping = FALSE)
+	kinetic_impact_sound(centre)
 	var/list/victims = list()
 	for(var/turf/T as anything in get_impact_turfs(centre))
 		new /obj/effect/temp_visual/kinetic_blast(T)

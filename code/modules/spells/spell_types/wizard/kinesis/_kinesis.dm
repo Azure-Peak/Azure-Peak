@@ -37,6 +37,10 @@
 		parts += "[mode["name"]] ([area], [DisplayTimeText(mode["cooldown"])] cooldown, \"[chant_root] [mode["chant"]]!\")"
 	return span_info("Mode (Shift+G): [jointext(parts, " / ")].")
 
+/proc/kinetic_impact_sound(turf/T, volume = 100)
+	playsound(T, 'sound/magic/gravity.ogg', volume, TRUE, soundping = FALSE)
+	playsound(T, 'sound/magic/repulse.ogg', volume, TRUE, soundping = FALSE)
+
 /proc/kinetic_area_turfs(turf/centre, radius)
 	. = list()
 	for(var/turf/T as anything in get_visible_area_turfs(centre, radius))
@@ -48,7 +52,7 @@
 		return
 	new /obj/effect/temp_visual/gravity(T)
 	if(volume)
-		playsound(T, 'sound/magic/repulse.ogg', volume, TRUE, soundping = FALSE)
+		kinetic_impact_sound(T, volume)
 	for(var/mob/living/L in T.contents)
 		if(L.anti_magic_check())
 			L.visible_message(span_warning("The gravity fades away around [L]!"))

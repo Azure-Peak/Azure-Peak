@@ -40,7 +40,7 @@
 	var/strike_count = 8
 	var/strike_spacing = 5
 	var/strike_radius = 1
-	var/strike_volume = 80
+	var/strike_volume = 100
 	var/breach_damage = SPELL_DMG(80)
 	var/vulnerable_time = 0
 
@@ -74,7 +74,7 @@
 
 	for(var/turf/T as anything in storm_turfs)
 		new /obj/effect/temp_visual/telegraph/kinesis/breach(T, telegraph_delay)
-	playsound(centre, 'sound/magic/gravity.ogg', 80, TRUE, soundping = FALSE)
+	playsound(centre, 'sound/magic/gravity.ogg', 40, TRUE, soundping = FALSE)
 	INVOKE_ASYNC(src, PROC_REF(run_storm), storm_turfs, H)
 	return TRUE
 
@@ -95,6 +95,6 @@
 		return
 	var/static/list/strike_zones = list(BODY_ZONE_HEAD, BODY_ZONE_CHEST, BODY_ZONE_L_ARM, BODY_ZONE_R_ARM)
 	var/zone = pick(strike_zones)
-	playsound(strike_centre, 'sound/magic/repulse.ogg', strike_volume, TRUE, soundping = FALSE)
+	kinetic_impact_sound(strike_centre, strike_volume)
 	for(var/turf/T as anything in strike_turfs)
 		kinetic_breach(src, T, caster, breach_damage, null, vulnerable_time, zone, 0)
