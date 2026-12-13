@@ -291,6 +291,10 @@
 	noble_rank = target.noble_rank
 	pronouns = target.pronouns
 	voice_type = target.voice_type
+	copy_known_languages_from(target, TRUE)
+	var/datum/language_holder/their_languages = target.get_language_holder()
+	var/datum/language_holder/our_languages = get_language_holder()
+	our_languages.selected_default_language = their_languages.selected_default_language
 	mob_descriptors = target.mob_descriptors?.Copy()
 	show_descriptors = target.show_descriptors
 	def_intent_change(target.d_intent)
