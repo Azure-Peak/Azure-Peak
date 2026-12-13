@@ -1196,6 +1196,8 @@ GLOBAL_VAR_INIT(pixel_diff_time, 1)
 
 /obj/item/proc/do_pickup_animation(atom/target)
 	set waitfor = FALSE
+	if(item_flags & INHANDS_INVISIBLE)
+		return
 	if(!istype(loc, /turf))
 		return
 	var/image/I = image(icon = src, loc = loc, layer = layer + 0.1)
