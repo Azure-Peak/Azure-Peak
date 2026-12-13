@@ -57,6 +57,7 @@
 	var/list/fought_hunters = list()
 	var/list/fled_hunters = list()
 	var/list/severed_limbs = list()
+	var/list/lost_organs = list()
 	var/list/time_outside = list()
 	var/list/outside_warned = list()
 	var/list/watched_fighters = list()
@@ -663,7 +664,7 @@
 		var/mob/living/M = W.resolve()
 		if(QDELETED(M))
 			continue
-		UnregisterSignal(M, list(COMSIG_ATOM_WAS_ATTACKED, COMSIG_CARBON_REMOVE_LIMB))
+		UnregisterSignal(M, list(COMSIG_ATOM_WAS_ATTACKED, COMSIG_CARBON_REMOVE_LIMB, COMSIG_MOB_ORGAN_REMOVED))
 		M.release_attack_relay()
 	watched_fighters.Cut()
 
@@ -769,6 +770,7 @@
 		fought_hunters |= W
 		watch_fighter(M)
 		RegisterSignal(M, COMSIG_CARBON_REMOVE_LIMB, PROC_REF(on_hunter_lost_limb))
+		RegisterSignal(M, COMSIG_MOB_ORGAN_REMOVED, PROC_REF(on_hunter_lost_organ))
 		to_chat(M, span_warning("You have entered the battleground. You can leave it for [NOTORIOUS_BOUNTY_FLEE_TIME / (1 SECONDS)] seconds in total before you count as having fled. [NOTORIOUS_BOUNTY_FLEE_REFILL_LINE]"))
 
 /datum/quest/kill/notorious_bounty/proc/on_hunter_lost_limb(mob/living/carbon/hunter, obj/item/bodypart/lost_limb, special)
@@ -781,6 +783,17 @@
 		lost = list()
 		severed_limbs[W] = lost
 	lost[lost_limb.body_zone] = WEAKREF(lost_limb)
+
+/datum/quest/kill/notorious_bounty/proc/on_hunter_lost_organ(mob/living/carbon/hunter, obj/item/organ/lost_organ, special)
+	SIGNAL_HANDLER
+	if(special || lost_organ.slot == ORGAN_SLOT_BRAIN)
+		return
+	var/datum/weakref/W = WEAKREF(hunter)
+	var/list/lost = lost_organs[W]
+	if(!lost)
+		lost = list()
+		lost_organs[W] = lost
+	lost[lost_organ.slot] = WEAKREF(lost_organ)
 
 /datum/quest/kill/notorious_bounty/proc/tick_outside(mob/living/M)
 	var/datum/weakref/W = WEAKREF(M)
@@ -1067,11 +1080,13 @@
 	for(var/mob/living/M as anything in get_hunting_party())
 		if(QDELETED(M) || (WEAKREF(M) in fled_hunters) || !in_ground(M))
 			continue
-		var/limbs_restored = FALSE
+		var/body_restored = FALSE
 		if(ishuman(M))
 			if(M.stat == DEAD && !M.get_bodypart(BODY_ZONE_HEAD))
 				reattach_head(M)
-			limbs_restored = restore_limbs(M)
+			body_restored = restore_limbs(M)
+			if(restore_organs(M))
+				body_restored = TRUE
 		if(M.stat == DEAD)
 			if(HAS_TRAIT(M, TRAIT_DNR))
 				if(recheck)
@@ -1091,7 +1106,7 @@
 			to_chat(M, span_boldnotice(revive_text))
 			continue
 		var/was_down = M.stat != CONSCIOUS
-		if(stabilise_hunter(M) || was_down || limbs_restored)
+		if(stabilise_hunter(M) || was_down || body_restored)
 			to_chat(M, span_boldnotice(was_down ? stabilise_text : staunch_text))
 
 /datum/quest/kill/notorious_bounty/proc/stabilise_hunter(mob/living/M)
@@ -1164,6 +1179,30 @@
 			holder.temporarilyRemoveItemFromInventory(limb, TRUE)
 		if(limb.attach_limb(M))
 			. = TRUE
+
+/datum/quest/kill/notorious_bounty/proc/restore_organs(mob/living/carbon/human/M)
+	. = FALSE
+	var/list/lost = lost_organs[WEAKREF(M)]
+	for(var/slot in lost)
+		if(M.getorganslot(slot))
+			continue
+		var/datum/weakref/organ_ref = lost[slot]
+		var/obj/item/organ/organ = organ_ref.resolve()
+		var/reused = !QDELETED(organ) && !organ.owner
+		if(!reused)
+			var/datum/organ_dna/blueprint = M.dna.organ_dna[slot]
+			if(!blueprint?.can_create_organ())
+				continue
+			organ = blueprint.create_organ()
+		if(!M.get_bodypart(check_zone(organ.zone)))
+			if(!reused)
+				qdel(organ)
+			continue
+		if(ismob(organ.loc))
+			var/mob/holder = organ.loc
+			holder.temporarilyRemoveItemFromInventory(organ, TRUE)
+		organ.Insert(M)
+		. = TRUE
 
 /datum/quest/kill/notorious_bounty/proc/grant_darkvision(mob/living/M)
 	if(QDELETED(M))
