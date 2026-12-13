@@ -42,7 +42,7 @@
 /datum/action/cooldown/spell/mass_displace/fetch
 	name = "Mass Fetch"
 	desc = "Applies force around a 3x3 area, fetching them 3 tiles toward your direction when it was cast, and applying a brief slowdown for 3 seconds on anyone struck. Shares a brief cooldown with Mass Repel."
-	button_icon_state = "fetch"
+	button_icon_state = "mass_fetch"
 	sound = 'sound/magic/magnet.ogg'
 	invocations = list("Recolligere!")
 	pulls_to_caster = TRUE
@@ -50,7 +50,7 @@
 /datum/action/cooldown/spell/mass_displace/repel
 	name = "Mass Repel"
 	desc = "Applies force around a 3x3 area, repelling them 3 tiles away from your direction when it was cast, and applying a brief slowdown for 3 seconds on anyone struck. Shares a brief cooldown with Mass Fetch."
-	button_icon_state = "repel"
+	button_icon_state = "mass_repel"
 	sound = 'sound/magic/unmagnet.ogg'
 	invocations = list("Exmoveo!")
 
