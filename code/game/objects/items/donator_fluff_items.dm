@@ -1982,6 +1982,8 @@
 	channeling of mana into the crystal head."
 	icon_state = "fellowshippe"
 	icon = 'icons/obj/items/donor_weapons_64.dmi'
+	possible_item_intents = list(/datum/intent/spear/bash/staff/onehand, /datum/intent/magos_electrocute) // for some reason the transformation item likes to delete the magos electrocute intent
+	gripped_intents = list(/datum/intent/spear/bash/staff, /datum/intent/mace/smash/wood/ranged, /datum/intent/magos_electrocute)
 
 /obj/item/clothing/suit/roguetown/armor/gambeson/heavy/strudels
 	name = "form-fitting padded gambeson"
