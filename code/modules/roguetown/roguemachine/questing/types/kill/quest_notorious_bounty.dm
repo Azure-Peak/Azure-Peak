@@ -185,6 +185,12 @@
 		if(istype(Q) && !Q.complete && !Q.failed && Q.involves_any(mobs))
 			. |= Q
 
+/mob/living/proc/in_notorious_contract()
+	for(var/datum/quest/kill/notorious_bounty/Q as anything in get_notorious_contracts(list(src)))
+		if(Q.quest_receiver_reference)
+			return TRUE
+	return FALSE
+
 /proc/notorious_join_block_reason(datum/fellowship/F, mob/living/joiner)
 	var/list/members = F.get_members()
 	if(!length(members))
