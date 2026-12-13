@@ -61,6 +61,7 @@
 	var/list/watched_fighters = list()
 	var/list/interference_strikes = list()
 	var/list/interference_struck_at = list()
+	var/list/interference_hunted_warned = list()
 	var/list/interference_forces = list()
 	var/datum/targetting_datum/basic/marked/interference_targetting
 	var/interference_levy_type = /mob/living/carbon/human/species/human/northern/militia
@@ -186,6 +187,12 @@
 		if(istype(Q) && !Q.complete && !Q.failed && Q.involves_any(mobs))
 			. |= Q
 
+/mob/living/proc/in_notorious_contract()
+	for(var/datum/quest/kill/notorious_bounty/Q as anything in get_notorious_contracts(list(src)))
+		if(Q.quest_receiver_reference)
+			return TRUE
+	return FALSE
+
 /proc/notorious_join_block_reason(datum/fellowship/F, mob/living/joiner)
 	var/list/members = F.get_members()
 	if(!length(members))
@@ -259,10 +266,15 @@
 	. = list()
 	. += list(list("title" = "Ghost Bonus", "text" = "If a ghost possesses \a [quarry_noun], the reward rises by [NOTORIOUS_BOUNTY_PLAYER_BONUS_SOLO] mammon alone and [NOTORIOUS_BOUNTY_PLAYER_BONUS] in a fellowship, then by [NOTORIOUS_BOUNTY_PLAYER_BONUS_EXTRA] for each further [quarry_noun] possessed and [NOTORIOUS_BOUNTY_LIEUTENANT_BONUS] for each lieutenant."))
 	. += list(list("title" = "No Ghost", "text" = "For each [quarry_noun] that stays a NPC, they will be reinforced by NPC goons and the reward rises by [NOTORIOUS_BOUNTY_NPC_BONUS_SOLO] alone and [NOTORIOUS_BOUNTY_NPC_BONUS] in a fellowship."))
-	. += list(list("title" = "Skill Cap", "text" = "Notorious contract mobs are capped at Expert level skills."))
 	. += fleeing_explanation()
-	. += list(list("title" = "Interference", "text" = "Reinforcements will show up based on which sides they attacked, prioritizing them and then disappearing if they are downed."))
+	. += interference_explanation()
 	. += list(list("title" = "Healing", "text" = NOTORIOUS_BOUNTY_OOC_NOTE_LINE))
+
+/datum/quest/kill/notorious_bounty/proc/interference_explanation()
+	. = list()
+	. += list(list("title" = "Interference", "text" = "If any outsider attacks the hunted or the hunters, reinforcements will arrive to target them after [NOTORIOUS_BOUNTY_INTERFERENCE_STRIKES] strikes. This will not apply if the target has the Hunted vice, for the sake of fairness."))
+	. += list(list("text" = "Reinforcements will show up based on which sides they attacked, prioritizing them and then disappearing if they are downed."))
+	. += list(list("title" = "Ambushes", "text" = "While in a Notorious Contract, the hunters will be immune to ambushes."))
 
 /datum/quest/kill/notorious_bounty/proc/fleeing_explanation()
 	. = list()
@@ -277,17 +289,11 @@
 	. = get_objective_text()
 	fellowship_extras = saved_extras
 
-/datum/quest/kill/notorious_bounty/can_be_proclaimed()
-	return ..() && !is_untempered_boss_type(target_mob_type)
-
 /datum/quest/kill/notorious_bounty/proclamation_threat_mult()
 	return 1
 
-/datum/quest/kill/notorious_bounty/proc/is_untempered_boss_type(boss_type)
-	return ispath(boss_type, /mob/living/carbon/human/species/goblin/npc/large)
-
 /datum/quest/kill/notorious_bounty/proc/is_skirmish()
-	return proclaimed && !is_untempered_boss_type(target_mob_type)
+	return proclaimed
 
 /datum/quest/kill/notorious_bounty/proc/boss_count(hunters)
 	hunters = clamp(hunters, 1, QUEST_FELLOWSHIP_SCALE_MAX)
@@ -375,7 +381,7 @@
 	var/list/pool = list()
 	var/list/weak_pool = list()
 	for(var/path in faction.mob_types)
-		if(!ispath(path, /mob/living/carbon/human) || is_untempered_boss_type(path))
+		if(!ispath(path, /mob/living/carbon/human))
 			continue
 		var/threat = max(initial_threat_point(path), 1)
 		var/weight = faction.mob_types[path] * (threat ** NOTORIOUS_BOUNTY_LIEUTENANT_THREAT_BIAS)
@@ -443,10 +449,6 @@
 
 /datum/quest/kill/notorious_bounty/proc/pick_extra_boss_type()
 	var/list/pool = faction.get_playable_boss_types()
-	if(is_skirmish())
-		for(var/boss_type in pool)
-			if(is_untempered_boss_type(boss_type))
-				pool -= boss_type
 	return length(pool) ? pickweight(pool) : target_mob_type
 
 /datum/quest/kill/notorious_bounty/proc/pick_extra_boss_name(boss_type)
@@ -648,6 +650,7 @@
 	outside_warned.Cut()
 	interference_strikes.Cut()
 	interference_struck_at.Cut()
+	interference_hunted_warned.Cut()
 	for(var/datum/weakref/W as anything in interference_forces.Copy())
 		despawn_interference_force(W)
 	for(var/datum/weakref/W as anything in watched_fighters)
@@ -860,6 +863,11 @@
 		return
 	var/datum/weakref/W = WEAKREF(intruder)
 	if((W in engaged_hunters) || (W in fled_hunters) || interference_strikes[W] >= NOTORIOUS_BOUNTY_INTERFERENCE_STRIKES)
+		return
+	if(victim.has_flaw(/datum/charflaw/hunted))
+		if(!(W in interference_hunted_warned))
+			interference_hunted_warned += W
+			to_chat(intruder, span_warning("You're interfering in a Notorious Contract, but the target is HUNTED. No reinforcements will appear so long as you only attack them."))
 		return
 	if((W in interference_struck_at) && world.time - interference_struck_at[W] < NOTORIOUS_BOUNTY_INTERFERENCE_STRIKE_GAP)
 		return
