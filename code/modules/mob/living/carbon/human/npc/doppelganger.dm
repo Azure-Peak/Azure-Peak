@@ -64,6 +64,14 @@
 		TRAIT_DECEIVING_MEEKNESS,
 		TRAIT_COMBAT_AWARE,
 	)
+	var/static/list/mirrored_abilities = list(
+		/obj/effect/proc_holder/spell/self/axedance,
+	)
+	var/static/list/unmirrored_aspects = list(
+		/datum/magic_aspect/pseudo/wards,
+		/datum/magic_aspect/pseudo/spellblade,
+		/datum/magic_aspect/pseudo/spellfist,
+	)
 
 /mob/living/carbon/human/species/human/northern/doppelganger/Destroy()
 	release_form()
@@ -180,9 +188,12 @@
 	form_registered = TRUE
 	mirror_gear(target)
 	mirror_traits(target, TRUE)
+	mirror_abilities(target)
 	var/controller_type = mirror_magic(target)
 	if(!controller_type && _find_archer_bow(src))
 		controller_type = /datum/ai_controller/human_npc/archer
+	if(!controller_type && (locate(/datum/action/cooldown/spell) in actions))
+		controller_type = /datum/ai_controller/human_npc/melee/abilities
 	if(!client && controller_type)
 		upgrade_ai_controller(controller_type)
 	regenerate_icons()
@@ -490,6 +501,25 @@
 	for(var/datum/action/cooldown/spell/spell in actions)
 		spell.npc_on_spawn(src)
 	return controller_type
+
+/mob/living/carbon/human/species/human/northern/doppelganger/proc/mirror_abilities(mob/living/carbon/human/target)
+	for(var/datum/action/cooldown/spell/their_spell in target.actions)
+		if(!mirrors_ability(their_spell, their_spell.source_aspect) || (locate(their_spell.type) in actions))
+			continue
+		var/datum/action/cooldown/spell/our_spell = new their_spell.type(src)
+		our_spell.Grant(src)
+	var/list/their_holders = target.mob_spell_list.Copy()
+	if(target.mind)
+		their_holders += target.mind.spell_list
+	for(var/obj/effect/proc_holder/spell/their_holder in their_holders)
+		if(!mirrors_ability(their_holder, their_holder.source_aspect) || HasSpell(their_holder.type))
+			continue
+		AddSpell(new their_holder.type)
+
+/mob/living/carbon/human/species/human/northern/doppelganger/proc/mirrors_ability(datum/spell, aspect)
+	if(is_type_in_list(spell, mirrored_abilities))
+		return TRUE
+	return ispath(aspect, /datum/magic_aspect/pseudo) && !(aspect in unmirrored_aspects)
 
 /mob/living/carbon/human/species/human/northern/doppelganger/proc/pick_audience()
 	for(var/mob/living/carbon/human/audience in range(DOPPEL_AUDIENCE_RANGE, src))
