@@ -20,7 +20,6 @@
 #define HUMAN_NPC_INTENT_ARMOR_BLOCKED_MULT		0.15
 
 #define HUMAN_NPC_RMB_ATTEMPT_CHANCE			25
-#define HUMAN_NPC_MIN_INT_FOR_TACTICS		8
 
 #define HUMAN_NPC_FEINT_COOLDOWN				(30 SECONDS)
 #define HUMAN_NPC_FEINT_RECOVERY_MULT		1.6
@@ -126,7 +125,7 @@
 		AI_THINK(pawn, "ATTACK: can't reach [target]")
 		return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_FAILED
 
-	if(pawn.STAINT >= HUMAN_NPC_MIN_INT_FOR_TACTICS)
+	if(pawn.npc_uses_tactics())
 		// Don't open with a special — need a few normal swings first
 		var/attacks_done = controller.blackboard[BB_HUMAN_NPC_SWINGS_TAKEN]
 		if(attacks_done >= 2 && _try_weapon_special(controller))
@@ -136,7 +135,7 @@
 		_update_attack_intent(controller, pawn, target)
 		_update_combat_intent(controller, pawn, target)
 	var/list/modifiers = list()
-	if(pawn.STAINT >= HUMAN_NPC_MIN_INT_FOR_TACTICS && AI_INT_SCALE_PROB(pawn, HUMAN_NPC_RMB_ATTEMPT_CHANCE))
+	if(pawn.npc_uses_tactics() && pawn.npc_tactic_prob(HUMAN_NPC_RMB_ATTEMPT_CHANCE))
 		#ifdef NPC_THINK_DEBUG
 		AI_THINK(pawn, "RMB: intent=[pawn.rmb_intent?.type] stam=[pawn.stamina]/[pawn.max_stamina]")
 		#endif
@@ -238,7 +237,7 @@
 		controller.set_blackboard_key(BB_HUMAN_NPC_ATTACK_INTENT_SWINGS_LEFT, swings_left - 1)
 		return
 	controller.set_blackboard_key(BB_HUMAN_NPC_ATTACK_INTENT_SWINGS_LEFT, rand(HUMAN_NPC_ATTACK_INTENT_SWINGS_MIN, HUMAN_NPC_ATTACK_INTENT_SWINGS_MAX))
-	if(!AI_INT_SCALE_PROB(pawn, HUMAN_NPC_ATTACK_INTENT_REEVAL_CHANCE))
+	if(!pawn.npc_tactic_prob(HUMAN_NPC_ATTACK_INTENT_REEVAL_CHANCE))
 		return
 	var/list/possible_intents = npc_attack_intents(pawn)
 	if(length(possible_intents) < 2)
@@ -261,7 +260,7 @@
 	return human_target.get_best_worn_armor(zone, old_intent.item_d_type)
 
 /datum/ai_behavior/basic_melee_attack/human_npc/proc/_pick_attack_intent(mob/living/carbon/human/pawn, atom/target, list/possible_intents)
-	var/reads_armor = ishuman(target) && pawn.STAINT >= HUMAN_NPC_MIN_INT_FOR_TACTICS && pawn.get_wskill(pawn.get_active_held_item()) >= SKILL_LEVEL_NOVICE
+	var/reads_armor = ishuman(target) && pawn.npc_uses_tactics() && pawn.get_wskill(pawn.get_active_held_item()) >= SKILL_LEVEL_NOVICE
 	var/zone = pawn.zone_selected || BODY_ZONE_CHEST
 	var/list/weighted = list()
 	for(var/datum/intent/intent as anything in possible_intents)
@@ -291,7 +290,7 @@
 		controller.set_blackboard_key(BB_HUMAN_NPC_CURRENT_INTENT_ATTACKS_LEFT, attacks_left - 1)
 		return
 
-	if(!AI_INT_SCALE_PROB(pawn, HUMAN_NPC_INTENT_SWITCH_CHANCE))
+	if(!pawn.npc_tactic_prob(HUMAN_NPC_INTENT_SWITCH_CHANCE))
 		return
 
 	var/skill_level = pawn.get_wskill(pawn.get_active_held_item())
@@ -454,7 +453,7 @@
 		var/next_eval = controller.blackboard[BB_HUMAN_NPC_SPECIAL_EVAL_AT]
 		if(next_eval && world.time < next_eval)
 			return FALSE
-		if(!AI_INT_SCALE_PROB(pawn, use_chance))
+		if(!pawn.npc_tactic_prob(use_chance))
 			controller.set_blackboard_key(BB_HUMAN_NPC_SPECIAL_EVAL_AT, world.time + HUMAN_NPC_SPECIAL_EVAL_INTERVAL)
 			return FALSE
 		AI_THINK(pawn, "SPECIAL: rolled [use_chance]% and passed")
@@ -701,7 +700,6 @@ GLOBAL_LIST_INIT(npc_weakpoint_zone_weights, list(
 #undef HUMAN_NPC_OTHER_INTENT_WEIGHT
 #undef HUMAN_NPC_INTENT_ARMOR_BLOCKED_MULT
 #undef HUMAN_NPC_RMB_ATTEMPT_CHANCE
-#undef HUMAN_NPC_MIN_INT_FOR_TACTICS
 #undef HUMAN_NPC_FEINT_COOLDOWN
 #undef HUMAN_NPC_CLICK_RECOVERY_JITTER_MIN
 #undef HUMAN_NPC_CLICK_RECOVERY_JITTER_MAX

@@ -261,6 +261,7 @@
 	if(!boss)
 		return
 	grant_darkvision(boss)
+	boss.npc_tactics = NPC_TACTICS_ELITE
 	boss_ref = WEAKREF(boss)
 	leash_origin = get_turf(boss)
 

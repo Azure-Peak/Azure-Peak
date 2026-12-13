@@ -7,6 +7,7 @@
 	faction_tag = "goblins"
 	statpack = /datum/npc_statpack/line/t0
 	stat_modifiers = list("speed" = -2, "perception" = -2, "intelligence" = -3)
+	tactics = NPC_TACTICS_NONE
 	melee = SKILL_LEVEL_APPRENTICE
 	brawl = SKILL_LEVEL_APPRENTICE
 	magic = SKILL_LEVEL_APPRENTICE
@@ -28,6 +29,7 @@
 
 /datum/npc_archetype/goblin/warrior/moon
 	stat_modifiers = list("perception" = -2, "intelligence" = 1)
+	tactics = NPC_TACTICS_BASIC
 
 /datum/npc_archetype/goblin/warrior/hell
 	stat_modifiers = list("perception" = -2, "intelligence" = -3, "constitution" = 2)
@@ -41,6 +43,7 @@
 
 /datum/npc_archetype/goblin/archer/moon
 	stat_modifiers = list("perception" = -2, "intelligence" = 1)
+	tactics = NPC_TACTICS_BASIC
 
 /datum/npc_archetype/goblin/archer/hell
 	stat_modifiers = list("perception" = -2, "intelligence" = -3, "constitution" = 2)
@@ -54,6 +57,7 @@
 
 /datum/npc_archetype/goblin/slinger/moon
 	stat_modifiers = list("perception" = -2, "intelligence" = 1)
+	tactics = NPC_TACTICS_BASIC
 
 /datum/npc_archetype/goblin/slinger/hell
 	stat_modifiers = list("perception" = -2, "intelligence" = -3, "constitution" = 2)
@@ -66,6 +70,7 @@
 
 /datum/npc_archetype/goblin/bomber/moon
 	stat_modifiers = list("perception" = -2, "intelligence" = 1)
+	tactics = NPC_TACTICS_BASIC
 
 /datum/npc_archetype/goblin/bomber/hell
 	stat_modifiers = list("perception" = -2, "intelligence" = -3, "constitution" = 2)
@@ -79,6 +84,7 @@
 
 /datum/npc_archetype/goblin/brickomancer/moon
 	stat_modifiers = list("perception" = -2, "intelligence" = 1)
+	tactics = NPC_TACTICS_BASIC
 
 /datum/npc_archetype/goblin/brickomancer/hell
 	stat_modifiers = list("perception" = -2, "intelligence" = -3, "constitution" = 2)
@@ -92,6 +98,7 @@
 
 /datum/npc_archetype/goblin/knifomancer/moon
 	stat_modifiers = list("perception" = -2, "intelligence" = 1)
+	tactics = NPC_TACTICS_BASIC
 
 /datum/npc_archetype/goblin/knifomancer/hell
 	stat_modifiers = list("perception" = -2, "intelligence" = -3, "constitution" = 2)
@@ -105,6 +112,7 @@
 
 /datum/npc_archetype/goblin/magos/moon
 	stat_modifiers = list("perception" = -2, "intelligence" = 1)
+	tactics = NPC_TACTICS_BASIC
 
 /datum/npc_archetype/goblin/magos/hell
 	stat_modifiers = list("perception" = -2, "intelligence" = -3, "constitution" = 2)
@@ -114,6 +122,7 @@
 	loadouts = list(/datum/npc_loadout/kit/goblin_siege)
 	statpack = /datum/npc_statpack/line/t1 //rougher fight
 	stat_modifiers = list("perception" = -2) //lower per by a bit
+	tactics = NPC_TACTICS_BASIC
 	melee = SKILL_LEVEL_JOURNEYMAN
 	athletics = SKILL_LEVEL_APPRENTICE
 
@@ -230,6 +239,7 @@
 	statpack = /datum/npc_statpack/heavy/t1
 	// No additional speed penalty
 	stat_modifiers = list("perception" = -2, "intelligence" = -3)
+	tactics = NPC_TACTICS_NONE
 	melee = SKILL_LEVEL_JOURNEYMAN
 	brawl = SKILL_LEVEL_JOURNEYMAN
 	survival = SKILL_LEVEL_JOURNEYMAN

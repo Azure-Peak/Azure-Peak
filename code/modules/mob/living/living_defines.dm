@@ -9,6 +9,7 @@
 	typing_indicator_enabled = TRUE
 
 	var/resize = 1 //Badminnery resize
+	var/npc_tactics = NPC_TACTICS_TRAINED
 	var/lastattacker = null
 	var/lastattackerckey = null
 	var/datum/weakref/lastattacker_weakref = null

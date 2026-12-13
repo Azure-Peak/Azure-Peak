@@ -467,6 +467,13 @@
 	name = "Large Snake Plain"
 	icon_state = "large_snake_plain"
 
+/datum/sprite_accessory/tail/large_snake_striped
+	icon = 'icons/mob/tails/large_snake.dmi'
+	name = "Large Snake Striped"
+	icon_state = "large_snake_striped"
+	color_keys = 2
+	color_key_names = list("Tail", "Stripes")
+
 /datum/sprite_accessory/tail/large_snake_plain/is_visible(obj/item/organ/organ, obj/item/bodypart/bodypart, mob/living/carbon/owner)
 	return TRUE	//Always visible.
 

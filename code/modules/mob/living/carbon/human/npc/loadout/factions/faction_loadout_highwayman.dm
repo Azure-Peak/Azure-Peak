@@ -1,6 +1,7 @@
 //** ARCHETYPES **//
 
 /datum/npc_archetype/highwayman
+	tactics = NPC_TACTICS_BASIC
 	name = "Highwayman"
 	job = "Highwayman"
 	category = FACTION_BANDITS
@@ -193,6 +194,7 @@
 	ai_controller = /datum/ai_controller/human_npc/caster/melee
 
 /datum/npc_archetype/highwayman/caster/magister
+	tactics = NPC_TACTICS_TRAINED
 	name = "Highwayman Magister"
 	job = "Highwayman Magister"
 	threat_point = THREAT_DEADLY
@@ -263,6 +265,7 @@
 	)
 
 /datum/npc_archetype/highwayman/spellblade/champion
+	tactics = NPC_TACTICS_TRAINED
 	name = "Highwayman Spellblade Champion"
 	job = "Highwayman Spellblade Champion"
 	threat_point = THREAT_DEADLY + THREAT_SPELLBLADE_PREMIUM
@@ -283,6 +286,7 @@
 	)
 
 /datum/npc_archetype/highwayman/caster/boss
+	tactics = NPC_TACTICS_TRAINED
 	abstract_type = /datum/npc_archetype/highwayman/caster/boss
 	threat_point = THREAT_ELITE + THREAT_CASTER_PREMIUM
 	statpack = /datum/npc_statpack/caster/t4
@@ -344,6 +348,7 @@
 	)
 
 /datum/npc_archetype/highwayman/spellblade/boss
+	tactics = NPC_TACTICS_TRAINED
 	abstract_type = /datum/npc_archetype/highwayman/spellblade/boss
 	threat_point = THREAT_ELITE + THREAT_CASTER_PREMIUM + THREAT_SPELLBLADE_PREMIUM
 	statpack = /datum/npc_statpack/spellblade/t4

@@ -1,4 +1,0 @@
-author: "KatTheFox"
-delete-after: True
-changes:
-  - bugfix: "Certain magic effects that were not working - such as frostveil and phoenixguard - now apply properly."

@@ -370,6 +370,7 @@
 	src.STACON = 9 //3 less than players
 	src.STAWIL = 13
 	src.STAINT = 1
+	npc_tactics = NPC_TACTICS_NONE
 	src.STAPER = 12 //1 less than players
 
 	//Give the body deadite AI - Override the AI too.

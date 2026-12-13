@@ -39,7 +39,7 @@
 	r_hand = /obj/item/rogueweapon/stoneaxe
 
 	if(H.mind)
-		if(!H.GetComponent(/datum/component/night_form))
+		if(!H.mind.GetComponent(/datum/component/night_form))
 			H.mind.AddComponent(/datum/component/night_form)
 		H.adjust_skillrank(/datum/skill/labor/farming, rand(1,4), TRUE)
 		H.adjust_skillrank(/datum/skill/labor/fishing, rand(1,4), TRUE)
