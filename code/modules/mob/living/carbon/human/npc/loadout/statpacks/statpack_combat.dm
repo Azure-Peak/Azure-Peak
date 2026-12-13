@@ -139,6 +139,19 @@
 	perception = 10
 	intelligence = 8
 
+//** PUGILIST **//
+
+/datum/npc_statpack/pugilist
+	abstract_type = /datum/npc_statpack/pugilist
+
+/datum/npc_statpack/pugilist/t4
+	strength = 13
+	speed = 12
+	constitution = 12
+	willpower = 13
+	perception = 10
+	intelligence = 10
+
 //** HEAVY **//
 
 /datum/npc_statpack/heavy

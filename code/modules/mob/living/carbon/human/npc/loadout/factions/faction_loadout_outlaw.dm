@@ -53,6 +53,31 @@
 		/datum/npc_loadout/kit/outlaw_satchel,
 	)
 
+/datum/npc_archetype/outlaw/pugilist
+	name = "Outlaw Pugilist"
+	body = /datum/npc_body/northern_commoner/outlaw/pugilist
+	statpack = /datum/npc_statpack/pugilist/t4
+	patron = list(
+		/datum/patron/old_god,
+		/datum/patron/divine/ravox,
+		/datum/patron/inhumen/graggar,
+		/datum/patron/inhumen/matthios,
+	)
+	athletics = SKILL_LEVEL_EXPERT
+	survival = SKILL_LEVEL_JOURNEYMAN
+	ai_controller = /datum/ai_controller/human_npc/melee/abilities
+	traits = list(TRAIT_BADTRAINER, TRAIT_DODGEEXPERT, TRAIT_CIVILIZEDBARBARIAN, TRAIT_WEAPONLESS)
+	skills = list(
+		/datum/skill/combat/unarmed = SKILL_LEVEL_EXPERT,
+		/datum/skill/combat/wrestling = SKILL_LEVEL_EXPERT,
+		/datum/skill/misc/climbing = SKILL_LEVEL_EXPERT,
+		/datum/skill/magic/holy = SKILL_LEVEL_JOURNEYMAN,
+	)
+	loadouts = list(
+		/datum/npc_loadout/kit/outlaw_pugilist,
+		/datum/npc_loadout/kit/outlaw_satchel,
+	)
+
 /datum/npc_body/northern_commoner/outlaw
 	abstract_type = /datum/npc_body/northern_commoner/outlaw
 	voicepack_chance = 100
@@ -68,6 +93,10 @@
 /datum/npc_body/northern_commoner/outlaw/tank
 	voice = /datum/npc_voice/bandit/tank
 	voicepacks = list(list(/datum/voicepack/male/knight, /datum/voicepack/female/warrior))
+
+/datum/npc_body/northern_commoner/outlaw/pugilist
+	voice = /datum/npc_voice/bandit
+	voicepacks = list(list(/datum/voicepack/male/warrior, /datum/voicepack/female/warrior))
 
 /datum/npc_loadout/armor/light/outlaw
 	abstract_type = /datum/npc_loadout/armor/light/outlaw
@@ -92,6 +121,23 @@
 /datum/npc_loadout/armor/heavy/iron_chain/cuirass/outlaw_tank
 	neck = /obj/item/clothing/neck/roguetown/bevor/iron
 	gloves = /obj/item/clothing/gloves/roguetown/chain/iron
+
+/datum/npc_loadout/kit/outlaw_pugilist
+	miracle_tier = CLERIC_T2
+	head = /obj/item/clothing/head/roguetown/headband/monk
+	neck = /obj/item/clothing/neck/roguetown/coif/padded
+	armor = /obj/item/clothing/suit/roguetown/armor/leather/studded/cuirbouilli
+	shirt = /obj/item/clothing/suit/roguetown/shirt/robe/monk
+	wrists = /obj/item/clothing/wrists/roguetown/bracers/cloth/monk
+	gloves = list(
+		/obj/item/clothing/gloves/roguetown/bandages/weighted,
+		/obj/item/clothing/gloves/roguetown/knuckles,
+	)
+	pants = /obj/item/clothing/under/roguetown/heavy_leather_pants
+	shoes = /obj/item/clothing/shoes/roguetown/footwraps/padded
+	belt = /obj/item/storage/belt/rogue/leather/rope/upgraded
+	beltl = NPC_PATRON_AMULET
+	beltr = /obj/item/flashlight/flare/torch/lantern/prelit
 
 /datum/npc_loadout/kit/outlaw_satchel
 	backl = /obj/item/storage/backpack/rogue/satchel
