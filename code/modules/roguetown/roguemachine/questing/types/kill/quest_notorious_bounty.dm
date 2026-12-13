@@ -768,6 +768,7 @@
 			continue
 		engaged_hunters += W
 		fought_hunters |= W
+		record_contract_participant(src, M.ckey)
 		watch_fighter(M)
 		RegisterSignal(M, COMSIG_CARBON_REMOVE_LIMB, PROC_REF(on_hunter_lost_limb))
 		RegisterSignal(M, COMSIG_MOB_ORGAN_REMOVED, PROC_REF(on_hunter_lost_organ))

@@ -344,6 +344,7 @@
 	for(var/mob/living/M as anything in present)
 		fellowship_roster += WEAKREF(M)
 	roster_fellowship_ref = WEAKREF(bearer.current_fellowship)
+	record_roster_participants()
 	var/present_count = SSquestpool.debug_party_count(length(present))
 	fellowship_extras = max(0, present_count - max(1, required_fellowship_size))
 	fellowship_missing = signed_at_ledger ? max(0, required_fellowship_size - present_count) : 0
