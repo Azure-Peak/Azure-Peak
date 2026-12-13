@@ -41,6 +41,10 @@
 	playsound(T, 'sound/magic/gravity.ogg', volume, TRUE, soundping = FALSE)
 	playsound(T, 'sound/magic/repulse.ogg', volume, TRUE, soundping = FALSE)
 
+/proc/kinetic_structure_damage(turf/T, damage)
+	for(var/obj/structure/S in T)
+		S.take_damage(damage * SPELL_DAMAGE_INTEGRITY_MODIFIER, BRUTE, "blunt", FALSE)
+
 /proc/kinetic_area_turfs(turf/centre, radius)
 	. = list()
 	for(var/turf/T as anything in get_visible_area_turfs(centre, radius))
@@ -53,6 +57,7 @@
 	new /obj/effect/temp_visual/gravity(T)
 	if(volume)
 		kinetic_impact_sound(T, volume)
+	kinetic_structure_damage(T, damage)
 	for(var/mob/living/L in T.contents)
 		if(L.anti_magic_check())
 			L.visible_message(span_warning("The gravity fades away around [L]!"))

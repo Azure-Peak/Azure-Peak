@@ -122,6 +122,7 @@
 	var/list/victims = list()
 	for(var/turf/T as anything in get_impact_turfs(centre))
 		new /obj/effect/temp_visual/kinetic_blast(T)
+		kinetic_structure_damage(T, displace_damage)
 		for(var/mob/living/L in T)
 			if(L.stat != DEAD)
 				victims += L
