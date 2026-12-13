@@ -369,14 +369,15 @@
 	if(!length(pool))
 		return
 	for(var/i in 1 to lieutenant_count(fellowship_extras + 1))
-		var/mob/living/lieutenant = spawn_goon(landmark, pickweight(pool), /obj/effect/quest_spawn/notorious)
+		var/base_path = pickweight(pool)
+		var/mob/living/lieutenant = spawn_goon(landmark, faction.lieutenant_swaps?[base_path] || base_path, /obj/effect/quest_spawn/notorious)
 		if(!lieutenant)
 			break
 		lieutenant.AddComponent(/datum/component/notorious_combatant, src, null, TRUE)
 		var/datum/weakref/lieutenant_ref = WEAKREF(lieutenant)
 		lieutenant_refs += lieutenant_ref
 		addtimer(CALLBACK(src, PROC_REF(preserve_boss_corpse), lieutenant_ref), QUEST_BOSS_RENAME_DELAY)
-		spawn_lieutenant_escort(landmark, lieutenant_slot_tp - initial_threat_point(lieutenant.type))
+		spawn_lieutenant_escort(landmark, lieutenant_slot_tp - initial_threat_point(base_path))
 
 /datum/quest/kill/notorious_bounty/proc/lieutenant_pool()
 	if(length(faction.lieutenant_mob_types))

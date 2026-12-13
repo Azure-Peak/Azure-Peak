@@ -75,6 +75,18 @@
 /datum/npc_archetype/goblin/bomber/hell
 	stat_modifiers = list("perception" = -2, "intelligence" = -3, "constitution" = 2)
 
+/datum/npc_archetype/goblin/bomber/lieutenant
+	name = "Goblin Pyromancer Lieutenant"
+	loadouts = list(/datum/npc_loadout/kit/goblin_bombs/lieutenant)
+	ai_controller = /datum/ai_controller/human_npc/bomber/caster
+
+/datum/npc_archetype/goblin/bomber/lieutenant/moon
+	stat_modifiers = list("perception" = -2, "intelligence" = 1)
+	tactics = NPC_TACTICS_BASIC
+
+/datum/npc_archetype/goblin/bomber/lieutenant/hell
+	stat_modifiers = list("perception" = -2, "intelligence" = -3, "constitution" = 2)
+
 /datum/npc_archetype/goblin/brickomancer
 	name = "Goblin Brickomancer"
 	job = "Goblin Brickomancer"
@@ -260,6 +272,11 @@
 	armor = /obj/item/clothing/suit/roguetown/armor/leather/hide/goblin
 	r_hand = /obj/item/rogueweapon/huntingknife/stoneknife
 	neck = /obj/item/storage/belt/rogue/pouch/bombs
+	belt = /obj/item/storage/belt/rogue/leather/rope
+	beltl = /obj/item/storage/belt/rogue/pouch/bombs
+
+/datum/npc_loadout/kit/goblin_bombs/lieutenant
+	spells = list(/datum/action/cooldown/spell/projectile/spitfire)
 
 /datum/npc_loadout/kit/goblin_brick
 	armor = /obj/item/clothing/suit/roguetown/armor/leather/hide/goblin

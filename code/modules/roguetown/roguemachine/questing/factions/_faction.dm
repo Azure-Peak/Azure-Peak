@@ -9,6 +9,7 @@ GLOBAL_LIST_EMPTY(quest_factions)
 	var/list/mob_types = list()
 	var/list/boss_mob_types = list()
 	var/list/lieutenant_mob_types
+	var/list/lieutenant_swaps
 	var/boss_name_file
 	var/boss_female_name_file
 	var/notorious_bounty_amount = 0

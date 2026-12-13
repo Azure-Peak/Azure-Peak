@@ -93,6 +93,18 @@
 	npc_archetype = /datum/npc_archetype/goblin/bomber/hell
 	race = /datum/species/goblin/hell
 
+/mob/living/carbon/human/species/goblin/npc/bomber/lieutenant
+	threat_point = THREAT_MODERATE + THREAT_CASTER_PREMIUM
+	npc_archetype = /datum/npc_archetype/goblin/bomber/lieutenant
+/mob/living/carbon/human/species/goblin/npc/bomber/lieutenant/sea
+	race = /datum/species/goblin/sea
+/mob/living/carbon/human/species/goblin/npc/bomber/lieutenant/moon
+	npc_archetype = /datum/npc_archetype/goblin/bomber/lieutenant/moon
+	race = /datum/species/goblin/moon
+/mob/living/carbon/human/species/goblin/npc/bomber/lieutenant/hell
+	npc_archetype = /datum/npc_archetype/goblin/bomber/lieutenant/hell
+	race = /datum/species/goblin/hell
+
 /mob/living/carbon/human/species/goblin/hell
 	npc_archetype = /datum/npc_archetype/goblin/warrior/hell
 	name = "hell goblin"

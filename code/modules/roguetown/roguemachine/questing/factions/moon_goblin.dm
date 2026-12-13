@@ -23,6 +23,9 @@
 	boss_mob_types = list(
 		/mob/living/carbon/human/species/goblin/npc/large/moon = 100,
 	)
+	lieutenant_swaps = list(
+		/mob/living/carbon/human/species/goblin/npc/bomber/moon = /mob/living/carbon/human/species/goblin/npc/bomber/lieutenant/moon,
+	)
 	variant_chances = list(
 		/datum/quest_faction_variant/goblin_magi/moon = 10,
 	)
