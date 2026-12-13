@@ -36,19 +36,19 @@
 	spell_requirements = SPELL_REQUIRES_NO_ANTIMAGIC | SPELL_REQUIRES_HUMAN | SPELL_REQUIRES_SAME_Z
 
 	var/telegraph_delay = 3 SECONDS
-	var/strike_delay = TELEGRAPH_DODGEABLE
-	var/strike_count = 48
-	var/strike_spacing = 1
-	var/strike_volume = 50
+	var/strike_delay = TELEGRAPH_HIGH_IMPACT
+	var/strike_count = 8
+	var/strike_spacing = 5
+	var/strike_radius = 1
+	var/strike_volume = 80
 	var/breach_damage = SPELL_DMG(80)
-	var/breach_intdamage_factor = 2
 	var/vulnerable_time = 0
 
 /datum/action/cooldown/spell/breach_storm/get_spell_statistics(mob/living/user)
 	var/list/stats = ..()
 	stats += span_info("Area: [impact_radius * 2 + 1]x[impact_radius * 2 + 1]")
 	stats += span_info("Telegraph: [DisplayTimeText(telegraph_delay)], then [DisplayTimeText(strike_delay)] per strike")
-	stats += span_info("Strikes: [strike_count], each on a random tile in the area")
+	stats += span_info("Strikes: [strike_count] Breaches, each [strike_radius * 2 + 1]x[strike_radius * 2 + 1] at a random point in the area")
 	return stats
 
 /datum/action/cooldown/spell/breach_storm/get_impact_turfs(atom/center)
@@ -83,11 +83,18 @@
 	for(var/i in 1 to strike_count)
 		if(QDELETED(src) || QDELETED(caster))
 			return
-		var/turf/T = pick(storm_turfs)
-		new /obj/effect/temp_visual/telegraph/kinesis/breach(T, strike_delay)
-		addtimer(CALLBACK(src, PROC_REF(storm_strike), T, caster), strike_delay)
+		var/turf/strike_centre = pick(storm_turfs)
+		var/list/strike_turfs = kinetic_area_turfs(strike_centre, strike_radius) & storm_turfs
+		for(var/turf/T as anything in strike_turfs)
+			new /obj/effect/temp_visual/telegraph/kinesis/breach(T, strike_delay)
+		addtimer(CALLBACK(src, PROC_REF(storm_strike), strike_centre, strike_turfs, caster), strike_delay)
 		sleep(strike_spacing)
 
-/datum/action/cooldown/spell/breach_storm/proc/storm_strike(turf/T, mob/living/carbon/human/caster)
+/datum/action/cooldown/spell/breach_storm/proc/storm_strike(turf/strike_centre, list/strike_turfs, mob/living/carbon/human/caster)
+	if(QDELETED(src) || QDELETED(caster))
+		return
 	var/static/list/strike_zones = list(BODY_ZONE_HEAD, BODY_ZONE_CHEST, BODY_ZONE_L_ARM, BODY_ZONE_R_ARM)
-	kinetic_breach(src, T, caster, breach_damage, breach_intdamage_factor, vulnerable_time, pick(strike_zones), strike_volume)
+	var/zone = pick(strike_zones)
+	playsound(strike_centre, 'sound/magic/repulse.ogg', strike_volume, TRUE, soundping = FALSE)
+	for(var/turf/T as anything in strike_turfs)
+		kinetic_breach(src, T, caster, breach_damage, null, vulnerable_time, zone, 0)
