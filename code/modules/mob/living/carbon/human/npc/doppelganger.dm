@@ -186,7 +186,6 @@
 	if(!client && controller_type)
 		upgrade_ai_controller(controller_type)
 	regenerate_icons()
-	SEND_SIGNAL(src, COMSIG_DOPPELGANGER_TOOK_FORM, target)
 	return TRUE
 
 /mob/living/carbon/human/species/human/northern/doppelganger/Login()

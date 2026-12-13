@@ -26,15 +26,10 @@
 	return ..()
 
 /datum/component/notorious_combatant/RegisterWithParent()
-	RegisterSignal(parent, COMSIG_DOPPELGANGER_TOOK_FORM, PROC_REF(on_took_form))
 	RegisterSignal(parent, COMSIG_LIVING_DEATH, PROC_REF(on_death))
 
 /datum/component/notorious_combatant/UnregisterFromParent()
-	UnregisterSignal(parent, list(COMSIG_LIVING_DEATH, COMSIG_DOPPELGANGER_TOOK_FORM))
-
-/datum/component/notorious_combatant/proc/on_took_form(datum/source, mob/living/carbon/human/target)
-	SIGNAL_HANDLER
-	temper()
+	UnregisterSignal(parent, COMSIG_LIVING_DEATH)
 
 /datum/component/notorious_combatant/proc/take_control(mob/dead/chosen)
 	var/mob/living/carbon/human/outlaw = parent
@@ -56,7 +51,6 @@
 		combatant_name = outlaw.real_name
 	else if(quest.blood_marques_played)
 		outlaw.AddComponent(/datum/component/heretic_blood, quest.blood_marques_played, quest.quest_giver_name)
-	temper()
 	if(isturf(outlaw.loc))
 		arrival_repulse()
 	// Prevent the mob from getting instaambushed
@@ -112,24 +106,6 @@
 		var/push_dir = get_dir(center, M) || pick(GLOB.alldirs)
 		new /obj/effect/temp_visual/gravpush(get_turf(M), push_dir)
 		M.safe_throw_at(get_edge_target_turf(center, push_dir), NOTORIOUS_BOUNTY_ARRIVAL_REPULSE_THROW, 1, outlaw, force = MOVE_FORCE_EXTREMELY_STRONG)
-
-/datum/component/notorious_combatant/proc/temper()
-	var/mob/living/carbon/human/outlaw = parent
-	if(quest.is_untempered_boss_type(outlaw.type))
-		return
-	for(var/skill_type in subtypesof(/datum/skill/combat))
-		var/cap = NOTORIOUS_BOUNTY_PLAYER_COMBAT_SKILL_CAP
-		switch(skill_type)
-			if(/datum/skill/combat/shields)
-				cap = NOTORIOUS_BOUNTY_PLAYER_SHIELD_SKILL_CAP
-			if(/datum/skill/combat/wrestling)
-				cap = NOTORIOUS_BOUNTY_PLAYER_BRAWL_SKILL_CAP
-			if(/datum/skill/combat/unarmed)
-				if(!HAS_TRAIT(outlaw, TRAIT_CIVILIZEDBARBARIAN))
-					cap = NOTORIOUS_BOUNTY_PLAYER_BRAWL_SKILL_CAP
-		outlaw.adjust_skillrank_down_to(skill_type, cap, TRUE)
-	for(var/skill_type in subtypesof(/datum/skill/magic))
-		outlaw.adjust_skillrank_down_to(skill_type, NOTORIOUS_BOUNTY_PLAYER_MAGIC_SKILL_CAP, TRUE)
 
 /datum/component/notorious_combatant/proc/hunt_tick()
 	var/mob/living/outlaw = parent

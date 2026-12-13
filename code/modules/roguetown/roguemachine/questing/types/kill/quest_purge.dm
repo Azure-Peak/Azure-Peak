@@ -45,4 +45,4 @@
 	. += list(list("text" = "You are not immune to being escalated on or attacked for any valid reasons when you go out for a Purge contract as members of the Inquisition."))
 	. += list(list("text" = "PVE Only mode do not offer the heretics to ghost, but still expect a proper challenge from the NPCs."))
 	. += fleeing_explanation()
-	. += list(list("title" = "Interference", "text" = "Reinforcements will show up based on which sides they attacked, prioritizing them and then disappearing if they are downed."))
+	. += interference_explanation()
