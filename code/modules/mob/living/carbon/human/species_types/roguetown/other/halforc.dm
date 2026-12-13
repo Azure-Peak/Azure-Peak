@@ -12,19 +12,19 @@
 	base_name = "Humen"
 	is_subrace = TRUE
 	desc_title = "Half Orc"
-	desc = "Half-Orcs and Orcs share a common heritage, even if many Orcs do not wish to aknowledge it. \
+	desc = "Half-Orcs and Orcs share a common heritage, even if many Orcs do not wish to acknowledge it. \
 	The origin of the Orc is unknown, perhaps an uplifted being by Ravox, or a creation of Psydon himself. \
 	The origin of Half-Orcs is far more easy to track, being children of a humen, elf, or other with an Orc; \
 	being often viewed with suspicion by both sides of their blood; humen-kind and their Orcish half-brothers, \
 	many coming from varying ancestry across the realms. Half-Orcs are seen by many as a leftover scourge, \
-	a reminder of when Graggar's hordes scowered the land, when Orcs left their homelands to conquer Psydonia. \
-	This is something both the Orc and their half-brothers share the burden of, a legacy of betrayl. \
+	a reminder of when Graggar's hordes scoured the land, when Orcs left their homelands to conquer Psydonia. \
+	This is something both the Orc and their half-brothers share the burden of, a legacy of betrayal. \
 	While rare for Orcs to leave their homelands in Aavnr, Gronn, Kazengun, or smaller communities in Hammerhold, \
-	others have taken inspiration from their half-brothers in intigrating into guilds and houses in Grenzeholft \
+	others have taken inspiration from their half-brothers in integrating into guilds and houses in Grenzeholft \
 	and Raneshen; melding their Orcish heritage with the humen, eleven, and dwarven cultures of the lands. \
 	For the Half-Orc, they carry the legacy of their Orcish heritage, but also the burden of their non-Orcish ancestry. \
-	Orcs similary carry the same weight but of their clan, their history of betrayl, and legacy of their forefathers. \
-	Glory awaits the Orc and his kind, for glory is never given. It is taken, it is earned, it is redeamed."
+	Orcs similarly carry the same weight but of their clan, their history of betrayal, and legacy of their forefathers. \
+	Glory awaits the Orc and his kind, for glory is never given. It is taken, it is earned, it is redeemed."
 
 	skin_tone_wording = "Clan"
 
