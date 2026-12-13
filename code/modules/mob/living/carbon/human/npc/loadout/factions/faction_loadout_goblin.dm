@@ -144,6 +144,7 @@
 	threat_point = THREAT_ELITE
 	statpack = /datum/npc_statpack/goblin/chief
 	stat_modifiers = null
+	tactics = NPC_TACTICS_TRAINED
 	armor_training = ARMOR_CLASS_HEAVY
 	brawl = SKILL_LEVEL_EXPERT
 	traits = list(
