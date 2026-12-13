@@ -58,7 +58,7 @@
 // What the blazes is a corn?
 // Given to soilsons and farmers.
 /obj/effect/proc_holder/spell/targeted/blesscrop/secular
-	desc = "Bless up to five crops around you. Revives dead plants, gives them nutrition and water if low and boosts their growth."
+	desc = "Bless up to five crops around you. Revives dead plants, gives them nutrition and water if low and boosts their growth. Blessing soil with crops planted awards a small amount of divine favor for the church."
 	miracle = FALSE
 	devotion_cost = 0
 	req_items = list()
