@@ -118,7 +118,7 @@
 		if(S.density)
 			to_chat(H, span_warning("Something is already there!"))
 			return FALSE
-	new /obj/effect/temp_visual/telegraph/geomancy(T)
+	new /obj/effect/temp_visual/telegraph/geomancy(T, telegraph_delay)
 	playsound(T, 'sound/combat/hits/onstone/wallhit.ogg', 60, TRUE)
 	addtimer(CALLBACK(src, PROC_REF(erupt_strike), T, H), telegraph_delay)
 	return TRUE

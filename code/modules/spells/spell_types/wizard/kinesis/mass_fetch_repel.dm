@@ -11,7 +11,7 @@
 	impact_radius = 1
 
 	primary_resource_type = SPELL_COST_STAMINA
-	primary_resource_cost = SPELLCOST_MAJOR_AOE
+	primary_resource_cost = SPELLCOST_MINOR_PROJECTILE
 
 	invocation_type = INVOCATION_SHOUT
 
@@ -31,15 +31,15 @@
 
 	spell_requirements = SPELL_REQUIRES_NO_ANTIMAGIC | SPELL_REQUIRES_HUMAN | SPELL_REQUIRES_SAME_Z
 
-	var/telegraph_delay = TELEGRAPH_HIGH_IMPACT
+	var/telegraph_delay = 1 SECONDS
 	var/displace_damage = SPELL_DMG(40)
 	var/displace_dist = 3
 	var/slow_time = 3 SECONDS
 	var/pulls_to_caster = FALSE
 	var/chant_root
 	modes = list(
-		list("name" = "Mass", "tag" = "MSS", "maptext_x" = 5, "radius" = 1, "cooldown" = 20 SECONDS, "chant" = "Multos"),
-		list("name" = "Single", "tag" = "SNG", "maptext_x" = 5, "radius" = 0, "cooldown" = 15 SECONDS, "chant" = "Unum"),
+		list("name" = "Mass", "tag" = "MSS", "maptext_x" = 5, "radius" = 1, "cooldown" = 20 SECONDS, "cost" = SPELLCOST_MINOR_PROJECTILE, "charge" = CHARGETIME_MINOR, "telegraph" = 1 SECONDS, "chant" = "Multos"),
+		list("name" = "Single", "tag" = "SNG", "maptext_x" = 5, "radius" = 0, "cooldown" = 15 SECONDS, "cost" = SPELLCOST_MINOR_PROJECTILE, "charge" = CHARGETIME_POKE, "telegraph" = TELEGRAPH_SKILLSHOT, "chant" = "Unum"),
 	)
 
 /datum/action/cooldown/spell/mass_displace/fetch
@@ -68,8 +68,11 @@
 
 /datum/action/cooldown/spell/mass_displace/apply_mode()
 	. = ..()
-	if(LAZYLEN(modes))
-		invocations = kinetic_mode_chant(chant_root, modes[current_mode])
+	if(!LAZYLEN(modes))
+		return
+	var/list/mode = modes[current_mode]
+	invocations = kinetic_mode_chant(chant_root, mode)
+	telegraph_delay = mode["telegraph"] || initial(telegraph_delay)
 
 /datum/action/cooldown/spell/mass_displace/get_impact_turfs(atom/center)
 	return kinetic_area_turfs(get_turf(center), impact_radius)
@@ -90,7 +93,8 @@
 
 	var/turf/anchor = get_turf(H)
 	var/cast_dir = H.dir
-	for(var/turf/T as anything in get_impact_turfs(centre))
+	var/list/strike_turfs = get_impact_turfs(centre)
+	for(var/turf/T as anything in strike_turfs)
 		var/throw_dir = get_displace_dir(anchor, T, cast_dir)
 		if(!throw_dir)
 			new /obj/effect/temp_visual/telegraph/kinesis(T, telegraph_delay)
@@ -98,7 +102,7 @@
 		var/obj/effect/temp_visual/telegraph/kinesis/push/marker = new(T, telegraph_delay)
 		marker.setDir(throw_dir)
 	playsound(centre, 'sound/magic/gravity.ogg', 40, TRUE, soundping = FALSE)
-	addtimer(CALLBACK(src, PROC_REF(displace_strike), centre, H, anchor, cast_dir), telegraph_delay)
+	addtimer(CALLBACK(src, PROC_REF(displace_strike), centre, strike_turfs, H, anchor, cast_dir), telegraph_delay)
 	return TRUE
 
 /datum/action/cooldown/spell/mass_displace/proc/get_displace_dir(turf/anchor, turf/T, cast_dir)
@@ -108,12 +112,12 @@
 		return null
 	return get_dir(T, anchor)
 
-/datum/action/cooldown/spell/mass_displace/proc/displace_strike(turf/centre, mob/living/carbon/human/caster, turf/anchor, cast_dir)
+/datum/action/cooldown/spell/mass_displace/proc/displace_strike(turf/centre, list/strike_turfs, mob/living/carbon/human/caster, turf/anchor, cast_dir)
 	if(QDELETED(caster) || !anchor)
 		return
 	kinetic_impact_sound(centre)
 	var/list/victims = list()
-	for(var/turf/T as anything in get_impact_turfs(centre))
+	for(var/turf/T as anything in strike_turfs)
 		new /obj/effect/temp_visual/kinetic_blast(T)
 		kinetic_structure_damage(T, displace_damage)
 		for(var/mob/living/L in T)

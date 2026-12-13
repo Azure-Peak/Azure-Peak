@@ -15,7 +15,7 @@
 	impact_radius = 1
 
 	primary_resource_type = SPELL_COST_STAMINA
-	primary_resource_cost = SPELLCOST_MAJOR_PROJECTILE
+	primary_resource_cost = SPELLCOST_MINOR_AOE
 
 	invocation_type = INVOCATION_SHOUT
 
@@ -35,23 +35,30 @@
 
 	spell_requirements = SPELL_REQUIRES_NO_ANTIMAGIC | SPELL_REQUIRES_HUMAN | SPELL_REQUIRES_SAME_Z
 
-	var/telegraph_delay = 1.5 SECONDS
-	var/breach_damage = SPELL_DMG(80)
+	var/telegraph_delay = TELEGRAPH_DODGEABLE
+	var/mass_damage = SPELL_DMG(80)
+	var/edge_damage = SPELL_DMG(50)
+	var/single_damage = SPELL_DMG(70)
 	var/vulnerable_time = 2 SECONDS
 	var/chant_root = "Conterere"
 	modes = list(
-		list("name" = "Mass", "tag" = "MSS", "maptext_x" = 5, "radius" = 1, "cooldown" = 8 SECONDS, "chant" = "Multos"),
-		list("name" = "Single", "tag" = "SNG", "maptext_x" = 5, "radius" = 0, "cooldown" = 6 SECONDS, "chant" = "Unum"),
+		list("name" = "Mass", "tag" = "MSS", "maptext_x" = 5, "radius" = 1, "cooldown" = 8 SECONDS, "cost" = SPELLCOST_MINOR_AOE, "telegraph" = TELEGRAPH_DODGEABLE, "chant" = "Multos"),
+		list("name" = "Single", "tag" = "SNG", "maptext_x" = 5, "radius" = 0, "cooldown" = 6 SECONDS, "cost" = SPELLCOST_MINOR_PROJECTILE, "telegraph" = TELEGRAPH_SKILLSHOT, "chant" = "Unum"),
 	)
 
 /datum/action/cooldown/spell/breach/apply_mode()
 	. = ..()
-	if(LAZYLEN(modes))
-		invocations = kinetic_mode_chant(chant_root, modes[current_mode])
+	if(!LAZYLEN(modes))
+		return
+	var/list/mode = modes[current_mode]
+	invocations = kinetic_mode_chant(chant_root, mode)
+	telegraph_delay = mode["telegraph"] || initial(telegraph_delay)
+	displayed_damage = impact_radius ? mass_damage : single_damage
 
 /datum/action/cooldown/spell/breach/get_spell_statistics(mob/living/user)
 	var/list/stats = ..()
 	stats += span_info("Telegraph: [DisplayTimeText(telegraph_delay)]")
+	stats += span_info("Damage: Mass [mass_damage] at the centre and [edge_damage] on the edge, Single [single_damage]")
 	stats += span_info("Vulnerable: [DisplayTimeText(vulnerable_time)]")
 	stats += kinetic_mode_summary(modes, chant_root)
 	return stats
@@ -78,15 +85,17 @@
 		to_chat(H, span_warning("I can't cast where I can't see!"))
 		return FALSE
 
-	for(var/turf/affected as anything in get_impact_turfs(T))
+	var/list/strike_turfs = get_impact_turfs(T)
+	for(var/turf/affected as anything in strike_turfs)
 		new /obj/effect/temp_visual/telegraph/kinesis/breach(affected, telegraph_delay)
 	playsound(T, 'sound/magic/gravity.ogg', 40, TRUE, soundping = FALSE)
-	addtimer(CALLBACK(src, PROC_REF(breach_strike), T, H), telegraph_delay)
+	var/centre_damage = impact_radius ? mass_damage : single_damage
+	addtimer(CALLBACK(src, PROC_REF(breach_strike), T, strike_turfs, centre_damage, H), telegraph_delay)
 	return TRUE
 
-/datum/action/cooldown/spell/breach/proc/breach_strike(turf/T, mob/living/carbon/human/caster)
+/datum/action/cooldown/spell/breach/proc/breach_strike(turf/T, list/strike_turfs, centre_damage, mob/living/carbon/human/caster)
 	if(QDELETED(caster))
 		return
 	kinetic_impact_sound(T)
-	for(var/turf/affected as anything in get_impact_turfs(T))
-		kinetic_breach(src, affected, caster, breach_damage, null, vulnerable_time, caster.zone_selected, 0)
+	for(var/turf/affected as anything in strike_turfs)
+		kinetic_breach(src, affected, caster, (affected == T) ? centre_damage : edge_damage, null, vulnerable_time, caster.zone_selected, 0)

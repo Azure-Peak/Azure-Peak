@@ -183,6 +183,7 @@
 		/datum/action/cooldown/spell/kinetic_pulse,
 		/datum/action/cooldown/spell/mass_displace/fetch,
 		/datum/action/cooldown/spell/mass_displace/repel,
+		/datum/action/cooldown/spell/kinetic_pulse/self_pulse,
 		/datum/action/cooldown/spell/projectile/fetch,
 		/datum/action/cooldown/spell/projectile/repel,
 		/datum/action/cooldown/spell/levitation,

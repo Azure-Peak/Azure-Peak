@@ -18,7 +18,7 @@
 	. = ..()
 	var/target_alpha = alpha
 	alpha = 0
-	animate(src, alpha = target_alpha, time = 4)
+	animate(src, alpha = target_alpha, time = min(4, duration * 0.25))
 
 /obj/effect/temp_visual/telegraph/kinesis/breach
 	icon_state = "pull_grey"
@@ -34,7 +34,16 @@
 	for(var/list/mode as anything in modes)
 		var/radius = mode["radius"]
 		var/area = radius ? "[radius * 2 + 1]x[radius * 2 + 1]" : "1 tile"
-		parts += "[mode["name"]] ([area], [DisplayTimeText(mode["cooldown"])] cooldown, \"[chant_root] [mode["chant"]]!\")"
+		var/list/details = list(area)
+		if(mode["charge"])
+			details += "[DisplayTimeText(mode["charge"])] charge"
+		if(mode["telegraph"])
+			details += "[DisplayTimeText(mode["telegraph"])] warning"
+		details += "[DisplayTimeText(mode["cooldown"])] cooldown"
+		if(mode["cost"])
+			details += "[mode["cost"]] stamina"
+		details += "\"[chant_root] [mode["chant"]]!\""
+		parts += "[mode["name"]] ([jointext(details, ", ")])"
 	return span_info("Mode (Shift+G): [jointext(parts, " / ")].")
 
 /proc/kinetic_impact_sound(turf/T, volume = 100)

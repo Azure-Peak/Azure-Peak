@@ -2,7 +2,7 @@
 	button_icon = 'icons/mob/actions/mage_kinesis.dmi'
 	name = "Kinetic Pulse"
 	expose_caster_on_deflect = FALSE
-	desc = "Can only be cast on yourself or someone in your fellowship. After a short delay, deals damage in a 3x3 area around them and repels anyone struck by one tile."
+	desc = "Can only be cast on someone in your fellowship. After a short delay, deals damage in a 3x3 area around them and repels anyone struck by one tile."
 	button_icon_state = "gravity_anchor"
 	sound = 'sound/magic/repulse.ogg'
 	spell_color = GLOW_COLOR_KINESIS
@@ -11,12 +11,12 @@
 
 	click_to_activate = TRUE
 	cast_range = SPELL_RANGE_GROUND
-	self_cast_possible = TRUE
+	self_cast_possible = FALSE
 	impact_radius = 1
 	supports_fellowship_snap = TRUE
 
 	primary_resource_type = SPELL_COST_STAMINA
-	primary_resource_cost = SPELLCOST_MINOR_AOE
+	primary_resource_cost = SPELLCOST_MINOR_PROJECTILE
 
 	invocations = list("Impello!")
 	invocation_type = INVOCATION_SHOUT
@@ -24,6 +24,7 @@
 	charge_required = FALSE
 	weapon_cast_penalized = TRUE
 	cooldown_time = 12 SECONDS
+	shared_cooldown = "kinetic_pulse"
 
 	associated_skill = /datum/skill/magic/arcane
 	spell_tier = 2
@@ -37,12 +38,30 @@
 	var/push_dist = 1
 	var/redraw_interval = 2
 
+/datum/action/cooldown/spell/kinetic_pulse/self_pulse
+	name = "Self-Pulse"
+	desc = "A Kinetic Pulse, directed entirely at yourself"
+	button_icon_state = "gravity"
+	click_to_activate = FALSE
+	self_cast_possible = TRUE
+	supports_fellowship_snap = FALSE
+
 /datum/action/cooldown/spell/kinetic_pulse/get_spell_statistics(mob/living/user)
 	var/list/stats = ..()
 	stats += span_info("Telegraph: [DisplayTimeText(telegraph_delay)]")
 	stats += span_info("Knockback: [push_dist] tile")
-	stats += span_info("Fellowship Mode (toggle with Shift+G): An off-target cast snaps to your nearest fellowship member in range.")
+	stats += span_info("Shares its cooldown with [shared_cooldown_partner_name()].")
+	if(supports_fellowship_snap)
+		stats += span_info("Fellowship Mode (toggle with Shift+G): An off-target cast snaps to your nearest fellowship member in range.")
 	return stats
+
+/datum/action/cooldown/spell/kinetic_pulse/proc/shared_cooldown_partner_name()
+	return click_to_activate ? "Self-Pulse" : "Kinetic Pulse"
+
+/datum/action/cooldown/spell/kinetic_pulse/retrigger()
+	if(QDELETED(src) || QDELETED(owner) || owner.click_intercept == src)
+		return ..()
+	UnregisterSignal(owner, COMSIG_MOB_SPELL_ACTIVATED)
 
 /datum/action/cooldown/spell/kinetic_pulse/get_impact_turfs(atom/center)
 	var/turf/centre = get_turf(center)
@@ -60,7 +79,11 @@
 		return FALSE
 
 	var/mob/living/target = cast_on
-	if(target != H && !shares_fellowship(H, target))
+	if(target == H)
+		if(!self_cast_possible)
+			to_chat(H, span_warning("I can only direct this at my fellowship!"))
+			return FALSE
+	else if(!shares_fellowship(H, target))
 		to_chat(H, span_warning("[target] is not of my fellowship!"))
 		return FALSE
 
