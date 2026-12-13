@@ -157,9 +157,9 @@
 	* This proc is dangerously laggy, avoid it or die
 	*/
 /proc/stars(n, pr = 25)
-	var/phrase = html_decode(n)
+	var/phrase = UNLINT(html_decode(n))
 	if(!length(phrase) || pr >= 100)
-		return phrase
+		return n
 
 	var/leng = length(phrase)
 	var/kept = 0
@@ -194,9 +194,10 @@
 	// Compiled per-word, keyed by the word itself so repeat callers (ie every cultslur) don't recompile
 	var/static/list/word_ban_regex_cache = list()
 
-	phrase = html_decode(phrase)
-	if(!length(phrase))
+	var/decoded = UNLINT(html_decode(phrase))
+	if(!length(decoded))
 		return phrase
+	phrase = decoded
 
 	var/list/speech_changes = strings(text_modification_file, "replacements")
 	var/list/common_replacements = speech_changes["characters"]["common"]
@@ -291,9 +292,9 @@
 	// * 3rd capture group is the rest of the word (can be empty)
 	var/static/regex/stutter_regex = regex(@{"^([\s"'()[\]{}.!?,:;_`~-]*\b)([^aeoiuh\d]h|qu|[^\d])(.*)"}, "i")
 
-	var/phrase = html_decode(n)
+	var/phrase = UNLINT(html_decode(n))
 	if(!length(phrase))
-		return phrase
+		return n
 
 	var/list/new_words = list()
 	for(var/word in splittext(phrase, " "))
