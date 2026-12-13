@@ -12,8 +12,8 @@ export const PRONOUN_TO_ICON: Record<string, string> = {
 };
 
 export const TITLEPREF_TO_ICON: Record<string, string> = {
-  'Lord / Ser / Brother': 'mars',
-  'Lady / Dame / Sister': 'venus',
+  'Lord / Ser / Brother / Father': 'mars',
+  'Lady / Dame / Sister / Mother': 'venus',
   // used downstream! Does no harm to keep in the code to avoid merge conflicts.
   'Non-Binary': 'transgender',
 };

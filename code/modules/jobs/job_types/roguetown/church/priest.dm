@@ -58,7 +58,9 @@ GLOBAL_LIST_EMPTY(heretical_players)
 		var/mob/living/carbon/human/H = bishop
 		var/prev_real_name = H.real_name
 		var/prev_name = H.name
-		var/honorary = "Prelate"
+		var/honorary = "Father"
+		if(H.titles_pref == TITLES_F)
+			honorary = "Mother"
 		if(findtextEx(H.real_name, "[honorary] ") == 0)
 			H.real_name = "[honorary] [prev_real_name]"
 			H.name = "[honorary] [prev_name]"
@@ -68,6 +70,7 @@ GLOBAL_LIST_EMPTY(heretical_players)
 				if(MF.known_people)
 					MF.known_people -= prev_real_name
 					H.mind.person_knows_me(MF)
+
 	if(bishop)
 		var/vicar_name
 		if(GLOB.church_election.vicar_body && !QDELETED(GLOB.church_election.vicar_body))
