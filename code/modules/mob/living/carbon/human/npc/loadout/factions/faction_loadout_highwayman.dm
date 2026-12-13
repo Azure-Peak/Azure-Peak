@@ -305,6 +305,7 @@
 /datum/npc_archetype/highwayman/caster/boss/pyromancer
 	name = "Highwayman Boss Mage (Pyromancer)"
 	job = "Highwayman Pyromancer"
+	default_ward = /datum/action/cooldown/spell/conjure_arcyne_ward/dragonhide
 	loadouts = list(
 		/datum/npc_loadout/kit/bandit_flavor,
 		/datum/npc_loadout/kit/caster/pyromancer,
@@ -315,6 +316,7 @@
 /datum/npc_archetype/highwayman/caster/boss/fulgurmancer
 	name = "Highwayman Boss Mage (Fulgurmancer)"
 	job = "Highwayman Fulgurmancer"
+	default_ward = /datum/action/cooldown/spell/conjure_arcyne_ward/dragonhide
 	loadouts = list(
 		/datum/npc_loadout/kit/bandit_flavor,
 		/datum/npc_loadout/kit/caster/fulgurmancer,
@@ -325,6 +327,7 @@
 /datum/npc_archetype/highwayman/caster/boss/geomancer
 	name = "Highwayman Boss Mage (Geomancer)"
 	job = "Highwayman Geomancer"
+	default_ward = /datum/action/cooldown/spell/conjure_arcyne_ward/crystalhide
 	loadouts = list(
 		/datum/npc_loadout/kit/bandit_flavor,
 		/datum/npc_loadout/kit/caster/geomancer,
@@ -335,6 +338,7 @@
 /datum/npc_archetype/highwayman/caster/boss/telomancer
 	name = "Highwayman Boss Mage (Telomancer)"
 	job = "Highwayman Telomancer"
+	default_ward = /datum/action/cooldown/spell/conjure_arcyne_ward/crystalhide
 	loadouts = list(
 		/datum/npc_loadout/kit/bandit_flavor,
 		/datum/npc_loadout/kit/caster/telomancer,
@@ -345,6 +349,7 @@
 /datum/npc_archetype/highwayman/caster/boss/cryomancer
 	name = "Highwayman Boss Mage (Cryomancer)"
 	job = "Highwayman Cryomancer"
+	default_ward = /datum/action/cooldown/spell/conjure_arcyne_ward/crystalhide
 	loadouts = list(
 		/datum/npc_loadout/kit/bandit_flavor,
 		/datum/npc_loadout/kit/caster/cryomancer,
