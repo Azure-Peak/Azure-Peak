@@ -50,6 +50,8 @@
 	var/gang_settled = FALSE
 	var/ground_active = FALSE
 	var/ground_tick_id
+	var/list/border_images = list()
+	var/list/border_shown_to = list()
 	var/list/engaged_hunters = list()
 	var/list/fought_hunters = list()
 	var/list/fled_hunters = list()
@@ -548,7 +550,8 @@
 		return "bounty hunters"
 	var/mob/living/party_leader = bearer.current_fellowship?.get_leader()
 	var/mob/living/named = party_leader || bearer
-	. = named.job ? "[named.real_name] the [named.job]" : named.real_name
+	var/title = named.get_role_title() || named.job
+	. = title ? "[named.real_name] the [title]" : named.real_name
 	if(party_leader)
 		. = "a fellowship led by [.]"
 
@@ -624,6 +627,7 @@
 	ground_active = TRUE
 	for(var/datum/component/notorious_combatant/combatant as anything in get_combatants())
 		watch_fighter(combatant.parent)
+	INVOKE_ASYNC(src, PROC_REF(build_border))
 	ground_tick()
 	ground_tick_id = addtimer(CALLBACK(src, PROC_REF(ground_tick)), NOTORIOUS_BOUNTY_GROUND_TICK, TIMER_STOPPABLE | TIMER_LOOP)
 
@@ -634,6 +638,7 @@
 	if(ground_tick_id)
 		deltimer(ground_tick_id)
 		ground_tick_id = null
+	clear_border()
 	engaged_hunters.Cut()
 	for(var/datum/weakref/W as anything in outside_warned)
 		var/mob/living/M = W.resolve()
@@ -653,7 +658,82 @@
 		M.release_attack_relay()
 	watched_fighters.Cut()
 
+/datum/quest/kill/notorious_bounty/proc/build_border()
+	var/list/edges = list()
+	var/turf/origin = leash_origin
+	for(var/z in get_multiz_accessible_levels(origin.z))
+		for(var/x in max(1, origin.x - NOTORIOUS_BOUNTY_LEASH_RANGE) to min(world.maxx, origin.x + NOTORIOUS_BOUNTY_LEASH_RANGE))
+			for(var/y in max(1, origin.y - NOTORIOUS_BOUNTY_LEASH_RANGE) to min(world.maxy, origin.y + NOTORIOUS_BOUNTY_LEASH_RANGE))
+				var/turf/T = locate(x, y, z)
+				if(!in_ground(T))
+					continue
+				for(var/dir in GLOB.cardinals)
+					var/turf/next = get_step(T, dir)
+					if(next && !in_ground(next))
+						edges += border_edge(T, dir)
+			CHECK_TICK
+			if(!ground_active)
+				return
+	border_images = edges
+	sync_border()
+
+/datum/quest/kill/notorious_bounty/proc/border_edge(turf/T, dir)
+	var/image/edge = image('icons/effects/alphacolors.dmi', T, "white", ABOVE_LIGHTING_LAYER)
+	edge.plane = ABOVE_LIGHTING_PLANE
+	edge.appearance_flags = RESET_COLOR | RESET_ALPHA | RESET_TRANSFORM
+	edge.mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+	edge.color = NOTORIOUS_BOUNTY_BORDER_COLOR
+	edge.alpha = NOTORIOUS_BOUNTY_BORDER_ALPHA
+	var/thin = NOTORIOUS_BOUNTY_BORDER_WIDTH / world.icon_size
+	var/shift = (world.icon_size - NOTORIOUS_BOUNTY_BORDER_WIDTH) / 2
+	var/matrix/strip = matrix()
+	switch(dir)
+		if(NORTH)
+			strip.Scale(1, thin)
+			edge.pixel_y = shift
+		if(SOUTH)
+			strip.Scale(1, thin)
+			edge.pixel_y = -shift
+		if(EAST)
+			strip.Scale(thin, 1)
+			edge.pixel_x = shift
+		if(WEST)
+			strip.Scale(thin, 1)
+			edge.pixel_x = -shift
+	edge.transform = strip
+	return edge
+
+/datum/quest/kill/notorious_bounty/proc/sync_border()
+	if(!length(border_images))
+		return
+	var/list/viewers = list()
+	for(var/mob/living/M as anything in get_hunting_party())
+		if(M.client && !(WEAKREF(M) in fled_hunters))
+			viewers |= M.client
+	for(var/datum/weakref/W as anything in engaged_hunters)
+		var/mob/living/M = W.resolve()
+		if(M?.client)
+			viewers |= M.client
+	for(var/datum/component/notorious_combatant/combatant as anything in get_combatants())
+		var/mob/living/outlaw = combatant.parent
+		if(outlaw.client)
+			viewers |= outlaw.client
+	for(var/client/C as anything in border_shown_to - viewers)
+		if(C)
+			C.images -= border_images
+	for(var/client/C as anything in viewers - border_shown_to)
+		C.images += border_images
+	border_shown_to = viewers
+
+/datum/quest/kill/notorious_bounty/proc/clear_border()
+	for(var/client/C as anything in border_shown_to)
+		if(C)
+			C.images -= border_images
+	border_shown_to = list()
+	border_images = list()
+
 /datum/quest/kill/notorious_bounty/proc/ground_tick()
+	sync_border()
 	update_interference_forces()
 	engage_hunters()
 	for(var/datum/component/notorious_combatant/combatant as anything in get_combatants())
