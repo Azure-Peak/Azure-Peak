@@ -84,11 +84,25 @@
 		to_chat(H, span_warning("I can't cast where I can't see!"))
 		return FALSE
 
+	var/turf/anchor = get_turf(H)
+	var/cast_dir = H.dir
 	for(var/turf/T as anything in get_impact_turfs(centre))
-		new /obj/effect/temp_visual/telegraph/kinesis(T, telegraph_delay)
+		var/throw_dir = get_displace_dir(anchor, T, cast_dir)
+		if(!throw_dir)
+			new /obj/effect/temp_visual/telegraph/kinesis(T, telegraph_delay)
+			continue
+		var/obj/effect/temp_visual/telegraph/kinesis/push/marker = new(T, telegraph_delay)
+		marker.setDir(throw_dir)
 	playsound(centre, 'sound/magic/gravity.ogg', 80, TRUE, soundping = FALSE)
-	addtimer(CALLBACK(src, PROC_REF(displace_strike), centre, H, get_turf(H), H.dir), telegraph_delay)
+	addtimer(CALLBACK(src, PROC_REF(displace_strike), centre, H, anchor, cast_dir), telegraph_delay)
 	return TRUE
+
+/datum/action/cooldown/spell/mass_displace/proc/get_displace_dir(turf/anchor, turf/T, cast_dir)
+	if(!pulls_to_caster)
+		return get_dir(anchor, T) || cast_dir
+	if(get_dist(T, anchor) <= 1)
+		return null
+	return get_dir(T, anchor)
 
 /datum/action/cooldown/spell/mass_displace/proc/displace_strike(turf/centre, mob/living/carbon/human/caster, turf/anchor, cast_dir)
 	if(QDELETED(caster) || !anchor)

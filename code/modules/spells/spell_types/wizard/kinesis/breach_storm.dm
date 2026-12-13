@@ -73,7 +73,7 @@
 		return FALSE
 
 	for(var/turf/T as anything in storm_turfs)
-		new /obj/effect/temp_visual/telegraph/kinesis(T, telegraph_delay)
+		new /obj/effect/temp_visual/telegraph/kinesis/breach(T, telegraph_delay)
 	playsound(centre, 'sound/magic/gravity.ogg', 80, TRUE, soundping = FALSE)
 	INVOKE_ASYNC(src, PROC_REF(run_storm), storm_turfs, H)
 	return TRUE
@@ -84,7 +84,7 @@
 		if(QDELETED(src) || QDELETED(caster))
 			return
 		var/turf/T = pick(storm_turfs)
-		new /obj/effect/temp_visual/telegraph/kinesis(T, strike_delay)
+		new /obj/effect/temp_visual/telegraph/kinesis/breach(T, strike_delay)
 		addtimer(CALLBACK(src, PROC_REF(storm_strike), T, caster), strike_delay)
 		sleep(strike_spacing)
 

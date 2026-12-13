@@ -10,6 +10,7 @@
 	light_color = GLOW_COLOR_KINESIS
 
 /obj/effect/temp_visual/telegraph/kinesis
+	color = TELEGRAPH_COLOR_KINESIS
 	light_color = TELEGRAPH_COLOR_KINESIS
 	duration = 3 SECONDS
 
@@ -18,6 +19,12 @@
 	var/target_alpha = alpha
 	alpha = 0
 	animate(src, alpha = target_alpha, time = 4)
+
+/obj/effect/temp_visual/telegraph/kinesis/breach
+	icon_state = "pull_grey"
+
+/obj/effect/temp_visual/telegraph/kinesis/push
+	icon_state = "push_grey"
 
 /proc/kinetic_area_turfs(turf/centre, radius)
 	. = list()

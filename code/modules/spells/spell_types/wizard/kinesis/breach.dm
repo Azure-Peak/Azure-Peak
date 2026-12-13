@@ -69,7 +69,7 @@
 		return FALSE
 
 	for(var/turf/affected as anything in get_impact_turfs(T))
-		new /obj/effect/temp_visual/telegraph/kinesis(affected, telegraph_delay)
+		new /obj/effect/temp_visual/telegraph/kinesis/breach(affected, telegraph_delay)
 	playsound(T, 'sound/magic/gravity.ogg', 60, TRUE, soundping = FALSE)
 	addtimer(CALLBACK(src, PROC_REF(breach_strike), T, H), telegraph_delay)
 	return TRUE

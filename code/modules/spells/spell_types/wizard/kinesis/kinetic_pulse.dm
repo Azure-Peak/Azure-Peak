@@ -81,7 +81,9 @@
 		var/turf/centre = get_turf(target)
 		if(centre != last_turf)
 			last_turf = centre
-			telegraph_apply(indicator, get_impact_turfs(centre), /obj/effect/temp_visual/telegraph/kinesis)
+			telegraph_apply(indicator, get_impact_turfs(centre), /obj/effect/temp_visual/telegraph/kinesis/push)
+			for(var/obj/effect/temp_visual/telegraph/marker as anything in indicator)
+				marker.setDir(get_dir(centre, get_turf(marker)))
 		sleep(redraw_interval)
 		elapsed += redraw_interval
 	telegraph_clear(indicator)
