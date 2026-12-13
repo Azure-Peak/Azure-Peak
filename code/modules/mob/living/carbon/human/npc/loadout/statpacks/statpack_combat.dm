@@ -126,6 +126,19 @@
 	perception = 15
 	intelligence = 12
 
+//** BERSERKER **//
+
+/datum/npc_statpack/berserker
+	abstract_type = /datum/npc_statpack/berserker
+
+/datum/npc_statpack/berserker/t4
+	strength = 14
+	speed = 11
+	constitution = 14
+	willpower = 12
+	perception = 10
+	intelligence = 8
+
 //** HEAVY **//
 
 /datum/npc_statpack/heavy

@@ -374,6 +374,7 @@
 #define BOSS_CLASS_ZIZITE "zizite"
 #define BOSS_CLASS_GRAGGARITE "graggarite"
 #define BOSS_CLASS_DOPPELGANGER "doppelganger"
+#define BOSS_CLASS_BERSERKER "berserker"
 
 #define NOTORIOUS_BOUNTY_TRIUMPH 1
 #define NOTORIOUS_BOUNTY_ENGAGE_RANGE 10

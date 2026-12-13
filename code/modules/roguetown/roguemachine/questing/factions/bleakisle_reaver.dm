@@ -19,6 +19,7 @@
 		/mob/living/carbon/human/species/human/northern/searaider/shaman = 5,
 	)
 	boss_mob_types = list(
+		/mob/living/carbon/human/species/human/northern/searaider/berserker = 40,
 		/mob/living/carbon/human/species/human/northern/outlaw_tank = 40,
 		/mob/living/carbon/human/species/human/northern/outlaw_ranger = 30,
 		/mob/living/carbon/human/species/human/northern/outlaw_duelist = 30,

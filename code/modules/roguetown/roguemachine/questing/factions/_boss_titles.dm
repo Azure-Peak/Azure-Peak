@@ -22,6 +22,7 @@ GLOBAL_LIST_INIT(boss_class_titles, list(
 	BOSS_CLASS_ZIZITE = list("%N the Nuanced", "%N the Exarch", "%N the Ascended", "%N the Herald"),
 	BOSS_CLASS_GRAGGARITE = list("%N the Chainbreaker", "%N the Unsubtle", "%N the Extremely Angry", "%N the Liver Eater"),
 	BOSS_CLASS_DOPPELGANGER = list("Wyrd %N", "%N the Faceless", "%N the Mimic", "%N the Mirror", "%N the Mountain Spirit", "%N the Impostor", "%N the Facestealer", "%N The Changeling"),
+	BOSS_CLASS_BERSERKER = list("%N the Berserker", "%N the Bloodied", "%N the Furious", "%N the Wolfcoat"),
 ))
 
 /proc/get_boss_class_titles(boss_type)
