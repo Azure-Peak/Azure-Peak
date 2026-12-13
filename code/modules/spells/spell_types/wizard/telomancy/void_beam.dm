@@ -42,10 +42,29 @@
 	var/push_dist = 1
 	var/expose_duration = 6 SECONDS
 	var/beam_slowdown = 2
+	var/beam_lanes = 1
+	var/beam_side_damage = SPELL_DMG(75)
+	var/beam_aim_lock = 0
+	var/beam_visual = /obj/effect/temp_visual/void_beam
+	modes = list(
+		list("name" = "Single", "tag" = "BEAM", "lanes" = 1, "windup" = 1.5 SECONDS, "lock" = 0, "cost" = SPELLCOST_MAJOR_AOE, "cooldown" = 20 SECONDS),
+		list("name" = "Master Spark", "tag" = "SPARK", "lanes" = 3, "windup" = 2 SECONDS, "lock" = 0.5 SECONDS, "cost" = SPELLCOST_SUPER_PROJECTILE, "cooldown" = 30 SECONDS),
+	)
+
+/datum/action/cooldown/spell/void_beam/apply_mode()
+	. = ..()
+	if(!LAZYLEN(modes))
+		return
+	var/list/mode = modes[current_mode]
+	beam_lanes = mode["lanes"] || 1
+	beam_delay = mode["windup"] || initial(beam_delay)
+	beam_aim_lock = mode["lock"] || 0
 
 /datum/action/cooldown/spell/void_beam/get_spell_statistics(mob/living/user)
 	var/list/stats = ..()
 	stats += span_info("Riders: pushes back [push_dist], leaves the target Exposed for [expose_duration / 10]s (no lockdown).")
+	if(LAZYLEN(modes))
+		stats += span_info("Firing mode (Shift+G): Single (1 lane, 1.5s windup) / Master Spark (3 lanes, 2s windup, side lanes deal [beam_side_damage] and do not Expose).")
 	return stats
 
 /datum/action/cooldown/spell/void_beam/cast(atom/cast_on)
@@ -60,41 +79,69 @@
 	return TRUE
 
 /datum/action/cooldown/spell/void_beam/proc/windup_and_fire(mob/living/carbon/human/H, atom/target)
-	H.changeNext_move(beam_delay)
-	H.apply_status_effect(/datum/status_effect/swingdelay/penalty, beam_delay + 2)
+	var/windup = beam_delay
+	var/lanes = beam_lanes
+	var/lock_at = windup - beam_aim_lock
+	H.changeNext_move(windup)
+	H.apply_status_effect(/datum/status_effect/swingdelay/penalty, windup + 2)
 	var/list/warnings = list()
 	var/last_dir = null
 	var/turf/last_origin = null
-	var/list/turf/line = list()
 	var/elapsed = 0
-	while(elapsed < beam_delay)
+	while(elapsed < windup)
 		if(QDELETED(H) || H.stat != CONSCIOUS)
 			finish_windup(H, warnings)
 			return
 		var/turf/origin = get_turf(H)
-		var/turf/tt = get_turf(target)
-		var/beam_dir = cardinal_toward(origin, tt) || nearest_cardinal(H.dir)
+		var/beam_dir = last_dir
+		if(isnull(beam_dir) || elapsed < lock_at)
+			beam_dir = cardinal_toward(origin, get_turf(target)) || nearest_cardinal(H.dir)
 		if(beam_dir != last_dir || origin != last_origin)
 			last_dir = beam_dir
 			last_origin = origin
-			line = build_beam_line(origin, beam_dir)
-			redraw_warnings(line, warnings)
+			redraw_warnings(build_beam_area(origin, beam_dir, lanes), warnings)
 		sleep(2)
 		elapsed += 2
 
 	finish_windup(H, warnings)
 	if(QDELETED(H) || isnull(last_dir))
 		return
-	var/turf/origin = get_turf(H)
-	line = build_beam_line(origin, last_dir)
-	void_beam_detonate(line, H, origin, last_dir, beam_damage, push_dist, expose_duration, src, name)
+	fire_beams(H, get_turf(H), last_dir, lanes)
+
+/datum/action/cooldown/spell/void_beam/proc/fire_beams(mob/living/carbon/human/H, turf/origin, beam_dir, lanes)
+	var/list/turf/centre = build_beam_line(origin, beam_dir)
+	void_beam_detonate(centre, H, origin, beam_dir, beam_damage, push_dist, expose_duration, src, name, beam_visual)
+	if(lanes < 3)
+		return
+	var/quiet = length(centre) > 0
+	for(var/turf/flank as anything in beam_flanks(origin, beam_dir))
+		var/list/turf/side = build_beam_line(flank, beam_dir)
+		void_beam_detonate(side, H, flank, beam_dir, beam_side_damage, push_dist, 0, src, name, beam_visual, quiet)
+		if(length(side))
+			quiet = TRUE
 
 /datum/action/cooldown/spell/void_beam/get_impact_turfs(atom/center)
 	var/turf/origin = get_turf(owner)
 	var/beam_dir = cardinal_toward(origin, get_turf(center))
 	if(!beam_dir)
 		return list()
-	return build_beam_line(origin, beam_dir)
+	return build_beam_area(origin, beam_dir, beam_lanes)
+
+/datum/action/cooldown/spell/void_beam/proc/beam_flanks(turf/origin, beam_dir)
+	. = list()
+	if(!origin)
+		return
+	for(var/side in list(turn(beam_dir, 90), turn(beam_dir, -90)))
+		var/turf/flank = get_step(origin, side)
+		if(flank && !flank.density)
+			. += flank
+
+/datum/action/cooldown/spell/void_beam/proc/build_beam_area(turf/origin, beam_dir, lanes)
+	. = build_beam_line(origin, beam_dir)
+	if(lanes < 3)
+		return
+	for(var/turf/flank as anything in beam_flanks(origin, beam_dir))
+		. += build_beam_line(flank, beam_dir)
 
 /datum/action/cooldown/spell/void_beam/proc/build_beam_line(turf/origin, beam_dir)
 	var/list/turf/line = list()
@@ -142,13 +189,14 @@
 		H.remove_movespeed_modifier(VOID_BEAM_SLOWDOWN_ID)
 		H.stop_sound_channel(CHANNEL_CHARGED_SPELL)
 
-/proc/void_beam_detonate(list/turf/line, mob/living/carbon/human/caster, turf/origin, beam_dir, damage = 35, push_dist = 1, expose_dur = 6 SECONDS, datum/action/cooldown/spell/guard_source, spell_name = "Void Beam")
+/proc/void_beam_detonate(list/turf/line, mob/living/carbon/human/caster, turf/origin, beam_dir, damage = 35, push_dist = 1, expose_dur = 6 SECONDS, datum/action/cooldown/spell/guard_source, spell_name = "Void Beam", beam_type = /obj/effect/temp_visual/void_beam, quiet = FALSE)
 	if(caster)
 		caster.remove_movespeed_modifier(VOID_BEAM_SLOWDOWN_ID)
 	if(!length(line))
 		return
 
-	playsound(origin, 'sound/magic/obeliskbeam.ogg', 90, TRUE, 4)
+	if(!quiet)
+		playsound(origin, 'sound/magic/obeliskbeam.ogg', 90, TRUE, 4)
 	var/index = 0
 	var/last_index = length(line)
 	var/list/struck = list()
@@ -156,7 +204,7 @@
 
 	for(var/turf/T in line)
 		index++
-		var/obj/effect/temp_visual/void_beam/seg = new(T)
+		var/obj/effect/temp_visual/void_beam/seg = new beam_type(T)
 		seg.setDir(beam_dir)
 		if(index == 1)
 			seg.icon_state = "obeliskbeam_start"
@@ -187,22 +235,27 @@
 			else
 				L.adjustBruteLoss(SPELL_DMG_VS(L, damage))
 				SEND_SIGNAL(L, COMSIG_ATOM_WAS_ATTACKED, caster, damage)
-			L.apply_status_effect(/datum/status_effect/debuff/exposed, expose_dur)
+			if(expose_dur)
+				L.apply_status_effect(/datum/status_effect/debuff/exposed, expose_dur)
 			var/push_dir = get_dir(origin, L) || beam_dir
 			L.safe_throw_at(get_ranged_target_turf(L, push_dir, push_dist), push_dist, 1, caster, force = MOVE_FORCE_STRONG)
 			new /obj/effect/temp_visual/spell_impact(get_turf(L), GLOW_COLOR_ARCANE, SPELL_IMPACT_MEDIUM)
 
 /obj/effect/temp_visual/void_beam
 	name = "void beam"
-	icon = 'icons/effects/effects.dmi'
+	icon = 'icons/effects/void_beam.dmi'
 	icon_state = "obeliskbeam_mid"
 	layer = ABOVE_MOB_LAYER
 	plane = GAME_PLANE_UPPER
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
-	light_color = "#9400D3"
+	light_color = "#F5CF45"
 	light_power = 4
 	light_outer_range = 3
 	duration = 6
+
+/obj/effect/temp_visual/void_beam/aberrant
+	icon = 'icons/effects/effects.dmi'
+	light_color = "#9400D3"
 
 #undef VOID_BEAM_SLOWDOWN_ID
 

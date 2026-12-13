@@ -2,7 +2,7 @@
 	button_icon = 'icons/mob/actions/mage_telomancy.dmi'
 	name = "Magister's Dart"
 	desc = "Advanced Offensive Magyck, refined over millennium and turned into a true Telomancer's ultimate thesis! Toggle firing mode (Shift+G) while the spell is active: \
-	Cascade looses a rapid stream of bolts at a single foe, Seeker sends homing orbs that pass harmlessly through all but their mark, and Soulshot fires a piercing beam through several foes."
+	Cascade looses a rapid stream of bolts at a single foe, Seeker sends homing orbs that pass harmlessly through all but their mark, and Soulshot fires a piercing beam through several foes.\ Only riposting the first bolt would expose the caster, while follow on bolts will simply fizzle."
 	button_icon_state = "arcyne_bolt"
 	sound = 'sound/magic/vlightning.ogg'
 	spell_color = GLOW_COLOR_ARCANE
@@ -80,11 +80,15 @@
 	return TRUE
 
 /datum/action/cooldown/spell/projectile/arcyne_volley/proc/fire_stream(atom/target)
+	var/datum/cascade_stream/stream = new
 	for(var/i in 1 to flurry_shots)
 		if(QDELETED(src) || QDELETED(owner) || !isturf(owner.loc))
 			return
 		var/obj/projectile/to_fire = new projectile_type(owner.loc)
 		ready_projectile(to_fire, target, owner, i)
+		if(istype(to_fire, /obj/projectile/magic/greater_arcyne_bolt/flurry))
+			var/obj/projectile/magic/greater_arcyne_bolt/flurry/bolt = to_fire
+			bolt.stream = stream
 		if(flurry_spread)
 			var/base_angle = to_fire.Angle
 			if(isnull(base_angle))
@@ -119,6 +123,29 @@
 	speed = MAGE_PROJ_MEDIUM
 	hitsound = 'sound/combat/hits/bladed/genthrust (1).ogg'
 	impact_sounds = list('sound/combat/hits/bladed/genthrust (1).ogg', 'sound/combat/hits/bladed/genthrust (2).ogg')
+	var/datum/cascade_stream/stream
+	var/rebounded = FALSE
+
+/obj/projectile/magic/greater_arcyne_bolt/flurry/Destroy()
+	stream = null
+	return ..()
+
+/obj/projectile/magic/greater_arcyne_bolt/flurry/on_hit(target, blocked = FALSE)
+	. = ..()
+	if(stream && !rebounded && isliving(target) && blocked < 100 && . != BULLET_ACT_BLOCK)
+		stream.landed = TRUE
+
+/obj/projectile/magic/greater_arcyne_bolt/flurry/on_guard_deflect(mob/living/defender, silent = FALSE)
+	if(silent)
+		qdel(src)
+		return TRUE
+	if(stream?.landed)
+		expose_caster_on_deflect = FALSE
+	rebounded = TRUE
+	return ..()
+
+/datum/cascade_stream
+	var/landed = FALSE
 
 /obj/projectile/magic/seeker_orb/greater
 	damage = SPELL_DMG(15)
