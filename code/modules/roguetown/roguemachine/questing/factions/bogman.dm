@@ -34,3 +34,4 @@
 		/mob/living/carbon/human/species/human/northern/highwayman/spellblade/boss/spellfist = 4,
 	)
 	boss_name_file = "strings/rt/names/human/humnorm.txt"
+	boss_female_name_file = "strings/rt/names/human/humnorf.txt"

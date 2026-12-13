@@ -22,3 +22,4 @@
 		/datum/quest_faction_variant/orc_elites = 10,
 	)
 	boss_name_file = "strings/rt/names/other/halforcm.txt"
+	boss_female_name_file = "strings/rt/names/other/halforcf.txt"

@@ -20,6 +20,7 @@
 		/mob/living/carbon/human/species/human/northern/deranged_knight/zizo = 20,
 	)
 	boss_name_file = "strings/rt/names/human/humnorm.txt"
+	boss_female_name_file = "strings/rt/names/human/humnorf.txt"
 	crime_weights = list(
 		/datum/quest_crime/apostasy = 10,
 		/datum/quest_crime/forbidden_doctrine = 8,

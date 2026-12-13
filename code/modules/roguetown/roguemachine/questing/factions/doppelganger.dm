@@ -12,6 +12,7 @@
 		/mob/living/carbon/human/species/human/northern/doppelganger/equal = 100,
 	)
 	boss_name_file = "strings/rt/names/human/humnorm.txt"
+	boss_female_name_file = "strings/rt/names/human/humnorf.txt"
 	crime_weights = list(
 		/datum/quest_crime/doppel_feast_dodging = 10,
 		/datum/quest_crime/doppel_noble_imitation = 8,

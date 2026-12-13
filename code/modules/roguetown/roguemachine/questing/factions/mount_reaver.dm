@@ -40,3 +40,4 @@
 		/datum/quest_faction_variant/mountain_spirits = 10,
 	)
 	boss_name_file = "strings/rt/names/human/humnorm.txt"
+	boss_female_name_file = "strings/rt/names/human/humnorf.txt"

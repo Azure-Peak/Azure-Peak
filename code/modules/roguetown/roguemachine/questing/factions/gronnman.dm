@@ -16,3 +16,4 @@
 		/mob/living/carbon/human/species/human/northern/searaider/berserker = 100,
 	)
 	boss_name_file = "strings/rt/names/human/vikingm.txt"
+	boss_female_name_file = "strings/rt/names/human/vikingf.txt"

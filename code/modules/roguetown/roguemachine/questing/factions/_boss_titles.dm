@@ -26,7 +26,9 @@ GLOBAL_LIST_INIT(boss_class_titles, list(
 	BOSS_CLASS_PUGILIST = list("%N the Pugilist", "%N the Fist", "%N the Brawler", "%N the Monk"),
 ))
 
-/proc/get_boss_class_titles(boss_type)
+GLOBAL_LIST_INIT(boss_female_only_titles, list("Matron %N"))
+
+/proc/get_boss_class_titles(boss_type, gender)
 	if(!ispath(boss_type, /mob/living))
 		return null
 	var/mob/living/boss_path = boss_type
@@ -35,5 +37,8 @@ GLOBAL_LIST_INIT(boss_class_titles, list(
 		return null
 	. = list()
 	for(var/title in GLOB.boss_class_titles[boss_class])
-		if(title)
-			. += title
+		if(!title)
+			continue
+		if(gender != FEMALE && (title in GLOB.boss_female_only_titles))
+			continue
+		. += title

@@ -25,6 +25,7 @@
 	proclaim_label = "Skirmish"
 	proclaim_help = NOTORIOUS_BOUNTY_SKIRMISH_HELP
 	var/boss_name
+	var/boss_gender
 	var/list/boss_refs = list()
 	var/list/lieutenant_refs = list()
 	var/turf/leash_origin
@@ -233,7 +234,8 @@
 	if(!length(boss_pool))
 		return FALSE
 	target_mob_type = pickweight(boss_pool)
-	boss_name = faction.generate_boss_name(target_mob_type)
+	boss_gender = faction.roll_boss_gender()
+	boss_name = faction.generate_boss_name(target_mob_type, boss_gender)
 	progress_required = 1
 	finalize_preview_title()
 	return TRUE
@@ -421,7 +423,7 @@
 		return FALSE
 	if(!faction)
 		return FALSE
-	spawn_boss(landmark, target_mob_type, boss_name)
+	spawn_boss(landmark, target_mob_type, boss_name, boss_gender)
 	progress_required = length(boss_refs)
 	return TRUE
 
@@ -432,10 +434,13 @@
 		if(!QDELETED(boss) && boss.stat != DEAD)
 			. += boss
 
-/datum/quest/kill/notorious_bounty/proc/spawn_boss(obj/effect/landmark/quest_spawner/landmark, boss_type, outlaw_name)
+/datum/quest/kill/notorious_bounty/proc/spawn_boss(obj/effect/landmark/quest_spawner/landmark, boss_type, outlaw_name, outlaw_gender)
 	var/mob/living/boss = spawn_hidden_mob(landmark, boss_type, effect_type = /obj/effect/quest_spawn/notorious, dust_corpse = dust_boss_corpse)
 	if(!boss)
 		return null
+	if(ishuman(boss))
+		var/mob/living/carbon/human/human_boss = boss
+		human_boss.set_npc_gender(outlaw_gender)
 	grant_darkvision(boss)
 	boss.npc_tactics = NPC_TACTICS_ELITE
 	boss.AddComponent(/datum/component/notorious_combatant, src, outlaw_name)
@@ -451,12 +456,12 @@
 	var/list/pool = faction.get_playable_boss_types()
 	return length(pool) ? pickweight(pool) : target_mob_type
 
-/datum/quest/kill/notorious_bounty/proc/pick_extra_boss_name(boss_type)
+/datum/quest/kill/notorious_bounty/proc/pick_extra_boss_name(boss_type, gender)
 	var/list/taken = list()
 	for(var/datum/component/notorious_combatant/combatant as anything in get_combatants())
 		taken += combatant.combatant_name
 	for(var/attempt in 1 to NOTORIOUS_BOUNTY_NAME_ROLLS)
-		. = faction.generate_boss_name(boss_type)
+		. = faction.generate_boss_name(boss_type, gender)
 		if(!(. in taken))
 			return
 
@@ -467,7 +472,8 @@
 	var/added = FALSE
 	while(length(boss_refs) < wanted)
 		var/boss_type = pick_extra_boss_type()
-		if(!spawn_boss(landmark, boss_type, pick_extra_boss_name(boss_type)))
+		var/extra_gender = faction.roll_boss_gender()
+		if(!spawn_boss(landmark, boss_type, pick_extra_boss_name(boss_type, extra_gender), extra_gender))
 			break
 		hunt_duration += NOTORIOUS_BOUNTY_HUNT_TIMER_PER_EXTRA_BOSS
 		added = TRUE
