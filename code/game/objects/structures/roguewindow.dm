@@ -272,7 +272,7 @@
 /obj/structure/roguewindow/openclose/attackby(obj/item/attacking_item, mob/user, list/modifiers)
 	if(istype(attacking_item, /obj/item/prybar) && !climbable && !user.cmode)
 		var/mob/living/L = user
-		var/obj/item/P = attacking_item
+		var/obj/item/prybar/P = attacking_item
 		var/lockprogress = 0
 		var/locktreshold = 250
 
@@ -319,10 +319,10 @@
 						if(new_track)
 							new_track.handle_creation(L)
 					src.force_open()
+					P.pried_window(pickskill)
 					break
 			else
 				playsound(loc, 'sound/items/prybad.ogg', 40, TRUE)
-				P.take_damage(1, BRUTE, "blunt")
 				to_chat(L, "<span class='warning'>Scrape...</span>")
 				if(L.mind)
 					add_sleep_experience(L, /datum/skill/misc/lockpicking, L.STAINT/4)
