@@ -19,6 +19,18 @@
 	if(!lieutenant && quest.blood_marques_npc)
 		parent.AddComponent(/datum/component/heretic_blood, quest.blood_marques_npc, quest.quest_giver_name)
 	hunter_mark_key = "notorious_hunter_[REF(src)]"
+	addtimer(CALLBACK(src, PROC_REF(bind_supplies)), CONTRACT_GEAR_MARK_DELAY)
+
+/datum/component/notorious_combatant/proc/bind_supplies()
+	var/static/list/supply_types = typecacheof(list(
+		/obj/item/reagent_containers,
+		/obj/item/natural/whetstone,
+		/obj/item/repair_kit,
+	))
+	var/mob/living/outlaw = parent
+	for(var/obj/item/supply in outlaw.GetAllContents(/obj/item))
+		if(is_type_in_typecache(supply, supply_types))
+			supply.AddComponent(/datum/component/notorious_supply, outlaw)
 
 /datum/component/notorious_combatant/Destroy()
 	stand_down()

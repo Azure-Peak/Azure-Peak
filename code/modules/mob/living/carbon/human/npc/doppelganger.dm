@@ -413,15 +413,26 @@
 
 	var/datum/component/storage/our_storage = copy.GetComponent(/datum/component/storage)
 	if(our_storage)
+		var/static/list/aesthetic_storages = typecacheof(list(
+			/datum/component/storage/concrete/roguetown/hat,
+			/datum/component/storage/concrete/roguetown/gloves,
+			/datum/component/storage/concrete/roguetown/neck,
+			/datum/component/storage/concrete/roguetown/armor,
+		))
+		var/aesthetic = is_type_in_typecache(our_storage, aesthetic_storages)
 		for(var/obj/item/prefilled in copy.held_contents())
 			our_storage.remove_from_storage(prefilled, null)
 			qdel(prefilled)
 		for(var/obj/item/stored in original.held_contents())
-			if(!isweapon(stored) && !istype(stored, /obj/item/gun))
+			if(!aesthetic && !isweapon(stored) && !istype(stored, /obj/item/gun))
 				continue
 			var/obj/item/stored_copy = copy_item(stored)
-			if(stored_copy && !(our_storage.can_be_inserted(stored_copy, TRUE, src) && our_storage.handle_item_insertion(stored_copy, TRUE, src)))
+			if(!stored_copy)
+				continue
+			if(!(our_storage.can_be_inserted(stored_copy, TRUE, src) && our_storage.handle_item_insertion(stored_copy, TRUE, src)))
 				qdel(stored_copy)
+				continue
+			stored_copy.item_flags |= (stored.item_flags & NOT_SHOW_IN_STORAGE)
 
 	if(istype(copy, /obj/item/quiver))
 		var/obj/item/quiver/their_quiver = original
