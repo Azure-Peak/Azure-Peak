@@ -44,6 +44,7 @@
 	var/beam_slowdown = 2
 	var/beam_lanes = 1
 	var/beam_side_damage = SPELL_DMG(75)
+	var/beam_side_vulnerable = 3 SECONDS
 	var/beam_aim_lock = 0
 	var/beam_visual = /obj/effect/temp_visual/void_beam
 	modes = list(
@@ -64,7 +65,7 @@
 	var/list/stats = ..()
 	stats += span_info("Riders: pushes back [push_dist], leaves the target Exposed for [expose_duration / 10]s (no lockdown).")
 	if(LAZYLEN(modes))
-		stats += span_info("Firing mode (Shift+G): Single (1 lane, 1.5s windup) / Master Spark (3 lanes, 2s windup, side lanes deal [beam_side_damage] and do not Expose).")
+		stats += span_info("Firing mode (Shift+G): Single (1 lane, 1.5s windup) / Master Spark (3 lanes, 2s windup, side lanes deal [beam_side_damage] and leave the target Vulnerable for [beam_side_vulnerable / 10]s instead of Exposed).")
 	return stats
 
 /datum/action/cooldown/spell/void_beam/cast(atom/cast_on)
@@ -116,7 +117,7 @@
 	var/quiet = length(centre) > 0
 	for(var/turf/flank as anything in beam_flanks(origin, beam_dir))
 		var/list/turf/side = build_beam_line(flank, beam_dir)
-		void_beam_detonate(side, H, flank, beam_dir, beam_side_damage, push_dist, 0, src, name, beam_visual, quiet)
+		void_beam_detonate(side, H, flank, beam_dir, beam_side_damage, push_dist, 0, src, name, beam_visual, quiet, beam_side_vulnerable)
 		if(length(side))
 			quiet = TRUE
 
@@ -189,7 +190,7 @@
 		H.remove_movespeed_modifier(VOID_BEAM_SLOWDOWN_ID)
 		H.stop_sound_channel(CHANNEL_CHARGED_SPELL)
 
-/proc/void_beam_detonate(list/turf/line, mob/living/carbon/human/caster, turf/origin, beam_dir, damage = 35, push_dist = 1, expose_dur = 6 SECONDS, datum/action/cooldown/spell/guard_source, spell_name = "Void Beam", beam_type = /obj/effect/temp_visual/void_beam, quiet = FALSE)
+/proc/void_beam_detonate(list/turf/line, mob/living/carbon/human/caster, turf/origin, beam_dir, damage = 35, push_dist = 1, expose_dur = 6 SECONDS, datum/action/cooldown/spell/guard_source, spell_name = "Void Beam", beam_type = /obj/effect/temp_visual/void_beam, quiet = FALSE, vulnerable_dur = 0)
 	if(caster)
 		caster.remove_movespeed_modifier(VOID_BEAM_SLOWDOWN_ID)
 	if(!length(line))
@@ -237,6 +238,8 @@
 				SEND_SIGNAL(L, COMSIG_ATOM_WAS_ATTACKED, caster, damage)
 			if(expose_dur)
 				L.apply_status_effect(/datum/status_effect/debuff/exposed, expose_dur)
+			if(vulnerable_dur)
+				L.apply_status_effect(/datum/status_effect/debuff/vulnerable, vulnerable_dur)
 			var/push_dir = get_dir(origin, L) || beam_dir
 			L.safe_throw_at(get_ranged_target_turf(L, push_dir, push_dist), push_dist, 1, caster, force = MOVE_FORCE_STRONG)
 			new /obj/effect/temp_visual/spell_impact(get_turf(L), GLOW_COLOR_ARCANE, SPELL_IMPACT_MEDIUM)
