@@ -152,137 +152,167 @@
 	* Convert random parts of a passed in message to stars
 	*
 	* * n - the string to convert
-	* * pr - probability any character gets changed
+	* * pr - probability any given character survives unstarred (spaces always survive)
 	*
 	* This proc is dangerously laggy, avoid it or die
 	*/
-/proc/stars(n, pr)
-	n = STRIP_HTML_SIMPLE(n, MAX_MESSAGE_LEN)
-	if (pr == null)
-		pr = 25
-	if (pr <= 0)
-		return null
-	else
-		if (pr >= 100)
-			return n
-	var/te = n
-	var/t = ""
-	n = length_char(n)
+/proc/stars(n, pr = 25)
+	var/phrase = html_decode(n)
+	if(!length(phrase) || pr >= 100)
+		return phrase
 
-	for(var/p = 1 to min(n,MAX_BROADCAST_LEN))
-		if ((copytext_char(te, p, p + 1) == " " || prob(pr)))
-			t = text("[][]", t, copytext_char(te, p, p + 1))
+	var/leng = length(phrase)
+	var/kept = 0
+	var/char = ""
+	. = ""
+	for(var/i = 1, i <= leng, i += length(char))
+		if(kept >= MAX_BROADCAST_LEN)
+			. += "..." //signals missing text
+			break
+		char = phrase[i]
+		. += (char == " " || prob(pr)) ? char : "*"
+		kept++
+
+	return sanitize(.)
+/**
+	* Mangles a phrase as though the speaker were drunk, stunned or otherwise not in control of their mouth
+	*
+	* * phrase - the message to mangle
+	* * text_modification_file - the file we pull text modifications from
+	* * common_prob - the chance that any given character in the message will be replaced with a common character
+	* * uncommon_prob - the chance that any given character in the message will be replaced with an uncommon character
+	* * replacement_prob - the chance that any given character will be entirely replaced with a new string / will have a string appended onto it
+	* * doubletext_prob - the chance that any given character will be doubled, or even tripled
+	*
+	* text_modification_file can also carry a `word_bans` table (whole word, any case -> replacement
+	* text), swapped in before the per-character mangling runs, so the replacement itself can still
+	* get mangled further
+	*/
+/proc/slur_phrase(phrase, text_modification_file, common_prob = 25, uncommon_prob = 10, replacement_prob = 5, doubletext_prob = 0)
+	// Regex for characters we won't apply any slurring to
+	var/static/regex/no_slur = regex(@{"[ "'()[\]{}.!?,:;_`~-]"})
+	// Compiled per-word, keyed by the word itself so repeat callers (ie every cultslur) don't recompile
+	var/static/list/word_ban_regex_cache = list()
+
+	phrase = html_decode(phrase)
+	if(!length(phrase))
+		return phrase
+
+	var/list/speech_changes = strings(text_modification_file, "replacements")
+	var/list/common_replacements = speech_changes["characters"]["common"]
+	var/list/uncommon_replacements = speech_changes["characters"]["uncommon"]
+	var/list/string_replacements = speech_changes["string_replacements"]
+	var/list/string_additions = speech_changes["string_additions"]
+	var/list/word_bans = speech_changes["word_bans"]
+	var/replacements_len = length(string_replacements)
+	var/additions_len = length(string_additions)
+
+	for(var/word in word_bans)
+		var/regex/word_regex = word_ban_regex_cache[word]
+		if(!word_regex)
+			word_regex = regex("\\b[REGEX_QUOTE(word)]\\b", "ig")
+			word_ban_regex_cache[word] = word_regex
+		phrase = word_regex.Replace(phrase, word_bans[word])
+
+	// If the last character we processed was a replacement, don't do another replacement right after it
+	var/replacement_dupe_check = FALSE
+	var/position_in_word = 0
+	var/leng = length(phrase)
+	var/original_char = ""
+	. = ""
+	for(var/i = 1, i <= leng, i += length(original_char))
+		original_char = phrase[i]
+		var/modified_char = original_char
+		var/lower_char = LOWER_TEXT(original_char)
+		position_in_word = (original_char == " ") ? 0 : (position_in_word + 1)
+		var/allow_slurring = (position_in_word > 1) && !no_slur.Find(original_char)
+
+		if(prob(common_prob) && (lower_char in common_replacements))
+			var/to_replace = common_replacements[lower_char]
+			modified_char = islist(to_replace) ? pick(to_replace) : to_replace
+			replacement_dupe_check = FALSE
+
+		else if(prob(uncommon_prob) && (original_char in uncommon_replacements))
+			var/to_replace = uncommon_replacements[original_char]
+			modified_char = islist(to_replace) ? pick(to_replace) : to_replace
+			replacement_dupe_check = FALSE
+
+		else if(allow_slurring) // Don't do replacements on the first character, or punctuation
+			if(!replacement_dupe_check && prob(replacement_prob) && (replacements_len || additions_len))
+				if(replacements_len && additions_len)
+					// Calculate the probability of grabbing a replacement vs an addition
+					if(prob(replacements_len / (replacements_len + additions_len) * 100))
+						modified_char = pick(string_replacements)
+					else
+						modified_char += pick(string_additions)
+				else if(replacements_len)
+					modified_char = pick(string_replacements)
+				else
+					modified_char += pick(string_additions)
+				replacement_dupe_check = TRUE
+
+			else if(prob(doubletext_prob))
+				modified_char += "[modified_char][prob(50) ? "" : modified_char]"
+				replacement_dupe_check = FALSE
+
 		else
-			t = text("[]*", t)
-	if(n > MAX_BROADCAST_LEN)
-		t += "..." //signals missing text
-	return t
+			// If we don't allow replacements we don't want the next character to be a replacement either
+			// This makes some more coherent speech by disallowing structures like "Y'''e"
+			replacement_dupe_check = TRUE
+
+		. += modified_char
+
+	return sanitize(.)
+
 /**
 	* Makes you speak like you're drunk
 	*/
 /proc/slur(n)
-	var/phrase = STRIP_HTML_SIMPLE(n, MAX_MESSAGE_LEN)
-	var/leng = length_char(phrase)
-	var/counter=length_char(phrase)
-	var/newphrase=""
-	var/newletter=""
-	while(counter>=1)
-		newletter=copytext_char(phrase,(leng-counter)+1,(leng-counter)+2)
-		if(rand(1,3)==3)
-			if(LOWER_TEXT(newletter)=="o")
-				newletter="u"
-			if(LOWER_TEXT(newletter)=="s")
-				newletter="ch"
-			if(LOWER_TEXT(newletter)=="a")
-				newletter="ah"
-			if(LOWER_TEXT(newletter)=="u")
-				newletter="oo"
-			if(LOWER_TEXT(newletter)=="c")
-				newletter="k"
-		if(rand(1,20)==20)
-			if(newletter==" ")
-				newletter="...huuuhhh..."
-			if(newletter==".")
-				newletter=" *BURP*."
-		switch(rand(1,20))
-			if(1)
-				newletter+="'"
-			if(10)
-				newletter+="[newletter]"
-			if(20)
-				newletter+="[newletter][newletter]"
-			else
-				;;
-		newphrase+="[newletter]";counter-=1
-	return newphrase
+	return slur_phrase(n, "slurring_drunk_text.json", common_prob = 33, uncommon_prob = 5, replacement_prob = 5, doubletext_prob = 10)
 
 /// Makes you talk like you got cult stunned, which is slurring but with some dark messages
 // Except up, its Psyphied so this is what you get from being sundered instead, thank you whoever left this, I will cook.
-/proc/cultslur(n) // Inflicted on victims of a stun talisman
-	var/phrase = STRIP_HTML_SIMPLE(n,MAX_MESSAGE_LEN)
-	var/leng = length_char(phrase)
-	var/counter=length_char(phrase)
-	var/newphrase=""
-	var/newletter=""
-	while(counter>=1)
-		newletter=copytext_char(phrase,(leng-counter)+1,(leng-counter)+2)
-		if(prob(50))
-			if(LOWER_TEXT(newletter)=="o")
-				newletter="u"
-			if(LOWER_TEXT(newletter)=="t")
-				newletter="ch"
-			if(LOWER_TEXT(newletter)=="a")
-				newletter="ah"
-			if(LOWER_TEXT(newletter)=="u")
-				newletter="oo"
-			if(LOWER_TEXT(newletter)=="c")
-				newletter="lr"
-			if(LOWER_TEXT(newletter)=="e")
-				newletter="do"
-			if(LOWER_TEXT(newletter)=="zizo") //YOU WISH
-				newletter="psy"
-			if(LOWER_TEXT(newletter)=="s")
-				newletter="zr"
+/proc/cultslur(n)
+	return slur_phrase(n, "slurring_cult_text.json", common_prob = 50, uncommon_prob = 0, replacement_prob = 33, doubletext_prob = 0)
 
-		switch(rand(1,15))
-			if(1)
-				newletter="'"
-			if(2)
-				newletter+="agn"
-			if(3)
-				newletter="fth"
-			if(4)
-				newletter="zghl"
-			if(5)
-				newletter="psyzl"
-			else
-				;;
-		newphrase+="[newletter]";counter-=1
-	return newphrase
+/**
+	* Adds stuttering to the message passed in
+	*
+	* * n - the message to stutter
+	* * stutter_prob - the probability of adding a stutter to any word
+	* * four_char_chance - the chance of a four character stutter
+	* * three_char_chance - the chance of a three character stutter
+	* * two_char_chance - the chance of a two character stutter
+	*/
+/proc/stutter(n, stutter_prob = 75, four_char_chance = 10, three_char_chance = 20, two_char_chance = 90)
+	// Regex to apply generically to stuttered words
+	// * 1st capture group is any leading invalid characters (can be empty)
+	// * 2nd capture group is either a digraph (th, qu, ch) or a consonant
+	// * 3rd capture group is the rest of the word (can be empty)
+	var/static/regex/stutter_regex = regex(@{"^([\s"'()[\]{}.!?,:;_`~-]*\b)([^aeoiuh\d]h|qu|[^\d])(.*)"}, "i")
 
-///Adds stuttering to the message passed in
-/proc/stutter(n)
-	var/te = STRIP_HTML_SIMPLE(n,MAX_MESSAGE_LEN)
-	var/t = ""//placed before the message. Not really sure what it's for.
-	n = length_char(n)//length_char of the entire word
-	var/p = null
-	p = 1//1 is the start of any word
-	while(p <= n)//while P, which starts at 1 is less or equal to N which is the length_char.
-		var/n_letter = copytext_char(te, p, p + 1)//copies text from a certain distance. In this case, only one letter at a time.
-		if (prob(80) && (ckey(n_letter) in list("b","c","d","f","g","h","j","k","l","m","n","p","q","r","s","t","v","w","x","y","z")))
-			if (prob(10))
-				n_letter = text("[n_letter]-[n_letter]-[n_letter]-[n_letter]")//replaces the current letter with this instead.
-			else
-				if (prob(20))
-					n_letter = text("[n_letter]-[n_letter]-[n_letter]")
-				else
-					if (prob(5))
-						n_letter = null
-					else
-						n_letter = text("[n_letter]-[n_letter]")
-		t = text("[t][n_letter]")//since the above is ran through for each letter, the text just adds up back to the original word.
-		p++//for each letter p is increased to find where the next letter will be.
-	return copytext_char(t,1,MAX_MESSAGE_LEN)
+	var/phrase = html_decode(n)
+	if(!length(phrase))
+		return phrase
+
+	var/list/new_words = list()
+	for(var/word in splittext(phrase, " "))
+		if(prob(stutter_prob) && stutter_regex.Find(word))
+			new_words += "[stutter_regex.group[1]][stutter_char(stutter_regex.group[2], four_char_chance, three_char_chance, two_char_chance)][stutter_regex.group[3]]"
+		else
+			new_words += word
+
+	return sanitize(jointext(new_words, " "))
+
+/proc/stutter_char(some_char, four_char_chance = 10, three_char_chance = 20, two_char_chance = 90)
+	if(prob(four_char_chance))
+		return "[some_char]-[some_char]-[some_char]-[some_char]"
+	if(prob(three_char_chance))
+		return "[some_char]-[some_char]-[some_char]"
+	if(prob(two_char_chance))
+		return "[some_char]-[some_char]"
+
+	return some_char
 
 ///Convert a message to derpy speak
 /proc/derpspeech(message, stuttering)
@@ -297,7 +327,7 @@
 	message = replacetext_char(message, "reason", "raisin")
 	if(prob(50))
 		message = uppertext(message)
-		message += "[stutter(pick("!", "!!", "!!!"))]"
+		message += "[stutter_char(pick("!", "!!", "!!!"))]"
 	if(!stuttering && prob(15))
 		message = stutter(message)
 	return message
