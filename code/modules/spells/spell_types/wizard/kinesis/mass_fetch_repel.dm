@@ -23,8 +23,6 @@
 	charge_slowdown = CHARGING_SLOWDOWN_MEDIUM
 	charge_sound = 'sound/magic/charging.ogg'
 	cooldown_time = 20 SECONDS
-	shared_cooldown = "kinesis_displace"
-	lockout_time = 2 SECONDS
 
 	associated_skill = /datum/skill/magic/arcane
 	spell_tier = 2
@@ -46,7 +44,7 @@
 
 /datum/action/cooldown/spell/mass_displace/fetch
 	name = "Mass Fetch"
-	desc = "Applies force around a 3x3 area, fetching them 3 tiles toward your direction when it was cast, and applying a brief slowdown for 3 seconds on anyone struck. Shares a brief cooldown with Mass Repel."
+	desc = "Applies force around a 3x3 area, fetching them 3 tiles toward your direction when it was cast, and applying a brief slowdown for 3 seconds on anyone struck."
 	button_icon_state = "mass_fetch"
 	sound = 'sound/magic/magnet.ogg'
 	chant_root = "Recolligere"
@@ -54,7 +52,7 @@
 
 /datum/action/cooldown/spell/mass_displace/repel
 	name = "Mass Repel"
-	desc = "Applies force around a 3x3 area, repelling them 3 tiles away from your direction when it was cast, and applying a brief slowdown for 3 seconds on anyone struck. Shares a brief cooldown with Mass Fetch."
+	desc = "Applies force around a 3x3 area, repelling them 3 tiles away from your direction when it was cast, and applying a brief slowdown for 3 seconds on anyone struck."
 	button_icon_state = "mass_repel"
 	sound = 'sound/magic/unmagnet.ogg'
 	chant_root = "Exmoveo"
@@ -75,11 +73,6 @@
 
 /datum/action/cooldown/spell/mass_displace/get_impact_turfs(atom/center)
 	return kinetic_area_turfs(get_turf(center), impact_radius)
-
-/datum/action/cooldown/spell/mass_displace/retrigger()
-	if(QDELETED(src) || QDELETED(owner) || owner.click_intercept == src)
-		return ..()
-	UnregisterSignal(owner, COMSIG_MOB_SPELL_ACTIVATED)
 
 /datum/action/cooldown/spell/mass_displace/cast(atom/cast_on)
 	. = ..()
