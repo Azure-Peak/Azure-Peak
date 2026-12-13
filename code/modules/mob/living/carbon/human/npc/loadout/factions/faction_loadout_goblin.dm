@@ -177,8 +177,8 @@
 
 /datum/npc_statpack/goblin/chief
 	strength = 16
-	speed = 12
-	constitution = 20
+	speed = 10
+	constitution = 16
 	willpower = 12
 	perception = 6
 	intelligence = 8
