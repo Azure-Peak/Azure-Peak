@@ -1437,6 +1437,11 @@
 	path = /obj/item/clothing/mask/rogue/lunarmuzzle
 	ckeywhitelist = list("clemtheduck", "persephoneq")
 
+/datum/loadout_item/donator/cmuzzle
+	name = "Donator Item - Basic Muzzle"
+	path = /obj/item/clothing/mask/rogue/cmuzzle
+	ckeywhitelist = list("clemtheduck", "ryan180602")
+
 /datum/loadout_item/donator/bloakplate
 	name = "Donator Kit - Woad Blessed Cuirass"
 	path = /obj/item/enchantingkit/bloakplate
@@ -1450,7 +1455,7 @@
 /datum/loadout_item/donator/easternpipe
 	name = "Donator Item - Ornate Eastern Pipe"
 	path = /obj/item/clothing/mask/cigarette/pipe/donator_eastern
-	ckeywhitelist = list("eldritchlullaby", "ryan180602", "thestripes")
+	ckeywhitelist = list("eldritchlullaby", "ryan180602", "thestripes", "clemtheduck", "ceehaw")
 
 /datum/loadout_item/donator/forgefiendrobe
 	name = "Donator Item - Forgefiend Robes"
@@ -1495,3 +1500,18 @@
 	name = "Donator Kit, Swept-hilt Longsword"
 	path = /obj/item/enchantingkit/weapon/litepurple_longsword
 	ckeywhitelist = list("purplepineapple")
+
+/datum/loadout_item/donator/teoti_gloves
+	name = "Donator Item - Stately Gloves"
+	path = /obj/item/clothing/gloves/roguetown/rosa/ten
+	ckeywhitelist = list("teoti")
+
+/datum/loadout_item/donator/teoti_shoes
+	name = "Donator Item - Stately Shoes"
+	path = /obj/item/clothing/shoes/roguetown/rosa/ten
+	ckeywhitelist = list("teoti")
+
+/datum/loadout_item/donator/teoti_coat
+	name = "Donator Item - Stately Coat"
+	path = /obj/item/clothing/suit/roguetown/shirt/tunic/rosacoat/four
+	ckeywhitelist = list("teoti")

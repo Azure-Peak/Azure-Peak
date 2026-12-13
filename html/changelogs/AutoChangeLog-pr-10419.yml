@@ -1,0 +1,4 @@
+author: "Dunn"
+delete-after: True
+changes:
+  - bugfix: "Gronnic amulets for Matthios and Graggar properly reflect the heretical text they're meant to have."
