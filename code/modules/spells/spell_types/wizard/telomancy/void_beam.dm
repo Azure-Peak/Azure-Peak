@@ -17,7 +17,7 @@
 	primary_resource_type = SPELL_COST_STAMINA
 	primary_resource_cost = SPELLCOST_MAJOR_AOE
 
-	invocations = list("Scintilla Magistra!")
+	invocations = list("Lancea Vacui!")
 	invocation_type = INVOCATION_SHOUT
 
 	charge_required = TRUE
@@ -48,8 +48,8 @@
 	var/beam_aim_lock = 0
 	var/beam_visual = /obj/effect/temp_visual/void_beam
 	modes = list(
-		list("name" = "Single", "tag" = "BEAM", "lanes" = 1, "windup" = 1.5 SECONDS, "lock" = 0, "cost" = SPELLCOST_MAJOR_AOE, "cooldown" = 20 SECONDS),
-		list("name" = "Master Spark", "tag" = "SPARK", "lanes" = 3, "windup" = 2 SECONDS, "lock" = 0.5 SECONDS, "cost" = SPELLCOST_SUPER_PROJECTILE, "cooldown" = 30 SECONDS),
+		list("name" = "Single", "tag" = "BEAM", "lanes" = 1, "windup" = 1.5 SECONDS, "lock" = 0, "cost" = SPELLCOST_MAJOR_AOE, "cooldown" = 20 SECONDS, "invocation" = "Lancea Vacui!"),
+		list("name" = "Master Spark", "tag" = "SPARK", "lanes" = 3, "windup" = 2 SECONDS, "lock" = 0.5 SECONDS, "cost" = SPELLCOST_SUPER_PROJECTILE, "cooldown" = 30 SECONDS, "invocation" = "Scintilla Magistra!"),
 	)
 
 /datum/action/cooldown/spell/void_beam/apply_mode()
