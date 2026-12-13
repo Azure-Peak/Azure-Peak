@@ -2145,6 +2145,8 @@
 	charge_time = (mode["charge"] || charge_time)
 	charge_slowdown = (mode["slowdown"] || charge_slowdown)
 	sound = (mode["sound"] || sound)
+	if(!isnull(mode["radius"]))
+		impact_radius = mode["radius"]
 	build_all_button_icons()
 	update_mode_maptext()
 	return

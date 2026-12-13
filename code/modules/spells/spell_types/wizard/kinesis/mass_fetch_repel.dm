@@ -38,13 +38,18 @@
 	var/displace_dist = 3
 	var/slow_time = 3 SECONDS
 	var/pulls_to_caster = FALSE
+	var/chant_root
+	modes = list(
+		list("name" = "Mass", "tag" = "MSS", "maptext_x" = 5, "radius" = 1, "cooldown" = 20 SECONDS, "chant" = "Multos"),
+		list("name" = "Single", "tag" = "SNG", "maptext_x" = 5, "radius" = 0, "cooldown" = 15 SECONDS, "chant" = "Unum"),
+	)
 
 /datum/action/cooldown/spell/mass_displace/fetch
 	name = "Mass Fetch"
 	desc = "Applies force around a 3x3 area, fetching them 3 tiles toward your direction when it was cast, and applying a brief slowdown for 3 seconds on anyone struck. Shares a brief cooldown with Mass Repel."
 	button_icon_state = "mass_fetch"
 	sound = 'sound/magic/magnet.ogg'
-	invocations = list("Recolligere!")
+	chant_root = "Recolligere"
 	pulls_to_caster = TRUE
 
 /datum/action/cooldown/spell/mass_displace/repel
@@ -52,7 +57,7 @@
 	desc = "Applies force around a 3x3 area, repelling them 3 tiles away from your direction when it was cast, and applying a brief slowdown for 3 seconds on anyone struck. Shares a brief cooldown with Mass Fetch."
 	button_icon_state = "mass_repel"
 	sound = 'sound/magic/unmagnet.ogg'
-	invocations = list("Exmoveo!")
+	chant_root = "Exmoveo"
 
 /datum/action/cooldown/spell/mass_displace/get_spell_statistics(mob/living/user)
 	var/list/stats = ..()
@@ -60,7 +65,13 @@
 	stats += span_info("Displacement: [displace_dist] tiles")
 	stats += span_info("Slowdown: [DisplayTimeText(slow_time)]")
 	stats += span_info("Adaptation: a displaced target cannot be displaced or slowed by Mass Fetch or Mass Repel again for [DisplayTimeText(KINETIC_ADAPTATION_COOLDOWN)]. Damage still applies.")
+	stats += kinetic_mode_summary(modes, chant_root)
 	return stats
+
+/datum/action/cooldown/spell/mass_displace/apply_mode()
+	. = ..()
+	if(LAZYLEN(modes))
+		invocations = kinetic_mode_chant(chant_root, modes[current_mode])
 
 /datum/action/cooldown/spell/mass_displace/get_impact_turfs(atom/center)
 	return kinetic_area_turfs(get_turf(center), impact_radius)

@@ -17,7 +17,6 @@
 	primary_resource_type = SPELL_COST_STAMINA
 	primary_resource_cost = SPELLCOST_MAJOR_PROJECTILE
 
-	invocations = list("Conterere!")
 	invocation_type = INVOCATION_SHOUT
 
 	charge_required = TRUE
@@ -39,11 +38,22 @@
 	var/telegraph_delay = 1.5 SECONDS
 	var/breach_damage = SPELL_DMG(80)
 	var/vulnerable_time = 2 SECONDS
+	var/chant_root = "Conterere"
+	modes = list(
+		list("name" = "Mass", "tag" = "MSS", "maptext_x" = 5, "radius" = 1, "cooldown" = 8 SECONDS, "chant" = "Multos"),
+		list("name" = "Single", "tag" = "SNG", "maptext_x" = 5, "radius" = 0, "cooldown" = 6 SECONDS, "chant" = "Unum"),
+	)
+
+/datum/action/cooldown/spell/breach/apply_mode()
+	. = ..()
+	if(LAZYLEN(modes))
+		invocations = kinetic_mode_chant(chant_root, modes[current_mode])
 
 /datum/action/cooldown/spell/breach/get_spell_statistics(mob/living/user)
 	var/list/stats = ..()
 	stats += span_info("Telegraph: [DisplayTimeText(telegraph_delay)]")
 	stats += span_info("Vulnerable: [DisplayTimeText(vulnerable_time)]")
+	stats += kinetic_mode_summary(modes, chant_root)
 	return stats
 
 /datum/action/cooldown/spell/breach/get_impact_turfs(atom/center)
