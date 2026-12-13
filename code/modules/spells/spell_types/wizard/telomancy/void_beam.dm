@@ -4,7 +4,7 @@
 	button_icon = 'icons/mob/actions/mage_telomancy.dmi'
 	name = "Void Beam"
 	expose_caster_on_deflect = FALSE
-	desc = "Fire a lance of raw arcyne force that exposes your foe. It is well telegraphed and does a decent amount of damage."
+	desc = "Fire a lance of raw arcyne force that exposes your foe and push them back. It is well telegraphed and does a decent amount of damage. In SPARK mode, hitting them with the center is stronger."
 	button_icon_state = "void_beam"
 	sound = 'sound/magic/soulshot.ogg'
 	spell_color = GLOW_COLOR_ARCANE
@@ -45,11 +45,11 @@
 	var/beam_lanes = 1
 	var/beam_side_damage = SPELL_DMG(75)
 	var/beam_side_vulnerable = 3 SECONDS
-	var/beam_aim_lock = 0
+	var/beam_aim_time = 1 SECONDS
 	var/beam_visual = /obj/effect/temp_visual/void_beam
 	modes = list(
-		list("name" = "Single", "tag" = "BEAM", "lanes" = 1, "windup" = 1.5 SECONDS, "lock" = 0, "cost" = SPELLCOST_MAJOR_AOE, "cooldown" = 20 SECONDS, "invocation" = "Lancea Vacui!"),
-		list("name" = "Master Spark", "tag" = "SPARK", "lanes" = 3, "windup" = 2 SECONDS, "lock" = 0.5 SECONDS, "cost" = SPELLCOST_SUPER_PROJECTILE, "cooldown" = 30 SECONDS, "invocation" = "Scintilla Magistra!"),
+		list("name" = "Single", "tag" = "BEAM", "lanes" = 1, "windup" = 1.5 SECONDS, "cost" = SPELLCOST_MAJOR_AOE, "cooldown" = 20 SECONDS, "invocation" = "Lancea Vacui!"),
+		list("name" = "Master Spark", "tag" = "SPARK", "lanes" = 3, "windup" = 2 SECONDS, "cost" = SPELLCOST_SUPER_PROJECTILE, "cooldown" = 30 SECONDS, "invocation" = "Scintilla Magistra!"),
 	)
 
 /datum/action/cooldown/spell/void_beam/apply_mode()
@@ -59,13 +59,11 @@
 	var/list/mode = modes[current_mode]
 	beam_lanes = mode["lanes"] || 1
 	beam_delay = mode["windup"] || initial(beam_delay)
-	beam_aim_lock = mode["lock"] || 0
 
 /datum/action/cooldown/spell/void_beam/get_spell_statistics(mob/living/user)
 	var/list/stats = ..()
-	stats += span_info("Riders: pushes back [push_dist], leaves the target Exposed for [expose_duration / 10]s (no lockdown).")
 	if(LAZYLEN(modes))
-		stats += span_info("Firing mode (Shift+G): Single (1 lane, 1.5s windup) / Master Spark (3 lanes, 2s windup, side lanes deal [beam_side_damage] and leave the target Vulnerable for [beam_side_vulnerable / 10]s instead of Exposed).")
+		stats += span_info("Firing mode (Shift+G): Single (1 lane, 1.5s windup) / Master Spark (3 lanes, 2s windup, side lanes deal [beam_side_damage] and leave the target Vulnerable instead of Exposed).")
 	return stats
 
 /datum/action/cooldown/spell/void_beam/cast(atom/cast_on)
@@ -82,21 +80,33 @@
 /datum/action/cooldown/spell/void_beam/proc/windup_and_fire(mob/living/carbon/human/H, atom/target)
 	var/windup = beam_delay
 	var/lanes = beam_lanes
-	var/lock_at = windup - beam_aim_lock
+	var/aim_time = min(beam_aim_time, windup)
+	var/tracks_target = npc_controlled()
 	H.changeNext_move(windup)
 	H.apply_status_effect(/datum/status_effect/swingdelay/penalty, windup + 2)
 	var/list/warnings = list()
+	var/beam_dir = cardinal_toward(get_turf(H), get_turf(target)) || nearest_cardinal(H.dir)
+	if(H.dir != beam_dir)
+		H.setDir(beam_dir)
 	var/last_dir = null
 	var/turf/last_origin = null
+	var/locked = FALSE
 	var/elapsed = 0
 	while(elapsed < windup)
 		if(QDELETED(H) || H.stat != CONSCIOUS)
-			finish_windup(H, warnings)
+			finish_windup(H, warnings, locked)
 			return
 		var/turf/origin = get_turf(H)
-		var/beam_dir = last_dir
-		if(isnull(beam_dir) || elapsed < lock_at)
-			beam_dir = cardinal_toward(origin, get_turf(target)) || nearest_cardinal(H.dir)
+		if(!locked)
+			if(tracks_target)
+				beam_dir = cardinal_toward(origin, get_turf(target)) || beam_dir
+				if(H.dir != beam_dir)
+					H.setDir(beam_dir)
+			else
+				beam_dir = nearest_cardinal(H.dir)
+			locked = (elapsed >= aim_time)
+		if(locked)
+			hold_aim(H, beam_dir)
 		if(beam_dir != last_dir || origin != last_origin)
 			last_dir = beam_dir
 			last_origin = origin
@@ -104,10 +114,17 @@
 		sleep(2)
 		elapsed += 2
 
-	finish_windup(H, warnings)
-	if(QDELETED(H) || isnull(last_dir))
+	finish_windup(H, warnings, locked)
+	if(QDELETED(H))
 		return
-	fire_beams(H, get_turf(H), last_dir, lanes)
+	fire_beams(H, get_turf(H), beam_dir, lanes)
+
+/datum/action/cooldown/spell/void_beam/proc/hold_aim(mob/living/carbon/human/H, beam_dir)
+	H.facing_locked = TRUE
+	H.tempfixeye = TRUE
+	H.nodirchange = TRUE
+	if(H.dir != beam_dir)
+		H.setDir(beam_dir)
 
 /datum/action/cooldown/spell/void_beam/proc/fire_beams(mob/living/carbon/human/H, turf/origin, beam_dir, lanes)
 	var/list/turf/centre = build_beam_line(origin, beam_dir)
@@ -182,13 +199,18 @@
 	for(var/turf/T in line)
 		warnings += new /obj/effect/temp_visual/telegraph/telomancy(T)
 
-/datum/action/cooldown/spell/void_beam/proc/finish_windup(mob/living/carbon/human/H, list/warnings)
+/datum/action/cooldown/spell/void_beam/proc/finish_windup(mob/living/carbon/human/H, list/warnings, locked = FALSE)
 	for(var/obj/effect/old in warnings)
 		qdel(old)
 	warnings.Cut()
 	if(H && !QDELETED(H))
 		H.remove_movespeed_modifier(VOID_BEAM_SLOWDOWN_ID)
 		H.stop_sound_channel(CHANNEL_CHARGED_SPELL)
+		if(locked)
+			H.facing_locked = FALSE
+			H.tempfixeye = FALSE
+			if(!H.fixedeye)
+				H.nodirchange = FALSE
 
 /proc/void_beam_detonate(list/turf/line, mob/living/carbon/human/caster, turf/origin, beam_dir, damage = 35, push_dist = 1, expose_dur = 6 SECONDS, datum/action/cooldown/spell/guard_source, spell_name = "Void Beam", beam_type = /obj/effect/temp_visual/void_beam, quiet = FALSE, vulnerable_dur = 0)
 	if(caster)
