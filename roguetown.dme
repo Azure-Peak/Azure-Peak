@@ -2757,6 +2757,7 @@
 #include "code\modules\mob\living\carbon\human\npc\mini_boss\drow_scourge.dm"
 #include "code\modules\mob\living\carbon\human\npc\mini_boss\large_goblin.dm"
 #include "code\modules\mob\living\carbon\human\npc\mini_boss\outlaw_duelist.dm"
+#include "code\modules\mob\living\carbon\human\npc\mini_boss\outlaw_pugilist.dm"
 #include "code\modules\mob\living\carbon\human\npc\mini_boss\outlaw_ranger.dm"
 #include "code\modules\mob\living\carbon\human\npc\mini_boss\outlaw_tank.dm"
 #include "code\modules\mob\living\carbon\human\npc\orc\orc.dm"
