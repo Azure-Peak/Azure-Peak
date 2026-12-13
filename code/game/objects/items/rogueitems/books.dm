@@ -372,7 +372,7 @@
 	AddComponent(/datum/component/cursed_item, TRAIT_CABAL, "TOME") //intended, sure-cut sign you worship Zizo. (Also to avoid unintended bug of bishop blessing people w/it.)
 
 /obj/item/book/rogue/bibble/zizo/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_RELIC) //black market good, very few and far between.
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_RELIC)) //black market good, very few and far between.
 
 /datum/status_effect/buff/blessed
 	id = "blessed"
@@ -785,7 +785,7 @@
 			<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><style type=\"text/css\">
 					body { background-image:url('book.png');background-repeat: repeat; }</style></head><body scroll=yes>"}
 		for(var/I in page_texts)
-			dat += "<p>[I]</p>"
+			dat += "<p>[user.read_langs(I)]</p>"
 		dat += "<br>"
 		dat += "<a href='?src=[REF(src)];close=1' style='position:absolute;right:50px'>Close</a>"
 		dat += "</body></html>"

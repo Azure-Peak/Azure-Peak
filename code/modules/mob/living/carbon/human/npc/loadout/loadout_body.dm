@@ -1,13 +1,3 @@
-GLOBAL_LIST_EMPTY(npc_aggro_lines)
-
-/proc/get_npc_aggro_lines(file)
-	if(!file)
-		return null
-	. = GLOB.npc_aggro_lines[file]
-	if(!.)
-		. = world.file2list(file)
-		GLOB.npc_aggro_lines[file] = .
-
 /datum/npc_body
 	parent_type = /datum/npc_part
 	abstract_type = /datum/npc_body
@@ -22,9 +12,7 @@ GLOBAL_LIST_EMPTY(npc_aggro_lines)
 	var/male_name_file
 	var/female_name_file
 	var/aggro_system = TRUE
-	var/aggro_lines_file
-	var/death_line_chance = 0
-	var/list/death_lines
+	var/voice
 	var/list/voicepacks
 	var/voicepack_chance = 0
 	var/list/traits = list(
@@ -55,11 +43,8 @@ GLOBAL_LIST_EMPTY(npc_aggro_lines)
 		return
 	if(aggro_system)
 		H.AddComponent(/datum/component/ai_aggro_system)
-	var/list/lines = get_npc_aggro_lines(aggro_lines_file)
-	if(lines)
-		SEND_SIGNAL(H, COMSIG_MOB_MODIFY_AGGRO_LINES, lines, TRUE)
-	if(death_line_chance > 0)
-		H.AddComponent(/datum/component/npc_death_line, death_lines, death_line_chance)
+	if(voice)
+		H.AddComponent(/datum/component/npc_barks, voice)
 	for(var/trait in traits)
 		var/trait_source = traits[trait] || INNATE_TRAIT
 		ADD_TRAIT(H, trait, trait_source)
@@ -105,6 +90,4 @@ GLOBAL_LIST_EMPTY(npc_aggro_lines)
 /datum/npc_body/proc/finish(mob/living/carbon/human/H)
 	if(!H)
 		return
-	H.update_hair()
-	H.update_body()
 	H.regenerate_icons()

@@ -102,6 +102,7 @@
 /datum/controller/subsystem/economy/proc/pay_estates()
 	var/gift_today = (ECONOMY_DAY % ESTATE_GIFT_INTERVAL) == 0
 	var/ship_today = (ECONOMY_DAY % ESTATE_FOREIGN_INTERVAL) == 0
+	var/list/recipients = list()
 	for(var/mob/living/H as anything in estates.Copy())
 		if(QDELETED(H))
 			estates -= H
@@ -116,6 +117,7 @@
 				E.undelivered_gifts++
 			if(ship_today)
 				deliver_estate(H, E, E.undelivered_days, E.undelivered_gifts)
+				recipients += H
 			continue
 		var/datum/economic_region/region = E.get_region()
 		if(!region)
@@ -128,8 +130,11 @@
 			send_ooc_note("<b>MEISTER:</b> The route to your estate is blockaded, the parcel is lost and income will be held until it is cleared.", name = H.real_name)
 			continue
 		deliver_estate(H, E, 1 + E.undelivered_days, gift_today ? 1 : 0, 1)
+		recipients += H
+	INVOKE_ASYNC(src, PROC_REF(ship_estate_parcels), recipients)
 
 /datum/controller/subsystem/economy/proc/release_estate_backlogs()
+	var/list/recipients = list()
 	for(var/mob/living/H as anything in estates)
 		var/datum/noble_estate/E = estates[H]
 		if(!E.undelivered_days || QDELETED(H) || HAS_TRAIT(H, TRAIT_OUTLAW))
@@ -138,6 +143,8 @@
 		if(!region || region.is_region_blockaded)
 			continue
 		deliver_estate(H, E, E.undelivered_days, 0, 0)
+		recipients += H
+	INVOKE_ASYNC(src, PROC_REF(ship_estate_parcels), recipients)
 
 /datum/controller/subsystem/economy/proc/estate_parcel(list/estate_goods)
 	var/list/goods = list()
@@ -158,21 +165,32 @@
 /datum/controller/subsystem/economy/proc/deliver_estate(mob/living/H, datum/noble_estate/E, days, gifts, parcel_days = days)
 	E.undelivered_days = 0
 	E.undelivered_gifts = 0
-	var/datum/economic_region/region = E.get_region()
-	var/datum/estate_realm/realm = E.get_realm()
 	SStreasury.grant_estate_income(H, E.daily_income() * days)
 	var/parcel_count = E.parcels_per_day() * parcel_days
-	var/parcels = round(parcel_count) + prob((parcel_count - round(parcel_count)) * 100) + E.unsent_parcels
-	gifts += E.unsent_gifts
-	var/obj/item/roguemachine/mastermail/hermes = SSroguemachine.hermailermaster
-	if(QDELETED(hermes))
-		E.unsent_parcels = parcels
-		E.unsent_gifts = gifts
-		if(parcels || gifts)
-			send_ooc_note("<b>MEISTER:</b> HERMES is down. Your estates' tribute will not arrive until it is restored.", name = H.real_name)
+	E.unsent_parcels += round(parcel_count) + prob((parcel_count - round(parcel_count)) * 100)
+	E.unsent_gifts += gifts
+
+/datum/controller/subsystem/economy/proc/ship_estate_parcels(list/recipients)
+	for(var/mob/living/H as anything in recipients)
+		CHECK_TICK
+		if(QDELETED(H))
+			continue
+		var/datum/noble_estate/E = estates[H]
+		if(E)
+			ship_estate_parcel(H, E)
+
+/datum/controller/subsystem/economy/proc/ship_estate_parcel(mob/living/H, datum/noble_estate/E)
+	var/parcels = E.unsent_parcels
+	var/gifts = E.unsent_gifts
+	if(!parcels && !gifts)
+		return
+	if(QDELETED(SSroguemachine.hermailermaster))
+		send_ooc_note("<b>MEISTER:</b> HERMES is down. Your estates' tribute will not arrive until it is restored.", name = H.real_name)
 		return
 	E.unsent_parcels = 0
 	E.unsent_gifts = 0
+	var/datum/economic_region/region = E.get_region()
+	var/datum/estate_realm/realm = E.get_realm()
 	var/list/parcel_goods = region ? region.estate_goods : realm.estate_goods
 	var/list/gift_pool = region ? region.gifts : realm.gifts
 	var/list/items = list()

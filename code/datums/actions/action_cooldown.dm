@@ -41,6 +41,8 @@
 	var/unset_after_click = TRUE
 	/// If TRUE, after the cooldown finishes naturally we re trigger the spell if possible.
 	var/retrigger_after_cooldown = TRUE
+	var/selectable_on_cooldown = FALSE
+	var/selecting = FALSE
 	/// What icon to replace our mouse cursor with when active. Optional
 	var/ranged_mousepointer
 	/// The base icon_state of this action's background
@@ -116,7 +118,7 @@
 	return click_to_activate && current_button.our_hud?.mymob?.click_intercept == src
 
 /datum/action/cooldown/IsAvailable()
-	return ..() && (next_use_time <= world.time) && !crippled()
+	return ..() && (selecting || next_use_time <= world.time) && !crippled()
 
 /// TRUE when a body part this ability depends on has been broken off.
 /datum/action/cooldown/proc/crippled()
@@ -175,7 +177,7 @@
 	addtimer(CALLBACK(src, PROC_REF(CooldownEnded)), real_time)
 	if(retrigger_after_cooldown && click_to_activate)
 		if(real_time > 0)
-			RegisterSignal(owner, COMSIG_MOB_SPELL_ACTIVATED, PROC_REF(cancel_retrigger))
+			RegisterSignal(owner, COMSIG_MOB_SPELL_ACTIVATED, PROC_REF(cancel_retrigger), TRUE)
 			retrigger_timer = addtimer(CALLBACK(src, PROC_REF(retrigger)), real_time, TIMER_STOPPABLE)
 		else
 			retrigger()
@@ -256,7 +258,9 @@
 	return TRUE
 
 /datum/action/cooldown/Trigger(trigger_flags, atom/target)
+	selecting = selectable_on_cooldown && click_to_activate && isnull(target)
 	. = ..()
+	selecting = FALSE
 	if(!.)
 		return FALSE
 	if(!owner)
@@ -377,23 +381,6 @@
 		button?.update_maptext(time_left)
 
 #undef COOLDOWN_NO_DISPLAY_TIME
-
-/proc/grant_poke_spell(mob/living/carbon/human/user) // unified proc because atm this is spread across like 5-6 places, uughhghghghgh
-	var/list/poke_options = list("Spitfire", "Frost Bolt", "Arc Bolt", "Greater Arcyne Bolt", "Arcyne Lance")
-	var/poke_choice = tgui_input_list(user, "Choose your offensive cantrip.", "Arcyne Awakening", poke_options)
-	if(!poke_choice || !user.mind)
-		return
-	switch(poke_choice)
-		if("Spitfire")
-			user.mind.AddSpell(new /datum/action/cooldown/spell/projectile/spitfire)
-		if("Frost Bolt")
-			user.mind.AddSpell(new /datum/action/cooldown/spell/projectile/frostbolt)
-		if("Arc Bolt")
-			user.mind.AddSpell(new /datum/action/cooldown/spell/projectile/arc_bolt)
-		if("Greater Arcyne Bolt")
-			user.mind.AddSpell(new /datum/action/cooldown/spell/projectile/greater_arcyne_bolt)
-		if("Arcyne Lance")
-			user.mind.AddSpell(new /datum/action/cooldown/spell/projectile/arcyne_lance)
 
 /proc/grant_poke_spell_zizo(mob/living/carbon/human/user) // antag-poke spells, balanced around John Zizoplate casting this without penalty. Or missionary adv w/ heals on top. Etc.
 	var/list/poke_options = list("Spitfire", "Arc Bolt", "Greater Arcyne Bolt", "Arcyne Lance", "Arcyne Diagnosis + Arcyne Analyze")

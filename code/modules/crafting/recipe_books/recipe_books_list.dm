@@ -217,11 +217,16 @@
 /obj/item/recipe_book/miracle_compendium/New()
 	. = ..()
 	build_miracle_registry()
+	build_ritual_registry()
 	var/list/unique_spells = list()
 	for(var/path_key in GLOB.miracle_registry)
 		var/spell_path = text2path(path_key)
 		if(spell_path && !(spell_path in unique_spells))
 			unique_spells += spell_path
+	for(var/path_key in GLOB.ritual_registry)
+		var/ritual_path = text2path(path_key)
+		if(ritual_path && !(ritual_path in unique_spells))
+			unique_spells += ritual_path
 	types = unique_spells
 
 /obj/item/recipe_book/spell_list
@@ -260,6 +265,16 @@
 	can_spawn = FALSE
 	wiki_only = TRUE
 	types = list(/datum/book_entry/fishing)
+
+/obj/item/recipe_book/husbandry_guide
+	name = "Animal Husbandry"
+	wiki_name = "Animal Husbandry"
+	wiki_section = "Guides"
+	icon_state = "basic_book_0"
+	base_icon_state = "basic_book"
+	can_spawn = FALSE
+	wiki_only = TRUE
+	types = list(/datum/book_entry/husbandry)
 
 /obj/item/recipe_book/combat_primer
 	name = "The Comprehensive Guide to Combat, 1508 Edition"

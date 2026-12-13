@@ -81,16 +81,16 @@ GLOBAL_LIST_INIT(quest_prototypes, build_quest_prototypes())
 	var/fellowship_extras = 0
 	var/fellowship_missing = 0
 	var/signed_at_ledger = FALSE // Only contracts signed at the ledger should be subject to haircut
-	var/veteran = FALSE
-	var/veteran_allowed = FALSE
+	var/proclaimed = FALSE
+	var/proclamation_allowed = FALSE
 	var/fellowship_threat_mult = 1
 	var/fellowship_reward_mult = 1
 	var/fellowship_split_payout = FALSE
 	var/projection_key
 	var/list/cached_size_table
-	var/list/cached_veteran_size_table
+	var/list/cached_proclaimed_size_table
 	var/list/cached_objectives
-	var/list/cached_veteran_objectives
+	var/list/cached_proclaimed_objectives
 	var/datum/weakref/roster_fellowship_ref
 	var/turf/reward_origin_turf
 	var/turf/reward_target_turf
@@ -540,11 +540,11 @@ GLOBAL_LIST_INIT(quest_prototypes, build_quest_prototypes())
 /datum/quest/proc/scales_with_group()
 	return !is_directive && (fellowship_threat_rate || fellowship_reward_rate || required_fellowship_size > 1)
 
-/datum/quest/proc/build_size_table(as_veteran = FALSE)
-	var/saved_veteran = veteran
+/datum/quest/proc/build_size_table(as_proclaimed = FALSE)
+	var/saved_proclaimed = proclaimed
 	var/saved_amount = reward_amount
-	if(as_veteran)
-		veteran = TRUE
+	if(as_proclaimed)
+		proclaimed = TRUE
 		reward_amount = calculate_reward(reward_origin_turf, reward_target_turf)
 	var/list/rewards = list()
 	var/list/threat_pcts = list()
@@ -552,9 +552,9 @@ GLOBAL_LIST_INIT(quest_prototypes, build_quest_prototypes())
 		var/extras = extras_at_size(size)
 		var/missing = missing_at_size(size)
 		rewards += project_reward(extras, missing)
-		threat_pcts += round(group_threat_mult(extras - missing) * veteran_threat_mult() * 100, 1)
+		threat_pcts += round(group_threat_mult(extras - missing) * proclamation_threat_mult() * 100, 1)
 	. = list("reward" = rewards, "threat_pct" = threat_pcts)
-	veteran = saved_veteran
+	proclaimed = saved_proclaimed
 	reward_amount = saved_amount
 
 /datum/quest/proc/extras_at_size(size)
@@ -564,55 +564,55 @@ GLOBAL_LIST_INIT(quest_prototypes, build_quest_prototypes())
 	return max(0, required_fellowship_size - size)
 
 /datum/quest/proc/check_projection_key()
-	var/key = "[reward_amount]|[reward_bonus_mult]|[required_fellowship_size]|[veteran]|[is_directive]|[fellowship_extras]|[fellowship_threat_mult]"
+	var/key = "[reward_amount]|[reward_bonus_mult]|[required_fellowship_size]|[proclaimed]|[is_directive]|[fellowship_extras]|[fellowship_threat_mult]"
 	if(key == projection_key)
 		return
 	projection_key = key
 	cached_size_table = null
-	cached_veteran_size_table = null
+	cached_proclaimed_size_table = null
 	cached_objectives = null
-	cached_veteran_objectives = null
+	cached_proclaimed_objectives = null
 
-/datum/quest/proc/get_size_table(as_veteran = FALSE)
+/datum/quest/proc/get_size_table(as_proclaimed = FALSE)
 	check_projection_key()
-	if(as_veteran)
-		if(!cached_veteran_size_table)
-			cached_veteran_size_table = build_size_table(TRUE)
-		return cached_veteran_size_table
+	if(as_proclaimed)
+		if(!cached_proclaimed_size_table)
+			cached_proclaimed_size_table = build_size_table(TRUE)
+		return cached_proclaimed_size_table
 	if(!cached_size_table)
 		cached_size_table = build_size_table()
 	return cached_size_table
 
-/datum/quest/proc/get_projected_objective(size, as_veteran = FALSE)
+/datum/quest/proc/get_projected_objective(size, as_proclaimed = FALSE)
 	check_projection_key()
-	var/list/cache = as_veteran ? cached_veteran_objectives : cached_objectives
+	var/list/cache = as_proclaimed ? cached_proclaimed_objectives : cached_objectives
 	if(!cache)
 		cache = new /list(QUEST_FELLOWSHIP_SCALE_MAX)
-		if(as_veteran)
-			cached_veteran_objectives = cache
+		if(as_proclaimed)
+			cached_proclaimed_objectives = cache
 		else
 			cached_objectives = cache
 	if(isnull(cache[size]))
-		var/saved_veteran = veteran
-		if(as_veteran)
-			veteran = TRUE
+		var/saved_proclaimed = proclaimed
+		if(as_proclaimed)
+			proclaimed = TRUE
 		cache[size] = project_objective(extras_at_size(size), missing_at_size(size))
-		veteran = saved_veteran
+		proclaimed = saved_proclaimed
 	return cache[size]
 
-/datum/quest/proc/can_be_veteran()
-	return veteran_allowed && !is_directive && (source == QUEST_SOURCE_POOL || source == QUEST_SOURCE_RUMOR)
+/datum/quest/proc/can_be_proclaimed()
+	return proclamation_allowed && !is_directive && (source == QUEST_SOURCE_POOL || source == QUEST_SOURCE_RUMOR)
 
-/datum/quest/proc/veteran_threat_mult()
-	return veteran ? QUEST_VETERAN_THREAT_MULT : 1
+/datum/quest/proc/proclamation_threat_mult()
+	return proclaimed ? QUEST_PROCLAMATION_THREAT_MULT : 1
 
-/datum/quest/proc/project_veteran_reward(mob/living/user)
-	var/saved_veteran = veteran
+/datum/quest/proc/project_proclaimed_reward(mob/living/user)
+	var/saved_proclaimed = proclaimed
 	var/saved_amount = reward_amount
-	veteran = TRUE
+	proclaimed = TRUE
 	reward_amount = calculate_reward(reward_origin_turf, reward_target_turf)
 	. = project_fellowship_reward(user)
-	veteran = saved_veteran
+	proclaimed = saved_proclaimed
 	reward_amount = saved_amount
 
 /datum/quest/proc/claim_failure_reason(mob/living/user)

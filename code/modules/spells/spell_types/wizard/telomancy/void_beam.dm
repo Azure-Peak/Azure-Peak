@@ -60,6 +60,7 @@
 	return TRUE
 
 /datum/action/cooldown/spell/void_beam/proc/windup_and_fire(mob/living/carbon/human/H, atom/target)
+	H.changeNext_move(beam_delay)
 	H.apply_status_effect(/datum/status_effect/swingdelay/penalty, beam_delay + 2)
 	var/list/warnings = list()
 	var/last_dir = null
@@ -147,7 +148,7 @@
 	if(!length(line))
 		return
 
-	playsound(origin, 'sound/magic/soulshot.ogg', 90, TRUE, 4)
+	playsound(origin, 'sound/magic/obeliskbeam.ogg', 90, TRUE, 4)
 	var/index = 0
 	var/last_index = length(line)
 	var/list/struck = list()

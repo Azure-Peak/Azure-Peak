@@ -75,7 +75,7 @@
 		if(!_chamber_from_quiver(pawn, bow))
 			return FALSE
 		if(controller.blackboard[BB_ARCHER_NPC_NEXT_SHOT] < world.time) // a future stamp is a draw already in progress - replanning must not restart it
-			controller.set_blackboard_key(BB_ARCHER_NPC_NEXT_SHOT, world.time + bow.get_npc_chargetime(pawn))
+			_archer_start_draw(controller, pawn, bow)
 	return TRUE
 
 /datum/ai_behavior/ranged_attack_bow/perform(delta_time, datum/ai_controller/controller, target_key)
@@ -124,8 +124,11 @@
 	if(has_lane && bow.chambered && world.time >= controller.blackboard[BB_ARCHER_NPC_NEXT_SHOT] && has_los)
 		var/release_at = controller.blackboard[BB_ARCHER_NPC_AIM_RELEASE]
 		if(!release_at)
+			var/aim_window = pawn.get_ranged_aim_window()
 			controller.set_blackboard_key(BB_ARCHER_NPC_AIM_LOCK_TURF, get_turf(target))
-			controller.set_blackboard_key(BB_ARCHER_NPC_AIM_RELEASE, world.time + pawn.get_ranged_aim_window())
+			controller.set_blackboard_key(BB_ARCHER_NPC_AIM_RELEASE, world.time + aim_window)
+			if(is_crossbow)
+				pawn.notify_ranged_windup(aim_window, RANGED_EVADE_BOW_REACTION_MULT)
 		else if(world.time >= release_at)
 			_loose_arrow(pawn, target, bow, controller.blackboard[BB_ARCHER_NPC_AIM_LOCK_TURF])
 			controller.clear_blackboard_key(BB_ARCHER_NPC_AIM_LOCK_TURF)
@@ -133,7 +136,7 @@
 			if(is_crossbow)
 				controller.set_blackboard_key(BB_ARCHER_NPC_NEXT_SHOT, world.time)
 			else
-				controller.set_blackboard_key(BB_ARCHER_NPC_NEXT_SHOT, world.time + bow.get_npc_chargetime(pawn))
+				_archer_start_draw(controller, pawn, bow)
 			if(dist > ARCHER_NPC_JUKE_MIN_DIST)
 				var/turf/juke = _archer_reposition_turf(pawn, target)
 				if(juke)
@@ -317,6 +320,12 @@
 			if(can_see(probe, target, ARCHER_NPC_SHOOT_RANGE))
 				return probe
 	return null
+
+/proc/_archer_start_draw(datum/ai_controller/controller, mob/living/carbon/human/pawn, obj/item/gun/ballistic/revolver/grenadelauncher/bow)
+	var/draw_time = bow.get_npc_chargetime(pawn)
+	controller.set_blackboard_key(BB_ARCHER_NPC_NEXT_SHOT, world.time + draw_time)
+	pawn.notify_ranged_windup(draw_time + pawn.get_ranged_aim_window(), RANGED_EVADE_BOW_REACTION_MULT)
+	SEND_SIGNAL(pawn, COMSIG_LIVING_NPC_BARK, NPC_BARK_AIM, controller.blackboard[BB_BASIC_MOB_CURRENT_TARGET])
 
 /proc/_bow_draw_slowdown(obj/item/gun/ballistic/revolver/grenadelauncher/bow)
 	for(var/datum/intent/intent_type as anything in bow.possible_item_intents)

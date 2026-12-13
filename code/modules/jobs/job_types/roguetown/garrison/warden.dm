@@ -49,6 +49,12 @@
 	extra_context = "Wardens receive a boost to Perception, Willpower, and Speed when traveling within the 'Azurian Grove' biome. When outside this biome, their statblock - compared to the Man-at-Arms - is slightly reduced."
 	outfit = /datum/outfit/job/roguetown/warden/warden
 	category_tags = list(CTAG_WARDEN)
+	subclass_choices = list(
+		/datum/class_choice/warden_armor,
+		/datum/class_choice/warden_speciality,
+		/datum/class_choice/warden_helm,
+		/datum/class_choice/warden_shroud,
+	)
 	subclass_stats = list(
 		STATKEY_PER = 2, //(4 with buff)
 		STATKEY_INT = 1,
@@ -95,55 +101,63 @@
 		)
 	add_verb(H, /mob/proc/haltyell)
 	H.set_blindness(0)
-
-	if(H.mind)
-		var/armor_options = list("Light - Dodge Expert, Padded Gambeson", "Medium - Maille Training, Iron Hauberk")
-		var/armor_choice = tgui_input_list(H, "Choose your ARMOR.", "PREPARE FOR THE HUNT-TO-COME.", armor_options)
-		switch(armor_choice) //Like Skirmisher, you are not getting both. Choose wisely.
-			if("Light - Dodge Expert, Padded Gambeson")
-				ADD_TRAIT(H, TRAIT_DODGEEXPERT, TRAIT_GENERIC)
-				wrists = /obj/item/clothing/wrists/roguetown/bracers/leather
-				shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy
-			if("Medium - Maille Training, Iron Hauberk")
-				wrists = /obj/item/clothing/wrists/roguetown/bracers/jackchain
-				shirt = /obj/item/clothing/suit/roguetown/armor/chainmail/hauberk/iron
-				ADD_TRAIT(H, TRAIT_MEDIUMARMOR, TRAIT_GENERIC)
-
-		var/weapon_options = list("Bowhunter - Blackhorn Bow + 20 Broadheads", "Spearhunter - Spear + Sling, +I STR / -I SPD")
-		var/weapon_choice = tgui_input_list(H, "Choose your SPECIALITY.", "JACK OF MANY TRADES, MASTER OF NONE.", weapon_options)
-		switch(weapon_choice)
-			if("Bowhunter - Blackhorn Bow + 20 Broadheads")
-				beltr = /obj/item/quiver/arrows
-				backl = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/warden
-				H.adjust_skillrank_up_to(/datum/skill/combat/bows, SKILL_LEVEL_MASTER, TRUE)
-			if("Spearhunter - Spear + Sling, +I STR / -I SPD")
-				beltr = /obj/item/quiver/sling/iron
-				r_hand = /obj/item/rogueweapon/spear
-				backl = /obj/item/rogueweapon/scabbard/gwstrap
-				l_hand = /obj/item/gun/ballistic/revolver/grenadelauncher/sling
-				H.adjust_skillrank_up_to(/datum/skill/combat/slings, SKILL_LEVEL_EXPERT, TRUE)
-				H.change_stat(STATKEY_SPD, -1)
-				H.change_stat(STATKEY_STR, 1)
-
-		var/helmets = list(
-			"Path of the Antelope"	= /obj/item/clothing/head/roguetown/helmet/bascinet/antler,
-			"Path of the Volf"		= /obj/item/clothing/head/roguetown/helmet/sallet/warden/wolf,
-			"Path of the Ram"		= /obj/item/clothing/head/roguetown/helmet/sallet/warden/goat,
-			"Path of the Bear"		= /obj/item/clothing/head/roguetown/helmet/sallet/warden/bear,
-			"Path of the Rous"		= /obj/item/clothing/head/roguetown/helmet/sallet/warden/rat,
-			"None"
-		)
-		var/helmchoice = tgui_input_list(H, "Choose your HELMET.", "FOLLOW THE PATH OF YOUR ANCESTORS.", helmets)
-		if(helmchoice != "None")
-			head = helmets[helmchoice]
-
-		var/hoods = list(
-			"Common Shroud"	= /obj/item/clothing/head/roguetown/roguehood/warden,
-			"Antlered Shroud"		= /obj/item/clothing/head/roguetown/roguehood/warden/antler,
-			"None"
-		)
-		var/hoodchoice = tgui_input_list(H, "Choose your SHROUD.", "LEST THEY SEE THE WHITES OF YOUR EYES.", hoods)
-		if(hoodchoice != "None")
-			mask = hoods[hoodchoice]
 	if(H.mind)
 		SStreasury.grant_savings(ECONOMIC_LOWER_MIDDLE_CLASS, H)
+
+/datum/class_choice/warden_armor
+	name = "Armor"
+	desc = "PREPARE FOR THE HUNT-TO-COME."
+	options = list( //Like Skirmisher, you are not getting both. Choose wisely.
+		"Light - Dodge Expert, Padded Gambeson" = list(
+			"traits" = list(TRAIT_DODGEEXPERT),
+			"wrists" = /obj/item/clothing/wrists/roguetown/bracers/leather,
+			"shirt" = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy,
+		),
+		"Medium - Maille Training, Iron Hauberk" = list(
+			"traits" = list(TRAIT_MEDIUMARMOR),
+			"wrists" = /obj/item/clothing/wrists/roguetown/bracers/jackchain,
+			"shirt" = /obj/item/clothing/suit/roguetown/armor/chainmail/hauberk/iron,
+		),
+	)
+
+/datum/class_choice/warden_speciality
+	name = "Speciality"
+	desc = "JACK OF MANY TRADES, MASTER OF NONE."
+	options = list(
+		"Bowhunter - Blackhorn Bow + 20 Broadheads" = list(
+			"skills" = list(/datum/skill/combat/bows = SKILL_LEVEL_MASTER),
+			"beltr" = /obj/item/quiver/arrows,
+			"backl" = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/warden,
+		),
+		"Spearhunter - Spear + Sling, +I STR / -I SPD" = list(
+			"skills" = list(/datum/skill/combat/slings = SKILL_LEVEL_EXPERT),
+			"stats" = list(STATKEY_SPD = -1, STATKEY_STR = 1),
+			"beltr" = /obj/item/quiver/sling/iron,
+			"r_hand" = /obj/item/rogueweapon/spear,
+			"backl" = /obj/item/rogueweapon/scabbard/gwstrap,
+			"l_hand" = /obj/item/gun/ballistic/revolver/grenadelauncher/sling,
+		),
+	)
+
+/datum/class_choice/warden_helm
+	name = "Helm"
+	desc = "FOLLOW THE PATH OF YOUR ANCESTORS."
+	slot = "head"
+	options = list(
+		"Path of the Antelope" = /obj/item/clothing/head/roguetown/helmet/bascinet/antler,
+		"Path of the Volf" = /obj/item/clothing/head/roguetown/helmet/sallet/warden/wolf,
+		"Path of the Ram" = /obj/item/clothing/head/roguetown/helmet/sallet/warden/goat,
+		"Path of the Bear" = /obj/item/clothing/head/roguetown/helmet/sallet/warden/bear,
+		"Path of the Rous" = /obj/item/clothing/head/roguetown/helmet/sallet/warden/rat,
+		"None",
+	)
+
+/datum/class_choice/warden_shroud
+	name = "Shroud"
+	desc = "LEST THEY SEE THE WHITES OF YOUR EYES."
+	slot = "mask"
+	options = list(
+		"Common Shroud" = /obj/item/clothing/head/roguetown/roguehood/warden,
+		"Antlered Shroud" = /obj/item/clothing/head/roguetown/roguehood/warden/antler,
+		"None",
+	)

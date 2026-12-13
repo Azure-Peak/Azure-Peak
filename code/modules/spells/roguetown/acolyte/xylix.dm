@@ -1,6 +1,7 @@
 /obj/effect/proc_holder/spell/invoked/ventriloquism
 	name = "Ventriloquism"
 	desc = "Throw one's voice into a object"
+	mechanics_desc = "Targets an object within 7 tiles and makes it speak the caster's entered text in Common. It has no Holy-skill scaling."
 	overlay_icon = 'icons/mob/actions/xylixmiracles.dmi'
 	action_icon = 'icons/mob/actions/xylixmiracles.dmi'
 	overlay_state = "ventril"
@@ -25,6 +26,7 @@
 /obj/effect/proc_holder/spell/invoked/mastersillusion
 	name = "Set Decoy"
 	desc = "Creates a body double of yourself and makes you invisible, after a delay your clone explodes into smoke."
+	mechanics_desc = "After its one-time setup cast, the next cast creates a 20-HP double that expires after 7 seconds and drops a smoke bomb that detonates immediately. The caster is invisible for the same 7 seconds. It has no Holy-skill scaling."
 	overlay_icon = 'icons/mob/actions/xylixmiracles.dmi'
 	action_icon = 'icons/mob/actions/xylixmiracles.dmi'
 	overlay_state = "disguise"
@@ -94,6 +96,7 @@
 /obj/effect/proc_holder/spell/self/xylixslip
 	name = "Xylixian Slip"
 	desc = "Jumps you up to 3 tiles away."
+	mechanics_desc = "A successful cast throws the human caster forward up to 3 tiles, then leaves them off-balance for 8 seconds. If already off-balance, the slip instead throws them 1–2 tiles in a random side direction and knocks them down for 1 second. It has no Holy-skill scaling."
 	overlay_icon = 'icons/mob/actions/xylixmiracles.dmi'
 	action_icon = 'icons/mob/actions/xylixmiracles.dmi'
 	overlay_state = "slip"
@@ -151,6 +154,7 @@
 /obj/effect/proc_holder/spell/targeted/touch/parlor_trick
 	name = "Parlor Trick"
 	desc = "Take the form of objects to make fools of them. R-Click to destroy, left click to copy objects. Use to take a form."
+	mechanics_desc = "The 2-second cast grants a touch-attack item that can copy an object's appearance and create a dummy in that form; toggling the dummy lets the caster hide inside it. The item is destroyed by right-click, and dropping/equipping it or disrupting the dummy ends the trick (with a 5-second reactivation delay). There is no Holy-skill scaling or fixed duration."
 	overlay_icon = 'icons/mob/actions/xylixmiracles.dmi'
 	action_icon = 'icons/mob/actions/xylixmiracles.dmi'
 	overlay_state = "parlor"
@@ -286,6 +290,7 @@
 /obj/effect/proc_holder/spell/invoked/abscond
 	name = "Abscond"
 	desc = "Disappear in a flash of smoke! (With a range of 4 tiles)"
+	mechanics_desc = "Teleports the caster to a clear, visible turf 2–4 tiles away after a 3-second channel. The path rejects dense turfs, bars, and non-climbable windows; climbable transparent windows are allowed. There is no Holy-skill scaling."
 	releasedrain = 30
 	warnie = "spellwarning"
 	movement_interrupt = TRUE
@@ -427,6 +432,7 @@
 /obj/effect/proc_holder/spell/invoked/mimicry
 	name = "Mimicry"
 	desc = "Play a sound of your choice at the targeted location, you brilliant jester."
+	mechanics_desc = "Plays one selected sound from the spell's fixed sound list at the targeted turf. It has no numerical effect or Holy-skill scaling."
 	overlay_icon = 'icons/mob/actions/xylixmiracles.dmi'
 	action_icon = 'icons/mob/actions/xylixmiracles.dmi'
 	overlay_state = "mimicry"
@@ -492,6 +498,7 @@
 /obj/effect/proc_holder/spell/invoked/vendetta
 	name = "Vendetta"
 	desc = "Cast upon your foe a Vendetta, your battle will be dramatic. Both you and your opponent will clash more dramatically for the next two minutes."
+	mechanics_desc = "Applies the Vendetta trait to caster and a different living target for 3 minutes (the implemented duration; the basic description says 2). If the target follows an Inhumen, both also receive Adrenaline Rush. It has no Holy-skill scaling."
 	overlay_icon = 'icons/mob/actions/xylixmiracles.dmi'
 	action_icon = 'icons/mob/actions/xylixmiracles.dmi'
 	overlay_state = "vendetta"
@@ -549,6 +556,7 @@
 /obj/effect/proc_holder/spell/invoked/tipscales
 	name = "Tip Scales"
 	desc = "Tip the Scales! Pick between Boon and Woe. Boon increases fortune from 1-3 and lets someone cheat at gambling, Woe decreases their mood and fortune by 1-3."
+	mechanics_desc = "At up to 5 tiles, grants the selected effect for 3 minutes: Boon adds a random +1–3 LCK and gambling-cheat trait; Woe adds random −1–3 LCK and bad-mood trait. Antimagic blocks either effect. There is no Holy-skill scaling."
 	overlay_icon = 'icons/mob/actions/xylixmiracles.dmi'
 	action_icon = 'icons/mob/actions/xylixmiracles.dmi'
 	overlay_state = "tipscale"

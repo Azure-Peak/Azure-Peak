@@ -81,6 +81,7 @@ All foods are distributed among various categories. Use common sense.
 	var/eat_effect
 	var/extra_eat_effect //ideally the eat_effect should just be able to work with lists, but for now, this'll do
 	var/rotprocess = FALSE
+	var/rot_paused = FALSE
 	var/become_rot_type = null
 
 	var/fertamount = 50
@@ -164,6 +165,7 @@ GLOBAL_LIST_INIT(food_preserving_locs, typecacheof(list(
 		if(!istype(src,/obj/item/reagent_containers/food/snacks/smallrat))
 			new /obj/item/reagent_containers/food/snacks/smallrat(loc)
 			qdel(src)
+			return TRUE
 	if(become_rot_type)
 		if(ismob(loc))
 			return FALSE
@@ -802,7 +804,7 @@ GLOBAL_LIST_INIT(food_preserving_locs, typecacheof(list(
 
 /obj/item/reagent_containers/food/snacks/MouseDrop(atom/over)
 	var/turf/T = get_turf(src)
-	var/obj/structure/table/TB = has_table_surface(T)
+	var/obj/structure/table/TB = get_table_surface(T)
 	if(TB)
 		TB.MouseDrop(over)
 	else

@@ -1,16 +1,3 @@
-GLOBAL_LIST_INIT(large_goblin_aggro, list(
-	"ME BIGGEST GOBLIN!",
-	"CRUSH TINY HUMAN!",
-	"YOU SMALL! ME BIG!",
-	"GOBLIN KING SEND ME!",
-	"HAHA! YOU SCARED!",
-	"ME SMASH!",
-	"BIG GOBLIN EAT YOU!",
-	"NO RUN! COME BACK!",
-	"ME NOT LIKE OTHER GOBLIN! ME BETTER!",
-	"WHY YOU HIT ME?! NOW ME HIT YOU HARDER!",
-))
-
 /mob/living/carbon/human/species/goblin/npc/large
 	threat_point = THREAT_ELITE
 	boss_class = BOSS_CLASS_GOBLIN_CHIEF
@@ -26,7 +13,7 @@ GLOBAL_LIST_INIT(large_goblin_aggro, list(
 	..()
 	if(gob_outfit)
 		equipOutfit(new gob_outfit)
-	SEND_SIGNAL(src, COMSIG_MOB_MODIFY_AGGRO_LINES, GLOB.large_goblin_aggro, TRUE)
+	AddComponent(/datum/component/npc_barks, /datum/npc_voice/goblin/large)
 	ADD_TRAIT(src, TRAIT_BIGGUY, TRAIT_GENERIC)
 	ADD_TRAIT(src, TRAIT_HEAVYARMOR, TRAIT_GENERIC)
 	ADD_TRAIT(src, TRAIT_NOMOOD, TRAIT_GENERIC)

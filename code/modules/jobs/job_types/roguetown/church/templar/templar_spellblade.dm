@@ -34,8 +34,15 @@
 		/datum/skill/misc/swimming = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/misc/medicine = SKILL_LEVEL_NOVICE,
 	)
+	subclass_choices = list(
+		/datum/class_choice/noc_spellblade_helm,
+		/datum/class_choice/noc_spellblade_blade_weapon,
+		/datum/class_choice/noc_spellblade_phalangite_weapon,
+		/datum/class_choice/noc_spellblade_macebearer_weapon,
+	)
 
 /datum/outfit/job/roguetown/templar/noc_spellblade
+	has_loadout = FALSE
 
 /datum/outfit/job/roguetown/templar/noc_spellblade/pre_equip(mob/living/carbon/human/H)
 	..()
@@ -74,97 +81,126 @@
 	var/spellblade_chant_selected = prompt_spellblade_choice(H, get_spellblade_chant_html(src, H, "noccite", "Moonlight Khopesh"))
 	var/datum/spellblade_chant/chant = GLOB.spellblade_chants[spellblade_chant_selected]
 	chant.apply_chant(H)
+	given_class_answers = list("Chant" = spellblade_chant_selected)
 	if(H.mind)
 		SStreasury.grant_savings(ECONOMIC_LOWER_MIDDLE_CLASS, H)
 
-	var/helmets = list(
-		"Greatplumed Owl Armet" = /obj/item/clothing/head/roguetown/helmet/heavy/knight/armet/owl,
-		"Noc Helmet"			= /obj/item/clothing/head/roguetown/helmet/heavy/nochelm,
-		"Snouted Noc Helmet"			= /obj/item/clothing/head/roguetown/helmet/heavy/nochelm/snouted
-	)
-	var/helmchoice = tgui_input_list(H, "Choose your Helm.", "REFLECTION OF PALE LIGHT", helmets)
-	head = helmets[helmchoice]
 	var/datum/devotion/C = new /datum/devotion(H, H.patron)
 	C.grant_miracles(H, cleric_tier = CLERIC_T1, passive_gain = CLERIC_REGEN_MINOR, devotion_limit = CLERIC_REQ_1, start_maxed = TRUE)
 
-/datum/outfit/job/roguetown/templar/noc_spellblade/choose_loadout(mob/living/carbon/human/H)
-	. = ..()
-	// this is jank but i don't want to save it on the job because i resent how this system is laid out already
-	var/datum/status_effect/buff/arcyne_momentum/momentum = H.has_status_effect(/datum/status_effect/buff/arcyne_momentum)
-	var/spellblade_chant_selected = momentum?.chant
+/datum/class_choice/noc_spellblade_helm
+	name = "Helm"
+	desc = "REFLECTION OF PALE LIGHT"
+	slot = "head"
+	options = list(
+		"Strigidae Armet" = /obj/item/clothing/head/roguetown/helmet/heavy/knight/armet/owl,
+		"Noc Helmet" = /obj/item/clothing/head/roguetown/helmet/heavy/nochelm,
+		"Noc Burgonet" = /obj/item/clothing/head/roguetown/helmet/heavy/nochelm/snouted,
+	)
 
-	var/obj/item/rogueweapon/granted_weapon = null
-	switch(spellblade_chant_selected)
-		if("blade")
-			var/list/weapons = list("Moonlight Khopesh", "Moonlight Kriegmesser", "Longsword", "Rapier", "Sabre", "Steel Arming Sword", "Steel Greatsword", "Steel Dagger", "Twilight Fang")
-			var/weapon_choice = tgui_input_list(H, "Choose your weapon.", "TAKE UP ARMS", weapons)
-			switch(weapon_choice)
-				if("Moonlight Khopesh")
-					granted_weapon = new /obj/item/rogueweapon/sword/sabre/nockhopesh(H)
-					H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/sword(H), SLOT_BELT_R, TRUE)
-				if("Moonlight Kriegmesser")
-					granted_weapon = new /obj/item/rogueweapon/sword/long/kriegmesser/noc(H)
-					H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/sword(H), SLOT_BELT_R, TRUE)
-				if("Longsword")
-					granted_weapon = new /obj/item/rogueweapon/sword/long/church(H)
-					H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/sword(H), SLOT_BELT_R, TRUE)
-				if("Rapier")
-					granted_weapon = new /obj/item/rogueweapon/sword/rapier(H)
-					H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/sword(H), SLOT_BELT_R, TRUE)
-				if("Sabre")
-					granted_weapon = new /obj/item/rogueweapon/sword/sabre(H)
-					H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/sword(H), SLOT_BELT_R, TRUE)
-				if("Steel Arming Sword")
-					granted_weapon = new /obj/item/rogueweapon/sword(H)
-					H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/sword(H), SLOT_BELT_R, TRUE)
-				if("Steel Greatsword")
-					granted_weapon = new /obj/item/rogueweapon/greatsword(H)
-					qdel(H.get_item_by_slot(SLOT_BACK_R))
-					H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/gwstrap(H), SLOT_BACK_R, TRUE)
-				if("Steel Dagger")
-					granted_weapon = new /obj/item/rogueweapon/huntingknife/idagger/steel(H)
-				if("Twilight Fang")
-					granted_weapon = new /obj/item/rogueweapon/huntingknife/idagger/steel/noc_twilight(H)
-		if("phalangite")
-			var/polearm_weapons = list("Halberd", "Bardiche", "Moonlight Spear", "Dory", "Naginata")
-			var/polearm_choice = tgui_input_list(H, "Choose your weapon.", "TAKE UP ARMS", polearm_weapons)
-			switch(polearm_choice)
-				if("Halberd")
-					granted_weapon = new /obj/item/rogueweapon/halberd(H)
-					qdel(H.get_item_by_slot(SLOT_BACK_R))
-					H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/gwstrap(H), SLOT_BACK_R, TRUE)
-				if("Bardiche")
-					granted_weapon = new /obj/item/rogueweapon/halberd/bardiche(H)
-					qdel(H.get_item_by_slot(SLOT_BACK_R))
-					H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/gwstrap(H), SLOT_BACK_R, TRUE)
-				if("Moonlight Spear")
-					granted_weapon = new /obj/item/rogueweapon/spear/boar/noc(H)
-					qdel(H.get_item_by_slot(SLOT_BACK_R))
-					H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/gwstrap(H), SLOT_BACK_R, TRUE)
-				if("Dory")
-					granted_weapon = new /obj/item/rogueweapon/spear/spellblade(H)
-				if("Naginata")
-					granted_weapon = new /obj/item/rogueweapon/spear/naginata(H)
-					qdel(H.get_item_by_slot(SLOT_BACK_R))
-					H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/gwstrap(H), SLOT_BACK_R, TRUE)
-		if("macebearer")
-			var/mace_weapons = list("Steel Mace", "Steel Warhammer", "Grand Mace", "Battle Axe", "Steel Greataxe")
-			var/mace_choice = tgui_input_list(H, "Choose your weapon.", "TAKE UP ARMS", mace_weapons)
-			switch(mace_choice)
-				if("Steel Mace")
-					granted_weapon = new /obj/item/rogueweapon/mace/steel(H)
-				if("Steel Warhammer")
-					granted_weapon = new /obj/item/rogueweapon/mace/warhammer/steel(H)
-				if("Grand Mace")
-					granted_weapon = new /obj/item/rogueweapon/mace/goden/steel(H)
-					qdel(H.get_item_by_slot(SLOT_BACK_R))
-					H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/gwstrap(H), SLOT_BACK_R, TRUE)
-				if("Battle Axe")
-					granted_weapon = new /obj/item/rogueweapon/stoneaxe/battle/holyseeaxe(H)
-				if("Steel Greataxe")
-					granted_weapon = new /obj/item/rogueweapon/greataxe/steel(H)
-					qdel(H.get_item_by_slot(SLOT_BACK_R))
-					H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/gwstrap(H), SLOT_BACK_R, TRUE)
-	if(granted_weapon)
-		H.equip_to_appropriate_slot_or_hands(granted_weapon)
-		H.adjust_skillrank_up_to(granted_weapon.associated_skill, SKILL_LEVEL_EXPERT, TRUE)
+/datum/class_choice/noc_spellblade_blade_weapon
+	name = "Blade Weapon"
+	requires = list("Chant" = "blade")
+	options = list(
+		"Moonlight Khopesh" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/sword/sabre/nockhopesh,
+			"beltr" = /obj/item/rogueweapon/scabbard/sword,
+		),
+		"Moonlight Kriegmesser" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/sword/long/kriegmesser/noc,
+			"beltr" = /obj/item/rogueweapon/scabbard/sword,
+		),
+		"Longsword" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/sword/long/church,
+			"beltr" = /obj/item/rogueweapon/scabbard/sword,
+		),
+		"Rapier" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/sword/rapier,
+			"beltr" = /obj/item/rogueweapon/scabbard/sword,
+		),
+		"Sabre" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/sword/sabre,
+			"beltr" = /obj/item/rogueweapon/scabbard/sword,
+		),
+		"Steel Arming Sword" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/sword,
+			"beltr" = /obj/item/rogueweapon/scabbard/sword,
+		),
+		"Steel Greatsword" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/greatsword,
+			"backr" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+		"Steel Dagger" = list(
+			"skills" = list(/datum/skill/combat/knives = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/huntingknife/idagger/steel,
+		),
+		"Twilight Fang" = list(
+			"skills" = list(/datum/skill/combat/knives = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/huntingknife/idagger/steel/noc_twilight,
+		),
+	)
+
+/datum/class_choice/noc_spellblade_phalangite_weapon
+	name = "Phalangite Weapon"
+	requires = list("Chant" = "phalangite")
+	options = list(
+		"Halberd" = list(
+			"skills" = list(/datum/skill/combat/polearms = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/halberd,
+			"backr" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+		"Bardiche" = list(
+			"skills" = list(/datum/skill/combat/polearms = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/halberd/bardiche,
+			"backr" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+		"Moonlight Spear" = list(
+			"skills" = list(/datum/skill/combat/polearms = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/spear/boar/noc,
+			"backr" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+		"Dory" = list(
+			"skills" = list(/datum/skill/combat/polearms = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/spear/spellblade,
+		),
+		"Naginata" = list(
+			"skills" = list(/datum/skill/combat/polearms = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/spear/naginata,
+			"backr" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+	)
+
+/datum/class_choice/noc_spellblade_macebearer_weapon
+	name = "Macebearer Weapon"
+	requires = list("Chant" = "macebearer")
+	options = list(
+		"Steel Mace" = list(
+			"skills" = list(/datum/skill/combat/maces = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/mace/steel,
+		),
+		"Steel Warhammer" = list(
+			"skills" = list(/datum/skill/combat/maces = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/mace/warhammer/steel,
+		),
+		"Grand Mace" = list(
+			"skills" = list(/datum/skill/combat/maces = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/mace/goden/steel,
+			"backr" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+		"Holy See Axe" = list(
+			"skills" = list(/datum/skill/combat/axes = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/stoneaxe/battle/holyseeaxe,
+		),
+		"Steel Greataxe" = list(
+			"skills" = list(/datum/skill/combat/axes = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/greataxe/steel,
+			"backr" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+	)

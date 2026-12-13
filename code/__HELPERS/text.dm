@@ -1115,7 +1115,7 @@ GLOBAL_LIST_INIT(diacritic_map, init_diacritic_map())
 
 /// Replaces accented letters with their plain equivalents, so names can be compared without diacritics.
 /proc/strip_diacritics(text)
-	if(!text)
+	if(!text || length(text) == length_char(text))
 		return text
 	var/list/map = GLOB.diacritic_map
 	var/out = ""

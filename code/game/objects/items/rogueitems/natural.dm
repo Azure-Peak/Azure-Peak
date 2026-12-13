@@ -39,7 +39,7 @@
 				return
 			var/obj/item/natural/bundle/N = new bundletype(src.loc)
 			N.copy_seals(src)
-			to_chat(user, span_info("You tie the [N.stackname] into a bundle."))
+			to_chat(user, span_info("You [N.bundle_verb] the [N.stackname] into a [N.bundle_noun]."))
 			qdel(B)
 			qdel(src)
 			user.put_in_hands(N)
@@ -100,6 +100,8 @@
 	var/icon3 = null
 	var/stacktype = /obj/item/natural/fibers/
 	var/stackname = "fibers"
+	var/bundle_verb = "tie"
+	var/bundle_noun = "bundle"
 	var/base_width = 32
 	var/base_height = 32
 
@@ -235,9 +237,9 @@
 	var/list/examine_list = .
 	var/after_desc = desc ? 3 : 2
 	if(amount == maxamount )
-		examine_list.Insert(after_desc, span_smallnotice("There are [amount] [stackname] in this bundle. It can not take any more."))
+		examine_list.Insert(after_desc, span_smallnotice("There are [amount] [stackname] in this [bundle_noun]. It can not take any more."))
 	else
-		examine_list.Insert(after_desc, span_smallnotice("There are [amount] [stackname] in this bundle. It can hold [maxamount - amount] more."))
+		examine_list.Insert(after_desc, span_smallnotice("There are [amount] [stackname] in this [bundle_noun]. It can hold [maxamount - amount] more."))
 
 /obj/item/natural/bundle/proc/update_bundle()
 	if(firefuel != 0)

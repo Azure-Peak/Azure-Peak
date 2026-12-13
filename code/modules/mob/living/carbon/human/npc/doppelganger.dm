@@ -324,6 +324,7 @@
 		copy.Insert(src, TRUE, FALSE)
 
 	mirror_stats(target)
+	update_body()
 
 /mob/living/carbon/human/species/human/northern/doppelganger/proc/mirror_stats(mob/living/carbon/human/target)
 	var/deficit = client ? 0 : DOPPEL_STAT_DEFICIT

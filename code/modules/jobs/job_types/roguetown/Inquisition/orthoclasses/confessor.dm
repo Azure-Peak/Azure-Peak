@@ -7,6 +7,13 @@
 	category_tags = list(CTAG_ORTHODOXIST)
 	subclass_languages = list(/datum/language/otavan)
 	cmode_music = 'sound/music/cmode/antag/combat_deadlyshadows.ogg'
+	subclass_choices = list(
+		/datum/class_choice/confessor_underlayer,
+		/datum/class_choice/confessor_weapon,
+		/datum/class_choice/confessor_bow,
+		/datum/class_choice/confessor_light_munitions,
+		/datum/class_choice/psydonic_munitions,
+	)
 	traits_applied = list(
 		TRAIT_DODGEEXPERT,
 		TRAIT_BLACKBAGGER,
@@ -48,7 +55,6 @@
 
 /datum/outfit/job/roguetown/confessor/pre_equip(mob/living/carbon/human/H, visualsOnly)
 	..()
-	has_loadout = TRUE
 	head = /obj/item/clothing/head/roguetown/roguehood/psydon/confessor
 	armor = /obj/item/clothing/suit/roguetown/armor/leather/heavy/coat/confessor
 	cloak = /obj/item/storage/backpack/rogue/satchel/beltpack
@@ -79,60 +85,66 @@
 
 	change_origin(H, /datum/virtue/origin/otava, "Holy order")
 
-/datum/outfit/job/roguetown/confessor/choose_loadout(mob/living/carbon/human/H)
-	. = ..()
-	var/shirts = list("Inquisitorial Leather Tunic", "Cuir-Bouilli Vest")
-	var/shirt_choice = tgui_input_list(H, "Choose your UNDERLAYER.", "TAKE UP PSYDON'S VESTMENTS.", shirts)
-	switch(shirt_choice)
-		if("Inquisitorial Leather Tunic")
-			H.equip_to_slot_or_del(new /obj/item/clothing/suit/roguetown/armor/gambeson/heavy/inq, SLOT_SHIRT, TRUE)
-		if("Cuir-Bouilli Vest")
-			H.equip_to_slot_or_del(new /obj/item/clothing/suit/roguetown/armor/leather/studded/cuirbouilli, SLOT_SHIRT, TRUE)
+/datum/class_choice/confessor_underlayer
+	name = "Underlayer"
+	desc = "TAKE UP PSYDON'S VESTMENTS."
+	slot = "shirt"
+	options = list(
+		"Inquisitorial Leather Tunic" = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy/inq,
+		"Cuir-Bouilli Vest" = /obj/item/clothing/suit/roguetown/armor/leather/studded/cuirbouilli,
+	)
 
-	var/weapons = list("Psydonic Rapier", "Psydonic Shortsword", "Psydonic Tomahawk", "Psydonic Cudgel", "Psydonic Flanged Mace", "Psydonic Whip")
-	var/weapon_choice = tgui_input_list(H,"Choose your WEAPON.", "TAKE UP PSYDON'S ARMS.", weapons)
-	switch(weapon_choice)
-		if("Psydonic Rapier")
-			H.put_in_hands(new /obj/item/rogueweapon/sword/rapier/silver/psy)
-			H.put_in_hands(new /obj/item/rogueweapon/scabbard/sword)
-			H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_EXPERT, TRUE)
-		if("Psydonic Shortsword")
-			H.put_in_hands(new /obj/item/rogueweapon/sword/short/silver/psy)
-			H.put_in_hands(new /obj/item/rogueweapon/scabbard/sword)
-			H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_EXPERT, TRUE)
-		if("Psydonic Tomahawk")
-			H.put_in_hands(new /obj/item/rogueweapon/stoneaxe/handaxe/silver/psy)
-			H.adjust_skillrank_up_to(/datum/skill/combat/axes, SKILL_LEVEL_EXPERT, TRUE)
-		if("Psydonic Cudgel")
-			H.put_in_hands(new /obj/item/rogueweapon/mace/cudgel/psy)
-			H.adjust_skillrank_up_to(/datum/skill/combat/maces, SKILL_LEVEL_EXPERT, TRUE)
-		if("Psydonic Flanged Mace")
-			H.put_in_hands(new /obj/item/rogueweapon/mace/cudgel/flanged/silver/psy)
-			H.adjust_skillrank_up_to(/datum/skill/combat/maces, SKILL_LEVEL_EXPERT, TRUE)
-		if("Psydonic Whip")
-			H.put_in_hands(new /obj/item/rogueweapon/whip/silver/psy)
-			H.adjust_skillrank_up_to(/datum/skill/combat/whipsflails, SKILL_LEVEL_EXPERT, TRUE)
+/datum/class_choice/confessor_weapon
+	name = "Weapon"
+	desc = "TAKE UP PSYDON'S ARMS."
+	options = list(
+		"Psydonic Rapier" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/sword/rapier/silver/psy,
+			"l_hand" = /obj/item/rogueweapon/scabbard/sword,
+		),
+		"Psydonic Shortsword" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/sword/short/silver/psy,
+			"l_hand" = /obj/item/rogueweapon/scabbard/sword,
+		),
+		"Psydonic Tomahawk" = list(
+			"skills" = list(/datum/skill/combat/axes = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/stoneaxe/handaxe/silver/psy,
+		),
+		"Psydonic Handmace" = list(
+			"skills" = list(/datum/skill/combat/maces = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/mace/cudgel/psy,
+		),
+		"Psydonic Flanged Mace" = list(
+			"skills" = list(/datum/skill/combat/maces = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/mace/cudgel/flanged/silver/psy,
+		),
+		"Psydonic Whip" = list(
+			"skills" = list(/datum/skill/combat/whipsflails = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/whip/silver/psy,
+		),
+	)
 
-	var/rangedweapons = list("Slurbow - Lesser Damage, Rapid & Accurate", "Crossbow - Access To Special Bolts")
-	var/rangedweapon_choice = tgui_input_list(H,"Choose your BOW.", "TAKE UP PSYDON'S ARCAGE.", rangedweapons)
-	switch(rangedweapon_choice)
-		if("Slurbow - Lesser Damage, Rapid & Accurate")
-			H.equip_to_slot_or_del(new /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/slurbow, SLOT_BACK_L, TRUE)
-			var/lightquivers = list("Light Bolts - Steel-Tipped", "Light Sunderbolts - Silver-Tipped, Halved Damage")
-			var/lightboltchoice = tgui_input_list(H,"Choose your MUNITIONS.", "TAKE UP PSYDON'S MISSILES.", lightquivers)
-			switch(lightboltchoice)
-				if("Light Bolts - Steel-Tipped")
-					H.equip_to_slot_or_del(new /obj/item/quiver/bolt/light, SLOT_BELT_L, TRUE)
-				if("Light Sunderbolts - Silver-Tipped, Halved Damage")
-					H.equip_to_slot_or_del(new /obj/item/quiver/bolt/lightholy, SLOT_BELT_L, TRUE)
-		if("Crossbow - Access To Special Bolts")
-			H.equip_to_slot_or_del(new /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow, SLOT_BACK_L, TRUE)
-			var/quivers = list("Bolts - Steel-Tipped", "Sunderbolts - Silver-Tipped, Halved Damage", "Pyrobolts - Incendiary-Tipped, Minimal Damage")
-			var/boltchoice = tgui_input_list(H,"Choose your MUNITIONS.", "TAKE UP PSYDON'S MISSILES.", quivers)
-			switch(boltchoice)
-				if("Bolts - Steel-Tipped")
-					H.equip_to_slot_or_del(new /obj/item/quiver/bolt/standard, SLOT_BELT_L, TRUE)
-				if("Sunderbolts - Silver-Tipped, Halved Damage")
-					H.equip_to_slot_or_del(new /obj/item/quiver/bolt/holy, SLOT_BELT_L, TRUE)
-				if("Pyrobolts - Incendiary-Tipped, Minimal Damage")
-					H.equip_to_slot_or_del(new /obj/item/quiver/bolt/pyro, SLOT_BELT_L, TRUE)
+/datum/class_choice/confessor_bow
+	name = "Bow"
+	desc = "TAKE UP PSYDON'S ARCAGE."
+	options = list(
+		"Slurbow" = list(
+			"desc" = "Lesser Damage, Rapid & Accurate",
+			"backl" = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/slurbow,
+		),
+		"Crossbow" = list(
+			"desc" = "Access To Special Bolts",
+			"backl" = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow,
+		),
+	)
+
+/datum/class_choice/confessor_light_munitions
+	name = "Light Munitions"
+	desc = "TAKE UP PSYDON'S MISSILES."
+	requires = list("Bow" = "Slurbow")
+	options = list(
+		"Light Bolts" = list("desc" = "Steel-Tipped", "beltl" = /obj/item/quiver/bolt/light),
+		"Light Sunderbolts" = list("desc" = "Silver-Tipped, Halved Damage", "beltl" = /obj/item/quiver/bolt/lightholy),
+	)

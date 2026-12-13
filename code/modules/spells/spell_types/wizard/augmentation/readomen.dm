@@ -117,26 +117,36 @@
 	lefthand_file = 'icons/mob/inhands/items_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/items_righthand.dmi'
 	possible_item_intents = list(/datum/intent/use)
+	var/answering = FALSE
 
 /obj/item/orbofwisdom/afterattack(atom/target, mob/user, proximity_flag, click_parameters)
 	. = ..()
+	if(src.answering)
+		to_chat(user, span_warning("The orb has already been shaken."))
+		return
+
+	if(!user)
+		return
+
+	src.answering = TRUE
+	visible_message(span_notice("[user] shakes the orb."), span_notice("I shake the orb."))
 
 	var/turf/T = get_turf(src)
-	var/list/florish_message = list("A brilliant question, truelee...", "Hrm... allow me to PONDER this question...", "BAH, to thynk my wisdom is wasted on such a question...", "I SUPPOSE I can contemplate this...", "You know I used to be a GRANDMASTER?", "I miss my wyfe...", "Hrm! Allow me to ponder... WOOOSHH WHHSHWOOOSH, WHOOSSSHH...", "Whatte? MUST I ponder this? Fyne...", "TO THINK my ABILITIES could be used for FAR BETTER THINGS THAN SUCH a SIMPLE QUESTION... alas...", "Yeeees, Yeeeeees. I will answer your question you fool...")
-	var/list/arcyne_wisdom = list("THE ANSWER IS YES.", "Maybe? It is uncertain.", "Yeeeeeeees.", "Absolutely not, now unhand me.", "No.", "I am so tired, ask me later.", "I COULD HAVE BEEN A LYCH AT THIS POINT BUT NO, I HAVE TO ANSWER YOUR FOOLISH QUESTI- sure whatever.", "Perhaps another Magos should ask.", "No, you weerdoe.", "PERHAPS. Perhaps...")
+	var/static/list/florish_message = list("A brilliant question, truelee...", "Hrm... allow me to PONDER this question...", "BAH, to thynk my wisdom is wasted on such a question...", "I SUPPOSE I can contemplate this...", "You know I used to be a GRANDMASTER?", "I miss my wyfe...", "Hrm! Allow me to ponder... WOOOSHH WHHSHWOOOSH, WHOOSSSHH...", "Whatte? MUST I ponder this? Fyne...", "TO THINK my ABILITIES could be used for FAR BETTER THINGS THAN SUCH a SIMPLE QUESTION... alas...", "Yeeees, Yeeeeees. I will answer your question you fool...")
+	var/static/list/arcyne_wisdom = list("THE ANSWER IS YES.", "Maybe? It is uncertain.", "Yeeeeeeees.", "Absolutely not, now unhand me.", "No.", "I am so tired, ask me later.", "I COULD HAVE BEEN A LYCH AT THIS POINT BUT NO, I HAVE TO ANSWER YOUR FOOLISH QUESTI- sure whatever.", "Perhaps another Magos should ask.", "No, you weerdoe.", "PERHAPS. Perhaps...", "Myees.", "Perchance...", "Only if Noc is risen.", "Only if Astrata is risen", "Only if you can see Jove.", "Only if you can see in the dark.", "Only if you have a tail.", "Have you seen a goblin todae?", "Find a book and read the first word of the first paragraph. THIS is your answer.", "You cannot HANDLE the truth.")
 
 	if(!HAS_TRAIT(user, TRAIT_ARCYNE))
-		visible_message(span_warningbig("FOOL, you are no Wyzard, I'm not LEGALLY BOUND to answer to your QUESTIONS, unhand me at this instant."))
+		visible_message(span_say("<span style='color:#72cbff'>[src]</span> screams, \"FOOL, you are no Wyzard! I'm not LEGALLY BOUND to answer to your QUESTIONS, unhand me at this INSTANT!\""))
 		user.dropItemToGround(src)
 		playsound(src, 'sound/combat/hits/onglass/glassbreak (2).ogg', 100)
 		qdel(src)
 		return
 	else
-		visible_message(span_say("[src] bellows \"[pick(florish_message)]\""))
+		visible_message(span_say("<span style='color:#72cbff'>[src]</span> bellows, \"[pick(florish_message)]\""))
 		sleep(rand(1 SECONDS, 5 SECONDS))
-		visible_message(span_say("[src] answers \"[pick(arcyne_wisdom)]\""))
+		visible_message(span_say("<span style='color:#72cbff'>[src]</span> answers, \"[pick(arcyne_wisdom)]\""))
 		sleep(2 SECONDS)
-		visible_message(span_say("[src] says \"NOW, I must AWAY. Other Wyzards need my wisdom.\""))
+		visible_message(span_say("<span style='color:#72cbff'>[src]</span> declares, \"NOW, I must AWAY. Other Wyzards need my wisdom.\""))
 		sleep(1 SECONDS)
 		playsound(src, 'sound/combat/tempo_loss.ogg', 100)
 		visible_message(span_emote("[src] poofs in a puff of smoke."))

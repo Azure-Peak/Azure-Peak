@@ -23,16 +23,23 @@
 	var/max_hp = pawn.maxHealth
 
 	pawn.visible_message(span_danger("[pawn]"+heal_message))
-	if(do_after(pawn, 8 SECONDS, target = pawn)) //maybe better to just give healing buff here. After 8 seconds, small heal
+	if(do_after(pawn, 8 SECONDS, target = pawn, extra_checks = CALLBACK(src, PROC_REF(undisturbed), controller, world.time))) //maybe better to just give healing buff here. After 8 seconds, small heal
 		pawn.bleed_rate = pawn.bleed_rate - (max_hp * bleed_clot)
 		pawn.bleed_rate = clamp(pawn.bleed_rate, 0, max_hp)
 		pawn.adjustBruteLoss( (max_hp * -brute_heal) )
 		pawn.health = clamp(pawn.health, 0, max_hp)
 		pawn.adjust_fire_stacks(-DEFAULT_FIRE_HEAL)
-		pawn.blood_volume += pawn.blood_volume + DEFAULT_BLOOD_RECOVERY
+		pawn.blood_volume += DEFAULT_BLOOD_RECOVERY
 		pawn.blood_volume = clamp(pawn.blood_volume, 0, BLOOD_VOLUME_NORMAL)
 
 	return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_SUCCEEDED
+
+/datum/ai_behavior/simple_rest_and_recuperate/proc/undisturbed(datum/ai_controller/controller, rest_started)
+	if(QDELETED(controller))
+		return FALSE
+	if(controller.blackboard[BB_BASIC_MOB_CURRENT_TARGET])
+		return FALSE
+	return controller.blackboard[BB_LAST_HIT_TIME] < rest_started
 
 #undef DEFAULT_BLEED_CLOT
 #undef DEFAULT_BRUTE_HEAL

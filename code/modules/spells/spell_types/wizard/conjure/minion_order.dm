@@ -17,6 +17,7 @@
 	button_icon = 'icons/mob/actions/mage_conjure.dmi'
 	name = "Conjurer's Mark"
 	desc = "Cast on someone to mark them friendly to your servants, or strip an existing mark. Cast on yourself to list your marked allies."
+	mechanics_desc = "Marking has a fixed 7-tile range and 1-second cooldown, with no Holy-skill scaling. It toggles your personal faction tag on a living target (except another conjured summon); targeting yourself lists currently marked allies. Marks do not have a timed duration in this spell and can be removed by casting on the marked target again."
 	button_icon_state = "primordial_mark"
 	sound = null
 	spell_color = GLOW_COLOR_ARCANE

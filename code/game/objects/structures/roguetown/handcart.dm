@@ -16,7 +16,7 @@
 	var/arbitrary_living_creature_weight = 10 // The arbitrary weight for any thing of a mob and living variety
 	var/upgrade_level = 0 // This is the carts upgrade level, capacity increases with upgrade level
 	/// Dense structures that may still be hauled in the cart (e.g. kegs).
-	var/list/cartloadable_structures = list(/obj/structure/fermentation_keg)
+	var/list/cartloadable_structures = list(/obj/structure/fermentation_keg, /obj/structure/haybale)
 	/// Arbitrary weight a cartloadable structure takes up in the cart.
 	var/structure_weight = 20
 	facepull = FALSE

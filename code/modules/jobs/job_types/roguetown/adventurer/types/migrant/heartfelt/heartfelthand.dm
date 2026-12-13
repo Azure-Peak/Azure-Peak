@@ -39,6 +39,9 @@
 	Earning your accolades through military tactics and victories, you're renowned for your leadership in battle."
 	outfit = /datum/outfit/job/roguetown/heartfelt/hand/marshal
 	category_tags = list(CTAG_HFT_HAND)
+	subclass_choices = list(
+		/datum/class_choice/knight_helm,
+	)
 	traits_applied = list(TRAIT_HEAVYARMOR, TRAIT_NOBLE, TRAIT_HEARTFELT, TRAIT_STEELHEARTED)
 	subclass_stats = list(
 		STATKEY_STR = 2,
@@ -86,22 +89,6 @@
 	if(H.mind)
 		H.mind.AddSpell(new /obj/effect/proc_holder/spell/self/convertrole/heartfelt)
 		add_verb(H, list(/mob/living/carbon/human/mind/proc/setordersheartfelt))
-
-	var/helmet = list("Etruscan Bascinet","Volf Plate Helmet","Beak Helmet","Visored Sallet","Snouted Visored Sallet",)
-	var/helmet_choice = tgui_input_list(H, "Choose your Helm.", "TAKE UP HELMS", helmet)
-	switch(helmet_choice)
-		if("Etruscan Bascinet")
-			head = /obj/item/clothing/head/roguetown/helmet/bascinet/etruscan
-		if("Volf Plate Helmet")
-			head = /obj/item/clothing/head/roguetown/helmet/heavy/volfplate
-		if("Beak Helmet") // GUUUUTS NO GUTS NOOOOO
-			head = /obj/item/clothing/head/roguetown/helmet/heavy/beakhelm
-		if("Visored Sallet")
-			head = /obj/item/clothing/head/roguetown/helmet/sallet/visored
-		if("Snouted Visored Sallet")
-			head = /obj/item/clothing/head/roguetown/helmet/sallet/visored/snouted
-		else
-			head = /obj/item/clothing/head/roguetown/helmet/bascinet/etruscan
 
 /***************************************************************/
 // STEWARD //

@@ -19,10 +19,6 @@
 		/datum/advclass/trader/harlequin,
 		/datum/advclass/jester,
 	)
-	eligible_regions = list(
-		THREAT_REGION_AZURE_GROVE,
-		THREAT_REGION_AZUREAN_COAST,
-	)
 	bundle_pools = list(
 		"spirits" = list(
 			/obj/item/reagent_containers/glass/bottle/rogue/beer/jagdtrunk,

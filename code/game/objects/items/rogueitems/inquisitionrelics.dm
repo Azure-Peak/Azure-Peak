@@ -68,7 +68,7 @@
 /obj/item/psydonmusicbox/get_examine_highlight_status()
 	// If we are not crankin' that shit... its just a musical box, nothing weird.
 	if(cranking_true_nature == FALSE)
-		return null
+		return ..()
 	// Otherwise, it's obvious this thing is torturing souls and is fucked up and evil.
 	else
 		return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_INQUIS_CHURNER)
@@ -359,7 +359,7 @@ Inquisitorial armory down here
 		. += span_info("It is gone.")
 
 /obj/item/flashlight/flare/torch/lantern/psycenser/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_VIBE_GOLGATHA, VIBEDESC_GOLGATHA)
+	return (..() || list(EXAMINEHIGHLIGHT_VIBE_GOLGATHA, VIBEDESC_GOLGATHA))
 
 /obj/item/flashlight/flare/torch/lantern/psycenser/getonmobprop(tag)
 	. = ..()
@@ -422,6 +422,8 @@ Inquisitorial armory down here
 		user.visible_message(span_warningbig("[user] smashes the exposed [src], shattering the shard of SYON!"))
 		user.visible_message(span_blue(pick("WHY--!!","SYON BLAS--!!","ENDU--!!","ENDURE THI--!!","WHAT THE F--!!","OH MY ALLFA--!!","OH PSYDO--!!","KABOO--!!","MASHALLA--!!","OH ADONA--!!","OH SHI--!!","PSYDO--!!","PSYDON BLAS--!!")))
 		explosion(get_turf(A), extreme_impact_range = 3, heavy_impact_range = 5, light_impact_range = 6, flame_range = 3, flash_range = 6, smoke = FALSE)
+		record_round_statistic(STATS_BOMBS_EXPLODED) //lmao
+		record_round_statistic(STATS_PSYCENSER_EXPLODE)
 		fuel = 0
 		turn_off()
 		icon_state = "psycenser-broken"

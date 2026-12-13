@@ -107,10 +107,11 @@
 
 	var/admin_info = " ([s_ckey]) [ADMIN_FLW(S)]"
 	var/prefix_text = span_prefix("[pfx]:")
+	var/badge = donator_chat_badge(s_ckey)
 
-	var/msg_reg = "<font color='#9DCCFF'><b>[prefix_text] <EM>[s_name] → [recipient_label]:</EM> <span class='message'>[msg]</span></b></font>"
-	var/msg_adm = "<font color='#9DCCFF'><b>[prefix_text] <EM>[s_name][admin_info] → [recipient_admin_label]:</EM> <span class='message'>[msg]</span></b></font>"
-	var/msg_rem = "<font color='#2F74A8'><b>(R) [prefix_text] <EM>[s_name][admin_info] → [recipient_admin_label]:</EM> <span class='message'>[msg]</span></b></font>"
+	var/msg_reg = "<font color='#9DCCFF'><b>[prefix_text] [badge]<EM>[s_name] → [recipient_label]:</EM> <span class='message'>[msg]</span></b></font>"
+	var/msg_adm = "<font color='#9DCCFF'><b>[prefix_text] [badge]<EM>[s_name][admin_info] → [recipient_admin_label]:</EM> <span class='message'>[msg]</span></b></font>"
+	var/msg_rem = "<font color='#2F74A8'><b>(R) [prefix_text] [badge]<EM>[s_name][admin_info] → [recipient_admin_label]:</EM> <span class='message'>[msg]</span></b></font>"
 
 	var/list/seen = list()
 
@@ -197,6 +198,7 @@
 	var/prefix = ""
 
 	mob.log_talk(msg, LOG_LOOC)
+	var/badge = donator_chat_badge(ckey)
 
 	if(wp == 0)
 		prefix = "LOOC"
@@ -218,8 +220,8 @@
 		var/turf/speakturf = get_turf(M)
 		var/turf/sourceturf = get_turf(usr)
 		if(wp == 1 && (M in range (7, src)))
-			to_chat(C, "<font color='["#6699CC"]'><b><span class='prefix'>[prefix]:</span> <EM>[src.mob.name][added_text]:</EM> <span class='message'>[msg]</span></b></font>")
+			to_chat(C, "<font color='["#6699CC"]'><b><span class='prefix'>[prefix]:</span> [badge]<EM>[src.mob.name][added_text]:</EM> <span class='message'>[msg]</span></b></font>")
 		else if(speakturf in get_hear(7, sourceturf))
-			to_chat(C, "<font color='["#6699CC"]'><b><span class='prefix'>[prefix]:</span> <EM>[src.mob.name][added_text]:</EM> <span class='message'>[msg]</span></b></font>")
+			to_chat(C, "<font color='["#6699CC"]'><b><span class='prefix'>[prefix]:</span> [badge]<EM>[src.mob.name][added_text]:</EM> <span class='message'>[msg]</span></b></font>")
 		else if(is_admin == 1)
-			to_chat(C, "<font color='["#6699CC"]'><b>(R) <span class='prefix'>[prefix]:</span> <EM>[src.mob.name][added_text]:</EM> <span class='message'>[msg]</span></b></font>")
+			to_chat(C, "<font color='["#6699CC"]'><b>(R) <span class='prefix'>[prefix]:</span> [badge]<EM>[src.mob.name][added_text]:</EM> <span class='message'>[msg]</span></b></font>")

@@ -876,6 +876,15 @@ Byond.subscribeTo('update_stat', (payload) => {
   }
 });
 
+var stat_help_labels = ['STR', 'PER', 'INT', 'CON', 'WIL', 'SPD', 'FOR'];
+
+function make_stat_help_onclick(stat) {
+  return () => {
+    Byond.sendMessage('Stat-Help', { stat: stat });
+    restoreFocus();
+  };
+}
+
 function draw_stats() {
   statcontentdiv.textContent = '';
   var table = document.createElement('table');
@@ -887,8 +896,13 @@ function draw_stats() {
       div.textContent = text;
     } else {
       var label = text.substring(0, idx);
+      var stat = label.trim();
       var span = document.createElement('span');
-      span.className = 'stat-label stat-label-' + label.trim().toLowerCase();
+      span.className = 'stat-label stat-label-' + stat.toLowerCase();
+      if (stat_help_labels.includes(stat)) {
+        span.className += ' stat-help';
+        span.onclick = make_stat_help_onclick(stat);
+      }
       span.textContent = label + ':';
       div.appendChild(span);
       div.appendChild(document.createTextNode(text.substring(idx + 1)));

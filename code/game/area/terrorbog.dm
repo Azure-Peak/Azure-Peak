@@ -86,6 +86,7 @@
 	droning_sound_night = null
 	deathsight_message = "a wretched, fetid bog"
 	loot_budget = LOOT_BUDGET_BOGMANFORT
+	ceiling_protected = TRUE
 
 /area/rogue/indoors/shelter/bog/skeletonfort
 	icon_state = "bog"
@@ -94,6 +95,7 @@
 	droning_sound_night = null
 	deathsight_message = "a wretched, fetid bog"
 	loot_budget = LOOT_BUDGET_SKELETONFORT
+	ceiling_protected = TRUE
 
 /area/rogue/indoors/shelter/bog_hag
 	name = "Hag hut"

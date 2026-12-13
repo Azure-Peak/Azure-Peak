@@ -154,6 +154,15 @@
 	desc = "I have mail waiting for me at the HERMES."
 	icon_state = "mail"
 
+/datum/status_effect/ugotmail/parcel
+	id = "parcel"
+	alert_type = /atom/movable/screen/alert/status_effect/ugotmail/parcel
+
+/atom/movable/screen/alert/status_effect/ugotmail/parcel
+	name = "Parcel"
+	desc = "I have a parcel waiting for me at the HERMES."
+	icon_state = "parcel"
+
 //Xylix Gambling
 /datum/status_effect/wheel
 	id = "lucky(?)"

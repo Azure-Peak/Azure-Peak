@@ -116,6 +116,7 @@
 	name = "Gift of Malum"
 	desc = "Grant a target the ability to invoke Malum armor reinforcement. \
 	Armor reinforcements causes pickuppable armor repair shards to be dropped when the target's armor is damaged."
+	mechanics_desc = "Grants a different living target a one-use reinforcement ability. Activating it protects the target's worn armor for up to 15 minutes or until 300 total integrity has been repaired; armor damage creates collectible repair shards. The granted ability has a 1-hour cooldown and consumes itself on use. No Holy-skill scaling is coded."
 	background_icon = 'icons/mob/actions/malummiracles.dmi'
 	button_icon = 'icons/mob/actions/malummiracles.dmi'
 	button_icon_state = "malum_gift"

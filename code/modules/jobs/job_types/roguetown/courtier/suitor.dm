@@ -172,6 +172,9 @@
 		/datum/skill/misc/reading = SKILL_LEVEL_EXPERT,
 		/datum/skill/misc/riding = SKILL_LEVEL_JOURNEYMAN,
 	)
+	subclass_choices = list(
+		/datum/class_choice/gallant_weapon,
+	)
 
 /datum/outfit/job/roguetown/suitor/gallant/pre_equip(mob/living/carbon/human/H)
 	..()
@@ -197,19 +200,16 @@
 		H.mind.add_antag_datum(new_antag)*/
 	if(H.mind)
 		SStreasury.grant_savings(ECONOMIC_RICH, H)
-	var/weapons = list( // All decorated/gilded weapons, rich pompous ass that you are trying to pretend to be.
-	"Sabre",
-	"Rapier",
-	"Arming Sword"
+
+/datum/class_choice/gallant_weapon
+	name = "Weapon"
+	desc = "ARMS TO INVITE ENVY"
+	slot = "r_hand"
+	options = list( // All decorated/gilded weapons, rich pompous ass that you are trying to pretend to be.
+		"Sabre" = /obj/item/rogueweapon/sword/sabre/dec,
+		"Decorated Rapier" = /obj/item/rogueweapon/sword/rapier/dec,
+		"Decorated Arming Sword" = /obj/item/rogueweapon/sword/decorated,
 	)
-	var/weapon_choice = tgui_input_list(H, "Choose your weapon.", "ARMS TO INVITE ENVY", weapons)
-	switch(weapon_choice)
-		if("Sabre")
-			H.put_in_hands(new /obj/item/rogueweapon/sword/sabre/dec)
-		if("Rapier")
-			H.put_in_hands(new /obj/item/rogueweapon/sword/rapier/dec)
-		if("Arming Sword")
-			H.put_in_hands(new /obj/item/rogueweapon/sword/decorated)
 
 
 /obj/item/clothing/head/roguetown/roguehood/shalal/hijab/gallant

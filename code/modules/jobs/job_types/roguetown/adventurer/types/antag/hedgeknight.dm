@@ -7,6 +7,9 @@
 	category_tags = list(CTAG_BANDIT)
 	maximum_possible_slots = 1 //Boss, you killed a squire. AMAZING this right here is why you are the best Boss!
 	cmode_music = 'sound/music/cmode/antag/combat_thewall.ogg' // big chungus gets the wall too
+	subclass_choices = list(
+		/datum/class_choice/hedgeknight_weapon,
+	)
 	traits_applied = list(TRAIT_HEAVYARMOR, TRAIT_NOBLE) //Heavy armour gives medium already
 	subclass_stats = list(
 		STATKEY_CON = 3, //dark souls 3 dual greatshield moment
@@ -53,23 +56,29 @@
 					)
 
 	H.adjust_blindness(-3)
-	var/weapons = list("Flameberge", "Polemace", "Poleaxe", "Polehammer")
-	var/weapon_choice = tgui_input_list(H, "Choose your weapon.", "TAKE UP ARMS", weapons)
 	H.set_blindness(0)
-	switch(weapon_choice)//Knight Captain equivalent pmuch
-		if("Flameberge")
-			r_hand = /obj/item/rogueweapon/greatsword/grenz/flamberge
-			backl = /obj/item/rogueweapon/scabbard/gwstrap
-			H.adjust_skillrank_up_to(/datum/skill/combat/swords, 5, TRUE)
-		if("Polemace")
-			r_hand = /obj/item/rogueweapon/mace/goden/steel
-			backl = /obj/item/rogueweapon/scabbard/gwstrap
-			H.adjust_skillrank_up_to(/datum/skill/combat/maces, 5, TRUE)
-		if("Poleaxe")
-			beltr = /obj/item/rogueweapon/greataxe/steel/knight
-			backl = /obj/item/rogueweapon/scabbard/gwstrap
-			H.adjust_skillrank_up_to(/datum/skill/combat/axes, 5, TRUE)
-		if("Polehammer")
-			r_hand = /obj/item/rogueweapon/eaglebeak
-			backl = /obj/item/rogueweapon/scabbard/gwstrap
-			H.adjust_skillrank_up_to(/datum/skill/combat/polearms, 5, TRUE) //This will NOT have any far reaching consequences
+
+/datum/class_choice/hedgeknight_weapon
+	name = "Weapon"
+	options = list( //Knight Captain equivalent pmuch
+		"Flamberge" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_MASTER),
+			"r_hand" = /obj/item/rogueweapon/greatsword/grenz/flamberge,
+			"backl" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+		"Grand Mace" = list(
+			"skills" = list(/datum/skill/combat/maces = SKILL_LEVEL_MASTER),
+			"r_hand" = /obj/item/rogueweapon/mace/goden/steel,
+			"backl" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+		"Poleaxe" = list(
+			"skills" = list(/datum/skill/combat/axes = SKILL_LEVEL_MASTER),
+			"r_hand" = /obj/item/rogueweapon/greataxe/steel/knight,
+			"backl" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+		"Eagle's Beak" = list(
+			"skills" = list(/datum/skill/combat/polearms = SKILL_LEVEL_MASTER), //This will NOT have any far reaching consequences
+			"r_hand" = /obj/item/rogueweapon/eaglebeak,
+			"backl" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+	)

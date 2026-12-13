@@ -20,7 +20,6 @@
 	base_intents = list(/datum/intent/simple/bite/drider)
 	health = DRIDER_HEALTH
 	maxHealth = DRIDER_HEALTH
-	milkies = FALSE
 	melee_damage_lower = 50
 	melee_damage_upper = 70
 	STASPD = 15
@@ -78,7 +77,7 @@
 	var/obj/structure/vine/SV = locate(/obj/structure/vine) in loc
 	if(SV)
 		SV.eat(src)
-		food = max(food + 30, 100)
+		food = min(food + LIVESTOCK_FOOD_PER_MEAL, LIVESTOCK_FOOD_CAP)
 
 /mob/living/simple_animal/hostile/retaliate/rogue/drider/Life()
 	..()

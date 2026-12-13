@@ -184,6 +184,7 @@
 /datum/action/cooldown/spell/mending/malum
 	name = "Reforge"
 	desc = "Uses divine power to mend an item, prosthetic or artificial being."
+	mechanics_desc = "Reforge scales with Intelligence, not Holy skill, and takes 4 seconds of uninterrupted concentration. A repairable item regains (0.30 + clamp(Intelligence x 0.01, 0.01, 0.90)) x its maximum integrity, capped at full integrity; broken items and damaged coverage are restored when fully repaired. On an Ironman target, brute and burn are calculated separately as max(5, round(5 x (5 + 0.3 x Intelligence) x (1 - 0.9 x min(current damage / 300, 1)))). On a human with a damaged prosthetic, the first damaged robotic limb regains round(5 + 0.12 x Intelligence squared) brute and burn. No other limb is repaired by the same cast."
 	background_icon = 'icons/mob/actions/malummiracles.dmi'
 	button_icon = 'icons/mob/actions/malummiracles.dmi'
 	button_icon_state = "repair"

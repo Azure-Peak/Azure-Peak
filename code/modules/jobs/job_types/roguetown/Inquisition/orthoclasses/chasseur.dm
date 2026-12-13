@@ -8,6 +8,11 @@
 	category_tags = list(CTAG_ORTHODOXIST)
 	subclass_languages = list(/datum/language/otavan)
 	cmode_music = 'sound/music/templarofpsydonia.ogg'
+	subclass_choices = list(
+		/datum/class_choice/chasseur_weapon,
+		/datum/class_choice/chasseur_bow,
+		/datum/class_choice/psydonic_munitions,
+	)
 	traits_applied = list(
 		TRAIT_MEDIUMARMOR,
 		TRAIT_PSYDONITE
@@ -41,7 +46,6 @@
 
 /datum/outfit/job/roguetown/chasseur/pre_equip(mob/living/carbon/human/H, visualsOnly)
 	..()
-	has_loadout = TRUE
 	head = /obj/item/clothing/head/roguetown/helmet/heavy/ornate/sallet
 	head_decor = list(/obj/item/clothing/head/roguetown/headband/bloodied)
 	armor = /obj/item/clothing/suit/roguetown/armor/plate/cuirass/fluted/ornate
@@ -68,42 +72,48 @@
 
 	change_origin(H, /datum/virtue/origin/otava, "Holy order")
 
-/datum/outfit/job/roguetown/chasseur/choose_loadout(mob/living/carbon/human/H)
-	. = ..()
-	var/weapons = list("Psydonic Arming Sword", "Psydonic Shortsword", "Psydonic War Axe")
-	var/weapon_choice = tgui_input_list(H, "Choose your WEAPON.", "TAKE UP PSYDON'S ARMS.", weapons)
-	switch(weapon_choice)
-		if("Psydonic Arming Sword")
-			H.put_in_hands(new /obj/item/rogueweapon/sword/silver/psy)
-			H.put_in_hands(new /obj/item/rogueweapon/scabbard/sword)
-			H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_EXPERT, TRUE)
-		if("Psydonic Shortsword")
-			H.put_in_hands(new /obj/item/rogueweapon/sword/short/silver/psy)
-			H.put_in_hands(new /obj/item/rogueweapon/scabbard/sword)
-			H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_EXPERT, TRUE)
-		if("Psydonic War Axe")
-			H.put_in_hands(new /obj/item/rogueweapon/stoneaxe/battle/silver/psy)
-			var/obj/item/hip = H.beltr
-			qdel(H.belt)
-			H.equip_to_slot_or_del(new /obj/item/storage/belt/rogue/leather/tossbelt/tomahawk/black/psy, SLOT_BELT, TRUE)
-			if(hip)
-				H.equip_to_slot_or_del(hip, SLOT_BELT_R, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/combat/axes, SKILL_LEVEL_EXPERT, TRUE)
+/datum/class_choice/chasseur_weapon
+	name = "Weapon"
+	desc = "TAKE UP PSYDON'S ARMS."
+	options = list(
+		"Psydonic Arming Sword" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/sword/silver/psy,
+			"l_hand" = /obj/item/rogueweapon/scabbard/sword,
+		),
+		"Psydonic Shortsword" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/sword/short/silver/psy,
+			"l_hand" = /obj/item/rogueweapon/scabbard/sword,
+		),
+		"Psydonic War Axe" = list(
+			"skills" = list(/datum/skill/combat/axes = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/stoneaxe/battle/silver/psy,
+			"belt" = /obj/item/storage/belt/rogue/leather/tossbelt/tomahawk/black/psy,
+		),
+	)
 
-	var/bows = list("Crossbow - Access To Special Bolts", "Siegebow - Greater Damage, Structurebreaker")
-	var/bow_choice = tgui_input_list(H, "Choose your BOW.", "TAKE UP PSYDON'S ARCAGE.", bows)
-	switch(bow_choice)
-		if("Crossbow - Access To Special Bolts")
-			H.equip_to_slot_or_del(new /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow, SLOT_BACK_L, TRUE)
-			var/quivers = list("Bolts - Steel-Tipped", "Sunderbolts - Silver-Tipped, Halved Damage", "Pyrobolts - Incendiary-Tipped, Minimal Damage")
-			var/bolt_choice = tgui_input_list(H, "Choose your MUNITIONS.", "TAKE UP PSYDON'S MISSILES.", quivers)
-			switch(bolt_choice)
-				if("Bolts - Steel-Tipped")
-					H.equip_to_slot_or_del(new /obj/item/quiver/bolt/standard, SLOT_BELT_L, TRUE)
-				if("Sunderbolts - Silver-Tipped, Halved Damage")
-					H.equip_to_slot_or_del(new /obj/item/quiver/bolt/holy, SLOT_BELT_L, TRUE)
-				if("Pyrobolts - Incendiary-Tipped, Minimal Damage")
-					H.equip_to_slot_or_del(new /obj/item/quiver/bolt/pyro, SLOT_BELT_L, TRUE)
-		if("Siegebow - Greater Damage, Structurebreaker")
-			H.equip_to_slot_or_del(new /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/heavy, SLOT_BACK_L, TRUE)
-			H.equip_to_slot_or_del(new /obj/item/quiver/bolt/heavy/stake, SLOT_BELT_L, TRUE)
+/datum/class_choice/chasseur_bow
+	name = "Bow"
+	desc = "TAKE UP PSYDON'S ARCAGE."
+	options = list(
+		"Crossbow" = list(
+			"desc" = "Access To Special Bolts",
+			"backl" = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow,
+		),
+		"Siegebow" = list(
+			"desc" = "Greater Damage, Structurebreaker",
+			"backl" = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/heavy,
+			"beltl" = /obj/item/quiver/bolt/heavy/stake,
+		),
+	)
+
+/datum/class_choice/psydonic_munitions
+	name = "Munitions"
+	desc = "TAKE UP PSYDON'S MISSILES."
+	requires = list("Bow" = "Crossbow")
+	options = list(
+		"Bolts" = list("desc" = "Steel-Tipped", "beltl" = /obj/item/quiver/bolt/standard),
+		"Sunderbolts" = list("desc" = "Silver-Tipped, Halved Damage", "beltl" = /obj/item/quiver/bolt/holy),
+		"Pyrobolts" = list("desc" = "Incendiary-Tipped, Minimal Damage", "beltl" = /obj/item/quiver/bolt/pyro),
+	)

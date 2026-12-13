@@ -494,6 +494,34 @@
 #undef DO_NOT_QDEL
 #undef FORCE_QDEL
 
+/obj/projectile/proc/get_blast_radius()
+	return 0
+
+/obj/projectile/proc/landing_blast_turfs()
+	if(!arcshot || !isturf(original))
+		return null
+	var/blast_radius = get_blast_radius()
+	if(blast_radius <= 0)
+		return null
+	return RANGE_TURFS(blast_radius, original)
+
+/obj/projectile/proc/flight_warning_turfs()
+	var/turf/aimed_turf = get_turf(original)
+	if(arcshot)
+		return aimed_turf ? list(aimed_turf) : list()
+	var/turf/start = get_turf(src)
+	var/turf/far_end = get_turf_in_angle(Angle, start, min(range, RANGED_EVADE_NOTICE_RANGE))
+	if(!start || !far_end)
+		return aimed_turf ? list(aimed_turf) : list()
+	var/list/warned = list()
+	for(var/turf/on_path as anything in getline(start, far_end))
+		if(on_path == start)
+			continue
+		if(on_path.density)
+			break
+		warned += on_path
+	return warned
+
 /obj/projectile/proc/select_target(turf/T, atom/target)			//Select a target from a turf.
 	if((original in T) && can_hit_target(original, permutated, TRUE, TRUE))
 		return original
@@ -572,6 +600,10 @@
 		pixel_move(1, FALSE)
 
 /obj/projectile/proc/fire(angle, atom/direct_target)
+	var/turf/starting = get_turf(src)
+	if(!starting)
+		qdel(src)
+		return
 	if(fired_from)
 		SEND_SIGNAL(fired_from, COMSIG_PROJECTILE_BEFORE_FIRE, src, original)
 	//If no angle needs to resolve it from xo/yo!
@@ -586,7 +618,6 @@
 		setAngle(angle)
 	if(spread)
 		setAngle(Angle + ((rand() - 0.5) * spread))
-	var/turf/starting = get_turf(src)
 	if(isnull(Angle))	//Try to resolve through offsets if there's no angle set.
 		if(isnull(xo) || isnull(yo))
 			stack_trace("WARNING: Projectile [type] deleted due to being unable to resolve a target after angle was null!")
@@ -605,6 +636,10 @@
 	trajectory = new(starting.x, starting.y, starting.z, pixel_x, pixel_y, Angle, SSprojectiles.global_pixel_speed)
 	last_projectile_move = world.time
 	fired = TRUE
+	if(!hitscan)
+		for(var/turf/warned_turf as anything in (landing_blast_turfs() || flight_warning_turfs()))
+			for(var/mob/living/aimed_at in warned_turf)
+				SEND_SIGNAL(aimed_at, COMSIG_LIVING_PROJECTILE_INCOMING, src)
 	if(hitscan)
 		process_hitscan()
 	if(!(datum_flags & PROCESSING_PROJECTILE))

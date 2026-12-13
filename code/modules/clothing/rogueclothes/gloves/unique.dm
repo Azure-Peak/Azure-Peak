@@ -174,6 +174,13 @@
 	max_integrity = 150
 	unarmed_bonus = 10//So they are better how they used to be
 
+/obj/item/clothing/gloves/roguetown/knuckles/ravox
+	name = "\"Judge\" and \"Jury\""
+	desc = "A pair of sanctified fighting gloves, bound in justiciar's red. An ancient design for the most primal form of censure.<br>The crime was terrible, the evidence is clear. Your peers consider all, for His court demands it. The sentence is read. Justice requires retribution. Justice requires you.<br>Break this demon, shatter this saint. Strike with sorrow, tearful condemner, and mourn the tragedy of the fool before you. This is the duty of the honourable, the deed of a killer. Justice stands immortal."
+	icon_state = "ravoxknuckle"
+	max_integrity = 150
+	unarmed_bonus = 10
+
 /obj/item/clothing/gloves/roguetown/knuckles/blacksteel
 	name = "blacksteel knuckles"
 	desc = "Take that, taste the pain!"

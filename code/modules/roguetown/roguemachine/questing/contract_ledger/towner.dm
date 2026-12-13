@@ -102,15 +102,13 @@
 			out += n
 	return out
 
-/proc/towner_bearer_summary(tier, datum/quest/kill/recovery/towner/proto)
+/proc/towner_bearer_summary(tier)
 	. = "combat & distance pay"
 	var/bonus = round((get_towner_tier_term(tier, "flat_bonus") || 0) * TOWNER_REWARD_MULT)
 	if(bonus > 0)
 		. += " + [bonus]m bonus"
-	if(proto)
-		var/list/waves = proto.tier_tp_budgets[tier]
-		if(length(waves) > 1)
-			. += ", [length(waves)] waves"
+	if(get_towner_tier_term(tier, "streams"))
+		. += ", fought until their leader falls"
 	var/fellowship = get_towner_tier_term(tier, "fellowship")
 	if(fellowship)
 		. += ", needs a fellowship of [fellowship]"
@@ -155,6 +153,19 @@
 	cache[posting_type] = out
 	return out
 
+/proc/build_towner_region_listing()
+	var/list/out = list()
+	for(var/region_name in GLOB.towner_region_haul_mults)
+		var/datum/threat_region/TR = SSregionthreat.get_region(region_name)
+		if(!TR)
+			continue
+		out += list(list(
+			"name" = TR.region_name,
+			"foes_pct" = round((min(TR.tp_budget_multiplier, TOWNER_MAX_REGION_TP_MULT) - 1) * 100, 1),
+			"haul_pct" = round((get_towner_region_haul_mult(TR.region_name) - 1) * 100, 1),
+		))
+	return out
+
 /proc/build_towner_posting_listing(mob/user)
 	var/list/out = list()
 	var/list/prototypes = get_towner_prototypes()
@@ -165,7 +176,7 @@
 		for(var/tier in GLOB.towner_posting_tiers)
 			tiers[tier] = list(
 				"cost" = towner_posting_cost(tier, funder),
-				"bearer_summary" = towner_bearer_summary(tier, proto),
+				"bearer_summary" = towner_bearer_summary(tier),
 			)
 		out += list(list(
 			"type" = posting_type,
@@ -219,6 +230,16 @@
 			variety = vtable[1]
 	else
 		variety = null
+
+	var/datum/threat_region/chosen_region
+	if(params["region"])
+		if(!(params["region"] in chosen_proto.eligible_regions))
+			to_chat(poster, span_warning("That contract can't be posted for that region."))
+			return
+		chosen_region = SSregionthreat.get_region(params["region"])
+		if(!chosen_region)
+			return
+
 	var/cost = towner_posting_cost(tier, funder)
 	if(!cost)
 		return
@@ -260,12 +281,12 @@
 		record_round_statistic(STATS_PLEDGE_CONSUMED, cost)
 
 	var/to_hand = (params["delivery"] == "hand")
-	var/datum/quest/dispatched = SSquestpool.issue_towner_quest(chosen_type, poster, tier, to_hand, variety)
+	var/datum/quest/dispatched = SSquestpool.issue_towner_quest(chosen_type, poster, tier, to_hand, variety, chosen_region)
 	if(!dispatched)
 		SStreasury.mint(paying_fund, cost, "townsfolk contract posting refund (issue failure)", null, SStreasury.commitment_account(paying_fund))
 		if(funder == TOWNER_FUNDER_PLEDGE)
 			record_round_statistic(STATS_PLEDGE_CONSUMED, -cost)
-		to_chat(poster, span_warning("No landmark could take that contract. Your funds are refunded."))
+		to_chat(poster, span_warning("[chosen_region ? "[chosen_region.region_name] has no room for that contract" : "No landmark could take that contract"]. Your funds are refunded."))
 		return
 
 	dispatched.add_funding(paying_fund, cost)
@@ -276,4 +297,4 @@
 		to_chat(poster, span_notice("Contract drawn up: <b>[dispatched.title || dispatched.quest_type]</b> ([tier], [cost]m).[purse_note] Hand it to whoever you want to hire."))
 	else
 		to_chat(poster, span_notice("Contract posted: <b>[dispatched.title || dispatched.quest_type]</b> ([tier], [cost]m).[purse_note] Only you can open the recovered goods."))
-	log_game("[key_name(poster)] posted towner contract \"[dispatched.title || dispatched.quest_type]\" ([tier], [cost]m, [towner_funder_log_label(funder)], [to_hand ? "in hand" : "board"]).")
+	log_game("[key_name(poster)] posted towner contract \"[dispatched.title || dispatched.quest_type]\" ([tier], [cost]m, [towner_funder_log_label(funder)], [to_hand ? "in hand" : "board"], [chosen_region ? "picked [chosen_region.region_name]" : "any region"]).")

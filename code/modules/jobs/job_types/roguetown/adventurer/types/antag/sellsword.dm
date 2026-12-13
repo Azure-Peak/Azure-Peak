@@ -6,6 +6,10 @@
 	outfit = /datum/outfit/job/roguetown/bandit/sellsword
 	category_tags = list(CTAG_BANDIT)
 	cmode_music = 'sound/music/cmode/antag/combat_cutpurse.ogg' // cutpurse or deadly shadows...?
+	subclass_choices = list(
+		/datum/class_choice/sellsword_weapon,
+		/datum/class_choice/sellsword_helm,
+	)
 	traits_applied = list(TRAIT_MEDIUMARMOR)
 	subclass_stats = list(
 		STATKEY_STR = 2,
@@ -38,7 +42,6 @@
 	if (!(istype(H.patron, /datum/patron/inhumen/matthios)))	//This is the only class that forces Matthios. Needed for miracles + limited slot.
 		to_chat(H, span_warning("Matthios embraces me.. I must uphold his creed. I am his light in the darkness."))
 		H.set_patron(/datum/patron/inhumen/matthios)
-	head = snouthelm_pick(H, /obj/item/clothing/head/roguetown/helmet/sallet/visored/iron, /obj/item/clothing/head/roguetown/helmet/sallet/visored/iron/snouted)
 	neck = /obj/item/clothing/neck/roguetown/bevor/iron
 	cloak = /obj/item/clothing/cloak/tabard/stabard/dungeon
 	armor = /obj/item/clothing/suit/roguetown/armor/chainmail/iron
@@ -55,21 +58,33 @@
 
 	id = /obj/item/mattcoin
 	H.adjust_blindness(-3)
-	var/weapons = list("Kriegmesser & Buckler","Falchion & Kite Shield","Sword & Crossbow")
-	if(H.mind)
-		var/weapon_choice = tgui_input_list(H, "Choose your weapon.", "TAKE UP ARMS", weapons)
-		H.set_blindness(0)
-		switch(weapon_choice)
-			if("Kriegmesser & Buckler") //Grenzel
-				r_hand = /obj/item/rogueweapon/sword/long/kriegmesser
-				backl= /obj/item/rogueweapon/shield/buckler
-				beltr = /obj/item/rogueweapon/scabbard/sword
-			if("Falchion & Kite Shield") //Otavan
-				r_hand = /obj/item/rogueweapon/sword/short/falchion
-				backl= /obj/item/rogueweapon/shield/tower/metal
-				beltr = /obj/item/rogueweapon/scabbard/sword
-			if("Sword & Crossbow") //Etruscan
-				backl= /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow
-				beltr = /obj/item/quiver/bolt/standard
-				r_hand = /obj/item/rogueweapon/sword
-				beltl = /obj/item/rogueweapon/scabbard/sword
+	H.set_blindness(0)
+
+/datum/class_choice/sellsword_weapon
+	name = "Weapon"
+	options = list(
+		"Kriegsmesser & Buckler" = list( //Grenzel
+			"r_hand" = /obj/item/rogueweapon/sword/long/kriegmesser,
+			"backl" = /obj/item/rogueweapon/shield/buckler,
+			"beltr" = /obj/item/rogueweapon/scabbard/sword,
+		),
+		"Falchion & Kite Shield" = list( //Otavan
+			"r_hand" = /obj/item/rogueweapon/sword/short/falchion,
+			"backl" = /obj/item/rogueweapon/shield/tower/metal,
+			"beltr" = /obj/item/rogueweapon/scabbard/sword,
+		),
+		"Sword & Crossbow" = list( //Etruscan
+			"backl" = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow,
+			"beltr" = /obj/item/quiver/bolt/standard,
+			"r_hand" = /obj/item/rogueweapon/sword,
+			"beltl" = /obj/item/rogueweapon/scabbard/sword,
+		),
+	)
+
+/datum/class_choice/sellsword_helm
+	name = "Helm"
+	slot = "head"
+	options = list(
+		"Iron Visored Sallet" = /obj/item/clothing/head/roguetown/helmet/sallet/visored/iron,
+		"Iron Snouted Visored Sallet" = /obj/item/clothing/head/roguetown/helmet/sallet/visored/iron/snouted,
+	)

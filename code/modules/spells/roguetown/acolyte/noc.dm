@@ -29,6 +29,7 @@
 	name = "Nitevision"
 	desc = "Enhance the night vision of yourself and everyone around you for 15 minutes."
 	fluff_desc = "When the first men walked the world, they were not gifted with sight at night. They were preys to monsters and animals in the dark. Noc, in his infinite wisdom, bestowed upon humenity the gift of noc vision. And soon, the Magi followed suit and replicated it with magyck, as is His vision."
+	mechanics_desc = "Applies night vision for 15 minutes to the caster and living mobs within 1 tile. It has no Holy-skill scaling."
 	button_icon_state = "noc_sight"
 	sound = 'sound/magic/haste.ogg'
 	glow_intensity = GLOW_INTENSITY_LOW
@@ -73,6 +74,7 @@
 	name = "Enlightenment"
 	desc = "Invoke a lesser form of the Moonlight Dance, temporarily increasing intelligence of your target. \
 	Scales with holy skill and grows much more effective at nite."
+	mechanics_desc = "Applies an Intelligence bonus for 2 minutes (4 minutes at night) to a living target. INT is +2 at nonzero skill normally (0 at skill 0), reduced by 1 during the day; at night it is +2 for skill levels 0–2 or +skill level above 2. Dawn and dusk do not change the normal value. No other scaling is coded."
 	button_icon_state = "moon_light"
 	sound = 'sound/magic/clang.ogg'
 	glow_intensity = GLOW_INTENSITY_LOW
@@ -153,6 +155,7 @@
 /datum/action/cooldown/spell/noc/invisibility
 	name = "Moon Shroud"
 	desc = "Make another (or yourself) invisible for some time. Duration scales with holy skill. Casting, attacking or being attacked will cancel the duration."
+	mechanics_desc = "Makes a living target invisible for max(5 × caster Holy-skill level, 15) seconds. There is no upper cap in the duration formula; antimagic blocks the cast. The configured cooldown is adjusted in code when the computed duration meets its threshold."
 	button_icon_state = "invisibility"
 	sound = 'sound/misc/area.ogg'
 	glow_intensity = GLOW_INTENSITY_LOW
@@ -205,6 +208,7 @@
 /datum/action/cooldown/spell/projectile/moonscorch
 	name = "Moonscorch"
 	desc = "Hurl an owl at your target, blinding them for 15 seconds. Mindless creechers get IMMOBILIZED."
+	mechanics_desc = "The owl is cast up to 7 tiles and has projectile range 8. A hit on a minded mob applies blindness for 15 seconds and −2 PER; a mob without a mind is immobilized for 5 seconds instead. It deals no damage and has no Holy-skill scaling."
 	background_icon = 'icons/mob/actions/nocmiracles.dmi'
 	button_icon = 'icons/mob/actions/nocmiracles.dmi'
 	button_icon_state = "blindness"
@@ -308,6 +312,7 @@
 	<b>MAGISTER</b>: Greater Arcyne Bolt, Arc Bolt, Phase, Message, Campfire \n \
 	<b>ENCHANTER</b>: Stygian Efflorescence, Geas, Rune Ward, Forcewall, Blood Rush \n \
 	<b>SEER</b>: Bestow Ward, Guidance, Precognition, Surge, Mindlink"
+	mechanics_desc = "Choose Magister, Enchanter, or Seer to receive all 5 spells in that path's listed bundle. The affinity spell is removed after choosing. It has no Holy-skill scaling."
 	button_icon_state = "spellpack"
 //Magister = Generic magos, low utility mostly damage; Enchanter = Area denial beast, some utility; Seer = Full support with practically 0 offensive capacity.
 	click_to_activate = FALSE
@@ -404,6 +409,7 @@
 	name = "Eclipse"
 	desc = "Bathe adjacent allies in moonlight, granting them protection against magic. Lasts one minute on the caster."
 	fluff_desc = "The wisdom of the night - a blessing that offers those most devout to the Moon a sliver of its power. As Noc reflects Astrata's light, so too can his champions reflect magicks away from themselves and their allies."
+	mechanics_desc = "The caster gains antimagic for 60 seconds. While conscious, once per second the aura grants antimagic to living mobs within 1 tile for 3 seconds, refreshing it on subsequent ticks. It has no Holy-skill scaling."
 	button_icon_state = "noc"
 	sound = 'sound/magic/nocbell.ogg'
 	glow_intensity = GLOW_INTENSITY_MEDIUM

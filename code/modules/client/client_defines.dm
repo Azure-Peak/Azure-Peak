@@ -77,6 +77,7 @@
 	var/related_accounts_ip = "Requires database"
 	///So admins know why it isn't working - Used to determine what other accounts previously logged in from this computer id
 	var/related_accounts_cid = "Requires database"
+	var/list/testing_bypass_notified
 	///Date of byond account creation in ISO 8601 format
 	var/account_join_date = null
 	///Age of byond account in days

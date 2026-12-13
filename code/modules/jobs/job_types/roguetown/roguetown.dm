@@ -205,12 +205,24 @@
 	if(H.client)
 		choose_loadout(H)
 		// Re-evaluate the readyup repair kit now that loadout-based armor traits (if any) have been applied.
-		// Late joiners skip the readyup bonus entirely, so only refresh the kit when one was actually granted.
-		if(H?.mind && (H.mind.special_items["Fabric Patch (Repair kit)"] || H.mind.special_items["Metal Scrap (Repair kit)"]))
+		if(H.mind)
 			var/datum/job/J = SSjob.GetJob(H.mind.assigned_role)
-			J?.set_readyup_repair_kit(H)
+			J?.refresh_readyup_repair_kit(H)
 	if(!QDELETED(H))
 		H.finish_loadout()
+
+/mob/living/carbon/human/proc/equip_outfit_async(outfit)
+	loadout_pending = TRUE
+	INVOKE_ASYNC(src, PROC_REF(equip_outfit_then_finish_loadout), outfit)
+
+/mob/living/carbon/human/proc/equip_outfit_then_finish_loadout(outfit)
+	var/datum/outfit/equipped = ispath(outfit) ? new outfit() : outfit
+	equipOutfit(equipped)
+	if(QDELETED(src))
+		return
+	var/datum/outfit/job/roguetown/job_outfit = equipped
+	if(!istype(job_outfit) || !job_outfit.has_loadout || !mind)
+		finish_loadout()
 
 /mob/living/carbon/human/proc/invoke_after_loadout(datum/callback/callback)
 	if(!loadout_pending)

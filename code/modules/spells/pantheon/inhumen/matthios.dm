@@ -35,6 +35,7 @@
 	button_icon_state = "lockpick"
 	name = "Freeman's Tools"
 	desc = "A simple prayer to the Free-God Matthios, for tools of liberation or transaction.<br><br>His will manifests in three forms: gutter-born tricks of want, gilded tools of blessed liberation, or by granting the bases of Malchem, a form of primordial alchemy so impossible it is oft mistaken for sorcery."
+	mechanics_desc = "Choose Rogue Arts, Gilded Tools, or Malchem Vials; only options at or below your Holy-skill rank appear. The options and their individual Devotion/cooldown costs are: Novice—Pocket Sand 10/60s, Gilded Lockpick 10/5s, Smuggling Pouch 100/10m, Firstlaw Vial 75/1m, Kingsfeast or Kingswine Base 25/2m; Apprentice—Smuggling Bag 200/one use, Muffled Boots 100/5m, Goodnite Base 50/2m; Journeyman—Dexterous Gloves 100/5m, Gilded Chains 200/10m, Warsmith Base 50/2m; Expert—Lockpicking Specs 200/one use, Lyfestruth Base 100/30m; no skill requirement—Gilded Amulet 50/1m. A completed cast spawns the chosen item and spends its Devotion. No effect scaling beyond skill-gated access."
 	associated_skill = /datum/skill/magic/holy
 	click_to_activate = FALSE
 	self_cast_possible = TRUE
@@ -309,6 +310,7 @@
 /datum/action/cooldown/spell/matthios/mammonite
 	name = "Mammonite"
 	desc = "Invoke Matthios's name and invest 10 to 200 mammon from your possessions and treasury into your next strike (based on your intent, min. 'Weak', max. 'Strong'). The attack penetrates armor equal to 75% of the mammon spent and grows stronger with the value of the offering. Offering over 80 mammon in one strike has a chance to obliterate the mindless."
+	mechanics_desc = "In Combat Mode, randomly spends mammon from your inventory/treasury according to intent: Swift 10–20, Riposte 20–40, Feint 40–60, Aimed 60–80, or Strong 80–200. Your next melee hit within 20 seconds deals 3× the investment as bonus damage and gains armor penetration clamp(round(investment÷20), 0, PEN_BSTEEL), rather than the 75% stated in the basic description; targets without a mind take twice that strike damage. An investment of 80+ can gib a mindless target, with chance rising linearly from 20% at 80 to 100% at 100. Minded targets cannot be gibbed. The effect is consumed on a hit. No skill scaling."
 	fluff_desc = "The faithful tell of a merchant cornered by death, bereft of allies, steel, and hope. With nothing left but his fortune and his faith in Matthios, he offered both in desperate prayer. The coins vanished, and in their place came strength enough to fell those who would have slain him. Thus Mammonite serves as a reminder that wealth is never truly powerless in the hands of the devoted. Through greed, you proliferate His ambition, His name."
 
 	button_icon_state = "mammonite"
@@ -419,6 +421,7 @@
 /datum/action/cooldown/spell/matthios/transact
 	name = "Transact"
 	desc = "Convert the value of an item in your hand into healing over time, leaving the item worthless and ruining its quality."
+	mechanics_desc = "Requires an adjacent living target and a held non-coin item worth at least 10 mammons. A carbon target receives a 10-second healing effect with healing_on_tick = item value÷2; a non-carbon target instead takes that amount of brute and fire damage. The item is irreversibly ruined and reduced to sell price 1. No skill scaling."
 	fluff_desc = "To Matthios, value is never truly lost, only exchanged. The faithful learn to see beyond the material form of their possessions, drawing forth their worth and bargaining it into vitality. What remains may be worthless, but the wealth within it has found a finer purpose."
 	button_icon_state = "transact"
 	sound = 'sound/effects/hood_ignite.ogg'
@@ -484,6 +487,7 @@
 /datum/action/cooldown/spell/matthios/barter
 	name = "Barter"
 	desc = "Offer the targeted item to your patron in exchange for mammon. Matthios takes His cut from the offering, and His generosity depends upon its quality."
+	mechanics_desc = "Barters an accepted adjacent item after 3 seconds. Its appraisal is round(real price × item-quality multiplier); the cut is randomly rolled from 10% to the code's upper bound, 90 − 20×associated_skill. The code uses the associated_skill path directly rather than reading a skill level, so no numeric skill-based upper bound can be determined from this implementation. Quality above Standard halves the cut; reward is round(appraised value × (1 − cut/100)). Quality below Rough raises Matthios's patience counter; after it reaches 3, another below-Rough offering causes 150 brute and fire damage plus ignition. A Fine-or-better offering resets the counter. No Holy-skill scaling."
 	fluff_desc = "Barter is a rite reserved for Matthios's most devoted followers, born from the ancient custom of honoring Him through worthy exchange. The faithful surrender an offering to His Hoard, and in return He grants a portion of His wealth. Yet the bargain is sacred: a worthy offering honors the god, while a poor one risks His displeasure."
 	button_icon_state = "barter"
 	sound = null
@@ -697,6 +701,7 @@
 /datum/action/cooldown/spell/matthios/equalize
 	name = "Equalize"
 	desc = "Create equality, with a thumb on the scales, with your target. Siphon strength, speed, and constitution from them."
+	mechanics_desc = "Targets a living being within the 4-tile aura for 3 minutes. You gain Strength +2, Speed +2, and Luck +3; the target loses Strength −2, Speed −2, and Luck −3, or −3/−3/−6 respectively if Noble. Spell guard can block the effect. No skill scaling."
 	button_icon_state = "equalize"
 	sound = 'sound/magic/swap.ogg'
 
@@ -813,6 +818,7 @@
 /datum/action/cooldown/spell/matthios/churn
 	name = "Churn Wealthy"
 	desc = "Attacks the target by weight of their greed, dealing increased damage and effects depending on how wealthy they are."
+	mechanics_desc = "Targets a human within the 4-tile aura. Wealth is on-hand mammons + treasury balance, +101 for Nobles and −50 for Freemen. Totals 0–10 do nothing; 11–30 deal 30 fire damage, 31–60 deal 60, 61–100 deal 80 plus 2-second stun, 101–200 deal 100 plus 7 fire stacks, ignition, and 2-second stun, 201–500 deal 120 plus 9 stacks, ignition, and 4-second stun, and 500–2500 deal 140 plus 9 stacks, ignition, 6-second stun, and a 1-tile fire/light explosion (the ranges overlap at 500 in the code). At 2501–9,999,999, deals 50 fire damage, stuns for 8 seconds, explodes, then after 8 seconds kills the target, drops coins/gems, and removes 1–4 limbs. No skill scaling."
 	button_icon_state = "churnwealthy"
 	sound = null //Handled on cast
 

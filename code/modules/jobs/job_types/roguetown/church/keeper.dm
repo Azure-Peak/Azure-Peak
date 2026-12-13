@@ -75,6 +75,7 @@
 	beltr = /obj/item/rogueweapon/huntingknife/idagger/steel/pestrasickle/keeper
 	beltl = /obj/item/flashlight/flare/torch/lantern
 	backl = /obj/item/storage/backpack/rogue/backpack
+	l_hand = /obj/item/storage/belt/rogue/surgery_bag/full/physician
 	backpack_contents = list(/obj/item/rogueweapon/huntingknife/idagger/steel/parrying = 1,
 								/obj/item/rogueweapon/scabbard/sheath = 1,
 								/obj/item/storage/belt/rogue/pouch/coins/mid = 1,
@@ -84,7 +85,6 @@
 								/obj/item/heart_blood_vial = 5,
 								/obj/item/heart_blood_canister = 1,
 								/obj/item/storage/keyring/keeper = 1)
-	H.put_in_hands(new /obj/item/storage/belt/rogue/surgery_bag/full/physician(H))
 	var/datum/devotion/C = new /datum/devotion(H, H.patron)
 	C.grant_miracles(H, cleric_tier = CLERIC_T3, passive_gain = CLERIC_REGEN_MINOR, start_maxed = TRUE)
 	if(H.mind)

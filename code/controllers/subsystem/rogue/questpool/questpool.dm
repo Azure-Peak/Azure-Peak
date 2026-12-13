@@ -367,13 +367,13 @@ SUBSYSTEM_DEF(questpool)
 		record_source_statistic(Q, CONTRACT_STAT_POSTED)
 	record_contract_stat(Q, CONTRACT_STAT_POSTED)
 
-/datum/controller/subsystem/questpool/proc/issue_player_quest(type, source, datum/threat_region/TR, area/override_destination, in_hands = FALSE, mob/living/carbon/human/issuer = null, veteran = FALSE)
+/datum/controller/subsystem/questpool/proc/issue_player_quest(type, source, datum/threat_region/TR, area/override_destination, in_hands = FALSE, mob/living/carbon/human/issuer = null, proclaimed = FALSE)
 	if(in_hands && !issuer)
 		return null
 	var/datum/quest/Q = create_issued_quest(type, source, issuer)
 	if(!Q)
 		return null
-	Q.veteran = veteran && Q.veteran_allowed
+	Q.proclaimed = proclaimed && Q.proclamation_allowed
 	if(Q.takes_destination)
 		Q.override_destination = override_destination
 	var/obj/effect/landmark/quest_spawner/landmark = place_quest(Q, TR)
@@ -393,7 +393,7 @@ SUBSYSTEM_DEF(questpool)
 
 /// Bearer-bond scroll is spawned straight into the Steward's hand. Wave 1 materializes
 /// on first scroll-open, not at issue time — see quest_scroll_blockade.attack_self.
-/datum/controller/subsystem/questpool/proc/issue_blockade_defense_quest(datum/blockade/B, mob/living/carbon/human/steward)
+/datum/controller/subsystem/questpool/proc/issue_blockade_defense_quest(datum/blockade/B, mob/living/carbon/human/steward, proclaimed = FALSE)
 	if(!B || !steward)
 		return null
 	if(B.has_active_scroll())
@@ -405,7 +405,8 @@ SUBSYSTEM_DEF(questpool)
 	if(!Q)
 		return null
 	Q.blockade_ref = WEAKREF(B)
-	Q.reward_amount = BLOCKADE_SCROLL_REWARD + TR.blockade_travel_fee
+	Q.base_reward = BLOCKADE_SCROLL_REWARD + TR.blockade_travel_fee
+	Q.proclaimed = proclaimed && Q.proclamation_allowed
 	if(!place_quest(Q, TR))
 		return null
 	var/obj/item/quest_writ/scroll = Q.bind_new_scroll(steward)
@@ -421,7 +422,7 @@ SUBSYSTEM_DEF(questpool)
 /// fellowship's own pledge (is_commission = FALSE, fellowship-gated at issue) or drafted
 /// by the Steward like any defense writ (is_commission = TRUE, fellowship-gated only when
 /// pinned to the ledger).
-/datum/controller/subsystem/questpool/proc/issue_hoard_recovery_request(datum/threat_region/TR, mob/living/carbon/human/requester, is_commission = FALSE)
+/datum/controller/subsystem/questpool/proc/issue_hoard_recovery_request(datum/threat_region/TR, mob/living/carbon/human/requester, is_commission = FALSE, proclaimed = FALSE)
 	if(!TR || !requester)
 		return null
 	var/fid = SSeconomy.pick_blockade_faction_for(TR)
@@ -431,7 +432,8 @@ SUBSYSTEM_DEF(questpool)
 	if(!Q)
 		return null
 	Q.faction_id = fid
-	Q.reward_amount = BLOCKADE_SCROLL_REWARD + TR.blockade_travel_fee
+	Q.base_reward = BLOCKADE_SCROLL_REWARD + TR.blockade_travel_fee
+	Q.proclaimed = proclaimed && Q.proclamation_allowed
 	Q.required_fellowship_size = is_commission ? 0 : BLOCKADE_FELLOWSHIP_REQUIREMENT
 	Q.raised_by_fellowship = !is_commission
 	Q.issuer_may_claim = !is_commission
@@ -443,7 +445,7 @@ SUBSYSTEM_DEF(questpool)
 	log_event("generate", "hoard-recovery [is_commission ? "commission" : "request"] in-hand for [TR.region_name] (faction [Q.faction_id], hoard [TR.banditry_hoard])")
 	return Q
 
-/datum/controller/subsystem/questpool/proc/issue_towner_quest(type, mob/living/carbon/human/poster, posting_tier = TOWNER_POSTING_TIER_MEDIUM, to_hand = FALSE, loadout_variety = null)
+/datum/controller/subsystem/questpool/proc/issue_towner_quest(type, mob/living/carbon/human/poster, posting_tier = TOWNER_POSTING_TIER_MEDIUM, to_hand = FALSE, loadout_variety = null, datum/threat_region/TR = null)
 	if(!type || !poster)
 		return null
 	var/datum/quest/kill/recovery/towner/TQ = create_issued_quest(type, QUEST_SOURCE_TOWNER, poster)
@@ -454,7 +456,7 @@ SUBSYSTEM_DEF(questpool)
 	TQ.loadout_variety = loadout_variety
 	TQ.quest_difficulty = get_towner_tier_term(posting_tier, "difficulty") || QUEST_DIFFICULTY_EASY
 	TQ.required_fellowship_size = get_towner_tier_term(posting_tier, "fellowship") || 0
-	if(!place_quest(TQ, null))
+	if(!place_quest(TQ, TR))
 		return null
 	if(to_hand)
 		TQ.bind_new_scroll(poster)
@@ -525,22 +527,22 @@ SUBSYSTEM_DEF(questpool)
 		return null
 	return new proto.type()
 
-/datum/controller/subsystem/questpool/proc/claim(datum/quest/Q, mob/user, veteran = FALSE, foes = null)
+/datum/controller/subsystem/questpool/proc/claim(datum/quest/Q, mob/user, proclaimed = FALSE, foes = null)
 	if(!Q || !(Q in pool))
 		return FALSE
 	if(!Q.can_claim(user))
 		return FALSE
 	Q.signed_at_ledger = TRUE
-	var/signer_veteran = veteran && !Q.veteran && Q.can_be_veteran()
-	if(signer_veteran)
-		Q.veteran = TRUE
+	var/signer_proclaimed = proclaimed && !Q.proclaimed && Q.can_be_proclaimed()
+	if(signer_proclaimed)
+		Q.proclaimed = TRUE
 	Q.lock_fellowship(user)
-	if(signer_veteran)
+	if(signer_proclaimed)
 		Q.reward_amount = Q.calculate_reward(Q.reward_origin_turf, Q.reward_target_turf)
 	var/obj/effect/landmark/quest_spawner/landmark = resolve_or_repick_landmark(Q, allow_anywhere = TRUE)
 	if(!landmark)
-		if(signer_veteran)
-			clear_failed_veteran(Q)
+		if(signer_proclaimed)
+			clear_failed_proclamation(Q)
 		log_event("claim_failed", "no landmark available for [Q.quest_difficulty] [Q.quest_type]")
 		return FALSE
 	pool -= Q
@@ -549,8 +551,8 @@ SUBSYSTEM_DEF(questpool)
 		if(!(Q in pool))
 			pool += Q
 			adjust_region_count(Q, 1)
-		if(signer_veteran)
-			clear_failed_veteran(Q)
+		if(signer_proclaimed)
+			clear_failed_proclamation(Q)
 		log_event("claim_failed", "materialize failed for [Q.quest_difficulty] [Q.quest_type]")
 		return FALSE
 	Q.materialized = TRUE
@@ -565,10 +567,10 @@ SUBSYSTEM_DEF(questpool)
 	log_event("claim", "[describe_user(user)] took [Q.quest_difficulty] [Q.quest_type][foes_note]")
 	return TRUE
 
-/datum/controller/subsystem/questpool/proc/clear_failed_veteran(datum/quest/Q)
-	if(!Q.veteran)
+/datum/controller/subsystem/questpool/proc/clear_failed_proclamation(datum/quest/Q)
+	if(!Q.proclaimed)
 		return
-	Q.veteran = FALSE
+	Q.proclaimed = FALSE
 	if(!Q.is_directive)
 		Q.reward_amount = Q.calculate_reward(Q.reward_origin_turf, Q.reward_target_turf)
 

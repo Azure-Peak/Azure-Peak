@@ -65,6 +65,7 @@
 /obj/effect/proc_holder/spell/invoked/deaths_door
 	name = "Death's Door"
 	desc = "Opens a one-way portal into a realm on the edge of death, People can be dragged into the portal to prevent their decay. Undead with be set aflame. Those whom enter the domain will find their Will to continue heavily weaken. <br>Necra's domain can be left through a portal within to a shrine, or a grave/psycross marked with necra's sight."
+	mechanics_desc = "Opens a one-way portal on an open turf within 6 tiles after a 2-second cast; each portal lasts 15 seconds and only one may occupy a tile. Entering or dragging a living target through takes 4 seconds; undead trigger a small explosion instead. The caster also learns Necra's Sight if absent. No Holy-skill scaling is coded."
 	range = 6
 	no_early_release = TRUE
 	chargedrain = 0
@@ -102,89 +103,3 @@
 
 	new /obj/structure/deaths_door_portal(T, user)
 	return TRUE
-
-/*
-	SOUL SPEAK
-*/
-
-
-/obj/effect/proc_holder/spell/targeted/soulspeak
-	name = "Speak with Soul"
-	range = 5
-	action_icon = 'icons/mob/actions/necramiracles.dmi'
-	overlay_icon = 'icons/mob/actions/necramiracles.dmi'
-	overlay_state = "speakwithdead"
-	releasedrain = 30
-	recharge_time = 30 SECONDS
-	req_items = list(/obj/item/clothing/neck/roguetown/psicross)
-	max_targets = 0
-	cast_without_targets = TRUE
-	sound = 'sound/magic/churn.ogg'
-	associated_skill = /datum/skill/magic/holy
-	invocations = list("She-Below brooks thee respite, be heard, wanderer.")
-	invocation_type = "whisper" //can be none, whisper, emote and shout
-	miracle = TRUE
-	devotion_cost = 30
-
-/obj/effect/proc_holder/spell/targeted/soulspeak/cast(list/targets,mob/user = usr)
-	var/mob/living/carbon/spirit/capturedsoul = null
-	var/list/souloptions = list()
-	var/list/itemstore = list()
-	for(var/mob/living/carbon/spirit/S in GLOB.mob_list)
-		if(S.summoned)
-			continue
-		if(!S.client)
-			continue
-		souloptions += S.livingname
-	var/pickedsoul = tgui_input_list(user, "Which wandering soul shall I commune with?", "Available Souls", null|souloptions)
-	if(!pickedsoul)
-		to_chat(user, span_warning("I was unable to commune with a soul."))
-		return
-	for(var/mob/living/carbon/spirit/P in GLOB.mob_list)
-		if(P.livingname == pickedsoul)
-			to_chat(P, "<font color='blue'>You feel yourself being pulled out of the Underworld.</font>")
-			sleep(2 SECONDS)
-			if(QDELETED(P) || P.summoned)
-				to_chat(user, "<font color='blue'>Your connection to the soul suddenly disappears!</font>")
-				return
-			capturedsoul = P
-			break
-	if(capturedsoul)
-		for(var/obj/item/I in capturedsoul.held_items) // this is still ass
-			capturedsoul.temporarilyRemoveItemFromInventory(I, force = TRUE)
-			itemstore += I.type
-			qdel(I)
-		capturedsoul.loc = user.loc
-		capturedsoul.summoned = TRUE
-		capturedsoul.beingmoved = TRUE
-		capturedsoul.invisibility = INVISIBILITY_OBSERVER
-		capturedsoul.status_flags |= GODMODE
-		capturedsoul.Stun(61 SECONDS)
-		capturedsoul.density = FALSE
-		addtimer(CALLBACK(src, PROC_REF(return_soul), user, capturedsoul, itemstore), 60 SECONDS)
-		addtimer(CALLBACK(src, PROC_REF(return_soul_warning), user, capturedsoul), 50 SECONDS)
-		to_chat(user, "<font color='blue'>I feel a cold chill run down my spine, a ghastly presence has arrived.</font>")
-		return ..()
-
-/obj/effect/proc_holder/spell/targeted/soulspeak/proc/return_soul_warning(mob/user, mob/living/carbon/spirit/soul)
-	if(!QDELETED(user))
-		to_chat(user, span_warning("The soul is being pulled away..."))
-	if(!QDELETED(soul))
-		to_chat(soul, span_warning("I'm starting to be pulled away..."))
-
-/obj/effect/proc_holder/spell/targeted/soulspeak/proc/return_soul(mob/user, mob/living/carbon/spirit/soul, list/itemstore)
-	to_chat(user, "<font color='blue'>The soul returns to the Underworld.</font>")
-	if(QDELETED(soul))
-		return
-	to_chat(soul, "<font color='blue'>You feel yourself being transported back to the Underworld.</font>")
-	soul.drop_all_held_items()
-	for(var/obj/effect/landmark/underworld/A in shuffle(GLOB.landmarks_list))
-		soul.loc = A.loc
-		for(var/I in itemstore)
-			soul.put_in_hands(new I())
-		break
-	soul.beingmoved = FALSE
-	soul.fully_heal(FALSE)
-	soul.invisibility = initial(soul.invisibility)
-	soul.status_flags &= ~GODMODE
-	soul.density = initial(soul.density)

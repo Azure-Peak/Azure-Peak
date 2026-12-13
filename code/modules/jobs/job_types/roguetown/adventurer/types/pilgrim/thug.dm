@@ -7,6 +7,9 @@
 	allowed_sexes = list(MALE, FEMALE)
 	forbidden_races = list(RACES_DESPISED)
 	outfit = /datum/outfit/job/roguetown/adventurer/thug/goon
+	subclass_choices = list(
+		/datum/class_choice/goon_means,
+	)
 	category_tags = list(CTAG_TOWNER)
 	traits_applied = list(TRAIT_SEEPRICES_SHITTY)
 	cmode_music = 'sound/music/combat_bum.ogg'
@@ -56,27 +59,29 @@
 				/obj/item/rogueweapon/scabbard/sheath = 1,
 				/obj/item/rogueweapon/huntingknife = 1,
 				)
-	var/options = list("Frypan", "Knuckles", "Navaja", "Bare Hands", "My Trusty Cudgel", "Whatever I Can Find")
-	var/option_choice = tgui_input_list(H, "Choose your means.", "TAKE UP ARMS", options)
-	switch(option_choice)
-		if("Frypan")
-			H.adjust_skillrank_up_to(/datum/skill/craft/cooking, SKILL_LEVEL_EXPERT, TRUE) // expert cook; expert pan-handler
-			r_hand = /obj/item/cooking/pan
-		if("Knuckles")
-			r_hand = /obj/item/clothing/gloves/roguetown/knuckles/bronze
-		if("Navaja") //Switchblade aura farm
-			r_hand = /obj/item/rogueweapon/huntingknife/idagger/navaja
-		if("Bare Hands")
-			ADD_TRAIT(H, TRAIT_CIVILIZEDBARBARIAN, TRAIT_GENERIC)
-		if("My Trusty Cudgel") //The classic.
-			r_hand = /obj/item/rogueweapon/mace/cudgel
-		if("Whatever I Can Find") // random weapon from the dungeon table; could be a wooden club, could be a halberd
-			H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_APPRENTICE, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/combat/polearms, SKILL_LEVEL_APPRENTICE, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/combat/whipsflails, SKILL_LEVEL_APPRENTICE, TRUE)
-			r_hand = /obj/effect/spawner/lootdrop/roguetown/dungeon/weapons
 	if(H.mind)
 		SStreasury.grant_savings(ECONOMIC_LOWER_CLASS, H)
+
+/datum/class_choice/goon_means
+	name = "Means"
+	options = list(
+		"Frypan" = list(
+			"skills" = list(/datum/skill/craft/cooking = SKILL_LEVEL_EXPERT), // expert cook; expert pan-handler
+			"r_hand" = /obj/item/cooking/pan,
+		),
+		"Knuckles" = list("r_hand" = /obj/item/clothing/gloves/roguetown/knuckles/bronze),
+		"Navaja" = list("r_hand" = /obj/item/rogueweapon/huntingknife/idagger/navaja), //Switchblade aura farm
+		"Bare Hands" = list("traits" = list(TRAIT_CIVILIZEDBARBARIAN)),
+		"My Trusty Cudgel" = list("r_hand" = /obj/item/rogueweapon/mace/cudgel), //The classic.
+		"Whatever I Can Find" = list( // random weapon from the dungeon table; could be a wooden club, could be a halberd
+			"skills" = list(
+				/datum/skill/combat/swords = SKILL_LEVEL_APPRENTICE,
+				/datum/skill/combat/polearms = SKILL_LEVEL_APPRENTICE,
+				/datum/skill/combat/whipsflails = SKILL_LEVEL_APPRENTICE,
+			),
+			"r_hand" = /obj/effect/spawner/lootdrop/roguetown/dungeon/weapons,
+		),
+	)
 
 /datum/advclass/thug/wiseguy
 	name = "Wise Guy"
@@ -84,6 +89,9 @@
 	allowed_sexes = list(MALE, FEMALE)
 	forbidden_races = list(RACES_CONSTRUCT RACES_DESPISED)
 	outfit = /datum/outfit/job/roguetown/adventurer/thug/wiseguy
+	subclass_choices = list(
+		/datum/class_choice/wiseguy_means,
+	)
 	category_tags = list(CTAG_TOWNER)
 	traits_applied = list(TRAIT_SEEPRICES_SHITTY, TRAIT_CICERONE, TRAIT_NUTCRACKER, TRAIT_ALCHEMY_EXPERT)
 	cmode_music = 'sound/music/combat_bum.ogg'
@@ -130,22 +138,27 @@
 		/obj/item/rogueweapon/scabbard/sheath = 1,
 		/obj/item/rogueweapon/huntingknife = 1,
 		)
-	var/options = list("Sling", "Magic Bricks", "Lockpicking Equipment")
-	var/option_choice = tgui_input_list(H, "Choose your means.", "TAKE UP ARMS", options)
-	switch(option_choice)
-		if("Sling")
-			H.adjust_skillrank_up_to(/datum/skill/combat/slings, SKILL_LEVEL_JOURNEYMAN, TRUE)
-			r_hand = /obj/item/gun/ballistic/revolver/grenadelauncher/sling
-			l_hand = /obj/item/quiver/sling/iron
-		if("Magic Bricks")
-			H.adjust_skillrank_up_to(/datum/skill/magic/arcane, SKILL_LEVEL_EXPERT, TRUE) // i fear not the man that has practiced a thousand moves one time, but the man that has practiced one move a thousand times
-			H.mind.AddSpell(new /datum/action/cooldown/spell/magicians_brick)
-		if("Lockpicking Equipment")
-			H.adjust_skillrank_up_to(/datum/skill/misc/lockpicking, SKILL_LEVEL_EXPERT, TRUE)
-			ADD_TRAIT(H, TRAIT_LIGHT_STEP, TRAIT_GENERIC)
-			r_hand = /obj/item/lockpickring/mundane
 	if(H.mind)
 		SStreasury.grant_savings(ECONOMIC_LOWER_CLASS, H)
+
+/datum/class_choice/wiseguy_means
+	name = "Means"
+	options = list(
+		"Sling" = list(
+			"skills" = list(/datum/skill/combat/slings = SKILL_LEVEL_JOURNEYMAN),
+			"r_hand" = /obj/item/gun/ballistic/revolver/grenadelauncher/sling,
+			"l_hand" = /obj/item/quiver/sling/iron,
+		),
+		"Magic Bricks" = list(
+			"skills" = list(/datum/skill/magic/arcane = SKILL_LEVEL_EXPERT), // i fear not the man that has practiced a thousand moves one time, but the man that has practiced one move a thousand times
+			"spells" = list(/datum/action/cooldown/spell/magicians_brick),
+		),
+		"Lockpicking Equipment" = list(
+			"skills" = list(/datum/skill/misc/lockpicking = SKILL_LEVEL_EXPERT),
+			"traits" = list(TRAIT_LIGHT_STEP),
+			"r_hand" = /obj/item/lockpickring/mundane,
+		),
+	)
 
 /datum/advclass/thug/bigman
 	name = "Big Fella"
@@ -153,6 +166,10 @@
 	allowed_sexes = list(MALE, FEMALE)
 	forbidden_races = list(RACES_CONSTRUCT RACES_DESPISED)
 	outfit = /datum/outfit/job/roguetown/adventurer/thug/bigman
+	subclass_choices = list(
+		/datum/class_choice/bigman_means,
+		/datum/class_choice/bigman_nickname,
+	)
 	category_tags = list(CTAG_TOWNER)
 	traits_applied = list(TRAIT_SEEPRICES_SHITTY, TRAIT_STEELHEARTED, TRAIT_HARDDISMEMBER)
 	cmode_music = 'sound/music/combat_bum.ogg'
@@ -198,38 +215,41 @@
 	if(should_wear_femme_clothes(H))
 		l_hand = /obj/item/clothing/suit/roguetown/shirt/desertbra //Let's not set our ladies naked roundstart.	...unless we have to. Should be able to toss into skin-armor cosmetic overlay easy enough inround.
 
-	var/options = list("Hands-On", "Big Axe")
-	var/option_choice = tgui_input_list(H, "Choose your means.", "TAKE UP ARMS", options)
-	switch(option_choice) // you are big dumb guy, none of your options give you expert-level weapons skill
-		if("Hands-On")
-			ADD_TRAIT(H, TRAIT_BASHDOORS, TRAIT_GENERIC) // deal 200 damage to a door you sprint-charge into
-			ADD_TRAIT(H, TRAIT_CIVILIZEDBARBARIAN, TRAIT_GENERIC)
-			gloves = /obj/item/clothing/gloves/roguetown/bandages //not weighted
-		if("Big Axe")
-			H.adjust_skillrank_up_to(/datum/skill/combat/axes, SKILL_LEVEL_JOURNEYMAN, TRUE)
-			r_hand = /obj/item/rogueweapon/greataxe // not steel
-			gloves = /obj/item/clothing/gloves/roguetown/fingerless
+/datum/class_choice/bigman_means
+	name = "Means"
+	options = list( // you are big dumb guy, none of your options give you expert-level weapons skill
+		"Hands-On" = list(
+			"traits" = list(TRAIT_BASHDOORS, TRAIT_CIVILIZEDBARBARIAN), // deal 200 damage to a door you sprint-charge into
+			"gloves" = /obj/item/clothing/gloves/roguetown/bandages, //not weighted
+		),
+		"Big Axe" = list(
+			"skills" = list(/datum/skill/combat/axes = SKILL_LEVEL_JOURNEYMAN),
+			"r_hand" = /obj/item/rogueweapon/greataxe, // not steel
+			"gloves" = /obj/item/clothing/gloves/roguetown/fingerless,
+		),
+	)
 
-	var/prefixs = list(
-		"Skinny" = "Skinny", // Why
-		"Fat" = "Fat",
-		"Big" = "Big", // Yes, There is two cases where if someone calls themselves "Boss", we need to explode them.
-		"Small" = "Small",
-		"Huge" = "Huge",
-		"Little" = "Little",
-		"Thick" = "Thick",
-		"Thin" = "Thin",
-		"Long" = "Long",
-		"Short" = "Short",
-		"Wide" = "Wide",
-		"Slug" = "Slug",
-		"Molasses" = "Molasses",
-		"Stony" = "Stony",
-		"Quick" = "Quick"
-		)
-	var/prefixchoice = tgui_input_list(H, "What did people start calling you.", "YOU BIG FELLA", prefixs)
-	var/prev_real_name = H.real_name
-	var/prev_name = H.name
-	var/prefix = prefixs[prefixchoice]
-	H.real_name = "[prefix] [prev_real_name]"
-	H.name = "[prefix] [prev_name]"
+/datum/class_choice/bigman_nickname
+	name = "Nickname"
+	desc = "YOU BIG FELLA"
+	options = list(
+		"Skinny", // Why
+		"Fat",
+		"Big", // Yes, There is two cases where if someone calls themselves "Boss", we need to explode them.
+		"Small",
+		"Huge",
+		"Little",
+		"Thick",
+		"Thin",
+		"Long",
+		"Short",
+		"Wide",
+		"Slug",
+		"Molasses",
+		"Stony",
+		"Quick",
+	)
+
+/datum/class_choice/bigman_nickname/apply(mob/living/carbon/human/H, datum/outfit/outfit, option)
+	H.real_name = "[option] [H.real_name]"
+	H.name = "[option] [H.name]"

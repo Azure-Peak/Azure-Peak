@@ -169,7 +169,7 @@ GLOBAL_DATUM(economic_chronicle, /datum/economic_chronicle)
 	var/export_duty = GLOB.azure_round_stats[STATS_REVENUE_EXPORT_DUTY] || 0
 	var/recovered_spoils = GLOB.azure_round_stats[STATS_REVENUE_RECOVERED_SPOILS] || 0
 	var/royal_taxes_total = GLOB.azure_round_stats[STATS_TAXES_COLLECTED] || 0
-	var/other_fees = max(0, royal_taxes_total - (contract_levy + headeater_levy + import_tariff + export_duty + recovered_spoils))
+	var/other_fees = round(max(0, royal_taxes_total - (contract_levy + headeater_levy + import_tariff + export_duty + recovered_spoils)), 0.01)
 	var/list/royal = list(
 		"total" = royal_taxes_total,
 		"contract_levy" = contract_levy,
@@ -221,8 +221,8 @@ GLOBAL_DATUM(economic_chronicle, /datum/economic_chronicle)
 		"stockpile_direct_imports" = GLOB.azure_round_stats[STATS_STOCKPILE_DIRECT_IMPORTS] || 0,
 		"standing" = standing,
 		"shortages_ended" = GLOB.azure_round_stats[STATS_SHORTAGES_ENDED] || 0,
-		"banditry_owed" = GLOB.azure_round_stats[STATS_BANDITRY_DEBT_OUTSTANDING] || 0,
-		"banditry_hoard" = GLOB.azure_round_stats[STATS_BANDITRY_HOARD_OUTSTANDING] || 0,
+		"banditry_owed" = round(GLOB.azure_round_stats[STATS_BANDITRY_DEBT_OUTSTANDING] || 0, 0.01),
+		"banditry_hoard" = round(GLOB.azure_round_stats[STATS_BANDITRY_HOARD_OUTSTANDING] || 0, 0.01),
 		"treasury_debt_repaid" = GLOB.azure_round_stats[STATS_TREASURY_DEBT_REPAID] || 0,
 		"treasury_debt_owed" = GLOB.azure_round_stats[STATS_TREASURY_DEBT_OUTSTANDING] || 0,
 		"bankruptcy_count" = GLOB.azure_round_stats[STATS_BANKRUPTCY_DECLARED] || 0,
@@ -231,9 +231,9 @@ GLOBAL_DATUM(economic_chronicle, /datum/economic_chronicle)
 		"forfeiture_count" = GLOB.azure_round_stats[STATS_FORFEITURE_COUNT] || 0,
 		"total_revenue" = total_revenue,
 		"total_expenses" = total_expenses,
-		"other_income" = max(0, total_revenue - itemised_revenue),
-		"unattributed_expenses" = max(0, total_expenses - attributed_expenses),
-		"net_treasury" = total_revenue - total_expenses,
+		"other_income" = round(max(0, total_revenue - itemised_revenue), 0.01),
+		"unattributed_expenses" = round(max(0, total_expenses - attributed_expenses), 0.01),
+		"net_treasury" = round(total_revenue - total_expenses, 0.01),
 		"foreign_trade_volume" = (GLOB.azure_round_stats[STATS_TRADE_VALUE_EXPORTED] || 0) + (GLOB.azure_round_stats[STATS_TRADE_VALUE_EXPORTED_BM] || 0) + (GLOB.azure_round_stats[STATS_TRADE_VALUE_IMPORTED] || 0),
 		"effective_tax_rate" = effective_tax_rate,
 		"exemption_share" = exemption_share,
@@ -249,7 +249,7 @@ GLOBAL_DATUM(economic_chronicle, /datum/economic_chronicle)
 		"mammons_withdrawn" = GLOB.azure_round_stats[STATS_MAMMONS_WITHDRAWN] || 0,
 		"noble_income" = GLOB.azure_round_stats[STATS_NOBLE_INCOME_TOTAL] || 0,
 		"bathmatron_vault" = GLOB.azure_round_stats[STATS_BATHMATRON_VAULT_TOTAL_REVENUE] || 0,
-		"sold_to_stockpile" = GLOB.azure_round_stats[STATS_STOCKPILE_EXPANSES] || 0,
+		"sold_to_stockpile" = round(GLOB.azure_round_stats[STATS_STOCKPILE_EXPANSES] || 0, 0.01),
 		"taxes_evaded" = GLOB.azure_round_stats[STATS_TAXES_EVADED] || 0,
 		"trade_exported_real" = trade_exported_real,
 		"trade_exported_bm" = trade_exported_bm,

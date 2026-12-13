@@ -689,7 +689,7 @@
 			return
 
 	var/mob/living/simple_animal/mount = buckled
-	var/is_mounted = istype(mount) && mount.gallops && intent != MOVE_INTENT_SNEAK && ((intent == MOVE_INTENT_RUN) != (m_intent == MOVE_INTENT_RUN))
+	var/is_mounted = istype(mount) && mount.can_gallop() && intent != MOVE_INTENT_SNEAK && ((intent == MOVE_INTENT_RUN) != (m_intent == MOVE_INTENT_RUN))
 	if(is_mounted)
 		var/skill = mount.ride_skill(src) * 0.5 SECONDS
 		if(intent == MOVE_INTENT_RUN)

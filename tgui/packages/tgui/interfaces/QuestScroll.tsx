@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
 
+import { Button } from 'tgui-core/components';
+
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
 import { BeastWrit } from './QuestScroll/BeastWrit';
@@ -102,6 +104,7 @@ type MarginaliaSectionProps = {
 const MarginaliaSection = (props: MarginaliaSectionProps) => {
   const { data, showProgress, hasWhisper, hasBlockadeTimer, hasHuntTimer } =
     props;
+  const { act } = useBackend();
   return (
     <Marginalia>
       {hasWhisper && (
@@ -132,6 +135,11 @@ const MarginaliaSection = (props: MarginaliaSectionProps) => {
           seconds={data.blockade_timer_seconds ?? 0}
         />
       )}
+      {hasBlockadeTimer && !!data.blockade_can_call_wave && (
+        <div style={marginaliaLine}>
+          <Button onClick={() => act('call_wave')}>Provoke the next group of enemies</Button>
+        </div>
+      )}
       {hasHuntTimer && (
         <BlockadeTimer
           label={data.hunt_timer_label || ''}
@@ -140,7 +148,7 @@ const MarginaliaSection = (props: MarginaliaSectionProps) => {
       )}
       {!!data.blockade_armed && !data.blockade_timer_label && (
         <div style={marginaliaLine}>
-          <i>Travel to the blockade, waves arrives on arrival.</i>
+          <i>Travel to the blockade. The first wave begins when you arrive.</i>
         </div>
       )}
       {(!!data.armed || !!data.blockade_armed) && !data.complete && (
@@ -397,9 +405,10 @@ export const QuestScroll = () => {
             />
           )}
 
-          {!!data.veteran && (
+          {!!data.proclaimed && (
             <div style={{ textAlign: 'center', fontStyle: 'italic' }}>
-              Veteran contract: threat increased by {data.veteran_threat_pct}%.
+              Proclaimed contract: threat increased by{' '}
+              {data.proclamation_threat_pct}%.
             </div>
           )}
 
@@ -491,6 +500,20 @@ export const QuestScroll = () => {
               }}
             >
               The matter lies within {data.target_region}.
+            </div>
+          )}
+
+          {!!data.blockade_triumph_note && (
+            <div
+              style={{
+                textAlign: 'center',
+                fontStyle: 'italic',
+                fontSize: '0.88em',
+                color: 'hsl(30, 35%, 40%)',
+                marginTop: '6px',
+              }}
+            >
+              {data.blockade_triumph_note}
             </div>
           )}
         </div>

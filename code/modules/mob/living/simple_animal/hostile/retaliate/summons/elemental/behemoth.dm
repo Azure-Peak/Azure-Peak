@@ -1,4 +1,5 @@
 /mob/living/simple_animal/hostile/retaliate/rogue/elemental/behemoth
+	mob_size = MOB_SIZE_LARGE
 	anatomy_type = /datum/anatomy/construct/tough
 	icon = 'icons/mob/summonable/32x64.dmi'
 	name = "earthen behemoth"
@@ -30,7 +31,6 @@
 	simple_detect_bonus = 20
 	food_type = list()
 	footstep_type = FOOTSTEP_MOB_BAREFOOT
-	pooptype = null
 	simple_detect_bonus = 20
 	deaggroprob = 0
 	canparry = TRUE

@@ -25,9 +25,8 @@
 
 	advclass_cat_rolls = list(CTAG_SOILBRIDE = 2)
 	job_subclasses = list(
-		/datum/advclass/soilson
+		/datum/advclass/soilson,
 	)
-	has_subprefs = FALSE // only one subclass
 	spells = list(/obj/effect/proc_holder/spell/invoked/takeapprentice)
 
 /datum/advclass/soilson
@@ -35,6 +34,7 @@
 	tutorial = "It is a simple life you live, your basic understanding of life is something many would be envious of if they knew just how perfect it was. You know a good day's work, the sweat on your brow is yours: Famines and plague may take their toll, but you know how to celebrate life well. Till the soil and produce fresh food for those around you, and maybe you'll be more than an unsung hero someday."
 	outfit = /datum/outfit/job/roguetown/farmer/basic
 	category_tags = list(CTAG_SOILBRIDE)
+	traits_applied = list(TRAIT_HERDSMAN)
 	subclass_stats = list(
 		STATKEY_WIL = 2,
 		STATKEY_STR = 1,
@@ -42,21 +42,27 @@
 		STATKEY_SPD = 1
 	)
 	age_mod = /datum/class_age_mod/soilson
+	subclass_choices = list(
+		/datum/class_choice/herd_specialty,
+		/datum/class_choice/farming_stock,
+		/datum/class_choice/seed_pack,
+		/datum/class_choice/seed_pack/second,
+	)
 	subclass_skills = list(
-		/datum/skill/combat/whipsflails = SKILL_LEVEL_NOVICE,
+		/datum/skill/combat/whipsflails = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/combat/wrestling = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/combat/unarmed = SKILL_LEVEL_JOURNEYMAN,
-		/datum/skill/combat/knives = SKILL_LEVEL_NOVICE,
+		/datum/skill/combat/knives = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/combat/polearms = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/craft/crafting = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/labor/farming = SKILL_LEVEL_MASTER,
 		/datum/skill/misc/medicine = SKILL_LEVEL_NOVICE,
-		/datum/skill/craft/sewing = SKILL_LEVEL_NOVICE,
-		/datum/skill/craft/cooking = SKILL_LEVEL_NOVICE,
+		/datum/skill/craft/sewing = SKILL_LEVEL_APPRENTICE,
+		/datum/skill/craft/cooking = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/craft/carpentry = SKILL_LEVEL_APPRENTICE, //So they can actually even craft their makeshift weapons
 		/datum/skill/craft/masonry = SKILL_LEVEL_NOVICE,
 		/datum/skill/craft/tanning = SKILL_LEVEL_JOURNEYMAN,
-		/datum/skill/misc/riding = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/misc/riding = SKILL_LEVEL_EXPERT,
 		/datum/skill/labor/butchering = SKILL_LEVEL_MASTER,
 		/datum/skill/misc/reading = SKILL_LEVEL_NOVICE,
 	)
@@ -70,11 +76,15 @@
 	shoes = /obj/item/clothing/shoes/roguetown/boots/leather
 	belt = /obj/item/storage/belt/rogue/leather/rope/upgraded
 	beltr = /obj/item/storage/keyring/soilson
-	backr = /obj/item/storage/backpack/rogue/satchel
+	beltl = /obj/item/halter
+	backl = /obj/item/storage/backpack/rogue/backpack
 	backpack_contents = list(
 		/obj/item/flashlight/flare/torch = 1,
 		/obj/item/rogueweapon/huntingknife = 1,
 		/obj/item/flint = 1,
+		/obj/item/rogueweapon/huntingknife/scissors = 1,
+		/obj/item/branding_iron = 1,
+		/obj/item/natural/bundle/cloth/roll = 1,
 		)
 	if(should_wear_femme_clothes(H))
 		armor = /obj/item/clothing/suit/roguetown/shirt/dress/gen/random
@@ -87,24 +97,59 @@
 	if(H.mind)
 		SStreasury.grant_savings(ECONOMIC_WORKING_CLASS, H)
 	if(H.mind)
-		var/seeds = list(
-			"Berry seeds" = /obj/item/storage/roguebag/farmer_berries,
-			"Rocknut seeds" = /obj/item/storage/roguebag/farmer_rocknut,
-			"Exotic fruit seeds" = /obj/item/storage/roguebag/farmer_fruits,
-			"Some extra smokes" = /obj/item/storage/roguebag/farmer_smokes,
-			"Seeds from Naledi" = /obj/item/storage/roguebag/farmer_naledi,
-		)
-		var/seedbag_names = list()
-		for (var/name in seeds)
-			seedbag_names += name
-		for (var/i = 1 to 2)
-			var/seed_choice = tgui_input_list(H, "Choose your starting seed packs", "Select", seedbag_names)
-			if (i == 1)
-				l_hand = seeds[seed_choice]
-			else
-				r_hand = seeds[seed_choice]
 		H.set_blindness(0)
 		H.mind.AddSpell(new /obj/effect/proc_holder/spell/targeted/blesscrop/secular)
+
+/datum/class_choice/herd_specialty
+	name = "Herd Specialty"
+	var/list/specialty_traits = list(
+		TRAIT_SHEPHERD,
+		TRAIT_SWINEHERD,
+		TRAIT_COWHERD,
+		TRAIT_POULTER,
+		TRAIT_WARRENER,
+		TRAIT_FURRIER,
+		TRAIT_STUDMASTER,
+		TRAIT_SPIDERWARD,
+	)
+
+/datum/class_choice/herd_specialty/New()
+	options = list()
+	for(var/specialty_trait in specialty_traits)
+		options[specialty_trait] = list(
+			"traits" = list(specialty_trait),
+			"desc" = replacetext(GLOB.roguetraits[specialty_trait], regex("<\[^>\]*>", "g"), ""),
+		)
+	return ..()
+
+/datum/class_choice/farming_stock
+	name = "Starting Stock"
+
+/datum/class_choice/farming_stock/New()
+	options = list("Crops" = list())
+	for(var/herd_name in GLOB.herd_specialties)
+		options[herd_name] = list("desc" = herd_specialty_starting_text(herd_name))
+	return ..()
+
+/datum/class_choice/farming_stock/post_equip(mob/living/carbon/human/H, option)
+	if(option in GLOB.herd_specialties)
+		spawn_starting_herd(H, option)
+
+/datum/class_choice/seed_pack
+	name = "First Seed Pack"
+	slot = "l_hand"
+	requires = list("Starting Stock" = "Crops")
+	options = list(
+		"Berry seeds" = /obj/item/storage/roguebag/farmer_berries,
+		"Rocknut seeds" = /obj/item/storage/roguebag/farmer_rocknut,
+		"Exotic fruit seeds" = /obj/item/storage/roguebag/farmer_fruits,
+		"Some extra smokes" = /obj/item/storage/roguebag/farmer_smokes,
+		"Seeds from Naledi" = /obj/item/storage/roguebag/farmer_naledi,
+	)
+
+/datum/class_choice/seed_pack/second
+	name = "Second Seed Pack"
+	slot = "r_hand"
 
 /obj/item/storage/roguebag/farmer_berries
 	populate_contents = list(

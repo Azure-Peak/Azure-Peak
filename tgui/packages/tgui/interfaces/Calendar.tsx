@@ -5,7 +5,11 @@ import { Window } from '../layouts';
 import { DayDetail } from './Calendar/DayDetail';
 import { MonthGrid } from './Calendar/MonthGrid';
 import { Nav } from './Calendar/Nav';
-import { type CalendarData, eventsForDay } from './Calendar/shared';
+import {
+  type CalendarData,
+  eventsForDay,
+  IRL_MONTHS,
+} from './Calendar/shared';
 import { WeekdayHeader } from './Calendar/WeekdayHeader';
 import {
   FONT_BODY,
@@ -59,8 +63,9 @@ export const Calendar = () => {
   const viewingToday = view_month === today_month && view_year === today_year;
   const currentMeta = months.find((m) => m.number === view_month);
   const monthName = currentMeta?.name ?? `Month ${view_month}`;
+  const irlMonth = IRL_MONTHS[view_month - 1];
   const seasonLine = currentMeta
-    ? `${currentMeta.phase} ${currentMeta.season}`
+    ? `${currentMeta.phase} ${currentMeta.season}${irlMonth ? ` - "${irlMonth}"` : ''}`
     : '';
 
   const detailDay = selectedDay ?? (viewingToday ? today_day : null);

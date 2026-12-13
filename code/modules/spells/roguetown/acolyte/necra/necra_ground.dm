@@ -1,6 +1,7 @@
 /datum/action/cooldown/spell/miracle/necra_consecrate
 	name = "Consecrate Ground"
 	desc = "Channel holy energy to conjure an ethereal Necran cross upon a site made holy. All devout Necrans within it will receive boons, depending on the caster's holy skill. Those made unrevivable will receive greater effects."
+	mechanics_desc = "Creates a 100-integrity cross for 2 minutes. Its unobstructed square aura has radius 2 normally, 3 at Expert, or 4 at Master/Legendary. Devoted human Necra followers in range are refreshed with a 3-second buff: all gain CON +1 and Adrenaline Rush; Expert+ also gains Fortitude, and DNR followers additionally gain PER +3; Master+ DNR followers also gain No Pain. Each application/refresh restores 5 energy (10 for DNR), 8 at Expert (13 for DNR), or 10 at Master+ (15 for DNR). Caster Holy skill only sets the radius/tier breakpoints."
 	invocations = list("In the name of Her this ground is made SACROSANCT!")
 	invocation_type = INVOCATION_SHOUT
 	sound = 'sound/effects/necracon_create.ogg'

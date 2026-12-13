@@ -63,6 +63,11 @@
 	subclass_virtues = list(
 		/datum/virtue/utility/riding
 	) //STANDARD LEADER ISSUE
+	subclass_choices = list(
+		/datum/class_choice/vampdeathknight_weapon,
+		/datum/class_choice/knight_helm/vampire,
+		/datum/class_choice/vampdeathknight_armor,
+	)
 
 /datum/outfit/job/roguetown/other/vampdeathknight/pre_equip(mob/living/carbon/human/H)
 	..()
@@ -80,103 +85,6 @@
 	gloves = /obj/item/clothing/gloves/roguetown/plate
 	backr = /obj/item/storage/backpack/rogue/satchel/black
 
-	if(H.mind)
-		var/weapons = list(
-			"Longsword + Crossbow",
-			"Billhook + Bow",
-			"Mace + Shield",
-			"Flail + Shield",
-			"Longsword + Shield",
-			"Grand Mace + Longsword",
-			"Sabre + Bow",
-			"Flamberge",
-			"Poleaxe",
-			"Estoc",
-			"Lucerne",
-			"Partizan",
-		)
-		var/weapon_choice = tgui_input_list(H, "Choose your weapon.", "ARMS TO MAKE THE LYVING BOW", weapons)
-		switch(weapon_choice)
-			if("Longsword + Crossbow")
-				beltl = /obj/item/rogueweapon/scabbard/sword/noble
-				r_hand = /obj/item/rogueweapon/sword/long
-				beltr = /obj/item/quiver/bolt/standard
-				backl = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow
-			if("Longsword + Shield")
-				beltr = /obj/item/rogueweapon/scabbard/sword
-				r_hand = /obj/item/rogueweapon/sword/long
-				backl = /obj/item/rogueweapon/shield/tower/metal
-			if("Mace + Shield")
-				beltr = /obj/item/rogueweapon/mace/steel
-				backl = /obj/item/rogueweapon/shield/tower/metal
-			if("Flail + Shield")
-				beltr = /obj/item/rogueweapon/flail/sflail
-				backl = /obj/item/rogueweapon/shield/tower/metal
-			if("Billhook + Bow")
-				r_hand = /obj/item/rogueweapon/spear/billhook
-				backl = /obj/item/rogueweapon/scabbard/gwstrap
-				beltr = /obj/item/quiver/arrows
-				beltl = /obj/item/gun/ballistic/revolver/grenadelauncher/bow
-			if("Grand Mace + Longsword")
-				r_hand = /obj/item/rogueweapon/sword/long
-				beltl = /obj/item/rogueweapon/scabbard/sword/noble
-				l_hand = /obj/item/rogueweapon/mace/goden/steel
-				backl = /obj/item/rogueweapon/scabbard/gwstrap
-			if("Sabre + Bow")
-				l_hand = /obj/item/rogueweapon/scabbard/sword/noble
-				r_hand = /obj/item/rogueweapon/sword/sabre
-				beltr = /obj/item/quiver/arrows
-				beltl = /obj/item/gun/ballistic/revolver/grenadelauncher/bow
-			if("Flamberge")
-				r_hand = /obj/item/rogueweapon/greatsword/grenz/flamberge
-				backr = /obj/item/rogueweapon/scabbard/gwstrap
-			if("Poleaxe")
-				r_hand = /obj/item/rogueweapon/greataxe/steel/knight
-				backl = /obj/item/rogueweapon/scabbard/gwstrap
-			if("Estoc")
-				r_hand = /obj/item/rogueweapon/estoc
-				backl = /obj/item/rogueweapon/scabbard/gwstrap
-			if("Lucerne")
-				r_hand = /obj/item/rogueweapon/eaglebeak/lucerne
-				backl = /obj/item/rogueweapon/scabbard/gwstrap
-			if("Partizan")
-				r_hand = /obj/item/rogueweapon/spear/partizan
-				backl = /obj/item/rogueweapon/scabbard/gwstrap
-
-		var/helmets = list(
-			"Pigface Bascinet"	= /obj/item/clothing/head/roguetown/helmet/bascinet/pigface,
-			"Guard Helmet"		= /obj/item/clothing/head/roguetown/helmet/heavy/guard,
-			"Barred Helmet"		= /obj/item/clothing/head/roguetown/helmet/heavy/sheriff,
-			"Bucket Helmet"		= /obj/item/clothing/head/roguetown/helmet/heavy/bucket,
-			"Knight's Armet"	= /obj/item/clothing/head/roguetown/helmet/heavy/knight,
-			"Knight's Helmet"	= /obj/item/clothing/head/roguetown/helmet/heavy/knight/old,
-			"Knight's Greatplumed Armet"		= /obj/item/clothing/head/roguetown/helmet/heavy/knight/greatplume,
-			"Visored Sallet"			= /obj/item/clothing/head/roguetown/helmet/sallet/visored,
-			"Snouted Visored Sallet"			= /obj/item/clothing/head/roguetown/helmet/sallet/visored/snouted,
-			"Armet"				= /obj/item/clothing/head/roguetown/helmet/heavy/knight/armet,
-			"Snouted Armet"				= /obj/item/clothing/head/roguetown/helmet/heavy/knight/armet/snouted,
-			"Hounskull Bascinet"		= /obj/item/clothing/head/roguetown/helmet/bascinet/pigface/hounskull,
-			"Etruscan Bascinet"		= /obj/item/clothing/head/roguetown/helmet/bascinet/etruscan,
-			"Slitted Kettle"		= /obj/item/clothing/head/roguetown/helmet/heavy/knight/skettle,
-			"Visored Barbute" = /obj/item/clothing/head/roguetown/helmet/heavy/barbute/visor,
-			"Great Barbute" = /obj/item/clothing/head/roguetown/helmet/heavy/barbute/great,
-			"Snouted Burgonet" = /obj/item/clothing/head/roguetown/helmet/heavy/burgonet,
-			"Volfskulle Bascinet"		= /obj/item/clothing/head/roguetown/helmet/heavy/volfplate,
-			"None"
-		)
-		var/helmchoice = tgui_input_list(H, "Choose your Helm.", "A VISAGE TO TERRIFYING THE LYVING", helmets)
-		if(helmchoice != "None")
-			head = helmets[helmchoice]
-
-		var/armors = list(
-			"Brigandine"		= /obj/item/clothing/suit/roguetown/armor/brigandine/retinue,
-			"Coat of Plates"	= /obj/item/clothing/suit/roguetown/armor/brigandine/heavy,
-			"Steel Cuirass"		= /obj/item/clothing/suit/roguetown/armor/plate/cuirass,
-			"Fluted Cuirass"	= /obj/item/clothing/suit/roguetown/armor/plate/cuirass/fluted,
-		)
-		var/armorchoice = tgui_input_list(H, "Choose your armor.", "A BULWARK AGAINST THE LITE", armors)
-		armor = armors[armorchoice]
-
 	belt = /obj/item/storage/belt/rogue/leather/steel
 	beltl = /obj/item/flashlight/flare/torch/lantern //we don't need it, but might as well play into the masquerade of a strange foreign retinue
 	backpack_contents = list(
@@ -185,6 +93,104 @@
 		/obj/item/rogueweapon/huntingknife/combat = 1,
 		/obj/item/rogueweapon/scabbard/sheath/noble = 1
 		)
+
+/datum/class_choice/vampdeathknight_weapon
+	name = "Weapon"
+	desc = "ARMS TO MAKE THE LYVING BOW"
+	options = list(
+		"Longsword + Crossbow" = list(
+			"beltl" = /obj/item/rogueweapon/scabbard/sword/noble,
+			"r_hand" = /obj/item/rogueweapon/sword/long,
+			"beltr" = /obj/item/quiver/bolt/standard,
+			"backl" = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow,
+		),
+		"Billhook + Bow" = list(
+			"r_hand" = /obj/item/rogueweapon/spear/billhook,
+			"backl" = /obj/item/rogueweapon/scabbard/gwstrap,
+			"beltr" = /obj/item/quiver/arrows,
+			"beltl" = /obj/item/gun/ballistic/revolver/grenadelauncher/bow,
+		),
+		"Mace + Shield" = list(
+			"beltr" = /obj/item/rogueweapon/mace/steel,
+			"backl" = /obj/item/rogueweapon/shield/tower/metal,
+		),
+		"Flail + Shield" = list(
+			"beltr" = /obj/item/rogueweapon/flail/sflail,
+			"backl" = /obj/item/rogueweapon/shield/tower/metal,
+		),
+		"Longsword + Shield" = list(
+			"beltr" = /obj/item/rogueweapon/scabbard/sword,
+			"r_hand" = /obj/item/rogueweapon/sword/long,
+			"backl" = /obj/item/rogueweapon/shield/tower/metal,
+		),
+		"Grand Mace + Longsword" = list(
+			"r_hand" = /obj/item/rogueweapon/sword/long,
+			"beltl" = /obj/item/rogueweapon/scabbard/sword/noble,
+			"l_hand" = /obj/item/rogueweapon/mace/goden/steel,
+			"backl" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+		"Sabre + Bow" = list(
+			"l_hand" = /obj/item/rogueweapon/scabbard/sword/noble,
+			"r_hand" = /obj/item/rogueweapon/sword/sabre,
+			"beltr" = /obj/item/quiver/arrows,
+			"beltl" = /obj/item/gun/ballistic/revolver/grenadelauncher/bow,
+		),
+		"Flamberge" = list(
+			"r_hand" = /obj/item/rogueweapon/greatsword/grenz/flamberge,
+			"backr" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+		"Poleaxe" = list(
+			"r_hand" = /obj/item/rogueweapon/greataxe/steel/knight,
+			"backl" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+		"Estoc" = list(
+			"r_hand" = /obj/item/rogueweapon/estoc,
+			"backl" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+		"Lucerne" = list(
+			"r_hand" = /obj/item/rogueweapon/eaglebeak/lucerne,
+			"backl" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+		"Partizan" = list(
+			"r_hand" = /obj/item/rogueweapon/spear/partizan,
+			"backl" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+	)
+
+/datum/class_choice/knight_helm/vampire
+	desc = "A VISAGE TO TERRIFYING THE LYVING"
+	options = list(
+		"Pigface Bascinet" = /obj/item/clothing/head/roguetown/helmet/bascinet/pigface,
+		"Steel Savoyard" = /obj/item/clothing/head/roguetown/helmet/heavy/guard,
+		"Barred Helmet" = /obj/item/clothing/head/roguetown/helmet/heavy/sheriff,
+		"Bucket Helmet" = /obj/item/clothing/head/roguetown/helmet/heavy/bucket,
+		"Knight's Armet" = /obj/item/clothing/head/roguetown/helmet/heavy/knight,
+		"Knight's Helmet" = /obj/item/clothing/head/roguetown/helmet/heavy/knight/old,
+		"Knight's Greatplumed Armet" = /obj/item/clothing/head/roguetown/helmet/heavy/knight/greatplume,
+		"Visored Sallet" = /obj/item/clothing/head/roguetown/helmet/sallet/visored,
+		"Snouted Visored Sallet" = /obj/item/clothing/head/roguetown/helmet/sallet/visored/snouted,
+		"Armet" = /obj/item/clothing/head/roguetown/helmet/heavy/knight/armet,
+		"Snouted Armet" = /obj/item/clothing/head/roguetown/helmet/heavy/knight/armet/snouted,
+		"Hounskull Bascinet" = /obj/item/clothing/head/roguetown/helmet/bascinet/pigface/hounskull,
+		"Klappvisier Bascinet" = /obj/item/clothing/head/roguetown/helmet/bascinet/etruscan,
+		"Slitted Kettle" = /obj/item/clothing/head/roguetown/helmet/heavy/knight/skettle,
+		"Visored Barbute" = /obj/item/clothing/head/roguetown/helmet/heavy/barbute/visor,
+		"Great Barbute" = /obj/item/clothing/head/roguetown/helmet/heavy/barbute/great,
+		"Snouted Burgonet" = /obj/item/clothing/head/roguetown/helmet/heavy/burgonet,
+		"Volfskulle Bascinet" = /obj/item/clothing/head/roguetown/helmet/heavy/volfplate,
+		"None",
+	)
+
+/datum/class_choice/vampdeathknight_armor
+	name = "Armor"
+	desc = "A BULWARK AGAINST THE LITE"
+	slot = "armor"
+	options = list(
+		"Brigandine" = /obj/item/clothing/suit/roguetown/armor/brigandine/retinue,
+		"Coat of Plates" = /obj/item/clothing/suit/roguetown/armor/brigandine/heavy,
+		"Steel Cuirass" = /obj/item/clothing/suit/roguetown/armor/plate/cuirass,
+		"Fluted Cuirass" = /obj/item/clothing/suit/roguetown/armor/plate/cuirass/fluted,
+	)
 
 //Spy class, has very good agility, ability to slip around, listening, lockpicking and melee talents. Formidable and best played by sly players, they've a lot of tools at their hand, including the same amount of wealth as a vlord to work with.
 //On top of decent-ish staying power in combat skill, a very good statline. They're supposed to be quite powerful in roleplay-created authority and able to pull strings in town and cause problems independently to the vlord, under their command.
@@ -226,74 +232,15 @@
 	subclass_virtues = list(
 		/datum/virtue/utility/riding
 	) //STANDARD LEADER ISSUE
+	subclass_choices = list(
+		/datum/class_choice/vampnoble_disguise,
+		/datum/class_choice/vampnoble_bow,
+	)
 
 /datum/outfit/job/roguetown/other/vampnoble/pre_equip(mob/living/carbon/human/H)
 	..()
 	to_chat(H, span_warning("You are a noble of a long fallen and forgotten kingdom, trained in maile and footwork alike. You can almost remember the days of listening to the quietest whispers in your court, you were once a vault of intrigue in your own right before the previous collapse. Yet your talents will see another era of use and with it, your master's vision shalt become reality."))
 	H.set_blindness(0)
-
-	if(H.mind)
-		H.set_blindness(0)
-		var/choice_list = list("Royal (Light Armor /w dress + Skilled Appraisal)", "Royal (Light Armor /w shirt + Skilled Appraisal)", "Noble (Light Armor + Skilled Appraisal)", "Suitor/Consort (Medium Armor)")
-		var/choice = tgui_input_list(H, "What is your disguise?", "WHAT MASQUERADE DO YOU BEAR?", choice_list)
-
-		switch(choice)
-			if("Royal (Light Armor /w dress + Skilled Appraisal)") //You get a bit extra for the part with the lighter loadouts.
-				head = /obj/item/clothing/head/roguetown/circlet //Royalty look
-				belt = /obj/item/storage/belt/rogue/leather/black //stylish belt
-				mask = /obj/item/clothing/head/roguetown/roguehood/shalal/hijab/vampire_noble //regal appearance
-				wrists = /obj/item/clothing/wrists/roguetown/bracers/leather/heavy
-				shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/lord
-				r_hand = /obj/item/rogueweapon/scabbard/sword/royal
-				armor = /obj/item/clothing/suit/roguetown/shirt/dress/royal/princess
-				ADD_TRAIT(H, TRAIT_SEEPRICES, TRAIT_GENERIC)
-			if("Royal (Light Armor /w shirt + Skilled Appraisal)")
-				head = /obj/item/clothing/head/roguetown/circlet //Royalty look
-				belt = /obj/item/storage/belt/rogue/leather/black //stylish belt
-				mask = /obj/item/clothing/head/roguetown/roguehood/shalal/hijab/vampire_noble //regal appearance
-				wrists = /obj/item/clothing/wrists/roguetown/bracers/leather/heavy
-				shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/lord
-				r_hand = /obj/item/rogueweapon/scabbard/sword/royal
-				armor = /obj/item/clothing/suit/roguetown/shirt/dress/royal/prince
-				ADD_TRAIT(H, TRAIT_SEEPRICES, TRAIT_GENERIC)
-			if("Noble (Light Armor + Skilled Appraisal)")
-				head = /obj/item/clothing/head/roguetown/chaperon/noble //nobility look
-				cloak = /obj/item/clothing/suit/roguetown/armor/longcoat
-				shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/lord
-				belt = /obj/item/storage/belt/rogue/leather/steel //similar to spymaster hand
-				wrists = /obj/item/clothing/wrists/roguetown/bracers/leather/heavy
-				mask = /obj/item/clothing/mask/rogue/lordmask //hidden face
-				r_hand = /obj/item/rogueweapon/scabbard/sword/noble
-				ADD_TRAIT(H, TRAIT_SEEPRICES, TRAIT_GENERIC)
-			if("Suitor/Consort (Medium Armor)") //lose a free trait for better armor starting off.
-				head = /obj/item/clothing/head/roguetown/nyle/consortcrown //suitor/consort look
-				armor = /obj/item/clothing/suit/roguetown/armor/chainmail/hauberk
-				cloak = /obj/item/clothing/cloak/half/red
-				shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/lord
-				belt = /obj/item/storage/belt/rogue/leather //on-par with valiant
-				wrists = /obj/item/clothing/wrists/roguetown/bracers
-				mask = /obj/item/clothing/head/roguetown/roguehood/shalal/hijab/vampire_noble
-				r_hand = /obj/item/rogueweapon/scabbard/sword/royal
-
-		var/weapons = list(
-			"Crossbow",
-			"Yew Longbow",
-			"Recurve Bow",
-		)
-		var/weapon_choice = tgui_input_list(H, "Choose your bow.", "WHAT MEANS DO YOU HUNT IN THE NITE?", weapons) //Unlike vamp skirmisher, we specialise all-in only for our ranged pick because we have a ton of stuff already. No jack of all trades.
-		switch(weapon_choice)
-			if("Crossbow")
-				beltr = /obj/item/quiver/bolt/standard
-				backr = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow
-				H.adjust_skillrank_up_to(/datum/skill/combat/crossbows, SKILL_LEVEL_MASTER, TRUE)
-			if("Recurve Bow")
-				beltr = /obj/item/quiver/arrows
-				backr = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/recurve
-				H.adjust_skillrank_up_to(/datum/skill/combat/bows, SKILL_LEVEL_MASTER, TRUE)
-			if("Yew Longbow")
-				beltr = /obj/item/quiver/arrows
-				backr = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/longbow
-				H.adjust_skillrank_up_to(/datum/skill/combat/bows, SKILL_LEVEL_MASTER, TRUE)
 
 	neck = /obj/item/clothing/neck/roguetown/chaincoif //not ancient, these guys are supposed to blend in.
 	gloves = /obj/item/clothing/gloves/roguetown/fingerless/shadowgloves
@@ -312,6 +259,78 @@
 		/obj/item/lockpickring/mundane = 1,
 		/obj/item/rogueweapon/scabbard/sheath/royal = 1
 		)
+
+/datum/class_choice/vampnoble_disguise
+	name = "Disguise"
+	desc = "WHAT MASQUERADE DO YOU BEAR?"
+	options = list(
+		"Royal (Dress)" = list( //You get a bit extra for the part with the lighter loadouts.
+			"desc" = "Light Armor",
+			"traits" = list(TRAIT_SEEPRICES),
+			"head" = /obj/item/clothing/head/roguetown/circlet, //Royalty look
+			"belt" = /obj/item/storage/belt/rogue/leather/black, //stylish belt
+			"mask" = /obj/item/clothing/head/roguetown/roguehood/shalal/hijab/vampire_noble, //regal appearance
+			"wrists" = /obj/item/clothing/wrists/roguetown/bracers/leather/heavy,
+			"shirt" = /obj/item/clothing/suit/roguetown/armor/gambeson/lord,
+			"r_hand" = /obj/item/rogueweapon/scabbard/sword/royal,
+			"armor" = /obj/item/clothing/suit/roguetown/shirt/dress/royal/princess,
+		),
+		"Royal (Shirt)" = list(
+			"desc" = "Light Armor",
+			"traits" = list(TRAIT_SEEPRICES),
+			"head" = /obj/item/clothing/head/roguetown/circlet, //Royalty look
+			"belt" = /obj/item/storage/belt/rogue/leather/black, //stylish belt
+			"mask" = /obj/item/clothing/head/roguetown/roguehood/shalal/hijab/vampire_noble, //regal appearance
+			"wrists" = /obj/item/clothing/wrists/roguetown/bracers/leather/heavy,
+			"shirt" = /obj/item/clothing/suit/roguetown/armor/gambeson/lord,
+			"r_hand" = /obj/item/rogueweapon/scabbard/sword/royal,
+			"armor" = /obj/item/clothing/suit/roguetown/shirt/dress/royal/prince,
+		),
+		"Noble" = list(
+			"desc" = "Light Armor",
+			"traits" = list(TRAIT_SEEPRICES),
+			"head" = /obj/item/clothing/head/roguetown/chaperon/noble, //nobility look
+			"cloak" = /obj/item/clothing/suit/roguetown/armor/longcoat,
+			"shirt" = /obj/item/clothing/suit/roguetown/armor/gambeson/lord,
+			"belt" = /obj/item/storage/belt/rogue/leather/steel, //similar to spymaster hand
+			"wrists" = /obj/item/clothing/wrists/roguetown/bracers/leather/heavy,
+			"mask" = /obj/item/clothing/mask/rogue/lordmask, //hidden face
+			"r_hand" = /obj/item/rogueweapon/scabbard/sword/noble,
+		),
+		"Suitor/Consort" = list( //lose a free trait for better armor starting off.
+			"desc" = "Medium Armor",
+			"head" = /obj/item/clothing/head/roguetown/nyle/consortcrown, //suitor/consort look
+			"armor" = /obj/item/clothing/suit/roguetown/armor/chainmail/hauberk,
+			"cloak" = /obj/item/clothing/cloak/half/red,
+			"shirt" = /obj/item/clothing/suit/roguetown/armor/gambeson/lord,
+			"belt" = /obj/item/storage/belt/rogue/leather, //on-par with valiant
+			"wrists" = /obj/item/clothing/wrists/roguetown/bracers,
+			"mask" = /obj/item/clothing/head/roguetown/roguehood/shalal/hijab/vampire_noble,
+			"r_hand" = /obj/item/rogueweapon/scabbard/sword/royal,
+		),
+	)
+
+//Unlike vamp skirmisher, we specialise all-in only for our ranged pick because we have a ton of stuff already. No jack of all trades.
+/datum/class_choice/vampnoble_bow
+	name = "Bow"
+	desc = "WHAT MEANS DO YOU HUNT IN THE NITE?"
+	options = list(
+		"Crossbow" = list(
+			"skills" = list(/datum/skill/combat/crossbows = SKILL_LEVEL_MASTER),
+			"beltr" = /obj/item/quiver/bolt/standard,
+			"backr" = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow,
+		),
+		"Yew Longbow" = list(
+			"skills" = list(/datum/skill/combat/bows = SKILL_LEVEL_MASTER),
+			"beltr" = /obj/item/quiver/arrows,
+			"backr" = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/longbow,
+		),
+		"Recurve Bow" = list(
+			"skills" = list(/datum/skill/combat/bows = SKILL_LEVEL_MASTER),
+			"beltr" = /obj/item/quiver/arrows,
+			"backr" = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/recurve,
+		),
+	)
 
 /obj/item/clothing/head/roguetown/roguehood/shalal/hijab/vampire_noble
 	color = "#883030"

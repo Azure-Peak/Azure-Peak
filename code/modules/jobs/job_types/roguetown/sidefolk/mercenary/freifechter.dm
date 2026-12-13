@@ -10,6 +10,10 @@
 	class_select_category = CLASS_CAT_AAVNR
 	category_tags = list(CTAG_MERCENARY, CTAG_MERCPARTY_BRAVO)
 	cmode_music = 'sound/music/frei_fencer.ogg'
+	subclass_choices = list(
+		/datum/class_choice/freifechter_sword,
+		/datum/class_choice/freifechter_armor,
+	)
 	traits_applied = list(TRAIT_BADTRAINER, TRAIT_INTELLECTUAL, TRAIT_LONGSWORDSMAN, TRAIT_FENCERDEXTERITY)
 	subclass_stats = list(
 		STATKEY_INT = 3,
@@ -47,19 +51,6 @@
 		/obj/item/roguekey/mercenary = 1,
 		/obj/item/natural/bundle/cloth/bandage/full = 1,
 		)
-	if(H.mind)
-		var/weapons = list(
-			"Etruscan Longsword"	= /obj/item/rogueweapon/sword/long/etruscan,
-			"Reformist Longsword"	= /obj/item/rogueweapon/sword/long/etruscan/freifechter
-		)
-		var/weaponchoice = tgui_input_list(H, "Draw a sword.", "As presented to me by Master Oktawiusz...", weapons)
-		r_hand = weapons[weaponchoice]
-		var/armors = list(
-			"Fencing Cuirass"	= /obj/item/clothing/suit/roguetown/armor/plate/cuirass/fencer,
-			"Fencing Jacket"	= /obj/item/clothing/suit/roguetown/armor/leather/heavy/freifechter
-		)
-		var/armorchoice = tgui_input_list(H, "Don your armour.", "Security or Flexibility?", armors)
-		armor = armors[armorchoice]
 	H.merctype = 6
 
 /datum/advclass/mercenary/freelancer_lancer
@@ -75,6 +66,9 @@
 	class_select_category = CLASS_CAT_AAVNR
 	category_tags = list(CTAG_MERCENARY, CTAG_MERCPARTY_VANGUARD)
 	cmode_music = 'sound/music/frei_fencer.ogg'
+	subclass_choices = list(
+		/datum/class_choice/freifechter_lancer_weapon,
+	)
 	traits_applied = list(TRAIT_BADTRAINER, TRAIT_FENCERDEXTERITY, TRAIT_INTELLECTUAL)
 	subclass_stats = list(
 		STATKEY_CON = 2,
@@ -111,14 +105,6 @@
 		/obj/item/roguekey/mercenary = 1,
 		/obj/item/natural/bundle/cloth/bandage/full = 1,
 		)
-	if(H.mind)
-		var/weapons = list(
-			"Graduate's Spear"				= /obj/item/rogueweapon/spear/boar/frei,
-			"Banner of Szöréndnížina"		= /obj/item/rogueweapon/spear/boar/frei/pike,
-			"Banner of Psydonic Reformism"	= /obj/item/rogueweapon/spear/boar/frei/pike/reformist
-		)
-		var/weaponchoice = tgui_input_list(H, "Spear or Pike-Banner?", "As presented to me by Lance-Master Szörénsław...", weapons)
-		r_hand = weapons[weaponchoice]
 	H.merctype = 6
 
 /datum/advclass/mercenary/freelancer_sabrist
@@ -133,6 +119,9 @@
 	class_select_category = CLASS_CAT_AAVNR
 	category_tags = list(CTAG_MERCENARY, CTAG_MERCPARTY_BRAVO)
 	cmode_music = 'sound/music/frei_sabre.ogg'
+	subclass_choices = list(
+		/datum/class_choice/freifechter_armor,
+	)
 	traits_applied = list(TRAIT_BADTRAINER, TRAIT_INTELLECTUAL, TRAIT_FENCERDEXTERITY, TRAIT_SABRIST)
 	subclass_stats = list(
 		STATKEY_INT = 2,
@@ -170,11 +159,32 @@
 		/obj/item/roguekey/mercenary = 1,
 		/obj/item/natural/bundle/cloth/bandage/full = 1,						//DO NOT GIVE THEM MONEY. THEY ARE NOT SUPPOSED TO START WITH ANY. IT IS INTENDED.
 		)
-	if(H.mind)
-		var/armors = list(
-			"Fencing Cuirass"	= /obj/item/clothing/suit/roguetown/armor/plate/cuirass/fencer,
-			"Fencing Jacket"	= /obj/item/clothing/suit/roguetown/armor/leather/heavy/freifechter
-		)
-		var/armorchoice = tgui_input_list(H, "Don your armour.", "Security or Flexibility?", armors)
-		armor = armors[armorchoice]
 	H.merctype = 6
+
+/datum/class_choice/freifechter_sword
+	name = "Weapon"
+	desc = "As presented to me by Master Oktawiusz..."
+	slot = "r_hand"
+	options = list(
+		"Basket-Hilted Longsword" = /obj/item/rogueweapon/sword/long/etruscan,
+		"Psydonic Reformist Longsword" = /obj/item/rogueweapon/sword/long/etruscan/freifechter,
+	)
+
+/datum/class_choice/freifechter_armor
+	name = "Armor"
+	desc = "Security or Flexibility?"
+	slot = "armor"
+	options = list(
+		"Fencer's Cuirass" = /obj/item/clothing/suit/roguetown/armor/plate/cuirass/fencer,
+		"Fencing Jacket" = /obj/item/clothing/suit/roguetown/armor/leather/heavy/freifechter,
+	)
+
+/datum/class_choice/freifechter_lancer_weapon
+	name = "Weapon"
+	desc = "As presented to me by Lance-Master Szörénsław..."
+	slot = "r_hand"
+	options = list(
+		"Aavnic Lándzsa" = /obj/item/rogueweapon/spear/boar/frei,
+		"Banner of Szöréndnížina" = /obj/item/rogueweapon/spear/boar/frei/pike,
+		"Banner of Psydonic Reformism" = /obj/item/rogueweapon/spear/boar/frei/pike/reformist,
+	)

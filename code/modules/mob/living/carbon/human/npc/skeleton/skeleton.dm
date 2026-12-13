@@ -1,16 +1,3 @@
-GLOBAL_LIST_INIT(skeleton_aggro, list(
-	",w Kill...",
-	",w Fight...",
-	",w Destroy...",
-	"*laugh",
-	"*laugh",
-	"*rage",
-	"*rage",
-	"*rage",
-)) //Single Words or noises, feral and empty of mind. Doesn't need a file.
-
-GLOBAL_LIST_INIT(smartskeleton_aggro, world.file2list("strings/rt/smartskeletonaggrolines.txt")) //smarter skeletons have more lines... They're still going feral though and visibly (audably?) show signs of it.
-
 /mob/living/carbon/human/species/skeleton
 	name = "skeleton"
 
@@ -39,10 +26,8 @@ GLOBAL_LIST_INIT(smartskeleton_aggro, world.file2list("strings/rt/smartskeletona
 /mob/living/carbon/human/species/skeleton/npc/after_creation()
 	..()
 	gender = pick(MALE, FEMALE)
-	dna.species.handle_body(src)
-	update_body()
 	src.grant_language(/datum/language/undead)
-	SEND_SIGNAL(src, COMSIG_MOB_MODIFY_AGGRO_LINES, GLOB.skeleton_aggro, TRUE)
+	AddComponent(/datum/component/npc_barks, /datum/npc_voice/skeleton)
 	src.regenerate_icons() //Fixes the weird body with random genders for NPCs.
 
 /mob/living/carbon/human/species/skeleton/npc/ambush
@@ -104,7 +89,7 @@ GLOBAL_LIST_INIT(smartskeleton_aggro, world.file2list("strings/rt/smartskeletona
 
 /mob/living/carbon/human/species/skeleton/npc/caster/after_creation()
 	..()
-	SEND_SIGNAL(src, COMSIG_MOB_MODIFY_AGGRO_LINES, GLOB.smartskeleton_aggro, TRUE)
+	AddComponent(/datum/component/npc_barks, /datum/npc_voice/skeleton/smart)
 
 /mob/living/carbon/human/species/skeleton/npc/caster/pyromancer
 	npc_archetype = /datum/npc_archetype/skeleton/caster/pyromancer
@@ -401,10 +386,8 @@ GLOBAL_LIST_INIT(smartskeleton_aggro, world.file2list("strings/rt/smartskeletona
 	AddComponent(/datum/component/ai_aggro_system)
 
 	gender = pick(MALE, FEMALE)
-	dna.species.handle_body(src)
-	update_body()
 	src.grant_language(/datum/language/undead)
-	SEND_SIGNAL(src, COMSIG_MOB_MODIFY_AGGRO_LINES, GLOB.skeleton_aggro, TRUE)
+	AddComponent(/datum/component/npc_barks, /datum/npc_voice/skeleton)
 	src.regenerate_icons() //Fixes the weird body with random genders for NPCs.
 
 	ADD_TRAIT(src, TRAIT_NPC_EXAMINE, TRAIT_GENERIC)
@@ -426,7 +409,7 @@ GLOBAL_LIST_INIT(smartskeleton_aggro, world.file2list("strings/rt/smartskeletona
 
 /mob/living/carbon/human/species/skeleton/unstrippable_npc/zizo/after_creation()
 	..()
-	SEND_SIGNAL(src, COMSIG_MOB_MODIFY_AGGRO_LINES, GLOB.smartskeleton_aggro, TRUE)
+	AddComponent(/datum/component/npc_barks, /datum/npc_voice/skeleton/smart)
 
 /mob/living/carbon/human/species/skeleton/unstrippable_npc/zizo_heavy
 	threat_point = THREAT_ELITE //above the prior b.c fullplate
@@ -434,4 +417,4 @@ GLOBAL_LIST_INIT(smartskeleton_aggro, world.file2list("strings/rt/smartskeletona
 
 /mob/living/carbon/human/species/skeleton/unstrippable_npc/zizo_heavy/after_creation()
 	..()
-	SEND_SIGNAL(src, COMSIG_MOB_MODIFY_AGGRO_LINES, GLOB.smartskeleton_aggro, TRUE)
+	AddComponent(/datum/component/npc_barks, /datum/npc_voice/skeleton/smart)

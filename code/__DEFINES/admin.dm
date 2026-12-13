@@ -111,3 +111,10 @@
 
 // List of curses
 #define CURSE_MASTER_LIST list("brokedick")
+
+#define TESTING_BYPASS_FILE "data/testing_bypass.txt"
+#define TESTING_BYPASS_VERB "Toggle Testing Bypass"
+#define TESTING_BYPASS_PQ "PQ requirements"
+#define TESTING_BYPASS_TRIUMPHS "triumph costs"
+#define TESTING_BYPASS_RESPAWN_DELAY "same job respawn delays"
+#define TESTING_BYPASS_GUEST_SAVES "guest save restrictions"

@@ -7,6 +7,9 @@
 	subclass_languages = list(/datum/language/otavan)
 	class_select_category = CLASS_CAT_OTAVA
 	category_tags = list(CTAG_MERCENARY, CTAG_MERCPARTY_VANGUARD)
+	subclass_choices = list(
+		/datum/class_choice/routier_archetype,
+	)
 	traits_applied = list(TRAIT_HEAVYARMOR, TRAIT_NOBLE)
 	noble_rank = NOBLE_RANK_GENTRY
 	cmode_music = 'sound/music/combat_routier.ogg'
@@ -38,39 +41,9 @@
 /datum/outfit/job/roguetown/mercenary/routier/pre_equip(mob/living/carbon/human/H)
 	..()
 
-	// CLASS ARCHETYPES
 	H.adjust_blindness(-3)
-	var/classes = list("Sword & Board","Macebearer","Flailman", "Foot Lancer", "Longswordsman", "Armor Stretcher")
-	if(H.mind)
-		var/classchoice = tgui_input_list(H, "Choose your archetypes", "Available archetypes", classes)
-		H.set_blindness(0)
-		to_chat(H, span_warning("You are a Knight of Otava, well experienced in the use of your chosen arms."))
-		switch(classchoice)
-			if("Sword & Board")
-				H.adjust_skillrank_up_to(/datum/skill/combat/swords, 4, TRUE)
-				beltl = /obj/item/rogueweapon/scabbard/sword
-				l_hand = /obj/item/rogueweapon/sword/short/falchion
-				backl = /obj/item/rogueweapon/shield/tower/metal
-			if("Longswordsman")
-				H.adjust_skillrank_up_to(/datum/skill/combat/swords, 4, TRUE)
-				beltl = /obj/item/rogueweapon/scabbard/sword
-				l_hand = /obj/item/rogueweapon/sword/long
-			if("Armor Stretcher")
-				H.adjust_skillrank_up_to(/datum/skill/combat/swords, 4, TRUE)
-				l_hand = /obj/item/rogueweapon/estoc
-				backl = /obj/item/rogueweapon/scabbard/gwstrap
-			if("Macebearer")
-				H.adjust_skillrank_up_to(/datum/skill/combat/maces, 4, TRUE)
-				beltl = /obj/item/rogueweapon/mace/steel/morningstar
-				backl = /obj/item/rogueweapon/shield/tower/metal
-			if("Flailman")
-				H.adjust_skillrank_up_to(/datum/skill/combat/whipsflails, 4, TRUE)
-				beltl = /obj/item/rogueweapon/flail/sflail
-				backl = /obj/item/rogueweapon/shield/tower/metal
-			if("Foot Lancer")
-				H.adjust_skillrank_up_to(/datum/skill/combat/polearms, 4, TRUE)
-				r_hand = /obj/item/rogueweapon/halberd
-				backl = /obj/item/rogueweapon/scabbard/gwstrap
+	H.set_blindness(0)
+	to_chat(H, span_warning("You are a Knight of Otava, well experienced in the use of your chosen arms."))
 	wrists = /obj/item/clothing/wrists/roguetown/bracers
 	belt = /obj/item/storage/belt/rogue/leather
 	beltr = /obj/item/storage/belt/rogue/pouch/coins/poor
@@ -87,3 +60,39 @@
 		/obj/item/flashlight/flare/torch = 1,
 		)
 	H.merctype = 10
+
+/datum/class_choice/routier_archetype
+	name = "Archetype"
+	options = list(
+		"Sword & Board" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT),
+			"beltl" = /obj/item/rogueweapon/scabbard/sword,
+			"l_hand" = /obj/item/rogueweapon/sword/short/falchion,
+			"backl" = /obj/item/rogueweapon/shield/tower/metal,
+		),
+		"Macebearer" = list(
+			"skills" = list(/datum/skill/combat/maces = SKILL_LEVEL_EXPERT),
+			"beltl" = /obj/item/rogueweapon/mace/steel/morningstar,
+			"backl" = /obj/item/rogueweapon/shield/tower/metal,
+		),
+		"Flailman" = list(
+			"skills" = list(/datum/skill/combat/whipsflails = SKILL_LEVEL_EXPERT),
+			"beltl" = /obj/item/rogueweapon/flail/sflail,
+			"backl" = /obj/item/rogueweapon/shield/tower/metal,
+		),
+		"Foot Lancer" = list(
+			"skills" = list(/datum/skill/combat/polearms = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/halberd,
+			"backl" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+		"Longswordsman" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT),
+			"beltl" = /obj/item/rogueweapon/scabbard/sword,
+			"l_hand" = /obj/item/rogueweapon/sword/long,
+		),
+		"Armor Stretcher" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT),
+			"l_hand" = /obj/item/rogueweapon/estoc,
+			"backl" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+	)

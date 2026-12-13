@@ -3,7 +3,7 @@
 	var/faction_tag
 	var/datum/weakref/leader
 	var/list/members = list()
-	// pending_invites[real_name] = list(expires_at_world_time, /datum/weakref of target mob)
+	// pending_invites[/datum/weakref of invitee] = /datum/fellowship_invite
 	var/list/pending_invites = list()
 	var/list/active_contracts = list()
 	var/payout_mode = FELLOWSHIP_PAYOUT_SPLIT
@@ -25,8 +25,8 @@
 		if(M)
 			strip_fellowship_from(M)
 	members.Cut()
-	for(var/invitee_name in pending_invites)
-		clear_invitee_list(pending_invites[invitee_name])
+	for(var/datum/weakref/invitee_ref as anything in pending_invites)
+		clear_invitee_list(invitee_ref)
 	pending_invites.Cut()
 	leader = null
 	active_contracts.Cut()
@@ -81,7 +81,7 @@
 	user.request_attack_relay()
 	RegisterSignal(user, COMSIG_PARENT_QDELETING, PROC_REF(on_member_qdel), override = TRUE)
 	RegisterSignal(user, COMSIG_ATOM_WAS_ATTACKED, PROC_REF(on_member_attacked), override = TRUE)
-	remove_pending_invite(user.real_name)
+	remove_pending_invite(WEAKREF(user))
 	to_chat(user, span_notice("You have joined the fellowship '[name]'."))
 	notify_members("[user.get_unmasked_name()] has joined the fellowship.", exclude = user)
 	push_updates()
@@ -177,10 +177,8 @@
 			return FALSE
 	notify_members("The fellowship '[name]' has been disbanded.")
 	var/list/affected = get_members()
-	for(var/invitee_name in pending_invites)
-		var/list/entry = pending_invites[invitee_name]
-		var/datum/weakref/TW = entry?[2]
-		var/mob/target = TW?.resolve()
+	for(var/datum/weakref/invitee_ref as anything in pending_invites)
+		var/mob/target = invitee_ref.resolve()
 		if(target)
 			affected |= target
 	qdel(src)
@@ -202,54 +200,55 @@
 		return FALSE
 	if(target == inviter)
 		return FALSE
+	var/invitee_seen_as = target.get_visible_name()
 	if(has_member(target))
-		to_chat(inviter, span_warning("[target.get_unmasked_name()] is already in the fellowship."))
+		to_chat(inviter, span_warning("[invitee_seen_as] is already in the fellowship."))
 		return FALSE
 	if(target.current_fellowship)
-		to_chat(inviter, span_warning("[target.get_unmasked_name()] is already in a fellowship."))
+		to_chat(inviter, span_warning("[invitee_seen_as] is already in a fellowship."))
 		return FALSE
 	if(length(get_members()) >= FELLOWSHIP_MAX_MEMBERS)
 		to_chat(inviter, span_warning("The fellowship is full."))
 		return FALSE
-	pending_invites[target.real_name] = list(world.time + FELLOWSHIP_INVITE_EXPIRY, WEAKREF(target))
+	var/inviter_seen_as = inviter.get_visible_name()
+	pending_invites[WEAKREF(target)] = new /datum/fellowship_invite(world.time + FELLOWSHIP_INVITE_EXPIRY, invitee_seen_as, inviter_seen_as)
 	target.incoming_fellowship_invites |= WEAKREF(src)
-	var/href = "<a href='?src=[REF(src)];accept_invite=1;invitee=[target.real_name]'>\[Accept\]</a>"
-	to_chat(target, span_notice("[inviter.get_unmasked_name()] has invited you to join the fellowship '[name]'. [href]"))
-	to_chat(inviter, span_notice("You have invited [target.get_unmasked_name()] to the fellowship."))
+	var/href = "<a href='?src=[REF(src)];accept_invite=1'>\[Accept\]</a>"
+	to_chat(target, span_notice("[inviter_seen_as] has invited you to join the fellowship '[name]'. [href]"))
+	to_chat(inviter, span_notice("You have invited [invitee_seen_as] to the fellowship."))
 	push_updates()
 	refresh_fellowship_ui_for(target)
 	return TRUE
 
-/datum/fellowship/proc/rescind_invite(mob/living/user, invitee_name)
+/datum/fellowship/proc/rescind_invite(mob/living/user, datum/weakref/invitee_ref)
 	if(!is_leader(user))
 		return FALSE
-	if(!(invitee_name in pending_invites))
+	var/datum/fellowship_invite/entry = pending_invites[invitee_ref]
+	if(!entry)
 		return FALSE
-	remove_pending_invite(invitee_name)
-	to_chat(user, span_notice("You have rescinded the invitation for [invitee_name]."))
+	remove_pending_invite(invitee_ref)
+	to_chat(user, span_notice("You have rescinded the invitation for [entry.invitee_seen_as]."))
 	push_updates()
 	return TRUE
 
-/datum/fellowship/proc/remove_pending_invite(invitee_name)
-	var/list/entry = pending_invites[invitee_name]
-	if(!entry)
+/datum/fellowship/proc/remove_pending_invite(datum/weakref/invitee_ref)
+	if(!invitee_ref || !(invitee_ref in pending_invites))
 		return
-	clear_invitee_list(entry)
-	pending_invites -= invitee_name
+	pending_invites -= invitee_ref
+	clear_invitee_list(invitee_ref)
 
-/datum/fellowship/proc/clear_invitee_list(list/entry)
-	var/datum/weakref/TW = entry?[2]
-	var/mob/living/target = TW?.resolve()
+/datum/fellowship/proc/clear_invitee_list(datum/weakref/invitee_ref)
+	var/mob/living/target = invitee_ref.resolve()
 	if(target)
-		target.incoming_fellowship_invites -= WEAKREF(src)
+		target.incoming_fellowship_invites -= weak_reference
 		refresh_fellowship_ui_for(target)
 
 /datum/fellowship/proc/prune_invites()
 	var/changed = FALSE
-	for(var/invitee_name in pending_invites)
-		var/list/entry = pending_invites[invitee_name]
-		if(entry[1] < world.time)
-			remove_pending_invite(invitee_name)
+	for(var/datum/weakref/invitee_ref as anything in pending_invites)
+		var/datum/fellowship_invite/entry = pending_invites[invitee_ref]
+		if(entry.expires_at < world.time)
+			remove_pending_invite(invitee_ref)
 			changed = TRUE
 	if(changed)
 		push_updates()
@@ -259,7 +258,7 @@
 	if(!istype(user))
 		return FALSE
 	prune_invites()
-	if(!(user.real_name in pending_invites))
+	if(!(WEAKREF(user) in pending_invites))
 		to_chat(user, span_warning("That invitation has expired or was rescinded."))
 		return FALSE
 	if(!add_member(user))
@@ -295,10 +294,8 @@
 		var/mob/M = W.resolve()
 		if(M)
 			refresh_fellowship_ui_for(M)
-	for(var/invitee_name in pending_invites)
-		var/list/entry = pending_invites[invitee_name]
-		var/datum/weakref/TW = entry?[2]
-		var/mob/target = TW?.resolve()
+	for(var/datum/weakref/invitee_ref as anything in pending_invites)
+		var/mob/target = invitee_ref.resolve()
 		if(target)
 			refresh_fellowship_ui_for(target)
 
@@ -307,8 +304,16 @@
 		var/mob/living/user = usr
 		if(!istype(user))
 			return
-		if(user.real_name != href_list["invitee"])
-			return
 		accept_invite(user)
 		return
 	return ..()
+
+/datum/fellowship_invite
+	var/expires_at
+	var/invitee_seen_as
+	var/inviter_seen_as
+
+/datum/fellowship_invite/New(expires_at, invitee_seen_as, inviter_seen_as)
+	src.expires_at = expires_at
+	src.invitee_seen_as = invitee_seen_as
+	src.inviter_seen_as = inviter_seen_as

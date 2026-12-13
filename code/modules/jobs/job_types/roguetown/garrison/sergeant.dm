@@ -32,11 +32,6 @@
 /datum/outfit/job/roguetown/sergeant
 	job_bitflag = BITFLAG_GARRISON
 
-/datum/job/roguetown/sergeant/after_spawn(mob/living/L, mob/M, latejoin = TRUE)
-	. = ..()
-	if(ishuman(L))
-		addtimer(CALLBACK(L, TYPE_PROC_REF(/mob, cloak_and_title_setup)), 50)
-
 //All skills/traits are on the loadouts. All are identical. Welcome to the stupid way we have to make sub-classes...
 /datum/outfit/job/roguetown/sergeant
 	pants = /obj/item/clothing/under/roguetown/chainlegs
@@ -86,10 +81,15 @@
 		/datum/skill/misc/riding = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/misc/tracking = SKILL_LEVEL_APPRENTICE,	//Decent tracking akin to Skirmisher.
 	)
+	subclass_choices = list(
+		/datum/class_choice/sergeant_helm,
+		/datum/class_choice/sergeant_weapon,
+		/datum/class_choice/sergeant_armor,
+		/datum/class_choice/garrison_cloak/sergeant,
+	)
 
 /datum/outfit/job/roguetown/sergeant/sergeant/pre_equip(mob/living/carbon/human/H)
 	..()
-	head = snouthelm_pick(H, /obj/item/clothing/head/roguetown/helmet/sallet/visored, /obj/item/clothing/head/roguetown/helmet/sallet/visored/snouted)
 	if(H.mind)
 		H.mind.AddSpell(new /datum/action/cooldown/spell/order/movemovemove)
 		H.mind.AddSpell(new /datum/action/cooldown/spell/order/takeaim)
@@ -104,45 +104,59 @@
 		/obj/item/rogueweapon/scabbard/sheath = 1,
 		/obj/item/reagent_containers/glass/bottle/rogue/healthpot = 1,
 		)
-	H.adjust_blindness(-3)
-	if(H.mind)
-		var/weapons = list("Flail & Shield","Axe & Iron Shield","Halberd & Heater","Longsword & Crossbow","Sabre & Iron Shield")	//Bit more unique than footsman, you are a jack-of-all-trades + slightly more 'elite'.
-		var/weapon_choice = tgui_input_list(H, "Choose your weapon.", "TAKE UP ARMS", weapons)
-		H.set_blindness(0)
-		switch(weapon_choice)
-			if("Flail & Shield")	//Tower-shield, higher durability wood shield w/ more coverage. Plus a steel flail; maybe.. less broken that a steel mace?
-				beltr = /obj/item/rogueweapon/mace/cudgel
-				beltl = /obj/item/rogueweapon/flail/sflail
-				backl = /obj/item/rogueweapon/shield/tower
-				H.adjust_skillrank_up_to(/datum/skill/combat/whipsflails, 4, TRUE)
-			if("Axe & Iron Shield")	//Steel Axe - basically exact same as MAA. Has it's niche due to axe's integrity vs swords.
-				beltr = /obj/item/rogueweapon/mace/cudgel
-				beltl = /obj/item/rogueweapon/stoneaxe/woodcut/steel
-				backl = /obj/item/rogueweapon/shield/iron
-				H.adjust_skillrank_up_to(/datum/skill/combat/axes, 4, TRUE)
-			if("Halberd & Heater")	//Halberd - basically exact same as MAA. It's a really valid build. Spear thrust + sword chop + bash. (Gets a Heater for secondary)
-				r_hand = /obj/item/rogueweapon/halberd
-				l_hand = /obj/item/rogueweapon/sword
-				backl = /obj/item/rogueweapon/scabbard/gwstrap
-				beltr = /obj/item/rogueweapon/shield/heater
-				beltl = /obj/item/rogueweapon/scabbard/sword
-			if("Longsword & Crossbow")	//Longsword + Crossbow - Kind of hybrid fighter build; big sword and a crossbow.
-				beltl = /obj/item/quiver/bolt/standard
-				backl = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow
-				r_hand = /obj/item/rogueweapon/sword/long
-				l_hand = /obj/item/rogueweapon/scabbard/sword
-			if("Sabre & Iron Shield")	//Sabre + Shield - Standard sword-fighter with a shield, good combo for quick DPS weapon and a shield for defense.
-				backl = /obj/item/rogueweapon/shield/iron
-				r_hand = /obj/item/rogueweapon/sword/sabre
-				l_hand = /obj/item/rogueweapon/scabbard/sword
-				beltr = /obj/item/rogueweapon/mace/cudgel
-
-		var/armors = list(
-			"Brigandine"		= /obj/item/clothing/suit/roguetown/armor/brigandine/retinue,
-			"Steel Cuirass"		= /obj/item/clothing/suit/roguetown/armor/plate/cuirass,
-			"Scalemail"	= /obj/item/clothing/suit/roguetown/armor/plate/scale,
-		)
-		var/armorchoice = tgui_input_list(H, "Choose your armor.", "TAKE UP ARMOR", armors)
-		armor = armors[armorchoice]
+	H.set_blindness(0)
 	if(H.mind)
 		SStreasury.grant_savings(ECONOMIC_UPPER_MIDDLE_CLASS, H)
+
+/datum/class_choice/sergeant_helm
+	name = "Helm"
+	slot = "head"
+	options = list(
+		"Standard" = /obj/item/clothing/head/roguetown/helmet/sallet/visored,
+		"Snouted" = /obj/item/clothing/head/roguetown/helmet/sallet/visored/snouted,
+	)
+
+/datum/class_choice/sergeant_weapon
+	name = "Weapon"
+	options = list( //Bit more unique than footsman, you are a jack-of-all-trades + slightly more 'elite'.
+		"Flail & Shield" = list( //Tower-shield, higher durability wood shield w/ more coverage. Plus a steel flail; maybe.. less broken that a steel mace?
+			"skills" = list(/datum/skill/combat/whipsflails = SKILL_LEVEL_EXPERT),
+			"beltr" = /obj/item/rogueweapon/mace/cudgel,
+			"beltl" = /obj/item/rogueweapon/flail/sflail,
+			"backl" = /obj/item/rogueweapon/shield/tower,
+		),
+		"Axe & Iron Shield" = list( //Steel Axe - basically exact same as MAA. Has it's niche due to axe's integrity vs swords.
+			"skills" = list(/datum/skill/combat/axes = SKILL_LEVEL_EXPERT),
+			"beltr" = /obj/item/rogueweapon/mace/cudgel,
+			"beltl" = /obj/item/rogueweapon/stoneaxe/woodcut/steel,
+			"backl" = /obj/item/rogueweapon/shield/iron,
+		),
+		"Halberd & Heater" = list( //Halberd - basically exact same as MAA. It's a really valid build. Spear thrust + sword chop + bash. (Gets a Heater for secondary)
+			"r_hand" = /obj/item/rogueweapon/halberd,
+			"l_hand" = /obj/item/rogueweapon/sword,
+			"backl" = /obj/item/rogueweapon/scabbard/gwstrap,
+			"beltr" = /obj/item/rogueweapon/shield/heater,
+			"beltl" = /obj/item/rogueweapon/scabbard/sword,
+		),
+		"Longsword & Crossbow" = list( //Longsword + Crossbow - Kind of hybrid fighter build; big sword and a crossbow.
+			"beltl" = /obj/item/quiver/bolt/standard,
+			"backl" = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow,
+			"r_hand" = /obj/item/rogueweapon/sword/long,
+			"l_hand" = /obj/item/rogueweapon/scabbard/sword,
+		),
+		"Sabre & Iron Shield" = list( //Sabre + Shield - Standard sword-fighter with a shield, good combo for quick DPS weapon and a shield for defense.
+			"backl" = /obj/item/rogueweapon/shield/iron,
+			"r_hand" = /obj/item/rogueweapon/sword/sabre,
+			"l_hand" = /obj/item/rogueweapon/scabbard/sword,
+			"beltr" = /obj/item/rogueweapon/mace/cudgel,
+		),
+	)
+
+/datum/class_choice/sergeant_armor
+	name = "Armor"
+	slot = "armor"
+	options = list(
+		"Brigandine" = /obj/item/clothing/suit/roguetown/armor/brigandine/retinue,
+		"Steel Cuirass" = /obj/item/clothing/suit/roguetown/armor/plate/cuirass,
+		"Scalemail" = /obj/item/clothing/suit/roguetown/armor/plate/scale,
+	)

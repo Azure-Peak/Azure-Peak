@@ -78,9 +78,10 @@
 			to_chat(user, span_warning("[capitalize(label)] is missing."))
 		if(length(held))
 			SStgui.update_uis(M)
-		else if(!length(missing) && H.has_status_effect(/datum/status_effect/ugotmail)) // we apparently got mail, but never got mail (hint: it was stolen by someone with access to the master mailer)
+		else if(!length(missing) && (H.has_status_effect(/datum/status_effect/ugotmail) || H.has_status_effect(/datum/status_effect/ugotmail/parcel))) // we apparently got mail, but never got mail (hint: it was stolen by someone with access to the master mailer)
 			to_chat(user, span_notice("I look inside the machine and find nothing, how strange."))
 		H.remove_status_effect(/datum/status_effect/ugotmail)
+		H.remove_status_effect(/datum/status_effect/ugotmail/parcel)
 	if(!ishuman(user))
 		return
 	if(claim_daily_supply(user, TRAIT_EXPLOSIVE_SUPPLY))
@@ -323,7 +324,11 @@
 	if(!destination)
 		return null
 	for(var/mob/living/carbon/human/H in GLOB.human_list)
-		if(strip_diacritics(H.real_name) == strip_diacritics(destination))
+		if(H.real_name == destination)
+			return H
+	var/plain = strip_diacritics(destination)
+	for(var/mob/living/carbon/human/H in GLOB.human_list)
+		if(strip_diacritics(H.real_name) == plain)
 			return H
 	return null
 
@@ -331,7 +336,11 @@
 	if(!destination)
 		return null
 	for(var/mob/dead/observer/G in GLOB.dead_mob_list)
-		if(G.ckey && strip_diacritics(G.real_name) == strip_diacritics(destination))
+		if(G.ckey && G.real_name == destination)
+			return G
+	var/plain = strip_diacritics(destination)
+	for(var/mob/dead/observer/G in GLOB.dead_mob_list)
+		if(G.ckey && strip_diacritics(G.real_name) == plain)
 			return G
 	return null
 
@@ -419,7 +428,7 @@
 	var/noun = istype(I, /obj/item/paper) ? "letter" : "parcel"
 	send_ooc_note(sender == MAILER_ANONYMOUS ? "A new [noun] has arrived for you." : "New [noun] from <b>[sender]</b>.", name = destination)
 	if(H)
-		H.apply_status_effect(/datum/status_effect/ugotmail)
+		H.apply_status_effect(mail_alert_effect(I))
 		H.playsound_local(H, 'sound/misc/mail.ogg', 100, FALSE, -1)
 	return TRUE
 
@@ -446,7 +455,7 @@
 /// sender is the optional signature; blank means the letter goes out anonymous.
 /proc/build_sanitized_letter(mob/user, recipient, content, sender)
 	var/obj/item/paper/P = new
-	var/parsed_content = parsemarkdown(html_encode(content), user)
+	var/parsed_content = write_langs(parsemarkdown(html_encode(content), user), user)
 	P.info += "<font face=\"[FOUNTAIN_PEN_FONT]\" color=#14103f>[parsed_content]</font>"
 	P.mailer = sanitize_mail_sender(sender)
 	P.mailedto = sanitize_mail_destination(recipient)
@@ -964,6 +973,7 @@
 /obj/item/roguemachine/mastermail/get_mechanics_examine(mob/user)
 	. = ..()
 	. += span_info("All mail sent through the HERMES is stored here until collected. Opening it will allow one to intercept letters.")
+	. += span_info("Food inside here does not spoil, but it starts spoiling again once taken out.")
 	. += span_info("Any letters removed and read can be re-sealed by clicking this machine with them, which will put them back.")
 	. += span_info("If this is done before the recipient tries to withdraw the mail, they will never know.")
 
@@ -990,6 +1000,22 @@
 		update_icon()
 	SStgui.update_uis(src)
 
+/obj/item/roguemachine/mastermail/Entered(atom/movable/arrived, atom/old_loc)
+	. = ..()
+	for(var/obj/item/reagent_containers/food/snacks/S as anything in arrived.GetAllContents(/obj/item/reagent_containers/food/snacks))
+		if(S.datum_flags & SSobj.processing_flag)
+			STOP_PROCESSING(SSobj, S)
+			S.rot_paused = TRUE
+
+/obj/item/roguemachine/mastermail/Exited(atom/movable/gone, atom/newLoc)
+	. = ..()
+	if(QDELETED(gone))
+		return
+	for(var/obj/item/reagent_containers/food/snacks/S as anything in gone.GetAllContents(/obj/item/reagent_containers/food/snacks))
+		if(S.rot_paused)
+			S.rot_paused = FALSE
+			START_PROCESSING(SSobj, S)
+
 /obj/item/roguemachine/mastermail/proc/record_arrival(obj/item/I)
 	if(!I.mailedto)
 		return
@@ -1015,6 +1041,9 @@
 	for(var/obj/item/I in contents)
 		if(I.mailedto == name)
 			. += I
+
+/proc/mail_alert_effect(obj/item/I)
+	return istype(I, /obj/item/paper) ? /datum/status_effect/ugotmail : /datum/status_effect/ugotmail/parcel
 
 /proc/mail_label(obj/item/I)
 	var/label = istype(I, /obj/item/paper) ? "a letter" : "\a [I.name]"
@@ -1083,9 +1112,10 @@
 			to_chat(user, span_warning("I carefully re-seal the letter and place it back in the machine, no one will know."))
 	if(!P.mailer || !P.mailedto)
 		return ..()
+	var/alert_effect = mail_alert_effect(P)
 	for(var/mob/living/carbon/human/H in GLOB.human_list)
-		if(H.real_name == P.mailedto && !H.has_status_effect(/datum/status_effect/ugotmail)) // quietly readd the status if they tried to check their mail while the letter was being spied on
-			H.apply_status_effect(/datum/status_effect/ugotmail)
+		if(H.real_name == P.mailedto && !H.has_status_effect(alert_effect)) // quietly readd the status if they tried to check their mail while the letter was being spied on
+			H.apply_status_effect(alert_effect)
 	if(user.transferItemToLoc(P, src))
 		receive_mail(P, FALSE)
 

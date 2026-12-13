@@ -1,6 +1,7 @@
 /obj/effect/proc_holder/spell/invoked/bless_cross
 	name = "Bless Cross"
 	desc = "Channel holy energy to bless a Necran cross, allowing it to be activated against undead. devout can maintain one cross, while masters can maintain three. You can unbless a previously blessed cross to reclaim the slot."
+	mechanics_desc = "Blessing or unblessing a cloth Necran cross takes 10 seconds. The caster can maintain 1 blessed cross, or 3 at Master Holy skill and above. Once blessed, a cross can be activated by touch; its aura reaches 7 tiles, has a 5-second activation cooldown, and weakens its integrity maximum from 1,200 to 600 while active. It normally deactivates after 5 minutes without undead detected. Necran followers gain SPD +1 below Apprentice, +2 at Apprentice through Journeyman, or +3 at Master+; Apprentice+ also grants Dodge Expert. Undead within range receive ×2 movement slowdown and −2 STR/PER/LCK; liches instead receive ×4 slowdown and −2 STR/PER, −5 LCK. Buffs/debuffs last only while in the active aura. No spell-caster skill scaling beyond cross capacity is applied."
 	invocations = list("Necra, grant this cross your watchful gaze!")
 	sound = 'sound/magic/bless.ogg'
 	devotion_cost = 100

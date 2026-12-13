@@ -207,6 +207,11 @@
 		if(r)
 			recipe_name = r.name
 			recipe_html = r.generate_html(user)
+	else if(ispath(path, /datum/ritual_chalk_encyclopedia_entry))
+		temp_recipe = new path()
+		var/datum/ritual_chalk_encyclopedia_entry/chalk_entry = temp_recipe
+		recipe_name = initial(chalk_entry.name)
+		recipe_html = chalk_entry.generate_html()
 	else if(ispath(path, /datum/runeritual))
 		temp_recipe = new path()
 		var/datum/runeritual/r = temp_recipe
@@ -220,9 +225,20 @@
 		recipe_name = temp_spell.name
 		recipe_html = temp_spell.generate_wiki_html(user)
 		qdel(temp_spell)
-		var/miracle_html = generate_miracle_granted_html(path)
-		if(miracle_html)
-			recipe_html += miracle_html
+
+	var/full_desc_html = generate_miracle_full_description_html(path)
+	if(full_desc_html)
+		recipe_html += full_desc_html
+	var/miracle_html = generate_miracle_granted_html(path)
+	if(miracle_html)
+		recipe_html += miracle_html
+
+	var/ritual_granted_html = generate_ritual_granted_html(path)
+	if(ritual_granted_html)
+		recipe_html += ritual_granted_html
+	var/ritual_full_desc_html = generate_ritual_full_description_html(path)
+	if(ritual_full_desc_html)
+		recipe_html += ritual_full_desc_html
 
 	if(temp_recipe)
 		qdel(temp_recipe)

@@ -108,7 +108,7 @@
 	var/saved_level = CLERIC_T0
 	var/saved_max_progression = CLERIC_T1
 	var/saved_devotion_gain = CLERIC_REGEN_MINOR
-	var/had_blast = FALSE
+	var/had_bolt = FALSE
 	var/was_cleric = FALSE
 
 	if(convert.devotion)
@@ -127,13 +127,13 @@
 			convert.mind.RemoveSpell(/datum/action/cooldown/spell/minion_mark)
 			convert.mind.RemoveSpell(/datum/action/cooldown/spell/minion_order)
 
-		if(convert.mind.has_spell(/datum/action/cooldown/spell/projectile/divine_blast))
-			had_blast = TRUE
-			convert.mind.RemoveSpell(/datum/action/cooldown/spell/projectile/divine_blast)
+		if(convert.mind.has_spell(/datum/action/cooldown/spell/projectile/divine_bolt))
+			had_bolt = TRUE
+			convert.mind.RemoveSpell(/datum/action/cooldown/spell/projectile/divine_bolt)
 
-		if(convert.mind.has_spell(/datum/action/cooldown/spell/projectile/divine_blast/inhumen))
-			had_blast = TRUE
-			convert.mind.RemoveSpell(/datum/action/cooldown/spell/projectile/divine_blast/inhumen)
+		if(convert.mind.has_spell(/datum/action/cooldown/spell/projectile/divine_bolt/inhumen))
+			had_bolt = TRUE
+			convert.mind.RemoveSpell(/datum/action/cooldown/spell/projectile/divine_bolt/inhumen)
 
 		// cleric traits are removed here
 		convert.devotion.Destroy()
@@ -146,9 +146,8 @@
 		var/datum/devotion/new_devotion = new /datum/devotion(convert, convert.patron)
 		convert.devotion = new_devotion
 		new_devotion.grant_miracles(convert, saved_level, saved_devotion_gain, saved_max_progression)
-		if(had_blast)
-			var/datum/action/cooldown/spell/blast = /datum/action/cooldown/spell/projectile/divine_blast/inhumen
-			blast.Grant(convert)
+		if(had_bolt)
+			convert.mind.AddSpell(new /datum/action/cooldown/spell/projectile/divine_bolt/inhumen)
 
 
 /datum/antagonist/assassin/farewell()
