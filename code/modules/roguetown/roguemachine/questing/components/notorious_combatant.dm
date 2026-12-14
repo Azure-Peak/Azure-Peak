@@ -82,6 +82,7 @@
 	// Prevent the mob from getting instaambushed
 	outlaw.ambushable = FALSE
 	REMOVE_TRAIT(outlaw, TRAIT_NPC_EXAMINE, list(TRAIT_GENERIC, INNATE_TRAIT))
+	REMOVE_TRAIT(outlaw, TRAIT_LEECHIMMUNE, list(TRAIT_GENERIC, INNATE_TRAIT))
 	ADD_TRAIT(outlaw, TRAIT_TEMPO, TRAIT_GENERIC)
 	outlaw.adjust_skillrank(/datum/skill/misc/tracking, 6, TRUE) //You should be able to hunt your hunters back!
 	outlaw.adjust_skillrank(/datum/skill/misc/climbing, 4, TRUE)
