@@ -2414,6 +2414,18 @@
 	to_chat(owner, span_notice("Ordinary wounds slow me again."))
 	. = ..()
 
+/atom/movable/screen/alert/status_effect/buff/pack_tactics
+	name = "Pack Tactics"
+	desc = "Together in a pack, we stands stronger."
+	icon = 'icons/mob/actions/graggarmiracles.dmi'
+	icon_state = "vicious_roar"
+
+/datum/status_effect/buff/pack_tactics
+	id = "pack_tactics"
+	alert_type = /atom/movable/screen/alert/status_effect/buff/pack_tactics
+	effectedstats = list(STATKEY_STR = 1)
+	duration = GNOLL_PACK_TACTICS_DURATION
+
 /atom/movable/screen/alert/status_effect/buff/phase
 	name = "Phase"
 	desc = "I'm slipping between the realms!"
