@@ -529,7 +529,7 @@ const SECRET_TYPES = [
     value: 'gnoll',
     displayText: 'Gnoll',
     editorName: 'Gnoll',
-    helpText: `Only Gnolls can see this information. Use it to provide a reason why your character is being hunted by the Chosen of the Sinistar.`,
+    helpText: `Only Gnolls can see this information. Use it to provide a reason why your character may be targeted by the Chosen of the Sinistar.`,
   },
   {
     value: 'hag',
