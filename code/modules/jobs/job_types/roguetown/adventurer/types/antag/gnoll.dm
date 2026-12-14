@@ -72,15 +72,17 @@
 			add_verb(H, /mob/living/carbon/human/proc/gnoll_inspect_skin)
 
 /datum/outfit/job/roguetown/gnoll
-	var/vamp_armor_type
+	var/overlayer_type
+	var/underlayer_type
 
 /datum/outfit/job/roguetown/gnoll/pre_equip(mob/living/carbon/human/H)
 	if(!H.mind)
 		return
 	H.set_species(/datum/species/gnoll)
-	H.skin_armor = new vamp_armor_type(H)
-	neck = /obj/item/storage/belt/rogue/pouch/healing
+	H.skin_armor = new overlayer_type(H)
+	H.equip_to_slot(new underlayer_type(H), SLOT_ARMOR, TRUE)
 	backr = /obj/item/storage/backpack/rogue/satchel/gnoll
+	backpack_contents = list(/obj/item/storage/belt/rogue/pouch/healing = 1)
 	don_pelt(H)
 
 /datum/outfit/job/roguetown/gnoll/proc/don_pelt(mob/living/carbon/human/H)
@@ -170,8 +172,9 @@
 	set name = "Inspect Pelt"
 	set category = "RoleUnique.Gnoll"
 	set desc = "Examine your gnoll skin armor"
-	if(!istype(skin_armor, /obj/item/clothing/suit/roguetown/armor/vampiric/gnoll))
+	var/found = FALSE
+	for(var/obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/pelt in list(skin_armor, wear_armor))
+		pelt.Topic(null, list("inspect" = "1"), src)
+		found = TRUE
+	if(!found)
 		to_chat(src, span_warning("You don't have any gnoll skin armor to inspect!"))
-		return
-	var/obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/GA = skin_armor
-	GA.Topic(null, list("inspect" = "1"), src)

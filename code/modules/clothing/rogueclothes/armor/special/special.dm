@@ -24,30 +24,49 @@
 	desc = "An impenetrable hide of Graggar's fury."
 	mob_overlay_icon = 'icons/roguetown/mob/monster/gnoll.dmi'
 	icon = 'icons/roguetown/mob/monster/gnoll.dmi'
-	icon_state = "berserker"
+	icon_state = null
 	body_parts_covered = FULL_BODY
 	body_parts_inherent = FULL_BODY
 	sewrepair = FALSE
 	item_flags = DROPDEL
-	armor = ARMOR_GNOLL_STANDARD
-	max_integrity = 475
 
-/obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/knight
+/obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/overlayer/generic
+	icon_state = "templar"
+	max_integrity = GNOLL_OVERLAYER_INTEGRITY_GENERIC
+	armor = ARMOR_GNOLL_STANDARD
+
+/obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/overlayer/champion
 	icon_state = "knight"
-	max_integrity = 800
+	max_integrity = GNOLL_OVERLAYER_INTEGRITY_CHAMPION
 	armor = ARMOR_GNOLL_STRONG
 
-/obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/impure
-	icon_state = null
-	max_integrity = 400
+/obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/overlayer/shaman
+	icon_state = "shaman"
+	max_integrity = GNOLL_OVERLAYER_INTEGRITY_SHAMAN
 	armor = ARMOR_GNOLL_WEAK
 
-/obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/templar
-	icon_state = "templar"
-	max_integrity = 600
+/obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/overlayer/impure
+	max_integrity = GNOLL_OVERLAYER_INTEGRITY_IMPURE
+	armor = ARMOR_GNOLL_WEAK
+
+/obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/underlayer
+	name = "gnoll underhide"
+	body_parts_covered = FULL_HEAD | NECK | COVERAGE_TORSO
+	body_parts_inherent = FULL_HEAD | NECK | COVERAGE_TORSO
+	armor_class = ARMOR_CLASS_LIGHT
+
+/obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/underlayer/Initialize(mapload)
+	. = ..()
+	ADD_TRAIT(src, TRAIT_NODROP, TRAIT_GENERIC)
+
+/obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/underlayer/generic
+	max_integrity = GNOLL_UNDERLAYER_INTEGRITY_GENERIC
 	armor = ARMOR_GNOLL_STANDARD
 
-/obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/shaman
-	icon_state = "shaman"
-	max_integrity = 400
+/obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/underlayer/champion
+	max_integrity = GNOLL_UNDERLAYER_INTEGRITY_CHAMPION
+	armor = ARMOR_GNOLL_STRONG
+
+/obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/underlayer/shaman
+	max_integrity = GNOLL_UNDERLAYER_INTEGRITY_SHAMAN
 	armor = ARMOR_GNOLL_WEAK

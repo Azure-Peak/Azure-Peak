@@ -29,4 +29,5 @@
 	cmode_music = 'sound/music/combat_graggar.ogg'
 
 /datum/outfit/job/roguetown/gnoll/generic
-	vamp_armor_type = /obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/templar
+	overlayer_type = /obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/overlayer/generic
+	underlayer_type = /obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/underlayer/generic

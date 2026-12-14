@@ -31,4 +31,5 @@
 	cmode_music = 'sound/music/cmode/antag/combat_thewall.ogg'
 
 /datum/outfit/job/roguetown/gnoll/champion
-	vamp_armor_type = /obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/knight
+	overlayer_type = /obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/overlayer/champion
+	underlayer_type = /obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/underlayer/champion

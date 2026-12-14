@@ -32,7 +32,7 @@
 
 /datum/outfit/job/roguetown/gnoll_impure
 	name_role = "GNOLL"
-	var/vamp_armor_type = /obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/impure
+	var/overlayer_type = /obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/overlayer/impure
 
 /datum/outfit/job/roguetown/gnoll_impure/pre_equip(mob/living/carbon/human/H)
 	if(H.mind && !H.mind.has_antag_datum(/datum/antagonist/gnoll))
@@ -40,7 +40,7 @@
 		H.mind.add_antag_datum(new_antag)
 		add_verb(H, /mob/living/carbon/human/proc/gnoll_inspect_skin)
 	H.set_species(/datum/species/gnoll)
-	H.skin_armor = new vamp_armor_type(H)
+	H.skin_armor = new overlayer_type(H)
 	don_pelt(H)
 	if(H.mind)
 		ask_class_choices(H, extra_defaults = list("Name" = "[pick(GLOB.wolf_prefixes)] [pick(GLOB.wolf_suffixes)]"))

@@ -386,16 +386,8 @@
 	if(!H)
 		return
 
-	if(!H.skin_armor)
-		return
-
-	var/obj/item/clothing/suit/roguetown/armor/skin_armor = H.skin_armor
-	if(!istype(skin_armor))
-		return
-
-	var/heal_amount = round(skin_armor.max_integrity * (percent / 100))
-
-	skin_armor.obj_integrity = min(skin_armor.obj_integrity + heal_amount, skin_armor.max_integrity)
-
-	if(skin_armor.obj_broken && skin_armor.obj_integrity > 0)
-		skin_armor.obj_fix(null, FALSE)
+	for(var/obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/pelt in list(H.skin_armor, H.wear_armor))
+		var/heal_amount = round(pelt.max_integrity * (percent / 100))
+		pelt.obj_integrity = min(pelt.obj_integrity + heal_amount, pelt.max_integrity)
+		if(pelt.obj_broken && pelt.obj_integrity > 0)
+			pelt.obj_fix(null, FALSE)
