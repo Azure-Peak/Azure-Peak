@@ -222,6 +222,7 @@
 	variants = list(
 		"mastery" = list(
 			VARIANT_ADDITIVE = /datum/action/cooldown/spell/projectile/arcyne_barrage,
+			/datum/action/cooldown/spell/void_beam = /datum/action/cooldown/spell/void_beam/mastery,
 		),
 	)
 

@@ -51,6 +51,7 @@
 	var/beam_channel = FALSE
 	var/beam_channel_tick = 0.5 SECONDS
 	var/beam_channel_damage = SPELL_DMG(25)
+	var/beam_channel_side_damage = SPELL_DMG(20)
 	var/beam_channel_drain = 20
 	var/beam_channel_structure_mult = 0.5
 	var/beam_channel_slowdown = 5
@@ -67,6 +68,13 @@
 		list("name" = "Channel", "tag" = "CHAN", "lanes" = 1, "windup" = 1.5 SECONDS, "cost" = SPELLCOST_MAJOR_AOE, "cooldown" = 30 SECONDS, "invocation" = "Flumen Vacui!", "channel" = TRUE, "swingdelay" = SWINGDELAY_CANCEL),
 	)
 
+/datum/action/cooldown/spell/void_beam/mastery
+	desc = "Fire a lance of raw arcyne force that exposes your foe and push them back. It is well telegraphed and does a decent amount of damage. In SPARK mode, hitting them with the center is stronger. In Channel mode, you first fire a strong beam and then keep up a weaker beam until you cancel, run out of energy or are struck. In Channeled Spark mode, you channel all three SPARK beams."
+
+/datum/action/cooldown/spell/void_beam/mastery/New(Target)
+	modes += list(list("name" = "Channeled Spark", "tag" = "CHSPARK", "lanes" = 3, "windup" = 2 SECONDS, "cost" = SPELLCOST_SUPER_PROJECTILE, "cooldown" = 30 SECONDS, "invocation" = "Signum Amoris: Scintilla Magistra!", "channel" = TRUE, "swingdelay" = SWINGDELAY_CANCEL, "drain" = 30))
+	return ..()
+
 /datum/action/cooldown/spell/void_beam/apply_mode()
 	. = ..()
 	if(!LAZYLEN(modes))
@@ -75,6 +83,7 @@
 	beam_lanes = mode["lanes"] || 1
 	beam_delay = mode["windup"] || initial(beam_delay)
 	beam_channel = !!mode["channel"]
+	beam_channel_drain = mode["drain"] || initial(beam_channel_drain)
 	charge_swingdelay_type = mode["swingdelay"] || initial(charge_swingdelay_type)
 
 /datum/action/cooldown/spell/void_beam/toggle_alt_mode(mob/user)
@@ -228,7 +237,8 @@
 	H.add_movespeed_modifier(VOID_BEAM_CHANNEL_SLOWDOWN_ID, update = TRUE, priority = 100, multiplicative_slowdown = beam_channel_slowdown, movetypes = GROUND)
 	fire_beams(H, get_turf(H), beam_dir, lanes)
 	var/turf/last_origin = null
-	var/list/turf/line = list()
+	var/list/lines = list()
+	var/list/turf/zone = list()
 	var/ticks = 0
 	while(!QDELETED(src) && !QDELETED(H) && H.stat == CONSCIOUS && !beam_released)
 		if(channel_broken(H))
@@ -240,21 +250,35 @@
 		if(!check_resource_available(SPELL_COST_ENERGY, beam_channel_drain, FALSE))
 			H.balloon_alert(H, "I cannot hold the spell any longer!")
 			break
-		invoke_resource_cost(SPELL_COST_ENERGY, beam_channel_drain)
+		apply_residual_focus(invoke_resource_cost(SPELL_COST_ENERGY, beam_channel_drain))
 		hold_aim(H, beam_dir)
 		keep_channel_intent(H)
 		if(origin != last_origin)
 			last_origin = origin
-			line = build_beam_line(origin, beam_dir)
-			draw_channel_segments(line, beam_dir)
-		warn_channel_occupants(H, line)
+			lines = build_channel_lines(origin, beam_dir, lanes)
+			zone = list()
+			for(var/list/turf/line as anything in lines)
+				zone += line
+			draw_channel_segments(lines, beam_dir)
+		warn_channel_occupants(H, zone)
 		if(ticks)
 			if(ticks % beam_channel_sound_every == 0)
 				playsound(origin, 'sound/magic/obeliskbeam.ogg', 60, TRUE, 4)
-			void_beam_detonate(line, H, origin, beam_dir, beam_channel_damage, 0, 0, src, name, FALSE, TRUE, structure_mult = beam_channel_structure_mult)
+			var/lane = 0
+			for(var/list/turf/line as anything in lines)
+				lane++
+				void_beam_detonate(line, H, origin, beam_dir, (lane == 1) ? beam_channel_damage : beam_channel_side_damage, 0, 0, src, name, FALSE, TRUE, structure_mult = beam_channel_structure_mult)
 		ticks++
 		sleep(beam_channel_tick)
 	end_channel(H)
+
+/datum/action/cooldown/spell/void_beam/proc/build_channel_lines(turf/origin, beam_dir, lanes)
+	. = list()
+	. += list(build_beam_line(origin, beam_dir))
+	if(lanes < 3)
+		return
+	for(var/turf/flank as anything in beam_flanks(origin, beam_dir))
+		. += list(build_beam_line(flank, beam_dir))
 
 /datum/action/cooldown/spell/void_beam/proc/keep_channel_intent(mob/living/carbon/human/H)
 	H.changeNext_move(beam_channel_tick + 1)
@@ -268,25 +292,26 @@
 		H.remove_status_effect(/datum/status_effect/swingdelay/disrupt)
 	H.apply_status_effect(/datum/status_effect/swingdelay/disrupt, beam_red_span)
 
-/datum/action/cooldown/spell/void_beam/proc/warn_channel_occupants(mob/living/carbon/human/H, list/turf/line)
-	for(var/turf/T as anything in line)
+/datum/action/cooldown/spell/void_beam/proc/warn_channel_occupants(mob/living/carbon/human/H, list/turf/zone)
+	for(var/turf/T as anything in zone)
 		for(var/mob/living/L in T)
 			if(L != H)
-				SEND_SIGNAL(L, COMSIG_LIVING_HAZARD_UNDER, line)
+				SEND_SIGNAL(L, COMSIG_LIVING_HAZARD_UNDER, zone)
 
-/datum/action/cooldown/spell/void_beam/proc/draw_channel_segments(list/turf/line, beam_dir)
+/datum/action/cooldown/spell/void_beam/proc/draw_channel_segments(list/lines, beam_dir)
 	clear_channel_segments()
-	var/index = 0
-	var/last_index = length(line)
-	for(var/turf/T as anything in line)
-		index++
-		var/obj/effect/void_beam_channel/seg = new(T)
-		seg.setDir(beam_dir)
-		if(index == 1)
-			seg.icon_state = "obeliskbeam_start"
-		else if(index == last_index)
-			seg.icon_state = "obeliskbeam_end"
-		LAZYADD(beam_segments, seg)
+	for(var/list/turf/line as anything in lines)
+		var/index = 0
+		var/last_index = length(line)
+		for(var/turf/T as anything in line)
+			index++
+			var/obj/effect/void_beam_channel/seg = new(T)
+			seg.setDir(beam_dir)
+			if(index == 1)
+				seg.icon_state = "obeliskbeam_start"
+			else if(index == last_index)
+				seg.icon_state = "obeliskbeam_end"
+			LAZYADD(beam_segments, seg)
 
 /datum/action/cooldown/spell/void_beam/proc/clear_channel_segments()
 	QDEL_LIST(beam_segments)
