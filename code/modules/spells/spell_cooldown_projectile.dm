@@ -103,11 +103,6 @@
 		var/mob/living/L = user
 		L.apply_spell_accuracy(to_fire)
 
-	// Apply attunement glow if the caster is holding a spell implement
-	if(attunement_school && ishuman(user))
-		var/obj/item/rogueweapon/best_implement = get_held_implement(user)
-		best_implement?.attune_implement(spell_color, attunement_school)
-
 	to_fire.preparePixelProjectile(target, user)
 
 	// Register hit signal so the spell knows when the projectile connects

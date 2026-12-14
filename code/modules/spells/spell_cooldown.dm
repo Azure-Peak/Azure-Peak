@@ -950,6 +950,10 @@
 
 	apply_residual_focus(spent)
 
+	if(attunement_school)
+		var/obj/item/rogueweapon/implement = get_held_implement(owner)
+		implement?.attune_implement(spell_color, attunement_school)
+
 	weapon_penalty_active = FALSE
 
 	// And then proceed with the aftermath of the cast
