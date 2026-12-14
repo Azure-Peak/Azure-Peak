@@ -372,6 +372,8 @@
 	click_to_activate = TRUE
 	cast_range = SPELL_RANGE_ADJACENT
 	charge_required = FALSE
+	primary_resource_type = SPELL_COST_BLOOD
+	primary_resource_cost = GNOLL_BLOOD_COCOON_BLOOD_COST
 	cooldown_time = GNOLL_BLOOD_COCOON_COOLDOWN
 	check_flags = AB_CHECK_CONSCIOUS
 	spell_requirements = SPELL_REQUIRES_HUMAN
@@ -382,7 +384,7 @@
 	hide_charge_effect = TRUE
 
 /datum/action/cooldown/spell/gnoll/blood_cocoon/New(Target)
-	desc = "[desc] Costs [GNOLL_BLOOD_COCOON_BLOOD_COST] blood."
+	desc = "[desc] Costs [primary_resource_cost] blood."
 	return ..()
 
 /datum/action/cooldown/spell/gnoll/blood_cocoon/cast(atom/cast_on)
@@ -392,14 +394,10 @@
 	if(!istype(corpse) || corpse.stat != DEAD || !isturf(corpse.loc))
 		to_chat(user, span_warning("Only a corpse can be cocooned."))
 		return FALSE
-	if(user.blood_volume - GNOLL_BLOOD_COCOON_BLOOD_COST < BLOOD_VOLUME_BAD)
-		to_chat(user, span_warning("I don't have enough blood."))
-		return FALSE
 	if(!do_after(user, GNOLL_BLOOD_COCOON_CHANNEL, target = corpse))
 		return FALSE
 	if(QDELETED(corpse) || corpse.stat != DEAD || !isturf(corpse.loc))
 		return FALSE
-	user.blood_volume = max(0, user.blood_volume - GNOLL_BLOOD_COCOON_BLOOD_COST)
 	var/obj/structure/spider/cocoon/blood/cocoon = new(corpse.loc)
 	corpse.forceMove(cocoon)
 	playsound(cocoon, 'sound/magic/bloodheal.ogg', 100, TRUE)
@@ -412,6 +410,8 @@
 	button_icon = 'icons/mob/actions/gnollmiracles.dmi'
 	button_icon_state = "abduct"
 	charge_required = FALSE
+	primary_resource_type = SPELL_COST_BLOOD
+	primary_resource_cost = GNOLL_ABDUCT_BLOOD_COST
 	cooldown_time = 5 MINUTES
 	check_flags = AB_CHECK_CONSCIOUS
 	spell_requirements = SPELL_REQUIRES_HUMAN | SPELL_REQUIRES_NO_ANTIMAGIC
@@ -420,7 +420,6 @@
 	has_visual_effects = FALSE
 	hide_charge_effect = TRUE
 	var/turf/destination_turf
-	var/blood_loss = GNOLL_ABDUCT_BLOOD_COST
 	var/corpse_channel_time
 
 /datum/action/cooldown/spell/gnoll/abduct/shaman
@@ -428,7 +427,7 @@
 	corpse_channel_time = GNOLL_ABDUCT_CORPSE_CHANNEL
 
 /datum/action/cooldown/spell/gnoll/abduct/New(Target)
-	desc = "[desc] A small blood tax of [blood_loss] blood."
+	desc = "[desc] A small blood tax of [primary_resource_cost] blood."
 	return ..()
 
 /datum/action/cooldown/spell/gnoll/abduct/cast(atom/cast_on)
@@ -488,7 +487,6 @@
 	do_teleport(user, destination_turf)
 	do_teleport(target, destination_turf)
 
-	user.blood_volume = max(0, user.blood_volume - blood_loss)
 	new /obj/effect/gibspawner/human/bodypartless(origin_turf, target)
 
 	to_chat(user, span_warning("The ritual is complete. You have brought them to your anchor."))
