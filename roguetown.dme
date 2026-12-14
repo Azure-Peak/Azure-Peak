@@ -2760,6 +2760,7 @@
 #include "code\modules\mob\living\carbon\human\npc\mini_boss\outlaw_pugilist.dm"
 #include "code\modules\mob\living\carbon\human\npc\mini_boss\outlaw_ranger.dm"
 #include "code\modules\mob\living\carbon\human\npc\mini_boss\outlaw_tank.dm"
+#include "code\modules\mob\living\carbon\human\npc\mini_boss\outlaw_thespian.dm"
 #include "code\modules\mob\living\carbon\human\npc\orc\orc.dm"
 #include "code\modules\mob\living\carbon\human\npc\skeleton\skeleton.dm"
 #include "code\modules\mob\living\carbon\human\npc\skeleton\skeleton_bogguard.dm"

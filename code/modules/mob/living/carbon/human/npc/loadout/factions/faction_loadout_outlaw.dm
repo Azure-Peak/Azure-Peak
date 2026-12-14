@@ -78,6 +78,80 @@
 		/datum/npc_loadout/kit/outlaw_satchel,
 	)
 
+/datum/npc_archetype/outlaw/thespian
+	abstract_type = /datum/npc_archetype/outlaw/thespian
+	job = "Thespian-Errant"
+	body = /datum/npc_body/northern_commoner/outlaw/thespian
+	melee = SKILL_LEVEL_JOURNEYMAN
+	athletics = SKILL_LEVEL_JOURNEYMAN
+	survival = SKILL_LEVEL_JOURNEYMAN
+	traits = list(TRAIT_BADTRAINER, TRAIT_STEELHEARTED, TRAIT_BLOOD_RESISTANCE)
+
+/datum/npc_archetype/outlaw/thespian/mixed
+	name = "Thespian-Errant"
+	variants = list(
+		/datum/npc_archetype/outlaw/thespian/thespian = 1,
+		/datum/npc_archetype/outlaw/thespian/gladiator = 1,
+		/datum/npc_archetype/outlaw/thespian/shieldbearer = 1,
+		/datum/npc_archetype/outlaw/thespian/bulwark = 1,
+	)
+
+/datum/npc_archetype/outlaw/thespian/thespian
+	name = "Thespian-Errant (Thespian)"
+	statpack = /datum/npc_statpack/light/t4
+	traits = list(TRAIT_BADTRAINER, TRAIT_STEELHEARTED, TRAIT_BLOOD_RESISTANCE, TRAIT_DODGEEXPERT)
+	skills = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT)
+	loadouts = list(
+		/datum/npc_loadout/armor/thespian/thespian,
+		/datum/npc_loadout/weapon/thespian/thespian,
+		/datum/npc_loadout/kit/outlaw_satchel,
+	)
+
+/datum/npc_archetype/outlaw/thespian/gladiator
+	name = "Thespian-Errant (Gladiator)"
+	statpack = /datum/npc_statpack/line/t4
+	traits = list(TRAIT_BADTRAINER, TRAIT_STEELHEARTED, TRAIT_BLOOD_RESISTANCE, TRAIT_NOPAINSTUN)
+	skills = list(
+		/datum/skill/combat/axes = SKILL_LEVEL_EXPERT,
+		/datum/skill/combat/polearms = SKILL_LEVEL_EXPERT,
+		/datum/skill/combat/swords = SKILL_LEVEL_EXPERT,
+	)
+	loadouts = list(
+		/datum/npc_loadout/armor/thespian/gladiator,
+		/datum/npc_loadout/weapon/thespian/gladiator,
+		/datum/npc_loadout/kit/outlaw_satchel,
+	)
+
+/datum/npc_archetype/outlaw/thespian/shieldbearer
+	name = "Thespian-Errant (Shieldbearer)"
+	statpack = /datum/npc_statpack/line/t4
+	armor_training = ARMOR_CLASS_MEDIUM
+	skills = list(
+		/datum/skill/combat/polearms = SKILL_LEVEL_EXPERT,
+		/datum/skill/combat/swords = SKILL_LEVEL_EXPERT,
+	)
+	loadouts = list(
+		/datum/npc_loadout/armor/thespian/shieldbearer,
+		/datum/npc_loadout/weapon/thespian/shieldbearer,
+		/datum/npc_loadout/kit/outlaw_satchel,
+	)
+
+/datum/npc_archetype/outlaw/thespian/bulwark
+	name = "Thespian-Errant (Bulwark)"
+	statpack = /datum/npc_statpack/heavy/t4
+	armor_training = ARMOR_CLASS_HEAVY
+	skills = list(
+		/datum/skill/combat/maces = SKILL_LEVEL_EXPERT,
+		/datum/skill/combat/whipsflails = SKILL_LEVEL_EXPERT,
+		/datum/skill/combat/axes = SKILL_LEVEL_EXPERT,
+		/datum/skill/combat/swords = SKILL_LEVEL_EXPERT,
+	)
+	loadouts = list(
+		/datum/npc_loadout/armor/thespian/bulwark,
+		/datum/npc_loadout/weapon/thespian/bulwark,
+		/datum/npc_loadout/kit/outlaw_satchel,
+	)
+
 /datum/npc_body/northern_commoner/outlaw
 	abstract_type = /datum/npc_body/northern_commoner/outlaw
 	voicepack_chance = 100
@@ -95,6 +169,10 @@
 	voicepacks = list(list(/datum/voicepack/male/knight, /datum/voicepack/female/warrior))
 
 /datum/npc_body/northern_commoner/outlaw/pugilist
+	voice = /datum/npc_voice/bandit
+	voicepacks = list(list(/datum/voicepack/male/warrior, /datum/voicepack/female/warrior))
+
+/datum/npc_body/northern_commoner/outlaw/thespian
 	voice = /datum/npc_voice/bandit
 	voicepacks = list(list(/datum/voicepack/male/warrior, /datum/voicepack/female/warrior))
 
@@ -174,3 +252,83 @@
 	beltr = /obj/item/flashlight/flare/torch/lantern/prelit
 	r_hand = /obj/item/rogueweapon/mace/steel
 	l_hand = /obj/item/rogueweapon/shield/tower
+
+/datum/npc_loadout/armor/thespian
+	abstract_type = /datum/npc_loadout/armor/thespian
+	shoes = /obj/item/clothing/shoes/roguetown/boots/armor/bronze
+	beltl = /obj/item/net
+	beltr = /obj/item/flashlight/flare/torch/lantern/prelit
+	backr = /obj/item/quiver/javelin/bronze
+
+/datum/npc_loadout/armor/thespian/thespian
+	head = /obj/item/clothing/head/roguetown/headband/red
+	mask = /obj/item/clothing/mask/rogue/facemask/bronze
+	neck = /obj/item/clothing/neck/roguetown/coif
+	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson
+	armor = /obj/item/clothing/suit/roguetown/armor/plate/bronze/light
+	wrists = /obj/item/clothing/wrists/roguetown/bracers/bronze
+	pants = /obj/item/clothing/under/roguetown/skirt/red
+	belt = /obj/item/storage/belt/rogue/leather
+
+/datum/npc_loadout/armor/thespian/gladiator
+	head = /obj/item/clothing/head/roguetown/helmet/bronzegladiator
+	shirt = /obj/item/clothing/suit/roguetown/armor/manual/resting/body/gladiator
+	armor = /obj/item/clothing/suit/roguetown/armor/manual/resting/chest/gladiator
+	wrists = /obj/item/clothing/wrists/roguetown/bracers/cloth/gladiator
+	pants = /obj/item/clothing/under/roguetown/loincloth/brown
+	belt = /obj/item/storage/belt/rogue/leather/battleskirt/breechcloth/red
+
+/datum/npc_loadout/armor/thespian/shieldbearer
+	head = /obj/item/clothing/head/roguetown/helmet/heavy/bronze
+	neck = /obj/item/clothing/neck/roguetown/gorget/bronze
+	armor = /obj/item/clothing/suit/roguetown/armor/plate/bronze
+	wrists = /obj/item/clothing/wrists/roguetown/bracers/bronze
+	cloak = /obj/item/clothing/cloak/cape/red
+	pants = /obj/item/clothing/under/roguetown/skirt/red
+	belt = /obj/item/storage/belt/rogue/leather
+
+/datum/npc_loadout/armor/thespian/bulwark
+	head = /obj/item/clothing/head/roguetown/helmet/bronze
+	neck = /obj/item/clothing/neck/roguetown/bevor/bronze
+	armor = /obj/item/clothing/suit/roguetown/armor/plate/full/bronze/alt
+	wrists = /obj/item/clothing/wrists/roguetown/bracers/bronze
+	cloak = /obj/item/clothing/cloak/cape/red
+	pants = /obj/item/clothing/under/roguetown/loincloth/brown
+	belt = /obj/item/storage/belt/rogue/leather/battleskirt/breechcloth/red
+
+/datum/npc_loadout/weapon/thespian
+	abstract_type = /datum/npc_loadout/weapon/thespian
+
+/datum/npc_loadout/weapon/thespian/thespian
+	traits = list(TRAIT_DUALWIELDER)
+	weapons = list(
+		list(/obj/item/rogueweapon/sword/short/gladius, /obj/item/rogueweapon/sword/short/gladius),
+		list(/obj/item/rogueweapon/sword/short/messer/bronze, /obj/item/rogueweapon/sword/short/messer/bronze),
+		list(/obj/item/rogueweapon/sword/sabre/bronzekhopesh, /obj/item/rogueweapon/sword/sabre/bronzekhopesh),
+		list(/obj/item/rogueweapon/sword/long/broadsword/bronze),
+	)
+
+/datum/npc_loadout/weapon/thespian/gladiator
+	weapons = list(
+		list(/obj/item/rogueweapon/greataxe/bronze),
+		list(/obj/item/rogueweapon/spear/trident),
+		list(/obj/item/rogueweapon/sword/long/broadsword/bronze),
+	)
+
+/datum/npc_loadout/weapon/thespian/shieldbearer
+	weapons = list(
+		list(/obj/item/rogueweapon/spear/bronze/winged, /obj/item/rogueweapon/shield/bronze/great),
+		list(/obj/item/rogueweapon/sword/long/greatkhopesh, /obj/item/rogueweapon/shield/bronze/great),
+		list(/obj/item/rogueweapon/spear/bronze, /obj/item/rogueweapon/shield/bronze),
+		list(/obj/item/rogueweapon/sword/short/gladius, /obj/item/rogueweapon/shield/bronze),
+		list(/obj/item/rogueweapon/sword/sabre/bronzekhopesh, /obj/item/rogueweapon/shield/bronze),
+		list(/obj/item/rogueweapon/sword/falchion/militia/bronze, /obj/item/rogueweapon/shield/bronze),
+	)
+
+/datum/npc_loadout/weapon/thespian/bulwark
+	weapons = list(
+		list(/obj/item/rogueweapon/mace/warhammer/bronze, /obj/item/rogueweapon/shield/bronze/great),
+		list(/obj/item/rogueweapon/flail/bronze, /obj/item/rogueweapon/shield/bronze/great),
+		list(/obj/item/rogueweapon/sword/long/greatkhopesh, /obj/item/rogueweapon/shield/bronze/great),
+		list(/obj/item/rogueweapon/stoneaxe/woodcut/bronze, /obj/item/rogueweapon/shield/bronze),
+	)

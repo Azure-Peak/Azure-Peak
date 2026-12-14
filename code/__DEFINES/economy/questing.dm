@@ -372,6 +372,7 @@
 #define BOSS_CLASS_DOPPELGANGER "doppelganger"
 #define BOSS_CLASS_BERSERKER "berserker"
 #define BOSS_CLASS_PUGILIST "pugilist"
+#define BOSS_CLASS_THESPIAN "thespian"
 
 #define NOTORIOUS_BOUNTY_TRIUMPH 1
 #define NOTORIOUS_BOUNTY_ENGAGE_RANGE 10

@@ -21,6 +21,7 @@
 	boss_mob_types = list(
 		/mob/living/carbon/human/species/human/northern/outlaw_duelist = 70,
 		/mob/living/carbon/human/species/human/northern/outlaw_pugilist = 30,
+		/mob/living/carbon/human/species/human/northern/outlaw_thespian = 10,
 		/mob/living/carbon/human/species/human/northern/outlaw_ranger = 30,
 		/mob/living/carbon/human/species/human/northern/highwayman/caster/boss/pyromancer = 4,
 		/mob/living/carbon/human/species/human/northern/highwayman/caster/boss/fulgurmancer = 4,
