@@ -39,9 +39,8 @@
 		)
 	quirk_restrictions = list(/datum/quirk/noble)
 	job_subclasses = list(
-		/datum/advclass/gnoll/berserker,
-		/datum/advclass/gnoll/knight,
-		/datum/advclass/gnoll/templar,
+		/datum/advclass/gnoll/generic,
+		/datum/advclass/gnoll/champion,
 		/datum/advclass/gnoll/shaman,
 	)
 	vice_restrictions = list(/datum/charflaw/hunted, /datum/charflaw/targeted)
@@ -71,6 +70,18 @@
 			var/datum/antagonist/new_antag = new /datum/antagonist/gnoll()
 			H.mind.add_antag_datum(new_antag)
 			add_verb(H, /mob/living/carbon/human/proc/gnoll_inspect_skin)
+
+/datum/outfit/job/roguetown/gnoll
+	var/vamp_armor_type
+
+/datum/outfit/job/roguetown/gnoll/pre_equip(mob/living/carbon/human/H)
+	if(!H.mind)
+		return
+	H.set_species(/datum/species/gnoll)
+	H.skin_armor = new vamp_armor_type(H)
+	neck = /obj/item/storage/belt/rogue/pouch/healing
+	backr = /obj/item/storage/backpack/rogue/satchel/gnoll
+	don_pelt(H)
 
 /datum/outfit/job/roguetown/gnoll/proc/don_pelt(mob/living/carbon/human/H)
 	if(H.mind)

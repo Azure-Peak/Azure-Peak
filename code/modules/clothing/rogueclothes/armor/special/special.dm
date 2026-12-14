@@ -19,9 +19,6 @@
 	blocksound = SOFTUNDERHIT
 	armor = ARMOR_PADDED
 
-/datum/outfit/job/roguetown/gnoll
-	var/vamp_armor_type = /obj/item/clothing/suit/roguetown/armor/vampiric/gnoll
-
 /obj/item/clothing/suit/roguetown/armor/vampiric/gnoll
 	name = "gnoll skin"
 	desc = "An impenetrable hide of Graggar's fury."

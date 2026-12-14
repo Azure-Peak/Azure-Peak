@@ -1,6 +1,7 @@
 /datum/advclass/gnoll/shaman
 	name = "Gnoll Shaman"
 	tutorial = "Leader in faith, often the main source of wisdom within a gnoll pack. Few are closer to Graggar himself than you are. You may choose to waylay the hunt, in order to nurture fallen opponents back to health so they may grow stronger, providing a true challenge in a future fight."
+	maximum_possible_slots = 1
 	outfit = /datum/outfit/job/roguetown/gnoll/shaman
 	traits_applied = list(TRAIT_RITUALIST, TRAIT_DODGEEXPERT, TRAIT_ALCHEMY_EXPERT, TRAIT_UNCONVERTIBLE, TRAIT_HALLOWED) // Surely this won't be broken.
 	reset_stats = TRUE
@@ -23,7 +24,7 @@
 		/datum/skill/misc/sneaking = SKILL_LEVEL_EXPERT,
 		/datum/skill/misc/lockpicking = SKILL_LEVEL_EXPERT,
 		/datum/skill/craft/traps = SKILL_LEVEL_JOURNEYMAN,
-		/datum/skill/misc/medicine = SKILL_LEVEL_APPRENTICE,
+		/datum/skill/misc/medicine = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/craft/crafting = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/craft/alchemy = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/misc/hunting = SKILL_LEVEL_EXPERT,
@@ -37,14 +38,11 @@
 	vamp_armor_type = /obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/shaman
 
 /datum/outfit/job/roguetown/gnoll/shaman/pre_equip(mob/living/carbon/human/H)
-	if(H.mind)
-		H.set_species(/datum/species/gnoll)
-		H.skin_armor = new vamp_armor_type(H)
-		neck = /obj/item/storage/belt/rogue/pouch/healing
-		backr = /obj/item/storage/backpack/rogue/satchel/gnoll
-		r_hand = /obj/item/ritechalk
-		don_pelt(H)
-		var/datum/devotion/C = new /datum/devotion(H, H.patron)
-		C.grant_miracles(H, cleric_tier = CLERIC_T4, passive_gain = CLERIC_REGEN_MINOR, start_maxed = TRUE)
-		H.mind?.AddSpell(new /datum/action/cooldown/spell/convert_heretic)
-		H.mind?.RemoveSpell(/datum/action/cooldown/spell/miracle/heal)
+	..()
+	if(!H.mind)
+		return
+	r_hand = /obj/item/ritechalk
+	var/datum/devotion/C = new /datum/devotion(H, H.patron)
+	C.grant_miracles(H, cleric_tier = CLERIC_T4, passive_gain = CLERIC_REGEN_MINOR, start_maxed = TRUE)
+	H.mind.AddSpell(new /datum/action/cooldown/spell/convert_heretic)
+	H.mind.RemoveSpell(/datum/action/cooldown/spell/miracle/heal)

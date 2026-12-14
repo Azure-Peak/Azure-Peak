@@ -1,12 +1,12 @@
-/datum/advclass/gnoll/knight
-	name = "Gnoll Knight"
+/datum/advclass/gnoll/champion
+	name = "Gnoll Champion"
 	tutorial = "You were forged in the fires of the volcano, burn marks have long since healed, but the armor hammered against your muscle isn't so fleeting."
 	allowed_sexes = list(MALE, FEMALE)
+	maximum_possible_slots = 1
 
-	outfit = /datum/outfit/job/roguetown/gnoll/knight
+	outfit = /datum/outfit/job/roguetown/gnoll/champion
 	category_tags = list(CTAG_GNOLL)
-	traits_applied = list(TRAIT_HEAVYARMOR, TRAIT_UNCONVERTIBLE) // Flavoring
-
+	traits_applied = list(TRAIT_HEAVYARMOR, TRAIT_UNCONVERTIBLE)
 	reset_stats = TRUE
 	subclass_stats = list(
 		STATKEY_WIL = 5,
@@ -20,7 +20,8 @@
 		/datum/skill/combat/unarmed = SKILL_LEVEL_EXPERT,
 		/datum/skill/misc/athletics = SKILL_LEVEL_EXPERT,
 		/datum/skill/misc/climbing = SKILL_LEVEL_EXPERT,
-		/datum/skill/misc/sneaking = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/misc/sneaking = SKILL_LEVEL_MASTER,
+		/datum/skill/misc/medicine = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/misc/tracking = SKILL_LEVEL_LEGENDARY,
 		/datum/skill/craft/crafting = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/misc/hunting = SKILL_LEVEL_JOURNEYMAN,
@@ -29,13 +30,5 @@
 	)
 	cmode_music = 'sound/music/cmode/antag/combat_thewall.ogg'
 
-/datum/outfit/job/roguetown/gnoll/knight
+/datum/outfit/job/roguetown/gnoll/champion
 	vamp_armor_type = /obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/knight
-
-/datum/outfit/job/roguetown/gnoll/knight/pre_equip(mob/living/carbon/human/H)
-	if(H.mind)
-		H.set_species(/datum/species/gnoll)
-		H.skin_armor = new vamp_armor_type(H)
-		neck = /obj/item/storage/belt/rogue/pouch/healing
-		backr = /obj/item/storage/backpack/rogue/satchel/gnoll
-		don_pelt(H)
