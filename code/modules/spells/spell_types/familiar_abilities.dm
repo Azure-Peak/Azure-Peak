@@ -27,7 +27,7 @@
 	if(familiar.stat == DEAD)
 		// they're dead; track the vestige
 		return track_vestige(user,familiar)
-	var/message = sanitize(input(user, "You make a connection. What are you trying to say?"))
+	var/message = sanitize(input(user, FAMILIAR_MSG_CONNECT_PROMPT))
 	if(!message)
 		return FALSE
 	to_chat_immediate(familiar, "Arcane whispers fill the back of my head, resolving into [user]'s voice: <font color=#7246ff>[message]</font>")
@@ -94,7 +94,7 @@
 		to_chat(user, span_warning("You cannot sense your summoner's mind."))
 		return FALSE
 
-	var/message = sanitize(input(user, "You make a connection. What are you trying to say?"))
+	var/message = sanitize(input(user, FAMILIAR_MSG_CONNECT_PROMPT))
 	if(!message)
 		return FALSE
 	to_chat_immediate(summoner, "Arcane whispers fill the back of my head, resolving into [user.real_name]'s voice: <font color=#7246ff>[message]</font>")
@@ -102,6 +102,88 @@
 	user.whisper(message, language = /datum/language/common)
 	log_game("[key_name(user)] sent a message to [key_name(summoner)] with contents [message]")
 	return TRUE
+
+/datum/action/cooldown/spell/summon_familiar
+	name = "Summon Familiar"
+	desc = "TODO"
+	button_icon_state = "familiar"
+
+	click_to_activate = FALSE
+	self_cast_possible = TRUE
+	charge_required = FALSE
+	cooldown_time = 1 MINUTES
+
+	primary_resource_type = SPELL_COST_NONE
+	spell_requirements = NONE
+	spell_impact_intensity = SPELL_IMPACT_NONE
+
+	var/summoning = FALSE
+	var/static/list/rifts = list(
+		/datum/runeritual/binding/fae::name = /obj/effect/planar_rift/fae,
+		/datum/runeritual/binding/infernal::name = /obj/effect/planar_rift/infernal,
+		/datum/runeritual/binding/elemental::name = /obj/effect/planar_rift/elemental,
+	)
+
+/datum/action/cooldown/spell/summon_familiar/cast(atom/cast_on)
+	. = ..()
+	var/mob/living/carbon/human/user = owner
+	if(!istype(user) || summoning)
+		return FALSE
+	for(var/mob/living/carbon/human/species/familiar/existing_fam in GLOB.alive_mob_list + GLOB.dead_mob_list)
+		if(existing_fam.familiar_summoner == user)
+			to_chat(user, span_warning(FAMILIAR_MSG_ONE_BOUND))
+			return FALSE
+	summoning = TRUE
+	. = summon(user)
+	summoning = FALSE
+
+/datum/action/cooldown/spell/summon_familiar/proc/summon(mob/living/carbon/human/user)
+	var/choice = tgui_input_list(user, "Summon Familiar", "Choose a plane to summon from:", rifts)
+	if(!choice || QDELETED(src) || QDELETED(user))
+		return FALSE
+	var/rift_type = rifts[choice]
+	var/turf/summon_turf = get_turf(user)
+	if(!summon_turf)
+		return FALSE
+	var/obj/effect/planar_rift/rift = new rift_type(summon_turf)
+	playsound(summon_turf, 'sound/magic/cosmic_expansion.ogg', 100, TRUE, 7)
+	var/mob/living/carbon/human/species/familiar/familiar = awaken_familiar(user, rift.planar_origin, "familiar", summon_turf)
+	qdel(rift)
+	if(!familiar)
+		to_chat(user, span_warning(FAMILIAR_MSG_NO_CANDIDATE))
+		if(!QDELETED(src))
+			StartCooldown()
+		return FALSE
+	playsound(summon_turf, 'sound/magic/teleport_diss.ogg', 75, TRUE)
+	familiar.send_summon_tutorial()
+	user.mind?.AddSpell(new /datum/action/cooldown/spell/release_familiar)
+	user.mind?.RemoveSpell(src)
+	return TRUE
+
+/datum/action/cooldown/spell/release_familiar
+	name = FAMILIAR_RELEASE_NAME
+	desc = FAMILIAR_RELEASE_DESC
+	button_icon_state = "familiar"
+
+	click_to_activate = FALSE
+	self_cast_possible = TRUE
+	charge_required = FALSE
+	cooldown_time = 1 SECONDS
+
+	primary_resource_type = SPELL_COST_NONE
+	spell_requirements = NONE
+	spell_impact_intensity = SPELL_IMPACT_NONE
+
+/datum/action/cooldown/spell/release_familiar/cast(atom/cast_on)
+	. = ..()
+	var/mob/living/user = owner
+	if(!istype(user))
+		return FALSE
+	if(tgui_alert(user, "Release Familiar", "", list("Yes", "No")) != "Yes")
+		return FALSE
+	if(QDELETED(src) || QDELETED(user))
+		return FALSE
+	return user.release_bound_familiar(get_turf(user))
 
 /datum/action/cooldown/spell/rootcheck
 	name = "Nature's Bounty"
