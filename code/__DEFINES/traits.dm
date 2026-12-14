@@ -193,6 +193,7 @@
 #define TRAIT_DEATHSIGHT "Veiled Whispers" // Is notified when a player character dies, but not told exactly where or how.
 //Hearthstone/Azure end.
 #define TRAIT_TRACKLESS "Trackless"
+#define TRAIT_NO_ROT "No Rot"
 
 // ROGUEspecialTRAITS (description when rmb skills button)
 #define TRAIT_CIVILIZEDBARBARIAN "Expert Pugilist"

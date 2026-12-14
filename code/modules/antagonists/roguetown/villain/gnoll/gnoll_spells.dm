@@ -364,9 +364,47 @@
 	fallen_packmate = fallen
 	to_chat(owner, span_userdanger("[fallen.real_name] has fallen."))
 
+/datum/action/cooldown/spell/gnoll/blood_cocoon
+	name = "Blood Cocoon"
+	desc = "Uses my own blood to wrap a corpse in cocoon for consumption later. Corpses inside will not rot."
+	button_icon = 'modular/Mapping/icons/webbing.dmi'
+	button_icon_state = "cocoon_person"
+	click_to_activate = TRUE
+	cast_range = SPELL_RANGE_ADJACENT
+	charge_required = FALSE
+	cooldown_time = GNOLL_BLOOD_COCOON_COOLDOWN
+	check_flags = AB_CHECK_CONSCIOUS
+	spell_requirements = SPELL_REQUIRES_HUMAN
+	spell_flags = SPELL_IGNORE_SPELLBLOCK
+	associated_stat = null
+	sound = null
+	has_visual_effects = FALSE
+	hide_charge_effect = TRUE
+
+/datum/action/cooldown/spell/gnoll/blood_cocoon/cast(atom/cast_on)
+	. = ..()
+	var/mob/living/carbon/human/user = owner
+	var/mob/living/corpse = cast_on
+	if(!istype(corpse) || corpse.stat != DEAD || !isturf(corpse.loc))
+		to_chat(user, span_warning("Only a corpse can be cocooned."))
+		return FALSE
+	if(user.blood_volume - GNOLL_BLOOD_COCOON_BLOOD_COST < BLOOD_VOLUME_BAD)
+		to_chat(user, span_warning("I don't have enough blood."))
+		return FALSE
+	if(!do_after(user, GNOLL_BLOOD_COCOON_CHANNEL, target = corpse))
+		return FALSE
+	if(QDELETED(corpse) || corpse.stat != DEAD || !isturf(corpse.loc))
+		return FALSE
+	user.blood_volume = max(0, user.blood_volume - GNOLL_BLOOD_COCOON_BLOOD_COST)
+	var/obj/structure/spider/cocoon/blood/cocoon = new(corpse.loc)
+	corpse.forceMove(cocoon)
+	playsound(cocoon, 'sound/magic/bloodheal.ogg', 100, TRUE)
+	user.visible_message(span_danger("[user] bleeds over [corpse], the blood hardening and forming a silk-like cocoon that reeks of iron and blood."), span_notice("I wrap [corpse] in my blood."))
+	return TRUE
+
 /datum/action/cooldown/spell/gnoll/abduct
 	name = "Abduct"
-	desc = "Cast on self to set a destination. Cast on an aggressively grabbed human to teleport them and nearby Gnolls to that destination. Much faster on hunted targets. There is a small blood tax for all gnolls involved, be careful. Pursuers may be able to follow. Can't be cast if damaged severely recently."
+	desc = "Cast on self to set a destination. Cast on an aggressively grabbed human to teleport them to that destination. Much faster on hunted targets. There is a small blood tax for using it. Can't be cast if damaged severely recently."
 	button_icon = 'icons/mob/actions/gnollmiracles.dmi'
 	button_icon_state = "abduct"
 	charge_required = FALSE
@@ -382,7 +420,7 @@
 	var/corpse_channel_time
 
 /datum/action/cooldown/spell/gnoll/abduct/shaman
-	desc = "Cast on self to set a destination. Cast on an aggressively grabbed human to teleport them and nearby Gnolls to that destination. Much faster on hunted targets and dead gnolls. There is a small blood tax for all gnolls involved, be careful. Pursuers may be able to follow. Can't be cast if damaged severely recently."
+	desc = "Cast on self to set a destination. Cast on an aggressively grabbed human to teleport them to that destination. Much faster on hunted targets and dead gnolls. There is a small blood tax, be careful. Can't be cast if damaged severely recently."
 	corpse_channel_time = GNOLL_ABDUCT_CORPSE_CHANNEL
 
 /datum/action/cooldown/spell/gnoll/abduct/cast(atom/cast_on)
@@ -437,26 +475,11 @@
 		return FALSE
 
 	var/turf/origin_turf = get_turf(target)
-	var/gnoll_hitchhikers = 0
 
 	do_teleport(user, destination_turf)
 	do_teleport(target, destination_turf)
 
 	user.blood_volume = max(0, user.blood_volume - blood_loss)
-	for(var/mob/living/carbon/human/H in range(7, origin_turf))
-		if(H.dna?.species?.id == "gnoll" && !user)
-			gnoll_hitchhikers++
-			H.blood_volume = max(0, H.blood_volume - blood_loss)
-			do_teleport(H, destination_turf)
-			to_chat(H, span_notice("You are swept along in the wake of the blood abduction!"))
-
-	if(gnoll_hitchhikers)
-		var/obj/structure/portal_jaunt/portal = new(origin_turf)
-		portal.linked_turf = destination_turf
-		portal.safe_passage = TRUE
-		portal.name = "fading blood rift"
-		portal.color = "#570f04"
-		portal.max_uses = 1
 	new /obj/effect/gibspawner/human/bodypartless(origin_turf, target)
 
 	to_chat(user, span_notice("I rip a tear in reality with my claw!"))
