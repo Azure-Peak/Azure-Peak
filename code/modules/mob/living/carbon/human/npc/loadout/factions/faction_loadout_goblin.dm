@@ -293,7 +293,7 @@
 	spells = list(/datum/action/cooldown/spell/aetherknife)
 
 /datum/npc_loadout/kit/goblin_chief
-	armor = /obj/item/clothing/suit/roguetown/armor/plate/cuirass/iron/goblin
+	armor = /obj/item/clothing/suit/roguetown/armor/plate/cuirass/iron/goblin/chief
 	head = /obj/item/clothing/head/roguetown/helmet/goblin
 	belt = /obj/item/storage/belt/rogue/leather
 	beltl = /obj/item/flashlight/flare/torch/lantern/prelit

@@ -8,6 +8,9 @@
 	body_parts_covered = CHEST|GROIN|ARMS|LEGS|VITALS
 	sellprice = 0
 
+/obj/item/clothing/suit/roguetown/armor/plate/cuirass/iron/goblin/chief
+	max_integrity = ARMOR_INT_CHEST_PLATE_IRON
+
 /obj/item/clothing/suit/roguetown/armor/skin_armor/goblin_skin
 	slot_flags = null
 	name = "goblin skin"
