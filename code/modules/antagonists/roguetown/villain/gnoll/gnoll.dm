@@ -44,23 +44,34 @@
 
 /obj/item/rogueweapon/werewolf_claw/gnoll
 	name = "Gnoll Claw"
-	// We are smarter, we can use our solid, steel-like claws to defend ourselves.
-	wdefense = 6
-	force = 27
+	wlength = WLENGTH_SHORT
 	possible_item_intents = list(/datum/intent/simple/gnoll_cut, /datum/intent/simple/werewolf/gnoll, /datum/intent/mace/smash/werewolf/gnoll, /datum/intent/mace/strike/gnoll)
-	special = /datum/special_intent/shin_swipe
-
-/obj/item/rogueweapon/werewolf_claw/gnoll/right
-	icon_state = "claw_r"
-	wlength = WLENGTH_SHORT
-
-/obj/item/rogueweapon/werewolf_claw/gnoll/left
-	icon_state = "claw_l"
-	wlength = WLENGTH_SHORT
 
 /obj/item/rogueweapon/werewolf_claw/gnoll/Initialize(mapload)
 	. = ..()
 	ADD_TRAIT(src, TRAIT_NODROP, TRAIT_GENERIC)
+
+/obj/item/rogueweapon/werewolf_claw/gnoll/generic
+	force = GNOLL_CLAW_FORCE_GENERIC
+	wdefense = GNOLL_CLAW_WDEFENSE_GENERIC
+	special = /datum/special_intent/dagger_dash
+
+/obj/item/rogueweapon/werewolf_claw/gnoll/generic/right
+	icon_state = "claw_r"
+
+/obj/item/rogueweapon/werewolf_claw/gnoll/generic/left
+	icon_state = "claw_l"
+
+/obj/item/rogueweapon/werewolf_claw/gnoll/champion
+	force = GNOLL_CLAW_FORCE_CHAMPION
+	wdefense = GNOLL_CLAW_WDEFENSE_CHAMPION
+	special = /datum/special_intent/shin_swipe
+
+/obj/item/rogueweapon/werewolf_claw/gnoll/champion/right
+	icon_state = "claw_r"
+
+/obj/item/rogueweapon/werewolf_claw/gnoll/champion/left
+	icon_state = "claw_l"
 
 /datum/intent/simple/werewolf/gnoll
 	name = "claw"

@@ -3,7 +3,10 @@
 
 /obj/effect/proc_holder/spell/self/claws/gnoll
 	name = "Gnoll Claws"
-	claw_type = /obj/item/rogueweapon/werewolf_claw/gnoll
+	claw_type = /obj/item/rogueweapon/werewolf_claw/gnoll/generic
+
+/obj/effect/proc_holder/spell/self/claws/gnoll/champion
+	claw_type = /obj/item/rogueweapon/werewolf_claw/gnoll/champion
 
 /obj/effect/proc_holder/spell/self/howl/gnoll
 	howl_sounds = list('sound/vo/mobs/gnoll/yeen_howl.ogg')

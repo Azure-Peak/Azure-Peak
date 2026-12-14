@@ -74,6 +74,7 @@
 /datum/outfit/job/roguetown/gnoll
 	var/overlayer_type
 	var/underlayer_type
+	var/claws_spell_type = /obj/effect/proc_holder/spell/self/claws/gnoll
 
 /datum/outfit/job/roguetown/gnoll/pre_equip(mob/living/carbon/human/H)
 	if(!H.mind)
@@ -88,7 +89,7 @@
 /datum/outfit/job/roguetown/gnoll/proc/don_pelt(mob/living/carbon/human/H)
 	if(H.mind)
 		H.set_blindness(0)
-		H.AddSpell(new /obj/effect/proc_holder/spell/self/claws/gnoll)
+		H.AddSpell(new claws_spell_type)
 		H.AddSpell(new /obj/effect/proc_holder/spell/self/howl/gnoll)
 		H.mind.AddSpell(new /datum/action/cooldown/spell/gnoll/consume)
 		H.AddComponent(/datum/component/gnoll_combat_tracker)
