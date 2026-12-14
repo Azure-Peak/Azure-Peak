@@ -66,6 +66,7 @@
 	return TRUE
 
 /datum/action/cooldown/spell/graggar/rush/gnoll
+	desc = "Undergo an adrenaline rush to restore stamina and become tougher to kill."
 	primary_resource_type = SPELL_COST_NONE
 	primary_resource_cost = 0
 	secondary_resource_type = SPELL_COST_NONE

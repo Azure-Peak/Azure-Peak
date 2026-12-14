@@ -101,6 +101,7 @@
 	. = ..()
 	if(owner.m_intent != MOVE_INTENT_SNEAK)
 		owner.emote("sniff")
+	to_chat(owner, span_notice("I sniff the air."))
 	if(!tracked_target || QDELETED(tracked_target) || tracked_target.stat == DEAD || cast_on == owner)
 		select_new_target()
 	else
@@ -114,7 +115,6 @@
 		to_chat(owner, span_warning("[cast_on] isn't something you can hunt."))
 		return FALSE
 
-	to_chat(owner, span_notice("I sniff the air."))
 	return TRUE
 
 /datum/action/cooldown/spell/gnoll/track/proc/select_new_target()
@@ -208,7 +208,7 @@
 
 /datum/action/cooldown/spell/gnoll/trackless
 	name = "Trackless"
-	desc = "Leave no tracks for a time."
+	desc = "You will leave no tracks for a time."
 	button_icon = 'icons/mob/actions/gnollmiracles.dmi'
 	button_icon_state = "stalk"
 	click_to_activate = FALSE
@@ -227,7 +227,7 @@
 	. = ..()
 	var/mob/living/living_owner = owner
 	living_owner.apply_status_effect(/datum/status_effect/buff/trackless)
-	to_chat(owner, span_notice("My feet will now leave tracks."))
+	to_chat(owner, span_notice("My feet will no longer leave any tracks. Let the hunt begins."))
 	return TRUE
 
 /datum/action/cooldown/spell/gnoll/relentless
@@ -255,7 +255,7 @@
 
 /datum/action/cooldown/spell/gnoll/pack_tactics
 	name = "Pack Tactics"
-	desc = "Roar to lend strength to every gnoll nearby."
+	desc = "Roar to lend +1 Strength to every gnoll in sight."
 	button_icon = 'icons/mob/actions/graggarmiracles.dmi'
 	button_icon_state = "vicious_roar"
 	click_to_activate = FALSE
@@ -281,7 +281,7 @@
 
 /datum/action/cooldown/spell/gnoll/seal_wounds
 	name = "Seal Wounds"
-	desc = "Seal the wounds of my fellow gnolls."
+	desc = "Closes bleeding wounds on myself or one of my fellow gnolls. It will not heal any damage."
 	button_icon = 'icons/mob/actions/genericmiracles.dmi'
 	button_icon_state = "woundheal"
 	click_to_activate = TRUE
@@ -333,7 +333,7 @@
 
 /datum/action/cooldown/spell/gnoll/death_sense
 	name = "Death Sense"
-	desc = "Sniff out the scent of a fallen gnoll."
+	desc = "Sniff out the direction of a fallen gnoll. It will only follow the most recently departed and it will give me an alert whenever a gnoll dies."
 	button_icon = 'icons/mob/actions/gnollmiracles.dmi'
 	button_icon_state = "stalk"
 	click_to_activate = FALSE
@@ -366,7 +366,7 @@
 
 /datum/action/cooldown/spell/gnoll/blood_cocoon
 	name = "Blood Cocoon"
-	desc = "Uses my own blood to wrap a corpse in cocoon for consumption later. Corpses inside will not rot."
+	desc = "Uses my own blood to wrap a corpse in a cocoon for consumption later. Corpses inside will not rot."
 	button_icon = 'modular/Mapping/icons/webbing.dmi'
 	button_icon_state = "cocoon_person"
 	click_to_activate = TRUE
@@ -380,6 +380,10 @@
 	sound = null
 	has_visual_effects = FALSE
 	hide_charge_effect = TRUE
+
+/datum/action/cooldown/spell/gnoll/blood_cocoon/New(Target)
+	desc = "[desc] Costs [GNOLL_BLOOD_COCOON_BLOOD_COST] blood."
+	return ..()
 
 /datum/action/cooldown/spell/gnoll/blood_cocoon/cast(atom/cast_on)
 	. = ..()
@@ -404,7 +408,7 @@
 
 /datum/action/cooldown/spell/gnoll/abduct
 	name = "Abduct"
-	desc = "Cast on self to set a destination. Cast on an aggressively grabbed human to teleport them to that destination. Much faster on hunted targets. There is a small blood tax for using it. Can't be cast if damaged severely recently."
+	desc = "Cast on self to set a destination. Cast on an aggressively grabbed human to teleport them to that destination. Much faster on hunted targets. Can't be cast if damaged severely recently."
 	button_icon = 'icons/mob/actions/gnollmiracles.dmi'
 	button_icon_state = "abduct"
 	charge_required = FALSE
@@ -416,12 +420,16 @@
 	has_visual_effects = FALSE
 	hide_charge_effect = TRUE
 	var/turf/destination_turf
-	var/blood_loss = 75
+	var/blood_loss = GNOLL_ABDUCT_BLOOD_COST
 	var/corpse_channel_time
 
 /datum/action/cooldown/spell/gnoll/abduct/shaman
-	desc = "Cast on self to set a destination. Cast on an aggressively grabbed human to teleport them to that destination. Much faster on hunted targets and dead gnolls. There is a small blood tax, be careful. Can't be cast if damaged severely recently."
+	desc = "Cast on self to set a destination. Cast on an aggressively grabbed human to teleport them to that destination. Much faster on hunted targets and dead gnolls. Can't be cast if damaged severely recently."
 	corpse_channel_time = GNOLL_ABDUCT_CORPSE_CHANNEL
+
+/datum/action/cooldown/spell/gnoll/abduct/New(Target)
+	desc = "[desc] A small blood tax of [blood_loss] blood."
+	return ..()
 
 /datum/action/cooldown/spell/gnoll/abduct/cast(atom/cast_on)
 	. = ..()
@@ -460,6 +468,7 @@
 	if(corpse_channel_time && target.stat == DEAD && isgnoll(target))
 		channel_time = corpse_channel_time
 
+	to_chat(user, span_notice("I rip a tear in reality with my claw!"))
 	to_chat(user, span_notice("You begin pulling [target] into Graggar's plane."))
 	to_chat(target, span_userdanger("The world around you begins to dissolve into a blood scented nightmare!"))
 	user.visible_message(span_userdanger("[user] tears a blood red rift into space with a claw, and begins dragging [target] into it!"))
@@ -482,7 +491,6 @@
 	user.blood_volume = max(0, user.blood_volume - blood_loss)
 	new /obj/effect/gibspawner/human/bodypartless(origin_turf, target)
 
-	to_chat(user, span_notice("I rip a tear in reality with my claw!"))
 	to_chat(user, span_warning("The ritual is complete. You have brought them to your anchor."))
 	tracker.channeling_abduction = FALSE
 	return TRUE

@@ -39,7 +39,7 @@
 		/datum/virtue/combat/devotee, // Nope, give Blood Rush at T0 which is pretty powerful
 		/datum/virtue/combat/second_chance,
 		/datum/virtue/utility/prowler,
-		/datum/virtue/utility/drover, // No raising chicken you fuck
+		/datum/virtue/utility/drover, // No raising chicken you powergamer
 		/datum/virtue/utility/riding, // Illegal, sire
 		/datum/virtue/utility/hollow,
 		/datum/virtue/items/arsonist,
