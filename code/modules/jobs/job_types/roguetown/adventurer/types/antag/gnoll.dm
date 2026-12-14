@@ -36,6 +36,15 @@
 		/datum/virtue/utility/bronzelimbs, //They should feel pain in their limbs given their state
 		/datum/virtue/movement/acrobatic, //This should be given to them when they are actually after a Hunted
 		/datum/virtue/utility/woodwalker, //This should be given to them when they are actually after a Hunted
+		/datum/virtue/combat/devotee, // Nope, give Blood Rush at T0 which is pretty powerful
+		/datum/virtue/combat/second_chance,
+		/datum/virtue/utility/prowler,
+		/datum/virtue/utility/drover, // No raising chicken you fuck
+		/datum/virtue/utility/riding, // Illegal, sire
+		/datum/virtue/utility/hollow,
+		/datum/virtue/items/arsonist,
+		/datum/virtue/thief/drug_runner,
+		/datum/virtue/size/giant,
 		)
 	quirk_restrictions = list(/datum/quirk/noble)
 	job_subclasses = list(
