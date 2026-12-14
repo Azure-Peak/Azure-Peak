@@ -277,6 +277,58 @@
 		to_chat(packmate, span_notice("Together in a pack, we stands stronger."))
 	return TRUE
 
+/datum/action/cooldown/spell/gnoll/seal_wounds
+	name = "Seal Wounds"
+	desc = "Seal the wounds of my fellow gnolls."
+	button_icon = 'icons/mob/actions/genericmiracles.dmi'
+	button_icon_state = "woundheal"
+	click_to_activate = TRUE
+	cast_range = SPELL_RANGE_ADJACENT
+	charge_required = FALSE
+	cooldown_time = GNOLL_SEAL_WOUNDS_COOLDOWN
+	check_flags = AB_CHECK_CONSCIOUS
+	spell_requirements = SPELL_REQUIRES_HUMAN
+	spell_flags = SPELL_IGNORE_SPELLBLOCK
+	associated_stat = null
+	sound = null
+	has_visual_effects = FALSE
+	hide_charge_effect = TRUE
+
+/datum/action/cooldown/spell/gnoll/seal_wounds/cast(atom/cast_on)
+	. = ..()
+	var/mob/living/carbon/human/patient = cast_on
+	if(!istype(patient) || !patient.mind?.has_antag_datum(/datum/antagonist/gnoll))
+		to_chat(owner, span_warning("I can only seal the wounds of my fellow gnolls."))
+		return FALSE
+	var/list/bleeding_wounds = list()
+	for(var/datum/wound/wound as anything in patient.get_sewable_wounds())
+		if(wound.bleed_rate)
+			bleeding_wounds += wound
+	if(!length(bleeding_wounds))
+		to_chat(owner, span_warning("There are no wounds to seal."))
+		return FALSE
+	var/sealed = 0
+	for(var/datum/wound/wound as anything in bleeding_wounds)
+		if(QDELETED(wound))
+			continue
+		if(!do_after(owner, GNOLL_SEAL_WOUND_TIME, target = patient, extra_checks = CALLBACK(src, PROC_REF(unhurt_since), patient, world.time)))
+			break
+		if(QDELETED(wound) || !wound.sew_wound())
+			continue
+		sealed++
+		playsound(patient, 'sound/foley/sewflesh.ogg', 100, TRUE, -2)
+		owner.visible_message(span_notice("[owner] seals \a [wound.name] on [patient]."), span_notice("I seal \a [wound.name] on [patient]."))
+	if(!sealed)
+		return FALSE
+	return TRUE
+
+/datum/action/cooldown/spell/gnoll/seal_wounds/proc/unhurt_since(mob/living/patient, start_time)
+	for(var/mob/living/member as anything in list(owner, patient))
+		var/datum/component/gnoll_combat_tracker/tracker = member.GetComponent(/datum/component/gnoll_combat_tracker)
+		if(tracker && tracker.last_damage_time > start_time)
+			return FALSE
+	return TRUE
+
 /datum/action/cooldown/spell/gnoll/abduct
 	name = "Abduct"
 	desc = "Cast on self to set a destination. Cast on an aggressively grabbed human to teleport them and nearby Gnolls to that destination. Much faster on hunted targets. There is a small blood tax for all gnolls involved, be careful. Pursuers may be able to follow. Can't be cast if damaged severely recently."
