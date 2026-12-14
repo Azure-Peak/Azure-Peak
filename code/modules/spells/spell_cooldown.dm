@@ -1374,8 +1374,12 @@
 			SW = living_owner.has_status_effect(/datum/status_effect/swingdelay/penalty)
 		if(SWINGDELAY_CANCEL, SWINGDELAY_CANCELSLOW)
 			SW = living_owner.has_status_effect(/datum/status_effect/swingdelay/disrupt)
-	if(SW && SW.duration != -1)
-		SW.duration = max(SW.duration, world.time + (charge_swingdelay_duration || 20))
+	if(!SW || SW.duration == -1)
+		return
+	if(SW.duration - world.time > 1 SECONDS)
+		return
+	SW.duration = world.time + (charge_swingdelay_duration || 20) + 3 SECONDS
+	SW.renew_mob_effect()
 
 /datum/action/cooldown/spell/proc/is_committed_channel()
 	if(charge_swingdelay_type == SWINGDELAY_NORMAL)

@@ -56,6 +56,7 @@
 #define COMSIG_LIVING_PROJECTILE_INCOMING "living_projectile_incoming"
 /// Tells a mob that a telegraph appeared on the turf it stands on: (obj/effect/temp_visual/telegraph/telegraph)
 #define COMSIG_LIVING_TELEGRAPH_UNDER "living_telegraph_under"
+#define COMSIG_LIVING_HAZARD_UNDER "living_hazard_under"
 /// Asks the NPC's npc_barks component to say a line for this event: (event, atom/subject, detail, obj/item/item)
 #define COMSIG_LIVING_NPC_BARK "living_npc_bark"
 	#define COMPONENT_NPC_BARKED (1<<0)

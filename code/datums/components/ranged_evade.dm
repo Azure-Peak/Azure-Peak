@@ -18,9 +18,23 @@
 	RegisterSignal(parent, COMSIG_LIVING_RANGED_WINDUP_SEEN, PROC_REF(on_windup_seen))
 	RegisterSignal(parent, COMSIG_LIVING_PROJECTILE_INCOMING, PROC_REF(on_projectile_incoming))
 	RegisterSignal(parent, COMSIG_LIVING_TELEGRAPH_UNDER, PROC_REF(on_telegraph_under))
+	RegisterSignal(parent, COMSIG_LIVING_HAZARD_UNDER, PROC_REF(on_hazard_under))
 
 /datum/component/ranged_evade/UnregisterFromParent()
-	UnregisterSignal(parent, list(COMSIG_LIVING_RANGED_WINDUP_SEEN, COMSIG_LIVING_PROJECTILE_INCOMING, COMSIG_LIVING_TELEGRAPH_UNDER))
+	UnregisterSignal(parent, list(COMSIG_LIVING_RANGED_WINDUP_SEEN, COMSIG_LIVING_PROJECTILE_INCOMING, COMSIG_LIVING_TELEGRAPH_UNDER, COMSIG_LIVING_HAZARD_UNDER))
+
+/datum/component/ranged_evade/proc/on_hazard_under(mob/living/source, list/zone)
+	SIGNAL_HANDLER
+	if(escaping_zone || !source.npc_evades())
+		return
+	var/blocker = body_blocker(source)
+	if(blocker)
+		AI_THINK(source, "EVADE: standing in a live hazard, can't move ([blocker])")
+		return
+	escaping_zone = TRUE
+	var/react_in = reaction_time(source)
+	AI_THINK(source, "EVADE: standing in a live hazard, moving in [react_in * 0.1]s")
+	addtimer(CALLBACK(src, PROC_REF(escape_zone), RANGED_EVADE_TELEGRAPH_ESCAPE_STEPS, zone.Copy()), react_in)
 
 /datum/component/ranged_evade/proc/on_telegraph_under(mob/living/source, obj/effect/temp_visual/telegraph/telegraph)
 	SIGNAL_HANDLER
