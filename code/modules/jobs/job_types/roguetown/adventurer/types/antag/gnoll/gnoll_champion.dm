@@ -33,4 +33,4 @@
 /datum/outfit/job/roguetown/gnoll/champion
 	overlayer_type = /obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/overlayer/champion
 	underlayer_type = /obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/underlayer/champion
-	claws_spell_type = /obj/effect/proc_holder/spell/self/claws/gnoll/champion
+	claws_spell_type = /datum/action/cooldown/spell/gnoll/claws/champion

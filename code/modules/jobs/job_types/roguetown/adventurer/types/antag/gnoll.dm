@@ -74,7 +74,7 @@
 /datum/outfit/job/roguetown/gnoll
 	var/overlayer_type
 	var/underlayer_type
-	var/claws_spell_type = /obj/effect/proc_holder/spell/self/claws/gnoll
+	var/claws_spell_type = /datum/action/cooldown/spell/gnoll/claws
 
 /datum/outfit/job/roguetown/gnoll/pre_equip(mob/living/carbon/human/H)
 	if(!H.mind)
@@ -89,15 +89,15 @@
 /datum/outfit/job/roguetown/gnoll/proc/don_pelt(mob/living/carbon/human/H)
 	if(H.mind)
 		H.set_blindness(0)
-		H.AddSpell(new claws_spell_type)
-		H.AddSpell(new /obj/effect/proc_holder/spell/self/howl/gnoll)
+		H.mind.AddSpell(new claws_spell_type)
+		H.mind.AddSpell(new /datum/action/cooldown/spell/gnoll/howl)
 		H.mind.AddSpell(new /datum/action/cooldown/spell/gnoll/consume)
 		H.AddComponent(/datum/component/gnoll_combat_tracker)
 
-		var/obj/effect/proc_holder/spell/invoked/abduct/S = new /obj/effect/proc_holder/spell/invoked/abduct()
-		S.destination_turf = get_turf(H) // Set the anchor to where they spawn/don the outfit
-		H.AddSpell(S)
-		H.AddSpell(new /obj/effect/proc_holder/spell/invoked/gnoll_sniff)
+		var/datum/action/cooldown/spell/gnoll/abduct/abduct = new
+		abduct.destination_turf = get_turf(H)
+		H.mind.AddSpell(abduct)
+		H.mind.AddSpell(new /datum/action/cooldown/spell/gnoll/track)
 
 		var/mode = SSgnoll_scaling.get_gnoll_scaling()
 		if(mode == GNOLL_SCALING_DYNAMIC)

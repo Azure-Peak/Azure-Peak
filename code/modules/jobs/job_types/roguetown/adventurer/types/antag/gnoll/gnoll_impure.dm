@@ -49,7 +49,7 @@
 /datum/outfit/job/roguetown/gnoll_impure/proc/don_pelt(mob/living/carbon/human/H)
 	if(H.mind)
 		H.set_blindness(0)
-		H.AddSpell(new /obj/effect/proc_holder/spell/self/claws/gnoll)
+		H.mind.AddSpell(new /datum/action/cooldown/spell/gnoll/claws)
 		H.set_patron(/datum/patron/inhumen/graggar)
 
 		to_chat(H, span_bignotice("Born out of echoes of violence, I am no true champion of Graggar. But whoever summoned me is, even if they don't heed his call. They've bested his mightiest gnolls, ready to provide a worthy challenge. As long as they don't deny any honorable duels, I shall serve them."))

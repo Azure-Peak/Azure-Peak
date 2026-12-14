@@ -202,6 +202,8 @@
 	var/blocked_by_antimagic = TRUE
 	/// If TRUE, casting will -not- apply the combat tag (skips stealth reveal and rest interruption).
 	var/ignore_combat_tag = FALSE
+	/// If FALSE, casting does not end the caster's invisibility or sneaking.
+	var/breaks_invisibility = TRUE
 	/// If TRUE, spell charges on button press, then waits for a separate middle-click to cast.
 	/// If FALSE (default), spell uses hold-and-release: hold middle-click to charge, release to cast.
 	var/charge_then_click = FALSE
@@ -903,14 +905,15 @@
 				to_chat(owner, span_warning("My hands still tingle from holding a weapon - my arcyne conduits are disrupted! This spell is more exhausting than usual."))
 
 	// Break invisibility on spell cast, same as proc_holder spells
-	if(owner.mob_timers[MT_INVISIBILITY] > world.time)
-		owner.mob_timers[MT_INVISIBILITY] = world.time
-		owner.update_sneak_invis(reset = TRUE)
-	if(isliving(owner))
-		var/mob/living/L = owner
-		if(L.rogue_sneaking)
-			L.mob_timers[MT_FOUNDSNEAK] = world.time
-			L.update_sneak_invis(reset = TRUE)
+	if(breaks_invisibility)
+		if(owner.mob_timers[MT_INVISIBILITY] > world.time)
+			owner.mob_timers[MT_INVISIBILITY] = world.time
+			owner.update_sneak_invis(reset = TRUE)
+		if(isliving(owner))
+			var/mob/living/L = owner
+			if(L.rogue_sneaking)
+				L.mob_timers[MT_FOUNDSNEAK] = world.time
+				L.update_sneak_invis(reset = TRUE)
 
 	// Actually cast the spell. Main effects go here
 	var/cast_result = cast(target)
