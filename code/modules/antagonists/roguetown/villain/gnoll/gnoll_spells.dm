@@ -379,6 +379,11 @@
 	hide_charge_effect = TRUE
 	var/turf/destination_turf
 	var/blood_loss = 75
+	var/corpse_channel_time
+
+/datum/action/cooldown/spell/gnoll/abduct/shaman
+	desc = "Cast on self to set a destination. Cast on an aggressively grabbed human to teleport them and nearby Gnolls to that destination. Much faster on hunted targets and dead gnolls. There is a small blood tax for all gnolls involved, be careful. Pursuers may be able to follow. Can't be cast if damaged severely recently."
+	corpse_channel_time = GNOLL_ABDUCT_CORPSE_CHANNEL
 
 /datum/action/cooldown/spell/gnoll/abduct/cast(atom/cast_on)
 	. = ..()
@@ -414,6 +419,8 @@
 	var/channel_time = 15 SECONDS
 	if(target.has_flaw(/datum/charflaw/hunted))
 		channel_time = 6 SECONDS
+	if(corpse_channel_time && target.stat == DEAD && isgnoll(target))
+		channel_time = corpse_channel_time
 
 	to_chat(user, span_notice("You begin pulling [target] into Graggar's plane."))
 	to_chat(target, span_userdanger("The world around you begins to dissolve into a blood scented nightmare!"))

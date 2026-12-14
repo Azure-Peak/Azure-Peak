@@ -75,6 +75,7 @@
 	var/overlayer_type
 	var/underlayer_type
 	var/claws_spell_type = /datum/action/cooldown/spell/gnoll/claws
+	var/abduct_spell_type = /datum/action/cooldown/spell/gnoll/abduct
 	var/list/class_spells
 
 /datum/outfit/job/roguetown/gnoll/pre_equip(mob/living/carbon/human/H)
@@ -95,7 +96,7 @@
 		H.mind.AddSpell(new /datum/action/cooldown/spell/gnoll/consume)
 		H.AddComponent(/datum/component/gnoll_combat_tracker)
 
-		var/datum/action/cooldown/spell/gnoll/abduct/abduct = new
+		var/datum/action/cooldown/spell/gnoll/abduct/abduct = new abduct_spell_type
 		abduct.destination_turf = get_turf(H)
 		H.mind.AddSpell(abduct)
 		H.mind.AddSpell(new /datum/action/cooldown/spell/gnoll/track)

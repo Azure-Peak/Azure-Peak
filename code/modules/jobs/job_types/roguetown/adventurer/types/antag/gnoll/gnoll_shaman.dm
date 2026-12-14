@@ -37,6 +37,7 @@
 /datum/outfit/job/roguetown/gnoll/shaman
 	overlayer_type = /obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/overlayer/shaman
 	underlayer_type = /obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/underlayer/shaman
+	abduct_spell_type = /datum/action/cooldown/spell/gnoll/abduct/shaman
 	class_spells = list(/obj/effect/proc_holder/spell/invoked/resurrect/graggar/gnoll, /datum/action/cooldown/spell/gnoll/seal_wounds, /datum/action/cooldown/spell/gnoll/death_sense)
 
 /datum/outfit/job/roguetown/gnoll/shaman/pre_equip(mob/living/carbon/human/H)
