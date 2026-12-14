@@ -105,7 +105,7 @@
 
 /datum/action/cooldown/spell/summon_familiar
 	name = "Summon Familiar"
-	desc = "TODO"
+	desc = "Summon a familiar from another plane to serve me"
 	button_icon_state = "familiar"
 
 	click_to_activate = FALSE
