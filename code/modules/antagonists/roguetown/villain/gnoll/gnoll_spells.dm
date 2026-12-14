@@ -72,6 +72,11 @@
 			continue
 		if(player.mind.has_antag_datum(/datum/antagonist/gnoll))
 			to_chat(player, span_boldannounce("[owner.real_name] howls to the hidden moon: [message]"))
+		if(player == owner)
+			continue
+		var/player_distance = get_dist(player, owner)
+		if(player_distance > 7 && player_distance <= GNOLL_HOWL_SOUND_RANGE)
+			player.playsound_local(get_turf(player), 'sound/vo/mobs/hyena/gnoll_distant.ogg', 50, FALSE, pressure_affected = FALSE)
 	owner.log_message("howls: [message] (/datum/antagonist/gnoll)", LOG_GAME)
 	return TRUE
 
