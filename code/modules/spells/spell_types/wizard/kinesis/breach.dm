@@ -38,7 +38,7 @@
 	var/telegraph_delay = TELEGRAPH_DODGEABLE
 	var/mass_damage = SPELL_DMG(80)
 	var/edge_damage = SPELL_DMG(50)
-	var/single_damage = SPELL_DMG(70)
+	var/single_damage = SPELL_DMG(80)
 	var/vulnerable_time = 2 SECONDS
 	var/chant_root = "Conterere"
 	modes = list(
