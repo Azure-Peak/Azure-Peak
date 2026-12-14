@@ -1127,12 +1127,13 @@
 /datum/quest/kill/notorious_bounty/proc/stabilise_hunter(mob/living/M)
 	. = FALSE
 	for(var/datum/wound/wound as anything in M.get_wounds())
-		if(!wound.bleed_rate)
+		if(!wound.bleed_rate && !wound.critical && !wound.mortal)
 			continue
-		. = TRUE
-		wound.heal_wound(wound.whp)
-		if(!QDELETED(wound))
+		if(wound.heal_wound(wound.whp))
+			. = TRUE
+		if(!QDELETED(wound) && wound.bleed_rate)
 			wound.set_bleed_rate(0)
+			. = TRUE
 	if(M.has_embedded_objects())
 		M.spill_embedded_objects()
 		. = TRUE
