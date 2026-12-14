@@ -18,6 +18,7 @@ GLOBAL_LIST_INIT(quest_debug_unissuable_types, list(
 	SSblackbox.record_feedback("tally", "admin_verb", 1, "Quest Debug Panel")
 
 /datum/quest_debug_panel
+	var/list/return_bodies = list()
 
 /datum/quest_debug_panel/ui_state(mob/user)
 	if(user.client && check_rights_for(user.client, R_ADMIN|R_DEBUG))
@@ -63,6 +64,8 @@ GLOBAL_LIST_INIT(quest_debug_unissuable_types, list(
 		quests += list(quest_row(Q))
 	return list(
 		"debug_mode" = SSquestpool.debug_mode,
+		"debug_party_size" = SSquestpool.debug_party_size,
+		"can_return" = !!get_return_body(user),
 		"quests" = quests,
 	)
 
@@ -112,6 +115,7 @@ GLOBAL_LIST_INIT(quest_debug_unissuable_types, list(
 		"timer_label" = timer_label,
 		"timer_seconds" = timer_seconds,
 		"is_kill" = !!KQ,
+		"open_outlaws" = length(get_open_combatants(Q)),
 	)
 
 /datum/quest_debug_panel/proc/get_live_targets(datum/quest/Q)
@@ -121,6 +125,41 @@ GLOBAL_LIST_INIT(quest_debug_unissuable_types, list(
 		if(!istype(L) || QDELETED(L) || L.stat == DEAD)
 			continue
 		. += L
+
+/datum/quest_debug_panel/proc/get_open_combatants(datum/quest/Q)
+	. = list()
+	var/datum/quest/kill/notorious_bounty/NQ = Q
+	if(!istype(NQ) || NQ.complete || NQ.failed)
+		return
+	for(var/datum/component/notorious_combatant/combatant as anything in NQ.get_combatants())
+		var/mob/living/outlaw = combatant.parent
+		if(!QDELETED(outlaw) && outlaw.stat != DEAD && !outlaw.client)
+			. += combatant
+
+/datum/quest_debug_panel/proc/get_return_body(mob/user)
+	var/datum/weakref/body_ref = return_bodies[user.ckey]
+	var/mob/body = body_ref?.resolve()
+	if(QDELETED(body) || body == user || body.client)
+		return null
+	return body
+
+/datum/quest_debug_panel/proc/play_outlaw(mob/user, datum/quest/kill/notorious_bounty/NQ)
+	var/list/open = get_open_combatants(NQ)
+	if(!length(open))
+		to_chat(user, span_warning("That contract has no outlaw to take."))
+		return FALSE
+	if(!get_return_body(user))
+		return_bodies[user.ckey] = WEAKREF(user)
+	NQ.hand_over_boss(open[1], user)
+	return TRUE
+
+/datum/quest_debug_panel/proc/return_to_body(mob/user)
+	var/mob/body = get_return_body(user)
+	if(!body)
+		to_chat(user, span_warning("You have no body to return to."))
+		return
+	return_bodies -= user.ckey
+	body.key = user.key
 
 /datum/quest_debug_panel/proc/get_jump_turf(datum/quest/Q)
 	var/turf/T = Q.get_target_location()
@@ -180,6 +219,12 @@ GLOBAL_LIST_INIT(quest_debug_unissuable_types, list(
 		if("issue")
 			issue_contract(usr, params)
 			return TRUE
+		if("set_party_size")
+			SSquestpool.debug_party_size = clamp(round(text2num("[params["size"]]") || 0), 0, QUEST_FELLOWSHIP_SCALE_MAX)
+			return TRUE
+		if("return_body")
+			return_to_body(usr)
+			return TRUE
 
 	var/datum/quest/Q = locate(params["ref"])
 	if(!istype(Q) || QDELETED(Q))
@@ -207,6 +252,9 @@ GLOBAL_LIST_INIT(quest_debug_unissuable_types, list(
 				to_chat(usr, span_warning("That contract has no timer running."))
 				return TRUE
 			admin_log_fiscal("[result] for contract [label]", "Quest Debug Skip Timer")
+		if("play_outlaw")
+			if(play_outlaw(usr, Q))
+				admin_log_fiscal("admin took an outlaw of contract [label]", "Quest Debug Play Outlaw")
 		if("complete")
 			if(Q.complete)
 				return TRUE

@@ -196,9 +196,9 @@ GLOBAL_LIST_EMPTY(origins) // alist: origin name = origin desc. so we don't have
 
 /datum/virtue/origin/avar
 	name = "Aavnic"
-	origin_name = "Avar"
+	origin_name = "Aavnr"
 	added_languages = list(/datum/language/aavnic)
-	desc = "I originate from the open plains of Avar, a diverse people residing the Aavnic semi-nomadic steppes, sparely settled coasts, or Orcish heartlands. A land of brutality, freedom, and rife with contradictions.<br>"
+	desc = "I originate from the open plains of Aavnr, a diverse people residing the Aavnic semi-nomadic steppes, sparely settled coasts, or Orcish heartlands. A land of brutality, freedom, and rife with contradictions.<br>"
 	origin_desc = "The wind blows freely through the Aavnic steppes, its grass flowing with the breeze and guiding the Saiga that freely roam. \
 	Aavnr is both a free land and a savage land, mighty yet disorganized; barely even holding onto any concept of nobility or governance. \
 	Once populated by various Orcish tribes and bands, the land was destroyed by centuries of conflict. Internal strife, foreign invasion, \

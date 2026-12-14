@@ -93,6 +93,18 @@
 	npc_archetype = /datum/npc_archetype/goblin/bomber/hell
 	race = /datum/species/goblin/hell
 
+/mob/living/carbon/human/species/goblin/npc/bomber/lieutenant
+	threat_point = THREAT_MODERATE + THREAT_CASTER_PREMIUM
+	npc_archetype = /datum/npc_archetype/goblin/bomber/lieutenant
+/mob/living/carbon/human/species/goblin/npc/bomber/lieutenant/sea
+	race = /datum/species/goblin/sea
+/mob/living/carbon/human/species/goblin/npc/bomber/lieutenant/moon
+	npc_archetype = /datum/npc_archetype/goblin/bomber/lieutenant/moon
+	race = /datum/species/goblin/moon
+/mob/living/carbon/human/species/goblin/npc/bomber/lieutenant/hell
+	npc_archetype = /datum/npc_archetype/goblin/bomber/lieutenant/hell
+	race = /datum/species/goblin/hell
+
 /mob/living/carbon/human/species/goblin/hell
 	npc_archetype = /datum/npc_archetype/goblin/warrior/hell
 	name = "hell goblin"
@@ -593,8 +605,7 @@
 	if(N.mind)
 		N.mind.add_antag_datum(new /datum/antagonist/goblin()) //Ensures we are in fact, a goblin (so friend/foe examines + admin antag tracking)
 	to_chat(N, span_danger("You are a disposable antagonist, expect to die rather quickly. Now go cause problems and stir some conflict! Remember to roleplay where possible."))
-	if(!N.cmode)	//Turns on combat mode if its not on, so you're immedately ready to do your thing
-		N.toggle_cmode()
+	N.set_cmode(TRUE)
 	qdel(user)
 
 

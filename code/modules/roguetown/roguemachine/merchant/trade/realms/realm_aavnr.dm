@@ -93,8 +93,8 @@
 		/datum/supply_pack/rogue/aavnr/coppiette,
 		/datum/supply_pack/rogue/aavnr/fogbeast_mare,
 		/datum/supply_pack/rogue/aavnr/fogbeast_stallion,
-		/datum/supply_pack/rogue/alcohol/avarmead,
-		/datum/supply_pack/rogue/alcohol/avarrice,
+		/datum/supply_pack/rogue/alcohol/aavnrmead,
+		/datum/supply_pack/rogue/alcohol/aavnrrice,
 		/datum/supply_pack/rogue/alcohol/saigamilk,
 	)
 	hail_lines = list(
