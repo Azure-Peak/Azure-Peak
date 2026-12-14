@@ -491,8 +491,7 @@
 // Explode your summoned skeletons if you are in combat mode, or absorb them into energy if not.
 /datum/action/cooldown/spell/zizo/bone_cataclysm
 	name = "Bone Cataclysm"
-	desc = "Detonate all of your nearby skeletons in a wave of profane bone shrapnel.<br><br>If used outside Combat Mode, you will disintegrate them and restore your energy."
-	mechanics_desc = "Consumes your living conjured skeletons within 9 tiles. In Combat Mode, each is pinned in place for 5 seconds and then explodes as a Lesser Calcic Outburst. Everyone within 1 tile takes five blunt and five burn hits of 20–50 damage each; everyone within 3 tiles takes five blunt hits of 3–12 and five burn hits of 5–18. Armor reduces each hit. The blast does not spare you or your allies and can damage structures. Outside Combat Mode, each skeleton is removed after 2–3 seconds, restoring 120 Energy and costing you 50 stamina. No skill scaling."
+	desc = "Detonate all of your nearby skeletons, wounding anyone nearby<br><br>If used outside Combat Mode, you will disintegrate them and restore your energy."
 	fluff_desc = "Zizo taught her faithful that the dead must always serve twice: once in unlife, and once more when their bones are shattered in her name."
 	button_icon_state = "cataclysm"
 	click_to_activate = FALSE
