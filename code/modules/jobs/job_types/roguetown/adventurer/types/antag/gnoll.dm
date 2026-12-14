@@ -75,6 +75,7 @@
 	var/overlayer_type
 	var/underlayer_type
 	var/claws_spell_type = /datum/action/cooldown/spell/gnoll/claws
+	var/list/class_spells
 
 /datum/outfit/job/roguetown/gnoll/pre_equip(mob/living/carbon/human/H)
 	if(!H.mind)
@@ -98,6 +99,8 @@
 		abduct.destination_turf = get_turf(H)
 		H.mind.AddSpell(abduct)
 		H.mind.AddSpell(new /datum/action/cooldown/spell/gnoll/track)
+		for(var/spell_type in class_spells)
+			H.mind.AddSpell(new spell_type)
 
 		var/mode = SSgnoll_scaling.get_gnoll_scaling()
 		if(mode == GNOLL_SCALING_DYNAMIC)

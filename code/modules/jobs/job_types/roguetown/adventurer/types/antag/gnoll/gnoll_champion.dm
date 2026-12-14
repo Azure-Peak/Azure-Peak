@@ -34,3 +34,4 @@
 	overlayer_type = /obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/overlayer/champion
 	underlayer_type = /obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/underlayer/champion
 	claws_spell_type = /datum/action/cooldown/spell/gnoll/claws/champion
+	class_spells = list(/datum/action/cooldown/spell/gnoll/trackless)
