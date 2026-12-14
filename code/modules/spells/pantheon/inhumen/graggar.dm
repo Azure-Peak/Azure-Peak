@@ -66,6 +66,13 @@
 		user.apply_status_effect(/datum/status_effect/buff/unholy_rage)
 	return TRUE
 
+/datum/action/cooldown/spell/graggar/rush/gnoll
+	primary_resource_type = SPELL_COST_NONE
+	primary_resource_cost = 0
+	secondary_resource_type = SPELL_COST_NONE
+	secondary_resource_cost = 0
+	required_items = null
+
 /datum/status_effect/buff/unholy_rage
 	id = "unholy_rage"
 	alert_type = /atom/movable/screen/alert/status_effect/buff/unholy_rage
