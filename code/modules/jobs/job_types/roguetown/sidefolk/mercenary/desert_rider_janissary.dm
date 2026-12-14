@@ -36,7 +36,7 @@
 /datum/outfit/job/roguetown/mercenary/desert_rider/pre_equip(mob/living/carbon/human/H)
 	..()
 	if(H.mind)
-		H.mind.AddSpell(new /obj/effect/proc_holder/spell/self/zeybek_momentum/janissary)
+		H.mind.AddSpell(new /datum/action/cooldown/spell/zeybek_momentum/janissary)
 	to_chat(H, span_warning("The Desert Riders are a slightly-infamous band of mercenaries, as old and prestigious as Grenzelhoft's own. They have fought on both sides of nearly every conflict since the fall of the Celestial Empire."))
 	head = /obj/item/clothing/head/roguetown/helmet/sallet/raneshen
 	mask = /obj/item/clothing/mask/rogue/facemask/steel

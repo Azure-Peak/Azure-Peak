@@ -668,3 +668,33 @@ GLOBAL_LIST_EMPTY(quest_crimes)
 		"left bones picked clean in the ditch",
 		"dug up the newly buried",
 	)
+
+/datum/quest_crime/doppel_feast_dodging
+	tier = CRIME_TIER_COMMON
+	phrasings = list(
+		"taking the form of a knight, ordering a kingly feast at an inn, and then running without paeing",
+	)
+
+/datum/quest_crime/doppel_noble_imitation
+	tier = CRIME_TIER_COMMON
+	phrasings = list(
+		"improper imitation of a noble",
+	)
+
+/datum/quest_crime/doppel_false_preaching
+	tier = CRIME_TIER_SACRAL
+	phrasings = list(
+		"imitation of a holy person to preach incorrect doctrine",
+	)
+
+/datum/quest_crime/doppel_xylix_sweets
+	tier = CRIME_TIER_PETTY
+	phrasings = list(
+		"imitation of a childe on Xylix's dae to beg sweets from the destitutes",
+	)
+
+/datum/quest_crime/doppel_moat_fish
+	tier = CRIME_TIER_PETTY
+	phrasings = list(
+		"taking the form of a fishe, and then swimming up the moat of a Keep, enticing Guardsmen to jump in in pursuit",
+	)

@@ -53,6 +53,15 @@
 	target_fled = list(
 		"THEY RAN PAST OUR BRIDGE TOLL!",
 	)
+	gave_up = list(
+		"Run away! Cowards!",
+		"Run and don't come back!",
+		"Don't let the door hit you on the way out!",
+		"Cur! Flee!",
+		"Shameful Display!",
+		"Scurry away, rat!",
+		"Run home to your mother!",
+	)
 	wounded_target = list(
 		"I wonder if you'll start bleeding mammon if I beat you enough!",
 	)

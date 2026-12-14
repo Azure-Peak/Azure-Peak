@@ -6,6 +6,7 @@
 	faction_tag = FACTION_ORCS
 	can_blockade = FALSE
 	category = FACTION_CAT_GOBLINOID
+	cmode_music = 'sound/music/combat_shaman2.ogg'
 	mob_types = list(
 		/mob/living/carbon/human/species/goblin/npc/ambush = 63,
 		/mob/living/carbon/human/species/goblin/npc/archer = 16, // archer+slinger+bomber ~30% of goblins
@@ -19,6 +20,9 @@
 	)
 	boss_mob_types = list(
 		/mob/living/carbon/human/species/goblin/npc/large = 100,
+	)
+	lieutenant_swaps = list(
+		/mob/living/carbon/human/species/goblin/npc/bomber = /mob/living/carbon/human/species/goblin/npc/bomber/lieutenant,
 	)
 	variant_chances = list(
 		/datum/quest_faction_variant/goblin_magi = 10,

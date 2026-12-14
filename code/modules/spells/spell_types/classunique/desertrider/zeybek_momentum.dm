@@ -1,35 +1,71 @@
 // -- momentum stuff below
 
-/obj/effect/proc_holder/spell/self/zeybek_momentum
+#define MOMENTUM_NPC_REACH 2
+#define MOMENTUM_NPC_SCORE 45
+
+/datum/action/cooldown/spell/zeybek_momentum
 	source_aspect = /datum/magic_aspect/pseudo/desertrider
 	name = "Momentum"
 	desc = "Enter a flow-state of deadly swordsmanship. For 45 seconds, each landed strike builds momentum, increasing level every 5 strikes. Getting to a higher level increases duration, and restores energy. Bonuses reset by bait or riposte, and completely lost on exhaustion or stun. The first level of momentum gives +1 SPD, +1 WIL. The second doubles these effects. The third and final state gives Fortitude."
-	overlay_state = "haste"
-	recharge_time = 2 MINUTES
-	ignore_cockblock = TRUE
-	invocations = list("FLOW.") //K N E E L. You have
-	invocation_type = "shout"
+	button_icon = 'icons/mob/actions/mage_augmentation.dmi'
+	button_icon_state = "haste"
 	sound = 'sound/magic/haste.ogg'
+	has_visual_effects = FALSE
+	associated_skill = null
+
+	click_to_activate = FALSE
+	self_cast_possible = TRUE
+
+	primary_resource_type = SPELL_COST_NONE
+	primary_resource_cost = 0
+
+	charge_required = FALSE
+	cooldown_time = 2 MINUTES
+
+	invocation_type = INVOCATION_SHOUT
+	invocations = list("FLOW.") //K N E E L. You have
+
+	check_flags = AB_CHECK_CONSCIOUS
+	spell_flags = SPELL_IGNORE_SPELLBLOCK
+	spell_requirements = SPELL_REQUIRES_NO_ANTIMAGIC | SPELL_CASTABLE_WITHOUT_INVOCATION
+
+	npc_max_range = MOMENTUM_NPC_REACH
 	var/momentum_style = "zeybek"
 
-/obj/effect/proc_holder/spell/self/zeybek_momentum/zeybek
+/datum/action/cooldown/spell/zeybek_momentum/zeybek
 	momentum_style = "zeybek"
 
-/obj/effect/proc_holder/spell/self/zeybek_momentum/janissary
+/datum/action/cooldown/spell/zeybek_momentum/janissary
 	desc = "Steady your stance and grow unbreakable with each landed strike. For 45 seconds, each landed strike builds momentum, increasing level every 5 strikes. Getting to a higher level increases duration, and restores energy. Bonuses reset by bait or riposte, and completely lost on exhaustion or stun. The first level of momentum gives +1 STR, +1 WIL. The second also grants +2 INT, +1 FOR. The third grants Fortitude."
 	invocations = list("BRACE.")
 	momentum_style = "janissary"
 
-/obj/effect/proc_holder/spell/self/zeybek_momentum/almah //unused; almah is prooobably fine
+/datum/action/cooldown/spell/zeybek_momentum/almah //unused; almah is prooobably fine
 	desc = "Thread steel and sorcery together. For 45 seconds, each landed strike builds momentum, increasing level every 5 strikes. Getting to a higher level increases duration, and restores energy. Bonuses reset by bait or riposte, and completely lost on exhaustion or stun. The first level of momentum gives +1 CON, +1 WIL. The second also grants +2 STR, +1 CON. The third grants Fortitude."
 	invocations = list("TAPESTRY.")
 	momentum_style = "almah"
 
-/obj/effect/proc_holder/spell/self/zeybek_momentum/cast(mob/living/user)
+/datum/action/cooldown/spell/zeybek_momentum/cast(atom/cast_on)
+	. = ..()
+	var/mob/living/user = owner
+	if(!isliving(user))
+		return FALSE
 	if(user.has_status_effect(/datum/status_effect/buff/zeybek_momentum))
 		user.remove_status_effect(/datum/status_effect/buff/zeybek_momentum)
 	user.apply_status_effect(/datum/status_effect/buff/zeybek_momentum, momentum_style)
 	return TRUE
+
+/datum/action/cooldown/spell/zeybek_momentum/npc_cast_target(atom/target)
+	return owner
+
+/datum/action/cooldown/spell/zeybek_momentum/npc_use_chance(atom/target)
+	var/mob/living/user = owner
+	if(!istype(user) || user.has_status_effect(/datum/status_effect/buff/zeybek_momentum))
+		return 0
+	return MOMENTUM_NPC_SCORE
+
+#undef MOMENTUM_NPC_REACH
+#undef MOMENTUM_NPC_SCORE
 
 /mob/living/carbon/human/proc/reset_desert_rider_momentum_tier()
 	var/datum/status_effect/buff/zeybek_momentum/momentum_status = has_status_effect(/datum/status_effect/buff/zeybek_momentum)

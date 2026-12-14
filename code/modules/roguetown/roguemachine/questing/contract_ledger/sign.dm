@@ -113,6 +113,9 @@
 	var/datum/quest/completed_quest = scroll.assigned_quest
 	var/holder_name = completed_quest.quest_receiver_name
 	var/mob/beneficiary = (mode == QUEST_TURNIN_OFFICIAL) ? holder : user
+	if(completed_quest.is_reward_barred(beneficiary))
+		say("[beneficiary == user ? "You" : beneficiary.real_name] fled the fight and can't be paid. Another member of the fellowship must turn it in.")
+		return
 	var/datum/fund/benef_account = SStreasury.get_account(beneficiary)
 	if(!benef_account)
 		if(mode == QUEST_TURNIN_OFFICIAL)

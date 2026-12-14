@@ -24,3 +24,4 @@
 		/datum/quest_faction_variant/drow_coven = 10,
 	)
 	boss_name_file = "strings/rt/names/elf/elfdm.txt"
+	boss_female_name_file = "strings/rt/names/elf/elfdf.txt"
