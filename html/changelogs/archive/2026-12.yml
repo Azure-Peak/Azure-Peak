@@ -393,3 +393,12 @@
       awesome
   - qol: corked/uncorked status should be easier to read
   - qol: you can see whats inside cauldrons now if youre like an alchemist or whatever
+2026-12-13:
+  Quinalion:
+  - bugfix: Fluvian Fluff is no longer hidden behind Fluvian Wings.
+  - bugfix: Tying someone up is now interrupted if either of you moves, crawling included.
+  Ryan180602:
+  - code_imp: Adjust density of icon changes to mitigate corruption
+  - bugfix: lickers taking the higher bounties now get their outlaw tags
+  ToasterStrudes:
+  - bugfix: fixed the Azurian Fellowshippe Staffs donator item intents.
