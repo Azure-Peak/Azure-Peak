@@ -2,12 +2,6 @@
 	race = /datum/species/gnoll
 	footstep_type = FOOTSTEP_MOB_HEAVY
 
-/mob/living/carbon/human/species/gnoll/updatehealth()
-	..()
-
-	remove_movespeed_modifier(MOVESPEED_ID_DAMAGE_SLOWDOWN)
-	remove_movespeed_modifier(MOVESPEED_ID_DAMAGE_SLOWDOWN_FLYING)
-
 /mob/living/carbon/human/species/gnoll/male
 	gender = MALE
 
@@ -24,7 +18,6 @@
 		TRAIT_LONGSTRIDER,
 		TRAIT_NO_VOICEPACK_OVERRIDE, //They have voicepack lines.
 		TRAIT_IGNORESLOWDOWN,
-		TRAIT_IGNOREDAMAGESLOWDOWN,
 		TRAIT_NOFALLDAMAGE1,
 		TRAIT_STRENGTH_UNCAPPED,
 		TRAIT_HARDDISMEMBER,

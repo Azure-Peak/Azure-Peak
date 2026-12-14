@@ -228,6 +228,29 @@
 	to_chat(owner, span_notice("My feet will now leave tracks."))
 	return TRUE
 
+/datum/action/cooldown/spell/gnoll/relentless
+	name = "Relentless"
+	desc = "I will not be slowed down by ordinary wounds!"
+	button_icon = 'icons/mob/actions/graggarmiracles.dmi'
+	button_icon_state = "vicious_roar"
+	click_to_activate = FALSE
+	charge_required = FALSE
+	cooldown_time = GNOLL_RELENTLESS_COOLDOWN
+	check_flags = AB_CHECK_CONSCIOUS
+	spell_requirements = SPELL_REQUIRES_HUMAN
+	spell_flags = SPELL_IGNORE_SPELLBLOCK
+	associated_stat = null
+	sound = null
+	has_visual_effects = FALSE
+	hide_charge_effect = TRUE
+
+/datum/action/cooldown/spell/gnoll/relentless/cast(atom/cast_on)
+	. = ..()
+	var/mob/living/living_owner = owner
+	living_owner.apply_status_effect(/datum/status_effect/buff/relentless)
+	to_chat(owner, span_notice("Ordinary wounds will slow me no more!"))
+	return TRUE
+
 /datum/action/cooldown/spell/gnoll/abduct
 	name = "Abduct"
 	desc = "Cast on self to set a destination. Cast on an aggressively grabbed human to teleport them and nearby Gnolls to that destination. Much faster on hunted targets. There is a small blood tax for all gnolls involved, be careful. Pursuers may be able to follow. Can't be cast if damaged severely recently."

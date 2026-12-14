@@ -31,4 +31,4 @@
 /datum/outfit/job/roguetown/gnoll/generic
 	overlayer_type = /obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/overlayer/generic
 	underlayer_type = /obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/underlayer/generic
-	class_spells = list(/datum/action/cooldown/spell/gnoll/trackless)
+	class_spells = list(/datum/action/cooldown/spell/gnoll/trackless, /datum/action/cooldown/spell/gnoll/relentless)

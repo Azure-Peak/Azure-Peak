@@ -2392,6 +2392,28 @@
 	to_chat(owner, span_notice("My footsteps can be tracked again."))
 	. = ..()
 
+/atom/movable/screen/alert/status_effect/buff/relentless
+	name = "Relentless"
+	desc = "I will not be slowed down by ordinary wounds."
+	icon = 'icons/mob/actions/graggarmiracles.dmi'
+	icon_state = "vicious_roar"
+
+/datum/status_effect/buff/relentless
+	id = "relentless"
+	alert_type = /atom/movable/screen/alert/status_effect/buff/relentless
+	duration = GNOLL_RELENTLESS_DURATION
+
+/datum/status_effect/buff/relentless/on_apply()
+	ADD_TRAIT(owner, TRAIT_IGNOREDAMAGESLOWDOWN, TRAIT_STATUS_EFFECT)
+	owner.updatehealth()
+	. = ..()
+
+/datum/status_effect/buff/relentless/on_remove()
+	REMOVE_TRAIT(owner, TRAIT_IGNOREDAMAGESLOWDOWN, TRAIT_STATUS_EFFECT)
+	owner.updatehealth()
+	to_chat(owner, span_notice("Ordinary wounds slow me again."))
+	. = ..()
+
 /atom/movable/screen/alert/status_effect/buff/phase
 	name = "Phase"
 	desc = "I'm slipping between the realms!"
