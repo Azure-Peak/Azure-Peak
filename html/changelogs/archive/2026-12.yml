@@ -402,3 +402,9 @@
   - bugfix: lickers taking the higher bounties now get their outlaw tags
   ToasterStrudes:
   - bugfix: fixed the Azurian Fellowshippe Staffs donator item intents.
+2026-12-14:
+  BobProductive:
+  - rscadd: Items with the INVISIBLE_INHAND flag no longer do the pickup animation.
+  Dunn:
+  - bugfix: Gronnic amulets for Matthios and Graggar properly reflect the heretical
+      text they're meant to have.
