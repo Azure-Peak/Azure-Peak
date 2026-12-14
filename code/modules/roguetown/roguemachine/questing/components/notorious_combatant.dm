@@ -26,11 +26,25 @@
 		/obj/item/reagent_containers,
 		/obj/item/natural/whetstone,
 		/obj/item/repair_kit,
+		/obj/item/needle,
 	))
 	var/mob/living/outlaw = parent
+	if(ishuman(outlaw))
+		stow_needle(outlaw)
 	for(var/obj/item/supply in outlaw.GetAllContents(/obj/item))
 		if(is_type_in_typecache(supply, supply_types))
 			supply.AddComponent(/datum/component/notorious_supply, outlaw)
+
+/datum/component/notorious_combatant/proc/stow_needle(mob/living/carbon/human/outlaw)
+	if(length(outlaw.GetAllContents(/obj/item/needle)))
+		return
+	var/obj/item/needle/needle = new(outlaw.drop_location())
+	for(var/slot in list(SLOT_BACK_L, SLOT_BACK_R, SLOT_BELT, SLOT_CLOAK))
+		var/obj/item/container = outlaw.get_item_by_slot(slot)
+		if(container && SEND_SIGNAL(container, COMSIG_TRY_STORAGE_INSERT, needle, null, TRUE, TRUE))
+			return
+	if(!outlaw.equip_to_slot_if_possible(needle, SLOT_MOUTH, disable_warning = TRUE, bypass_equip_delay_self = TRUE))
+		qdel(needle)
 
 /datum/component/notorious_combatant/Destroy()
 	stand_down()
@@ -90,7 +104,7 @@
 			allies += other.combatant_name
 	if(length(allies))
 		to_chat(outlaw, span_boldnotice("[english_list(allies)] fight[length(allies) == 1 ? "s" : ""] beside you."))
-	to_chat(outlaw, span_notice("Nearly all Notorious Contract target starts with a whetstone, a single alchemical vial and a waterskin. Somewhere on them. Make use of them."))
+	to_chat(outlaw, span_notice("Nearly all Notorious Contract target starts with a whetstone, a needle, a single alchemical vial and a waterskin. Somewhere on them. Make use of them."))
 	if(length(quest.rolled_crimes))
 		var/list/accusations = list()
 		for(var/crime in quest.rolled_crimes)

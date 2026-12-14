@@ -19,6 +19,7 @@ GLOBAL_LIST_INIT(gm_category_rules, list(
 	/mob/living/carbon/human/species/human/northern/outlaw_ranger = FACTION_BANDITS,
 	/mob/living/carbon/human/species/human/northern/outlaw_duelist = FACTION_BANDITS,
 	/mob/living/carbon/human/species/human/northern/outlaw_thespian = FACTION_BANDITS,
+	/mob/living/carbon/human/species/human/northern/outlaw_paladin = FACTION_BANDITS,
 	/mob/living/carbon/human/species/human/northern/thief = FACTION_THIEVES,
 	/mob/living/carbon/human/species/human/northern/bum = FACTION_BUMS,
 	/mob/living/carbon/human/species/human/northern/border_reiver = FACTION_REIVER,

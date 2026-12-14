@@ -152,6 +152,82 @@
 		/datum/npc_loadout/kit/outlaw_satchel,
 	)
 
+/datum/npc_archetype/outlaw/paladin
+	abstract_type = /datum/npc_archetype/outlaw/paladin
+	job = "Fallen Paladin"
+	body = /datum/npc_body/northern_commoner/outlaw/paladin
+	statpack = /datum/npc_statpack/line/t4
+	armor_training = ARMOR_CLASS_MEDIUM
+	melee = SKILL_LEVEL_JOURNEYMAN
+	athletics = SKILL_LEVEL_JOURNEYMAN
+	survival = SKILL_LEVEL_JOURNEYMAN
+	ai_controller = /datum/ai_controller/human_npc/caster/melee
+	skills = list(
+		/datum/skill/combat/swords = SKILL_LEVEL_EXPERT,
+		/datum/skill/combat/shields = SKILL_LEVEL_EXPERT,
+		/datum/skill/magic/holy = SKILL_LEVEL_EXPERT,
+	)
+
+/datum/npc_archetype/outlaw/paladin/mixed
+	name = "Fallen Paladin"
+	variants = list(
+		/datum/npc_archetype/outlaw/paladin/ravox = 1,
+		/datum/npc_archetype/outlaw/paladin/astrata = 1,
+		/datum/npc_archetype/outlaw/paladin/malum = 1,
+		/datum/npc_archetype/outlaw/paladin/zizo = 1,
+		/datum/npc_archetype/outlaw/paladin/graggar = 1,
+	)
+
+/datum/npc_archetype/outlaw/paladin/ravox
+	name = "Fallen Paladin (Ravox)"
+	patron = /datum/patron/divine/ravox
+	loadouts = list(
+		/datum/npc_loadout/armor/paladin,
+		/datum/npc_loadout/weapon/paladin,
+		/datum/npc_loadout/kit/paladin/ravox,
+		/datum/npc_loadout/kit/outlaw_satchel,
+	)
+
+/datum/npc_archetype/outlaw/paladin/astrata
+	name = "Fallen Paladin (Astrata)"
+	patron = /datum/patron/divine/astrata
+	loadouts = list(
+		/datum/npc_loadout/armor/paladin,
+		/datum/npc_loadout/weapon/paladin,
+		/datum/npc_loadout/kit/paladin/astrata,
+		/datum/npc_loadout/kit/outlaw_satchel,
+	)
+
+/datum/npc_archetype/outlaw/paladin/malum
+	name = "Fallen Paladin (Malum)"
+	patron = /datum/patron/divine/malum
+	loadouts = list(
+		/datum/npc_loadout/armor/paladin,
+		/datum/npc_loadout/weapon/paladin,
+		/datum/npc_loadout/kit/paladin/malum,
+		/datum/npc_loadout/kit/outlaw_satchel,
+	)
+
+/datum/npc_archetype/outlaw/paladin/zizo
+	name = "Fallen Paladin (Zizo)"
+	patron = /datum/patron/inhumen/zizo
+	loadouts = list(
+		/datum/npc_loadout/armor/paladin,
+		/datum/npc_loadout/weapon/paladin,
+		/datum/npc_loadout/kit/paladin/inhumen,
+		/datum/npc_loadout/kit/outlaw_satchel,
+	)
+
+/datum/npc_archetype/outlaw/paladin/graggar
+	name = "Fallen Paladin (Graggar)"
+	patron = /datum/patron/inhumen/graggar
+	loadouts = list(
+		/datum/npc_loadout/armor/paladin,
+		/datum/npc_loadout/weapon/paladin,
+		/datum/npc_loadout/kit/paladin/inhumen,
+		/datum/npc_loadout/kit/outlaw_satchel,
+	)
+
 /datum/npc_body/northern_commoner/outlaw
 	abstract_type = /datum/npc_body/northern_commoner/outlaw
 	voicepack_chance = 100
@@ -175,6 +251,10 @@
 /datum/npc_body/northern_commoner/outlaw/thespian
 	voice = /datum/npc_voice/bandit
 	voicepacks = list(list(/datum/voicepack/male/warrior, /datum/voicepack/female/warrior))
+
+/datum/npc_body/northern_commoner/outlaw/paladin
+	voice = /datum/npc_voice/bandit
+	voicepacks = list(list(/datum/voicepack/male/knight, /datum/voicepack/female/warrior))
 
 /datum/npc_loadout/armor/light/outlaw
 	abstract_type = /datum/npc_loadout/armor/light/outlaw
@@ -332,3 +412,55 @@
 		list(/obj/item/rogueweapon/sword/long/greatkhopesh, /obj/item/rogueweapon/shield/bronze/great),
 		list(/obj/item/rogueweapon/stoneaxe/woodcut/bronze, /obj/item/rogueweapon/shield/bronze),
 	)
+
+/datum/npc_loadout/armor/paladin
+	head = list(
+		/obj/item/clothing/head/roguetown/helmet/bascinet/pigface/iron = 1,
+		/obj/item/clothing/head/roguetown/helmet/heavy/guard/iron = 1,
+		/obj/item/clothing/head/roguetown/helmet/heavy/bucket/iron = 1,
+		/obj/item/clothing/head/roguetown/helmet/heavy/knight/iron = 1,
+		/obj/item/clothing/head/roguetown/helmet/heavy/knight/armet/iron = 1,
+		/obj/item/clothing/head/roguetown/helmet/sallet/visored/iron = 1,
+	)
+	neck = /obj/item/clothing/neck/roguetown/chaincoif/iron
+	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/light
+	armor = list(
+		/obj/item/clothing/suit/roguetown/armor/chainmail/hauberk/iron = 50,
+		/obj/item/clothing/suit/roguetown/armor/plate/cuirass/iron = 50,
+	)
+	wrists = /obj/item/clothing/wrists/roguetown/bracers/iron
+	pants = /obj/item/clothing/under/roguetown/chainlegs/iron
+	shoes = /obj/item/clothing/shoes/roguetown/boots/leather/reinforced
+	gloves = /obj/item/clothing/gloves/roguetown/chain/iron
+	belt = /obj/item/storage/belt/rogue/leather
+
+/datum/npc_loadout/weapon/paladin
+	beltr = /obj/item/flashlight/flare/torch/lantern/prelit
+	backr = /obj/item/rogueweapon/shield/heater
+	weapons = list(
+		list(/obj/item/rogueweapon/sword/long/iron, /obj/item/rogueweapon/shield/iron),
+		list(/obj/item/rogueweapon/sword/short/messer/iron, /obj/item/rogueweapon/shield/iron),
+		list(/obj/item/rogueweapon/sword/sabre/iron, /obj/item/rogueweapon/shield/iron),
+		list(/obj/item/rogueweapon/sword/short/iron, /obj/item/rogueweapon/shield/iron),
+	)
+
+/datum/npc_loadout/weapon/paladin/apply_weapons(datum/outfit/npc/outfit)
+	..()
+	outfit.beltl = outfit.r_hand
+
+/datum/npc_loadout/kit/paladin
+	abstract_type = /datum/npc_loadout/kit/paladin
+	miracle_tier = CLERIC_T2
+	id = NPC_PATRON_AMULET
+
+/datum/npc_loadout/kit/paladin/ravox
+	cloak = /obj/item/clothing/cloak/templar/ravoxcleric
+
+/datum/npc_loadout/kit/paladin/astrata
+	cloak = /obj/item/clothing/cloak/templar/astratancleric
+
+/datum/npc_loadout/kit/paladin/malum
+	cloak = /obj/item/clothing/cloak/tabard/devotee/malum
+
+/datum/npc_loadout/kit/paladin/inhumen
+	cloak = /obj/item/clothing/cloak/tabard/blkknight
