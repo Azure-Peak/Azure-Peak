@@ -37,6 +37,7 @@
 /datum/outfit/job/roguetown/gnoll/shaman
 	overlayer_type = /obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/overlayer/shaman
 	underlayer_type = /obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/underlayer/shaman
+	class_spells = list(/obj/effect/proc_holder/spell/invoked/resurrect/graggar/gnoll)
 
 /datum/outfit/job/roguetown/gnoll/shaman/pre_equip(mob/living/carbon/human/H)
 	..()
@@ -46,4 +47,3 @@
 	var/datum/devotion/C = new /datum/devotion(H, H.patron)
 	C.grant_miracles(H, cleric_tier = CLERIC_T4, passive_gain = CLERIC_REGEN_MINOR, start_maxed = TRUE)
 	H.mind.AddSpell(new /datum/action/cooldown/spell/convert_heretic)
-	H.mind.RemoveSpell(/datum/action/cooldown/spell/miracle/heal)
