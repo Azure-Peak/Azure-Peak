@@ -44,7 +44,7 @@
 
 /datum/action/cooldown/spell/mass_displace/fetch
 	name = "Mass Fetch"
-	desc = "Applies force around a 3x3 area, fetching them 3 tiles toward your direction when it was cast, and applying a brief slowdown for 3 seconds on anyone struck."
+	desc = "Applies force around a 3x3 area, fetching them 3 tiles toward your direction when it was cast, and applying a brief slowdown for 3 seconds on anyone struck. In Single mode, it affects one tile, with a faster charge and a shorter warning and cooldown."
 	button_icon_state = "mass_fetch"
 	sound = 'sound/magic/magnet.ogg'
 	chant_root = "Recolligere"
@@ -52,19 +52,10 @@
 
 /datum/action/cooldown/spell/mass_displace/repel
 	name = "Mass Repel"
-	desc = "Applies force around a 3x3 area, repelling them 3 tiles away from your direction when it was cast, and applying a brief slowdown for 3 seconds on anyone struck."
+	desc = "Applies force around a 3x3 area, repelling them 3 tiles away from your direction when it was cast, and applying a brief slowdown for 3 seconds on anyone struck. In Single mode, it affects one tile, with a faster charge and a shorter warning and cooldown."
 	button_icon_state = "mass_repel"
 	sound = 'sound/magic/unmagnet.ogg'
 	chant_root = "Exmoveo"
-
-/datum/action/cooldown/spell/mass_displace/get_spell_statistics(mob/living/user)
-	var/list/stats = ..()
-	stats += span_info("Telegraph: [DisplayTimeText(telegraph_delay)]")
-	stats += span_info("Displacement: [displace_dist] tiles")
-	stats += span_info("Slowdown: [DisplayTimeText(slow_time)]")
-	stats += span_info("Adaptation: a displaced target cannot be displaced or slowed by Mass Fetch or Mass Repel again for [DisplayTimeText(KINETIC_ADAPTATION_COOLDOWN)]. Damage still applies.")
-	stats += kinetic_mode_summary(modes, chant_root)
-	return stats
 
 /datum/action/cooldown/spell/mass_displace/apply_mode()
 	. = ..()

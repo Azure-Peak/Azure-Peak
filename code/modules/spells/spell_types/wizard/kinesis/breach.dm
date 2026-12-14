@@ -2,7 +2,7 @@
 	button_icon = 'icons/mob/actions/mage_kinesis.dmi'
 	name = "Breach"
 	expose_caster_on_deflect = FALSE
-	desc = "Compress force onto a 3x3 area. It is telegraphed and can be walked out of. It will render struck target VULNERABLE.\n\n\
+	desc = "Compress force onto a 3x3 area. It is telegraphed and can be walked out of. It will render struck target VULNERABLE. In Single mode, it hits one tile, with a shorter warning and cooldown and a lower cost.\n\n\
 	Deals PIERCING damage and can bleed."
 	button_icon_state = "crush"
 	sound = 'sound/magic/repulse.ogg'
@@ -37,7 +37,6 @@
 
 	var/telegraph_delay = TELEGRAPH_DODGEABLE
 	var/mass_damage = SPELL_DMG(80)
-	var/edge_damage = SPELL_DMG(50)
 	var/single_damage = SPELL_DMG(80)
 	var/vulnerable_time = 2 SECONDS
 	var/chant_root = "Conterere"
@@ -54,14 +53,6 @@
 	invocations = kinetic_mode_chant(chant_root, mode)
 	telegraph_delay = mode["telegraph"] || initial(telegraph_delay)
 	displayed_damage = impact_radius ? mass_damage : single_damage
-
-/datum/action/cooldown/spell/breach/get_spell_statistics(mob/living/user)
-	var/list/stats = ..()
-	stats += span_info("Telegraph: [DisplayTimeText(telegraph_delay)]")
-	stats += span_info("Damage: Mass [mass_damage] at the centre and [edge_damage] on the edge, Single [single_damage]")
-	stats += span_info("Vulnerable: [DisplayTimeText(vulnerable_time)]")
-	stats += kinetic_mode_summary(modes, chant_root)
-	return stats
 
 /datum/action/cooldown/spell/breach/get_impact_turfs(atom/center)
 	return kinetic_area_turfs(get_turf(center), impact_radius)
@@ -89,13 +80,13 @@
 	for(var/turf/affected as anything in strike_turfs)
 		new /obj/effect/temp_visual/telegraph/kinesis/breach(affected, telegraph_delay)
 	playsound(T, 'sound/magic/gravity.ogg', 40, TRUE, soundping = FALSE)
-	var/centre_damage = impact_radius ? mass_damage : single_damage
-	addtimer(CALLBACK(src, PROC_REF(breach_strike), T, strike_turfs, centre_damage, H), telegraph_delay)
+	var/strike_damage = impact_radius ? mass_damage : single_damage
+	addtimer(CALLBACK(src, PROC_REF(breach_strike), T, strike_turfs, strike_damage, H), telegraph_delay)
 	return TRUE
 
-/datum/action/cooldown/spell/breach/proc/breach_strike(turf/T, list/strike_turfs, centre_damage, mob/living/carbon/human/caster)
+/datum/action/cooldown/spell/breach/proc/breach_strike(turf/T, list/strike_turfs, strike_damage, mob/living/carbon/human/caster)
 	if(QDELETED(caster))
 		return
 	kinetic_impact_sound(T)
 	for(var/turf/affected as anything in strike_turfs)
-		kinetic_breach(src, affected, caster, (affected == T) ? centre_damage : edge_damage, null, vulnerable_time, caster.zone_selected, 0)
+		kinetic_breach(src, affected, caster, strike_damage, null, vulnerable_time, caster.zone_selected, 0)

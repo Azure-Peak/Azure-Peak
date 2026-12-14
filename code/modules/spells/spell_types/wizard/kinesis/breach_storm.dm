@@ -44,13 +44,6 @@
 	var/breach_damage = SPELL_DMG(80)
 	var/vulnerable_time = 0
 
-/datum/action/cooldown/spell/breach_storm/get_spell_statistics(mob/living/user)
-	var/list/stats = ..()
-	stats += span_info("Area: [impact_radius * 2 + 1]x[impact_radius * 2 + 1]")
-	stats += span_info("Telegraph: [DisplayTimeText(telegraph_delay)], then [DisplayTimeText(strike_delay)] per strike")
-	stats += span_info("Strikes: [strike_count] Breaches, each [strike_radius * 2 + 1]x[strike_radius * 2 + 1] at a random point in the area")
-	return stats
-
 /datum/action/cooldown/spell/breach_storm/get_impact_turfs(atom/center)
 	return kinetic_area_turfs(get_turf(center), impact_radius)
 

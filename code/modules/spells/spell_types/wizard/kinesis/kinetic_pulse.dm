@@ -2,7 +2,7 @@
 	button_icon = 'icons/mob/actions/mage_kinesis.dmi'
 	name = "Kinetic Pulse"
 	expose_caster_on_deflect = FALSE
-	desc = "Can only be cast on someone in your fellowship. After a short delay, deals damage in a 3x3 area around them and repels anyone struck by one tile."
+	desc = "Can only be cast on someone in your fellowship. After a short delay, deals damage in a 3x3 area around them and repels anyone struck by one tile. Shares its cooldown with Self-Pulse."
 	button_icon_state = "gravity_anchor"
 	sound = 'sound/magic/repulse.ogg'
 	spell_color = GLOW_COLOR_KINESIS
@@ -40,7 +40,7 @@
 
 /datum/action/cooldown/spell/kinetic_pulse/self_pulse
 	name = "Self-Pulse"
-	desc = "A Kinetic Pulse, directed entirely at yourself"
+	desc = "A Kinetic Pulse, directed entirely at yourself. Shares its cooldown with Kinetic Pulse."
 	button_icon_state = "gravity"
 	click_to_activate = FALSE
 	self_cast_possible = TRUE
@@ -48,15 +48,9 @@
 
 /datum/action/cooldown/spell/kinetic_pulse/get_spell_statistics(mob/living/user)
 	var/list/stats = ..()
-	stats += span_info("Telegraph: [DisplayTimeText(telegraph_delay)]")
-	stats += span_info("Knockback: [push_dist] tile")
-	stats += span_info("Shares its cooldown with [shared_cooldown_partner_name()].")
 	if(supports_fellowship_snap)
 		stats += span_info("Fellowship Mode (toggle with Shift+G): An off-target cast snaps to your nearest fellowship member in range.")
 	return stats
-
-/datum/action/cooldown/spell/kinetic_pulse/proc/shared_cooldown_partner_name()
-	return click_to_activate ? "Self-Pulse" : "Kinetic Pulse"
 
 /datum/action/cooldown/spell/kinetic_pulse/retrigger()
 	if(QDELETED(src) || QDELETED(owner) || owner.click_intercept == src)
