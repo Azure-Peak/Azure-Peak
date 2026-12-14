@@ -545,6 +545,13 @@
 		roster += "[capitalize(quarry_noun)]s: [others.Join(", ")]"
 	if(length(lieutenants))
 		roster += "Lieutenants: [lieutenants.Join(", ")]"
+	var/list/party = get_hunting_party()
+	if(length(party) > 1)
+		var/list/hunters = list()
+		for(var/mob/living/hunter as anything in party)
+			var/class = hunter_class(hunter)
+			hunters += class ? "[hunter.real_name] ([class])" : hunter.real_name
+		roster += "Hunters: [hunters.Join(", ")]"
 	if(length(roster))
 		. += "<br><span style='font-size:0.65em'>[roster.Join("<br>")]</span>"
 
@@ -560,10 +567,16 @@
 		return "bounty hunters"
 	var/mob/living/party_leader = bearer.current_fellowship?.get_leader()
 	var/mob/living/named = party_leader || bearer
-	var/title = named.get_role_title() || named.job
-	. = title ? "[named.real_name] the [title]" : named.real_name
+	var/class = hunter_class(named)
+	. = class ? "[named.real_name] ([class])" : named.real_name
 	if(party_leader)
 		. = "a fellowship led by [.]"
+
+/datum/quest/kill/notorious_bounty/proc/hunter_class(mob/living/hunter)
+	var/title = hunter.get_role_title() || hunter.job
+	if(!hunter.advjob || hunter.advjob == title)
+		return title
+	return title ? "[title], [hunter.advjob]" : hunter.advjob
 
 /datum/quest/kill/notorious_bounty/proc/offer_boss_control()
 	if(takeover_polled || complete || failed)
