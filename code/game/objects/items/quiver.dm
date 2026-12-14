@@ -747,6 +747,16 @@
 	else
 		icon_state = "javelinbag0"
 
+/obj/item/quiver/javelin/ai_get_custom_inventory()
+	return arrows
+
+/obj/item/quiver/javelin/ai_withdraw_item(obj/item/it, mob/living/user)
+	if(it in arrows)
+		arrows -= it
+		update_icon()
+		return TRUE
+	return FALSE
+
 /obj/item/quiver/javelin/iron/Initialize(mapload)
 	..()
 	for(var/i in 1 to 4)

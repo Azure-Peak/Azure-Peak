@@ -35,6 +35,10 @@ GLOBAL_LIST_INIT(npc_patron_amulets, list(
 	/datum/patron/inhumen/zizo = /obj/item/clothing/neck/roguetown/psicross/inhumen/iron,
 	/datum/patron/inhumen/matthios = /obj/item/clothing/neck/roguetown/psicross/inhumen/matthios,
 	/datum/patron/inhumen/baotha = /obj/item/clothing/neck/roguetown/psicross/inhumen/baotha,
+	/datum/patron/old_god = /obj/item/clothing/neck/roguetown/psicross,
+	/datum/patron/divine/ravox = /obj/item/clothing/neck/roguetown/psicross/ravox,
+	/datum/patron/divine/astrata = /obj/item/clothing/neck/roguetown/psicross/astrata,
+	/datum/patron/divine/malum = /obj/item/clothing/neck/roguetown/psicross/malum,
 ))
 
 GLOBAL_LIST_INIT(npc_parts, build_npc_parts())

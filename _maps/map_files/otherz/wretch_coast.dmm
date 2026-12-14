@@ -8767,7 +8767,7 @@
 /turf/open/floor/rogue/blocks,
 /area/rogue/indoors/vampire_manor)
 "Kj" = (
-/obj/structure/fermentation_keg/avarrice,
+/obj/structure/fermentation_keg/aavnrrice,
 /turf/open/floor/rogue/ruinedwood/spiral,
 /area/rogue/indoors/vampire_manor)
 "Km" = (

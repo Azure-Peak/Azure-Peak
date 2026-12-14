@@ -55902,7 +55902,7 @@
 	pixel_x = -6;
 	pixel_y = 0
 	},
-/obj/item/reagent_containers/glass/bottle/rogue/beer/avarmead{
+/obj/item/reagent_containers/glass/bottle/rogue/beer/aavnrmead{
 	pixel_x = -7;
 	pixel_y = 45
 	},
@@ -57498,7 +57498,7 @@
 	pixel_y = 0
 	},
 /obj/structure/rack/rogue/shelf,
-/obj/item/reagent_containers/glass/bottle/rogue/beer/avarrice{
+/obj/item/reagent_containers/glass/bottle/rogue/beer/aavnrrice{
 	pixel_x = -6;
 	pixel_y = 46
 	},
@@ -141576,7 +141576,7 @@
 	},
 /obj/structure/rack/rogue/shelf/big,
 /obj/structure/rack/rogue/shelf,
-/obj/item/reagent_containers/glass/bottle/rogue/beer/avarmead{
+/obj/item/reagent_containers/glass/bottle/rogue/beer/aavnrmead{
 	pixel_x = 5;
 	pixel_y = 24
 	},
@@ -143432,7 +143432,7 @@
 	pixel_x = -12;
 	pixel_y = 8
 	},
-/obj/item/reagent_containers/glass/bottle/rogue/beer/avarrice{
+/obj/item/reagent_containers/glass/bottle/rogue/beer/aavnrrice{
 	pixel_x = 9;
 	pixel_y = 21
 	},

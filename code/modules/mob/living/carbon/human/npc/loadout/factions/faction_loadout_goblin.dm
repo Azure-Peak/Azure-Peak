@@ -75,6 +75,18 @@
 /datum/npc_archetype/goblin/bomber/hell
 	stat_modifiers = list("perception" = -2, "intelligence" = -3, "constitution" = 2)
 
+/datum/npc_archetype/goblin/bomber/lieutenant
+	name = "Goblin Pyromancer Lieutenant"
+	loadouts = list(/datum/npc_loadout/kit/goblin_bombs/lieutenant)
+	ai_controller = /datum/ai_controller/human_npc/bomber/caster
+
+/datum/npc_archetype/goblin/bomber/lieutenant/moon
+	stat_modifiers = list("perception" = -2, "intelligence" = 1)
+	tactics = NPC_TACTICS_BASIC
+
+/datum/npc_archetype/goblin/bomber/lieutenant/hell
+	stat_modifiers = list("perception" = -2, "intelligence" = -3, "constitution" = 2)
+
 /datum/npc_archetype/goblin/brickomancer
 	name = "Goblin Brickomancer"
 	job = "Goblin Brickomancer"
@@ -125,6 +137,52 @@
 	tactics = NPC_TACTICS_BASIC
 	melee = SKILL_LEVEL_JOURNEYMAN
 	athletics = SKILL_LEVEL_APPRENTICE
+
+/datum/npc_archetype/goblin/chief
+	name = "Goblin Chief"
+	job = "Goblin Chief"
+	threat_point = THREAT_ELITE
+	statpack = /datum/npc_statpack/goblin/chief
+	stat_modifiers = null
+	tactics = NPC_TACTICS_TRAINED
+	armor_training = ARMOR_CLASS_HEAVY
+	brawl = SKILL_LEVEL_EXPERT
+	traits = list(
+		TRAIT_BIGGUY,
+		TRAIT_NOMOOD,
+		TRAIT_NOHUNGER,
+		TRAIT_LEECHIMMUNE,
+		TRAIT_BREADY,
+		TRAIT_NOPAIN,
+		TRAIT_NOPAINSTUN,
+		TRAIT_RAGE,
+	)
+	skills = list(
+		/datum/skill/combat/maces = SKILL_LEVEL_EXPERT,
+		/datum/skill/combat/axes = SKILL_LEVEL_EXPERT,
+		/datum/skill/combat/whipsflails = SKILL_LEVEL_EXPERT,
+		/datum/skill/combat/shields = SKILL_LEVEL_JOURNEYMAN,
+	)
+	loadouts = list(
+		/datum/npc_loadout/kit/goblin_chief,
+		list(
+			/datum/npc_loadout/weapon/goblin_chief/mace,
+			/datum/npc_loadout/weapon/goblin_chief/greataxe,
+			/datum/npc_loadout/weapon/goblin_chief/flail,
+		),
+	)
+
+/datum/npc_statpack/goblin
+	abstract_type = /datum/npc_statpack/goblin
+
+/datum/npc_statpack/goblin/chief
+	strength = 16
+	speed = 10
+	constitution = 16
+	willpower = 12
+	perception = 6
+	intelligence = 8
+	luck = 10
 
 //** GEAR **//
 
@@ -215,6 +273,11 @@
 	armor = /obj/item/clothing/suit/roguetown/armor/leather/hide/goblin
 	r_hand = /obj/item/rogueweapon/huntingknife/stoneknife
 	neck = /obj/item/storage/belt/rogue/pouch/bombs
+	belt = /obj/item/storage/belt/rogue/leather/rope
+	beltl = /obj/item/storage/belt/rogue/pouch/bombs
+
+/datum/npc_loadout/kit/goblin_bombs/lieutenant
+	spells = list(/datum/action/cooldown/spell/projectile/spitfire)
 
 /datum/npc_loadout/kit/goblin_brick
 	armor = /obj/item/clothing/suit/roguetown/armor/leather/hide/goblin
@@ -228,6 +291,34 @@
 /datum/npc_loadout/kit/goblin_aetherknife
 	armor = /obj/item/clothing/suit/roguetown/armor/leather/hide/goblin
 	spells = list(/datum/action/cooldown/spell/aetherknife)
+
+/datum/npc_loadout/kit/goblin_chief
+	armor = /obj/item/clothing/suit/roguetown/armor/plate/cuirass/iron/goblin/chief
+	head = /obj/item/clothing/head/roguetown/helmet/goblin
+	belt = /obj/item/storage/belt/rogue/leather
+	beltl = /obj/item/flashlight/flare/torch/lantern/prelit
+	beltr = /obj/item/rogueweapon/stoneaxe/handaxe
+	backr = /obj/item/storage/backpack/rogue/satchel
+	backpack_contents = list(
+		/obj/item/reagent_containers/glass/bottle/waterskin/water,
+		/obj/item/reagent_containers/glass/bottle/alchemical/healthpot,
+		/obj/item/natural/whetstone,
+	)
+
+/datum/npc_loadout/weapon/goblin_chief
+	abstract_type = /datum/npc_loadout/weapon/goblin_chief
+
+/datum/npc_loadout/weapon/goblin_chief/mace
+	r_hand = /obj/item/rogueweapon/mace/steel
+	l_hand = /obj/item/rogueweapon/shield/heater
+
+/datum/npc_loadout/weapon/goblin_chief/greataxe
+	r_hand = /obj/item/rogueweapon/greataxe
+	backl = /obj/item/rogueweapon/scabbard/gwstrap
+
+/datum/npc_loadout/weapon/goblin_chief/flail
+	r_hand = /obj/item/rogueweapon/flail
+	l_hand = /obj/item/rogueweapon/shield/heater
 
 //** HOBGOBLIN **//
 

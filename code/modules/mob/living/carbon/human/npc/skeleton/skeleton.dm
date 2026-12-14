@@ -404,7 +404,7 @@
 ///*!*!*!*/// begin our loadouts ///*!*!*!*///
 
 /mob/living/carbon/human/species/skeleton/unstrippable_npc/zizo
-	threat_point = THREAT_DANGEROUS_PLUS //above hard
+	threat_point = THREAT_ELITE
 	npc_archetype = /datum/npc_archetype/skeleton/zizo
 
 /mob/living/carbon/human/species/skeleton/unstrippable_npc/zizo/after_creation()
@@ -412,7 +412,7 @@
 	AddComponent(/datum/component/npc_barks, /datum/npc_voice/skeleton/smart)
 
 /mob/living/carbon/human/species/skeleton/unstrippable_npc/zizo_heavy
-	threat_point = THREAT_ELITE //above the prior b.c fullplate
+	threat_point = THREAT_ELITE_PLUS //above the prior b.c fullplate
 	npc_archetype = /datum/npc_archetype/skeleton/zizo_heavy
 
 /mob/living/carbon/human/species/skeleton/unstrippable_npc/zizo_heavy/after_creation()

@@ -158,6 +158,9 @@ export type ContractsSnapshot = {
   lapsed_rumor: number;
   lapsed_defense: number;
   players_total: number;
+  participants_total: number;
+  joined_total: number;
+  connected_total: number;
   types: ContractStatRow[];
   regions: ContractStatRow[];
   groups: ContractStatRow[];
@@ -169,6 +172,7 @@ export type ContractStatRow = {
   taken: number;
   lapsed: number;
   players: number;
+  participants: number;
   completed: number;
   failed: number;
   abandoned: number;

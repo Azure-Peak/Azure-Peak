@@ -40,7 +40,7 @@
 	..()
 	if(H.mind)
 		to_chat(H, span_warning("You are a Slayer - an elite hunter of monsters, hailing from the windy peaks of the dwarven Mountainhomes. Your devotion is matched only by your unbridled fury. You forgo defense, entrusting your life to the Ten and make a living by selling your trophies."))
-		H.mind.AddSpell(new /obj/effect/proc_holder/spell/self/axedance)
+		H.mind.AddSpell(new /datum/action/cooldown/spell/axedance)
 		armor = /obj/item/clothing/suit/roguetown/armor/manual/pushups/slayer //light iron maille
 		pants = /obj/item/clothing/under/roguetown/heavy_leather_pants
 		backr = /obj/item/storage/backpack/rogue/satchel
@@ -154,20 +154,56 @@
 				return list("shrink" = 0.4,"sx" = -1,"sy" = 2,"nx" = 0,"ny" = 2,"wx" = 2,"wy" = 1,"ex" = 0,"ey" = 1,"nturn" = 0,"sturn" = 0,"wturn" = 70,"eturn" = 15,"nflip" = 1,"sflip" = 1,"wflip" = 1,"eflip" = 1,"northabove" = 1,"southabove" = 0,"eastabove" = 0,"westabove" = 0)
 	return ..()
 
-/obj/effect/proc_holder/spell/self/axedance
+#define AXEDANCE_NPC_REACH 2
+#define AXEDANCE_NPC_SCORE 45
+
+/datum/action/cooldown/spell/axedance
+	source_aspect = /datum/magic_aspect/pseudo/slayer
 	name = "Dance of the Axes" // rage button. gives maniac traits, some stats and removes the user's ability to dodge and parry. dunks stamina on expiration
 	desc = "You channel your divine rage and turn into an unstoppable juggernaut of steel. You will not defend yourself from attacks while it lasts."
-	overlay_state = "axedance"
-	antimagic_allowed = TRUE
-	recharge_time = 3 MINUTES
-	ignore_cockblock = TRUE
-	invocations = list("WITNESS ME!!!")
-	invocation_type = "shout"
+	button_icon_state = "axedance"
 	sound = 'sound/magic/axedance.ogg'
+	has_visual_effects = FALSE
+	associated_skill = null
 
-/obj/effect/proc_holder/spell/self/axedance/cast(mob/living/user)
+	click_to_activate = FALSE
+	self_cast_possible = TRUE
+
+	primary_resource_type = SPELL_COST_NONE
+	primary_resource_cost = 0
+
+	charge_required = FALSE
+	cooldown_time = 3 MINUTES
+
+	invocation_type = INVOCATION_SHOUT
+	invocations = list("WITNESS ME!!!")
+
+	check_flags = AB_CHECK_CONSCIOUS
+	spell_flags = SPELL_IGNORE_SPELLBLOCK
+	spell_requirements = SPELL_CASTABLE_WITHOUT_INVOCATION
+
+	npc_max_range = AXEDANCE_NPC_REACH
+	npc_escape = TRUE
+
+/datum/action/cooldown/spell/axedance/cast(atom/cast_on)
+	. = ..()
+	var/mob/living/user = owner
+	if(!isliving(user))
+		return FALSE
 	user.apply_status_effect(/datum/status_effect/buff/axedance)
 	return TRUE
+
+/datum/action/cooldown/spell/axedance/npc_cast_target(atom/target)
+	return owner
+
+/datum/action/cooldown/spell/axedance/npc_use_chance(atom/target)
+	var/mob/living/user = owner
+	if(!istype(user) || user.has_status_effect(/datum/status_effect/buff/axedance))
+		return 0
+	return AXEDANCE_NPC_SCORE
+
+#undef AXEDANCE_NPC_REACH
+#undef AXEDANCE_NPC_SCORE
 
 #define AXEDANCE_FILTER "axedance_red"
 /atom/movable/screen/alert/status_effect/buff/axedance
