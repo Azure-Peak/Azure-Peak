@@ -300,6 +300,7 @@
 		/datum/npc_archetype/highwayman/caster/boss/geomancer = 1,
 		/datum/npc_archetype/highwayman/caster/boss/telomancer = 1,
 		/datum/npc_archetype/highwayman/caster/boss/cryomancer = 1,
+		/datum/npc_archetype/highwayman/caster/boss/ferramancer = 1,
 	)
 
 /datum/npc_archetype/highwayman/caster/boss/pyromancer
@@ -354,6 +355,18 @@
 		/datum/npc_loadout/kit/bandit_flavor,
 		/datum/npc_loadout/kit/caster/cryomancer,
 		/datum/npc_loadout/kit/caster_magister,
+		/datum/npc_loadout/kit/caster_boss,
+	)
+
+/datum/npc_archetype/highwayman/caster/boss/ferramancer
+	name = "Highwayman Boss Mage (Ferramancer)"
+	job = "Highwayman Ferramancer"
+	default_ward = /datum/action/cooldown/spell/conjure_arcyne_ward/crystalhide
+	ai_controller = /datum/ai_controller/human_npc/caster/melee
+	loadouts = list(
+		/datum/npc_loadout/kit/bandit_flavor,
+		/datum/npc_loadout/kit/caster/ferramancer,
+		/datum/npc_loadout/kit/caster_magister/ferramancer,
 		/datum/npc_loadout/kit/caster_boss,
 	)
 

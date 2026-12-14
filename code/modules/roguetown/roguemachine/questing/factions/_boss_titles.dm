@@ -7,6 +7,7 @@ GLOBAL_LIST_INIT(boss_class_titles, list(
 	BOSS_CLASS_GEOMANCER = list("%N the Geomancer", "%N the Rock", "%N the Earthmover", "%N the Stone"),
 	BOSS_CLASS_TELOMANCER = list("%N the Telomancer", "%N the Arcanist", "%N the Archwyzzard", "%N the Blaster"),
 	BOSS_CLASS_CRYOMANCER = list("%N the Cryomancer", "%N the Frozen One", "%N the Chill", "%N the Ice"),
+	BOSS_CLASS_FERRAMANCER = list("%N the Ferramancer", "%N the Iron Mage", "%N the Mageblade", "%N the Warmage"),
 	BOSS_CLASS_SPELLBLADE = list("%N the Spellblade", "%N the Mageblade", "%N the Caedoist"),
 	BOSS_CLASS_PHALANGITE = list("%N the Phalangite", "%N the Spellpike", "%N the Spellberdier"),
 	BOSS_CLASS_MACEBEARER = list("%N the Macebearer", "%N the Magehammer", "%N the Spellhammer"),

@@ -27,6 +27,7 @@
 		/mob/living/carbon/human/species/human/northern/highwayman/caster/boss/geomancer = 4,
 		/mob/living/carbon/human/species/human/northern/highwayman/caster/boss/telomancer = 4,
 		/mob/living/carbon/human/species/human/northern/highwayman/caster/boss/cryomancer = 4,
+		/mob/living/carbon/human/species/human/northern/highwayman/caster/boss/ferramancer = 4,
 		/mob/living/carbon/human/species/human/northern/highwayman/spellblade/boss/blade = 4,
 		/mob/living/carbon/human/species/human/northern/highwayman/spellblade/boss/phalangite = 4,
 		/mob/living/carbon/human/species/human/northern/highwayman/spellblade/boss/macebearer = 4,

@@ -115,3 +115,6 @@
 	beltl = /obj/item/rogueweapon/huntingknife/idagger/steel
 	wrists = /obj/item/clothing/wrists/roguetown/bracers/leather
 	neck = /obj/item/clothing/neck/roguetown/coif
+
+/datum/npc_loadout/kit/caster_magister/ferramancer
+	r_hand = null

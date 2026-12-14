@@ -354,6 +354,7 @@
 #define BOSS_CLASS_GEOMANCER "geomancer"
 #define BOSS_CLASS_TELOMANCER "telomancer"
 #define BOSS_CLASS_CRYOMANCER "cryomancer"
+#define BOSS_CLASS_FERRAMANCER "ferramancer"
 #define BOSS_CLASS_SPELLBLADE "spellblade"
 #define BOSS_CLASS_PHALANGITE "phalangite"
 #define BOSS_CLASS_MACEBEARER "macebearer"
