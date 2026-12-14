@@ -147,9 +147,11 @@
 		to_chat(owner, span_warning("The scent has gone cold... your target is no more."))
 		tracked_target = null
 		return
+	sniff_toward(tracked_target, "The prey is right here! Blood and steel!")
 
+/datum/action/cooldown/spell/gnoll/proc/sniff_toward(mob/living/target, here_message)
 	var/turf/user_turf = get_turf(owner)
-	var/turf/target_turf = get_turf(tracked_target)
+	var/turf/target_turf = get_turf(target)
 	var/area/target_area = get_area(target_turf)
 	if(target_area)
 		if(target_area.area_sniff_message)
@@ -158,17 +160,17 @@
 			to_chat(owner, span_notice("The scent of the area is difficult to discern."))
 
 	if(user_turf.z != target_turf.z)
-		to_chat(owner, span_notice("The scent of [tracked_target.real_name] drifts from [user_turf.z > target_turf.z ? "below" : "above"] you."))
+		to_chat(owner, span_notice("The scent of [target.real_name] drifts from [user_turf.z > target_turf.z ? "below" : "above"] you."))
 		return
 
-	var/dist = get_dist(owner, tracked_target)
-	var/dir_text = dir2text(get_dir(owner, tracked_target))
+	var/dist = get_dist(owner, target)
+	var/dir_text = dir2text(get_dir(owner, target))
 	if(dist <= 1)
-		to_chat(owner, span_boldnotice("The prey is right here! Blood and steel!"))
+		to_chat(owner, span_boldnotice(here_message))
 	else if(dist < 10)
 		to_chat(owner, span_notice("The scent is thick to the [dir_text]. They are very close."))
 	else
-		to_chat(owner, span_notice("You catch a faint whiff of [tracked_target.real_name] to the [dir_text]."))
+		to_chat(owner, span_notice("You catch a faint whiff of [target.real_name] to the [dir_text]."))
 
 /datum/action/cooldown/spell/gnoll/track/proc/is_valid_hunted(atom/A)
 	if(!isliving(A))
@@ -329,6 +331,39 @@
 			return FALSE
 	return TRUE
 
+/datum/action/cooldown/spell/gnoll/death_sense
+	name = "Death Sense"
+	desc = "Sniff out the scent of a fallen gnoll."
+	button_icon = 'icons/mob/actions/gnollmiracles.dmi'
+	button_icon_state = "stalk"
+	click_to_activate = FALSE
+	charge_required = FALSE
+	cooldown_time = GNOLL_DEATH_SENSE_COOLDOWN
+	check_flags = AB_CHECK_CONSCIOUS
+	spell_requirements = SPELL_REQUIRES_HUMAN
+	spell_flags = SPELL_IGNORE_SPELLBLOCK
+	associated_stat = null
+	sound = null
+	has_visual_effects = FALSE
+	hide_charge_effect = TRUE
+	breaks_invisibility = FALSE
+	var/mob/living/fallen_packmate
+
+/datum/action/cooldown/spell/gnoll/death_sense/cast(atom/cast_on)
+	. = ..()
+	if(owner.m_intent != MOVE_INTENT_SNEAK)
+		owner.emote("sniff")
+	if(!fallen_packmate || QDELETED(fallen_packmate) || fallen_packmate.stat != DEAD)
+		fallen_packmate = null
+		to_chat(owner, span_warning("I don't smell any fallen gnolls."))
+		return TRUE
+	sniff_toward(fallen_packmate, "[fallen_packmate.real_name] lies right here.")
+	return TRUE
+
+/datum/action/cooldown/spell/gnoll/death_sense/proc/on_packmate_death(mob/living/fallen)
+	fallen_packmate = fallen
+	to_chat(owner, span_userdanger("[fallen.real_name] has fallen."))
+
 /datum/action/cooldown/spell/gnoll/abduct
 	name = "Abduct"
 	desc = "Cast on self to set a destination. Cast on an aggressively grabbed human to teleport them and nearby Gnolls to that destination. Much faster on hunted targets. There is a small blood tax for all gnolls involved, be careful. Pursuers may be able to follow. Can't be cast if damaged severely recently."
@@ -456,6 +491,13 @@
 		new loot(gnoll.loc)
 		gnoll.visible_message(span_notice("A piece of [loot.name] is put down by a bloody ethereal hand, poised neatly by the gnoll's corpse."))
 		death_loot_given = TRUE
+	var/mob/living/fallen = parent
+	for(var/mob/living/carbon/human/shaman in GLOB.player_list)
+		if(shaman == fallen || shaman.stat == DEAD || !shaman.mind)
+			continue
+		var/datum/action/cooldown/spell/gnoll/death_sense/sense = shaman.mind.get_spell(/datum/action/cooldown/spell/gnoll/death_sense)
+		if(sense)
+			sense.on_packmate_death(fallen)
 
 /datum/component/gnoll_combat_tracker/proc/get_recent_damage()
 	if(world.time >= last_damage_time + GNOLL_ABDUCT_TIMER)
