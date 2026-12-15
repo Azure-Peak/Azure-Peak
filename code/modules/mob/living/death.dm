@@ -196,7 +196,7 @@ GLOBAL_LIST_EMPTY(last_words)
 		gib()
 		return TRUE
 
-	if(client && !HAS_TRAIT(src, TRAIT_CONTRACT_SPAWNED) && !gibbed)
+	if(client && !HAS_TRAIT(src, TRAIT_CONTRACT_SPAWNED) && !gibbed && !in_notorious_contract())
 		if(!mind?.has_antag_datum(/datum/antagonist/skeleton) && !HAS_TRAIT(src, TRAIT_SECONDLIFE) && !HAS_TRAIT(src, TRAIT_IWASROTCURED) && !HAS_TRAIT(src, TRAIT_UNFORGIVABLE))
 			for(var/mob/living/player in GLOB.player_list)
 				if(player.stat == DEAD)
