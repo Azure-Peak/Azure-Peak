@@ -130,6 +130,7 @@
 #define QUEST_PROCLAMATION_THREAT_REWARD_MULT 0.6 // Slightly less efficiency
 #define QUEST_PROCLAMATION_ELITE_BIAS 1
 #define QUEST_PROCLAMATION_RANGED_WEIGHT_MULT 2
+#define QUEST_FAST_MOB_MIN_SPD 12
 #define QUEST_PROCLAMATION_PAY_MULT (1 + (QUEST_PROCLAMATION_THREAT_MULT - 1) * QUEST_PROCLAMATION_THREAT_REWARD_MULT / QUEST_KILL_THREAT_MULT)
 #define QUEST_PROCLAMATION_HELP "Proclaim you are hunting the foes openly, making more of them come to defeat you but also improving the rewards and the villains ridden off."
 
@@ -308,6 +309,8 @@
 #define NOTORIOUS_BOUNTY_INTERFERENCE_FILTER "interference_outline"
 #define NOTORIOUS_BOUNTY_INTERFERENCE_COLOR_LEVY "#3b82f6"
 #define NOTORIOUS_BOUNTY_INTERFERENCE_COLOR_OUTLAW "#dc2626"
+#define NOTORIOUS_BOUNTY_INTERFERENCE_RANGED_BIAS 4
+#define NOTORIOUS_BOUNTY_INTERFERENCE_FAST_BIAS 3
 #define NOTORIOUS_BOUNTY_HUNT_TICK (10 SECONDS)
 #define NOTORIOUS_BOUNTY_PARTY_DOWN_GRACE (20 SECONDS)
 
@@ -315,7 +318,11 @@
 #define NOTORIOUS_BOUNTY_HUNTERS_PER_BOSS 2
 #define NOTORIOUS_BOUNTY_HUNT_TIMER_PER_EXTRA_BOSS (2 MINUTES)
 #define NOTORIOUS_BOUNTY_NAME_ROLLS 5
-#define NOTORIOUS_BOUNTY_SKIRMISH_HELP "Provoke the gang of outlaws, ensuring that they will send their best instead of whatever lieutenants are present."
+#define NOTORIOUS_BOUNTY_SKIRMISH_HELP "Proclaiming will send the best of the foes after you, meaning they will have steel-equivalence armor."
+#define NOTORIOUS_BOUNTY_SKIRMISH_PAY_MULT 1.25
+// Iron armor integrity x 4/3 lands on the steel defines
+#define NOTORIOUS_BOUNTY_MAINTAINED_INTEGRITY_MULT (4/3)
+#define NOTORIOUS_BOUNTY_MAINTAINED_PREFIX "well-maintained"
 
 #define NOTORIOUS_BOUNTY_REINFORCE_TP 140
 #define NOTORIOUS_BOUNTY_REINFORCE_CAP 7
@@ -328,10 +335,10 @@
 // A lieutenant worth less threat than this brings escorts to make up the difference.
 #define NOTORIOUS_BOUNTY_LIEUTENANT_SLOT_TP 30
 #define NOTORIOUS_BOUNTY_LIEUTENANT_ESCORT_CAP 3
-// Roster entries below this are only made lieutenant when the faction has nothing better.
-#define NOTORIOUS_BOUNTY_LIEUTENANT_MIN_TP THREAT_LOW
-// Roster weight is multiplied by threat points when picking a lieutenant so we are biased toward the dangerous one.
-#define NOTORIOUS_BOUNTY_LIEUTENANT_THREAT_BIAS 2
+// Roster entries below this are only made goons when the faction has nothing better.
+#define NOTORIOUS_BOUNTY_GOON_MIN_TP THREAT_LOW
+// Roster weight is multiplied by threat points when picking goons so we are biased toward the dangerous one.
+#define NOTORIOUS_BOUNTY_GOON_THREAT_BIAS 2
 
 // When there's not enough goons, lieutenant will be compensated for with NPC goons
 #define NOTORIOUS_BOUNTY_LIEUTENANT_GOON_TP 25

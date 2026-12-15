@@ -10,6 +10,9 @@
 
 /mob/living/carbon/human/species/human/northern/militia/guard
 
+/mob/living/carbon/human/species/human/northern/militia/bowman
+	npc_archetype = /datum/npc_archetype/militia/bowman
+
 /mob/living/carbon/human/species/human/northern/militia/deserter
 	npc_archetype = /datum/npc_archetype/militia/deserter
 	threat_point = THREAT_MODERATE

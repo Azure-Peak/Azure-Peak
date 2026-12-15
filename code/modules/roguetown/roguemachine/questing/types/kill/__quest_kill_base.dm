@@ -639,6 +639,26 @@
 	var/datum/npc_archetype/archetype = initial(living_path.npc_archetype)
 	return ispath(archetype) && ispath(initial(archetype.ai_controller), /datum/ai_controller/human_npc/archer)
 
+/proc/is_caster_mob_type(mob_path)
+	var/mob/living/living_path = mob_path
+	var/datum/npc_archetype/archetype = initial(living_path.npc_archetype)
+	if(!ispath(archetype))
+		return FALSE
+	var/controller = initial(archetype.ai_controller)
+	return ispath(controller, /datum/ai_controller/human_npc/caster) && !ispath(controller, /datum/ai_controller/human_npc/caster/melee)
+
+/proc/is_fast_mob_type(mob_path)
+	if(ispath(mob_path, /mob/living/simple_animal))
+		var/mob/living/simple_animal/animal_path = mob_path
+		var/delay = initial(animal_path.move_base_delay)
+		return !isnull(delay) && delay < MOVEMENT_DELAY_SPD_10
+	var/mob/living/living_path = mob_path
+	var/datum/npc_archetype/archetype = initial(living_path.npc_archetype)
+	if(!ispath(archetype))
+		return FALSE
+	var/datum/npc_statpack/statpack = initial(archetype.statpack)
+	return ispath(statpack) && initial(statpack.speed) >= QUEST_FAST_MOB_MIN_SPD
+
 /datum/quest/kill/proc/compose_warband(reserved_tp = 0)
 	var/list/result = list()
 	if(!faction || !length(faction.mob_types) || tp_budget <= 0)

@@ -45,6 +45,7 @@
 	var/blood_marques_played = 0
 	var/dust_boss_corpse = FALSE
 	var/lieutenant_slot_tp = NOTORIOUS_BOUNTY_LIEUTENANT_SLOT_TP
+	var/strong_goons = TRUE
 	var/takeover_bonus_mult = 1
 	var/offers_takeover = TRUE
 	var/hunt_tick_id
@@ -67,7 +68,10 @@
 	var/list/interference_hunted_warned = list()
 	var/list/interference_forces = list()
 	var/datum/targetting_datum/basic/marked/interference_targetting
-	var/interference_levy_type = /mob/living/carbon/human/species/human/northern/militia
+	var/list/interference_levy_types = list(
+		/mob/living/carbon/human/species/human/northern/militia = 1,
+		/mob/living/carbon/human/species/human/northern/militia/bowman = 1,
+	)
 	var/party_wiped = FALSE
 	var/party_fled = FALSE
 
@@ -302,13 +306,8 @@
 /datum/quest/kill/notorious_bounty/proclamation_threat_mult()
 	return 1
 
-/datum/quest/kill/notorious_bounty/proc/is_skirmish()
-	return proclaimed
-
 /datum/quest/kill/notorious_bounty/proc/boss_count(hunters)
 	hunters = clamp(hunters, 1, QUEST_FELLOWSHIP_SCALE_MAX)
-	if(is_skirmish())
-		return hunters
 	return CEILING(hunters / NOTORIOUS_BOUNTY_HUNTERS_PER_BOSS, 1)
 
 /datum/quest/kill/notorious_bounty/proc/lieutenant_count(hunters)
@@ -344,6 +343,11 @@
 	var/hunters = fellowship_extras + 1
 	var/gang_tp = scaled_threat_budget() * (hunters == 1 ? 1 : lieutenant_count(hunters))
 	return (bosses_threat(hunters) * QUEST_NOTORIOUS_BOUNTY_THREAT_MULT) + kill_tp_reward(gang_tp) + (faction?.notorious_bounty_amount || 0)
+
+/datum/quest/kill/notorious_bounty/calculate_reward(turf/origin_turf, turf/target_turf)
+	. = ..()
+	if(proclaimed)
+		. = round(. * NOTORIOUS_BOUNTY_SKIRMISH_PAY_MULT)
 
 /datum/quest/kill/notorious_bounty/kill_tp_reward(tp)
 	return tp * QUEST_KILL_THREAT_MULT
@@ -389,28 +393,38 @@
 /datum/quest/kill/notorious_bounty/proc/lieutenant_pool()
 	if(length(faction.lieutenant_mob_types))
 		return faction.lieutenant_mob_types
+	return faction.get_playable_boss_types()
+
+/datum/quest/kill/notorious_bounty/proc/threat_biased_pool(list/roster)
 	var/list/pool = list()
 	var/list/weak_pool = list()
-	for(var/path in faction.mob_types)
-		if(!ispath(path, /mob/living/carbon/human))
-			continue
+	for(var/path in roster)
 		var/threat = max(initial_threat_point(path), 1)
-		var/weight = faction.mob_types[path] * (threat ** NOTORIOUS_BOUNTY_LIEUTENANT_THREAT_BIAS)
-		if(threat < NOTORIOUS_BOUNTY_LIEUTENANT_MIN_TP)
+		var/weight = roster[path] * (threat ** NOTORIOUS_BOUNTY_GOON_THREAT_BIAS)
+		if(threat < NOTORIOUS_BOUNTY_GOON_MIN_TP)
 			weak_pool[path] = weight
 		else
 			pool[path] = weight
 	return length(pool) ? pool : weak_pool
 
+/datum/quest/kill/notorious_bounty/proc/affordable_roster(budget)
+	. = list()
+	for(var/path in faction.mob_types)
+		if(max(initial_threat_point(path), 1) <= budget)
+			.[path] = faction.mob_types[path]
+
+/datum/quest/kill/notorious_bounty/compose_candidates()
+	if(!strong_goons)
+		return ..()
+	var/list/affordable = affordable_roster(tp_budget)
+	return threat_biased_pool(length(affordable) ? affordable : faction.mob_types)
+
 /datum/quest/kill/notorious_bounty/proc/spawn_lieutenant_escort(obj/effect/landmark/quest_spawner/landmark, budget)
 	for(var/i in 1 to NOTORIOUS_BOUNTY_LIEUTENANT_ESCORT_CAP)
-		var/list/affordable = list()
-		for(var/path in faction.mob_types)
-			if(max(initial_threat_point(path), 1) <= budget)
-				affordable[path] = faction.mob_types[path]
+		var/list/affordable = affordable_roster(budget)
 		if(!length(affordable))
 			return
-		var/mob/living/escort = spawn_goon(landmark, pickweight(affordable), /obj/effect/quest_spawn)
+		var/mob/living/escort = spawn_goon(landmark, pickweight(strong_goons ? threat_biased_pool(affordable) : affordable), /obj/effect/quest_spawn)
 		if(!escort)
 			return
 		budget -= max(initial_threat_point(escort.type), 1)
@@ -420,9 +434,23 @@
 	if(!goon)
 		return null
 	grant_darkvision(goon)
-	goon_refs += WEAKREF(goon)
+	var/datum/weakref/goon_ref = WEAKREF(goon)
+	goon_refs += goon_ref
 	total_spawned_tp += initial_threat_point(goon.type)
+	if(proclaimed)
+		addtimer(CALLBACK(src, PROC_REF(maintain_gear), goon_ref), CONTRACT_GEAR_MARK_DELAY)
 	return goon
+
+/datum/quest/kill/notorious_bounty/proc/maintain_gear(datum/weakref/fighter_ref)
+	var/mob/living/carbon/human/fighter = fighter_ref?.resolve()
+	if(!proclaimed || !istype(fighter) || fighter.stat == DEAD)
+		return
+	var/list/armor_layers = fighter.get_equipped_items()
+	if(fighter.skin_armor)
+		armor_layers += fighter.skin_armor
+	for(var/obj/item/clothing/worn in armor_layers)
+		if(worn.has_armor_value())
+			worn.AddComponent(/datum/component/well_maintained, fighter)
 
 /datum/quest/kill/notorious_bounty/estimate_mob_count()
 	return 1
@@ -459,6 +487,8 @@
 		leash_origin = get_turf(boss)
 	addtimer(CALLBACK(src, PROC_REF(rename_quest_boss), boss_ref, outlaw_name), QUEST_BOSS_RENAME_DELAY)
 	addtimer(CALLBACK(src, PROC_REF(preserve_boss_corpse), boss_ref), QUEST_BOSS_RENAME_DELAY)
+	if(proclaimed)
+		addtimer(CALLBACK(src, PROC_REF(maintain_gear), boss_ref), CONTRACT_GEAR_MARK_DELAY)
 	return boss
 
 /datum/quest/kill/notorious_bounty/proc/pick_extra_boss_type()
@@ -904,7 +934,7 @@
 	if(intruder.GetComponent(/datum/component/notorious_combatant) || (intruder in get_hunting_party()))
 		return
 	var/datum/weakref/W = WEAKREF(intruder)
-	if((W in engaged_hunters) || (W in fled_hunters) || interference_strikes[W] >= NOTORIOUS_BOUNTY_INTERFERENCE_STRIKES)
+	if((W in engaged_hunters) || (W in fled_hunters) || (W in interference_forces))
 		return
 	if(victim.has_flaw(/datum/charflaw/hunted))
 		if(!(W in interference_hunted_warned))
@@ -925,35 +955,46 @@
 	. = list()
 	var/budget = NOTORIOUS_BOUNTY_INTERFERENCE_TP
 	if(!struck_outlaws || !faction)
+		var/list/levy_pool = pursuit_biased_pool(interference_levy_types)
 		for(var/i in 1 to round(budget / NOTORIOUS_BOUNTY_INTERFERENCE_LEVY_TP))
-			. += interference_levy_type
+			. += pickweight(levy_pool)
 		return
 	while(length(.) < NOTORIOUS_BOUNTY_INTERFERENCE_CAP)
-		var/list/affordable = list()
-		for(var/path in faction.mob_types)
-			if(initial_threat_point(path) <= budget)
-				affordable[path] = faction.mob_types[path]
+		var/list/affordable = affordable_roster(budget)
 		if(!length(affordable))
 			return
-		var/picked = pickweight(affordable)
+		var/picked = pickweight(pursuit_biased_pool(affordable))
 		. += picked
-		budget -= initial_threat_point(picked)
+		budget -= max(initial_threat_point(picked), 1)
+
+/datum/quest/kill/notorious_bounty/proc/pursuit_biased_pool(list/roster)
+	. = list()
+	for(var/path in roster)
+		var/weight = roster[path]
+		if(is_ranged_mob_type(path) || is_caster_mob_type(path))
+			weight *= NOTORIOUS_BOUNTY_INTERFERENCE_RANGED_BIAS
+		if(is_fast_mob_type(path))
+			weight *= NOTORIOUS_BOUNTY_INTERFERENCE_FAST_BIAS
+		.[path] = weight
 
 /datum/quest/kill/notorious_bounty/proc/spawn_interference_force(mob/living/intruder, struck_outlaws)
 	if(!ground_active || QDELETED(intruder))
 		return
-	message_admins("[key_name_admin(intruder)] drew an interference force in [quest_type] '[boss_name]' for attacking its [struck_outlaws ? "[quarry_noun]s" : "hunters"].")
+	var/datum/weakref/intruder_ref = WEAKREF(intruder)
+	if(intruder_ref in interference_forces)
+		return
 	var/list/spots = list()
 	for(var/turf/open/T in view(NOTORIOUS_BOUNTY_INTERFERENCE_SPAWN_RANGE, intruder))
 		if(!istype(T, /turf/open/transparent/openspace) && !is_blocked_turf(T, TRUE))
 			spots += T
 	if(!length(spots))
 		return
+	message_admins("[key_name_admin(intruder)] drew an interference force in [quest_type] '[boss_name]' for attacking its [struck_outlaws ? "[quarry_noun]s" : "hunters"].")
 	if(!interference_targetting)
 		interference_targetting = new
-	var/datum/weakref/intruder_ref = WEAKREF(intruder)
 	interference_targetting.marks |= intruder_ref
 	var/list/force = list()
+	interference_forces[intruder_ref] = force
 	for(var/path in pick_interference_force(struck_outlaws))
 		var/mob/living/M = new path(pick(spots))
 		if(struck_outlaws)
@@ -967,23 +1008,32 @@
 		grant_darkvision(M)
 		M.add_filter(NOTORIOUS_BOUNTY_INTERFERENCE_FILTER, 2, list("type" = "outline", "color" = struck_outlaws ? NOTORIOUS_BOUNTY_INTERFERENCE_COLOR_OUTLAW : NOTORIOUS_BOUNTY_INTERFERENCE_COLOR_LEVY, "size" = 1))
 		force += WEAKREF(M)
-	interference_forces[intruder_ref] = force
+	if(!length(force))
+		despawn_interference_force(intruder_ref)
+		return
 	update_interference_forces()
 
 /datum/quest/kill/notorious_bounty/proc/update_interference_forces()
 	for(var/datum/weakref/intruder_ref as anything in interference_forces.Copy())
 		var/mob/living/intruder = intruder_ref.resolve()
-		if(QDELETED(intruder) || intruder.stat != CONSCIOUS)
+		if(QDELETED(intruder) || intruder.stat == DEAD)
 			despawn_interference_force(intruder_ref)
 			continue
-		for(var/datum/weakref/W as anything in interference_forces[intruder_ref])
+		var/list/force = interference_forces[intruder_ref]
+		var/standing = 0
+		for(var/datum/weakref/W as anything in force)
 			var/mob/living/M = W.resolve()
-			if(QDELETED(M) || M.stat == DEAD || !istype(M.ai_controller))
+			if(QDELETED(M) || M.stat != CONSCIOUS)
+				continue
+			standing++
+			if(!istype(M.ai_controller))
 				continue
 			if(M.ai_controller.blackboard[BB_TARGETTING_DATUM] != interference_targetting)
 				M.ai_controller.set_blackboard_key(BB_TARGETTING_DATUM, interference_targetting)
 			var/datum/component/ai_aggro_system/aggro = M.GetComponent(/datum/component/ai_aggro_system)
 			aggro?.add_threat_to_mob_capped(intruder, AGGRO_THREAT_CAP, AGGRO_THREAT_CAP)
+		if(length(force) && !standing)
+			despawn_interference_force(intruder_ref)
 
 /datum/quest/kill/notorious_bounty/proc/despawn_interference_force(datum/weakref/intruder_ref)
 	for(var/datum/weakref/W as anything in interference_forces[intruder_ref])

@@ -3259,6 +3259,7 @@
 #include "code\modules\roguetown\roguemachine\questing\components\quest_object_kill.dm"
 #include "code\modules\roguetown\roguemachine\questing\components\quest_object_mob_spawner.dm"
 #include "code\modules\roguetown\roguemachine\questing\components\quest_object_retrieval.dm"
+#include "code\modules\roguetown\roguemachine\questing\components\well_maintained.dm"
 #include "code\modules\roguetown\roguemachine\questing\contract_ledger\contract_ledger.dm"
 #include "code\modules\roguetown\roguemachine\questing\contract_ledger\innkeeper.dm"
 #include "code\modules\roguetown\roguemachine\questing\contract_ledger\sign.dm"

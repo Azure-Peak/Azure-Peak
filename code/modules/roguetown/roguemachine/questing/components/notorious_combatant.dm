@@ -42,6 +42,7 @@
 	if(ishuman(outlaw))
 		stow_needle(outlaw)
 	bind_supplies()
+	quest?.maintain_gear(WEAKREF(outlaw))
 
 /datum/component/notorious_combatant/proc/stow_needle(mob/living/carbon/human/outlaw)
 	if(length(outlaw.GetAllContents(/obj/item/needle)))
