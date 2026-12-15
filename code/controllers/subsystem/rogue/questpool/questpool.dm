@@ -335,12 +335,16 @@ SUBSYSTEM_DEF(questpool)
 	Q.deposit_amount = Q.calculate_deposit()
 	return Q
 
-/datum/controller/subsystem/questpool/proc/place_quest(datum/quest/Q, datum/threat_region/TR)
+/datum/controller/subsystem/questpool/proc/place_quest(datum/quest/Q, datum/threat_region/TR, for_board = FALSE)
 	if(!TR)
 		TR = SSregionthreat.pick_region_for_quest(Q.quest_type)
-	var/obj/effect/landmark/quest_spawner/landmark = find_quest_landmark(Q.quest_type, TR?.region_name, Q)
-	if(!landmark)
-		landmark = bump_pool_quest_for(Q, TR?.region_name)
+	var/obj/effect/landmark/quest_spawner/landmark
+	if(for_board && !Q.holds_landmark_on_board)
+		landmark = peek_region_landmark(TR?.region_name)
+	else
+		landmark = find_quest_landmark(Q.quest_type, TR?.region_name, Q)
+		if(!landmark)
+			landmark = bump_pool_quest_for(Q, TR?.region_name)
 	if(!landmark || !Q.preview(landmark))
 		qdel(Q)
 		return null
@@ -352,7 +356,7 @@ SUBSYSTEM_DEF(questpool)
 	return landmark
 
 /datum/controller/subsystem/questpool/proc/bump_pool_quest_for(datum/quest/Q, region)
-	if(!region || Q.source == QUEST_SOURCE_POOL)
+	if(!region || (Q.source == QUEST_SOURCE_POOL && Q.holds_landmark_on_board))
 		return null
 	var/datum/quest/oldest
 	var/obj/effect/landmark/quest_spawner/freed
@@ -395,7 +399,7 @@ SUBSYSTEM_DEF(questpool)
 	Q.proclaimed = proclaimed && Q.proclamation_allowed
 	if(Q.takes_destination)
 		Q.override_destination = override_destination
-	var/obj/effect/landmark/quest_spawner/landmark = place_quest(Q, TR)
+	var/obj/effect/landmark/quest_spawner/landmark = place_quest(Q, TR, for_board = !in_hands)
 	if(!landmark)
 		return null
 	if(in_hands)
@@ -532,7 +536,7 @@ SUBSYSTEM_DEF(questpool)
 	if(!Q)
 		return null
 	Q.created_at = world.time + rand(0, QUEST_POOL_STALE_JITTER)
-	if(!place_quest(Q, preferred_region))
+	if(!place_quest(Q, preferred_region, for_board = TRUE))
 		return null
 	add_to_pool(Q)
 	// Skip the generation counter when this is a stale-reroll replacement - reroll already bumped STATS_CONTRACTS_REROLLED.
@@ -595,12 +599,16 @@ SUBSYSTEM_DEF(questpool)
 
 /datum/controller/subsystem/questpool/proc/resolve_or_repick_landmark(datum/quest/Q, allow_anywhere = FALSE)
 	var/obj/effect/landmark/quest_spawner/landmark = Q.pending_landmark_ref?.resolve()
-	if(landmark && !QDELETED(landmark) && (Q.materialized || landmark.claimed_by?.resolve() == Q))
-		return landmark
+	if(landmark && !QDELETED(landmark))
+		if(Q.materialized || landmark.claimed_by?.resolve() == Q)
+			return landmark
+		if(landmark.is_available_for_quest())
+			landmark.claimed_by = WEAKREF(Q)
+			return landmark
 	landmark = find_quest_landmark(Q.quest_type, Q.region, Q)
 	if(!landmark)
 		landmark = bump_pool_quest_for(Q, Q.region)
-	if(!landmark && allow_anywhere)
+	if(!landmark && allow_anywhere && Q.holds_landmark_on_board)
 		landmark = find_quest_landmark(Q.quest_type, null, Q)
 	if(landmark)
 		Q.pending_landmark_ref = WEAKREF(landmark)

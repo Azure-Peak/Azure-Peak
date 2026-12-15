@@ -42,6 +42,7 @@ GLOBAL_LIST_INIT(quest_prototypes, build_quest_prototypes())
 	var/reward_bonus_mult = 1
 	var/charges_deposit = TRUE
 	var/lapses = TRUE
+	var/holds_landmark_on_board = TRUE
 	var/deposit_amount = 0
 	var/complete = FALSE
 

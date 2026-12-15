@@ -113,6 +113,24 @@
 
 	return picked
 
+/proc/peek_region_landmark(region)
+	if(!region)
+		return null
+	var/list/free = list()
+	var/list/taken = list()
+	for(var/obj/effect/landmark/quest_spawner/landmark as anything in GLOB.quest_landmarks_list)
+		if(QDELETED(landmark) || landmark.region != region)
+			continue
+		if(landmark.is_available_for_quest())
+			free += landmark
+		else
+			taken += landmark
+	if(length(free))
+		return pick(free)
+	if(length(taken))
+		return pick(taken)
+	return null
+
 /proc/landmark_region_allows_type(obj/effect/landmark/quest_spawner/landmark, quest_type)
 	if(!landmark.region)
 		return TRUE

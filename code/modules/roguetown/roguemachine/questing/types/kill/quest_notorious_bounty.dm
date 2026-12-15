@@ -3,6 +3,7 @@
 	chronicle_order = QUEST_CHRONICLE_ORDER_NOTORIOUS_BOUNTY
 	pool_kind = QUEST_POOL_NOTORIOUS
 	pool_weight = QUEST_POOL_WEIGHT_NOTORIOUS_BOUNTY
+	holds_landmark_on_board = FALSE
 	rumor_cost = RUMOR_COST_TRIVIAL // Let innkeeper hand it out for cheap
 	eligible_regions = list(
 		THREAT_REGION_AZURE_GROVE,
