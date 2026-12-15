@@ -196,6 +196,12 @@
 			return TRUE
 	return FALSE
 
+/mob/living/proc/in_notorious_fight()
+	for(var/datum/quest/kill/notorious_bounty/Q as anything in get_notorious_contracts(list(src)))
+		if(Q.fight_underway())
+			return TRUE
+	return FALSE
+
 /proc/notorious_join_block_reason(datum/fellowship/F, mob/living/joiner)
 	var/list/members = F.get_members()
 	if(!length(members))
