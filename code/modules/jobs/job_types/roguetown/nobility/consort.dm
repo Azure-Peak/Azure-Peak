@@ -29,6 +29,18 @@
 	)
 	has_subprefs = FALSE
 
+/datum/job/roguetown/lady/special_check_latejoin(client/C)
+	if(!..())
+		return FALSE
+	if(!C?.prefs)
+		return FALSE
+	return ducal_consort_pronoun_allowed(C.prefs.pronouns)
+
+/datum/job/roguetown/lady/get_unavailable_details(unavailable, datum/preferences/prefs)
+	if(unavailable == JOB_UNAVAILABLE_GENERIC && prefs && !ducal_consort_pronoun_allowed(prefs.pronouns))
+		return "The Grand Duke rejects you. Your gender is incompatible. Must be ([english_list(GLOB.ducal_consort_pronouns, and_text = ", or ")])"
+	return ..()
+
 /datum/advclass/consort
 	name = "Consort"
 	tutorial = "Picked out of your political value rather than likely any form of love, you have become the rulers most trusted confidant--and likely friend--throughout your time at their side. Your loyalty, patience and trust will be tested this day... for the daggers that threaten the neck of the one who wears the crown are as equally pointed at your own."

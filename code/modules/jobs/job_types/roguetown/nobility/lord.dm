@@ -60,7 +60,9 @@ GLOBAL_LIST_EMPTY(lord_titles)
 	var/datum/advclass/favorite = roleprefs["favorite_advclass"]
 	var/favorite_name = favorite ? favorite::name : "Choose"
 	var/relationship = (roleprefs["relationship"] in GLOB.ducal_relationship_choices) ? roleprefs["relationship"] : "Choose"
-	var/affections = (roleprefs["affections"] in GLOB.ducal_affection_choices) ? roleprefs["affections"] : "Choose"
+	var/list/affections = normalize_ducal_affection_selection(roleprefs["affections"])
+	roleprefs["affections"] = affections
+	var/affections_display = length(affections) ? english_list(affections) : "Choose"
 	var/heirs = (roleprefs["heirs"] in GLOB.ducal_heir_choices) ? roleprefs["heirs"] : "Choose"
 	var/HTML = {"
 		<i>You can choose a favorite subclass here. You'll automatically select this subclass on roundstart if possible.</i><br/><br/>
@@ -69,10 +71,15 @@ GLOBAL_LIST_EMPTY(lord_titles)
 		<b>Primary color:</b> <a href="?src=[REF(src)];primcolor=1">[roleprefs["primcolor"] || "Choose"]</a><br/>
 		<b>Secondary color:</b> <a href="?src=[REF(src)];seccolor=1">[roleprefs["seccolor"] || "Choose"]</a><br/>
 		<hr/><b>Your story and lineage</b><br/>
-		<i>Complete these choices to skip the lineage prompt on spawn. Affections are only required if married.</i><br/>
+		<i>Complete these choices to skip the lineage prompt on spawn.</i><br/>
 		<b>My relationship status is:</b> <a href="?src=[REF(src)];ducal_relationship=1">[relationship]</a><br/>"}
-	if(relationship == "Married")
-		HTML += {"<b>My affections lay with:</b> <a href="?src=[REF(src)];ducal_affections=1">[affections]</a><br/>"}
+	if(relationship == DUCAL_RELATIONSHIP_MARRIED)
+		HTML += {"<b>My affections lay with:</b> [affections_display]<br/>"}
+		for(var/choice_index in 1 to length(GLOB.ducal_affection_choices))
+			var/choice = GLOB.ducal_affection_choices[choice_index]
+			var/checkbox = (choice in affections) ? "&#x2611;" : "&#x2610;"
+			HTML += "<a href='?src=[REF(src)];ducal_affection_toggle=[choice_index]'>[checkbox] [choice]</a> "
+		HTML += "<br/>"
 	else
 		HTML += {"<b>My affections lay with:</b> Only applicable when married<br/>"}
 	HTML += {"
@@ -107,11 +114,16 @@ GLOBAL_LIST_EMPTY(lord_titles)
 		if(choice in choices)
 			roleprefs["relationship"] = choice == "Unset" ? null : choice
 			update_subprefs_window(usr)
-	if(href_list["ducal_affections"] && roleprefs["relationship"] == "Married")
-		var/list/choices = GLOB.ducal_affection_choices + list("Unset")
-		var/choice = tgui_input_list(usr, "My affections lay with...", "YOUR STORY AND LINEAGE", choices)
-		if((choice in choices) && roleprefs["relationship"] == "Married")
-			roleprefs["affections"] = choice == "Unset" ? null : choice
+	if(href_list["ducal_affection_toggle"] && roleprefs["relationship"] == DUCAL_RELATIONSHIP_MARRIED)
+		var/choice_index = text2num(href_list["ducal_affection_toggle"])
+		if(choice_index >= 1 && choice_index <= length(GLOB.ducal_affection_choices))
+			var/choice = GLOB.ducal_affection_choices[choice_index]
+			var/list/affections = normalize_ducal_affection_selection(roleprefs["affections"])
+			if(choice in affections)
+				affections -= choice
+			else
+				affections += choice
+			roleprefs["affections"] = affections
 			update_subprefs_window(usr)
 	if(href_list["ducal_heirs"])
 		var/list/choices = GLOB.ducal_heir_choices + list("Unset")

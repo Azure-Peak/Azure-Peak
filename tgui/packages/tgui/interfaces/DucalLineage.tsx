@@ -14,7 +14,7 @@ import {
 
 type Data = {
   relationship: string | null;
-  affections: string | null;
+  affections: string[];
   heirs: string | null;
 };
 
@@ -45,11 +45,15 @@ const heirs = [
   ],
 ];
 
+const affections = ['Men', 'Women', 'Other'];
+
 export const DucalLineage = () => {
   const { act, data } = useBackend<Data>();
   const married = data.relationship === 'Married';
   const canConfirm =
-    !!data.relationship && !!data.heirs && (!married || !!data.affections);
+    !!data.relationship &&
+    !!data.heirs &&
+    (!married || data.affections.length > 0);
 
   return (
     <Window width={560} height={420} theme="parchment" canClose={false}>
@@ -73,21 +77,39 @@ export const DucalLineage = () => {
           </div>
           <div style={sectionHeaderStyle}>My affections lay with...</div>
           <div style={subTabBarStyle}>
-            {['Men', 'Women', 'Both'].map((choice) => (
-              <button
-                key={choice}
-                type="button"
-                disabled={!married}
-                style={{
-                  ...subTabStyle(married && data.affections === choice),
-                  opacity: married ? 1 : 0.4,
-                  cursor: married ? 'pointer' : 'default',
-                }}
-                onClick={() => act('affections', { choice })}
-              >
-                {choice}
-              </button>
-            ))}
+            {affections.map((choice) => {
+              const selected = data.affections.includes(choice);
+              return (
+                <button
+                  key={choice}
+                  type="button"
+                  aria-pressed={selected}
+                  disabled={!married}
+                  style={{
+                    ...subTabStyle(married && selected),
+                    opacity: married ? 1 : 0.4,
+                    cursor: married ? 'pointer' : 'default',
+                  }}
+                  onClick={() => act('affections', { choice })}
+                >
+                  <span
+                    aria-hidden="true"
+                    style={{
+                      width: '0.9em',
+                      height: '0.9em',
+                      border: '1px solid currentColor',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      marginRight: '0.4em',
+                    }}
+                  >
+                    {selected ? '✓' : ''}
+                  </span>
+                  {choice}
+                </button>
+              );
+            })}
           </div>
           <div style={sectionHeaderStyle}>The heirs to the crown are my...</div>
           <div style={subTabBarStyle}>
