@@ -3,6 +3,7 @@
 	engage = list(
 		",w Enemy...",
 		"*rage",
+		"*rage",
 	)
 	lost_target = list(
 		",w Run...?",
