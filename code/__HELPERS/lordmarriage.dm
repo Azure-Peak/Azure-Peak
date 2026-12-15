@@ -1,11 +1,21 @@
+#define DUCAL_RELATIONSHIP_MARRIED "Married"
+#define DUCAL_RELATIONSHIP_SINGLE "Single"
+#define DUCAL_RELATIONSHIP_WIDOWED "Widowed"
+#define DUCAL_AFFECTION_MEN "Men"
+#define DUCAL_AFFECTION_WOMEN "Women"
+#define DUCAL_AFFECTION_BOTH "Both"
+#define DUCAL_HEIR_RELATIONSHIP_CHILDREN "Children"
+#define DUCAL_HEIR_RELATIONSHIP_SIBLINGS "Siblings"
+#define DUCAL_HEIR_RELATIONSHIP_NIECES_NEPHEWS "Nieces / Nephews"
+
 GLOBAL_VAR(ducal_heir_relationship)
 GLOBAL_VAR(ducal_lineage_ruler)
 GLOBAL_VAR(ducal_lineage_ruler_mind)
 GLOBAL_VAR(ducal_relationship_status)
 GLOBAL_VAR_INIT(ducal_lineage_revision, 0)
-GLOBAL_LIST_INIT(ducal_relationship_choices, list("Married", "Single", "Widowed"))
-GLOBAL_LIST_INIT(ducal_affection_choices, list("Men", "Women", "Both"))
-GLOBAL_LIST_INIT(ducal_heir_choices, list("Children", "Siblings", "Nieces / Nephews"))
+GLOBAL_LIST_INIT(ducal_relationship_choices, list(DUCAL_RELATIONSHIP_MARRIED, DUCAL_RELATIONSHIP_SINGLE, DUCAL_RELATIONSHIP_WIDOWED))
+GLOBAL_LIST_INIT(ducal_affection_choices, list(DUCAL_AFFECTION_MEN, DUCAL_AFFECTION_WOMEN, DUCAL_AFFECTION_BOTH))
+GLOBAL_LIST_INIT(ducal_heir_choices, list(DUCAL_HEIR_RELATIONSHIP_CHILDREN, DUCAL_HEIR_RELATIONSHIP_SIBLINGS, DUCAL_HEIR_RELATIONSHIP_NIECES_NEPHEWS))
 
 /mob/var/datum/ducal_lineage_menu/ducal_lineage_menu
 /mob/living/var/ducal_lineage_notified_revision = 0
@@ -188,7 +198,7 @@ GLOBAL_LIST_INIT(ducal_heir_choices, list("Children", "Siblings", "Nieces / Neph
 				relationship = params["choice"]
 				return TRUE
 		if("affections")
-			if(relationship == "Married" && (params["choice"] in GLOB.ducal_affection_choices))
+			if(relationship == DUCAL_RELATIONSHIP_MARRIED && (params["choice"] in GLOB.ducal_affection_choices))
 				affections = params["choice"]
 				return TRUE
 		if("heirs")
@@ -204,7 +214,7 @@ GLOBAL_LIST_INIT(ducal_heir_choices, list("Children", "Siblings", "Nieces / Neph
 	return FALSE
 
 /proc/valid_ducal_lineage(relationship, affections, heirs)
-	return (relationship in GLOB.ducal_relationship_choices) && (heirs in GLOB.ducal_heir_choices) && (relationship != "Married" || (affections in GLOB.ducal_affection_choices))
+	return (relationship in GLOB.ducal_relationship_choices) && (heirs in GLOB.ducal_heir_choices) && (relationship != DUCAL_RELATIONSHIP_MARRIED || (affections in GLOB.ducal_affection_choices))
 
 /proc/apply_ducal_lineage(mob/owner, relationship, affections, heirs)
 	if(SSticker.rulermob != owner)
@@ -234,12 +244,12 @@ GLOBAL_LIST_INIT(ducal_heir_choices, list("Children", "Siblings", "Nieces / Neph
 /proc/configure_ducal_court(datum/job/consort, datum/job/suitor, relationship, affections)
 	if(!(relationship in GLOB.ducal_relationship_choices))
 		return FALSE
-	if(relationship == "Married" && !(affections in GLOB.ducal_affection_choices))
+	if(relationship == DUCAL_RELATIONSHIP_MARRIED && !(affections in GLOB.ducal_affection_choices))
 		return FALSE
-	consort.allowed_sexes = relationship == "Married" && affections == "Men" ? list(MALE) : relationship == "Married" && affections == "Women" ? list(FEMALE) : list(MALE, FEMALE)
-	consort.total_positions = relationship == "Married" ? 1 : 0
+	consort.allowed_sexes = relationship == DUCAL_RELATIONSHIP_MARRIED && affections == DUCAL_AFFECTION_MEN ? list(MALE) : relationship == DUCAL_RELATIONSHIP_MARRIED && affections == DUCAL_AFFECTION_WOMEN ? list(FEMALE) : list(MALE, FEMALE)
+	consort.total_positions = relationship == DUCAL_RELATIONSHIP_MARRIED ? 1 : 0
 	consort.spawn_positions = consort.total_positions
-	suitor.total_positions = relationship == "Single" ? 2 : 0
+	suitor.total_positions = relationship == DUCAL_RELATIONSHIP_SINGLE ? 2 : 0
 	suitor.spawn_positions = suitor.total_positions
 	return TRUE
 
@@ -256,7 +266,7 @@ GLOBAL_LIST_INIT(ducal_heir_choices, list("Children", "Siblings", "Nieces / Neph
 		return null
 	if(GLOB.ducal_lineage_ruler_mind == person.mind)
 		return "Ruler"
-	if(GLOB.ducal_relationship_status == "Married" && person.job == "Consort" && person.mind.assigned_role == "Consort")
+	if(GLOB.ducal_relationship_status == DUCAL_RELATIONSHIP_MARRIED && person.job == "Consort" && person.mind.assigned_role == "Consort")
 		return "Consort"
 	if(person.job == "Prince" && person.mind.assigned_role == "Prince")
 		return "Heir"
@@ -268,19 +278,19 @@ GLOBAL_LIST_INIT(ducal_heir_choices, list("Children", "Siblings", "Nieces / Neph
 		terms = list("brother", "sister", "sibling")
 	else if(viewer_role == "Heir" && (target_role == "Ruler" || target_role == "Consort"))
 		switch(heirs)
-			if("Children")
+			if(DUCAL_HEIR_RELATIONSHIP_CHILDREN)
 				terms = list("father", "mother", "parent")
-			if("Siblings")
+			if(DUCAL_HEIR_RELATIONSHIP_SIBLINGS)
 				terms = target_role == "Ruler" ? list("brother", "sister", "sibling") : list("brother-in-law", "sister-in-law", "sibling-in-law")
-			if("Nieces / Nephews")
+			if(DUCAL_HEIR_RELATIONSHIP_NIECES_NEPHEWS)
 				terms = target_role == "Ruler" ? list("uncle", "aunt", "parent's sibling") : list("uncle-in-law", "aunt-in-law", "parent's sibling-in-law")
 	else if(target_role == "Heir" && (viewer_role == "Ruler" || viewer_role == "Consort"))
 		switch(heirs)
-			if("Children")
+			if(DUCAL_HEIR_RELATIONSHIP_CHILDREN)
 				terms = list("son", "daughter", "child")
-			if("Siblings")
+			if(DUCAL_HEIR_RELATIONSHIP_SIBLINGS)
 				terms = viewer_role == "Ruler" ? list("brother", "sister", "sibling") : list("brother-in-law", "sister-in-law", "sibling-in-law")
-			if("Nieces / Nephews")
+			if(DUCAL_HEIR_RELATIONSHIP_NIECES_NEPHEWS)
 				terms = viewer_role == "Ruler" ? list("nephew", "niece", "sibling's child") : list("nephew-in-law", "niece-in-law", "sibling-in-law's child")
 	else if((viewer_role == "Ruler" && target_role == "Consort") || (viewer_role == "Consort" && target_role == "Ruler"))
 		terms = list("husband", "wife", "spouse")
@@ -295,11 +305,11 @@ GLOBAL_LIST_INIT(ducal_heir_choices, list("Children", "Siblings", "Nieces / Neph
 
 /proc/get_ducal_heir_message(relationship)
 	switch(relationship)
-		if("Children")
+		if(DUCAL_HEIR_RELATIONSHIP_CHILDREN)
 			return "Whether by birth or merely adopted into the royal family, you are counted among the Grand Duke's children, raised as their own and entrusted with the legacy of the crown."
-		if("Siblings")
+		if(DUCAL_HEIR_RELATIONSHIP_SIBLINGS)
 			return "You are the Grand Duke's sibling, kin to the reigning house and a member of the royal bloodline. The Grand Duke has yet to produce any children of their own, and in their passing, the crown will fall to you."
-		if("Nieces / Nephews")
+		if(DUCAL_HEIR_RELATIONSHIP_NIECES_NEPHEWS)
 			return "You are the Grand Duke's niece/nephew, born to their late sibling. With no living siblings or children of their own, you are next in line to inherit the crown."
 	return null
 
