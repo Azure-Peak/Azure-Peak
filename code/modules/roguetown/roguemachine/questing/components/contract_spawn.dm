@@ -28,6 +28,10 @@
 	var/mob/living/corpse = parent
 	if(corpse.stat != DEAD)
 		return
+	if(HAS_TRAIT(corpse, TRAIT_NO_ROT))
+		dust_scheduled = TRUE
+		addtimer(CALLBACK(src, PROC_REF(dust_corpse)), QUEST_MOB_DUST_DELAY)
+		return
 	corpse.dust()
 
 /datum/component/contract_spawn/proc/on_parent_qdel(datum/source, force)

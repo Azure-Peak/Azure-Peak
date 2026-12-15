@@ -550,7 +550,7 @@
 
 /datum/action/cooldown/spell/gnoll/consume
 	name = "Consume"
-	desc = "Feast on bodies to recover from battle. Cast on a corpse to begin to consume it. More effective on animal corpses."
+	desc = "Feast on bodies to recover from battle. Cast on a corpse to begin to consume it. More effective on animal corpses. Can also be used directly on blood cocoon."
 	fluff_desc = "The hunger for flesh is eternal in Gnolls. They hunt to sate this desire, endlessly, for they are Graggar's chosen."
 	button_icon = 'icons/mob/actions/gnollmiracles.dmi'
 	button_icon_state = "consume"
@@ -575,6 +575,10 @@
 /datum/action/cooldown/spell/gnoll/consume/cast(atom/cast_on)
 	. = ..()
 	var/mob/living/carbon/human/H = owner
+	var/obj/structure/spider/cocoon/blood/cocoon
+	if(istype(cast_on, /obj/structure/spider/cocoon/blood))
+		cocoon = cast_on
+		cast_on = locate(/mob/living) in cocoon
 
 	// corpse eating
 	if(isliving(cast_on) && !(cast_on == owner))
@@ -594,8 +598,10 @@
 					return FALSE
 
 			to_chat(owner, span_notice("You begin to consume [corpse.name]."))
-			if(do_after(owner, 20 SECONDS, corpse))
+			if(do_after(owner, 20 SECONDS, cocoon || corpse) && !QDELETED(corpse))
 				corpse.gib()
+				if(cocoon)
+					qdel(cocoon)
 				to_chat(owner, span_notice("You finish consuming [corpse.name], restoring your physical form."))
 				H.apply_status_effect(/datum/status_effect/buff/healing, 20)
 				if(is_animal)
