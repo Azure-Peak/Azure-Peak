@@ -44,7 +44,6 @@
 		/datum/virtue/utility/hollow,
 		/datum/virtue/items/arsonist,
 		/datum/virtue/thief/drug_runner,
-		/datum/virtue/size/giant,
 		)
 	quirk_restrictions = list(/datum/quirk/noble)
 	job_subclasses = list(
