@@ -243,6 +243,14 @@ GLOBAL_LIST_INIT(ducal_heir_choices, list("Children", "Siblings", "Nieces / Neph
 	suitor.spawn_positions = suitor.total_positions
 	return TRUE
 
+/proc/close_ducal_court(datum/job/consort, datum/job/suitor)
+	if(consort)
+		consort.total_positions = 0
+		consort.spawn_positions = 0
+	if(suitor)
+		suitor.total_positions = 0
+		suitor.spawn_positions = 0
+
 /proc/ducal_family_role(mob/living/carbon/human/person)
 	if(!person.mind)
 		return null
