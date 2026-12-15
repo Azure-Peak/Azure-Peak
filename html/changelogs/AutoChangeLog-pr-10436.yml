@@ -1,0 +1,5 @@
+author: "kilozombie"
+delete-after: True
+changes:
+  - rscadd: "Donor item for kilozombie"
+  - bugfix: "Woodcutter's axe sprite now aligned properly"
