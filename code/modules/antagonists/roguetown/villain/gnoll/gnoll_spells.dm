@@ -604,11 +604,9 @@
 					qdel(cocoon)
 				to_chat(owner, span_notice("You finish consuming [corpse.name], restoring your physical form."))
 				H.apply_status_effect(/datum/status_effect/buff/healing, 20)
+				restore_armor_integrity(H, GNOLL_CONSUME_PELT_RESTORE_PERCENT)
 				if(is_animal)
 					heal_gnoll(H, 100)
-					restore_armor_integrity(H, 80)
-				else
-					restore_armor_integrity(H, 35)
 			return TRUE
 
 	to_chat(H, span_warning("You need to target a corpse!"))
