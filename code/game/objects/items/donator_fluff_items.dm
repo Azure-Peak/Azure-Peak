@@ -4902,6 +4902,13 @@
 /obj/item/rogueweapon/sword/rapier/terrydactyl_fatalis/get_examine_highlight_status()
 	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_VERYODD, "It whispers a terrible promise: that once it is drawn, a death will follow, whether a victim's or its bearer's"))
 
+// Kilozombie
+/obj/item/rogueweapon/stoneaxe/woodcut/steel/woodcutter/chipped
+	name = "chipped axe"
+	desc = "An old long-handled axe which has seen an enormous amount of wear and tear. The handle is gnarled and coated in teeth-marks, and the head remains chipped in two places. There is some crimson paint on some of the steel which is in the process of flecking off."
+	icon = 'icons/obj/items/donor_weapons_64.dmi'
+	icon_state = "woodcutter_chipped"
+
 // Guidesa
 /obj/item/rogueweapon/shield/buckler/guidesa_bonebuckler
 	name = "bone buckler"
