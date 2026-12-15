@@ -1,0 +1,6 @@
+author: "plsleavemealon"
+delete-after: True
+changes:
+  - rscadd: "Added some new chest customization options"
+  - rscadd: "Added some new piercings and underwear"
+  - bugfix: "Fixed bulky male bodytype piercings"
