@@ -356,7 +356,7 @@ SUBSYSTEM_DEF(questpool)
 	return landmark
 
 /datum/controller/subsystem/questpool/proc/bump_pool_quest_for(datum/quest/Q, region)
-	if(!region || (Q.source == QUEST_SOURCE_POOL && Q.holds_landmark_on_board))
+	if(!region || Q.source == QUEST_SOURCE_POOL)
 		return null
 	var/datum/quest/oldest
 	var/obj/effect/landmark/quest_spawner/freed
@@ -379,6 +379,32 @@ SUBSYSTEM_DEF(questpool)
 	qdel(oldest)
 	freed.claimed_by = WEAKREF(Q)
 	return freed
+
+/datum/controller/subsystem/questpool/proc/overbook_landmark_for(datum/quest/Q, region)
+	if(!region)
+		return null
+	var/obj/effect/landmark/quest_spawner/picked = Q.pending_landmark_ref?.resolve()
+	if(QDELETED(picked) || picked.region != region || !picked.can_overbook())
+		picked = null
+		var/list/postings = list()
+		var/list/cooling = list()
+		for(var/obj/effect/landmark/quest_spawner/landmark as anything in GLOB.quest_landmarks_list)
+			if(QDELETED(landmark) || landmark.region != region || !landmark.can_overbook())
+				continue
+			if(landmark.claimed_by?.resolve())
+				postings += landmark
+			else
+				cooling += landmark
+		if(length(postings))
+			picked = pick(postings)
+		else if(length(cooling))
+			picked = pick(cooling)
+	if(!picked)
+		return null
+	var/datum/quest/displaced = picked.claimed_by?.resolve()
+	picked.claimed_by = WEAKREF(Q)
+	log_event("overbook", "[Q.source] [Q.quest_type] in [region] took a landmark [displaced ? "from untaken [displaced.quest_type]" : "on cooldown"]")
+	return picked
 
 /datum/controller/subsystem/questpool/proc/add_to_pool(datum/quest/Q)
 	pool += Q
@@ -606,8 +632,10 @@ SUBSYSTEM_DEF(questpool)
 			landmark.claimed_by = WEAKREF(Q)
 			return landmark
 	landmark = find_quest_landmark(Q.quest_type, Q.region, Q)
-	if(!landmark)
+	if(!landmark && Q.holds_landmark_on_board)
 		landmark = bump_pool_quest_for(Q, Q.region)
+	if(!landmark)
+		landmark = overbook_landmark_for(Q, Q.region)
 	if(!landmark && allow_anywhere && Q.holds_landmark_on_board)
 		landmark = find_quest_landmark(Q.quest_type, null, Q)
 	if(landmark)

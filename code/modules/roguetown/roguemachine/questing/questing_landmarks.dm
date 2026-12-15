@@ -56,6 +56,12 @@
 		return FALSE
 	return TRUE
 
+/obj/effect/landmark/quest_spawner/proc/can_overbook()
+	var/datum/quest/holder = claimed_by?.resolve()
+	if(!holder)
+		return TRUE
+	return !holder.materialized && holder.source == QUEST_SOURCE_POOL
+
 /proc/count_available_quest_landmarks(region)
 	. = 0
 	for(var/obj/effect/landmark/quest_spawner/landmark as anything in GLOB.quest_landmarks_list)
