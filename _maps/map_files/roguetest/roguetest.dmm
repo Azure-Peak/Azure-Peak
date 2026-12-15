@@ -12,6 +12,9 @@
 	},
 /turf/open/floor/rogue/dirt,
 /area/rogue/outdoors)
+"ad" = (
+/turf/closed/wall/mineral/rogue/decostone/long,
+/area/rogue/indoors/town/church/chapel)
 "aq" = (
 /turf/open/water/ocean/deep,
 /area/rogue/outdoors/beach)
@@ -21,6 +24,10 @@
 	},
 /turf/open/rebound,
 /area/rogue/outdoors)
+"aC" = (
+/obj/structure/mineral_door/bars,
+/turf/open/floor/rogue/church,
+/area/rogue/indoors/town/church/chapel)
 "aN" = (
 /obj/item/dream_material/parchment_dream,
 /obj/item/dream_material/parchment_dream,
@@ -53,6 +60,14 @@
 "bc" = (
 /turf/open/floor/rogue/blocks/newstone/alt,
 /area/rogue/indoors/town/physician)
+"by" = (
+/obj/effect/decal/cobbleedge{
+	dir = 1;
+	icon_state = "borderfall"
+	},
+/obj/machinery/light/rogue/firebowl/church,
+/turf/open/floor/rogue/church,
+/area/rogue/indoors/town/church/chapel)
 "bC" = (
 /obj/structure/roguemachine/talkstatue/mercenary,
 /turf/open/floor/rogue/dirt/road,
@@ -169,6 +184,9 @@
 /obj/structure/roguemachine/goldface/public/apothecary,
 /turf/open/floor/rogue/blocks/newstone/alt,
 /area/rogue/indoors)
+"eb" = (
+/turf/open/floor/rogue/churchbrick,
+/area/rogue/indoors/town/church/import)
 "eg" = (
 /obj/structure/fluff/statue/tdummy,
 /turf/open/floor/rogue/grass,
@@ -228,6 +246,18 @@
 /obj/item/storage/roguebag,
 /turf/open/floor/rogue/blocks/stonered/tiny,
 /area/rogue/indoors)
+"hc" = (
+/obj/effect/decal/edge{
+	color = "#3f3f3f";
+	dir = 4
+	},
+/obj/effect/decal/cobbleedge{
+	dir = 1;
+	icon_state = "borderfall"
+	},
+/obj/structure/chair/bench/church/smallbench,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/indoors/town/church/chapel)
 "hh" = (
 /turf/closed/mineral/random/rogue,
 /area/rogue/outdoors/rtfield)
@@ -274,6 +304,10 @@
 /obj/item/rogueweapon/hammer/steel,
 /turf/open/floor/rogue/ruinedwood,
 /area/rogue/indoors/town/dwarfin)
+"hP" = (
+/obj/structure/bars/cemetery,
+/turf/open/floor/rogue/church,
+/area/rogue/indoors/town/church/chapel)
 "hQ" = (
 /obj/effect/landmark/quest_spawner/generic,
 /turf/open/floor/rogue/cobblerock,
@@ -298,6 +332,10 @@
 /obj/structure/flora/roguegrass/herb/random,
 /turf/open/floor/rogue/dirt,
 /area/rogue/outdoors)
+"ik" = (
+/obj/structure/fluff/walldeco/psybanner/astrata,
+/turf/closed/wall/mineral/rogue/decostone/long,
+/area/rogue/indoors/town/church/chapel)
 "il" = (
 /turf/closed/indestructible/rock,
 /area)
@@ -356,6 +394,10 @@
 "jT" = (
 /turf/open/floor/rogue/dirt,
 /area/rogue/outdoors/beach)
+"ke" = (
+/obj/machinery/light/rogue/candle/l,
+/turf/open/floor/rogue/churchbrick,
+/area/rogue/indoors/town/church/import)
 "kf" = (
 /turf/open/floor/rogue/blocks/newstone/alt,
 /area/rogue/outdoors/exposed/bath/vault)
@@ -455,6 +497,14 @@
 /obj/item/clothing/ring/emeralds,
 /turf/open/floor/rogue/churchbrick,
 /area/rogue/outdoors/exposed/bath/vault)
+"mS" = (
+/obj/item/candle/candlestick/gold/lit{
+	pixel_x = -2;
+	pixel_y = 12
+	},
+/obj/structure/table/church,
+/turf/open/floor/rogue/concrete,
+/area/rogue/indoors/town/church/chapel)
 "mU" = (
 /obj/structure/chair/arrestchair/inquisition,
 /turf/open/floor/rogue/blocks/newstone/alt,
@@ -557,9 +607,8 @@
 /turf/open/floor/rogue/blocks/newstone/alt,
 /area/rogue/indoors)
 "ov" = (
-/obj/machinery/light/rogue/candle/r,
-/turf/open/floor/rogue/dirt/road,
-/area/rogue/indoors)
+/turf/closed/wall/mineral/rogue/decostone/end/west,
+/area/rogue/indoors/town/church/chapel)
 "oC" = (
 /obj/effect/decal/cobbleedge{
 	dir = 1;
@@ -652,6 +701,22 @@
 /obj/machinery/light/rogue/candle/r,
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/indoors)
+"qj" = (
+/obj/item/book/rogue/bibble{
+	pixel_x = 5;
+	pixel_y = 9
+	},
+/obj/item/handheld_bell{
+	pixel_x = -14;
+	pixel_y = 11
+	},
+/obj/structure/table/church/m,
+/turf/open/floor/rogue/concrete,
+/area/rogue/indoors/town/church/chapel)
+"qH" = (
+/obj/structure/roguemachine/churchvendor,
+/turf/closed/wall/mineral/rogue/decostone,
+/area/rogue/indoors/town/church/chapel)
 "qI" = (
 /obj/structure/table/wood{
 	dir = 1;
@@ -1028,6 +1093,17 @@
 /obj/item/storage/roguebag,
 /turf/open/floor/rogue/blocks/newstone/alt,
 /area/rogue/indoors/town/physician)
+"zK" = (
+/obj/item/candle/candlestick/gold/lit{
+	pixel_x = 4;
+	pixel_y = 12
+	},
+/obj/structure/table/church/end,
+/turf/open/floor/rogue/concrete,
+/area/rogue/indoors/town/church/chapel)
+"zM" = (
+/turf/closed/wall/mineral/rogue/decostone/long/east_west,
+/area/rogue/indoors/town/church/chapel)
 "Ab" = (
 /obj/machinery/light/rogue/candle/floorcandle/pink,
 /obj/structure/roguemachine/scrapper/tailor,
@@ -1210,6 +1286,9 @@
 /obj/structure/chair/arrestchair/church,
 /turf/open/floor/rogue/blocks/newstone/alt,
 /area/rogue/indoors/town/manor)
+"DD" = (
+/turf/closed/wall/mineral/rogue/decostone/end/east,
+/area/rogue/indoors/town/church/chapel)
 "DO" = (
 /obj/structure/table/wood{
 	icon_state = "longtable_mid";
@@ -1368,6 +1447,13 @@
 /obj/machinery/light/rogue/candle/blue,
 /turf/open/floor/rogue/blocks/stonered/tiny,
 /area/rogue/indoors)
+"Hh" = (
+/obj/structure/roguewindow/stained/yellow,
+/turf/open/floor/rogue/concrete,
+/area/rogue/indoors/town/church/chapel)
+"HK" = (
+/turf/closed/wall/mineral/rogue/decostone/end/north,
+/area/rogue/indoors/town/church/chapel)
 "HO" = (
 /obj/structure/table/wood{
 	dir = 1;
@@ -1416,6 +1502,26 @@
 /obj/structure/table/vtable,
 /turf/open/floor/carpet/royalblack,
 /area/rogue/indoors)
+"IP" = (
+/turf/open/floor/rogue/church,
+/area/rogue/indoors/town/church/chapel)
+"Jw" = (
+/obj/machinery/light/rogue/candle/r,
+/turf/open/floor/rogue/churchbrick,
+/area/rogue/indoors/town/church/import)
+"JN" = (
+/obj/effect/decal/cobbleedge{
+	dir = 1;
+	icon_state = "borderfall"
+	},
+/turf/open/floor/rogue/church,
+/area/rogue/indoors/town/church/chapel)
+"JO" = (
+/obj/structure/stairs{
+	dir = 1
+	},
+/turf/open/floor/rogue/church,
+/area/rogue/indoors/town/church/chapel)
 "Ka" = (
 /obj/effect/landmark/quest_spawner/generic,
 /turf/open/floor/rogue/cobble,
@@ -1513,6 +1619,10 @@
 	},
 /turf/open/floor/rogue/dirt,
 /area/rogue/outdoors)
+"MC" = (
+/obj/structure/fluff/psycross/astrata/golden,
+/turf/open/floor/rogue/churchrough,
+/area/rogue/indoors/town/church/chapel)
 "ME" = (
 /obj/structure/roguemachine/vaultbank/merchant,
 /turf/open/floor/rogue/blocks/newstone/alt,
@@ -1587,6 +1697,9 @@
 	},
 /turf/open/floor/rogue/blocks/stonered/tiny,
 /area/rogue/indoors)
+"Oa" = (
+/turf/closed/wall/mineral/rogue/decostone/end,
+/area/rogue/indoors/town/church/chapel)
 "Of" = (
 /obj/structure/fluff/railing/corner/north_east,
 /turf/closed/mineral/random/rogue,
@@ -1698,6 +1811,13 @@
 /obj/item/rogueweapon/stoneaxe,
 /turf/open/floor/rogue/grass,
 /area/rogue/outdoors)
+"RI" = (
+/obj/effect/decal/edge{
+	color = "#3f3f3f";
+	dir = 8
+	},
+/turf/open/floor/rogue/hexstone,
+/area/rogue/indoors/town/church/chapel)
 "Sc" = (
 /obj/machinery/gear_painter,
 /turf/open/floor/rogue/dirt/road,
@@ -1712,6 +1832,12 @@
 /obj/item/rogueweapon/huntingknife/idagger,
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/indoors)
+"Sr" = (
+/obj/structure/stairs/stone{
+	dir = 4
+	},
+/turf/open/floor/rogue/church,
+/area/rogue/indoors/town/church/chapel)
 "Sy" = (
 /obj/structure/table/optable,
 /obj/item/storage/belt/rogue/surgery_bag/full,
@@ -1742,6 +1868,13 @@
 /obj/structure/flora/roguegrass/bush,
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/outdoors/rtfield)
+"Ts" = (
+/obj/effect/decal/edge{
+	color = "#3f3f3f";
+	dir = 4
+	},
+/turf/open/floor/rogue/hexstone,
+/area/rogue/indoors/town/church/chapel)
 "TN" = (
 /turf/closed/wall/mineral/rogue/stonebrick,
 /area/rogue/indoors)
@@ -1772,6 +1905,23 @@
 /obj/item/kitchen/rollingpin,
 /turf/open/floor/rogue/blocks/stonered/tiny,
 /area/rogue/indoors)
+"UE" = (
+/turf/open/floor/rogue/churchrough{
+	density = 1
+	},
+/area/rogue/indoors/town/church/chapel)
+"UG" = (
+/obj/effect/decal/edge{
+	color = "#3f3f3f";
+	dir = 8
+	},
+/obj/effect/decal/cobbleedge{
+	dir = 1;
+	icon_state = "borderfall"
+	},
+/obj/structure/chair/bench/church/smallbench,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/indoors/town/church/chapel)
 "UL" = (
 /obj/structure/table/wood{
 	icon_state = "longtable"
@@ -1788,6 +1938,13 @@
 /mob/living/simple_animal/hostile/retaliate/rogue/goatmale,
 /turf/open/floor/rogue/hay,
 /area/rogue/indoors)
+"UU" = (
+/obj/effect/decal/carpet{
+	pixel_y = 12
+	},
+/obj/effect/landmark/start/bishop,
+/turf/open/floor/rogue/concrete,
+/area/rogue/indoors/town/church/chapel)
 "UX" = (
 /obj/item/natural/worms/leech,
 /obj/item/natural/worms/leech{
@@ -1822,6 +1979,17 @@
 "Vz" = (
 /turf/open/water/river/flow/north,
 /area/rogue/outdoors)
+"VA" = (
+/obj/effect/decal/edge{
+	color = "#3f3f3f";
+	dir = 1
+	},
+/obj/effect/decal/cobbleedge{
+	dir = 1;
+	icon_state = "borderfall"
+	},
+/turf/open/floor/rogue/concrete,
+/area/rogue/indoors/town/church/chapel)
 "VD" = (
 /obj/structure/fluff/customsign{
 	desc = "COURIER QUEST"
@@ -1845,6 +2013,9 @@
 "Wh" = (
 /mob/living/simple_animal/hostile/retaliate/rogue/swine/hog,
 /turf/open/floor/rogue/hay,
+/area/rogue/indoors)
+"Wt" = (
+/turf/closed/wall/mineral/rogue/decostone,
 /area/rogue/indoors)
 "WK" = (
 /obj/structure/fluff/railing/wood{
@@ -1881,6 +2052,12 @@
 /obj/machinery/light/rogue/oven/south,
 /turf/open/floor/rogue/blocks/stonered/tiny,
 /area/rogue/indoors)
+"XI" = (
+/obj/structure/altar,
+/turf/open/floor/rogue/churchrough{
+	density = 1
+	},
+/area/rogue/indoors/town/church/chapel)
 "XN" = (
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/indoors/town/dwarfin)
@@ -1948,6 +2125,9 @@
 /obj/structure/roguemachine/steward_export,
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/outdoors)
+"Zh" = (
+/turf/open/floor/rogue/concrete,
+/area/rogue/indoors/town/church/chapel)
 "Zu" = (
 /turf/open/floor/rogue/concrete,
 /area/rogue/indoors/town/warehouse)
@@ -3950,7 +4130,7 @@ ne
 or
 Xu
 Vk
-TN
+Wt
 EG
 CZ
 MU
@@ -3960,8 +4140,8 @@ CZ
 IE
 CZ
 Kn
-CZ
-AX
+rT
+vq
 vq
 vq
 vq
@@ -4002,7 +4182,7 @@ ne
 AO
 AO
 AO
-zo
+Wt
 yN
 CZ
 hG
@@ -4012,8 +4192,8 @@ CZ
 xO
 CZ
 Xs
-CZ
-AX
+rT
+vq
 vq
 mq
 cY
@@ -4054,7 +4234,7 @@ ne
 AO
 AO
 AO
-zo
+Wt
 AM
 CZ
 uk
@@ -4064,9 +4244,9 @@ CZ
 Qg
 CZ
 Nt
-CZ
-CZ
-cY
+rT
+rT
+vq
 cY
 cY
 cY
@@ -4106,7 +4286,7 @@ ne
 AO
 AO
 AO
-zo
+Wt
 ia
 CZ
 Pc
@@ -4116,9 +4296,9 @@ CZ
 Ql
 CZ
 aS
-CZ
-CZ
-cY
+rT
+rT
+vq
 cY
 cY
 cY
@@ -4158,7 +4338,7 @@ dn
 AO
 AO
 AO
-zo
+Wt
 wd
 CZ
 pJ
@@ -4168,9 +4348,9 @@ CZ
 qI
 CZ
 dN
-CZ
-ov
-cY
+rT
+rT
+vq
 cY
 cY
 cY
@@ -4210,25 +4390,25 @@ dB
 AO
 AO
 AO
-zo
-zo
-zo
-zo
-zo
-zo
-zo
-zo
-zo
-zo
-zo
-zo
-AO
-AO
-AO
-AO
-AO
-AO
-AO
+Wt
+Wt
+Wt
+Oa
+ad
+ad
+ad
+ad
+ad
+HK
+Sr
+Sr
+Oa
+ik
+ad
+ik
+HK
+vq
+cY
 AO
 AO
 AO
@@ -4265,22 +4445,22 @@ AO
 AO
 AO
 AO
-AO
-AO
-AO
-AO
-AO
-AO
-AO
-AO
-AO
-AO
-AO
-AO
-AO
-AO
-AO
-AO
+DD
+MC
+hc
+Ts
+Ts
+JO
+IP
+IP
+IP
+hP
+eb
+ke
+eb
+hP
+vq
+cY
 AO
 AO
 AO
@@ -4315,25 +4495,25 @@ dB
 dB
 dB
 dB
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-dB
+AO
+AO
+Hh
+UE
+VA
+Zh
+mS
+JN
+IP
+IP
+IP
+aC
+eb
+eb
+eb
+hP
+vq
+cY
+AO
 dB
 dB
 dB
@@ -4367,25 +4547,25 @@ dB
 dB
 dB
 dB
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-dB
+AO
+AO
+zM
+XI
+VA
+UU
+qj
+by
+IP
+IP
+IP
+qH
+eb
+eb
+eb
+hP
+vq
+cY
+AO
 dB
 dB
 dB
@@ -4419,25 +4599,25 @@ dB
 dB
 dB
 dB
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-dB
+AO
+AO
+Hh
+UE
+VA
+Zh
+zK
+JN
+IP
+IP
+IP
+aC
+eb
+eb
+eb
+hP
+vq
+cY
+AO
 dB
 dB
 dB
@@ -4471,25 +4651,25 @@ dB
 dB
 dB
 dB
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-dB
+AO
+AO
+ov
+MC
+UG
+RI
+RI
+JO
+IP
+IP
+IP
+hP
+eb
+Jw
+eb
+hP
+vq
+cY
+AO
 dB
 dB
 dB
@@ -4523,25 +4703,25 @@ dB
 dB
 dB
 dB
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-dB
+AO
+AO
+Oa
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+ik
+ad
+ik
+HK
+cY
+cY
+AO
 dB
 dB
 dB

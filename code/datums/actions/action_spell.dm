@@ -42,6 +42,12 @@
 	var/obj/effect/proc_holder/spell/S = target
 	return S.can_cast(owner, feedback = FALSE)
 
+/datum/action/spell_action/spell/get_display_desc(mob/user)
+	if(istype(target, /obj/effect/proc_holder/spell/invoked/resurrect))
+		var/obj/effect/proc_holder/spell/invoked/resurrect/revival = target
+		return revival.get_display_desc(user)
+	return ..()
+
 /// Updates maptext on all viewer buttons. Used by the legacy spell recharge system.
 /datum/action/spell_action/proc/update_all_maptext(cd_time)
 	for(var/datum/hud/hud as anything in viewers)
@@ -50,8 +56,9 @@
 
 /datum/action/spell_action/proc/examine(mob/user)
 	var/list/inspec = list("<br><span class='notice'><b>[name]</b></span>")
-	if(desc)
-		inspec += "\n[desc]"
+	var/display_desc = get_display_desc(owner)
+	if(display_desc)
+		inspec += "\n[display_desc]"
 	var/obj/effect/proc_holder/spell/S = target
 	if(istype(S))
 		var/list/stats = S.get_spell_statistics(user)

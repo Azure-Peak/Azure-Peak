@@ -321,6 +321,9 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 	var/vorpal = FALSE
 	/// aspects of prima materia for alchemical use. see prima_materia.dm
 	var/list/materia = list()
+	var/church_relic_patron
+	var/church_relic_guarded = FALSE
+	var/obj/effect/dummy/lighting_obj/church_relic/church_relic_light
 
 /obj/item/Initialize(mapload)
 	. = ..()
