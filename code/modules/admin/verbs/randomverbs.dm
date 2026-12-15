@@ -1,3 +1,22 @@
+/client/proc/cmd_admin_add_divine_favor()
+	set category = "Admin.Special"
+	set name = "Add Divine Favor"
+	set desc = "Add divine favor to the church's shared pool."
+
+	if(!check_rights(R_ADMIN))
+		return
+
+	var/amount = input(usr, "How much divine favor should be added?", "Add Divine Favor") as num|null
+	if(isnull(amount) || !check_rights(R_ADMIN))
+		return
+	if(!GLOB.church_favor.add(amount, "DIVINE BLESSING"))
+		to_chat(src, span_warning("Enter an amount greater than zero."))
+		return
+
+	log_admin("[key_name(src)] added [amount] divine favor to the church.")
+	message_admins(span_adminnotice("[key_name_admin(src)] added [amount] divine favor to the church."))
+	SSblackbox.record_feedback("tally", "admin_verb", 1, "Add Divine Favor")
+
 /client/proc/cmd_admin_drop_everything(mob/M in GLOB.mob_list)
 	set category = null
 	set name = "Drop Everything"

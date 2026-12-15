@@ -531,6 +531,18 @@
 	desc = "This accursed collar saps my energy, weakening my body..."
 	icon_state = "collar"
 
+/datum/status_effect/debuff/church_sanctuary
+	id = "church_sanctuary"
+	alert_type = /atom/movable/screen/alert/status_effect/debuff/church_sanctuary
+	effectedstats = list(STATKEY_STR = -3, STATKEY_PER = -3, STATKEY_INT = -3, STATKEY_WIL = -3, STATKEY_CON = -3, STATKEY_SPD = -3, STATKEY_LCK = -3)
+	duration = -1
+	needs_processing = FALSE
+
+/atom/movable/screen/alert/status_effect/debuff/church_sanctuary
+	name = "Sanctuary's Rebuke"
+	desc = "The Ten's sacred grounds greatly weaken your body and suppress your patron's influence."
+	icon_state = "excommunication"
+
 /// RESURRECTION DEBUFFS
 /datum/status_effect/debuff/revived
 	id = "revived" //For revive - your body DIDN'T rot, but it did suffer damage. Unlike being rotted, this one is only timed. Not forever.
