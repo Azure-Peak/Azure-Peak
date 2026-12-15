@@ -42,11 +42,13 @@
 		"Wyzard... Caster!",
 		"Focus, Rgggh... Kill the Wyzard!",
 		"Mage! Kill the... Hhhrr... Mage!",
+		",w Magos! Kill... Them!",
 	)
 	saw_priest = list(
 		"Cleric... Kill!",
 		"Kill... Rgghh... Priest!",
 		"They've a... Cleric Kill... first!",
+		",w Cleric! Kill... First!",
 	)
 	saw_archer = list(
 		"Archer! Rush... Kill!",
