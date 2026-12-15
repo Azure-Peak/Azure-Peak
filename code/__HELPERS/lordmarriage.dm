@@ -281,7 +281,6 @@ GLOBAL_LIST_INIT(ducal_consort_pronouns, list())
 			GLOB.ducal_consort_pronouns += SHE_HER
 		if(DUCAL_AFFECTION_NONBINARY in affections)
 			GLOB.ducal_consort_pronouns += list(THEY_THEM, IT_ITS)
-	consort.allowed_sexes = list(MALE, FEMALE)
 	consort.total_positions = relationship == DUCAL_RELATIONSHIP_MARRIED ? 1 : 0
 	consort.spawn_positions = consort.total_positions
 	suitor.total_positions = relationship == DUCAL_RELATIONSHIP_SINGLE ? 2 : 0
