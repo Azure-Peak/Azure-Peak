@@ -430,6 +430,11 @@
 	desc = "[desc] A small blood tax of [primary_resource_cost] blood."
 	return ..()
 
+/datum/action/cooldown/spell/gnoll/abduct/Grant(mob/grant_to)
+	. = ..()
+	if(!destination_turf)
+		destination_turf = get_turf(grant_to)
+
 /datum/action/cooldown/spell/gnoll/abduct/cast(atom/cast_on)
 	. = ..()
 	var/mob/living/carbon/human/user = owner

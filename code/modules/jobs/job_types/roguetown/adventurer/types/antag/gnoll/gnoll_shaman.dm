@@ -32,13 +32,23 @@
 		/datum/skill/craft/cooking = SKILL_LEVEL_JOURNEYMAN,
 	)
 	category_tags = list(CTAG_GNOLL)
+	subclass_spells = list(
+		/datum/action/cooldown/spell/gnoll/claws,
+		/datum/action/cooldown/spell/gnoll/howl,
+		/datum/action/cooldown/spell/gnoll/consume,
+		/datum/action/cooldown/spell/gnoll/abduct/shaman,
+		/datum/action/cooldown/spell/gnoll/track,
+		/obj/effect/proc_holder/spell/invoked/resurrect/graggar/gnoll,
+		/datum/action/cooldown/spell/gnoll/seal_wounds,
+		/datum/action/cooldown/spell/gnoll/death_sense,
+		/datum/action/cooldown/spell/gnoll/blood_cocoon,
+		/datum/action/cooldown/spell/convert_heretic,
+	)
 	cmode_music = 'sound/music/combat_graggar.ogg'
 
 /datum/outfit/job/roguetown/gnoll/shaman
 	overlayer_type = /obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/overlayer/shaman
 	underlayer_type = /obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/underlayer/shaman
-	abduct_spell_type = /datum/action/cooldown/spell/gnoll/abduct/shaman
-	class_spells = list(/obj/effect/proc_holder/spell/invoked/resurrect/graggar/gnoll, /datum/action/cooldown/spell/gnoll/seal_wounds, /datum/action/cooldown/spell/gnoll/death_sense, /datum/action/cooldown/spell/gnoll/blood_cocoon)
 
 /datum/outfit/job/roguetown/gnoll/shaman/pre_equip(mob/living/carbon/human/H)
 	..()
@@ -47,4 +57,3 @@
 	r_hand = /obj/item/ritechalk
 	var/datum/devotion/C = new /datum/devotion(H, H.patron)
 	C.grant_miracles(H, cleric_tier = CLERIC_T4, passive_gain = CLERIC_REGEN_MINOR, start_maxed = TRUE)
-	H.mind.AddSpell(new /datum/action/cooldown/spell/convert_heretic)

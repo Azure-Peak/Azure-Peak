@@ -26,9 +26,17 @@
 		/datum/skill/misc/hunting = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/labor/butchering = SKILL_LEVEL_NOVICE,
 	)
+	subclass_spells = list(
+		/datum/action/cooldown/spell/gnoll/claws,
+		/datum/action/cooldown/spell/gnoll/howl,
+		/datum/action/cooldown/spell/gnoll/consume,
+		/datum/action/cooldown/spell/gnoll/abduct,
+		/datum/action/cooldown/spell/gnoll/track,
+		/datum/action/cooldown/spell/gnoll/trackless,
+		/datum/action/cooldown/spell/gnoll/relentless,
+	)
 	cmode_music = 'sound/music/combat_graggar.ogg'
 
 /datum/outfit/job/roguetown/gnoll/generic
 	overlayer_type = /obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/overlayer/generic
 	underlayer_type = /obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/underlayer/generic
-	class_spells = list(/datum/action/cooldown/spell/gnoll/trackless, /datum/action/cooldown/spell/gnoll/relentless)

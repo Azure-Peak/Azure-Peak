@@ -28,10 +28,18 @@
 		/datum/skill/labor/butchering = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/craft/cooking = SKILL_LEVEL_NOVICE,
 	)
+	subclass_spells = list(
+		/datum/action/cooldown/spell/gnoll/claws/champion,
+		/datum/action/cooldown/spell/gnoll/howl,
+		/datum/action/cooldown/spell/gnoll/consume,
+		/datum/action/cooldown/spell/gnoll/abduct,
+		/datum/action/cooldown/spell/gnoll/track,
+		/datum/action/cooldown/spell/gnoll/trackless,
+		/datum/action/cooldown/spell/graggar/rush/gnoll,
+		/datum/action/cooldown/spell/gnoll/pack_tactics,
+	)
 	cmode_music = 'sound/music/cmode/antag/combat_thewall.ogg'
 
 /datum/outfit/job/roguetown/gnoll/champion
 	overlayer_type = /obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/overlayer/champion
 	underlayer_type = /obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/underlayer/champion
-	claws_spell_type = /datum/action/cooldown/spell/gnoll/claws/champion
-	class_spells = list(/datum/action/cooldown/spell/gnoll/trackless, /datum/action/cooldown/spell/graggar/rush/gnoll, /datum/action/cooldown/spell/gnoll/pack_tactics)
