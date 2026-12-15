@@ -41,6 +41,11 @@ GLOBAL_LIST_INIT(npc_patron_amulets, list(
 	/datum/patron/divine/malum = /obj/item/clothing/neck/roguetown/psicross/malum,
 ))
 
+GLOBAL_LIST_INIT(npc_steel_upgrades, list(
+	/obj/item/rogueweapon/shield/iron = /obj/item/rogueweapon/shield/tower/metal,
+	/obj/item/rogueweapon/shield/heater = /obj/item/rogueweapon/shield/tower/metal,
+))
+
 GLOBAL_LIST_INIT(npc_parts, build_npc_parts())
 
 /proc/build_npc_parts()

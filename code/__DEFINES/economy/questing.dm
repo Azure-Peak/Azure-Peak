@@ -320,9 +320,6 @@
 #define NOTORIOUS_BOUNTY_NAME_ROLLS 5
 #define NOTORIOUS_BOUNTY_SKIRMISH_HELP "Proclaiming will send the best of the foes after you, meaning they will have steel-equivalence armor."
 #define NOTORIOUS_BOUNTY_SKIRMISH_PAY_MULT 1.25
-// Iron armor integrity x 4/3 lands on the steel defines
-#define NOTORIOUS_BOUNTY_MAINTAINED_INTEGRITY_MULT (4/3)
-#define NOTORIOUS_BOUNTY_MAINTAINED_PREFIX "well-maintained"
 
 #define NOTORIOUS_BOUNTY_REINFORCE_TP 140
 #define NOTORIOUS_BOUNTY_REINFORCE_CAP 7

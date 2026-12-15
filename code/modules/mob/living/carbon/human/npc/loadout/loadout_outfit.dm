@@ -1,10 +1,22 @@
 /datum/outfit/npc
 	name = "NPC"
 	var/list/loadouts
+	var/list/steel_swaps
 
 /datum/outfit/npc/pre_equip(mob/living/carbon/human/H, visualsOnly = FALSE)
 	. = ..()
 	apply_loadouts(H, visualsOnly)
+	if(HAS_TRAIT(H, TRAIT_NPC_STEEL_KIT))
+		upgrade_to_steel()
+
+/datum/outfit/npc/post_equip(mob/living/carbon/human/H, visualsOnly = FALSE)
+	. = ..()
+	if(visualsOnly || !length(steel_swaps))
+		return
+	for(var/obj/item/gear in H.get_equipped_items(TRUE) + H.held_items)
+		var/source_type = steel_swaps[gear.type]
+		if(source_type)
+			gear.AddComponent(/datum/component/scavenged, H, source_type)
 
 /datum/outfit/npc/proc/apply_loadouts(mob/living/carbon/human/H, visualsOnly = FALSE)
 	for(var/path in loadouts)
@@ -13,3 +25,26 @@
 			continue
 		loadout.apply(src, H, visualsOnly)
 
+/datum/outfit/npc/proc/upgrade_to_steel()
+	steel_swaps = list()
+	for(var/slot in GLOB.npc_loadout_slots)
+		var/source_type = vars[slot]
+		var/steel_type = steel_upgrade_for(source_type)
+		if(!steel_type)
+			continue
+		steel_swaps[steel_type] = source_type
+		vars[slot] = steel_type
+
+/datum/outfit/npc/proc/steel_upgrade_for(path)
+	if(!ispath(path, /obj/item))
+		return null
+	if(GLOB.npc_steel_upgrades[path])
+		return GLOB.npc_steel_upgrades[path]
+	var/parent_path = type2parent(path)
+	if("[parent_path]/iron" != "[path]")
+		return null
+	var/obj/item/iron_item = path
+	var/obj/item/steel_item = parent_path
+	if(initial(iron_item.smeltresult) != /obj/item/ingot/iron || initial(steel_item.smeltresult) != /obj/item/ingot/steel)
+		return null
+	return parent_path

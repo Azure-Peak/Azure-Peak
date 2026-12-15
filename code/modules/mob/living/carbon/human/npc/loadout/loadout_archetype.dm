@@ -118,7 +118,7 @@ GLOBAL_LIST_INIT(npc_crafting_skills, list(
 		npc_body.finish(H)
 
 /datum/npc_archetype/proc/weaken_chest_armor(mob/living/carbon/human/H)
-	if(chest_armor_integrity_mult >= 1 || threat_point >= THREAT_DEADLY)
+	if(chest_armor_integrity_mult >= 1 || threat_point >= THREAT_DEADLY || HAS_TRAIT(H, TRAIT_NPC_STEEL_KIT))
 		return
 	var/obj/item/clothing/strongest
 	var/best_rating = -1

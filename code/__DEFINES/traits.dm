@@ -949,6 +949,7 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 #define TRAIT_FRESHSPAWN "freshspawn"
 #define TRAIT_CONTRACT_HOSTILE "contract_hostile"
 #define TRAIT_CONTRACT_SPAWNED "contract_spawned"
+#define TRAIT_NPC_STEEL_KIT "npc_steel_kit"
 #define TRAIT_RELAYING_ATTACKER "relaying_attacker"
 #define TRAIT_CHARGE_AIRBORNE "charge_airborne"
 #define TRAIT_FAKEDEATH			"Fake Death" //Makes the owner appear as dead to most forms of medical examination

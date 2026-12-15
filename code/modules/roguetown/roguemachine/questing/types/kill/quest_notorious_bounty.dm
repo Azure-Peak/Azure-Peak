@@ -434,23 +434,11 @@
 	if(!goon)
 		return null
 	grant_darkvision(goon)
-	var/datum/weakref/goon_ref = WEAKREF(goon)
-	goon_refs += goon_ref
+	goon_refs += WEAKREF(goon)
 	total_spawned_tp += initial_threat_point(goon.type)
 	if(proclaimed)
-		addtimer(CALLBACK(src, PROC_REF(maintain_gear), goon_ref), CONTRACT_GEAR_MARK_DELAY)
+		ADD_TRAIT(goon, TRAIT_NPC_STEEL_KIT, CONTRACT_SPAWN_TRAIT)
 	return goon
-
-/datum/quest/kill/notorious_bounty/proc/maintain_gear(datum/weakref/fighter_ref)
-	var/mob/living/carbon/human/fighter = fighter_ref?.resolve()
-	if(!proclaimed || !istype(fighter) || fighter.stat == DEAD)
-		return
-	var/list/armor_layers = fighter.get_equipped_items()
-	if(fighter.skin_armor)
-		armor_layers += fighter.skin_armor
-	for(var/obj/item/clothing/worn in armor_layers)
-		if(worn.has_armor_value())
-			worn.AddComponent(/datum/component/well_maintained, fighter)
 
 /datum/quest/kill/notorious_bounty/estimate_mob_count()
 	return 1
@@ -479,6 +467,8 @@
 		var/mob/living/carbon/human/human_boss = boss
 		human_boss.set_npc_gender(outlaw_gender)
 	grant_darkvision(boss)
+	if(proclaimed)
+		ADD_TRAIT(boss, TRAIT_NPC_STEEL_KIT, CONTRACT_SPAWN_TRAIT)
 	boss.npc_tactics = NPC_TACTICS_ELITE
 	boss.AddComponent(/datum/component/notorious_combatant, src, outlaw_name)
 	var/datum/weakref/boss_ref = WEAKREF(boss)
@@ -487,8 +477,6 @@
 		leash_origin = get_turf(boss)
 	addtimer(CALLBACK(src, PROC_REF(rename_quest_boss), boss_ref, outlaw_name), QUEST_BOSS_RENAME_DELAY)
 	addtimer(CALLBACK(src, PROC_REF(preserve_boss_corpse), boss_ref), QUEST_BOSS_RENAME_DELAY)
-	if(proclaimed)
-		addtimer(CALLBACK(src, PROC_REF(maintain_gear), boss_ref), CONTRACT_GEAR_MARK_DELAY)
 	return boss
 
 /datum/quest/kill/notorious_bounty/proc/pick_extra_boss_type()
