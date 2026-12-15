@@ -33,7 +33,6 @@
 
 	var/original_pixel_y = 0 // so we can go back to our old position
 	var/floating = FALSE
-	var/hadtrait = FALSE // failsafe for if someone has silent footsteps so we don't remove it when they stop floating
 
 #define FLOATING_STATUS "status_effect_floating"
 
