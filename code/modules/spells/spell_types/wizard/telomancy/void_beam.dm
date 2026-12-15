@@ -117,7 +117,6 @@
 	return ..()
 
 /datum/action/cooldown/spell/void_beam/start_casting(client/source, atom/_target, turf/location, control, params)
-	SIGNAL_HANDLER
 	if(!beam_busy)
 		return ..()
 	var/list/modifiers = params2list(params)
