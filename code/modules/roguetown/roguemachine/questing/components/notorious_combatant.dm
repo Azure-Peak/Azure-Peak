@@ -29,11 +29,19 @@
 		/obj/item/needle,
 	))
 	var/mob/living/outlaw = parent
-	if(ishuman(outlaw))
-		stow_needle(outlaw)
 	for(var/obj/item/supply in outlaw.GetAllContents(/obj/item))
 		if(is_type_in_typecache(supply, supply_types))
 			supply.AddComponent(/datum/component/notorious_supply, outlaw)
+
+/datum/component/notorious_combatant/proc/bind_taken_over_gear()
+	var/mob/living/outlaw = parent
+	if(QDELETED(outlaw))
+		return
+	var/datum/component/contract_spawn/contract = outlaw.GetComponent(/datum/component/contract_spawn)
+	contract?.mark_gear()
+	if(ishuman(outlaw))
+		stow_needle(outlaw)
+	bind_supplies()
 
 /datum/component/notorious_combatant/proc/stow_needle(mob/living/carbon/human/outlaw)
 	if(length(outlaw.GetAllContents(/obj/item/needle)))
@@ -66,6 +74,7 @@
 	outlaw.set_cmode(FALSE)
 	outlaw.key = chosen.key
 	taken_over = TRUE
+	addtimer(CALLBACK(src, PROC_REF(bind_taken_over_gear)), CONTRACT_GEAR_MARK_DELAY)
 	record_notorious_play(outlaw.ckey)
 	outlaw.stop_sound_channel(CHANNEL_LOBBYMUSIC)
 	if(outlaw.client && outlaw.ai_controller)
