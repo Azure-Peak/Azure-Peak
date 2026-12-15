@@ -43,7 +43,6 @@
 		/datum/virtue/utility/prowler,
 		/datum/virtue/utility/drover, // No raising chicken you powergamer
 		/datum/virtue/utility/riding, // Illegal, sire
-		/datum/virtue/utility/hollow,
 		/datum/virtue/items/arsonist,
 		/datum/virtue/thief/drug_runner,
 		)
