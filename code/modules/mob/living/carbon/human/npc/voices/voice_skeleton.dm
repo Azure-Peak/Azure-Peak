@@ -1,31 +1,29 @@
 /datum/npc_voice/skeleton
 	language = ",w"
 	engage = list(
-		"*rage",
-		"*rage",
+		",w Enemy...",
 		"*rage",
 	)
 	lost_target = list(
-		"Run...?",
-		"Who...?",
-		"Where...?",
-		"What...?",
-		"Nothing...?",
+		",w Run...?",
+		",w Who...?",
+		",w Where...?",
+		",w What...?",
+		",w Nothing...?",
 	)
 	taunt = list(
-		"Kill...",
-		"Fight...",
-		"Destroy...",
+		",w Kill...",
+		",w Fight...",
+		",w Destroy...",
 		"*laugh",
 		"*laugh",
 	)
 	call_help = list(
-		"To... Arms!",
-		"Rise... To arms!",
+		",w To... Arms!",
+		",w Rise... To arms!",
 	)
 
 /datum/npc_voice/skeleton/smart
-	//language = ",w" //meant to be between common and not-common
 	engage = list(
 		"Your death... Will be swift...",
 		"Prepare... Thyself...",
