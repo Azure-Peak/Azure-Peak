@@ -3661,6 +3661,7 @@
 #include "code\modules\spells\spell_types\wizard\kinesis\_kinesis.dm"
 #include "code\modules\spells\spell_types\wizard\kinesis\breach.dm"
 #include "code\modules\spells\spell_types\wizard\kinesis\breach_storm.dm"
+#include "code\modules\spells\spell_types\wizard\kinesis\kinesis_npc.dm"
 #include "code\modules\spells\spell_types\wizard\kinesis\kinetic_pulse.dm"
 #include "code\modules\spells\spell_types\wizard\kinesis\mass_fetch_repel.dm"
 #include "code\modules\spells\spell_types\wizard\kinesis\repulse.dm"
