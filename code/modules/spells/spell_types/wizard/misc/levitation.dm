@@ -1,3 +1,5 @@
+#define FLOATING_STATUS "status_effect_floating"
+
 /datum/action/cooldown/spell/levitation
 	name = "Levitation"
 	desc = "Casting this spell allows you to float whimsically (a small amount in the air). Gravity sadly will still affect you, but your footsteps will be silent. (You will also be off balanced for the duration that you float.)"
@@ -34,8 +36,6 @@
 	var/original_pixel_y = 0 // so we can go back to our old position
 	var/floating = FALSE
 
-#define FLOATING_STATUS "status_effect_floating"
-
 /datum/action/cooldown/spell/levitation/cast(mob/living/user)
 	. = ..()
 	if(!ishuman(user))
@@ -65,3 +65,5 @@
 		spellcaster.apply_status_effect(STATUS_EFFECT_OFFBALANCED, 2 SECONDS)
 		to_chat(user, span_notice("I descend back to the ground."))
 		return TRUE
+
+#undef FLOATING_STATUS
