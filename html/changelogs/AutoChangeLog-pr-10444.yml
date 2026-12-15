@@ -1,0 +1,4 @@
+author: "moltosotto"
+delete-after: True
+changes:
+  - balance: "Makes the Adventurer Yogi's version of Restoration more useful by lessening the base CD to 15s."
