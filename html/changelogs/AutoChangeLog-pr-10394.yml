@@ -1,0 +1,6 @@
+author: "radarseas"
+delete-after: True
+changes:
+  - bugfix: "Matthios is holding me hostage with a churn wealthy to my head to fix his amulets again, Send help. The deed is done."
+  - balance: "Ornate amulets of Matthios now can be worn in any slots, albeit they only provide effects in the ring/wrists/neck slots. Removing them will still remove your effects until one is worn back in a correct slot."
+  - code_imp: "completely refactored how the Matthios gilded amulet works, instead of summoning an entirely new item its a self-contained item now."
