@@ -92,6 +92,7 @@
 	B.frag_damage = frag_damage
 	B.pillar_lifetime = pillar_lifetime
 	B.firer = H
+	B.def_zone = H.zone_selected || BODY_ZONE_CHEST
 	B.preparePixelProjectile(aim, H)
 	B.fire()
 
@@ -171,6 +172,7 @@
 	icon = 'icons/obj/magic_projectiles.dmi'
 	icon_state = "boulder"
 	damage = SPELL_DMG(100)
+	def_zone = BODY_ZONE_CHEST
 	nodamage = FALSE
 	damage_type = BRUTE
 	woundclass = BCLASS_BLUNT

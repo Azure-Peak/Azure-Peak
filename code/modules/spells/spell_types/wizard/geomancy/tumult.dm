@@ -71,8 +71,8 @@
 /datum/action/cooldown/spell/tumult/toggle_alt_mode(mob/user)
 	if(rolling)
 		return FALSE
+	. = ..()
 	cooldown_time = (current_mode == TUMULT_MODE_CHARGE) ? charge_cooldown : erupt_cooldown
-	return ..()
 
 /datum/action/cooldown/spell/tumult/cast(atom/cast_on)
 	cooldown_time = (current_mode == TUMULT_MODE_CHARGE) ? charge_cooldown : erupt_cooldown
