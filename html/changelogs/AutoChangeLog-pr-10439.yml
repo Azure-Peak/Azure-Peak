@@ -1,5 +1,0 @@
-author: "radarseas"
-delete-after: True
-changes:
-  - bugfix: "fixes smart skeles using bandit lines"
-  - rscadd: "adds some more voicelines to skeles + zombie reactions (its mostly just *rage and *sigh for zombies)"

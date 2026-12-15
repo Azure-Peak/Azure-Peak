@@ -1,5 +1,0 @@
-author: "FreeStylaLT"
-delete-after: True
-changes:
-  - bugfix: "Fixed limbguard not stopping stamina regen in some circumstances."
-  - balance: "Limbguard startup delay increased slightly."

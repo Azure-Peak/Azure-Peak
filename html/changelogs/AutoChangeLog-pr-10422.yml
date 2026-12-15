@@ -1,4 +1,0 @@
-author: "WeNeedMorePhoron"
-delete-after: True
-changes:
-  - bugfix: "Fixed moved() and crossed() signals being called twice, increasing the chance of something like thorn brekaing on steps, effects on move triggering twice etc."
