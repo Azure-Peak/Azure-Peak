@@ -1,32 +1,313 @@
-/mob/proc/lord_suitor_choice()
-	
-	var/datum/job/suitor_job = SSjob.GetJob("Suitor")
+GLOBAL_VAR(ducal_heir_relationship)
+GLOBAL_VAR(ducal_lineage_ruler)
+GLOBAL_VAR(ducal_lineage_ruler_mind)
+GLOBAL_VAR(ducal_relationship_status)
+GLOBAL_VAR_INIT(ducal_lineage_revision, 0)
+GLOBAL_LIST_INIT(ducal_relationship_choices, list("Married", "Single", "Widowed"))
+GLOBAL_LIST_INIT(ducal_affection_choices, list("Men", "Women", "Both"))
+GLOBAL_LIST_INIT(ducal_heir_choices, list("Children", "Siblings", "Nieces / Nephews"))
 
-	if (suitor_job.total_positions > 0) //Safety for if the duke far travels and another duke replaces them.
+/mob/var/datum/ducal_lineage_menu/ducal_lineage_menu
+/mob/living/var/ducal_lineage_notified_revision = 0
+/mob/living/carbon/human/var/datum/ducal_surname_offer/ducal_surname_offer
+/mob/living/carbon/human/var/ducal_spawn_setup_role
+/mob/living/carbon/human/var/ducal_spawn_ready = FALSE
+
+/mob/living/carbon/human/proc/queue_ducal_spawn_setup()
+	if(ducal_spawn_setup_role || !(job in list("Grand Duke", "Prince", "Consort")) || mind?.assigned_role != job)
 		return
+	ducal_spawn_setup_role = job
+	invoke_after_loadout(CALLBACK(src, PROC_REF(schedule_ducal_spawn_setup)))
 
+/mob/living/carbon/human/proc/schedule_ducal_spawn_setup()
+	// Allow the class selection handler to close before displaying royal choices.
+	addtimer(CALLBACK(src, PROC_REF(finish_ducal_spawn_setup)), 1)
+
+/mob/living/carbon/human/proc/finish_ducal_spawn_setup()
+	if(QDELETED(src) || job != ducal_spawn_setup_role || mind?.assigned_role != ducal_spawn_setup_role)
+		return
+	ducal_spawn_ready = TRUE
+	switch(job)
+		if("Grand Duke")
+			var/list/prefs = mind?.job_subprefs?["Grand Duke"]
+			if(!islist(prefs) || !valid_ducal_lineage(prefs["relationship"], prefs["affections"], prefs["heirs"]) || !apply_ducal_lineage(src, prefs["relationship"], prefs["affections"], prefs["heirs"]))
+				open_ducal_lineage()
+		if("Prince")
+			RegisterSignal(src, COMSIG_MOB_LOGIN, PROC_REF(on_ducal_heir_login))
+			notify_ducal_heir(src, src)
+			offer_ducal_surname()
+		if("Consort")
+			offer_ducal_surname()
+
+/mob/living/carbon/human/proc/on_ducal_heir_login()
+	SIGNAL_HANDLER
+	notify_ducal_heir(src, src)
+
+/mob/living/carbon/human/proc/offer_ducal_surname()
+	if(ducal_surname_offer)
+		qdel(ducal_surname_offer)
+	ducal_surname_offer = new(src)
+	ducal_surname_offer.show_prompt()
+
+/datum/ducal_surname_offer
+	var/mob/living/carbon/human/owner
+	var/role
+	var/surname
+	var/warned_waiting = FALSE
+
+/datum/ducal_surname_offer/New(mob/living/carbon/human/new_owner)
+	owner = new_owner
+	role = owner.job
+	RegisterSignal(owner, COMSIG_MOB_LOGIN, PROC_REF(on_login))
+	RegisterSignal(owner, COMSIG_PARENT_QDELETING, PROC_REF(on_owner_deleted))
+	RegisterSignal(SSdcs, COMSIG_TICKER_RULERMOB_SET, PROC_REF(on_ruler_set))
+
+/datum/ducal_surname_offer/Destroy()
+	if(owner)
+		UnregisterSignal(owner, list(COMSIG_MOB_LOGIN, COMSIG_PARENT_QDELETING))
+		if(owner.ducal_surname_offer == src)
+			owner.ducal_surname_offer = null
+		owner = null
+	UnregisterSignal(SSdcs, COMSIG_TICKER_RULERMOB_SET)
+	return ..()
+
+/datum/ducal_surname_offer/proc/on_login()
+	SIGNAL_HANDLER
+	show_prompt()
+
+/datum/ducal_surname_offer/proc/on_owner_deleted()
+	SIGNAL_HANDLER
+	qdel(src)
+
+/datum/ducal_surname_offer/proc/on_ruler_set()
+	SIGNAL_HANDLER
+	if(!surname)
+		show_prompt()
+
+/datum/ducal_surname_offer/proc/show_prompt()
+	if(!owner.client)
+		return
+	if(owner.job != role || owner.mind?.assigned_role != role)
+		qdel(src)
+		return
+	if(!surname)
+		var/mob/ruler = SSticker.rulermob
+		if(!ruler)
+			if(!warned_waiting)
+				to_chat(owner, span_notice("When a Grand Duke arrives, I may choose whether to take their surname."))
+				warned_waiting = TRUE
+			return
+		surname = get_lord_surname(ruler.real_name)
+		if(!surname)
+			to_chat(owner, span_warning("The Grand Duke's surname could not be determined."))
+			return
+		UnregisterSignal(SSdcs, COMSIG_TICKER_RULERMOB_SET)
+	to_chat(owner, span_notice("Would I like to take the Grand Duke's surname, [html_encode(surname)]? <a href='?src=[REF(src)];ducal_surname=yes'>\[Yes\]</a> | <a href='?src=[REF(src)];ducal_surname=no'>\[No\]</a>"))
+
+/datum/ducal_surname_offer/Topic(href, list/href_list)
+	. = ..()
+	if(usr != owner || !owner.client || !surname)
+		return
+	var/choice = href_list["ducal_surname"]
+	if(!(choice in list("yes", "no")))
+		return
+	if(owner.job != role || owner.mind?.assigned_role != role)
+		to_chat(owner, span_warning("This surname choice is no longer available for my role."))
+	else if(choice == "yes")
+		give_lord_surname(owner, FALSE, surname)
+		to_chat(owner, span_notice("I am known as [html_encode(owner.real_name)]."))
+	else
+		to_chat(owner, span_notice("I will keep my own name."))
+	qdel(src)
+
+/mob/proc/open_ducal_lineage()
+	if(SSticker.rulermob != src)
+		if(ducal_lineage_menu)
+			qdel(ducal_lineage_menu)
+		return
 	if(!client)
-		addtimer(CALLBACK(src, PROC_REF(lord_suitor_choice)), 50)
+		addtimer(CALLBACK(src, PROC_REF(open_ducal_lineage)), 50)
 		return
-	var/suitor_choice = list("dismissed (Suitors Disabled)","welcome (Suitors Enabled)")
-	var/choice = input(src, "Suitors are...", "ROGUETOWN - Suitor Options") as anything in suitor_choice
-	switch(choice)
-		if("welcome (Suitors Enabled)")
-			suitor_job.total_positions = 2
-			suitor_job.spawn_positions = 2
-/mob/proc/lord_marriage_choice()
-	
-	var/datum/job/consort_job = SSjob.GetJob("Consort")
+	if(!ducal_lineage_menu)
+		ducal_lineage_menu = new(src)
+	ducal_lineage_menu.ui_interact(src)
 
-	if (consort_job.total_positions > 0) //same safety i suppose
-		return
+/datum/ducal_lineage_menu
+	var/mob/owner
+	var/relationship
+	var/affections
+	var/heirs
+	var/confirmed = FALSE
 
-	if(!client)
-		addtimer(CALLBACK(src, PROC_REF(lord_marriage_choice)), 50)
+/datum/ducal_lineage_menu/New(mob/new_owner)
+	owner = new_owner
+
+/datum/ducal_lineage_menu/Destroy()
+	SStgui.close_uis(src)
+	if(owner?.ducal_lineage_menu == src)
+		owner.ducal_lineage_menu = null
+	owner = null
+	return ..()
+
+/datum/ducal_lineage_menu/ui_state(mob/user)
+	return GLOB.always_state
+
+/datum/ducal_lineage_menu/ui_interact(mob/user, datum/tgui/ui)
+	if(user != owner || SSticker.rulermob != owner)
 		return
-	var/marriage_choice = list("alone (Consort Disabled)","supported (Consort Enabled)")
-	var/choice = input(src, "I stand...", "ROGUETOWN - Consort Options") as anything in marriage_choice
-	switch(choice)
-		if("supported (Consort Enabled)")
-			consort_job.total_positions = 1
-			consort_job.spawn_positions = 1
+	ui = SStgui.try_update_ui(user, src, ui)
+	if(!ui)
+		ui = new(user, src, "DucalLineage", "Your Story and Lineage")
+		if(!ui.open())
+			qdel(ui)
+			addtimer(CALLBACK(user, TYPE_PROC_REF(/mob, open_ducal_lineage)), 50)
+
+/datum/ducal_lineage_menu/ui_close(mob/user)
+	. = ..()
+	var/reopen = !confirmed && !QDELETED(src) && user == owner && SSticker.rulermob == owner
+	qdel(src)
+	if(reopen)
+		addtimer(CALLBACK(user, TYPE_PROC_REF(/mob, open_ducal_lineage)), 50)
+
+/datum/ducal_lineage_menu/ui_data(mob/user)
+	return list(
+		"relationship" = relationship,
+		"affections" = affections,
+		"heirs" = heirs,
+	)
+
+/datum/ducal_lineage_menu/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
+	if(..())
+		return TRUE
+	if(usr != owner || SSticker.rulermob != owner)
+		return TRUE
+
+	switch(action)
+		if("relationship")
+			if(params["choice"] in GLOB.ducal_relationship_choices)
+				relationship = params["choice"]
+				return TRUE
+		if("affections")
+			if(relationship == "Married" && (params["choice"] in GLOB.ducal_affection_choices))
+				affections = params["choice"]
+				return TRUE
+		if("heirs")
+			if(params["choice"] in GLOB.ducal_heir_choices)
+				heirs = params["choice"]
+				return TRUE
+		if("confirm")
+			if(!apply_ducal_lineage(owner, relationship, affections, heirs))
+				return TRUE
+			confirmed = TRUE
+			ui.close()
+			return TRUE
+	return FALSE
+
+/proc/valid_ducal_lineage(relationship, affections, heirs)
+	return (relationship in GLOB.ducal_relationship_choices) && (heirs in GLOB.ducal_heir_choices) && (relationship != "Married" || (affections in GLOB.ducal_affection_choices))
+
+/proc/apply_ducal_lineage(mob/owner, relationship, affections, heirs)
+	if(SSticker.rulermob != owner)
+		return FALSE
+	if(!valid_ducal_lineage(relationship, affections, heirs))
+		to_chat(owner, span_warning("Your court choices are invalid. Please choose them again."))
+		return FALSE
+	var/datum/job/consort = SSjob.GetJob("Consort")
+	var/datum/job/suitor = SSjob.GetJob("Suitor")
+	if(!consort || !suitor)
+		to_chat(owner, span_warning("The court positions could not be found. Please notify an administrator."))
+		return FALSE
+	if(!configure_ducal_court(consort, suitor, relationship, affections))
+		to_chat(owner, span_warning("Your court choices are invalid. Please choose them again."))
+		return FALSE
+	GLOB.ducal_heir_relationship = heirs
+	GLOB.ducal_lineage_ruler = owner.real_name
+	GLOB.ducal_lineage_ruler_mind = owner.mind
+	GLOB.ducal_relationship_status = relationship
+	GLOB.ducal_lineage_revision++
+	for(var/mob/living/carbon/human/heir as anything in GLOB.human_list)
+		if(heir.job == "Prince" && heir.mind?.assigned_role == "Prince")
+			notify_ducal_heir(heir, heir)
+	to_chat(owner, span_notice("Your story and lineage have been recorded."))
+	return TRUE
+
+/proc/configure_ducal_court(datum/job/consort, datum/job/suitor, relationship, affections)
+	if(!(relationship in GLOB.ducal_relationship_choices))
+		return FALSE
+	if(relationship == "Married" && !(affections in GLOB.ducal_affection_choices))
+		return FALSE
+	consort.allowed_sexes = relationship == "Married" && affections == "Men" ? list(MALE) : relationship == "Married" && affections == "Women" ? list(FEMALE) : list(MALE, FEMALE)
+	consort.total_positions = relationship == "Married" ? 1 : 0
+	consort.spawn_positions = consort.total_positions
+	suitor.total_positions = relationship == "Single" ? 2 : 0
+	suitor.spawn_positions = suitor.total_positions
+	return TRUE
+
+/proc/ducal_family_role(mob/living/carbon/human/person)
+	if(!person.mind)
+		return null
+	if(GLOB.ducal_lineage_ruler_mind == person.mind)
+		return "Ruler"
+	if(GLOB.ducal_relationship_status == "Married" && person.job == "Consort" && person.mind.assigned_role == "Consort")
+		return "Consort"
+	if(person.job == "Prince" && person.mind.assigned_role == "Prince")
+		return "Heir"
+	return null
+
+/proc/ducal_family_relationship(viewer_role, target_role, heirs, target_pronouns)
+	var/list/terms
+	if(viewer_role == "Heir" && target_role == "Heir")
+		terms = list("brother", "sister", "sibling")
+	else if(viewer_role == "Heir" && (target_role == "Ruler" || target_role == "Consort"))
+		switch(heirs)
+			if("Children")
+				terms = list("father", "mother", "parent")
+			if("Siblings")
+				terms = target_role == "Ruler" ? list("brother", "sister", "sibling") : list("brother-in-law", "sister-in-law", "sibling-in-law")
+			if("Nieces / Nephews")
+				terms = target_role == "Ruler" ? list("uncle", "aunt", "parent's sibling") : list("uncle-in-law", "aunt-in-law", "parent's sibling-in-law")
+	else if(target_role == "Heir" && (viewer_role == "Ruler" || viewer_role == "Consort"))
+		switch(heirs)
+			if("Children")
+				terms = list("son", "daughter", "child")
+			if("Siblings")
+				terms = viewer_role == "Ruler" ? list("brother", "sister", "sibling") : list("brother-in-law", "sister-in-law", "sibling-in-law")
+			if("Nieces / Nephews")
+				terms = viewer_role == "Ruler" ? list("nephew", "niece", "sibling's child") : list("nephew-in-law", "niece-in-law", "sibling-in-law's child")
+	else if((viewer_role == "Ruler" && target_role == "Consort") || (viewer_role == "Consort" && target_role == "Ruler"))
+		terms = list("husband", "wife", "spouse")
+	if(!terms)
+		return null
+	var/term_index = 3
+	if(target_pronouns == HE_HIM)
+		term_index = 1
+	else if(target_pronouns == SHE_HER)
+		term_index = 2
+	return "My [terms[term_index]]."
+
+/proc/get_ducal_heir_message(relationship)
+	switch(relationship)
+		if("Children")
+			return "Whether by birth or merely adopted into the royal family, you are counted among the Grand Duke's children, raised as their own and entrusted with the legacy of the crown."
+		if("Siblings")
+			return "You are the Grand Duke's sibling, kin to the reigning house and a member of the royal bloodline. The Grand Duke has yet to produce any children of their own, and in their passing, the crown will fall to you."
+		if("Nieces / Nephews")
+			return "You are the Grand Duke's niece/nephew, born to their late sibling. With no living siblings or children of their own, you are next in line to inherit the crown."
+	return null
+
+/proc/get_ducal_heir_preview(relationship)
+	return get_ducal_heir_message(relationship) || "The Grand Duke is away. Make your own story until they return."
+
+/proc/notify_ducal_heir(mob/living/carbon/human/heir, mob/recipient)
+	if(heir.job != "Prince" || heir.mind?.assigned_role != "Prince" || !heir.ducal_spawn_ready || !recipient?.client)
+		return
+	if(!GLOB.ducal_heir_relationship || !GLOB.ducal_lineage_ruler)
+		return
+	if(heir.ducal_lineage_notified_revision == GLOB.ducal_lineage_revision)
+		return
+	var/message = get_ducal_heir_message(GLOB.ducal_heir_relationship)
+	if(!message)
+		return
+	heir.ducal_lineage_notified_revision = GLOB.ducal_lineage_revision
+	heir.mind?.store_memory(message)
+	to_chat(recipient, span_notice(message))

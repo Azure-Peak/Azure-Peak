@@ -961,7 +961,12 @@
 
 		if(ishuman(user))
 			var/mob/living/carbon/human/H = user
-			if(H.marriedto == name)
+			var/family_relation
+			if(H != src)
+				family_relation = ducal_family_relationship(ducal_family_role(H), ducal_family_role(src), GLOB.ducal_heir_relationship, pronouns)
+				if(family_relation)
+					. += span_love(family_relation)
+			if(H.marriedto == name && !(family_relation in list("My husband.", "My wife.", "My spouse.")))
 				. += span_love("It's my spouse.")
 
 		if(HAS_TRAIT(user, TRAIT_JUSTICARSIGHT) && !HAS_TRAIT(src, TRAIT_DECEIVING_MEEKNESS))
