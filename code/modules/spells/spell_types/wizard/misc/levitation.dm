@@ -61,5 +61,7 @@
 		// remove the offbalance
 		var/old_sts = spellcaster.has_status_effect(STATUS_EFFECT_OFFBALANCED)
 		spellcaster.remove_status_effect(old_sts)
+		// oh right just in case some Smart Guy tries to be Funny and Haha Break the Game. Fuck You
+		spellcaster.apply_status_effect(STATUS_EFFECT_OFFBALANCED, 2 SECONDS)
 		to_chat(user, span_notice("I descend back to the ground."))
 		return TRUE
