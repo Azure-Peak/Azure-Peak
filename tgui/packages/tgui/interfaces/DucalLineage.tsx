@@ -45,7 +45,7 @@ const heirs = [
   ],
 ];
 
-const affections = ['Men', 'Women', 'Other'];
+const affections = ['Men', 'Women', 'Others'];
 
 export const DucalLineage = () => {
   const { act, data } = useBackend<Data>();
