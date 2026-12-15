@@ -40,6 +40,7 @@ SUBSYSTEM_DEF(regionthreat)
 			),
 			_notorious_faction_weights = list(
 				QUEST_FACTION_DOPPELGANGER = 20,
+				QUEST_FACTION_GNOLL = 10,
 			),
 			_tp_budget_multiplier = 1.0,
 			_delivery_reward_multiplier = 1.5,
@@ -64,6 +65,7 @@ SUBSYSTEM_DEF(regionthreat)
 			),
 			_notorious_faction_weights = list(
 				QUEST_FACTION_DOPPELGANGER = 20,
+				QUEST_FACTION_GNOLL = 10,
 			),
 			_tp_budget_multiplier = 1.5,
 			_delivery_reward_multiplier = 1.5,
@@ -89,6 +91,7 @@ SUBSYSTEM_DEF(regionthreat)
 			),
 			_notorious_faction_weights = list(
 				QUEST_FACTION_DOPPELGANGER = 20,
+				QUEST_FACTION_GNOLL = 10,
 			),
 			_tp_budget_multiplier = 1.2,
 			_delivery_reward_multiplier = 1.8,
@@ -116,6 +119,7 @@ SUBSYSTEM_DEF(regionthreat)
 			),
 			_notorious_faction_weights = list(
 				QUEST_FACTION_DOPPELGANGER = 20,
+				QUEST_FACTION_GNOLL = 10,
 			),
 			_tp_budget_multiplier = 1.5,
 			_delivery_reward_multiplier = 2.0,

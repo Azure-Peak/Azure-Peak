@@ -558,9 +558,10 @@
 
 /datum/quest/kill/notorious_bounty/proc/name_with_class(shown_name, mob/living/outlaw)
 	var/datum/npc_archetype/archetype = get_npc_part(outlaw.npc_archetype)
-	if(!archetype?.name)
+	var/class_name = archetype?.name || outlaw.advjob
+	if(!class_name)
 		return shown_name
-	return "[shown_name] ([archetype.name])"
+	return "[shown_name] ([class_name])"
 
 /datum/quest/kill/notorious_bounty/proc/describe_hunters()
 	var/mob/living/bearer = quest_receiver_reference?.resolve()

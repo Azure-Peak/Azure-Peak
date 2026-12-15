@@ -1,0 +1,34 @@
+/datum/quest_faction/gnoll
+	id = QUEST_FACTION_GNOLL
+	name_singular = "gnoll"
+	name_plural = "gnolls"
+	group_word = "pack"
+	faction_tag = FACTION_ORCS
+	category = FACTION_CAT_HUMANOID
+	patron_name = "Graggar"
+	cmode_music = 'sound/music/combat_graggar.ogg'
+	mob_types = list(
+		/mob/living/carbon/human/species/gnoll/notorious/pack = 40,
+	)
+	boss_mob_types = list(
+		/mob/living/carbon/human/species/gnoll/notorious = 100,
+	)
+	crime_weights = list(
+		/datum/quest_crime/murder_stealth = 10,
+		/datum/quest_crime/cattle_lifting = 8,
+		/datum/quest_crime/pilgrim_slaughter = 6,
+		/datum/quest_crime/poaching_land = 6,
+		/datum/quest_crime/murder_watch = 6,
+		/datum/quest_crime/tomb_desecration = 4,
+		/datum/quest_crime/priestly_blood = 4,
+		/datum/quest_crime/inhumen_invocation = 4,
+	)
+
+/datum/quest_faction/gnoll/roll_boss_gender()
+	return pick(MALE, FEMALE)
+
+/datum/quest_faction/gnoll/pick_boss_name(gender)
+	return gnoll_pack_name()
+
+/proc/gnoll_pack_name()
+	return "[pick(GLOB.wolf_prefixes)] [pick(GLOB.wolf_suffixes)]"
