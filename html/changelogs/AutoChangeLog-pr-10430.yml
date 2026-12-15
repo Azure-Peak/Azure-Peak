@@ -1,0 +1,4 @@
+author: "WeNeedMorePhoron"
+delete-after: True
+changes:
+  - rscadd: "When you join as a class that is restricted by faith or virtues / vice it will show what is blocking you."
