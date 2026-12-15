@@ -19,6 +19,8 @@
 	obfuscated_job = TRUE
 
 	advclass_cat_rolls = list(CTAG_GNOLL = 20)
+	job_traits = list(TRAIT_OUTLAW)
+	preview_species = /datum/species/gnoll
 	PQ_boost_divider = 10
 	round_contrib_points = 2
 
