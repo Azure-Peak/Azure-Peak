@@ -1,4 +1,5 @@
 #define DUCAL_RELATIONSHIP_MARRIED "Married"
+#define DUCAL_RELATIONSHIP_POLYGAMOUS "Polygamous"
 #define DUCAL_RELATIONSHIP_SINGLE "Single"
 #define DUCAL_RELATIONSHIP_WIDOWED "Widowed"
 #define DUCAL_AFFECTION_MEN "Men"
@@ -13,7 +14,7 @@ GLOBAL_VAR(ducal_lineage_ruler)
 GLOBAL_VAR(ducal_lineage_ruler_mind)
 GLOBAL_VAR(ducal_relationship_status)
 GLOBAL_VAR_INIT(ducal_lineage_revision, 0)
-GLOBAL_LIST_INIT(ducal_relationship_choices, list(DUCAL_RELATIONSHIP_MARRIED, DUCAL_RELATIONSHIP_SINGLE, DUCAL_RELATIONSHIP_WIDOWED))
+GLOBAL_LIST_INIT(ducal_relationship_choices, list(DUCAL_RELATIONSHIP_MARRIED, DUCAL_RELATIONSHIP_POLYGAMOUS, DUCAL_RELATIONSHIP_SINGLE, DUCAL_RELATIONSHIP_WIDOWED))
 GLOBAL_LIST_INIT(ducal_affection_choices, list(DUCAL_AFFECTION_MEN, DUCAL_AFFECTION_WOMEN, DUCAL_AFFECTION_NONBINARY))
 GLOBAL_LIST_INIT(ducal_heir_choices, list(DUCAL_HEIR_RELATIONSHIP_CHILDREN, DUCAL_HEIR_RELATIONSHIP_SIBLINGS, DUCAL_HEIR_RELATIONSHIP_NIECES_NEPHEWS))
 GLOBAL_LIST_INIT(ducal_consort_pronouns, list())
@@ -202,7 +203,7 @@ GLOBAL_LIST_INIT(ducal_consort_pronouns, list())
 				return TRUE
 		if("affections")
 			var/choice = params["choice"]
-			if(relationship == DUCAL_RELATIONSHIP_MARRIED && (choice in GLOB.ducal_affection_choices))
+			if((relationship == DUCAL_RELATIONSHIP_MARRIED || relationship == DUCAL_RELATIONSHIP_POLYGAMOUS) && (choice in GLOB.ducal_affection_choices))
 				if(choice in affections)
 					affections -= choice
 				else
@@ -239,7 +240,7 @@ GLOBAL_LIST_INIT(ducal_consort_pronouns, list())
 /proc/valid_ducal_lineage(relationship, affections, heirs)
 	if(!(relationship in GLOB.ducal_relationship_choices) || !(heirs in GLOB.ducal_heir_choices))
 		return FALSE
-	if(relationship == DUCAL_RELATIONSHIP_MARRIED)
+	if(relationship == DUCAL_RELATIONSHIP_MARRIED || relationship == DUCAL_RELATIONSHIP_POLYGAMOUS)
 		return valid_ducal_affection_selection(affections)
 	return TRUE
 
@@ -271,19 +272,21 @@ GLOBAL_LIST_INIT(ducal_consort_pronouns, list())
 /proc/configure_ducal_court(datum/job/consort, datum/job/suitor, relationship, affections)
 	if(!(relationship in GLOB.ducal_relationship_choices))
 		return FALSE
-	if(relationship == DUCAL_RELATIONSHIP_MARRIED && !valid_ducal_affection_selection(affections))
+	var/has_consort = relationship == DUCAL_RELATIONSHIP_MARRIED || relationship == DUCAL_RELATIONSHIP_POLYGAMOUS
+	var/has_suitors = relationship == DUCAL_RELATIONSHIP_SINGLE || relationship == DUCAL_RELATIONSHIP_POLYGAMOUS
+	if(has_consort && !valid_ducal_affection_selection(affections))
 		return FALSE
 	GLOB.ducal_consort_pronouns = list()
-	if(relationship == DUCAL_RELATIONSHIP_MARRIED)
+	if(has_consort)
 		if(DUCAL_AFFECTION_MEN in affections)
 			GLOB.ducal_consort_pronouns += HE_HIM
 		if(DUCAL_AFFECTION_WOMEN in affections)
 			GLOB.ducal_consort_pronouns += SHE_HER
 		if(DUCAL_AFFECTION_NONBINARY in affections)
 			GLOB.ducal_consort_pronouns += list(THEY_THEM, IT_ITS)
-	consort.total_positions = relationship == DUCAL_RELATIONSHIP_MARRIED ? 1 : 0
+	consort.total_positions = has_consort ? 1 : 0
 	consort.spawn_positions = consort.total_positions
-	suitor.total_positions = relationship == DUCAL_RELATIONSHIP_SINGLE ? 2 : 0
+	suitor.total_positions = has_suitors ? 2 : 0
 	suitor.spawn_positions = suitor.total_positions
 	return TRUE
 
@@ -303,7 +306,7 @@ GLOBAL_LIST_INIT(ducal_consort_pronouns, list())
 		return null
 	if(GLOB.ducal_lineage_ruler_mind == person.mind)
 		return "Ruler"
-	if(GLOB.ducal_relationship_status == DUCAL_RELATIONSHIP_MARRIED && person.job == "Consort" && person.mind.assigned_role == "Consort")
+	if((GLOB.ducal_relationship_status == DUCAL_RELATIONSHIP_MARRIED || GLOB.ducal_relationship_status == DUCAL_RELATIONSHIP_POLYGAMOUS) && person.job == "Consort" && person.mind.assigned_role == "Consort")
 		return "Consort"
 	if(person.job == "Prince" && person.mind.assigned_role == "Prince")
 		return "Heir"

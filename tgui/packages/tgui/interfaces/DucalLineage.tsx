@@ -21,6 +21,10 @@ type Data = {
 const relationships = [
   ['Married', 'I am wed, with a spouse - my consort.'],
   [
+    'Polygamous',
+    'I am wed, though the bonds of matrimony need not bind my affections to one alone. My court may yet entertain both a consort and other suitors who would seek my heart.',
+  ],
+  [
     'Single',
     'I have yet to marry, and may have to deal with suitors arriving to claim my hand.',
   ],
@@ -49,11 +53,12 @@ const affections = ['Men', 'Women', 'Others'];
 
 export const DucalLineage = () => {
   const { act, data } = useBackend<Data>();
-  const married = data.relationship === 'Married';
+  const consortEligible =
+    data.relationship === 'Married' || data.relationship === 'Polygamous';
   const canConfirm =
     !!data.relationship &&
     !!data.heirs &&
-    (!married || data.affections.length > 0);
+    (!consortEligible || data.affections.length > 0);
 
   return (
     <Window width={560} height={420} theme="parchment" canClose={false}>
@@ -84,11 +89,11 @@ export const DucalLineage = () => {
                   key={choice}
                   type="button"
                   aria-pressed={selected}
-                  disabled={!married}
+                  disabled={!consortEligible}
                   style={{
-                    ...subTabStyle(married && selected),
-                    opacity: married ? 1 : 0.4,
-                    cursor: married ? 'pointer' : 'default',
+                    ...subTabStyle(consortEligible && selected),
+                    opacity: consortEligible ? 1 : 0.4,
+                    cursor: consortEligible ? 'pointer' : 'default',
                   }}
                   onClick={() => act('affections', { choice })}
                 >

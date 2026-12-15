@@ -73,7 +73,7 @@ GLOBAL_LIST_EMPTY(lord_titles)
 		<hr/><b>Your story and lineage</b><br/>
 		<i>Complete these choices to skip the lineage prompt on spawn.</i><br/>
 		<b>My relationship status is:</b> <a href="?src=[REF(src)];ducal_relationship=1">[relationship]</a><br/>"}
-	if(relationship == DUCAL_RELATIONSHIP_MARRIED)
+	if(relationship == DUCAL_RELATIONSHIP_MARRIED || relationship == DUCAL_RELATIONSHIP_POLYGAMOUS)
 		HTML += {"<b>My affections lay with:</b> [affections_display]<br/>"}
 		for(var/choice_index in 1 to length(GLOB.ducal_affection_choices))
 			var/choice = GLOB.ducal_affection_choices[choice_index]
@@ -81,7 +81,7 @@ GLOBAL_LIST_EMPTY(lord_titles)
 			HTML += "<a href='?src=[REF(src)];ducal_affection_toggle=[choice_index]'>[checkbox] [choice]</a> "
 		HTML += "<br/>"
 	else
-		HTML += {"<b>My affections lay with:</b> Only applicable when married<br/>"}
+		HTML += {"<b>My affections lay with:</b> Only applicable when married or polygamous<br/>"}
 	HTML += {"
 		<b>The heirs to the crown are my:</b> <a href="?src=[REF(src)];ducal_heirs=1">[heirs]</a><br/>
 		<center><a href="?src=[REF(src)];subprefsexit=1">EXIT</a>\t\t<a href="?src=[REF(src)];subprefsreset=1">RESET</a></center>"}
@@ -114,7 +114,7 @@ GLOBAL_LIST_EMPTY(lord_titles)
 		if(choice in choices)
 			roleprefs["relationship"] = choice == "Unset" ? null : choice
 			update_subprefs_window(usr)
-	if(href_list["ducal_affection_toggle"] && roleprefs["relationship"] == DUCAL_RELATIONSHIP_MARRIED)
+	if(href_list["ducal_affection_toggle"] && (roleprefs["relationship"] == DUCAL_RELATIONSHIP_MARRIED || roleprefs["relationship"] == DUCAL_RELATIONSHIP_POLYGAMOUS))
 		var/choice_index = text2num(href_list["ducal_affection_toggle"])
 		if(choice_index >= 1 && choice_index <= length(GLOB.ducal_affection_choices))
 			var/choice = GLOB.ducal_affection_choices[choice_index]
