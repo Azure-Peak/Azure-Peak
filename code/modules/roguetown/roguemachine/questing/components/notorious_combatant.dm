@@ -91,7 +91,7 @@
 	// Prevent the mob from getting instaambushed
 	outlaw.ambushable = FALSE
 	REMOVE_TRAIT(outlaw, TRAIT_NPC_EXAMINE, list(TRAIT_GENERIC, INNATE_TRAIT))
-	REMOVE_TRAIT(outlaw, TRAIT_LEECHIMMUNE, list(TRAIT_GENERIC, INNATE_TRAIT))
+	REMOVE_TRAIT(outlaw, TRAIT_LEECHIMMUNE, null)
 	var/datum/advclass/worn_class = outlaw.get_advclass_datum()
 	if(!worn_class || worn_class.tempo_capable)
 		ADD_TRAIT(outlaw, TRAIT_TEMPO, TRAIT_GENERIC)
