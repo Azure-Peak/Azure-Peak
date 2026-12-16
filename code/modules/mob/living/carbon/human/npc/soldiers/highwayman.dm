@@ -88,6 +88,10 @@
 	npc_archetype = /datum/npc_archetype/highwayman/caster/boss/cryomancer
 	boss_class = BOSS_CLASS_CRYOMANCER
 
+/mob/living/carbon/human/species/human/northern/highwayman/caster/boss/ferramancer
+	npc_archetype = /datum/npc_archetype/highwayman/caster/boss/ferramancer
+	boss_class = BOSS_CLASS_FERRAMANCER
+
 /mob/living/carbon/human/species/human/northern/highwayman/spellblade
 	npc_archetype = /datum/npc_archetype/highwayman/spellblade/mixed
 	threat_point = THREAT_DANGEROUS + THREAT_SPELLBLADE_PREMIUM

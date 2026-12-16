@@ -34,6 +34,25 @@
 		/datum/advclass/templar/maris
 	)
 
+/datum/job/roguetown/templar/after_spawn(mob/living/templar, mob/player, latejoin = TRUE)
+	. = ..()
+	if(ishuman(templar))
+		var/mob/living/carbon/human/H = templar
+		var/prev_real_name = H.real_name
+		var/prev_name = H.name
+		var/honorary = "Brother"
+		if(H.titles_pref == TITLES_F)
+			honorary = "Sister"
+		if(findtextEx(H.real_name, "[honorary] ") == 0)
+			H.real_name = "[honorary] [prev_real_name]"
+			H.name = "[honorary] [prev_name]"
+
+		for(var/X in peopleknowme)
+			for(var/datum/mind/MF in get_minds(X))
+				if(MF.known_people)
+					MF.known_people -= prev_real_name
+					H.mind.person_knows_me(MF)
+
 /datum/outfit/job/roguetown/templar
 	job_bitflag = BITFLAG_HOLY_WARRIOR
 	has_loadout = TRUE

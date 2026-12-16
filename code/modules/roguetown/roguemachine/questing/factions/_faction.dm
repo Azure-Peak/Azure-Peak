@@ -8,12 +8,18 @@ GLOBAL_LIST_EMPTY(quest_factions)
 	var/faction_tag
 	var/list/mob_types = list()
 	var/list/boss_mob_types = list()
+	var/list/lieutenant_mob_types
+	var/list/lieutenant_swaps
 	var/boss_name_file
+	var/boss_female_name_file
 	var/notorious_bounty_amount = 0
 	var/can_blockade = FALSE
+	var/can_notorious = TRUE
 	var/category = FACTION_CAT_HUMANOID
 	var/list/crime_weights
 	var/progress_noun = "malefactors"
+	var/patron_name
+	var/cmode_music = 'sound/music/cmode/antag/combat_thewall.ogg'
 	var/list/variant_chances
 	var/list/variant_factions
 	var/cached_average_tp
@@ -49,20 +55,24 @@ GLOBAL_LIST_EMPTY(quest_factions)
 			playable[path] = boss_mob_types[path]
 	return playable
 
-/datum/quest_faction/proc/pick_boss_name()
-	if(!boss_name_file)
+/datum/quest_faction/proc/roll_boss_gender()
+	return boss_female_name_file ? pick(MALE, FEMALE) : MALE
+
+/datum/quest_faction/proc/pick_boss_name(gender)
+	var/name_file = (gender == FEMALE && boss_female_name_file) ? boss_female_name_file : boss_name_file
+	if(!name_file)
 		return null
-	var/list/names = world.file2list(boss_name_file)
+	var/list/names = world.file2list(name_file)
 	if(!length(names))
 		return null
 	return pick(names)
 
-/datum/quest_faction/proc/generate_boss_name(boss_type)
-	var/list/templates = get_boss_class_titles(boss_type)
+/datum/quest_faction/proc/generate_boss_name(boss_type, gender)
+	var/list/templates = get_boss_class_titles(boss_type, gender)
 	if(!length(templates))
-		templates = get_boss_class_titles(pick_boss_mob_type())
+		templates = get_boss_class_titles(pick_boss_mob_type(), gender)
 	var/template = length(templates) ? pick(templates) : "%N"
-	var/name = pick_boss_name()
+	var/name = pick_boss_name(gender)
 	if(!name)
 		return "a notorious [name_singular]"
 	return replacetext(template, "%N", name)

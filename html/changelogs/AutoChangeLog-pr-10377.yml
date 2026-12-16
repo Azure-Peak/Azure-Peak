@@ -1,6 +1,0 @@
-author: "Ollanius"
-delete-after: True
-changes:
-  - rscadd: "Hankerchiefs, courtesy of @Beeunpoisoner. These are available in the loadout (for 2pt.) and as a weaveable recipe in five decorative variants."
-  - bugfix: "Tablecloths can now actually clean surfaces and messes, like regular pieces of cloth."
-  - balance: "Tablecloths and their forked pieces now have a wet value of '15', which means - when doused in water - they can theoretically clean about 50% more than a regular piece of cloth before needing another douse. Maids, rejoice!"

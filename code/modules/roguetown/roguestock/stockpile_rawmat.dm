@@ -5,6 +5,13 @@
 	item_type = /obj/item/grown/log/tree/small
 	trade_good_id = TRADE_GOOD_WOOD
 
+/datum/roguestock/stockpile/plank
+	market_target = MARKET_TARGET_BULK
+	name = "Plank"
+	desc = "Wooden planks cut from logs."
+	item_type = /obj/item/natural/wood/plank
+	trade_good_id = TRADE_GOOD_PLANK
+
 /datum/roguestock/stockpile/coal
 	market_target = MARKET_TARGET_BULK
 	name = "Coal"
@@ -71,7 +78,6 @@
 	trade_good_id = TRADE_GOOD_SILVER_ORE
 	market_stock = 0
 	market_target = MARKET_TARGET_RARE
-	market_never_supplies = TRUE
 
 /datum/roguestock/stockpile/cinnabar
 	market_target = MARKET_TARGET_MODEST

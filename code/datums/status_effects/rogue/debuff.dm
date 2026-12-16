@@ -531,6 +531,18 @@
 	desc = "This accursed collar saps my energy, weakening my body..."
 	icon_state = "collar"
 
+/datum/status_effect/debuff/church_sanctuary
+	id = "church_sanctuary"
+	alert_type = /atom/movable/screen/alert/status_effect/debuff/church_sanctuary
+	effectedstats = list(STATKEY_STR = -3, STATKEY_PER = -3, STATKEY_INT = -3, STATKEY_WIL = -3, STATKEY_CON = -3, STATKEY_SPD = -3, STATKEY_LCK = -3)
+	duration = -1
+	needs_processing = FALSE
+
+/atom/movable/screen/alert/status_effect/debuff/church_sanctuary
+	name = "Sanctuary's Rebuke"
+	desc = "The Ten's sacred grounds greatly weaken your body and suppress your patron's influence."
+	icon_state = "excommunication"
+
 /// RESURRECTION DEBUFFS
 /datum/status_effect/debuff/revived
 	id = "revived" //For revive - your body DIDN'T rot, but it did suffer damage. Unlike being rotted, this one is only timed. Not forever.
@@ -1422,3 +1434,21 @@
 
 /atom/movable/screen/alert/status_effect/debuff/knockout
 	name = "Drowsy"
+
+/datum/status_effect/debuff/notorious_fleeing
+	id = "notorious_fleeing"
+	alert_type = /atom/movable/screen/alert/status_effect/debuff/notorious_fleeing
+	needs_processing = FALSE
+
+/datum/status_effect/debuff/notorious_fleeing/on_apply()
+	. = ..()
+	owner.playsound_local(get_turf(owner), NOTORIOUS_BOUNTY_FLEE_SOUND, 100, FALSE, pressure_affected = FALSE)
+
+/datum/status_effect/debuff/notorious_fleeing/proc/update_clock(time_left, distance, direction)
+	if(!linked_alert)
+		return
+	linked_alert.update_countdown(max(time_left, 0))
+	linked_alert.desc = "The center of the fight is [distance] tiles [direction]."
+
+/atom/movable/screen/alert/status_effect/debuff/notorious_fleeing
+	name = "Fleeing"

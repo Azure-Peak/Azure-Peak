@@ -26,6 +26,11 @@
     color: rgba(240, 220, 170, 0.95);
   }
 
+  &--special {
+    color: rgba(230, 150, 90, 1);
+    font-weight: bold;
+  }
+
   &--active {
     color: rgba(240, 215, 150, 1);
     text-decoration: underline;
@@ -273,6 +278,18 @@
   margin: 6px 0;
   text-align: center;
   line-height: 1.25;
+}
+
+.ContractLedger .Dialog {
+  z-index: 10;
+}
+
+.ContractLedger__DetailsSection {
+  margin-bottom: 8px;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
 }
 
 .ContractLedger__CardFooter {

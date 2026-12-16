@@ -137,7 +137,7 @@
 		"Aavnr" = list( //Gender Neutral Fit Mostly
 			"cloak" = /obj/item/clothing/cloak/raincloak/furcloak,
 			"head" = /obj/item/clothing/head/roguetown/papakha,
-			"armor" = /obj/item/clothing/suit/roguetown/armor/leather/heavy/aristocratavar,
+			"armor" = /obj/item/clothing/suit/roguetown/armor/leather/heavy/aristocrataavnr,
 			"shirt" = /obj/item/clothing/suit/roguetown/shirt/undershirt/formal,
 			"shoes" = /obj/item/clothing/shoes/roguetown/boots/nobleboot/steppesman,
 			"pants" = /obj/item/clothing/under/roguetown/heavy_leather_pants/otavan/generic,

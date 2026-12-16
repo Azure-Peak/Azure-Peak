@@ -575,3 +575,22 @@ SUBSYSTEM_DEF(economy)
 	log_game("MARKET PURCHASE by [user.ckey]: [quantity] [D.name] (cost [cost]m)")
 	to_chat(user, span_notice("Bought [quantity] [D.name] from the market for [format_mammon(cost)]m."))
 	return cost
+
+/datum/controller/subsystem/economy/proc/set_royal_buy(mob/user, good_id, units, price)
+	var/datum/roguestock/D = find_stockpile_by_trade_good(good_id)
+	if(!D || D.market_never_buys)
+		return FALSE
+	if(!isnum(price) || !isnum(units))
+		return FALSE
+	var/market_price = D.market_bid(1)
+	price = clamp(round(price, STOCKPILE_PRICE_STEP), market_price, stockpile_price(market_price * ROYAL_BUY_MAX_PRICE_MULT))
+	units = clamp(round(units), 0, ROYAL_BUY_MAX_UNITS)
+	D.royal_buy_units = units
+	D.royal_buy_price = price
+	SStreasury.dirty_market_view(D)
+	log_game("ROYAL BUY by [user.ckey]: [units] [D.name] at [format_mammon(price)]m")
+	if(units)
+		to_chat(user, span_notice("The royal stockpile will buy [units] [D.name] at [format_mammon(price)]m."))
+	else
+		to_chat(user, span_notice("The royal stockpile no longer buys [D.name]."))
+	return TRUE

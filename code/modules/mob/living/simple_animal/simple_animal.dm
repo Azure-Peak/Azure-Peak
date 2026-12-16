@@ -18,6 +18,7 @@
 
 /mob/living/simple_animal
 	name = "animal"
+	npc_tactics = NPC_TACTICS_BASIC
 	icon = 'icons/mob/animal.dmi'
 	health = 20
 	maxHealth = 20
@@ -237,6 +238,8 @@
 		real_name = name
 	if(!loc)
 		stack_trace("Simple animal being instantiated in nullspace")
+	if(threat_point >= THREAT_DANGEROUS && npc_tactics == NPC_TACTICS_BASIC)
+		npc_tactics = NPC_TACTICS_TRAINED
 	apply_combat_skill()
 	apply_anatomy_traits()
 	if(length(diet))
@@ -685,6 +688,8 @@
 		// Spawn the item(s)
 		for(var/j in 1 to amount)
 			var/obj/item/I = new path(Tsec)
+			if(QDELETED(I))
+				continue
 			I.add_mob_blood(src)
 			if(istype(I,/obj/item/reagent_containers/food/snacks))
 				I.item_flags |= FRESH_FOOD_ITEM
@@ -715,8 +720,6 @@
 			if(rotstuff)
 				head_quality = -1
 			head.scale_butchering_quality(head_quality)
-			if(no_head_bounty)
-				head.sellprice = 0
 		to_chat(user, "<span class='notice'>I finish butchering: [butcher_summary(botch_count, normal_count, perfect_count, botch_chance, perfect_chance)].</span>")
 		if(user.mind)
 			user.mind.add_sleep_experience(/datum/skill/labor/butchering, user.STAINT * BUTCHERING_EXP_FINISH)
@@ -744,6 +747,8 @@
 
 		for(var/j in 1 to amount)
 			var/obj/item/I = new path(Tsec)
+			if(QDELETED(I))
+				continue
 			I.add_mob_blood(src)
 			if(istype(I, /obj/item/reagent_containers/food/snacks))
 				I.item_flags |= FRESH_FOOD_ITEM
@@ -759,8 +764,6 @@
 		if(rotstuff)
 			head_quality = -1
 		head.scale_butchering_quality(head_quality)
-		if(no_head_bounty)
-			head.sellprice = 0
 	gib()
 
 /mob/living/simple_animal/mark_contract_spawned(dust_corpse = TRUE)
@@ -1001,7 +1004,7 @@
 	update_transform()
 	update_mob_action_buttons()
 
-/mob/living/simple_animal/update_transform()
+/mob/living/simple_animal/update_transform(forcepixel, animate_offsets = FALSE, offset_time)
 	var/matrix/ntransform = matrix(transform) //aka transform.Copy()
 	var/changed = FALSE
 
