@@ -189,7 +189,7 @@
 		trim_cache(blended_gradient_cache, HAIR_GRADIENT_ICON_CACHE_LEN)
 	if(getEraseMaskHash())
 		var/erased_key = "gradient|[cache_key]|[standing.pixel_x]|[standing.pixel_y]"
-		blended_gradient = getErasedIcon(blended_gradient, gradient.icon_state, standing.pixel_x, standing.pixel_y, erased_key) || blended_gradient
+		blended_gradient = getErasedIcon(blended_gradient, "", standing.pixel_x, standing.pixel_y, erased_key) || blended_gradient
 	var/mutable_appearance/gradient_appear = mutable_appearance(blended_gradient)
 	gradient_appear.color = sanitize_hexcolor(gradient_color, 6, TRUE, "#FFFFFF")
 	standing.overlays += gradient_appear
