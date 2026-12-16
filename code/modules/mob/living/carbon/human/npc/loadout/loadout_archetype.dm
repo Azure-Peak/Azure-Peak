@@ -57,6 +57,7 @@ GLOBAL_LIST_INIT(npc_crafting_skills, list(
 	var/tactics
 	var/list/skills
 	var/outfit_type = /datum/outfit/npc
+	var/custom_fit_kit = FALSE
 	var/list/loadouts
 	var/list/variants
 	var/ai_controller
@@ -322,6 +323,7 @@ GLOBAL_LIST_INIT(npc_crafting_skills, list(
 /datum/npc_archetype/proc/build_outfit()
 	var/datum/outfit/npc/outfit = new outfit_type
 	outfit.loadouts = resolve_loadouts()
+	outfit.custom_fit_kit = custom_fit_kit
 	return outfit
 
 /datum/npc_archetype/proc/resolve_loadouts()

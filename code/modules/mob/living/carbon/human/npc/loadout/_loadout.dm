@@ -87,6 +87,7 @@ GLOBAL_LIST_INIT(npc_parts, build_npc_parts())
 	var/list/weapons
 	var/list/clear_slots
 	var/list/custom_fit_slots
+	var/list/bound_weapons
 	var/list/backpack_contents
 	var/list/magic_aspects
 	var/list/spells
@@ -145,6 +146,8 @@ GLOBAL_LIST_INIT(npc_parts, build_npc_parts())
 		outfit.vars[slot] = resolved
 		if(slot in custom_fit_slots)
 			LAZYOR(outfit.custom_fit_types, resolved)
+	for(var/path in bound_weapons)
+		LAZYOR(outfit.bound_types, path)
 	apply_weapons(outfit)
 	apply_backpack(outfit)
 	if(!visualsOnly)

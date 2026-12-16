@@ -3,6 +3,8 @@
 	var/list/loadouts
 	var/list/steel_swaps
 	var/list/custom_fit_types
+	var/list/bound_types
+	var/custom_fit_kit = FALSE
 
 /datum/outfit/npc/pre_equip(mob/living/carbon/human/H, visualsOnly = FALSE)
 	. = ..()
@@ -12,14 +14,18 @@
 
 /datum/outfit/npc/post_equip(mob/living/carbon/human/H, visualsOnly = FALSE)
 	. = ..()
-	if(visualsOnly || (!length(steel_swaps) && !length(custom_fit_types)))
+	if(visualsOnly)
+		return
+	if(!custom_fit_kit && !length(steel_swaps) && !length(custom_fit_types) && !length(bound_types))
 		return
 	for(var/obj/item/gear in H.get_equipped_items(TRUE) + H.held_items)
+		var/bound = (gear.type in bound_types)
+		if(bound || custom_fit_kit || (gear.type in custom_fit_types))
+			gear.AddComponent(/datum/component/custom_fit, H, bound)
+			continue
 		var/source_type = steel_swaps?[gear.type]
 		if(source_type)
 			gear.AddComponent(/datum/component/scavenged, H, source_type)
-		if(gear.type in custom_fit_types)
-			gear.AddComponent(/datum/component/custom_fit, H)
 
 /datum/outfit/npc/proc/apply_loadouts(mob/living/carbon/human/H, visualsOnly = FALSE)
 	for(var/path in loadouts)
