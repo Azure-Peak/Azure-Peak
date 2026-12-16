@@ -216,7 +216,7 @@
 			return
 		var/turf/hole = location.ScrapeAway(flags = CHANGETURF_INHERIT_AIR)
 		if(!istype(hole, /turf/open/transparent/openspace))
-			hole.add_atom_colour(CHAR_TINT, FIXED_COLOUR_PRIORITY)
+			hole?.add_atom_colour(CHAR_TINT, FIXED_COLOUR_PRIORITY)
 			return
 		for(var/atom/movable/AM in hole)
 			hole.zFall(AM)

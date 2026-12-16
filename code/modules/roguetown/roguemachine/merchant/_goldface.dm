@@ -436,9 +436,9 @@
 			"cultural_goods" = R.cultural_goods ? R.cultural_goods.Copy() : list(),
 			"cultural_pack_names" = cultural_pack_names(R.cultural_stock_pool),
 			"basic_buys" = filtered_pool_summary(R, FALSE, TRUE),
-			"rare_buys" = filtered_pool_summary(R, FALSE, FALSE),
+			"rare_buys" = filtered_pool_summary(R, FALSE, FALSE) + livestock_pool_summary(R, FALSE),
 			"basic_sells" = filtered_pool_summary(R, TRUE, TRUE),
-			"rare_sells" = filtered_pool_summary(R, TRUE, FALSE),
+			"rare_sells" = filtered_pool_summary(R, TRUE, FALSE) + livestock_pool_summary(R, TRUE),
 			"demanded_categories" = R.demanded_categories ? R.demanded_categories.Copy() : list(),
 		)
 		var/list/condition_entries = list()
@@ -595,6 +595,26 @@
 			"delta" = entry["delta_steps"],
 			"removed" = entry["removed"],
 			"added_only" = entry["added_only"],
+		))
+	return result
+
+/obj/structure/roguemachine/goldface/proc/livestock_pool_summary(datum/foreign_realm/R, want_supply)
+	var/list/names = list()
+	if(want_supply)
+		for(var/path in R.cultural_stock_pool)
+			var/datum/supply_pack/PA = SSmerchant.supply_packs[path]
+			if(PA && length(PA.contains) && ispath(PA.contains[1], /mob/living/simple_animal))
+				names += PA.name
+	else
+		for(var/list/entry as anything in R.livestock_demand_pool)
+			names += capitalize(entry["name"])
+	var/list/result = list()
+	for(var/name in names)
+		result += list(list(
+			"name" = name,
+			"delta" = 0,
+			"removed" = FALSE,
+			"added_only" = FALSE,
 		))
 	return result
 

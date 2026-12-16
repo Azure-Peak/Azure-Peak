@@ -34,7 +34,10 @@
 		chosen_species = pick(species_pool)
 	if(chosen_species)
 		H.set_species(chosen_species)
-	H.gender = body_gender ? body_gender : pick(MALE, FEMALE)
+	apply_gender(H, body_gender ? body_gender : pick(MALE, FEMALE))
+
+/datum/npc_body/proc/apply_gender(mob/living/carbon/human/H, new_gender)
+	H.gender = new_gender
 	if(randomise_character)
 		H.dna.species.random_character(H)
 
@@ -90,6 +93,4 @@
 /datum/npc_body/proc/finish(mob/living/carbon/human/H)
 	if(!H)
 		return
-	H.update_hair()
-	H.update_body()
 	H.regenerate_icons()

@@ -26,8 +26,6 @@
 /mob/living/carbon/human/species/skeleton/npc/after_creation()
 	..()
 	gender = pick(MALE, FEMALE)
-	dna.species.handle_body(src)
-	update_body()
 	src.grant_language(/datum/language/undead)
 	AddComponent(/datum/component/npc_barks, /datum/npc_voice/skeleton)
 	src.regenerate_icons() //Fixes the weird body with random genders for NPCs.
@@ -388,8 +386,6 @@
 	AddComponent(/datum/component/ai_aggro_system)
 
 	gender = pick(MALE, FEMALE)
-	dna.species.handle_body(src)
-	update_body()
 	src.grant_language(/datum/language/undead)
 	AddComponent(/datum/component/npc_barks, /datum/npc_voice/skeleton)
 	src.regenerate_icons() //Fixes the weird body with random genders for NPCs.
@@ -408,7 +404,7 @@
 ///*!*!*!*/// begin our loadouts ///*!*!*!*///
 
 /mob/living/carbon/human/species/skeleton/unstrippable_npc/zizo
-	threat_point = THREAT_DANGEROUS_PLUS //above hard
+	threat_point = THREAT_ELITE
 	npc_archetype = /datum/npc_archetype/skeleton/zizo
 
 /mob/living/carbon/human/species/skeleton/unstrippable_npc/zizo/after_creation()
@@ -416,7 +412,7 @@
 	AddComponent(/datum/component/npc_barks, /datum/npc_voice/skeleton/smart)
 
 /mob/living/carbon/human/species/skeleton/unstrippable_npc/zizo_heavy
-	threat_point = THREAT_ELITE //above the prior b.c fullplate
+	threat_point = THREAT_ELITE_PLUS //above the prior b.c fullplate
 	npc_archetype = /datum/npc_archetype/skeleton/zizo_heavy
 
 /mob/living/carbon/human/species/skeleton/unstrippable_npc/zizo_heavy/after_creation()

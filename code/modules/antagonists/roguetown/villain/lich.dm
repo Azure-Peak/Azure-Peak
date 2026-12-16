@@ -122,9 +122,7 @@
 	var/mob/living/carbon/human/L = owner.current
 	L.hairstyle = "Bald"
 	L.facial_hairstyle = "Shaved"
-	L.update_body()
-	L.update_hair()
-	L.update_body_parts(redraw = TRUE)
+	L.update_body(TRUE)
 	// Revenant's on_species_loss and on_head_destroyed both call death() — and the
 	// dullahan head's drop_limb assumes the owner is still dullahan, so it runtimes
 	// after a species swap. Replace the head with a vanilla one first under GODMODE,

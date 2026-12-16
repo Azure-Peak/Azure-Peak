@@ -111,14 +111,18 @@
 	if(HAS_TRAIT(src, TRAIT_INFINITE_STAMINA))
 		return TRUE
 
+	var/has_lb = has_status_effect(/datum/status_effect/buff/clash/limbguard)
+	if(added < 0 && has_lb)
+		return FALSE
+
 	var/true_added = added
-	if(added > 0)
+	if(added > 0 && !has_lb)
 		if(HAS_TRAIT(src, TRAIT_MOMENTUM_RIDER))
 			added = added * 0.5
 		else if(HAS_TRAIT(src, TRAIT_FORTITUDE))
 			added = added * 0.85
 
-	if(added < 0 && HAS_TRAIT(src, TRAIT_FROZEN_STAMINA))
+	if(added < 0 && HAS_TRAIT(src, TRAIT_FROZEN_STAMINA) && !has_lb)
 		added = 0
 
 	if(mind && true_added > 0)

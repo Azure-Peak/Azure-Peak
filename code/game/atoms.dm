@@ -431,13 +431,23 @@
 				else //Otherwise, just show the total volume
 					var/total_volume = 0
 					var/reagent_color
+					var/list/unknown = list()
+					var/list/known_lines = list()
 					for(var/datum/reagent/R in reagents.reagent_list)
+						if(R.plainly_recognised)
+							known_lines += reagents.examine_line(R)
+							continue
+						unknown += R
 						total_volume += R.volume
-					reagent_color = mix_color_from_reagents(reagents.reagent_list)
-					if(total_volume < 1)
-						. += "It contains less than 1 [UNIT_FORM_STRING(1)] of <font color=[reagent_color]>something.</font>"
-					else
-						. += "It contains [round(total_volume)] [UNIT_FORM_STRING(round(total_volume))] of <font color=[reagent_color]>something.</font>"
+					if(length(known_lines))
+						. += "It contains:"
+						. += known_lines
+					if(length(unknown))
+						reagent_color = mix_color_from_reagents(unknown)
+						if(total_volume < 1)
+							. += "It contains less than 1 [UNIT_FORM_STRING(1)] of <font color=[reagent_color]>something.</font>"
+						else
+							. += "It contains [round(total_volume)] [UNIT_FORM_STRING(round(total_volume))] of <font color=[reagent_color]>something.</font>"
 			else
 				. += "Nothing."
 		else if(reagents.flags & AMOUNT_VISIBLE)
@@ -616,6 +626,7 @@
 		. = add_blood_DNA(blood_dna)
 	if(ismob(src))
 		var/mob/recipient = src
+		var/oldcolour = recipient.bloody_hands_color
 		recipient.bloody_hands_color = source_color
 		if(ishuman(recipient))
 			var/mob/living/carbon/human/H = recipient
@@ -624,12 +635,13 @@
 				glove_blood?.set_blood_color(source_color)
 			else if(!H.bloody_hands)
 				H.bloody_hands = rand(2, 4)
-			H.update_inv_gloves()
+				H.update_inv_gloves()
+			else if(oldcolour != source_color)
+				H.update_inv_gloves()
 			if(istype(H.shoes, /obj/item/clothing/shoes))
 				var/obj/item/clothing/shoes/S = H.shoes
 				var/datum/component/decal/blood/shoe_blood = S.LoadComponent(/datum/component/decal/blood)
 				shoe_blood?.set_blood_color(source_color)
-				H.update_inv_shoes()
 	else if(isitem(src))
 		var/datum/component/decal/blood/B = LoadComponent(/datum/component/decal/blood)
 		B?.set_blood_color(source_color)

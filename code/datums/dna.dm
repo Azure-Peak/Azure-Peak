@@ -44,6 +44,7 @@
 	destination.dna.uni_identity = uni_identity
 	destination.dna.blood_type = blood_type
 	destination.set_species(species.type, icon_update=0)
+	destination.dna.species.copy_properties_from(species)
 	destination.dna.body_markings = deepCopyList(body_markings)
 	destination.dna.features = features.Copy()
 	destination.dna.real_name = real_name
@@ -64,6 +65,7 @@
 	new_dna.body_markings = deepCopyList(body_markings)
 	new_dna.features = features.Copy()
 	new_dna.species = new species.type
+	new_dna.species.copy_properties_from(species)
 	new_dna.real_name = real_name
 
 /datum/dna/proc/generate_uni_identity()
@@ -201,14 +203,12 @@
 
 /mob/living/carbon/human/set_species(datum/species/mrace, icon_update = TRUE, datum/preferences/pref_load = null)
 	set waitfor = 0
-	
+
 	if(pref_load)
 		skin_tone = pref_load.skin_tone
 	..()
 	if(icon_update)
-		update_body()
-		update_hair()
-		update_body_parts(TRUE)	
+		update_body(TRUE)
 
 /mob/proc/has_dna()
 	return
@@ -226,6 +226,7 @@
 		var/datum/species/newrace = new mrace.type
 		newrace.copy_properties_from(mrace)
 		set_species(newrace, icon_update=0)
+		dna.species.copy_properties_from(mrace)
 
 	if(newreal_name)
 		real_name = newreal_name
@@ -240,8 +241,6 @@
 
 	if(mrace || newfeatures || ui)
 		update_body()
-		update_hair()
-		update_body_parts()
 
 /mob/living/carbon/proc/create_dna()
 	dna = new /datum/dna(src)
@@ -273,9 +272,6 @@
 //	hairstyle = GLOB.hairstyles_list[deconstruct_block(getblock(structure, DNA_HAIRSTYLE_BLOCK), GLOB.hairstyles_list.len)]
 	if(icon_update)
 		update_body()
-		update_hair()
-		if(mutcolor_update)
-			update_body_parts()
 
 
 

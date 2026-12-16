@@ -8,8 +8,8 @@
 #define DOPPEL_NAME_PREFIX "Wyrd"
 #define DOPPEL_SIZE_UP_TIME (4 SECONDS)
 #define DOPPEL_FRESH_FACE_PATIENCE (12 SECONDS)
-#define DOPPEL_SKILL_DEFICIT 1
-#define DOPPEL_STAT_DEFICIT 1
+#define DOPPEL_MIRROR_WEAKER -1
+#define DOPPEL_MIRROR_EQUAL 0
 
 /mob/living/carbon/human/species/human/northern/doppelganger
 	ai_controller = /datum/ai_controller/human_npc
@@ -20,9 +20,9 @@
 	var/cloned_target = FALSE
 	var/clone_ready = FALSE
 	var/copied_name
-	var/datum/weakref/copied_target
 	var/first_sighting = 0
 	var/form_registered = FALSE
+	var/mirror_offset = DOPPEL_MIRROR_WEAKER
 	var/static/list/forms_worn = list()
 	var/static/list/ranged_skills = list(
 		/datum/skill/combat/bows,
@@ -64,6 +64,11 @@
 		TRAIT_DECEIVING_MEEKNESS,
 		TRAIT_COMBAT_AWARE,
 	)
+	var/static/list/unmirrored_aspects = list(
+		/datum/magic_aspect/pseudo/wards,
+		/datum/magic_aspect/pseudo/spellblade,
+		/datum/magic_aspect/pseudo/spellfist,
+	)
 
 /mob/living/carbon/human/species/human/northern/doppelganger/Destroy()
 	release_form()
@@ -86,6 +91,11 @@
 	threat_point = THREAT_DANGEROUS_PLUS // Ochre had it at 20, let's go for 35 since it copies you with a stat penalty
 	ambush_faction = "bandits"
 
+/mob/living/carbon/human/species/human/northern/doppelganger/equal
+	threat_point = THREAT_ELITE
+	boss_class = BOSS_CLASS_DOPPELGANGER
+	mirror_offset = DOPPEL_MIRROR_EQUAL
+
 /mob/living/carbon/human/species/human/northern/doppelganger/Initialize(mapload)
 	. = ..()
 	set_species(/datum/species/human/northern)
@@ -96,7 +106,7 @@
 		return
 	equipOutfit(new /datum/outfit/doppelganger_shroud)
 	for(var/obj/item/shroud_item in get_equipped_items(TRUE))
-		shroud_item.AddComponent(/datum/component/item_on_drop/dust)
+		shroud_item.AddComponent(/datum/component/doppel_copy, src)
 
 /mob/living/carbon/human/species/human/northern/doppelganger/after_creation()
 	..()
@@ -165,7 +175,6 @@
 	if(!target.dna?.species)
 		return FALSE
 	cloned_target = TRUE
-	copied_target = WEAKREF(target)
 	return_to_sight()
 	for(var/obj/item/shroud_item in get_equipped_items(TRUE) + held_items)
 		qdel(shroud_item)
@@ -175,15 +184,15 @@
 	forms_worn += copied_name
 	form_registered = TRUE
 	mirror_gear(target)
+	mirror_traits(target, TRUE)
+	mirror_abilities(target)
 	var/controller_type = mirror_magic(target)
 	if(!controller_type && _find_archer_bow(src))
 		controller_type = /datum/ai_controller/human_npc/archer
-	if(!client)
-		for(var/obj/item/weapon in GetAllContents(/obj/item))
-			if((ai_is_melee_weapon(weapon) && !istype(weapon, /obj/item/rogueweapon/scabbard)) || istype(weapon, /obj/item/gun))
-				ADD_TRAIT(weapon, TRAIT_NODROP, TRAIT_GENERIC)
-		if(controller_type)
-			upgrade_ai_controller(controller_type)
+	if(!controller_type && (locate(/datum/action/cooldown/spell) in actions))
+		controller_type = /datum/ai_controller/human_npc/melee/abilities
+	if(!client && controller_type)
+		upgrade_ai_controller(controller_type)
 	regenerate_icons()
 	return TRUE
 
@@ -193,13 +202,7 @@
 		return
 	if(istype(ai_controller))
 		QDEL_NULL(ai_controller)
-	for(var/obj/item/weapon in GetAllContents(/obj/item))
-		REMOVE_TRAIT(weapon, TRAIT_NODROP, TRAIT_GENERIC)
 	if(cloned_target)
-		var/mob/living/carbon/human/target = copied_target?.resolve()
-		if(target)
-			mirror_stats(target)
-			mirror_training(target)
 		to_chat(src, span_notice("You are a doppelganger wearing the form of [copied_name]."))
 		return
 	if(!(locate(/datum/action/cooldown/doppel_take_form) in actions))
@@ -296,6 +299,10 @@
 	noble_rank = target.noble_rank
 	pronouns = target.pronouns
 	voice_type = target.voice_type
+	copy_known_languages_from(target, TRUE)
+	var/datum/language_holder/their_languages = target.get_language_holder()
+	var/datum/language_holder/our_languages = get_language_holder()
+	our_languages.selected_default_language = their_languages.selected_default_language
 	mob_descriptors = target.mob_descriptors?.Copy()
 	show_descriptors = target.show_descriptors
 	def_intent_change(target.d_intent)
@@ -324,35 +331,37 @@
 		copy.Insert(src, TRUE, FALSE)
 
 	mirror_stats(target)
+	update_body()
 
 /mob/living/carbon/human/species/human/northern/doppelganger/proc/mirror_stats(mob/living/carbon/human/target)
-	var/deficit = client ? 0 : DOPPEL_STAT_DEFICIT
 	STASTR = target.STASTR
 	STASPD = target.STASPD
-	STACON = max(1, target.STACON - deficit)
-	STAWIL = max(1, target.STAWIL - deficit)
+	STACON = max(1, target.STACON + mirror_offset)
+	STAWIL = max(1, target.STAWIL + mirror_offset)
 	STAPER = target.STAPER
 	STAINT = target.STAINT
 	STALUC = target.STALUC
 	recalculate_pain_threshold()
 
-/mob/living/carbon/human/species/human/northern/doppelganger/proc/mirror_traits(mob/living/carbon/human/target)
+/mob/living/carbon/human/species/human/northern/doppelganger/proc/mirror_traits(mob/living/carbon/human/target, dressed = FALSE)
 	var/static/list/copied_sources = list(JOB_TRAIT, TRAIT_VIRTUE, TRAIT_GENERIC)
 	var/static/list/uncopied_traits = list(TRAIT_PACIFISM)
+	var/static/list/dress_refusals = list(TRAIT_NUDIST, TRAIT_SHIRTLESS, TRAIT_INHUMEN_ANATOMY)
 	for(var/trait in target.status_traits)
 		if(trait in uncopied_traits)
+			continue
+		if(dressed != (trait in dress_refusals))
 			continue
 		for(var/source in target.status_traits[trait] & copied_sources)
 			ADD_TRAIT(src, trait, source)
 
 /mob/living/carbon/human/species/human/northern/doppelganger/proc/mirror_training(mob/living/carbon/human/target)
-	var/deficit = client ? 0 : DOPPEL_SKILL_DEFICIT
 	for(var/skill in GLOB.npc_melee_skills + GLOB.npc_brawl_skills + GLOB.npc_athletics_skills + GLOB.npc_survival_skills + ranged_skills + /datum/skill/combat/arcyne)
-		var/their_level = max(SKILL_LEVEL_NONE, target.get_skill_level(skill) - deficit)
+		var/their_level = clamp(target.get_skill_level(skill) + mirror_offset, SKILL_LEVEL_NONE, SKILL_LEVEL_LEGENDARY)
 		adjust_skillrank_up_to(skill, their_level, TRUE)
 		adjust_skillrank_down_to(skill, their_level, TRUE)
 	for(var/skill in list(/datum/skill/magic/arcane, /datum/skill/magic/holy))
-		var/their_level = clamp(target.get_skill_level(skill) - deficit, SKILL_LEVEL_NONE, SKILL_LEVEL_EXPERT)
+		var/their_level = clamp(target.get_skill_level(skill) + mirror_offset, SKILL_LEVEL_NONE, SKILL_LEVEL_EXPERT)
 		adjust_skillrank_up_to(skill, their_level, TRUE)
 		adjust_skillrank_down_to(skill, their_level, TRUE)
 	for(var/trait in mirrored_traits)
@@ -393,6 +402,8 @@
 		var/obj/item/copy = copy_item(target.held_items[hand_index])
 		if(copy && !put_in_hand(copy, hand_index))
 			qdel(copy)
+	if(target.skin_armor && !istype(target.skin_armor, /obj/item/clothing/suit/roguetown/armor/manual/arcyne_ward))
+		skin_armor = copy_item(target.skin_armor)
 
 /mob/living/carbon/human/species/human/northern/doppelganger/proc/copy_item(obj/item/original)
 	if(!istype(original) || (original.item_flags & ABSTRACT) || istype(original, /obj/item/grabbing))
@@ -401,7 +412,7 @@
 	if(QDELETED(copy))
 		return null
 	copy.color = original.color
-	copy.AddComponent(/datum/component/item_on_drop/dust)
+	copy.AddComponent(/datum/component/doppel_copy, src)
 
 	var/datum/component/holster/their_holster = original.GetComponent(/datum/component/holster)
 	var/datum/component/holster/our_holster = copy.GetComponent(/datum/component/holster)
@@ -414,15 +425,26 @@
 
 	var/datum/component/storage/our_storage = copy.GetComponent(/datum/component/storage)
 	if(our_storage)
+		var/static/list/aesthetic_storages = typecacheof(list(
+			/datum/component/storage/concrete/roguetown/hat,
+			/datum/component/storage/concrete/roguetown/gloves,
+			/datum/component/storage/concrete/roguetown/neck,
+			/datum/component/storage/concrete/roguetown/armor,
+		))
+		var/aesthetic = is_type_in_typecache(our_storage, aesthetic_storages)
 		for(var/obj/item/prefilled in copy.held_contents())
 			our_storage.remove_from_storage(prefilled, null)
 			qdel(prefilled)
 		for(var/obj/item/stored in original.held_contents())
-			if(!isweapon(stored) && !istype(stored, /obj/item/gun))
+			if(!aesthetic && !isweapon(stored) && !istype(stored, /obj/item/gun))
 				continue
 			var/obj/item/stored_copy = copy_item(stored)
-			if(stored_copy && !(our_storage.can_be_inserted(stored_copy, TRUE, src) && our_storage.handle_item_insertion(stored_copy, TRUE, src)))
+			if(!stored_copy)
+				continue
+			if(!(our_storage.can_be_inserted(stored_copy, TRUE, src) && our_storage.handle_item_insertion(stored_copy, TRUE, src)))
 				qdel(stored_copy)
+				continue
+			stored_copy.item_flags |= (stored.item_flags & NOT_SHOW_IN_STORAGE)
 
 	if(istype(copy, /obj/item/quiver))
 		var/obj/item/quiver/their_quiver = original
@@ -476,6 +498,16 @@
 	for(var/datum/action/cooldown/spell/spell in actions)
 		spell.npc_on_spawn(src)
 	return controller_type
+
+/mob/living/carbon/human/species/human/northern/doppelganger/proc/mirror_abilities(mob/living/carbon/human/target)
+	for(var/datum/action/cooldown/spell/their_spell in target.actions)
+		if(!mirrors_aspect(their_spell.source_aspect) || (locate(their_spell.type) in actions))
+			continue
+		var/datum/action/cooldown/spell/our_spell = new their_spell.type(src)
+		our_spell.Grant(src)
+
+/mob/living/carbon/human/species/human/northern/doppelganger/proc/mirrors_aspect(aspect)
+	return ispath(aspect, /datum/magic_aspect/pseudo) && !(aspect in unmirrored_aspects)
 
 /mob/living/carbon/human/species/human/northern/doppelganger/proc/pick_audience()
 	for(var/mob/living/carbon/human/audience in range(DOPPEL_AUDIENCE_RANGE, src))
@@ -570,6 +602,29 @@
 	if(!gibbed)
 		dust(FALSE, FALSE, TRUE)
 
+/datum/component/doppel_copy
+
+/datum/component/doppel_copy/Initialize(mob/living/doppel)
+	if(!isitem(parent) || !istype(doppel))
+		return COMPONENT_INCOMPATIBLE
+	var/obj/item/copy = parent
+	copy.sellprice = 0
+	copy.static_price = TRUE
+	copy.smeltresult = null
+	copy.salvage_result = null
+	copy.fiber_salvage = FALSE
+	copy.craft_blocked = TRUE
+	RegisterSignal(parent, COMSIG_PARENT_EXAMINE, PROC_REF(on_examine))
+	RegisterSignal(doppel, COMSIG_PARENT_QDELETING, PROC_REF(on_doppel_gone))
+
+/datum/component/doppel_copy/proc/on_examine(datum/source, mob/user, list/examine_list)
+	SIGNAL_HANDLER
+	examine_list += "There's a weird, unnatural shimmer to this item, as if it is not of this world or it will disappear with a touch."
+
+/datum/component/doppel_copy/proc/on_doppel_gone(datum/source)
+	SIGNAL_HANDLER
+	qdel(parent)
+
 /obj/item/doppel_heart
 	name = "doppel heart"
 	desc = "A chalky white heart. It is still beating. The HEADEATER pays a bounty for it."
@@ -590,5 +645,5 @@
 #undef DOPPEL_NAME_PREFIX
 #undef DOPPEL_SIZE_UP_TIME
 #undef DOPPEL_FRESH_FACE_PATIENCE
-#undef DOPPEL_SKILL_DEFICIT
-#undef DOPPEL_STAT_DEFICIT
+#undef DOPPEL_MIRROR_WEAKER
+#undef DOPPEL_MIRROR_EQUAL

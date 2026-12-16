@@ -214,6 +214,7 @@
 	. = ..()
 	. += span_notice("Left-clicking a patch of dirt on the 'TILL' intent allows you to make a new plot, fit for planting-and-farming crops.")
 	. += span_notice("Left-clicking a plot with crops already planted on it will attempt to remove any weeds present. A deweeded crop is a healthy crop!")
+	. += span_notice("Left-click manure on the ground with a hoe or a pitchfork to work it into the soil. Each portion will plant short grass on one open tile beside it or on the tile itself.")
 
 /obj/item/rogueweapon/hoe/getonmobprop(tag)
 	. = ..()
@@ -303,7 +304,7 @@
 
 /datum/intent/reap
 	name = "reap"
-	desc = "Harvest ripe crops in a three-by-two area in front of you."
+	desc = "Harvest ripe crops and tall grass in a three-by-two area in front of you."
 	icon_state = "inreap"
 	chargetime = 0
 	noaa = TRUE
@@ -366,8 +367,11 @@
 /obj/item/rogueweapon/pitchfork/get_mechanics_examine(mob/user)
 	. = ..()
 	. += span_notice("Right-click a composter to flip it around. This helps to accelerate the transformation of compost into fertilizer, which can be used to improve the health of many crops.")
-	. += span_notice("Left-click with the 'SCOOP' intent selected to gather stalks. A single pitchfork can hold up to nineteen pieces of such at any given time.")
+	. += span_notice("Left-click with the 'SCOOP' intent selected to gather stalks. A single pitchfork can hold up to [PITCHFORK_MAX_LOAD] pieces of such at any given time.")
 	. += span_notice("Once gathered, left-clicking an adjacent tile or unwielding the pitchfork will dump all gathered stalks out onto it.")
+	. += span_notice("With the 'SCOOP' intent, left-click hay to scoop up all the hay around it, up to [PITCHFORK_MAX_LOAD] portions.")
+	. += span_notice("Left-click a hay bale while carrying hay to pitch it in, or with no hay on the pitchfork to fork hay out of it.")
+	. += span_notice("Left-clicking nightsoil on the ground on any other intent works it in, planting short grass on the open tiles beside it.")
 
 /obj/item/rogueweapon/pitchfork/getonmobprop(tag)
 	. = ..()
@@ -416,6 +420,106 @@
 	candodge = FALSE
 	misscost = 0
 	no_attack = TRUE
+
+/obj/item/rogueweapon/pitchfork/pre_attack(atom/target, mob/living/user, params)
+	if(..())
+		return TRUE
+	if(!wielded || user.used_intent?.type != DUMP_INTENT)
+		return FALSE
+	if(istype(target, /obj/structure/haybale))
+		work_bale(target, user)
+		return TRUE
+	if(isitem(target) && is_hay_item(target))
+		scoop_hay(get_turf(target), user)
+		return TRUE
+	return FALSE
+
+/obj/item/rogueweapon/pitchfork/proc/load_size(obj/item/load)
+	if(istype(load, /obj/item/natural/bundle))
+		var/obj/item/natural/bundle/bundle = load
+		return bundle.amount
+	return 1
+
+/obj/item/rogueweapon/pitchfork/proc/load_count()
+	. = 0
+	for(var/obj/item/load as anything in forked)
+		. += load_size(load)
+
+/obj/item/rogueweapon/pitchfork/proc/sync_load()
+	for(var/obj/item/load as anything in forked.Copy())
+		if(QDELETED(load) || load.loc != src)
+			forked -= load
+	for(var/obj/item/natural/hay/loose in src)
+		forked |= loose
+	update_icon()
+
+/obj/item/rogueweapon/pitchfork/proc/scoop_hay(turf/center, mob/living/user)
+	if(!center)
+		return
+	if(load_count() >= PITCHFORK_MAX_LOAD)
+		to_chat(user, span_warning("I'm carrying enough with the pitchfork."))
+		return
+	user.changeNext_move(CLICK_CD_MELEE)
+	if(!do_after(user, get_farming_do_time(user, PITCHFORK_SCOOP_TIME), target = center))
+		return
+	var/room = PITCHFORK_MAX_LOAD - load_count()
+	var/scooped = FALSE
+	for(var/obj/item/natural/hay_item in range(1, center))
+		if(room <= 0)
+			break
+		if(!isturf(hay_item.loc) || !is_hay_item(hay_item))
+			continue
+		var/size = load_size(hay_item)
+		if(size > room)
+			continue
+		hay_item.forceMove(src)
+		forked += hay_item
+		room -= size
+		scooped = TRUE
+	update_icon()
+	if(scooped)
+		to_chat(user, span_notice("I scoop up the hay with the pitchfork."))
+	else
+		to_chat(user, span_warning("I'm carrying enough with the pitchfork."))
+
+/obj/item/rogueweapon/pitchfork/proc/work_bale(obj/structure/haybale/bale, mob/living/user)
+	user.changeNext_move(CLICK_CD_MELEE)
+	for(var/obj/item/load as anything in forked)
+		if(is_hay_item(load))
+			pitch_into_bale(bale, user)
+			return
+	fork_from_bale(bale, user)
+
+/obj/item/rogueweapon/pitchfork/proc/pitch_into_bale(obj/structure/haybale/bale, mob/living/user)
+	var/pitched = 0
+	for(var/obj/item/natural/load in forked.Copy())
+		if(!is_hay_item(load))
+			continue
+		var/added = bale.add_hay(load)
+		if(!added)
+			break
+		pitched += added
+	sync_load()
+	if(pitched)
+		to_chat(user, span_notice("I pitch the hay into [bale]."))
+	else
+		to_chat(user, span_warning("[bale] can't hold any more hay."))
+
+/obj/item/rogueweapon/pitchfork/proc/fork_from_bale(obj/structure/haybale/bale, mob/living/user)
+	var/room = PITCHFORK_MAX_LOAD - load_count()
+	if(room <= 0)
+		to_chat(user, span_warning("I'm carrying enough with the pitchfork."))
+		return
+	if(!do_after(user, get_farming_do_time(user, PITCHFORK_SCOOP_TIME), target = bale))
+		return
+	if(QDELETED(bale))
+		return
+	var/taken = bale.take_feed(room)
+	for(var/i in 1 to taken)
+		forked += new /obj/item/natural/hay(src)
+	update_icon()
+	if(taken)
+		to_chat(user, span_notice("I fork some hay out of [bale]."))
 
 /obj/item/rogueweapon/pitchfork/afterattack(obj/target, mob/user, proximity)
 	if((!proximity) || (!wielded))

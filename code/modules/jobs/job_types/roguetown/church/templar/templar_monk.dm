@@ -193,6 +193,10 @@
 			"patron" = /datum/patron/divine/ravox,
 			"r_hand" = /obj/item/rogueweapon/katar/ravox,
 		),
+		"Judge and Jury" = list(
+			"patron" = /datum/patron/divine/ravox,
+			"r_hand" = /obj/item/clothing/gloves/roguetown/knuckles/ravox,
+		),
 		"Solar Scepter" = list(
 			"patron" = /datum/patron/divine/astrata,
 			"skills" = list(/datum/skill/combat/staves = SKILL_LEVEL_EXPERT),

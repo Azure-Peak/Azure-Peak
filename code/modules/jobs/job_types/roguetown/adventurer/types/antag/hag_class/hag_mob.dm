@@ -28,8 +28,6 @@
 	maxHealth = HAG_TRUE_FORM_HEALTH
 	melee_damage_lower = 25
 	melee_damage_upper = 40
-	milkies = FALSE
-	pooptype = null
 	deaggroprob = 0
 	food = 0
 	attack_sound = list('sound/combat/wooshes/blunt/wooshhuge (1).ogg','sound/combat/wooshes/blunt/wooshhuge (2).ogg','sound/combat/wooshes/blunt/wooshhuge (3).ogg')

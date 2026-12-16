@@ -112,6 +112,4 @@
 	if(with_body)
 		H.regenerate_icons()
 	else
-		H.update_hair()
 		H.update_body()
-		H.update_body_parts()

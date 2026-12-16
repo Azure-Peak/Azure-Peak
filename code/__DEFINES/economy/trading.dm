@@ -137,6 +137,7 @@
 #define TRADE_VICTUALLING_TAG_FRESH "victualling_fresh"
 #define TRADE_VICTUALLING_TAG_PRESERVED "victualling_preserved"
 #define TRADE_VICTUALLING_TAG_DRINKS "victualling_drinks"
+#define TRADE_DEMAND_TAG_LIVESTOCK "livestock"
 
 #define VICTUALLING_QTY_TINY_MIN 1
 #define VICTUALLING_QTY_TINY_MAX 2

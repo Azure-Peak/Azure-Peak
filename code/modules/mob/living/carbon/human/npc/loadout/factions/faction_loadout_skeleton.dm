@@ -3,6 +3,7 @@
 /datum/npc_archetype/skeleton
 	abstract_type = /datum/npc_archetype/skeleton
 	stat_modifiers = list("constitution" = -2, "willpower" = 2, "intelligence" = -6)
+	tactics = NPC_TACTICS_NONE
 	category = FACTION_UNDEAD
 	faction_tag = "undead"
 
@@ -230,6 +231,7 @@
 	name = "The Fallen 'Duke'"
 	threat_point = THREAT_ELITE
 	stat_modifiers = null
+	tactics = NPC_TACTICS_TRAINED
 	statpack = /datum/npc_statpack/skeleton/fallenduke
 	patron = /datum/patron/inhumen/zizo
 	melee = SKILL_LEVEL_MASTER
@@ -247,6 +249,7 @@
 	name = "Lich Knight"
 	threat_point = THREAT_ELITE
 	stat_modifiers = null
+	tactics = NPC_TACTICS_TRAINED
 	statpack = /datum/npc_statpack/skeleton/lich
 	patron = /datum/patron/inhumen/zizo
 	melee = SKILL_LEVEL_JOURNEYMAN
@@ -270,6 +273,7 @@
 	name = "Avantyne Skeleton Warrior"
 	statpack = /datum/npc_statpack/line/t3 //on par w/ dwarf skeletons
 	stat_modifiers = null
+	tactics = NPC_TACTICS_TRAINED
 	patron = /datum/patron/inhumen/zizo
 	melee = SKILL_LEVEL_EXPERT
 	brawl = SKILL_LEVEL_EXPERT //needed so you can't tacklepin them
@@ -286,6 +290,7 @@
 	name = "Avantyne Skeleton Bulwark"
 	statpack = /datum/npc_statpack/line/t3 //on par w/ dwarf skeletons
 	stat_modifiers = null
+	tactics = NPC_TACTICS_TRAINED
 	patron = /datum/patron/inhumen/zizo
 	melee = SKILL_LEVEL_EXPERT
 	brawl = SKILL_LEVEL_EXPERT //needed so you can't tacklepin them
@@ -304,6 +309,7 @@
 	abstract_type = /datum/npc_archetype/skeleton/caster
 	statpack = /datum/npc_statpack/caster/t2 //decent but not high-end
 	stat_modifiers = null
+	tactics = NPC_TACTICS_BASIC
 	ai_controller = /datum/ai_controller/human_npc/caster
 	patron = /datum/patron/inhumen/zizo
 	magic = SKILL_LEVEL_JOURNEYMAN
@@ -399,11 +405,10 @@
 	intelligence = 5
 
 /datum/npc_statpack/skeleton/lich
-	strength = 20
+	strength = 15
 	speed = 10
-	constitution = 20
-	willpower = 20
-	perception = 20
+	constitution = 15
+	willpower = 13
 	intelligence = 1
 
 //** FLAVOR **//
@@ -702,6 +707,9 @@
 	l_hand = /obj/item/rogueweapon/shield/tower/metal/alloy
 
 /datum/npc_loadout/weapon/lich_knight
+	beltl = /obj/item/rogueweapon/sword
+	beltr = /obj/item/flashlight/flare/torch/lantern/prelit
+	backpack_contents = list(/obj/item/natural/whetstone)
 	weapons = list(
 		list(/obj/item/rogueweapon/eaglebeak/lucerne),
 		list(/obj/item/rogueweapon/greatsword/zwei),

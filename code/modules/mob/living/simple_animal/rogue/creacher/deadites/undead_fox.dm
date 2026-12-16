@@ -1,5 +1,8 @@
 /mob/living/simple_animal/hostile/retaliate/rogue/fox/undead
 	threat_point = THREAT_LOW
+	becomes_livestock = FALSE
+	tame_chance = 0
+	bonus_tame_chance = 0
 	anatomy_type = /datum/anatomy/quadruped/undead
 	icon = 'icons/roguetown/mob/monster/deadites/fox_undead.dmi'
 	name = "deadite venard"

@@ -436,7 +436,7 @@
 	AddComponent(/datum/component/cursed_item, TRAIT_HORDE, "GAUNTLET", "RENDERED ASUNDER")
 
 /obj/item/rogueweapon/handclaw/steel/graggaredged/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_GRAGGAR_WEAPON)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_GRAGGAR_WEAPON))
 
 /obj/item/rogueweapon/handclaw/steel/graggarblunt
 	name = "vicious mantlebreaker"
@@ -458,7 +458,7 @@
 	AddComponent(/datum/component/cursed_item, TRAIT_HORDE, "GAUNTLET", "RENDERED ASUNDER")
 
 /obj/item/rogueweapon/handclaw/steel/graggarblunt/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_GRAGGAR_WEAPON)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_GRAGGAR_WEAPON))
 
 // non evyl version of unarmed weapons, nerfed to be more balanced for general use, alternatives to steel & bronze claws, but not as good as the gronn special claws
 
@@ -590,7 +590,7 @@
 	light_on = FALSE
 	light_color = "#db892b"
 	var/is_loaded = FALSE
-	var/list/hay_types = list(/obj/structure/fluff/nest, /obj/structure/composter, /obj/structure/flora/roguegrass, /obj/item/reagent_containers/food/snacks/grown/wheat)
+	var/list/hay_types = list(/obj/structure/fluff/nest, /obj/structure/composter, /obj/structure/flora/roguegrass, /obj/item/reagent_containers/food/snacks/grown/wheat, /obj/item/natural/hay)
 
 /obj/item/rogueweapon/spear/militia/ComponentInitialize()
 	. = ..()
@@ -759,6 +759,7 @@
 	gripsprite = TRUE
 	wlength = WLENGTH_GREAT
 	w_class = WEIGHT_CLASS_BULKY
+	slot_flags = ITEM_SLOT_BACK
 	minstr = 8
 	max_blade_int = 120
 	anvilrepair = /datum/skill/craft/carpentry
@@ -775,7 +776,7 @@
 		return TRUE
 	if(!istype(user.used_intent, /datum/intent/reap))
 		return FALSE
-	if(wielded && (isturf(target) || istype(target, /obj/structure/soil)))
+	if(wielded && (isturf(target) || istype(target, /obj/structure/soil) || istype(target, /obj/structure/flora/roguegrass) || istype(target, /obj/structure/flora/grass_stubble)))
 		reap_area(user, get_turf(target))
 	return TRUE
 
@@ -797,17 +798,21 @@
 
 	playsound(user, pick(BLADEWOOSH_LARGE), 100, FALSE)
 	var/reaped = FALSE
+	var/list/grass_tiles = list()
 	var/list/rows = list(center, get_step(center, direction))
 	for(var/turf/row in rows)
 		var/list/tiles = list(row, get_step(row, side), get_step(row, turn(side, 180)))
 		for(var/turf/tile in tiles)
 			if(tile == origin || !reap_path_clear(origin, tile))
 				continue
+			grass_tiles += tile
 			var/obj/structure/soil/soil = get_soil_on_turf(tile)
 			if(!soil?.plant || !soil.produce_ready || soil.plant_dead)
 				continue
 			soil.user_harvests(user)
 			reaped = TRUE
+	if(reap_grass(user, grass_tiles))
+		reaped = TRUE
 	if(reaped)
 		playsound(center, 'sound/items/seed.ogg', 100, FALSE)
 	else
