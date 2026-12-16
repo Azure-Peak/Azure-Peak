@@ -205,8 +205,12 @@ SUBSYSTEM_DEF(questpool)
 	if(!length(kind_types))
 		return counts
 	for(var/datum/quest/Q as anything in get_scroll_quests())
-		if(Q.region && !Q.complete && !Q.failed && (Q.quest_type in kind_types))
-			counts[Q.region] = (counts[Q.region] || 0) + 1
+		if(!Q.region || Q.complete || !(Q.quest_type in kind_types))
+			continue
+		var/datum/quest/kill/hunt = Q
+		if(istype(hunt) && hunt.failed)
+			continue
+		counts[Q.region] = (counts[Q.region] || 0) + 1
 	return counts
 
 /// Returns the region furthest below its kill target by fill ratio, or null if all are at target.
