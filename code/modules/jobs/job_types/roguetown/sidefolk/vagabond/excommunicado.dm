@@ -38,7 +38,12 @@
 	if (H.mind)
 		var/datum/devotion/C = new /datum/devotion(H, H.patron)
 		C.grant_miracles(H, cleric_tier = CLERIC_T4, passive_gain = CLERIC_REGEN_MINOR)
-		GLOB.excommunicated_players += H.real_name // john roguetown, you are EXCOMMUNICADO.
+		GLOB.excommunicated_players += H.real_name // HERETIC, SHAME!
+		if (H.patron && !HAS_TRAIT(src, TRAIT_OUTLAW)) // wanted vagabonds do not get that you are EXCOMMUNICADO'd leeway, you know what you signed up for even if its with the duchy/inquisition.
+			ADD_TRAIT(H, TRAIT_EXCOMMUNICATED, TRAIT_GENERIC)
+			if (istype(H.patron, /datum/patron/divine))
+				//no debuffs, look into the bishop's file and at how abserdly severe those are, that will answer this for you.
+				to_chat(H, span_warning("Your divine light has been severed. Gods turn their backs to you."))
 		H.adjust_skillrank(/datum/skill/magic/holy, rand(1,4), TRUE)
 		H.adjust_skillrank(/datum/skill/craft/cooking, rand(1,4), TRUE)
 		H.STAWIL = rand(8, 20) //Many fall in the face of chaos, but not this one, not today.
