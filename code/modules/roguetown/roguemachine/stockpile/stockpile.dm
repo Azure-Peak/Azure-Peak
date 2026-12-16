@@ -17,6 +17,7 @@
 	. += span_info("Left-click the machine with a sack or other container to sell everything inside it that the stockpile will accept.")
 	. += span_info("Right-clicking the machine will automatically load all adjacent items into the stockpile at once.")
 	. += span_info("Goods sold here go into the market. Roles with royal subsidy sell into the royal stockpile instead.")
+	. += span_info("The Steward and Clerk can take goods out of the royal stockpile here at no cost.")
 /obj/structure/roguemachine/stockpile/Initialize(mapload)
 	. = ..()
 	SSroguemachine.stock_machines += src
@@ -63,6 +64,7 @@
 	data["below_reserve"] = (data["food_stipend"] && SStreasury.discretionary_fund.balance < wage_reserve) ? TRUE : FALSE
 	data["no_deposit"] = FALSE
 	withdraw_tab.add_export_licence(data, user)
+	withdraw_tab.add_royal_withdraw(data, user)
 	data["next_market_day_minutes"] = max(1, CEILING(seconds_until_market_day() / 60, 1))
 	data["title"] = ""
 	data["subtitle"] = ""
@@ -84,6 +86,11 @@
 			if(!D)
 				return TRUE
 			withdraw_tab.do_withdraw(D, usr)
+			return TRUE
+		if("withdraw_royal")
+			var/datum/roguestock/D = locate(params["ref"]) in SStreasury.stockpile_datums
+			if(D)
+				withdraw_tab.do_royal_withdraw(D, usr)
 			return TRUE
 		if("set_category")
 			var/cat = params["category"]

@@ -33,6 +33,13 @@
 			compute_auto_prices(tg)
 	return
 
+/datum/roguestock/proc/dispense(atom/drop, price, stamped = TRUE)
+	var/obj/item/I = new item_type(drop)
+	I.stockpile_stamped = stamped
+	I.sellprice = max(1, round(price))
+	I.static_price = TRUE
+	return I
+
 /datum/roguestock/proc/get_quality_settlement(obj/item/I, baseline)
 	var/list/out = list(
 		"seller_payout" = baseline,
