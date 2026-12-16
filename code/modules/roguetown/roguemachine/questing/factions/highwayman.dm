@@ -59,6 +59,10 @@
 		/mob/living/carbon/human/species/human/northern/steppesman_szabrista = 2,
 		/mob/living/carbon/human/species/human/northern/steppesman_arkasz = 2,
 		/mob/living/carbon/human/species/human/northern/steppesman_kozak = 2,
+		/mob/living/carbon/human/species/human/northern/desert_rider_almah = 6,
+		/mob/living/carbon/human/species/human/northern/desert_rider_sahir = 6,
+		/mob/living/carbon/human/species/human/northern/naledi_hierophant = 3,
+		/mob/living/carbon/human/species/human/northern/naledi_pontifex = 3,
 	)
 	infamous_support_types = list(
 		/mob/living/carbon/human/species/human/northern/grenzelhoft_armbrustschutze = 1,
@@ -66,6 +70,8 @@
 		/mob/living/carbon/human/species/human/northern/desert_rider_zeybek/bow = 1,
 		/mob/living/carbon/human/species/human/northern/balestriero = 1,
 		/mob/living/carbon/human/species/human/northern/steppesman_druzhina = 1,
+		/mob/living/carbon/human/species/human/northern/desert_rider_sahir/staff = 1,
+		/mob/living/carbon/human/species/human/northern/naledi_hierophant = 1,
 	)
 	variant_chances = list(
 		/datum/quest_faction_variant/rogue_coven = 10,

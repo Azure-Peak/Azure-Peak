@@ -20,6 +20,7 @@
 		/mob/living/carbon/human/species/human/northern/searaider/fjall_jarnklaeddur = 1,
 		/mob/living/carbon/human/species/human/northern/searaider/ledurhals = 1,
 		/mob/living/carbon/human/species/human/northern/searaider/skemmdarvargur = 1,
+		/mob/living/carbon/human/species/human/northern/searaider/atgervi_shaman = 1,
 	)
 	boss_name_file = "strings/rt/names/human/vikingm.txt"
 	boss_female_name_file = "strings/rt/names/human/vikingf.txt"

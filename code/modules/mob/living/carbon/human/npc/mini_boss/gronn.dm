@@ -42,3 +42,14 @@
 /mob/living/carbon/human/species/human/northern/searaider/skemmdarvargur/after_creation()
 	..()
 	def_intent_change(INTENT_DODGE)
+
+/mob/living/carbon/human/species/human/northern/searaider/atgervi_shaman
+	npc_tactics = NPC_TACTICS_ELITE
+	dodgetime = 40
+	threat_point = THREAT_APEX
+	boss_class = BOSS_CLASS_SHAMAN
+	npc_archetype = /datum/npc_archetype/infamous/gronn/shaman
+
+/mob/living/carbon/human/species/human/northern/searaider/atgervi_shaman/after_creation()
+	..()
+	def_intent_change(INTENT_PARRY)

@@ -423,6 +423,11 @@
 #define BOSS_CLASS_SZABRISTA "szabrista"
 #define BOSS_CLASS_ARKASZ "arkasz"
 #define BOSS_CLASS_KOZAK "kozak"
+#define BOSS_CLASS_ALMAH "almah"
+#define BOSS_CLASS_SAHIR "sahir"
+#define BOSS_CLASS_SHAMAN "shaman"
+#define BOSS_CLASS_HIEROPHANT "hierophant"
+#define BOSS_CLASS_PONTIFEX "pontifex"
 
 #define NOTORIOUS_BOUNTY_TRIUMPH 1
 #define NOTORIOUS_BOUNTY_ENGAGE_RANGE 10

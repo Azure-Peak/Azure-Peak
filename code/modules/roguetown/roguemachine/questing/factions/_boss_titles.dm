@@ -59,6 +59,11 @@ GLOBAL_LIST_INIT(boss_class_titles, list(
 	BOSS_CLASS_SZABRISTA = list("%N the Szabrista"),
 	BOSS_CLASS_ARKASZ = list("%N the Árkász"),
 	BOSS_CLASS_KOZAK = list("%N the Kozak"),
+	BOSS_CLASS_ALMAH = list("%N the Almah", "%N the Bladedancer"),
+	BOSS_CLASS_SAHIR = list("%N the Sahir"),
+	BOSS_CLASS_SHAMAN = list("%N the Shaman"),
+	BOSS_CLASS_HIEROPHANT = list("%N the Hierophant"),
+	BOSS_CLASS_PONTIFEX = list("%N the Pontifex"),
 ))
 
 GLOBAL_LIST_INIT(boss_female_only_titles, list("Matron %N"))

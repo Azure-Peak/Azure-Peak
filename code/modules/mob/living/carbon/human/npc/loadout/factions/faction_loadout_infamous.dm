@@ -566,6 +566,23 @@
 		/datum/npc_loadout/kit/infamous_satchel,
 	)
 
+/datum/npc_archetype/infamous/gronn/shaman
+	name = "Atgervi Shaman"
+	job = "Atgervi Shaman"
+	stat_modifiers = list("strength" = 3, "constitution" = 2, "willpower" = 1, "speed" = 1, "intelligence" = -1, "perception" = -1)
+	brawl = SKILL_LEVEL_EXPERT
+	survival = SKILL_LEVEL_APPRENTICE
+	ai_controller = /datum/ai_controller/human_npc/caster/melee
+	traits = list(TRAIT_BADTRAINER, TRAIT_STRONGBITE, TRAIT_CIVILIZEDBARBARIAN, TRAIT_IGNOREDAMAGESLOWDOWN, TRAIT_NOPAINSTUN, TRAIT_BLOOD_RESISTANCE)
+	skills = list(
+		/datum/skill/magic/holy = SKILL_LEVEL_JOURNEYMAN,
+	)
+	loadouts = list(
+		/datum/npc_loadout/armor/light/atgervi_shaman,
+		/datum/npc_loadout/kit/atgervi_shaman,
+		/datum/npc_loadout/kit/infamous_satchel,
+	)
+
 /datum/npc_loadout/armor/medium/varangian
 	head = /obj/item/clothing/head/roguetown/helmet/bascinet/atgervi
 	neck = /obj/item/clothing/neck/roguetown/chaincoif/chainmantle
@@ -617,6 +634,19 @@
 	shoes = /obj/item/clothing/shoes/roguetown/boots/armor
 	belt = /obj/item/storage/belt/rogue/leather
 
+/datum/npc_loadout/armor/light/atgervi_shaman
+	head = /obj/item/clothing/head/roguetown/helmet/leather/shaman_hood
+	mask = /obj/item/clothing/mask/rogue/facemask/steel
+	neck = /obj/item/clothing/neck/roguetown/bevor
+	id = NPC_GRONN_TALISMAN
+	armor = /obj/item/clothing/suit/roguetown/armor/leather/heavy/coat/atgervi
+	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy
+	gloves = /obj/item/clothing/gloves/roguetown/plate/atgervi
+	wrists = /obj/item/clothing/wrists/roguetown/bracers
+	pants = /obj/item/clothing/under/roguetown/brigandinelegs
+	shoes = /obj/item/clothing/shoes/roguetown/boots/armor
+	belt = /obj/item/storage/belt/rogue/leather
+
 /datum/npc_loadout/weapon/varangian
 	r_hand = /obj/item/rogueweapon/stoneaxe/woodcut/steel/atgervi
 	l_hand = /obj/item/rogueweapon/shield/atgervi
@@ -643,6 +673,10 @@
 	traits = list(TRAIT_DUALWIELDER)
 	r_hand = /obj/item/rogueweapon/stoneaxe/handaxe
 	l_hand = /obj/item/rogueweapon/stoneaxe/handaxe
+
+/datum/npc_loadout/kit/atgervi_shaman
+	miracle_tier = CLERIC_T2
+	r_hand = /obj/item/rogueweapon/handclaw/gronn
 
 //** ROUTIERS **//
 
@@ -926,6 +960,87 @@
 		/datum/npc_loadout/kit/infamous_satchel,
 	)
 
+/datum/npc_archetype/infamous/desert_rider/almah
+	name = "Desert Rider Almah"
+	job = "Desert Rider Almah"
+	stat_modifiers = list("willpower" = 2, "speed" = 1, "intelligence" = 1, "perception" = 1, "constitution" = 1)
+	armor_training = ARMOR_CLASS_MEDIUM
+	brawl = SKILL_LEVEL_APPRENTICE
+	athletics = SKILL_LEVEL_JOURNEYMAN
+	magic = SKILL_LEVEL_APPRENTICE
+	ai_controller = /datum/ai_controller/human_npc/caster/melee
+	skills = list(
+		/datum/skill/combat/swords = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/combat/knives = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/combat/shields = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/misc/climbing = SKILL_LEVEL_NOVICE,
+	)
+	loadouts = list(
+		/datum/npc_loadout/armor/medium/janissary,
+		list(
+			/datum/npc_loadout/weapon/almah/blade/shamshirs = 3,
+			/datum/npc_loadout/weapon/almah/blade/marlin = 3,
+			/datum/npc_loadout/weapon/almah/phalangite/spear = 3,
+			/datum/npc_loadout/weapon/almah/phalangite/dory = 3,
+			/datum/npc_loadout/weapon/almah/macebearer/mace = 2,
+			/datum/npc_loadout/weapon/almah/macebearer/warhammer = 1,
+			/datum/npc_loadout/weapon/almah/macebearer/goden = 1,
+			/datum/npc_loadout/weapon/almah/macebearer/battle_axe = 1,
+			/datum/npc_loadout/weapon/almah/macebearer/greataxe = 1,
+		),
+		/datum/npc_loadout/kit/infamous_satchel/right,
+	)
+
+/datum/npc_archetype/infamous/desert_rider/sahir
+	abstract_type = /datum/npc_archetype/infamous/desert_rider/sahir
+	job = "Desert Rider Sahir"
+	body = /datum/npc_body/northern_commoner/outlaw/duelist
+	stat_modifiers = list("intelligence" = 3, "willpower" = 2, "perception" = 2, "speed" = 1)
+	player_statpack = /datum/statpack/mental/industrious
+	brawl = SKILL_LEVEL_APPRENTICE
+	survival = SKILL_LEVEL_NOVICE
+	athletics = SKILL_LEVEL_JOURNEYMAN
+	magic = SKILL_LEVEL_JOURNEYMAN
+	default_ward = /datum/action/cooldown/spell/conjure_arcyne_ward/crystalhide
+	skills = list(
+		/datum/skill/combat/arcyne = SKILL_LEVEL_EXPERT,
+		/datum/skill/combat/staves = SKILL_LEVEL_EXPERT,
+		/datum/skill/combat/swords = SKILL_LEVEL_JOURNEYMAN,
+	)
+
+/datum/npc_archetype/infamous/desert_rider/sahir/mixed
+	name = "Desert Rider Sahir"
+	variants = list(
+		/datum/npc_archetype/infamous/desert_rider/sahir/staff = 1,
+		/datum/npc_archetype/infamous/desert_rider/sahir/shamshirs = 1,
+	)
+
+/datum/npc_archetype/infamous/desert_rider/sahir/staff
+	name = "Desert Rider Sahir (Staff)"
+	ai_controller = /datum/ai_controller/human_npc/caster
+	loadouts = list(
+		/datum/npc_loadout/armor/light/zeybek,
+		list(
+			/datum/npc_loadout/kit/sahir/geomancer = 1,
+			/datum/npc_loadout/kit/sahir/pyromancer = 1,
+		),
+		/datum/npc_loadout/weapon/sahir/staff,
+		/datum/npc_loadout/kit/infamous_satchel/right,
+	)
+
+/datum/npc_archetype/infamous/desert_rider/sahir/shamshirs
+	name = "Desert Rider Sahir (Shamshirs)"
+	ai_controller = /datum/ai_controller/human_npc/caster/melee
+	loadouts = list(
+		/datum/npc_loadout/armor/light/zeybek,
+		list(
+			/datum/npc_loadout/kit/sahir/geomancer = 1,
+			/datum/npc_loadout/kit/sahir/pyromancer = 1,
+		),
+		/datum/npc_loadout/weapon/sahir/shamshirs,
+		/datum/npc_loadout/kit/infamous_satchel/right,
+	)
+
 /datum/npc_loadout/armor/medium/janissary
 	head = /obj/item/clothing/head/roguetown/helmet/sallet/raneshen
 	mask = /obj/item/clothing/mask/rogue/facemask/steel
@@ -993,6 +1108,92 @@
 	r_hand = /obj/item/rogueweapon/sword/sabre/shamshir
 	backr = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/recurve
 	beltr = /obj/item/quiver/arrows
+
+/datum/npc_loadout/weapon/almah
+	abstract_type = /datum/npc_loadout/weapon/almah
+	beltl = /obj/item/rogueweapon/huntingknife/idagger/navaja
+	bound_weapons = list(
+		/obj/item/rogueweapon/sword/long/marlin,
+		/obj/item/rogueweapon/shield/tower/raneshen,
+	)
+
+/datum/npc_loadout/weapon/almah/blade
+	abstract_type = /datum/npc_loadout/weapon/almah/blade
+	spellblade_chant = "blade"
+	skills = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT)
+
+/datum/npc_loadout/weapon/almah/blade/shamshirs
+	traits = list(TRAIT_DUALWIELDER)
+	r_hand = /obj/item/rogueweapon/sword/sabre/shamshir
+	l_hand = /obj/item/rogueweapon/sword/sabre/shamshir
+
+/datum/npc_loadout/weapon/almah/blade/marlin
+	r_hand = /obj/item/rogueweapon/sword/long/marlin
+	l_hand = /obj/item/rogueweapon/shield/tower/raneshen
+
+/datum/npc_loadout/weapon/almah/phalangite
+	abstract_type = /datum/npc_loadout/weapon/almah/phalangite
+	spellblade_chant = "phalangite"
+	skills = list(/datum/skill/combat/polearms = SKILL_LEVEL_EXPERT)
+
+/datum/npc_loadout/weapon/almah/phalangite/spear
+	r_hand = /obj/item/rogueweapon/spear
+	backl = /obj/item/rogueweapon/scabbard/gwstrap
+
+/datum/npc_loadout/weapon/almah/phalangite/dory
+	r_hand = /obj/item/rogueweapon/spear/spellblade
+	l_hand = /obj/item/rogueweapon/shield/tower/raneshen
+
+/datum/npc_loadout/weapon/almah/macebearer
+	abstract_type = /datum/npc_loadout/weapon/almah/macebearer
+	spellblade_chant = "macebearer"
+	skills = list(/datum/skill/combat/maces = SKILL_LEVEL_EXPERT)
+
+/datum/npc_loadout/weapon/almah/macebearer/mace
+	r_hand = /obj/item/rogueweapon/mace/steel
+
+/datum/npc_loadout/weapon/almah/macebearer/warhammer
+	r_hand = /obj/item/rogueweapon/mace/warhammer/steel
+	l_hand = /obj/item/rogueweapon/shield/tower/raneshen
+
+/datum/npc_loadout/weapon/almah/macebearer/goden
+	r_hand = /obj/item/rogueweapon/mace/goden/steel
+	backl = /obj/item/rogueweapon/scabbard/gwstrap
+
+/datum/npc_loadout/weapon/almah/macebearer/battle_axe
+	skills = list(/datum/skill/combat/axes = SKILL_LEVEL_EXPERT)
+	r_hand = /obj/item/rogueweapon/stoneaxe/battle
+
+/datum/npc_loadout/weapon/almah/macebearer/greataxe
+	skills = list(/datum/skill/combat/axes = SKILL_LEVEL_EXPERT)
+	r_hand = /obj/item/rogueweapon/greataxe/steel
+	backl = /obj/item/rogueweapon/scabbard/gwstrap
+
+/datum/npc_loadout/kit/sahir
+	abstract_type = /datum/npc_loadout/kit/sahir
+	spells = list(
+		/datum/action/cooldown/spell/sahir_sandstorm,
+		/datum/action/cooldown/spell/augment_buff/guidance,
+		/datum/action/cooldown/spell/augment_buff/blood_rush,
+		/datum/action/cooldown/spell/augment_buff/surge,
+	)
+
+/datum/npc_loadout/kit/sahir/geomancer
+	magic_aspects = list(/datum/magic_aspect/geomancy)
+
+/datum/npc_loadout/kit/sahir/pyromancer
+	magic_aspects = list(/datum/magic_aspect/pyromancy)
+
+/datum/npc_loadout/weapon/sahir
+	abstract_type = /datum/npc_loadout/weapon/sahir
+
+/datum/npc_loadout/weapon/sahir/staff
+	r_hand = /obj/item/rogueweapon/woodstaff/implement/greater
+	beltl = /obj/item/rogueweapon/huntingknife/idagger/navaja
+
+/datum/npc_loadout/weapon/sahir/shamshirs
+	r_hand = /obj/item/rogueweapon/sword/sabre/shamshir
+	l_hand = /obj/item/rogueweapon/sword/sabre/shamshir
 
 //** ETRUSCANS **//
 
@@ -1418,3 +1619,117 @@
 	beltl = /obj/item/quiver/arrows
 	beltr = /obj/item/quiver/javelin/iron
 	bound_weapons = list(/obj/item/gun/ballistic/revolver/grenadelauncher/bow/recurve/steppesman)
+
+//** NALEDI **//
+
+/datum/npc_archetype/infamous/naledi
+	abstract_type = /datum/npc_archetype/infamous/naledi
+	category = FACTION_BANDITS
+	faction_tag = "bandits"
+	patron = /datum/patron/old_god
+	default_ward = /datum/action/cooldown/spell/conjure_arcyne_ward/crystalhide
+
+/datum/npc_archetype/infamous/naledi/hierophant
+	name = "Naledi Hierophant"
+	job = "Naledi Hierophant"
+	body = /datum/npc_body/northern_commoner/outlaw/duelist
+	stat_modifiers = list("intelligence" = 3, "willpower" = 2, "speed" = 2, "perception" = 1, "constitution" = -1)
+	player_statpack = /datum/statpack/mental/industrious
+	survival = SKILL_LEVEL_NOVICE
+	athletics = SKILL_LEVEL_JOURNEYMAN
+	magic = SKILL_LEVEL_EXPERT
+	ai_controller = /datum/ai_controller/human_npc/caster
+	skills = list(
+		/datum/skill/combat/staves = SKILL_LEVEL_EXPERT,
+		/datum/skill/combat/polearms = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/combat/knives = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/misc/climbing = SKILL_LEVEL_APPRENTICE,
+	)
+	loadouts = list(
+		/datum/npc_loadout/armor/light/hierophant,
+		list(
+			/datum/npc_loadout/kit/hierophant/pyromancer = 1,
+			/datum/npc_loadout/kit/hierophant/telomancer = 1,
+		),
+		/datum/npc_loadout/kit/infamous_satchel/right,
+	)
+
+/datum/npc_archetype/infamous/naledi/pontifex
+	name = "Naledi Pontifex"
+	job = "Naledi Pontifex"
+	body = /datum/npc_body/northern_commoner/outlaw/pugilist
+	stat_modifiers = list("constitution" = 3, "strength" = 2, "willpower" = 2)
+	brawl = SKILL_LEVEL_APPRENTICE
+	survival = SKILL_LEVEL_NOVICE
+	athletics = SKILL_LEVEL_JOURNEYMAN
+	magic = SKILL_LEVEL_APPRENTICE
+	ai_controller = /datum/ai_controller/human_npc/caster/melee
+	traits = list(TRAIT_BADTRAINER, TRAIT_CIVILIZEDBARBARIAN)
+	skills = list(
+		/datum/skill/combat/unarmed = SKILL_LEVEL_EXPERT,
+		/datum/skill/combat/arcyne = SKILL_LEVEL_EXPERT,
+		/datum/skill/misc/climbing = SKILL_LEVEL_JOURNEYMAN,
+	)
+	loadouts = list(
+		/datum/npc_loadout/armor/light/pontifex,
+		list(
+			/datum/npc_loadout/weapon/pontifex/katar = 1,
+			/datum/npc_loadout/weapon/pontifex/knuckles = 1,
+		),
+		/datum/npc_loadout/kit/infamous_satchel/right,
+	)
+
+/datum/npc_loadout/armor/light/hierophant
+	head = /obj/item/clothing/head/roguetown/roguehood/hierophant
+	mask = /obj/item/clothing/mask/rogue/lordmask/naledi
+	neck = /obj/item/clothing/neck/roguetown/chaincoif/full
+	id = /obj/item/clothing/neck/roguetown/psicross/naledi
+	cloak = /obj/item/clothing/cloak/hierophant
+	armor = /obj/item/clothing/suit/roguetown/armor/brigandine/light
+	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy/hierophant
+	gloves = /obj/item/clothing/gloves/roguetown/plate
+	wrists = /obj/item/clothing/wrists/roguetown/bracers
+	pants = /obj/item/clothing/under/roguetown/brigandinelegs
+	shoes = /obj/item/clothing/shoes/roguetown/boots/armor
+	belt = /obj/item/storage/belt/rogue/leather/black
+
+/datum/npc_loadout/armor/light/pontifex
+	head = /obj/item/clothing/head/roguetown/roguehood/pontifex
+	mask = /obj/item/clothing/mask/rogue/lordmask/naledi
+	neck = /obj/item/clothing/neck/roguetown/chaincoif/full
+	id = /obj/item/clothing/neck/roguetown/psicross/naledi
+	cloak = /obj/item/clothing/suit/roguetown/shirt/robe/pointfex
+	armor = /obj/item/clothing/suit/roguetown/armor/brigandine/light
+	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy/pontifex
+	gloves = /obj/item/clothing/gloves/roguetown/plate
+	wrists = /obj/item/clothing/wrists/roguetown/bracers
+	pants = /obj/item/clothing/under/roguetown/brigandinelegs
+	shoes = /obj/item/clothing/shoes/roguetown/boots/armor
+	belt = /obj/item/storage/belt/rogue/leather/black
+
+/datum/npc_loadout/kit/hierophant
+	abstract_type = /datum/npc_loadout/kit/hierophant
+	r_hand = /obj/item/rogueweapon/woodstaff/implement/grand/naledi
+	beltl = /obj/item/rogueweapon/huntingknife/idagger
+	spells = list(
+		/datum/action/cooldown/spell/augment_buff/guidance,
+		/datum/action/cooldown/spell/augment_buff/blood_rush,
+		/datum/action/cooldown/spell/augment_buff/surge,
+	)
+
+/datum/npc_loadout/kit/hierophant/pyromancer
+	magic_aspects = list(/datum/magic_aspect/pyromancy)
+
+/datum/npc_loadout/kit/hierophant/telomancer
+	magic_aspects = list(/datum/magic_aspect/telomancy)
+
+/datum/npc_loadout/weapon/pontifex
+	abstract_type = /datum/npc_loadout/weapon/pontifex
+	spellblade_chant = "unarmed"
+	magic_aspects = list(/datum/magic_aspect/pseudo/wards)
+
+/datum/npc_loadout/weapon/pontifex/katar
+	r_hand = /obj/item/rogueweapon/katar
+
+/datum/npc_loadout/weapon/pontifex/knuckles
+	gloves = /obj/item/clothing/gloves/roguetown/knuckles
