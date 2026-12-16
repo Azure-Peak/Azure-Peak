@@ -68,6 +68,7 @@
 	var/list/interference_struck_at = list()
 	var/list/interference_hunted_warned = list()
 	var/list/interference_forces = list()
+	var/list/interference_assailants = list()
 	var/datum/targetting_datum/basic/marked/interference_targetting
 	var/list/interference_levy_types = list(
 		/mob/living/carbon/human/species/human/northern/militia = 1,
@@ -731,6 +732,9 @@
 	interference_hunted_warned.Cut()
 	for(var/datum/weakref/W as anything in interference_forces.Copy())
 		despawn_interference_force(W)
+	interference_assailants.Cut()
+	if(interference_targetting)
+		interference_targetting.marks.Cut()
 	for(var/datum/weakref/W as anything in watched_fighters)
 		var/mob/living/M = W.resolve()
 		if(QDELETED(M))
@@ -950,10 +954,10 @@
 	var/mob/living/intruder = attacker
 	if(!ground_active || !istype(intruder) || !intruder.client || intruder == victim)
 		return
-	if(intruder.GetComponent(/datum/component/notorious_combatant) || (intruder in get_hunting_party()))
+	if(is_contract_party(intruder))
 		return
 	var/datum/weakref/W = WEAKREF(intruder)
-	if((W in engaged_hunters) || (W in fled_hunters) || (W in interference_forces))
+	if(W in interference_forces)
 		return
 	if(victim.has_flaw(/datum/charflaw/hunted))
 		if(!(W in interference_hunted_warned))
@@ -969,6 +973,12 @@
 		return
 	var/struck_outlaws = !!victim.GetComponent(/datum/component/notorious_combatant)
 	INVOKE_ASYNC(src, PROC_REF(spawn_interference_force), intruder, struck_outlaws)
+
+/datum/quest/kill/notorious_bounty/proc/is_contract_party(mob/living/M)
+	if(M.GetComponent(/datum/component/notorious_combatant) || HAS_TRAIT(M, TRAIT_CONTRACT_SPAWNED))
+		return TRUE
+	var/datum/weakref/W = WEAKREF(M)
+	return (W in engaged_hunters) || (W in fled_hunters) || (M in get_hunting_party())
 
 /datum/quest/kill/notorious_bounty/proc/pick_interference_force(struck_outlaws)
 	. = list()
@@ -1025,6 +1035,8 @@
 			M.faction = list("quest")
 		M.mark_contract_spawned()
 		RegisterSignal(M, COMSIG_AI_BLACKBOARD_KEY_SET(BB_BASIC_MOB_CURRENT_TARGET), PROC_REF(on_force_target_set))
+		M.request_attack_relay()
+		RegisterSignal(M, COMSIG_ATOM_WAS_ATTACKED, PROC_REF(on_force_attacked))
 		grant_darkvision(M)
 		M.add_filter(NOTORIOUS_BOUNTY_INTERFERENCE_FILTER, 2, list("type" = "outline", "color" = struck_outlaws ? NOTORIOUS_BOUNTY_INTERFERENCE_COLOR_OUTLAW : NOTORIOUS_BOUNTY_INTERFERENCE_COLOR_LEVY, "size" = 1))
 		force += WEAKREF(M)
@@ -1036,7 +1048,7 @@
 /datum/quest/kill/notorious_bounty/proc/update_interference_forces()
 	for(var/datum/weakref/intruder_ref as anything in interference_forces.Copy())
 		var/mob/living/intruder = intruder_ref.resolve()
-		if(QDELETED(intruder) || intruder.stat == DEAD)
+		if(QDELETED(intruder) || intruder.stat == DEAD || is_contract_party(intruder))
 			despawn_interference_force(intruder_ref)
 			continue
 		var/list/force = interference_forces[intruder_ref]
@@ -1060,11 +1072,29 @@
 			aggro.add_threat_to_mob_capped(intruder, AGGRO_THREAT_CAP, AGGRO_THREAT_CAP)
 		if(length(force) && !standing)
 			despawn_interference_force(intruder_ref)
+	for(var/datum/weakref/W as anything in interference_assailants.Copy())
+		var/mob/living/assailant = W.resolve()
+		if(length(interference_forces) && !QDELETED(assailant) && assailant.stat != DEAD && !is_contract_party(assailant))
+			continue
+		interference_assailants -= W
+		if(!(W in interference_forces))
+			interference_targetting?.marks -= W
+
+/datum/quest/kill/notorious_bounty/proc/on_force_attacked(mob/living/victim, atom/attacker, damage)
+	SIGNAL_HANDLER
+	var/mob/living/assailant = attacker
+	if(!istype(assailant) || assailant == victim || assailant.stat == DEAD || is_contract_party(assailant))
+		return
+	var/datum/weakref/W = WEAKREF(assailant)
+	interference_assailants |= W
+	interference_targetting?.marks |= W
 
 /datum/quest/kill/notorious_bounty/proc/on_force_target_set(mob/living/source)
 	SIGNAL_HANDLER
 	var/atom/target = source.ai_controller?.blackboard[BB_BASIC_MOB_CURRENT_TARGET]
-	if(target && !(WEAKREF(target) in interference_targetting?.marks))
+	if(!target)
+		return
+	if(!(WEAKREF(target) in interference_targetting?.marks) || (isliving(target) && is_contract_party(target)))
 		source.ai_controller.clear_blackboard_key(BB_BASIC_MOB_CURRENT_TARGET)
 
 /datum/quest/kill/notorious_bounty/proc/despawn_interference_force(datum/weakref/intruder_ref)
@@ -1074,7 +1104,8 @@
 			continue
 		qdel(M)
 	interference_forces -= intruder_ref
-	interference_targetting?.marks -= intruder_ref
+	if(!(intruder_ref in interference_assailants))
+		interference_targetting?.marks -= intruder_ref
 
 /datum/quest/kill/notorious_bounty/proc/release_bosses()
 	for(var/datum/component/notorious_combatant/combatant as anything in get_combatants())
