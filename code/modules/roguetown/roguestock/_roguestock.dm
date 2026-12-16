@@ -40,7 +40,7 @@
 	I.static_price = TRUE
 	return I
 
-/datum/roguestock/proc/get_quality_settlement(obj/item/I, baseline)
+/datum/roguestock/proc/get_quality_settlement(obj/item/I, baseline, units = 1)
 	var/list/out = list(
 		"seller_payout" = baseline,
 		"baseline" = baseline,
@@ -48,12 +48,13 @@
 	)
 	if(!istype(I))
 		return out
-	var/q_mult = I.get_stockpile_quality_mult()
+	var/q_mult = I.get_stockpile_quality_mult() / units
 	if(q_mult == 1.0)
 		return out
 	var/buy_price = baseline * q_mult
-	var/loss = baseline - buy_price
-	var/seller_payout = buy_price - (loss * STOCKPILE_QUALITY_LOSS_SELLER_SHARE)
+	var/seller_payout = buy_price
+	if(q_mult < 1)
+		seller_payout -= (baseline - buy_price) * STOCKPILE_QUALITY_LOSS_SELLER_SHARE
 	out["seller_payout"] = stockpile_price(seller_payout)
 	out["q_mult"] = q_mult
 	return out

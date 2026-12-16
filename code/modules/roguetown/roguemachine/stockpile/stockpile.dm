@@ -205,15 +205,16 @@
 					say("The market does not buy [R.name].")
 				return
 			R.refresh_auto_price()
+			var/units = I.get_stockpile_units()
 			var/royal = R.royal_buy_active() && !HAS_TRAIT(H, TRAIT_ROYAL_SUBSIDY)
 			if(royal && I.stockpile_stamped)
 				royal = FALSE
 				if(message)
 					say("[I.name] is bought from the stockpile, it has been sold to the market instead.")
-			var/list/settlement = R.get_quality_settlement(I, royal ? R.royal_buy_price : R.market_bid(1))
-			if(royal && mammon_round(SStreasury.discretionary_fund.balance) < settlement["seller_payout"])
+			var/list/settlement = R.get_quality_settlement(I, royal ? R.royal_buy_price * units : R.market_bid(units), units)
+			if(royal && royal_affordable_units(R, units, settlement["seller_payout"] / units) < units)
 				royal = FALSE
-				settlement = R.get_quality_settlement(I, R.market_bid(1))
+				settlement = R.get_quality_settlement(I, R.market_bid(units), units)
 			var/amt = settlement["seller_payout"]
 			var/quality_baseline = settlement["baseline"]
 			var/true_value = I.get_real_price()
@@ -230,17 +231,19 @@
 			if(sound == TRUE)
 				playsound(loc, 'sound/misc/hiss.ogg', 100, FALSE, -1)
 			if(HAS_TRAIT(H, TRAIT_ROYAL_SUBSIDY))
-				deposit_to_royal_stock(R, 1, H)
+				deposit_to_royal_stock(R, units, H)
 				return
 			var/reason = "from selling [R.name]"
+			if(units > 1)
+				reason += " (counts as [units])"
 			var/seller_delta = mammon_round(amt - quality_baseline)
 			if(seller_delta)
 				reason += " (quality [seller_delta > 0 ? "+" : ""][format_mammon(seller_delta)]m against the usual [format_mammon(quality_baseline)]m)"
-			if(royal && royal_buy(R, 1, amt, H, "[reason]. Sold to the Royal Stockpile."))
+			if(royal && royal_buy(R, units, amt / units, H, "[reason]. Sold to the Royal Stockpile."))
 				SStreasury.economic_output += true_value
 				return
-			R.market_stock += 1
-			credit_economic_event_saturation(R.trade_good_id, 1)
+			R.market_stock += units
+			credit_economic_event_saturation(R.trade_good_id, units)
 			SStreasury.economic_output += true_value
 			pay_seller(H, amt, reason)
 			record_round_statistic(STATS_STOCKPILE_REVENUE, true_value)
@@ -258,10 +261,13 @@
 	record_round_statistic(STATS_STOCKPILE_EXPANSES, amount)
 	return amount
 
-/obj/structure/roguemachine/stockpile/proc/royal_buy(datum/roguestock/R, units, unit_price, mob/H, reason)
+/obj/structure/roguemachine/stockpile/proc/royal_affordable_units(datum/roguestock/R, units, unit_price)
 	if(!R.royal_buy_active() || unit_price <= 0)
 		return 0
-	units = min(units, R.royal_buy_units, round(SStreasury.discretionary_fund.balance / unit_price))
+	return max(0, min(units, R.royal_buy_units, round(SStreasury.discretionary_fund.balance / unit_price)))
+
+/obj/structure/roguemachine/stockpile/proc/royal_buy(datum/roguestock/R, units, unit_price, mob/H, reason)
+	units = royal_affordable_units(R, units, unit_price)
 	if(units <= 0)
 		return 0
 	var/cost = mammon_round(units * unit_price)
