@@ -21,7 +21,7 @@
 	..()
 
 	head = /obj/item/clothing/head/roguetown/roguehood
-	face = /obj/item/clothing/mask/rogue/facemask/padded/shoddy //worse version, go craft a better one
+	mask = /obj/item/clothing/mask/rogue/facemask/padded/shoddy //worse version, go craft a better one
 
 	if(should_wear_femme_clothes(H))
 		armor = /obj/item/clothing/suit/roguetown/shirt/rags
