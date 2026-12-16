@@ -174,7 +174,7 @@ GLOBAL_LIST_EMPTY(notorious_roll_tokens)
 
 /datum/quest/kill/notorious_bounty/claim_failure_reason(mob/living/user)
 	if(party_notorious_full(user))
-		return "[user.current_fellowship ? "Your fellowship already has" : "You already have"] [NOTORIOUS_BOUNTY_MAX_PER_PARTY] Notorious Bounties. Finish one before signing another."
+		return "[user.current_fellowship ? "Your fellowship already has" : "You already have"] [NOTORIOUS_BOUNTY_MAX_PER_PARTY] Notorious or Infamous Bounties. Finish one before signing another."
 	return ..()
 
 /datum/quest/kill/notorious_bounty/proc/party_notorious_full(mob/living/user)
@@ -220,13 +220,13 @@ GLOBAL_LIST_EMPTY(notorious_roll_tokens)
 		return null
 	var/list/combined = held + brought
 	if(length(combined) > NOTORIOUS_BOUNTY_MAX_PER_PARTY)
-		return "Joining would put more than [NOTORIOUS_BOUNTY_MAX_PER_PARTY] Notorious Bounties in one fellowship."
+		return "Joining would put more than [NOTORIOUS_BOUNTY_MAX_PER_PARTY] Notorious or Infamous Bounties in one fellowship."
 	var/underway = 0
 	for(var/datum/quest/kill/notorious_bounty/Q as anything in combined)
 		if(Q.fight_underway())
 			underway++
 	if(underway > 1)
-		return "Joining would put two Notorious Bounties underway in one fellowship."
+		return "Joining would put two Notorious or Infamous Bounties underway in one fellowship."
 	return null
 
 /datum/quest/kill/notorious_bounty/on_claim(mob/user)
@@ -292,7 +292,7 @@ GLOBAL_LIST_EMPTY(notorious_roll_tokens)
 	. = list()
 	. += list(list("title" = "Interference", "text" = "If any outsider attacks the hunted or the hunters, reinforcements will arrive to target them after [NOTORIOUS_BOUNTY_INTERFERENCE_STRIKES] strikes. This will not apply if the target has the Hunted vice, for the sake of fairness."))
 	. += list(list("text" = "Reinforcements will show up based on which sides they attacked, prioritizing them and then disappearing if they are downed."))
-	. += list(list("title" = "Ambushes", "text" = "While in a Notorious Contract, the hunters will be immune to ambushes."))
+	. += list(list("title" = "Ambushes", "text" = "While in a Notorious or Infamous Contract, the hunters will be immune to ambushes."))
 
 /datum/quest/kill/notorious_bounty/proc/fleeing_explanation()
 	. = list()
@@ -709,14 +709,14 @@ GLOBAL_LIST_EMPTY(notorious_roll_tokens)
 	if(contested)
 		var/spent = GLOB.notorious_roll_tokens[winner.ckey]
 		GLOB.notorious_roll_tokens -= winner.ckey
-		to_chat(winner, span_notice("I won the roll for a Notorious bounty.[spent ? " Tokens spent." : ""]"))
+		to_chat(winner, span_notice("I won the roll for a Notorious or Infamous bounty.[spent ? " Tokens spent." : ""]"))
 	return winner
 
 /datum/quest/kill/notorious_bounty/proc/award_roll_tokens(list/losers)
 	for(var/mob/dead/M as anything in losers)
 		var/tokens = min((GLOB.notorious_roll_tokens[M.ckey] || 0) + 1, MAX_ROLL_TOKENS)
 		GLOB.notorious_roll_tokens[M.ckey] = tokens
-		to_chat(M, span_notice("I lost the roll for a Notorious bounty. I now have [tokens] roll token\s for this round."))
+		to_chat(M, span_notice("I lost the roll for a Notorious or Infamous bounty. I now have [tokens] roll token\s for this round."))
 
 /datum/quest/kill/notorious_bounty/proc/log_takeover_roll(list/roll_entries, list/roll_winners, open_slots, contested)
 	var/list/results = list()
@@ -752,7 +752,7 @@ GLOBAL_LIST_EMPTY(notorious_roll_tokens)
 		return
 	var/mob/living/boss = bosses[1]
 	var/area_name = get_area_name(boss, TRUE)
-	notify_ghosts("Bounty hunters have found [boss_name || "a notorious [quarry_noun]"][area_name ? " in [area_name]" : ""].", source = boss, action = NOTIFY_ORBIT, header = "Notorious Bounty", ignore_key = POLL_IGNORE_NOTORIOUS_BOUNTY)
+	notify_ghosts("Bounty hunters have found [boss_name || "a notorious [quarry_noun]"][area_name ? " in [area_name]" : ""].", source = boss, action = NOTIFY_ORBIT, header = "Notorious or Infamous Bounty", ignore_key = POLL_IGNORE_NOTORIOUS_BOUNTY)
 
 /datum/quest/kill/notorious_bounty/proc/start_ground()
 	if(ground_active || !leash_origin)
@@ -1014,7 +1014,7 @@ GLOBAL_LIST_EMPTY(notorious_roll_tokens)
 	if(victim.has_flaw(/datum/charflaw/hunted))
 		if(!(W in interference_hunted_warned))
 			interference_hunted_warned += W
-			to_chat(intruder, span_warning("You're interfering in a Notorious Contract, but the target is HUNTED. No reinforcements will appear so long as you only attack them."))
+			to_chat(intruder, span_warning("You're interfering in a Notorious or Infamous Contract, but the target is HUNTED. No reinforcements will appear so long as you only attack them."))
 		return
 	if((W in interference_struck_at) && world.time - interference_struck_at[W] < NOTORIOUS_BOUNTY_INTERFERENCE_STRIKE_GAP)
 		return

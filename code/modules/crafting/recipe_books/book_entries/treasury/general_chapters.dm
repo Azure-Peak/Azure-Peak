@@ -433,7 +433,7 @@
 		[QUEST_RECOVERY_DELIVERY_TIMER / (1 MINUTES)] minutes once every guardian is
 		slain. If the parcel is not delivered in time, the scroll crumbles and the parcel is lost with the contract refunded.</p>
 
-		<p>Notorious Bounties are shorter, at [NOTORIOUS_BOUNTY_HUNT_TIMER / (1 MINUTES)] minutes. They also
+		<p>Notorious or Infamous Bounties are shorter, at [NOTORIOUS_BOUNTY_HUNT_TIMER / (1 MINUTES)] minutes. They also
 		end early if the whole hunting party is dead or down. When the timer runs out or the party falls,
 		fallen hunters near the outlaw's ground are revived.</p>
 		</div>

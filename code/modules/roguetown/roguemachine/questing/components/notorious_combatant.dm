@@ -116,7 +116,7 @@
 			allies += other.combatant_name
 	if(length(allies))
 		to_chat(outlaw, span_boldnotice("[english_list(allies)] fight[length(allies) == 1 ? "s" : ""] beside you."))
-	to_chat(outlaw, span_notice("Nearly all Notorious Contract target starts with a whetstone, a needle, a single alchemical vial and a waterskin. Somewhere on them. Make use of them."))
+	to_chat(outlaw, span_notice("Nearly all Notorious or Infamous Contract target starts with a whetstone, a needle, a single alchemical vial and a waterskin. Somewhere on them. Make use of them."))
 	if(length(quest.rolled_crimes))
 		var/list/accusations = list()
 		for(var/crime in quest.rolled_crimes)
