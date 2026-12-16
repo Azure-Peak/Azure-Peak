@@ -42,6 +42,12 @@ GLOBAL_LIST_INIT(boss_class_titles, list(
 	BOSS_CLASS_JARNKLAEDDUR = list("%N the Járnklæddur"),
 	BOSS_CLASS_LEDURHALS = list("%N the Leðurháls"),
 	BOSS_CLASS_SKEMMDARVARGUR = list("%N the Skemmdarvargur"),
+	BOSS_CLASS_ROUTIER = list("%N the Routier"),
+	BOSS_CLASS_ROUTIER_MACE = list("%N the Routier", "%N the Macebearer"),
+	BOSS_CLASS_ROUTIER_FLAIL = list("%N the Routier", "%N the Flailman"),
+	BOSS_CLASS_ROUTIER_LANCER = list("%N the Routier", "%N the Foot Lancer"),
+	BOSS_CLASS_ROUTIER_LONGSWORD = list("%N the Routier", "%N the Longswordsman"),
+	BOSS_CLASS_ROUTIER_STRETCHER = list("%N the Routier", "%N the Armor Stretcher"),
 ))
 
 GLOBAL_LIST_INIT(boss_female_only_titles, list("Matron %N"))

@@ -3,6 +3,7 @@
 	abstract_type = /datum/npc_body
 	var/species
 	var/list/species_pool
+	var/list/excluded_species
 	var/body_gender
 	var/randomise_character = TRUE
 	var/random_hair = TRUE
@@ -33,7 +34,7 @@
 		return
 	var/chosen_species = species
 	if(!chosen_species && length(species_pool))
-		chosen_species = pick(species_pool)
+		chosen_species = pick(species_pool - excluded_species)
 	if(chosen_species)
 		H.set_species(chosen_species)
 	apply_gender(H, body_gender ? body_gender : pick(MALE, FEMALE))

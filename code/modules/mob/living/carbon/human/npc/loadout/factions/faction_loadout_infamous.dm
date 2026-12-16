@@ -636,3 +636,121 @@
 	traits = list(TRAIT_DUALWIELDER)
 	r_hand = /obj/item/rogueweapon/stoneaxe/handaxe
 	l_hand = /obj/item/rogueweapon/stoneaxe/handaxe
+
+//** ROUTIERS **//
+
+/datum/npc_archetype/infamous/routier
+	abstract_type = /datum/npc_archetype/infamous/routier
+	name = "Routier"
+	job = "Routier"
+	category = FACTION_BANDITS
+	faction_tag = "bandits"
+	body = /datum/npc_body/northern_commoner/outlaw/routier
+	stat_modifiers = list("constitution" = 4, "willpower" = 2, "strength" = 2, "perception" = 1, "speed" = -1)
+	armor_training = ARMOR_CLASS_HEAVY
+	brawl = SKILL_LEVEL_APPRENTICE
+	athletics = SKILL_LEVEL_JOURNEYMAN
+	skills = list(
+		/datum/skill/combat/wrestling = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/combat/shields = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/combat/polearms = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/combat/swords = SKILL_LEVEL_APPRENTICE,
+		/datum/skill/combat/maces = SKILL_LEVEL_APPRENTICE,
+		/datum/skill/combat/whipsflails = SKILL_LEVEL_APPRENTICE,
+		/datum/skill/combat/knives = SKILL_LEVEL_APPRENTICE,
+		/datum/skill/misc/climbing = SKILL_LEVEL_APPRENTICE,
+	)
+
+/datum/npc_archetype/infamous/routier/falchion
+	loadouts = list(
+		/datum/npc_loadout/armor/heavy/routier,
+		/datum/npc_loadout/weapon/routier/falchion,
+		/datum/npc_loadout/kit/infamous_satchel/otavan,
+	)
+
+/datum/npc_archetype/infamous/routier/mace
+	loadouts = list(
+		/datum/npc_loadout/armor/heavy/routier,
+		/datum/npc_loadout/weapon/routier/mace,
+		/datum/npc_loadout/kit/infamous_satchel/otavan,
+	)
+
+/datum/npc_archetype/infamous/routier/flail
+	loadouts = list(
+		/datum/npc_loadout/armor/heavy/routier,
+		/datum/npc_loadout/weapon/routier/flail,
+		/datum/npc_loadout/kit/infamous_satchel/otavan,
+	)
+
+/datum/npc_archetype/infamous/routier/lancer
+	loadouts = list(
+		/datum/npc_loadout/armor/heavy/routier,
+		/datum/npc_loadout/weapon/routier/lancer,
+		/datum/npc_loadout/kit/infamous_satchel/otavan,
+	)
+
+/datum/npc_archetype/infamous/routier/longsword
+	loadouts = list(
+		/datum/npc_loadout/armor/heavy/routier,
+		/datum/npc_loadout/weapon/routier/longsword,
+		/datum/npc_loadout/kit/infamous_satchel/otavan,
+	)
+
+/datum/npc_archetype/infamous/routier/stretcher
+	loadouts = list(
+		/datum/npc_loadout/armor/heavy/routier,
+		/datum/npc_loadout/weapon/routier/stretcher,
+		/datum/npc_loadout/kit/infamous_satchel/otavan,
+	)
+
+/datum/npc_body/northern_commoner/outlaw/routier
+	voice = /datum/npc_voice/bandit
+	voicepacks = list(list(/datum/voicepack/male/knight, /datum/voicepack/female/warrior))
+	excluded_species = list(RACES_SMALL)
+
+/datum/npc_loadout/kit/infamous_satchel/otavan
+	backl = null
+	backr = /obj/item/storage/backpack/rogue/satchel/otavan
+
+/datum/npc_loadout/armor/heavy/routier
+	head = /obj/item/clothing/head/roguetown/helmet/otavan
+	neck = /obj/item/clothing/neck/roguetown/fencerguard
+	armor = /obj/item/clothing/suit/roguetown/armor/plate/otavan
+	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy/otavan
+	gloves = /obj/item/clothing/gloves/roguetown/otavan
+	wrists = /obj/item/clothing/wrists/roguetown/bracers
+	pants = /obj/item/clothing/under/roguetown/heavy_leather_pants/otavan
+	shoes = /obj/item/clothing/shoes/roguetown/boots/otavan
+	belt = /obj/item/storage/belt/rogue/leather
+
+/datum/npc_loadout/weapon/routier
+	abstract_type = /datum/npc_loadout/weapon/routier
+
+/datum/npc_loadout/weapon/routier/falchion
+	skills = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT)
+	r_hand = /obj/item/rogueweapon/sword/short/falchion
+	l_hand = /obj/item/rogueweapon/shield/tower/metal
+
+/datum/npc_loadout/weapon/routier/mace
+	skills = list(/datum/skill/combat/maces = SKILL_LEVEL_EXPERT)
+	r_hand = /obj/item/rogueweapon/mace/steel/morningstar
+	l_hand = /obj/item/rogueweapon/shield/tower/metal
+
+/datum/npc_loadout/weapon/routier/flail
+	skills = list(/datum/skill/combat/whipsflails = SKILL_LEVEL_EXPERT)
+	r_hand = /obj/item/rogueweapon/flail/sflail
+	l_hand = /obj/item/rogueweapon/shield/tower/metal
+
+/datum/npc_loadout/weapon/routier/lancer
+	skills = list(/datum/skill/combat/polearms = SKILL_LEVEL_EXPERT)
+	backl = /obj/item/rogueweapon/scabbard/gwstrap
+	r_hand = /obj/item/rogueweapon/halberd
+
+/datum/npc_loadout/weapon/routier/longsword
+	skills = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT)
+	r_hand = /obj/item/rogueweapon/sword/long
+
+/datum/npc_loadout/weapon/routier/stretcher
+	skills = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT)
+	backl = /obj/item/rogueweapon/scabbard/gwstrap
+	r_hand = /obj/item/rogueweapon/estoc

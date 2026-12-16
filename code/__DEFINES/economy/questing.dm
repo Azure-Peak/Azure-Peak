@@ -406,6 +406,12 @@
 #define BOSS_CLASS_JARNKLAEDDUR "jarnklaeddur"
 #define BOSS_CLASS_LEDURHALS "ledurhals"
 #define BOSS_CLASS_SKEMMDARVARGUR "skemmdarvargur"
+#define BOSS_CLASS_ROUTIER "routier"
+#define BOSS_CLASS_ROUTIER_MACE "routier_mace"
+#define BOSS_CLASS_ROUTIER_FLAIL "routier_flail"
+#define BOSS_CLASS_ROUTIER_LANCER "routier_lancer"
+#define BOSS_CLASS_ROUTIER_LONGSWORD "routier_longsword"
+#define BOSS_CLASS_ROUTIER_STRETCHER "routier_stretcher"
 
 #define NOTORIOUS_BOUNTY_TRIUMPH 1
 #define NOTORIOUS_BOUNTY_ENGAGE_RANGE 10

@@ -40,9 +40,15 @@
 		/mob/living/carbon/human/species/human/northern/highwayman/spellblade/boss/spellfist = 4,
 	)
 	infamous_boss_types = list(
-		/mob/living/carbon/human/species/human/northern/grenzelhoft_doppelsoldner = 1,
-		/mob/living/carbon/human/species/human/northern/grenzelhoft_halberdier = 1,
-		/mob/living/carbon/human/species/human/northern/grenzelhoft_gefechtsgelehrter = 1,
+		/mob/living/carbon/human/species/human/northern/grenzelhoft_doppelsoldner = 6,
+		/mob/living/carbon/human/species/human/northern/grenzelhoft_halberdier = 6,
+		/mob/living/carbon/human/species/human/northern/grenzelhoft_gefechtsgelehrter = 6,
+		/mob/living/carbon/human/species/human/northern/routier = 1,
+		/mob/living/carbon/human/species/human/northern/routier/mace = 1,
+		/mob/living/carbon/human/species/human/northern/routier/flail = 1,
+		/mob/living/carbon/human/species/human/northern/routier/lancer = 1,
+		/mob/living/carbon/human/species/human/northern/routier/longsword = 1,
+		/mob/living/carbon/human/species/human/northern/routier/stretcher = 1,
 	)
 	infamous_support_types = list(
 		/mob/living/carbon/human/species/human/northern/grenzelhoft_armbrustschutze = 1,
