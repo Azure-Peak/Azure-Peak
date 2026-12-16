@@ -1,4 +1,0 @@
-author: "radarseas"
-delete-after: True
-changes:
-  - code_imp: "combat_manic track ingame correctly says what song it is for combat music selection. + credits file updated."
