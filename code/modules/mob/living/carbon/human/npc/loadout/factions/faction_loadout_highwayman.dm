@@ -128,7 +128,7 @@
 
 /datum/npc_archetype/highwayman/caster
 	abstract_type = /datum/npc_archetype/highwayman/caster
-	threat_point = THREAT_DANGEROUS
+	threat_point = THREAT_HIGH + THREAT_CASTER_PREMIUM
 	statpack = /datum/npc_statpack/caster/t1
 	armor_training = ARMOR_CLASS_LIGHT
 	ai_controller = /datum/ai_controller/human_npc/caster
@@ -197,7 +197,7 @@
 	tactics = NPC_TACTICS_TRAINED
 	name = "Highwayman Magister"
 	job = "Highwayman Magister"
-	threat_point = THREAT_DEADLY
+	threat_point = THREAT_DANGEROUS + THREAT_CASTER_PREMIUM
 	statpack = /datum/npc_statpack/caster/t2
 	magic = SKILL_LEVEL_EXPERT
 	loadouts = list(
@@ -214,7 +214,7 @@
 
 /datum/npc_archetype/highwayman/spellblade
 	abstract_type = /datum/npc_archetype/highwayman/spellblade
-	threat_point = THREAT_DANGEROUS + THREAT_SPELLBLADE_PREMIUM
+	threat_point = THREAT_HIGH + THREAT_CASTER_PREMIUM + THREAT_SPELLBLADE_PREMIUM
 	statpack = /datum/npc_statpack/spellblade/t2
 	armor_training = ARMOR_CLASS_LIGHT
 	melee = SKILL_LEVEL_JOURNEYMAN
@@ -268,7 +268,7 @@
 	tactics = NPC_TACTICS_TRAINED
 	name = "Highwayman Spellblade Champion"
 	job = "Highwayman Spellblade Champion"
-	threat_point = THREAT_DEADLY + THREAT_SPELLBLADE_PREMIUM
+	threat_point = THREAT_DANGEROUS + THREAT_CASTER_PREMIUM + THREAT_SPELLBLADE_PREMIUM
 	statpack = /datum/npc_statpack/spellblade/t3
 	armor_training = ARMOR_CLASS_MEDIUM
 	melee = SKILL_LEVEL_EXPERT
