@@ -9,6 +9,7 @@ GLOBAL_LIST_EMPTY(quest_factions)
 	var/list/mob_types = list()
 	var/list/boss_mob_types = list()
 	var/list/infamous_boss_types
+	var/list/infamous_support_types
 	var/list/lieutenant_mob_types
 	var/list/lieutenant_swaps
 	var/list/backfill_mob_types
@@ -54,6 +55,9 @@ GLOBAL_LIST_EMPTY(quest_factions)
 
 /datum/quest_faction/proc/get_playable_infamous_types()
 	return playable_types_in(infamous_boss_types)
+
+/datum/quest_faction/proc/get_playable_infamous_support_types()
+	return playable_types_in(infamous_support_types)
 
 // Only human bosses can be handed to a ghost
 /datum/quest_faction/proc/playable_types_in(list/roster)

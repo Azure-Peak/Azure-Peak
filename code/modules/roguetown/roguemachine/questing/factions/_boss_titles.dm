@@ -33,6 +33,8 @@ GLOBAL_LIST_INIT(boss_class_titles, list(
 	BOSS_CLASS_SPEARMASTER = list("%N the Battlemaster", "%N the Spearmaster"),
 	BOSS_CLASS_PURSUER = list("%N the Pursuer"),
 	BOSS_CLASS_ASSASSIN = list("%N the Assassin"),
+	BOSS_CLASS_DOPPELSOLDNER = list("%N the Doppelsoldner"),
+	BOSS_CLASS_HALBERDIER = list("%N the Halberdier"),
 ))
 
 GLOBAL_LIST_INIT(boss_female_only_titles, list("Matron %N"))

@@ -9,3 +9,9 @@
 
 /datum/quest/kill/notorious_bounty/infamous/boss_pool_of(datum/quest_faction/F)
 	return F.get_playable_infamous_types()
+
+/datum/quest/kill/notorious_bounty/infamous/pick_lieutenant_type(list/pool)
+	var/list/supports = faction.get_playable_infamous_support_types()
+	if(length(supports) && prob(INFAMOUS_BOUNTY_SUPPORT_CHANCE))
+		return pickweight(supports)
+	return ..()

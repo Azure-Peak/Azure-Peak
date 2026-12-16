@@ -9,6 +9,18 @@
 	custom_fit_kit = TRUE
 	traits = list(TRAIT_BADTRAINER)
 
+/datum/npc_loadout/kit/infamous_satchel
+	backl = /obj/item/storage/backpack/rogue/satchel/black
+	backpack_contents = list(
+		/obj/item/reagent_containers/glass/bottle/waterskin/water,
+		/obj/item/reagent_containers/glass/bottle/alchemical/healthpot,
+		/obj/item/natural/whetstone,
+	)
+
+/datum/npc_loadout/kit/infamous_satchel/right
+	backl = null
+	backr = /obj/item/storage/backpack/rogue/satchel/black
+
 //** ANTHRAXI **//
 
 /datum/npc_archetype/infamous/anthraxi
@@ -34,6 +46,7 @@
 	loadouts = list(
 		/datum/npc_loadout/armor/medium/anthraxi_pursuer,
 		/datum/npc_loadout/weapon/anthraxi_pursuer,
+		/datum/npc_loadout/kit/infamous_satchel,
 	)
 
 /datum/npc_archetype/infamous/anthraxi/assassin
@@ -62,6 +75,7 @@
 	loadouts = list(
 		/datum/npc_loadout/armor/light/anthraxi_assassin,
 		/datum/npc_loadout/weapon/anthraxi_sabres,
+		/datum/npc_loadout/kit/infamous_satchel,
 	)
 
 /datum/npc_archetype/infamous/anthraxi/assassin/bow
@@ -71,6 +85,7 @@
 	loadouts = list(
 		/datum/npc_loadout/armor/light/anthraxi_assassin,
 		/datum/npc_loadout/weapon/anthraxi_bow,
+		/datum/npc_loadout/kit/infamous_satchel,
 	)
 
 /datum/npc_loadout/armor/medium/anthraxi_pursuer
@@ -117,3 +132,146 @@
 	beltr = /obj/item/quiver/poisonarrows
 	beltl = /obj/item/rogueweapon/huntingknife/idagger/steel/corroded/dirk
 	bound_weapons = list(/obj/item/quiver/poisonarrows)
+
+//** GRENZELHOFT **//
+
+/datum/npc_archetype/infamous/grenzelhoft
+	abstract_type = /datum/npc_archetype/infamous/grenzelhoft
+	category = FACTION_BANDITS
+	faction_tag = "bandits"
+	body = /datum/npc_body/northern_commoner/outlaw/battlemaster
+	brawl = SKILL_LEVEL_APPRENTICE
+	survival = SKILL_LEVEL_APPRENTICE
+	athletics = SKILL_LEVEL_EXPERT
+
+/datum/npc_archetype/infamous/grenzelhoft/doppelsoldner
+	name = "Doppelsoldner"
+	job = "Doppelsoldner"
+	stat_modifiers = list("constitution" = 3, "willpower" = 3, "strength" = 2, "perception" = 1, "speed" = -1)
+	armor_training = ARMOR_CLASS_HEAVY
+	skills = list(
+		/datum/skill/combat/swords = SKILL_LEVEL_EXPERT,
+		/datum/skill/combat/polearms = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/combat/wrestling = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/combat/knives = SKILL_LEVEL_APPRENTICE,
+		/datum/skill/combat/shields = SKILL_LEVEL_NOVICE,
+	)
+	loadouts = list(
+		/datum/npc_loadout/armor/heavy/grenzelhoft,
+		/datum/npc_loadout/weapon/doppelsoldner,
+		/datum/npc_loadout/kit/infamous_satchel/right,
+	)
+
+/datum/npc_archetype/infamous/grenzelhoft/halberdier
+	name = "Halberdier"
+	job = "Halberdier"
+	stat_modifiers = list("strength" = 2, "constitution" = 2, "willpower" = 2, "speed" = 1, "perception" = -1)
+	armor_training = ARMOR_CLASS_HEAVY
+	skills = list(
+		/datum/skill/combat/polearms = SKILL_LEVEL_EXPERT,
+		/datum/skill/combat/axes = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/combat/wrestling = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/combat/swords = SKILL_LEVEL_APPRENTICE,
+		/datum/skill/combat/knives = SKILL_LEVEL_APPRENTICE,
+	)
+	loadouts = list(
+		/datum/npc_loadout/armor/heavy/grenzelhoft,
+		/datum/npc_loadout/weapon/halberdier,
+		/datum/npc_loadout/kit/infamous_satchel/right,
+	)
+
+/datum/npc_archetype/infamous/grenzelhoft/armbrustschutze
+	abstract_type = /datum/npc_archetype/infamous/grenzelhoft/armbrustschutze
+	job = "Armbrustschutze"
+	stat_modifiers = list("speed" = 2, "willpower" = 2, "perception" = 2, "strength" = 1, "constitution" = -1)
+	player_statpack = /datum/statpack/mental/aware
+	brawl = SKILL_LEVEL_NOVICE
+	athletics = SKILL_LEVEL_JOURNEYMAN
+	ai_controller = /datum/ai_controller/human_npc/archer
+	traits = list(TRAIT_BADTRAINER, TRAIT_DODGEEXPERT)
+	skills = list(
+		/datum/skill/combat/crossbows = SKILL_LEVEL_EXPERT,
+		/datum/skill/combat/axes = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/combat/wrestling = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/combat/swords = SKILL_LEVEL_APPRENTICE,
+		/datum/skill/combat/knives = SKILL_LEVEL_APPRENTICE,
+		/datum/skill/misc/climbing = SKILL_LEVEL_JOURNEYMAN,
+	)
+
+/datum/npc_archetype/infamous/grenzelhoft/armbrustschutze/mixed
+	name = "Armbrustschutze"
+	variants = list(
+		/datum/npc_archetype/infamous/grenzelhoft/armbrustschutze/crossbow = 1,
+		/datum/npc_archetype/infamous/grenzelhoft/armbrustschutze/siegebow = 1,
+	)
+
+/datum/npc_archetype/infamous/grenzelhoft/armbrustschutze/crossbow
+	name = "Armbrustschutze (Crossbow)"
+	loadouts = list(
+		/datum/npc_loadout/armor/light/armbrustschutze,
+		/datum/npc_loadout/weapon/armbrustschutze/crossbow,
+		/datum/npc_loadout/kit/infamous_satchel/right,
+	)
+
+/datum/npc_archetype/infamous/grenzelhoft/armbrustschutze/siegebow
+	name = "Armbrustschutze (Siegebow)"
+	stat_modifiers = list("speed" = 1, "willpower" = 2, "perception" = 2, "strength" = 2, "constitution" = -1)
+	loadouts = list(
+		/datum/npc_loadout/armor/light/armbrustschutze,
+		/datum/npc_loadout/weapon/armbrustschutze/siegebow,
+		/datum/npc_loadout/kit/infamous_satchel/right,
+	)
+
+/datum/npc_loadout/armor/heavy/grenzelhoft
+	head = /obj/item/clothing/head/roguetown/grenzelhofthat
+	neck = /obj/item/clothing/neck/roguetown/gorget
+	armor = /obj/item/clothing/suit/roguetown/armor/plate/cuirass/blacksteel
+	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy/grenzelhoft
+	gloves = /obj/item/clothing/gloves/roguetown/angle/grenzelgloves
+	wrists = /obj/item/clothing/wrists/roguetown/bracers
+	pants = /obj/item/clothing/under/roguetown/heavy_leather_pants/grenzelpants
+	shoes = /obj/item/clothing/shoes/roguetown/grenzelhoft
+	belt = /obj/item/storage/belt/rogue/leather
+
+/datum/npc_loadout/armor/light/armbrustschutze
+	head = /obj/item/clothing/head/roguetown/grenzelhofthat
+	neck = /obj/item/clothing/neck/roguetown/gorget
+	armor = list(
+		/obj/item/clothing/suit/roguetown/armor/brigandine/light = 1,
+		/obj/item/clothing/suit/roguetown/armor/leather/studded = 1,
+	)
+	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy/grenzelhoft
+	gloves = /obj/item/clothing/gloves/roguetown/angle/grenzelgloves
+	wrists = /obj/item/clothing/wrists/roguetown/bracers
+	pants = /obj/item/clothing/under/roguetown/heavy_leather_pants/grenzelpants
+	shoes = /obj/item/clothing/shoes/roguetown/grenzelhoft
+	belt = /obj/item/storage/belt/rogue/leather
+
+/datum/npc_loadout/weapon/doppelsoldner
+	backl = /obj/item/rogueweapon/scabbard/gwstrap
+	beltl = /obj/item/rogueweapon/huntingknife
+	weapons = list(
+		list(/obj/item/rogueweapon/greatsword/grenz),
+		list(/obj/item/rogueweapon/sword/long/kriegmesser, /obj/item/rogueweapon/shield/buckler),
+	)
+	bound_weapons = list(/obj/item/rogueweapon/greatsword/grenz)
+
+/datum/npc_loadout/weapon/halberdier
+	backl = /obj/item/rogueweapon/scabbard/gwstrap
+	beltl = /obj/item/rogueweapon/huntingknife
+	weapons = list(
+		list(/obj/item/rogueweapon/halberd),
+		list(/obj/item/rogueweapon/spear/partizan),
+	)
+
+/datum/npc_loadout/weapon/armbrustschutze
+	abstract_type = /datum/npc_loadout/weapon/armbrustschutze
+	beltl = /obj/item/rogueweapon/stoneaxe/woodcut/steel
+
+/datum/npc_loadout/weapon/armbrustschutze/crossbow
+	r_hand = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow
+	beltr = /obj/item/quiver/bolt/standard
+
+/datum/npc_loadout/weapon/armbrustschutze/siegebow
+	r_hand = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/heavy
+	beltr = /obj/item/quiver/bolt/heavy/standard

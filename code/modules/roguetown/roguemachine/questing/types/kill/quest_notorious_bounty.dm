@@ -384,7 +384,7 @@ GLOBAL_LIST_EMPTY(notorious_roll_tokens)
 	if(!length(pool))
 		return
 	for(var/i in 1 to lieutenant_count(fellowship_extras + 1))
-		var/base_path = pickweight(pool)
+		var/base_path = pick_lieutenant_type(pool)
 		var/mob/living/lieutenant = spawn_goon(landmark, faction.lieutenant_swaps?[base_path] || base_path, /obj/effect/quest_spawn/notorious)
 		if(!lieutenant)
 			break
@@ -398,6 +398,9 @@ GLOBAL_LIST_EMPTY(notorious_roll_tokens)
 	if(length(faction.lieutenant_mob_types))
 		return faction.lieutenant_mob_types
 	return faction.get_playable_boss_types()
+
+/datum/quest/kill/notorious_bounty/proc/pick_lieutenant_type(list/pool)
+	return pickweight(pool)
 
 /datum/quest/kill/notorious_bounty/proc/threat_biased_pool(list/roster)
 	var/list/pool = list()

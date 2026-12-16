@@ -39,6 +39,13 @@
 		/mob/living/carbon/human/species/human/northern/highwayman/spellblade/boss/macebearer = 4,
 		/mob/living/carbon/human/species/human/northern/highwayman/spellblade/boss/spellfist = 4,
 	)
+	infamous_boss_types = list(
+		/mob/living/carbon/human/species/human/northern/grenzelhoft_doppelsoldner = 1,
+		/mob/living/carbon/human/species/human/northern/grenzelhoft_halberdier = 1,
+	)
+	infamous_support_types = list(
+		/mob/living/carbon/human/species/human/northern/grenzelhoft_armbrustschutze = 1,
+	)
 	variant_chances = list(
 		/datum/quest_faction_variant/rogue_coven = 10,
 		/datum/quest_faction_variant/rogue_azurcaephan = 10,
