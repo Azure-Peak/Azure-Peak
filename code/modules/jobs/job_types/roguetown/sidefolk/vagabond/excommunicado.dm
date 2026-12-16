@@ -40,9 +40,7 @@
 		GLOB.excommunicated_players += H.real_name // HERETIC, SHAME!
 		if (H.patron && !H.has_flaw(/datum/charflaw/wanted)) // wanted vagabonds do not get that you are EXCOMMUNICADO'd leeway, you know what you signed up. Fuck you.
 			ADD_TRAIT(H, TRAIT_EXCOMMUNICATED, TRAIT_GENERIC)
-			if (istype(H.patron, /datum/patron/divine))
-				//no debuffs, look into the bishop's job file and those debuffs from there. It wouldn't be playable 1:1
-				to_chat(H, span_warning("Your divine light has been severed. Gods turn their backs to you."))
+			//no debuffs, look into the bishop's job file and those debuffs from there. It wouldn't be playable 1:1
 		H.adjust_skillrank(/datum/skill/magic/holy, rand(1,4), TRUE)
 		H.adjust_skillrank(/datum/skill/craft/cooking, rand(1,4), TRUE)
 		H.STAWIL = rand(8, 20) //Many fall in the face of chaos, but not this one, not today.
