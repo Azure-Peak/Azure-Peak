@@ -2758,6 +2758,7 @@
 #include "code\modules\mob\living\carbon\human\npc\loadout\statpacks\statpack_combat.dm"
 #include "code\modules\mob\living\carbon\human\npc\mini_boss\drow_scourge.dm"
 #include "code\modules\mob\living\carbon\human\npc\mini_boss\large_goblin.dm"
+#include "code\modules\mob\living\carbon\human\npc\mini_boss\outlaw_battlemaster.dm"
 #include "code\modules\mob\living\carbon\human\npc\mini_boss\outlaw_duelist.dm"
 #include "code\modules\mob\living\carbon\human\npc\mini_boss\outlaw_paladin.dm"
 #include "code\modules\mob\living\carbon\human\npc\mini_boss\outlaw_pugilist.dm"
