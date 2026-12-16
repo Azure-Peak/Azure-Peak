@@ -262,6 +262,11 @@
 	. = ..()
 	if (!proximity)
 		return
+	if(user.cmode && !ismob(A) && (isturf(A) || isturf(A.loc)))
+		for(var/obj/structure/flora/roguetree/canopy in get_turf(A))
+			if(canopy.plane == CANOPY_PLANE && (canopy.resistance_flags & FLAMMABLE))
+				A = canopy
+				break
 	var/obj/O = A
 	if(!user.cmode && (isturf(A) || (isobj(A) && (O.resistance_flags & FLAMMABLE))))
 		return
