@@ -164,7 +164,7 @@
 // How much stock can dip below 0 relative to the target before you completely run out of stock. This put some limit on market elasticity to avoid infinite goods supply.
 #define MARKET_RATIO_OUT_OF_STOCK -50
 
-#define MARKET_GLUT_SHOCK 300
+#define MARKET_GLUT_SHOCK 200
 
 #define MARKET_DAY_RATE 35
 #define MARKET_DAY_SURPLUS_MULT 2

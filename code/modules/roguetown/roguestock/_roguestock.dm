@@ -127,7 +127,7 @@
 		var/still_glutted = FALSE
 		for(var/good_id in E.glut_goods)
 			var/datum/roguestock/D = SStreasury.stockpile_by_trade_good[good_id]
-			if(D && D.market_stock * 100 / D.market_target >= MARKET_RATIO_OVERSTOCKED)
+			if(D && D.market_stock * 100 / D.market_target >= MARKET_RATIO_ABUNDANT)
 				still_glutted = TRUE
 				break
 		if(!still_glutted)
