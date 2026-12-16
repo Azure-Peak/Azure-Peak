@@ -88,22 +88,22 @@
 	armor = /obj/item/clothing/suit/roguetown/armor/plate/fluted/shadowplate
 	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy/shadowrobe
 	gloves = /obj/item/clothing/gloves/roguetown/plate/shadowgauntlets
-	wrists = /obj/item/clothing/wrists/roguetown/bracers/leather/heavy
-	pants = /obj/item/clothing/under/roguetown/heavy_leather_pants/shadowpants
-	shoes = /obj/item/clothing/shoes/roguetown/boots/leather/reinforced
+	wrists = /obj/item/clothing/wrists/roguetown/bracers
+	pants = /obj/item/clothing/under/roguetown/chainlegs
+	shoes = /obj/item/clothing/shoes/roguetown/boots/armor
 	belt = /obj/item/storage/belt/rogue/leather/black
 
 /datum/npc_loadout/armor/light/anthraxi_assassin
 	head = /obj/item/clothing/neck/roguetown/chaincoif/full/black
-	mask = /obj/item/clothing/mask/rogue/shepherd/shadowmask/delf
+	mask = /obj/item/clothing/mask/rogue/facemask/shadowfacemask
 	neck = /obj/item/clothing/neck/roguetown/chaincoif/chainmantle
 	cloak = /obj/item/clothing/cloak/half/shadowcloak
 	armor = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy/shadowrobe
 	shirt = /obj/item/clothing/suit/roguetown/shirt/shadowshirt/elflock
-	gloves = /obj/item/clothing/gloves/roguetown/fingerless/shadowgloves/elflock
-	wrists = /obj/item/clothing/wrists/roguetown/bracers/leather/heavy
-	pants = /obj/item/clothing/under/roguetown/heavy_leather_pants/shadowpants
-	shoes = /obj/item/clothing/shoes/roguetown/boots/leather/reinforced
+	gloves = /obj/item/clothing/gloves/roguetown/plate/shadowgauntlets
+	wrists = /obj/item/clothing/wrists/roguetown/bracers
+	pants = /obj/item/clothing/under/roguetown/brigandinelegs
+	shoes = /obj/item/clothing/shoes/roguetown/boots/armor
 	belt = /obj/item/storage/belt/rogue/leather/black
 
 /datum/npc_loadout/weapon/anthraxi_pursuer
@@ -235,6 +235,7 @@
 	traits = list(TRAIT_BADTRAINER, TRAIT_STEELHEARTED, TRAIT_INTELLECTUAL)
 	skills = list(
 		/datum/skill/combat/arcyne = SKILL_LEVEL_EXPERT,
+		/datum/skill/combat/staves = SKILL_LEVEL_EXPERT,
 		/datum/skill/combat/polearms = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/misc/climbing = SKILL_LEVEL_JOURNEYMAN,
 	)
@@ -265,40 +266,39 @@
 	)
 
 /datum/npc_loadout/armor/heavy/grenzelhoft
-	head = /obj/item/clothing/head/roguetown/grenzelhofthat
-	neck = /obj/item/clothing/neck/roguetown/gorget
+	head = /obj/item/clothing/head/roguetown/helmet/sallet/visored/grenzelhoft
+	neck = /obj/item/clothing/neck/roguetown/bevor
 	armor = /obj/item/clothing/suit/roguetown/armor/plate/cuirass/blacksteel
 	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy/grenzelhoft
-	gloves = /obj/item/clothing/gloves/roguetown/angle/grenzelgloves
+	gloves = /obj/item/clothing/gloves/roguetown/plate
 	wrists = /obj/item/clothing/wrists/roguetown/bracers
-	pants = /obj/item/clothing/under/roguetown/heavy_leather_pants/grenzelpants
-	shoes = /obj/item/clothing/shoes/roguetown/grenzelhoft
+	pants = /obj/item/clothing/under/roguetown/platelegs
+	shoes = /obj/item/clothing/shoes/roguetown/boots/armor
 	belt = /obj/item/storage/belt/rogue/leather
 
 /datum/npc_loadout/armor/light/armbrustschutze
-	head = /obj/item/clothing/head/roguetown/grenzelhofthat
-	neck = /obj/item/clothing/neck/roguetown/gorget
-	armor = list(
-		/obj/item/clothing/suit/roguetown/armor/brigandine/light = 1,
-		/obj/item/clothing/suit/roguetown/armor/leather/studded = 1,
-	)
+	head = /obj/item/clothing/head/roguetown/helmet/sallet/grenzelhoft
+	mask = /obj/item/clothing/mask/rogue/facemask/steel
+	neck = /obj/item/clothing/neck/roguetown/bevor
+	armor = /obj/item/clothing/suit/roguetown/armor/brigandine/light
 	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy/grenzelhoft
-	gloves = /obj/item/clothing/gloves/roguetown/angle/grenzelgloves
+	gloves = /obj/item/clothing/gloves/roguetown/plate
 	wrists = /obj/item/clothing/wrists/roguetown/bracers
-	pants = /obj/item/clothing/under/roguetown/heavy_leather_pants/grenzelpants
-	shoes = /obj/item/clothing/shoes/roguetown/grenzelhoft
+	pants = /obj/item/clothing/under/roguetown/brigandinelegs
+	shoes = /obj/item/clothing/shoes/roguetown/boots/armor
 	belt = /obj/item/storage/belt/rogue/leather
 
 /datum/npc_loadout/armor/light/gefechtsgelehrter
-	head = /obj/item/clothing/head/roguetown/grenzelhofthat
-	neck = /obj/item/clothing/neck/roguetown/gorget
+	head = /obj/item/clothing/head/roguetown/helmet/sallet/grenzelhoft
+	mask = /obj/item/clothing/mask/rogue/facemask/steel
+	neck = /obj/item/clothing/neck/roguetown/bevor
 	cloak = /obj/item/clothing/cloak/tabard/stabard/grenzelmage
 	armor = /obj/item/clothing/suit/roguetown/armor/brigandine/light
 	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy/grenzelhoft
-	gloves = /obj/item/clothing/gloves/roguetown/angle/grenzelgloves
+	gloves = /obj/item/clothing/gloves/roguetown/plate
 	wrists = /obj/item/clothing/wrists/roguetown/bracers
-	pants = /obj/item/clothing/under/roguetown/heavy_leather_pants/grenzelpants
-	shoes = /obj/item/clothing/shoes/roguetown/grenzelhoft
+	pants = /obj/item/clothing/under/roguetown/brigandinelegs
+	shoes = /obj/item/clothing/shoes/roguetown/boots/armor
 	belt = /obj/item/storage/belt/rogue/leather/battleskirt
 
 /datum/npc_loadout/kit/gefechtsgelehrter
@@ -409,11 +409,13 @@
 
 /datum/npc_loadout/armor/heavy/grudgebearer
 	head = /obj/item/clothing/head/roguetown/helmet/heavy/dwarven
+	neck = /obj/item/clothing/neck/roguetown/chaincoif
 	cloak = /obj/item/clothing/cloak/forrestercloak/snow
 	armor = /obj/item/clothing/suit/roguetown/armor/plate/full/dwarven
-	shirt = /obj/item/clothing/suit/roguetown/shirt/undershirt/black
+	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy
 	gloves = /obj/item/clothing/gloves/roguetown/plate/dwarven
-	pants = /obj/item/clothing/under/roguetown/trou/leather
+	wrists = /obj/item/clothing/wrists/roguetown/bracers
+	pants = /obj/item/clothing/under/roguetown/platelegs
 	shoes = /obj/item/clothing/shoes/roguetown/boots/armor/dwarven
 	belt = /obj/item/storage/belt/rogue/leather
 
@@ -570,44 +572,49 @@
 	id = NPC_GRONN_TALISMAN
 	armor = /obj/item/clothing/suit/roguetown/armor/brigandine/gronn
 	shirt = /obj/item/clothing/suit/roguetown/armor/chainmail/hauberk/atgervi
-	gloves = /obj/item/clothing/gloves/roguetown/angle/atgervi
+	gloves = /obj/item/clothing/gloves/roguetown/plate
 	wrists = /obj/item/clothing/wrists/roguetown/bracers
-	pants = /obj/item/clothing/under/roguetown/trou/leather/atgervi
-	shoes = /obj/item/clothing/shoes/roguetown/boots/leather/reinforced/atgervi
+	pants = /obj/item/clothing/under/roguetown/chainlegs/gronn
+	shoes = /obj/item/clothing/shoes/roguetown/boots/armor
 	belt = /obj/item/storage/belt/rogue/leather
 
 /datum/npc_loadout/armor/heavy/jarnklaeddur
 	head = /obj/item/clothing/head/roguetown/helmet/heavy/bucket/gronn
-	neck = /obj/item/clothing/neck/roguetown/bevor/iron
+	neck = /obj/item/clothing/neck/roguetown/bevor
 	id = NPC_GRONN_TALISMAN
 	cloak = /obj/item/clothing/cloak/volfmantle
 	armor = /obj/item/clothing/suit/roguetown/armor/plate/iron/gronn
-	gloves = /obj/item/clothing/gloves/roguetown/plate/iron/gronn
-	wrists = /obj/item/clothing/wrists/roguetown/bracers/iron
-	pants = /obj/item/clothing/under/roguetown/platelegs/iron/gronn
-	shoes = /obj/item/clothing/shoes/roguetown/boots/armor/iron/gronn
+	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy
+	gloves = /obj/item/clothing/gloves/roguetown/plate
+	wrists = /obj/item/clothing/wrists/roguetown/bracers
+	pants = /obj/item/clothing/under/roguetown/platelegs
+	shoes = /obj/item/clothing/shoes/roguetown/boots/armor
 	belt = /obj/item/storage/belt/rogue/leather
 
 /datum/npc_loadout/armor/medium/ledurhals
 	head = /obj/item/clothing/head/roguetown/helmet/bascinet/atgervi/gronn/ownel
+	mask = /obj/item/clothing/mask/rogue/facemask/steel
 	neck = /obj/item/clothing/neck/roguetown/leather
 	id = NPC_GRONN_TALISMAN
 	armor = /obj/item/clothing/suit/roguetown/armor/brigandine/gronn
-	gloves = /obj/item/clothing/gloves/roguetown/chain/gronn
-	wrists = /obj/item/clothing/wrists/roguetown/bracers/splint
+	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy
+	gloves = /obj/item/clothing/gloves/roguetown/plate
+	wrists = /obj/item/clothing/wrists/roguetown/bracers
 	pants = /obj/item/clothing/under/roguetown/chainlegs/gronn
-	shoes = /obj/item/clothing/shoes/roguetown/boots/leather/reinforced/atgervi
+	shoes = /obj/item/clothing/shoes/roguetown/boots/armor
 	belt = /obj/item/storage/belt/rogue/leather
 
 /datum/npc_loadout/armor/light/skemmdarvargur
 	head = /obj/item/clothing/head/roguetown/helmet/bascinet/atgervi/gronn
+	mask = /obj/item/clothing/mask/rogue/facemask/steel
 	neck = /obj/item/clothing/neck/roguetown/coif/heavypadding
 	id = NPC_GRONN_TALISMAN
 	armor = /obj/item/clothing/suit/roguetown/armor/leather/heavy/gronn
-	gloves = /obj/item/clothing/gloves/roguetown/angle/gronnfur
-	wrists = /obj/item/clothing/wrists/roguetown/bracers/leather/heavy
-	pants = /obj/item/clothing/under/roguetown/trou/leather/gronn
-	shoes = /obj/item/clothing/shoes/roguetown/boots/leather/reinforced/atgervi
+	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy
+	gloves = /obj/item/clothing/gloves/roguetown/plate/atgervi
+	wrists = /obj/item/clothing/wrists/roguetown/bracers
+	pants = /obj/item/clothing/under/roguetown/brigandinelegs
+	shoes = /obj/item/clothing/shoes/roguetown/boots/armor
 	belt = /obj/item/storage/belt/rogue/leather
 
 /datum/npc_loadout/weapon/varangian
@@ -717,10 +724,10 @@
 	neck = /obj/item/clothing/neck/roguetown/fencerguard
 	armor = /obj/item/clothing/suit/roguetown/armor/plate/otavan
 	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy/otavan
-	gloves = /obj/item/clothing/gloves/roguetown/otavan
+	gloves = /obj/item/clothing/gloves/roguetown/plate
 	wrists = /obj/item/clothing/wrists/roguetown/bracers
-	pants = /obj/item/clothing/under/roguetown/heavy_leather_pants/otavan
-	shoes = /obj/item/clothing/shoes/roguetown/boots/otavan
+	pants = /obj/item/clothing/under/roguetown/platelegs
+	shoes = /obj/item/clothing/shoes/roguetown/boots/armor
 	belt = /obj/item/storage/belt/rogue/leather
 
 /datum/npc_loadout/weapon/routier
@@ -794,11 +801,11 @@
 	head = /obj/item/clothing/head/roguetown/helmet/heavy/volfplate/light
 	neck = /obj/item/clothing/neck/roguetown/gorget/forlorncollar
 	armor = /obj/item/clothing/suit/roguetown/armor/brigandine/light
-	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/lord/light
-	gloves = /obj/item/clothing/gloves/roguetown/fingerless_leather
-	wrists = /obj/item/clothing/wrists/roguetown/bracers/brigandine
+	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/lord/heavy
+	gloves = /obj/item/clothing/gloves/roguetown/plate
+	wrists = /obj/item/clothing/wrists/roguetown/bracers
 	pants = /obj/item/clothing/under/roguetown/brigandinelegs
-	shoes = /obj/item/clothing/shoes/roguetown/boots
+	shoes = /obj/item/clothing/shoes/roguetown/boots/armor
 	belt = /obj/item/storage/belt/rogue/leather
 
 /datum/npc_loadout/weapon/forlorn_hope
@@ -812,7 +819,7 @@
 /datum/npc_loadout/weapon/forlorn_hope/warpick
 	skills = list(/datum/skill/combat/axes = SKILL_LEVEL_EXPERT)
 	r_hand = /obj/item/rogueweapon/pick/militia/steel
-	l_hand = /obj/item/rogueweapon/shield/heater
+	backl = /obj/item/rogueweapon/shield/heater
 
 /datum/npc_loadout/weapon/forlorn_hope/falchion
 	skills = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT)
@@ -833,3 +840,156 @@
 	skills = list(/datum/skill/combat/whipsflails = SKILL_LEVEL_EXPERT)
 	backl = /obj/item/rogueweapon/scabbard/gwstrap
 	r_hand = /obj/item/rogueweapon/flail/peasantwarflail
+
+//** DESERT RIDERS **//
+
+/datum/npc_archetype/infamous/desert_rider
+	abstract_type = /datum/npc_archetype/infamous/desert_rider
+	category = FACTION_BANDITS
+	faction_tag = "bandits"
+	body = /datum/npc_body/northern_commoner/outlaw/battlemaster
+
+/datum/npc_archetype/infamous/desert_rider/janissary
+	name = "Desert Rider Janissary"
+	job = "Desert Rider Janissary"
+	stat_modifiers = list("strength" = 2, "willpower" = 2, "speed" = 2)
+	armor_training = ARMOR_CLASS_MEDIUM
+	brawl = SKILL_LEVEL_JOURNEYMAN
+	athletics = SKILL_LEVEL_JOURNEYMAN
+	skills = list(
+		/datum/skill/combat/swords = SKILL_LEVEL_EXPERT,
+		/datum/skill/combat/maces = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/combat/shields = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/combat/polearms = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/combat/knives = SKILL_LEVEL_APPRENTICE,
+		/datum/skill/misc/climbing = SKILL_LEVEL_APPRENTICE,
+	)
+	loadouts = list(
+		/datum/npc_loadout/armor/medium/janissary,
+		list(
+			/datum/npc_loadout/weapon/janissary/goden = 1,
+			/datum/npc_loadout/weapon/janissary/spear = 1,
+		),
+		/datum/npc_loadout/kit/infamous_satchel/right,
+	)
+
+/datum/npc_archetype/infamous/desert_rider/zeybek
+	abstract_type = /datum/npc_archetype/infamous/desert_rider/zeybek
+	job = "Desert Rider Zeybek"
+	stat_modifiers = list("speed" = 3, "willpower" = 2, "intelligence" = 1)
+	player_statpack = /datum/statpack/agile/deft
+	brawl = SKILL_LEVEL_APPRENTICE
+	athletics = SKILL_LEVEL_EXPERT
+	traits = list(TRAIT_BADTRAINER, TRAIT_DODGEEXPERT)
+	skills = list(
+		/datum/skill/combat/swords = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/combat/knives = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/combat/whipsflails = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/combat/bows = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/combat/wrestling = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/combat/maces = SKILL_LEVEL_APPRENTICE,
+		/datum/skill/combat/shields = SKILL_LEVEL_NOVICE,
+		/datum/skill/combat/polearms = SKILL_LEVEL_NOVICE,
+		/datum/skill/misc/climbing = SKILL_LEVEL_JOURNEYMAN,
+	)
+
+/datum/npc_archetype/infamous/desert_rider/zeybek/mixed
+	name = "Desert Rider Zeybek"
+	variants = list(
+		/datum/npc_archetype/infamous/desert_rider/zeybek/shamshirs = 1,
+		/datum/npc_archetype/infamous/desert_rider/zeybek/whip = 1,
+	)
+
+/datum/npc_archetype/infamous/desert_rider/zeybek/shamshirs
+	name = "Desert Rider Zeybek"
+	loadouts = list(
+		/datum/npc_loadout/armor/light/zeybek,
+		/datum/npc_loadout/weapon/zeybek/shamshirs,
+		/datum/npc_loadout/kit/infamous_satchel/right,
+	)
+
+/datum/npc_archetype/infamous/desert_rider/zeybek/whip
+	name = "Desert Rider Zeybek"
+	loadouts = list(
+		/datum/npc_loadout/armor/light/zeybek,
+		/datum/npc_loadout/weapon/zeybek/whip,
+		/datum/npc_loadout/kit/infamous_satchel,
+	)
+
+/datum/npc_archetype/infamous/desert_rider/zeybek/bow
+	name = "Desert Rider Zeybek"
+	player_statpack = /datum/statpack/mental/aware
+	ai_controller = /datum/ai_controller/human_npc/archer
+	loadouts = list(
+		/datum/npc_loadout/armor/light/zeybek,
+		/datum/npc_loadout/weapon/zeybek/bow,
+		/datum/npc_loadout/kit/infamous_satchel,
+	)
+
+/datum/npc_loadout/armor/medium/janissary
+	head = /obj/item/clothing/head/roguetown/helmet/sallet/raneshen
+	mask = /obj/item/clothing/mask/rogue/facemask/steel
+	neck = /obj/item/clothing/neck/roguetown/chaincoif/full
+	armor = /obj/item/clothing/suit/roguetown/armor/plate/scale
+	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy/raneshen
+	gloves = /obj/item/clothing/gloves/roguetown/plate
+	wrists = /obj/item/clothing/wrists/roguetown/bracers
+	pants = /obj/item/clothing/under/roguetown/chainlegs
+	shoes = /obj/item/clothing/shoes/roguetown/boots/armor
+	belt = /obj/item/storage/belt/rogue/leather/shalal
+
+/datum/npc_loadout/armor/light/zeybek
+	head = /obj/item/clothing/head/roguetown/roguehood/shalal/hijab/raneshen
+	mask = /obj/item/clothing/mask/rogue/facemask/steel/paalloy
+	neck = /obj/item/clothing/neck/roguetown/chaincoif/full
+	armor = /obj/item/clothing/suit/roguetown/armor/leather/heavy/coat/raneshen
+	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy/raneshen
+	gloves = /obj/item/clothing/gloves/roguetown/plate
+	wrists = /obj/item/clothing/wrists/roguetown/bracers
+	pants = /obj/item/clothing/under/roguetown/brigandinelegs
+	shoes = /obj/item/clothing/shoes/roguetown/boots/armor
+	belt = /obj/item/storage/belt/rogue/leather/shalal
+
+/datum/npc_loadout/weapon/janissary
+	abstract_type = /datum/npc_loadout/weapon/janissary
+	spells = list(/datum/action/cooldown/spell/zeybek_momentum/janissary)
+	beltl = /obj/item/rogueweapon/sword/long/marlin
+	bound_weapons = list(
+		/obj/item/rogueweapon/sword/long/marlin,
+		/obj/item/rogueweapon/shield/tower/raneshen,
+	)
+
+/datum/npc_loadout/weapon/janissary/goden
+	skills = list(/datum/skill/combat/maces = SKILL_LEVEL_EXPERT)
+	r_hand = /obj/item/rogueweapon/mace/goden/steel
+	backl = /obj/item/rogueweapon/shield/tower/raneshen
+
+/datum/npc_loadout/weapon/janissary/spear
+	skills = list(/datum/skill/combat/polearms = SKILL_LEVEL_EXPERT)
+	r_hand = /obj/item/rogueweapon/spear
+	l_hand = /obj/item/rogueweapon/shield/tower/raneshen
+
+/datum/npc_loadout/weapon/zeybek
+	abstract_type = /datum/npc_loadout/weapon/zeybek
+	spells = list(/datum/action/cooldown/spell/zeybek_momentum/zeybek)
+
+/datum/npc_loadout/weapon/zeybek/shamshirs
+	skills = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT)
+	traits = list(TRAIT_DUALWIELDER)
+	r_hand = /obj/item/rogueweapon/sword/sabre/shamshir
+	l_hand = /obj/item/rogueweapon/sword/sabre/shamshir
+	backl = /obj/item/quiver/javelin/iron
+
+/datum/npc_loadout/weapon/zeybek/whip
+	skills = list(
+		/datum/skill/combat/whipsflails = SKILL_LEVEL_EXPERT,
+		/datum/skill/combat/knives = SKILL_LEVEL_EXPERT,
+	)
+	r_hand = /obj/item/rogueweapon/whip
+	l_hand = /obj/item/rogueweapon/huntingknife/idagger/steel/parrying
+
+/datum/npc_loadout/weapon/zeybek/bow
+	skills = list(/datum/skill/combat/bows = SKILL_LEVEL_EXPERT)
+	r_hand = /obj/item/rogueweapon/sword/sabre/shamshir
+	backr = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/recurve
+	beltr = /obj/item/quiver/arrows

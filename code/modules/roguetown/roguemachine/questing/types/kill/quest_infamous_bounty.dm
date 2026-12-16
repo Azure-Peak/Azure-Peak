@@ -6,6 +6,7 @@
 	quest_difficulty = QUEST_DIFFICULTY_INFAMOUS
 	reward_bonus_mult = INFAMOUS_BOUNTY_REWARD_MULT
 	target_title = "Infamous Bounty Target"
+	proclamation_allowed = FALSE
 
 /datum/quest/kill/notorious_bounty/infamous/boss_pool_of(datum/quest_faction/F)
 	return F.get_playable_infamous_types()

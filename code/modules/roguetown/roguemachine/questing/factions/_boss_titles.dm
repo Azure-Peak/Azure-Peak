@@ -49,6 +49,8 @@ GLOBAL_LIST_INIT(boss_class_titles, list(
 	BOSS_CLASS_ROUTIER_LONGSWORD = list("%N the Routier", "%N the Longswordsman"),
 	BOSS_CLASS_ROUTIER_STRETCHER = list("%N the Routier", "%N the Armor Stretcher"),
 	BOSS_CLASS_FORLORN = list("%N of the Forlorn Hope"),
+	BOSS_CLASS_JANISSARY = list("%N the Janissary"),
+	BOSS_CLASS_ZEYBEK = list("%N the Zeybek"),
 ))
 
 GLOBAL_LIST_INIT(boss_female_only_titles, list("Matron %N"))

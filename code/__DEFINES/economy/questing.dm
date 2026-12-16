@@ -413,6 +413,8 @@
 #define BOSS_CLASS_ROUTIER_LONGSWORD "routier_longsword"
 #define BOSS_CLASS_ROUTIER_STRETCHER "routier_stretcher"
 #define BOSS_CLASS_FORLORN "forlorn"
+#define BOSS_CLASS_JANISSARY "janissary"
+#define BOSS_CLASS_ZEYBEK "zeybek"
 
 #define NOTORIOUS_BOUNTY_TRIUMPH 1
 #define NOTORIOUS_BOUNTY_ENGAGE_RANGE 10

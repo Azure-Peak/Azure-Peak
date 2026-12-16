@@ -49,10 +49,13 @@
 		/mob/living/carbon/human/species/human/northern/routier/lancer = 1,
 		/mob/living/carbon/human/species/human/northern/routier/longsword = 1,
 		/mob/living/carbon/human/species/human/northern/routier/stretcher = 1,
+		/mob/living/carbon/human/species/human/northern/desert_rider_janissary = 6,
+		/mob/living/carbon/human/species/human/northern/desert_rider_zeybek = 6,
 	)
 	infamous_support_types = list(
 		/mob/living/carbon/human/species/human/northern/grenzelhoft_armbrustschutze = 1,
 		/mob/living/carbon/human/species/human/northern/grenzelhoft_gefechtsgelehrter = 1,
+		/mob/living/carbon/human/species/human/northern/desert_rider_zeybek/bow = 1,
 	)
 	variant_chances = list(
 		/datum/quest_faction_variant/rogue_coven = 10,

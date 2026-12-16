@@ -2760,6 +2760,7 @@
 #include "code\modules\mob\living\carbon\human\npc\loadout\kits\role_loadout_spellblade.dm"
 #include "code\modules\mob\living\carbon\human\npc\loadout\statpacks\statpack_combat.dm"
 #include "code\modules\mob\living\carbon\human\npc\mini_boss\anthraxi.dm"
+#include "code\modules\mob\living\carbon\human\npc\mini_boss\desert_rider.dm"
 #include "code\modules\mob\living\carbon\human\npc\mini_boss\drow_scourge.dm"
 #include "code\modules\mob\living\carbon\human\npc\mini_boss\dwarf.dm"
 #include "code\modules\mob\living\carbon\human\npc\mini_boss\forlorn.dm"
