@@ -75,10 +75,10 @@
 
 /datum/npc_statpack/light/t4
 	strength = 10
-	speed = 14
+	speed = 13
 	constitution = 10
 	willpower = 12
-	perception = 14
+	perception = 12
 	intelligence = 11
 
 //** MARKSMAN **//
