@@ -41,7 +41,9 @@
 /datum/npc_archetype/outlaw/tank
 	name = "Outlaw Bulwark"
 	body = /datum/npc_body/northern_commoner/outlaw/tank
-	statpack = /datum/npc_statpack/heavy/t4
+	statpack = /datum/npc_statpack/racial_base
+	stat_modifiers = list("strength" = 2, "willpower" = 2, "constitution" = 1)
+	player_statpack = /datum/statpack/physical/trained
 	armor_training = ARMOR_CLASS_HEAVY
 	skills = list(
 		/datum/skill/combat/maces = SKILL_LEVEL_EXPERT,
@@ -56,7 +58,9 @@
 /datum/npc_archetype/outlaw/pugilist
 	name = "Outlaw Pugilist"
 	body = /datum/npc_body/northern_commoner/outlaw/pugilist
-	statpack = /datum/npc_statpack/pugilist/t4
+	statpack = /datum/npc_statpack/racial_base
+	stat_modifiers = list("strength" = 2, "willpower" = 2, "constitution" = 1)
+	player_statpack = /datum/statpack/physical/trained
 	patron = list(
 		/datum/patron/old_god,
 		/datum/patron/divine/ravox,
@@ -81,7 +85,9 @@
 /datum/npc_archetype/outlaw/battlemaster
 	abstract_type = /datum/npc_archetype/outlaw/battlemaster
 	body = /datum/npc_body/northern_commoner/outlaw/battlemaster
-	statpack = /datum/npc_statpack/battlemaster/t4
+	statpack = /datum/npc_statpack/racial_base
+	stat_modifiers = list("strength" = 2, "willpower" = 1, "constitution" = 2)
+	player_statpack = /datum/statpack/physical/trained
 	armor_training = ARMOR_CLASS_MEDIUM
 	athletics = SKILL_LEVEL_JOURNEYMAN
 
@@ -136,6 +142,9 @@
 	abstract_type = /datum/npc_archetype/outlaw/thespian
 	job = "Thespian-Errant"
 	body = /datum/npc_body/northern_commoner/outlaw/thespian
+	statpack = /datum/npc_statpack/racial_base
+	stat_modifiers = list("strength" = 1, "willpower" = 3, "constitution" = 2, "speed" = -2)
+	player_statpack = /datum/statpack/physical/trained
 	melee = SKILL_LEVEL_JOURNEYMAN
 	athletics = SKILL_LEVEL_JOURNEYMAN
 	survival = SKILL_LEVEL_JOURNEYMAN
@@ -153,6 +162,8 @@
 /datum/npc_archetype/outlaw/thespian/thespian
 	name = "Thespian-Errant (Thespian)"
 	statpack = /datum/npc_statpack/light/t4
+	stat_modifiers = null
+	player_statpack = null
 	traits = list(TRAIT_BADTRAINER, TRAIT_STEELHEARTED, TRAIT_BLOOD_RESISTANCE, TRAIT_DODGEEXPERT)
 	skills = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT)
 	loadouts = list(
@@ -163,7 +174,6 @@
 
 /datum/npc_archetype/outlaw/thespian/gladiator
 	name = "Thespian-Errant (Gladiator)"
-	statpack = /datum/npc_statpack/line/t4
 	traits = list(TRAIT_BADTRAINER, TRAIT_STEELHEARTED, TRAIT_BLOOD_RESISTANCE, TRAIT_NOPAINSTUN)
 	skills = list(
 		/datum/skill/combat/axes = SKILL_LEVEL_EXPERT,
@@ -178,7 +188,6 @@
 
 /datum/npc_archetype/outlaw/thespian/shieldbearer
 	name = "Thespian-Errant (Shieldbearer)"
-	statpack = /datum/npc_statpack/line/t4
 	armor_training = ARMOR_CLASS_MEDIUM
 	skills = list(
 		/datum/skill/combat/polearms = SKILL_LEVEL_EXPERT,
@@ -192,7 +201,6 @@
 
 /datum/npc_archetype/outlaw/thespian/bulwark
 	name = "Thespian-Errant (Bulwark)"
-	statpack = /datum/npc_statpack/heavy/t4
 	armor_training = ARMOR_CLASS_HEAVY
 	skills = list(
 		/datum/skill/combat/maces = SKILL_LEVEL_EXPERT,
@@ -210,7 +218,9 @@
 	abstract_type = /datum/npc_archetype/outlaw/paladin
 	job = "Fallen Paladin"
 	body = /datum/npc_body/northern_commoner/outlaw/paladin
-	statpack = /datum/npc_statpack/line/t4
+	statpack = /datum/npc_statpack/racial_base
+	stat_modifiers = list("strength" = 2, "constitution" = 2, "willpower" = 1)
+	player_statpack = /datum/statpack/physical/trained
 	armor_training = ARMOR_CLASS_MEDIUM
 	melee = SKILL_LEVEL_JOURNEYMAN
 	athletics = SKILL_LEVEL_JOURNEYMAN

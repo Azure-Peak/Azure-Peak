@@ -139,32 +139,6 @@
 	perception = 10
 	intelligence = 8
 
-//** PUGILIST **//
-
-/datum/npc_statpack/pugilist
-	abstract_type = /datum/npc_statpack/pugilist
-
-/datum/npc_statpack/pugilist/t4
-	strength = 13
-	speed = 12
-	constitution = 12
-	willpower = 13
-	perception = 10
-	intelligence = 10
-
-//** BATTLEMASTER **//
-
-/datum/npc_statpack/battlemaster
-	abstract_type = /datum/npc_statpack/battlemaster
-
-/datum/npc_statpack/battlemaster/t4
-	strength = 14
-	speed = 10
-	constitution = 14
-	willpower = 12
-	perception = 11
-	intelligence = 10
-
 //** HEAVY **//
 
 /datum/npc_statpack/heavy
@@ -263,3 +237,19 @@
 	willpower = 12
 	perception = 13
 	intelligence = 13
+
+//** RACIAL BASE **//
+
+/datum/npc_statpack/racial_base
+	strength = 10
+	speed = 10
+	constitution = 10
+	willpower = 10
+	perception = 10
+	intelligence = 10
+
+/datum/npc_statpack/racial_base/apply(mob/living/carbon/human/H)
+	..()
+	var/list/race_bonus = H?.dna?.species?.race_bonus
+	for(var/stat in race_bonus)
+		H.change_stat(stat, race_bonus[stat])

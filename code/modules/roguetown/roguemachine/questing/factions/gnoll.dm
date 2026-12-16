@@ -34,10 +34,10 @@
 		/datum/quest_crime/inhumen_invocation = 4,
 	)
 
-/datum/quest_faction/gnoll/roll_boss_gender()
+/datum/quest_faction/gnoll/roll_boss_gender(boss_type)
 	return pick(MALE, FEMALE)
 
-/datum/quest_faction/gnoll/pick_boss_name(gender)
+/datum/quest_faction/gnoll/pick_boss_name(gender, boss_type)
 	return gnoll_pack_name()
 
 /proc/gnoll_pack_name()

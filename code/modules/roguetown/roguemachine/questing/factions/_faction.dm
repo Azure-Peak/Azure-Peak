@@ -63,11 +63,19 @@ GLOBAL_LIST_EMPTY(quest_factions)
 			playable[path] = roster[path]
 	return playable
 
-/datum/quest_faction/proc/roll_boss_gender()
-	return boss_female_name_file ? pick(MALE, FEMALE) : MALE
+/datum/quest_faction/proc/name_file_for(boss_type, gender)
+	var/mob/living/boss_path = boss_type
+	if(ispath(boss_path, /mob/living) && initial(boss_path.boss_name_file))
+		return gender == FEMALE ? initial(boss_path.boss_female_name_file) : initial(boss_path.boss_name_file)
+	return gender == FEMALE ? boss_female_name_file : boss_name_file
 
-/datum/quest_faction/proc/pick_boss_name(gender)
-	var/name_file = (gender == FEMALE && boss_female_name_file) ? boss_female_name_file : boss_name_file
+/datum/quest_faction/proc/roll_boss_gender(boss_type)
+	return name_file_for(boss_type, FEMALE) ? pick(MALE, FEMALE) : MALE
+
+/datum/quest_faction/proc/pick_boss_name(gender, boss_type)
+	var/name_file = gender == FEMALE ? name_file_for(boss_type, FEMALE) : null
+	if(!name_file)
+		name_file = name_file_for(boss_type, MALE)
 	if(!name_file)
 		return null
 	var/list/names = world.file2list(name_file)
@@ -80,7 +88,7 @@ GLOBAL_LIST_EMPTY(quest_factions)
 	if(!length(templates))
 		templates = get_boss_class_titles(pick_boss_mob_type(), gender)
 	var/template = length(templates) ? pick(templates) : "%N"
-	var/name = pick_boss_name(gender)
+	var/name = pick_boss_name(gender, boss_type)
 	if(!name)
 		return "a notorious [name_singular]"
 	return replacetext(template, "%N", name)

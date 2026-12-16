@@ -67,6 +67,7 @@ GLOBAL_LIST_INIT(npc_crafting_skills, list(
 	var/list/taur_colors
 	// Factional stat modifiers. These are applied on top of statpacks. They do not need to be even trade
 	var/list/stat_modifiers
+	var/player_statpack
 	// We want to make the PVE a bit fairer between High PER and low PER build without having to make everyone modify archetypes. So, most NPCs that are NOT supposed to be very hard will now have damaged armor. General rule of thumb: TP 40 or above NPCS should have full integrity.
 	var/chest_armor_integrity_mult = NPC_CHEST_ARMOR_INTEGRITY_MULT
 
@@ -148,14 +149,20 @@ GLOBAL_LIST_INIT(npc_crafting_skills, list(
 	obj_integrity -= usable - max(usable * mult, 1)
 
 /datum/npc_archetype/proc/apply_stat_modifiers(mob/living/carbon/human/H)
-	if(!H || !length(stat_modifiers))
+	if(!H || (!length(stat_modifiers) && !player_statpack))
 		return
-	H.STASTR += stat_modifiers["strength"]
-	H.STASPD += stat_modifiers["speed"]
-	H.STACON += stat_modifiers["constitution"]
-	H.STAWIL += stat_modifiers["willpower"]
-	H.STAPER += stat_modifiers["perception"]
-	H.STAINT += stat_modifiers["intelligence"]
+	if(length(stat_modifiers))
+		H.STASTR += stat_modifiers["strength"]
+		H.STASPD += stat_modifiers["speed"]
+		H.STACON += stat_modifiers["constitution"]
+		H.STAWIL += stat_modifiers["willpower"]
+		H.STAPER += stat_modifiers["perception"]
+		H.STAINT += stat_modifiers["intelligence"]
+	var/datum/statpack/pack = player_statpack ? GLOB.statpacks[player_statpack] : null
+	for(var/stat in pack?.stat_array)
+		var/value = pack.stat_array[stat]
+		if(isnum(value))
+			H.change_stat(stat, value)
 	H.recalculate_pain_threshold()
 
 /datum/npc_archetype/proc/loadouts_grant_magic(list/loadout_types)

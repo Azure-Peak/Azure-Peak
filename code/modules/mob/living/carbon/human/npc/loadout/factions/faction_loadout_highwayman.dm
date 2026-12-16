@@ -374,7 +374,9 @@
 	tactics = NPC_TACTICS_TRAINED
 	abstract_type = /datum/npc_archetype/highwayman/spellblade/boss
 	threat_point = THREAT_ELITE + THREAT_CASTER_PREMIUM + THREAT_SPELLBLADE_PREMIUM
-	statpack = /datum/npc_statpack/spellblade/t4
+	statpack = /datum/npc_statpack/racial_base
+	stat_modifiers = list("strength" = 1, "intelligence" = 1, "perception" = 1, "constitution" = 1, "willpower" = 2)
+	player_statpack = /datum/statpack/physical/tactician
 	armor_training = ARMOR_CLASS_MEDIUM
 	melee = SKILL_LEVEL_EXPERT
 	magic = SKILL_LEVEL_EXPERT
@@ -421,6 +423,8 @@
 /datum/npc_archetype/highwayman/spellblade/boss/spellfist
 	name = "Highwayman Boss Spellblade (Spellfist)"
 	job = "Highwayman Spellfist"
+	stat_modifiers = list("strength" = 2, "willpower" = 1, "constitution" = 2)
+	player_statpack = /datum/statpack/physical/trained
 	brawl = SKILL_LEVEL_EXPERT
 	loadouts = list(
 		/datum/npc_loadout/kit/bandit_flavor,

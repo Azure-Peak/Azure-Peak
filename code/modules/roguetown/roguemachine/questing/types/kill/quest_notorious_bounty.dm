@@ -250,7 +250,7 @@ GLOBAL_LIST_EMPTY(notorious_roll_tokens)
 	if(!length(boss_pool))
 		return FALSE
 	target_mob_type = pickweight(boss_pool)
-	boss_gender = faction.roll_boss_gender()
+	boss_gender = faction.roll_boss_gender(target_mob_type)
 	boss_name = faction.generate_boss_name(target_mob_type, boss_gender)
 	progress_required = 1
 	finalize_preview_title()
@@ -531,7 +531,7 @@ GLOBAL_LIST_EMPTY(notorious_roll_tokens)
 	var/added = FALSE
 	while(length(boss_refs) < wanted)
 		var/boss_type = pick_extra_boss_type()
-		var/extra_gender = faction.roll_boss_gender()
+		var/extra_gender = faction.roll_boss_gender(boss_type)
 		if(!spawn_boss(landmark, boss_type, pick_extra_boss_name(boss_type, extra_gender), extra_gender))
 			break
 		hunt_duration += NOTORIOUS_BOUNTY_HUNT_TIMER_PER_EXTRA_BOSS
