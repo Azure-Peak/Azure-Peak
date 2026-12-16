@@ -55,6 +55,7 @@
 /mob/living/carbon/human/species/elf/dark/drowraider/Initialize(mapload)
 	. = ..()
 	set_species(/datum/species/elf/dark/raider)
+	gender = prob(40) ? MALE : FEMALE
 	if(!npc_archetype)
 		addtimer(CALLBACK(src, PROC_REF(after_creation)), 1 SECONDS)
 
@@ -74,10 +75,6 @@
 	ADD_TRAIT(src, TRAIT_DUALWIELDER, TRAIT_GENERIC)
 	ADD_TRAIT(src, TRAIT_NPC_EXAMINE, TRAIT_GENERIC)
 	roll_drow_voice()
-	if(prob(40))
-		gender = MALE
-	else
-		gender = FEMALE
 	regenerate_icons()
 
 	var/obj/item/organ/eyes/organ_eyes = getorgan(/obj/item/organ/eyes)

@@ -394,6 +394,8 @@
 #define BOSS_CLASS_SWORDMASTER "swordmaster"
 #define BOSS_CLASS_MACEMASTER "macemaster"
 #define BOSS_CLASS_SPEARMASTER "spearmaster"
+#define BOSS_CLASS_PURSUER "pursuer"
+#define BOSS_CLASS_ASSASSIN "assassin"
 
 #define NOTORIOUS_BOUNTY_TRIUMPH 1
 #define NOTORIOUS_BOUNTY_ENGAGE_RANGE 10

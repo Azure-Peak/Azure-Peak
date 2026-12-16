@@ -19,6 +19,10 @@
 	boss_mob_types = list(
 		/mob/living/carbon/human/species/elf/dark/drowraider/scourge = 100,
 	)
+	infamous_boss_types = list(
+		/mob/living/carbon/human/species/elf/dark/drowraider/anthraxi_pursuer = 1,
+		/mob/living/carbon/human/species/elf/dark/drowraider/anthraxi_assassin = 1,
+	)
 	variant_chances = list(
 		/datum/quest_faction_variant/drow_spellblades = 10,
 		/datum/quest_faction_variant/drow_coven = 10,
