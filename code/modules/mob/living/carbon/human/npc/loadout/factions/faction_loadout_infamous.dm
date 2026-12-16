@@ -110,13 +110,17 @@
 	r_hand = /obj/item/rogueweapon/whip/spiderwhip
 	l_hand = /obj/item/rogueweapon/shield/tower/spidershield
 	beltl = /obj/item/rogueweapon/huntingknife/idagger/steel/corroded/dirk
-	bound_weapons = list(/obj/item/rogueweapon/shield/tower/spidershield)
+	bound_weapons = list(
+		/obj/item/rogueweapon/shield/tower/spidershield,
+		/obj/item/rogueweapon/huntingknife/idagger/steel/corroded/dirk,
+	)
 
 /datum/npc_loadout/weapon/anthraxi_sabres
 	traits = list(TRAIT_DUALWIELDER)
 	r_hand = /obj/item/rogueweapon/sword/sabre/stalker
 	l_hand = /obj/item/rogueweapon/sword/sabre/stalker
 	beltl = /obj/item/rogueweapon/huntingknife/idagger/steel/corroded/dirk
+	bound_weapons = list(/obj/item/rogueweapon/huntingknife/idagger/steel/corroded/dirk)
 
 /datum/npc_loadout/weapon/anthraxi_bow
 	skills = list(/datum/skill/combat/bows = SKILL_LEVEL_EXPERT)
@@ -124,7 +128,10 @@
 	backr = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/short
 	beltr = /obj/item/quiver/poisonarrows
 	beltl = /obj/item/rogueweapon/huntingknife/idagger/steel/corroded/dirk
-	bound_weapons = list(/obj/item/quiver/poisonarrows)
+	bound_weapons = list(
+		/obj/item/quiver/poisonarrows,
+		/obj/item/rogueweapon/huntingknife/idagger/steel/corroded/dirk,
+	)
 
 //** GRENZELHOFT **//
 
@@ -346,3 +353,113 @@
 /datum/npc_loadout/weapon/armbrustschutze/siegebow
 	r_hand = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/heavy
 	beltr = /obj/item/quiver/bolt/heavy/standard
+	bound_weapons = list(/obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/heavy)
+
+//** DWARVES **//
+
+/datum/npc_archetype/infamous/dwarf
+	abstract_type = /datum/npc_archetype/infamous/dwarf
+	category = FACTION_BANDITS
+	faction_tag = "bandits"
+	body = /datum/npc_body/mountain_dwarf
+
+/datum/npc_archetype/infamous/dwarf/grudgebearer_soldier
+	name = "Grudgebearer Soldier"
+	job = "Grudgebearer Soldier"
+	stat_modifiers = list("constitution" = 5, "willpower" = 4, "strength" = 2, "speed" = -2)
+	armor_training = ARMOR_CLASS_HEAVY
+	brawl = SKILL_LEVEL_JOURNEYMAN
+	athletics = SKILL_LEVEL_JOURNEYMAN
+	skills = list(
+		/datum/skill/combat/axes = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/combat/maces = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/combat/shields = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/misc/climbing = SKILL_LEVEL_NOVICE,
+	)
+	loadouts = list(
+		/datum/npc_loadout/armor/heavy/grudgebearer,
+		list(
+			/datum/npc_loadout/weapon/grudgebearer/axe = 1,
+			/datum/npc_loadout/weapon/grudgebearer/mace = 1,
+		),
+		/datum/npc_loadout/kit/infamous_satchel,
+	)
+
+/datum/npc_archetype/infamous/dwarf/trollslayer
+	name = "Trollslayer"
+	job = "Trollslayer"
+	stat_modifiers = list("strength" = 2, "constitution" = 5, "willpower" = 2, "intelligence" = -3, "speed" = -1, "perception" = -1)
+	brawl = SKILL_LEVEL_APPRENTICE
+	athletics = SKILL_LEVEL_EXPERT
+	ai_controller = /datum/ai_controller/human_npc/melee/abilities
+	traits = list(TRAIT_BADTRAINER, TRAIT_CRITICAL_RESISTANCE, TRAIT_NOPAINSTUN)
+	skills = list(
+		/datum/skill/combat/axes = SKILL_LEVEL_EXPERT,
+		/datum/skill/combat/wrestling = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/misc/climbing = SKILL_LEVEL_JOURNEYMAN,
+	)
+	loadouts = list(
+		/datum/npc_loadout/armor/trollslayer,
+		list(
+			/datum/npc_loadout/weapon/trollslayer/hatchets = 1,
+			/datum/npc_loadout/weapon/trollslayer/greataxe = 1,
+		),
+		/datum/npc_loadout/kit/infamous_satchel/right,
+	)
+
+/datum/npc_loadout/armor/heavy/grudgebearer
+	head = /obj/item/clothing/head/roguetown/helmet/heavy/dwarven
+	cloak = /obj/item/clothing/cloak/forrestercloak/snow
+	armor = /obj/item/clothing/suit/roguetown/armor/plate/full/dwarven
+	shirt = /obj/item/clothing/suit/roguetown/shirt/undershirt/black
+	gloves = /obj/item/clothing/gloves/roguetown/plate/dwarven
+	pants = /obj/item/clothing/under/roguetown/trou/leather
+	shoes = /obj/item/clothing/shoes/roguetown/boots/armor/dwarven
+	belt = /obj/item/storage/belt/rogue/leather
+
+/datum/npc_loadout/armor/trollslayer
+	armor = /obj/item/clothing/suit/roguetown/armor/manual/pushups/slayer
+	pants = /obj/item/clothing/under/roguetown/heavy_leather_pants
+	belt = /obj/item/storage/belt/rogue/leather/slayer
+	beltr = /obj/item/storage/hip/headhook
+
+/datum/npc_loadout/weapon/grudgebearer
+	abstract_type = /datum/npc_loadout/weapon/grudgebearer
+	backr = /obj/item/rogueweapon/scabbard/gwstrap
+	bound_weapons = list(
+		/obj/item/rogueweapon/shield/tower/metal/dwarf,
+		/obj/item/rogueweapon/pick/militia/steel/warpick,
+		/obj/item/rogueweapon/mace/maul/steel,
+	)
+
+/datum/npc_loadout/weapon/grudgebearer/axe
+	skills = list(/datum/skill/combat/axes = SKILL_LEVEL_EXPERT)
+	weapons = list(
+		list(/obj/item/rogueweapon/pick/militia/steel/warpick, /obj/item/rogueweapon/shield/tower/metal/dwarf),
+		list(/obj/item/rogueweapon/stoneaxe/battle, /obj/item/rogueweapon/shield/tower/metal/dwarf),
+		list(/obj/item/rogueweapon/greataxe/steel),
+	)
+
+/datum/npc_loadout/weapon/grudgebearer/mace
+	skills = list(/datum/skill/combat/maces = SKILL_LEVEL_EXPERT)
+	weapons = list(
+		list(/obj/item/rogueweapon/mace/cudgel/flanged, /obj/item/rogueweapon/shield/tower/metal/dwarf),
+		list(/obj/item/rogueweapon/mace/maul/steel),
+		list(/obj/item/rogueweapon/mace/goden/steel),
+	)
+
+/datum/npc_loadout/weapon/trollslayer
+	abstract_type = /datum/npc_loadout/weapon/trollslayer
+	spells = list(/datum/action/cooldown/spell/axedance)
+	bound_weapons = list(
+		/obj/item/rogueweapon/stoneaxe/woodcut/steel/slayer,
+		/obj/item/rogueweapon/stoneaxe/battle/slayer,
+	)
+
+/datum/npc_loadout/weapon/trollslayer/hatchets
+	traits = list(TRAIT_DUALWIELDER)
+	r_hand = /obj/item/rogueweapon/stoneaxe/woodcut/steel/slayer
+	l_hand = /obj/item/rogueweapon/stoneaxe/woodcut/steel/slayer
+
+/datum/npc_loadout/weapon/trollslayer/greataxe
+	r_hand = /obj/item/rogueweapon/stoneaxe/battle/slayer

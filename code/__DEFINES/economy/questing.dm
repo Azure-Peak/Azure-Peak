@@ -400,6 +400,8 @@
 #define BOSS_CLASS_DOPPELSOLDNER "doppelsoldner"
 #define BOSS_CLASS_HALBERDIER "halberdier"
 #define BOSS_CLASS_GEFECHTSGELEHRTER "gefechtsgelehrter"
+#define BOSS_CLASS_GRUDGEBEARER "grudgebearer"
+#define BOSS_CLASS_TROLLSLAYER "trollslayer"
 
 #define NOTORIOUS_BOUNTY_TRIUMPH 1
 #define NOTORIOUS_BOUNTY_ENGAGE_RANGE 10
