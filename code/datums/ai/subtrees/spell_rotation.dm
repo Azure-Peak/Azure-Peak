@@ -65,8 +65,6 @@
 	var/atom/target = controller.blackboard[target_key]
 	if(istype(ability, /datum/action/cooldown/spell) && !QDELETED(target))
 		SEND_SIGNAL(controller.pawn, COMSIG_LIVING_NPC_BARK, NPC_BARK_CAST, target)
-		if(!controller.blackboard[BB_CASTER_MELEE])
-			INVOKE_ASYNC(src, PROC_REF(strafe_while_charging), controller, ability, target)
 	. = ..()
 	var/datum/action/cooldown/spell/spell = ability
 	if(istype(spell) && spell.npc_aborted)
@@ -87,6 +85,10 @@
 	if(!QDELETED(ability))
 		ability.npc_retry_at = world.time + NPC_SPELL_RETRY_DELAY
 
+/datum/ai_behavior/targeted_mob_ability/spell_rotation/pre_trigger(datum/ai_controller/controller, datum/action/cooldown/ability, atom/target)
+	if(istype(ability, /datum/action/cooldown/spell) && !controller.blackboard[BB_CASTER_MELEE])
+		INVOKE_ASYNC(src, PROC_REF(strafe_while_charging), controller, ability, target)
+
 /datum/ai_behavior/targeted_mob_ability/spell_rotation/proc/strafe_while_charging(datum/ai_controller/controller, datum/action/cooldown/spell/spell, atom/target)
 	if(!spell.charge_required || spell.charge_time <= 0 || !spell.npc_strafes_while_charging())
 		return
@@ -102,7 +104,8 @@
 /proc/npc_cast_gap(mob/living/caster)
 	if(!isliving(caster))
 		return 5 SECONDS
-	. = clamp(5 SECONDS - (caster.STAINT - 8) * (0.5 SECONDS), 2 SECONDS, 5 SECONDS)
+	var/datum/npc_tactics/tactics = caster.get_npc_tactics()
+	. = tactics.cast_gap
 	if(caster.stamina >= caster.max_stamina * CASTER_TIRED_RATIO)
 		. = max(., CASTER_TIRED_CAST_GAP)
 
@@ -252,7 +255,8 @@
 		var/lead = CLAMP(round(impact_delay / victim.cached_multiplicative_slowdown, 1), 0, ARCHER_NPC_MAX_LEAD)
 		if(lead)
 			aim = get_ranged_target_turf(current, victim.last_move, lead) || current
-	var/error_chance = caster.get_ranged_lead_error(1, caster.STAINT, CASTER_NPC_LEAD_ERROR_BONUS)
+	var/datum/npc_tactics/tactics = caster.get_npc_tactics()
+	var/error_chance = caster.get_ranged_lead_error(1, caster.STAINT, tactics.spell_aim_error)
 	if(!prob(error_chance))
 		return aim
 	return caster.scatter_aim_turf(aim, current, ARCHER_NPC_MISS_OFFSET_TILES + (prob(error_chance) ? 1 : 0))
