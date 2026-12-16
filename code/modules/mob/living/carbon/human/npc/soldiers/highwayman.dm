@@ -62,7 +62,7 @@
 
 /mob/living/carbon/human/species/human/northern/highwayman/caster/magister
 	npc_archetype = /datum/npc_archetype/highwayman/caster/magister
-	threat_point = THREAT_DANGEROUS + THREAT_CASTER_PREMIUM
+	threat_point = THREAT_DANGEROUS_PLUS + THREAT_CASTER_PREMIUM
 
 /mob/living/carbon/human/species/human/northern/highwayman/caster/boss
 	npc_archetype = /datum/npc_archetype/highwayman/caster/boss/mixed
@@ -94,7 +94,7 @@
 
 /mob/living/carbon/human/species/human/northern/highwayman/spellblade
 	npc_archetype = /datum/npc_archetype/highwayman/spellblade/mixed
-	threat_point = THREAT_HIGH + THREAT_CASTER_PREMIUM + THREAT_SPELLBLADE_PREMIUM
+	threat_point = THREAT_TOUGH + THREAT_CASTER_PREMIUM + THREAT_SPELLBLADE_PREMIUM
 	ambush_faction = "bandits"
 
 /mob/living/carbon/human/species/human/northern/highwayman/spellblade/blade
