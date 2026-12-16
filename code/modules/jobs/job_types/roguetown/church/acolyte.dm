@@ -10,7 +10,7 @@
 	allowed_patrons = ALL_DIVINE_PATRONS
 	allowed_sexes = list(MALE, FEMALE)
 	outfit = /datum/outfit/job/roguetown/monk
-	tutorial = "Chores, some more chores- Even more chores.. Oh how the life of a humble acolyte is exhausting… You have faith, but even you know you gave up a life of adventure for that of the security in the Church. Assist the Bishop in their daily tasks, maybe today will be the day something interesting happens."
+	tutorial = "An emissary of their patron, an Acolyte is a highly-trained priest that upholds the ideals of the Ten, seeks those who have lost their way, and keeps the Church functional. Often considered the 'spiritual warrior' to complement the 'martial warriors' they share rank with; while they have less sway on the matters of security, they are trusted more highly on the matters of religion."
 
 	display_order = JDO_ACOLYTE
 	give_bank_account = TRUE
@@ -31,7 +31,7 @@
 
 /datum/advclass/acolyte
 	name = "Acolyte"
-	tutorial = "Chores, some more chores- Even more chores.. Oh how the life of a humble acolyte is exhausting… You have faith, but even you know you gave up a life of adventure for that of the security in the Church. Assist the Bishop in their daily tasks, maybe today will be the day something interesting happens."
+	tutorial = "An emissary of their patron, an Acolyte is a highly-trained priest that upholds the ideals of the Ten, seeks those who have lost their way, and keeps the Church functional. Often considered the 'spiritual warrior' to complement the 'martial warriors' they share rank with; while they have less sway on the matters of security, they are trusted more highly on the matters of religion."
 	outfit = /datum/outfit/job/roguetown/monk/basic
 	subclass_languages = list(/datum/language/grenzelhoftian)
 	category_tags = list(CTAG_ACOLYTE)
