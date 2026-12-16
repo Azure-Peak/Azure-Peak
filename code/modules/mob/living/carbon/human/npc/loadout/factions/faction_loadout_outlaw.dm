@@ -78,6 +78,60 @@
 		/datum/npc_loadout/kit/outlaw_satchel,
 	)
 
+/datum/npc_archetype/outlaw/battlemaster
+	abstract_type = /datum/npc_archetype/outlaw/battlemaster
+	body = /datum/npc_body/northern_commoner/outlaw/battlemaster
+	statpack = /datum/npc_statpack/battlemaster/t4
+	armor_training = ARMOR_CLASS_MEDIUM
+	athletics = SKILL_LEVEL_JOURNEYMAN
+
+/datum/npc_archetype/outlaw/battlemaster/mixed
+	name = "Outlaw Battlemaster"
+	variants = list(
+		/datum/npc_archetype/outlaw/battlemaster/sword = 1,
+		/datum/npc_archetype/outlaw/battlemaster/mace = 1,
+		/datum/npc_archetype/outlaw/battlemaster/spear = 1,
+	)
+
+/datum/npc_archetype/outlaw/battlemaster/sword
+	name = "Outlaw Battlemaster (Sword)"
+	skills = list(
+		/datum/skill/combat/swords = SKILL_LEVEL_EXPERT,
+		/datum/skill/combat/shields = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/combat/wrestling = SKILL_LEVEL_JOURNEYMAN,
+	)
+	loadouts = list(
+		/datum/npc_loadout/armor/outlaw_battlemaster,
+		/datum/npc_loadout/weapon/outlaw_battlemaster/sword,
+		/datum/npc_loadout/kit/outlaw_satchel,
+	)
+
+/datum/npc_archetype/outlaw/battlemaster/mace
+	name = "Outlaw Battlemaster (Mace)"
+	skills = list(
+		/datum/skill/combat/maces = SKILL_LEVEL_EXPERT,
+		/datum/skill/combat/shields = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/combat/wrestling = SKILL_LEVEL_JOURNEYMAN,
+	)
+	loadouts = list(
+		/datum/npc_loadout/armor/outlaw_battlemaster,
+		/datum/npc_loadout/weapon/outlaw_battlemaster/mace,
+		/datum/npc_loadout/kit/outlaw_satchel,
+	)
+
+/datum/npc_archetype/outlaw/battlemaster/spear
+	name = "Outlaw Battlemaster (Spear)"
+	skills = list(
+		/datum/skill/combat/polearms = SKILL_LEVEL_EXPERT,
+		/datum/skill/combat/swords = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/combat/wrestling = SKILL_LEVEL_JOURNEYMAN,
+	)
+	loadouts = list(
+		/datum/npc_loadout/armor/outlaw_battlemaster,
+		/datum/npc_loadout/weapon/outlaw_battlemaster/spear,
+		/datum/npc_loadout/kit/outlaw_satchel,
+	)
+
 /datum/npc_archetype/outlaw/thespian
 	abstract_type = /datum/npc_archetype/outlaw/thespian
 	job = "Thespian-Errant"
@@ -248,6 +302,10 @@
 	voice = /datum/npc_voice/bandit
 	voicepacks = list(list(/datum/voicepack/male/warrior, /datum/voicepack/female/warrior))
 
+/datum/npc_body/northern_commoner/outlaw/battlemaster
+	voice = /datum/npc_voice/bandit
+	voicepacks = list(list(/datum/voicepack/male/warrior, /datum/voicepack/female/warrior))
+
 /datum/npc_body/northern_commoner/outlaw/thespian
 	voice = /datum/npc_voice/bandit
 	voicepacks = list(list(/datum/voicepack/male/warrior, /datum/voicepack/female/warrior))
@@ -332,6 +390,50 @@
 	beltr = /obj/item/flashlight/flare/torch/lantern/prelit
 	r_hand = /obj/item/rogueweapon/mace/steel
 	l_hand = /obj/item/rogueweapon/shield/tower
+
+/datum/npc_loadout/armor/outlaw_battlemaster
+	head = list(
+		/obj/item/clothing/head/roguetown/helmet/sallet/iron = 1,
+		/obj/item/clothing/head/roguetown/helmet/kettle/iron = 1,
+		/obj/item/clothing/head/roguetown/helmet/bascinet/iron = 1,
+	)
+	neck = /obj/item/clothing/neck/roguetown/chaincoif/iron
+	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson
+	armor = list(
+		/obj/item/clothing/suit/roguetown/armor/chainmail/hauberk/iron = 50,
+		/obj/item/clothing/suit/roguetown/armor/plate/cuirass/iron = 50,
+	)
+	wrists = /obj/item/clothing/wrists/roguetown/bracers/iron
+	pants = /obj/item/clothing/under/roguetown/chainlegs/iron
+	shoes = /obj/item/clothing/shoes/roguetown/boots/leather/reinforced
+	gloves = /obj/item/clothing/gloves/roguetown/chain/iron
+	cloak = /obj/item/clothing/cloak/raincloak/furcloak/brown
+	belt = /obj/item/storage/belt/rogue/leather
+
+/datum/npc_loadout/weapon/outlaw_battlemaster
+	abstract_type = /datum/npc_loadout/weapon/outlaw_battlemaster
+	beltr = /obj/item/flashlight/flare/torch/lantern/prelit
+
+/datum/npc_loadout/weapon/outlaw_battlemaster/sword
+	beltl = /obj/item/rogueweapon/sword/short
+	weapons = list(
+		list(/obj/item/rogueweapon/sword, /obj/item/rogueweapon/shield/heater),
+		list(/obj/item/rogueweapon/sword/long),
+	)
+
+/datum/npc_loadout/weapon/outlaw_battlemaster/mace
+	beltl = /obj/item/rogueweapon/mace/warhammer/steel
+	weapons = list(
+		list(/obj/item/rogueweapon/mace/steel, /obj/item/rogueweapon/shield/heater),
+		list(/obj/item/rogueweapon/mace/goden/steel),
+	)
+
+/datum/npc_loadout/weapon/outlaw_battlemaster/spear
+	beltl = /obj/item/rogueweapon/sword/short
+	weapons = list(
+		list(/obj/item/rogueweapon/spear/billhook),
+		list(/obj/item/rogueweapon/spear/partizan),
+	)
 
 /datum/npc_loadout/armor/thespian
 	abstract_type = /datum/npc_loadout/armor/thespian

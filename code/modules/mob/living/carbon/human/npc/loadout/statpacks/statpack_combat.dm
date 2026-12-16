@@ -152,6 +152,19 @@
 	perception = 10
 	intelligence = 10
 
+//** BATTLEMASTER **//
+
+/datum/npc_statpack/battlemaster
+	abstract_type = /datum/npc_statpack/battlemaster
+
+/datum/npc_statpack/battlemaster/t4
+	strength = 14
+	speed = 10
+	constitution = 14
+	willpower = 12
+	perception = 11
+	intelligence = 10
+
 //** HEAVY **//
 
 /datum/npc_statpack/heavy

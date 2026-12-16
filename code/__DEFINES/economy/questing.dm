@@ -382,6 +382,10 @@
 #define BOSS_CLASS_PUGILIST "pugilist"
 #define BOSS_CLASS_THESPIAN "thespian"
 #define BOSS_CLASS_FALLEN_PALADIN "fallen_paladin"
+#define BOSS_CLASS_BATTLEMASTER "battlemaster"
+#define BOSS_CLASS_SWORDMASTER "swordmaster"
+#define BOSS_CLASS_MACEMASTER "macemaster"
+#define BOSS_CLASS_SPEARMASTER "spearmaster"
 
 #define NOTORIOUS_BOUNTY_TRIUMPH 1
 #define NOTORIOUS_BOUNTY_ENGAGE_RANGE 10

@@ -1,6 +1,6 @@
 GLOBAL_LIST_INIT(boss_class_titles, list(
 	BOSS_CLASS_TANK = list("%N the Bulwark", "%N the Shield", "%N the Bastion", "%N the Wall"),
-	BOSS_CLASS_DUELIST = list("%N the Fencer", "%N the Duelist", "%N the Champion", "%N the Warrior"),
+	BOSS_CLASS_DUELIST = list("%N the Fencer", "%N the Duelist", "%N the Blade", "%N the Swift"),
 	BOSS_CLASS_RANGER = list("%N the Bow", "%N the Hunter", "%N the Archer", "%N the Scout"),
 	BOSS_CLASS_PYROMANCER = list("%N the Pyromancer", "%N the Firebrand", "%N the Inferno", "%N the Flame"),
 	BOSS_CLASS_FULGURMANCER = list("%N the Fulgurmancer", "%N the Lightning", "%N the Storm", "%N the Thunder"),
@@ -27,6 +27,10 @@ GLOBAL_LIST_INIT(boss_class_titles, list(
 	BOSS_CLASS_PUGILIST = list("%N the Pugilist", "%N the Fist", "%N the Brawler", "%N the Monk"),
 	BOSS_CLASS_THESPIAN = list("%N the Thespian", "%N the Gladiator", "%N the Bronze", "%N the Pitfighter", "%N of Raneshen", "%N the Trident"),
 	BOSS_CLASS_FALLEN_PALADIN = list("%N the Fallen", "%N the Oathbreaker", "%N the Disgraced", "%N the Excommunicated", "%N the Penitent","%N the Defrocked"),
+	BOSS_CLASS_BATTLEMASTER = list("%N the Battlemaster"),
+	BOSS_CLASS_SWORDMASTER = list("%N the Battlemaster", "%N the Swordmaster"),
+	BOSS_CLASS_MACEMASTER = list("%N the Battlemaster", "%N the Macemaster"),
+	BOSS_CLASS_SPEARMASTER = list("%N the Battlemaster", "%N the Spearmaster"),
 ))
 
 GLOBAL_LIST_INIT(boss_female_only_titles, list("Matron %N"))
