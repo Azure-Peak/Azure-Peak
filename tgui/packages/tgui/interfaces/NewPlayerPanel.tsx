@@ -120,6 +120,11 @@ const NewPlayerButtons = () => {
           Keybindings
         </Button>
       </Stack.Item>
+      <Stack.Item>
+        <Button onClick={() => act('show_polls')} fluid icon="poll">
+          Polls
+        </Button>
+      </Stack.Item>
     </>
   );
 };

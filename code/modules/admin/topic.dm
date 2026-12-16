@@ -1870,6 +1870,11 @@
 		var/datum/poll_question/poll = locate(href_list["editpoll"]) in GLOB.polls
 		poll_management_panel(poll)
 
+	else if(href_list["resultspoll"])
+		var/datum/poll_question/poll = locate(href_list["resultspoll"]) in GLOB.polls
+		var/start_index = text2num(href_list["startat"]) || 0
+		poll_results_panel(poll, start_index)
+
 	else if(href_list["deletepoll"])
 		if(!check_rights(R_POLL))
 			return
