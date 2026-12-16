@@ -36,7 +36,8 @@ SUBSYSTEM_DEF(questpool)
 	refresh_pool_targets(QUEST_POOL_ROUNDSTART_MULT)
 	regen_kill_targets(total_kill_target())
 	regen_fetch_targets()
-	regen_notorious_targets()
+	regen_boss_postings(QUEST_POOL_NOTORIOUS)
+	regen_boss_postings(QUEST_POOL_INFAMOUS)
 	stagger_roundstart_lapses()
 	RegisterSignal(SSdcs, COMSIG_GLOB_MOB_DEATH, PROC_REF(on_mob_death))
 	return ..()
@@ -76,7 +77,8 @@ SUBSYSTEM_DEF(questpool)
 	reroll_stale()
 	regen_kill_targets(round(QUEST_KILL_REGEN_PER_TICK * kill_supply_mult))
 	regen_fetch_targets()
-	regen_notorious_targets()
+	regen_boss_postings(QUEST_POOL_NOTORIOUS)
+	regen_boss_postings(QUEST_POOL_INFAMOUS)
 
 /// Bumps the region count for Q's kind by delta. Called whenever a quest enters
 /// or leaves the pool so count_*_in stays O(1). No-op if Q has no region set.
@@ -191,11 +193,21 @@ SUBSYSTEM_DEF(questpool)
 /datum/controller/subsystem/questpool/proc/count_evergreen_quests_in(region_name)
 	return evergreen_count_by_region[region_name] || 0
 
-/datum/controller/subsystem/questpool/proc/count_notorious_quests_in(region_name)
+/datum/controller/subsystem/questpool/proc/count_pool_quests_in(region_name, pool_kind)
 	. = 0
 	var/list/have = type_count_by_region[region_name]
-	for(var/qtype in pool_weights[QUEST_POOL_NOTORIOUS])
+	for(var/qtype in pool_weights[pool_kind])
 		. += have?[qtype] || 0
+
+/datum/controller/subsystem/questpool/proc/count_underway_by_region(pool_kind)
+	var/list/counts = list()
+	var/list/kind_types = pool_weights[pool_kind]
+	if(!length(kind_types))
+		return counts
+	for(var/datum/quest/Q as anything in get_scroll_quests())
+		if(Q.region && !Q.complete && !Q.failed && (Q.quest_type in kind_types))
+			counts[Q.region] = (counts[Q.region] || 0) + 1
+	return counts
 
 /// Returns the region furthest below its kill target by fill ratio, or null if all are at target.
 /datum/controller/subsystem/questpool/proc/pick_neediest_kill_region()
@@ -245,11 +257,13 @@ SUBSYSTEM_DEF(questpool)
 				break
 			generate_one(type, TR)
 
-/datum/controller/subsystem/questpool/proc/regen_notorious_targets()
+/datum/controller/subsystem/questpool/proc/regen_boss_postings(pool_kind)
+	var/list/underway = count_underway_by_region(pool_kind)
 	for(var/datum/threat_region/TR as anything in SSregionthreat.threat_regions)
-		var/needed = TR.notorious_target - count_notorious_quests_in(TR.region_name)
+		var/target = pool_kind == QUEST_POOL_INFAMOUS ? TR.infamous_target : TR.notorious_target
+		var/needed = target - count_pool_quests_in(TR.region_name, pool_kind) - (underway[TR.region_name] || 0)
 		for(var/i in 1 to needed)
-			var/type = pick_pool_type_for(TR, QUEST_POOL_NOTORIOUS)
+			var/type = pick_pool_type_for(TR, pool_kind)
 			if(!type || !generate_one(type, TR))
 				break
 
@@ -395,10 +409,10 @@ SUBSYSTEM_DEF(questpool)
 				postings += landmark
 			else
 				cooling += landmark
-		if(length(postings))
-			picked = pick(postings)
-		else if(length(cooling))
+		if(length(cooling))
 			picked = pick(cooling)
+		else if(length(postings))
+			picked = pick(postings)
 	if(!picked)
 		return null
 	var/datum/quest/displaced = picked.claimed_by?.resolve()
