@@ -20,14 +20,7 @@
 /datum/outfit/job/roguetown/vagabond/unraveled/pre_equip(mob/living/carbon/human/human)
 	..()
 
-	if(should_wear_femme_clothes(human))
-		armor = /obj/item/clothing/suit/roguetown/shirt/rags
-
-	pants = /obj/item/clothing/under/roguetown/loincloth
+	//inheret the other stuff
 	r_hand = /obj/item/rogueweapon/woodstaff
-
-	if(prob(33))
-		cloak = /obj/item/clothing/cloak/half/brown
-		gloves = /obj/item/clothing/gloves/roguetown/fingerless
 
 	human.hallucination = INFINITY

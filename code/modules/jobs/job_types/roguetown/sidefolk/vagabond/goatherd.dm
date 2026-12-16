@@ -26,19 +26,7 @@
 	beltl = /obj/item/halter
 	beltr = /obj/item/rogueweapon/huntingknife/scissors
 	l_hand = /obj/item/branding_iron
-	if(should_wear_femme_clothes(H))
-		armor = /obj/item/clothing/suit/roguetown/shirt/rags
-	else if(should_wear_masc_clothes(H))
-		pants = /obj/item/clothing/under/roguetown/tights/vagrant
-		if(prob(50))
-			pants = /obj/item/clothing/under/roguetown/tights/vagrant/l
-		shirt = /obj/item/clothing/suit/roguetown/shirt/undershirt/vagrant
-		if(prob(50))
-			shirt = /obj/item/clothing/suit/roguetown/shirt/undershirt/vagrant/l
-
-	if(prob(33))
-		cloak = /obj/item/clothing/cloak/half/brown
-		gloves = /obj/item/clothing/gloves/roguetown/fingerless
+	//inheret the other stuff
 
 	if(prob(10))
 		r_hand = /obj/item/rogue/instrument/flute
