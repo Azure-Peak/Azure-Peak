@@ -87,6 +87,11 @@
 			count++
 	return count
 
+/mob/living/carbon/human/species/human/northern/doppelganger/proc/contract_hunters()
+	var/datum/component/contract_soft_leash/leash = GetComponent(/datum/component/contract_soft_leash)
+	var/datum/quest/kill/notorious_bounty/quest = leash?.quest_ref?.resolve()
+	return istype(quest) ? quest.get_hunting_party() : null
+
 /mob/living/carbon/human/species/human/northern/doppelganger/ambush
 	threat_point = THREAT_DANGEROUS_PLUS // Ochre had it at 20, let's go for 35 since it copies you with a stat penalty
 	ambush_faction = "bandits"
@@ -143,14 +148,17 @@
 
 // A party tends to enter staggered, so copying the closest player meant it would copy only one person, and sometimes it is the least deadly. So, we wait a moment to spread it out.
 /mob/living/carbon/human/species/human/northern/doppelganger/proc/find_clone_target()
+	if(!isturf(loc))
+		return
+	var/list/hunters = contract_hunters()
 	var/list/freshest = list()
 	var/fewest_copies = INFINITY
-	for(var/mob/living/carbon/human/candidate in GLOB.player_list)
-		if(candidate.stat == DEAD || candidate.z != z)
+	for(var/mob/living/carbon/human/candidate in (hunters || GLOB.player_list))
+		if(candidate.stat == DEAD)
 			continue
 		if(istype(candidate, /mob/living/carbon/human/species/human/northern/doppelganger))
 			continue
-		if(get_dist(src, candidate) > DOPPEL_CLONE_RANGE)
+		if(!hunters && (candidate.z != z || get_dist(src, candidate) > DOPPEL_CLONE_RANGE))
 			continue
 		var/copies = times_worn(candidate.real_name)
 		if(copies < fewest_copies)
@@ -240,6 +248,9 @@
 		return FALSE
 	if(istype(victim, /mob/living/carbon/human/species/human/northern/doppelganger))
 		return FALSE
+	var/list/hunters = doppel.contract_hunters()
+	if(hunters)
+		return victim in hunters
 	return victim.z == doppel.z && get_dist(doppel, victim) <= DOPPEL_TAKE_FORM_RANGE
 
 /datum/action/cooldown/doppel_take_form/Activate(atom/target)
@@ -247,7 +258,7 @@
 	if(!istype(doppel) || doppel.cloned_target || choosing)
 		return FALSE
 	var/list/choices = list()
-	for(var/mob/living/carbon/human/candidate in range(DOPPEL_TAKE_FORM_RANGE, doppel))
+	for(var/mob/living/carbon/human/candidate in (doppel.contract_hunters() || range(DOPPEL_TAKE_FORM_RANGE, doppel)))
 		if(!can_copy(doppel, candidate))
 			continue
 		var/label = candidate.real_name
