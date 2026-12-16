@@ -62,19 +62,19 @@ export const DucalLineage = () => {
     (!consortEligible || data.affections.length > 0);
 
   return (
-    <Window width={560} height={500} theme="parchment" canClose={false}>
+    <Window width={580} height={500} theme="parchment" canClose={false}>
       <Window.Content scrollable>
         <div style={pageStyle}>
           <div style={titleStyle}>Your Story & Lineage</div>
           <hr style={rulerStyle} />
           <div style={subtitleStyle}>
             You are encouraged to write your own story as to how your character
-            ascended to the throne. Perhaps your family has ruled for
+            ascended to the throne. Perhaps your house has ruled for
             generations, passing the crown from one heir to the next, or perhaps
-            they only recently seized power through conquest or treachery.
-            Whatever the circumstances of your ascension, you and your family
-            have made Azuria your home and the seat of your legacy, however
-            distant or tenuous your familial ties may be.
+            they only recently seized power. Whatever the circumstances of your
+            ascension, you and your family have made Azuria your home and the
+            seat of your legacy, however distant or tenuous your familial ties
+            may be.
           </div>
           <div style={sectionHeaderStyle}>My relationship status is...</div>
           <div style={subTabBarStyle}>
