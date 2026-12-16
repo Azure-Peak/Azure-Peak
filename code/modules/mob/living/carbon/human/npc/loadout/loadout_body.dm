@@ -11,6 +11,8 @@
 	var/random_voice = TRUE
 	var/male_name_file
 	var/female_name_file
+	var/male_epithet_file
+	var/female_epithet_file
 	var/aggro_system = TRUE
 	var/voice
 	var/list/voicepacks
@@ -89,6 +91,9 @@
 	if(!name_file)
 		return
 	H.real_name = pick(world.file2list(name_file))
+	var/epithet_file = (H.gender == FEMALE) ? female_epithet_file : male_epithet_file
+	if(epithet_file)
+		H.real_name = "[H.real_name] [pick(world.file2list(epithet_file))]"
 
 /datum/npc_body/proc/finish(mob/living/carbon/human/H)
 	if(!H)
