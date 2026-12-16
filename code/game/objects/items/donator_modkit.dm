@@ -1848,6 +1848,13 @@
 	target_items = list(/obj/item/rogueweapon/stoneaxe/woodcut/steel/woodcutter)
 	result_item = /obj/item/rogueweapon/stoneaxe/woodcut/steel/woodcutter/chipped
 
+// Flybrokenwings, Revennui
+/obj/item/enchantingkit/slagsword
+	name = "'slag sword' morphing elixir"
+	desc = "A small container of special morphing dust, perfect to make a specific item. It can be used to alter the appearance of a Longsword."
+	target_items = list(/obj/item/rogueweapon/sword/long = /obj/item/rogueweapon/sword/long/slagsword)
+	exact_type = TRUE
+
 // No_Originality
 /obj/item/enchantingkit/donator_norgi_deccrossbow
 	name = "'Decorated Crossbow' morphing elixir"
