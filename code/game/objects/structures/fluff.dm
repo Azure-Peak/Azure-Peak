@@ -1586,19 +1586,9 @@
 				return TRUE
 	..()
 
-/obj/structure/fluff/statue/evil
-	name = "idol"
-	desc = "A statue built to the robber-god, Matthios, who stole the gift of fire from the underworld. It is said that he grants the wishes of those pagan bandits (free folk) who feed him money and valuable metals."
-	icon_state = "evilidol"
-	icon = 'icons/roguetown/misc/structure.dmi'
-// What items the idol will accept
-	var/treasuretypes = list(
-		/obj/item/roguecoin,
+GLOBAL_LIST_INIT(offering_treasure_types, list(
 		/obj/item/roguegem,
 		/obj/item/clothing/ring,
-		/obj/item/ingot/gold,
-		/obj/item/ingot/silver,
-		/obj/item/ingot/blacksteel,
 		/obj/item/clothing/neck/roguetown/psicross,
 		/obj/item/reagent_containers/glass/cup,
 		/obj/item/candle/gold,
@@ -1638,7 +1628,27 @@
 		/obj/item/reagent_containers/glass/bucket/pot/carved,
 		/obj/item/clothing/mask/rogue/facemask/carved,
 		/obj/item/cooking/platter/carved,
-		/obj/item/reagent_containers/lux
+		/obj/item/reagent_containers/lux,
+		/obj/item/forgeable,
+		/obj/item/clothing/neck/roguetown/skullamulet,
+		/obj/item/clothing/neck/roguetown/ornateamulet
+))
+
+/obj/structure/fluff/statue/evil
+	name = "idol"
+	desc = "A statue built to the robber-god, Matthios, who stole the gift of fire from the underworld. It is said that he grants the wishes of those pagan bandits (free folk) who feed him money and valuable metals."
+	icon_state = "evilidol"
+	icon = 'icons/roguetown/misc/structure.dmi'
+// What items the idol will accept
+	var/treasuretypes
+
+/obj/structure/fluff/statue/evil/Initialize(mapload)
+	. = ..()
+	treasuretypes = GLOB.offering_treasure_types + list(
+		/obj/item/roguecoin,
+		/obj/item/ingot/gold,
+		/obj/item/ingot/silver,
+		/obj/item/ingot/blacksteel,
 	)
 
 /obj/structure/fluff/statue/evil/attackby(obj/item/W, mob/user, params)

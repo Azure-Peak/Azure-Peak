@@ -1259,6 +1259,11 @@
 	path = /obj/item/enchantingkit/donator_sanshoom_prowlermask
 	ckeywhitelist = list("sanshoom")
 
+/datum/loadout_item/donator/kilozombie_woodaxe
+	name = "Donator Kit - Chipped Woodcutter's Axe"
+	path = /obj/item/enchantingkit/donator_kilozombie_woodaxe
+	ckeywhitelist = list("kilozombie")
+
 /datum/loadout_item/donator/trueterrydactyl_shibari
 	name = "Donator Item - Smallclothes, Shibari"
 	path = /obj/item/undies/bikini/shibari

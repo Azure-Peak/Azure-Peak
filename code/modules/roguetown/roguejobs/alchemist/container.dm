@@ -277,17 +277,17 @@
 	list_reagents = list(/datum/reagent/consumable/ethanol/gronnmead = 50)
 	desc = "A bottle with a Shieldmaiden Brewery cork-seal. A deep red honey-wine, refined with the red berries native to Gronns highlands."
 
-/obj/item/reagent_containers/glass/bottle/rogue/beer/avarmead
+/obj/item/reagent_containers/glass/bottle/rogue/beer/aavnrmead
 	name = "bottle of Zögiin Bal Mead"
 	icon_state = "plum_wine"
-	list_reagents = list(/datum/reagent/consumable/ethanol/avarmead = 50)
-	desc = "A bottle with a simple cork-seal. A golden honey-wine brewed in the Avar Steppes. Manages to keep a proper taste while staying strong."
+	list_reagents = list(/datum/reagent/consumable/ethanol/aavnrmead = 50)
+	desc = "A bottle with a simple cork-seal. A golden honey-wine brewed in the Aavnr Steppes. Manages to keep a proper taste while staying strong."
 
-/obj/item/reagent_containers/glass/bottle/rogue/beer/avarrice
+/obj/item/reagent_containers/glass/bottle/rogue/beer/aavnrrice
 	name = "bottle of Makkolir"
 	icon_state = "white_wine"
-	list_reagents = list(/datum/reagent/consumable/ethanol/avarrice = 50)
-	desc = "A bottle with a simple cork-seal. A murky, white wine made from rice grown in the steppes of Avar."
+	list_reagents = list(/datum/reagent/consumable/ethanol/aavnrrice = 50)
+	desc = "A bottle with a simple cork-seal. A murky, white wine made from rice grown in the steppes of Aavnr."
 
 /obj/item/reagent_containers/glass/bottle/rogue/beer/saigamilk
 	name = "bottle of brewed Saiga Milk"

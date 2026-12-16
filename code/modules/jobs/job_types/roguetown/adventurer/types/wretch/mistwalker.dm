@@ -77,7 +77,7 @@
 		shoes = /obj/item/clothing/shoes/roguetown/boots/leather/reinforced //dwarves like to blow up my patience
 	if(H.mind)
 		H.set_blindness(0)
-		H.mind.AddSpell(new /obj/effect/proc_holder/spell/self/bloodlet)
+		H.mind.AddSpell(new /datum/action/cooldown/spell/bloodlet)
 		wanted_bounty = new /datum/wanted_bounty/wretch(H)
 
 /datum/class_choice/mistwalker_armor
@@ -151,36 +151,68 @@
 		),
 	)
 
-/obj/effect/proc_holder/spell/self/bloodlet
+#define RED_TIDES_NPC_REACH 3
+#define RED_TIDES_NPC_SCORE 40
+
+/datum/action/cooldown/spell/bloodlet
 	source_aspect = /datum/magic_aspect/pseudo/mistwalker
 	name = "Red Tides"
 	desc = "Take a brief moment to open yourself up to the flow of battle, both in body and mynd. Allow the raging tides of blood to wash through you and embrace the current driven by its dissipation. Teetering on the edge of sanity and heresy, Gaiyuke will find no joy in your suffering, only the resolve to see it through."
-	antimagic_allowed = TRUE
-	clothes_req = FALSE
-	chargetime = 3 SECONDS
-	recharge_time = 5 MINUTES
-	invocations = list("surrenders their lyfeblood to the tide of battle!")
-	invocation_type = "emote"
+	button_icon_state = "spell0"
+	sound = null
+	has_visual_effects = FALSE
+	associated_skill = null
 
-/obj/effect/proc_holder/spell/self/bloodlet/cast(mob/living/carbon/human/user)
+	click_to_activate = FALSE
+	self_cast_possible = TRUE
+
+	primary_resource_type = SPELL_COST_NONE
+	primary_resource_cost = 0
+
+	charge_required = FALSE
+	cooldown_time = 5 MINUTES
+
+	invocation_type = INVOCATION_EMOTE
+	invocations = list("%CASTER surrenders their lyfeblood to the tide of battle!")
+
+	check_flags = AB_CHECK_CONSCIOUS
+	spell_requirements = SPELL_REQUIRES_HUMAN | SPELL_CASTABLE_WITHOUT_INVOCATION
+
+	npc_max_range = RED_TIDES_NPC_REACH
+
+/datum/action/cooldown/spell/bloodlet/before_cast(atom/cast_on)
+	return ..() | SPELL_NO_FEEDBACK
+
+/datum/action/cooldown/spell/bloodlet/cast(atom/cast_on)
 	. = ..()
 	var/bloodbuff_duration = 15 SECONDS
+	var/mob/living/carbon/human/user = owner
 	if(!ishuman(user))
-		revert_cast()
 		return FALSE
 	if(user.blood_volume <= BLOOD_VOLUME_OKAY) //336
 		to_chat(user, span_warning("I can't let go of more willingly!"))
-		revert_cast()
 		return FALSE
-	if(!do_after(user, 3 SECONDS, TRUE, null, TRUE, null, FALSE, FALSE, TRUE))
+	spell_feedback(user)
+	if(!do_after(user, 3 SECONDS, allow_movement = TRUE))
 		to_chat(user, span_warning("Action interrupted!"))
-		revert_cast()
 		return FALSE
 	user.blood_volume = max(user.blood_volume - 150, BLOOD_VOLUME_BAD) //226
 	user.apply_status_effect(/datum/status_effect/buff/empowered_strike, bloodbuff_duration)
 	to_chat(user, span_notice("Calm as the mountain lake. Inevitable as the raging tides."))
 	playsound(user, 'sound/combat/hits/bladed/genthrust (1).ogg', 100, TRUE)
 	return TRUE
+
+/datum/action/cooldown/spell/bloodlet/npc_cast_target(atom/target)
+	return owner
+
+/datum/action/cooldown/spell/bloodlet/npc_use_chance(atom/target)
+	var/mob/living/carbon/human/user = owner
+	if(!istype(user) || user.blood_volume <= BLOOD_VOLUME_OKAY || user.has_status_effect(/datum/status_effect/buff/empowered_strike))
+		return 0
+	return RED_TIDES_NPC_SCORE
+
+#undef RED_TIDES_NPC_REACH
+#undef RED_TIDES_NPC_SCORE
 
 /obj/item/clothing/wrists/roguetown/bracers/black
 	color = CLOTHING_BLACK

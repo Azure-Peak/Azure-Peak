@@ -375,7 +375,7 @@ GLOBAL_LIST_INIT(cmode_tracks_by_type, build_cmode_tracks())
 	name = "Masked Lunatic"
 	desc = "FREE, FREE, FREE MY MYND."
 	shortname = "Lunatic"
-	credits = "Thomas Bangalter - Stress"
+	credits = "3TEETH - NIHIL"
 	musicpath = list('sound/music/combat_maniac.ogg')
 
 /* Unused

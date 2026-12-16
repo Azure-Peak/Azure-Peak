@@ -159,7 +159,7 @@
 	if(length(candidates) == 1)
 		return candidates[1]
 
-	var/crowd_penalty = living_mob.contract_spawned ? AGGRO_CROWD_PENALTY_WARBAND : AGGRO_CROWD_PENALTY_BASE
+	var/crowd_penalty = HAS_TRAIT(living_mob, TRAIT_CONTRACT_SPAWNED) ? AGGRO_CROWD_PENALTY_WARBAND : AGGRO_CROWD_PENALTY_BASE
 	var/list/weights = list()
 
 	for(var/mob/living/candidate as anything in candidates)
