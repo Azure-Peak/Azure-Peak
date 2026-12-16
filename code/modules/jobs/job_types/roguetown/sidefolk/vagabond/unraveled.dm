@@ -17,11 +17,11 @@
 	)
 	extra_context = "Constantly hallucinates."
 
-/datum/outfit/job/roguetown/vagabond/unraveled/pre_equip(mob/living/carbon/human/human)
+/datum/outfit/job/roguetown/vagabond/unraveled/pre_equip(mob/living/carbon/human/H)
 	..()
 
 	H.cmode_music = 'sound/music/combat_physician.ogg'
 	//inheret the other stuff
 	r_hand = /obj/item/rogueweapon/woodstaff
 
-	human.hallucination = INFINITY
+	Hn.hallucination = INFINITY
