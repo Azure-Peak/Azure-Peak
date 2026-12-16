@@ -24,4 +24,4 @@
 	//inheret the other stuff
 	r_hand = /obj/item/rogueweapon/woodstaff
 
-	Hn.hallucination = INFINITY
+	H.hallucination = INFINITY
