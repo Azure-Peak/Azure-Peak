@@ -26,6 +26,7 @@
 	//inheret the other stuff
 	head = /obj/item/clothing/head/roguetown/roguehood
 	armor = /obj/item/clothing/suit/roguetown/shirt/robe
+	H.cmode_music = 'sound/music/cmode/adventurer/combat_outlander4.ogg'
 
 	r_hand = /obj/item/rogueweapon/woodstaff
 	l_hand = /obj/item/rogueweapon/spellbook

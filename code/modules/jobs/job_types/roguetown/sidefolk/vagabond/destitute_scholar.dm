@@ -16,6 +16,7 @@
 /datum/outfit/job/roguetown/vagabond/scholar/pre_equip(mob/living/carbon/human/H)
 	..()
 
+	H.cmode_music = 'sound/music/cmode/towner/combat_towner3.ogg'
 	if(prob(10))
 		r_hand = /obj/item/rogue/instrument/flute
 

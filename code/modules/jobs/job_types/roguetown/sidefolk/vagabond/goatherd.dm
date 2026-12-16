@@ -22,11 +22,10 @@
 
 /datum/outfit/job/roguetown/vagabond/goatherd/pre_equip(mob/living/carbon/human/H)
 	..()
-	belt = /obj/item/storage/belt/rogue/leather/rope
 	beltl = /obj/item/halter
 	beltr = /obj/item/rogueweapon/huntingknife/scissors
 	l_hand = /obj/item/branding_iron
-	//inheret the other stuff
+	//inheret the other stuff, yes even the belt
 
 	if(prob(10))
 		r_hand = /obj/item/rogue/instrument/flute

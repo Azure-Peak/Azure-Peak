@@ -15,7 +15,7 @@
 		/datum/skill/misc/medicine = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/craft/crafting = SKILL_LEVEL_APPRENTICE,
 	)
-	extra_context = "Contains randomized skills and stats."
+	extra_context = "Contains randomized skills and stats. Necra recieves lesser ritualist. Starts Heretic branded always + Excommunicated branded, unless wanted."
 
 /datum/outfit/job/roguetown/vagabond/excommunicated/pre_equip(mob/living/carbon/human/H)
 	..()
