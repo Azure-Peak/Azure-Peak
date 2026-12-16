@@ -3,14 +3,14 @@
 	faction = list(FACTION_ORCS)
 	ambushable = FALSE
 	d_intent = INTENT_PARRY
-	threat_point = THREAT_ELITE_PLUS
+	threat_point = THREAT_APEX
 	var/datum/advclass/gnoll_class
 	var/list/gnoll_class_answers
 	var/class_worn = FALSE
 	var/pack_gnoll = FALSE
 
 /mob/living/carbon/human/species/gnoll/notorious/pack
-	threat_point = THREAT_ELITE
+	threat_point = THREAT_ELITE_PLUS
 	pack_gnoll = TRUE
 
 /mob/living/carbon/human/species/gnoll/notorious/Initialize(mapload)

@@ -20,11 +20,18 @@
 	return ..()
 
 /obj/effect/landmark/quest_spawner/proc/get_safe_spawn_turf()
-	var/list/possible_turfs = list()
 	var/turf/origin = get_turf(src)
 	if(!origin)
 		return null
-	for(var/turf/open/floor/T in view(7, src))
+	var/list/possible_turfs = get_safe_spawn_turfs()
+	return length(possible_turfs) ? pick(possible_turfs) : origin
+
+/obj/effect/landmark/quest_spawner/proc/get_safe_spawn_turfs()
+	var/list/possible_turfs = list()
+	var/turf/origin = get_turf(src)
+	if(!origin)
+		return possible_turfs
+	for(var/turf/open/floor/T in view(QUEST_SPAWN_RADIUS, src))
 		if(T.z != origin.z)
 			continue
 
@@ -43,7 +50,7 @@
 			continue
 
 		possible_turfs += T
-	return length(possible_turfs) ? pick(possible_turfs) : origin
+	return possible_turfs
 
 /obj/effect/landmark/quest_spawner/generic
 	name = "generic quest landmark"

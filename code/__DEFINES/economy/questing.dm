@@ -141,6 +141,7 @@
 #define QUEST_MOB_DUST_DELAY (5 MINUTES)
 #define QUEST_HEAD_DUST_DELAY (5 SECONDS)
 #define QUEST_SPAWN_REVEAL_TIME (6 SECONDS)
+#define QUEST_SPAWN_RADIUS 7
 
 #define QUEST_TP_BUDGET_KILL_EASY 35
 // Easy only rolls factions whose average mob costs at most this share of its region-scaled budget
@@ -281,12 +282,13 @@
 #define QUEST_LANDMARK_MAX_LOCK_DURATION (60 MINUTES)
 
 
-#define NOTORIOUS_BOUNTY_POLL_TIME (10 SECONDS)
+#define NOTORIOUS_BOUNTY_POLL_TIME (20 SECONDS)
 #define NOTORIOUS_BOUNTY_POLL_WIDTH 520
 #define NOTORIOUS_BOUNTY_POLL_HEIGHT 300
 #define NOTORIOUS_BOUNTY_PROX_RANGE 35
 #define NOTORIOUS_BOUNTY_ARRIVAL_REPULSE_RANGE 2
 #define NOTORIOUS_BOUNTY_ARRIVAL_REPULSE_THROW 3
+#define NOTORIOUS_BOUNTY_ARRIVAL_MIN_DIST 5
 
 #define NOTORIOUS_BOUNTY_HUNT_TIMER (12 MINUTES)
 #define NOTORIOUS_BOUNTY_MAX_PER_PARTY 2
@@ -336,6 +338,7 @@
 #define NOTORIOUS_BOUNTY_GOON_MIN_TP THREAT_LOW
 // Roster weight is multiplied by threat points when picking goons so we are biased toward the dangerous one.
 #define NOTORIOUS_BOUNTY_GOON_THREAT_BIAS 2
+#define NOTORIOUS_BOUNTY_GOON_MAX_OVERSHOOT 1.5
 
 // When there's not enough goons, lieutenant will be compensated for with NPC goons
 #define NOTORIOUS_BOUNTY_LIEUTENANT_GOON_TP 25

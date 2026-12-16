@@ -13,6 +13,16 @@
 	boss_mob_types = list(
 		/mob/living/carbon/human/species/gnoll/notorious = 100,
 	)
+	backfill_mob_types = list(
+		/mob/living/carbon/human/species/goblin/npc/ambush = 63,
+		/mob/living/carbon/human/species/goblin/npc/archer = 16,
+		/mob/living/carbon/human/species/goblin/npc/slinger = 6,
+		/mob/living/carbon/human/species/goblin/npc/bomber = 7,
+		/mob/living/carbon/human/species/hobgoblin/npc/ambush = 15,
+		/mob/living/carbon/human/species/goblin/npc/magos = 4,
+		/mob/living/carbon/human/species/goblin/npc/brickomancer = 3,
+		/mob/living/carbon/human/species/goblin/npc/knifomancer = 3,
+	)
 	crime_weights = list(
 		/datum/quest_crime/murder_stealth = 10,
 		/datum/quest_crime/cattle_lifting = 8,

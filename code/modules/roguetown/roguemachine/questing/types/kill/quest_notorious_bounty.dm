@@ -46,6 +46,7 @@
 	var/dust_boss_corpse = FALSE
 	var/lieutenant_slot_tp = NOTORIOUS_BOUNTY_LIEUTENANT_SLOT_TP
 	var/strong_goons = TRUE
+	var/list/goon_roster
 	var/takeover_bonus_mult = 1
 	var/offers_takeover = TRUE
 	var/hunt_tick_id
@@ -407,17 +408,20 @@
 			pool[path] = weight
 	return length(pool) ? pool : weak_pool
 
-/datum/quest/kill/notorious_bounty/proc/affordable_roster(budget)
+/datum/quest/kill/notorious_bounty/proc/affordable_roster(budget, list/roster)
+	if(!roster)
+		roster = faction.mob_types
 	. = list()
-	for(var/path in faction.mob_types)
+	for(var/path in roster)
 		if(max(initial_threat_point(path), 1) <= budget)
-			.[path] = faction.mob_types[path]
+			.[path] = roster[path]
 
 /datum/quest/kill/notorious_bounty/compose_candidates()
 	if(!strong_goons)
 		return ..()
-	var/list/affordable = affordable_roster(tp_budget)
-	return threat_biased_pool(length(affordable) ? affordable : faction.mob_types)
+	var/list/roster = goon_roster || faction.mob_types
+	var/list/affordable = affordable_roster(tp_budget, roster)
+	return threat_biased_pool(length(affordable) ? affordable : roster)
 
 /datum/quest/kill/notorious_bounty/proc/spawn_lieutenant_escort(obj/effect/landmark/quest_spawner/landmark, budget)
 	for(var/i in 1 to NOTORIOUS_BOUNTY_LIEUTENANT_ESCORT_CAP)
@@ -430,7 +434,7 @@
 		budget -= max(initial_threat_point(escort.type), 1)
 
 /datum/quest/kill/notorious_bounty/proc/spawn_goon(obj/effect/landmark/quest_spawner/landmark, goon_type, effect_type)
-	var/mob/living/goon = spawn_hidden_mob(landmark, goon_type, is_target = FALSE, effect_type = effect_type)
+	var/mob/living/goon = spawn_hidden_mob(landmark, goon_type, is_target = FALSE, effect_type = effect_type, spawn_turf = takeover_resolved ? pick_arrival_turf() : null)
 	if(!goon)
 		return null
 	grant_darkvision(goon)
@@ -439,6 +443,28 @@
 	if(proclaimed)
 		ADD_TRAIT(goon, TRAIT_NPC_STEEL_KIT, CONTRACT_SPAWN_TRAIT)
 	return goon
+
+/datum/quest/kill/notorious_bounty/proc/pick_arrival_turf()
+	var/obj/effect/landmark/quest_spawner/landmark = pending_landmark_ref?.resolve()
+	if(QDELETED(landmark))
+		return null
+	var/list/campers = list()
+	for(var/mob/living/M in range(QUEST_SPAWN_RADIUS + NOTORIOUS_BOUNTY_ARRIVAL_MIN_DIST, landmark))
+		if(M.client && M.stat != DEAD && !HAS_TRAIT(M, TRAIT_CONTRACT_SPAWNED))
+			campers += M
+	var/list/clear_turfs = list()
+	var/turf/farthest
+	var/farthest_gap = -1
+	for(var/turf/T as anything in landmark.get_safe_spawn_turfs())
+		var/gap = INFINITY
+		for(var/mob/living/M as anything in campers)
+			gap = min(gap, get_dist(T, M))
+		if(gap >= NOTORIOUS_BOUNTY_ARRIVAL_MIN_DIST)
+			clear_turfs += T
+		else if(gap > farthest_gap)
+			farthest_gap = gap
+			farthest = T
+	return length(clear_turfs) ? pick(clear_turfs) : farthest
 
 /datum/quest/kill/notorious_bounty/estimate_mob_count()
 	return 1
@@ -512,11 +538,16 @@
 	quest_scroll?.update_quest_text()
 
 /datum/quest/kill/notorious_bounty/proc/spawn_goons(obj/effect/landmark/quest_spawner/landmark, budget, cap, immediate = FALSE)
+	var/list/roster = faction.backfill_mob_types || faction.mob_types
+	if(!length(affordable_roster(budget * NOTORIOUS_BOUNTY_GOON_MAX_OVERSHOOT, roster)))
+		return
 	var/saved_budget = tp_budget
 	var/saved_extras = fellowship_extras
 	tp_budget = budget
 	fellowship_extras = 0
+	goon_roster = roster
 	var/list/to_spawn = compose_warband()
+	goon_roster = null
 	tp_budget = saved_budget
 	fellowship_extras = saved_extras
 	if(length(to_spawn) > cap)

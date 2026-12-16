@@ -593,8 +593,9 @@
 	if(spawned > 0 && kills_count_progress)
 		progress_required = spawned
 
-/datum/quest/kill/proc/spawn_hidden_mob(obj/effect/landmark/quest_spawner/landmark, mob_path, is_target = TRUE, tag_faction = TRUE, effect_type = /obj/effect/quest_spawn, dust_corpse = TRUE)
-	var/turf/spawn_turf = landmark.get_safe_spawn_turf()
+/datum/quest/kill/proc/spawn_hidden_mob(obj/effect/landmark/quest_spawner/landmark, mob_path, is_target = TRUE, tag_faction = TRUE, effect_type = /obj/effect/quest_spawn, dust_corpse = TRUE, turf/spawn_turf)
+	if(!spawn_turf)
+		spawn_turf = landmark.get_safe_spawn_turf()
 	if(!spawn_turf)
 		return null
 	var/obj/effect/quest_spawn/spawn_effect = effect_type ? new effect_type(spawn_turf) : null
