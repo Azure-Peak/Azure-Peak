@@ -63,13 +63,6 @@
 		/datum/skill/misc/climbing = SKILL_LEVEL_EXPERT,
 	)
 
-/datum/npc_archetype/infamous/anthraxi/assassin/mixed
-	name = "\"Anthraxi\" Assassin"
-	variants = list(
-		/datum/npc_archetype/infamous/anthraxi/assassin/sabres = 1,
-		/datum/npc_archetype/infamous/anthraxi/assassin/bow = 1,
-	)
-
 /datum/npc_archetype/infamous/anthraxi/assassin/sabres
 	name = "\"Anthraxi\" Assassin (Sabres)"
 	loadouts = list(
@@ -222,6 +215,48 @@
 		/datum/npc_loadout/kit/infamous_satchel/right,
 	)
 
+/datum/npc_archetype/infamous/grenzelhoft/gefechtsgelehrter
+	abstract_type = /datum/npc_archetype/infamous/grenzelhoft/gefechtsgelehrter
+	job = "Gefechtsgelehrter"
+	stat_modifiers = list("intelligence" = 3, "willpower" = 3, "strength" = -1, "perception" = 3, "speed" = 1)
+	player_statpack = /datum/statpack/mental/industrious
+	brawl = SKILL_LEVEL_APPRENTICE
+	athletics = SKILL_LEVEL_APPRENTICE
+	survival = SKILL_LEVEL_NOVICE
+	magic = SKILL_LEVEL_JOURNEYMAN
+	ai_controller = /datum/ai_controller/human_npc/caster
+	traits = list(TRAIT_BADTRAINER, TRAIT_STEELHEARTED, TRAIT_INTELLECTUAL)
+	skills = list(
+		/datum/skill/combat/arcyne = SKILL_LEVEL_EXPERT,
+		/datum/skill/combat/polearms = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/misc/climbing = SKILL_LEVEL_JOURNEYMAN,
+	)
+
+/datum/npc_archetype/infamous/grenzelhoft/gefechtsgelehrter/mixed
+	name = "Gefechtsgelehrter"
+	variants = list(
+		/datum/npc_archetype/infamous/grenzelhoft/gefechtsgelehrter/pyromancer = 1,
+		/datum/npc_archetype/infamous/grenzelhoft/gefechtsgelehrter/geomancer = 1,
+	)
+
+/datum/npc_archetype/infamous/grenzelhoft/gefechtsgelehrter/pyromancer
+	name = "Gefechtsgelehrter (Pyromancer)"
+	default_ward = /datum/action/cooldown/spell/conjure_arcyne_ward/dragonhide
+	loadouts = list(
+		/datum/npc_loadout/armor/light/gefechtsgelehrter,
+		/datum/npc_loadout/kit/gefechtsgelehrter/pyromancer,
+		/datum/npc_loadout/kit/infamous_satchel/right,
+	)
+
+/datum/npc_archetype/infamous/grenzelhoft/gefechtsgelehrter/geomancer
+	name = "Gefechtsgelehrter (Geomancer)"
+	default_ward = /datum/action/cooldown/spell/conjure_arcyne_ward/crystalhide
+	loadouts = list(
+		/datum/npc_loadout/armor/light/gefechtsgelehrter,
+		/datum/npc_loadout/kit/gefechtsgelehrter/geomancer,
+		/datum/npc_loadout/kit/infamous_satchel/right,
+	)
+
 /datum/npc_loadout/armor/heavy/grenzelhoft
 	head = /obj/item/clothing/head/roguetown/grenzelhofthat
 	neck = /obj/item/clothing/neck/roguetown/gorget
@@ -246,6 +281,42 @@
 	pants = /obj/item/clothing/under/roguetown/heavy_leather_pants/grenzelpants
 	shoes = /obj/item/clothing/shoes/roguetown/grenzelhoft
 	belt = /obj/item/storage/belt/rogue/leather
+
+/datum/npc_loadout/armor/light/gefechtsgelehrter
+	head = /obj/item/clothing/head/roguetown/grenzelhofthat
+	neck = /obj/item/clothing/neck/roguetown/gorget
+	cloak = /obj/item/clothing/cloak/tabard/stabard/grenzelmage
+	armor = /obj/item/clothing/suit/roguetown/armor/brigandine/light
+	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy/grenzelhoft
+	gloves = /obj/item/clothing/gloves/roguetown/angle/grenzelgloves
+	wrists = /obj/item/clothing/wrists/roguetown/bracers
+	pants = /obj/item/clothing/under/roguetown/heavy_leather_pants/grenzelpants
+	shoes = /obj/item/clothing/shoes/roguetown/grenzelhoft
+	belt = /obj/item/storage/belt/rogue/leather/battleskirt
+
+/datum/npc_loadout/kit/gefechtsgelehrter
+	abstract_type = /datum/npc_loadout/kit/gefechtsgelehrter
+	r_hand = /obj/item/rogueweapon/woodstaff/implement/greater/blacksteel
+	beltl = /obj/item/rogueweapon/huntingknife
+	bound_weapons = list(/obj/item/rogueweapon/woodstaff/implement/greater/blacksteel)
+
+/datum/npc_loadout/kit/gefechtsgelehrter/pyromancer
+	magic_aspects = list(/datum/magic_aspect/pyromancy)
+	spells = list(
+		/datum/action/cooldown/spell/fire_strike,
+		/datum/action/cooldown/spell/augment_buff/guidance,
+		/datum/action/cooldown/spell/augment_buff/blood_rush,
+		/datum/action/cooldown/spell/augment_buff/surge,
+	)
+
+/datum/npc_loadout/kit/gefechtsgelehrter/geomancer
+	magic_aspects = list(/datum/magic_aspect/geomancy)
+	spells = list(
+		/datum/action/cooldown/spell/grenzel_meteor,
+		/datum/action/cooldown/spell/augment_buff/guidance,
+		/datum/action/cooldown/spell/augment_buff/blood_rush,
+		/datum/action/cooldown/spell/augment_buff/surge,
+	)
 
 /datum/npc_loadout/weapon/doppelsoldner
 	backl = /obj/item/rogueweapon/scabbard/gwstrap

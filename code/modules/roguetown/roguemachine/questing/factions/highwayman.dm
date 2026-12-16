@@ -42,9 +42,11 @@
 	infamous_boss_types = list(
 		/mob/living/carbon/human/species/human/northern/grenzelhoft_doppelsoldner = 1,
 		/mob/living/carbon/human/species/human/northern/grenzelhoft_halberdier = 1,
+		/mob/living/carbon/human/species/human/northern/grenzelhoft_gefechtsgelehrter = 1,
 	)
 	infamous_support_types = list(
 		/mob/living/carbon/human/species/human/northern/grenzelhoft_armbrustschutze = 1,
+		/mob/living/carbon/human/species/human/northern/grenzelhoft_gefechtsgelehrter = 1,
 	)
 	variant_chances = list(
 		/datum/quest_faction_variant/rogue_coven = 10,

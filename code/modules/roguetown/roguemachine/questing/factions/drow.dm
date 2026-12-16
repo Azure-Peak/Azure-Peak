@@ -23,6 +23,9 @@
 		/mob/living/carbon/human/species/elf/dark/drowraider/anthraxi_pursuer = 1,
 		/mob/living/carbon/human/species/elf/dark/drowraider/anthraxi_assassin = 1,
 	)
+	infamous_support_types = list(
+		/mob/living/carbon/human/species/elf/dark/drowraider/anthraxi_assassin/bow = 1,
+	)
 	variant_chances = list(
 		/datum/quest_faction_variant/drow_spellblades = 10,
 		/datum/quest_faction_variant/drow_coven = 10,

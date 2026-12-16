@@ -176,6 +176,22 @@
 		return 45
 	return 0
 
+/datum/action/cooldown/spell/fire_strike
+	npc_min_range = 3
+	npc_max_range = 8
+
+/datum/action/cooldown/spell/fire_strike/npc_use_chance(atom/target)
+	var/mob/living/victim = target
+	if(!isliving(victim))
+		return 0
+	var/list/blast = get_impact_turfs(victim)
+	if(npc_allies_in(blast))
+		return 0
+	var/hostiles = npc_hostiles_in(blast)
+	if(hostiles < 2 && !npc_target_stationary(victim))
+		return 0
+	return 50 + 15 * (hostiles - 1)
+
 #undef WYRMFIRE_MODE_BALL
 #undef WYRMFIRE_MODE_ARTILLERY
 #undef WYRMFIRE_MODE_PILLAR

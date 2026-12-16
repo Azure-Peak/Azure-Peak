@@ -85,5 +85,21 @@
 		return 45 + 10 * (hostiles - 2)
 	return 0
 
+/datum/action/cooldown/spell/grenzel_meteor
+	npc_min_range = 3
+	npc_max_range = 8
+
+/datum/action/cooldown/spell/grenzel_meteor/npc_use_chance(atom/target)
+	var/mob/living/victim = target
+	if(!isliving(victim))
+		return 0
+	var/list/blast = get_impact_turfs(victim)
+	if(npc_allies_in(blast))
+		return 0
+	var/hostiles = npc_hostiles_in(blast)
+	if(hostiles < 2 && !npc_target_stationary(victim))
+		return 0
+	return 50 + 15 * (hostiles - 1)
+
 #undef MENHIR_NPC_HEAVE_REACH
 #undef GEAS_NPC_ROOT_REACH

@@ -399,6 +399,7 @@
 #define BOSS_CLASS_ASSASSIN "assassin"
 #define BOSS_CLASS_DOPPELSOLDNER "doppelsoldner"
 #define BOSS_CLASS_HALBERDIER "halberdier"
+#define BOSS_CLASS_GEFECHTSGELEHRTER "gefechtsgelehrter"
 
 #define NOTORIOUS_BOUNTY_TRIUMPH 1
 #define NOTORIOUS_BOUNTY_ENGAGE_RANGE 10
