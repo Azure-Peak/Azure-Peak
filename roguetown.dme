@@ -825,6 +825,7 @@
 #include "code\datums\components\conveyor_movement.dm"
 #include "code\datums\components\creamed.dm"
 #include "code\datums\components\cursed_item.dm"
+#include "code\datums\components\custom_fit.dm"
 #include "code\datums\components\deadchat_control.dm"
 #include "code\datums\components\deaditeslayer.dm"
 #include "code\datums\components\deaggro_despawn.dm"
