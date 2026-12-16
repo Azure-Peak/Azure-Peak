@@ -402,6 +402,10 @@
 #define BOSS_CLASS_GEFECHTSGELEHRTER "gefechtsgelehrter"
 #define BOSS_CLASS_GRUDGEBEARER "grudgebearer"
 #define BOSS_CLASS_TROLLSLAYER "trollslayer"
+#define BOSS_CLASS_VARANGIAN "varangian"
+#define BOSS_CLASS_JARNKLAEDDUR "jarnklaeddur"
+#define BOSS_CLASS_LEDURHALS "ledurhals"
+#define BOSS_CLASS_SKEMMDARVARGUR "skemmdarvargur"
 
 #define NOTORIOUS_BOUNTY_TRIUMPH 1
 #define NOTORIOUS_BOUNTY_ENGAGE_RANGE 10

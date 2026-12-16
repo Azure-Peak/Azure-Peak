@@ -463,3 +463,176 @@
 
 /datum/npc_loadout/weapon/trollslayer/greataxe
 	r_hand = /obj/item/rogueweapon/stoneaxe/battle/slayer
+
+//** GRONN **//
+
+/datum/npc_archetype/infamous/gronn
+	abstract_type = /datum/npc_archetype/infamous/gronn
+	category = FACTION_GRONNMEN
+	faction_tag = "raiders"
+	body = /datum/npc_body/northern_commoner/searaider
+	patron = list(
+		/datum/patron/inhumen/graggar = 40,
+		/datum/patron/inhumen/zizo = 20,
+		/datum/patron/inhumen/matthios = 20,
+		/datum/patron/inhumen/baotha = 20,
+		/datum/patron/divine/abyssor = 20,
+		/datum/patron/divine/dendor = 20,
+	)
+	joins_cabal = FALSE
+	brawl = SKILL_LEVEL_APPRENTICE
+	athletics = SKILL_LEVEL_EXPERT
+
+/datum/npc_archetype/infamous/gronn/varangian
+	name = "Atgervi Varangian"
+	job = "Atgervi Varangian"
+	stat_modifiers = list("willpower" = 3, "constitution" = 3, "strength" = 2, "perception" = 1, "speed" = -1)
+	armor_training = ARMOR_CLASS_MEDIUM
+	skills = list(
+		/datum/skill/combat/axes = SKILL_LEVEL_EXPERT,
+		/datum/skill/combat/shields = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/combat/wrestling = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/combat/swords = SKILL_LEVEL_APPRENTICE,
+		/datum/skill/combat/maces = SKILL_LEVEL_APPRENTICE,
+		/datum/skill/combat/polearms = SKILL_LEVEL_APPRENTICE,
+		/datum/skill/combat/knives = SKILL_LEVEL_APPRENTICE,
+		/datum/skill/misc/climbing = SKILL_LEVEL_APPRENTICE,
+	)
+	loadouts = list(
+		/datum/npc_loadout/armor/medium/varangian,
+		/datum/npc_loadout/weapon/varangian,
+		/datum/npc_loadout/kit/infamous_satchel,
+	)
+
+/datum/npc_archetype/infamous/gronn/jarnklaeddur
+	name = "Fjall Járnklæddur"
+	job = "Fjall Járnklæddur"
+	stat_modifiers = list("willpower" = 3, "strength" = 3, "constitution" = 3, "intelligence" = 2, "perception" = -1, "speed" = -3)
+	armor_training = ARMOR_CLASS_HEAVY
+	brawl = SKILL_LEVEL_JOURNEYMAN
+	skills = list(
+		/datum/skill/combat/maces = SKILL_LEVEL_EXPERT,
+		/datum/skill/combat/knives = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/combat/wrestling = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/misc/climbing = SKILL_LEVEL_JOURNEYMAN,
+	)
+	loadouts = list(
+		/datum/npc_loadout/armor/heavy/jarnklaeddur,
+		/datum/npc_loadout/weapon/jarnklaeddur,
+		/datum/npc_loadout/kit/infamous_satchel,
+	)
+
+/datum/npc_archetype/infamous/gronn/ledurhals
+	name = "Leðurháls"
+	job = "Leðurháls"
+	stat_modifiers = list("strength" = 2, "perception" = 2, "willpower" = 2, "constitution" = 2, "intelligence" = -1)
+	armor_training = ARMOR_CLASS_MEDIUM
+	skills = list(
+		/datum/skill/combat/swords = SKILL_LEVEL_EXPERT,
+		/datum/skill/combat/shields = SKILL_LEVEL_EXPERT,
+		/datum/skill/combat/knives = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/combat/wrestling = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/combat/axes = SKILL_LEVEL_APPRENTICE,
+		/datum/skill/misc/climbing = SKILL_LEVEL_JOURNEYMAN,
+	)
+	loadouts = list(
+		/datum/npc_loadout/armor/medium/ledurhals,
+		/datum/npc_loadout/weapon/ledurhals,
+		/datum/npc_loadout/kit/infamous_satchel,
+	)
+
+/datum/npc_archetype/infamous/gronn/skemmdarvargur
+	name = "Skemmdarvargur"
+	job = "Skemmdarvargur"
+	stat_modifiers = list("willpower" = 2, "speed" = 2, "perception" = 2, "constitution" = 1)
+	player_statpack = /datum/statpack/agile/deft
+	traits = list(TRAIT_BADTRAINER, TRAIT_DODGEEXPERT)
+	skills = list(
+		/datum/skill/combat/whipsflails = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/combat/shields = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/combat/wrestling = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/combat/axes = SKILL_LEVEL_APPRENTICE,
+		/datum/skill/combat/knives = SKILL_LEVEL_APPRENTICE,
+		/datum/skill/misc/climbing = SKILL_LEVEL_JOURNEYMAN,
+	)
+	loadouts = list(
+		/datum/npc_loadout/armor/light/skemmdarvargur,
+		list(
+			/datum/npc_loadout/weapon/skemmdarvargur/claws = 1,
+			/datum/npc_loadout/weapon/skemmdarvargur/hatchets = 1,
+		),
+		/datum/npc_loadout/kit/infamous_satchel,
+	)
+
+/datum/npc_loadout/armor/medium/varangian
+	head = /obj/item/clothing/head/roguetown/helmet/bascinet/atgervi
+	neck = /obj/item/clothing/neck/roguetown/chaincoif/chainmantle
+	id = NPC_GRONN_TALISMAN
+	armor = /obj/item/clothing/suit/roguetown/armor/brigandine/gronn
+	shirt = /obj/item/clothing/suit/roguetown/armor/chainmail/hauberk/atgervi
+	gloves = /obj/item/clothing/gloves/roguetown/angle/atgervi
+	wrists = /obj/item/clothing/wrists/roguetown/bracers
+	pants = /obj/item/clothing/under/roguetown/trou/leather/atgervi
+	shoes = /obj/item/clothing/shoes/roguetown/boots/leather/reinforced/atgervi
+	belt = /obj/item/storage/belt/rogue/leather
+
+/datum/npc_loadout/armor/heavy/jarnklaeddur
+	head = /obj/item/clothing/head/roguetown/helmet/heavy/bucket/gronn
+	neck = /obj/item/clothing/neck/roguetown/bevor/iron
+	id = NPC_GRONN_TALISMAN
+	cloak = /obj/item/clothing/cloak/volfmantle
+	armor = /obj/item/clothing/suit/roguetown/armor/plate/iron/gronn
+	gloves = /obj/item/clothing/gloves/roguetown/plate/iron/gronn
+	wrists = /obj/item/clothing/wrists/roguetown/bracers/iron
+	pants = /obj/item/clothing/under/roguetown/platelegs/iron/gronn
+	shoes = /obj/item/clothing/shoes/roguetown/boots/armor/iron/gronn
+	belt = /obj/item/storage/belt/rogue/leather
+
+/datum/npc_loadout/armor/medium/ledurhals
+	head = /obj/item/clothing/head/roguetown/helmet/bascinet/atgervi/gronn/ownel
+	neck = /obj/item/clothing/neck/roguetown/leather
+	id = NPC_GRONN_TALISMAN
+	armor = /obj/item/clothing/suit/roguetown/armor/brigandine/gronn
+	gloves = /obj/item/clothing/gloves/roguetown/chain/gronn
+	wrists = /obj/item/clothing/wrists/roguetown/bracers/splint
+	pants = /obj/item/clothing/under/roguetown/chainlegs/gronn
+	shoes = /obj/item/clothing/shoes/roguetown/boots/leather/reinforced/atgervi
+	belt = /obj/item/storage/belt/rogue/leather
+
+/datum/npc_loadout/armor/light/skemmdarvargur
+	head = /obj/item/clothing/head/roguetown/helmet/bascinet/atgervi/gronn
+	neck = /obj/item/clothing/neck/roguetown/coif/heavypadding
+	id = NPC_GRONN_TALISMAN
+	armor = /obj/item/clothing/suit/roguetown/armor/leather/heavy/gronn
+	gloves = /obj/item/clothing/gloves/roguetown/angle/gronnfur
+	wrists = /obj/item/clothing/wrists/roguetown/bracers/leather/heavy
+	pants = /obj/item/clothing/under/roguetown/trou/leather/gronn
+	shoes = /obj/item/clothing/shoes/roguetown/boots/leather/reinforced/atgervi
+	belt = /obj/item/storage/belt/rogue/leather
+
+/datum/npc_loadout/weapon/varangian
+	r_hand = /obj/item/rogueweapon/stoneaxe/woodcut/steel/atgervi
+	l_hand = /obj/item/rogueweapon/shield/atgervi
+	bound_weapons = list(/obj/item/rogueweapon/shield/atgervi)
+
+/datum/npc_loadout/weapon/jarnklaeddur
+	backr = /obj/item/rogueweapon/scabbard/gwstrap
+	r_hand = /obj/item/rogueweapon/mace/maul
+
+/datum/npc_loadout/weapon/ledurhals
+	r_hand = /obj/item/rogueweapon/sword/short/gronn
+	l_hand = /obj/item/rogueweapon/shield/iron
+	bound_weapons = list(/obj/item/rogueweapon/sword/short/gronn)
+
+/datum/npc_loadout/weapon/skemmdarvargur
+	abstract_type = /datum/npc_loadout/weapon/skemmdarvargur
+
+/datum/npc_loadout/weapon/skemmdarvargur/claws
+	skills = list(/datum/skill/combat/unarmed = SKILL_LEVEL_EXPERT)
+	r_hand = /obj/item/rogueweapon/handclaw
+
+/datum/npc_loadout/weapon/skemmdarvargur/hatchets
+	skills = list(/datum/skill/combat/axes = SKILL_LEVEL_EXPERT)
+	traits = list(TRAIT_DUALWIELDER)
+	r_hand = /obj/item/rogueweapon/stoneaxe/handaxe
+	l_hand = /obj/item/rogueweapon/stoneaxe/handaxe
