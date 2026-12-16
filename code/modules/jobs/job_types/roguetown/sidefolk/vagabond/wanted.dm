@@ -25,6 +25,8 @@
 /datum/outfit/job/roguetown/vagabond/wanted/pre_equip(mob/living/carbon/human/H)
 	..()
 
+	head = /obj/item/clothing/head/roguetown/roguehood
+
 	if(should_wear_femme_clothes(H))
 		armor = /obj/item/clothing/suit/roguetown/shirt/rags
 

@@ -19,15 +19,15 @@
 
 /datum/outfit/job/roguetown/vagabond/excommunicated/pre_equip(mob/living/carbon/human/H)
 	..()
-	if(should_wear_femme_clothes(H))
-		armor = /obj/item/clothing/suit/roguetown/shirt/rags
-	else if(should_wear_masc_clothes(H))
+
+		head = /obj/item/clothing/head/roguetown/roguehood
+
 		pants = /obj/item/clothing/under/roguetown/tights/vagrant
 		if(prob(50))
 			pants = /obj/item/clothing/under/roguetown/tights/vagrant/l
-		shirt = /obj/item/clothing/suit/roguetown/shirt/undershirt/vagrant
-		if(prob(50))
-			shirt = /obj/item/clothing/suit/roguetown/shirt/undershirt/vagrant/l
+		shirt = /obj/item/clothing/suit/roguetown/shirt/undershirt/priest //more distinctly 'faithful' look, their robes were taken away though.
+		H.cmode_music = 'sound/music/cmode/church/combat_acolyte.ogg' // our cleric pre_equip handles cmode music this is our fallback
+		neck = apply_cleric_pre_equip(H) //needed to cast + adjusts cmode music
 
 	if(prob(33))
 		cloak = /obj/item/clothing/cloak/half/brown
