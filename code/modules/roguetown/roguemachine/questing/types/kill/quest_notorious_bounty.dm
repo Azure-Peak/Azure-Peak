@@ -1024,6 +1024,7 @@
 		else
 			M.faction = list("quest")
 		M.mark_contract_spawned()
+		RegisterSignal(M, COMSIG_AI_BLACKBOARD_KEY_SET(BB_BASIC_MOB_CURRENT_TARGET), PROC_REF(on_force_target_set))
 		grant_darkvision(M)
 		M.add_filter(NOTORIOUS_BOUNTY_INTERFERENCE_FILTER, 2, list("type" = "outline", "color" = struck_outlaws ? NOTORIOUS_BOUNTY_INTERFERENCE_COLOR_OUTLAW : NOTORIOUS_BOUNTY_INTERFERENCE_COLOR_LEVY, "size" = 1))
 		force += WEAKREF(M)
@@ -1050,9 +1051,21 @@
 			if(M.ai_controller.blackboard[BB_TARGETTING_DATUM] != interference_targetting)
 				M.ai_controller.set_blackboard_key(BB_TARGETTING_DATUM, interference_targetting)
 			var/datum/component/ai_aggro_system/aggro = M.GetComponent(/datum/component/ai_aggro_system)
-			aggro?.add_threat_to_mob_capped(intruder, AGGRO_THREAT_CAP, AGGRO_THREAT_CAP)
+			if(!aggro)
+				continue
+			var/list/aggro_table = M.ai_controller.blackboard[BB_MOB_AGGRO_TABLE]
+			for(var/mob/threat_mob as anything in aggro_table?.Copy())
+				if(!(WEAKREF(threat_mob) in interference_targetting.marks))
+					aggro.forget_threat(threat_mob)
+			aggro.add_threat_to_mob_capped(intruder, AGGRO_THREAT_CAP, AGGRO_THREAT_CAP)
 		if(length(force) && !standing)
 			despawn_interference_force(intruder_ref)
+
+/datum/quest/kill/notorious_bounty/proc/on_force_target_set(mob/living/source)
+	SIGNAL_HANDLER
+	var/atom/target = source.ai_controller?.blackboard[BB_BASIC_MOB_CURRENT_TARGET]
+	if(target && !(WEAKREF(target) in interference_targetting?.marks))
+		source.ai_controller.clear_blackboard_key(BB_BASIC_MOB_CURRENT_TARGET)
 
 /datum/quest/kill/notorious_bounty/proc/despawn_interference_force(datum/weakref/intruder_ref)
 	for(var/datum/weakref/W as anything in interference_forces[intruder_ref])
