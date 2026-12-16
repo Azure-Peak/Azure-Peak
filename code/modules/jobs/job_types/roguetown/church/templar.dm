@@ -5,7 +5,7 @@
 	flag = TEMPLAR
 	department_flag = CHURCHMEN
 	faction = "Station"
-	tutorial = "A warrior of their patron, a Templar is a highly-skilled warrior in service to the Church, tasked with settling all manner of disputes with a firm hand or blade. They guard the physical premises and police thought both within and without, and keep a watchful eye against the dangers of heresy and nite-creechers. They are necessarily well-read on their patron's teachings."
+	tutorial = "A warrior of their patron, a Templar is a highly-skilled martial in service to the Church, tasked with settling all manner of disputes with a firm hand or blade. They guard the physical premises and police thought both within and without, and keep a watchful eye against the dangers of heresy and nite-creechers. They are necessarily well-read on their patron's teachings."
 	allowed_sexes = list(MALE, FEMALE)
 	forbidden_races = list(RACES_DESPISED)
 	allowed_patrons = ALL_DIVINE_PATRONS
@@ -41,7 +41,7 @@
 
 /datum/advclass/templar/crusader
 	name = "Templar"
-	tutorial = "A warrior of their patron, a Templar is a highly-skilled warrior in service to the Church, tasked with settling all manner of disputes with a firm hand or blade. They guard the physical premises and police thought both within and without, and keep a watchful eye against the dangers of heresy and nite-creechers. They are necessarily well-read on their patron's teachings."
+	tutorial = "A warrior of their patron, a Templar is a highly-skilled martial in service to the Church, tasked with settling all manner of disputes with a firm hand or blade. They guard the physical premises and police thought both within and without, and keep a watchful eye against the dangers of heresy and nite-creechers. They are necessarily well-read on their patron's teachings."
 	outfit = /datum/outfit/job/roguetown/templar/crusader
 	category_tags = list(CTAG_TEMPLAR)
 	subclass_languages = list(/datum/language/grenzelhoftian)
