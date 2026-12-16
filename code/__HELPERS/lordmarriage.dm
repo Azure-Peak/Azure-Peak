@@ -7,7 +7,7 @@
 #define DUCAL_AFFECTION_NONBINARY "Others"
 #define DUCAL_HEIR_RELATIONSHIP_CHILDREN "Children"
 #define DUCAL_HEIR_RELATIONSHIP_SIBLINGS "Siblings"
-#define DUCAL_HEIR_RELATIONSHIP_NIECES_NEPHEWS "Nieces / Nephews"
+#define DUCAL_HEIR_RELATIONSHIP_NIECES_NEPHEWS "Nieces & Nephews"
 
 GLOBAL_VAR(ducal_heir_relationship)
 GLOBAL_VAR(ducal_lineage_ruler)
