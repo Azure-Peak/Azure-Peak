@@ -246,7 +246,7 @@ GLOBAL_LIST_EMPTY(notorious_roll_tokens)
 	if(!faction)
 		return FALSE
 	faction_id = faction.id
-	var/list/boss_pool = faction.get_playable_boss_types()
+	var/list/boss_pool = boss_pool_of(faction)
 	if(!length(boss_pool))
 		return FALSE
 	target_mob_type = pickweight(boss_pool)
@@ -508,8 +508,11 @@ GLOBAL_LIST_EMPTY(notorious_roll_tokens)
 	addtimer(CALLBACK(src, PROC_REF(preserve_boss_corpse), boss_ref), QUEST_BOSS_RENAME_DELAY)
 	return boss
 
+/datum/quest/kill/notorious_bounty/proc/boss_pool_of(datum/quest_faction/F)
+	return F.get_playable_boss_types()
+
 /datum/quest/kill/notorious_bounty/proc/pick_extra_boss_type()
-	var/list/pool = faction.get_playable_boss_types()
+	var/list/pool = boss_pool_of(faction)
 	return length(pool) ? pickweight(pool) : target_mob_type
 
 /datum/quest/kill/notorious_bounty/proc/pick_extra_boss_name(boss_type, gender)
@@ -1402,4 +1405,4 @@ GLOBAL_LIST_EMPTY(notorious_roll_tokens)
 		.[id] = TR.notorious_faction_weights[id]
 
 /datum/quest/kill/notorious_bounty/faction_fits(datum/quest_faction/F, datum/threat_region/TR)
-	return ..() && F.can_notorious && length(F.get_playable_boss_types())
+	return ..() && F.can_notorious && length(boss_pool_of(F))

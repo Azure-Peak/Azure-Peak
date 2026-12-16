@@ -239,7 +239,14 @@ type ContractLedgerData = {
 const ALL_REGIONS = 'All';
 const ALL_DIFFICULTIES = 'All';
 const STANDING_FILTER = 'Standing';
-const DIFFICULTIES = ['Easy', 'Medium', 'Hard', 'Incursion', 'Notorious'];
+const DIFFICULTIES = [
+  'Easy',
+  'Medium',
+  'Hard',
+  'Incursion',
+  'Notorious',
+  'Infamous',
+];
 const FILTER_BUTTONS = [ALL_DIFFICULTIES, STANDING_FILTER, ...DIFFICULTIES];
 
 type LedgerMode =
@@ -281,6 +288,8 @@ const difficultyPinClass = (difficulty: string) => {
       return 'ContractLedger__Pin ContractLedger__Pin--incursion';
     case 'Notorious':
       return 'ContractLedger__Pin ContractLedger__Pin--notorious';
+    case 'Infamous':
+      return 'ContractLedger__Pin ContractLedger__Pin--infamous';
     default:
       return 'ContractLedger__Pin';
   }

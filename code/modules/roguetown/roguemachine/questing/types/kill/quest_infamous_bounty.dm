@@ -1,0 +1,11 @@
+/datum/quest/kill/notorious_bounty/infamous
+	quest_type = QUEST_INFAMOUS_BOUNTY
+	chronicle_order = QUEST_CHRONICLE_ORDER_INFAMOUS_BOUNTY
+	pool_kind = QUEST_POOL_INFAMOUS
+	pool_weight = QUEST_POOL_WEIGHT_INFAMOUS_BOUNTY
+	quest_difficulty = QUEST_DIFFICULTY_INFAMOUS
+	reward_bonus_mult = INFAMOUS_BOUNTY_REWARD_MULT
+	target_title = "Infamous Bounty Target"
+
+/datum/quest/kill/notorious_bounty/infamous/boss_pool_of(datum/quest_faction/F)
+	return F.get_playable_infamous_types()
