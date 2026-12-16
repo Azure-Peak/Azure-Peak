@@ -754,3 +754,82 @@
 	skills = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT)
 	backl = /obj/item/rogueweapon/scabbard/gwstrap
 	r_hand = /obj/item/rogueweapon/estoc
+
+//** FORLORN HOPE **//
+
+/datum/npc_archetype/infamous/forlorn_hope
+	name = "Forlorn Hope Mercenary"
+	job = "Forlorn Hope Mercenary"
+	category = FACTION_BANDITS
+	faction_tag = "bandits"
+	body = /datum/npc_body/northern_commoner/outlaw/battlemaster
+	stat_modifiers = list("willpower" = 3, "strength" = 2, "constitution" = 2)
+	brawl = SKILL_LEVEL_APPRENTICE
+	athletics = SKILL_LEVEL_JOURNEYMAN
+	traits = list(TRAIT_BADTRAINER, TRAIT_NOPAINSTUN, TRAIT_CRITICAL_RESISTANCE)
+	skills = list(
+		/datum/skill/combat/shields = SKILL_LEVEL_EXPERT,
+		/datum/skill/combat/wrestling = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/combat/swords = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/combat/maces = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/combat/polearms = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/combat/axes = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/combat/knives = SKILL_LEVEL_APPRENTICE,
+		/datum/skill/misc/climbing = SKILL_LEVEL_APPRENTICE,
+	)
+	loadouts = list(
+		/datum/npc_loadout/armor/light/forlorn_hope,
+		list(
+			/datum/npc_loadout/weapon/forlorn_hope/warhammer = 1,
+			/datum/npc_loadout/weapon/forlorn_hope/warpick = 1,
+			/datum/npc_loadout/weapon/forlorn_hope/falchion = 1,
+			/datum/npc_loadout/weapon/forlorn_hope/spear = 1,
+			/datum/npc_loadout/weapon/forlorn_hope/greataxe = 1,
+			/datum/npc_loadout/weapon/forlorn_hope/thresher = 1,
+		),
+		/datum/npc_loadout/kit/infamous_satchel/right,
+	)
+
+/datum/npc_loadout/armor/light/forlorn_hope
+	head = /obj/item/clothing/head/roguetown/helmet/heavy/volfplate/light
+	neck = /obj/item/clothing/neck/roguetown/gorget/forlorncollar
+	armor = /obj/item/clothing/suit/roguetown/armor/brigandine/light
+	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/lord/light
+	gloves = /obj/item/clothing/gloves/roguetown/fingerless_leather
+	wrists = /obj/item/clothing/wrists/roguetown/bracers/brigandine
+	pants = /obj/item/clothing/under/roguetown/brigandinelegs
+	shoes = /obj/item/clothing/shoes/roguetown/boots
+	belt = /obj/item/storage/belt/rogue/leather
+
+/datum/npc_loadout/weapon/forlorn_hope
+	abstract_type = /datum/npc_loadout/weapon/forlorn_hope
+
+/datum/npc_loadout/weapon/forlorn_hope/warhammer
+	skills = list(/datum/skill/combat/maces = SKILL_LEVEL_EXPERT)
+	r_hand = /obj/item/rogueweapon/mace/warhammer/steel
+	l_hand = /obj/item/rogueweapon/shield/heater
+
+/datum/npc_loadout/weapon/forlorn_hope/warpick
+	skills = list(/datum/skill/combat/axes = SKILL_LEVEL_EXPERT)
+	r_hand = /obj/item/rogueweapon/pick/militia/steel
+	l_hand = /obj/item/rogueweapon/shield/heater
+
+/datum/npc_loadout/weapon/forlorn_hope/falchion
+	skills = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT)
+	r_hand = /obj/item/rogueweapon/sword/falchion/militia
+	l_hand = /obj/item/rogueweapon/shield/heater
+
+/datum/npc_loadout/weapon/forlorn_hope/spear
+	skills = list(/datum/skill/combat/polearms = SKILL_LEVEL_EXPERT)
+	backl = /obj/item/rogueweapon/scabbard/gwstrap
+	r_hand = /obj/item/rogueweapon/spear/militia
+
+/datum/npc_loadout/weapon/forlorn_hope/greataxe
+	skills = list(/datum/skill/combat/axes = SKILL_LEVEL_EXPERT)
+	backl = /obj/item/rogueweapon/scabbard/gwstrap
+	r_hand = /obj/item/rogueweapon/greataxe/militia
+
+/datum/npc_loadout/weapon/forlorn_hope/thresher
+	skills = list(/datum/skill/combat/whipsflails = SKILL_LEVEL_EXPERT)
+	backl = /obj/item/rogueweapon/scabbard/gwstrap
+	r_hand = /obj/item/rogueweapon/flail/peasantwarflail

@@ -39,5 +39,8 @@
 		/mob/living/carbon/human/species/human/northern/highwayman/spellblade/boss/macebearer = 4,
 		/mob/living/carbon/human/species/human/northern/highwayman/spellblade/boss/spellfist = 4,
 	)
+	infamous_boss_types = list(
+		/mob/living/carbon/human/species/human/northern/forlorn_hope = 1,
+	)
 	boss_name_file = "strings/rt/names/human/humnorm.txt"
 	boss_female_name_file = "strings/rt/names/human/humnorf.txt"

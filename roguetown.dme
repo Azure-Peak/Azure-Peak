@@ -2762,6 +2762,7 @@
 #include "code\modules\mob\living\carbon\human\npc\mini_boss\anthraxi.dm"
 #include "code\modules\mob\living\carbon\human\npc\mini_boss\drow_scourge.dm"
 #include "code\modules\mob\living\carbon\human\npc\mini_boss\dwarf.dm"
+#include "code\modules\mob\living\carbon\human\npc\mini_boss\forlorn.dm"
 #include "code\modules\mob\living\carbon\human\npc\mini_boss\grenzelhoft.dm"
 #include "code\modules\mob\living\carbon\human\npc\mini_boss\gronn.dm"
 #include "code\modules\mob\living\carbon\human\npc\mini_boss\large_goblin.dm"
