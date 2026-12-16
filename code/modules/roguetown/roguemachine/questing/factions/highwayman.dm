@@ -19,11 +19,11 @@
 		/mob/living/carbon/human/species/human/northern/doppelganger/ambush = 3,
 	)
 	boss_mob_types = list(
-		/mob/living/carbon/human/species/human/northern/outlaw_duelist = 50,
-		/mob/living/carbon/human/species/human/northern/outlaw_pugilist = 30,
-		/mob/living/carbon/human/species/human/northern/outlaw_thespian = 10,
-		/mob/living/carbon/human/species/human/northern/outlaw_paladin = 10,
-		/mob/living/carbon/human/species/human/northern/outlaw_ranger = 30,
+		/mob/living/carbon/human/species/human/northern/outlaw_duelist = 25,
+		/mob/living/carbon/human/species/human/northern/outlaw_pugilist = 25,
+		/mob/living/carbon/human/species/human/northern/outlaw_thespian = 20,
+		/mob/living/carbon/human/species/human/northern/outlaw_paladin = 15,
+		/mob/living/carbon/human/species/human/northern/outlaw_ranger = 25,
 		/mob/living/carbon/human/species/human/northern/highwayman/caster/boss/pyromancer = 4,
 		/mob/living/carbon/human/species/human/northern/highwayman/caster/boss/fulgurmancer = 4,
 		/mob/living/carbon/human/species/human/northern/highwayman/caster/boss/geomancer = 4,
