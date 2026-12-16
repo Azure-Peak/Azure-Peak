@@ -713,7 +713,7 @@
 /datum/npc_body/northern_commoner/outlaw/routier
 	voice = /datum/npc_voice/bandit
 	voicepacks = list(list(/datum/voicepack/male/knight, /datum/voicepack/female/warrior))
-	excluded_species = list(RACES_SMALL)
+	excluded_species = list(RACES_SMALL /datum/species/goblinp)
 
 /datum/npc_loadout/kit/infamous_satchel/otavan
 	backl = null
@@ -993,3 +993,428 @@
 	r_hand = /obj/item/rogueweapon/sword/sabre/shamshir
 	backr = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/recurve
 	beltr = /obj/item/quiver/arrows
+
+//** ETRUSCANS **//
+
+/datum/npc_archetype/infamous/etrusca
+	abstract_type = /datum/npc_archetype/infamous/etrusca
+	category = FACTION_BANDITS
+	faction_tag = "bandits"
+
+/datum/npc_archetype/infamous/etrusca/condottiero
+	name = "Condottiero Ringleader"
+	job = "Condottiero Ringleader"
+	body = /datum/npc_body/northern_commoner/outlaw/duelist
+	stat_modifiers = list("strength" = 2, "constitution" = 2, "intelligence" = 2, "willpower" = 1)
+	armor_training = ARMOR_CLASS_MEDIUM
+	brawl = SKILL_LEVEL_JOURNEYMAN
+	survival = SKILL_LEVEL_JOURNEYMAN
+	athletics = SKILL_LEVEL_EXPERT
+	skills = list(
+		/datum/skill/combat/swords = SKILL_LEVEL_EXPERT,
+		/datum/skill/combat/knives = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/misc/climbing = SKILL_LEVEL_EXPERT,
+	)
+	loadouts = list(
+		/datum/npc_loadout/armor/medium/condottiero,
+		/datum/npc_loadout/weapon/condottiero,
+		/datum/npc_loadout/kit/infamous_satchel,
+	)
+
+/datum/npc_archetype/infamous/etrusca/balestriero
+	name = "Balestriero Guildsman"
+	job = "Balestriero Guildsman"
+	body = /datum/npc_body/northern_commoner/outlaw/ranger
+	stat_modifiers = list("perception" = 3, "willpower" = 2, "speed" = 2)
+	player_statpack = /datum/statpack/mental/aware
+	brawl = SKILL_LEVEL_APPRENTICE
+	survival = SKILL_LEVEL_JOURNEYMAN
+	athletics = SKILL_LEVEL_JOURNEYMAN
+	ai_controller = /datum/ai_controller/human_npc/archer
+	traits = list(TRAIT_BADTRAINER, TRAIT_DODGEEXPERT)
+	skills = list(
+		/datum/skill/combat/crossbows = SKILL_LEVEL_MASTER,
+		/datum/skill/combat/knives = SKILL_LEVEL_EXPERT,
+		/datum/skill/combat/swords = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/misc/climbing = SKILL_LEVEL_EXPERT,
+	)
+	loadouts = list(
+		/datum/npc_loadout/armor/light/balestriero,
+		/datum/npc_loadout/weapon/balestriero,
+		/datum/npc_loadout/kit/infamous_satchel,
+	)
+
+/datum/npc_loadout/armor/medium/condottiero
+	head = /obj/item/clothing/head/roguetown/helmet/bascinet/etruscan
+	neck = /obj/item/clothing/neck/roguetown/chaincoif
+	cloak = /obj/item/clothing/cloak/tabard/blkknight
+	armor = /obj/item/clothing/suit/roguetown/armor/brigandine
+	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy
+	gloves = /obj/item/clothing/gloves/roguetown/plate
+	wrists = /obj/item/clothing/wrists/roguetown/bracers
+	pants = /obj/item/clothing/under/roguetown/chainlegs
+	shoes = /obj/item/clothing/shoes/roguetown/boots/armor
+	belt = /obj/item/storage/belt/rogue/leather/battleskirt
+
+/datum/npc_loadout/armor/light/balestriero
+	head = /obj/item/clothing/head/roguetown/helmet/kettle
+	mask = /obj/item/clothing/mask/rogue/facemask/steel
+	neck = /obj/item/clothing/neck/roguetown/bevor
+	cloak = /obj/item/clothing/cloak/thief_cloak
+	armor = /obj/item/clothing/suit/roguetown/armor/brigandine/light
+	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy
+	gloves = /obj/item/clothing/gloves/roguetown/plate
+	wrists = /obj/item/clothing/wrists/roguetown/bracers
+	pants = /obj/item/clothing/under/roguetown/brigandinelegs
+	shoes = /obj/item/clothing/shoes/roguetown/boots/armor
+	belt = /obj/item/storage/belt/rogue/leather/tossbelt/blade/black/steel
+
+/datum/npc_loadout/weapon/condottiero
+	traits = list(TRAIT_DUALWIELDER)
+	r_hand = /obj/item/rogueweapon/sword/long/dec
+	l_hand = /obj/item/rogueweapon/sword/long/dec
+	beltr = /obj/item/rogueweapon/huntingknife/idagger/navaja
+
+/datum/npc_loadout/weapon/balestriero
+	r_hand = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow
+	beltr = /obj/item/quiver/bolt/standard
+	beltl = /obj/item/rogueweapon/sword/short
+
+//** FREIFECHTERS **//
+
+/datum/npc_archetype/infamous/freifechter
+	abstract_type = /datum/npc_archetype/infamous/freifechter
+	category = FACTION_BANDITS
+	faction_tag = "bandits"
+	body = /datum/npc_body/northern_commoner/outlaw/duelist
+	patron = /datum/patron/old_god
+	player_statpack = /datum/statpack/mental/precise
+	survival = SKILL_LEVEL_APPRENTICE
+	athletics = SKILL_LEVEL_EXPERT
+
+/datum/npc_archetype/infamous/freifechter/fencer
+	name = "Freifechter Fencer"
+	job = "Freifechter Fencer"
+	stat_modifiers = list("intelligence" = 3, "perception" = 3, "willpower" = 2, "constitution" = 1)
+	traits = list(TRAIT_BADTRAINER, TRAIT_INTELLECTUAL, TRAIT_FENCERDEXTERITY, TRAIT_LONGSWORDSMAN)
+	skills = list(
+		/datum/skill/combat/swords = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/combat/wrestling = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/combat/knives = SKILL_LEVEL_APPRENTICE,
+	)
+	loadouts = list(
+		/datum/npc_loadout/armor/light/freifechter,
+		list(
+			/datum/npc_loadout/weapon/freifechter/longsword = 1,
+			/datum/npc_loadout/weapon/freifechter/longsword/reformist = 1,
+		),
+		/datum/npc_loadout/kit/infamous_satchel,
+	)
+
+/datum/npc_archetype/infamous/freifechter/lancer
+	name = "Freifechter Lancer"
+	job = "Freifechter Lancer"
+	stat_modifiers = list("perception" = 3, "constitution" = 2, "willpower" = 2, "strength" = 1)
+	brawl = SKILL_LEVEL_NOVICE
+	athletics = SKILL_LEVEL_JOURNEYMAN
+	traits = list(TRAIT_BADTRAINER, TRAIT_INTELLECTUAL, TRAIT_FENCERDEXTERITY)
+	skills = list(
+		/datum/skill/combat/polearms = SKILL_LEVEL_MASTER,
+		/datum/skill/combat/unarmed = SKILL_LEVEL_JOURNEYMAN,
+	)
+	loadouts = list(
+		/datum/npc_loadout/armor/light/freifechter,
+		/datum/npc_loadout/weapon/freifechter/lancer,
+		/datum/npc_loadout/kit/infamous_satchel/right,
+	)
+
+/datum/npc_archetype/infamous/freifechter/sabrist
+	name = "Freifechter Sabrist"
+	job = "Freifechter Sabrist"
+	stat_modifiers = list("perception" = 3, "intelligence" = 2, "speed" = 2)
+	traits = list(TRAIT_BADTRAINER, TRAIT_INTELLECTUAL, TRAIT_FENCERDEXTERITY, TRAIT_SABRIST)
+	skills = list(
+		/datum/skill/combat/swords = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/combat/knives = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/combat/wrestling = SKILL_LEVEL_JOURNEYMAN,
+	)
+	loadouts = list(
+		/datum/npc_loadout/armor/light/freifechter,
+		/datum/npc_loadout/weapon/freifechter/sabre,
+		/datum/npc_loadout/kit/infamous_satchel,
+	)
+
+/datum/npc_loadout/armor/light/freifechter
+	head = /obj/item/clothing/head/roguetown/helmet/sallet/visored
+	neck = /obj/item/clothing/neck/roguetown/bevor
+	id = /obj/item/clothing/neck/roguetown/psicross/reform
+	armor = /obj/item/clothing/suit/roguetown/armor/plate/cuirass/fencer
+	shirt = /obj/item/clothing/suit/roguetown/shirt/freifechter
+	gloves = /obj/item/clothing/gloves/roguetown/plate
+	wrists = /obj/item/clothing/wrists/roguetown/bracers/jackchain
+	pants = /obj/item/clothing/under/roguetown/splintlegs
+	shoes = /obj/item/clothing/shoes/roguetown/grenzelhoft/freifechter
+	belt = /obj/item/storage/belt/rogue/leather/sash
+
+/datum/npc_loadout/weapon/freifechter
+	abstract_type = /datum/npc_loadout/weapon/freifechter
+
+/datum/npc_loadout/weapon/freifechter/longsword
+	r_hand = /obj/item/rogueweapon/sword/long/etruscan
+	beltr = /obj/item/rogueweapon/huntingknife/idagger/navaja/freifechter
+	bound_weapons = list(/obj/item/rogueweapon/huntingknife/idagger/navaja/freifechter)
+
+/datum/npc_loadout/weapon/freifechter/longsword/reformist
+	r_hand = /obj/item/rogueweapon/sword/long/etruscan/freifechter
+	bound_weapons = list(
+		/obj/item/rogueweapon/sword/long/etruscan/freifechter,
+		/obj/item/rogueweapon/huntingknife/idagger/navaja/freifechter,
+	)
+
+/datum/npc_loadout/weapon/freifechter/lancer
+	backl = /obj/item/rogueweapon/scabbard/gwstrap
+	id = /obj/item/rogueweapon/katar/punchdagger/frei
+	weapons = list(
+		list(/obj/item/rogueweapon/spear/boar/frei),
+		list(/obj/item/rogueweapon/spear/boar/frei/pike),
+		list(/obj/item/rogueweapon/spear/boar/frei/pike/reformist),
+	)
+	bound_weapons = list(
+		/obj/item/rogueweapon/spear/boar/frei,
+		/obj/item/rogueweapon/spear/boar/frei/pike,
+		/obj/item/rogueweapon/spear/boar/frei/pike/reformist,
+		/obj/item/rogueweapon/katar/punchdagger/frei,
+	)
+
+/datum/npc_loadout/weapon/freifechter/sabre
+	r_hand = /obj/item/rogueweapon/sword/sabre/freifechter
+	beltr = /obj/item/rogueweapon/huntingknife/idagger/navaja/freifechter
+	bound_weapons = list(
+		/obj/item/rogueweapon/sword/sabre/freifechter,
+		/obj/item/rogueweapon/huntingknife/idagger/navaja/freifechter,
+	)
+
+//** HANGYAKU **//
+
+/datum/npc_archetype/infamous/hangyaku
+	name = "Hangyaku-Kouken"
+	job = "Hangyaku-Kouken"
+	category = FACTION_BANDITS
+	faction_tag = "bandits"
+	body = /datum/npc_body/northern_commoner/outlaw/tank
+	stat_modifiers = list("strength" = 2, "constitution" = 2, "willpower" = 2, "perception" = 2, "intelligence" = 1, "speed" = -1)
+	armor_training = ARMOR_CLASS_HEAVY
+	brawl = SKILL_LEVEL_JOURNEYMAN
+	survival = SKILL_LEVEL_APPRENTICE
+	athletics = SKILL_LEVEL_EXPERT
+	skills = list(
+		/datum/skill/combat/swords = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/combat/polearms = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/combat/maces = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/combat/knives = SKILL_LEVEL_APPRENTICE,
+	)
+	loadouts = list(
+		/datum/npc_loadout/armor/heavy/hangyaku,
+		list(
+			/datum/npc_loadout/weapon/hangyaku/kodachi = 1,
+			/datum/npc_loadout/weapon/hangyaku/kanabo = 1,
+			/datum/npc_loadout/weapon/hangyaku/naginata = 1,
+			/datum/npc_loadout/weapon/hangyaku/nodachi = 1,
+		),
+		/datum/npc_loadout/kit/infamous_satchel,
+	)
+
+/datum/npc_loadout/armor/heavy/hangyaku
+	head = /obj/item/clothing/head/roguetown/helmet/heavy/kabuto
+	mask = /obj/item/clothing/mask/rogue/facemask/steel/kazengun/full
+	neck = /obj/item/clothing/neck/roguetown/gorget/steel/kazengun
+	cloak = /obj/item/clothing/cloak/kazengun
+	armor = /obj/item/clothing/suit/roguetown/armor/brigandine/samsibsa
+	shirt = /obj/item/clothing/suit/roguetown/armor/chainmail/hauberk
+	gloves = /obj/item/clothing/gloves/roguetown/plate/kote
+	wrists = /obj/item/clothing/wrists/roguetown/bracers
+	pants = /obj/item/clothing/under/roguetown/platelegs
+	shoes = /obj/item/clothing/shoes/roguetown/boots/armor
+	belt = /obj/item/storage/belt/rogue/leather/cloth/upgraded
+
+/datum/npc_loadout/weapon/hangyaku
+	abstract_type = /datum/npc_loadout/weapon/hangyaku
+	beltr = /obj/item/rogueweapon/huntingknife/idagger/steel/kazengun
+
+/datum/npc_loadout/weapon/hangyaku/kodachi
+	skills = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT)
+	r_hand = /obj/item/rogueweapon/sword/short/kazengun
+
+/datum/npc_loadout/weapon/hangyaku/kanabo
+	skills = list(/datum/skill/combat/maces = SKILL_LEVEL_EXPERT)
+	backr = /obj/item/rogueweapon/scabbard/gwstrap
+	r_hand = /obj/item/rogueweapon/mace/goden/steel/kanabo
+	bound_weapons = list(/obj/item/rogueweapon/mace/goden/steel/kanabo)
+
+/datum/npc_loadout/weapon/hangyaku/naginata
+	skills = list(/datum/skill/combat/polearms = SKILL_LEVEL_EXPERT)
+	backr = /obj/item/rogueweapon/scabbard/gwstrap
+	r_hand = /obj/item/rogueweapon/spear/naginata
+
+/datum/npc_loadout/weapon/hangyaku/nodachi
+	skills = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT)
+	backr = /obj/item/rogueweapon/scabbard/gwstrap/nodachi
+	r_hand = /obj/item/rogueweapon/greatsword/nodachi
+
+//** STEPPESMEN **//
+
+/datum/npc_archetype/infamous/steppesman
+	abstract_type = /datum/npc_archetype/infamous/steppesman
+	category = FACTION_BANDITS
+	faction_tag = "bandits"
+	body = /datum/npc_body/northern_commoner/outlaw/duelist
+	brawl = SKILL_LEVEL_APPRENTICE
+	survival = SKILL_LEVEL_JOURNEYMAN
+	athletics = SKILL_LEVEL_JOURNEYMAN
+
+/datum/npc_archetype/infamous/steppesman/szabrista
+	name = "Szabrista"
+	job = "Szabrista"
+	stat_modifiers = list("strength" = 2, "constitution" = 2, "willpower" = 1, "speed" = 1)
+	armor_training = ARMOR_CLASS_MEDIUM
+	skills = list(
+		/datum/skill/combat/swords = SKILL_LEVEL_EXPERT,
+		/datum/skill/combat/shields = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/combat/whipsflails = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/combat/knives = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/combat/wrestling = SKILL_LEVEL_JOURNEYMAN,
+	)
+	loadouts = list(
+		/datum/npc_loadout/armor/medium/steppesman,
+		/datum/npc_loadout/weapon/szabrista,
+		/datum/npc_loadout/kit/infamous_satchel,
+	)
+
+/datum/npc_archetype/infamous/steppesman/arkasz
+	name = "Árkász"
+	job = "Árkász"
+	stat_modifiers = list("willpower" = 3, "strength" = 2, "constitution" = 2, "perception" = 2, "speed" = -2)
+	armor_training = ARMOR_CLASS_MEDIUM
+	athletics = SKILL_LEVEL_EXPERT
+	skills = list(
+		/datum/skill/combat/axes = SKILL_LEVEL_EXPERT,
+		/datum/skill/combat/shields = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/combat/whipsflails = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/combat/wrestling = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/combat/knives = SKILL_LEVEL_APPRENTICE,
+	)
+	loadouts = list(
+		/datum/npc_loadout/armor/medium/steppesman,
+		/datum/npc_loadout/weapon/arkasz,
+		/datum/npc_loadout/kit/infamous_satchel/right,
+	)
+
+/datum/npc_archetype/infamous/steppesman/kozak
+	name = "Kozak"
+	job = "Kozak"
+	body = /datum/npc_body/northern_commoner/outlaw/battlemaster
+	stat_modifiers = list("speed" = 2, "perception" = 2, "strength" = 1, "willpower" = 1)
+	player_statpack = /datum/statpack/agile/deft
+	brawl = SKILL_LEVEL_JOURNEYMAN
+	athletics = SKILL_LEVEL_EXPERT
+	traits = list(TRAIT_BADTRAINER, TRAIT_DODGEEXPERT, TRAIT_OUTDOORSMAN)
+	skills = list(
+		/datum/skill/combat/whipsflails = SKILL_LEVEL_EXPERT,
+		/datum/skill/combat/wrestling = SKILL_LEVEL_EXPERT,
+		/datum/skill/combat/swords = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/combat/knives = SKILL_LEVEL_APPRENTICE,
+		/datum/skill/combat/shields = SKILL_LEVEL_NOVICE,
+	)
+	loadouts = list(
+		/datum/npc_loadout/armor/light/kozak,
+		/datum/npc_loadout/weapon/kozak,
+		/datum/npc_loadout/kit/infamous_satchel,
+	)
+
+/datum/npc_archetype/infamous/steppesman/druzhina
+	name = "Druzhina"
+	job = "Druzhina"
+	body = /datum/npc_body/northern_commoner/outlaw/ranger
+	stat_modifiers = list("perception" = 3, "willpower" = 2, "speed" = 2)
+	player_statpack = /datum/statpack/mental/aware
+	ai_controller = /datum/ai_controller/human_npc/archer
+	traits = list(TRAIT_BADTRAINER, TRAIT_DODGEEXPERT)
+	skills = list(
+		/datum/skill/combat/bows = SKILL_LEVEL_MASTER,
+		/datum/skill/combat/knives = SKILL_LEVEL_EXPERT,
+		/datum/skill/combat/slings = SKILL_LEVEL_EXPERT,
+		/datum/skill/combat/swords = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/combat/whipsflails = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/combat/wrestling = SKILL_LEVEL_JOURNEYMAN,
+	)
+	loadouts = list(
+		/datum/npc_loadout/armor/light/druzhina,
+		/datum/npc_loadout/weapon/druzhina,
+		/datum/npc_loadout/kit/infamous_satchel/right,
+	)
+
+/datum/npc_loadout/armor/medium/steppesman
+	head = /obj/item/clothing/head/roguetown/helmet/sallet/shishak
+	mask = /obj/item/clothing/mask/rogue/facemask/steel/steppesman
+	neck = /obj/item/clothing/neck/roguetown/chaincoif
+	armor = /obj/item/clothing/suit/roguetown/armor/plate/scale/steppe
+	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy/chargah
+	gloves = /obj/item/clothing/gloves/roguetown/plate
+	wrists = /obj/item/clothing/wrists/roguetown/bracers
+	pants = /obj/item/clothing/under/roguetown/chainlegs
+	shoes = /obj/item/clothing/shoes/roguetown/boots/armor
+	belt = /obj/item/storage/belt/rogue/leather/black
+
+/datum/npc_loadout/armor/light/kozak
+	head = /obj/item/clothing/head/roguetown/helmet/sallet/shishak
+	mask = /obj/item/clothing/mask/rogue/facemask/steel/steppesman
+	neck = /obj/item/clothing/neck/roguetown/bevor
+	cloak = /obj/item/clothing/cloak/volfmantle
+	armor = /obj/item/clothing/suit/roguetown/armor/leather/heavy/coat/steppe
+	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy/chargah
+	gloves = /obj/item/clothing/gloves/roguetown/plate
+	wrists = /obj/item/clothing/wrists/roguetown/bracers
+	pants = /obj/item/clothing/under/roguetown/brigandinelegs
+	shoes = /obj/item/clothing/shoes/roguetown/boots/armor
+	belt = /obj/item/storage/belt/rogue/leather/black
+
+/datum/npc_loadout/armor/light/druzhina
+	head = /obj/item/clothing/head/roguetown/helmet/sallet/shishak
+	mask = /obj/item/clothing/mask/rogue/facemask/steel/steppesman
+	neck = /obj/item/clothing/neck/roguetown/chaincoif
+	cloak = /obj/item/clothing/cloak/raincloak/furcloak
+	armor = /obj/item/clothing/suit/roguetown/armor/leather/heavy/coat/steppe
+	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy/chargah
+	gloves = /obj/item/clothing/gloves/roguetown/plate
+	wrists = /obj/item/clothing/wrists/roguetown/bracers
+	pants = /obj/item/clothing/under/roguetown/brigandinelegs
+	shoes = /obj/item/clothing/shoes/roguetown/boots/armor
+	belt = /obj/item/storage/belt/rogue/leather/black
+
+/datum/npc_loadout/weapon/szabrista
+	cloak = /obj/item/clothing/cloak/raincloak/furcloak
+	r_hand = /obj/item/rogueweapon/sword/sabre/steppesman
+	l_hand = /obj/item/rogueweapon/shield/iron/steppesman
+	bound_weapons = list(
+		/obj/item/rogueweapon/sword/sabre/steppesman,
+		/obj/item/rogueweapon/shield/iron/steppesman,
+	)
+
+/datum/npc_loadout/weapon/arkasz
+	r_hand = /obj/item/rogueweapon/stoneaxe/battle/steppesman
+	l_hand = /obj/item/rogueweapon/shield/iron/steppesman
+	bound_weapons = list(
+		/obj/item/rogueweapon/stoneaxe/battle/steppesman,
+		/obj/item/rogueweapon/shield/iron/steppesman,
+	)
+
+/datum/npc_loadout/weapon/kozak
+	r_hand = /obj/item/rogueweapon/whip
+	l_hand = /obj/item/rogueweapon/shield/buckler
+
+/datum/npc_loadout/weapon/druzhina
+	r_hand = /obj/item/rogueweapon/huntingknife/idagger/steel
+	backl = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/recurve/steppesman
+	beltl = /obj/item/quiver/arrows
+	beltr = /obj/item/quiver/javelin/iron
+	bound_weapons = list(/obj/item/gun/ballistic/revolver/grenadelauncher/bow/recurve/steppesman)

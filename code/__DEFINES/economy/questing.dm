@@ -415,6 +415,14 @@
 #define BOSS_CLASS_FORLORN "forlorn"
 #define BOSS_CLASS_JANISSARY "janissary"
 #define BOSS_CLASS_ZEYBEK "zeybek"
+#define BOSS_CLASS_CONDOTTIERO "condottiero"
+#define BOSS_CLASS_FREIFECHTER_FENCER "freifechter_fencer"
+#define BOSS_CLASS_FREIFECHTER_LANCER "freifechter_lancer"
+#define BOSS_CLASS_FREIFECHTER_SABRIST "freifechter_sabrist"
+#define BOSS_CLASS_KOUKEN "kouken"
+#define BOSS_CLASS_SZABRISTA "szabrista"
+#define BOSS_CLASS_ARKASZ "arkasz"
+#define BOSS_CLASS_KOZAK "kozak"
 
 #define NOTORIOUS_BOUNTY_TRIUMPH 1
 #define NOTORIOUS_BOUNTY_ENGAGE_RANGE 10

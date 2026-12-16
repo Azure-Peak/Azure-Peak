@@ -45,6 +45,5 @@
 	var/obj/item/gear = parent
 	if(QDELETED(gear))
 		return
-	if(source.stat == DEAD)
-		gear.visible_message(span_warning("[gear] crumbles away."))
+	gear.visible_message(span_warning("[gear] crumbles away."))
 	qdel(gear)

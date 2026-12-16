@@ -51,6 +51,14 @@ GLOBAL_LIST_INIT(boss_class_titles, list(
 	BOSS_CLASS_FORLORN = list("%N of the Forlorn Hope"),
 	BOSS_CLASS_JANISSARY = list("%N the Janissary"),
 	BOSS_CLASS_ZEYBEK = list("%N the Zeybek"),
+	BOSS_CLASS_CONDOTTIERO = list("%N the Condottiero"),
+	BOSS_CLASS_FREIFECHTER_FENCER = list("%N the Freifechter", "%N the Fencer"),
+	BOSS_CLASS_FREIFECHTER_LANCER = list("%N the Freifechter", "%N the Lancer"),
+	BOSS_CLASS_FREIFECHTER_SABRIST = list("%N the Freifechter", "%N the Sabrist"),
+	BOSS_CLASS_KOUKEN = list("%N the Kouken"),
+	BOSS_CLASS_SZABRISTA = list("%N the Szabrista"),
+	BOSS_CLASS_ARKASZ = list("%N the Árkász"),
+	BOSS_CLASS_KOZAK = list("%N the Kozak"),
 ))
 
 GLOBAL_LIST_INIT(boss_female_only_titles, list("Matron %N"))

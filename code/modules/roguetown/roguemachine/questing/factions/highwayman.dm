@@ -51,11 +51,21 @@
 		/mob/living/carbon/human/species/human/northern/routier/stretcher = 1,
 		/mob/living/carbon/human/species/human/northern/desert_rider_janissary = 6,
 		/mob/living/carbon/human/species/human/northern/desert_rider_zeybek = 6,
+		/mob/living/carbon/human/species/human/northern/condottiero = 6,
+		/mob/living/carbon/human/species/human/northern/freifechter_fencer = 2,
+		/mob/living/carbon/human/species/human/northern/freifechter_lancer = 2,
+		/mob/living/carbon/human/species/human/northern/freifechter_sabrist = 2,
+		/mob/living/carbon/human/species/human/northern/hangyaku_kouken = 6,
+		/mob/living/carbon/human/species/human/northern/steppesman_szabrista = 2,
+		/mob/living/carbon/human/species/human/northern/steppesman_arkasz = 2,
+		/mob/living/carbon/human/species/human/northern/steppesman_kozak = 2,
 	)
 	infamous_support_types = list(
 		/mob/living/carbon/human/species/human/northern/grenzelhoft_armbrustschutze = 1,
 		/mob/living/carbon/human/species/human/northern/grenzelhoft_gefechtsgelehrter = 1,
 		/mob/living/carbon/human/species/human/northern/desert_rider_zeybek/bow = 1,
+		/mob/living/carbon/human/species/human/northern/balestriero = 1,
+		/mob/living/carbon/human/species/human/northern/steppesman_druzhina = 1,
 	)
 	variant_chances = list(
 		/datum/quest_faction_variant/rogue_coven = 10,
