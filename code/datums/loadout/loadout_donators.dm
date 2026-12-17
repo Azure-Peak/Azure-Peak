@@ -503,7 +503,7 @@
 /datum/loadout_item/donator/fregian_mage
 	name = "Violet Silk Gown"
 	path = /obj/item/clothing/suit/roguetown/shirt/dress/silkdress/steward/donator_fregian_mage
-	ckeywhitelist = list("lucine")
+	ckeywhitelist = list("lucine", "boryatheslayer")
 
 /datum/loadout_item/donator/lucine_enduring_codex
 	name = "Donator Kit - The Enduring Codex"
