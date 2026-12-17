@@ -152,7 +152,7 @@ GLOBAL_LIST_INIT(stone_personality_descs, list(
 	. += span_info("Sharpening a bladed weapon will permanently remove a very small amount of its maximum sharpness, with each pass. This can be avoided by sharpening it at a blacksmith's grindstone.")
 	. += span_info("Left-clicking a stone with a chisel will turn it into a stone block, which can be used for masonry and construction.")
 	. += span_info("Stones can be 'slapcrafted' into new items by left-clicking them with certain tools and materials. 'Slapcrafted' items don't require a Crafting skill to make.")
-	. += span_info("'Slapcrafts' for stones include tools and pots.")
+	. += span_info("'Slapcrafted' recipes for stones include tools and pots.")
 
 /obj/item/natural/stone/Initialize(mapload)
 	. = ..()
