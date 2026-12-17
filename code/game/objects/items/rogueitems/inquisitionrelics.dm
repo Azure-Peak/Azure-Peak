@@ -343,7 +343,7 @@ Inquisitorial armory down here
 /obj/item/flashlight/flare/torch/lantern/psycenser
 	name = "Golgatha"
 	desc = "A masterfully-crafted thurible that, when opened, emits a ghastly perfume that reinvigorates the flesh-and-steel of Psydonites. It is said to contain a volatile fragment of the Comet Syon, which - if mishandled - can lead to unforeseen consequences."
-	icon = 'icons/roguetown/weapons/melee/special32.dmi'
+	icon = 'icons/roguetown/weapons/special/special32.dmi'
 	icon_state = "psycenser"
 	item_state = "psycenser"
 	light_outer_range = 8

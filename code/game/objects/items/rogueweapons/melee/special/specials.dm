@@ -10,7 +10,7 @@
 	possible_item_intents = list(/datum/intent/lordbash, /datum/intent/lord_electrocute, /datum/intent/lord_silence)
 	gripped_intents = list(/datum/intent/lordbash)
 	icon_state = "scepter"
-	icon = 'icons/roguetown/weapons/misc32.dmi'
+	icon = 'icons/roguetown/weapons/special/special32.dmi'
 	sharpness = IS_BLUNT
 	wlength = WLENGTH_NORMAL
 	w_class = WEIGHT_CLASS_NORMAL
@@ -68,7 +68,7 @@
 
 /obj/item/rogueweapon/mace/stunmace
 	name = "stunmace"
-	icon = 'icons/roguetown/weapons/melee/special32.dmi'
+	icon = 'icons/roguetown/weapons/special/special32.dmi'
 	force = 15
 	force_wielded = 15
 	icon_state = "stunmace0"
