@@ -13,7 +13,7 @@
 		<h3>How to Fish</h3>
 		<p>To fish, cast with a fishing rod that is equipped with a hook, a fishing line and preferably a piece of bait on a body of water. Once the bobber moves, you can left click to start the fishing minigame. Right click to pull the line back in.</p>
 		<p>Not using any bait greatly reduces the chance of fishing anything worthy.</p>
-		<p>Keep the green bar on the fish to progress. The progress bar turns gold when you are doing well, becoming green if you are doing average, and red when you do poorly. A golden catch gives you a bigger fish. Harder fishes give you less time. Auto reel adjusts slower and cannot land prized fish.</p>
+		<p>Keep the green bar on the fish to progress. The progress bar turns gold when you are doing well, becoming green if you are doing average, and red when you do poorly. A golden catch gives you a bigger fish. The higher your fishing skill, the bigger the fish. Harder fishes give you less time. Auto reel adjusts slower and cannot land prized fish.</p>
 
 		<h3>Bait, Tackles and Tools</h3>
 		<p>There are two types of baits.</p>
