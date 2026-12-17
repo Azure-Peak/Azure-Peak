@@ -42,10 +42,7 @@
 	if(source_price)
 		gear.sellprice = max(1, round(source_price))
 		gear.randomize_price()
-	if(findtext(gear.name, looted_prefix) == 1)
-		gear.name = "[ITEM_QUALITY_PREFIX_SHODDY] [copytext(gear.name, length(looted_prefix) + 1)]"
-	else
-		gear.name = "[ITEM_QUALITY_PREFIX_SHODDY] [gear.name]"
+	gear.name = "[ITEM_QUALITY_PREFIX_SHODDY] [gear.name]"
 	var/shoddy_line = "The steel used to make this item is shoddy. It'll smelt down into iron instead and doesn't look that durable."
 	gear.desc = gear.desc ? "[gear.desc] [shoddy_line]" : shoddy_line
 	qdel(src)
