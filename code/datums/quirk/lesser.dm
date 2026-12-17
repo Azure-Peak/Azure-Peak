@@ -88,6 +88,15 @@
 	added_traits = list(TRAIT_NIHILIST)
 	ui_fa_icon = "skull"
 
+/datum/quirk/familiar_bond
+	name = "Familiar Bond"
+	desc = "Though I may be without arcyne power, I have gained the bond of a magickal familiar. I will gain the spell of \"Summon Familiar\", which allows me to summon a singular familiar without the need for a binding array or arcyne prowess. I do not have access to planar pacts or any other part of binding through my quirk alone."
+	ui_fa_icon = "paw"
+
+/datum/quirk/familiar_bond/apply_to_human(mob/living/carbon/human/recipient)
+	. = ..()
+	recipient.mind?.AddSpell(new /datum/action/cooldown/spell/summon_familiar)
+
 /datum/quirk/feytouched
 	name = "Feytouched"
 	desc = "While I may not be as changed as some, I'm bound by pact or nature to the hag's cause."
