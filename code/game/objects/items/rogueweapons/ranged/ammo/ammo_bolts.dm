@@ -17,6 +17,7 @@
 	force = 10
 	slot_flags = ITEM_SLOT_HIP|ITEM_SLOT_MOUTH
 	tumbles_when_thrown = FALSE
+	icon = 'icons/roguetown/weapons/ranged/ammo32.dmi'
 
 /obj/projectile/bullet/reusable/bolt
 	name = "bolt"
@@ -28,6 +29,7 @@
 	ammo_type = /obj/item/ammo_casing/caseless/rogue/bolt
 	range = 15
 	hitsound = 'sound/combat/hits/hi_arrow2.ogg'
+	icon = 'icons/roguetown/weapons/ranged/ammo32.dmi'
 	embedchance = 100
 	woundclass = BCLASS_PIERCE
 	flag = "piercing"
@@ -293,6 +295,7 @@
 	equip_delay_self = 2 SECONDS //Girth. Pack a siege bolt pouch if you want to circumvent it.
 	unequip_delay_self = 2 SECONDS
 	inv_storage_delay = 1 SECONDS
+	icon = 'icons/roguetown/weapons/ranged/ammo32.dmi'
 
 /obj/item/ammo_casing/caseless/rogue/heavy_bolt/getonmobprop(tag)
 	. = ..()
@@ -311,7 +314,6 @@
 	object_damage_multiplier = 14 //Determines the multiplier that's applied to the bolt's damage value, when striking a structure. By default, it can destroy any wooden defense - a door, barricade, wall - in one shot.
 	wall_impact_break_probability = 100 //Determines the chance that a bolt will destroy itself, when striking a structure. By default, it will always destroy itself after successfully impacting a wall.
 	damages_turf_walls = TRUE //Determines whether the bolt can damage turfs or not. By default, yes.
-	icon = 'icons/roguetown/weapons/ranged/ammo32.dmi'
 	icon_state = "heavybolt_proj"
 	ammo_type = /obj/item/ammo_casing/caseless/rogue/heavy_bolt
 	range = 30
@@ -322,6 +324,7 @@
 	speed = 1.2
 	min_range = MIN_BOLT_RANGE + 2
 	max_range = MAX_BOLT_RANGE + 3
+	icon = 'icons/roguetown/weapons/ranged/ammo32.dmi'
 
 /obj/projectile/bullet/reusable/heavy_bolt/on_hit(target)
 	. = ..()
@@ -439,6 +442,7 @@
 	force = 15
 	slot_flags = ITEM_SLOT_HIP|ITEM_SLOT_MOUTH
 	tumbles_when_thrown = FALSE
+	icon = 'icons/roguetown/weapons/ranged/ammo32.dmi'
 
 /obj/projectile/bullet/reusable/stake
 	name = "shotstake"
@@ -458,6 +462,7 @@
 	dam_falloff_factor = DAM_FALLOFF_BOLT
 	embedchance = 100
 	woundclass = BCLASS_PIERCE
+	icon = 'icons/roguetown/weapons/ranged/ammo32.dmi'
 
 /obj/item/ammo_casing/caseless/rogue/stake/silver
 	name = "silver-tipped shotstake"

@@ -2464,15 +2464,6 @@
 	src.visible_message(span_warning("\The [src] crumbles to dust, the ashes spiriting away."))
 	qdel(src)
 
-/obj/item/rogueweapon/sword/long/judgement/vlord/getonmobprop(tag) //Removed this will be held the wrong way up facing south.
-	. = ..()
-	if(tag)
-		switch(tag)
-			if("gen")
-				return list("shrink" = 0.5,"sx" = -14,"sy" = -8,"nx" = 15,"ny" = -7,"wx" = -10,"wy" = -5,"ex" = 7,"ey" = -6,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0,"nturn" = -13,"sturn" = 110,"wturn" = -60,"eturn" = -30,"nflip" = 1,"sflip" = 1,"wflip" = 8,"eflip" = 1)
-			if("wielded")
-				return list("shrink" = 0.6,"sx" = 5,"sy" = -2,"nx" = -6,"ny" = -2,"wx" = -6,"wy" = -2,"ex" = 7,"ey" = -2,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0,"nturn" = -28,"sturn" = 29,"wturn" = -35,"eturn" = 32,"nflip" = 8,"sflip" = 0,"wflip" = 8,"eflip" = 0)
-
 /obj/item/rogueweapon/sword/long/judgement/vlord/pickup(mob/living/user)
 	if(!(user.mind?.has_antag_datum(/datum/antagonist/vampire))) //All vamps can pick it up. If a wretch vamp decides to larp as vander's daywalker. Man I don't care anymore, that's pure Aura.
 		to_chat(user, "<font color='red'>My hands twist unnaturally before the blade falls out of my grip.</font>")
@@ -2510,8 +2501,9 @@
 /obj/item/rogueweapon/sword/long/judgement/instakill
 	name = "\"Lightbringer\""
 	desc = "Where the hell'd you find this!? Whoever you are, you better start praying for a higher power!"
+	possible_item_intents = list(/datum/intent/sword/cut, /datum/intent/sword/thrust, /datum/intent/sword/strike)
+	gripped_intents = null
 	force = 999
-	force_wielded = 999
 	max_integrity = 999
 	max_blade_int = 9999
 	sellprice = 0
