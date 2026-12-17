@@ -1476,6 +1476,11 @@
 	path = /obj/item/enchantingkit/terry_rapier
 	ckeywhitelist = list("trueterrydactyl")
 
+/datum/loadout_item/donator/slagsword
+	name = "Donator Kit - Slag Sword"
+	path = /obj/item/enchantingkit/slagsword
+	ckeywhitelist = list("flybrokenwings", "revennui")
+
 /datum/loadout_item/donator/norgi_leaf_cloak
 	name = "Donator Item - Leafed Cloak"
 	path = /obj/item/clothing/cloak/raincloak/leaf
