@@ -1,0 +1,6 @@
+author: "WeNeedMorePhoron"
+delete-after: True
+changes:
+  - rscadd: "Platter with food cannot be carried in container."
+  - rscadd: "Make tray a non-grid container with 12 slots that can carry platter."
+  - rscadd: "Trays cannot be carried on belt anymore"
