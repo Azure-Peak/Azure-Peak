@@ -261,6 +261,10 @@
 	name = "Gift - Belted Plackart of Steel"
 	path = /obj/item/storage/belt/rogue/leather/donator_steelgirdle
 
+/datum/loadout_item/donator/universal/finesash
+	name = "Gift - Fine Sash"
+	path = /obj/item/storage/belt/rogue/leather/sash
+
 /datum/loadout_item/donator/universal/armorpiece_shoulderguard
 	name = "Gift - Armor Cosmetic, Shoulderguard"
 	path = /obj/item/clothing/cloak/tabard/stabard/donator_shoulderguard
@@ -352,6 +356,18 @@
 /datum/loadout_item/donator/universal/noblezigbox
 	name = "Gift - Ornate Zigbox"
 	path = /obj/item/storage/belt/rogue/pouch/zigarrete/noble
+
+/datum/loadout_item/donator/universal/squidqueen_longcoat
+	name = "Gift - Ragged Longcoat"
+	path = /obj/item/enchantingkit/squidqueen_longcoat
+
+/datum/loadout_item/donator/universal/squidqueen_longcoat_alt
+	name = "Gift - Frayed Longcoat"
+	path = /obj/item/enchantingkit/squidqueen_longcoat_alt
+
+/datum/loadout_item/donator/universal/squidqueen_harlottoga
+	name = "Gift - Harlotous Toga"
+	path = /obj/item/clothing/cloak/tabard/donator_squidqueen_harlottoga
 
 /datum/loadout_item/donator/universal/lockwoodamulet
 	name = "Donator Item - Onyxa Amulet"
@@ -1067,21 +1083,6 @@
 	name = "Donator Kit - Stechhelm"
 	path = /obj/item/enchantingkit/lamprey_stechhelm
 	ckeywhitelist = list("derpi559")
-
-/datum/loadout_item/donator/squidqueen_longcoat
-	name = "Donator Kit - Ragged Longcoat"
-	path = /obj/item/enchantingkit/squidqueen_longcoat
-	ckeywhitelist = list("lmwevil")
-
-/datum/loadout_item/donator/squidqueen_longcoat_alt
-	name = "Donator Kit - Frayed Longcoat"
-	path = /obj/item/enchantingkit/squidqueen_longcoat_alt
-	ckeywhitelist = list("lmwevil")
-
-/datum/loadout_item/donator/squidqueen_harlottoga
-	name = "Donator Item - Harlotous Toga"
-	path = /obj/item/clothing/cloak/tabard/donator_squidqueen_harlottoga
-	ckeywhitelist = list("lmwevil")
 
 /datum/loadout_item/donator/hellpossum_apostle_armor
 	name = "Donator Kit - Apostle's Armor"
