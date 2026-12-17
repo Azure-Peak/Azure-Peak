@@ -27,6 +27,7 @@ GLOBAL_LIST_EMPTY(notorious_roll_tokens)
 	foes_pickable = FALSE
 	proclaim_label = "Skirmish"
 	proclaim_help = NOTORIOUS_BOUNTY_SKIRMISH_HELP
+	roster_refreshable = TRUE
 	var/boss_name
 	var/boss_gender
 	var/list/boss_refs = list()
@@ -305,6 +306,7 @@ GLOBAL_LIST_EMPTY(notorious_roll_tokens)
 	. = list()
 	. += list(list("title" = "Ghost Bonus", "text" = "If a ghost possesses \a [quarry_noun], the reward rises by [round(NOTORIOUS_BOUNTY_PLAYER_BONUS_SOLO * ghost_bonus_mult)] mammon alone and [round(NOTORIOUS_BOUNTY_PLAYER_BONUS * ghost_bonus_mult)] in a fellowship, then by [round(NOTORIOUS_BOUNTY_PLAYER_BONUS_EXTRA * ghost_bonus_mult)] for each further [quarry_noun] possessed and [round(NOTORIOUS_BOUNTY_LIEUTENANT_BONUS * ghost_bonus_mult)] for each lieutenant."))
 	. += list(list("title" = "No Ghost", "text" = "For each [quarry_noun] that stays a NPC, they will be reinforced by NPC goons and the reward rises by [NOTORIOUS_BOUNTY_NPC_BONUS_SOLO] alone and [NOTORIOUS_BOUNTY_NPC_BONUS] in a fellowship."))
+	. += list(list("title" = "Fellowship", "text" = "Only those in your fellowship when you sign count as hunters. The holder can add their current fellowship from the scroll before the fight begins."))
 	. += fleeing_explanation()
 	. += interference_explanation()
 	. += list(list("title" = "Healing", "text" = NOTORIOUS_BOUNTY_OOC_NOTE_LINE))
@@ -1206,12 +1208,27 @@ GLOBAL_LIST_EMPTY(notorious_roll_tokens)
 		fellowship_ref = WEAKREF(F)
 	if(F)
 		for(var/mob/living/M as anything in F.get_members())
-			if(!QDELETED(M))
+			if(QDELETED(M))
+				continue
+			var/datum/weakref/W = WEAKREF(M)
+			if((W in fellowship_roster) || (W in fled_hunters))
 				party |= M
 	return party
 
 /datum/quest/kill/notorious_bounty/is_party_member(mob/living/M)
-	return ..() || (WEAKREF(M) in engaged_hunters)
+	var/datum/weakref/W = WEAKREF(M)
+	return (M in get_hunting_party()) || (W in fellowship_roster) || (W in engaged_hunters)
+
+/datum/quest/kill/notorious_bounty/present_fellowship_members(mob/living/bearer, obj/effect/landmark/quest_spawner/landmark)
+	var/list/nearby = ..()
+	. = list()
+	for(var/mob/living/M as anything in nearby)
+		if(M == bearer || (WEAKREF(M) in fellowship_roster))
+			. += M
+
+/datum/quest/kill/notorious_bounty/refresh_roster(mob/living/user)
+	..()
+	fellowship_ref = user.current_fellowship ? WEAKREF(user.current_fellowship) : null
 
 /datum/quest/kill/notorious_bounty/proc/announce_to_party(msg)
 	for(var/mob/living/M as anything in get_hunting_party())

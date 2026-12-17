@@ -160,6 +160,13 @@ const MarginaliaSection = (props: MarginaliaSectionProps) => {
           </i>
         </div>
       )}
+      {!!data.can_refresh_roster && (
+        <div style={marginaliaLine}>
+          <Button onClick={() => act('refresh_roster')}>
+            Count my current fellowship
+          </Button>
+        </div>
+      )}
       {!!data.is_towner && !data.complete && (
         <div style={marginaliaLine}>
           <i>
@@ -389,6 +396,7 @@ export const QuestScroll = () => {
     hasHuntTimer ||
     !!data.blockade_armed ||
     !!data.armed ||
+    !!data.can_refresh_roster ||
     hasTownerSeal;
   const hasSealBanners = !!(data.shows_commission_seal || data.levy_exempt);
 

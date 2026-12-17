@@ -14,7 +14,6 @@
 
 /datum/npc_archetype/garrison/footman
 	name = "Footman"
-	job = "Man at Arms"
 	stat_modifiers = list("strength" = 2, "intelligence" = 1, "constitution" = 3, "willpower" = 1)
 	armor_training = ARMOR_CLASS_MEDIUM
 	survival = SKILL_LEVEL_APPRENTICE
@@ -42,7 +41,6 @@
 
 /datum/npc_archetype/garrison/skirmisher
 	name = "Skirmisher"
-	job = "Man at Arms"
 	stat_modifiers = list("strength" = 1, "speed" = 2, "perception" = 2, "willpower" = 1)
 	player_statpack = /datum/statpack/mental/aware
 	armor_training = ARMOR_CLASS_MEDIUM
@@ -67,7 +65,6 @@
 
 /datum/npc_archetype/garrison/knight
 	abstract_type = /datum/npc_archetype/garrison/knight
-	job = "Knight"
 	body = /datum/npc_body/northern_commoner/soldier/garrison/knight
 	armor_training = ARMOR_CLASS_HEAVY
 	survival = SKILL_LEVEL_APPRENTICE

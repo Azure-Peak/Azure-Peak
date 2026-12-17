@@ -90,6 +90,7 @@ GLOBAL_LIST_INIT(quest_prototypes, build_quest_prototypes())
 	var/fellowship_threat_mult = 1
 	var/fellowship_reward_mult = 1
 	var/fellowship_split_payout = FALSE
+	var/roster_refreshable = FALSE
 	var/projection_key
 	var/list/cached_size_table
 	var/list/cached_proclaimed_size_table
@@ -473,6 +474,15 @@ GLOBAL_LIST_INIT(quest_prototypes, build_quest_prototypes())
 /datum/quest/proc/lock_fellowship(mob/living/user)
 	if(fellowship_roster)
 		return
+	fill_fellowship_roster(user)
+	if(!fellowship_extras || (!fellowship_threat_rate && !fellowship_reward_rate))
+		return
+	fellowship_threat_mult = group_threat_mult(fellowship_extras)
+	fellowship_reward_mult = group_reward_mult(fellowship_extras)
+	if(!is_directive)
+		reward_amount = calculate_reward(reward_origin_turf, reward_target_turf)
+
+/datum/quest/proc/fill_fellowship_roster(mob/living/user)
 	fellowship_roster = list()
 	var/datum/fellowship/F = user?.current_fellowship
 	for(var/mob/living/M as anything in available_fellowship_members(user))
@@ -480,12 +490,19 @@ GLOBAL_LIST_INIT(quest_prototypes, build_quest_prototypes())
 	roster_fellowship_ref = WEAKREF(F)
 	fellowship_split_payout = F?.payout_mode == FELLOWSHIP_PAYOUT_SPLIT
 	fellowship_extras = count_fellowship_extras(user)
-	if(!fellowship_extras || (!fellowship_threat_rate && !fellowship_reward_rate))
+
+/datum/quest/proc/can_refresh_roster(mob/living/user)
+	return roster_refreshable && !engaged && !complete && user && user == quest_receiver_reference?.resolve()
+
+/datum/quest/proc/refresh_roster(mob/living/user)
+	var/old_reward_mult = fellowship_reward_mult
+	fill_fellowship_roster(user)
+	if(!fellowship_threat_rate && !fellowship_reward_rate)
 		return
 	fellowship_threat_mult = group_threat_mult(fellowship_extras)
 	fellowship_reward_mult = group_reward_mult(fellowship_extras)
 	if(!is_directive)
-		reward_amount = calculate_reward(reward_origin_turf, reward_target_turf)
+		reward_amount = round(reward_amount * fellowship_reward_mult / old_reward_mult)
 
 /datum/quest/proc/holder_fellowship_splits()
 	var/mob/living/holder = quest_receiver_reference?.resolve()
