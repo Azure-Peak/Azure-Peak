@@ -164,6 +164,16 @@ GLOBAL_LIST_INIT(npc_crafting_skills, list(
 			H.change_stat(stat, value)
 	H.recalculate_pain_threshold()
 
+/datum/npc_archetype/proc/base_speed()
+	var/datum/npc_statpack/npc_statpack = get_npc_part(statpack)
+	if(!npc_statpack)
+		return 0
+	. = npc_statpack.speed + (stat_modifiers?["speed"] || 0)
+	var/datum/statpack/pack = player_statpack ? GLOB.statpacks[player_statpack] : null
+	var/pack_speed = pack?.stat_array[STAT_SPEED]
+	if(isnum(pack_speed))
+		. += pack_speed
+
 /datum/npc_archetype/proc/loadouts_grant_magic(list/loadout_types)
 	for(var/path in loadout_types)
 		var/datum/npc_loadout/loadout = get_npc_part(path)

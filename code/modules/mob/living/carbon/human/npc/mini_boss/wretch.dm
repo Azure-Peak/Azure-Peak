@@ -3,7 +3,6 @@
 	ai_controller = /datum/ai_controller/human_npc
 	faction = list(FACTION_DUNDEAD)
 	ambushable = FALSE
-	dodgetime = 20
 	d_intent = INTENT_DODGE
 	threat_point = THREAT_APEX
 	boss_class = BOSS_CLASS_OUTLAW
@@ -18,7 +17,6 @@
 	ai_controller = /datum/ai_controller/human_npc
 	faction = list(FACTION_DUNDEAD)
 	ambushable = FALSE
-	dodgetime = 40
 	d_intent = INTENT_PARRY
 	threat_point = THREAT_APEX
 	boss_class = BOSS_CLASS_FREE_BLADE
@@ -33,7 +31,6 @@
 	ai_controller = /datum/ai_controller/human_npc
 	faction = list(FACTION_DUNDEAD)
 	ambushable = FALSE
-	dodgetime = 40
 	d_intent = INTENT_PARRY
 	threat_point = THREAT_APEX
 	boss_class = BOSS_CLASS_DESERTER
@@ -48,7 +45,6 @@
 	ai_controller = /datum/ai_controller/human_npc
 	faction = list(FACTION_DUNDEAD)
 	ambushable = FALSE
-	dodgetime = 40
 	d_intent = INTENT_PARRY
 	threat_point = THREAT_APEX
 	boss_class = BOSS_CLASS_DISGRACED_KNIGHT
@@ -63,7 +59,6 @@
 	ai_controller = /datum/ai_controller/human_npc/melee/abilities
 	faction = list(FACTION_DUNDEAD)
 	ambushable = FALSE
-	dodgetime = 40
 	d_intent = INTENT_PARRY
 	threat_point = THREAT_APEX
 	boss_class = BOSS_CLASS_BERSERKER
@@ -78,7 +73,6 @@
 	ai_controller = /datum/ai_controller/human_npc/melee/abilities
 	faction = list(FACTION_DUNDEAD)
 	ambushable = FALSE
-	dodgetime = 40
 	d_intent = INTENT_PARRY
 	threat_point = THREAT_APEX
 	boss_class = BOSS_CLASS_MISTWALKER
@@ -93,7 +87,6 @@
 	ai_controller = /datum/ai_controller/human_npc/archer
 	faction = list(FACTION_DUNDEAD)
 	ambushable = FALSE
-	dodgetime = 25
 	d_intent = INTENT_DODGE
 	threat_point = THREAT_APEX
 	npc_archetype = /datum/npc_archetype/infamous/wretch/poacher

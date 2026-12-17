@@ -28,6 +28,8 @@ GLOBAL_LIST_INIT(gm_category_rules, list(
 	/mob/living/simple_animal/hostile/rogue/border_reiver_crossbow = FACTION_REIVER,
 	/mob/living/carbon/human/species/human/northern/searaider = FACTION_GRONNMEN,
 	/mob/living/carbon/human/species/human/northern/militia = FACTION_STATION,
+	/mob/living/carbon/human/species/human/northern/manatarms = FACTION_STATION,
+	/mob/living/carbon/human/species/human/northern/knight = FACTION_STATION,
 
 	/mob/living/carbon/human/species/human/northern/mad_touched_treasure_hunter = FACTION_MADMEN,
 	/mob/living/carbon/human/species/human/northern/deranged_knight = FACTION_MADMEN,

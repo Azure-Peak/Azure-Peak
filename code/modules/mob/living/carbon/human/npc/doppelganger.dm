@@ -15,7 +15,6 @@
 	ai_controller = /datum/ai_controller/human_npc
 	faction = list(FACTION_FAE)
 	ambushable = FALSE
-	dodgetime = 30
 	d_intent = INTENT_PARRY
 	var/cloned_target = FALSE
 	var/clone_ready = FALSE

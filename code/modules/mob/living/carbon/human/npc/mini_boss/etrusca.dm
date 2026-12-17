@@ -3,7 +3,6 @@
 	ai_controller = /datum/ai_controller/human_npc
 	faction = list(FACTION_DUNDEAD)
 	ambushable = FALSE
-	dodgetime = 40
 	d_intent = INTENT_PARRY
 	threat_point = THREAT_APEX
 	boss_class = BOSS_CLASS_CONDOTTIERO
@@ -18,7 +17,6 @@
 	ai_controller = /datum/ai_controller/human_npc/archer
 	faction = list(FACTION_DUNDEAD)
 	ambushable = FALSE
-	dodgetime = 25
 	d_intent = INTENT_DODGE
 	threat_point = THREAT_APEX
 	npc_archetype = /datum/npc_archetype/infamous/etrusca/balestriero
@@ -32,12 +30,11 @@
 	ai_controller = /datum/ai_controller/human_npc
 	faction = list(FACTION_DUNDEAD)
 	ambushable = FALSE
-	dodgetime = 20
-	d_intent = INTENT_DODGE
+	d_intent = INTENT_PARRY
 	threat_point = THREAT_APEX
 	boss_class = BOSS_CLASS_VAQUERO
 	npc_archetype = /datum/npc_archetype/infamous/etrusca/vaquero
 
 /mob/living/carbon/human/species/human/northern/vaquero/after_creation()
 	..()
-	def_intent_change(INTENT_DODGE)
+	def_intent_change(INTENT_PARRY)

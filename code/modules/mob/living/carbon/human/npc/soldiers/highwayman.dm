@@ -3,7 +3,6 @@
 	ai_controller = /datum/ai_controller/human_npc
 	faction = list(FACTION_BANDITS, FACTION_STATION)
 	ambushable = FALSE
-	dodgetime = 30
 	d_intent = INTENT_PARRY
 	blood_toll_bucket = STATS_KILLED_HIGHWAYMEN
 

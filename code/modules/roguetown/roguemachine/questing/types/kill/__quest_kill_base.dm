@@ -654,11 +654,8 @@
 		var/delay = initial(animal_path.move_base_delay)
 		return !isnull(delay) && delay < MOVEMENT_DELAY_SPD_10
 	var/mob/living/living_path = mob_path
-	var/datum/npc_archetype/archetype = initial(living_path.npc_archetype)
-	if(!ispath(archetype))
-		return FALSE
-	var/datum/npc_statpack/statpack = initial(archetype.statpack)
-	return ispath(statpack) && initial(statpack.speed) >= QUEST_FAST_MOB_MIN_SPD
+	var/datum/npc_archetype/archetype = get_npc_part(initial(living_path.npc_archetype))
+	return archetype && archetype.base_speed() >= QUEST_FAST_MOB_MIN_SPD
 
 /datum/quest/kill/proc/compose_warband(reserved_tp = 0)
 	var/list/result = list()

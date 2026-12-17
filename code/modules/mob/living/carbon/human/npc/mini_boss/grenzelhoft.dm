@@ -3,7 +3,6 @@
 	ai_controller = /datum/ai_controller/human_npc
 	faction = list(FACTION_DUNDEAD)
 	ambushable = FALSE
-	dodgetime = 40
 	d_intent = INTENT_PARRY
 	threat_point = THREAT_APEX
 	boss_class = BOSS_CLASS_DOPPELSOLDNER
@@ -18,7 +17,6 @@
 	ai_controller = /datum/ai_controller/human_npc
 	faction = list(FACTION_DUNDEAD)
 	ambushable = FALSE
-	dodgetime = 40
 	d_intent = INTENT_PARRY
 	threat_point = THREAT_APEX
 	boss_class = BOSS_CLASS_HALBERDIER
@@ -33,7 +31,6 @@
 	ai_controller = /datum/ai_controller/human_npc/archer
 	faction = list(FACTION_DUNDEAD)
 	ambushable = FALSE
-	dodgetime = 25
 	d_intent = INTENT_DODGE
 	threat_point = THREAT_APEX
 	npc_archetype = /datum/npc_archetype/infamous/grenzelhoft/armbrustschutze/mixed
@@ -47,12 +44,11 @@
 	ai_controller = /datum/ai_controller/human_npc/caster
 	faction = list(FACTION_DUNDEAD)
 	ambushable = FALSE
-	dodgetime = 25
-	d_intent = INTENT_DODGE
+	d_intent = INTENT_PARRY
 	threat_point = THREAT_APEX
 	boss_class = BOSS_CLASS_GEFECHTSGELEHRTER
 	npc_archetype = /datum/npc_archetype/infamous/grenzelhoft/gefechtsgelehrter/mixed
 
 /mob/living/carbon/human/species/human/northern/grenzelhoft_gefechtsgelehrter/after_creation()
 	..()
-	def_intent_change(INTENT_DODGE)
+	def_intent_change(INTENT_PARRY)

@@ -2,7 +2,6 @@
 	ai_controller = /datum/ai_controller/human_npc
 	faction = list(FACTION_DROW)
 	ambushable = FALSE
-	dodgetime = 30
 	d_intent = INTENT_DODGE
 	blood_toll_bucket = STATS_KILLED_DROWS
 	npc_archetype = /datum/npc_archetype/drow/raider

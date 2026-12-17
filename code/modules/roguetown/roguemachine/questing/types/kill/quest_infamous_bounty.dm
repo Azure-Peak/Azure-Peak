@@ -8,6 +8,8 @@
 	ghost_bonus_mult = INFAMOUS_BOUNTY_GHOST_BONUS_MULT
 	target_title = "Infamous Bounty Target"
 	proclamation_allowed = FALSE
+	interference_tp = INFAMOUS_BOUNTY_INTERFERENCE_TP
+	interference_draws_supports = TRUE
 
 /datum/quest/kill/notorious_bounty/infamous/boss_pool_of(datum/quest_faction/F)
 	return F.get_playable_infamous_types()

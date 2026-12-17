@@ -73,10 +73,16 @@ GLOBAL_LIST_EMPTY(notorious_roll_tokens)
 	var/list/interference_hunted_warned = list()
 	var/list/interference_forces = list()
 	var/list/interference_assailants = list()
+	var/list/interference_waves = list()
+	var/interference_tp = NOTORIOUS_BOUNTY_INTERFERENCE_TP
+	var/interference_draws_supports = FALSE
 	var/datum/targetting_datum/basic/marked/interference_targetting
 	var/list/interference_levy_types = list(
-		/mob/living/carbon/human/species/human/northern/militia = 1,
-		/mob/living/carbon/human/species/human/northern/militia/bowman = 1,
+		/mob/living/carbon/human/species/human/northern/militia = 4,
+		/mob/living/carbon/human/species/human/northern/militia/bowman = 4,
+		/mob/living/carbon/human/species/human/northern/manatarms = 8,
+		/mob/living/carbon/human/species/human/northern/manatarms/skirmisher = 1,
+		/mob/living/carbon/human/species/human/northern/knight = 6,
 	)
 	var/party_wiped = FALSE
 	var/party_fled = FALSE
@@ -800,6 +806,7 @@ GLOBAL_LIST_EMPTY(notorious_roll_tokens)
 	interference_strikes.Cut()
 	interference_struck_at.Cut()
 	interference_hunted_warned.Cut()
+	interference_waves.Cut()
 	for(var/datum/weakref/W as anything in interference_forces.Copy())
 		despawn_interference_force(W)
 	interference_assailants.Cut()
@@ -1050,19 +1057,22 @@ GLOBAL_LIST_EMPTY(notorious_roll_tokens)
 	var/datum/weakref/W = WEAKREF(M)
 	return (W in engaged_hunters) || (W in fled_hunters) || (M in get_hunting_party())
 
-/datum/quest/kill/notorious_bounty/proc/pick_interference_force(struck_outlaws)
+/datum/quest/kill/notorious_bounty/proc/pick_interference_force(struck_outlaws, wave)
 	. = list()
-	var/budget = NOTORIOUS_BOUNTY_INTERFERENCE_TP
-	if(!struck_outlaws || !faction)
-		var/list/levy_pool = pursuit_biased_pool(interference_levy_types)
-		for(var/i in 1 to round(budget / NOTORIOUS_BOUNTY_INTERFERENCE_LEVY_TP))
-			. += pickweight(levy_pool)
-		return
+	var/budget = round(interference_tp * (1 + NOTORIOUS_BOUNTY_INTERFERENCE_ESCALATION * wave))
+	var/list/roster = interference_levy_types
+	if(struck_outlaws && faction)
+		roster = faction.mob_types
+		var/list/supports = interference_draws_supports ? affordable_roster(budget, faction.get_playable_infamous_support_types()) : null
+		if(length(supports))
+			var/support = pickweight(pursuit_biased_pool(supports))
+			. += support
+			budget -= max(initial_threat_point(support), 1)
 	while(length(.) < NOTORIOUS_BOUNTY_INTERFERENCE_CAP)
-		var/list/affordable = affordable_roster(budget)
+		var/list/affordable = affordable_roster(budget, roster)
 		if(!length(affordable))
 			return
-		var/picked = pickweight(pursuit_biased_pool(affordable))
+		var/picked = pickweight(pursuit_biased_pool(threat_biased_pool(affordable)))
 		. += picked
 		budget -= max(initial_threat_point(picked), 1)
 
@@ -1094,8 +1104,12 @@ GLOBAL_LIST_EMPTY(notorious_roll_tokens)
 	interference_targetting.marks |= intruder_ref
 	var/list/force = list()
 	interference_forces[intruder_ref] = force
-	for(var/path in pick_interference_force(struck_outlaws))
+	var/wave = interference_waves[intruder_ref] || 0
+	interference_waves[intruder_ref] = wave + 1
+	for(var/path in pick_interference_force(struck_outlaws, wave))
 		var/mob/living/M = new path(pick(spots))
+		M.npc_tactics = NPC_TACTICS_ELITE
+		ADD_TRAIT(M, TRAIT_NPC_STEEL_KIT, CONTRACT_SPAWN_TRAIT)
 		if(struck_outlaws)
 			M.faction |= "quest"
 			if(faction.faction_tag)

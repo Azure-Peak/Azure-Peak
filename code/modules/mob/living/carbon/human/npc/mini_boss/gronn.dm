@@ -1,6 +1,5 @@
 /mob/living/carbon/human/species/human/northern/searaider/atgervi_varangian
 	npc_tactics = NPC_TACTICS_ELITE
-	dodgetime = 40
 	threat_point = THREAT_APEX
 	boss_class = BOSS_CLASS_VARANGIAN
 	npc_archetype = /datum/npc_archetype/infamous/gronn/varangian
@@ -11,7 +10,6 @@
 
 /mob/living/carbon/human/species/human/northern/searaider/fjall_jarnklaeddur
 	npc_tactics = NPC_TACTICS_ELITE
-	dodgetime = 40
 	threat_point = THREAT_APEX
 	boss_class = BOSS_CLASS_JARNKLAEDDUR
 	npc_archetype = /datum/npc_archetype/infamous/gronn/jarnklaeddur
@@ -22,7 +20,6 @@
 
 /mob/living/carbon/human/species/human/northern/searaider/ledurhals
 	npc_tactics = NPC_TACTICS_ELITE
-	dodgetime = 40
 	threat_point = THREAT_APEX
 	boss_class = BOSS_CLASS_LEDURHALS
 	npc_archetype = /datum/npc_archetype/infamous/gronn/ledurhals
@@ -33,7 +30,6 @@
 
 /mob/living/carbon/human/species/human/northern/searaider/skemmdarvargur
 	npc_tactics = NPC_TACTICS_ELITE
-	dodgetime = 20
 	d_intent = INTENT_DODGE
 	threat_point = THREAT_APEX
 	boss_class = BOSS_CLASS_SKEMMDARVARGUR
@@ -45,7 +41,6 @@
 
 /mob/living/carbon/human/species/human/northern/searaider/atgervi_shaman
 	npc_tactics = NPC_TACTICS_ELITE
-	dodgetime = 40
 	threat_point = THREAT_APEX
 	boss_class = BOSS_CLASS_SHAMAN
 	npc_archetype = /datum/npc_archetype/infamous/gronn/shaman
