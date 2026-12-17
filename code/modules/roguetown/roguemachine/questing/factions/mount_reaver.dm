@@ -48,6 +48,8 @@
 		/mob/living/carbon/human/species/human/northern/steppesman_kozak = 2,
 		/mob/living/carbon/human/species/human/northern/hangyaku_kouken = 6,
 		/mob/living/carbon/human/species/human/northern/ruma_gunin = 6,
+		/mob/living/carbon/human/species/human/northern/wretch_free_blade = 6,
+		/mob/living/carbon/human/species/human/northern/wretch_mistwalker = 6,
 	)
 	infamous_support_types = list(
 		/mob/living/carbon/human/species/human/northern/steppesman_druzhina = 1,

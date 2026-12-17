@@ -964,6 +964,7 @@
 	name = "Desert Rider Almah"
 	job = "Desert Rider Almah"
 	stat_modifiers = list("willpower" = 2, "speed" = 1, "intelligence" = 1, "perception" = 1, "constitution" = 1)
+	player_statpack = /datum/statpack/physical/tactician
 	armor_training = ARMOR_CLASS_MEDIUM
 	brawl = SKILL_LEVEL_APPRENTICE
 	athletics = SKILL_LEVEL_JOURNEYMAN
@@ -1809,6 +1810,7 @@
 	name = "Black Oaken Adept"
 	job = "Black Oaken Adept"
 	stat_modifiers = list("speed" = 2, "intelligence" = 1, "perception" = 1, "constitution" = 1, "willpower" = 1)
+	player_statpack = /datum/statpack/physical/tactician
 	armor_training = ARMOR_CLASS_MEDIUM
 	magic = SKILL_LEVEL_APPRENTICE
 	ai_controller = /datum/ai_controller/human_npc/caster/melee

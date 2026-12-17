@@ -47,6 +47,7 @@
 		/mob/living/carbon/human/species/human/northern/vaquero = 6,
 		/mob/living/carbon/human/species/elf/wood/blackoak_guardian = 6,
 		/mob/living/carbon/human/species/elf/wood/blackoak_adept = 6,
+		/mob/living/carbon/human/species/human/northern/wretch_outlaw = 6,
 	)
 	infamous_support_types = list(
 		/mob/living/carbon/human/species/human/northern/grenzelhoft_armbrustschutze = 1,

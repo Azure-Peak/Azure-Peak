@@ -50,6 +50,11 @@
 		/mob/living/carbon/human/species/human/northern/freifechter_fencer = 2,
 		/mob/living/carbon/human/species/human/northern/freifechter_lancer = 2,
 		/mob/living/carbon/human/species/human/northern/freifechter_sabrist = 2,
+		/mob/living/carbon/human/species/human/northern/wretch_deserter = 6,
+		/mob/living/carbon/human/species/human/northern/wretch_disgraced_knight = 6,
+	)
+	infamous_support_types = list(
+		/mob/living/carbon/human/species/human/northern/wretch_poacher = 1,
 	)
 	boss_name_file = "strings/rt/names/human/humnorm.txt"
 	boss_female_name_file = "strings/rt/names/human/humnorf.txt"

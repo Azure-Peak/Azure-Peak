@@ -68,6 +68,11 @@ GLOBAL_LIST_INIT(boss_class_titles, list(
 	BOSS_CLASS_BLACKOAK_ADEPT = list("%N of the Black Oaks", "%N the Adept"),
 	BOSS_CLASS_GUNIN = list("%N of the Ruma Clan", "%N the Gun-in"),
 	BOSS_CLASS_VAQUERO = list("%N the Vaquero"),
+	BOSS_CLASS_OUTLAW = list("%N the Outlaw"),
+	BOSS_CLASS_FREE_BLADE = list("%N the Free Blade"),
+	BOSS_CLASS_DESERTER = list("%N the Deserter"),
+	BOSS_CLASS_DISGRACED_KNIGHT = list("%N the Disgraced Knight"),
+	BOSS_CLASS_MISTWALKER = list("%N the Mistwalker"),
 ))
 
 GLOBAL_LIST_INIT(boss_female_only_titles, list("Matron %N"))

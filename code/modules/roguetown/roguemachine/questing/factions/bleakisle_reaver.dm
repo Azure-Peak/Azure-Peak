@@ -47,6 +47,7 @@
 		/mob/living/carbon/human/species/human/northern/desert_rider_sahir = 6,
 		/mob/living/carbon/human/species/human/northern/naledi_hierophant = 3,
 		/mob/living/carbon/human/species/human/northern/naledi_pontifex = 3,
+		/mob/living/carbon/human/species/human/northern/wretch_berserker = 6,
 	)
 	infamous_support_types = list(
 		/mob/living/carbon/human/species/human/northern/desert_rider_zeybek/bow = 1,

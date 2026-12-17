@@ -433,6 +433,11 @@
 #define BOSS_CLASS_BLACKOAK_ADEPT "blackoak_adept"
 #define BOSS_CLASS_GUNIN "gunin"
 #define BOSS_CLASS_VAQUERO "vaquero"
+#define BOSS_CLASS_OUTLAW "outlaw"
+#define BOSS_CLASS_FREE_BLADE "free_blade"
+#define BOSS_CLASS_DESERTER "deserter"
+#define BOSS_CLASS_DISGRACED_KNIGHT "disgraced_knight"
+#define BOSS_CLASS_MISTWALKER "mistwalker"
 
 #define NOTORIOUS_BOUNTY_TRIUMPH 1
 #define NOTORIOUS_BOUNTY_ENGAGE_RANGE 10
