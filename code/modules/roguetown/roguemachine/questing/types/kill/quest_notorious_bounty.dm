@@ -77,6 +77,7 @@ GLOBAL_LIST_EMPTY(notorious_roll_tokens)
 	var/list/interference_waves = list()
 	var/interference_tp = NOTORIOUS_BOUNTY_INTERFERENCE_TP
 	var/interference_draws_supports = FALSE
+	var/gang_steel_kit = FALSE
 	var/datum/targetting_datum/basic/marked/interference_targetting
 	var/list/interference_levy_types = list(
 		/mob/living/carbon/human/species/human/northern/militia = 4,
@@ -494,7 +495,7 @@ GLOBAL_LIST_EMPTY(notorious_roll_tokens)
 	grant_darkvision(goon)
 	goon_refs += WEAKREF(goon)
 	total_spawned_tp += initial_threat_point(goon.type)
-	if(proclaimed)
+	if(proclaimed || gang_steel_kit)
 		ADD_TRAIT(goon, TRAIT_NPC_STEEL_KIT, CONTRACT_SPAWN_TRAIT)
 	return goon
 
