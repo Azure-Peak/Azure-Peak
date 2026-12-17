@@ -1,7 +1,7 @@
 /obj/item/rogueweapon/scabbard
 	name = "scabbard"
 	desc = "A scabbard that feels out-of-place in this world. If you're seeing this, it's time to start praying for divine intervention."
-	icon = 'icons/roguetown/weapons/melee/scabbard.dmi'
+	icon = 'icons/roguetown/weapons/melee/scabbard32.dmi'
 	lefthand_file = 'icons/mob/inhands/equipment/backpack_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/equipment/backpack_righthand.dmi'
 	icon_state = "scabbard"
@@ -168,7 +168,7 @@
 /obj/item/rogueweapon/scabbard/sheath
 	name = "dagger sheath"
 	desc = "A slingable sheath made of leather, meant to host surprises in smaller sizes."
-	icon = 'icons/roguetown/weapons/melee/sheath.dmi'
+	icon = 'icons/roguetown/weapons/melee/sheath32.dmi'
 	icon_state = "sheath"
 	item_state = "sheath"
 
@@ -687,7 +687,7 @@
 	desc = "A buckled sling that can support the weight of weapons too weighty for one's belt. Be mindful, as it takes a couple seconds to properly unfasten-and-refasten the latches."
 	icon_state = "gws0"
 	item_state = "gwstrap"
-	icon = 'icons/roguetown/weapons/melee/greatweaponstraps.dmi'
+	icon = 'icons/roguetown/weapons/melee/scabbard64.dmi'
 	lefthand_file = 'icons/mob/inhands/equipment/backpack_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/equipment/backpack_righthand.dmi'
 	pixel_y = -16
