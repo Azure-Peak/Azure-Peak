@@ -321,6 +321,9 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 	var/vorpal = FALSE
 	/// aspects of prima materia for alchemical use. see prima_materia.dm
 	var/list/materia = list()
+	var/church_relic_patron
+	var/church_relic_guarded = FALSE
+	var/obj/effect/dummy/lighting_obj/church_relic/church_relic_light
 
 /obj/item/Initialize(mapload)
 	. = ..()
@@ -1851,7 +1854,7 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 			size_word = "huge"
 		if(WEIGHT_CLASS_GIGANTIC)
 			size_word = "gigantic"
-	return "Size: [size_word] ([grid_width]x[grid_height])."
+	return "Size: [size_word] ([grid_width / world.icon_size]x[grid_height / world.icon_size])."
 
 /obj/item/proc/apply_quality(mob/crafter, skill_path, forced_tier = null)
 	var/tier
@@ -1865,8 +1868,6 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 	item_quality = tier
 	var/prefix
 	switch(tier)
-		if(ITEM_QUALITY_LOOTED)
-			prefix = ITEM_QUALITY_PREFIX_LOOTED
 		if(ITEM_QUALITY_RUINED)
 			prefix = ITEM_QUALITY_PREFIX_RUINED
 		if(ITEM_QUALITY_AWFUL)
@@ -1900,16 +1901,12 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 		return
 	looted = TRUE
 	item_quality = ITEM_QUALITY_LOOTED
-	if(!no_looted_prefix) //anti metagame check
-		name = "[ITEM_QUALITY_PREFIX_LOOTED] [name]"
 
 /obj/item/proc/unmark_as_looted()
 	if(!looted)
 		return
 	looted = FALSE
 	item_quality = ITEM_QUALITY_STANDARD
-	if(!no_looted_prefix) //in case of fuckery
-		name = replacetext(name, "[ITEM_QUALITY_PREFIX_LOOTED] ", "")
 
 // Do not rename the item
 /obj/item/proc/mark_as_worn()

@@ -20,6 +20,7 @@
 	slot_flags = ITEM_SLOT_BACK
 	w_class = WEIGHT_CLASS_HUGE
 	wlength = WLENGTH_LONG
+	grid = TRUE
 	component_type = /datum/component/storage/concrete/tray/peel
 	gripped_intents = list(/datum/intent/use/peel)
 	inhand_x_dimension = 64

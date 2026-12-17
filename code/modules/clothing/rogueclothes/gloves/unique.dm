@@ -71,6 +71,14 @@
 	unarmed_bonus = 8
 	unarmed_weapon_effects = TRUE
 
+/obj/item/clothing/gloves/roguetown/knuckles/Initialize(mapload)
+	. = ..()
+	initialize_church_relic()
+
+/obj/item/clothing/gloves/roguetown/knuckles/Destroy()
+	cleanup_church_relic()
+	return ..()
+
 /obj/item/clothing/gloves/roguetown/knuckles/get_mechanics_examine(mob/user)
 	. = ..()
 	. += span_notice("Allows unarmed parrying, similar to bracers. Takes integrity damage when parrying. Expert Pugilists parry far more effectively with these.")
