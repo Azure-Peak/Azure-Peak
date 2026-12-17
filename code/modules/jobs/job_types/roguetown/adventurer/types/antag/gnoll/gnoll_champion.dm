@@ -41,5 +41,7 @@
 	cmode_music = 'sound/music/cmode/antag/combat_thewall.ogg'
 
 /datum/outfit/job/roguetown/gnoll/champion
-	overlayer_type = /obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/overlayer/champion
-	underlayer_type = /obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/underlayer/champion
+	head_pelt_type = /obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/head/champion
+	torso_pelt_type = /obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/torso/champion
+	arm_pelt_type = /obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/arms/champion
+	leg_pelt_type = /obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/legs/champion

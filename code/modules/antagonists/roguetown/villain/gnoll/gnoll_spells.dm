@@ -636,7 +636,7 @@
 	if(!H)
 		return
 
-	for(var/obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/pelt in list(H.skin_armor, H.wear_armor))
+	for(var/obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/pelt as anything in H.get_gnoll_pelts())
 		var/heal_amount = round(pelt.max_integrity * (percent / 100))
 		pelt.obj_integrity = min(pelt.obj_integrity + heal_amount, pelt.max_integrity)
 		if(pelt.obj_broken && pelt.obj_integrity > 0)

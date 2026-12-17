@@ -47,8 +47,10 @@
 	cmode_music = 'sound/music/combat_graggar.ogg'
 
 /datum/outfit/job/roguetown/gnoll/shaman
-	overlayer_type = /obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/overlayer/shaman
-	underlayer_type = /obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/underlayer/shaman
+	head_pelt_type = /obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/head/shaman
+	torso_pelt_type = /obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/torso/shaman
+	arm_pelt_type = /obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/arms/shaman
+	leg_pelt_type = /obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/legs/shaman
 
 /datum/outfit/job/roguetown/gnoll/shaman/pre_equip(mob/living/carbon/human/H)
 	..()
