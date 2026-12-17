@@ -150,25 +150,81 @@
 	name = "swift"
 	desc = "Your attacks have less recovery time but are less accurate.\nDrains extra stamina from anyone dodging you, most of all while their dodge is fresh. Does not work with a HEAVY balanced weapon."
 	icon_state = "rmbswift"
+	adjacency = FALSE
+	prioritize_turfs = TRUE
 
 /datum/rmb_intent/swift/special_attack(mob/living/user, atom/target)
-
-	var/turf/clicked_on = target
-	if(!isturf(target))
-		clicked_on = get_turf(target)
-
-	var/turf/target_turf
-	if(!isturf(target))
-		target_turf = get_turf(target)
-	if(!target_turf)
+	if(!ishuman(user))
 		return
 
-	if(target_turf.density)
+	var/mob/living/carbon/human/H = user
+
+	var/obj/item/rogueweapon/mainhand = H.get_active_held_item()
+	var/obj/item/rogueweapon/offhand = H.get_inactive_held_item()
+
+	if((mainhand && istype(mainhand, /obj/item/rogueweapon/shield)) || (offhand && istype(offhand, /obj/item/rogueweapon/shield)))
 		return
 
-	for(var/obj/structure/S in target_turf.contents)
+	// TODO: idk jfc not this
+	if(mainhand)
+		for(var/datum/intent/int in mainhand.possible_item_intents)
+			if(int)
+				if(int.reach > 1)
+					return
+		if(length(mainhand.gripped_intents))
+			for(var/datum/intent/int in mainhand.gripped_intents)
+				if(int)
+					if(int.reach > 1)
+						return
+
+	if(offhand)
+		for(var/datum/intent/int in offhand.possible_item_intents)
+			if(int)
+				if(int.reach > 1)
+					return
+
+		if(length(offhand.gripped_intents))
+			for(var/datum/intent/int in offhand.gripped_intents)
+				if(int)
+					if(int.reach > 1)
+						return
+
+
+	var/dodge_variant = FALSE
+	if(H.check_dodge_skill())
+		dodge_variant = TRUE
+
+	var/turf/move_destination
+	var/turf/origin = get_turf(user)
+
+	if(dodge_variant)
+		var/turf/clicked_on = target
+		if(!isturf(target))
+			clicked_on = get_turf(target)
+		var/dest_dir = get_dir(origin, clicked_on)
+		move_destination = get_step(origin, dest_dir)
+	else
+		move_destination = get_step_away(origin, get_step(origin, user.dir), 2)
+
+	if(!move_destination || move_destination.density)
+		return
+
+	for(var/obj/structure/S in move_destination.contents)
 		if(S && S.density)
 			return
+	// Incredibly hacky, but lets us control how fast we move.
+	// And works diagonally.
+	H.set_glide_size(12)
+	if(!H.fixedeye)
+		H.nodirchange = TRUE
+	H.Move(move_destination)
+	if(!H.fixedeye)
+		H.nodirchange = FALSE
+
+	// Not really a balancing thing, just prevents odd jittering if the user keeps moving right after this.
+	// Dodge variant moves forwards, which doesn't have this problem (as much).
+	if(!dodge_variant)
+		H.Immobilize(0.2 SECONDS)
 
 
 
