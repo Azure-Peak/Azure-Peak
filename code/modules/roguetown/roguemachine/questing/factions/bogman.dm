@@ -40,7 +40,16 @@
 		/mob/living/carbon/human/species/human/northern/highwayman/spellblade/boss/spellfist = 4,
 	)
 	infamous_boss_types = list(
-		/mob/living/carbon/human/species/human/northern/forlorn_hope = 1,
+		/mob/living/carbon/human/species/human/northern/forlorn_hope = 6,
+		/mob/living/carbon/human/species/human/northern/routier = 1,
+		/mob/living/carbon/human/species/human/northern/routier/mace = 1,
+		/mob/living/carbon/human/species/human/northern/routier/flail = 1,
+		/mob/living/carbon/human/species/human/northern/routier/lancer = 1,
+		/mob/living/carbon/human/species/human/northern/routier/longsword = 1,
+		/mob/living/carbon/human/species/human/northern/routier/stretcher = 1,
+		/mob/living/carbon/human/species/human/northern/freifechter_fencer = 2,
+		/mob/living/carbon/human/species/human/northern/freifechter_lancer = 2,
+		/mob/living/carbon/human/species/human/northern/freifechter_sabrist = 2,
 	)
 	boss_name_file = "strings/rt/names/human/humnorm.txt"
 	boss_female_name_file = "strings/rt/names/human/humnorf.txt"

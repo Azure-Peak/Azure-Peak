@@ -41,8 +41,17 @@
 		/mob/living/carbon/human/species/human/northern/highwayman/spellblade/boss/spellfist = 4,
 	)
 	infamous_boss_types = list(
-		/mob/living/carbon/human/species/dwarf/mountain/grudgebearer_soldier = 1,
-		/mob/living/carbon/human/species/dwarf/mountain/trollslayer = 1,
+		/mob/living/carbon/human/species/dwarf/mountain/grudgebearer_soldier = 6,
+		/mob/living/carbon/human/species/dwarf/mountain/trollslayer = 6,
+		/mob/living/carbon/human/species/human/northern/steppesman_szabrista = 2,
+		/mob/living/carbon/human/species/human/northern/steppesman_arkasz = 2,
+		/mob/living/carbon/human/species/human/northern/steppesman_kozak = 2,
+		/mob/living/carbon/human/species/human/northern/hangyaku_kouken = 6,
+		/mob/living/carbon/human/species/human/northern/ruma_gunin = 6,
+	)
+	infamous_support_types = list(
+		/mob/living/carbon/human/species/human/northern/steppesman_druzhina = 1,
+		/mob/living/carbon/human/species/human/northern/ruma_sasu = 1,
 	)
 	variant_chances = list(
 		/datum/quest_faction_variant/rogue_coven = 10,

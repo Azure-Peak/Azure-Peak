@@ -40,5 +40,18 @@
 		/mob/living/carbon/human/species/human/northern/highwayman/spellblade/boss/macebearer = 4,
 		/mob/living/carbon/human/species/human/northern/highwayman/spellblade/boss/spellfist = 4,
 	)
+	infamous_boss_types = list(
+		/mob/living/carbon/human/species/human/northern/desert_rider_janissary = 6,
+		/mob/living/carbon/human/species/human/northern/desert_rider_zeybek = 6,
+		/mob/living/carbon/human/species/human/northern/desert_rider_almah = 6,
+		/mob/living/carbon/human/species/human/northern/desert_rider_sahir = 6,
+		/mob/living/carbon/human/species/human/northern/naledi_hierophant = 3,
+		/mob/living/carbon/human/species/human/northern/naledi_pontifex = 3,
+	)
+	infamous_support_types = list(
+		/mob/living/carbon/human/species/human/northern/desert_rider_zeybek/bow = 1,
+		/mob/living/carbon/human/species/human/northern/desert_rider_sahir/staff = 1,
+		/mob/living/carbon/human/species/human/northern/naledi_hierophant = 1,
+	)
 	boss_name_file = "strings/rt/names/human/humnorm.txt"
 	boss_female_name_file = "strings/rt/names/human/humnorf.txt"

@@ -429,6 +429,10 @@
 #define BOSS_CLASS_SHAMAN "shaman"
 #define BOSS_CLASS_HIEROPHANT "hierophant"
 #define BOSS_CLASS_PONTIFEX "pontifex"
+#define BOSS_CLASS_BLACKOAK_GUARDIAN "blackoak_guardian"
+#define BOSS_CLASS_BLACKOAK_ADEPT "blackoak_adept"
+#define BOSS_CLASS_GUNIN "gunin"
+#define BOSS_CLASS_VAQUERO "vaquero"
 
 #define NOTORIOUS_BOUNTY_TRIUMPH 1
 #define NOTORIOUS_BOUNTY_ENGAGE_RANGE 10
