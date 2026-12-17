@@ -68,7 +68,7 @@
 
 /obj/item/rogueweapon/mace/stunmace
 	name = "stunmace"
-	icon = 'icons/roguetown/weapons/misc32.dmi'
+	icon = 'icons/roguetown/weapons/melee/special32.dmi'
 	force = 15
 	force_wielded = 15
 	icon_state = "stunmace0"

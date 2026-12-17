@@ -15,7 +15,7 @@
 	Consult your gods."
 	projectile_type = /obj/projectile/bullet/reusable/arrow
 	caliber = "arrow"
-	icon = 'icons/roguetown/weapons/ranged/arrow32.dmi'
+	icon = 'icons/roguetown/weapons/ranged/arrows32.dmi'
 	icon_state = "arrow"
 	force = 10
 	dropshrink = 0.6
