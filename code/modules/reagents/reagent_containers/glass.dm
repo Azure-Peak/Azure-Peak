@@ -3,8 +3,8 @@
 	name = "glass"
 	amount_per_transfer_from_this = 10
 	var/amount_per_gulp = 5 // We need a separate amount for drinking
-	possible_transfer_amounts = list(5, 10, 15, 20, 25, 30, 50)
-	volume = 50
+	possible_transfer_amounts = list(5, 10, 15, 20, 25, 30, 60)
+	volume =60
 	reagent_flags = OPENCONTAINER|REFILLABLE
 	spillable = TRUE
 	possible_item_intents = list(INTENT_POUR, INTENT_FILL, INTENT_SPLASH, INTENT_GENERIC)
