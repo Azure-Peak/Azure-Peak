@@ -459,7 +459,10 @@ GLOBAL_LIST_INIT(t4rune_types, generate_t4rune_types())
 		else
 			to_chat(user, span_notice("You reach across the veil, attempting to draw in the familiar's mind..."))
 		busy = TRUE
-		var/mob/living/carbon/human/species/familiar/F = awaken_familiar(user, plane, "familiar", loc)
+		var/atom/movable/anchor = summoned_thing
+		var/mob/living/carbon/human/species/familiar/F = awaken_familiar(user, plane, "familiar", loc, anchor)
+		if(QDELETED(src) || QDELETED(anchor))
+			return TRUE
 		if(F)
 			QDEL_NULL(summoned_thing)
 			busy = FALSE
