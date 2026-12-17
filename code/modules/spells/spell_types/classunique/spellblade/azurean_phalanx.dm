@@ -3,7 +3,7 @@
 /datum/action/cooldown/spell/azurean_phalanx
 	source_aspect = /datum/magic_aspect/pseudo/spellblade
 	name = "Azurean Phalanx"
-	desc = "Prime your next melee strike with arcyne force. On hit, the blow pierces through, \
+	desc = "Prime your next melee strike with arcyne force. On hit through parry or dodge, the attack pierces through, \
 		striking enemies in a line behind the target. Builds 1 momentum on hit. \
 		At 3+ momentum: consumes 3 for a deeper, more damaging pierce."
 	button_icon = 'icons/mob/actions/classuniquespells/spellblade.dmi'
@@ -31,9 +31,9 @@
 	spell_requirements = SPELL_REQUIRES_NO_ANTIMAGIC | SPELL_REQUIRES_HUMAN | SPELL_REQUIRES_SAME_Z
 
 	var/pierce_length = 3
-	var/pierce_damage = 35
+	var/pierce_damage = 40
 	var/empowered_pierce_length = 4
-	var/empowered_pierce_damage = 50
+	var/empowered_pierce_damage = 60
 	var/momentum_cost = 3
 
 /datum/action/cooldown/spell/azurean_phalanx/cast(atom/cast_on)
@@ -42,7 +42,8 @@
 	if(!istype(H))
 		return FALSE
 
-	if(!arcyne_get_weapon(H))
+	var/obj/item/held_weapon = arcyne_get_weapon(H)
+	if(!held_weapon)
 		to_chat(H, span_warning("I need my bound weapon in hand!"))
 		return FALSE
 
@@ -61,6 +62,7 @@
 	if(effect)
 		effect.spell_ref = WEAKREF(src)
 		effect.empowered = empowered
+		effect.bind_weapon(held_weapon)
 
 	H.visible_message(
 		span_notice("[H] primes [H.p_their()] weapon with a surge of arcyne force."),
@@ -162,23 +164,39 @@
 	status_type = STATUS_EFFECT_UNIQUE
 	var/datum/weakref/spell_ref
 	var/empowered = FALSE
+	var/obj/item/bound_weapon
 
 /datum/status_effect/buff/phalanx_ready/on_apply()
 	. = ..()
-	RegisterSignal(owner, COMSIG_MOB_ITEM_ATTACK, PROC_REF(on_attack))
 	owner.add_filter(PHALANX_FILTER, 2, list("type" = "outline", "color" = "#4488ff", "alpha" = 160, "size" = 2))
 
 /datum/status_effect/buff/phalanx_ready/on_remove()
-	UnregisterSignal(owner, COMSIG_MOB_ITEM_ATTACK)
+	unbind_weapon()
 	owner.remove_filter(PHALANX_FILTER)
 	. = ..()
 
-/datum/status_effect/buff/phalanx_ready/proc/on_attack(mob/living/source, mob/living/target, mob/living/user, obj/item/weapon)
-	SIGNAL_HANDLER
-	if(!isliving(target) || target == owner || target.stat == DEAD)
+/datum/status_effect/buff/phalanx_ready/proc/bind_weapon(obj/item/weapon)
+	unbind_weapon()
+	if(QDELETED(weapon))
 		return
-	var/obj/item/bound = arcyne_get_weapon(owner)
-	if(!bound || bound != weapon)
+	bound_weapon = weapon
+	RegisterSignal(bound_weapon, COMSIG_ITEM_ATTACK_SUCCESS, PROC_REF(on_hit))
+	RegisterSignal(bound_weapon, COMSIG_QDELETING, PROC_REF(on_weapon_deleted))
+
+/datum/status_effect/buff/phalanx_ready/proc/unbind_weapon()
+	if(!bound_weapon)
+		return
+	UnregisterSignal(bound_weapon, list(COMSIG_ITEM_ATTACK_SUCCESS, COMSIG_QDELETING))
+	bound_weapon = null
+
+/datum/status_effect/buff/phalanx_ready/proc/on_weapon_deleted(datum/source)
+	SIGNAL_HANDLER
+	unbind_weapon()
+	owner?.remove_status_effect(/datum/status_effect/buff/phalanx_ready)
+
+/datum/status_effect/buff/phalanx_ready/proc/on_hit(obj/item/source, mob/living/target, mob/living/user)
+	SIGNAL_HANDLER
+	if(user != owner || !isliving(target) || target == owner || target.stat == DEAD)
 		return
 	var/datum/action/cooldown/spell/azurean_phalanx/spell = spell_ref?.resolve()
 	if(!spell)
@@ -186,7 +204,7 @@
 		return
 	var/was_empowered = empowered
 	owner.remove_status_effect(/datum/status_effect/buff/phalanx_ready)
-	INVOKE_ASYNC(spell, TYPE_PROC_REF(/datum/action/cooldown/spell/azurean_phalanx, do_pierce), source, target, was_empowered)
+	INVOKE_ASYNC(spell, TYPE_PROC_REF(/datum/action/cooldown/spell/azurean_phalanx, do_pierce), user, target, was_empowered)
 
 /obj/effect/temp_visual/blade_stab
 	icon = 'icons/effects/effects.dmi'

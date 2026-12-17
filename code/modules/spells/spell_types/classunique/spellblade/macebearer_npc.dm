@@ -1,5 +1,5 @@
 #define MACE_SHATTER_SCORE 45
-#define MACE_TREMOR_SCORE 40
+#define MACE_AFTERSHOCK_SCORE 40
 #define MACE_CHARGE_SCORE 40
 #define MACE_CHARGE_MIN_GAIN 3
 #define MACE_CATACLYSM_SCORE 70
@@ -16,14 +16,22 @@
 /datum/action/cooldown/spell/telegraphed_strike/spellblade/shatter/npc_use_chance(atom/target)
 	return npc_strike_score(target, MACE_SHATTER_SCORE, MACE_EXTRA_HOSTILE_BONUS)
 
-/datum/action/cooldown/spell/telegraphed_strike/spellblade/tremor
-	npc_max_range = 1
-	require_target_in_pattern = TRUE
-	track_target = TRUE
-	track_cutoff = MACE_TRACK_CUTOFF
+/datum/action/cooldown/spell/telegraphed_strike/spellblade/aftershock
+	npc_min_range = 2
+	npc_max_range = 6
 
-/datum/action/cooldown/spell/telegraphed_strike/spellblade/tremor/npc_use_chance(atom/target)
-	return npc_strike_score(target, MACE_TREMOR_SCORE, MACE_EXTRA_HOSTILE_BONUS)
+/datum/action/cooldown/spell/telegraphed_strike/spellblade/aftershock/npc_use_chance(atom/target)
+	if(!isliving(target))
+		return 0
+	var/list/footprint = get_impact_turfs(target)
+	if(npc_allies_in(footprint))
+		return 0
+	. = MACE_AFTERSHOCK_SCORE + MACE_EXTRA_HOSTILE_BONUS * max(0, npc_hostiles_in(footprint) - 1)
+	if(npc_target_stationary(target))
+		. += MACE_STILL_BONUS
+
+/datum/action/cooldown/spell/telegraphed_strike/spellblade/aftershock/npc_cast_target(atom/target)
+	return npc_lead_turf(target, charge_time + windup_time)
 
 /datum/action/cooldown/spell/charge
 	npc_min_range = 5
@@ -70,7 +78,7 @@
 	return npc_lead_turf(target, charge_time + delay)
 
 #undef MACE_SHATTER_SCORE
-#undef MACE_TREMOR_SCORE
+#undef MACE_AFTERSHOCK_SCORE
 #undef MACE_CHARGE_SCORE
 #undef MACE_CHARGE_MIN_GAIN
 #undef MACE_CATACLYSM_SCORE
