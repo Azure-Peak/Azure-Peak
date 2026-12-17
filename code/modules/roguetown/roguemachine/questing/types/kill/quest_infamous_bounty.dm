@@ -5,6 +5,7 @@
 	pool_weight = QUEST_POOL_WEIGHT_INFAMOUS_BOUNTY
 	quest_difficulty = QUEST_DIFFICULTY_INFAMOUS
 	reward_bonus_mult = INFAMOUS_BOUNTY_REWARD_MULT
+	ghost_bonus_mult = INFAMOUS_BOUNTY_GHOST_BONUS_MULT
 	target_title = "Infamous Bounty Target"
 	proclamation_allowed = FALSE
 

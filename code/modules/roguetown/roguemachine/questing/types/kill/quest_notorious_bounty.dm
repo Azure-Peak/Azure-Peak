@@ -50,9 +50,11 @@ GLOBAL_LIST_EMPTY(notorious_roll_tokens)
 	var/strong_goons = TRUE
 	var/list/goon_roster
 	var/takeover_bonus_mult = 1
+	var/ghost_bonus_mult = 1
 	var/offers_takeover = TRUE
 	var/hunt_tick_id
 	var/party_down_since = 0
+	var/outlaws_down_since = 0
 	var/gang_settled = FALSE
 	var/ground_active = FALSE
 	var/ground_tick_id
@@ -142,6 +144,10 @@ GLOBAL_LIST_EMPTY(notorious_roll_tokens)
 	check_party_wipe()
 
 /datum/quest/kill/notorious_bounty/proc/check_party_wipe()
+	if(outlaws_standing())
+		outlaws_down_since = 0
+	else if(!outlaws_down_since)
+		outlaws_down_since = world.time
 	var/list/party = ground_active ? get_engaged_hunters() : null
 	if(!length(party))
 		party = get_hunting_party()
@@ -155,9 +161,18 @@ GLOBAL_LIST_EMPTY(notorious_roll_tokens)
 		party_down_since = world.time
 	if(world.time - party_down_since < NOTORIOUS_BOUNTY_PARTY_DOWN_GRACE)
 		return
+	if(outlaws_down_since && outlaws_down_since <= party_down_since)
+		return
 	hunt_engaged = TRUE
 	party_wiped = TRUE
 	fail_hunt("<b>The bounty hunters have fallen.</b> The scroll crumbles to ash.")
+
+/datum/quest/kill/notorious_bounty/proc/outlaws_standing()
+	for(var/datum/component/notorious_combatant/combatant as anything in get_combatants())
+		var/mob/living/outlaw = combatant.parent
+		if(outlaw.stat == CONSCIOUS)
+			return TRUE
+	return FALSE
 
 /datum/quest/kill/notorious_bounty/proc/get_engaged_hunters()
 	. = list()
@@ -282,7 +297,7 @@ GLOBAL_LIST_EMPTY(notorious_roll_tokens)
 
 /datum/quest/kill/notorious_bounty/get_extra_explanation()
 	. = list()
-	. += list(list("title" = "Ghost Bonus", "text" = "If a ghost possesses \a [quarry_noun], the reward rises by [NOTORIOUS_BOUNTY_PLAYER_BONUS_SOLO] mammon alone and [NOTORIOUS_BOUNTY_PLAYER_BONUS] in a fellowship, then by [NOTORIOUS_BOUNTY_PLAYER_BONUS_EXTRA] for each further [quarry_noun] possessed and [NOTORIOUS_BOUNTY_LIEUTENANT_BONUS] for each lieutenant."))
+	. += list(list("title" = "Ghost Bonus", "text" = "If a ghost possesses \a [quarry_noun], the reward rises by [round(NOTORIOUS_BOUNTY_PLAYER_BONUS_SOLO * ghost_bonus_mult)] mammon alone and [round(NOTORIOUS_BOUNTY_PLAYER_BONUS * ghost_bonus_mult)] in a fellowship, then by [round(NOTORIOUS_BOUNTY_PLAYER_BONUS_EXTRA * ghost_bonus_mult)] for each further [quarry_noun] possessed and [round(NOTORIOUS_BOUNTY_LIEUTENANT_BONUS * ghost_bonus_mult)] for each lieutenant."))
 	. += list(list("title" = "No Ghost", "text" = "For each [quarry_noun] that stays a NPC, they will be reinforced by NPC goons and the reward rises by [NOTORIOUS_BOUNTY_NPC_BONUS_SOLO] alone and [NOTORIOUS_BOUNTY_NPC_BONUS] in a fellowship."))
 	. += fleeing_explanation()
 	. += interference_explanation()
@@ -734,7 +749,7 @@ GLOBAL_LIST_EMPTY(notorious_roll_tokens)
 	if(!combatant.lieutenant)
 		player_bonus = fellowship_extras <= 0 ? NOTORIOUS_BOUNTY_PLAYER_BONUS_SOLO : (player_bosses ? NOTORIOUS_BOUNTY_PLAYER_BONUS_EXTRA : NOTORIOUS_BOUNTY_PLAYER_BONUS)
 		player_bosses++
-	player_bonus = round(player_bonus * takeover_bonus_mult)
+	player_bonus = round(player_bonus * takeover_bonus_mult * ghost_bonus_mult)
 	reward_amount += player_bonus
 	announce_to_bearer("<b>[combatant.combatant_name] has been warned of you.</b>[player_bonus ? " The reward rises by [player_bonus] mammon." : ""]")
 
