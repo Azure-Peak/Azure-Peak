@@ -1188,10 +1188,10 @@
 	item_state = "classicbeakhelm"
 
 /obj/item/rogueweapon/mace/cudgel/psy/triumph_classic
-	icon_state = "psyflangedmacelegacy"
+	icon_state = "psyflangedcudgel"
 
 /obj/item/rogueweapon/mace/cudgel/psy/old/triumph_classic
-	icon_state = "opsyflangedmacelegacy"
+	icon_state = "opsyflangedcudgel"
 
 /obj/item/clothing/suit/roguetown/armor/brigandine/heavy/triumph
 	name = "brigandine with plate"

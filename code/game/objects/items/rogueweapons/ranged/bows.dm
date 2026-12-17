@@ -593,3 +593,10 @@
 		to_chat(user, span_warning("\The [src] cannot be loaded with any other ammunition!"))
 		return FALSE
 	return ..()
+
+/obj/item/gun/ballistic/revolver/grenadelauncher/bow/autumn
+	name = "autumnwoad bow"
+	desc = "A medium length bow hewn from an Azurian elk tree branch, it still feels as if it is one with nature; unsullied by the cruder butcherments of Man. \
+	</br>'The summer sun is fading \
+	as the year grows old, and darker days are drawing near..'"
+	icon_state = "bow_blackoak"
