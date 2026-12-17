@@ -314,8 +314,8 @@
 	w_class = WEIGHT_CLASS_BULKY
 	force = 5
 	throwforce = 10
-	amount_per_transfer_from_this = 25
-	possible_transfer_amounts = list(25)
+	amount_per_transfer_from_this = 30
+	possible_transfer_amounts = list(30)
 	volume = 120
 	reagent_flags = OPENCONTAINER
 	obj_flags = CAN_BE_HIT
