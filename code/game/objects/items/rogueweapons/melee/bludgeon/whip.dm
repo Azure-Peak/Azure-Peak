@@ -7,7 +7,7 @@
 	desc = "A leather whip, tipped with a flintknapped stone. Though intended to shepherd \
 	unruly livestock, the tip's jagged points also suffice at leaving assailants with horrific lacerations."
 	icon_state = "whip"
-	icon = 'icons/roguetown/weapons/whips32.dmi'
+	icon = 'icons/roguetown/weapons/melee/whips32.dmi'
 	force = 21
 	possible_item_intents = list(/datum/intent/whip/lash, /datum/intent/whip/crack, /datum/intent/whip/punish)
 	sharpness = IS_BLUNT

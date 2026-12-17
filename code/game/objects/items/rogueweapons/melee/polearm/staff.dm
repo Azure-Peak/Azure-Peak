@@ -4,7 +4,7 @@
 	desc = "A solid dependable walking stick that allows one to traverse rough terrain with ease, keep the weight off an \
 	injured leg, or reliably fend off incoming blows. Perfect for beggars, pilgrims, and mages."
 	icon_state = "woodstaff"
-	icon = 'icons/roguetown/weapons/polearms64.dmi'
+	icon = 'icons/roguetown/weapons/melee/polearms64.dmi'
 	force = 10
 	force_wielded = 15
 	possible_item_intents = list(/datum/intent/spear/bash/woodstaff)
@@ -50,7 +50,7 @@
 	name = "militia goedendag"
 	desc = "Clubs - and their spiked descendants - are older than most languages and civilizations. Tyme hasn't made them any less deadly, however. "
 	icon_state = "peasantwarclub"
-	icon = 'icons/roguetown/weapons/blunt64.dmi'
+	icon = 'icons/roguetown/weapons/melee/blunt64.dmi'
 	force = 20
 	force_wielded = 30
 	possible_item_intents = list(SPEAR_BASH, /datum/intent/spear/cut)
@@ -83,7 +83,7 @@
 	force = 25
 	force_wielded = 28
 	icon_state = "aries"
-	icon = 'icons/roguetown/weapons/polearms64.dmi'
+	icon = 'icons/roguetown/weapons/melee/polearms64.dmi'
 	associated_skill = /datum/skill/magic/holy
 	is_implement = FALSE
 	sellprice = 240

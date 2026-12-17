@@ -1,7 +1,7 @@
 //parent of all bolts and arrows ฅ^•ﻌ•^ฅ
 /obj/item/ammo_casing/caseless/rogue
 	firing_effect_type = null
-	icon = 'icons/roguetown/weapons/ammo.dmi'
+	icon = 'icons/roguetown/weapons/ranged/ammo32.dmi'
 	var/ammo_weight = 1 // Weight cost in a quiver. Default 1, heavy ammo costs more.
 	materia = list(/datum/materia_aspect/air, /datum/materia_aspect/weapon)
 

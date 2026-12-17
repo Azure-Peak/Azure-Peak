@@ -6,7 +6,7 @@
 	name = "stone axe"
 	desc = "A rough stone axe, fashioned from a wooden staff and a sharpened hunk of flint. It feels poorly balanced in your hands."
 	icon_state = "stoneaxe"
-	icon = 'icons/roguetown/weapons/axes32.dmi'
+	icon = 'icons/roguetown/weapons/melee/axes32.dmi'
 	item_state = "axe"
 	slot_flags = ITEM_SLOT_HIP | ITEM_SLOT_BACK
 	force = 18
@@ -148,7 +148,7 @@
 
 /obj/item/rogueweapon/stoneaxe/woodcut/steel/woodcutter
 	name = "woodcutter's axe"
-	icon = 'icons/roguetown/weapons/axes64.dmi'
+	icon = 'icons/roguetown/weapons/melee/axes64.dmi'
 	icon_state = "woodcutter"
 	desc = "A long-handled axe with a carved grip, made of high quality wood. Perfect for those in the lumber trade."
 	max_integrity = 300		//100 higher than normal; basically it's main difference.
@@ -157,8 +157,8 @@
 	wlength = WLENGTH_LONG
 	w_class = WEIGHT_CLASS_BULKY
 	slot_flags = ITEM_SLOT_BACK		//Needs to go on back.
-    pixel_y = -16
-    pixel_x = -16
+	pixel_y = -16
+	pixel_x = -16
 	inhand_x_dimension = 64
 	inhand_y_dimension = 64
 	bigboy = TRUE
@@ -390,7 +390,7 @@
 	name = "Tidecleaver"
 	desc = "An axe made in image and inspiration of the rumored Tidecleaver, an axe capable of parting the ocean itself. The steel hums the crash of waves."
 	icon_state = "abyssoraxe"
-	icon = 'icons/roguetown/weapons/axes32.dmi'
+	icon = 'icons/roguetown/weapons/melee/axes32.dmi'
 	max_integrity = 400 // higher int than usual
 	possible_item_intents = list(/datum/intent/axe/cut, /datum/intent/axe/chop, /datum/intent/mace/warhammer/pick, /datum/intent/axe/bash/battle)
 	gripped_intents = list(/datum/intent/axe/cut, /datum/intent/axe/chop, /datum/intent/mace/warhammer/pick, /datum/intent/axe/bash/battle)
@@ -605,7 +605,7 @@
 	name = "greataxe"
 	desc = "A large axe, requiring both hands to properly swing. It carves, chops, and cleaves from afar."
 	icon_state = "igreataxe"
-	icon = 'icons/roguetown/weapons/axes64.dmi'
+	icon = 'icons/roguetown/weapons/melee/axes64.dmi'
 	force = 15
 	force_wielded = 30
 	possible_item_intents = list(/datum/intent/axe/cut, /datum/intent/axe/chop, SPEAR_BASH) //bash is for nonlethal takedowns, only targets limbs
@@ -797,7 +797,7 @@
 /obj/item/rogueweapon/stoneaxe/battle/ice
 	name = "deathfrost axe"
 	desc = "This axe's blade is as sharp as it is cold."
-	icon = 'icons/roguetown/weapons/axes64.dmi'
+	icon = 'icons/roguetown/weapons/melee/axes64.dmi'
 	icon_state = "iceaxe"
 	smeltresult = null
 	special = /datum/special_intent/permafrost

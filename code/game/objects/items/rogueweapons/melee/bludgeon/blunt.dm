@@ -6,7 +6,7 @@
 	name = "mace"
 	desc = "Carved wood, cold iron. </br>Crushing down upon thine foe. </br>Cracking plate, bone, soul."
 	icon_state = "mace"
-	icon = 'icons/roguetown/weapons/blunt32.dmi'
+	icon = 'icons/roguetown/weapons/melee/blunt32.dmi'
 	item_state = "mace_greyscale"
 	force = 22
 	force_wielded = 27
@@ -97,7 +97,7 @@
 	desc = "A luminous steeled mace with a lengthened handle, adorned with vibrant golden trimmings along a faintly silvered polished metal edge, \
 			the spikes that protrude from its heavy edge radiate with Astrata's glow upon the points. Often issued as a heavy-reminder of divine \
 			judgement to crash against the ever-growing legions of monsters that would dare stand against the weight of Astrata's fury and judgement."
-	icon = 'icons/roguetown/weapons/blunt32.dmi'
+	icon = 'icons/roguetown/weapons/melee/blunt32.dmi'
 	icon_state = "astratamace"
 	force_wielded = 35
 	max_integrity = 250
@@ -551,7 +551,7 @@
 	name = "goedendag"
 	desc = "Good morning."
 	icon_state = "goedendag"
-	icon = 'icons/roguetown/weapons/blunt64.dmi'
+	icon = 'icons/roguetown/weapons/melee/blunt64.dmi'
 	force = 15
 	force_wielded = 30
 	possible_item_intents = list(/datum/intent/mace/strike, /datum/intent/mace/bash/ranged) //Fluffed as either buttstroking with the Grand Mace, or ineffectually swinging it.
@@ -672,7 +672,7 @@
 	name = "maul"
 	desc = "Who would need something this large? It looks like it was made for tearing down walls, rather than men."
 	icon_state = "sledge"
-	icon = 'icons/roguetown/weapons/blunt64.dmi'
+	icon = 'icons/roguetown/weapons/melee/blunt64.dmi'
 	force = 12 //Don't one-hand this.
 	force_wielded = 32 //-3 compared to grand mace (steel goden). Better intents.
 	possible_item_intents = list(/datum/intent/mace/strike, /datum/intent/mace/bash/ranged)
@@ -863,7 +863,7 @@
 	name = "massive bronze wrench"
 	desc = "A wrench with a massive handle, for the toughest of bolts. Clumsy to handle, but weighted for breaking down structures with ease."
 	icon_state = "bronzewrench"
-	icon = 'icons/roguetown/weapons/blunt64.dmi'
+	icon = 'icons/roguetown/weapons/melee/blunt64.dmi'
 	force = 13
 	force_wielded = 25
 	possible_item_intents = list(/datum/intent/mace/strike, /datum/intent/mace/bash/ranged)

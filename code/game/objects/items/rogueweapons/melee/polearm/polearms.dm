@@ -7,7 +7,7 @@
 	desc = "One of the oldest weapons still in use today, second only to the club. The lack of reinforcements along the \
 	shaft leaves it vulnerable to being split in two."
 	icon_state = "spear"
-	icon = 'icons/roguetown/weapons/polearms64.dmi'
+	icon = 'icons/roguetown/weapons/melee/polearms64.dmi'
 	force = 22
 	force_wielded = 30
 	possible_item_intents = list(SPEAR_THRUST_1H, SPEAR_CUT_1H)
@@ -296,7 +296,7 @@
 	possible_item_intents = list(/datum/intent/spear/cut/naginata, SPEAR_BASH) // no stab for you little chuddy, it's a slashing weapon
 	gripped_intents = list(/datum/intent/spear/cut/naginata, /datum/intent/spear/cut/naginata/sweep, /datum/intent/rend/reach, SPEAR_BASH)
 	icon_state = "naginata"
-	icon = 'icons/roguetown/weapons/polearms64.dmi'
+	icon = 'icons/roguetown/weapons/melee/polearms64.dmi'
 	minstr = 7
 	max_blade_int = 220 //Glaive/Greatsword side-grade. Worse blade integrity and versatility than a greatsword, 20% extra damage on the cut, same as glaive. Tiny bump in defense and blade integ in exchange for losing thrust.
 	wdefense = 5
@@ -317,7 +317,7 @@
 	name = "steel assegai"
 	desc = "A long spear originating from the southern regions of Naledi. Commoners living along the great river Bilomari \
 	are taught to use assegai so they can defend themselves against the Djinn."
-	icon = 'icons/roguetown/weapons/polearms64.dmi'
+	icon = 'icons/roguetown/weapons/melee/polearms64.dmi'
 	max_integrity = 250
 	max_blade_int = 200
 	icon_state = "assegai_steel"
@@ -336,7 +336,7 @@
 /obj/item/rogueweapon/spear/blacksteel
 	name = "blacksteel spear"
 	desc = "A magnificent winged spear of blacksteel; 'nuff said."
-	icon = 'icons/roguetown/weapons/polearms64.dmi'
+	icon = 'icons/roguetown/weapons/melee/polearms64.dmi'
 	icon_state = "blacksteelspear"
 	force_wielded = 35
 	wdefense = 6
@@ -354,7 +354,7 @@
 	possible_item_intents = list(SPEAR_BASH) //bash is for nonlethal takedowns, only targets limbs
 	gripped_intents = list(SPEAR_THRUST, SPEAR_CUT, PARTIZAN_REND)
 	icon_state = "partizan"
-	icon = 'icons/roguetown/weapons/polearms64.dmi'
+	icon = 'icons/roguetown/weapons/melee/polearms64.dmi'
 	minstr = 10
 	max_blade_int = 200
 	wdefense = 5 // It IS a parrying spear after all.
@@ -379,7 +379,7 @@
 	possible_item_intents = list(/datum/intent/sword/thrust/long, /datum/intent/sword/cut/long, /datum/intent/sword/strike, /datum/intent/sword/thrust/heavy)
 	gripped_intents = list(SPEAR_THRUST, /datum/intent/spear/cut, PARTIZAN_REND, /datum/intent/spear/cut/glaive/sweep)
 	icon_state = "swordstaff"
-	icon = 'icons/roguetown/weapons/polearms64.dmi'
+	icon = 'icons/roguetown/weapons/melee/polearms64.dmi'
 	parrysound = list(
 	'sound/combat/parry/bladed/bladedmedium (1).ogg',
 	'sound/combat/parry/bladed/bladedmedium (2).ogg',
@@ -419,7 +419,7 @@
 	name = "boar spear"
 	desc = "A spear with a wide head and a pair of wings below the head. The wings are designed to prevent a boar from charging past the spearhead. \
 	It is also useful for parrying and stopping a charging opponent."
-	icon = 'icons/roguetown/weapons/polearms64.dmi'
+	icon = 'icons/roguetown/weapons/melee/polearms64.dmi'
 	icon_state = "boarspear"
 	force_wielded = 33 // 10% base damage increase
 	wdefense = 5 // A little bit extra
@@ -463,7 +463,7 @@
 	name = "fishing spear"
 	desc = "This two-pronged and barbed spear was made to catch those pesky fish."
 	icon_state = "fishspear"
-	icon = 'icons/roguetown/weapons/polearms64.dmi'
+	icon = 'icons/roguetown/weapons/melee/polearms64.dmi'
 	force = 20
 	possible_item_intents = list(SPEAR_THRUST, SPEAR_BASH, SPEAR_CAST) //bash is for nonlethal takedowns, only targets limbs
 	pixel_y = -16
@@ -725,7 +725,7 @@
 	possible_item_intents = list(SPEAR_THRUST_1H, SPEAR_BASH) //bash is for nonlethal takedowns, only targets limbs
 	gripped_intents = list(SPEAR_THRUST, SPEAR_CUT, /datum/intent/axe/chop/halberd, SPEAR_BASH)
 	icon_state = "halberd"
-	icon = 'icons/roguetown/weapons/polearms64.dmi'
+	icon = 'icons/roguetown/weapons/melee/polearms64.dmi'
 	pixel_y = -16
 	pixel_x = -16
 	inhand_x_dimension = 64
@@ -976,7 +976,7 @@
 	name = "eagle's beak"
 	desc = "A reinforced pole affixed with an ornate steel eagle's head, of which its beak is intended to pierce with great harm."
 	icon_state = "eaglebeak"
-	icon = 'icons/roguetown/weapons/polearms64.dmi'
+	icon = 'icons/roguetown/weapons/melee/polearms64.dmi'
 	force = 15
 	force_wielded = 30
 	possible_item_intents = list(/datum/intent/spear/bash/polehammer, /datum/intent/mace/smash/eaglebeak)
@@ -1061,7 +1061,7 @@
 	name = "lance"
 	desc = "A long polearm designed to be used from horseback, couched under the arm. It has a vambrace to prevent the arm sliding up \
 	the shaft on impact."
-	icon = 'icons/roguetown/weapons/polearms64.dmi'
+	icon = 'icons/roguetown/weapons/melee/polearms64.dmi'
 	icon_state = "lance"
 	force = 15 // Its gonna sucks for 1 handed use
 	force_wielded = 20 // Lower damage because a 3 tiles thrust without full charge time still deal base damage.

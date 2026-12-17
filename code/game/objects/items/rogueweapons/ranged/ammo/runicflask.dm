@@ -1,5 +1,5 @@
 #define TINCTURE_FIRE "fire"
-// #define TINCTURE_FROST "frost" // Pending PR #6406 frost stack system
+#define TINCTURE_FROST "frost"
 #define TINCTURE_THUNDER "thunder"
 #define TINCTURE_KINETIC "kinetic"
 #define TINCTURE_SPLINTER "splinter"
@@ -8,10 +8,12 @@
 #define TINCTURE_REFUEL_AMOUNT 20
 #define TINCTURE_REFUEL_SKILL SKILL_LEVEL_JOURNEYMAN
 
+// Runic Flasks.
+	// Vials of tinctures that allow you to empower Arrows with various environmental bonuses.
 /obj/item/runicflask
 	name = "runic tincture flask"
 	desc = "A miraculous flask inscribed with runic alchemical magic to convert primal alchemical matters into a solution that can be applied onto arrows and create elemental effects."
-	icon = 'icons/roguetown/weapons/ranged/runicflask.dmi'
+	icon = 'icons/roguetown/weapons/ranged/ammo32.dmi'
 	icon_state = "runicflask_fire"
 	item_state = "runicflask"
 	w_class = WEIGHT_CLASS_SMALL
@@ -191,7 +193,7 @@
 	charges = 20
 
 #undef TINCTURE_FIRE
-// #undef TINCTURE_FROST // Pending PR #6406
+#undef TINCTURE_FROST
 #undef TINCTURE_THUNDER
 #undef TINCTURE_KINETIC
 #undef TINCTURE_SPLINTER

@@ -14,7 +14,7 @@
 	damage_deflection = 14
 	icon_state = "sword1"
 	sheathe_icon = "sword1"
-	icon = 'icons/roguetown/weapons/swords32.dmi'
+	icon = 'icons/roguetown/weapons/melee/swords32.dmi'
 	lefthand_file = 'icons/mob/inhands/weapons/rogue_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/weapons/rogue_righthand.dmi'
 	parrysound = list(
@@ -697,7 +697,7 @@
 	force = 24
 	wdefense = 6	//Loses 1 wdef for that extra 2 force
 	icon_state = "tabi"
-	icon = 'icons/roguetown/weapons/swords64.dmi'
+	icon = 'icons/roguetown/weapons/melee/swords64.dmi'
 	possible_item_intents = list(/datum/intent/sword/cut/sabre, /datum/intent/sword/chop, /datum/intent/sword/cut/sabre/heavy, /datum/intent/sword/strike)
 	bigboy = TRUE
 	pixel_y = -16
@@ -779,7 +779,7 @@
 	desc = "A slightly curved blade originating in the eastern realm of Lingyue, where its design was perfected over centuries of dynastic warfare. \
 	The pattern has since spread along the trade routes - adopted by Kazengunite diplomat-militants, then carried west as far as the Naledian allspice caravans. \
 	While less durable compared to other arming swords, its swift balance and unique design make it great for unleashing precise strikes."
-	icon = 'icons/roguetown/weapons/swords32.dmi'
+	icon = 'icons/roguetown/weapons/melee/swords32.dmi'
 	icon_state = "wodao"
 	sheathe_icon = "wodao"
 
@@ -792,7 +792,7 @@
 	name = "hook sword"
 	desc = "A steel sword with a hooked design at the tip of it; perfect for disarming enemies. Its back edge is sharpened and the hilt appears to have a sharpened tip."
 	force = 20
-	icon = 'icons/roguetown/weapons/swords64.dmi'
+	icon = 'icons/roguetown/weapons/melee/swords64.dmi'
 	icon_state = "hook_sword"
 	possible_item_intents = list(/datum/intent/sword/cut/sabre, /datum/intent/sword/thrust/hook, /datum/intent/sword/strike, /datum/intent/sword/disarm)
 	max_integrity = 180
@@ -988,7 +988,7 @@
 /obj/item/rogueweapon/sword/falx/dadao
 	name = "dadao"
 	desc = "A heavy steel blade with a pronounced curve and thick blade, designed to chop apart men and saigas alike. The Ranesheni name it Saigachopper - until they encountered the Zhanmadao, and then they renamed it the Little Saigachopper."
-	icon = 'icons/roguetown/weapons/swords32.dmi'
+	icon = 'icons/roguetown/weapons/melee/swords32.dmi'
 	icon_state = "dadao"
 	sheathe_icon = "dadao"
 
@@ -1006,7 +1006,7 @@
 	desc = "A practically brand new sword type with a straight, slender and sharply pointed blade meant to be wielded in one hand. \
 		Originating in the islands of Etrusca, its name comes from the term \"spada ropera\" (Literally \"dress sword\") due to its primary function being that of an accessory. \
 		A very young type of fighting technique for this weapon is emerging in the island, aptly named \"Destreza\" for dexterity."
-	icon = 'icons/roguetown/weapons/swords64.dmi'
+	icon = 'icons/roguetown/weapons/melee/swords64.dmi'
 	icon_state = "rapier"
 	sheathe_icon = "rapier"
 	bigboy = TRUE
@@ -1135,7 +1135,7 @@
 /obj/item/rogueweapon/sword/rapier/courtphysician
 	name = "cane blade"
 	desc = "A steel blade with a gold handle, intended to be concealed inside of a cane, bears the visage of a vulture on its pommel."
-	icon = 'icons/roguetown/weapons/swords32.dmi'
+	icon = 'icons/roguetown/weapons/melee/swords32.dmi'
 	icon_state = "doccaneblade"
 	sheathe_icon = "doccaneblade"
 	sellprice = 100 //Gold handle
@@ -1157,7 +1157,7 @@
 /obj/item/rogueweapon/sword/rapier/eora
 	name = "\"Heartstring\""
 	desc = "A specialty-made bilbo hilt rapier made in service to Lady Eora. For the time when soft words can no longer be spoken, and hearts are to be pierced."
-	icon = 'icons/roguetown/weapons/swords32.dmi'
+	icon = 'icons/roguetown/weapons/melee/swords32.dmi'
 	icon_state = "eorarapier"
 	sheathe_icon = "eorarapier"
 	grid_width = 32
@@ -1288,7 +1288,7 @@
 	gripped_intents = LONGSWORD_STOCK_GRIPPED_INTENTS
 	alt_grips = LONGSWORD_STOCK_ALT_GRIPS
 	icon_state = "longsword"
-	icon = 'icons/roguetown/weapons/swords64.dmi'
+	icon = 'icons/roguetown/weapons/melee/swords64.dmi'
 	item_state = "longsword"
 	sheathe_icon = "longsword"
 	lefthand_file = 'icons/mob/inhands/weapons/roguebig_lefthand.dmi'
@@ -1451,7 +1451,7 @@
 /obj/item/rogueweapon/sword/long/elvish
 	name = "elvish longsword"
 	desc = "A mighty Elvish longsword, well-balanced and efficient, favored for both offense and defense."
-	icon = 'icons/roguetown/weapons/swords64.dmi'
+	icon = 'icons/roguetown/weapons/melee/swords64.dmi'
 	icon_state = "elflongsword"
 	sellprice = 50
 	sheathe_icon = "elfsword"
@@ -1462,7 +1462,7 @@
 	desc = "A curved longsword, hewn from a melody of faeiron and the living bark of an Azurian \
 	elk tree. Unlike traditional alloys, faeiron is refined purely through the mystical arcyne \
 	techniques of the Black Oaks; nature's stones, hewn to catch and cleave like steel."
-	icon = 'icons/roguetown/weapons/swords64.dmi'
+	icon = 'icons/roguetown/weapons/melee/swords64.dmi'
 	icon_state = "aelflongsword"
 	sellprice = 20
 	sheathe_icon = "aelfsword"
@@ -2119,7 +2119,7 @@
 /obj/item/rogueweapon/sword/long/kriegmesser/ssangsudo
 	name = "ssangsudo"
 	desc = "A style of long blade used by the kouken of Kazengun. A weapon supremely skilled in the art of cutting."
-	icon = 'icons/roguetown/weapons/swords64.dmi'
+	icon = 'icons/roguetown/weapons/melee/swords64.dmi'
 	icon_state = "ssangsudo"
 	sheathe_icon = "ssangsudo"
 	gripped_intents = list(/datum/intent/sword/cut/krieg, /datum/intent/sword/thrust/long/deep, /datum/intent/rend, /datum/intent/sword/strike) // better rend by .05
@@ -2380,7 +2380,7 @@
 	name = "berserkers sword"
 	desc = "A raw heap of iron, hewn into an intimidatingly massive cleaver. Most could never aspire to effectively swing such a laborsome \
 	blade about; those few that have the strength, however, can force even the strongest opponents to stagger back."
-	icon = 'icons/roguetown/weapons/swords64.dmi'
+	icon = 'icons/roguetown/weapons/melee/swords64.dmi'
 	icon_state = "dragonslayer"
 	possible_item_intents = list(/datum/intent/sword/chop/heavy, /datum/intent/sword/cut/rend, /datum/intent/sword/thrust/exe, /datum/intent/sword/strike)
 	gripped_intents = list(/datum/intent/sword/chop/cleave, /datum/intent/sword/cut/rend, /datum/intent/sword/cut/exe/sweep, /datum/intent/sword/thrust/heavy)

@@ -566,7 +566,7 @@
 	name = "scythe"
 	desc = "The bane of fields, the trimmer of grass, the harvester of wheat, and - depending on who you ask - the shepherd of souls to the afterlyfe."
 	icon_state = "peasantscythe"
-	icon = 'icons/roguetown/weapons/polearms64.dmi'
+	icon = 'icons/roguetown/weapons/melee/polearms64.dmi'
 	force = 15
 	force_wielded = 25
 	possible_item_intents = list(SPEAR_BASH)

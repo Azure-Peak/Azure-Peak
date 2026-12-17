@@ -275,7 +275,7 @@
 // --- Thrust visual ---
 
 /obj/effect/temp_visual/gate_phalanx_thrust
-	icon = 'icons/roguetown/weapons/polearms64.dmi'
+	icon = 'icons/roguetown/weapons/melee/polearms64.dmi'
 	icon_state = "bronzewingedspear"
 	duration = 4
 	layer = ABOVE_ALL_MOB_LAYER
@@ -314,7 +314,7 @@
 
 /obj/effect/gate_phalanx_spear
 	name = "phantom spear"
-	icon = 'icons/roguetown/weapons/polearms64.dmi'
+	icon = 'icons/roguetown/weapons/melee/polearms64.dmi'
 	icon_state = "bronzewingedspear"
 	layer = EFFECTS_LAYER
 	plane = GAME_PLANE

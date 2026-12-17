@@ -184,7 +184,7 @@
 	throwforce = 10 //No
 	possible_item_intents = list(SPEAR_BASH)
 	gripped_intents = list(/datum/intent/spear/thrust, /datum/intent/spear/bash/ranged, /datum/intent/mace/smash/eaglebeak) // GET THEM OFF OF ME!!! OOOUGH!!!
-	icon = 'icons/roguetown/weapons/polearms64.dmi'
+	icon = 'icons/roguetown/weapons/melee/polearms64.dmi'
 	icon_state = "standard"
 	max_blade_int = 200
 	max_integrity = 250
@@ -245,7 +245,7 @@
 	name = "katar"
 	desc = "A steel blade that sits above the user's fist. Commonly used by those proficient at unarmed fighting."
 	icon_state = "katar"
-	icon = 'icons/roguetown/weapons/unarmed32.dmi'
+	icon = 'icons/roguetown/weapons/melee/unarmed32.dmi'
 	slot_flags = ITEM_SLOT_HIP
 	force = 24
 	possible_item_intents = list(/datum/intent/katar/cut, /datum/intent/katar/thrust)
@@ -376,7 +376,7 @@
 	desc = "A pair of heavily curved claws, styled after beasts of the wilds for rending bare flesh, \
 			A show of the continual worship and veneration of beasts of strength in Gronn."
 	icon_state = "ironclaws"
-	icon = 'icons/roguetown/weapons/unarmed32.dmi'
+	icon = 'icons/roguetown/weapons/melee/unarmed32.dmi'
 	wdefense = 3
 	force = 25
 	possible_item_intents = list(/datum/intent/claw/cut, /datum/intent/claw/chop)
@@ -404,7 +404,7 @@
 	desc = "A pair of steel claws. An uncommon sight in Gronn as they do not forge their own steel, \
 			Their longer blades offer a superior defence option but their added weight slows them down."
 	icon_state = "steelclaws"
-	icon = 'icons/roguetown/weapons/unarmed32.dmi'
+	icon = 'icons/roguetown/weapons/melee/unarmed32.dmi'
 	wdefense = 6
 	force = 35
 	possible_item_intents = list(/datum/intent/claw/cut, /datum/intent/claw/chop)
@@ -420,7 +420,7 @@
 			Their bone-weighted edges bite deep into hide and leather, and their light weight supports rapid aggressive slashes. \
 			</br>'To see the claws of the four, Is to see the true danger of the north. Not man, Not land but beast. We are all prey in their eyes.'"
 	icon_state = "gronnclaws"
-	icon = 'icons/roguetown/weapons/unarmed32.dmi'
+	icon = 'icons/roguetown/weapons/melee/unarmed32.dmi'
 	wdefense = 4
 	force = 25
 	possible_item_intents = list(/datum/intent/claw/cut/gronn, /datum/intent/claw/chop/gronn, /datum/intent/claw/rend)
@@ -456,7 +456,7 @@
 			a legendary champion of the Fjall - one whose valor, though forgotten by tyme, still echoes throughout the world they saved. \
 			</br>'Here in the wake, I know when the noose was set, but the truth is that I regret what I have left!'"
 	icon_state = "bskatarclaw"
-	icon = 'icons/roguetown/weapons/unarmed32.dmi'
+	icon = 'icons/roguetown/weapons/melee/unarmed32.dmi'
 	wdefense = 1
 	force = 35
 	possible_item_intents = list(/datum/intent/claw/cut/gronn, /datum/intent/claw/chop/gronn, /datum/intent/claw/rend)
@@ -479,7 +479,7 @@
 	desc = "A tainted mimicry of Ravox's falx, forever stained with the blood of the one they both cherished above all else. The fury of God, for \
 	just a moment, wilted before the sorrow of Man; before the wounded champion lept forth and drove His blade straight into the Sinistar's eye."
 	icon_state = "graggarpatasickle"
-	icon = 'icons/roguetown/weapons/unarmed32.dmi'
+	icon = 'icons/roguetown/weapons/melee/unarmed32.dmi'
 	wdefense = 3
 	force = 35
 	possible_item_intents = list(/datum/intent/claw/cut, /datum/intent/claw/chop)
@@ -502,7 +502,7 @@
 	desc = "A tainted mimicry of Astrata's staff, studded with the remains of divine bone and gristle. By His command, the Apotheosis rose; and with His \
 	final heartbeat, the Sinistar fell. How little He could've known, that it would ultimately be a tragedy without purpose - a war without reason."
 	icon_state = "graggarpataclub"
-	icon = 'icons/roguetown/weapons/unarmed32.dmi'
+	icon = 'icons/roguetown/weapons/melee/unarmed32.dmi'
 	wdefense = 3
 	force = 35
 	possible_item_intents = list(/datum/intent/mace/strike, /datum/intent/mace/smash)
@@ -523,7 +523,7 @@
 	name = "iron fighting claws"
 	desc = "A pair of heavily curved claws, styled after beasts and used in combat by some of the more uncivilized warriors who try to mimic the fighting styles of the wild, or by anyone who thinks they can actually do that."
 	icon_state = "ironclaw"
-	icon = 'icons/roguetown/weapons/unarmed32.dmi'
+	icon = 'icons/roguetown/weapons/melee/unarmed32.dmi'
 	wdefense = 3 // this is not a katar?
 	force = 20
 	possible_item_intents = list(/datum/intent/claw/cut, /datum/intent/claw/chop)
@@ -551,7 +551,7 @@
 	name = "iron grip club"
 	desc = "A sturdy handle of iron with a solid spiked bludgeon on the end. It is a simple weapon, alternative to a cudgel or mace for those who prefer to fight with a different grip."
 	icon_state = "ironblunt"
-	icon = 'icons/roguetown/weapons/unarmed32.dmi'
+	icon = 'icons/roguetown/weapons/melee/unarmed32.dmi'
 	wdefense = 3
 	force = 20
 	possible_item_intents = list(/datum/intent/mace/strike, /datum/intent/mace/smash/lesser, /datum/intent/mace/thrust)

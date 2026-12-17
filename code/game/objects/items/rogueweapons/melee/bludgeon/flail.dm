@@ -8,7 +8,7 @@
 	icon_state = "flail"
 	force = 25
 	possible_item_intents = list(/datum/intent/flail/strike, /datum/intent/flail/smash, /datum/intent/flail/bash)
-	icon = 'icons/roguetown/weapons/blunt32.dmi'
+	icon = 'icons/roguetown/weapons/melee/blunt32.dmi'
 	sharpness = IS_BLUNT
 	drop_sound = 'sound/foley/dropsound/chain_drop.ogg'
 	pickup_sound = 'sound/foley/equip/equip_armor_chain.ogg'
@@ -177,7 +177,7 @@
 	name = "militia thresher"
 	desc = "Just like how a sling's bullet can fell a giant, so too does this great flail follow the principle of converting 'momentum' into 'plate-rupturing force'."
 	icon_state = "peasantwarflail"
-	icon = 'icons/roguetown/weapons/blunt64.dmi'
+	icon = 'icons/roguetown/weapons/melee/blunt64.dmi'
 	force = 10
 	force_wielded = 35
 	possible_item_intents = list(/datum/intent/flail/strike)
