@@ -1852,7 +1852,7 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 			size_word = "huge"
 		if(WEIGHT_CLASS_GIGANTIC)
 			size_word = "gigantic"
-	return "Size: [size_word] ([grid_width]x[grid_height])."
+	return "Size: [size_word] ([grid_width / world.icon_size]x[grid_height / world.icon_size])."
 
 /obj/item/proc/apply_quality(mob/crafter, skill_path, forced_tier = null)
 	var/tier
