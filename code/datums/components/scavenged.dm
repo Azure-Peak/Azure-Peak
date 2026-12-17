@@ -42,7 +42,6 @@
 	if(source_price)
 		gear.sellprice = max(1, round(source_price))
 		gear.randomize_price()
-	var/looted_prefix = "[ITEM_QUALITY_PREFIX_LOOTED] "
 	if(findtext(gear.name, looted_prefix) == 1)
 		gear.name = "[ITEM_QUALITY_PREFIX_SHODDY] [copytext(gear.name, length(looted_prefix) + 1)]"
 	else
