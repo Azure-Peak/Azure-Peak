@@ -1096,6 +1096,8 @@ This is the proc mobs get to turn into a ghost. Forked from ghostize due to comp
 		if(M.stat == DEAD)
 			if(!M.mind && !M.ckey)
 				continue
+			if(HAS_TRAIT(M, TRAIT_CONTRACT_SPAWNED))
+				continue
 			append_serialized_target(data["dead"], M, namecounts_dead, role_color_cache)
 			continue
 
