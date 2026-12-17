@@ -18,11 +18,11 @@
 	icon_state = "mortar"
 	dropshrink = 0.75
 	amount_per_transfer_from_this = 10
-	volume = 100
+	volume = 120
 	experimental_inhand = TRUE
 	reagent_flags = OPENCONTAINER|REFILLABLE|DRAINABLE
 	spillable = TRUE
-	fill_icon_thresholds = list(0, 1, 30, 60, 100) // this is stupid but alchemy filling stuff its important 2 know if u have even 1 reagent but not so much 75
+	fill_icon_thresholds = list(0, 1, 30, 60, 120) // this is stupid but alchemy filling stuff its important 2 know if u have even 1 reagent but not so much 75
 	var/list/obj/item/to_grind = list()
 
 	grid_width = 32
