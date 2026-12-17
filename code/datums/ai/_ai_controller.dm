@@ -296,12 +296,26 @@ have ways of interacting with a specific atom and control it. They posses a blac
 		return
 	if(current_movement_target == blackboard[BB_TRAVEL_DESTINATION] || in_hot_pursuit(current_movement_target))
 		return
+	if(blackboard[BB_PURSUIT_TARGET] && current_movement_target == blackboard[BB_TARGET_SEARCH_TURF])
+		return
 	CancelActions()
 
 /datum/ai_controller/proc/in_hot_pursuit(atom/target)
-	if(!target || blackboard["bb_last_ranged_attacker"] != target)
+	if(!target)
+		return FALSE
+	if(blackboard[BB_PURSUIT_TARGET] == target)
+		return TRUE
+	if(blackboard["bb_last_ranged_attacker"] != target)
 		return FALSE
 	return world.time - (blackboard["bb_last_ranged_hit_time"] || 0) < AI_HOT_PURSUIT_GRACE
+
+/datum/ai_controller/proc/pursue_across_z(atom/target)
+	if(!target || blackboard[BB_PURSUIT_TARGET] != target || !isturf(target.loc) || target.z == pawn.z)
+		return FALSE
+	if(blackboard[BB_TARGET_LAST_SEEN] != target)
+		remember_target_at(target)
+	search_for_target(target)
+	return TRUE
 
 /datum/ai_controller/proc/remember_target_at(atom/target)
 	if(blackboard[BB_TARGET_LAST_SEEN] != target)

@@ -150,6 +150,7 @@ GLOBAL_LIST_EMPTY(notorious_roll_tokens)
 	check_hunt_engaged()
 	if(!ground_active)
 		check_party_wipe()
+		check_gang_beaten()
 
 /datum/quest/kill/notorious_bounty/proc/check_party_wipe()
 	if(outlaws_standing())
@@ -181,6 +182,29 @@ GLOBAL_LIST_EMPTY(notorious_roll_tokens)
 		if(outlaw.stat == CONSCIOUS)
 			return TRUE
 	return FALSE
+
+/datum/quest/kill/notorious_bounty/proc/lieutenants_standing()
+	for(var/datum/weakref/W as anything in lieutenant_refs)
+		var/mob/living/lieutenant = W.resolve()
+		if(!QDELETED(lieutenant) && lieutenant.stat == CONSCIOUS)
+			return TRUE
+	return FALSE
+
+/datum/quest/kill/notorious_bounty/check_completion()
+	return ..() && !lieutenants_standing()
+
+/datum/quest/kill/notorious_bounty/proc/check_gang_beaten()
+	if(complete || failed || !check_completion())
+		return
+	if(party_down_since && (!outlaws_down_since || outlaws_down_since > party_down_since))
+		return
+	mark_complete()
+
+/datum/quest/kill/notorious_bounty/on_hunt_timeout(force = FALSE)
+	if(!complete && !failed && progress_current >= progress_required)
+		mark_complete()
+		return
+	return ..()
 
 /datum/quest/kill/notorious_bounty/proc/get_engaged_hunters()
 	. = list()
@@ -299,9 +323,9 @@ GLOBAL_LIST_EMPTY(notorious_roll_tokens)
 	else
 		. = "Slay the target, but be warned! They are rumored to be a truly formidable opponent! Bringing two is recommended."
 	if(lieutenants == 1)
-		. += " A lieutenant accompanies them."
+		. += " A lieutenant accompanies them and must also be brought down."
 	else if(lieutenants > 1)
-		. += " [lieutenants] lieutenants accompanies them."
+		. += " [lieutenants] lieutenants accompany them and must also be brought down."
 
 /datum/quest/kill/notorious_bounty/get_extra_explanation()
 	. = list()
@@ -917,6 +941,7 @@ GLOBAL_LIST_EMPTY(notorious_roll_tokens)
 			return
 	if(!complete && !failed)
 		check_party_wipe()
+		check_gang_beaten()
 
 /datum/quest/kill/notorious_bounty/proc/engage_hunters()
 	for(var/mob/living/M as anything in get_hunting_party())
@@ -1151,6 +1176,14 @@ GLOBAL_LIST_EMPTY(notorious_roll_tokens)
 				continue
 			if(M.ai_controller.blackboard[BB_TARGETTING_DATUM] != interference_targetting)
 				M.ai_controller.set_blackboard_key(BB_TARGETTING_DATUM, interference_targetting)
+			if(M.ai_controller.blackboard[BB_PURSUIT_TARGET] != intruder)
+				M.ai_controller.set_blackboard_key(BB_PURSUIT_TARGET, intruder)
+			var/atom/current_target = M.ai_controller.blackboard[BB_BASIC_MOB_CURRENT_TARGET]
+			if(!current_target)
+				M.ai_controller.remember_target_at(intruder)
+				M.ai_controller.search_for_target(intruder)
+			else if(current_target == intruder)
+				M.ai_controller.remember_target_at(intruder)
 			var/datum/component/ai_aggro_system/aggro = M.GetComponent(/datum/component/ai_aggro_system)
 			if(!aggro)
 				continue

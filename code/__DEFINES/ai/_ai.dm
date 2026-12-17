@@ -95,6 +95,7 @@
 #define BB_TARGET_LAST_SEEN_TURF	"target_last_seen_turf"
 #define BB_TARGET_LAST_SEEN_TIME	"target_last_seen_time"
 #define BB_TARGET_SEARCH_TURF		"target_search_turf"
+#define BB_PURSUIT_TARGET			"pursuit_target"
 #define AI_TARGET_SIGHT_MEMORY		(5 SECONDS)
 #define AI_HOT_PURSUIT_GRACE		(15 SECONDS)
 
