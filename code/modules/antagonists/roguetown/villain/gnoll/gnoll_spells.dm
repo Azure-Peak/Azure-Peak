@@ -599,10 +599,8 @@
 
 			to_chat(owner, span_notice("You begin to consume [corpse.name]."))
 			if(do_after(owner, 20 SECONDS, cocoon || corpse) && !QDELETED(corpse))
-				corpse.spill_embedded_objects()
 				corpse.unequip_everything()
-				corpse.add_splatter_floor()
-				qdel(corpse)
+				corpse.gib_without_throwing()
 				if(cocoon)
 					qdel(cocoon)
 				to_chat(owner, span_notice("You finish consuming [corpse.name], restoring your physical form."))
