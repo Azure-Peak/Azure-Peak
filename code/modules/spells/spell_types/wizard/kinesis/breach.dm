@@ -2,7 +2,7 @@
 	button_icon = 'icons/mob/actions/mage_kinesis.dmi'
 	name = "Breach"
 	expose_caster_on_deflect = FALSE
-	desc = "Compress force onto a 3x3 area, with more damage in the center. It is telegraphed and can be walked out of. It will render struck target VULNERABLE. In Single mode, it hits one tile, with a shorter cooldown and a lower cost.\n\n\
+	desc = "Compress force onto a 3x3 area, with more damage in the center. It is telegraphed and can be walked out of. It will render struck target VULNERABLE. In Single mode, it hits one tile, with a faster charge, a shorter cooldown and a lower cost.\n\n\
 	Deals PIERCING damage and can bleed."
 	button_icon_state = "crush"
 	sound = 'sound/magic/repulse.ogg'
@@ -21,7 +21,7 @@
 
 	charge_required = TRUE
 	weapon_cast_penalized = TRUE
-	charge_time = CHARGETIME_POKE
+	charge_time = CHARGETIME_MINOR
 	charge_swingdelay_type = SWINGDELAY_PENALTY
 	hold_drain = 1
 	charge_slowdown = CHARGING_SLOWDOWN_SMALL
@@ -42,8 +42,8 @@
 	var/vulnerable_time = 4 SECONDS
 	var/chant_root = "Conterere"
 	modes = list(
-		list("name" = "Mass", "tag" = "MSS", "maptext_x" = 5, "radius" = 1, "cooldown" = 8 SECONDS, "cost" = SPELLCOST_MINOR_AOE, "telegraph" = TELEGRAPH_SKILLSHOT, "chant" = "Multos"),
-		list("name" = "Single", "tag" = "SNG", "maptext_x" = 5, "radius" = 0, "cooldown" = 6 SECONDS, "cost" = SPELLCOST_MINOR_PROJECTILE, "telegraph" = TELEGRAPH_SKILLSHOT, "chant" = "Unum"),
+		list("name" = "Mass", "tag" = "MSS", "maptext_x" = 5, "radius" = 1, "cooldown" = 8 SECONDS, "cost" = SPELLCOST_MINOR_AOE, "charge" = CHARGETIME_MINOR, "telegraph" = TELEGRAPH_SKILLSHOT, "chant" = "Multos"),
+		list("name" = "Single", "tag" = "SNG", "maptext_x" = 5, "radius" = 0, "cooldown" = 5.5 SECONDS, "cost" = SPELLCOST_MINOR_PROJECTILE, "charge" = CHARGETIME_POKE, "telegraph" = TELEGRAPH_SKILLSHOT, "chant" = "Unum"),
 	)
 
 /datum/action/cooldown/spell/breach/apply_mode()
