@@ -504,3 +504,8 @@
   radarseas:
   - code_imp: combat_manic track ingame correctly says what song it is for combat
       music selection. + credits file updated.
+2026-12-17:
+  JustSomeGalSS13:
+  - rscadd: The job title for Routier is singular now, rather than plural
+  WeNeedMorePhoron:
+  - rscdel: Bombs thrown by non-ckey mobs no longer post admin log
