@@ -151,6 +151,27 @@
 	desc = "Your attacks have less recovery time but are less accurate.\nDrains extra stamina from anyone dodging you, most of all while their dodge is fresh. Does not work with a HEAVY balanced weapon."
 	icon_state = "rmbswift"
 
+/datum/rmb_intent/swift/special_attack(mob/living/user, atom/target)
+
+	var/turf/clicked_on = target
+	if(!isturf(target))
+		clicked_on = get_turf(target)
+
+	var/turf/target_turf
+	if(!isturf(target))
+		target_turf = get_turf(target)
+	if(!target_turf)
+		return
+
+	if(target_turf.density)
+		return
+
+	for(var/obj/structure/S in target_turf.contents)
+		if(S && S.density)
+			return
+
+
+
 /datum/rmb_intent/special
 	name = "special"
 	desc = "(RMB WHILE DEFENSE IS ACTIVE) A special attack that depends on the type of weapon you are using."
