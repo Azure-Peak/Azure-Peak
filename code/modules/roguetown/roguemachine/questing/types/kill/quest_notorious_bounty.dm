@@ -148,7 +148,8 @@ GLOBAL_LIST_EMPTY(notorious_roll_tokens)
 		combatant.hunt_tick()
 	whisper_boss_location()
 	check_hunt_engaged()
-	check_party_wipe()
+	if(!ground_active)
+		check_party_wipe()
 
 /datum/quest/kill/notorious_bounty/proc/check_party_wipe()
 	if(outlaws_standing())
@@ -914,6 +915,8 @@ GLOBAL_LIST_EMPTY(notorious_roll_tokens)
 		hunter_fled(M)
 		if(!ground_active)
 			return
+	if(!complete && !failed)
+		check_party_wipe()
 
 /datum/quest/kill/notorious_bounty/proc/engage_hunters()
 	for(var/mob/living/M as anything in get_hunting_party())
