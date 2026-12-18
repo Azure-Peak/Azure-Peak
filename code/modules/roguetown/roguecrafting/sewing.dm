@@ -1851,6 +1851,25 @@
 	tools = list(/obj/item/needle)
 	craftdiff = 5
 
+/datum/crafting_recipe/roguetown/sewing/noblejacket
+	name = "imperial jacket"
+	category = "Robes"
+	result = list(/obj/item/clothing/suit/roguetown/armor/leather/jacket/noble)
+	reqs = list(/obj/item/natural/cloth = 3,
+				/obj/item/natural/fibers = 2,
+				/obj/item/natural/silk = 2)
+	tools = list(/obj/item/needle)
+	craftdiff = 4
+
+/datum/crafting_recipe/roguetown/sewing/nobleshirt
+	name = "imperial shirt"
+	category = "Robes"
+	result = list(/obj/item/clothing/suit/roguetown/shirt/noble)
+	reqs = list(/obj/item/natural/cloth = 1,
+				/obj/item/natural/silk = 1)
+	tools = list(/obj/item/needle)
+	craftdiff = 3
+
 /datum/crafting_recipe/roguetown/sewing/buttonedlongcoat
 	name = "plague coat"
 	category = "Robes"

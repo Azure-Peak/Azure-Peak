@@ -24,6 +24,11 @@
 	path = /obj/item/clothing/suit/roguetown/shirt/undershirt/puritan
 	sort_category = "Shirts"
 
+/datum/loadout_item/formalsilks
+	name = "Imperial Shirt"
+	path = /obj/item/clothing/suit/roguetown/shirt/noble
+	sort_category = "Shirts"
+
 /datum/loadout_item/longshirt
 	name = "Shirt"
 	path = /obj/item/clothing/suit/roguetown/shirt/undershirt/black
