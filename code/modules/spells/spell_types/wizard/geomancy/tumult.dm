@@ -43,7 +43,7 @@
 
 	impact_radius = 1
 	default_maptext_x = 5
-	modes = list(list("tag" = "CAIRN", "name" = "Cairn", "invocation" = "Surge, Terra!"), list("tag" = "RAMSTAM", "name" = "Ramstam", "invocation" = "Volve!"))
+	modes = list(list("tag" = "CAIRN", "name" = "Cairn", "invocation" = "Surge, Terra!"), list("tag" = "RAM", "name" = "Ramstam", "invocation" = "Volve!"))
 	var/erupt_cooldown = 10 SECONDS
 	var/charge_cooldown = 12 SECONDS
 
