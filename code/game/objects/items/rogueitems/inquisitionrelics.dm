@@ -1056,7 +1056,7 @@ Inquisitorial armory down here
 		to_chat(user, span_danger("I [pick("garrote", "asphyxiate")] [C]!"))
 		user.changeNext_move(CLICK_CD_RESIST)	//Stops spam for choking.
 
- // Black Bag.
+// Black Bag.
 	// Like the regular bag, but forceable onto someone else's head.
 	// Also works as invulnerable head protection, to prevent easier cases of cheesing.
 /obj/item/clothing/head/inqarticles/blackbag
