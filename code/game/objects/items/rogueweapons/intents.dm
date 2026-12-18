@@ -146,7 +146,7 @@
 		inspec += "\n[desc]"
 	var/damage_type = get_damage_type()
 	if(damage_type)
-		inspec += "\n<b>Damage Type:</b> [uppertext(damage_type)]"
+		inspec += "\n<b>Damage Type:</b> [capitalize(damage_type)]"
 	if(reach != 1)
 		inspec += "\n<b>Reach:</b> [reach] paces"
 	if(effective_range)

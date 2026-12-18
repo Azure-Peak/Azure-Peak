@@ -145,7 +145,7 @@
 		damage_type = intent_datum.get_damage_type()
 	var/list/details = list("[intent_name]")
 	if(damage_type)
-		details += uppertext(damage_type)
+		details += capitalize(damage_type)
 	if(damfactor != 1)
 		details += "Damage x[damfactor]"
 	if(penfactor > PEN_NONE)
