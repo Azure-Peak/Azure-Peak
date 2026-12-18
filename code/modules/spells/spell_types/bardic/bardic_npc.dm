@@ -41,7 +41,7 @@
 	if(playing && (world.time < playing.next_use_time || playing.npc_song_value(target) >= value))
 		return 0
 	for(var/datum/action/cooldown/spell/song/song in bard.actions)
-		if(song != src && song.npc_song_value(target) > value)
+		if(song != src && world.time >= song.next_use_time && song.npc_song_value(target) > value)
 			return 0
 	return SONG_NPC_SCORE
 
@@ -74,6 +74,10 @@
 		if(member.stamina >= member.max_stamina * SONG_NPC_TIRED_RATIO)
 			return SONG_NPC_VALUE_TIRED
 	return 0
+
+/datum/action/cooldown/spell/song/recovery_song/npc_within_reserve(datum/ai_controller/controller)
+	var/mob/living/bard = owner
+	return isliving(bard) && bard.stamina + npc_stamina_cost() < bard.max_stamina
 
 /datum/action/cooldown/spell/rhythm
 	npc_max_range = RHYTHM_NPC_RANGE

@@ -77,8 +77,13 @@
 		if(member == holder || member.stat == DEAD || (member in audience))
 			continue
 		audience += member
+		RegisterSignal(member, COMSIG_QDELETING, PROC_REF(on_member_deleted), override = TRUE)
 	var/datum/status_effect/buff/playing_melody/melody = locate() in holder.status_effects
 	melody?.apply_song_effects(holder)
+
+/datum/inspiration/proc/on_member_deleted(datum/source)
+	SIGNAL_HANDLER
+	audience -= source
 
 /mob/living/carbon/human/proc/in_audience(mob/living/carbon/human/audiencee)
 	if(!src.inspiration)

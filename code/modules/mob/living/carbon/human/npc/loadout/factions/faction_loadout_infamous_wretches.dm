@@ -331,12 +331,6 @@
 	loadouts = list(
 		/datum/npc_loadout/armor/light/wretch_maestro,
 		/datum/npc_loadout/weapon/wretch_maestro/busker,
-		list(
-			/datum/npc_loadout/kit/wretch_maestro_song/resolute_refrain = 1,
-			/datum/npc_loadout/kit/wretch_maestro_song/accelakathist = 1,
-			/datum/npc_loadout/kit/wretch_maestro_song/fervor = 1,
-			/datum/npc_loadout/kit/wretch_maestro_song/rejuvenation = 1,
-		),
 		/datum/npc_loadout/kit/infamous_satchel,
 	)
 
@@ -344,12 +338,6 @@
 	loadouts = list(
 		/datum/npc_loadout/armor/light/wretch_maestro,
 		/datum/npc_loadout/weapon/wretch_maestro/cacophonist,
-		list(
-			/datum/npc_loadout/kit/wretch_maestro_song/resolute_refrain = 1,
-			/datum/npc_loadout/kit/wretch_maestro_song/accelakathist = 1,
-			/datum/npc_loadout/kit/wretch_maestro_song/fervor = 1,
-			/datum/npc_loadout/kit/wretch_maestro_song/rejuvenation = 1,
-		),
 		/datum/npc_loadout/kit/infamous_satchel,
 	)
 
@@ -358,12 +346,6 @@
 	loadouts = list(
 		/datum/npc_loadout/armor/light/wretch_maestro,
 		/datum/npc_loadout/weapon/wretch_maestro/boomwhacker,
-		list(
-			/datum/npc_loadout/kit/wretch_maestro_song/resolute_refrain = 1,
-			/datum/npc_loadout/kit/wretch_maestro_song/accelakathist = 1,
-			/datum/npc_loadout/kit/wretch_maestro_song/fervor = 1,
-			/datum/npc_loadout/kit/wretch_maestro_song/rejuvenation = 1,
-		),
 		/datum/npc_loadout/kit/infamous_satchel,
 	)
 
@@ -828,6 +810,10 @@
 		/datum/action/cooldown/spell/projectile/vicious_mockery,
 		/datum/action/cooldown/spell/rhythm/resonating,
 		/datum/action/cooldown/spell/rhythm/regenerating,
+		/datum/action/cooldown/spell/rhythm/frigid,
+		/datum/action/cooldown/spell/song/accelakathist,
+		/datum/action/cooldown/spell/song/fervor_song,
+		/datum/action/cooldown/spell/song/recovery_song,
 	)
 	r_hand = list(
 		/obj/item/rogue/instrument/lute,
@@ -853,12 +839,6 @@
 		/datum/skill/combat/swords = SKILL_LEVEL_EXPERT,
 		/datum/skill/combat/whipsflails = SKILL_LEVEL_EXPERT,
 	)
-	spells = list(
-		/datum/action/cooldown/spell/projectile/vicious_mockery,
-		/datum/action/cooldown/spell/rhythm/resonating,
-		/datum/action/cooldown/spell/rhythm/regenerating,
-		/datum/action/cooldown/spell/rhythm/frigid,
-	)
 	l_hand = list(
 		/obj/item/rogueweapon/sword,
 		/obj/item/rogueweapon/whip/triumph,
@@ -872,21 +852,6 @@
 		/datum/skill/combat/wrestling = SKILL_LEVEL_EXPERT,
 	)
 	l_hand = /obj/item/rogueweapon/katar
-
-/datum/npc_loadout/kit/wretch_maestro_song
-	abstract_type = /datum/npc_loadout/kit/wretch_maestro_song
-
-/datum/npc_loadout/kit/wretch_maestro_song/resolute_refrain
-	spells = list(/datum/action/cooldown/spell/song/resolute_refrain)
-
-/datum/npc_loadout/kit/wretch_maestro_song/accelakathist
-	spells = list(/datum/action/cooldown/spell/song/accelakathist)
-
-/datum/npc_loadout/kit/wretch_maestro_song/fervor
-	spells = list(/datum/action/cooldown/spell/song/fervor_song)
-
-/datum/npc_loadout/kit/wretch_maestro_song/rejuvenation
-	spells = list(/datum/action/cooldown/spell/song/rejuvenation_song)
 
 /datum/npc_loadout/weapon/wretch_heretic_azurcaephan
 	abstract_type = /datum/npc_loadout/weapon/wretch_heretic_azurcaephan
