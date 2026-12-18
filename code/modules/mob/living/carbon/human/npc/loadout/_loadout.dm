@@ -39,6 +39,7 @@ GLOBAL_LIST_INIT(npc_patron_amulets, list(
 	/datum/patron/divine/ravox = /obj/item/clothing/neck/roguetown/psicross/ravox,
 	/datum/patron/divine/astrata = /obj/item/clothing/neck/roguetown/psicross/astrata,
 	/datum/patron/divine/malum = /obj/item/clothing/neck/roguetown/psicross/malum,
+	/datum/patron/divine/noc = /obj/item/clothing/neck/roguetown/psicross/noc,
 ))
 
 GLOBAL_LIST_INIT(npc_gronn_talismans, list(
@@ -102,6 +103,7 @@ GLOBAL_LIST_INIT(npc_parts, build_npc_parts())
 	var/list/spells
 	var/spellblade_chant
 	var/miracle_tier
+	var/bard_tier
 
 	var/head
 	var/mask

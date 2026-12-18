@@ -50,6 +50,7 @@
 		/mob/living/carbon/human/species/human/northern/ruma_gunin = 6,
 		/mob/living/carbon/human/species/human/northern/wretch_free_blade = 6,
 		/mob/living/carbon/human/species/human/northern/wretch_mistwalker = 6,
+		/mob/living/carbon/human/species/human/northern/wretch_heretic_azurcaephan = 6,
 	)
 	infamous_support_types = list(
 		/mob/living/carbon/human/species/human/northern/steppesman_druzhina = 1,

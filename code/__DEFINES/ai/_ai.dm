@@ -142,6 +142,7 @@
 #define BB_CASTER_BIG_READY_AT			"caster_big_ready_at"
 #define BB_CASTER_HOLD_UNTIL			"caster_hold_until"
 #define BB_CASTER_MELEE					"caster_melee"
+#define BB_CASTER_LAST_FIGHT			"caster_last_fight"
 #define BB_MELEE_CLOSE_IN_UNTIL			"melee_close_in_until"
 #define BB_NPC_WINDED					"npc_winded"
 #define BB_NPC_WINDED_AT				"npc_winded_at"

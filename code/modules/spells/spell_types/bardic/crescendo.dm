@@ -4,9 +4,10 @@
 #define CRESCENDO_FILTER "crescendo_glow"
 
 /// Get the 3x3 grid of turfs in front of the user (3 deep, 3 wide)
-/proc/get_frontal_turfs(mob/living/user)
+/proc/get_frontal_turfs(mob/living/user, facing)
 	var/list/turfs = list()
-	var/facing = user.dir
+	if(!facing)
+		facing = user.dir
 	var/left = turn(facing, 90)
 	var/right = turn(facing, -90)
 	var/turf/center = get_turf(user)

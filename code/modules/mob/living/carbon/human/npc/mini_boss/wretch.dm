@@ -94,3 +94,77 @@
 /mob/living/carbon/human/species/human/northern/wretch_poacher/after_creation()
 	..()
 	def_intent_change(INTENT_DODGE)
+
+/mob/living/carbon/human/species/elf/wood/wretch_pariah
+	npc_tactics = NPC_TACTICS_ELITE
+	ai_controller = /datum/ai_controller/human_npc/caster/melee
+	faction = list(FACTION_DUNDEAD)
+	ambushable = FALSE
+	d_intent = INTENT_PARRY
+	threat_point = THREAT_APEX
+	boss_class = BOSS_CLASS_PARIAH
+	boss_name_file = "strings/rt/names/elf/elfwm.txt"
+	boss_female_name_file = "strings/rt/names/elf/elfwf.txt"
+	npc_archetype = /datum/npc_archetype/infamous/wretch/pariah/mixed
+
+/mob/living/carbon/human/species/elf/wood/wretch_pariah/after_creation()
+	..()
+	def_intent_change(HAS_TRAIT(src, TRAIT_DODGEEXPERT) ? INTENT_DODGE : INTENT_PARRY)
+
+/mob/living/carbon/human/species/human/northern/wretch_maestro
+	npc_tactics = NPC_TACTICS_ELITE
+	ai_controller = /datum/ai_controller/human_npc/caster/melee
+	faction = list(FACTION_DUNDEAD)
+	ambushable = FALSE
+	d_intent = INTENT_DODGE
+	threat_point = THREAT_APEX
+	boss_class = BOSS_CLASS_MAESTRO
+	npc_archetype = /datum/npc_archetype/infamous/wretch/maestro/mixed
+
+/mob/living/carbon/human/species/human/northern/wretch_maestro/after_creation()
+	..()
+	def_intent_change(INTENT_DODGE)
+	if(inspiration)
+		inspiration.allegro_enabled = TRUE
+
+/mob/living/carbon/human/species/human/northern/wretch_heretic_azurcaephan
+	npc_tactics = NPC_TACTICS_ELITE
+	ai_controller = /datum/ai_controller/human_npc/caster/melee
+	faction = list(FACTION_DUNDEAD)
+	ambushable = FALSE
+	d_intent = INTENT_PARRY
+	threat_point = THREAT_APEX
+	boss_class = BOSS_CLASS_HERETIC_AZURCAEPHAN
+	npc_archetype = /datum/npc_archetype/infamous/wretch/heretic_azurcaephan/mixed
+
+/mob/living/carbon/human/species/human/northern/wretch_heretic_azurcaephan/after_creation()
+	..()
+	def_intent_change(INTENT_PARRY)
+
+/mob/living/carbon/human/species/human/northern/wretch_heretic_spellfist
+	npc_tactics = NPC_TACTICS_ELITE
+	ai_controller = /datum/ai_controller/human_npc/caster/melee
+	faction = list(FACTION_DUNDEAD)
+	ambushable = FALSE
+	d_intent = INTENT_PARRY
+	threat_point = THREAT_APEX
+	boss_class = BOSS_CLASS_HERETIC_SPELLFIST
+	npc_archetype = /datum/npc_archetype/infamous/wretch/heretic_spellfist
+
+/mob/living/carbon/human/species/human/northern/wretch_heretic_spellfist/after_creation()
+	..()
+	def_intent_change(INTENT_PARRY)
+
+/mob/living/carbon/human/species/human/northern/wretch_rogue_mage
+	npc_tactics = NPC_TACTICS_ELITE
+	ai_controller = /datum/ai_controller/human_npc/caster
+	faction = list(FACTION_DUNDEAD)
+	ambushable = FALSE
+	d_intent = INTENT_PARRY
+	threat_point = THREAT_APEX
+	boss_class = BOSS_CLASS_ROGUE_MAGE
+	npc_archetype = /datum/npc_archetype/infamous/wretch/rogue_mage
+
+/mob/living/carbon/human/species/human/northern/wretch_rogue_mage/after_creation()
+	..()
+	def_intent_change(INTENT_PARRY)

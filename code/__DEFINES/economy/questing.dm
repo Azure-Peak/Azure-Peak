@@ -439,6 +439,11 @@
 #define BOSS_CLASS_DESERTER "deserter"
 #define BOSS_CLASS_DISGRACED_KNIGHT "disgraced_knight"
 #define BOSS_CLASS_MISTWALKER "mistwalker"
+#define BOSS_CLASS_PARIAH "pariah"
+#define BOSS_CLASS_MAESTRO "maestro"
+#define BOSS_CLASS_HERETIC_AZURCAEPHAN "heretic_azurcaephan"
+#define BOSS_CLASS_HERETIC_SPELLFIST "heretic_spellfist"
+#define BOSS_CLASS_ROGUE_MAGE "rogue_mage"
 
 #define NOTORIOUS_BOUNTY_TRIUMPH 1
 #define NOTORIOUS_BOUNTY_ENGAGE_RANGE 10

@@ -11,19 +11,25 @@
 #define CASTER_TIRED_RATIO 0.4
 #define CASTER_TIRED_CAST_GAP (4 SECONDS)
 #define NPC_LEAD_MOVE_WINDOW (1 SECONDS)
+#define NPC_REST_CAST_DELAY (10 SECONDS)
 
 /datum/ai_planning_subtree/spell_rotation
 	var/target_key = BB_BASIC_MOB_CURRENT_TARGET
 	var/spell_key = BB_CHOSEN_ACTION
 	var/cast_behavior = /datum/ai_behavior/targeted_mob_ability/spell_rotation
+	var/rest_behavior = /datum/ai_behavior/targeted_mob_ability
 	var/score_floor = 20
 	var/score_jitter = 10
 
 /datum/ai_planning_subtree/spell_rotation/SelectBehaviors(datum/ai_controller/controller, seconds_per_tick)
 	var/mob/living/target = controller.blackboard[target_key]
 	var/mob/living/caster = controller.pawn
-	if(!isliving(target) || target.stat == DEAD || !isliving(caster) || caster.doing)
+	if(!isliving(caster) || caster.doing)
 		return
+	if(!isliving(target) || target.stat == DEAD)
+		select_rest_cast(controller, caster)
+		return
+	controller.blackboard[BB_CASTER_LAST_FIGHT] = world.time
 	if(world.time < controller.blackboard[BB_CASTER_NEXT_CAST])
 		return
 	if(world.time < controller.blackboard[BB_NPC_INPUT_FREE_AT])
@@ -56,6 +62,17 @@
 	controller.set_blackboard_key(spell_key, best)
 	controller.set_blackboard_key(BB_CASTER_SPELL_TARGET, best_target)
 	controller.queue_behavior(cast_behavior, spell_key, BB_CASTER_SPELL_TARGET)
+
+/datum/ai_planning_subtree/spell_rotation/proc/select_rest_cast(datum/ai_controller/controller, mob/living/caster)
+	if(world.time < controller.blackboard[BB_CASTER_LAST_FIGHT] + NPC_REST_CAST_DELAY)
+		return
+	for(var/datum/action/cooldown/spell/spell in caster.actions)
+		if(!spell.npc_rest_cast() || !spell.IsAvailable())
+			continue
+		controller.set_blackboard_key(spell_key, spell)
+		controller.set_blackboard_key(BB_CASTER_SPELL_TARGET, caster)
+		controller.queue_behavior(rest_behavior, spell_key, BB_CASTER_SPELL_TARGET)
+		return
 
 /datum/ai_behavior/targeted_mob_ability/spell_rotation
 	action_cooldown = 1 SECONDS
@@ -151,6 +168,9 @@
 
 /datum/action/cooldown/spell/proc/npc_after_cast(datum/ai_controller/controller)
 	return
+
+/datum/action/cooldown/spell/proc/npc_rest_cast()
+	return FALSE
 
 /datum/action/cooldown/spell/can_use(atom/target)
 	if(npc_requires_bound_weapon && (!ishuman(owner) || !arcyne_get_weapon(owner)))
@@ -328,3 +348,4 @@
 #undef CASTER_TIRED_RATIO
 #undef CASTER_TIRED_CAST_GAP
 #undef NPC_LEAD_MOVE_WINDOW
+#undef NPC_REST_CAST_DELAY

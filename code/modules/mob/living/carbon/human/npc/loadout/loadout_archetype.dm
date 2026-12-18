@@ -112,6 +112,7 @@ GLOBAL_LIST_INIT(npc_crafting_skills, list(
 	grant_magic_aspect(H, outfit.loadouts)
 	grant_npc_miracles(H, outfit.loadouts)
 	grant_loadout_spells(H, outfit.loadouts)
+	grant_npc_inspiration(H, outfit.loadouts)
 	apply_stat_modifiers(H)
 	if(npc_body)
 		npc_body.apply_appearance(H)
@@ -255,6 +256,26 @@ GLOBAL_LIST_INIT(npc_crafting_skills, list(
 		return
 	if(!H.grant_npc_miracle_tier(tier))
 		stack_trace("npc archetype [type] grants miracles but its patron has none")
+
+/datum/npc_archetype/proc/grant_npc_inspiration(mob/living/carbon/human/H, list/loadout_types)
+	if(!H)
+		return
+	var/tier
+	for(var/path in loadout_types)
+		var/datum/npc_loadout/loadout = get_npc_part(path)
+		if(isnull(loadout?.bard_tier))
+			continue
+		tier = isnull(tier) ? loadout.bard_tier : max(tier, loadout.bard_tier)
+	if(isnull(tier))
+		return
+	var/datum/inspiration/inspiration = H.inspiration || new /datum/inspiration(H)
+	inspiration.grant_inspiration(H, tier)
+	if(!inspiration.rhythm_tracker && (locate(/datum/action/cooldown/spell/rhythm) in H.actions))
+		inspiration.rhythm_tracker = new /datum/rhythm_tracker()
+	for(var/datum/action/cooldown/spell/rhythm/rhythm in H.actions)
+		rhythm.tracker = inspiration.rhythm_tracker
+	for(var/datum/action/cooldown/spell/song/song in H.actions)
+		inspiration.songsbought++
 
 /mob/living/carbon/human/proc/grant_npc_miracle_tier(tier)
 	var/datum/patron/god = patron

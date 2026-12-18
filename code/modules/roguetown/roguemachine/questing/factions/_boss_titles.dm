@@ -73,6 +73,11 @@ GLOBAL_LIST_INIT(boss_class_titles, list(
 	BOSS_CLASS_DESERTER = list("%N the Deserter"),
 	BOSS_CLASS_DISGRACED_KNIGHT = list("%N the Disgraced Knight"),
 	BOSS_CLASS_MISTWALKER = list("%N the Mistwalker"),
+	BOSS_CLASS_PARIAH = list("%N the Pariah"),
+	BOSS_CLASS_MAESTRO = list("%N the Maestro"),
+	BOSS_CLASS_HERETIC_AZURCAEPHAN = list("%N the Heretic", "%N the Azurcaephan"),
+	BOSS_CLASS_HERETIC_SPELLFIST = list("%N the Heretic", "%N the Spellfist"),
+	BOSS_CLASS_ROGUE_MAGE = list("%N the Rogue Mage"),
 ))
 
 GLOBAL_LIST_INIT(boss_female_only_titles, list("Matron %N"))

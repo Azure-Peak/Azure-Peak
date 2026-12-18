@@ -497,7 +497,17 @@ GLOBAL_LIST_EMPTY(notorious_roll_tokens)
 	total_spawned_tp += initial_threat_point(goon.type)
 	if(proclaimed || gang_steel_kit)
 		ADD_TRAIT(goon, TRAIT_NPC_STEEL_KIT, CONTRACT_SPAWN_TRAIT)
+	addtimer(CALLBACK(src, PROC_REF(fill_bard_audiences)), QUEST_BOSS_RENAME_DELAY, TIMER_UNIQUE | TIMER_OVERRIDE)
 	return goon
+
+/datum/quest/kill/notorious_bounty/proc/fill_bard_audiences()
+	var/list/gang = list()
+	for(var/datum/weakref/W as anything in boss_refs + lieutenant_refs + goon_refs)
+		var/mob/living/carbon/human/member = W.resolve()
+		if(istype(member) && !QDELETED(member) && member.stat != DEAD)
+			gang |= member
+	for(var/mob/living/carbon/human/bard as anything in gang)
+		bard.inspiration?.fill_audience(gang)
 
 /datum/quest/kill/notorious_bounty/proc/pick_arrival_turf()
 	var/obj/effect/landmark/quest_spawner/landmark = pending_landmark_ref?.resolve()
@@ -558,6 +568,7 @@ GLOBAL_LIST_EMPTY(notorious_roll_tokens)
 		leash_origin = get_turf(boss)
 	addtimer(CALLBACK(src, PROC_REF(rename_quest_boss), boss_ref, outlaw_name), QUEST_BOSS_RENAME_DELAY)
 	addtimer(CALLBACK(src, PROC_REF(preserve_boss_corpse), boss_ref), QUEST_BOSS_RENAME_DELAY)
+	addtimer(CALLBACK(src, PROC_REF(fill_bard_audiences)), QUEST_BOSS_RENAME_DELAY, TIMER_UNIQUE | TIMER_OVERRIDE)
 	return boss
 
 /datum/quest/kill/notorious_bounty/proc/boss_pool_of(datum/quest_faction/F)
