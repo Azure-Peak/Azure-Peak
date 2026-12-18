@@ -1,0 +1,5 @@
+author: "OrbisAnima"
+delete-after: True
+changes:
+  - qol: "Mortar capacity buffed to 120. Juicing stuff now results in 30 units instead of 25."
+  - rscadd: "Sugar, Pepper and Peppercorn now can be grinded to get their reagents, should you desire it."

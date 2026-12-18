@@ -11,6 +11,7 @@
 	grid_width = 64
 	grid_height = 32
 	obj_flags = UNIQUE_RENAME
+	var/loaded_grid_width = 512
 
 
 /obj/item/cooking/platter/get_mechanics_examine(mob/user)
@@ -18,6 +19,19 @@
 	. += span_info("Left-click a platter with food to 'plate' it up. This will also effectively prevent the food from rotting, while plated.")
 	. += span_info("Can be renamed with a feather. Name will be overridden by plating or finishing food.")
 	. += span_info("Plated food is preferred by nobility. Left-clicking plated food with a fork will allow you to eat it more elegantly.")
+	. += span_info("A platter with food on it is too big to stow in a bag. Carry it by hand or on a tray.")
+
+/obj/item/cooking/platter/Entered(atom/movable/AM, atom/oldLoc)
+	. = ..()
+	update_grid_size()
+
+/obj/item/cooking/platter/Exited(atom/movable/AM, atom/newLoc)
+	. = ..()
+	update_grid_size(AM)
+
+/obj/item/cooking/platter/proc/update_grid_size(atom/movable/leaving)
+	grid_width = length(contents - leaving) ? loaded_grid_width : initial(grid_width)
+	grid_height = initial(grid_height)
 
 /*
 NEW SYSTEM

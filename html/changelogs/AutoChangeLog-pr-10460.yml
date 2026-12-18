@@ -1,0 +1,4 @@
+author: "changelingonberry"
+delete-after: True
+changes:
+  - qol: "Examining an item shows the space it takes in the inventory grid instead of pixel sizes."
