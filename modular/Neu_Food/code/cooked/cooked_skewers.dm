@@ -10,6 +10,7 @@
 	rotprocess = SHELFLIFE_DECENT
 	dish_type = DISH_MEAT
 	cooked_smell = /datum/pollutant/food/fried_meat
+	list_reagents = list(/datum/reagent/consumable/nutriment = NUTRITION_THREE_QUARTER_MEAL)
 
 /obj/item/reagent_containers/food/snacks/rogue/skewer/rat
 	name = "rous skewer"
@@ -17,7 +18,7 @@
 	icon_state = "cooked_skewer_rat"
 	faretype = FARE_POOR
 	tastes = list("charred rous" = 1)
-	bonus_reagents = list(/datum/reagent/consumable/nutriment = NUTRITION_HALF_MEAL)
+	list_reagents = list(/datum/reagent/consumable/nutriment = NUTRITION_HALF_MEAL)
 
 /obj/item/reagent_containers/food/snacks/rogue/skewer/meat
 	name = "meat skewer"
@@ -25,7 +26,6 @@
 	icon_state = "cooked_skewer_meat"
 	faretype = FARE_NEUTRAL
 	tastes = list("smoky meat" = 1)
-	bonus_reagents = list(/datum/reagent/consumable/nutriment = NUTRITION_THREE_QUARTER_MEAL)
 
 /obj/item/reagent_containers/food/snacks/rogue/skewer/sausage
 	name = "sausage skewer"
@@ -35,14 +35,14 @@
 	dish_type = DISH_MEAT|DISH_POULTRY|DISH_SEAFOOD
 	faretype = FARE_NEUTRAL
 	tastes = list("smoky sausage" = 1)
-	bonus_reagents = list(/datum/reagent/consumable/nutriment = NUTRITION_THREE_QUARTER_MEAL)
+	list_reagents = list(/datum/reagent/consumable/nutriment = NUTRITION_FULL_MEAL)
+	rotprocess = SHELFLIFE_EXTREME
 
 /obj/item/reagent_containers/food/snacks/rogue/skewer/meatveg
 	abstract_type = /obj/item/reagent_containers/food/snacks/rogue/skewer/meatveg
 	dish_type = DISH_MEAT|DISH_VEGETABLE
 	faretype = FARE_FINE
 	eat_effect = /datum/status_effect/buff/snackbuff
-	bonus_reagents = list(/datum/reagent/consumable/nutriment = NUTRITION_THREE_QUARTER_MEAL)
 
 /obj/item/reagent_containers/food/snacks/rogue/skewer/meatveg/corn
 	name = "meat and maize skewer"
@@ -71,7 +71,6 @@
 	eat_effect = /datum/status_effect/buff/snackbuff
 	cooked_smell = /datum/pollutant/food/fried_onion
 	tastes = list("charred vegetables" = 1)
-	bonus_reagents = list(/datum/reagent/consumable/nutriment = NUTRITION_THREE_QUARTER_MEAL)
 
 /obj/item/reagent_containers/food/snacks/rogue/skewer/lula
 	name = "lula kebab"
@@ -81,7 +80,7 @@
 	cuisine = CUISINE_RANESHENI
 	eat_effect = /datum/status_effect/buff/mealbuff
 	tastes = list("spiced mince" = 1, "grilled onion" = 1)
-	bonus_reagents = list(/datum/reagent/consumable/nutriment = NUTRITION_FULL_MEAL)
+	list_reagents = list(/datum/reagent/consumable/nutriment = NUTRITION_FULL_MEAL)
 
 /obj/item/reagent_containers/food/snacks/rogue/skewer/lula/tomato
 	name = "tomato lula kebab"

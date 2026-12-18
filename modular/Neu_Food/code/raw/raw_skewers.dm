@@ -7,6 +7,14 @@
 	faretype = FARE_IMPOVERISHED
 	eat_effect = /datum/status_effect/debuff/uncookedfood
 
+/obj/item/reagent_containers/food/snacks/rogue/skewer/raw/rat
+	name = "raw rous skewer"
+	desc = "Two rous threaded onto a stake, waiting for a fire."
+	icon_state = "raw_skewer_rat"
+	list_reagents = list(/datum/reagent/consumable/nutriment = NUTRITION_HALF_MEAL)
+	fried_type = /obj/item/reagent_containers/food/snacks/rogue/skewer/rat
+	cooked_type = /obj/item/reagent_containers/food/snacks/rogue/skewer/rat
+
 /obj/item/reagent_containers/food/snacks/rogue/skewer/raw/meat
 	name = "raw meat skewer"
 	desc = "Chunks of raw meat threaded onto a stake, waiting for a fire."

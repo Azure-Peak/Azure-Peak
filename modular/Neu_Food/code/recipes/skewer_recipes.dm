@@ -1,26 +1,41 @@
-// Skewers: the stake and the other ingredients are added to the main food in order, on a table. The prepared skewer is then grilled or fried.
-// A recipe whose result is a raw skewer (meat, lula kebab) has no cook method: that raw skewer is the base of further recipes.
-// Recipes sharing a base item are told apart by their first ingredient, so it must differ between them.
-
 /datum/food_recipe/skewer
 	abstract_type = /datum/food_recipe/skewer
 	cook_method = COOK_FRY
 	book_category = FOOD_CAT_COMBINATION
+	required_station = null
 
-/datum/food_recipe/skewer/rat
-	name = "rous skewer"
-	base_item = /obj/item/reagent_containers/food/snacks/smallrat
-	ingredients = list(
-		/obj/item/grown/log/tree/stake,
-		/obj/item/reagent_containers/food/snacks/smallrat,
-		/obj/item/reagent_containers/food/snacks/smallrat,
+/proc/get_skewer_starter_names()
+	var/static/list/starter_names
+	if(starter_names)
+		return starter_names
+
+	if(!SScooking?.initialized)
+		return list()
+
+	starter_names = list()
+	for(var/base_type in SScooking.recipe_index)
+		if(!ispath(base_type, /obj/item/reagent_containers/food/snacks/rogue))
+			continue
+
+		for(var/datum/food_recipe/recipe in SScooking.recipe_index[base_type])
+			if(!length(recipe.ingredients))
+				continue
+			if(recipe.ingredients[1] != /obj/item/grown/log/tree/stake)
+				continue
+
+			var/obj/item/base = base_type
+			starter_names |= initial(base.name)
+
+	return starter_names
+
+/datum/crafting_recipe/roguetown/cooking/rat_skewer
+	name = "raw rous skewer"
+	category = FOOD_CAT_COMBINATION
+	reqs = list(
+		/obj/item/grown/log/tree/stake = 1,
+		/obj/item/reagent_containers/food/snacks/smallrat = 2,
 	)
-	result_type = /obj/item/reagent_containers/food/snacks/rogue/skewer/rat
-	step_visuals = list(
-		list('modular/Neu_Food/icons/raw/raw_skewers.dmi', "raw_skewer_rat_step1"),
-		list('modular/Neu_Food/icons/raw/raw_skewers.dmi', "raw_skewer_rat_step2"),
-		list('modular/Neu_Food/icons/raw/raw_skewers.dmi', "raw_skewer_rat"),
-	)
+	result = /obj/item/reagent_containers/food/snacks/rogue/skewer/raw/rat
 
 /datum/food_recipe/skewer/meat
 	name = "meat skewer"
@@ -82,7 +97,7 @@
 
 /datum/food_recipe/skewer/vegetable
 	name = "vegetable skewer"
-	base_item = /obj/item/reagent_containers/food/snacks/grown/onion/rogue
+	base_item = /obj/item/reagent_containers/food/snacks/rogue/veg/onion_sliced
 	ingredients = list(
 		/obj/item/grown/log/tree/stake,
 		/obj/item/reagent_containers/food/snacks/grown/fruit/tomato,

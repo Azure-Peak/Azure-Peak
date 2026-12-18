@@ -7,7 +7,7 @@
 	icon_state = "grill_lock"
 	w_class = WEIGHT_CLASS_NORMAL
 	grid_width = 64
-	grid_height = 96
+	grid_height = 64
 	resistance_flags = FIRE_PROOF
 	smeltresult = /obj/item/ingot/iron
 	var/stored_fuel = 0
@@ -79,7 +79,7 @@
 /obj/machinery/light/rogue/folding_grill/get_mechanics_examine(mob/user)
 	. = ..()
 	. += span_info("Left-click with food to lay it on the grill. Left-click with an empty hand to see what is on it.")
-	. += span_info("Middle-click folds it up for carrying, putting out the fire. The fuel stays inside and whatever was on the grill falls out. Folding a lit grill takes longer and burns.")
+	. += span_info("Middle-click folds it up for carrying, putting out the fire. The fuel stays inside and whatever was on the grill falls out. Folding a lit grill takes longer and burns bare hands.")
 
 /obj/machinery/light/rogue/folding_grill/attackby(obj/item/W, mob/living/user, params)
 	if(W.firefuel || (W.item_flags & ABSTRACT) || HAS_TRAIT(W, TRAIT_NODROP))
@@ -155,10 +155,13 @@
 		return
 	if(was_lit && ishuman(user))
 		var/mob/living/carbon/human/H = user
-		var/obj/item/bodypart/affecting = H.get_bodypart("[(H.active_hand_index % 2 == 0) ? "r" : "l" ]_arm")
-		to_chat(H, span_warning("HOT! I burned myself!"))
-		if(affecting && affecting.receive_damage(0, 5))
-			H.update_damage_overlays()
+		if(H.gloves)
+			to_chat(H, span_notice("My gloves keep the heat off my hands."))
+		else
+			var/obj/item/bodypart/affecting = H.get_bodypart("[(H.active_hand_index % 2 == 0) ? "r" : "l" ]_arm")
+			to_chat(H, span_warning("HOT! I burned myself!"))
+			if(affecting && affecting.receive_damage(0, 5))
+				H.update_damage_overlays()
 	foldUp(user)
 	return TRUE
 

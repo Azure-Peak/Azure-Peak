@@ -395,7 +395,7 @@
 /datum/loadout_item/triumph_foldgrill
 	name = "Folding Grill"
 	path = /obj/item/folding_grill_stored
-	triumph_cost = 7
+	triumph_cost = 5
 	sort_category = "Triumphs"
 
 //////////////////
