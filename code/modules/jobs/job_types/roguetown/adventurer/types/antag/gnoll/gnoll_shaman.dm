@@ -51,6 +51,7 @@
 	torso_pelt_type = /obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/torso/shaman
 	arm_pelt_type = /obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/arms/shaman
 	leg_pelt_type = /obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/legs/shaman
+	underhide_type = /obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/underhide/shaman
 
 /datum/outfit/job/roguetown/gnoll/shaman/pre_equip(mob/living/carbon/human/H)
 	..()

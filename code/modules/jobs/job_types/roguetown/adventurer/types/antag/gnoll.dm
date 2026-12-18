@@ -85,12 +85,13 @@
 	var/torso_pelt_type
 	var/arm_pelt_type
 	var/leg_pelt_type
+	var/underhide_type
 
 /datum/outfit/job/roguetown/gnoll/pre_equip(mob/living/carbon/human/H)
 	if(!H.mind)
 		return
 	H.set_species(/datum/species/gnoll)
-	H.equip_gnoll_pelts(head_pelt_type, torso_pelt_type, arm_pelt_type, leg_pelt_type)
+	H.equip_gnoll_pelts(head_pelt_type, torso_pelt_type, arm_pelt_type, leg_pelt_type, underhide_type)
 	backr = /obj/item/storage/backpack/rogue/satchel/gnoll
 	backpack_contents = list(/obj/item/storage/belt/rogue/pouch/healing = 1)
 	don_pelt(H)
@@ -181,14 +182,15 @@
 	if(!found)
 		to_chat(src, span_warning("You don't have any gnoll skin armor to inspect!"))
 
-/mob/living/carbon/human/proc/equip_gnoll_pelts(head_pelt_type, torso_pelt_type, arm_pelt_type, leg_pelt_type)
+/mob/living/carbon/human/proc/equip_gnoll_pelts(head_pelt_type, torso_pelt_type, arm_pelt_type, leg_pelt_type, underhide_type)
 	skin_armor = new head_pelt_type(src)
 	equip_to_slot(new torso_pelt_type(src), SLOT_ARMOR, TRUE)
-	equip_to_slot(new arm_pelt_type(src), SLOT_SHIRT, TRUE)
+	equip_to_slot(new arm_pelt_type(src), SLOT_CLOAK, TRUE)
 	equip_to_slot(new leg_pelt_type(src), SLOT_PANTS, TRUE)
+	equip_to_slot(new underhide_type(src), SLOT_SHIRT, TRUE)
 
 /mob/living/carbon/human/proc/get_gnoll_pelts()
 	var/list/pelts = list()
-	for(var/obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/pelt in list(skin_armor, wear_armor, wear_shirt, wear_pants))
+	for(var/obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/pelt in list(skin_armor, wear_armor, cloak, wear_pants, wear_shirt))
 		pelts += pelt
 	return pelts

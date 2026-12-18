@@ -36,6 +36,7 @@
 	var/torso_pelt_type = /obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/torso/impure
 	var/arm_pelt_type = /obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/arms/impure
 	var/leg_pelt_type = /obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/legs/impure
+	var/underhide_type = /obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/underhide/impure
 
 /datum/outfit/job/roguetown/gnoll_impure/pre_equip(mob/living/carbon/human/H)
 	if(H.mind && !H.mind.has_antag_datum(/datum/antagonist/gnoll))
@@ -43,7 +44,7 @@
 		H.mind.add_antag_datum(new_antag)
 		add_verb(H, /mob/living/carbon/human/proc/gnoll_inspect_skin)
 	H.set_species(/datum/species/gnoll)
-	H.equip_gnoll_pelts(head_pelt_type, torso_pelt_type, arm_pelt_type, leg_pelt_type)
+	H.equip_gnoll_pelts(head_pelt_type, torso_pelt_type, arm_pelt_type, leg_pelt_type, underhide_type)
 	don_pelt(H)
 	if(H.mind)
 		ask_class_choices(H, extra_defaults = list("Name" = "[pick(GLOB.wolf_prefixes)] [pick(GLOB.wolf_suffixes)]"))

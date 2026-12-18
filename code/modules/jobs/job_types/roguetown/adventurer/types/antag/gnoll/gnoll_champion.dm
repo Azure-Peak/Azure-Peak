@@ -45,3 +45,4 @@
 	torso_pelt_type = /obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/torso/champion
 	arm_pelt_type = /obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/arms/champion
 	leg_pelt_type = /obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/legs/champion
+	underhide_type = /obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/underhide/champion

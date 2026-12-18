@@ -118,3 +118,21 @@
 /obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/legs/impure
 	max_integrity = GNOLL_LEG_PELT_INTEGRITY_IMPURE
 	armor = ARMOR_GNOLL_WEAK
+
+/obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/underhide
+	name = "gnoll underhide"
+	body_parts_covered = COVERAGE_ALL_BUT_HANDFEET
+	body_parts_inherent = COVERAGE_ALL_BUT_HANDFEET
+	armor = ARMOR_PADDED
+
+/obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/underhide/generic
+	max_integrity = GNOLL_UNDERHIDE_INTEGRITY_GENERIC
+
+/obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/underhide/champion
+	max_integrity = GNOLL_UNDERHIDE_INTEGRITY_CHAMPION
+
+/obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/underhide/shaman
+	max_integrity = GNOLL_UNDERHIDE_INTEGRITY_SHAMAN
+
+/obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/underhide/impure
+	max_integrity = GNOLL_UNDERHIDE_INTEGRITY_IMPURE
