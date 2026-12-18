@@ -199,7 +199,7 @@
 /datum/quest/kill/proc/start_leash_tick()
 	if(leash_tick_id)
 		return
-	leash_tick_id = addtimer(CALLBACK(src, PROC_REF(leash_tick)), QUEST_GUARDIAN_LEASH_TICK, TIMER_STOPPABLE | TIMER_LOOP)
+	leash_tick_id = addtimer(CALLBACK(src, PROC_REF(leash_tick)), QUEST_GUARDIAN_LEASH_TICK, TIMER_STOPPABLE | TIMER_LOOP | TIMER_DELETE_ME)
 
 /datum/quest/kill/proc/stop_leash_tick()
 	if(leash_tick_id)

@@ -123,7 +123,7 @@ GLOBAL_LIST_EMPTY(notorious_roll_tokens)
 	if(complete || hunt_tick_id)
 		return
 	scroll_whispers = FALSE
-	hunt_tick_id = addtimer(CALLBACK(src, PROC_REF(hunt_tick)), NOTORIOUS_BOUNTY_HUNT_TICK, TIMER_STOPPABLE | TIMER_LOOP)
+	hunt_tick_id = addtimer(CALLBACK(src, PROC_REF(hunt_tick)), NOTORIOUS_BOUNTY_HUNT_TICK, TIMER_STOPPABLE | TIMER_LOOP | TIMER_DELETE_ME)
 
 /datum/quest/kill/notorious_bounty/fail_hunt(message)
 	if(complete || failed)
@@ -813,8 +813,8 @@ GLOBAL_LIST_EMPTY(notorious_roll_tokens)
 	for(var/datum/component/notorious_combatant/combatant as anything in get_combatants())
 		watch_fighter(combatant.parent)
 	INVOKE_ASYNC(src, PROC_REF(build_border))
+	ground_tick_id = addtimer(CALLBACK(src, PROC_REF(ground_tick)), NOTORIOUS_BOUNTY_GROUND_TICK, TIMER_STOPPABLE | TIMER_LOOP | TIMER_DELETE_ME)
 	ground_tick()
-	ground_tick_id = addtimer(CALLBACK(src, PROC_REF(ground_tick)), NOTORIOUS_BOUNTY_GROUND_TICK, TIMER_STOPPABLE | TIMER_LOOP)
 
 /datum/quest/kill/notorious_bounty/proc/end_ground()
 	if(!ground_active)
