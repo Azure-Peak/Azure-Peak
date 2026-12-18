@@ -6,7 +6,7 @@
 	name = "Tumult"
 	expose_caster_on_deflect = FALSE
 	desc = "Erupts stone from the ground, or become one yourself and bowls through your foes! switch mode with Shift-G.\n\
-	CAIRN erupts a cairn from a spot you choose, hitting those caught, with more damage in the center. You are unharmed by the spell.\n\
+	CAIRN erupts a cairn from a spot you choose, hitting those caught, with more damage in the center.\n\
 	RAMSTAM turns you into a rolling boulders that hurtle to a marked destination, restricted to the cardinal and diagonal direction. You batter asides anyone in the way for a small amount of damage. If you hit a wall, you will burst out gravel around you, deals damage to it, and ricochet to the spot you came from. If you are riposted, it will halt and exposes you. If you rolls through a stone pillar, you will shatter it for gravel bursts that you are immune to. You cannot steer once begun."
 	button_icon_state = "cairn"
 	sound = 'sound/combat/hits/onstone/stonedeath.ogg'
@@ -96,7 +96,6 @@
 	if(!epicenter || !is_erupt_mode())
 		return list()
 	. = cairn_turfs(epicenter)
-	. -= get_turf(owner)
 
 /datum/action/cooldown/spell/tumult/proc/cast_erupt(mob/living/carbon/human/H, atom/cast_on)
 	var/turf/T = get_turf(cast_on)
@@ -131,7 +130,7 @@
 	var/target_zone = caster.zone_selected || BODY_ZONE_CHEST
 
 	for(var/mob/living/victim in T.contents)
-		if(victim == caster || victim.stat == DEAD)
+		if(victim.stat == DEAD)
 			continue
 		if(victim.anti_magic_check())
 			victim.visible_message(span_warning("The erupting stone crumbles around [victim]!"))
@@ -154,7 +153,7 @@
 			continue
 		new /obj/effect/temp_visual/kinetic_blast(affected)
 		for(var/mob/living/victim in affected)
-			if(victim == caster || victim.stat == DEAD)
+			if(victim.stat == DEAD)
 				continue
 			if(victim.anti_magic_check())
 				continue

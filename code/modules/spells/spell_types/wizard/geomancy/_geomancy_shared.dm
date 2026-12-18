@@ -43,7 +43,7 @@
 	ricochet_incidence_leeway = 40
 	ricochet_decay_chance = 1
 	ricochet_decay_damage = 1
-	var/reduced_damage = SPELL_DMG(11)
+	reduced_damage = SPELL_DMG(8.25)
 
 /obj/projectile/magic/gravel_blast/arc
 	name = "arced gravel shot"

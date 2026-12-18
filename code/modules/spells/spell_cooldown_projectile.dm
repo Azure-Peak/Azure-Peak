@@ -156,7 +156,10 @@
 	// Auto-display projectile damage
 	var/proj_damage = initial(projectile_type.damage)
 	if(proj_damage > 0)
-		if(projectiles_per_fire > 1)
+		var/follow_damage = initial(projectile_type.reduced_damage)
+		if(projectiles_per_fire > 1 && follow_damage)
+			stats += span_info("Damage: [proj_damage], then [follow_damage] x[projectiles_per_fire - 1]")
+		else if(projectiles_per_fire > 1)
 			stats += span_info("Damage: [proj_damage] x[projectiles_per_fire]")
 		else
 			stats += span_info("Damage: [proj_damage]")
