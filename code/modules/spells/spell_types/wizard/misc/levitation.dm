@@ -40,6 +40,7 @@
 	. = ..()
 	if(!ishuman(user))
 		to_chat(user, span_danger("You can't do that!"))
+		return FALSE
 	var/mob/living/carbon/human/spellcaster = user
 	if(floating == FALSE)
 		floating = TRUE
