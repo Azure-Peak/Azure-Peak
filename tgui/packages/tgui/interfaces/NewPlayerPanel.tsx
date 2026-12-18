@@ -54,7 +54,7 @@ export const NewPlayerPanel = () => {
     case TickerState.SettingUp:
     case TickerState.Playing:
     case TickerState.Finished:
-      calculatedHeight = 400;
+      calculatedHeight = 430;
       break;
   }
 
