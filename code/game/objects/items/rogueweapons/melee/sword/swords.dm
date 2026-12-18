@@ -2501,9 +2501,8 @@
 /obj/item/rogueweapon/sword/long/judgement/instakill
 	name = "\"Lightbringer\""
 	desc = "Where the hell'd you find this!? Whoever you are, you better start praying for a higher power!"
-	possible_item_intents = list(/datum/intent/sword/cut, /datum/intent/sword/thrust, /datum/intent/sword/strike)
-	gripped_intents = null
 	force = 999
+	force_wielded = 999
 	max_integrity = 999
 	max_blade_int = 9999
 	sellprice = 0
@@ -2511,6 +2510,12 @@
 	icon_state = "lightbringer"
 	item_state = "lightbringer"
 	sheathe_icon = null
+	vorpal = TRUE
+
+/obj/item/rogueweapon/sword/long/judgement/instakill/get_mechanics_examine(mob/user)
+	. = ..()
+	if(twirly)
+		. += span_warning("It's a little chilly in here. Maybe if I sweep this across something hot, I can heat things up a notch..")
 
 /obj/item/rogueweapon/sword/long/judgement/instakill/ComponentInitialize()
 	. = ..()

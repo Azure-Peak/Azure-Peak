@@ -642,8 +642,9 @@
 
 /datum/component/ignitable/fluff/lightbringer
 	use_light = FALSE
-	spread_flame = TRUE
+	spread_flame = FALSE
 	icon_state_ignited = "lightbringer_on"
+	icon_state = "[override_state][wielded ? "1" : ""]"
 
 /datum/component/ignitable/Initialize(...)
 	if(!isitem(parent))
