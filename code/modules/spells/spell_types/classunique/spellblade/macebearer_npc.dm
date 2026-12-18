@@ -8,7 +8,7 @@
 #define MACE_TRACK_CUTOFF 4
 
 /datum/action/cooldown/spell/telegraphed_strike/spellblade/shatter
-	npc_max_range = 3
+	npc_max_range = 1
 	require_target_in_pattern = TRUE
 	track_target = TRUE
 	track_cutoff = MACE_TRACK_CUTOFF
