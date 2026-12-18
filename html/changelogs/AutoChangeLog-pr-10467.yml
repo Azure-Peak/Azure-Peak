@@ -1,0 +1,4 @@
+author: "changelingonberry"
+delete-after: True
+changes:
+  - bugfix: "Ignition miracle has a cooldown when used on turfs now."
