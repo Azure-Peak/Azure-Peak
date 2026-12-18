@@ -644,7 +644,6 @@
 	use_light = FALSE
 	spread_flame = FALSE
 	icon_state_ignited = "lightbringer_on"
-	icon_state = "[override_state][wielded ? "1" : ""]"
 
 /datum/component/ignitable/Initialize(...)
 	if(!isitem(parent))
