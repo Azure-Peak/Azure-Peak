@@ -92,10 +92,10 @@
 	panel.open()
 
 
-//taken from https://github.com/BeeStation/BeeStation-Hornet/blob/master/code/modules/admin/poll_management.dm
-/**
-  * Shows the results for a poll
-  */
+	//taken from https://github.com/BeeStation/BeeStation-Hornet/blob/master/code/modules/admin/poll_management.dm
+	/**
+	* Shows the results for a poll
+	*/
 
 /datum/admins/proc/poll_results_panel(datum/poll_question/poll, start_index = 0)
 	if(!check_rights(R_POLL))
