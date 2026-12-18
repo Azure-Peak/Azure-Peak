@@ -1,5 +1,0 @@
-author: "WeNeedMorePhoron"
-delete-after: True
-changes:
-  - rscdel: "Removed Enchanter Apprentice to reduce the proliferation of enchantment without being a magical role."
-  - rscadd: "Added Familiar Bond lesser quirk which allows you to summon a familiar without needing enchantment apprentice."
