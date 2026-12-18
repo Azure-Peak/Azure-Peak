@@ -141,7 +141,7 @@
 		if("werewolf")
 			return H.mind.has_antag_datum(/datum/antagonist/werewolf)
 		if("wretch")
-			return H.mind.has_antag_datum(/datum/antagonist/wretch) || H.mind.assigned_role == "Wretch" || H.job == "Wretch"
+			return H.mind.has_antag_datum(/datum/antagonist/wretch) || H.mind.assigned_role == "Wretch" || H.job == "Wretch" || H.mind.has_antag_datum(/datum/antagonist/gnoll)
 	return FALSE
 
 /// Checks remote Secret access.
@@ -203,7 +203,7 @@
 /mob/living/carbon/human/proc/can_access_secret_on_examine(mob/viewer, secret_type)
 	if(!secrets?[secret_type])
 		return FALSE
-	if(secret_type == "assassin" || secret_type == "dreamwalker" || secret_type == "gnoll")
+	if(secret_type == "assassin" || secret_type == "dreamwalker")
 		return can_access_secret_remotely(viewer, secret_type)
 	return is_secret_audience(viewer, secret_type)
 
