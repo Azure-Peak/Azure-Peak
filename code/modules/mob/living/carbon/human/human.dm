@@ -102,6 +102,8 @@
 	. = ..()
 	if(!GetComponent(/datum/component/arousal))
 		AddComponent(/datum/component/arousal)
+	if(devotion?.npc_granted)
+		devotion.on_player_takeover()
 
 /mob/living/carbon/human/ZImpactDamage(turf/T, levels)
 	var/obj/item/bodypart/affecting
@@ -168,7 +170,7 @@
 		for(var/datum/weakref/W as anything in incoming_fellowship_invites)
 			var/datum/fellowship/F = W.resolve()
 			if(F)
-				F.remove_pending_invite(real_name)
+				F.remove_pending_invite(weak_reference)
 		incoming_fellowship_invites.Cut()
 	return ..()
 

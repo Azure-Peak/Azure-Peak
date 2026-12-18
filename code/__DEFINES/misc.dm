@@ -434,7 +434,8 @@ GLOBAL_LIST_EMPTY(bloody_footprints_cache)
 //Force the config directory to be something other than "config"
 #define OVERRIDE_CONFIG_DIRECTORY_PARAMETER "config-directory"
 
-#define EGG_LAYING_MESSAGES list("lays an egg.","squats down and croons.","begins making a huge racket.","begins clucking raucously.")
+#define EGG_LAYING_MESSAGES list("lays her eggs.","squats down and croons.","begins making a huge racket.","begins clucking raucously.")
+#define FLOCK_EGG_LAYING_MESSAGES list("lay their eggs.","squat down and croon.","begin making a huge racket.","begin clucking raucously.")
 
 // Used by PDA and cartridge code to reduce repetitiveness of spritesheets
 #define PDAIMG(what) {"<span class="pda16x16 [#what]"></span>"}
@@ -491,6 +492,7 @@ GLOBAL_LIST_EMPTY(bloody_footprints_cache)
 #define EMOTE_AUDIBLE 2
 
 #define GARRISON_SCOM_COLOR "#FF4242"
+#define CHURCH_SCOM_COLOR "#FFD700"
 
 // Zombie infection defines
 #define ZOMBIE_INFECTION_PROBABILITY 20	/// Zombie infection probability for bites on a wound

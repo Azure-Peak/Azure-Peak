@@ -202,7 +202,7 @@
 	if(!ishuman(summon))
 		return FALSE
 	var/mob/living/carbon/human/H = summon
-	H.cmode = TRUE
+	H.set_cmode(TRUE)
 	return H.try_guard()
 
 /datum/action/cooldown/spell/command_word/proc/summon_feint(mob/living/summon, atom/aim)

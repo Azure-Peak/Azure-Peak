@@ -121,3 +121,12 @@ GLOBAL_LIST_INIT(familiar_advertised, list())
 #define HERESYDESC_INFERNAL_PASSIVE "It radiates a strange malice."
 #define HERESYDESC_INFERNAL_PASSIVE_OBVIOUS "It shimmers with infernal flame!"
 #define HERESYDESC_INFERNAL_ACTIVE "Its hellish flames wreath its bearer... parting them will break the link!"
+
+#define FAMILIAR_MSG_ONE_BOUND "You can only bind one familiar at once!"
+#define FAMILIAR_MSG_NO_CANDIDATE "No valid familiar candidate found!"
+#define FAMILIAR_MSG_CONNECT_PROMPT "You make a connection. What are you trying to say?"
+#define FAMILIAR_RELEASE_NAME "Release Familiar"
+#define FAMILIAR_RELEASE_DESC "Terminate your contract with a familiar, sending them back from whence they came unharmed."
+#define FAMILIAR_TUTORIAL_INTRO "You are a familiar: a lesser being drawn from the outer planes."
+#define FAMILIAR_TUTORIAL_REFUGE "for those of little power like yourself, the mortal realm is a safer place to"
+#define FAMILIAR_TUTORIAL_OUTRO "Serve your summoner, learn from this realm, and return stronger"

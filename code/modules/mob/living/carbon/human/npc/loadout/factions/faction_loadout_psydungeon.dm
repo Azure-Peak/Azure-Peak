@@ -1,6 +1,7 @@
 //** ARCHETYPES **//
 
 /datum/npc_archetype/psy_vault_guard
+	tactics = NPC_TACTICS_BASIC
 	name = "Psydonite Tomb Monk"
 	job = "Psydonite Tomb Monk"
 	category = FACTION_PSY_VAULT_GUARD
@@ -16,6 +17,7 @@
 //** BEGIN CLASS VARIENT ARCHETYPES **//
 
 /datum/npc_archetype/psy_vault_guard/guardian
+	tactics = NPC_TACTICS_TRAINED
 	name = "Psydonite Tomb Gaurdian"
 	job = "Psydonite Tomb Gaurdian"
 	threat_point = THREAT_TOUGH
@@ -75,6 +77,7 @@
 //** FULL CASTERS **//
 
 /datum/npc_archetype/psy_vault_guard/caster
+	tactics = NPC_TACTICS_TRAINED
 	name = "Psydonite Tomb Magos"
 	job = "Psydonite Tomb Magos"
 	statpack = /datum/npc_statpack/caster/t4 //final boss to the dungeon, expect a hell of a fight.

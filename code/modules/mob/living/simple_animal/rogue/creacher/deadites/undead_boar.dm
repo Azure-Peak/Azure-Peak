@@ -79,7 +79,6 @@
 	aggressive = 1
 	deaggroprob = 0
 	food = 0
-	pooptype = null
 	emote_hear = null
 	emote_see = null
 	footstep_type = FOOTSTEP_MOB_BAREFOOT

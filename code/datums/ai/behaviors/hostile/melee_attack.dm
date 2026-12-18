@@ -73,7 +73,8 @@
 		finish_action(controller, FALSE, target_key)
 
 /mob/living/proc/npc_reaction_time()
-	return max(MELEE_NPC_REACTION_TIME_MIN, MELEE_NPC_REACTION_TIME_BASE - round((STAPER + STAINT) / MELEE_NPC_REACTION_PER_STAT_POINT))
+	var/datum/npc_tactics/tactics = get_npc_tactics()
+	return tactics.melee_reaction
 
 /mob/living/proc/pick_swing_target(atom/target, turf/locked_turf, atom/hiding_target)
 	var/swing_reach = used_intent?.reach || 1
@@ -85,14 +86,15 @@
 	if(!locked_turf || get_dist(src, locked_turf) > swing_reach)
 		return target
 
+	var/datum/npc_tactics/tactics = get_npc_tactics()
 	if(get_turf(target) != locked_turf)
-		if(AI_INT_SCALE_PROB(src, MELEE_NPC_TRACK_CEILING_CHANCE))
+		if(prob(tactics.melee_track_chance))
 			AI_THINK(src, "WHIFF: target moved but we tracked - hit anyway")
 			return target
 		AI_THINK(src, "WHIFF: target stepped off [locked_turf], swinging at empty tile")
 		return locked_turf
 
-	if(AI_INT_SCALE_PROB(src, 100 - MELEE_NPC_WHIFF_FLOOR_CHANCE))
+	if(!prob(tactics.melee_whiff_chance))
 		return target
 
 	var/list/nearby = list()
@@ -126,7 +128,7 @@
 /datum/ai_behavior/basic_ranged_attack/setup(datum/ai_controller/controller, target_key, targetting_datum_key, hiding_location_key)
 	. = ..()
 	var/atom/target = controller.blackboard[hiding_location_key] || controller.blackboard[target_key]
-	if(QDELETED(target) || !target) 
+	if(QDELETED(target) || !target)
 		return FALSE
 	set_movement_target(controller, (target))
 

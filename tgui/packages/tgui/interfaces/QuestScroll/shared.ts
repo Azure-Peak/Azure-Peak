@@ -17,6 +17,7 @@ export type QuestScrollData = {
   faction_name_singular?: string | null;
   faction_name_plural?: string | null;
   faction_progress_noun?: string | null;
+  faction_patron?: string | null;
   crimes?: string[];
   sacral_invoked?: BooleanLike;
   oath_breach?: BooleanLike;
@@ -79,6 +80,7 @@ export const CONDEMNATION_VOLKOMIR = 'volkomir';
 export const WRIT_TYPE_RECOVERY = 'recovery';
 export const WRIT_TYPE_CARRIAGE = 'carriage';
 export const WRIT_TYPE_TOWNER = 'towner';
+export const WRIT_TYPE_PURGE = 'purge';
 
 export const formatMinSec = (totalSeconds: number) => {
   if (totalSeconds <= 0) return '0:00';

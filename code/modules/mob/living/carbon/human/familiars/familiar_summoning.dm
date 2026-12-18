@@ -79,7 +79,7 @@
 				var/datum/action/cooldown/spell/spell_instance = new spell_path
 				if(spell_instance)
 					mind_datum.AddSpell(spell_instance)
-	fam.cmode = FALSE
+	fam.set_cmode(FALSE)
 	fam.mind.i_know_person(user)
 	user?.mind?.i_know_person(fam)
 	fam.STASPD = min((user?.STASPD || 10), 20) // so they can always keep up with their summoner
@@ -88,3 +88,61 @@
 	GLOB.chosen_names += fam.real_name
 	GLOB.character_ckey_list[fam.real_name] = fam.ckey
 	return fam
+
+/mob/living/carbon/human/species/familiar/proc/send_summon_tutorial()
+	var/tutorial = null
+	if(istype(src, /mob/living/carbon/human/species/familiar/fae))
+		tutorial = "[FAMILIAR_TUTORIAL_INTRO] The faewyld is a primal place, and those that grow beyond their station are often pruned... [FAMILIAR_TUTORIAL_REFUGE] grow. [FAMILIAR_TUTORIAL_OUTRO]."
+	else if(istype(src, /mob/living/carbon/human/species/familiar/infernal))
+		tutorial = "[FAMILIAR_TUTORIAL_INTRO] The hells are a brutal place, and those with ambition beyond their ability are often culled... [FAMILIAR_TUTORIAL_REFUGE] refuel. [FAMILIAR_TUTORIAL_OUTRO]... or at least, let them think that is your intent. In truth, you are a being of malevolence, and once you gain sufficient power to control them, you are under no obligation to refrain from acting on your malice." // t2 infernals can possess and act against their summoner. daemonbinding is, as it turns out, a bad idea!
+	else if(istype(src, /mob/living/carbon/human/species/familiar/elemental))
+		tutorial = "[FAMILIAR_TUTORIAL_INTRO] The depths are an unchanging place, and pebbles that stick up are eroded down... [FAMILIAR_TUTORIAL_REFUGE] accumulate. [FAMILIAR_TUTORIAL_OUTRO]."
+	else
+		tutorial = "You are a Void Drakeling: a being entirely new to this world, and all others. A fragment of draconic power torn from elsewhere, if you are ever to become as strong as what you were once part of, you must sate this hunger. Serve your creator, and be voracious; planar beings shall be the fuel for your ascension."
+	spawn(5 SECONDS) // stagger these...
+		to_chat(src, span_notice(tutorial))
+	if(tutorial_message)
+		spawn(10 SECONDS) // ...to avoid them being caught up in chat spam
+			to_chat(src, tutorial_message)
+
+/mob/living/proc/release_bound_familiar(turf/refund_loc)
+	var/mob/living/carbon/human/species/familiar/fam
+	for(var/mob/living/carbon/human/species/familiar/existing_fam in GLOB.alive_mob_list + GLOB.dead_mob_list)
+		if(existing_fam.familiar_summoner == src)
+			fam = existing_fam
+	if(!istype(fam))
+		return FALSE
+	if(!isturf(fam.loc) && !istype(fam.loc, /obj/item/magic/familiar)) // if they're not in a vestige or on the ground, they might be possessing someone, so don't allow them to be desummoned
+		to_chat(src, span_warning("The familiar or its vestige must be on the ground."))
+		return FALSE
+	if(QDELETED(fam))
+		to_chat(src, span_warning("The familiar is already gone."))
+		return
+	to_chat(src, span_warning("You feel your link with [fam.name] break."))
+	to_chat(fam, span_warning("You feel your link with [name] break, you are free."))
+
+	fam.familiar_summoner = null
+	GLOB.character_ckey_list -= fam.real_name
+
+	mind?.RemoveSpell(/datum/action/cooldown/spell/message_familiar)
+	mind?.RemoveSpell(/datum/action/cooldown/spell/release_familiar)
+	fam.mind?.RemoveSpell(/datum/action/cooldown/spell/message_summoner)
+	fam.mind?.unknow_all_people()
+
+	if(istype(fam, /mob/living/carbon/human/species/familiar/void))
+		var/static/list/refund_costs = list(/obj/item/magic/artifact = 1, /obj/item/magic/voidstone = 2, /obj/item/magic/leyline = 1)
+		for(var/index in refund_costs)
+			for(var/i in 1 to refund_costs[index])
+				new index(refund_loc)
+
+	var/exit_msg
+	if(isdead(fam))
+		exit_msg = "[fam.name]'s vestige vanishes in a puff of smoke."
+	else
+		exit_msg = "[fam.name] looks in the direction of [name] one last time, before opening a portal and vanishing into it."
+	var/obj/item/vestige = fam.loc // can actually be a conjured weapon, vestige, or orb
+	if(istype(vestige))
+		QDEL_NULL(vestige)
+	fam.visible_message(span_warning(exit_msg))
+	QDEL_NULL(fam)
+	return TRUE

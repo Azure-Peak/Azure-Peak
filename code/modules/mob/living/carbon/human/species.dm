@@ -1538,7 +1538,7 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 			else
 				target.Move(target_shove_turf, shove_dir)
 				if(get_turf(target) == target_oldturf)
-					target_table = has_table_surface(target_shove_turf.contents)
+					target_table = get_table_surface(target_shove_turf.contents)
 	//				target_disposal_bin = locate(/obj/machinery/disposal/bin) in target_shove_turf.contents
 					if(target_table)
 						shove_blocked = TRUE
@@ -1762,7 +1762,7 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 
 		if(get_turf(target) == target_oldturf)
 			if(stander)
-				target_table = has_table_surface(target_shove_turf.contents)
+				target_table = get_table_surface(target_shove_turf.contents)
 				shove_blocked = TRUE
 		else
 			if(HAS_TRAIT(user, TRAIT_STRONGKICK))
@@ -2085,10 +2085,8 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 				if(bloody)	//Apply blood
 					if(H.wear_mask)
 						H.wear_mask.add_mob_blood(H)
-						H.update_inv_wear_mask()
 					if(H.head)
 						H.head.add_mob_blood(H)
-						H.update_inv_head()
 					if(H.glasses && prob(33))
 						H.glasses.add_mob_blood(H)
 
@@ -2101,13 +2099,10 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 				if(bloody)
 					if(H.wear_armor)
 						H.wear_armor.add_mob_blood(H)
-						H.update_inv_armor()
 					if(H.wear_shirt)
 						H.wear_shirt.add_mob_blood(H)
-						H.update_inv_shirt()
 					if(H.wear_pants)
 						H.wear_pants.add_mob_blood(H)
-						H.update_inv_pants()
 
 		if(Iforce > 10 || Iforce >= 5 && prob(Iforce))
 			H.forcesay(GLOB.hit_appends)	//forcesay checks stat already.

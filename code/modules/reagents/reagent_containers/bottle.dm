@@ -23,8 +23,13 @@ GLOBAL_LIST_INIT(wisdoms, world.file2list("strings/rt/wisdoms.txt"))
 	poursounds = list('sound/items/fillbottle.ogg')
 	experimental_onhip = TRUE
 	debris = list(/obj/item/natural/glass_shard = 1)
-	var/desc_uncorked = " It is open. Hopefully a cork is nearby."
+	var/desc_uncorked = span_redinfo("It's uncorked. Hopefully one is nearby.")
 	var/glass_on_impact = FALSE // If TRUE, bottle will generate glass shard on impact. Otherwise it won't.
+
+/obj/item/reagent_containers/glass/bottle/examine(mob/user)
+	. = ..()
+	if(!closed)
+		. += src.desc_uncorked
 
 /obj/item/reagent_containers/glass/bottle/update_icon(dont_fill=FALSE)
 	if(!fill_icon_thresholds || dont_fill)
@@ -87,7 +92,6 @@ GLOBAL_LIST_INIT(wisdoms, world.file2list("strings/rt/wisdoms.txt"))
 	reagents.flags = reagent_flags
 	spillable = FALSE
 	GLOB.weather_act_upon_list -= src
-	desc = initial(desc)
 	update_icon()
 
 /obj/item/reagent_containers/glass/bottle/proc/do_open(mob/user, no_msg = FALSE, no_snd = FALSE)
@@ -98,7 +102,6 @@ GLOBAL_LIST_INIT(wisdoms, world.file2list("strings/rt/wisdoms.txt"))
 			to_chat(user, span_smallnotice("I thumb off the cork from [src]."))
 	reagent_flags = OPENCONTAINER
 	reagents.flags = reagent_flags
-	desc = initial(desc) + desc_uncorked
 	spillable = TRUE
 	GLOB.weather_act_upon_list |= src
 	update_icon()

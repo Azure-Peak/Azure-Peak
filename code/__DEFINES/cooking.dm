@@ -33,7 +33,7 @@
 #define STEW_WATER_REQUIRED 30
 #define STEW_TEMPERATURE 374
 
-#define JUICE_YIELD 25
+#define JUICE_YIELD 30
 #define MORTAR_MAX_ITEMS 4
 
 #define BILL_OF_FARE_MAX_FOOD 15
@@ -87,3 +87,8 @@
 	/datum/reagent/consumable/azurosa_tea, \
 	/datum/reagent/consumable/maizewash, \
 )
+
+#define MILK_SALTING_MINIMUM 15
+#define MILK_SALTED_PER_SALT 45
+#define MILK_PER_BUTTER 15
+#define MILK_PER_FRESH_CHEESE 5

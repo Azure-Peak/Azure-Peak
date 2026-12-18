@@ -974,10 +974,18 @@
 	name = "hay bale"
 	category = "Misc"
 	result = /obj/structure/haybale
-	reqs = list(/obj/item/natural/chaff/wheat = 3,
-				/obj/item/natural/fibers = 1)
+	reqs = list(/obj/item/natural/hay = HAY_BALE_FEED)
 	verbage_simple = "construct"
 	verbage = "constructs"
+	craftdiff = 0
+
+/datum/crafting_recipe/roguetown/structure/nest
+	name = "nest"
+	category = "Misc"
+	result = /obj/structure/fluff/nest
+	reqs = list(/obj/item/natural/hay = NEST_HAY_COST)
+	verbage_simple = "make"
+	verbage = "makes"
 	craftdiff = 0
 
 /datum/crafting_recipe/roguetown/structure/chest

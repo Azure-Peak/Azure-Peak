@@ -322,7 +322,7 @@
 	reqs = list(
 		/obj/item/grown/log/tree/stick = 1,
 		/obj/item/natural/fibers = 2,
-		/obj/item/scrap = 3,
+		/obj/item/natural/whetstone = 3,
 		)
 
 /datum/crafting_recipe/roguetown/survival/woodclub

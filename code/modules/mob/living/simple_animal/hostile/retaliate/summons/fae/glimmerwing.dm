@@ -29,7 +29,6 @@
 	ranged = FALSE
 	food_type = list()
 	movement_type = FLYING
-	pooptype = null
 	STACON = 7
 	STASTR = 9
 	STASPD = 13

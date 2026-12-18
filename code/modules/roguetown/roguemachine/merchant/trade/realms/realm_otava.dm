@@ -90,6 +90,7 @@
 		list("typepath" = /obj/item/reagent_containers/food/snacks/rogue/bun_raston, "qty_min" = VICTUALLING_QTY_MEDIUM_MIN, "qty_max" = VICTUALLING_QTY_MEDIUM_MAX, "price" = VICTUALLING_PRICE_SIMPLE),
 		list("typepath" = /obj/item/reagent_containers/food/snacks/rogue/breadslice/toast, "qty_min" = VICTUALLING_QTY_LARGE_MIN, "qty_max" = VICTUALLING_QTY_LARGE_MAX, "price" = VICTUALLING_PRICE_BREAD),
 	)
+	livestock_demand_pool = list(SAIGA_SHIP_DEMAND, FOGBEAST_SHIP_DEMAND)
 	victualling_drinks_pool = list(
 		list("recipe" = /datum/brewing_recipe/jack_wine),
 		list("recipe" = /datum/brewing_recipe/cider),

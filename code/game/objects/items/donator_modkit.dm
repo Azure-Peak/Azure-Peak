@@ -1841,6 +1841,20 @@
 	target_items = list(/obj/item/rogueweapon/sword/rapier)
 	result_item = /obj/item/rogueweapon/sword/rapier/terrydactyl_fatalis
 
+// Kilozombie
+/obj/item/enchantingkit/donator_kilozombie_woodaxe
+	name = "'chipped woodcutter's axe' elixir"
+	desc = "A small container of special morphing dust, perfect to make a specific item. It can be used to alter the appearance of a Woodcutter's Axe."
+	target_items = list(/obj/item/rogueweapon/stoneaxe/woodcut/steel/woodcutter)
+	result_item = /obj/item/rogueweapon/stoneaxe/woodcut/steel/woodcutter/chipped
+
+// Flybrokenwings, Revennui
+/obj/item/enchantingkit/slagsword
+	name = "'slag sword' morphing elixir"
+	desc = "A small container of special morphing dust, perfect to make a specific item. It can be used to alter the appearance of a Longsword."
+	target_items = list(/obj/item/rogueweapon/sword/long = /obj/item/rogueweapon/sword/long/slagsword)
+	exact_type = TRUE
+
 // No_Originality
 /obj/item/enchantingkit/donator_norgi_deccrossbow
 	name = "'Decorated Crossbow' morphing elixir"
@@ -1893,3 +1907,11 @@
 		/obj/item/rogueweapon/woodstaff/quarterstaff
 	)
 	result_item = /obj/item/rogueweapon/example/goblinstaff
+
+// PurplePineapple
+/obj/item/enchantingkit/weapon/litepurple_longsword
+	name = "'swept-hilt longsword' morphin elixer"
+	desc = "A small container of special morphing dust, perfect to make a specific item. It can be used to alter the appearance of any Longsword."
+	target_items = list(/obj/item/rogueweapon/sword/long)
+	result_item = /obj/item/rogueweapon/sword/long/litepurple
+	custom_name = TRUE

@@ -1,6 +1,7 @@
 //** ARCHETYPES **//
 
 /datum/npc_archetype/searaider
+	tactics = NPC_TACTICS_BASIC
 	name = "Sea Raider"
 	stat_modifiers = list("perception" = -2, "strength" = 1)
 	job = "Sea Raider"
@@ -64,6 +65,37 @@
 		/datum/npc_loadout/kit/searaider_flavor/huscarl,
 		/datum/npc_loadout/armor/heavy/iron_chain/scale,
 		/datum/npc_loadout/weapon/searaider_greatsword,
+	)
+
+/datum/npc_archetype/searaider/berserker
+	name = "Sea Raider Berserker"
+	job = "Sea Raider Berserker"
+	tactics = NPC_TACTICS_ELITE
+	threat_point = THREAT_ELITE
+	statpack = /datum/npc_statpack/berserker/t4
+	stat_modifiers = null
+	armor_training = ARMOR_CLASS_LIGHT
+	magic = null
+	athletics = SKILL_LEVEL_JOURNEYMAN
+	ai_controller = /datum/ai_controller/human_npc/melee/abilities
+	traits = list(
+		TRAIT_BADTRAINER,
+		TRAIT_RAGE,
+		TRAIT_STEELHEARTED,
+		TRAIT_NOPAINSTUN,
+		TRAIT_IGNOREDAMAGESLOWDOWN,
+		TRAIT_BLOOD_RESISTANCE,
+	)
+	skills = list(
+		/datum/skill/combat/axes = SKILL_LEVEL_EXPERT,
+		/datum/skill/combat/swords = SKILL_LEVEL_EXPERT,
+		/datum/skill/combat/wrestling = SKILL_LEVEL_EXPERT,
+	)
+	loadouts = list(
+		/datum/npc_loadout/kit/searaider_flavor,
+		/datum/npc_loadout/kit/searaider_berserker,
+		/datum/npc_loadout/weapon/searaider_berserker,
+		/datum/npc_loadout/kit/outlaw_satchel,
 	)
 
 /datum/npc_archetype/searaider/shaman
@@ -175,6 +207,16 @@
 	shoes = /obj/item/clothing/shoes/roguetown/boots/maille/iron
 	cloak = /obj/item/clothing/cloak/raincloak/furcloak/brown
 
+/datum/npc_loadout/kit/searaider_berserker
+	spells = list(/datum/action/cooldown/spell/rage)
+	head = /obj/item/clothing/head/roguetown/helmet/leather/volfhelm
+	armor = /obj/item/clothing/suit/roguetown/armor/leather/hide
+	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/light
+	wrists = /obj/item/clothing/wrists/roguetown/bracers/leather
+	gloves = /obj/item/clothing/gloves/roguetown/leather
+	pants = /obj/item/clothing/under/roguetown/heavy_leather_pants
+	shoes = /obj/item/clothing/shoes/roguetown/boots/furlinedboots
+
 /datum/npc_loadout/kit/searaider_shaman
 	miracle_tier = CLERIC_T2
 	traits = list(TRAIT_CIVILIZEDBARBARIAN, TRAIT_IGNOREDAMAGESLOWDOWN, TRAIT_NOPAINSTUN)
@@ -228,3 +270,10 @@
 
 /datum/npc_loadout/weapon/searaider_greatsword
 	r_hand = /obj/item/rogueweapon/greatsword/iron
+
+/datum/npc_loadout/weapon/searaider_berserker
+	beltl = /obj/item/rogueweapon/stoneaxe/woodcut/steel
+	weapons = list(
+		list(/obj/item/rogueweapon/greataxe/steel),
+		list(/obj/item/rogueweapon/greatsword),
+	)
