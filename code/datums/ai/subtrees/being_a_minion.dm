@@ -10,6 +10,7 @@
 	. = ..()
 	var/turf/travel = controller.blackboard[location_key]
 	var/mob/following = controller.blackboard[follow_target]
+	var/mob/living/guarded = controller.blackboard[BB_GUARD_LEADER]
 	var/mob/living/pawn = controller.pawn
 
 	if(isliving(pawn) && SHOULD_RESIST(pawn))
@@ -18,12 +19,15 @@
 	var/mob/living/threat = controller.blackboard[BB_BASIC_MOB_CURRENT_TARGET]
 	if(!isliving(threat) || QDELETED(threat) || threat.stat == DEAD)
 		threat = controller.blackboard[BB_HIGHEST_THREAT_MOB]
-	if(isliving(threat) && !QDELETED(threat) && threat.stat != DEAD)
+	if(isliving(threat) && !QDELETED(threat) && threat.stat != DEAD && (!guarded || get_dist(threat, guarded) <= AI_GUARD_LEASH_RANGE))
 		return
 
 	if(travel)
 		controller.queue_behavior(travel_behavior, location_key)
 		return SUBTREE_RETURN_FINISH_PLANNING //end here
+	else if(guarded)
+		controller.queue_behavior(/datum/ai_behavior/follow_friend/guard, BB_GUARD_LEADER)
+		return
 	else if(following)
 		if(get_dist(pawn, following) > 12) //If further than 12 then you've lost that friendly target
 			controller.clear_blackboard_key(BB_FOLLOW_TARGET)
@@ -48,3 +52,7 @@
 		return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_FAILED
 
 	return AI_BEHAVIOR_DELAY
+
+/datum/ai_behavior/follow_friend/guard
+	required_distance = AI_GUARD_FOLLOW_DISTANCE
+	action_cooldown = AI_GUARD_FOLLOW_COOLDOWN

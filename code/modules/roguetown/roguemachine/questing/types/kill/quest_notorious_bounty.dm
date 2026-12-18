@@ -35,6 +35,7 @@ GLOBAL_LIST_EMPTY(notorious_roll_tokens)
 	var/turf/leash_origin
 	var/datum/weakref/fellowship_ref
 	var/list/goon_refs = list()
+	var/list/escort_lieutenants = list()
 	var/hunt_engaged = FALSE
 	var/takeover_polled = FALSE
 	var/player_bosses = 0
@@ -440,7 +441,7 @@ GLOBAL_LIST_EMPTY(notorious_roll_tokens)
 		var/datum/weakref/lieutenant_ref = WEAKREF(lieutenant)
 		lieutenant_refs += lieutenant_ref
 		addtimer(CALLBACK(src, PROC_REF(preserve_boss_corpse), lieutenant_ref), QUEST_BOSS_RENAME_DELAY)
-		spawn_lieutenant_escort(landmark, lieutenant_slot_tp - initial_threat_point(base_path))
+		spawn_lieutenant_escort(landmark, lieutenant_slot_tp - initial_threat_point(base_path), lieutenant_ref)
 
 /datum/quest/kill/notorious_bounty/proc/lieutenant_pool()
 	if(length(faction.lieutenant_mob_types))
@@ -486,7 +487,7 @@ GLOBAL_LIST_EMPTY(notorious_roll_tokens)
 	var/list/affordable = affordable_roster(tp_budget, roster)
 	return threat_biased_pool(length(affordable) ? affordable : roster)
 
-/datum/quest/kill/notorious_bounty/proc/spawn_lieutenant_escort(obj/effect/landmark/quest_spawner/landmark, budget)
+/datum/quest/kill/notorious_bounty/proc/spawn_lieutenant_escort(obj/effect/landmark/quest_spawner/landmark, budget, datum/weakref/lieutenant_ref)
 	for(var/i in 1 to NOTORIOUS_BOUNTY_LIEUTENANT_ESCORT_CAP)
 		var/list/affordable = affordable_roster(budget)
 		if(!length(affordable))
@@ -494,6 +495,7 @@ GLOBAL_LIST_EMPTY(notorious_roll_tokens)
 		var/mob/living/escort = spawn_goon(landmark, pickweight(strong_goons ? threat_biased_pool(affordable) : affordable), /obj/effect/quest_spawn)
 		if(!escort)
 			return
+		escort_lieutenants[WEAKREF(escort)] = lieutenant_ref
 		budget -= max(initial_threat_point(escort.type), 1)
 
 /datum/quest/kill/notorious_bounty/proc/spawn_goon(obj/effect/landmark/quest_spawner/landmark, goon_type, effect_type)
@@ -943,6 +945,7 @@ GLOBAL_LIST_EMPTY(notorious_roll_tokens)
 
 /datum/quest/kill/notorious_bounty/proc/ground_tick()
 	sync_border()
+	assign_guards()
 	update_interference_forces()
 	engage_hunters()
 	for(var/datum/component/notorious_combatant/combatant as anything in get_combatants())
@@ -962,6 +965,37 @@ GLOBAL_LIST_EMPTY(notorious_roll_tokens)
 	if(!complete && !failed)
 		check_party_wipe()
 		check_gang_beaten()
+
+/datum/quest/kill/notorious_bounty/proc/assign_guards()
+	var/list/leaders = list()
+	for(var/datum/component/notorious_combatant/combatant as anything in get_combatants())
+		var/mob/living/outlaw = combatant.parent
+		if(outlaw.key && outlaw.stat != DEAD)
+			leaders[outlaw] = 0
+	var/list/unguarded = list()
+	for(var/datum/weakref/W as anything in goon_refs)
+		var/mob/living/M = W.resolve()
+		if(QDELETED(M) || M.stat == DEAD || M.key || !M.ai_controller)
+			continue
+		var/datum/component/npc_guard/guard = M.GetComponent(/datum/component/npc_guard)
+		if(guard && (guard.leader in leaders))
+			leaders[guard.leader]++
+			continue
+		if(guard)
+			qdel(guard)
+		unguarded += M
+	if(!length(leaders))
+		return
+	for(var/mob/living/M as anything in unguarded)
+		var/datum/weakref/lieutenant_ref = escort_lieutenants[WEAKREF(M)]
+		var/mob/living/leader = lieutenant_ref?.resolve()
+		if(!(leader in leaders))
+			leader = null
+			for(var/mob/living/candidate as anything in leaders)
+				if(!leader || leaders[candidate] < leaders[leader])
+					leader = candidate
+		leaders[leader]++
+		M.AddComponent(/datum/component/npc_guard, leader)
 
 /datum/quest/kill/notorious_bounty/proc/engage_hunters()
 	for(var/mob/living/M as anything in get_hunting_party())

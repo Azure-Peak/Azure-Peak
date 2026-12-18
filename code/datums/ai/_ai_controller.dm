@@ -294,7 +294,7 @@ have ways of interacting with a specific atom and control it. They posses a blac
 /datum/ai_controller/proc/check_target_max_distance()
 	if(get_dist_3d(pawn, current_movement_target) <= max_target_distance)
 		return
-	if(current_movement_target == blackboard[BB_TRAVEL_DESTINATION] || in_hot_pursuit(current_movement_target))
+	if(current_movement_target == blackboard[BB_TRAVEL_DESTINATION] || current_movement_target == blackboard[BB_GUARD_LEADER] || in_hot_pursuit(current_movement_target))
 		return
 	if(blackboard[BB_PURSUIT_TARGET] && current_movement_target == blackboard[BB_TARGET_SEARCH_TURF])
 		return
@@ -402,7 +402,7 @@ have ways of interacting with a specific atom and control it. They posses a blac
 	recalculate_idle()
 
 /datum/ai_controller/proc/should_idle()
-	if(!can_idle)
+	if(!can_idle || blackboard[BB_GUARD_LEADER])
 		return FALSE
 	var/alert_until = blackboard[BB_AI_ALERT_MODE_UNTIL] || 0
 	if(alert_until > world.time)

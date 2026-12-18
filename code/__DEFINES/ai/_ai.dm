@@ -99,6 +99,13 @@
 #define AI_TARGET_SIGHT_MEMORY		(5 SECONDS)
 #define AI_HOT_PURSUIT_GRACE		(15 SECONDS)
 
+#define BB_GUARD_LEADER				"guard_leader"
+#define AI_GUARD_FOLLOW_DISTANCE	2
+#define AI_GUARD_FOLLOW_COOLDOWN	(1 SECONDS)
+#define AI_GUARD_LEASH_RANGE		7
+#define AI_GUARD_DEFEND_THREAT		24
+#define AI_GUARD_ASSIST_THREAT		18
+
 ///time until we should next eat, set by the generic hunger subtree
 #define BB_NEXT_HUNGRY "BB_NEXT_HUNGRY"
 ///what we're going to eat next
