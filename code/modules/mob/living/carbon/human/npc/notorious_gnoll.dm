@@ -55,6 +55,35 @@
 		if(length(options))
 			gnoll_class_answers[choice.name] = pick(options)
 
+/mob/living/carbon/human/species/gnoll/notorious/death(gibbed, nocutscene = FALSE)
+	. = ..()
+	if(!gibbed && stat == DEAD && HAS_TRAIT(src, TRAIT_CONTRACT_SPAWNED))
+		addtimer(CALLBACK(src, PROC_REF(melt_into_blood)), QUEST_GNOLL_MELT_DELAY, TIMER_UNIQUE)
+
+/mob/living/carbon/human/species/gnoll/notorious/proc/melt_into_blood()
+	if(QDELETED(src) || stat != DEAD)
+		return
+	buckled?.unbuckle_mob(src, force = TRUE)
+	pulledby?.stop_pulling()
+	visible_message(span_danger("[src] melts into a puddle of blood!"))
+	playsound(src, 'sound/magic/slimesquish.ogg', 60, TRUE)
+	var/matrix/melted = matrix(transform)
+	melted.Scale(1.2, 0.1)
+	animate(src, transform = melted, color = get_blood_color(), alpha = 0, time = QUEST_GNOLL_MELT_TIME, easing = SINE_EASING | EASE_IN)
+	addtimer(CALLBACK(src, PROC_REF(leave_blood_puddle)), QUEST_GNOLL_MELT_TIME)
+
+/mob/living/carbon/human/species/gnoll/notorious/proc/leave_blood_puddle()
+	if(QDELETED(src))
+		return
+	var/turf/T = get_turf(src)
+	if(T)
+		var/obj/effect/decal/cleanable/blood/puddle/puddle = locate() in T
+		if(!puddle)
+			puddle = new(T, get_blood_color())
+		puddle.blood_vol += BLOOD_VOLUME_NORMAL
+		puddle.update_icon()
+	qdel(src)
+
 /mob/living/carbon/human/species/gnoll/notorious/Login()
 	. = ..()
 	if(!client || class_worn)
