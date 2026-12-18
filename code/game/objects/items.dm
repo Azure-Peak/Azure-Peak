@@ -763,6 +763,8 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 			if(rog_ammo.BB) //javelins are in the same path but have no projectile variables, causing a runtime when you exmaine them, lets check if there are actual projectile attributes first
 				if(rog_ammo.BB.damage)
 					inspec += "\n<b>PROJECTILE DAMAGE:</b> [rog_ammo.BB.damage]"
+				if(rog_ammo.BB.flag)
+					inspec += "\n<b>DAMAGE TYPE:</b> [uppertext(rog_ammo.BB.flag)]"
 				inspec += "\n<b>Armor Penetration:</b> [rog_ammo.BB.armor_penetration > PEN_NONE ? colorgrade_rating(uppertext(rog_ammo.BB.flag), rog_ammo.BB.armor_penetration) : "<font color='#808080'>NONE</font>"]"
 				if(rog_ammo.BB.min_range)
 					inspec += "\n<b>MINIMUM EFFECTIVE RANGE:</b> [rog_ammo.BB.min_range] tile(s)"

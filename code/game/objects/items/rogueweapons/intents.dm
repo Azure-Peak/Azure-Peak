@@ -144,6 +144,9 @@
 	inspec += "<br><span class='notice'><b>[name]</b> intent</span>"
 	if(desc)
 		inspec += "\n[desc]"
+	var/damage_type = get_damage_type()
+	if(damage_type)
+		inspec += "\n<b>Damage Type:</b> [uppertext(damage_type)]"
 	if(reach != 1)
 		inspec += "\n<b>Reach:</b> [reach] paces"
 	if(effective_range)
@@ -246,6 +249,17 @@
 	inspec += "<br>----------------------"
 
 	to_chat(user, "[inspec.Join()]")
+
+/datum/intent/proc/get_damage_type()
+	if(no_attack)
+		return null
+	if(tranged)
+		var/obj/item/gun/launcher = masteritem
+		if(!istype(launcher))
+			return null
+		var/obj/item/ammo_casing/loaded = launcher.chambered
+		return loaded?.BB?.flag
+	return item_d_type
 
 /datum/intent/proc/get_part_damage_factor()
 	return min(1, intent_intdamage_factor)
@@ -437,6 +451,9 @@
 	chargetime = 0
 	noaa = TRUE
 	pointer = 'icons/effects/mousemice/human_give.dmi'
+
+/datum/intent/give/get_damage_type()
+	return null
 
 /datum/looping_sound/invokegen
 	mid_sounds = list('sound/magic/charging.ogg')
@@ -838,6 +855,9 @@
 	misscost = 5
 	item_d_type = "blunt"
 
+/datum/intent/unarmed/shove/get_damage_type()
+	return null
+
 /datum/intent/unarmed/shove/rmb_ranged(atom/target, mob/user)
 	if(user.stat >= UNCONSCIOUS)
 		return
@@ -868,6 +888,9 @@
 	canparry = TRUE
 	item_d_type = "blunt"
 
+/datum/intent/unarmed/grab/get_damage_type()
+	return null
+
 /datum/intent/unarmed/grab/rmb_ranged(atom/target, mob/user)
 	if(user.stat >= UNCONSCIOUS)
 		return
@@ -893,6 +916,9 @@
 	misscost = 0
 	releasedrain = 0
 	rmb_ranged = TRUE
+
+/datum/intent/unarmed/help/get_damage_type()
+	return null
 
 /datum/intent/unarmed/help/rmb_ranged(atom/target, mob/user)
 	if(user.stat >= UNCONSCIOUS)

@@ -125,6 +125,7 @@
 	var/penfactor = PEN_NONE
 	var/reach = 1
 	var/item_d_type = "blunt"
+	var/damage_type
 	if(ispath(intent_entry, /datum/intent))
 		var/datum/intent/intent_path = intent_entry
 		intent_name = initial(intent_path.name)
@@ -132,6 +133,8 @@
 		penfactor = initial(intent_path.penfactor)
 		reach = initial(intent_path.reach)
 		item_d_type = initial(intent_path.item_d_type)
+		if(!initial(intent_path.no_attack) && !initial(intent_path.tranged))
+			damage_type = item_d_type
 	else if(istype(intent_entry, /datum/intent))
 		var/datum/intent/intent_datum = intent_entry
 		intent_name = intent_datum.name
@@ -139,7 +142,10 @@
 		penfactor = intent_datum.penfactor
 		reach = intent_datum.reach
 		item_d_type = intent_datum.item_d_type
+		damage_type = intent_datum.get_damage_type()
 	var/list/details = list("[intent_name]")
+	if(damage_type)
+		details += uppertext(damage_type)
 	if(damfactor != 1)
 		details += "Damage x[damfactor]"
 	if(penfactor > PEN_NONE)
