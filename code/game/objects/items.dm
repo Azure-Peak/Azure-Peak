@@ -765,7 +765,7 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 					inspec += "\n<b>PROJECTILE DAMAGE:</b> [rog_ammo.BB.damage]"
 				if(rog_ammo.BB.flag)
 					inspec += "\n<b>Damage Type:</b> [capitalize(rog_ammo.BB.flag)]"
-				inspec += "\n<b>Armor Penetration:</b> [rog_ammo.BB.armor_penetration > PEN_NONE ? colorgrade_rating(uppertext(rog_ammo.BB.flag), rog_ammo.BB.armor_penetration) : "<font color='#808080'>NONE</font>"]"
+				inspec += "\n<b>Armor Penetration:</b> [rog_ammo.BB.armor_penetration > PEN_NONE ? colorgrade_rating(capitalize(rog_ammo.BB.flag), rog_ammo.BB.armor_penetration) : "<font color='#808080'>None</font>"]"
 				if(rog_ammo.BB.min_range)
 					inspec += "\n<b>MINIMUM EFFECTIVE RANGE:</b> [rog_ammo.BB.min_range] tile(s)"
 				if(rog_ammo.BB.max_range)

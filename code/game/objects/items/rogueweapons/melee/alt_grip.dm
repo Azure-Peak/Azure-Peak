@@ -149,9 +149,9 @@
 	if(damfactor != 1)
 		details += "Damage x[damfactor]"
 	if(penfactor > PEN_NONE)
-		details += "AP [colorgrade_rating(uppertext(item_d_type), penfactor)]"
+		details += "AP [colorgrade_rating(capitalize(item_d_type), penfactor)]"
 	else
-		details += "AP <font color='#808080'>NONE</font>"
+		details += "AP <font color='#808080'>None</font>"
 	if(reach != 1)
 		details += "Reach [reach]"
 	return jointext(details, " | ")

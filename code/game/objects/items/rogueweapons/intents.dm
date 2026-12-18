@@ -166,7 +166,7 @@
 	if(damfactor != 1)
 		inspec += "\n<b>Damage:</b> [damfactor]"
 	if(penfactor > PEN_NONE)
-		inspec += "\n<b>Armor Penetration:</b> [colorgrade_rating(uppertext(item_d_type), penfactor)]"
+		inspec += "\n<b>Armor Penetration:</b> [colorgrade_rating(capitalize(item_d_type), penfactor)]"
 		if(masteritem)
 			inspec += " <span class='info'><a href='?src=[REF(masteritem)];explainpenfactor=1'>{?}</a></span>"
 	if(get_chargetime())
