@@ -43,7 +43,7 @@
 		if(!T.density)
 			. += T
 
-/proc/kinetic_breach(datum/action/cooldown/spell/source, turf/T, mob/living/caster, damage, intdamage_factor, vulnerable_time, def_zone, volume = 100)
+/proc/kinetic_breach(datum/action/cooldown/spell/source, turf/T, mob/living/caster, damage, intdamage_factor, def_zone, volume = 100)
 	if(QDELETED(source) || QDELETED(caster) || !T)
 		return
 	new /obj/effect/temp_visual/gravity(T)
@@ -64,8 +64,6 @@
 			skip_animation = TRUE, \
 			intdamage_factor = intdamage_factor, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)
 			continue
-		if(vulnerable_time)
-			L.apply_status_effect(/datum/status_effect/debuff/vulnerable, vulnerable_time)
 		to_chat(L, span_userdanger("Gravitational force compresses around me!"))
 		new /obj/effect/temp_visual/spell_impact(get_turf(L), source.spell_color, source.spell_impact_intensity)
 

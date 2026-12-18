@@ -6,7 +6,7 @@
 	name = "Tumult"
 	expose_caster_on_deflect = FALSE
 	desc = "Erupts stone from the ground, or become one yourself and bowls through your foes! switch mode with Shift-G.\n\
-	CAIRN erupts a cairn from a spot you choose, hitting those caught and leaving them Vulnerable, with more damage in the center. You are unharmed by the spell.\n\
+	CAIRN erupts a cairn from a spot you choose, hitting those caught, with more damage in the center. You are unharmed by the spell.\n\
 	RAMSTAM turns you into a rolling boulders that hurtle to a marked destination, restricted to the cardinal and diagonal direction. You batter asides anyone in the way for a small amount of damage. If you hit a wall, you will burst out gravel around you, deals damage to it, and ricochet to the spot you came from. If you are riposted, it will halt and exposes you. If you rolls through a stone pillar, you will shatter it for gravel bursts that you are immune to. You cannot steer once begun."
 	button_icon_state = "cairn"
 	sound = 'sound/combat/hits/onstone/stonedeath.ogg'
@@ -52,7 +52,6 @@
 	var/erupt_aoe = 20
 	var/erupt_push = 1
 	var/pillar_integrity = 150
-	var/vuln_duration = 5 SECONDS
 
 	var/max_tiles = 7
 	var/telegraph_time = 3
@@ -144,7 +143,6 @@
 		if(arcyne_strike(caster, victim, null, SPELL_DMG(erupt_direct), target_zone, BCLASS_BLUNT, \
 			spell_name = "Cairn", damage_type = BRUTE, skip_animation = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)
 			continue
-		victim.apply_status_effect(/datum/status_effect/debuff/vulnerable, vuln_duration)
 		to_chat(victim, span_userdanger("Stone erupts beneath me!"))
 		new /obj/effect/temp_visual/spell_impact(get_turf(victim), spell_color, spell_impact_intensity)
 		var/push_dir = get_dir(T, victim) || get_dir(caster, victim) || pick(GLOB.cardinals)
@@ -165,7 +163,6 @@
 			if(arcyne_strike(caster, victim, null, SPELL_DMG(erupt_aoe), target_zone, BCLASS_BLUNT, \
 				spell_name = "Cairn", damage_type = BRUTE, skip_animation = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)
 				continue
-			victim.apply_status_effect(/datum/status_effect/debuff/vulnerable, vuln_duration)
 			var/push_dir = get_dir(T, victim) || get_dir(caster, victim) || pick(GLOB.cardinals)
 			victim.safe_throw_at(get_ranged_target_turf(victim, push_dir, erupt_push), erupt_push, 1, caster, force = MOVE_FORCE_STRONG)
 

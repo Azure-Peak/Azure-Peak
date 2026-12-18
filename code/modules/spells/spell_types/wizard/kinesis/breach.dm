@@ -2,7 +2,7 @@
 	button_icon = 'icons/mob/actions/mage_kinesis.dmi'
 	name = "Breach"
 	expose_caster_on_deflect = FALSE
-	desc = "Compress force onto a 3x3 area, with more damage in the center. It is telegraphed and can be walked out of. It will render struck target VULNERABLE. In Single mode, it hits one tile, with a faster charge, a shorter cooldown and a lower cost.\n\n\
+	desc = "Compress force onto a 3x3 area, with more damage in the center. It is telegraphed and can be walked out of. In Single mode, it hits one tile, with a faster charge, a shorter cooldown and a lower cost.\n\n\
 	Deals PIERCING damage and can bleed."
 	button_icon_state = "crush"
 	sound = 'sound/magic/repulse.ogg'
@@ -39,7 +39,6 @@
 	var/mass_damage = SPELL_DMG(80)
 	var/edge_damage = SPELL_DMG(50)
 	var/single_damage = SPELL_DMG(80)
-	var/vulnerable_time = 4 SECONDS
 	var/chant_root = "Conterere"
 	modes = list(
 		list("name" = "Mass", "tag" = "MSS", "maptext_x" = 5, "radius" = 1, "cooldown" = 8 SECONDS, "cost" = SPELLCOST_MINOR_AOE, "charge" = CHARGETIME_MINOR, "telegraph" = TELEGRAPH_SKILLSHOT, "chant" = "Multos"),
@@ -90,4 +89,4 @@
 		return
 	kinetic_impact_sound(T)
 	for(var/turf/affected as anything in strike_turfs)
-		kinetic_breach(src, affected, caster, (affected == T) ? centre_damage : edge_damage, null, vulnerable_time, caster.zone_selected, 0)
+		kinetic_breach(src, affected, caster, (affected == T) ? centre_damage : edge_damage, null, caster.zone_selected, 0)

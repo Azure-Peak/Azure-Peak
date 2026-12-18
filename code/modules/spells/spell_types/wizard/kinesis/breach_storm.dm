@@ -42,7 +42,6 @@
 	var/strike_radius = 1
 	var/strike_volume = 100
 	var/breach_damage = SPELL_DMG(80)
-	var/vulnerable_time = 0
 
 /datum/action/cooldown/spell/breach_storm/get_impact_turfs(atom/center)
 	return kinetic_area_turfs(get_turf(center), impact_radius)
@@ -90,4 +89,4 @@
 	var/zone = pick(strike_zones)
 	kinetic_impact_sound(strike_centre, strike_volume)
 	for(var/turf/T as anything in strike_turfs)
-		kinetic_breach(src, T, caster, breach_damage, null, vulnerable_time, zone, 0)
+		kinetic_breach(src, T, caster, breach_damage, null, zone, 0)
