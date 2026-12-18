@@ -53,6 +53,16 @@ SUBSYSTEM_DEF(church_altar)
 			offering.forceMove(destination)
 	return ..()
 
+/obj/structure/altar/examine(mob/user)
+	. = ..()
+	switch(GLOB.church_devotion.selected_path?.id)
+		if("undivided")
+			. += span_notice("The Church follows the path of the Undivided, bringing closer unity with the See.")
+		if("fragmented")
+			. += span_notice("The Church follows the Old Ways, traditional Azurian religious practices focusing on individual gods.")
+		else
+			. += span_notice("The Church has yet to have its path firmly set.")
+
 /obj/structure/altar/proc/update_devotion_icon()
 	switch(GLOB.church_devotion.selected_path?.id)
 		if("undivided")
