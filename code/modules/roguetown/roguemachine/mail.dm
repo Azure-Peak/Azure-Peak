@@ -16,7 +16,6 @@
 	var/ournum
 	var/mailtag
 	var/obfuscated = FALSE
-	/// Whether parcels can be sent to this box or collected from it.
 	var/accepts_parcels = TRUE
 
 /obj/structure/roguemachine/mail/Initialize(mapload)
@@ -878,6 +877,9 @@
 		if(inqcoins)
 			to_chat(user, span_warning("The machine doesn't respond."))
 			return
+		if(!accepts_parcels && !istype(P, /obj/item/paper))
+			to_chat(user, span_warning("[src] takes no parcels."))
+			return
 		if(alert(user, "Send Mail?",,"YES","NO") == "YES")
 			var/send2place = sanitize_mail_destination(input(user, "Where to? (Person or #number)", "ROGUETOWN", null))
 			if(!send2place)
@@ -966,7 +968,7 @@
 
 /obj/structure/roguemachine/mail/bad/get_mechanics_examine(mob/user)
 	. = ..()
-	. += span_info("Parcels cannot be sent to this HERMES, and parcels addressed to you must be collected at another one. Letters work as usual.")
+	. += span_info("This HERMES only sends and receives letters. Parcels addressed to you must be collected at another one.")
 
 /obj/structure/roguemachine/mail/examine(mob/user)
 	. = ..()
