@@ -117,6 +117,7 @@ GLOBAL_LIST_INIT(npc_crafting_skills, list(
 		npc_body.apply_appearance(H)
 		npc_body.apply_name(H)
 		npc_body.finish(H)
+	H.fill_energy()
 
 /datum/npc_archetype/proc/weaken_chest_armor(mob/living/carbon/human/H)
 	if(chest_armor_integrity_mult >= 1 || threat_point >= THREAT_DEADLY || HAS_TRAIT(H, TRAIT_NPC_STEEL_KIT))

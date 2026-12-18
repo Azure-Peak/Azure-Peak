@@ -199,6 +199,7 @@
 		controller_type = /datum/ai_controller/human_npc/melee/abilities
 	if(!client && controller_type)
 		upgrade_ai_controller(controller_type)
+	fill_energy()
 	regenerate_icons()
 	return TRUE
 

@@ -36,6 +36,7 @@
 	put_in_r_hand(new /obj/item/rogueweapon/werewolf_claw/gnoll/notorious/right(src))
 	put_in_l_hand(new /obj/item/rogueweapon/werewolf_claw/gnoll/notorious/left(src))
 	regenerate_icons()
+	fill_energy()
 
 /mob/living/carbon/human/species/gnoll/notorious/proc/roll_gnoll_class()
 	if(gnoll_class)

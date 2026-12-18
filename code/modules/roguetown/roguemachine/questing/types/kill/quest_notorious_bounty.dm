@@ -1152,6 +1152,7 @@ GLOBAL_LIST_EMPTY(notorious_roll_tokens)
 		RegisterSignal(M, COMSIG_AI_BLACKBOARD_KEY_SET(BB_BASIC_MOB_CURRENT_TARGET), PROC_REF(on_force_target_set))
 		M.request_attack_relay()
 		RegisterSignal(M, COMSIG_ATOM_WAS_ATTACKED, PROC_REF(on_force_attacked))
+		RegisterSignal(M, COMSIG_LIVING_DEATH, PROC_REF(on_force_death))
 		grant_darkvision(M)
 		M.add_filter(NOTORIOUS_BOUNTY_INTERFERENCE_FILTER, 2, list("type" = "outline", "color" = struck_outlaws ? NOTORIOUS_BOUNTY_INTERFERENCE_COLOR_OUTLAW : NOTORIOUS_BOUNTY_INTERFERENCE_COLOR_LEVY, "size" = 1))
 		force += WEAKREF(M)
@@ -1211,6 +1212,10 @@ GLOBAL_LIST_EMPTY(notorious_roll_tokens)
 	var/datum/weakref/W = WEAKREF(assailant)
 	interference_assailants |= W
 	interference_targetting?.marks |= W
+
+/datum/quest/kill/notorious_bounty/proc/on_force_death(mob/living/source, gibbed)
+	SIGNAL_HANDLER
+	source.remove_filter(NOTORIOUS_BOUNTY_INTERFERENCE_FILTER)
 
 /datum/quest/kill/notorious_bounty/proc/on_force_target_set(mob/living/source)
 	SIGNAL_HANDLER
