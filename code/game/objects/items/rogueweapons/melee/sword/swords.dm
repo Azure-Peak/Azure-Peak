@@ -2514,7 +2514,7 @@
 
 /obj/item/rogueweapon/sword/long/judgement/instakill/get_mechanics_examine(mob/user)
 	. = ..()
-		. += span_warning("It's a little chilly in here. Maybe if I sweep this across something hot, I can heat things up a notch..")
+	. += span_warning("It's a little chilly in here. Maybe if I sweep this across something hot, I can heat things up a notch..")
 
 /obj/item/rogueweapon/sword/long/judgement/instakill/ComponentInitialize()
 	. = ..()
