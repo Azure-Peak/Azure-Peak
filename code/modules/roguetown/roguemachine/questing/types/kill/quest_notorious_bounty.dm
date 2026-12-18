@@ -83,7 +83,6 @@ GLOBAL_LIST_EMPTY(notorious_roll_tokens)
 		/mob/living/carbon/human/species/human/northern/militia = 4,
 		/mob/living/carbon/human/species/human/northern/militia/bowman = 4,
 		/mob/living/carbon/human/species/human/northern/manatarms = 8,
-		/mob/living/carbon/human/species/human/northern/manatarms/skirmisher = 1,
 		/mob/living/carbon/human/species/human/northern/knight = 6,
 	)
 	var/party_wiped = FALSE
@@ -463,9 +462,18 @@ GLOBAL_LIST_EMPTY(notorious_roll_tokens)
 			pool[path] = weight
 	return length(pool) ? pool : weak_pool
 
+/datum/quest/kill/notorious_bounty/proc/strip_barred_types(list/roster)
+	var/static/list/barred_types = typecacheof(list(
+		/mob/living/carbon/human/species/human/northern/highwayman/crossbowman,
+		/mob/living/carbon/human/species/human/northern/bog_deserters/crossbowman,
+	))
+	. = list()
+	for(var/path in roster)
+		if(!barred_types[path])
+			.[path] = roster[path]
+
 /datum/quest/kill/notorious_bounty/proc/affordable_roster(budget, list/roster)
-	if(!roster)
-		roster = faction.mob_types
+	roster = strip_barred_types(roster || faction.mob_types)
 	. = list()
 	for(var/path in roster)
 		if(max(initial_threat_point(path), 1) <= budget)
@@ -473,8 +481,8 @@ GLOBAL_LIST_EMPTY(notorious_roll_tokens)
 
 /datum/quest/kill/notorious_bounty/compose_candidates()
 	if(!strong_goons)
-		return ..()
-	var/list/roster = goon_roster || faction.mob_types
+		return strip_barred_types(..())
+	var/list/roster = strip_barred_types(goon_roster || faction.mob_types)
 	var/list/affordable = affordable_roster(tp_budget, roster)
 	return threat_biased_pool(length(affordable) ? affordable : roster)
 

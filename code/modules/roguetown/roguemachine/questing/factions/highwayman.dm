@@ -52,9 +52,7 @@
 		/mob/living/carbon/human/species/human/northern/wretch_rogue_mage = 6,
 	)
 	infamous_support_types = list(
-		/mob/living/carbon/human/species/human/northern/grenzelhoft_armbrustschutze = 1,
 		/mob/living/carbon/human/species/human/northern/grenzelhoft_gefechtsgelehrter = 1,
-		/mob/living/carbon/human/species/human/northern/balestriero = 1,
 		/mob/living/carbon/human/species/elf/wood/blackoak_ranger = 1,
 		/mob/living/carbon/human/species/human/northern/wretch_rogue_mage = 1,
 	)
