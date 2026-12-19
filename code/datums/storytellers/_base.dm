@@ -64,8 +64,8 @@
 	var/ascendant = FALSE
 	/// Thematic color of the preset, used in the vote/panel UI.
 	var/color_theme
-	/// Which kind of gnoll scaling this preset prefers, default is 1 gnoll spawn.
-	var/preferred_gnoll_mode = GNOLL_SCALING_SINGLE
+	/// Which kind of gnoll scaling this preset prefers, default is no gnolls.
+	var/preferred_gnoll_mode = GNOLL_SCALING_NONE
 	/// Hard cap on wretch job slots this preset will ever open. Default 10 = T1 max - lower clamps T1 and skips T2.
 	var/wretch_slot_cap = 10
 
