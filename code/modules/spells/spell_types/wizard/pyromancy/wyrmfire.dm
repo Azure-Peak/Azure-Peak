@@ -119,12 +119,12 @@
 					continue
 				if(L.guard_deflect_spell("Fireball", TRUE, caster, punish_caster = FALSE))
 					continue
-				if(arcyne_strike(caster, L, null, aoe_damage, BODY_ZONE_CHEST, \
+				if(arcyne_strike(caster, L, null, aoe_damage, def_zone || BODY_ZONE_CHEST, \
 					BCLASS_BURN, spell_name = "Fireball (Blast)", \
 					allow_shield_check = TRUE, damage_type = BURN, \
 					skip_animation = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)
 					continue
-				apply_scorch_stack(L, 1)
+				apply_scorch_stack(L, 1, def_zone)
 				L.apply_status_effect(/datum/status_effect/debuff/vulnerable, WYRMFIRE_VULNERABLE_DURATION)
 				L.apply_slowdown(1 SECONDS)
 
@@ -230,7 +230,7 @@
 					continue
 			else
 				L.adjustFireLoss(SPELL_DMG_VS(L, damage))
-			apply_scorch_stack(L, 2)
+			apply_scorch_stack(L, 2, aim_zone)
 			L.apply_status_effect(/datum/status_effect/debuff/vulnerable, WYRMFIRE_VULNERABLE_DURATION)
 
 /obj/projectile/magic/aoe/fireball/rogue/artillery
@@ -411,6 +411,7 @@
 		if(dist > max_shake_dist)
 			continue
 		shake_camera(M, 25, CLAMP(6 - (dist * 0.5), 1, 6))
+	var/aim_zone = caster?.zone_selected || BODY_ZONE_CHEST
 	var/list/hit = get_impact_turfs(epicenter)
 	for(var/turf/T in hit)
 		new /obj/effect/temp_visual/dragonfire(T)
@@ -432,11 +433,11 @@
 			if(L.anti_magic_check())
 				continue
 			if(istype(caster) && !QDELETED(caster))
-				if(arcyne_strike(caster, L, null, blast_damage, BODY_ZONE_CHEST, BCLASS_BURN, spell_name = "Pyroclasm", damage_type = BURN, skip_animation = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)
+				if(arcyne_strike(caster, L, null, blast_damage, aim_zone, BCLASS_BURN, spell_name = "Pyroclasm", damage_type = BURN, skip_animation = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)
 					continue
 			else
 				L.adjustFireLoss(SPELL_DMG_VS(L, blast_damage))
-			apply_scorch_stack(L, 3)
+			apply_scorch_stack(L, 3, aim_zone)
 		for(var/obj/structure/damaged in T)
 			if(!istype(damaged, /obj/structure/flora/newbranch))
 				damaged.take_damage(blast_structural, BRUTE, "blunt", TRUE)

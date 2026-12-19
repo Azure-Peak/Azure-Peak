@@ -78,7 +78,7 @@
 			if(isliving(AM))
 				var/mob/living/M = AM
 				M.set_resting(TRUE, TRUE)
-				if(arcyne_strike(user, AM, null, floor_slam_damage, BODY_ZONE_CHEST, \
+				if(arcyne_strike(user, AM, null, floor_slam_damage, user.zone_selected || BODY_ZONE_CHEST, \
 				BCLASS_BLUNT, spell_name = "Repulse", \
 				damage_type = BRUTE, \
 				skip_animation = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)

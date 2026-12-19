@@ -166,7 +166,7 @@
 	if(L.guard_deflect_spell(zap_name, TRUE, caster, punish_caster = FALSE))
 		return
 	if(istype(caster) && ishuman(L))
-		if(arcyne_strike(caster, L, null, zap_damage, BODY_ZONE_CHEST, BCLASS_BURN, \
+		if(arcyne_strike(caster, L, null, zap_damage, def_zone || BODY_ZONE_CHEST, BCLASS_BURN, \
 			spell_name = zap_name, damage_type = BURN, \
 			skip_animation = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)
 			return
