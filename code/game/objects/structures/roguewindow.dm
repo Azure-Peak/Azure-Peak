@@ -29,6 +29,15 @@
 /obj/structure/roguewindow/obj_destruction(damage_flag)
 	..()
 
+/obj/structure/roguewindow/attackby(obj/item/attacking_item, mob/user, list/modifiers)
+	..()
+	if(istype(attacking_item, /obj/item/prybar))
+		if(brokenstate)
+			return
+		else
+			to_chat(user, span_warning("The window cannot be opened."))
+			return
+
 /obj/structure/roguewindow/attacked_by(obj/item/I, mob/living/user)
 	..()
 	if(obj_broken || obj_destroyed)
@@ -270,6 +279,14 @@
 	return ..()
 
 /obj/structure/roguewindow/openclose/attackby(obj/item/attacking_item, mob/user, list/modifiers)
+	if(istype(attacking_item, /obj/item/prybar) && climbable)
+		if(brokenstate)
+			to_chat(user, span_warning("The window is broken."))
+			return
+		else
+			to_chat(user, span_warning("The window is already opened."))
+			return
+
 	if(istype(attacking_item, /obj/item/prybar) && !climbable && !user.cmode)
 		var/mob/living/L = user
 		var/obj/item/prybar/P = attacking_item
