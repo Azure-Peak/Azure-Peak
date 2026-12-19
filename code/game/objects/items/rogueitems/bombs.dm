@@ -450,7 +450,7 @@
 	victim.apply_slowdown(9 SECONDS)
 	if(victim.STAINT <= 10 || victim.STAPER <= 10 || !victim.mind)
 		victim.Immobilize(5)
-		victim.emote(pick("huh","whimper","fwhine","gasp"))
+		victim.emote(pick("huh","whimper","fwhine","gasp","gulp","blink"))
 	payload.tripcrit = 50
 	payload.light()
 
