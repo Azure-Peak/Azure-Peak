@@ -54,9 +54,15 @@
 	ADD_TRAIT(src, TRAIT_NODROP, TRAIT_GENERIC)
 	AddComponent(/datum/component/scoop, TRUE)
 
+/obj/item/rogueweapon/werewolf_claw/gnoll/on_drop_key(mob/living/user)
+	user.temporarilyRemoveItemFromInventory(src, force = TRUE)
+	qdel(src)
+	return TRUE
+
 /obj/item/rogueweapon/werewolf_claw/gnoll/get_mechanics_examine(mob/user)
 	. = ..()
-	. += span_info("In the digging grip, the 'SCOOP' intent digs like a shovel. Leaving the grip drops whatever you've scooped up.")
+	. += span_info("Dropping the claw retracts it, freeing that hand. Using Gnoll claws.")
+	. += span_info("In the digging grip, the 'SCOOP' intent will dig like a shovel.")
 	. += span_info("Right clicking the claw while it's not in your active hand will swap between the modes for SCOOP: digging a hole, sifting for clay and stone, or sifting for bait.")
 
 /obj/item/rogueweapon/werewolf_claw/gnoll/generic

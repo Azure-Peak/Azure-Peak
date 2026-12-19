@@ -3,7 +3,7 @@
 
 /datum/action/cooldown/spell/gnoll/claws
 	name = "Gnoll Claws"
-	desc = "Unsheathe your claws."
+	desc = "Unsheathe your claws. Your claws have an alt-grip for digging. And you can DROP them in order to free one hand."
 	button_icon = 'icons/mob/actions/roguespells.dmi'
 	button_icon_state = "claws"
 	click_to_activate = FALSE
