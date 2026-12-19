@@ -27,6 +27,7 @@
 	var/receive_only = FALSE
 	var/spawned_rat = FALSE
 	var/garrisonline = FALSE
+	var/churchline = FALSE
 	/// Track whether it was cheesed recently
 	var/last_cheese = 0
 
@@ -68,7 +69,7 @@
 
 /obj/structure/roguemachine/scomm/examine(mob/user)
 	. = ..()
-	. += span_small("The normal line has a delay of [NORMAL_SCOM_TRANSMISSION_DELAY / 10] seconds. The premium garrison line does not suffer from this limitation.")
+	. += span_small("The normal line has a delay of [NORMAL_SCOM_TRANSMISSION_DELAY / 10] seconds. Private lines do not suffer from this limitation.")
 	. += span_smallnotice("You see some rats inside scurrying about! Maybe they'd like a slice of cheese?")
 	if(scom_number)
 		. += span_smallnotice("Its designation is #[scom_number][scom_tag ? ", labeled as [scom_tag]" : ""].")
@@ -100,6 +101,7 @@
 	. += span_info("SCOMs broadcast anything said into it into every other SCOM and RCOM across the realm, after a delay.")
 	. += span_info("Left-click the SCOM to mute it, preventing anything from being said or received. Left-click it again to unmute it.")
 	. += span_info("Middle-click the SCOM with a houndstone, crownstone or the Crown equipped to swap channels to the garrison SCOMline. Middle-click again to set it back.")
+	. += span_info("Middle-click the SCOM with a ring of communion equipped to switch to the church SCOMline. Middle-click against to set it back.")
 	. += span_info("Right-click the SCOM to open a jabberline, opening a call between two SCOMs.")
 
 /obj/structure/roguemachine/scomm/Topic(href, href_list)
@@ -234,12 +236,27 @@
 /obj/structure/roguemachine/scomm/MiddleClick(mob/living/carbon/human/user)
 	if(.)
 		return
-	if(!HAS_TRAIT(user, TRAIT_GARRISON_ITEM))
-		to_chat(user, span_warning("You are not authorized to use the garrison SCOMline. Press the RIGHT button to open a jabberline."))
+	var/can_garrison = HAS_TRAIT(user, TRAIT_GARRISON_ITEM)
+	var/can_church = istype(user.get_item_by_slot(SLOT_RING), /obj/item/scomstone/bad/church)
+	if(!can_garrison && !can_church)
+		to_chat(user, span_warning("You are not authorized to use any private SCOMlines. Press the RIGHT button to open a jabberline."))
 		return
 	user.changeNext_move(CLICK_CD_INTENTCAP)
-	garrisonline = !garrisonline
-	to_chat(user, span_info("I [garrisonline ? "connect to the garrison SCOMline." : "connect to the general SCOMline."]"))
+	if(garrisonline && can_church)
+		garrisonline = FALSE
+		churchline = TRUE
+	else if(churchline && can_garrison && !can_church)
+		churchline = FALSE
+		garrisonline = TRUE
+	else if(garrisonline || churchline)
+		garrisonline = FALSE
+		churchline = FALSE
+	else if(can_garrison)
+		garrisonline = TRUE
+	else
+		churchline = TRUE
+	var/line_name = garrisonline ? "garrison" : (churchline ? "church" : "general")
+	to_chat(user, span_info("I connect to the [line_name] SCOMline."))
 	playsound(loc, 'sound/misc/garrisonscom.ogg', 100, FALSE, -1)
 	update_icon()
 
@@ -277,6 +294,9 @@
 		set_light(0)
 		return
 	var/prefix = receive_only ? "rcomm" : "scomm"
+	if(churchline)
+		icon_state = "scomm3"
+		return
 	if(garrisonline)
 		icon_state = "[prefix]2"
 		return
@@ -364,6 +384,14 @@
 				if(S.garrisonline)
 					S.repeat_message(raw_message, src, usedcolor, message_language)
 			SSroguemachine.crown?.repeat_message(raw_message, src, usedcolor, message_language)
+			return
+		else if(churchline)
+			raw_message = "<span style='color: [CHURCH_SCOM_COLOR]'>[raw_message]</span>"
+			for(var/obj/item/scomstone/bad/church/ring in SSroguemachine.scomm_machines)
+				ring.repeat_message(raw_message, src, usedcolor, message_language, TRUE)
+			for(var/obj/structure/roguemachine/scomm/S in SSroguemachine.scomm_machines)
+				if(S.churchline)
+					S.repeat_message(raw_message, src, usedcolor, message_language)
 			return
 		else
 			addtimer(CALLBACK(src, PROC_REF(repeat_message_scom), raw_message, usedcolor, message_language), NORMAL_SCOM_TRANSMISSION_DELAY)

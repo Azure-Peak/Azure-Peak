@@ -2,16 +2,21 @@
 	abstract_type = /datum/crafting_recipe/roguetown/leather/footwear
 	display_category = ITEM_CAT_ARMOR_BOOTS
 	category = "Footwear"
-	reqs = list(/obj/item/natural/hide/cured = 1, 
+	reqs = list(/obj/item/natural/hide/cured = 1,
 				/obj/item/natural/fibers = 1) //basic footwear all have the same recipe
 
-/datum/crafting_recipe/roguetown/leather/footwear/shoes 
+/datum/crafting_recipe/roguetown/leather/footwear/shoes
 	name = "shoes"
 	result = /obj/item/clothing/shoes/roguetown/simpleshoes
 
 /datum/crafting_recipe/roguetown/leather/footwear/boots
 	name = "leather boots"
 	result = /obj/item/clothing/shoes/roguetown/boots/leather
+
+
+/datum/crafting_recipe/roguetown/leather/footwear/thighboots
+	name = "leather thighboots"
+	result = /obj/item/clothing/shoes/roguetown/boots/leather/thigh
 
 /datum/crafting_recipe/roguetown/leather/footwear/boots_heavy
 	name = "hardened leather boots"

@@ -282,6 +282,7 @@
 /mob/living/carbon/human/species/familiar/Destroy()
 	if(familiar_summoner && familiar_summoner.mind)
 		familiar_summoner.mind.RemoveSpell(/datum/action/cooldown/spell/message_familiar)
+		familiar_summoner.mind.RemoveSpell(/datum/action/cooldown/spell/release_familiar)
 	return ..()
 
 /mob/living/carbon/human/species/familiar/attackby(obj/item/I, mob/user, params)

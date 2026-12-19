@@ -1,0 +1,5 @@
+author: "OrbisAnima"
+delete-after: True
+changes:
+  - qol: "Buffed Cups from 25 to 30 capacity. Bottles from 50 to 60 capacity. Made adjustments to spawn stuff like drinks and health potions to reflect this new capacity."
+  - qol: "Buckets and Pots now transfer 30 units at a time, from 25. You are all free of sin now, all cooks, alchemists and tea brewers, you are free."

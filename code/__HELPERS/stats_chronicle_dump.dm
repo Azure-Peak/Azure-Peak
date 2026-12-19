@@ -56,7 +56,7 @@
 	var/list/out = list()
 	out += "[CHRONICLE_STATS_ROUND_HEADER_PREFIX][round_id] | dumped [time2text(world.timeofday, "YYYY-MM-DD hh:mm:ss")] ===\n"
 	var/round_minutes = round(world.time / 600)
-	out += "Round duration: [round_minutes]m	|	Players joined: [GLOB.joined_player_list ? GLOB.joined_player_list.len : 0]	|	Live clients: [length(GLOB.clients)]\n"
+	out += "Round duration: [round_minutes]m	|	Players joined: [count_round_joined_players()]	|	Players connected: [count_round_connected_players()]	|	Live clients: [length(GLOB.clients)]\n"
 	out += "\n"
 	out += chronicle_section_population()
 	out += chronicle_section_treasury()
@@ -255,6 +255,7 @@
 		out += chronicle_contract_row(CONTRACT_AXIS_TYPE, quest_type)
 	out += chronicle_kv("Distinct signers (all types)", "[count_all_contract_signers()]")
 	out += "\n"
+	out += chronicle_section_participation()
 	out += chronicle_section_header("Contracts by Region")
 	out += "	[chronicle_pad_right("Region", 18)] | Posted | Taken | Lapsed | Players | Done | Failed | Aband | Withdr | Open | Done% | Wait | Run | Party | Deaths | Paid\n"
 	for(var/region in contract_region_order())
@@ -264,6 +265,25 @@
 	out += "	[chronicle_pad_right("Role", 18)] | Posted | Taken | Lapsed | Players | Done | Failed | Aband | Withdr | Open | Done% | Wait | Run | Party | Deaths | Paid\n"
 	for(var/group in contract_group_order())
 		out += chronicle_contract_row(CONTRACT_AXIS_GROUP, group)
+	out += "\n"
+	return jointext(out, "")
+
+/proc/chronicle_section_participation()
+	var/list/out = list()
+	var/connected = count_round_connected_players()
+	var/joined = count_round_joined_players()
+	var/observers = max(0, connected - joined)
+	var/participants = count_all_contract_participants()
+	out += chronicle_section_header("Contract Participation")
+	out += chronicle_kv("Connected", "[connected]")
+	out += chronicle_kv("Joined", "[joined] ([round_stat_pct(joined, connected)] of connected)")
+	out += chronicle_kv("Observed only", "[observers] ([round_stat_pct(observers, connected)] of connected)")
+	out += chronicle_kv("Participants (all types)", "[participants] ([round_stat_pct(participants, joined)] of joined, [round_stat_pct(participants, connected)] of connected)")
+	for(var/quest_type in GLOB.quest_prototypes)
+		var/count = count_contract_participants(quest_type)
+		if(!count)
+			continue
+		out += chronicle_kv(quest_type, "[count] ([round_stat_pct(count, joined)] of joined, [round_stat_pct(count, connected)] of connected)")
 	out += "\n"
 	return jointext(out, "")
 
