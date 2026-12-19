@@ -47,10 +47,17 @@
 	wlength = WLENGTH_SHORT
 	wbalance = WBALANCE_NORMAL
 	possible_item_intents = list(/datum/intent/simple/gnoll_cut, /datum/intent/simple/werewolf/gnoll, /datum/intent/mace/smash/werewolf/gnoll, /datum/intent/mace/strike/gnoll)
+	alt_grips = list(/datum/alt_grip/gnoll_dig)
 
 /obj/item/rogueweapon/werewolf_claw/gnoll/Initialize(mapload)
 	. = ..()
 	ADD_TRAIT(src, TRAIT_NODROP, TRAIT_GENERIC)
+	AddComponent(/datum/component/scoop, TRUE)
+
+/obj/item/rogueweapon/werewolf_claw/gnoll/get_mechanics_examine(mob/user)
+	. = ..()
+	. += span_info("In the digging grip, the 'SCOOP' intent digs like a shovel. Leaving the grip drops whatever you've scooped up.")
+	. += span_info("Right clicking the claw while it's not in your active hand will swap between the modes for SCOOP: digging a hole, sifting for clay and stone, or sifting for bait.")
 
 /obj/item/rogueweapon/werewolf_claw/gnoll/generic
 	force = GNOLL_CLAW_FORCE_GENERIC
