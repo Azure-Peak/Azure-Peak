@@ -29,7 +29,6 @@
 	desc = "Prime your next melee strike to unleash a 3x3 blast based on your last rhythm. Build 3 rhythm procs to unlock.\n\n\
 	<b>Resonating:</b> Parry-bypassing brute damage.\n\
 	<b>Concussive:</b> Brute damage + knockback.\n\
-	<b>Frigid:</b> Applies frost stacks to slow/freezes.\n\
 	<b>Regenerating (T2 Bard only):</b> Heal-over-time on hit for your audience."
 	button_icon = 'icons/mob/actions/bardsongs.dmi'
 	button_icon_state = "crescendo"
@@ -118,8 +117,6 @@
 			crescendo_resonating(H)
 		if(RHYTHM_CONCUSSIVE)
 			crescendo_concussive(H)
-		if(RHYTHM_FRIGID)
-			crescendo_frigid(H)
 		if(RHYTHM_REGENERATING)
 			crescendo_regenerating(H)
 
@@ -184,18 +181,6 @@
 			if(push_dir)
 				L.safe_throw_at(get_ranged_target_turf(L, push_dir, 3), 3, 2, user, force = MOVE_FORCE_STRONG)
 			L.visible_message(span_danger("[L] is repelled by the concussive blast!"))
-
-/datum/action/cooldown/spell/crescendo/proc/crescendo_frigid(mob/living/carbon/human/user)
-	var/list/turfs = get_frontal_turfs(user)
-	for(var/turf/T in turfs)
-		new /obj/effect/temp_visual/snap_freeze(T)
-		for(var/mob/living/L in T)
-			if(L == user || L.stat == DEAD)
-				continue
-			if(spell_guard_check(L, TRUE))
-				continue
-			apply_frost_stack(L, 3)
-			L.visible_message(span_danger("A wave of frost chills [L] to the bone!"))
 
 /datum/action/cooldown/spell/crescendo/proc/crescendo_regenerating(mob/living/carbon/human/user)
 	// Heal-over-time applied to all audience members (no cone - heals allies, not enemies)

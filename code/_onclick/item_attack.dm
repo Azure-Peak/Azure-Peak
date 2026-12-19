@@ -238,6 +238,7 @@
 
 	SEND_SIGNAL(src, COMSIG_ITEM_ATTACK_SUCCESS, M, user)
 	SEND_SIGNAL(M, COMSIG_ITEM_ATTACKED_SUCCESS, src, user)
+	SEND_SIGNAL(user, COMSIG_MOB_ITEM_ATTACK_SUCCESS, M, user, src)
 	if(M.attacked_by(src, user))
 		M.on_hit_as_pacifist(user)
 
