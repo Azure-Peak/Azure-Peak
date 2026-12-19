@@ -114,7 +114,7 @@
 #define MODERATE_MIN_POP 6
 #define MAJOR_MIN_POP 20
 #define CHARACTER_INJECTION_MIN_POP 20
-#define HARD_ANTAG_MIN_POP 40
+#define HARD_ANTAG_MIN_POP 50
 #define OBJECTIVES_MIN_POP 20
 
 /// Defines for how much pop do we need to stop applying a pop scalling penalty to event frequency.
