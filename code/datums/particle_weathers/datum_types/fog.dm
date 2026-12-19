@@ -166,6 +166,11 @@
 	color_high = "#5ea9b6"
 	fog_alpha = 255
 
+/datum/particle_weather/fog/necra/end()
+	. = ..()
+	if(SSevent_scheduler.fog_active)
+		SSevent_scheduler.fog_ended()
+
 /datum/particle_weather/fog/swamp
 	name = "Swamp Fog"
 	color_low = "#3f5e0f"
