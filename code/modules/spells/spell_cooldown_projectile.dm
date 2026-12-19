@@ -144,6 +144,8 @@
 			arc_holder.maptext = null
 
 /datum/action/cooldown/spell/projectile/get_spell_statistics(mob/living/user)
+	if(LAZYLEN(modes) && modes[current_mode]["ground"])
+		return ..(user)
 	var/list/stats = ..(user)
 	// Replace cast range with projectile range
 	for(var/i in stats)

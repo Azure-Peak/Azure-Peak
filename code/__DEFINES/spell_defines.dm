@@ -133,6 +133,8 @@
 #define CANCEL_PENALTY_COOLDOWN_MAX 5 SECONDS // We don't want high CD spell to penalize you too hard
 #define CANCEL_GRACE_FRACTION 0.3 // How many decisecond you have to cancel a spell quickly
 #define CANCEL_GRACE_MINIMUM 3
+#define CANCEL_STREAK_WINDOW 6 SECONDS
+#define MT_SPELL_CANCEL "spell_cancel"
 
 // Holding a fully charged spell. Grace is free, then the hold destabilizes until it tears loose.
 #define SPELL_HOLD_GRACE 1.5 SECONDS // How long you may hold a spell without penalty
