@@ -1,14 +1,20 @@
 //Dwarf-exclusive mercenary class with unique armor setups.
-/datum/advclass/mercenary/grudgebearer
-	name = "Grudgebearer Smith"
-	tutorial = "Bound by eternal grudges of eons past that have not been forgotten, the Grudgebearers are left to wander the surface, as every other clan has a grudge against you, and you against them. This putrid swampland of a Duchy has also wronged you and your people, you care little for it. Coins are a means to an end -- something you can mine and forge yourself. Trinkets -- made by true smiths, now that will carry respect among your clan. However, such artifacts might not buy you food, or a roof."
+/datum/advclass/mercenary/isenban
+	name = "Isenban War-Smith"
+	tutorial = "When the Mountainhomes march to war, it is the Isenban that lead the vanguard. \
+	You are the pride of your clan, armed and armored with the finest craftsmanship of its finest \
+	smiths and sent far afield to gain experience in battle, and to accrue riches for your kin. \
+	Despite this prestige, you have a ways still to go; you are only a smith, a junior member of \
+	your clan's company, equipped with relatively light equipment and expected to help maintain the \
+	arms and armor of your superiors. Fight with a stalwart spirit, serve with honor, and perhaps \
+	one day you too will be entrusted with the most exceptional of your company's equipment."
 	allowed_sexes = list(MALE, FEMALE)
 	forbidden_races = list(RACES_GRUDGE)
-	outfit = /datum/outfit/job/roguetown/mercenary/grudgebearer
+	outfit = /datum/outfit/job/roguetown/mercenary/isenban
 	class_select_category = CLASS_CAT_RACIAL
 	category_tags = list(CTAG_MERCENARY, CTAG_MERCPARTY_BULWARK)
 	subclass_choices = list(
-		/datum/class_choice/grudgebearer_smith_weapon,
+		/datum/class_choice/isenban_smith_weapon,
 	)
 	cmode_music = 'sound/music/combat_dwarf.ogg'
 	extra_context = "This subclass is race-limited to: Dwarves."
@@ -33,7 +39,7 @@
 		/datum/skill/misc/climbing = SKILL_LEVEL_NOVICE,
 	)
 
-/datum/outfit/job/roguetown/mercenary/grudgebearer/pre_equip(mob/living/carbon/human/H)
+/datum/outfit/job/roguetown/mercenary/isenban/pre_equip(mob/living/carbon/human/H)
 	..()
 	shoes = /obj/item/clothing/shoes/roguetown/boots/armor/dwarven
 	cloak = /obj/item/clothing/cloak/forrestercloak/snow
@@ -50,15 +56,13 @@
 		/obj/item/roguekey/mercenary,
 		/obj/item/storage/belt/rogue/pouch/coins/poor,
 		/obj/item/rogueweapon/hammer/iron,
-		/obj/item/paper/scroll/grudge,
-		/obj/item/natural/feather,
 		/obj/item/rogueweapon/tongs,
 		)
 	H.merctype = 8
 
-/datum/class_choice/grudgebearer_smith_weapon
+/datum/class_choice/isenban_smith_weapon
 	name = "Weapon"
-	desc = "FOR THE ANVIL AND THE CLAN."
+	desc = "HONOR AND MASTERY."
 	options = list(
 		"Spiked Maul" = list(
 			"r_hand" = /obj/item/rogueweapon/mace/maul/spiked,
@@ -70,16 +74,22 @@
 		),
 	)
 
-/datum/advclass/mercenary/grudgebearer_soldier
-	name = "Grudgebearer Soldier"
-	tutorial = "Bound by eternal grudges of eons past that have not been forgotten, the Grudgebearers are left to wander the surface, as every other clan has a grudge against you, and you against them. This putrid swampland of a Duchy has also wronged you and your people, you care little for it. Coins are a means to an end -- something you can mine and forge yourself. Trinkets -- made by true smiths, now that will carry respect among your clan. However, such artifacts might not buy you food, or a roof."
+/datum/advclass/mercenary/isenban_soldier
+	name = "Isenban Dreng"
+	tutorial = "Dwarven steel is the envy of the world. You are a member of your clan's Isenban \
+	company, a formation of professional warriors entrusted with the finest craftsmanship your clan \
+	has to offer. Of your company you are among the finest equipped, having spent many years \
+	in service as a smith to earn this honor. Until your kin have need of you, you travel through \
+	foreign lands in service to men and elves and things further afield, accruing your fortune and \
+	reputation as a mercenary beyond equal. Serve your employers with stalwart pride, do nothing \
+	to dishonor your kin, and trust in the perfection of your arms to see you through any ordeal."
 	allowed_sexes = list(MALE, FEMALE)
 	forbidden_races = list(RACES_GRUDGE)
-	outfit = /datum/outfit/job/roguetown/mercenary/grudgebearer_soldier
+	outfit = /datum/outfit/job/roguetown/mercenary/isenban_soldier
 	class_select_category = CLASS_CAT_RACIAL
 	category_tags = list(CTAG_MERCENARY, CTAG_MERCPARTY_BULWARK)
 	subclass_choices = list(
-		/datum/class_choice/grudgebearer_soldier_weapon,
+		/datum/class_choice/isenban_soldier_weapon,
 	)
 	cmode_music = 'sound/music/combat_dwarf.ogg'
 	extra_context = "This subclass is race-limited to: Dwarves."
@@ -103,7 +113,7 @@
 		/datum/skill/misc/climbing = SKILL_LEVEL_NOVICE,
 	)
 
-/datum/outfit/job/roguetown/mercenary/grudgebearer_soldier/pre_equip(mob/living/carbon/human/H)
+/datum/outfit/job/roguetown/mercenary/isenban_soldier/pre_equip(mob/living/carbon/human/H)
 	..()
 	shoes = /obj/item/clothing/shoes/roguetown/boots/armor/dwarven
 	cloak = /obj/item/clothing/cloak/forrestercloak/snow
@@ -119,14 +129,12 @@
 		/obj/item/roguekey/mercenary,
 		/obj/item/storage/belt/rogue/pouch/coins/poor,
 		/obj/item/rogueweapon/hammer/iron,
-		/obj/item/paper/scroll/grudge,
-		/obj/item/natural/feather,
 		)
 	H.merctype = 8
 
-/datum/class_choice/grudgebearer_soldier_weapon
+/datum/class_choice/isenban_soldier_weapon
 	name = "Weapon"
-	desc = "REPAY THE GRUDGE."
+	desc = "THE FINEST STEEL."
 	options = list(
 		"Dwarven Warpick + Dwarven Shield" = list(
 			"skills" = list(/datum/skill/combat/axes = SKILL_LEVEL_EXPERT),
