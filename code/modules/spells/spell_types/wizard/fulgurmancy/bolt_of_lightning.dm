@@ -4,7 +4,7 @@
 /datum/action/cooldown/spell/projectile/lightning_bolt
 	button_icon = 'icons/mob/actions/mage_fulgurmancy.dmi'
 	name = "Bolt of Lightning"
-	desc = "Emit a bolt of lightning that burns a target, slowing them down and impairing their accuracy for 6 seconds. \
+	desc = "Emit a bolt of lightning that burns everyone in its path. The first one struck is slowed and has their accuracy impaired for 6 seconds. \
 	The CC effects cannot be reapplied to the same target within 15 seconds."
 	button_icon_state = "lightning_bolt"
 	sound = 'sound/magic/lightning.ogg'
@@ -12,7 +12,7 @@
 	glow_intensity = GLOW_INTENSITY_MEDIUM
 	attunement_school = ASPECT_NAME_FULGURMANCY
 
-	projectile_type = /obj/projectile/magic/lightning
+	projectile_type = /obj/projectile/magic/lightning/piercing
 	cast_range = SPELL_RANGE_PROJECTILE
 
 	primary_resource_type = SPELL_COST_STAMINA
@@ -35,6 +35,16 @@
 
 	spell_requirements = SPELL_REQUIRES_NO_ANTIMAGIC | SPELL_REQUIRES_HUMAN
 
+/datum/action/cooldown/spell/projectile/lightning_bolt/get_impact_turfs(atom/center)
+	. = list()
+	var/turf/start = get_turf(owner)
+	var/turf/epicenter = get_turf(center)
+	if(!start || !epicenter || start == epicenter)
+		return
+	epicenter = get_turf_in_angle(Get_Angle(start, epicenter), start, cast_range) || epicenter
+	. = getline(start, epicenter)
+	. -= start
+
 /obj/projectile/magic/lightning
 	name = "bolt of lightning"
 	tracer_type = /obj/effect/projectile/tracer/stun
@@ -53,6 +63,12 @@
 	speed = 0.3
 	flag = "fire"
 	light_outer_range = 7
+	var/pierces = FALSE
+	var/struck_first = FALSE
+
+/obj/projectile/magic/lightning/piercing
+	range = SPELL_RANGE_PROJECTILE
+	pierces = TRUE
 
 /obj/projectile/magic/lightning/on_hit(target, blocked = FALSE)
 	. = ..()
@@ -65,10 +81,14 @@
 			return BULLET_ACT_BLOCK
 		if(isliving(target))
 			var/mob/living/L = target
+			var/first = !struck_first
+			struck_first = TRUE
+			if(first && !out_of_effective_range() && blocked < 100)
+				L.lightning_shock(src)
+			if(pierces)
+				return BULLET_ACT_FORCE_PIERCE
 			if(out_of_effective_range())
 				return
-			if(blocked < 100)
-				L.lightning_shock(src)
 	else if(isturf(target))
 		var/turf/T = target
 		T.fire_act(maxlevel = 1)

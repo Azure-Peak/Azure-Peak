@@ -1,6 +1,3 @@
-#define ARC_BOLT_MODE_CHAIN 1
-#define ARC_BOLT_MODE_FOCUS 2
-#define ARC_BOLT_MODE_ARC 3
 #define FULMINATION_MODE_STRIKE 1
 #define FULMINATION_MODE_STORM 2
 #define FULG_ARCED_PENALTY 30
@@ -18,27 +15,13 @@
 	npc_min_range = 1
 	npc_max_range = 7
 
-/datum/action/cooldown/spell/projectile/arc_bolt/npc_can_fire_past_allies()
-	return TRUE
-
-/datum/action/cooldown/spell/projectile/arc_bolt/proc/npc_set_mode(index)
-	if(index != current_mode)
-		current_mode = index
-		apply_mode(current_mode)
-
 /datum/action/cooldown/spell/projectile/arc_bolt/npc_use_chance(atom/target)
 	var/mob/living/victim = target
 	if(!isliving(victim))
 		return 0
 	if(npc_line_blocked(victim))
-		npc_set_mode(ARC_BOLT_MODE_ARC)
 		return 45 - FULG_ARCED_PENALTY
-	npc_set_mode(ARC_BOLT_MODE_CHAIN)
-	var/list/chain = get_impact_turfs(victim)
-	if(npc_allies_in(chain))
-		npc_set_mode(ARC_BOLT_MODE_FOCUS)
-		return 45
-	return 45 + 10 * max(0, npc_hostiles_in(chain) - 1)
+	return 45
 
 /datum/action/cooldown/spell/projectile/lightning_bolt
 	npc_min_range = 1
@@ -48,9 +31,13 @@
 	var/mob/living/victim = target
 	if(!isliving(victim))
 		return 0
+	var/list/line = get_impact_turfs(victim)
+	if(npc_allies_in(line))
+		return 0
+	var/extra = 10 * max(0, npc_hostiles_in(line) - 1)
 	if(!fulg_npc_shock_ready(victim))
-		return 25
-	. = 60
+		return 25 + extra
+	. = 60 + extra
 	if(npc_target_closing(victim))
 		. += 15
 
@@ -129,9 +116,6 @@
 	npc_line_ref = null
 	return line_target || target
 
-#undef ARC_BOLT_MODE_CHAIN
-#undef ARC_BOLT_MODE_FOCUS
-#undef ARC_BOLT_MODE_ARC
 #undef FULMINATION_MODE_STRIKE
 #undef FULMINATION_MODE_STORM
 #undef FULG_ARCED_PENALTY
