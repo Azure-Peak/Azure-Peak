@@ -102,6 +102,8 @@
 	. = ..()
 	if(!GetComponent(/datum/component/arousal))
 		AddComponent(/datum/component/arousal)
+	if(devotion?.npc_granted)
+		devotion.on_player_takeover()
 
 /mob/living/carbon/human/ZImpactDamage(turf/T, levels)
 	var/obj/item/bodypart/affecting

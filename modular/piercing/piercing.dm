@@ -7,36 +7,41 @@
 	var/piercing_type
 
 /datum/sprite_accessory/piercing/get_icon_state(obj/item/organ/organ, obj/item/bodypart/bodypart, mob/living/carbon/owner)
-	if(owner.getorganslot(ORGAN_SLOT_BREASTS))
-		var/obj/item/organ/breasts/breasts = owner.getorganslot(ORGAN_SLOT_BREASTS)
-		var/tag = icon_state
-		pixel_y = 0
-		pixel_x = 0
-		if(is_species(owner,/datum/species/dwarf) || is_species(owner,/datum/species/dwarf/gnome))
-			pixel_y = -3
-		if(is_species(owner,/datum/species/kobold))
-			pixel_y = -3
-		if(is_species(owner,/datum/species/anthromorphsmall))
-			pixel_y = -4
-		if(is_species(owner,/datum/species/goblinp))
-			pixel_y = -4
-		if(is_species(owner,/datum/species/elf) && owner.gender == MALE)
-			tag = tag + "_f"
-			pixel_y = 8
-		if((breasts.breast_size == 0) || (breasts.breast_size == 1))
-			tag = tag + "-1"
-		if(breasts.breast_size == 2)
-			tag = tag + "-2"
-		if(breasts.breast_size == 3)
-			tag = tag + "-3"
-		if(breasts.breast_size == 4)
-			tag = tag + "-4"
-		if(breasts.breast_size == 5)
-			tag = tag + "-5"
+	var/obj/item/organ/breasts/breasts = owner.getorganslot(ORGAN_SLOT_BREASTS)
+	var/tag = icon_state
+	pixel_y = 0
+	pixel_x = 0
+	if(!breasts)
+		tag += "-1"
+		if(!owner.is_bulky_body())
+			if(owner.gender == MALE)
+				pixel_y = 1
+			if(is_species(owner,/datum/species/elf) && owner.gender == MALE)
+				pixel_y = 2
+		else
+			if(owner.gender == MALE)
+				tag += "-m"
+			else
+				pixel_y = 1
 		return tag
-	else
-		var/tag = icon_state + "-1"
-		return tag
+
+	switch(owner.dna.species.type)
+		if(/datum/species/dwarf, /datum/species/dwarf/gnome, /datum/species/kobold)
+			pixel_y = -3
+		if(/datum/species/anthromorphsmall, /datum/species/goblinp)
+			pixel_y = -4
+		else
+			if(owner.is_bulky_body())
+				if(breasts.breast_size == 0)
+					pixel_y = 1
+				else
+					pixel_y = 2
+			if(is_species(owner,/datum/species/elf) && owner.gender == MALE)
+				pixel_y = 2
+
+	tag += "-[clamp(breasts.breast_size, 1, 12)]"
+	return tag
+
 
 /*
 /datum/sprite_accessory/piercing/get_icon_state(obj/item/organ/organ, obj/item/bodypart/bodypart, mob/living/carbon/owner)

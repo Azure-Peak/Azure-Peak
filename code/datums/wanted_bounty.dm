@@ -150,6 +150,7 @@
 	opt_in_question = "Wanted"
 	opt_in_prompt = "Were you outed with a price on your head?"
 	opt_in_options = list("Yes", "No")
+	opt_in_trait = TRAIT_OUTLAW
 
 /datum/wanted_bounty/bandit
 	preset_severity_var = "preset_bounty_severity_b_key"

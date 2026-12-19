@@ -104,11 +104,38 @@
 	body = /datum/npc_body/orc/juggernaut
 	statpack = /datum/npc_statpack/heavy/t4
 	traits = list(TRAIT_BADTRAINER)
-	melee = SKILL_LEVEL_MASTER
-	skills = list(/datum/skill/combat/wrestling = SKILL_LEVEL_MASTER)
+	melee = SKILL_LEVEL_EXPERT
+	skills = list(/datum/skill/combat/wrestling = SKILL_LEVEL_EXPERT)
 	loadouts = list(
 		/datum/npc_loadout/armor/heavy/iron_chain/full_plate/iron_coif,
 		/datum/npc_loadout/kit/orc_fur_flavor/warlord,
+		/datum/npc_loadout/weapon/orc_warlord,
+	)
+
+/datum/npc_archetype/orc/warlord/graggarite
+	name = "Graggarite Warlord"
+	job = "Graggarite Warlord"
+	threat_point = THREAT_ELITE_PLUS
+	statpack = /datum/npc_statpack/heavy/t4
+	stat_modifiers = list("strength" = 1, "perception" = 1, "intelligence" = 1)
+	ai_controller = /datum/ai_controller/human_npc/caster/melee
+	loadouts = list(
+		/datum/npc_loadout/kit/graggar_knight_flavor,
+		/datum/npc_loadout/kit/orc_fur_flavor/warlord/graggarite,
+		/datum/npc_loadout/armor/luxplate/graggar,
+		/datum/npc_loadout/weapon/graggar,
+	)
+
+/datum/npc_archetype/orc/warlord/juggernaut/graggarite
+	name = "Graggarite Juggernaut"
+	job = "Graggarite Juggernaut"
+	threat_point = THREAT_ELITE_PLUS
+	stat_modifiers = list("strength" = 1, "constitution" = 1, "perception" = 1, "intelligence" = 1)
+	ai_controller = /datum/ai_controller/human_npc/caster/melee
+	loadouts = list(
+		/datum/npc_loadout/kit/graggar_knight_flavor,
+		/datum/npc_loadout/kit/orc_fur_flavor/warlord/graggarite,
+		/datum/npc_loadout/armor/luxplate/graggar_heavy,
 		/datum/npc_loadout/weapon/orc_warlord,
 	)
 
@@ -175,18 +202,21 @@
 
 /datum/npc_loadout/kit/orc_fur_flavor/warlord
 	belt = /obj/item/storage/belt/rogue/leather/battleskirt/black //Cosmetic + Holding repair kits for looting mostly.
-	beltl = list(
-		/obj/item/repair_kit/bad = 50, //So you can get repair kits easier from looting them
-		NPC_NOTHING = 50,
+	backpack_contents = list(
+		/obj/item/repair_kit/bad,
+		/obj/item/reagent_containers/glass/bottle/alchemical/healthpot,
+		/obj/item/natural/whetstone,
 	)
-	beltr = list(
-		/obj/item/reagent_containers/glass/bottle/alchemical/healthpot = 66, //Small heal to loot since they do a lot of damage
-		NPC_NOTHING = 34,
-	)
+	beltl = /obj/item/reagent_containers/glass/bottle/waterskin/water
+	beltr = /obj/item/flashlight/flare/torch/lantern/prelit
 	id = list(
 		/obj/item/clothing/neck/roguetown/psicross/inhumen/graggar = 60, //SHATTER MY BINDS
 		NPC_NOTHING = 40,
 	)
+
+// graggar_knight_flavor already packs the vial and whetstone; backpack_contents stack across loadouts.
+/datum/npc_loadout/kit/orc_fur_flavor/warlord/graggarite
+	backpack_contents = list(/obj/item/repair_kit/bad)
 
 //** WEAPONS **//
 
@@ -224,6 +254,7 @@
 	)
 
 /datum/npc_loadout/weapon/orc_warlord
+	backr = /obj/item/rogueweapon/stoneaxe/woodcut/steel
 	weapons = list(
 		list(/obj/item/rogueweapon/halberd/bardiche),
 		list(/obj/item/rogueweapon/halberd),
