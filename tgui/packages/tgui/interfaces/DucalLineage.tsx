@@ -37,8 +37,8 @@ const relationships = [
 
 const heirs = [
   [
-    'Children & Wards',
-    'Those whom I have raised as my own, whether of my bloodline, adopted into my family, or entrusted to my care by another noble.',
+    'Children',
+    'Those whom I have raised as my own, whether of my bloodline, adopted into my family, or permanently entrusted to my care by another noble.',
   ],
   [
     'Siblings',
