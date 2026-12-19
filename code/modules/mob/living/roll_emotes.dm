@@ -762,7 +762,6 @@ GLOBAL_LIST_INIT(dice_stat_names, list(
 	modifiers_list = list(
 		TRAIT_INTELLECTUAL = -1,
 		TRAIT_ARCYNE = -1,
-		TRAIT_SENTINELOFWITS = -1,
 		TRAIT_DUMB = 1,
 		TRAIT_SIMPLESPEECH = 1,
 		TRAIT_CURSE_ZIZO = 2,
