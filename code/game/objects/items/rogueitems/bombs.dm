@@ -204,8 +204,7 @@
 /obj/item/explosive/fused/process()
 	if(!lit)
 		return PROCESS_KILL
-	if(--fuze <= 0)
-		detonate(TRUE)
+	if(--fuze <= 0 && detonate(TRUE))
 		return PROCESS_KILL
 
 /obj/item/explosive/fused/bottle

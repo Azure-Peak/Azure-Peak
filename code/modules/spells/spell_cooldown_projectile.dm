@@ -69,17 +69,24 @@
 		target = get_ranged_target_turf(owner, aim_dir, cast_range)
 	else if(aim_locked_turf && isliving(owner))
 		var/mob/living/caster = owner
-		var/obj/projectile/active_type = (arc_mode && projectile_type_arc) ? projectile_type_arc : projectile_type
+		var/obj/projectile/active_type = active_projectile_type()
 		target = caster.get_ranged_lead_turf(target, aim_locked_turf, initial(active_type.speed), caster.STAINT, CASTER_NPC_LEAD_ERROR_BONUS) || target
 
 	fire_projectile(target)
 	aim_locked_turf = null
 	return TRUE
 
+/datum/action/cooldown/spell/projectile/proc/active_projectile_type()
+	return (arc_mode && projectile_type_arc) ? projectile_type_arc : projectile_type
+
+/datum/action/cooldown/spell/projectile/can_cast_cross_z()
+	var/obj/projectile/active_type = active_projectile_type()
+	return ..() && initial(active_type.arcshot)
+
 /// Fire the projectile(s) at the target.
 /datum/action/cooldown/spell/projectile/proc/fire_projectile(atom/target)
 	for(var/i in 1 to projectiles_per_fire)
-		var/active_type = (arc_mode && projectile_type_arc) ? projectile_type_arc : projectile_type
+		var/active_type = active_projectile_type()
 		var/obj/projectile/to_fire = new active_type(owner.loc)
 		ready_projectile(to_fire, target, owner, i)
 		to_fire.fire()
