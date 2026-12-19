@@ -39,6 +39,21 @@ GLOBAL_LIST_INIT(npc_patron_amulets, list(
 	/datum/patron/divine/ravox = /obj/item/clothing/neck/roguetown/psicross/ravox,
 	/datum/patron/divine/astrata = /obj/item/clothing/neck/roguetown/psicross/astrata,
 	/datum/patron/divine/malum = /obj/item/clothing/neck/roguetown/psicross/malum,
+	/datum/patron/divine/noc = /obj/item/clothing/neck/roguetown/psicross/noc,
+))
+
+GLOBAL_LIST_INIT(npc_gronn_talismans, list(
+	/datum/patron/inhumen/zizo = /obj/item/clothing/neck/roguetown/psicross/inhumen/gronn,
+	/datum/patron/inhumen/graggar = /obj/item/clothing/neck/roguetown/psicross/inhumen/graggar/gronn,
+	/datum/patron/inhumen/matthios = /obj/item/clothing/neck/roguetown/psicross/inhumen/matthios/gronn,
+	/datum/patron/inhumen/baotha = /obj/item/clothing/neck/roguetown/psicross/inhumen/baothagronn,
+	/datum/patron/divine/abyssor = /obj/item/clothing/neck/roguetown/psicross/abyssor/gronn,
+	/datum/patron/divine/dendor = /obj/item/clothing/neck/roguetown/psicross/dendor/gronn,
+))
+
+GLOBAL_LIST_INIT(npc_steel_upgrades, list(
+	/obj/item/rogueweapon/shield/iron = /obj/item/rogueweapon/shield/tower/metal,
+	/obj/item/rogueweapon/shield/heater = /obj/item/rogueweapon/shield/tower/metal,
 ))
 
 GLOBAL_LIST_INIT(npc_parts, build_npc_parts())
@@ -81,11 +96,14 @@ GLOBAL_LIST_INIT(npc_parts, build_npc_parts())
 	var/list/traits
 	var/list/weapons
 	var/list/clear_slots
+	var/list/custom_fit_slots
+	var/list/bound_weapons
 	var/list/backpack_contents
 	var/list/magic_aspects
 	var/list/spells
 	var/spellblade_chant
 	var/miracle_tier
+	var/bard_tier
 
 	var/head
 	var/mask
@@ -136,7 +154,13 @@ GLOBAL_LIST_INIT(npc_parts, build_npc_parts())
 			resolved = npc_patron_amulet(H)
 			if(!resolved)
 				continue
+		if(resolved == NPC_GRONN_TALISMAN)
+			resolved = npc_gronn_talisman(H)
 		outfit.vars[slot] = resolved
+		if(slot in custom_fit_slots)
+			LAZYOR(outfit.custom_fit_types, resolved)
+	for(var/path in bound_weapons)
+		LAZYOR(outfit.bound_types, path)
 	apply_weapons(outfit)
 	apply_backpack(outfit)
 	if(!visualsOnly)
@@ -149,6 +173,10 @@ GLOBAL_LIST_INIT(npc_parts, build_npc_parts())
 	if(!god)
 		return null
 	return GLOB.npc_patron_amulets[god.type]
+
+/datum/npc_loadout/proc/npc_gronn_talisman(mob/living/carbon/human/H)
+	var/datum/patron/god = H?.patron
+	return (god && GLOB.npc_gronn_talismans[god.type]) || /obj/item/clothing/neck/roguetown/psicross/inhumen/gronn/special
 
 /datum/npc_loadout/proc/apply_statpack(mob/living/carbon/human/H)
 	if(!H || !statpack)

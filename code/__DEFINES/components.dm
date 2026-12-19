@@ -366,6 +366,9 @@
 #define COMSIG_STRUCTURE_ATTACKBY "struct_attackby"
 #define COMSIG_ITEM_ATTACK_QDELETED "item_attack_qdeleted"		//from base of obj/item/attack_qdeleted(): (atom/target, mob/user, params)
 #define COMSIG_ITEM_EQUIPPED "item_equip"						//from base of obj/item/equipped(): (/mob/equipper, slot)
+/// Asks the receiver whether this mob may wear it: (mob/living/wearer, slot, disable_warning)
+#define COMSIG_ITEM_MOB_CAN_EQUIP "item_mob_can_equip"
+	#define COMPONENT_ITEM_BLOCK_EQUIP (1<<0)
 ///called on [/obj/item] AFTER unequip from base of [mob/proc/doUnEquip]: (force, atom/newloc, no_move, invdrop, silent)
 #define COMSIG_ITEM_POST_UNEQUIP "item_post_unequip"
 #define COMSIG_ITEM_DROPPED "item_drop"							//from base of obj/item/dropped(): (mob/user)

@@ -174,7 +174,7 @@
 		"extra_context" = extra_context,
 	)
 
-/datum/advclass/proc/equipme(mob/living/carbon/human/H, dummy = FALSE)
+/datum/advclass/proc/equipme(mob/living/carbon/human/H, dummy = FALSE, list/given_answers = null, apply_prefs = TRUE)
 	// input sleeps....
 	set waitfor = FALSE
 	if(!H)
@@ -184,6 +184,8 @@
 	if(outfit)
 		var/datum/outfit/class_outfit = new outfit()
 		class_outfit.advclass = src
+		if(given_answers)
+			class_outfit.given_class_answers = given_answers
 		H.equipOutfit(class_outfit, dummy)
 
 		if(dummy)	//This means we're doing a Char Sheet preview. We don't need to equip the dummy with anything else, the outfits are likely to runtime on their own.
@@ -247,7 +249,7 @@
 
 	// After the end of adv class equipping, apply a SPECIAL trait if able
 
-	if(applies_post_equipment)
+	if(applies_post_equipment && apply_prefs)
 		apply_character_post_equipment(H)
 	if(H.mind)
 		var/datum/job/assigned_job = SSjob.GetJob(H.mind.assigned_role)

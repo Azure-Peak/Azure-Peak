@@ -289,7 +289,7 @@
 
 /datum/component/gnoll_combat_tracker/proc/on_death()
 	SIGNAL_HANDLER
-	if(!death_loot_given)
+	if(!death_loot_given && !HAS_TRAIT(parent, TRAIT_CONTRACT_SPAWNED))
 		var/obj/item/loot = pick(/obj/item/reagent_containers/food/snacks/rogue/meat/steak/gnoll, /obj/item/roguegem/blood_diamond)
 		var/mob/living/gnoll = parent
 		new loot(gnoll.loc)

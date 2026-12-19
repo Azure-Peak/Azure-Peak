@@ -106,7 +106,18 @@
 	)
 
 /datum/npc_loadout/kit/caster_boss
-	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson
+	spells = list(
+		/datum/action/cooldown/spell/augment_buff/guidance,
+		/datum/action/cooldown/spell/augment_buff/blood_rush,
+		/datum/action/cooldown/spell/augment_buff/surge,
+	)
+	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy
+	armor = /obj/item/clothing/suit/roguetown/armor/leather/studded
+	pants = /obj/item/clothing/under/roguetown/heavy_leather_pants
+	wrists = /obj/item/clothing/wrists/roguetown/bracers/leather/heavy
+	gloves = /obj/item/clothing/gloves/roguetown/angle
+	shoes = /obj/item/clothing/shoes/roguetown/boots/leather/reinforced
+	neck = /obj/item/clothing/neck/roguetown/leather
 	beltr = /obj/item/flashlight/flare/torch/lantern/prelit
 	backl = /obj/item/storage/backpack/rogue/satchel
 	backpack_contents = list(

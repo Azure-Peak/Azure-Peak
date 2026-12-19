@@ -15,7 +15,6 @@
 	ai_controller = /datum/ai_controller/human_npc
 	faction = list(FACTION_FAE)
 	ambushable = FALSE
-	dodgetime = 30
 	d_intent = INTENT_PARRY
 	var/cloned_target = FALSE
 	var/clone_ready = FALSE
@@ -87,6 +86,11 @@
 			count++
 	return count
 
+/mob/living/carbon/human/species/human/northern/doppelganger/proc/contract_hunters()
+	var/datum/component/contract_soft_leash/leash = GetComponent(/datum/component/contract_soft_leash)
+	var/datum/quest/kill/notorious_bounty/quest = leash?.quest_ref?.resolve()
+	return istype(quest) ? quest.get_hunting_party() : null
+
 /mob/living/carbon/human/species/human/northern/doppelganger/ambush
 	threat_point = THREAT_DANGEROUS_PLUS // Ochre had it at 20, let's go for 35 since it copies you with a stat penalty
 	ambush_faction = "bandits"
@@ -120,7 +124,6 @@
 	ADD_TRAIT(src, TRAIT_HEAVYARMOR, TRAIT_GENERIC)
 	ADD_TRAIT(src, TRAIT_DODGEEXPERT, TRAIT_GENERIC)
 	ADD_TRAIT(src, TRAIT_STEELHEARTED, TRAIT_GENERIC)
-	ADD_TRAIT(src, TRAIT_KNEESTINGER_IMMUNITY, TRAIT_GENERIC)
 	for(var/skill in GLOB.npc_melee_skills + GLOB.npc_brawl_skills + GLOB.npc_athletics_skills + ranged_skills)
 		adjust_skillrank_up_to(skill, SKILL_LEVEL_EXPERT, TRUE)
 	for(var/skill in GLOB.npc_survival_skills)
@@ -144,14 +147,17 @@
 
 // A party tends to enter staggered, so copying the closest player meant it would copy only one person, and sometimes it is the least deadly. So, we wait a moment to spread it out.
 /mob/living/carbon/human/species/human/northern/doppelganger/proc/find_clone_target()
+	if(!isturf(loc))
+		return
+	var/list/hunters = contract_hunters()
 	var/list/freshest = list()
 	var/fewest_copies = INFINITY
-	for(var/mob/living/carbon/human/candidate in GLOB.player_list)
-		if(candidate.stat == DEAD || candidate.z != z)
+	for(var/mob/living/carbon/human/candidate in (hunters || GLOB.player_list))
+		if(candidate.stat == DEAD)
 			continue
 		if(istype(candidate, /mob/living/carbon/human/species/human/northern/doppelganger))
 			continue
-		if(get_dist(src, candidate) > DOPPEL_CLONE_RANGE)
+		if(!hunters && (candidate.z != z || get_dist(src, candidate) > DOPPEL_CLONE_RANGE))
 			continue
 		var/copies = times_worn(candidate.real_name)
 		if(copies < fewest_copies)
@@ -193,6 +199,7 @@
 		controller_type = /datum/ai_controller/human_npc/melee/abilities
 	if(!client && controller_type)
 		upgrade_ai_controller(controller_type)
+	fill_energy()
 	regenerate_icons()
 	return TRUE
 
@@ -241,6 +248,9 @@
 		return FALSE
 	if(istype(victim, /mob/living/carbon/human/species/human/northern/doppelganger))
 		return FALSE
+	var/list/hunters = doppel.contract_hunters()
+	if(hunters)
+		return victim in hunters
 	return victim.z == doppel.z && get_dist(doppel, victim) <= DOPPEL_TAKE_FORM_RANGE
 
 /datum/action/cooldown/doppel_take_form/Activate(atom/target)
@@ -248,7 +258,7 @@
 	if(!istype(doppel) || doppel.cloned_target || choosing)
 		return FALSE
 	var/list/choices = list()
-	for(var/mob/living/carbon/human/candidate in range(DOPPEL_TAKE_FORM_RANGE, doppel))
+	for(var/mob/living/carbon/human/candidate in (doppel.contract_hunters() || range(DOPPEL_TAKE_FORM_RANGE, doppel)))
 		if(!can_copy(doppel, candidate))
 			continue
 		var/label = candidate.real_name

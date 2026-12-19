@@ -223,14 +223,14 @@
 				if(dodgetime <= CLICK_CD_FAST)
 					drained += (abs(round((CLICK_CD_HEAVY - dodgetime) / 2)))
 
-		if(defender_dodge_expert && defender_human.mind && !ignore_DE_bonus)
-			prob2defend = DODGE_EXPERT_BASE_CAP	//We cap it out if we have Dodge Expert as a Player.
+		if(defender_dodge_expert && !ignore_DE_bonus)
+			prob2defend = DODGE_EXPERT_BASE_CAP	//We cap it out if we have Dodge Expert.
 
 		if(defender_human.STASPD < attacker.STASPD)
 			if(defender_mainhand && defender_mainhand.wbalance != WBALANCE_HEAVY)
 				drained += (attacker.STASPD - defender_human.STASPD)
 
-		if(dodgetime <= CLICK_CD_DODGE && !ignore_DE_bonus && defender_dodge_expert && defender_human.mind)
+		if(dodgetime <= CLICK_CD_DODGE && !ignore_DE_bonus && defender_dodge_expert)
 			if(istype(defender_mainhand, /obj/item/rogueweapon/shield) || istype(defender_offhand, /obj/item/rogueweapon/shield))	//why do I have to pre-empt the worst of you
 				if(!istype(defender_mainhand, /obj/item/rogueweapon/shield/buckler) && !istype(defender_offhand, /obj/item/rogueweapon/shield/buckler))
 					max_dodge = MAX_DODGE_FLOOR

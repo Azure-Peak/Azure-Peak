@@ -57,6 +57,7 @@ GLOBAL_LIST_INIT(npc_crafting_skills, list(
 	var/tactics
 	var/list/skills
 	var/outfit_type = /datum/outfit/npc
+	var/custom_fit_kit = FALSE
 	var/list/loadouts
 	var/list/variants
 	var/ai_controller
@@ -66,6 +67,7 @@ GLOBAL_LIST_INIT(npc_crafting_skills, list(
 	var/list/taur_colors
 	// Factional stat modifiers. These are applied on top of statpacks. They do not need to be even trade
 	var/list/stat_modifiers
+	var/player_statpack
 	// We want to make the PVE a bit fairer between High PER and low PER build without having to make everyone modify archetypes. So, most NPCs that are NOT supposed to be very hard will now have damaged armor. General rule of thumb: TP 40 or above NPCS should have full integrity.
 	var/chest_armor_integrity_mult = NPC_CHEST_ARMOR_INTEGRITY_MULT
 
@@ -106,19 +108,20 @@ GLOBAL_LIST_INIT(npc_crafting_skills, list(
 	weaken_chest_armor(H)
 	if(loadouts_grant_magic(outfit.loadouts))
 		apply_skill_group(H, GLOB.npc_magic_skills, magic)
-		apply_caster_staves(H, outfit.loadouts)
 	grant_spellblade_chant(H, outfit.loadouts)
-	grant_loadout_spells(H, outfit.loadouts)
 	grant_magic_aspect(H, outfit.loadouts)
 	grant_npc_miracles(H, outfit.loadouts)
+	grant_loadout_spells(H, outfit.loadouts)
+	grant_npc_inspiration(H, outfit.loadouts)
 	apply_stat_modifiers(H)
 	if(npc_body)
 		npc_body.apply_appearance(H)
 		npc_body.apply_name(H)
 		npc_body.finish(H)
+	H.fill_energy()
 
 /datum/npc_archetype/proc/weaken_chest_armor(mob/living/carbon/human/H)
-	if(chest_armor_integrity_mult >= 1 || threat_point >= THREAT_DEADLY)
+	if(chest_armor_integrity_mult >= 1 || threat_point >= THREAT_DEADLY || HAS_TRAIT(H, TRAIT_NPC_STEEL_KIT))
 		return
 	var/obj/item/clothing/strongest
 	var/best_rating = -1
@@ -147,15 +150,31 @@ GLOBAL_LIST_INIT(npc_crafting_skills, list(
 	obj_integrity -= usable - max(usable * mult, 1)
 
 /datum/npc_archetype/proc/apply_stat_modifiers(mob/living/carbon/human/H)
-	if(!H || !length(stat_modifiers))
+	if(!H || (!length(stat_modifiers) && !player_statpack))
 		return
-	H.STASTR += stat_modifiers["strength"]
-	H.STASPD += stat_modifiers["speed"]
-	H.STACON += stat_modifiers["constitution"]
-	H.STAWIL += stat_modifiers["willpower"]
-	H.STAPER += stat_modifiers["perception"]
-	H.STAINT += stat_modifiers["intelligence"]
+	if(length(stat_modifiers))
+		H.STASTR += stat_modifiers["strength"]
+		H.STASPD += stat_modifiers["speed"]
+		H.STACON += stat_modifiers["constitution"]
+		H.STAWIL += stat_modifiers["willpower"]
+		H.STAPER += stat_modifiers["perception"]
+		H.STAINT += stat_modifiers["intelligence"]
+	var/datum/statpack/pack = player_statpack ? GLOB.statpacks[player_statpack] : null
+	for(var/stat in pack?.stat_array)
+		var/value = pack.stat_array[stat]
+		if(isnum(value))
+			H.change_stat(stat, value)
 	H.recalculate_pain_threshold()
+
+/datum/npc_archetype/proc/base_speed()
+	var/datum/npc_statpack/npc_statpack = get_npc_part(statpack)
+	if(!npc_statpack)
+		return 0
+	. = npc_statpack.speed + (stat_modifiers?["speed"] || 0)
+	var/datum/statpack/pack = player_statpack ? GLOB.statpacks[player_statpack] : null
+	var/pack_speed = pack?.stat_array[STAT_SPEED]
+	if(isnum(pack_speed))
+		. += pack_speed
 
 /datum/npc_archetype/proc/loadouts_grant_magic(list/loadout_types)
 	for(var/path in loadout_types)
@@ -165,17 +184,6 @@ GLOBAL_LIST_INIT(npc_crafting_skills, list(
 		if(length(loadout.magic_aspects) || length(loadout.spells) || loadout.spellblade_chant)
 			return TRUE
 	return FALSE
-
-/datum/npc_archetype/proc/apply_caster_staves(mob/living/carbon/human/H, list/loadout_types)
-	if(isnull(magic))
-		return
-	for(var/path in loadout_types)
-		var/datum/npc_loadout/loadout = get_npc_part(path)
-		if(loadout?.spellblade_chant)
-			return
-	var/rank = max(magic - NPC_CASTER_STAVES_PENALTY, SKILL_LEVEL_NONE)
-	H.adjust_skillrank_up_to(/datum/skill/combat/staves, rank, TRUE)
-	H.adjust_skillrank_down_to(/datum/skill/combat/staves, rank, TRUE)
 
 /datum/npc_archetype/proc/grant_spellblade_chant(mob/living/carbon/human/H, list/loadout_types)
 	if(!H)
@@ -248,6 +256,26 @@ GLOBAL_LIST_INIT(npc_crafting_skills, list(
 		return
 	if(!H.grant_npc_miracle_tier(tier))
 		stack_trace("npc archetype [type] grants miracles but its patron has none")
+
+/datum/npc_archetype/proc/grant_npc_inspiration(mob/living/carbon/human/H, list/loadout_types)
+	if(!H)
+		return
+	var/tier
+	for(var/path in loadout_types)
+		var/datum/npc_loadout/loadout = get_npc_part(path)
+		if(isnull(loadout?.bard_tier))
+			continue
+		tier = isnull(tier) ? loadout.bard_tier : max(tier, loadout.bard_tier)
+	if(isnull(tier))
+		return
+	var/datum/inspiration/inspiration = H.inspiration || new /datum/inspiration(H)
+	inspiration.grant_inspiration(H, tier)
+	if(!inspiration.rhythm_tracker && (locate(/datum/action/cooldown/spell/rhythm) in H.actions))
+		inspiration.rhythm_tracker = new /datum/rhythm_tracker()
+	for(var/datum/action/cooldown/spell/rhythm/rhythm in H.actions)
+		rhythm.tracker = inspiration.rhythm_tracker
+	for(var/datum/action/cooldown/spell/song/song in H.actions)
+		inspiration.songsbought++
 
 /mob/living/carbon/human/proc/grant_npc_miracle_tier(tier)
 	var/datum/patron/god = patron
@@ -322,6 +350,7 @@ GLOBAL_LIST_INIT(npc_crafting_skills, list(
 /datum/npc_archetype/proc/build_outfit()
 	var/datum/outfit/npc/outfit = new outfit_type
 	outfit.loadouts = resolve_loadouts()
+	outfit.custom_fit_kit = custom_fit_kit
 	return outfit
 
 /datum/npc_archetype/proc/resolve_loadouts()

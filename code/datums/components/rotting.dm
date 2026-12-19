@@ -75,9 +75,9 @@
 			qdel(src)
 			return
 
-	// Bodies that ever belonged to a player are exempt from auto-decay/dusting.
+	// Bodies that ever belonged to a player are exempt from auto-decay/dusting, unless contract spawned.
 	var/was_player = C.mind || C.last_mind || C.ckey
-	if(was_player && !is_zombie)
+	if(was_player && !is_zombie && !HAS_TRAIT(C, TRAIT_CONTRACT_SPAWNED))
 		return
 
 	var/area/A = get_area(C)

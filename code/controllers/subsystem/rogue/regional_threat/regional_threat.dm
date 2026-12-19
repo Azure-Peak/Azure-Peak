@@ -40,11 +40,13 @@ SUBSYSTEM_DEF(regionthreat)
 			),
 			_notorious_faction_weights = list(
 				QUEST_FACTION_DOPPELGANGER = 20,
+				QUEST_FACTION_GNOLL = 15,
 			),
 			_tp_budget_multiplier = 1.0,
 			_delivery_reward_multiplier = 1.5,
 			_kill_target_floor = 10,
-			_notorious_target = 6,
+			_notorious_target = 8,
+			_infamous_target = 4,
 			_evergreen_target = 6
 		),
 		new /datum/threat_region(
@@ -64,12 +66,14 @@ SUBSYSTEM_DEF(regionthreat)
 			),
 			_notorious_faction_weights = list(
 				QUEST_FACTION_DOPPELGANGER = 20,
+				QUEST_FACTION_GNOLL = 0,
 			),
 			_tp_budget_multiplier = 1.5,
 			_delivery_reward_multiplier = 1.5,
 			_payout_multiplier = 1.1, // Close by, so it is pretty convenient
 			_kill_target_floor = 8,
-			_notorious_target = 1,
+			_notorious_target = 3,
+			_infamous_target = 2,
 		),
 		// Coast & Decap stay somewhat dangerous no matter what
 		new /datum/threat_region(
@@ -89,12 +93,14 @@ SUBSYSTEM_DEF(regionthreat)
 			),
 			_notorious_faction_weights = list(
 				QUEST_FACTION_DOPPELGANGER = 20,
+				QUEST_FACTION_GNOLL = 15,
 			),
 			_tp_budget_multiplier = 1.2,
 			_delivery_reward_multiplier = 1.8,
 			_payout_multiplier = 1.3, // Farther away, higher implicit threat of antag
 			_kill_target_floor = 8,
-			_notorious_target = 2,
+			_notorious_target = 6,
+			_infamous_target = 4,
 			_blockade_travel_fee = BLOCKADE_TRAVEL_FEE_COAST
 		),
 		new /datum/threat_region(
@@ -116,12 +122,14 @@ SUBSYSTEM_DEF(regionthreat)
 			),
 			_notorious_faction_weights = list(
 				QUEST_FACTION_DOPPELGANGER = 20,
+				QUEST_FACTION_GNOLL = 15,
 			),
 			_tp_budget_multiplier = 1.5,
 			_delivery_reward_multiplier = 2.0,
 			_payout_multiplier = 1.35,
 			_kill_target_floor = 8,
-			_notorious_target = 1,
+			_notorious_target = 3,
+			_infamous_target = 2,
 			_blockade_travel_fee = BLOCKADE_TRAVEL_FEE_MOUNTAIN
 		),
 		// Underdark cannot be tamed — min_ambush is high, keeping the region permanently dangerous.
@@ -144,7 +152,8 @@ SUBSYSTEM_DEF(regionthreat)
 			_delivery_reward_multiplier = 2.0,
 			_payout_multiplier = 1.2,
 			_kill_target_floor = 6,
-			_notorious_target = 1,
+			_notorious_target = 3,
+			_infamous_target = 2,
 			_blockade_travel_fee = BLOCKADE_TRAVEL_FEE_MOUNTAIN
 		)
 	)
