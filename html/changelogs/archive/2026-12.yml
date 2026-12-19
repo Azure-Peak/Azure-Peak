@@ -548,3 +548,13 @@
   - rscadd: Added a second player to the Violet Silk Gown donator slot
   kilozombie:
   - qol: Acolyte and Templar have new class descriptions (nothing else is altered)
+2026-12-19:
+  JustSomeGal:
+  - rscadd: The Altar of the Ten now shows what path the church is following when
+      examined
+  changelingonberry:
+  - bugfix: The head is no longer counted as a face subzone for accuracy calculations.
+  - bugfix: Ignition miracle has a cooldown when used on turfs now.
+  mumblemancer:
+  - image: minds eye expended telescope effect now has a little spyglass icon :)
+  - image: zuranus's negative debuff is now set to zizospite

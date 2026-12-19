@@ -1,4 +1,0 @@
-author: "changelingonberry"
-delete-after: True
-changes:
-  - bugfix: "The head is no longer counted as a face subzone for accuracy calculations."
