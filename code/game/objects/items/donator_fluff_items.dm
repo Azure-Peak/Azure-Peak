@@ -4580,6 +4580,7 @@
 	wdefense = 1
 	possible_item_intents = list(/datum/intent/mace/strike/wood)
 	gripped_intents = null
+	special = null
 	anvilrepair = /datum/skill/craft/sewing
 	max_integrity = 75
 	minstr = 1
