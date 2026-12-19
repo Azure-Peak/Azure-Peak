@@ -241,8 +241,7 @@
 		/obj/item/clothing/head/roguetown/helmet/leather = 40,
 	)
 	weapons = list(
-		list(/obj/item/rogueweapon/handclaw),
-		list(/obj/item/rogueweapon/handclaw/ironclaw),
+		list(/obj/item/rogueweapon/katar/bronze),
 		list(/obj/item/rogueweapon/handclaw/ironclaw/blunt),
 	)
 

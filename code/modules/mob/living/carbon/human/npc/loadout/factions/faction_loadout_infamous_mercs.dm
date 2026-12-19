@@ -560,7 +560,7 @@
 	loadouts = list(
 		/datum/npc_loadout/armor/light/skemmdarvargur,
 		list(
-			/datum/npc_loadout/weapon/skemmdarvargur/claws = 1,
+			/datum/npc_loadout/weapon/skemmdarvargur/katar = 1,
 			/datum/npc_loadout/weapon/skemmdarvargur/hatchets = 1,
 		),
 		/datum/npc_loadout/kit/infamous_satchel,
@@ -664,9 +664,10 @@
 /datum/npc_loadout/weapon/skemmdarvargur
 	abstract_type = /datum/npc_loadout/weapon/skemmdarvargur
 
-/datum/npc_loadout/weapon/skemmdarvargur/claws
+/datum/npc_loadout/weapon/skemmdarvargur/katar
 	skills = list(/datum/skill/combat/unarmed = SKILL_LEVEL_EXPERT)
-	r_hand = /obj/item/rogueweapon/handclaw
+	r_hand = /obj/item/rogueweapon/katar
+	backpack_contents = list(/obj/item/rogueweapon/katar)
 
 /datum/npc_loadout/weapon/skemmdarvargur/hatchets
 	skills = list(/datum/skill/combat/axes = SKILL_LEVEL_EXPERT)
@@ -676,7 +677,8 @@
 
 /datum/npc_loadout/kit/atgervi_shaman
 	miracle_tier = CLERIC_T2
-	r_hand = /obj/item/rogueweapon/handclaw/gronn
+	r_hand = /obj/item/rogueweapon/katar
+	backpack_contents = list(/obj/item/rogueweapon/katar)
 
 //** ROUTIERS **//
 
