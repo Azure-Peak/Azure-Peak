@@ -66,6 +66,8 @@
 		var/datum/devotion/C = new /datum/devotion(H, H.patron)
 		C.grant_miracles(H, cleric_tier = CLERIC_T2, passive_gain = CLERIC_REGEN_MINOR, start_maxed = TRUE)	//Minor regen, starts maxed out.
 		wanted_bounty = new /datum/wanted_bounty/wretch(H)
+		if(!(H.real_name in GLOB.excommunicated_players))
+			GLOB.excommunicated_players += H.real_name
 
 	if (istype (H.patron, /datum/patron/inhumen/zizo))
 		if(H.mind)

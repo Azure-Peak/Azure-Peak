@@ -1,3 +1,30 @@
+#define MISCREANT_TOOLTIP(category) "<span title='[GLOB.tagged_miscreants_descs[GLOB.tagged_miscreants.Find(category)]]'>"
+
+GLOBAL_LIST_INIT(tagged_miscreants, list(
+	"outlaw",
+	"bandit",
+	"heretic",
+	"shunned",
+	"npc",
+	"deadite",
+	"inquisitor",
+	"clergy",
+	"witch",
+))
+
+GLOBAL_LIST_INIT(tagged_miscreants_descs, list(
+	"A criminal wanted by the authorities for their transgressions against the law. A stain upon public order, answerable for their misdeeds and heinous crimes, and deserving of lawful punishment or worse.",
+	"A sworn brigand of the Freefolk, beholden to neither law nor master, driven by greed and an insatiable lust for freedom. They will stoop to any depravity, be it theft, murder, or worse, to sate their endless hunger for mammon.",
+	"A sworn enemy of the faithful and all that the Church or the Orthodoxy holds sacred. Through violence, corruption, blasphemy, terrorism, or outright destruction, they seek to undermine the faith and bring ruin to its firmament as a whole. A grave threat to the righteous path and the political stability of the realm alike.",
+	"A sinner forsaken by the faithful. No longer afforded the Church's protection or fellowship, they are left to bear its condemnation as both punishment and penance. They are a living mark of disgrace, to be shunned, scorned, and treated with contempt, yet never put to death. Let them live with the shame of their transgressions, as a warning to all who defy the righteous path.",
+	"They are consumed by an insatiable bloodlust, driven by nothing but the urge to kill, reason completely lost upon them. STOP READING THIS! FIGHT OR RUN!",
+	"The unmistakable stench of rotting flesh, accompanied by the unnatural sound of dead bone and sinew knitting themselves anew. A victim of the creeping rot, born from the neglect of unburied corpses. Hopefully not a loved one, it only makes it harder to do what you must.",
+	"An adherent of the Otavan Orthodoxy, steadfast in their devotion to the one true God, Psydon. Though regarded with suspicion by many Azureans for their foreign origins, their discipline, knowledge, and methods make them a necessary bulwark against the evils that plague the realm.",
+	"An adherent of the Holy See, worshipping the Ten Eternal as the true Gods through a distinctly Azurean interpretation of faith and custom. Their creed follows the Undivided Path, seeking to reconcile the faithful and unite all worship under a single religious doctrine.",
+	"A practitioner of occult arts, regarded with deep suspicion and contempt by the faithful. Their dealings with forbidden powers have earned them the Church's condemnation, and any devout soul would do well to keep their distance. Yet, while decent folk may scorn their practices, commoners are not above seeking their wares and services when desperate enough. Though tolerated by necessity, they remain an ill-favored presence.",
+))
+
+
 /mob/living/carbon/human/proc/on_examine_face(mob/living/carbon/human/user)
 	if(!istype(user))
 		return
@@ -131,9 +158,6 @@
 						. += shit
 		if(user.mind?.has_antag_datum(/datum/antagonist/vampire) || user.mind?.has_antag_datum(/datum/antagonist/vampire))
 			. += span_userdanger("<a href='?src=[REF(src)];task=bloodpoolinfo;'>Vitae: [(mind && !clan) ? (bloodpool * CLIENT_VITAE_MULTIPLIER) : bloodpool]; Blood: [blood_volume]</a>")
-
-	if(is_npc(src) && src.stat == CONSCIOUS)
-		. += span_warning("[src]'s hollow expression is filled with mindless anger!")
 
 	if(wear_shirt && !(SLOT_SHIRT in obscured))
 		var/str = "[m3] [wear_shirt.generate_tooltip(wear_shirt.get_examine_string(user))]. "
@@ -716,7 +740,10 @@
 	. = list()
 	if(HAS_TRAIT(src, TRAIT_DEADITE))
 		. += span_userdanger("DEADITE!")
-		. += span_warning("Uneasy steps, the sound of profane flesh and bone knitting itself and a stench of rot. A walking corpse!")
+
+/mob/living/carbon/human/proc/npc_examine()
+	if(is_npc(src) && src.stat == CONSCIOUS)
+		. += span_userdanger("INHUMEN!") + span_warning(" <span title='[GLOB.tagged_miscreants_descs[GLOB.tagged_miscreants.Find("npc")]]'>(?)</span>")
 
 /mob/living/carbon/human/proc/generate_main_examine_body(mob/user, m1, m2, m3, obscure_name, race_name, origin_name, observer_privilege, list/unknown_names)
 	. = list()
@@ -824,11 +851,11 @@
 
 		if(HAS_TRAIT(src, TRAIT_WITCH))
 			if(HAS_TRAIT(user, TRAIT_NOBLE) || HAS_TRAIT(user, TRAIT_INQUISITION) || HAS_TRAIT(user, TRAIT_WITCH))
-				. += span_warning("A witch! Their presence brings an unsettling aura.")
+				. += span_warning("A witch! Their presence brings an unsettling aura.") + span_warning(" <span title='[GLOB.tagged_miscreants_descs[GLOB.tagged_miscreants.Find("witch")]]'>(?)</span>")
 			else if(HAS_TRAIT(user, TRAIT_FREEMAN) || HAS_TRAIT(user, TRAIT_CABAL) || HAS_TRAIT(user, TRAIT_HORDE) || HAS_TRAIT(user, TRAIT_DEPRAVED))
-				. += span_notice("A practitioner of the old ways.")
+				. += span_notice("A practitioner of the old ways.") + span_warning(" <span title='[GLOB.tagged_miscreants_descs[GLOB.tagged_miscreants.Find("witch")]]'>(?)</span>")
 			else
-				. += span_notice("Something about them seems... different.")
+				. += span_notice("Something about them seems... different.") + span_warning(" <span title='[GLOB.tagged_miscreants_descs[GLOB.tagged_miscreants.Find("witch")]]'>(?)</span>")
 
 		if((HAS_TRAIT(user, TRAIT_ANCIENT_HAG) || HAS_TRAIT(user, TRAIT_FEYBOUND) || HAS_TRAIT(user, TRAIT_FEYTOUCHED) || istype(user, /mob/living/carbon/human/species/familiar/fae)) && (HAS_TRAIT(src, TRAIT_FEYBOUND) || HAS_TRAIT(src, TRAIT_FEYTOUCHED)))
 			. += span_nicegreen("Someone touched by, or created by fey. Perhaps a vessel of the past, or a deeply affected puppet.")
@@ -893,12 +920,12 @@
 
 		if(src.job in GLOB.church_positions)
 			if(!HAS_TRAIT(user, TRAIT_CLERGY))
-				. += span_notice("A member of the Church of Azuria.")
+				. += span_notice("A member of the Church of Azuria.") span_warning(" <span title='[GLOB.tagged_miscreants_descs[GLOB.tagged_miscreants.Find("clergy")]]'>(?)</span>")
 		else if(HAS_TRAIT(src, TRAIT_AGENT_CHURCH))
 			. += span_notice("A benefactor of the Church of Azuria.")
 
 		if(src.job in GLOB.inquisition_positions && !HAS_TRAIT(user, TRAIT_INQUISITION))
-			. += span_notice("An adherent of the Holy Otavan Inquisition.")
+			. += span_notice("An adherent of the Holy Otavan Inquisition.") + span_warning(" <span title='[GLOB.tagged_miscreants_descs[GLOB.tagged_miscreants.Find("inquisition")]]'>(?)</span>")
 
 		if(HAS_TRAIT(src, TRAIT_DEBTOR))
 			if(ishuman(user))
@@ -918,12 +945,14 @@
 						. += span_userdanger("DEFAULT DEBTOR OF THE CROWN!")
 
 		if(name in GLOB.excommunicated_players)
-			. += span_userdanger("HERETIC! SHAME!")
+			if(HAS_TRAIT(src, TRAIT_EXCOMMUNICATED))
+				. += span_userdanger("SHUNNED! SHAME!") + span_warning(" <span title='[GLOB.tagged_miscreants_descs[GLOB.tagged_miscreants.Find("shunned")]]'>(?)</span>")
+			else
+				. += span_userdanger("HERETIC!") + span_warning(" <span title='[GLOB.tagged_miscreants_descs[GLOB.tagged_miscreants.Find("heretic")]]'>(?)</span>")
 
-		if(HAS_TRAIT(src, TRAIT_EXCOMMUNICATED))
-			. += span_userdanger("EXCOMMUNICATED! SHAME!")
-		if(name in GLOB.outlawed_players)
-			. += span_userdanger("OUTLAW!")
+		if((name in GLOB.outlawed_players) || HAS_TRAIT(src, TRAIT_OUTLAW))
+			. += span_userdanger("OUTLAW!") + span_warning(" <span title='[GLOB.tagged_miscreants_descs[GLOB.tagged_miscreants.Find("outlaw")]]'>(?)</span>")
+
 		if(wear_neck && istype(wear_neck, /obj/item/clothing/neck/roguetown/collar/prisoner))
 			var/obj/item/clothing/neck/roguetown/collar/prisoner/castifico_collar = wear_neck
 			var/collar_faction = "unknown"
@@ -937,6 +966,7 @@
 			. += span_greentext("[m1] wearing a castifico collar with markings belonging to [collar_faction]!")
 
 		. += deadite_examine()
+		. += npc_examine()
 		. += get_ssd_examine_text(m3)
 
 		var/datum/antagonist/vampire/vamp_inspect_vlord = src.mind?.has_antag_datum(/datum/antagonist/vampire/lord)
@@ -1287,3 +1317,5 @@
 		var/heresy_examine_tooltip = I.get_examine_highlight_description(examine_highlight_status) + "<br>" + I.get_examine_highlight_explanation(severity)
 		item_examine_string = SPAN_TOOLTIP_DANGEROUS_HTML(heresy_examine_tooltip, I.get_examine_highlight_labeled_string(severity, item_examine_string))
 	return item_examine_string
+
+#undef MISCREANT_TOOLTIP
