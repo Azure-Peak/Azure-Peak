@@ -979,6 +979,9 @@
 
 	return TRUE
 
+/datum/action/cooldown/spell/proc/can_cast_cross_z()
+	return allow_cross_z
+
 /**
  * Actions done before the actual cast is called.
  * This is the last chance to cancel the spell from being cast.
@@ -1002,7 +1005,7 @@
 		if(sig_return & SPELL_CANCEL_CAST)
 			return sig_return
 
-		if(!allow_cross_z)
+		if(!can_cast_cross_z())
 			var/turf/caster_t = get_turf(owner)
 			var/turf/target_t = get_turf(cast_on)
 			if(caster_t && target_t && caster_t.z != target_t.z)

@@ -1,0 +1,7 @@
+author: "WeNeedMorePhoron"
+delete-after: True
+changes:
+  - rscadd: "Slayer axe, stunmace (what) now have the Hefty Flourish special which is usable one-handed instead of the two-handed version"
+  - rscdel: "Hurlbat no longer has a special it can't use or any special"
+  - rscadd: "Blacksteel Warhammer now have Dazing Swing like other 1handed hammer"
+  - rscadd: "Stunmace and Oar has dazing swing. Certain parasols that shouldn't have specials that they couldn't use now have no specials."

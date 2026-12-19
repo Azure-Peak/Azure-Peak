@@ -22,6 +22,7 @@
 	icon = 'icons/obj/boat_accessories.dmi'
 	icon_state = "oar"
 	gripped_intents = null
+	special = /datum/special_intent/warhammer_swing
 	force = 15
 	wdefense = 10
 	smeltresult = null

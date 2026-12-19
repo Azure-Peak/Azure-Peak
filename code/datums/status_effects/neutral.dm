@@ -32,7 +32,6 @@
 /atom/movable/screen/alert/status_effect/off_balanced
 	name = "Off Balanced"
 	desc = ""
-	icon_state = "off_balanced"
 
 //ENDROGUE
 

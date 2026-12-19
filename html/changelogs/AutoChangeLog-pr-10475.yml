@@ -1,0 +1,4 @@
+author: "TankTheBirb"
+delete-after: True
+changes:
+  - bugfix: "made crude saw smelt result into ash due to not being made out of iron anymore"
