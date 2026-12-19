@@ -5,7 +5,7 @@
 #define DUCAL_AFFECTION_MEN "Men"
 #define DUCAL_AFFECTION_WOMEN "Women"
 #define DUCAL_AFFECTION_NONBINARY "Others"
-#define DUCAL_HEIR_RELATIONSHIP_CHILDREN "Children"
+#define DUCAL_HEIR_RELATIONSHIP_CHILDREN "Children & Wards"
 #define DUCAL_HEIR_RELATIONSHIP_SIBLINGS "Siblings"
 #define DUCAL_HEIR_RELATIONSHIP_NIECES_NEPHEWS "Nieces & Nephews"
 
@@ -14,7 +14,7 @@ GLOBAL_VAR(ducal_lineage_ruler)
 GLOBAL_VAR(ducal_lineage_ruler_mind)
 GLOBAL_VAR(ducal_relationship_status)
 GLOBAL_VAR_INIT(ducal_lineage_revision, 0)
-GLOBAL_LIST_INIT(ducal_relationship_choices, list(DUCAL_RELATIONSHIP_MARRIED, DUCAL_RELATIONSHIP_POLYGAMOUS, DUCAL_RELATIONSHIP_SINGLE, DUCAL_RELATIONSHIP_WIDOWED))
+GLOBAL_LIST_INIT(ducal_relationship_choices, list(DUCAL_RELATIONSHIP_MARRIED, DUCAL_RELATIONSHIP_SINGLE, DUCAL_RELATIONSHIP_WIDOWED, DUCAL_RELATIONSHIP_POLYGAMOUS))
 GLOBAL_LIST_INIT(ducal_affection_choices, list(DUCAL_AFFECTION_MEN, DUCAL_AFFECTION_WOMEN, DUCAL_AFFECTION_NONBINARY))
 GLOBAL_LIST_INIT(ducal_heir_choices, list(DUCAL_HEIR_RELATIONSHIP_CHILDREN, DUCAL_HEIR_RELATIONSHIP_SIBLINGS, DUCAL_HEIR_RELATIONSHIP_NIECES_NEPHEWS))
 GLOBAL_LIST_INIT(ducal_consort_pronouns, list())
@@ -284,7 +284,7 @@ GLOBAL_LIST_INIT(ducal_consort_pronouns, list())
 			GLOB.ducal_consort_pronouns += SHE_HER
 		if(DUCAL_AFFECTION_NONBINARY in affections)
 			GLOB.ducal_consort_pronouns += list(THEY_THEM, IT_ITS)
-	consort.total_positions = has_consort ? 1 : 0
+	consort.total_positions = has_consort ? (relationship == DUCAL_RELATIONSHIP_POLYGAMOUS ? 2 : 1) : 0
 	consort.spawn_positions = consort.total_positions
 	suitor.total_positions = has_suitors ? 2 : 0
 	suitor.spawn_positions = suitor.total_positions
@@ -332,7 +332,7 @@ GLOBAL_LIST_INIT(ducal_consort_pronouns, list())
 				terms = viewer_role == "Ruler" ? list("brother", "sister", "sibling") : list("brother-in-law", "sister-in-law", "sibling-in-law")
 			if(DUCAL_HEIR_RELATIONSHIP_NIECES_NEPHEWS)
 				terms = viewer_role == "Ruler" ? list("nephew", "niece", "sibling's child") : list("nephew-in-law", "niece-in-law", "sibling-in-law's child")
-	else if((viewer_role == "Ruler" && target_role == "Consort") || (viewer_role == "Consort" && target_role == "Ruler"))
+	else if((viewer_role == "Ruler" && target_role == "Consort") || (viewer_role == "Consort" && (target_role == "Ruler" || target_role == "Consort")))
 		terms = list("husband", "wife", "spouse")
 	if(!terms)
 		return null
@@ -346,7 +346,7 @@ GLOBAL_LIST_INIT(ducal_consort_pronouns, list())
 /proc/get_ducal_heir_message(relationship)
 	switch(relationship)
 		if(DUCAL_HEIR_RELATIONSHIP_CHILDREN)
-			return "Whether by birth or merely adopted into the royal family, you are counted among the Grand Duke's children, raised as their own and entrusted with the legacy of the crown."
+			return "Whether by birth or merely fostered into the royal family, you are counted among the Grand Duke's children, raised as their own and entrusted with the legacy of the crown."
 		if(DUCAL_HEIR_RELATIONSHIP_SIBLINGS)
 			return "You are the Grand Duke's sibling, kin to the reigning house and a member of the royal bloodline. The Grand Duke has yet to produce any children of their own, and in their passing, the crown will fall to you."
 		if(DUCAL_HEIR_RELATIONSHIP_NIECES_NEPHEWS)

@@ -22,10 +22,6 @@ type Data = {
 const relationships = [
   ['Married', 'I am wed, with a spouse - my consort.'],
   [
-    'Polygamous',
-    'I am wed, though the bonds of matrimony need not bind my affections to one alone. My court may yet entertain both a consort and other suitors who would seek my heart.',
-  ],
-  [
     'Single',
     'I have yet to marry, and may have to deal with suitors arriving to claim my hand.',
   ],
@@ -33,11 +29,15 @@ const relationships = [
     'Widowed',
     'I was married once, yet my spouse has passed - gone, but not forgotten. I refuse to wed again, and suitors are turned away.',
   ],
+  [
+    'Polygamous',
+    'I am wed, though the bonds of matrimony need not bind my affections to one alone. My court may yet entertain several consorts, as well as any other suitors who would seek my heart.',
+  ],
 ];
 
 const heirs = [
   [
-    'Children',
+    'Children & Wards',
     'Those whom I have raised as my own, whether of my bloodline, adopted into my family, or entrusted to my care by another noble.',
   ],
   [
