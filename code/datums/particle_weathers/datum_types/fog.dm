@@ -108,7 +108,6 @@
 /datum/particle_weather/fog
 	name = "Fog"
 	desc = "Gentle fog, la la description."
-	particleEffectType = null
 
 	scale_vol_with_severity = TRUE
 	//weather_sounds = list(/datum/looping_sound/rain)

@@ -12,6 +12,9 @@ SUBSYSTEM_DEF(ParticleWeather)
 	var/obj/weatherEffect
 	var/atom/movable/fog_visual/fog_visual
 	var/list/atom/movable/screen/plane_master/weather_effect/weather_planes = list()
+	var/list/atom/movable/weather_tile/weather_tiles
+	var/list/weather_tile_variants = list()
+	var/list/weather_tile_phases = list()
 
 	var/list/turfs_to_process = list()
 	var/list/weathered_turfs = list()
@@ -127,6 +130,39 @@ SUBSYSTEM_DEF(ParticleWeather)
 	for(var/atom/movable/screen/plane_master/weather_effect/weather_plane as anything in weather_planes)
 		weather_plane.remove_fog_masks()
 
+/datum/controller/subsystem/ParticleWeather/proc/get_weather_tiles()
+	if(!weather_tiles)
+		weather_tiles = list()
+		for(var/slot in 0 to WEATHER_TILE_VARIANTS * WEATHER_TILE_ROWS - 1)
+			var/atom/movable/weather_tile/tile = new
+			tile.slot = slot
+			weather_tiles += tile
+	return weather_tiles
+
+/datum/controller/subsystem/ParticleWeather/proc/get_weather_tile(turf/target)
+	while(length(weather_tile_variants) < target.x)
+		weather_tile_variants += rand(0, WEATHER_TILE_VARIANTS - 1)
+		weather_tile_phases += rand(0, WEATHER_TILE_ROWS - 1)
+	var/row = (target.y + weather_tile_phases[target.x]) % WEATHER_TILE_ROWS
+	var/list/tiles = get_weather_tiles()
+	return tiles[weather_tile_variants[target.x] + row * WEATHER_TILE_VARIANTS + 1]
+
+/datum/controller/subsystem/ParticleWeather/proc/show_weather_tiles(kind, tier, tile_color)
+	for(var/atom/movable/weather_tile/tile as anything in get_weather_tiles())
+		tile.show(kind, tier, tile_color)
+
+/datum/controller/subsystem/ParticleWeather/proc/set_weather_tile_tier(tier)
+	for(var/atom/movable/weather_tile/tile as anything in weather_tiles)
+		tile.set_tier(tier)
+
+/datum/controller/subsystem/ParticleWeather/proc/fade_weather_tiles()
+	for(var/atom/movable/weather_tile/tile as anything in weather_tiles)
+		tile.fade_out()
+
+/datum/controller/subsystem/ParticleWeather/proc/clear_weather_tiles()
+	for(var/atom/movable/weather_tile/tile as anything in weather_tiles)
+		tile.clear()
+
 /datum/controller/subsystem/ParticleWeather/proc/SetparticleEffect(particles/P, blend_type, filter_type, color, secondary_filter_type)
 	particleEffect = P
 	weatherEffect.particles = particleEffect
@@ -147,6 +183,7 @@ SUBSYSTEM_DEF(ParticleWeather)
 	for(var/obj/act_on as anything in GLOB.weather_act_upon_list)
 		act_on.weather = FALSE
 	clear_fog()
+	clear_weather_tiles()
 	weatherEffect.particles = null
 	QDEL_NULL(runningWeather)
 	QDEL_NULL(particleEffect)

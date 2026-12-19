@@ -272,6 +272,11 @@ SUBSYSTEM_DEF(outdoor_effects)
 	OE.sunlight_overlay = MA
 	//Get weather overlay if not weatherproof
 	OE.overlays = OE.weatherproof ? list(OE.sunlight_overlay) : list(OE.sunlight_overlay, get_weather_overlay())
+	if(OE.weatherproof)
+		if(length(OE.vis_contents))
+			OE.vis_contents.Cut()
+	else if(!length(OE.vis_contents))
+		OE.vis_contents += SSParticleWeather.get_weather_tile(OE.source_turf)
 	OE.luminosity = MA.luminosity
 
 

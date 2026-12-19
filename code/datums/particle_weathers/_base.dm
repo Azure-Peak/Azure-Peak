@@ -36,6 +36,35 @@
 	//The higher the severity, the faster the change - elastic easing for flappy wind
 	spawning = newSpawning
 
+/atom/movable/weather_tile
+	name = ""
+	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+	plane = WEATHER_EFFECT_PLANE
+	alpha = 0
+	var/slot
+	var/kind
+
+/atom/movable/weather_tile/proc/show(new_kind, tier, new_color)
+	kind = new_kind
+	icon = WEATHER_TILE_ICON
+	color = new_color
+	set_tier(tier)
+	animate(src, alpha = 255, time = WEATHER_TILE_FADE_IN_TIME)
+
+/atom/movable/weather_tile/proc/set_tier(tier)
+	icon_state = "[kind][tier]_[slot]"
+
+/atom/movable/weather_tile/proc/fade_out()
+	animate(src, alpha = 0, time = WEATHER_TILE_FADE_OUT_TIME)
+
+/atom/movable/weather_tile/proc/clear()
+	animate(src)
+	alpha = 0
+	icon = null
+	icon_state = null
+	color = null
+	kind = null
+
 /**
  * Shitty particle weather by Gomble
  * Causes weather to occur on a z level in certain area types
@@ -67,7 +96,9 @@
 	var/scale_vol_with_severity = FALSE
 
 	//Our particle effect to display - min/max severity effects its wind and count
-	var/particles/weather/particleEffectType = /particles/weather/rain
+	var/particles/weather/particleEffectType
+	var/tile_kind
+	var/tile_color
 
 
 	/// See above - this is the lowest possible duration
@@ -129,6 +160,13 @@
 
 /datum/particle_weather/proc/severityMod()
 	return max(0.3, severity / maxSeverity)
+
+/datum/particle_weather/proc/tile_tier()
+	if(severity >= WEATHER_TILE_HEAVY_SEVERITY)
+		return 3
+	if(severity >= WEATHER_TILE_MEDIUM_SEVERITY)
+		return 2
+	return 1
 /*
 * arbitrary effects to run every time the particle_weather SS ticks
 * for storms this might be a random chance for lightning, etc.
@@ -160,6 +198,8 @@
 
 	if(particleEffectType)
 		SSParticleWeather.SetparticleEffect(new particleEffectType, blend_type, filter_type, color, secondary_filter_type)
+	if(tile_kind)
+		SSParticleWeather.show_weather_tiles(tile_kind, tile_tier(), color || tile_color)
 
 	//Always step severity to start
 	ChangeSeverity()
@@ -180,6 +220,8 @@
 
 	if(SSParticleWeather.particleEffect)
 		SSParticleWeather.particleEffect.animateSeverity(severityMod())
+	if(tile_kind)
+		SSParticleWeather.set_weather_tile_tier(tile_tier())
 
 	//Send new severity message if the message has changed
 	if(last_message != scale_range_pick(minSeverity, maxSeverity, severity, weather_messages))
@@ -204,6 +246,9 @@
 
 		//Wait for the last particle to fade, then qdel yourself
 		addtimer(CALLBACK(src, PROC_REF(end)), SSParticleWeather.particleEffect.lifespan + SSParticleWeather.particleEffect.fade)
+	if(tile_kind)
+		SSParticleWeather.fade_weather_tiles()
+		addtimer(CALLBACK(src, PROC_REF(end)), WEATHER_TILE_FADE_OUT_TIME)
 
 
 

@@ -1,23 +1,8 @@
-//Hail - Goes down
-/particles/weather/hail
-	icon_state				= list("cross"=2, "curl"=5, "puff"=4)
-	color					= "#ccffff"
-	position				= generator("box", list(-500,-256,0), list(400,500,0))
-	grow					= list(-0.01,-0.01)
-	gravity					= list(0, -10, 0.5)
-	drift					= generator("circle", 0, 1) // Some random movement for variation
-	friction				= 0.3	// shed 30% of velocity and drift every 0.1s
-	transform				= null // Rain is directional - so don't make it "3D"
-	//Weather effects, max values
-	maxSpawning				= 150
-	minSpawning				= 40
-	wind					= 2
-	spin					= 0 // explicitly set spin to 0 - there is a bug that seems to carry generators over from old particle effects
-
 /datum/particle_weather/hail
 	name = "Hail"
 	desc = "Hailstorm"
-	particleEffectType = /particles/weather/hail
+	tile_kind = WEATHER_TILE_HAIL
+	tile_color = "#ccffff"
 
 	scale_vol_with_severity = TRUE
 	weather_sounds = list(/datum/looping_sound/hail)
