@@ -1,7 +1,3 @@
-#define MODE_HOLE 1
-#define MODE_SOLIDS 2
-#define MODE_BAIT 3
-
 /obj/item/rogueweapon/shovel
 	force = 21
 	possible_item_intents = list(/datum/intent/shovelscoop, /datum/intent/mace/strike/shovel)
@@ -19,25 +15,15 @@
 	swingsound = list('sound/combat/wooshes/blunt/shovel_swing.ogg','sound/combat/wooshes/blunt/shovel_swing2.ogg')
 	associated_skill = /datum/skill/combat/axes
 	drop_sound = 'sound/foley/dropsound/shovel_drop.ogg'
-	var/obj/item/natural/dirtclod/heldclod
 	smeltresult = /obj/item/ingot/iron
 	max_blade_int = 300
 	grid_width = 32
 	grid_height = 96
 	is_tool = TRUE // if i see a familiar fragging out with a silver shovel i will be very upset but also like lmao
-	var/curr_mode_index = MODE_HOLE
 
-/obj/item/rogueweapon/shovel/examine(mob/user)
+/obj/item/rogueweapon/shovel/Initialize(mapload)
 	. = ..()
-	var/str = "The shovel is set to dig: "
-	switch(curr_mode_index)
-		if(MODE_HOLE)
-			str += "a hole."
-		if(MODE_SOLIDS)
-			str += "solids (clay & stone)."
-		if(MODE_BAIT)
-			str += "bait."
-	. += span_notice(str)
+	AddComponent(/datum/component/scoop)
 
 /obj/item/rogueweapon/shovel/get_mechanics_examine(mob/user)
 	. = ..()
@@ -49,36 +35,9 @@
 	. += span_info("Mounds tend to house corpses, coffins, or other buried goods. Digging up the dead without the proper rites or blessings can lead to potentially being cursed.")
 	. += span_info("Right clicking the shovel while it's not in your active hand will swap between various modes for SCOOP. One for digging holes, two for looking for specific types of loot, depending on the muddiness of the dirt.")
 
-/obj/item/rogueweapon/shovel/attack_right(mob/user)
-	if(curr_mode_index < 3)
-		curr_mode_index++
-	else
-		curr_mode_index = MODE_HOLE
-	var/str = "The shovel will now "
-	switch(curr_mode_index)
-		if(MODE_HOLE)
-			str += "dig a hole."
-		if(MODE_SOLIDS)
-			str += "sift for rocks and clay."
-		if(MODE_BAIT)
-			str += "sift for bait."
-	user.playsound_local(get_turf(user), 'sound/misc/click.ogg', 100, TRUE)
-	to_chat(user, span_notice(str))
-
-/obj/item/rogueweapon/shovel/Destroy()
-	if(heldclod)
-		QDEL_NULL(heldclod)
-	return ..()
-
-/obj/item/rogueweapon/shovel/dropped(mob/user)
-	if(heldclod && isturf(loc))
-		heldclod.forceMove(loc)
-		heldclod = null
-	update_icon()
-	. = ..()
-
 /obj/item/rogueweapon/shovel/update_icon()
-	if(heldclod)
+	var/datum/component/scoop/scoop = GetComponent(/datum/component/scoop)
+	if(scoop?.heldclod)
 		icon_state = "dirt[initial(icon_state)]"
 	else
 		icon_state = "[initial(icon_state)]"
@@ -98,15 +57,15 @@
 
 /obj/item/rogueweapon/shovel/attack(mob/living/M, mob/living/user)
 	. = ..()
-	if(. && heldclod && get_turf(M))
-		heldclod.forceMove(get_turf(M))
-		heldclod = null
-		update_icon()
+	if(. && get_turf(M))
+		var/datum/component/scoop/scoop = GetComponent(/datum/component/scoop)
+		scoop?.drop_clod(get_turf(M))
 
 /obj/item/rogueweapon/shovel/attack_turf(turf/T, mob/living/user)
 	user.changeNext_move(user.used_intent.clickcd)
 
-	if(user.used_intent.type == /datum/intent/shovelscoop)
+	var/datum/component/scoop/scoop = GetComponent(/datum/component/scoop)
+	if(scoop && user.used_intent.type == /datum/intent/shovelscoop)
 		if(istype(T, /turf/open/floor/rogue/grass) || istype(T, /turf/open/floor/rogue/grassred) || istype(T, /turf/open/floor/rogue/grassyel) || istype(T, /turf/open/floor/rogue/grasscold))
 			to_chat(user, span_warning("There is grass in the way."))
 			return
@@ -122,12 +81,12 @@
 			to_chat(user, span_notice("You scoop away the snow."))
 			return
 
-		switch(curr_mode_index)
-			if(MODE_HOLE)
+		switch(scoop.mode)
+			if(SCOOP_MODE_HOLE)
 				if(istype(T, /turf/open/floor/rogue/dirt))
 					var/turf/open/floor/rogue/dirt/D = T
 
-					if(!heldclod && user && istype(user.rmb_intent, /datum/rmb_intent/strong) && HAS_TRAIT(user, TRAIT_GRAVEROBBER))
+					if(!scoop.heldclod && user && istype(user.rmb_intent, /datum/rmb_intent/strong) && HAS_TRAIT(user, TRAIT_GRAVEROBBER))
 						if(D.holie && D.holie.stage >= 3)
 							return
 
@@ -156,8 +115,7 @@
 								H.opened = TRUE
 								H.update_icon()
 
-								heldclod = new(src)
-								update_icon()
+								scoop.hold_clod()
 
 								var/list/spawn_turfs = list(
 									user,
@@ -179,22 +137,20 @@
 
 						return
 
-					if(heldclod)
+					if(scoop.heldclod)
 						if(D.holie && D.holie.stage < 4)
 							D.holie.attackby(src, user)
 						else
 							// Prevent deleting graves by changing the turf it's on if there is a grave on the turf
 							if(istype(T, /turf/open/floor/rogue/dirt/road) && !D.holie)
-								qdel(heldclod)
+								scoop.delete_clod()
 								T.ChangeTurf(/turf/open/floor/rogue/dirt, flags = CHANGETURF_INHERIT_AIR)
 							else if (!D.holie)
-								heldclod.forceMove(T)
+								scoop.drop_clod(T)
 							else
 								to_chat(user, span_warning("I cannot put the clod here, there's a grave in the way"))
 								return
-							heldclod = null
 							playsound(T,'sound/items/empty_shovel.ogg', 100, TRUE)
-							update_icon()
 							return
 					else
 						if(D.holie)
@@ -205,24 +161,21 @@
 							else
 								T.ChangeTurf(/turf/open/floor/rogue/dirt/road, flags = CHANGETURF_INHERIT_AIR)
 
-							heldclod = new(src)
+							scoop.hold_clod()
 							playsound(T,'sound/items/dig_shovel.ogg', 100, TRUE)
-							update_icon()
 
 					return
 
-				if(heldclod)
+				if(scoop.heldclod)
 					if(istype(T, /turf/open/water))
-						qdel(heldclod)
+						scoop.delete_clod()
 					else
-						heldclod.forceMove(T)
+						scoop.drop_clod(T)
 
-					heldclod = null
 					playsound(T,'sound/items/empty_shovel.ogg', 100, TRUE)
-					update_icon()
 					return
 
-			if(MODE_SOLIDS)
+			if(SCOOP_MODE_SOLIDS)
 				if(!istype(T, /turf/open/floor/rogue/dirt))
 					return
 				var/turf/open/floor/rogue/dirt/TD = T
@@ -247,7 +200,7 @@
 								new /obj/item/natural/clay(TD)
 					playsound(T,'sound/items/empty_shovel.ogg', 100, TRUE)
 
-			if(MODE_BAIT)
+			if(SCOOP_MODE_BAIT)
 				if(!istype(T, /turf/open/floor/rogue/dirt))
 					return
 				var/turf/open/floor/rogue/dirt/TD = T
@@ -273,10 +226,6 @@
 					playsound(T,'sound/items/empty_shovel.ogg', 100, TRUE)
 
 	return ..()
-
-#undef MODE_HOLE
-#undef MODE_SOLIDS
-#undef MODE_BAIT
 
 /obj/item/rogueweapon/shovel/getonmobprop(tag)
 	. = ..()

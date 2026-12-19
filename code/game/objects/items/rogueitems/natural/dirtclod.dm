@@ -22,14 +22,11 @@
 		E.slapcraft_recipes = slapcraft_recipe_list
 
 /obj/item/natural/dirtclod/attackby(obj/item/W, mob/user, params)
-	if(istype(W, /obj/item/rogueweapon/shovel))
-		var/obj/item/rogueweapon/shovel/S = W
-		if(!S.heldclod && user.used_intent.type == /datum/intent/shovelscoop)
-			playsound(loc, 'sound/items/dig_shovel.ogg', 100, TRUE)
-			forceMove(S)
-			S.heldclod = src
-			W.update_icon()
-			return
+	var/datum/component/scoop/scoop = W.GetComponent(/datum/component/scoop)
+	if(scoop && !scoop.heldclod && user.used_intent.type == /datum/intent/shovelscoop)
+		playsound(loc, 'sound/items/dig_shovel.ogg', 100, TRUE)
+		scoop.hold_clod(src)
+		return
 	..()
 
 /obj/item/natural/dirtclod/attack_obj(obj/O, mob/living/user)
@@ -127,24 +124,18 @@
 	..()
 
 /obj/structure/fluff/clodpile/attackby(obj/item/W, mob/user, params)
-	if(istype(W, /obj/item/rogueweapon/shovel))
-		var/obj/item/rogueweapon/shovel/S = W
-		if(user.used_intent.type == /datum/intent/shovelscoop)
-			if(!S.heldclod)
-				playsound(loc, 'sound/items/dig_shovel.ogg', 100, TRUE)
-				var/obj/item/natural/dirtclod/J = new(S)
-				S.heldclod = J
-				W.update_icon()
-				dirtamt--
-				if(dirtamt <= 0)
-					qdel(src)
-				return
-			else
-				playsound(loc, 'sound/items/empty_shovel.ogg', 100, TRUE)
-				var/obj/item/I = S.heldclod
-				S.heldclod = null
-				qdel(I)
-				W.update_icon()
-				dirtamt = min(dirtamt + 1, 5)
-				return
+	var/datum/component/scoop/scoop = W.GetComponent(/datum/component/scoop)
+	if(scoop && user.used_intent.type == /datum/intent/shovelscoop)
+		if(!scoop.heldclod)
+			playsound(loc, 'sound/items/dig_shovel.ogg', 100, TRUE)
+			scoop.hold_clod()
+			dirtamt--
+			if(dirtamt <= 0)
+				qdel(src)
+			return
+		else
+			playsound(loc, 'sound/items/empty_shovel.ogg', 100, TRUE)
+			scoop.delete_clod()
+			dirtamt = min(dirtamt + 1, 5)
+			return
 	..()

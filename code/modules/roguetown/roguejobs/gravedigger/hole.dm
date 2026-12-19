@@ -209,19 +209,19 @@
 	record_round_statistic(STATS_GRAVES_CONSECRATED)
 
 /obj/structure/closet/dirthole/attackby(obj/item/attacking_item, mob/user, params)
-	if(!istype(attacking_item, /obj/item/rogueweapon/shovel))
+	var/datum/component/scoop/scoop = attacking_item.GetComponent(/datum/component/scoop)
+	if(!scoop)
 		return ..()
-	var/obj/item/rogueweapon/shovel/attacking_shovel = attacking_item
 	if(user.used_intent.type != /datum/intent/shovelscoop)
 		return
 
-	if(attacking_shovel.heldclod)
+	if(scoop.heldclod)
 		if(stage > 2)
 			visible_message(span_notice("[user] begins filling [src]."))
 			if(!do_after(user, 3 SECONDS, TRUE, src, TRUE))
 				return
 		playsound(loc,'sound/items/empty_shovel.ogg', 100, TRUE)
-		QDEL_NULL(attacking_shovel.heldclod)
+		scoop.delete_clod()
 		if(stage == 3) //close grave
 			stage = 4
 			climb_offset = 10
@@ -243,7 +243,6 @@
 			update_icon()
 			if(stage == 0)
 				qdel(src)
-		attacking_shovel.update_icon()
 		return
 	else
 		if(stage == 3)
@@ -251,8 +250,7 @@
 			if(underT && isopenturf(underT) && mastert)
 				var/area/rogue/underA = underT.loc
 				if((underA && !underA.ceiling_protected) || !underA)
-					attacking_shovel.heldclod = new(attacking_shovel)
-					attacking_shovel.update_icon()
+					scoop.hold_clod()
 					playsound(mastert,'sound/items/dig_shovel.ogg', 100, TRUE)
 					mastert.ChangeTurf(/turf/open/transparent/openspace)
 					return
@@ -286,8 +284,7 @@
 					if(!HAS_TRAIT(L, TRAIT_GRAVEROBBER))
 						L.apply_status_effect(/datum/status_effect/debuff/cursed)
 		update_icon()
-		attacking_shovel.heldclod = new(attacking_shovel)
-		attacking_shovel.update_icon()
+		scoop.hold_clod()
 		playsound(loc,'sound/items/dig_shovel.ogg', 100, TRUE)
 		return
 
