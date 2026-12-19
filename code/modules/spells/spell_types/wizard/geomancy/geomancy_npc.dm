@@ -11,9 +11,7 @@
 		return 0
 	if(npc_allies_in(get_impact_turfs(victim)))
 		return 0
-	. = 45
-	if(victim.has_status_effect(/datum/status_effect/debuff/vulnerable))
-		. += 15
+	return 45
 
 /datum/action/cooldown/spell/tumult
 	npc_min_range = 2

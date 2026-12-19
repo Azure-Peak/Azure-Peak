@@ -1,3 +1,5 @@
+#define SPITFIRE_MODE_SPIT 1
+#define SPITFIRE_MODE_ULTIO 2
 #define WYRMFIRE_MODE_BALL 1
 #define WYRMFIRE_MODE_ARTILLERY 2
 #define WYRMFIRE_MODE_PILLAR 3
@@ -18,31 +20,44 @@
 	npc_min_range = 1
 	npc_max_range = 9
 
+/datum/action/cooldown/spell/projectile/spitfire/npc_can_fire_past_allies()
+	return TRUE
+
+/datum/action/cooldown/spell/projectile/spitfire/set_ai_aim_lock(turf/locked_turf)
+	if(modes[current_mode]["ground"])
+		aim_locked_turf = null
+		return
+	return ..()
+
+/datum/action/cooldown/spell/projectile/spitfire/proc/npc_set_mode(index)
+	if(index != current_mode)
+		current_mode = index
+		apply_mode()
+
 /datum/action/cooldown/spell/projectile/spitfire/npc_use_chance(atom/target)
 	var/mob/living/victim = target
 	if(!isliving(victim))
 		return 0
+	var/turf/victim_turf = get_turf(victim)
+	var/ultio_reach = get_dist(owner, victim) <= ultio_range && (victim_turf in get_hear(ultio_range, get_turf(owner)))
+	var/stationary = npc_target_stationary(victim)
+	if(ultio_reach && (stationary || npc_line_blocked(victim)))
+		npc_set_mode(SPITFIRE_MODE_ULTIO)
+		. = 40
+		if(stationary)
+			. += 25
+		return . + pyro_npc_scorch_bonus(victim, ultio_scorch)
+	if(npc_line_blocked(victim))
+		return 0
+	npc_set_mode(SPITFIRE_MODE_SPIT)
 	. = 40
 	if(get_dist(owner, victim) >= 3)
 		. += 10
-	if(npc_line_blocked(victim))
-		. -= ARCED_SHOT_PENALTY
 	. += pyro_npc_scorch_bonus(victim, 1)
 
-/datum/action/cooldown/spell/ultio
-	npc_min_range = 1
-	npc_max_range = 7
-
-/datum/action/cooldown/spell/ultio/npc_use_chance(atom/target)
-	var/mob/living/victim = target
-	if(!isliving(victim))
-		return 0
-	. = 40
-	if(npc_target_stationary(victim))
-		. += 25
-	. += pyro_npc_scorch_bonus(victim, scorch_stacks)
-
-/datum/action/cooldown/spell/ultio/npc_cast_target(atom/target)
+/datum/action/cooldown/spell/projectile/spitfire/npc_cast_target(atom/target)
+	if(!modes[current_mode]["ground"])
+		return ..()
 	var/turf/aim = get_turf(target)
 	if(!isliving(target) || !aim)
 		return aim
@@ -176,6 +191,8 @@
 		return 45
 	return 0
 
+#undef SPITFIRE_MODE_SPIT
+#undef SPITFIRE_MODE_ULTIO
 #undef WYRMFIRE_MODE_BALL
 #undef WYRMFIRE_MODE_ARTILLERY
 #undef WYRMFIRE_MODE_PILLAR

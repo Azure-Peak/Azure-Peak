@@ -37,6 +37,9 @@
 	var/momentum_cost = 3
 	var/step_delay = 1
 
+/datum/action/cooldown/spell/advance/momentum_empower_threshold()
+	return momentum_cost
+
 /datum/action/cooldown/spell/advance/cast(atom/cast_on)
 	. = ..()
 	var/mob/living/carbon/human/H = owner

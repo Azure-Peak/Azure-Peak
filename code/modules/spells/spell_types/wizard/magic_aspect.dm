@@ -179,13 +179,13 @@ GLOBAL_LIST_INIT(npc_skipped_spells, list(
 	for(var/spell_path in choice_spells)
 		if(LAZYLEN(skip_spells) && (spell_path in skip_spells))
 			continue
-		var/datum/existing = target.get_spell(spell_path)
+		var/datum/existing = target.get_spell(spell_path, specific = TRUE)
 		if(existing)
 			target.RemoveSpell(existing)
 	for(var/spell_path in fixed_spells)
 		if(LAZYLEN(skip_spells) && (spell_path in skip_spells))
 			continue
-		var/datum/existing = target.get_spell(spell_path)
+		var/datum/existing = target.get_spell(spell_path, specific = TRUE)
 		if(existing)
 			target.RemoveSpell(existing)
 	for(var/variant_name in variants)
@@ -194,13 +194,13 @@ GLOBAL_LIST_INIT(npc_skipped_spells, list(
 			var/upgrade_path = swaps[base_path]
 			if(LAZYLEN(skip_spells) && (upgrade_path in skip_spells))
 				continue
-			var/datum/existing = target.get_spell(upgrade_path)
+			var/datum/existing = target.get_spell(upgrade_path, specific = TRUE)
 			if(existing)
 				target.RemoveSpell(existing)
 	for(var/spell_path in pointbuy_spells)
 		if(LAZYLEN(skip_spells) && (spell_path in skip_spells))
 			continue
-		var/datum/existing = target.get_spell(spell_path)
+		var/datum/existing = target.get_spell(spell_path, specific = TRUE)
 		if(existing)
 			target.RemoveSpell(existing)
 

@@ -36,6 +36,9 @@
 	var/empowered_pierce_damage = 50
 	var/momentum_cost = 3
 
+/datum/action/cooldown/spell/azurean_phalanx/momentum_empower_threshold()
+	return momentum_cost
+
 /datum/action/cooldown/spell/azurean_phalanx/cast(atom/cast_on)
 	. = ..()
 	var/mob/living/carbon/human/H = owner

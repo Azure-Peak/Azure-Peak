@@ -4,7 +4,7 @@
 	expose_caster_on_deflect = FALSE
 	desc = "Cast down storm on your enemy. Toggle firing mode (Shift+G):\n\
 	Heaven's Strike: Call down a single devastating bolt on a target tile, striking the aimed body part for massive damage.\n\
-	Thunderstrike: Blanket a wide 5x5 area, striking all of it at once for flat damage after a brief warning."
+	Thunderstrike: Blanket a wide 5x5 area, striking all of it at once for flat damage after a long warning."
 	button_icon_state = "heavens_strike"
 	sound = 'sound/magic/lightning.ogg'
 	spell_color = GLOW_COLOR_LIGHTNING
@@ -38,13 +38,13 @@
 	var/hs_damage = SPELL_DMG(80)
 	var/hs_telegraph = TELEGRAPH_SKILLSHOT
 
-	var/ts_damage = SPELL_DMG(60)
+	var/ts_damage = SPELL_DMG(80)
 	var/ts_radius = 2
-	var/ts_telegraph = TELEGRAPH_AREA_DENIAL
+	var/ts_telegraph = TELEGRAPH_ULTIMATE
 
 	modes = list(
 		list("name" = "Heaven's Strike", "tag" = "SMITE", "icon" = "heavens_strike", "cost" = SPELLCOST_MAJOR_AOE, "cooldown" = 12 SECONDS, "charge" = CHARGETIME_MAJOR, "invocation" = "Caelum Feri!"),
-		list("name" = "Thunderstrike", "tag" = "STORM", "icon" = "thunderstrike", "cost" = SPELLCOST_MAJOR_AOE, "cooldown" = 20 SECONDS, "charge" = CHARGETIME_HEAVY, "invocation" = "Feri Fulmine Hostem!"),
+		list("name" = "Thunderstrike", "tag" = "STORM", "icon" = "thunderstrike", "cost" = SPELLCOST_MAJOR_AOE, "cooldown" = 12 SECONDS, "charge" = CHARGETIME_MAJOR, "invocation" = "Feri Fulmine Hostem!"),
 	)
 
 /datum/action/cooldown/spell/fulmination/get_spell_statistics(mob/living/user)
@@ -115,13 +115,13 @@
 				skip_animation = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)
 				continue
 		else
-			L.electrocute_act(actual_damage, src, 1, SHOCK_NOSTUN)
+			L.electrocute_act(SPELL_DMG_VS(L, actual_damage), src, 1, SHOCK_NOSTUN)
 		L.electrocute_act(0, src, 1, SHOCK_NOSTUN|SHOCK_VISUAL_ONLY)
 		new /obj/effect/temp_visual/spell_impact(get_turf(L), spell_color, spell_impact_intensity)
 
 /datum/action/cooldown/spell/fulmination/proc/cast_thunderstrike(turf/centerpoint)
 	for(var/turf/T as anything in get_impact_turfs(centerpoint))
-		new /obj/effect/temp_visual/telegraph/pillar/fadein(T, ts_telegraph)
+		new /obj/effect/temp_visual/telegraph/thunderstrike/fadein(T, ts_telegraph)
 	playsound(centerpoint, 'sound/magic/charging.ogg', 80, TRUE)
 	addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(thunderstrike_erupt), centerpoint, owner, ts_radius, ts_damage, src, "Thunderstrike", SPELL_DAMAGE_INTEGRITY_MODIFIER), ts_telegraph)
 
@@ -151,6 +151,6 @@
 					skip_animation = TRUE, intdamage_mult = intdamage_mult) == ARCYNE_STRIKE_WARDED)
 					continue
 			else
-				L.electrocute_act(damage, caster, 1, SHOCK_NOSTUN)
+				L.electrocute_act(SPELL_DMG_VS(L, damage), caster, 1, SHOCK_NOSTUN)
 			L.electrocute_act(0, caster, 1, SHOCK_NOSTUN|SHOCK_VISUAL_ONLY)
 			new /obj/effect/temp_visual/spell_impact(get_turf(L), GLOW_COLOR_LIGHTNING, SPELL_IMPACT_HIGH)

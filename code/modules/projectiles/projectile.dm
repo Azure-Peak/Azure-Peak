@@ -130,6 +130,7 @@
 	var/guard_deflectable = FALSE
 	/// If TRUE, Guard-deflecting this projectile exposes its firer (riposte punish). Arcyne/wizard bolts opt in.
 	var/expose_caster_on_deflect = FALSE
+	var/reduced_damage = 0
 		//Effects
 	var/stun = 0
 	var/knockdown = 0

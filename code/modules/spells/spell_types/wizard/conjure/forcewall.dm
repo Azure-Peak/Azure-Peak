@@ -102,5 +102,5 @@
 	return FALSE
 
 /obj/effect/temp_visual/telegraph/wall
-	light_color = GLOW_COLOR_ARCANE
+	light_color = TELEGRAPH_COLOR_ARCANE
 	duration = 1 SECONDS

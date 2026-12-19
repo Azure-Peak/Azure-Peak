@@ -48,9 +48,13 @@
 	var/mob/living/victim = target
 	if(!isliving(victim))
 		return 0
+	var/list/line = get_impact_turfs(victim)
+	if(npc_allies_in(line))
+		return 0
+	var/extra = 10 * max(0, npc_hostiles_in(line) - 1)
 	if(!fulg_npc_shock_ready(victim))
-		return 25
-	. = 60
+		return 25 + extra
+	. = 60 + extra
 	if(npc_target_closing(victim))
 		. += 15
 
