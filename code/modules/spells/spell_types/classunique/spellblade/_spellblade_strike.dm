@@ -24,7 +24,6 @@
 
 	var/momentum_cost = 3
 	var/empowered_mult = 2
-	var/blunt_penalty = 5
 	var/momentum_on_hit = 0
 	var/momentum_on_surge = 1
 	var/push_dist = 0
@@ -34,10 +33,7 @@
 	return arcyne_get_weapon(H)
 
 /datum/action/cooldown/spell/telegraphed_strike/spellblade/get_strike_damage()
-	var/dmg = damage
-	if(blade_class == BCLASS_BLUNT)
-		dmg = max(0, dmg - blunt_penalty)
-	return empowered ? dmg * empowered_mult : dmg
+	return empowered ? damage * empowered_mult : damage
 
 /datum/action/cooldown/spell/telegraphed_strike/spellblade/cast(atom/cast_on)
 	empowered = FALSE
