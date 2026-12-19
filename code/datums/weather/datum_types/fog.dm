@@ -105,7 +105,7 @@
 	animate(src, transform = shifted, time = scroll_time, loop = -1)
 	animate(transform = null, time = 0)
 
-/datum/particle_weather/fog
+/datum/weather/fog
 	name = "Fog"
 	desc = "Gentle fog, la la description."
 
@@ -121,13 +121,13 @@
 	severitySteps = 5
 	immunity_type = TRAIT_RAINSTORM_IMMUNE
 	probability = 30
-	target_trait = PARTICLEWEATHER_RAIN
+	target_trait = WEATHER_RAIN
 
 	var/color_low = "#a1a1a1"
 	var/color_high = "#e2dcd8"
 	var/fog_alpha = 227
 
-/datum/particle_weather/fog/start()
+/datum/weather/fog/start()
 	if(running)
 		return
 	. = ..()
@@ -138,14 +138,14 @@
 			area.plane = WEATHER_OVERLAY_PLANE
 			area.blend_mode = BLEND_OVERLAY
 			area.invisibility = INVISIBILITY_LIGHTING
-	SSParticleWeather.show_fog(color_low, color_high, fog_alpha)
+	SSweather.show_fog(color_low, color_high, fog_alpha)
 
-/datum/particle_weather/fog/wind_down()
+/datum/weather/fog/wind_down()
 	. = ..()
-	SSParticleWeather.fade_fog()
+	SSweather.fade_fog()
 	addtimer(CALLBACK(src, PROC_REF(end)), FOG_FADE_OUT_TIME)
 
-/datum/particle_weather/fog/end()
+/datum/weather/fog/end()
 	. = ..()
 	for(var/area/area as anything in GLOB.areas)
 		if(area.outdoors)
@@ -155,57 +155,57 @@
 			area.blend_mode = initial(area.blend_mode)
 			area.invisibility = initial(area.invisibility)
 
-/datum/particle_weather/fog/necra
+/datum/weather/fog/necra
 	name = "Necra Fog"
 	weather_duration_upper = 5 HOURS
 	color_low = "#7c9b98"
 	color_high = "#5ea9b6"
 	fog_alpha = 255
 
-/datum/particle_weather/fog/necra/end()
+/datum/weather/fog/necra/end()
 	. = ..()
 	if(SSevent_scheduler.fog_active)
 		SSevent_scheduler.fog_ended()
 
-/datum/particle_weather/fog/swamp
+/datum/weather/fog/swamp
 	name = "Swamp Fog"
 	color_low = "#3f5e0f"
 	color_high = "#158832"
 	probability = 10
 
-/datum/particle_weather/fog/darkness
+/datum/weather/fog/darkness
 	name = "Omen of Darkness Fog"
 	color_high = "#a1a1a1"
 	probability = 1
 
-/datum/particle_weather/fog/blood
+/datum/weather/fog/blood
 	name = "Omen of Blood Feat Fog"
 	color_low = "#5e0101"
 	color_high = "#230000"
 	fog_alpha = 255
 	probability = 1
 
-/datum/particle_weather/fog/zizo
+/datum/weather/fog/zizo
 	name = "Omen of Zizo Defilment Fog"
 	color_low = "#7c9b88"
 	color_high = "#7ead93"
 	fog_alpha = 255
 	weather_duration_upper = 15 MINUTES //long as Zizo's defilement lasts
 
-/datum/particle_weather/fog/zizo/weather_act(mob/living/L)
+/datum/weather/fog/zizo/weather_act(mob/living/L)
 	if(HAS_TRAIT(L, TRAIT_WEATHER_PROTECTED))
 		return
 	if(HAS_TRAIT(L, TRAIT_CABAL)) //zizites see this as slightly good omen
 		L.add_stress(/datum/stressevent/zizo_fog)
 
-/datum/particle_weather/fog/zizo_short
+/datum/weather/fog/zizo_short
 	name = "Omen of Zizo Fog"
 	color_low = "#7c9b88"
 	color_high = "#7ead93"
 	fog_alpha = 255
 	//shorter duration, used for pet cemetary
 
-/datum/particle_weather/fog/zizo_short/weather_act(mob/living/L)
+/datum/weather/fog/zizo_short/weather_act(mob/living/L)
 	if(HAS_TRAIT(L, TRAIT_WEATHER_PROTECTED))
 		return
 	if(HAS_TRAIT(L, TRAIT_CABAL)) //zizites see this as slightly good omen

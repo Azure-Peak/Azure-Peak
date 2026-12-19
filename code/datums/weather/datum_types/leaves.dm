@@ -1,4 +1,4 @@
-/datum/particle_weather/leaves_gentle
+/datum/weather/leaves_gentle
 	name = "Rain"
 	desc = "Gentle Rain, la la description."
 	tile_kind = WEATHER_TILE_LEAVES
@@ -11,9 +11,9 @@
 	severitySteps = 5
 	immunity_type = TRAIT_RAINSTORM_IMMUNE
 	probability = 40
-	target_trait = PARTICLEWEATHER_LEAVES
+	target_trait = WEATHER_LEAVES
 
-/datum/particle_weather/leaves_storm
+/datum/weather/leaves_storm
 	name = "Rain"
 	desc = "Gentle Rain, la la description."
 	tile_kind = WEATHER_TILE_LEAVES
@@ -26,9 +26,9 @@
 	severitySteps = 50
 	immunity_type = TRAIT_RAINSTORM_IMMUNE
 	probability = 20
-	target_trait = PARTICLEWEATHER_LEAVES
+	target_trait = WEATHER_LEAVES
 
-/datum/particle_weather/sakura_gentle
+/datum/weather/sakura_gentle
 	name = "Rain"
 	desc = "Gentle Rain, la la description."
 	tile_kind = WEATHER_TILE_SAKURA
@@ -41,9 +41,9 @@
 	severitySteps = 5
 	immunity_type = TRAIT_RAINSTORM_IMMUNE
 	probability = 0
-	target_trait = PARTICLEWEATHER_SAKURA
+	target_trait = WEATHER_SAKURA
 
-/datum/particle_weather/sakura_storm
+/datum/weather/sakura_storm
 	name = "Rain"
 	desc = "Gentle Rain, la la description."
 	tile_kind = WEATHER_TILE_SAKURA
@@ -56,4 +56,4 @@
 	severitySteps = 50
 	immunity_type = TRAIT_RAINSTORM_IMMUNE
 	probability = 0
-	target_trait = PARTICLEWEATHER_SAKURA
+	target_trait = WEATHER_SAKURA

@@ -292,14 +292,14 @@
 	. = ..()
 	//filters += filter(type="alpha", render_source=WEATHER_RENDER_TARGET)
 	SSoutdoor_effects.weather_planes_need_vis |= src
-	SSParticleWeather.weather_planes += src
-	if(SSParticleWeather.fog_visual?.active)
+	SSweather.weather_planes += src
+	if(SSweather.fog_visual?.active)
 		apply_fog_masks()
 
 /atom/movable/screen/plane_master/weather_effect/Destroy()
 	. = ..()
 	SSoutdoor_effects.weather_planes_need_vis -= src
-	SSParticleWeather.weather_planes -= src
+	SSweather.weather_planes -= src
 
 /atom/movable/screen/plane_master/weather_effect/proc/apply_fog_masks()
 	filters = list(

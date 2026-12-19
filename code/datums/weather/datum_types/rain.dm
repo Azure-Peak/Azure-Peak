@@ -1,4 +1,4 @@
-/datum/particle_weather/rain_gentle
+/datum/weather/rain_gentle
 	name = "Rain"
 	desc = "Gentle Rain, la la description."
 	tile_kind = WEATHER_TILE_RAIN
@@ -14,10 +14,10 @@
 	severitySteps = 5
 	immunity_type = TRAIT_RAINSTORM_IMMUNE
 	probability = 70
-	target_trait = PARTICLEWEATHER_RAIN
+	target_trait = WEATHER_RAIN
 
 //Makes you a little chilly
-/datum/particle_weather/rain_gentle/weather_act(mob/living/L)
+/datum/weather/rain_gentle/weather_act(mob/living/L)
 	if(HAS_TRAIT(L, TRAIT_WEATHER_PROTECTED))
 		L.add_stress(/datum/stressevent/parasol_rain)
 		return
@@ -30,7 +30,7 @@
 	L.SoakMob(FULL_BODY)
 	wash_atom(L, CLEAN_WEAK)
 
-/datum/particle_weather/rain_storm
+/datum/weather/rain_storm
 	name = "Rain"
 	desc = "Gentle Rain, la la description."
 	tile_kind = WEATHER_TILE_RAIN
@@ -46,10 +46,10 @@
 	severitySteps = 50
 	immunity_type = TRAIT_RAINSTORM_IMMUNE
 	probability = 40
-	target_trait = PARTICLEWEATHER_RAIN
+	target_trait = WEATHER_RAIN
 
 //Makes you a bit chilly
-/datum/particle_weather/rain_storm/weather_act(mob/living/L)
+/datum/weather/rain_storm/weather_act(mob/living/L)
 	// Abyssorites like storms even more than they like rain!
 	if(HAS_TRAIT(L, TRAIT_ABYSSOR_SWIM))
 		L.add_stress(/datum/stressevent/abyssor_storm)

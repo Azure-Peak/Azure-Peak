@@ -28,7 +28,7 @@
 	kind = null
 
 /**
- * Shitty particle weather by Gomble
+ * Shitty weather by Gomble
  * Causes weather to occur on a z level in certain area types
  *
  * The effects of weather occur across an entire z-level. For instance, lavaland has periodic ash storms that scorch most unprotected creatures.
@@ -38,7 +38,7 @@
  */
 
 
-/datum/particle_weather
+/datum/weather
 
 	// ==== Modify these ====
 
@@ -81,7 +81,7 @@
 	var/probability = 0
 
 	/// The map weather type to target
-	var/target_trait = PARTICLEWEATHER_RAIN
+	var/target_trait = WEATHER_RAIN
 
 	// ==== Dont modify these ====
 
@@ -90,7 +90,7 @@
 
 	var/running = FALSE
 
-	//Current severity - used for scaling effects, particle appearance, etc.
+	//Current severity - used for scaling effects, tile density, etc.
 	var/severity = 0
 
 	/// Whether a barometer can predict when the weather will happen
@@ -114,23 +114,23 @@
 
 	var/last_message = ""
 
-/datum/particle_weather/proc/severityMod()
+/datum/weather/proc/severityMod()
 	return max(0.3, severity / maxSeverity)
 
-/datum/particle_weather/proc/tile_tier()
+/datum/weather/proc/tile_tier()
 	if(severity >= WEATHER_TILE_HEAVY_SEVERITY)
 		return 3
 	if(severity >= WEATHER_TILE_MEDIUM_SEVERITY)
 		return 2
 	return 1
 /*
-* arbitrary effects to run every time the particle_weather SS ticks
+* arbitrary effects to run every time the weather SS ticks
 * for storms this might be a random chance for lightning, etc.
 */
-/datum/particle_weather/proc/tick()
+/datum/weather/proc/tick()
 	return
 
-/datum/particle_weather/Destroy()
+/datum/weather/Destroy()
 	for(var/S in currentSounds)
 		var/datum/looping_sound/looping_sound = currentSounds[S]
 		if(istype(looping_sound))
@@ -145,7 +145,7 @@
  * Begins dealing effects from weather to mobs in the area
  *
  */
-/datum/particle_weather/proc/start(color)
+/datum/weather/proc/start(color)
 	if(running)
 		return //some cheeky git has started you early
 	weather_duration = rand(weather_duration_lower, weather_duration_upper)
@@ -153,13 +153,13 @@
 	addtimer(CALLBACK(src, PROC_REF(wind_down)), weather_duration)
 
 	if(tile_kind)
-		SSParticleWeather.show_weather_tiles(tile_kind, tile_tier(), color || tile_color)
+		SSweather.show_weather_tiles(tile_kind, tile_tier(), color || tile_color)
 
 	//Always step severity to start
 	ChangeSeverity()
 
 
-/datum/particle_weather/proc/ChangeSeverity()
+/datum/weather/proc/ChangeSeverity()
 	if(!running)
 		return
 	severityStepsTaken++
@@ -173,7 +173,7 @@
 
 
 	if(tile_kind)
-		SSParticleWeather.set_weather_tile_tier(tile_tier())
+		SSweather.set_weather_tile_tier(tile_tier())
 
 	//Send new severity message if the message has changed
 	if(last_message != scale_range_pick(minSeverity, maxSeverity, severity, weather_messages))
@@ -191,10 +191,10 @@
  * Sends sounds and messages to mobs to notify them
  *
  */
-/datum/particle_weather/proc/wind_down()
+/datum/weather/proc/wind_down()
 	severity = 0
 	if(tile_kind)
-		SSParticleWeather.fade_weather_tiles()
+		SSweather.fade_weather_tiles()
 		addtimer(CALLBACK(src, PROC_REF(end)), WEATHER_TILE_FADE_OUT_TIME)
 
 
@@ -202,22 +202,22 @@
 /**
  * Fully ends the weather
  *
- * Effects no longer occur and particles are wound down
+ * Effects no longer occur and visuals are cleared
  * Removes weather from processing completely
  *
  */
-/datum/particle_weather/proc/end()
+/datum/weather/proc/end()
 	running = FALSE
 	for(var/mob/living/M in currentSounds)
 		if(M.client)
 			stop_weather_sound_effect(M)
-	SSParticleWeather.stopWeather()
+	SSweather.stopWeather()
 
 
 /**
  * Returns TRUE if the living mob can hear the weather (you might be immune, but you get to listen to the pitter patter)
  */
-/datum/particle_weather/proc/can_weather(mob/living/mob_to_check)
+/datum/weather/proc/can_weather(mob/living/mob_to_check)
 	var/datum/component/area_ambience/area_amb = mob_to_check.GetComponent(/datum/component/area_ambience)
 	if(area_amb)
 		return area_amb.is_outside
@@ -234,7 +234,7 @@
 /**
  * Returns TRUE if the living mob can be affected by the weather
  */
-/datum/particle_weather/proc/can_weather_effect(mob/living/mob_to_check)
+/datum/weather/proc/can_weather_effect(mob/living/mob_to_check)
 
 	//If mob is not in a turf
 	var/turf/mob_turf = get_turf(mob_to_check)
@@ -250,7 +250,7 @@
  * Try to do weather effects - if we can hear sound, play it
  * If we are affected by weather (i.e damage), do effect and send severity message
  */
-/datum/particle_weather/proc/try_weather_act(mob/living/L)
+/datum/weather/proc/try_weather_act(mob/living/L)
 	if(!L.mind)
 		return
 	if(!can_weather(L))
@@ -268,11 +268,11 @@
 
 
 //Overload with weather effects
-/datum/particle_weather/proc/weather_act(mob/living/L)
+/datum/weather/proc/weather_act(mob/living/L)
 	return
 
 //weather effects for objects
-/datum/particle_weather/proc/weather_obj_act(obj/L)
+/datum/weather/proc/weather_obj_act(obj/L)
 	if(can_weather_act_obj(L))
 		L.weather = TRUE
 		L.weather_act_on(target_trait, severity)
@@ -280,7 +280,7 @@
 		L.weather = FALSE
 
 //Not using looping_sounds properly. somebody smart should fix this //actually this kind of works, just done a bit backwards
-/datum/particle_weather/proc/weather_sound_effect(mob/living/L, outside = TRUE)
+/datum/weather/proc/weather_sound_effect(mob/living/L, outside = TRUE)
 	var/datum/looping_sound/currentSound = currentSounds[L]
 	if(currentSound)
 		//SET VOLUME
@@ -305,20 +305,20 @@
 			currentSound.volume = initial(currentSound.volume) * severityMod()
 		currentSound.start()
 
-/datum/particle_weather/proc/stop_weather_sound_effect(mob/living/L)
+/datum/weather/proc/stop_weather_sound_effect(mob/living/L)
 	var/datum/looping_sound/currentSound = currentSounds[L]
 	if(currentSound)
 		currentSounds[L] = null
 		currentSound.stop()
 		qdel(currentSound)
 
-/datum/particle_weather/proc/weather_message(mob/living/L)
+/datum/weather/proc/weather_message(mob/living/L)
 	messagedMobs[L] = world.time + 30 SECONDS //Chunky delay - this spams otherwise - Severity changes and going indoors resets this timer
 	last_message = scale_range_pick(minSeverity, maxSeverity, severity, weather_messages)
 	if(last_message)
 		to_chat(L, last_message)
 
-/datum/particle_weather/proc/can_weather_act_obj(obj/obj_to_check)
+/datum/weather/proc/can_weather_act_obj(obj/obj_to_check)
 	var/turf/obj_turf = get_turf(obj_to_check)
 
 	if(!obj_turf)
@@ -332,36 +332,36 @@
 
 	return TRUE
 
-/client/proc/run_particle_weather()
+/client/proc/run_weather()
 	set category = "Game Master.Events"
-	set name = "Weather - Particle"
-	set desc = "Triggers a particle weather"
+	set name = "Weather - Run"
+	set desc = "Triggers a weather"
 
 
 	if(!holder)
 		return
 
-	var/weather_type = input(usr, "Choose a weather", "Weather")	as null|anything in sortList(subtypesof(/datum/particle_weather), /proc/cmp_typepaths_asc)
+	var/weather_type = input(usr, "Choose a weather", "Weather")	as null|anything in sortList(subtypesof(/datum/weather), /proc/cmp_typepaths_asc)
 	if(!weather_type)
 		return
 
-	SSParticleWeather.run_weather(weather_type, TRUE)
+	SSweather.run_weather(weather_type, TRUE)
 
 	message_admins("[key_name_admin(usr)] started weather of type [weather_type].")
 	log_admin("[key_name(usr)] started weather of type [weather_type].")
-	SSblackbox.record_feedback("tally", "admin_verb", 1, "Run Particle Weather")
+	SSblackbox.record_feedback("tally", "admin_verb", 1, "Run Weather")
 
-/client/proc/run_custom_particle_weather()
+/client/proc/run_custom_weather()
 	set category = "Game Master.Events"
-	set name = "Weather - Color Particle"
-	set desc = "Triggers a particle weather"
+	set name = "Weather - Run Colored"
+	set desc = "Triggers a weather"
 
 
 
 	if(!holder)
 		return
 
-	var/weather_type = input(usr, "Choose a weather", "Weather")	as null|anything in sortList(subtypesof(/datum/particle_weather), /proc/cmp_typepaths_asc)
+	var/weather_type = input(usr, "Choose a weather", "Weather")	as null|anything in sortList(subtypesof(/datum/weather), /proc/cmp_typepaths_asc)
 	if(!weather_type)
 		return
 
@@ -380,8 +380,8 @@
 	if(!color )
 		color = "#ccffff" //base rain color
 
-	SSParticleWeather.run_weather(weather_type, TRUE, color)
+	SSweather.run_weather(weather_type, TRUE, color)
 
 	message_admins("[key_name_admin(usr)] started weather of type [weather_type].")
 	log_admin("[key_name(usr)] started weather of type [weather_type].")
-	SSblackbox.record_feedback("tally", "admin_verb", 1, "Run Custom Particle Weather")
+	SSblackbox.record_feedback("tally", "admin_verb", 1, "Run Custom Weather")

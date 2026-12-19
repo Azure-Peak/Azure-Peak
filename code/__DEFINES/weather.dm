@@ -2,11 +2,11 @@
 #define SKY_VISIBLE 1
 #define SKY_VISIBLE_BORDER 2
 
-#define PARTICLEWEATHER_RAIN "weather_rain"
-#define PARTICLEWEATHER_SNOW "weather_snow"
-#define PARTICLEWEATHER_BLOODRAIN "weather_blood"
-#define PARTICLEWEATHER_LEAVES "weather_leaves"
-#define PARTICLEWEATHER_SAKURA "weather_sakura"
+#define WEATHER_RAIN "weather_rain"
+#define WEATHER_SNOW "weather_snow"
+#define WEATHER_BLOODRAIN "weather_blood"
+#define WEATHER_LEAVES "weather_leaves"
+#define WEATHER_SAKURA "weather_sakura"
 
 GLOBAL_LIST_EMPTY(weather_act_upon_list)
 

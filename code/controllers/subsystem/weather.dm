@@ -1,11 +1,11 @@
-GLOBAL_LIST_INIT(vanderlin_weather, list(PARTICLEWEATHER_RAIN, PARTICLEWEATHER_BLOODRAIN, PARTICLEWEATHER_LEAVES))
-SUBSYSTEM_DEF(ParticleWeather)
-	name = "Particle Weather"
+GLOBAL_LIST_INIT(vanderlin_weather, list(WEATHER_RAIN, WEATHER_BLOODRAIN, WEATHER_LEAVES))
+SUBSYSTEM_DEF(weather)
+	name = "Weather"
 	flags = SS_BACKGROUND
 	wait = 10
 	runlevels = RUNLEVEL_GAME
 	var/list/elligble_weather = list()
-	var/datum/particle_weather/runningWeather
+	var/datum/weather/runningWeather
 	// var/list/next_hit = list() //Used by barometers to know when the next storm is coming
 
 	var/atom/movable/fog_visual/fog_visual
@@ -23,7 +23,7 @@ SUBSYSTEM_DEF(ParticleWeather)
 	var/obj_act_interval = 3 SECONDS
 	var/next_obj_act = 0
 
-/datum/controller/subsystem/ParticleWeather/fire(resumed = FALSE)
+/datum/controller/subsystem/weather/fire(resumed = FALSE)
 	// process active weather
 	if(!runningWeather || !runningWeather.running)
 		return
@@ -31,10 +31,10 @@ SUBSYSTEM_DEF(ParticleWeather)
 	if(!resumed)
 		runningWeather.tick()
 		currentrun_mobs = GLOB.player_list.Copy()
-		// Every registered obj's weather_act_on() gates on PARTICLEWEATHER_RAIN, and target_trait is
+		// Every registered obj's weather_act_on() gates on WEATHER_RAIN, and target_trait is
 		// what we pass it - so only rain-trait weather (incl. fog) can affect objs. Skip the whole
 		// sweep for leaves/snow/blood rain, and throttle it otherwise.
-		if(runningWeather.target_trait == PARTICLEWEATHER_RAIN && world.time >= next_obj_act)
+		if(runningWeather.target_trait == WEATHER_RAIN && world.time >= next_obj_act)
 			next_obj_act = world.time + obj_act_interval
 			currentrun_objs = GLOB.weather_act_upon_list.Copy()
 		else
@@ -59,9 +59,9 @@ SUBSYSTEM_DEF(ParticleWeather)
 
 
 //This has been mangled - currently only supports 1 weather effect serverwide so I can finish this
-/datum/controller/subsystem/ParticleWeather/Initialize(start_timeofday)
-	for(var/V in subtypesof(/datum/particle_weather))
-		var/datum/particle_weather/W = V
+/datum/controller/subsystem/weather/Initialize(start_timeofday)
+	for(var/V in subtypesof(/datum/weather))
+		var/datum/weather/W = V
 		var/probability = initial(W.probability)
 		var/target_trait = initial(W.target_trait)
 
@@ -71,19 +71,19 @@ SUBSYSTEM_DEF(ParticleWeather)
 			elligble_weather[W] = probability
 	return ..()
 
-/datum/controller/subsystem/ParticleWeather/proc/run_weather(datum/particle_weather/weather_datum_type, force = 0, color)
+/datum/controller/subsystem/weather/proc/run_weather(datum/weather/weather_datum_type, force = 0, color)
 	if(runningWeather)
 		if(force)
 			runningWeather.end()
 		else
 			return
 	if (istext(weather_datum_type))
-		for (var/V in subtypesof(/datum/particle_weather))
-			var/datum/particle_weather/W = V
+		for (var/V in subtypesof(/datum/weather))
+			var/datum/weather/W = V
 			if (initial(W.name) == weather_datum_type)
 				weather_datum_type = V
 				break
-	if (!ispath(weather_datum_type, /datum/particle_weather))
+	if (!ispath(weather_datum_type, /datum/weather))
 		CRASH("run_weather called with invalid weather_datum_type: [weather_datum_type || "null"]")
 
 	runningWeather = new weather_datum_type()
@@ -92,35 +92,35 @@ SUBSYSTEM_DEF(ParticleWeather)
 		runningWeather.start(color)
 	else
 		var/randTime = rand(0, 6000) + initial(runningWeather.weather_duration_upper)
-		addtimer(CALLBACK(runningWeather, /datum/particle_weather/proc/start), randTime, TIMER_UNIQUE|TIMER_STOPPABLE) //Around 0-10 minutes between weathers
+		addtimer(CALLBACK(runningWeather, /datum/weather/proc/start), randTime, TIMER_UNIQUE|TIMER_STOPPABLE) //Around 0-10 minutes between weathers
 
 
-/datum/controller/subsystem/ParticleWeather/proc/make_eligible(possible_weather)
+/datum/controller/subsystem/weather/proc/make_eligible(possible_weather)
 	elligble_weather = possible_weather
 //	next_hit = null
 
-/datum/controller/subsystem/ParticleWeather/proc/get_fog_visual()
+/datum/controller/subsystem/weather/proc/get_fog_visual()
 	if(!fog_visual)
 		fog_visual = new
 	return fog_visual
 
-/datum/controller/subsystem/ParticleWeather/proc/show_fog(color_low, color_high, max_alpha)
+/datum/controller/subsystem/weather/proc/show_fog(color_low, color_high, max_alpha)
 	var/atom/movable/fog_visual/visual = get_fog_visual()
 	visual.show(color_low, color_high, max_alpha)
 	for(var/atom/movable/screen/plane_master/weather_effect/weather_plane as anything in weather_planes)
 		weather_plane.apply_fog_masks()
 
-/datum/controller/subsystem/ParticleWeather/proc/fade_fog()
+/datum/controller/subsystem/weather/proc/fade_fog()
 	fog_visual?.fade_out()
 
-/datum/controller/subsystem/ParticleWeather/proc/clear_fog()
+/datum/controller/subsystem/weather/proc/clear_fog()
 	if(!fog_visual?.active)
 		return
 	fog_visual.clear()
 	for(var/atom/movable/screen/plane_master/weather_effect/weather_plane as anything in weather_planes)
 		weather_plane.remove_fog_masks()
 
-/datum/controller/subsystem/ParticleWeather/proc/get_weather_tiles()
+/datum/controller/subsystem/weather/proc/get_weather_tiles()
 	if(!weather_tiles)
 		weather_tiles = list()
 		for(var/slot in 0 to WEATHER_TILE_VARIANTS * WEATHER_TILE_ROWS - 1)
@@ -129,7 +129,7 @@ SUBSYSTEM_DEF(ParticleWeather)
 			weather_tiles += tile
 	return weather_tiles
 
-/datum/controller/subsystem/ParticleWeather/proc/get_weather_tile(turf/target)
+/datum/controller/subsystem/weather/proc/get_weather_tile(turf/target)
 	while(length(weather_tile_variants) < target.x)
 		weather_tile_variants += rand(0, WEATHER_TILE_VARIANTS - 1)
 		weather_tile_phases += rand(0, WEATHER_TILE_ROWS - 1)
@@ -137,23 +137,23 @@ SUBSYSTEM_DEF(ParticleWeather)
 	var/list/tiles = get_weather_tiles()
 	return tiles[weather_tile_variants[target.x] + row * WEATHER_TILE_VARIANTS + 1]
 
-/datum/controller/subsystem/ParticleWeather/proc/show_weather_tiles(kind, tier, tile_color)
+/datum/controller/subsystem/weather/proc/show_weather_tiles(kind, tier, tile_color)
 	for(var/atom/movable/weather_tile/tile as anything in get_weather_tiles())
 		tile.show(kind, tier, tile_color)
 
-/datum/controller/subsystem/ParticleWeather/proc/set_weather_tile_tier(tier)
+/datum/controller/subsystem/weather/proc/set_weather_tile_tier(tier)
 	for(var/atom/movable/weather_tile/tile as anything in weather_tiles)
 		tile.set_tier(tier)
 
-/datum/controller/subsystem/ParticleWeather/proc/fade_weather_tiles()
+/datum/controller/subsystem/weather/proc/fade_weather_tiles()
 	for(var/atom/movable/weather_tile/tile as anything in weather_tiles)
 		tile.fade_out()
 
-/datum/controller/subsystem/ParticleWeather/proc/clear_weather_tiles()
+/datum/controller/subsystem/weather/proc/clear_weather_tiles()
 	for(var/atom/movable/weather_tile/tile as anything in weather_tiles)
 		tile.clear()
 
-/datum/controller/subsystem/ParticleWeather/proc/stopWeather()
+/datum/controller/subsystem/weather/proc/stopWeather()
 	for(var/obj/act_on as anything in GLOB.weather_act_upon_list)
 		act_on.weather = FALSE
 	clear_fog()

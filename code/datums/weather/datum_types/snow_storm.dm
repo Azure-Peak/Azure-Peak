@@ -1,4 +1,4 @@
-/datum/particle_weather/snow_gentle
+/datum/weather/snow_gentle
 	name = "Rain"
 	desc = "Gentle Rain, la la description."
 	tile_kind = WEATHER_TILE_SNOW
@@ -13,16 +13,16 @@
 	severitySteps = 5
 	immunity_type = TRAIT_SNOWSTORM_IMMUNE
 	probability = 15
-	target_trait = PARTICLEWEATHER_SNOW
+	target_trait = WEATHER_SNOW
 
 //Makes you a little chilly
-/datum/particle_weather/snow_gentle/weather_act(mob/living/L)
+/datum/weather/snow_gentle/weather_act(mob/living/L)
 	if(HAS_TRAIT(L, TRAIT_WEATHER_PROTECTED))
 		L.add_stress(/datum/stressevent/parasol_snow)
 		return
 
 
-/datum/particle_weather/snow_storm
+/datum/weather/snow_storm
 	name = "Rain"
 	desc = "Gentle Rain, la la description."
 	tile_kind = WEATHER_TILE_SNOW
@@ -37,4 +37,4 @@
 	severitySteps = 50
 	immunity_type = TRAIT_SNOWSTORM_IMMUNE
 	probability = 10
-	target_trait = PARTICLEWEATHER_SNOW
+	target_trait = WEATHER_SNOW

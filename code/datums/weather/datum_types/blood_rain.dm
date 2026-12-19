@@ -1,4 +1,4 @@
-/datum/particle_weather/blood_rain_gentle
+/datum/weather/blood_rain_gentle
 	name = "Rain"
 	desc = "Gentle Rain, la la description."
 	tile_kind = WEATHER_TILE_RAIN
@@ -14,9 +14,9 @@
 	severitySteps = 5
 	immunity_type = TRAIT_RAINSTORM_IMMUNE
 	probability = 10
-	target_trait = PARTICLEWEATHER_BLOODRAIN
+	target_trait = WEATHER_BLOODRAIN
 
-/datum/particle_weather/blood_rain_gentle/weather_act(mob/living/L)
+/datum/weather/blood_rain_gentle/weather_act(mob/living/L)
 	if(HAS_TRAIT(L, TRAIT_WEATHER_PROTECTED))
 		return
 	if(HAS_TRAIT(L, TRAIT_HORDE))
@@ -24,7 +24,7 @@
 	L.adjust_fire_stacks(-100)
 	L.SoakMob(FULL_BODY)
 
-/datum/particle_weather/blood_rain_storm
+/datum/weather/blood_rain_storm
 	name = "Rain"
 	desc = "Gentle Rain, la la description."
 	tile_kind = WEATHER_TILE_RAIN
@@ -40,9 +40,9 @@
 	severitySteps = 50
 	immunity_type = TRAIT_RAINSTORM_IMMUNE
 	probability = 10
-	target_trait = PARTICLEWEATHER_BLOODRAIN
+	target_trait = WEATHER_BLOODRAIN
 
-/datum/particle_weather/blood_rain_storm/weather_act(mob/living/L)
+/datum/weather/blood_rain_storm/weather_act(mob/living/L)
 	if(HAS_TRAIT(L, TRAIT_HORDE))
 		L.add_stress(/datum/stressevent/graggarite_blood_rain)
 	L.adjust_fire_stacks(-100)

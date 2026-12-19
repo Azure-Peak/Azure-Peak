@@ -1,4 +1,4 @@
-/datum/particle_weather/hail
+/datum/weather/hail
 	name = "Hail"
 	desc = "Hailstorm"
 	tile_kind = WEATHER_TILE_HAIL
@@ -14,9 +14,9 @@
 	severitySteps = 5
 	immunity_type = TRAIT_SNOWSTORM_IMMUNE
 	probability = 5
-	target_trait = PARTICLEWEATHER_SNOW
+	target_trait = WEATHER_SNOW
 
-/datum/particle_weather/hail/weather_act(mob/living/L)
+/datum/weather/hail/weather_act(mob/living/L)
 	if(issimple(L))
 		return
 	var/armor_block = L.run_armor_check(BODY_ZONE_HEAD, "blunt", blade_dulling=BCLASS_BLUNT)
