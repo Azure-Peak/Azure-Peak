@@ -287,7 +287,7 @@
 			to_chat(src, span_info("My focus and balance returns. I won't lose my footing if I am baited again."))
 
 /mob/living/carbon/human/proc/reset_dodgetime()
-	if(!cmode)
+	if(!cmode && mind)
 		dodgetime = 0
 		max_dodge = MAX_DODGE_START
 

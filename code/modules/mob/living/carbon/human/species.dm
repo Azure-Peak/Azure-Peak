@@ -1486,10 +1486,12 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 		else if(!nodmg)
 			playsound(target.loc, user.used_intent.hitsound, 100, FALSE)
 		if(!nodmg)
-			user.dodgetime = (clamp(user.dodgetime - 2, 0, CLICK_CD_DODGE))
-			user.changeMaxDodge(3)
-			target.dodgetime = (clamp(target.dodgetime - 8, 0, CLICK_CD_DODGE))	//We reset the dodgetime after getting struck directly in the body.
-			target.changeMaxDodge(5, clamp = TRUE)
+			if(user.mind)
+				user.dodgetime = (clamp(user.dodgetime - 2, 0, CLICK_CD_DODGE))
+				user.changeMaxDodge(3)
+			if(target.mind)
+				target.dodgetime = (clamp(target.dodgetime - 8, 0, CLICK_CD_DODGE))	//We reset the dodgetime after getting struck directly in the body.
+				target.changeMaxDodge(5, clamp = TRUE)
 
 
 /datum/species/proc/spec_unarmedattacked(mob/living/carbon/human/user, mob/living/carbon/human/target)
@@ -1994,7 +1996,7 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 				I.remove_bintegrity(1)
 				I.take_damage(1, BRUTE, I.d_type)
 
-			if(ishuman(user) && user.goodluck(4) && user.d_intent == INTENT_DODGE)
+			if(user.mind && user.goodluck(4) && user.d_intent == INTENT_DODGE)
 				user.changeNext_def(clamp(user.dodgetime - 1, 0, CLICK_CD_DODGE))
 				user.changeMaxDodge(1)
 		if(!nodmg)
@@ -2020,12 +2022,13 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 						playsound(H, 'sound/foley/flesh_rem.ogg', 100, TRUE, -2)
 						user.visible_message(span_notice("[user] rips [I] out of [H]'s [affecting.name]!"), span_notice("I rip [I] from [H]'s [affecting.name]."))
 			I.do_special_attack_effect(user, affecting, intent, H, selzone)
-			if(ishuman(user))
+			if(user.mind)
 				user.dodgetime = (clamp(user.dodgetime - 2, 0, CLICK_CD_DODGE))
 				user.changeMaxDodge(3)
-			H.dodgetime = (clamp(H.dodgetime - 8, 0, CLICK_CD_DODGE))	//We reset the dodgetime after getting struck directly in the body.
-			if(!has_vuln_or_exposed)
-				H.changeMaxDodge(5, clamp = TRUE)
+			if(H.mind)
+				H.dodgetime = (clamp(H.dodgetime - 8, 0, CLICK_CD_DODGE))	//We reset the dodgetime after getting struck directly in the body.
+				if(!has_vuln_or_exposed)
+					H.changeMaxDodge(5, clamp = TRUE)
 
 //		if(H.used_intent.blade_class == BCLASS_BLUNT && I.force >= 15 && affecting.body_zone == "chest")
 //			var/turf/target_shove_turf = get_step(H.loc, get_dir(user.loc,H.loc))

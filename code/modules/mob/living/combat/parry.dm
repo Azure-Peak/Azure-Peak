@@ -345,7 +345,7 @@
 					intdam *= attack_intent.intent_intdamage_factor
 				used_weapon.take_damage(intdam, BRUTE, used_weapon.d_type)
 				used_weapon.remove_bintegrity(sharp_loss, defender)
-			if(ishuman(src))
+			if(mind)
 				dodgetime = CLAMP(dodgetime - 2, 0, CLICK_CD_DODGE)
 				changeMaxDodge(2)
 			return TRUE
@@ -372,7 +372,7 @@
 			else if(unarmed_bandages)
 				unarmed_bandages.take_damage(INTEG_PARRY_DECAY_NOSHARP, BRUTE)
 			flash_fullscreen("blackflash2")
-			if(ishuman(src))
+			if(mind)
 				dodgetime = CLAMP(dodgetime - 2, 0, CLICK_CD_DODGE)
 				changeMaxDodge(2)
 			return TRUE
