@@ -87,7 +87,7 @@
 		"Psyaltery" = /obj/item/rogue/instrument/psyaltery,
 		"Flute" = /obj/item/rogue/instrument/flute,
 		"Drums" = /obj/item/rogue/instrument/drum,
-    	"Shamisen" = /obj/item/rogue/instrument/shamisen,
+		"Shamisen" = /obj/item/rogue/instrument/shamisen,
 	)
 
 /datum/class_choice/maestro_genre
