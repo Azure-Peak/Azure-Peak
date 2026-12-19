@@ -2,10 +2,8 @@
 	button_icon = 'icons/mob/actions/mage_fulgurmancy.dmi'
 	name = "Fulmination"
 	expose_caster_on_deflect = FALSE
-	desc = "Cast down storm on your enemy. Toggle firing mode (Shift+G):\n\
-	Heaven's Strike: Call down a single devastating bolt on a target tile, striking the aimed body part for massive damage.\n\
-	Thunderstrike: Blanket a wide 5x5 area, striking all of it at once for flat damage after a long warning."
-	button_icon_state = "heavens_strike"
+	desc = "Cast down storm on your enemy. Blanket a wide 5x5 area, striking all of it at once for flat damage after a long warning."
+	button_icon_state = "thunderstrike"
 	sound = 'sound/magic/lightning.ogg'
 	spell_color = GLOW_COLOR_LIGHTNING
 	glow_intensity = GLOW_INTENSITY_HIGH
@@ -17,17 +15,17 @@
 	primary_resource_type = SPELL_COST_STAMINA
 	primary_resource_cost = SPELLCOST_MAJOR_AOE
 
-	invocations = list("Caelum Feri!")
+	invocations = list("Feri Fulmine Hostem!")
 	invocation_type = INVOCATION_SHOUT
 
 	charge_required = TRUE
 	charge_swingdelay_type = SWINGDELAY_PENALTY
 	weapon_cast_penalized = TRUE
-	charge_time = CHARGETIME_MINOR
+	charge_time = CHARGETIME_MAJOR
 	hold_drain = 1
 	charge_slowdown = CHARGING_SLOWDOWN_HEAVY
 	charge_sound = 'sound/magic/charging.ogg'
-	cooldown_time = 6 SECONDS
+	cooldown_time = 20 SECONDS
 
 	associated_skill = /datum/skill/magic/arcane
 	spell_tier = 3
@@ -35,23 +33,10 @@
 
 	spell_requirements = SPELL_REQUIRES_NO_ANTIMAGIC | SPELL_REQUIRES_HUMAN
 
-	var/hs_damage = SPELL_DMG(80)
-	var/hs_telegraph = TELEGRAPH_SKILLSHOT
-
+	displayed_damage = SPELL_DMG(80)
 	var/ts_damage = SPELL_DMG(80)
 	var/ts_radius = 2
 	var/ts_telegraph = TELEGRAPH_ULTIMATE
-
-	modes = list(
-		list("name" = "Heaven's Strike", "tag" = "SMITE", "icon" = "heavens_strike", "cost" = SPELLCOST_MAJOR_AOE, "cooldown" = 6 SECONDS, "charge" = CHARGETIME_POKE, "invocation" = "Caelum Feri!"),
-		list("name" = "Thunderstrike", "tag" = "STORM", "icon" = "thunderstrike", "cost" = SPELLCOST_MAJOR_AOE, "cooldown" = 12 SECONDS, "charge" = CHARGETIME_MAJOR, "invocation" = "Feri Fulmine Hostem!"),
-	)
-
-/datum/action/cooldown/spell/fulmination/get_spell_statistics(mob/living/user)
-	var/list/stats = ..()
-	stats += span_info("Damage: [hs_damage] (Heaven's Strike) / [ts_damage] (Thunderstrike, 5x5)")
-	stats += span_info("Firing mode (toggle with Shift+G): Heaven's Strike (single devastating bolt) / Thunderstrike (telegraphed 5x5 blast, flat [ts_damage] damage all at once).")
-	return stats
 
 /datum/action/cooldown/spell/fulmination/cast(atom/cast_on)
 	. = ..()
@@ -72,52 +57,14 @@
 		to_chat(H, span_warning("I can't cast where I can't see!"))
 		return FALSE
 
-	if(current_mode == 1)
-		cast_heavens_strike(centerpoint)
-	else
-		cast_thunderstrike(centerpoint)
+	cast_thunderstrike(centerpoint)
 	return TRUE
 
 /datum/action/cooldown/spell/fulmination/get_impact_turfs(atom/center)
 	var/turf/epicenter = get_turf(center)
 	if(!epicenter)
 		return list()
-	if(current_mode == 1)
-		return list(epicenter)
 	return get_visible_area_turfs(epicenter, ts_radius)
-
-/datum/action/cooldown/spell/fulmination/proc/cast_heavens_strike(turf/T)
-	new /obj/effect/temp_visual/telegraph/thunderstrike(T, hs_telegraph)
-	addtimer(CALLBACK(src, PROC_REF(heavens_strike_damage), T), hs_telegraph)
-
-/datum/action/cooldown/spell/fulmination/proc/heavens_strike_damage(turf/T)
-	new /obj/effect/temp_visual/thunderstrike_actual(T)
-	playsound(T, 'sound/magic/lightning.ogg', 80)
-	T.fire_act(maxlevel = 1)
-	for(var/atom/A in T.contents)
-		if(!ismob(A))
-			A.fire_act()
-	var/mob/living/caster = owner
-	var/target_zone = caster?.zone_selected || pick(BODY_ZONE_HEAD, BODY_ZONE_L_ARM, BODY_ZONE_R_ARM)
-	for(var/mob/living/L in T.contents)
-		if(L.anti_magic_check())
-			L.visible_message(span_warning("The lightning fades away around [L]!"))
-			playsound(T, 'sound/magic/magic_nulled.ogg', 100)
-			continue
-		if(spell_guard_check(L, TRUE))
-			L.visible_message(span_warning("[L] weathers the lightning strike!"))
-			continue
-		var/actual_damage = hs_damage
-		if(!QDELETED(caster) && ishuman(L))
-			if(arcyne_strike(caster, L, null, actual_damage, target_zone, \
-				BCLASS_BURN, spell_name = "Heaven's Strike", \
-				damage_type = BURN, \
-				skip_animation = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)
-				continue
-		else
-			L.electrocute_act(SPELL_DMG_VS(L, actual_damage), src, 1, SHOCK_NOSTUN)
-		L.electrocute_act(0, src, 1, SHOCK_NOSTUN|SHOCK_VISUAL_ONLY)
-		new /obj/effect/temp_visual/spell_impact(get_turf(L), spell_color, spell_impact_intensity)
 
 /datum/action/cooldown/spell/fulmination/proc/cast_thunderstrike(turf/centerpoint)
 	for(var/turf/T as anything in get_impact_turfs(centerpoint))

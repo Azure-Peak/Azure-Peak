@@ -1,5 +1,5 @@
-#define FULMINATION_MODE_STRIKE 1
-#define FULMINATION_MODE_STORM 2
+#define THUNDERBOLT_MODE_BOLT 1
+#define THUNDERBOLT_MODE_STRIKE 2
 #define FULG_LEVIN_TOO_CLOSE 2
 #define FULG_LEVIN_LINEUP 2
 
@@ -10,14 +10,53 @@
 	npc_min_range = 1
 	npc_max_range = 7
 
+/datum/action/cooldown/spell/projectile/thunderbolt/npc_can_fire_past_allies()
+	return TRUE
+
+/datum/action/cooldown/spell/projectile/thunderbolt/set_ai_aim_lock(turf/locked_turf)
+	if(modes[current_mode]["ground"])
+		aim_locked_turf = null
+		return
+	return ..()
+
+/datum/action/cooldown/spell/projectile/thunderbolt/proc/npc_set_mode(index)
+	if(index != current_mode)
+		current_mode = index
+		apply_mode()
+
 /datum/action/cooldown/spell/projectile/thunderbolt/npc_use_chance(atom/target)
 	var/mob/living/victim = target
 	if(!isliving(victim))
 		return 0
+	npc_set_mode(THUNDERBOLT_MODE_BOLT)
 	var/list/line = get_impact_turfs(victim)
-	if(npc_allies_in(line))
+	var/line_clear = !npc_allies_in(line)
+	var/lined_up = line_clear ? npc_hostiles_in(line) : 0
+	var/turf/victim_turf = get_turf(victim)
+	var/strike_reach = get_dist(owner, victim) <= strike_range && (victim_turf in get_hear(strike_range, get_turf(owner)))
+	var/slowed = fulg_npc_shocked(victim) || npc_target_pinned(victim) || npc_target_stationary(victim)
+	if(strike_reach && lined_up < 2 && (slowed || !line_clear) && !npc_allies_in(list(victim_turf)))
+		npc_set_mode(THUNDERBOLT_MODE_STRIKE)
+		return slowed ? 65 : 40
+	if(!line_clear)
 		return 0
-	return 45 + 10 * max(0, npc_hostiles_in(line) - 1)
+	return 45 + 10 * max(0, lined_up - 1)
+
+/datum/action/cooldown/spell/projectile/thunderbolt/npc_cast_target(atom/target)
+	if(!modes[current_mode]["ground"])
+		return ..()
+	var/turf/aim = get_turf(target)
+	if(!isliving(target) || !aim)
+		return aim
+	var/mob/living/victim = target
+	if(npc_target_stationary(victim) || !victim.last_move)
+		return aim
+	var/turf/lead = get_step(aim, victim.last_move)
+	if(!lead || lead.density || npc_allies_in(list(lead)))
+		return aim
+	if(!(lead in get_hear(cast_range, get_turf(owner))))
+		return aim
+	return lead
 
 /datum/action/cooldown/spell/projectile/ball_lightning
 	npc_min_range = 1
@@ -40,29 +79,20 @@
 	npc_commits_aim = TRUE
 
 /datum/action/cooldown/spell/fulmination/npc_aim_delay()
-	return current_mode == FULMINATION_MODE_STORM ? ts_telegraph : hs_telegraph
-
-/datum/action/cooldown/spell/fulmination/proc/npc_set_mode(index)
-	if(index != current_mode)
-		current_mode = index
-		apply_mode(current_mode)
+	return ts_telegraph
 
 /datum/action/cooldown/spell/fulmination/npc_use_chance(atom/target)
 	var/mob/living/victim = target
 	if(!isliving(victim))
 		return 0
-	var/slowed = fulg_npc_shocked(victim) || npc_target_pinned(victim)
-	npc_set_mode(FULMINATION_MODE_STORM)
 	var/list/storm = get_impact_turfs(victim)
-	var/hostiles = npc_hostiles_in(storm)
-	if(!npc_allies_in(storm) && (slowed || hostiles >= 2))
-		return 55 + 10 * max(0, hostiles - 1) + (slowed ? 20 : 0)
-	npc_set_mode(FULMINATION_MODE_STRIKE)
-	if(npc_allies_in(get_impact_turfs(victim)))
+	if(npc_allies_in(storm))
 		return 0
-	. = 45
-	if(slowed || npc_target_stationary(victim))
-		. += 20
+	var/slowed = fulg_npc_shocked(victim) || npc_target_pinned(victim)
+	var/hostiles = npc_hostiles_in(storm)
+	if(slowed || hostiles >= 2)
+		return 55 + 10 * max(0, hostiles - 1) + (slowed ? 20 : 0)
+	return npc_target_stationary(victim) ? 25 : 0
 
 /datum/action/cooldown/spell/levinstroke
 	npc_max_range = 4
@@ -109,7 +139,7 @@
 	npc_line_ref = null
 	return line_target || target
 
-#undef FULMINATION_MODE_STRIKE
-#undef FULMINATION_MODE_STORM
+#undef THUNDERBOLT_MODE_BOLT
+#undef THUNDERBOLT_MODE_STRIKE
 #undef FULG_LEVIN_TOO_CLOSE
 #undef FULG_LEVIN_LINEUP

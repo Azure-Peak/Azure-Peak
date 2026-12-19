@@ -2200,6 +2200,8 @@
 		invocations = (islist(mode["invocation"]) ? mode["invocation"] : list(mode["invocation"]))
 	invocation_type = (mode["invocation_type"] || invocation_type)
 	button_icon_state = (mode["icon"] || button_icon_state)
+	if(mob_charge_effect)
+		mob_charge_effect.icon_state = button_icon_state
 	primary_resource_cost = (mode["cost"] || primary_resource_cost)
 	cooldown_time = (mode["cooldown"] || cooldown_time)
 	charge_time = (mode["charge"] || charge_time)
