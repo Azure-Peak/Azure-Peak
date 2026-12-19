@@ -273,7 +273,7 @@
 	item_state = null
 	lefthand_file = null
 	righthand_file = null
-	icon = 'icons/roguetown/weapons/unarmed32.dmi'
+	icon = 'icons/roguetown/weapons/melee/unarmed32.dmi'
 	max_blade_int = 900
 	max_integrity = 900
 	force = 25

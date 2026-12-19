@@ -1,5 +1,5 @@
 //intent datums ฅ^•ﻌ•^ฅ
-
+//Cutting-specific intents.
 /datum/intent/axe/cut
 	name = "cut"
 	icon_state = "incut"
@@ -14,6 +14,38 @@
 	chargetime = 0
 	item_d_type = "slash"
 
+/datum/intent/axe/cut/handaxe
+	damfactor = 1.1
+	clickcd = CLICK_CD_QUICK
+
+/datum/intent/axe/cut/long
+	reach = 2
+	damfactor = 1.3
+	demolition_mod = 1
+
+/datum/intent/axe/cut/long/bronze
+	damfactor = 1.1
+	demolition_mod = 1.3
+
+/datum/intent/axe/cut/lunge
+	name = "ćiupaga lunge"
+	desc = "Grip your ćiupaga by the tail-end of the handle and swing in a circular motion to reach further ahead. It will deal extra damage if perfectly positioned, otherwise you'll just hit them with the handle."
+	damfactor = 1.75
+	penfactor = PEN_HEAVY
+	effective_range = 2
+	effective_range_type = EFF_RANGE_EXACT
+	sharpness_penalty = 2
+	blade_class = BCLASS_CHOP
+	reach = 2
+	swingdelay = 2
+	icon_state = "inchop"
+	attack_verb = list("lunges and chops", "lunges and hacks")
+	animname = "chop"
+	hitsound = list('sound/combat/hits/bladed/genchop (1).ogg', 'sound/combat/hits/bladed/genchop (2).ogg', 'sound/combat/hits/bladed/genchop (3).ogg')
+	clickcd = 14
+	item_d_type = "slash"
+
+// Chopping-specific intents.
 /datum/intent/axe/chop
 	name = "chop"
 	icon_state = "inchop"
@@ -29,6 +61,34 @@
 	clickcd = CLICK_CD_CHARGED // Effective Shield DPS: 25 / 2.4 = 10.4
 	item_d_type = "slash"
 
+/datum/intent/axe/chop/scythe
+	reach = 2
+
+/datum/intent/axe/chop/stone
+	penfactor = PEN_NONE
+
+/datum/intent/axe/chop/halberd
+	damfactor = 1.3
+	reach = 2
+
+/datum/intent/axe/chop/long
+	reach = 2
+	damfactor = 1.3
+	demolition_mod = 1.5
+	swingdelay = 0.5 SECONDS
+
+/datum/intent/axe/chop/heavy
+	name = "hack"
+	icon_state = "inhack"
+	penfactor = PEN_BSTEEL
+	damfactor = 1.5
+	swingdelay = 1.3 SECONDS
+	clickcd = 1.4 SECONDS
+	candodge = FALSE
+	canparry = FALSE
+	swingdelay_type = SWINGDELAY_CANCEL
+
+// Thrusting-specific intents.
 /datum/intent/axe/thrust
 	name = "tip thrust"
 	animname = "stab"
@@ -42,62 +102,18 @@
 	blade_class = BCLASS_STAB
 	attack_verb = list("thrusts")
 
-/datum/intent/axe/rangedthrust
+/datum/intent/axe/thrust/ranged
 	name = "thrust"
-	blade_class = BCLASS_STAB
-	attack_verb = list("thrusts")
-	animname = "stab"
-	icon_state = "instab"
 	reach = 2
 	clickcd = CLICK_CD_CHARGED
 	recovery = 30
-	warnie = "mobwarning"
-	hitsound = list('sound/combat/hits/bladed/genstab (1).ogg', 'sound/combat/hits/bladed/genstab (2).ogg', 'sound/combat/hits/bladed/genstab (3).ogg')
-	penfactor = PEN_MEDIUM
-	item_d_type = "stab"
 	desc = "A committed thrust with the poleaxe's spike. It only bites through armor at full extension, exactly two paces away, and leaves you vulnerable as you recover the swing."
 	swingdelay = 8
 	swingdelay_type = SWINGDELAY_PENALTY
 	effective_range = 2
 	effective_range_type = EFF_RANGE_EXACT
 
-/datum/intent/axe/chop/heavy
-	name = "hack"
-	icon_state = "inhack"
-	penfactor = PEN_BSTEEL
-	damfactor = 1.5
-	swingdelay = 1.3 SECONDS
-	clickcd = 1.4 SECONDS
-
-	candodge = FALSE
-	canparry = FALSE
-	swingdelay_type = SWINGDELAY_CANCEL
-
-/datum/intent/axe/chop/scythe
-	reach = 2
-
-/datum/intent/axe/chop/stone
-	penfactor = PEN_NONE
-
-/datum/intent/axe/chop/halberd
-	damfactor = 1.3
-	reach = 2
-
-/datum/intent/axe/cut/long
-	reach = 2
-	damfactor = 1.3
-	demolition_mod = 1
-
-/datum/intent/axe/cut/long/bronze
-	damfactor = 1.1
-	demolition_mod = 1.3
-
-/datum/intent/axe/chop/long
-	reach = 2
-	damfactor = 1.3
-	demolition_mod = 1.5
-	swingdelay = 0.5 SECONDS
-
+// Bashing-specific intents.
 /datum/intent/axe/bash
 	name = "bash"
 	icon_state = "inbash"
@@ -115,3 +131,27 @@
 /datum/intent/axe/bash/battle
 	name = "heavy bash"
 	damfactor = 0.8 //Buttstrokes, in essence. +20% damage over the standard variant.
+
+// AOE-specific intents.
+/datum/intent/axe/sweep
+	name = "sweeping cut"
+	icon_state = "insweep"
+	blade_class = BCLASS_CUT
+	attack_verb = list("sweeps through", "cuts across")
+	animname = "cut"
+	hitsound = list('sound/combat/hits/bladed/smallslash (1).ogg', 'sound/combat/hits/bladed/smallslash (2).ogg', 'sound/combat/hits/bladed/smallslash (3).ogg')
+	penfactor = PEN_NONE
+	damfactor = 1.1
+	demolition_mod = 2
+	clickcd = CLICK_CD_MASSIVE
+	chargetime = 0
+	item_d_type = "slash"
+	cleave = /datum/cleave_pattern/frontal_arc
+	desc = "A heavy sweep that cuts through targets to the sides and front."
+
+// Unique Axe-specific intents.
+/datum/intent/axe/cut/frost
+	intent_effect = /datum/status_effect/buff/frostbite
+
+/datum/intent/axe/chop/frost
+	intent_effect = /datum/status_effect/buff/frostbite

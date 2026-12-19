@@ -60,7 +60,7 @@
 /obj/item/clothing/gloves/roguetown/knuckles
 	name = "steel knuckles"
 	desc = "A mean looking pair of steel knuckles."
-	icon = 'icons/roguetown/weapons/unarmed32.dmi'
+	icon = 'icons/roguetown/weapons/melee/unarmed32.dmi'
 	icon_state = "steelknuckle"
 	mob_overlay_icon = 'icons/roguetown/clothing/onmob/gloves.dmi'
 	w_class = WEIGHT_CLASS_SMALL
@@ -112,7 +112,7 @@
 /obj/item/clothing/gloves/roguetown/knuckles/iron
 	name = "iron knuckles"
 	desc = "A mean looking pair of iron knuckles, not that good in quality but they do the job."
-	icon = 'icons/roguetown/weapons/unarmed32.dmi'
+	icon = 'icons/roguetown/weapons/melee/unarmed32.dmi'
 	icon_state = "ironknuckle"
 	mob_overlay_icon = 'icons/roguetown/clothing/onmob/gloves.dmi'
 	w_class = WEIGHT_CLASS_SMALL

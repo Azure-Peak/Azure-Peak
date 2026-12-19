@@ -596,19 +596,20 @@
 	if(H.mind)
 		SStreasury.grant_savings(ECONOMIC_UPPER_CLASS, H)
 
-
+// All of the Martyr's weapons.
+	// Sword, Axe, Mace and Trident.
 /obj/item/rogueweapon/sword/long/martyr
+	name = "divine longsword"
+	desc = "A relic from the Holy See's own vaults; a blessed silver longsword, marked with the ten-pointed sigil of Astrata's undivided might. </br>It simmers with godly energies, and will only yield to the hands of those who have taken the Oath."
+	parrysound = "bladedmedium"
+	swingsound = BLADEWOOSH_LARGE
+	pickup_sound = 'sound/foley/equip/swordlarge2.ogg'
 	force = 30
 	force_wielded = 36
 	icon_state = "martyrsword"
 	item_state = "martyrsword"
 	lefthand_file = 'icons/mob/inhands/weapons/roguemartyr_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/weapons/roguemartyr_righthand.dmi'
-	name = "divine longsword"
-	desc = "A relic from the Holy See's own vaults; a blessed silver longsword, marked with the ten-pointed sigil of Astrata's undivided might. </br>It simmers with godly energies, and will only yield to the hands of those who have taken the Oath."
-	parrysound = "bladedmedium"
-	swingsound = BLADEWOOSH_LARGE
-	pickup_sound = 'sound/foley/equip/swordlarge2.ogg'
 	bigboy = 1
 	wlength = WLENGTH_LONG
 	gripsprite = TRUE
@@ -646,7 +647,6 @@
 /datum/intent/sword/chop/martyr
 		item_d_type = "fire"
 		blade_class = BCLASS_CHOP
-
 
 /obj/item/rogueweapon/sword/long/martyr/Initialize(mapload)
 	. = ..()
@@ -689,7 +689,6 @@
 		martyr.ClearFromParent()
 	return ..()
 
-
 /obj/item/rogueweapon/sword/long/martyr/getonmobprop(tag)
 	. = ..()
 	if(tag)
@@ -701,18 +700,18 @@
 			if("altgrip") return list("shrink" = 0.5,"sx" = 4,"sy" = 0,"nx" = -7,"ny" = 1,"wx" = -8,"wy" = 0,"ex" = 8,"ey" = -1,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0,"nturn" = -135,"sturn" = -35,"wturn" = 45,"eturn" = 145,"nflip" = 8,"sflip" = 8,"wflip" = 1,"eflip" = 0)
 
 /obj/item/rogueweapon/greataxe/steel/doublehead/martyr
-	force = 20
-	force_wielded = 35
-	possible_item_intents = list(/datum/intent/axe/cut, /datum/intent/axe/chop, /datum/intent/axe/bash)
-	gripped_intents = list(/datum/intent/axe/cut/long, /datum/intent/axe/chop/long, /datum/intent/axe/bash)
-	icon_state = "martyraxe"
-	icon = 'icons/roguetown/weapons/axes64.dmi'
-	item_state = "martyraxe"
 	name = "divine axe"
 	desc = "A relic from the Holy See's own vaults; a blessed silver axe, marked with the ten-pointed sigil of Astrata's undivided might. </br>It simmers with godly energies, and will only yield to the hands of those who have taken the Oath."
 	minstr = 12
 	max_blade_int = 250
 	bigboy = 1
+	force = 20
+	force_wielded = 35
+	possible_item_intents = list(/datum/intent/axe/cut, /datum/intent/axe/chop, /datum/intent/axe/bash)
+	gripped_intents = list(/datum/intent/axe/cut/long, /datum/intent/axe/chop/long, /datum/intent/axe/bash)
+	icon_state = "martyraxe"
+	icon = 'icons/roguetown/weapons/melee/axes64.dmi'
+	item_state = "martyraxe"
 	wlength = WLENGTH_LONG
 	associated_skill = /datum/skill/combat/axes
 	smeltresult = null
@@ -791,16 +790,16 @@
 	return ..()
 
 /obj/item/rogueweapon/mace/goden/martyr
+	name = "divine mace"
+	desc = "A relic from the Holy See's own vaults; a blessed silver mace, marked with the ten-pointed sigil of Astrata's undivided might. </br>It simmers with godly energies, and will only yield to the hands of those who have taken the Oath."
 	force = 20
 	force_wielded = 30
 	wdefense = 6
 	possible_item_intents = list(/datum/intent/mace/strike)
 	gripped_intents = list(/datum/intent/mace/strike, /datum/intent/mace/smash, /datum/intent/effect/daze, /datum/intent/effect/hobble)
 	icon_state = "martyrmace"
-	icon = 'icons/roguetown/weapons/blunt64.dmi'
+	icon = 'icons/roguetown/weapons/melee/blunt64.dmi'
 	item_state = "martyrmace"
-	name = "divine mace"
-	desc = "A relic from the Holy See's own vaults; a blessed silver mace, marked with the ten-pointed sigil of Astrata's undivided might. </br>It simmers with godly energies, and will only yield to the hands of those who have taken the Oath."
 	bigboy = 1
 	wlength = WLENGTH_LONG
 	associated_skill = /datum/skill/combat/maces
@@ -877,16 +876,16 @@
 	return ..()
 
 /obj/item/rogueweapon/spear/partizan/martyr
+	name = "divine trident"
+	desc = "A relic from the Holy See's own vaults; a blessed silver spear, marked with the ten-pointed sigil of Astrata's undivided might. </br>It simmers with godly energies, and will only yield to the hands of those who have taken the Oath."
 	force = 25
 	force_wielded = 35
 	max_blade_int = 250
 	possible_item_intents = list(SPEAR_THRUST_1H, /datum/intent/spear/bash)
 	gripped_intents = list(/datum/intent/spear/thrust, /datum/intent/spear/cut, /datum/intent/rend/reach/partizan, /datum/intent/spear/bash)
 	icon_state = "martyrtrident"
-	icon = 'icons/roguetown/weapons/polearms64.dmi'
+	icon = 'icons/roguetown/weapons/melee/polearms64.dmi'
 	item_state = "martyrtrident"
-	name = "divine trident"
-	desc = "A relic from the Holy See's own vaults; a blessed silver spear, marked with the ten-pointed sigil of Astrata's undivided might. </br>It simmers with godly energies, and will only yield to the hands of those who have taken the Oath."
 	bigboy = 1
 	wlength = WLENGTH_LONG
 	associated_skill = /datum/skill/combat/polearms
@@ -920,7 +919,6 @@
 
 /datum/intent/spear/cut/martyr
 		item_d_type = "fire"
-
 
 /obj/item/rogueweapon/spear/partizan/martyr/Initialize(mapload)
 	. = ..()
@@ -963,6 +961,8 @@
 		martyr.ClearFromParent()
 	return ..()
 
+// All of the Martyr's unique garb.
+	// Includes the Cloak and Armorset.
 /obj/item/clothing/cloak/martyr
 	name = "martyr cloak"
 	desc = "An elegant cloak in the colors of Astrata. Looks like it can only fit Humen-sized people."
