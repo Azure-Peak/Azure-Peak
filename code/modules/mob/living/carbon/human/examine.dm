@@ -15,13 +15,13 @@ GLOBAL_LIST_INIT(tagged_miscreants, list(
 GLOBAL_LIST_INIT(tagged_miscreants_descs, list(
 	"A criminal wanted by the authorities for their transgressions against the law. A stain upon public order, answerable for their misdeeds and heinous crimes, and deserving of lawful punishment or worse.",
 	"A sworn brigand of the Freefolk, beholden to neither law nor master, driven by greed and an insatiable lust for freedom. They will stoop to any depravity, be it theft, murder, or worse, to sate their endless hunger for mammon.",
-	"A sworn enemy of the faithful and all that the Church or the Orthodoxy holds sacred. Through violence, corruption, blasphemy, terrorism, or outright destruction, they seek to undermine the faith and bring ruin to its firmament as a whole. A grave threat to the righteous path and the political stability of the realm alike.",
-	"A sinner forsaken by the faithful. No longer afforded the Church's protection or fellowship, they are left to bear its condemnation as both punishment and penance. They are a living mark of disgrace, to be shunned, scorned, and treated with contempt, yet never put to death. Let them live with the shame of their transgressions, as a warning to all who defy the righteous path.",
+	"One who openly defies religious dogma in favor of their own views, and often stands in opposition of what the faithful hold sacred. As long as they live and spread their ways, they are a threat to the stability of the faith and the realm.",
+	"A sinner forsaken by the faithful. No longer afforded the Church's protection or fellowship, they are left to bear its condemnation as both punishment and penance. They are a living mark of disgrace, to be shunned, scorned, and treated with contempt, yet never put to death. May they live with the shame of their transgressions, as a warning to all who defy the righteous path.",
 	"They are consumed by an insatiable bloodlust, driven by nothing but the urge to kill, reason completely lost upon them. STOP READING THIS! FIGHT OR RUN!",
 	"The unmistakable stench of rotting flesh, accompanied by the unnatural sound of dead bone and sinew knitting themselves anew. A victim of the creeping rot, born from the neglect of unburied corpses. Hopefully not a loved one, it only makes it harder to do what you must.",
 	"An adherent of the Otavan Orthodoxy, steadfast in their devotion to the one true God, Psydon. Though regarded with suspicion by many Azureans for their foreign origins, their discipline, knowledge, and methods make them a necessary bulwark against the evils that plague the realm.",
 	"An adherent of the Holy See, worshipping the Ten Eternal as the true Gods through a distinctly Azurean interpretation of faith and custom. Their creed follows the Undivided Path, seeking to reconcile the faithful and unite all worship under a single religious doctrine.",
-	"A practitioner of occult arts, regarded with deep suspicion and contempt by the faithful. Their dealings with forbidden powers have earned them the Church's condemnation, and any devout soul would do well to keep their distance. Yet, while decent folk may scorn their practices, commoners are not above seeking their wares and services when desperate enough. Though tolerated by necessity, they remain an ill-favored presence.",
+	"A practitioner of occultism and forbidden arts, condemned by the Church and distrusted by the faithful. Most decent folk keep their distance and see them with suspicion, though the desperate still seek their wares and services in secret, often at costs.",
 ))
 
 
@@ -945,14 +945,18 @@ GLOBAL_LIST_INIT(tagged_miscreants_descs, list(
 					if((viewer.job in GLOB.garrison_positions) || (viewer.job in GLOB.retinue_positions) || (viewer.job in GLOB.courtier_positions) || (viewer.job in GLOB.noble_positions))
 						. += span_userdanger("DEFAULT DEBTOR OF THE CROWN!")
 
+		var/list/miscreant_line = list()
+		if((name in GLOB.outlawed_players) || HAS_TRAIT(src, TRAIT_OUTLAW))
+			miscreant_line += span_userdanger("OUTLAW!") + MISCREANT_TOOLTIP("outlaw")
+
 		if(name in GLOB.excommunicated_players)
 			if(HAS_TRAIT(src, TRAIT_EXCOMMUNICATED))
-				. += span_userdanger("SHUNNED! SHAME!") + MISCREANT_TOOLTIP("shunned")
+				miscreant_line += span_userdanger("SHUNNED! SHAME!") + MISCREANT_TOOLTIP("shunned")
 			else
-				. += span_userdanger("HERETIC!") + MISCREANT_TOOLTIP("heretic")
+				miscreant_line += span_userdanger("HERETIC!") + MISCREANT_TOOLTIP("heretic")
 
-		if((name in GLOB.outlawed_players) || HAS_TRAIT(src, TRAIT_OUTLAW))
-			. += span_userdanger("OUTLAW!") + MISCREANT_TOOLTIP("outlaw")
+		if(length(miscreant_line))
+			. += jointext(miscreant_line, " ")
 
 		if(wear_neck && istype(wear_neck, /obj/item/clothing/neck/roguetown/collar/prisoner))
 			var/obj/item/clothing/neck/roguetown/collar/prisoner/castifico_collar = wear_neck
