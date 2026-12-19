@@ -36,11 +36,6 @@
 	if(L.client && !L.cmode)
 		INVOKE_ASYNC(SSdroning, TYPE_PROC_REF(/datum/controller/subsystem/droning, area_entered), new_area, L.client)
 		INVOKE_ASYNC(SSdroning, TYPE_PROC_REF(/datum/controller/subsystem/droning, play_loop), new_area, L.client)
-		var/found = FALSE
-		for(var/datum/weather/rain/R in SSweather.curweathers)
-			found = TRUE
-		if(found)
-			INVOKE_ASYNC(SSdroning, TYPE_PROC_REF(/datum/controller/subsystem/droning, play_rain), new_area, L.client)
 
 	if(!SSParticleWeather.runningWeather || !SSParticleWeather.runningWeather.running)
 		return

@@ -251,21 +251,7 @@ GLOBAL_LIST_EMPTY(teleportlocs)
 	STOP_PROCESSING(SSobj, src)
 	return ..()
 
-/**
-	* Update the icon state of the area
-	*
-	* Im not sure what the heck this does, somethign to do with weather being able to set icon
-	* states on areas?? where the heck would that even display?
-	*/
 /area/update_icon_state()
-//	var/weather_icon
-///	for(var/V in SSweather.curweathers)
-//	/	var/datum/weather/W = V
-//		if(W.stage != END_STAGE && (src in W.impacted_areas))
-//			W.update_areas()
-//			weather_icon = TRUE
-//	if(!weather_icon)
-//		icon_state = null
 	return
 
 /**
@@ -520,11 +506,6 @@ GLOBAL_LIST_EMPTY(teleportlocs)
 		SSdroning.area_entered(src, boarder.client)
 		boarder.client.update_ambience_pref()
 		SSdroning.play_loop(src, boarder.client)
-		var/found = FALSE
-		for(var/datum/weather/rain/R in SSweather.curweathers)
-			found = TRUE
-		if(found)
-			SSdroning.play_rain(get_area(boarder.client), boarder.client)
 
 /area/reconnect_game(mob/living/boarder)
 	. = ..()
@@ -534,11 +515,6 @@ GLOBAL_LIST_EMPTY(teleportlocs)
 		else
 			SSdroning.area_entered(src, boarder.client)
 		SSdroning.play_loop(src, boarder.client)
-		var/found = FALSE
-		for(var/datum/weather/rain/R in SSweather.curweathers)
-			found = TRUE
-		if(found)
-			SSdroning.play_rain(get_area(boarder.client), boarder.client)
 
 /area/Topic(href, href_list)
 	..()
