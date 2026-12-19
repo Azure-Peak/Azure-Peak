@@ -64,6 +64,7 @@
 		if(L.checkmiss(src))
 			return
 		if(HAS_TRAIT(src, TRAIT_EMPOWERED_UNARMED) || !L.checkdefense(used_intent, src))
+			SEND_SIGNAL(src, COMSIG_HUMAN_MELEE_UNARMED_ATTACK_SUCCESS, L, proximity)
 			L.attack_hand(src, params)
 			if(dualwield_armed && !dualwield_processing)
 				fire_dualwield_paired(L, params)
