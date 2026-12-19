@@ -9,6 +9,17 @@
 	light_outer_range = 2
 	light_color = GLOW_COLOR_KINESIS
 
+/obj/effect/temp_visual/kinetic_cross
+	icon = 'icons/effects/effects.dmi'
+	icon_state = "hierophant_blast"
+	name = "kinetic burst"
+	desc = "Get out of the way!"
+	randomdir = FALSE
+	duration = 9
+	layer = MASSIVE_OBJ_LAYER
+	light_outer_range = 2
+	light_color = GLOW_COLOR_KINESIS
+
 /obj/effect/temp_visual/telegraph/kinesis
 	color = TELEGRAPH_COLOR_KINESIS
 	light_color = TELEGRAPH_COLOR_KINESIS
@@ -42,6 +53,53 @@
 	for(var/turf/T as anything in get_visible_area_turfs(centre, radius))
 		if(!T.density)
 			. += T
+
+/proc/kinetic_tile_blocked(turf/T)
+	for(var/obj/structure/S in T)
+		if(S.density && !S.climbable)
+			return TRUE
+	return FALSE
+
+/proc/kinetic_line_turfs(turf/centre, list/dirs, reach)
+	. = list()
+	if(!centre)
+		return
+	. += centre
+	for(var/dir in dirs)
+		var/turf/current = centre
+		for(var/i in 1 to reach)
+			if(kinetic_tile_blocked(current))
+				break
+			var/turf/next = get_step(current, dir)
+			if(!next || next.density)
+				break
+			if(ISDIAGONALDIR(dir))
+				var/turf/side_a = get_step(current, dir & (NORTH|SOUTH))
+				var/turf/side_b = get_step(current, dir & (EAST|WEST))
+				if((!side_a || side_a.density) && (!side_b || side_b.density))
+					break
+			. |= next
+			current = next
+
+/proc/kinetic_force_tile(datum/action/cooldown/spell/source, turf/T, mob/living/caster, damage, def_zone)
+	if(QDELETED(source) || QDELETED(caster) || !T)
+		return
+	kinetic_structure_damage(T, damage)
+	for(var/mob/living/L in T)
+		if(L.stat == DEAD)
+			continue
+		if(L.anti_magic_check())
+			L.visible_message(span_warning("The force fades away around [L]!"))
+			playsound(get_turf(L), 'sound/magic/magic_nulled.ogg', 100)
+			continue
+		if(source.spell_guard_check(L, TRUE))
+			L.visible_message(span_warning("[L] stands firm against the force!"))
+			continue
+		if(arcyne_strike(caster, L, null, damage, def_zone || BODY_ZONE_CHEST, BCLASS_BLUNT, \
+			spell_name = source.name, damage_type = BRUTE, \
+			skip_animation = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)
+			continue
+		new /obj/effect/temp_visual/spell_impact(get_turf(L), source.spell_color, source.spell_impact_intensity)
 
 /proc/kinetic_breach(datum/action/cooldown/spell/source, turf/T, mob/living/caster, damage, intdamage_factor, def_zone, volume = 100)
 	if(QDELETED(source) || QDELETED(caster) || !T)

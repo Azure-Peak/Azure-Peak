@@ -1,6 +1,9 @@
 /datum/action/cooldown/spell/mass_displace
-	abstract_type = /datum/action/cooldown/spell/mass_displace
 	button_icon = 'icons/mob/actions/mage_kinesis.dmi'
+	name = "Mass Displace"
+	desc = "Applies force around a 3x3 area, fetching them 3 tiles toward your direction when it was cast, and applying a brief slowdown for 3 seconds on anyone struck. In Repel mode, it repels them 3 tiles away from your direction instead."
+	button_icon_state = "mass_fetch"
+	sound = 'sound/magic/magnet.ogg'
 	expose_caster_on_deflect = FALSE
 	spell_color = GLOW_COLOR_KINESIS
 	glow_intensity = GLOW_INTENSITY_MEDIUM
@@ -35,35 +38,17 @@
 	var/displace_damage = SPELL_DMG(40)
 	var/displace_dist = 3
 	var/slow_time = 3 SECONDS
-	var/pulls_to_caster = FALSE
-	var/chant_root
+	var/pulls_to_caster = TRUE
 	modes = list(
-		list("name" = "Mass", "tag" = "MSS", "maptext_x" = 5, "radius" = 1, "cooldown" = 20 SECONDS, "cost" = SPELLCOST_MINOR_PROJECTILE, "charge" = CHARGETIME_MINOR, "telegraph" = 1 SECONDS, "chant" = "Multos"),
-		list("name" = "Single", "tag" = "SNG", "maptext_x" = 5, "radius" = 0, "cooldown" = 15 SECONDS, "cost" = SPELLCOST_MINOR_PROJECTILE, "charge" = CHARGETIME_POKE, "telegraph" = TELEGRAPH_SKILLSHOT, "chant" = "Unum"),
+		list("name" = "Fetch", "tag" = "PULL", "maptext_x" = 2, "icon" = "mass_fetch", "sound" = 'sound/magic/magnet.ogg', "invocation" = "Recolligere!", "pulls" = TRUE),
+		list("name" = "Repel", "tag" = "PUSH", "maptext_x" = 2, "icon" = "mass_repel", "sound" = 'sound/magic/unmagnet.ogg', "invocation" = "Exmoveo!", "pulls" = FALSE),
 	)
-
-/datum/action/cooldown/spell/mass_displace/fetch
-	name = "Mass Fetch"
-	desc = "Applies force around a 3x3 area, fetching them 3 tiles toward your direction when it was cast, and applying a brief slowdown for 3 seconds on anyone struck. In Single mode, it affects one tile, with a faster charge and a shorter warning and cooldown."
-	button_icon_state = "mass_fetch"
-	sound = 'sound/magic/magnet.ogg'
-	chant_root = "Recolligere"
-	pulls_to_caster = TRUE
-
-/datum/action/cooldown/spell/mass_displace/repel
-	name = "Mass Repel"
-	desc = "Applies force around a 3x3 area, repelling them 3 tiles away from your direction when it was cast, and applying a brief slowdown for 3 seconds on anyone struck. In Single mode, it affects one tile, with a faster charge and a shorter warning and cooldown."
-	button_icon_state = "mass_repel"
-	sound = 'sound/magic/unmagnet.ogg'
-	chant_root = "Exmoveo"
 
 /datum/action/cooldown/spell/mass_displace/apply_mode()
 	. = ..()
 	if(!LAZYLEN(modes))
 		return
-	var/list/mode = modes[current_mode]
-	invocations = kinetic_mode_chant(chant_root, mode)
-	telegraph_delay = mode["telegraph"] || initial(telegraph_delay)
+	pulls_to_caster = modes[current_mode]["pulls"]
 
 /datum/action/cooldown/spell/mass_displace/get_impact_turfs(atom/center)
 	return kinetic_area_turfs(get_turf(center), impact_radius)
@@ -84,26 +69,27 @@
 
 	var/turf/anchor = get_turf(H)
 	var/cast_dir = H.dir
+	var/pulls = pulls_to_caster
 	var/list/strike_turfs = get_impact_turfs(centre)
 	for(var/turf/T as anything in strike_turfs)
-		var/throw_dir = get_displace_dir(anchor, T, cast_dir)
+		var/throw_dir = get_displace_dir(anchor, T, cast_dir, pulls)
 		if(!throw_dir)
 			new /obj/effect/temp_visual/telegraph/kinesis(T, telegraph_delay)
 			continue
 		var/obj/effect/temp_visual/telegraph/kinesis/push/marker = new(T, telegraph_delay)
 		marker.setDir(throw_dir)
 	playsound(centre, 'sound/magic/gravity.ogg', 40, TRUE, soundping = FALSE)
-	addtimer(CALLBACK(src, PROC_REF(displace_strike), centre, strike_turfs, H, anchor, cast_dir), telegraph_delay)
+	addtimer(CALLBACK(src, PROC_REF(displace_strike), centre, strike_turfs, H, anchor, cast_dir, pulls), telegraph_delay)
 	return TRUE
 
-/datum/action/cooldown/spell/mass_displace/proc/get_displace_dir(turf/anchor, turf/T, cast_dir)
-	if(!pulls_to_caster)
+/datum/action/cooldown/spell/mass_displace/proc/get_displace_dir(turf/anchor, turf/T, cast_dir, pulls)
+	if(!pulls)
 		return get_dir(anchor, T) || cast_dir
 	if(get_dist(T, anchor) <= 1)
 		return null
 	return get_dir(T, anchor)
 
-/datum/action/cooldown/spell/mass_displace/proc/displace_strike(turf/centre, list/strike_turfs, mob/living/carbon/human/caster, turf/anchor, cast_dir)
+/datum/action/cooldown/spell/mass_displace/proc/displace_strike(turf/centre, list/strike_turfs, mob/living/carbon/human/caster, turf/anchor, cast_dir, pulls)
 	if(QDELETED(caster) || !anchor)
 		return
 	kinetic_impact_sound(centre)
@@ -133,11 +119,11 @@
 			continue
 		L.mob_timers[MT_KINETIC_ADAPTATION] = world.time
 		L.apply_slowdown(slow_time)
-		if(!kinetic_displace(L, anchor, displace_dist, pulls_to_caster, caster, cast_dir))
+		if(!kinetic_displace(L, anchor, displace_dist, pulls, caster, cast_dir))
 			continue
 		if(L == caster)
 			to_chat(L, span_userdanger("I am caught in my own spell!"))
-		else if(pulls_to_caster)
+		else if(pulls)
 			to_chat(L, span_userdanger("I am pulled toward [caster]!"))
 		else
 			to_chat(L, span_userdanger("I am thrown back!"))

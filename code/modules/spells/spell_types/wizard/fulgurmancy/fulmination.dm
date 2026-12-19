@@ -27,7 +27,7 @@
 	hold_drain = 1
 	charge_slowdown = CHARGING_SLOWDOWN_HEAVY
 	charge_sound = 'sound/magic/charging.ogg'
-	cooldown_time = 12 SECONDS
+	cooldown_time = 6 SECONDS
 
 	associated_skill = /datum/skill/magic/arcane
 	spell_tier = 3
@@ -43,7 +43,7 @@
 	var/ts_telegraph = TELEGRAPH_ULTIMATE
 
 	modes = list(
-		list("name" = "Heaven's Strike", "tag" = "SMITE", "icon" = "heavens_strike", "cost" = SPELLCOST_MAJOR_AOE, "cooldown" = 12 SECONDS, "charge" = CHARGETIME_MAJOR, "invocation" = "Caelum Feri!"),
+		list("name" = "Heaven's Strike", "tag" = "SMITE", "icon" = "heavens_strike", "cost" = SPELLCOST_MAJOR_AOE, "cooldown" = 6 SECONDS, "charge" = CHARGETIME_POKE, "invocation" = "Caelum Feri!"),
 		list("name" = "Thunderstrike", "tag" = "STORM", "icon" = "thunderstrike", "cost" = SPELLCOST_MAJOR_AOE, "cooldown" = 12 SECONDS, "charge" = CHARGETIME_MAJOR, "invocation" = "Feri Fulmine Hostem!"),
 	)
 

@@ -106,15 +106,15 @@
 		"Fulmen, a me discede!",
 	)
 	fixed_spells = list(
-		/datum/action/cooldown/spell/projectile/arc_bolt,
-		/datum/action/cooldown/spell/projectile/lightning_bolt,
+		/datum/action/cooldown/spell/projectile/thunderbolt,
+		/datum/action/cooldown/spell/projectile/ball_lightning,
 		/datum/action/cooldown/spell/fulmination,
 		/datum/action/cooldown/spell/levinstroke,
 		/datum/action/cooldown/spell/light,
 	)
 	variants = list(
 		"mastery" = list(
-			VARIANT_ADDITIVE =/datum/action/cooldown/spell/greater_thunderstrike,
+			VARIANT_ADDITIVE =/datum/action/cooldown/spell/projectile/greater_ball_lightning,
 		),
 	)
 
@@ -178,8 +178,8 @@
 	fixed_spells = list(
 		/datum/action/cooldown/spell/breach,
 		/datum/action/cooldown/spell/kinetic_pulse,
-		/datum/action/cooldown/spell/mass_displace/fetch,
-		/datum/action/cooldown/spell/mass_displace/repel,
+		/datum/action/cooldown/spell/mass_displace,
+		/datum/action/cooldown/spell/kinetic_blast,
 		/datum/action/cooldown/spell/kinetic_pulse/self_pulse,
 		/datum/action/cooldown/spell/projectile/fetch,
 		/datum/action/cooldown/spell/projectile/repel,
