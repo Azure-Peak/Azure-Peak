@@ -1894,6 +1894,9 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 		return 1
 	return ITEM_QUALITY_MULT(item_quality)
 
+/obj/item/proc/get_stockpile_units()
+	return max(1, FLOOR(get_stockpile_quality_mult(), 1))
+
 /obj/item/proc/mark_as_looted()
 	if(looted)
 		return
