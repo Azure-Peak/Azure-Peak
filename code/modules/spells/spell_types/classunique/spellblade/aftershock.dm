@@ -6,6 +6,7 @@
 	sound = null
 	invocations = list("Concute!")
 	telegraph_sound = list('sound/combat/ground_smash_start.ogg')
+	primary_resource_cost = SPELLCOST_SB_MACEBEARER
 
 	click_to_activate = TRUE
 	self_cast_possible = FALSE

@@ -5,6 +5,7 @@
 		At 3+ momentum: consumes 3 to double damage. Builds momentum on a multi-target hit. Can be deflected by Riposte."
 	button_icon_state = "shatter"
 	invocations = list("Frange!")
+	primary_resource_cost = SPELLCOST_SB_MACEBEARER
 	damage = 40
 	empowered_mult = 2
 	windup_time = TELEGRAPH_DODGEABLE

@@ -13,7 +13,7 @@
 	self_cast_possible = TRUE
 
 	primary_resource_type = SPELL_COST_STAMINA
-	primary_resource_cost = SPELLCOST_SB_MOBILITY
+	primary_resource_cost = SPELLCOST_SB_MACEBEARER
 
 	invocations = list()
 	invocation_type = INVOCATION_NONE
