@@ -75,7 +75,6 @@
 	var/prime_alert = "Rhythm!"
 	var/prime_signal = COMSIG_MOB_ITEM_ATTACK_POST_SWINGDELAY
 	var/unarmed_prime_signal = COMSIG_HUMAN_MELEE_UNARMED_ATTACK
-	var/builds_crescendo = TRUE
 
 /// Check if user is holding an instrument in either hand
 /datum/action/cooldown/spell/rhythm/proc/has_instrument(mob/living/carbon/human/user)
@@ -148,12 +147,11 @@
 	if(tracker)
 		var/mob/living/carbon/human/H = owner
 		if(ishuman(H) && H.inspiration && H.inspiration.level >= BARD_T2)
-			if(builds_crescendo)
-				tracker.on_rhythm_proc(rhythm_type)
-				if(tracker.greater_stacks >= CRESCENDO_STACKS)
-					H.balloon_alert_to_viewers("<font color = '#44bb44'>Crescendo ready!</font>")
-				else
-					H.balloon_alert_to_viewers("Crescendo [tracker.greater_stacks]/[CRESCENDO_STACKS]")
+			tracker.on_rhythm_proc(rhythm_type)
+			if(tracker.greater_stacks >= CRESCENDO_STACKS)
+				H.balloon_alert_to_viewers("<font color = '#44bb44'>Crescendo ready!</font>")
+			else
+				H.balloon_alert_to_viewers("Crescendo [tracker.greater_stacks]/[CRESCENDO_STACKS]")
 			// Allegro: every 5th rhythm proc restores energy (Maestro - Wretch Bard only)
 			if(H.inspiration.allegro_enabled)
 				H.inspiration.allegro_counter++
@@ -246,13 +244,12 @@
 
 /datum/action/cooldown/spell/rhythm/frigid
 	name = "Frigid"
-	desc = "Applies a frost stack to the target, slowing and eventually freezing them. Parried or dodged strikes don't trigger it. Doesn't build toward Crescendo."
+	desc = "Applies a frost stack to the target, slowing and eventually freezing them. Parried or dodged strikes don't trigger it."
 	button_icon_state = "rhythm_frigid"
 	rhythm_type = RHYTHM_FRIGID
 	prime_alert = "Rhythm: Chill!"
 	prime_signal = COMSIG_MOB_ITEM_ATTACK_SUCCESS
 	unarmed_prime_signal = COMSIG_HUMAN_MELEE_UNARMED_ATTACK_SUCCESS
-	builds_crescendo = FALSE
 
 /datum/action/cooldown/spell/rhythm/frigid/apply_rhythm(mob/living/target, mob/living/user)
 	apply_frost_stack(target)
