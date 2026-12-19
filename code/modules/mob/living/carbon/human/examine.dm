@@ -1,4 +1,4 @@
-#define MISCREANT_TOOLTIP(category) "<span title='[GLOB.tagged_miscreants_descs[GLOB.tagged_miscreants.Find(category)]]'>"
+#define MISCREANT_TOOLTIP(category) span_warning(" <span title=\"[GLOB.tagged_miscreants_descs[GLOB.tagged_miscreants.Find(category)]]\">(?)</span>")
 
 GLOBAL_LIST_INIT(tagged_miscreants, list(
 	"outlaw",
@@ -739,11 +739,12 @@ GLOBAL_LIST_INIT(tagged_miscreants_descs, list(
 /mob/living/carbon/human/proc/deadite_examine()
 	. = list()
 	if(HAS_TRAIT(src, TRAIT_DEADITE))
-		. += span_userdanger("DEADITE!")
+		. += span_userdanger("DEADITE!") + MISCREANT_TOOLTIP("deadite")
 
 /mob/living/carbon/human/proc/npc_examine()
+	. = list()
 	if(is_npc(src) && src.stat == CONSCIOUS)
-		. += span_userdanger("INHUMEN!") + span_warning(" <span title='[GLOB.tagged_miscreants_descs[GLOB.tagged_miscreants.Find("npc")]]'>(?)</span>")
+		. += span_userdanger("INHUMEN!") + MISCREANT_TOOLTIP("npc")
 
 /mob/living/carbon/human/proc/generate_main_examine_body(mob/user, m1, m2, m3, obscure_name, race_name, origin_name, observer_privilege, list/unknown_names)
 	. = list()
@@ -851,11 +852,11 @@ GLOBAL_LIST_INIT(tagged_miscreants_descs, list(
 
 		if(HAS_TRAIT(src, TRAIT_WITCH))
 			if(HAS_TRAIT(user, TRAIT_NOBLE) || HAS_TRAIT(user, TRAIT_INQUISITION) || HAS_TRAIT(user, TRAIT_WITCH))
-				. += span_warning("A witch! Their presence brings an unsettling aura.") + span_warning(" <span title='[GLOB.tagged_miscreants_descs[GLOB.tagged_miscreants.Find("witch")]]'>(?)</span>")
+				. += span_warning("A witch! Their presence brings an unsettling aura.") + MISCREANT_TOOLTIP("witch")
 			else if(HAS_TRAIT(user, TRAIT_FREEMAN) || HAS_TRAIT(user, TRAIT_CABAL) || HAS_TRAIT(user, TRAIT_HORDE) || HAS_TRAIT(user, TRAIT_DEPRAVED))
-				. += span_notice("A practitioner of the old ways.") + span_warning(" <span title='[GLOB.tagged_miscreants_descs[GLOB.tagged_miscreants.Find("witch")]]'>(?)</span>")
+				. += span_notice("A practitioner of the old ways.") + MISCREANT_TOOLTIP("witch")
 			else
-				. += span_notice("Something about them seems... different.") + span_warning(" <span title='[GLOB.tagged_miscreants_descs[GLOB.tagged_miscreants.Find("witch")]]'>(?)</span>")
+				. += span_notice("Something about them seems... different.") + MISCREANT_TOOLTIP("witch")
 
 		if((HAS_TRAIT(user, TRAIT_ANCIENT_HAG) || HAS_TRAIT(user, TRAIT_FEYBOUND) || HAS_TRAIT(user, TRAIT_FEYTOUCHED) || istype(user, /mob/living/carbon/human/species/familiar/fae)) && (HAS_TRAIT(src, TRAIT_FEYBOUND) || HAS_TRAIT(src, TRAIT_FEYTOUCHED)))
 			. += span_nicegreen("Someone touched by, or created by fey. Perhaps a vessel of the past, or a deeply affected puppet.")
@@ -920,12 +921,12 @@ GLOBAL_LIST_INIT(tagged_miscreants_descs, list(
 
 		if(src.job in GLOB.church_positions)
 			if(!HAS_TRAIT(user, TRAIT_CLERGY))
-				. += span_notice("A member of the Church of Azuria.") span_warning(" <span title='[GLOB.tagged_miscreants_descs[GLOB.tagged_miscreants.Find("clergy")]]'>(?)</span>")
+				. += span_notice("A member of the Church of Azuria.") + MISCREANT_TOOLTIP("clergy")
 		else if(HAS_TRAIT(src, TRAIT_AGENT_CHURCH))
 			. += span_notice("A benefactor of the Church of Azuria.")
 
-		if(src.job in GLOB.inquisition_positions && !HAS_TRAIT(user, TRAIT_INQUISITION))
-			. += span_notice("An adherent of the Holy Otavan Inquisition.") + span_warning(" <span title='[GLOB.tagged_miscreants_descs[GLOB.tagged_miscreants.Find("inquisition")]]'>(?)</span>")
+		if((src.job in GLOB.inquisition_positions) && !HAS_TRAIT(user, TRAIT_INQUISITION))
+			. += span_notice("An adherent of the Holy Otavan Inquisition.") + MISCREANT_TOOLTIP("inquisitor")
 
 		if(HAS_TRAIT(src, TRAIT_DEBTOR))
 			if(ishuman(user))
@@ -946,12 +947,12 @@ GLOBAL_LIST_INIT(tagged_miscreants_descs, list(
 
 		if(name in GLOB.excommunicated_players)
 			if(HAS_TRAIT(src, TRAIT_EXCOMMUNICATED))
-				. += span_userdanger("SHUNNED! SHAME!") + span_warning(" <span title='[GLOB.tagged_miscreants_descs[GLOB.tagged_miscreants.Find("shunned")]]'>(?)</span>")
+				. += span_userdanger("SHUNNED! SHAME!") + MISCREANT_TOOLTIP("shunned")
 			else
-				. += span_userdanger("HERETIC!") + span_warning(" <span title='[GLOB.tagged_miscreants_descs[GLOB.tagged_miscreants.Find("heretic")]]'>(?)</span>")
+				. += span_userdanger("HERETIC!") + MISCREANT_TOOLTIP("heretic")
 
 		if((name in GLOB.outlawed_players) || HAS_TRAIT(src, TRAIT_OUTLAW))
-			. += span_userdanger("OUTLAW!") + span_warning(" <span title='[GLOB.tagged_miscreants_descs[GLOB.tagged_miscreants.Find("outlaw")]]'>(?)</span>")
+			. += span_userdanger("OUTLAW!") + MISCREANT_TOOLTIP("outlaw")
 
 		if(wear_neck && istype(wear_neck, /obj/item/clothing/neck/roguetown/collar/prisoner))
 			var/obj/item/clothing/neck/roguetown/collar/prisoner/castifico_collar = wear_neck
@@ -1288,7 +1289,7 @@ GLOBAL_LIST_INIT(tagged_miscreants_descs, list(
 			if(HAS_TRAIT(examiner, TRAIT_FREEMAN))
 				villain_text = span_notice("Free man!")
 			if(HAS_TRAIT(src,TRAIT_KNOWNCRIMINAL))
-				villain_text = span_userdanger("BANDIT!")
+				villain_text = span_userdanger("BANDIT!") + MISCREANT_TOOLTIP("bandit")
 		if(mind.assigned_role == "Lunatic")
 			villain_text += span_userdanger("LUNATIC!")
 
