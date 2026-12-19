@@ -1402,7 +1402,7 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 		var/base_intdamfactor = user.used_intent?.intent_intdamage_factor
 		if(isnum(base_intdamfactor))
 			base_intdamfactor *= glove_intdamfactor_mult
-		var/armor_block = target.run_armor_check(selzone, "blunt", armor_penetration = PEN_NONE, blade_dulling = user.used_intent.blade_class, damage = damage, intdamfactor = base_intdamfactor)
+		var/armor_block = target.run_armor_check(selzone, user.used_intent.item_d_type, armor_penetration = PEN_NONE, blade_dulling = user.used_intent.blade_class, damage = damage, intdamfactor = base_intdamfactor)
 
 		target.lastattacker = user.real_name
 		if(target.mind)
