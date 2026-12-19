@@ -61,6 +61,25 @@ T1 Enchantments below here*/
 	else
 		to_chat(user, span_notice("You don't think [O] will take to the enchantment. Best not to waste the ink."))
 
+/obj/item/enchantmentscroll/basic/plenty
+	name = "runic tincture of plenty"
+	desc = "A vial of quicksilver ink, imbued with an enchantment of plenty. Improves the capacity of vessels and identifies its contents."
+	component = /datum/magic_item/mundane/plenty
+	apply_to_pretty = "Can be applied to cups and pots."
+	effects_pretty = "Increases the capacity a vessel can hold, and identifies its contents."
+
+/obj/item/enchantmentscroll/basic/plenty/attack_obj(obj/item/O, mob/living/user)
+	if(!..())
+		return
+	if(istype(O,/obj/item/reagent_containers))
+		to_chat(user, span_notice("You scribe intricate runes onto [O] with [src], imbuing it with an enchantment!"))
+		var/magiceffect= new component
+		O.AddComponent(/datum/component/magic_item, magiceffect)
+		O.name += " of plenty"
+		qdel(src)
+	else
+		to_chat(user, span_notice("You don't think [O] will take to the enchantment. Best not to waste the ink."))
+
 /obj/item/enchantmentscroll/basic/mining
 	name = "runic tincture of mining"
 	desc = "A vial of quicksilver ink, imbued with an enchantment of mining. Good for mining rock."
@@ -225,6 +244,25 @@ T1 Enchantments below here*/
 		var/magiceffect= new component
 		O.AddComponent(/datum/component/magic_item, magiceffect)
 		O.name += " of featherstep"
+		qdel(src)
+	else
+		to_chat(user, span_notice("You don't think [O] will take to the enchantment. Best not to waste the ink."))
+
+/obj/item/enchantmentscroll/superior/greed
+	name = "runic tincture of greed"
+	desc = "A vial of quicksilver ink, imbued with an enchantment of greed. Allows you see things for what they are worth."
+	component = /datum/magic_item/superior/greed
+	apply_to_pretty = "Can be applied to amulets or a ring."
+	effects_pretty = "Allows you to accurately gauge the price for something."
+
+/obj/item/enchantmentscroll/superior/greed/attack_obj(obj/item/O, mob/living/user)
+	if(!..())
+		return
+	if(istype(O,/obj/item/clothing/neck)||istype(O,/obj/item/clothing/ring))
+		to_chat(user, span_notice("You scribe intricate runes onto [O] with [src], imbuing it with an enchantment!"))
+		var/magiceffect= new component
+		O.AddComponent(/datum/component/magic_item, magiceffect)
+		O.name += " of greed"
 		qdel(src)
 	else
 		to_chat(user, span_notice("You don't think [O] will take to the enchantment. Best not to waste the ink."))
