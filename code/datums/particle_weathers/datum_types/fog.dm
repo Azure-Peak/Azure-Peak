@@ -1,54 +1,3 @@
-//Fog
-/particles/weather/fog
-	icon					= 'icons/effects/96x96.dmi'
-	icon_state				= list("smoke-static" = 5, "smoke-static-alt" = 5)
-	gradient				= list(0,"#a1a1a1e3",100,"#e2dcd8e3","loop")
-	color					= 0
-	color_change			= generator("num",0,3)
-	position				= generator("box", list(-500,-256,0), list(500,500,0))
-	gravity				= list(-1, 0.1)
-	drift					= generator("circle", 0, 3) // Some random movement for variation
-	friction				= 0.3	// shed 30% of velocity and drift every 0.1s
-	//Weather effects, max values
-	maxSpawning			= 35
-	wind					= 5
-
-
-/datum/particle_weather/fog/necra
-	weather_duration_upper = 5 HOURS
-	name = "Necra Fog"
-	particleEffectType = /particles/weather/fog/necra
-
-/particles/weather/fog/necra
-	gradient				= list(0,"#7c9b98",100,"#5ea9b6","loop")
-
-/particles/weather/fog/zizo
-	gradient				= list(0,"#7c9b88",100,"#7ead93","loop")
-	wind					= 4 //slightly less
-
-/particles/weather/fog/bloodfog
-	gradient				= list(0,"#5e0101",100,"#230000","loop")
-
-//Fog
-/particles/weather/fog/swamp
-	gradient				= list(0,"#3f5e0fe3",100,"#158832e3","loop")
-
-//straight up darkness
-/particles/weather/dark
-	icon					= 'icons/effects/96x96.dmi'
-	icon_state				= list("smoke-static" = 5)
-	gradient				= "#a1a1a1e3"
-	color					= 0
-	color_change			= generator("num",0,3)
-	position				= generator("box", list(-500,-256,0), list(500,500,0))
-	gravity				= list(-5 -1, 0.1)
-	drift					= generator("circle", 0, 3) // Some random movement for variation
-	friction				= 0.3	// shed 30% of velocity and drift every 0.1s
-	//Weather effects, max values
-	maxSpawning			= 120
-	maxSpawning			= 40
-	wind					= 1
-
 /obj/effect/fog_parter
 	icon = 'icons/effects/light_overlays/light_288.dmi'
 	icon_state = "light2"
@@ -89,10 +38,77 @@
 	new_transform.Translate(-offset, -offset)
 	transform = new_transform
 
+/atom/movable/fog_visual
+	name = ""
+	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+	plane = WEATHER_EFFECT_PLANE
+	vis_flags = VIS_INHERIT_PLANE
+	alpha = 0
+	var/active = FALSE
+	var/list/atom/movable/fog_layer/layers
+
+/atom/movable/fog_visual/Initialize(mapload)
+	. = ..()
+	var/list/view_size = getviewsize(world.view)
+	pixel_x = -((view_size[1] - 1) / 2) * world.icon_size - WEATHER_EFFECT_SCREEN_OFFSET_X
+	pixel_y = -((view_size[2] - 1) / 2) * world.icon_size
+	layers = list(
+		new /atom/movable/fog_layer(null, "fog1", FOG_SCROLL_TIME_NEAR),
+		new /atom/movable/fog_layer(null, "fog2", FOG_SCROLL_TIME_FAR),
+	)
+
+/atom/movable/fog_visual/proc/show(color_low, color_high, max_alpha)
+	var/list/low = rgb2num(color_low)
+	var/list/high = rgb2num(color_high)
+	color = list(
+		(high[1] - low[1]) / 255, (high[2] - low[2]) / 255, (high[3] - low[3]) / 255, 0,
+		low[1] / 255, low[2] / 255, low[3] / 255, 0,
+		0, 0, 0, 0,
+		0, 0, 0, max_alpha / 255,
+		0, 0, 0, 0
+	)
+	active = TRUE
+	vis_contents = layers
+	for(var/atom/movable/fog_layer/fog_layer as anything in layers)
+		fog_layer.start_scroll()
+	animate(src, alpha = 255, time = FOG_FADE_IN_TIME)
+
+/atom/movable/fog_visual/proc/fade_out()
+	animate(src, alpha = 0, time = FOG_FADE_OUT_TIME)
+
+/atom/movable/fog_visual/proc/clear()
+	active = FALSE
+	animate(src)
+	alpha = 0
+	vis_contents.Cut()
+
+/atom/movable/fog_layer
+	name = ""
+	icon = 'icons/effects/weather_fog.dmi'
+	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+	plane = WEATHER_EFFECT_PLANE
+	vis_flags = VIS_INHERIT_PLANE
+	var/scroll_time
+
+/atom/movable/fog_layer/Initialize(mapload, state, scroll_time)
+	. = ..()
+	icon_state = state
+	src.scroll_time = scroll_time
+	var/mutable_appearance/wrap = mutable_appearance(icon, icon_state)
+	wrap.pixel_x = FOG_TEXTURE_SIZE
+	add_overlay(wrap)
+
+/atom/movable/fog_layer/proc/start_scroll()
+	transform = null
+	var/matrix/shifted = matrix()
+	shifted.Translate(-FOG_TEXTURE_SIZE, 0)
+	animate(src, transform = shifted, time = scroll_time, loop = -1)
+	animate(transform = null, time = 0)
+
 /datum/particle_weather/fog
 	name = "Fog"
 	desc = "Gentle fog, la la description."
-	particleEffectType = /particles/weather/fog
+	particleEffectType = null
 
 	scale_vol_with_severity = TRUE
 	//weather_sounds = list(/datum/looping_sound/rain)
@@ -107,14 +123,15 @@
 	immunity_type = TRAIT_RAINSTORM_IMMUNE
 	probability = 30
 	target_trait = PARTICLEWEATHER_RAIN
-	#ifndef	SPACEMAN_DMM
-	filter_type = filter(type="alpha", render_source = O_LIGHTING_VISUAL_RENDER_TARGET, flags = MASK_INVERSE)
-	secondary_filter_type = filter(type="alpha", render_source = FOG_RENDER_TARGET, flags = MASK_INVERSE)
-	#endif
 
+	var/color_low = "#a1a1a1"
+	var/color_high = "#e2dcd8"
+	var/fog_alpha = 227
 	var/old_plane
 
 /datum/particle_weather/fog/start()
+	if(running)
+		return
 	. = ..()
 	for(var/area/area as anything in GLOB.areas)
 		if(area.outdoors)
@@ -125,6 +142,12 @@
 			area.plane = WEATHER_OVERLAY_PLANE
 			area.blend_mode = BLEND_OVERLAY
 			area.invisibility = INVISIBILITY_LIGHTING
+	SSParticleWeather.show_fog(color_low, color_high, fog_alpha)
+
+/datum/particle_weather/fog/wind_down()
+	. = ..()
+	SSParticleWeather.fade_fog()
+	addtimer(CALLBACK(src, PROC_REF(end)), FOG_FADE_OUT_TIME)
 
 /datum/particle_weather/fog/end()
 	. = ..()
@@ -137,24 +160,36 @@
 			area.invisibility = initial(area.invisibility)
 	old_plane = null
 
+/datum/particle_weather/fog/necra
+	name = "Necra Fog"
+	weather_duration_upper = 5 HOURS
+	color_low = "#7c9b98"
+	color_high = "#5ea9b6"
+	fog_alpha = 255
+
 /datum/particle_weather/fog/swamp
 	name = "Swamp Fog"
-	particleEffectType = /particles/weather/fog/swamp
+	color_low = "#3f5e0f"
+	color_high = "#158832"
 	probability = 10
 
 /datum/particle_weather/fog/darkness
 	name = "Omen of Darkness Fog"
-	particleEffectType = /particles/weather/dark
+	color_high = "#a1a1a1"
 	probability = 1
 
 /datum/particle_weather/fog/blood
 	name = "Omen of Blood Feat Fog"
-	particleEffectType = /particles/weather/fog/bloodfog
+	color_low = "#5e0101"
+	color_high = "#230000"
+	fog_alpha = 255
 	probability = 1
 
 /datum/particle_weather/fog/zizo
 	name = "Omen of Zizo Defilment Fog"
-	particleEffectType = /particles/weather/fog/zizo
+	color_low = "#7c9b88"
+	color_high = "#7ead93"
+	fog_alpha = 255
 	weather_duration_upper = 15 MINUTES //long as Zizo's defilement lasts
 
 /datum/particle_weather/fog/zizo/weather_act(mob/living/L)
@@ -165,7 +200,9 @@
 
 /datum/particle_weather/fog/zizo_short
 	name = "Omen of Zizo Fog"
-	particleEffectType = /particles/weather/fog/zizo
+	color_low = "#7c9b88"
+	color_high = "#7ead93"
+	fog_alpha = 255
 	//shorter duration, used for pet cemetary
 
 /datum/particle_weather/fog/zizo_short/weather_act(mob/living/L)

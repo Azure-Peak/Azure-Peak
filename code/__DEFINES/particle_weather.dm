@@ -10,6 +10,15 @@
 
 GLOBAL_LIST_EMPTY(weather_act_upon_list)
 
+#define WEATHER_EFFECT_SCREEN_LOC "CENTER-2:-16, CENTER"
+#define WEATHER_EFFECT_SCREEN_OFFSET_X -80
+
+#define FOG_TEXTURE_SIZE 480
+#define FOG_SCROLL_TIME_NEAR (21 SECONDS)
+#define FOG_SCROLL_TIME_FAR (34 SECONDS)
+#define FOG_FADE_IN_TIME (10 SECONDS)
+#define FOG_FADE_OUT_TIME (20 SECONDS)
+
 /// Weather immunities, also protect mobs inside them.
 #define TRAIT_SNOWSTORM_IMMUNE "snowstorm_immune"
 #define TRAIT_WEATHER_IMMUNE "weather_immune" //Immune to ALL weather effects.

@@ -10,6 +10,8 @@ SUBSYSTEM_DEF(ParticleWeather)
 
 	var/particles/weather/particleEffect
 	var/obj/weatherEffect
+	var/atom/movable/fog_visual/fog_visual
+	var/list/atom/movable/screen/plane_master/weather_effect/weather_planes = list()
 
 	var/list/turfs_to_process = list()
 	var/list/weathered_turfs = list()
@@ -104,6 +106,27 @@ SUBSYSTEM_DEF(ParticleWeather)
 		weatherEffect.mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 	return weatherEffect
 
+/datum/controller/subsystem/ParticleWeather/proc/get_fog_visual()
+	if(!fog_visual)
+		fog_visual = new
+	return fog_visual
+
+/datum/controller/subsystem/ParticleWeather/proc/show_fog(color_low, color_high, max_alpha)
+	var/atom/movable/fog_visual/visual = get_fog_visual()
+	visual.show(color_low, color_high, max_alpha)
+	for(var/atom/movable/screen/plane_master/weather_effect/weather_plane as anything in weather_planes)
+		weather_plane.apply_fog_masks()
+
+/datum/controller/subsystem/ParticleWeather/proc/fade_fog()
+	fog_visual?.fade_out()
+
+/datum/controller/subsystem/ParticleWeather/proc/clear_fog()
+	if(!fog_visual?.active)
+		return
+	fog_visual.clear()
+	for(var/atom/movable/screen/plane_master/weather_effect/weather_plane as anything in weather_planes)
+		weather_plane.remove_fog_masks()
+
 /datum/controller/subsystem/ParticleWeather/proc/SetparticleEffect(particles/P, blend_type, filter_type, color, secondary_filter_type)
 	particleEffect = P
 	weatherEffect.particles = particleEffect
@@ -123,6 +146,7 @@ SUBSYSTEM_DEF(ParticleWeather)
 /datum/controller/subsystem/ParticleWeather/proc/stopWeather()
 	for(var/obj/act_on as anything in GLOB.weather_act_upon_list)
 		act_on.weather = FALSE
+	clear_fog()
 	weatherEffect.particles = null
 	QDEL_NULL(runningWeather)
 	QDEL_NULL(particleEffect)

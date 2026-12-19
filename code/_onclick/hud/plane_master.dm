@@ -297,17 +297,32 @@
 	name = "weather effect plane master"
 	plane = WEATHER_EFFECT_PLANE
 	blend_mode = BLEND_OVERLAY
-	screen_loc = "CENTER-2:-16, CENTER"
+	screen_loc = WEATHER_EFFECT_SCREEN_LOC
 	//render_relay_plane = RENDER_PLANE_GAME
 
 /atom/movable/screen/plane_master/weather_effect/Initialize(mapload)
 	. = ..()
 	//filters += filter(type="alpha", render_source=WEATHER_RENDER_TARGET)
 	SSoutdoor_effects.weather_planes_need_vis |= src
+	SSParticleWeather.weather_planes += src
+	if(SSParticleWeather.fog_visual?.active)
+		apply_fog_masks()
 
 /atom/movable/screen/plane_master/weather_effect/Destroy()
 	. = ..()
 	SSoutdoor_effects.weather_planes_need_vis -= src
+	SSParticleWeather.weather_planes -= src
+
+/atom/movable/screen/plane_master/weather_effect/proc/apply_fog_masks()
+	filters = list(
+		filter(type = "alpha", render_source = WEATHER_RENDER_TARGET),
+		filter(type = "alpha", render_source = O_LIGHTING_VISUAL_RENDER_TARGET, flags = MASK_INVERSE),
+		filter(type = "alpha", render_source = FOG_RENDER_TARGET, flags = MASK_INVERSE),
+	)
+
+/atom/movable/screen/plane_master/weather_effect/proc/remove_fog_masks()
+	filters = list()
+
 /* Our sunlight planemaster mashes all of our sunlight overlays together into one				*/
 /* The fullscreen then grabs the plane_master with a layer filter, and colours it				*/
 /* We do this so the sunlight fullscreen acts as a big lighting object, in our lighting plane */
