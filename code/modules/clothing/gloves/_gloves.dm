@@ -35,7 +35,7 @@
 
 /datum/component/storage/concrete/roguetown/gloves/can_be_inserted(obj/item/storing, stop_messages, mob/user, worn_check = FALSE, params, storage_click = FALSE)
 	// we only want aesthetically hand items, like rings and gloves, to be addable
-	if(!(storing.slot_flags & (ITEM_SLOT_RING | ITEM_SLOT_HANDS)))
+	if(!(storing.slot_flags & (ITEM_SLOT_RING | ITEM_SLOT_GLOVES)))
 		return FALSE
 	// any sort of armoured item is forbidden, it's aesthetic only
 	if(storing.armor?.stab > 0 || storing.armor?.blunt > 0)
