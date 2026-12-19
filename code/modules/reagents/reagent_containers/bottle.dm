@@ -23,6 +23,8 @@ GLOBAL_LIST_INIT(wisdoms, world.file2list("strings/rt/wisdoms.txt"))
 	poursounds = list('sound/items/fillbottle.ogg')
 	experimental_onhip = TRUE
 	debris = list(/obj/item/natural/glass_shard = 1)
+	grid_height = 64
+	grid_width = 32
 	var/desc_uncorked = span_redinfo("It's uncorked. Hopefully one is nearby.")
 	var/glass_on_impact = FALSE // If TRUE, bottle will generate glass shard on impact. Otherwise it won't.
 
