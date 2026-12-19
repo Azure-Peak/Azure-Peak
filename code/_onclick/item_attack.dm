@@ -33,7 +33,11 @@
 			if(istype(weapon) && (!weapon.is_tool || ismob(target)))
 				to_chat(user, span_warning("I cannot properly wield this weapon."))
 				return
-	if(tool_behaviour && target.tool_act(user, src, tool_behaviour))
+	var/tool_type = tool_behaviour
+	var/datum/intent/swing = user.used_intent
+	if(swing?.tool_behaviour && swing.masteritem == src)
+		tool_type = swing.tool_behaviour
+	if(tool_type && target.tool_act(user, src, tool_type))
 		return
 	if(pre_attack(target, user, params))
 		return

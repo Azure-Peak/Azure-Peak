@@ -15,7 +15,6 @@
 	wdefense = 3
 	wlength = WLENGTH_LONG
 	w_class = WEIGHT_CLASS_BULKY
-	tool_behaviour = TOOL_SHOVEL
 	slot_flags = ITEM_SLOT_HIP | ITEM_SLOT_BACK
 	swingsound = list('sound/combat/wooshes/blunt/shovel_swing.ogg','sound/combat/wooshes/blunt/shovel_swing2.ogg')
 	associated_skill = /datum/skill/combat/axes
@@ -95,6 +94,7 @@
 	candodge = FALSE
 	misscost = 0
 	no_attack = TRUE
+	tool_behaviour = TOOL_SHOVEL
 
 /obj/item/rogueweapon/shovel/attack(mob/living/M, mob/living/user)
 	. = ..()
