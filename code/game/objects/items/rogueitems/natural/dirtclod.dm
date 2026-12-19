@@ -21,13 +21,14 @@
 	if(E)
 		E.slapcraft_recipes = slapcraft_recipe_list
 
-/obj/item/natural/dirtclod/attackby(obj/item/W, mob/user, params)
-	var/datum/component/scoop/scoop = W.GetComponent(/datum/component/scoop)
-	if(scoop && !scoop.heldclod && user.used_intent.type == /datum/intent/shovelscoop)
-		playsound(loc, 'sound/items/dig_shovel.ogg', 100, TRUE)
-		scoop.hold_clod(src)
-		return
+/obj/item/natural/dirtclod/shovel_act(mob/living/user, obj/item/I)
 	..()
+	var/datum/component/scoop/scoop = I.GetComponent(/datum/component/scoop)
+	if(!scoop || scoop.heldclod)
+		return FALSE
+	playsound(loc, 'sound/items/dig_shovel.ogg', 100, TRUE)
+	scoop.hold_clod(src)
+	return TRUE
 
 /obj/item/natural/dirtclod/attack_obj(obj/O, mob/living/user)
 	if(!isitem(O))
@@ -123,19 +124,19 @@
 	dir = pick(GLOB.cardinals)
 	..()
 
-/obj/structure/fluff/clodpile/attackby(obj/item/W, mob/user, params)
-	var/datum/component/scoop/scoop = W.GetComponent(/datum/component/scoop)
-	if(scoop && user.used_intent.type == /datum/intent/shovelscoop)
-		if(!scoop.heldclod)
-			playsound(loc, 'sound/items/dig_shovel.ogg', 100, TRUE)
-			scoop.hold_clod()
-			dirtamt--
-			if(dirtamt <= 0)
-				qdel(src)
-			return
-		else
-			playsound(loc, 'sound/items/empty_shovel.ogg', 100, TRUE)
-			scoop.delete_clod()
-			dirtamt = min(dirtamt + 1, 5)
-			return
+/obj/structure/fluff/clodpile/shovel_act(mob/living/user, obj/item/I)
 	..()
+	var/datum/component/scoop/scoop = I.GetComponent(/datum/component/scoop)
+	if(!scoop)
+		return FALSE
+	if(scoop.heldclod)
+		playsound(loc, 'sound/items/empty_shovel.ogg', 100, TRUE)
+		scoop.delete_clod()
+		dirtamt = min(dirtamt + 1, 5)
+		return TRUE
+	playsound(loc, 'sound/items/dig_shovel.ogg', 100, TRUE)
+	scoop.hold_clod()
+	dirtamt--
+	if(dirtamt <= 0)
+		qdel(src)
+	return TRUE

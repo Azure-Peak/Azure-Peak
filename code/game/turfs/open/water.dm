@@ -293,6 +293,13 @@
 		L.apply_damage(30, BRUTE, BODY_ZONE_CHEST, forced = TRUE)
 		to_chat(L, span_warningbig("The water seeps into my pores. I am crumbling!"))
 
+/turf/open/water/scoop_turf(mob/living/user, datum/component/scoop/scoop)
+	if(scoop.mode != SCOOP_MODE_HOLE || !scoop.heldclod)
+		return ..()
+	scoop.delete_clod()
+	playsound(src, 'sound/items/empty_shovel.ogg', 100, TRUE)
+	return TRUE
+
 /turf/open/water/attackby(obj/item/C, mob/user, params)
 	if(user.used_intent.type == /datum/intent/fill)
 		if(C.reagents)
