@@ -126,7 +126,6 @@
 	var/color_low = "#a1a1a1"
 	var/color_high = "#e2dcd8"
 	var/fog_alpha = 227
-	var/old_plane
 
 /datum/particle_weather/fog/start()
 	if(running)
@@ -134,8 +133,6 @@
 	. = ..()
 	for(var/area/area as anything in GLOB.areas)
 		if(area.outdoors)
-			if(!old_plane)
-				old_plane = area.plane
 			area.icon = 'icons/effects/weather_overlay.dmi'
 			area.icon_state = "weather_overlay"
 			area.plane = WEATHER_OVERLAY_PLANE
@@ -154,10 +151,9 @@
 		if(area.outdoors)
 			area.icon = initial(area.icon)
 			area.icon_state = ""
-			area.plane = old_plane
+			area.plane = initial(area.plane)
 			area.blend_mode = initial(area.blend_mode)
 			area.invisibility = initial(area.invisibility)
-	old_plane = null
 
 /datum/particle_weather/fog/necra
 	name = "Necra Fog"

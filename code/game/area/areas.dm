@@ -178,11 +178,7 @@ GLOBAL_LIST_EMPTY(teleportlocs)
 	* returns INITIALIZE_HINT_LATELOAD
 	*/
 /area/Initialize(mapload)
-	if(!outdoors)
-		plane = INDOOR_PLANE
-		icon_state = "mask"
-	else
-		icon_state = ""
+	icon_state = ""
 	layer = AREA_LAYER
 	map_name = name // Save the initial (the name set in the map) name of the area.
 	canSmoothWithAreas = typecacheof(canSmoothWithAreas)

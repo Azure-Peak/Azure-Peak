@@ -131,17 +131,6 @@
 	appearance_flags = PLANE_MASTER
 	blend_mode = BLEND_OVERLAY
 
-/atom/movable/screen/plane_master/indoor_mask
-	plane = INDOOR_PLANE
-	mouse_opacity = 0
-	render_target = "*rainzone"
-	appearance_flags = PLANE_MASTER
-
-/atom/movable/screen/plane_master/weather
-	plane = WEATHER_PLANE
-	mouse_opacity = 0
-	appearance_flags = PLANE_MASTER
-
 /atom/movable/screen/plane_master/game_world_fov_hidden
 	name = "game world fov hidden plane master"
 	plane = GAME_PLANE_FOV_HIDDEN
