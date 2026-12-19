@@ -1620,10 +1620,14 @@ GLOBAL_LIST_INIT(duplicate_forbidden_vars,list(
 		return FALSE
 	return has_ghost_protection(target)
 
-/proc/get_hidden_ghosts_for_target(atom/target)
-	. = list()
-	if(!has_ghost_protection(target))
+/proc/eject_hidden_orbiters(atom/target)
+	var/datum/component/orbiter/orbit = target?.orbiters
+	if(!orbit || !has_ghost_protection(target))
 		return
-	for(var/mob/dead/observer/observer in GLOB.player_list)
-		if(is_hidden_from_ghosts(target, observer))
-			. += observer
+	for(var/mob/dead/observer/ghost in orbit.orbiters.Copy())
+		if(QDELETED(orbit))
+			return
+		if(!is_hidden_from_ghosts(target, ghost))
+			continue
+		orbit.end_orbit(ghost)
+		to_chat(ghost, span_notice("That target is protected from ghost orbit."))

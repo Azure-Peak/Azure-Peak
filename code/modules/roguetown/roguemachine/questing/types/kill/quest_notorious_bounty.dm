@@ -868,6 +868,7 @@ GLOBAL_LIST_EMPTY(notorious_roll_tokens)
 		UnregisterSignal(M, list(COMSIG_ATOM_WAS_ATTACKED, COMSIG_CARBON_REMOVE_LIMB, COMSIG_MOB_ORGAN_REMOVED))
 		M.release_attack_relay()
 		REMOVE_TRAIT(M, TRAIT_FORCED_ORBITABLE, REF(src))
+		eject_hidden_orbiters(M)
 	watched_fighters.Cut()
 
 /datum/quest/kill/notorious_bounty/proc/build_border()
@@ -1074,6 +1075,7 @@ GLOBAL_LIST_EMPTY(notorious_roll_tokens)
 	engaged_hunters -= W
 	fled_hunters += W
 	REMOVE_TRAIT(M, TRAIT_FORCED_ORBITABLE, REF(src))
+	eject_hidden_orbiters(M)
 	M.remove_status_effect(/datum/status_effect/debuff/notorious_fleeing)
 	var/lost = 0
 	if(W in fellowship_roster)
