@@ -2,7 +2,7 @@
 	button_icon = 'icons/mob/actions/mage_telomancy.dmi'
 	name = "Magister's Dart"
 	desc = "Advanced Offensive Magyck, refined over millennium and turned into a true Telomancer's ultimate thesis! Toggle firing mode (Shift+G) while the spell is active: \
-	Cascade looses a rapid stream of bolts at a single foe, Seeker sends homing orbs that pass harmlessly through all but their mark, and Soulshot fires a piercing beam through several foes.\ Only riposting the first bolt would expose the caster, while follow on bolts will simply fizzle."
+	Cascade looses a rapid stream of bolts at a single foe, and Seeker sends homing orbs that pass harmlessly through all but their mark.\ Only riposting the first bolt would expose the caster, while follow on bolts will simply fizzle."
 	button_icon_state = "arcyne_bolt"
 	sound = 'sound/magic/vlightning.ogg'
 	spell_color = GLOW_COLOR_ARCANE
@@ -41,7 +41,6 @@
 	modes = list(
 		list("name" = "Cascade", "tag" = "CASC", "fire" = "stream", "proj" = /obj/projectile/magic/greater_arcyne_bolt/flurry, "per_fire" = 1, "cost" = SPELLCOST_MINOR_PROJECTILE, "cooldown" = 5.5 SECONDS, "charge" = CHARGETIME_POKE, "slowdown" = CHARGING_SLOWDOWN_SMALL, "color" = "#00ccff", "sound" = 'sound/magic/vlightning.ogg', "invocation" = "Telum Magistri!", "icon" = "arcyne_bolt"),
 		list("name" = "Seeker", "tag" = "SEEK", "fire" = "homing", "proj" = /obj/projectile/magic/seeker_orb/greater, "per_fire" = 5, "cost" = SPELLCOST_MINOR_PROJECTILE, "cooldown" = 5.5 SECONDS, "charge" = CHARGETIME_POKE, "slowdown" = CHARGING_SLOWDOWN_SMALL, "color" = "#00ccff", "sound" = 'sound/magic/vlightning.ogg', "invocation" = "Sequere, Telum!", "icon" = "seeker"),
-		list("name" = "Soulshot", "tag" = "SOUL", "fire" = "single", "proj" = /obj/projectile/magic/soulshot, "per_fire" = 1, "cost" = SPELLCOST_MAJOR_PROJECTILE, "cooldown" = 10 SECONDS, "charge" = CHARGETIME_MAJOR, "slowdown" = CHARGING_SLOWDOWN_SMALL, "color" = "#00ccff", "sound" = 'sound/magic/soulshot.ogg', "invocation" = "Animus Ictus!", "icon" = "soulshot"),
 	)
 
 /datum/action/cooldown/spell/projectile/arcyne_volley/get_impact_turfs(atom/center)
@@ -50,11 +49,8 @@
 	var/turf/epicenter = get_turf(center)
 	if(!start || !epicenter || start == epicenter)
 		return
-	switch(modes[current_mode]["fire"])
-		if("homing")
-			return
-		if("single")
-			epicenter = get_turf_in_angle(Get_Angle(start, epicenter), start, cast_range) || epicenter
+	if(modes[current_mode]["fire"] == "homing")
+		return
 	. = getline(start, epicenter)
 	. -= start
 
@@ -112,7 +108,7 @@
 	for(var/i in stats.Copy())
 		if(findtext(i, "Damage:") || findtext(i, "Arc Mode"))
 			stats -= i
-	stats += span_info("Firing mode (Shift+G): Cascade (4x16 stream) / Seeker (5x12 homing, marks) / Soulshot (64 piercing beam).")
+	stats += span_info("Firing mode (Shift+G): Cascade (4x16 stream) / Seeker (5x12 homing, marks).")
 	return stats
 
 /obj/projectile/magic/greater_arcyne_bolt/flurry

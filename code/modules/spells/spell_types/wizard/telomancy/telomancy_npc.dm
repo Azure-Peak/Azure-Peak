@@ -4,7 +4,6 @@
 #define CIRCUMDATUM_BASE_SCORE 25
 #define VOLLEY_MODE_CASCADE 1
 #define VOLLEY_MODE_SEEKER 2
-#define VOLLEY_MODE_SOULSHOT 3
 #define VOID_BEAM_MODE_SINGLE 1
 #define VOID_BEAM_MODE_SPARK 2
 #define TELO_EXPOSED_BONUS 10
@@ -69,12 +68,6 @@
 			return 0
 		npc_set_mode(VOLLEY_MODE_SEEKER)
 		return 45 + bonus
-	if(!guarded)
-		npc_set_mode(VOLLEY_MODE_SOULSHOT)
-		var/list/pierce = get_impact_turfs(victim)
-		var/hostiles = npc_hostiles_in(pierce)
-		if(hostiles >= 2 && !npc_allies_in(pierce))
-			return 55 + 10 * (hostiles - 2) + bonus
 	npc_set_mode(VOLLEY_MODE_CASCADE)
 	return 60 + bonus
 
@@ -156,7 +149,6 @@
 #undef CIRCUMDATUM_BASE_SCORE
 #undef VOLLEY_MODE_CASCADE
 #undef VOLLEY_MODE_SEEKER
-#undef VOLLEY_MODE_SOULSHOT
 #undef VOID_BEAM_MODE_SINGLE
 #undef VOID_BEAM_MODE_SPARK
 #undef TELO_EXPOSED_BONUS

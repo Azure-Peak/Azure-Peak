@@ -3693,7 +3693,6 @@
 #include "code\modules\spells\spell_types\wizard\kinesis\kinetic_pulse.dm"
 #include "code\modules\spells\spell_types\wizard\kinesis\mass_fetch_repel.dm"
 #include "code\modules\spells\spell_types\wizard\kinesis\repulse.dm"
-#include "code\modules\spells\spell_types\wizard\kinesis\soulshot.dm"
 #include "code\modules\spells\spell_types\wizard\legacy_spells_unused\acid_splash.dm"
 #include "code\modules\spells\spell_types\wizard\legacy_spells_unused\arcyne_strike.dm"
 #include "code\modules\spells\spell_types\wizard\legacy_spells_unused\invisibility.dm"
