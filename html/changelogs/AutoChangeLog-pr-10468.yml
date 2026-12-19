@@ -1,0 +1,4 @@
+author: "BurpleBineapple"
+delete-after: True
+changes:
+  - bugfix: "Heavy leather and studded heartplates now use the correct leather heartplate icon."

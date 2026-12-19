@@ -74,6 +74,7 @@
 	icon_state = "stunmace0"
 	desc = "Pain is our currency here."
 	gripped_intents = null
+	special = /datum/special_intent/warhammer_swing
 	w_class = WEIGHT_CLASS_NORMAL
 	possible_item_intents = list(/datum/intent/mace/strike/stunner, /datum/intent/mace/smash/stunner)
 	wbalance = WBALANCE_NORMAL
