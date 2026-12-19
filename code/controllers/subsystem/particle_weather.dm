@@ -8,8 +8,6 @@ SUBSYSTEM_DEF(ParticleWeather)
 	var/datum/particle_weather/runningWeather
 	// var/list/next_hit = list() //Used by barometers to know when the next storm is coming
 
-	var/particles/weather/particleEffect
-	var/obj/weatherEffect
 	var/atom/movable/fog_visual/fog_visual
 	var/list/atom/movable/screen/plane_master/weather_effect/weather_planes = list()
 	var/list/atom/movable/weather_tile/weather_tiles
@@ -101,14 +99,6 @@ SUBSYSTEM_DEF(ParticleWeather)
 	elligble_weather = possible_weather
 //	next_hit = null
 
-/datum/controller/subsystem/ParticleWeather/proc/getweatherEffect()
-	if(!weatherEffect)
-		weatherEffect = new /obj()
-		weatherEffect.particles = particleEffect
-		weatherEffect.filters += filter(type="alpha", render_source=WEATHER_RENDER_TARGET)
-		weatherEffect.mouse_opacity = MOUSE_OPACITY_TRANSPARENT
-	return weatherEffect
-
 /datum/controller/subsystem/ParticleWeather/proc/get_fog_visual()
 	if(!fog_visual)
 		fog_visual = new
@@ -163,27 +153,9 @@ SUBSYSTEM_DEF(ParticleWeather)
 	for(var/atom/movable/weather_tile/tile as anything in weather_tiles)
 		tile.clear()
 
-/datum/controller/subsystem/ParticleWeather/proc/SetparticleEffect(particles/P, blend_type, filter_type, color, secondary_filter_type)
-	particleEffect = P
-	weatherEffect.particles = particleEffect
-	if(color)
-		weatherEffect.color = color
-	if(!blend_type)
-		weatherEffect.blend_mode = BLEND_DEFAULT
-	else
-		weatherEffect.blend_mode = blend_type
-	weatherEffect.filters = list()
-	weatherEffect.filters += filter(type="alpha", render_source=WEATHER_RENDER_TARGET)
-	if(filter_type)
-		weatherEffect.filters += filter_type
-	if(secondary_filter_type)
-		weatherEffect.filters += secondary_filter_type
-
 /datum/controller/subsystem/ParticleWeather/proc/stopWeather()
 	for(var/obj/act_on as anything in GLOB.weather_act_upon_list)
 		act_on.weather = FALSE
 	clear_fog()
 	clear_weather_tiles()
-	weatherEffect.particles = null
 	QDEL_NULL(runningWeather)
-	QDEL_NULL(particleEffect)

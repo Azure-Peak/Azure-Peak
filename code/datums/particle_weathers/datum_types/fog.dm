@@ -50,7 +50,7 @@
 /atom/movable/fog_visual/Initialize(mapload)
 	. = ..()
 	var/list/view_size = getviewsize(world.view)
-	pixel_x = -((view_size[1] - 1) / 2) * world.icon_size - WEATHER_EFFECT_SCREEN_OFFSET_X
+	pixel_x = -((view_size[1] - 1) / 2) * world.icon_size
 	pixel_y = -((view_size[2] - 1) / 2) * world.icon_size
 	layers = list(
 		new /atom/movable/fog_layer(null, "fog1", FOG_SCROLL_TIME_NEAR),

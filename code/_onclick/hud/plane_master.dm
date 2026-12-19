@@ -297,7 +297,6 @@
 	name = "weather effect plane master"
 	plane = WEATHER_EFFECT_PLANE
 	blend_mode = BLEND_OVERLAY
-	screen_loc = WEATHER_EFFECT_SCREEN_LOC
 	//render_relay_plane = RENDER_PLANE_GAME
 
 /atom/movable/screen/plane_master/weather_effect/Initialize(mapload)
