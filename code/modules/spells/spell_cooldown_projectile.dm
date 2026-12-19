@@ -71,7 +71,7 @@
 		var/mob/living/caster = owner
 		var/obj/projectile/active_type = active_projectile_type()
 		var/datum/npc_tactics/tactics = caster.get_npc_tactics()
-		target = caster.get_ranged_lead_turf(target, aim_locked_turf, initial(active_type.speed), caster.STAINT, CASTER_NPC_LEAD_ERROR_BONUS) || target
+		target = caster.get_ranged_lead_turf(target, aim_locked_turf, initial(active_type.speed), caster.STAINT, tactics.spell_aim_error) || target
 
 	fire_projectile(target)
 	aim_locked_turf = null
