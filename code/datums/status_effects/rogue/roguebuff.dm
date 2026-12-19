@@ -248,6 +248,8 @@
 			PM.backdrop(owner)
 			PM = locate(/atom/movable/screen/plane_master/game_world_above) in owner.client.screen
 			PM.backdrop(owner)
+			PM = locate(/atom/movable/screen/plane_master/canopy) in owner.client.screen
+			PM.backdrop(owner)
 			owner.add_stress(/datum/stressevent/high)
 
 /datum/status_effect/buff/druqks/on_remove()
@@ -258,6 +260,8 @@
 			PM = locate(/atom/movable/screen/plane_master/game_world_fov_hidden) in owner.client.screen
 			PM.backdrop(owner)
 			PM = locate(/atom/movable/screen/plane_master/game_world_above) in owner.client.screen
+			PM.backdrop(owner)
+			PM = locate(/atom/movable/screen/plane_master/canopy) in owner.client.screen
 			PM.backdrop(owner)
 			owner.remove_stress(/datum/stressevent/high)
 
@@ -368,6 +372,8 @@
 			PM.backdrop(owner)
 			PM = locate(/atom/movable/screen/plane_master/game_world_above) in owner.client.screen
 			PM.backdrop(owner)
+			PM = locate(/atom/movable/screen/plane_master/canopy) in owner.client.screen
+			PM.backdrop(owner)
 
 /datum/status_effect/buff/weed/on_remove()
 	if(owner?.client)
@@ -377,6 +383,8 @@
 			PM = locate(/atom/movable/screen/plane_master/game_world_fov_hidden) in owner.client.screen
 			PM.backdrop(owner)
 			PM = locate(/atom/movable/screen/plane_master/game_world_above) in owner.client.screen
+			PM.backdrop(owner)
+			PM = locate(/atom/movable/screen/plane_master/canopy) in owner.client.screen
 			PM.backdrop(owner)
 
 	. = ..()
