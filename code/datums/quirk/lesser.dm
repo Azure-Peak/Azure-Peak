@@ -33,14 +33,6 @@
 	added_traits = list(TRAIT_UNSEEMLY)
 	ui_fa_icon = "eye-slash"
 
-/datum/quirk/tainted
-	name = "Tainted"
-	desc = "My lux bears some manner of curse; it cannot be safely transplanted."
-	mechdesc = "You will be unable to donate lux to revive others."
-	added_traits = list(TRAIT_TAINTEDLUX)
-	restricted_species = list(/datum/species/tieberian, /datum/species/construct/metal)
-	ui_fa_icon = "circle-half-stroke"
-
 /datum/quirk/outdoorsman
 	name = "Outdoorsy"
 	desc = "I feel at home in the wyld. Sleeping in tree branches is almost as comfortable as a bed to me."
@@ -69,18 +61,6 @@
 	desc = "For one reason or another, I've a nocturnal sleep cycle."
 	added_traits = list(TRAIT_NIGHT_OWL_LESSER)
 	ui_fa_icon = "moon"
-
-/datum/quirk/nistean
-	name = "Nistean"
-	desc = "For religious or digestive reasons, I've sworn off meat. Abyssor's gifts, however, are fair game."
-	added_traits = list(TRAIT_NISTEAN)
-	ui_fa_icon = "fish-fins"
-
-/datum/quirk/vegan
-	name = "Végétal" // it's otavan. why? was a suggestion, and it fits best with genesism as a religious thing (loving all creation or w/e as opposed to "dendor wants us to eat each other")
-	desc = "For religious or digestive reasons, I've sworn off meat, dairy, and everything else that comes from animals."
-	added_traits = list(TRAIT_VEGAN) // this is really, _really_ restrictive - it's genuinely kind of impressive to stick to this?
-	ui_fa_icon = "seedling"
 
 /datum/quirk/nihilist
 	name = "Nihilist"

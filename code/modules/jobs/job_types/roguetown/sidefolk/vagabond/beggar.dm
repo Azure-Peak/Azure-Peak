@@ -31,19 +31,7 @@
 	if(prob(10))
 		cloak = /obj/item/clothing/cloak/raincloak/brown
 
-	if(should_wear_femme_clothes(H))
-		armor = /obj/item/clothing/suit/roguetown/shirt/rags
-	else if(should_wear_masc_clothes(H))
-		armor = null
-		pants = /obj/item/clothing/under/roguetown/tights/vagrant
-
-		if(prob(50))
-			pants = /obj/item/clothing/under/roguetown/tights/vagrant/l
-
-		shirt = /obj/item/clothing/suit/roguetown/shirt/undershirt/vagrant
-
-		if(prob(50))
-			shirt = /obj/item/clothing/suit/roguetown/shirt/undershirt/vagrant/l
+	//inheret our lower clothing
 
 	if(prob(5))
 		r_hand = /obj/item/rogueweapon/mace/woodclub

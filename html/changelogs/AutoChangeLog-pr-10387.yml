@@ -1,0 +1,4 @@
+author: "WeNeedMorePhoron"
+delete-after: True
+changes:
+  - rscadd: "In combat mode, you will now be able to see sprites of other mobs hiding under multiple tile shrooms or trees and click through to them whether it is with melee or ranged attacks. This will not apply to statue or any other items."

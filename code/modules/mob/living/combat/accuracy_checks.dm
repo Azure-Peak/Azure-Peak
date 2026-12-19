@@ -19,7 +19,7 @@
 	if(check_zone(zone) == zone)
 		chance2hit += ACC_MAJOR_ZONE_BONUS
 
-	if(check_face_subzone(zone))
+	if(check_face_subzone(zone, check_head = FALSE))
 		chance2hit -= ACC_FACE_SUBZONE_PENALTY
 
 	if(user.STAPER > 10)

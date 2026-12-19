@@ -509,3 +509,52 @@
   - rscadd: The job title for Routier is singular now, rather than plural
   WeNeedMorePhoron:
   - rscdel: Bombs thrown by non-ckey mobs no longer post admin log
+2026-12-18:
+  BobProductive:
+  - bugfix: Fixes more places where climbing gear could break
+  FreeStylaLT:
+  - rscadd: Fine Sash to Triumph and Donator loadout.
+  - rscadd: Three new items to the Donator loadout (Ragged Longcoat / Frayed Longcoat
+      / Harlotous Toga)
+  - qol: Clarified the names of the newly added toga / longcoats for their bodytype
+      compatibility.
+  - bugfix: Fixed an overlooked riposte and swingdelay interaction.
+  OrbisAnima:
+  - qol: Mortar capacity buffed to 120. Juicing stuff now results in 30 units instead
+      of 25.
+  - rscadd: Sugar, Pepper and Peppercorn now can be grinded to get their reagents,
+      should you desire it.
+  WeNeedMorePhoron:
+  - rscadd: Saddleborn, and class mount now starts branded to their owner and with
+      breeding off.
+  - rscadd: Platter with food cannot be carried in container.
+  - rscadd: Make tray a non-grid container with 12 slots that can carry platter.
+  - rscadd: Trays cannot be carried on belt anymore
+  - rscdel: Removed Enchanter Apprentice to reduce the proliferation of enchantment
+      without being a magical role.
+  - rscadd: Added Familiar Bond lesser quirk which allows you to summon a familiar
+      without needing enchantment apprentice.
+  - rscadd: Reworked Bone Cataclysm to be weaker and not apply clickCD and exposed
+      for 8 / 10 seconds while sending splinters, instead having a fuse time of 3
+      seconds and inflicting a large contained explosion. It will also affect its
+      caster.
+  changelingonberry:
+  - qol: Examining an item shows the space it takes in the inventory grid instead
+      of pixel sizes.
+  - rscdel: Items no longer receive the "scavenged" prefix.
+  chaoko99:
+  - rscadd: Genitals now use the same colors as the human mob.
+  jinxynii:
+  - rscadd: Added a second player to the Violet Silk Gown donator slot
+  kilozombie:
+  - qol: Acolyte and Templar have new class descriptions (nothing else is altered)
+2026-12-19:
+  JustSomeGal:
+  - rscadd: The Altar of the Ten now shows what path the church is following when
+      examined
+  changelingonberry:
+  - bugfix: The head is no longer counted as a face subzone for accuracy calculations.
+  - bugfix: Ignition miracle has a cooldown when used on turfs now.
+  mumblemancer:
+  - image: minds eye expended telescope effect now has a little spyglass icon :)
+  - image: zuranus's negative debuff is now set to zizospite

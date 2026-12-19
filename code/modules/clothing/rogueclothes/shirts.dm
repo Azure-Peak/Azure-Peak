@@ -1065,6 +1065,16 @@
 	salvage_result = /obj/item/natural/silk
 	salvage_amount = 2
 
+/obj/item/clothing/suit/roguetown/shirt/noble
+	slot_flags = ITEM_SLOT_SHIRT|ITEM_SLOT_ARMOR
+	name = "imperial shirt"
+	desc = "A silken shirt oft worn by the upper classes."
+	icon = 'icons/roguetown/clothing/shirts.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/onmob/shirts.dmi'
+	sleeved = 'icons/roguetown/clothing/onmob/helpers/sleeves_shirts.dmi'
+	icon_state = "fancyshirt"
+	item_state = "fancyshirt"
+
 /obj/item/clothing/suit/roguetown/shirt/tunic/thinwinterdress/triumph
 	detail_color = CLOTHING_BLACK
 	color = CLOTHING_BLACK
