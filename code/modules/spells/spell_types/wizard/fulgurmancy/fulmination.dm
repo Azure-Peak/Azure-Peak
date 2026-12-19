@@ -76,7 +76,7 @@
 	if(!centerpoint)
 		return
 	playsound(centerpoint, 'sound/magic/lightning.ogg', 100, TRUE, 8)
-	var/static/list/random_zones = list(BODY_ZONE_HEAD, BODY_ZONE_L_ARM, BODY_ZONE_R_ARM)
+	var/aim_zone = caster?.zone_selected || BODY_ZONE_CHEST
 	for(var/turf/T as anything in get_visible_area_turfs(centerpoint, radius))
 		new /obj/effect/temp_visual/thunderstrike_actual(T)
 		T.fire_act(maxlevel = 1)
@@ -92,7 +92,7 @@
 				L.visible_message(span_warning("[L] weathers the lightning strike!"))
 				continue
 			if(!QDELETED(caster) && ishuman(L))
-				if(arcyne_strike(caster, L, null, damage, pick(random_zones), \
+				if(arcyne_strike(caster, L, null, damage, aim_zone, \
 					BCLASS_BURN, spell_name = spell_name, \
 					damage_type = BURN, \
 					skip_animation = TRUE, intdamage_mult = intdamage_mult) == ARCYNE_STRIKE_WARDED)

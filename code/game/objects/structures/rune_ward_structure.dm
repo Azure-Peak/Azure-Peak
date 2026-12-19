@@ -18,6 +18,7 @@
 	var/owner_name = "unknown"
 	var/owner_ckey = "unknown"
 	var/checks_antimagic = TRUE
+	var/aim_zone = BODY_ZONE_CHEST
 
 /obj/structure/rune_ward/Crossed(atom/movable/AM)
 	if(ismob(AM))
@@ -123,7 +124,7 @@
 	L.apply_slowdown(7 SECONDS)
 	var/mob/living/carbon/human/owner = owner_ref?.resolve()
 	if(ishuman(owner) && ishuman(L))
-		arcyne_strike(owner, L, null, rune_damage, BODY_ZONE_CHEST, \
+		arcyne_strike(owner, L, null, rune_damage, aim_zone, \
 			BCLASS_STAB, armor_penetration = PEN_HEAVY, spell_name = "Force Rune", \
 			damage_type = BRUTE, skip_animation = TRUE, SPELL_STRIKE_SCALING)
 	else

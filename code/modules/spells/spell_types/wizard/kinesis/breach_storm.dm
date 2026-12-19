@@ -85,8 +85,7 @@
 /datum/action/cooldown/spell/breach_storm/proc/storm_strike(turf/strike_centre, list/strike_turfs, mob/living/carbon/human/caster)
 	if(QDELETED(src) || QDELETED(caster))
 		return
-	var/static/list/strike_zones = list(BODY_ZONE_HEAD, BODY_ZONE_CHEST, BODY_ZONE_L_ARM, BODY_ZONE_R_ARM)
-	var/zone = pick(strike_zones)
+	var/zone = caster.zone_selected || BODY_ZONE_CHEST
 	kinetic_impact_sound(strike_centre, strike_volume)
 	for(var/turf/T as anything in strike_turfs)
 		kinetic_breach(src, T, caster, breach_damage, null, zone, 0)
