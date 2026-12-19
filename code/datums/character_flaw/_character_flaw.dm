@@ -1045,3 +1045,35 @@ GLOBAL_LIST_INIT(averse_factions, list(
 	desc = "Something lingers in my blood that the Inquisition's instruments are quick to mistake for a curse."
 	ui_fa_icon = "vial"
 	needs_extra_vice = TRUE
+
+/datum/charflaw/nistean
+	name = "Nistean"
+	desc = "For religious or digestive reasons, I've sworn off meat. Abyssor's gifts, however, are fair game."
+	ui_fa_icon = "fish-fins"
+	needs_extra_vice = TRUE
+
+/datum/charflaw/nistean/on_mob_creation(mob/user)
+	. = ..()
+	ADD_TRAIT(user, TRAIT_NISTEAN, "[type]")
+
+/datum/charflaw/vegan
+	name = "Végétal"
+	desc = "For religious or digestive reasons, I've sworn off meat, dairy, and everything else that comes from animals."
+	ui_fa_icon = "seedling"
+	needs_extra_vice = TRUE
+
+/datum/charflaw/vegan/on_mob_creation(mob/user)
+	. = ..()
+	ADD_TRAIT(user, TRAIT_VEGAN, "[type]")
+
+/datum/charflaw/tainted
+	name = "Tainted"
+	desc = "My lux bears some manner of curse; it cannot be safely transplanted. You will be unable to donate lux to revive others."
+	restricted_species = list(/datum/species/tieberian, /datum/species/construct/metal)
+	ui_fa_icon = "circle-half-stroke"
+	needs_extra_vice = TRUE
+
+/datum/charflaw/tainted/on_mob_creation(mob/user)
+	. = ..()
+	ADD_TRAIT(user, TRAIT_TAINTEDLUX, "[type]")
+
