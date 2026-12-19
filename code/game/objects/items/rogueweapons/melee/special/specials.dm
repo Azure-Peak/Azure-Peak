@@ -79,6 +79,7 @@
 	wbalance = WBALANCE_NORMAL
 	minstr = 5
 	wdefense = 0
+	special = /datum/special_intent/warhammer_swing
 	var/charge = 100
 	var/on = FALSE
 
