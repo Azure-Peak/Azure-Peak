@@ -1,7 +1,7 @@
 /datum/action/cooldown/spell/projectile/greater_ball_lightning
 	button_icon = 'icons/mob/actions/mage_fulgurmancy.dmi'
 	name = "Greater Ball Lightning"
-	desc = "Release a great, slow ball of lightning that zaps everyone within three paces of it and stops on the first one it strikes, burning them heavily. It spares you for its first three paces of travel. When it stops, it will leave a lingering field of lightning that hits everyone, you included."
+	desc = "Release a great, slow ball of lightning that zaps the two nearest within three paces of it and stops on the first one it strikes, burning them heavily. It spares you for its first three paces of travel. When it stops, it will leave a lingering field of lightning that zaps the two nearest, you included."
 	button_icon_state = "greater_thunderstrike"
 	sound = 'sound/magic/lightning.ogg'
 	spell_color = GLOW_COLOR_LIGHTNING
@@ -39,7 +39,7 @@
 	light_outer_range = 6
 	damage = SPELL_DMG(110)
 	zap_name = "Greater Ball Lightning"
-	zap_damage = SPELL_DMG(30)
+	zap_damage = SPELL_DMG(35)
 	zap_radius = 3
 	caster_safe_distance = 3
 	linger_time = 8 SECONDS

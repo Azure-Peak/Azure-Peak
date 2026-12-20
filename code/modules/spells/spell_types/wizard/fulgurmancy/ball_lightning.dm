@@ -1,7 +1,7 @@
 /datum/action/cooldown/spell/projectile/ball_lightning
 	button_icon = 'icons/mob/actions/mage_fulgurmancy.dmi'
 	name = "Ball Lightning"
-	desc = "Release a slow ball of lightning that stop on the first obstacle or person in its path. It will zap everyone within 2 paces of it, you included, except for the first 2 tile of travel. When it stops, it will leave a lingering field of lighting that hits everyone, caster included."
+	desc = "Release a slow ball of lightning that stops on the first obstacle or person in its path. It will zap the nearest two people within 2 paces of it, you included, except for the first 2 tiles of travel. When it stops, it will leave a lingering field of lightning that zaps the two nearest, caster included."
 	button_icon_state = "ball_lightning"
 	sound = 'sound/magic/lightning.ogg'
 	spell_color = GLOW_COLOR_LIGHTNING
@@ -74,8 +74,9 @@
 	movement_type = UNSTOPPABLE
 	flag = "fire"
 	var/zap_name = "Ball Lightning"
-	var/zap_damage = SPELL_DMG(20)
+	var/zap_damage = SPELL_DMG(25)
 	var/zap_radius = 2
+	var/zap_targets = 2
 	var/caster_safe_distance = 2
 	var/zap_interval = 1 SECONDS
 	var/list/last_zapped = list()
@@ -147,9 +148,17 @@
 	if(!here)
 		return
 	var/spare_caster = !lingering && (!starting || get_dist(starting, here) <= caster_safe_distance)
-	for(var/mob/living/L in get_hear(lingering ? linger_radius : zap_radius, here))
+	var/list/candidates = list()
+	for(var/mob/living/L in shuffle(get_hear(lingering ? linger_radius : zap_radius, here)))
 		if(L.stat == DEAD || (spare_caster && L == firer))
 			continue
+		candidates[L] = get_dist(here, L)
+	sortTim(candidates, associative = TRUE)
+	var/arcs = 0
+	for(var/mob/living/L as anything in candidates)
+		if(arcs >= zap_targets)
+			break
+		arcs++
 		var/last = last_zapped[L]
 		if(last && world.time < last + zap_interval)
 			continue
