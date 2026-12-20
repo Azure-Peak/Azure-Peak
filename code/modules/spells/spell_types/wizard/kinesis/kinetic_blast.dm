@@ -40,6 +40,7 @@
 	var/beat_warning = TELEGRAPH_DODGEABLE
 	var/beat_volume = 80
 	var/list/beat_patterns = list("plus", "cross", "even", "odd", "star")
+	var/max_hits_per_target = 2
 
 /datum/action/cooldown/spell/kinetic_blast/get_impact_turfs(atom/center)
 	var/turf/centre = get_turf(center)
@@ -75,23 +76,48 @@
 		return FALSE
 
 	var/list/order = shuffle(beat_patterns)
-	start_beat(centre, pattern_turfs(centre, order[1]), H)
+	var/list/struck = list()
+	var/list/guarded = list()
+	start_beat(centre, pattern_turfs(centre, order[1]), H, struck, guarded)
 	for(var/i in 2 to length(order))
-		addtimer(CALLBACK(src, PROC_REF(start_beat), centre, pattern_turfs(centre, order[i]), H), (i - 1) * beat_interval)
+		addtimer(CALLBACK(src, PROC_REF(start_beat), centre, pattern_turfs(centre, order[i]), H, struck, guarded), (i - 1) * beat_interval)
 	return TRUE
 
-/datum/action/cooldown/spell/kinetic_blast/proc/start_beat(turf/centre, list/pattern, mob/living/carbon/human/caster)
+/datum/action/cooldown/spell/kinetic_blast/proc/start_beat(turf/centre, list/pattern, mob/living/carbon/human/caster, list/struck, list/guarded)
 	if(QDELETED(src) || QDELETED(caster))
 		return
 	for(var/turf/T as anything in pattern)
 		new /obj/effect/temp_visual/telegraph/kinesis(T, beat_warning)
 	playsound(centre, 'sound/magic/gravity.ogg', 40, TRUE, soundping = FALSE)
-	addtimer(CALLBACK(src, PROC_REF(beat_strike), centre, pattern, caster), beat_warning)
+	addtimer(CALLBACK(src, PROC_REF(beat_strike), centre, pattern, caster, struck, guarded), beat_warning)
 
-/datum/action/cooldown/spell/kinetic_blast/proc/beat_strike(turf/centre, list/pattern, mob/living/carbon/human/caster)
+/datum/action/cooldown/spell/kinetic_blast/proc/beat_strike(turf/centre, list/pattern, mob/living/carbon/human/caster, list/struck, list/guarded)
 	if(QDELETED(src) || QDELETED(caster))
 		return
 	kinetic_impact_sound(centre, beat_volume)
 	for(var/turf/T as anything in pattern)
 		new /obj/effect/temp_visual/kinetic_cross(T)
-		kinetic_force_tile(src, T, caster, blast_damage, caster.zone_selected, MT_KINETIC_BLAST_ADAPTATION)
+		kinetic_structure_damage(T, blast_damage)
+		for(var/mob/living/L in T)
+			if(L.stat == DEAD || guarded[L])
+				continue
+			var/adapted = L.kinetic_adaptation_left(MT_KINETIC_BLAST_ADAPTATION)
+			if(adapted)
+				L.balloon_alert_to_viewers("<font color='[GLOW_COLOR_KINESIS]'>force adapted ([round(adapted / 10)]s)!</font>")
+				continue
+			if(L.anti_magic_check())
+				L.visible_message(span_warning("The force fades away around [L]!"))
+				playsound(get_turf(L), 'sound/magic/magic_nulled.ogg', 100)
+				continue
+			if(spell_guard_check(L, TRUE))
+				guarded[L] = TRUE
+				L.visible_message(span_warning("[L] stands firm against the force!"))
+				continue
+			if(arcyne_strike(caster, L, null, blast_damage, caster.zone_selected || BODY_ZONE_CHEST, BCLASS_BLUNT, \
+				spell_name = name, damage_type = BRUTE, \
+				skip_animation = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)
+				continue
+			new /obj/effect/temp_visual/spell_impact(get_turf(L), spell_color, spell_impact_intensity)
+			struck[L] = struck[L] + 1
+			if(struck[L] >= max_hits_per_target)
+				L.mob_timers[MT_KINETIC_BLAST_ADAPTATION] = world.time

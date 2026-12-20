@@ -81,33 +81,6 @@
 			. |= next
 			current = next
 
-/proc/kinetic_force_tile(datum/action/cooldown/spell/source, turf/T, mob/living/caster, damage, def_zone, adapt_key)
-	if(QDELETED(source) || QDELETED(caster) || !T)
-		return
-	kinetic_structure_damage(T, damage)
-	for(var/mob/living/L in T)
-		if(L.stat == DEAD)
-			continue
-		if(adapt_key)
-			var/adapted = L.kinetic_adaptation_left(adapt_key)
-			if(adapted)
-				L.balloon_alert_to_viewers("<font color='[GLOW_COLOR_KINESIS]'>force adapted ([round(adapted / 10)]s)!</font>")
-				continue
-		if(L.anti_magic_check())
-			L.visible_message(span_warning("The force fades away around [L]!"))
-			playsound(get_turf(L), 'sound/magic/magic_nulled.ogg', 100)
-			continue
-		if(source.spell_guard_check(L, TRUE))
-			L.visible_message(span_warning("[L] stands firm against the force!"))
-			continue
-		if(arcyne_strike(caster, L, null, damage, def_zone || BODY_ZONE_CHEST, BCLASS_BLUNT, \
-			spell_name = source.name, damage_type = BRUTE, \
-			skip_animation = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)
-			continue
-		new /obj/effect/temp_visual/spell_impact(get_turf(L), source.spell_color, source.spell_impact_intensity)
-		if(adapt_key)
-			L.mob_timers[adapt_key] = world.time
-
 /proc/kinetic_breach(datum/action/cooldown/spell/source, turf/T, mob/living/caster, damage, intdamage_factor, def_zone, volume = 100)
 	if(QDELETED(source) || QDELETED(caster) || !T)
 		return
