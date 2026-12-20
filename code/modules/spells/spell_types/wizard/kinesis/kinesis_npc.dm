@@ -87,7 +87,7 @@
 
 /datum/action/cooldown/spell/kinetic_blast/npc_use_chance(atom/target)
 	var/mob/living/victim = target
-	if(!isliving(victim) || victim.kinetic_adaptation_left(MT_KINETIC_BLAST_ADAPTATION))
+	if(!isliving(victim))
 		return 0
 	var/list/area = get_impact_turfs(victim)
 	if(npc_allies_in(area))

@@ -216,7 +216,6 @@
 // Kinesis Specific constants
 #define KINETIC_ADAPTATION_COOLDOWN 15 SECONDS
 #define MT_KINETIC_ADAPTATION "kinetic_adaptation"
-#define MT_KINETIC_BLAST_ADAPTATION "kinetic_blast_adaptation"
 
 // Temporary — move back to components.dm once PR #6301 merges
 #define COMSIG_MOB_KICKED_SUCCESSFUL "mob_kicked_successful" //from /mob/living/proc/try_kick(). Sent to target after a kick lands (past dodge/parry).
