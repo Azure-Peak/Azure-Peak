@@ -53,6 +53,9 @@
 	desc = ""
 	icon_state = "drake_statue_falling"
 
+/obj/structure/fluff/paper
+	abstract_type = /obj/structure/fluff/paper
+
 /obj/structure/fluff/paper/corner
 	icon_state = "papercorner"
 

@@ -10,7 +10,7 @@
 	if(!directory_path)
 		directory_path = default_location
 	for(var/file_path in flist(directory_path))
-		if(findtext(file_path, ".dmi"))
+		if(copytext(file_path, -4) == ".dmi")
 			for(var/sprite_icon in icon_states("[directory_path][file_path]", 1)) //2nd arg = 1 enables 64x64+ icon support, otherwise you'll end up with "sword0_1" instead of "sword"
 				possible_icon_states[sprite_icon] += list("[directory_path][file_path]")
 		else

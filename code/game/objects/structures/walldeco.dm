@@ -207,6 +207,9 @@
 	a city's garrison."
 	icon_state = "wallshield"
 
+/obj/structure/fluff/walldeco/sign
+	abstract_type = /obj/structure/fluff/walldeco/sign
+
 /obj/structure/fluff/walldeco/sign/merchantsign
 	name = "merchant shop sign"
 	icon_state = "shopsign_merchant_right"
