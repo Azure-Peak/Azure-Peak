@@ -162,9 +162,10 @@
 	if(L.anti_magic_check())
 		L.visible_message(span_warning("The arc scatters around [L]!"))
 		return
-	var/mob/living/carbon/human/caster = firer
-	if(L.guard_deflect_spell(zap_name, TRUE, caster, punish_caster = FALSE))
+	if(L.has_status_effect(/datum/status_effect/buff/clash) || L.has_status_effect(/datum/status_effect/buff/parry_buffer))
+		L.visible_message(span_warning("[L] guards against the arc!"))
 		return
+	var/mob/living/carbon/human/caster = firer
 	if(istype(caster) && ishuman(L))
 		if(arcyne_strike(caster, L, null, zap_damage, def_zone || BODY_ZONE_CHEST, BCLASS_BURN, \
 			spell_name = zap_name, damage_type = BURN, \
