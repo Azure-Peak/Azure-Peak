@@ -2,7 +2,7 @@
 	button_icon = 'icons/mob/actions/roguespells.dmi'
 	name = "Kinetic Blast"
 	expose_caster_on_deflect = FALSE
-	desc = "Bombard an area with crosses of force that spiral randomly and hit in a diagonal or straight line. The center will always be struck, it is heavily telegraphed and can be avoided. It will strike three times. "
+	desc = "Bombard an area with crosses of force that spiral randomly and hit in a diagonal or straight line. The center will always be struck, it is heavily telegraphed and can be avoided. It will strike five times, using different patterns. The same spell can only hit the same person twice."
 	button_icon_state = "hierophant"
 	sound = 'sound/magic/repulse.ogg'
 	spell_color = GLOW_COLOR_KINESIS
@@ -94,4 +94,4 @@
 	kinetic_impact_sound(centre, beat_volume)
 	for(var/turf/T as anything in pattern)
 		new /obj/effect/temp_visual/kinetic_cross(T)
-		kinetic_force_tile(src, T, caster, blast_damage, caster.zone_selected)
+		kinetic_force_tile(src, T, caster, blast_damage, caster.zone_selected, MT_KINETIC_BLAST_ADAPTATION)
