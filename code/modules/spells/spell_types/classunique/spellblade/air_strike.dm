@@ -218,7 +218,7 @@
 	switch(blade_class)
 		if(BCLASS_STAB, BCLASS_PICK)
 			return get_forward_line(origin, facing, 3)
-		if(BCLASS_BLUNT, BCLASS_SMASH)
+		if(BCLASS_BLUNT, BCLASS_SMASH, BCLASS_CHOP)
 			return list(origin)
 	return get_perpendicular_line(origin, facing)
 
@@ -226,7 +226,7 @@
 	switch(blade_class)
 		if(BCLASS_STAB, BCLASS_PICK)
 			return stab_damage
-		if(BCLASS_BLUNT, BCLASS_SMASH)
+		if(BCLASS_BLUNT, BCLASS_SMASH, BCLASS_CHOP)
 			return blunt_damage
 	return cut_damage
 
