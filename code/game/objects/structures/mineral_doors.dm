@@ -628,87 +628,10 @@
 		to_chat(user, "<span class='warning'>The lock to this door is broken.</span>")
 		user.changeNext_move(CLICK_CD_INTENTCAP)
 	else
-		var/lockprogress = 0
-		var/locktreshold = lock_strength
-
-		var/obj/item/lockpick/P = I
-		var/mob/living/L = user
-
-		var/pickskill = user.get_skill_level(/datum/skill/misc/lockpicking)
-		var/perbonus = L.STAPER/5
-		var/picktime = 70
-		var/pickchance = 35
-		var/moveup = 10
-
-		var/silentpick = HAS_TRAIT(user, TRAIT_SILENT_LOCKPICK)
-		var/gildedeyes = HAS_TRAIT(user, TRAIT_GILDED_SIGHT)
-
-		picktime -= (pickskill * 10)
-		picktime = clamp(picktime, 10, 70)
-
-		moveup += (pickskill * 3)
-		moveup = clamp(moveup, 10, 30)
-
-		pickchance += pickskill * 10
-		pickchance += perbonus
-		pickchance *= P.picklvl
-		pickchance = clamp(pickchance, 1, 95)
-
-		if (lockdifficulty > 1) //each time the difficulty goes up, the harder the lock
-			picktime = picktime+(10*lockdifficulty)//add a flat 10 per level
-			pickchance = pickchance/(lockdifficulty*0.75)//reduce the chance by .75 per level
-
-		if(lockdifficulty > 2 && P.picklvl < 1) //disallowing lesser knock and poor locks from being used
-			to_chat(user, "<span class='warning'>my lockpick is too poor to handle this lock</span>")
-			playsound(loc, 'sound/items/pickbad.ogg', 40, TRUE)
-			I.take_damage(1, BRUTE, "blunt")
-			to_chat(user, "<span class='warning'>Clack.</span>")
+		if(!istype(user, /mob/living))
 			return
-
-		if(gildedeyes)
-			picktime = clamp(picktime, 10, 15)
-
-		if(ishuman(user))
-			var/mob/living/carbon/human/H = user
-			message_admins("[H.real_name]([key_name(user)]) is attempting to lockpick [src.name] at X:[src.x] Y:[src.y] Z:[src.z] in area: [get_area(src)] [ADMIN_JMP(src)]")
-			log_admin("[H.real_name]([key_name(user)]) is attempting to lockpick [src.name] at X:[src.x] Y:[src.y] Z:[src.z] in area: [get_area(src)]")
-
-		while(!QDELETED(I) &&(lockprogress < locktreshold))
-			if(!do_after(user, picktime, target = src))
-				break
-			if(prob(pickchance))
-				lockprogress += moveup
-				if(silentpick)
-					playsound(src.loc, pick('sound/items/pickgood1.ogg','sound/items/pickgood2.ogg'), 2, TRUE)
-				else
-					playsound(src.loc, pick('sound/items/pickgood1.ogg','sound/items/pickgood2.ogg'), 5, TRUE)
-				to_chat(user, "<span class='warning'>Click...</span>")
-				if(L.mind)
-					add_sleep_experience(L, /datum/skill/misc/lockpicking, L.STAINT/2)
-				if(lockprogress >= locktreshold)
-					to_chat(user, "<span class='deadsay'>The locking mechanism gives.</span>")
-					if(ishuman(user))
-						var/mob/living/carbon/human/H = user
-						message_admins("[H.real_name]([key_name(user)]) successfully lockpicked [src.name] & [locked ? "unlocked" : "locked"] it at X:[src.x] Y:[src.y] Z:[src.z] in area: [get_area(src)] [ADMIN_JMP(src)]")
-						log_admin("[H.real_name]([key_name(user)]) successfully lockpicked [src.name] at X:[src.x] Y:[src.y] Z:[src.z] in area: [get_area(src)]")
-						record_featured_stat(FEATURED_STATS_CRIMINALS, user)
-						record_round_statistic(STATS_LOCKS_PICKED)
-						var/obj/effect/track/structure/new_track = SStracks.get_track(/obj/effect/track/structure, get_turf(src))
-						new_track.handle_creation(user)
-					lock_toggle(user, LOCK_PICKED)
-					break
-				else
-					continue
-			else
-				if(silentpick)
-					playsound(loc, 'sound/items/pickbad.ogg', 2, TRUE)
-				else
-					playsound(loc, 'sound/items/pickbad.ogg', 40, TRUE)
-				I.take_damage(1, BRUTE, "blunt")
-				to_chat(user, "<span class='warning'>Clack.</span>")
-				add_sleep_experience(L, /datum/skill/misc/lockpicking, L.STAINT/4)
-				continue
-		return
+		var/mob/living/H = user
+		H.try_pick(src, I, lockdifficulty)
 
 /obj/structure/mineral_door/attack_right(mob/user)
 	user.changeNext_move(CLICK_CD_FAST)
