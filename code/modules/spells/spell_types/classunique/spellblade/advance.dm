@@ -159,7 +159,7 @@
 	return TRUE
 
 /datum/action/cooldown/spell/advance/proc/can_leap_into(turf/T)
-	if(!T || T.density)
+	if(!T || T.density || T.GetComponent(/datum/component/active_evade))
 		return FALSE
 	for(var/obj/structure/S in T.contents)
 		if(S.density && !S.climbable)

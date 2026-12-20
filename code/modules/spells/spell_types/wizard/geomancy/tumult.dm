@@ -90,7 +90,8 @@
 /datum/action/cooldown/spell/tumult/proc/cairn_turfs(turf/center)
 	. = list()
 	for(var/turf/T in get_hear(impact_radius, center))
-		. += T
+		if(T && !T.GetComponent(/datum/component/active_evade))
+			. += T
 
 /datum/action/cooldown/spell/tumult/get_impact_turfs(atom/center)
 	var/turf/epicenter = get_turf(center)

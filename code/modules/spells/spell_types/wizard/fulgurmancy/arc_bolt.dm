@@ -51,7 +51,8 @@
 	if(!epicenter || !initial(bolt.arcs))
 		return
 	for(var/turf/T in view(ARC_BOLT_JUMP_RANGE, epicenter))
-		. += T
+		if(T && !T.GetComponent(/datum/component/active_evade))
+			. += T
 	. -= get_turf(owner)
 
 /datum/action/cooldown/spell/projectile/arc_bolt/get_spell_statistics(mob/living/user)

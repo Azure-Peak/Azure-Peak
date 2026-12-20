@@ -55,6 +55,9 @@
 		if("single")
 			epicenter = get_turf_in_angle(Get_Angle(start, epicenter), start, cast_range) || epicenter
 	. = getline(start, epicenter)
+	for(var/turf/T in .)
+		if(T && T.GetComponent(/datum/component/active_evade))
+			. -= T
 	. -= start
 
 /datum/action/cooldown/spell/projectile/arcyne_volley/fire_projectile(atom/target)

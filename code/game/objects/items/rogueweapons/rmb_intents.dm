@@ -203,6 +203,7 @@
 			clicked_on = get_turf(target)
 		var/dest_dir = get_dir(origin, clicked_on)
 		move_destination = get_step(origin, dest_dir)
+		user.pass_flags |= PASSMOB	// if this works like this it'll be the best hackjob of my lyfe
 	else
 		move_destination = get_step_away(origin, get_step(origin, user.dir), 2)
 
@@ -218,6 +219,8 @@
 	if(!H.fixedeye)
 		H.nodirchange = TRUE
 	H.Move(move_destination)
+	if(!user.has_status_effect(/datum/status_effect/buff/dagger_dash))
+		user.pass_flags &= ~PASSMOB
 	if(!H.fixedeye)
 		H.nodirchange = FALSE
 
@@ -226,6 +229,10 @@
 	if(!dodge_variant)
 		H.Immobilize(0.2 SECONDS)
 
+	if(!origin.GetComponent(/datum/component/active_evade))
+		origin.AddComponent(/datum/component/active_evade, user)
+	if(!move_destination.GetComponent(/datum/component/active_evade))
+		move_destination.AddComponent(/datum/component/active_evade, user)
 
 
 /datum/rmb_intent/special

@@ -550,6 +550,26 @@
 				return FALSE
 			else
 				return TRUE
+		// Whether marked tiles slow us.
+		if(TEMPO_MARK_SLOW)
+			if(has_status_effect(/datum/status_effect/buff/tempo_one))
+				return TRUE
+			if(has_status_effect(/datum/status_effect/buff/tempo_two))
+				return FALSE
+			if(has_status_effect(/datum/status_effect/buff/tempo_three))
+				return FALSE
+			else
+				return TRUE
+		// Whether marked tiles do anything at all if stepped on.
+		if(TEMPO_MARK_EFFECT)
+			if(has_status_effect(/datum/status_effect/buff/tempo_one))
+				return TRUE
+			if(has_status_effect(/datum/status_effect/buff/tempo_two))
+				return TRUE
+			if(has_status_effect(/datum/status_effect/buff/tempo_three))
+				return FALSE
+			else
+				return TRUE
 
 
 /// A defensive boon from matching subzones.
