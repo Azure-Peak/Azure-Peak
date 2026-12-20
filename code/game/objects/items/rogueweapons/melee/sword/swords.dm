@@ -967,6 +967,19 @@
 	possible_item_intents = list(/datum/intent/sword/cut/sabre, /datum/intent/sword/thrust, /datum/intent/sword/chop/falx)
 	max_integrity = 200
 
+/obj/item/rogueweapon/sword/cutlass
+	name = "cutlass"
+	desc = "The mariner's special: a short, broad sabre with a slightly curved blade optimized for slashing."
+	icon_state = "cutlass"
+	force = 23
+	possible_item_intents = list(/datum/intent/sword/cut/sabre, /datum/intent/sword/chop)
+	gripped_intents = null
+	wdefense = 6
+	wbalance = WBALANCE_SWIFT
+	sheathe_icon = "cutlass"
+
+// Falxes.
+	// More of an Axe than a Sword, but still fittingly close to a Sabre in design.
 /obj/item/rogueweapon/sword/falx
 	name = "falx" // While uniquely forked, these are still essentially Sabres at the end of the day.
 	desc = "An unusual type of curved sword that evolved from the farmer's sickle. It has an inwards edge, making it useful for cutting and chopping, great for destroying shields and men alike."
@@ -2220,8 +2233,8 @@
 
 /obj/item/rogueweapon/sword/long/shotel
 	name = "steel shotel"
+	desc = "A curved sword of Ranesheni design, whose blade's reach happens to be deceptively long."
 	icon_state = "shotel_steel"
-	desc = "A long curved blade of Ranesheni Design."
 	possible_item_intents = list(/datum/intent/sword/cut/zwei, /datum/intent/sword/chop/shotel) //Shotels get 2 tile reach.
 	gripped_intents = list(/datum/intent/sword/cut/zwei, /datum/intent/sword/chop/shotel)
 	swingsound = BLADEWOOSH_LARGE
@@ -2528,13 +2541,3 @@
 
 // Unique Swords.
 	// For when you can't find a scabbard to sheathe your special sword into, look no further.
-/obj/item/rogueweapon/sword/cutlass
-	name = "cutlass"
-	desc = "The mariner's special: a short, broad sabre with a slightly curved blade optimized for slashing."
-	icon_state = "cutlass"
-	force = 23
-	possible_item_intents = list(/datum/intent/sword/cut/sabre, /datum/intent/sword/chop)
-	gripped_intents = null
-	wdefense = 6
-	wbalance = WBALANCE_SWIFT
-	sheathe_icon = "cutlass"
