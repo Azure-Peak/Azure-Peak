@@ -10,8 +10,7 @@ SUBSYSTEM_DEF(weather)
 
 	var/atom/movable/fog_visual/fog_visual
 	var/list/atom/movable/screen/plane_master/weather_effect/weather_planes = list()
-	var/list/atom/movable/weather_tile/weather_tiles
-	var/list/weather_tile_lattices = list(WEATHER_TILE_LATTICE_LARGE, WEATHER_TILE_LATTICE_SMALL)
+	var/atom/movable/weather_visual/weather_visual
 
 	var/list/turfs_to_process = list()
 	var/list/weathered_turfs = list()
@@ -106,8 +105,7 @@ SUBSYSTEM_DEF(weather)
 /datum/controller/subsystem/weather/proc/show_fog(color_low, color_high, max_alpha)
 	var/atom/movable/fog_visual/visual = get_fog_visual()
 	visual.show(color_low, color_high, max_alpha)
-	for(var/atom/movable/screen/plane_master/weather_effect/weather_plane as anything in weather_planes)
-		weather_plane.apply_fog_masks()
+	update_weather_masks()
 
 /datum/controller/subsystem/weather/proc/fade_fog()
 	fog_visual?.fade_out()
@@ -116,48 +114,37 @@ SUBSYSTEM_DEF(weather)
 	if(!fog_visual?.active)
 		return
 	fog_visual.clear()
+	update_weather_masks()
+
+/datum/controller/subsystem/weather/proc/get_weather_visual()
+	if(!weather_visual)
+		weather_visual = new
+	return weather_visual
+
+/datum/controller/subsystem/weather/proc/show_weather_visual(icon_large, icon_small, tier, tile_color)
+	var/atom/movable/weather_visual/visual = get_weather_visual()
+	visual.show(icon_large, icon_small, tier, tile_color)
+	update_weather_masks()
+
+/datum/controller/subsystem/weather/proc/set_weather_visual_tier(tier)
+	weather_visual?.set_tier(tier)
+
+/datum/controller/subsystem/weather/proc/fade_weather_visual()
+	weather_visual?.fade_out()
+
+/datum/controller/subsystem/weather/proc/clear_weather_visual()
+	if(!weather_visual?.active)
+		return
+	weather_visual.clear()
+	update_weather_masks()
+
+/datum/controller/subsystem/weather/proc/update_weather_masks()
 	for(var/atom/movable/screen/plane_master/weather_effect/weather_plane as anything in weather_planes)
-		weather_plane.remove_fog_masks()
-
-/datum/controller/subsystem/weather/proc/get_weather_tiles()
-	if(!weather_tiles)
-		weather_tiles = list()
-		for(var/lattice in weather_tile_lattices)
-			for(var/slot in 0 to lattice * lattice - 1)
-				var/atom/movable/weather_tile/tile = new
-				tile.lattice = lattice
-				tile.slot = slot
-				weather_tiles += tile
-	return weather_tiles
-
-/datum/controller/subsystem/weather/proc/get_turf_weather_tiles(turf/target)
-	var/list/tiles = get_weather_tiles()
-	var/list/turf_tiles = list()
-	var/offset = 0
-	for(var/lattice in weather_tile_lattices)
-		turf_tiles += tiles[offset + (target.x % lattice) + lattice * (target.y % lattice) + 1]
-		offset += lattice * lattice
-	return turf_tiles
-
-/datum/controller/subsystem/weather/proc/show_weather_tiles(tile_icon, tier, tile_color)
-	for(var/atom/movable/weather_tile/tile as anything in get_weather_tiles())
-		tile.show(tile_icon, tier, tile_color)
-
-/datum/controller/subsystem/weather/proc/set_weather_tile_tier(tier)
-	for(var/atom/movable/weather_tile/tile as anything in weather_tiles)
-		tile.set_tier(tier)
-
-/datum/controller/subsystem/weather/proc/fade_weather_tiles()
-	for(var/atom/movable/weather_tile/tile as anything in weather_tiles)
-		tile.fade_out()
-
-/datum/controller/subsystem/weather/proc/clear_weather_tiles()
-	for(var/atom/movable/weather_tile/tile as anything in weather_tiles)
-		tile.clear()
+		weather_plane.update_masks()
 
 /datum/controller/subsystem/weather/proc/stopWeather()
 	for(var/obj/act_on as anything in GLOB.weather_act_upon_list)
 		act_on.weather = FALSE
 	clear_fog()
-	clear_weather_tiles()
+	clear_weather_visual()
 	QDEL_NULL(runningWeather)

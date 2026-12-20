@@ -148,13 +148,13 @@ SUBSYSTEM_DEF(outdoor_effects)
 		MC_SPLIT_TICK
 	var/i = 0
 
-	//Add the fog visual to any new weather screens
+	//Add the fog and weather visuals to any new weather screens
 	if(SSweather.initialized)
 		if(length(weather_planes_need_vis))
 			for (i in 1 to weather_planes_need_vis.len)
 				var/atom/movable/screen/plane_master/weather_effect/W = weather_planes_need_vis[i]
 				if(W)
-					W.vis_contents = list(SSweather.get_fog_visual())
+					W.vis_contents = list(SSweather.get_fog_visual(), SSweather.get_weather_visual())
 				if(init_tick_checks)
 					CHECK_TICK
 				else if (MC_TICK_CHECK)
@@ -272,11 +272,6 @@ SUBSYSTEM_DEF(outdoor_effects)
 	OE.sunlight_overlay = MA
 	//Get weather overlay if not weatherproof
 	OE.overlays = OE.weatherproof ? list(OE.sunlight_overlay) : list(OE.sunlight_overlay, get_weather_overlay())
-	if(OE.weatherproof)
-		if(length(OE.vis_contents))
-			OE.vis_contents.Cut()
-	else if(!length(OE.vis_contents))
-		OE.vis_contents += SSweather.get_turf_weather_tiles(OE.source_turf)
 	OE.luminosity = MA.luminosity
 
 

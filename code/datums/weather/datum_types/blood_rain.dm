@@ -1,7 +1,8 @@
 /datum/weather/blood_rain_gentle
 	name = "Rain"
 	desc = "Gentle Rain, la la description."
-	tile_icon = WEATHER_TILE_RAIN
+	tile_icon_large = WEATHER_TILE_RAIN_LARGE
+	tile_icon_small = WEATHER_TILE_RAIN_SMALL
 	tile_color = "#ff0000"
 
 	scale_vol_with_severity = TRUE
@@ -27,7 +28,8 @@
 /datum/weather/blood_rain_storm
 	name = "Rain"
 	desc = "Gentle Rain, la la description."
-	tile_icon = WEATHER_TILE_RAIN
+	tile_icon_large = WEATHER_TILE_RAIN_LARGE
+	tile_icon_small = WEATHER_TILE_RAIN_SMALL
 	tile_color = "#ff0000"
 
 	scale_vol_with_severity = TRUE

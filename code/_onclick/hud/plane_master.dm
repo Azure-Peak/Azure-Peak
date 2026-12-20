@@ -293,23 +293,24 @@
 	//filters += filter(type="alpha", render_source=WEATHER_RENDER_TARGET)
 	SSoutdoor_effects.weather_planes_need_vis |= src
 	SSweather.weather_planes += src
-	if(SSweather.fog_visual?.active)
-		apply_fog_masks()
+	update_masks()
 
 /atom/movable/screen/plane_master/weather_effect/Destroy()
 	. = ..()
 	SSoutdoor_effects.weather_planes_need_vis -= src
 	SSweather.weather_planes -= src
 
-/atom/movable/screen/plane_master/weather_effect/proc/apply_fog_masks()
-	filters = list(
-		filter(type = "alpha", render_source = WEATHER_RENDER_TARGET),
-		filter(type = "alpha", render_source = O_LIGHTING_VISUAL_RENDER_TARGET, flags = MASK_INVERSE),
-		filter(type = "alpha", render_source = FOG_RENDER_TARGET, flags = MASK_INVERSE),
-	)
-
-/atom/movable/screen/plane_master/weather_effect/proc/remove_fog_masks()
-	filters = list()
+/atom/movable/screen/plane_master/weather_effect/proc/update_masks()
+	if(SSweather.fog_visual?.active)
+		filters = list(
+			filter(type = "alpha", render_source = WEATHER_RENDER_TARGET),
+			filter(type = "alpha", render_source = O_LIGHTING_VISUAL_RENDER_TARGET, flags = MASK_INVERSE),
+			filter(type = "alpha", render_source = FOG_RENDER_TARGET, flags = MASK_INVERSE),
+		)
+	else if(SSweather.weather_visual?.active)
+		filters = list(filter(type = "alpha", render_source = WEATHER_RENDER_TARGET))
+	else
+		filters = list()
 
 /* Our sunlight planemaster mashes all of our sunlight overlays together into one				*/
 /* The fullscreen then grabs the plane_master with a layer filter, and colours it				*/

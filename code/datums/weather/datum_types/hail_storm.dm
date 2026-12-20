@@ -1,7 +1,8 @@
 /datum/weather/hail
 	name = "Hail"
 	desc = "Hailstorm"
-	tile_icon = WEATHER_TILE_HAIL
+	tile_icon_large = WEATHER_TILE_HAIL_LARGE
+	tile_icon_small = WEATHER_TILE_HAIL_SMALL
 	tile_color = "#ccffff"
 
 	scale_vol_with_severity = TRUE

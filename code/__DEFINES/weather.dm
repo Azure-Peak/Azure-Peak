@@ -16,11 +16,16 @@ GLOBAL_LIST_EMPTY(weather_act_upon_list)
 #define FOG_FADE_IN_TIME (10 SECONDS)
 #define FOG_FADE_OUT_TIME (20 SECONDS)
 
-#define WEATHER_TILE_RAIN 'icons/effects/weather_rain.dmi'
-#define WEATHER_TILE_SNOW 'icons/effects/weather_snow.dmi'
-#define WEATHER_TILE_HAIL 'icons/effects/weather_hail.dmi'
-#define WEATHER_TILE_LEAVES 'icons/effects/weather_leaves.dmi'
-#define WEATHER_TILE_SAKURA 'icons/effects/weather_sakura.dmi'
+#define WEATHER_TILE_RAIN_LARGE 'icons/effects/weather_rain_large.dmi'
+#define WEATHER_TILE_RAIN_SMALL 'icons/effects/weather_rain_small.dmi'
+#define WEATHER_TILE_SNOW_LARGE 'icons/effects/weather_snow_large.dmi'
+#define WEATHER_TILE_SNOW_SMALL 'icons/effects/weather_snow_small.dmi'
+#define WEATHER_TILE_HAIL_LARGE 'icons/effects/weather_hail_large.dmi'
+#define WEATHER_TILE_HAIL_SMALL 'icons/effects/weather_hail_small.dmi'
+#define WEATHER_TILE_LEAVES_LARGE 'icons/effects/weather_leaves_large.dmi'
+#define WEATHER_TILE_LEAVES_SMALL 'icons/effects/weather_leaves_small.dmi'
+#define WEATHER_TILE_SAKURA_LARGE 'icons/effects/weather_sakura_large.dmi'
+#define WEATHER_TILE_SAKURA_SMALL 'icons/effects/weather_sakura_small.dmi'
 #define WEATHER_TILE_LATTICE_LARGE 5
 #define WEATHER_TILE_LATTICE_SMALL 4
 #define WEATHER_TILE_MEDIUM_SEVERITY_MOD 0.5

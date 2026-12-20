@@ -1,29 +1,60 @@
-/atom/movable/weather_tile
+/atom/movable/weather_visual
 	name = ""
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 	plane = WEATHER_EFFECT_PLANE
+	vis_flags = VIS_INHERIT_PLANE
 	alpha = 0
-	var/lattice
-	var/slot
+	var/active = FALSE
+	var/icon_large
+	var/icon_small
+	var/tier
 
-/atom/movable/weather_tile/proc/show(new_icon, tier, new_color)
-	icon = new_icon
+/atom/movable/weather_visual/Initialize(mapload)
+	. = ..()
+	var/list/view_size = getviewsize(world.view)
+	pixel_x = -((view_size[1] - 1) / 2) * world.icon_size
+	pixel_y = -((view_size[2] - 1) / 2) * world.icon_size
+
+/atom/movable/weather_visual/proc/show(new_icon_large, new_icon_small, new_tier, new_color)
+	icon_large = new_icon_large
+	icon_small = new_icon_small
 	color = new_color
-	set_tier(tier)
+	active = TRUE
+	tier = null
+	set_tier(new_tier)
 	animate(src, alpha = 255, time = WEATHER_TILE_FADE_IN_TIME)
 
-/atom/movable/weather_tile/proc/set_tier(tier)
-	icon_state = "[tier]_[lattice]_[slot]"
+/atom/movable/weather_visual/proc/set_tier(new_tier)
+	if(tier == new_tier)
+		return
+	tier = new_tier
+	var/list/blocks = list()
+	add_blocks(blocks, icon_large, WEATHER_TILE_LATTICE_LARGE)
+	add_blocks(blocks, icon_small, WEATHER_TILE_LATTICE_SMALL)
+	overlays = blocks
 
-/atom/movable/weather_tile/proc/fade_out()
+/atom/movable/weather_visual/proc/add_blocks(list/blocks, block_icon, lattice)
+	if(!block_icon)
+		return
+	var/list/view_size = getviewsize(world.view)
+	var/block_size = lattice * world.icon_size
+	for(var/offset_x = 0; offset_x < view_size[1] * world.icon_size; offset_x += block_size)
+		for(var/offset_y = 0; offset_y < view_size[2] * world.icon_size; offset_y += block_size)
+			var/mutable_appearance/block = mutable_appearance(block_icon, "[tier]")
+			block.pixel_x = offset_x
+			block.pixel_y = offset_y
+			blocks += block
+
+/atom/movable/weather_visual/proc/fade_out()
 	animate(src, alpha = 0, time = WEATHER_TILE_FADE_OUT_TIME)
 
-/atom/movable/weather_tile/proc/clear()
+/atom/movable/weather_visual/proc/clear()
+	active = FALSE
 	animate(src)
 	alpha = 0
-	icon = null
-	icon_state = null
+	overlays.Cut()
 	color = null
+	tier = null
 
 /**
  * Shitty weather by Gomble
@@ -55,7 +86,8 @@
 	//Scale volume with severity - good for if you only have 1 sound
 	var/scale_vol_with_severity = FALSE
 
-	var/tile_icon
+	var/tile_icon_large
+	var/tile_icon_small
 	var/tile_color
 
 
@@ -151,8 +183,8 @@
 	running = TRUE
 	addtimer(CALLBACK(src, PROC_REF(wind_down)), weather_duration)
 
-	if(tile_icon)
-		SSweather.show_weather_tiles(tile_icon, tile_tier(), color || tile_color)
+	if(tile_icon_large)
+		SSweather.show_weather_visual(tile_icon_large, tile_icon_small, tile_tier(), color || tile_color)
 
 	//Always step severity to start
 	ChangeSeverity()
@@ -171,8 +203,8 @@
 		severity = newSeverity
 
 
-	if(tile_icon)
-		SSweather.set_weather_tile_tier(tile_tier())
+	if(tile_icon_large)
+		SSweather.set_weather_visual_tier(tile_tier())
 
 	//Send new severity message if the message has changed
 	if(last_message != scale_range_pick(minSeverity, maxSeverity, severity, weather_messages))
@@ -192,8 +224,8 @@
  */
 /datum/weather/proc/wind_down()
 	severity = 0
-	if(tile_icon)
-		SSweather.fade_weather_tiles()
+	if(tile_icon_large)
+		SSweather.fade_weather_visual()
 		addtimer(CALLBACK(src, PROC_REF(end)), WEATHER_TILE_FADE_OUT_TIME)
 
 
