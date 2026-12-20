@@ -234,7 +234,7 @@ GLOBAL_LIST_EMPTY(soil_list)
 /obj/structure/soil/proc/try_handle_flatten(obj/item/attacking_item, mob/user, params)
 	if(plant)
 		return FALSE
-	if(attacking_item?.GetComponent(/datum/component/scoop) && user.used_intent?.tool_behaviour == TOOL_SHOVEL)
+	if(attacking_item?.GetComponent(/datum/component/spade) && user.used_intent?.tool_behaviour == TOOL_SHOVEL)
 		to_chat(user, span_notice("I begin flattening the soil with \the [attacking_item]..."))
 		playsound(src,'sound/items/dig_shovel.ogg', 100, TRUE)
 		if(do_after(user, get_farming_do_time(user, 3 SECONDS), target = src))

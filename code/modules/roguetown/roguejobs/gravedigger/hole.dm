@@ -209,19 +209,19 @@
 	record_round_statistic(STATS_GRAVES_CONSECRATED)
 
 /obj/structure/closet/dirthole/attackby(obj/item/attacking_item, mob/user, params)
-	if(attacking_item.GetComponent(/datum/component/scoop))
+	if(attacking_item.GetComponent(/datum/component/spade))
 		return
 	return ..()
 
 /obj/structure/closet/dirthole/shovel_act(mob/living/user, obj/item/I)
 	..()
-	var/datum/component/scoop/scoop = I.GetComponent(/datum/component/scoop)
+	var/datum/component/spade/scoop = I.GetComponent(/datum/component/spade)
 	if(!scoop)
 		return FALSE
 	scoop_hole(user, scoop)
 	return TRUE
 
-/obj/structure/closet/dirthole/proc/scoop_hole(mob/living/user, datum/component/scoop/scoop)
+/obj/structure/closet/dirthole/proc/scoop_hole(mob/living/user, datum/component/spade/scoop)
 	if(scoop.heldclod)
 		if(stage > 2)
 			visible_message(span_notice("[user] begins filling [src]."))

@@ -23,7 +23,7 @@
 
 /obj/item/rogueweapon/shovel/Initialize(mapload)
 	. = ..()
-	AddComponent(/datum/component/scoop)
+	AddComponent(/datum/component/spade)
 
 /obj/item/rogueweapon/shovel/get_mechanics_examine(mob/user)
 	. = ..()
@@ -36,7 +36,7 @@
 	. += span_info("Right clicking the shovel while it's not in your active hand will swap between various modes for SCOOP. One for digging holes, two for looking for specific types of loot, depending on the muddiness of the dirt.")
 
 /obj/item/rogueweapon/shovel/update_icon()
-	var/datum/component/scoop/scoop = GetComponent(/datum/component/scoop)
+	var/datum/component/spade/scoop = GetComponent(/datum/component/spade)
 	if(scoop?.heldclod)
 		icon_state = "dirt[initial(icon_state)]"
 	else
@@ -58,7 +58,7 @@
 /obj/item/rogueweapon/shovel/attack(mob/living/M, mob/living/user)
 	. = ..()
 	if(. && get_turf(M))
-		var/datum/component/scoop/scoop = GetComponent(/datum/component/scoop)
+		var/datum/component/spade/scoop = GetComponent(/datum/component/spade)
 		scoop?.drop_clod(get_turf(M))
 
 /obj/item/rogueweapon/shovel/getonmobprop(tag)

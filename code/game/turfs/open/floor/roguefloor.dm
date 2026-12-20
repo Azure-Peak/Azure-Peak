@@ -323,7 +323,7 @@
 
 	. = ..()
 
-/turf/open/floor/rogue/snow/scoop_turf(mob/living/user, datum/component/scoop/scoop)
+/turf/open/floor/rogue/snow/scoop_turf(mob/living/user, datum/component/spade/scoop)
 	ChangeTurf(/turf/open/floor/rogue/dirt, flags = CHANGETURF_INHERIT_AIR)
 	return scoop_away_snow(user)
 
@@ -361,7 +361,7 @@
 /turf/open/floor/rogue/snowrough/cardinal_smooth(adjacencies)
 	roguesmooth(adjacencies)
 
-/turf/open/floor/rogue/snowrough/scoop_turf(mob/living/user, datum/component/scoop/scoop)
+/turf/open/floor/rogue/snowrough/scoop_turf(mob/living/user, datum/component/spade/scoop)
 	ChangeTurf(/turf/open/floor/rogue/dirt, flags = CHANGETURF_INHERIT_AIR)
 	return scoop_away_snow(user)
 
@@ -385,7 +385,7 @@
 /turf/open/floor/rogue/snowpatchy/cardinal_smooth(adjacencies)
 	roguesmooth(adjacencies)
 
-/turf/open/floor/rogue/snowpatchy/scoop_turf(mob/living/user, datum/component/scoop/scoop)
+/turf/open/floor/rogue/snowpatchy/scoop_turf(mob/living/user, datum/component/spade/scoop)
 	ChangeTurf(/turf/open/floor/rogue/dirt, flags = CHANGETURF_INHERIT_AIR)
 	return scoop_away_snow(user)
 
@@ -416,7 +416,7 @@
 /turf/open/floor/rogue/grasscold/cardinal_smooth(adjacencies)
 	roguesmooth(adjacencies)
 
-/turf/open/floor/rogue/grasscold/scoop_turf(mob/living/user, datum/component/scoop/scoop)
+/turf/open/floor/rogue/grasscold/scoop_turf(mob/living/user, datum/component/spade/scoop)
 	to_chat(user, span_warning("There is grass in the way."))
 	return TRUE
 
@@ -458,7 +458,7 @@
 /turf/open/floor/rogue/grassred/cardinal_smooth(adjacencies)
 	roguesmooth(adjacencies)
 
-/turf/open/floor/rogue/grassred/scoop_turf(mob/living/user, datum/component/scoop/scoop)
+/turf/open/floor/rogue/grassred/scoop_turf(mob/living/user, datum/component/spade/scoop)
 	to_chat(user, span_warning("There is grass in the way."))
 	return TRUE
 
@@ -497,7 +497,7 @@
 /turf/open/floor/rogue/grassyel/cardinal_smooth(adjacencies)
 	roguesmooth(adjacencies)
 
-/turf/open/floor/rogue/grassyel/scoop_turf(mob/living/user, datum/component/scoop/scoop)
+/turf/open/floor/rogue/grassyel/scoop_turf(mob/living/user, datum/component/spade/scoop)
 	to_chat(user, span_warning("There is grass in the way."))
 	return TRUE
 
@@ -545,7 +545,7 @@
 /turf/open/floor/rogue/grass/cardinal_smooth(adjacencies)
 	roguesmooth(adjacencies)
 
-/turf/open/floor/rogue/grass/scoop_turf(mob/living/user, datum/component/scoop/scoop)
+/turf/open/floor/rogue/grass/scoop_turf(mob/living/user, datum/component/spade/scoop)
 	to_chat(user, span_warning("There is grass in the way."))
 	return TRUE
 
@@ -627,7 +627,7 @@
 			qdel(I)
 	.=..()
 
-/turf/open/floor/rogue/dirt/scoop_turf(mob/living/user, datum/component/scoop/scoop)
+/turf/open/floor/rogue/dirt/scoop_turf(mob/living/user, datum/component/spade/scoop)
 	if(SSseason.thaw_path_turf(src))
 		return scoop_away_snow(user)
 	switch(scoop.mode)
@@ -639,7 +639,7 @@
 			sift_bait(user)
 	return TRUE
 
-/turf/open/floor/rogue/dirt/proc/scoop_dirt(mob/living/user, datum/component/scoop/scoop)
+/turf/open/floor/rogue/dirt/proc/scoop_dirt(mob/living/user, datum/component/spade/scoop)
 	var/turf/T = src
 	if(!scoop.heldclod && istype(user.rmb_intent, /datum/rmb_intent/strong) && HAS_TRAIT(user, TRAIT_GRAVEROBBER))
 		if(holie && holie.stage >= 3)

@@ -293,7 +293,7 @@
 		L.apply_damage(30, BRUTE, BODY_ZONE_CHEST, forced = TRUE)
 		to_chat(L, span_warningbig("The water seeps into my pores. I am crumbling!"))
 
-/turf/open/water/scoop_turf(mob/living/user, datum/component/scoop/scoop)
+/turf/open/water/scoop_turf(mob/living/user, datum/component/spade/scoop)
 	if(scoop.mode != SCOOP_MODE_HOLE || !scoop.heldclod)
 		return ..()
 	scoop.delete_clod()

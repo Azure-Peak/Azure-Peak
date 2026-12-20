@@ -52,7 +52,7 @@
 /obj/item/rogueweapon/werewolf_claw/gnoll/Initialize(mapload)
 	. = ..()
 	ADD_TRAIT(src, TRAIT_NODROP, TRAIT_GENERIC)
-	AddComponent(/datum/component/scoop, TRUE)
+	AddComponent(/datum/component/spade, TRUE)
 
 /obj/item/rogueweapon/werewolf_claw/gnoll/on_drop_key(mob/living/user)
 	user.temporarilyRemoveItemFromInventory(src, force = TRUE)

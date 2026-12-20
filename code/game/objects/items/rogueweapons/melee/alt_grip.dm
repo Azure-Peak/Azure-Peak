@@ -799,6 +799,6 @@
 	grip_intents = list(/datum/intent/shovelscoop)
 
 /datum/alt_grip/gnoll_dig/remove_from(obj/item/source)
-	var/datum/component/scoop/scoop = source.GetComponent(/datum/component/scoop)
+	var/datum/component/spade/scoop = source.GetComponent(/datum/component/spade)
 	scoop?.drop_clod(source.drop_location())
 	return ..()

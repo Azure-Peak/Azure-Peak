@@ -23,7 +23,7 @@
 
 /obj/item/natural/dirtclod/shovel_act(mob/living/user, obj/item/I)
 	..()
-	var/datum/component/scoop/scoop = I.GetComponent(/datum/component/scoop)
+	var/datum/component/spade/scoop = I.GetComponent(/datum/component/spade)
 	if(!scoop || scoop.heldclod)
 		return FALSE
 	playsound(loc, 'sound/items/dig_shovel.ogg', 100, TRUE)
@@ -126,7 +126,7 @@
 
 /obj/structure/fluff/clodpile/shovel_act(mob/living/user, obj/item/I)
 	..()
-	var/datum/component/scoop/scoop = I.GetComponent(/datum/component/scoop)
+	var/datum/component/spade/scoop = I.GetComponent(/datum/component/spade)
 	if(!scoop)
 		return FALSE
 	if(scoop.heldclod)

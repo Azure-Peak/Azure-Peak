@@ -136,13 +136,13 @@
 
 /turf/open/shovel_act(mob/living/user, obj/item/I)
 	..()
-	var/datum/component/scoop/scoop = I.GetComponent(/datum/component/scoop)
+	var/datum/component/spade/scoop = I.GetComponent(/datum/component/spade)
 	if(!scoop)
 		return FALSE
 	user.changeNext_move(user.used_intent.clickcd)
 	return scoop_turf(user, scoop)
 
-/turf/open/proc/scoop_turf(mob/living/user, datum/component/scoop/scoop)
+/turf/open/proc/scoop_turf(mob/living/user, datum/component/spade/scoop)
 	if(SSseason.thaw_path_turf(src))
 		return scoop_away_snow(user)
 	if(scoop.mode != SCOOP_MODE_HOLE)
