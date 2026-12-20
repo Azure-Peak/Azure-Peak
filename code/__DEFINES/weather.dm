@@ -16,16 +16,15 @@ GLOBAL_LIST_EMPTY(weather_act_upon_list)
 #define FOG_FADE_IN_TIME (10 SECONDS)
 #define FOG_FADE_OUT_TIME (20 SECONDS)
 
-#define WEATHER_TILE_ICON 'icons/effects/weather_tiles.dmi'
-#define WEATHER_TILE_RAIN "rain"
-#define WEATHER_TILE_SNOW "snow"
-#define WEATHER_TILE_HAIL "hail"
-#define WEATHER_TILE_LEAVES "leaves"
-#define WEATHER_TILE_SAKURA "sakura"
-#define WEATHER_TILE_VARIANTS 3
-#define WEATHER_TILE_ROWS 3
-#define WEATHER_TILE_MEDIUM_SEVERITY 34
-#define WEATHER_TILE_HEAVY_SEVERITY 67
+#define WEATHER_TILE_RAIN 'icons/effects/weather_rain.dmi'
+#define WEATHER_TILE_SNOW 'icons/effects/weather_snow.dmi'
+#define WEATHER_TILE_HAIL 'icons/effects/weather_hail.dmi'
+#define WEATHER_TILE_LEAVES 'icons/effects/weather_leaves.dmi'
+#define WEATHER_TILE_SAKURA 'icons/effects/weather_sakura.dmi'
+#define WEATHER_TILE_LATTICE_LARGE 5
+#define WEATHER_TILE_LATTICE_SMALL 4
+#define WEATHER_TILE_MEDIUM_SEVERITY_MOD 0.5
+#define WEATHER_TILE_HEAVY_SEVERITY_MOD 0.8
 #define WEATHER_TILE_FADE_IN_TIME (5 SECONDS)
 #define WEATHER_TILE_FADE_OUT_TIME (10 SECONDS)
 

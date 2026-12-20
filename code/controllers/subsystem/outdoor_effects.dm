@@ -276,7 +276,7 @@ SUBSYSTEM_DEF(outdoor_effects)
 		if(length(OE.vis_contents))
 			OE.vis_contents.Cut()
 	else if(!length(OE.vis_contents))
-		OE.vis_contents += SSweather.get_weather_tile(OE.source_turf)
+		OE.vis_contents += SSweather.get_turf_weather_tiles(OE.source_turf)
 	OE.luminosity = MA.luminosity
 
 

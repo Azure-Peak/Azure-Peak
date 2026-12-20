@@ -3,18 +3,17 @@
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 	plane = WEATHER_EFFECT_PLANE
 	alpha = 0
+	var/lattice
 	var/slot
-	var/kind
 
-/atom/movable/weather_tile/proc/show(new_kind, tier, new_color)
-	kind = new_kind
-	icon = WEATHER_TILE_ICON
+/atom/movable/weather_tile/proc/show(new_icon, tier, new_color)
+	icon = new_icon
 	color = new_color
 	set_tier(tier)
 	animate(src, alpha = 255, time = WEATHER_TILE_FADE_IN_TIME)
 
 /atom/movable/weather_tile/proc/set_tier(tier)
-	icon_state = "[kind][tier]_[slot]"
+	icon_state = "[tier]_[lattice]_[slot]"
 
 /atom/movable/weather_tile/proc/fade_out()
 	animate(src, alpha = 0, time = WEATHER_TILE_FADE_OUT_TIME)
@@ -25,7 +24,6 @@
 	icon = null
 	icon_state = null
 	color = null
-	kind = null
 
 /**
  * Shitty weather by Gomble
@@ -57,7 +55,7 @@
 	//Scale volume with severity - good for if you only have 1 sound
 	var/scale_vol_with_severity = FALSE
 
-	var/tile_kind
+	var/tile_icon
 	var/tile_color
 
 
@@ -118,9 +116,10 @@
 	return max(0.3, severity / maxSeverity)
 
 /datum/weather/proc/tile_tier()
-	if(severity >= WEATHER_TILE_HEAVY_SEVERITY)
+	var/severity_mod = severityMod()
+	if(severity_mod >= WEATHER_TILE_HEAVY_SEVERITY_MOD)
 		return 3
-	if(severity >= WEATHER_TILE_MEDIUM_SEVERITY)
+	if(severity_mod >= WEATHER_TILE_MEDIUM_SEVERITY_MOD)
 		return 2
 	return 1
 /*
@@ -152,8 +151,8 @@
 	running = TRUE
 	addtimer(CALLBACK(src, PROC_REF(wind_down)), weather_duration)
 
-	if(tile_kind)
-		SSweather.show_weather_tiles(tile_kind, tile_tier(), color || tile_color)
+	if(tile_icon)
+		SSweather.show_weather_tiles(tile_icon, tile_tier(), color || tile_color)
 
 	//Always step severity to start
 	ChangeSeverity()
@@ -172,7 +171,7 @@
 		severity = newSeverity
 
 
-	if(tile_kind)
+	if(tile_icon)
 		SSweather.set_weather_tile_tier(tile_tier())
 
 	//Send new severity message if the message has changed
@@ -193,7 +192,7 @@
  */
 /datum/weather/proc/wind_down()
 	severity = 0
-	if(tile_kind)
+	if(tile_icon)
 		SSweather.fade_weather_tiles()
 		addtimer(CALLBACK(src, PROC_REF(end)), WEATHER_TILE_FADE_OUT_TIME)
 

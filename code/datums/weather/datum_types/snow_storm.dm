@@ -1,7 +1,7 @@
 /datum/weather/snow_gentle
 	name = "Rain"
 	desc = "Gentle Rain, la la description."
-	tile_kind = WEATHER_TILE_SNOW
+	tile_icon = WEATHER_TILE_SNOW
 	tile_color = "#ffffff"
 
 	scale_vol_with_severity = TRUE
@@ -25,7 +25,7 @@
 /datum/weather/snow_storm
 	name = "Rain"
 	desc = "Gentle Rain, la la description."
-	tile_kind = WEATHER_TILE_SNOW
+	tile_icon = WEATHER_TILE_SNOW
 	tile_color = "#ffffff"
 
 	scale_vol_with_severity = TRUE

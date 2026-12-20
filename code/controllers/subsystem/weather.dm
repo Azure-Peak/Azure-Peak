@@ -11,8 +11,7 @@ SUBSYSTEM_DEF(weather)
 	var/atom/movable/fog_visual/fog_visual
 	var/list/atom/movable/screen/plane_master/weather_effect/weather_planes = list()
 	var/list/atom/movable/weather_tile/weather_tiles
-	var/list/weather_tile_variants = list()
-	var/list/weather_tile_phases = list()
+	var/list/weather_tile_lattices = list(WEATHER_TILE_LATTICE_LARGE, WEATHER_TILE_LATTICE_SMALL)
 
 	var/list/turfs_to_process = list()
 	var/list/weathered_turfs = list()
@@ -123,23 +122,26 @@ SUBSYSTEM_DEF(weather)
 /datum/controller/subsystem/weather/proc/get_weather_tiles()
 	if(!weather_tiles)
 		weather_tiles = list()
-		for(var/slot in 0 to WEATHER_TILE_VARIANTS * WEATHER_TILE_ROWS - 1)
-			var/atom/movable/weather_tile/tile = new
-			tile.slot = slot
-			weather_tiles += tile
+		for(var/lattice in weather_tile_lattices)
+			for(var/slot in 0 to lattice * lattice - 1)
+				var/atom/movable/weather_tile/tile = new
+				tile.lattice = lattice
+				tile.slot = slot
+				weather_tiles += tile
 	return weather_tiles
 
-/datum/controller/subsystem/weather/proc/get_weather_tile(turf/target)
-	while(length(weather_tile_variants) < target.x)
-		weather_tile_variants += rand(0, WEATHER_TILE_VARIANTS - 1)
-		weather_tile_phases += rand(0, WEATHER_TILE_ROWS - 1)
-	var/row = (target.y + weather_tile_phases[target.x]) % WEATHER_TILE_ROWS
+/datum/controller/subsystem/weather/proc/get_turf_weather_tiles(turf/target)
 	var/list/tiles = get_weather_tiles()
-	return tiles[weather_tile_variants[target.x] + row * WEATHER_TILE_VARIANTS + 1]
+	var/list/turf_tiles = list()
+	var/offset = 0
+	for(var/lattice in weather_tile_lattices)
+		turf_tiles += tiles[offset + (target.x % lattice) + lattice * (target.y % lattice) + 1]
+		offset += lattice * lattice
+	return turf_tiles
 
-/datum/controller/subsystem/weather/proc/show_weather_tiles(kind, tier, tile_color)
+/datum/controller/subsystem/weather/proc/show_weather_tiles(tile_icon, tier, tile_color)
 	for(var/atom/movable/weather_tile/tile as anything in get_weather_tiles())
-		tile.show(kind, tier, tile_color)
+		tile.show(tile_icon, tier, tile_color)
 
 /datum/controller/subsystem/weather/proc/set_weather_tile_tier(tier)
 	for(var/atom/movable/weather_tile/tile as anything in weather_tiles)

@@ -1,7 +1,7 @@
 /datum/weather/leaves_gentle
 	name = "Rain"
 	desc = "Gentle Rain, la la description."
-	tile_kind = WEATHER_TILE_LEAVES
+	tile_icon = WEATHER_TILE_LEAVES
 
 	scale_vol_with_severity = TRUE
 
@@ -16,7 +16,7 @@
 /datum/weather/leaves_storm
 	name = "Rain"
 	desc = "Gentle Rain, la la description."
-	tile_kind = WEATHER_TILE_LEAVES
+	tile_icon = WEATHER_TILE_LEAVES
 
 	scale_vol_with_severity = TRUE
 
@@ -31,7 +31,7 @@
 /datum/weather/sakura_gentle
 	name = "Rain"
 	desc = "Gentle Rain, la la description."
-	tile_kind = WEATHER_TILE_SAKURA
+	tile_icon = WEATHER_TILE_SAKURA
 
 	scale_vol_with_severity = TRUE
 
@@ -46,7 +46,7 @@
 /datum/weather/sakura_storm
 	name = "Rain"
 	desc = "Gentle Rain, la la description."
-	tile_kind = WEATHER_TILE_SAKURA
+	tile_icon = WEATHER_TILE_SAKURA
 
 	scale_vol_with_severity = TRUE
 
