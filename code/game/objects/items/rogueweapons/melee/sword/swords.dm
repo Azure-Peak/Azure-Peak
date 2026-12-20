@@ -740,6 +740,7 @@
 	bigboy = 1
 	max_integrity = 215
 	max_blade_int = 275		//Similarly statted to the longswords
+	icon = 'icons/roguetown/weapons/melee/swords64.dmi'
 	inhand_x_dimension = 64
 	inhand_y_dimension = 64
 
@@ -1150,6 +1151,7 @@
 /obj/item/rogueweapon/sword/rapier/hand
 	name = "\"Dark Sister\""
 	desc = "A tool made for nobler tasks than shedding blood, discreet and ever ready, as you should be too."
+	icon = 'icons/roguetown/weapons/melee/swords32.dmi'
 	icon_state = "staffblade"
 	item_state = "staffblade"
 	sheathe_icon = "staffblade"

@@ -264,17 +264,6 @@
 			return
 	. = ..()
 
-/datum/intent/reap
-	name = "reap"
-	desc = "Harvest ripe crops in a three-by-two area in front of you."
-	icon_state = "inreap"
-	chargetime = 0
-	noaa = TRUE
-	no_attack = TRUE
-	candodge = FALSE
-	canparry = FALSE
-	misscost = 0
-
 /datum/intent/till
 	name = "hoe"
 	desc = "Till dirt into soil, and tear weeds from crops with a swift motion."
@@ -529,7 +518,6 @@
 	..()
 */
 
-
 /obj/item/rogueweapon/pitchfork/copper
 	name = "copper pitchfork"
 	icon_state = "cpitchfork"
@@ -584,6 +572,7 @@
 	gripsprite = TRUE
 	wlength = WLENGTH_GREAT
 	w_class = WEIGHT_CLASS_BULKY
+	slot_flags = ITEM_SLOT_BACK
 	minstr = 8
 	max_blade_int = 120
 	anvilrepair = /datum/skill/craft/carpentry
@@ -610,7 +599,7 @@
 		return TRUE
 	if(!istype(user.used_intent, /datum/intent/reap))
 		return FALSE
-	if(wielded && (isturf(target) || istype(target, /obj/structure/soil)))
+	if(wielded && (isturf(target) || istype(target, /obj/structure/soil) || istype(target, /obj/structure/flora/roguegrass) || istype(target, /obj/structure/flora/grass_stubble)))
 		reap_area(user, get_turf(target))
 	return TRUE
 
@@ -632,17 +621,21 @@
 
 	playsound(user, pick(BLADEWOOSH_LARGE), 100, FALSE)
 	var/reaped = FALSE
+	var/list/grass_tiles = list()
 	var/list/rows = list(center, get_step(center, direction))
 	for(var/turf/row in rows)
 		var/list/tiles = list(row, get_step(row, side), get_step(row, turn(side, 180)))
 		for(var/turf/tile in tiles)
 			if(tile == origin || !reap_path_clear(origin, tile))
 				continue
+			grass_tiles += tile
 			var/obj/structure/soil/soil = get_soil_on_turf(tile)
 			if(!soil?.plant || !soil.produce_ready || soil.plant_dead)
 				continue
 			soil.user_harvests(user)
 			reaped = TRUE
+	if(reap_grass(user, grass_tiles))
+		reaped = TRUE
 	if(reaped)
 		playsound(center, 'sound/items/seed.ogg', 100, FALSE)
 	else

@@ -471,6 +471,7 @@
 	icon_state = "ciupaga"
 	pixel_y = -10
 	pixel_x = 0
+	icon = 'icons/roguetown/weapons/melee/axes64.dmi'
 	inhand_x_dimension = 64
 	inhand_y_dimension = 64
 
