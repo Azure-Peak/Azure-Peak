@@ -27,52 +27,7 @@
 	. += span_info("A thorn and fiber can be combined into a needle, by left-clicking the 'CRAFT' button on your HUD's upper-left corner and selecting the 'needle' recipe.")
 	. += span_info("Crafting recipes can require certain tools, stations, and skills. Your chances to successfully craft an item are reducible if you don't match the minimum skill requirement.")
 	. += span_info("Having a high Intelligence bonus or partial skills in whatever's required can increase your chance to successfully craft an item that's beyond your current skill level.")
-	. += span_info("Fibers can also be 'slapcrafted' into new items by left-clicking them with certain tools and materials. 'Slapcrafted' items don't require a Crafting skill to make.")
-	. += span_info("'Slapcrafts' for fibers include tools, bows, torches, amulets, bouquets, needles, bags, and flower crowns.")
-
-/obj/item/natural/fibers/Initialize(mapload)
-	. = ..()
-	var/static/list/slapcraft_recipe_list = list(
-		/datum/crafting_recipe/roguetown/survival/stonehoe,
-		/datum/crafting_recipe/roguetown/survival/woodhammer,
-		/datum/crafting_recipe/roguetown/survival/tneedle,
-		/datum/crafting_recipe/roguetown/survival/recurvepartial,
-		/datum/crafting_recipe/roguetown/survival/longbowpartial,
-		/datum/crafting_recipe/roguetown/survival/wickercloak,
-		/datum/crafting_recipe/roguetown/survival/torch,
-		/datum/crafting_recipe/roguetown/survival/woodhammer,
-		/datum/crafting_recipe/roguetown/survival/stonehoe,
-		/datum/crafting_recipe/roguetown/survival/stonesword,
-		/datum/crafting_recipe/roguetown/survival/woodsword,
-		/datum/crafting_recipe/roguetown/survival/bag,
-		/datum/crafting_recipe/roguetown/survival/rod,
-		/datum/crafting_recipe/roguetown/survival/pearlcross,
-		/datum/crafting_recipe/roguetown/survival/bpearlcross,
-		/datum/crafting_recipe/roguetown/survival/shellnecklace,
-		/datum/crafting_recipe/roguetown/survival/shellbracelet,
-		/datum/crafting_recipe/roguetown/survival/abyssoramulet,
-		/datum/crafting_recipe/roguetown/survival/broom,
-		/datum/crafting_recipe/roguetown/survival/woodcross,
-		/datum/crafting_recipe/roguetown/survival/tribalrags,
-		/datum/crafting_recipe/roguetown/survival/skullmask,
-		/datum/crafting_recipe/roguetown/survival/bonespear,
-		/datum/crafting_recipe/roguetown/survival/boneaxe,
-		/datum/crafting_recipe/roguetown/survival/goodluckcharm,
-		/datum/crafting_recipe/roguetown/survival/bouquet_rosa,
-		/datum/crafting_recipe/roguetown/survival/bouquet_salvia,
-		/datum/crafting_recipe/roguetown/survival/bouquet_matricaria,
-		/datum/crafting_recipe/roguetown/survival/bouquet_calendula,
-		/datum/crafting_recipe/roguetown/survival/flowercrown_rosa,
-		/datum/crafting_recipe/roguetown/survival/flowercrown_salvia,
-		/datum/crafting_recipe/roguetown/survival/slingpouchcraft,
-		/datum/crafting_recipe/roguetown/survival/oar,
-		/datum/crafting_recipe/roguetown/survival/boat,
-		)
-
-	AddElement(
-		/datum/element/slapcrafting,\
-		slapcraft_recipes = slapcraft_recipe_list,\
-		)
+	. += span_info("Fibers are used to craft tools, bows, torches, amulets, bouquets, needles, bags, and flower crowns.")
 
 /obj/item/natural/fibers/attackby(obj/item/W, mob/user, params)
 	if(istype(W, /obj/item/explosive) && !W.anchored)
@@ -162,20 +117,6 @@
 	. += span_info("This scales with the bandaged individual's Constitution. The higher their Constitution is, the longer it'll take for the effects of blood loss to be felt.")
 	. += span_info("Drinking water and, to a lesser extent, lifeblood can help counteract the effects of blood loss. Lifeblood, needles, cauteries, and miracles can stop a wound from bleeding.")
 	. += span_info("Target someone's mouth and left-click them with an open hand on the 'WEAK' intent to manually breathe into them. This counteracts the onset of suffocation that comes with critical blood loss.")
-
-/obj/item/natural/cloth/Initialize(mapload)
-	. = ..()
-	var/static/list/slapcraft_recipe_list = list(
-		/datum/crafting_recipe/roguetown/survival/longbowpartial,
-		/datum/crafting_recipe/roguetown/survival/bag,
-		/datum/crafting_recipe/roguetown/survival/book_crafting_kit,
-		/datum/crafting_recipe/roguetown/survival/slingpouchcraft,
-		)
-
-	AddElement(
-		/datum/element/slapcrafting,\
-		slapcraft_recipes = slapcraft_recipe_list,\
-		)
 
 /obj/item/natural/cloth/examine(mob/user)
 	. = ..()
@@ -374,17 +315,6 @@
 	. += span_info("A thorn and fiber can be combined into a needle, by left-clicking the 'CRAFT' button on your HUD's upper-left corner and selecting the 'needle' recipe.")
 	. += span_info("Crafting recipes can require certain tools, stations, and skills. Your chances to successfully craft an item are reducible if you don't match the minimum skill requirement.")
 	. += span_info("Having a high Intelligence bonus or partial skills in whatever's required can increase your chance to successfully craft an item that's beyond your current skill level.")
-
-/obj/item/natural/thorn/Initialize(mapload)
-	. = ..()
-	var/static/list/slapcraft_recipe_list = list(
-		/datum/crafting_recipe/roguetown/survival/tneedle,
-		)
-
-	AddElement(
-		/datum/element/slapcrafting,\
-		slapcraft_recipes = slapcraft_recipe_list,\
-		)
 
 /obj/item/natural/thorn/attack_self(mob/living/user)
 	user.visible_message(span_warning("[user] snaps [src]."))
@@ -628,19 +558,6 @@
 	w_class = WEIGHT_CLASS_TINY
 	spitoutmouth = FALSE
 	experimental_inhand = FALSE
-
-/obj/item/natural/bowstring/Initialize(mapload)
-	. = ..()
-	var/static/list/slapcraft_recipe_list = list(
-		/datum/crafting_recipe/roguetown/survival/bow,
-		/datum/crafting_recipe/roguetown/survival/recurvebow,
-		/datum/crafting_recipe/roguetown/survival/longbow,
-		)
-
-	AddElement(
-		/datum/element/slapcrafting,\
-		slapcraft_recipes = slapcraft_recipe_list,\
-		)
 
 /obj/item/natural/bundle/worms
 	name = "worms"

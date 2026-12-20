@@ -19,20 +19,6 @@
 	. += span_info("Once prepared, left-clicking the hide with a knife will allow you to turn it into cured leather. The amount of cured leather that skinning the hide'll give scales with your Skincrafting skills.")
 	. += span_info("Hide and cured leather can be used to craft a wide variety of equipment, armor, and clothing. Likewise, it can also fetch a fine price from the Merchants and Stockpile.")
 
-/obj/item/natural/hide/Initialize(mapload)
-	. = ..()
-	var/static/list/slapcraft_recipe_list = list(
-		/datum/crafting_recipe/roguetown/survival/woodshield,
-		/datum/crafting_recipe/roguetown/survival/book_crafting_kit,
-		/datum/crafting_recipe/roguetown/survival/tribalrags,
-		/datum/crafting_recipe/roguetown/survival/antlerhood,
-		)
-
-	AddElement(
-		/datum/element/slapcrafting,\
-		slapcraft_recipes = slapcraft_recipe_list,\
-	)
-
 /obj/item/natural/fur
 	name = "fur"
 	icon_state = "wool1"
@@ -165,18 +151,6 @@
 	bundletype = /obj/item/natural/bundle/bone
 	materia = list(/datum/materia_aspect/death)
 
-/obj/item/natural/bone/Initialize(mapload)
-	. = ..()
-	var/static/list/slapcraft_recipe_list = list(
-		/datum/crafting_recipe/roguetown/survival/recurvepartial,
-		/datum/crafting_recipe/roguetown/survival/longbowpartial,
-		)
-
-	AddElement(
-		/datum/element/slapcrafting,\
-		slapcraft_recipes = slapcraft_recipe_list,\
-		)
-
 /obj/item/natural/bone/get_mechanics_examine(mob/user)
 	. = ..()
 	. += span_info("Bones are chiefly obtained by butchering most animals. To butcher an animal, middle-click it with a knife without any miracles, spells, or special intents selected. The higher your Butchering skill, the more you'll carve.")
@@ -186,14 +160,6 @@
 	icon_state = "leather"
 	desc = "A hide piece that has been cured and may now be worked."
 	bundletype = /obj/item/natural/bundle/curred_hide
-
-/obj/item/natural/hide/cured/Initialize(mapload)
-	. = ..()
-	var/static/list/slapcraft_recipe_list = list(
-		/datum/crafting_recipe/roguetown/survival/heatershield,
-		/datum/crafting_recipe/roguetown/survival/collar,
-		/datum/crafting_recipe/roguetown/survival/bell_collar,
-		)
 
 /obj/item/natural/bundle/curred_hide
 	name = "bundle of cured leather"
