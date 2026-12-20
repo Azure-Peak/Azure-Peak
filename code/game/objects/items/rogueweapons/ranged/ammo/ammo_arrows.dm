@@ -335,7 +335,7 @@
 	if(!ismob(target))
 		return
 	var/mob/living/M = target
-	M.adjust_frost_stacks(2)
+	apply_frost_stack(M, 2)
 	to_chat(M, span_danger("A biting cold seeps into my flesh!"))
 
 /obj/item/ammo_casing/caseless/rogue/arrow/elemental/thunder
