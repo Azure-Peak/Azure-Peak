@@ -33,6 +33,7 @@
 	special = /datum/special_intent/polearm_backstep
 	twirly = SKILL_LEVEL_EXPERT // safely twirling like, a halberd, is going to be harder than a blunt staff
 	twirl_speed = 6
+	tumbles_when_thrown = FALSE
 
 /obj/item/rogueweapon/spear/getonmobprop(tag)
 	. = ..()
@@ -484,6 +485,7 @@
 	thrown_bclass = BCLASS_STAB
 	throwforce = 35
 	resistance_flags = FLAMMABLE
+	tumbles_when_thrown = FALSE
 
 /obj/item/rogueweapon/fishspear/depthseek //DO NOT ADD RECIPE. MEANT TO BE AN ABYSSORITE RELIC. IDEA COURTESY OF LORDINQPLAS
 	name = "blessed depthseeker"
