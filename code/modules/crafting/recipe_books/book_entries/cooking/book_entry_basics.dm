@@ -15,20 +15,20 @@
 	html += "<b>Vinaigrette</b> - Mix together one part lemon or lime juice (by grinding up lemons or limes) with three parts seed oil.<br>"
 
 	html += "<h2>Dairy</h2>"
-	html += "<b>Butter</b> - Add 1 salt to 15dr milk in a bucket, then click the bucket with a spoon. Slice with a knife to get butter slices.[describe_item_transforms(/obj/item/reagent_containers/food/snacks/butter)]<br>"
-	html += "<b>Fresh Cheese</b> - Add 1 salt to 15dr milk in a bucket, then click with a cloth to strain. Each 5dr of salted milk yields 1 fresh cheese per strain.[describe_item_transforms(/obj/item/reagent_containers/food/snacks/rogue/cheese)]<br>"
+	html += "<b>Butter</b> - Add 1 salt to milk in a bucket, then click the bucket with a spoon. One salt treats up to [MILK_SALTED_PER_SALT]dr of milk, and each butter takes 15dr. Slice with a knife to get butter slices.[describe_item_transforms(/obj/item/reagent_containers/food/snacks/butter)]<br>"
+	html += "<b>Fresh Cheese</b> - Add 1 salt to milk in a bucket, then click with a cloth to strain. One salt treats up to [MILK_SALTED_PER_SALT]dr of milk. Each 5dr of salted milk yields 1 fresh cheese per strain.[describe_item_transforms(/obj/item/reagent_containers/food/snacks/rogue/cheese)]<br>"
 	html += "<b>Cheese Wheel</b> - Add 4 fresh cheese to 1 cloth, then wait roughly five minutes.<br>"
 	html += "<b>Aged Cheese Wheel</b> - Leave a wheel of cheese out and it will age in time.<br>"
 
 	html += "<h2>Meats and Fish</h2>"
 	html += "<b>Raw Meat</b> - Butcher animal corpses with middle-click while holding a short bladed weapon. The cut depends on the animal: beef, pork, poultry, bushmeat, shellfish, or others.<br>"
 	html += "<b>Raw Fish</b> - Caught with a fishing rod or fishing cage from a body of water. Cooked whole or chopped into mince.<br>"
-	html += "<b>Raw Bacon</b> - Slice the fatty pork meat of a butchered trufflepig.<br>"
+	html += "<b>Raw Bacon</b> - Slice the fatty pork meat of a butchered swine.<br>"
 	html += "<b>Mince</b> - Hold a cleaver or knife on CHOP intent against raw meat, a bird leg, fish, or beef. A plucked bird must first be CUT into bird legs, then chopped.<br>"
 	html += "<b>Raw Shellfish / Crab Meat</b> - Cut shucked oysters, a lobster, shrimp, or a crab on a table.<br>"
 
 	html += "<h2>Other Staples</h2>"
-	html += "<b>Egg</b> - Chickens lay these when fed. Eggs from chickens are sometimes fertile and may hatch.[describe_item_transforms(/obj/item/reagent_containers/food/snacks/rogue/egg)]<br>"
+	html += "<b>Egg</b> - Hens lay these on a nest when fed. Only eggs laid with a rooster nearby can hatch.[describe_item_transforms(/obj/item/reagent_containers/food/snacks/rogue/egg)]<br>"
 	html += "<b>Honey</b> - Harvested from bee combs. Spiderhoney is produced by tame or corpse-fed beespiders.<br>"
 	html += "<b>Fresh / Dried Rosa Petals</b> - Grind a rosa flower in a millstone for fresh petals. Craft at a drying rack to dry them.<br>"
 

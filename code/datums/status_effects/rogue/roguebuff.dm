@@ -25,6 +25,17 @@
 			qdel(loser) // Destroy() handles list cleanup + on_remove
 	return ..()
 
+/datum/status_effect/buff/altar_divine_favor
+	id = "altar_divine_favor"
+	alert_type = /atom/movable/screen/alert/status_effect/buff/altar_divine_favor
+	duration = 10 MINUTES
+	effectedstats = list(STATKEY_WIL = 1, STATKEY_LCK = 1)
+
+/atom/movable/screen/alert/status_effect/buff/altar_divine_favor
+	name = "Divine Favor"
+	desc = "The Ten have accepted my offering. I am blessed."
+	icon_state = "stressvg"
+
 
 /datum/status_effect/buff/drunk
 	id = "drunk"
@@ -237,6 +248,8 @@
 			PM.backdrop(owner)
 			PM = locate(/atom/movable/screen/plane_master/game_world_above) in owner.client.screen
 			PM.backdrop(owner)
+			PM = locate(/atom/movable/screen/plane_master/canopy) in owner.client.screen
+			PM.backdrop(owner)
 			owner.add_stress(/datum/stressevent/high)
 
 /datum/status_effect/buff/druqks/on_remove()
@@ -247,6 +260,8 @@
 			PM = locate(/atom/movable/screen/plane_master/game_world_fov_hidden) in owner.client.screen
 			PM.backdrop(owner)
 			PM = locate(/atom/movable/screen/plane_master/game_world_above) in owner.client.screen
+			PM.backdrop(owner)
+			PM = locate(/atom/movable/screen/plane_master/canopy) in owner.client.screen
 			PM.backdrop(owner)
 			owner.remove_stress(/datum/stressevent/high)
 
@@ -357,6 +372,8 @@
 			PM.backdrop(owner)
 			PM = locate(/atom/movable/screen/plane_master/game_world_above) in owner.client.screen
 			PM.backdrop(owner)
+			PM = locate(/atom/movable/screen/plane_master/canopy) in owner.client.screen
+			PM.backdrop(owner)
 
 /datum/status_effect/buff/weed/on_remove()
 	if(owner?.client)
@@ -366,6 +383,8 @@
 			PM = locate(/atom/movable/screen/plane_master/game_world_fov_hidden) in owner.client.screen
 			PM.backdrop(owner)
 			PM = locate(/atom/movable/screen/plane_master/game_world_above) in owner.client.screen
+			PM.backdrop(owner)
+			PM = locate(/atom/movable/screen/plane_master/canopy) in owner.client.screen
 			PM.backdrop(owner)
 
 	. = ..()
@@ -1714,7 +1733,7 @@
 
 	var/protected_zone
 	var/obj/shield_origin
-	var/start_delay = 0.5 SECONDS
+	var/start_delay = 0.6 SECONDS
 	var/is_active = FALSE
 
 	mob_effect_dur = 9999 SECONDS	//It's a toggle, so we'll try to delete this manually when we can.

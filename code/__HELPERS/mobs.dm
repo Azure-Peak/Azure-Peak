@@ -537,7 +537,7 @@ GLOBAL_LIST_EMPTY(species_list)
 		if(M.stat != DEAD && !override)
 			continue
 
-		if(isobserver(M))
+		if(M.should_hear_dsay())
 			var/rendered_message = message
 
 			if(follow_target)

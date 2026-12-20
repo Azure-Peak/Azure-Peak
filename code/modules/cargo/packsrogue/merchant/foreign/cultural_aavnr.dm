@@ -188,6 +188,20 @@
 	ship_qty_min = 2
 	ship_qty_max = 5
 
+/datum/supply_pack/rogue/aavnr/fogbeast_mare
+	name = "Fogbeast Mare"
+	cost = 250
+	contains = list(/mob/living/simple_animal/hostile/retaliate/rogue/fogbeast/tame)
+	ship_qty_min = 0
+	ship_qty_max = 1
+
+/datum/supply_pack/rogue/aavnr/fogbeast_stallion
+	name = "Fogbeast Stallion"
+	cost = 250
+	contains = list(/mob/living/simple_animal/hostile/retaliate/rogue/fogbeast/male/tame)
+	ship_qty_min = 0
+	ship_qty_max = 1
+
 /datum/supply_pack/rogue/aavnr/coppiette
 	name = "Heartland Coppiette"
 	cost = 35

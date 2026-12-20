@@ -7,7 +7,7 @@
 	maximum_possible_slots = 2
 	category_tags = list(CTAG_VAGABOND)
 	subclass_stats = list(
-		STATKEY_STR = -2,
+		STATKEY_STR = -1,
 		STATKEY_WIL = 2
 	)
 	subclass_skills = list(
@@ -22,24 +22,12 @@
 
 /datum/outfit/job/roguetown/vagabond/accursed/pre_equip(mob/living/carbon/human/H)
 	..()
-	if(should_wear_femme_clothes(H))
-		armor = /obj/item/clothing/suit/roguetown/shirt/rags
-	else if(should_wear_masc_clothes(H))
-		pants = /obj/item/clothing/under/roguetown/tights/vagrant
-		if(prob(50))
-			pants = /obj/item/clothing/under/roguetown/tights/vagrant/l
-		shirt = /obj/item/clothing/suit/roguetown/shirt/undershirt/vagrant
-		if(prob(50))
-			shirt = /obj/item/clothing/suit/roguetown/shirt/undershirt/vagrant/l
+	//inheret the other stuff
 
-	if(prob(33))
-		cloak = /obj/item/clothing/cloak/half/brown
-		gloves = /obj/item/clothing/gloves/roguetown/fingerless
-	
 	r_hand = /obj/item/rogueweapon/stoneaxe
 
 	if(H.mind)
-		if(!H.GetComponent(/datum/component/night_form))
+		if(!H.mind.GetComponent(/datum/component/night_form))
 			H.mind.AddComponent(/datum/component/night_form)
 		H.adjust_skillrank(/datum/skill/labor/farming, rand(1,4), TRUE)
 		H.adjust_skillrank(/datum/skill/labor/fishing, rand(1,4), TRUE)

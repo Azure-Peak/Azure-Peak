@@ -1,6 +1,0 @@
-author: "Voidastra"
-delete-after: True
-changes:
-  - rscadd: "Added new drop down, Full Description, to every Miracle and a mechanical description for said Miracles"
-  - rscadd: "Added new entries to Encyclopedia to include Rituals"
-  - rscdel: "Removed old text in the Miracle spell itself and added it to Full description"

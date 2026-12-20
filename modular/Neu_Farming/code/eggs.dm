@@ -14,6 +14,7 @@
 	var/fertile = FALSE
 	var/amount_grown = 0
 	var/hatch_type = /mob/living/simple_animal/hostile/retaliate/rogue/chick
+	var/datum/livestock_brand/brand
 
 /obj/item/reagent_containers/food/snacks/rogue/egg/process()
 	..()
@@ -23,7 +24,9 @@
 	if(amount_grown < 100)
 		return
 	visible_message(span_notice("[src] hatches with a quiet cracking sound."))
-	new hatch_type(loc)
+	var/mob/living/simple_animal/hatchling = new hatch_type(loc)
+	var/datum/component/domestic_animal/domestic = hatchling.GetComponent(/datum/component/domestic_animal)
+	domestic?.set_brand(brand)
 	qdel(src)
 
 /obj/item/reagent_containers/food/snacks/rogue/egg/become_rotten()

@@ -710,7 +710,7 @@
 	var/obj/upgraded_rune_type = /obj/structure/active_abyssor_rune/greater
 
 /obj/item/abyssal_marker/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, "It shatters the barrier between reality and NIGHTMARE")
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, "It shatters the barrier between reality and NIGHTMARE"))
 
 /obj/item/abyssal_marker/volatile
 	name = "volatile abyssal marker"
@@ -729,7 +729,7 @@
 	upgraded_rune_type = null
 
 /obj/item/abyssal_marker/tidal/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_SUSPICIOUS, "It shatters the barrier between reality and NIGHTMARE")
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_SUSPICIOUS, "It shatters the barrier between reality and NIGHTMARE"))
 
 /obj/item/abyssal_marker/volatile/Initialize(mapload)
 	. = ..()
@@ -1269,9 +1269,14 @@
 	if(HAS_TRAIT(target, TRAIT_IRONMAN))
 		target.apply_status_effect(/datum/status_effect/debuff/integrity_rig, 11 MINUTES)
 		target.visible_message(span_danger("[target] is looking on the verge of exploding again! Their core may need an extra whack from a hammer."))
-	target.add_stress(/datum/stressevent/necrarevive)
 	src.coinslot -= 1 // -1 coin, please insert more coins.
-	user.apply_status_effect(/datum/status_effect/debuff/ritesexpended) // only after a successful revive
+	apply_toll_revival_effects(target, user)
+
+/obj/structure/ritualcircle/necra/proc/apply_toll_revival_effects(mob/living/target, mob/living/user)
+	if(!GLOB.church_devotion?.has_fragmented_upgrade(user.patron, "revival"))
+		target.add_stress(/datum/stressevent/necrarevive)
+	if(!GLOB.church_devotion?.has_fragmented_upgrade(user.patron, "revival_2"))
+		user.apply_status_effect(/datum/status_effect/debuff/ritesexpended) // only after a successful revive
 
 /obj/structure/ritualcircle/necra/proc/undermaidenbargain(src)
 	var/ritualtargets = view(7, loc)
@@ -2271,7 +2276,6 @@ More uniquely, her rites always cut out the light in the room, then proc. 10 sec
 /datum/runeritual/silver_blessing
 	name = "Rite of Anointment"
 	required_atoms = list(/obj/item/rogueweapon = 1)
-	mechanics_desc = "Requires an eligible, unblessed rogue weapon. After about 11 seconds, gives it Psydon's blessing, strengthening its silver effect against silver-weak enemies. On success, the ritualist is weakened for 5 minutes, losing 1 Strength, Willpower, Constitution, Speed, and Luck, and must wait 30 minutes before performing another rite."
 
 /datum/runeritual/silver_blessing/on_finished_recipe(mob/living/user, list/selected_atoms, turf/loc)
 	var/obj/item/rogueweapon/weapon = selected_atoms[1]

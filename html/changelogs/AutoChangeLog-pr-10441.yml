@@ -1,0 +1,5 @@
+author: "mumblemancer"
+delete-after: True
+changes:
+  - bugfix: "(potentially) fixed stupid offbalance bug w/ levitate"
+  - bugfix: "you can see your offbalanced status effect again"

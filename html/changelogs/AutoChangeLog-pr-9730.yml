@@ -1,6 +1,0 @@
-author: "Stutternov"
-delete-after: True
-changes:
-  - rscadd: "Planks added to stockpile and export economy."
-  - rscadd: "Add plank-created alternative of sticks, wood dowels. Can be used as sticks in crafting, and are required in refined crafts."
-  - balance: "Logs replaced on some crafting recipes with planks. (Carts, fancy/reinforced turf tiles, good-quality furniture, etc)"

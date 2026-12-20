@@ -108,6 +108,10 @@
 				visible_message(span_notice("[M] [response_help_continuous] [src]."), \
 								span_notice("[M] [response_help_continuous] you."), null, null, M)
 				to_chat(M, span_notice("I [response_help_simple] [src]."))
+				hold_still()
+				if(!ai_controller?.has_aggro())
+					var/datum/component/domestic_animal/domestic = GetComponent(/datum/component/domestic_animal)
+					domestic?.petted_by(M)
 				playsound(loc, 'sound/blank.ogg', 50, TRUE, -1)
 			return TRUE
 
@@ -169,7 +173,7 @@
 					else
 						target.Move(target_shove_turf, shove_dir)
 						if(get_turf(target) == target_oldturf)
-							target_table = has_table_surface(target_shove_turf.contents)
+							target_table = get_table_surface(target_shove_turf.contents)
 							if(target_table)
 								shove_blocked = TRUE
 

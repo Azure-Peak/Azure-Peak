@@ -46,7 +46,7 @@
 		if (!max_skill)
 			user.adjust_skillrank(/datum/skill/labor/mining, -1, TRUE)
 		user.change_stat(STATKEY_WIL, -1)
-		to_chat(user, span_notice("I feel mundane once more"))
+		to_chat(user, span_notice("I feel mundane once more."))
 
 /datum/magic_item/mundane/xylix
 	name = "Xylix's boon"
@@ -73,14 +73,14 @@
 
 /datum/magic_item/mundane/revealinglight
 	name = "revealing light"
-	description = "It emits a shining light. (Use right click to light it or dim it)"
+	description = "It emits a shining light. (Use right click to light it or dim it)."
 	glow_color = "#FFB347"
 	var/active = FALSE
 
 /datum/magic_item/mundane/revealinglight/attack_right(obj/item/i, mob/living/user)
 	if(!active)
 		active = TRUE
-		to_chat(user, span_notice("I grip [i] lightly, and it abruptly lights up with shining light"))
+		to_chat(user, span_notice("I grip [i] lightly, and it abruptly lights up with shining light!"))
 		i.light_system = MOVABLE_LIGHT
 		if(!i.GetComponent(/datum/component/overlay_lighting))
 			i.AddComponent(/datum/component/overlay_lighting)
@@ -91,7 +91,7 @@
 		i.update_icon()
 	else
 		active = FALSE
-		to_chat(user, span_notice("I grip [i] lightly, and the light fades away"))
+		to_chat(user, span_notice("I grip [i] lightly, and the light fades away..."))
 		i.set_light_on(FALSE)
 		i.update_icon()
 	. = ..()

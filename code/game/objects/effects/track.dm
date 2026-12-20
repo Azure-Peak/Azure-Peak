@@ -319,7 +319,7 @@
 	LAZYOR(shown_to, viewer)
 
 /obj/effect/track/proc/hide_images()
-	for(var/client/viewer as anything in shown_to)
+	for(var/client/viewer in shown_to)
 		viewer.images -= real_image
 		viewer.images -= marked_image
 	shown_to = null

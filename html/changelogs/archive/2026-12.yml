@@ -164,3 +164,397 @@
   - rscadd: Added Cmode tracks to custom music that aren't added but used on some
       classes + Some flavour text to most tracks.
   - bugfix: Hotfixes disguised Matthios amulet
+2026-12-09:
+  OrbisAnima:
+  - rscadd: Makes pickaxes able to be held in the back slot.
+  Ryan180602:
+  - bugfix: rossan shield sprite
+  - rscadd: special knuckledusters for ravox church monks
+  ShadowLarkens:
+  - bugfix: Human rendering should be slightly faster. Please report any sprite oddities.
+  Stutternov:
+  - rscadd: Planks added to stockpile and export economy.
+  - rscadd: Add plank-created alternative of sticks, wood dowels. Can be used as sticks
+      in crafting, and are required in refined crafts.
+  - balance: Logs replaced on some crafting recipes with planks. (Carts, fancy/reinforced
+      turf tiles, good-quality furniture, etc)
+  Voidastra:
+  - rscadd: Added new drop down, Full Description, to every Miracle and a mechanical
+      description for said Miracles
+  - rscadd: Added new entries to Encyclopedia to include Rituals
+  - rscdel: Removed old text in the Miracle spell itself and added it to Full description
+2026-12-10:
+  Baneuus:
+  - rscadd: Added more forms to The Accursed
+  - balance: The Accursed got 1 additional strength
+  BobProductive:
+  - bugfix: fixes inputs not working after climbing onto ground while sneaking
+  - bugfix: fixes movement not being updated when going prone while wallpressing
+  KatTheFox:
+  - bugfix: Certain magic effects that were not working - such as frostveil and phoenixguard
+      - now apply properly.
+  - refactor: Fixed up the familiar summoning code in various ways. It's cleaner codewise
+      and the flow is a bit better for end users too.
+  - bugfix: Void and Infernal familiar special examines no longer overwrite unexpected
+      things.
+  - code_imp: Some redundant/colliding defines in code/__DEFINES/misc.dm for layers
+      have been shot.
+  - admin: Familiars can now be rolebanned. They are counted under 'Antagonist Ghost
+      Roles', despite not being true antagonists, because it's just the best fit.
+      And because there are antagonistic familiars (infernals).
+  - bugfix: Enchantments that trigger on hit will no longer do so if the wielder is
+      a pacifist.
+  - bugfix: Mobs with flight who climb walls will no longer lose their flight inexplicably.
+  - refactor: All familiar abilities are now /datum/action/cooldown/spells instead
+      of /obj/effect/proc_holders; so they'll be a bit less jank, as proc_holders
+      are an older and unmaintained spell system.
+  - bugfix: Infernal familiars can no longer provide campfire healing while inside
+      items.
+  - bugfix: The telomancy void beam spell now makes the abberant beam sound effect
+      instead of the soulshot one.
+  - bugfix: Stature descriptors will now display less jarringly if someone gets one
+      without also having the other descriptors usually in its line (such as height).
+  - bugfix: Fixed a bug involving 'double-using' binding runes.
+  - bugfix: QDELeted familiars now have their names freed up and can be resummoned.
+  - bugfix: Foxed more bugs probably idk it forgot some of them there were a lot.
+  - balance: All familiars can now bleed, as they were weirdly hard to kill without
+      it even with critweak. Healing by laying on a proper leyline, or by being fed
+      the correct planar material, will stem bleeding and regenerate your blood, since
+      you can't process water (no stomach organ).
+  - balance: Fey familiars no longer have a speed bonus; they are locked to their
+      summoner's speed, like all the other familiars.
+  - rscadd: All familiars now have custom blood colors; fae bleed a light green plant-goo,
+      infernals a magma-orange substance, voidlings an arcyne blue-black, and elementals
+      an earthy red-brown.
+  - rscadd: All familiars have had their vocal verbs touched up, and some have had
+      voice bark improvements as well. All familiars now have voice, stature, and
+      trait descriptors set according to their species; you can't change these, sorry.
+  - rscdel: The tier-up system has been REMOVED. All familiars start at full power
+      from the start, except voidlings.
+  - rscadd: Hags and fae familiars now have 'iron weakness', which makes iron weapons
+      more effective against them.
+  - balance: Fae familiars now lose their flight if they venture too far from their
+      summoner. They also lose their flight, their ability to cast, and some speed,
+      if they are hit with or forced to wear/pick up iron.
+  - qol: Rewrote much of the familiar tutorial text, and staggered the messages so
+      as to not overwhelm fresh summons.
+  - rscadd: Completely reworked infernal familiars' kit. They are now cursed items,
+      essentially, with some tempting boons for summoners but also much danger.
+  - rscadd: Void Drakelings have had their spells retouched. They now need to consume
+      hostile t1 planar beings, instead of familiars. Maxing out their essence will
+      grant them a capstone ability similar to, but less intense than, the new infernal
+      ability.
+  - rscadd: Added a mappable "cursed item spawner"; currently, there is one in the
+      goblin fort. It can grant you a powerful relic of your choice, but such power
+      comes at a price...
+  - balance: Rebalanced Abyssorite Painted Path miracles and fixed some bugs with
+      them.
+  - rscadd: Painted Blast dbolt upgrade for painter missionaries specifically.
+  Ollanius:
+  - rscadd: Four new pieces of Gronnic-inspired winter clothing; heavy tunics, light
+      tunics, snowdresses (locked to the feminine body) and snowcoats (locked to the
+      masculine body). Credit to Grasshand for supplying the sprites.
+  - rscadd: Goblin-themed warstaff skin for Grasshand.
+  - rscadd: Hankerchiefs, courtesy of @Beeunpoisoner. These are available in the loadout
+      (for 2pt.) and as a weaveable recipe in five decorative variants.
+  - bugfix: Tablecloths can now actually clean surfaces and messes, like regular pieces
+      of cloth.
+  - balance: Tablecloths and their forked pieces now have a wet value of '15', which
+      means - when doused in water - they can theoretically clean about 50% more than
+      a regular piece of cloth before needing another douse. Maids, rejoice!
+  OrbisAnima:
+  - rscadd: Adds the Ambidextrous Greater Quirk.
+  Ryan180602:
+  - code_imp: fix a batch of runtimes
+  Stutternov:
+  - rscadd: Adds planks properly to stockpile.
+  WeNeedMorePhoron:
+  - bugfix: Fixed druid beast form not giving you devotion leading to you being stuck
+      in it forever.
+  - rscadd: Popup warning no longer show for same IP login on localhost
+  - rscadd: Fellowship invites no longer reveal real name of someone before it is
+      accepted.
+  - rscadd: Silver ore can be bought / sold at the stockpile. There is no external
+      supply.  Removed silver ingots.
+  - rscadd: Improved the UI for buy / sell from market for Steward
+  - rscadd: Changed name distribution of hell goblins to avoid confusion with Pyromancer
+      notorious
+  - rscadd: Implemented the "Royal Buy" feature which I forgot to in Econ 4, allowing
+      the steward / royal stokcpile to offer a price that is equal or higher than
+      market at a certain unit count, prioritizing goods going into the stockpile
+      instead
+  - rscadd: Completely reworked how domestic animals work to add in herds to abstract
+      animals as a group of animal to prevent lag. Implemented domestic animal component
+      to track various jobs. See Animal Husbandry guide for details on how this work.
+      Animals now eat feed to perform a task and group into herds to reduce lag.
+  - rscadd: Added herdsman subclass for Soilson for a choice of herd specialty, and
+      the Drover virtue that gives you the lesser Herdsman trait. Farmer towner also
+      gain a choice of herd specialty. Specialty trait is considerably stronger than
+      the generic herdsman traits.
+  - rscadd: Sickles and scythes will reap grass into hay for feed. Grass will be mown
+      into short grass and can be sown from hay seed harvested by sickles / scythes.
+      Normal cutting still yield fibers.
+  - rscadd: Unbranded animals no longer reproduce. Added branding iron. Person is
+      limited to 10 animal each unless they're a herdsman, which gives them a 15 share
+      out of the global population cap. Each herd count as one individual animal.
+  - rscadd: Cattles are split into two species (Aavnic Red and Azurian Pied). Beespiders,
+      Venards and cabbits are now domesticable animals. Every domesticable animal
+      now have its own specialty that is hopefully balanced against eachother. Goats
+      is specialized in making wool and no longer make milk. Chickens specialize in
+      making eggs.
+  - rscadd: Animal taming has a chance of getting you attacked on fail, Herdsman and
+      Monster Hunter trait reduce this greatly and increase success chances
+  - rscadd: Attacking an animal will provoke male specimen nearby to attack you and
+      potentially split off from their herd.
+  - rscadd: You can pet an animal to turn them friendly, which allows you to pet and
+      rustle them by branding potentially.
+  - rscadd: Cow can be ridden bareback alongside herds of animals, but they cannot
+      gallop and is slow and mostly useless for combat.
+  - rscadd: Knives now have a butcher intent (CARVE) for slaughtering livestocks.
+      Reworked how meathook works.
+  - rscadd: Added and ported leash mechanics from Vanderlin and leash sprite from
+      Ochre Valley. Leash is made by rope, and is called a "halter" and can tie up
+      to 5 at once.
+  - rscadd: Animals pooping has been datumized. Manure are now stackable and can be
+      used as fuel.
+  - rscadd: Animals milking has been datumized.
+  - rscadd: Added and tweaked leashing, milking, breeding (Toggleable), shearing,
+      branding mechanics for domestic animals.
+  - rscadd: Butter and cheesemaking reworked. Livestock is cheaper in general.
+  - rscadd: Separated livestock events into its own track that will always have one
+      rolling per day.
+  - rscdel: Removed truffle pigs, for now.
+  - rscadd: Aavnr Shepherd get the Herdsman trait. Lone Goatherd get the Herdsman
+      AND Goatherd trait.
+  - rscadd: You can plow manure into the ground with a hoe to create short grass tiles
+      nearby.
+  - rscadd: Added a secondary weapon category to mounted and irregular knights' spawn
+      loadout, meaning options such as "Longsword + Crossbow" are now "Longsword"
+      with a secondary option being "Crossbow" among other things. - SpartanBobby
+  - balance: refactored Barbarian loadout options to fully separate armor from weapon.
+      You can chose Hide, Skin, or Muscles - SomeDeviant
+  - rscadd: Subclass spell description can be viewed in class preview.
+  awwlie:
+  - rscadd: added aesthetic storage for neck items.
+  changelingonberry:
+  - rscadd: You can now roll skills in custom dice rolls
+  - rscadd: Adds more shorthands for rolling like *cont *contest *cha *char
+  - qol: Moved contested/stat rolls to use chat prompts
+  - qol: You no longer need to select an opponent for a contest when only one person
+      is near.
+  - sound: Adds dice_roll.ogg
+  - admin: Rolls now appear normal in the logs
+  crekulon:
+  - rscadd: Added new 'webspinner' greater quirk, allowing for webs to be crafted
+      out of silk
+  fffelinid:
+  - rscadd: Added cosmetic race titles for wild-kin and half-kin characters.
+  mumblemancer:
+  - rscadd: orb of wisdom looks better
+  - rscadd: more orb of wisdom lines
+  - bugfix: orb of wisdom can no longer be clicked 50 billion times to use the proc
+      50 billion times
+  - bugfix: fixed some spelling/errant stuff in enchantments
+2026-12-11:
+  BurpleBineapple:
+  - rscadd: Donator longsword morph kit for PurplePineapple
+  - image: Donator longsword sprites for PurplePineapple
+  CydiaButt13:
+  - rscadd: Added zard Snake Tails
+  - rscadd: Added large_snake_striped
+  WeNeedMorePhoron:
+  - rscadd: Added reminder for what is the Northern Hemisphere Meteorlogical Season
+      equiivalence of the IC months.
+2026-12-12:
+  Clem-The-Duck:
+  - rscadd: Added another ckey locked donator muzzle
+  Dunn:
+  - qol: Item examines always provide detailed subzones for the face instead of always
+      giving face protection knowledge that's inaccurate. This applies to encyclopedia
+      entries as well.
+  - qol: Item examines now reflect the adjusted state of an item when applicable.
+  JustSomeGal:
+  - rscadd: Wildshaping into a form that has Dodge Expert will now set your defense
+      mode to parry (it reverts to whatever it was before when you shift back)
+  Ollanius:
+  - bugfix: Tweaks the offset of the Warstaff, Grasshand's one, to be more displaced
+      when held in one hand. If this looks wonky, let me know.
+  - rscadd: Gendered sprites for the snowcoat and snowdress. The old gendered requirements
+      (forked from the longcoat) are removed too, as they're no longer necessary.
+  Quinalion:
+  - bugfix: Fixed an incorrect slot selection in the Noccian Acolyte's loadout.
+  Ryan180602:
+  - rscadd: donor items for ckey
+  - rscadd: ckeys to existing donor item
+  WeNeedMorePhoron:
+  - bugfix: Removed a line that multiplied healing that doesn't work
+  mumblemancer:
+  - image: alchemical mortars have fillsprites now and display when theyre filled.
+      awesome
+  - qol: corked/uncorked status should be easier to read
+  - qol: you can see whats inside cauldrons now if youre like an alchemist or whatever
+2026-12-13:
+  Quinalion:
+  - bugfix: Fluvian Fluff is no longer hidden behind Fluvian Wings.
+  - bugfix: Tying someone up is now interrupted if either of you moves, crawling included.
+  Ryan180602:
+  - code_imp: Adjust density of icon changes to mitigate corruption
+  - bugfix: lickers taking the higher bounties now get their outlaw tags
+  ToasterStrudes:
+  - bugfix: fixed the Azurian Fellowshippe Staffs donator item intents.
+2026-12-14:
+  BobProductive:
+  - rscadd: Items with the INVISIBLE_INHAND flag no longer do the pickup animation.
+  Dunn:
+  - bugfix: Gronnic amulets for Matthios and Graggar properly reflect the heretical
+      text they're meant to have.
+2026-12-15:
+  FreeStylaLT:
+  - bugfix: Fixed limbguard not stopping stamina regen in some circumstances.
+  - balance: Limbguard startup delay increased slightly.
+  Stutternov:
+  - balance: Changes crude handsaw to cost 3 whetstone instead of 3 scrap
+  - balance: Increases sawmill tray size from 6 to 20
+  WeNeedMorePhoron:
+  - rscadd: Notorious contracts now spawn independently in a different pool from kill
+      contracts and have a minimum per region target, with regions with more landmarks
+      having more targets (3 in Grove, 2 in Coast etc.). This should provide more
+      varieties for everyone's favorite low stress PVP activities.
+  - rscadd: Notorious contracts now have the concept of "Lieutenant", which are lower
+      tier goons (favoring higher threat mobs) that spawn in and can be taken over
+      by players. When there's insufficient ghost / lieutenant, NPC goons take over.
+  - rscadd: 'Notorious Contracts now have two types of scaling and a "Skirmish" mode
+      (Its own version of Proclamation). For fellowship size from 1 to 6: 1 Outlaw,
+      1 Outlaw + 1 Lieutenant, 2 Outlaw + 1 Lieutenant and so on. If proclaimed /
+      skirmished, it is all outlaws.'
+  - rscadd: Replaced the hard border on Notorious contract with a "soft" leashing
+      mechanics, that allows you to stray up to 40 tiles from the center of the fight
+      for 60 seconds total. It will refill by 1 second every 2 seconds you stay inside.
+      Also added a bell noise and a (currently no icon) debuff effect to make it feel
+      fairer and more organic.
+  - rscadd: Reworked the sign up for Notorious to be better and more informative
+  - rscadd: A SPECIAL section has been added to the Ledger, accessible by adventurers
+      who can call for hoard recovery and the INQUISITION
+  - rscadd: Inquisition can call for a PURGE contract, which scales to fellowship
+      size, and is a variant of the Notorious Contract, targeted against the new Zizite
+      Cult and Graggarite Cult faction, using the old deranged knights mob (Which
+      are very beefy). These heretics give marquees when downed. NPC give 2, PC 8.
+  - rscadd: There's a "PVE Only" mode that do not offer them to ghosts but give much
+      less rewards. You are not immune to being escalated on or attacked if you go
+      out. This MIGHT be removed if it causes behavioral issues.
+  - rscadd: Attacking someone in a Noto / Purge contract will result in interference
+      forces spawning in and attacking you.
+  - rscadd: Cmode toggling is now on a helper proc and I have made it consistent so
+      that music is not lost when you reconnect. Cmode is now OFF on Notorious, and
+      ghosting / aghosting will replay combat music.
+  - rscadd: Lowered, and disinflated most of the stats and skills on Notorious and
+      Bounty target from Master -> Expert (Note that players were capped at Expert
+      already).
+  - rscadd: Gave all Notorious Bounty target NPC a prelit lamptern, a half-full waterskin
+      and an alchemical vial of red as standard gears.
+  - rscadd: Drider should no longer be as unreasonably tanky.
+  - rscadd: Lowered blockade reward to match their now shorter length.
+  - rscadd: Added Doppelganger contract
+  - rscadd: NPCs in a contract will give up chasing an uninvolved person (I.e. one
+      not in the actual contract fellowship) after 15 seconds IF you do not engage
+      in active combat and will have voicelines for that.
+  - rscadd: Added anti cheese to noto on spawn
+  - rscadd: Orcs changed to a variant of sea raider voicelines
+  - rscadd: Made NPC sprinting / chasing less aggressive
+  - rscadd: Fixed an issue with goblin eyes not being compatible with hobgoblin
+  - rscadd: You can take 2 Notorious at once, also, contracts can no longer spawn
+      on you while another is already active in your fellowship
+  - rscadd: Added a visible barrier to Notorious Contracts, for the people involved.
+      A lot of and a lot of unatomized Notorious and NPC improvements and balance
+      adjustment.
+  - rscadd: Reworked spells like Rage, Axe Dance (Trollslayer) and other spells to
+      be copyable by Doppel and usable by AI.
+  - rscadd: Mercenary now shows their subclass on examine and their subclass show
+      properly for Notorious
+  - rscadd: Added a much more diverse NPC pool for Notorious Contracts, made the healing
+      cover more edge cases..
+  - rscadd: Renamed user facing mention of Avar to Aavnr.
+  - bugfix: Fixed moved() and crossed() signals being called twice, increasing the
+      chance of something like thorn brekaing on steps, effects on move triggering
+      twice etc.
+  - rscadd: When you join as a class that is restricted by faith or virtues / vice
+      it will show what is blocking you.
+  kilozombie:
+  - rscadd: Donor item for kilozombie
+  - bugfix: Woodcutter's axe sprite now aligned properly
+  moltosotto:
+  - balance: Makes the Adventurer Yogi's version of Restoration more useful by lessening
+      the base CD to 15s.
+  plsleavemealon:
+  - rscadd: Added some new chest customization options
+  - rscadd: Added some new piercings and underwear
+  - bugfix: Fixed bulky male bodytype piercings
+  radarseas:
+  - bugfix: fixes smart skeles using bandit lines
+  - rscadd: adds some more voicelines to skeles + zombie reactions (its mostly just
+      *rage and *sigh for zombies)
+  - bugfix: Matthios is holding me hostage with a churn wealthy to my head to fix
+      his amulets again, Send help. The deed is done.
+  - balance: Ornate amulets of Matthios now can be worn in any slots, albeit they
+      only provide effects in the ring/wrists/neck slots. Removing them will still
+      remove your effects until one is worn back in a correct slot.
+  - code_imp: completely refactored how the Matthios gilded amulet works, instead
+      of summoning an entirely new item its a self-contained item now.
+2026-12-16:
+  radarseas:
+  - code_imp: combat_manic track ingame correctly says what song it is for combat
+      music selection. + credits file updated.
+2026-12-17:
+  JustSomeGalSS13:
+  - rscadd: The job title for Routier is singular now, rather than plural
+  WeNeedMorePhoron:
+  - rscdel: Bombs thrown by non-ckey mobs no longer post admin log
+2026-12-18:
+  BobProductive:
+  - bugfix: Fixes more places where climbing gear could break
+  FreeStylaLT:
+  - rscadd: Fine Sash to Triumph and Donator loadout.
+  - rscadd: Three new items to the Donator loadout (Ragged Longcoat / Frayed Longcoat
+      / Harlotous Toga)
+  - qol: Clarified the names of the newly added toga / longcoats for their bodytype
+      compatibility.
+  - bugfix: Fixed an overlooked riposte and swingdelay interaction.
+  OrbisAnima:
+  - qol: Mortar capacity buffed to 120. Juicing stuff now results in 30 units instead
+      of 25.
+  - rscadd: Sugar, Pepper and Peppercorn now can be grinded to get their reagents,
+      should you desire it.
+  WeNeedMorePhoron:
+  - rscadd: Saddleborn, and class mount now starts branded to their owner and with
+      breeding off.
+  - rscadd: Platter with food cannot be carried in container.
+  - rscadd: Make tray a non-grid container with 12 slots that can carry platter.
+  - rscadd: Trays cannot be carried on belt anymore
+  - rscdel: Removed Enchanter Apprentice to reduce the proliferation of enchantment
+      without being a magical role.
+  - rscadd: Added Familiar Bond lesser quirk which allows you to summon a familiar
+      without needing enchantment apprentice.
+  - rscadd: Reworked Bone Cataclysm to be weaker and not apply clickCD and exposed
+      for 8 / 10 seconds while sending splinters, instead having a fuse time of 3
+      seconds and inflicting a large contained explosion. It will also affect its
+      caster.
+  changelingonberry:
+  - qol: Examining an item shows the space it takes in the inventory grid instead
+      of pixel sizes.
+  - rscdel: Items no longer receive the "scavenged" prefix.
+  chaoko99:
+  - rscadd: Genitals now use the same colors as the human mob.
+  jinxynii:
+  - rscadd: Added a second player to the Violet Silk Gown donator slot
+  kilozombie:
+  - qol: Acolyte and Templar have new class descriptions (nothing else is altered)
+2026-12-19:
+  JustSomeGal:
+  - rscadd: The Altar of the Ten now shows what path the church is following when
+      examined
+  changelingonberry:
+  - bugfix: The head is no longer counted as a face subzone for accuracy calculations.
+  - bugfix: Ignition miracle has a cooldown when used on turfs now.
+  mumblemancer:
+  - image: minds eye expended telescope effect now has a little spyglass icon :)
+  - image: zuranus's negative debuff is now set to zizospite

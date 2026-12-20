@@ -164,7 +164,7 @@
 /datum/outfit/job/roguetown/ranesheni/janissary/pre_equip(mob/living/carbon/human/H)
 	..()
 	if(H.mind)
-		H.mind.AddSpell(new /obj/effect/proc_holder/spell/self/zeybek_momentum/janissary)
+		H.mind.AddSpell(new /datum/action/cooldown/spell/zeybek_momentum/janissary)
 	head = /obj/item/clothing/head/roguetown/helmet/sallet/raneshen
 	mask = /obj/item/clothing/mask/rogue/facemask/steel
 	neck = /obj/item/clothing/neck/roguetown/gorget/steel

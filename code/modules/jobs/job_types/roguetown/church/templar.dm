@@ -5,7 +5,7 @@
 	flag = TEMPLAR
 	department_flag = CHURCHMEN
 	faction = "Station"
-	tutorial = "Templars are warriors who have forsaken wealth and title in lieu of service to the church, due to either zealotry or a past shame. They guard the church and its bishop while keeping a watchful eye against heresy and nite-creechers. Within troubled dreams, they wonder if the blood they shed makes them holy or stained."
+	tutorial = "A warrior of their patron, a Templar is a highly-skilled martial in service to the Church, tasked with settling all manner of disputes with a firm hand or blade. They guard the physical premises and police thought both within and without, and keep a watchful eye against the dangers of heresy and nite-creechers. They are necessarily well-read on their patron's teachings."
 	allowed_sexes = list(MALE, FEMALE)
 	forbidden_races = list(RACES_DESPISED)
 	allowed_patrons = ALL_DIVINE_PATRONS
@@ -34,6 +34,25 @@
 		/datum/advclass/templar/maris
 	)
 
+/datum/job/roguetown/templar/after_spawn(mob/living/templar, mob/player, latejoin = TRUE)
+	. = ..()
+	if(ishuman(templar))
+		var/mob/living/carbon/human/H = templar
+		var/prev_real_name = H.real_name
+		var/prev_name = H.name
+		var/honorary = "Brother"
+		if(H.titles_pref == TITLES_F)
+			honorary = "Sister"
+		if(findtextEx(H.real_name, "[honorary] ") == 0)
+			H.real_name = "[honorary] [prev_real_name]"
+			H.name = "[honorary] [prev_name]"
+
+		for(var/X in peopleknowme)
+			for(var/datum/mind/MF in get_minds(X))
+				if(MF.known_people)
+					MF.known_people -= prev_real_name
+					H.mind.person_knows_me(MF)
+
 /datum/outfit/job/roguetown/templar
 	job_bitflag = BITFLAG_HOLY_WARRIOR
 	has_loadout = TRUE
@@ -41,7 +60,7 @@
 
 /datum/advclass/templar/crusader
 	name = "Templar"
-	tutorial = "You are a templar of the Church, trained in heavy weaponry and zealous warfare. You are the instrument of your God's wrath, clad in steel and faith."
+	tutorial = "A warrior of their patron, a Templar is a highly-skilled martial in service to the Church, tasked with settling all manner of disputes with a firm hand or blade. They guard the physical premises and police thought both within and without, and keep a watchful eye against the dangers of heresy and nite-creechers. They are necessarily well-read on their patron's teachings."
 	outfit = /datum/outfit/job/roguetown/templar/crusader
 	category_tags = list(CTAG_TEMPLAR)
 	subclass_languages = list(/datum/language/grenzelhoftian)

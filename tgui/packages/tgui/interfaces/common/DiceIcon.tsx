@@ -5,21 +5,17 @@
 // Dice drawn face-on in a 100 x 100 box. The chat's roll tooltip draws from the same shapes.
 export type DiceShape = {
   outline: string;
-  /** The facing polygon in the middle, where there is one. */
   front?: string;
-  /** Edges running from the front face out to the outline. */
   edges?: string;
   /** Drawn in place of `outline` when the outline has curves. */
   outlinePath?: string;
-  /** Where the label is centred. */
   labelY: number;
 };
 
-// One size for every die, smaller for three digits so a 100 stays inside the shape.
+// Smaller for three digits, so a 100 stays inside the shape.
 const LABEL_SIZE = 26;
 const LABEL_SIZE_LONG = 20;
 
-/** Faces of the dice that have a shape of their own. */
 export const DICE_SIDES = [4, 6, 8, 10, 12, 20, 100] as const;
 
 const SHAPES: Record<number, DiceShape> = {
@@ -64,10 +60,7 @@ const SHAPES: Record<number, DiceShape> = {
   },
 };
 
-/**
- * A number of faces without a die of its own takes the nearest die above it, so a d7 is a d8 and a
- * d30 a d20. A d100 is a d10.
- */
+/** Other face counts take the nearest die above them, and a d100 is a d10. */
 export function diceShape(sides: number): DiceShape {
   if (sides === 100) {
     return SHAPES[10];
@@ -76,14 +69,12 @@ export function diceShape(sides: number): DiceShape {
   return SHAPES[nearest ?? 20];
 }
 
-/** Font size for `text` on any die. */
 export function diceLabelSize(text: string) {
   return text.length >= 3 ? LABEL_SIZE_LONG : LABEL_SIZE;
 }
 
 type Props = {
   sides: number;
-  /** Defaults to the number of faces. */
   label?: string;
   size?: number;
 };

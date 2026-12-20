@@ -2,7 +2,7 @@
 	if(!origin_name)
 		return null
 	switch(origin_name)
-		if("Avar")
+		if("Aavnr")
 			return REALM_AAVNR
 		if("Raneshen")
 			return REALM_RANESHEN

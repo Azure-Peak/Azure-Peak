@@ -13,7 +13,8 @@
 										/mob/living/simple_animal/hostile/retaliate/rogue/goat = 10,
 									/mob/living/simple_animal/hostile/retaliate/rogue/goatmale = 10,
 									/mob/living/simple_animal/hostile/retaliate/rogue/mudcrab/cabbit = 50,
-									/mob/living/simple_animal/hostile/retaliate/rogue/chicken = 10)
+									/mob/living/simple_animal/hostile/retaliate/rogue/chicken = 10,
+									/mob/living/simple_animal/hostile/retaliate/rogue/chicken/rooster = 5)
 	var/attraction_chance = 100
 	var/deployed = 0
 	var/deploy_speed = 2 SECONDS
@@ -100,7 +101,9 @@
 								if(GLOB.animal_to_undead[M])
 									if(prob(75))
 										M = GLOB.animal_to_undead[M]
-							new M(T)
+							var/mob/living/spawned = new M(T)
+							var/datum/component/domestic_animal/domestic = spawned.GetComponent(/datum/component/domestic_animal)
+							domestic?.fatten_all()
 							if(refund_bag)
 								if(prob(66))
 									new /obj/item/storage/roguebag/crafted(T)
@@ -131,6 +134,7 @@
 	attracted_types = list(/mob/living/simple_animal/hostile/retaliate/rogue/goat = 25,
 							/mob/living/simple_animal/hostile/retaliate/rogue/goatmale = 25,
 							/mob/living/simple_animal/hostile/retaliate/rogue/chicken = 20,
+							/mob/living/simple_animal/hostile/retaliate/rogue/chicken/rooster = 10,
 							/mob/living/simple_animal/hostile/retaliate/rogue/cow = 5,
 							/mob/living/simple_animal/hostile/retaliate/rogue/bull = 5,
 							/mob/living/simple_animal/hostile/retaliate/rogue/swine = 15,

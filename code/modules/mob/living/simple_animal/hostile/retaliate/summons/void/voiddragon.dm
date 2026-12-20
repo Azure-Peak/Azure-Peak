@@ -324,7 +324,7 @@ It will also call down lightning strikes from the sky, and fling people with it'
 		return
 	..()
 
-/mob/living/simple_animal/hostile/retaliate/rogue/voiddragon/adjustHealth(amount, updating_health = TRUE)
+/mob/living/simple_animal/hostile/retaliate/rogue/voiddragon/adjustHealth(amount, updating_health = TRUE, forced = FALSE)
 	if(swooping & SWOOP_INVULNERABLE)
 		return FALSE
 	return ..()

@@ -5,6 +5,7 @@
 	custom_text = "Provides an ability that allows you to select a type of mount to call to your side, and additionally name. Noble characters are able to choose horses. Gains two abilities to send the mount away and call it back as needed (outdoors only). If the chosen mount dies, -5 to mood until you tame another saiga or fogbeast."
 	added_skills = list(list(/datum/skill/misc/riding, 1, SKILL_LEVEL_EXPERT))
 	added_traits = list(TRAIT_EQUESTRIAN)
+	added_stashed_items = list("Halter" = /obj/item/halter)
 
 /datum/virtue/utility/riding/apply_to_human(mob/living/carbon/human/recipient)
 	// neatly handles everything, when we want it, when we need it.
@@ -119,6 +120,7 @@ GLOBAL_LIST_INIT(virtue_mount_choices_anthrax, (list(
 	original_mount.AddComponent(/datum/component/precious_creature, user)
 	user.saddleborn_mount = WEAKREF(original_mount)
 	original_mount.claim(user)
+	original_mount.brand_starting_mount(user)
 	user.mind?.steed = WEAKREF(original_mount)
 	if(istype(original_mount, /mob/living/simple_animal/hostile))
 		var/mob/living/simple_animal/hostile/friendly_horse = original_mount

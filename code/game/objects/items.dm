@@ -321,6 +321,9 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 	var/vorpal = FALSE
 	/// aspects of prima materia for alchemical use. see prima_materia.dm
 	var/list/materia = list()
+	var/church_relic_patron
+	var/church_relic_guarded = FALSE
+	var/obj/effect/dummy/lighting_obj/church_relic/church_relic_light
 
 /obj/item/Initialize(mapload)
 	. = ..()
@@ -367,6 +370,9 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 		atc_sealed = TRUE
 	if(seals & ITEM_SEAL_STOCKPILE)
 		stockpile_stamped = TRUE
+
+/obj/item/proc/refused_as_feed()
+	return FALSE
 
 /obj/item/proc/stockpile_stamp_applies()
 	if(!stockpile_stamped)
@@ -775,9 +781,9 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 			inspec += C.defense_examine()
 			inspec += "<table align='center'; width='100%'; height='100%';border: 1px solid white;border-collapse: collapse><tr style='vertical-align:top'><td width = 35%>"
 			inspec += "<b>COVERAGE: <br></b>"
-			if(!C.body_parts_covered)
+			var/list/zonelist = body_parts_covered2organ_names(C.body_parts_covered_dynamic)
+			if(!length(zonelist))
 				inspec += "<b>NONE!</b>"
-			var/list/zonelist = body_parts_covered2organ_names(C.body_parts_covered)
 			var/count = 0
 			for(var/zone in zonelist)
 				var/add_divider = TRUE
@@ -1040,6 +1046,15 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 		var/mob/living/living_user = user
 		living_user.rebuild_obscured_flags() // AZURE EDIT: cache our equipped items `flags_inv` values
 
+	var/iron = is_iron()
+	if(isliving(user) && iron && HAS_TRAIT(user, TRAIT_LESSER_FAE)) // SPD malus, flight disable, and antimagic
+		var/mob/living/L = user
+		if(!L.has_status_effect(/datum/status_effect/debuff/iron_weakness))
+			to_chat(L, span_warning("The iron weighs me down and disables my magic!"))
+		L.apply_status_effect(/datum/status_effect/debuff/iron_weakness)
+	else if(iron && HAS_TRAIT(user, TRAIT_IRON_WEAK)) // cosmetic weakness: it's uncomfy, but not mechanically impactful
+		to_chat(user, span_warning("The iron rests uncomfortably upon me, though I am not so weak as to be bound by it."))
+
 	update_transform()
 
 //sometimes we only want to grant the item's action if it's equipped in a specific slot.
@@ -1225,9 +1240,37 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 	if(!ismob(loc))
 		return
 	var/mob/owner = loc
-	var/mob/living/carbon/human/H
 	if(ishuman(owner))
-		H = owner
+		var/mob/living/carbon/human/H = owner
+		if(H.gloves == src)
+			H.update_inv_gloves()
+		else if(H.wear_mask == src)
+			H.update_inv_wear_mask()
+		else if(H.shoes == src)
+			H.update_inv_shoes()
+		else if(H.wear_ring == src)
+			H.update_inv_wear_id()
+		else if(H.wear_wrists == src)
+			H.update_inv_wrists()
+		else if(H.back == src || H.backr == src || H.backl == src)
+			H.update_inv_back()
+		else if(H.wear_neck == src)
+			H.update_inv_neck()
+		else if(H.wear_pants == src)
+			H.update_inv_pants()
+		else if(H.cloak == src)
+			H.update_inv_cloak()
+		else if(H.head == src)
+			H.update_inv_head()
+		else if(H.wear_armor == src)
+			H.update_inv_armor()
+		else if(H.wear_shirt == src)
+			H.update_inv_shirt()
+		else if(H.mouth == src)
+			H.update_inv_mouth()
+		else if(H.belt == src || H.beltr == src || H.beltl == src)
+			H.update_inv_belt()
+		return
 	var/flags = slot_flags
 	if(flags & ITEM_SLOT_GLOVES)
 		owner.update_inv_gloves()
@@ -1247,32 +1290,16 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 		owner.update_inv_pants()
 	if(flags & ITEM_SLOT_CLOAK)
 		owner.update_inv_cloak()
-	if(H)
-		if(flags & ITEM_SLOT_HEAD && H.head == src)
-			owner.update_inv_head()
-		if(flags & ITEM_SLOT_ARMOR && H.wear_armor == src)
-			owner.update_inv_armor()
-		if(flags & ITEM_SLOT_SHIRT && H.wear_shirt == src)
-			owner.update_inv_shirt()
-		if(flags & ITEM_SLOT_MOUTH && H.mouth == src)
-			owner.update_inv_mouth()
-		if(flags & ITEM_SLOT_BELT && H.belt == src)
-			owner.update_inv_belt()
-		if(flags & ITEM_SLOT_HIP && (H.beltr == src || H.beltl == src) )
-			owner.update_inv_belt()
-	else
-		if(flags & ITEM_SLOT_HEAD)
-			owner.update_inv_head()
-		if(flags & ITEM_SLOT_ARMOR)
-			owner.update_inv_armor()
-		if(flags & ITEM_SLOT_SHIRT)
-			owner.update_inv_shirt()
-		if(flags & ITEM_SLOT_MOUTH)
-			owner.update_inv_mouth()
-		if(flags & ITEM_SLOT_BELT)
-			owner.update_inv_belt()
-		if(flags & ITEM_SLOT_HIP)
-			owner.update_inv_belt()
+	if(flags & ITEM_SLOT_HEAD)
+		owner.update_inv_head()
+	if(flags & ITEM_SLOT_ARMOR)
+		owner.update_inv_armor()
+	if(flags & ITEM_SLOT_SHIRT)
+		owner.update_inv_shirt()
+	if(flags & ITEM_SLOT_MOUTH)
+		owner.update_inv_mouth()
+	if(flags & (ITEM_SLOT_BELT|ITEM_SLOT_HIP))
+		owner.update_inv_belt()
 
 
 ///Returns the temperature of src. If you want to know if an item is hot use this proc.
@@ -1825,7 +1852,7 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 			size_word = "huge"
 		if(WEIGHT_CLASS_GIGANTIC)
 			size_word = "gigantic"
-	return "Size: [size_word] ([grid_width]x[grid_height])."
+	return "Size: [size_word] ([grid_width / world.icon_size]x[grid_height / world.icon_size])."
 
 /obj/item/proc/apply_quality(mob/crafter, skill_path, forced_tier = null)
 	var/tier
@@ -1839,8 +1866,6 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 	item_quality = tier
 	var/prefix
 	switch(tier)
-		if(ITEM_QUALITY_LOOTED)
-			prefix = ITEM_QUALITY_PREFIX_LOOTED
 		if(ITEM_QUALITY_RUINED)
 			prefix = ITEM_QUALITY_PREFIX_RUINED
 		if(ITEM_QUALITY_AWFUL)
@@ -1874,16 +1899,12 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 		return
 	looted = TRUE
 	item_quality = ITEM_QUALITY_LOOTED
-	if(!no_looted_prefix) //anti metagame check
-		name = "[ITEM_QUALITY_PREFIX_LOOTED] [name]"
 
 /obj/item/proc/unmark_as_looted()
 	if(!looted)
 		return
 	looted = FALSE
 	item_quality = ITEM_QUALITY_STANDARD
-	if(!no_looted_prefix) //in case of fuckery
-		name = replacetext(name, "[ITEM_QUALITY_PREFIX_LOOTED] ", "")
 
 // Do not rename the item
 /obj/item/proc/mark_as_worn()
@@ -1931,6 +1952,10 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 *
 * If this returns null, the item will not be shown as heretical.*/
 /obj/item/proc/get_examine_highlight_status()
+	SHOULD_CALL_PARENT(TRUE) // we need this otherwise component and var overrides for heresyseverity/heresydesc won't work
+	var/datum/component/possessed_item/cursed = GetComponent(/datum/component/possessed_item)
+	if(cursed && cursed.heresy_severity && cursed.heresy_desc)
+		return list(cursed.heresy_severity, cursed.heresy_desc)
 	if(examine_highlight_severity && examine_highlight_desc)
 		return list(examine_highlight_severity, examine_highlight_desc)
 	return null
@@ -2058,3 +2083,7 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 
 /obj/item/proc/remove_floating() // needed for timers
 	item_flags &= ~FLOATING_ITEM
+
+/// should return true if the item is majority iron, for example armor or weapons, that should trigger iron weaknesses in fae. don't allow cheesey renaming strats though
+/obj/item/proc/is_iron()
+	return (smeltresult && smeltresult == /obj/item/ingot/iron) || findtext(initial(name), "iron")

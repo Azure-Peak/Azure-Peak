@@ -120,7 +120,7 @@
 		languages += initial(language.name)
 	var/list/spells = list()
 	for(var/datum/action/spell as anything in subclass_spells)
-		spells += initial(spell.name)
+		spells += list(list("name" = initial(spell.name), "desc" = initial(spell.desc)))
 	var/list/virtues = list()
 	for(var/datum/virtue/virtue as anything in subclass_virtues)
 		virtues += initial(virtue.name)
@@ -259,6 +259,7 @@
 			if(istype(horse_mob, /mob/living/simple_animal/hostile/retaliate/rogue))
 				var/mob/living/simple_animal/hostile/retaliate/rogue/rogue_animal = horse_mob
 				rogue_animal.claim(H)
+				rogue_animal.brand_starting_mount(H)
 				rogue_animal.friends |= H
 	H.set_advsetup(FALSE)
 	H.mind?.refresh_spell_buttons()

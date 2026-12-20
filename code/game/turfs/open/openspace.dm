@@ -203,7 +203,14 @@ GLOBAL_DATUM_INIT(openspace_backdrop_one_for_all, /atom/movable/openspace_backdr
 
 /turf/open/transparent/openspace/proc/jump_wallpress(mob/living/carbon/human/climber)
 	var/turf/fucking_turf = get_turf(climber)
-	if(!istype(fucking_turf, /turf/open/transparent/openspace/)) //oh yeah, if u land on anything which isnt openspace, you should probably fall
+	var/list/random_shit_under_climber = list() //ripped from climbing_lfwb debuff
+	for(var/obj/structure/flora/newbranch/branch in fucking_turf)
+		random_shit_under_climber += branch
+	for(var/obj/machinery/light/rogue/chand/chandelier in fucking_turf)
+		random_shit_under_climber += chandelier
+	for(var/obj/structure/kybraxor/fucking_hatch in fucking_turf)
+		random_shit_under_climber += fucking_hatch
+	if(!istype(fucking_turf, /turf/open/transparent/openspace) || random_shit_under_climber.len) //oh yeah, if u land on anything which isnt openspace, you should probably fall
 		climber.zfalling = FALSE
 	if(fucking_turf == src) //if we are still on the same turf, climb, other wise no climb.
 		wallpress(climber, TRUE) //tell the proc that we need to quick climb.
@@ -293,6 +300,7 @@ GLOBAL_DATUM_INIT(openspace_backdrop_one_for_all, /atom/movable/openspace_backdr
 				if(climbed)
 					climber.visible_message(span_info("[climber] climbs along [wall_for_message]..."))
 					climber_armor_class = climber.highest_ac_worn()
+					var/hadflying = (climber.movement_type == FLYING)
 					if(!(climber_armor_class <= ARMOR_CLASS_LIGHT))
 						to_chat(climber, span_danger("The armor weighs me down!")) // if you can actually shuffle along the wall but wearing heavy armor, you get a grip on it... but fall, as a little treat
 					else
@@ -301,7 +309,8 @@ GLOBAL_DATUM_INIT(openspace_backdrop_one_for_all, /atom/movable/openspace_backdr
 					climber.stamina_add(stamina_cost_final) // eat some of climber's stamina when we move onto the next tile
 					climber.apply_status_effect(/datum/status_effect/debuff/climbing_lfwb) // continious drain of STAMINA and checks to remove the status effect if we are on solid stuff or branches
 					climber.forceMove(climb_target) // while our MOVEMENT TYPE is FLYING, we move onto next tile and can't fall cos of the flying
-					climber.movement_type = GROUND // if we move and it's an empty space tile, we fall. otherwise we either just walk into a wall along which we climb and don't fall, or walk onto a solid turf, like... floor or water
+					if(!hadflying) // why are you wall-climbing with flight...? idk! but people do, and it breaks stuff
+						climber.movement_type = GROUND // if we move and it's an empty space tile, we fall. otherwise we either just walk into a wall along which we climb and don't fall, or walk onto a solid turf, like... floor or water
 					if(quick_climb) //only used with climbing gear
 						playsound(climber, 'sound/items/garrotegrab.ogg', sfx_vol)
 					else if(climber.m_intent != MOVE_INTENT_SNEAK)
@@ -377,9 +386,7 @@ GLOBAL_DATUM_INIT(openspace_backdrop_one_for_all, /atom/movable/openspace_backdr
 	if(P.original && (P.x == P.original.x && P.y == P.original.y))
 		var/turf/target = get_step_multiz(src, DOWN)
 		if(target)
-			P.forceMove(target)
-			P.original = target
-			P.process_hit(target, P.select_target(target))
+			P.zcross_drop(target)
 			return BULLET_ACT_TURF
 	return ..()
 

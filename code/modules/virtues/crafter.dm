@@ -5,7 +5,6 @@
 #define SKILLED_PHYS "Physician Apprentice"
 #define SKILLED_COOK "Chef Apprentice"
 #define SKILLED_ARTIF "Artificer Apprentice"
-#define SKILLED_ENCHANT "Enchanter Apprentice"
 
 /datum/virtue/utility/skilled
 	name = "Skilled Apprentice"
@@ -23,7 +22,6 @@
 		SKILLED_PHYS,
 		SKILLED_COOK,
 		SKILLED_ARTIF,
-		SKILLED_ENCHANT,
 	)
 	choice_tooltips = list(
 		SKILLED_BSMITH	= "Grants Expert Forgehand. Weaponsmithing, Armorsmithing, Blacksmithing and Smelting raised to Apprentice. Stashed Hammer and Tongs.",
@@ -32,7 +30,6 @@
 		SKILLED_PHYS	= "Grants Expert Physicker and Alchemist. Alchemy and Medicine raised to Apprentice. Grants secular diagnose, a stashed medicine pouch and an improvised surgery kit.",
 		SKILLED_COOK	= "Grants Homesteader, Cicerone and Seed Known. Cooking and Fishing are raised by three and two levels respectively, then Farming, Butchering raised to Apprentice. Stashed hoe, frying pan, and pot.",
 		SKILLED_ARTIF	= "Grants Expert Forgehand. Carpentry, Masonry, Engineering, Smelting and Ceramics raised to Apprentice. Stashed Hammer, Chisel and Hand Saw.",
-		SKILLED_ENCHANT = "Grants Expert Enchanter and Alchemist. Allows you to do magical rituals. Alchemy, Engineering, Smelting, Blacksmithing and Arcane raised to Apprentice. Stashed Chalk, Mortar, and Pestle."
 	)
 
 /datum/virtue/utility/skilled/on_load()
@@ -101,16 +98,6 @@
 				recipient.mind?.special_items["Hammer"] = /obj/item/rogueweapon/hammer/wood
 				recipient.mind?.special_items["Chisel"] = /obj/item/rogueweapon/chisel
 				recipient.mind?.special_items["Hand Saw"] = /obj/item/rogueweapon/handsaw
-			if(SKILLED_ENCHANT)
-				added_skills.Add(list(list(/datum/skill/craft/alchemy, 2, 2)))
-				added_skills.Add(list(list(/datum/skill/craft/blacksmithing, 2, 2)))
-				added_skills.Add(list(list(/datum/skill/craft/engineering, 2, 2)))
-				added_skills.Add(list(list(/datum/skill/craft/smelting, 2, 2)))
-				added_skills.Add(list(list(/datum/skill/magic/arcane, 2, 2)))
-				added_traits.Add(TRAIT_ENCHANTING_EXPERT, TRAIT_ALCHEMY_EXPERT, TRAIT_ARCYNE, TRAIT_LEYLINE_ATTUNEMENT)
-				recipient.mind?.special_items["Pestle"] = /obj/item/pestle
-				recipient.mind?.special_items["Mortar"] = /obj/item/reagent_containers/glass/mortar
-				recipient.mind?.special_items["Chalk"] = /obj/item/chalk
 
 
 #undef SKILLED_BSMITH
@@ -119,7 +106,6 @@
 #undef SKILLED_PHYS
 #undef SKILLED_COOK
 #undef SKILLED_ARTIF
-#undef SKILLED_ENCHANT
 
 /datum/virtue/utility/apprentice
 	name = "Labourious Apprentice"

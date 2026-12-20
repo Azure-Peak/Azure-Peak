@@ -4,6 +4,11 @@
 	path = /obj/item/clothing/shoes/roguetown/boots/leather
 	sort_category = "Shoes"
 
+/datum/loadout_item/leatherthighboots
+	name = "Leather Thighboots"
+	path = /obj/item/clothing/shoes/roguetown/boots/leather/thigh
+	sort_category = "Shoes"
+
 /datum/loadout_item/furboots
 	name = "Fur Boots"
 	path = /obj/item/clothing/shoes/roguetown/boots/furlinedboots

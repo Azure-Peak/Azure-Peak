@@ -619,6 +619,24 @@
 				/obj/item/natural/fibers = 1)
 	craftdiff = 3
 
+/datum/crafting_recipe/roguetown/sewing/tuniclight
+	name = "tunic, light"
+	category = "Shirts"
+	result = list(/obj/item/clothing/suit/roguetown/shirt/tunic/light)
+	reqs = list(/obj/item/natural/cloth = 2,
+				/obj/item/natural/hide/cured = 1,
+				/obj/item/natural/fibers = 1)
+	craftdiff = 3
+
+/datum/crafting_recipe/roguetown/sewing/tunicheavy
+	name = "tunic, heavy"
+	category = "Shirts"
+	result = list(/obj/item/clothing/suit/roguetown/shirt/tunic/heavy)
+	reqs = list(/obj/item/natural/cloth = 2,
+				/obj/item/natural/hide/cured = 1,
+				/obj/item/natural/fibers = 1)
+	craftdiff = 3
+
 /datum/crafting_recipe/roguetown/sewing/clothpaddedfootwraps
 	name = "padded footwraps"
 	category = "Boots"
@@ -1734,6 +1752,26 @@
 	tools = list(/obj/item/needle)
 	craftdiff = 5
 
+/datum/crafting_recipe/roguetown/sewing/gronncoat
+	name = "snowcoat"
+	category = "Tabards"
+	result = list(/obj/item/clothing/suit/roguetown/armor/longcoat/snowcoat)
+	reqs = list(/obj/item/natural/cloth = 2,
+				/obj/item/natural/hide/cured = 1,
+				/obj/item/natural/fur = 1,
+				/obj/item/natural/fibers = 1)
+	craftdiff = 4
+
+/datum/crafting_recipe/roguetown/sewing/gronndress
+	name = "snowdress"
+	category = "Tabards"
+	result = list(/obj/item/clothing/suit/roguetown/armor/longcoat/snowdress)
+	reqs = list(/obj/item/natural/cloth = 2,
+				/obj/item/natural/hide/cured = 1,
+				/obj/item/natural/fur = 1,
+				/obj/item/natural/fibers = 1)
+	craftdiff = 4
+
 /datum/crafting_recipe/roguetown/sewing/nemes
 	name = "nemes"
 	category = "Hats"
@@ -1812,6 +1850,27 @@
 				/obj/item/natural/fibers = 2)
 	tools = list(/obj/item/needle)
 	craftdiff = 5
+
+/datum/crafting_recipe/roguetown/sewing/noblejacket
+	name = "imperial jacket"
+	category = "Robes"
+	result = list(/obj/item/clothing/suit/roguetown/armor/leather/jacket/noble)
+	reqs = list(/obj/item/natural/cloth = 3,
+				/obj/item/natural/fibers = 2,
+				/obj/item/natural/silk = 2,
+				/obj/item/natural/hide/cured = 1)
+	tools = list(/obj/item/needle)
+	craftdiff = 4
+
+/datum/crafting_recipe/roguetown/sewing/nobleshirt
+	name = "imperial shirt"
+	category = "Robes"
+	result = list(/obj/item/clothing/suit/roguetown/shirt/noble)
+	reqs = list(/obj/item/natural/cloth = 3,
+				/obj/item/natural/fibers = 1,
+				/obj/item/natural/silk = 1)
+	tools = list(/obj/item/needle)
+	craftdiff = 3
 
 /datum/crafting_recipe/roguetown/sewing/buttonedlongcoat
 	name = "plague coat"

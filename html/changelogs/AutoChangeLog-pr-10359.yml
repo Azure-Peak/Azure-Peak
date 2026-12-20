@@ -1,4 +1,0 @@
-author: "ShadowLarkens"
-delete-after: True
-changes:
-  - bugfix: "Human rendering should be slightly faster. Please report any sprite oddities."

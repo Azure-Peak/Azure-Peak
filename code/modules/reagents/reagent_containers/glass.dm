@@ -3,8 +3,8 @@
 	name = "glass"
 	amount_per_transfer_from_this = 10
 	var/amount_per_gulp = 5 // We need a separate amount for drinking
-	possible_transfer_amounts = list(5, 10, 15, 20, 25, 30, 50)
-	volume = 50
+	possible_transfer_amounts = list(5, 10, 15, 20, 25, 30, 60)
+	volume =60
 	reagent_flags = OPENCONTAINER|REFILLABLE
 	spillable = TRUE
 	possible_item_intents = list(INTENT_POUR, INTENT_FILL, INTENT_SPLASH, INTENT_GENERIC)
@@ -314,16 +314,15 @@
 	w_class = WEIGHT_CLASS_BULKY
 	force = 5
 	throwforce = 10
-	amount_per_transfer_from_this = 25
-	possible_transfer_amounts = list(25)
+	amount_per_transfer_from_this = 30
+	possible_transfer_amounts = list(30)
 	volume = 120
-	flags_inv = HIDEHAIR
 	reagent_flags = OPENCONTAINER
 	obj_flags = CAN_BE_HIT
 	gripped_intents = list(INTENT_POUR)
 	widesplash = TRUE
 	dropshrink = 0.8
-	slot_flags = null
+	slot_flags = ITEM_SLOT_HIP
 	resistance_flags = NONE
 	armor = ARMOR_BUCKET
 	slot_equipment_priority = list( \
@@ -343,6 +342,8 @@
 		switch(tag)
 			if("gen")
 				return list("shrink" = 0.5,"sx" = -5,"sy" = -8,"nx" = 7,"ny" = -9,"wx" = -1,"wy" = -8,"ex" = -1,"ey" = -8,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0,"nturn" = 0,"sturn" = 0,"wturn" = 0,"eturn" = 0,"nflip" = 0,"sflip" = 0,"wflip" = 0,"eflip" = 0)
+			if("onbelt")
+				return list("shrink" = 0.4,"sx" = -4,"sy" = -6,"nx" = 5,"ny" = -6,"wx" = 0,"wy" = -6,"ex" = -1,"ey" = -6,"nturn" = 0,"sturn" = 0,"wturn" = 0,"eturn" = 0,"nflip" = 0,"sflip" = 0,"wflip" = 0,"eflip" = 0,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0)
 
 /obj/item/reagent_containers/glass/bucket/update_icon(dont_fill=FALSE)
 	if(dont_fill)

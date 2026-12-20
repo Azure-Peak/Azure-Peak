@@ -1,6 +1,7 @@
 //** ARCHETYPES **//
 
 /datum/npc_archetype/highwayman
+	tactics = NPC_TACTICS_BASIC
 	name = "Highwayman"
 	job = "Highwayman"
 	category = FACTION_BANDITS
@@ -116,7 +117,7 @@
 	skills = list(
 		/datum/skill/combat/wrestling = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/combat/swords = SKILL_LEVEL_JOURNEYMAN,
-		/datum/skill/combat/bows = SKILL_LEVEL_MASTER,
+		/datum/skill/combat/bows = SKILL_LEVEL_EXPERT,
 	)
 	loadouts = list(
 		/datum/npc_loadout/kit/bandit_flavor/sharpshooter,
@@ -193,6 +194,7 @@
 	ai_controller = /datum/ai_controller/human_npc/caster/melee
 
 /datum/npc_archetype/highwayman/caster/magister
+	tactics = NPC_TACTICS_TRAINED
 	name = "Highwayman Magister"
 	job = "Highwayman Magister"
 	threat_point = THREAT_DEADLY
@@ -263,6 +265,7 @@
 	)
 
 /datum/npc_archetype/highwayman/spellblade/champion
+	tactics = NPC_TACTICS_TRAINED
 	name = "Highwayman Spellblade Champion"
 	job = "Highwayman Spellblade Champion"
 	threat_point = THREAT_DEADLY + THREAT_SPELLBLADE_PREMIUM
@@ -283,10 +286,11 @@
 	)
 
 /datum/npc_archetype/highwayman/caster/boss
+	tactics = NPC_TACTICS_TRAINED
 	abstract_type = /datum/npc_archetype/highwayman/caster/boss
 	threat_point = THREAT_ELITE + THREAT_CASTER_PREMIUM
 	statpack = /datum/npc_statpack/caster/t4
-	magic = SKILL_LEVEL_MASTER
+	magic = SKILL_LEVEL_EXPERT
 
 /datum/npc_archetype/highwayman/caster/boss/mixed
 	name = "Highwayman Boss Mage"
@@ -296,59 +300,83 @@
 		/datum/npc_archetype/highwayman/caster/boss/geomancer = 1,
 		/datum/npc_archetype/highwayman/caster/boss/telomancer = 1,
 		/datum/npc_archetype/highwayman/caster/boss/cryomancer = 1,
+		/datum/npc_archetype/highwayman/caster/boss/ferramancer = 1,
 	)
 
 /datum/npc_archetype/highwayman/caster/boss/pyromancer
 	name = "Highwayman Boss Mage (Pyromancer)"
 	job = "Highwayman Pyromancer"
+	default_ward = /datum/action/cooldown/spell/conjure_arcyne_ward/dragonhide
 	loadouts = list(
 		/datum/npc_loadout/kit/bandit_flavor,
 		/datum/npc_loadout/kit/caster/pyromancer,
 		/datum/npc_loadout/kit/caster_magister,
+		/datum/npc_loadout/kit/caster_boss,
 	)
 
 /datum/npc_archetype/highwayman/caster/boss/fulgurmancer
 	name = "Highwayman Boss Mage (Fulgurmancer)"
 	job = "Highwayman Fulgurmancer"
+	default_ward = /datum/action/cooldown/spell/conjure_arcyne_ward/dragonhide
 	loadouts = list(
 		/datum/npc_loadout/kit/bandit_flavor,
 		/datum/npc_loadout/kit/caster/fulgurmancer,
 		/datum/npc_loadout/kit/caster_magister,
+		/datum/npc_loadout/kit/caster_boss,
 	)
 
 /datum/npc_archetype/highwayman/caster/boss/geomancer
 	name = "Highwayman Boss Mage (Geomancer)"
 	job = "Highwayman Geomancer"
+	default_ward = /datum/action/cooldown/spell/conjure_arcyne_ward/crystalhide
 	loadouts = list(
 		/datum/npc_loadout/kit/bandit_flavor,
 		/datum/npc_loadout/kit/caster/geomancer,
 		/datum/npc_loadout/kit/caster_magister,
+		/datum/npc_loadout/kit/caster_boss,
 	)
 
 /datum/npc_archetype/highwayman/caster/boss/telomancer
 	name = "Highwayman Boss Mage (Telomancer)"
 	job = "Highwayman Telomancer"
+	default_ward = /datum/action/cooldown/spell/conjure_arcyne_ward/crystalhide
 	loadouts = list(
 		/datum/npc_loadout/kit/bandit_flavor,
 		/datum/npc_loadout/kit/caster/telomancer,
 		/datum/npc_loadout/kit/caster_magister,
+		/datum/npc_loadout/kit/caster_boss,
 	)
 
 /datum/npc_archetype/highwayman/caster/boss/cryomancer
 	name = "Highwayman Boss Mage (Cryomancer)"
 	job = "Highwayman Cryomancer"
+	default_ward = /datum/action/cooldown/spell/conjure_arcyne_ward/crystalhide
 	loadouts = list(
 		/datum/npc_loadout/kit/bandit_flavor,
 		/datum/npc_loadout/kit/caster/cryomancer,
 		/datum/npc_loadout/kit/caster_magister,
+		/datum/npc_loadout/kit/caster_boss,
+	)
+
+/datum/npc_archetype/highwayman/caster/boss/ferramancer
+	name = "Highwayman Boss Mage (Ferramancer)"
+	job = "Highwayman Ferramancer"
+	default_ward = /datum/action/cooldown/spell/conjure_arcyne_ward/crystalhide
+	ai_controller = /datum/ai_controller/human_npc/caster/melee
+	loadouts = list(
+		/datum/npc_loadout/kit/bandit_flavor,
+		/datum/npc_loadout/kit/caster/ferramancer,
+		/datum/npc_loadout/kit/caster_magister/ferramancer,
+		/datum/npc_loadout/kit/caster_boss,
 	)
 
 /datum/npc_archetype/highwayman/spellblade/boss
+	tactics = NPC_TACTICS_TRAINED
 	abstract_type = /datum/npc_archetype/highwayman/spellblade/boss
 	threat_point = THREAT_ELITE + THREAT_CASTER_PREMIUM + THREAT_SPELLBLADE_PREMIUM
 	statpack = /datum/npc_statpack/spellblade/t4
 	armor_training = ARMOR_CLASS_MEDIUM
-	melee = SKILL_LEVEL_MASTER
+	melee = SKILL_LEVEL_EXPERT
 	magic = SKILL_LEVEL_EXPERT
 
 /datum/npc_archetype/highwayman/spellblade/boss/mixed
@@ -367,6 +395,7 @@
 		/datum/npc_loadout/kit/bandit_flavor,
 		/datum/npc_loadout/kit/spellblade/blade,
 		/datum/npc_loadout/kit/spellblade_champion,
+		/datum/npc_loadout/weapon/spellblade_boss/blade,
 	)
 
 /datum/npc_archetype/highwayman/spellblade/boss/phalangite
@@ -376,6 +405,7 @@
 		/datum/npc_loadout/kit/bandit_flavor,
 		/datum/npc_loadout/kit/spellblade/phalangite,
 		/datum/npc_loadout/kit/spellblade_champion,
+		/datum/npc_loadout/weapon/spellblade_boss/phalangite,
 	)
 
 /datum/npc_archetype/highwayman/spellblade/boss/macebearer
@@ -385,12 +415,13 @@
 		/datum/npc_loadout/kit/bandit_flavor,
 		/datum/npc_loadout/kit/spellblade/macebearer,
 		/datum/npc_loadout/kit/spellblade_champion,
+		/datum/npc_loadout/weapon/spellblade_boss/macebearer,
 	)
 
 /datum/npc_archetype/highwayman/spellblade/boss/spellfist
 	name = "Highwayman Boss Spellblade (Spellfist)"
 	job = "Highwayman Spellfist"
-	brawl = SKILL_LEVEL_MASTER
+	brawl = SKILL_LEVEL_EXPERT
 	loadouts = list(
 		/datum/npc_loadout/kit/bandit_flavor,
 		list(
@@ -498,6 +529,12 @@
 
 /datum/npc_loadout/kit/bandit_flavor/road_knight
 	cloak = /obj/item/clothing/cloak/raincloak/furcloak/brown
+	beltr = /obj/item/reagent_containers/glass/bottle/waterskin/water
+	beltl = /obj/item/flashlight/flare/torch/lantern/prelit
+	backpack_contents = list(
+		/obj/item/reagent_containers/glass/bottle/alchemical/healthpot,
+		/obj/item/natural/whetstone,
+	)
 
 /datum/npc_loadout/kit/bandit_flavor/sharpshooter
 	cloak = /obj/item/clothing/cloak/raincloak/green
