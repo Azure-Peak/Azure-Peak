@@ -37,7 +37,7 @@
 /obj/projectile/magic/ball_lightning/greater
 	name = "great ball lightning"
 	light_outer_range = 6
-	damage = SPELL_DMG(110)
+	damage = SPELL_DMG(80)
 	zap_name = "Greater Ball Lightning"
 	zap_damage = SPELL_DMG(35)
 	zap_radius = 3

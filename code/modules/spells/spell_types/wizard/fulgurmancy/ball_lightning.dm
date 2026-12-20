@@ -61,7 +61,7 @@
 	nondirectional_sprite = TRUE
 	light_color = LIGHT_COLOR_WHITE
 	light_outer_range = 4
-	damage = SPELL_DMG(80)
+	damage = SPELL_DMG(50)
 	intdamfactor = SPELL_INTDAM(1)
 	spell_damage_scaled = TRUE
 	range = SPELL_RANGE_PROJECTILE
