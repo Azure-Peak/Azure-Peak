@@ -41,9 +41,16 @@
 /// This is rolling with the assumption there's only ever 2 tiles. It'll need a rewrite if we get more complex than that.
 /// This might also warrant removing -all- of them, rather than just the one. Pending testing.
 /datum/component/active_evade/proc/adjacency_check()
-	if(get_dist(howner, parent_turf) <= 2)
+	if(get_dist(howner, parent_turf) <= 1)
 		return TRUE
 	else
+		for(var/turf/T in orange(parent_turf))
+			var/datum/component/active_evade/AE = T.GetComponent(/datum/component/active_evade)
+			if(AE.howner == howner)
+				if(get_dist(howner, AE.parent_turf) <= 1)
+					return TRUE
+				else
+					return FALSE
 		return FALSE
 
 
