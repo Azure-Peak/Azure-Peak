@@ -163,35 +163,11 @@
 	var/obj/item/rogueweapon/offhand = H.get_inactive_held_item()
 
 	if((mainhand && istype(mainhand, /obj/item/rogueweapon/shield)) || (offhand && istype(offhand, /obj/item/rogueweapon/shield)))
+		to_chat(user, span_warning("The shield encumbers me too much to perform this."))
 		return
 
-	// TODO: idk jfc not this
-	if(mainhand)
-		for(var/datum/intent/int in mainhand.possible_item_intents)
-			if(int)
-				if(int.reach > 1)
-					return
-		if(length(mainhand.gripped_intents))
-			for(var/datum/intent/int in mainhand.gripped_intents)
-				if(int)
-					if(int.reach > 1)
-						return
-
-	if(offhand)
-		for(var/datum/intent/int in offhand.possible_item_intents)
-			if(int)
-				if(int.reach > 1)
-					return
-
-		if(length(offhand.gripped_intents))
-			for(var/datum/intent/int in offhand.gripped_intents)
-				if(int)
-					if(int.reach > 1)
-						return
-
-
 	var/dodge_variant = FALSE
-	if(H.check_dodge_skill())
+	if(H.check_dodge_skill(TRUE))
 		dodge_variant = TRUE
 
 	var/turf/move_destination
@@ -220,7 +196,7 @@
 		H.nodirchange = TRUE
 	H.Move(move_destination)
 	if(!user.has_status_effect(/datum/status_effect/buff/dagger_dash))
-		user.pass_flags &= ~PASSMOB
+		user.pass_flags &= ~PASSMOB // EDIT: (it worked)
 	if(!H.fixedeye)
 		H.nodirchange = FALSE
 
@@ -229,6 +205,24 @@
 	if(!dodge_variant)
 		H.Immobilize(0.2 SECONDS)
 
+	if((H.last_fatigued + 8) > world.time)
+		H.update_stamina(8)
+
+	H.energy_add(-(H.max_energy / 20)) // 5% of blue.
+
+	var/simple_ver = FALSE
+	if(H.devotion)
+		if(H.devotion.level > CLERIC_T1)
+			simple_ver = TRUE
+
+	if(length(H.mind?.major_aspects))
+		simple_ver = TRUE
+
+	if(simple_ver)
+		playsound(user, 'sound/combat/marked_step_simple.ogg', 100, TRUE)
+		return
+
+	playsound(user, 'sound/combat/marked_step_init.ogg', 100, TRUE)
 	if(!origin.GetComponent(/datum/component/active_evade))
 		origin.AddComponent(/datum/component/active_evade, user)
 	if(!move_destination.GetComponent(/datum/component/active_evade))

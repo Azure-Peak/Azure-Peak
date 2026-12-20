@@ -2,7 +2,7 @@
 	var/dur = 1.5 SECONDS
 	var/exp_dur = 3 SECONDS
 	var/slow_dur = 1.5 SECONDS
-	var/turf_duration = 10 SECONDS
+	var/turf_duration = 8 SECONDS
 	var/turf/parent_turf
 
 	/// Everyone sees this icon
@@ -60,7 +60,6 @@
 		var/turf/Told = oldloc
 		var/datum/component/active_evade/AE = Told.GetComponent(/datum/component/active_evade)
 		if(AE)
-			to_chat(world, "we're checking [AE.howner] against [H] and out friendly_turf is: [friendly_turf]")
 			if(AE.howner == H && friendly_turf)	// We're walking FROM and TO friendly active_evade turfs. Nothing happens.
 				return							// We want to avoid juking in / out of it. Walking on it is fine.
 
@@ -87,22 +86,22 @@
 	play_animation_defuse()
 	self_delete()
 
-/datum/component/active_evade/proc/projectile_react(atom/parent, obj/projectile/P)
+/datum/component/active_evade/proc/projectile_react(obj/projectile/P)
 	play_animation_success()
 	var/obj/IP = P
 	if(istype(P, /obj/projectile/bullet/reusable))
 		var/obj/projectile/bullet/reusable/RP = P	//This will ensure it gets dropped as an item first. Otherwise a non-reusable projectile will get poofed in a cloud of sparks.
 		var/temp = RP.handle_drop()
+		qdel(RP)
 		if(temp)
 			IP = temp
-		do_sparks(2, TRUE, get_turf(IP))
+	do_sparks(2, TRUE, get_turf(IP))
 	if(IP)
 		howner.visible_message(span_warning("[howner] blocks \the [IP]!"))
 		if(istype(IP, /obj/item))
 			var/obj/item/I = IP
 			I.get_deflected(howner)
-		marked_for_deletion = TRUE
-	return COMPONENT_ATOM_BLOCK_BULLET
+		self_delete()
 
 // Generally one of the main ways to get rid of it.
 /datum/component/active_evade/proc/apply_debuffs_hit(mob/living/carbon/human/H)
@@ -127,8 +126,11 @@
 	if(H.get_tempo_bonus(TEMPO_MARK_SLOW))
 		H.apply_slowdown(slow_dur)
 	if(H.get_tempo_bonus(TEMPO_MARK_EFFECT))
-		H.apply_status_effect(/datum/status_effect/debuff/vulnerable, 3 SECONDS)
-
+		if(H.has_status_effect(/datum/status_effect/debuff/vulnerable))
+			H.remove_status_effect(/datum/status_effect/debuff/vulnerable)
+			H.apply_status_effect(/datum/status_effect/debuff/exposed, 3 SECONDS)
+		else
+			H.apply_status_effect(/datum/status_effect/debuff/vulnerable, 3 SECONDS)
 
 // Worst case scenario. We sprinted into this. Explicit anti-charge tech.
 /datum/component/active_evade/proc/apply_debuffs_sprint(mob/living/carbon/human/H)
@@ -137,6 +139,7 @@
 	var/held = H.get_active_held_item()
 	if(isitem(held))
 		H.disarmed(held)
+	H.Knockdown(3 SECONDS)
 	H.Stun(3 SECONDS)
 	H.drop_all_held_items()
 	H.apply_status_effect(/datum/status_effect/debuff/exposed, 3 SECONDS)
@@ -158,6 +161,7 @@
 	self_delete()
 
 /datum/component/active_evade/proc/play_animation_defuse()
+	playsound(parent_turf, 'sound/combat/marked_step_defuse.ogg', 100, TRUE)
 	// Setting these mostly to avoid duplicate calls for qdel. At this point it's getting deleted, anyway, just in a later proc.
 	if(public_icon)
 		public_icon.alpha = 0
@@ -166,6 +170,7 @@
 	new /obj/effect/temp_visual/custom(parent_turf, 0.7 SECONDS, 'icons/effects/effects.dmi', "mandodge_defuse", -4, 3.9, null)
 
 /datum/component/active_evade/proc/play_animation_success()
+	playsound(parent_turf, 'sound/combat/marked_step_success.ogg', 100, TRUE)
 	if(public_icon)
 		public_icon.alpha = 0
 	if(private_icon && !QDELETED(private_icon))
