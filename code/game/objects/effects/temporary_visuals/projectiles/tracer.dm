@@ -67,6 +67,9 @@
 	name = "solar beam"
 	icon_state = "solar"
 
+/obj/effect/projectile/tracer/tracer
+	abstract_type = /obj/effect/projectile/tracer/tracer
+
 //BEAM RIFLE
 /obj/effect/projectile/tracer/tracer/beam_rifle
 	icon_state = "tracer_beam"

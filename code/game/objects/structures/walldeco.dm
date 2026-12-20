@@ -323,6 +323,9 @@
 /obj/structure/fluff/walldeco/stone/stone6
 	icon_state = "walldec6"
 
+/obj/structure/fluff/walldeco/church
+	abstract_type = /obj/structure/fluff/walldeco/church
+
 /obj/structure/fluff/walldeco/church/line
 	name = ""
 	desc = ""

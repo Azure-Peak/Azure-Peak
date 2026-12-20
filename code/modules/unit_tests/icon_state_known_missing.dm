@@ -364,6 +364,8 @@
 		/obj/structure/mineral_door/secret,
 		/obj/structure/mineral_door/wood/blue,
 		/obj/structure/mirror/magic,
+		/obj/structure/mirror/magic/badmin,
+		/obj/structure/mirror/magic/lesser,
 		/obj/structure/roguemachine/money,
 		/obj/structure/roguemachine/money/l,
 		/obj/structure/roguemachine/money/r,
