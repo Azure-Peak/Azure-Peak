@@ -77,3 +77,8 @@
 	triumph_cost = 1
 	sort_category = "Tools"
 
+/datum/loadout_item/flint
+	name = "Flint"
+	path = /obj/item/flint
+	triumph_cost = 2
+	sort_category = "Tools"
