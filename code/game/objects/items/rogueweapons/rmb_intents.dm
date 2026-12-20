@@ -157,6 +157,9 @@
 	if(!ishuman(user))
 		return
 
+	if(user.has_status_effect(/datum/status_effect/debuff/markedstepcd))
+		return
+
 	var/mob/living/carbon/human/H = user
 
 	var/obj/item/rogueweapon/mainhand = H.get_active_held_item()
