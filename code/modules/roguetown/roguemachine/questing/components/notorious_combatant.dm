@@ -222,18 +222,24 @@
 	paid = TRUE
 	var/turf/outlaw_turf = get_turf(outlaw)
 	var/fell = outlaw.stat == DEAD
+	var/outcome
 	if(fell)
+		outcome = "fought and died in"
 		to_chat(outlaw, span_danger("<b>You fought them and fell in glorious battle. You earn [NOTORIOUS_BOUNTY_TRIUMPH] TRIUMPH.</b>"))
 	else if(quest.complete)
+		outcome = "slipped away after losing"
 		to_chat(outlaw, span_danger("<b>The [quest.quarry_noun]s are dead, but you slip away and earn [NOTORIOUS_BOUNTY_TRIUMPH] TRIUMPH.</b>"))
 	else if(quest.party_wiped)
+		outcome = "wiped the hunting party in"
 		to_chat(outlaw, span_danger("<b>You are victorious, the bounty hunters are dead or maimed. You escape to safety and earn [NOTORIOUS_BOUNTY_TRIUMPH] TRIUMPH.</b>"))
 	else if(quest.party_fled)
+		outcome = "saw the hunting party flee in"
 		to_chat(outlaw, span_danger("<b>The bounty hunters have fled. You escape to safety and earn [NOTORIOUS_BOUNTY_TRIUMPH] TRIUMPH.</b>"))
 	else
+		outcome = "outlasted"
 		to_chat(outlaw, span_danger("<b>The bounty hunters fail to end you in time. You escape to safety and earn [NOTORIOUS_BOUNTY_TRIUMPH] TRIUMPH.</b>"))
 	outlaw.adjust_triumphs(NOTORIOUS_BOUNTY_TRIUMPH, TRUE, fell ? "notorious bounty: fought and died" : "notorious bounty: survived the bounty hunters")
-	message_admins("[key_name_admin(outlaw)] [fell ? "fought and died in" : (quest.party_wiped ? "wiped the hunting party in" : (quest.party_fled ? "saw the hunting party flee in" : "outlasted"))] notorious bounty '[combatant_name]' at [ADMIN_COORDJMP(outlaw_turf)] ([quest.region]).")
+	message_admins("[key_name_admin(outlaw)] [outcome] notorious bounty '[combatant_name]' at [ADMIN_COORDJMP(outlaw_turf)] ([quest.region]).")
 	return TRUE
 
 /datum/component/notorious_combatant/proc/refresh_marks()
