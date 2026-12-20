@@ -164,6 +164,12 @@
 	if(user.is_swinging() && !user.swing_state)
 		return
 
+	if(user.is_swinging() && user.has_status_effect(/datum/status_effect/buff/clash))
+		if(!ishuman(user))
+			return
+		var/mob/living/carbon/human/H = user
+		H.bad_guard(span_suicide("I tried to strike while focused on defense whole! It drains me!"), cheesy = TRUE)
+
 	user.swing_state = FALSE
 
 	if(user.a_intent != cached_intent)

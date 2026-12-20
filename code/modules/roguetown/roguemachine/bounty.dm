@@ -530,6 +530,8 @@
 	. += span_info("Buckle a bounty target to the chair, then right-click to process them.")
 	if(bounty_faction)
 		. += span_info("This CASTIFICO only claims bounties posted by [bounty_faction].")
+	if(bounty_faction == "church")
+		. += span_info("Claiming a church bounty here earns divine favor for the Church.")
 	. += span_info("If they have an active bounty, they will be fitted with a castifico collar whose effects scale with their bounty, and you will receive a reward.")
 	. += span_info("The target can submit or resist. Resisting is fatal.")
 	. += span_info("Outlaws cannot operate this machine.")
@@ -576,12 +578,15 @@
 
 	var/correct_head = FALSE
 	var/reward_amount = 0
+	var/unremovable_bounty = FALSE
 
 	for(var/datum/bounty/b in GLOB.head_bounties)
 		var/bounty_entry_faction = b.faction || get_bounty_faction_for_employer(b.employer)
 		if(bounty_faction && b.target == M.real_name && bounty_entry_faction == bounty_faction)
 			correct_head = TRUE
 			reward_amount += b.amount
+			if(b.unremovable)
+				unremovable_bounty = TRUE
 			GLOB.head_bounties -= b
 
 	var/collar_bounty_amount = reward_amount
@@ -615,6 +620,8 @@
 		say("A bounty has been sated.")
 		budget2change(reward_amount, A, putinhands = FALSE)
 		record_round_statistic(STATS_BOUNTY_TOTAL_CLAIMED, reward_amount)
+		if(bounty_faction == "church" && unremovable_bounty)
+			GLOB.church_favor.earn(100, "RAVOX - VILLAIN APPREHENDED")
 
 		var/obj/item/clothing/neck/old_mask = M.get_item_by_slot(SLOT_NECK)
 		if(old_mask)

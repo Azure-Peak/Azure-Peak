@@ -104,6 +104,7 @@
 	force = 26
 	possible_item_intents = list(/datum/intent/axe/cut, /datum/intent/axe/chop, /datum/intent/axe/bash)
 	gripped_intents = null
+	special = /datum/special_intent/hatchet_twirl
 	icon_state = "slayer_axe"
 	icon = 'icons/roguetown/weapons/axes32.dmi'
 	wlength = WLENGTH_NORMAL

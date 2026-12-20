@@ -138,6 +138,12 @@
 	triumph_cost = 3
 	sort_category = "Triumphs"
 
+/datum/loadout_item/triumph_noblecoat
+	name = "Imperial Jacket"
+	path = /obj/item/clothing/suit/roguetown/armor/leather/jacket/noble
+	triumph_cost = 3
+	sort_category = "Triumphs"
+
 // -5 TRI
 /datum/loadout_item/triumph_shortsatchel
 	name = "Short Satchel"
@@ -778,5 +784,11 @@
 /datum/loadout_item/orlestandalone
 	name = "Standalone Decoration, Orle"
 	path = /obj/item/clothing/head/roguetown/decoration/orle/donator_dyeable
+	triumph_cost = 3
+	sort_category = "Triumphs"
+
+/datum/loadout_item/finesash
+	name = "Fine Sash"
+	path = /obj/item/storage/belt/rogue/leather/sash
 	triumph_cost = 3
 	sort_category = "Triumphs"

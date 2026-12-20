@@ -18,7 +18,7 @@
 	icon_state = "mortar"
 	dropshrink = 0.75
 	amount_per_transfer_from_this = 10
-	volume = 100
+	volume = 120
 	experimental_inhand = TRUE
 	reagent_flags = OPENCONTAINER|REFILLABLE|DRAINABLE
 	spillable = TRUE
