@@ -1,8 +1,6 @@
 /datum/component/active_evade
-	var/dur = 1.5 SECONDS
-	var/exp_dur = 3 SECONDS
 	var/slow_dur = 1.5 SECONDS
-	var/turf_duration = 8 SECONDS
+	var/turf_duration = 10 SECONDS
 	var/turf/parent_turf
 
 	/// Everyone sees this icon
