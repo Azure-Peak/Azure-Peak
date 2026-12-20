@@ -335,8 +335,7 @@
 	if(!ismob(target))
 		return
 	var/mob/living/M = target
-	// TODO: Replace with frost stack system from PR #6406
-	// M.adjust_frost_stacks(2)
+	M.adjust_frost_stacks(2)
 	to_chat(M, span_danger("A biting cold seeps into my flesh!"))
 
 /obj/item/ammo_casing/caseless/rogue/arrow/elemental/thunder
