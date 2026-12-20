@@ -558,3 +558,56 @@
   mumblemancer:
   - image: minds eye expended telescope effect now has a little spyglass icon :)
   - image: zuranus's negative debuff is now set to zizospite
+2026-12-20:
+  BurpleBineapple:
+  - bugfix: Heavy leather and studded heartplates now use the correct leather heartplate
+      icon.
+  OrbisAnima:
+  - qol: Reduces size of platters, cups and bowls to 1x1.
+  - qol: Buffed Cups from 25 to 30 capacity. Bottles from 50 to 60 capacity. Made
+      adjustments to spawn stuff like drinks and health potions to reflect this new
+      capacity.
+  - qol: Buckets and Pots now transfer 30 units at a time, from 25. You are all free
+      of sin now, all cooks, alchemists and tea brewers, you are free.
+  Ryan180602:
+  - balance: Add stair fumbling to mitigate stair cheese by giving halved parry/dodge
+      + 2s offbalance on consistent z transition in combat.
+  TankTheBirb:
+  - bugfix: made crude saw smelt result into ash due to not being made out of iron
+      anymore
+  WeNeedMorePhoron:
+  - rscadd: In combat mode, you will now be able to see sprites of other mobs hiding
+      under multiple tile shrooms or trees and click through to them whether it is
+      with melee or ranged attacks. This will not apply to statue or any other items.
+  - rscadd: Adds a telegraph effect that telegraph cross Z projectiles, instead of
+      completely nuking cross Z shooting. Default time is 0.4s for ranged projectiles,
+      0.8s for everything else.
+  - rscadd: You will get a "can't reach here" message if you try to fire a non-arcing
+      projectile while looking at another Z instead of firing it on your level.
+  - rscadd: Slayer axe, stunmace (what) now have the Hefty Flourish special which
+      is usable one-handed instead of the two-handed version
+  - rscdel: Hurlbat no longer has a special it can't use or any special
+  - rscadd: Blacksteel Warhammer now have Dazing Swing like other 1handed hammer
+  - rscadd: Stunmace and Oar has dazing swing. Certain parasols that shouldn't have
+      specials that they couldn't use now have no specials.
+  fffelinid:
+  - rscadd: Added fancy 'imperial' clothes and leather thighboots.
+  mumblemancer:
+  - bugfix: (potentially) fixed stupid offbalance bug w/ levitate
+  - bugfix: you can see your offbalanced status effect again
+  - bugfix: brick stacks of stone/clay varietals will no longer be flammable
+  plsleavemealon:
+  - balance: "swapped Nistean, V\xE9g\xE9tal, and Tainted from quirks to lesser vices\
+      \ (requires extra vice)"
+  radarseas:
+  - balance: Some wanted vagabonds received hoods so they don't instantly get outed
+      and hunted seconds after spawning in, thrall received a rag mask to hide their
+      vampirism better.
+  - balance: Excommunicated now gets proper cmode music + amulet + vestaments instead
+      of just generic rags. (These ones are NOT armored at all)
+  - rscdel: Vagabonds no longer get gender-based clothing
+  - code_imp: Vagabond code cleaned up, it all inherets now.
+  - balance: All vagabonds get a terrible quality rope belt now.
+  - balance: Excommunicated is now 'Excommunicated' - Examine wise anyway. Unless
+      they're double-wanted in which case you will show up as the filthy heretic beyond
+      all redemption you are.

@@ -1,5 +1,0 @@
-author: "WeNeedMorePhoron"
-delete-after: True
-changes:
-  - rscadd: "Adds a telegraph effect that telegraph cross Z projectiles, instead of completely nuking cross Z shooting. Default time is 0.4s for ranged projectiles, 0.8s for everything else."
-  - rscadd: "You will get a \"can't reach here\" message if you try to fire a non-arcing projectile while looking at another Z instead of firing it on your level."
