@@ -91,3 +91,9 @@
 	path = /obj/item/tablecloth/hankerchief/azurosa
 	sort_category = "Misc"
 	cost = 2
+
+/datum/loadout_item/zigbox
+	name = "Zigbox"
+	path = /obj/item/storage/belt/rogue/pouch/zigarrete
+	sort_category = "Misc"
+	cost = 1
