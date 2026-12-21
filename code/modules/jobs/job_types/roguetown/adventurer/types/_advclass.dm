@@ -210,9 +210,12 @@
 		for(var/lang in subclass_languages)
 			H.grant_language(lang)
 
-	if(length(subclass_spells) && H.mind)
-		for(var/spell in subclass_spells)
+	for(var/spell in subclass_spells)
+		if(H.mind)
 			H.mind.AddSpell(new spell)
+		else if(ispath(spell, /datum/action/cooldown/spell) && !(locate(spell) in H.actions))
+			var/datum/action/cooldown/spell/granted = new spell(H)
+			granted.Grant(H)
 
 	if(reset_stats)
 		H.record_build_changes(BUILD_SOURCE_JOB, snapshot)

@@ -8,10 +8,20 @@
 	patron_name = "Graggar"
 	cmode_music = 'sound/music/combat_graggar.ogg'
 	mob_types = list(
-		/mob/living/carbon/human/species/gnoll/notorious/pack = 40,
+		/mob/living/carbon/human/species/gnoll/notorious = 40,
 	)
 	boss_mob_types = list(
 		/mob/living/carbon/human/species/gnoll/notorious = 100,
+	)
+	lieutenant_mob_types = list(
+		/mob/living/carbon/human/species/gnoll/notorious = 1,
+	)
+	infamous_boss_types = list(
+		/mob/living/carbon/human/species/gnoll/notorious/champion = 1,
+		/mob/living/carbon/human/species/gnoll/notorious/shaman = 1,
+	)
+	infamous_support_types = list(
+		/mob/living/carbon/human/species/gnoll/notorious/shaman = 1,
 	)
 	backfill_mob_types = list(
 		/mob/living/carbon/human/species/goblin/npc/ambush = 63,

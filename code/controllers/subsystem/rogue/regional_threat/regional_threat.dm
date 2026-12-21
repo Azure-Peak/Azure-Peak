@@ -39,13 +39,14 @@ SUBSYSTEM_DEF(regionthreat)
 				QUEST_FACTION_WILD_BEAST = 10,
 			),
 			_notorious_faction_weights = list(
+				QUEST_FACTION_FOREST_GOBLIN = 20,
 				QUEST_FACTION_DOPPELGANGER = 20,
-				QUEST_FACTION_GNOLL = 15,
+				QUEST_FACTION_GNOLL = 10,
 			),
 			_tp_budget_multiplier = 1.0,
 			_delivery_reward_multiplier = 1.5,
 			_kill_target_floor = 10,
-			_notorious_target = 8,
+			_notorious_target = 10,
 			_infamous_target = 4,
 			_evergreen_target = 6
 		),
@@ -122,7 +123,7 @@ SUBSYSTEM_DEF(regionthreat)
 			),
 			_notorious_faction_weights = list(
 				QUEST_FACTION_DOPPELGANGER = 20,
-				QUEST_FACTION_GNOLL = 15,
+				QUEST_FACTION_GNOLL = 10,
 			),
 			_tp_budget_multiplier = 1.5,
 			_delivery_reward_multiplier = 2.0,

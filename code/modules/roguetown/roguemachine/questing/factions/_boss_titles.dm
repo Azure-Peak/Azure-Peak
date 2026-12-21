@@ -78,6 +78,7 @@ GLOBAL_LIST_INIT(boss_class_titles, list(
 	BOSS_CLASS_HERETIC_AZURCAEPHAN = list("%N the Heretic", "%N the Azurcaephan"),
 	BOSS_CLASS_HERETIC_SPELLFIST = list("%N the Heretic", "%N the Spellfist"),
 	BOSS_CLASS_ROGUE_MAGE = list("%N the Rogue Mage"),
+	BOSS_CLASS_GNOLL_CHAMPION = list("%N the Champion"),
 ))
 
 GLOBAL_LIST_INIT(boss_female_only_titles, list("Matron %N"))
