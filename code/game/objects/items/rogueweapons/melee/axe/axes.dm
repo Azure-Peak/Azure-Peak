@@ -813,7 +813,7 @@
 	wdefense = 5
 	anvilrepair = /datum/skill/craft/weaponsmithing
 
-/obj/item/rogueweapon/stoneaxe/oath/getonmobprop(tag)
+/obj/item/rogueweapon/greataxe/steel/doublehead/oath/getonmobprop(tag)
 	if(tag)
 		switch(tag)
 			if("gen")

@@ -414,6 +414,9 @@
 	item_d_type = "blunt"
 	intent_intdamage_factor = BLUNT_DEFAULT_INT_DAMAGEFACTOR
 
+/datum/intent/flail/strike/matthiosflail
+	reach = 2
+
 /datum/intent/flail/strike/ranged
 	name = "ranged flailing strike"
 	blade_class = BCLASS_BLUNT
@@ -428,9 +431,6 @@
 	icon_state = "instrike"
 	item_d_type = "blunt"
 	intent_intdamage_factor = BLUNT_DEFAULT_INT_DAMAGEFACTOR
-
-/datum/intent/flail/strike/ranged/matthios
-	damfactor = 1.1
 
 /datum/intent/flail/smash
 	name = "flailing smash"
@@ -471,6 +471,9 @@
 		user, \
 		spin = FALSE, \
 		force = H.move_force)
+
+/datum/intent/flail/smash/matthiosflail
+	reach = 2
 
 /datum/intent/flail/smash/militia
 	damfactor = 0.9

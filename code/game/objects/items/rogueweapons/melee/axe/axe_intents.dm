@@ -104,6 +104,7 @@
 
 /datum/intent/axe/thrust/ranged
 	name = "thrust"
+	damfactor = 1
 	reach = 2
 	clickcd = CLICK_CD_CHARGED
 	recovery = 30
