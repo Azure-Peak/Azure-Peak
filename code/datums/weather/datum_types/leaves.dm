@@ -1,8 +1,7 @@
 /datum/weather/leaves_gentle
 	name = "Rain"
 	desc = "Gentle Rain, la la description."
-	tile_icon_large = WEATHER_TILE_LEAVES_LARGE
-	tile_icon_small = WEATHER_TILE_LEAVES_SMALL
+	sprite_motion = /datum/weather_motion/leaves
 
 	scale_vol_with_severity = TRUE
 
@@ -17,8 +16,7 @@
 /datum/weather/leaves_storm
 	name = "Rain"
 	desc = "Gentle Rain, la la description."
-	tile_icon_large = WEATHER_TILE_LEAVES_LARGE
-	tile_icon_small = WEATHER_TILE_LEAVES_SMALL
+	sprite_motion = /datum/weather_motion/leaves
 
 	scale_vol_with_severity = TRUE
 
@@ -33,8 +31,7 @@
 /datum/weather/sakura_gentle
 	name = "Rain"
 	desc = "Gentle Rain, la la description."
-	tile_icon_large = WEATHER_TILE_SAKURA_LARGE
-	tile_icon_small = WEATHER_TILE_SAKURA_SMALL
+	sprite_motion = /datum/weather_motion/sakura
 
 	scale_vol_with_severity = TRUE
 
@@ -49,8 +46,7 @@
 /datum/weather/sakura_storm
 	name = "Rain"
 	desc = "Gentle Rain, la la description."
-	tile_icon_large = WEATHER_TILE_SAKURA_LARGE
-	tile_icon_small = WEATHER_TILE_SAKURA_SMALL
+	sprite_motion = /datum/weather_motion/sakura
 
 	scale_vol_with_severity = TRUE
 

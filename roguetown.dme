@@ -1143,6 +1143,7 @@
 #include "code\datums\usurpation_rite\sacred_supercession.dm"
 #include "code\datums\usurpation_rite\solar_succession.dm"
 #include "code\datums\weather\_base.dm"
+#include "code\datums\weather\sprites.dm"
 #include "code\datums\weather\datum_types\blood_rain.dm"
 #include "code\datums\weather\datum_types\fog.dm"
 #include "code\datums\weather\datum_types\hail_storm.dm"

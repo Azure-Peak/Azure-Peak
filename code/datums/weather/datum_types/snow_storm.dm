@@ -1,8 +1,7 @@
 /datum/weather/snow_gentle
 	name = "Rain"
 	desc = "Gentle Rain, la la description."
-	tile_icon_large = WEATHER_TILE_SNOW_LARGE
-	tile_icon_small = WEATHER_TILE_SNOW_SMALL
+	sprite_motion = /datum/weather_motion/snow
 	tile_color = "#ffffff"
 
 	scale_vol_with_severity = TRUE
@@ -26,8 +25,7 @@
 /datum/weather/snow_storm
 	name = "Rain"
 	desc = "Gentle Rain, la la description."
-	tile_icon_large = WEATHER_TILE_SNOW_LARGE
-	tile_icon_small = WEATHER_TILE_SNOW_SMALL
+	sprite_motion = /datum/weather_motion/snow
 	tile_color = "#ffffff"
 
 	scale_vol_with_severity = TRUE

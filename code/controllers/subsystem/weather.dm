@@ -121,9 +121,14 @@ SUBSYSTEM_DEF(weather)
 		weather_visual = new
 	return weather_visual
 
-/datum/controller/subsystem/weather/proc/show_weather_visual(icon_large, icon_small, tier, tile_color)
+/datum/controller/subsystem/weather/proc/show_weather_blocks(icon_large, icon_small, tier, tile_color)
 	var/atom/movable/weather_visual/visual = get_weather_visual()
-	visual.show(icon_large, icon_small, tier, tile_color)
+	visual.show_blocks(icon_large, icon_small, tier, tile_color)
+	update_weather_masks()
+
+/datum/controller/subsystem/weather/proc/show_weather_sprites(motion_type, tier, tile_color)
+	var/atom/movable/weather_visual/visual = get_weather_visual()
+	visual.show_sprites(motion_type, tier, tile_color)
 	update_weather_masks()
 
 /datum/controller/subsystem/weather/proc/set_weather_visual_tier(tier)

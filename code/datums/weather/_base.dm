@@ -7,6 +7,8 @@
 	var/active = FALSE
 	var/icon_large
 	var/icon_small
+	var/datum/weather_motion/motion
+	var/list/atom/movable/weather_sprite/sprites
 	var/tier
 
 /atom/movable/weather_visual/Initialize(mapload)
@@ -15,19 +17,39 @@
 	pixel_x = -((view_size[1] - 1) / 2) * world.icon_size
 	pixel_y = -((view_size[2] - 1) / 2) * world.icon_size
 
-/atom/movable/weather_visual/proc/show(new_icon_large, new_icon_small, new_tier, new_color)
+/atom/movable/weather_visual/proc/show_blocks(new_icon_large, new_icon_small, new_tier, new_color)
 	icon_large = new_icon_large
 	icon_small = new_icon_small
-	color = new_color
-	active = TRUE
 	tier = null
 	set_tier(new_tier)
+	fade_in(new_color)
+
+/atom/movable/weather_visual/proc/show_sprites(motion_type, new_tier, new_color)
+	motion = new motion_type
+	tier = new_tier
+	var/list/view_size = getviewsize(world.view)
+	var/shown = motion.sprite_count(tier, view_size)
+	sprites = list()
+	for(var/i in 1 to motion.sprite_count(length(motion.densities), view_size))
+		var/atom/movable/weather_sprite/sprite = new
+		sprite.alpha = i <= shown ? 255 : 0
+		sprite.start_motion(motion, view_size[1] * world.icon_size, view_size[2] * world.icon_size)
+		sprites += sprite
+	vis_contents = sprites.Copy(1, shown + 1)
+	fade_in(new_color)
+
+/atom/movable/weather_visual/proc/fade_in(new_color)
+	color = new_color
+	active = TRUE
 	animate(src, alpha = 255, time = WEATHER_TILE_FADE_IN_TIME)
 
 /atom/movable/weather_visual/proc/set_tier(new_tier)
 	if(tier == new_tier)
 		return
 	tier = new_tier
+	if(motion)
+		set_sprite_count(motion.sprite_count(tier, getviewsize(world.view)))
+		return
 	var/list/blocks = list()
 	add_blocks(blocks, icon_large, WEATHER_TILE_LATTICE_LARGE)
 	add_blocks(blocks, icon_small, WEATHER_TILE_LATTICE_SMALL)
@@ -45,6 +67,22 @@
 			block.pixel_y = offset_y
 			blocks += block
 
+/atom/movable/weather_visual/proc/set_sprite_count(count)
+	for(var/i in 1 to length(sprites))
+		var/atom/movable/weather_sprite/sprite = sprites[i]
+		if(i > count)
+			sprite.fade_to(0)
+			continue
+		if(!(sprite in vis_contents))
+			vis_contents += sprite
+		sprite.fade_to(255)
+	addtimer(CALLBACK(src, PROC_REF(drop_hidden_sprites)), WEATHER_SPRITE_FADE_TIME)
+
+/atom/movable/weather_visual/proc/drop_hidden_sprites()
+	for(var/atom/movable/weather_sprite/sprite as anything in sprites)
+		if(!sprite.alpha)
+			vis_contents -= sprite
+
 /atom/movable/weather_visual/proc/fade_out()
 	animate(src, alpha = 0, time = WEATHER_TILE_FADE_OUT_TIME)
 
@@ -53,6 +91,12 @@
 	animate(src)
 	alpha = 0
 	overlays.Cut()
+	vis_contents.Cut()
+	QDEL_LIST(sprites)
+	sprites = null
+	QDEL_NULL(motion)
+	icon_large = null
+	icon_small = null
 	color = null
 	tier = null
 
@@ -89,6 +133,7 @@
 	var/tile_icon_large
 	var/tile_icon_small
 	var/tile_color
+	var/sprite_motion
 
 
 	/// See above - this is the lowest possible duration
@@ -184,7 +229,9 @@
 	addtimer(CALLBACK(src, PROC_REF(wind_down)), weather_duration)
 
 	if(tile_icon_large)
-		SSweather.show_weather_visual(tile_icon_large, tile_icon_small, tile_tier(), color || tile_color)
+		SSweather.show_weather_blocks(tile_icon_large, tile_icon_small, tile_tier(), color || tile_color)
+	else if(sprite_motion)
+		SSweather.show_weather_sprites(sprite_motion, tile_tier(), color || tile_color)
 
 	//Always step severity to start
 	ChangeSeverity()
@@ -203,7 +250,7 @@
 		severity = newSeverity
 
 
-	if(tile_icon_large)
+	if(tile_icon_large || sprite_motion)
 		SSweather.set_weather_visual_tier(tile_tier())
 
 	//Send new severity message if the message has changed
@@ -224,7 +271,7 @@
  */
 /datum/weather/proc/wind_down()
 	severity = 0
-	if(tile_icon_large)
+	if(tile_icon_large || sprite_motion)
 		SSweather.fade_weather_visual()
 		addtimer(CALLBACK(src, PROC_REF(end)), WEATHER_TILE_FADE_OUT_TIME)
 
