@@ -63,11 +63,6 @@
 	cost = 35 // 2 Iron Ingots
 	contains = list(/obj/item/quiver/arrows)
 
-/datum/supply_pack/rogue/ranged_weapons/quivers/bronzearrows
-	name = "Quiver of Bronze Arrows"
-	cost = 35
-	contains = list(/obj/item/quiver/bronzearrows)
-
 /datum/supply_pack/rogue/ranged_weapons/quivers/barrows
 	name = "Quiver of Bodkin Arrows"
 	cost = 100 // 2 Steel Ingots + Sticks

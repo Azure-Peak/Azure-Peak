@@ -65,10 +65,6 @@
 	name = "Bronze Winged Spear"
 	contains = list(/obj/item/rogueweapon/spear/bronze/winged)
 
-/datum/supply_pack/rogue/bronze_weapons/trident
-	name = "Bronze Trident"
-	contains = list(/obj/item/rogueweapon/spear/trident)
-
 /datum/supply_pack/rogue/bronze_weapons/greataxe
 	name = "Bronze Greataxe"
 	contains = list(/obj/item/rogueweapon/greataxe/bronze)
@@ -76,10 +72,6 @@
 /datum/supply_pack/rogue/bronze_weapons/dolabra
 	name = "Dolabra"
 	contains = list(/obj/item/rogueweapon/pick/bronze)
-
-/datum/supply_pack/rogue/bronze_weapons/arbelos
-	name = "Arbelos"
-	contains = list(/obj/item/rogueweapon/katar/bronze/gladiator)
 
 /datum/supply_pack/rogue/bronze_weapons/battleaxe
 	name = "Bronze War Axe"
