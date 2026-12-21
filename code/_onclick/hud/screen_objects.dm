@@ -412,7 +412,9 @@
 		var/mob/M = usr
 		M.playsound_local(M, 'sound/misc/click.ogg', 100)
 	if(usr.stat == CONSCIOUS)
-		usr.dropItemToGround(usr.get_active_held_item())
+		var/obj/item/held = usr.get_active_held_item()
+		if(held && !held.on_drop_key(usr))
+			usr.dropItemToGround(held)
 
 /atom/movable/screen/act_intent
 	name = "intent"

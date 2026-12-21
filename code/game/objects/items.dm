@@ -1002,6 +1002,9 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 
 /obj/item/proc/afterdrop(mob/user)
 
+/obj/item/proc/on_drop_key(mob/living/user)
+	return FALSE
+
 // called when "found" in pockets and storage items. Returns 1 if the search should end.
 /obj/item/proc/on_found(mob/finder)
 	return

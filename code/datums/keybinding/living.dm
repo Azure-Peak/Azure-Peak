@@ -90,7 +90,7 @@
 	if(M.atkswinging)
 		M.stop_attack()
 	var/obj/item/I = M.get_active_held_item()
-	if(I)
+	if(I && !I.on_drop_key(M))
 		user.mob.dropItemToGround(I, silent = FALSE)
 	return TRUE
 

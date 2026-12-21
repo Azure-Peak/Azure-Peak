@@ -44,19 +44,48 @@
 
 /obj/item/rogueweapon/werewolf_claw/gnoll
 	name = "Gnoll Claw"
-	// We are smarter, we can use our solid, steel-like claws to defend ourselves.
-	wdefense = 6
-	force = 27
+	wlength = WLENGTH_SHORT
+	wbalance = WBALANCE_NORMAL
 	possible_item_intents = list(/datum/intent/simple/gnoll_cut, /datum/intent/simple/werewolf/gnoll, /datum/intent/mace/smash/werewolf/gnoll, /datum/intent/mace/strike/gnoll)
+	alt_grips = list(/datum/alt_grip/gnoll_dig)
+
+/obj/item/rogueweapon/werewolf_claw/gnoll/Initialize(mapload)
+	. = ..()
+	ADD_TRAIT(src, TRAIT_NODROP, TRAIT_GENERIC)
+	AddComponent(/datum/component/spade, TRUE)
+
+/obj/item/rogueweapon/werewolf_claw/gnoll/on_drop_key(mob/living/user)
+	user.temporarilyRemoveItemFromInventory(src, force = TRUE)
+	qdel(src)
+	return TRUE
+
+/obj/item/rogueweapon/werewolf_claw/gnoll/get_mechanics_examine(mob/user)
+	. = ..()
+	. += span_info("Dropping the claw retracts it, freeing that hand. Using Gnoll claws.")
+	. += span_info("In the digging grip, the 'SCOOP' intent will dig like a shovel.")
+	. += span_info("Right clicking the claw while it's not in your active hand will swap between the modes for SCOOP: digging a hole, sifting for clay and stone, or sifting for bait.")
+
+/obj/item/rogueweapon/werewolf_claw/gnoll/generic
+	force = GNOLL_CLAW_FORCE_GENERIC
+	wdefense = GNOLL_CLAW_WDEFENSE_GENERIC
+	special = /datum/special_intent/dagger_dash
+
+/obj/item/rogueweapon/werewolf_claw/gnoll/generic/right
+	icon_state = "claw_r"
+
+/obj/item/rogueweapon/werewolf_claw/gnoll/generic/left
+	icon_state = "claw_l"
+
+/obj/item/rogueweapon/werewolf_claw/gnoll/champion
+	force = GNOLL_CLAW_FORCE_CHAMPION
+	wdefense = GNOLL_CLAW_WDEFENSE_CHAMPION
 	special = /datum/special_intent/shin_swipe
 
-/obj/item/rogueweapon/werewolf_claw/gnoll/right
+/obj/item/rogueweapon/werewolf_claw/gnoll/champion/right
 	icon_state = "claw_r"
-	wlength = WLENGTH_SHORT
 
-/obj/item/rogueweapon/werewolf_claw/gnoll/left
+/obj/item/rogueweapon/werewolf_claw/gnoll/champion/left
 	icon_state = "claw_l"
-	wlength = WLENGTH_SHORT
 
 /datum/intent/simple/werewolf/gnoll
 	name = "claw"
