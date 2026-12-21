@@ -34,6 +34,28 @@ type LoadoutItem = {
 const ITEM_ICON_SIZE = '32px';
 const ALL_CATEGORY = 'All';
 const CATEGORY_SIDEBAR_WIDTH = '150px';
+const CATEGORY_ORDER = [
+  'Hats',
+  'Cloaks',
+  'Shirts',
+  'Pants',
+  'Shoes',
+  'Accessories',
+  'Jewelry',
+  'Tools',
+  'Caparison',
+  'Misc',
+  'Triumphs',
+  'Donator',
+];
+
+const categoryRank = (category: string) => {
+  const rank = CATEGORY_ORDER.indexOf(category);
+  return rank === -1 ? CATEGORY_ORDER.length : rank;
+};
+
+const compareCategories = (a: string, b: string) =>
+  categoryRank(a) - categoryRank(b) || a.localeCompare(b);
 const WINDOW_WIDTH = 900;
 
 const tintKey = (color: string | null): string | null => {
@@ -436,7 +458,8 @@ const LoadoutDisplay = () => {
     donator_bonus,
   } = data;
 
-  const currentCategory = activeCategory || categories[0] || '';
+  const sortedCategories = [...categories].sort(compareCategories);
+  const currentCategory = activeCategory || sortedCategories[0] || '';
 
   const selectedNames = new Set(selected.map((s) => s.name));
   const selectedMap = new Map(selected.map((s) => [s.name, s]));
@@ -453,7 +476,6 @@ const LoadoutDisplay = () => {
   }
 
   const showAll = !search && currentCategory === ALL_CATEGORY;
-  const categoryOrder = new Map(categories.map((cat, index) => [cat, index]));
 
   const filteredItems = items
     .filter((item) => {
@@ -464,10 +486,7 @@ const LoadoutDisplay = () => {
     })
     .sort((a, b) => {
       if (showAll && a.category !== b.category) {
-        return (
-          (categoryOrder.get(a.category) ?? 0) -
-          (categoryOrder.get(b.category) ?? 0)
-        );
+        return compareCategories(a.category, b.category);
       }
       return a.name.localeCompare(b.name);
     });
@@ -554,7 +573,7 @@ const LoadoutDisplay = () => {
                 >
                   {ALL_CATEGORY}
                 </Tabs.Tab>
-                {categories.map((cat) => {
+                {sortedCategories.map((cat) => {
                   const count = categoryCounts[cat] || 0;
                   return (
                     <Tabs.Tab
