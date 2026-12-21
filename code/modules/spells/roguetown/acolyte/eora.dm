@@ -792,8 +792,8 @@
 					c.apply_status_effect(/datum/status_effect/debuff/eoran_wilting)
 				else
 					to_chat(c, span_warning("A divine curse strikes you for destroying the sacred tree!"))
-					c.adjust_fire_stacks(10, /datum/status_effect/fire_handler/fire_stacks/divine)
-					c.adjustFireLoss(50)
+					c.adjust_fire_stacks(5, /datum/status_effect/fire_handler/fire_stacks/divine)
+					c.adjustFireLoss(70)
 					c.ignite_mob()
 					c.add_stress(/datum/stressevent/psycurse)
 			record_featured_stat(FEATURED_STATS_TREE_FELLERS, user)

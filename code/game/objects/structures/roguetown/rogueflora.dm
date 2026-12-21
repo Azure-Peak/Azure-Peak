@@ -161,39 +161,18 @@
 
 /obj/structure/flora/roguetree/wise/attackby(obj/item/I, mob/user, params)
 	. = ..()
-	var/was_destroyed = obj_destroyed
 	if(activated && !cooldown)
 		retaliate(user)
-	if(druidic)
-		if(!was_destroyed && obj_destroyed)
-			if(iscarbon(user))
-				var/mob/living/carbon/c = user
-				if(c.patron.type == /datum/patron/divine/dendor) //why would you do this?
-					to_chat(c, span_dendor("As the tree topples to the ground, you feel the very forests close inwards and lash out violently, what have you done..."))
-					c.add_stress(/datum/stressevent/psycurse)
-					to_chat(c, span_userdanger("A divine force smites you for destroying the sacred tree!"))
-					explosion(get_turf(c), light_impact_range = 1, flame_range = 1, smoke = FALSE)
-					playsound(c, 'sound/magic/churn.ogg', 100, TRUE)
-					c.adjust_fire_stacks(30, /datum/status_effect/fire_handler/fire_stacks/divine) //DENDOR SMITES YOU TO DEATH
-					c.ignite_mob()
-					c.adjustFireLoss(50)
-					c.Knockdown(20)
-					c.Jitter(20)
-					c.Stun(5) //ITS GOING TO HURT, A LOT WHY DID YOU DO THIS?!
-				else
-					to_chat(c, span_warning("A divine curse strikes you for destroying the sacred tree!"))
-					c.adjust_fire_stacks(10, /datum/status_effect/fire_handler/fire_stacks/divine)
-					c.adjustFireLoss(50)
-					c.ignite_mob()
-					c.add_stress(/datum/stressevent/psycurse)
 
 /obj/structure/flora/roguetree/wise/Destroy()
 	if(druidic)
 		launch_omen_event() //its kind of important, man.
-		src.visible_message(span_cult("A great rumble fills the air as [src] is felled, the ground shakes as something roars out in anger..."))
-		playsound(src, 'sound/misc/otavanlament.ogg', 50, TRUE, -1)
+		visible_message(span_userdanger("A great rumble fills the air as [src] is felled, the ground shakes as something roars out in anger..."))
+		playsound(src, 'sound/misc/astratascream.ogg', 70, TRUE, -1)
+		priority_announce("A sudden loud rumbling echos from the grove, as the distant wails of creachers echo from the forest as if compelled by divine fury, something important has been cut down!", "Bad Omen", 'sound/misc/evilevent.ogg')
 		for(var/mob/M in range(7,src))
 			shake_camera(M, 7, 1)
+		SSParticleWeather.run_weather(/datum/particle_weather/blood_rain_storm, TRUE)
 	. = ..()
 
 /obj/structure/flora/roguetree/wise/proc/retaliate(mob/living/target)
@@ -231,10 +210,10 @@
 	desc = "A blessed and sacred relic of a primordial tree, ancient beyond years. Said to be an emanation of the \
 	Tree Father himself, whose presence imbues druids with wild energies. It is wildly taboo \
 	among Dendorites to fell a tree through which their God is peering. But this tree in particular \
-	is but a sin beyond measure to fell, a hallowed gift of Dendor himself."
+	is said to be a gift of Dendor himself, to his followers to fell it would be an afront beyond measure."
 	druidic = TRUE
 	activated = TRUE
-	max_integrity = 600 //no longer 5000, throws you back with every hit. - 200 over regular
+	max_integrity = 800 //no longer 5000, throws you back with every hit. - double regular integrity
 
 
 /obj/structure/flora/roguetree/wise/druids/take_damage(damage_amount, damage_type = BRUTE || BURN, damage_flag, sound_effect = TRUE)
