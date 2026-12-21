@@ -372,6 +372,7 @@ NECRO SKELETONS
 	H.STAWIL = 10
 	H.STAINT = 6
 	H.STAPER = 8
+	H.STALUC = 12 // for mining :)
 
 	head = /obj/item/clothing/head/roguetown/articap/lich
 	pants = /obj/item/clothing/under/roguetown/chainlegs/iron/kilt
