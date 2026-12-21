@@ -151,8 +151,8 @@
 		var/obj/item/clothing/worn_armor = H.get_best_worn_armor(zone_precise, acheck_dflag)
 		if(worn_armor && !worn_armor.obj_broken)
 			var/ratio = (worn_armor.obj_integrity / worn_armor.max_integrity)
-			if(ratio <= CRIT_ARMOUR_THRESHOLD)
-				do_crit = TRUE
+			if(ratio >= CRIT_ARMOUR_THRESHOLD)
+				do_crit = FALSE
 	if(do_crit && get_damage() <= (max_damage * CRIT_DISMEMBER_DAMAGE_THRESHOLD)) //No crits unless the limb is at 90%+ damage.
 		do_crit = FALSE
 	if(istype(weapon) && HAS_TRAIT(owner, TRAIT_IRON_WEAK) && weapon.is_iron())
