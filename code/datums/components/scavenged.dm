@@ -38,11 +38,12 @@
 		gear.modify_max_integrity(source_integrity, can_break = FALSE)
 	gear.smeltresult = initial(source_type.smeltresult)
 	gear.smelt_bar_num = initial(source_type.smelt_bar_num)
+	gear.anvilrepair = initial(source_type.anvilrepair)
 	var/source_price = initial(source_type.sellprice) || GLOB.derived_sellprices?[source_type] || lookup_derived_subtype_price(source_type)
 	if(source_price)
 		gear.sellprice = max(1, round(source_price))
 		gear.randomize_price()
 	gear.name = "[ITEM_QUALITY_PREFIX_SHODDY] [gear.name]"
-	var/shoddy_line = "The steel used to make this item is shoddy. It'll smelt down into iron instead and doesn't look that durable."
+	var/shoddy_line = ispath(gear.smeltresult, /obj/item/ingot/iron) ? "The steel used to make this item is shoddy. It'll smelt down into iron instead and doesn't look that durable." : "The metal used to make this item is shoddy and doesn't look that durable."
 	gear.desc = gear.desc ? "[gear.desc] [shoddy_line]" : shoddy_line
 	qdel(src)

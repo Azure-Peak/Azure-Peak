@@ -35,7 +35,7 @@
 		loadout.apply(src, H, visualsOnly)
 
 /datum/outfit/npc/proc/upgrade_to_steel()
-	steel_swaps = list()
+	LAZYINITLIST(steel_swaps)
 	for(var/slot in GLOB.npc_loadout_slots)
 		var/source_type = vars[slot]
 		var/steel_type = steel_upgrade_for(source_type)

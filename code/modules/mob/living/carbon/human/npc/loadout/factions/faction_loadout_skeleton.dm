@@ -288,10 +288,10 @@
 /datum/npc_archetype/skeleton/notorious/lich_knight
 	name = "Lich Knight"
 	loadouts = list(
-		/datum/npc_loadout/armor/heavy/black_knight,
+		/datum/npc_loadout/armor/heavy/black_knight/padded,
 		list(
-			/datum/npc_loadout/weapon/lich_knight/lucerne = 1,
-			/datum/npc_loadout/weapon/lich_knight/zweihander = 1,
+			/datum/npc_loadout/weapon/lich_knight/notorious/lucerne = 1,
+			/datum/npc_loadout/weapon/lich_knight/notorious/zweihander = 1,
 		),
 	)
 
@@ -300,7 +300,7 @@
 	loadouts = list(
 		/datum/npc_loadout/armor/heavy/paalloy_halfplate,
 		list(
-			/datum/npc_loadout/weapon/ancient_knight/longsword = 1,
+			/datum/npc_loadout/weapon/ancient_knight/khopesh = 1,
 			/datum/npc_loadout/weapon/ancient_knight/greatsword = 1,
 			/datum/npc_loadout/weapon/ancient_knight/bardiche = 1,
 			/datum/npc_loadout/weapon/ancient_knight/grand_mace = 1,
@@ -309,9 +309,10 @@
 
 /datum/npc_archetype/skeleton/notorious/bog_master
 	name = "Bog Skeleton Master"
+	stat_modifiers = list("strength" = 2, "willpower" = 1, "constitution" = 2)
 	loadouts = list(
 		/datum/npc_loadout/kit/bog_skeleton,
-		/datum/npc_loadout/kit/bog_skeleton_master,
+		/datum/npc_loadout/kit/bog_skeleton_master/notorious,
 		/datum/npc_loadout/weapon/bog_skeleton_master/notorious,
 	)
 
@@ -651,6 +652,9 @@
 	shoes = /obj/item/clothing/shoes/roguetown/boots/armor/iron
 	belt = /obj/item/storage/belt/rogue/leather
 
+/datum/npc_loadout/kit/bog_skeleton_master/notorious
+	wrists = /obj/item/clothing/wrists/roguetown/bracers/iron
+
 /datum/npc_loadout/kit/fallen_duke
 	traits = list(TRAIT_NOBLE) //Its a duke, sire. Sovl (also its only 1 NPC, it won't affect Astrata's score that badly)
 	cloak = /obj/item/clothing/cloak/lordcloak
@@ -753,7 +757,7 @@
 
 /datum/npc_loadout/weapon/bog_skeleton_master/notorious
 	skills = list(/datum/skill/combat/polearms = SKILL_LEVEL_EXPERT)
-	beltl = /obj/item/rogueweapon/sword
+	beltl = /obj/item/rogueweapon/sword/iron
 
 /datum/npc_loadout/weapon/fallen_duke
 	r_hand = /obj/item/rogueweapon/sword/rapier/lord
@@ -768,21 +772,33 @@
 		list(/obj/item/rogueweapon/greatsword/zwei),
 	)
 
-/datum/npc_loadout/weapon/lich_knight/lucerne
+/datum/npc_loadout/weapon/lich_knight/notorious
+	abstract_type = /datum/npc_loadout/weapon/lich_knight/notorious
+	beltl = /obj/item/rogueweapon/sword/iron
+
+/datum/npc_loadout/weapon/lich_knight/notorious/lucerne
 	skills = list(/datum/skill/combat/polearms = SKILL_LEVEL_EXPERT)
 	weapons = list(list(/obj/item/rogueweapon/eaglebeak/lucerne))
 
-/datum/npc_loadout/weapon/lich_knight/zweihander
+/datum/npc_loadout/weapon/lich_knight/notorious/zweihander
 	skills = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT)
 	weapons = list(list(/obj/item/rogueweapon/greatsword/zwei))
 
 /datum/npc_loadout/weapon/ancient_knight
 	abstract_type = /datum/npc_loadout/weapon/ancient_knight
 	beltl = /obj/item/rogueweapon/sword/sabre/palloy
+	scavenged_from = list(
+		/obj/item/rogueweapon/sword/sabre/palloy = /obj/item/rogueweapon/sword/sabre/alloy,
+		/obj/item/rogueweapon/shield/tower/metal/palloy = /obj/item/rogueweapon/shield/tower/metal/alloy,
+		/obj/item/rogueweapon/greatsword/paalloy = /obj/item/rogueweapon/greatsword/aalloy,
+		/obj/item/rogueweapon/halberd/bardiche/paalloy = /obj/item/rogueweapon/halberd/bardiche/aalloy,
+		/obj/item/rogueweapon/mace/goden/steel/paalloy = /obj/item/rogueweapon/mace/goden/aalloy,
+		/obj/item/rogueweapon/mace/steel/palloy = /obj/item/rogueweapon/mace/alloy,
+	)
 
-/datum/npc_loadout/weapon/ancient_knight/longsword
+/datum/npc_loadout/weapon/ancient_knight/khopesh
 	skills = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT)
-	r_hand = /obj/item/rogueweapon/sword/long/palloy
+	r_hand = /obj/item/rogueweapon/sword/sabre/palloy
 	l_hand = /obj/item/rogueweapon/shield/tower/metal/palloy
 
 /datum/npc_loadout/weapon/ancient_knight/greatsword
