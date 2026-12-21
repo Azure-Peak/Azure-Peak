@@ -158,6 +158,8 @@
 /obj/structure/flora/roguetree/wise/Initialize(mapload)
 	. = ..()
 	icon_state = "mystical"
+	if(druidic)
+		set_light(3, 3, 3, l_color = "#66FF99") //magical glow
 
 /obj/structure/flora/roguetree/wise/attackby(obj/item/I, mob/user, params)
 	. = ..()
@@ -168,11 +170,19 @@
 	if(druidic)
 		launch_omen_event() //its kind of important, man.
 		visible_message(span_userdanger("A great rumble fills the air as [src] is felled, the ground shakes as something roars out in anger..."))
-		playsound(src, 'sound/misc/astratascream.ogg', 70, TRUE, -1)
 		priority_announce("A sudden loud rumbling echos from the grove, as the distant wails of creachers echo from the forest as if compelled by divine fury, something important has been cut down!", "Bad Omen", 'sound/misc/evilevent.ogg')
 		for(var/mob/M in range(7,src))
 			shake_camera(M, 7, 1)
 		SSParticleWeather.run_weather(/datum/particle_weather/blood_rain_storm, TRUE)
+		//every dendorite is going to hate you for this
+		for(var/mob/living/carbon/human/dendorfollower as anything in GLOB.human_list)
+				continue
+			if(!istype(dendorfollower.patron, /datum/patron/divine/dendor))
+				continue
+			to_chat(dendorfollower, span_userdanger("You feel the pain of [dendorfollower.patron]!"))
+			dendorfollower.add_stress(/datum/stressevent/dendor_treechop)
+			dendorfollower.playsound_local(get_turf(dendorfollower), 'sound/misc/astratascream.ogg', 60, FALSE, pressure_affected = FALSE) //Only Dendorites can hear their god scream in agony.
+			dendorfollower.emote("painscream", intentional = FALSE)
 	. = ..()
 
 /obj/structure/flora/roguetree/wise/proc/retaliate(mob/living/target)
@@ -213,7 +223,7 @@
 	is said to be a gift of Dendor himself, to his followers to fell it would be an afront beyond measure."
 	druidic = TRUE
 	activated = TRUE
-	max_integrity = 800 //no longer 5000, throws you back with every hit. - double regular integrity
+	max_integrity = 800 //no longer 5000, throws you back with every hit. double regular integrity w/ +200 on top, reasonably tough but you can destroy it with persistance and an axe.
 
 
 /obj/structure/flora/roguetree/wise/druids/take_damage(damage_amount, damage_type = BRUTE || BURN, damage_flag, sound_effect = TRUE)
