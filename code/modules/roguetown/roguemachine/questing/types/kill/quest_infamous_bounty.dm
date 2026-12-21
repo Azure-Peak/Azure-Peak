@@ -11,6 +11,7 @@
 	interference_tp = INFAMOUS_BOUNTY_INTERFERENCE_TP
 	interference_draws_supports = TRUE
 	gang_steel_kit = TRUE
+	lieutenant_mode_allowed = FALSE
 
 /datum/quest/kill/notorious_bounty/infamous/boss_pool_of(datum/quest_faction/F)
 	return F.get_playable_infamous_types()

@@ -430,6 +430,7 @@
 		/datum/patron/inhumen/baotha,
 	)
 	stat_modifiers = list("constitution" = 3, "strength" = 2, "willpower" = 2)
+	player_statpack = /datum/statpack/mental/zealous
 	brawl = SKILL_LEVEL_JOURNEYMAN
 	survival = SKILL_LEVEL_JOURNEYMAN
 	athletics = SKILL_LEVEL_EXPERT
@@ -455,7 +456,7 @@
 	job = "Rogue Mage"
 	body = /datum/npc_body/northern_commoner/outlaw/duelist
 	stat_modifiers = list("intelligence" = 4, "perception" = 2, "willpower" = 1, "speed" = 1)
-	player_statpack = /datum/statpack/mental/industrious
+	player_statpack = /datum/statpack/mental/augury
 	brawl = SKILL_LEVEL_JOURNEYMAN
 	survival = SKILL_LEVEL_JOURNEYMAN
 	athletics = SKILL_LEVEL_JOURNEYMAN

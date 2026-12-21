@@ -332,6 +332,7 @@
 #define NOTORIOUS_BOUNTY_NAME_ROLLS 5
 #define NOTORIOUS_BOUNTY_SKIRMISH_HELP "Proclaiming will send the best of the foes after you, meaning they will have steel-equivalence armor."
 #define NOTORIOUS_BOUNTY_SKIRMISH_PAY_MULT 1.25
+#define NOTORIOUS_BOUNTY_LIEUTENANT_MODE_HELP "Weaker lieutenants will reinforce the outlaw instead of other stronger outlaws, making it easier if you bring more than 1 person."
 
 #define NOTORIOUS_BOUNTY_REINFORCE_TP 140
 #define NOTORIOUS_BOUNTY_REINFORCE_CAP 7

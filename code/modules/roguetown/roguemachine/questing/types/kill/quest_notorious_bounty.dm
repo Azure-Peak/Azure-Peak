@@ -96,6 +96,11 @@ GLOBAL_LIST_EMPTY(notorious_roll_tokens)
 	var/list/custom_goon_types
 	var/list/custom_lieutenant_types
 	var/custom_reward
+	var/lieutenant_mode = FALSE
+	var/lieutenant_mode_allowed = TRUE
+	var/lieutenant_mode_label = "Lt. Mode"
+	var/list/lieutenant_mode_tables
+	var/lieutenant_mode_tables_key
 
 /datum/quest/kill/notorious_bounty/Destroy()
 	stop_hunt_tick()
@@ -406,7 +411,9 @@ GLOBAL_LIST_EMPTY(notorious_roll_tokens)
 	if(!target_mob_type)
 		return 0
 	var/hunters = fellowship_extras + 1
-	var/gang_tp = scaled_threat_budget() * (hunters == 1 ? 1 : lieutenant_count(hunters))
+	var/gang_tp = scaled_threat_budget()
+	if(hunters > 1)
+		gang_tp = scaled_threat_budget(lieutenant_mode ? lieutenant_slot_tp : tp_budget) * lieutenant_count(hunters)
 	return (bosses_threat(hunters) * QUEST_NOTORIOUS_BOUNTY_THREAT_MULT) + kill_tp_reward(gang_tp) + (faction?.notorious_bounty_amount || 0)
 
 /datum/quest/kill/notorious_bounty/calculate_reward(turf/origin_turf, turf/target_turf)
@@ -415,6 +422,52 @@ GLOBAL_LIST_EMPTY(notorious_roll_tokens)
 	. = ..()
 	if(proclaimed)
 		. = round(. * NOTORIOUS_BOUNTY_SKIRMISH_PAY_MULT)
+
+/datum/quest/kill/notorious_bounty/proc/can_lieutenant_mode()
+	if(!lieutenant_mode_allowed || lieutenant_mode || is_directive || !faction)
+		return FALSE
+	if(source != QUEST_SOURCE_POOL && source != QUEST_SOURCE_RUMOR)
+		return FALSE
+	if(!isnull(custom_reward) || length(custom_lieutenant_types) || length(faction.lieutenant_mob_types))
+		return FALSE
+	return length(gang_lieutenant_pool()) > 0
+
+/datum/quest/kill/notorious_bounty/proc/enable_lieutenant_mode()
+	if(!can_lieutenant_mode())
+		return FALSE
+	lieutenant_mode = TRUE
+	reward_amount = calculate_reward(reward_origin_turf, reward_target_turf)
+	return TRUE
+
+/datum/quest/kill/notorious_bounty/proc/lieutenant_mode_size_table(as_proclaimed = FALSE)
+	check_projection_key()
+	if(lieutenant_mode_tables_key != projection_key)
+		lieutenant_mode_tables_key = projection_key
+		lieutenant_mode_tables = list()
+	var/key = as_proclaimed ? "proclaimed" : "plain"
+	if(!lieutenant_mode_tables[key])
+		var/saved_amount = reward_amount
+		lieutenant_mode = TRUE
+		reward_amount = calculate_reward(reward_origin_turf, reward_target_turf)
+		lieutenant_mode_tables[key] = build_size_table(as_proclaimed)
+		lieutenant_mode = FALSE
+		reward_amount = saved_amount
+	return lieutenant_mode_tables[key]
+
+/datum/quest/kill/notorious_bounty/proc/lieutenant_mode_listing(party_size, can_proclaim)
+	if(!can_lieutenant_mode())
+		return list("can_lieutenant_mode" = FALSE)
+	var/list/table = lieutenant_mode_size_table()
+	var/list/proclaimed_table = can_proclaim ? lieutenant_mode_size_table(TRUE) : null
+	return list(
+		"can_lieutenant_mode" = TRUE,
+		"lieutenant_mode_label" = lieutenant_mode_label,
+		"lieutenant_mode_help" = NOTORIOUS_BOUNTY_LIEUTENANT_MODE_HELP,
+		"lieutenant_mode_size_table" = table,
+		"lieutenant_mode_reward" = table["reward"][party_size],
+		"lieutenant_mode_proclaimed_size_table" = proclaimed_table,
+		"lieutenant_mode_proclaimed_reward" = proclaimed_table ? proclaimed_table["reward"][party_size] : null,
+	)
 
 /datum/quest/kill/notorious_bounty/kill_tp_reward(tp)
 	return tp * QUEST_KILL_THREAT_MULT
@@ -460,7 +513,19 @@ GLOBAL_LIST_EMPTY(notorious_roll_tokens)
 /datum/quest/kill/notorious_bounty/proc/lieutenant_pool()
 	if(length(faction.lieutenant_mob_types))
 		return faction.lieutenant_mob_types
+	if(lieutenant_mode)
+		var/list/gang = gang_lieutenant_pool()
+		if(length(gang))
+			return gang
 	return faction.get_playable_boss_types()
+
+/datum/quest/kill/notorious_bounty/proc/gang_lieutenant_pool()
+	var/list/roster = list()
+	var/list/candidates = strip_barred_types(faction.mob_types)
+	for(var/path in candidates)
+		if(ispath(path, /mob/living/carbon/human))
+			roster[path] = candidates[path]
+	return threat_biased_pool(roster)
 
 /datum/quest/kill/notorious_bounty/proc/pick_lieutenant_type(list/pool)
 	return pickweight(pool)

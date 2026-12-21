@@ -434,7 +434,7 @@ GLOBAL_LIST_INIT(contract_issuer_roles, list(
 			proclaimed_reward = proclaimed_size_table["reward"][party_size]
 		else if(can_proclaim)
 			proclaimed_reward = Q.project_proclaimed_reward(user)
-		listing += list(list(
+		var/list/entry = list(
 			"ref" = REF(Q),
 			"title" = Q.title || "Unnamed Contract",
 			"type" = Q.quest_type,
@@ -469,7 +469,13 @@ GLOBAL_LIST_INIT(contract_issuer_roles, list(
 			"proclaimed_objective" = can_proclaim ? Q.get_projected_objective(party_size, TRUE) : null,
 			"foes" = foes,
 			"foe_options" = foe_options,
-		))
+		)
+		if(istype(Q, /datum/quest/kill/notorious_bounty))
+			var/datum/quest/kill/notorious_bounty/bounty = Q
+			var/list/lieutenant_fields = bounty.lieutenant_mode_listing(party_size, can_proclaim)
+			for(var/field in lieutenant_fields)
+				entry[field] = lieutenant_fields[field]
+		listing += list(entry)
 	return listing
 
 /obj/structure/roguemachine/contractledger/proc/build_proclamation_types()
@@ -555,7 +561,7 @@ GLOBAL_LIST_INIT(contract_issuer_roles, list(
 		return TRUE
 	switch(action)
 		if("sign")
-			sign_contract(user, params["ref"], !!text2num("[params["proclaimed"]]"), params["foes"])
+			sign_contract(user, params["ref"], !!text2num("[params["proclaimed"]]"), params["foes"], !!text2num("[params["lieutenant_mode"]]"))
 			return TRUE
 		if("abandon")
 			abandon_by_ref(user, params["ref"])

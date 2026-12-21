@@ -72,8 +72,9 @@
 	job = "Sea Raider Berserker"
 	tactics = NPC_TACTICS_ELITE
 	threat_point = THREAT_ELITE
-	statpack = /datum/npc_statpack/berserker/t4
-	stat_modifiers = null
+	statpack = /datum/npc_statpack/racial_base
+	stat_modifiers = list("strength" = 3, "constitution" = 2, "willpower" = 1, "intelligence" = -2)
+	player_statpack = /datum/statpack/physical/trained
 	armor_training = ARMOR_CLASS_LIGHT
 	magic = null
 	athletics = SKILL_LEVEL_JOURNEYMAN

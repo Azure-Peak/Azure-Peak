@@ -226,7 +226,7 @@
 	abstract_type = /datum/npc_archetype/infamous/grenzelhoft/gefechtsgelehrter
 	job = "Gefechtsgelehrter"
 	stat_modifiers = list("intelligence" = 3, "willpower" = 3, "strength" = -1, "perception" = 3, "speed" = 1)
-	player_statpack = /datum/statpack/mental/industrious
+	player_statpack = /datum/statpack/mental/scholarly
 	brawl = SKILL_LEVEL_APPRENTICE
 	athletics = SKILL_LEVEL_APPRENTICE
 	survival = SKILL_LEVEL_NOVICE
@@ -1014,7 +1014,7 @@
 	job = "Desert Rider Sahir"
 	body = /datum/npc_body/northern_commoner/outlaw/duelist
 	stat_modifiers = list("intelligence" = 3, "willpower" = 2, "perception" = 2, "speed" = 1)
-	player_statpack = /datum/statpack/mental/industrious
+	player_statpack = /datum/statpack/mental/scholarly
 	brawl = SKILL_LEVEL_APPRENTICE
 	survival = SKILL_LEVEL_NOVICE
 	athletics = SKILL_LEVEL_JOURNEYMAN
@@ -1696,7 +1696,7 @@
 	job = "Naledi Hierophant"
 	body = /datum/npc_body/northern_commoner/outlaw/duelist
 	stat_modifiers = list("intelligence" = 3, "willpower" = 2, "speed" = 2, "perception" = 1, "constitution" = -1)
-	player_statpack = /datum/statpack/mental/industrious
+	player_statpack = /datum/statpack/mental/scholarly
 	survival = SKILL_LEVEL_NOVICE
 	athletics = SKILL_LEVEL_JOURNEYMAN
 	magic = SKILL_LEVEL_EXPERT
@@ -1721,6 +1721,7 @@
 	job = "Naledi Pontifex"
 	body = /datum/npc_body/northern_commoner/outlaw/pugilist
 	stat_modifiers = list("constitution" = 3, "strength" = 2, "willpower" = 2)
+	player_statpack = /datum/statpack/mental/zealous
 	brawl = SKILL_LEVEL_APPRENTICE
 	survival = SKILL_LEVEL_NOVICE
 	athletics = SKILL_LEVEL_JOURNEYMAN

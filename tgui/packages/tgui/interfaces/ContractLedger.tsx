@@ -131,6 +131,13 @@ type Contract = {
   proclaimed_objective: string | null;
   foes: string | null;
   foe_options: FoeOption[] | null;
+  can_lieutenant_mode?: BooleanLike;
+  lieutenant_mode_label?: string;
+  lieutenant_mode_help?: string;
+  lieutenant_mode_reward?: number | null;
+  lieutenant_mode_size_table?: SizeTableData | null;
+  lieutenant_mode_proclaimed_reward?: number | null;
+  lieutenant_mode_proclaimed_size_table?: SizeTableData | null;
 };
 
 type ActiveContract = {
@@ -779,8 +786,16 @@ const ContractCard = (props: {
     fellowshipShort ||
     notLeader;
   const [proclaimed, setProclaimed] = useState(false);
+  const [lieutenantMode, setLieutenantMode] = useState(false);
   const [foes, setFoes] = useState<string | null>(null);
   const useProclaimed = proclaimed && !!c.can_proclaim;
+  const useLieutenantMode = lieutenantMode && !!c.can_lieutenant_mode;
+  const lieutenantModeReward = useProclaimed
+    ? c.lieutenant_mode_proclaimed_reward
+    : c.lieutenant_mode_reward;
+  const proclaimedReward = useLieutenantMode
+    ? (c.lieutenant_mode_proclaimed_reward ?? c.proclaimed_reward)
+    : c.proclaimed_reward;
   const foeOptions = c.foe_options || [];
   const pickedFoes = foeOptions.find(
     (o) => o.key === (foes ?? c.foes),
@@ -790,9 +805,11 @@ const ContractCard = (props: {
     const index = pickedFoes ? foeOptions.indexOf(pickedFoes) : 0;
     setFoes(foeOptions[(index + step + count) % count].key);
   };
-  const payout = useProclaimed
-    ? (c.proclaimed_reward ?? c.reward)
-    : (c.projected_reward ?? c.reward);
+  const payout =
+    (useLieutenantMode ? lieutenantModeReward : null) ??
+    (useProclaimed
+      ? (c.proclaimed_reward ?? c.reward)
+      : (c.projected_reward ?? c.reward));
   const objective = useProclaimed
     ? pickedFoes?.proclaimed_objective || c.proclaimed_objective || c.objective
     : pickedFoes?.objective || c.objective;
@@ -931,12 +948,36 @@ const ContractCard = (props: {
                 >
                   {proclaimed ? 'On' : 'Off'}
                 </Button.Checkbox>
-                {!proclaimed && c.proclaimed_reward != null && (
+                {!proclaimed && proclaimedReward != null && (
                   <span style={{ color: '#8a7a5a', marginLeft: '0.4em' }}>
-                    ({c.proclaimed_reward} if on)
+                    ({proclaimedReward} if on)
                   </span>
                 )}
               </>
+            )}
+          </span>
+        </div>
+      )}
+      {!!c.can_lieutenant_mode && (
+        <div className="ContractLedger__CardRow">
+          <span className="ContractLedger__CardLabel">
+            {c.lieutenant_mode_label}
+            <Tooltip position="top" content={c.lieutenant_mode_help}>
+              <Icon name="question-circle" ml={0.4} color="#7a6a4a" />
+            </Tooltip>
+          </span>
+          <span className="ContractLedger__CardValue">
+            <Button.Checkbox
+              compact
+              checked={lieutenantMode}
+              onClick={() => setLieutenantMode(!lieutenantMode)}
+            >
+              {lieutenantMode ? 'On' : 'Off'}
+            </Button.Checkbox>
+            {!lieutenantMode && lieutenantModeReward != null && (
+              <span style={{ color: '#8a7a5a', marginLeft: '0.4em' }}>
+                ({lieutenantModeReward} if on)
+              </span>
             )}
           </span>
         </div>
@@ -948,7 +989,12 @@ const ContractCard = (props: {
         const guild = Math.round(payout * guildRate);
         const purse = payout - levy - guild;
         const sizeTable =
-          (useProclaimed && c.proclaimed_size_table) || c.size_table;
+          (useLieutenantMode &&
+            (useProclaimed
+              ? c.lieutenant_mode_proclaimed_size_table
+              : c.lieutenant_mode_size_table)) ||
+          (useProclaimed && c.proclaimed_size_table) ||
+          c.size_table;
         const sizeRows = sizeTable
           ? toSizeRows(sizeTable, c.required_fellowship_size)
           : null;
@@ -1070,6 +1116,7 @@ const ContractCard = (props: {
               ref: c.ref,
               proclaimed: useProclaimed ? 1 : 0,
               foes: pickedFoes?.key,
+              lieutenant_mode: useLieutenantMode ? 1 : 0,
             })
           }
         >
