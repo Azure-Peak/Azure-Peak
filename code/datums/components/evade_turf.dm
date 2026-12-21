@@ -141,12 +141,12 @@
 /datum/component/active_evade/proc/apply_debuffs_sprint(mob/living/carbon/human/H)
 	if(H.m_intent == MOVE_INTENT_RUN)
 		H.toggle_rogmove_intent(MOVE_INTENT_WALK)
-	var/held = H.get_active_held_item()
+	/*var/held = H.get_active_held_item()
 	if(isitem(held))
-		H.disarmed(held)
+		H.disarmed(held)*/
 	H.Knockdown(3 SECONDS)
 	H.Stun(3 SECONDS)
-	H.drop_all_held_items()
+	//H.drop_all_held_items()
 	H.apply_status_effect(/datum/status_effect/debuff/exposed, 3 SECONDS)
 
 /datum/component/active_evade/proc/self_delete()
