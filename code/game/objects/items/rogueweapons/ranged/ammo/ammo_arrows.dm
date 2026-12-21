@@ -328,7 +328,7 @@
 
 /obj/projectile/bullet/arrow/elemental/frost
 	name = "frost arrow"
-	icon_state = "arrowfrost_proj"
+	icon_state = "arrow_proj"
 
 /obj/projectile/bullet/arrow/elemental/frost/on_hit(atom/target)
 	..()

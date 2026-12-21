@@ -287,7 +287,7 @@
 		if(helmchoice != "None")
 			head = helmets[helmchoice]
 		// WEAPON CHOICE.
-		var/weapons = list("Arming Sword","Longsword","Broadsword","Mace","Flail","Flail, Studded","Whip","Spear","Axe")
+		var/weapons = list("Arming Sword","Longsword","Broadsword","Mace","Flail","Whip","Spear","Axe")
 		var/weapon_choice = tgui_input_list(H, "Choose your WEAPON.", "TAKE UP YOUR GOD'S ARMS.", weapons)
 		switch(weapon_choice)
 			if("Arming Sword")

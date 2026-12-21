@@ -419,6 +419,11 @@ Inquisitorial armory down here
 		M.update_inv_belt()
 	damtype = BRUTE
 
+/obj/item/flashlight/flare/torch/lantern/psycenser/update_brightness(mob/user = null)
+	. = ..()
+	if(on)
+		icon_state = "[initial(icon_state)]_on"
+
 /obj/item/flashlight/flare/torch/lantern/psycenser/fire_act(added, maxstacks)
 	return
 
@@ -432,7 +437,7 @@ Inquisitorial armory down here
 		record_round_statistic(STATS_PSYCENSER_EXPLODE)
 		fuel = 0
 		turn_off()
-		icon_state = "psycenser-broken"
+		icon_state = "psycenser_broken"
 		possible_item_intents = list(/datum/intent/weep)
 		user.update_a_intents()
 		for(var/mob/living/carbon/human/H in view(get_turf(src)))
