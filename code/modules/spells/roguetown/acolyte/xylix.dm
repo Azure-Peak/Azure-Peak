@@ -97,8 +97,8 @@
 
 	spell_requirements = SPELL_REQUIRES_NO_ANTIMAGIC | SPELL_REQUIRES_HUMAN
 
-	var/current_mode = 1
-	var/list/modes = list(
+	default_maptext_x = 5
+	modes = list(
 		list("name" = "Ventriloquism", "tag" = "VOICE", "icon" = "ventril"),
 		list("name" = "Mimicry", "tag" = "SOUND", "icon" = "mimicry"),
 	)
@@ -136,37 +136,6 @@
 		"Vicious Mockery" = 'sound/magic/mockery.ogg',
 		"Volf Snarl" = 'sound/vo/mobs/vw/idle (1).ogg',
 	)
-
-/datum/action/cooldown/spell/xylix/ventrilmimic/Grant(mob/grant_to)
-	. = ..()
-	apply_mode(current_mode)
-
-/datum/action/cooldown/spell/xylix/ventrilmimic/proc/apply_mode(index)
-	var/list/mode = modes[index]
-	name = mode["name"]
-	button_icon_state = mode["icon"]
-	build_all_button_icons()
-	update_mode_maptext(mode["tag"])
-
-/datum/action/cooldown/spell/xylix/ventrilmimic/toggle_alt_mode(mob/user)
-	current_mode = (current_mode % length(modes)) + 1
-	apply_mode(current_mode)
-	to_chat(user, span_notice("[name]: [modes[current_mode]["name"]] mode."))
-	return TRUE
-
-/datum/action/cooldown/spell/xylix/ventrilmimic/proc/update_mode_maptext(tag)
-	for(var/datum/hud/hud as anything in viewers)
-		var/atom/movable/screen/movable/action_button/B = viewers[hud]
-		var/atom/movable/screen/arc_maptext_holder/holder
-		for(var/atom/movable/screen/arc_maptext_holder/existing in B.vis_contents)
-			holder = existing
-			break
-		if(!holder)
-			holder = new(B)
-			B.vis_contents.Add(holder)
-		holder.maptext = MAPTEXT(tag)
-		holder.maptext_x = 5
-		holder.color = GLOW_COLOR_LIGHTNING
 
 /datum/action/cooldown/spell/xylix/ventrilmimic/cast(atom/cast_on)
 	. = ..()
@@ -357,42 +326,11 @@
 
 	spell_requirements = SPELL_REQUIRES_NO_ANTIMAGIC | SPELL_REQUIRES_HUMAN | SPELL_REQUIRES_SAME_Z
 
-	var/current_mode = 1
-	var/list/modes = list(
+	default_maptext_x = 5
+	modes = list(
 		list("name" = "Boon", "tag" = "BOON", "icon" = "boon"),
 		list("name" = "Woe", "tag" = "WOE", "icon" = "woe"),
 	)
-
-/datum/action/cooldown/spell/xylix/tarot/Grant(mob/grant_to)
-	. = ..()
-	apply_mode(current_mode)
-
-/datum/action/cooldown/spell/xylix/tarot/proc/apply_mode(index)
-	var/list/mode = modes[index]
-	name = mode["name"]
-	button_icon_state = mode["icon"]
-	build_all_button_icons()
-	update_mode_maptext(mode["tag"])
-
-/datum/action/cooldown/spell/xylix/tarot/toggle_alt_mode(mob/user)
-	current_mode = (current_mode % length(modes)) + 1
-	apply_mode(current_mode)
-	to_chat(user, span_notice("[name]: [modes[current_mode]["name"]] mode."))
-	return TRUE
-
-/datum/action/cooldown/spell/xylix/tarot/proc/update_mode_maptext(tag)
-	for(var/datum/hud/hud as anything in viewers)
-		var/atom/movable/screen/movable/action_button/B = viewers[hud]
-		var/atom/movable/screen/arc_maptext_holder/holder
-		for(var/atom/movable/screen/arc_maptext_holder/existing in B.vis_contents)
-			holder = existing
-			break
-		if(!holder)
-			holder = new(B)
-			B.vis_contents.Add(holder)
-		holder.maptext = MAPTEXT(tag)
-		holder.maptext_x = 5
-		holder.color = GLOW_COLOR_LIGHTNING
 
 /datum/action/cooldown/spell/xylix/tarot/cast(atom/cast_on)
 	. = ..()
