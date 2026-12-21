@@ -8,6 +8,16 @@
 /datum/loadout_menu
 	var/client/owner
 	var/list/gear_list = list()
+	var/static/list/color_channel_keys = list(
+		"primary" = "color",
+		"detail" = "detail_color",
+		"altdetail" = "altdetail_color"
+	)
+	var/static/list/color_channel_titles = list(
+		"primary" = "Main Color",
+		"detail" = "Detail Color",
+		"altdetail" = "Alt. Detail Color"
+	)
 
 /datum/loadout_menu/New(client/C)
 	owner = C
@@ -49,16 +59,13 @@
 		var/cat = LI.sort_category
 		categories |= cat
 
-		// Detect color channels dynamically from the item's compiled defaults
-		var/obj/item/target = LI.path
-		var/list/color_channels = list("primary")
+		var/list/color_channels = list()
+		for(var/channel in color_channel_keys)
+			if(has_channel(LI, channel))
+				color_channels += channel
 		var/list/preview_layers
 		if(ispath(LI.path, /obj/item))
-			if(initial(target.detail_tag))
-				color_channels += "detail"
-			if(initial(target.altdetail_tag))
-				color_channels += "altdetail"
-			preview_layers = preview_layers_for(target)
+			preview_layers = preview_layers_for(LI.path)
 
 		if(LI.name == "Parent loadout datum")
 			continue
@@ -81,6 +88,26 @@
 	data["triumph_discount"] = donator_triumph_discount(tier)
 	data["donator_bonus"] = donator_loadout_bonus(tier)
 	return data
+
+/datum/loadout_menu/proc/has_channel(datum/loadout_item/LI, channel)
+	if(channel == "primary")
+		return TRUE
+	if(!ispath(LI.path, /obj/item))
+		return FALSE
+	var/obj/item/target = LI.path
+	switch(channel)
+		if("detail")
+			return !!initial(target.detail_tag)
+		if("altdetail")
+			return !!initial(target.altdetail_tag)
+	return FALSE
+
+/datum/loadout_menu/proc/meta_for(item_name)
+	var/list/meta = gear_list[item_name]
+	if(!islist(meta))
+		meta = list()
+		gear_list[item_name] = meta
+	return meta
 
 /datum/loadout_menu/proc/preview_layers_for(obj/item/target)
 	var/icon_file = initial(target.icon)
@@ -170,35 +197,23 @@
 					gear_list[item_name] = list()
 			return TRUE
 
-		if("set_color", "set_detail_color", "set_altdetail_color")
+		if("set_color")
 			var/item_name = params["name"]
-			if(!item_name || !(item_name in gear_list))
+			var/channel = params["channel"]
+			if(!item_name || !(item_name in gear_list) || !(channel in color_channel_keys))
 				return TRUE
-			var/list/meta = gear_list[item_name]
-			if(!islist(meta))
-				meta = list()
-				gear_list[item_name] = meta
-			// Determine which meta key to set
-			var/meta_key
-			var/title
-			switch(action)
-				if("set_color")
-					meta_key = "color"
-					title = "Main Color"
-				if("set_detail_color")
-					meta_key = "detail_color"
-					title = "Detail Color"
-				if("set_altdetail_color")
-					meta_key = "altdetail_color"
-					title = "Alt. Detail Color"
+			var/datum/loadout_item/LI = GLOB.loadout_items_by_name[item_name]
+			if(!LI || !has_channel(LI, channel))
+				return TRUE
+			var/list/meta = meta_for(item_name)
+			var/meta_key = color_channel_keys[channel]
 			if(params["clear"])
 				meta -= meta_key
-			else
-				// Open color picker modal with dye presets
-				var/current = meta[meta_key] || "#FFFFFF"
-				var/picked = tgui_color_picker(ui.user, "Choose color for [item_name]", "Loadout Item [title]", current, named_presets = COLOR_MAP, theme = "parchment")
-				if(picked)
-					meta[meta_key] = picked
+				return TRUE
+			var/current = meta[meta_key] || "#FFFFFF"
+			var/picked = tgui_color_picker(ui.user, "Choose color for [item_name]", "Loadout Item [color_channel_titles[channel]]", current, named_presets = COLOR_MAP, theme = "parchment")
+			if(picked)
+				meta[meta_key] = picked
 			return TRUE
 
 		if("set_custom_name")
@@ -206,10 +221,7 @@
 			var/custom_name = params["custom_name"]
 			if(!item_name || !(item_name in gear_list))
 				return TRUE
-			var/list/meta = gear_list[item_name]
-			if(!islist(meta))
-				meta = list()
-				gear_list[item_name] = meta
+			var/list/meta = meta_for(item_name)
 			custom_name = replacetext(custom_name, "\n", "")
 			if(custom_name)
 				meta["custom_name"] = copytext(custom_name, 1, LOADOUT_MAX_NAME_LEN + 1)
@@ -226,10 +238,7 @@
 			var/custom_desc = params["custom_desc"]
 			if(!item_name || !(item_name in gear_list))
 				return TRUE
-			var/list/meta = gear_list[item_name]
-			if(!islist(meta))
-				meta = list()
-				gear_list[item_name] = meta
+			var/list/meta = meta_for(item_name)
 			if(custom_desc)
 				meta["custom_desc"] = copytext(custom_desc, 1, LOADOUT_MAX_DESC_LEN + 1)
 				meta["custom_desc_parsed"] = parsemarkdown_basic(html_encode(meta["custom_desc"]))

@@ -298,11 +298,11 @@ const ColorSwatch = (props: {
 const ColorLink = (props: {
   label: string;
   currentColor: string | null;
-  action: string;
+  channel: string;
   itemName: string;
 }) => {
   const { act } = useBackend<Data>();
-  const { label, currentColor, action, itemName } = props;
+  const { label, currentColor, channel, itemName } = props;
 
   return (
     <Box inline mr={1.5}>
@@ -311,7 +311,7 @@ const ColorLink = (props: {
         style={{ cursor: 'pointer' }}
         onClick={(e: React.MouseEvent) => {
           e.stopPropagation();
-          act(action, { name: itemName });
+          act('set_color', { name: itemName, channel });
         }}
       >
         <Box inline color={INK_SOFT} mr={0.5}>
@@ -334,7 +334,7 @@ const ColorLink = (props: {
           style={{ cursor: 'pointer' }}
           onClick={(e: React.MouseEvent) => {
             e.stopPropagation();
-            act(action, { name: itemName, clear: true });
+            act('set_color', { name: itemName, channel, clear: true });
           }}
         >
           &#x2715;
@@ -382,14 +382,14 @@ const TweakRow = (props: {
             <ColorLink
               label="Color"
               currentColor={meta?.color || null}
-              action="set_color"
+              channel="primary"
               itemName={itemName}
             />
             {colorChannels.includes('detail') && (
               <ColorLink
                 label="Detail"
                 currentColor={meta?.detail_color || null}
-                action="set_detail_color"
+                channel="detail"
                 itemName={itemName}
               />
             )}
@@ -397,7 +397,7 @@ const TweakRow = (props: {
               <ColorLink
                 label="Alt"
                 currentColor={meta?.altdetail_color || null}
-                action="set_altdetail_color"
+                channel="altdetail"
                 itemName={itemName}
               />
             )}
