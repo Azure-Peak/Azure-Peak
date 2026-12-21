@@ -20,6 +20,7 @@
 
 /obj/projectile/magic/gravel_blast
 	name = "gravel shot"
+	collision_element = PROJECTILE_ELEMENT_EARTH
 	icon = 'icons/obj/magic_projectiles.dmi'
 	icon_state = "stone"
 	damage = SPELL_DMG(26)

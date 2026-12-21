@@ -62,6 +62,7 @@
 
 /obj/projectile/magic/ice_lance
 	name = "ice lance"
+	collision_element = PROJECTILE_ELEMENT_FROST
 	expose_caster_on_deflect = TRUE
 	icon_state = "u_laser"
 	damage = SPELL_DMG(90)

@@ -112,6 +112,7 @@
 
 /obj/projectile/magic/spitfire
 	name = "spitfire"
+	collision_element = PROJECTILE_ELEMENT_FIRE
 	expose_caster_on_deflect = TRUE
 	icon_state = "fireball"
 	light_color = "#f8af07"

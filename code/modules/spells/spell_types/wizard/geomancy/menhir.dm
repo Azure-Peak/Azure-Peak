@@ -169,6 +169,8 @@
 
 /obj/projectile/magic/boulder
 	name = "boulder"
+	collision_element = PROJECTILE_ELEMENT_EARTH
+	collision_bursts = TRUE
 	icon = 'icons/obj/magic_projectiles.dmi'
 	icon_state = "boulder"
 	damage = SPELL_DMG(100)

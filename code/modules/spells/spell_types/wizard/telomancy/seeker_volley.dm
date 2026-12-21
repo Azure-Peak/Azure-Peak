@@ -1,5 +1,6 @@
 /obj/projectile/magic/seeker_orb
 	name = "seeker orb"
+	collision_element = PROJECTILE_ELEMENT_ARCYNE
 	icon = 'icons/obj/magic_projectiles.dmi'
 	icon_state = "seeker_orb"
 	damage = SPELL_DMG(5)

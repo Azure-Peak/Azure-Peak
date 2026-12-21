@@ -50,6 +50,7 @@
 
 /obj/projectile/magic/frost_shard
 	name = "frost shard"
+	collision_element = PROJECTILE_ELEMENT_FROST
 	expose_caster_on_deflect = TRUE
 	icon_state = "ice_2"
 	damage = SPELL_DMG(35)

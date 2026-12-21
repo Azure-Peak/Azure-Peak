@@ -3022,6 +3022,7 @@
 #include "code\modules\procedural_mapping\mapGenerators\cellular.dm"
 #include "code\modules\projectiles\gun.dm"
 #include "code\modules\projectiles\projectile.dm"
+#include "code\modules\projectiles\projectile_collision.dm"
 #include "code\modules\projectiles\ammunition\_ammunition.dm"
 #include "code\modules\projectiles\ammunition\_firing.dm"
 #include "code\modules\projectiles\boxes_magazines\_ammo_box.dm"

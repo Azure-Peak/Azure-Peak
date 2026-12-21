@@ -56,6 +56,8 @@
 
 /obj/projectile/magic/ball_lightning
 	name = "ball lightning"
+	collision_element = PROJECTILE_ELEMENT_LIGHTNING
+	collision_bursts = TRUE
 	icon = 'icons/obj/projectiles.dmi'
 	icon_state = "tesla_projectile"
 	nondirectional_sprite = TRUE
@@ -212,3 +214,6 @@
 			return . || BULLET_ACT_HIT
 	qdel(src)
 	return . || BULLET_ACT_HIT
+
+/obj/projectile/magic/ball_lightning/collision_detonate()
+	return begin_linger()

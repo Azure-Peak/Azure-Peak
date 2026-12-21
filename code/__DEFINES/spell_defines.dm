@@ -148,6 +148,21 @@
 #define SPELL_IMPACT_MEDIUM 2	// 4 wisps — staple projectiles, soulshot
 #define SPELL_IMPACT_HIGH	3	// 6 wisps — big hits, fireball, boulder
 
+#define PROJECTILE_ELEMENT_FIRE "fire"
+#define PROJECTILE_ELEMENT_FROST "frost"
+#define PROJECTILE_ELEMENT_LIGHTNING "lightning"
+#define PROJECTILE_ELEMENT_EARTH "earth"
+#define PROJECTILE_ELEMENT_IRON "iron"
+#define PROJECTILE_ELEMENT_WATER "water"
+#define PROJECTILE_ELEMENT_ARCYNE "arcyne"
+#define PROJECTILE_ELEMENT_HOLY "holy"
+#define PROJECTILE_ELEMENT_PROFANE "profane"
+
+#define PROJECTILE_COLLISION_MIN_ANGLE 135
+#define PROJECTILE_COLLISION_STRUGGLE 3
+#define PROJECTILE_COLLISION_COUNTER_MULT 2
+#define PROJECTILE_COLLISION_MIN_REMAINDER 0.2
+
 // Rune Ward types and icon states
 #define RUNE_WARD_STUN "stun"
 #define RUNE_WARD_FIRE "fire"

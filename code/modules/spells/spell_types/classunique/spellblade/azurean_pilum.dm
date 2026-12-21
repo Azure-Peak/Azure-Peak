@@ -76,6 +76,7 @@
 
 /obj/projectile/magic/azurean_pilum
 	name = "Azurean Pilum"
+	collision_element = PROJECTILE_ELEMENT_ARCYNE
 	icon = 'icons/obj/magic_projectiles.dmi'
 	icon_state = "air_blade_stab"
 	color = "#88BFFF"

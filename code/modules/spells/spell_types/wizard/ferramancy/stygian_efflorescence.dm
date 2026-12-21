@@ -59,6 +59,7 @@
 
 /obj/projectile/energy/stygian
 	name = "stygian harpe"
+	collision_element = PROJECTILE_ELEMENT_IRON
 	guard_deflectable = TRUE
 	expose_caster_on_deflect = TRUE
 	range = 7 // Let you pressure a whole screen, in theory

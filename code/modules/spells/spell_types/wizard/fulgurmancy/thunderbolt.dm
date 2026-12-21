@@ -110,6 +110,7 @@
 
 /obj/projectile/magic/thunderbolt
 	name = "thunderbolt"
+	collision_element = PROJECTILE_ELEMENT_LIGHTNING
 	icon = 'icons/obj/projectiles.dmi'
 	icon_state = "heavylaser"
 	light_color = GLOW_COLOR_LIGHTNING
