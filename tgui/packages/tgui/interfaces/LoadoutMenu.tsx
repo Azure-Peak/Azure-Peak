@@ -32,6 +32,9 @@ type LoadoutItem = {
 };
 
 const ITEM_ICON_SIZE = '32px';
+const ALL_CATEGORY = 'All';
+const CATEGORY_SIDEBAR_WIDTH = '150px';
+const WINDOW_WIDTH = 900;
 
 const tintKey = (color: string | null): string | null => {
   if (!color) {
@@ -125,7 +128,7 @@ export const LoadoutMenu = () => {
 
   if (!data.categories || !data.items) {
     return (
-      <Window width={780} height={600}>
+      <Window width={WINDOW_WIDTH} height={600}>
         <Window.Content>
           <Stack align="center" justify="center" fill>
             <Stack.Item fontSize={1.5}>Loading loadout data...</Stack.Item>
@@ -136,7 +139,7 @@ export const LoadoutMenu = () => {
   }
 
   return (
-    <Window width={780} height={600}>
+    <Window width={WINDOW_WIDTH} height={600}>
       <Window.Content>
         <LoadoutDisplay />
       </Window.Content>
@@ -395,11 +398,28 @@ const ClearAllButton = (props: { selectedCount: number }) => {
   );
 };
 
+const ListDivider = (props: { label: string }) => (
+  <Table.Row>
+    <Table.Cell
+      colSpan={3}
+      bold
+      color="label"
+      pt={0.75}
+      pb={0.25}
+      pl={0.5}
+      style={{ borderBottom: '1px solid rgba(255,255,255,0.15)' }}
+    >
+      {props.label}
+    </Table.Cell>
+  </Table.Row>
+);
+
 const LoadoutDisplay = () => {
   const [search, setSearch] = useState('');
   const [activeCategory, setActiveCategory] = useState('');
   const [compact, setCompact] = useState(false);
   const [previewText, setPreviewText] = useState(false);
+  const [selectedFirst, setSelectedFirst] = useState(false);
 
   const { act, data } = useBackend<Data>();
   const {
@@ -424,31 +444,54 @@ const LoadoutDisplay = () => {
 
   // Count selected items per category
   const categoryCounts: Record<string, number> = {};
+  let totalSelected = 0;
   for (const item of items) {
     if (selectedNames.has(item.name)) {
       categoryCounts[item.category] = (categoryCounts[item.category] || 0) + 1;
+      totalSelected++;
     }
   }
+
+  const showAll = !search && currentCategory === ALL_CATEGORY;
+  const categoryOrder = new Map(categories.map((cat, index) => [cat, index]));
 
   const filteredItems = items
     .filter((item) => {
       if (search) {
         return item.name.toLowerCase().includes(search.toLowerCase());
       }
-      return item.category === currentCategory;
+      return showAll || item.category === currentCategory;
     })
-    .sort((a, b) => a.name.localeCompare(b.name));
+    .sort((a, b) => {
+      if (showAll && a.category !== b.category) {
+        return (
+          (categoryOrder.get(a.category) ?? 0) -
+          (categoryOrder.get(b.category) ?? 0)
+        );
+      }
+      return a.name.localeCompare(b.name);
+    });
+
+  const pinnedItems = selectedFirst
+    ? filteredItems.filter((item) => selectedNames.has(item.name))
+    : [];
+  const displayItems = selectedFirst
+    ? [
+        ...pinnedItems,
+        ...filteredItems.filter((item) => !selectedNames.has(item.name)),
+      ]
+    : filteredItems;
 
   const { limit, sentinel } = useIncrementalLimit(
-    filteredItems.length,
-    `${currentCategory}|${search}`,
+    displayItems.length,
+    `${currentCategory}|${search}|${selectedFirst}`,
   );
 
   const tintKeys = compact
     ? []
     : Array.from(
         new Set(
-          filteredItems.flatMap((item) =>
+          displayItems.slice(0, limit).flatMap((item) =>
             (item.preview_layers || [])
               .map((layer) => tintKey(layer.color))
               .filter((key): key is string => !!key),
@@ -458,24 +501,6 @@ const LoadoutDisplay = () => {
 
   return (
     <Stack fill vertical>
-      {/* Category tabs */}
-      <Stack.Item>
-        <Tabs>
-          {categories.map((cat) => {
-            const count = categoryCounts[cat] || 0;
-            return (
-              <Tabs.Tab
-                key={cat}
-                selected={currentCategory === cat}
-                onClick={() => setActiveCategory(cat)}
-              >
-                {cat}
-                {count > 0 && ` (${count})`}
-              </Tabs.Tab>
-            );
-          })}
-        </Tabs>
-      </Stack.Item>
       {/* Search bar, preview toggle */}
       <Stack.Item>
         <Stack fill>
@@ -486,6 +511,15 @@ const LoadoutDisplay = () => {
               value={search}
               onChange={(val) => setSearch(val)}
             />
+          </Stack.Item>
+          <Stack.Item>
+            <Button
+              color="good"
+              fontSize={1.1}
+              onClick={() => setSelectedFirst(!selectedFirst)}
+            >
+              {selectedFirst ? '\u2713' : '\u25CB'} Selected First
+            </Button>
           </Stack.Item>
           <Stack.Item>
             <Button
@@ -508,104 +542,150 @@ const LoadoutDisplay = () => {
         </Stack>
       </Stack.Item>
 
-      {/* Items table */}
       <Stack.Item grow>
-        <Section fill scrollable fitted>
-          {tintKeys.length > 0 && <TintFilters keys={tintKeys} />}
-          {filteredItems.length === 0 ? (
-            <Box color="label" textAlign="center" mt={2}>
-              No items found.
-            </Box>
-          ) : (
-            <Table>
-              <Table.Row header>
-                <Table.Cell pl={2.5}>Name</Table.Cell>
-                <Table.Cell collapsing textAlign="center">
-                  Cost
-                </Table.Cell>
-                <Table.Cell>Description</Table.Cell>
-              </Table.Row>
-              {filteredItems.slice(0, limit).map((item) => {
-                const isSelected = selectedNames.has(item.name);
-                const meta = selectedMap.get(item.name);
+        <Stack fill>
+          <Stack.Item width={CATEGORY_SIDEBAR_WIDTH}>
+            <Section fill scrollable fitted>
+              <Tabs vertical>
+                <Tabs.Tab
+                  selected={currentCategory === ALL_CATEGORY}
+                  onClick={() => setActiveCategory(ALL_CATEGORY)}
+                  rightSlot={totalSelected > 0 && totalSelected}
+                >
+                  {ALL_CATEGORY}
+                </Tabs.Tab>
+                {categories.map((cat) => {
+                  const count = categoryCounts[cat] || 0;
+                  return (
+                    <Tabs.Tab
+                      key={cat}
+                      selected={currentCategory === cat}
+                      onClick={() => setActiveCategory(cat)}
+                      rightSlot={count > 0 && count}
+                    >
+                      {cat}
+                    </Tabs.Tab>
+                  );
+                })}
+              </Tabs>
+            </Section>
+          </Stack.Item>
+          {/* Items table */}
+          <Stack.Item grow basis={0}>
+            <Section fill scrollable fitted>
+              {tintKeys.length > 0 && <TintFilters keys={tintKeys} />}
+              {displayItems.length === 0 ? (
+                <Box color="label" textAlign="center" mt={2}>
+                  No items found.
+                </Box>
+              ) : (
+                <Table>
+                  <Table.Row header>
+                    <Table.Cell pl={2.5}>Name</Table.Cell>
+                    <Table.Cell collapsing textAlign="center">
+                      Cost
+                    </Table.Cell>
+                    <Table.Cell>Description</Table.Cell>
+                  </Table.Row>
+                  {displayItems.slice(0, limit).flatMap((item, index) => {
+                    const isSelected = selectedNames.has(item.name);
+                    const meta = selectedMap.get(item.name);
+                    const pinnedCount = pinnedItems.length;
 
-                return [
-                  <Table.Row
-                    key={item.name}
-                    className="candystripe"
-                    style={{
-                      cursor: 'pointer',
-                      verticalAlign: 'middle',
-                      borderBottom: '1px solid rgba(255,255,255,0.07)',
-                    }}
-                    onClick={() => act('toggle_item', { name: item.name })}
-                  >
-                    <Table.Cell py={0.4}>
-                      <Box
+                    return [
+                      pinnedCount > 0 && index === 0 && (
+                        <ListDivider
+                          key="divider_selected"
+                          label={`Selected (${pinnedCount})`}
+                        />
+                      ),
+                      pinnedCount > 0 && index === pinnedCount && (
+                        <ListDivider key="divider_rest" label="Not Selected" />
+                      ),
+                      <Table.Row
+                        key={item.name}
+                        className="candystripe"
                         style={{
-                          display: 'flex',
-                          alignItems: compact ? 'baseline' : 'center',
+                          cursor: 'pointer',
+                          verticalAlign: 'middle',
+                          borderBottom: '1px solid rgba(255,255,255,0.07)',
                         }}
+                        onClick={() => act('toggle_item', { name: item.name })}
                       >
-                        <Box
-                          inline
-                          width={1.2}
-                          textAlign="center"
-                          bold
-                          color={isSelected ? 'good' : 'label'}
-                          style={{ flexShrink: 0 }}
-                        >
-                          {isSelected ? '\u2713' : '\u25CB'}
-                        </Box>
-                        {!compact && <ItemIcon layers={item.preview_layers} />}
-                        <Box bold={isSelected} fontSize={0.9} py={0.5}>
-                          {item.name}
-                          {isSelected &&
-                            (meta?.color ||
-                              meta?.detail_color ||
-                              meta?.altdetail_color) && (
-                              <Box inline ml={0.5}>
-                                {meta?.color && (
-                                  <ColorSwatch color={meta.color} />
-                                )}
-                                {meta?.detail_color && (
-                                  <ColorSwatch color={meta.detail_color} />
-                                )}
-                                {meta?.altdetail_color && (
-                                  <ColorSwatch color={meta.altdetail_color} />
-                                )}
-                              </Box>
+                        <Table.Cell py={0.4}>
+                          <Box
+                            style={{
+                              display: 'flex',
+                              alignItems: compact ? 'baseline' : 'center',
+                            }}
+                          >
+                            <Box
+                              inline
+                              width={1.2}
+                              textAlign="center"
+                              bold
+                              color={isSelected ? 'good' : 'label'}
+                              style={{ flexShrink: 0 }}
+                            >
+                              {isSelected ? '\u2713' : '\u25CB'}
+                            </Box>
+                            {!compact && (
+                              <ItemIcon layers={item.preview_layers} />
                             )}
-                        </Box>
-                      </Box>
-                    </Table.Cell>
-                    <Table.Cell collapsing color="label" textAlign="center">
-                      {item.cost}pt
-                      {item.triumph_cost ? (
-                        <Box color="gold" bold fontSize={0.85}>
-                          {item.triumph_cost} tri
-                        </Box>
-                      ) : null}
-                    </Table.Cell>
-                    <Table.Cell color="label" fontSize={0.9}>
-                      {item.desc}
-                    </Table.Cell>
-                  </Table.Row>,
-                  isSelected && (
-                    <TweakRow
-                      key={`${item.name}_tweak`}
-                      itemName={item.name}
-                      meta={meta}
-                      colorChannels={channelsMap.get(item.name) || ['primary']}
-                      preview={previewText}
-                    />
-                  ),
-                ];
-              })}
-            </Table>
-          )}
-          {sentinel}
-        </Section>
+                            <Box bold={isSelected} fontSize={0.9} py={0.5}>
+                              {item.name}
+                              {isSelected &&
+                                (meta?.color ||
+                                  meta?.detail_color ||
+                                  meta?.altdetail_color) && (
+                                  <Box inline ml={0.5}>
+                                    {meta?.color && (
+                                      <ColorSwatch color={meta.color} />
+                                    )}
+                                    {meta?.detail_color && (
+                                      <ColorSwatch color={meta.detail_color} />
+                                    )}
+                                    {meta?.altdetail_color && (
+                                      <ColorSwatch
+                                        color={meta.altdetail_color}
+                                      />
+                                    )}
+                                  </Box>
+                                )}
+                            </Box>
+                          </Box>
+                        </Table.Cell>
+                        <Table.Cell collapsing color="label" textAlign="center">
+                          {item.cost}pt
+                          {item.triumph_cost ? (
+                            <Box color="gold" bold fontSize={0.85}>
+                              {item.triumph_cost} tri
+                            </Box>
+                          ) : null}
+                        </Table.Cell>
+                        <Table.Cell color="label" fontSize={0.9}>
+                          {item.desc}
+                        </Table.Cell>
+                      </Table.Row>,
+                      isSelected && (
+                        <TweakRow
+                          key={`${item.name}_tweak`}
+                          itemName={item.name}
+                          meta={meta}
+                          colorChannels={
+                            channelsMap.get(item.name) || ['primary']
+                          }
+                          preview={previewText}
+                        />
+                      ),
+                    ];
+                  })}
+                </Table>
+              )}
+              {sentinel}
+            </Section>
+          </Stack.Item>
+        </Stack>
       </Stack.Item>
 
       {/* Footer: budget + confirm */}
