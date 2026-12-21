@@ -222,7 +222,7 @@
 	is said to be a gift of Dendor himself, to his followers to fell it would be an afront beyond measure."
 	druidic = TRUE
 	activated = TRUE
-	max_integrity = 800 //no longer 5000, throws you back with every hit. double regular integrity w/ +200 on top, reasonably tough but you can destroy it with persistance and an axe.
+	max_integrity = 1600 //no longer 5000, throws you back with every hit. reasonably high you can't 4 tap it with an axe but you can destroy it with persistance and an axe without needing half of a round or 2 blast satchels.
 
 
 /obj/structure/flora/roguetree/wise/druids/take_damage(damage_amount, damage_type = BRUTE || BURN, damage_flag, sound_effect = TRUE)
