@@ -660,7 +660,7 @@
 
 	if(isliving(src))
 		var/mob/living/L = src
-		if(L.mind)
+		if(L.mind && L.used_intent && L.used_intent?.reach > 1)
 			if(COOLDOWN_FINISHED(L, failed_reach_notif))
 				COOLDOWN_START(L, failed_reach_notif, 0.5 SECONDS)
 				ultimate_target.balloon_alert(L, "<font color = '#721d1d'>Can't reach!</font>", y_offset = -7)
