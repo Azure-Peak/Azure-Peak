@@ -129,6 +129,17 @@
 		else
 			to_chat(src, "You will now see examined items in boxes.")
 
+/client/verb/toggle_old_human_examine()
+	set category = "Preferences.Examine"
+	set name = "Toggle Old Human Examine"
+	if(prefs)
+		prefs.old_human_examine = !prefs.old_human_examine
+		prefs.save_preferences()
+		if(prefs.old_human_examine)
+			to_chat(src, "You will no longer see the human examine with icons.")
+		else
+			to_chat(src, "You will now see the human examine with icons.")
+
 /client/verb/toggle_autopunctuation()
 	set category = "Preferences.Options"
 	set name = "Toggle Autopunctuation"
