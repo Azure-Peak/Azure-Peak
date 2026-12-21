@@ -21,6 +21,7 @@
 		hair_feature.natural_gradient = entry.natural_gradient
 		hair_feature.hair_dye_gradient = entry.dye_gradient
 		hair_feature.colormasks = entry.colormasks
+		hair_feature.erasemasks = entry.erasemasks
 		hair_feature.custom_mask_version = entry.custom_mask_version
 
 /datum/customizer_choice/bodypart_feature/hair/validate_entry(datum/preferences/prefs, datum/customizer_entry/entry)
@@ -143,6 +144,8 @@
 	var/dye_color = "#FFFFFF"
 	/// Painted pixels, as colour -> direction -> 256 character mask.
 	var/list/colormasks
+	/// Pixels cut out of the base hairstyle, as direction -> 256 character mask.
+	var/list/erasemasks
 	/// Bumped on every edit so cached renders of these masks can tell they went stale.
 	var/custom_mask_version = 0
 	/// Legacy single-colour masks from older savefiles, folded into colormasks on load.
@@ -150,6 +153,7 @@
 	/// Serialized forms, only populated while the entry is being written to a savefile.
 	var/maskjson
 	var/addjson
+	var/erasejson
 
 /datum/customizer_entry/hair/facial
 
@@ -165,7 +169,8 @@
 
 /datum/customizer_choice/bodypart_feature/hair/head/tgui_pref_choices(datum/preferences/prefs, datum/customizer_entry/entry, customizer_type)
 	var/list/data = ..()
-	data["has_custom_hair"] = hairmask_layers_any(hair_entry_masks(entry))
+	var/datum/customizer_entry/hair/hair_entry = entry
+	data["has_custom_hair"] = hairmask_layers_any(hair_entry_masks(hair_entry)) || length(hair_entry.erasemasks)
 	return data
 
 /datum/customizer_choice/bodypart_feature/hair/head/handle_tgui_act(list/params, datum/tgui/ui, datum/preferences/prefs, datum/customizer_entry/entry, customizer_type)
@@ -264,6 +269,8 @@
 	var/datum/customizer_entry/last_entry
 	/// Masks stashed while a guide render temporarily hides them from copy_to.
 	var/list/render_stash_colormasks
+	/// Erased base pixels stashed alongside render_stash_colormasks, so the guide shows the full hairstyle.
+	var/list/render_stash_erasemasks
 	/// TRUE while a guide render has the entry's masks stashed away.
 	var/render_stash_active = FALSE
 
@@ -346,7 +353,7 @@
 		return list()
 	dir_states = list()
 	for(var/preview_dir in GLOB.hair_preview_dirs)
-		var/edited = !!hairmask_dir_any(hair_entry.colormasks, preview_dir)
+		var/edited = !!hairmask_dir_any(hair_entry.colormasks, preview_dir) || !!hairmask_get(hair_entry.erasemasks, preview_dir)
 		dir_states += list(list(
 			"dir" = preview_dir,
 			"label" = hair_dir_label(preview_dir),
@@ -386,7 +393,9 @@
 		return null
 	return prefs.hair_cache(hair_entry, cache_key, reuse_cache)
 
-/datum/custom_hair_ui/proc/get_guide_icon(preview_dir, list/base_icons = null, mob/user = null)
+/// URL of the rendered guide for a direction. With `bare` it is the same render without the hairstyle,
+/// which the editor shows in place of erased base pixels.
+/datum/custom_hair_ui/proc/get_guide_icon(preview_dir, list/base_icons = null, mob/user = null, bare = FALSE)
 	if(!hair_dir_valid(preview_dir))
 		return null
 	if(!base_icons)
@@ -396,8 +405,9 @@
 	var/key = hair_dir_key(preview_dir)
 	if(!key)
 		return null
-	var/url_key = "[key]_url"
-	var/asset_key = "[key]_asset"
+	var/guide_key = bare ? "[key]_bare" : key
+	var/url_key = "[guide_key]_url"
+	var/asset_key = "[guide_key]_asset"
 	if(base_icons[asset_key])
 		if(base_icons[url_key])
 			if(user?.client)
@@ -422,7 +432,7 @@
 	if(!key)
 		return
 	var/pending_key = "[key]_pending"
-	if(base_icons["[key]_asset"] || base_icons[pending_key])
+	if((base_icons["[key]_asset"] && base_icons["[key]_bare_asset"]) || base_icons[pending_key])
 		return
 	base_icons[pending_key] = TRUE
 	INVOKE_ASYNC(src, PROC_REF(build_guide_icon), preview_dir)
@@ -435,7 +445,9 @@
 	var/pending_key = "[key]_pending"
 	var/asset_key = "[key]_asset"
 	var/url_key = "[key]_url"
-	if(base_icons[asset_key])
+	var/bare_asset_key = "[key]_bare_asset"
+	var/bare_url_key = "[key]_bare_url"
+	if(base_icons[asset_key] && base_icons[bare_asset_key])
 		base_icons -= pending_key
 		SStgui.update_uis(src)
 		return
@@ -447,23 +459,37 @@
 	// grab the dummy before stashing the masks, this call sleeps and the entry must not sit gutted across it
 	var/mob/living/carbon/human/dummy/mannequin = generate_or_wait_for_human_dummy(DUMMY_HUMAN_SLOT_PREFERENCES)
 	var/icon/cached_icon
+	var/icon/bare_icon
 	if(mannequin)
 		render_stash_colormasks = hair_entry.colormasks
+		render_stash_erasemasks = hair_entry.erasemasks
 		render_stash_active = TRUE
 		hair_entry.colormasks = null
+		hair_entry.erasemasks = null
 		prefs.copy_to(mannequin, 1, TRUE, TRUE)
 		// only restore if nothing wrote the entry while we had it stashed
 		if(isnull(hair_entry.colormasks))
 			hair_entry.colormasks = render_stash_colormasks
+		if(isnull(hair_entry.erasemasks))
+			hair_entry.erasemasks = render_stash_erasemasks
 		render_stash_active = FALSE
 		render_stash_colormasks = null
+		render_stash_erasemasks = null
 		masks_dir = null
 		active_masks = null
 		cached_icon = hair_preview_icon(mannequin, preview_dir)
+		var/obj/item/bodypart/head = mannequin.get_bodypart(BODY_ZONE_HEAD)
+		if(head?.bodypart_features)
+			for(var/datum/bodypart_feature/hair/head/hair_feature in head.bodypart_features.Copy())
+				head.remove_bodypart_feature(hair_feature)
+		bare_icon = hair_preview_icon(mannequin, preview_dir)
 		unset_busy_human_dummy(DUMMY_HUMAN_SLOT_PREFERENCES)
 	if(cached_icon)
 		base_icons[asset_key] = hair_asset(cached_icon)
 		base_icons[url_key] = hair_asset_url(base_icons[asset_key])
+	if(bare_icon)
+		base_icons[bare_asset_key] = hair_asset(bare_icon)
+		base_icons[bare_url_key] = hair_asset_url(base_icons[bare_asset_key])
 	base_icons -= pending_key
 	SStgui.update_uis(src)
 
@@ -532,7 +558,9 @@
 		"palette" = get_palette_entries(),
 		"paintColor" = hair_entry.pix_color,
 		"activeGuideIcon" = get_guide_icon(active_dir, user = user),
+		"activeBareIcon" = get_guide_icon(active_dir, user = user, bare = TRUE),
 		"activeColorMasks" = get_color_masks(active_dir),
+		"activeEraseMask" = hairmask_get(hair_entry.erasemasks, active_dir),
 		"directions" = get_direction_states(),
 	)
 
@@ -557,6 +585,7 @@
 			hair_clear(hair_entry)
 			if(render_stash_active)
 				render_stash_colormasks = null
+				render_stash_erasemasks = null
 			invalidate_entry_caches()
 			prepare_entry(TRUE)
 			dirty = TRUE
@@ -593,6 +622,18 @@
 			hair_entry.colormasks = next_colormasks
 			if(render_stash_active)
 				render_stash_colormasks = next_colormasks
+			// Erased base pixels of this direction are committed together with the painted ones.
+			var/list/base_erasemasks = hair_entry.erasemasks
+			if(render_stash_active && isnull(base_erasemasks))
+				base_erasemasks = render_stash_erasemasks
+			var/old_erase_mask = hairmask_get(base_erasemasks, dir)
+			var/new_erase_mask = hairmask_crop_y(params["eraseMask"], edit_band["minY"], edit_band["maxY"])
+			if(old_erase_mask != new_erase_mask)
+				var/list/next_erasemasks = hairmask_put(base_erasemasks?.Copy(), dir, new_erase_mask)
+				hair_entry.erasemasks = next_erasemasks
+				hair_entry.custom_mask_version++
+				if(render_stash_active)
+					render_stash_erasemasks = next_erasemasks
 			invalidate_entry_caches()
 			prepare_entry(TRUE)
 			dirty = TRUE

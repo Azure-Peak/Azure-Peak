@@ -21,22 +21,19 @@
 				hidden_toxicshrooms = FALSE
 			return
 
-/turf/open/floor/rogue/dirt/attackby(obj/item/W, mob/user, params)
+/turf/open/floor/rogue/dirt/shovel_act(mob/living/user, obj/item/I)
+	if(!hidden_truffles && !hidden_toxicshrooms)
+		return ..()
+	playsound(src, 'sound/items/dig_shovel.ogg', 70, TRUE)
+	if(!do_after(user, 3 SECONDS, target = src))
+		return TRUE
 	if(hidden_truffles)
-		if(istype(W, /obj/item/rogueweapon/shovel))
-			playsound(get_turf(src),'sound/items/dig_shovel.ogg', 70, TRUE)
-			if(user.used_intent.type == /datum/intent/shovelscoop)
-				if(do_after(user, 3 SECONDS, target = src))
-					new /obj/item/reagent_containers/food/snacks/rogue/truffles(get_turf(src))
-					hidden_truffles = FALSE
-	if(hidden_toxicshrooms)
-		if(istype(W, /obj/item/rogueweapon/shovel))
-			playsound(get_turf(src),'sound/items/dig_shovel.ogg', 70, TRUE)
-			if(user.used_intent.type == /datum/intent/shovelscoop)
-				if(do_after(user, 3 SECONDS, target = src))
-					new /obj/item/reagent_containers/food/snacks/rogue/toxicshrooms(get_turf(src))
-					hidden_toxicshrooms = FALSE
-	else ..()
+		new /obj/item/reagent_containers/food/snacks/rogue/truffles(src)
+		hidden_truffles = FALSE
+	else if(hidden_toxicshrooms)
+		new /obj/item/reagent_containers/food/snacks/rogue/toxicshrooms(src)
+		hidden_toxicshrooms = FALSE
+	return TRUE
 
 
 //	........	Truffles	................

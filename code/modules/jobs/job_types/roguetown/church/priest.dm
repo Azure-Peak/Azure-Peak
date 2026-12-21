@@ -550,7 +550,6 @@ GLOBAL_LIST_EMPTY(heretical_players)
 			if (H.patron)
 				if (istype(H.patron, /datum/patron/divine))
 					H.remove_stress(/datum/stressevent/excommunicated)
-					H.remove_status_effect(/datum/status_effect/debuff/excomm)
 					to_chat(H, span_warning("No longer a rotten husk, you walk again in their light."))
 				else
 					return
@@ -570,7 +569,6 @@ GLOBAL_LIST_EMPTY(heretical_players)
 		if (H.patron)
 			if (istype(H.patron, /datum/patron/divine))
 				H.add_stress(/datum/stressevent/excommunicated)
-				H.apply_status_effect(/datum/status_effect/debuff/excomm)
 				to_chat(H, span_warning("Your divine light has been severed. Gods turn their backs to you."))
 			else
 				return

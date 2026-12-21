@@ -279,6 +279,10 @@
 	action_icon = 'icons/mob/actions/graggarmiracles.dmi'
 	required_structure = /obj/structure/fluff/psycross/graggar
 
+/obj/effect/proc_holder/spell/invoked/resurrect/graggar/gnoll
+	required_items = list()
+	alt_required_items = list()
+
 /obj/effect/proc_holder/spell/invoked/resurrect/baotha
 	name = "Drive the Thorns Deep"
 	desc = "Revives the target by afflicting them with a lasting addiction."

@@ -17,17 +17,11 @@
 	)
 	extra_context = "Constantly hallucinates."
 
-/datum/outfit/job/roguetown/vagabond/unraveled/pre_equip(mob/living/carbon/human/human)
+/datum/outfit/job/roguetown/vagabond/unraveled/pre_equip(mob/living/carbon/human/H)
 	..()
 
-	if(should_wear_femme_clothes(human))
-		armor = /obj/item/clothing/suit/roguetown/shirt/rags
-
-	pants = /obj/item/clothing/under/roguetown/loincloth
+	H.cmode_music = 'sound/music/combat_physician.ogg'
+	//inheret the other stuff
 	r_hand = /obj/item/rogueweapon/woodstaff
 
-	if(prob(33))
-		cloak = /obj/item/clothing/cloak/half/brown
-		gloves = /obj/item/clothing/gloves/roguetown/fingerless
-
-	human.hallucination = INFINITY
+	H.hallucination = INFINITY

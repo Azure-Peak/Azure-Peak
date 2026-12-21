@@ -33,7 +33,11 @@
 			if(istype(weapon) && (!weapon.is_tool || ismob(target)))
 				to_chat(user, span_warning("I cannot properly wield this weapon."))
 				return
-	if(tool_behaviour && target.tool_act(user, src, tool_behaviour))
+	var/tool_type = tool_behaviour
+	var/datum/intent/swing = user.used_intent
+	if(swing?.tool_behaviour && swing.masteritem == src)
+		tool_type = swing.tool_behaviour
+	if(tool_type && target.tool_act(user, src, tool_type))
 		return
 	if(pre_attack(target, user, params))
 		return
@@ -159,6 +163,12 @@
 	// If we had the effect, but not the bool, we were interrupted. (Or something else went wrong.)
 	if(user.is_swinging() && !user.swing_state)
 		return
+
+	if(user.is_swinging() && user.has_status_effect(/datum/status_effect/buff/clash))
+		if(!ishuman(user))
+			return
+		var/mob/living/carbon/human/H = user
+		H.bad_guard(span_suicide("I tried to strike while focused on defense whole! It drains me!"), cheesy = TRUE)
 
 	user.swing_state = FALSE
 

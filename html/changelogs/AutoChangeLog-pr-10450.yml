@@ -1,0 +1,4 @@
+author: "OrbisAnima"
+delete-after: True
+changes:
+  - balance: "Removes the stat debuff for Excomunicado and Apostate. The stress event and the non regeneration of devotion still persist."

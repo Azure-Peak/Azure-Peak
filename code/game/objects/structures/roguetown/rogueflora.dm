@@ -13,7 +13,7 @@
 	blade_dulling = DULLING_CUT
 	pixel_x = -16
 	layer = 4.81
-	plane = GAME_PLANE_UPPER
+	plane = CANOPY_PLANE
 	attacked_sound = 'sound/misc/woodhit.ogg'
 	destroy_sound = 'sound/misc/woodhit.ogg'
 	debris = list(/obj/item/grown/log/tree/stick = 2)
@@ -832,7 +832,7 @@
 	destroy_sound = 'sound/misc/treefall.ogg'
 	static_debris = list( /obj/item/grown/log/tree/small = 1)
 	layer = ABOVE_ALL_MOB_LAYER
-	plane = GAME_PLANE_UPPER
+	plane = CANOPY_PLANE
 	dir = SOUTH
 	var/random_mush_zone = TRUE
 
