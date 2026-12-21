@@ -111,7 +111,7 @@
 // Generally one of the main ways to get rid of it.
 /datum/component/active_evade/proc/apply_debuffs_hit(mob/living/carbon/human/H)
 	H.apply_slowdown(slow_dur)
-	var/stamcost = (H.max_stamina / 10)
+	var/stamcost = (H.max_stamina / 5)
 	H.stamina_add(stamcost)
 	var/held = H.get_active_held_item()
 	var/obj/item/IU = held
