@@ -496,7 +496,7 @@
 		//Pestra has actually nothing, son 😢
 		/datum/action/cooldown/spell/ravox/challenge::name					= /datum/action/cooldown/spell/ravox/challenge,
 		/datum/action/cooldown/spell/undivided/undivided_battlecry::name	= /datum/action/cooldown/spell/undivided/undivided_battlecry,
-		/obj/effect/proc_holder/spell/invoked/abscond::name					= /obj/effect/proc_holder/spell/invoked/abscond
+		/datum/action/cooldown/spell/xylix/abscond::name					= /datum/action/cooldown/spell/xylix/abscond
 	)
 	var/list/miracle_bishop_t3 = list(
 		/obj/effect/proc_holder/spell/invoked/call_dreamfiend::name			= /obj/effect/proc_holder/spell/invoked/call_dreamfiend,
@@ -507,7 +507,8 @@
 		//Noc is fine as is
 		//Pestra has actually nothing, son 😢
 		/datum/action/cooldown/spell/ravox/battlecry::name					= /datum/action/cooldown/spell/ravox/battlecry,
-		/obj/effect/proc_holder/spell/targeted/touch/parlor_trick::name		= /obj/effect/proc_holder/spell/targeted/touch/parlor_trick
+		/datum/action/cooldown/spell/touch/xylix/parlor_trick::name			= /datum/action/cooldown/spell/touch/xylix/parlor_trick,
+		/datum/action/cooldown/spell/xylix/tarot::name						= /datum/action/cooldown/spell/xylix/tarot
 	)
 
 /datum/action/cooldown/spell/miracle/bishop_pack/cast(atom/cast_on)

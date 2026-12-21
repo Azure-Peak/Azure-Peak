@@ -1,54 +1,297 @@
-/obj/effect/proc_holder/spell/invoked/ventriloquism
-	name = "Ventriloquism"
-	desc = "Throw one's voice into a object"
-	overlay_icon = 'icons/mob/actions/xylixmiracles.dmi'
-	action_icon = 'icons/mob/actions/xylixmiracles.dmi'
-	overlay_state = "ventril"
-	releasedrain = 10
-	chargedrain = 0
-	chargetime = 0
-	range = 7
-	no_early_release = TRUE
+/datum/action/cooldown/spell/xylix
+	background_icon = 'icons/mob/actions/xylixmiracles.dmi'
+	button_icon = 'icons/mob/actions/xylixmiracles.dmi'
+	spell_color = PATRON_COLOR_XYLIX
+	sound = null // Xylixians are sneaky
+
+	ignore_armor_penalty = TRUE
+
+	attunement_school = null
+
+	primary_resource_type = SPELL_COST_DEVOTION
+
+	secondary_resource_type = SPELL_COST_STAMINA
+
+	has_visual_effects = FALSE
+	spell_impact_intensity = SPELL_IMPACT_NONE
+	associated_stat = null
 	associated_skill = /datum/skill/magic/holy
-	recharge_time = 15 SECONDS
+	spell_tier = 0
 
-/obj/effect/proc_holder/spell/invoked/ventriloquism/cast(list/targets, mob/user = usr)
-	if(isobj(targets[1]))
-		var/obj/target = targets[1]
-		var/input_message = sanitize(input(usr, "What shall [target] say?", src) as null|text)
-		target.say("[input_message]", language = /datum/language/common)
+	point_cost = 0
+
+	required_items = null // Xylix isn't picky, lets people act like they're other faiths
+
+//////////////////////
+//    T0 MIRACES    //
+//////////////////////
+
+/datum/action/cooldown/spell/xylix/xylixslip
+	name = "Xylixian Slip"
+	desc = "Jumps you up to 3 tiles away."
+	button_icon_state = "slip"
+
+	click_to_activate = FALSE
+	self_cast_possible = TRUE
+
+	primary_resource_cost = SPELLCOST_MIRACLE_ORISON
+	secondary_resource_cost = SPELLCOST_CANTRIP
+
+	charge_required = FALSE
+	cooldown_time = 12 SECONDS
+
+	spell_requirements = SPELL_REQUIRES_NO_ANTIMAGIC | SPELL_REQUIRES_HUMAN | SPELL_REQUIRES_SAME_Z
+	var/leap_dist = 4	//3 tiles (+1 to account for origin tile)
+	var/static/list/sounds = list('sound/magic/xylix_slip1.ogg','sound/magic/xylix_slip2.ogg','sound/magic/xylix_slip3.ogg','sound/magic/xylix_slip4.ogg')
+
+/datum/action/cooldown/spell/xylix/xylixslip/cast(atom/cast_on)
+	. = ..()
+	if(!ishuman(owner))
+		return FALSE
+
+	var/mob/living/carbon/human/H = owner
+
+	if(H.IsImmobilized() || !(H.mobility_flags & MOBILITY_STAND))
+		return FALSE
+
+	if(H.IsOffBalanced())
+		H.visible_message(span_warning("[H] loses their footing!"))
+		var/turnangle = (prob(50) ? 270 : 90)
+		var/turndir = turn(H.dir, turnangle)
+		var/dist = rand(1, 2)
+		var/current_turf = get_turf(H)
+		var/target_turf = get_ranged_target_turf(current_turf, turndir, dist)
+		H.throw_at(target_turf, dist, 1, H, TRUE)
+		playsound(H,'sound/magic/xylix_slip_fail.ogg', 100)
+		H.Knockdown(10)
 		return TRUE
-	revert_cast()
-	return FALSE
+	else
+		var/current_turf = get_turf(H)
+		var/turf/target_turf = get_ranged_target_turf(current_turf, H.dir, leap_dist)
+		H.visible_message(span_warning("[H] slips away!"))
+		H.throw_at(target_turf, leap_dist, 1, H, TRUE)
+		if(target_turf.landsound)
+			playsound(target_turf, target_turf.landsound, 100, FALSE)
+		H.emote("jump", forced = TRUE)
+		H.OffBalance(8 SECONDS)
+		if(prob(50))
+			playsound(H, pick(sounds), 100, TRUE)
+		return TRUE
 
 
-/obj/effect/proc_holder/spell/invoked/mastersillusion
+/datum/action/cooldown/spell/xylix/ventrilmimic
+	name = "Ventriloquism/Mimicry"
+	desc = "Allows you to swap between two modes:</br><b>Ventriloquism</b>: Allows one to speak through an object</br><b>Mimicry</b>: Allows one to play a sound on a tile."
+	button_icon_state = "ventril"
+
+	click_to_activate = TRUE
+	cast_range = SPELL_RANGE_TWO_SCREENS //teehee trickery from as far as the eye can see
+	self_cast_possible = FALSE
+	allow_cross_z = TRUE
+
+	primary_resource_cost = SPELLCOST_MIRACLE_ORISON
+	secondary_resource_cost = SPELLCOST_CANTRIP
+
+	charge_required = FALSE
+	cooldown_time = 5 SECONDS
+
+	spell_requirements = SPELL_REQUIRES_NO_ANTIMAGIC | SPELL_REQUIRES_HUMAN
+
+	var/current_mode = 1
+	var/list/modes = list(
+		list("name" = "Ventriloquism", "tag" = "VOICE", "icon" = "ventril"),
+		list("name" = "Mimicry", "tag" = "SOUND", "icon" = "mimicry"),
+	)
+
+	var/list/soundpick = list(
+		"Angry Skeleton" = 'sound/vo/mobs/skel/skeleton_scream (1).ogg',
+		"Armor Break" = 'sound/combat/armor_degrade1.ogg',
+		"Attack Swing" = 'sound/combat/wooshes/bladed/wooshlarge (1).ogg',
+		"Bell" = 'sound/misc/bell.ogg',
+		"Bell Jingle" = 'sound/items/jinglebell1.ogg',
+		"Broken Door" = 'sound/combat/hits/onwood/destroywalldoor.ogg',
+		"Clap" = 'sound/vo/clap (1).ogg',
+		"Clear Throat" = 'sound/vo/female/gen/clearthroat.ogg',
+		"Defending" = 'sound/combat/clash_initiate.ogg',
+		"Door Unlock" = 'sound/foley/doors/woodlock.ogg',
+		"Explosion" = 'sound/magic/fireball.ogg',
+		"Glass Shatter" = 'sound/combat/hits/onglass/glassbreak (2).ogg',
+		"Goblin Jabber" = 'sound/vo/male/goblin/giggle (2).ogg',
+		"Guard Houndstone" = 'sound/misc/garrisonscom.ogg',
+		"Hallelujah" = 'sound/magic/hallelujah.ogg',
+		"Howl" = 'sound/vo/mobs/wwolf/howl (1).ogg',
+		"Jumping" = 'sound/vo/male/gen/jump.ogg',
+		"Large Creecher Jump" = 'sound/vo/mobs/wwolf/jump (1).ogg',
+		"Lockpick Click" = 'sound/items/pickbad.ogg',
+		"Message" = 'sound/magic/message.ogg',
+		"Psst" = 'sound/vo/psst.ogg',
+		"Rat Chitter/SCOM" = 'sound/vo/mobs/rat/rat_life.ogg',
+		"Relief" = 'sound/ddrelief.ogg',
+		"Scream - Agony" = 'sound/vo/male/old/scream.ogg',
+		"Scream - Rage" = 'sound/vo/female/gen/rage (1).ogg',
+		"Skeleton Laugh" = 'sound/vo/mobs/skel/skeleton_laugh.ogg',
+		"Snap Finger" = 'sound/foley/finger-snap.ogg',
+		"Spider Chitter" = 'sound/vo/mobs/spider/idle (1).ogg',
+		"Stress" = 'sound/ddstress.ogg',
+		"Vicious Mockery" = 'sound/magic/mockery.ogg',
+		"Volf Snarl" = 'sound/vo/mobs/vw/idle (1).ogg',
+	)
+
+/datum/action/cooldown/spell/xylix/ventrilmimic/Grant(mob/grant_to)
+	. = ..()
+	apply_mode(current_mode)
+
+/datum/action/cooldown/spell/xylix/ventrilmimic/proc/apply_mode(index)
+	var/list/mode = modes[index]
+	name = mode["name"]
+	button_icon_state = mode["icon"]
+	build_all_button_icons()
+	update_mode_maptext(mode["tag"])
+
+/datum/action/cooldown/spell/xylix/ventrilmimic/toggle_alt_mode(mob/user)
+	current_mode = (current_mode % length(modes)) + 1
+	apply_mode(current_mode)
+	to_chat(user, span_notice("[name]: [modes[current_mode]["name"]] mode."))
+	return TRUE
+
+/datum/action/cooldown/spell/xylix/ventrilmimic/proc/update_mode_maptext(tag)
+	for(var/datum/hud/hud as anything in viewers)
+		var/atom/movable/screen/movable/action_button/B = viewers[hud]
+		var/atom/movable/screen/arc_maptext_holder/holder
+		for(var/atom/movable/screen/arc_maptext_holder/existing in B.vis_contents)
+			holder = existing
+			break
+		if(!holder)
+			holder = new(B)
+			B.vis_contents.Add(holder)
+		holder.maptext = MAPTEXT(tag)
+		holder.maptext_x = 5
+		holder.color = GLOW_COLOR_LIGHTNING
+
+/datum/action/cooldown/spell/xylix/ventrilmimic/cast(atom/cast_on)
+	. = ..()
+
+	var/mob/living/carbon/human/H = owner
+	if(current_mode == 1)
+		return cast_ventriloquism(cast_on, H)
+	else
+		return cast_mimicry(cast_on, H)
+
+/datum/action/cooldown/spell/xylix/ventrilmimic/proc/cast_ventriloquism(atom/target, mob/user)
+	if(!isobj(target) || !user?.client)
+		return FALSE
+	var/obj/target_object = target
+	var/input_message = input(user, "What shall [target_object] say?", src) as null|text
+	if(isnull(input_message))
+		return FALSE
+	target_object.say(sanitize(input_message), language = /datum/language/common)
+	return TRUE
+
+/datum/action/cooldown/spell/xylix/ventrilmimic/proc/cast_mimicry(atom/target, mob/living/user)
+	var/turf/T = get_turf(target)
+	if(!T || !user?.client)
+		return FALSE
+	var/pickedsound = input(user, "Choose a sound, my wise bureaucrat.", "Mimic Sound") as null|anything in soundpick
+	if(!pickedsound)
+		return FALSE
+	new /obj/effect/temp_visual/soundping(T)
+	playsound(T, soundpick[pickedsound], 100)
+	return TRUE
+
+//////////////////////
+//    T1 MIRACES    //  May look plain, they get Vicious Mockery but it's not in xylix.dm
+//////////////////////
+
+/datum/action/cooldown/spell/xylix/encore
+	name = "Encore!"
+	desc = "Casting this spell causes you to immediately stand (kip up) from being knocked down. This spell has a special activation that if used while unconcious or in critical condition, you are stood up, and your blood is restored up to 100%. (This causes the cooldown to greatly increase, and your wounds are not healed)"
+	button_icon_state = "encore"
+
+	click_to_activate = FALSE
+	self_cast_possible = TRUE
+
+	primary_resource_cost = SPELLCOST_MIRACLE_MAJOR
+	secondary_resource_cost = SPELLCOST_SINGLE_CC
+
+	invocations = "Encore!"
+	invocation_type = INVOCATION_SHOUT
+
+	cast_while_unconscious = TRUE // scary...
+	cast_while_immobile = TRUE
+
+	charge_required = FALSE
+	cooldown_time = 90 SECONDS
+
+	spell_requirements = SPELL_REQUIRES_NO_ANTIMAGIC | SPELL_REQUIRES_HUMAN
+
+/datum/action/cooldown/spell/xylix/encore/cast(atom/cast_on)
+	. = ..()
+	var/mob/living/carbon/human/H = owner
+	if(!istype(H))
+		return FALSE
+	if(H.stat == SOFT_CRIT || H.stat == UNCONSCIOUS)
+		H.visible_message(span_xylix("[H] kips up from near death!"))
+		H.blood_volume = min((H.blood_volume + 500), BLOOD_VOLUME_NORMAL)
+		H.adjustOxyLoss(-100)
+		if(H.IsImmobilized()) // In case you cast it right after you are knocked from something like a charge
+			H.SetImmobilized(0, ignore_canstun = TRUE)
+		if(H.IsKnockdown())
+			H.SetKnockdown(0, ignore_canstun = TRUE)
+		H.set_resting(FALSE)
+		H.apply_status_effect(/datum/status_effect/buff/adrenaline_rush)
+		playsound(H, 'sound/combat/wooshes/blunt/wooshmed (1).ogg', 100)
+		playsound(H, 'sound/magic/encore.ogg', 50)
+		cooldown_time = 10 MINUTES
+		return TRUE
+	if(H.resting == TRUE || H.IsKnockdown())
+		if(H.IsImmobilized())
+			H.SetImmobilized(0, ignore_canstun = TRUE)
+		if(H.IsKnockdown())
+			H.SetKnockdown(0, ignore_canstun = TRUE)
+		H.visible_message(span_xylix("[H] kips up in a fancy display!"))
+		H.set_resting(FALSE)
+		playsound(H, 'sound/combat/wooshes/blunt/wooshmed (1).ogg', 100)
+		playsound(H, 'sound/magic/encore.ogg', 25)
+		cooldown_time = 90 SECONDS
+		return TRUE
+	if(H.stat == DEAD)
+		to_chat(H, span_xylix("... sadly my story is over for now. Perhaps next time?"))
+		return FALSE
+	else
+		to_chat(H, span_xylix("Tis not time for my encore yet!"))
+		return FALSE
+
+//////////////////////
+//    T2 MIRACES    //
+//////////////////////
+
+/datum/action/cooldown/spell/xylix/mastersillusion
 	name = "Set Decoy"
 	desc = "Creates a body double of yourself and makes you invisible, after a delay your clone explodes into smoke."
-	overlay_icon = 'icons/mob/actions/xylixmiracles.dmi'
-	action_icon = 'icons/mob/actions/xylixmiracles.dmi'
-	overlay_state = "disguise"
-	releasedrain = 10
-	chargedrain = 0
-	chargetime = 0
-	range = 3
-	no_early_release = TRUE
-	movement_interrupt = FALSE
-	chargedloop = /datum/looping_sound/invokeholy
-	associated_skill = /datum/skill/magic/holy
-	antimagic_allowed = TRUE
-	recharge_time = 30 SECONDS
-	var/firstcast = TRUE
-	ignore_combat_tag = TRUE
+	button_icon_state = "disguise"
 
-/obj/effect/proc_holder/spell/invoked/mastersillusion/cast(list/targets, mob/living/carbon/human/user = usr)
+	click_to_activate = FALSE
+	self_cast_possible = TRUE
+
+	primary_resource_cost = SPELLCOST_MIRACLE_MINOR
+	secondary_resource_cost = SPELLCOST_CANTRIP
+
+	charge_required = FALSE
+	cooldown_time = 30 SECONDS
+
+	spell_requirements = SPELL_REQUIRES_NO_ANTIMAGIC | SPELL_REQUIRES_HUMAN | SPELL_REQUIRES_SAME_Z
+
+	var/firstcast = TRUE
+
+/datum/action/cooldown/spell/xylix/mastersillusion/cast(atom/cast_on)
+	. = ..()
+	var/mob/living/carbon/human/user = owner
 	if(firstcast)
 		to_chat(user, span_italics("...Oh, oh, thy visage is so grand! Let us prepare it for tricks!"))
 		firstcast = FALSE
 		name = "Master's Illusion"
 		to_chat(user, "There we are... Perfect.")
-		revert_cast()
-		return
+		return FALSE
 	var/turf/T = get_turf(user)
 	var/saved_alpha = user.alpha
 	user.alpha = 255
@@ -75,7 +318,7 @@
 	footstep_type = FOOTSTEP_MOB_BAREFOOT
 	del_on_death = TRUE
 	loot = list(/obj/item/explosive/impact/smoke/bomb/decoy)
-	ai_controller = /datum/ai_controller/rat/undead/summoned
+	ai_controller = /datum/ai_controller/rat/undead/summoned // what did xylix mean by this?
 
 
 /obj/item/explosive/impact/smoke/bomb/decoy/Initialize(mapload)
@@ -91,78 +334,284 @@
 	addtimer(CALLBACK(src, TYPE_PROC_REF(/mob/living/simple_animal, death), TRUE), 7 SECONDS)
 
 
-/obj/effect/proc_holder/spell/self/xylixslip
-	name = "Xylixian Slip"
-	desc = "Jumps you up to 3 tiles away."
-	overlay_icon = 'icons/mob/actions/xylixmiracles.dmi'
-	action_icon = 'icons/mob/actions/xylixmiracles.dmi'
-	overlay_state = "slip"
-	releasedrain = 10
-	chargedrain = 0
-	chargetime = 0
-	chargedloop = /datum/looping_sound/invokeholy
-	sound = null
-	associated_skill = /datum/skill/magic/holy
-	antimagic_allowed = FALSE
-	recharge_time = 12 SECONDS
-	devotion_cost = 30
-	miracle = TRUE
-	range = 3
-	ignore_los = 1 // uses weird shit for range
-	var/leap_dist = 4	//3 tiles (+1 to account for origin tile)
-	var/static/list/sounds = list('sound/magic/xylix_slip1.ogg','sound/magic/xylix_slip2.ogg','sound/magic/xylix_slip3.ogg','sound/magic/xylix_slip4.ogg')
+/datum/action/cooldown/spell/xylix/tarot
+	name = "Tarot Reading"
+	desc = "Choose between a Boon and a Woe. Based on your choice, provides the target a blessing based off of their patron (EVEN heretics!)."
+	button_icon_state = "tarot"
 
-/obj/effect/proc_holder/spell/self/xylixslip/cast(list/targets, mob/user = usr)
+	click_to_activate = TRUE
+	cast_range = SPELL_RANGE_GROUND
+	self_cast_possible = TRUE
+
+	primary_resource_cost = SPELLCOST_MIRACLE_MAJOR
+	secondary_resource_cost = SPELLCOST_UTILITY_BUFF
+
+	invocations = "What is their fate?"
+	invocation_type = INVOCATION_WHISPER
+
+	charge_swingdelay_type = SWINGDELAY_PENALTY
+	charge_required = TRUE
+	charge_slowdown = CHARGING_SLOWDOWN_SMALL
+	charge_time = 1 SECONDS
+	cooldown_time = 90 SECONDS
+
+	spell_requirements = SPELL_REQUIRES_NO_ANTIMAGIC | SPELL_REQUIRES_HUMAN | SPELL_REQUIRES_SAME_Z
+
+	var/current_mode = 1
+	var/list/modes = list(
+		list("name" = "Boon", "tag" = "BOON", "icon" = "boon"),
+		list("name" = "Woe", "tag" = "WOE", "icon" = "woe"),
+	)
+
+/datum/action/cooldown/spell/xylix/tarot/Grant(mob/grant_to)
 	. = ..()
-	if(!ishuman(user))
-		revert_cast()
-		return FALSE
+	apply_mode(current_mode)
 
-	var/mob/living/carbon/human/H = user
+/datum/action/cooldown/spell/xylix/tarot/proc/apply_mode(index)
+	var/list/mode = modes[index]
+	name = mode["name"]
+	button_icon_state = mode["icon"]
+	build_all_button_icons()
+	update_mode_maptext(mode["tag"])
 
-	if(H.IsImmobilized() || !(H.mobility_flags & MOBILITY_STAND))
-		revert_cast()
-		return FALSE
+/datum/action/cooldown/spell/xylix/tarot/toggle_alt_mode(mob/user)
+	current_mode = (current_mode % length(modes)) + 1
+	apply_mode(current_mode)
+	to_chat(user, span_notice("[name]: [modes[current_mode]["name"]] mode."))
+	return TRUE
 
-	if(H.IsOffBalanced())
-		H.visible_message(span_warning("[H] loses their footing!"))
-		var/turnangle = (prob(50) ? 270 : 90)
-		var/turndir = turn(dir, turnangle)
-		var/dist = rand(1, 2)
-		var/current_turf = get_turf(H)
-		var/target_turf = get_ranged_target_turf(current_turf, turndir, dist)
-		H.throw_at(target_turf, dist, 1, H, TRUE)
-		playsound(H,'sound/magic/xylix_slip_fail.ogg', 100)
-		H.Knockdown(10)
-		return TRUE
+/datum/action/cooldown/spell/xylix/tarot/proc/update_mode_maptext(tag)
+	for(var/datum/hud/hud as anything in viewers)
+		var/atom/movable/screen/movable/action_button/B = viewers[hud]
+		var/atom/movable/screen/arc_maptext_holder/holder
+		for(var/atom/movable/screen/arc_maptext_holder/existing in B.vis_contents)
+			holder = existing
+			break
+		if(!holder)
+			holder = new(B)
+			B.vis_contents.Add(holder)
+		holder.maptext = MAPTEXT(tag)
+		holder.maptext_x = 5
+		holder.color = GLOW_COLOR_LIGHTNING
+
+/datum/action/cooldown/spell/xylix/tarot/cast(atom/cast_on)
+	. = ..()
+
+	var/mob/living/carbon/human/H = owner
+	if(current_mode == 1)
+		return cast_boon(cast_on, H)
 	else
-		var/current_turf = get_turf(H)
-		var/turf/target_turf = get_ranged_target_turf(current_turf, H.dir, leap_dist)
-		H.visible_message(span_warning("[H] slips away!"))
-		H.throw_at(target_turf, leap_dist, 1, H, TRUE)
-		if(target_turf.landsound)
-			playsound(target_turf, target_turf.landsound, 100, FALSE)
-		H.emote("jump", forced = TRUE)
-		H.OffBalance(8 SECONDS)
-		if(prob(50))
-			playsound(H, pick(sounds), 100, TRUE)
+		return cast_woe(cast_on, H)
+
+/datum/action/cooldown/spell/xylix/tarot/proc/cast_boon(atom/cast_on, mob/living/user)
+	var/mob/living/carbon/human/H = owner
+	var/mob/living/carbon/target = cast_on
+	if(!isliving(target))
+		return FALSE
+	else
+		// No Buffs/Debuffs for the funky gods/godless/literal demons. Even Xylix isn't that crazy.
+		if(ispath(H.patron.associated_faith, /datum/faith/godless))
+			to_chat(target, span_xylix("... yet, there was no story to tell. For one who has no faith cannot be read..."))
+			playsound(target, 'sound/magic/mockery.ogg', 100)
+			return TRUE
+		if(ispath(H.patron.associated_faith, /datum/faith/accelerationism))
+			to_chat(target, span_xylix("... and their story was done. Some sae it was the greatest play ever known to humen kynd, other say that it was the worst story ever told. Thank the gods it's finally over... the curtains opened again, one final act. Encore."))
+			playsound(target, 'sound/magic/mockery.ogg', 100)
+			return TRUE
+		if(ispath(H.patron.associated_faith, /datum/faith/mossmother))
+			to_chat(target, span_xylix("... and he saw something peaking through... Who WAS this stranger and why were they here? This was not their story to interrupt- but you know what they say about unpaid debts..."))
+			playsound(target, 'sound/magic/mockery.ogg', 100)
+			return TRUE
+		// Insert joke here about YandereDev here or something
+		switch(H.patron.type)
+			if(/datum/patron/divine/astrata)
+				to_chat(target, span_xylix("... and despite her tyranny, she inspired hope for a brighter future. Boy was it blinding..."))
+				target.apply_status_effect(/datum/status_effect/buff/xylix/astrata_boon)
+				playsound(target, 'sound/magic/mockery.ogg', 100)
+			if(/datum/patron/divine/noc)
+				to_chat(target, span_xylix("... and he looked to the stars, infinite possibility, a landscape to shape for the fools below to look up to and ponder."))
+				target.apply_status_effect(/datum/status_effect/buff/xylix/noc_boon)
+				playsound(target, 'sound/magic/mockery.ogg', 100)
+			if(/datum/patron/divine/abyssor)
+				to_chat(target, span_xylix("... The visions inspired artists across the relm, new inspiration driven by thyngs seen in their dreams. It was beautiful, it was horrifying..."))
+				target.apply_status_effect(/datum/status_effect/buff/xylix/abyssor_boon)
+				playsound(target, 'sound/magic/mockery.ogg', 100)
+			if(/datum/patron/divine/dendor)
+				to_chat(target, span_xylix("... the dirt beneath their feet, the breeze between the trees. The beauty in Nature was one to behold, limitless inspiration ..."))
+				target.apply_status_effect(/datum/status_effect/buff/xylix/dendor_boon)
+				playsound(target, 'sound/magic/mockery.ogg', 100)
+			if(/datum/patron/divine/ravox)
+				to_chat(target, span_xylix("... and it was a creative use of punishment. A lesson learned, with the harshness dulled to a blunt. An ending that everyone could agree with..."))
+				target.apply_status_effect(/datum/status_effect/buff/xylix/ravox_boon)
+				playsound(target, 'sound/magic/mockery.ogg', 100)
+			if(/datum/patron/divine/eora)
+				to_chat(target, span_xylix("... and she stopped the blade from striking down, flesh somehow stopping steel. She bled, but her act inspired an alternate solution, one of peace..."))
+				target.apply_status_effect(/datum/status_effect/buff/xylix/eora_boon)
+				playsound(target, 'sound/magic/mockery.ogg', 100)
+			if(/datum/patron/divine/xylix)
+				to_chat(target, span_xylix("... and we laughed, and we sang. We danced and pranced. We spoke of our homes stories, about brighter futures that we could make happen..."))
+				target.apply_status_effect(/datum/status_effect/buff/xylix/xylix_boon)
+				playsound(target, 'sound/magic/mockery.ogg', 100)
+			if(/datum/patron/divine/necra)
+				to_chat(target, span_xylix("... could not believe it, she agreed! The finale had yet to come... and the show must go on."))
+				target.apply_status_effect(/datum/status_effect/buff/xylix/necra_boon)
+				playsound(target, 'sound/magic/mockery.ogg', 100)
+			if(/datum/patron/divine/malum)
+				to_chat(target, span_xylix("... he worked into the night, inspiration took him. He did not sleep for two daes, and when it was done? It was beautiful."))
+				target.apply_status_effect(/datum/status_effect/buff/xylix/malum_boon)
+				playsound(target, 'sound/magic/mockery.ogg', 100)
+			if(/datum/patron/divine/pestra)
+				to_chat(target, span_xylix("... but we always got humors mixed up with humors. They do always say laughter is the best medicine! ..."))
+				target.apply_status_effect(/datum/status_effect/buff/xylix/pestra_boon)
+				playsound(target, 'sound/magic/mockery.ogg', 100)
+			if(/datum/patron/old_god)
+				to_chat(target, span_xylix("... and he was happy, the sacrifice meant that the rest could live on, and they did..."))
+				target.apply_status_effect(/datum/status_effect/buff/xylix/psydon_boon)
+				playsound(target, 'sound/magic/mockery.ogg', 100)
+			if(/datum/patron/inhumen/zizo)
+				to_chat(target, span_xylix("... they knew that atropy happened without change, and oh was change coming, for better or for worse."))
+				target.apply_status_effect(/datum/status_effect/buff/xylix/zizo_boon)
+				playsound(target, 'sound/magic/mockery.ogg', 100)
+			if(/datum/patron/inhumen/graggar)
+				to_chat(target, span_xylix("... it was almost inspiring. A bit of a faux pas but everyone is a critique... truelee an inspired view on freedom."))
+				target.apply_status_effect(/datum/status_effect/buff/xylix/graggar_boon)
+				playsound(target, 'sound/magic/mockery.ogg', 100)
+			if(/datum/patron/inhumen/matthios)
+				to_chat(target, span_xylix("... he always had a sweet spot for them. A trick so good that even he smiled at it behind his mask. What a heist..."))
+				target.apply_status_effect(/datum/status_effect/buff/xylix/matthios_boon)
+				playsound(target, 'sound/magic/mockery.ogg', 100)
+			if(/datum/patron/inhumen/baotha)
+				to_chat(target, span_xylix("... always got along with her, those creecher comforts were a great blessing. What great parties we had..."))
+				target.apply_status_effect(/datum/status_effect/buff/xylix/baotha_boon)
+				playsound(target, 'sound/magic/mockery.ogg', 100)
+			else
+				return FALSE
 		return TRUE
 
-/obj/effect/proc_holder/spell/targeted/touch/parlor_trick
+/datum/action/cooldown/spell/xylix/tarot/proc/cast_woe(atom/cast_on, mob/living/user)
+	var/mob/living/carbon/human/H = owner
+	var/mob/living/carbon/target = cast_on
+	// No buffs/debuffs for the funky gods/godless/literal demons. Even Xylix isn't that crazy.
+	if(!isliving(target))
+		return FALSE
+	if(ispath(H.patron.associated_faith, /datum/faith/godless))
+		to_chat(target, span_xylix("... yet, there was no story to tell. For one who has no faith cannot be read..."))
+		playsound(target, 'sound/magic/mockery.ogg', 100)
+		return TRUE
+	if(ispath(H.patron.associated_faith, /datum/faith/accelerationism))
+		to_chat(target, span_xylix("... and their story was done. Some sae it was the greatest play ever known to humen kynd, other say that it was the worst story ever told. Thank the gods it's finally over... the curtains opened again, one final act. Encore."))
+		playsound(target, 'sound/magic/mockery.ogg', 100)
+		return TRUE
+	if(ispath(H.patron.associated_faith, /datum/faith/mossmother))
+		to_chat(target, span_xylix("... and he saw something peaking through... Who WAS this stranger and why were they here? This was not their story to interrupt- but you know what they say about unpaid debts..."))
+		playsound(target, 'sound/magic/mockery.ogg', 100)
+		return TRUE
+	// help
+	switch(H.patron.type)
+		if(/datum/patron/divine/astrata)
+			to_chat(target, span_xylix("... blinded by her own light, her vengance and anger drove them awae..."))
+			target.apply_status_effect(/datum/status_effect/debuff/xylix/astrata_woe)
+			playsound(target, 'sound/magic/mockery.ogg', 100)
+		if(/datum/patron/divine/noc)
+			to_chat(target, span_xylix("... he kept that sky under lock and key, for the Nocmos was his to shape not others. Then that fool snuck in that star..."))
+			target.apply_status_effect(/datum/status_effect/debuff/xylix/noc_woe)
+			playsound(target, 'sound/magic/mockery.ogg', 100)
+		if(/datum/patron/divine/abyssor)
+			to_chat(target, span_xylix("... and it lead them into a depression. Ever yerning for sleep so they could gleam something new... and they slept... and they slept... and they slept..."))
+			target.apply_status_effect(/datum/status_effect/debuff/xylix/abyssor_woe)
+			playsound(target, 'sound/magic/mockery.ogg', 100)
+		if(/datum/patron/divine/dendor)
+			to_chat(target, span_xylix("... was driven to madness, a wyld rage that blinded them. Nature was being replaced, and their home taken, a story as old as time..."))
+			target.apply_status_effect(/datum/status_effect/debuff/xylix/dendor_woe)
+			playsound(target, 'sound/magic/mockery.ogg', 100)
+		if(/datum/patron/divine/ravox)
+			to_chat(target, span_xylix("... and he watched in horror of the monster he himself created. Misinterpreted guidance instead leading to blind rage..."))
+			target.apply_status_effect(/datum/status_effect/debuff/xylix/ravox_woe)
+			playsound(target, 'sound/magic/mockery.ogg', 100)
+		if(/datum/patron/divine/eora)
+			to_chat(target, span_xylix("... it blinded her. Loves one blindspot. To think that someone could even fake compassion? How unbelieveable - it wounded her..."))
+			target.apply_status_effect(/datum/status_effect/debuff/xylix/eora_woe)
+			playsound(target, 'sound/magic/mockery.ogg', 100)
+		if(/datum/patron/divine/xylix)
+			to_chat(target, span_xylix("... it was all gone. I was stupid, I said what I should not have, I did not hold my tongue. It wasn't funny, it did not land. Now it is all gone..."))
+			target.apply_status_effect(/datum/status_effect/debuff/xylix/xylix_woe)
+			playsound(target, 'sound/magic/mockery.ogg', 100)
+		if(/datum/patron/divine/necra)
+			to_chat(target, span_xylix("... then the curtain drew, the final act was done. The people chanted 'ENCORE ENCORE', but the curtains never opened again..."))
+			target.apply_status_effect(/datum/status_effect/debuff/xylix/necra_woe)
+			playsound(target, 'sound/magic/mockery.ogg', 100)
+		if(/datum/patron/divine/malum)
+			to_chat(target, span_xylix("... but it never looked right. There was something missing, it could never be perfect. So he threw it awae, again and again... it never was perfect."))
+			target.apply_status_effect(/datum/status_effect/debuff/xylix/malum_woe)
+			playsound(target, 'sound/magic/mockery.ogg', 100)
+		if(/datum/patron/divine/pestra)
+			to_chat(target, span_xylix("... and yet this white lie lead to more. when the truth was needed the most, they were horridly misdiagnosed..."))
+			target.apply_status_effect(/datum/status_effect/debuff/xylix/pestra_woe)
+			playsound(target, 'sound/magic/mockery.ogg', 100)
+		if(/datum/patron/old_god)
+			to_chat(target, span_xylix("... that damned machine..."))
+			target.apply_status_effect(/datum/status_effect/debuff/xylix/psydon_woe)
+			playsound(target, 'sound/magic/mockery.ogg', 100)
+		if(/datum/patron/inhumen/zizo)
+			to_chat(target, span_xylix("... yet they clinged to their waes, too focused on tomorrow while not realizing what they were doing today..."))
+			target.apply_status_effect(/datum/status_effect/debuff/xylix/zizo_woe)
+			playsound(target, 'sound/magic/mockery.ogg', 100)
+		if(/datum/patron/inhumen/graggar)
+			to_chat(target, span_xylix("... but his followers need for violence blinded them to the freedom. Were they truely unbound? Or simply bound not by chains, but by a new addiction to violence."))
+			target.apply_status_effect(/datum/status_effect/debuff/xylix/graggar_woe)
+			playsound(target, 'sound/magic/mockery.ogg', 100)
+		if(/datum/patron/inhumen/matthios)
+			to_chat(target, span_xylix("... they claimed they were free, they aren't. Equivalent exchange is a fickle bastard. Their freedom was false, for every debt of theirs had to be repaid."))
+			target.apply_status_effect(/datum/status_effect/debuff/xylix/matthios_woe)
+			playsound(target, 'sound/magic/mockery.ogg', 100)
+		if(/datum/patron/inhumen/baotha)
+			to_chat(target, span_xylix("... to see her so low, to kick her while she was down... There were other waes, things could have gone differently, fate twisted another way... oh well."))
+			target.apply_status_effect(/datum/status_effect/debuff/xylix/baotha_woe)
+			playsound(target, 'sound/magic/mockery.ogg', 100)
+		else
+			return FALSE
+	return TRUE
+
+
+//////////////////////
+//    T3 MIRACES    //
+//////////////////////
+
+/datum/action/cooldown/spell/touch/xylix/parlor_trick
 	name = "Parlor Trick"
 	desc = "Take the form of objects to make fools of them. R-Click to destroy, left click to copy objects. Use to take a form."
-	overlay_icon = 'icons/mob/actions/xylixmiracles.dmi'
-	action_icon = 'icons/mob/actions/xylixmiracles.dmi'
-	overlay_state = "parlor"
-	clothes_req = FALSE
-	chargedrain = 0
-	chargetime = 2 SECONDS
-	releasedrain = 5
-	miracle = TRUE
-	devotion_cost = 5
-	chargedloop = /datum/looping_sound/invokegen
-	associated_skill = /datum/skill/magic/holy
+	button_icon_state = "parlor"
+	background_icon = 'icons/mob/actions/xylixmiracles.dmi'
+	button_icon = 'icons/mob/actions/xylixmiracles.dmi'
+
+	draw_message = span_notice("Oh what, oh what, oh what shall I be?")
+	drop_message = span_notice("Awae it goes.")
+
+	ignore_armor_penalty = TRUE
+	click_to_activate = FALSE
+	self_cast_possible = TRUE
+	charge_required = FALSE
+
 	hand_path = /obj/item/melee/touch_attack/parlor_trick
+	can_cast_on_self = TRUE
+	infinite_use = TRUE
+	primary_resource_type = SPELL_COST_DEVOTION
+	primary_resource_cost = SPELLCOST_MIRACLE_ORISON
+	secondary_resource_type = SPELL_COST_STAMINA
+	secondary_resource_cost = SPELLCOST_CANTRIP
+
+	has_visual_effects = FALSE
+	spell_impact_intensity = SPELL_IMPACT_NONE
+	associated_stat = null
+	associated_skill = /datum/skill/magic/holy
+	spell_tier = 0
+	point_cost = 0
+	required_items = null // Xylix isn't picky, lets people act like they're other faiths
+
+
+	spell_requirements = SPELL_REQUIRES_NO_ANTIMAGIC | SPELL_REQUIRES_HUMAN | SPELL_REQUIRES_SAME_Z
+
+	cooldown_time = 1 SECONDS
 
 /obj/item/melee/touch_attack/parlor_trick
 	name = "parlor trick"
@@ -283,24 +732,31 @@
 /obj/effect/dummy/parlor_trick/attack_hand()
 	master.disrupt()
 
-/obj/effect/proc_holder/spell/invoked/abscond
+//////////////////////
+//    T4 MIRACES    //
+//////////////////////
+
+/datum/action/cooldown/spell/xylix/abscond
 	name = "Abscond"
 	desc = "Disappear in a flash of smoke! (With a range of 4 tiles)"
-	releasedrain = 30
-	warnie = "spellwarning"
-	movement_interrupt = TRUE
-	associated_skill = /datum/skill/magic/holy
-	overlay_icon = 'icons/mob/actions/xylixmiracles.dmi'
-	action_icon = 'icons/mob/actions/xylixmiracles.dmi'
-	overlay_state = "abscond"
-	chargedrain = 1
-	chargetime = 0 SECONDS
-	recharge_time = 60 SECONDS
-	hide_charge_effect = TRUE
-	gesture_required = FALSE // Slippery
-	devotion_cost = 100
-	miracle = TRUE
-	ignore_los = TRUE
+	button_icon_state = "abscond"
+
+	click_to_activate = TRUE
+	cast_range = SPELL_RANGE_AURA
+	self_cast_possible = TRUE
+	allow_cross_z = TRUE
+
+	primary_resource_cost = SPELLCOST_MIRACLE_LEGENDARY
+	secondary_resource_cost = SPELLCOST_TELEPORT
+
+	invocations = null
+	invocation_type = null
+
+	charge_required = FALSE
+	cooldown_time = 60 SECONDS
+
+	spell_requirements = SPELL_REQUIRES_NO_ANTIMAGIC | SPELL_REQUIRES_HUMAN | SPELL_CASTABLE_WITHOUT_INVOCATION
+
 	var/area_of_effect = 1
 	var/max_range = 4
 	var/turf/destination_turf
@@ -310,8 +766,7 @@
 	var/datum/looping_sound/invokeshadow/shadowloop
 	var/static/list/sounds = list('sound/magic/xylix_slip1.ogg','sound/magic/xylix_slip2.ogg','sound/magic/xylix_slip3.ogg','sound/magic/xylix_slip4.ogg')
 
-//Resets the tile and turf effects.
-/obj/effect/proc_holder/spell/invoked/abscond/proc/reset(silent = FALSE)
+/datum/action/cooldown/spell/xylix/abscond/proc/reset(silent = FALSE)
 	if(tile_effect && destination_turf)
 		destination_turf.cut_overlay(tile_effect)
 		qdel(tile_effect)
@@ -320,99 +775,89 @@
 		user_turf.cut_overlay(target_effect)
 		qdel(target_effect)
 		user_turf = null
-	update_icon()
 
-/obj/effect/proc_holder/spell/invoked/abscond/proc/check_path(turf/Tu, turf/Tt)
-	var/dist = get_dist(Tt, Tu)
-	var/last_dir
+/datum/action/cooldown/spell/xylix/abscond/proc/check_path(turf/Tu, turf/Tt)
+	if(!Tu || !Tt)
+		return FALSE
+
 	var/turf/last_step
-	if(Tu.z > Tt.z)
-		last_step = get_step_multiz(Tu, DOWN)
-	else if(Tu.z < Tt.z)
-		last_step = get_step_multiz(Tu, UP)
-	else
-		last_step = locate(Tu.x, Tu.y, Tu.z)
-	var/success = FALSE
-	for(var/i = 0, i <= dist, i++)
-		last_dir = get_dir(last_step, Tt)
+	var/list/visited_turfs = list()
+	last_step = Tu
+	while(last_step.z != Tt.z)
+		if(last_step in visited_turfs)
+			return FALSE
+		visited_turfs += last_step
+		var/turf/next_level = get_step_multiz(last_step, (last_step.z > Tt.z) ? DOWN : UP)
+		if(!next_level || next_level.z == last_step.z)
+			return FALSE
+		last_step = next_level
+
+	while(last_step != Tt)
+		var/last_dir = get_dir(last_step, Tt)
+		if(!last_dir)
+			return FALSE
 		var/turf/Tstep = get_step(last_step, last_dir)
-		if(!Tstep.density)
-			success = TRUE
-			var/list/contents = Tstep.GetAllContents()
-			for(var/obj/structure/bars/B in contents)
-				success = FALSE
-				return success
-			var/list/cont = Tstep.GetAllContents(/obj/structure/roguewindow)
-			for(var/obj/structure/roguewindow/W in cont)
-				if(W.climbable && !W.opacity)	//It's climbable and can be seen through
-					success = TRUE
-					continue
-				else if(!W.climbable)
-					success = FALSE
-					return success
-		else
-			success = FALSE
-			return success
+		if(!Tstep || Tstep.density)
+			return FALSE
+		var/list/contents = Tstep.GetAllContents()
+		for(var/obj/structure/bars/B in contents)
+			return FALSE
+		var/list/cont = Tstep.GetAllContents(/obj/structure/roguewindow)
+		for(var/obj/structure/roguewindow/W in cont)
+			if(!W.climbable)
+				return FALSE
 		last_step = Tstep
-	return success
+	return TRUE
 
-//Successful teleport, complete reset.
-/obj/effect/proc_holder/spell/invoked/abscond/proc/tp(mob/user)
-	if(destination_turf)
-		if(do_teleport(user, destination_turf, no_effects=TRUE))
-			log_admin("[user.real_name]([key_name(user)] Shadowstepped from X:[user_turf.x] Y:[user_turf.y] Z:[user_turf.z] to X:[destination_turf.x] Y:[destination_turf.y] Z:[destination_turf.z] in area: [get_area(destination_turf)]")
-			if(user.m_intent == MOVE_INTENT_SNEAK)
-				playsound(user_turf, pick(sounds), 20, TRUE)
-				playsound(destination_turf, pick(sounds), 20, TRUE)
-			else
-				playsound(user_turf, pick(sounds), 100, TRUE)
-				playsound(destination_turf, pick(sounds), 100, TRUE)
-			reset(silent = TRUE)
-
-/obj/effect/proc_holder/spell/invoked/abscond/cast(list/targets, mob/user)
-	var/turf/O = get_turf(user)
-	var/turf/T = get_turf(targets[1])
-	var/datum/effect_system/smoke_spread/S = new /datum/effect_system/smoke_spread/fast
-	if(!istransparentturf(T))
-		var/reason
-		if(max_range >= get_dist(user, T) && !T.density)
-			if(check_path(get_turf(user), T))	//We check for opaque turfs or non-climbable windows in the way via a simple pathfind.
-				if(get_dist(user, T) < 2 && user.z == T.z)
-					to_chat(user, span_info("Too close!"))
-					revert_cast()
-					return FALSE
-				to_chat(user, span_info("I begin to slip away!"))
-				lockon(T, user)
-				if(do_after(user, 3 SECONDS))
-					S.set_up(1, O)
-					S.start()
-					tp(user)
-					return TRUE
-				else
-					reset(silent = TRUE)
-					revert_cast()
-				return FALSE
-			else
-				to_chat(user, span_info("The path is blocked!"))
-				revert_cast()
-				return FALSE
-		else if(get_dist(user, T) > max_range)
-			reason = "It's too far."
-			revert_cast()
-			return FALSE
-		else if (T.density)
-			reason = "It's a wall!"
-			revert_cast()
-			return FALSE
-		to_chat(user, span_info("I cannot slip there! "+"[reason]"))
+/datum/action/cooldown/spell/xylix/abscond/proc/tp(mob/user)
+	if(!destination_turf || !user_turf || !do_teleport(user, destination_turf, no_effects=TRUE))
+		reset(silent = TRUE)
+		return FALSE
+	log_admin("[user.real_name]([key_name(user)] Shadowstepped from X:[user_turf.x] Y:[user_turf.y] Z:[user_turf.z] to X:[destination_turf.x] Y:[destination_turf.y] Z:[destination_turf.z] in area: [get_area(destination_turf)]")
+	if(user.m_intent == MOVE_INTENT_SNEAK)
+		playsound(user_turf, pick(sounds), 20, TRUE)
+		playsound(destination_turf, pick(sounds), 20, TRUE)
 	else
-		to_chat(user, span_info("I cannot slip there!"))
-		revert_cast()
-		return
-	. = ..()
+		playsound(user_turf, pick(sounds), 100, TRUE)
+		playsound(destination_turf, pick(sounds), 100, TRUE)
+	reset(silent = TRUE)
+	return TRUE
 
-//Plays affects at target Turf
-/obj/effect/proc_holder/spell/invoked/abscond/proc/lockon(turf/T, mob/user)
+/datum/action/cooldown/spell/xylix/abscond/cast(atom/cast_on)
+	. = ..()
+	var/mob/user = owner
+	var/turf/O = get_turf(user)
+	var/turf/T = get_turf(cast_on)
+	if(!O || !T)
+		return FALSE
+	var/target_distance = max(abs(T.x - O.x), abs(T.y - O.y))
+	if(istransparentturf(T))
+		to_chat(user, span_info("I cannot slip there!"))
+		return FALSE
+	if(target_distance > max_range)
+		to_chat(user, span_info("I cannot slip there! It's too far."))
+		return FALSE
+	if(T.density)
+		to_chat(user, span_info("I cannot slip there! It's a wall."))
+		return FALSE
+	if(!check_path(O, T))
+		to_chat(user, span_info("The path is blocked!"))
+		return FALSE
+	if(target_distance < 2 && user.z == T.z)
+		to_chat(user, span_info("Too close!"))
+		return FALSE
+
+	to_chat(user, span_info("I begin to slip away!"))
+	lockon(T, user)
+	if(!do_after(user, 3 SECONDS))
+		reset(silent = TRUE)
+		return FALSE
+	var/datum/effect_system/smoke_spread/S = new /datum/effect_system/smoke_spread/fast
+	S.set_up(1, O)
+	S.start()
+	return tp(user)
+
+/datum/action/cooldown/spell/xylix/abscond/proc/lockon(turf/T, mob/user)
 	if(user.m_intent == MOVE_INTENT_SNEAK)
 		playsound(T, 'sound/magic/shadowstep_destination.ogg', 20, FALSE, 5)
 	else
@@ -424,223 +869,300 @@
 	user_turf.add_overlay(target_effect)
 	destination_turf.add_overlay(tile_effect)
 
-/obj/effect/proc_holder/spell/invoked/mimicry
-	name = "Mimicry"
-	desc = "Play a sound of your choice at the targeted location, you brilliant jester."
-	overlay_icon = 'icons/mob/actions/xylixmiracles.dmi'
-	action_icon = 'icons/mob/actions/xylixmiracles.dmi'
-	overlay_state = "mimicry"
-	releasedrain = 10
-	chargedrain = 0
-	chargetime = 0
-	chargedloop = /datum/looping_sound/invokeholy
-	sound = null
-	associated_skill = /datum/skill/magic/holy
-	antimagic_allowed = FALSE
-	recharge_time = 12 SECONDS
-	devotion_cost = 30
-	miracle = TRUE
-	var/list/soundpick = list(
-		"Angry Skeleton" = 'sound/vo/mobs/skel/skeleton_scream (1).ogg',
-		"Armor Break" = 'sound/combat/armor_degrade1.ogg',
-		"Attack Swing" = 'sound/combat/wooshes/bladed/wooshlarge (1).ogg',
-		"Bell" = 'sound/misc/bell.ogg',
-		"Bell Jingle" = 'sound/items/jinglebell1.ogg',
-		"Broken Door" = 'sound/combat/hits/onwood/destroywalldoor.ogg',
-		"Clap" = 'sound/vo/clap (1).ogg',
-		"Clear Throat" = 'sound/vo/female/gen/clearthroat.ogg',
-		"Defending" = 'sound/combat/clash_initiate.ogg',
-		"Door Unlock" = 'sound/foley/doors/woodlock.ogg',
-		"Explosion" = 'sound/magic/fireball.ogg',
-		"Glass Shatter" = 'sound/combat/hits/onglass/glassbreak (2).ogg',
-		"Goblin Jabber" = 'sound/vo/male/goblin/giggle (2).ogg',
-		"Guard Houndstone" = 'sound/misc/garrisonscom.ogg',
-		"Hallelujah" = 'sound/magic/hallelujah.ogg',
-		"Howl" = 'sound/vo/mobs/wwolf/howl (1).ogg',
-		"Jumping" = 'sound/vo/male/gen/jump.ogg',
-		"Large Creecher Jump" = 'sound/vo/mobs/wwolf/jump (1).ogg',
-		"Lockpick Click" = 'sound/items/pickbad.ogg',
-		"Message" = 'sound/magic/message.ogg',
-		"Psst" = 'sound/vo/psst.ogg',
-		"Rat Chitter/SCOM" = 'sound/vo/mobs/rat/rat_life.ogg',
-		"Relief" = 'sound/ddrelief.ogg',
-		"Scream - Agony" = 'sound/vo/male/old/scream.ogg',
-		"Scream - Rage" = 'sound/vo/female/gen/rage (1).ogg',
-		"Skeleton Laugh" = 'sound/vo/mobs/skel/skeleton_laugh.ogg',
-		"Snap Finger" = 'sound/foley/finger-snap.ogg',
-		"Spider Chitter" = 'sound/vo/mobs/spider/idle (1).ogg',
-		"Stress" = 'sound/ddstress.ogg',
-		"Vicious Mockery" = 'sound/magic/mockery.ogg',
-		"Volf Snarl" = 'sound/vo/mobs/vw/idle (1).ogg',
-	)
+//////////////////////////////////////////////////////////
+//    STATUS EFFECT SECTION - BEWARE ALL YE WHO ENTER   //
+//////////////////////////////////////////////////////////
 
-/obj/effect/proc_holder/spell/invoked/mimicry/cast(list/targets, mob/living/user)
-	var/turf/T = get_turf(targets[1])
-	var/pickedsound = input(user, "Choose a sound, my wise bureaucrat.", "Mimic Sound") as anything in soundpick
-	if(!pickedsound)
-		revert_cast()
-		return FALSE
-	if(T)
-		new /obj/effect/temp_visual/soundping(T)
-		playsound(T, soundpick[pickedsound], 100)
-		return TRUE
-	else
-		to_chat(user, "<span class='warning'>The trick failed you poor fool.</span>")
-		revert_cast()
-		return FALSE
+//START OF THE STATUS EFFECTS FOR ALL OF THE CARDS, we really need seperate spell files for each patron spells but something something scope.
 
-/obj/effect/proc_holder/spell/invoked/vendetta
-	name = "Vendetta"
-	desc = "Cast upon your foe a Vendetta, your battle will be dramatic. Both you and your opponent will clash more dramatically for the next two minutes."
-	overlay_icon = 'icons/mob/actions/xylixmiracles.dmi'
-	action_icon = 'icons/mob/actions/xylixmiracles.dmi'
-	overlay_state = "vendetta"
-	releasedrain = 10
-	chargedrain = 0
-	chargetime = 1 SECONDS
-	chargedloop = /datum/looping_sound/invokeholy
-	sound = null
-	associated_skill = /datum/skill/magic/holy
-	antimagic_allowed = FALSE
-	recharge_time = 5 MINUTES
-	devotion_cost = 50
-	miracle = TRUE
+/datum/status_effect/buff/xylix
+	duration = 5 MINUTES
 
-/obj/effect/proc_holder/spell/invoked/vendetta/cast(list/targets, mob/living/user)
-	var/atom/A = targets[1]
-	if(!isliving(A))
-		revert_cast()
-		return FALSE
-	var/mob/living/vendettatarget = A
-	playsound(get_turf(vendettatarget), 'sound/combat/clash_struck.ogg', 80, TRUE, soundping = TRUE)
-	if(vendettatarget != user)
-		user.visible_message("[user] locks eyes with [vendettatarget].")
-		to_chat(user, span_notice("I have formed a Vendetta against [vendettatarget], our battle shall be dramatic!"))
-		to_chat(vendettatarget, span_notice("A Vendetta has been made against me and [user], our fight shall be dramatic!"))
-		vendettatarget.apply_status_effect(/datum/status_effect/buff/vendetta)
-		user.apply_status_effect(/datum/status_effect/buff/vendetta)
-		if(istype(vendettatarget.patron, /datum/patron/inhumen)) // make the fight even more interesting
-			vendettatarget.apply_status_effect(/datum/status_effect/buff/adrenaline_rush)
-			user.apply_status_effect(/datum/status_effect/buff/adrenaline_rush)
-		return TRUE
-	else
-		to_chat(user, span_notice("I sadly cannot have a Vendetta against myself."))
-		revert_cast()
-		return FALSE
+/atom/movable/screen/alert/status_effect/buff/xylix
+	name = "Xylix Buffs - If you see this something is broken :)"
+	desc = ""
+	icon = 'icons/mob/screen_alert_xylix.dmi'
+	icon_state = null
 
-/atom/movable/screen/alert/status_effect/buff/vendetta
-	name = "Vendetta"
-	desc = "I have a Vendetta! If both me and my opponent have a Vendetta when clashing, it will be far more dramatic!"
-	icon_state = "buff"
+// Tarot boons
+/datum/status_effect/buff/xylix/astrata_boon
+	id = "astrata tarot boon"
+	effectedstats = list(STATKEY_WIL = 2, STATKEY_LCK = 1)
+	alert_type = /atom/movable/screen/alert/status_effect/buff/xylix/astrata_boon
 
-/datum/status_effect/buff/vendetta
-	id = "vendetta"
-	alert_type = /atom/movable/screen/alert/status_effect/buff/vendetta
+/atom/movable/screen/alert/status_effect/buff/xylix/astrata_boon
+	name = "The Sun - Upright"
+	icon_state = "astratabuff"
+
+/datum/status_effect/buff/xylix/noc_boon
+	id = "noc tarot boon"
+	effectedstats = list(STATKEY_INT = 2, STATKEY_LCK = 1)
+	alert_type = /atom/movable/screen/alert/status_effect/buff/xylix/noc_boon
+
+/atom/movable/screen/alert/status_effect/buff/xylix/noc_boon
+	name = "The Hermit - Upright"
+	icon_state = "nocbuff"
+
+/datum/status_effect/buff/xylix/abyssor_boon
+	id = "abyssor tarot boon"
+	effectedstats = list(STATKEY_PER = 1, STATKEY_INT = 1, STATKEY_LCK = 1)
+	alert_type = /atom/movable/screen/alert/status_effect/buff/xylix/abyssor_boon
+
+/atom/movable/screen/alert/status_effect/buff/xylix/abyssor_boon
+	name = "The Moon - Upright"
+	icon_state = "abyssorbuff"
+
+/datum/status_effect/buff/xylix/dendor_boon
+	id = "dendor tarot boon"
+	effectedstats = list(STATKEY_SPD = 1, STATKEY_LCK = 1)
+	alert_type = /atom/movable/screen/alert/status_effect/buff/xylix/dendor_boon
+
+/atom/movable/screen/alert/status_effect/buff/xylix/dendor_boon
+	name = "The Empress - Upright"
+	icon_state = "dendorbuff"
+
+/datum/status_effect/buff/xylix/ravox_boon
+	id = "ravox tarot boon"
+	effectedstats = list(STATKEY_STR = 1, STATKEY_LCK = 1)
+	alert_type = /atom/movable/screen/alert/status_effect/buff/xylix/ravox_boon
+
+/atom/movable/screen/alert/status_effect/buff/xylix/ravox_boon
+	name = "Temperance - Upright"
+	icon_state = "ravoxbuff"
+
+/datum/status_effect/buff/xylix/eora_boon
+	id = "eora tarot boon"
+	effectedstats = list(STATKEY_CON = 2, STATKEY_LCK = 1)
+	alert_type = /atom/movable/screen/alert/status_effect/buff/xylix/eora_boon
+
+/atom/movable/screen/alert/status_effect/buff/xylix/eora_boon
+	name = "The Star - Upright"
+	icon_state = "eorabuff"
+
+/datum/status_effect/buff/xylix/xylix_boon
+	id = "xylix tarot boon"
+	effectedstats = list(STATKEY_LCK = 3)
+	alert_type = /atom/movable/screen/alert/status_effect/buff/xylix/xylix_boon
+
+/atom/movable/screen/alert/status_effect/buff/xylix/xylix_boon
+	name = "The Wheel of Fortune - Upright"
+	icon_state = "xylixbuff"
+
+/datum/status_effect/buff/xylix/necra_boon
+	id = "necra tarot boon"
+	effectedstats = list(STATKEY_WIL = 1, STATKEY_CON = 1, STATKEY_LCK = 1)
+	alert_type = /atom/movable/screen/alert/status_effect/buff/xylix/necra_boon
+
+/atom/movable/screen/alert/status_effect/buff/xylix/necra_boon
+	name = "The Chariot - Upright"
+	icon_state = "necrabuff"
+
+/datum/status_effect/buff/xylix/malum_boon
+	id = "malum tarot boon"
+	effectedstats = list(STATKEY_PER = 2, STATKEY_LCK = 1)
+	alert_type = /atom/movable/screen/alert/status_effect/buff/xylix/malum_boon
+
+/atom/movable/screen/alert/status_effect/buff/xylix/malum_boon
+	name = "The World - Upright"
+	icon_state = "malumbuff"
+
+/datum/status_effect/buff/xylix/pestra_boon
+	id = "pestra tarot boon"
+	effectedstats = list(STATKEY_WIL = 2, STATKEY_LCK = 1)
+	alert_type = /atom/movable/screen/alert/status_effect/buff/xylix/pestra_boon
+
+/atom/movable/screen/alert/status_effect/buff/xylix/pestra_boon
+	name = "The Hierophant - Upright"
+	icon_state = "pestrabuff"
+
+/datum/status_effect/buff/xylix/psydon_boon
+	id = "psydon tarot boon"
+	effectedstats = list(STATKEY_CON = 2, STATKEY_LCK = 1)
+	alert_type = /atom/movable/screen/alert/status_effect/buff/xylix/psydon_boon
+
+/atom/movable/screen/alert/status_effect/buff/xylix/psydon_boon
+	name = "The Hanged Man - Upright"
+	icon_state = "psydonbuff"
+
+/datum/status_effect/buff/xylix/zizo_boon
+	id = "zizo tarot boon"
+	effectedstats = list(STATKEY_INT = 2, STATKEY_LCK = 1)
+	alert_type = /atom/movable/screen/alert/status_effect/buff/xylix/zizo_boon
+
+/atom/movable/screen/alert/status_effect/buff/xylix/zizo_boon
+	name = "The Hanged Man - Upright"
+	icon_state = "zizobuff"
+
+/datum/status_effect/buff/xylix/graggar_boon
+	id = "graggar tarot boon"
+	effectedstats = list(STATKEY_STR = 1, STATKEY_LCK = 1)
+	alert_type = /atom/movable/screen/alert/status_effect/buff/xylix/graggar_boon
+
+/atom/movable/screen/alert/status_effect/buff/xylix/graggar_boon
+	name = "The Devil - Reversed"
+	icon_state = "graggarbuff"
+
+/datum/status_effect/buff/xylix/matthios_boon
+	id = "matthios tarot boon"
+	effectedstats = list(STATKEY_SPD = 1, STATKEY_LCK = 1)
+	alert_type = /atom/movable/screen/alert/status_effect/buff/xylix/matthios_boon
+
+/atom/movable/screen/alert/status_effect/buff/xylix/matthios_boon
+	name = "The Magician - Upright"
+	icon_state = "matthiosbuff"
+
+/datum/status_effect/buff/xylix/baotha_boon
+	id = "baotha tarot boon"
+	effectedstats = list(STATKEY_WIL = 2, STATKEY_LCK = 1)
+	alert_type = /atom/movable/screen/alert/status_effect/buff/xylix/baotha_boon
+
+/atom/movable/screen/alert/status_effect/buff/xylix/baotha_boon
+	name = "The Fool - Upright"
+	icon_state = "baothabuff"
+
+// Tarot woes
+/datum/status_effect/debuff/xylix
 	duration = 3 MINUTES
 
-/datum/status_effect/buff/vendetta/on_apply()
-	. = ..()
-	ADD_TRAIT(owner, TRAIT_VENDETTA, MAGIC_TRAIT)
+/atom/movable/screen/alert/status_effect/debuff/xylix
+	name = "Xylix Debuffs - If you see this something is broken :)"
+	desc = ""
+	icon = 'icons/mob/screen_alert_xylix.dmi'
+	icon_state = null
 
-/datum/status_effect/buff/vendetta/on_remove()
-	. = ..()
-	REMOVE_TRAIT(owner, TRAIT_VENDETTA, MAGIC_TRAIT)
+/datum/status_effect/debuff/xylix/astrata_woe
+	id = "astrata tarot woe"
+	effectedstats = list(STATKEY_PER = -2, STATKEY_LCK = -1)
+	alert_type = /atom/movable/screen/alert/status_effect/debuff/xylix/astrata_woe
 
-/obj/effect/proc_holder/spell/invoked/tipscales
-	name = "Tip Scales"
-	desc = "Tip the Scales! Pick between Boon and Woe. Boon increases fortune from 1-3 and lets someone cheat at gambling, Woe decreases their mood and fortune by 1-3."
-	overlay_icon = 'icons/mob/actions/xylixmiracles.dmi'
-	action_icon = 'icons/mob/actions/xylixmiracles.dmi'
-	overlay_state = "tipscale"
-	releasedrain = 10
-	chargedrain = 0
-	chargetime = 1 SECONDS // moodnuke shouldnt be off screen
-	range = 5
-	no_early_release = TRUE
-	movement_interrupt = TRUE
-	chargedloop = /datum/looping_sound/invokeholy
-	sound = 'sound/misc/letsgogambling.ogg'
-	associated_skill = /datum/skill/magic/holy
-	antimagic_allowed = TRUE
-	recharge_time = 3 MINUTES
-	devotion_cost = 50
-	var/list/boonwoechoice = list(
-		"Boon" = "Boon",
-		"Woe" = "Woe",
-		"Nevermind!" = "Nevermind"
-	)
+/atom/movable/screen/alert/status_effect/debuff/xylix/astrata_woe
+	name = "The Sun - Reversed"
+	icon_state = "astratadebuff"
 
-/obj/effect/proc_holder/spell/invoked/tipscales/cast(list/targets, mob/user = usr)
-	if(!isliving(targets[1]))
-		to_chat(usr, span_notice("You missed that one, try another!"))
-		revert_cast()
-		return FALSE
-	else
-		var/boonwoe = input(usr, "Boon or Woe, my poor fool?", "Boon/Woe") as anything in boonwoechoice
-		if(boonwoe == "Nevermind")
-			revert_cast()
-			return FALSE
-		if(boonwoe == "Boon")
-			if(isliving(targets[1]))
-				var/mob/living/target = targets[1]
-				if(target.anti_magic_check(TRUE, TRUE))
-					return FALSE
-				target.apply_status_effect(/datum/status_effect/boon)
-				to_chat(target, "<span class='warning'>The scales tipped, in your favor! How fortuitous.</span>")
-				return TRUE
-		if(boonwoe == "Woe")
-			if(isliving(targets[1]))
-				var/mob/living/target = targets[1]
-				if(target.anti_magic_check(TRUE, TRUE))
-					return FALSE
-				target.apply_status_effect(/datum/status_effect/woe)
-				to_chat(target, "<span class='warning'>That bastard, that fool! Oh whatever shall you do.</span>")
-				return TRUE
-		revert_cast()
-		return FALSE
+/datum/status_effect/debuff/xylix/noc_woe
+	id = "noc tarot woe"
+	effectedstats = list(STATKEY_INT = -2, STATKEY_LCK = -1)
+	alert_type = /atom/movable/screen/alert/status_effect/debuff/xylix/noc_woe
 
-/datum/status_effect/boon
-	id = "xylixboon"
-	status_type = STATUS_EFFECT_UNIQUE
-	duration = 3 MINUTES
-	alert_type = /atom/movable/screen/alert/status_effect/boon
-	var/booneffect
+/atom/movable/screen/alert/status_effect/debuff/xylix/noc_woe
+	name = "The Star - Reversed"
+	icon_state = "nocdebuff"
 
-/atom/movable/screen/alert/status_effect/boon
-	name = "Xylix's Boon"
-	desc = "The scales feel tipped in my favor! How lucky. (You can cheat in coinflips/dice by holding a coin/dice in your offhand, and then right clicking the coin/dice while an empty hand is active!)"
-	icon_state = "asleep"
+/datum/status_effect/debuff/xylix/abyssor_woe
+	id = "abyssor tarot woe"
+	effectedstats = list(STATKEY_WIL = -1, STATKEY_CON = -1, STATKEY_LCK = -1)
+	alert_type = /atom/movable/screen/alert/status_effect/debuff/xylix/abyssor_woe
 
-/datum/status_effect/boon/on_apply()
-	. = ..()
-	booneffect = rand(1,3)
-	owner.change_stat(STATKEY_LCK, booneffect)
-	ADD_TRAIT(owner, TRAIT_BLACKLEG, MAGIC_TRAIT)
+/atom/movable/screen/alert/status_effect/debuff/xylix/abyssor_woe
+	name = "The Hermit - Reversed"
+	icon_state = "abyssordebuff"
 
-/datum/status_effect/boon/on_remove()
-	. = ..()
-	owner.change_stat(STATKEY_LCK, -booneffect)
-	REMOVE_TRAIT(owner, TRAIT_BLACKLEG, MAGIC_TRAIT)
+/datum/status_effect/debuff/xylix/dendor_woe
+	id = "dendor tarot woe"
+	effectedstats = list(STATKEY_PER = -1, STATKEY_INT = -1)
+	alert_type = /atom/movable/screen/alert/status_effect/debuff/xylix/dendor_woe
 
-/datum/status_effect/woe
-	id = "xylixwoe"
-	status_type = STATUS_EFFECT_UNIQUE
-	duration = 3 MINUTES
-	alert_type = /atom/movable/screen/alert/status_effect/woe
-	var/woeeffect
+/atom/movable/screen/alert/status_effect/debuff/xylix/dendor_woe
+	name = "The Tower - Upright"
+	icon_state = "dendordebuff"
 
-/atom/movable/screen/alert/status_effect/woe
-	name = "Xylix's Woe"
-	desc = "That damned fool has tipped the scales out of my favor, this day cannot get any worse..."
-	icon_state = "asleep"
+/datum/status_effect/debuff/xylix/ravox_woe
+	id = "ravox tarot woe"
+	effectedstats = list(STATKEY_STR = -1, STATKEY_LCK = -1)
+	alert_type = /atom/movable/screen/alert/status_effect/debuff/xylix/ravox_woe
 
-/datum/status_effect/woe/on_apply()
-	. = ..()
-	woeeffect = rand(-1,-3)
-	owner.change_stat(STATKEY_LCK, woeeffect)
-	ADD_TRAIT(owner, TRAIT_BAD_MOOD, MAGIC_TRAIT)
+/atom/movable/screen/alert/status_effect/debuff/xylix/ravox_woe
+	name = "Judgement - Reversed"
+	icon_state = "ravoxdebuff"
 
-/datum/status_effect/woe/on_remove()
-	. = ..()
-	owner.change_stat(STATKEY_LCK, -woeeffect)
-	REMOVE_TRAIT(owner, TRAIT_BAD_MOOD, MAGIC_TRAIT)
+/datum/status_effect/debuff/xylix/eora_woe
+	id = "eora tarot woe"
+	effectedstats = list(STATKEY_PER = -1, STATKEY_CON = -1, STATKEY_LCK = -1)
+	alert_type = /atom/movable/screen/alert/status_effect/debuff/xylix/eora_woe
+
+/atom/movable/screen/alert/status_effect/debuff/xylix/eora_woe
+	name = "The Lovers - Reversed"
+	icon_state = "eoradebuff"
+
+/datum/status_effect/debuff/xylix/xylix_woe
+	id = "xylix tarot woe"
+	effectedstats = list(STATKEY_LCK = -3)
+	alert_type = /atom/movable/screen/alert/status_effect/debuff/xylix/xylix_woe
+
+/atom/movable/screen/alert/status_effect/debuff/xylix/xylix_woe
+	name = "The Wheel of Fortune - Reversed"
+	icon_state = "xylixdebuff"
+
+/datum/status_effect/debuff/xylix/necra_woe
+	id = "necra tarot woe"
+	effectedstats = list(STATKEY_CON = -2, STATKEY_LCK = -1)
+	alert_type = /atom/movable/screen/alert/status_effect/debuff/xylix/necra_woe
+
+/atom/movable/screen/alert/status_effect/debuff/xylix/necra_woe
+	name = "Death - Upright"
+	icon_state = "necradebuff"
+
+/datum/status_effect/debuff/xylix/malum_woe
+	id = "malum tarot woe"
+	effectedstats = list(STATKEY_PER = -2, STATKEY_LCK = -1)
+	alert_type = /atom/movable/screen/alert/status_effect/debuff/xylix/malum_woe
+
+/atom/movable/screen/alert/status_effect/debuff/xylix/malum_woe
+	name = "The World - Reversed"
+	icon_state = "malumdebuff"
+
+/datum/status_effect/debuff/xylix/pestra_woe
+	id = "pestra tarot woe"
+	effectedstats = list(STATKEY_WIL = -2, STATKEY_LCK = -1)
+	alert_type = /atom/movable/screen/alert/status_effect/debuff/xylix/pestra_woe
+
+/atom/movable/screen/alert/status_effect/debuff/xylix/pestra_woe
+	name = "The Moon - Reversed"
+	icon_state = "pestradebuff"
+
+/datum/status_effect/debuff/xylix/psydon_woe
+	id = "psydon tarot woe"
+	effectedstats = list(STATKEY_CON = -2, STATKEY_LCK = -1)
+	alert_type = /atom/movable/screen/alert/status_effect/debuff/xylix/psydon_woe
+
+/atom/movable/screen/alert/status_effect/debuff/xylix/psydon_woe
+	name = "The Hanged Man - Reversed"
+	icon_state = "psydondebuff"
+
+/datum/status_effect/debuff/xylix/zizo_woe
+	id = "zizo tarot woe"
+	effectedstats = list(STATKEY_INT = -2, STATKEY_LCK = -1)
+	alert_type = /atom/movable/screen/alert/status_effect/debuff/xylix/zizo_woe
+
+/atom/movable/screen/alert/status_effect/debuff/xylix/zizo_woe
+	name = "Death - Reversed"
+	icon_state = "zizodebuff"
+
+/datum/status_effect/debuff/xylix/graggar_woe
+	id = "graggar tarot woe"
+	effectedstats = list(STATKEY_STR = -1, STATKEY_LCK = -1)
+	alert_type = /atom/movable/screen/alert/status_effect/debuff/xylix/graggar_woe
+
+/atom/movable/screen/alert/status_effect/debuff/xylix/graggar_woe
+	name = "The Devil - Upright"
+	icon_state = "graggardebuff"
+
+/datum/status_effect/debuff/xylix/matthios_woe
+	id = "matthios tarot woe"
+	effectedstats = list(STATKEY_SPD = -1, STATKEY_LCK = -1)
+	alert_type = /atom/movable/screen/alert/status_effect/debuff/xylix/matthios_woe
+
+/atom/movable/screen/alert/status_effect/debuff/xylix/matthios_woe
+	name = "The Magician - Reversed"
+	icon_state = "matthiosdebuff"
+
+/datum/status_effect/debuff/xylix/baotha_woe
+	id = "baotha tarot woe"
+	effectedstats = list(STATKEY_WIL = -2, STATKEY_LCK = -1)
+	alert_type = /atom/movable/screen/alert/status_effect/debuff/xylix/baotha_woe
+
+/atom/movable/screen/alert/status_effect/debuff/xylix/baotha_woe
+	name = "The Empress - Reversed"
+	icon_state = "baothadebuff"
+
+//END OF THE STATUS EFFECTS

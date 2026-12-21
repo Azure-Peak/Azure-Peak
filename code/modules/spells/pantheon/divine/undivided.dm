@@ -260,7 +260,7 @@
 	var/list/miracle_templar_bundle = list(
 		/datum/action/cooldown/spell/projectile/sacred_flame::name	=/datum/action/cooldown/spell/projectile/sacred_flame,
 		/datum/action/cooldown/spell/ravox/withstand::name			=/datum/action/cooldown/spell/ravox/withstand,
-		/obj/effect/proc_holder/spell/invoked/vendetta::name		=/obj/effect/proc_holder/spell/invoked/vendetta,
+		/datum/action/cooldown/spell/xylix/tarot::name				=/datum/action/cooldown/spell/xylix/tarot,
 		/datum/action/cooldown/spell/malum/hammerfall::name			=/datum/action/cooldown/spell/malum/hammerfall,
 	)
 

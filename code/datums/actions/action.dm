@@ -128,9 +128,15 @@
 /// Called when the on-screen button is clicked, for example.
 /datum/action/proc/Trigger(trigger_flags)
 	if(!IsAvailable())
-		return FALSE 
+		return FALSE
 	if(SEND_SIGNAL(src, COMSIG_ACTION_TRIGGER, src) & COMPONENT_ACTION_BLOCK_TRIGGER)
 		return FALSE
+	return TRUE
+
+/datum/action/proc/should_check_consciousness()
+	return TRUE
+
+/datum/action/proc/should_check_immobility()
 	return TRUE
 
 /// Whether our action is currently available to use or not
@@ -139,7 +145,7 @@
 		return FALSE
 	if((check_flags & AB_CHECK_HANDS_BLOCKED) && HAS_TRAIT(owner, TRAIT_HANDS_BLOCKED))
 		return FALSE
-	if((check_flags & AB_CHECK_IMMOBILE) && isliving(owner))
+	if((check_flags & AB_CHECK_IMMOBILE) && should_check_immobility() && isliving(owner))
 		var/mob/living/L = owner
 		if(L.incapacitated())
 			return FALSE
@@ -147,7 +153,7 @@
 		var/mob/living/L = owner
 		if(L.resting)
 			return FALSE
-	if((check_flags & AB_CHECK_CONSCIOUS) && owner.stat != CONSCIOUS)
+	if((check_flags & AB_CHECK_CONSCIOUS) && should_check_consciousness() && owner.stat != CONSCIOUS)
 		return FALSE
 	return TRUE
 

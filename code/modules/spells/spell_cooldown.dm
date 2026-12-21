@@ -136,6 +136,9 @@
 	/// Variable dictating if the spell will use turf based aim assist.
 	var/aim_assist = TRUE
 
+	/// Handles spells being able to be cast (in action.dm) while unconscious or immobile. Please use sparingly c:
+	var/cast_while_unconscious = FALSE
+	var/cast_while_immobile = FALSE
 
 	var/supports_fellowship_snap = FALSE
 	var/fellowship_snap = FALSE
@@ -385,6 +388,12 @@
 	if(charge_required && !click_to_activate)
 		return currently_charging
 	return ..()
+
+/datum/action/cooldown/spell/should_check_consciousness()
+	return !cast_while_unconscious
+
+/datum/action/cooldown/spell/should_check_immobility()
+	return !cast_while_immobile
 
 /datum/action/cooldown/spell/IsAvailable(feedback = FALSE)
 	return ..() && can_cast_spell(feedback = feedback)
