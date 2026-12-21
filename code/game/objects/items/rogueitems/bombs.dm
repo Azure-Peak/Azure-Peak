@@ -204,8 +204,7 @@
 /obj/item/explosive/fused/process()
 	if(!lit)
 		return PROCESS_KILL
-	if(--fuze <= 0)
-		detonate(TRUE)
+	if(--fuze <= 0 && detonate(TRUE))
 		return PROCESS_KILL
 
 /obj/item/explosive/fused/bottle
@@ -450,7 +449,7 @@
 	victim.apply_slowdown(9 SECONDS)
 	if(victim.STAINT <= 10 || victim.STAPER <= 10 || !victim.mind)
 		victim.Immobilize(5)
-		victim.emote(pick("huh","whimper","fwhine","gasp"))
+		victim.emote(pick("huh","whimper","fwhine","gasp","gulp","blink"))
 	payload.tripcrit = 50
 	payload.light()
 

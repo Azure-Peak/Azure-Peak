@@ -71056,22 +71056,7 @@
 /turf/open/transparent/openspace,
 /area/rogue/outdoors/beach/south/grim)
 "iAz" = (
-/obj/structure/closet/crate/roguecloset/lord{
-	lockid = "vault"
-	},
-/obj/item/clothing/suit/roguetown/armor/chainmail/hauberk,
-/obj/item/clothing/suit/roguetown/armor/plate/full,
-/obj/item/rogueweapon/sword/long/judgement{
-	name = "Judgement"
-	},
-/obj/item/clothing/head/roguetown/helmet/heavy/aventail,
-/obj/item/clothing/neck/roguetown/chaincoif/full,
-/obj/item/clothing/wrists/roguetown/bracers,
-/obj/item/clothing/gloves/roguetown/plate,
-/obj/item/clothing/under/roguetown/platelegs,
-/obj/item/storage/belt/rogue/leather/steel/tasset,
-/obj/item/clothing/shoes/roguetown/boots/armor,
-/obj/structure/rack/rogue/shelf,
+/obj/structure/closet/crate/roguecloset/lord/duke_preset,
 /turf/open/floor/rogue/ruinedwood/spiral,
 /area/rogue/indoors/town/manor/grim)
 "iAA" = (

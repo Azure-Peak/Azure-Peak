@@ -56,7 +56,7 @@
 	unset_after_click = FALSE
 	selectable_on_cooldown = TRUE
 
-	/// Primary resource type: SPELL_COST_NONE, SPELL_COST_STAMINA, SPELL_COST_ENERGY, SPELL_COST_DEVOTION
+	/// Primary resource type: SPELL_COST_NONE, SPELL_COST_STAMINA, SPELL_COST_ENERGY, SPELL_COST_DEVOTION, SPELL_COST_BLOOD
 	var/primary_resource_type = SPELL_COST_STAMINA
 	/// Primary resource cost to cast.
 	var/primary_resource_cost = 0
@@ -202,6 +202,8 @@
 	var/blocked_by_antimagic = TRUE
 	/// If TRUE, casting will -not- apply the combat tag (skips stealth reveal and rest interruption).
 	var/ignore_combat_tag = FALSE
+	/// If FALSE, casting does not end the caster's invisibility or sneaking.
+	var/breaks_invisibility = TRUE
 	/// If TRUE, spell charges on button press, then waits for a separate middle-click to cast.
 	/// If FALSE (default), spell uses hold-and-release: hold middle-click to charge, release to cast.
 	var/charge_then_click = FALSE
@@ -916,14 +918,15 @@
 				to_chat(owner, span_warning("My hands still tingle from holding a weapon - my arcyne conduits are disrupted! This spell is more exhausting than usual."))
 
 	// Break invisibility on spell cast, same as proc_holder spells
-	if(owner.mob_timers[MT_INVISIBILITY] > world.time)
-		owner.mob_timers[MT_INVISIBILITY] = world.time
-		owner.update_sneak_invis(reset = TRUE)
-	if(isliving(owner))
-		var/mob/living/L = owner
-		if(L.rogue_sneaking)
-			L.mob_timers[MT_FOUNDSNEAK] = world.time
-			L.update_sneak_invis(reset = TRUE)
+	if(breaks_invisibility)
+		if(owner.mob_timers[MT_INVISIBILITY] > world.time)
+			owner.mob_timers[MT_INVISIBILITY] = world.time
+			owner.update_sneak_invis(reset = TRUE)
+		if(isliving(owner))
+			var/mob/living/L = owner
+			if(L.rogue_sneaking)
+				L.mob_timers[MT_FOUNDSNEAK] = world.time
+				L.update_sneak_invis(reset = TRUE)
 
 	// Actually cast the spell. Main effects go here
 	var/cast_result = cast(target)
@@ -972,6 +975,9 @@
 
 	return TRUE
 
+/datum/action/cooldown/spell/proc/can_cast_cross_z()
+	return allow_cross_z
+
 /**
  * Actions done before the actual cast is called.
  * This is the last chance to cancel the spell from being cast.
@@ -995,7 +1001,7 @@
 		if(sig_return & SPELL_CANCEL_CAST)
 			return sig_return
 
-		if(!allow_cross_z)
+		if(!can_cast_cross_z())
 			var/turf/caster_t = get_turf(owner)
 			var/turf/target_t = get_turf(cast_on)
 			if(caster_t && target_t && caster_t.z != target_t.z)
@@ -1540,6 +1546,8 @@
 	var/s_cost = "[primary_resource_cost] stamina"
 	if(primary_resource_type == SPELL_COST_DEVOTION)
 		s_cost = "[primary_resource_cost] devotion"
+	else if(primary_resource_type == SPELL_COST_BLOOD)
+		s_cost = "[primary_resource_cost] blood"
 	else if(primary_resource_type == SPELL_COST_NONE)
 		s_cost = "None"
 
@@ -1576,7 +1584,7 @@
 	return TRUE
 
 /// Check if a specific resource type has enough to cover the cost.
-/// INT scaling applies to stamina and energy costs. Devotion passes through raw.
+/// INT scaling applies to stamina and energy costs. Devotion and blood pass through raw.
 /datum/action/cooldown/spell/proc/check_resource_available(resource_type, base_cost, feedback = TRUE)
 	var/mob/living/caster = owner
 	switch(resource_type)
@@ -1611,6 +1619,15 @@
 			if(!istype(H) || !H.devotion || H.devotion.devotion < base_cost)
 				if(feedback)
 					owner.balloon_alert(owner, "Devotion too weak!")
+				return FALSE
+			return TRUE
+
+		if(SPELL_COST_BLOOD)
+			if(base_cost <= 0)
+				return TRUE
+			if(caster.blood_volume - base_cost < BLOOD_VOLUME_BAD)
+				if(feedback)
+					owner.balloon_alert(owner, "Not enough blood!")
 				return FALSE
 			return TRUE
 
@@ -1663,7 +1680,7 @@
 	L.apply_status_effect(/datum/status_effect/buff/residual_focus, pool)
 
 /// Drain a specific resource type by the given base cost.
-/// INT scaling applies to stamina and energy. Devotion uses raw cost.
+/// INT scaling applies to stamina and energy. Devotion and blood use raw cost.
 /datum/action/cooldown/spell/proc/invoke_resource_cost(resource_type, base_cost)
 	if(resource_type == SPELL_COST_NONE)
 		return
@@ -1693,6 +1710,13 @@
 			if(!istype(H))
 				return
 			H.devotion?.update_devotion(-base_cost)
+			return base_cost
+
+		if(SPELL_COST_BLOOD)
+			if(base_cost <= 0)
+				return
+			var/mob/living/caster = owner
+			caster.blood_volume = max(0, caster.blood_volume - base_cost)
 			return base_cost
 
 /// Examine the spell when shift-clicking the action button.
@@ -1799,6 +1823,8 @@
 			return "Energy cost"
 		if(SPELL_COST_DEVOTION)
 			return "Devotion cost"
+		if(SPELL_COST_BLOOD)
+			return "Blood cost"
 	return "Cost"
 
 /// Builds the cooldown-related examine lines (headline + stat breakdown + remaining).

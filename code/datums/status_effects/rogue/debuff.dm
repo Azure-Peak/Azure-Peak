@@ -891,21 +891,9 @@
 	owner.remove_movespeed_modifier(MOVESPEED_ID_ENVENOMED)
 	return ..()
 
-/datum/status_effect/debuff/excomm
-	id = "Excommunicated!"
-	alert_type = /atom/movable/screen/alert/status_effect/debuff/excomm
-	effectedstats = list(STATKEY_LCK = -2, STATKEY_INT = -2, STATKEY_SPD = -1, STATKEY_WIL = -1, STATKEY_CON = -1)
-	duration = -1
-
-/atom/movable/screen/alert/status_effect/debuff/excomm
-	name = "Excommunicated!"
-	desc = "The Ten have forsaken me!"
-	icon_state = "excommunication"
-
 /datum/status_effect/debuff/apostasy
 	id = "Apostasy!"
 	alert_type = /atom/movable/screen/alert/status_effect/debuff/apostasy
-	effectedstats = list(STATKEY_LCK = -5, STATKEY_INT = -3, STATKEY_PER = -2 , STATKEY_SPD = -2, STATKEY_WIL = -2, STATKEY_CON = -2)
 	duration = -1
 	var/resistant = FALSE
 	var/original_devotion = 0
@@ -1117,6 +1105,8 @@
 			PM.backdrop(owner)
 			PM = locate(/atom/movable/screen/plane_master/game_world_above) in owner.client.screen
 			PM.backdrop(owner)
+			PM = locate(/atom/movable/screen/plane_master/canopy) in owner.client.screen
+			PM.backdrop(owner)
 
 /datum/status_effect/debuff/vampbite/on_remove()
 	. = ..()
@@ -1131,6 +1121,8 @@
 			PM = locate(/atom/movable/screen/plane_master/game_world_fov_hidden) in owner.client.screen
 			PM.backdrop(owner)
 			PM = locate(/atom/movable/screen/plane_master/game_world_above) in owner.client.screen
+			PM.backdrop(owner)
+			PM = locate(/atom/movable/screen/plane_master/canopy) in owner.client.screen
 			PM.backdrop(owner)
 
 /atom/movable/screen/alert/status_effect/debuff/vampbite

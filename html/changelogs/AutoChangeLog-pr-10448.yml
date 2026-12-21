@@ -1,0 +1,9 @@
+author: "WeNeedMorePhoron"
+delete-after: True
+changes:
+  - rscadd: "Gave steward / clerk a button to take from royal stockpile, one item at a time (I hate your wrists). On stockpile."
+  - rscadd: "Modified how market rarity / shortage interact to prevent shortage x fisher from going crazy. In short high rarity = multiple stock and will fill up the bar of shortage according to actual value."
+  - rscadd: "Made the market asymmetrical - 2x as much excessive stocks is drained everyday as supplied, this should make it so that playing as certain towner don't fuck your profit as much."
+  - rscadd: "Slightly lowered fish rarity"
+  - rscadd: "Adjusted certain market targets and how fishes work to better balance towner income sources."
+  - balance: "Adjusted fishing curve to make skills matter for the size of the fishes."
