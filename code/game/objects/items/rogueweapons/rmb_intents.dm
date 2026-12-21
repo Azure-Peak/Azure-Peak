@@ -236,7 +236,6 @@
 		H.update_stamina(8)
 
 	var/simple_ver = FALSE
-	var/anti_hspy_check = FALSE
 	if(H.devotion)
 		if(H.devotion.level > CLERIC_T1)
 			simple_ver = TRUE
