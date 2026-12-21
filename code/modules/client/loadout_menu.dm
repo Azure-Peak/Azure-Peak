@@ -196,7 +196,7 @@
 			else
 				// Open color picker modal with dye presets
 				var/current = meta[meta_key] || "#FFFFFF"
-				var/picked = tgui_color_picker(ui.user, "Choose color for [item_name]", "Loadout Item [title]", current, named_presets = COLOR_MAP)
+				var/picked = tgui_color_picker(ui.user, "Choose color for [item_name]", "Loadout Item [title]", current, named_presets = COLOR_MAP, theme = "parchment")
 				if(picked)
 					meta[meta_key] = picked
 			return TRUE

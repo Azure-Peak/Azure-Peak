@@ -1,19 +1,34 @@
-import { useState } from 'react';
+import { type CSSProperties, useState } from 'react';
 import {
   Box,
-  Button,
   DmIcon,
+  Icon,
   Input,
-  Section,
-  Stack,
   Table,
-  Tabs,
   TextArea,
 } from 'tgui-core/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
 import { useIncrementalLimit } from './common/IncrementalList';
+import {
+  BUTTON_BG,
+  FONT_BODY,
+  FONT_HEAD,
+  FONT_SMALL,
+  FONT_TITLE,
+  INK,
+  INK_FAINT,
+  INK_SOFT,
+  inkButtonStyle,
+  PARCHMENT_SHADOW,
+  SEAL_AMBER,
+  SEAL_GREEN,
+  SEAL_RED,
+  SERIF,
+  TITLE,
+  tocLinkStyle,
+} from './common/parchment';
 
 type PreviewLayer = {
   icon: string;
@@ -34,6 +49,8 @@ type LoadoutItem = {
 const ITEM_ICON_SIZE = '32px';
 const ALL_CATEGORY = 'All';
 const CATEGORY_SIDEBAR_WIDTH = '150px';
+const WINDOW_WIDTH = 900;
+const WINDOW_HEIGHT = 600;
 const CATEGORY_ORDER = [
   'Hats',
   'Cloaks',
@@ -49,6 +66,9 @@ const CATEGORY_ORDER = [
   'Donator',
 ];
 
+const ACTIVE_BG = 'var(--p-tab-active-bg)';
+const CARD_BG = 'var(--p-card-bg)';
+
 const categoryRank = (category: string) => {
   const rank = CATEGORY_ORDER.indexOf(category);
   return rank === -1 ? CATEGORY_ORDER.length : rank;
@@ -56,7 +76,82 @@ const categoryRank = (category: string) => {
 
 const compareCategories = (a: string, b: string) =>
   categoryRank(a) - categoryRank(b) || a.localeCompare(b);
-const WINDOW_WIDTH = 900;
+
+const layoutStyle: CSSProperties = {
+  display: 'flex',
+  flexDirection: 'column',
+  height: '100%',
+  fontFamily: SERIF,
+  fontSize: FONT_BODY,
+  color: INK,
+};
+
+const toolbarStyle: CSSProperties = {
+  display: 'flex',
+  alignItems: 'center',
+  gap: '6px',
+  padding: '8px 10px',
+  borderBottom: `1px solid ${INK_FAINT}`,
+};
+
+const sidebarStyle: CSSProperties = {
+  flex: `0 0 ${CATEGORY_SIDEBAR_WIDTH}`,
+  overflowY: 'auto',
+  borderRight: `1px solid ${INK_FAINT}`,
+};
+
+const categoryLinkStyle = (active: boolean): CSSProperties => ({
+  ...tocLinkStyle(active),
+  display: 'flex',
+  justifyContent: 'space-between',
+  fontSize: FONT_BODY,
+  padding: '3px 8px',
+});
+
+const toggleStyle = (active: boolean): CSSProperties => ({
+  ...inkButtonStyle({ color: active ? INK : INK_SOFT }),
+  background: active ? ACTIVE_BG : BUTTON_BG,
+  whiteSpace: 'nowrap',
+});
+
+const headerCellStyle: CSSProperties = {
+  color: SEAL_AMBER,
+  fontSize: FONT_SMALL,
+  fontWeight: 'bold',
+  textTransform: 'uppercase',
+  letterSpacing: '0.05em',
+  borderBottom: `1px solid ${INK_FAINT}`,
+  padding: '6px 6px 2px 6px',
+};
+
+const dividerCellStyle: CSSProperties = {
+  color: TITLE,
+  fontSize: FONT_TITLE,
+  fontWeight: 'bold',
+  borderBottom: `1px solid ${INK_FAINT}`,
+  padding: '10px 6px 2px 6px',
+};
+
+const previewBoxStyle: CSSProperties = {
+  background: BUTTON_BG,
+  border: `1px solid ${INK_FAINT}`,
+  borderRadius: '2px',
+  padding: '1px 4px',
+};
+
+const footerStyle: CSSProperties = {
+  display: 'flex',
+  alignItems: 'center',
+  gap: '10px',
+  padding: '6px 10px',
+  borderTop: `1px solid ${INK_FAINT}`,
+};
+
+const noteStyle: CSSProperties = {
+  color: INK_SOFT,
+  fontSize: FONT_SMALL,
+  fontStyle: 'italic',
+};
 
 const tintKey = (color: string | null): string | null => {
   if (!color) {
@@ -150,18 +245,25 @@ export const LoadoutMenu = () => {
 
   if (!data.categories || !data.items) {
     return (
-      <Window width={WINDOW_WIDTH} height={600}>
+      <Window width={WINDOW_WIDTH} height={WINDOW_HEIGHT} theme="parchment">
         <Window.Content>
-          <Stack align="center" justify="center" fill>
-            <Stack.Item fontSize={1.5}>Loading loadout data...</Stack.Item>
-          </Stack>
+          <div
+            style={{
+              ...layoutStyle,
+              alignItems: 'center',
+              justifyContent: 'center',
+              fontSize: FONT_HEAD,
+            }}
+          >
+            Loading loadout data...
+          </div>
         </Window.Content>
       </Window>
     );
   }
 
   return (
-    <Window width={WINDOW_WIDTH} height={600}>
+    <Window width={WINDOW_WIDTH} height={WINDOW_HEIGHT} theme="parchment">
       <Window.Content>
         <LoadoutDisplay />
       </Window.Content>
@@ -183,7 +285,7 @@ const ColorSwatch = (props: {
       marginLeft: '3px',
       backgroundColor: props.color,
       display: 'inline-block',
-      border: '1px solid rgba(255,255,255,0.3)',
+      border: `1px solid ${INK_SOFT}`,
       borderRadius: '2px',
       verticalAlign: 'middle',
       cursor: props.onClick ? 'pointer' : undefined,
@@ -212,13 +314,13 @@ const ColorLink = (props: {
           act(action, { name: itemName });
         }}
       >
-        <Box inline color="label" mr={0.5}>
+        <Box inline color={INK_SOFT} mr={0.5}>
           {label}:
         </Box>
         {currentColor ? (
           <ColorSwatch color={currentColor} size={1} />
         ) : (
-          <Box inline color="average" fontSize={0.85}>
+          <Box inline italic color={INK_FAINT} fontSize={FONT_SMALL}>
             None
           </Box>
         )}
@@ -226,9 +328,9 @@ const ColorLink = (props: {
       {currentColor && (
         <Box
           inline
-          color="bad"
+          color={SEAL_RED}
           ml={0.5}
-          fontSize={0.8}
+          fontSize={FONT_SMALL}
           style={{ cursor: 'pointer' }}
           onClick={(e: React.MouseEvent) => {
             e.stopPropagation();
@@ -271,8 +373,8 @@ const TweakRow = (props: {
           pl={0.75}
           py={0.3}
           style={{
-            background: 'rgba(255,255,255,0.04)',
-            borderLeft: '2px solid rgba(80,200,120,0.5)',
+            background: CARD_BG,
+            borderLeft: `2px solid ${SEAL_GREEN}`,
           }}
         >
           {/* Line 1: Color channels */}
@@ -303,16 +405,13 @@ const TweakRow = (props: {
           {/* Line 2: Custom name */}
           <Box>
             <Box inline mr={1}>
-              <Box inline color="label" mr={0.5}>
+              <Box inline color={INK_SOFT} mr={0.5}>
                 Name:
               </Box>
               {preview ? (
                 <Box
                   as="span"
-                  style={{
-                    backgroundColor: 'var(--color-base-end)',
-                    border: '2px solid var(--section-separator-color)',
-                  }}
+                  style={previewBoxStyle}
                   // biome-ignore lint/security/noDangerouslySetInnerHtml: encoded in DM
                   dangerouslySetInnerHTML={{
                     // yes yes i know. this is output from the markdown processor and is presanitized
@@ -334,15 +433,12 @@ const TweakRow = (props: {
           </Box>
           {/* Line 3: Custom desc (full width textarea) */}
           <Box mt={0.3}>
-            <Box color="label" mb={0.3}>
+            <Box color={INK_SOFT} mb={0.3}>
               Description (max 1024 chars):
             </Box>
             {preview ? (
               <Box
-                style={{
-                  backgroundColor: 'var(--color-base-end)',
-                  border: '2px solid var(--section-separator-color)',
-                }}
+                style={previewBoxStyle}
                 overflowY="scroll"
                 height="60px"
                 // biome-ignore lint/security/noDangerouslySetInnerHtml: encoded in DM
@@ -382,31 +478,36 @@ const ClearAllButton = (props: { selectedCount: number }) => {
 
   if (confirming) {
     return (
-      <Box inline>
-        <Box inline color="bad" bold mr={1}>
+      <Box inline nowrap>
+        <Box inline bold color={SEAL_RED} mr={1}>
           Are you sure?
         </Box>
-        <Button
-          icon="trash"
-          color="bad"
+        <button
+          type="button"
+          style={inkButtonStyle({ color: SEAL_RED })}
           onClick={() => {
             act('clear_all');
             setConfirming(false);
           }}
         >
+          <Icon name="trash" mr={0.5} />
           Yes, clear all
-        </Button>
-        <Button ml={0.5} onClick={() => setConfirming(false)}>
+        </button>
+        <button
+          type="button"
+          style={{ ...inkButtonStyle(), marginLeft: '4px' }}
+          onClick={() => setConfirming(false)}
+        >
           Cancel
-        </Button>
+        </button>
       </Box>
     );
   }
 
   return (
-    <Button
-      icon="trash"
-      color="bad"
+    <button
+      type="button"
+      style={{ ...inkButtonStyle({ color: SEAL_RED }), whiteSpace: 'nowrap' }}
       onClick={() => {
         if (needsConfirm) {
           setConfirming(true);
@@ -415,25 +516,53 @@ const ClearAllButton = (props: { selectedCount: number }) => {
         }
       }}
     >
+      <Icon name="trash" mr={0.5} />
       Clear All ({props.selectedCount})
-    </Button>
+    </button>
   );
 };
 
 const ListDivider = (props: { label: string }) => (
   <Table.Row>
-    <Table.Cell
-      colSpan={3}
-      bold
-      color="label"
-      pt={0.75}
-      pb={0.25}
-      pl={0.5}
-      style={{ borderBottom: '1px solid rgba(255,255,255,0.15)' }}
-    >
+    <Table.Cell colSpan={3} style={dividerCellStyle}>
       {props.label}
     </Table.Cell>
   </Table.Row>
+);
+
+const CategoryLink = (props: {
+  label: string;
+  count: number;
+  active: boolean;
+  onClick: () => void;
+}) => (
+  <button
+    type="button"
+    className="toc-link"
+    style={categoryLinkStyle(props.active)}
+    onClick={props.onClick}
+  >
+    <span>{props.label}</span>
+    {props.count > 0 && (
+      <span style={{ color: SEAL_GREEN, fontWeight: 'bold' }}>
+        {props.count}
+      </span>
+    )}
+  </button>
+);
+
+const ToggleButton = (props: {
+  label: string;
+  active: boolean;
+  onClick: () => void;
+}) => (
+  <button
+    type="button"
+    style={toggleStyle(props.active)}
+    onClick={props.onClick}
+  >
+    {props.active ? '\u2713' : '\u25CB'} {props.label}
+  </button>
 );
 
 const LoadoutDisplay = () => {
@@ -519,264 +648,229 @@ const LoadoutDisplay = () => {
       );
 
   return (
-    <Stack fill vertical>
+    <div style={layoutStyle}>
       {/* Search bar, preview toggle */}
-      <Stack.Item>
-        <Stack fill>
-          <Stack.Item grow>
-            <Input
-              fluid
-              placeholder="Search items..."
-              value={search}
-              onChange={(val) => setSearch(val)}
+      <div style={toolbarStyle}>
+        <div style={{ flex: 1 }}>
+          <Input
+            fluid
+            placeholder="Search items..."
+            value={search}
+            onChange={(val) => setSearch(val)}
+          />
+        </div>
+        <ToggleButton
+          label="Selected First"
+          active={selectedFirst}
+          onClick={() => setSelectedFirst(!selectedFirst)}
+        />
+        <ToggleButton
+          label="Compact"
+          active={compact}
+          onClick={() => setCompact(!compact)}
+        />
+        <ToggleButton
+          label="Preview Text"
+          active={previewText}
+          onClick={() => setPreviewText(!previewText)}
+        />
+      </div>
+
+      <div style={{ display: 'flex', flex: 1, minHeight: 0 }}>
+        <div style={sidebarStyle}>
+          <CategoryLink
+            label={ALL_CATEGORY}
+            count={totalSelected}
+            active={currentCategory === ALL_CATEGORY}
+            onClick={() => setActiveCategory(ALL_CATEGORY)}
+          />
+          {sortedCategories.map((cat) => (
+            <CategoryLink
+              key={cat}
+              label={cat}
+              count={categoryCounts[cat] || 0}
+              active={currentCategory === cat}
+              onClick={() => setActiveCategory(cat)}
             />
-          </Stack.Item>
-          <Stack.Item>
-            <Button
-              color="good"
-              fontSize={1.1}
-              onClick={() => setSelectedFirst(!selectedFirst)}
-            >
-              {selectedFirst ? '\u2713' : '\u25CB'} Selected First
-            </Button>
-          </Stack.Item>
-          <Stack.Item>
-            <Button
-              color="good"
-              fontSize={1.1}
-              onClick={() => setCompact(!compact)}
-            >
-              {compact ? '\u2713' : '\u25CB'} Compact
-            </Button>
-          </Stack.Item>
-          <Stack.Item>
-            <Button
-              color="good"
-              fontSize={1.1}
-              onClick={() => setPreviewText(!previewText)}
-            >
-              {previewText ? '\u2713' : '\u25CB'} Preview Text
-            </Button>
-          </Stack.Item>
-        </Stack>
-      </Stack.Item>
-
-      <Stack.Item grow>
-        <Stack fill>
-          <Stack.Item width={CATEGORY_SIDEBAR_WIDTH}>
-            <Section fill scrollable fitted>
-              <Tabs vertical>
-                <Tabs.Tab
-                  selected={currentCategory === ALL_CATEGORY}
-                  onClick={() => setActiveCategory(ALL_CATEGORY)}
-                  rightSlot={totalSelected > 0 && totalSelected}
+          ))}
+        </div>
+        {/* Items table */}
+        <div style={{ flex: 1, minWidth: 0, overflowY: 'auto' }}>
+          {tintKeys.length > 0 && <TintFilters keys={tintKeys} />}
+          {displayItems.length === 0 ? (
+            <Box italic color={INK_SOFT} textAlign="center" mt={2}>
+              No items found.
+            </Box>
+          ) : (
+            <Table>
+              <Table.Row header>
+                <Table.Cell style={{ ...headerCellStyle, paddingLeft: '30px' }}>
+                  Name
+                </Table.Cell>
+                <Table.Cell
+                  collapsing
+                  textAlign="center"
+                  style={headerCellStyle}
                 >
-                  {ALL_CATEGORY}
-                </Tabs.Tab>
-                {sortedCategories.map((cat) => {
-                  const count = categoryCounts[cat] || 0;
-                  return (
-                    <Tabs.Tab
-                      key={cat}
-                      selected={currentCategory === cat}
-                      onClick={() => setActiveCategory(cat)}
-                      rightSlot={count > 0 && count}
-                    >
-                      {cat}
-                    </Tabs.Tab>
-                  );
-                })}
-              </Tabs>
-            </Section>
-          </Stack.Item>
-          {/* Items table */}
-          <Stack.Item grow basis={0}>
-            <Section fill scrollable fitted>
-              {tintKeys.length > 0 && <TintFilters keys={tintKeys} />}
-              {displayItems.length === 0 ? (
-                <Box color="label" textAlign="center" mt={2}>
-                  No items found.
-                </Box>
-              ) : (
-                <Table>
-                  <Table.Row header>
-                    <Table.Cell pl={2.5}>Name</Table.Cell>
-                    <Table.Cell collapsing textAlign="center">
-                      Cost
-                    </Table.Cell>
-                    <Table.Cell>Description</Table.Cell>
-                  </Table.Row>
-                  {displayItems.slice(0, limit).flatMap((item, index) => {
-                    const isSelected = selectedNames.has(item.name);
-                    const meta = selectedMap.get(item.name);
-                    const pinnedCount = pinnedItems.length;
+                  Cost
+                </Table.Cell>
+                <Table.Cell style={headerCellStyle}>Description</Table.Cell>
+              </Table.Row>
+              {displayItems.slice(0, limit).flatMap((item, index) => {
+                const isSelected = selectedNames.has(item.name);
+                const meta = selectedMap.get(item.name);
+                const pinnedCount = pinnedItems.length;
 
-                    return [
-                      pinnedCount > 0 && index === 0 && (
-                        <ListDivider
-                          key="divider_selected"
-                          label={`Selected (${pinnedCount})`}
-                        />
-                      ),
-                      pinnedCount > 0 && index === pinnedCount && (
-                        <ListDivider key="divider_rest" label="Not Selected" />
-                      ),
-                      <Table.Row
-                        key={item.name}
-                        className="candystripe"
+                return [
+                  pinnedCount > 0 && index === 0 && (
+                    <ListDivider
+                      key="divider_selected"
+                      label={`Selected (${pinnedCount})`}
+                    />
+                  ),
+                  pinnedCount > 0 && index === pinnedCount && (
+                    <ListDivider key="divider_rest" label="Not Selected" />
+                  ),
+                  <Table.Row
+                    key={item.name}
+                    style={{
+                      cursor: 'pointer',
+                      verticalAlign: 'middle',
+                      borderBottom: `1px dashed ${PARCHMENT_SHADOW}`,
+                      background: isSelected ? CARD_BG : undefined,
+                      userSelect: 'none',
+                    }}
+                    onClick={() => act('toggle_item', { name: item.name })}
+                  >
+                    <Table.Cell py={0.4}>
+                      <Box
                         style={{
-                          cursor: 'pointer',
-                          verticalAlign: 'middle',
-                          borderBottom: '1px solid rgba(255,255,255,0.07)',
+                          display: 'flex',
+                          alignItems: compact ? 'baseline' : 'center',
                         }}
-                        onClick={() => act('toggle_item', { name: item.name })}
                       >
-                        <Table.Cell py={0.4}>
-                          <Box
-                            style={{
-                              display: 'flex',
-                              alignItems: compact ? 'baseline' : 'center',
-                            }}
-                          >
-                            <Box
-                              inline
-                              width={1.2}
-                              textAlign="center"
-                              bold
-                              color={isSelected ? 'good' : 'label'}
-                              style={{ flexShrink: 0 }}
-                            >
-                              {isSelected ? '\u2713' : '\u25CB'}
-                            </Box>
-                            {!compact && (
-                              <ItemIcon layers={item.preview_layers} />
-                            )}
-                            <Box bold={isSelected} fontSize={0.9} py={0.5}>
-                              {item.name}
-                              {isSelected &&
-                                (meta?.color ||
-                                  meta?.detail_color ||
-                                  meta?.altdetail_color) && (
-                                  <Box inline ml={0.5}>
-                                    {meta?.color && (
-                                      <ColorSwatch color={meta.color} />
-                                    )}
-                                    {meta?.detail_color && (
-                                      <ColorSwatch color={meta.detail_color} />
-                                    )}
-                                    {meta?.altdetail_color && (
-                                      <ColorSwatch
-                                        color={meta.altdetail_color}
-                                      />
-                                    )}
-                                  </Box>
+                        <Box
+                          inline
+                          width={1.2}
+                          textAlign="center"
+                          bold
+                          color={isSelected ? SEAL_GREEN : INK_FAINT}
+                          style={{ flexShrink: 0 }}
+                        >
+                          {isSelected ? '\u2713' : '\u25CB'}
+                        </Box>
+                        {!compact && <ItemIcon layers={item.preview_layers} />}
+                        <Box bold={isSelected} py={0.5}>
+                          {item.name}
+                          {isSelected &&
+                            (meta?.color ||
+                              meta?.detail_color ||
+                              meta?.altdetail_color) && (
+                              <Box inline ml={0.5}>
+                                {meta?.color && (
+                                  <ColorSwatch color={meta.color} />
                                 )}
-                            </Box>
-                          </Box>
-                        </Table.Cell>
-                        <Table.Cell collapsing color="label" textAlign="center">
-                          {item.cost}pt
-                          {item.triumph_cost ? (
-                            <Box color="gold" bold fontSize={0.85}>
-                              {item.triumph_cost} tri
-                            </Box>
-                          ) : null}
-                        </Table.Cell>
-                        <Table.Cell color="label" fontSize={0.9}>
-                          {item.desc}
-                        </Table.Cell>
-                      </Table.Row>,
-                      isSelected && (
-                        <TweakRow
-                          key={`${item.name}_tweak`}
-                          itemName={item.name}
-                          meta={meta}
-                          colorChannels={
-                            channelsMap.get(item.name) || ['primary']
-                          }
-                          preview={previewText}
-                        />
-                      ),
-                    ];
-                  })}
-                </Table>
-              )}
-              {sentinel}
-            </Section>
-          </Stack.Item>
-        </Stack>
-      </Stack.Item>
+                                {meta?.detail_color && (
+                                  <ColorSwatch color={meta.detail_color} />
+                                )}
+                                {meta?.altdetail_color && (
+                                  <ColorSwatch color={meta.altdetail_color} />
+                                )}
+                              </Box>
+                            )}
+                        </Box>
+                      </Box>
+                    </Table.Cell>
+                    <Table.Cell collapsing color={INK_SOFT} textAlign="center">
+                      {item.cost}pt
+                      {item.triumph_cost ? (
+                        <Box color={SEAL_AMBER} bold fontSize={FONT_SMALL}>
+                          {item.triumph_cost} tri
+                        </Box>
+                      ) : null}
+                    </Table.Cell>
+                    <Table.Cell color={INK_SOFT}>{item.desc}</Table.Cell>
+                  </Table.Row>,
+                  isSelected && (
+                    <TweakRow
+                      key={`${item.name}_tweak`}
+                      itemName={item.name}
+                      meta={meta}
+                      colorChannels={channelsMap.get(item.name) || ['primary']}
+                      preview={previewText}
+                    />
+                  ),
+                ];
+              })}
+            </Table>
+          )}
+          {sentinel}
+        </div>
+      </div>
 
       {/* Footer: budget + confirm */}
-      <Stack.Item>
-        <Box px={1} py={0.25}>
-          <Stack align="center">
-            <Stack.Item>
-              <ClearAllButton selectedCount={selected.length} />
-            </Stack.Item>
-            <Stack.Item grow>
-              <Box
-                inline
-                bold
-                fontSize={0.95}
-                color={total_cost >= max_points ? 'bad' : undefined}
-                mr={1.5}
-              >
-                Budget: {total_cost}/{max_points}
-              </Box>
-              <Box
-                inline
-                bold
-                fontSize={0.95}
-                color={
-                  effective_triumph_cost > player_triumphs ? 'bad' : 'gold'
-                }
-                mr={1.5}
-              >
-                Triumphs:{' '}
-                {is_donator &&
-                triumph_discount > 0 &&
-                total_triumph_cost > 0 ? (
-                  <>
-                    {total_triumph_cost}
-                    <Box inline color="green" ml={0.5}>
-                      (-{Math.min(triumph_discount, total_triumph_cost)} free)
-                    </Box>
-                    {' = '}
-                    {effective_triumph_cost}/{player_triumphs}
-                  </>
-                ) : (
-                  <>
-                    {effective_triumph_cost}/{player_triumphs}
-                  </>
-                )}
-              </Box>
-              {!!is_donator && (
-                <Box inline bold fontSize={0.85} color="gold" mr={1.5}>
-                  <Box inline mr={0.5}>
-                    &#9733;
-                  </Box>
-                  Donator - +{donator_bonus} budget, {triumph_discount} TRI free
+      <div style={footerStyle}>
+        <ClearAllButton selectedCount={selected.length} />
+        <div style={{ flex: 1, minWidth: 0 }}>
+          <Box
+            inline
+            bold
+            color={total_cost >= max_points ? SEAL_RED : INK}
+            mr={1.5}
+          >
+            Budget: {total_cost}/{max_points}
+          </Box>
+          <Box
+            inline
+            bold
+            color={
+              effective_triumph_cost > player_triumphs ? SEAL_RED : SEAL_AMBER
+            }
+            mr={1.5}
+          >
+            Triumphs:{' '}
+            {is_donator && triumph_discount > 0 && total_triumph_cost > 0 ? (
+              <>
+                {total_triumph_cost}
+                <Box inline color={SEAL_GREEN} ml={0.5}>
+                  (-{Math.min(triumph_discount, total_triumph_cost)} free)
                 </Box>
-              )}
-              <Box inline color="label" fontSize={0.85}>
-                Free loadout items cannot be sold, smelted, or salvaged. Triumph
-                items are exempt.
+                {' = '}
+                {effective_triumph_cost}/{player_triumphs}
+              </>
+            ) : (
+              <>
+                {effective_triumph_cost}/{player_triumphs}
+              </>
+            )}
+          </Box>
+          {!!is_donator && (
+            <Box inline bold color={SEAL_AMBER} mr={1.5}>
+              <Box inline mr={0.5}>
+                &#9733;
               </Box>
-            </Stack.Item>
-            <Stack.Item>
-              <Button
-                icon="check"
-                color="good"
-                fontSize={1.1}
-                onClick={() => act('confirm')}
-              >
-                Confirm
-              </Button>
-            </Stack.Item>
-          </Stack>
-        </Box>
-      </Stack.Item>
-    </Stack>
+              Donator - +{donator_bonus} budget, {triumph_discount} TRI free
+            </Box>
+          )}
+          <div style={noteStyle}>
+            Free loadout items cannot be sold, smelted, or salvaged. Triumph
+            items are exempt.
+          </div>
+        </div>
+        <button
+          type="button"
+          style={{
+            ...inkButtonStyle({ color: SEAL_GREEN }),
+            fontSize: FONT_HEAD,
+            padding: '4px 14px',
+            whiteSpace: 'nowrap',
+          }}
+          onClick={() => act('confirm')}
+        >
+          <Icon name="check" mr={0.5} />
+          Confirm
+        </button>
+      </div>
+    </div>
   );
 };
