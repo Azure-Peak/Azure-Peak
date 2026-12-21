@@ -535,12 +535,12 @@
 						playsound(src.loc, 'sound/items/fishing_plouf.ogg', 100, TRUE)
 						if(!do_after(user,ow, target = target))
 							if(ispath(A, /mob/living))
-								source.simple_dispense_reward(A, water, water)
+								source.simple_dispense_reward(A, water, water, user)
 								if(!ispath(A, /mob/living/simple_animal/hostile/retaliate/rogue/mudcrab))
 									user.playsound_local(src, pick('sound/misc/jumpscare (1).ogg','sound/misc/jumpscare (2).ogg','sound/misc/jumpscare (3).ogg','sound/misc/jumpscare (4).ogg'), 100)
 								user.mind.add_sleep_experience(/datum/skill/labor/fishing, fisherman.STAINT*2) // High risk high reward
 							else
-								source.simple_dispense_reward(A, user.loc, water)
+								source.simple_dispense_reward(A, user.loc, water, user)
 								teleport_to_dream(user, 10000, 1)
 								to_chat(user, "<span class='warning'>Pull 'em in!</span>")
 								user.mind.add_sleep_experience(/datum/skill/labor/fishing, round(fisherman.STAINT, 2), FALSE) // Level up!
