@@ -613,7 +613,6 @@ GLOBAL_LIST_INIT(convert_incantations, list(
 		if(new_convert.real_name in GLOB.excommunicated_players)
 			GLOB.excommunicated_players -= new_convert.real_name
 		REMOVE_TRAIT(new_convert, TRAIT_EXCOMMUNICATED, TRAIT_GENERIC)
-		new_convert.remove_status_effect(/datum/status_effect/debuff/excomm)
 		new_convert.remove_stress(/datum/stressevent/excommunicated)
 
 	// Save devotion state
@@ -699,7 +698,6 @@ GLOBAL_LIST_INIT(convert_incantations, list(
 		if(new_convert.real_name in GLOB.excommunicated_players)
 			GLOB.excommunicated_players -= new_convert.real_name
 			absolved = TRUE
-		new_convert.remove_status_effect(/datum/status_effect/debuff/excomm)
 		new_convert.remove_stress(/datum/stressevent/apostasy)
 		new_convert.remove_stress(/datum/stressevent/excommunicated)
 
