@@ -68,6 +68,14 @@
 		/datum/magic_aspect/pseudo/spellblade,
 		/datum/magic_aspect/pseudo/spellfist,
 	)
+	var/static/list/mirrored_vices = list(
+		/datum/charflaw/noeyer,
+		/datum/charflaw/noeyel,
+		/datum/charflaw/noeyeall,
+		/datum/charflaw/colorblind,
+		/datum/charflaw/limbloss/arm_r,
+		/datum/charflaw/limbloss/arm_l,
+	)
 
 /mob/living/carbon/human/species/human/northern/doppelganger/Destroy()
 	release_form()
@@ -185,6 +193,7 @@
 	for(var/obj/item/shroud_item in get_equipped_items(TRUE) + held_items)
 		qdel(shroud_item)
 	mirror_body(target)
+	mirror_vices(target)
 	mirror_traits(target)
 	mirror_training(target)
 	forms_worn += copied_name
@@ -355,6 +364,14 @@
 	STAINT = target.STAINT
 	STALUC = target.STALUC
 	recalculate_pain_threshold()
+
+/mob/living/carbon/human/species/human/northern/doppelganger/proc/mirror_vices(mob/living/carbon/human/target)
+	for(var/datum/charflaw/their_vice in target.charflaws)
+		if(!(their_vice.type in mirrored_vices) || has_flaw(their_vice.type))
+			continue
+		var/datum/charflaw/our_vice = new their_vice.type()
+		charflaws += our_vice
+		our_vice.apply_body(src)
 
 /mob/living/carbon/human/species/human/northern/doppelganger/proc/mirror_traits(mob/living/carbon/human/target, dressed = FALSE)
 	var/static/list/copied_sources = list(JOB_TRAIT, TRAIT_VIRTUE, TRAIT_GENERIC)
