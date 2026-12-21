@@ -56,7 +56,7 @@
 
 	for(var/item_name as anything in GLOB.loadout_items_by_name)
 		var/datum/loadout_item/LI = GLOB.loadout_items_by_name[item_name]
-		if(LI.donoritem && !LI.donator_ckey_check(user.ckey, user?.client))
+		if(!can_use_item(LI))
 			continue
 
 		var/cat = LI.sort_category
@@ -69,9 +69,6 @@
 		var/list/preview_layers
 		if(ispath(LI.path, /obj/item))
 			preview_layers = preview_layers_for(LI.path)
-
-		if(LI.name == "Parent loadout datum")
-			continue
 
 		items += list(list(
 			"name" = LI.name,
@@ -86,11 +83,48 @@
 	var/tier = donator_tier()
 	data["categories"] = categories
 	data["items"] = items
-	data["max_points"] = LOADOUT_MAX_POINTS + donator_loadout_bonus(tier)
+	data["max_points"] = max_points()
 	data["is_donator"] = tier > DONATOR_TIER_NONE
 	data["triumph_discount"] = donator_triumph_discount(tier)
 	data["donator_bonus"] = donator_loadout_bonus(tier)
 	return data
+
+/datum/loadout_menu/proc/max_points()
+	return LOADOUT_MAX_POINTS + donator_loadout_bonus(donator_tier())
+
+/datum/loadout_menu/proc/gear_cost(list/items)
+	. = 0
+	for(var/item_name in items)
+		var/datum/loadout_item/LI = GLOB.loadout_items_by_name[item_name]
+		if(LI)
+			. += LI.cost
+
+/datum/loadout_menu/proc/can_use_item(datum/loadout_item/LI)
+	if(!istype(LI) || LI.name == "Parent loadout datum")
+		return FALSE
+	if(LI.donoritem && !LI.donator_ckey_check(owner?.ckey, owner))
+		return FALSE
+	return TRUE
+
+/datum/loadout_menu/proc/apply_custom_name(list/meta, custom_name)
+	custom_name = istext(custom_name) ? replacetext(custom_name, "\n", "") : null
+	if(!custom_name)
+		meta -= "custom_name"
+		meta -= "custom_name_parsed"
+		return
+	meta["custom_name"] = copytext(custom_name, 1, LOADOUT_MAX_NAME_LEN + 1)
+	meta["custom_name_parsed"] = parsemarkdown_basic(html_encode(meta["custom_name"]), limited = TRUE)
+	if(findtext(meta["custom_name_parsed"], "\\improper") == 1) // \improper at the start of a string - convert it to a byond macro
+		meta["custom_name_parsed"] = ("\improper"+copytext(meta["custom_name_parsed"], 10)) // this is useful for when you have lowercase text encased in markdown tags
+
+/datum/loadout_menu/proc/apply_custom_desc(list/meta, custom_desc)
+	if(!istext(custom_desc) || !custom_desc)
+		meta -= "custom_desc"
+		meta -= "custom_desc_parsed"
+		return
+	meta["custom_desc"] = copytext(custom_desc, 1, LOADOUT_MAX_DESC_LEN + 1)
+	meta["custom_desc_parsed"] = parsemarkdown_basic(html_encode(meta["custom_desc"]))
+	meta["custom_desc_parsed"] = replacetext(meta["custom_desc_parsed"], "\n", "<br/>") // markdown processor eats newlines otherwise
 
 /datum/loadout_menu/proc/has_channel(datum/loadout_item/LI, channel)
 	if(channel == "primary")
@@ -194,22 +228,14 @@
 	switch(action)
 		if("toggle_item")
 			var/item_name = params["name"]
-			if(!item_name)
+			if(!istext(item_name))
 				return TRUE
 			if(item_name in gear_list)
 				gear_list -= item_name
-			else
-				var/datum/loadout_item/LI = GLOB.loadout_items_by_name[item_name]
-				if(!LI)
-					return TRUE
-				var/total_cost = 0
-				for(var/existing_name in gear_list)
-					var/datum/loadout_item/existing = GLOB.loadout_items_by_name[existing_name]
-					if(existing)
-						total_cost += existing.cost
-				var/max_points = LOADOUT_MAX_POINTS + donator_loadout_bonus(donator_tier())
-				if((total_cost + LI.cost) <= max_points)
-					gear_list[item_name] = list()
+				return TRUE
+			var/datum/loadout_item/LI = GLOB.loadout_items_by_name[item_name]
+			if(can_use_item(LI) && gear_cost(gear_list) + LI.cost <= max_points())
+				gear_list[item_name] = list()
 			return TRUE
 
 		if("set_color")
@@ -292,16 +318,7 @@
 			var/custom_name = params["custom_name"]
 			if(!item_name || !(item_name in gear_list))
 				return TRUE
-			var/list/meta = meta_for(item_name)
-			custom_name = replacetext(custom_name, "\n", "")
-			if(custom_name)
-				meta["custom_name"] = copytext(custom_name, 1, LOADOUT_MAX_NAME_LEN + 1)
-				meta["custom_name_parsed"] = parsemarkdown_basic(html_encode(meta["custom_name"]), limited = TRUE)
-				if(findtext(meta["custom_name_parsed"], "\\improper") == 1) // \improper at the start of a string - convert it to a byond macro
-					meta["custom_name_parsed"] = ("\improper"+copytext(meta["custom_name_parsed"], 10)) // this is useful for when you have lowercase text encased in markdown tags
-			else
-				meta -= "custom_name"
-				meta -= "custom_name_parsed"
+			apply_custom_name(meta_for(item_name), custom_name)
 			return TRUE
 
 		if("set_custom_desc")
@@ -309,14 +326,7 @@
 			var/custom_desc = params["custom_desc"]
 			if(!item_name || !(item_name in gear_list))
 				return TRUE
-			var/list/meta = meta_for(item_name)
-			if(custom_desc)
-				meta["custom_desc"] = copytext(custom_desc, 1, LOADOUT_MAX_DESC_LEN + 1)
-				meta["custom_desc_parsed"] = parsemarkdown_basic(html_encode(meta["custom_desc"]))
-				meta["custom_desc_parsed"] = replacetext(meta["custom_desc_parsed"], "\n", "<br/>") // markdown processor eats newlines otherwise
-			else
-				meta -= "custom_desc"
-				meta -= "custom_desc_parsed"
+			apply_custom_desc(meta_for(item_name), custom_desc)
 			return TRUE
 
 		if("clear_all")
