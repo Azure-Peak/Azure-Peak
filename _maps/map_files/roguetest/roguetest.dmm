@@ -355,6 +355,10 @@
 /obj/item/reagent_containers/food/snacks/butter,
 /turf/open/floor/rogue/ruinedwood/herringbone,
 /area/rogue/indoors)
+"iy" = (
+/obj/structure/mineral_door/wood,
+/turf/open/floor/rogue/herringbone,
+/area/rogue/under/cave/orcdungeon)
 "iD" = (
 /obj/machinery/light/rogue/hearth,
 /obj/item/cooking/pan,
@@ -473,6 +477,9 @@
 /obj/machinery/light/rogue/firebowl/stump,
 /turf/open/floor/rogue/grass,
 /area/rogue/outdoors)
+"mv" = (
+/turf/closed/wall/mineral/rogue/decostone,
+/area/rogue/under/cave/orcdungeon)
 "mA" = (
 /obj/structure/mineral_door/swing_door{
 	keylock = 1;
@@ -957,6 +964,10 @@
 /obj/structure/roguemachine/headeater,
 /turf/open/floor/rogue/carpet/lord/right,
 /area/rogue/indoors/town/manor)
+"wK" = (
+/obj/effect/landmark/dungeon_boss,
+/turf/open/floor/rogue/herringbone,
+/area/rogue/under/cave/orcdungeon)
 "wQ" = (
 /obj/machinery/light/rogue/candle,
 /turf/open/floor/rogue/cobble,
@@ -1818,6 +1829,9 @@
 	},
 /turf/open/floor/rogue/hexstone,
 /area/rogue/indoors/town/church/chapel)
+"RL" = (
+/turf/open/floor/rogue/herringbone,
+/area/rogue/under/cave/orcdungeon)
 "Sc" = (
 /obj/machinery/gear_painter,
 /turf/open/floor/rogue/dirt/road,
@@ -2102,6 +2116,9 @@
 /obj/item/roguebin/water/gross,
 /turf/open/floor/rogue/ruinedwood,
 /area/rogue/indoors/town/dwarfin)
+"Yn" = (
+/turf/open/floor/rogue/herringbone,
+/area/rogue/indoors)
 "YT" = (
 /obj/structure/table/wood{
 	icon_state = "longtable"
@@ -4382,13 +4399,13 @@ cQ
 il
 "}
 (44,1,1) = {"
-dB
-dB
-dB
-dB
-dB
-AO
-AO
+mv
+mv
+iy
+mv
+mv
+mv
+mv
 AO
 Wt
 Wt
@@ -4434,13 +4451,13 @@ il
 il
 "}
 (45,1,1) = {"
-dB
-dB
-dB
-dB
-dB
-AO
-AO
+RL
+RL
+RL
+RL
+RL
+RL
+RL
 AO
 AO
 AO
@@ -4486,16 +4503,16 @@ dB
 dB
 "}
 (46,1,1) = {"
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-AO
+RL
+RL
+RL
+RL
+RL
+RL
+RL
+RL
+RL
+Yn
 AO
 Hh
 UE
@@ -4538,16 +4555,16 @@ dB
 dB
 "}
 (47,1,1) = {"
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-AO
+RL
+RL
+RL
+RL
+RL
+RL
+RL
+RL
+RL
+Yn
 AO
 zM
 XI
@@ -4590,16 +4607,16 @@ dB
 dB
 "}
 (48,1,1) = {"
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-AO
+RL
+RL
+RL
+wK
+RL
+RL
+RL
+RL
+RL
+Yn
 AO
 Hh
 UE
@@ -4642,16 +4659,16 @@ dB
 dB
 "}
 (49,1,1) = {"
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-AO
+RL
+RL
+RL
+RL
+RL
+RL
+RL
+RL
+RL
+Yn
 AO
 ov
 MC
@@ -4694,16 +4711,16 @@ dB
 dB
 "}
 (50,1,1) = {"
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-AO
+RL
+RL
+RL
+RL
+RL
+RL
+RL
+RL
+RL
+Yn
 AO
 Oa
 ad
