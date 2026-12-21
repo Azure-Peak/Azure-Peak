@@ -148,7 +148,7 @@
 
 /datum/rmb_intent/swift
 	name = "swift"
-	desc = "Your attacks have less recovery time but are less accurate.\nDrains extra stamina from anyone dodging you, most of all while their dodge is fresh. Does not work with a HEAVY balanced weapon."
+	desc = "Your attacks have less recovery time but are less accurate.\nDrains extra stamina from anyone dodging you, most of all while their dodge is fresh. Does not work with a HEAVY balanced weapon.\n Right click will perform a <b>Juke</b>, dashing them backwards or in a chosen direction if they meet dodge expert requirements. \n If they have Expert weapon skills and are not a mage / high divinity class, the juke will leave two defensive Marked tiles behind."
 	icon_state = "rmbswift"
 	adjacency = FALSE
 	prioritize_turfs = TRUE
