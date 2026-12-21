@@ -1,0 +1,5 @@
+author: "Quinalion"
+delete-after: True
+changes:
+  - qol: "Deadened characters will no longer involuntarily whimper, moan, giggle, chuckle or cackle."
+  - qol: "Empathic Bond now senses only hollowness from Deadened characters."
