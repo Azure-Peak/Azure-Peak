@@ -35,13 +35,13 @@
 
 	spell_requirements = SPELL_REQUIRES_NO_ANTIMAGIC | SPELL_REQUIRES_HUMAN | SPELL_REQUIRES_SAME_Z
 
-	var/telegraph_delay = TELEGRAPH_SKILLSHOT
+	var/telegraph_delay = TELEGRAPH_QUICK
 	var/mass_damage = SPELL_DMG(80)
 	var/edge_damage = SPELL_DMG(50)
 	var/single_damage = SPELL_DMG(80)
 	var/chant_root = "Conterere"
 	modes = list(
-		list("name" = "Mass", "tag" = "MSS", "maptext_x" = 5, "radius" = 1, "cooldown" = 8 SECONDS, "cost" = SPELLCOST_MINOR_AOE, "charge" = CHARGETIME_MINOR, "telegraph" = TELEGRAPH_SKILLSHOT, "chant" = "Multos"),
+		list("name" = "Mass", "tag" = "MSS", "maptext_x" = 5, "radius" = 1, "cooldown" = 8 SECONDS, "cost" = SPELLCOST_MINOR_AOE, "charge" = CHARGETIME_MINOR, "telegraph" = TELEGRAPH_QUICK, "chant" = "Multos"),
 		list("name" = "Single", "tag" = "SNG", "maptext_x" = 5, "radius" = 0, "cooldown" = 5.5 SECONDS, "cost" = SPELLCOST_MINOR_PROJECTILE, "charge" = CHARGETIME_POKE, "telegraph" = TELEGRAPH_SKILLSHOT, "chant" = "Unum"),
 	)
 

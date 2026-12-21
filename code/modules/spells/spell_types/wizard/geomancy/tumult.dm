@@ -47,7 +47,7 @@
 	var/erupt_cooldown = 10 SECONDS
 	var/charge_cooldown = 12 SECONDS
 
-	var/telegraph_delay = TELEGRAPH_SKILLSHOT
+	var/telegraph_delay = TELEGRAPH_QUICK
 	var/erupt_direct = 40
 	var/erupt_aoe = 20
 	var/erupt_push = 1

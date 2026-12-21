@@ -168,7 +168,8 @@
 #define ASPECT_PSEUDO "pseudo"
 
 // Telegraph delay tiers (in ticks)
-#define TELEGRAPH_SKILLSHOT 4	// Fast - requires prediction to dodge
+#define TELEGRAPH_SKILLSHOT 4	// Fast - requires prediction to dodge. Suitable for 1 tile ground effect spell.
+#define TELEGRAPH_QUICK 6 // Somewhere in between - for 3x3 AOE in particular that I want to have slightly more reaction time on
 #define TELEGRAPH_DODGEABLE 8	// Reactable - can dodge on reaction
 #define TELEGRAPH_HIGH_IMPACT 12 // Slow - highly telegraphed, big payoff
 #define TELEGRAPH_AREA_DENIAL 16 // Very Slow - AOE or ground targeted, requires setup to avoid
