@@ -1,4 +1,4 @@
-#define MISCREANT_TOOLTIP(category) span_warning(" <span title=\"[GLOB.tagged_miscreants_descs[GLOB.tagged_miscreants.Find(category)]]\">(?)</span>")
+#define MISCREANT_TAG(category, text) SPAN_TOOLTIP(GLOB.tagged_miscreants_descs[GLOB.tagged_miscreants.Find(category)], text)
 
 GLOBAL_LIST_INIT(tagged_miscreants, list(
 	"outlaw",
@@ -15,17 +15,17 @@ GLOBAL_LIST_INIT(tagged_miscreants, list(
 ))
 
 GLOBAL_LIST_INIT(tagged_miscreants_descs, list(
-	"A criminal wanted by the authorities for their transgressions against the law. A stain upon public order, answerable for their misdeeds and heinous crimes, and deserving of lawful punishment or worse.",
-	"A sworn brigand of the Freefolk, beholden to neither law nor master, driven by greed and an insatiable lust for freedom. They will stoop to any depravity, be it theft, murder, or worse, to sate their endless hunger for mammon.",
-	"A misbegotten soul who openly defies religious dogma in favor of their own views, and often stands in opposition of what the faithful hold sacred. As long as they live and spread their ways, they are a threat to the stability of the faith and the realm.",
-	"A soul stripped of the Church's protection and mercy, left to the contempt of commonfolk. Though no criminal, they are fair game for scorn, abuse, and punishment at the hands of any whom can find little reason for it. Their lives, however, are to be spared; let them endure the shame of their sins, for that is their penance.",
-	"They are consumed by an insatiable bloodlust, driven by nothing but the urge to kill, reason seems to be completely lost on them. STOP READING THIS! FIGHT OR RUN!",
-	"The unmistakable stench of rotting flesh, accompanied by the unnatural sound of dead bone and sinew knitting themselves anew. A victim of the creeping rot, born from the neglect of unburied corpses. Hopefully not a loved one, it only makes it harder to do what you must.",
-	"An adherent of the Otavan Orthodoxy, steadfast (sometimes to an extreme) in their devotion to PSYDON. Though regarded with suspicion by many Azureans for their foreign origins, their discipline, knowledge, and methods make them a necessary bulwark against the evils that plague the realm. Be it nitecreachers or heretics.",
-	"An adherent of the Holy See, worshipping the Ten Eternal as the true Gods through a distinctly Azurean interpretation of faith and custom. Their creed follows the Undivided Path, seeking to reconcile the faithful and unite all worship under a single religious doctrine.",
-	"A practitioner of occultism and forbidden arts, condemned by the Church and distrusted by the faithful. Most decent folk keep their distance and see them with suspicion, though the desperate still seek their wares and services in secret, often at costs.",
-	"A creature long thought to exist only in legend, as what happens when you let a Lycker live far too long. Their presence carries an unnatural majesty, setting them far above all other nite-creachers. An ancient predator whose thirst and power know few bounds. A threat to every mortal lyfe with a beating heart."
-	"A profane mockery of mortal existence to most, or the True Herald of ZIZO's word to few. A madness-ridden soul who has forsaken their flesh and Lux to escape the embrace of death. They are unsettling to look at, forever exhuding a perpetuap, putrid stench of charred, rotting flesh.",
+	"The known face of a criminal you may have seen on a wanted poster, or at least heard about somewhere. Notorious enough that it's hard to hide their status.",
+	"The known face of a brigand who is sought nationwide for various crimes and open allegiance to the anarchistic \"Free Folk\" movement.",
+	"The known face of an open apostate against the righteous path, and a threat to the stability of the faith. Notorious enough that it's hard to hide their status.",
+	"The known face of a sinner who has been excommunicated and forsaken by the Church. Though no criminal, they are fair game for scorn and mistreatment, their life alone spared. May they know no peace, only penance.",
+	"Someone who is mindlessly hostile and beyond reason! They want to KILL you!",
+	"Moans of hunger, the stench of putrid flesh and sound of shifting bones makes it quite obvious that there is no reasoning with the living dead.",
+	"A foreigner of the Otavan Inquisition who hunts nite-creachers and heretics in extreme prejudice, be it within the city or beyond the walls.",
+	"A member of the Church of the Ten, following the Azurean creed of the Undivided. They exhude a calm, nourishing aura that makes you feel safe.",
+	"Likely a practitioner of occult and forbidden arts, marred by the consequences of their choices. Distrusted by most decent folk, though the desperate often seek their services.",
+	"A horrifying aura along those glowing eyes and fangs sets them apart from the common Vampyre by a long shot. A deadly threat to anything with a beating heart.",
+	"A foreboding aura along the persisting stench of burned, rotten flesh and exposed bones sets them apart from the common Skeleton by a long shot. The Herald of the Archenemy.",
 ))
 
 
@@ -743,12 +743,12 @@ GLOBAL_LIST_INIT(tagged_miscreants_descs, list(
 /mob/living/carbon/human/proc/deadite_examine()
 	. = list()
 	if(HAS_TRAIT(src, TRAIT_DEADITE))
-		. += span_userdanger("DEADITE!") + MISCREANT_TOOLTIP("deadite")
+		. += MISCREANT_TAG("deadite", span_userdanger("DEADITE!"))
 
 /mob/living/carbon/human/proc/npc_examine()
 	. = list()
 	if(is_npc(src) && src.stat == CONSCIOUS)
-		. += span_userdanger("INHUMEN!") + MISCREANT_TOOLTIP("npc")
+		. += MISCREANT_TAG("npc", span_userdanger("INHUMEN!"))
 
 /mob/living/carbon/human/proc/generate_main_examine_body(mob/user, m1, m2, m3, obscure_name, race_name, origin_name, observer_privilege, list/unknown_names)
 	. = list()
@@ -856,11 +856,11 @@ GLOBAL_LIST_INIT(tagged_miscreants_descs, list(
 
 		if(HAS_TRAIT(src, TRAIT_WITCH))
 			if(HAS_TRAIT(user, TRAIT_NOBLE) || HAS_TRAIT(user, TRAIT_INQUISITION) || HAS_TRAIT(user, TRAIT_WITCH))
-				. += span_warning("They have an unholy, unsettling aura!") + MISCREANT_TOOLTIP("witch")
+				. += MISCREANT_TAG("witch", span_warning("They have an unholy, unsettling aura!"))
 			else if(HAS_TRAIT(user, TRAIT_FREEMAN) || HAS_TRAIT(user, TRAIT_CABAL) || HAS_TRAIT(user, TRAIT_HORDE) || HAS_TRAIT(user, TRAIT_DEPRAVED))
-				. += span_warning("They have a comforting aura about them.") + MISCREANT_TOOLTIP("witch")
+				. += MISCREANT_TAG("witch", span_warning("They have a comforting aura about them."))
 			else
-				. += span_warning("They don't look normal... I should keep my distance.") + MISCREANT_TOOLTIP("witch")
+				. += MISCREANT_TAG("witch", span_warning("They don't look normal... I should keep my distance."))
 
 		if((HAS_TRAIT(user, TRAIT_ANCIENT_HAG) || HAS_TRAIT(user, TRAIT_FEYBOUND) || HAS_TRAIT(user, TRAIT_FEYTOUCHED) || istype(user, /mob/living/carbon/human/species/familiar/fae)) && (HAS_TRAIT(src, TRAIT_FEYBOUND) || HAS_TRAIT(src, TRAIT_FEYTOUCHED)))
 			. += span_nicegreen("Someone touched by, or created by fey. Perhaps a vessel of the past, or a deeply affected puppet.")
@@ -925,12 +925,12 @@ GLOBAL_LIST_INIT(tagged_miscreants_descs, list(
 
 		if(src.job in GLOB.church_positions)
 			if(!obscure_name && !HAS_TRAIT(user, TRAIT_CLERGY))
-				. += span_notice("A member of the Church of Azuria.") + MISCREANT_TOOLTIP("clergy")
+				. += MISCREANT_TAG("clergy", span_notice("A member of the Church of Azuria."))
 		else if(HAS_TRAIT(src, TRAIT_AGENT_CHURCH))
 			. += span_notice("A benefactor of the Church of Azuria.")
 
 		if(!obscure_name && (src.job in GLOB.inquisition_positions) && !HAS_TRAIT(user, TRAIT_INQUISITION))
-			. += span_notice("An adherent of the Holy Otavan Inquisition.") + MISCREANT_TOOLTIP("inquisitor")
+			. += MISCREANT_TAG("inquisitor", span_notice("An adherent of the Holy Otavan Inquisition."))
 
 		if(HAS_TRAIT(src, TRAIT_DEBTOR))
 			if(ishuman(user))
@@ -949,17 +949,18 @@ GLOBAL_LIST_INIT(tagged_miscreants_descs, list(
 					if((viewer.job in GLOB.garrison_positions) || (viewer.job in GLOB.retinue_positions) || (viewer.job in GLOB.courtier_positions) || (viewer.job in GLOB.noble_positions))
 						. += span_userdanger("DEFAULT DEBTOR OF THE CROWN!")
 
-
 		var/list/miscreant_line = list()
 
-		if((name in GLOB.excommunicated_players) && HAS_TRAIT(src, TRAIT_EXCOMMUNICATED) && !(name in GLOB.outlawed_players))
-			miscreant_line += span_userdanger("SHUNNED! SHAME!") + MISCREANT_TOOLTIP("shunned")
+		if(!obscure_name)
+			var/is_criminal = (name in GLOB.outlawed_players) || HAS_TRAIT(src, TRAIT_KNOWNCRIMINAL)
+			if(name in GLOB.excommunicated_players)
+				if(HAS_TRAIT(src, TRAIT_EXCOMMUNICATED) && !is_criminal)
+					miscreant_line += MISCREANT_TAG("shunned", span_userdanger("SHUNNED! SHAME!"))
+				else
+					miscreant_line += MISCREANT_TAG("heretic", span_userdanger("HERETIC!"))
 
-		if((name in GLOB.excommunicated_players) && !(HAS_TRAIT(src, TRAIT_EXCOMMUNICATED)))
-			miscreant_line += span_userdanger("HERETIC!") + MISCREANT_TOOLTIP("heretic")
-
-		if((name in GLOB.outlawed_players))
-			miscreant_line += span_userdanger("OUTLAW!") + MISCREANT_TOOLTIP("outlaw")
+			if(name in GLOB.outlawed_players)
+				miscreant_line += MISCREANT_TAG("outlaw", span_userdanger("OUTLAW!"))
 
 		if(length(miscreant_line))
 			. += jointext(miscreant_line, " ")
@@ -982,10 +983,10 @@ GLOBAL_LIST_INIT(tagged_miscreants_descs, list(
 
 		var/datum/antagonist/vampire/vamp_inspect_vlord = src.mind?.has_antag_datum(/datum/antagonist/vampire/lord)
 		if(vamp_inspect_vlord && (!SEND_SIGNAL(src, COMSIG_DISGUISE_STATUS)))
-			. += span_userdanger("A MONSTER!") + MISCREANT_TOOLTIP("vlord")
+			. += MISCREANT_TAG("vlord", span_userdanger("A MONSTER!"))
 
 		if((src.mind?.has_antag_datum(/datum/antagonist/lich)))
-			. += span_userdanger("A MONSTER!") + MISCREANT_TOOLTIP("lich")
+			. += MISCREANT_TAG("lich", span_userdanger("A MONSTER!"))
 
 		if(HAS_TRAIT(src, TRAIT_ARREARS))
 			if(ishuman(user))
@@ -1302,7 +1303,7 @@ GLOBAL_LIST_INIT(tagged_miscreants_descs, list(
 			if(HAS_TRAIT(examiner, TRAIT_FREEMAN))
 				villain_text = span_notice("Free man!")
 			if(HAS_TRAIT(src,TRAIT_KNOWNCRIMINAL))
-				villain_text = span_userdanger("BANDIT!") + MISCREANT_TOOLTIP("bandit")
+				villain_text = MISCREANT_TAG("bandit", span_userdanger("BANDIT!"))
 		if(mind.assigned_role == "Lunatic")
 			villain_text += span_userdanger("LUNATIC!")
 
@@ -1332,4 +1333,4 @@ GLOBAL_LIST_INIT(tagged_miscreants_descs, list(
 		item_examine_string = SPAN_TOOLTIP_DANGEROUS_HTML(heresy_examine_tooltip, I.get_examine_highlight_labeled_string(severity, item_examine_string))
 	return item_examine_string
 
-#undef MISCREANT_TOOLTIP
+#undef MISCREANT_TAG
