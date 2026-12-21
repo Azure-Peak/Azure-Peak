@@ -876,6 +876,11 @@
 	alert_type = /atom/movable/screen/alert/status_effect/debuff/markedstepcd
 	duration = 45 SECONDS
 
+/datum/status_effect/debuff/markedstepcd/on_creation(mob/living/new_owner, new_dur)
+	if(new_dur)
+		duration = new_dur
+	return ..()
+
 
 /datum/status_effect/debuff/feintcd
 	id = "feintcd"

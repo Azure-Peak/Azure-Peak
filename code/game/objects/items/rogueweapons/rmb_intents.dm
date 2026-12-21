@@ -154,7 +154,7 @@
 	prioritize_turfs = TRUE
 
 /datum/rmb_intent/swift/special_attack(mob/living/user, atom/target)
-	if(!ishuman(user))
+	if(!ishuman(user) || user.IsImmobilized() || user.IsStun() || !(user.mobility_flags & MOBILITY_STAND) || user.stat)
 		return
 
 	if(user.has_status_effect(/datum/status_effect/debuff/markedstepcd))
@@ -184,14 +184,31 @@
 		move_destination = get_step(origin, dest_dir)
 		user.pass_flags |= PASSMOB	// if this works like this it'll be the best hackjob of my lyfe
 	else
-		move_destination = get_step_away(origin, get_step(origin, user.dir), 2)
+		move_destination = get_step(get_turf(user), turn(user.dir, 180))
 
-	if(!move_destination || move_destination.density)
+	if(!move_destination)
 		return
 
-	for(var/obj/structure/S in move_destination.contents)
-		if(S && S.density)
-			return
+	var/solid_obstacle
+	if(move_destination.density)
+		solid_obstacle = move_destination
+	else
+		for(var/obj/structure/S in move_destination.contents)
+			if(S && S.density)
+				solid_obstacle = S
+
+	// 1:1 taken from running into walls.
+	if(solid_obstacle)
+		H.Immobilize(10)
+		H.apply_damage(15, BRUTE, "head", H.run_armor_check("head", "blunt", damage = 15))
+		H.toggle_rogmove_intent(MOVE_INTENT_WALK, TRUE)
+		playsound(src, "genblunt", 100, TRUE)
+		H.visible_message(span_warning("[H] steps into [solid_obstacle]!"), span_warning("I dash into [solid_obstacle]!"))
+		addtimer(CALLBACK(H, TYPE_PROC_REF(/mob/living/carbon/human, Knockdown), 10), 10)
+		if(H.client && !H.client.is_localhost())
+			H.apply_status_effect(/datum/status_effect/debuff/markedstepcd, 20 SECONDS)
+		return
+
 	// Incredibly hacky, but lets us control how fast we move.
 	// And works diagonally.
 	H.set_glide_size(12)
@@ -220,6 +237,21 @@
 
 	if(length(H.mind?.major_aspects))
 		simple_ver = TRUE
+
+	if(!simple_ver)
+		if(mainhand)
+			if((user.get_skill_level(mainhand?.associated_skill) < SKILL_LEVEL_EXPERT))
+				simple_ver = TRUE
+		if(offhand)
+			if((user.get_skill_level(offhand?.associated_skill) < SKILL_LEVEL_EXPERT))
+				simple_ver = TRUE
+
+		if(!offhand && !mainhand)
+			if(user.get_skill_level(/datum/skill/combat/unarmed) < SKILL_LEVEL_EXPERT)
+				simple_ver = TRUE
+
+	if(H.client && !H.client.is_localhost())
+		H.apply_status_effect(/datum/status_effect/debuff/markedstepcd)
 
 	if(simple_ver)
 		playsound(user, 'sound/combat/marked_step_simple.ogg', 100, TRUE)
