@@ -17,13 +17,11 @@
 	swingsound = list('sound/combat/wooshes/blunt/shovel_swing.ogg','sound/combat/wooshes/blunt/shovel_swing2.ogg')
 	associated_skill = /datum/skill/combat/axes
 	drop_sound = 'sound/foley/dropsound/shovel_drop.ogg'
-	var/obj/item/natural/dirtclod/heldclod
 	smeltresult = /obj/item/ingot/iron
 	max_blade_int = 300
 	grid_width = 32
 	grid_height = 96
 	is_tool = TRUE // if i see a familiar fragging out with a silver shovel i will be very upset but also like lmao
-	var/curr_mode_index = MODE_HOLE
 
 /obj/item/rogueweapon/shovel/Initialize(mapload)
 	. = ..()
