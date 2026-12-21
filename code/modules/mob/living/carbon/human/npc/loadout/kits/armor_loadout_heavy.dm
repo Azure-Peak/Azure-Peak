@@ -97,6 +97,21 @@
 	shirt = /obj/item/clothing/suit/roguetown/armor/chainmail/hauberk/aalloy
 	wrists = /obj/item/clothing/wrists/roguetown/bracers/aalloy
 
+/datum/npc_loadout/armor/heavy/paalloy_halfplate
+	armor = /obj/item/clothing/suit/roguetown/armor/plate/paalloy
+	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson
+	wrists = /obj/item/clothing/wrists/roguetown/bracers/paalloy
+	pants = /obj/item/clothing/under/roguetown/platelegs/paalloy
+	shoes = /obj/item/clothing/shoes/roguetown/boots/paalloy
+	gloves = /obj/item/clothing/gloves/roguetown/plate/paalloy
+	neck = /obj/item/clothing/neck/roguetown/gorget/paalloy
+	mask = /obj/item/clothing/head/roguetown/armingcap/padded
+	belt = /obj/item/storage/belt/rogue/leather/black
+	head = list(
+		/obj/item/clothing/head/roguetown/helmet/heavy/knight/paalloy = 1,
+		/obj/item/clothing/head/roguetown/helmet/heavy/guard/paalloy = 1,
+	)
+
 //** BLACK KNIGHT **//
 
 /datum/npc_loadout/armor/heavy/black_knight

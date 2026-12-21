@@ -1,0 +1,14 @@
+/mob/living/carbon/human/species/skeleton/npc/notorious
+	threat_point = THREAT_ELITE
+	boss_class = BOSS_CLASS_LICH
+	skel_fragile = FALSE
+	skel_untamable = TRUE
+
+/mob/living/carbon/human/species/skeleton/npc/notorious/lich_knight
+	npc_archetype = /datum/npc_archetype/skeleton/notorious/lich_knight
+
+/mob/living/carbon/human/species/skeleton/npc/notorious/ancient_knight
+	npc_archetype = /datum/npc_archetype/skeleton/notorious/ancient_knight
+
+/mob/living/carbon/human/species/skeleton/npc/notorious/bog_master
+	npc_archetype = /datum/npc_archetype/skeleton/notorious/bog_master
