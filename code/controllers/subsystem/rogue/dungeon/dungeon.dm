@@ -3,6 +3,7 @@ SUBSYSTEM_DEF(dungeons)
 	flags = SS_NO_FIRE
 	init_order = INIT_ORDER_MINOR_MAPPING
 	var/list/dungeons = list()
+	var/list/fog_walls = list()
 
 /datum/controller/subsystem/dungeons/Initialize(mapload)
 	for(var/dungeon_type in subtypesof(/datum/dungeon))
@@ -16,6 +17,13 @@ SUBSYSTEM_DEF(dungeons)
 			stack_trace("Second boss landmark for [dungeon.name] at [AREACOORD(boss_spawn)]")
 			continue
 		dungeon.boss_spawn = boss_spawn
+	for(var/obj/effect/oneway/dungeon_fog/fog as anything in fog_walls)
+		var/datum/dungeon/dungeon = get_dungeon_at(fog)
+		if(!dungeon)
+			stack_trace("Dungeon fog wall outside any dungeon area at [AREACOORD(fog)]")
+			continue
+		dungeon.fog_walls += fog
+		fog.dungeon = dungeon
 	for(var/datum/dungeon/dungeon as anything in dungeons)
 		dungeon.setup()
 	return ..()

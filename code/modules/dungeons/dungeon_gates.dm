@@ -1,0 +1,41 @@
+/obj/effect/oneway/dungeon_fog
+	name = "fog wall"
+	desc = "Those who pass will not leave while its master lives."
+	icon = 'icons/effects/effects.dmi'
+	icon_state = "smoke"
+	var/raised = FALSE
+	var/datum/dungeon/dungeon
+
+/obj/effect/oneway/dungeon_fog/Initialize(mapload)
+	. = ..()
+	SSdungeons.fog_walls += src
+
+/obj/effect/oneway/dungeon_fog/Destroy()
+	SSdungeons.fog_walls -= src
+	if(dungeon)
+		dungeon.fog_walls -= src
+		dungeon = null
+	return ..()
+
+/obj/effect/oneway/dungeon_fog/CanPass(atom/movable/mover, turf/target)
+	if(!raised)
+		return TRUE
+	return ..()
+
+/obj/effect/oneway/dungeon_fog/Crossed(atom/movable/AM, oldloc)
+	. = ..()
+	if(!raised || !isliving(AM))
+		return
+	var/mob/living/crosser = AM
+	if(crosser.client)
+		dungeon?.activate_boss_fight(crosser)
+
+/obj/effect/oneway/dungeon_fog/proc/set_raised(new_raised)
+	raised = new_raised
+	invisibility = raised ? 0 : INVISIBILITY_MAXIMUM
+
+/obj/structure/lever/boss
+	starts_boss_fight = TRUE
+
+/obj/structure/lever/wall/boss
+	starts_boss_fight = TRUE

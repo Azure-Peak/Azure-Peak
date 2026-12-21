@@ -6,6 +6,8 @@
 	var/datum/quest_faction/occupant
 	var/obj/effect/landmark/dungeon_boss/boss_spawn
 	var/datum/weakref/boss_ref
+	var/list/fog_walls = list()
+	var/boss_fight_active = FALSE
 
 /datum/dungeon/proc/setup()
 	if(boss_spawn)
@@ -28,7 +30,16 @@
 	RegisterSignal(boss, COMSIG_MOB_DEATH, PROC_REF(on_boss_death))
 	occupant = faction
 	state = DUNGEON_STATE_OCCUPIED
+	boss_fight_active = FALSE
+	set_fog(TRUE)
 	return TRUE
+
+/datum/dungeon/proc/activate_boss_fight(mob/living/activator)
+	if(state != DUNGEON_STATE_OCCUPIED || boss_fight_active)
+		return
+	boss_fight_active = TRUE
+	log_game("Dungeon [name] boss fight started by [key_name(activator)].")
+	message_admins("Dungeon [name] boss fight started by [key_name_admin(activator)].")
 
 /datum/dungeon/proc/evict()
 	var/mob/living/boss = boss_ref?.resolve()
@@ -38,6 +49,11 @@
 	boss_ref = null
 	occupant = null
 	state = DUNGEON_STATE_EMPTY
+	set_fog(FALSE)
+
+/datum/dungeon/proc/set_fog(raised)
+	for(var/obj/effect/oneway/dungeon_fog/fog as anything in fog_walls)
+		fog.set_raised(raised)
 
 /datum/dungeon/proc/pick_boss_type(datum/quest_faction/faction)
 	var/boss_type = faction.pick_boss_mob_type()
@@ -58,5 +74,6 @@
 
 /datum/dungeon/proc/complete()
 	state = DUNGEON_STATE_CLEARED
+	set_fog(FALSE)
 	log_game("Dungeon [name] cleared of [occupant.name_plural].")
 	message_admins("Dungeon [name] cleared of [occupant.name_plural].")
