@@ -48,8 +48,11 @@ const heirs = [
     'Nieces & Nephews',
     'Having outlived my siblings and borne no children of my own, I leave the crown to their surviving children.',
   ],
+  [
+    'Cousins',
+    'My family tree is barren; with no surviving immediate family to inherit the throne. Instead, I look to my closest cousins to carry on the crown.',
+  ],
 ];
-
 const affections = ['Men', 'Women', 'Others'];
 
 export const DucalLineage = () => {

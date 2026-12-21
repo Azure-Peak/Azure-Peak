@@ -1,13 +1,23 @@
+// Relationship defines.
+
+// This choice determines how many consort/suitor slots open.
 #define DUCAL_RELATIONSHIP_MARRIED "Married"
 #define DUCAL_RELATIONSHIP_POLYGAMOUS "Polygamous"
 #define DUCAL_RELATIONSHIP_SINGLE "Single"
 #define DUCAL_RELATIONSHIP_WIDOWED "Widowed"
+
+// This choice gender-locks consort slots and is only required if there's consort slots open.
 #define DUCAL_AFFECTION_MEN "Men"
 #define DUCAL_AFFECTION_WOMEN "Women"
 #define DUCAL_AFFECTION_NONBINARY "Others"
+
+// This choice determines the relationship of the heirs to the crown.
+// Cousins are probably about as far removed as the duke as it should get; anything more feels kind of nonsensical.
+// If you want to play someone not at all related to the duke, prince really isn't the appropriate role for that.
 #define DUCAL_HEIR_RELATIONSHIP_CHILDREN "Children"
 #define DUCAL_HEIR_RELATIONSHIP_SIBLINGS "Siblings"
 #define DUCAL_HEIR_RELATIONSHIP_NIECES_NEPHEWS "Nieces & Nephews"
+#define DUCAL_HEIR_RELATIONSHIP_COUSINS "Cousins"
 
 GLOBAL_VAR(ducal_heir_relationship)
 GLOBAL_VAR(ducal_lineage_ruler)
@@ -16,7 +26,7 @@ GLOBAL_VAR(ducal_relationship_status)
 GLOBAL_VAR_INIT(ducal_lineage_revision, 0)
 GLOBAL_LIST_INIT(ducal_relationship_choices, list(DUCAL_RELATIONSHIP_MARRIED, DUCAL_RELATIONSHIP_SINGLE, DUCAL_RELATIONSHIP_WIDOWED, DUCAL_RELATIONSHIP_POLYGAMOUS))
 GLOBAL_LIST_INIT(ducal_affection_choices, list(DUCAL_AFFECTION_MEN, DUCAL_AFFECTION_WOMEN, DUCAL_AFFECTION_NONBINARY))
-GLOBAL_LIST_INIT(ducal_heir_choices, list(DUCAL_HEIR_RELATIONSHIP_CHILDREN, DUCAL_HEIR_RELATIONSHIP_SIBLINGS, DUCAL_HEIR_RELATIONSHIP_NIECES_NEPHEWS))
+GLOBAL_LIST_INIT(ducal_heir_choices, list(DUCAL_HEIR_RELATIONSHIP_CHILDREN, DUCAL_HEIR_RELATIONSHIP_SIBLINGS, DUCAL_HEIR_RELATIONSHIP_NIECES_NEPHEWS, DUCAL_HEIR_RELATIONSHIP_COUSINS))
 GLOBAL_LIST_INIT(ducal_consort_pronouns, list())
 
 /mob/var/datum/ducal_lineage_menu/ducal_lineage_menu
@@ -25,6 +35,7 @@ GLOBAL_LIST_INIT(ducal_consort_pronouns, list())
 /mob/living/carbon/human/var/ducal_spawn_setup_role
 /mob/living/carbon/human/var/ducal_spawn_ready = FALSE
 
+//Lineage menu is only handled after subclass/spawn loadout stuff.
 /mob/living/carbon/human/proc/queue_ducal_spawn_setup()
 	if(ducal_spawn_setup_role || !(job in list("Grand Duke", "Prince", "Consort")) || mind?.assigned_role != job)
 		return
@@ -312,6 +323,7 @@ GLOBAL_LIST_INIT(ducal_consort_pronouns, list())
 		return "Heir"
 	return null
 
+// This handles special examine text between royal family roles.
 /proc/ducal_family_relationship(viewer_role, target_role, heirs, target_pronouns)
 	var/list/terms
 	if(viewer_role == "Heir" && target_role == "Heir")
@@ -324,6 +336,8 @@ GLOBAL_LIST_INIT(ducal_consort_pronouns, list())
 				terms = target_role == "Ruler" ? list("brother", "sister", "sibling") : list("brother-in-law", "sister-in-law", "sibling-in-law")
 			if(DUCAL_HEIR_RELATIONSHIP_NIECES_NEPHEWS)
 				terms = target_role == "Ruler" ? list("uncle", "aunt", "parent's sibling") : list("uncle-in-law", "aunt-in-law", "parent's sibling-in-law")
+			if(DUCAL_HEIR_RELATIONSHIP_COUSINS)
+				terms = target_role == "Ruler" ? list("cousin", "cousin", "cousin") : list("cousin-in-law", "cousin-in-law", "cousin-in-law")
 	else if(target_role == "Heir" && (viewer_role == "Ruler" || viewer_role == "Consort"))
 		switch(heirs)
 			if(DUCAL_HEIR_RELATIONSHIP_CHILDREN)
@@ -332,6 +346,8 @@ GLOBAL_LIST_INIT(ducal_consort_pronouns, list())
 				terms = viewer_role == "Ruler" ? list("brother", "sister", "sibling") : list("brother-in-law", "sister-in-law", "sibling-in-law")
 			if(DUCAL_HEIR_RELATIONSHIP_NIECES_NEPHEWS)
 				terms = viewer_role == "Ruler" ? list("nephew", "niece", "sibling's child") : list("nephew-in-law", "niece-in-law", "sibling-in-law's child")
+			if(DUCAL_HEIR_RELATIONSHIP_COUSINS)
+				terms = viewer_role == "Ruler" ? list("cousin", "cousin", "cousin") : list("cousin-in-law", "cousin-in-law", "cousin-in-law")
 	else if((viewer_role == "Ruler" && target_role == "Consort") || (viewer_role == "Consort" && (target_role == "Ruler" || target_role == "Consort")))
 		terms = list("husband", "wife", "spouse")
 	if(!terms)
@@ -343,6 +359,8 @@ GLOBAL_LIST_INIT(ducal_consort_pronouns, list())
 		term_index = 2
 	return "My [terms[term_index]]."
 
+//The message sent to prince/princess when a choice is made.
+//Also visible from the latejoin menu.
 /proc/get_ducal_heir_message(relationship)
 	switch(relationship)
 		if(DUCAL_HEIR_RELATIONSHIP_CHILDREN)
@@ -351,6 +369,8 @@ GLOBAL_LIST_INIT(ducal_consort_pronouns, list())
 			return "You are the Grand Duke's sibling, kin to the reigning house and a member of the royal bloodline. The Grand Duke has yet to produce any children of their own, and in their passing, the crown will fall to you."
 		if(DUCAL_HEIR_RELATIONSHIP_NIECES_NEPHEWS)
 			return "You are the Grand Duke's niece/nephew, born to their late sibling. With no living siblings or children of their own, you are next in line to inherit the crown."
+		if(DUCAL_HEIR_RELATIONSHIP_COUSINS)
+			return "You are the Grand Duke's cousin, of distant relation to the royal bloodline. Through some remarkable stroke of fortune, you have outlived every closer claimant to the throne. With the Grand Duke lacking any surviving immediate family or heirs, the crown will some dae fall to you."
 	return null
 
 /proc/get_ducal_heir_preview(relationship)
