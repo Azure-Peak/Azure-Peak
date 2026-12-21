@@ -53,6 +53,7 @@ export type StaticData = {
   rental_pay: number;
   rental_rate: number;
   market_day_base_rate: number;
+  market_day_surplus_mult: number;
   market_day_floor: number;
   trade_max_bulk_units: number;
   royal_buy_percents: number[];

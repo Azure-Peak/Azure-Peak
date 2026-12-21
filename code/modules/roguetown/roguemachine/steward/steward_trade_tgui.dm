@@ -132,6 +132,7 @@
 	data["rental_pay"] = CARAVAN_RENTAL_PAY
 	data["rental_rate"] = MARKET_DAY_RENTAL_RATE
 	data["market_day_base_rate"] = MARKET_DAY_RATE
+	data["market_day_surplus_mult"] = MARKET_DAY_SURPLUS_MULT
 	data["market_day_floor"] = MARKET_DAY_FLOOR
 	data["trade_max_bulk_units"] = TRADE_MAX_BULK_UNITS
 	data["royal_buy_percents"] = ROYAL_BUY_PERCENT_SHORTCUTS

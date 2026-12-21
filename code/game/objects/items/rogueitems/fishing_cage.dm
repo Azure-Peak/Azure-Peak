@@ -48,7 +48,7 @@
 				record_featured_stat(FEATURED_STATS_FISHERS, user)
 				record_round_statistic(STATS_FISH_CAUGHT)
 				var/datum/fish_source/source = GLOB.preset_fish_sources[/datum/fish_source/cage]
-				source.simple_dispense_reward(caught, user.loc, get_turf(src))
+				source.simple_dispense_reward(caught, user.loc, get_turf(src), user)
 				caught = null
 				if(!bait)
 					desc = initial(desc)

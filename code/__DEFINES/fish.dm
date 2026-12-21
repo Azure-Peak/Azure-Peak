@@ -78,15 +78,15 @@
 #define FISH_COOKED_NUTRIMENT_PER_FILLET 5
 
 // Swordfish doubles as a dagger
-#define SWORDFISH_FORCE 14
+#define SWORDFISH_FORCE 20
 
 #define FISH_RARITY_COMMON 0
 #define FISH_RARITY_RARE 1
 #define FISH_RARITY_ULTRA 2
 #define FISH_RARITY_LEGENDARY 3
-#define FISH_RARITY_RARE_RATIO 1.3
-#define FISH_RARITY_ULTRA_RATIO 1.7
-#define FISH_RARITY_LEGENDARY_RATIO 2.1
+#define FISH_RARITY_RARE_RATIO 1.4
+#define FISH_RARITY_ULTRA_RATIO 1.8
+#define FISH_RARITY_LEGENDARY_RATIO 2.2
 #define FISH_RARITY_RARE_PRICE_MULT 2
 #define FISH_RARITY_ULTRA_PRICE_MULT 4
 #define FISH_RARITY_LEGENDARY_PRICE_MULT 7
@@ -100,8 +100,10 @@
 #define CATCH_BAND_CLEAN 2
 #define FISHING_CLEAN_CATCH_RATIO 0.75
 #define FISHING_FAIR_CATCH_RATIO 0.45
-#define FISHING_CLEAN_CATCH_SIZE_MULT 1.3
+#define FISHING_CLEAN_CATCH_SIZE_MULT_PER_SKILL 0.05
 #define FISHING_POOR_CATCH_SIZE_MULT 0.8
+#define FISHING_SIZE_DEVIATION_BASE 0.16
+#define FISHING_SIZE_DEVIATION_PER_SKILL 0.04
 #define FISHING_CLEAN_CATCH_COLOR "#ffe14a"
 // Brighten the catch color because the pixels are dark
 #define FISHING_CATCH_BAND_BRIGHTNESS 1.8
@@ -265,6 +267,7 @@
 // Expert Fishers find the minigame a little easier, pull prized fish as if two levels higher, are told on cast when a water's prized stock runs low, and get a warning and a moment before a hostile catch surfaces.
 #define EXPERT_FISHER_DIFFICULTY_MOD -5
 #define EXPERT_FISHER_PRIZED_LEVEL_BONUS 2
+#define EXPERT_FISHER_SIZE_LEVEL_BONUS 2
 #define FISHING_STOCK_TEEMING_RATIO 0.75
 #define FISHING_STOCK_LOW_RATIO 0.35
 // Fishing skill at which a second look at water lists the fish in it. Expert Fishers always get examination text
