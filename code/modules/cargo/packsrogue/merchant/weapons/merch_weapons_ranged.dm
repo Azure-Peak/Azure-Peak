@@ -18,6 +18,11 @@
 	cost = 40 // 2 Iron Ingots
 	contains = list(/obj/item/quiver/javelin/iron)
 
+/datum/supply_pack/rogue/ranged_weapons/javelinbronze
+	name = "Javelins, Bronze"
+	cost = 40
+	contains = list(/obj/item/quiver/javelin/bronze)
+
 /datum/supply_pack/rogue/ranged_weapons/javelinsteel
 	name = "Javelins, Steel"
 	cost = 80 // 2 Steel Ingots + Small Log
@@ -58,6 +63,11 @@
 	cost = 35 // 2 Iron Ingots
 	contains = list(/obj/item/quiver/arrows)
 
+/datum/supply_pack/rogue/ranged_weapons/quivers/bronzearrows
+	name = "Quiver of Bronze Arrows"
+	cost = 35
+	contains = list(/obj/item/quiver/bronzearrows)
+
 /datum/supply_pack/rogue/ranged_weapons/quivers/barrows
 	name = "Quiver of Bodkin Arrows"
 	cost = 100 // 2 Steel Ingots + Sticks
@@ -96,6 +106,11 @@
 	name = "Sling Bullets Pouch, Iron"
 	cost = 35 // 2 Iron Ingots
 	contains = list(/obj/item/quiver/sling/iron)
+
+/datum/supply_pack/rogue/ranged_weapons/slingbronze
+	name = "Sling Bullets Pouch, Bronze"
+	cost = 35
+	contains = list(/obj/item/quiver/sling/bronze)
 
 /datum/supply_pack/rogue/ranged_weapons/net
 	name = "Net"

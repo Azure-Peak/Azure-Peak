@@ -1,6 +1,3 @@
-// NOTE - special items such as the great khopesh or the winged spear have been omitted. Go to a smith for those.
-// Ditto for ranged weapons.
-
 /datum/supply_pack/rogue/bronze_weapons
 	group = "Weapons (Bronze)"
 	crate_name = "merchant guild's crate"
@@ -54,6 +51,35 @@
 /datum/supply_pack/rogue/bronze_weapons/broadsword
 	name = "Bronze Broadsword"
 	contains = list(/obj/item/rogueweapon/sword/long/broadsword/bronze)
+
+/datum/supply_pack/rogue/bronze_weapons/apophis
+	name = "Apophis"
+	contains = list(/obj/item/rogueweapon/sword/long/greatkhopesh)
+
+/datum/supply_pack/rogue/bronze_weapons/flail
+	name = "Bronze Flail"
+	cost = 22
+	contains = list(/obj/item/rogueweapon/flail/bronze)
+
+/datum/supply_pack/rogue/bronze_weapons/winged_spear
+	name = "Bronze Winged Spear"
+	contains = list(/obj/item/rogueweapon/spear/bronze/winged)
+
+/datum/supply_pack/rogue/bronze_weapons/trident
+	name = "Bronze Trident"
+	contains = list(/obj/item/rogueweapon/spear/trident)
+
+/datum/supply_pack/rogue/bronze_weapons/greataxe
+	name = "Bronze Greataxe"
+	contains = list(/obj/item/rogueweapon/greataxe/bronze)
+
+/datum/supply_pack/rogue/bronze_weapons/dolabra
+	name = "Dolabra"
+	contains = list(/obj/item/rogueweapon/pick/bronze)
+
+/datum/supply_pack/rogue/bronze_weapons/arbelos
+	name = "Arbelos"
+	contains = list(/obj/item/rogueweapon/katar/bronze/gladiator)
 
 /datum/supply_pack/rogue/bronze_weapons/battleaxe
 	name = "Bronze War Axe"

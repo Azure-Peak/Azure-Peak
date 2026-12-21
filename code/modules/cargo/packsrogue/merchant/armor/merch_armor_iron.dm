@@ -26,17 +26,9 @@
 	name = "Saiga-taur Barding, Chainmail (Iron)"
 	contains = list(/obj/item/clothing/suit/roguetown/armor/saiga_barding/chain/iron)
 
-/datum/supply_pack/rogue/armor_iron/saigataurbarding_chain_bronze
-	name = "Saiga-taur Barding, Chainmail (Bronze)"
-	contains = list(/obj/item/clothing/suit/roguetown/armor/saiga_barding/chain/bronze)
-
 /datum/supply_pack/rogue/armor_iron/saigataurbarding_plate_iron
 	name = "Saiga-taur Barding, Plate (Iron)"
 	contains = list(/obj/item/clothing/suit/roguetown/armor/saiga_barding/plate/iron)
-
-/datum/supply_pack/rogue/armor_iron/saigataurbarding_plate_bronze
-	name = "Saiga-taur Barding, Plate (Bronze)"
-	contains = list(/obj/item/clothing/suit/roguetown/armor/saiga_barding/plate/bronze)
 
 /datum/supply_pack/rogue/armor_iron/coatofplates_iron
 	name = "Coat of Plates, Iron"
