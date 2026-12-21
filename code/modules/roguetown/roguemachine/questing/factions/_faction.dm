@@ -45,6 +45,17 @@ GLOBAL_LIST_EMPTY(quest_factions)
 			return variant_factions[variant_type]
 	return src
 
+/datum/quest_faction/proc/make_custom(list/goons, list/lieutenants)
+	var/datum/quest_faction/custom = new type()
+	if(length(goons))
+		custom.mob_types = goons.Copy()
+		custom.backfill_mob_types = null
+	if(length(lieutenants))
+		custom.lieutenant_mob_types = lieutenants.Copy()
+		custom.lieutenant_swaps = null
+		custom.infamous_support_types = null
+	return custom
+
 /datum/quest_faction/proc/pick_boss_mob_type()
 	if(!length(boss_mob_types))
 		return null

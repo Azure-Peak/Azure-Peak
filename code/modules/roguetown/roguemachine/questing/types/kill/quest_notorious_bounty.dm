@@ -89,6 +89,13 @@ GLOBAL_LIST_EMPTY(notorious_roll_tokens)
 	var/party_wiped = FALSE
 	var/party_fled = FALSE
 	var/datum/weakref/gang_fellowship_ref
+	var/custom_faction_id
+	var/custom_boss_type
+	var/custom_boss_name
+	var/custom_boss_gender
+	var/list/custom_goon_types
+	var/list/custom_lieutenant_types
+	var/custom_reward
 
 /datum/quest/kill/notorious_bounty/Destroy()
 	stop_hunt_tick()
@@ -295,12 +302,16 @@ GLOBAL_LIST_EMPTY(notorious_roll_tokens)
 	if(!faction)
 		return FALSE
 	faction_id = faction.id
-	var/list/boss_pool = boss_pool_of(faction)
-	if(!length(boss_pool))
-		return FALSE
-	target_mob_type = pickweight(boss_pool)
-	boss_gender = faction.roll_boss_gender(target_mob_type)
-	boss_name = faction.generate_boss_name(target_mob_type, boss_gender)
+	if(length(custom_goon_types) || length(custom_lieutenant_types))
+		faction = faction.make_custom(custom_goon_types, custom_lieutenant_types)
+	target_mob_type = custom_boss_type
+	if(!target_mob_type)
+		var/list/boss_pool = boss_pool_of(faction)
+		if(!length(boss_pool))
+			return FALSE
+		target_mob_type = pickweight(boss_pool)
+	boss_gender = custom_boss_gender || faction.roll_boss_gender(target_mob_type)
+	boss_name = custom_boss_name || faction.generate_boss_name(target_mob_type, boss_gender)
 	progress_required = 1
 	finalize_preview_title()
 	return TRUE
@@ -399,6 +410,8 @@ GLOBAL_LIST_EMPTY(notorious_roll_tokens)
 	return (bosses_threat(hunters) * QUEST_NOTORIOUS_BOUNTY_THREAT_MULT) + kill_tp_reward(gang_tp) + (faction?.notorious_bounty_amount || 0)
 
 /datum/quest/kill/notorious_bounty/calculate_reward(turf/origin_turf, turf/target_turf)
+	if(!isnull(custom_reward))
+		return round(custom_reward * group_reward_mult(fellowship_extras) / group_reward_mult(0))
 	. = ..()
 	if(proclaimed)
 		. = round(. * NOTORIOUS_BOUNTY_SKIRMISH_PAY_MULT)
@@ -1586,6 +1599,11 @@ GLOBAL_LIST_EMPTY(notorious_roll_tokens)
 	. = TR.faction_weights.Copy()
 	for(var/id in TR.notorious_faction_weights)
 		.[id] = TR.notorious_faction_weights[id]
+
+/datum/quest/kill/notorious_bounty/pick_region_faction_for(datum/threat_region/TR)
+	if(custom_faction_id)
+		return get_quest_faction(custom_faction_id)
+	return ..()
 
 /datum/quest/kill/notorious_bounty/faction_fits(datum/quest_faction/F, datum/threat_region/TR)
 	return ..() && F.can_notorious && length(boss_pool_of(F))
