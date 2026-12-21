@@ -173,6 +173,12 @@
 	if(H.check_dodge_skill(TRUE))
 		dodge_variant = TRUE
 
+	// Hyper-specific anti Heretic Wretch Spy check. I -really- don't think that class needs a noclip dash.
+	// Tentative, though!
+	if(H.devotion)
+		if(H.devotion.level >= CLERIC_T3 && dodge_variant)
+			dodge_variant = FALSE
+
 	var/turf/move_destination
 	var/turf/origin = get_turf(user)
 
@@ -230,6 +236,7 @@
 		H.update_stamina(8)
 
 	var/simple_ver = FALSE
+	var/anti_hspy_check = FALSE
 	if(H.devotion)
 		if(H.devotion.level > CLERIC_T1)
 			simple_ver = TRUE
