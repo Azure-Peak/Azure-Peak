@@ -248,6 +248,9 @@
 			if(user.get_skill_level(/datum/skill/combat/unarmed) < SKILL_LEVEL_EXPERT)
 				simple_ver = TRUE
 
+	if(HAS_TRAIT(H, TRAIT_BATTLEMASTER))
+		simple_ver = FALSE
+
 	if(H.client && !H.client.is_localhost())
 		H.apply_status_effect(/datum/status_effect/debuff/markedstepcd)
 
