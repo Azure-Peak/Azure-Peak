@@ -161,7 +161,7 @@
 	var/obj/linked_lock
 	var/obj/linked_pick
 
-/atom/movable/screen/movable/snap/lockpicking/Initialize()
+/atom/movable/screen/movable/snap/lockpicking/Initialize(mapload)
 	. = ..()
 	QDEL_NULL(linked_lock)
 	QDEL_NULL(linked_pick)
