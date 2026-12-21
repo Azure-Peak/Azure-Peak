@@ -1,4 +1,0 @@
-author: "WeNeedMorePhoron"
-delete-after: True
-changes:
-  - rscadd: "Reworked Bone Cataclysm to be weaker and not apply clickCD and exposed for 8 / 10 seconds while sending splinters, instead having a fuse time of 3 seconds and inflicting a large contained explosion. It will also affect its caster."

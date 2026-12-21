@@ -772,6 +772,12 @@
 /mob/proc/on_cmode()
 	return
 
+/mob/proc/update_canopy_plane()
+	if(!hud_used)
+		return
+	var/atom/movable/screen/plane_master/canopy/canopy = hud_used.plane_masters["[CANOPY_PLANE]"]
+	canopy?.backdrop(src)
+
 /mob
 	var/last_aimhchange = 0
 	var/aimheight = 11

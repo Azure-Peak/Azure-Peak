@@ -40,6 +40,7 @@
 			burn_power = 0
 			return
 	new /obj/effect/hotspot(src, null, maxlevel)
+	return TRUE
 
 /turf/proc/quench(hold)
 	var/obj/effect/hotspot/H = locate() in src

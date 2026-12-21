@@ -358,15 +358,15 @@
 	path = /obj/item/storage/belt/rogue/pouch/zigarrete/noble
 
 /datum/loadout_item/donator/universal/squidqueen_longcoat
-	name = "Gift - Ragged Longcoat"
+	name = "Gift - Ragged Longcoat (Fem. Bodies Only)"
 	path = /obj/item/enchantingkit/squidqueen_longcoat
 
 /datum/loadout_item/donator/universal/squidqueen_longcoat_alt
-	name = "Gift - Frayed Longcoat"
+	name = "Gift - Frayed Longcoat (Fem. Bodies Only)"
 	path = /obj/item/enchantingkit/squidqueen_longcoat_alt
 
 /datum/loadout_item/donator/universal/squidqueen_harlottoga
-	name = "Gift - Harlotous Toga"
+	name = "Gift - Harlotous Toga (Masc. Bodies Only)"
 	path = /obj/item/clothing/cloak/tabard/donator_squidqueen_harlottoga
 
 /datum/loadout_item/donator/universal/lockwoodamulet

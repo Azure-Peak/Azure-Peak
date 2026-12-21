@@ -219,6 +219,12 @@
 	salvage_amount = 1
 	salvage_result = /obj/item/natural/hide/cured
 
+/obj/item/clothing/shoes/roguetown/boots/leather/thigh
+	name = "leather thighboots"
+	desc = "Fancy leather boots that run all the way up to the thigh."
+	icon_state = "thighboot"
+	item_state = "thighboot"
+
 /obj/item/clothing/shoes/roguetown/boots/leather/ComponentInitialize()
 	.=..()
 	AddComponent(/datum/component/armour_filtering/positive, TRAIT_FENCERDEXTERITY)
