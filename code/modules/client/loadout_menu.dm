@@ -8,6 +8,9 @@
 /datum/loadout_menu
 	var/client/owner
 	var/list/gear_list = list()
+	var/brush_color
+	var/undo_channel
+	var/list/undo_colors
 	var/static/list/color_channel_keys = list(
 		"primary" = "color",
 		"detail" = "detail_color",
@@ -102,6 +105,16 @@
 			return !!initial(target.altdetail_tag)
 	return FALSE
 
+/datum/loadout_menu/proc/can_color(item_name, channel)
+	if(!(item_name in gear_list) || !(channel in color_channel_keys))
+		return FALSE
+	var/datum/loadout_item/LI = GLOB.loadout_items_by_name[item_name]
+	return LI && has_channel(LI, channel)
+
+/datum/loadout_menu/proc/clear_undo()
+	undo_channel = null
+	undo_colors = null
+
 /datum/loadout_menu/proc/meta_for(item_name)
 	var/list/meta = gear_list[item_name]
 	if(!islist(meta))
@@ -170,6 +183,8 @@
 	data["total_triumph_cost"] = total_triumph_cost
 	data["effective_triumph_cost"] = max(0, total_triumph_cost - triumph_discount)
 	data["player_triumphs"] = user.get_triumphs() || 0
+	data["brush_color"] = brush_color
+	data["can_undo"] = !!undo_channel
 	return data
 
 /datum/loadout_menu/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
@@ -200,10 +215,7 @@
 		if("set_color")
 			var/item_name = params["name"]
 			var/channel = params["channel"]
-			if(!item_name || !(item_name in gear_list) || !(channel in color_channel_keys))
-				return TRUE
-			var/datum/loadout_item/LI = GLOB.loadout_items_by_name[item_name]
-			if(!LI || !has_channel(LI, channel))
+			if(!can_color(item_name, channel))
 				return TRUE
 			var/list/meta = meta_for(item_name)
 			var/meta_key = color_channel_keys[channel]
@@ -214,6 +226,65 @@
 			var/picked = tgui_color_picker(ui.user, "Choose color for [item_name]", "Loadout Item [color_channel_titles[channel]]", current, named_presets = COLOR_MAP, theme = "parchment")
 			if(picked)
 				meta[meta_key] = picked
+			return TRUE
+
+		if("pick_brush")
+			var/picked = tgui_color_picker(ui.user, "Choose a color to apply", "Loadout Mass Color", brush_color || "#FFFFFF", named_presets = COLOR_MAP, theme = "parchment")
+			if(picked)
+				brush_color = picked
+			return TRUE
+
+		if("set_brush")
+			var/new_color = sanitize_hexcolor(params["color"], 6, TRUE, null, TRUE)
+			if(new_color)
+				brush_color = new_color
+			return TRUE
+
+		if("clear_brush")
+			brush_color = null
+			return TRUE
+
+		if("paint")
+			var/item_name = params["name"]
+			var/channel = params["channel"]
+			if(!brush_color || !can_color(item_name, channel))
+				return TRUE
+			var/list/meta = meta_for(item_name)
+			meta[color_channel_keys[channel]] = brush_color
+			return TRUE
+
+		if("paint_all")
+			var/channel = params["channel"]
+			var/list/names = params["names"]
+			if(!brush_color || !islist(names) || !(channel in color_channel_keys))
+				return TRUE
+			var/meta_key = color_channel_keys[channel]
+			var/list/old_colors = list()
+			for(var/item_name in names)
+				if((item_name in old_colors) || !can_color(item_name, channel))
+					continue
+				var/list/meta = meta_for(item_name)
+				old_colors[item_name] = meta[meta_key]
+				meta[meta_key] = brush_color
+			if(length(old_colors))
+				undo_channel = channel
+				undo_colors = old_colors
+			return TRUE
+
+		if("undo_paint")
+			if(!undo_channel)
+				return TRUE
+			var/meta_key = color_channel_keys[undo_channel]
+			for(var/item_name in undo_colors)
+				if(!(item_name in gear_list))
+					continue
+				var/list/meta = meta_for(item_name)
+				var/old_color = undo_colors[item_name]
+				if(old_color)
+					meta[meta_key] = old_color
+				else
+					meta -= meta_key
+			clear_undo()
 			return TRUE
 
 		if("set_custom_name")
@@ -250,6 +321,7 @@
 
 		if("clear_all")
 			gear_list.Cut()
+			clear_undo()
 			return TRUE
 
 		if("confirm")

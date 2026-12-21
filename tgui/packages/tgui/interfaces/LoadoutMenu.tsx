@@ -13,6 +13,7 @@ import { Window } from '../layouts';
 import { useIncrementalLimit } from './common/IncrementalList';
 import {
   BUTTON_BG,
+  compactButtonStyle,
   FONT_BODY,
   FONT_HEAD,
   FONT_SMALL,
@@ -153,6 +154,29 @@ const noteStyle: CSSProperties = {
   fontStyle: 'italic',
 };
 
+const dyeBarStyle: CSSProperties = {
+  display: 'flex',
+  flexWrap: 'wrap',
+  alignItems: 'center',
+  gap: '6px',
+  padding: '5px 10px',
+  borderBottom: `1px solid ${INK_FAINT}`,
+};
+
+const dyeLabelStyle: CSSProperties = {
+  color: SEAL_AMBER,
+  fontSize: FONT_SMALL,
+  fontWeight: 'bold',
+  textTransform: 'uppercase',
+  letterSpacing: '0.05em',
+};
+
+const DYE_CHANNELS = [
+  { channel: 'primary', label: 'Color' },
+  { channel: 'detail', label: 'Detail' },
+  { channel: 'altdetail', label: 'Alt' },
+];
+
 const tintKey = (color: string | null): string | null => {
   if (!color) {
     return null;
@@ -238,6 +262,8 @@ type Data = {
   total_triumph_cost: number;
   effective_triumph_cost: number;
   player_triumphs: number;
+  brush_color: string | null;
+  can_undo: boolean;
 };
 
 export const LoadoutMenu = () => {
@@ -275,6 +301,7 @@ export const LoadoutMenu = () => {
 const ColorSwatch = (props: {
   color: string;
   size?: number;
+  selected?: boolean;
   onClick?: () => void;
 }) => (
   <Box
@@ -289,6 +316,8 @@ const ColorSwatch = (props: {
       borderRadius: '2px',
       verticalAlign: 'middle',
       cursor: props.onClick ? 'pointer' : undefined,
+      outline: props.selected ? `2px solid ${INK}` : undefined,
+      outlineOffset: '1px',
     }}
     onClick={props.onClick}
   />
@@ -301,17 +330,22 @@ const ColorLink = (props: {
   channel: string;
   itemName: string;
 }) => {
-  const { act } = useBackend<Data>();
+  const { act, data } = useBackend<Data>();
   const { label, currentColor, channel, itemName } = props;
+  const brushLoaded = !!data.brush_color;
 
   return (
     <Box inline mr={1.5}>
       <Box
         inline
-        style={{ cursor: 'pointer' }}
+        style={{
+          cursor: brushLoaded ? 'copy' : 'pointer',
+          outline: brushLoaded ? `1px dashed ${SEAL_GREEN}` : undefined,
+          outlineOffset: '2px',
+        }}
         onClick={(e: React.MouseEvent) => {
           e.stopPropagation();
-          act('set_color', { name: itemName, channel });
+          act(brushLoaded ? 'paint' : 'set_color', { name: itemName, channel });
         }}
       >
         <Box inline color={INK_SOFT} mr={0.5}>
@@ -565,6 +599,92 @@ const ToggleButton = (props: {
   </button>
 );
 
+const DyeBar = (props: {
+  outfitColors: string[];
+  targets: Record<string, string[]>;
+}) => {
+  const { outfitColors, targets } = props;
+  const { act, data } = useBackend<Data>();
+  const { brush_color, can_undo } = data;
+  const brush = brush_color?.toLowerCase();
+
+  return (
+    <div style={dyeBarStyle}>
+      <span style={dyeLabelStyle}>Mass Color</span>
+      {brush_color ? (
+        <>
+          <ColorSwatch
+            color={brush_color}
+            size={1.4}
+            onClick={() => act('pick_brush')}
+          />
+          <Box
+            inline
+            color={SEAL_RED}
+            fontSize={FONT_SMALL}
+            style={{ cursor: 'pointer' }}
+            onClick={() => act('clear_brush')}
+          >
+            &#x2715;
+          </Box>
+        </>
+      ) : (
+        <button
+          type="button"
+          style={compactButtonStyle()}
+          onClick={() => act('pick_brush')}
+        >
+          Pick Color
+        </button>
+      )}
+      {outfitColors.length > 0 && (
+        <>
+          <span style={{ ...dyeLabelStyle, marginLeft: '8px' }}>Outfit</span>
+          {outfitColors.map((color) => (
+            <ColorSwatch
+              key={color}
+              color={color}
+              size={1.2}
+              selected={color === brush}
+              onClick={() => act('set_brush', { color })}
+            />
+          ))}
+        </>
+      )}
+      <span style={{ ...dyeLabelStyle, marginLeft: '8px' }}>Mass Color</span>
+      {DYE_CHANNELS.map(({ channel, label }) => {
+        const names = targets[channel] || [];
+        if (!names.length) {
+          return null;
+        }
+        return (
+          <button
+            key={channel}
+            type="button"
+            disabled={!brush_color}
+            style={compactButtonStyle({ disabled: !brush_color })}
+            onClick={() => act('paint_all', { channel, names })}
+          >
+            {label} ({names.length})
+          </button>
+        );
+      })}
+      {!!can_undo && (
+        <button
+          type="button"
+          style={compactButtonStyle({ color: SEAL_RED })}
+          onClick={() => act('undo_paint')}
+        >
+          Undo
+        </button>
+      )}
+      {!!brush_color && (
+        <span style={noteStyle}>Click a color slot to apply it.</span>
+      )}
+    </div>
+  );
+};
+
 const LoadoutDisplay = () => {
   const [search, setSearch] = useState('');
   const [activeCategory, setActiveCategory] = useState('');
@@ -619,6 +739,25 @@ const LoadoutDisplay = () => {
       }
       return a.name.localeCompare(b.name);
     });
+
+  const outfitColors = Array.from(
+    new Set(
+      selected
+        .flatMap((s) => [s.color, s.detail_color, s.altdetail_color])
+        .filter((color): color is string => !!color)
+        .map((color) => color.toLowerCase()),
+    ),
+  );
+
+  const dyeTargets: Record<string, string[]> = {};
+  for (const item of filteredItems) {
+    if (!selectedNames.has(item.name)) {
+      continue;
+    }
+    for (const channel of item.color_channels) {
+      dyeTargets[channel] = [...(dyeTargets[channel] || []), item.name];
+    }
+  }
 
   const pinnedItems = selectedFirst
     ? filteredItems.filter((item) => selectedNames.has(item.name))
@@ -675,6 +814,9 @@ const LoadoutDisplay = () => {
           onClick={() => setPreviewText(!previewText)}
         />
       </div>
+      {selected.length > 0 && (
+        <DyeBar outfitColors={outfitColors} targets={dyeTargets} />
+      )}
 
       <div style={{ display: 'flex', flex: 1, minHeight: 0 }}>
         <div style={sidebarStyle}>
