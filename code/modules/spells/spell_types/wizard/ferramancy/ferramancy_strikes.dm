@@ -50,17 +50,26 @@
 
 /datum/action/cooldown/spell/ferramancy_strike/sorcerers_lance
 	name = "Sorcerer's Lance"
-	// TODO: Rewrite desc
-	desc = "Wind up a couched lance, then drive it forward in a straight line, skewering everything up to five tiles ahead. You are slowed and left wide open as you wind it up, but once begun it cannot be stopped - only stepped clear of. This strike can be defended against, but not parried or dodged.\n\n\
-	Deals 28 brute damage to everything caught in the line, piercing through even heavy armor."
+	desc = "Wind up a couched lance, and then drive it forward in a straight line quickly forward. Your movement and facing are locked when you launch this attack. Hitting your enemy exactly at 3 tiles will penetrate heavy armor for a lot of damage, whereas hitting them at the first two tiles will penetrate only light armor and deal a smaller amount of damage."
 	button_icon_state = "sorcerers_lance"
 	invocations = list("Hasta Perforans!")
 	blade_class = BCLASS_STAB
 	strike_armor_pen = PEN_HEAVY
-	windup_time = 8
+	windup_time = TELEGRAPH_QUICK
+	sweep_step = 0
+	lock_direction = TRUE
+	freeze_cast = TRUE
 	stop_at_dense = TRUE
-	damage = SPELL_DMG(35)
-	var/line_length = 5
+	damage = SPELL_DMG(45)
+	var/line_length = 3
+	var/shaft_damage = SPELL_DMG(35)
+	var/shaft_armor_pen = PEN_MEDIUM
+
+/datum/action/cooldown/spell/ferramancy_strike/sorcerers_lance/get_strike_damage()
+	return band_index >= line_length ? damage : shaft_damage
+
+/datum/action/cooldown/spell/ferramancy_strike/sorcerers_lance/get_strike_pen()
+	return band_index >= line_length ? strike_armor_pen : shaft_armor_pen
 
 /datum/action/cooldown/spell/ferramancy_strike/sorcerers_lance/get_pattern_offsets()
 	var/list/offsets = list()
