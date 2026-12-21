@@ -1,0 +1,30 @@
+SUBSYSTEM_DEF(dungeons)
+	name = "Dungeons"
+	flags = SS_NO_FIRE
+	init_order = INIT_ORDER_MINOR_MAPPING
+	var/list/dungeons = list()
+
+/datum/controller/subsystem/dungeons/Initialize(mapload)
+	for(var/dungeon_type in subtypesof(/datum/dungeon))
+		dungeons += new dungeon_type()
+	for(var/obj/effect/landmark/dungeon_boss/boss_spawn in GLOB.landmarks_list)
+		var/datum/dungeon/dungeon = get_dungeon_at(boss_spawn)
+		if(!dungeon)
+			stack_trace("Dungeon boss landmark outside any dungeon area at [AREACOORD(boss_spawn)]")
+			continue
+		if(dungeon.boss_spawn)
+			stack_trace("Second boss landmark for [dungeon.name] at [AREACOORD(boss_spawn)]")
+			continue
+		dungeon.boss_spawn = boss_spawn
+	for(var/datum/dungeon/dungeon as anything in dungeons)
+		dungeon.setup()
+	return ..()
+
+/datum/controller/subsystem/dungeons/proc/get_dungeon_at(atom/target)
+	var/area/target_area = get_area(target)
+	if(!target_area)
+		return null
+	for(var/datum/dungeon/dungeon as anything in dungeons)
+		if(is_type_in_list(target_area, dungeon.area_types))
+			return dungeon
+	return null

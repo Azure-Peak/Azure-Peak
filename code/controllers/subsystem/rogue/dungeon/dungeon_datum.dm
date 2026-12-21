@@ -1,0 +1,50 @@
+/datum/dungeon
+	var/name
+	var/list/area_types = list()
+	var/list/occupations = list()
+	var/state = DUNGEON_STATE_EMPTY
+	var/datum/quest_faction/occupant
+	var/obj/effect/landmark/dungeon_boss/boss_spawn
+
+/datum/dungeon/proc/setup()
+	if(boss_spawn)
+		occupy(roll_occupant())
+
+/datum/dungeon/proc/roll_occupant()
+	if(!length(occupations))
+		return null
+	var/datum/quest_faction/picked = get_quest_faction(pickweight(occupations))
+	return picked?.roll_variant()
+
+/datum/dungeon/proc/occupy(datum/quest_faction/faction)
+	if(!faction)
+		return FALSE
+	var/boss_type = pick_boss_type(faction)
+	if(!boss_type)
+		return FALSE
+	var/mob/living/boss = new boss_type(get_turf(boss_spawn))
+	RegisterSignal(boss, COMSIG_MOB_DEATH, PROC_REF(on_boss_death))
+	occupant = faction
+	state = DUNGEON_STATE_OCCUPIED
+	return TRUE
+
+/datum/dungeon/proc/pick_boss_type(datum/quest_faction/faction)
+	var/boss_type = faction.pick_boss_mob_type()
+	if(boss_type)
+		return boss_type
+	var/highest_tp = 0
+	for(var/path in faction.mob_types)
+		var/tp = initial_threat_point(path)
+		if(tp > highest_tp)
+			highest_tp = tp
+			boss_type = path
+	return boss_type
+
+/datum/dungeon/proc/on_boss_death(mob/living/source)
+	SIGNAL_HANDLER
+	UnregisterSignal(source, COMSIG_MOB_DEATH)
+	complete()
+
+/datum/dungeon/proc/complete()
+	state = DUNGEON_STATE_CLEARED
+	log_game("Dungeon [name] cleared of [occupant.name_plural].")
