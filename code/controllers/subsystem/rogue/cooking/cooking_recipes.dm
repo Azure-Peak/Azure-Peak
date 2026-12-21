@@ -30,12 +30,21 @@
 	/// Encyclopedia sidebar bucket. One of the FOOD_CAT_* defines.
 	var/book_category = FOOD_CAT_COMBINATION
 	var/restricted_message = null
+	/// Cooking skill level needed to prepare this recipe. SKILL_LEVEL_NONE lets anyone make it.
+	var/cooking_skill = SKILL_LEVEL_NONE
 	var/list/extra_steps = list()
 	var/result_smell = null
 	/// If TRUE, the encyclopedia inlines this recipe's entire prerequisite chain as one step list instead of linking out to each prior recipe.
 	var/inline_ancestry = FALSE
 
+/datum/food_recipe/New()
+	. = ..()
+	if(cooking_skill > SKILL_LEVEL_NONE && !restricted_message)
+		restricted_message = "I lack the cooking skill to prepare this!"
+
 /datum/food_recipe/proc/user_can_make(mob/user)
+	if(cooking_skill > SKILL_LEVEL_NONE && user.get_skill_level(/datum/skill/craft/cooking) < cooking_skill)
+		return FALSE
 	return TRUE
 
 /datum/food_recipe/proc/get_wiki_key()
