@@ -1774,9 +1774,12 @@
 
 /datum/npc_loadout/weapon/pontifex/katar
 	r_hand = /obj/item/rogueweapon/katar
+	beltl = /obj/item/rogueweapon/katar
 
 /datum/npc_loadout/weapon/pontifex/knuckles
 	gloves = /obj/item/clothing/gloves/roguetown/knuckles
+	beltl = /obj/item/rogueweapon/katar
+	beltr = /obj/item/rogueweapon/katar
 
 //** BLACK OAK **//
 

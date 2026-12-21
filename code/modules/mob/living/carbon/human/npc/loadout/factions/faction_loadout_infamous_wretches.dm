@@ -852,6 +852,7 @@
 		/datum/skill/combat/wrestling = SKILL_LEVEL_EXPERT,
 	)
 	l_hand = /obj/item/rogueweapon/katar
+	beltr = /obj/item/rogueweapon/katar
 
 /datum/npc_loadout/weapon/wretch_heretic_azurcaephan
 	abstract_type = /datum/npc_loadout/weapon/wretch_heretic_azurcaephan

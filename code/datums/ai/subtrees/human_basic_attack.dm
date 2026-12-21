@@ -105,6 +105,8 @@
 	var/obj/item/held_weapon = pawn.get_active_held_item()
 	if(!controller.blackboard[BB_HELD_CONSUMABLE] && !HAS_TRAIT(pawn, TRAIT_CHUNKYFINGERS) && !ai_npc_fights_unarmed(pawn) && !istype(held_weapon, /obj/item/gun) && (!isweapon(held_weapon) || (held_weapon.flags_ai_inventory & AI_ITEM_THROWING)))
 		_rearm(controller, pawn)
+	else if(!held_weapon && ai_npc_draws_unarmed_weapons(pawn))
+		_draw_stowed(pawn, skill = /datum/skill/combat/unarmed)
 
 	if(!td.can_attack(pawn, target))
 		AI_THINK(pawn, "ATTACK: can't attack [target] - td rejected")
@@ -221,8 +223,8 @@
 		if(_draw_into_hand(pawn, candidate, active = TRUE))
 			return
 
-/datum/ai_behavior/basic_melee_attack/human_npc/proc/_draw_stowed(mob/living/carbon/human/pawn, active = TRUE)
-	var/obj/item/stowed = ai_find_stowed_weapon(pawn)
+/datum/ai_behavior/basic_melee_attack/human_npc/proc/_draw_stowed(mob/living/carbon/human/pawn, active = TRUE, skill)
+	var/obj/item/stowed = ai_find_stowed_weapon(pawn, skill)
 	if(!stowed)
 		return FALSE
 	var/datum/component/holster/holster = isitem(stowed.loc) ? stowed.loc.GetComponent(/datum/component/holster) : null
