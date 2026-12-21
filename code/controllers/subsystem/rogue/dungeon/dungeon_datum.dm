@@ -5,6 +5,7 @@
 	var/state = DUNGEON_STATE_EMPTY
 	var/datum/quest_faction/occupant
 	var/obj/effect/landmark/dungeon_boss/boss_spawn
+	var/datum/weakref/boss_ref
 
 /datum/dungeon/proc/setup()
 	if(boss_spawn)
@@ -23,10 +24,20 @@
 	if(!boss_type)
 		return FALSE
 	var/mob/living/boss = new boss_type(get_turf(boss_spawn))
+	boss_ref = WEAKREF(boss)
 	RegisterSignal(boss, COMSIG_MOB_DEATH, PROC_REF(on_boss_death))
 	occupant = faction
 	state = DUNGEON_STATE_OCCUPIED
 	return TRUE
+
+/datum/dungeon/proc/evict()
+	var/mob/living/boss = boss_ref?.resolve()
+	if(boss && boss.stat != DEAD)
+		UnregisterSignal(boss, COMSIG_MOB_DEATH)
+		qdel(boss)
+	boss_ref = null
+	occupant = null
+	state = DUNGEON_STATE_EMPTY
 
 /datum/dungeon/proc/pick_boss_type(datum/quest_faction/faction)
 	var/boss_type = faction.pick_boss_mob_type()
@@ -48,3 +59,4 @@
 /datum/dungeon/proc/complete()
 	state = DUNGEON_STATE_CLEARED
 	log_game("Dungeon [name] cleared of [occupant.name_plural].")
+	message_admins("Dungeon [name] cleared of [occupant.name_plural].")
