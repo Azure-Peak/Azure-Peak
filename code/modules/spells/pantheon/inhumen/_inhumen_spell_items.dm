@@ -1722,42 +1722,13 @@ GLOBAL_LIST_INIT(da_bubbles, list('sound/foley/bubb (1).ogg','sound/foley/bubb (
 	. = ..()
 	to_chat(owner, span_warning("The world sharpens. Nothing hides from His gaze, now yours."))
 	ADD_TRAIT(owner, TRAIT_GILDED_SIGHT, "matthiosboon")
-	ADD_TRAIT(owner, TRAIT_PSYCHOSIS, "matthiosboon")
 	owner.update_sight()
 
 /datum/status_effect/buff/matthios_vision/on_remove()
 	. = ..()
 	to_chat(owner, span_warning("The truth fades. Darkness returns, but so does peace."))
 	REMOVE_TRAIT(owner, TRAIT_GILDED_SIGHT, "matthiosboon")
-	REMOVE_TRAIT(owner, TRAIT_PSYCHOSIS, "matthiosboon")
 	owner.update_sight()
-
-/datum/status_effect/buff/matthios_vision/tick()
-	. = ..()
-	var/mob/living/carbon/C = owner
-	if(!C)
-		return
-	var/pickLV = C.get_skill_level(/datum/skill/misc/lockpicking)
-	var/holyLV = C.get_skill_level(/datum/skill/magic/holy)
-	var/weightedLV = (holyLV * 0.80) + (pickLV * 0.20)
-	var/halluc_chance = clamp(100 - (weightedLV * (100 / 6)), 0, 100)
-
-	// === HALLUCINATIONS ===
-	if(prob(halluc_chance))
-		if(C.hallucination < 400)
-			C.hallucination = min(400, C.hallucination + rand(5, 15))
-			to_chat(C, span_warning(pick("This sight was not made for me.","I can feel my thoughts peeling apart.","The world looks wrong.","I should remove this.","My mind recoils from what it sees.","Too much truth presses inward.","Matthios, is this true?!","Matthios, is this TRVE?!","I regret everything.","Something broke.","DAFUQ?","What is that?!","What is this?!","Where am I??","I see it clearly now.","The truth is fine. Everything is fine.","I'm fine... I'm fine... I'm fine...","I can see Matthios. He is grinning.","I can see Astrata. She is furious.","Is this right?","What is wrong?","Behind me.","Behind you.","Free is watching you.","Grand Liege...?","La li lu le lo?","There are too many angles here.","Why does the floor have veins?","I can hear colors.","The walls know my name.","This was hidden for a reason.","I understand less each second.","The shadows are explaining things.","Who moved the horizon?","The stars are too close.","My teeth feel observant.","Why is the silence screaming?","I looked too far.","Everything has a second face.","The room blinked.","Truth tastes metallic.","I can smell geometry.","Someone is standing inside my reflection.","I should not know this.","The corners are whispering.","I remember tomorrow.","My heartbeat is counting backwards.","Why are there footprints on the ceiling?","The light is lying.","There is another sky above this one.","Numbers keep crawling away.","The door was never a door.","I have too many hands.","Did the world always breathe?","I can see where prayers go.","Something old just noticed me.","The dust is watching.","My bones disagree.","Reality feels temporary.","I found the seam.","Don't turn around.","Too late.","I was always behind me.")))
-			C.Jitter(5)
-
-	if(holyLV < SKILL_LEVEL_JOURNEYMAN)
-		if(prob(25))
-			var/dmg = rand(1, 15)
-			C.adjustFireLoss(dmg)
-
-	if(holyLV < SKILL_LEVEL_EXPERT)
-		if(prob(30))
-			C.emote(pick("breathgasp","shiver","groan","whimper","pain","sigh","giggle","laugh","cackle"))
-			C.Jitter(10)
 
 /obj/item/clothing/shoes/roguetown/boots/muffle_matthios //I guess in case someone wants to make generic muffled boots? Change it to muffle/matthios if you do
 	name = "gilded leather boots"
@@ -1988,23 +1959,4 @@ GLOBAL_LIST_INIT(da_bubbles, list('sound/foley/bubb (1).ogg','sound/foley/bubb (
 	smeltresult = /obj/item/natural/ash
 
 /obj/item/rope/chain/matthios/get_examine_highlight_status()
-	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_MATTHIOS_RELIC))
-
-/obj/item/melee/touch_attack/lesserknock/matthios
-	name = "gilded lockpick"
-	desc = "A golden, glowing lockpick that appears to be held together by the truth of Matthios. To dispel it, simply use it on anything that isn't a door."
-	catchphrase = null
-	possible_item_intents = list(/datum/intent/use)
-	icon = 'icons/roguetown/items/keys.dmi'
-	icon_state = "lockpick"
-	color = "#eeff00" // we golden now, bij
-	max_integrity = 20
-	destroy_sound = 'sound/items/pickbreak.ogg'
-	resistance_flags = FIRE_PROOF
-	aura_color = "#ffe761"
-
-/obj/item/melee/touch_attack/lesserknock/attack_self()
-	qdel(src)
-
-/obj/item/melee/touch_attack/lesserknock/matthios/get_examine_highlight_status()
 	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_MATTHIOS_RELIC))

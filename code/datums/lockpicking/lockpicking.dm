@@ -11,21 +11,24 @@
 		return FALSE
 
 	//converts our difficulty numbers to the minigame difficulty numbers 1-6, smaller is harder
-	var/minigame_difficulty = clamp(5 - difficulty, 1, 6)
+	var/minigame_difficulty
+	var/minigame_difficulty_name
 	if(istype(P, /obj/structure/closet))
 		var/obj/structure/closet/closet = P
-		minigame_difficulty = clamp(5 - (closet.lock_strength / 100), 1, 6)
+		minigame_difficulty = closet.lock_complexity
 	else if(istype(P, /obj/structure/mineral_door))
 		var/obj/structure/mineral_door/door = P
-		minigame_difficulty = clamp(5 - (door.lock_strength / 50), 1, 6)
+		minigame_difficulty = door.lock_complexity
 
-	var/minigame_difficulty_name
-	if(minigame_difficulty < 2)
-		minigame_difficulty_name = "Complex"
-	else if(minigame_difficulty < 3)
-		minigame_difficulty_name = "Standard"
-	else
-		minigame_difficulty_name = "Simple"
+	switch(minigame_difficulty)
+		if(1)
+			minigame_difficulty_name = "Complex"
+		if(2)
+			minigame_difficulty_name = "Standard"
+		if(3)
+			minigame_difficulty_name = "Simple"
+		if(4)
+			minigame_difficulty_name = "Trivial"
 
 	client.spawn_lockpicking_UI(P, src, L, minigame_difficulty, "[minigame_difficulty_name]", src.get_skill_level(/datum/skill/misc/lockpicking))
 	visible_message(span_warning("[src] starts to pick the lock of \the [P]!"), span_notice("I start to pick the lock of \the [P]..."))
@@ -37,10 +40,16 @@
 
 	//difficulty goes from 1 to 6, hence 6 - difficulty
 	var/break_prob = clamp(60 - (skill_level * 10) + (6 - difficulty * 10), 0, 100)
+	if(HAS_TRAIT(user, TRAIT_GILDED_SIGHT))
+		break_prob = break_prob - 2
 	if(prob(break_prob))
 		to_chat(user, span_notice("My [lockpick_used] broke!"))
-		playsound(src, 'sound/items/LPBreak.ogg', min(100 - (15 * skill_level) + (10 * 6 - difficulty), 100))
+		if(HAS_TRAIT(user, TRAIT_SILENT_LOCKPICK))
+			playsound(src, 'sound/items/LPBreak.ogg', min(100 - (15 * skill_level) + (10 * 6 - difficulty), 100) / 2)
+		else
+			playsound(src, 'sound/items/LPBreak.ogg', min(100 - (15 * skill_level) + (10 * 6 - difficulty), 100))
 		qdel(lockpick_used)
+
 
 	if(user.client?.prefs.showrolls)
 		to_chat(user, span_notice("The chance to break was [break_prob]%!"))
@@ -56,7 +65,7 @@
 
 	playsound(src, 'sound/items/LPWin.ogg', min(100 - (15 * skill_level) + (10 * 6 - difficulty), 100))
 
-	add_sleep_experience(user, /datum/skill/misc/lockpicking, user.STAINT*2)
+	add_sleep_experience(user, /datum/skill/misc/lockpicking, user.STAINT)
 	return TRUE
 
 /obj/proc/finish_lockpicking(mob/living/user)
@@ -289,14 +298,19 @@
 	if(failing)
 		if(break_checking_cooldown <= world.time)
 			var/break_prob = clamp(10 - skill_level + (6 - difficulty) * 2, 0, 100)
+			if(HAS_TRAIT(picker, TRAIT_GILDED_SIGHT))
+				break_prob = break_prob - 2
 			if(prob(break_prob))
 				to_chat(picker, span_notice("My [the_lockpick] broke!"))
-				playsound(src, 'sound/items/LPBreak.ogg', min(100 - (15 * skill_level) + (10 * 6 - difficulty), 100))
+				if(HAS_TRAIT(picker, TRAIT_SILENT_LOCKPICK))
+					playsound(src, 'sound/items/LPBreak.ogg', min(100 - (15 * skill_level) + (10 * 6 - difficulty), 100) / 2)
+				else
+					playsound(src, 'sound/items/LPBreak.ogg', min(100 - (15 * skill_level) + (10 * 6 - difficulty), 100))
 				qdel(the_lockpick)
 				//one tenth of the usual boost for picking a lock
 				if(isliving(picker))
 					var/mob/living/picker_real = picker
-					add_sleep_experience(picker, /datum/skill/misc/lockpicking, picker_real.STAINT)
+					add_sleep_experience(picker, /datum/skill/misc/lockpicking,  (20 * (picker_real.STAINT * 1.1)))
 			if(picker.client?.prefs.showrolls)
 				to_chat(picker, span_notice("The chance to break was [break_prob]%!"))
 			break_checking_cooldown = world.time + (9 - (7 - difficulty)) SECONDS

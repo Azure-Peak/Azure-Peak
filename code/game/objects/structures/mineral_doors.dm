@@ -50,6 +50,7 @@
 	var/kickthresh = 15
 	var/swing_closed = TRUE
 	var/lock_strength = 100
+	var/lock_complexity = 3
 	var/repairable = FALSE
 	var/repair_state = 0
 	var/obj/item/repair_cost_first = null
@@ -418,8 +419,6 @@
 			trykeylock(I, user)
 			return
 	if(istype(I, /obj/item/lockpick))
-		trypicklock(I, user)
-	if(istype(I, /obj/item/melee/touch_attack/lesserknock))
 		trypicklock(I, user)
 	if(istype(I,/obj/item/lockpickring))
 		var/obj/item/lockpickring/pickring = I
@@ -1051,6 +1050,7 @@
 	rattlesound = 'sound/foley/doors/lockrattlemetal.ogg'
 	attacked_sound = list("sound/combat/hits/onmetal/metalimpact (1).ogg", "sound/combat/hits/onmetal/metalimpact (2).ogg")
 	lock_strength = 200
+	lock_complexity = 2
 	lockdifficulty = 1
 	repair_cost_second = /obj/item/ingot/iron
 	repair_skill = /datum/skill/craft/carpentry
@@ -1116,12 +1116,13 @@
 
 /obj/structure/mineral_door/wood/donjon/highsecurity
 	lockdifficulty = 1.8
+	lock_complexity = 1
 	desc = "A solid metal door with a slot to peek through. The lock has been reinforced."
 
 /obj/structure/mineral_door/wood/donjon/stone/highsecurity
 	// No special desc for this one BC stone doors dont really have one. For whatever reason.
 	lockdifficulty = 1.8
-
+	lock_complexity = 1
 
 /obj/structure/mineral_door/bars
 	name = "iron door"
@@ -1145,6 +1146,7 @@
 	swing_closed = FALSE
 	lock_strength = 150
 	lockdifficulty = 1.5
+	lock_complexity = 2
 	repairable = TRUE
 	repair_cost_first = /obj/item/ingot/iron
 	repair_cost_second = /obj/item/ingot/iron

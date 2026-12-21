@@ -548,9 +548,9 @@
 
 	else if(ispath(O.type, /obj/structure/mineral_door))
 		var/obj/structure/mineral_door/doorupgrade = O
-		var/oldlockdifficulty = doorupgrade.lockdifficulty
-		var/newlockdifficulty = oldlockdifficulty + 1
-		if(newlockdifficulty > 4)
+		var/oldlockdifficulty = doorupgrade.lock_complexity
+		var/newlockdifficulty = oldlockdifficulty - 1
+		if(newlockdifficulty <= 0)
 			flick(off_icon, src)
 			to_chat(user, span_info("The contraption beeps! It's upgraded to its limit!"))
 			playsound(src, 'sound/magic/magic_nulled.ogg', 100, TRUE)
@@ -559,7 +559,7 @@
 		shake_camera(user, 1, 1)
 		user.visible_message(span_notice("[user] holds the [name] up to the [O.name] causing sparks to fly!"))
 		playsound(src, pick('sound/combat/hits/onmetal/sheet (1).ogg', 'sound/combat/hits/onmetal/sheet (2).ogg', 'sound/combat/hits/onmetal/grille (1).ogg', 'sound/combat/hits/onmetal/grille (2).ogg', 'sound/combat/hits/onmetal/grille (3).ogg'), 100, TRUE)
-		doorupgrade.lockdifficulty = newlockdifficulty
+		doorupgrade.lock_complexity = newlockdifficulty
 		charge_deduction(O, user, 1)
 		var/datum/effect_system/spark_spread/S = new()
 		var/turf/front = get_turf(O)

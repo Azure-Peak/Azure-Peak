@@ -40,6 +40,7 @@
 	var/lockid = null
 	var/masterkey = FALSE
 	var/lock_strength = 100
+	var/lock_complexity = 4
 	throw_speed = 1
 	throw_range = 1
 	anchored = FALSE
@@ -268,9 +269,6 @@
 		trykeylock(W, user)
 		return
 	if(istype(W, /obj/item/lockpick))
-		trypicklock(W, user)
-		return
-	if(istype(W, /obj/item/melee/touch_attack/lesserknock))
 		trypicklock(W, user)
 		return
 	if(istype(W,/obj/item/lockpickring))

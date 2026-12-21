@@ -495,7 +495,7 @@
 			"head" = /obj/item/clothing/head/roguetown/headband/monk/barbarian,
 			"wrists" = /obj/item/clothing/wrists/roguetown/bracers/cloth/gladiator,
 			"cloak" = /obj/item/clothing/cloak/raincloak/mortus,
-			"spells" = list(/datum/action/cooldown/spell/aetherknife, /datum/action/cooldown/spell/lesser_knock),
+			"spells" = list(/datum/action/cooldown/spell/aetherknife, /datum/action/cooldown/spell/projectile/waterbolt),
 		),
 		"Magos Hooligan" = list(
 			"head" = /obj/item/clothing/head/roguetown/witchhat/mageblue,
