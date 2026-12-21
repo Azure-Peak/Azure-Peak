@@ -17,8 +17,8 @@ GLOBAL_LIST_INIT(tagged_miscreants, list(
 GLOBAL_LIST_INIT(tagged_miscreants_descs, list(
 	"The known face of a criminal you may have seen on a wanted poster, or at least heard about somewhere. Notorious enough that it's hard to hide their status.",
 	"The known face of a brigand who is sought nationwide for various crimes and open allegiance to the anarchistic \"Free Folk\" movement.",
-	"The known face of an open apostate against the righteous path, and a threat to the stability of the faith. Notorious enough that it's hard to hide their status.",
-	"The known face of a sinner who has been excommunicated and forsaken by the Church. Though no criminal, they are fair game for scorn and mistreatment, their life alone spared. May they know no peace, only penance.",
+	"The known face of an open apostate against the righteous path, and a passive threat to the stability of the faith. Notorious enough that it's hard to hide their status.",
+	"The known face of a sinner who has been excommunicated and forsaken by the Church as punishment. They are fair game for scorn and mistreatment, but their lyfe should be spared.",
 	"Someone who is mindlessly hostile and beyond reason! They want to KILL you!",
 	"Moans of hunger, the stench of putrid flesh and sound of shifting bones makes it quite obvious that there is no reasoning with the living dead.",
 	"A foreigner of the Otavan Inquisition who hunts nite-creachers and heretics in extreme prejudice, be it within the city or beyond the walls.",
@@ -924,12 +924,12 @@ GLOBAL_LIST_INIT(tagged_miscreants_descs, list(
 			. += span_phobia("[capitalize(m2)] armor hangs on by a thread...")
 
 		if(src.job in GLOB.church_positions)
-			if(!obscure_name && !HAS_TRAIT(user, TRAIT_CLERGY))
+			if(!HAS_TRAIT(user, TRAIT_CLERGY))
 				. += MISCREANT_TAG("clergy", span_notice("A member of the Church of Azuria."))
 		else if(HAS_TRAIT(src, TRAIT_AGENT_CHURCH))
 			. += span_notice("A benefactor of the Church of Azuria.")
 
-		if(!obscure_name && (src.job in GLOB.inquisition_positions) && !HAS_TRAIT(user, TRAIT_INQUISITION))
+		if(src.job in GLOB.inquisition_positions && !HAS_TRAIT(user, TRAIT_INQUISITION))
 			. += MISCREANT_TAG("inquisitor", span_notice("An adherent of the Holy Otavan Inquisition."))
 
 		if(HAS_TRAIT(src, TRAIT_DEBTOR))
