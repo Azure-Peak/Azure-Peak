@@ -100,7 +100,7 @@
 		if(arcyne_strike(caster, L, null, damage, def_zone || pick(BODY_ZONE_HEAD, BODY_ZONE_CHEST), BCLASS_PIERCE, \
 			spell_name = "Crushing Force", damage_type = BRUTE, \
 			skip_animation = TRUE, \
-			intdamage_factor = intdamage_factor, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)
+			intdamage_factor = intdamage_factor, spell_aim = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)
 			continue
 		to_chat(L, span_userdanger("Gravitational force compresses around me!"))
 		new /obj/effect/temp_visual/spell_impact(get_turf(L), source.spell_color, source.spell_impact_intensity)

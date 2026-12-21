@@ -140,7 +140,7 @@
 			victim.visible_message(span_warning("[victim] braces against the eruption!"))
 			continue
 		if(arcyne_strike(caster, victim, null, SPELL_DMG(erupt_direct), target_zone, BCLASS_BLUNT, \
-			spell_name = "Cairn", damage_type = BRUTE, skip_animation = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)
+			spell_name = "Cairn", damage_type = BRUTE, skip_animation = TRUE, spell_aim = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)
 			continue
 		to_chat(victim, span_userdanger("Stone erupts beneath me!"))
 		new /obj/effect/temp_visual/spell_impact(get_turf(victim), spell_color, spell_impact_intensity)
@@ -160,7 +160,7 @@
 			if(spell_guard_check(victim, TRUE))
 				continue
 			if(arcyne_strike(caster, victim, null, SPELL_DMG(erupt_aoe), target_zone, BCLASS_BLUNT, \
-				spell_name = "Cairn", damage_type = BRUTE, skip_animation = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)
+				spell_name = "Cairn", damage_type = BRUTE, skip_animation = TRUE, spell_aim = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)
 				continue
 			var/push_dir = get_dir(T, victim) || get_dir(caster, victim) || pick(GLOB.cardinals)
 			victim.safe_throw_at(get_ranged_target_turf(victim, push_dir, erupt_push), erupt_push, 1, caster, force = MOVE_FORCE_STRONG)
@@ -317,7 +317,7 @@
 		return
 	if(ishuman(L))
 		if(arcyne_strike(H, L, null, barrel_damage, H.zone_selected || BODY_ZONE_CHEST, BCLASS_BLUNT, \
-			spell_name = "Ramstam", damage_type = BRUTE, skip_animation = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)
+			spell_name = "Ramstam", damage_type = BRUTE, skip_animation = TRUE, spell_aim = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)
 			return
 	else
 		L.adjustBruteLoss(SPELL_DMG_VS(L, barrel_damage))

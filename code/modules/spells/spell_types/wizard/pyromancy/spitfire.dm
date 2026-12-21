@@ -101,7 +101,7 @@
 			L.visible_message(span_warning("[L] shrugs off the flames!"))
 			continue
 		if(istype(caster) && ishuman(L))
-			if(arcyne_strike(caster, L, null, ultio_damage, def_zone, BCLASS_BURN, spell_name = "Ultio", damage_type = BURN, skip_animation = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)
+			if(arcyne_strike(caster, L, null, ultio_damage, def_zone, BCLASS_BURN, spell_name = "Ultio", damage_type = BURN, skip_animation = TRUE, spell_aim = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)
 				continue
 		else
 			L.adjustFireLoss(SPELL_DMG_VS(L, ultio_damage))

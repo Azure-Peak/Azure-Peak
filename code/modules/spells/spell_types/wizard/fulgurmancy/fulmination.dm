@@ -95,7 +95,7 @@
 				if(arcyne_strike(caster, L, null, damage, aim_zone, \
 					BCLASS_BURN, spell_name = spell_name, \
 					damage_type = BURN, \
-					skip_animation = TRUE, intdamage_mult = intdamage_mult) == ARCYNE_STRIKE_WARDED)
+					skip_animation = TRUE, intdamage_mult = intdamage_mult, spell_aim = TRUE) == ARCYNE_STRIKE_WARDED)
 					continue
 			else
 				L.electrocute_act(SPELL_DMG_VS(L, damage), caster, 1, SHOCK_NOSTUN)

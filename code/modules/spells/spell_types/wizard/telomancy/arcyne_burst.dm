@@ -85,7 +85,7 @@
 				if(arcyne_strike(caster, L, null, damage, caster.zone_selected, \
 					BCLASS_BLUNT, spell_name = spell_name, \
 					damage_type = BRUTE, \
-					skip_animation = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)
+					skip_animation = TRUE, spell_aim = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)
 					continue
 			else
 				L.adjustBruteLoss(SPELL_DMG_VS(L, damage))

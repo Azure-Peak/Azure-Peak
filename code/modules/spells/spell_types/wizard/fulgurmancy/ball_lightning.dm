@@ -180,7 +180,7 @@
 	if(istype(caster) && ishuman(L))
 		if(arcyne_strike(caster, L, null, zap_damage, def_zone || BODY_ZONE_CHEST, BCLASS_BURN, \
 			spell_name = zap_name, damage_type = BURN, \
-			skip_animation = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)
+			skip_animation = TRUE, spell_aim = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)
 			return
 	else
 		L.electrocute_act(zap_damage, src, 1, SHOCK_NOSTUN)

@@ -126,7 +126,7 @@
 	if(ishuman(owner) && ishuman(L))
 		arcyne_strike(owner, L, null, rune_damage, aim_zone, \
 			BCLASS_STAB, armor_penetration = PEN_HEAVY, spell_name = "Force Rune", \
-			damage_type = BRUTE, skip_animation = TRUE, SPELL_STRIKE_SCALING)
+			damage_type = BRUTE, skip_animation = TRUE, spell_aim = TRUE, SPELL_STRIKE_SCALING)
 	else
 		L.adjustBruteLoss(SPELL_DMG_VS(L, rune_damage))
 

@@ -81,7 +81,7 @@
 				if(arcyne_strike(user, AM, null, floor_slam_damage, user.zone_selected || BODY_ZONE_CHEST, \
 				BCLASS_BLUNT, spell_name = "Repulse", \
 				damage_type = BRUTE, \
-				skip_animation = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)
+				skip_animation = TRUE, spell_aim = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)
 					continue
 				to_chat(M, span_danger("You're slammed into the floor by [user]!"))
 				new /obj/effect/temp_visual/spell_impact(get_turf(M), spell_color, spell_impact_intensity)
