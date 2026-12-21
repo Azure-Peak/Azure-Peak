@@ -304,7 +304,7 @@
 /datum/npc_loadout/kit/gefechtsgelehrter
 	abstract_type = /datum/npc_loadout/kit/gefechtsgelehrter
 	r_hand = /obj/item/rogueweapon/woodstaff/implement/greater/blacksteel
-	beltl = /obj/item/rogueweapon/huntingknife
+	beltl = /obj/item/rogueweapon/huntingknife/idagger/steel
 	bound_weapons = list(/obj/item/rogueweapon/woodstaff/implement/greater/blacksteel)
 
 /datum/npc_loadout/kit/gefechtsgelehrter/pyromancer
@@ -327,7 +327,7 @@
 
 /datum/npc_loadout/weapon/doppelsoldner
 	backl = /obj/item/rogueweapon/scabbard/gwstrap
-	beltl = /obj/item/rogueweapon/huntingknife
+	beltl = /obj/item/rogueweapon/huntingknife/idagger/steel
 	weapons = list(
 		list(/obj/item/rogueweapon/greatsword/grenz),
 		list(/obj/item/rogueweapon/sword/long/kriegmesser, /obj/item/rogueweapon/shield/buckler),
@@ -336,7 +336,7 @@
 
 /datum/npc_loadout/weapon/halberdier
 	backl = /obj/item/rogueweapon/scabbard/gwstrap
-	beltl = /obj/item/rogueweapon/huntingknife
+	beltl = /obj/item/rogueweapon/huntingknife/idagger/steel
 	weapons = list(
 		list(/obj/item/rogueweapon/halberd),
 		list(/obj/item/rogueweapon/spear/partizan),
@@ -436,6 +436,7 @@
 
 /datum/npc_loadout/weapon/grudgebearer/axe
 	skills = list(/datum/skill/combat/axes = SKILL_LEVEL_EXPERT)
+	beltl = /obj/item/rogueweapon/stoneaxe/woodcut/steel
 	weapons = list(
 		list(/obj/item/rogueweapon/pick/militia/steel/warpick, /obj/item/rogueweapon/shield/tower/metal/dwarf),
 		list(/obj/item/rogueweapon/stoneaxe/battle, /obj/item/rogueweapon/shield/tower/metal/dwarf),
@@ -444,6 +445,7 @@
 
 /datum/npc_loadout/weapon/grudgebearer/mace
 	skills = list(/datum/skill/combat/maces = SKILL_LEVEL_EXPERT)
+	beltl = /obj/item/rogueweapon/mace/steel
 	weapons = list(
 		list(/obj/item/rogueweapon/mace/cudgel/flanged, /obj/item/rogueweapon/shield/tower/metal/dwarf),
 		list(/obj/item/rogueweapon/mace/maul/steel),
@@ -453,6 +455,7 @@
 /datum/npc_loadout/weapon/trollslayer
 	abstract_type = /datum/npc_loadout/weapon/trollslayer
 	spells = list(/datum/action/cooldown/spell/axedance)
+	beltl = /obj/item/rogueweapon/stoneaxe/woodcut/steel
 	bound_weapons = list(
 		/obj/item/rogueweapon/stoneaxe/woodcut/steel/slayer,
 		/obj/item/rogueweapon/stoneaxe/battle/slayer,
@@ -650,15 +653,18 @@
 /datum/npc_loadout/weapon/varangian
 	r_hand = /obj/item/rogueweapon/stoneaxe/woodcut/steel/atgervi
 	l_hand = /obj/item/rogueweapon/shield/atgervi
+	beltl = /obj/item/rogueweapon/stoneaxe/woodcut/steel
 	bound_weapons = list(/obj/item/rogueweapon/shield/atgervi)
 
 /datum/npc_loadout/weapon/jarnklaeddur
 	backr = /obj/item/rogueweapon/scabbard/gwstrap
 	r_hand = /obj/item/rogueweapon/mace/maul
+	beltl = /obj/item/rogueweapon/mace/steel
 
 /datum/npc_loadout/weapon/ledurhals
 	r_hand = /obj/item/rogueweapon/sword/short/gronn
 	l_hand = /obj/item/rogueweapon/shield/iron
+	beltl = /obj/item/rogueweapon/sword/short
 	bound_weapons = list(/obj/item/rogueweapon/sword/short/gronn)
 
 /datum/npc_loadout/weapon/skemmdarvargur
@@ -672,8 +678,8 @@
 /datum/npc_loadout/weapon/skemmdarvargur/hatchets
 	skills = list(/datum/skill/combat/axes = SKILL_LEVEL_EXPERT)
 	traits = list(TRAIT_DUALWIELDER)
-	r_hand = /obj/item/rogueweapon/stoneaxe/handaxe
-	l_hand = /obj/item/rogueweapon/stoneaxe/handaxe
+	r_hand = /obj/item/rogueweapon/stoneaxe/woodcut/steel
+	l_hand = /obj/item/rogueweapon/stoneaxe/woodcut/steel
 
 /datum/npc_loadout/kit/atgervi_shaman
 	miracle_tier = CLERIC_T2
@@ -768,6 +774,7 @@
 
 /datum/npc_loadout/weapon/routier
 	abstract_type = /datum/npc_loadout/weapon/routier
+	beltl = /obj/item/rogueweapon/sword
 
 /datum/npc_loadout/weapon/routier/falchion
 	skills = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT)
@@ -778,11 +785,13 @@
 	skills = list(/datum/skill/combat/maces = SKILL_LEVEL_EXPERT)
 	r_hand = /obj/item/rogueweapon/mace/steel/morningstar
 	l_hand = /obj/item/rogueweapon/shield/tower/metal
+	beltl = /obj/item/rogueweapon/mace/steel
 
 /datum/npc_loadout/weapon/routier/flail
 	skills = list(/datum/skill/combat/whipsflails = SKILL_LEVEL_EXPERT)
 	r_hand = /obj/item/rogueweapon/flail/sflail
 	l_hand = /obj/item/rogueweapon/shield/tower/metal
+	beltl = /obj/item/rogueweapon/flail/sflail
 
 /datum/npc_loadout/weapon/routier/lancer
 	skills = list(/datum/skill/combat/polearms = SKILL_LEVEL_EXPERT)
@@ -851,31 +860,37 @@
 	skills = list(/datum/skill/combat/maces = SKILL_LEVEL_EXPERT)
 	r_hand = /obj/item/rogueweapon/mace/warhammer/steel
 	l_hand = /obj/item/rogueweapon/shield/heater
+	beltl = /obj/item/rogueweapon/mace/steel
 
 /datum/npc_loadout/weapon/forlorn_hope/warpick
 	skills = list(/datum/skill/combat/axes = SKILL_LEVEL_EXPERT)
 	r_hand = /obj/item/rogueweapon/pick/militia/steel
 	backl = /obj/item/rogueweapon/shield/heater
+	beltl = /obj/item/rogueweapon/stoneaxe/woodcut/steel
 
 /datum/npc_loadout/weapon/forlorn_hope/falchion
 	skills = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT)
-	r_hand = /obj/item/rogueweapon/sword/falchion/militia
+	r_hand = /obj/item/rogueweapon/sword/short/falchion
 	l_hand = /obj/item/rogueweapon/shield/heater
+	beltl = /obj/item/rogueweapon/sword
 
 /datum/npc_loadout/weapon/forlorn_hope/spear
 	skills = list(/datum/skill/combat/polearms = SKILL_LEVEL_EXPERT)
 	backl = /obj/item/rogueweapon/scabbard/gwstrap
-	r_hand = /obj/item/rogueweapon/spear/militia
+	r_hand = /obj/item/rogueweapon/spear/boar
+	beltl = /obj/item/rogueweapon/sword
 
 /datum/npc_loadout/weapon/forlorn_hope/greataxe
 	skills = list(/datum/skill/combat/axes = SKILL_LEVEL_EXPERT)
 	backl = /obj/item/rogueweapon/scabbard/gwstrap
-	r_hand = /obj/item/rogueweapon/greataxe/militia
+	r_hand = /obj/item/rogueweapon/greataxe/steel
+	beltl = /obj/item/rogueweapon/stoneaxe/woodcut/steel
 
 /datum/npc_loadout/weapon/forlorn_hope/thresher
 	skills = list(/datum/skill/combat/whipsflails = SKILL_LEVEL_EXPERT)
 	backl = /obj/item/rogueweapon/scabbard/gwstrap
 	r_hand = /obj/item/rogueweapon/flail/peasantwarflail
+	beltl = /obj/item/rogueweapon/flail/sflail
 
 //** DESERT RIDERS **//
 
@@ -1640,6 +1655,7 @@
 	cloak = /obj/item/clothing/cloak/raincloak/furcloak
 	r_hand = /obj/item/rogueweapon/sword/sabre/steppesman
 	l_hand = /obj/item/rogueweapon/shield/iron/steppesman
+	beltl = /obj/item/rogueweapon/sword/sabre
 	bound_weapons = list(
 		/obj/item/rogueweapon/sword/sabre/steppesman,
 		/obj/item/rogueweapon/shield/iron/steppesman,
@@ -1648,6 +1664,7 @@
 /datum/npc_loadout/weapon/arkasz
 	r_hand = /obj/item/rogueweapon/stoneaxe/battle/steppesman
 	l_hand = /obj/item/rogueweapon/shield/iron/steppesman
+	beltl = /obj/item/rogueweapon/stoneaxe/woodcut/steel
 	bound_weapons = list(
 		/obj/item/rogueweapon/stoneaxe/battle/steppesman,
 		/obj/item/rogueweapon/shield/iron/steppesman,
@@ -1656,6 +1673,7 @@
 /datum/npc_loadout/weapon/kozak
 	r_hand = /obj/item/rogueweapon/whip
 	l_hand = /obj/item/rogueweapon/shield/buckler
+	beltl = /obj/item/rogueweapon/flail/sflail
 
 /datum/npc_loadout/weapon/druzhina
 	r_hand = /obj/item/rogueweapon/huntingknife/idagger/steel

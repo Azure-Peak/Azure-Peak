@@ -63,7 +63,7 @@
 	return weapon
 
 /proc/ai_find_stowed_weapon(mob/living/carbon/human/pawn, skill)
-	var/static/list/stow_slots = list(SLOT_BELT_R, SLOT_BELT_L, SLOT_BACK_R, SLOT_BACK_L, SLOT_WRISTS, SLOT_SHOES, SLOT_BELT)
+	var/static/list/stow_slots = list(SLOT_BELT_R, SLOT_BELT_L, SLOT_BACK_R, SLOT_BACK_L, SLOT_WRISTS, SLOT_SHOES, SLOT_RING, SLOT_BELT)
 	for(var/slot in stow_slots)
 		var/obj/item/weapon = ai_stowed_melee_in(pawn.get_item_by_slot(slot), skill)
 		if(weapon)
