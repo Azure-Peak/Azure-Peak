@@ -370,7 +370,7 @@ GLOBAL_LIST_INIT(ducal_consort_pronouns, list())
 		if(DUCAL_HEIR_RELATIONSHIP_NIECES_NEPHEWS)
 			return "You are the Grand Duke's niece/nephew, born to their late sibling. With no living siblings or children of their own, you are next in line to inherit the crown."
 		if(DUCAL_HEIR_RELATIONSHIP_COUSINS)
-			return "You are the Grand Duke's cousin, of distant relation to the royal bloodline. Through some remarkable stroke of fortune, you have outlived every closer claimant to the throne. With the Grand Duke lacking any surviving immediate family or heirs, the crown will some dae fall to you."
+			return "You are the Grand Duke's cousin, of distant relation to the royal bloodline. Through some remarkable stroke of fortune, you are the closest living claimant to the throne. In the Grand Duke's passing, the crown will fall to you."
 	return null
 
 /proc/get_ducal_heir_preview(relationship)
