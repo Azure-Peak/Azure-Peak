@@ -12,8 +12,8 @@
 #define DUCAL_AFFECTION_NONBINARY "Others"
 
 // This choice determines the relationship of the heirs to the crown.
-// Cousins are probably about as far removed as the duke as it should get; anything more feels kind of nonsensical.
-// If you want to play someone not at all related to the duke, prince really isn't the appropriate role for that.
+// Cousins are probably about as far removed from the duke as it should get; anything more feels kind of nonsensical.
+// If you want to play someone not at all related to the duke, prince probably isn't the appropriate role for that.
 #define DUCAL_HEIR_RELATIONSHIP_CHILDREN "Children"
 #define DUCAL_HEIR_RELATIONSHIP_SIBLINGS "Siblings"
 #define DUCAL_HEIR_RELATIONSHIP_NIECES_NEPHEWS "Nieces & Nephews"
