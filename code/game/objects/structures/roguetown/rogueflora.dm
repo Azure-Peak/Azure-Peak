@@ -176,7 +176,6 @@
 		SSParticleWeather.run_weather(/datum/particle_weather/blood_rain_storm, TRUE)
 		//every dendorite is going to hate you for this
 		for(var/mob/living/carbon/human/dendorfollower as anything in GLOB.human_list)
-				continue
 			if(!istype(dendorfollower.patron, /datum/patron/divine/dendor))
 				continue
 			to_chat(dendorfollower, span_userdanger("You feel the pain of [dendorfollower.patron]!"))
