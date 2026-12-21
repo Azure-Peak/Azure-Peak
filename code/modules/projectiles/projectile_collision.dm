@@ -118,11 +118,9 @@ GLOBAL_LIST_INIT(projectile_collision_opposed, list(
 	var/obj/projectile/winner = outcome[1]
 	var/obj/projectile/loser = outcome[2]
 	var/remainder = outcome[3]
-	var/turf/T = get_turf(first)
 	if(first.firer && second.firer)
 		log_combat(first.firer, second.firer, "collided spells with", null, "([first.name] vs [second.name]: [winner ? "[winner.name] won, keeping [round(remainder * 100)]%" : "both burst"])")
 	if(!winner)
-		T?.visible_message(span_danger("[first] and [second] cancel out!"))
 		first.collision_burst()
 		second.collision_burst()
 		return
