@@ -228,8 +228,6 @@
 	if((H.last_fatigued + 8) > world.time)
 		H.update_stamina(8)
 
-	H.energy_add(-(H.max_energy / 20)) // 5% of blue.
-
 	var/simple_ver = FALSE
 	if(H.devotion)
 		if(H.devotion.level > CLERIC_T1)
@@ -254,9 +252,11 @@
 		H.apply_status_effect(/datum/status_effect/debuff/markedstepcd)
 
 	if(simple_ver)
+		H.energy_add(-(H.max_energy / 30)) // 3% of blue.
 		playsound(user, 'sound/combat/marked_step_simple.ogg', 100, TRUE)
 		return
 
+	H.energy_add(-(H.max_energy / 20)) // 5% of blue.
 	playsound(user, 'sound/combat/marked_step_init.ogg', 100, TRUE)
 	if(!origin.GetComponent(/datum/component/active_evade))
 		origin.AddComponent(/datum/component/active_evade, user)
