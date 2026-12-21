@@ -10,18 +10,22 @@ GLOBAL_LIST_INIT(tagged_miscreants, list(
 	"inquisitor",
 	"clergy",
 	"witch",
+	"vlord",
+	"lich",
 ))
 
 GLOBAL_LIST_INIT(tagged_miscreants_descs, list(
 	"A criminal wanted by the authorities for their transgressions against the law. A stain upon public order, answerable for their misdeeds and heinous crimes, and deserving of lawful punishment or worse.",
 	"A sworn brigand of the Freefolk, beholden to neither law nor master, driven by greed and an insatiable lust for freedom. They will stoop to any depravity, be it theft, murder, or worse, to sate their endless hunger for mammon.",
-	"One who openly defies religious dogma in favor of their own views, and often stands in opposition of what the faithful hold sacred. As long as they live and spread their ways, they are a threat to the stability of the faith and the realm.",
-	"A sinner forsaken by the faithful. No longer afforded the Church's protection or fellowship, they are left to bear its condemnation as both punishment and penance. They are a living mark of disgrace, to be shunned, scorned, and treated with contempt, yet never put to death. May they live with the shame of their transgressions, as a warning to all who defy the righteous path.",
-	"They are consumed by an insatiable bloodlust, driven by nothing but the urge to kill, reason completely lost upon them. STOP READING THIS! FIGHT OR RUN!",
+	"A misbegotten soul who openly defies religious dogma in favor of their own views, and often stands in opposition of what the faithful hold sacred. As long as they live and spread their ways, they are a threat to the stability of the faith and the realm.",
+	"A soul stripped of the Church's protection and mercy, left to the contempt of commonfolk. Though no criminal, they are fair game for scorn, abuse, and punishment at the hands of any whom can find little reason for it. Their lives, however, are to be spared; let them endure the shame of their sins, for that is their penance.",
+	"They are consumed by an insatiable bloodlust, driven by nothing but the urge to kill, reason seems to be completely lost on them. STOP READING THIS! FIGHT OR RUN!",
 	"The unmistakable stench of rotting flesh, accompanied by the unnatural sound of dead bone and sinew knitting themselves anew. A victim of the creeping rot, born from the neglect of unburied corpses. Hopefully not a loved one, it only makes it harder to do what you must.",
-	"An adherent of the Otavan Orthodoxy, steadfast in their devotion to the one true God, Psydon. Though regarded with suspicion by many Azureans for their foreign origins, their discipline, knowledge, and methods make them a necessary bulwark against the evils that plague the realm.",
+	"An adherent of the Otavan Orthodoxy, steadfast (sometimes to an extreme) in their devotion to PSYDON. Though regarded with suspicion by many Azureans for their foreign origins, their discipline, knowledge, and methods make them a necessary bulwark against the evils that plague the realm. Be it nitecreachers or heretics.",
 	"An adherent of the Holy See, worshipping the Ten Eternal as the true Gods through a distinctly Azurean interpretation of faith and custom. Their creed follows the Undivided Path, seeking to reconcile the faithful and unite all worship under a single religious doctrine.",
 	"A practitioner of occultism and forbidden arts, condemned by the Church and distrusted by the faithful. Most decent folk keep their distance and see them with suspicion, though the desperate still seek their wares and services in secret, often at costs.",
+	"A creature long thought to exist only in legend, as what happens when you let a Lycker live far too long. Their presence carries an unnatural majesty, setting them far above all other nite-creachers. An ancient predator whose thirst and power know few bounds. A threat to every mortal lyfe with a beating heart."
+	"A profane mockery of mortal existence to most, or the True Herald of ZIZO's word to few. A madness-ridden soul who has forsaken their flesh and Lux to escape the embrace of death. They are unsettling to look at, forever exhuding a perpetuap, putrid stench of charred, rotting flesh.",
 ))
 
 
@@ -852,11 +856,11 @@ GLOBAL_LIST_INIT(tagged_miscreants_descs, list(
 
 		if(HAS_TRAIT(src, TRAIT_WITCH))
 			if(HAS_TRAIT(user, TRAIT_NOBLE) || HAS_TRAIT(user, TRAIT_INQUISITION) || HAS_TRAIT(user, TRAIT_WITCH))
-				. += span_warning("A witch! Their presence brings an unsettling aura.") + MISCREANT_TOOLTIP("witch")
+				. += span_warning("They have an unholy, unsettling aura!") + MISCREANT_TOOLTIP("witch")
 			else if(HAS_TRAIT(user, TRAIT_FREEMAN) || HAS_TRAIT(user, TRAIT_CABAL) || HAS_TRAIT(user, TRAIT_HORDE) || HAS_TRAIT(user, TRAIT_DEPRAVED))
-				. += span_notice("A practitioner of the old ways.") + MISCREANT_TOOLTIP("witch")
+				. += span_warning("They have a comforting aura about them.") + MISCREANT_TOOLTIP("witch")
 			else
-				. += span_notice("Something about them seems... different.") + MISCREANT_TOOLTIP("witch")
+				. += span_warning("They don't look normal... I should keep my distance.") + MISCREANT_TOOLTIP("witch")
 
 		if((HAS_TRAIT(user, TRAIT_ANCIENT_HAG) || HAS_TRAIT(user, TRAIT_FEYBOUND) || HAS_TRAIT(user, TRAIT_FEYTOUCHED) || istype(user, /mob/living/carbon/human/species/familiar/fae)) && (HAS_TRAIT(src, TRAIT_FEYBOUND) || HAS_TRAIT(src, TRAIT_FEYTOUCHED)))
 			. += span_nicegreen("Someone touched by, or created by fey. Perhaps a vessel of the past, or a deeply affected puppet.")
@@ -920,12 +924,12 @@ GLOBAL_LIST_INIT(tagged_miscreants_descs, list(
 			. += span_phobia("[capitalize(m2)] armor hangs on by a thread...")
 
 		if(src.job in GLOB.church_positions)
-			if(!HAS_TRAIT(user, TRAIT_CLERGY))
+			if(!obscure_name && !HAS_TRAIT(user, TRAIT_CLERGY))
 				. += span_notice("A member of the Church of Azuria.") + MISCREANT_TOOLTIP("clergy")
 		else if(HAS_TRAIT(src, TRAIT_AGENT_CHURCH))
 			. += span_notice("A benefactor of the Church of Azuria.")
 
-		if((src.job in GLOB.inquisition_positions) && !HAS_TRAIT(user, TRAIT_INQUISITION))
+		if(!obscure_name && (src.job in GLOB.inquisition_positions) && !HAS_TRAIT(user, TRAIT_INQUISITION))
 			. += span_notice("An adherent of the Holy Otavan Inquisition.") + MISCREANT_TOOLTIP("inquisitor")
 
 		if(HAS_TRAIT(src, TRAIT_DEBTOR))
@@ -945,15 +949,17 @@ GLOBAL_LIST_INIT(tagged_miscreants_descs, list(
 					if((viewer.job in GLOB.garrison_positions) || (viewer.job in GLOB.retinue_positions) || (viewer.job in GLOB.courtier_positions) || (viewer.job in GLOB.noble_positions))
 						. += span_userdanger("DEFAULT DEBTOR OF THE CROWN!")
 
-		var/list/miscreant_line = list()
-		if((name in GLOB.outlawed_players) || HAS_TRAIT(src, TRAIT_OUTLAW))
-			miscreant_line += span_userdanger("OUTLAW!") + MISCREANT_TOOLTIP("outlaw")
 
-		if(name in GLOB.excommunicated_players)
-			if(HAS_TRAIT(src, TRAIT_EXCOMMUNICATED))
-				miscreant_line += span_userdanger("SHUNNED! SHAME!") + MISCREANT_TOOLTIP("shunned")
-			else
-				miscreant_line += span_userdanger("HERETIC!") + MISCREANT_TOOLTIP("heretic")
+		var/list/miscreant_line = list()
+
+		if((name in GLOB.excommunicated_players) && HAS_TRAIT(src, TRAIT_EXCOMMUNICATED) && !(name in GLOB.outlawed_players))
+			miscreant_line += span_userdanger("SHUNNED! SHAME!") + MISCREANT_TOOLTIP("shunned")
+
+		if((name in GLOB.excommunicated_players) && !(HAS_TRAIT(src, TRAIT_EXCOMMUNICATED)))
+			miscreant_line += span_userdanger("HERETIC!") + MISCREANT_TOOLTIP("heretic")
+
+		if((name in GLOB.outlawed_players))
+			miscreant_line += span_userdanger("OUTLAW!") + MISCREANT_TOOLTIP("outlaw")
 
 		if(length(miscreant_line))
 			. += jointext(miscreant_line, " ")
@@ -976,7 +982,10 @@ GLOBAL_LIST_INIT(tagged_miscreants_descs, list(
 
 		var/datum/antagonist/vampire/vamp_inspect_vlord = src.mind?.has_antag_datum(/datum/antagonist/vampire/lord)
 		if(vamp_inspect_vlord && (!SEND_SIGNAL(src, COMSIG_DISGUISE_STATUS)))
-			. += span_userdanger("A MONSTER!")
+			. += span_userdanger("A MONSTER!") + MISCREANT_TOOLTIP("vlord")
+
+		if((src.mind?.has_antag_datum(/datum/antagonist/lich)))
+			. += span_userdanger("A MONSTER!") + MISCREANT_TOOLTIP("lich")
 
 		if(HAS_TRAIT(src, TRAIT_ARREARS))
 			if(ishuman(user))

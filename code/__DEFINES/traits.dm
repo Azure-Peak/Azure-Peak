@@ -770,7 +770,7 @@ GLOBAL_LIST_INIT(roguetraits, list(
 	TRAIT_CURSE_PESTRA = span_warning("I am forsaken by the Plaguemother. Sickness overwhelms my body rendering even simplest of tasks into a challenge."),
 	TRAIT_CURSE_MALUM = span_warning("I am forsaken by the Maker. My hands tremble and fog overwhelms my mind."),
 	TRAIT_CURSE_EORA = span_warning("I am forsaken by the Lover. There is no beauty to be found for me in this world."),
-	TRAIT_EXCOMMUNICATED = span_warning("I have been excommunicated."),
+	TRAIT_EXCOMMUNICATED = span_warning("I have been excommunicated. The Church offers me no protection, and any soul I cross is free to shun, abuse, or beat me half to death for very little reason."),
 	TRAIT_RECENT_CONVERT = span_info("I have recently converted to a new patron; I shall not forsake them so soon."),
 	TRAIT_UNCONVERTIBLE = span_info("My nature is inextricably tied to my patron. Any attempts at conversion will fail."),
 	TRAIT_CURSE_ZIZO = span_warning("I am forsaken by the Architect. Her grasp reaches for my heart."),
