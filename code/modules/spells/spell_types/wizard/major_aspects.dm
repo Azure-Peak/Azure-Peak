@@ -187,7 +187,7 @@
 	)
 	variants = list(
 		"mastery" = list(
-			VARIANT_ADDITIVE =/datum/action/cooldown/spell/breach_storm,
+			VARIANT_ADDITIVE = /datum/action/cooldown/spell/kinetic_blast/greater,
 		),
 	)
 
