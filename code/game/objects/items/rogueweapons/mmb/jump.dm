@@ -120,19 +120,21 @@
 			animate(transform = prev_cone_transform, time = 0)
 			break
 
+/mob/living/proc/do_jump_animation()
+	var/prev_pixel_z = pixel_z
+	var/prev_transform = transform
+	animate(src, pixel_z = pixel_z + 6, time = 1)
+	animate(pixel_z = prev_pixel_z, transform = turn(transform, pick(-12, 0, 12)), time=2)
+	animate(transform = prev_transform, time = 0)
 
 /mob/living/proc/jump_action_resolve(turf/landing_target, jadded, jrange, jextra, jroot)
 	var/do_a_flip = (get_skill_level(/datum/skill/misc/athletics) > 4)
-	var/prev_pixel_z = pixel_z
-	var/prev_transform = transform
 
 	if(stamina_add(min(jadded,100)))
 		if(do_a_flip)
 			do_flip_animation()
 		else
-			animate(src, pixel_z = pixel_z + 6, time = 1)
-			animate(pixel_z = prev_pixel_z, transform = turn(transform, pick(-12, 0, 12)), time=2)
-			animate(transform = prev_transform, time = 0)
+			do_jump_animation()
 
 		is_jumping = TRUE // Mark as jumping to differentiate from being thrown
 		throw_at(landing_target, jrange, 1, src, spin = FALSE)
@@ -158,9 +160,7 @@
 				playsound(T, landing_sound, 100, FALSE)
 			T.Entered(src)
 	else
-		animate(src, pixel_z = pixel_z + 6, time = 1)
-		animate(pixel_z = prev_pixel_z, transform = turn(transform, pick(-12, 0, 12)), time=2)
-		animate(transform = prev_transform, time = 0)
+		do_jump_animation()
 		is_jumping = TRUE
 		throw_at(landing_target, 1, 1, src, spin = FALSE)
 		is_jumping = FALSE

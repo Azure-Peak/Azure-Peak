@@ -199,6 +199,7 @@
 
 	// 1:1 taken from running into walls.
 	if(solid_obstacle)
+		H.do_jump_animation()
 		H.Immobilize(10)
 		H.apply_damage(15, BRUTE, "head", H.run_armor_check("head", "blunt", damage = 15))
 		H.toggle_rogmove_intent(MOVE_INTENT_WALK, TRUE)
