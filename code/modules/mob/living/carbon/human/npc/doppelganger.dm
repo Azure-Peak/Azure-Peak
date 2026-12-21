@@ -199,6 +199,9 @@
 		controller_type = /datum/ai_controller/human_npc/melee/abilities
 	if(!client && controller_type)
 		upgrade_ai_controller(controller_type)
+	if(current_fellowship)
+		for(var/datum/action/cooldown/spell/spell in actions)
+			spell.set_fellowship_snap(TRUE)
 	fill_energy()
 	regenerate_icons()
 	return TRUE
@@ -491,6 +494,7 @@
 				choice_spell = candidate
 				break
 		aspect.grant_npc_spells(src, choice_spell)
+		mirror_pointbuy_spells(target, aspect)
 		if(!controller_type)
 			controller_type = /datum/ai_controller/human_npc/caster
 	if(locate(/datum/action/cooldown/spell/form_blade) in actions)
@@ -508,6 +512,16 @@
 	for(var/datum/action/cooldown/spell/spell in actions)
 		spell.npc_on_spawn(src)
 	return controller_type
+
+/mob/living/carbon/human/species/human/northern/doppelganger/proc/mirror_pointbuy_spells(mob/living/carbon/human/target, datum/magic_aspect/aspect)
+	for(var/datum/action/cooldown/spell/their_spell in target.actions)
+		if(their_spell.source_aspect != aspect.type || !(their_spell.type in aspect.pointbuy_spells))
+			continue
+		if((their_spell.type in GLOB.utility_spells) || (their_spell.type in GLOB.npc_skipped_spells) || (locate(their_spell.type) in actions))
+			continue
+		var/datum/action/cooldown/spell/our_spell = new their_spell.type(src)
+		aspect.mark_aspect_spell(our_spell)
+		our_spell.Grant(src)
 
 /mob/living/carbon/human/species/human/northern/doppelganger/proc/mirror_abilities(mob/living/carbon/human/target)
 	for(var/datum/action/cooldown/spell/their_spell in target.actions)

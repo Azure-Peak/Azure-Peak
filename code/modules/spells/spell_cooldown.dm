@@ -2137,6 +2137,12 @@
 		return TRUE
 	return FALSE // if it's neither, the keybind does nothing
 
+/datum/action/cooldown/spell/proc/set_fellowship_snap(enabled)
+	if(!supports_fellowship_snap || fellowship_snap == enabled)
+		return
+	fellowship_snap = enabled
+	update_snap_maptext()
+
 /datum/action/cooldown/spell/proc/update_mode_maptext()
 	for(var/datum/hud/hud as anything in viewers)
 		var/atom/movable/screen/movable/action_button/B = viewers[hud]

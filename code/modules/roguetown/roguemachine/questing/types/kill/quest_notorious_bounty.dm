@@ -88,6 +88,7 @@ GLOBAL_LIST_EMPTY(notorious_roll_tokens)
 	)
 	var/party_wiped = FALSE
 	var/party_fled = FALSE
+	var/datum/weakref/gang_fellowship_ref
 
 /datum/quest/kill/notorious_bounty/Destroy()
 	stop_hunt_tick()
@@ -807,6 +808,38 @@ GLOBAL_LIST_EMPTY(notorious_roll_tokens)
 	player_bonus = round(player_bonus * takeover_bonus_mult * ghost_bonus_mult)
 	reward_amount += player_bonus
 	announce_to_bearer("<b>[combatant.combatant_name] has been warned of you.</b>[player_bonus ? " The reward rises by [player_bonus] mammon." : ""]")
+	gather_gang_fellowship()
+
+/datum/quest/kill/notorious_bounty/proc/gather_gang_fellowship()
+	var/list/players = list()
+	for(var/datum/component/notorious_combatant/combatant as anything in get_combatants())
+		var/mob/living/outlaw = combatant.parent
+		if(outlaw.client && outlaw.stat != DEAD && !outlaw.current_fellowship)
+			players += outlaw
+	var/datum/fellowship/gang = gang_fellowship_ref?.resolve()
+	if(!gang)
+		if(length(players) < 2)
+			return
+		gang = new(players[1], gang_fellowship_name())
+		gang_fellowship_ref = WEAKREF(gang)
+	for(var/mob/living/outlaw as anything in players)
+		gang.add_member(outlaw)
+		gang.introduce_member(outlaw)
+		for(var/datum/action/cooldown/spell/spell in outlaw.actions)
+			spell.set_fellowship_snap(TRUE)
+
+/datum/quest/kill/notorious_bounty/proc/gang_fellowship_name()
+	var/base = "[boss_name || capitalize(quarry_noun)]'s Gang"
+	. = base
+	var/suffix = 1
+	while(!fellowship_name_available(.))
+		suffix++
+		. = "[base] [suffix]"
+
+/datum/quest/kill/notorious_bounty/proc/disband_gang_fellowship()
+	var/datum/fellowship/gang = gang_fellowship_ref?.resolve()
+	gang_fellowship_ref = null
+	gang?.disband(reason = "auto")
 
 /datum/quest/kill/notorious_bounty/proc/log_takeover()
 	var/list/outlaws = list()
@@ -838,6 +871,7 @@ GLOBAL_LIST_EMPTY(notorious_roll_tokens)
 	ground_tick()
 
 /datum/quest/kill/notorious_bounty/proc/end_ground()
+	disband_gang_fellowship()
 	if(!ground_active)
 		return
 	ground_active = FALSE
