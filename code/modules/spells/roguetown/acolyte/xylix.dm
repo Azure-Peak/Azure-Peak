@@ -997,7 +997,7 @@
 
 /datum/status_effect/debuff/xylix/dendor_woe
 	id = "dendor tarot woe"
-	effectedstats = list(STATKEY_PER = -1, STATKEY_INT = -1)
+	effectedstats = list(STATKEY_PER = -1, STATKEY_INT = -1, STATKEY_LCK = -1)
 	alert_type = /atom/movable/screen/alert/status_effect/debuff/xylix/dendor_woe
 
 /atom/movable/screen/alert/status_effect/debuff/xylix/dendor_woe
