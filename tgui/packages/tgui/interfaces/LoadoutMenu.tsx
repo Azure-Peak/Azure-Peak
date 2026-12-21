@@ -49,6 +49,7 @@ type LoadoutItem = {
 
 const ITEM_ICON_SIZE = '32px';
 const ALL_CATEGORY = 'All';
+const SAVED_VIEW = 'Saved Loadouts';
 const CATEGORY_SIDEBAR_WIDTH = '150px';
 const WINDOW_WIDTH = 900;
 const WINDOW_HEIGHT = 600;
@@ -154,6 +155,17 @@ const noteStyle: CSSProperties = {
   fontStyle: 'italic',
 };
 
+const savedLinkWrapStyle: CSSProperties = {
+  borderBottom: `1px solid ${INK_FAINT}`,
+  marginBottom: '4px',
+};
+
+const savedActionsStyle: CSSProperties = {
+  display: 'flex',
+  gap: '4px',
+  justifyContent: 'flex-end',
+};
+
 const dyeBarStyle: CSSProperties = {
   display: 'flex',
   flexWrap: 'wrap',
@@ -248,6 +260,12 @@ type SelectedItem = {
   custom_desc_parsed: string | null;
 };
 
+type SavedLoadout = {
+  name: string;
+  count: number;
+  cost: number;
+};
+
 type Data = {
   // Static
   categories: string[];
@@ -264,6 +282,7 @@ type Data = {
   player_triumphs: number;
   brush_color: string | null;
   can_undo: boolean;
+  saved_loadouts: (SavedLoadout | null)[];
 };
 
 export const LoadoutMenu = () => {
@@ -685,6 +704,92 @@ const DyeBar = (props: {
   );
 };
 
+const SavedLoadoutsTable = () => {
+  const { act, data } = useBackend<Data>();
+  const { saved_loadouts, max_points } = data;
+
+  return (
+    <Box p={1}>
+      <Box style={noteStyle} mb={1}>
+        Saved Loadouts are shared by all your characters.
+      </Box>
+      <Table>
+        <Table.Row header>
+          <Table.Cell style={headerCellStyle}>Loadout</Table.Cell>
+          <Table.Cell collapsing textAlign="center" style={headerCellStyle}>
+            Items
+          </Table.Cell>
+          <Table.Cell collapsing textAlign="center" style={headerCellStyle}>
+            Cost
+          </Table.Cell>
+          <Table.Cell collapsing style={headerCellStyle} />
+        </Table.Row>
+        {saved_loadouts.map((saved, index) => {
+          const slot = index + 1;
+          return (
+            <Table.Row
+              key={slot}
+              style={{
+                verticalAlign: 'middle',
+                borderBottom: `1px dashed ${PARCHMENT_SHADOW}`,
+              }}
+            >
+              <Table.Cell py={0.6}>
+                {saved ? (
+                  <Box bold>{saved.name}</Box>
+                ) : (
+                  <Box italic color={INK_FAINT}>
+                    Empty
+                  </Box>
+                )}
+              </Table.Cell>
+              <Table.Cell collapsing textAlign="center" color={INK_SOFT}>
+                {saved ? saved.count : '-'}
+              </Table.Cell>
+              <Table.Cell
+                collapsing
+                textAlign="center"
+                color={saved && saved.cost > max_points ? SEAL_RED : INK_SOFT}
+              >
+                {saved ? `${saved.cost}pt` : '-'}
+              </Table.Cell>
+              <Table.Cell collapsing>
+                <div style={savedActionsStyle}>
+                  {saved && (
+                    <button
+                      type="button"
+                      style={compactButtonStyle({ color: SEAL_GREEN })}
+                      onClick={() => act('library_load', { index: slot })}
+                    >
+                      Load
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    style={compactButtonStyle()}
+                    onClick={() => act('library_save', { index: slot })}
+                  >
+                    Save
+                  </button>
+                  {saved && (
+                    <button
+                      type="button"
+                      style={compactButtonStyle({ color: SEAL_RED })}
+                      onClick={() => act('library_delete', { index: slot })}
+                    >
+                      Delete
+                    </button>
+                  )}
+                </div>
+              </Table.Cell>
+            </Table.Row>
+          );
+        })}
+      </Table>
+    </Box>
+  );
+};
+
 const LoadoutDisplay = () => {
   const [search, setSearch] = useState('');
   const [activeCategory, setActiveCategory] = useState('');
@@ -725,6 +830,7 @@ const LoadoutDisplay = () => {
   }
 
   const showAll = !search && currentCategory === ALL_CATEGORY;
+  const showSaved = !search && currentCategory === SAVED_VIEW;
 
   const filteredItems = items
     .filter((item) => {
@@ -820,6 +926,14 @@ const LoadoutDisplay = () => {
 
       <div style={{ display: 'flex', flex: 1, minHeight: 0 }}>
         <div style={sidebarStyle}>
+          <div style={savedLinkWrapStyle}>
+            <CategoryLink
+              label={SAVED_VIEW}
+              count={0}
+              active={currentCategory === SAVED_VIEW}
+              onClick={() => setActiveCategory(SAVED_VIEW)}
+            />
+          </div>
           <CategoryLink
             label={ALL_CATEGORY}
             count={totalSelected}
@@ -839,7 +953,9 @@ const LoadoutDisplay = () => {
         {/* Items table */}
         <div style={{ flex: 1, minWidth: 0, overflowY: 'auto' }}>
           {tintKeys.length > 0 && <TintFilters keys={tintKeys} />}
-          {displayItems.length === 0 ? (
+          {showSaved ? (
+            <SavedLoadoutsTable />
+          ) : displayItems.length === 0 ? (
             <Box italic color={INK_SOFT} textAlign="center" mt={2}>
               No items found.
             </Box>

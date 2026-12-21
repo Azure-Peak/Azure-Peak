@@ -495,6 +495,34 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 		if(!(item_name in GLOB.loadout_items_by_name))
 			gear_list -= item_name
 
+/datum/preferences/proc/load_loadout_library()
+	var/list/library = new /list(LOADOUT_LIBRARY_SIZE)
+	if(!path || !fexists(path))
+		return library
+	var/savefile/S = new /savefile(path)
+	if(!S)
+		return library
+	S.cd = "/"
+	var/list/saved
+	S["loadout_library"] >> saved
+	if(!islist(saved))
+		return library
+	for(var/i in 1 to min(length(saved), LOADOUT_LIBRARY_SIZE))
+		var/list/entry = saved[i]
+		if(islist(entry) && istext(entry["name"]) && islist(entry["items"]))
+			library[i] = entry
+	return library
+
+/datum/preferences/proc/save_loadout_library(list/library)
+	if(!path || savefile_write_locked)
+		return FALSE
+	var/savefile/S = new /savefile(path)
+	if(!S)
+		return FALSE
+	S.cd = "/"
+	WRITE_FILE(S["loadout_library"], library)
+	return TRUE
+
 /datum/preferences/proc/_load_combat_music(S)
 	var/combat_music_type
 	S["combat_music"] >> combat_music_type

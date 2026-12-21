@@ -4,6 +4,7 @@
 #define LOADOUT_MAX_POINTS 10
 #define LOADOUT_MAX_NAME_LEN 64
 #define LOADOUT_MAX_DESC_LEN 1024
+#define LOADOUT_SAVED_NAME_LEN 32
 
 /datum/loadout_menu
 	var/client/owner
@@ -21,12 +22,22 @@
 		"detail" = "Detail Color",
 		"altdetail" = "Alt. Detail Color"
 	)
+	var/static/list/saved_meta_keys = list(
+		"color",
+		"detail_color",
+		"altdetail_color",
+		"custom_name",
+		"custom_desc"
+	)
+	var/list/library
 
 /datum/loadout_menu/New(client/C)
 	owner = C
+	library = new /list(LOADOUT_LIBRARY_SIZE)
 	if(C?.prefs)
 		// Deep copy so we don't modify prefs until it is confirmed
 		gear_list = deepCopyList(C.prefs.gear_list)
+		library = C.prefs.load_loadout_library()
 
 /datum/loadout_menu/Destroy()
 	owner = null
@@ -126,6 +137,51 @@
 	meta["custom_desc_parsed"] = parsemarkdown_basic(html_encode(meta["custom_desc"]))
 	meta["custom_desc_parsed"] = replacetext(meta["custom_desc_parsed"], "\n", "<br/>") // markdown processor eats newlines otherwise
 
+/datum/loadout_menu/proc/library_index(index)
+	if(!isnum(index) || index != round(index) || index < 1 || index > LOADOUT_LIBRARY_SIZE)
+		return null
+	return index
+
+/datum/loadout_menu/proc/pack_saved_loadout(loadout_name)
+	var/list/items = list()
+	for(var/item_name in gear_list)
+		var/list/meta = gear_list[item_name]
+		var/list/raw = list()
+		if(islist(meta))
+			for(var/key in saved_meta_keys)
+				if(meta[key])
+					raw[key] = meta[key]
+		items[item_name] = raw
+	return list("name" = loadout_name, "items" = items)
+
+/datum/loadout_menu/proc/unpack_saved_loadout(list/saved)
+	var/list/items = saved["items"]
+	var/list/new_gear = list()
+	var/list/dropped = list()
+	var/budget = max_points()
+	var/spent = 0
+	for(var/item_name in items)
+		if(!istext(item_name))
+			continue
+		var/datum/loadout_item/LI = GLOB.loadout_items_by_name[item_name]
+		if(!can_use_item(LI) || spent + LI.cost > budget)
+			dropped += item_name
+			continue
+		spent += LI.cost
+		var/list/raw = items[item_name]
+		var/list/meta = list()
+		if(islist(raw))
+			for(var/channel in color_channel_keys)
+				var/meta_key = color_channel_keys[channel]
+				var/saved_color = sanitize_hexcolor(raw[meta_key], 6, TRUE, null, TRUE)
+				if(saved_color && has_channel(LI, channel))
+					meta[meta_key] = saved_color
+			apply_custom_name(meta, raw["custom_name"])
+			apply_custom_desc(meta, raw["custom_desc"])
+		new_gear[item_name] = meta
+	gear_list = new_gear
+	return dropped
+
 /datum/loadout_menu/proc/has_channel(datum/loadout_item/LI, channel)
 	if(channel == "primary")
 		return TRUE
@@ -219,6 +275,19 @@
 	data["player_triumphs"] = user.get_triumphs() || 0
 	data["brush_color"] = brush_color
 	data["can_undo"] = !!undo_channel
+
+	var/list/saved_loadouts = list()
+	for(var/list/saved as anything in library)
+		if(!islist(saved))
+			saved_loadouts += list(null)
+			continue
+		var/list/saved_items = saved["items"]
+		saved_loadouts += list(list(
+			"name" = saved["name"],
+			"count" = length(saved_items),
+			"cost" = gear_cost(saved_items)
+		))
+	data["saved_loadouts"] = saved_loadouts
 	return data
 
 /datum/loadout_menu/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
@@ -226,6 +295,42 @@
 		return TRUE
 
 	switch(action)
+		if("library_save")
+			var/index = library_index(params["index"])
+			if(!index || !owner?.prefs)
+				return TRUE
+			var/list/old_saved = library[index]
+			var/default_name = islist(old_saved) ? old_saved["name"] : "Loadout [index]"
+			var/loadout_name = tgui_input_text(ui.user, "Name this loadout", "Save Loadout", default_name, max_length = LOADOUT_SAVED_NAME_LEN, encode = FALSE)
+			loadout_name = trim(loadout_name)
+			if(!loadout_name || !owner?.prefs)
+				return TRUE
+			library[index] = pack_saved_loadout(loadout_name)
+			owner.prefs.save_loadout_library(library)
+			return TRUE
+
+		if("library_load")
+			var/index = library_index(params["index"])
+			var/list/saved = index && library[index]
+			if(!islist(saved))
+				return TRUE
+			clear_undo()
+			var/list/dropped = unpack_saved_loadout(saved)
+			if(length(dropped))
+				to_chat(owner, span_warning("Not loaded from [html_encode(saved["name"])]: [english_list(dropped)]."))
+			return TRUE
+
+		if("library_delete")
+			var/index = library_index(params["index"])
+			var/list/saved = index && library[index]
+			if(!islist(saved) || !owner?.prefs)
+				return TRUE
+			if(tgui_alert(ui.user, "Delete [saved["name"]]?", "Delete Loadout", list("Delete", "Cancel")) != "Delete" || !owner?.prefs)
+				return TRUE
+			library[index] = null
+			owner.prefs.save_loadout_library(library)
+			return TRUE
+
 		if("toggle_item")
 			var/item_name = params["name"]
 			if(!istext(item_name))
@@ -345,3 +450,4 @@
 #undef LOADOUT_MAX_POINTS
 #undef LOADOUT_MAX_NAME_LEN
 #undef LOADOUT_MAX_DESC_LEN
+#undef LOADOUT_SAVED_NAME_LEN
