@@ -1,9 +1,0 @@
-author: "radarseas"
-delete-after: True
-changes:
-  - balance: "Some wanted vagabonds received hoods so they don't instantly get outed and hunted seconds after spawning in, thrall received a rag mask to hide their vampirism better."
-  - balance: "Excommunicated now gets proper cmode music + amulet + vestaments instead of just generic rags. (These ones are NOT armored at all)"
-  - rscdel: "Vagabonds no longer get gender-based clothing"
-  - code_imp: "Vagabond code cleaned up, it all inherets now."
-  - balance: "All vagabonds get a terrible quality rope belt now."
-  - balance: "Excommunicated is now 'Excommunicated' - Examine wise anyway. Unless they're double-wanted in which case you will show up as the filthy heretic beyond all redemption you are."

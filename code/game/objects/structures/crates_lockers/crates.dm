@@ -46,7 +46,7 @@
 	if(.)
 		return
 
-/obj/structure/closet/crate/open(mob/living/user)
+/obj/structure/closet/crate/open(mob/living/user, silent = FALSE)
 	. = ..()
 
 /obj/structure/closet/crate/coffin

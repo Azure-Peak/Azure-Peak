@@ -463,6 +463,8 @@
 		return
 	if(!(movement_type & GROUND) || (movement_type & (FLOATING|FLYING))) //For some reason some mobs have both ground and flying at once.
 		return
+	if(HAS_TRAIT(src, TRAIT_TRACKLESS))
+		return
 	var/probability = round(track_creation_prob(new_turf), 0.1)
 	if(!probability)
 		return

@@ -50,7 +50,7 @@
 	var/maximum_weight
 
 	///The general deviation from the average weight and size this fish has in the wild
-	var/weight_size_deviation = 0.2
+	var/weight_size_deviation = FISHING_SIZE_DEVIATION_BASE
 	/// Price multiplier from traits, applied on top of the rarity multiplier whenever the price is recalculated.
 	var/price_mult = 1
 
@@ -70,7 +70,7 @@
  * Mainly used to determinate the size and weight of caught fish.
  */
 /obj/item/reagent_containers/food/snacks/fish/proc/randomize_size_and_weight(base_size = average_size, base_weight = average_weight, deviation = weight_size_deviation, update = TRUE)
-	var/size_deviation = 0.4 * base_size
+	var/size_deviation = deviation * base_size
 	temp_size = round(clamp(gaussian(base_size, size_deviation), average_size * 1/MAX_FISH_DEVIATION_COEFF, average_size * MAX_FISH_DEVIATION_COEFF), FISH_MEASURE_PRECISION)
 	var/expected_weight = base_weight * ((temp_size / base_size) ** FISH_WEIGHT_LENGTH_POWER)
 	var/weight_deviation = FISH_WEIGHT_JITTER * expected_weight

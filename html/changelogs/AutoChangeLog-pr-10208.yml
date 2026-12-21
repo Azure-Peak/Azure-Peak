@@ -1,4 +1,0 @@
-author: "Ryan180602"
-delete-after: True
-changes:
-  - balance: "Add stair fumbling to mitigate stair cheese by giving halved parry/dodge + 2s offbalance on consistent z transition in combat."
