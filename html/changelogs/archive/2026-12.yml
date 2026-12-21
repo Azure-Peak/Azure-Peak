@@ -611,3 +611,13 @@
   - balance: Excommunicated is now 'Excommunicated' - Examine wise anyway. Unless
       they're double-wanted in which case you will show up as the filthy heretic beyond
       all redemption you are.
+2026-12-21:
+  Quinalion:
+  - qol: Deadened characters will no longer involuntarily whimper, moan, giggle, chuckle
+      or cackle.
+  - qol: Empathic Bond now senses only hollowness from Deadened characters.
+  dopamiin0:
+  - bugfix: scythe conjured levies should no longer be without any weapon skill whatsoever
+  mumblemancer:
+  - bugfix: blood-loss scaling works at 20 con again
+  - rscadd: crossing tripwire can now make U *gulp or *blink

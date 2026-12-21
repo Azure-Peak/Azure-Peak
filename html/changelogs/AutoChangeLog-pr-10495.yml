@@ -1,4 +1,0 @@
-author: "dopamiin0"
-delete-after: True
-changes:
-  - bugfix: "scythe conjured levies should no longer be without any weapon skill whatsoever"
