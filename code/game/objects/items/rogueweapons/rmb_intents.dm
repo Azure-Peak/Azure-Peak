@@ -258,6 +258,10 @@
 	if(HAS_TRAIT(H, TRAIT_BATTLEMASTER))
 		simple_ver = FALSE
 
+	if(H.mind)
+		if(H.mind.has_spell(/datum/action/cooldown/spell/caedo) || H.mind.has_spell(/datum/action/cooldown/spell/azurean_phalanx) || H.mind.has_spell(/datum/action/cooldown/spell/telegraphed_strike/spellblade/shatter))
+			simple_ver = TRUE
+
 	if(H.client && !H.client.is_localhost())
 		H.apply_status_effect(/datum/status_effect/debuff/markedstepcd)
 
