@@ -579,6 +579,7 @@
 //
 
 /datum/action/cooldown/spell/psydon/lux
+	source_aspect = /datum/magic_aspect/pseudo/psydonite
 	click_to_activate = TRUE
 	cast_range = 3
 	self_cast_possible = FALSE

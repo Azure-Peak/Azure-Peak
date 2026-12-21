@@ -7,7 +7,7 @@
 	antagpanel_category = "Peasant Rebellion"
 	job_rank = ROLE_PREBEL
 	antag_hud_type = ANTAG_HUD_REV
-	antag_hud_name = "rev"
+	antag_hud_name = "rebel_alt"
 	show_in_roundend = FALSE
 	confess_lines = list(
 		"VIVA!",
@@ -191,7 +191,7 @@
 
 /datum/antagonist/prebel/head
 	name = "Head Rebel"
-	antag_hud_name = "rev_head"
+	antag_hud_name = "rebel_leader"
 	job_rank = ROLE_REBEL_LEADER
 	increase_votepwr = TRUE
 
@@ -229,6 +229,8 @@
 	if(!can_be_owned(candidate.mind))
 		return FALSE
 	if(candidate.mind.assigned_role in GLOB.aspirant_eligible_positions)
+		return FALSE
+	if(HAS_TRAIT(candidate, TRAIT_POSSESSED)) // no conversion while possessed, again
 		return FALSE
 	var/mob/living/carbon/C = candidate //Check to see if the potential rev is implanted
 	if(!istype(C)) //Can't convert simple animals
@@ -493,7 +495,7 @@
 		options = list("Brigand (battleaxe and flail)", "Blackblade (longsword and shield)", "Poacher (longbow and dagger)")
 	else
 		options = list("Spear & Shield", "Billhook", "Cudgel & Shield", "Hunting Bow", "Goedendag", "Thresher", "Scythe", "Militia Pickaxe")
-	var/choice = input(H, "How shall I arm myself?", "FREEMAN'S ARSENAL") as null|anything in options
+	var/choice = tgui_input_list(H, "How shall I arm myself?", "FREEMAN'S ARSENAL", null|options)
 	if(!choice)
 		revert_cast()
 		return
@@ -632,7 +634,7 @@
 		to_chat(H, span_warning("No subdued member of the upper-class, nor rebel leader, is within my reach."))
 		revert_cast()
 		return
-	var/choice = input(H, "Who shall be discarded?", "DISCARD UPPER-CLASS") as null|anything in victims
+	var/choice = tgui_input_list(H, "Who shall be discarded?", "DISCARD UPPER-CLASS", null|victims)
 	if(!choice)
 		revert_cast()
 		return

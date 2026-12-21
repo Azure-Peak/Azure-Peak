@@ -10,11 +10,6 @@
 		/datum/advclass/homesteader,
 		/datum/advclass/elder,
 	)
-	eligible_regions = list(
-		THREAT_REGION_MOUNT_DECAP,
-		THREAT_REGION_AZUREAN_COAST,
-		THREAT_REGION_AZURE_GROVE,
-	)
 	varieties = list(
 		"building supplies" = list(
 			"label" = "Building Supplies",

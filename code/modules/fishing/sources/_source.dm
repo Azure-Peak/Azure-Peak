@@ -474,7 +474,10 @@ GLOBAL_LIST_INIT(specific_fish_icons, generate_specific_fish_icons())
 	var/prized_skill_level = skill_level
 	if(fisherman && HAS_TRAIT(fisherman, TRAIT_EXPERT_FISHER))
 		prized_skill_level += EXPERT_FISHER_PRIZED_LEVEL_BONUS
-	var/skill_prized_multiplier = fishing_skill_prized_mult(prized_skill_level)
+	var/fisher_prized_multiplier = fishing_skill_prized_mult(prized_skill_level)
+	if(isliving(fisherman))
+		var/mob/living/living_fisher = fisherman
+		fisher_prized_multiplier *= fishing_fortune_prized_mult(living_fisher.STALUC)
 
 	var/list/base_table = get_fish_table(location)
 	var/list/final_table = list()
@@ -521,7 +524,7 @@ GLOBAL_LIST_INIT(specific_fish_icons, generate_specific_fish_icons())
 			else
 				weight = round(weight * FISH_WEIGHT_MULT_WITHOUT_BAIT, 1) //Fishing without bait is not going to be easy
 			if(is_limited(result))
-				weight = round(weight * skill_prized_multiplier, 1)
+				weight = round(weight * fisher_prized_multiplier, 1)
 
 			// Apply fish trait modifiers using the actual fish instance
 			weight = get_fish_trait_catch_mods(weight, fish, rod, fisherman, location)

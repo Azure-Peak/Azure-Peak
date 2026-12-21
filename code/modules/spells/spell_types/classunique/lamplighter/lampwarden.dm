@@ -1,3 +1,6 @@
+/datum/action/cooldown/spell/lamplighter
+	source_aspect = /datum/magic_aspect/pseudo/lamplighter
+
 /// CAUTERIZE
 
 /datum/action/cooldown/spell/lamplighter/cauterize

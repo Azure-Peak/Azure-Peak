@@ -63,12 +63,12 @@
 
 /obj/item/rogueweapon/scabbard/get_examine_highlight_status()
 	if(hides_weapon)
-		return null
+		return ..()
 	// If we have a weapon holstered, return the status of the weapon instead
 	var/obj/item/sheathed_weapon = hol_comp?.sheathed
 	var/list/highlight_status = sheathed_weapon?.get_examine_highlight_status()
 	if(!sheathed_weapon || !highlight_status)
-		return null
+		return ..()
 	// Change the wording of the status a bit to specify that it's the sheathed weapon being highlighted!
 	var/sheathed_desc = highlight_status[2]
 	sheathed_desc = "It holds \a [sheathed_weapon.name]: [sheathed_desc]"
@@ -289,23 +289,8 @@
 	icon_state = "beltstrapl"
 	item_state = "beltstrapl"
 
-/obj/item/rogueweapon/scabbard/sheath/strap/update_icon(mob/living/user)
-	if(hol_comp.sheathed)
-		icon = hol_comp.sheathed.icon
-		icon_state = hol_comp.sheathed.icon_state
-		experimental_onback = TRUE
-		experimental_onhip = TRUE
-	else
-		icon = initial(icon)
-		icon_state = initial(icon_state)
-		experimental_onback = FALSE
-		experimental_onhip = FALSE
-	if(user)
-		user.update_inv_hands()
-		user.update_inv_back()
-		user.update_inv_belt()
-
-	getonmobprop(tag)
+/obj/item/rogueweapon/scabbard/sheath/strap/ComponentInitialize()
+	AddComponent(/datum/component/holster/simplestrap, (valid_blade ? valid_blade : null), (length(valid_blades) ? valid_blades : null), (length(invalid_blades) ? invalid_blades : null))
 
 /obj/item/rogueweapon/scabbard/sheath/getonmobprop(tag)
 	..()

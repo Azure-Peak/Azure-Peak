@@ -34,7 +34,6 @@
 	environment_smash = ENVIRONMENT_SMASH_NONE
 	food_type = list(/obj/item/reagent_containers/food/snacks/rogue/meat/steak, /obj/item/bodypart, /obj/item/organ)
 	footstep_type = null
-	pooptype = null
 	STACON = 6
 	STASTR = 11
 	STASPD = 12

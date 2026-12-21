@@ -429,7 +429,7 @@
 /datum/flesh_quirk/mimic/proc/trigger_mimic_announcement(message, mob/speaker, datum/component/chimeric_heart_beast/beast)
 	var/announcement_text = generate_mimic_text(message, speaker, beast)
 	var/speaker_name = speaker ? speaker.real_name : "Unknown"
-	minor_announce(html_decode(announcement_text), "[speaker_name]", TRUE)
+	minor_announce(UNLINT(html_decode(announcement_text)), "[speaker_name]", TRUE)
 	playsound(beast.heart_beast, 'sound/misc/machinelong.ogg', 100, FALSE, -1)
 
 //Splitting this up into a bunch of procs to avoid tons of confusing loops

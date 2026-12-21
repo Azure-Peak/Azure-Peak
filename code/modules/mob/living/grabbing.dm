@@ -32,11 +32,16 @@
 /obj/item/grabbing/process()
 	valid_check()
 
+/obj/item/grabbing/proc/is_traveling_with_grab()
+	var/atom/movable/pull_target = grabbee?.z_travel_pull_target
+	return !QDELETED(pull_target) && pull_target == grabbed && grabbee.pulling == pull_target
+
 /obj/item/grabbing/proc/valid_check()
-	// We require adjacency to count the grab as valid
-	if(grabbee.Adjacent(grabbed))
+	if(is_traveling_with_grab())
 		return TRUE
-	grabbee.stop_pulling(FALSE)
+	if(grabbee?.Adjacent(grabbed))
+		return TRUE
+	grabbee?.stop_pulling(FALSE)
 	qdel(src)
 	return FALSE
 

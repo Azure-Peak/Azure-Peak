@@ -9,6 +9,7 @@
 	typing_indicator_enabled = TRUE
 
 	var/resize = 1 //Badminnery resize
+	var/npc_tactics = NPC_TACTICS_TRAINED
 	var/lastattacker = null
 	var/lastattackerckey = null
 	var/datum/weakref/lastattacker_weakref = null
@@ -120,8 +121,6 @@
 
 	var/list/implants = null
 
-	var/datum/riding/riding_datum
-
 	var/datum/language/selected_default_language
 
 	var/last_words	//used for database logging
@@ -191,10 +190,10 @@
 
 	var/obj/item/grabbing/r_grab = null
 	var/obj/item/grabbing/l_grab = null
+	/// Keeps the current grab valid while a stair or ladder moves both endpoints.
+	var/atom/movable/z_travel_pull_target
 
 	var/datum/sex_controller/sexcon
-
-	var/slowdown
 
 	var/last_integ_sound
 
@@ -267,3 +266,8 @@
 	/// Bypasses positioning and exposure checks entirely
 	var/freeuse = FALSE
 
+	/// ass list [id] = /datum/status_effect.
+	var/alist/status_effects_by_id // Now hopefully /living will lead to this again.
+
+	/// i hate this, AKA, grace window against wake/sleep spam
+	var/sleep_wake_timer

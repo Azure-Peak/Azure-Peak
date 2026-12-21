@@ -312,21 +312,21 @@
 		var/list/new_message = list()
 
 		for(var/word in message_split)
-			word = html_decode(word)
+			word = UNLINT(html_decode(word))
 
 			// Find all leading and trailing special characters - we'll re-add them to the word later.
 			// This should cover quotes, formatting, and just about any other characters.
 			var/first_letter = findtext(word, regex("\[a-zA-Z\]+"))
 			var/last_letter = findtext(word, regex("\[^a-zA-Z\]+"), first_letter) - 1
 
-			var/suffix = copytext(word, last_letter + 1)
-			var/prefix = copytext(word, 1, first_letter)
+			var/suffix = html_encode(copytext(word, last_letter + 1))
+			var/prefix = html_encode(copytext(word, 1, first_letter))
 
 			word = copytext(word, first_letter, last_letter + 1)
 
 			// Common words or words of three or fewer characters don't need replacing.
 			if((LOWER_TEXT(word) in common_words) || length(word) <= 3)
-				new_message += prefix + word + suffix
+				new_message += prefix + html_encode(word) + suffix
 			else
 				var/chance = rand(0, 99)
 				// 25% chance to add a filler word as the character stumbles over the word
@@ -348,7 +348,7 @@
 
 				// If we reach this point, 50% chance of stammering a little
 				if (chance < 55)
-					new_message += prefix + charlist[1] + "-" + html_encode(jointext(charlist,"")) + suffix
+					new_message += prefix + html_encode(charlist[1]) + "-" + html_encode(jointext(charlist,"")) + suffix
 				else
 					new_message += prefix + html_encode(jointext(charlist,"")) + suffix
 
@@ -383,7 +383,7 @@
 	* It's fairly easy to fix if dealing with single letters but not so much with compounds of letters./N
 	*/
 /proc/ninjaspeak(n) //NINJACODE
-	var/te = html_decode(n)
+	var/te = UNLINT(html_decode(n))
 	var/t = ""
 	n = length_char(n)
 	var/p = 1
@@ -758,70 +758,30 @@
 	update_inv_hands()
 
 
-#define CMODE_SHAKE_ANIMATION "cmode_shake"
-
 /mob/verb/toggle_cmode()
 	set name = "cmode-change"
 	set hidden = 1
 
 	if(SSticker.current_state >= GAME_STATE_FINISHED)
 		return
-
 	if(!isliving(src))
 		return
 	var/mob/living/L = src
-	var/client/client = L.client
-	L.dualwield_attack_count = 0
-	if(L.IsSleeping() || L.surrendering)
-		if(cmode)
-			playsound_local(src, 'sound/misc/comboff.ogg', 100)
-			SSdroning.play_area_sound(get_area(src), client)
-			cmode = FALSE
-			if(client)
-				animate(client, tag = CMODE_SHAKE_ANIMATION)
-		if(hud_used)
-			if(hud_used.cmode_button)
-				hud_used.cmode_button.update_icon()
-		return
-	if(cmode)
-		playsound_local(src, 'sound/misc/comboff.ogg', 100)
-		SSdroning.play_area_sound(get_area(src), client)
-		cmode = FALSE
-		if(client)
-			animate(client, tag = CMODE_SHAKE_ANIMATION)
-	else
-		cmode = TRUE
-		playsound_local(src, 'sound/misc/combon.ogg', 100)
-		if(length(L.cmode_music_override))
-			SSdroning.play_combat_music(L.cmode_music_override, client)
-		else if(L.cmode_music)
-			SSdroning.play_combat_music(L.cmode_music, client)
-		if(client && (HAS_TRAIT(src, TRAIT_PSYCHOSIS) || HAS_TRAIT(src, TRAIT_SCREENSHAKE)))
-			animate(client, pixel_y = 1, time = 1, loop = -1, flags = ANIMATION_RELATIVE, tag = CMODE_SHAKE_ANIMATION)
-			animate(pixel_y = -1, time = 1, flags = ANIMATION_RELATIVE)
-			if(HAS_TRAIT(src, TRAIT_PSYCHOSIS) && !HAS_TRAIT(src, TRAIT_SCREENSHAKE))
-				spawn(4 SECONDS)
-					if(cmode && client)
-						animate(client, tag = CMODE_SHAKE_ANIMATION)
-	if(hud_used)
-		if(hud_used.cmode_button)
-			hud_used.cmode_button.update_icon()
-	on_cmode()
-
-#undef CMODE_SHAKE_ANIMATION
+	L.set_cmode(!cmode)
 
 /mob/proc/on_cmode()
 	return
+
+/mob/proc/update_canopy_plane()
+	if(!hud_used)
+		return
+	var/atom/movable/screen/plane_master/canopy/canopy = hud_used.plane_masters["[CANOPY_PLANE]"]
+	canopy?.backdrop(src)
 
 /mob
 	var/last_aimhchange = 0
 	var/aimheight = 11
 	var/cmode_music = list('sound/music/cmode/towner/combat_towner.ogg') //This should minimize the lag it creates by picking from multiple ones
-
-/mob/proc/cmode_change(input) // change cmode music, and shift into it immediately if we're already in cmode.
-	cmode_music = input
-	toggle_cmode()
-	toggle_cmode()
 
 /mob/proc/aimheight_change(input)
 	var/old_zone = zone_selected

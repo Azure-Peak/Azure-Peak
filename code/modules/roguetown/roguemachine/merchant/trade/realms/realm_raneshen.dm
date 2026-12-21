@@ -43,6 +43,7 @@
 	)
 	bulk_demand_pool_base = list(
 		list("good" = TRADE_GOOD_WOOD, "qty_min" = BULK_QTY_HUGE_MIN, "qty_max" = BULK_QTY_HUGE_MAX, "price_mod" = BULK_PRICE_EAGER_PREMIUM, "always" = TRUE),
+		list("good" = TRADE_GOOD_PLANK, "qty_min" = BULK_QTY_SMALL_MIN, "qty_max" = BULK_QTY_SMALL_MAX, "price_mod" = BULK_PRICE_PREMIUM),
 		list("good" = TRADE_GOOD_FUR, "qty_min" = BULK_QTY_LARGE_MIN, "qty_max" = BULK_QTY_LARGE_MAX, "price_mod" = BULK_PRICE_EAGER_PREMIUM, "always" = TRUE),
 		list("good" = TRADE_GOOD_IRON_INGOT, "qty_min" = BULK_QTY_LARGE_MIN, "qty_max" = BULK_QTY_LARGE_MAX, "price_mod" = BULK_PRICE_PREMIUM, "always" = TRUE),
 		list("good" = TRADE_GOOD_STEEL_INGOT, "qty_min" = BULK_QTY_MEDIUM_MIN, "qty_max" = BULK_QTY_MEDIUM_MAX, "price_mod" = BULK_PRICE_EAGER_PREMIUM),
@@ -66,6 +67,7 @@
 		list("typepath" = /obj/item/reagent_containers/food/snacks/rogue/raisinbread, "qty_min" = VICTUALLING_QTY_MEDIUM_MIN, "qty_max" = VICTUALLING_QTY_MEDIUM_MAX, "price" = VICTUALLING_PRICE_FISH),
 		list("typepath" = /obj/item/reagent_containers/food/snacks/rogue/bun_jamtallow, "qty_min" = VICTUALLING_QTY_MEDIUM_MIN, "qty_max" = VICTUALLING_QTY_MEDIUM_MAX, "price" = VICTUALLING_PRICE_SIMPLE),
 	)
+	livestock_demand_pool = list(SAIGA_SHIP_DEMAND)
 	victualling_drinks_pool = list(
 		list("recipe" = /datum/brewing_recipe/winespiced),
 		list("recipe" = /datum/brewing_recipe/mead),
@@ -94,7 +96,6 @@
 		/datum/supply_pack/rogue/raneshen/javelins,
 		/datum/supply_pack/rogue/raneshen/headscarf,
 		/datum/supply_pack/rogue/raneshen/shalal_hood,
-		/datum/supply_pack/rogue/raneshen/shalal_scarf,
 		/datum/supply_pack/rogue/raneshen/copper_gorget,
 		/datum/supply_pack/rogue/raneshen/copper_facemask,
 		/datum/supply_pack/rogue/raneshen/copper_bracers,

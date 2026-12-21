@@ -124,10 +124,12 @@
 		var/play_soundeffect = 1
 		if(M.environment_smash)
 			play_soundeffect = 0
+		var/datum/intent/attack_intent = M.a_intent
+		var/damage_flag = istype(attack_intent) ? attack_intent.item_d_type : "slash"
 		if(M.obj_damage)
-			. = attack_generic(M, M.obj_damage, M.melee_damage_type, M.d_type, play_soundeffect, M.armor_penetration)
+			. = attack_generic(M, M.obj_damage, M.melee_damage_type, damage_flag, play_soundeffect)
 		else
-			. = attack_generic(M, rand(M.melee_damage_lower,M.melee_damage_upper), M.melee_damage_type, M.d_type, play_soundeffect, M.armor_penetration)
+			. = attack_generic(M, rand(M.melee_damage_lower,M.melee_damage_upper), M.melee_damage_type, damage_flag, play_soundeffect)
 		if(. && !play_soundeffect)
 			playsound(src, 'sound/blank.ogg', 100, TRUE)
 

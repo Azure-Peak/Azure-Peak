@@ -19,14 +19,10 @@
 		/datum/advclass/trader/harlequin,
 		/datum/advclass/jester,
 	)
-	eligible_regions = list(
-		THREAT_REGION_AZURE_GROVE,
-		THREAT_REGION_AZUREAN_COAST,
-	)
 	bundle_pools = list(
 		"spirits" = list(
 			/obj/item/reagent_containers/glass/bottle/rogue/beer/jagdtrunk,
-			/obj/item/reagent_containers/glass/bottle/rogue/beer/avarmead,
+			/obj/item/reagent_containers/glass/bottle/rogue/beer/aavnrmead,
 			/obj/item/reagent_containers/glass/bottle/rogue/beer/gronnmead,
 			/obj/item/reagent_containers/glass/bottle/rogue/beer/fireleaf,
 			/obj/item/reagent_containers/glass/bottle/rogue/beer/nocshine,
@@ -40,7 +36,7 @@
 			/obj/item/reagent_containers/glass/bottle/rogue/beer/apfelweinheim,
 			/obj/item/reagent_containers/glass/bottle/rogue/beer/rtoper,
 			/obj/item/reagent_containers/glass/bottle/rogue/beer/limoncello,
-			/obj/item/reagent_containers/glass/bottle/rogue/beer/avarrice,
+			/obj/item/reagent_containers/glass/bottle/rogue/beer/aavnrrice,
 			/obj/item/reagent_containers/glass/bottle/rogue/beer/kgunsake,
 			/obj/item/reagent_containers/glass/bottle/rogue/beer/kgunplum,
 			/obj/item/reagent_containers/glass/bottle/rogue/beer/kgunshochu,

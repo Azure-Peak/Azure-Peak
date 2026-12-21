@@ -6,6 +6,7 @@
 	damage = max(damage-blocked,0)
 //	var/hit_percent = (100-blocked)/100
 	if(!damage || (!forced && hit_percent <= 0))
+		SEND_SIGNAL(src, COMSIG_CARBON_DAMAGE_AFTER_ARMOR, 0, damagetype, def_zone, blocked)
 		return 0
 
 	var/obj/item/bodypart/BP = null
@@ -45,6 +46,7 @@
 					update_damage_overlays()
 			else
 				adjustStaminaLoss(damage_amount, forced = forced)
+	SEND_SIGNAL(src, COMSIG_CARBON_DAMAGE_AFTER_ARMOR, damage_amount, damagetype, def_zone, blocked)
 	if(damage_amount)
 		return damage_amount
 	else

@@ -168,7 +168,7 @@
 		var/detail_state = "[icon_state][detail_tag]"
 		if(!icon_exists(icon, detail_state))
 			detail_state = "[initial(icon_state)][detail_tag]"
-		var/mutable_appearance/pic = mutable_appearance(icon(icon, detail_state))
+		var/mutable_appearance/pic = mutable_appearance(icon, detail_state)
 		pic.appearance_flags = RESET_COLOR
 		if(get_detail_color())
 			pic.color = get_detail_color()
@@ -178,7 +178,7 @@
 		var/altdetail_state = "[icon_state][altdetail_tag]"
 		if(!icon_exists(icon, altdetail_state))
 			altdetail_state = "[initial(icon_state)][altdetail_tag]"
-		var/mutable_appearance/pic2 = mutable_appearance(icon(icon, altdetail_state))
+		var/mutable_appearance/pic2 = mutable_appearance(icon, altdetail_state)
 		pic2.appearance_flags = RESET_COLOR
 		if(get_altdetail_color())
 			pic2.color = get_altdetail_color()
@@ -253,6 +253,7 @@
 					body_parts_covered &= ~LEG_RIGHT
 				var/obj/item/Sr = new salvage_result(get_turf(src))
 				Sr.color = color
+				Sr.add_seals(get_seals())
 				user.put_in_hands(Sr)
 			else
 				user.visible_message(span_warning("[user] tries and fails to tear [src]."), span_warning("You try and fail to tear [src]."))
@@ -279,6 +280,7 @@
 					body_parts_covered &= ~LEG_LEFT
 				var/obj/item/Sr = new salvage_result(get_turf(src))
 				Sr.color = color
+				Sr.add_seals(get_seals())
 				user.put_in_hands(Sr)
 			else
 				user.visible_message(span_warning("[user] tries and fails to tear [src]."), span_warning("You try and fail to tear [src]."))
@@ -598,7 +600,6 @@ BLIND		// can't see anything
 		to_chat(usr, span_notice("I adjust the suit back to normal."))
 	if(ishuman(usr))
 		var/mob/living/carbon/human/H = usr
-		H.update_inv_w_uniform()
 		H.update_body()
 
 /obj/item/clothing/under/proc/toggle_jumpsuit_adjust()

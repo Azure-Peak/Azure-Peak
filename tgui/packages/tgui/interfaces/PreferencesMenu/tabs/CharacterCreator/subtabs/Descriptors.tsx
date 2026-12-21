@@ -871,7 +871,7 @@ const TextEditor = (props: {
           >
             {preview ? (
               <div
-                // eslint-disable-next-line react/no-danger
+                // biome-ignore lint/security/noDangerouslySetInnerHtml: encoded in DM
                 dangerouslySetInnerHTML={{
                   __html: `<span className='Chat'>${preview}</span>`,
                 }}

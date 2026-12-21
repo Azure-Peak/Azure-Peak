@@ -287,18 +287,12 @@
 	else
 		icon_state = "quiver0"
 
-/obj/item/quiver/arrows
-	var/fill_amount
-
 /obj/item/quiver/arrows/Initialize(mapload)
 	..()
-	for(var/i in 1 to (fill_amount || max_storage))
+	for(var/i in 1 to max_storage)
 		var/obj/item/ammo_casing/caseless/rogue/arrow/iron/A = new()
 		arrows += A
 	update_icon()
-
-/obj/item/quiver/arrows/scarce
-	fill_amount = 2
 
 /obj/item/quiver/stonearrows/Initialize(mapload)
 	..()
@@ -514,9 +508,6 @@
 		var/obj/item/ammo_casing/caseless/rogue/bolt/A = new()
 		arrows += A
 	update_icon()
-
-/obj/item/quiver/bolt/npc
-	max_storage = 8
 
 /obj/item/quiver/bolt/npc/Initialize(mapload)
 	..()
@@ -756,6 +747,16 @@
 	else
 		icon_state = "javelinbag0"
 
+/obj/item/quiver/javelin/ai_get_custom_inventory()
+	return arrows
+
+/obj/item/quiver/javelin/ai_withdraw_item(obj/item/it, mob/living/user)
+	if(it in arrows)
+		arrows -= it
+		update_icon()
+		return TRUE
+	return FALSE
+
 /obj/item/quiver/javelin/iron/Initialize(mapload)
 	..()
 	for(var/i in 1 to 4)
@@ -836,9 +837,6 @@
 		var/obj/item/ammo_casing/caseless/rogue/sling_bullet/stone/A = new()
 		arrows += A
 	update_icon()
-
-/obj/item/quiver/sling/npc
-	max_storage = 20
 
 /obj/item/quiver/sling/npc/Initialize(mapload)
 	. = ..()

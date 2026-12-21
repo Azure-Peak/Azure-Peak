@@ -38,6 +38,10 @@
 		"Sewing Kit" =	/obj/item/repair_kit,
 		"Stashed Funds" = /obj/item/roguecoin/silver/pile/wretchpile,
 	)
+	subclass_choices = list(
+		/datum/class_choice/implement/greater,
+		/datum/class_choice/necromancer_armor,
+	)
 
 /datum/outfit/job/roguetown/wretch/necromancer/pre_equip(mob/living/carbon/human/H)
 	shoes = /obj/item/clothing/shoes/roguetown/boots/leather/reinforced
@@ -54,30 +58,30 @@
 		/obj/item/chalk = 1,
 		)
 	H.dna.species.soundpack_m = GLOB.voice_packs[/datum/voicepack/male/wizard]
+	beltr = /obj/item/reagent_containers/glass/bottle/rogue/manapot //Hacky solution so you don't lose em.
+	beltl = /obj/item/rogueweapon/huntingknife
 	if(H.mind)
-		backr = choose_implement(H, "greater")
 		H.set_patron(/datum/patron/inhumen/zizo)
-		wretch_select_bounty(H)
+		wanted_bounty = new /datum/wanted_bounty/wretch(H)
 	H.grant_language(/datum/language/undead)
 
-	// Armor choice: Discretion (lighter robes, subtle similar to rogue mage) vs Progress (open armored necromancer robes) with better protection potental and unique drip
-	var/armor_style = list("Discretion (Mage Disguise)", "Progress (Open Necromancer Robes)")
-	var/armor_choice = input(H, "Choose your scholarship route.", "NO COST TOO GREAT") as anything in armor_style
-	switch(armor_choice)
-		if("Discretion (Mage Disguise)")
-			head = /obj/item/clothing/head/roguetown/roguehood/black
-			neck = /obj/item/clothing/neck/roguetown/gorget
-			shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy
-			armor = /obj/item/clothing/suit/roguetown/shirt/robe/black
-			belt = /obj/item/storage/belt/rogue/leather
-			beltr = /obj/item/reagent_containers/glass/bottle/rogue/manapot //Hacky solution so you don't lose em.
-			beltl = /obj/item/rogueweapon/huntingknife
-		if("Progress (Open Necromancer Robes)") //Good light armored potental, at a price of being super obvious with unique robes.
-			head = /obj/item/clothing/head/roguetown/roguehood/unholy/enchanted
-			neck = /obj/item/clothing/neck/roguetown/leather //Lesser gorget for more armor elsewhere, have to acquire one in the round.
-			belt = /obj/item/storage/belt/rogue/leather/black
-			beltr = /obj/item/reagent_containers/glass/bottle/rogue/manapot //Hacky solution so you don't lose em.
-			beltl = /obj/item/rogueweapon/huntingknife
-			shirt = /obj/item/clothing/suit/roguetown/armor/gambeson //Can upgrade this via sewing/theft, balances out with the robes also having armor + head armor with this choice.
-			armor = /obj/item/clothing/suit/roguetown/shirt/robe/unholy/enchanted
-			id = /obj/item/clothing/neck/roguetown/psicross/inhumen/bronze //It ain't gold, it ain't decrepit, but its certainly fitting for YOU.
+// Discretion (lighter robes, subtle similar to rogue mage) vs Progress (open armored necromancer robes) with better protection potental and unique drip
+/datum/class_choice/necromancer_armor
+	name = "Armor"
+	options = list(
+		"Discretion (Mage Disguise)" = list(
+			"head" = /obj/item/clothing/head/roguetown/roguehood/black,
+			"neck" = /obj/item/clothing/neck/roguetown/gorget,
+			"shirt" = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy,
+			"armor" = /obj/item/clothing/suit/roguetown/shirt/robe/black,
+			"belt" = /obj/item/storage/belt/rogue/leather,
+		),
+		"Progress (Open Necromancer Robes)" = list( //Good light armored potental, at a price of being super obvious with unique robes.
+			"head" = /obj/item/clothing/head/roguetown/roguehood/unholy/enchanted,
+			"neck" = /obj/item/clothing/neck/roguetown/leather, //Lesser gorget for more armor elsewhere, have to acquire one in the round.
+			"belt" = /obj/item/storage/belt/rogue/leather/black,
+			"shirt" = /obj/item/clothing/suit/roguetown/armor/gambeson, //Can upgrade this via sewing/theft, balances out with the robes also having armor + head armor with this choice.
+			"armor" = /obj/item/clothing/suit/roguetown/shirt/robe/unholy/enchanted,
+			"id" = /obj/item/clothing/neck/roguetown/psicross/inhumen/bronze, //It ain't gold, it ain't decrepit, but its certainly fitting for YOU.
+		),
+	)

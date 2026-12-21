@@ -299,7 +299,7 @@
 	smeltresult = /obj/item/ingot/avantyne
 
 /obj/item/rogueweapon/greatsword/avantyne/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_AVANTYNE)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_AVANTYNE))
 
 /obj/item/rogueweapon/estoc
 	name = "estoc"
@@ -335,6 +335,7 @@
 	wdefense = 3
 	wdefense_wbonus = 6
 	smelt_bar_num = 2
+	special = /datum/special_intent/piercing_lunge
 
 /obj/item/rogueweapon/estoc/getonmobprop(tag)
 	. = ..()

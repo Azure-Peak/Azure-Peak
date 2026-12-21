@@ -94,7 +94,7 @@
 			for(var/datum/wound/wound as anything in get_wounds())
 				wound.heal_wound(0.5)
 
-	if(blood_volume <= BLOOD_VOLUME_BAD && stat)
+	if(blood_volume <= BLOOD_VOLUME_SURVIVE && stat)
 		handle_passive_blood()
 
 	if(QDELETED(src)) // diseases can qdel the mob via transformations
@@ -219,10 +219,6 @@
 /mob/living/proc/handle_status_effects()
 	if(confused)
 		confused = max(confused - 1, 0)
-	if(slowdown)
-		slowdown = max(slowdown - 1, 0)
-	if(slowdown <= 0)
-		remove_movespeed_modifier(MOVESPEED_ID_LIVING_SLOWDOWN_STATUS)
 
 /mob/living/proc/handle_traits()
 	//Eyes

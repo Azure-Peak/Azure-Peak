@@ -54,6 +54,7 @@
 	panel = "Spells"
 	click_to_activate = TRUE
 	unset_after_click = FALSE
+	selectable_on_cooldown = TRUE
 
 	/// Primary resource type: SPELL_COST_NONE, SPELL_COST_STAMINA, SPELL_COST_ENERGY, SPELL_COST_DEVOTION
 	var/primary_resource_type = SPELL_COST_STAMINA
@@ -214,6 +215,7 @@
 	var/freeze_cast = FALSE
 	/// Sounds played as the wind-up begins. One is picked at random.
 	var/list/telegraph_sound
+	var/is_ranged_attack = FALSE
 	/// If TRUE, faction allies of the caster are skipped by this spell's area effects.
 	var/spare_allies = FALSE
 	/// Extra offsets for mob_charge_effect, on top of the rune's own. For oversized casters.
@@ -248,6 +250,13 @@
 
 	/// A parent variable to store devotion cost. -- Kuan's Note: This is kinda needed if we want to shift Miracles from proc_holder to spell/cooldown
 	var/devotion_cost = null
+
+	/// Modes: from 1 to the length of modes.
+	var/current_mode = 1
+	/// Spell modes: list of lists. Each entry is a list of properties for a mode, the only mandatory ones are 'tag' which controls the maptext overlaid on the spell button, and 'name' which is printed to chat. Plenty of other supported properties, see apply_mode.
+	var/modes
+	/// Default maptext_x for the mode text. Generally, 2 is good for 4-5 character modes and 5 is good for 3-character modes. So you can set it per mode, or if they're all the same, just change this variable.
+	var/default_maptext_x = 2
 
 /datum/action/cooldown/spell/New(Target)
 	. = ..()
@@ -376,6 +385,7 @@
 	// TODO: COMSIG_MOB_EQUIPPED_ITEM doesn't exist in AP yet — need to port for garb/antimagic updates
 
 	// TODO: devotion/blood cost signal updates for button status
+	apply_mode() // does nothing on spells with no modes, required to initialize those that do have modes
 
 /datum/action/cooldown/spell/Remove(mob/living/remove_from)
 	UnregisterSignal(remove_from, list(
@@ -646,6 +656,9 @@
 	if(istype(living_owner) && (primary_resource_type == SPELL_COST_DEVOTION || secondary_resource_type == SPELL_COST_DEVOTION) && !ispath(living_owner.patron.associated_faith, /datum/faith/old_god) && !ispath(GLOB.dominant_faith_tracker.dominant_faith, /datum/faith/old_god))
 		if(living_owner.patron.associated_faith == GLOB.dominant_faith_tracker.dominant_faith)
 			newcd -= base * DOMINANT_FAITH_ADJUST
+			// This subtype ignores adjusted cooldowns when starting its recharge.
+			if(!istype(src, /datum/action/cooldown/spell/miracle) && GLOB.church_devotion.has_fragmented_upgrade(living_owner.patron, "faith"))
+				newcd -= base * DOMINANT_FAITH_ADJUST
 		else
 			newcd += base * DOMINANT_FAITH_ADJUST
 
@@ -740,6 +753,14 @@
 				owner.balloon_alert(owner, "The arcyne rejects what I am!")
 			return FALSE
 
+	var/mob/living/sanctuary_caster = owner
+	if(istype(sanctuary_caster))
+		if(GLOB.church_devotion?.blocks_inhumen_miracles(sanctuary_caster))
+			if(primary_resource_type == SPELL_COST_DEVOTION || GLOB.church_devotion.is_inhumen_patron_miracle(type))
+				if(feedback)
+					sanctuary_caster.balloon_alert(sanctuary_caster, "I stand on sacred ground! The ascendant's influence cannot reach here!")
+				return FALSE
+
 	// Vampires may only use T1 and lesser miracles, for self heal and disguise, more powerful miracles are denied - If you metacheck this I'll skrill you.
 	if(owner.mind?.has_antag_datum(/datum/antagonist/vampire))
 		var/vamp_miracle_tier = get_miracle_tier(type)
@@ -809,6 +830,10 @@
 	if(LAZYLEN(required_items))
 		if(!HAS_TRAIT(owner, TRAIT_HALLOWED))
 			var/found = FALSE
+			for(var/item_type in required_items)
+				if(GLOB.church_devotion?.waives_miracle_psycross(owner, type, item_type))
+					found = TRUE
+					break
 			for(var/obj/item/I in owner.contents)
 				if(is_type_in_list(I, required_items))
 					found = TRUE
@@ -956,6 +981,9 @@
 
 	return TRUE
 
+/datum/action/cooldown/spell/proc/can_cast_cross_z()
+	return allow_cross_z
+
 /**
  * Actions done before the actual cast is called.
  * This is the last chance to cancel the spell from being cast.
@@ -979,7 +1007,7 @@
 		if(sig_return & SPELL_CANCEL_CAST)
 			return sig_return
 
-		if(!allow_cross_z)
+		if(!can_cast_cross_z())
 			var/turf/caster_t = get_turf(owner)
 			var/turf/target_t = get_turf(cast_on)
 			if(caster_t && target_t && caster_t.z != target_t.z)
@@ -1216,6 +1244,9 @@
 			owner.nodirchange = TRUE
 		owner.channeling_spell = src
 		announce_telegraph(owner)
+		if(is_ranged_attack && isliving(owner))
+			var/mob/living/caster = owner
+			caster.notify_ranged_windup(charge_time)
 		apply_cast_freeze(owner, charge_time)
 	STOP_PROCESSING(SSfastprocess, src)
 	START_PROCESSING(SSmousecharge, src)
@@ -1366,6 +1397,11 @@
 			SW = living_owner.has_status_effect(/datum/status_effect/swingdelay/disrupt)
 	if(SW && SW.duration != -1)
 		SW.duration = max(SW.duration, world.time + (charge_swingdelay_duration || 20))
+
+/datum/action/cooldown/spell/proc/is_committed_channel()
+	if(charge_swingdelay_type == SWINGDELAY_NORMAL)
+		return FALSE
+	return currently_charging || charged
 
 /// Bypass the straining / mouse hold mechanics for NPC
 /datum/action/cooldown/spell/proc/is_held_ready()
@@ -1674,14 +1710,23 @@
 /// Examine the spell when shift-clicking the action button.
 /datum/action/cooldown/spell/proc/examine(mob/user)
 	var/list/inspec = list("<br><span class='notice'><b>[name]</b></span>")
-	if(desc)
-		inspec += "\n[desc]"
+	var/display_desc = get_display_desc(owner)
+	if(display_desc)
+		inspec += "\n[display_desc]"
 	if(fluff_desc)
 		inspec += "<br><details><summary><small>Learn More</small></summary><br>[span_notice(fluff_desc)]</details>"
 	var/list/stats = get_spell_statistics(user)
 	if(length(stats))
 		inspec += "<br>" + stats.Join("<br>")
 	to_chat(user, "[inspec.Join()]")
+
+/datum/action/cooldown/spell/get_display_desc(mob/user)
+	. = ..()
+	if(!isliving(user))
+		return .
+	var/mob/living/caster = user
+	if(cooldown_time && !istype(src, /datum/action/cooldown/spell/miracle) && (primary_resource_type == SPELL_COST_DEVOTION || secondary_resource_type == SPELL_COST_DEVOTION) && GLOB.church_devotion?.has_fragmented_upgrade(caster.patron, "faith"))
+		. += "<br>" + span_honeyyellow("<b>Faith I:</b> The dominant-faith cooldown reduction is doubled when this spell uses adjusted cooldowns.")
 
 /// Returns a list of spell statistics for examine display.
 /// Mirrors proc_holder's get_spell_statistics.
@@ -1800,7 +1845,10 @@
 	var/stat_label = get_stat_label()
 	if((primary_resource_type == SPELL_COST_DEVOTION || secondary_resource_type == SPELL_COST_DEVOTION) && !ispath(user.patron.associated_faith, /datum/faith/old_god) && !ispath(GLOB.dominant_faith_tracker.dominant_faith, /datum/faith/old_god))
 		if(user.patron.associated_faith == GLOB.dominant_faith_tracker.dominant_faith)
-			breakdown += span_smallgreen("	Dominant faith: -[DisplayTimeText(base * DOMINANT_FAITH_ADJUST)]")
+			var/faith_adjust = DOMINANT_FAITH_ADJUST
+			if(!istype(src, /datum/action/cooldown/spell/miracle) && GLOB.church_devotion.has_fragmented_upgrade(user.patron, "faith"))
+				faith_adjust *= 2
+			breakdown += span_smallgreen("	Dominant faith: -[DisplayTimeText(base * faith_adjust)]")
 		else
 			breakdown += span_smallred("	Suppressed faith: +[DisplayTimeText(base * DOMINANT_FAITH_ADJUST)]")
 	if(stat_value > SPELL_SCALING_THRESHOLD)
@@ -2080,18 +2128,56 @@
 	vis_contents |= wave
 	wave.color = spell_color
 
-/// Override on spells that have an alt mode (e.g. cycling ward types). Called by the Alt Mode keybind (Shift+G).
+/// Called by the Alt Mode keybind (Shift+G). Do NOT add a spell that has both fellowship-snap and multiple modes to cycle through; they use the same key.
 /// Return TRUE if handled.
 /datum/action/cooldown/spell/proc/toggle_alt_mode(mob/user)
-	if(!supports_fellowship_snap)
-		return FALSE
-	fellowship_snap = !fellowship_snap
-	if(fellowship_snap)
-		to_chat(user, span_notice("[name]: Fellowship Mode enabled - an off-target cast snaps to your nearest fellowship member in range."))
-	else
-		to_chat(user, span_notice("[name]: Fellowship Mode disabled."))
-	update_snap_maptext()
-	return TRUE
+	if(supports_fellowship_snap) // fellowship snap spell
+		fellowship_snap = !fellowship_snap
+		if(fellowship_snap)
+			to_chat(user, span_notice("[name]: Fellowship Mode enabled - an off-target cast snaps to your nearest fellowship member in range."))
+		else
+			to_chat(user, span_notice("[name]: Fellowship Mode disabled."))
+		update_snap_maptext()
+		return TRUE
+	if(LAZYLEN(modes)) // spell with alt modes
+		current_mode = (current_mode % LAZYLEN(modes)) + 1
+		to_chat(user, span_notice("[name]: [modes[current_mode]["name"]] mode."))
+		apply_mode()
+		return TRUE
+	return FALSE // if it's neither, the keybind does nothing
+
+/datum/action/cooldown/spell/proc/update_mode_maptext()
+	for(var/datum/hud/hud as anything in viewers)
+		var/atom/movable/screen/movable/action_button/B = viewers[hud]
+		var/atom/movable/screen/arc_maptext_holder/holder
+		for(var/atom/movable/screen/arc_maptext_holder/existing in B.vis_contents)
+			holder = existing
+			break
+		if(!holder)
+			holder = new(B)
+			B.vis_contents.Add(holder)
+		holder.maptext = MAPTEXT(modes[current_mode]["tag"])
+		holder.color = (modes[current_mode]["color"] || spell_color) // sane fallback
+		holder.maptext_x = (modes[current_mode]["maptext_x"] || holder.maptext_x)
+
+/// Called on mode change, and also on grant. Applies various properties from the modes alists; if you need more properties, either add them here (preferred) or override this if you're sure it's a one-time thing.
+/datum/action/cooldown/spell/proc/apply_mode()
+	SHOULD_CALL_PARENT(TRUE)
+	if(!LAZYLEN(modes))
+		return
+	var/list/mode = modes[current_mode]
+	if(mode["invocation"])
+		invocations = (islist(mode["invocation"]) ? mode["invocation"] : list(mode["invocation"]))
+	invocation_type = (mode["invocation_type"] || invocation_type)
+	button_icon_state = (mode["icon"] || button_icon_state)
+	primary_resource_cost = (mode["cost"] || primary_resource_cost)
+	cooldown_time = (mode["cooldown"] || cooldown_time)
+	charge_time = (mode["charge"] || charge_time)
+	charge_slowdown = (mode["slowdown"] || charge_slowdown)
+	sound = (mode["sound"] || sound)
+	build_all_button_icons()
+	update_mode_maptext()
+	return
 
 /datum/action/cooldown/spell/proc/get_snap_target(mob/living/clicker)
 	if(!clicker.current_fellowship)

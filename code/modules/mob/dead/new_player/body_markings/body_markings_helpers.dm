@@ -46,4 +46,3 @@
 		else
 			bp.aux_markings = null
 	human.update_body()
-	human.update_body_parts()

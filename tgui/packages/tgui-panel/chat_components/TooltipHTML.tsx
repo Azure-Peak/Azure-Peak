@@ -17,7 +17,7 @@ export const TooltipHTML = (props: TooltipHTMLProps) => {
   const { html, content, ...rest } = props;
   const sanitized = sanitizeHTML(html);
   const unsafeContent = (
-    // eslint-disable-next-line react/no-danger
+    // biome-ignore lint/security/noDangerouslySetInnerHtml: sanitized
     <div dangerouslySetInnerHTML={{ __html: sanitized }} />
   );
   return <Tooltip content={unsafeContent} {...rest} />;

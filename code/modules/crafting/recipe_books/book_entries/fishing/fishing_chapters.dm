@@ -52,6 +52,7 @@
 		<h3>Trivia</h3>
 		<ul>
 			<li>Expert Fishers have an easier time landing a catch, can list a water's stock by looking at it regardless of skill, can tell how often it replenishes, are warned on cast when it runs low, and get a moment's notice before something hostile surfaces.</li>
+			<li>Fortune increases your chance of getting prized fishes.</li>
 		</ul>
 		</div>
 	"}

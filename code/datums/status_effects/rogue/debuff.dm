@@ -531,6 +531,18 @@
 	desc = "This accursed collar saps my energy, weakening my body..."
 	icon_state = "collar"
 
+/datum/status_effect/debuff/church_sanctuary
+	id = "church_sanctuary"
+	alert_type = /atom/movable/screen/alert/status_effect/debuff/church_sanctuary
+	effectedstats = list(STATKEY_STR = -3, STATKEY_PER = -3, STATKEY_INT = -3, STATKEY_WIL = -3, STATKEY_CON = -3, STATKEY_SPD = -3, STATKEY_LCK = -3)
+	duration = -1
+	needs_processing = FALSE
+
+/atom/movable/screen/alert/status_effect/debuff/church_sanctuary
+	name = "Sanctuary's Rebuke"
+	desc = "The Ten's sacred grounds greatly weaken your body and suppress your patron's influence."
+	icon_state = "excommunication"
+
 /// RESURRECTION DEBUFFS
 /datum/status_effect/debuff/revived
 	id = "revived" //For revive - your body DIDN'T rot, but it did suffer damage. Unlike being rotted, this one is only timed. Not forever.
@@ -815,6 +827,70 @@
 		var/mob/living/carbon/C = owner
 		C.remove_movespeed_modifier(MOVESPEED_ID_DAMAGE_SLOWDOWN)
 
+/atom/movable/screen/alert/status_effect/slowed
+	name = "Slowed"
+	desc = "I am slowed."
+	icon_state = "slowdown"
+
+/datum/status_effect/debuff/slowed
+	id = "slowed"
+	alert_type = /atom/movable/screen/alert/status_effect/slowed
+	var/severity = SLOWDOWN_SEVERITY_MODERATE
+
+/datum/status_effect/debuff/slowed/on_creation(mob/living/new_owner, new_duration, new_severity)
+	duration = new_duration
+	if(new_severity)
+		severity = new_severity
+	return ..()
+
+/datum/status_effect/debuff/slowed/on_apply()
+	if(!(owner.status_flags & CANSTUN) || HAS_TRAIT(owner, TRAIT_STUNIMMUNE))
+		return FALSE
+	. = ..()
+	update_modifier()
+
+/datum/status_effect/debuff/slowed/on_remove()
+	owner.remove_movespeed_modifier(MOVESPEED_ID_SLOWED)
+	return ..()
+
+/datum/status_effect/debuff/slowed/refresh(mob/living/new_owner, new_duration, new_severity = SLOWDOWN_SEVERITY_MODERATE)
+	if(new_severity < severity)
+		return
+	var/new_end = world.time + new_duration
+	if(new_severity > severity)
+		severity = new_severity
+		duration = new_end
+		update_modifier()
+		return
+	duration = max(duration, new_end)
+
+/datum/status_effect/debuff/slowed/proc/update_modifier()
+	owner.add_movespeed_modifier(MOVESPEED_ID_SLOWED, update = TRUE, priority = 100, override = TRUE, multiplicative_slowdown = severity, movetypes = GROUND)
+
+/atom/movable/screen/alert/status_effect/debuff/envenomed
+	name = "Envenomed"
+	desc = "Poison numbs my limbs."
+	icon_state = "slowdown"
+
+// Replacement for reagent based debuff - once a penetrative strike is scored, they are debuffed significantly in offensive output and speed. So you can finish them off quite well. You are meant to risk it with pick to get through the poison early in the fight, if you can.
+/datum/status_effect/debuff/envenomed
+	id = "envenomed"
+	alert_type = /atom/movable/screen/alert/status_effect/debuff/envenomed
+	duration = ENVENOMED_DURATION
+	effectedstats = list(STATKEY_STR = ENVENOMED_STAT_PENALTY, STATKEY_PER = ENVENOMED_STAT_PENALTY, STATKEY_INT = ENVENOMED_STAT_PENALTY)
+
+/datum/status_effect/debuff/envenomed/on_apply()
+	. = ..()
+	owner.add_movespeed_modifier(MOVESPEED_ID_ENVENOMED, update = TRUE, priority = 100, override = TRUE, multiplicative_slowdown = ENVENOMED_SLOWDOWN, movetypes = GROUND)
+	to_chat(owner, span_danger("My wound burns, and my body feels weaker"))
+
+/datum/status_effect/debuff/envenomed/tick()
+	owner.energy_add(-ENVENOMED_ENERGY_DRAIN)
+
+/datum/status_effect/debuff/envenomed/on_remove()
+	owner.remove_movespeed_modifier(MOVESPEED_ID_ENVENOMED)
+	return ..()
+
 /datum/status_effect/debuff/excomm
 	id = "Excommunicated!"
 	alert_type = /atom/movable/screen/alert/status_effect/debuff/excomm
@@ -1041,6 +1117,8 @@
 			PM.backdrop(owner)
 			PM = locate(/atom/movable/screen/plane_master/game_world_above) in owner.client.screen
 			PM.backdrop(owner)
+			PM = locate(/atom/movable/screen/plane_master/canopy) in owner.client.screen
+			PM.backdrop(owner)
 
 /datum/status_effect/debuff/vampbite/on_remove()
 	. = ..()
@@ -1055,6 +1133,8 @@
 			PM = locate(/atom/movable/screen/plane_master/game_world_fov_hidden) in owner.client.screen
 			PM.backdrop(owner)
 			PM = locate(/atom/movable/screen/plane_master/game_world_above) in owner.client.screen
+			PM.backdrop(owner)
+			PM = locate(/atom/movable/screen/plane_master/canopy) in owner.client.screen
 			PM.backdrop(owner)
 
 /atom/movable/screen/alert/status_effect/debuff/vampbite
@@ -1331,9 +1411,9 @@
 
 		if(5)
 			if(prob(50))
-				owner.Slowdown(20)
+				owner.apply_slowdown(39 SECONDS)
 			else
-				owner.Slowdown(10)
+				owner.apply_slowdown(19 SECONDS)
 		if(8)
 			if(iscarbon(owner))
 				var/mob/living/carbon/C = owner
@@ -1354,3 +1434,21 @@
 
 /atom/movable/screen/alert/status_effect/debuff/knockout
 	name = "Drowsy"
+
+/datum/status_effect/debuff/notorious_fleeing
+	id = "notorious_fleeing"
+	alert_type = /atom/movable/screen/alert/status_effect/debuff/notorious_fleeing
+	needs_processing = FALSE
+
+/datum/status_effect/debuff/notorious_fleeing/on_apply()
+	. = ..()
+	owner.playsound_local(get_turf(owner), NOTORIOUS_BOUNTY_FLEE_SOUND, 100, FALSE, pressure_affected = FALSE)
+
+/datum/status_effect/debuff/notorious_fleeing/proc/update_clock(time_left, distance, direction)
+	if(!linked_alert)
+		return
+	linked_alert.update_countdown(max(time_left, 0))
+	linked_alert.desc = "The center of the fight is [distance] tiles [direction]."
+
+/atom/movable/screen/alert/status_effect/debuff/notorious_fleeing
+	name = "Fleeing"

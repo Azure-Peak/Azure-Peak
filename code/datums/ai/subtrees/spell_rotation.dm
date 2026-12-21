@@ -63,8 +63,10 @@
 /datum/ai_behavior/targeted_mob_ability/spell_rotation/perform(seconds_per_tick, datum/ai_controller/controller, ability_key, target_key)
 	var/datum/action/cooldown/ability = controller.blackboard[ability_key]
 	var/atom/target = controller.blackboard[target_key]
-	if(istype(ability, /datum/action/cooldown/spell) && !QDELETED(target) && !controller.blackboard[BB_CASTER_MELEE])
-		INVOKE_ASYNC(src, PROC_REF(strafe_while_charging), controller, ability, target)
+	if(istype(ability, /datum/action/cooldown/spell) && !QDELETED(target))
+		SEND_SIGNAL(controller.pawn, COMSIG_LIVING_NPC_BARK, NPC_BARK_CAST, target)
+		if(!controller.blackboard[BB_CASTER_MELEE])
+			INVOKE_ASYNC(src, PROC_REF(strafe_while_charging), controller, ability, target)
 	. = ..()
 	var/datum/action/cooldown/spell/spell = ability
 	if(istype(spell) && spell.npc_aborted)
@@ -250,7 +252,7 @@
 		var/lead = CLAMP(round(impact_delay / victim.cached_multiplicative_slowdown, 1), 0, ARCHER_NPC_MAX_LEAD)
 		if(lead)
 			aim = get_ranged_target_turf(current, victim.last_move, lead) || current
-	var/error_chance = caster.get_ranged_lead_error(1, caster.STAINT)
+	var/error_chance = caster.get_ranged_lead_error(1, caster.STAINT, CASTER_NPC_LEAD_ERROR_BONUS)
 	if(!prob(error_chance))
 		return aim
 	return caster.scatter_aim_turf(aim, current, ARCHER_NPC_MISS_OFFSET_TILES + (prob(error_chance) ? 1 : 0))

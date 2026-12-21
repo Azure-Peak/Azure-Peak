@@ -400,6 +400,7 @@
 	message_muffled = "makes a muffled giggle."
 	emote_type = EMOTE_AUDIBLE
 	show_runechat = FALSE
+	needs_emotion = TRUE
 
 /datum/emote/living/giggle/run_emote(mob/living/user, params, type_override, intentional)
 	. = ..()
@@ -426,6 +427,7 @@
 	message_muffled = "makes a muffled chuckle."
 	emote_type = EMOTE_AUDIBLE
 	show_runechat = FALSE
+	needs_emotion = TRUE
 
 /datum/emote/living/chuckle/run_emote(mob/living/user, params, type_override, intentional)
 	. = ..()
@@ -539,6 +541,14 @@
 		return
 	if(ishuman(user) && ishuman(target))
 		var/mob/living/carbon/human/H = user
+		if(H.zone_selected == BODY_ZONE_PRECISE_MOUTH)
+			var/obj/item/clothing/mask/cigarette/user_cig = H.get_item_by_slot(SLOT_MOUTH)
+			var/obj/item/clothing/mask/cigarette/target_cig = target.get_item_by_slot(SLOT_MOUTH)
+			if(istype(user_cig) && istype(target_cig))
+				if(user_cig.lit && !target_cig.lit)
+					target_cig.light(span_notice("[H] smoothly lights [target]'s [target_cig.name] with [H.p_their()] own during the kiss."))
+				else if(!user_cig.lit && target_cig.lit)
+					user_cig.light(span_notice("[H] smoothly lights [H.p_their()] [user_cig.name] from [target]'s own during the kiss."))
 		var/do_change
 		if(target.loc == user.loc)
 			do_change = TRUE
@@ -548,13 +558,6 @@
 		if(do_change)
 			if(H.zone_selected == BODY_ZONE_PRECISE_MOUTH)
 				message_param = "kisses %t deeply."
-				var/obj/item/clothing/mask/cigarette/user_cig = H.get_item_by_slot(SLOT_MOUTH)
-				var/obj/item/clothing/mask/cigarette/target_cig = target.get_item_by_slot(SLOT_MOUTH)
-				if(istype(user_cig) && istype(target_cig))
-					if(user_cig.lit && !target_cig.lit)
-						target_cig.light(span_notice("[H] smoothly lights [target]'s [target_cig.name] with [H.p_their()] own during the kiss."))
-					else if(!user_cig.lit && target_cig.lit)
-						user_cig.light(span_notice("[H] smoothly lights [H.p_their()] [user_cig.name] from [target]'s own during the kiss."))
 			else if(H.zone_selected == BODY_ZONE_PRECISE_EARS)
 				message_param = "kisses %t on the ear."
 				if(!HAS_TRAIT(target, TRAIT_DECEIVING_MEEKNESS) && !HAS_TRAIT(target, TRAIT_NOMOOD))
@@ -1409,6 +1412,7 @@
 	message_muffled = "makes a muffled whimper."
 	emote_type = EMOTE_AUDIBLE
 	show_runechat = FALSE
+	needs_emotion = TRUE
 
 /mob/living/carbon/human/verb/emote_whimper()
 	set name = "Whimper"
@@ -1684,3 +1688,31 @@
 	set category = "Emotes"
 
 	emote("ffsalute", intentional =	TRUE)
+
+/datum/emote/living/wwhistle
+	key = "wwhistle"
+	key_third_person = "whistles!"
+	message = "whistles appreciatively!"
+	message_muffled = "makes a muffled noise."
+	emote_type = EMOTE_AUDIBLE
+	show_runechat = FALSE
+
+/mob/living/carbon/human/verb/emote_wwhistle()
+	set name = "Wolf Whistle"
+	set category = "Emotes.Noises"
+
+	emote("wwhistle", intentional =	TRUE)
+
+/datum/emote/living/iwhistle
+	key = "iwhistle"
+	key_third_person = "whistles."
+	message = "lets out an impressed whistle."
+	message_muffled = "makes a muffled noise."
+	emote_type = EMOTE_AUDIBLE
+	show_runechat = FALSE
+
+/mob/living/carbon/human/verb/emote_iwhistle()
+	set name = "Impressed Whistle"
+	set category = "Emotes.Noises"
+
+	emote("iwhistle", intentional =	TRUE)

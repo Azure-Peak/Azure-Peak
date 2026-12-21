@@ -54,11 +54,9 @@
 	melee_damage_lower = 30
 	melee_damage_upper = 40
 	environment_smash = ENVIRONMENT_SMASH_STRUCTURES
-	milkies = FALSE
 	food_type = list(/obj/item/reagent_containers/food/snacks/rogue/meat,
 	)
 	footstep_type = FOOTSTEP_MOB_BAREFOOT
-	pooptype = null
 	STASTR = 15
 	STASPD = 13
 	deaggroprob = 0

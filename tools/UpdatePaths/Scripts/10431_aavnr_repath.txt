@@ -1,0 +1,4 @@
+/obj/item/reagent_containers/glass/bottle/rogue/beer/avarmead : /obj/item/reagent_containers/glass/bottle/rogue/beer/aavnrmead{@OLD}
+/obj/item/reagent_containers/glass/bottle/rogue/beer/avarrice : /obj/item/reagent_containers/glass/bottle/rogue/beer/aavnrrice{@OLD}
+/obj/structure/fermentation_keg/avarrice : /obj/structure/fermentation_keg/aavnrrice{@OLD}
+/obj/item/clothing/suit/roguetown/armor/leather/heavy/aristocratavar : /obj/item/clothing/suit/roguetown/armor/leather/heavy/aristocrataavnr{@OLD}

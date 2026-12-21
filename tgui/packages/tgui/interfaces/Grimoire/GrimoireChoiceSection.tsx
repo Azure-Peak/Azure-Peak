@@ -220,6 +220,7 @@ export const GrimoireChoiceSection = ({
               <div
                 className="AspectPicker__spell-desc"
                 style={{ marginLeft: '18px' }}
+                // biome-ignore lint/security/noDangerouslySetInnerHtml: text from code
                 dangerouslySetInnerHTML={{ __html: display.desc }}
               />
             )}
@@ -227,6 +228,7 @@ export const GrimoireChoiceSection = ({
               <div
                 className="AspectPicker__spell-fluff"
                 style={{ marginLeft: '18px' }}
+                // biome-ignore lint/security/noDangerouslySetInnerHtml: text from code
                 dangerouslySetInnerHTML={{ __html: display.fluff_desc }}
               />
             )}

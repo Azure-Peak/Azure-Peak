@@ -615,11 +615,11 @@ GLOBAL_LIST_INIT(da_bubbles, list('sound/foley/bubb (1).ogg','sound/foley/bubb (
 		to_chat(user, span_warning("The vial contains no transactable value."))
 		return
 
-	var/choice = input(user, "How shall the First Law resolve?", "First Law") as null|anything in list(
+	var/choice = tgui_input_list(user, "How shall the First Law resolve?", "First Law", null|list(
 		"Coin begets Coin!",
 		"Return as Stones",
 		"Cancel"
-	)
+	))
 
 	if(!choice || choice == "Cancel")
 		return
@@ -802,7 +802,7 @@ GLOBAL_LIST_INIT(da_bubbles, list('sound/foley/bubb (1).ogg','sound/foley/bubb (
 		"Meat Handpie" = /obj/item/reagent_containers/food/snacks/rogue/handpie/meat,
 	)
 
-	var/choice = input(user, "What form shall your greed take?", "Kingsfeast") as null|anything in options
+	var/choice = tgui_input_list(user, "What form shall your greed take?", "Kingsfeast", null|options)
 	if(!choice)
 		return
 
@@ -1553,76 +1553,76 @@ GLOBAL_LIST_INIT(da_bubbles, list('sound/foley/bubb (1).ogg','sound/foley/bubb (
 
 	return TRUE
 
+#define MGUILDED_FILTER "stolen_fyre_amulet"
+
 //EQUIPPABLES
-/obj/item/clothing/neck/roguetown/psicross/inhumen/matthios/gilded
-	name = "ornate amulet of Matthios"
-	desc = "He was ever the one to make you ask questions: Why are we still here? Just to suffer? Nae. We are here to make a change. And a change we shall make, together."
-	icon_state = "matthios"
+/obj/item/clothing/neck/roguetown/psicross/inhumen/mgilded
+	name = "ornate amulet of Astrata"
+	desc = "Her command is absolute, and Her tyranny is unmarrable. Reclaim this world, child of mine, from those who'd seek to destroy it."
+	icon_state = "astrata_g"
 	resistance_flags = FIRE_PROOF
-	slot_flags = ITEM_SLOT_NECK | ITEM_SLOT_RING
 	smeltresult = /obj/item/natural/ash
-	aura_color = "#ffe761"
-	var/stolen_fyre = FALSE
+	var/fortune_buffing = FALSE
 	var/grant_chant = FALSE
-	var/active_item = FALSE
-	var/swap_type = /obj/item/clothing/neck/roguetown/psicross/inhumen/matthios/gilded/astrata
-	var/swap_message = "The gilded amulet transmutates to a different form. You feel a smile, as you profane Her fyre the same way as He did."
+	var/active_item = FALSE //Matthios == TRVE?
 	is_important = TRUE
 
-/obj/item/clothing/neck/roguetown/psicross/inhumen/matthios/gilded/proc/swap_form(mob/living/carbon/human/user)
-	var/obj/item/clothing/neck/roguetown/psicross/inhumen/matthios/gilded/new_amulet = new swap_type(user.loc)
-	if(user.is_holding(src))
-		user.temporarilyRemoveItemFromInventory(src)
-		user.put_in_hands(new_amulet)
-	else
-		new_amulet.forceMove(get_turf(user))
-	qdel(src)
-
-/obj/item/clothing/neck/roguetown/psicross/inhumen/matthios/gilded/examine(mob/user)
+/obj/item/clothing/neck/roguetown/psicross/inhumen/mgilded/examine(mob/user)
 	. = ..()
 	if(HAS_TRAIT(user, TRAIT_FREEMAN))
 		. += span_notice("<i>As coin begets coin, so too does Her pride beget ruin. She believes Her will absolute, yet She stands as anything but. The theft of Her fyre was merely the first proof. The future belongs to the free. To humenkind. Not to the rule of a weak tyrant and their blood-bound puppets.</i>")
 		. += span_warning("This amulet can be swapped into another form by using it on your hand.")
-		. += span_warning("Grants +1 LUC if you use it while undisguised.")
+		. += span_warning("When worn on the ring finger, wrists, or neck it grants Theives' cant.")
+		. += span_warning("Undisguised and worn in these slots also grants +1 FOR.")
 
-/obj/item/clothing/neck/roguetown/psicross/inhumen/matthios/gilded/attack_self(mob/living/carbon/human/user)
+/obj/item/clothing/neck/roguetown/psicross/inhumen/mgilded/proc/swap_form(mob/living/carbon/human/user)
+	playsound(user.loc, 'sound/magic/swap.ogg', 25, TRUE, -2)
+	if(active_item) //Astrata Form
+		active_item = FALSE
+		name = "ornate amulet of Astrata"
+		desc = "Her command is absolute, and Her tyranny is unmarrable. Reclaim this world, child of mine, from those who'd seek to destroy it."
+		remove_filter(MGUILDED_FILTER)
+	else //Matthios form
+		active_item = TRUE
+		name = "ornate amulet of Matthios"
+		desc = "He was ever the one to make you ask questions: Why are we still here? Just to suffer? Nae. We are here to make a change. And a change we shall make, together."
+		add_filter(MGUILDED_FILTER, 2, list("type" = "outline", "color" = "#ffe761", "alpha" = 40, "size" = 2))
+	update_icon()
+
+/obj/item/clothing/neck/roguetown/psicross/inhumen/mgilded/update_icon()
+	if(active_item)
+		icon_state = "matthios"
+	else
+		icon_state = "astrata_g"
+
+/obj/item/clothing/neck/roguetown/psicross/inhumen/mgilded/attack_self(mob/living/carbon/human/user)
 	if(!HAS_TRAIT(user, TRAIT_FREEMAN))
 		return
+	to_chat(user, span_warning("I begin to shift the form of the amulet into another..."))
 	if(!do_after(user, 1 SECONDS))
 		return
-	playsound(user.loc, 'sound/magic/swap.ogg', 25, TRUE, -2)
-	if(findtext(LOWER_TEXT(name), "ruined"))
-		to_chat(user, span_warning("[src] crumbles into ash in your hands."))
-		new /obj/item/natural/ash(get_turf(src))
-		qdel(src)
-		return
-	to_chat(user, span_warning(swap_message))
 	swap_form(user)
+	if(active_item)
+		to_chat(user, span_warning("The gilded amulet settles back into familiar weight. You feel a grin, as He commends you for your boldness."))
+	else
+		to_chat(user, span_warning("The gilded amulet transmutates to a different form. You feel a smile, as you profane Her fyre the same way as He did."))
 
-/obj/item/clothing/neck/roguetown/psicross/inhumen/matthios/gilded/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_MATTHIOS_ICON)
+/obj/item/clothing/neck/roguetown/psicross/inhumen/mgilded/get_examine_highlight_status()
+	if(active_item)
+		return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_MATTHIOS_ICON)
+	else
+		return ..()
 
-/obj/item/clothing/neck/roguetown/psicross/inhumen/matthios/gilded/astrata
-	name = "ornate amulet of Astrata"
-	desc = "Her command is absolute, and Her tyranny is unmarrable. Reclaim this world, child of mine, from those who'd seek to destroy it."
-	icon_state = "astrata_g"
-	aura_color = null
-	swap_type = /obj/item/clothing/neck/roguetown/psicross/inhumen/matthios/gilded
-	swap_message = "The gilded amulet settles back into familiar weight. You feel a grin, as He commends you for your boldness."
-	stolen_fyre = TRUE
-	is_important = TRUE
-
-/obj/item/clothing/neck/roguetown/psicross/inhumen/matthios/gilded/astrata/get_examine_highlight_status()
-	return null
-
-/obj/item/clothing/neck/roguetown/psicross/inhumen/matthios/gilded/equipped(mob/living/carbon/human/user, slot)
+/obj/item/clothing/neck/roguetown/psicross/inhumen/mgilded/equipped(mob/living/carbon/human/user, slot)
 	. = ..()
-	if(obj_broken || active_item)
+	if(obj_broken)
 		return
-	if((slot == SLOT_NECK || slot == SLOT_RING) && user.patron && (user.patron.type in ALL_INHUMEN_PATRONS))
-		if(!stolen_fyre && HAS_TRAIT(user, TRAIT_FREEMAN))
+	if(!HAS_TRAIT(user, TRAIT_FREEMAN))
+		return
+	if((slot == SLOT_NECK || slot == SLOT_WRISTS || slot == SLOT_RING) && user.patron && (user.patron.type in ALL_INHUMEN_PATRONS))
+		if(active_item)
 			user.change_stat(STATKEY_LCK, 1, "matthios_boldness")
-		active_item = TRUE
+			fortune_buffing = TRUE
 		if(!user.has_language(/datum/language/thievescant))
 			to_chat(user, span_info("You gain insight on Thieves' Cant.<br><br><i>Keep in mind these are 'words' that come out as gestures, so blend it between normal speech to make it not so obvious.<br><font color=yellow>(Prefix: ,y)</font></i>"))
 			user.grant_language(/datum/language/thievescant)
@@ -1630,17 +1630,20 @@ GLOBAL_LIST_INIT(da_bubbles, list('sound/foley/bubb (1).ogg','sound/foley/bubb (
 		else
 			to_chat(user, span_info("You already know Thieves' Cant, but praise be Matthios anyway!"))
 
-/obj/item/clothing/neck/roguetown/psicross/inhumen/matthios/gilded/dropped(mob/living/carbon/human/user)
+/obj/item/clothing/neck/roguetown/psicross/inhumen/mgilded/dropped(mob/living/carbon/human/user)
 	. = ..()
-	if(!active_item)
-		return
-	active_item = FALSE
-	if(!stolen_fyre && HAS_TRAIT(user, TRAIT_FREEMAN))
+	update_icon() //so we keep our disguise
+	if(fortune_buffing)
 		user.change_stat(STATKEY_LCK, 0, "matthios_boldness")
+		fortune_buffing = FALSE
 	if(grant_chant)
 		to_chat(user, span_info("The knowledge fades from my mind."))
 		user.remove_language(/datum/language/thievescant)
 		grant_chant = FALSE
+
+#undef MGUILDED_FILTER
+
+// everything else I guess
 
 /obj/item/clothing/gloves/roguetown/fingerless_leather/muffle_matthios
 	name = "gilded fingerless gloves"
@@ -1662,7 +1665,7 @@ GLOBAL_LIST_INIT(da_bubbles, list('sound/foley/bubb (1).ogg','sound/foley/bubb (
 		ADD_TRAIT(user, TRAIT_SILENT_LOCKPICK, "matthiosboon")
 
 /obj/item/clothing/gloves/roguetown/fingerless_leather/muffle_matthios/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_MATTHIOS_ARMOR)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_MATTHIOS_ARMOR))
 
 /obj/item/clothing/gloves/roguetown/fingerless_leather/muffle_matthios/dropped(mob/living/carbon/human/user)
 	. = ..()
@@ -1696,7 +1699,7 @@ GLOBAL_LIST_INIT(da_bubbles, list('sound/foley/bubb (1).ogg','sound/foley/bubb (
 			to_chat(user, span_warning("You look ridiculous and stupid. You are an amateur and a fool!"))
 
 /obj/item/clothing/mask/rogue/spectacles/matthios/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_MATTHIOS_RELIC)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_MATTHIOS_RELIC))
 
 /obj/item/clothing/mask/rogue/spectacles/matthios/dropped(mob/living/carbon/human/user)
 	. = ..()
@@ -1784,7 +1787,7 @@ GLOBAL_LIST_INIT(da_bubbles, list('sound/foley/bubb (1).ogg','sound/foley/bubb (
 		REMOVE_TRAIT(user, TRAIT_LIGHT_STEP, "matthiosboon")
 
 /obj/item/clothing/shoes/roguetown/boots/muffle_matthios/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_MATTHIOS_ARMOR) //These were always meant to be valid I don't get why this was forgotten about
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_MATTHIOS_ARMOR)) //These were always meant to be valid I don't get why this was forgotten about
 
 //THROWABLES
 //I'll leave it as an admin spawnable cause why not, but as is right now there's no way anything can get access to this.
@@ -1961,7 +1964,7 @@ GLOBAL_LIST_INIT(da_bubbles, list('sound/foley/bubb (1).ogg','sound/foley/bubb (
 	AddComponent(/datum/component/cursed_item, (TRAIT_FREEMAN||TRAIT_XYLIX), "BLESSED POUCH")
 
 /obj/item/storage/belt/rogue/pouch/matthios/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_SUSPICIOUS, HERESYDESC_MATTHIOS_MISC)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_SUSPICIOUS, HERESYDESC_MATTHIOS_MISC))
 
 /obj/item/storage/backpack/rogue/backpack/matthios
 	name = "smuggling bag"
@@ -1977,7 +1980,7 @@ GLOBAL_LIST_INIT(da_bubbles, list('sound/foley/bubb (1).ogg','sound/foley/bubb (
 	AddComponent(/datum/component/cursed_item, (TRAIT_FREEMAN||TRAIT_XYLIX), "BLESSED RUCKSACK")
 
 /obj/item/storage/backpack/rogue/backpack/matthios/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_SUSPICIOUS, HERESYDESC_MATTHIOS_MISC)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_SUSPICIOUS, HERESYDESC_MATTHIOS_MISC))
 
 /obj/item/rope/chain/matthios
 	name = "gilded chain"
@@ -1988,7 +1991,7 @@ GLOBAL_LIST_INIT(da_bubbles, list('sound/foley/bubb (1).ogg','sound/foley/bubb (
 	smeltresult = /obj/item/natural/ash
 
 /obj/item/rope/chain/matthios/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_MATTHIOS_RELIC)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_MATTHIOS_RELIC))
 
 /obj/item/melee/touch_attack/lesserknock/matthios
 	name = "gilded lockpick"
@@ -2007,4 +2010,4 @@ GLOBAL_LIST_INIT(da_bubbles, list('sound/foley/bubb (1).ogg','sound/foley/bubb (
 	qdel(src)
 
 /obj/item/melee/touch_attack/lesserknock/matthios/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_MATTHIOS_RELIC)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_MATTHIOS_RELIC))

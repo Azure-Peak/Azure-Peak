@@ -144,7 +144,7 @@ export const RollTooltip = (props: RollTooltipProps) => {
             {/* Every throw fills all four grid rows, so a missing label or footer is an empty cell. */}
             <div
               className="RollTooltip__label"
-              // eslint-disable-next-line react/no-danger
+              // biome-ignore lint/security/noDangerouslySetInnerHtml: sanitized
               dangerouslySetInnerHTML={{ __html: sanitizeHTML(roll.label ?? '') }}
             />
             <div
@@ -170,13 +170,13 @@ export const RollTooltip = (props: RollTooltipProps) => {
             <div className={roll.footer ? 'RollTooltip__separator' : undefined} />
             <div
               className="RollTooltip__footer"
-              // eslint-disable-next-line react/no-danger
+              // biome-ignore lint/security/noDangerouslySetInnerHtml: sanitized
               dangerouslySetInnerHTML={{ __html: sanitizeHTML(roll.footer ?? '') }}
             />
           </div>
         ))}
       </div>
-      {/* eslint-disable-next-line react/no-danger */}
+      {/* biome-ignore lint/security/noDangerouslySetInnerHtml: sanitized */}
       <div dangerouslySetInnerHTML={{ __html: sanitizeHTML(html ?? '') }} />
     </div>
   );

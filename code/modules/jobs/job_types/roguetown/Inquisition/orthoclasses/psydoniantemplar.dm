@@ -8,6 +8,10 @@
 	category_tags = list(CTAG_ORTHODOXIST)
 	subclass_languages = list(/datum/language/otavan)
 	cmode_music = 'sound/music/templarofpsydonia.ogg'
+	subclass_choices = list(
+		/datum/class_choice/psydoniantemplar_helm,
+		/datum/class_choice/psydoniantemplar_weapon,
+	)
 	traits_applied = list(TRAIT_HEAVYARMOR)
 	subclass_stats = list(
 		STATKEY_WIL = 3,
@@ -40,7 +44,9 @@
 
 /datum/outfit/job/roguetown/psydoniantemplar/pre_equip(mob/living/carbon/human/H)
 	..()
-	has_loadout = TRUE
+	armor = /obj/item/clothing/suit/roguetown/armor/chainmail/hauberk/ornate
+	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy/inq
+	wrists = /obj/item/clothing/wrists/roguetown/bracers/chain
 	cloak = /obj/item/clothing/cloak/tabard/psydontabard
 	gloves = /obj/item/clothing/gloves/roguetown/chain/psydon
 	neck = /obj/item/clothing/neck/roguetown/chaincoif
@@ -62,83 +68,88 @@
 
 	change_origin(H, /datum/virtue/origin/otava, "Holy order")
 
-/datum/outfit/job/roguetown/psydoniantemplar/choose_loadout(mob/living/carbon/human/H)
-	. = ..()
-	var/helmets = list("Barbute", "Sallet", "Armet", "Bucket Helm", "Greatplumed Armet", "Volfskulle Bascinet")
-	var/helmet_choice = input(H,"Choose your HELMET.", "TAKE UP PSYDON'S HELMS.") as anything in helmets
-	switch(helmet_choice)
-		if("Barbute")
-			H.equip_to_slot_or_del(new /obj/item/clothing/head/roguetown/helmet/heavy/ornate/barbute, SLOT_HEAD, TRUE)
-		if("Sallet")
-			H.equip_to_slot_or_del(new /obj/item/clothing/head/roguetown/helmet/heavy/ornate/sallet, SLOT_HEAD, TRUE)
-		if("Armet")
-			H.equip_to_slot_or_del(new /obj/item/clothing/head/roguetown/helmet/heavy/ornate/armet, SLOT_HEAD, TRUE)
-		if("Bucket Helm")
-			H.equip_to_slot_or_del(new /obj/item/clothing/head/roguetown/helmet/heavy/ornate/bucket, SLOT_HEAD, TRUE)
-		if("Greatplumed Armet")
-			H.equip_to_slot_or_del(new /obj/item/clothing/head/roguetown/helmet/heavy/ornate/knight/greatplume, SLOT_HEAD, TRUE)
-		if("Volfskulle Bascinet")
-			H.equip_to_slot_or_del(new /obj/item/clothing/head/roguetown/helmet/heavy/ornate/volfhelm, SLOT_HEAD, TRUE)
+/datum/class_choice/psydoniantemplar_helm
+	name = "Helmet"
+	desc = "TAKE UP PSYDON'S HELMS."
+	slot = "head"
+	options = list(
+		"Psydonic Barbute" = /obj/item/clothing/head/roguetown/helmet/heavy/ornate/barbute,
+		"Psydonic Sallet" = /obj/item/clothing/head/roguetown/helmet/heavy/ornate/sallet,
+		"Psydonic Armet" = /obj/item/clothing/head/roguetown/helmet/heavy/ornate/armet,
+		"Psydonic Bucket Helmet" = /obj/item/clothing/head/roguetown/helmet/heavy/ornate/bucket,
+		"Psydonic Armet with Greatplume" = /obj/item/clothing/head/roguetown/helmet/heavy/ornate/knight/greatplume,
+		"Psydonic Volfskulle Bascinet" = /obj/item/clothing/head/roguetown/helmet/heavy/ornate/volfhelm,
+	)
 
-	H.equip_to_slot_or_del(new /obj/item/clothing/suit/roguetown/armor/chainmail/hauberk/ornate, SLOT_ARMOR, TRUE)
-	H.equip_to_slot_or_del(new /obj/item/clothing/suit/roguetown/armor/gambeson/heavy/inq, SLOT_SHIRT, TRUE)
-	H.equip_to_slot_or_del(new /obj/item/clothing/wrists/roguetown/bracers/chain, SLOT_WRISTS, TRUE)
-
-	var/weapons = list("Psydonic Longsword + Shield", "Psydonic Broadsword + Shield", "Psydonic Greatsword", "Psydonic Executioner Sword", "Psydonic War Axe", "Psydonic Whip + Shield", "Psydonic Flail + Shield", "Psydonic Flanged Mace + Shield", "Psydonic Grand Mace", "Psydonic Halberd + Arming Sword", "Psydonic Spear + Flanged Mace", "Psydonic Poleaxe + Shortsword")
-	var/weapon_choice = input(H,"Choose your WEAPON.", "TAKE UP PSYDON'S ARMS.") as anything in weapons
-	switch(weapon_choice)
-		if("Psydonic Longsword + Shield")
-			H.put_in_hands(new /obj/item/rogueweapon/sword/long/silver/psy(H))
-			H.equip_to_slot_or_del(new /obj/item/rogueweapon/shield/tower/metal, SLOT_BACK_L, TRUE)
-			H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/sword/noble, SLOT_BELT_L, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/combat/swords, 4, TRUE)
-		if("Psydonic Broadsword + Shield")
-			H.put_in_hands(new /obj/item/rogueweapon/sword/long/broadsword/silver/psy(H))
-			H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/sword/noble, SLOT_BELT_L, TRUE)
-			H.equip_to_slot_or_del(new /obj/item/rogueweapon/shield/tower/metal, SLOT_BACK_L, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/combat/swords, 4, TRUE)
-		if("Psydonic Greatsword")
-			H.put_in_hands(new /obj/item/rogueweapon/greatsword/silver/psy(H))
-			H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/gwstrap(H), SLOT_BACK_L, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/combat/swords, 4, TRUE)
-		if("Psydonic Executioner Sword")
-			H.put_in_hands(new /obj/item/rogueweapon/sword/long/exe/silver/psy(H))
-			H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/sword/noble, SLOT_BELT_L, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/combat/swords, 4, TRUE)
-		if("Psydonic War Axe + Shield")
-			H.put_in_hands(new /obj/item/rogueweapon/stoneaxe/battle/silver/psy(H))
-			H.equip_to_slot_or_del(new /obj/item/rogueweapon/shield/tower/metal, SLOT_BACK_L, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/combat/axes, 4, TRUE)
-		if("Psydonic Whip + Shield")
-			H.put_in_hands(new /obj/item/rogueweapon/whip/silver/psy(H))
-			H.equip_to_slot_or_del(new /obj/item/rogueweapon/shield/tower/metal, SLOT_BACK_L, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/combat/whipsflails, 4, TRUE)
-		if("Psydonic Flail + Shield")
-			H.put_in_hands(new /obj/item/rogueweapon/flail/sflail/silver/psy(H))
-			H.equip_to_slot_or_del(new /obj/item/rogueweapon/shield/tower/metal, SLOT_BACK_L, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/combat/whipsflails, 4, TRUE)
-		if("Psydonic Flanged Mace + Shield")
-			H.put_in_hands(new /obj/item/rogueweapon/mace/cudgel/flanged/silver/psy(H))
-			H.equip_to_slot_or_del(new /obj/item/rogueweapon/shield/tower/metal, SLOT_BACK_L, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/combat/maces, 4, TRUE)
-		if("Psydonic Grand Mace")
-			H.put_in_hands(new /obj/item/rogueweapon/mace/goden/psy(H))
-			H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/gwstrap(H), SLOT_BACK_L, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/combat/maces, 4, TRUE)
-		if("Psydonic Halberd + Arming Sword")
-			H.put_in_hands(new /obj/item/rogueweapon/halberd/silver/psy(H))
-			H.put_in_hands(new /obj/item/rogueweapon/sword/silver/psy(H))
-			H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/gwstrap(H), SLOT_BACK_L, TRUE)
-			H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/sword/noble, SLOT_BELT_L, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/combat/polearms, 4, TRUE)
-		if("Psydonic Spear + Flanged Mace")
-			H.put_in_hands(new /obj/item/rogueweapon/spear/silver/psy(H))
-			H.put_in_hands(new /obj/item/rogueweapon/mace/cudgel/flanged/silver/psy(H))
-			H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/gwstrap(H), SLOT_BACK_L, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/combat/polearms, 4, TRUE)
-		if("Psydonic Poleaxe + Shortsword")
-			H.put_in_hands(new /obj/item/rogueweapon/greataxe/steel/knight/silver/psy(H))
-			H.put_in_hands(new /obj/item/rogueweapon/sword/short/silver/psy(H))
-			H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/gwstrap(H), SLOT_BACK_L, TRUE)
-			H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/sword/noble, SLOT_BELT_L, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/combat/axes, 4, TRUE)
+/datum/class_choice/psydoniantemplar_weapon
+	name = "Weapon"
+	desc = "TAKE UP PSYDON'S ARMS."
+	options = list(
+		"Psydonic Longsword + Shield" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/sword/long/silver/psy,
+			"backl" = /obj/item/rogueweapon/shield/tower/metal,
+			"beltl" = /obj/item/rogueweapon/scabbard/sword/noble,
+		),
+		"Psydonic Broadsword + Shield" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/sword/long/broadsword/silver/psy,
+			"backl" = /obj/item/rogueweapon/shield/tower/metal,
+			"beltl" = /obj/item/rogueweapon/scabbard/sword/noble,
+		),
+		"Psydonic Greatsword" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/greatsword/silver/psy,
+			"backl" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+		"Psydonic Executioners Sword" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/sword/long/exe/silver/psy,
+			"beltl" = /obj/item/rogueweapon/scabbard/sword/noble,
+		),
+		"Psydonic War Axe + Shield" = list(
+			"skills" = list(/datum/skill/combat/axes = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/stoneaxe/battle/silver/psy,
+			"backl" = /obj/item/rogueweapon/shield/tower/metal,
+		),
+		"Psydonic Whip + Shield" = list(
+			"skills" = list(/datum/skill/combat/whipsflails = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/whip/silver/psy,
+			"backl" = /obj/item/rogueweapon/shield/tower/metal,
+		),
+		"Psydonic Flail + Shield" = list(
+			"skills" = list(/datum/skill/combat/whipsflails = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/flail/sflail/silver/psy,
+			"backl" = /obj/item/rogueweapon/shield/tower/metal,
+		),
+		"Psydonic Flanged Mace + Shield" = list(
+			"skills" = list(/datum/skill/combat/maces = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/mace/cudgel/flanged/silver/psy,
+			"backl" = /obj/item/rogueweapon/shield/tower/metal,
+		),
+		"Psydonic Mace" = list(
+			"skills" = list(/datum/skill/combat/maces = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/mace/goden/psy,
+			"backl" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+		"Psydonic Halberd + Arming Sword" = list(
+			"skills" = list(/datum/skill/combat/polearms = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/halberd/silver/psy,
+			"l_hand" = /obj/item/rogueweapon/sword/silver/psy,
+			"backl" = /obj/item/rogueweapon/scabbard/gwstrap,
+			"beltl" = /obj/item/rogueweapon/scabbard/sword/noble,
+		),
+		"Psydonic Spear + Flanged Mace" = list(
+			"skills" = list(/datum/skill/combat/polearms = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/spear/silver/psy,
+			"l_hand" = /obj/item/rogueweapon/mace/cudgel/flanged/silver/psy,
+			"backl" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+		"Psydonic Poleaxe + Shortsword" = list(
+			"skills" = list(/datum/skill/combat/axes = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/greataxe/steel/knight/silver/psy,
+			"l_hand" = /obj/item/rogueweapon/sword/short/silver/psy,
+			"backl" = /obj/item/rogueweapon/scabbard/gwstrap,
+			"beltl" = /obj/item/rogueweapon/scabbard/sword/noble,
+		),
+	)

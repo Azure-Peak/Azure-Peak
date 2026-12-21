@@ -61,6 +61,7 @@ export const GrimoireVariantSection = ({
               {swap.to.desc && (
                 <div
                   className="AspectPicker__spell-desc"
+                  // biome-ignore lint/security/noDangerouslySetInnerHtml: text from code
                   dangerouslySetInnerHTML={{ __html: swap.to.desc }}
                 />
               )}

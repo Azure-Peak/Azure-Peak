@@ -196,22 +196,21 @@
 	craftdiff = 4
 	display_category = ITEM_CAT_TOOLS_COOKWARE
 
-/datum/anvil_recipe/engineering/bronze/smokebomb
-	name = "gas belcher shells (x3) (+1 Gear)"
-	category = "Engineering"
-	req_bar = /obj/item/ingot/bronze
-	created_item = /obj/item/smokeshell
-	additional_items = list(/obj/item/roguegear)
-	createditem_num = 3
-	craftdiff = 3
-	display_category = ITEM_CAT_ENG_COMBAT
-
 /datum/anvil_recipe/engineering/bronze/grappler
 	name = "Grappler (+1 Iron Pick, +1 Chain, +3 Gears)"
 	category = "Engineering"
 	req_bar = /obj/item/ingot/bronze
 	created_item = /obj/item/grapplinghook
 	additional_items = list(/obj/item/rogueweapon/pick, /obj/item/roguegear, /obj/item/roguegear, /obj/item/roguegear, /obj/item/rope/chain)
+	craftdiff = 5
+	display_category = ITEM_CAT_TOOLS_FIELD
+
+/datum/anvil_recipe/engineering/bronze/climbing_gear
+	name = "Climbing Gear (+1 Iron Pick, +1 Rope, +1 Gear, +1 Satchel)"
+	category = "Engineering"
+	req_bar = /obj/item/ingot/bronze
+	created_item = /obj/item/clothing/climbing_gear
+	additional_items = list(/obj/item/rogueweapon/pick, /obj/item/roguegear, /obj/item/storage/backpack/rogue/satchel, /obj/item/rope)
 	craftdiff = 5
 	display_category = ITEM_CAT_TOOLS_FIELD
 

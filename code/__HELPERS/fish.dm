@@ -30,6 +30,13 @@
 			return FISHING_SKILL_PRIZED_MULT_LEGENDARY_PLUS_TWO
 	return 1
 
+/proc/fishing_fortune_prized_mult(fortune)
+	if(fortune <= FISHING_FORTUNE_BASELINE)
+		return 1
+	var/below_softcap = min(fortune, FISHING_FORTUNE_SOFTCAP) - FISHING_FORTUNE_BASELINE
+	var/past_softcap = max(fortune - FISHING_FORTUNE_SOFTCAP, 0)
+	return 1 + (below_softcap * FISHING_FORTUNE_PRIZED_PER_POINT) + (past_softcap * FISHING_FORTUNE_PRIZED_PER_POINT_PAST_SOFTCAP)
+
 /proc/fishing_skill_dud_mult(skill_level)
 	switch(skill_level)
 		if(SKILL_LEVEL_JOURNEYMAN)

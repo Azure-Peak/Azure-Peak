@@ -108,8 +108,7 @@
 		var/count = 3
 		var/list/targets = list(current_holder)
 		var/mob/living/carbon/human/H = current_holder
-		if(H.cmode)	//Turn off the music
-			H.toggle_cmode()
+		H.set_cmode(FALSE)
 		lightning_strike_heretics(H)
 		addtimer(CALLBACK(src, PROC_REF(killhost)), 45 SECONDS)
 		for(var/i = 1, i<=count,i++)
@@ -474,11 +473,10 @@
 					ADD_TRAIT(H, TRAIT_ZJUMP, TRAIT_GENERIC)
 					ADD_TRAIT(H, TRAIT_NOFALLDAMAGE2, TRAIT_GENERIC)
 			adjust_traits(remove = FALSE)
-			if(!H.cmode)	//Turns on combat mode (it syncs up the audio neatly)
-				H.toggle_cmode()
-			else		//Gigajank to reset your combat music
-				H.toggle_cmode()
-				H.toggle_cmode()
+			if(H.cmode)
+				H.play_cmode_music()
+			else
+				H.set_cmode(TRUE)
 
 		is_activating = FALSE
 		is_active = TRUE
@@ -588,7 +586,7 @@
 	H.AddComponent(/datum/component/wise_tree_alert)
 	if(H.mind)
 		var/helmets = list("Holy Silver Bascinet","Holy Silver Armet")
-		var/helmets_choice = input(H, "Choose your helmet.", "TAKE UP ARMS") as anything in helmets
+		var/helmets_choice = tgui_input_list(H, "Choose your helmet.", "TAKE UP ARMS", helmets)
 		H.set_blindness(0)
 		switch(helmets_choice)
 			if("Holy Silver Bascinet")
@@ -1227,7 +1225,6 @@
 	boobed = TRUE
 	slot_flags = ITEM_SLOT_ARMOR|ITEM_SLOT_CLOAK
 	flags_inv = HIDECROTCH|HIDEBOOB
-	storage = TRUE
 	sellprice = 300
 
 #undef STATE_SAFE

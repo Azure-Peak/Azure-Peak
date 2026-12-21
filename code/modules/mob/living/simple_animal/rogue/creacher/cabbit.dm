@@ -43,3 +43,74 @@
 	. = ..()
 	if(!QDELETED(src) && !gibbed)
 		src.AddComponent(/datum/component/deadite_animal_reanimation)
+
+/mob/living/simple_animal/hostile/retaliate/rogue/mudcrab/cabbit
+	var/becomes_livestock = TRUE
+	tame_chance = 25
+	bonus_tame_chance = 15
+
+/mob/living/simple_animal/hostile/retaliate/rogue/mudcrab/cabbit/tamed(mob/user)
+	if(!becomes_livestock || stat == DEAD)
+		return ..()
+	var/pen_type = prob(50) ? /mob/living/simple_animal/hostile/retaliate/rogue/mudcrab/cabbit/tame : /mob/living/simple_animal/hostile/retaliate/rogue/mudcrab/cabbit/tame/male
+	var/mob/living/simple_animal/pen_cabbit = new pen_type(loc)
+	pen_cabbit.tamed(user)
+	qdel(src)
+
+/mob/living/simple_animal/hostile/retaliate/rogue/mudcrab/cabbit/tame
+	name = "cabbit doe"
+	gender = FEMALE
+	tame = TRUE
+	pet_passive = TRUE
+	becomes_livestock = FALSE
+	tame_chance = 0
+	bonus_tame_chance = 0
+	livestock_profile = /datum/livestock_profile/cabbit
+	diet = CABBIT_DIET
+	ai_controller = /datum/ai_controller/generic
+	animal_species = /mob/living/simple_animal/hostile/retaliate/rogue/mudcrab/cabbit/tame/male
+	childtype = list(
+		/mob/living/simple_animal/hostile/retaliate/rogue/mudcrab/cabbit/tame/kit = 50,
+		/mob/living/simple_animal/hostile/retaliate/rogue/mudcrab/cabbit/tame/kit/male = 50,
+	)
+	botched_butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/rabbit = 1)
+	butcher_results = list(
+		/obj/item/reagent_containers/food/snacks/rogue/meat/rabbit = 1,
+		/obj/item/natural/bone = 1,
+	)
+	perfect_butcher_results = list(
+		/obj/item/reagent_containers/food/snacks/rogue/meat/rabbit = 2,
+		/obj/item/natural/bone = 1,
+	)
+
+/mob/living/simple_animal/hostile/retaliate/rogue/mudcrab/cabbit/tame/Initialize(mapload)
+	. = ..()
+	AddElement(/datum/element/ai_retaliate)
+	ai_controller?.set_blackboard_key(BB_BASIC_FOODS, food_typecache)
+	if(!adult_growth && prob(CABBIT_FUR_CHANCE))
+		butcher_results[/obj/item/natural/fur/rabbit] = 1
+		perfect_butcher_results[/obj/item/natural/fur/rabbit] = 1
+
+/mob/living/simple_animal/hostile/retaliate/rogue/mudcrab/cabbit/tame/male
+	name = "cabbit buck"
+	gender = MALE
+
+/mob/living/simple_animal/hostile/retaliate/rogue/mudcrab/cabbit/tame/kit
+	name = "cabbit kit"
+	desc = "A young cabbit, not yet grown."
+	health = CABBIT_KIT_HEALTH
+	maxHealth = CABBIT_KIT_HEALTH
+	adult_growth = /mob/living/simple_animal/hostile/retaliate/rogue/mudcrab/cabbit/tame
+	botched_butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/rabbit = 1)
+	butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/rabbit = 1)
+	perfect_butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/rabbit = 1)
+
+/mob/living/simple_animal/hostile/retaliate/rogue/mudcrab/cabbit/tame/kit/Initialize(mapload)
+	. = ..()
+	var/matrix/small = matrix()
+	small.Scale(CABBIT_KIT_SCALE)
+	transform = small
+
+/mob/living/simple_animal/hostile/retaliate/rogue/mudcrab/cabbit/tame/kit/male
+	gender = MALE
+	adult_growth = /mob/living/simple_animal/hostile/retaliate/rogue/mudcrab/cabbit/tame/male

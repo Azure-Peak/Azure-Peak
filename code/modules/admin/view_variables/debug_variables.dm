@@ -50,7 +50,7 @@
 		var/rnd = rand(1,10000)
 		var/rname = "tmp[REF(icon_value)][rnd].png"
 		usr << browse_rsc(icon_value, rname)
-		return "(<span class='value'>[value]</span>) <img class=icon src=\"[rname]\">"
+		return "(<span class='value'>[value]</span>) <img class=icon src=\"[html_encode(rname)]\">"
 		#else
 		return "/icon (<span class='value'>[value]</span>)"
 		#endif

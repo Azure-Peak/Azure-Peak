@@ -97,6 +97,7 @@
 	base_species_blood_color = zombie.dna.species.blood_color
 
 	cmode_music = zombie.cmode_music
+	disable_vessel(zombie)
 
 	//Special because deadite status is latent as opposed to the others.
 	if(admin_granted)
@@ -160,6 +161,8 @@
 			zombie_part.update_disabled()
 			zombie_part.update_limb()
 		zombie.update_body()
+		if(zombie in GLOB.fey_vessels) // re-enable their toggling when they're cured
+			add_verb(zombie, /mob/living/carbon/human/proc/toggle_vessel)
 	// Bandaid to fix the zombie ghostizing not allowing you to re-enter
 	if(zombie)
 		var/mob/dead/observer/ghost = zombie.get_ghost(TRUE)
@@ -277,8 +280,7 @@
 	zombie.emote("rage") // This is where the fun begins
 	playsound(get_turf(zombie), 'sound/magic/woundheal_crunch.ogg', 80, FALSE, -1) //More horrible noises
 	zombie.set_blurriness(0) //Unblind us so we aren't blurred forever
-	if(!zombie.cmode)	//Turns on combat mode if its not on, so you're immedately ready to do your thing
-		zombie.toggle_cmode()
+	zombie.set_cmode(TRUE)
 	//Now we pop our mechanics introduction message
 	to_chat(owner.current, span_boldwarning("\
 	I have risen from death anew as a feral, mindless zombie, I can no longer use weapons, climb most walls, cast spells, or make use of advanced \

@@ -1,4 +1,5 @@
 /mob/living/simple_animal/hostile/retaliate/rogue/infernal/fiend
+	mob_size = MOB_SIZE_LARGE
 	anatomy_type = /datum/anatomy/biped/tough/fiend
 	icon = 'icons/mob/summonable/32x32.dmi'
 	name = "fiend"
@@ -29,7 +30,6 @@
 	simple_detect_bonus = 20
 	food_type = list()
 	footstep_type = FOOTSTEP_MOB_BAREFOOT
-	pooptype = null
 	STAWIL = 15
 	STACON = 13
 	STASTR = 12

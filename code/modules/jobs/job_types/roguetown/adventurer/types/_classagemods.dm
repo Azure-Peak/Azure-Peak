@@ -26,6 +26,28 @@
 			if(minor_mod || utility_mod)
 				H.mind.check_learnspell()
 
+/datum/class_age_mod/proc/get_preview_data()
+	if(!target_age)
+		return null
+	var/list/stats = list()
+	for(var/stat in stat_mods)
+		stats += list(list("name" = capitalize(stat), "value" = stat_mods[stat]))
+	var/list/skills = list()
+	for(var/datum/skill/skill as anything in skill_mods)
+		skills += list(list(
+			"name" = initial(skill.name),
+			"rank" = skill_mods[skill],
+			"level" = SSskills.level_names_plain[skill_mods[skill]],
+			"combat" = ispath(skill, /datum/skill/combat),
+		))
+	return list(
+		"age" = target_age,
+		"stats" = stats,
+		"skills" = skills,
+		"minor" = minor_mod,
+		"utilities" = utility_mod,
+	)
+
 /datum/class_age_mod/proc/get_preview_string()
 	if(!target_age)
 		return null

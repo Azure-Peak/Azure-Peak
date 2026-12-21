@@ -279,6 +279,11 @@
 #define FISHING_SKILL_PRIZED_MULT_LEGENDARY 2
 #define FISHING_SKILL_PRIZED_MULT_LEGENDARY_PLUS_ONE 2.5
 #define FISHING_SKILL_PRIZED_MULT_LEGENDARY_PLUS_TWO 3
+// Each Fortune point past the baseline adds this to the prized fish weight multiplier, and less past the softcap
+#define FISHING_FORTUNE_BASELINE 10
+#define FISHING_FORTUNE_SOFTCAP 15
+#define FISHING_FORTUNE_PRIZED_PER_POINT 0.05
+#define FISHING_FORTUNE_PRIZED_PER_POINT_PAST_SOFTCAP 0.01
 // Weight multiplier on empty catches by fishing skill
 #define FISHING_SKILL_DUD_MULT_JOURNEYMAN 0.75
 #define FISHING_SKILL_DUD_MULT_EXPERT 0.5
