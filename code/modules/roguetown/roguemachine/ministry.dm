@@ -400,7 +400,7 @@ GLOBAL_LIST_INIT(ministry_charters, list(
 	desc = "Ask a nearby town leader to sponsor a ministerial office."
 	overlay_state = "recruit_titlegrant"
 	antimagic_allowed = TRUE
-	recharge_time = 100
+	recharge_time = 60 SECONDS
 
 /obj/effect/proc_holder/spell/self/petition_ministry/cast(list/targets, mob/user = usr)
 	. = ..()
