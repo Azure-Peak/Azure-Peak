@@ -171471,6 +171471,10 @@
 /obj/structure/fluff/railing/border,
 /turf/open/floor/rogue/churchrough,
 /area/rogue/indoors/inq/basement)
+"uCT" = (
+/obj/structure/roguemachine/ministry_bureau,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/town/basement/keep/grim)
 "uDb" = (
 /obj/effect/decal/edge_corner{
 	color = "#3f3f3f"
@@ -396141,7 +396145,7 @@ rOV
 rOV
 uLo
 xAn
-xAn
+uCT
 rOV
 rOV
 rOV
