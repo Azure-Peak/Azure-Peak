@@ -39,7 +39,7 @@
 	light_outer_range = 6
 	damage = SPELL_DMG(80)
 	zap_name = "Greater Ball Lightning"
-	zap_damage = SPELL_DMG(35)
+	zap_damage = SPELL_DMG(30)
 	zap_radius = 4
 	zap_targets = 4
 	caster_safe_distance = 4

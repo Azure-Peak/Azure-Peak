@@ -76,7 +76,7 @@
 	movement_type = UNSTOPPABLE
 	flag = "fire"
 	var/zap_name = "Ball Lightning"
-	var/zap_damage = SPELL_DMG(25)
+	var/zap_damage = SPELL_DMG(20)
 	var/zap_radius = 2
 	var/zap_targets = 2
 	var/caster_safe_distance = 2

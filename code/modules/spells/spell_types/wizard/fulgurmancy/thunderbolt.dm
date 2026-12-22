@@ -37,7 +37,7 @@
 	)
 	var/strike_range = SPELL_RANGE_GROUND
 	var/strike_delay = TELEGRAPH_SKILLSHOT
-	var/strike_damage = SPELL_DMG(65)
+	var/strike_damage = SPELL_DMG(60)
 
 /datum/action/cooldown/spell/projectile/thunderbolt/apply_mode()
 	..()
@@ -115,7 +115,7 @@
 	icon_state = "heavylaser"
 	light_color = GLOW_COLOR_LIGHTNING
 	light_outer_range = 3
-	damage = SPELL_DMG(65)
+	damage = SPELL_DMG(60)
 	intdamfactor = SPELL_INTDAM(1)
 	spell_damage_scaled = TRUE
 	range = SPELL_RANGE_PROJECTILE
