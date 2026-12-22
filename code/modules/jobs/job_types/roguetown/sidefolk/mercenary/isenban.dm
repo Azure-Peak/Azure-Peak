@@ -4,10 +4,7 @@
 	tutorial = "When the Mountainhomes march to war, it is the Isenban that lead the vanguard. \
 	You are the pride of your clan, armed and armored with the finest craftsmanship of its finest \
 	smiths and sent far afield to gain experience in battle, and to accrue riches for your kin. \
-	Despite this prestige, you have a ways still to go; you are only a smith, a junior member of \
-	your clan's company, equipped with relatively light equipment and expected to help maintain the \
-	arms and armor of your superiors. Fight with a stalwart spirit, serve with honor, and perhaps \
-	one day you too will be entrusted with the most exceptional of your company's equipment."
+	An army must march on its stomach, and with its arms and armor. And so the army of the Mountainhomes brings along skilled war-smiths who can fight and repair the equipments of their entourage alike."
 	allowed_sexes = list(MALE, FEMALE)
 	forbidden_races = list(RACES_GRUDGE)
 	outfit = /datum/outfit/job/roguetown/mercenary/isenban
