@@ -122,7 +122,17 @@
 		"Stashed Steel Axe" = /obj/item/rogueweapon/stoneaxe/woodcut/steel/woodcutter,
 		"Stashed Steel Pickaxe" = /obj/item/rogueweapon/pick/steel,
 		"Stashed Bronze Dolabra" = /obj/item/rogueweapon/pick/bronze, ///Less force & integ than the others, but can perform both roles
-		"Stashed Iron Hoe" = /obj/item/rogueweapon/hoe,
+		"Stashed Tilling Bundle" = /obj/item/parcel/virtue_bundle/tilling,
+		"Stashed Soil Nursing Bundle" = /obj/item/parcel/virtue_bundle/soil_nursing,
+		"Stashed Morale Bundle" = /obj/item/parcel/virtue_bundle/morale
+	)
+	choice_tooltips = list(
+		"Mining Skill (+3, Up to Legendary)" = "Grants Expert Forgehand. Mining raised by 3.",
+		"Lumberjacking Skill (+3, Up to Legendary)" = "Lumberjacking raised by 3.",
+		"Farming Skill (+3, Up to Legendary)" = "Farming raised by 3.",
+		"Stashed Tilling Bundle" = "Stashed bundle holding an iron hoe and a spade.",
+		"Stashed Soil Nursing Bundle" = "Stashed bundle holding a bucket, a bottle of water, a pouch with 4 compost and a pouch with 4 oat seeds.",
+		"Stashed Morale Bundle" = "Stashed bundle holding 4 bottles of beer, a loaf of bread and a salumoi."
 	)
 
 /datum/virtue/utility/apprentice/apply_to_human(mob/living/carbon/human/recipient)
@@ -142,3 +152,70 @@
 		if(ispath(extra_choices[choice], /obj/item))
 			var/obj/item/I = extra_choices[choice]
 			recipient.mind?.special_items[capitalize(I::name)] = extra_choices[choice]
+
+/obj/item/parcel/virtue_bundle
+	name = "bundle"
+	desc = "A bundle of supplies, wrapped up for the road."
+	icon_state = "ration_large"
+	w_class = WEIGHT_CLASS_NORMAL
+	dropshrink = 1
+	sealed_noun = "bundle"
+	var/list/bundle_contents = list()
+
+/obj/item/parcel/virtue_bundle/Initialize(mapload)
+	. = ..()
+	invisibility = initial(invisibility)
+	QDEL_NULL(proximity_monitor)
+	for(var/path in bundle_contents)
+		var/obj/item/I = new path(src)
+		// Same treatment stashed items get, so the bundle can't be farmed for materials
+		I.special_item = TRUE
+		I.smeltresult = /obj/item/natural/ash
+		I.salvage_result = /obj/item/natural/ash
+		contained_items += I
+
+/obj/item/parcel/virtue_bundle/tilling
+	name = "tilling bundle"
+	bundle_contents = list(
+		/obj/item/rogueweapon/hoe,
+		/obj/item/rogueweapon/shovel/small,
+		/obj/item/storage/roguebag,
+	)
+
+/obj/item/parcel/virtue_bundle/soil_nursing
+	name = "soil nursing bundle"
+	bundle_contents = list(
+		/obj/item/reagent_containers/glass/bucket,
+		/obj/item/reagent_containers/glass/bottle/rogue/water,
+		/obj/item/storage/belt/rogue/pouch/compost,
+		/obj/item/storage/belt/rogue/pouch/oat_seeds,
+		/obj/item/storage/roguebag,
+	)
+
+/obj/item/parcel/virtue_bundle/morale
+	name = "morale bundle"
+	bundle_contents = list(
+		/obj/item/reagent_containers/glass/bottle/rogue/beer,
+		/obj/item/reagent_containers/glass/bottle/rogue/beer,
+		/obj/item/reagent_containers/glass/bottle/rogue/beer,
+		/obj/item/reagent_containers/glass/bottle/rogue/beer,
+		/obj/item/reagent_containers/food/snacks/rogue/bread,
+		/obj/item/reagent_containers/food/snacks/rogue/meat/salami,
+		/obj/item/storage/roguebag,
+	)
+
+/obj/item/storage/belt/rogue/pouch/compost
+	populate_contents = list(
+		/obj/item/compost,
+		/obj/item/compost,
+		/obj/item/compost,
+		/obj/item/compost,
+	)
+
+/obj/item/storage/belt/rogue/pouch/oat_seeds
+	populate_contents = list(
+		/obj/item/seeds/wheat/oat,
+		/obj/item/seeds/wheat/oat,
+		/obj/item/seeds/wheat/oat,
+		/obj/item/seeds/wheat/oat,
+	)
