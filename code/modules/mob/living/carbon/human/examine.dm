@@ -24,7 +24,7 @@ GLOBAL_LIST_INIT(tagged_miscreants_descs, list(
 	"A foreigner of the Otavan Inquisition who hunts nite-creachers and heretics in extreme prejudice, be it within the city or beyond the walls.",
 	"A member of the Church of the Ten, following the traditions of the Grenzelhoftian Holy See.",
 	"Likely a practitioner of occult and forbidden arts, marred by the consequences of their choices. Distrusted by most decent folk, though the desperate often seek their services.",
-	"A horrifying aura along those glowing eyes and fangs sets them apart from the common Vampyre by a long shot. A deadly threat to anything with a beating heart.",
+	"A horrifying aura sets them apart from the common vampyre. An ancient, deadly threat to anything with a beating heart.",
 	"An aura of dread and the stench of burnt rot mark this as no common skeleton. This is the Herald of PROGRESS.",
 ))
 
