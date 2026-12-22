@@ -1,3 +1,6 @@
 #define DUNGEON_STATE_EMPTY "empty"
 #define DUNGEON_STATE_OCCUPIED "occupied"
 #define DUNGEON_STATE_CLEARED "cleared"
+
+#define DUNGEON_GUARD_SPOT_BUDGET 24
+#define DUNGEON_GUARD_SPOT_MAX_MOBS 3

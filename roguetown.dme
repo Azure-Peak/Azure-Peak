@@ -3286,6 +3286,7 @@
 #include "code\modules\roguetown\roguemachine\questing\factions\_crime.dm"
 #include "code\modules\roguetown\roguemachine\questing\factions\_faction.dm"
 #include "code\modules\roguetown\roguemachine\questing\factions\_faction_variant.dm"
+#include "code\modules\roguetown\roguemachine\questing\factions\_threat_composer.dm"
 #include "code\modules\roguetown\roguemachine\questing\factions\_writ_composer.dm"
 #include "code\modules\roguetown\roguemachine\questing\factions\bleakisle_reaver.dm"
 #include "code\modules\roguetown\roguemachine\questing\factions\bog_deadite.dm"

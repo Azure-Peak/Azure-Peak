@@ -46,9 +46,13 @@
 			ranged_types[path] = faction.mob_types[path]
 	for(var/obj/effect/landmark/dungeon_guard/guard_spawn as anything in guard_spawns)
 		var/list/candidates = (guard_spawn.ranged && length(ranged_types)) ? ranged_types : faction.mob_types
-		guard_refs += WEAKREF(spawn_dungeon_mob(pickweight(candidates), guard_spawn))
+		var/list/picks = compose_threat_picks(candidates, DUNGEON_GUARD_SPOT_BUDGET, DUNGEON_GUARD_SPOT_MAX_MOBS)
+		var/list/spawn_turfs = guard_spawn.get_spawn_turfs()
+		for(var/i in 1 to length(picks))
+			var/turf/spawn_turf = spawn_turfs[(i - 1) % length(spawn_turfs) + 1]
+			guard_refs += WEAKREF(spawn_dungeon_mob(picks[i], spawn_turf))
 
-/datum/dungeon/proc/spawn_dungeon_mob(mob_type, obj/effect/landmark/spawn_point)
+/datum/dungeon/proc/spawn_dungeon_mob(mob_type, atom/spawn_point)
 	var/mob/living/spawned = new mob_type(get_turf(spawn_point))
 	claim_mob(spawned)
 	return spawned
