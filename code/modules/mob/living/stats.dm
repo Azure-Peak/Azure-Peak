@@ -49,19 +49,19 @@
 /proc/stat_help_text(stat_key)
 	switch(uppertext("[stat_key]"))
 		if("STR")
-			return "STR: improves melee force, grapples, breaking doors/objects, carrying and heavy work. It also helps draw or reload bows, crossbows, and slings faster."
+			return "Strength governs melee weapon damage, your speed when carrying another on your back, the ability to kick down doors, grappling, reloading crossbows, and other feats of might."
 		if("PER")
-			return "PER: improves spells accuracy, bows and slings damage, trap spotting, tracking, hidden target detection, travel/inspection speed, and some spell identification or avoidance rolls."
+			return "Perception determines accuracy in melee, ranged, and spell-based combat. It increases the damage dealt with bows, lets you see further ahead, lets you look around quicker, helps with forging, and contributes to identifying when you're being scryed or who's messaging you."
 		if("INT")
-			return "INT: improves skill XP, dream points and learning gains from crafting, cooking, mining, swimming, climbing, and similar work. Also helps feinting, reduce spell cost and cooldown, knowledge rolls, and some NPC behavior."
+			return "Intelligence increases all XP gains for all skills. The number of dream-points gained also goes up as it increases. Intelligence lowers the cooldowns of arcyne spells and is also used in feinting and to increase crafting chance."
 		if("CON")
-			return "CON: improves bodypart durability, poison resistance, wound and injury tolerance, endurance, trap delay time, and your ability to withstand force."
+			return "Constitution lowers your bleeding rate while increasing the over-all health of your limbs."
 		if("WIL")
-			return "WIL: helps resist pain, death spirals, grabs, pressure, poison, and alchemy mishaps. It also matters for some divine or magic struggles."
+			return "Willpower assists in grappling, resisting pain, and reduces mood-loss from bad moods. You will tire less frequently as it goes higher."
 		if("SPD")
-			return "SPD: reduces climbing, movement, and equip or unequip delays. It also helps dodge rolls and improves some quick or agile weapon attacks."
+			return "Speed increases your over-all movement speed. Swift attacks are made with greater penalty to the opponent, and some actions may become faster to perform. Speed is key to dodging."
 		if("FOR")
-			return "FOR: affects luck-based outcomes, crits, dodges, combat swing odds, poison resistance luck, NPC reactions, fishing, boon chances, and random chance smoothing."
+			return "Fortune affects a variety of minute checks, such as increasing the chance of a critical hit, extra ore when mining, and better odds when gambling."
 	return null
 
 /mob/living/proc/init_faith()
