@@ -1,4 +1,7 @@
 //parent of all bolts and arrows ฅ^•ﻌ•^ฅ
+/obj/item/ammo_casing/caseless
+	abstract_type = /obj/item/ammo_casing/caseless
+
 /obj/item/ammo_casing/caseless/rogue
 	firing_effect_type = null
 	icon = 'icons/roguetown/weapons/ranged/ammo32.dmi'

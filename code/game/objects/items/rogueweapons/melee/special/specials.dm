@@ -287,19 +287,6 @@
 	max_integrity = 80
 	smeltresult = /obj/item/ingot/bronze
 
-/obj/item/rogueweapon/katar/bronze/gladiator
-	name = "arbelos"
-	icon_state = "bronzescissor"
-	item_state = "bronzescissor"
-	desc = "A sharpened axhead that's been mounted onto a bronze gauntlet. Popularized at the turn of the millennium within the Underdark's gladiatorial arenas, \
-	it triumphs over the katar when it comes to thawrting blows and cleaving skulls. The wooden handle used to connect its axhead to the gauntlet is fragile, however; \
-	all it takes is a precise strike to neuter such a weapon."
-	wdefense = 5 //Much higher than usual for most unarmed weapons..
-	max_integrity = 150 //..and tougher, too.
-	max_blade_int = 150 // Reduced sharpness, however, as a result. Such a weapon is built for gladitorial combat, not the rigors of the wilderness. Keep it sharpened
-	possible_item_intents = list(/datum/intent/axe/chop/arbelos, /datum/intent/axe/cut/arbelos, /datum/intent/katar/thrust/arbelos)
-	thrown_bclass = BCLASS_CHOP
-
 /obj/item/rogueweapon/katar/abyssor
 	name = "barotrauma"
 	desc = "A gift from a creature of the sea. The claw is sharpened to a wicked edge."

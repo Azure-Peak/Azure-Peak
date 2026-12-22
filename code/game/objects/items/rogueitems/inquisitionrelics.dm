@@ -1064,6 +1064,9 @@ Inquisitorial armory down here
 // Black Bag.
 	// Like the regular bag, but forceable onto someone else's head.
 	// Also works as invulnerable head protection, to prevent easier cases of cheesing.
+/obj/item/clothing/head/inqarticles
+	abstract_type = /obj/item/clothing/head/inqarticles
+
 /obj/item/clothing/head/inqarticles/blackbag
 	name = "black bag"
 	desc = "A heavily spell-weaved padded sack intended to muffle the cries made within it. Due to the heaviness of the materials involved, application and removal of these is usually difficult for the untrained."
