@@ -1032,6 +1032,8 @@ GLOBAL_VAR_INIT(mobids, 1)
 	. = stat
 	stat = new_stat
 	SEND_SIGNAL(src, COMSIG_MOB_STATCHANGE, new_stat, .)
+	if(stat > SOFT_CRIT)
+		update_sneak_invis()
 
 /**
  * Check if the other mob has any factions the same as us

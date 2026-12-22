@@ -1,5 +1,0 @@
-author: "Quinalion"
-delete-after: True
-changes:
-  - rscadd: "You can now erase pixels from the base hairstyle in the hair editor. Unlock Base Hair, then RMB to cut pixels and LMB to bring them back."
-  - bugfix: "The hair editor no longer flickers or loses pixels while you're painting quickly."

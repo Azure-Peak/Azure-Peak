@@ -1097,6 +1097,7 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 
 //for ai
 #define TRAIT_SUBTREE_REQUIRED_OPERATIONAL_DATUM "element-required"
+#define TRAIT_AI_IGNORED "ai_ignored"
 
 /*/mob/living/proc/on_trait_gain(trait, source)
 	SEND_SIGNAL(src, COMSIG_TRAIT_GAIN, trait, source)

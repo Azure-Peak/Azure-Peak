@@ -1,0 +1,4 @@
+author: "cartmeow"
+delete-after: True
+changes:
+  - bugfix: "0 sharpness no longer causes weapons to deal full damage"
