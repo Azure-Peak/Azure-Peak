@@ -247,6 +247,7 @@
 				return
 			if(user.used_intent?.type != INTENT_SPLASH)
 				W.spark_act()
+				user.log_arson(W, src)
 	. = ..()
 
 /obj/machinery/light/rogue/take_damage(damage_amount, damage_type = BRUTE, damage_flag = 0, sound_effect = 1)

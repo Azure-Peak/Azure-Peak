@@ -30,7 +30,6 @@
 	simple_detect_bonus = 20
 	food_type = list()
 	footstep_type = FOOTSTEP_MOB_BAREFOOT
-	pooptype = null
 	simple_detect_bonus = 20
 	deaggroprob = 0
 	canparry = TRUE

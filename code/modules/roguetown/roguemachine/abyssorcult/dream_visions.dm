@@ -137,6 +137,7 @@
 	if(target)
 		to_chat(seeker, span_boldnotice("You must say \"[quest.required_phrase]\" within two tiles of [target.real_name]."))
 		to_chat(seeker, span_danger("Do not cause harm to [target.real_name], the waves demand you deliver the message, interfering with prophecy can be dangerous."))
+		seeker.mind?.i_know_person(target)
 		temporary_target_scry()
 	else
 		to_chat(seeker, span_warning("The vision's target has faded from this world..."))
@@ -174,11 +175,10 @@
 	if(last_sleep_scry_time && world.time < last_sleep_scry_time + 1 MINUTES)
 		return
 
-	sleep_scry_count++
-	last_sleep_scry_time = world.time
-
 	to_chat(seeker, span_purple("Your slumber pulls you back into the vision..."))
-	temporary_target_scry()
+	if(temporary_target_scry()) // AFK/clientless players now sleep. so we don't want to consume an attempt if they're not IN their mob (no client → no key → make_observer returns false → scry_ghost returns false → temporary_target_scry returns false)
+		sleep_scry_count++
+		last_sleep_scry_time = world.time
 
 /datum/component/vision_quest_tracker/proc/sanitize_speech_phrase(phrase)
 	var/cleaned = LOWER_TEXT(phrase)
@@ -191,6 +191,8 @@
 	return cleaned
 
 /datum/component/vision_quest_tracker/proc/complete_quest()
+	if(seeker.patron?.type == /datum/patron/divine/abyssor)
+		GLOB.church_favor.earn(25, "ABYSSOR - DREAM VISIONS FORETOLD")
 	var/obj/structure/roguemachine/ritual_rune/rune = reward_rune_ref?.resolve()
 	if(rune && !QDELETED(rune))
 		var/turf/T = get_turf(rune)
@@ -202,6 +204,7 @@
 				for(var/i in 1 to 2)
 					new bonus_reward_path(T)
 			to_chat(seeker, span_green("The vision solidifies! Your rewards appear at the ritual rune."))
+			record_round_statistic(STATS_ABYSSOR_REMEMBERED)
 			quest?.on_complete(src)
 		else
 			to_chat(seeker, span_warning("The ritual rune is gone! Your rewards are lost."))
@@ -238,7 +241,7 @@
 	eye.forceMove(target_turf)
 	eye.scry_center_turf = target_turf
 
-	to_chat(seeker, span_purple("Your mind pierces the veil to glimpse your target... You have 6 seconds."))
+	to_chat(eye, span_purple("Your mind pierces the veil to glimpse your target... You have 6 seconds."))
 	addtimer(CALLBACK(eye, TYPE_PROC_REF(/mob/dead/observer/eye/arcane, cancel_scry)), 6 SECONDS)
 	return TRUE
 

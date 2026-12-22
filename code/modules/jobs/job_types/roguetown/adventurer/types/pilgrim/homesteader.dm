@@ -62,7 +62,7 @@
 
 		/datum/skill/labor/lumberjacking = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/labor/fishing = SKILL_LEVEL_APPRENTICE,
-		/datum/skill/labor/butchering = SKILL_LEVEL_APPRENTICE,
+		/datum/skill/labor/butchering = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/labor/mining = SKILL_LEVEL_NOVICE
 	)
 	maximum_possible_slots = 20 // Should not fill, just a hack to make it shows what types of towners are in round
@@ -165,6 +165,7 @@
 		H.mind.special_items["Tuneful Instrument"] = pick(subtypesof(/obj/item/rogue/instrument))
 		H.mind.special_items["Fishing Rod"] = /obj/item/fishingrod
 		H.mind.special_items["Pan for Frying"] = /obj/item/cooking/pan
+		H.mind.special_items["Halter"] = /obj/item/halter
 
 		H.adaptive_name_title = "Homesteader"
 		add_verb(H, /datum/advclass/homesteader/proc/choose_homesteader_title)
@@ -198,7 +199,7 @@
 	else if(H.adaptive_name_title != name)
 		default_mode = "Single Skill Title"
 
-	var/title_mode = input(H, "How should I be known?", "Homesteader Title", default_mode) as null|anything in title_modes
+	var/title_mode = tgui_input_list(H, "How should I be known?", "Homesteader Title", null|title_modes, default_mode)
 	if(!title_mode)
 		return FALSE
 	switch(title_mode)
@@ -211,7 +212,7 @@
 				to_chat(H, span_warning("I do not have any titles to choose from."))
 				return FALSE
 			var/default_title = (H.adaptive_name_title && H.adaptive_name_title != name) ? H.adaptive_name_title : title_options[1]
-			var/title_choice = input(H, "Which title should I use?", "Homesteader Title", default_title) as null|anything in title_options
+			var/title_choice = tgui_input_list(H, "Which title should I use?", "Homesteader Title", null|title_options, default_title)
 			if(!title_choice)
 				return FALSE
 			H.adaptive_name_title = title_choice

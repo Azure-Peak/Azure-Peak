@@ -268,7 +268,8 @@
 
 	caught.throw_at(firer, pull_distance, 1, caught, FALSE)
 	caught.OffBalance(2 SECONDS)
-	caught.Stun(1 SECONDS)
+	caught.Immobilize(1 SECONDS)
+	caught.changeNext_move(1 SECONDS)
 	caught.visible_message(span_warning("The chain snaps taut and hauls [caught] in!"), span_userdanger("The chain bites into me and drags me forward!"))
 
 /datum/action/cooldown/spell/ravox/trial
@@ -692,8 +693,8 @@ GLOBAL_LIST_EMPTY(arenafolks) // we're just going to use a list and add to it. S
 
 	addtimer(CALLBACK(user, GLOBAL_PROC_REF(do_teleport), user, storedchallengerturf), 3 MINUTES)
 	addtimer(CALLBACK(target, GLOBAL_PROC_REF(do_teleport), target, storedchallengedturf), 3 MINUTES)
-	addtimer(CALLBACK(user, TYPE_PROC_REF(/mob, cmode_change), originalcmodeuser), 3 MINUTES)
-	addtimer(CALLBACK(target,TYPE_PROC_REF(/mob, cmode_change), originalcmodetarget), 3 MINUTES)
+	addtimer(CALLBACK(user, TYPE_PROC_REF(/mob/living, cmode_change), originalcmodeuser), 3 MINUTES)
+	addtimer(CALLBACK(target, TYPE_PROC_REF(/mob/living, cmode_change), originalcmodetarget), 3 MINUTES)
 	addtimer(CALLBACK(thearena,TYPE_PROC_REF(/area/rogue/indoors/ravoxarena, cleanthearena), storedchallengedturf), 3 MINUTES) // shunt all items from the arena out onto the challenged spot.
 
 	if(iscarbon(target))

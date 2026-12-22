@@ -32,7 +32,6 @@
 /atom/movable/screen/alert/status_effect/off_balanced
 	name = "Off Balanced"
 	desc = ""
-	icon_state = "off_balanced"
 
 //ENDROGUE
 
@@ -151,8 +150,17 @@
 
 /atom/movable/screen/alert/status_effect/ugotmail
 	name = "Mail"
-	desc = "I have a letter waiting for me at the HERMES."
+	desc = "I have mail waiting for me at the HERMES."
 	icon_state = "mail"
+
+/datum/status_effect/ugotmail/parcel
+	id = "parcel"
+	alert_type = /atom/movable/screen/alert/status_effect/ugotmail/parcel
+
+/atom/movable/screen/alert/status_effect/ugotmail/parcel
+	name = "Parcel"
+	desc = "I have a parcel waiting for me at the HERMES."
+	icon_state = "parcel"
 
 //Xylix Gambling
 /datum/status_effect/wheel
@@ -219,6 +227,7 @@
 /atom/movable/screen/alert/status_effect/zuranus
 	name = "Something is Stirring"
 	desc = span_purple("I feel... off. There's a weird chill throughout my body. I feel an odd desire to put gilbranze under my tongue...?")
+	icon_state = "zizospite"
 
 /datum/status_effect/telescope_used
 	id = "telescope"
@@ -230,3 +239,4 @@
 /atom/movable/screen/alert/status_effect/telescope_used
 	name = "Minds Eye Expended"
 	desc = span_purple("Gazing upon the tapestry's celestial bodies takes an odd amount of energy. I must rest before trying again.")
+	icon_state = "spyglass"

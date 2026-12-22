@@ -40,7 +40,6 @@
 	blood_toll_bucket = STATS_KILLED_GOBLINS
 	bodyparts = list(/obj/item/bodypart/chest/hobgoblin, /obj/item/bodypart/head/hobgoblin, /obj/item/bodypart/l_arm/hobgoblin,
 					/obj/item/bodypart/r_arm/hobgoblin, /obj/item/bodypart/r_leg/hobgoblin, /obj/item/bodypart/l_leg/hobgoblin)
-	rot_type = /datum/component/rot/corpse/goblin
 	npc_archetype = /datum/npc_archetype/hobgoblin
 	ambushable = FALSE
 	base_intents = list(INTENT_HELP, INTENT_DISARM, INTENT_GRAB, /datum/intent/unarmed/claw)
@@ -92,7 +91,7 @@
 	sellprice = 2
 
 
-/mob/living/carbon/human/species/hobgoblin/update_body()
+/mob/living/carbon/human/species/hobgoblin/update_body(redraw = FALSE)
 	remove_overlay(BODY_LAYER)
 	if(!dna || !dna.species)
 		return
@@ -145,7 +144,7 @@
 	..()
 	AddComponent(/datum/component/ai_aggro_system)
 	ADD_TRAIT(src, TRAIT_HARDSOLE, INNATE_TRAIT)
-	SEND_SIGNAL(src, COMSIG_MOB_MODIFY_AGGRO_LINES, GLOB.goblin_aggro, TRUE)
+	AddComponent(/datum/component/npc_barks, /datum/npc_voice/goblin)
 	gender = MALE
 	if(src.dna && src.dna.species)
 		src.dna.species.soundpack_m = GLOB.voice_packs[/datum/voicepack/other/goblin]
@@ -173,7 +172,6 @@
 	ADD_TRAIT(src, TRAIT_BREADY, TRAIT_GENERIC)
 	ADD_TRAIT(src, TRAIT_LEECHIMMUNE, INNATE_TRAIT)
 	ADD_TRAIT(src, TRAIT_TOXIMMUNE, TRAIT_GENERIC)
-	AddComponent(/datum/component/npc_death_line, GLOB.npc_death_lines_goblin, 25)
 
 
 /mob/living/carbon/human/species/hobgoblin/npc

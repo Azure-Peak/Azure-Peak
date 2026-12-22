@@ -78,6 +78,7 @@ export const PopupStatpackInner = (props: { constantData: ConstantData }) => {
                   <Stack align="center" justify="space-around">
                     <Stack.Item fontSize={1.2}>{pack.name}</Stack.Item>
                     <Stack.Item basis="70%">
+                      {/* biome-ignore lint/security/noDangerouslySetInnerHtml: text from code */}
                       <Box dangerouslySetInnerHTML={{ __html: pack.desc }} />
                     </Stack.Item>
                   </Stack>

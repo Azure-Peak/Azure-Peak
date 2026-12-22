@@ -15,4 +15,5 @@
 		/mob/living/carbon/human/species/human/northern/highwayman/caster/boss/geomancer = 20,
 		/mob/living/carbon/human/species/human/northern/highwayman/caster/boss/telomancer = 20,
 		/mob/living/carbon/human/species/human/northern/highwayman/caster/boss/cryomancer = 20,
+		/mob/living/carbon/human/species/human/northern/highwayman/caster/boss/ferramancer = 20,
 	)

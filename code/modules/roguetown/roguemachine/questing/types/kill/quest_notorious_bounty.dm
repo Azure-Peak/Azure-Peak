@@ -1,7 +1,7 @@
 /datum/quest/kill/notorious_bounty
 	quest_type = QUEST_NOTORIOUS_BOUNTY
 	chronicle_order = QUEST_CHRONICLE_ORDER_NOTORIOUS_BOUNTY
-	pool_kind = QUEST_POOL_KILL
+	pool_kind = QUEST_POOL_NOTORIOUS
 	pool_weight = QUEST_POOL_WEIGHT_NOTORIOUS_BOUNTY
 	rumor_cost = RUMOR_COST_TRIVIAL // Let innkeeper hand it out for cheap
 	eligible_regions = list(
@@ -14,56 +14,104 @@
 	quest_difficulty = QUEST_DIFFICULTY_NOTORIOUS
 	tp_budget = QUEST_TP_BUDGET_NOTORIOUS_GOONS
 	threat_bands_cleared = QUEST_BANDS_NOTORIOUS
-	required_fellowship_size = 2
 	fellowship_reward_rate = QUEST_FELLOWSHIP_REWARD_PER_EXTRA
+	solo_pay_share = NOTORIOUS_BOUNTY_SOLO_SHARE
+	reward_bonus_mult = NOTORIOUS_BOUNTY_REWARD_MULT
 	hunt_duration = NOTORIOUS_BOUNTY_HUNT_TIMER
 	hunt_overtime_max = 0
+	hunt_warn_text = "before the outlaw escapes"
+	hunt_timeout_text = "<b>The outlaw has escaped.</b> The scroll crumbles to ash."
+	foes_pickable = FALSE
+	proclaim_label = "Skirmish"
+	proclaim_help = NOTORIOUS_BOUNTY_SKIRMISH_HELP
 	var/boss_name
-	var/datum/weakref/boss_ref
+	var/boss_gender
+	var/list/boss_refs = list()
+	var/list/lieutenant_refs = list()
 	var/turf/leash_origin
 	var/datum/weakref/fellowship_ref
 	var/list/goon_refs = list()
-	var/list/marked_hunters = list()
-	var/hunter_mark_key
-	var/hunter_marks_seeded = FALSE
 	var/hunt_engaged = FALSE
-	var/engaged_ticks = 0
-	var/boss_paid = FALSE
+	var/takeover_polled = FALSE
+	var/player_bosses = 0
 	var/takeover_resolved = FALSE
+	var/revive_text = "The scroll spends the last of its magicka dragging you back from Necra's door. You draw breath again."
+	var/stabilise_text = "The scroll spends the last of its magicka keeping you breathing. You come to."
+	var/staunch_text = "The scroll spends the last of its magicka staunching your wounds."
+	var/quarry_noun = "outlaw"
+	var/target_title = "Notorious Bounty Target"
+	var/blood_marques_npc = 0
+	var/blood_marques_played = 0
+	var/dust_boss_corpse = FALSE
+	var/lieutenant_slot_tp = NOTORIOUS_BOUNTY_LIEUTENANT_SLOT_TP
+	var/takeover_bonus_mult = 1
+	var/offers_takeover = TRUE
 	var/hunt_tick_id
 	var/party_down_since = 0
-	var/escort_settled = FALSE
+	var/gang_settled = FALSE
+	var/ground_active = FALSE
+	var/ground_tick_id
+	var/list/border_images = list()
+	var/list/border_shown_to = list()
+	var/list/engaged_hunters = list()
+	var/list/fought_hunters = list()
+	var/list/fled_hunters = list()
+	var/list/severed_limbs = list()
+	var/list/lost_organs = list()
+	var/list/time_outside = list()
+	var/list/outside_warned = list()
+	var/list/watched_fighters = list()
+	var/list/interference_strikes = list()
+	var/list/interference_struck_at = list()
+	var/list/interference_hunted_warned = list()
+	var/list/interference_forces = list()
+	var/datum/targetting_datum/basic/marked/interference_targetting
+	var/interference_levy_type = /mob/living/carbon/human/species/human/northern/militia
+	var/party_wiped = FALSE
+	var/party_fled = FALSE
 
 /datum/quest/kill/notorious_bounty/Destroy()
 	stop_hunt_tick()
+	end_ground()
 	if(!complete && !failed)
-		release_boss()
+		release_bosses()
 		despawn_gang()
 		despawn_live_hunt_mobs()
-	clear_hunter_marks()
-	clear_boss_marker()
+	for(var/datum/component/notorious_combatant/combatant as anything in get_combatants())
+		qdel(combatant)
 	return ..()
 
 /datum/quest/kill/notorious_bounty/mark_complete()
 	..()
 	stop_hunt_tick()
-	clear_hunter_marks()
-	clear_boss_marker()
+	end_ground()
+	stand_down_combatants()
+	INVOKE_ASYNC(src, PROC_REF(settle_won_hunt))
+
+/datum/quest/kill/notorious_bounty/proc/settle_won_hunt()
+	release_bosses()
+	if(despawn_gang())
+		announce_to_party("<b>The gang scatters.</b>")
+	hunt_engaged = TRUE
+	succour_fallen_hunters()
 
 /datum/quest/kill/notorious_bounty/on_first_pop()
 	var/obj/effect/landmark/quest_spawner/landmark = pending_landmark_ref?.resolve()
 	settle_fellowship_arrival(landmark)
-	spawn_extra_escort(landmark)
+	spawn_extra_bosses(landmark)
+	spawn_lieutenants(landmark)
 	. = ..()
 	if(complete || hunt_tick_id)
 		return
+	scroll_whispers = FALSE
 	hunt_tick_id = addtimer(CALLBACK(src, PROC_REF(hunt_tick)), NOTORIOUS_BOUNTY_HUNT_TICK, TIMER_STOPPABLE | TIMER_LOOP)
 
 /datum/quest/kill/notorious_bounty/fail_hunt(message)
 	if(complete || failed)
 		return
 	stop_hunt_tick()
-	release_boss()
+	end_ground()
+	release_bosses()
 	succour_fallen_hunters()
 	despawn_gang()
 	return ..()
@@ -78,16 +126,16 @@
 	if(complete || failed)
 		stop_hunt_tick()
 		return
-	var/mob/living/boss = boss_ref?.resolve()
-	if(!QDELETED(boss) && boss.client)
-		leash_boss(boss)
-		refresh_hunter_marks()
-		count_engaged_tick(boss)
-	check_hunt_engaged(boss)
+	for(var/datum/component/notorious_combatant/combatant as anything in get_combatants())
+		combatant.hunt_tick()
+	whisper_boss_location()
+	check_hunt_engaged()
 	check_party_wipe()
 
 /datum/quest/kill/notorious_bounty/proc/check_party_wipe()
-	var/list/party = get_hunting_party()
+	var/list/party = ground_active ? get_engaged_hunters() : null
+	if(!length(party))
+		party = get_hunting_party()
 	if(!length(party))
 		return
 	for(var/mob/living/M as anything in party)
@@ -99,7 +147,72 @@
 	if(world.time - party_down_since < NOTORIOUS_BOUNTY_PARTY_DOWN_GRACE)
 		return
 	hunt_engaged = TRUE
-	fail_hunt("<b>The hunting party has fallen.</b> The scroll crumbles to ash in your hand.")
+	party_wiped = TRUE
+	fail_hunt("<b>The bounty hunters have fallen.</b> The scroll crumbles to ash.")
+
+/datum/quest/kill/notorious_bounty/proc/get_engaged_hunters()
+	. = list()
+	var/list/party = get_hunting_party()
+	for(var/datum/weakref/W as anything in engaged_hunters)
+		var/mob/living/M = W.resolve()
+		if(M in party)
+			. += M
+
+/datum/quest/kill/notorious_bounty/can_claim(mob/living/user)
+	if(!SSquestpool.debug_mode && party_notorious_full(user))
+		return FALSE
+	return ..()
+
+/datum/quest/kill/notorious_bounty/claim_failure_reason(mob/living/user)
+	if(party_notorious_full(user))
+		return "[user.current_fellowship ? "Your fellowship already has" : "You already have"] [NOTORIOUS_BOUNTY_MAX_PER_PARTY] Notorious Bounties. Finish one before signing another."
+	return ..()
+
+/datum/quest/kill/notorious_bounty/proc/party_notorious_full(mob/living/user)
+	if(!istype(user))
+		return FALSE
+	var/list/party = list(user)
+	if(user.current_fellowship)
+		party |= user.current_fellowship.get_members()
+	return length(get_notorious_contracts(party) - src) >= NOTORIOUS_BOUNTY_MAX_PER_PARTY
+
+/datum/quest/kill/notorious_bounty/get_party_mobs()
+	return ..() | get_hunting_party()
+
+/datum/quest/kill/notorious_bounty/involves_any(list/mobs)
+	return length(get_hunting_party() & mobs) || ..()
+
+/proc/get_notorious_contracts(list/mobs)
+	. = list()
+	for(var/obj/item/quest_writ/scroll as anything in GLOB.quest_scrolls)
+		var/datum/quest/kill/notorious_bounty/Q = scroll.assigned_quest
+		if(istype(Q) && !Q.complete && !Q.failed && Q.involves_any(mobs))
+			. |= Q
+
+/mob/living/proc/in_notorious_contract()
+	for(var/datum/quest/kill/notorious_bounty/Q as anything in get_notorious_contracts(list(src)))
+		if(Q.quest_receiver_reference)
+			return TRUE
+	return FALSE
+
+/proc/notorious_join_block_reason(datum/fellowship/F, mob/living/joiner)
+	var/list/members = F.get_members()
+	if(!length(members))
+		return null
+	var/list/held = get_notorious_contracts(members)
+	var/list/brought = get_notorious_contracts(list(joiner)) - held
+	if(!length(brought))
+		return null
+	var/list/combined = held + brought
+	if(length(combined) > NOTORIOUS_BOUNTY_MAX_PER_PARTY)
+		return "Joining would put more than [NOTORIOUS_BOUNTY_MAX_PER_PARTY] Notorious Bounties in one fellowship."
+	var/underway = 0
+	for(var/datum/quest/kill/notorious_bounty/Q as anything in combined)
+		if(Q.fight_underway())
+			underway++
+	if(underway > 1)
+		return "Joining would put two Notorious Bounties underway in one fellowship."
+	return null
 
 /datum/quest/kill/notorious_bounty/on_claim(mob/user)
 	. = ..()
@@ -122,7 +235,8 @@
 	if(!length(boss_pool))
 		return FALSE
 	target_mob_type = pickweight(boss_pool)
-	boss_name = faction.generate_boss_name(target_mob_type)
+	boss_gender = faction.roll_boss_gender()
+	boss_name = faction.generate_boss_name(target_mob_type, boss_gender)
 	progress_required = 1
 	finalize_preview_title()
 	return TRUE
@@ -134,49 +248,174 @@
 	if(title)
 		return title
 	if(!boss_name)
-		return "Bring down a notorious outlaw"
+		return "Bring down a notorious [quarry_noun]"
 	return "Bring down [boss_name]"
 
 
 /datum/quest/kill/notorious_bounty/get_objective_text()
-	. = "Slay the target, but be warned! They are rumored to be a truly formidable opponent!"
-	if(!takeover_resolved)
-		. += " If a ghost possesses the outlaw, the reward rises by [NOTORIOUS_BOUNTY_PLAYER_BONUS] mammon. If not, their gang arrives and it rises by [NOTORIOUS_BOUNTY_NPC_BONUS]."
+	var/hunters = fellowship_extras + 1
+	var/count = max(length(boss_refs), boss_count(hunters))
+	var/lieutenants = lieutenant_count(hunters)
+	if(count > 1)
+		. = "Slay [boss_name || "the [quarry_noun]"] and [count - 1] other [quarry_noun]\s. Each is rumored to be a truly formidable opponent!"
+	else
+		. = "Slay the target, but be warned! They are rumored to be a truly formidable opponent! Bringing two is recommended."
+	if(lieutenants == 1)
+		. += " A lieutenant accompanies them."
+	else if(lieutenants > 1)
+		. += " [lieutenants] lieutenants accompanies them."
+
+/datum/quest/kill/notorious_bounty/get_extra_explanation()
+	. = list()
+	. += list(list("title" = "Ghost Bonus", "text" = "If a ghost possesses \a [quarry_noun], the reward rises by [NOTORIOUS_BOUNTY_PLAYER_BONUS_SOLO] mammon alone and [NOTORIOUS_BOUNTY_PLAYER_BONUS] in a fellowship, then by [NOTORIOUS_BOUNTY_PLAYER_BONUS_EXTRA] for each further [quarry_noun] possessed and [NOTORIOUS_BOUNTY_LIEUTENANT_BONUS] for each lieutenant."))
+	. += list(list("title" = "No Ghost", "text" = "For each [quarry_noun] that stays a NPC, they will be reinforced by NPC goons and the reward rises by [NOTORIOUS_BOUNTY_NPC_BONUS_SOLO] alone and [NOTORIOUS_BOUNTY_NPC_BONUS] in a fellowship."))
+	. += fleeing_explanation()
+	. += interference_explanation()
+	. += list(list("title" = "Healing", "text" = NOTORIOUS_BOUNTY_OOC_NOTE_LINE))
+
+/datum/quest/kill/notorious_bounty/proc/interference_explanation()
+	. = list()
+	. += list(list("title" = "Interference", "text" = "If any outsider attacks the hunted or the hunters, reinforcements will arrive to target them after [NOTORIOUS_BOUNTY_INTERFERENCE_STRIKES] strikes. This will not apply if the target has the Hunted vice, for the sake of fairness."))
+	. += list(list("text" = "Reinforcements will show up based on which sides they attacked, prioritizing them and then disappearing if they are downed."))
+	. += list(list("title" = "Ambushes", "text" = "While in a Notorious Contract, the hunters will be immune to ambushes."))
+
+/datum/quest/kill/notorious_bounty/proc/fleeing_explanation()
+	. = list()
+	. += list(list("title" = "Fleeing", "text" = "Both the target and the fellows must stay within a [NOTORIOUS_BOUNTY_LEASH_RANGE] tiles radius (z level not counting) of where the contract spawned. They can exit it for a total of [NOTORIOUS_BOUNTY_FLEE_TIME / (1 SECONDS)] seconds per contract. [NOTORIOUS_BOUNTY_FLEE_REFILL_LINE] If they exit for too long:"))
+	. += list(list("text" = "The target / lieutenant will have counted as fled and despawn, potentially handing a win over to the target. This is admin logged to prevent abuse."))
+	. += list(list("text" = "The fellow will no longer count for the rewards scaling and will not receive any rewards themselves. This is also admin logged."))
+	. += list(list("text" = "The rules for fleeing only apply if one or more ghost take over."))
+
+/datum/quest/kill/notorious_bounty/project_objective(extras, missing)
+	var/saved_extras = fellowship_extras
+	fellowship_extras = extras
+	. = get_objective_text()
+	fellowship_extras = saved_extras
+
+/datum/quest/kill/notorious_bounty/proclamation_threat_mult()
+	return 1
+
+/datum/quest/kill/notorious_bounty/proc/is_skirmish()
+	return proclaimed
+
+/datum/quest/kill/notorious_bounty/proc/boss_count(hunters)
+	hunters = clamp(hunters, 1, QUEST_FELLOWSHIP_SCALE_MAX)
+	if(is_skirmish())
+		return hunters
+	return CEILING(hunters / NOTORIOUS_BOUNTY_HUNTERS_PER_BOSS, 1)
+
+/datum/quest/kill/notorious_bounty/proc/lieutenant_count(hunters)
+	hunters = clamp(hunters, 1, QUEST_FELLOWSHIP_SCALE_MAX)
+	return hunters - boss_count(hunters)
+
+/datum/quest/kill/notorious_bounty/proc/get_combatants()
+	. = list()
+	for(var/datum/weakref/W as anything in boss_refs + lieutenant_refs)
+		var/mob/living/M = W.resolve()
+		var/datum/component/notorious_combatant/combatant = M?.GetComponent(/datum/component/notorious_combatant)
+		if(combatant)
+			. += combatant
+
+/datum/quest/kill/notorious_bounty/proc/stand_down_combatants()
+	for(var/datum/component/notorious_combatant/combatant as anything in get_combatants())
+		combatant.stand_down()
+
+/datum/quest/kill/notorious_bounty/proc/boss_type_threat(boss_type)
+	var/mob/living/boss_path = boss_type
+	return boss_path ? (initial(boss_path.threat_point) || 0) : 0
+
+/datum/quest/kill/notorious_bounty/proc/bosses_threat(hunters)
+	. = 0
+	for(var/i in 1 to boss_count(hunters))
+		var/datum/weakref/W = i <= length(boss_refs) ? boss_refs[i] : null
+		var/mob/living/boss = W?.resolve()
+		. += boss_type_threat(boss ? boss.type : target_mob_type)
 
 /datum/quest/kill/notorious_bounty/get_additional_reward(turf/origin_turf, turf/target_turf)
 	if(!target_mob_type)
 		return 0
-	var/boss_threat = initial(target_mob_type.threat_point) || 0
-	var/goon_threat = (total_spawned_tp > 0) ? total_spawned_tp : scaled_threat_budget()
-	if(!escort_settled)
-		goon_threat += scaled_threat_budget(extra_escort_tp(fellowship_extras))
-	return (boss_threat * QUEST_NOTORIOUS_BOUNTY_THREAT_MULT) + kill_tp_reward(goon_threat) + (faction?.notorious_bounty_amount || 0)
+	var/hunters = fellowship_extras + 1
+	var/gang_tp = scaled_threat_budget() * (hunters == 1 ? 1 : lieutenant_count(hunters))
+	return (bosses_threat(hunters) * QUEST_NOTORIOUS_BOUNTY_THREAT_MULT) + kill_tp_reward(gang_tp) + (faction?.notorious_bounty_amount || 0)
+
+/datum/quest/kill/notorious_bounty/kill_tp_reward(tp)
+	return tp * QUEST_KILL_THREAT_MULT
 
 /datum/quest/kill/notorious_bounty/scaled_threat_budget(budget = tp_budget)
-	. = round(budget * veteran_threat_mult())
+	. = round(budget)
 	var/max_tp = faction?.max_threat_point()
 	if(max_tp > 0)
 		. = min(., round(QUEST_KILL_MAX_MOBS * max_tp))
 
 /datum/quest/kill/notorious_bounty/group_threat_mult(extras)
-	var/base_tp = tp_budget + (target_mob_type ? (initial(target_mob_type.threat_point) || 0) : 0)
-	if(extras <= 0 || base_tp <= 0)
+	var/boss_tp = boss_type_threat(target_mob_type)
+	if(extras <= 0 || boss_tp <= 0)
 		return 1
-	return 1 + extra_escort_tp(extras) / base_tp
+	var/hunters = extras + 1
+	return (bosses_threat(hunters) + lieutenant_count(hunters) * tp_budget) / boss_tp
 
-/datum/quest/kill/notorious_bounty/proc/extra_escort_tp(extras)
+/datum/quest/kill/notorious_bounty/group_reward_mult(extras)
 	if(extras <= 0)
-		return 0
-	var/datum/threat_region/TR = SSregionthreat.get_region(region)
-	return round(extras * NOTORIOUS_BOUNTY_ESCORT_TP_PER_EXTRA * (TR ? region_scale(TR) : 1))
+		return solo_pay_share
+	return ..(extras - 1)
 
-/datum/quest/kill/notorious_bounty/proc/spawn_extra_escort(obj/effect/landmark/quest_spawner/landmark)
-	if(escort_settled)
+/datum/quest/kill/notorious_bounty/proc/spawn_lieutenants(obj/effect/landmark/quest_spawner/landmark)
+	if(gang_settled)
 		return
-	escort_settled = TRUE
-	var/budget = extra_escort_tp(fellowship_extras)
-	if(budget > 0 && !QDELETED(landmark))
-		spawn_goons(landmark, budget, QUEST_KILL_MAX_MOBS)
+	gang_settled = TRUE
+	if(QDELETED(landmark) || !faction)
+		return
+	var/list/pool = lieutenant_pool()
+	if(!length(pool))
+		return
+	for(var/i in 1 to lieutenant_count(fellowship_extras + 1))
+		var/base_path = pickweight(pool)
+		var/mob/living/lieutenant = spawn_goon(landmark, faction.lieutenant_swaps?[base_path] || base_path, /obj/effect/quest_spawn/notorious)
+		if(!lieutenant)
+			break
+		lieutenant.AddComponent(/datum/component/notorious_combatant, src, null, TRUE)
+		var/datum/weakref/lieutenant_ref = WEAKREF(lieutenant)
+		lieutenant_refs += lieutenant_ref
+		addtimer(CALLBACK(src, PROC_REF(preserve_boss_corpse), lieutenant_ref), QUEST_BOSS_RENAME_DELAY)
+		spawn_lieutenant_escort(landmark, lieutenant_slot_tp - initial_threat_point(base_path))
+
+/datum/quest/kill/notorious_bounty/proc/lieutenant_pool()
+	if(length(faction.lieutenant_mob_types))
+		return faction.lieutenant_mob_types
+	var/list/pool = list()
+	var/list/weak_pool = list()
+	for(var/path in faction.mob_types)
+		if(!ispath(path, /mob/living/carbon/human))
+			continue
+		var/threat = max(initial_threat_point(path), 1)
+		var/weight = faction.mob_types[path] * (threat ** NOTORIOUS_BOUNTY_LIEUTENANT_THREAT_BIAS)
+		if(threat < NOTORIOUS_BOUNTY_LIEUTENANT_MIN_TP)
+			weak_pool[path] = weight
+		else
+			pool[path] = weight
+	return length(pool) ? pool : weak_pool
+
+/datum/quest/kill/notorious_bounty/proc/spawn_lieutenant_escort(obj/effect/landmark/quest_spawner/landmark, budget)
+	for(var/i in 1 to NOTORIOUS_BOUNTY_LIEUTENANT_ESCORT_CAP)
+		var/list/affordable = list()
+		for(var/path in faction.mob_types)
+			if(max(initial_threat_point(path), 1) <= budget)
+				affordable[path] = faction.mob_types[path]
+		if(!length(affordable))
+			return
+		var/mob/living/escort = spawn_goon(landmark, pickweight(affordable), /obj/effect/quest_spawn)
+		if(!escort)
+			return
+		budget -= max(initial_threat_point(escort.type), 1)
+
+/datum/quest/kill/notorious_bounty/proc/spawn_goon(obj/effect/landmark/quest_spawner/landmark, goon_type, effect_type)
+	var/mob/living/goon = spawn_hidden_mob(landmark, goon_type, is_target = FALSE, effect_type = effect_type)
+	if(!goon)
+		return null
+	grant_darkvision(goon)
+	goon_refs += WEAKREF(goon)
+	total_spawned_tp += initial_threat_point(goon.type)
+	return goon
 
 /datum/quest/kill/notorious_bounty/estimate_mob_count()
 	return 1
@@ -186,46 +425,101 @@
 		return FALSE
 	if(!faction)
 		return FALSE
-	spawn_boss(landmark)
-	spawn_goons(landmark, tp_budget, NOTORIOUS_BOUNTY_GOON_CAP)
-	progress_required = 1
-	addtimer(CALLBACK(src, PROC_REF(apply_boss_name)), QUEST_BOSS_RENAME_DELAY)
-	addtimer(CALLBACK(src, PROC_REF(preserve_boss_corpse)), QUEST_BOSS_RENAME_DELAY)
+	spawn_boss(landmark, target_mob_type, boss_name, boss_gender)
+	progress_required = length(boss_refs)
 	return TRUE
 
-/datum/quest/kill/notorious_bounty/proc/spawn_boss(obj/effect/landmark/quest_spawner/landmark)
-	var/mob/living/boss = spawn_hidden_mob(landmark, target_mob_type, effect_type = /obj/effect/quest_spawn/notorious, dust_corpse = FALSE)
+/datum/quest/kill/notorious_bounty/proc/living_bosses()
+	. = list()
+	for(var/datum/weakref/W as anything in boss_refs)
+		var/mob/living/boss = W.resolve()
+		if(!QDELETED(boss) && boss.stat != DEAD)
+			. += boss
+
+/datum/quest/kill/notorious_bounty/proc/spawn_boss(obj/effect/landmark/quest_spawner/landmark, boss_type, outlaw_name, outlaw_gender)
+	var/mob/living/boss = spawn_hidden_mob(landmark, boss_type, effect_type = /obj/effect/quest_spawn/notorious, dust_corpse = dust_boss_corpse)
 	if(!boss)
-		return
+		return null
+	if(ishuman(boss))
+		var/mob/living/carbon/human/human_boss = boss
+		human_boss.set_npc_gender(outlaw_gender)
 	grant_darkvision(boss)
-	boss_ref = WEAKREF(boss)
-	leash_origin = get_turf(boss)
+	boss.npc_tactics = NPC_TACTICS_ELITE
+	boss.AddComponent(/datum/component/notorious_combatant, src, outlaw_name)
+	var/datum/weakref/boss_ref = WEAKREF(boss)
+	boss_refs += boss_ref
+	if(!leash_origin)
+		leash_origin = get_turf(boss)
+	addtimer(CALLBACK(src, PROC_REF(rename_quest_boss), boss_ref, outlaw_name), QUEST_BOSS_RENAME_DELAY)
+	addtimer(CALLBACK(src, PROC_REF(preserve_boss_corpse), boss_ref), QUEST_BOSS_RENAME_DELAY)
+	return boss
+
+/datum/quest/kill/notorious_bounty/proc/pick_extra_boss_type()
+	var/list/pool = faction.get_playable_boss_types()
+	return length(pool) ? pickweight(pool) : target_mob_type
+
+/datum/quest/kill/notorious_bounty/proc/pick_extra_boss_name(boss_type, gender)
+	var/list/taken = list()
+	for(var/datum/component/notorious_combatant/combatant as anything in get_combatants())
+		taken += combatant.combatant_name
+	for(var/attempt in 1 to NOTORIOUS_BOUNTY_NAME_ROLLS)
+		. = faction.generate_boss_name(boss_type, gender)
+		if(!(. in taken))
+			return
+
+/datum/quest/kill/notorious_bounty/proc/spawn_extra_bosses(obj/effect/landmark/quest_spawner/landmark)
+	if(QDELETED(landmark) || !faction)
+		return
+	var/wanted = boss_count(fellowship_extras + 1)
+	var/added = FALSE
+	while(length(boss_refs) < wanted)
+		var/boss_type = pick_extra_boss_type()
+		var/extra_gender = faction.roll_boss_gender()
+		if(!spawn_boss(landmark, boss_type, pick_extra_boss_name(boss_type, extra_gender), extra_gender))
+			break
+		hunt_duration += NOTORIOUS_BOUNTY_HUNT_TIMER_PER_EXTRA_BOSS
+		added = TRUE
+	if(!added)
+		return
+	progress_required = length(boss_refs)
+	if(!is_directive)
+		reward_amount = calculate_reward(reward_origin_turf, reward_target_turf)
+	quest_scroll?.update_quest_text()
 
 /datum/quest/kill/notorious_bounty/proc/spawn_goons(obj/effect/landmark/quest_spawner/landmark, budget, cap, immediate = FALSE)
 	var/saved_budget = tp_budget
+	var/saved_extras = fellowship_extras
 	tp_budget = budget
+	fellowship_extras = 0
 	var/list/to_spawn = compose_warband()
 	tp_budget = saved_budget
+	fellowship_extras = saved_extras
 	if(length(to_spawn) > cap)
 		to_spawn.Cut(cap + 1)
 	for(var/goon_type in to_spawn)
-		var/mob/living/goon = spawn_hidden_mob(landmark, goon_type, is_target = FALSE, effect_type = immediate ? null : /obj/effect/quest_spawn)
-		if(!goon)
-			continue
-		grant_darkvision(goon)
-		goon_refs += WEAKREF(goon)
-		total_spawned_tp += initial_threat_point(goon.type)
+		spawn_goon(landmark, goon_type, immediate ? null : /obj/effect/quest_spawn)
 
-/datum/quest/kill/notorious_bounty/proc/spawn_reinforcements()
+/datum/quest/kill/notorious_bounty/proc/spawn_reinforcements(unfilled)
 	var/obj/effect/landmark/quest_spawner/landmark = pending_landmark_ref?.resolve()
-	if(QDELETED(landmark))
+	if(QDELETED(landmark) || unfilled <= 0)
 		return
-	spawn_goons(landmark, NOTORIOUS_BOUNTY_REINFORCE_TP, NOTORIOUS_BOUNTY_REINFORCE_CAP, immediate = TRUE)
-	reward_amount += NOTORIOUS_BOUNTY_NPC_BONUS
+	var/solo = fellowship_extras <= 0
+	var/share = unfilled / max(1, length(boss_refs))
+	var/budget = round((solo ? NOTORIOUS_BOUNTY_REINFORCE_TP_SOLO : NOTORIOUS_BOUNTY_REINFORCE_TP) * share)
+	var/cap = max(1, round((solo ? NOTORIOUS_BOUNTY_REINFORCE_CAP_SOLO : NOTORIOUS_BOUNTY_REINFORCE_CAP) * share))
+	spawn_goons(landmark, budget, cap, immediate = TRUE)
+	var/npc_bonus = round((solo ? NOTORIOUS_BOUNTY_NPC_BONUS_SOLO : NOTORIOUS_BOUNTY_NPC_BONUS) * unfilled * takeover_bonus_mult)
+	reward_amount += npc_bonus
 	quest_scroll?.update_quest_text()
-	announce_to_bearer("<b>The outlaw's gang arrives.</b> The reward for [boss_name] grows by [NOTORIOUS_BOUNTY_NPC_BONUS] mammon.")
+	announce_to_bearer("<b>The [quarry_noun]'s gang arrives.</b>[npc_bonus ? " The reward for [boss_name] grows by [npc_bonus] mammon." : ""]")
 
-/datum/quest/kill/notorious_bounty/proc/preserve_boss_corpse()
+/datum/quest/kill/notorious_bounty/proc/spawn_lieutenant_goons(unfilled)
+	var/obj/effect/landmark/quest_spawner/landmark = pending_landmark_ref?.resolve()
+	if(QDELETED(landmark) || unfilled <= 0)
+		return
+	spawn_goons(landmark, NOTORIOUS_BOUNTY_LIEUTENANT_GOON_TP * unfilled, NOTORIOUS_BOUNTY_LIEUTENANT_GOON_CAP * unfilled, immediate = TRUE)
+
+/datum/quest/kill/notorious_bounty/proc/preserve_boss_corpse(datum/weakref/boss_ref)
 	var/mob/living/M = boss_ref?.resolve()
 	if(QDELETED(M))
 		return
@@ -233,18 +527,63 @@
 	REMOVE_TRAIT(M, TRAIT_DUST_DELETE_GEAR, TRAIT_GENERIC)
 	REMOVE_TRAIT(M, TRAIT_DUST_LEAVE_HEAD, TRAIT_GENERIC)
 
-/datum/quest/kill/notorious_bounty/proc/apply_boss_name()
-	var/mob/living/M = boss_ref?.resolve()
-	if(QDELETED(M))
-		return
-	M.real_name = boss_name
-	M.name = boss_name
+/datum/quest/kill/notorious_bounty/proc/get_takeover_question()
+	var/leader = boss_name || "a notorious [quarry_noun]"
+	var/list/others = list()
+	var/list/lieutenants = list()
+	for(var/datum/component/notorious_combatant/combatant as anything in get_combatants())
+		var/mob/living/outlaw = combatant.parent
+		if(combatant.lieutenant)
+			lieutenants += name_with_class(outlaw.real_name, outlaw)
+		else if(combatant.combatant_name != boss_name)
+			others += name_with_class(combatant.combatant_name, outlaw)
+		else
+			others.Insert(1, name_with_class(leader, outlaw))
+	. = "Would you like to join as the [target_title], [leader], who is being hunted by [describe_hunters()]?"
+	var/list/roster = list()
+	if(length(others))
+		roster += "[capitalize(quarry_noun)]s: [others.Join(", ")]"
+	if(length(lieutenants))
+		roster += "Lieutenants: [lieutenants.Join(", ")]"
+	var/list/party = get_hunting_party()
+	if(length(party) > 1)
+		var/list/hunters = list()
+		for(var/mob/living/hunter as anything in party)
+			var/class = hunter_class(hunter)
+			hunters += class ? "[hunter.real_name] ([class])" : hunter.real_name
+		roster += "Hunters: [hunters.Join(", ")]"
+	if(length(roster))
+		. += "<br><span style='font-size:0.65em'>[roster.Join("<br>")]</span>"
 
-/datum/quest/kill/notorious_bounty/proc/offer_boss_control(mob/living/carbon/human/boss)
-	if(QDELETED(boss) || boss.stat == DEAD || boss.client || complete || failed)
+/datum/quest/kill/notorious_bounty/proc/name_with_class(shown_name, mob/living/outlaw)
+	var/datum/npc_archetype/archetype = get_npc_part(outlaw.npc_archetype)
+	if(!archetype?.name)
+		return shown_name
+	return "[shown_name] ([archetype.name])"
+
+/datum/quest/kill/notorious_bounty/proc/describe_hunters()
+	var/mob/living/bearer = quest_receiver_reference?.resolve()
+	if(!bearer)
+		return "bounty hunters"
+	var/mob/living/party_leader = bearer.current_fellowship?.get_leader()
+	var/mob/living/named = party_leader || bearer
+	var/class = hunter_class(named)
+	. = class ? "[named.real_name] ([class])" : named.real_name
+	if(party_leader)
+		. = "a fellowship led by [.]"
+
+/datum/quest/kill/notorious_bounty/proc/hunter_class(mob/living/hunter)
+	var/title = hunter.get_role_title() || hunter.job
+	if(!hunter.advjob || hunter.advjob == title)
+		return title
+	return title ? "[title], [hunter.advjob]" : hunter.advjob
+
+/datum/quest/kill/notorious_bounty/proc/offer_boss_control()
+	if(takeover_polled || complete || failed)
 		return
-	var/list/candidates = pollGhostCandidates("A hunting party is after [boss_name || "a notorious outlaw"]. Will you play the outlaw and fight them off?", ROLE_NOTORIOUS_BOUNTY, null, null, NOTORIOUS_BOUNTY_POLL_TIME, POLL_IGNORE_NOTORIOUS_BOUNTY, poll_width = NOTORIOUS_BOUNTY_POLL_WIDTH, poll_height = NOTORIOUS_BOUNTY_POLL_HEIGHT)
-	if(QDELETED(boss) || boss.stat == DEAD || boss.client || complete || failed)
+	takeover_polled = TRUE
+	var/list/candidates = !offers_takeover ? list() : pollGhostCandidates(get_takeover_question(), ROLE_NOTORIOUS_BOUNTY, null, null, NOTORIOUS_BOUNTY_POLL_TIME, POLL_IGNORE_NOTORIOUS_BOUNTY, poll_width = NOTORIOUS_BOUNTY_POLL_WIDTH, poll_height = NOTORIOUS_BOUNTY_POLL_HEIGHT)
+	if(complete || failed)
 		return
 	takeover_resolved = TRUE
 	// Only true dead mobs (observers, lobby) - a spirit's key belongs to a body elsewhere.
@@ -252,118 +591,404 @@
 	for(var/mob/dead/M in candidates)
 		if(M.key)
 			eligible += M
-	if(!length(eligible))
-		spawn_reinforcements()
-		notify_spectators(boss)
-		return
-	var/mob/dead/chosen = pick(eligible)
-	if(istype(chosen, /mob/dead/new_player))
-		var/mob/dead/new_player/N = chosen
-		N.close_spawn_windows()
-	boss.key = chosen.key
-	if(boss.client && boss.ai_controller)
-		QDEL_NULL(boss.ai_controller)
-	temper_player_boss(boss)
-	RegisterSignal(boss, COMSIG_LIVING_DEATH, PROC_REF(on_player_boss_death))
-	// Prevent the mob from getting instaambushed
-	boss.ambushable = FALSE
-	REMOVE_TRAIT(boss, TRAIT_NPC_EXAMINE, list(TRAIT_GENERIC, INNATE_TRAIT))
-	ADD_TRAIT(boss, TRAIT_TEMPO, TRAIT_GENERIC)
-	boss.adjust_skillrank(/datum/skill/misc/tracking, 6, TRUE) //You should be able to hunt your hunters back!
-	boss.adjust_skillrank(/datum/skill/misc/climbing, 4, TRUE)
-	boss.adjust_skillrank(/datum/skill/misc/swimming, 4, TRUE)
-	boss.adjust_skillrank(/datum/skill/misc/reading, 1, TRUE)
-	// Signals to hunters that a player has taken the reins.
-	boss.add_filter("notorious_bounty_outline", 1, list("type" = "drop_shadow", "color" = "#ffee00", "size" = 0.1))
-	boss.update_sight()
-	refresh_hunter_marks()
-	reward_amount += NOTORIOUS_BOUNTY_PLAYER_BONUS
+	var/unfilled = 0
+	var/unfilled_lieutenants = 0
+	var/taken = FALSE
+	for(var/datum/component/notorious_combatant/combatant as anything in get_combatants())
+		var/mob/living/outlaw = combatant.parent
+		if(outlaw.stat == DEAD || outlaw.client)
+			continue
+		if(!length(eligible))
+			if(combatant.lieutenant)
+				unfilled_lieutenants++
+			else
+				unfilled++
+			continue
+		hand_over_boss(combatant, pick_n_take(eligible))
+		taken = TRUE
+	if(taken)
+		start_ground()
+		log_takeover()
+	spawn_reinforcements(unfilled)
+	spawn_lieutenant_goons(unfilled_lieutenants)
 	quest_scroll?.update_quest_text()
-	announce_to_bearer("<b>[boss_name] has been warned of you.</b> The reward rises by [NOTORIOUS_BOUNTY_PLAYER_BONUS] mammon.")
-	to_chat(boss, span_danger("You are [boss_name]. Someone signed a contract for your head and the hunting party is on its way."))
-	to_chat(boss, span_danger("You cannot leave this ground. Fight them [DisplayTimeText(timeleft(hunt_timer_id), 1)] to earn [NOTORIOUS_BOUNTY_TRIUMPH] TRIUMPH. Success or failure does not matter, only that you have fought in glorious combat."))
-	to_chat(boss, span_boldnotice("You may kill them. Do not remove them from the round. Follow escalation rules. You may join any fight your gang has already started."))
-	to_chat(boss, span_boldnotice("Your hunters are marked. [describe_hunting_party()]"))
-	var/turf/boss_turf = get_turf(boss)
-	var/mob/living/bearer = quest_receiver_reference?.resolve()
-	var/datum/fellowship/F = bearer?.current_fellowship
-	var/mob/living/party_leader = F?.get_leader()
-	message_admins("[key_name_admin(boss)] has taken over notorious bounty '[boss_name]' at [ADMIN_COORDJMP(boss_turf)] ([region]), fighting a fellowship led by [party_leader ? key_name_admin(party_leader) : "an unknown party"].")
-	notify_spectators(boss)
+	if(offers_takeover)
+		notify_spectators()
 
-/datum/quest/kill/notorious_bounty/proc/notify_spectators(mob/living/boss)
-	if(QDELETED(boss) || boss.stat == DEAD)
+/datum/quest/kill/notorious_bounty/proc/hand_over_boss(datum/component/notorious_combatant/combatant, mob/dead/chosen)
+	combatant.take_control(chosen)
+	var/player_bonus = NOTORIOUS_BOUNTY_LIEUTENANT_BONUS
+	if(!combatant.lieutenant)
+		player_bonus = fellowship_extras <= 0 ? NOTORIOUS_BOUNTY_PLAYER_BONUS_SOLO : (player_bosses ? NOTORIOUS_BOUNTY_PLAYER_BONUS_EXTRA : NOTORIOUS_BOUNTY_PLAYER_BONUS)
+		player_bosses++
+	player_bonus = round(player_bonus * takeover_bonus_mult)
+	reward_amount += player_bonus
+	announce_to_bearer("<b>[combatant.combatant_name] has been warned of you.</b>[player_bonus ? " The reward rises by [player_bonus] mammon." : ""]")
+
+/datum/quest/kill/notorious_bounty/proc/log_takeover()
+	var/list/outlaws = list()
+	for(var/datum/component/notorious_combatant/combatant as anything in get_combatants())
+		var/mob/living/outlaw = combatant.parent
+		if(outlaw.client)
+			outlaws += "[key_name_admin(outlaw)] as [combatant.combatant_name][combatant.lieutenant ? " (lieutenant)" : ""]"
+	var/list/hunters = list()
+	for(var/mob/living/M as anything in get_hunting_party())
+		hunters += key_name_admin(M)
+	message_admins("[quest_type] '[boss_name]' at [ADMIN_COORDJMP(leash_origin)] ([region]) was taken over. Outlaws: [english_list(outlaws, nothing_text = "none")]. Hunters: [english_list(hunters, nothing_text = "none")].")
+
+/datum/quest/kill/notorious_bounty/proc/notify_spectators()
+	var/list/bosses = living_bosses()
+	if(!length(bosses))
 		return
+	var/mob/living/boss = bosses[1]
 	var/area_name = get_area_name(boss, TRUE)
-	notify_ghosts("A hunting party has found [boss_name || "a notorious outlaw"][area_name ? " in [area_name]" : ""].", source = boss, action = NOTIFY_ORBIT, header = "Notorious Bounty", ignore_key = POLL_IGNORE_NOTORIOUS_BOUNTY)
+	notify_ghosts("Bounty hunters have found [boss_name || "a notorious [quarry_noun]"][area_name ? " in [area_name]" : ""].", source = boss, action = NOTIFY_ORBIT, header = "Notorious Bounty", ignore_key = POLL_IGNORE_NOTORIOUS_BOUNTY)
 
-/datum/quest/kill/notorious_bounty/proc/temper_player_boss(mob/living/carbon/human/boss)
-	if(istype(boss, /mob/living/carbon/human/species/goblin/npc/large))
+/datum/quest/kill/notorious_bounty/proc/start_ground()
+	if(ground_active || !leash_origin)
 		return
-	for(var/stat_key in MOBSTATS)
-		var/excess = boss.get_stat_level(stat_key) - NOTORIOUS_BOUNTY_PLAYER_STAT_CAP
-		if(excess > 0)
-			boss.change_stat(stat_key, -excess)
-	for(var/skill_type in subtypesof(/datum/skill/combat))
-		var/cap = NOTORIOUS_BOUNTY_PLAYER_COMBAT_SKILL_CAP
-		switch(skill_type)
-			if(/datum/skill/combat/shields)
-				cap = NOTORIOUS_BOUNTY_PLAYER_SHIELD_SKILL_CAP
-			if(/datum/skill/combat/wrestling)
-				cap = NOTORIOUS_BOUNTY_PLAYER_BRAWL_SKILL_CAP
-			if(/datum/skill/combat/unarmed)
-				if(!HAS_TRAIT(boss, TRAIT_CIVILIZEDBARBARIAN))
-					cap = NOTORIOUS_BOUNTY_PLAYER_BRAWL_SKILL_CAP
-		boss.adjust_skillrank_down_to(skill_type, cap, TRUE)
-	for(var/skill_type in subtypesof(/datum/skill/magic))
-		boss.adjust_skillrank_down_to(skill_type, NOTORIOUS_BOUNTY_PLAYER_MAGIC_SKILL_CAP, TRUE)
+	ground_active = TRUE
+	for(var/datum/component/notorious_combatant/combatant as anything in get_combatants())
+		watch_fighter(combatant.parent)
+	INVOKE_ASYNC(src, PROC_REF(build_border))
+	ground_tick()
+	ground_tick_id = addtimer(CALLBACK(src, PROC_REF(ground_tick)), NOTORIOUS_BOUNTY_GROUND_TICK, TIMER_STOPPABLE | TIMER_LOOP)
 
-/datum/quest/kill/notorious_bounty/proc/leash_boss(mob/living/boss)
-	if(boss.stat == DEAD)
-		release_dead_boss(boss)
+/datum/quest/kill/notorious_bounty/proc/end_ground()
+	if(!ground_active)
 		return
-	var/turf/T = get_turf(boss)
-	if(T && leash_origin && (T.z != leash_origin.z || get_dist(T, leash_origin) > NOTORIOUS_BOUNTY_LEASH_RANGE))
-		boss.forceMove(leash_origin)
-		to_chat(boss, span_userdanger("An unknown force drags you back. Stand and fight."))
+	ground_active = FALSE
+	if(ground_tick_id)
+		deltimer(ground_tick_id)
+		ground_tick_id = null
+	clear_border()
+	engaged_hunters.Cut()
+	for(var/datum/weakref/W as anything in outside_warned)
+		var/mob/living/M = W.resolve()
+		if(!QDELETED(M))
+			M.remove_status_effect(/datum/status_effect/debuff/notorious_fleeing)
+	time_outside.Cut()
+	outside_warned.Cut()
+	interference_strikes.Cut()
+	interference_struck_at.Cut()
+	interference_hunted_warned.Cut()
+	for(var/datum/weakref/W as anything in interference_forces.Copy())
+		despawn_interference_force(W)
+	for(var/datum/weakref/W as anything in watched_fighters)
+		var/mob/living/M = W.resolve()
+		if(QDELETED(M))
+			continue
+		UnregisterSignal(M, list(COMSIG_ATOM_WAS_ATTACKED, COMSIG_CARBON_REMOVE_LIMB, COMSIG_MOB_ORGAN_REMOVED))
+		M.release_attack_relay()
+	watched_fighters.Cut()
 
-/datum/quest/kill/notorious_bounty/proc/release_boss()
-	var/mob/living/boss = boss_ref?.resolve()
-	if(QDELETED(boss) || boss.stat == DEAD || !boss.client)
+/datum/quest/kill/notorious_bounty/proc/build_border()
+	var/list/edges = list()
+	var/turf/origin = leash_origin
+	for(var/z in get_multiz_accessible_levels(origin.z))
+		for(var/x in max(1, origin.x - NOTORIOUS_BOUNTY_LEASH_RANGE) to min(world.maxx, origin.x + NOTORIOUS_BOUNTY_LEASH_RANGE))
+			for(var/y in max(1, origin.y - NOTORIOUS_BOUNTY_LEASH_RANGE) to min(world.maxy, origin.y + NOTORIOUS_BOUNTY_LEASH_RANGE))
+				var/turf/T = locate(x, y, z)
+				if(!in_ground(T))
+					continue
+				for(var/dir in GLOB.cardinals)
+					var/turf/next = get_step(T, dir)
+					if(next && !in_ground(next))
+						edges += border_edge(T, dir)
+			CHECK_TICK
+			if(!ground_active)
+				return
+	border_images = edges
+	sync_border()
+
+/datum/quest/kill/notorious_bounty/proc/border_edge(turf/T, dir)
+	var/image/edge = image('icons/effects/alphacolors.dmi', T, "white", ABOVE_LIGHTING_LAYER)
+	edge.plane = ABOVE_LIGHTING_PLANE
+	edge.appearance_flags = RESET_COLOR | RESET_ALPHA | RESET_TRANSFORM
+	edge.mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+	edge.color = NOTORIOUS_BOUNTY_BORDER_COLOR
+	edge.alpha = NOTORIOUS_BOUNTY_BORDER_ALPHA
+	var/thin = NOTORIOUS_BOUNTY_BORDER_WIDTH / world.icon_size
+	var/shift = (world.icon_size - NOTORIOUS_BOUNTY_BORDER_WIDTH) / 2
+	var/matrix/strip = matrix()
+	switch(dir)
+		if(NORTH)
+			strip.Scale(1, thin)
+			edge.pixel_y = shift
+		if(SOUTH)
+			strip.Scale(1, thin)
+			edge.pixel_y = -shift
+		if(EAST)
+			strip.Scale(thin, 1)
+			edge.pixel_x = shift
+		if(WEST)
+			strip.Scale(thin, 1)
+			edge.pixel_x = -shift
+	edge.transform = strip
+	return edge
+
+/datum/quest/kill/notorious_bounty/proc/sync_border()
+	if(!length(border_images))
 		return
-	if(!pay_out_boss(boss) && !hunt_engaged)
-		to_chat(boss, span_warning("The hunters never came for you."))
-	to_chat(boss, span_warning("The hunt is over. You escape to safety."))
-	clear_hunter_marks()
-	clear_boss_marker()
-	boss.ghostize(FALSE)
-	ADD_TRAIT(boss, TRAIT_NPC_EXAMINE, TRAIT_GENERIC)
+	var/list/viewers = list()
+	for(var/mob/living/M as anything in get_hunting_party())
+		if(M.client && !(WEAKREF(M) in fled_hunters))
+			viewers |= M.client
+	for(var/datum/weakref/W as anything in engaged_hunters)
+		var/mob/living/M = W.resolve()
+		if(M?.client)
+			viewers |= M.client
+	for(var/datum/component/notorious_combatant/combatant as anything in get_combatants())
+		var/mob/living/outlaw = combatant.parent
+		if(outlaw.client)
+			viewers |= outlaw.client
+	for(var/client/C as anything in border_shown_to - viewers)
+		if(C)
+			C.images -= border_images
+	for(var/client/C as anything in viewers - border_shown_to)
+		C.images += border_images
+	border_shown_to = viewers
 
-/datum/quest/kill/notorious_bounty/proc/on_player_boss_death(datum/source, gibbed)
+/datum/quest/kill/notorious_bounty/proc/clear_border()
+	for(var/client/C as anything in border_shown_to)
+		if(C)
+			C.images -= border_images
+	border_shown_to = list()
+	border_images = list()
+
+/datum/quest/kill/notorious_bounty/proc/ground_tick()
+	sync_border()
+	update_interference_forces()
+	engage_hunters()
+	for(var/datum/component/notorious_combatant/combatant as anything in get_combatants())
+		var/mob/living/outlaw = combatant.parent
+		if(!outlaw.key || !tick_outside(outlaw))
+			continue
+		outlaw_fled(combatant)
+		if(!ground_active)
+			return
+	for(var/datum/weakref/W as anything in engaged_hunters.Copy())
+		var/mob/living/M = W.resolve()
+		if(QDELETED(M) || !tick_outside(M))
+			continue
+		hunter_fled(M)
+		if(!ground_active)
+			return
+
+/datum/quest/kill/notorious_bounty/proc/engage_hunters()
+	for(var/mob/living/M as anything in get_hunting_party())
+		var/datum/weakref/W = WEAKREF(M)
+		if(M.stat == DEAD || (W in engaged_hunters) || (W in fled_hunters) || !in_ground(M))
+			continue
+		engaged_hunters += W
+		fought_hunters |= W
+		record_contract_participant(src, M.ckey)
+		watch_fighter(M)
+		RegisterSignal(M, COMSIG_CARBON_REMOVE_LIMB, PROC_REF(on_hunter_lost_limb))
+		RegisterSignal(M, COMSIG_MOB_ORGAN_REMOVED, PROC_REF(on_hunter_lost_organ))
+		to_chat(M, span_warning("You have entered the battleground. You can leave it for [NOTORIOUS_BOUNTY_FLEE_TIME / (1 SECONDS)] seconds in total before you count as having fled. [NOTORIOUS_BOUNTY_FLEE_REFILL_LINE]"))
+
+/datum/quest/kill/notorious_bounty/proc/on_hunter_lost_limb(mob/living/carbon/hunter, obj/item/bodypart/lost_limb, special)
 	SIGNAL_HANDLER
-	var/mob/living/boss = source
-	if(QDELETED(boss) || !boss.client)
+	if(special || lost_limb.body_zone == BODY_ZONE_HEAD)
 		return
-	if(gibbed)
-		INVOKE_ASYNC(src, PROC_REF(release_dead_boss), boss)
-		return
-	to_chat(boss, span_userdanger("Your lyfe and notoriety end here. Your spirit drifts away..."))
-	INVOKE_ASYNC(src, PROC_REF(pay_out_boss), boss)
-	addtimer(CALLBACK(src, PROC_REF(release_dead_boss), boss), NOTORIOUS_BOUNTY_DEATH_RELEASE)
+	var/datum/weakref/W = WEAKREF(hunter)
+	var/list/lost = severed_limbs[W]
+	if(!lost)
+		lost = list()
+		severed_limbs[W] = lost
+	lost[lost_limb.body_zone] = WEAKREF(lost_limb)
 
-/datum/quest/kill/notorious_bounty/proc/release_dead_boss(mob/living/boss)
-	if(QDELETED(boss))
-		boss = boss_ref?.resolve()
-	if(QDELETED(boss) || !boss.client || boss.stat != DEAD)
+/datum/quest/kill/notorious_bounty/proc/on_hunter_lost_organ(mob/living/carbon/hunter, obj/item/organ/lost_organ, special)
+	SIGNAL_HANDLER
+	if(special || lost_organ.slot == ORGAN_SLOT_BRAIN)
 		return
-	pay_out_boss(boss)
-	UnregisterSignal(boss, COMSIG_LIVING_DEATH)
-	clear_hunter_marks()
-	clear_boss_marker()
-	to_chat(boss, span_warning("Your spirit slips free. Watch the last of the hunt, or move to Necra's embrace and dream of a new lyfe."))
-	message_admins("[key_name_admin(boss)] was released from notorious bounty '[boss_name]' after dying to the hunting party")
-	boss.ghostize(FALSE)
-	ADD_TRAIT(boss, TRAIT_NPC_EXAMINE, TRAIT_GENERIC)
+	var/datum/weakref/W = WEAKREF(hunter)
+	var/list/lost = lost_organs[W]
+	if(!lost)
+		lost = list()
+		lost_organs[W] = lost
+	lost[lost_organ.slot] = WEAKREF(lost_organ)
+
+/datum/quest/kill/notorious_bounty/proc/tick_outside(mob/living/M)
+	var/datum/weakref/W = WEAKREF(M)
+	var/turf/T = get_turf(M)
+	if(!T || in_ground(T))
+		outside_warned -= W
+		M.remove_status_effect(/datum/status_effect/debuff/notorious_fleeing)
+		if(time_outside[W])
+			time_outside[W] = max(time_outside[W] - NOTORIOUS_BOUNTY_GROUND_TICK * NOTORIOUS_BOUNTY_FLEE_REFILL_RATE, 0)
+		return FALSE
+	if(M.stat >= UNCONSCIOUS || M.pulledby)
+		return FALSE
+	var/time_left = NOTORIOUS_BOUNTY_FLEE_TIME - time_outside[W]
+	var/distance = max(abs(T.x - leash_origin.x), abs(T.y - leash_origin.y))
+	var/direction = get_precise_direction_between(T, leash_origin) || "unknown direction"
+	var/datum/status_effect/debuff/notorious_fleeing/clock = M.has_status_effect(/datum/status_effect/debuff/notorious_fleeing) || M.apply_status_effect(/datum/status_effect/debuff/notorious_fleeing)
+	clock?.update_clock(time_left, distance, direction)
+	var/warn_step = CEILING(max(time_left, 0), NOTORIOUS_BOUNTY_FLEE_WARN_STEP)
+	if(!(W in outside_warned) || warn_step < outside_warned[W])
+		outside_warned[W] = warn_step
+		warn_outside(M, distance, direction, time_left)
+	if(time_left <= 0)
+		return TRUE
+	time_outside[W] += NOTORIOUS_BOUNTY_GROUND_TICK
+	return FALSE
+
+/datum/quest/kill/notorious_bounty/proc/warn_outside(mob/living/M, distance, direction, time_left)
+	to_chat(M, span_danger("You are too far away from the center of the fight, which is [distance] tiles [direction] away. You have [max(time_left, 0) / (1 SECONDS)] seconds left before you count as having fled. [NOTORIOUS_BOUNTY_FLEE_REFILL_LINE]"))
+
+/datum/quest/kill/notorious_bounty/proc/outlaw_fled(datum/component/notorious_combatant/combatant)
+	var/mob/living/outlaw = combatant.parent
+	var/fled_name = combatant.combatant_name || outlaw.real_name
+	var/turf/outlaw_turf = get_turf(outlaw)
+	message_admins("[key_name_admin(outlaw)] fled the battleground of [quest_type] '[boss_name]' as [fled_name] at [ADMIN_COORDJMP(outlaw_turf)] ([region]) and was despawned.")
+	announce_to_party("<b>[fled_name] has fled the fight.</b>")
+	combatant.flee()
+
+/datum/quest/kill/notorious_bounty/proc/hunter_fled(mob/living/M)
+	var/datum/weakref/W = WEAKREF(M)
+	engaged_hunters -= W
+	fled_hunters += W
+	M.remove_status_effect(/datum/status_effect/debuff/notorious_fleeing)
+	var/lost = 0
+	if(W in fellowship_roster)
+		lost = round(reward_amount / length(fellowship_roster))
+		reward_amount -= lost
+		fellowship_roster -= W
+		quest_scroll?.update_quest_text()
+	for(var/mob/living/P as anything in get_hunting_party() | M)
+		to_chat(P, span_notice("<b>[M.real_name] has fled the fight.</b>[lost ? " The reward drops by [lost] mammon." : ""]"))
+	var/turf/hunter_turf = get_turf(M)
+	message_admins("[key_name_admin(M)] fled the battleground of [quest_type] '[boss_name]' at [ADMIN_COORDJMP(hunter_turf)] ([region]). The reward drops by [lost] mammon to [reward_amount].")
+	if(length(get_engaged_hunters()))
+		return
+	party_fled = TRUE
+	hunt_engaged = TRUE
+	fail_hunt("<b>The bounty hunters have fled.</b> The scroll crumbles to ash.")
+
+/datum/quest/kill/notorious_bounty/is_reward_barred(mob/living/M)
+	return M && (WEAKREF(M) in fled_hunters)
+
+/datum/quest/kill/notorious_bounty/proc/in_ground(atom/A)
+	var/turf/T = get_turf(A)
+	if(!T || !leash_origin || !is_in_zweb(T.z, leash_origin.z) || max(abs(T.x - leash_origin.x), abs(T.y - leash_origin.y)) > NOTORIOUS_BOUNTY_LEASH_RANGE)
+		return FALSE
+	return !is_dungeon_turf(T) || is_dungeon_turf(leash_origin)
+
+/datum/quest/kill/notorious_bounty/proc/is_dungeon_turf(turf/T)
+	var/area/rogue/A = T.loc
+	return istype(A) && A.dungeon_area
+
+/datum/quest/kill/notorious_bounty/proc/watch_fighter(mob/living/M)
+	var/datum/weakref/W = WEAKREF(M)
+	if(W in watched_fighters)
+		return
+	watched_fighters += W
+	M.request_attack_relay()
+	RegisterSignal(M, COMSIG_ATOM_WAS_ATTACKED, PROC_REF(on_fighter_attacked))
+
+/datum/quest/kill/notorious_bounty/proc/on_fighter_attacked(mob/living/victim, atom/attacker, damage)
+	SIGNAL_HANDLER
+	var/mob/living/intruder = attacker
+	if(!ground_active || !istype(intruder) || !intruder.client || intruder == victim)
+		return
+	if(intruder.GetComponent(/datum/component/notorious_combatant) || (intruder in get_hunting_party()))
+		return
+	var/datum/weakref/W = WEAKREF(intruder)
+	if((W in engaged_hunters) || (W in fled_hunters) || interference_strikes[W] >= NOTORIOUS_BOUNTY_INTERFERENCE_STRIKES)
+		return
+	if(victim.has_flaw(/datum/charflaw/hunted))
+		if(!(W in interference_hunted_warned))
+			interference_hunted_warned += W
+			to_chat(intruder, span_warning("You're interfering in a Notorious Contract, but the target is HUNTED. No reinforcements will appear so long as you only attack them."))
+		return
+	if((W in interference_struck_at) && world.time - interference_struck_at[W] < NOTORIOUS_BOUNTY_INTERFERENCE_STRIKE_GAP)
+		return
+	interference_struck_at[W] = world.time
+	interference_strikes[W]++
+	if(interference_strikes[W] < NOTORIOUS_BOUNTY_INTERFERENCE_STRIKES)
+		to_chat(intruder, span_userdanger("You are interfering with a [quest_type] contract. Attack again and reinforcements will be sent after you."))
+		return
+	var/struck_outlaws = !!victim.GetComponent(/datum/component/notorious_combatant)
+	INVOKE_ASYNC(src, PROC_REF(spawn_interference_force), intruder, struck_outlaws)
+
+/datum/quest/kill/notorious_bounty/proc/pick_interference_force(struck_outlaws)
+	. = list()
+	var/budget = NOTORIOUS_BOUNTY_INTERFERENCE_TP
+	if(!struck_outlaws || !faction)
+		for(var/i in 1 to round(budget / NOTORIOUS_BOUNTY_INTERFERENCE_LEVY_TP))
+			. += interference_levy_type
+		return
+	while(length(.) < NOTORIOUS_BOUNTY_INTERFERENCE_CAP)
+		var/list/affordable = list()
+		for(var/path in faction.mob_types)
+			if(initial_threat_point(path) <= budget)
+				affordable[path] = faction.mob_types[path]
+		if(!length(affordable))
+			return
+		var/picked = pickweight(affordable)
+		. += picked
+		budget -= initial_threat_point(picked)
+
+/datum/quest/kill/notorious_bounty/proc/spawn_interference_force(mob/living/intruder, struck_outlaws)
+	if(!ground_active || QDELETED(intruder))
+		return
+	message_admins("[key_name_admin(intruder)] drew an interference force in [quest_type] '[boss_name]' for attacking its [struck_outlaws ? "[quarry_noun]s" : "hunters"].")
+	var/list/spots = list()
+	for(var/turf/open/T in view(NOTORIOUS_BOUNTY_INTERFERENCE_SPAWN_RANGE, intruder))
+		if(!istype(T, /turf/open/transparent/openspace) && !is_blocked_turf(T, TRUE))
+			spots += T
+	if(!length(spots))
+		return
+	if(!interference_targetting)
+		interference_targetting = new
+	var/datum/weakref/intruder_ref = WEAKREF(intruder)
+	interference_targetting.marks |= intruder_ref
+	var/list/force = list()
+	for(var/path in pick_interference_force(struck_outlaws))
+		var/mob/living/M = new path(pick(spots))
+		if(struck_outlaws)
+			M.faction |= "quest"
+			if(faction.faction_tag)
+				M.faction |= faction.faction_tag
+			ADD_TRAIT(M, TRAIT_CONTRACT_HOSTILE, CONTRACT_SPAWN_TRAIT)
+		else
+			M.faction = list("quest")
+		M.mark_contract_spawned()
+		grant_darkvision(M)
+		M.add_filter(NOTORIOUS_BOUNTY_INTERFERENCE_FILTER, 2, list("type" = "outline", "color" = struck_outlaws ? NOTORIOUS_BOUNTY_INTERFERENCE_COLOR_OUTLAW : NOTORIOUS_BOUNTY_INTERFERENCE_COLOR_LEVY, "size" = 1))
+		force += WEAKREF(M)
+	interference_forces[intruder_ref] = force
+	update_interference_forces()
+
+/datum/quest/kill/notorious_bounty/proc/update_interference_forces()
+	for(var/datum/weakref/intruder_ref as anything in interference_forces.Copy())
+		var/mob/living/intruder = intruder_ref.resolve()
+		if(QDELETED(intruder) || intruder.stat != CONSCIOUS)
+			despawn_interference_force(intruder_ref)
+			continue
+		for(var/datum/weakref/W as anything in interference_forces[intruder_ref])
+			var/mob/living/M = W.resolve()
+			if(QDELETED(M) || M.stat == DEAD || !istype(M.ai_controller))
+				continue
+			if(M.ai_controller.blackboard[BB_TARGETTING_DATUM] != interference_targetting)
+				M.ai_controller.set_blackboard_key(BB_TARGETTING_DATUM, interference_targetting)
+			var/datum/component/ai_aggro_system/aggro = M.GetComponent(/datum/component/ai_aggro_system)
+			aggro?.add_threat_to_mob_capped(intruder, AGGRO_THREAT_CAP, AGGRO_THREAT_CAP)
+
+/datum/quest/kill/notorious_bounty/proc/despawn_interference_force(datum/weakref/intruder_ref)
+	for(var/datum/weakref/W as anything in interference_forces[intruder_ref])
+		var/mob/living/M = W.resolve()
+		if(QDELETED(M) || M.stat == DEAD)
+			continue
+		qdel(M)
+	interference_forces -= intruder_ref
+	interference_targetting?.marks -= intruder_ref
+
+/datum/quest/kill/notorious_bounty/proc/release_bosses()
+	for(var/datum/component/notorious_combatant/combatant as anything in get_combatants())
+		combatant.release()
 
 /datum/quest/kill/notorious_bounty/proc/get_hunting_party()
 	var/list/party = list()
@@ -380,6 +1005,47 @@
 				party |= M
 	return party
 
+/datum/quest/kill/notorious_bounty/is_party_member(mob/living/M)
+	return ..() || (WEAKREF(M) in engaged_hunters)
+
+/datum/quest/kill/notorious_bounty/proc/announce_to_party(msg)
+	for(var/mob/living/M as anything in get_hunting_party())
+		to_chat(M, span_notice(msg))
+
+/datum/quest/kill/notorious_bounty/announce_to_bearer(msg)
+	announce_to_party(msg)
+
+/datum/quest/kill/notorious_bounty/proc/whisper_boss_location()
+	var/list/bosses = living_bosses()
+	if(!length(bosses) || QDELETED(quest_scroll))
+		return
+	var/mob/living/last_boss = bosses[1]
+	var/quarry = length(bosses) > 1 ? "the nearest [quarry_noun]" : (last_boss.real_name || "the [quarry_noun]")
+	for(var/mob/living/M as anything in get_hunting_party())
+		if(M.stat == DEAD)
+			continue
+		quest_scroll.update_compass(M)
+		var/message = quest_scroll.last_compass_direction
+		if(quest_scroll.last_z_level_hint)
+			message += " ([quest_scroll.last_z_level_hint])"
+		to_chat(M, span_info("The scroll whispers to you: [quarry] is[message]."))
+
+/datum/quest/kill/notorious_bounty/proc/whisper_hunter_location(mob/living/outlaw)
+	if(QDELETED(quest_scroll))
+		return
+	var/list/hunters = list()
+	for(var/mob/living/M as anything in get_hunting_party())
+		if(M.stat != DEAD && get_turf(M) && !(WEAKREF(M) in fled_hunters))
+			hunters += M
+	var/mob/living/nearest = get_closest_atom(/mob/living, hunters, outlaw)
+	if(!nearest)
+		return
+	quest_scroll.update_compass(outlaw, get_turf(nearest))
+	var/message = quest_scroll.last_compass_direction
+	if(quest_scroll.last_z_level_hint)
+		message += " ([quest_scroll.last_z_level_hint])"
+	to_chat(outlaw, span_info("The nearest bounty hunter:[message]."))
+
 /datum/quest/kill/notorious_bounty/proc/describe_hunting_party()
 	var/mob/living/bearer = quest_receiver_reference?.resolve()
 	var/list/names = list()
@@ -389,44 +1055,6 @@
 		return "None of them have shown themselves yet."
 	return "They are [english_list(names)]."
 
-/datum/quest/kill/notorious_bounty/proc/refresh_hunter_marks()
-	var/mob/living/boss = boss_ref?.resolve()
-	if(QDELETED(boss) || !boss.client || complete || failed)
-		clear_hunter_marks()
-		return
-	if(!hunter_mark_key)
-		hunter_mark_key = "notorious_hunter_[REF(src)]"
-	var/list/party = get_hunting_party()
-	var/list/kept = list()
-	for(var/datum/weakref/W as anything in marked_hunters)
-		var/mob/living/M = W.resolve()
-		if(QDELETED(M))
-			continue
-		if(M in party)
-			kept += W
-			continue
-		M.remove_alt_appearance(hunter_mark_key)
-	marked_hunters = kept
-	for(var/mob/living/M as anything in party)
-		if(LAZYACCESS(M.alternate_appearances, hunter_mark_key))
-			continue
-		var/image/mark = image('icons/mob/hud.dmi', M, "fugitive_hunter")
-		mark.appearance_flags = RESET_COLOR|RESET_TRANSFORM
-		M.add_alt_appearance(/datum/atom_hud/alternate_appearance/basic/onePerson, hunter_mark_key, mark, boss)
-		marked_hunters += WEAKREF(M)
-		if(hunter_marks_seeded)
-			to_chat(boss, span_boldnotice("[M.real_name] has joined the hunt for you."))
-	hunter_marks_seeded = TRUE
-
-/datum/quest/kill/notorious_bounty/proc/clear_hunter_marks()
-	if(!hunter_mark_key)
-		return
-	for(var/datum/weakref/W as anything in marked_hunters)
-		var/mob/living/M = W.resolve()
-		if(!QDELETED(M))
-			M.remove_alt_appearance(hunter_mark_key)
-	marked_hunters.Cut()
-
 /datum/quest/kill/notorious_bounty/proc/despawn_gang()
 	for(var/datum/weakref/W as anything in goon_refs)
 		var/mob/living/M = W.resolve()
@@ -435,18 +1063,16 @@
 		if(M.client)
 			M.ghostize(FALSE)
 		qdel(M)
+		. = TRUE
 	goon_refs.Cut()
 
-/datum/quest/kill/notorious_bounty/proc/check_hunt_engaged(mob/living/boss)
-	if(hunt_engaged || QDELETED(boss))
+/datum/quest/kill/notorious_bounty/proc/check_hunt_engaged()
+	if(hunt_engaged)
 		return
-	hunt_engaged = hunter_in_range(boss)
-
-/datum/quest/kill/notorious_bounty/proc/count_engaged_tick(mob/living/boss)
-	if(boss.stat == DEAD || !boss.client || boss.client.inactivity >= NOTORIOUS_BOUNTY_HUNT_TICK)
-		return
-	if(hunter_in_range(boss))
-		engaged_ticks++
+	for(var/mob/living/boss as anything in living_bosses())
+		if(hunter_in_range(boss))
+			hunt_engaged = TRUE
+			return
 
 /datum/quest/kill/notorious_bounty/proc/hunter_in_range(mob/living/boss)
 	var/turf/boss_turf = get_turf(boss)
@@ -460,28 +1086,83 @@
 			return TRUE
 	return FALSE
 
-/datum/quest/kill/notorious_bounty/proc/succour_fallen_hunters()
-	if(!hunt_engaged || !leash_origin)
+/datum/quest/kill/notorious_bounty/proc/succour_fallen_hunters(recheck = TRUE)
+	if(!leash_origin || (!hunt_engaged && !length(fought_hunters)))
 		return
+	// Bleeds, failing organs and knockouts can drop a hunter again right after the first pass.
+	if(recheck)
+		addtimer(CALLBACK(src, PROC_REF(succour_fallen_hunters), FALSE), NOTORIOUS_BOUNTY_SUCCOUR_RECHECK)
 	for(var/mob/living/M as anything in get_hunting_party())
-		if(QDELETED(M) || M.stat == CONSCIOUS)
+		if(QDELETED(M) || (WEAKREF(M) in fled_hunters) || !in_ground(M))
 			continue
-		var/turf/hunter_turf = get_turf(M)
-		if(!hunter_turf)
-			continue
-		if(max(abs(hunter_turf.x - leash_origin.x), abs(hunter_turf.y - leash_origin.y)) > NOTORIOUS_BOUNTY_LEASH_RANGE)
-			continue
-		if(M.stat == DEAD)
-			if(ishuman(M) && !M.get_bodypart(BODY_ZONE_HEAD))
+		var/body_restored = FALSE
+		if(ishuman(M))
+			if(M.stat == DEAD && !M.get_bodypart(BODY_ZONE_HEAD))
 				reattach_head(M)
-			if(M.mind?.current != M)
+			body_restored = restore_limbs(M)
+			if(restore_organs(M))
+				body_restored = TRUE
+		if(M.stat == DEAD)
+			if(HAS_TRAIT(M, TRAIT_DNR))
+				if(recheck)
+					to_chat(M, span_boldnotice("You have fallen or been wounded. But this is your last connection to this world.."))
+				continue
+			if(M.mind?.current != M || HAS_TRAIT(M, TRAIT_NECRAS_VOW))
+				continue
+			stabilise_hunter(M)
+			if(!M.revive(full_heal = FALSE))
 				continue
 			M.grab_ghost(force = TRUE)
-			M.revive(full_heal = TRUE, admin_revive = TRUE)
-			to_chat(M, span_boldnotice("The scroll spends the last of its magicka dragging you back from Necra's door. You draw breath again."))
+			M.emote("breathgasp")
+			M.update_body()
+			M.mind.remove_antag_datum(/datum/antagonist/zombie)
+			M.remove_status_effect(/datum/status_effect/debuff/rotted_zombie)
+			M.apply_status_effect(/datum/status_effect/debuff/revived)
+			to_chat(M, span_boldnotice(revive_text))
 			continue
-		M.fully_heal()
-		to_chat(M, span_boldnotice("The scroll spends the last of its magicka keeping you breathing. You come to."))
+		var/was_down = M.stat != CONSCIOUS
+		if(stabilise_hunter(M) || was_down || body_restored)
+			to_chat(M, span_boldnotice(was_down ? stabilise_text : staunch_text))
+
+/datum/quest/kill/notorious_bounty/proc/stabilise_hunter(mob/living/M)
+	. = FALSE
+	for(var/datum/wound/wound as anything in M.get_wounds())
+		if(!wound.bleed_rate && !wound.critical && !wound.mortal)
+			continue
+		if(wound.heal_wound(wound.whp))
+			. = TRUE
+		if(!QDELETED(wound) && wound.bleed_rate)
+			wound.set_bleed_rate(0)
+			. = TRUE
+	if(M.has_embedded_objects())
+		M.spill_embedded_objects()
+		. = TRUE
+	if(iscarbon(M))
+		var/mob/living/carbon/C = M
+		for(var/obj/item/organ/organ as anything in C.internal_organs)
+			if(organ.damage <= organ.high_threshold)
+				continue
+			organ.setOrganDamage(organ.high_threshold)
+			organ.organ_flags &= ~ORGAN_FAILING
+			. = TRUE
+		var/obj/item/organ/heart/heart = C.getorganslot(ORGAN_SLOT_HEART)
+		if(heart && !heart.beating)
+			heart.Restart()
+			. = TRUE
+	if(M.IsUnconscious() || M.IsSleeping())
+		M.SetUnconscious(0)
+		M.SetSleeping(0)
+		. = TRUE
+	if(M.blood_volume < NOTORIOUS_BOUNTY_SUCCOUR_BLOOD)
+		M.blood_volume = NOTORIOUS_BOUNTY_SUCCOUR_BLOOD
+		. = TRUE
+	if(M.getOxyLoss() > NOTORIOUS_BOUNTY_SUCCOUR_DAMAGE)
+		M.setOxyLoss(NOTORIOUS_BOUNTY_SUCCOUR_DAMAGE, FALSE)
+		. = TRUE
+	if(M.getToxLoss() > NOTORIOUS_BOUNTY_SUCCOUR_DAMAGE)
+		M.setToxLoss(NOTORIOUS_BOUNTY_SUCCOUR_DAMAGE, FALSE)
+		. = TRUE
+	M.updatehealth()
 
 /datum/quest/kill/notorious_bounty/proc/reattach_head(mob/living/carbon/human/M)
 	var/mob/living/brain/B = M.last_mind?.current
@@ -495,34 +1176,60 @@
 		holder.temporarilyRemoveItemFromInventory(H, TRUE)
 	return H.attach_limb(M)
 
+/datum/quest/kill/notorious_bounty/proc/restore_limbs(mob/living/carbon/human/M)
+	. = FALSE
+	var/list/lost = severed_limbs[WEAKREF(M)]
+	for(var/zone in lost)
+		if(M.get_bodypart(zone))
+			continue
+		var/datum/weakref/limb_ref = lost[zone]
+		var/obj/item/bodypart/limb = limb_ref.resolve()
+		if(QDELETED(limb))
+			if(M.regenerate_limb(zone))
+				. = TRUE
+			continue
+		if(limb.owner)
+			continue
+		if(ismob(limb.loc))
+			var/mob/holder = limb.loc
+			holder.temporarilyRemoveItemFromInventory(limb, TRUE)
+		if(limb.attach_limb(M))
+			. = TRUE
+
+/datum/quest/kill/notorious_bounty/proc/restore_organs(mob/living/carbon/human/M)
+	. = FALSE
+	var/list/lost = lost_organs[WEAKREF(M)]
+	for(var/slot in lost)
+		if(M.getorganslot(slot))
+			continue
+		var/datum/weakref/organ_ref = lost[slot]
+		var/obj/item/organ/organ = organ_ref.resolve()
+		var/reused = !QDELETED(organ) && !organ.owner
+		if(!reused)
+			var/datum/organ_dna/blueprint = M.dna.organ_dna[slot]
+			if(!blueprint?.can_create_organ())
+				continue
+			organ = blueprint.create_organ()
+		if(!M.get_bodypart(check_zone(organ.zone)))
+			if(!reused)
+				qdel(organ)
+			continue
+		if(ismob(organ.loc))
+			var/mob/holder = organ.loc
+			holder.temporarilyRemoveItemFromInventory(organ, TRUE)
+		organ.Insert(M)
+		. = TRUE
+
 /datum/quest/kill/notorious_bounty/proc/grant_darkvision(mob/living/M)
 	if(QDELETED(M))
 		return
 	ADD_TRAIT(M, TRAIT_DARKVISION, "[type]")
 	M.update_sight()
 
-/datum/quest/kill/notorious_bounty/proc/clear_boss_marker()
-	var/mob/living/boss = boss_ref?.resolve()
-	if(QDELETED(boss))
-		return
-	boss.remove_filter("notorious_bounty_outline")
-
-//TODO(flavor): Boss outlasted the hunt and is paid. Should land as a win.
-/datum/quest/kill/notorious_bounty/proc/pay_out_boss(mob/living/boss)
-	if(boss_paid || engaged_ticks < NOTORIOUS_BOUNTY_ENGAGED_TICKS)
-		return FALSE
-	if(QDELETED(boss) || !boss.client)
-		return FALSE
-	boss_paid = TRUE
-	var/turf/boss_turf = get_turf(boss)
-	var/fell = boss.stat == DEAD
-	if(fell)
-		to_chat(boss, span_danger("<b>You fought them them and fell in glorious battle. You earn [NOTORIOUS_BOUNTY_TRIUMPH] TRIUMPH.</b>"))
-	else
-		to_chat(boss, span_danger("<b>The hunting party could not end you. You escape to safety and earn [NOTORIOUS_BOUNTY_TRIUMPH] TRIUMPH.</b>"))
-	boss.adjust_triumphs(NOTORIOUS_BOUNTY_TRIUMPH, TRUE, fell ? "notorious bounty: fought and died" : "notorious bounty: survived the hunters")
-	message_admins("[key_name_admin(boss)] [fell ? "fought and died in" : "outlasted"] notorious bounty '[boss_name]' at [ADMIN_COORDJMP(boss_turf)] ([region]).")
-	return TRUE
+/datum/quest/kill/notorious_bounty/region_faction_weights(datum/threat_region/TR)
+	. = TR.faction_weights.Copy()
+	for(var/id in TR.notorious_faction_weights)
+		.[id] = TR.notorious_faction_weights[id]
 
 /datum/quest/kill/notorious_bounty/faction_fits(datum/quest_faction/F, datum/threat_region/TR)
-	return ..() && length(F.get_playable_boss_types())
+	return ..() && F.can_notorious && length(F.get_playable_boss_types())

@@ -23,19 +23,10 @@
 
 /datum/outfit/job/roguetown/vagabond/mage/pre_equip(mob/living/carbon/human/H)
 	..()
-	if(should_wear_femme_clothes(H))
-		armor = /obj/item/clothing/suit/roguetown/shirt/rags
-	else if(should_wear_masc_clothes(H))
-		pants = /obj/item/clothing/under/roguetown/tights/vagrant
-		if(prob(50))
-			pants = /obj/item/clothing/under/roguetown/tights/vagrant/l
-		shirt = /obj/item/clothing/suit/roguetown/shirt/undershirt/vagrant
-		if(prob(50))
-			shirt = /obj/item/clothing/suit/roguetown/shirt/undershirt/vagrant/l
-
-	if(prob(33))
-		cloak = /obj/item/clothing/cloak/half/brown
-		gloves = /obj/item/clothing/gloves/roguetown/fingerless
+	//inheret the other stuff
+	head = /obj/item/clothing/head/roguetown/roguehood
+	armor = /obj/item/clothing/suit/roguetown/shirt/robe
+	H.cmode_music = 'sound/music/cmode/adventurer/combat_outlander4.ogg'
 
 	r_hand = /obj/item/rogueweapon/woodstaff
 	l_hand = /obj/item/rogueweapon/spellbook

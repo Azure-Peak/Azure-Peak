@@ -615,6 +615,7 @@ GLOBAL_LIST_INIT(averse_factions, list(
 				else
 					concious_timer = rand(7 MINUTES, 15 MINUTES)
 					to_chat(user, span_boldwarning("I can't keep my eyes open any longer..."))
+					SEND_SIGNAL(user, COMSIG_MOB_SLEEP)
 					user.Sleeping(rand(30 SECONDS, 50 SECONDS))
 					user.visible_message(span_warning("[user] suddenly collapses!"))
 			do_sleep = FALSE
@@ -770,7 +771,7 @@ GLOBAL_LIST_INIT(averse_factions, list(
 			send_ooc_note("<b>MEISTER:</b> [alimony]m was taken in debts owed.", name = deadbeat.real_name)
 	else
 		if(bankamt > 0 && SStreasury.burn(account, bankamt, "Defaulted Debts"))
-			send_ooc_note("<b>MEISTER:</b> [bankamt]m was taken in defaulted debts.", name = deadbeat.real_name)
+			send_ooc_note("<b>MEISTER:</b> [format_mammon(bankamt)]m was taken in defaulted debts.", name = deadbeat.real_name)
 		deadbeat.add_stress(/datum/stressevent/debt)
 		if(!bounty_added)
 			if(ishuman(deadbeat))
@@ -876,7 +877,7 @@ GLOBAL_LIST_INIT(averse_factions, list(
 			break
 	if(!averse_found)
 		var/list/options = list("Pick a Random Aversion", "Keep Current (-3 TRI)")
-		var/choice = input(user, "There are no viable candidates for your Aversion. What do you do?", "AVERSION ALERT") as anything in options
+		var/choice = tgui_input_list(user, "There are no viable candidates for your Aversion. What do you do?", "AVERSION ALERT", options)
 		if(choice == "Keep Current (-3 TRI)" || !choice)
 			user.adjust_triumphs(-3)
 			paid_triumphs = TRUE
@@ -1044,3 +1045,35 @@ GLOBAL_LIST_INIT(averse_factions, list(
 	desc = "Something lingers in my blood that the Inquisition's instruments are quick to mistake for a curse."
 	ui_fa_icon = "vial"
 	needs_extra_vice = TRUE
+
+/datum/charflaw/nistean
+	name = "Nistean"
+	desc = "For religious or digestive reasons, I've sworn off meat. Abyssor's gifts, however, are fair game."
+	ui_fa_icon = "fish-fins"
+	needs_extra_vice = TRUE
+
+/datum/charflaw/nistean/on_mob_creation(mob/user)
+	. = ..()
+	ADD_TRAIT(user, TRAIT_NISTEAN, "[type]")
+
+/datum/charflaw/vegan
+	name = "Végétal"
+	desc = "For religious or digestive reasons, I've sworn off meat, dairy, and everything else that comes from animals."
+	ui_fa_icon = "seedling"
+	needs_extra_vice = TRUE
+
+/datum/charflaw/vegan/on_mob_creation(mob/user)
+	. = ..()
+	ADD_TRAIT(user, TRAIT_VEGAN, "[type]")
+
+/datum/charflaw/tainted
+	name = "Tainted"
+	desc = "My lux bears some manner of curse; it cannot be safely transplanted. You will be unable to donate lux to revive others."
+	restricted_species = list(/datum/species/tieberian, /datum/species/construct/metal)
+	ui_fa_icon = "circle-half-stroke"
+	needs_extra_vice = TRUE
+
+/datum/charflaw/tainted/on_mob_creation(mob/user)
+	. = ..()
+	ADD_TRAIT(user, TRAIT_TAINTEDLUX, "[type]")
+

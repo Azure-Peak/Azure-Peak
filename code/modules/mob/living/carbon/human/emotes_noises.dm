@@ -34,7 +34,7 @@
 		set category = "Emotes.Wildtongue" //Wildtongue
 		emote("meow", intentional = TRUE, animal = TRUE)
 	else
-		to_chat(usr, span_warning("Your tongue doesn't do that"))
+		to_chat(usr, span_warning("Your tongue doesn't do that."))
 		return
 
 /datum/emote/living/mreow
@@ -238,6 +238,7 @@
 	vary = TRUE
 	show_runechat = FALSE
 	is_animal = TRUE
+	needs_emotion = TRUE
 
 /datum/emote/living/cackle/run_emote(mob/living/user, params, type_override, intentional)
 	. = ..()

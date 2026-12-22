@@ -40,6 +40,11 @@
 		"Sewing Kit" =	/obj/item/repair_kit,
 		"Stashed Funds" = /obj/item/roguecoin/silver/pile/wretchpile,
 	)
+	subclass_choices = list(
+		/datum/class_choice/outlaw_weapon,
+		/datum/class_choice/outlaw_ranged,
+		/datum/class_choice/outlaw_talent,
+	)
 
 /datum/outfit/job/roguetown/wretch/outlaw/pre_equip(mob/living/carbon/human/H)
 	..()
@@ -64,56 +69,45 @@
 		/obj/item/rogueweapon/huntingknife/idagger/steel/special = 1
 		)
 	if(H.mind)
-		var/weapons = list("Rapier","Parrying Dagger", "Whip")
-		var/weapon_choice = input(H, "Choose your weapon.", "TAKE UP ARMS") as anything in weapons
-		var/rangedweapons = list("Slurbow", "Crossbow")
-		var/rangedweapon_choice = input(H,"Choose your BOW.", "TAKE AIM.") as anything in rangedweapons
-		var/specialization = list("Fleet-Footed","Marksmanship","Athleticism","Night-Burglar","Master-Tracker","Dualist")
-		var/specialization_choice = input(H, "Choose your talent.", "TAKE UP ARMS") as anything in specialization
 		H.set_blindness(0)
-		switch(weapon_choice)
-			if("Rapier")
-				H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_EXPERT, TRUE)
-				beltl = /obj/item/rogueweapon/scabbard/sword
-				l_hand = /obj/item/rogueweapon/sword/rapier
-			if("Parrying Dagger")
-				beltl = /obj/item/rogueweapon/scabbard/sheath
-				r_hand = /obj/item/rogueweapon/huntingknife/idagger/steel/parrying
-			if ("Whip")
-				H.adjust_skillrank_up_to(/datum/skill/combat/whipsflails, SKILL_LEVEL_EXPERT, TRUE)
-				l_hand = /obj/item/rogueweapon/whip
-		switch(rangedweapon_choice)
-			if("Slurbow")
-				backr = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/slurbow
-				beltr = /obj/item/quiver/bolt/light
-			if("Crossbow")
-				backr = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow
-				beltr = /obj/item/quiver/bolt/standard
-		switch(specialization_choice)
-			if("Fleet-Footed")
-				H.adjust_skillrank_up_to(/datum/skill/misc/sneaking, SKILL_LEVEL_LEGENDARY, TRUE)
-				ADD_TRAIT(H, TRAIT_LIGHT_STEP, TRAIT_GENERIC)
-			if("Marksmanship")
-				H.adjust_skillrank_up_to(/datum/skill/combat/crossbows, SKILL_LEVEL_LEGENDARY, TRUE)
-				H.change_stat(STATKEY_PER, 1)
-			if("Athleticism")
-				H.adjust_skillrank_up_to(/datum/skill/misc/athletics, SKILL_LEVEL_MASTER, TRUE)
-				H.change_stat(STATKEY_CON, 1)
-			if("Night-Burglar")
-				H.adjust_skillrank_up_to(/datum/skill/misc/lockpicking, SKILL_LEVEL_LEGENDARY, TRUE)
-				ADD_TRAIT(H, TRAIT_DARKVISION, TRAIT_GENERIC)
-			if("Master-Tracker")
-				H.adjust_skillrank_up_to(/datum/skill/misc/tracking, SKILL_LEVEL_LEGENDARY, TRUE)
-				ADD_TRAIT(H, TRAIT_PERFECT_TRACKER, TRAIT_GENERIC)
-			if("Dualist")//Yes the typo is intentional
-				ADD_TRAIT(H, TRAIT_DUALWIELDER, TRAIT_GENERIC)
+		wanted_bounty = new /datum/wanted_bounty/wretch(H)
 
-				ADD_TRAIT(H, TRAIT_DECEIVING_MEEKNESS, TRAIT_VIRTUE)
-				add_verb(H, /mob/living/carbon/human/proc/toggle_descriptors)
-				add_verb(H, /mob/living/carbon/human/proc/emote_ffsalute)
-				add_verb(H, /mob/living/carbon/human/proc/toggle_guarded)
+/datum/class_choice/outlaw_weapon
+	name = "Weapon"
+	options = list(
+		"Rapier" = list("skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT), "beltl" = /obj/item/rogueweapon/scabbard/sword, "l_hand" = /obj/item/rogueweapon/sword/rapier),
+		"Parrying Dagger" = list("beltl" = /obj/item/rogueweapon/scabbard/sheath, "r_hand" = /obj/item/rogueweapon/huntingknife/idagger/steel/parrying),
+		"Whip" = list("skills" = list(/datum/skill/combat/whipsflails = SKILL_LEVEL_EXPERT), "l_hand" = /obj/item/rogueweapon/whip),
+	)
 
-		wretch_select_bounty(H)
+/datum/class_choice/outlaw_ranged
+	name = "Bow"
+	options = list(
+		"Slurbow" = list("backr" = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/slurbow, "beltr" = /obj/item/quiver/bolt/light),
+		"Crossbow" = list("backr" = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow, "beltr" = /obj/item/quiver/bolt/standard),
+	)
+
+/datum/class_choice/outlaw_talent
+	name = "Talent"
+	options = list(
+		"Fleet-Footed" = list("skills" = list(/datum/skill/misc/sneaking = SKILL_LEVEL_LEGENDARY), "traits" = list(TRAIT_LIGHT_STEP)),
+		"Marksmanship" = list("skills" = list(/datum/skill/combat/crossbows = SKILL_LEVEL_LEGENDARY), "stats" = list(STATKEY_PER = 1)),
+		"Athleticism" = list("skills" = list(/datum/skill/misc/athletics = SKILL_LEVEL_MASTER), "stats" = list(STATKEY_CON = 1)),
+		"Night-Burglar" = list("skills" = list(/datum/skill/misc/lockpicking = SKILL_LEVEL_LEGENDARY), "traits" = list(TRAIT_DARKVISION)),
+		"Master-Tracker" = list("skills" = list(/datum/skill/misc/tracking = SKILL_LEVEL_LEGENDARY), "traits" = list(TRAIT_PERFECT_TRACKER)),
+		"Dualist" = list("traits" = list(TRAIT_DUALWIELDER)), //Yes the typo is intentional
+	)
+
+/datum/class_choice/outlaw_talent/apply(mob/living/carbon/human/H, datum/outfit/outfit, option)
+	..()
+	if(option != "Dualist")
+		return
+	ADD_TRAIT(H, TRAIT_DECEIVING_MEEKNESS, TRAIT_VIRTUE)
+	add_verb(H, list(
+		/mob/living/carbon/human/proc/toggle_descriptors,
+		/mob/living/carbon/human/proc/emote_ffsalute,
+		/mob/living/carbon/human/proc/toggle_guarded,
+	))
 
 //Keep it as is from now on, this is kind of overbloated as it be but the entire point of this class is catchall no good doer (speed).
 //It is mostly reverted to how it originally was with some boons to not be worse than heretic spy (that is limited, this is not).

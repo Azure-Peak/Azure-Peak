@@ -540,6 +540,8 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	S["clothes_pref"]		>> clothes_pref
 	S["voice_type"]			>> voice_type
 	S["voice_pack"]			>> voice_pack
+	S["estate_region"]		>> estate_region
+	S["political_faction"]	>> political_faction
 	S["nickname"]			>> nickname
 	S["highlight_color"]	>> highlight_color
 	S["taur_type"]			>> taur_type
@@ -583,6 +585,8 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 
 	//Species
 	_load_species(S)
+	race_title = null
+	S["race_title"] >> race_title
 
 	_load_virtue(S)
 	_load_quirk(S)
@@ -705,6 +709,7 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	gender = sanitize_gender(gender)
 
 	// names
+	race_title = sanitize_inlist_no_pick(race_title, pref_species.race_titles, null)
 	real_name = reject_bad_name(real_name)
 	if(!real_name)
 		real_name = random_unique_name(gender)
@@ -751,6 +756,9 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	clothes_pref	= sanitize_inlist(clothes_pref, GLOB.clothespref_list, CLOTHES_M)
 	voice_type		= sanitize_inlist(voice_type, GLOB.voice_types_list, VOICE_TYPE_MASC)
 	voice_pack		= sanitize_inlist(voice_pack, GLOB.voice_packs_list, VOICE_PACK_DEFAULT)
+	if(!estate_choice_name(estate_region))
+		estate_region	= TRADE_REGION_KINGSFIELD
+	political_faction	= sanitize_inlist(political_faction, GLOB.political_factions, POLITICAL_FACTION_NEUTRAL)
 	race_bonus		= sanitize_inlist_no_pick(race_bonus, pref_species.custom_selection, initial(race_bonus))
 	examine_theme	= sanitize_inlist_no_pick(examine_theme, GLOB.tgui_themes, initial(examine_theme))
 	taur_type		= sanitize_inlist_no_pick(taur_type, pref_species.get_taur_list(), null)
@@ -771,7 +779,7 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	song_title		= sanitize_text(song_title, initial(song_title))
 	rumour			= sanitize_text(rumour, initial(rumour))
 	noble_gossip	= sanitize_text(noble_gossip, initial(noble_gossip))
-	joblessrole		= sanitize_text(joblessrole, initial(joblessrole))
+	joblessrole		= sanitize_inlist(joblessrole, list(RETURNTOLOBBY, BERANDOMJOB), initial(joblessrole))
 	preset_bounty_crime = sanitize_text(preset_bounty_crime, initial(preset_bounty_crime))
 
 	// complex/other stuff
@@ -944,20 +952,23 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	WRITE_FILE(S["preset_bounty_severity_b_key"] , preset_bounty_severity_b_key)
 	WRITE_FILE(S["preset_bounty_severity_v_key"] , preset_bounty_severity_v_key)
 	WRITE_FILE(S["preset_bounty_crime"] , preset_bounty_crime)
-	WRITE_FILE(S["flavortext"] , html_decode(flavortext))
+	WRITE_FILE(S["flavortext"] , UNLINT(html_decode(flavortext)))
+	WRITE_FILE(S["race_title"] , race_title)
 	WRITE_FILE(S["pen_name"] , pen_name)
-	WRITE_FILE(S["ooc_notes"] , html_decode(ooc_notes))
+	WRITE_FILE(S["ooc_notes"] , UNLINT(html_decode(ooc_notes)))
 	WRITE_FILE(S["ooc_extra"] ,	ooc_extra)
-	WRITE_FILE(S["rumour"] , html_decode(rumour))
-	WRITE_FILE(S["noble_gossip"] , html_decode(noble_gossip))
+	WRITE_FILE(S["rumour"] , UNLINT(html_decode(rumour)))
+	WRITE_FILE(S["noble_gossip"] , UNLINT(html_decode(noble_gossip)))
 	WRITE_FILE(S["secrets"] , secrets)
-	WRITE_FILE(S["averse_chosen_faction"] , html_decode(averse_chosen_faction))
+	WRITE_FILE(S["averse_chosen_faction"] , UNLINT(html_decode(averse_chosen_faction)))
 	WRITE_FILE(S["charflaw_choices"], charflaw_choices)
 	WRITE_FILE(S["song_artist"] , song_artist)
 	WRITE_FILE(S["song_title"] , song_title)
 	WRITE_FILE(S["examine_theme"] , examine_theme)
 	WRITE_FILE(S["voice_type"] , voice_type)
 	WRITE_FILE(S["voice_pack"] , voice_pack)
+	WRITE_FILE(S["estate_region"] , estate_region)
+	WRITE_FILE(S["political_faction"] , political_faction)
 	WRITE_FILE(S["pronouns"] , pronouns)
 	WRITE_FILE(S["titles_pref"] , titles_pref)
 	WRITE_FILE(S["clothes_pref"] , clothes_pref)
@@ -973,9 +984,9 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	WRITE_FILE(S["combat_music"], combat_music.type)
 	WRITE_FILE(S["body_size"] , features["body_size"])
 	WRITE_FILE(S["body_build"] , features["body_build"])
-	WRITE_FILE(S["nsfwflavortext"] , html_decode(nsfwflavortext))
+	WRITE_FILE(S["nsfwflavortext"] , UNLINT(html_decode(nsfwflavortext)))
 	WRITE_FILE(S["show_nsfw_clothed"], show_nsfw_clothed)
-	WRITE_FILE(S["erpprefs"] , html_decode(erpprefs))
+	WRITE_FILE(S["erpprefs"] , UNLINT(html_decode(erpprefs)))
 	WRITE_FILE(S["img_gallery"] , img_gallery)
 	WRITE_FILE(S["nsfw_img_gallery"] , nsfw_img_gallery)
 	WRITE_FILE(S["ooc_extra_img"], ooc_extra_img)

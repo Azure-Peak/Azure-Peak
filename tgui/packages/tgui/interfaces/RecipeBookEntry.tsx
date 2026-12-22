@@ -223,6 +223,7 @@ const FoodEntry = ({ data }: { data: FoodEntryData }) => {
       )}
 
       {!!nutrition_html && (
+        // biome-ignore lint/security/noDangerouslySetInnerHtml: text from code
         <div dangerouslySetInnerHTML={{ __html: nutrition_html }} />
       )}
 
@@ -328,6 +329,7 @@ export const RecipeBookEntry = memo((props: Props) => {
       </style>
       <Box
         className="recipe-detail"
+        // biome-ignore lint/security/noDangerouslySetInnerHtml: text from code
         dangerouslySetInnerHTML={{ __html: html }}
         style={{
           textAlign: 'left',

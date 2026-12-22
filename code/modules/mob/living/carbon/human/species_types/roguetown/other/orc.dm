@@ -2,7 +2,7 @@
 	name = "Orc"
 	id = "orc"
 	origin_default = /datum/virtue/origin/avar
-	origin = "Avar"
+	origin = "Aavnr"
 	base_name = "Ogroid"
 	desc_title = "Orc"
 	desc = "This is made for events. You shouldn't be able to use this as a normal person, \

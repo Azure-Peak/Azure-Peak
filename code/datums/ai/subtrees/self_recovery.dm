@@ -1,3 +1,5 @@
+#define SIMPLEMOB_RECOVERY_COMBAT_LOCKOUT (10 SECONDS)
+
 /// When no target and wounds, slowly cure bleeding and damage.
 /datum/ai_planning_subtree/simple_self_recovery
 	var/datum/ai_behavior/behavior = /datum/ai_behavior/simple_rest_and_recuperate
@@ -17,6 +19,10 @@
 	//And not in some enviro that will tick damage
 	if((pawn.doing) || (pawn.get_bleed_rate() == 0) || (pawn.getBruteLoss() == 0) || (!cur_turf.can_traverse_safely(pawn)))
 		return
+	if(controller.blackboard[BB_BASIC_MOB_CURRENT_TARGET])
+		return
+	if(world.time - controller.blackboard[BB_LAST_HIT_TIME] < SIMPLEMOB_RECOVERY_COMBAT_LOCKOUT)
+		return
 	controller.queue_behavior(behavior, heal_message, bleed_clot, brute_heal)
 
 	return SUBTREE_RETURN_FINISH_PLANNING //we are going to heal...no distractions.
@@ -29,3 +35,5 @@
 
 /datum/ai_planning_subtree/simple_self_recovery/genericanimal
 	heal_message = " licks their wounds."
+
+#undef SIMPLEMOB_RECOVERY_COMBAT_LOCKOUT

@@ -3,6 +3,16 @@
 	stressadd = -2
 	desc = span_green("The Gods smile upon me.")
 
+/datum/stressevent/glorious_sunlight
+	timer = 1 MINUTES
+	stressadd = -5
+	desc = span_green("Astrata's sun is high above. I feel safe; her light a shield from the evils of this world.")
+
+/datum/stressevent/gave_altar_offering
+	timer = 20 MINUTES
+	stressadd = -10
+	desc = span_boldgreen("I have made an offering to the Ten! The gods smile upon me.")
+
 /datum/stressevent/convert
 	timer = 30 MINUTES
 	stressadd = -2
@@ -400,6 +410,12 @@
 	timer = 1 MINUTES
 	stressadd = -3
 	desc = list(span_boldred("I SOAKED IN THE BLOOD OF THE THOUSANDS DEAD! GRAGGAR GRAGGAR GRAGGAR!"))
+
+// Intended to proc upon exposure to Zizo's fog, for Zizites
+/datum/stressevent/zizo_fog
+	timer = 1 MINUTES
+	stressadd = -1
+	desc = list(span_zizo_plain("I feel a familar chill in this mist, forbidden truths faintly whispering through the air and darkness."))
 
 // Intended to proc upon exposure to gentle rain.
 /datum/stressevent/abyssor_rain

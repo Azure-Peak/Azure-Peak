@@ -157,11 +157,14 @@
 		/datum/skill/misc/sneaking = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/misc/reading = SKILL_LEVEL_NOVICE,
 	)
+	subclass_choices = list(
+		/datum/class_choice/ranesheni_janissary_weapon,
+	)
 
 /datum/outfit/job/roguetown/ranesheni/janissary/pre_equip(mob/living/carbon/human/H)
 	..()
 	if(H.mind)
-		H.mind.AddSpell(new /obj/effect/proc_holder/spell/self/zeybek_momentum/janissary)
+		H.mind.AddSpell(new /datum/action/cooldown/spell/zeybek_momentum/janissary)
 	head = /obj/item/clothing/head/roguetown/helmet/sallet/raneshen
 	mask = /obj/item/clothing/mask/rogue/facemask/steel
 	neck = /obj/item/clothing/neck/roguetown/gorget/steel
@@ -187,18 +190,22 @@
 		)
 	H.cmode_music = 'sound/music/combat_desertrider.ogg'
 	H.grant_language(/datum/language/raneshi)
-	var/weapons = list("Mace","Spear")
 	if(H.mind)
-		var/weapon_choice = input(H, "Choose your weapon.", "TAKE UP ARMS") as anything in weapons
 		H.set_blindness(0)
-		switch(weapon_choice)
-			if("Mace")
-				H.adjust_skillrank_up_to(/datum/skill/combat/maces, 4, TRUE)
-				r_hand = /obj/item/rogueweapon/mace/goden/steel
-			if("Spear")
-				H.adjust_skillrank_up_to(/datum/skill/combat/polearms, 4, TRUE)
-				r_hand = /obj/item/rogueweapon/spear/boar
-				l_hand = /obj/item/rogueweapon/scabbard/gwstrap
+
+/datum/class_choice/ranesheni_janissary_weapon
+	name = "Weapon"
+	options = list(
+		"Grand Mace" = list(
+			"skills" = list(/datum/skill/combat/maces = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/mace/goden/steel,
+		),
+		"Boar Spear" = list(
+			"skills" = list(/datum/skill/combat/polearms = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/spear/boar,
+			"l_hand" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+	)
 
 /datum/migrant_role/ranesheni/advisor
 	name = "Advisor"

@@ -52,7 +52,7 @@
 				"useHookAtTopLevel": "off"
 			},
 			"security": {
-				"noDangerouslySetInnerHtml": "off"
+				"noDangerouslySetInnerHtml": "error"
 			},
 			"style": {
 				"noNonNullAssertion": "off",

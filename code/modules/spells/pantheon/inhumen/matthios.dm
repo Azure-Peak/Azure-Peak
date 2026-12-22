@@ -118,7 +118,7 @@
 		),
 		//enables thieves' cant when worn on neck
 		"Gilded Amulet of Matthios" = list(
-			path = /obj/item/clothing/neck/roguetown/psicross/inhumen/matthios/gilded,
+			path = /obj/item/clothing/neck/roguetown/psicross/inhumen/mgilded,
 			m_cooldown = 1 MINUTES,
 			m_devotion = 50,
 			m_rank = SKILL_LEVEL_NONE,
@@ -529,7 +529,7 @@
 	var/item_value = I.get_real_price()
 	var/quality_multiplier = I.has_item_quality ? ITEM_QUALITY_MULT(I.item_quality) : 1
 	var/final_value = round(item_value * quality_multiplier)
-	var/god_favor = 90 - (20 * associated_skill)
+	var/god_favor = 90 - (20 * owner.get_skill_level(associated_skill))
 	var/matthios_cut = rand(10, god_favor)
 	if(I.has_item_quality && I.item_quality > ITEM_QUALITY_STANDARD)
 		matthios_cut *= 0.5

@@ -7,6 +7,7 @@
 	faction_tag = "treasure_hunters"
 	// The mask does not let them feel the arm giving out, so they swing harder and longer than the grid assumes.
 	stat_modifiers = list("strength" = 2, "speed" = 2, "constitution" = 2)
+	tactics = NPC_TACTICS_ELITE
 	melee = SKILL_LEVEL_APPRENTICE
 	brawl = SKILL_LEVEL_JOURNEYMAN
 	survival = SKILL_LEVEL_APPRENTICE
@@ -41,7 +42,7 @@
 		/datum/skill/combat/swords = SKILL_LEVEL_EXPERT,
 		/datum/skill/combat/knives = SKILL_LEVEL_EXPERT,
 		/datum/skill/combat/shields = SKILL_LEVEL_EXPERT,
-		/datum/skill/combat/bows = SKILL_LEVEL_MASTER,
+		/datum/skill/combat/bows = SKILL_LEVEL_EXPERT,
 	)
 	ai_controller = /datum/ai_controller/human_npc/archer
 	loadouts = list(

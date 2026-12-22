@@ -61,6 +61,7 @@
 	del_on_death = FALSE
 
 /mob/living/simple_animal/hostile/rogue/border_reiver_lance_rider
+	mob_size = MOB_SIZE_LARGE
 	name = "Reiver Rider"
 	faction = list(FACTION_REIVER)
 	icon = 'icons/roguetown/mob/monster/reiver_rider.dmi'

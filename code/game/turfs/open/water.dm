@@ -272,7 +272,7 @@
 			if(water_level == 2)
 				L.SoakMob(BELOW_CHEST)
 		if(water_overlay)
-			if(water_level > 1 && !istype(oldLoc, type))
+			if(water_level > 1 && !istype(oldLoc, /turf/open/water))
 				playsound(AM, 'sound/foley/waterenter.ogg', 100, FALSE)
 			else
 				playsound(AM, pick('sound/foley/watermove (1).ogg','sound/foley/watermove (2).ogg'), 100, FALSE)
@@ -292,6 +292,13 @@
 			return
 		L.apply_damage(30, BRUTE, BODY_ZONE_CHEST, forced = TRUE)
 		to_chat(L, span_warningbig("The water seeps into my pores. I am crumbling!"))
+
+/turf/open/water/scoop_turf(mob/living/user, datum/component/spade/scoop)
+	if(scoop.mode != SCOOP_MODE_HOLE || !scoop.heldclod)
+		return ..()
+	scoop.delete_clod()
+	playsound(src, 'sound/items/empty_shovel.ogg', 100, TRUE)
+	return TRUE
 
 /turf/open/water/attackby(obj/item/C, mob/user, params)
 	if(user.used_intent.type == /datum/intent/fill)

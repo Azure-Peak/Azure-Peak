@@ -60,6 +60,7 @@
 	droning_sound_dusk = null
 	droning_sound_night = null
 	ceiling_protected = TRUE
+	dungeon_area = TRUE
 	deathsight_message = "root-bound caverns"
 	detail_text = DETAIL_TEXT_GOBLIN_CAMP
 
@@ -74,5 +75,6 @@
 	ambientsounds = AMB_BASEMENT
 	ambientnight = AMB_BASEMENT
 	ceiling_protected = TRUE
+	dungeon_area = TRUE
 	deathsight_message = "root-bound caverns"
 	detail_text = DETAIL_TEXT_SKELETON_CRYPT

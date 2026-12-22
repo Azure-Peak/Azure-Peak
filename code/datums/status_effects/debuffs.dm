@@ -32,6 +32,7 @@
 /datum/status_effect/incapacitating/stun
 	id = "stun"
 	alert_type = /atom/movable/screen/alert/status_effect/stun
+	mob_effect_icon_state = "eff_stunned"
 
 /atom/movable/screen/alert/status_effect/stun
 	name = "Stunned"
@@ -99,8 +100,7 @@
 	. = ..()
 	if(!.)
 		return
-	if(owner.cmode)
-		owner.cmode = 0
+	owner.set_cmode(FALSE)
 	SSdroning.kill_droning(owner.client)
 	SSdroning.kill_loop(owner.client)
 	SSdroning.kill_rain(owner.client)

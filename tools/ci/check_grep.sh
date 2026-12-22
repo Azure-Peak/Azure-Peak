@@ -291,6 +291,30 @@ if [ "$pcre2_support" -eq 1 ]; then
 		echo -e "${RED}ERROR: Initialize override without 'mapload' argument.${NC}"
 		st=1
 	fi;
+	part "unescaped media src"
+	if $grep -P '<(img|source|video|audio|iframe)\b[^>]*?\ssrc=(\[|\\?["\x27]\[(?!html_encode\(|SSassets\.))' $code_files; then
+		echo
+		echo -e "${RED}ERROR: Found an interpolated src without html_encode().${NC}"
+		st=1
+	fi;
+	part "html_decode usage"
+	if $grep -P '(?<!UNLINT\()(?<!STRIP_HTML_SIMPLE\()\bhtml_decode\(' $code_files; then
+		echo
+		echo -e "${RED}ERROR: Found an html_decode() call. Encode or strip the result, then wrap the call in UNLINT().${NC}"
+		st=1
+	fi;
+	part "raw params in admin messages"
+	if $grep -P 'message_admins\(.*\[params\[' $code_files; then
+		echo
+		echo -e "${RED}ERROR: Found message_admins() with unencoded params. Wrap them in html_encode().${NC}"
+		st=1
+	fi;
+	part "tgui html sinks"
+	if $grep -P '\.(innerHTML|outerHTML)\s*=(?!=)|insertAdjacentHTML\(' tgui/packages --glob '*.{ts,tsx,js,jsx}' --glob '!**/node_modules/**' | $grep -v -F -e 'node.innerHTML = message.html;' -e 'document.body.insertAdjacentHTML('; then
+		echo
+		echo -e "${RED}ERROR: Found innerHTML or insertAdjacentHTML in tgui. Use JSX or DOMPurify.${NC}"
+		st=1
+	fi;
 else
 	echo -e "${RED}pcre2 not supported, skipping checks requiring pcre2"
 	echo -e "if you want to run these checks install ripgrep with pcre2 support.${NC}"

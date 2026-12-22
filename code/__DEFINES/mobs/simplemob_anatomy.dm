@@ -13,9 +13,6 @@
 #define CRIPPLE_MOVE_PENALTY_MINOR (0.15 SECONDS)
 #define CRIPPLE_MOVE_PENALTY_MAJOR (0.4 SECONDS)
 
-// Share of a ranged hit's damage contributed toward breaking a part
-#define RANGED_PART_CONTRIBUTION 0.66
-
 // Damage multiplier vs Earth Elemental for using blunt weapons
 #define CONSTRUCT_BLUNT_PART_MULT 1.6
 

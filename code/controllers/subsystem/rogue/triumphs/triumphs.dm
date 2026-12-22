@@ -87,8 +87,7 @@ SUBSYSTEM_DEF(triumphs)
 */
 /datum/controller/subsystem/triumphs/proc/attempt_to_buy_triumph_condition(client/C, datum/triumph_buy/ref_datum)
 	// This segments the payment part
-	var/triumph_amount = get_triumphs(C.ckey) - ref_datum.triumph_cost
-	if(triumph_amount >= 0)
+	if(can_afford(C.ckey, ref_datum.triumph_cost))
 		triumph_adjust(ref_datum.triumph_cost*-1, C.ckey, "triumph buy: [ref_datum.type]")
 
 		var/datum/triumph_buy/stick_it_in = new ref_datum.type
@@ -121,8 +120,7 @@ SUBSYSTEM_DEF(triumphs)
 	This occurs when you try to unbuy a triumph condition and removes it
 */
 /datum/controller/subsystem/triumphs/proc/attempt_to_unbuy_triumph_condition(client/C, datum/triumph_buy/pull_it_out)
-	var/triumph_amount = get_triumphs(C.ckey) - pull_it_out.triumph_cost
-	if(triumph_amount >= 0)
+	if(can_afford(C.ckey, pull_it_out.triumph_cost))
 		triumph_adjust(pull_it_out.triumph_cost*-1, C.ckey, "triumph unbuy: [pull_it_out.type]")
 
 		// Give the person who originally bought it a 50% refund
@@ -225,6 +223,12 @@ SUBSYSTEM_DEF(triumphs)
 	rustg_file_write(encoded, target_file)
 	return TRUE
 
+/datum/controller/subsystem/triumphs/proc/can_afford(target_ckey, cost)
+	if(get_triumphs(target_ckey) >= cost)
+		return TRUE
+	var/client/spender = GLOB.directory[target_ckey]
+	return !!spender?.testing_bypass(TESTING_BYPASS_TRIUMPHS)
+
 /datum/controller/subsystem/triumphs/proc/triumph_adjust(amt, target_ckey)
 	if(!target_ckey || !amt)
 		return
@@ -232,6 +236,10 @@ SUBSYSTEM_DEF(triumphs)
 		get_triumphs(target_ckey)
 	if(!(target_ckey in triumph_amount_cache))
 		return
+	if(amt < 0 && triumph_amount_cache[target_ckey] + amt < 0)
+		var/client/spender = GLOB.directory[target_ckey]
+		if(spender?.testing_bypass(TESTING_BYPASS_TRIUMPHS))
+			return
 	triumph_amount_cache[target_ckey] += amt
 	save_triumphs(target_ckey, triumph_amount_cache[target_ckey])
 

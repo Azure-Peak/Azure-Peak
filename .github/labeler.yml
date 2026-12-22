@@ -51,3 +51,12 @@ Donator:
   - changed-files:
       - any-glob-to-any-file:
           - code/datums/loadout/loadout_donators.dm
+
+Binary Change:
+  - changed-files:
+      - any-glob-to-any-file:
+          - '**/*.dll'
+          - '**/*.so'
+          - '**/*.exe'
+          - '**/*.pdb'
+          - '**/*.dylib'

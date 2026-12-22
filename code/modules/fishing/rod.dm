@@ -188,7 +188,7 @@
 
 		return
 	else
-		var/obj/totake = input(user, "What will you take off?", "[src.name]") as obj in attacheditems
+		var/obj/totake = tgui_input_list(user, "What will you take off?", "[src.name]", attacheditems)
 		if(!totake)
 			return
 		if(totake == baited)
@@ -339,7 +339,7 @@
 	if(fishing_line)
 		QDEL_NULL(fishing_line)
 	var/beam_color = line?.line_color || default_line_color
-	fishing_line = new(firer, target, icon_state = "fishing_line", beam_color = beam_color, emissive = FALSE, override_target_pixel_y = target_py, time = INFINITY, render_on_z_levels = TRUE)
+	fishing_line = new(firer, target, icon_state = "fishing_line", beam_color = beam_color, emissive = FALSE, override_target_pixel_y = target_py, time = INFINITY, render_on_z_levels = TRUE, beam_plane = GAME_PLANE_FOV_HIDDEN)
 	fishing_line.lefthand = !(firer.get_held_index_of_item(src) % 2)
 	RegisterSignal(fishing_line, COMSIG_BEAM_BEFORE_DRAW, PROC_REF(check_los))
 	RegisterSignal(fishing_line, COMSIG_QDELETING, PROC_REF(clear_line))

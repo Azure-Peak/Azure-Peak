@@ -155,6 +155,8 @@
 				do_crit = TRUE
 	if(do_crit && get_damage() <= (max_damage * CRIT_DISMEMBER_DAMAGE_THRESHOLD)) //No crits unless the limb is at 90%+ damage.
 		do_crit = FALSE
+	if(istype(weapon) && HAS_TRAIT(owner, TRAIT_IRON_WEAK) && weapon.is_iron())
+		dam *= 1.2 // a flat damage bonus would benefit swiftspamming overbearingly so we just do a little multiplier
 	if(user)
 		if(user.goodluck(2))
 			dam += 10
@@ -174,6 +176,8 @@
 		var/sundering = HAS_TRAIT(owner, TRAIT_SILVER_WEAK) && istype(weapon) && weapon?.is_silver && psyblessed?.is_blessed
 		var/crit_attempt = try_crit(sundering ? BCLASS_SUNDER : bclass, dam, user, zone_precise, silent, crit_message)
 		if(crit_attempt)
+			if(istype(crit_attempt, /datum/wound))
+				SEND_SIGNAL(owner, COMSIG_LIVING_CRIT_TAKEN, user)
 			if((bclass in GLOB.gore_bclasses) && istype(crit_attempt, /datum/wound))
 				owner.blood_squirt()
 			if(bclass == BCLASS_BURN && user && user != owner)

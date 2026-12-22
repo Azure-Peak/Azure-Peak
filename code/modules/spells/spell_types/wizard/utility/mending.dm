@@ -10,7 +10,10 @@
 	click_to_activate = TRUE
 	self_cast_possible = TRUE
 	cast_range = SPELL_RANGE_GROUND
-	charge_required = FALSE
+	charge_required = TRUE
+	channel_cast = TRUE
+	charge_time = 4 SECONDS
+	charge_swingdelay_type = SWINGDELAY_CANCEL
 
 	primary_resource_type = SPELL_COST_STAMINA
 	primary_resource_cost = SPELLCOST_CANTRIP
@@ -26,7 +29,7 @@
 
 	point_cost = 3
 
-	spell_requirements = SPELL_REQUIRES_NO_ANTIMAGIC | SPELL_REQUIRES_HUMAN | SPELL_REQUIRES_SAME_Z
+	spell_requirements = SPELL_REQUIRES_NO_ANTIMAGIC | SPELL_REQUIRES_HUMAN | SPELL_REQUIRES_SAME_Z | SPELL_REQUIRES_NO_MOVE
 
 	var/repair_percent = 0.20
 	var/int_bonus = 0.00
@@ -92,15 +95,6 @@
 	if(istype(cast_on, /obj/item))
 		var/obj/item/I = cast_on
 
-		user.visible_message(
-			span_warning("[user] begins to concentrate on [I]..."),
-			span_notice("I begin to concentrate on [I]...")
-		)
-
-		if(!do_after(user, 4 SECONDS, TRUE, I, TRUE))
-			to_chat(user, span_warning("My concentration breaks! I could not repair [I]."))
-			return FALSE
-
 		repair_percent = initial(repair_percent)
 		int_bonus = CLAMP((user.STAINT * 0.01), 0.01, 0.9)
 		repair_percent += int_bonus
@@ -123,15 +117,6 @@
 	// MOB PATH
 	if(istype(cast_on, /mob/living))
 		var/mob/living/M = cast_on
-
-		user.visible_message(
-			span_warning("[user] begins to concentrate on [M]..."),
-			span_notice("I begin to concentrate on [M]...")
-		)
-
-		if(!do_after(user, 4 SECONDS, TRUE, M, TRUE))
-			to_chat(user, span_warning("My concentration breaks!"))
-			return FALSE
 
 		// IRONMAN HEAL
 		if(HAS_TRAIT(M, TRAIT_IRONMAN))

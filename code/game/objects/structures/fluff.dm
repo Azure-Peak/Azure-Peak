@@ -203,6 +203,17 @@
 		return 0
 	return 1
 
+/obj/structure/fluff/railing/CanAStarPass(ID, to_dir, caller)
+	var/atom/movable/walker = caller
+	if(!istype(walker) || !walker.ai_controller || walker.ai_controller.can_climb_structures)
+		return ..()
+	if(icon_state == "woodrailing" && (dir in CORNERDIRS))
+		if(to_dir & dir)
+			return FALSE
+	else if(to_dir == dir)
+		return FALSE
+	return ..()
+
 /obj/structure/fluff/railing/proc/on_exit(datum/source, atom/movable/leaving, atom/new_location)
 	SIGNAL_HANDLER
 
@@ -589,6 +600,7 @@
 
 /obj/structure/bars/pipe
 	name = "bronze pipe"
+	jump_landing_sound = 'sound/foley/jumpland/metalland.ogg'
 	desc = "Bronze pipework. Plumbing was once a more ubiquitous technology than it is now."
 	icon_state = "pipe"
 	density = FALSE
@@ -753,7 +765,6 @@
 	desc = "It's a sign! It seems to be pointing somewhere."
 	icon = 'icons/roguetown/misc/structure.dmi'
 	icon_state = "shitsign"
-	density = TRUE
 	anchored = TRUE
 	layer = ABOVE_MOB_LAYER
 	plane = GAME_PLANE_UPPER
@@ -1575,19 +1586,9 @@
 				return TRUE
 	..()
 
-/obj/structure/fluff/statue/evil
-	name = "idol"
-	desc = "A statue built to the robber-god, Matthios, who stole the gift of fire from the underworld. It is said that he grants the wishes of those pagan bandits (free folk) who feed him money and valuable metals."
-	icon_state = "evilidol"
-	icon = 'icons/roguetown/misc/structure.dmi'
-// What items the idol will accept
-	var/treasuretypes = list(
-		/obj/item/roguecoin,
+GLOBAL_LIST_INIT(offering_treasure_types, list(
 		/obj/item/roguegem,
 		/obj/item/clothing/ring,
-		/obj/item/ingot/gold,
-		/obj/item/ingot/silver,
-		/obj/item/ingot/blacksteel,
 		/obj/item/clothing/neck/roguetown/psicross,
 		/obj/item/reagent_containers/glass/cup,
 		/obj/item/candle/gold,
@@ -1627,7 +1628,27 @@
 		/obj/item/reagent_containers/glass/bucket/pot/carved,
 		/obj/item/clothing/mask/rogue/facemask/carved,
 		/obj/item/cooking/platter/carved,
-		/obj/item/reagent_containers/lux
+		/obj/item/reagent_containers/lux,
+		/obj/item/forgeable,
+		/obj/item/clothing/neck/roguetown/skullamulet,
+		/obj/item/clothing/neck/roguetown/ornateamulet
+))
+
+/obj/structure/fluff/statue/evil
+	name = "idol"
+	desc = "A statue built to the robber-god, Matthios, who stole the gift of fire from the underworld. It is said that he grants the wishes of those pagan bandits (free folk) who feed him money and valuable metals."
+	icon_state = "evilidol"
+	icon = 'icons/roguetown/misc/structure.dmi'
+// What items the idol will accept
+	var/treasuretypes
+
+/obj/structure/fluff/statue/evil/Initialize(mapload)
+	. = ..()
+	treasuretypes = GLOB.offering_treasure_types + list(
+		/obj/item/roguecoin,
+		/obj/item/ingot/gold,
+		/obj/item/ingot/silver,
+		/obj/item/ingot/blacksteel,
 	)
 
 /obj/structure/fluff/statue/evil/attackby(obj/item/W, mob/user, params)
@@ -1900,9 +1921,9 @@
 					// lists are objects, so alterations maid to the list in a spawn()ed proc will affect the state of the main function
 					// we will use this trick several more times in this function
 					spawn(0)
-						consent["groom"] = input(thegroom, "Do you want to marry [thebride]?") as anything in list("Yes", "No")
+						consent["groom"] = tgui_input_list(thegroom, "Do you want to marry [thebride]?", "make your choice", list("Yes", "No"))
 					spawn(0)
-						consent["bride"] = input(thebride, "Do you want to marry [thegroom]?") as anything in list("Yes", "No")
+						consent["bride"] = tgui_input_list(thebride, "Do you want to marry [thegroom]?", "make your choice", list("Yes", "No"))
 
 					for(var/i in 1 to MARRIAGE_PROMPTS_TIMEOUT)
 						if(consent["groom"] && consent["bride"])
@@ -1921,11 +1942,9 @@
 					// setting last names in code is always going to be a buggy mess idk why anyone even tried? we can just prompt them
 					var/list/names = list("groom" = FALSE, "bride" = FALSE)
 					spawn(0)
-						var/gname = input(thegroom, "What would you like your new name to be (leave blank to leave your name unchanged)?")
-						names["groom"] = (gname || thegroom.real_name)
+						names["groom"] = prompt_marriage_name(thegroom, "What would you like your new name to be (leave blank to leave your name unchanged)?")
 					spawn(0)
-						var/bname = input(thebride, "What would you like your new name to be (leave blank to leave your name unchanged)?")
-						names["bride"] = (bname || thebride.real_name)
+						names["bride"] = prompt_marriage_name(thebride, "What would you like your new name to be (leave blank to leave your name unchanged)?")
 
 					for(var/i in 1 to MARRIAGE_PROMPTS_TIMEOUT)
 						if(names["groom"] && names["bride"])
@@ -1937,13 +1956,13 @@
 							return ..()
 
 					consent = list("groom" = FALSE, "bride" = FALSE)
-					to_chat(participants, span_green("[thegroom.real_name] will become [names["groom"]].\n[thebride.real_name] will become [names["bride"]].\n\nIs this acceptable?"))
+					to_chat(participants, span_green("[html_encode(thegroom.real_name)] will become [html_encode(names["groom"])].\n[html_encode(thebride.real_name)] will become [html_encode(names["bride"])].\n\nIs this acceptable?"))
 
 					// need to give a confirm in case one of them misinputs or the names look ugly next to each other or something
 					spawn(0)
-						consent["groom"] = input(thegroom, "Are these names acceptable?") as anything in list("Yes", "No")
+						consent["groom"] = tgui_input_list(thegroom, "Are these names acceptable?", "make your choice", list("Yes", "No"))
 					spawn(0)
-						consent["bride"] = input(thebride, "Are these names acceptable?") as anything in list("Yes", "No")
+						consent["bride"] = tgui_input_list(thebride, "Are these names acceptable?", "make your choice", list("Yes", "No"))
 
 					for(var/i in 1 to MARRIAGE_PROMPTS_TIMEOUT)
 						if(consent["groom"] && consent["bride"])
@@ -1959,8 +1978,10 @@
 						A.busy = FALSE
 						return ..()
 
-					thegroom.change_name(names["groom"])
-					thebride.change_name(names["bride"])
+					if(!thegroom.change_name(names["groom"]))
+						names["groom"] = thegroom.real_name
+					if(!thebride.change_name(names["bride"]))
+						names["bride"] = thebride.real_name
 
 					thegroom.marriedto = thebride.real_name
 					thebride.marriedto = thegroom.real_name
@@ -1975,6 +1996,18 @@
 	return ..()
 
 #undef MARRIAGE_PROMPTS_TIMEOUT
+
+/// Prompts a betrothed until a valid character name is entered; blank/cancel keeps the current name.
+/proc/prompt_marriage_name(mob/living/carbon/human/who, prompt)
+	while(!QDELETED(who))
+		var/entered = input(who, prompt, "Marriage") as text|null
+		if(!entered)
+			return who.real_name
+		var/clean_name = reject_bad_name(entered, max_length = MAX_NAME_LEN)
+		if(clean_name)
+			return clean_name
+		to_chat(who, span_warning("Invalid name. Use 2-[MAX_NAME_LEN] characters: letters, spaces, -, ', . or ,."))
+	return null
 
 /obj/structure/fluff/psycross/copper/Destroy()
 	addomen("psycross")

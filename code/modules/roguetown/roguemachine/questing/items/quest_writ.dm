@@ -142,7 +142,7 @@ GLOBAL_LIST_EMPTY(quest_scrolls)
 	return null
 
 /obj/item/quest_writ/proc/target_whisper()
-	if(!assigned_quest || assigned_quest.complete)
+	if(!assigned_quest || assigned_quest.complete || !assigned_quest.scroll_whispers)
 		return
 	var/mob/living/quest_bearer = get_carrying_bearer()
 	if(opened && quest_bearer)
@@ -269,6 +269,7 @@ GLOBAL_LIST_EMPTY(quest_scrolls)
 	data["faction_name_singular"] = F?.name_singular
 	data["faction_name_plural"] = F?.name_plural
 	data["faction_progress_noun"] = F?.progress_noun || "foes"
+	data["faction_patron"] = F?.patron_name
 	data["crimes"] = Q.rolled_crimes
 	data["sacral_invoked"] = Q.sacral_hook
 	data["oath_breach"] = Q.oath_breach
@@ -307,13 +308,22 @@ GLOBAL_LIST_EMPTY(quest_scrolls)
 	data["fellowship_split"] = assigned_quest.fellowship_split_payout || assigned_quest.holder_fellowship_splits()
 	data["fellowship_threat_pct"] = round((assigned_quest.fellowship_threat_mult - 1) * 100)
 	data["fellowship_reward_pct"] = round((assigned_quest.fellowship_reward_mult - 1) * 100)
-	data["veteran"] = assigned_quest.veteran
-	data["veteran_threat_pct"] = round((QUEST_VETERAN_THREAT_MULT - 1) * 100)
+	data["proclaimed"] = assigned_quest.proclaimed && assigned_quest.proclamation_threat_mult() > 1
+	data["proclamation_threat_pct"] = round((QUEST_PROCLAMATION_THREAT_MULT - 1) * 100)
 	data["progress_current"] = assigned_quest.progress_current
 	data["complete"] = assigned_quest.complete
 	data["levy_exempt"] = assigned_quest.levy_exempt
 	assigned_quest.populate_scroll_ui_data(data)
 	return data
+
+/obj/item/quest_writ/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
+	. = ..()
+	if(.)
+		return
+	if(action == "call_wave")
+		var/datum/quest/kill/blockade_defense/blockade_quest = assigned_quest
+		if(istype(blockade_quest))
+			return blockade_quest.call_next_wave(usr)
 
 /obj/item/quest_writ/proc/update_quest_text()
 	SStgui.update_uis(src)
@@ -324,7 +334,7 @@ GLOBAL_LIST_EMPTY(quest_scrolls)
 	update_compass(user)
 	return last_compass_direction ? TRUE : FALSE
 
-/obj/item/quest_writ/proc/update_compass(mob/user)
+/obj/item/quest_writ/proc/update_compass(mob/user, turf/target_turf)
 	if(!assigned_quest || assigned_quest.complete)
 		return
 
@@ -337,7 +347,7 @@ GLOBAL_LIST_EMPTY(quest_scrolls)
 	last_compass_direction = " Searching for target..."
 	last_z_level_hint = ""
 
-	var/turf/target_turf = assigned_quest.get_target_location()
+	target_turf ||= assigned_quest.get_target_location()
 	if(!target_turf)
 		last_compass_direction = " nowhere to be found"
 		last_z_level_hint = ""

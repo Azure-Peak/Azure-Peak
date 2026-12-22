@@ -37,7 +37,7 @@
 	job = "Drow Scourge"
 	statpack = /datum/npc_statpack/light/t4
 	traits = list(TRAIT_BADTRAINER)
-	skills = list(/datum/skill/combat/whipsflails = SKILL_LEVEL_MASTER)
+	skills = list(/datum/skill/combat/whipsflails = SKILL_LEVEL_EXPERT)
 	loadouts = list(
 		/datum/npc_loadout/armor/light/drow,
 		/datum/npc_loadout/kit/drow_flavor/scourge,
@@ -48,7 +48,7 @@
 	name = "Drow Drider"
 	job = "Drow Drider"
 	statpack = /datum/npc_statpack/light/t4
-	stat_modifiers = list("strength" = 3, "speed" = 2, "constitution" = 7)
+	stat_modifiers = list("strength" = 3, "constitution" = 2)
 	traits = list(TRAIT_BADTRAINER)
 	skills = list(/datum/skill/misc/climbing = SKILL_LEVEL_MASTER)
 	taur_type = /obj/item/bodypart/taur/spider/drider
@@ -174,6 +174,14 @@
 
 /datum/npc_loadout/weapon/drow_scourge
 	r_hand = /obj/item/rogueweapon/whip/spiderwhip
+	beltl = /obj/item/rogueweapon/huntingknife/idagger/steel/elvish
+	beltr = /obj/item/flashlight/flare/torch/lantern/prelit
+	backl = /obj/item/storage/backpack/rogue/satchel/black
+	backpack_contents = list(
+		/obj/item/reagent_containers/glass/bottle/waterskin/water,
+		/obj/item/reagent_containers/glass/bottle/alchemical/healthpot,
+		/obj/item/natural/whetstone,
+	)
 
 /datum/npc_loadout/weapon/drow_drider
 	traits = list(TRAIT_DUALWIELDER)

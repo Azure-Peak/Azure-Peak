@@ -37,6 +37,10 @@
 		"Sewing Kit" =	/obj/item/repair_kit,
 		"Armor Plates" =	/obj/item/repair_kit/metal,
 	) // there's no money on purpose, because I think it's funny.
+	subclass_choices = list(
+		/datum/class_choice/freeblade_weapon,
+		/datum/class_choice/freeblade_armor,
+	)
 
 /datum/outfit/job/roguetown/wretch/freeblade/pre_equip(mob/living/carbon/human/H)
 	..()
@@ -54,31 +58,32 @@
 		/obj/item/rogueweapon/huntingknife/idagger/steel/parrying = 1
 		)
 	if(H.mind)
-		var/weapons = list("The Aristocrat's Choice","An Etruscan's Finesse", "A Southerner's Versatility")
-		var/weapon_choice = input(H, "HOW WILL YOU BE ARMED?", "TAKE UP ARMS") as anything in weapons
-		var/armors = list ("IN BRAZEN GLORY", "AS ANY OTHER MAN")
-		var/armor_choice = input(H, "HOW WILL YOU BE OUTFITTED?", "TAKE UP ARMOR") as anything in armors
+		wanted_bounty = new /datum/wanted_bounty/wretch(H)
 
-		switch(weapon_choice)
-			if("The Aristocrat's Choice")
-				r_hand = /obj/item/rogueweapon/sword/long/matthios
-			if("An Etruscan's Finesse")
-				r_hand = /obj/item/rogueweapon/sword/rapier/vaquero
-			if ("A Southerner's Versatility")
-				r_hand = /obj/item/rogueweapon/sword/sabre
+/datum/class_choice/freeblade_weapon
+	name = "Weapon"
+	options = list(
+		"The Aristocrat's Choice" = list("r_hand" = /obj/item/rogueweapon/sword/long/matthios, "desc" = "Longsword (Emancipator)"),
+		"An Etruscan's Finesse" = list("r_hand" = /obj/item/rogueweapon/sword/rapier/vaquero, "desc" = "Cup-hilt rapier"),
+		"A Southerner's Versatility" = list("r_hand" = /obj/item/rogueweapon/sword/sabre, "desc" = "Sabre"),
+	)
 
-		switch(armor_choice)
-			if("IN BRAZEN GLORY")
-				armor = /obj/item/clothing/suit/roguetown/armor/plate/cuirass/fluted/grinning
-				head = /obj/item/clothing/head/roguetown/helmet/sallet/visored/grinning
-				neck = /obj/item/clothing/neck/roguetown/bevor
-				wrists = /obj/item/clothing/wrists/roguetown/bracers/jackchain/alloyed
-				belt = /obj/item/storage/belt/rogue/leather/plaquegold
-			if("AS ANY OTHER MAN")
-				armor = /obj/item/clothing/suit/roguetown/armor/plate/cuirass/fluted
-				head = /obj/item/clothing/head/roguetown/helmet/sallet
-				mask = /obj/item/clothing/mask/rogue/facemask/steel
-				neck = /obj/item/clothing/neck/roguetown/chaincoif/full
-				wrists = /obj/item/clothing/wrists/roguetown/bracers/jackchain
-				belt = /obj/item/storage/belt/rogue/leather/steel/tasset
-		wretch_select_bounty(H)
+/datum/class_choice/freeblade_armor
+	name = "Armor"
+	options = list(
+		"IN BRAZEN GLORY" = list(
+			"armor" = /obj/item/clothing/suit/roguetown/armor/plate/cuirass/fluted/grinning,
+			"head" = /obj/item/clothing/head/roguetown/helmet/sallet/visored/grinning,
+			"neck" = /obj/item/clothing/neck/roguetown/bevor,
+			"wrists" = /obj/item/clothing/wrists/roguetown/bracers/jackchain/alloyed,
+			"belt" = /obj/item/storage/belt/rogue/leather/plaquegold,
+		),
+		"AS ANY OTHER MAN" = list(
+			"armor" = /obj/item/clothing/suit/roguetown/armor/plate/cuirass/fluted,
+			"head" = /obj/item/clothing/head/roguetown/helmet/sallet,
+			"mask" = /obj/item/clothing/mask/rogue/facemask/steel,
+			"neck" = /obj/item/clothing/neck/roguetown/chaincoif/full,
+			"wrists" = /obj/item/clothing/wrists/roguetown/bracers/jackchain,
+			"belt" = /obj/item/storage/belt/rogue/leather/steel/tasset,
+		),
+	)
