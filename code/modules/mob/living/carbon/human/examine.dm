@@ -1010,7 +1010,7 @@
 	var/last = 1
 	while(styling_tag.Find(text, last))
 		out += copytext(text, last, styling_tag.index)
-		last = styling_tag.next
+		last = styling_tag.index + length(styling_tag.match)
 		if(LOWER_TEXT(styling_tag.group[2]) != "span")
 			continue
 		if(!styling_tag.group[1])
