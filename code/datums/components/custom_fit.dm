@@ -12,7 +12,8 @@
 	gear.name = "[ITEM_QUALITY_PREFIX_CUSTOM_FIT] [gear.name]"
 	var/fit_line = "Custom-fit for its (now deceased) wearer."
 	gear.desc = gear.desc ? "[gear.desc] [fit_line]" : fit_line
-	gear.sellprice = CUSTOM_FIT_SELLPRICE
+	gear.sellprice = 0
+	gear.static_price = TRUE
 	gear.smeltresult = /obj/item/natural/ash
 	if(gear.salvage_result)
 		gear.salvage_result = /obj/item/natural/ash

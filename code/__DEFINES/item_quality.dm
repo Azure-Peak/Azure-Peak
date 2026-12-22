@@ -26,7 +26,6 @@
 
 #define ITEM_QUALITY_PREFIX_SHODDY		"shoddy"
 #define ITEM_QUALITY_PREFIX_CUSTOM_FIT	"custom-fit"
-#define CUSTOM_FIT_SELLPRICE			10
 #define ITEM_QUALITY_PREFIX_RUINED		"ruined"
 #define ITEM_QUALITY_PREFIX_AWFUL		"awful"
 #define ITEM_QUALITY_PREFIX_CRUDE		"crude"
