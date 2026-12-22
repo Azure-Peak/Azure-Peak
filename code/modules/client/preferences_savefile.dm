@@ -509,8 +509,13 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 		return library
 	for(var/i in 1 to min(length(saved), LOADOUT_LIBRARY_SIZE))
 		var/list/entry = saved[i]
-		if(islist(entry) && istext(entry["name"]) && islist(entry["items"]))
-			library[i] = entry
+		if(!islist(entry) || !istext(entry["name"]) || !islist(entry["items"]))
+			continue
+		var/list/items = entry["items"]
+		for(var/item_name in items)
+			if(!(item_name in GLOB.loadout_items_by_name))
+				items -= item_name
+		library[i] = entry
 	return library
 
 /datum/preferences/proc/save_loadout_library(list/library)

@@ -1,4 +1,4 @@
-import { type CSSProperties, useState } from 'react';
+import { type CSSProperties, useEffect, useRef, useState } from 'react';
 import {
   Box,
   DmIcon,
@@ -50,6 +50,7 @@ type LoadoutItem = {
 const ITEM_ICON_SIZE = '32px';
 const ALL_CATEGORY = 'All';
 const SAVED_VIEW = 'Saved Loadouts';
+const REMOVED_MEMORY = 5;
 const CATEGORY_SIDEBAR_WIDTH = '150px';
 const WINDOW_WIDTH = 900;
 const WINDOW_HEIGHT = 600;
@@ -626,6 +627,9 @@ const DyeBar = (props: {
   const { act, data } = useBackend<Data>();
   const { brush_color, can_undo } = data;
   const brush = brush_color?.toLowerCase();
+  const channels = DYE_CHANNELS.filter(
+    ({ channel }) => (targets[channel] || []).length > 0,
+  );
 
   return (
     <div style={dyeBarStyle}>
@@ -670,12 +674,11 @@ const DyeBar = (props: {
           ))}
         </>
       )}
-      <span style={{ ...dyeLabelStyle, marginLeft: '8px' }}>Mass Color</span>
-      {DYE_CHANNELS.map(({ channel, label }) => {
-        const names = targets[channel] || [];
-        if (!names.length) {
-          return null;
-        }
+      {channels.length > 0 && (
+        <span style={{ ...dyeLabelStyle, marginLeft: '8px' }}>Mass Color</span>
+      )}
+      {channels.map(({ channel, label }) => {
+        const names = targets[channel];
         return (
           <button
             key={channel}
@@ -790,6 +793,47 @@ const SavedLoadoutsTable = () => {
   );
 };
 
+type RemovedMeta = Pick<
+  SelectedItem,
+  'color' | 'detail_color' | 'altdetail_color' | 'custom_name' | 'custom_desc'
+>;
+
+const useRemovedMemory = (selected: SelectedItem[]) => {
+  const previous = useRef(selected);
+  const memory = useRef(new Map<string, RemovedMeta>());
+
+  useEffect(() => {
+    const current = new Set(selected.map((s) => s.name));
+    for (const name of current) {
+      memory.current.delete(name);
+    }
+    for (const item of previous.current) {
+      if (current.has(item.name)) {
+        continue;
+      }
+      const meta: RemovedMeta = {
+        color: item.color,
+        detail_color: item.detail_color,
+        altdetail_color: item.altdetail_color,
+        custom_name: item.custom_name,
+        custom_desc: item.custom_desc,
+      };
+      if (Object.values(meta).some(Boolean)) {
+        memory.current.set(item.name, meta);
+      }
+    }
+    for (const name of memory.current.keys()) {
+      if (memory.current.size <= REMOVED_MEMORY) {
+        break;
+      }
+      memory.current.delete(name);
+    }
+    previous.current = selected;
+  }, [selected]);
+
+  return memory.current;
+};
+
 const LoadoutDisplay = () => {
   const [search, setSearch] = useState('');
   const [activeCategory, setActiveCategory] = useState('');
@@ -798,6 +842,7 @@ const LoadoutDisplay = () => {
   const [selectedFirst, setSelectedFirst] = useState(false);
 
   const { act, data } = useBackend<Data>();
+  const removedMemory = useRemovedMemory(data.selected);
   const {
     categories,
     items,
@@ -920,9 +965,7 @@ const LoadoutDisplay = () => {
           onClick={() => setPreviewText(!previewText)}
         />
       </div>
-      {selected.length > 0 && (
-        <DyeBar outfitColors={outfitColors} targets={dyeTargets} />
-      )}
+      <DyeBar outfitColors={outfitColors} targets={dyeTargets} />
 
       <div style={{ display: 'flex', flex: 1, minHeight: 0 }}>
         <div style={sidebarStyle}>
@@ -998,7 +1041,14 @@ const LoadoutDisplay = () => {
                       background: isSelected ? CARD_BG : undefined,
                       userSelect: 'none',
                     }}
-                    onClick={() => act('toggle_item', { name: item.name })}
+                    onClick={() =>
+                      act('toggle_item', {
+                        name: item.name,
+                        restore: isSelected
+                          ? undefined
+                          : removedMemory.get(item.name),
+                      })
+                    }
                   >
                     <Table.Cell py={0.4}>
                       <Box
@@ -1113,6 +1163,10 @@ const LoadoutDisplay = () => {
           <div style={noteStyle}>
             Free loadout items cannot be sold, smelted, or salvaged. Triumph
             items are exempt.
+          </div>
+          <div style={noteStyle}>
+            Descriptions from the last {REMOVED_MEMORY} removed items are kept
+            until you close this window.
           </div>
         </div>
         <button

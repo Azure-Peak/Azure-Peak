@@ -142,16 +142,31 @@
 		return null
 	return index
 
+/datum/loadout_menu/proc/pack_meta(list/meta)
+	var/list/raw = list()
+	if(islist(meta))
+		for(var/key in saved_meta_keys)
+			if(meta[key])
+				raw[key] = meta[key]
+	return raw
+
+/datum/loadout_menu/proc/build_meta(datum/loadout_item/LI, list/raw)
+	var/list/meta = list()
+	if(!islist(raw))
+		return meta
+	for(var/channel in color_channel_keys)
+		var/meta_key = color_channel_keys[channel]
+		var/saved_color = sanitize_hexcolor(raw[meta_key], 6, TRUE, null, TRUE)
+		if(saved_color && has_channel(LI, channel))
+			meta[meta_key] = saved_color
+	apply_custom_name(meta, raw["custom_name"])
+	apply_custom_desc(meta, raw["custom_desc"])
+	return meta
+
 /datum/loadout_menu/proc/pack_saved_loadout(loadout_name)
 	var/list/items = list()
 	for(var/item_name in gear_list)
-		var/list/meta = gear_list[item_name]
-		var/list/raw = list()
-		if(islist(meta))
-			for(var/key in saved_meta_keys)
-				if(meta[key])
-					raw[key] = meta[key]
-		items[item_name] = raw
+		items[item_name] = pack_meta(gear_list[item_name])
 	return list("name" = loadout_name, "items" = items)
 
 /datum/loadout_menu/proc/unpack_saved_loadout(list/saved)
@@ -168,17 +183,7 @@
 			dropped += item_name
 			continue
 		spent += LI.cost
-		var/list/raw = items[item_name]
-		var/list/meta = list()
-		if(islist(raw))
-			for(var/channel in color_channel_keys)
-				var/meta_key = color_channel_keys[channel]
-				var/saved_color = sanitize_hexcolor(raw[meta_key], 6, TRUE, null, TRUE)
-				if(saved_color && has_channel(LI, channel))
-					meta[meta_key] = saved_color
-			apply_custom_name(meta, raw["custom_name"])
-			apply_custom_desc(meta, raw["custom_desc"])
-		new_gear[item_name] = meta
+		new_gear[item_name] = build_meta(LI, items[item_name])
 	gear_list = new_gear
 	return dropped
 
@@ -340,7 +345,7 @@
 				return TRUE
 			var/datum/loadout_item/LI = GLOB.loadout_items_by_name[item_name]
 			if(can_use_item(LI) && gear_cost(gear_list) + LI.cost <= max_points())
-				gear_list[item_name] = list()
+				gear_list[item_name] = build_meta(LI, params["restore"])
 			return TRUE
 
 		if("set_color")
