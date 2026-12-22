@@ -236,7 +236,7 @@ GLOBAL_LIST_INIT(ministry_charters, list(
 
 /obj/structure/roguemachine/ministry_bureau
 	name = "ministerial bureau"
-	desc = "An esoteric machine for recording and officiating ministerial appointments. A councillor with a sponsor may claim an office here. Ten zenarii can be inserted to replace a pair of signet rings."
+	desc = "An esoteric machine for recording and officiating ministerial appointments. A councillor with a sponsor may claim an office here."
 	icon_state = "ministry"
 	icon = 'icons/roguetown/misc/machines.dmi'
 	density = TRUE
