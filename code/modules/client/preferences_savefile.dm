@@ -540,6 +540,7 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	S["clothes_pref"]		>> clothes_pref
 	S["voice_type"]			>> voice_type
 	S["voice_pack"]			>> voice_pack
+	S["custom_voice_lines"]	>> custom_voice_lines
 	S["estate_region"]		>> estate_region
 	S["political_faction"]	>> political_faction
 	S["nickname"]			>> nickname
@@ -756,6 +757,7 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	clothes_pref	= sanitize_inlist(clothes_pref, GLOB.clothespref_list, CLOTHES_M)
 	voice_type		= sanitize_inlist(voice_type, GLOB.voice_types_list, VOICE_TYPE_MASC)
 	voice_pack		= sanitize_inlist(voice_pack, GLOB.voice_packs_list, VOICE_PACK_DEFAULT)
+	validate_custom_voice_lines()
 	if(!estate_choice_name(estate_region))
 		estate_region	= TRADE_REGION_KINGSFIELD
 	political_faction	= sanitize_inlist(political_faction, GLOB.political_factions, POLITICAL_FACTION_NEUTRAL)
@@ -967,6 +969,7 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	WRITE_FILE(S["examine_theme"] , examine_theme)
 	WRITE_FILE(S["voice_type"] , voice_type)
 	WRITE_FILE(S["voice_pack"] , voice_pack)
+	WRITE_FILE(S["custom_voice_lines"] , custom_voice_lines)
 	WRITE_FILE(S["estate_region"] , estate_region)
 	WRITE_FILE(S["political_faction"] , political_faction)
 	WRITE_FILE(S["pronouns"] , pronouns)

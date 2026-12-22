@@ -6,14 +6,22 @@ import { Box, Button, Modal, Section } from 'tgui-core/components';
 export type PopupProps = {
   title: ReactNode;
   disableScroll?: boolean;
+  onClose?: () => void;
 } & Pick<ComponentProps<typeof Modal>, 'width' | 'height'>;
 
 export const PrefPopup = (props: PropsWithChildren<PopupProps>) => {
   const [, setPopup] = usePopupId();
-  const { title, disableScroll, width, height, children } = props;
+  const {
+    title,
+    disableScroll,
+    onClose = () => setPopup(null),
+    width,
+    height,
+    children,
+  } = props;
 
   return (
-    <Modal onEscape={() => setPopup(null)}>
+    <Modal onEscape={onClose}>
       <Section
         fill
         scrollable={!disableScroll}
@@ -26,7 +34,7 @@ export const PrefPopup = (props: PropsWithChildren<PopupProps>) => {
             fluid
             icon="times"
             className="PreferencesMenu__Popup__Close"
-            onClick={() => setPopup(null)}
+            onClick={onClose}
           />
         }
       >
