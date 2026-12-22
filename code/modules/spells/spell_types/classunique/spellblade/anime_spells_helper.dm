@@ -44,9 +44,7 @@ without going through the click pipeline, so spells can deliver weapon-style str
 				target.show_ranged_accuracy_fail(user, aimed_zone, def_zone, roll_out)
 	// exact_zone bypasses the roll entirely, striking precisely where the caster aimed.
 	else if(!exact_zone && def_zone != BODY_ZONE_CHEST && isliving(target))
-		// A bound weapon carries arcyne as its own skill, so Bind Armament transfers accuracy onto it.
-		var/datum/skill/accuracy_skill = weapon?.associated_skill || /datum/skill/combat/arcyne
-		var/accuracy_bonus = user.get_skill_level(accuracy_skill) * 8
+		var/accuracy_bonus = user.get_wskill(weapon, /datum/skill/combat/arcyne) * 8
 		switch(blade_class)
 			if(BCLASS_STAB)
 				accuracy_bonus += 10
