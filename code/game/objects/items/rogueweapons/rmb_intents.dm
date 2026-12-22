@@ -270,10 +270,10 @@
 		playsound(user, 'sound/combat/marked_step_simple.ogg', 100, TRUE)
 		return
 
-	H.energy_add(-(H.max_energy / 20)) // 5% of blue.
+	H.energy_add(-(H.max_energy / 16.6)) // ~6% of blue.
 	playsound(user, 'sound/combat/marked_step_init.ogg', 100, TRUE)
 	if(!origin.GetComponent(/datum/component/active_evade))
-		origin.AddComponent(/datum/component/active_evade, user)
+		origin.AddComponent(/datum/component/active_evade, user, (dodge_variant ? null : TRUE))
 	if(!move_destination.GetComponent(/datum/component/active_evade))
 		move_destination.AddComponent(/datum/component/active_evade, user)
 

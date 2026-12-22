@@ -1,6 +1,6 @@
 /datum/component/active_evade
 	var/slow_dur = 1.5 SECONDS
-	var/turf_duration = 10 SECONDS
+	var/turf_duration = 11 SECONDS
 	var/turf/parent_turf
 
 	/// Everyone sees this icon
@@ -11,11 +11,13 @@
 	var/mob/living/carbon/human/howner
 
 	var/selfdel_timer
+	var/default_windup = 0.4 SECONDS
+	var/active = TRUE
 
 	/// Specific exception that requires a return value elsewhere, but also a deletion of ourselves.
 	var/marked_for_deletion = FALSE
 
-/datum/component/active_evade/Initialize(mob/living/new_owner)
+/datum/component/active_evade/Initialize(mob/living/new_owner, windup)
 	if(!isturf(parent))
 		return COMPONENT_INCOMPATIBLE
 	if(!ishuman(new_owner))
@@ -23,8 +25,15 @@
 
 	howner = new_owner
 	parent_turf = parent
-	public_icon = new /obj/effect/temp_visual/custom(parent_turf, turf_duration, 'icons/effects/effects.dmi', "mandodge", null, 0, -4, turf_duration, 3.8)
-	private_icon = new /obj/effect/temp_visual/stress_event/invisible(parent_turf, new_owner, 'icons/effects/effects.dmi', "mandodge_private", null, 0, -4, turf_duration, 3.9)
+
+	if(!windup)
+		public_icon = new /obj/effect/temp_visual/custom(parent_turf, turf_duration, 'icons/effects/effects.dmi', "mandodge", null, 0, -4, turf_duration, 3.8)
+		private_icon = new /obj/effect/temp_visual/stress_event/invisible(parent_turf, new_owner, 'icons/effects/effects.dmi', "mandodge_private", null, 0, -4, turf_duration, 3.9)
+	else
+		active = FALSE
+		addtimer(CALLBACK(src, PROC_REF(activate)), default_windup)
+		public_icon = new /obj/effect/temp_visual/custom(parent_turf, turf_duration, 'icons/effects/effects.dmi', "mandodge_windup", null, 0, -4, turf_duration, 4)
+
 	selfdel_timer = world.time + turf_duration
 	RegisterSignal(parent_turf, COMSIG_TURF_ENTERED, PROC_REF(entered_react))
 	RegisterSignal(parent_turf, COMSIG_TURF_ATTACKED, PROC_REF(hit_react))
@@ -37,6 +46,17 @@
 		self_delete()
 	if(world.time >= selfdel_timer || !adjacency_check())
 		self_delete_all()
+
+/datum/component/active_evade/proc/activate()
+	active = TRUE
+	private_icon = new /obj/effect/temp_visual/stress_event/invisible(parent_turf, howner, 'icons/effects/effects.dmi', "mandodge_private", null, 0, -4, turf_duration, 3.9)
+	if(public_icon)
+		public_icon.icon_state = "mandodge"
+		public_icon.layer = 3.8
+
+	for(var/mob/living/L in parent_turf.contents)
+		if(L && L != howner)
+			apply_entry_punishment(L)
 
 /// This is rolling with the assumption there's only ever 2 tiles. It'll need a rewrite if we get more complex than that.
 /datum/component/active_evade/proc/adjacency_check()
@@ -55,29 +75,35 @@
 
 
 /datum/component/active_evade/proc/entered_react(atom/source, atom/movable/entered_movable, atom/oldloc)
-	if(!ishuman(entered_movable))
+	if(!isliving(entered_movable))
 		return
 
-	var/mob/living/carbon/human/H = entered_movable
-	var/friendly_turf = (H == howner)
+	if(!active)
+		return
+
+	var/mob/living/L = entered_movable
+	var/friendly_turf = (L == howner)
 
 	if(isturf(oldloc))
 		var/turf/Told = oldloc
 		var/datum/component/active_evade/AE = Told.GetComponent(/datum/component/active_evade)
 		if(AE)
-			if(AE.howner == H && friendly_turf)	// We're walking FROM and TO friendly active_evade turfs. Nothing happens.
+			if(AE.howner == L && friendly_turf)	// We're walking FROM and TO friendly active_evade turfs. Nothing happens.
 				return							// We want to avoid juking in / out of it. Walking on it is fine.
 
 	if(!friendly_turf)
-		play_animation_success()
-		// We RAN into this. AKA worst outcome.
-		if(H.m_intent == MOVE_INTENT_RUN || H.is_jumping)
-			apply_debuffs_sprint(H)
-		else
-			apply_debuffs_walk(H)
-		self_delete()
+		apply_entry_punishment(L)
 	else
 		halftime()
+
+/datum/component/active_evade/proc/apply_entry_punishment(mob/living/target)
+	play_animation_success()
+	// We RAN into this. AKA worst outcome.
+	if(target.m_intent == MOVE_INTENT_RUN || target.is_jumping)
+		apply_debuffs_sprint(target)
+	else
+		apply_debuffs_walk(target)
+	self_delete()
 
 /// We denied a Special / AOE effect.
 /datum/component/active_evade/proc/denied_aoe()
@@ -87,11 +113,16 @@
 /datum/component/active_evade/proc/hit_react(atom/parent, mob/living/carbon/human/H)
 	if(!ishuman(H))
 		return
+	if(!active)
+		return
 	apply_debuffs_hit(H)
 	play_animation_defuse()
-	self_delete()
+	marked_for_deletion = TRUE
+	return COMPONENT_TURF_DENY_ATTACK
 
 /datum/component/active_evade/proc/projectile_react(obj/projectile/P)
+	if(!active)
+		return
 	play_animation_success()
 	var/obj/IP = P
 	if(istype(P, /obj/projectile/bullet/reusable))
