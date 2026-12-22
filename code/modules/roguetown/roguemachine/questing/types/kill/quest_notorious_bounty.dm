@@ -1,4 +1,5 @@
 GLOBAL_LIST_EMPTY(notorious_roll_tokens)
+GLOBAL_LIST_EMPTY(notorious_hunt_finished_at)
 
 /datum/quest/kill/notorious_bounty
 	quest_type = QUEST_NOTORIOUS_BOUNTY
@@ -113,8 +114,38 @@ GLOBAL_LIST_EMPTY(notorious_roll_tokens)
 		qdel(combatant)
 	return ..()
 
+/datum/quest/kill/notorious_bounty/may_trigger(turf/scroll_turf)
+	if(engaged)
+		return ..()
+	var/remaining = party_retrigger_remaining()
+	if(remaining > 0)
+		warn_retrigger_cooldown(remaining)
+		return FALSE
+	return ..()
+
+/datum/quest/kill/notorious_bounty/proc/party_retrigger_remaining()
+	. = 0
+	for(var/mob/living/M as anything in get_party_mobs())
+		var/finished_at = GLOB.notorious_hunt_finished_at[WEAKREF(M)]
+		if(finished_at)
+			. = max(., finished_at + NOTORIOUS_BOUNTY_RETRIGGER_COOLDOWN - world.time)
+
+/datum/quest/kill/notorious_bounty/proc/warn_retrigger_cooldown(remaining)
+	var/mob/living/target = get(quest_scroll_ref?.resolve(), /mob/living) || quest_receiver_reference?.resolve()
+	if(!target || world.time < last_trigger_block_warning + QUEST_TRIGGER_BLOCK_WARN_COOLDOWN)
+		return
+	last_trigger_block_warning = world.time
+	to_chat(target, span_warning("You have [DisplayTimeText(CEILING(remaining, 1 SECONDS), 1)] before another notorious contract can start."))
+
+/datum/quest/kill/notorious_bounty/proc/mark_party_finished()
+	if(!engaged)
+		return
+	for(var/mob/living/M as anything in get_party_mobs() | get_hunting_party())
+		GLOB.notorious_hunt_finished_at[WEAKREF(M)] = world.time
+
 /datum/quest/kill/notorious_bounty/mark_complete()
 	..()
+	mark_party_finished()
 	stop_hunt_tick()
 	end_ground()
 	stand_down_combatants()
@@ -141,6 +172,7 @@ GLOBAL_LIST_EMPTY(notorious_roll_tokens)
 /datum/quest/kill/notorious_bounty/fail_hunt(message)
 	if(complete || failed)
 		return
+	mark_party_finished()
 	stop_hunt_tick()
 	end_ground()
 	release_bosses()
