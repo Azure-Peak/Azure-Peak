@@ -589,11 +589,12 @@ const CategoryLink = (props: {
   count: number;
   active: boolean;
   onClick: () => void;
+  style?: CSSProperties;
 }) => (
   <button
     type="button"
     className="toc-link"
-    style={categoryLinkStyle(props.active)}
+    style={{ ...categoryLinkStyle(props.active), ...props.style }}
     onClick={props.onClick}
   >
     <span>{props.label}</span>
@@ -975,6 +976,7 @@ const LoadoutDisplay = () => {
               count={0}
               active={currentCategory === SAVED_VIEW}
               onClick={() => setActiveCategory(SAVED_VIEW)}
+              style={{ borderBottom: 'none' }}
             />
           </div>
           <CategoryLink
