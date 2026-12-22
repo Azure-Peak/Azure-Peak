@@ -88,17 +88,6 @@ GLOBAL_LIST_INIT(ministry_charters, list(
 		return FALSE
 	return TRUE
 
-/mob/living/carbon/human/proc/check_ministry_faith()
-	var/datum/ministry/office = ministry_active
-	if(!office)
-		office = ministry_pending
-	if(!office || ministry_faith_eligible(src, office.type))
-		return
-	office.end_reason = "My faith no longer qualifies me for this ministry."
-	if(ministry_pending == office)
-		to_chat(src, span_warning(office.end_reason))
-	qdel(office)
-
 /datum/ministry/proc/grant_training(mob/living/carbon/human/recipient)
 	for(var/trait in training_traits)
 		ADD_TRAIT(recipient, trait, "ministry_training")
