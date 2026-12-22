@@ -1719,26 +1719,47 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 
 /// The item's sprite as worn in an examine, with its dyes and detail overlays. Flattened once per look and shared by everything that looks the same.
 /obj/item/proc/get_examine_icon(mob/user)
-	if(!color && !length(overlays))
+	if(!color && !length(overlays) && !length(underlays))
 		return icon2html(src, user)
-	// Everything that changes how the flattened sprite looks, so a dyed or altered item is flattened anew.
-	var/list/look = list("[icon]", icon_state, islist(color) ? jointext(color, ",") : color)
-	for(var/image/overlay as anything in overlays)
-		look += "[overlay.icon]:[overlay.icon_state]:[islist(overlay.color) ? jointext(overlay.color, ",") : overlay.color]"
-	var/look_key = jointext(look, "|")
+	var/look_key = flat_icon_look_key(src) // Null when part of the look is a runtime icon, which only its contents tell apart, so it isn't cached.
 	var/static/list/asset_by_look = list()
-	var/asset_name = asset_by_look[look_key]
+	var/asset_name = look_key && asset_by_look[look_key]
 	if(!asset_name)
-		if(!COOLDOWN_FINISHED(src, examine_flatten_cooldown))
+		// A few flattens a tick at most, so an examine of someone in all-new gear can't stall the server; the rest show their base sprite for now.
+		var/static/flatten_tick = 0
+		var/static/flattens_this_tick = 0
+		if(flatten_tick != world.time)
+			flatten_tick = world.time
+			flattens_this_tick = 0
+		if(flattens_this_tick >= 5 || !COOLDOWN_FINISHED(src, examine_flatten_cooldown))
 			return icon2html(src, user)
+		flattens_this_tick++
 		COOLDOWN_START(src, examine_flatten_cooldown, 5 SECONDS)
 		var/list/name_and_ref = generate_and_hash_rsc_file(getFlatIcon(src))
 		asset_name = "[name_and_ref[3]].png"
 		if(!SSassets.cache[asset_name])
 			SSassets.transport.register_asset(asset_name, name_and_ref[1], name_and_ref[2])
-		asset_by_look[look_key] = asset_name
+		if(look_key)
+			if(length(asset_by_look) >= 2000) // Starts over past a cap, rather than growing all round.
+				asset_by_look.Cut()
+			asset_by_look[look_key] = asset_name
 	SSassets.transport.send_assets(user, asset_name)
 	return "<img class='icon icon-[icon_state]' src='[SSassets.transport.get_asset_url(asset_name)]'>"
+
+/// A key for everything getFlatIcon() draws from an appearance and its overlays and underlays, or null if any of it is a runtime icon.
+/proc/flat_icon_look_key(image/appearance)
+	if(isicon(appearance.icon))
+		return null
+	var/list/parts = list("[appearance.icon]", appearance.icon_state, islist(appearance.color) ? jointext(appearance.color, ",") : appearance.color, appearance.alpha, appearance.dir, appearance.pixel_x, appearance.pixel_y, appearance.blend_mode)
+	for(var/list/layers as anything in list(appearance.underlays, appearance.overlays))
+		parts += "("
+		for(var/image/layer as anything in layers)
+			var/layer_key = flat_icon_look_key(layer)
+			if(isnull(layer_key))
+				return null
+			parts += layer_key
+		parts += ")"
+	return jointext(parts, "|")
 
 /obj/item/proc/defense_examine()
 	var/list/str = list()

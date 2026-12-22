@@ -20,14 +20,12 @@
 	var/is_normal = FALSE
 	var/guarded = FALSE
 	if(human_user)
-		is_smart = HAS_TRAIT(human_user, TRAIT_INTELLECTUAL) || human_user.get_skill_level(human_user, /datum/skill/craft/blacksmithing) >= SKILL_EXP_EXPERT
+		is_smart = HAS_TRAIT(human_user, TRAIT_INTELLECTUAL) || human_user.get_skill_level(/datum/skill/craft/blacksmithing) >= SKILL_LEVEL_EXPERT
 		is_stupid = !is_smart && ((human_user.STAINT - 10) + round((human_user.STAPER - 10) / 2) + human_user.get_skill_level(/datum/skill/misc/reading)) < 0
 		is_normal = ((human_user.STAINT - 10) + (human_user.STAPER - 10) + human_user.get_skill_level(/datum/skill/misc/reading)) >= 5
 		guarded = !self && meek
 
-	// Each block below reads as one unit: one base style, with bold as its only emphasis. This also stops nested spans from multiplying their font sizes.
-	var/static/regex/nested_styling = regex(@"</?(?:span|font|i)\b[^>]*>", "gi")
-
+	// Each block below reads as one unit through strip_nested_styling(): one base style, with bold as its only emphasis. This also stops nested spans from multiplying their font sizes.
 	var/title // Heads the examine box, so who this is shows first whichever order the sections come in.
 	var/list/identity = list()
 	var/list/alarms = list()
@@ -35,6 +33,7 @@
 	var/list/looks = list()
 	var/list/look_blocks = list() // Descriptors and pose, which are block elements and can't sit inside the span.
 	var/list/gear = list()
+	var/list/linked_items = list() // REFs of the items this viewer gets links to, which are all their links may open.
 	var/list/condition = list() // Soul and body: wounds, blood, limbs.
 	var/list/state = list() // Needs, mood and consciousness.
 	var/list/effects = list() // Status effects.
@@ -210,12 +209,14 @@
 		// only bath-house workers and other bath-house agents can recognize bath-house agents
 		if(HAS_TRAIT(src, TRAIT_AGENT_BATHHOUSE) && human_user && ((human_user.job in GLOB.bathhouse_positions) || HAS_TRAIT(human_user, TRAIT_AGENT_BATHHOUSE)))
 			standing += span_notice("[they_are] an agent of the Bathhouse.")
+		if(HAS_TRAIT(src, TRAIT_ARMOR_BREAK))
+			condition += "[Their] armor hangs on by a thread..."
 		if(job in GLOB.church_positions)
 			if(!HAS_TRAIT(user, TRAIT_CLERGY))
 				standing += span_notice("A member of the Church of Azuria.")
 		else if(HAS_TRAIT(src, TRAIT_AGENT_CHURCH))
 			standing += span_notice("A benefactor of the Church of Azuria.")
-		if(job in GLOB.inquisition_positions && !HAS_TRAIT(user, TRAIT_INQUISITION))
+		if((job in GLOB.inquisition_positions) && !HAS_TRAIT(user, TRAIT_INQUISITION))
 			standing += span_notice("An adherent of the Holy Otavan Inquisition.")
 
 		var/user_serves_crown = human_user && ((human_user.job in GLOB.garrison_positions) || (human_user.job in GLOB.retinue_positions) || (human_user.job in GLOB.courtier_positions) || (human_user.job in GLOB.noble_positions))
@@ -467,7 +468,8 @@
 	var/accessory_text = ""
 	if(istype(wear_pants, /obj/item/clothing/under))
 		var/obj/item/clothing/under/pants = wear_pants
-		if(pants.attached_accessory)
+		if(pants.attached_accessory && !(SLOT_PANTS in obscured) && !is_stupid)
+			linked_items += REF(pants.attached_accessory)
 			accessory_text = " with [pants.attached_accessory.get_examine_icon(user)] <a class='examine_item' href='?src=[REF(src)];examine_item=[REF(pants.attached_accessory)]'>[pants.attached_accessory.get_examine_string(user)]</a>"
 
 	var/armor_dim_text
@@ -529,6 +531,7 @@
 		if(is_stupid && entry[5])
 			gear += entry[5]
 			continue
+		linked_items += REF(item)
 		var/item_text = "<a class='examine_item' href='?src=[REF(src)];examine_item=[REF(item)]'>[item.get_examine_string(user)]</a>"
 		if(istype(item, /obj/item/clothing))
 			item_text = item.generate_tooltip(item_text)
@@ -538,7 +541,7 @@
 				var/severity = highlight_status[1]
 				item_text = SPAN_TOOLTIP_DANGEROUS_HTML(item.get_examine_highlight_description(highlight_status) + "<br>" + item.get_examine_highlight_explanation(severity), item.get_examine_highlight_labeled_string(severity, item_text))
 		var/integrity_text = item.integrity_check(is_smart, guarded)
-		gear += "[entry[3]] [item.get_examine_icon(user)] [item_text][entry[4]][integrity_text ? " [nested_styling.Replace(integrity_text, "")]" : ""]"
+		gear += "[entry[3]] [item.get_examine_icon(user)] [item_text][entry[4]][integrity_text ? " [strip_nested_styling(integrity_text)]" : ""]"
 
 	if(!glasses && eye_color == BLOODCULT_EYE && !(SLOT_GLASSES in obscured))
 		looks += "<B>[Their] eyes are glowing an unnatural red!</B>"
@@ -559,7 +562,14 @@
 				var/minutes = floor(total_seconds / 60)
 				var/seconds = total_seconds % 60
 				ward_duration_text = " It will last for [minutes > 0 ? "[minutes] minute[minutes == 1 ? "" : "s"], " : ""][seconds] second[seconds == 1 ? "" : "s"]."
-			gear += "[they_have] <font color='[ward.ward_color]'>[ward.generate_tooltip("<a class='examine_item' href='?src=[REF(src)];examine_item=[REF(ward)]'>[ward.get_examine_string(user)]</a>")] shimmering around [them].</font>[ward_duration_text][integrity_text ? " [nested_styling.Replace(integrity_text, "")]" : ""]"
+			linked_items += REF(ward)
+			gear += "[they_have] <font color='[ward.ward_color]'>[ward.generate_tooltip("<a class='examine_item' href='?src=[REF(src)];examine_item=[REF(ward)]'>[ward.get_examine_string(user)]</a>")] shimmering around [them].</font>[ward_duration_text][integrity_text ? " [strip_nested_styling(integrity_text)]" : ""]"
+
+	// Each viewer's latest examine replaces their earlier links, so stale ones stop working.
+	if(length(linked_items))
+		LAZYSET(examine_linked_items, REF(user), linked_items)
+	else
+		LAZYREMOVE(examine_linked_items, REF(user))
 
 	// ------ Condition: soul and body, then needs and state of mind, then status effects; restraints go to the clickable lines ------
 
@@ -753,7 +763,7 @@
 						state += "[they_are] not stressed."
 					if(-19 to -10)
 						state += "[they_are] somewhat at peace."
-					if(-20 to INFINITY)
+					if(-INFINITY to -20)
 						state += "[they_are] at peace inside."
 			else if(stress > 10)
 				state += "[they_have] stress all over [their] face."
@@ -949,18 +959,18 @@
 
 	identity += alarms
 	if(length(standing))
-		identity += span_smallnotice(bold_lines_first(nested_styling.Replace(standing.Join("\n"), "")))
+		identity += span_smallnotice(bold_lines_first(strip_nested_styling(standing.Join("\n"))))
 	if(length(looks))
-		identity += span_info(bold_lines_first(nested_styling.Replace(looks.Join("\n"), "")))
+		identity += span_info(bold_lines_first(strip_nested_styling(looks.Join("\n"))))
 	if(length(gear))
 		gear = list(gear.Join("\n"))
 	// Bold lines lead the whole section, each tier keeping the groups in order, and anything clickable ends it.
 	var/list/condition_lines = list()
 	var/list/grouped = condition + state + effects + insights
 	if(length(grouped))
-		condition_lines += bold_lines_first(nested_styling.Replace(grouped.Join("\n"), ""))
+		condition_lines += bold_lines_first(strip_nested_styling(grouped.Join("\n")))
 	for(var/line in interactions)
-		condition_lines += nested_styling.Replace(line, "")
+		condition_lines += strip_nested_styling(line)
 	condition = length(condition_lines) ? list(span_warning(condition_lines.Join("\n"))) : list()
 
 	var/list/sections = list(gear, condition, identity + look_blocks)
@@ -991,6 +1001,29 @@
 	else
 		output += "<legend class='fieldset_legend'>[title]</legend>"
 	return output
+
+/// Drops span, font and i tags, so a block reads in one style. Tooltip spans stay, with their own closing tags, so their hover text survives.
+/proc/strip_nested_styling(text)
+	var/static/regex/styling_tag = regex(@"<(/?)(span|font|i)\b([^>]*)>", "i")
+	var/list/kept_spans = list() // Whether each span still open was kept, so its closing tag is kept with it.
+	var/list/out = list()
+	var/last = 1
+	while(styling_tag.Find(text, last))
+		out += copytext(text, last, styling_tag.index)
+		last = styling_tag.next
+		if(LOWER_TEXT(styling_tag.group[2]) != "span")
+			continue
+		if(!styling_tag.group[1])
+			var/keep = findtext(styling_tag.group[3], "tooltip") != 0
+			kept_spans += keep
+			if(keep)
+				out += styling_tag.match
+		else if(length(kept_spans))
+			if(kept_spans[length(kept_spans)])
+				out += styling_tag.match
+			kept_spans.len--
+	out += copytext(text, last)
+	return jointext(out, "")
 
 /// Moves the fully bold lines of newline-joined text ahead of the plain ones, keeping each group's order, so the serious ones read together.
 /proc/bold_lines_first(text)

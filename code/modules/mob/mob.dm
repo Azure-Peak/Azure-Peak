@@ -497,7 +497,8 @@ GLOBAL_VAR_INIT(mobids, 1)
 		LAZYINITLIST(client.recent_examines)
 		var/ref_to_atom = REF(A)
 		var/examine_time = client.recent_examines[ref_to_atom]
-		if(!isnull(examine_time))
+		// The timer that clears an entry is lost if the client leaves this mob, so old entries count as gone.
+		if(!isnull(examine_time) && world.time - examine_time < RECENT_EXAMINE_MAX_WINDOW)
 			// A quick second look shows more, once. Anything else on the same atom is ignored until it leaves recent_examines, so examines can't be spammed.
 			if(world.time - examine_time < EXAMINE_MORE_WINDOW)
 				var/list/more = A.examine_more(src)

@@ -130,7 +130,10 @@
 	catch(var/exception/failure)
 		stack_trace("Examine dummy step [examine_step]: [failure.name] at [failure.file]:[failure.line]")
 		. = list(span_danger("Step [examine_step] runtimed: [failure.name] at [failure.file]:[failure.line]"))
-	clear_examine_step(user)
+	try
+		clear_examine_step(user)
+	catch(var/exception/cleanup_failure)
+		stack_trace("Examine dummy cleanup of step [examine_step]: [cleanup_failure.name] at [cleanup_failure.file]:[cleanup_failure.line]")
 	examine_busy = FALSE
 	.[length(.)] += "<details><summary>[span_notice("Examine step [examine_step] of [longest_axis]")]</summary>[jointext(axis_report, "<br>")]</details>"
 
@@ -516,6 +519,23 @@
 	SSticker.rulermob = examine_saved["ruler"]
 	SSticker.regentmob = examine_saved["regent"]
 
+	// What was lent to the viewer or put in global lists goes first, so a failure in the body reset below can't leave it behind.
+	for(var/datum/thing as anything in examine_spawned)
+		if(istype(thing, /datum/charflaw))
+			charflaws -= thing
+			if(ishuman(user))
+				var/mob/living/carbon/human/human_user = user
+				human_user.charflaws -= thing
+		if(istype(thing, /datum/bounty))
+			GLOB.head_bounties -= thing
+	for(var/datum/thing as anything in examine_spawned)
+		if(QDELETED(thing))
+			continue
+		try
+			qdel(thing)
+		catch(var/exception/qdel_failure)
+			stack_trace("Examine dummy could not delete [thing.type]: [qdel_failure.name] at [qdel_failure.file]:[qdel_failure.line]")
+
 	for(var/datum/status_effect/effect as anything in status_effects?.Copy())
 		qdel(effect)
 	handcuffed = null
@@ -528,17 +548,6 @@
 		part.grievously_wounded = FALSE
 	set_species(/datum/species/human/northern)
 	fully_heal(TRUE, TRUE) // Regrows missing limbs and resets blood, hunger, thirst, disgust, drink and jitters.
-
-	for(var/datum/thing as anything in examine_spawned)
-		if(istype(thing, /datum/charflaw))
-			charflaws -= thing
-			if(ishuman(user))
-				var/mob/living/carbon/human/human_user = user
-				human_user.charflaws -= thing
-		if(istype(thing, /datum/bounty))
-			GLOB.head_bounties -= thing
-		if(!QDELETED(thing))
-			qdel(thing)
 
 	job = examine_saved["job"]
 	name = examine_saved["name"]
