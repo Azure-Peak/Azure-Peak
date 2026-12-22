@@ -1,13 +1,15 @@
 /obj/effect/oneway/dungeon_fog
 	name = "fog wall"
 	desc = "Those who pass will not leave while its master lives."
-	icon = 'icons/effects/effects.dmi'
-	icon_state = "smoke"
+	icon = 'icons/effects/dungeon_landmarks.dmi'
+	icon_state = "fog"
 	var/raised = FALSE
 	var/datum/dungeon/dungeon
 
 /obj/effect/oneway/dungeon_fog/Initialize(mapload)
 	. = ..()
+	icon = 'icons/effects/effects.dmi'
+	icon_state = "smoke"
 	SSdungeons.fog_walls += src
 
 /obj/effect/oneway/dungeon_fog/Destroy()

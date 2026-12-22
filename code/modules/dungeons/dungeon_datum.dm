@@ -7,11 +7,8 @@
 	var/obj/effect/landmark/dungeon_boss/boss_spawn
 	var/datum/weakref/boss_ref
 	var/list/guard_spawns = list()
-	var/list/patrol_spawns = list()
-	var/list/patrol_points = list()
 	var/list/fog_walls = list()
 	var/list/spawned_refs = list()
-	var/list/patrols = list()
 	var/boss_fight_active = FALSE
 	var/active = FALSE
 	var/presence_timer
@@ -33,8 +30,6 @@
 
 /datum/dungeon/proc/activate()
 	active = TRUE
-	for(var/datum/dungeon_patrol/patrol as anything in patrols)
-		patrol.start()
 	presence_timer = addtimer(CALLBACK(src, PROC_REF(check_presence)), DUNGEON_PRESENCE_CHECK, TIMER_STOPPABLE)
 
 /datum/dungeon/proc/check_presence()
@@ -54,8 +49,6 @@
 	active = FALSE
 	deltimer(presence_timer)
 	presence_timer = null
-	for(var/datum/dungeon_patrol/patrol as anything in patrols)
-		patrol.stop()
 
 /datum/dungeon/proc/roll_occupant()
 	if(!length(occupations))
@@ -73,7 +66,6 @@
 	boss_ref = WEAKREF(boss)
 	RegisterSignal(boss, COMSIG_MOB_DEATH, PROC_REF(on_boss_death))
 	spawn_guards(faction)
-	spawn_patrols(faction)
 	occupant = faction
 	state = DUNGEON_STATE_OCCUPIED
 	boss_fight_active = FALSE
@@ -90,16 +82,6 @@
 	for(var/obj/effect/landmark/dungeon_guard/guard_spawn as anything in guard_spawns)
 		var/list/candidates = (guard_spawn.ranged && length(ranged_types)) ? ranged_types : faction.mob_types
 		spawn_group(candidates, DUNGEON_GUARD_SPOT_BUDGET, DUNGEON_GUARD_SPOT_MAX_MOBS, guard_spawn)
-
-/datum/dungeon/proc/spawn_patrols(datum/quest_faction/faction)
-	if(!length(faction.mob_types))
-		return
-	for(var/obj/effect/landmark/dungeon_patrol/patrol_spawn as anything in patrol_spawns)
-		var/list/members = spawn_group(faction.mob_types, DUNGEON_PATROL_BUDGET, DUNGEON_PATROL_MAX_MOBS, patrol_spawn)
-		var/datum/dungeon_patrol/patrol = new(src, patrol_spawn, members)
-		patrols += patrol
-		if(active)
-			patrol.start()
 
 /datum/dungeon/proc/spawn_group(list/candidates, budget, max_mobs, atom/spawn_point)
 	var/list/group = list()
@@ -137,7 +119,6 @@
 	if(boss)
 		UnregisterSignal(boss, COMSIG_MOB_DEATH)
 	boss_ref = null
-	QDEL_LIST(patrols)
 	for(var/datum/weakref/spawned_ref as anything in spawned_refs)
 		var/mob/living/spawned = spawned_ref.resolve()
 		if(spawned && spawned.stat != DEAD)

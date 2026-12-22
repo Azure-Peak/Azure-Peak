@@ -1020,10 +1020,6 @@
 /obj/structure/table/wood,
 /turf/open/floor/rogue/tile/harem,
 /area/rogue/indoors)
-"xL" = (
-/obj/effect/landmark/dungeon_waypoint,
-/turf/open/floor/rogue/herringbone,
-/area/rogue/under/cave/orcdungeon)
 "xO" = (
 /obj/structure/table/wood{
 	icon_state = "longtable_mid";
@@ -2043,10 +2039,6 @@
 "Wt" = (
 /turf/closed/wall/mineral/rogue/decostone,
 /area/rogue/indoors)
-"WG" = (
-/obj/effect/landmark/dungeon_patrol,
-/turf/open/floor/rogue/herringbone,
-/area/rogue/under/cave/orcdungeon)
 "WK" = (
 /obj/structure/fluff/railing/wood{
 	dir = 4
@@ -4573,13 +4565,13 @@ dB
 (47,1,1) = {"
 RL
 RL
-WG
+RL
 RL
 RL
 mY
 RL
 RL
-xL
+RL
 Yn
 AO
 zM
@@ -4730,7 +4722,7 @@ dB
 RL
 RL
 RL
-xL
+RL
 RL
 RL
 RL

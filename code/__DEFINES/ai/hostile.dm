@@ -9,9 +9,6 @@
 ///Travel BB key
 #define BB_TRAVEL_DESTINATION "BB_travel_destination"
 
-#define BB_DUNGEON_PATROL_POINT "BB_dungeon_patrol_point"
-#define BB_DUNGEON_PATROL_LEADER "BB_dungeon_patrol_leader"
-
 #define BB_TIMED_TRAVEL_TARGET "BB_timed_travel_target"
 #define BB_TIMED_TRAVEL_UNTIL "BB_timed_travel_until"
 

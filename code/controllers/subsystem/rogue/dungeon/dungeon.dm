@@ -23,18 +23,6 @@ SUBSYSTEM_DEF(dungeons)
 			stack_trace("Dungeon guard landmark outside any dungeon area at [AREACOORD(guard_spawn)]")
 			continue
 		dungeon.guard_spawns += guard_spawn
-	for(var/obj/effect/landmark/dungeon_patrol/patrol_spawn in GLOB.landmarks_list)
-		var/datum/dungeon/dungeon = get_dungeon_at(patrol_spawn)
-		if(!dungeon)
-			stack_trace("Dungeon patrol landmark outside any dungeon area at [AREACOORD(patrol_spawn)]")
-			continue
-		dungeon.patrol_spawns += patrol_spawn
-	for(var/obj/effect/landmark/dungeon_waypoint/waypoint in GLOB.landmarks_list)
-		var/datum/dungeon/dungeon = get_dungeon_at(waypoint)
-		if(!dungeon)
-			stack_trace("Dungeon waypoint outside any dungeon area at [AREACOORD(waypoint)]")
-			continue
-		dungeon.patrol_points += waypoint
 	for(var/obj/effect/oneway/dungeon_fog/fog as anything in fog_walls)
 		var/datum/dungeon/dungeon = get_dungeon_at(fog)
 		if(!dungeon)
