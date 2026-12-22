@@ -516,6 +516,10 @@
 /obj/structure/chair/arrestchair/inquisition,
 /turf/open/floor/rogue/blocks/newstone/alt,
 /area/rogue/indoors/town/manor)
+"mY" = (
+/obj/effect/landmark/dungeon_guard,
+/turf/open/floor/rogue/herringbone,
+/area/rogue/under/cave/orcdungeon)
 "ne" = (
 /turf/open/floor/rogue/churchbrick,
 /area/rogue/indoors/town/bath)
@@ -1060,6 +1064,10 @@
 /obj/item/needle,
 /turf/open/floor/rogue/blocks/newstone/alt,
 /area/rogue/indoors/town/physician)
+"yB" = (
+/obj/effect/landmark/dungeon_guard/ranged,
+/turf/open/floor/rogue/herringbone,
+/area/rogue/under/cave/orcdungeon)
 "yF" = (
 /turf/closed/mineral/rogue/bedrock,
 /area/rogue/indoors/shelter/mountains/decap)
@@ -4503,7 +4511,7 @@ dB
 dB
 "}
 (46,1,1) = {"
-RL
+mY
 RL
 RL
 RL
@@ -4560,7 +4568,7 @@ RL
 RL
 RL
 RL
-RL
+mY
 RL
 RL
 RL
@@ -4660,11 +4668,11 @@ dB
 "}
 (49,1,1) = {"
 RL
+yB
 RL
 RL
 RL
-RL
-RL
+yB
 RL
 RL
 RL

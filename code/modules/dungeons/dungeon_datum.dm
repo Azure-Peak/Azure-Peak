@@ -40,8 +40,13 @@
 /datum/dungeon/proc/spawn_guards(datum/quest_faction/faction)
 	if(!length(faction.mob_types))
 		return
+	var/list/ranged_types = list()
+	for(var/path in faction.mob_types)
+		if(is_ranged_mob_type(path))
+			ranged_types[path] = faction.mob_types[path]
 	for(var/obj/effect/landmark/dungeon_guard/guard_spawn as anything in guard_spawns)
-		guard_refs += WEAKREF(spawn_dungeon_mob(pickweight(faction.mob_types), guard_spawn))
+		var/list/candidates = (guard_spawn.ranged && length(ranged_types)) ? ranged_types : faction.mob_types
+		guard_refs += WEAKREF(spawn_dungeon_mob(pickweight(candidates), guard_spawn))
 
 /datum/dungeon/proc/spawn_dungeon_mob(mob_type, obj/effect/landmark/spawn_point)
 	var/mob/living/spawned = new mob_type(get_turf(spawn_point))
