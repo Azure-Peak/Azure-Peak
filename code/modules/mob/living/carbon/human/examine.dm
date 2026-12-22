@@ -774,21 +774,17 @@
 			displayed_headshot = src.lich_headshot_link
 		else
 			displayed_headshot = src.headshot_link
-
+		// add the line before the headshot, or, alternatively, before the title stuff.
+		. += (span_info("ø ------------ ø"))
 		if ((valid_headshot_link(src, displayed_headshot, TRUE)) && (user.client?.prefs.chatheadshot))
-			if(display_as_wanderer)
-				. += (span_info("ø ------------ ø\n[chat_headshot(displayed_headshot)]\nThis is <EM>[used_name]</EM>, the wandering [race_name]."))
-			else if(used_title)
-				. += (span_info("ø ------------ ø\n[chat_headshot(displayed_headshot)]\nThis is <EM>[used_name]</EM>, the [race_name] [used_title]."))
-			else
-				. += (span_info("ø ------------ ø\n[chat_headshot(displayed_headshot)]\nThis is the <EM>[used_name]</EM>, the [race_name]."))
+			. += (span_info(chat_headshot(displayed_headshot)))
+		// THE TITLE-BLOCK!
+		if(display_as_wanderer)
+			. += (span_info("This is <EM>[used_name]</EM>, the wandering [race_name]."))
+		else if(used_title)
+			. += (span_info("This is <EM>[used_name]</EM>, the [race_name] [used_title]."))
 		else
-			if(display_as_wanderer)
-				. += (span_info("ø ------------ ø\nThis is <EM>[used_name]</EM>, the wandering [race_name]."))
-			else if(used_title)
-				. += (span_info("ø ------------ ø\nThis is <EM>[used_name]</EM>, the [race_name] [used_title]."))
-			else
-				. += (span_info("ø ------------ ø\nThis is the <EM>[used_name]</EM>, the [race_name]."))
+			. += (span_info("This is the <EM>[used_name]</EM>, the [race_name]."))
 
 		if(HN && HN.identity.name == "Unknown")
 			. += (span_redtext("Surely they must have a name, but... I can't seem to recall it?")) // freaky
