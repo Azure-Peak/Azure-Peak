@@ -25,6 +25,8 @@ Crossing the fog wall or lever will call a proc called activate_boss_fight() whi
 | Boss landmark | `/obj/effect/landmark/dungeon_boss` |
 | Guard landmark | `/obj/effect/landmark/dungeon_guard` |
 | Ranged guard landmark | `/obj/effect/landmark/dungeon_guard/ranged` |
+| Patrol landmark | `/obj/effect/landmark/dungeon_patrol`, optional `wait_time` at each waypoint |
+| Patrol waypoint | `/obj/effect/landmark/dungeon_waypoint` |
 | Thematic guard | Any mob placed straight on the map inside the dungeon area |
 | Lever | `/obj/structure/lever/boss` or `/obj/structure/lever/wall/boss`, with a `/obj/structure/gate` sharing its `redstone_id` |
 | Fog wall | `/obj/effect/oneway/dungeon_fog` with `dir` pointing into the boss room |

@@ -16,6 +16,7 @@ type DungeonRow = {
   name: string;
   state: 'empty' | 'occupied' | 'cleared';
   placed: boolean;
+  active: boolean;
   occupant: string | null;
   boss: string | null;
   boss_alive: boolean;
@@ -60,6 +61,7 @@ export const DungeonDebugPanel = () => {
             <Table.Row header>
               <Table.Cell>Dungeon</Table.Cell>
               <Table.Cell>State</Table.Cell>
+              <Table.Cell>Active</Table.Cell>
               <Table.Cell>Occupant</Table.Cell>
               <Table.Cell>Boss</Table.Cell>
               <Table.Cell collapsing>Actions</Table.Cell>
@@ -71,6 +73,9 @@ export const DungeonDebugPanel = () => {
                 </Table.Cell>
                 <Table.Cell color={d.placed ? STATE_COLORS[d.state] : 'label'}>
                   {d.placed ? d.state : 'not on this map'}
+                </Table.Cell>
+                <Table.Cell color={d.active ? 'good' : 'label'}>
+                  {d.active ? 'yes' : 'no'}
                 </Table.Cell>
                 <Table.Cell>{d.occupant || '-'}</Table.Cell>
                 <Table.Cell>
