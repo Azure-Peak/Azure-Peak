@@ -55,7 +55,7 @@
 		public_icon.layer = 3.8
 
 	for(var/mob/living/L in parent_turf.contents)
-		if(L && L != howner)
+		if(L && L != howner && (L.m_intent == MOVE_INTENT_RUN || L.is_jumping))
 			apply_entry_punishment(L)
 
 /// This is rolling with the assumption there's only ever 2 tiles. It'll need a rewrite if we get more complex than that.
