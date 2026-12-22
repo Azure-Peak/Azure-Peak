@@ -206,6 +206,11 @@
 			var/obj/item/gift = new gift_type()
 			gift.mark_as_gift()
 			items += gift
+	if(ishuman(H))
+		var/mob/living/carbon/human/councillor = H
+		var/datum/ministry/office = councillor.ministry_active
+		if(office)
+			office.add_package_items(items)
 	if(!length(items))
 		return
 	var/list/deliveries = list()

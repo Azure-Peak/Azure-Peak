@@ -23,12 +23,16 @@ GLOBAL_LIST_INIT(ministry_charters, list(
 	var/list/training_traits = list()
 	var/list/training_spells = list()
 	var/benefit_description = ""
+	var/income_bonus = 20
 	var/end_reason
 	var/mob/living/carbon/human/minister
 	var/mob/living/carbon/human/sponsor
 	var/obj/item/clothing/ring/ministry/ring
 	var/obj/item/clothing/ring/ministry/sponsor_ring
 	var/active = FALSE
+
+/datum/ministry/proc/add_package_items(list/items)
+	return
 
 /datum/ministry/New(mob/living/carbon/human/minister, mob/living/carbon/human/sponsor)
 	..()
@@ -48,7 +52,7 @@ GLOBAL_LIST_INIT(ministry_charters, list(
 			minister.ministry_active = null
 			var/datum/noble_estate/estate = SSeconomy.estates[minister]
 			if(estate)
-				estate.ministry_income -= 20
+				estate.ministry_income -= income_bonus
 			if(!QDELETED(minister))
 				to_chat(minister, span_warning(end_reason || "My ministry has ended because its sponsor is gone."))
 	if(sponsor)
@@ -109,10 +113,26 @@ GLOBAL_LIST_INIT(ministry_charters, list(
 	training_traits = list(TRAIT_SQUIRE_REPAIR)
 	benefit_description = "equipment repair training"
 
+/datum/ministry/crafts/add_package_items(list/items)
+	items += new /obj/item/ingot/iron()
+	items += new /obj/item/ingot/steel()
+	if(prob(30))
+		switch(rand(1, 5))
+			if(1)
+				items += new /obj/item/clothing/ring/silver()
+			if(2)
+				items += new /obj/item/clothing/ring/gold()
+			if(3)
+				items += new /obj/item/ingot/blacksteel()
+			if(4)
+				items += new /obj/item/ingot/silver()
+			if(5)
+				items += new /obj/item/ingot/gold()
+
 /datum/ministry/faith
-	office_title = "Minister of the Faith"
-	keys = list(/obj/item/roguekey/church, /obj/item/roguekey/graveyard)
-	benefit_description = "the minor miracles of their Tennite patron"
+	office_title = "Minister of Faith"
+	keys = list(/obj/item/roguekey/church)
+	benefit_description = "minor miracles of my patron"
 
 /datum/ministry/faith/grant_training(mob/living/carbon/human/recipient)
 	..()
@@ -129,6 +149,23 @@ GLOBAL_LIST_INIT(ministry_charters, list(
 	training_spells = list(/obj/effect/proc_holder/spell/invoked/massage)
 	benefit_description = "expert massage training"
 
+/datum/ministry/vice/add_package_items(list/items)
+	items += new /obj/item/clothing/mask/cigarette/rollie/nicotine()
+	items += new /obj/item/clothing/mask/cigarette/rollie/mentha()
+	items += new /obj/item/clothing/mask/cigarette/rollie/apple()
+	if(prob(30))
+		switch(rand(1, 5))
+			if(1)
+				items += new /obj/item/reagent_containers/powder/ozium()
+			if(2)
+				items += new /obj/item/reagent_containers/powder/moondust()
+			if(3)
+				items += new /obj/item/reagent_containers/powder/spice()
+			if(4)
+				items += new /obj/item/reagent_containers/powder/herozium()
+			if(5)
+				items += new /obj/item/reagent_containers/powder/starsugar()
+
 /datum/ministry/orthodoxy
 	office_title = "Minister of Orthodoxy"
 	keys = list(/obj/item/roguekey/inquisitionmanor)
@@ -136,10 +173,10 @@ GLOBAL_LIST_INIT(ministry_charters, list(
 	benefit_description = "steelhearted resolve"
 
 /datum/ministry/magic
-	office_title = "Minister of Magic"
+	office_title = "Minister of Magick"
 	keys = list(/obj/item/roguekey/university)
 	training_spells = list(/datum/action/cooldown/spell/touch/prestidigitation)
-	benefit_description = "prestidigitation and three arcyne utility points"
+	benefit_description = "minor arcyne abilities"
 
 /datum/ministry/magic/grant_training(mob/living/carbon/human/recipient)
 	..()
@@ -152,22 +189,49 @@ GLOBAL_LIST_INIT(ministry_charters, list(
 	office_title = "Minister of Health"
 	keys = list(/obj/item/roguekey/apothecary)
 	training_traits = list(TRAIT_CICERONE)
-	benefit_description = "knowledge of drinks"
+	benefit_description = "the ability to identify reagents"
+
+/datum/ministry/health/add_package_items(list/items)
+	items += new /obj/item/alch/calendula()
+	items += new /obj/item/alch/rosa/azure()
+	items += new /obj/item/alch/rosa()
+	if(prob(30))
+		switch(rand(1, 3))
+			if(1)
+				items += new /obj/item/reagent_containers/glass/bottle/rogue/healthpot()
+			if(2)
+				items += new /obj/item/reagent_containers/glass/bottle/rogue/manapot()
+			if(3)
+				items += new /obj/item/reagent_containers/glass/bottle/rogue/antidote()
 
 /datum/ministry/commons
 	office_title = "Minister of Commons"
 	keys = list(/obj/item/roguekey/tavern)
 	training_traits = list(TRAIT_EMPATH)
-	benefit_description = "empathy and journeyman cooking"
+	benefit_description = "cooking skills and a newfound sense of empathy"
+
+/datum/ministry/commons/add_package_items(list/items)
+	items += new /obj/item/reagent_containers/food/snacks/rogue/crabcake()
+	items += new /obj/item/reagent_containers/food/snacks/rogue/handpie/meat()
+	items += new /obj/item/reagent_containers/food/snacks/rogue/handpie/apple()
+	if(prob(30))
+		switch(rand(1, 3))
+			if(1)
+				items += new /obj/item/reagent_containers/glass/bottle/rogue/redwine()
+			if(2)
+				items += new /obj/item/reagent_containers/glass/bottle/rogue/whitewine()
+			if(3)
+				items += new /obj/item/reagent_containers/glass/bottle/rogue/elfred()
 
 /datum/ministry/commons/grant_training(mob/living/carbon/human/recipient)
 	..()
 	recipient.adjust_skillrank_up_to(/datum/skill/craft/cooking, SKILL_LEVEL_JOURNEYMAN, silent = TRUE)
 
 /datum/ministry/trade
-	office_title = "Minister of Trade"
+	office_title = "Minister of Commerce"
 	keys = list(/obj/item/roguekey/shop)
 	training_spells = list(/obj/effect/proc_holder/spell/invoked/appraise/secular)
+	income_bonus = 40
 	benefit_description = "secular appraisal"
 
 /obj/structure/roguemachine/ministry_bureau
@@ -192,6 +256,14 @@ GLOBAL_LIST_INIT(ministry_charters, list(
 	for(var/charter in GLOB.active_ministries)
 		var/datum/ministry/office = GLOB.active_ministries[charter]
 		. += span_notice("[office.office_title]: [office.minister.real_name], sponsored by [office.sponsor.real_name].")
+
+/obj/structure/roguemachine/ministry_bureau/get_mechanics_examine(mob/user)
+	. = ..()
+	. += span_info("A councillor can petition a nearby eligible sponsor to serve in one of the ministry offices.")
+	. += span_info("Each office can have only one occupant. The councillor and sponsor receive paired ministerial signets that allow private correspondence.")
+	. += span_info("Claim the office here after sponsorship to receive the ministry benefits and additional daily estate income.")
+	. += span_info("The councillor can insert ten zenarii to print a replacement pair of signets. Printing a new pair invalidates the previous pair.")
+	. += span_info("If the sponsor leaves the realm, the relationship is ended - and the councilor may only petition for the same ministry office whenever a new sponsor arrives.")
 
 /obj/structure/roguemachine/ministry_bureau/attack_hand(mob/living/carbon/human/user)
 	. = ..()
@@ -244,7 +316,7 @@ GLOBAL_LIST_INIT(ministry_charters, list(
 		to_chat(user, span_warning("The sponsor's package could not be mailed."))
 		return FALSE
 	var/datum/noble_estate/estate = SSeconomy.estates[user]
-	estate.ministry_income += 20
+	estate.ministry_income += office.income_bonus
 	office.active = TRUE
 	GLOB.active_ministries[office.type] = office
 	user.ministry_pending = null
@@ -300,10 +372,10 @@ GLOBAL_LIST_INIT(ministry_charters, list(
 /obj/item/paper/ministry_appointment/proc/write_appointment(datum/ministry/office)
 	var/minister_name = html_encode(office.minister.real_name)
 	var/office_name = html_encode(office.office_title)
-	info = "Let it be known that I, [minister_name], hereby pledge my patronage and service to [office_name], assuming the position of Minister.<br><br>\
+	info = "I, [minister_name], hereby pledge my patronage and service as the [office_name].<br><br>\
 		In this capacity, I shall serve as the establishment's appointed voice amongst the royal court, bringing its interests, petitions, and grievances before the Duchy and advocating on its behalf amongst the noble houses of the realm. I shall endeavour to secure the goodwill and patronage of the nobility and lend my name and standing towards the advancement of our mutual interests.<br><br>\
 		In accepting this office, I pledge to represent the establishment faithfully, to act in good faith towards its proprietor, and to see that its interests are afforded due consideration within the halls of power.<br><br>\
-		Issued under my hand and seal,<br>[minister_name]<br>[office_name]<br>Councillor of Azure Peak"
+		Issued under my hand and seal,<br><br><i>[minister_name]</i><br>[office_name]<br>Councillor of Azure Peak"
 	updateinfolinks()
 	update_icon()
 
@@ -336,7 +408,7 @@ GLOBAL_LIST_INIT(ministry_charters, list(
 
 /obj/effect/proc_holder/spell/self/petition_ministry
 	name = "Petition Ministry"
-	desc = "Ask a nearby town leader to sponsor a ministerial office. The Ministry of Faith requires a Tennite, and Orthodoxy requires a Psydonite."
+	desc = "Ask a nearby town leader to sponsor a ministerial office."
 	overlay_state = "recruit_titlegrant"
 	antimagic_allowed = TRUE
 	recharge_time = 100
@@ -362,27 +434,38 @@ GLOBAL_LIST_INIT(ministry_charters, list(
 		choices[head] = head
 	if(!length(choices))
 		to_chat(user, span_warning("There is no eligible sponsor nearby."))
-		for(var/job_title in GLOB.ministry_charters)
-			var/charter = GLOB.ministry_charters[job_title]
-			var/datum/ministry/office = GLOB.active_ministries[charter]
-			if(office)
-				to_chat(user, span_notice("[job_title]: [office.office_title] is held by [office.minister.real_name]."))
-				continue
-			var/mob/living/carbon/human/holder
-			for(var/mob/living/carbon/human/candidate in GLOB.human_list)
-				if(candidate.mind?.assigned_role == job_title && !QDELETED(candidate))
-					holder = candidate
+		if(councillor.ministry_previous_type)
+			var/datum/ministry/previous_office_type = councillor.ministry_previous_type
+			var/office_title = initial(previous_office_type.office_title)
+			var/job_title
+			for(var/title in GLOB.ministry_charters)
+				if(GLOB.ministry_charters[title] == previous_office_type)
+					job_title = title
 					break
-			if(!holder)
-				to_chat(user, span_notice("[job_title]: no officeholder is present."))
-			else if(holder.ministry_sponsor)
-				to_chat(user, span_notice("[job_title]: sponsorship is already pledged."))
-			else if(holder.stat == DEAD)
-				to_chat(user, span_notice("[job_title]: the officeholder is dead."))
+			to_chat(user, span_notice("I may only re-assume [office_title]."))
+			var/datum/ministry/office = GLOB.active_ministries[previous_office_type]
+			if(office)
+				to_chat(user, span_warning("[office_title] is already held by [office.minister.real_name]."))
 			else
-				to_chat(user, span_notice("[job_title]: available for petition."))
+				var/mob/living/carbon/human/nearby_sponsor
+				for(var/mob/living/carbon/human/head in get_hearers_in_view(3, user))
+					if(head != user && head.mind?.assigned_role == job_title)
+						nearby_sponsor = head
+						break
+				if(nearby_sponsor?.stat == DEAD)
+					to_chat(user, span_warning("[job_title] is dead."))
+				else if(nearby_sponsor?.ministry_sponsor)
+					to_chat(user, span_warning("The nearby [job_title] has already pledged sponsorship."))
+				else
+					to_chat(user, span_notice("There must be an eligible [job_title] within speaking distance."))
+		else
+			to_chat(user, span_notice("There must be an eligible town leader within speaking distance."))
 		return
-	var/mob/living/carbon/human/head = input(user, "Whose sponsorship will I seek?", name) as null|anything in choices
+	var/prompt = "Whose sponsorship will I seek?"
+	if(councillor.ministry_previous_type)
+		var/datum/ministry/previous_office_type = councillor.ministry_previous_type
+		prompt = "Whose sponsorship will I seek to re-assume the position of [initial(previous_office_type.office_title)]?"
+	var/mob/living/carbon/human/head = input(user, prompt, name) as null|anything in choices
 	if(!head)
 		return
 	INVOKE_ASYNC(src, PROC_REF(propose), councillor, head)
@@ -396,7 +479,7 @@ GLOBAL_LIST_INIT(ministry_charters, list(
 	if(!ministry_faith_eligible(councillor, charter, TRUE))
 		return
 	var/datum/ministry/office_type = charter
-	var/answer = tgui_alert(head, "[councillor.real_name] wishes to sponsor you and become [initial(office_type.office_title)]. You will each receive additional funding and a set of paired signet rings to communicate with each-other.", "Ministerial Petition", list("Refuse", "Accept"))
+	var/answer = tgui_alert(head, "[councillor.real_name] asks for your sponsorship in becoming [initial(office_type.office_title)]. You will each receive additional funding and paired signet rings.", "Ministerial Petition", list("Refuse", "Accept"))
 	if(answer != "Accept")
 		to_chat(councillor, span_warning("[head.real_name] declines the petition."))
 		return

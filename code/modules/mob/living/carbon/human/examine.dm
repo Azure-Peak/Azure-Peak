@@ -840,7 +840,7 @@
 			. += span_notice("<b>The acting head of the Church.</b>")
 
 		if(ministry_active)
-			. += span_notice("<b>[ministry_active.office_title].</b>")
+			. += span_smallnotice("[m3] been appointed as the <b>[ministry_active.office_title]</b>.")
 
 		var/is_ruler = SSticker.rulermob == src
 		var/list/standing = list()
