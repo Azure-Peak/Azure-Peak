@@ -53,6 +53,9 @@
 	desc = ""
 	icon_state = "drake_statue_falling"
 
+/obj/structure/fluff/paper
+	abstract_type = /obj/structure/fluff/paper
+
 /obj/structure/fluff/paper/corner
 	icon_state = "papercorner"
 
@@ -2061,6 +2064,9 @@ GLOBAL_LIST_INIT(offering_treasure_types, list(
 	else
 		to_chat(user, span_warning("Your hands are full! [newweapon] falls to your feet."))
 
+/obj/structure/fluff/beach_umbrella
+	abstract_type = /obj/structure/fluff/beach_umbrella
+
 /obj/structure/fluff/beach_umbrella/security
 	icon_state = "hos_brella"
 
@@ -2232,6 +2238,12 @@ GLOBAL_LIST_INIT(offering_treasure_types, list(
 	name = "standing statue of Noc"
 	icon = 'icons/roguetown/misc/64x128.dmi'
 
+/obj/structure/fluff/clutter
+	abstract_type = /obj/structure/fluff/clutter
+
+/obj/structure/fluff/clutter/shrub
+	abstract_type = /obj/structure/fluff/clutter/shrub
+
 /obj/structure/fluff/clutter/shrub/red
 	name = "potted shrub"
 	desc = "A stone pot with a red autumnal shrub there-in."
@@ -2272,6 +2284,9 @@ GLOBAL_LIST_INIT(offering_treasure_types, list(
 	icon_state = "moonrug"
 	density = FALSE
 	anchored = FALSE
+
+/obj/structure/fluff/fibermat
+	abstract_type = /obj/structure/fluff/fibermat
 
 /obj/structure/fluff/fibermat/square
 	name = "square fiber mat"
