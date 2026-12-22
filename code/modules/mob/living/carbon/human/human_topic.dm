@@ -23,6 +23,14 @@ GLOBAL_VAR_INIT(year_integer, text2num(year)) // = 2013???
 		gnoll_recall_tracked_secret(secret_target)
 		return
 
+	if(href_list["examine_item"])
+		var/obj/item/item = locate(href_list["examine_item"])
+		// Only what they visibly wear or hold, so a forged link can't look into their bags.
+		var/on_body = istype(item) && (item.loc == src || (istype(item.loc, /obj/item/clothing/under) && item.loc.loc == src))
+		if(on_body && (observer_privilege || (src in view(usr))))
+			usr.examinate(item)
+		return
+
 	if(href_list["inspect_limb"] && (observer_privilege || usr.canUseTopic(src, BE_CLOSE, NO_DEXTERITY)))
 		var/list/msg = list()
 		var/mob/user = usr

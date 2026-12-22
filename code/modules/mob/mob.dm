@@ -493,6 +493,21 @@ GLOBAL_VAR_INIT(mobids, 1)
 		to_chat(src, span_warning("Something is there but I can't see it!"))
 		return
 
+	if(client)
+		LAZYINITLIST(client.recent_examines)
+		var/ref_to_atom = REF(A)
+		var/examine_time = client.recent_examines[ref_to_atom]
+		if(!isnull(examine_time))
+			// A quick second look shows more, once. Anything else on the same atom is ignored until it leaves recent_examines, so examines can't be spammed.
+			if(world.time - examine_time < EXAMINE_MORE_WINDOW)
+				var/list/more = A.examine_more(src)
+				if(length(more))
+					show_examine(more.Join("\n"))
+				client.recent_examines[ref_to_atom] = world.time - EXAMINE_MORE_WINDOW
+			return
+		client.recent_examines[ref_to_atom] = world.time
+		addtimer(CALLBACK(src, PROC_REF(clear_from_recent_examines), ref_to_atom), RECENT_EXAMINE_MAX_WINDOW)
+
 	if(isliving(src))
 		var/message = "[src] looks at"
 		var/target = "\the [A]"
@@ -505,26 +520,19 @@ GLOBAL_VAR_INIT(mobids, 1)
 			else if(A.loc?.loc == src)
 				message = "[src] looks into"
 				target = "[src.p_their()] [A.loc.name]"
+			else if(isliving(A.loc) || isliving(A.loc?.loc))
+				// Someone else's gear is only looked over openly in combat mode.
+				if(!cmode)
+					message = null
+				target = "[isliving(A.loc) ? A.loc : A.loc.loc]'s [A.name]"
 			else if(isliving(A) && src.cmode)
 				var/mob/living/T = A
 				if(!iscarbon(T))
 					target = "\the [T.name]'s [T.simple_limb_hit(zone_selected)]"
 				if(iscarbon(T) && T != src)
 					target = "[T]'s [parse_zone(zone_selected)]"
-			if(m_intent != MOVE_INTENT_SNEAK)
+			if(message && m_intent != MOVE_INTENT_SNEAK)
 				visible_message(span_emote("[message] [target]."))
-
-	if(client)
-		LAZYINITLIST(client.recent_examines)
-		var/ref_to_atom = REF(A)
-		var/examine_time = client.recent_examines[ref_to_atom]
-		if(examine_time && (world.time - examine_time < EXAMINE_MORE_WINDOW))
-			var/list/more = A.examine_more(src)
-			if(length(more))
-				to_chat(src, client.prefs.no_examine_blocks ? more.Join("\n") : examine_block(more.Join("\n")))
-				return
-		client.recent_examines[ref_to_atom] = world.time // set to when we last normal examine'd them
-		addtimer(CALLBACK(src, PROC_REF(clear_from_recent_examines), ref_to_atom), RECENT_EXAMINE_MAX_WINDOW)
 
 	var/list/result = A.examine(src)
 	if(result)
@@ -544,9 +552,16 @@ GLOBAL_VAR_INIT(mobids, 1)
 				materia_lines += "<span class='info'> - </span><span data-component=\"TooltipHTML\" data-html=\"[html_encode(aspect::desc)]\" class=\"tooltip info\">[aspect::name]</span>"
 			var/materia_result_str = "<details><summary><span class='smallnotice'>Prima Materia</span></summary>[materia_lines.Join("<br>")]</details>"
 			result[result.len] += materia_result_str // append to last line so the join doesn't insert a blank line before the dropdown
-		to_chat(src, usr.client.prefs.no_examine_blocks ? result.Join("\n") : examine_block(result.Join("\n")))
+		show_examine(result.Join("\n"))
 
 	SEND_SIGNAL(src, COMSIG_MOB_EXAMINATE, A)
+
+/mob/proc/show_examine(text)
+	// An examine that opens with a legend is titled by it.
+	if(findtext(text, "<legend") == 1 && !client?.prefs.no_examine_blocks)
+		to_chat(src, "<fieldset class='fieldset examine_block boxed_message'>[text]</fieldset>")
+	else
+		to_chat(src, examine_output(client, text))
 
 /mob/proc/clear_from_recent_examines(ref_to_clear)
 	SIGNAL_HANDLER

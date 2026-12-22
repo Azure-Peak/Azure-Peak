@@ -3,7 +3,7 @@
 	var/t_his = p_their()
 	var/t_is = p_are()
 
-	. = list("<span class='info'>✠ ------------ ✠\nThis is \a <EM>[src]</EM>.")
+	. = list("<span class='info'>This is \a <EM>[src]</EM>.")
 	if(desc)
 		. += desc
 	if(mob_size > KICK_STUN_MAX_SIZE)
@@ -138,4 +138,4 @@
 		. += span_notice("This animal is wearing a bard: ([bbarding.name]).")
 
 	SEND_SIGNAL(src, COMSIG_PARENT_EXAMINE, user, .)
-	. += "✠ ------------ ✠</span>"
+	.[length(.)] += "</span>"

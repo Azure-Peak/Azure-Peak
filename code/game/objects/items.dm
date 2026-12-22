@@ -563,25 +563,19 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 		<b>Grand Shaft</b>: [DULLFACTOR_ANTAG]x vs Everything but Smash. 1x vs Smash. Only present on certain special weapons. \n\
 		<b>Conjured Shaft</b>: [DULLFACTOR_COUNTERED_BY]x vs Everything. Present on Conjured or Decrepit weapons. Also meant to represent crumbling weapons. \n\
 		")
-		if(!usr.client.prefs.no_examine_blocks)
-			output = examine_block(output)
-		to_chat(usr, output)
+		to_chat(usr, examine_output(usr.client, output))
 
 	if(href_list["explaindef"])
 		var/output = span_info("Each point of defense adds [PARRY_PER_WDEF_POINT]% to your parry chance.\n\
 		Your parry chance is increased by [PARRY_PER_SKILL_LEVEL]% per skill level in the weapon, and reduced by [PARRY_PER_SKILL_LEVEL]% per skill level of your attacker.\n\
 		Defense is often increased when you wield a weapon two-handed.")
-		if(!usr.client.prefs.no_examine_blocks)
-			output = examine_block(output)
-		to_chat(usr, output)
+		to_chat(usr, examine_output(usr.client, output))
 
 	if(href_list["explainlength"])
 		var/output = span_info("A short weapon gains +[ACC_SHORT_WEAPON_BONUS]% accuracy on hitting any bodypart and can only attack the legs from the ground.\n\
 		A long weapon can hit chest or below from the ground, and can hit the feet while standing.\n\
 		A great weapon can hit any bodypart from anywhere.")
-		if(!usr.client.prefs.no_examine_blocks)
-			output = examine_block(output)
-		to_chat(usr, output)
+		to_chat(usr, examine_output(usr.client, output))
 
 	if(href_list["explainbalance"])
 		var/output = span_info("A heavy weapon is easier to dodge, and inflicts [STAM_DRAIN_PER_STR_DIFF_HEAVY_BAL] stamina damage per level of strength difference on a parrying defender. \n\
@@ -592,9 +586,7 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 		Swift Balance does not work if the attacker is wearing Medium or Heavy AC equipment on their outerwear, innerwear or pants slots. \n\
 		Defender's difference in INT and PER (if higher) may reduce the parry penalty in some circumstances. \n\
 		Having a swift weapon in your dominant hand and nothing in your off-hand increases your parry chance.")
-		if(!usr.client.prefs.no_examine_blocks)
-			output = examine_block(output)
-		to_chat(usr, output)
+		to_chat(usr, examine_output(usr.client, output))
 
 	var/additional_explanation = "This determines the damage dealt by this weapon. Force is increased / decreased by strength above / below 10 by [round(STRENGTH_MULT * 100)]% per point of difference,\n\
 	Each point of strength at [STRENGTH_SOFTCAP + 1] or above only applies an additional +[round(STRENGTH_CAPPEDMULT * 100)]% damage, except on punches. Damage is also multiplied by damage factor on intents. \n\
@@ -602,69 +594,48 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 	Armor penetration on an intent determines whether an attack penetrates the target's armor. Armor penetrating attacks deal less damage to the armor itself."
 	if(href_list["showforce"])
 		var/output = span_info("Actual Force: ([force_dynamic]). [additional_explanation]")
-		if(!usr.client.prefs.no_examine_blocks)
-			output = examine_block(output)
-		to_chat(usr, output)
+		to_chat(usr, examine_output(usr.client, output))
 
 	if(href_list["showforcewield"])
 		var/output = span_info("Wielded Force: ([force_wielded]). [additional_explanation]")
-		if(!usr.client.prefs.no_examine_blocks)
-			output = examine_block(output)
-		to_chat(usr, output)
+		to_chat(usr, examine_output(usr.client, output))
 
 	if(href_list["explainsharpness"])
 		var/output = span_info("Bladed weapons have sharpness. At [SHARPNESS_TIER1_THRESHOLD * 100]%, damage factor and strength damage starts to fall off gradually. \n\
 		At [SHARPNESS_TIER1_FLOOR * 100]%, strength and damage factor no longer applies. Below [SHARPNESS_TIER2_THRESHOLD * 100]%, the base damage value also starts to decline\n\
 		Sharpness declines by [SHARPNESS_ONHIT_DECAY] on parry for bladed weapon.\n\
 		A grindstone can restore max sharpness, whereas other sources will degrade 0.5 max integrity per sharpening.")
-		if(!usr.client.prefs.no_examine_blocks)
-			output = examine_block(output)
-		to_chat(usr, output)
+		to_chat(usr, examine_output(usr.client, output))
 
 	if(href_list["explaindurability"])
 		var/output = span_info("How durable your item is. On weapons, [INTEG_PARRY_DECAY] is lost on parry on a main hand bladed weapon. \n\
 		Blunt weapon or off-hand weapon loses [INTEG_PARRY_DECAY_NOSHARP] per parry instead. \n\
 		On armor, the blunt rating of an armor multiplies its effective durability against blunt damage.")
-		if(!usr.client.prefs.no_examine_blocks)
-			output = examine_block(output)
-		to_chat(usr, output)
+		to_chat(usr, examine_output(usr.client, output))
 
 	if(href_list["explainintdamage"])
 		var/output = span_info("Multiplies the damage done to armor on hit.\nAlso multiplies durability damage dealt to shields on parry (if higher than Anti-Object Mod).")
-		if(!usr.client.prefs.no_examine_blocks)
-			output = examine_block(output)
-		to_chat(usr, output)
+		to_chat(usr, examine_output(usr.client, output))
 
 	if(href_list["explainantibeast"])
 		var/output = span_info("This weapon or ammunition is better versus simple minded beasts and inflicts more damage.")
-		if(!usr.client.prefs.no_examine_blocks)
-			output = examine_block(output)
-		to_chat(usr, output)
+		to_chat(usr, examine_output(usr.client, output))
 
 	if(href_list["explainshieldcoverage"])
 		var/output = span_info("Chance to passively block incoming projectiles. Only works from the front.\nShields take quarter damage from blocked projectiles and fixed durability damage from melee parries.\nHeavy weapons deal more durability damage to shields — the higher of the attacker's Anti-Object Mod or Integrity Damage is used as a multiplier.")
-		if(!usr.client.prefs.no_examine_blocks)
-			output = examine_block(output)
-		to_chat(usr, output)
+		to_chat(usr, examine_output(usr.client, output))
 
 	if(href_list["explainpenfactor"])
-		var/output = span_info(stat_hint_penfactor())
-		if(!usr.client.prefs.no_examine_blocks)
-			output = examine_block(output)
-		to_chat(usr, output)
+		to_chat(usr, examine_output(usr.client, span_info(stat_hint_penfactor())))
 
 	if(href_list["explaindemolitionmod"])
 		var/output = span_info("Multiplies the damage done to objects when hitting them.\nAlso multiplies durability damage dealt to shields on parry (if higher than Integrity Damage).\nIntegrity Damage below 100% applies the same multiplier to simple animal part damage.")
-		if(!usr.client.prefs.no_examine_blocks)
-			output = examine_block(output)
-		to_chat(usr, output)
+		to_chat(usr, examine_output(usr.client, output))
 
 	if(href_list["explainskill"])
 		var/output = span_info("The skill associated with this weapon. Each level gives +20% to your parry chance, -20% to your opponent's parry chance. \n\
 		The same is applied to dodge but with a +/-10% bonus. It also adds +8% chance to hit the body part you're aiming for.")
-		if(!usr.client.prefs.no_examine_blocks)
-			output = examine_block(output)
-		to_chat(usr, output)
+		to_chat(usr, examine_output(usr.client, output))
 
 	if(href_list["showaltgrip"])
 		if(!usr.canUseTopic(src, be_close=TRUE))
@@ -828,9 +799,7 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 			inspec += "\n<b>MOVEMENT SPD CAP:</b> [spdcap ? spdcap : "None"]"
 
 		var/output = inspec.Join()
-		if(!usr.client.prefs.no_examine_blocks)
-			output = examine_block(output)
-		to_chat(usr, output)
+		to_chat(usr, examine_output(usr.client, output))
 
 /obj/item
 	var/simpleton_price = FALSE
@@ -1740,6 +1709,36 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 			return def_armor.blunt || def_armor.slash || def_armor.stab || def_armor.piercing
 
 	return FALSE
+
+/obj/item/get_examine_string(mob/user, thats = FALSE)
+	return "[thats? "That's ":""]<b>[get_examine_name(user)]</b>"
+
+/obj/item
+	/// Flattening an unseen look is costly, so an item whose look keeps changing only does it this often.
+	COOLDOWN_DECLARE(examine_flatten_cooldown)
+
+/// The item's sprite as worn in an examine, with its dyes and detail overlays. Flattened once per look and shared by everything that looks the same.
+/obj/item/proc/get_examine_icon(mob/user)
+	if(!color && !length(overlays))
+		return icon2html(src, user)
+	// Everything that changes how the flattened sprite looks, so a dyed or altered item is flattened anew.
+	var/list/look = list("[icon]", icon_state, islist(color) ? jointext(color, ",") : color)
+	for(var/image/overlay as anything in overlays)
+		look += "[overlay.icon]:[overlay.icon_state]:[islist(overlay.color) ? jointext(overlay.color, ",") : overlay.color]"
+	var/look_key = jointext(look, "|")
+	var/static/list/asset_by_look = list()
+	var/asset_name = asset_by_look[look_key]
+	if(!asset_name)
+		if(!COOLDOWN_FINISHED(src, examine_flatten_cooldown))
+			return icon2html(src, user)
+		COOLDOWN_START(src, examine_flatten_cooldown, 5 SECONDS)
+		var/list/name_and_ref = generate_and_hash_rsc_file(getFlatIcon(src))
+		asset_name = "[name_and_ref[3]].png"
+		if(!SSassets.cache[asset_name])
+			SSassets.transport.register_asset(asset_name, name_and_ref[1], name_and_ref[2])
+		asset_by_look[look_key] = asset_name
+	SSassets.transport.send_assets(user, asset_name)
+	return "<img class='icon icon-[icon_state]' src='[SSassets.transport.get_asset_url(asset_name)]'>"
 
 /obj/item/proc/defense_examine()
 	var/list/str = list()
