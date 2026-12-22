@@ -183,7 +183,7 @@
 			if(is_political_noble(src) && !is_ruler)
 				var/noble_line = "[fellow ? "A fellow" : "A"] noble"
 				if(noble_rank > NOBLE_RANK_NONE)
-					noble_line += " (<span class='tooltip' title=\"[GLOB.noble_rank_descs[noble_rank]]\">[GLOB.noble_rank_titles[noble_rank]]</span>)"
+					noble_line += " ([SPAN_TOOLTIP(GLOB.noble_rank_descs[noble_rank], GLOB.noble_rank_titles[noble_rank])])"
 				if(faction && !faction.examine_text)
 					noble_line += " of the [faction.name] faction"
 				var/datum/noble_estate/estate = SSeconomy.estates[src]
