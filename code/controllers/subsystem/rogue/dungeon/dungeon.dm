@@ -17,6 +17,12 @@ SUBSYSTEM_DEF(dungeons)
 			stack_trace("Second boss landmark for [dungeon.name] at [AREACOORD(boss_spawn)]")
 			continue
 		dungeon.boss_spawn = boss_spawn
+	for(var/obj/effect/landmark/dungeon_guard/guard_spawn in GLOB.landmarks_list)
+		var/datum/dungeon/dungeon = get_dungeon_at(guard_spawn)
+		if(!dungeon)
+			stack_trace("Dungeon guard landmark outside any dungeon area at [AREACOORD(guard_spawn)]")
+			continue
+		dungeon.guard_spawns += guard_spawn
 	for(var/obj/effect/oneway/dungeon_fog/fog as anything in fog_walls)
 		var/datum/dungeon/dungeon = get_dungeon_at(fog)
 		if(!dungeon)
@@ -24,6 +30,10 @@ SUBSYSTEM_DEF(dungeons)
 			continue
 		dungeon.fog_walls += fog
 		fog.dungeon = dungeon
+	// Due to initilization order, this is actually the cheapest way we can do it to claim mobs that are already in dungeons.
+	for(var/mob/living/mapped_mob as anything in GLOB.mob_living_list)
+		var/datum/dungeon/dungeon = get_dungeon_at(mapped_mob)
+		dungeon?.claim_mob(mapped_mob)
 	for(var/datum/dungeon/dungeon as anything in dungeons)
 		dungeon.setup()
 	return ..()

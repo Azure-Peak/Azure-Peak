@@ -6,6 +6,8 @@
 	var/datum/quest_faction/occupant
 	var/obj/effect/landmark/dungeon_boss/boss_spawn
 	var/datum/weakref/boss_ref
+	var/list/guard_spawns = list()
+	var/list/guard_refs = list()
 	var/list/fog_walls = list()
 	var/boss_fight_active = FALSE
 
@@ -25,14 +27,29 @@
 	var/boss_type = pick_boss_type(faction)
 	if(!boss_type)
 		return FALSE
-	var/mob/living/boss = new boss_type(get_turf(boss_spawn))
+	var/mob/living/boss = spawn_dungeon_mob(boss_type, boss_spawn)
 	boss_ref = WEAKREF(boss)
 	RegisterSignal(boss, COMSIG_MOB_DEATH, PROC_REF(on_boss_death))
+	spawn_guards(faction)
 	occupant = faction
 	state = DUNGEON_STATE_OCCUPIED
 	boss_fight_active = FALSE
 	set_fog(TRUE)
 	return TRUE
+
+/datum/dungeon/proc/spawn_guards(datum/quest_faction/faction)
+	if(!length(faction.mob_types))
+		return
+	for(var/obj/effect/landmark/dungeon_guard/guard_spawn as anything in guard_spawns)
+		guard_refs += WEAKREF(spawn_dungeon_mob(pickweight(faction.mob_types), guard_spawn))
+
+/datum/dungeon/proc/spawn_dungeon_mob(mob_type, obj/effect/landmark/spawn_point)
+	var/mob/living/spawned = new mob_type(get_turf(spawn_point))
+	claim_mob(spawned)
+	return spawned
+
+/datum/dungeon/proc/claim_mob(mob/living/claimed)
+	claimed.faction |= FACTION_DUNGEON
 
 /datum/dungeon/proc/activate_boss_fight(mob/living/activator)
 	if(state != DUNGEON_STATE_OCCUPIED || boss_fight_active)
@@ -47,6 +64,11 @@
 		UnregisterSignal(boss, COMSIG_MOB_DEATH)
 		qdel(boss)
 	boss_ref = null
+	for(var/datum/weakref/guard_ref as anything in guard_refs)
+		var/mob/living/guard = guard_ref.resolve()
+		if(guard && guard.stat != DEAD)
+			qdel(guard)
+	guard_refs.Cut()
 	occupant = null
 	state = DUNGEON_STATE_EMPTY
 	set_fog(FALSE)
