@@ -35,6 +35,8 @@
 	var/able_to_progress = TRUE
 	/// Whether the prompt is active
 	var/path_choice_prompt = FALSE
+	/// Granted by a NPC - a reminder to recreate the HUD and button when a player take over
+	var/npc_granted = FALSE
 
 /datum/devotion/New(mob/living/carbon/human/holder, datum/patron/patron)
 	. = ..()
@@ -69,7 +71,12 @@
 	var/devotion_multiplier = 1
 	if(holder?.mind)
 		devotion_multiplier += (holder.get_skill_level(/datum/skill/magic/holy) / SKILL_LEVEL_LEGENDARY)
-	update_devotion((passive_devotion_gain * devotion_multiplier), (passive_progression_gain * devotion_multiplier), silent = TRUE)
+	var/devotion_gain = passive_devotion_gain
+	if(GLOB.tod == "day" && istype(patron, /datum/patron/divine) && GLOB.church_devotion.has_undivided_upgrade("sunlight_1"))
+		devotion_gain += 0.3
+	if(GLOB.church_devotion.has_fragmented_upgrade(holder?.patron, "faith_2"))
+		devotion_gain += 0.3
+	update_devotion((devotion_gain * devotion_multiplier), (passive_progression_gain * devotion_multiplier), silent = TRUE)
 
 /datum/devotion/proc/check_devotion(obj/effect/proc_holder/spell/spell)
 	if(devotion - spell.devotion_cost < 0)
@@ -285,6 +292,29 @@ GLOBAL_LIST_EMPTY(miracle_tiers)
 	else
 		ADD_TRAIT(src, TRAIT_DECEIVING_MEEKNESS, TRAIT_VIRTUE)
 	to_chat(src, "I have [HAS_TRAIT(src, TRAIT_DECEIVING_MEEKNESS) ? "raised" : "lowered"] my guard around others.")
+
+/mob/living/carbon/human/proc/toggle_dual_wielder()
+	set name = "Toggle Dual Wielder"
+	set category = "RoleUnique.Virtue"
+
+	if(dualwield_processing)
+		to_chat(src, span_notice("I must finish my attack first."))
+		return
+
+	if(!HAS_TRAIT_FROM(src, TRAIT_DUALWIELDER, TRAIT_VIRTUE))
+		ADD_TRAIT(src, TRAIT_DUALWIELDER, TRAIT_VIRTUE)
+		to_chat(src, span_notice("I resume dual wielding."))
+		return
+
+	REMOVE_TRAIT(src, TRAIT_DUALWIELDER, TRAIT_VIRTUE)
+	if(HAS_TRAIT(src, TRAIT_DUALWIELDER))
+		to_chat(src, span_notice("My other training still lets me dual wield."))
+		return
+
+	dualwield_attack_count = 0
+	dualwield_finisher = FALSE
+	dualwield_resets_in = 0
+	to_chat(src, span_notice("I stop dual wielding."))
 
 /mob/living/carbon/human/proc/toggle_light_steps()
 	set name = "Toggle Light Steps"

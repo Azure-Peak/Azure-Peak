@@ -64,6 +64,7 @@
 	droning_sound_night = null
 	converted_type = /area/rogue/outdoors/spidercave
 	loot_budget = LOOT_BUDGET_ARAIGNEE
+	dungeon_area = TRUE
 	area_sniff_message = "You smell raw spidersilk and corpses since long preserved."
 
 /area/rogue/outdoors/spidercave
@@ -154,6 +155,7 @@
 	deathsight_message = "a lost, writhing crypt, active with the movement of shadowed arachnids"
 	converted_type = /area/rogue/outdoors/spidercave
 	loot_budget = LOOT_BUDGET_LOSTCRYPT
+	ceiling_protected = TRUE
 
 /area/rogue/under/cave/abyssor/inner/grim
 	name = "abyssal sanctum"

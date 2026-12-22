@@ -53,6 +53,9 @@ GLOBAL_LIST_INIT(contract_source_stats, list(
 
 GLOBAL_LIST_EMPTY(contract_stats)
 GLOBAL_LIST_EMPTY(contract_signers)
+GLOBAL_LIST_EMPTY(contract_participants)
+GLOBAL_VAR_INIT(round_stat_salt, GUID())
+GLOBAL_PROTECT(round_stat_salt)
 GLOBAL_LIST_INIT(contract_stat_group_order, list(
 	CONTRACT_GROUP_NOBILITY,
 	CONTRACT_GROUP_GARRISON,
@@ -125,9 +128,42 @@ GLOBAL_LIST_INIT(contract_stat_group_order, list(
 		return
 	if(!Q || !ckey)
 		return
-	record_contract_signer_axis(CONTRACT_AXIS_TYPE, Q.quest_type, ckey)
-	record_contract_signer_axis(CONTRACT_AXIS_REGION, Q.region, ckey)
-	record_contract_signer_axis(CONTRACT_AXIS_GROUP, Q.signer_group, ckey)
+	var/anon_id = anonymous_stat_id(ckey)
+	record_contract_signer_axis(CONTRACT_AXIS_TYPE, Q.quest_type, anon_id)
+	record_contract_signer_axis(CONTRACT_AXIS_REGION, Q.region, anon_id)
+	record_contract_signer_axis(CONTRACT_AXIS_GROUP, Q.signer_group, anon_id)
+
+/proc/anonymous_stat_id(ckey)
+	return md5("[GLOB.round_stat_salt][ckey]")
+
+/proc/record_contract_participant(datum/quest/Q, ckey)
+	if(SSticker.current_state == GAME_STATE_FINISHED)
+		return
+	if(!Q?.quest_type || !ckey)
+		return
+	var/list/participants = GLOB.contract_participants[Q.quest_type]
+	if(!participants)
+		participants = list()
+		GLOB.contract_participants[Q.quest_type] = participants
+	participants[anonymous_stat_id(ckey)] = TRUE
+
+/proc/count_contract_participants(quest_type)
+	return length(GLOB.contract_participants[quest_type])
+
+/proc/count_all_contract_participants()
+	var/list/everyone = list()
+	for(var/quest_type in GLOB.contract_participants)
+		everyone |= GLOB.contract_participants[quest_type]
+	return length(everyone)
+
+/proc/count_round_joined_players()
+	return length(uniqueList(GLOB.joined_player_list))
+
+/proc/count_round_connected_players()
+	return length(GLOB.player_details)
+
+/proc/round_stat_pct(part, whole)
+	return whole ? "[round(part / whole * 100)]%" : "-"
 
 /proc/get_contract_stat(axis, key, metric)
 	var/list/by_key = GLOB.contract_stats[axis]
@@ -189,6 +225,8 @@ GLOBAL_LIST_EMPTY(patron_follower_counts)
 #define FEATURED_STATS_ORIGINS	"origins"
 #define FEATURED_STATS_STATPACKS "statpacks"
 #define FEATURED_STATS_VICES	"vices"
+#define FEATURED_STATS_ESTATES "estates"
+#define FEATURED_STATS_POLITICAL_FACTIONS "political_factions"
 
 // Featured objects stats
 #define FEATURED_STATS_CRAFTED_ITEMS "crafted_items"
@@ -297,6 +335,18 @@ GLOBAL_LIST_INIT(featured_stats, list(
 	FEATURED_STATS_ORIGINS = list(
 		"name" = "TOP Origins",
 		"color" = "#602d91",
+		"entries" = list(),
+		"object_stat" = TRUE,
+	),
+	FEATURED_STATS_ESTATES = list(
+		"name" = "TOP Estates",
+		"color" = "#b8963e",
+		"entries" = list(),
+		"object_stat" = TRUE,
+	),
+	FEATURED_STATS_POLITICAL_FACTIONS = list(
+		"name" = "TOP Political Factions",
+		"color" = "#4a78d4",
 		"entries" = list(),
 		"object_stat" = TRUE,
 	),

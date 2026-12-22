@@ -291,8 +291,8 @@
 /obj/structure/roguemachine/atm/proc/handle_toggle_bathhouse_ordinance(mob/living/carbon/human/H)
 	if(!istype(H))
 		return
-	if(H.job != "Bishop" && H.job != "Bathmaster")
-		to_chat(H, span_warning("Only the Bishop or the Bathmaster can break or restore the Ordinance of the Baths."))
+	if(!has_church_head_authority(H) && H.job != "Bathmaster")
+		to_chat(H, span_warning("Only the Bishop, Vicar, or Bathmaster can break or restore the Ordinance of the Baths."))
 		return
 	if(world.time < SStreasury.bathhouse_ordinance_next_toggle_time)
 		var/remaining_minutes = CEILING((SStreasury.bathhouse_ordinance_next_toggle_time - world.time) / (1 MINUTES), 1)
@@ -304,13 +304,15 @@
 	var/title = now_active ? "Ordinance of the Baths Restored" : "Ordinance of the Baths Broken"
 	var/msg
 	if(now_active)
-		if(H.job == "Bishop")
-			msg = "By Eora's grace, the Bishop, [H.real_name], hath set anew the seal upon the Ordinance of the Baths. The See extends its sanction over the stews once more, and the tithe shall render unto the Church."
+		if(has_church_head_authority(H))
+			var/church_title = H.job == "Bishop" ? "Bishop" : "Vicar"
+			msg = "By Eora's grace, the [church_title], [H.real_name], hath set anew the seal upon the Ordinance of the Baths. The See extends its sanction over the stews once more, and the tithe shall render unto the Church."
 		else
 			msg = "By Eora's grace, the Bathmaster, [H.real_name], hath knelt beneath the Ordinance of the Baths. The stews accept the Church's sanction anew, and the tithe shall render unto the Church."
 	else
-		if(H.job == "Bishop")
-			msg = "The Bishop, [H.real_name], hath broken the seal upon the Ordinance of the Baths. The See renounces its sanction; the stews fall again beneath the Crown's tariff."
+		if(has_church_head_authority(H))
+			var/church_title = H.job == "Bishop" ? "Bishop" : "Vicar"
+			msg = "The [church_title], [H.real_name], hath broken the seal upon the Ordinance of the Baths. The See renounces its sanction; the stews fall again beneath the Crown's tariff."
 		else
 			msg = "The Bathmaster, [H.real_name], hath broken the seal upon the Ordinance of the Baths. The stews cast off the Church's sanction; their farm returns unto the Crown."
 	priority_announce(msg, title, pick('sound/misc/royal_decree.ogg', 'sound/misc/royal_decree2.ogg'), "Captain", strip_html = FALSE)
@@ -390,13 +392,16 @@
 	if(!L)
 		say("No active loan on record.")
 		return
-	var/pay_amt = round(text2num("[params["amount"]]"))
-	if(isnull(pay_amt) || pay_amt < 1)
+	var/pay_amt = text2num("[params["amount"]]")
+	if(isnull(pay_amt))
+		return
+	pay_amt = mammon_round(pay_amt)
+	if(pay_amt <= 0)
 		return
 	var/outstanding = L.get_remaining_due()
 	var/balance = SStreasury.get_balance(H)
-	pay_amt = min(pay_amt, outstanding, balance)
-	if(pay_amt < 1)
+	pay_amt = mammon_round(min(pay_amt, outstanding, balance))
+	if(pay_amt <= 0)
 		say("Nothing to repay with.")
 		playsound(src, 'sound/misc/machineno.ogg', 100, FALSE, -1)
 		return
@@ -407,10 +412,10 @@
 		return
 	playsound(src, 'sound/misc/coininsert.ogg', 100, FALSE, -1)
 	if(!SStreasury.get_loan_for(H))
-		say("Loan repaid in full. [paid]m transferred.")
+		say("Loan repaid in full. [format_mammon(paid)]m transferred.")
 	else
 		var/datum/loan/still = SStreasury.get_loan_for(H)
-		say("[paid]m transferred. [still.get_remaining_due()]m remains.")
+		say("[format_mammon(paid)]m transferred. [format_mammon(still.get_remaining_due())]m remains.")
 
 /obj/structure/roguemachine/atm/proc/handle_withdraw_institutional(mob/living/carbon/human/H, list/params)
 	var/fund_id = "[params["fund_id"]]"

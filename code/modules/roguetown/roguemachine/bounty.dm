@@ -42,7 +42,7 @@
 	var/list/choices = list("Consult Bounties", "Print List of Bounties")
 	if(get_bounty_faction_for_user(H))
 		choices += "Print Key of Absolution"
-	var/selection = input(user, "The Excidium listens", src) as null|anything in choices
+	var/selection = tgui_input_list(user, "The Excidium listens", src, null|choices)
 
 	switch(selection)
 
@@ -88,7 +88,7 @@
 		var/bounty_faction = saved_bounty.faction || get_bounty_faction_for_employer(saved_bounty.employer)
 		if(!bounty_faction)
 			continue
-		var/display_reason = html_decode(saved_bounty.reason)
+		var/display_reason = UNLINT(html_decode(saved_bounty.reason))
 		display_reason = replacetext(display_reason, "<BR>", "\n")
 		bounties += list(list(
 			"ref" = "\ref[saved_bounty]",
@@ -236,7 +236,7 @@
 				scom_announce("[faction_name]'s bounty on [target] has increased by [amount] mammon to [existing_bounty.amount] mammon.")
 			else
 				scom_announce("[faction_name] has posted a bounty of [amount] mammon for [target].")
-			message_admins("[ADMIN_LOOKUPFLW(user)] has set a bounty on [ADMIN_LOOKUPFLW(target)] with the reason of: '[reason]'")
+			message_admins("[ADMIN_LOOKUPFLW(user)] has set a bounty on [ADMIN_LOOKUPFLW(target)] with the reason of: '[html_encode(reason)]'")
 			return TRUE
 
 		if("remove_bounty")
@@ -530,6 +530,8 @@
 	. += span_info("Buckle a bounty target to the chair, then right-click to process them.")
 	if(bounty_faction)
 		. += span_info("This CASTIFICO only claims bounties posted by [bounty_faction].")
+	if(bounty_faction == "church")
+		. += span_info("Claiming a church bounty here earns divine favor for the Church.")
 	. += span_info("If they have an active bounty, they will be fitted with a castifico collar whose effects scale with their bounty, and you will receive a reward.")
 	. += span_info("The target can submit or resist. Resisting is fatal.")
 	. += span_info("Outlaws cannot operate this machine.")
@@ -576,12 +578,15 @@
 
 	var/correct_head = FALSE
 	var/reward_amount = 0
+	var/unremovable_bounty = FALSE
 
 	for(var/datum/bounty/b in GLOB.head_bounties)
 		var/bounty_entry_faction = b.faction || get_bounty_faction_for_employer(b.employer)
 		if(bounty_faction && b.target == M.real_name && bounty_entry_faction == bounty_faction)
 			correct_head = TRUE
 			reward_amount += b.amount
+			if(b.unremovable)
+				unremovable_bounty = TRUE
 			GLOB.head_bounties -= b
 
 	var/collar_bounty_amount = reward_amount
@@ -614,6 +619,9 @@
 	if(correct_head)
 		say("A bounty has been sated.")
 		budget2change(reward_amount, A, putinhands = FALSE)
+		record_round_statistic(STATS_BOUNTY_TOTAL_CLAIMED, reward_amount)
+		if(bounty_faction == "church" && unremovable_bounty)
+			GLOB.church_favor.earn(100, "RAVOX - VILLAIN APPREHENDED")
 
 		var/obj/item/clothing/neck/old_mask = M.get_item_by_slot(SLOT_NECK)
 		if(old_mask)

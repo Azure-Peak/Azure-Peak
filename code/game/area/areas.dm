@@ -529,7 +529,10 @@ GLOBAL_LIST_EMPTY(teleportlocs)
 /area/reconnect_game(mob/living/boarder)
 	. = ..()
 	if(istype(boarder) && boarder.client)
-		SSdroning.area_entered(src, boarder.client)
+		if(boarder.cmode)
+			boarder.play_cmode_music()
+		else
+			SSdroning.area_entered(src, boarder.client)
 		SSdroning.play_loop(src, boarder.client)
 		var/found = FALSE
 		for(var/datum/weather/rain/R in SSweather.curweathers)

@@ -52,7 +52,7 @@ GLOBAL_LIST_INIT(stress_messages, world.file2list("strings/rt/stress_messages.tx
 		return event
 	event.stacks++
 
-	if(event.stressadd <= -2)
+	if(event.stressadd <= -4)
 		for(var/mob/living/carbon/human/L in viewers(2,src))
 			if(L != src && L.has_flaw(/datum/charflaw/addiction/voyeur))
 				L.sate_addiction(/datum/charflaw/addiction/voyeur)
@@ -76,6 +76,7 @@ GLOBAL_LIST_INIT(stress_messages, world.file2list("strings/rt/stress_messages.tx
 	// Handle expiration and accumulate our new stress status in the same operation
 	if (!client) // no reason to fire stress at all on npcs
 		return
+	update_glorious_sunlight()
 	if (stat != CONSCIOUS) // oblivion preserves our stress, for better or worse. (read: life optimizations weewoo)
 		return
 	var/new_stress = 0
@@ -174,6 +175,12 @@ GLOBAL_LIST_INIT(stress_messages, world.file2list("strings/rt/stress_messages.tx
 
 	oldstress = new_stress
 	update_stress_visual(new_stress)
+
+/mob/living/carbon/proc/update_glorious_sunlight()
+	if(GLOB.tod == "day" && istype(patron, /datum/patron/divine) && GLOB.church_devotion.has_undivided_upgrade("sunlight_2"))
+		add_stress(/datum/stressevent/glorious_sunlight)
+	else
+		remove_stress(/datum/stressevent/glorious_sunlight)
 
 /mob/living/carbon/proc/update_stress_visual(new_stress)
 	if(!client)

@@ -17,7 +17,6 @@ GLOBAL_LIST_INIT(npc_brawl_skills, list(
 GLOBAL_LIST_INIT(npc_magic_skills, list(
 	/datum/skill/magic/arcane,
 	/datum/skill/combat/arcyne,
-	/datum/skill/combat/staves,
 ))
 
 GLOBAL_LIST_INIT(npc_survival_skills, list(
@@ -55,6 +54,7 @@ GLOBAL_LIST_INIT(npc_crafting_skills, list(
 	var/survival
 	var/athletics
 	var/crafting
+	var/tactics
 	var/list/skills
 	var/outfit_type = /datum/outfit/npc
 	var/list/loadouts
@@ -94,6 +94,8 @@ GLOBAL_LIST_INIT(npc_crafting_skills, list(
 		npc_statpack.apply(H)
 	apply_skills(H)
 	apply_armor_training(H)
+	if(!isnull(tactics) && H.npc_tactics == initial(H.npc_tactics))
+		H.npc_tactics = tactics
 	if(ai_controller)
 		H.upgrade_ai_controller(ai_controller)
 	// Before the outfit, as Taurize drops worn shoes
@@ -104,6 +106,7 @@ GLOBAL_LIST_INIT(npc_crafting_skills, list(
 	weaken_chest_armor(H)
 	if(loadouts_grant_magic(outfit.loadouts))
 		apply_skill_group(H, GLOB.npc_magic_skills, magic)
+		apply_caster_staves(H, outfit.loadouts)
 	grant_spellblade_chant(H, outfit.loadouts)
 	grant_loadout_spells(H, outfit.loadouts)
 	grant_magic_aspect(H, outfit.loadouts)
@@ -162,6 +165,17 @@ GLOBAL_LIST_INIT(npc_crafting_skills, list(
 		if(length(loadout.magic_aspects) || length(loadout.spells) || loadout.spellblade_chant)
 			return TRUE
 	return FALSE
+
+/datum/npc_archetype/proc/apply_caster_staves(mob/living/carbon/human/H, list/loadout_types)
+	if(isnull(magic))
+		return
+	for(var/path in loadout_types)
+		var/datum/npc_loadout/loadout = get_npc_part(path)
+		if(loadout?.spellblade_chant)
+			return
+	var/rank = max(magic - NPC_CASTER_STAVES_PENALTY, SKILL_LEVEL_NONE)
+	H.adjust_skillrank_up_to(/datum/skill/combat/staves, rank, TRUE)
+	H.adjust_skillrank_down_to(/datum/skill/combat/staves, rank, TRUE)
 
 /datum/npc_archetype/proc/grant_spellblade_chant(mob/living/carbon/human/H, list/loadout_types)
 	if(!H)
@@ -240,6 +254,7 @@ GLOBAL_LIST_INIT(npc_crafting_skills, list(
 	if(!length(god?.miracles))
 		return FALSE
 	var/datum/devotion/holder = devotion || new /datum/devotion(src, god)
+	holder.npc_granted = TRUE
 	holder.level = tier
 	holder.max_devotion = tier >= CLERIC_T3 ? CLERIC_REQ_2 : CLERIC_REQ_1
 	holder.devotion = holder.max_devotion
@@ -254,7 +269,20 @@ GLOBAL_LIST_INIT(npc_crafting_skills, list(
 			continue
 		var/datum/action/cooldown/spell/miracle = new spell_type(src)
 		miracle.Grant(src)
+	if(client)
+		holder.on_player_takeover()
 	return TRUE
+
+// Lock down the progression and then update devotion and add in a devotion bars and verb, which is not built for NPC usage.
+/datum/devotion/proc/on_player_takeover()
+	if(!holder?.client)
+		return
+	lock_down_progression()
+	if(holder.hud_used && !holder.hud_used.bloodpool)
+		holder.hud_used.initialize_bloodpool()
+		holder.hud_used.bloodpool.set_fill_color("#3C41A4")
+	update_devotion(0, 0, silent = TRUE)
+	add_verb(holder, list(/mob/living/carbon/human/proc/devotionreport, /mob/living/carbon/human/proc/clericpray))
 
 /datum/npc_archetype/proc/apply_skills(mob/living/carbon/human/H)
 	apply_skill_group(H, GLOB.npc_melee_skills, melee)
@@ -311,6 +339,16 @@ GLOBAL_LIST_INIT(npc_crafting_skills, list(
 	npc_archetype = archetype.type
 	archetype.apply_early(src)
 	addtimer(CALLBACK(src, PROC_REF(after_creation)), 1 SECONDS)
+
+/mob/living/carbon/human/proc/set_npc_gender(new_gender)
+	if(!new_gender || gender == new_gender)
+		return
+	var/datum/npc_archetype/archetype = get_npc_part(npc_archetype)
+	var/datum/npc_body/npc_body = archetype ? get_npc_part(archetype.body) : null
+	if(npc_body)
+		npc_body.apply_gender(src, new_gender)
+	else
+		gender = new_gender
 
 /mob/living/carbon/human/proc/apply_npc_archetype()
 	var/datum/npc_archetype/archetype = get_npc_part(npc_archetype)

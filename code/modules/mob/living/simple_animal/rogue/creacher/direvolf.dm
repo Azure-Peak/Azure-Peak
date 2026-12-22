@@ -1,6 +1,7 @@
 
 //see volf.dm for parent animal
 /mob/living/simple_animal/hostile/retaliate/rogue/wolf/dire
+	mob_size = MOB_SIZE_LARGE
 	anatomy_type = /datum/anatomy/quadruped/standard
 	icon = 'icons/roguetown/mob/monster/direvolf.dmi'
 	name = "direvolf"

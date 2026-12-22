@@ -39,6 +39,7 @@
 	throwforce = 0	// useless for throwing unless solo
 	throw_range = 2
 	w_class = WEIGHT_CLASS_NORMAL
+	resistance_flags = NONE // no flammable
 	stackname = "bricks"
 	stacktype = /obj/item/natural/brick
 	maxamount = 4

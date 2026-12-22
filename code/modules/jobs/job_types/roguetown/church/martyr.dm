@@ -2,32 +2,57 @@
 #define STATE_MARTYR		1
 #define STATE_MARTYRULT		2
 
+#define ULT_IDLE			0
+#define ULT_INVOKING		1
+#define ULT_ACTIVE			2
+#define ULT_DYING			3
+
+#define MARTYRWEAPON_TRAIT	"martyrweapon"
+
+GLOBAL_LIST_INIT(martyr_weapons, list(
+	"Sword" = /obj/item/rogueweapon/sword/long/martyr,
+	"Axe" = /obj/item/rogueweapon/greataxe/steel/doublehead/martyr,
+	"Mace" = /obj/item/rogueweapon/mace/goden/martyr,
+	"Trident" = /obj/item/rogueweapon/spear/partizan/martyr,
+))
+
 /datum/component/martyrweapon
-	var/list/allowed_areas = list(/area/rogue/indoors/town/church, /area/rogue/indoors/town/church/chapel, /area/rogue/indoors/town/church/basement)
-	var/list/allowed_patrons = list()
+	var/safe_area = /area/rogue/indoors/town/church
 	var/cooldown = 30 MINUTES
-	var/last_activation = 0
 	var/next_activation = 0
 	var/end_activation = 0
-	var/ignite_chance = 2
-	var/traits_applied = list(TRAIT_NOPAIN, TRAIT_NOPAINSTUN, TRAIT_NOMOOD, TRAIT_NOHUNGER, TRAIT_NOBREATH, TRAIT_DEATHLESS, TRAIT_BLOODLOSS_IMMUNE, TRAIT_LONGSTRIDER, TRAIT_STRONGBITE, TRAIT_STRENGTH_UNCAPPED, TRAIT_GRABIMMUNE, TRAIT_TEMPO)
-	var/stat_bonus_martyr = 3
-	var/mob/living/current_holder
-	var/is_active = FALSE
-	var/allow_all = FALSE
-	var/is_activating
-	var/current_state = STATE_SAFE
+	/// How long invoking the ult takes.
+	var/invoke_time = 5 SECONDS
+	/// Where lightning lands around the wielder on each beat of the 2-min ult's windup.
+	var/list/storm_dirs = list(list(EAST, WEST), list(NORTH, SOUTH), list(NORTHEAST, NORTHWEST, SOUTHEAST, SOUTHWEST))
 	var/martyr_duration = 6 MINUTES
 	var/safe_duration = 9 MINUTES
 	var/ultimate_duration = 2 MINUTES
-	var/is_dying = FALSE
-	var/death_time
-	var/last_time
+	/// Percent chance for a vowed strike to set the target ablaze.
+	var/ignite_chance = 2
+	var/stat_bonus_martyr = 3
+	/// Traits granted by every ult
+	var/list/traits_applied = list(TRAIT_NOPAIN, TRAIT_NOPAINSTUN, TRAIT_NOMOOD, TRAIT_NOHUNGER, TRAIT_NOBREATH, TRAIT_DEATHLESS, TRAIT_BLOODLOSS_IMMUNE, TRAIT_LONGSTRIDER, TRAIT_STRONGBITE, TRAIT_STRENGTH_UNCAPPED, TRAIT_GRABIMMUNE, TRAIT_TEMPO)
+	/// Traits granted on top for the lethal ult
+	var/list/vow_traits = list(TRAIT_ZJUMP, TRAIT_NOFALLDAMAGE2)
+	/// Skills raised for the 2-min ult
+	var/list/ult_skills = list(
+		/datum/skill/misc/athletics,
+		/datum/skill/combat/swords,
+		/datum/skill/combat/axes,
+		/datum/skill/combat/polearms,
+		/datum/skill/combat/maces,
+		/datum/skill/combat/unarmed,
+	)
+	var/mob/living/carbon/human/current_holder
+	var/phase = ULT_IDLE
+	var/current_state = STATE_SAFE
+	var/last_mark
 
-	var/list/active_intents = list()
-	var/list/active_intents_wielded = list()
-	var/list/inactive_intents = list()
-	var/list/inactive_intents_wielded = list()
+	var/list/active_intents
+	var/list/active_intents_wielded
+	var/list/inactive_intents
+	var/list/inactive_intents_wielded
 
 	var/active_safe_damage
 	var/active_safe_damage_wielded
@@ -36,322 +61,399 @@
 	if(!isitem(parent))
 		return COMPONENT_INCOMPATIBLE
 
-	if(length(intents))
-		active_intents = intents.Copy()
-	if(length(intents_w))
-		active_intents_wielded = intents_w.Copy()
-
-	if(active_damage)
-		active_safe_damage = active_damage
-	if(active_damage_wielded)
-		active_safe_damage_wielded = active_damage_wielded
+	var/obj/item/I = parent
+	active_intents = intents
+	active_intents_wielded = intents_w
+	inactive_intents = I.possible_item_intents
+	inactive_intents_wielded = I.gripped_intents
+	active_safe_damage = active_damage
+	active_safe_damage_wielded = active_damage_wielded
 
 	RegisterSignal(parent, COMSIG_ITEM_EQUIPPED, PROC_REF(on_equip))
 	RegisterSignal(parent, COMSIG_ITEM_DROPPED, PROC_REF(on_drop))
 	RegisterSignal(parent, COMSIG_ITEM_AFTERATTACK, PROC_REF(item_afterattack))
 	RegisterSignal(parent, COMSIG_PARENT_EXAMINE, PROC_REF(on_examine))
-	RegisterSignal(parent, COMSIG_ITEM_BROKEN, PROC_REF(on_item_broken), override = TRUE)
+	RegisterSignal(parent, COMSIG_ITEM_BROKEN, PROC_REF(on_item_broken))
 
-	var/obj/item/I = parent
-	inactive_intents = I.possible_item_intents.Copy()
-	inactive_intents_wielded = I.gripped_intents.Copy()
+	SSroguemachine.martyrweapon = parent
 
-	START_PROCESSING(SSdcs, src)
+/datum/component/martyrweapon/Destroy(force, silent)
+	STOP_PROCESSING(SSdcs, src)
+	if(SSroguemachine.martyrweapon == parent)
+		SSroguemachine.martyrweapon = null
+	if(phase == ULT_DYING || (phase == ULT_ACTIVE && current_state != STATE_SAFE))
+		killhost()
+	current_holder = null
+	return ..()
 
 /datum/component/martyrweapon/process()
-	if(is_active)
-		if(world.time > end_activation)
-			handle_end()
+	if(QDELETED(current_holder))
+		deactivate()
+		current_holder = null
+		return
+	var/time_left = end_activation - world.time
+	if(time_left <= 0)
+		handle_end()
+		return
+	var/mark = CEILING(time_left / (1 MINUTES), 1) * 60
+	if(time_left <= 10 SECONDS)
+		mark = 10
+	else if(time_left <= 30 SECONDS)
+		mark = 30
+	if(mark == last_mark)
+		return
+	last_mark = mark
+	switch(mark)
+		if(10)
+			to_chat(current_holder, span_crit("This is it."))
+		if(30)
+			to_chat(current_holder, span_notice("I'm running out of tyme."))
 		else
-			var/timer = timehint()
-			if(timer == 30 && current_state == STATE_MARTYRULT)
-				adjust_stats(STATE_MARTYRULT)
-	if(is_dying && death_time)
-		if(world.time > death_time)
-			killhost()
+			to_chat(current_holder, span_notice("[mark / 60] minute[mark > 60 ? "s" : ""] left."))
 
 /datum/component/martyrweapon/proc/handle_end()
 	deactivate()
-	var/mob/living/carbon/C = current_holder
-	switch(current_state)
-		if(STATE_SAFE)
-			var/area/A = get_area(current_holder)
-			var/success = FALSE
-			for(var/AR in allowed_areas)	//Are we in a whitelisted area? (Church, mainly)
-				if(istype(A, AR))
-					success = TRUE
-					break
-			if(!success)
-				for(var/turf/T in view(world.view, C))	//One last mercy check to see if it fizzles out while the church is on-screen.
-					var/mercyarea = get_area(T)
-					for(var/AR in allowed_areas)
-						if(istype(mercyarea, AR))
-							success = TRUE
-			if(success)
-				to_chat(current_holder, span_notice("The weapon fizzles out, its energies dissipating across the holy grounds."))
-			else
-				to_chat(current_holder, span_notice("The weapon begins to fizzle out, but the energy has nowhere to go!"))
-				C.freak_out()
-				if(prob(35))
-					deathprocess()
-				else
-					to_chat(current_holder, span_notice("You manage to endure it, this time."))
-
-		if(STATE_MARTYR, STATE_MARTYRULT)
-			C.freak_out()
-			deathprocess()
+	if(current_state != STATE_SAFE)
+		current_holder.freak_out()
+		deathprocess()
+		return
+	var/sheltered = istype(get_area(current_holder), safe_area)
+	if(!sheltered)
+		for(var/turf/T in view(world.view, current_holder))	//One last mercy check to see if it fizzles out while the church is on-screen.
+			if(istype(get_area(T), safe_area))
+				sheltered = TRUE
+				break
+	if(sheltered)
+		to_chat(current_holder, span_notice("The weapon fizzles out, its energies dissipating across the holy grounds."))
+		return
+	to_chat(current_holder, span_notice("The weapon begins to fizzle out, but the energy has nowhere to go!"))
+	current_holder.freak_out()
+	if(prob(35))
+		deathprocess()
+	else
+		to_chat(current_holder, span_notice("You manage to endure it, this time."))
 
 /datum/component/martyrweapon/proc/deathprocess()
-	if(current_holder)
-		current_holder.Stun(16000, 1, 1)	//Even if you glitch out to survive you're still permastunned, you are not meant to come back from this
-		current_holder.Knockdown(16000, 1, 1)
-		var/count = 3
-		var/list/targets = list(current_holder)
-		var/mob/living/carbon/human/H = current_holder
-		if(H.cmode)	//Turn off the music
-			H.toggle_cmode()
-		lightning_strike_heretics(H)
-		addtimer(CALLBACK(src, PROC_REF(killhost)), 45 SECONDS)
-		for(var/i = 1, i<=count,i++)
-			if(do_after_mob(H, targets, 70, uninterruptible = 1))
-				switch(i)
-					if(1)
-						current_holder.visible_message(span_warning("[current_holder] twitches and writhes from godly energies!"), span_warning("You can feel the weapon tap into your very being, pulling apart your body!"))
-						current_holder.playsound_local(current_holder, 'sound/health/fastbeat.ogg', 100)
-					if(2)
-						current_holder.visible_message(span_warning("[current_holder]'s body contorts, bones splitting apart, tearing through flesh and fabric!"), span_warning("Your bones break and crack, splintering from your flesh as the power of [H.patron.name] overwhelms you."))
-						H.emote_scream()
-						playsound(current_holder, pick('sound/combat/fracture/headcrush (1).ogg', 'sound/combat/fracture/fracturewet (1).ogg'), 100)
-					if(3)
-						current_holder.visible_message(span_warning("[current_holder] ceases to move, and lets out one final gasp. It sounds content, despite the state of their body."), span_warning("Your body is nearly gone. Yet a sense of bliss and fulfillment washes over you. [H.patron.name] blessed you with this opportunity. Your Oath is fulfilled."))
-						current_holder.playsound_local(current_holder, 'sound/magic/ahh1.ogg', 100)
+	phase = ULT_DYING
+	current_holder.Stun(16000, 1, 1)	//Even if you glitch out to survive you're still permastunned, you are not meant to come back from this
+	current_holder.Knockdown(16000, 1, 1)
+	current_holder.set_cmode(FALSE)
+	lightning_strike_heretics(current_holder)
+	for(var/stage in 1 to 3)
+		addtimer(CALLBACK(src, PROC_REF(death_stage), stage), stage * 7 SECONDS)
+	addtimer(CALLBACK(src, PROC_REF(killhost)), 45 SECONDS)
+
+/datum/component/martyrweapon/proc/death_stage(stage)
+	if(QDELETED(current_holder))
+		return
+	var/mob/living/carbon/human/H = current_holder
+	switch(stage)
+		if(1)
+			H.visible_message(span_warning("[H] twitches and writhes from godly energies!"), span_warning("You can feel the weapon tap into your very being, pulling apart your body!"))
+			H.playsound_local(H, 'sound/health/fastbeat.ogg', 100)
+		if(2)
+			H.visible_message(span_warning("[H]'s body contorts, bones splitting apart, tearing through flesh and fabric!"), span_warning("Your bones break and crack, splintering from your flesh as the power of [H.patron.name] overwhelms you."))
+			H.emote_scream()
+			playsound(H, pick('sound/combat/fracture/headcrush (1).ogg', 'sound/combat/fracture/fracturewet (1).ogg'), 100)
+		if(3)
+			H.visible_message(span_warning("[H] ceases to move, and lets out one final gasp. It sounds content, despite the state of their body."), span_warning("Your body is nearly gone. Yet a sense of bliss and fulfillment washes over you. [H.patron.name] blessed you with this opportunity. Your Oath is fulfilled."))
+			H.playsound_local(H, 'sound/magic/ahh1.ogg', 100)
 
 /datum/component/martyrweapon/proc/killhost()
-	if(current_holder)
-		var/mob/living/carbon/human/H = current_holder
-		current_holder.visible_message(span_info("[current_holder] fades away."), span_info("Your life led up to this moment. In the face of the decay of the world, you endured. Now you rest. You feel your soul shed from its mortal coils, and the embrace of [H.patron.name]"))
-		H.dust(drop_items = TRUE)
-		is_dying = FALSE
-
-/datum/component/martyrweapon/proc/trigger_pulse(range = 2, isfinal = FALSE)
-	for(var/mob/M in oviewers(range, current_holder))
-		mob_ignite(M)
-		if(isfinal)
-			if(ishuman(M))
-				var/mob/living/carbon/human/H
-				var/type = H.patron?.type
-				if(istype(type, /datum/patron/inhumen))
-					H.electrocution_animation(20)
-
-//This gives a countdown to the user, it's pretty hacky
-/datum/component/martyrweapon/proc/timehint()
-	var/result = round((end_activation - world.time) / 600)	//Minutes
-	if(result != last_time && last_time != 30)
-		to_chat(current_holder,span_notice("[result + 1] minute[result ? "s" : ""] left."))
-		last_time = result
-		return result
-	if(result == 0)
-		var/resultadv = (end_activation - world.time) / 10	//Seconds
-		if(resultadv < 30 && resultadv > 27 && last_time != 30)
-			to_chat(current_holder,span_notice("30 SECONDS!"))
-			last_time = 30
-			return 30
-		else
-			if(resultadv == 10 && last_time != 10)
-				to_chat(current_holder,span_crit("10 SECONDS"))
-				last_time = resultadv
-	return 0
+	var/mob/living/carbon/human/H = current_holder
+	phase = ULT_IDLE
+	current_holder = null
+	if(QDELETED(H))
+		return
+	H.visible_message(span_info("[H] fades away."), span_info("Your life led up to this moment. In the face of the decay of the world, you endured. Now you rest. You feel your soul shed from its mortal coils, and the embrace of [H.patron.name]"))
+	H.dust(drop_items = TRUE)
 
 /datum/component/martyrweapon/proc/item_afterattack(obj/item/source, atom/target, mob/user, proximity_flag, click_parameters)
-	if(is_active && proximity_flag)
-		if(isobj(target))
-			target.spark_act()
-			target.fire_act()
-		else if(isliving(target))
-			var/mob/living/M = target
-			switch(current_state)
-				if(STATE_SAFE)
-					return
-				if(STATE_MARTYR, STATE_MARTYRULT)
-					if(prob(ignite_chance))
-						mob_ignite(M)
-		else
-			return
-	else
+	if(phase != ULT_ACTIVE || !proximity_flag)
 		return
-
-/datum/component/martyrweapon/proc/mob_ignite(mob/target)
-	if(isliving(target))
+	if(isobj(target))
+		target.spark_act()
+		target.fire_act()
+	else if(isliving(target) && current_state != STATE_SAFE && prob(ignite_chance))
 		var/mob/living/M = target
 		M.adjust_fire_stacks(5)
 		M.ignite_mob()
 
 /datum/component/martyrweapon/proc/on_equip(datum/source, mob/user, slot)
-	if(!allow_all)
-		if(ishuman(user))
-			var/mob/living/carbon/human/H = user
-			if(HAS_TRAIT(user, TRAIT_ROTMAN) || HAS_TRAIT(user, TRAIT_DEATHLESS))	//Can't be a Martyr if you're undead already.
-				to_chat(H, span_warn("It burns and sizzles! It does not tolerate my pallid flesh!"))
-				H.dropItemToGround(parent)
-				return
-			var/datum/job/J = SSjob.GetJob(H.mind?.assigned_role)
-			if(J.title != "Martyr" && J.title != "Bishop")		//Can't be a Martyr if you're not a Martyr. Or a Bishop.
-				to_chat(H, span_warn("It slips from my grasp. I can't get a hold."))
-				H.dropItemToGround(parent)
-				return
-			else
-				RegisterSignal(user, COMSIG_CLICK_ALT, PROC_REF(altclick), override = TRUE)
-				current_holder = user
-			if(J.title == "Martyr")
-				to_chat(user, span_warning("The blade binds to you."))
-			if(J.title == "Bishop")
-				to_chat(user, span_warning("You feel the shocking sensation as the sword attempts to bind to you. You know it will kill you. You can still drop it, and leave it for the Oathed."))
-	else
-		RegisterSignal(user, COMSIG_CLICK_ALT, PROC_REF(altclick), override = TRUE)
-		current_holder = user
-
-/datum/component/martyrweapon/proc/altclick(mob/user)
-	if(user == current_holder && !is_active && !is_activating)
-		var/holding = user.get_active_held_item()
-		if(holding == parent)
-			if(world.time > next_activation)
-				if(!allow_all)
-					var/A = get_area(user)
-					if(A)
-						var/area/testarea = A
-						var/success = FALSE
-						for(var/AR in allowed_areas)	//We check if we're in a whitelisted area (Church)
-							if(istype(testarea, AR))
-								success = TRUE
-								break
-						if(success)	//The SAFE option
-							if(alert(user, "You are within holy grounds. Do you wish to call your god to aid in its defense? (You will live if the duration ends within the Church.)", "Your Oath", "Yes", "No") == "Yes")
-								is_activating = TRUE
-								activate(user, STATE_SAFE)
-						else	//The NOT SAFE option
-							if(alert(user, "You are trying to activate the weapon outside of holy grounds. Do you wish to fulfill your Oath of Vengeance? (You will die.)", "Your Oath", "Yes", "No") == "Yes")
-								var/choice = alert(user, "You pray to your god. How many minutes will you ask for? (Shorter length means greater boons)","Your Oath (It is up to you if your death is canon)", "Six", "Two", "Nevermind")
-								switch(choice)
-									if("Six")
-										is_activating = TRUE
-										activate(user, STATE_MARTYR)
-									if("Two")
-										is_activating = TRUE
-										activate(user, STATE_MARTYRULT)
-									if("Nevermind")
-										to_chat(user, "You reconsider. It is not the right moment.")
-										return
-				else
-					activate(user)
+	if(!ishuman(user))
+		return
+	var/mob/living/carbon/human/H = user
+	if(phase != ULT_IDLE)
+		if(H != current_holder)
+			to_chat(H, span_warn("It slips from my grasp. It is sworn to another."))
+			H.dropItemToGround(parent, TRUE)
+		return
+	if(HAS_TRAIT(H, TRAIT_ROTMAN) || HAS_TRAIT(H, TRAIT_DEATHLESS))	//Can't be a Martyr if you're undead already.
+		to_chat(H, span_warn("It burns and sizzles! It does not tolerate my pallid flesh!"))
+		H.dropItemToGround(parent)
+		return
+	switch(H.mind?.assigned_role)
+		if("Martyr")
+			to_chat(H, span_warning("The weapon binds to you."))
+		if("Bishop")
+			to_chat(H, span_warning("You feel the shocking sensation as the weapon attempts to bind to you. You know it will kill you. You can still drop it, and leave it for the Oathed."))
 		else
-			to_chat(user, span_info("You must be holding the weapon in your active hand!"))
-
-#define WEAPON_SWORD /obj/item/rogueweapon/sword/long/martyr
-#define WEAPON_AXE /obj/item/rogueweapon/greataxe/steel/doublehead/martyr
-#define WEAPON_MACE /obj/item/rogueweapon/mace/goden/martyr
-#define WEAPON_TRIDENT /obj/item/rogueweapon/spear/partizan/martyr
-
-/datum/component/martyrweapon/proc/on_item_broken(mob/user)
-	SIGNAL_HANDLER
-	var/obj/item/I = parent
-	I.visible_message(span_danger("[I] begins to glimmer and whine. It's changing..!"))
-	SSroguemachine.martyrweapon = null
-	addtimer(CALLBACK(src, PROC_REF(summon_weapon), I), 5 SECONDS, TIMER_UNIQUE)
-
-/datum/component/martyrweapon/proc/summon_weapon(obj/item/rogueweapon/weapon)
-	var/weapontype = pick(WEAPON_SWORD, WEAPON_MACE, WEAPON_TRIDENT,WEAPON_AXE)
-	var/obj/item/rogueweapon/newweapon = new weapontype(get_turf(weapon))
-
-	newweapon.visible_message(span_danger("[newweapon] hardens itself, finally."))
-	SSroguemachine.martyrweapon = newweapon
-
-	QDEL_NULL(weapon)
-	return
-
-#undef WEAPON_SWORD
-#undef WEAPON_AXE
-#undef WEAPON_MACE
-#undef WEAPON_TRIDENT
+			to_chat(H, span_warn("It slips from my grasp. I can't get a hold."))
+			H.dropItemToGround(parent)
+			return
+	RegisterSignal(H, COMSIG_CLICK_ALT, PROC_REF(altclick), override = TRUE)
+	current_holder = H
 
 //IF it gets dropped, somehow (likely delimbing), turn it off immediately.
 /datum/component/martyrweapon/proc/on_drop(datum/source, mob/user)
-	if(current_holder == user)
-		UnregisterSignal(user, COMSIG_CLICK_ALT)
-	if(current_state == STATE_SAFE && is_active)
+	if(user != current_holder)
+		return
+	if(phase == ULT_ACTIVE && current_state == STATE_SAFE)
 		deactivate()
+	if(phase == ULT_IDLE)
+		UnregisterSignal(user, COMSIG_CLICK_ALT)
+		current_holder = null
 
-/datum/component/martyrweapon/proc/on_examine(datum/source, mob/user, list/examine_list)
-	if(current_holder && current_holder == user)
-		examine_list += span_notice("It looks to be bound to you. Alt + right click to activate it.")
-	if(!is_active && world.time < next_activation)
-		var/time = next_activation - world.time
-		time = time / 10	//Deciseconds to seconds
-		examine_list += span_notice("The time remaining until it is prepared: [round(abs(time) / 60)] minutes.")
-	else if(!is_active && world.time > next_activation)
-		examine_list += span_notice("It looks ready to be used again.")
-	if(is_active)
-		examine_list += span_warningbig("It is lit afire by godly energies!")
-		if(user == current_holder)
-			examine_list += span_warningbig("<i>SLAY THE HERETICS! TAKE THEM WITH YOU!</i>")
+/datum/component/martyrweapon/proc/altclick(mob/living/source)
+	SIGNAL_HANDLER
+	if(can_invoke(source))
+		INVOKE_ASYNC(src, PROC_REF(offer_ult), source)
 
-/datum/component/martyrweapon/proc/adjust_traits(remove = FALSE)
-	for(var/trait in traits_applied)
-		if(!remove)
-			ADD_TRAIT(current_holder, trait, "martyrweapon")
-		else
-			REMOVE_TRAIT(current_holder, trait, "martyrweapon")
+/datum/component/martyrweapon/proc/can_invoke(mob/living/user)
+	var/obj/item/I = parent
+	if(user != current_holder || phase != ULT_IDLE || I.obj_broken || world.time <= next_activation || user.incapacitated())
+		return FALSE
+	if(user.get_active_held_item() != parent)
+		to_chat(user, span_info("You must be holding the weapon in your active hand!"))
+		return FALSE
+	return TRUE
 
-/datum/component/martyrweapon/proc/adjust_stats(state)
-	if(current_holder)
-		var/mob/living/carbon/human/H = current_holder
-		switch(state)
-			if(STATE_SAFE) //Lowered damage due to BURN damage type and SAFE activation
-				var/obj/item/I = parent
-				if(active_safe_damage)
-					I.force = active_safe_damage
-				if(active_safe_damage_wielded)
-					I.force_wielded = active_safe_damage_wielded
+/datum/component/martyrweapon/proc/offer_ult(mob/living/user)
+	var/state = STATE_SAFE
+	if(istype(get_area(user), safe_area))	//The SAFE option
+		if(alert(user, "You are within holy grounds. Do you wish to call your god to aid in its defense? (You will live if the duration ends within the Church.)", "Your Oath", "Yes", "No") != "Yes")
+			return
+	else	//The NOT SAFE option
+		if(alert(user, "Your purpose calls to you, as you call upon the Deca. Do you wish to fulfill your Oath of Vengeance? You will not survive.", "Your Oath", "Yes", "No") != "Yes")
+			return
+		switch(alert(user, "This is it for you. For how long will your fire last? Remember, the brightest flame burns briefest.","Your Oath", "Six Minutes", "Two Minutes", "Nevermind"))
+			if("Six")
+				state = STATE_MARTYR
+			if("Two")
+				state = STATE_MARTYRULT
+			else
+				to_chat(user, "You reconsider. It is not the right moment.")
 				return
-			if(STATE_MARTYR)
-				current_holder.STASTR += stat_bonus_martyr
-				//current_holder.STASPD += stat_bonus_martyr
-				current_holder.STACON += stat_bonus_martyr
-				current_holder.STAWIL += stat_bonus_martyr
-				current_holder.STAINT += stat_bonus_martyr
-				current_holder.STAPER += stat_bonus_martyr
-				current_holder.STALUC += stat_bonus_martyr
-				H.energy_add(9999)
+	if(!QDELETED(src) && can_invoke(user))
+		invoke_ult(state)
+
+//This is called once all the checks are passed and the options are made by the player to commit.
+/datum/component/martyrweapon/proc/invoke_ult(state)
+	var/obj/item/I = parent
+	var/mob/living/carbon/human/H = current_holder
+	phase = ULT_INVOKING
+	ADD_TRAIT(I, TRAIT_NODROP, MARTYRWEAPON_TRAIT)	//You're committed, now.
+	I.resistance_flags |= INDESTRUCTIBLE
+	H.visible_message(span_notice("[H] begins invoking their Oath!"), span_notice("You begin to invoke your oath. Loosen your grip or holster [I] to relent."))
+	var/sigil_type = /obj/effect/temp_visual/martyr_sigil
+	var/glow = PATRON_COLOR_UNDIVIDED
+	var/list/chant = list("FOR THE HUMEN!", "FOR THE DECA!", "FOR PSYDONIA!")
+	switch(state)
+		if(STATE_MARTYR)
+			sigil_type = /obj/effect/temp_visual/martyr_sigil/sun
+			glow = PATRON_COLOR_ASTRATA
+			chant = list("O' ASTRATA", "LIGHT MY PYRE", "SET THE NITE ON FYRE!")
+			H.playsound_local(H, 'sound/magic/charging_fire.ogg', 100, FALSE)
+		if(STATE_MARTYRULT)
+			sigil_type = /obj/effect/temp_visual/martyr_sigil/storm
+			chant = null
+			H.balloon_alert_to_viewers("<font color='[COLOR_YELLOW]'>WE WILL SEE HER LIGHT TOGETHER</font>", linger = invoke_time)
+			H.playsound_local(H, 'sound/misc/martyrultcharge.ogg', 100, FALSE)
+	var/obj/effect/temp_visual/martyr_sigil/sigil = new sigil_type(null, invoke_time)
+	H.vis_contents += sigil
+	var/obj/effect/dummy/lighting_obj/moblight/halo = H.mob_light(glow, 4, 2, invoke_time + 1 SECONDS)
+	H.add_movespeed_modifier(MARTYRWEAPON_TRAIT, override = TRUE, multiplicative_slowdown = CHARGING_SLOWDOWN_MEDIUM)
+
+	var/datum/progressbar/progbar = new(H, invoke_time, H)
+	var/start_time = world.time
+	var/beat = 0
+	var/gripped = FALSE
+	while(world.time < start_time + invoke_time && !QDELETED(src) && !QDELETED(H) && H.is_holding(I))
+		if(gripped && !I.wielded && !I.altgripped)
+			break
+		gripped = I.wielded || I.altgripped
+		if(beat < 3 && world.time >= start_time + beat * invoke_time / 3)
+			beat++
+			if(chant)
+				H.balloon_alert_to_viewers("<font color='[PATRON_COLOR_UNDIVIDED]'>[chant[beat]]</font>")
+			switch(state)
+				if(STATE_SAFE)
+					for(var/i in 1 to beat + 1)
+						new /obj/effect/temp_visual/heal_rogue(get_turf(H), PATRON_COLOR_UNDIVIDED)
+				if(STATE_MARTYR)
+					H.vis_contents += new /obj/effect/temp_visual/scorch_flash
+					playsound(H, 'sound/magic/whiteflame.ogg', 25 * beat, FALSE)
+				if(STATE_MARTYRULT)
+					for(var/dir in storm_dirs[beat])
+						new /obj/effect/temp_visual/thunderstrike_actual(get_step(H, dir))
+					playsound(H, 'sound/magic/lightning.ogg', 25 * beat, FALSE)
+		stoplag(1)
+		progbar.update(world.time - start_time)
+	qdel(progbar)
+	H.remove_movespeed_modifier(MARTYRWEAPON_TRAIT)
+	if(QDELETED(src))
+		return
+
+	if(world.time < start_time + invoke_time || QDELETED(H) || H.stat == DEAD || !H.is_holding(I))
+		phase = ULT_IDLE
+		REMOVE_TRAIT(I, TRAIT_NODROP, MARTYRWEAPON_TRAIT)
+		I.resistance_flags = initial(I.resistance_flags)
+		qdel(sigil)
+		qdel(halo)
+		SEND_SOUND(H, sound(null))
+		H.visible_message(span_notice("[H]'s Oath goes unspoken."), span_notice("My Oath goes unspoken."))
+		if(QDELETED(H) || !H.is_holding(I))
+			on_drop(I, H)
+		return
+
+	phase = ULT_ACTIVE
+	current_state = state
+	last_mark = null
+
+	if(I.altgripped)
+		I.ungrip(H, FALSE)
+	I.damtype = BURN	//Changes weapon damage type to fire
+	I.possible_item_intents = active_intents
+	I.gripped_intents = active_intents_wielded
+	I.slot_flags = null	//Can't sheathe a burning sword
+	I.obj_integrity = I.max_integrity
+
+	H.energy = H.max_energy
+	H.stamina = 0
+	for(var/trait in traits_applied)
+		ADD_TRAIT(H, trait, MARTYRWEAPON_TRAIT)
+	if(state != STATE_SAFE)
+		I.max_blade_int = 9999
+		for(var/trait in vow_traits)
+			ADD_TRAIT(H, trait, MARTYRWEAPON_TRAIT)
+		H.adjust_skillrank_down_to(/datum/skill/combat/wrestling, SKILL_LEVEL_NONE, TRUE)
+		SEND_SOUND(H, sound(null))
+		for(var/mob/living/carbon/M in viewers(world.view, H))
+			M.lightning_flashing = TRUE
+			M.update_sight()
+			addtimer(CALLBACK(M, TYPE_PROC_REF(/mob/living/carbon, reset_lightning)), 2)
+	I.blade_int = I.max_blade_int
+
+	switch(state)
+		if(STATE_SAFE)	//Lowered damage due to BURN damage type and SAFE activation
+			end_activation = world.time + safe_duration
+			I.force = active_safe_damage
+			I.force_wielded = active_safe_damage_wielded
+			I.update_force_dynamic()
+			H.finish_spell_visual_effects(PATRON_COLOR_UNDIVIDED)
+			playsound(H, 'sound/magic/undivided_bless.ogg', 100, FALSE)
+		if(STATE_MARTYR)
+			end_activation = world.time + martyr_duration
+			new /obj/effect/temp_visual/sunstrike(get_turf(H))
+			playsound(H, 'sound/magic/astrata_choir.ogg', 100, FALSE)
+			H.STASTR += stat_bonus_martyr
+			H.STACON += stat_bonus_martyr
+			H.STAWIL += stat_bonus_martyr
+			H.STAINT += stat_bonus_martyr
+			H.STAPER += stat_bonus_martyr
+			H.STALUC += stat_bonus_martyr
+			H.cmode_music = 'sound/music/combat_martyr.ogg'
+			to_chat(H, span_warning("I can feel my muscles nearly burst from power! I can jump great heights!"))
+		if(STATE_MARTYRULT)
+			end_activation = world.time + ultimate_duration
+			for(var/dir in GLOB.alldirs)
+				new /obj/effect/temp_visual/thunderstrike_actual(get_step(H, dir))
+			playsound(H, 'sound/magic/lightning.ogg', 100, FALSE)
+			H.STASTR = 20
+			H.STASPD = 20
+			H.STACON = 20
+			H.STAWIL = 20
+			H.STAINT = 20
+			H.STAPER = 20
+			H.STALUC = 20
+			for(var/skill in ult_skills)
+				H.adjust_skillrank_up_to(skill, SKILL_LEVEL_LEGENDARY, FALSE)
+			ADD_TRAIT(H, TRAIT_INFINITE_STAMINA, MARTYRWEAPON_TRAIT)
+			H.cmode_music = 'sound/music/combat_martyrult.ogg'
+			to_chat(H, span_warning("I can jump great heights!"))
+
+	I.override_state = "[initial(I.icon_state)][state == STATE_SAFE ? "_on" : "_ulton"]"
+	update_sprites()
+	H.update_a_intents()
+	if(H.cmode)
+		H.play_cmode_music()
+	else
+		H.set_cmode(TRUE)
+	START_PROCESSING(SSdcs, src)
 
 //This is called regardless of the activated state (safe or not)
 /datum/component/martyrweapon/proc/deactivate()
 	var/obj/item/I = parent
-	if(HAS_TRAIT(parent, TRAIT_NODROP))
-		REMOVE_TRAIT(parent, TRAIT_NODROP, TRAIT_GENERIC)	//The weapon can be moved by the Priest again (or used, I suppose)
-	is_active = FALSE
-	I.damtype = BRUTE
+	STOP_PROCESSING(SSdcs, src)
+	phase = ULT_IDLE
+	next_activation = world.time + cooldown
+	REMOVE_TRAIT(I, TRAIT_NODROP, MARTYRWEAPON_TRAIT)	//The weapon can be moved by the Priest again (or used, I suppose)
+	if(I.altgripped)
+		I.ungrip(current_holder, FALSE)
+	I.damtype = initial(I.damtype)
 	I.possible_item_intents = inactive_intents
 	I.gripped_intents = inactive_intents_wielded
-	current_holder.update_a_intents()
 	I.force = initial(I.force)
 	I.force_wielded = initial(I.force_wielded)
-	I.max_integrity = initial(I.max_integrity)
+	I.update_force_dynamic()
+	I.resistance_flags = initial(I.resistance_flags)
 	I.slot_flags = initial(I.slot_flags)	//Returns its ability to be sheathed
 	I.obj_integrity = I.max_integrity
-	last_time = null	//Refreshes the countdown tracker
+	I.max_blade_int = initial(I.max_blade_int)
+	I.blade_int = I.max_blade_int
+	I.override_state = null
+	update_sprites()
+	if(QDELETED(current_holder))
+		return
+	for(var/trait in traits_applied + vow_traits + TRAIT_INFINITE_STAMINA)
+		REMOVE_TRAIT(current_holder, trait, MARTYRWEAPON_TRAIT)
+	current_holder.update_a_intents()
 
-	last_activation = world.time
-	next_activation = last_activation + cooldown
-	adjust_traits(remove = TRUE)
-	adjust_icons(tonormal = TRUE)
+/datum/component/martyrweapon/proc/update_sprites()
+	var/obj/item/I = parent
+	I.icon_state = "[I.override_state || initial(I.icon_state)][I.wielded ? "1" : ""]"
+	I.item_state = I.override_state ? I.icon_state : initial(I.item_state)
+	current_holder?.update_inv_hands()
 
-/datum/component/martyrweapon/proc/flash_lightning(mob/user)
-	for(var/mob/living/carbon/M in viewers(world.view, user))
-		M.lightning_flashing = TRUE
-		M.update_sight()
-		addtimer(CALLBACK(M, TYPE_PROC_REF(/mob/living/carbon, reset_lightning)), 2)
-	var/turf/T = get_step(get_step(user, NORTH), NORTH)
-	T.Beam(user, icon_state="lightning[rand(1,12)]", time = 5)
-	playsound(user, 'sound/magic/lightning.ogg', 100, FALSE)
+/datum/component/martyrweapon/proc/on_item_broken(datum/source)
+	SIGNAL_HANDLER
+	var/obj/item/I = parent
+	I.visible_message(span_danger("[I] begins to glimmer and whine. It's changing..!"))
+	addtimer(CALLBACK(src, PROC_REF(reforge), GLOB.martyr_weapons[pick(GLOB.martyr_weapons)]), 5 SECONDS)
+
+/datum/component/martyrweapon/proc/reforge(weapontype, atom/location)
+	var/obj/item/I = parent
+	var/condition = I.obj_broken ? 1 : I.obj_integrity / I.max_integrity
+	SSroguemachine.martyrweapon = null
+	var/obj/item/rogueweapon/newweapon = new weapontype(location || get_turf(I))
+	newweapon.obj_integrity = round(newweapon.max_integrity * condition)
+	var/datum/component/martyrweapon/heir = newweapon.GetComponent(/datum/component/martyrweapon)
+	heir.next_activation = next_activation
+	newweapon.visible_message(span_danger("[I] dissolves into mere dust, and [newweapon] hardens in its stead."))
+	qdel(I)
+	return newweapon
+
+/datum/component/martyrweapon/proc/on_examine(datum/source, mob/user, list/examine_list)
+	if(user == current_holder)
+		examine_list += span_notice("It looks to be bound to you. Alt + right click to activate it.")
+	if(phase == ULT_ACTIVE)
+		examine_list += span_warningbig("It is lit afire by godly energies!")
+		if(user == current_holder)
+			examine_list += span_warningbig("<i>SLAY THE HERETICS! TAKE THEM WITH YOU!</i>")
+	else if(world.time < next_activation)
+		examine_list += span_notice("The time remaining until it is prepared: [CEILING((next_activation - world.time) / (1 MINUTES), 1)] minutes.")
+	else
+		examine_list += span_notice("It looks ready to be used again.")
 
 /datum/component/martyrweapon/proc/lightning_strike_heretics(mob/user)
 	for(var/mob/living/carbon/human/M in viewers(world.view, user))
@@ -360,131 +462,71 @@
 		addtimer(CALLBACK(M, TYPE_PROC_REF(/mob/living/carbon, reset_lightning)), 2)
 		if(istype(M.patron, /datum/patron/inhumen))
 			var/turf/T = get_step(get_step(M, NORTH), NORTH)
-			T.Beam(M, icon_state="lightning[rand(1,12)]", time = 5)
+			T?.Beam(M, icon_state="lightning[rand(1,12)]", time = 5)
 			M.visible_message(span_warning("[M] gets struck down by the Ten!"), span_warning("The Ten curse you! You stood too close to one of their devout!"))
 			M.electrocution_animation(20)
-			mob_ignite(M)
+			M.adjust_fire_stacks(5)
+			M.ignite_mob()
 			playsound(M, 'sound/magic/lightning.ogg', 100, FALSE)
 
-/datum/component/martyrweapon/proc/adjust_icons(tonormal = FALSE)
-	var/obj/item/I = parent
-	if(!tonormal)
-		if(current_state == STATE_MARTYR || current_state == STATE_MARTYRULT)
-			I.override_state = "[initial(I.icon_state)]_ulton"
-		else
-			I.override_state = "[initial(I.icon_state)]_on"
-		I.item_state = "[I.override_state][I.wielded ? "1" : ""]"
-		I.icon_state = "[I.override_state][I.wielded ? "1" : ""]"
-	else
-		I.icon_state = initial(I.icon_state)
-		I.item_state = initial(I.item_state)
-		I.override_state = null
+/obj/effect/temp_visual/martyr_sigil
+	icon = 'icons/effects/96x96.dmi'
+	icon_state = "imbuement2"
+	layer = SIGIL_LAYER
+	appearance_flags = RESET_COLOR|RESET_ALPHA|RESET_TRANSFORM
+	pixel_x = -32
+	pixel_y = -32
+	randomdir = FALSE
+	fade_time = 5
 
-	current_holder.regenerate_icons()
+/obj/effect/temp_visual/martyr_sigil/Initialize(mapload, set_dur)
+	duration = set_dur
+	. = ..()
+	transform = matrix() * 0.2
+	alpha = 0
+	animate(src, transform = matrix(), alpha = 255, time = duration)
 
-//This is called once all the checks are passed and the options are made by the player to commit.
-/datum/component/martyrweapon/proc/activate(mob/user, status_flag)
-	current_holder.visible_message("[span_notice("[current_holder] begins invoking their Oath!")]", span_notice("You begin to invoke your oath."))
-	switch(status_flag)
-		if(STATE_MARTYR)
-			user.playsound_local(user, 'sound/misc/martyrcharge.ogg', 100, FALSE)
-		if(STATE_MARTYRULT)
-			user.playsound_local(user, 'sound/misc/martyrultcharge.ogg', 100, FALSE)
-	if(do_after(user, 50))
-		flash_lightning(user)
-		var/obj/item/I = parent
-		I.damtype = BURN	//Changes weapon damage type to fire
-		I.possible_item_intents = active_intents
-		I.gripped_intents = active_intents_wielded
-		user.update_a_intents()
-		I.slot_flags = null	//Can't sheathe a burning sword
-		I.max_integrity = 9999
-		I.obj_integrity = 9999
+/obj/effect/temp_visual/martyr_sigil/sun
+	icon = 'icons/effects/160x160.dmi'
+	icon_state = "sun"
+	pixel_x = -64
+	pixel_y = -64
 
-		ADD_TRAIT(parent, TRAIT_NODROP, TRAIT_GENERIC)	//You're committed, now.
+/obj/effect/temp_visual/martyr_sigil/storm
+	icon = 'icons/effects/160x160.dmi'
+	icon_state = "warded"
+	pixel_x = -64
+	pixel_y = -64
 
-		if(status_flag)	//Important to switch this early.
-			current_state = status_flag
-		adjust_icons()
-		switch(current_state)
-			if(STATE_SAFE)
-				end_activation = world.time + safe_duration	//Only a duration and nothing else.
-				adjust_stats(current_state)	//Lowers the damage of the sword due to safe activation.
-				current_holder.energy = current_holder.max_energy
-				current_holder.stamina = 0
-				I.blade_int = I.max_blade_int
-			if(STATE_MARTYR)
-				end_activation = world.time + martyr_duration
-				I.max_integrity = 2000				//If you're committing, we repair the weapon and give it a boost so it lasts the whole fight
-				I.obj_integrity = I.max_integrity
+/obj/effect/temp_visual/sunstrike
+	icon = 'icons/effects/32x96.dmi'
+	icon_state = "sunstrike"
+	layer = MASSIVE_OBJ_LAYER
+	light_outer_range = 4
+	light_color = PATRON_COLOR_ASTRATA
+	duration = 12
 
-				I.max_blade_int = 9999
-				I.blade_int = I.max_blade_int
-				adjust_stats(current_state)	//Gives them extra stats.
-
-				current_holder.stamina = 0
-				current_holder.energy = current_holder.max_energy
-
-				current_holder.adjust_skillrank_down_to(/datum/skill/combat/wrestling, SKILL_LEVEL_NONE, TRUE)
-			if(STATE_MARTYRULT)
-				end_activation = world.time + ultimate_duration
-				I.max_integrity = 9999				//why not, they got 2 mins anyway
-				I.obj_integrity = I.max_integrity
-
-				I.max_blade_int = 9999
-				I.blade_int = I.max_blade_int
-
-				current_holder.adjust_skillrank(/datum/skill/misc/athletics, 6, FALSE)
-
-				current_holder.STASTR = 20
-				current_holder.STASPD = 20
-				current_holder.STACON = 20
-				current_holder.STAWIL = 20
-				current_holder.STAINT = 20
-				current_holder.STAPER = 20
-				current_holder.STALUC = 20
-
-				current_holder.energy = current_holder.max_energy
-				current_holder.stamina = 0
-
-				current_holder.adjust_skillrank_down_to(/datum/skill/combat/wrestling, SKILL_LEVEL_NONE, TRUE)
-				current_holder.adjust_skillrank(/datum/skill/combat/swords, 6, FALSE)
-				current_holder.adjust_skillrank(/datum/skill/combat/axes, 6, FALSE)
-				current_holder.adjust_skillrank(/datum/skill/combat/polearms, 6, FALSE)
-				current_holder.adjust_skillrank(/datum/skill/combat/maces, 6, FALSE)
-				current_holder.adjust_skillrank(/datum/skill/combat/unarmed, 6, FALSE)
-
-				ADD_TRAIT(current_holder, TRAIT_INFINITE_STAMINA, TRAIT_GENERIC)
-			else
-				end_activation = world.time + safe_duration
-
-		if(ishuman(current_holder))
-			var/mob/living/carbon/human/H = current_holder
-			switch(status_flag)
-				if(STATE_MARTYR)
-					SEND_SOUND(H, sound(null))
-					H.cmode_music = 'sound/music/combat_martyr.ogg'
-					to_chat(H, span_warning("I can feel my muscles nearly burst from power! I can jump great heights!"))
-					ADD_TRAIT(H, TRAIT_ZJUMP, TRAIT_GENERIC)
-					ADD_TRAIT(H, TRAIT_NOFALLDAMAGE2, TRAIT_GENERIC)
-				if(STATE_MARTYRULT)
-					SEND_SOUND(H, sound(null))
-					H.cmode_music = 'sound/music/combat_martyrult.ogg'
-					to_chat(H, span_warning("I can jump great heights!"))
-					ADD_TRAIT(H, TRAIT_ZJUMP, TRAIT_GENERIC)
-					ADD_TRAIT(H, TRAIT_NOFALLDAMAGE2, TRAIT_GENERIC)
-			adjust_traits(remove = FALSE)
-			if(!H.cmode)	//Turns on combat mode (it syncs up the audio neatly)
-				H.toggle_cmode()
-			else		//Gigajank to reset your combat music
-				H.toggle_cmode()
-				H.toggle_cmode()
-
-		is_activating = FALSE
-		is_active = TRUE
-	else
-		is_activating = FALSE
-		SEND_SOUND(current_holder, sound(null))
+/obj/item/proc/holysee_rejects(mob/user)
+	if(!ishuman(user))
+		return TRUE
+	var/mob/living/carbon/human/H = user
+	if(H.job in GLOB.church_positions)
+		return FALSE
+	if(!istype(H.patron, /datum/patron/inhumen))
+		to_chat(H, span_warning("A painful jolt across your entire body sends you to the ground. You cannot touch [src]."))
+		H.emote("groan", forced = TRUE)
+		H.Stun(10)
+		return TRUE
+	to_chat(H, span_warning("YOU FOOL! IT IS ANATHEMA TO YOU! GET AWAY!"))
+	H.Stun(40)
+	H.Knockdown(40)
+	var/datum/component/martyrweapon/marty = GetComponent(/datum/component/martyrweapon)
+	if(marty?.phase == ULT_ACTIVE) //Inhumens are touching this while it's active, very fucking stupid of them
+		visible_message(span_warning("[H] lets out a painful shriek as [src] lashes out at them!"))
+		H.emote("agony")
+		H.adjust_fire_stacks(5)
+		H.ignite_mob()
+	return TRUE
 
 /datum/job/roguetown/martyr
 	title = "Martyr"
@@ -570,6 +612,7 @@
 	beltl = /obj/item/storage/belt/rogue/pouch/coins/rich
 	backr = /obj/item/storage/backpack/rogue/satchel
 	backl = /obj/item/rogueweapon/shield/tower/holysee
+	l_hand = /obj/item/rogueweapon/scabbard/gwstrap
 	gloves = /obj/item/clothing/gloves/roguetown/plate/holysee
 	wrists = /obj/item/clothing/wrists/roguetown/bracers
 	neck = /obj/item/clothing/neck/roguetown/gorget/steel
@@ -588,7 +631,7 @@
 	H.AddComponent(/datum/component/wise_tree_alert)
 	if(H.mind)
 		var/helmets = list("Holy Silver Bascinet","Holy Silver Armet")
-		var/helmets_choice = input(H, "Choose your helmet.", "TAKE UP ARMS") as anything in helmets
+		var/helmets_choice = tgui_input_list(H, "Choose your helmet.", "TAKE UP ARMS", helmets)
 		H.set_blindness(0)
 		switch(helmets_choice)
 			if("Holy Silver Bascinet")
@@ -597,7 +640,6 @@
 				head = /obj/item/clothing/head/roguetown/helmet/heavy/holysee/alt
 	if(H.mind)
 		SStreasury.grant_savings(ECONOMIC_UPPER_CLASS, H)
-
 
 /obj/item/rogueweapon/sword/long/martyr
 	force = 30
@@ -609,25 +651,12 @@
 	name = "divine longsword"
 	desc = "A relic from the Holy See's own vaults; a blessed silver longsword, marked with the ten-pointed sigil of Astrata's undivided might. </br>It simmers with godly energies, and will only yield to the hands of those who have taken the Oath."
 	parrysound = "bladedmedium"
-	swingsound = BLADEWOOSH_LARGE
-	pickup_sound = 'sound/foley/equip/swordlarge2.ogg'
-	bigboy = 1
-	wlength = WLENGTH_LONG
-	gripsprite = TRUE
-	pixel_y = -16
-	pixel_x = -16
-	inhand_x_dimension = 64
-	inhand_y_dimension = 64
-	associated_skill = /datum/skill/combat/swords
-	throwforce = 15
-	thrown_bclass = BCLASS_CUT
 	dropshrink = 1
 	smeltresult = null
 	is_silver = TRUE
-	override_state = null
 	is_important = TRUE
 	special = /datum/special_intent/martyr_blazing_sweep_sword
-	alt_grips = list(/datum/alt_grip/mordhau/sword/lesser, /datum/alt_grip/halfsword/lesser)
+	master_item_intents = null
 
 /obj/item/rogueweapon/sword/long/martyr/ComponentInitialize()
 	AddComponent(\
@@ -637,60 +666,38 @@
 	)
 
 /datum/intent/sword/cut/martyr
-		item_d_type = "fire"
-		blade_class = BCLASS_CUT
-/datum/intent/sword/thrust/martyr
-		item_d_type = "fire"
-		blade_class = BCLASS_PICK // so our armor-piercing attacks in ult mode can do crits(against most armors, not having crit)
-/datum/intent/sword/strike/martyr
-		item_d_type = "fire"
-		blade_class = BCLASS_SMASH
-/datum/intent/sword/chop/martyr
-		item_d_type = "fire"
-		blade_class = BCLASS_CHOP
+	item_d_type = "fire"
 
+/datum/intent/sword/thrust/martyr
+	item_d_type = "fire"
+	blade_class = BCLASS_PICK // so our armor-piercing attacks in ult mode can do crits(against most armors, not having crit)
+
+/datum/intent/sword/strike/martyr
+	item_d_type = "fire"
+	blade_class = BCLASS_SMASH
+
+/datum/intent/sword/cut/long/martyr
+	item_d_type = "fire"
+
+/datum/intent/sword/chop/long/martyr
+	item_d_type = "fire"
 
 /obj/item/rogueweapon/sword/long/martyr/Initialize(mapload)
 	. = ..()
 	if(SSroguemachine.martyrweapon)
-		qdel(src)
-	else
-		SSroguemachine.martyrweapon = src
-	if(!gc_destroyed)
-		var/list/active_intents = list(/datum/intent/sword/cut/martyr, /datum/intent/sword/thrust/martyr, /datum/intent/sword/strike/martyr)
-		var/list/active_intents_wielded = list(/datum/intent/sword/cut/martyr, /datum/intent/sword/thrust/martyr, /datum/intent/sword/strike/martyr, /datum/intent/sword/chop/martyr)
-		var/safe_damage = 20
-		var/safe_damage_wielded = 25
-		AddComponent(/datum/component/martyrweapon, active_intents, active_intents_wielded, safe_damage, safe_damage_wielded)
+		return INITIALIZE_HINT_QDEL
+	AddComponent(\
+		/datum/component/martyrweapon,\
+		list(/datum/intent/sword/cut/martyr, /datum/intent/sword/thrust/martyr, /datum/intent/sword/strike/martyr),\
+		list(/datum/intent/sword/cut/long/martyr, /datum/intent/sword/thrust/martyr, /datum/intent/sword/strike/martyr, /datum/intent/sword/chop/long/martyr),\
+		20,\
+		25\
+	)
 
 /obj/item/rogueweapon/sword/long/martyr/attack_hand(mob/user)
-	if(!ishuman(user))
+	if(holysee_rejects(user))
 		return FALSE
-	var/mob/living/carbon/human/H = user
-	if((H.job in GLOB.church_positions))
-		return ..()
-	if(istype(H.patron, /datum/patron/inhumen))
-		var/datum/component/martyrweapon/marty = GetComponent(/datum/component/martyrweapon)
-		to_chat(user, span_warning("YOU FOOL! IT IS ANATHEMA TO YOU! GET AWAY!"))
-		H.Stun(40)
-		H.Knockdown(40)
-		if(marty.is_active) //Inhumens are touching this while it's active, very fucking stupid of them
-			visible_message(span_warning("[H] lets out a painful shriek as [src] lashes out at them!"))
-			H.emote("agony")
-			H.adjust_fire_stacks(5)
-			H.ignite_mob()
-		return FALSE
-	to_chat(user, span_warning("A painful jolt across your entire body sends you to the ground. You cannot touch [src]."))
-	H.emote("groan", forced = TRUE)
-	H.Stun(10)
-	return FALSE
-
-/obj/item/rogueweapon/sword/long/martyr/Destroy()
-	var/datum/component/martyr = GetComponent(/datum/component/martyrweapon)
-	if(martyr)
-		martyr.ClearFromParent()
 	return ..()
-
 
 /obj/item/rogueweapon/sword/long/martyr/getonmobprop(tag)
 	. = ..()
@@ -704,22 +711,18 @@
 
 /obj/item/rogueweapon/greataxe/steel/doublehead/martyr
 	force = 20
-	force_wielded = 35
 	possible_item_intents = list(/datum/intent/axe/cut, /datum/intent/axe/chop, /datum/intent/axe/bash)
-	gripped_intents = list(/datum/intent/axe/cut/long, /datum/intent/axe/chop/long, /datum/intent/axe/bash)
+	gripped_intents = list(/datum/intent/axe/cut/long, /datum/intent/axe/chop/long, /datum/intent/axe/chop/heavy, /datum/intent/axe/sweep)
 	icon_state = "martyraxe"
-	icon = 'icons/roguetown/weapons/axes64.dmi'
 	item_state = "martyraxe"
 	name = "divine axe"
 	desc = "A relic from the Holy See's own vaults; a blessed silver axe, marked with the ten-pointed sigil of Astrata's undivided might. </br>It simmers with godly energies, and will only yield to the hands of those who have taken the Oath."
-	minstr = 12
-	max_blade_int = 250
-	bigboy = 1
-	wlength = WLENGTH_LONG
-	associated_skill = /datum/skill/combat/axes
+	minstr = 11
+	max_blade_int = 300
+	wdefense = 4
+	wdefense_wbonus = 4
 	smeltresult = null
 	is_silver = TRUE
-	override_state = null
 	is_important = TRUE
 	special = /datum/special_intent/martyr_blazing_sweep
 
@@ -731,84 +734,57 @@
 	)
 
 /datum/intent/axe/cut/long/martyr
-		item_d_type = "fire"
-		blade_class = BCLASS_CUT
+	item_d_type = "fire"
 
 /datum/intent/axe/cut/martyr
-		item_d_type = "fire"
-		blade_class = BCLASS_CUT
+	item_d_type = "fire"
 
 /datum/intent/axe/chop/long/martyr
-		item_d_type = "fire"
-		blade_class = BCLASS_CHOP
-		swingdelay = 5
+	item_d_type = "fire"
 
 /datum/intent/axe/chop/martyr
-		item_d_type = "fire"
-		blade_class = BCLASS_CHOP
-		swingdelay = 5
+	item_d_type = "fire"
+	swingdelay = 5
+
+/datum/intent/axe/chop/heavy/martyr
+	item_d_type = "fire"
+
+/datum/intent/axe/sweep/martyr
+	item_d_type = "fire"
 
 /datum/intent/axe/bash/martyr
-		item_d_type = "fire"
-		blade_class = BCLASS_SMASH
+	item_d_type = "fire"
+	blade_class = BCLASS_SMASH
 
 /obj/item/rogueweapon/greataxe/steel/doublehead/martyr/Initialize(mapload)
 	. = ..()
 	if(SSroguemachine.martyrweapon)
-		qdel(src)
-	else
-		SSroguemachine.martyrweapon = src
-	if(!gc_destroyed)
-		var/list/active_intents = list(/datum/intent/axe/cut/martyr, /datum/intent/axe/chop/martyr, /datum/intent/axe/bash/martyr)
-		var/list/active_intents_wielded = list(/datum/intent/axe/cut/long/martyr, /datum/intent/axe/chop/long/martyr, /datum/intent/axe/bash/martyr)
-		var/safe_damage = 15
-		var/safe_damage_wielded = 35
-		AddComponent(/datum/component/martyrweapon, active_intents, active_intents_wielded, safe_damage, safe_damage_wielded)
+		return INITIALIZE_HINT_QDEL
+	AddComponent(\
+		/datum/component/martyrweapon,\
+		list(/datum/intent/axe/cut/martyr, /datum/intent/axe/chop/martyr, /datum/intent/axe/bash/martyr),\
+		list(/datum/intent/axe/cut/long/martyr, /datum/intent/axe/chop/long/martyr, /datum/intent/axe/chop/heavy/martyr, /datum/intent/axe/sweep/martyr),\
+		15,\
+		30\
+	)
 
 /obj/item/rogueweapon/greataxe/steel/doublehead/martyr/attack_hand(mob/user)
-	if(!ishuman(user))
+	if(holysee_rejects(user))
 		return FALSE
-	var/mob/living/carbon/human/H = user
-	if((H.job in GLOB.church_positions))
-		return ..()
-	if(istype(H.patron, /datum/patron/inhumen))
-		var/datum/component/martyrweapon/marty = GetComponent(/datum/component/martyrweapon)
-		to_chat(user, span_warning("YOU FOOL! IT IS ANATHEMA TO YOU! GET AWAY!"))
-		H.Stun(40)
-		H.Knockdown(40)
-		if(marty.is_active) //Inhumens are touching this while it's active, very fucking stupid of them
-			visible_message(span_warning("[H] lets out a painful shriek as [src] lashes out at them!"))
-			H.emote("agony")
-			H.adjust_fire_stacks(5)
-			H.ignite_mob()
-		return FALSE
-	to_chat(user, span_warning("A painful jolt across your entire body sends you to the ground. You cannot touch [src]."))
-	H.emote("groan", forced = TRUE)
-	H.Stun(10)
-	return FALSE
-/obj/item/rogueweapon/greataxe/steel/doublehead/martyr/Destroy()
-	var/datum/component/martyr = GetComponent(/datum/component/martyrweapon)
-	if(martyr)
-		martyr.ClearFromParent()
 	return ..()
 
 /obj/item/rogueweapon/mace/goden/martyr
 	force = 20
-	force_wielded = 30
+	force_wielded = 35
 	wdefense = 6
 	possible_item_intents = list(/datum/intent/mace/strike)
-	gripped_intents = list(/datum/intent/mace/strike, /datum/intent/mace/smash, /datum/intent/effect/daze, /datum/intent/effect/hobble)
+	gripped_intents = list(/datum/intent/mace/strike/grand, /datum/intent/mace/smash/grand, /datum/intent/effect/daze, /datum/intent/effect/hobble)
 	icon_state = "martyrmace"
-	icon = 'icons/roguetown/weapons/blunt64.dmi'
 	item_state = "martyrmace"
 	name = "divine mace"
 	desc = "A relic from the Holy See's own vaults; a blessed silver mace, marked with the ten-pointed sigil of Astrata's undivided might. </br>It simmers with godly energies, and will only yield to the hands of those who have taken the Oath."
-	bigboy = 1
-	wlength = WLENGTH_LONG
-	associated_skill = /datum/skill/combat/maces
 	smeltresult = null
 	is_silver = TRUE
-	override_state = null
 	is_important = TRUE
 	special = /datum/special_intent/martyr_volcano_slam
 
@@ -820,62 +796,37 @@
 	)
 
 /datum/intent/mace/strike/martyr
-		item_d_type = "fire"
-		blade_class = BCLASS_BLUNT
+	item_d_type = "fire"
 
-/datum/intent/mace/smash/martyr
-		item_d_type = "fire"
-		blade_class = BCLASS_SMASH
+/datum/intent/mace/strike/grand/martyr
+	item_d_type = "fire"
+
+/datum/intent/mace/smash/grand/martyr
+	item_d_type = "fire"
 
 /datum/intent/effect/daze/martyr
-		item_d_type = "fire"
-		blade_class = BCLASS_EFFECT
-		swingdelay = 2
+	item_d_type = "fire"
+	swingdelay = 2
 
 /datum/intent/effect/hobble/martyr
-		item_d_type = "fire"
-		blade_class = BCLASS_EFFECT
-		swingdelay = 2
+	item_d_type = "fire"
+	swingdelay = 2
 
 /obj/item/rogueweapon/mace/goden/martyr/Initialize(mapload)
 	. = ..()
 	if(SSroguemachine.martyrweapon)
-		qdel(src)
-	else
-		SSroguemachine.martyrweapon = src
-	if(!gc_destroyed)
-		var/list/active_intents = list(/datum/intent/mace/strike/martyr)
-		var/list/active_intents_wielded = list(/datum/intent/mace/strike/martyr, /datum/intent/mace/smash/martyr, /datum/intent/effect/daze/martyr, /datum/intent/effect/hobble/martyr)
-		var/safe_damage = 20
-		var/safe_damage_wielded = 30
-		AddComponent(/datum/component/martyrweapon, active_intents, active_intents_wielded, safe_damage, safe_damage_wielded)
+		return INITIALIZE_HINT_QDEL
+	AddComponent(\
+		/datum/component/martyrweapon,\
+		list(/datum/intent/mace/strike/martyr),\
+		list(/datum/intent/mace/strike/grand/martyr, /datum/intent/mace/smash/grand/martyr, /datum/intent/effect/daze/martyr, /datum/intent/effect/hobble/martyr),\
+		20,\
+		30\
+	)
 
 /obj/item/rogueweapon/mace/goden/martyr/attack_hand(mob/user)
-	if(!ishuman(user))
+	if(holysee_rejects(user))
 		return FALSE
-	var/mob/living/carbon/human/H = user
-	if((H.job in GLOB.church_positions))
-		return ..()
-	if(istype(H.patron, /datum/patron/inhumen))
-		var/datum/component/martyrweapon/marty = GetComponent(/datum/component/martyrweapon)
-		to_chat(user, span_warning("YOU FOOL! IT IS ANATHEMA TO YOU! GET AWAY!"))
-		H.Stun(40)
-		H.Knockdown(40)
-		if(marty.is_active) //Inhumens are touching this while it's active, very fucking stupid of them
-			visible_message(span_warning("[H] lets out a painful shriek as [src] lashes out at them!"))
-			H.emote("agony")
-			H.adjust_fire_stacks(5)
-			H.ignite_mob()
-		return FALSE
-	to_chat(user, span_warning("A painful jolt across your entire body sends you to the ground. You cannot touch [src]."))
-	H.emote("groan", forced = TRUE)
-	H.Stun(10)
-	return FALSE
-
-/obj/item/rogueweapon/mace/goden/martyr/Destroy()
-	var/datum/component/martyr = GetComponent(/datum/component/martyrweapon)
-	if(martyr)
-		martyr.ClearFromParent()
 	return ..()
 
 /obj/item/rogueweapon/spear/partizan/martyr
@@ -885,16 +836,11 @@
 	possible_item_intents = list(SPEAR_THRUST_1H, /datum/intent/spear/bash)
 	gripped_intents = list(/datum/intent/spear/thrust, /datum/intent/spear/cut, /datum/intent/rend/reach/partizan, /datum/intent/spear/bash)
 	icon_state = "martyrtrident"
-	icon = 'icons/roguetown/weapons/polearms64.dmi'
 	item_state = "martyrtrident"
 	name = "divine trident"
 	desc = "A relic from the Holy See's own vaults; a blessed silver spear, marked with the ten-pointed sigil of Astrata's undivided might. </br>It simmers with godly energies, and will only yield to the hands of those who have taken the Oath."
-	bigboy = 1
-	wlength = WLENGTH_LONG
-	associated_skill = /datum/skill/combat/polearms
 	smeltresult = null
 	is_silver = TRUE
-	override_state = null
 	is_important = TRUE
 	throwforce = 40
 	special = /datum/special_intent/martyr_blazing_trident
@@ -907,62 +853,37 @@
 	)
 
 /datum/intent/spear/thrust/martyr
-		item_d_type = "fire"
-		blade_class = BCLASS_PICK
+	item_d_type = "fire"
+	blade_class = BCLASS_PICK
 
 /datum/intent/spear/thrust/oneh/martyr
-		item_d_type = "fire"
-		blade_class = BCLASS_PICK
+	item_d_type = "fire"
+	blade_class = BCLASS_PICK
 
 /datum/intent/spear/bash/martyr
-		item_d_type = "fire"
+	item_d_type = "fire"
 
 /datum/intent/rend/reach/partizan/martyr
-		item_d_type = "fire"
+	item_d_type = "fire"
 
 /datum/intent/spear/cut/martyr
-		item_d_type = "fire"
-
+	item_d_type = "fire"
 
 /obj/item/rogueweapon/spear/partizan/martyr/Initialize(mapload)
 	. = ..()
 	if(SSroguemachine.martyrweapon)
-		qdel(src)
-	else
-		SSroguemachine.martyrweapon = src
-	if(!gc_destroyed)
-		var/list/active_intents = list(/datum/intent/spear/thrust/oneh/martyr, /datum/intent/spear/bash/martyr)
-		var/list/active_intents_wielded = list(/datum/intent/spear/thrust/martyr, /datum/intent/spear/cut/martyr, /datum/intent/rend/reach/partizan/martyr, /datum/intent/spear/bash/martyr)
-		var/safe_damage = 20
-		var/safe_damage_wielded = 25
-		AddComponent(/datum/component/martyrweapon, active_intents, active_intents_wielded, safe_damage, safe_damage_wielded)
+		return INITIALIZE_HINT_QDEL
+	AddComponent(\
+		/datum/component/martyrweapon,\
+		list(/datum/intent/spear/thrust/oneh/martyr, /datum/intent/spear/bash/martyr),\
+		list(/datum/intent/spear/thrust/martyr, /datum/intent/spear/cut/martyr, /datum/intent/rend/reach/partizan/martyr, /datum/intent/spear/bash/martyr),\
+		20,\
+		25\
+	)
 
 /obj/item/rogueweapon/spear/partizan/martyr/attack_hand(mob/user)
-	if(!ishuman(user))
+	if(holysee_rejects(user))
 		return FALSE
-	var/mob/living/carbon/human/H = user
-	if((H.job in GLOB.church_positions))
-		return ..()
-	if(istype(H.patron, /datum/patron/inhumen))
-		var/datum/component/martyrweapon/marty = GetComponent(/datum/component/martyrweapon)
-		to_chat(user, span_warning("YOU FOOL! IT IS ANATHEMA TO YOU! GET AWAY!"))
-		H.Stun(40)
-		H.Knockdown(40)
-		if(marty.is_active) //Inhumens are touching this while it's active, very fucking stupid of them
-			visible_message(span_warning("[H] lets out a painful shriek as [src] lashes out at them!"))
-			H.emote("agony")
-			H.adjust_fire_stacks(5)
-			H.ignite_mob()
-		return FALSE
-	to_chat(user, span_warning("A painful jolt across your entire body sends you to the ground. You cannot touch [src]."))
-	H.emote("groan", forced = TRUE)
-	H.Stun(10)
-	return FALSE
-
-/obj/item/rogueweapon/spear/partizan/martyr/Destroy()
-	var/datum/component/martyr = GetComponent(/datum/component/martyrweapon)
-	if(martyr)
-		martyr.ClearFromParent()
 	return ..()
 
 /obj/item/clothing/cloak/martyr
@@ -993,33 +914,13 @@
 
 /obj/item/clothing/suit/roguetown/armor/plate/full/holysee/mob_can_equip(mob/living/M, mob/living/equipper, slot, disable_warning = FALSE, bypass_equip_delay_self = FALSE)
 	. = ..()
-	if(ishuman(M) && M.mind)
-		var/mob/living/carbon/human/H = M
-		var/datum/job/J = SSjob.GetJob(H.mind?.assigned_role)
-		if(J.title != "Martyr")
-			return FALSE
+	if(. && ishuman(M) && M.mind && M.mind.assigned_role != "Martyr")
+		return FALSE
 
 /obj/item/clothing/suit/roguetown/armor/plate/full/holysee/attack_hand(mob/user)
-	if(!ishuman(user))
+	if(holysee_rejects(user))
 		return FALSE
-	var/mob/living/carbon/human/H = user
-	if((H.job in GLOB.church_positions))
-		return ..()
-	if(istype(H.patron, /datum/patron/inhumen))
-		var/datum/component/martyrweapon/marty = GetComponent(/datum/component/martyrweapon)
-		to_chat(user, span_warning("YOU FOOL! IT IS ANATHEMA TO YOU! GET AWAY!"))
-		H.Stun(40)
-		H.Knockdown(40)
-		if(marty.is_active) //Inhumens are touching this while it's active, very fucking stupid of them
-			visible_message(span_warning("[H] lets out a painful shriek as [src] lashes out at them!"))
-			H.emote("agony")
-			H.adjust_fire_stacks(5)
-			H.ignite_mob()
-		return FALSE
-	to_chat(user, span_warning("A painful jolt across your entire body sends you to the ground. You cannot touch [src]."))
-	H.emote("groan", forced = TRUE)
-	H.Stun(10)
-	return FALSE
+	return ..()
 
 /obj/item/clothing/gloves/roguetown/plate/holysee
 	name = "holy silver plate gauntlets"
@@ -1035,33 +936,13 @@
 
 /obj/item/clothing/gloves/roguetown/plate/holysee/mob_can_equip(mob/living/M, mob/living/equipper, slot, disable_warning = FALSE, bypass_equip_delay_self = FALSE)
 	. = ..()
-	if(ishuman(M) && M.mind)
-		var/mob/living/carbon/human/H = M
-		var/datum/job/J = SSjob.GetJob(H.mind?.assigned_role)
-		if(J.title != "Martyr")
-			return FALSE
+	if(. && ishuman(M) && M.mind && M.mind.assigned_role != "Martyr")
+		return FALSE
 
 /obj/item/clothing/gloves/roguetown/plate/holysee/attack_hand(mob/user)
-	if(!ishuman(user))
+	if(holysee_rejects(user))
 		return FALSE
-	var/mob/living/carbon/human/H = user
-	if((H.job in GLOB.church_positions))
-		return ..()
-	if(istype(H.patron, /datum/patron/inhumen))
-		var/datum/component/martyrweapon/marty = GetComponent(/datum/component/martyrweapon)
-		to_chat(user, span_warning("YOU FOOL! IT IS ANATHEMA TO YOU! GET AWAY!"))
-		H.Stun(40)
-		H.Knockdown(40)
-		if(marty.is_active) //Inhumens are touching this while it's active, very fucking stupid of them
-			visible_message(span_warning("[H] lets out a painful shriek as [src] lashes out at them!"))
-			H.emote("agony")
-			H.adjust_fire_stacks(5)
-			H.ignite_mob()
-		return FALSE
-	to_chat(user, span_warning("A painful jolt across your entire body sends you to the ground. You cannot touch [src]."))
-	H.emote("groan", forced = TRUE)
-	H.Stun(10)
-	return FALSE
+	return ..()
 
 /obj/item/clothing/shoes/roguetown/boots/armor/holysee
 	name = "holy silver plated boots"
@@ -1077,34 +958,13 @@
 
 /obj/item/clothing/shoes/roguetown/boots/armor/holysee/mob_can_equip(mob/living/M, mob/living/equipper, slot, disable_warning = FALSE, bypass_equip_delay_self = FALSE)
 	. = ..()
-	if(ishuman(M) && M.mind)
-		var/mob/living/carbon/human/H = M
-		var/datum/job/J = SSjob.GetJob(H.mind?.assigned_role)
-		if(J.title != "Martyr")
-			return FALSE
-	return TRUE
+	if(. && ishuman(M) && M.mind && M.mind.assigned_role != "Martyr")
+		return FALSE
 
 /obj/item/clothing/shoes/roguetown/boots/armor/holysee/attack_hand(mob/user)
-	if(!ishuman(user))
+	if(holysee_rejects(user))
 		return FALSE
-	var/mob/living/carbon/human/H = user
-	if((H.job in GLOB.church_positions))
-		return ..()
-	if(istype(H.patron, /datum/patron/inhumen))
-		var/datum/component/martyrweapon/marty = GetComponent(/datum/component/martyrweapon)
-		to_chat(user, span_warning("YOU FOOL! IT IS ANATHEMA TO YOU! GET AWAY!"))
-		H.Stun(40)
-		H.Knockdown(40)
-		if(marty.is_active) //Inhumens are touching this while it's active, very fucking stupid of them
-			visible_message(span_warning("[H] lets out a painful shriek as [src] lashes out at them!"))
-			H.emote("agony")
-			H.adjust_fire_stacks(5)
-			H.ignite_mob()
-		return FALSE
-	to_chat(user, span_warning("A painful jolt across your entire body sends you to the ground. You cannot touch [src]."))
-	H.emote("groan", forced = TRUE)
-	H.Stun(10)
-	return FALSE
+	return ..()
 
 /obj/item/clothing/under/roguetown/platelegs/holysee
 	name = "holy silver chausses"
@@ -1120,33 +980,13 @@
 
 /obj/item/clothing/under/roguetown/platelegs/holysee/mob_can_equip(mob/living/M, mob/living/equipper, slot, disable_warning = FALSE, bypass_equip_delay_self = FALSE)
 	. = ..()
-	if(ishuman(M) && M.mind)
-		var/mob/living/carbon/human/H = M
-		var/datum/job/J = SSjob.GetJob(H.mind?.assigned_role)
-		if(J.title != "Martyr")
-			return FALSE
+	if(. && ishuman(M) && M.mind && M.mind.assigned_role != "Martyr")
+		return FALSE
 
 /obj/item/clothing/under/roguetown/platelegs/holysee/attack_hand(mob/user)
-	if(!ishuman(user))
+	if(holysee_rejects(user))
 		return FALSE
-	var/mob/living/carbon/human/H = user
-	if((H.job in GLOB.church_positions))
-		return ..()
-	if(istype(H.patron, /datum/patron/inhumen))
-		var/datum/component/martyrweapon/marty = GetComponent(/datum/component/martyrweapon)
-		to_chat(user, span_warning("YOU FOOL! IT IS ANATHEMA TO YOU! GET AWAY!"))
-		H.Stun(40)
-		H.Knockdown(40)
-		if(marty.is_active) //Inhumens are touching this while it's active, very fucking stupid of them
-			visible_message(span_warning("[H] lets out a painful shriek as [src] lashes out at them!"))
-			H.emote("agony")
-			H.adjust_fire_stacks(5)
-			H.ignite_mob()
-		return FALSE
-	to_chat(user, span_warning("A painful jolt across your entire body sends you to the ground. You cannot touch [src]."))
-	H.emote("groan", forced = TRUE)
-	H.Stun(10)
-	return FALSE
+	return ..()
 
 /obj/item/clothing/head/roguetown/helmet/heavy/holysee
 	name = "holy silver bascinet"
@@ -1166,52 +1006,21 @@
 
 /obj/item/clothing/head/roguetown/helmet/heavy/holysee/mob_can_equip(mob/living/M, mob/living/equipper, slot, disable_warning = FALSE, bypass_equip_delay_self = FALSE)
 	. = ..()
-	if(ishuman(M) && M.mind)
-		var/mob/living/carbon/human/H = M
-		var/datum/job/J = SSjob.GetJob(H.mind?.assigned_role)
-		if(J.title != "Martyr")
-			return FALSE
+	if(. && ishuman(M) && M.mind && M.mind.assigned_role != "Martyr")
+		return FALSE
 
 /obj/item/clothing/head/roguetown/helmet/heavy/holysee/attack_hand(mob/user)
-	if(!ishuman(user))
+	if(holysee_rejects(user))
 		return FALSE
-	var/mob/living/carbon/human/H = user
-	if((H.job in GLOB.church_positions))
-		return ..()
-	if(istype(H.patron, /datum/patron/inhumen))
-		var/datum/component/martyrweapon/marty = GetComponent(/datum/component/martyrweapon)
-		to_chat(user, span_warning("YOU FOOL! IT IS ANATHEMA TO YOU! GET AWAY!"))
-		H.Stun(40)
-		H.Knockdown(40)
-		if(marty.is_active) //Inhumens are touching this while it's active, very fucking stupid of them
-			visible_message(span_warning("[H] lets out a painful shriek as [src] lashes out at them!"))
-			H.emote("agony")
-			H.adjust_fire_stacks(5)
-			H.ignite_mob()
-		return FALSE
-	to_chat(user, span_warning("A painful jolt across your entire body sends you to the ground. You cannot touch [src]."))
-	H.emote("groan", forced = TRUE)
-	H.Stun(10)
-	return FALSE
+	return ..()
 
 /obj/item/clothing/head/roguetown/helmet/heavy/holysee/ComponentInitialize()
 	AddComponent(/datum/component/adjustable_clothing, (HEAD|EARS|HAIR), (HIDEEARS|HIDEHAIR), null, 'sound/items/visor.ogg', null, UPD_HEAD)	//Standard helmet
 
 /obj/item/clothing/head/roguetown/helmet/heavy/holysee/alt
 	name = "holy silver armet"
-	desc = "Branded by the Holy See, these helms are worn by its chosen warriors. A bastion of hope in the dark nite."
-	icon = 'icons/roguetown/clothing/special/martyr.dmi'
-	mob_overlay_icon = 'icons/roguetown/clothing/special/onmob/martyrhelmets.dmi'
-	bloody_icon = 'icons/effects/blood64.dmi'
-	adjustable = CAN_CADJUST
-	emote_environment = 3
-	flags_inv = HIDEEARS|HIDEFACE|HIDEHAIR|HIDESNOUT
-	flags_cover = HEADCOVERSEYES | HEADCOVERSMOUTH
-	worn_x_dimension = 64
-	worn_y_dimension = 64
 	icon_state = "silverarmet"
 	item_state = "silverarmet"
-	smeltresult = null
 
 /obj/item/clothing/cloak/holysee
 	name = "holy silver vestments"
@@ -1227,9 +1036,13 @@
 	boobed = TRUE
 	slot_flags = ITEM_SLOT_ARMOR|ITEM_SLOT_CLOAK
 	flags_inv = HIDECROTCH|HIDEBOOB
-	storage = TRUE
 	sellprice = 300
 
 #undef STATE_SAFE
 #undef STATE_MARTYR
 #undef STATE_MARTYRULT
+#undef ULT_IDLE
+#undef ULT_INVOKING
+#undef ULT_ACTIVE
+#undef ULT_DYING
+#undef MARTYRWEAPON_TRAIT

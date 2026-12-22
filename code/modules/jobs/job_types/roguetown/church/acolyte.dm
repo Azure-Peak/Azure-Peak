@@ -10,7 +10,7 @@
 	allowed_patrons = ALL_DIVINE_PATRONS
 	allowed_sexes = list(MALE, FEMALE)
 	outfit = /datum/outfit/job/roguetown/monk
-	tutorial = "Chores, some more chores- Even more chores.. Oh how the life of a humble acolyte is exhausting… You have faith, but even you know you gave up a life of adventure for that of the security in the Church. Assist the Bishop in their daily tasks, maybe today will be the day something interesting happens."
+	tutorial = "An emissary of their patron, an Acolyte is a highly-trained priest that upholds the ideals of the Ten, seeks those who have lost their way, and keeps the Church functional. Often considered the 'spiritual warrior' to complement the 'martial warriors' they share rank with; while they have less sway on the matters of security, they are trusted more highly on the matters of religion."
 
 	display_order = JDO_ACOLYTE
 	give_bank_account = TRUE
@@ -29,9 +29,28 @@
 		/datum/advclass/herald,
 	)
 
+/datum/job/roguetown/monk/after_spawn(mob/living/acolyte, mob/player, latejoin = TRUE)
+	. = ..()
+	if(ishuman(acolyte))
+		var/mob/living/carbon/human/H = acolyte
+		var/prev_real_name = H.real_name
+		var/prev_name = H.name
+		var/honorary = "Brother"
+		if(H.titles_pref == TITLES_F)
+			honorary = "Sister"
+		if(findtextEx(H.real_name, "[honorary] ") == 0)
+			H.real_name = "[honorary] [prev_real_name]"
+			H.name = "[honorary] [prev_name]"
+
+		for(var/X in peopleknowme)
+			for(var/datum/mind/MF in get_minds(X))
+				if(MF.known_people)
+					MF.known_people -= prev_real_name
+					H.mind.person_knows_me(MF)
+
 /datum/advclass/acolyte
 	name = "Acolyte"
-	tutorial = "Chores, some more chores- Even more chores.. Oh how the life of a humble acolyte is exhausting… You have faith, but even you know you gave up a life of adventure for that of the security in the Church. Assist the Bishop in their daily tasks, maybe today will be the day something interesting happens."
+	tutorial = "An emissary of their patron, an Acolyte is a highly-trained priest that upholds the ideals of the Ten, seeks those who have lost their way, and keeps the Church functional. Often considered the 'spiritual warrior' to complement the 'martial warriors' they share rank with; while they have less sway on the matters of security, they are trusted more highly on the matters of religion."
 	outfit = /datum/outfit/job/roguetown/monk/basic
 	subclass_languages = list(/datum/language/grenzelhoftian)
 	category_tags = list(CTAG_ACOLYTE)
@@ -112,7 +131,7 @@
 			armor = /obj/item/clothing/suit/roguetown/shirt/robe/necra
 			cloak = /obj/item/clothing/cloak/templar/necrancleric
 			var/list/necra_tools = list("Silver Shovel", "Silver Scythe")
-			var/tool_choice = input(H, "A reaper, or a digger?", "HOW WILL YOU APPEASE THE UNDERMAIDEN?") as anything in necra_tools
+			var/tool_choice = tgui_input_list(H, "A reaper, or a digger?", "HOW WILL YOU APPEASE THE UNDERMAIDEN?", necra_tools)
 			switch(tool_choice) // choose wisely... larp or effectiveness?
 				if("Silver Shovel")
 					backr = /obj/item/rogueweapon/shovel/silver
@@ -132,7 +151,7 @@
 			cloak = /obj/item/clothing/cloak/templar/eoran
 			l_hand = /obj/item/rogueweapon/huntingknife/scissors
 			var/robes = list("Modest","Exposed")
-			var/robe_choice = input(H, "Choose your ROBES.", "TAKE UP ROBES.") as anything in robes
+			var/robe_choice = tgui_input_list(H, "Choose your ROBES.", "TAKE UP ROBES.", robes)
 			switch(robe_choice) // This feels wrong to do but I am unsure how else to do it
 				if("Modest")
 					armor = /obj/item/clothing/suit/roguetown/shirt/robe/eora
@@ -219,8 +238,6 @@
 		ADD_TRAIT(H, TRAIT_WATERBREATHING, TRAIT_GENERIC)
 		H.grant_language(/datum/language/abyssal)
 	if(H.patron?.type == /datum/patron/divine/necra) // Death and Moving on - grave diggers.
-		ADD_TRAIT(H, TRAIT_NOSTINK, TRAIT_GENERIC)
-		ADD_TRAIT(H, TRAIT_SOUL_EXAMINE, TRAIT_GENERIC)
 		H.adjust_skillrank(/datum/skill/misc/athletics, SKILL_LEVEL_APPRENTICE, TRUE) // digging graves and carrying bodies builds muscles probably.
 		H.cmode_music = 'sound/music/cmode/church/combat_necra.ogg'
 	if(H.patron?.type == /datum/patron/divine/pestra) // Medicine and Healing - better surgeons and alchemists
@@ -250,3 +267,68 @@
 		H.adjust_skillrank_up_to(/datum/skill/misc/climbing, SKILL_LEVEL_JOURNEYMAN, TRUE) //journeyman
 		H.adjust_skillrank(/datum/skill/misc/lockpicking, SKILL_LEVEL_NOVICE, TRUE)
 		H.adjust_skillrank_up_to(/datum/skill/misc/music, SKILL_LEVEL_EXPERT, TRUE)
+
+
+/datum/advclass/herald
+	name = "Herald of the Abyss"
+	tutorial = "One of Abyssor's acolytes dedicated to the path of the dream painter. You are amongst the most studious of the cult, capable of casting the most powerful miracles. Detail your visions, bring great tidings... Perform the grunt work to prepare the greatest rituals. You are beholden to the word of the Bishop whose basement you dwell in."
+	outfit = /datum/outfit/job/roguetown/herald
+	category_tags = list(CTAG_ACOLYTE)
+	allowed_patrons = list(/datum/patron/divine/abyssor)
+	traits_applied = list(TRAIT_WATERBREATHING, TRAIT_BLEED_PAINT)
+	// Let's not let the entire church be abysorrite encouraged.
+	maximum_possible_slots = 3
+	subclass_stats = list(
+		STATKEY_INT = 2,
+		STATKEY_WIL = 2,
+		STATKEY_SPD = 1,
+		STATKEY_PER = 2,
+		// Nice day to go fishing, eh?
+		STATKEY_LCK = 1,
+		STATKEY_STR = -1,
+	)
+	subclass_skills = list(
+		/datum/skill/combat/wrestling = SKILL_LEVEL_APPRENTICE,
+		/datum/skill/combat/unarmed = SKILL_LEVEL_APPRENTICE,
+		/datum/skill/combat/staves = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/misc/medicine = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/craft/alchemy = SKILL_LEVEL_APPRENTICE,
+		/datum/skill/misc/reading = SKILL_LEVEL_EXPERT,
+		/datum/skill/craft/cooking = SKILL_LEVEL_APPRENTICE,
+		/datum/skill/craft/crafting = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/labor/fishing = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/misc/swimming = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/craft/sewing = SKILL_LEVEL_APPRENTICE,
+		/datum/skill/labor/farming = SKILL_LEVEL_APPRENTICE,
+		/datum/skill/magic/holy = SKILL_LEVEL_MASTER,
+		/datum/skill/misc/athletics = SKILL_LEVEL_NOVICE,
+		/datum/skill/craft/carpentry = SKILL_LEVEL_NOVICE
+	)
+	subclass_languages = list(/datum/language/abyssal)
+
+/datum/outfit/job/roguetown/herald/pre_equip(mob/living/carbon/human/H)
+	..()
+	H.adjust_blindness(-3)
+	id = /obj/item/clothing/ring/gold
+	belt = /obj/item/storage/belt/rogue/leather/rope/upgraded
+	beltr = /obj/item/storage/belt/rogue/pouch/coins/mid
+	backl = /obj/item/storage/backpack/rogue/satchel
+	shirt = /obj/item/clothing/suit/roguetown/armor/vestments_padded
+	shoes = /obj/item/clothing/shoes/roguetown/sandals
+	pants = /obj/item/clothing/under/roguetown/trou/leather
+	neck = /obj/item/clothing/neck/roguetown/psicross/abyssor/g
+	armor = /obj/item/clothing/suit/roguetown/shirt/robe/abyssor_painter_sea
+	head = /obj/item/clothing/head/roguetown/roguehood/abyssor_painter
+	r_hand = /obj/item/rogueweapon/woodstaff/quarterstaff/steel/paint_heal
+	backpack_contents = list(
+		/obj/item/ritechalk = 1,
+		/obj/item/mini_flagpole/church,
+		/obj/item/storage/keyring/acolyte
+		)
+	H.cmode_music = 'sound/music/cmode/church/combat_acolyte.ogg'
+	if(H.mind)
+		SStreasury.grant_savings(ECONOMIC_LOWER_MIDDLE_CLASS, H)
+		H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/divine_bolt)
+	var/datum/devotion/C = new /datum/devotion(H, H.patron)
+	ADD_TRAIT(H, TRAIT_INK_AFFINITY, ROUNDSTART_TRAIT)
+	C.grant_miracles(H, cleric_tier = CLERIC_T4, passive_gain = CLERIC_REGEN_MAJOR, start_maxed = TRUE)

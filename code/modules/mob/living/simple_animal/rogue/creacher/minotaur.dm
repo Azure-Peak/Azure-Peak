@@ -40,13 +40,11 @@
 	limb_destroyer = 0 // seems strong
 	environment_smash = ENVIRONMENT_SMASH_STRUCTURES
 	obj_damage = 1
-	milkies = FALSE
 	food_type = list(/obj/item/reagent_containers/food/snacks/rogue/meat,
 	//obj/item/bodypart,
 	//obj/item/organ
 	)
 	footstep_type = FOOTSTEP_MOB_HEAVY
-	pooptype = null
 
 	deaggroprob = 0
 	food = 0

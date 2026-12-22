@@ -68,7 +68,7 @@
 		AddComponent(attachment_component)
 	if(ishuman(loc) && dynamic_hair_suffix)
 		var/mob/living/carbon/human/H = loc
-		H.update_hair()
+		H.rebuild_obscured_flags()
 
 /obj/item/clothing/head/get_examine_name(mob/user)
 	var/default_examine_name = ..()
@@ -110,7 +110,7 @@
 					options["[C.name] (Hidden)"] = C
 				else
 					options["[C.name] (Shown)"] = C
-			var/choice = input(user, "Choose clothing to layer:","Layering") as null|anything in options
+			var/choice = tgui_input_list(user, "Choose clothing to layer:","Layering", null|options)
 			if(choice)
 				var/clothes_to_change = options[choice]
 				if(isclothing(clothes_to_change))

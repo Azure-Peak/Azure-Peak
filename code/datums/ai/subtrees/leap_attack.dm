@@ -150,7 +150,8 @@
 	if(get_dist(pawn, dest) > LEAP_WALK_RANGE)
 		pawn.m_intent = MOVE_INTENT_RUN
 
-	pawn.emote("battlecry", forced = TRUE)
+	if(!(SEND_SIGNAL(pawn, COMSIG_LIVING_NPC_BARK, NPC_BARK_LEAP, target) & COMPONENT_NPC_BARKED))
+		pawn.emote("warcry", forced = TRUE)
 	AI_THINK(pawn, "LEAP: jumping to [dest] (target=[target], dist=[get_dist(pawn, target)])")
 	var/jumped = pawn.jump_action(dest)
 

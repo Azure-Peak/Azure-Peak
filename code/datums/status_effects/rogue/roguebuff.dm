@@ -25,6 +25,17 @@
 			qdel(loser) // Destroy() handles list cleanup + on_remove
 	return ..()
 
+/datum/status_effect/buff/altar_divine_favor
+	id = "altar_divine_favor"
+	alert_type = /atom/movable/screen/alert/status_effect/buff/altar_divine_favor
+	duration = 10 MINUTES
+	effectedstats = list(STATKEY_WIL = 1, STATKEY_LCK = 1)
+
+/atom/movable/screen/alert/status_effect/buff/altar_divine_favor
+	name = "Divine Favor"
+	desc = "The Ten have accepted my offering. I am blessed."
+	icon_state = "stressvg"
+
 
 /datum/status_effect/buff/drunk
 	id = "drunk"
@@ -237,6 +248,8 @@
 			PM.backdrop(owner)
 			PM = locate(/atom/movable/screen/plane_master/game_world_above) in owner.client.screen
 			PM.backdrop(owner)
+			PM = locate(/atom/movable/screen/plane_master/canopy) in owner.client.screen
+			PM.backdrop(owner)
 			owner.add_stress(/datum/stressevent/high)
 
 /datum/status_effect/buff/druqks/on_remove()
@@ -247,6 +260,8 @@
 			PM = locate(/atom/movable/screen/plane_master/game_world_fov_hidden) in owner.client.screen
 			PM.backdrop(owner)
 			PM = locate(/atom/movable/screen/plane_master/game_world_above) in owner.client.screen
+			PM.backdrop(owner)
+			PM = locate(/atom/movable/screen/plane_master/canopy) in owner.client.screen
 			PM.backdrop(owner)
 			owner.remove_stress(/datum/stressevent/high)
 
@@ -357,6 +372,8 @@
 			PM.backdrop(owner)
 			PM = locate(/atom/movable/screen/plane_master/game_world_above) in owner.client.screen
 			PM.backdrop(owner)
+			PM = locate(/atom/movable/screen/plane_master/canopy) in owner.client.screen
+			PM.backdrop(owner)
 
 /datum/status_effect/buff/weed/on_remove()
 	if(owner?.client)
@@ -366,6 +383,8 @@
 			PM = locate(/atom/movable/screen/plane_master/game_world_fov_hidden) in owner.client.screen
 			PM.backdrop(owner)
 			PM = locate(/atom/movable/screen/plane_master/game_world_above) in owner.client.screen
+			PM.backdrop(owner)
+			PM = locate(/atom/movable/screen/plane_master/canopy) in owner.client.screen
 			PM.backdrop(owner)
 
 	. = ..()
@@ -1714,7 +1733,7 @@
 
 	var/protected_zone
 	var/obj/shield_origin
-	var/start_delay = 0.5 SECONDS
+	var/start_delay = 0.6 SECONDS
 	var/is_active = FALSE
 
 	mob_effect_dur = 9999 SECONDS	//It's a toggle, so we'll try to delete this manually when we can.
@@ -1877,7 +1896,9 @@
 	var/obj/IP = P
 	if(istype(P, /obj/projectile/bullet/reusable))
 		var/obj/projectile/bullet/reusable/RP = P	//This will ensure it gets dropped as an item first. Otherwise a non-reusable projectile will get poofed in a cloud of sparks.
-		IP = RP.handle_drop()
+		var/temp = RP.handle_drop()
+		if(temp)
+			IP = temp
 	if(check_zone(hit_zone) == protected_zone)
 		do_sparks(2, TRUE, get_turf(IP))
 		target.visible_message(span_warning("[target] blocks \the [IP]!"))
@@ -2369,6 +2390,60 @@
 	owner.pass_flags &= ~PASSMOB
 	REMOVE_TRAIT(owner, TRAIT_GRABIMMUNE, TRAIT_STATUS_EFFECT)
 	. = ..()
+
+/atom/movable/screen/alert/status_effect/buff/trackless
+	name = "Trackless"
+	desc = "I will leave no tracks."
+	icon = 'icons/mob/actions/gnollmiracles.dmi'
+	icon_state = "stalk"
+
+/datum/status_effect/buff/trackless
+	id = "trackless"
+	alert_type = /atom/movable/screen/alert/status_effect/buff/trackless
+	duration = GNOLL_TRACKLESS_DURATION
+
+/datum/status_effect/buff/trackless/on_apply()
+	ADD_TRAIT(owner, TRAIT_TRACKLESS, TRAIT_STATUS_EFFECT)
+	. = ..()
+
+/datum/status_effect/buff/trackless/on_remove()
+	REMOVE_TRAIT(owner, TRAIT_TRACKLESS, TRAIT_STATUS_EFFECT)
+	to_chat(owner, span_notice("My footsteps can be tracked again."))
+	. = ..()
+
+/atom/movable/screen/alert/status_effect/buff/relentless
+	name = "Relentless"
+	desc = "I will not be slowed down by ordinary wounds."
+	icon = 'icons/mob/actions/graggarmiracles.dmi'
+	icon_state = "vicious_roar"
+
+/datum/status_effect/buff/relentless
+	id = "relentless"
+	alert_type = /atom/movable/screen/alert/status_effect/buff/relentless
+	duration = GNOLL_RELENTLESS_DURATION
+
+/datum/status_effect/buff/relentless/on_apply()
+	ADD_TRAIT(owner, TRAIT_IGNOREDAMAGESLOWDOWN, TRAIT_STATUS_EFFECT)
+	owner.updatehealth()
+	. = ..()
+
+/datum/status_effect/buff/relentless/on_remove()
+	REMOVE_TRAIT(owner, TRAIT_IGNOREDAMAGESLOWDOWN, TRAIT_STATUS_EFFECT)
+	owner.updatehealth()
+	to_chat(owner, span_notice("Ordinary wounds slow me again."))
+	. = ..()
+
+/atom/movable/screen/alert/status_effect/buff/pack_tactics
+	name = "Pack Tactics"
+	desc = "Together in a pack, we stands stronger."
+	icon = 'icons/mob/actions/graggarmiracles.dmi'
+	icon_state = "vicious_roar"
+
+/datum/status_effect/buff/pack_tactics
+	id = "pack_tactics"
+	alert_type = /atom/movable/screen/alert/status_effect/buff/pack_tactics
+	effectedstats = list(STATKEY_STR = 1)
+	duration = GNOLL_PACK_TACTICS_DURATION
 
 /atom/movable/screen/alert/status_effect/buff/phase
 	name = "Phase"

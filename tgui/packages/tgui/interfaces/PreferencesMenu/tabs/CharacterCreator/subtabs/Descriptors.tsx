@@ -527,9 +527,9 @@ const SECRET_TYPES = [
   },
   {
     value: 'gnoll',
-    displayText: 'Gnoll (Hunted)',
-    editorName: 'Hunted',
-    helpText: `Only Gnolls can see this information. Use it to provide a reason why your character is being hunted by the Chosen of the Sinistar.`,
+    displayText: 'Gnoll',
+    editorName: 'Gnoll',
+    helpText: `Only Gnolls can see this information. Use it to provide a reason why your character may be targeted by the Chosen of the Sinistar.`,
   },
   {
     value: 'hag',
@@ -571,7 +571,7 @@ const SECRET_TYPES = [
     value: 'wretch',
     displayText: 'Wretch',
     editorName: 'Wretch',
-    helpText: `Only Wretches can see this information. Use it to provide a shame, forbidden connection, desperate bargain, or dark deed that another outcast may recognize and use against your character.`,
+    helpText: `Only Wretches and Gnolls can see this information. Use it to provide a shame, forbidden connection, desperate bargain, or dark deed that another outcast may recognize and use against your character.`,
   },
 ] as const;
 
@@ -871,7 +871,7 @@ const TextEditor = (props: {
           >
             {preview ? (
               <div
-                // eslint-disable-next-line react/no-danger
+                // biome-ignore lint/security/noDangerouslySetInnerHtml: encoded in DM
                 dangerouslySetInnerHTML={{
                   __html: `<span className='Chat'>${preview}</span>`,
                 }}

@@ -38,6 +38,16 @@
             "preLaunchTask": "Build All (unit tests)",
 			"dmb": "${workspaceFolder}/${command:CurrentDMB}",
 			"dreamDaemon": true
+		},
+		// This is the only way to access the "Join as a new guest" flow
+		// You need to quit the pager manually after the server is up and running, or run all tests as a guest. The auxtools flow allow for multiple guests for much easier multiple client testing
+		{
+			"type": "auxtools",
+			"request": "launch",
+			"name": "auxtools: DreamDaemon (Local Testing)",
+			"preLaunchTask": "Build All (Local Testing)",
+			"dmb": "${workspaceFolder}/${command:dreammaker.getFilenameDmb}",
+			"hotReload": false
 		}
 	]
 }

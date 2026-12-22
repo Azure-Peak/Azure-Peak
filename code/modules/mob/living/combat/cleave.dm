@@ -155,6 +155,34 @@
 	for(var/turf/T in turfs)
 		new /obj/effect/temp_visual/dir_setting/cleave_visual(T, resolved_dir)
 
+/mob/living/simple_animal/proc/execute_cleave(mob/living/primary)
+	var/datum/cleave_pattern/cleave = a_intent.cleave
+	if(!cleave)
+		return
+	var/turf/origin = get_turf(primary)
+	if(!origin)
+		return
+	var/list/targets = list()
+	for(var/turf/T in cleave.get_cleave_turfs(src, origin))
+		for(var/mob/living/L in T)
+			if(L == primary || L == src || L.stat == DEAD)
+				continue
+			if(faction_check_mob(L))
+				continue
+			targets += L
+	if(!length(targets))
+		return
+	cleaving = TRUE
+	var/hits = 0
+	for(var/mob/living/L as anything in targets)
+		if(cleave.max_targets && hits >= cleave.max_targets)
+			break
+		if(QDELETED(L))
+			continue
+		if(L.attack_animal(src))
+			hits++
+	cleaving = FALSE
+
 /obj/effect/temp_visual/dir_setting/cleave_visual
 	layer = HUD_LAYER
 	plane = ABOVE_LIGHTING_PLANE

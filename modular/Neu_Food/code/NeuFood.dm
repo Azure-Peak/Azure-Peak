@@ -133,7 +133,7 @@
 		else
 			return ..()
 
-	if(active_recipe.required_station && !(locate(active_recipe.required_station) in loc))
+	if(!has_recipe_station())
 		var/atom/station = active_recipe.required_station
 		to_chat(user, span_warning("You need [initial(station.name)] to prepare [src.name]."))
 		if(current_step == 1)
@@ -154,7 +154,21 @@
 		do_cooking_step(I, user)
 		return
 
+	if(!user.cmode && (istype(I, /obj/item/reagent_containers/food/snacks) || (I.type in active_recipe.ingredients)))
+		to_chat(user, span_warning("I need to add [active_recipe.step_label(entry)] to [src] next."))
+		return
+
 	return ..()
+
+/obj/item/reagent_containers/food/snacks/rogue/proc/has_recipe_station()
+	var/station = active_recipe.required_station
+	if(!station)
+		return TRUE
+
+	if(ispath(station, /obj/structure/table))
+		return has_table_surface(loc)
+
+	return locate(station) in loc
 
 /obj/item/reagent_containers/food/snacks/rogue/proc/do_cooking_step(obj/item/I, mob/living/user, req_reagent, req_amt)
 	var/entry = active_recipe.ingredients[current_step]
@@ -503,7 +517,6 @@
 	gender = PLURAL
 	icon = 'icons/roguetown/items/produce.dmi'
 	icon_state = "rice"
-	list_reagents = list(/datum/reagent/floure = 1)
 	cooked_type = /obj/item/reagent_containers/food/snacks/rogue/preserved/rice_cooked
 	volume = 1
 	sellprice = 0

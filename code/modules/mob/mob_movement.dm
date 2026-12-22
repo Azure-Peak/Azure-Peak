@@ -582,16 +582,29 @@
 
 //* Updates a mob's sneaking status, rendering them invisible or visible in accordance to their status. TODO:Fix people bypassing the sneak fade by turning, and add a proc var to have a timer after resetting visibility.
 /mob/living/update_sneak_invis(reset = FALSE) //Why isn't this in mob/living/living_movements.dm? Why, I'm glad you asked!
-	if(src.is_in_combat() && !reset)
-		return
+	if(stat > SOFT_CRIT && (m_intent == MOVE_INTENT_SNEAK || rogue_sneaking || world.time < mob_timers[MT_INVISIBILITY]))
+		if(m_intent == MOVE_INTENT_SNEAK)
+			m_intent = MOVE_INTENT_WALK
+			for(var/atom/movable/screen/rogmove/selector in hud_used?.static_inventory)
+				selector.update_icon()
+		mob_timers[MT_INVISIBILITY] = world.time
+		reset = TRUE
+	var/fight = FALSE
+	if(is_in_combat() && !reset)
+		if(m_intent == MOVE_INTENT_SNEAK)
+			addtimer(CALLBACK(src, PROC_REF(update_sneak_invis)), in_combat_until - world.time, TIMER_UNIQUE|TIMER_NO_HASH_WAIT)
+		if(!rogue_sneaking || world.time < mob_timers[MT_INVISIBILITY])
+			return
+		reset = TRUE
+		fight = TRUE
 	if(!reset && world.time < mob_timers[MT_INVISIBILITY]) // Check if the mob is affected by the invisibility spell
 		rogue_sneaking = TRUE
 		return
 
 	if (stat == DEAD) // we're dead, so be visible if sneaking, and end it there. needed because DeadLife calls this constantly on every dead mob that exists
-		if (rogue_sneaking)
+		if (rogue_sneaking || reset)
 			animate(src, alpha = initial(alpha), time = 25)
-			spawn(25) regenerate_icons()
+			addtimer(CALLBACK(src, TYPE_PROC_REF(/mob, update_vision_cone)), 25, TIMER_UNIQUE|TIMER_OVERRIDE|TIMER_NO_HASH_WAIT)
 			rogue_sneaking = FALSE
 		return
 
@@ -610,7 +623,7 @@
 	if(!reset && m_intent != MOVE_INTENT_SNEAK && alpha != initial(alpha)) // prevents funny bugs with getting stuck transparent
 		if(!wallpressed)
 			animate(src, alpha = initial(alpha), time = 10)
-			spawn(10) regenerate_icons()
+			addtimer(CALLBACK(src, TYPE_PROC_REF(/mob, update_vision_cone)), 10, TIMER_UNIQUE|TIMER_OVERRIDE|TIMER_NO_HASH_WAIT)
 		else
 			animate(src, alpha = 255, time = 10)
 
@@ -630,10 +643,10 @@
 				should_reveal = TRUE
 
 		if (should_reveal)
-			used_time = round(clamp((50 - (used_time*1.75)), 5, 50),1)
+			used_time = fight ? 0 : round(clamp((50 - (used_time*1.75)), 5, 50),1)
 			if(!wallpressed) // so we can stay partially invisible if wallpressed
 				animate(src, alpha = initial(alpha), time =	used_time) //sneak skill makes you reveal slower but not as drastic as disappearing speed
-				spawn(used_time) regenerate_icons()
+				addtimer(CALLBACK(src, TYPE_PROC_REF(/mob, update_vision_cone)), used_time, TIMER_UNIQUE|TIMER_OVERRIDE|TIMER_NO_HASH_WAIT)
 			else
 				if(src.alpha != 255)
 					animate(src, alpha = 255, time = used_time)
@@ -651,13 +664,13 @@
 			if(target_alpha != alpha)
 				if(!wallpressed)
 					animate(src, alpha = target_alpha, time = used_time)
-					spawn(used_time + 5) regenerate_icons()
+					addtimer(CALLBACK(src, TYPE_PROC_REF(/mob, update_vision_cone)), used_time + 5, TIMER_UNIQUE|TIMER_OVERRIDE|TIMER_NO_HASH_WAIT)
 			if(world.time < mob_timers[MT_FOUNDSNEAK] + 10 SECONDS) // recently discovered or broke stealth, can't re-sneak yet
 				return
 			light_amount = T.get_lumcount()	// as above, this is moderately expensive, so only check it if we need to.
 			if(light_amount < light_threshold)
 				animate(src, alpha = 0, time = used_time)
-				spawn(used_time + 5) regenerate_icons()
+				addtimer(CALLBACK(src, TYPE_PROC_REF(/mob, update_vision_cone)), used_time + 5, TIMER_UNIQUE|TIMER_OVERRIDE|TIMER_NO_HASH_WAIT)
 				rogue_sneaking = TRUE
 	return
 
@@ -688,23 +701,20 @@
 					selector.update_icon()
 			return
 
-	var/is_mounted = FALSE
-	if(buckled && intent != MOVE_INTENT_SNEAK)
-		if(is_type_in_list(buckled, list(/mob/living/simple_animal/hostile/retaliate/rogue/saiga, /mob/living/simple_animal/hostile/retaliate/rogue/fogbeast)))
-			var/mob/living/simple_animal/hostile/retaliate/rogue/mount = buckled
-			is_mounted = TRUE
-			if(m_intent == MOVE_INTENT_WALK)
-				visible_message(span_notice("[src] digs their heels into \the [mount], preparing to gallop!"))
-				mount.emote("aggro")
-				var/sprint_time = 2.5 SECONDS - (get_skill_level(/datum/skill/misc/riding) * 0.5 SECONDS)
-				if(do_after(src, sprint_time))
-					m_intent = MOVE_INTENT_RUN
-			else
-				visible_message(span_notice("\The [mount] calms, slowing its gait."))
-				mount.emote("idle")
-				var/slow_time = 1.5 SECONDS - (get_skill_level(/datum/skill/misc/riding) * 0.5 SECONDS)
-				if(do_after(src, slow_time))
-					m_intent = MOVE_INTENT_WALK
+	var/mob/living/simple_animal/mount = buckled
+	var/is_mounted = istype(mount) && mount.can_gallop() && intent != MOVE_INTENT_SNEAK && ((intent == MOVE_INTENT_RUN) != (m_intent == MOVE_INTENT_RUN))
+	if(is_mounted)
+		var/skill = mount.ride_skill(src) * 0.5 SECONDS
+		if(intent == MOVE_INTENT_RUN)
+			visible_message(span_notice("[src] digs their heels into \the [mount], preparing to gallop!"))
+			mount.emote("aggro")
+			if(do_after(src, 2.5 SECONDS - skill))
+				m_intent = MOVE_INTENT_RUN
+		else
+			visible_message(span_notice("\The [mount] calms, slowing its gait."))
+			mount.emote("idle")
+			if(do_after(src, 1.5 SECONDS - skill))
+				m_intent = MOVE_INTENT_WALK
 
 	// If we're becoming sprinting from non-sprinting, reset the counter
 	if(!(m_intent == MOVE_INTENT_RUN && intent == MOVE_INTENT_RUN))
@@ -718,8 +728,7 @@
 					to_chat(src, span_warning("I can't sneak while flying!"))
 				else
 					m_intent = MOVE_INTENT_SNEAK
-					if(!L.is_in_combat())
-						update_sneak_invis()
+					update_sneak_invis()
 
 			if(MOVE_INTENT_WALK)
 				m_intent = MOVE_INTENT_WALK

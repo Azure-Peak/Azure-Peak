@@ -23,7 +23,7 @@
 			src.last_used = world.time
 
 /datum/magic_item/greater/lifesteal/on_hit(obj/item/source, atom/target, mob/user, proximity_flag, click_parameters)
-	if(!proximity_flag)
+	if(!proximity_flag || HAS_TRAIT(user, TRAIT_PACIFISM))
 		return
 	if(world.time < src.last_used + 100)
 		if(!warned)
@@ -41,12 +41,12 @@
 
 /datum/magic_item/greater/lightning
 	name = "lightning"
-	description = "It has small arcs of electricity dance across it"
+	description = "It has small arcs of electricity dancing across it."
 	glow_color = "#FFFF00"
 	var/list/last_used = list()
 
 /datum/magic_item/greater/lightning/on_hit(obj/item/source, atom/target, mob/user, proximity_flag, click_parameters)
-	if(!proximity_flag)
+	if(!proximity_flag || HAS_TRAIT(user, TRAIT_PACIFISM))
 		return
 	if(world.time < (src.last_used[source] + (1 MINUTES + 40 SECONDS))) //thanks borbop
 		return
@@ -70,7 +70,7 @@
 	var/last_used
 
 /datum/magic_item/greater/frostveil/on_hit(obj/item/source, atom/target, mob/user, proximity_flag, click_parameters)
-	if(!proximity_flag)
+	if(!proximity_flag || HAS_TRAIT(user, TRAIT_PACIFISM))
 		return
 	if(world.time < src.last_used + 20 SECONDS)
 		return
@@ -144,7 +144,7 @@
 /datum/magic_item/greater/returningweapon/on_drop(obj/item/i, mob/living/user)
 	if(active_item)
 		user.mind.RemoveSpell(/obj/effect/proc_holder/spell/targeted/summonweapon)
-		to_chat(user, span_notice("the warmth of [i] fades away."))
+		to_chat(user, span_notice("The warmth of [i] fades away."))
 		active_item = FALSE
 
 /datum/magic_item/greater/archery
@@ -229,7 +229,7 @@
 			else
 				user.adjust_skillrank(/datum/skill/combat/slings, -2, TRUE)
 
-		to_chat(user, span_notice("I feel mundane once more"))
+		to_chat(user, span_notice("I feel mundane once more."))
 
 /datum/magic_item/greater/void
 	name = "void touched"
@@ -238,7 +238,7 @@
 	var/list/last_used = list()
 
 /datum/magic_item/greater/void/on_hit(obj/item/source, atom/target, mob/user, proximity_flag, click_parameters)
-	if(!proximity_flag)
+	if(!proximity_flag || HAS_TRAIT(user, TRAIT_PACIFISM))
 		return
 	if(world.time < (src.last_used[source] + 10 SECONDS))
 		return

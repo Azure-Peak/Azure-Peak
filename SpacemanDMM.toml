@@ -51,6 +51,15 @@ duplicate_include = "error"
 macro_redefined = "error"
 macro_undefined_no_definition = "error"
 
+[map_renderer]
+# Objects inside this list will never render
+hide_invisible = [
+"/obj/effect/landmark",
+"/obj/structure/flora/roguegrass/herb/random",
+"/obj/effect/spawner",
+"/mob/",
+]
+
 [map_renderer.render_passes]
-icon-smoothing = false
+icon-smoothing = true
 icon-smoothing-2016 = false

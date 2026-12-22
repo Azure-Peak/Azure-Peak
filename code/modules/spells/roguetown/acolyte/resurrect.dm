@@ -26,15 +26,40 @@
 	var/alt_required_items = list(/obj/item/clothing/neck/roguetown/psicross = 1)
 	var/item_radius = 1
 	var/debuff_type = /datum/status_effect/debuff/revived
+	var/revival_patron_type
 	var/structure_range = 1
 	var/harms_undead = TRUE
 	var/zizo = FALSE
 	var/matthios = FALSE
 	priest_excluded = TRUE
 
+/obj/effect/proc_holder/spell/invoked/resurrect/proc/get_display_desc(mob/user)
+	if(!isliving(user))
+		return desc
+	var/mob/living/caster = user
+	if(!has_revival_upgrade(caster, "revival") && !has_revival_upgrade(caster, "revival_2"))
+		return desc
+	var/description = "Resurrects the chosen target. Undead targets may be destroyed instead. This can also resurrect devout Psydonians."
+	if(istype(src, /obj/effect/proc_holder/spell/invoked/resurrect/dream))
+		description += " Successful revivals produce higher-tier dream materials."
+	var/atom/structure = required_structure
+	description += "<br>Requires [initial(structure.name)] near the target; normal casting requirements still apply."
+	var/list/components = get_current_required_items(caster)
+	if(length(components))
+		var/list/component_descriptions = list()
+		for(var/item_path in components)
+			var/obj/item/item_type = item_path
+			component_descriptions += "[components[item_path]]x [initial(item_type.name)]"
+		description += "<br>Required components: [component_descriptions.Join(", ")]."
+	else
+		description += "<br>" + span_honeyyellow("<b>Revival II:</b> No consumable components are required.")
+	if(has_revival_upgrade(caster, "revival"))
+		description += "<br>" + span_honeyyellow("<b>Revival I:</b> Only standard revival sickness applies; any patron-specific debuff is removed.")
+	return description
+
 /obj/effect/proc_holder/spell/invoked/resurrect/get_spell_statistics(mob/living/user)
 	. = ..()
-	var/list/needed_items = get_current_required_items()
+	var/list/needed_items = get_current_required_items(user)
 
 	if(!length(needed_items))
 		. += span_notice("<b>Required Components:</b> None.")
@@ -60,17 +85,27 @@
 		charge_counter = recharge_time
 	. = ..()
 
-/obj/effect/proc_holder/spell/invoked/resurrect/proc/get_current_required_items()
+/obj/effect/proc_holder/spell/invoked/resurrect/proc/has_revival_upgrade(mob/living/user, upgrade_id)
+	return revival_patron_type && user?.patron?.type == revival_patron_type && GLOB.church_devotion.has_fragmented_upgrade(user.patron, upgrade_id)
+
+/obj/effect/proc_holder/spell/invoked/resurrect/proc/get_current_required_items(mob/living/user)
+	if(has_revival_upgrade(user, "revival_2"))
+		return list()
 	if(SSchimeric_tech.has_revival_cost_reduction() && length(alt_required_items))
 		return alt_required_items
 	return required_items
+
+/obj/effect/proc_holder/spell/invoked/resurrect/proc/get_revival_debuff(mob/living/user)
+	if(has_revival_upgrade(user, "revival"))
+		return /datum/status_effect/debuff/revived
+	return debuff_type
 
 /obj/effect/proc_holder/spell/invoked/resurrect/cast(list/targets, mob/living/user)
 	. = ..()
 	if(isliving(targets[1]))
 		var/mob/living/target = targets[1]
 
-		var/validation_result = validate_items(target)
+		var/validation_result = validate_items(target, user)
 		if(validation_result != "")
 			to_chat(user, span_warning("[validation_result] on the floor next to or on top of [target]."))
 			revert_cast()
@@ -134,12 +169,13 @@
 			ADD_TRAIT(target, TRAIT_IWASREVIVED, "[type]")
 		target.mind.remove_antag_datum(/datum/antagonist/zombie)
 		target.remove_status_effect(/datum/status_effect/debuff/rotted_zombie)	//Removes the rotted-zombie debuff if they have it - Failsafe for it.
-		if(debuff_type)
-			target.apply_status_effect(debuff_type)	//Temp debuff on revive, your stats get hit temporarily. Doubly so if having rotted.
+		var/revival_debuff = get_revival_debuff(user)
+		if(revival_debuff)
+			target.apply_status_effect(revival_debuff)
 		//Due to an increased cost and cooldown, these revival types heal quite a bit.
 		target.apply_status_effect(/datum/status_effect/buff/healing, 14)
 		addtimer(CALLBACK(src, GLOBAL_PROC_REF(deathmark), target), 5 MINUTES)
-		consume_items(target)
+		consume_items(target, user)
 		return TRUE
 	revert_cast()
 	return FALSE
@@ -156,7 +192,7 @@
 		return FALSE
 	return TRUE
 
-/obj/effect/proc_holder/spell/invoked/resurrect/proc/validate_items(atom/center)
+/obj/effect/proc_holder/spell/invoked/resurrect/proc/validate_items(atom/center, mob/living/user)
 	// Zizo revivals require nearby bleeding sacrifice instead of items
 	if(zizo)
 		for(var/mob/living/L in range(1, center))
@@ -176,7 +212,7 @@
 	// Matthios revivals will drain mammon actively now
 		return ""
 
-	var/list/current_required_items = get_current_required_items()
+	var/list/current_required_items = get_current_required_items(user)
 	var/list/available_items = list()
 	var/list/missing_items = list()
 
@@ -203,8 +239,8 @@
 		return "Missing components: [string]"
 	return ""
 
-/obj/effect/proc_holder/spell/invoked/resurrect/proc/consume_items(atom/center)
-	var/list/current_required_items = get_current_required_items()
+/obj/effect/proc_holder/spell/invoked/resurrect/proc/consume_items(atom/center, mob/living/user)
+	var/list/current_required_items = get_current_required_items(user)
 	for(var/item_type in current_required_items)
 		var/needed = current_required_items[item_type]
 
@@ -216,6 +252,7 @@
 				qdel(I)
 
 /obj/effect/proc_holder/spell/invoked/resurrect/abyssor
+	revival_patron_type = /datum/patron/divine/abyssor
 	name = "Abyssal Rite of Anastasis"
 	desc = "Resurrects the chosen target, bringing them back from the dead. </br>Unlike the 'Anastasis' blessing, this requires a certain type of fish to cast. Cast \
 	the blessing on yourself to check what's needed. </br>The resurrected target will not be brought back, alone; a fierce dreamfriend will be tethered to their spirit, \
@@ -325,6 +362,7 @@
 	return FALSE
 
 /obj/effect/proc_holder/spell/invoked/resurrect/pestra
+	revival_patron_type = /datum/patron/divine/pestra
 	name = "Putrid Revival"
 	desc = "Revive the target by consuming heartblood. Self cast for more information."
 	sound = 'sound/magic/slimesquish.ogg'
@@ -340,6 +378,7 @@
 	overlay_state = "resurrect"
 
 /obj/effect/proc_holder/spell/invoked/resurrect/eora
+	revival_patron_type = /datum/patron/divine/eora
 	//Does heartfelt even exist?
 	name = "Heartfelt Revival"
 	desc = "Revive the target at a cost, cast on yourself to check.<br>The target will get hungry faster for a time."
@@ -388,6 +427,7 @@
 	return ..()
 
 /obj/effect/proc_holder/spell/invoked/resurrect/xylix
+	revival_patron_type = /datum/patron/divine/xylix
 	//Cheap, but wildly unpretictable with possibly far worse effects than other methods.
 	name = "Anastasis?"
 	desc = "Resurrects the chosen target, bringing them back from the dead. Side effects may include crippling weaknesses from other godly rites, ending up \
@@ -597,6 +637,7 @@
 	icon_state = "noc_curse"
 
 /obj/effect/proc_holder/spell/invoked/resurrect/malum
+	revival_patron_type = /datum/patron/divine/malum
 	name = "Diligent Rite of Anastasis"
 	desc = "Resurrects the chosen target, bringing them back from the dead. </br>Unlike the 'Anastasis' blessing, this requires a certain type of ingot to cast. Cast \
 	the blessing on yourself to check what's needed. </br>Successfully resurrected targets will suffer a strong malus to Strength and Willpower, for some time, before \
@@ -613,6 +654,7 @@
 	action_icon = 'icons/mob/actions/malummiracles.dmi'
 
 /obj/effect/proc_holder/spell/invoked/resurrect/ravox
+	revival_patron_type = /datum/patron/divine/ravox
 	name = "Just Rite of Anastasis"
 	desc = "Resurrects the chosen target, bringing them back from the dead. </br>Unlike the 'Anastasis' blessing, this requires the bones of defeated creechers to cast. Cast \
 	the blessing on yourself to check what's needed. </br>Successfully resurrected targets will suffer a strong malus to Strength and Constitution for some time, before \
@@ -631,6 +673,7 @@
 	overlay_state = "revive"
 
 /obj/effect/proc_holder/spell/invoked/resurrect/dendor
+	revival_patron_type = /datum/patron/divine/dendor
 	name = "Wild Rite of Anastasis"
 	desc = "Resurrects the chosen target, bringing them back from the dead. </br>Unlike the 'Anastasis' blessing, this requires a certain type of herb, swampweed, and steak to cast. Cast \
 	the blessing on yourself to check what's needed. </br>Successfully resurrected targets will suffer a strong malus to Constitution and Speed, for some time, before \
@@ -650,6 +693,7 @@
 	sound = 'sound/magic/birdsong.ogg'
 
 /obj/effect/proc_holder/spell/invoked/resurrect/noc
+	revival_patron_type = /datum/patron/divine/noc
 	name = "Moonlit Rite of Anastasis"
 	desc = "Resurrects the chosen target, bringing them back from the dead. </br>Unlike the 'Anastasis' blessing, this requires a certain type of parchment to cast. Cast \
 	the blessing on yourself to check what's needed. </br>Successfully resurrected targets will suffer a strong malus to Intelligence, for some time, before \
@@ -667,6 +711,7 @@
 	sound = 'sound/magic/owlhoot.ogg'
 
 /obj/effect/proc_holder/spell/invoked/resurrect/dream
+	revival_patron_type = /datum/patron/divine/abyssor
 	name = "Oneiric Rite of Anastasis"
 	desc = "Resurrects the chosen target, bringing them back from the dead. \
 	Converts material used into random higher tier materials. \
@@ -690,8 +735,10 @@
 	overlay_state = "paint_revive"
 
 /obj/effect/proc_holder/spell/invoked/resurrect/dream/cast(list/targets, mob/living/user)
+	var/mob/living/target = targets[1]
+	var/was_dead = isliving(target) && target.stat == DEAD
 	. = ..()
-	if(.)
+	if(. && was_dead && !QDELETED(target) && target.stat != DEAD)
 		var/turf/T = get_turf(user)
 		if(T)
 			var/static/list/t2_items = list(

@@ -74,7 +74,7 @@
 	if(drilling)
 		return
 	var/datum/fund/F = get_linked_fund()
-	if(!F || !F.balance)
+	if(!F || F.balance < 1)
 		icon_state = "[initial(icon_state)]_empty"
 	else
 		icon_state = initial(icon_state)
@@ -220,12 +220,6 @@
 	hits_since_lump = 0
 	update_icon()
 
-/obj/structure/roguemachine/vaultbank/proc/gethit(obj/structure/roguemachine/vaultbank)
-	var/oldx = pixel_x
-	animate(src, pixel_x = oldx+2, time = 0.5)
-	animate(pixel_x = oldx-2, time = 0.5)
-	animate(pixel_x = oldx, time = 0.5)
-
 /obj/structure/roguemachine/vaultbank/proc/shaking(obj/structure/roguemachine/vaultbank)
 	var/oldx = pixel_x
 	animate(src, pixel_x = oldx+1, time = 0.5)
@@ -248,7 +242,7 @@
 		playsound(src, 'sound/misc/DrillDone.ogg', 70, TRUE)
 		icon_state = "[initial(icon_state)]_empty"
 		var/turf/T = get_turf(src)
-		var/full_drain = F.balance
+		var/full_drain = floor(mammon_round(F.balance))
 		budget2change(full_drain, custom_turf = T)
 		SStreasury.burn(F, full_drain, "Jawbank critical damage", ledger_acct(F.ledger_book, LEDGER_KEY_EXPENSE))
 		playsound(src, 'sound/misc/jawbankhit.ogg', 70, TRUE)
@@ -260,7 +254,7 @@
 		drilltime = 0 // Reset the timer, they broke it open.
 		return
 	var/doneness = round(drilltime / drillgoal * 100)
-	if(F.balance == 0)
+	if(F.balance < 1)
 		drilltime = drillgoal
 		drill(src)
 	loc.visible_message(span_warning("A horrible scraping sound emanates from the Crown as it does its work... (<b>[doneness]%</b>)"))
@@ -282,7 +276,7 @@
 		var/datum/fund/F2 = get_linked_fund()
 		if(!F2)
 			return
-		var/taken = min(rand(5, 20), F2.balance)
+		var/taken = min(rand(5, 20), floor(mammon_round(F2.balance)))
 		anguish()
 		var/turf/T = get_turf(src)
 		budget2change(taken, custom_turf = T)
@@ -343,7 +337,7 @@
 		return
 
 	user.changeNext_move(CLICK_CD_INTENTCAP)
-	gethit(src)
+	shake_on_hit()
 	if (drilling)
 		playsound(src, 'sound/misc/drillhit.ogg', 70, TRUE)
 		knockitoff += 1
@@ -362,7 +356,7 @@
 
 	addtimer(CALLBACK(src, PROC_REF(resetlump)), 1 MINUTES, TIMER_UNIQUE | TIMER_OVERRIDE)
 
-	var/bashable = max(0, F.balance - bash_floor)
+	var/bashable = max(0, floor(mammon_round(F.balance - bash_floor)))
 	if(bashable <= 0)
 		playsound(src, 'sound/misc/machineno.ogg', 70, TRUE)
 		src.say("YOU'VE TAKEN ENOUGH.")
@@ -385,7 +379,7 @@
 
 	if(hits_since_lump >= lump_hit_threshold)
 		hits_since_lump = 0
-		var/post_hit_bashable = max(0, F.balance - bash_floor)
+		var/post_hit_bashable = max(0, floor(mammon_round(F.balance - bash_floor)))
 		if(post_hit_bashable <= 0)
 			return
 		var/lumpsum = min(lump_payout, post_hit_bashable)
@@ -405,7 +399,7 @@
 	var/datum/fund/F = get_linked_fund()
 	if(F)
 		if(Adjacent(user))
-			. += span_notice("[F.name] holds [F.balance] mammon.")
+			. += span_notice("[F.name] holds [format_mammon(F.balance)] mammon.")
 		else
 			. += span_notice("[F.name]'s balance is sealed from afar. Step closer to count the coin.")
 	else
@@ -643,7 +637,7 @@
 	contract.term_days = term
 	contract.interest_rate = rate
 	contract.principal_due_on_day = GLOB.dayspassed + term
-	contract.total_due = FLOOR(amount * (1 + (rate * term)), 1)
+	contract.total_due = mammon_round(amount * (1 + (rate * term)))
 	contract.source_fund_id = get_fund_id()
 	QDEL_IN(contract, 2 MINUTES)
 	playsound(get_turf(user), 'sound/misc/coindispense.ogg', 60, FALSE, -1)
@@ -703,7 +697,7 @@
 	contract.term_days = term
 	contract.interest_rate = rate
 	contract.principal_due_on_day = GLOB.dayspassed + term
-	contract.total_due = FLOOR(amount * (1 + (rate * term)), 1)
+	contract.total_due = mammon_round(amount * (1 + (rate * term)))
 	contract.source_fund_id = get_fund_id()
 	contract.target_fund_id = target_id
 	QDEL_IN(contract, 2 MINUTES)
@@ -733,13 +727,13 @@
 /obj/structure/roguemachine/vaultbank/church/can_issue_loan(mob/user)
 	if(!user)
 		return FALSE
-	return user.job == "Bishop" || user.job == "Martyr"
+	return has_church_head_authority(user) || user.job == "Martyr"
 
 /obj/structure/roguemachine/vaultbank/church/allowed_rates()
 	return list(0, 10, 15, 20, 25, 50)
 
 /obj/structure/roguemachine/vaultbank/church/get_authority_label()
-	return "the Bishop or Martyr"
+	return "the Bishop, Vicar, or Martyr"
 
 /obj/structure/roguemachine/vaultbank/church/get_patronage_writ_path()
 	return /obj/item/patronage_writ/benefactor

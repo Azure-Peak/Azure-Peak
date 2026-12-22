@@ -10,6 +10,10 @@
 #define HUNT_CORPSE_ROT_START 20 MINUTES
 #define HUNT_CORPSE_DUST_TIME 35 MINUTES
 
+// Give a longer limit for tamed animals
+#define TAME_CORPSE_ROT_START 45 MINUTES
+#define TAME_CORPSE_DUST_TIME 60 MINUTES
+
 /datum/component/rot
 	var/amount = 0
 	var/last_process = 0
@@ -28,8 +32,7 @@
 	START_PROCESSING(SSroguerot, src)
 
 /datum/component/rot/Destroy()
-	if(soundloop)
-		soundloop.stop()
+	QDEL_NULL(soundloop)
 	. = ..()
 
 /datum/component/rot/process()
@@ -40,6 +43,11 @@
 	// time elapsed since the last rot/process
 	var/elapsed_time = last_process ? (current_time - last_process) : 0
 	last_process = current_time
+
+	if(HAS_TRAIT(parent, TRAIT_NO_ROT))
+		if(soundloop && !soundloop.stopped)
+			soundloop.stop()
+		return
 
 	// Add amount based on the time elapsed. This is used to calculate when to wake/decompose
 	amount += (elapsed_time / 10) * amt2add
@@ -81,6 +89,8 @@
 	if (istype(A, /area/rogue/indoors/town))	//Stops rotting inside town buildings; will stop your zombification such as at church or appothocary.
 		return
 	if (istype(A, /area/rogue/indoors/deathsedge))	//Stops rotting inside Death's Edge (Death's Door spell area)
+		return
+	if(HAS_TRAIT(C, TRAIT_NO_ROT))
 		return
 
 	if(!(C.mob_biotypes & (MOB_ORGANIC|MOB_UNDEAD)))
@@ -157,6 +167,15 @@
 	var/rot_start = SIMPLE_CORPSE_ROT_START
 	var/dust_time = SIMPLE_CORPSE_DUST_TIME
 
+/datum/component/rot/simple/Initialize(new_amount)
+	. = ..()
+	if(.)
+		return
+	var/mob/living/simple_animal/animal = parent
+	if(istype(animal) && (animal.tame || animal.ssaddle))
+		rot_start = TAME_CORPSE_ROT_START
+		dust_time = TAME_CORPSE_DUST_TIME
+
 /datum/component/rot/simple/process()
 	..()
 	var/mob/living/L = parent
@@ -165,6 +184,8 @@
 		return
 	// Player-controlled (or formerly player-controlled) creatures don't auto-decay.
 	if(L.mind || L.ckey)
+		return
+	if(HAS_TRAIT(L, TRAIT_NO_ROT))
 		return
 	if(amount > rot_start)
 		if(soundloop && soundloop.stopped)
@@ -196,3 +217,5 @@
 #undef SIMPLE_CORPSE_DUST_TIME
 #undef HUNT_CORPSE_ROT_START
 #undef HUNT_CORPSE_DUST_TIME
+#undef TAME_CORPSE_ROT_START
+#undef TAME_CORPSE_DUST_TIME

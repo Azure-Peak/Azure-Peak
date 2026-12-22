@@ -34,6 +34,9 @@
 	)
 
 	tempo_capable = TRUE
+	subclass_choices = list(
+		/datum/class_choice/profane_champion_weapon,
+	)
 
 /datum/outfit/job/roguetown/wretch/profane_champion
 	has_loadout = TRUE
@@ -45,58 +48,9 @@
 		to_chat(H, span_warning("I reject the false prophets, Matthios embraces my fyre as His own."))
 		H.set_patron(/datum/patron/inhumen/matthios)//If you are not an ascendant get put up as Matthiosite
 	if(H.mind)
-		var/weapons = list("Longsword", "Arming Sword", "Axe", "Battle Axe", "Warhammer", "Flail")
-		switch(H.patron?.type)
-			if(/datum/patron/inhumen/zizo)
-				weapons += "Avantyne Longsword"
-			if(/datum/patron/inhumen/matthios)
-				weapons += "Gilded Flail"
-			if(/datum/patron/inhumen/graggar)
-				weapons += "Vicious Axe"
-			if(/datum/patron/inhumen/baotha)
-				weapons += "Saccharine Swordspear"
-		var/weapon_choice = input(H, "Choose your weapon.", "TAKE UP ARMS") as anything in weapons
-		switch(weapon_choice)
-			if("Longsword")
-				H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_EXPERT, TRUE)
-				r_hand = /obj/item/rogueweapon/sword/long
-				l_hand = /obj/item/rogueweapon/shield/tower/metal
-				beltr = /obj/item/rogueweapon/scabbard/sword
-			if("Arming Sword")
-				H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_EXPERT, TRUE)
-				r_hand = /obj/item/rogueweapon/sword
-				l_hand = /obj/item/rogueweapon/shield/tower/metal
-				beltr = /obj/item/rogueweapon/scabbard/sword
-			if("Axe")
-				H.adjust_skillrank_up_to(/datum/skill/combat/axes, SKILL_LEVEL_EXPERT, TRUE)
-				beltr = /obj/item/rogueweapon/stoneaxe/woodcut/steel
-			if("Battle Axe")
-				H.adjust_skillrank_up_to(/datum/skill/combat/axes, SKILL_LEVEL_EXPERT, TRUE)
-				l_hand = /obj/item/rogueweapon/shield/tower/metal
-				beltr = /obj/item/rogueweapon/stoneaxe/battle
-			if("Warhammer")
-				H.adjust_skillrank_up_to(/datum/skill/combat/maces, SKILL_LEVEL_EXPERT, TRUE)
-				l_hand = /obj/item/rogueweapon/shield/tower/metal
-				beltr = /obj/item/rogueweapon/mace/warhammer/steel
-			if("Flail")
-				H.adjust_skillrank_up_to(/datum/skill/combat/whipsflails, SKILL_LEVEL_EXPERT, TRUE)
-				l_hand = /obj/item/rogueweapon/shield/tower/metal
-				beltr = /obj/item/rogueweapon/flail/sflail
-			if("Avantyne Longsword")
-				H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_EXPERT, TRUE)
-				H.put_in_hands(new /obj/item/rogueweapon/sword/long/zizo(H))
-			if("Gilded Flail")
-				H.adjust_skillrank_up_to(/datum/skill/combat/whipsflails, SKILL_LEVEL_EXPERT, TRUE)
-				H.put_in_hands(new /obj/item/rogueweapon/flail/peasantwarflail/matthios(H))
-			if("Vicious Axe")
-				H.adjust_skillrank_up_to(/datum/skill/combat/axes, SKILL_LEVEL_EXPERT, TRUE)
-				H.put_in_hands(new /obj/item/rogueweapon/greataxe/steel/doublehead/graggar(H))
-			if("Saccharine Swordspear")
-				H.adjust_skillrank_up_to(/datum/skill/combat/polearms, SKILL_LEVEL_EXPERT, TRUE)
-				H.put_in_hands(new /obj/item/rogueweapon/spear/partizan/baotha(H))
 		var/datum/devotion/C = new /datum/devotion(H, H.patron)
 		C.grant_miracles(H, cleric_tier = CLERIC_T2, passive_gain = CLERIC_REGEN_MAJOR, devotion_limit = CLERIC_REQ_2)
-		wretch_select_bounty(H)
+		wanted_bounty = new /datum/wanted_bounty/wretch(H)
 
 	if (istype (H.patron, /datum/patron/inhumen/zizo))
 		if(H.mind)
@@ -143,3 +97,59 @@
 		H.equip_to_slot_or_del(new /obj/item/clothing/wrists/roguetown/bracers, SLOT_WRISTS, TRUE)
 		H.equip_to_slot_or_del(new /obj/item/clothing/under/roguetown/platelegs, SLOT_PANTS, TRUE)
 		H.equip_to_slot_or_del(new /obj/item/clothing/shoes/roguetown/boots/armor, SLOT_SHOES, TRUE)
+
+/datum/class_choice/profane_champion_weapon
+	name = "Weapon"
+	options = list(
+		"Longsword" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/sword/long,
+			"l_hand" = /obj/item/rogueweapon/shield/tower/metal,
+			"beltr" = /obj/item/rogueweapon/scabbard/sword,
+		),
+		"Arming Sword" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/sword,
+			"l_hand" = /obj/item/rogueweapon/shield/tower/metal,
+			"beltr" = /obj/item/rogueweapon/scabbard/sword,
+		),
+		"Axe" = list(
+			"skills" = list(/datum/skill/combat/axes = SKILL_LEVEL_EXPERT),
+			"beltr" = /obj/item/rogueweapon/stoneaxe/woodcut/steel,
+		),
+		"Battle Axe" = list(
+			"skills" = list(/datum/skill/combat/axes = SKILL_LEVEL_EXPERT),
+			"l_hand" = /obj/item/rogueweapon/shield/tower/metal,
+			"beltr" = /obj/item/rogueweapon/stoneaxe/battle,
+		),
+		"Warhammer" = list(
+			"skills" = list(/datum/skill/combat/maces = SKILL_LEVEL_EXPERT),
+			"l_hand" = /obj/item/rogueweapon/shield/tower/metal,
+			"beltr" = /obj/item/rogueweapon/mace/warhammer/steel,
+		),
+		"Flail" = list(
+			"skills" = list(/datum/skill/combat/whipsflails = SKILL_LEVEL_EXPERT),
+			"l_hand" = /obj/item/rogueweapon/shield/tower/metal,
+			"beltr" = /obj/item/rogueweapon/flail/sflail,
+		),
+		"Avantyne Longsword" = list(
+			"patron" = /datum/patron/inhumen/zizo,
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/sword/long/zizo,
+		),
+		"Gilded Flail" = list(
+			"patron" = /datum/patron/inhumen/matthios,
+			"skills" = list(/datum/skill/combat/whipsflails = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/flail/peasantwarflail/matthios,
+		),
+		"Vicious Axe" = list(
+			"patron" = /datum/patron/inhumen/graggar,
+			"skills" = list(/datum/skill/combat/axes = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/greataxe/steel/doublehead/graggar,
+		),
+		"Saccharine Swordspear" = list(
+			"patron" = /datum/patron/inhumen/baotha,
+			"skills" = list(/datum/skill/combat/polearms = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/spear/partizan/baotha,
+		),
+	)

@@ -146,6 +146,14 @@
 	verbage_simple = "braid"
 	verbage = "braids"
 
+/datum/crafting_recipe/roguetown/survival/halter
+	name = "halter"
+	result = /obj/item/halter
+	reqs = list(/obj/item/rope = 1)
+	craftdiff = 0
+	verbage_simple = "tie"
+	verbage = "ties"
+
 /datum/crafting_recipe/roguetown/survival/torch
 	name = "torch"
 	result = /obj/item/flashlight/flare/torch
@@ -209,6 +217,13 @@
 		)
 	structurecraft = /obj/machinery/tanningrack
 	craftdiff = 1
+
+/datum/crafting_recipe/roguetown/survival/bill_of_fare
+	name = "bill of fare"
+	display_category = ITEM_CAT_BOOK_WRIT
+	result = /obj/item/bill_of_fare
+	reqs = list(/obj/item/paper = 1)
+	craftdiff = 0
 
 /datum/crafting_recipe/roguetown/survival/zigbox
 	name = "zigbox"

@@ -4,19 +4,30 @@
 	set category = "RoleUnique.Displaced Soul"
 	release_vessel(FALSE)
 
+/// finds a displaced_soul corresponding to this vessel's initial inhabitant. if there is none (like if you call this on someone that's not possessed) it won't return anything
+/mob/living/carbon/human/proc/get_displaced_soul()
+	for(var/mob/dead/observer/eye/screye/displaced_soul/one_among_many in GLOB.displaced_souls)
+		if(one_among_many.vessel == src)
+			return one_among_many
+
 ///src is the vessel, currently-possessed, that we want to restore. given as a verb as a fallback for if spells or other options don't make sense
 /mob/living/carbon/human/proc/release_vessel(dying = FALSE)
 	if(!HAS_TRAIT(src, TRAIT_POSSESSED))
 		return // just to be safe against spamclicks and thelike
 	var/mob/dead/observer/eye/screye/displaced_soul/estranged_lux
-	for(var/mob/dead/observer/eye/screye/displaced_soul/one_among_many in GLOB.displaced_souls)
-		if(one_among_many.vessel == src)
-			estranged_lux = one_among_many
+	estranged_lux = get_displaced_soul()
 	if(!estranged_lux) // where's your soul, sire
 		return FALSE
-	var/mob/living/carbon/human/original = estranged_lux.possessor
+	var/mob/living/carbon/human/original = estranged_lux.possessor // remove click intercepts because otherwise you can remotely make your recently-possessed vessel cast stuff
+	for(var/mob/living/carbon/human/H in list(src, original))
+		if(H.ranged_ability)
+			H.ranged_ability.deactivate(H)
+		var/datum/action/cooldown/active_cooldown = H.click_intercept
+		if(istype(active_cooldown))
+			active_cooldown.unset_click_ability(H, refund_cooldown = FALSE)
 	if(!SEND_SIGNAL(src, COMSIG_MOB_POSSESS_RELEASE, estranged_lux, original, dying))			// handle things like HCT transfer
 		return FALSE
+	SEND_SIGNAL(original, COMSIG_MOB_POSSESS_RELEASE_OTHER, estranged_lux, src, dying)
 	if(devotion)
 		devotion.holder = original
 		original.devotion = devotion
@@ -30,7 +41,10 @@
 	estranged_lux.vessel_orig_mind.transfer_to(src)												// this should automatically set the key and thereby transfer the client - edit I WAS VERY WRONG
 	key = estranged_lux.key																		// ????????
 	estranged_lux.archived_skills.set_current(estranged_lux.vessel_skills ? original : src)		// for some reason this wasn't happening automatically on unpossess
+	if(estranged_lux.vessel_skills)																// these are the same iff we DID NOT transfer over skills
+		estranged_lux.vessel_skills.set_current(src)
 	REMOVE_TRAIT(src, TRAIT_POSSESSED, null)													// we don't know what trait_source was, just clear it all
+	remove_traits(list(TRAIT_UNLYCKERABLE, TRAIT_NONAMESTEAL, TRAIT_NOWW, TRAIT_UNCONVERTIBLE), TRAIT_POSSESSED) // we DO know the trait source for this though!
 	QDEL_NULL(estranged_lux)																	// resets the state and clears the slate
 	original.reset_perspective()																// needed for revs and such
 	reset_perspective()
@@ -39,11 +53,12 @@
 	// unlike possession we log AFTER the swap here so the names and ckeys are correct
 	message_admins("[ADMIN_LOOKUPFLW(original)] has released possession of [ADMIN_LOOKUPFLW(src)].")
 	log_game("[key_name(original)] has released possession of [key_name(src)].")
+	UnregisterSignal(original, COMSIG_QDELETING)
 	return TRUE
 
 ///src is the possessing mob, vessel is the mob to be possessed. role-agnostic and can be called on non-hags safely, have fun. set remove_spells to FALSE if you want the possessor to have access to the possessee's spells. set vessel_skills to TRUE if you want the vessel's skills to be used instead of the possessor's
 /mob/living/carbon/human/proc/possess_vessel(mob/living/carbon/human/vessel, trait_source = TRAIT_GENERIC, remove_spells = TRUE, vessel_skills = FALSE)
-	if(!vessel || QDELING(vessel) || HAS_TRAIT(vessel, TRAIT_POSSESSED)) // we want to make EXTRA sure nobody does anything stupid, here
+	if(!vessel || QDELING(vessel) || HAS_TRAIT(vessel, TRAIT_POSSESSED) || vessel.ai_controller || !vessel.key || !vessel.mind?.active) // we want to make EXTRA sure nobody does anything stupid, here
 		return FALSE
 	var/datum/mind/vessel_orig_mind = vessel.mind // save this reference early incase make_observer fucks with it
 	vessel.mind.current = null // don't do anything funky while we execute
@@ -91,11 +106,11 @@
 	dsoul.ManualFollow(vessel)
 	dsoul.vessel = vessel
 	dsoul.archived_skills = vessel_skills ? skills : vessel.skills	// if vessel_skills is false: possessor's skills → vessel.skills, vessel.skills → archived_skills
-	dsoul.vessel_skills = vessel_skills								// else: possessor's skills → archived_skills, vessel skills → vessel skills (after mind transfer tries to undo that)
+	dsoul.vessel_skills = vessel_skills ? vessel.skills : FALSE		// else: possessor's skills → archived_skills, vessel skills → vessel skills (after mind transfer tries to undo that)
 	var/datum/skill_holder/vskills = vessel.skills
 	dsoul.vessel_orig_mind = vessel_orig_mind
 	dsoul.possessor = src
-	dsoul.original_identity = vessel.make_hag_identity() // this is safe to use for more than just hags; it's just a datum primarily used to store identity for hag stuff
+	dsoul.original_identity = vessel.make_hag_identity() // this is safe to use for more than just hags; it's just a datum primarily used to store identity for hag stuff. also this initializes the mob's custom_descriptors if they aren't already, which prevents a runtime a few lines down
 	dsoul.key = vessel.key
 	// we've already archived the original identity, so it's safe to make destructive changes here. something something yuri
 	vessel.voice_color = voice_color
@@ -107,9 +122,12 @@
 		vskills.set_current(vessel)
 	vessel.reset_perspective() // needed for revs and such
 	ADD_TRAIT(vessel, TRAIT_POSSESSED, trait_source)
+	vessel.add_traits(list(TRAIT_UNLYCKERABLE, TRAIT_NONAMESTEAL, TRAIT_NOWW, TRAIT_UNCONVERTIBLE), TRAIT_POSSESSED) // in general, conversion-type abilities affect the MIND, so we don't want them to be applied while you're possessed; we do need a universal trait here though!
 	SEND_SIGNAL(vessel, COMSIG_MOB_POSSESS, dsoul, src)
+	SEND_SIGNAL(src, COMSIG_MOB_POSSESS_OTHER, dsoul, vessel)
 	add_verb(vessel, /mob/living/carbon/human/proc/release_vessel_verb) // failsafe: if a possession method doesn't add a revert method, they'll have a verb for it
 	add_verb(dsoul, /mob/dead/observer/eye/screye/displaced_soul/proc/resist_possession) // failsafe: if a possessor is badfaithing/afk, or in certain ic circumstances, you can resist. what that does depends on the possession source
+	vessel.RegisterSignal(src, COMSIG_QDELETING, PROC_REF(release_vessel_verb)) // in case something stupid happens
 	return dsoul
 
 /// removes all actions not belonging to a spell in the mind's spell list. good way to 'reset' actionlists after mind transfers

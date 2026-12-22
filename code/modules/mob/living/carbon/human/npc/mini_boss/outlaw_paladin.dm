@@ -1,0 +1,29 @@
+/mob/living/carbon/human/species/human/northern/outlaw_paladin
+	npc_tactics = NPC_TACTICS_ELITE
+	ai_controller = /datum/ai_controller/human_npc
+	faction = list(FACTION_DUNDEAD)
+	ambushable = FALSE
+	dodgetime = 30
+	d_intent = INTENT_PARRY
+	threat_point = THREAT_ELITE
+	boss_class = BOSS_CLASS_FALLEN_PALADIN
+	npc_archetype = /datum/npc_archetype/outlaw/paladin/mixed
+
+/mob/living/carbon/human/species/human/northern/outlaw_paladin/after_creation()
+	..()
+	def_intent_change(INTENT_PARRY)
+
+/mob/living/carbon/human/species/human/northern/outlaw_paladin/ravox
+	npc_archetype = /datum/npc_archetype/outlaw/paladin/ravox
+
+/mob/living/carbon/human/species/human/northern/outlaw_paladin/astrata
+	npc_archetype = /datum/npc_archetype/outlaw/paladin/astrata
+
+/mob/living/carbon/human/species/human/northern/outlaw_paladin/malum
+	npc_archetype = /datum/npc_archetype/outlaw/paladin/malum
+
+/mob/living/carbon/human/species/human/northern/outlaw_paladin/zizo
+	npc_archetype = /datum/npc_archetype/outlaw/paladin/zizo
+
+/mob/living/carbon/human/species/human/northern/outlaw_paladin/graggar
+	npc_archetype = /datum/npc_archetype/outlaw/paladin/graggar

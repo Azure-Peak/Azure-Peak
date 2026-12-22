@@ -15,6 +15,7 @@
 	self_cast_possible = FALSE
 	spell_requirements = SPELL_REQUIRES_NO_ANTIMAGIC
 	allow_cross_z = TRUE // Projectiles may cross Z-levels, normally.
+	is_ranged_attack = TRUE
 
 	/// What projectile we create when we shoot our spell.
 	var/obj/projectile/projectile_type = /obj/projectile/magic/teleport
@@ -68,17 +69,24 @@
 		target = get_ranged_target_turf(owner, aim_dir, cast_range)
 	else if(aim_locked_turf && isliving(owner))
 		var/mob/living/caster = owner
-		var/obj/projectile/active_type = (arc_mode && projectile_type_arc) ? projectile_type_arc : projectile_type
-		target = caster.get_ranged_lead_turf(target, aim_locked_turf, initial(active_type.speed), caster.STAINT) || target
+		var/obj/projectile/active_type = active_projectile_type()
+		target = caster.get_ranged_lead_turf(target, aim_locked_turf, initial(active_type.speed), caster.STAINT, CASTER_NPC_LEAD_ERROR_BONUS) || target
 
 	fire_projectile(target)
 	aim_locked_turf = null
 	return TRUE
 
+/datum/action/cooldown/spell/projectile/proc/active_projectile_type()
+	return (arc_mode && projectile_type_arc) ? projectile_type_arc : projectile_type
+
+/datum/action/cooldown/spell/projectile/can_cast_cross_z()
+	var/obj/projectile/active_type = active_projectile_type()
+	return ..() && initial(active_type.arcshot)
+
 /// Fire the projectile(s) at the target.
 /datum/action/cooldown/spell/projectile/proc/fire_projectile(atom/target)
 	for(var/i in 1 to projectiles_per_fire)
-		var/active_type = (arc_mode && projectile_type_arc) ? projectile_type_arc : projectile_type
+		var/active_type = active_projectile_type()
 		var/obj/projectile/to_fire = new active_type(owner.loc)
 		ready_projectile(to_fire, target, owner, i)
 		to_fire.fire()
@@ -167,3 +175,13 @@
 	if(projectile_type_arc)
 		stats += span_info("Arc Mode (toggle with Shift+G): lobs the shot across elevations - aim at a target a level above or below, or at an opening over them.")
 	return stats
+
+/datum/action/cooldown/spell/projectile/apply_mode()
+	..()
+	if(!LAZYLEN(modes))
+		return
+	var/list/mode = modes[current_mode]
+	projectile_type = (mode["proj"] || projectile_type)
+	projectile_type_arc = (mode["proj_arc"] || projectile_type_arc)
+	projectiles_per_fire = (("per_fire" in mode) ? mode["per_fire"] : projectiles_per_fire)
+	arc_mode = (("arc" in mode) ? mode["arc"] : arc_mode)

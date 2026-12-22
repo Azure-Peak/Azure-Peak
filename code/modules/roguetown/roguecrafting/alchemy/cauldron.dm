@@ -38,7 +38,7 @@
 	. += span_info("Combining certain herbs, powders, and other ingredients can create a wide variety of alchemical wonders.")
 
 /obj/machinery/light/rogue/cauldron/Initialize(mapload)
-	create_reagents(500, DRAINABLE | AMOUNT_VISIBLE | REFILLABLE)
+	create_reagents(500, DRAINABLE | TRANSPARENT | REFILLABLE)
 	. = ..()
 
 /obj/machinery/light/rogue/cauldron/Destroy()
@@ -196,7 +196,7 @@
 			in_caul.forceMove(get_turf(user))
 	if(reagents)
 		chem_splash(loc, 2, list(reagents))
-	user.visible_message("<span class='info'>[user] kicks [src],spilling its contents!</span>")
+	user.visible_message("<span class='info'>[user] kicks [src], spilling its contents!</span>")
 	playsound(src, 'sound/items/beartrap2.ogg', 100, FALSE)
 	return ..()
 

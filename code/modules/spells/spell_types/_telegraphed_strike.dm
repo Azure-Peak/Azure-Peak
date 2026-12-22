@@ -110,6 +110,8 @@
 	if(charge_slowdown)
 		H.add_movespeed_modifier(MOVESPEED_ID_SPELL_CASTING, TRUE, 100, override = TRUE, multiplicative_slowdown = charge_slowdown)
 	announce_telegraph(H)
+	if(ispath(associated_skill, /datum/skill/magic))
+		H.notify_ranged_windup(windup_time, 0)
 	apply_cast_freeze(H, windup_time)
 	show_cast_effect(H)
 	for(var/i in 1 to iterations)

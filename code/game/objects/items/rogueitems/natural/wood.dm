@@ -295,6 +295,9 @@
 	lumber_amount = 0
 	grid_width = 32
 	grid_height = 32
+	var/bundletype = /obj/item/natural/bundle/stick
+	var/random_icon = TRUE
+	var/fragile = TRUE
 
 /obj/item/grown/log/tree/stick/get_mechanics_examine(mob/user)
 	. = ..()
@@ -302,7 +305,7 @@
 
 /obj/item/grown/log/tree/stick/Crossed(mob/living/L)
 	. = ..()
-	if(istype(L))
+	if(fragile && istype(L))
 		var/prob2break = 33
 		if(L.m_intent == MOVE_INTENT_SNEAK)
 			prob2break = 0
@@ -320,7 +323,8 @@
 					L.consider_ambush()
 
 /obj/item/grown/log/tree/stick/Initialize(mapload)
-	icon_state = "stick[rand(1,2)]"
+	if(random_icon)
+		icon_state = "stick[rand(1,2)]"
 	..()
 	var/static/list/slapcraft_recipe_list = list(
 		/datum/crafting_recipe/roguetown/survival/fishingcage,
@@ -347,6 +351,8 @@
 		)
 
 /obj/item/grown/log/tree/stick/attack_self(mob/living/user)
+	if(!fragile)
+		return ..()
 	user.visible_message(span_warning("[user] snaps [src]."))
 	playsound(user,'sound/items/seedextract.ogg', 100, FALSE)
 	qdel(src)
@@ -368,22 +374,24 @@
 			user.visible_message(span_warning("[user] sharpens [src]."))
 		return
 	if(istype(I, /obj/item/grown/log/tree/stick))
-		var/obj/item/natural/B = I
-		var/obj/item/natural/bundle/stick/N = new(src.loc)
-		to_chat(user, span_info("I tie the sticks into a bundle."))
-		qdel(B)
+		if(I.type != type)
+			to_chat(user, span_info("You cannot bundle dowels with sticks! Unthinkable!"))
+			return
+		var/obj/item/natural/bundle/N = new bundletype(loc)
+		to_chat(user, span_info("I tie the [N.stackname] into a bundle."))
+		qdel(I)
 		qdel(src)
 		user.put_in_hands(N)
 	else if(istype(I, /obj/item/natural/bundle/stick))
 		var/obj/item/natural/bundle/B = I
-		if(istype(src, B.stacktype))
+		if(type == B.stacktype)
 			if(B.amount < B.maxamount)
 				B.amount++
 				B.update_bundle()
 				user.visible_message(span_info("[user] adds [src] to [I]."), span_info("I add [src] to [I]."))
 				qdel(src)
 			else
-				to_chat(user, span_info("I can't add any more sticks to the bundle without it falling apart."))
+				to_chat(user, span_info("I can't add any more [B.stackname] to the bundle without it falling apart."))
 			return
 
 // FOR SOME GODDAMN REASON STICKS ARENT A NATURAL AND ARE THEIR OWN THING. UGH.
@@ -396,7 +404,8 @@
 		var/list/bundle_jutsu = list()
 		// search for items of the stacktype in the src turf.
 		for(var/obj/item/grown/log/tree/stick/S in get_turf(src))
-			bundle_jutsu += S
+			if(S.type == type)
+				bundle_jutsu += S
 		// bundlecount is now = bundle_jutsu.len for easy counting purposes.
 		var/bundlecount = bundle_jutsu.len
 		while(bundlecount > 0)
@@ -405,7 +414,7 @@
 				bundle_jutsu.Remove(N)
 				bundlecount--
 			else if(bundlecount >= 2)
-				var/obj/item/natural/bundle/B = new /obj/item/natural/bundle/stick(get_turf(user))
+				var/obj/item/natural/bundle/B = new bundletype(get_turf(user))
 				var/add_amount_clamped = clamp(bundlecount, 2, B.maxamount)
 				B.amount = add_amount_clamped
 				B.update_bundle()
@@ -494,7 +503,7 @@
 
 /obj/item/natural/wood/plank
 	name = "wooden plank"
-	desc = "A flat piece of wood, useful for flooring."
+	desc = "A flat piece of wood, useful for all sorts of fine wood crafts! Or for sawing down further into wood dowels."
 	icon = 'icons/roguetown/items/crafting.dmi'
 	icon_state = "plank"
 	grid_width = 64
@@ -513,7 +522,6 @@
 	sellprice = 1
 	bundletype = /obj/item/natural/bundle/plank
 	smeltresult = /obj/item/natural/ash
-
 
 /obj/item/natural/bundle/plank
 	name = "stack of wooden planks"
@@ -538,3 +546,57 @@
 	icon2 = "plankbundle3"
 	icon2step = 5
 	smeltresult = /obj/item/natural/ash
+
+/obj/item/natural/wood/plank/attackby(obj/item/I, mob/living/user, params)
+	if(I.tool_behaviour != TOOL_SAW)
+		return ..()
+	if(item_flags & IN_STORAGE)
+		return
+	user.changeNext_move(CLICK_CD_INTENTCAP)
+	var/skill_level = user.get_skill_level(/datum/skill/craft/carpentry)
+	var/sawing_time = (31 - (skill_level * 5))
+	var/sticktotal = 1
+	switch (skill_level) //how many wood dowels you get is random, but higher with more carpentry skill
+		if (0)
+			sticktotal = pick(1,2)
+		if (1)
+			sticktotal = pick(1,2)
+		if (2)
+			sticktotal = 2
+		if (3)
+			sticktotal = pick(2,3)
+		if (4)
+			sticktotal = pick(2,3)
+		if (5)
+			sticktotal = 3
+		if (6)
+			sticktotal = 3
+		else
+			sticktotal = 1
+	if(HAS_TRAIT(user, TRAIT_MASTER_CARPENTER)) //we give extra to those in the role
+		sticktotal += pick(1,2)
+	user.visible_message(span_notice("[user] starts sawing [src] into wood dowels."))
+	playsound(src, 'sound/foley/sawing.ogg', 100)
+	if(!do_after(user, sawing_time, target = src) || QDELETED(src))
+		return
+	var/turf/drop_turf = get_turf(src)
+	for(var/i in 1 to sticktotal)
+		new /obj/item/grown/log/tree/stick/dowel(drop_turf)
+	user.mind.add_sleep_experience(/datum/skill/craft/carpentry, (user.STAINT*0.5))
+	new /obj/effect/decal/cleanable/debris/woody(drop_turf)
+	qdel(src)
+
+// Wood dowels are basically a stick sub-type. Intended since dowels can be used in place of sticks AND have some unique crafts requiring them over sticks.
+/obj/item/grown/log/tree/stick/dowel
+	name = "wood dowel"
+	icon_state = "dowel"
+	desc = "A cylindrical piece of sawed wood, serving as a fancy alternative for a stick - or for craftsmanship of elegant or complicated designs!."
+	max_integrity = 50	//It's a dowel it'll last long.. for what reason, idk.
+	bundletype = /obj/item/natural/bundle/stick/dowel
+	random_icon = FALSE
+	fragile = FALSE
+
+/obj/item/grown/log/tree/stick/dowel/get_mechanics_examine(mob/user)
+	. = ..()
+	. += span_info("All stick recipes will accept wood dowels as a substitute for sticks. However some recipes, such as fancy furniture, mechanisms, or other high-end crafts involving wood, will use dowels specifically.")
+	. += span_info("'Slapcrafts' for wood dowels include torches, arrows, spades, tools, and knives. Left-click a wood dowel with a tool that has the 'CUT' intent selected to carve it into a stake.")

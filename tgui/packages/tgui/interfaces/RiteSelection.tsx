@@ -59,6 +59,7 @@ export const RiteSelection = () => {
                     </Box>
                     <Box
                       opacity={selected.eligible ? 1 : 0.6}
+                      // biome-ignore lint/security/noDangerouslySetInnerHtml: text from code
                       dangerouslySetInnerHTML={{
                         __html: selected.explanation,
                       }}

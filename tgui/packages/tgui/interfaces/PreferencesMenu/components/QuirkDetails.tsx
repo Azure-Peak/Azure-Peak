@@ -12,6 +12,7 @@ export const QuirkDetails = (props: QuirkDetailsProps) => {
         <Box bold style={{ textDecoration: 'underline' }}>
           Description
         </Box>
+        {/* biome-ignore lint/security/noDangerouslySetInnerHtml: text from code */}
         <Box dangerouslySetInnerHTML={{ __html: quirk.desc }} />
       </Stack.Item>
       {quirk.mechdesc ? (
@@ -19,6 +20,7 @@ export const QuirkDetails = (props: QuirkDetailsProps) => {
           <Box bold style={{ textDecoration: 'underline' }}>
             Mechanical Description
           </Box>
+          {/* biome-ignore lint/security/noDangerouslySetInnerHtml: text from code */}
           <Box dangerouslySetInnerHTML={{ __html: quirk.mechdesc }} />
         </Stack.Item>
       ) : null}
@@ -30,6 +32,7 @@ export const QuirkDetails = (props: QuirkDetailsProps) => {
           {quirk.added_traits.map((trait) => (
             <Box key={trait.name}>
               {trait.name} -{' '}
+              {/* biome-ignore lint/security/noDangerouslySetInnerHtml: text from code */}
               <Box as="span" dangerouslySetInnerHTML={{ __html: trait.desc }} />
             </Box>
           ))}

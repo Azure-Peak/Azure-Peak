@@ -2,12 +2,6 @@
 	race = /datum/species/gnoll
 	footstep_type = FOOTSTEP_MOB_HEAVY
 
-/mob/living/carbon/human/species/gnoll/updatehealth()
-	..()
-
-	remove_movespeed_modifier(MOVESPEED_ID_DAMAGE_SLOWDOWN)
-	remove_movespeed_modifier(MOVESPEED_ID_DAMAGE_SLOWDOWN_FLYING)
-
 /mob/living/carbon/human/species/gnoll/male
 	gender = MALE
 
@@ -24,7 +18,6 @@
 		TRAIT_LONGSTRIDER,
 		TRAIT_NO_VOICEPACK_OVERRIDE, //They have voicepack lines.
 		TRAIT_IGNORESLOWDOWN,
-		TRAIT_IGNOREDAMAGESLOWDOWN,
 		TRAIT_NOFALLDAMAGE1,
 		TRAIT_STRENGTH_UNCAPPED,
 		TRAIT_HARDDISMEMBER,
@@ -44,6 +37,7 @@
 		TRAIT_TOUGH_COOKIE,
 		TRAIT_HARDSOLE,
 		TRAIT_BLOOD_RESISTANCE,
+		TRAIT_GRAVEROBBER,
 	)
 	inherent_biotypes = MOB_HUMANOID
 	no_equip = list(SLOT_SHIRT, SLOT_HEAD, SLOT_WEAR_MASK, SLOT_ARMOR, SLOT_GLOVES, SLOT_SHOES, SLOT_PANTS, SLOT_CLOAK, SLOT_BELT, SLOT_BACK_L, SLOT_S_STORE)
@@ -86,6 +80,7 @@
 
 /datum/species/gnoll/on_species_gain(mob/living/carbon/C, datum/species/old_species)
 	. = ..()
+	C.ensure_not_taur()
 	C.icon_state = "firepelt"
 	C.base_pixel_x = -8
 	C.pixel_x = -8

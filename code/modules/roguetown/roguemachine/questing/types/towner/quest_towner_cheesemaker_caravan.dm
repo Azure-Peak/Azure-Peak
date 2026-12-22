@@ -8,11 +8,7 @@
 		/datum/advclass/cook,
 		/datum/advclass/masterchef,
 		/datum/advclass/innkeeper,
-	)
-	eligible_regions = list(
-		THREAT_REGION_AZURE_GROVE,
-		THREAT_REGION_AZUREAN_COAST,
-		THREAT_REGION_MOUNT_DECAP,
+		/datum/advclass/homesteader,
 	)
 	varieties = list(
 		"cheesemaker" = list(

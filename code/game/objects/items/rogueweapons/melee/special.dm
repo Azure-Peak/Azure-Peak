@@ -160,6 +160,7 @@
 	icon_state = "stunmace0"
 	desc = "Pain is our currency here."
 	gripped_intents = null
+	special = /datum/special_intent/warhammer_swing
 	w_class = WEIGHT_CLASS_NORMAL
 	possible_item_intents = list(/datum/intent/mace/strike/stunner, /datum/intent/mace/smash/stunner)
 	wbalance = WBALANCE_NORMAL
@@ -331,32 +332,6 @@
 	max_integrity = 80
 	smeltresult = /obj/item/ingot/bronze
 
-/obj/item/rogueweapon/katar/bronze/gladiator
-	name = "arbelos"
-	icon_state = "bronzescissor"
-	item_state = "bronzescissor"
-	desc = "A sharpened axhead that's been mounted onto a bronze gauntlet. Popularized at the turn of the millennium within the Underdark's gladiatorial arenas, \
-	it triumphs over the katar when it comes to thawrting blows and cleaving skulls. The wooden handle used to connect its axhead to the gauntlet is fragile, however; \
-	all it takes is a precise strike to neuter such a weapon."
-	wdefense = 5 //Much higher than usual for most unarmed weapons..
-	max_integrity = 150 //..and tougher, too.
-	max_blade_int = 150 // Reduced sharpness, however, as a result. Such a weapon is built for gladitorial combat, not the rigors of the wilderness. Keep it sharpened
-	possible_item_intents = list(/datum/intent/axe/chop/arbelos, /datum/intent/axe/cut/arbelos, /datum/intent/katar/thrust/arbelos)
-	thrown_bclass = BCLASS_CHOP
-
-/datum/intent/axe/chop/arbelos
-	damfactor = 1.3
-	clickcd = CLICK_CD_QUICK //Quicker than a conventional axe, but slower than a katar.
-
-/datum/intent/axe/cut/arbelos
-	damfactor = 1.15
-	clickcd = CLICK_CD_FAST //Same speed as a katar, but with reduced penetration and half-damage. Main appeal's the chopper.
-
-/datum/intent/katar/thrust/arbelos
-	penfactor = PEN_LIGHT
-	damfactor = 0.8
-	clickcd = CLICK_CD_QUICK //Slower than a regular thrust, with slightly less penetration and damage. Inverse to the katar.
-
 /obj/item/rogueweapon/katar/punchdagger
 	name = "punch dagger"
 	desc = "A weapon that combines the ergonomics of the Ranesheni katar with the capabilities of the Western Psydonian \"knight-killers\". It can be tied around the wrist."
@@ -429,13 +404,14 @@
 	max_integrity = 333
 	sharpness_mod = 2
 	smeltresult = /obj/item/ingot/component/graggar
+	no_loot_taint = TRUE //heretic stuff, in case it somehow ends up on a skele/NPC or w/e
 
 /obj/item/rogueweapon/handclaw/steel/graggaredged/Initialize(mapload)
 	. = ..()
 	AddComponent(/datum/component/cursed_item, TRAIT_HORDE, "GAUNTLET", "RENDERED ASUNDER")
 
 /obj/item/rogueweapon/handclaw/steel/graggaredged/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_GRAGGAR_WEAPON)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_GRAGGAR_WEAPON))
 
 /obj/item/rogueweapon/handclaw/steel/graggarblunt
 	name = "vicious mantlebreaker"
@@ -450,13 +426,14 @@
 	max_blade_int = 333
 	max_integrity = 333
 	smeltresult = /obj/item/ingot/component/graggar
+	no_loot_taint = TRUE //heretic stuff, in case it somehow ends up on a skele/NPC or w/e
 
 /obj/item/rogueweapon/handclaw/steel/graggarblunt/Initialize(mapload)
 	. = ..()
 	AddComponent(/datum/component/cursed_item, TRAIT_HORDE, "GAUNTLET", "RENDERED ASUNDER")
 
 /obj/item/rogueweapon/handclaw/steel/graggarblunt/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_GRAGGAR_WEAPON)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_GRAGGAR_WEAPON))
 
 // non evyl version of unarmed weapons, nerfed to be more balanced for general use, alternatives to steel & bronze claws, but not as good as the gronn special claws
 
@@ -588,7 +565,7 @@
 	light_on = FALSE
 	light_color = "#db892b"
 	var/is_loaded = FALSE
-	var/list/hay_types = list(/obj/structure/fluff/nest, /obj/structure/composter, /obj/structure/flora/roguegrass, /obj/item/reagent_containers/food/snacks/grown/wheat)
+	var/list/hay_types = list(/obj/structure/fluff/nest, /obj/structure/composter, /obj/structure/flora/roguegrass, /obj/item/reagent_containers/food/snacks/grown/wheat, /obj/item/natural/hay)
 
 /obj/item/rogueweapon/spear/militia/ComponentInitialize()
 	. = ..()
@@ -739,7 +716,12 @@
 	force = 15
 	force_wielded = 25
 	possible_item_intents = list(SPEAR_BASH)
-	gripped_intents = list(/datum/intent/spear/cut/scythe, SPEAR_BASH, MACE_STRIKE)
+	gripped_intents = list(
+		/datum/intent/spear/cut/scythe,
+		SPEAR_BASH,
+		MACE_STRIKE,
+		/datum/intent/reap,
+	)
 	name = "scythe"
 	desc = "The bane of fields, the trimmer of grass, the harvester of wheat, and - depending on who you ask - the shepherd of souls to the afterlyfe."
 	icon_state = "peasantscythe"
@@ -752,6 +734,7 @@
 	gripsprite = TRUE
 	wlength = WLENGTH_GREAT
 	w_class = WEIGHT_CLASS_BULKY
+	slot_flags = ITEM_SLOT_BACK
 	minstr = 8
 	max_blade_int = 120
 	anvilrepair = /datum/skill/craft/carpentry
@@ -762,6 +745,63 @@
 	thrown_bclass = BCLASS_BLUNT
 	throwforce = 10
 	resistance_flags = FLAMMABLE
+
+/obj/item/rogueweapon/scythe/pre_attack(atom/target, mob/living/user, params)
+	if(..())
+		return TRUE
+	if(!istype(user.used_intent, /datum/intent/reap))
+		return FALSE
+	if(wielded && (isturf(target) || istype(target, /obj/structure/soil) || istype(target, /obj/structure/flora/roguegrass) || istype(target, /obj/structure/flora/grass_stubble)))
+		reap_area(user, get_turf(target))
+	return TRUE
+
+/obj/item/rogueweapon/scythe/proc/reap_area(mob/living/user, turf/center)
+	var/turf/origin = user.loc
+	if(!isturf(origin) || !center || center == origin || !origin.Adjacent(center))
+		return
+
+	var/direction = telegraph_cardinal(get_dir(origin, center))
+	var/side = turn(direction, 90)
+	var/reap_time = get_farming_do_time(user, 1.5 SECONDS)
+	user.changeNext_move(CLICK_CD_MELEE)
+	if(!do_after(user, reap_time, target = center))
+		return
+	if(user.loc != origin || !wielded || user.incapacitated())
+		return
+	if(user.get_active_held_item() != src)
+		return
+
+	playsound(user, pick(BLADEWOOSH_LARGE), 100, FALSE)
+	var/reaped = FALSE
+	var/list/grass_tiles = list()
+	var/list/rows = list(center, get_step(center, direction))
+	for(var/turf/row in rows)
+		var/list/tiles = list(row, get_step(row, side), get_step(row, turn(side, 180)))
+		for(var/turf/tile in tiles)
+			if(tile == origin || !reap_path_clear(origin, tile))
+				continue
+			grass_tiles += tile
+			var/obj/structure/soil/soil = get_soil_on_turf(tile)
+			if(!soil?.plant || !soil.produce_ready || soil.plant_dead)
+				continue
+			soil.user_harvests(user)
+			reaped = TRUE
+	if(reap_grass(user, grass_tiles))
+		reaped = TRUE
+	if(reaped)
+		playsound(center, 'sound/items/seed.ogg', 100, FALSE)
+	else
+		to_chat(user, span_warning("There is nothing to harvest!"))
+
+/obj/item/rogueweapon/scythe/proc/reap_path_clear(turf/origin, turf/destination)
+	var/turf/previous = origin
+	for(var/turf/step in get_line(origin, destination))
+		if(step == origin)
+			continue
+		if(step.is_blocked_turf(exclude_mobs = TRUE) || !previous.Adjacent(step))
+			return FALSE
+		previous = step
+	return previous == destination
 
 /obj/item/rogueweapon/scythe/getonmobprop(tag)
 	. = ..()

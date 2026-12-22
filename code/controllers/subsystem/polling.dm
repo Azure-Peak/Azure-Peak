@@ -212,9 +212,6 @@ SUBSYSTEM_DEF(polling)
 			continue
 		candidates += ghost_player
 
-	for(var/mob/living/carbon/spirit/spirit_player in GLOB.player_list)
-		candidates += spirit_player
-
 	for(var/mob/dead/new_player/lobby_player in GLOB.player_list)
 		candidates += lobby_player
 

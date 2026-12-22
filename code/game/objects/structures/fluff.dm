@@ -53,6 +53,9 @@
 	desc = ""
 	icon_state = "drake_statue_falling"
 
+/obj/structure/fluff/paper
+	abstract_type = /obj/structure/fluff/paper
+
 /obj/structure/fluff/paper/corner
 	icon_state = "papercorner"
 
@@ -202,6 +205,17 @@
 	else if(get_dir(loc, target) == dir)
 		return 0
 	return 1
+
+/obj/structure/fluff/railing/CanAStarPass(ID, to_dir, caller)
+	var/atom/movable/walker = caller
+	if(!istype(walker) || !walker.ai_controller || walker.ai_controller.can_climb_structures)
+		return ..()
+	if(icon_state == "woodrailing" && (dir in CORNERDIRS))
+		if(to_dir & dir)
+			return FALSE
+	else if(to_dir == dir)
+		return FALSE
+	return ..()
 
 /obj/structure/fluff/railing/proc/on_exit(datum/source, atom/movable/leaving, atom/new_location)
 	SIGNAL_HANDLER
@@ -589,6 +603,7 @@
 
 /obj/structure/bars/pipe
 	name = "bronze pipe"
+	jump_landing_sound = 'sound/foley/jumpland/metalland.ogg'
 	desc = "Bronze pipework. Plumbing was once a more ubiquitous technology than it is now."
 	icon_state = "pipe"
 	density = FALSE
@@ -753,7 +768,6 @@
 	desc = "It's a sign! It seems to be pointing somewhere."
 	icon = 'icons/roguetown/misc/structure.dmi'
 	icon_state = "shitsign"
-	density = TRUE
 	anchored = TRUE
 	layer = ABOVE_MOB_LAYER
 	plane = GAME_PLANE_UPPER
@@ -1575,19 +1589,9 @@
 				return TRUE
 	..()
 
-/obj/structure/fluff/statue/evil
-	name = "idol"
-	desc = "A statue built to the robber-god, Matthios, who stole the gift of fire from the underworld. It is said that he grants the wishes of those pagan bandits (free folk) who feed him money and valuable metals."
-	icon_state = "evilidol"
-	icon = 'icons/roguetown/misc/structure.dmi'
-// What items the idol will accept
-	var/treasuretypes = list(
-		/obj/item/roguecoin,
+GLOBAL_LIST_INIT(offering_treasure_types, list(
 		/obj/item/roguegem,
 		/obj/item/clothing/ring,
-		/obj/item/ingot/gold,
-		/obj/item/ingot/silver,
-		/obj/item/ingot/blacksteel,
 		/obj/item/clothing/neck/roguetown/psicross,
 		/obj/item/reagent_containers/glass/cup,
 		/obj/item/candle/gold,
@@ -1627,7 +1631,27 @@
 		/obj/item/reagent_containers/glass/bucket/pot/carved,
 		/obj/item/clothing/mask/rogue/facemask/carved,
 		/obj/item/cooking/platter/carved,
-		/obj/item/reagent_containers/lux
+		/obj/item/reagent_containers/lux,
+		/obj/item/forgeable,
+		/obj/item/clothing/neck/roguetown/skullamulet,
+		/obj/item/clothing/neck/roguetown/ornateamulet
+))
+
+/obj/structure/fluff/statue/evil
+	name = "idol"
+	desc = "A statue built to the robber-god, Matthios, who stole the gift of fire from the underworld. It is said that he grants the wishes of those pagan bandits (free folk) who feed him money and valuable metals."
+	icon_state = "evilidol"
+	icon = 'icons/roguetown/misc/structure.dmi'
+// What items the idol will accept
+	var/treasuretypes
+
+/obj/structure/fluff/statue/evil/Initialize(mapload)
+	. = ..()
+	treasuretypes = GLOB.offering_treasure_types + list(
+		/obj/item/roguecoin,
+		/obj/item/ingot/gold,
+		/obj/item/ingot/silver,
+		/obj/item/ingot/blacksteel,
 	)
 
 /obj/structure/fluff/statue/evil/attackby(obj/item/W, mob/user, params)
@@ -1900,9 +1924,9 @@
 					// lists are objects, so alterations maid to the list in a spawn()ed proc will affect the state of the main function
 					// we will use this trick several more times in this function
 					spawn(0)
-						consent["groom"] = input(thegroom, "Do you want to marry [thebride]?") as anything in list("Yes", "No")
+						consent["groom"] = tgui_input_list(thegroom, "Do you want to marry [thebride]?", "make your choice", list("Yes", "No"))
 					spawn(0)
-						consent["bride"] = input(thebride, "Do you want to marry [thegroom]?") as anything in list("Yes", "No")
+						consent["bride"] = tgui_input_list(thebride, "Do you want to marry [thegroom]?", "make your choice", list("Yes", "No"))
 
 					for(var/i in 1 to MARRIAGE_PROMPTS_TIMEOUT)
 						if(consent["groom"] && consent["bride"])
@@ -1921,11 +1945,9 @@
 					// setting last names in code is always going to be a buggy mess idk why anyone even tried? we can just prompt them
 					var/list/names = list("groom" = FALSE, "bride" = FALSE)
 					spawn(0)
-						var/gname = input(thegroom, "What would you like your new name to be (leave blank to leave your name unchanged)?")
-						names["groom"] = (gname || thegroom.real_name)
+						names["groom"] = prompt_marriage_name(thegroom, "What would you like your new name to be (leave blank to leave your name unchanged)?")
 					spawn(0)
-						var/bname = input(thebride, "What would you like your new name to be (leave blank to leave your name unchanged)?")
-						names["bride"] = (bname || thebride.real_name)
+						names["bride"] = prompt_marriage_name(thebride, "What would you like your new name to be (leave blank to leave your name unchanged)?")
 
 					for(var/i in 1 to MARRIAGE_PROMPTS_TIMEOUT)
 						if(names["groom"] && names["bride"])
@@ -1937,13 +1959,13 @@
 							return ..()
 
 					consent = list("groom" = FALSE, "bride" = FALSE)
-					to_chat(participants, span_green("[thegroom.real_name] will become [names["groom"]].\n[thebride.real_name] will become [names["bride"]].\n\nIs this acceptable?"))
+					to_chat(participants, span_green("[html_encode(thegroom.real_name)] will become [html_encode(names["groom"])].\n[html_encode(thebride.real_name)] will become [html_encode(names["bride"])].\n\nIs this acceptable?"))
 
 					// need to give a confirm in case one of them misinputs or the names look ugly next to each other or something
 					spawn(0)
-						consent["groom"] = input(thegroom, "Are these names acceptable?") as anything in list("Yes", "No")
+						consent["groom"] = tgui_input_list(thegroom, "Are these names acceptable?", "make your choice", list("Yes", "No"))
 					spawn(0)
-						consent["bride"] = input(thebride, "Are these names acceptable?") as anything in list("Yes", "No")
+						consent["bride"] = tgui_input_list(thebride, "Are these names acceptable?", "make your choice", list("Yes", "No"))
 
 					for(var/i in 1 to MARRIAGE_PROMPTS_TIMEOUT)
 						if(consent["groom"] && consent["bride"])
@@ -1959,8 +1981,10 @@
 						A.busy = FALSE
 						return ..()
 
-					thegroom.change_name(names["groom"])
-					thebride.change_name(names["bride"])
+					if(!thegroom.change_name(names["groom"]))
+						names["groom"] = thegroom.real_name
+					if(!thebride.change_name(names["bride"]))
+						names["bride"] = thebride.real_name
 
 					thegroom.marriedto = thebride.real_name
 					thebride.marriedto = thegroom.real_name
@@ -1975,6 +1999,18 @@
 	return ..()
 
 #undef MARRIAGE_PROMPTS_TIMEOUT
+
+/// Prompts a betrothed until a valid character name is entered; blank/cancel keeps the current name.
+/proc/prompt_marriage_name(mob/living/carbon/human/who, prompt)
+	while(!QDELETED(who))
+		var/entered = input(who, prompt, "Marriage") as text|null
+		if(!entered)
+			return who.real_name
+		var/clean_name = reject_bad_name(entered, max_length = MAX_NAME_LEN)
+		if(clean_name)
+			return clean_name
+		to_chat(who, span_warning("Invalid name. Use 2-[MAX_NAME_LEN] characters: letters, spaces, -, ', . or ,."))
+	return null
 
 /obj/structure/fluff/psycross/copper/Destroy()
 	addomen("psycross")
@@ -2007,55 +2043,29 @@
 		var/diff = power - M.confused
 		M.confused += min(power, diff)
 
-/obj/structure/fluff/psycross/proc/summon_martyr_weapon_tgui(mob/user)
-	if(!user.mind)
-		return
-
-	var/list/weapon_choices = list(
-		"Sword" = CALLBACK(src, PROC_REF(summon_and_equip), user, /obj/item/rogueweapon/sword/long/martyr),
-		"Axe" = CALLBACK(src, PROC_REF(summon_and_equip), user, /obj/item/rogueweapon/greataxe/steel/doublehead/martyr),
-		"Mace" = CALLBACK(src, PROC_REF(summon_and_equip), user, /obj/item/rogueweapon/mace/goden/martyr),
-		"Trident" = CALLBACK(src, PROC_REF(summon_and_equip), user, /obj/item/rogueweapon/spear/partizan/martyr)
-	)
-
-	var/result = tgui_input_list(user, "Choose a martyr weapon to summon:", "Martyr Weapon", weapon_choices)
-
-	if(result && weapon_choices[result])
-		var/datum/callback/selected_callback = weapon_choices[result]
-		selected_callback.Invoke()
-	else
-		to_chat(user, span_warning("No weapon was chosen."))
-
-/obj/structure/fluff/psycross/proc/summon_and_equip(mob/user, obj/item/rogueweapon/weapontype)
-	var/obj/item/rogueweapon/old_weapon = SSroguemachine.martyrweapon
-	var/integrity
-
-	if(old_weapon)
-		integrity = old_weapon.obj_integrity
-		old_weapon.visible_message(span_danger("[old_weapon] dissolves into mere dust, and flitters away - unbound."))
-		SSroguemachine.martyrweapon = null
-		qdel(old_weapon)
-
-	var/obj/item/rogueweapon/new_weapon = new weapontype(src.loc)
-	new_weapon.obj_integrity = integrity
-	SSroguemachine.martyrweapon = new_weapon
-
-	if(user.put_in_hands(new_weapon))
-		to_chat(user, span_notice("[new_weapon] appears in your hand."))
-	else
-		to_chat(user, span_warning("Your hands are full! [new_weapon] falls to your feet."))
-
-	return new_weapon
-
 /obj/structure/fluff/psycross/attack_hand(mob/user)
 	. = ..()
-	if(.)
+	if(. || user.job != "Martyr" || !user.mind)
 		return
-	if(user.job != "Martyr")
+	var/datum/component/martyrweapon/ult = SSroguemachine.martyrweapon?.GetComponent(/datum/component/martyrweapon)
+	if(ult?.phase)
 		return
-	if((HAS_TRAIT(user, TRAIT_NOPAIN) && HAS_TRAIT(user, TRAIT_STRENGTH_UNCAPPED) && HAS_TRAIT(user, TRAIT_BLOODLOSS_IMMUNE))) // So that the martyr could not change weapons during his special ability... I do not know how to make it smarter.
+	var/choice = tgui_input_list(user, "Choose a martyr weapon to summon:", "Martyr Weapon", GLOB.martyr_weapons)
+	if(!choice)
+		to_chat(user, span_warning("No weapon was chosen."))
 		return
-	summon_martyr_weapon_tgui(user)
+	ult = SSroguemachine.martyrweapon?.GetComponent(/datum/component/martyrweapon)
+	if(QDELETED(src) || QDELETED(user) || ult?.phase || user.incapacitated() || !user.Adjacent(src))
+		return
+	var/weapontype = GLOB.martyr_weapons[choice]
+	var/obj/item/rogueweapon/newweapon = ult ? ult.reforge(weapontype, loc) : new weapontype(loc)
+	if(user.put_in_hands(newweapon))
+		to_chat(user, span_notice("[newweapon] appears in your hand."))
+	else
+		to_chat(user, span_warning("Your hands are full! [newweapon] falls to your feet."))
+
+/obj/structure/fluff/beach_umbrella
+	abstract_type = /obj/structure/fluff/beach_umbrella
 
 /obj/structure/fluff/beach_umbrella/security
 	icon_state = "hos_brella"
@@ -2228,6 +2238,12 @@
 	name = "standing statue of Noc"
 	icon = 'icons/roguetown/misc/64x128.dmi'
 
+/obj/structure/fluff/clutter
+	abstract_type = /obj/structure/fluff/clutter
+
+/obj/structure/fluff/clutter/shrub
+	abstract_type = /obj/structure/fluff/clutter/shrub
+
 /obj/structure/fluff/clutter/shrub/red
 	name = "potted shrub"
 	desc = "A stone pot with a red autumnal shrub there-in."
@@ -2268,6 +2284,9 @@
 	icon_state = "moonrug"
 	density = FALSE
 	anchored = FALSE
+
+/obj/structure/fluff/fibermat
+	abstract_type = /obj/structure/fluff/fibermat
 
 /obj/structure/fluff/fibermat/square
 	name = "square fiber mat"

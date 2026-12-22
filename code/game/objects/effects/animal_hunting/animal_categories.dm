@@ -233,10 +233,10 @@
 	skill_weights = list(1, 1, 1, 1, 1, 1, 2) // Stumbling into this aimlessly is nigh-impossible
 	bonus_animal_amount = 0 // Hahahhaa No.
 	animals = list(
-		/mob/living/carbon/human/species/wildshape/white_stag = 1
+		/mob/living/simple_animal/hostile/retaliate/rogue/white_stag = 1
 	)
 	preferred_tracks = list(
-		/mob/living/carbon/human/species/wildshape/white_stag = "cervine"
+		/mob/living/simple_animal/hostile/retaliate/rogue/white_stag = "cervine"
 	)
 	preferred_areas = list()
 

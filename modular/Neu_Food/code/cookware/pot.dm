@@ -25,6 +25,10 @@
 /obj/item/reagent_containers/glass/bucket/get_mechanics_examine(mob/user)
 	. = ..()
 	. += span_notice("Freshwater can be collected by leaving out buckets, pots, washbins, and any other uncovered containers on an uncovered tile while it's raining.")
+	. += span_info("Use salt on it to turn up to [MILK_SALTED_PER_SALT] milk into salted milk. It needs at least [MILK_SALTING_MINIMUM] milk.")
+	. += span_info("Use a spoon on it to churn [MILK_PER_BUTTER] salted milk into stick of butters.")
+	. += span_info("Use a cloth on it to strain [MILK_PER_FRESH_CHEESE] salted milk into fresh cheese.")
+	. += span_info("Churning and straining repeat until the salted milk runs out.")
 
 /obj/item/reagent_containers/glass/bucket/pot/get_mechanics_examine(mob/user)
 	. = ..()

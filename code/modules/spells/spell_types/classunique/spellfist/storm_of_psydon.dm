@@ -121,9 +121,9 @@
 	H.visible_message(span_danger("<b>[H] launches toward [preferred_target] with storming intent!</b>"))
 
 	var/old_pass = H.pass_flags
-	var/old_throwing = H.throwing
+	var/datum/thrownthing/leap = new(H, thrower = H)
 	H.pass_flags |= PASSMOB
-	H.throwing = TRUE
+	H.throwing = leap
 	var/prev_pixel_z = H.pixel_z
 
 	animate(H, pixel_z = prev_pixel_z + 18, time = 1, easing = EASE_OUT)
@@ -165,7 +165,7 @@
 	animate(transform = prev_transform, time = 2)
 
 	H.pass_flags = old_pass
-	H.throwing = old_throwing
+	qdel(leap)
 
 	if(!hit_target && get_dist(H, preferred_target) <= 1)
 		hit_target = preferred_target

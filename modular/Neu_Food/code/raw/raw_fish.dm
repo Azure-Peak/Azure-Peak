@@ -3,13 +3,14 @@
 	dish_type = DISH_SEAFOOD
 	name = "fish"
 	desc = "Fresh blood stains its silvery skin. Silver-coloured scales shimmering softly.."
-	icon_state = "carp"
+	icon_state = "carpcom"
 	icon = 'modular/Neu_food/icons/raw/raw_fish.dmi'
 	verb_say = "glubs"
 	verb_yell = "glubs"
 	obj_flags = CAN_BE_HIT
 	var/dead = TRUE
 	var/no_rarity_sprite = FALSE // Whether this fish has rarity based sprites. If not, don't change icon states
+	var/base_icon_state = "carp"
 	var/sinkable = FALSE
 	max_integrity = 50
 	sellprice = FISH_PRICE_GOOD
@@ -128,7 +129,7 @@
 	name = "[label] [initial(name)]"
 	sellprice = initial(sellprice) * mult * price_mult
 	if(!no_rarity_sprite)
-		icon_state = "[initial(icon_state)][suffix]"
+		icon_state = "[base_icon_state][suffix]"
 	var/datum/component/glint = GetComponent(/datum/component/metal_glint)
 	if(rarity_rank >= FISH_RARITY_ULTRA)
 		if(!glint)
@@ -334,7 +335,7 @@
 	filet_desc = "A filet of carp, with a subtle and muddy taste."
 	slices_num = FISH_FILLETS_SMALL
 	sellprice = FISH_PRICE_COMMON
-	icon_state = "carp"
+	icon_state = "carpcom"
 	fish_id = "carp"
 	average_size = 6
 	average_weight = 8
@@ -356,7 +357,8 @@
 /obj/item/reagent_containers/food/snacks/fish/clownfish
 	name = "clownfish"
 	desc = "A fish of vibrant hue and distinctive markings, said to brighten up one's dae just by looking at it. It is a popular pet, kept in bowls and ponds, and hard to find. The meat is frankly mediocre, but eating it is said to bring good luck."
-	icon_state = "clownfish"
+	icon_state = "clownfishcom"
+	base_icon_state = "clownfish"
 	fish_id = "clownfish"
 	average_size = 1
 	average_weight = 0.06
@@ -389,7 +391,8 @@
 	filet_tastes = list("sweet dense fish" = 1, "meaty fish" = 1)
 	filet_desc = "A filet of angler, with a succulent and dense texture, quite similar to lobster, but far more meaty. Now it looks less terrifying fileted."
 	slices_num = FISH_FILLETS_LARGE
-	icon_state = "angler"
+	icon_state = "anglercom"
+	base_icon_state = "angler"
 	fish_id = "angler"
 	average_size = 8
 	average_weight = 20
@@ -412,7 +415,8 @@
 /obj/item/reagent_containers/food/snacks/fish/eel
 	name = "eel"
 	desc = "Eel for breakfast, eel for lunch, eel for dinner. So says the Kingsfielder. Much of south Azuria was once swampland drained to make way for farmland, and eels can be found everywhere and anywhere. It is the most common type of meat on a peasant's plate, and quite delicious too, with a rich and oily taste. It is also said to be an aphrodisiac. No wonder then, that the humen of Azuria outnumber the elves of the north, who partake in more wholesome fishes, fried in lard and served with potatoes."
-	icon_state = "eel"
+	icon_state = "eelcom"
+	base_icon_state = "eel"
 	fish_id = "eel"
 	average_size = 8
 	average_weight = 2
@@ -548,8 +552,10 @@
 
 /obj/item/reagent_containers/food/snacks/fish/creepy_squid/examine(mob/user)
 	. = ..()
+	if(!ishuman(user))
+		return
 	var/mob/living/carbon/human/H = user
-	if(ishuman(H) && !HAS_TRAIT(H, TRAIT_NOMOOD) && H.patron.type != /datum/patron/divine/abyssor)
+	if(!HAS_TRAIT(H, TRAIT_NOMOOD) && H.patron.type != /datum/patron/divine/abyssor)
 		. += span_danger("As I behold the squid closely, I can see its body extend into the spectral shape of a vicious, horrific creature. Countless tentacles lead into innumerable spiny limbs with vicious looking spikes. A singular, gigantic eye stares back at me. The image fades...")
 		H.add_stress(/datum/stressevent/creepy_squid)
 		H.emote("scream")
@@ -886,6 +892,7 @@
 	name = "swordfish"
 	desc = "It is said that Abyssor created the swordfish in Ravox's image, and gave it a very long sword on its nose which it uses to joust and hunt the other fishes of the sea. They are found in small numbers in the open ocean, and a shoal of swordfish is said to be a sign of ill omen and great misfortune, for Abyssor's rage is sure to arrive soon after. Their flesh is sometimes orange-ish and very firm, and they are large enough to be grilled as steaks."
 	icon_state = "swordfish"
+	base_icon_state = "swordfish"
 	fish_id = "swordfish"
 	average_size = 30
 	average_weight = 200

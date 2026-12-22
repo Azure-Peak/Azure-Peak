@@ -250,7 +250,8 @@
 	var/last_drink
 
 /obj/item/grabbing/bite/valid_check()
-	// We require adjacency to count the grab as valid
+	if(is_traveling_with_grab())
+		return TRUE
 	if(!grabbee)
 		qdel(src)
 		return FALSE

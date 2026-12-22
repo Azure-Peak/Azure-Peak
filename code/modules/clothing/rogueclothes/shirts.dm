@@ -240,7 +240,7 @@
 /obj/item/clothing/suit/roguetown/shirt/dress/royal/update_icon()
 	cut_overlays()
 	if(get_detail_tag())
-		var/mutable_appearance/pic = mutable_appearance(icon(icon, "[icon_state][detail_tag]"))
+		var/mutable_appearance/pic = mutable_appearance(icon, "[icon_state][detail_tag]")
 		pic.appearance_flags = RESET_COLOR
 		if(get_detail_color())
 			pic.color = get_detail_color()
@@ -501,13 +501,13 @@
 /obj/item/clothing/suit/roguetown/shirt/tunic/update_icon()
 	cut_overlays()
 	if(get_detail_tag())
-		var/mutable_appearance/pic = mutable_appearance(icon(icon, "[get_detail_state(icon_state)][detail_tag]"))
+		var/mutable_appearance/pic = mutable_appearance(icon, "[get_detail_state(icon_state)][detail_tag]")
 		pic.appearance_flags = RESET_COLOR
 		if(get_detail_color())
 			pic.color = get_detail_color()
 		add_overlay(pic)
 	if(get_altdetail_tag())
-		var/mutable_appearance/pic2 = mutable_appearance(icon(icon, "[get_detail_state(icon_state)][altdetail_tag]"))
+		var/mutable_appearance/pic2 = mutable_appearance(icon, "[get_detail_state(icon_state)][altdetail_tag]")
 		pic2.appearance_flags = RESET_COLOR
 		if(get_altdetail_color())
 			pic2.color = get_altdetail_color()
@@ -552,13 +552,13 @@
 /obj/item/clothing/suit/roguetown/shirt/dress/update_icon()
 	cut_overlays()
 	if(get_detail_tag())
-		var/mutable_appearance/pic = mutable_appearance(icon(icon, "[get_detail_state(icon_state)][detail_tag]"))
+		var/mutable_appearance/pic = mutable_appearance(icon, "[get_detail_state(icon_state)][detail_tag]")
 		pic.appearance_flags = RESET_COLOR
 		if(get_detail_color())
 			pic.color = get_detail_color()
 		add_overlay(pic)
 	if(get_altdetail_tag())
-		var/mutable_appearance/pic2 = mutable_appearance(icon(icon, "[get_detail_state(icon_state)][altdetail_tag]"))
+		var/mutable_appearance/pic2 = mutable_appearance(icon, "[get_detail_state(icon_state)][altdetail_tag]")
 		pic2.appearance_flags = RESET_COLOR
 		if(get_altdetail_color())
 			pic2.color = get_altdetail_color()
@@ -683,7 +683,7 @@
 /obj/item/clothing/suit/roguetown/shirt/jester/update_icon()
 	cut_overlays()
 	if(get_detail_tag())
-		var/mutable_appearance/pic = mutable_appearance(icon(icon, "[icon_state][detail_tag]"))
+		var/mutable_appearance/pic = mutable_appearance(icon, "[icon_state][detail_tag]")
 		pic.appearance_flags = RESET_COLOR
 		if(get_detail_color())
 			pic.color = get_detail_color()
@@ -863,7 +863,7 @@
 /obj/item/clothing/suit/roguetown/shirt/courtphysician/update_icon()
 	cut_overlays()
 	if(get_detail_tag())
-		var/mutable_appearance/pic = mutable_appearance(icon(icon, "[icon_state][detail_tag]"))
+		var/mutable_appearance/pic = mutable_appearance(icon, "[icon_state][detail_tag]")
 		pic.appearance_flags = RESET_COLOR
 		if(get_detail_color())
 			pic.color = get_detail_color()
@@ -889,7 +889,7 @@
 /obj/item/clothing/suit/roguetown/shirt/courtphysician/female/update_icon()
 	cut_overlays()
 	if(get_detail_tag())
-		var/mutable_appearance/pic = mutable_appearance(icon(icon, "[icon_state][detail_tag]"))
+		var/mutable_appearance/pic = mutable_appearance(icon, "[icon_state][detail_tag]")
 		pic.appearance_flags = RESET_COLOR
 		if(get_detail_color())
 			pic.color = get_detail_color()
@@ -948,7 +948,7 @@
 /obj/item/clothing/suit/roguetown/shirt/dress/nobledress/update_icon()
 	cut_overlays()
 	if(get_detail_tag())
-		var/mutable_appearance/pic = mutable_appearance(icon(icon, "[icon_state][detail_tag]"))
+		var/mutable_appearance/pic = mutable_appearance(icon, "[icon_state][detail_tag]")
 		pic.appearance_flags = RESET_COLOR
 		if(get_detail_color())
 			pic.color = get_detail_color()
@@ -963,7 +963,6 @@
 	sleeved = 'icons/roguetown/clothing/onmob/helpers/sleeves_shirts.dmi'
 	detail_tag = "_detail"
 	detail_color = CLOTHING_WHITE
-
 
 /obj/item/clothing/suit/roguetown/shirt/dress/green
 	slot_flags = ITEM_SLOT_ARMOR|ITEM_SLOT_SHIRT
@@ -1013,7 +1012,6 @@
 	detail_color = "#996633"
 
 /obj/item/clothing/suit/roguetown/shirt/dress/courtesan
-	slot_flags = ITEM_SLOT_ARMOR|ITEM_SLOT_SHIRT
 	name = "courtesan dress"
 	desc = "A luxurious dress designed to attract attention, often worn by courtesans."
 	icon_state = "courtesandress"
@@ -1022,9 +1020,9 @@
 	detail_tag = "_detail"
 	color = "#FFFF00"
 	detail_color = "#FFFFFF"
+	slot_flags = ITEM_SLOT_ARMOR|ITEM_SLOT_SHIRT
 
 /obj/item/clothing/suit/roguetown/shirt/dress/nightgown
-	slot_flags = ITEM_SLOT_SHIRT|ITEM_SLOT_ARMOR
 	name = "nightgown"
 	desc = "An elegant and enticing nightgown, made for comfort and allure."
 	icon_state = "nightgown"
@@ -1035,14 +1033,15 @@
 	l_sleeve_status = SLEEVE_NOMOD
 	boobed = TRUE
 	color = "#FF0000"
+	slot_flags = ITEM_SLOT_SHIRT|ITEM_SLOT_ARMOR
 
 /obj/item/clothing/suit/roguetown/shirt/undershirt/blouse
-	slot_flags = ITEM_SLOT_ARMOR|ITEM_SLOT_SHIRT
 	name = "blouse"
 	desc = "A finely tailored blouse made from soft, lightweight fabric, with delicate buttons and subtly decorated cuffs."
 	icon_state = "blouse"
 	item_state = "blouse"
 	color = "#FFFFFF"
+	slot_flags = ITEM_SLOT_ARMOR|ITEM_SLOT_SHIRT
 
 /obj/item/clothing/suit/roguetown/shirt/tunic/winter
 	slot_flags = ITEM_SLOT_SHIRT|ITEM_SLOT_ARMOR|ITEM_SLOT_CLOAK
@@ -1071,6 +1070,16 @@
 	slot_flags = ITEM_SLOT_ARMOR|ITEM_SLOT_SHIRT
 	salvage_result = /obj/item/natural/silk
 	salvage_amount = 2
+
+/obj/item/clothing/suit/roguetown/shirt/noble
+	slot_flags = ITEM_SLOT_SHIRT|ITEM_SLOT_ARMOR
+	name = "imperial shirt"
+	desc = "A silken shirt oft worn by the upper classes."
+	icon = 'icons/roguetown/clothing/shirts.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/onmob/shirts.dmi'
+	sleeved = 'icons/roguetown/clothing/onmob/helpers/sleeves_shirts.dmi'
+	icon_state = "fancyshirt"
+	item_state = "fancyshirt"
 
 /obj/item/clothing/suit/roguetown/shirt/tunic/thinwinterdress/triumph
 	detail_color = CLOTHING_BLACK
@@ -1130,6 +1139,30 @@
 /obj/item/clothing/suit/roguetown/shirt/tunic/rosacoat/four
 	name = "stately coat"
 	icon_state = "rosacoat10"
+
+/obj/item/clothing/suit/roguetown/shirt/tunic/heavy
+	name = "heavy tunic"
+	desc = "Linen and wool, packed thickly atop an undershirt to shield against the bitterly cold winds of Gronn. Though Azuria's \
+	winters have been far kinder to the northern pilgrims, it never hurts to double-up."
+	alternate_worn_layer = TABARD_LAYER
+	icon_state = "nshirt"
+	item_state = "nshirt"
+	r_sleeve_status = SLEEVE_NORMAL
+	l_sleeve_status = SLEEVE_NORMAL
+	boobed = FALSE
+	color = CLOTHING_WHITE
+
+/obj/item/clothing/suit/roguetown/shirt/tunic/light
+	name = "light tunic"
+	desc = "'Light' in the relative sense, these tunics come from the hands of Gronnic pilgrims who've survived their trek to Azuria. The \
+	vibrant dyes lessen the chance of losing another's track in a blizzard; an unsurprisingly common issue to the north."
+	alternate_worn_layer = TABARD_LAYER
+	icon_state = "nbshirt"
+	item_state = "nbshirt"
+	r_sleeve_status = SLEEVE_NORMAL
+	l_sleeve_status = SLEEVE_NORMAL
+	boobed = FALSE
+	color = CLOTHING_WHITE
 
 /obj/item/clothing/suit/roguetown/shirt/blamellar
 	name = "bronze lamellar vest"

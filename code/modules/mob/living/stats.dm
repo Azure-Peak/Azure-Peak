@@ -46,6 +46,24 @@
 		if(VD)
 			. += "Vitae: [bloodpool]"
 
+/proc/stat_help_text(stat_key)
+	switch(uppertext("[stat_key]"))
+		if("STR")
+			return "STR: improves melee force, grapples, breaking doors/objects, carrying and heavy work. It also helps draw or reload bows, crossbows, and slings faster."
+		if("PER")
+			return "PER: improves spells accuracy, bows and slings damage, trap spotting, tracking, hidden target detection, travel/inspection speed, and some spell identification or avoidance rolls."
+		if("INT")
+			return "INT: improves skill XP, dream points and learning gains from crafting, cooking, mining, swimming, climbing, and similar work. Also helps feinting, reduce spell cost and cooldown, knowledge rolls, and some NPC behavior."
+		if("CON")
+			return "CON: improves bodypart durability, poison resistance, wound and injury tolerance, endurance, trap delay time, and your ability to withstand force."
+		if("WIL")
+			return "WIL: helps resist pain, death spirals, grabs, pressure, poison, and alchemy mishaps. It also matters for some divine or magic struggles."
+		if("SPD")
+			return "SPD: reduces climbing, movement, and equip or unequip delays. It also helps dodge rolls and improves some quick or agile weapon attacks."
+		if("FOR")
+			return "FOR: affects luck-based outcomes, crits, dodges, combat swing odds, poison resistance luck, NPC reactions, fishing, boon chances, and random chance smoothing."
+	return null
+
 /mob/living/proc/init_faith()
 	set_patron(/datum/patron/godless)
 
@@ -73,15 +91,20 @@
 	STALUC = 10
 	if(ishuman(src))
 		var/mob/living/carbon/human/H = src
+		H.stat_ledger = null
 
 		if (H.statpack)
+			var/list/snapshot = H.snapshot_build()
 			H.statpack.apply_to_human(H, new_player)
+			H.record_build_changes(BUILD_SOURCE_STATPACK, snapshot)
 		if (H.dna?.species) // LETHALSTONE EDIT: apply our race bonus, if we have one
 			var/datum/species/species = H.dna.species
 			if (species.race_bonus)
+				var/list/snapshot = H.snapshot_build()
 				for (var/stat in species.race_bonus)
 					var/amt = species.race_bonus[stat]
 					H.change_stat(stat, amt)
+				H.record_build_changes(BUILD_SOURCE_RACE, snapshot)
 		switch(H.age)
 			if(AGE_MIDDLEAGED)
 				change_stat(STATKEY_SPD, -1)

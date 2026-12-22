@@ -43,7 +43,6 @@
 		O.equip_to_appropriate_slot(C)
 
 	dna.transfer_identity(O)
-	O.updateappearance(mutcolor_update=1)
 
 	if(cmptext("monkey",copytext(O.dna.real_name,1,7)))
 		O.real_name = random_unique_name(O.gender)
@@ -81,6 +80,7 @@
 			var/obj/item/organ/I = X
 			I.Insert(O, 1)
 
+	O.updateappearance(mutcolor_update=1)
 
 	var/obj/item/bodypart/chest/torso = get_bodypart(BODY_ZONE_CHEST)
 	if(cavity_object)

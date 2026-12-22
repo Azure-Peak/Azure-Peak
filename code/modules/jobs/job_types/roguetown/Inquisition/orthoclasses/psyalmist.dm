@@ -7,6 +7,10 @@
 	category_tags = list(CTAG_ORTHODOXIST)
 	subclass_languages = list(/datum/language/otavan)
 	cmode_music = 'sound/music/combat_psyalmist.ogg'
+	subclass_choices = list(
+		/datum/class_choice/instrument/psyaltrist,
+		/datum/class_choice/psyaltrist_weapon,
+	)
 	traits_applied = list(
 		TRAIT_DODGEEXPERT,
 		TRAIT_EMPATH
@@ -40,7 +44,6 @@
 
 /datum/outfit/job/roguetown/psyaltrist/pre_equip(mob/living/carbon/human/H)
 	..()
-	has_loadout = TRUE
 	head = /obj/item/clothing/head/roguetown/helmet/leather/chapeau
 	neck = /obj/item/clothing/neck/roguetown/leather
 	armor = /obj/item/clothing/suit/roguetown/armor/leather/studded/psyaltrist
@@ -69,47 +72,25 @@
 
 	change_origin(H, /datum/virtue/origin/otava, "Holy order")
 
-/datum/outfit/job/roguetown/psyaltrist/choose_loadout(mob/living/carbon/human/H)
-	. = ..()
-	var/instruments = list("Harp", "Lute", "Accordion", "Guitar", "Hurdy-Gurdy", "Viola", "Vocal Talisman", "Psyaltery", "Flute", "Drum", "Shamisen")
-	var/instrument_choice = input(H, "Choose your INSTRUMENT.", "TAKE UP PSYDON'S SOLEMNITY.") as anything in instruments
-	switch(instrument_choice)
-		if("Harp")
-			H.equip_to_slot_or_del(new /obj/item/rogue/instrument/harp, SLOT_BACK_R, TRUE)
-		if("Lute")
-			H.equip_to_slot_or_del(new /obj/item/rogue/instrument/lute, SLOT_BACK_R, TRUE)
-		if("Accordion")
-			H.equip_to_slot_or_del(new /obj/item/rogue/instrument/accord, SLOT_BACK_R, TRUE)
-		if("Guitar")
-			H.equip_to_slot_or_del(new /obj/item/rogue/instrument/guitar, SLOT_BACK_R, TRUE)
-		if("Hurdy-Gurdy")
-			H.equip_to_slot_or_del(new /obj/item/rogue/instrument/hurdygurdy, SLOT_BACK_R, TRUE)
-		if("Viola")
-			H.equip_to_slot_or_del(new /obj/item/rogue/instrument/viola, SLOT_BACK_R, TRUE)
-		if("Vocal Talisman")
-			H.equip_to_slot_or_del(new /obj/item/rogue/instrument/vocals, SLOT_BACK_R, TRUE)
-		if("Psyaltery")
-			H.equip_to_slot_or_del(new /obj/item/rogue/instrument/psyaltery, SLOT_BACK_R, TRUE)
-		if("Flute")
-			H.equip_to_slot_or_del(new /obj/item/rogue/instrument/flute, SLOT_BACK_R, TRUE)
-		if("Drum")
-			H.equip_to_slot_or_del(new /obj/item/rogue/instrument/drum, SLOT_BACK_R, TRUE)
-		if("Shamisen")
-			H.equip_to_slot_or_del(new /obj/item/rogue/instrument/shamisen, SLOT_BACK_R, TRUE)
-
-	var/weapons = list("Psydonic Shortsword", "Psydonic Cudgel", "Psydonic Flanged Mace", "Psydonic Whip")
-	var/weapon_choice = input(H,"Choose your WEAPON.", "TAKE UP PSYDON'S ARMS.") as anything in weapons
-	switch(weapon_choice)
-		if("Psydonic Shortsword")
-			H.put_in_hands(new /obj/item/rogueweapon/sword/short/silver/psy)
-			H.put_in_hands(new /obj/item/rogueweapon/scabbard/sword)
-			H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_EXPERT, TRUE)
-		if("Psydonic Cudgel")
-			H.put_in_hands(new /obj/item/rogueweapon/mace/cudgel/psy)
-			H.adjust_skillrank_up_to(/datum/skill/combat/maces, SKILL_LEVEL_EXPERT, TRUE)
-		if("Psydonic Flanged Mace")
-			H.put_in_hands(new /obj/item/rogueweapon/mace/cudgel/flanged/silver/psy)
-			H.adjust_skillrank_up_to(/datum/skill/combat/maces, SKILL_LEVEL_EXPERT, TRUE)
-		if("Psydonic Whip")
-			H.put_in_hands(new /obj/item/rogueweapon/whip/silver/psy)
-			H.adjust_skillrank_up_to(/datum/skill/combat/whipsflails, SKILL_LEVEL_EXPERT, TRUE)
+/datum/class_choice/psyaltrist_weapon
+	name = "Weapon"
+	desc = "TAKE UP PSYDON'S ARMS."
+	options = list(
+		"Psydonic Shortsword" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/sword/short/silver/psy,
+			"l_hand" = /obj/item/rogueweapon/scabbard/sword,
+		),
+		"Psydonic Handmace" = list(
+			"skills" = list(/datum/skill/combat/maces = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/mace/cudgel/psy,
+		),
+		"Psydonic Flanged Mace" = list(
+			"skills" = list(/datum/skill/combat/maces = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/mace/cudgel/flanged/silver/psy,
+		),
+		"Psydonic Whip" = list(
+			"skills" = list(/datum/skill/combat/whipsflails = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/whip/silver/psy,
+		),
+	)

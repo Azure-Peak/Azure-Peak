@@ -9,6 +9,7 @@
 	traits = list(TRAIT_STEELHEARTED)
 
 /datum/npc_archetype/border_reiver/lowgear
+	tactics = NPC_TACTICS_BASIC
 	name = "Border Reiver (Low Gear)"
 	statpack = /datum/npc_statpack/light/t2
 	melee = SKILL_LEVEL_JOURNEYMAN
@@ -51,7 +52,7 @@
 /datum/npc_body/border_reiver
 	species_pool = NPC_RACES_TYPES
 	beards = FALSE
-	aggro_lines_file = "strings/rt/highwaymanaggrolines.txt"
+	voice = /datum/npc_voice/bandit
 
 /datum/npc_body/border_reiver/get_head_sellprice()
 	return HEAD_BOUNTY_REIVER
