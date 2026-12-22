@@ -8,6 +8,7 @@ GLOBAL_LIST_EMPTY(notorious_hunt_finished_at)
 	pool_weight = QUEST_POOL_WEIGHT_NOTORIOUS_BOUNTY
 	holds_landmark_on_board = FALSE
 	rumor_cost = RUMOR_COST_TRIVIAL // Let innkeeper hand it out for cheap
+	defense_cost = BURGHER_PLEDGE_COST_MAJOR
 	eligible_regions = list(
 		THREAT_REGION_AZURE_GROVE,
 		THREAT_REGION_TERRORBOG,
@@ -379,8 +380,10 @@ GLOBAL_LIST_EMPTY(notorious_hunt_finished_at)
 
 /datum/quest/kill/notorious_bounty/get_extra_explanation()
 	. = list()
-	. += list(list("title" = "Ghost Bonus", "text" = "If a ghost possesses \a [quarry_noun], the reward rises by [round(NOTORIOUS_BOUNTY_PLAYER_BONUS_SOLO * ghost_bonus_mult)] mammon alone and [round(NOTORIOUS_BOUNTY_PLAYER_BONUS * ghost_bonus_mult)] in a fellowship, then by [round(NOTORIOUS_BOUNTY_PLAYER_BONUS_EXTRA * ghost_bonus_mult)] for each further [quarry_noun] possessed and [round(NOTORIOUS_BOUNTY_LIEUTENANT_BONUS * ghost_bonus_mult)] for each lieutenant."))
-	. += list(list("title" = "No Ghost", "text" = "For each [quarry_noun] that stays a NPC, they will be reinforced by NPC goons and the reward rises by [NOTORIOUS_BOUNTY_NPC_BONUS_SOLO] alone and [NOTORIOUS_BOUNTY_NPC_BONUS] in a fellowship."))
+	var/pay_mult = bonus_pay_mult()
+	var/ghost_mult = ghost_bonus_mult * pay_mult
+	. += list(list("title" = "Ghost Bonus", "text" = "If a ghost possesses \a [quarry_noun], the reward rises by [round(NOTORIOUS_BOUNTY_PLAYER_BONUS_SOLO * ghost_mult)] mammon alone and [round(NOTORIOUS_BOUNTY_PLAYER_BONUS * ghost_mult)] in a fellowship, then by [round(NOTORIOUS_BOUNTY_PLAYER_BONUS_EXTRA * ghost_mult)] for each further [quarry_noun] possessed and [round(NOTORIOUS_BOUNTY_LIEUTENANT_BONUS * lieutenant_bonus_mult() * ghost_mult)] for each lieutenant."))
+	. += list(list("title" = "No Ghost", "text" = "For each [quarry_noun] that stays a NPC, they will be reinforced by NPC goons and the reward rises by [round(NOTORIOUS_BOUNTY_NPC_BONUS_SOLO * pay_mult)] alone and [round(NOTORIOUS_BOUNTY_NPC_BONUS * pay_mult)] in a fellowship."))
 	. += list(list("title" = "Fellowship", "text" = "Only those in your fellowship when you sign count as hunters. The holder can add their current fellowship from the scroll before the fight begins."))
 	. += fleeing_explanation()
 	. += interference_explanation()
@@ -455,10 +458,20 @@ GLOBAL_LIST_EMPTY(notorious_hunt_finished_at)
 	if(proclaimed)
 		. = round(. * NOTORIOUS_BOUNTY_SKIRMISH_PAY_MULT)
 
+/datum/quest/kill/notorious_bounty/proc/bonus_pay_mult()
+	. = reward_bonus_mult / initial(reward_bonus_mult)
+	if(proclaimed)
+		. *= NOTORIOUS_BOUNTY_SKIRMISH_PAY_MULT
+
+/datum/quest/kill/notorious_bounty/proc/lieutenant_bonus_mult()
+	if(!lieutenant_mode || tp_budget <= 0)
+		return 1
+	return lieutenant_slot_tp / tp_budget
+
 /datum/quest/kill/notorious_bounty/proc/can_lieutenant_mode()
 	if(!lieutenant_mode_allowed || lieutenant_mode || is_directive || !faction)
 		return FALSE
-	if(source != QUEST_SOURCE_POOL && source != QUEST_SOURCE_RUMOR)
+	if(source != QUEST_SOURCE_POOL && source != QUEST_SOURCE_RUMOR && source != QUEST_SOURCE_DEFENSE)
 		return FALSE
 	if(!isnull(custom_reward) || length(custom_lieutenant_types) || length(faction.lieutenant_mob_types))
 		return FALSE
@@ -754,7 +767,7 @@ GLOBAL_LIST_EMPTY(notorious_hunt_finished_at)
 	var/budget = round((solo ? NOTORIOUS_BOUNTY_REINFORCE_TP_SOLO : NOTORIOUS_BOUNTY_REINFORCE_TP) * share)
 	var/cap = max(1, round((solo ? NOTORIOUS_BOUNTY_REINFORCE_CAP_SOLO : NOTORIOUS_BOUNTY_REINFORCE_CAP) * share))
 	spawn_goons(landmark, budget, cap, immediate = TRUE)
-	var/npc_bonus = round((solo ? NOTORIOUS_BOUNTY_NPC_BONUS_SOLO : NOTORIOUS_BOUNTY_NPC_BONUS) * unfilled * takeover_bonus_mult)
+	var/npc_bonus = is_directive ? 0 : round((solo ? NOTORIOUS_BOUNTY_NPC_BONUS_SOLO : NOTORIOUS_BOUNTY_NPC_BONUS) * unfilled * takeover_bonus_mult * bonus_pay_mult())
 	reward_amount += npc_bonus
 	quest_scroll?.update_quest_text()
 	announce_to_bearer("<b>The [quarry_noun]'s gang arrives.</b>[npc_bonus ? " The reward for [boss_name] grows by [npc_bonus] mammon." : ""]")
@@ -911,11 +924,11 @@ GLOBAL_LIST_EMPTY(notorious_hunt_finished_at)
 
 /datum/quest/kill/notorious_bounty/proc/hand_over_boss(datum/component/notorious_combatant/combatant, mob/dead/chosen)
 	combatant.take_control(chosen)
-	var/player_bonus = NOTORIOUS_BOUNTY_LIEUTENANT_BONUS
+	var/player_bonus = NOTORIOUS_BOUNTY_LIEUTENANT_BONUS * lieutenant_bonus_mult()
 	if(!combatant.lieutenant)
 		player_bonus = fellowship_extras <= 0 ? NOTORIOUS_BOUNTY_PLAYER_BONUS_SOLO : (player_bosses ? NOTORIOUS_BOUNTY_PLAYER_BONUS_EXTRA : NOTORIOUS_BOUNTY_PLAYER_BONUS)
 		player_bosses++
-	player_bonus = round(player_bonus * takeover_bonus_mult * ghost_bonus_mult)
+	player_bonus = is_directive ? 0 : round(player_bonus * takeover_bonus_mult * ghost_bonus_mult * bonus_pay_mult())
 	reward_amount += player_bonus
 	announce_to_bearer("<b>[combatant.combatant_name] has been warned of you.</b>[player_bonus ? " The reward rises by [player_bonus] mammon." : ""]")
 	gather_gang_fellowship()
