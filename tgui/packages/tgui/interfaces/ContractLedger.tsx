@@ -495,7 +495,14 @@ export const ContractLedger = () => {
               width="420px"
               onClose={() => setDetails(null)}
             >
-              <div style={{ padding: '10px 14px', fontSize: '0.95em' }}>
+              <div
+                style={{
+                  padding: '10px 14px',
+                  fontSize: '0.95em',
+                  maxHeight: '70vh',
+                  overflowY: 'auto',
+                }}
+              >
                 {details.sections.map((section) => (
                   <div
                     key={section.text}
