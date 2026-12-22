@@ -20,7 +20,7 @@ GLOBAL_LIST_INIT(tagged_miscreants_descs, list(
 	"The known face of an open apostate against the righteous path, and a passive threat to the stability of the faith. Notorious enough that it's hard to hide their status.",
 	"The known face of a sinner who has been excommunicated and forsaken by the Church as punishment. They are fair game for scorn and mistreatment, but their lyfe should be spared.",
 	"Someone who is mindlessly hostile and beyond reason! They want to KILL you!",
-	"Moans of hunger, the stench of putrid flesh and sound of shifting bones makes it quite obvious that there is no reasoning with the living dead.",
+	"A walking corpse that spreads rot to all it consumes. There is no reasoning with the dead.",
 	"A foreigner of the Otavan Inquisition who hunts nite-creachers and heretics in extreme prejudice, be it within the city or beyond the walls.",
 	"A member of the Church of the Ten, following the Azurean creed of the Undivided. They exhude a calm, nourishing aura that makes you feel safe.",
 	"Likely a practitioner of occult and forbidden arts, marred by the consequences of their choices. Distrusted by most decent folk, though the desperate often seek their services.",
