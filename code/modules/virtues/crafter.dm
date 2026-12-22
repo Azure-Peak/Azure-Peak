@@ -118,9 +118,11 @@
 	extra_choices = list(
 		"Mining Skill (+3, Up to Legendary)" = list(/datum/skill/labor/mining, TRAIT_SMITHING_EXPERT),
 		"Lumberjacking Skill (+3, Up to Legendary)" = /datum/skill/labor/lumberjacking,
+		"Farming Skill (+3, Up to Legendary)" = /datum/skill/labor/farming,
 		"Stashed Steel Axe" = /obj/item/rogueweapon/stoneaxe/woodcut/steel/woodcutter,
 		"Stashed Steel Pickaxe" = /obj/item/rogueweapon/pick/steel,
-		"Stashed Bronze Dolabra" = /obj/item/rogueweapon/pick/bronze ///Less force & integ than the others, but can perform both roles
+		"Stashed Bronze Dolabra" = /obj/item/rogueweapon/pick/bronze, ///Less force & integ than the others, but can perform both roles
+		"Stashed Iron Hoe" = /obj/item/rogueweapon/hoe,
 	)
 
 /datum/virtue/utility/apprentice/apply_to_human(mob/living/carbon/human/recipient)
