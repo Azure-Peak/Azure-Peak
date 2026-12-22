@@ -374,7 +374,7 @@ const ColorLink = (props: {
         {currentColor ? (
           <ColorSwatch color={currentColor} size={1} />
         ) : (
-          <Box inline italic color={INK_FAINT} fontSize={FONT_SMALL}>
+          <Box inline italic color={INK_SOFT}>
             None
           </Box>
         )}
@@ -742,7 +742,7 @@ const SavedLoadoutsTable = () => {
                 {saved ? (
                   <Box bold>{saved.name}</Box>
                 ) : (
-                  <Box italic color={INK_FAINT}>
+                  <Box italic color={INK_SOFT}>
                     Empty
                   </Box>
                 )}
