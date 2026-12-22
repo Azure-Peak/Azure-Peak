@@ -16,7 +16,7 @@ GLOBAL_LIST_INIT(tagged_miscreants, list(
 
 GLOBAL_LIST_INIT(tagged_miscreants_descs, list(
 	"A wanted criminal. Notorious enough that it's hard to hide their status.",
-	"The known face of a brigand who is sought nationwide for various crimes and open allegiance to the anarchistic \"Free Folk\" movement.",
+	"A brigand who is sought nationwide for various crimes and an open allegiance to the anarchistic \"Free Folk\" who follow Matthios.",
 	"The known face of an open apostate against the righteous path, and a passive threat to the stability of the faith. Notorious enough that it's hard to hide their status.",
 	"A sinner who has been excommunicated and forsaken by the Church as punishment. They are fair game for scorn and mistreatment, but their lyfe should be spared.",
 	"Someone who is mindlessly hostile and beyond reason! They want to KILL you!",
