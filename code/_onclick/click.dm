@@ -57,6 +57,8 @@
 /mob/living/proc/changeNext_inCombat(num, override = FALSE)
 	in_combat_until = world.time + num
 	hud_used?.defdelay?.mark_dirty()
+	if(rogue_sneaking || m_intent == MOVE_INTENT_SNEAK)
+		update_sneak_invis()
 
 /// Returns TRUE if the mob's in_combat_until has not expired. It returns FALSE otherwise.
 /mob/living/proc/is_in_combat(combat_expire_time = world.time)

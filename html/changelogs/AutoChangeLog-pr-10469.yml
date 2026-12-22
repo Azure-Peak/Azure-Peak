@@ -1,7 +1,0 @@
-author: "WeNeedMorePhoron"
-delete-after: True
-changes:
-  - rscadd: "Damage type of an attack is displayed on an intent"
-  - rscadd: "Thrown damage weapon no longer always use blunt armor, but their thrown weapon class instead"
-  - rscadd: "Claws supposed to slash now roll against slashing armor instead of blunt armor"
-  - rscadd: "Title-cased some display of armor and damage like SLASH to Slash etc."

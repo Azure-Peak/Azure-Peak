@@ -722,7 +722,7 @@
 		"wdefense" = 2
 	)
 
-// Certain swords are especially nuclear like the Martyr and ZIZO swords.
+// Certain swords are especially nuclear like the ZIZO sword.
 // The swords have 40 force. I cannot give it the 0.8x damage blunt or it's just a grand mace.
 // Instead, you get to keep new daze and the new stabs but not the new blunt intents or plate pen halfswording.
 /datum/alt_grip/halfsword/lesser
