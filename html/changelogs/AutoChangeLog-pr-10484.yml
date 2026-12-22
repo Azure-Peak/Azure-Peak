@@ -1,0 +1,4 @@
+author: "WeNeedMorePhoron"
+delete-after: True
+changes:
+  - rscadd: "Added missing icons CI tests from TGstation with modifications and food recipe clashing tests"
