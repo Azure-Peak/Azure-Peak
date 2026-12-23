@@ -21,7 +21,7 @@
 		/datum/advclass/neophyte/page,
 		/datum/advclass/neophyte/oblate,
 	)
-	job_traits = list(TRAIT_INQUISITION, TRAIT_HOMESTEAD_EXPERT)
+	job_traits = list(TRAIT_INQUISITION, TRAIT_HOMESTEAD_EXPERT, TRAIT_COMBAT_JMAN, TRAIT_NOSHIELDS)
 
 /datum/outfit/job/roguetown/neophyte
 	has_loadout = TRUE
@@ -45,7 +45,7 @@
 		/datum/skill/misc/sneaking = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/craft/sewing = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/misc/reading = SKILL_LEVEL_EXPERT,
-		/datum/skill/misc/lockpicking = SKILL_LEVEL_EXPERT,
+		/datum/skill/misc/lockpicking = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/misc/medicine = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/craft/crafting = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/labor/butchering = SKILL_LEVEL_NOVICE,
@@ -79,7 +79,6 @@
 	)
 	if(H.mind)
 		SStreasury.give_money_account(ECONOMIC_LOWER_MIDDLE_CLASS, H, "Inquisition Funding.")
-		H.mind.teach_crafting_recipe(/datum/crafting_recipe/roguetown/alchemy/qsabsolution)
 
 /datum/advclass/neophyte/page
 	name = "Page"
@@ -87,7 +86,7 @@
 	outfit = /datum/outfit/job/roguetown/neophyte/page
 	cmode_music = 'sound/music/combat_holy.ogg'
 	category_tags = list(CTAG_NEOPHYTE)
-	traits_applied = list(TRAIT_SQUIRE_REPAIR, TRAIT_COMBAT_JMAN, TRAIT_NOSHIELDS)
+	traits_applied = list(TRAIT_SQUIRE_REPAIR)
 	maximum_possible_slots = 1 // one is enough, they wouldn't send too many newbies to the front, the other two don't add to the deathball
 	subclass_choices = list(
 		/datum/class_choice/page_path,
@@ -338,7 +337,7 @@
 	cmode_music = 'sound/music/combat_holy.ogg'
 	category_tags = list(CTAG_NEOPHYTE)
 	virtue_limits = list(/datum/virtue/combat/dualwielder, /datum/virtue/thief, /datum/virtue/items/arsonist)
-	traits_applied = list(TRAIT_PACIFISM, TRAIT_SILVER_BLESSED, TRAIT_MEDICINE_EXPERT, TRAIT_ROYAL_SUBSIDY)
+	traits_applied = list(TRAIT_PACIFISM, TRAIT_SILVER_BLESSED, TRAIT_EMPATH, TRAIT_MEDICINE_EXPERT, TRAIT_ALCHEMY_EXPERT)
 	subclass_stats = list(
 		STATKEY_INT = 1,
 		STATKEY_SPD = 2,
@@ -350,6 +349,7 @@
 		/datum/skill/misc/medicine = SKILL_LEVEL_EXPERT,
 		/datum/skill/misc/sneaking = SKILL_LEVEL_NOVICE,
 		/datum/skill/misc/climbing = SKILL_LEVEL_NOVICE,
+		/datum/skill/craft/alchemy = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/craft/carpentry = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/craft/ceramics = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/craft/masonry = SKILL_LEVEL_APPRENTICE,
