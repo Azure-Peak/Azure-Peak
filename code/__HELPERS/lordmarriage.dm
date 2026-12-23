@@ -31,6 +31,7 @@ GLOBAL_LIST_INIT(ducal_consort_pronouns, list())
 /mob/var/datum/ducal_lineage_menu/ducal_lineage_menu
 /mob/living/var/ducal_lineage_notified_revision = 0
 /mob/living/carbon/human/var/datum/ducal_surname_offer/ducal_surname_offer
+/mob/living/carbon/human/var/ducal_surname_offer_done = FALSE
 /mob/living/carbon/human/var/ducal_spawn_setup_role
 /mob/living/carbon/human/var/ducal_spawn_ready = FALSE
 
@@ -67,6 +68,8 @@ GLOBAL_LIST_INIT(ducal_consort_pronouns, list())
 	notify_ducal_heir(src, src)
 
 /mob/living/carbon/human/proc/offer_ducal_surname()
+	if(ducal_surname_offer_done)
+		return
 	if(ducal_surname_offer)
 		qdel(ducal_surname_offer)
 	ducal_surname_offer = new(src)
@@ -141,6 +144,7 @@ GLOBAL_LIST_INIT(ducal_consort_pronouns, list())
 		to_chat(owner, span_notice("I am known as [html_encode(owner.real_name)]."))
 	else
 		to_chat(owner, span_notice("I will keep my own name."))
+	owner.ducal_surname_offer_done = TRUE
 	qdel(src)
 
 /mob/proc/open_ducal_lineage()
@@ -275,6 +279,7 @@ GLOBAL_LIST_INIT(ducal_consort_pronouns, list())
 	for(var/mob/living/carbon/human/heir as anything in GLOB.human_list)
 		if(heir.job == "Prince" && heir.mind?.assigned_role == "Prince")
 			notify_ducal_heir(heir, heir)
+			heir.offer_ducal_surname()
 	to_chat(owner, span_notice("Your story and lineage have been recorded."))
 	return TRUE
 
