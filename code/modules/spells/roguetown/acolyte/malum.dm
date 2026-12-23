@@ -295,7 +295,7 @@
 	animate(alpha = 0, time = 3)
 
 /obj/effect/temp_visual/telegraph/hammerfall
-	light_color = PATRON_COLOR_MALUM
+	light_color = TELEGRAPH_COLOR_MALUM
 	duration = 3 SECONDS
 
 /obj/effect/temp_visual/ferramancy_hammer/malum

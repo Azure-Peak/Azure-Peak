@@ -193,6 +193,8 @@
 	perc += (user.STAINT - L.STAINT)*10	//but it's also mostly a mindgame
 	skill_factor = (ourskill - theirskill)/2
 
+	perc = CLAMP(perc, 10, 90) // guaranteed at least a 10% chance barring extenuations
+
 	var/special_msg
 	var/newcd = (FEINT_RCLICK_CD - user.get_tempo_bonus(TEMPO_TAG_RCLICK_CD_BONUS))
 	var/channel_broken = L.channeling_spell?.is_committed_channel()
@@ -216,9 +218,6 @@
 			perc = 0
 			newcd = 5 SECONDS
 			special_msg = span_warning("They need to see me for me to feint them!")
-
-		if(perc)
-			perc = CLAMP(perc, 10, 90)
 
 	if(L.has_status_effect(/datum/status_effect/buff/clash))
 		L.remove_status_effect(/datum/status_effect/buff/clash)

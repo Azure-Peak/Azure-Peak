@@ -17,10 +17,10 @@
 				break
 			// Burst
 			remove_all_frost_stacks(target)
-			target.apply_status_effect(/datum/status_effect/debuff/exposed)
+			target.apply_status_effect(/datum/status_effect/debuff/vulnerable, 10 SECONDS)
 			target.mob_timers[FROST_BURST_IMMUNITY_KEY] = world.time + FROST_BURST_IMMUNITY_DURATION
-			target.visible_message(span_danger("The frost on [target] exposes and slow them down!"), span_userdanger("The frost exposes my weakness and slow me down!"))
-			target.balloon_alert_to_viewers("<font color='#4cadee'>SHATTERED - EXPOSED!</font>")
+			target.visible_message(span_danger("The frost on [target] leaves them vulnerable and slows them down!"), span_userdanger("The frost leaves me vulnerable and slows me down!"))
+			target.balloon_alert_to_viewers("<font color='#4cadee'>SHATTERED - VULNERABLE!</font>")
 			playsound(get_turf(target), 'sound/spellbooks/crystal.ogg', 80, TRUE)
 			target.apply_slowdown(3 SECONDS)
 			final_tier = 0

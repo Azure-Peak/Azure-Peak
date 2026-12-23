@@ -95,8 +95,16 @@
 #define BB_TARGET_LAST_SEEN_TURF	"target_last_seen_turf"
 #define BB_TARGET_LAST_SEEN_TIME	"target_last_seen_time"
 #define BB_TARGET_SEARCH_TURF		"target_search_turf"
+#define BB_PURSUIT_TARGET			"pursuit_target"
 #define AI_TARGET_SIGHT_MEMORY		(5 SECONDS)
 #define AI_HOT_PURSUIT_GRACE		(15 SECONDS)
+
+#define BB_GUARD_LEADER				"guard_leader"
+#define AI_GUARD_FOLLOW_DISTANCE	2
+#define AI_GUARD_FOLLOW_COOLDOWN	(1 SECONDS)
+#define AI_GUARD_LEASH_RANGE		7
+#define AI_GUARD_DEFEND_THREAT		24
+#define AI_GUARD_ASSIST_THREAT		18
 
 ///time until we should next eat, set by the generic hunger subtree
 #define BB_NEXT_HUNGRY "BB_NEXT_HUNGRY"
@@ -141,6 +149,7 @@
 #define BB_CASTER_BIG_READY_AT			"caster_big_ready_at"
 #define BB_CASTER_HOLD_UNTIL			"caster_hold_until"
 #define BB_CASTER_MELEE					"caster_melee"
+#define BB_CASTER_LAST_FIGHT			"caster_last_fight"
 #define BB_MELEE_CLOSE_IN_UNTIL			"melee_close_in_until"
 #define BB_NPC_WINDED					"npc_winded"
 #define BB_NPC_WINDED_AT				"npc_winded_at"
@@ -235,7 +244,6 @@
 #define ARCHER_NPC_LEAD_ERROR_PER_POOR	5
 #define ARCHER_NPC_LEAD_ERROR_FLOOR		5
 #define ARCHER_NPC_LEAD_ERROR_CEILING	85
-#define CASTER_NPC_LEAD_ERROR_BONUS		20
 #define ARCHER_NPC_MISS_OFFSET_TILES	1
 #define ARCHER_NPC_BASE_SPREAD			30
 #define ARCHER_NPC_SPREAD_BASELINE		15

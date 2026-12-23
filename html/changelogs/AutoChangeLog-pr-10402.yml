@@ -1,0 +1,12 @@
+author: "WeNeedMorePhoron"
+delete-after: True
+changes:
+  - rscadd: "Fixed an issue where all Etruscan Longswords were able to block 40% of all projectile no matter what from any direction by anyone. Instead, the BLOCK intent, accessible by Freifechter Fencer / Free Blade on Longswords in general, will now block 100% (like Shields) when it is actively held. Added a description to the Block intent on how it works."
+  - rscadd: "Vampire bat form or animal form and then reverting will no longer apply a complete full heal, which was not intended as damage was meant to carry through."
+  - rscadd: "Matthiosite Revival now properly apply death mark and cannot bypass Necra's vow"
+  - rscdel: "Bombardier lost their STEELHEARTED trait, which was added unatomized and undocumented in a unrelated PR."
+  - rscadd: "Royal subsidy class can now be properly tax exempt. This was mostly forgotten due to most of them happening to be noble."
+  - rscadd: "Glided Amulet summon now have a 30 minutes instead of 1 minute testing cooldown."
+  - rscdel: "Raise Undead Formation no longer drop all nearby NPC's aggro on the caster."
+  - bugfix: "Fixed an issue with Matthios Barter double counting item quality on top of real price, which already accounts for item quality"
+  - bugfix: "Golgatha's Bless Intent is now gated to Absolver only, as intended."

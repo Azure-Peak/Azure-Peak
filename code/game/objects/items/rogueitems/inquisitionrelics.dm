@@ -456,7 +456,7 @@ Inquisitorial armory down here
 
 	if(ishuman(A) && on && (user.used_intent.type == /datum/intent/bless))
 		var/mob/living/carbon/human/H = A
-		if(!user.mind?.assigned_role == "Absolver")
+		if(user.mind?.assigned_role != "Absolver")
 			to_chat(user, span_warning("The Golgatha feels... heavier than it should. Why? Why would I do this? Did He not suffer enough?"))
 			user.emote("cry")
 			return
@@ -1027,6 +1027,9 @@ Inquisitorial armory down here
 		span_userdanger("[user] [pick("garrotes", "asphyxiates")] me!"), span_hear("I hear the sickening sound of cordage!"), COMBAT_MESSAGE_RANGE, user)
 		to_chat(user, span_danger("I [pick("garrote", "asphyxiate")] [C]!"))
 		user.changeNext_move(CLICK_CD_RESIST)	//Stops spam for choking.
+
+/obj/item/clothing/head/inqarticles
+	abstract_type = /obj/item/clothing/head/inqarticles
 
 /obj/item/clothing/head/inqarticles/blackbag
 	name = "black bag"

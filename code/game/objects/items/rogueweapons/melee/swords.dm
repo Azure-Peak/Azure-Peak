@@ -214,6 +214,7 @@
 #define LONGSWORD_STOCK_INTENTS list(/datum/intent/sword/cut, /datum/intent/sword/thrust/long, SWORD_STRIKE)
 #define LONGSWORD_STOCK_GRIPPED_INTENTS list(/datum/intent/sword/cut/long, /datum/intent/sword/thrust/long, /datum/intent/sword/chop/long, /datum/intent/sword/thrust/long/deep)
 #define LONGSWORD_STOCK_ALT_GRIPS list(/datum/alt_grip/mordhau/sword, /datum/alt_grip/halfsword)
+#define LONGSWORD_MASTER_TRAIT_SIGNALS list(SIGNAL_ADDTRAIT(TRAIT_LONGSWORDSMAN), SIGNAL_REMOVETRAIT(TRAIT_LONGSWORDSMAN), SIGNAL_ADDTRAIT(TRAIT_FREEBLADE), SIGNAL_REMOVETRAIT(TRAIT_FREEBLADE))
 
 /obj/item/rogueweapon/sword/long
 	name = "longsword"
@@ -280,13 +281,28 @@
 
 /obj/item/rogueweapon/sword/long/equipped(mob/user, slot, initial = FALSE)
 	. = ..()
-	update_master_training(user, slot == ITEM_SLOT_HANDS)
+	var/held = slot == ITEM_SLOT_HANDS
+	update_master_training(user, held)
+	if(!master_trainable)
+		return
+	if(held)
+		RegisterSignal(user, LONGSWORD_MASTER_TRAIT_SIGNALS, PROC_REF(on_holder_trait_changed), override = TRUE)
+	else
+		UnregisterSignal(user, LONGSWORD_MASTER_TRAIT_SIGNALS)
 
 /obj/item/rogueweapon/sword/long/dropped(mob/user, silent = FALSE)
 	. = ..()
+	if(master_trainable && user)
+		UnregisterSignal(user, LONGSWORD_MASTER_TRAIT_SIGNALS)
 	if(QDELETED(src))
 		return
 	update_master_training(user, FALSE)
+
+/obj/item/rogueweapon/sword/long/proc/on_holder_trait_changed(mob/living/user)
+	SIGNAL_HANDLER
+	var/held = user.is_holding(src)
+	if(update_master_training(user, held) && held)
+		user.update_a_intents()
 
 /// Swaps the master kit in while a TRAIT_LONGSWORDSMAN has the sword in hand, and back out the moment
 /// it leaves their hands - the sword is not special in any way, the fencer is.
@@ -308,6 +324,24 @@
 		gripped_intents = LONGSWORD_STOCK_GRIPPED_INTENTS
 		alt_grips = LONGSWORD_STOCK_ALT_GRIPS
 	master_training_active = should_train
+	return TRUE
+
+/obj/item/rogueweapon/sword/long/hit_reaction(mob/living/carbon/human/owner, atom/movable/hitby, attack_text = "the projectile", final_block_chance = 0, damage = 0, attack_type = MELEE_ATTACK)
+	SEND_SIGNAL(src, COMSIG_ITEM_HIT_REACT, args)
+	if(obj_broken || !istype(owner.used_intent, /datum/intent/shield/block) || owner.used_intent.masteritem != src || owner.client?.chargedprog != 100)
+		return FALSE
+	var/mob/attacker
+	if(attack_type == THROWN_PROJECTILE_ATTACK && isitem(hitby))
+		var/obj/item/I = hitby
+		attacker = I.thrownby
+	else if(attack_type == PROJECTILE_ATTACK)
+		var/obj/projectile/P = hitby
+		attacker = P.firer
+	if(!ismob(attacker) || !owner.can_see_cone(attacker))
+		return FALSE
+	owner.visible_message(span_danger("[owner] expertly blocks [hitby] with [src]!"))
+	take_damage(floor(damage / 4))
+	return TRUE
 
 /obj/item/rogueweapon/sword/long/iron
 	name = "bastard sword"
@@ -550,30 +584,6 @@
 	when drawn, a symbol of distress. Ad pacem servandam."
 	sheathe_icon = "reform"
 	icon_state = "reformistsword"
-
-/obj/item/rogueweapon/sword/long/etruscan/hit_reaction(mob/living/carbon/human/owner, atom/movable/hitby, attack_text = "the projectile", final_block_chance = 0, damage = 0, attack_type = MELEE_ATTACK)
-	SEND_SIGNAL(src, COMSIG_ITEM_HIT_REACT, args)
-	var/mob/attacker
-	var/obj/item/I
-	if(attack_type == THROWN_PROJECTILE_ATTACK)
-		if(istype(hitby, /obj/item)) // can't trust mob -> item assignments
-			I = hitby
-		if(I?.thrownby)
-			attacker = I.thrownby
-	if(attack_type == PROJECTILE_ATTACK)
-		var/obj/projectile/P = hitby
-		if(P?.firer)
-			attacker = P.firer
-	if(attacker && istype(attacker))
-		if (!owner.can_see_cone(attacker))
-			return FALSE
-		if(obj_broken)
-			return FALSE
-		if((owner.client?.chargedprog == 100 && owner.used_intent?.tranged) || prob(40)) // let's give it a 40% coverage, it's still something thinner than a shield
-			owner.visible_message(span_danger("[owner] expertly blocks [hitby] with [src]!"))
-			src.take_damage(floor(damage / 4))
-			return TRUE
-	return FALSE
 
 /obj/item/rogueweapon/sword/long/fencerguy
 	name = "grenzelhoftian longsword"
@@ -2588,3 +2598,4 @@
 #undef LONGSWORD_STOCK_INTENTS
 #undef LONGSWORD_STOCK_GRIPPED_INTENTS
 #undef LONGSWORD_STOCK_ALT_GRIPS
+#undef LONGSWORD_MASTER_TRAIT_SIGNALS

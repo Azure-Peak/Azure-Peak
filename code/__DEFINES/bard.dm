@@ -10,7 +10,7 @@
 #define BARD_SCALING_LESSER 0.66 // Cantor / Spellsinger (T1)
 #define BARD_SCALING_FULL 1.0 // Bard (T2)
 
-// Bardic tier scaling - flat stat bonuses (CON from Resolute Refrain, SPD from Akathist, etc.)
+// Bardic tier scaling - flat stat bonuses (CON from Resolute Refrain, etc.)
 #define BARD_STAT_FULL 3 // Bard (T2)
 #define BARD_STAT_LESSER 2 // Cantor / Spellsinger (T1)
 
