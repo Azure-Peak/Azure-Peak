@@ -326,11 +326,11 @@ GLOBAL_LIST_INIT(ducal_consort_pronouns, list())
 		return "Heir"
 	return null
 
-// This handles special examine text between royal family roles.
+// This handles the various different special examine text between royal family roles.
 /proc/ducal_family_relationship(viewer_role, target_role, heirs, target_pronouns)
 	var/list/terms
 	if(viewer_role == "Heir" && target_role == "Heir")
-		terms = list("brother", "sister", "sibling")
+		terms = (heirs == DUCAL_HEIR_RELATIONSHIP_COUSINS || heirs == DUCAL_HEIR_RELATIONSHIP_NIECES_NEPHEWS) ? list("cousin", "cousin", "cousin") : list("brother", "sister", "sibling")
 	else if(viewer_role == "Heir" && (target_role == "Ruler" || target_role == "Consort"))
 		switch(heirs)
 			if(DUCAL_HEIR_RELATIONSHIP_CHILDREN)
