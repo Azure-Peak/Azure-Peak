@@ -1,4 +1,0 @@
-author: "JustSomeGal"
-delete-after: True
-changes:
-  - bugfix: "The Duke's closet now has the items inside it rather than dumping all its contents onto the floor when they're spawned."

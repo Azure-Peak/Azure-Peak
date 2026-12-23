@@ -66,6 +66,7 @@
 	. += span_info("Right clicking the claw while it's not in your active hand will swap between the modes for SCOOP: digging a hole, sifting for clay and stone, or sifting for bait.")
 
 /obj/item/rogueweapon/werewolf_claw/gnoll/generic
+	abstract_type = /obj/item/rogueweapon/werewolf_claw/gnoll/generic
 	force = GNOLL_CLAW_FORCE_GENERIC
 	wdefense = GNOLL_CLAW_WDEFENSE_GENERIC
 	special = /datum/special_intent/dagger_dash
@@ -77,6 +78,7 @@
 	icon_state = "claw_l"
 
 /obj/item/rogueweapon/werewolf_claw/gnoll/champion
+	abstract_type = /obj/item/rogueweapon/werewolf_claw/gnoll/champion
 	force = GNOLL_CLAW_FORCE_CHAMPION
 	wdefense = GNOLL_CLAW_WDEFENSE_CHAMPION
 	special = /datum/special_intent/shin_swipe

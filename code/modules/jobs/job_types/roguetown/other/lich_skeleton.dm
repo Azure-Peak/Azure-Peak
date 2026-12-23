@@ -358,6 +358,7 @@ LICH SKELETONS
 	H.STAWIL = 10
 	H.STAINT = 6
 	H.STAPER = 9
+	H.STALUC = 12
 
 	//No medium armor because avantyne half-plate exists and we don't want legionarrie ++
 	ADD_TRAIT(H, TRAIT_HOMESTEAD_EXPERT, TRAIT_GENERIC)

@@ -111,7 +111,7 @@ GLOBAL_LIST_INIT(melee_combat_skills, list( \
 		return FALSE
 	if(!mind)
 		return FALSE
-	if(HAS_TRAIT(src, TRAIT_RUN_FOR_IT) || HAS_TRAIT(src, TRAIT_NO_AMBUSH))
+	if(HAS_TRAIT(src, TRAIT_RUN_FOR_IT) || HAS_TRAIT(src, TRAIT_NO_AMBUSH) || HAS_TRAIT(src, TRAIT_AI_IGNORED))
 		return FALSE
 	return ambushable && !in_notorious_contract()
 
