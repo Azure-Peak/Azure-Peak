@@ -83,7 +83,7 @@ GLOBAL_LIST_INIT(ministry_charters, list(
 		return FALSE
 	if(charter == /datum/ministry/orthodoxy && !istype(councillor.patron, /datum/patron/old_god))
 		if(notify)
-			to_chat(councillor, span_warning("I must follow Psydon to serve as Minister of Orthodoxy."))
+			to_chat(councillor, span_warning("I must follow Psydon to serve as Minister of Foreign Affairs."))
 		return FALSE
 	return TRUE
 
@@ -155,7 +155,7 @@ GLOBAL_LIST_INIT(ministry_charters, list(
 				items += new /obj/item/reagent_containers/powder/starsugar()
 
 /datum/ministry/orthodoxy
-	office_title = "Minister of Orthodoxy"
+	office_title = "Minister of Foreign Affairs"
 	keys = list(/obj/item/roguekey/inquisitionmanor)
 	training_traits = list(TRAIT_STEELHEARTED)
 	benefit_description = "steelhearted resolve"
