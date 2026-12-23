@@ -86,12 +86,12 @@
 	name = "meat, maize and onion skewer"
 	base_item = /obj/item/reagent_containers/food/snacks/rogue/skewer/raw/meat
 	ingredients = list(
-		/obj/item/reagent_containers/food/snacks/grown/maize,
 		/obj/item/reagent_containers/food/snacks/grown/onion/rogue,
+		/obj/item/reagent_containers/food/snacks/grown/maize,
 	)
 	result_type = /obj/item/reagent_containers/food/snacks/rogue/skewer/meatveg/corn_onion
 	step_visuals = list(
-		list('modular/Neu_Food/icons/raw/raw_skewers.dmi', "raw_skewer_meat_corn_onion_step1"),
+		null,
 		list('modular/Neu_Food/icons/raw/raw_skewers.dmi', "raw_skewer_meat_corn_onion"),
 	)
 
