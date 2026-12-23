@@ -24,7 +24,6 @@ GLOBAL_LIST_INIT(ministry_charters, list(
 	var/list/training_spells = list()
 	var/benefit_description = ""
 	var/income_bonus = 20
-	var/end_reason
 	var/mob/living/carbon/human/minister
 	var/mob/living/carbon/human/sponsor
 	var/obj/item/clothing/ring/ministry/ring
@@ -54,7 +53,7 @@ GLOBAL_LIST_INIT(ministry_charters, list(
 			if(estate)
 				estate.ministry_income -= income_bonus
 			if(!QDELETED(minister))
-				to_chat(minister, span_warning(end_reason || "My ministry has ended because its sponsor is gone."))
+				to_chat(minister, span_warning("My ministry has ended because its sponsor is gone."))
 	if(sponsor)
 		UnregisterSignal(sponsor, COMSIG_PARENT_QDELETING)
 		if(sponsor.ministry_sponsor == src)
