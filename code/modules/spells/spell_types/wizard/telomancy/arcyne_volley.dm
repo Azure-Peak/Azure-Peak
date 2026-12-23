@@ -9,7 +9,7 @@
 	glow_intensity = GLOW_INTENSITY_MEDIUM
 	attunement_school = ASPECT_NAME_TELOMANCY
 
-	projectile_type = /obj/projectile/magic/greater_arcyne_bolt/flurry
+	projectile_type = /obj/projectile/magic/arcyne_bolt/flurry
 	cast_range = SPELL_RANGE_PROJECTILE
 	point_cost = 3
 
@@ -39,7 +39,7 @@
 	var/flurry_spread = 10
 	var/seeker_max_spread = 90
 	modes = list(
-		list("name" = "Cascade", "tag" = "CASC", "fire" = "stream", "proj" = /obj/projectile/magic/greater_arcyne_bolt/flurry, "per_fire" = 1, "cost" = SPELLCOST_MINOR_PROJECTILE, "cooldown" = 5.5 SECONDS, "charge" = CHARGETIME_POKE, "slowdown" = CHARGING_SLOWDOWN_SMALL, "color" = "#00ccff", "sound" = 'sound/magic/vlightning.ogg', "invocation" = "Telum Magistri!", "icon" = "arcyne_bolt"),
+		list("name" = "Cascade", "tag" = "CASC", "fire" = "stream", "proj" = /obj/projectile/magic/arcyne_bolt/flurry, "per_fire" = 1, "cost" = SPELLCOST_MINOR_PROJECTILE, "cooldown" = 5.5 SECONDS, "charge" = CHARGETIME_POKE, "slowdown" = CHARGING_SLOWDOWN_SMALL, "color" = "#00ccff", "sound" = 'sound/magic/vlightning.ogg', "invocation" = "Telum Magistri!", "icon" = "arcyne_bolt"),
 		list("name" = "Seeker", "tag" = "SEEK", "fire" = "homing", "proj" = /obj/projectile/magic/seeker_orb/greater, "per_fire" = 5, "cost" = SPELLCOST_MINOR_PROJECTILE, "cooldown" = 5.5 SECONDS, "charge" = CHARGETIME_POKE, "slowdown" = CHARGING_SLOWDOWN_SMALL, "color" = "#00ccff", "sound" = 'sound/magic/vlightning.ogg', "invocation" = "Sequere, Telum!", "icon" = "seeker"),
 	)
 
@@ -82,8 +82,8 @@
 			return
 		var/obj/projectile/to_fire = new projectile_type(owner.loc)
 		ready_projectile(to_fire, target, owner, i)
-		if(istype(to_fire, /obj/projectile/magic/greater_arcyne_bolt/flurry))
-			var/obj/projectile/magic/greater_arcyne_bolt/flurry/bolt = to_fire
+		if(istype(to_fire, /obj/projectile/magic/arcyne_bolt/flurry))
+			var/obj/projectile/magic/arcyne_bolt/flurry/bolt = to_fire
 			bolt.stream = stream
 		if(flurry_spread)
 			var/base_angle = to_fire.Angle
@@ -111,7 +111,7 @@
 	stats += span_info("Firing mode (Shift+G): Cascade (4x16 stream) / Seeker (5x12 homing, marks).")
 	return stats
 
-/obj/projectile/magic/greater_arcyne_bolt/flurry
+/obj/projectile/magic/arcyne_bolt/flurry
 	name = "arcyne bolt"
 	damage = SPELL_DMG(20)
 	flag = "piercing"
@@ -122,16 +122,16 @@
 	var/datum/cascade_stream/stream
 	var/rebounded = FALSE
 
-/obj/projectile/magic/greater_arcyne_bolt/flurry/Destroy()
+/obj/projectile/magic/arcyne_bolt/flurry/Destroy()
 	stream = null
 	return ..()
 
-/obj/projectile/magic/greater_arcyne_bolt/flurry/on_hit(target, blocked = FALSE)
+/obj/projectile/magic/arcyne_bolt/flurry/on_hit(target, blocked = FALSE)
 	. = ..()
 	if(stream && !rebounded && isliving(target) && blocked < 100 && . != BULLET_ACT_BLOCK)
 		stream.landed = TRUE
 
-/obj/projectile/magic/greater_arcyne_bolt/flurry/on_guard_deflect(mob/living/defender, silent = FALSE)
+/obj/projectile/magic/arcyne_bolt/flurry/on_guard_deflect(mob/living/defender, silent = FALSE)
 	if(silent)
 		qdel(src)
 		return TRUE

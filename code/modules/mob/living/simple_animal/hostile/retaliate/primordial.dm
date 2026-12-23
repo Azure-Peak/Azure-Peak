@@ -208,7 +208,7 @@
 	environment_smash = ENVIRONMENT_SMASH_NONE
 	ranged = 1
 	ranged_cooldown_time = 4 SECONDS
-	projectiletype = /obj/projectile/magic/greater_arcyne_bolt/primordial
+	projectiletype = /obj/projectile/magic/arcyne_bolt/primordial
 	projectilesound = 'sound/magic/vlightning.ogg'
 
 	STACON = 10
@@ -258,7 +258,11 @@
 	reduced_damage = SPELL_DMG(5)
 	arcshot = TRUE
 
-/obj/projectile/magic/greater_arcyne_bolt/primordial
+/obj/projectile/magic/arcyne_bolt/primordial
 	name = "primordial gale"
 	damage = SPELL_DMG(27)
+	flag = "blunt"
+	woundclass = BCLASS_BLUNT
+	hitsound = 'sound/combat/hits/blunt/shovel_hit2.ogg'
+	impact_sounds = list('sound/combat/hits/blunt/shovel_hit.ogg', 'sound/combat/hits/blunt/shovel_hit2.ogg', 'sound/combat/hits/blunt/shovel_hit3.ogg')
 	arcshot = TRUE

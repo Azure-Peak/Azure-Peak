@@ -288,7 +288,7 @@
 	skills = list(/datum/skill/combat/staves = SKILL_LEVEL_JOURNEYMAN)
 	armor = /obj/item/clothing/suit/roguetown/armor/leather/hide/goblin
 	r_hand = /obj/item/rogueweapon/woodstaff/implement
-	spells = list(/datum/action/cooldown/spell/projectile/greater_arcyne_bolt)
+	spells = list(/datum/action/cooldown/spell/projectile/arcyne_bolt)
 
 /datum/npc_loadout/kit/goblin_aetherknife
 	skills = list(/datum/skill/combat/staves = SKILL_LEVEL_JOURNEYMAN)

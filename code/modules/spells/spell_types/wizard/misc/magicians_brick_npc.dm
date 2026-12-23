@@ -84,11 +84,11 @@
 /datum/action/cooldown/spell/aetherknife/npc_after_cast(datum/ai_controller/controller)
 	npc_queue_conjured_throw(controller)
 
-/datum/action/cooldown/spell/projectile/greater_arcyne_bolt
+/datum/action/cooldown/spell/projectile/arcyne_bolt
 	npc_min_range = 1
 	npc_max_range = 9
 
-/datum/action/cooldown/spell/projectile/greater_arcyne_bolt/npc_use_chance(atom/target)
+/datum/action/cooldown/spell/projectile/arcyne_bolt/npc_use_chance(atom/target)
 	if(!isliving(target))
 		return 0
 	. = 45

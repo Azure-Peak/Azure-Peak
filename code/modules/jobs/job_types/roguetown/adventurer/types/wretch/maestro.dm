@@ -14,7 +14,7 @@
 							Cacophonist gains a bonus rhythm pick (3 total) and song slot (5 total), with Expert Swords and Whips & Flails (Alloy-tipped whip & Arming Sword).<br>\
 							Boomwhacker gains Expert Pugilist and +1 Strength, with Expert Unarmed and Wrestling (Knuckle dusters & Katar).<br>\
 							Chanter gains T1 miracles (slow Devotion regen), with Journeyman Holy skill.<br>\
-							Cipher gains one Minor Arcane aspect, five Utility points, and one offensive cantrip of choice."
+							Cipher gains one Minor Arcane aspect and eight Utility points."
 	subclass_stats = list(
 		STATKEY_INT = 1,
 		STATKEY_WIL = 2,
@@ -38,7 +38,6 @@
 	subclass_choices = list(
 		/datum/class_choice/maestro_instrument,
 		/datum/class_choice/maestro_genre,
-		/datum/class_choice/cantrip/maestro,
 	)
 
 /datum/outfit/job/roguetown/wretch/maestro/pre_equip(mob/living/carbon/human/H)

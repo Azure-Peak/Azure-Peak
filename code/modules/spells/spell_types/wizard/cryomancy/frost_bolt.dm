@@ -1,42 +1,5 @@
-// This is for legacy poke spell, as the shotgun is designed for Cryo which has less spell as a budget
 #define FROST_BOLT_DAMAGE 40 // Making it slightly weaker than spitfire due to powerful rider effect
 #define FROST_BOLT_ARC_DAMAGE 30
-
-/datum/action/cooldown/spell/projectile/frostbolt
-	button_icon = 'icons/mob/actions/mage_cryomancy.dmi'
-	name = "Frost Bolt"
-	desc = "A shard of frozen energy that slows and damages a target. \
-	Applies one stack of frost on hit. \
-	Toggle arc mode (Shift+G) while the spell is active to fire it over intervening mobs. Arced attacks deal 25% less damage."
-	button_icon_state = "frost_bolt"
-	sound = 'sound/spellbooks/icicle.ogg'
-	spell_color = GLOW_COLOR_ICE
-	glow_intensity = GLOW_INTENSITY_LOW
-
-	projectile_type = /obj/projectile/magic/frostbolt
-	projectile_type_arc = /obj/projectile/magic/frostbolt/arc
-	cast_range = SPELL_RANGE_PROJECTILE
-
-	primary_resource_type = SPELL_COST_STAMINA
-	primary_resource_cost = SPELLCOST_MINOR_PROJECTILE
-
-	invocations = list("Sagitta Glaciei!")
-	invocation_type = INVOCATION_SHOUT
-
-	charge_required = TRUE
-	charge_swingdelay_type = SWINGDELAY_NORMAL
-	weapon_cast_penalized = TRUE
-	charge_time = CHARGETIME_POKE
-	hold_drain = 1
-	charge_slowdown = CHARGING_SLOWDOWN_SMALL
-	charge_sound = 'sound/magic/charging.ogg'
-	cooldown_time = 5.5 SECONDS
-	attunement_school = ASPECT_NAME_CRYOMANCY
-
-	associated_skill = /datum/skill/magic/arcane
-	spell_impact_intensity = SPELL_IMPACT_LOW
-
-	spell_requirements = SPELL_REQUIRES_NO_ANTIMAGIC | SPELL_REQUIRES_HUMAN
 
 /obj/projectile/magic/frostbolt
 	name = "frost bolt"
