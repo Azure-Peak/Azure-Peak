@@ -13,7 +13,7 @@
 	var/mob/living/carbon/human/human_user = ishuman(user) ? user : null
 	var/observer_privilege = isobserver(user)
 	var/meek = HAS_TRAIT(src, TRAIT_DECEIVING_MEEKNESS)
-	var/datum/antagonist/maniac/maniac = user.mind?.has_antag_datum(/datum/antagonist/maniac)
+	var/datum/antagonist/maniac/maniac = user.mind?.has_antag_datum(/datum/antagonist/maniac) //obfusicate examining other races
 
 	var/is_smart = FALSE
 	var/is_stupid = FALSE
@@ -25,15 +25,14 @@
 		is_normal = ((human_user.STAINT - 10) + (human_user.STAPER - 10) + human_user.get_skill_level(/datum/skill/misc/reading)) >= 5
 		guarded = !self && meek
 
-	// Each block below reads as one unit through strip_nested_styling(): one base style, with bold as its only emphasis. This also stops nested spans from multiplying their font sizes.
-	var/title // Heads the examine box, so who this is shows first whichever order the sections come in.
+	var/title // Heads the examine box with top examine, or opens the closing section about who they are without it.
 	var/list/identity = list()
 	var/list/alarms = list()
 	var/list/standing = list()
 	var/list/looks = list()
 	var/list/look_blocks = list() // Descriptors and pose, which are block elements and can't sit inside the span.
 	var/list/gear = list()
-	var/list/linked_items = list() // REFs of the items this viewer gets links to, which are all their links may open.
+	var/list/linked_items = list() // REFs of the items linked in this examine; the only ones this viewer's links may open.
 	var/list/condition = list() // Soul and body: wounds, blood, limbs.
 	var/list/state = list() // Needs, mood and consciousness.
 	var/list/effects = list() // Status effects.
@@ -45,14 +44,14 @@
 
 	var/race_name = "<a href='?src=[REF(src)];species_lore=1'><u>[dna.species.race_title || dna.species.name]</u></A>"
 	var/origin_name = "<a href='?src=[REF(src)];origin_lore=1'><u>[dna.species.origin]</u></A>"
-	// The viewer's own madness or undeath garbles how they see others, but not in dchat.
-	if(!self && !observer_privilege)
+	//outwards examine obfusicates
+	if(!self && !observer_privilege) //don't obfusicate in dchat
 		if(maniac)
 			race_name = "disgusting pig"
-		if(user.mind?.has_antag_datum(/datum/antagonist/zombie))
+		if(user.mind?.has_antag_datum(/datum/antagonist/zombie)) //obfusicate examining other races
 			race_name = span_boldred("[pick("Shambling Thing", "Taut Thing", "Decrepit Thing", "Wyrd thing", "UHHHHHHH...", "Something", "Walking Thing", "Decaying Thing")]")
-			origin_name = "[pick("what..", "huh..", "remember..", "home..", "hell..", "heaven..", "where..", "here..", "somewhere..", "where am I..")]"
-	// Undead hide their own race from everyone.
+			origin_name = "[pick("what..", "huh..", "remember..", "home..", "hell..", "heaven..", "where..", "here..", "somewhere..", "where am I..")]" //confused walking corpse hours
+	//inwards I.E we don't show race of these antags, but examining others shows their races
 	if(mind?.has_antag_datum(/datum/antagonist/lich))
 		race_name = span_boldred("[pick("Ancient Skeleton", "Unnatural Skeleton", "Decrepit Skeleton")]")
 	else if(mind?.has_antag_datum(/datum/antagonist/skeleton))
@@ -63,13 +62,11 @@
 		"Unknown Man",
 		"Unknown Woman",
 	)
-	// 'U' is an impossible name to actually enter, so this tells a mask apart from someone really named 'Unknown'.
-	var/masked = get_face_name("U") != get_unmasked_name()
+	var/masked = get_face_name("U") != get_unmasked_name() // 'U' is an impossible name to actually enter; thus, setting that as the default will properly differentiate between having the name 'Unknown' and being masked
 	var/obscure_name = !observer_privilege && (HAS_TRAIT(user, TRAIT_PROSOPAGNOSIA) || masked)
-	// The identity datum can set the name to 'Unknown', but they still get a full examine unless masked.
 	var/datum/component/hag_name/hag_name = GetComponent(/datum/component/hag_name)
 
-	if((name in unknown_names) && !hag_name)
+	if((name in unknown_names) && !hag_name) // the identity datum can set your name to 'unknown' but we do still want full examine unless they're masked
 		title = "This is [name == "Unknown" ? "someone <EM>Unknown</EM>" : "an <EM>[name]</EM>"]."
 	else if(obscure_name && !client?.prefs?.masked_examine)
 		title = "This is an unknown <EM>[name]</EM>."
@@ -141,7 +138,7 @@
 			identity += chat_headshot(displayed_headshot)
 		title = "This is <EM>[observer_privilege ? get_unmasked_name() : name]</EM>, the [title_text]."
 		if(hag_name?.identity.name == "Unknown")
-			identity += span_redtext("Surely [they] must have a name, but... I can't seem to recall it?")
+			identity += span_redtext("Surely [they] must have a name, but... I can't seem to recall it?") // freaky
 
 		var/origin_text
 		if(dna.species.use_skin_tone_wording_for_examine)
@@ -263,7 +260,7 @@
 			if(user_side && mob_side)
 				var/datum/patron/their_god = (mob_side == "astrata") ? schism.astrata_god.resolve() : schism.challenger_god.resolve()
 				if(their_god)
-					standing += (user_side == mob_side) ? span_notice("Fellow [their_god.name] supporter!") : span_userdanger("Vile [their_god.name] supporter!")
+					standing += (user_side == mob_side) ? span_notice("Fellow [their_god.name] supporter!") : span_userdanger("<b>Vile [their_god.name] supporter!</b>")
 
 		if(human_user?.marriedto == name)
 			standing += span_love("It's my spouse.")
@@ -321,7 +318,7 @@
 			if(has_flaw(/datum/charflaw/sleepless) && HAS_TRAIT(user, TRAIT_INK_AFFINITY))
 				standing += span_secradio("[they_are] forsaken by the Dream, sleep escapes [them] entirely.")
 			if(HAS_TRAIT(user, TRAIT_EMPATH) && HAS_TRAIT(src, TRAIT_PERMAMUTE))
-				standing += span_notice("[they_have] no voice. [they_are] mute!")
+				standing += span_notice("[they_have] no voice. [they_are] mute!") // [they have] no voice [they are] mute.
 
 		// Antagonist and faction recognition
 		var/villain_text = get_villain_text(user)
@@ -427,14 +424,14 @@
 				if(HAS_TRAIT_FROM_ONLY(src, TRAIT_DNR, GRAGGAR_ASSASSINATED))
 					condition += span_cult("[Their] soul is screaming! It's been stolen by an Assassin of Graggar! Find and destroy the dagger that contains it to bring [them] back!")
 				else
-					condition += span_danger("[they] extrude[verb_s] a pale aura. [Their] soul [stat == DEAD ? "was not" : "is not"] clean. This [stat == DEAD ? "was" : "is"] [their] only chance at lyfe.")
+					condition += span_danger("<b>[they] extrude[verb_s] a pale aura. [Their] soul [stat == DEAD ? "was not" : "is not"] clean. This [stat == DEAD ? "was" : "is"] [their] only chance at lyfe.</b>")
 			else if(stat == DEAD)
 				if(HAS_TRAIT_FROM_ONLY(src, TRAIT_DNR, GRAGGAR_ASSASSINATED))
 					condition += span_cult("A ghastly red-mist spills from [their] chest. [Their] soul yearns to be returned to [their] body...")
 				else
-					condition += span_danger("[Their] body holds not even a glimmer of life. No miracle or medicine can bring [them] back.")
+					condition += span_danger("<b>[Their] body holds not even a glimmer of life. No miracle or medicine can bring [them] back.</b>")
 			else if(user.get_skill_level(/datum/skill/misc/medicine) >= SKILL_LEVEL_EXPERT)
-				condition += span_danger("[Their] humors are visibly unbalanced. This will be [their] only chance at lyfe.")
+				condition += span_danger("<b>[Their] humors are visibly unbalanced. This will be [their] only chance at lyfe.</b>")
 
 	// Zombies always show up as deadites to others, even behind masks. OOC hint, not metagaming: you can very clearly tell what this abomination is.
 	if(HAS_TRAIT(src, TRAIT_DEADITE))
@@ -541,7 +538,7 @@
 				var/severity = highlight_status[1]
 				item_text = SPAN_TOOLTIP_DANGEROUS_HTML(item.get_examine_highlight_description(highlight_status) + "<br>" + item.get_examine_highlight_explanation(severity), item.get_examine_highlight_labeled_string(severity, item_text))
 		var/integrity_text = item.integrity_check(is_smart, guarded)
-		gear += "[entry[3]] [item.get_examine_icon(user)] [item_text][entry[4]][integrity_text ? " [strip_nested_styling(integrity_text)]" : ""]"
+		gear += "[entry[3]] [item.get_examine_icon(user)] [item_text][entry[4]][integrity_text ? " [integrity_text]" : ""]"
 
 	if(!glasses && eye_color == BLOODCULT_EYE && !(SLOT_GLASSES in obscured))
 		looks += "<B>[Their] eyes are glowing an unnatural red!</B>"
@@ -563,7 +560,7 @@
 				var/seconds = total_seconds % 60
 				ward_duration_text = " It will last for [minutes > 0 ? "[minutes] minute[minutes == 1 ? "" : "s"], " : ""][seconds] second[seconds == 1 ? "" : "s"]."
 			linked_items += REF(ward)
-			gear += "[they_have] <font color='[ward.ward_color]'>[ward.generate_tooltip("<a class='examine_item' href='?src=[REF(src)];examine_item=[REF(ward)]'>[ward.get_examine_string(user)]</a>")] shimmering around [them].</font>[ward_duration_text][integrity_text ? " [strip_nested_styling(integrity_text)]" : ""]"
+			gear += "[they_have] <font color='[ward.ward_color]'>[ward.generate_tooltip("<a class='examine_item' href='?src=[REF(src)];examine_item=[REF(ward)]'>[ward.get_examine_string(user)]</a>")] shimmering around [them].</font>[ward_duration_text][integrity_text ? " [integrity_text]" : ""]"
 
 	// Each viewer's latest examine replaces their earlier links, so stale ones stop working.
 	if(length(linked_items))
@@ -895,7 +892,7 @@
 	if(maniac)
 		var/obj/item/organ/heart/heart = getorganslot(ORGAN_SLOT_HEART)
 		if(heart?.inscryption && (heart.inscryption_key in maniac.key_nums))
-			insights += span_danger("[they] know[verb_s] [heart.inscryption_key], I AM SURE OF IT!")
+			insights += span_danger("<b>[they] know[verb_s] [heart.inscryption_key], I AM SURE OF IT!</b>")
 
 	if(!self && !meek && living_user && (HAS_TRAIT(living_user, TRAIT_INTELLECTUAL) || (living_user.STAINT > 9 && living_user.STAPER > 9)))
 		if(HAS_TRAIT(src, TRAIT_COMBAT_AWARE))
@@ -904,7 +901,7 @@
 			insights += span_warning("<i>[they_are] absent of lyfe. [they] will linger even without blood.</i>")
 		if(HAS_TRAIT(user, TRAIT_COMBAT_AWARE))
 			var/skill_diff = round(user.get_wskill(user.get_active_held_item(), /datum/skill/combat/unarmed) - get_wskill(get_active_held_item(), /datum/skill/combat/unarmed), 1)
-			insights += "<font size = 3><i>[skilldiff_report(skill_diff)] [skill_diff ? "in my wielded skill than [p_they()] [p_are()] in [their] own" : "in our wielded skills"].</i></font>"
+			insights += "<i>[skilldiff_report(skill_diff)] [skill_diff ? "in my wielded skill than [p_they()] [p_are()] in [their] own" : "in our wielded skills"].</i>"
 
 	if(HAS_TRAIT(src, TRAIT_CRITICAL_WEAKNESS) && !meek && living_user && living_user.STAINT > 9 && living_user.STAPER > 9)
 		insights += span_redtext("<i>[they_are] critically fragile!</i>")
@@ -957,23 +954,25 @@
 
 	// ------ Assembly: who they are, what they carry and how they fare, divided by separators, empty ones skipped ------
 
+	// Each block takes one base style from its examine_section span, which keeps the colours and bold of the lines inside but not their font sizes, so nesting can't shrink them.
 	identity += alarms
 	if(length(standing))
-		identity += span_smallnotice(bold_lines_first(strip_nested_styling(standing.Join("\n"))))
+		identity += "<span class='smallnotice examine_section'>[bold_lines_first(standing.Join("\n"))]</span>"
 	if(length(looks))
-		identity += span_info(bold_lines_first(strip_nested_styling(looks.Join("\n"))))
+		identity += "<span class='info examine_section'>[bold_lines_first(looks.Join("\n"))]</span>"
 	if(length(gear))
-		gear = list(gear.Join("\n"))
+		gear = list("<span class='examine_section'>[gear.Join("\n")]</span>")
 	// Bold lines lead the whole section, each tier keeping the groups in order, and anything clickable ends it.
 	var/list/condition_lines = list()
 	var/list/grouped = condition + state + effects + insights
 	if(length(grouped))
-		condition_lines += bold_lines_first(strip_nested_styling(grouped.Join("\n")))
-	for(var/line in interactions)
-		condition_lines += strip_nested_styling(line)
-	condition = length(condition_lines) ? list(span_warning(condition_lines.Join("\n"))) : list()
+		condition_lines += bold_lines_first(grouped.Join("\n"))
+	condition_lines += interactions
+	condition = length(condition_lines) ? list("<span class='warning examine_section'>[condition_lines.Join("\n")]</span>") : list()
 
-	var/list/sections = list(gear, condition, identity + look_blocks)
+	// With top examine, who they are comes first under a titled box. Without it, they close the examine, opened by the name, as they always have.
+	var/top_examine = user.client?.prefs?.top_examine
+	var/list/sections = top_examine ? list(identity + look_blocks, gear, condition) : list(gear, condition, list(title) + identity + look_blocks)
 	// The links close the last section rather than taking one of their own.
 	if(length(action_links))
 		for(var/i in length(sections) to 1 step -1)
@@ -996,41 +995,22 @@
 				output += line
 			share_next_entry = is_block
 	// examinate() turns an examine that opens with a legend into a titled box. Sharing the first entry keeps a newline from opening the box with a blank line.
-	if(length(output))
-		output[1] = "<legend class='fieldset_legend'>[title]</legend>" + output[1]
-	else
-		output += "<legend class='fieldset_legend'>[title]</legend>"
+	if(top_examine)
+		if(length(output))
+			output[1] = "<legend class='fieldset_legend'>[title]</legend>" + output[1]
+		else
+			output += "<legend class='fieldset_legend'>[title]</legend>"
 	return output
-
-/// Drops span, font and i tags, so a block reads in one style. Tooltip spans stay, with their own closing tags, so their hover text survives.
-/proc/strip_nested_styling(text)
-	var/static/regex/styling_tag = regex(@"<(/?)(span|font|i)\b([^>]*)>", "i")
-	var/list/kept_spans = list() // Whether each span still open was kept, so its closing tag is kept with it.
-	var/list/out = list()
-	var/last = 1
-	while(styling_tag.Find(text, last))
-		out += copytext(text, last, styling_tag.index)
-		last = styling_tag.index + length(styling_tag.match)
-		if(LOWER_TEXT(styling_tag.group[2]) != "span")
-			continue
-		if(!styling_tag.group[1])
-			var/keep = findtext(styling_tag.group[3], "tooltip") != 0
-			kept_spans += keep
-			if(keep)
-				out += styling_tag.match
-		else if(length(kept_spans))
-			if(kept_spans[length(kept_spans)])
-				out += styling_tag.match
-			kept_spans.len--
-	out += copytext(text, last)
-	return jointext(out, "")
 
 /// Moves the fully bold lines of newline-joined text ahead of the plain ones, keeping each group's order, so the serious ones read together.
 /proc/bold_lines_first(text)
+	// Colour spans around a line don't change whether all of it is bold.
+	var/static/regex/colour_tags = regex(@"</?(?:span|font)\b[^>]*>", "gi")
 	var/list/bold = list()
 	var/list/plain = list()
 	for(var/line in splittext(text, "\n"))
-		if(findtext(line, "<b>") == 1 && cmptext(copytext(line, -4), "</b>"))
+		var/bare = colour_tags.Replace(line, "")
+		if(findtext(bare, "<b>") == 1 && cmptext(copytext(bare, -4), "</b>"))
 			bold += line
 		else
 			plain += line

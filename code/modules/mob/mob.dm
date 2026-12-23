@@ -506,7 +506,7 @@ GLOBAL_VAR_INIT(mobids, 1)
 					show_examine(more.Join("\n"))
 				client.recent_examines[ref_to_atom] = world.time - EXAMINE_MORE_WINDOW
 			return
-		client.recent_examines[ref_to_atom] = world.time
+		client.recent_examines[ref_to_atom] = world.time // set to when we last normal examine'd them
 		addtimer(CALLBACK(src, PROC_REF(clear_from_recent_examines), ref_to_atom), RECENT_EXAMINE_MAX_WINDOW)
 
 	if(isliving(src))

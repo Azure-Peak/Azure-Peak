@@ -180,6 +180,14 @@
 		prefs.show_nsfw_clothed = !prefs.show_nsfw_clothed
 	to_chat(src, "Your character's NSFW Examine & Gallery will[prefs.show_nsfw_clothed ? "" : " not"] be visible through clothing.")
 
+/client/verb/toggle_topexamine()
+	set category = "Preferences.Examine"
+	set name = "Toggle Top Examine"
+	if(prefs)
+		prefs.top_examine = !prefs.top_examine
+		prefs.save_preferences()
+		to_chat(src, "The character examine block will be at the [prefs.top_examine ? "top" : "bottom"].")
+
 /client/verb/toggle_lobby_music()
 	set name = "Toggle Lobby Music"
 	set category = "Preferences.Audio"

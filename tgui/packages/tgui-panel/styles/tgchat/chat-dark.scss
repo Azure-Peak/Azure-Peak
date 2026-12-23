@@ -895,6 +895,11 @@ fieldset.examine_block {
   min-width: 0;
 }
 
+// A section of an examine sets one size: the lines inside keep their colours and bold, but nested size classes would otherwise multiply.
+.examine_section span {
+  font-size: inherit;
+}
+
 // Items in an examine read as plain bold text until hovered.
 a.examine_item {
   color: inherit;
@@ -953,7 +958,6 @@ a.examine_item {
   position: relative;
   max-width: 95%;
   font-size: 120%;
-  background-color: var(--color-section);
   padding: var(--space-s) var(--space-m);
   border-color: inherit;
   z-index: 0;
@@ -968,13 +972,31 @@ a.examine_item {
     mask-image: linear-gradient(to top, black 50%, transparent 50%);
     z-index: -1;
   }
+
+  // The background stops inside the outline, as a background spreading under it shows its blended edge past the outline's rounded corners.
+  &:after {
+    content: '';
+    position: absolute;
+    inset: var(--border-thickness-tiny);
+    background-color: var(--color-section);
+    border-radius: calc(
+      var(--border-radius-medium) - var(--border-thickness-tiny)
+    );
+    z-index: -2;
+  }
 }
 
 // Outside a box (examine blocks off) there is no border to sit on, so the title is just underlined.
-:not(fieldset) > .fieldset_legend:before {
-  border-width: 0 0 var(--border-thickness-tiny);
-  border-radius: 0;
-  mask-image: none;
+:not(fieldset) > .fieldset_legend {
+  &:before {
+    border-width: 0 0 var(--border-thickness-tiny);
+    border-radius: 0;
+    mask-image: none;
+  }
+
+  &:after {
+    border-radius: 0;
+  }
 }
 
 .boxed_message {

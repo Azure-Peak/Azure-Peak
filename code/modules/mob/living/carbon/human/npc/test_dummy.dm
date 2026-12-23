@@ -205,6 +205,7 @@
 	examine_axes["viewer intelligence"] = list(10, 1, 20)
 	examine_axes["viewer perception"] = list(10, 1, 20, 14)
 	examine_axes["viewer full examine"] = list(null, TRUE)
+	examine_axes["viewer top examine"] = list(null, null, TRUE)
 	examine_axes["item integrity"] = list(1, 0.8, 0.6, 0.3, 0.05, 0)
 
 	var/list/status_types = list(null, /datum/status_effect/fire_handler, /datum/status_effect/fire_handler/wet_stacks, /datum/status_effect/debuff/sleepytime)
@@ -301,6 +302,7 @@
 		"viewer perception" = living_user?.STAPER,
 		"viewer grab state" = living_user?.grab_state,
 		"viewer full examine" = user.client?.prefs?.full_examine,
+		"viewer top examine" = user.client?.prefs?.top_examine,
 	)
 
 	// Species first: it rebuilds the body, and everything below goes onto that body.
@@ -493,6 +495,7 @@
 			living_user.grab_state = GRAB_AGGRESSIVE
 	if(user.client?.prefs)
 		user.client.prefs.full_examine = examine_axis("viewer full examine") ? TRUE : FALSE
+		user.client.prefs.top_examine = examine_axis("viewer top examine") ? TRUE : FALSE
 
 /mob/living/carbon/human/species/human/northern/examine_dummy/proc/clear_examine_step(mob/user)
 	var/mob/living/living_user = isliving(user) ? user : null
@@ -505,6 +508,7 @@
 		living_user.grab_state = examine_saved["viewer grab state"]
 	if(user.client?.prefs)
 		user.client.prefs.full_examine = examine_saved["viewer full examine"]
+		user.client.prefs.top_examine = examine_saved["viewer top examine"]
 	user.job = examine_saved["viewer job"]
 	for(var/list/lent_trait as anything in examine_lent_traits)
 		var/mob/trait_holder = lent_trait[1]
