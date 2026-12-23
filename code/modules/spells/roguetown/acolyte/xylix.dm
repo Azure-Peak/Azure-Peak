@@ -1105,4 +1105,4 @@
 	name = "The Empress - Reversed"
 	icon_state = "baothadebuff"
 
-//END OF THE STATUS EFFECTS
+//END OF THE STATUS EFFECTS :)
