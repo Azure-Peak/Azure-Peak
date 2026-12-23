@@ -506,11 +506,13 @@
 	desc = "An arrow with a rope attached to it, made to drop the rope down when fired upwards onto solid flooring."
 	projectile_type = /obj/projectile/bullet/arrow/rope
 	icon_state = "arrow_rope"
+	icon = 'icons/roguetown/weapons/ranged/arrows32.dmi'
 
 /obj/projectile/bullet/arrow/rope
 	name = "rope arrow"
 	icon_state = "arrowrope_proj"
 	ammo_type = /obj/item/ammo_casing/caseless/rogue/arrow/rope
+	icon = 'icons/roguetown/weapons/ranged/arrows32.dmi'
 
 /obj/projectile/bullet/arrow/rope/on_hit(atom/target)
 	..()
