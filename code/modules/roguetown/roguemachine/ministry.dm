@@ -396,7 +396,7 @@ GLOBAL_LIST_INIT(ministry_charters, list(
 
 /obj/effect/proc_holder/spell/self/petition_ministry
 	name = "Petition Ministry"
-	desc = "Ask a nearby town leader to sponsor a ministerial office."
+	desc = "Offer yourself to a faction head as their voice within the keep. Cast with none in reach to survey which posts stand open."
 	overlay_state = "recruit_titlegrant"
 	antimagic_allowed = TRUE
 	recharge_time = 60 SECONDS
