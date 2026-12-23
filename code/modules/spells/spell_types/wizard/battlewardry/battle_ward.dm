@@ -65,15 +65,16 @@
 	playsound(target, 'sound/magic/whiteflame.ogg', 60, TRUE)
 	H.visible_message(span_warning("[H] completes an inscription - a [initial(rune_path.name)] begins to materialize!"), span_notice("I finish inscribing the [ward_mode] ward."))
 
-	addtimer(CALLBACK(src, PROC_REF(spawn_rune), target, rune_path, H.real_name, H.ckey || "no ckey"), telegraph_time)
+	addtimer(CALLBACK(src, PROC_REF(spawn_rune), target, rune_path, H.real_name, H.ckey || "no ckey", WEAKREF(H)), telegraph_time)
 	return TRUE
 
-/datum/action/cooldown/spell/battle_ward/proc/spawn_rune(turf/T, rune_path, caster_name, caster_ckey)
+/datum/action/cooldown/spell/battle_ward/proc/spawn_rune(turf/T, rune_path, caster_name, caster_ckey, datum/weakref/caster_ref)
 	if(T.density)
 		return
 	var/obj/structure/rune_ward/rune = new rune_path(T)
 	rune.owner_name = caster_name
 	rune.owner_ckey = caster_ckey
+	rune.caster_ref = caster_ref
 	rune.max_integrity = 50
 	rune.obj_integrity = 50
 	QDEL_IN(rune, BATTLE_WARD_RUNE_DURATION)
@@ -87,7 +88,7 @@
 		if(RUNE_WARD_CHILL)
 			return /obj/structure/rune_ward/chill
 		if(RUNE_WARD_DAMAGE)
-			return /obj/structure/rune_ward/damage
+			return /obj/structure/rune_ward/damage/battle
 	return null
 
 /datum/action/cooldown/spell/battle_ward/toggle_alt_mode(mob/user)
