@@ -13,6 +13,7 @@
 
 /datum/intent/shield/block
 	name = "block"
+	desc = "Hold your weapon up to block all incoming projectiles that strike within your field of view, at the cost of gradual stamina loss."
 	icon_state = "inblock"
 	tranged = 1 //we can't attack directly with this intent, but we can charge it
 	tshield = 1

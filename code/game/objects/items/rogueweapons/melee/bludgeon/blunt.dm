@@ -699,12 +699,12 @@
 				return list("shrink" = 0.6,"sx" = 5,"sy" = -3,"nx" = -5,"ny" = -2,"wx" = -5,"wy" = -1,"ex" = 3,"ey" = -2,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0,"nturn" = 7,"sturn" = -7,"wturn" = 16,"eturn" = -22,"nflip" = 8,"sflip" = 0,"wflip" = 8,"eflip" = 0)
 
 /obj/item/rogueweapon/mace/maul/steel
-	name = "dwarven maul" //Unobtanium outside of Grudgebearer. Do not change that.
+	name = "dwarven maul" //Unobtanium outside of the Isenban. Do not change that.
 	desc = "An incredibly heavy, oversized hammer. The owner is not compensating, for this maul will do the speaking. \
 	This one has been well balanced, allowing for a weaker wielder to make use of it."
 	icon_state = "dwarfhammer"
 	smeltresult = /obj/item/ingot/steel
-	minstr = 11 // +2STR from Grudgebearer Soldier. Should cover this.
+	minstr = 11 // +2 STR from the Isenban Dreng. Should cover this.
 	wdefense_wbonus = 3 // 5
 	smelt_bar_num = 3 // You'll break my heart.
 	max_integrity = 390
@@ -716,7 +716,7 @@
 	icon_state = "spiky"
 	gripped_intents = list(/datum/intent/maul/spiked, /datum/intent/mace/smash/grand, /datum/intent/mace/sweep, /datum/intent/effect/hobble)
 	wdefense_wbonus = 2 //4
-	minstr = 10 //+1 STR from Grudgebearer Smith. It should be fine.
+	minstr = 10 //+1 STR from the Isenban Warsmith. It should be fine.
 	smelt_bar_num = 3 //Please don't...
 	max_integrity = 370
 

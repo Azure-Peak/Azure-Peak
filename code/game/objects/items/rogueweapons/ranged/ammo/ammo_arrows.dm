@@ -328,7 +328,7 @@
 
 /obj/projectile/bullet/arrow/elemental/frost
 	name = "frost arrow"
-	icon_state = "arrow_proj"
+	icon_state = "arrowfrost_proj"
 
 /obj/projectile/bullet/arrow/elemental/frost/on_hit(atom/target)
 	..()
@@ -498,6 +498,34 @@
 	living_target.visible_message(span_warning("[living_target] is pulled to [caster] by a shimmering tendril!"), span_warning("I'm grabbed by a shimmering tendril!")) // do this before move so the yanking isn't silent for those near the original location. also out the caster in case they're trying to be sneaky about this
 	living_target.forceMove(target_turf)
 	return ..()
+
+//Rope Arrows.
+	//For when you need to get somewhere quickly, but can't exactly afford the Legendary Athletics DLC pack.
+/obj/item/ammo_casing/caseless/rogue/arrow/rope
+	name = "rope arrow"
+	desc = "An arrow with a rope attached to it, made to drop the rope down when fired upwards onto solid flooring."
+	projectile_type = /obj/projectile/bullet/arrow/rope
+	icon_state = "arrow_rope"
+
+/obj/projectile/bullet/arrow/rope
+	name = "rope arrow"
+	icon_state = "arrowrope_proj"
+	ammo_type = /obj/item/ammo_casing/caseless/rogue/arrow/rope
+
+/obj/projectile/bullet/arrow/rope/on_hit(atom/target)
+	..()
+	if(!isturf(target) || !starting) //starting is the starting turf of a projectile
+		return
+	var/turf/hit_turf = target //the turf we actually hit
+	var/turf/source_projection = locate(starting.x, starting.y, hit_turf.z) //we want to get the z level of where the arrow struck in the very likely case we fired it up
+	var/turf/open_space = get_step(hit_turf, get_cardinal_dir(hit_turf, source_projection)) //we move the tile we struck adjacent to the tile from where we fired it from - esentially moving it a tile towards us
+	if(!istype(open_space, /turf/open/transparent/openspace))
+		return
+	var/turf/below_turf = GET_TURF_BELOW(open_space)
+	if(!below_turf || locate(/obj/structure/rope_ladder) in below_turf)
+		return
+	var/obj/structure/rope_ladder/rope = new(below_turf)
+	rope.climb_target = hit_turf
 
 #undef MIN_ARROW_RANGE
 #undef MAX_ARROW_RANGE
