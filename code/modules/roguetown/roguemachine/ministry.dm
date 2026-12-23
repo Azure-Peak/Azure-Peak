@@ -81,10 +81,6 @@ GLOBAL_LIST_INIT(ministry_charters, list(
 		if(notify)
 			to_chat(councillor, span_warning("I must follow the Ten to serve as Minister of the Faith."))
 		return FALSE
-	if(charter == /datum/ministry/orthodoxy && !istype(councillor.patron, /datum/patron/old_god))
-		if(notify)
-			to_chat(councillor, span_warning("I must follow Psydon to serve as Minister of Foreign Affairs."))
-		return FALSE
 	return TRUE
 
 /datum/ministry/proc/grant_training(mob/living/carbon/human/recipient)
