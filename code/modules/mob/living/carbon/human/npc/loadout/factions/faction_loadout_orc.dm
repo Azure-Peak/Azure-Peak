@@ -87,7 +87,9 @@
 	tactics = NPC_TACTICS_TRAINED
 	name = "Orc Warlord"
 	threat_point = THREAT_DEADLY
-	statpack = /datum/npc_statpack/heavy/t3
+	statpack = /datum/npc_statpack/racial_base
+	stat_modifiers = list("strength" = 2, "willpower" = 2, "constitution" = 1)
+	player_statpack = /datum/statpack/physical/trained
 	armor_training = ARMOR_CLASS_HEAVY
 	melee = SKILL_LEVEL_EXPERT
 	brawl = SKILL_LEVEL_EXPERT
@@ -103,6 +105,8 @@
 	threat_point = THREAT_ELITE
 	body = /datum/npc_body/orc/juggernaut
 	statpack = /datum/npc_statpack/heavy/t4
+	stat_modifiers = list("intelligence" = -2, "strength" = 1)
+	player_statpack = null
 	traits = list(TRAIT_BADTRAINER)
 	melee = SKILL_LEVEL_EXPERT
 	skills = list(/datum/skill/combat/wrestling = SKILL_LEVEL_EXPERT)
@@ -118,6 +122,7 @@
 	threat_point = THREAT_ELITE_PLUS
 	statpack = /datum/npc_statpack/heavy/t4
 	stat_modifiers = list("strength" = 1, "perception" = 1, "intelligence" = 1)
+	player_statpack = null
 	ai_controller = /datum/ai_controller/human_npc/caster/melee
 	loadouts = list(
 		/datum/npc_loadout/kit/graggar_knight_flavor,

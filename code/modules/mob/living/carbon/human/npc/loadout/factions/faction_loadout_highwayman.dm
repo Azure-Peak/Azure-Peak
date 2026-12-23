@@ -128,7 +128,7 @@
 
 /datum/npc_archetype/highwayman/caster
 	abstract_type = /datum/npc_archetype/highwayman/caster
-	threat_point = THREAT_DANGEROUS
+	threat_point = THREAT_HIGH + THREAT_CASTER_PREMIUM
 	statpack = /datum/npc_statpack/caster/t1
 	armor_training = ARMOR_CLASS_LIGHT
 	ai_controller = /datum/ai_controller/human_npc/caster
@@ -197,7 +197,7 @@
 	tactics = NPC_TACTICS_TRAINED
 	name = "Highwayman Magister"
 	job = "Highwayman Magister"
-	threat_point = THREAT_DEADLY
+	threat_point = THREAT_DANGEROUS_PLUS + THREAT_CASTER_PREMIUM
 	statpack = /datum/npc_statpack/caster/t2
 	magic = SKILL_LEVEL_EXPERT
 	loadouts = list(
@@ -214,7 +214,7 @@
 
 /datum/npc_archetype/highwayman/spellblade
 	abstract_type = /datum/npc_archetype/highwayman/spellblade
-	threat_point = THREAT_DANGEROUS + THREAT_SPELLBLADE_PREMIUM
+	threat_point = THREAT_TOUGH + THREAT_CASTER_PREMIUM + THREAT_SPELLBLADE_PREMIUM
 	statpack = /datum/npc_statpack/spellblade/t2
 	armor_training = ARMOR_CLASS_LIGHT
 	melee = SKILL_LEVEL_JOURNEYMAN
@@ -265,20 +265,56 @@
 	)
 
 /datum/npc_archetype/highwayman/spellblade/champion
+	abstract_type = /datum/npc_archetype/highwayman/spellblade/champion
 	tactics = NPC_TACTICS_TRAINED
 	name = "Highwayman Spellblade Champion"
 	job = "Highwayman Spellblade Champion"
-	threat_point = THREAT_DEADLY + THREAT_SPELLBLADE_PREMIUM
+	threat_point = THREAT_DANGEROUS + THREAT_CASTER_PREMIUM + THREAT_SPELLBLADE_PREMIUM
 	statpack = /datum/npc_statpack/spellblade/t3
 	armor_training = ARMOR_CLASS_MEDIUM
 	melee = SKILL_LEVEL_EXPERT
 	magic = SKILL_LEVEL_EXPERT
+
+/datum/npc_archetype/highwayman/spellblade/champion/mixed
+	variants = list(
+		/datum/npc_archetype/highwayman/spellblade/champion/blade = 2,
+		/datum/npc_archetype/highwayman/spellblade/champion/phalangite = 2,
+		/datum/npc_archetype/highwayman/spellblade/champion/macebearer = 2,
+		/datum/npc_archetype/highwayman/spellblade/champion/spellfist = 2,
+	)
+
+/datum/npc_archetype/highwayman/spellblade/champion/blade
+	name = "Highwayman Spellblade Champion (Blade)"
+	loadouts = list(
+		/datum/npc_loadout/kit/bandit_flavor,
+		/datum/npc_loadout/kit/spellblade/blade,
+		/datum/npc_loadout/kit/spellblade_champion,
+		/datum/npc_loadout/weapon/spellblade_boss/blade,
+	)
+
+/datum/npc_archetype/highwayman/spellblade/champion/phalangite
+	name = "Highwayman Spellblade Champion (Phalangite)"
+	loadouts = list(
+		/datum/npc_loadout/kit/bandit_flavor,
+		/datum/npc_loadout/kit/spellblade/phalangite,
+		/datum/npc_loadout/kit/spellblade_champion,
+		/datum/npc_loadout/weapon/spellblade_boss/phalangite,
+	)
+
+/datum/npc_archetype/highwayman/spellblade/champion/macebearer
+	name = "Highwayman Spellblade Champion (Macebearer)"
+	loadouts = list(
+		/datum/npc_loadout/kit/bandit_flavor,
+		/datum/npc_loadout/kit/spellblade/macebearer,
+		/datum/npc_loadout/kit/spellblade_champion,
+		/datum/npc_loadout/weapon/spellblade_boss/macebearer,
+	)
+
+/datum/npc_archetype/highwayman/spellblade/champion/spellfist
+	name = "Highwayman Spellblade Champion (Spellfist)"
 	loadouts = list(
 		/datum/npc_loadout/kit/bandit_flavor,
 		list(
-			/datum/npc_loadout/kit/spellblade/blade = 2,
-			/datum/npc_loadout/kit/spellblade/phalangite = 2,
-			/datum/npc_loadout/kit/spellblade/macebearer = 2,
 			/datum/npc_loadout/kit/spellblade/spellfist/katar/expert = 1,
 			/datum/npc_loadout/kit/spellblade/spellfist/knuckles/expert = 1,
 		),
@@ -374,7 +410,9 @@
 	tactics = NPC_TACTICS_TRAINED
 	abstract_type = /datum/npc_archetype/highwayman/spellblade/boss
 	threat_point = THREAT_ELITE + THREAT_CASTER_PREMIUM + THREAT_SPELLBLADE_PREMIUM
-	statpack = /datum/npc_statpack/spellblade/t4
+	statpack = /datum/npc_statpack/racial_base
+	stat_modifiers = list("strength" = 1, "intelligence" = 1, "perception" = 1, "constitution" = 1, "willpower" = 2)
+	player_statpack = /datum/statpack/physical/tactician
 	armor_training = ARMOR_CLASS_MEDIUM
 	melee = SKILL_LEVEL_EXPERT
 	magic = SKILL_LEVEL_EXPERT
@@ -421,6 +459,8 @@
 /datum/npc_archetype/highwayman/spellblade/boss/spellfist
 	name = "Highwayman Boss Spellblade (Spellfist)"
 	job = "Highwayman Spellfist"
+	stat_modifiers = list("strength" = 2, "willpower" = 1, "constitution" = 2)
+	player_statpack = /datum/statpack/physical/trained
 	brawl = SKILL_LEVEL_EXPERT
 	loadouts = list(
 		/datum/npc_loadout/kit/bandit_flavor,

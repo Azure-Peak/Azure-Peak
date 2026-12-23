@@ -176,7 +176,6 @@
 
 /mob/living/carbon/human/species/hobgoblin/npc
 	ai_controller = /datum/ai_controller/human_npc
-	dodgetime = 20
 
 /mob/living/carbon/human/species/hobgoblin/npc/ambush
 	threat_point = THREAT_MODERATE

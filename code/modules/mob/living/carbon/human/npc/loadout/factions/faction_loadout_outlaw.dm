@@ -14,8 +14,8 @@
 	skills = list(
 		/datum/skill/combat/swords = SKILL_LEVEL_EXPERT,
 		/datum/skill/combat/knives = SKILL_LEVEL_EXPERT,
-		/datum/skill/combat/shields = SKILL_LEVEL_EXPERT,
-		/datum/skill/combat/wrestling = SKILL_LEVEL_EXPERT,
+		/datum/skill/combat/shields = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/combat/wrestling = SKILL_LEVEL_JOURNEYMAN,
 	)
 	loadouts = list(
 		/datum/npc_loadout/armor/light/outlaw/duelist,
@@ -41,7 +41,9 @@
 /datum/npc_archetype/outlaw/tank
 	name = "Outlaw Bulwark"
 	body = /datum/npc_body/northern_commoner/outlaw/tank
-	statpack = /datum/npc_statpack/heavy/t4
+	statpack = /datum/npc_statpack/racial_base
+	stat_modifiers = list("strength" = 2, "willpower" = 2, "constitution" = 1)
+	player_statpack = /datum/statpack/physical/trained
 	armor_training = ARMOR_CLASS_HEAVY
 	skills = list(
 		/datum/skill/combat/maces = SKILL_LEVEL_EXPERT,
@@ -56,7 +58,9 @@
 /datum/npc_archetype/outlaw/pugilist
 	name = "Outlaw Pugilist"
 	body = /datum/npc_body/northern_commoner/outlaw/pugilist
-	statpack = /datum/npc_statpack/pugilist/t4
+	statpack = /datum/npc_statpack/racial_base
+	stat_modifiers = list("strength" = 2, "willpower" = 2, "constitution" = 1)
+	player_statpack = /datum/statpack/physical/trained
 	patron = list(
 		/datum/patron/old_god,
 		/datum/patron/divine/ravox,
@@ -78,10 +82,69 @@
 		/datum/npc_loadout/kit/outlaw_satchel,
 	)
 
+/datum/npc_archetype/outlaw/battlemaster
+	abstract_type = /datum/npc_archetype/outlaw/battlemaster
+	body = /datum/npc_body/northern_commoner/outlaw/battlemaster
+	statpack = /datum/npc_statpack/racial_base
+	stat_modifiers = list("strength" = 2, "willpower" = 1, "constitution" = 2)
+	player_statpack = /datum/statpack/physical/trained
+	armor_training = ARMOR_CLASS_MEDIUM
+	athletics = SKILL_LEVEL_JOURNEYMAN
+
+/datum/npc_archetype/outlaw/battlemaster/mixed
+	name = "Outlaw Battlemaster"
+	variants = list(
+		/datum/npc_archetype/outlaw/battlemaster/sword = 1,
+		/datum/npc_archetype/outlaw/battlemaster/mace = 1,
+		/datum/npc_archetype/outlaw/battlemaster/spear = 1,
+	)
+
+/datum/npc_archetype/outlaw/battlemaster/sword
+	name = "Outlaw Battlemaster (Sword)"
+	skills = list(
+		/datum/skill/combat/swords = SKILL_LEVEL_EXPERT,
+		/datum/skill/combat/shields = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/combat/wrestling = SKILL_LEVEL_JOURNEYMAN,
+	)
+	loadouts = list(
+		/datum/npc_loadout/armor/outlaw_battlemaster,
+		/datum/npc_loadout/weapon/outlaw_battlemaster/sword,
+		/datum/npc_loadout/kit/outlaw_satchel,
+	)
+
+/datum/npc_archetype/outlaw/battlemaster/mace
+	name = "Outlaw Battlemaster (Mace)"
+	skills = list(
+		/datum/skill/combat/maces = SKILL_LEVEL_EXPERT,
+		/datum/skill/combat/shields = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/combat/wrestling = SKILL_LEVEL_JOURNEYMAN,
+	)
+	loadouts = list(
+		/datum/npc_loadout/armor/outlaw_battlemaster,
+		/datum/npc_loadout/weapon/outlaw_battlemaster/mace,
+		/datum/npc_loadout/kit/outlaw_satchel,
+	)
+
+/datum/npc_archetype/outlaw/battlemaster/spear
+	name = "Outlaw Battlemaster (Spear)"
+	skills = list(
+		/datum/skill/combat/polearms = SKILL_LEVEL_EXPERT,
+		/datum/skill/combat/swords = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/combat/wrestling = SKILL_LEVEL_JOURNEYMAN,
+	)
+	loadouts = list(
+		/datum/npc_loadout/armor/outlaw_battlemaster,
+		/datum/npc_loadout/weapon/outlaw_battlemaster/spear,
+		/datum/npc_loadout/kit/outlaw_satchel,
+	)
+
 /datum/npc_archetype/outlaw/thespian
 	abstract_type = /datum/npc_archetype/outlaw/thespian
 	job = "Thespian-Errant"
 	body = /datum/npc_body/northern_commoner/outlaw/thespian
+	statpack = /datum/npc_statpack/racial_base
+	stat_modifiers = list("strength" = 1, "willpower" = 3, "constitution" = 2, "speed" = -2)
+	player_statpack = /datum/statpack/physical/trained
 	melee = SKILL_LEVEL_JOURNEYMAN
 	athletics = SKILL_LEVEL_JOURNEYMAN
 	survival = SKILL_LEVEL_JOURNEYMAN
@@ -99,6 +162,8 @@
 /datum/npc_archetype/outlaw/thespian/thespian
 	name = "Thespian-Errant (Thespian)"
 	statpack = /datum/npc_statpack/light/t4
+	stat_modifiers = null
+	player_statpack = null
 	traits = list(TRAIT_BADTRAINER, TRAIT_STEELHEARTED, TRAIT_BLOOD_RESISTANCE, TRAIT_DODGEEXPERT)
 	skills = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT)
 	loadouts = list(
@@ -109,7 +174,6 @@
 
 /datum/npc_archetype/outlaw/thespian/gladiator
 	name = "Thespian-Errant (Gladiator)"
-	statpack = /datum/npc_statpack/line/t4
 	traits = list(TRAIT_BADTRAINER, TRAIT_STEELHEARTED, TRAIT_BLOOD_RESISTANCE, TRAIT_NOPAINSTUN)
 	skills = list(
 		/datum/skill/combat/axes = SKILL_LEVEL_EXPERT,
@@ -124,7 +188,6 @@
 
 /datum/npc_archetype/outlaw/thespian/shieldbearer
 	name = "Thespian-Errant (Shieldbearer)"
-	statpack = /datum/npc_statpack/line/t4
 	armor_training = ARMOR_CLASS_MEDIUM
 	skills = list(
 		/datum/skill/combat/polearms = SKILL_LEVEL_EXPERT,
@@ -138,7 +201,6 @@
 
 /datum/npc_archetype/outlaw/thespian/bulwark
 	name = "Thespian-Errant (Bulwark)"
-	statpack = /datum/npc_statpack/heavy/t4
 	armor_training = ARMOR_CLASS_HEAVY
 	skills = list(
 		/datum/skill/combat/maces = SKILL_LEVEL_EXPERT,
@@ -156,7 +218,9 @@
 	abstract_type = /datum/npc_archetype/outlaw/paladin
 	job = "Fallen Paladin"
 	body = /datum/npc_body/northern_commoner/outlaw/paladin
-	statpack = /datum/npc_statpack/line/t4
+	statpack = /datum/npc_statpack/racial_base
+	stat_modifiers = list("strength" = 2, "constitution" = 2, "willpower" = 1)
+	player_statpack = /datum/statpack/physical/trained
 	armor_training = ARMOR_CLASS_MEDIUM
 	melee = SKILL_LEVEL_JOURNEYMAN
 	athletics = SKILL_LEVEL_JOURNEYMAN
@@ -248,6 +312,10 @@
 	voice = /datum/npc_voice/bandit
 	voicepacks = list(list(/datum/voicepack/male/warrior, /datum/voicepack/female/warrior))
 
+/datum/npc_body/northern_commoner/outlaw/battlemaster
+	voice = /datum/npc_voice/bandit
+	voicepacks = list(list(/datum/voicepack/male/warrior, /datum/voicepack/female/warrior))
+
 /datum/npc_body/northern_commoner/outlaw/thespian
 	voice = /datum/npc_voice/bandit
 	voicepacks = list(list(/datum/voicepack/male/warrior, /datum/voicepack/female/warrior))
@@ -332,6 +400,50 @@
 	beltr = /obj/item/flashlight/flare/torch/lantern/prelit
 	r_hand = /obj/item/rogueweapon/mace/steel
 	l_hand = /obj/item/rogueweapon/shield/tower
+
+/datum/npc_loadout/armor/outlaw_battlemaster
+	head = list(
+		/obj/item/clothing/head/roguetown/helmet/sallet/iron = 1,
+		/obj/item/clothing/head/roguetown/helmet/kettle/iron = 1,
+		/obj/item/clothing/head/roguetown/helmet/bascinet/iron = 1,
+	)
+	neck = /obj/item/clothing/neck/roguetown/chaincoif/iron
+	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson
+	armor = list(
+		/obj/item/clothing/suit/roguetown/armor/chainmail/hauberk/iron = 50,
+		/obj/item/clothing/suit/roguetown/armor/plate/cuirass/iron = 50,
+	)
+	wrists = /obj/item/clothing/wrists/roguetown/bracers/iron
+	pants = /obj/item/clothing/under/roguetown/chainlegs/iron
+	shoes = /obj/item/clothing/shoes/roguetown/boots/leather/reinforced
+	gloves = /obj/item/clothing/gloves/roguetown/chain/iron
+	cloak = /obj/item/clothing/cloak/raincloak/furcloak/brown
+	belt = /obj/item/storage/belt/rogue/leather
+
+/datum/npc_loadout/weapon/outlaw_battlemaster
+	abstract_type = /datum/npc_loadout/weapon/outlaw_battlemaster
+	beltr = /obj/item/flashlight/flare/torch/lantern/prelit
+
+/datum/npc_loadout/weapon/outlaw_battlemaster/sword
+	beltl = /obj/item/rogueweapon/sword/short
+	weapons = list(
+		list(/obj/item/rogueweapon/sword, /obj/item/rogueweapon/shield/heater),
+		list(/obj/item/rogueweapon/sword/long),
+	)
+
+/datum/npc_loadout/weapon/outlaw_battlemaster/mace
+	beltl = /obj/item/rogueweapon/mace/warhammer/steel
+	weapons = list(
+		list(/obj/item/rogueweapon/mace/steel, /obj/item/rogueweapon/shield/heater),
+		list(/obj/item/rogueweapon/mace/goden/steel),
+	)
+
+/datum/npc_loadout/weapon/outlaw_battlemaster/spear
+	beltl = /obj/item/rogueweapon/sword/short
+	weapons = list(
+		list(/obj/item/rogueweapon/spear/billhook),
+		list(/obj/item/rogueweapon/spear/partizan),
+	)
 
 /datum/npc_loadout/armor/thespian
 	abstract_type = /datum/npc_loadout/armor/thespian
