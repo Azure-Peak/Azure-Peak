@@ -109,7 +109,7 @@
 	npc_archetype = /datum/npc_archetype/highwayman/spellblade/spellfist
 
 /mob/living/carbon/human/species/human/northern/highwayman/spellblade/champion
-	npc_archetype = /datum/npc_archetype/highwayman/spellblade/champion
+	npc_archetype = /datum/npc_archetype/highwayman/spellblade/champion/mixed
 	threat_point = THREAT_DANGEROUS + THREAT_CASTER_PREMIUM + THREAT_SPELLBLADE_PREMIUM
 
 /mob/living/carbon/human/species/human/northern/highwayman/spellblade/boss

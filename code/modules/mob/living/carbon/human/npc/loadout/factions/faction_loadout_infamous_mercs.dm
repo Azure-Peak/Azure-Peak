@@ -1144,10 +1144,12 @@
 	traits = list(TRAIT_DUALWIELDER)
 	r_hand = /obj/item/rogueweapon/sword/sabre/shamshir
 	l_hand = /obj/item/rogueweapon/sword/sabre/shamshir
+	beltl = /obj/item/rogueweapon/sword/sabre
 
 /datum/npc_loadout/weapon/almah/blade/marlin
 	r_hand = /obj/item/rogueweapon/sword/long/marlin
 	l_hand = /obj/item/rogueweapon/shield/tower/raneshen
+	beltl = /obj/item/rogueweapon/sword/sabre
 
 /datum/npc_loadout/weapon/almah/phalangite
 	abstract_type = /datum/npc_loadout/weapon/almah/phalangite
@@ -1169,23 +1171,28 @@
 
 /datum/npc_loadout/weapon/almah/macebearer/mace
 	r_hand = /obj/item/rogueweapon/mace/steel
+	beltl = /obj/item/rogueweapon/mace/steel
 
 /datum/npc_loadout/weapon/almah/macebearer/warhammer
 	r_hand = /obj/item/rogueweapon/mace/warhammer/steel
 	l_hand = /obj/item/rogueweapon/shield/tower/raneshen
+	beltl = /obj/item/rogueweapon/mace/steel
 
 /datum/npc_loadout/weapon/almah/macebearer/goden
 	r_hand = /obj/item/rogueweapon/mace/goden/steel
 	backl = /obj/item/rogueweapon/scabbard/gwstrap
+	beltl = /obj/item/rogueweapon/mace/steel
 
 /datum/npc_loadout/weapon/almah/macebearer/battle_axe
 	skills = list(/datum/skill/combat/axes = SKILL_LEVEL_EXPERT)
 	r_hand = /obj/item/rogueweapon/stoneaxe/battle
+	beltl = /obj/item/rogueweapon/stoneaxe/woodcut/steel
 
 /datum/npc_loadout/weapon/almah/macebearer/greataxe
 	skills = list(/datum/skill/combat/axes = SKILL_LEVEL_EXPERT)
 	r_hand = /obj/item/rogueweapon/greataxe/steel
 	backl = /obj/item/rogueweapon/scabbard/gwstrap
+	beltl = /obj/item/rogueweapon/stoneaxe/woodcut/steel
 
 /datum/npc_loadout/kit/sahir
 	abstract_type = /datum/npc_loadout/kit/sahir
@@ -1921,10 +1928,12 @@
 	skills = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT)
 	backr = /obj/item/rogueweapon/scabbard/gwstrap
 	r_hand = /obj/item/rogueweapon/greatsword/elvish
+	beltl = /obj/item/rogueweapon/sword/long
 
 /datum/npc_loadout/weapon/blackoak_guardian/longsword
 	skills = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT)
 	r_hand = /obj/item/rogueweapon/sword/long/elvish
+	beltl = /obj/item/rogueweapon/sword/long
 
 /datum/npc_loadout/weapon/blackoak_adept
 	abstract_type = /datum/npc_loadout/weapon/blackoak_adept
@@ -1942,15 +1951,18 @@
 
 /datum/npc_loadout/weapon/blackoak_adept/blade/longsword
 	r_hand = /obj/item/rogueweapon/sword/long/elvish
-	l_hand = /obj/item/rogueweapon/shield/wood
+	l_hand = /obj/item/rogueweapon/shield/heater
+	beltl = /obj/item/rogueweapon/sword/long
 
 /datum/npc_loadout/weapon/blackoak_adept/blade/sabre
 	r_hand = /obj/item/rogueweapon/sword/sabre/elf
-	l_hand = /obj/item/rogueweapon/shield/wood
+	l_hand = /obj/item/rogueweapon/shield/heater
+	beltl = /obj/item/rogueweapon/sword/sabre
 
 /datum/npc_loadout/weapon/blackoak_adept/blade/curveblade
 	r_hand = /obj/item/rogueweapon/greatsword/elvish
 	backr = /obj/item/rogueweapon/scabbard/gwstrap
+	beltl = /obj/item/rogueweapon/sword/long
 
 /datum/npc_loadout/weapon/blackoak_adept/phalangite
 	spellblade_chant = "phalangite"
@@ -1965,25 +1977,30 @@
 
 /datum/npc_loadout/weapon/blackoak_adept/macebearer/mace
 	r_hand = /obj/item/rogueweapon/mace/steel
-	l_hand = /obj/item/rogueweapon/shield/wood
+	l_hand = /obj/item/rogueweapon/shield/heater
+	beltl = /obj/item/rogueweapon/mace/steel
 
 /datum/npc_loadout/weapon/blackoak_adept/macebearer/warhammer
 	r_hand = /obj/item/rogueweapon/mace/warhammer/steel
-	l_hand = /obj/item/rogueweapon/shield/wood
+	l_hand = /obj/item/rogueweapon/shield/heater
+	beltl = /obj/item/rogueweapon/mace/steel
 
 /datum/npc_loadout/weapon/blackoak_adept/macebearer/goden
 	r_hand = /obj/item/rogueweapon/mace/goden/steel
 	backr = /obj/item/rogueweapon/scabbard/gwstrap
+	beltl = /obj/item/rogueweapon/mace/steel
 
 /datum/npc_loadout/weapon/blackoak_adept/macebearer/battle_axe
 	skills = list(/datum/skill/combat/axes = SKILL_LEVEL_EXPERT)
 	r_hand = /obj/item/rogueweapon/stoneaxe/battle
-	l_hand = /obj/item/rogueweapon/shield/wood
+	l_hand = /obj/item/rogueweapon/shield/heater
+	beltl = /obj/item/rogueweapon/stoneaxe/woodcut/steel
 
 /datum/npc_loadout/weapon/blackoak_adept/macebearer/greataxe
 	skills = list(/datum/skill/combat/axes = SKILL_LEVEL_EXPERT)
 	r_hand = /obj/item/rogueweapon/greataxe/steel
 	backr = /obj/item/rogueweapon/scabbard/gwstrap
+	beltl = /obj/item/rogueweapon/stoneaxe/woodcut/steel
 
 /datum/npc_loadout/weapon/blackoak_ranger
 	r_hand = /obj/item/rogueweapon/sword/short/elvish

@@ -265,6 +265,7 @@
 	)
 
 /datum/npc_archetype/highwayman/spellblade/champion
+	abstract_type = /datum/npc_archetype/highwayman/spellblade/champion
 	tactics = NPC_TACTICS_TRAINED
 	name = "Highwayman Spellblade Champion"
 	job = "Highwayman Spellblade Champion"
@@ -273,12 +274,47 @@
 	armor_training = ARMOR_CLASS_MEDIUM
 	melee = SKILL_LEVEL_EXPERT
 	magic = SKILL_LEVEL_EXPERT
+
+/datum/npc_archetype/highwayman/spellblade/champion/mixed
+	variants = list(
+		/datum/npc_archetype/highwayman/spellblade/champion/blade = 2,
+		/datum/npc_archetype/highwayman/spellblade/champion/phalangite = 2,
+		/datum/npc_archetype/highwayman/spellblade/champion/macebearer = 2,
+		/datum/npc_archetype/highwayman/spellblade/champion/spellfist = 2,
+	)
+
+/datum/npc_archetype/highwayman/spellblade/champion/blade
+	name = "Highwayman Spellblade Champion (Blade)"
+	loadouts = list(
+		/datum/npc_loadout/kit/bandit_flavor,
+		/datum/npc_loadout/kit/spellblade/blade,
+		/datum/npc_loadout/kit/spellblade_champion,
+		/datum/npc_loadout/weapon/spellblade_boss/blade,
+	)
+
+/datum/npc_archetype/highwayman/spellblade/champion/phalangite
+	name = "Highwayman Spellblade Champion (Phalangite)"
+	loadouts = list(
+		/datum/npc_loadout/kit/bandit_flavor,
+		/datum/npc_loadout/kit/spellblade/phalangite,
+		/datum/npc_loadout/kit/spellblade_champion,
+		/datum/npc_loadout/weapon/spellblade_boss/phalangite,
+	)
+
+/datum/npc_archetype/highwayman/spellblade/champion/macebearer
+	name = "Highwayman Spellblade Champion (Macebearer)"
+	loadouts = list(
+		/datum/npc_loadout/kit/bandit_flavor,
+		/datum/npc_loadout/kit/spellblade/macebearer,
+		/datum/npc_loadout/kit/spellblade_champion,
+		/datum/npc_loadout/weapon/spellblade_boss/macebearer,
+	)
+
+/datum/npc_archetype/highwayman/spellblade/champion/spellfist
+	name = "Highwayman Spellblade Champion (Spellfist)"
 	loadouts = list(
 		/datum/npc_loadout/kit/bandit_flavor,
 		list(
-			/datum/npc_loadout/kit/spellblade/blade = 2,
-			/datum/npc_loadout/kit/spellblade/phalangite = 2,
-			/datum/npc_loadout/kit/spellblade/macebearer = 2,
 			/datum/npc_loadout/kit/spellblade/spellfist/katar/expert = 1,
 			/datum/npc_loadout/kit/spellblade/spellfist/knuckles/expert = 1,
 		),

@@ -1,8 +1,14 @@
 /mob/living/carbon/human/species/skeleton/npc/notorious
 	threat_point = THREAT_ELITE
 	boss_class = BOSS_CLASS_LICH
-	skel_fragile = FALSE
 	skel_untamable = TRUE
+
+/mob/living/carbon/human/species/skeleton/npc/notorious/Login()
+	. = ..()
+	if(!client)
+		return
+	skel_fragile = FALSE
+	REMOVE_TRAIT(src, TRAIT_CRITICAL_WEAKNESS, TRAIT_GENERIC)
 
 /mob/living/carbon/human/species/skeleton/npc/notorious/lich_knight
 	npc_archetype = /datum/npc_archetype/skeleton/notorious/lich_knight
