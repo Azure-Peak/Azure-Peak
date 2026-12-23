@@ -87,8 +87,20 @@
 	outfit = /datum/outfit/job/roguetown/neophyte/page
 	cmode_music = 'sound/music/combat_holy.ogg'
 	category_tags = list(CTAG_NEOPHYTE)
-	traits_applied = list(TRAIT_SQUIRE_REPAIR, TRAIT_STEELHEARTED, TRAIT_COMBAT_JMAN, TRAIT_NOSHIELDS)
+	traits_applied = list(TRAIT_SQUIRE_REPAIR, TRAIT_COMBAT_JMAN, TRAIT_NOSHIELDS)
 	maximum_possible_slots = 1 // one is enough, they wouldn't send too many newbies to the front, the other two don't add to the deathball
+	subclass_choices = list(
+		/datum/class_choice/page_path,
+		/datum/class_choice/page_templar_weapon,
+		/datum/class_choice/page_disciple_weapon,
+		/datum/class_choice/instrument/page,
+		/datum/class_choice/page_boon/adjudicator,
+		/datum/class_choice/page_boon/disciple,
+		/datum/class_choice/page_boon/disciple_unarmed,
+		/datum/class_choice/page_boon/confessor,
+		/datum/class_choice/page_boon/chasseur,
+		/datum/class_choice/page_boon/psyaltrist,
+	)
 	subclass_stats = list(
 		STATKEY_STR = 1,
 		STATKEY_SPD = 2,
@@ -98,6 +110,8 @@
 	subclass_skills = list(
 		/datum/skill/combat/swords = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/combat/maces = SKILL_LEVEL_APPRENTICE,
+		/datum/skill/combat/wrestling = SKILL_LEVEL_APPRENTICE,
+		/datum/skill/combat/unarmed = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/combat/knives = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/magic/holy = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/misc/climbing = SKILL_LEVEL_APPRENTICE,
@@ -119,10 +133,8 @@
 	shirt = /obj/item/clothing/suit/roguetown/shirt/undershirt/priest
 	belt = /obj/item/storage/belt/rogue/leather/rope/upgraded
 	shoes = /obj/item/clothing/shoes/roguetown/sandals
-	beltl = /obj/item/rogueweapon/huntingknife/idagger/steel/silver
 	beltr = /obj/item/flashlight/flare/torch/lantern
-	backl = /obj/item/storage/backpack/rogue/satchel
-	backr = /obj/item/rogueweapon/sword/long/cleric
+	backr = /obj/item/storage/backpack/rogue/satchel
 	neck = /obj/item/clothing/neck/roguetown/psicross/silver
 	armor = /obj/item/clothing/suit/roguetown/armor/plate/cuirass/fencer/ornate
 	pants = /obj/item/clothing/under/roguetown/heavy_leather_pants/otavan
@@ -135,33 +147,189 @@
 		/obj/item/inqarticles/inqslip_kit = 1,
 	)
 
-	// ALL THE D's!
-	var/devious = "Devious (+1 LUC)"
-	var/devoted = "Devoted (T1 Miracles)"
-	var/defying = "Defying (Deathless, -1 LUC)"
-	var/determined = "Determined (Enduring, -1 LUC)"
-	var/dexterous = "Dexterous (Dodge Expert, -1 LUC)"
-
-	var/choice = tgui_input_list(H, "Choose your path.", "PSYDON PROVIDES", list(devious, devoted, defying, determined, dexterous))
-	if(choice == devious)
-		H.change_stat(STATKEY_LCK, 1)
-	else if(choice == devoted)
-		var/datum/devotion/C = new /datum/devotion(H, H.patron)
-		C.grant_miracles(H, cleric_tier = CLERIC_T1, passive_gain = CLERIC_REGEN_DEVOTEE, devotion_limit = CLERIC_REQ_1)
-	else if(choice == defying)
-		ADD_TRAIT(H, TRAIT_DEATHLESS, JOB_TRAIT)
-		H.change_stat(STATKEY_LCK, -1)
-	else if(choice == determined)
-		ADD_TRAIT(H, TRAIT_NOPAINSTUN, JOB_TRAIT)
-		H.change_stat(STATKEY_LCK, -1)
-	else if(choice == dexterous)
-		ADD_TRAIT(H, TRAIT_DODGEEXPERT, JOB_TRAIT)
-		H.change_stat(STATKEY_LCK, -1)
-	else
-		var/datum/devotion/C = new /datum/devotion(H, H.patron)
-		C.grant_miracles(H, cleric_tier = CLERIC_T1, passive_gain = CLERIC_REGEN_DEVOTEE, devotion_limit = CLERIC_REQ_1)
 	if(H.mind)
 		SStreasury.give_money_account(ECONOMIC_LOWER_MIDDLE_CLASS, H, "Inquisition Funding.")
+
+/datum/class_choice/page_path
+	name = "Path"
+	desc = "WHOSE EXAMPLE DO YOU FOLLOW?"
+	options = list(
+		"Adjudicator" = list(
+			"desc" = "Adjudicator's Arms",
+		),
+		"Disciple" = list(
+			"desc" = "Fists, Knuckledusters or Katar",
+		),
+		"Confessor" = list(
+			"desc" = "Slurbow & Combat Knife",
+			"skills" = list(/datum/skill/combat/crossbows = SKILL_LEVEL_JOURNEYMAN),
+			"r_hand" = /obj/item/rogueweapon/huntingknife/combat/silver,
+			"backl" = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/slurbow,
+			"beltl" = /obj/item/quiver/bolt/light,
+		),
+		"Chasseur" = list(
+			"desc" = "Crossbow",
+			"skills" = list(/datum/skill/combat/crossbows = SKILL_LEVEL_JOURNEYMAN),
+			"backl" = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow,
+			"beltl" = /obj/item/quiver/bolt/standard,
+		),
+		"Psyaltrist" = list(
+			"desc" = "Instrument & Combat Knife",
+			"skills" = list(/datum/skill/misc/music = SKILL_LEVEL_APPRENTICE),
+			"beltl" = /obj/item/rogueweapon/huntingknife/combat/silver,
+		),
+	)
+
+/datum/class_choice/page_templar_weapon
+	name = "Weapon"
+	desc = "TAKE UP PSYDON'S ARMS."
+	requires = list("Path" = "Adjudicator")
+	options = list(
+		"Anointed Longsword" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_JOURNEYMAN),
+			"r_hand" = /obj/item/rogueweapon/sword/long/cleric,
+			"beltl" = /obj/item/rogueweapon/scabbard/sword,
+		),
+		"Iron Broadsword" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_JOURNEYMAN),
+			"r_hand" = /obj/item/rogueweapon/sword/long/broadsword,
+			"beltl" = /obj/item/rogueweapon/scabbard/sword,
+		),
+		"Iron Greatsword" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_JOURNEYMAN),
+			"r_hand" = /obj/item/rogueweapon/greatsword/iron,
+			"backl" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+		"Iron Executioner's Sword" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_JOURNEYMAN),
+			"r_hand" = /obj/item/rogueweapon/sword/long/exe,
+			"beltl" = /obj/item/rogueweapon/scabbard/sword,
+		),
+		"Iron Axe" = list(
+			"skills" = list(/datum/skill/combat/axes = SKILL_LEVEL_JOURNEYMAN),
+			"r_hand" = /obj/item/rogueweapon/stoneaxe/woodcut,
+		),
+		"Whip" = list(
+			"skills" = list(/datum/skill/combat/whipsflails = SKILL_LEVEL_JOURNEYMAN),
+			"r_hand" = /obj/item/rogueweapon/whip,
+		),
+		"Iron Flail" = list(
+			"skills" = list(/datum/skill/combat/whipsflails = SKILL_LEVEL_JOURNEYMAN),
+			"r_hand" = /obj/item/rogueweapon/flail,
+		),
+		"Iron Mace" = list(
+			"skills" = list(/datum/skill/combat/maces = SKILL_LEVEL_JOURNEYMAN),
+			"r_hand" = /obj/item/rogueweapon/mace,
+		),
+		"Maul" = list(
+			"skills" = list(/datum/skill/combat/maces = SKILL_LEVEL_JOURNEYMAN),
+			"r_hand" = /obj/item/rogueweapon/mace/maul,
+			"backl" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+		"Iron Ji + Iron Arming Sword" = list(
+			"skills" = list(/datum/skill/combat/polearms = SKILL_LEVEL_JOURNEYMAN),
+			"r_hand" = /obj/item/rogueweapon/halberd/ji/iron,
+			"l_hand" = /obj/item/rogueweapon/sword/iron,
+			"backl" = /obj/item/rogueweapon/scabbard/gwstrap,
+			"beltl" = /obj/item/rogueweapon/scabbard/sword,
+		),
+		"Iron Spear + Iron Mace" = list(
+			"skills" = list(/datum/skill/combat/polearms = SKILL_LEVEL_JOURNEYMAN),
+			"r_hand" = /obj/item/rogueweapon/spear,
+			"l_hand" = /obj/item/rogueweapon/mace,
+			"backl" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+		"Iron Greataxe + Iron Shortsword" = list(
+			"skills" = list(/datum/skill/combat/axes = SKILL_LEVEL_JOURNEYMAN),
+			"r_hand" = /obj/item/rogueweapon/greataxe,
+			"l_hand" = /obj/item/rogueweapon/sword/short/iron,
+			"backl" = /obj/item/rogueweapon/scabbard/gwstrap,
+			"beltl" = /obj/item/rogueweapon/scabbard/sword,
+		),
+	)
+
+/datum/class_choice/page_disciple_weapon
+	name = "Disciple's Arms"
+	desc = "TAKE UP PSYDON'S ARMS."
+	requires = list("Path" = "Disciple")
+	options = list(
+		"Unarmed" = list(
+			"desc" = "Expert Pugilist & Weaponless",
+			"skills" = list(/datum/skill/combat/unarmed = SKILL_LEVEL_JOURNEYMAN),
+			"traits" = list(TRAIT_CIVILIZEDBARBARIAN, TRAIT_WEAPONLESS),
+			"gloves" = /obj/item/clothing/gloves/roguetown/bandages/pugilist,
+		),
+		"Knuckledusters" = list(
+			"skills" = list(/datum/skill/combat/unarmed = SKILL_LEVEL_JOURNEYMAN),
+			"gloves" = /obj/item/clothing/gloves/roguetown/knuckles,
+		),
+		"Katar" = list(
+			"skills" = list(/datum/skill/combat/unarmed = SKILL_LEVEL_JOURNEYMAN),
+			"r_hand" = /obj/item/rogueweapon/katar,
+		),
+	)
+
+/datum/class_choice/instrument/page
+	desc = "TAKE UP PSYDON'S SOLEMNITY."
+	slot = "backl"
+	requires = list("Path" = "Psyaltrist")
+
+// ALL THE D's! Using Ansari's new system thingy down there, it changes dynamically and is VERY COOL!!!!
+/datum/class_choice/page_boon
+	desc = "PSYDON PROVIDES."
+	var/list/boons // the first one is the fallback if the player never answers, lets hope this doesn't break on DC
+
+/datum/class_choice/page_boon/New()
+	. = ..()
+	var/static/list/all_boons = list(
+		"Devoted" = list("desc" = "T1 Miracles"),
+		"Devious" = list("stats" = list(STATKEY_LCK = 2)),
+		"Determined" = list("traits" = list(TRAIT_NOPAINSTUN), "stats" = list(STATKEY_LCK = -1)),
+		"Daring" = list("traits" = list(TRAIT_MEDIUMARMOR), "stats" = list(STATKEY_LCK = -1)),
+		"Dexterous" = list("traits" = list(TRAIT_DODGEEXPERT), "stats" = list(STATKEY_LCK = -1)),
+		"Decker" = list("traits" = list(TRAIT_CIVILIZEDBARBARIAN), "stats" = list(STATKEY_LCK = -1)),
+		"Drifter" = list("traits" = list(TRAIT_PERFECT_TRACKER), "stats" = list(STATKEY_LCK = -1)),
+	)
+	options = list()
+	for(var/boon in boons)
+		options[boon] = all_boons[boon]
+
+/datum/class_choice/page_boon/adjudicator
+	name = "Adjudicator's Boon"
+	requires = list("Path" = "Adjudicator")
+	boons = list("Devoted", "Determined", "Devious")
+
+/datum/class_choice/page_boon/disciple
+	name = "Disciple's Boon"
+	requires = list("Path" = "Disciple", "Disciple's Arms" = list("Knuckledusters", "Katar"))
+	boons = list("Devoted", "Decker", "Determined", "Devious")
+
+// Unarmed already gets Expert Pugilist, so no Decker here
+/datum/class_choice/page_boon/disciple_unarmed
+	name = "Brawler's Boon"
+	requires = list("Path" = "Disciple", "Disciple's Arms" = "Unarmed")
+	boons = list("Devoted", "Determined", "Devious")
+
+/datum/class_choice/page_boon/confessor
+	name = "Confessor's Boon"
+	requires = list("Path" = "Confessor")
+	boons = list("Dexterous", "Drifter", "Devious")
+
+/datum/class_choice/page_boon/chasseur
+	name = "Chasseur's Boon"
+	requires = list("Path" = "Chasseur")
+	boons = list("Determined", "Daring", "Devious")
+
+/datum/class_choice/page_boon/psyaltrist
+	name = "Psyaltrist's Boon"
+	requires = list("Path" = "Psyaltrist")
+	boons = list("Devoted", "Dexterous", "Devious")
+
+/datum/class_choice/page_boon/post_equip(mob/living/carbon/human/H, option)
+	if(option != "Devoted")
+		return
+	var/datum/devotion/C = new /datum/devotion(H, H.patron)
+	C.grant_miracles(H, cleric_tier = CLERIC_T1, passive_gain = CLERIC_REGEN_DEVOTEE, devotion_limit = CLERIC_REQ_1)
 
 /datum/advclass/neophyte/oblate
 	name = "Oblate"
