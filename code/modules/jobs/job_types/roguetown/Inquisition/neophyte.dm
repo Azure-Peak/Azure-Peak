@@ -21,7 +21,7 @@
 		/datum/advclass/neophyte/page,
 		/datum/advclass/neophyte/oblate,
 	)
-	job_traits = list(TRAIT_INQUISITION, TRAIT_HOMESTEAD_EXPERT, TRAIT_COMBAT_JMAN, TRAIT_NOSHIELDS)
+	job_traits = list(TRAIT_INQUISITION, TRAIT_HOMESTEAD_EXPERT) // you are a maid, in essence, deal w/ it
 
 /datum/outfit/job/roguetown/neophyte
 	has_loadout = TRUE
@@ -33,7 +33,7 @@
 	cmode_music = 'sound/music/combat_holy.ogg'
 	category_tags = list(CTAG_NEOPHYTE)
 	virtue_limits = list(/datum/virtue/combat/combat_virtue, /datum/virtue/combat/dualwielder)
-	traits_applied = list(TRAIT_GOODWRITER, TRAIT_KEENEARS, TRAIT_SELF_RELIANCE, TRAIT_JACKOFALLTRADES) // fucking snitch, bro
+	traits_applied = list(TRAIT_GOODWRITER, TRAIT_KEENEARS, TRAIT_SELF_RELIANCE, TRAIT_JACKOFALLTRADES, TRAIT_COMBAT_NONEWSKILLS) // fucking snitch, bro
 	subclass_stats = list(
 		STATKEY_SPD = 2,
 		STATKEY_PER = 1,
@@ -86,7 +86,7 @@
 	outfit = /datum/outfit/job/roguetown/neophyte/page
 	cmode_music = 'sound/music/combat_holy.ogg'
 	category_tags = list(CTAG_NEOPHYTE)
-	traits_applied = list(TRAIT_SQUIRE_REPAIR)
+	traits_applied = list(TRAIT_SQUIRE_REPAIR, TRAIT_NOSHIELDS)
 	maximum_possible_slots = 1 // one is enough, they wouldn't send too many newbies to the front, the other two don't add to the deathball
 	subclass_choices = list(
 		/datum/class_choice/page_path,
@@ -337,7 +337,7 @@
 	cmode_music = 'sound/music/combat_holy.ogg'
 	category_tags = list(CTAG_NEOPHYTE)
 	virtue_limits = list(/datum/virtue/combat/dualwielder, /datum/virtue/thief, /datum/virtue/items/arsonist)
-	traits_applied = list(TRAIT_PACIFISM, TRAIT_SILVER_BLESSED, TRAIT_EMPATH, TRAIT_MEDICINE_EXPERT, TRAIT_ALCHEMY_EXPERT)
+	traits_applied = list(TRAIT_PACIFISM, TRAIT_SILVER_BLESSED, TRAIT_EMPATH, TRAIT_COMBAT_NONEWSKILLS)
 	subclass_stats = list(
 		STATKEY_INT = 1,
 		STATKEY_SPD = 2,
