@@ -296,6 +296,7 @@
 		STATKEY_SPD = 2,
 		STATKEY_WIL = 1,
 	)
+	subclass_choices = list(/datum/class_choice/spellsinger_note)
 	// TODO // FULL ON REWORK Bard.
 	subclass_mage_aspects = list("mastery" = FALSE, "major" = 0, "minor" = 2, "utilities" = 8)
 	subclass_skills = list(
@@ -330,7 +331,6 @@
 	I.grant_inspiration(H, bard_tier = BARD_T1)
 	if(H.mind)
 		H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/vicious_mockery)
-		H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/arcyne_lance)
 		H.mind.AddSpell(new /datum/action/cooldown/spell/arcyne_forge)
 		H.mind.AddSpell(new /datum/action/cooldown/spell/conjure_instrument)
 
@@ -338,6 +338,13 @@
 	switch(H.patron?.type)
 		if(/datum/patron/inhumen/zizo)
 			H.cmode_music = 'sound/music/combat_heretic.ogg'
+
+/datum/class_choice/spellsinger_note
+	name = "Note"
+	options = list(
+		"Piercing Note" = list("spells" = list(/datum/action/cooldown/spell/projectile/arcyne_bolt/piercing_note)),
+		"Fiery Note" = list("spells" = list(/datum/action/cooldown/spell/projectile/arcyne_bolt/piercing_note/fiery)),
+	)
 
 /datum/advclass/mage/spellfist
 	name = "Spellfist"

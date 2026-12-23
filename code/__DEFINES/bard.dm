@@ -15,11 +15,13 @@
 #define BARD_STAT_LESSER 2 // Cantor / Spellsinger (T1)
 
 // Rhythm system (on-hit melee effects for bards)
-#define RHYTHM_COOLDOWN 7 SECONDS // Shared cooldown after a rhythm successfully procs
+#define RHYTHM_COOLDOWN 15 SECONDS // Shared cooldown after a rhythm successfully procs
 #define RHYTHM_WINDOW 8 SECONDS // Time to land a hit after activating rhythm
 #define RHYTHM_ACTIVATION_COST 5 // Stamina cost to activate rhythm
-#define CRESCENDO_STACKS 3 // Rhythm procs needed to unlock Crescendo
-#define CRESCENDO_DECAY 20 SECONDS // Time before Crescendo stacks decay
+#define PIERCING_NOTE_DURATION 30 SECONDS
+#define PIERCING_NOTE_MAX_CHARGES 2
+#define CRESCENDO_STACKS 2 // Rhythm procs needed to unlock Crescendo
+#define CRESCENDO_DECAY 45 SECONDS // Time before Crescendo stacks decay
 
 // Rhythm shared cooldown group
 #define RHYTHM_SHARED_COOLDOWN "bardic_rhythm"

@@ -154,7 +154,7 @@
 	To activate a song, hold an instrument in one hand and toggle the song from your action bar. \
 	Songs are mutually exclusive - activating a new song replaces the current one."))
 	to_chat(src, span_info("Rhythm: Activate a rhythm, then strike within 8 seconds to trigger its effect. \
-	All rhythms share a cooldown. Full Bards can build toward a Crescendo - a powerful blast after 3 rhythm procs."))
+	All rhythms share a cooldown. Full Bards can build toward a Crescendo - a powerful blast after 2 rhythm activations."))
 	to_chat(src, span_smallnotice("You're a [tier_name] and can have up to [inspiration.maxaudience] audience members and know [inspiration.maxsongs] songs."))
 
 	return TRUE

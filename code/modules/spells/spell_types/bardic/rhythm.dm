@@ -142,6 +142,7 @@
 	owner.remove_filter(RHYTHM_FILTER)
 
 	apply_rhythm(target, owner)
+	SEND_SIGNAL(owner, COMSIG_MOB_RHYTHM_PROC, target, prime_signal == COMSIG_MOB_ITEM_ATTACK_SUCCESS)
 
 	// Build Crescendo stacks (T2 only, via shared tracker)
 	if(tracker)
