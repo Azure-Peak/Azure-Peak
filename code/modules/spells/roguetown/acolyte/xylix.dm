@@ -703,6 +703,7 @@
 	var/mutable_appearance/target_effect
 	var/datum/looping_sound/invokeshadow/shadowloop
 	var/static/list/sounds = list('sound/magic/xylix_slip1.ogg','sound/magic/xylix_slip2.ogg','sound/magic/xylix_slip3.ogg','sound/magic/xylix_slip4.ogg')
+	var/doing_cast = 0
 
 /datum/action/cooldown/spell/xylix/abscond/proc/reset(silent = FALSE)
 	if(tile_effect && destination_turf)
@@ -796,6 +797,7 @@
 	return tp(user)
 
 /datum/action/cooldown/spell/xylix/abscond/proc/lockon(turf/T, mob/user)
+	reset(silent = TRUE)
 	if(user.m_intent == MOVE_INTENT_SNEAK)
 		playsound(T, 'sound/magic/shadowstep_destination.ogg', 20, FALSE, 5)
 	else
