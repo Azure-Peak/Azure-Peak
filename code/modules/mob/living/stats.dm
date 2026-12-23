@@ -51,17 +51,17 @@
 		if("STR")
 			return "Strength governs melee weapon damage, your speed when carrying another on your back, the ability to kick down doors, grappling, reloading crossbows, and other feats of might."
 		if("PER")
-			return "Perception determines accuracy in melee, ranged, and spell-based combat. It increases the damage dealt with bows, lets you see further ahead, lets you look around quicker, helps with forging, and contributes to identifying when you're being scryed or who's messaging you."
+			return "Perception determines limb-accuracy in melee combat. It increases the damage dealt with slings and bows, lets you see further ahead, lets you look around quicker, helps with forging, and contributes to identifying those who are scrying or magically messaging you."
 		if("INT")
-			return "Intelligence increases all XP gains for all skills. The number of dream-points gained also goes up as it increases. Intelligence lowers the cooldowns of arcyne spells and is also used in feinting and to increase crafting chance."
+			return "Intelligence increases XP gains for all skills and increases the dream-points gained per slumber. It also lowers the cooldown of arcyne spells and assists in feinting."
 		if("CON")
-			return "Constitution lowers your bleeding rate while increasing the over-all health of your limbs."
+			return "Constitution lowers your bleeding rate while increasing the over-all health of your limbs. It also helps resist grappling."
 		if("WIL")
-			return "Willpower assists in grappling, resisting pain, and reduces mood-loss from bad moods. You will tire less frequently as it goes higher."
+			return "Willpower assists in resisting pain and reduces mood-loss from bad moods. You will tire less frequently as it goes higher."
 		if("SPD")
 			return "Speed increases your over-all movement speed. Swift attacks are made with greater penalty to the opponent, and some actions may become faster to perform. Speed is key to dodging."
 		if("FOR")
-			return "Fortune affects a variety of minute checks, such as increasing the chance of a critical hit, extra ore when mining, and better odds when gambling."
+			return "Fortune affects a variety of minute checks, such as increasing the chance of a critical hit, extra ore when mining, and better odds when gambling. Poor fortune will cause critical misses in combat, among other woes."
 	return null
 
 /mob/living/proc/init_faith()
