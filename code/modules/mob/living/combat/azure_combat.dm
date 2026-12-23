@@ -198,16 +198,16 @@
 	var/success
 	if(prob(prob_us))
 		HU.play_overhead_indicator('icons/mob/overhead_effects.dmi', "clashtwo", 1 SECONDS, OBJ_LAYER, soundin = 'sound/combat/clash_disarm_us.ogg', y_offset = 24)
-		if(IM)
-			disarmed(IM)
+		if(IU)
+			HU.disarmed(IU)
 		else
 			apply_status_effect(/datum/status_effect/debuff/vulnerable, 5 SECONDS)
 			apply_status_effect(/datum/status_effect/debuff/clickcd, 3 SECONDS)
 		apply_slowdown(9 SECONDS)
 		success = TRUE
 	if(prob(prob_opp))
-		if(IU)
-			HU.disarmed(IU)
+		if(IM)
+			src.disarmed(IM)
 		else
 			HU.apply_status_effect(/datum/status_effect/debuff/vulnerable, 3 SECONDS)
 			HU.apply_status_effect(/datum/status_effect/debuff/clickcd, 3 SECONDS)

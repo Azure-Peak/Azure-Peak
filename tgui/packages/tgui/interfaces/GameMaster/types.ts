@@ -15,6 +15,7 @@ export type SpawnDetail = {
   path: string;
   size?: number;
   members?: WarbandMember[];
+  human?: BooleanLike;
 };
 
 export type QuestEntry = {
@@ -34,6 +35,11 @@ export type QuestRegion = {
   free_landmarks: number;
 };
 
+export type QuestFaction = {
+  id: string;
+  name: string;
+};
+
 export type QuestDraftData = {
   kind: string;
   title: string;
@@ -48,6 +54,13 @@ export type QuestDraftData = {
   on_floor: BooleanLike;
   mobs: QuestEntry[];
   mob_total: number;
+  faction: string | null;
+  boss: QuestEntry | null;
+  boss_rollable: BooleanLike;
+  boss_name: string;
+  boss_gender: string;
+  lieutenants: QuestEntry[];
+  lieutenant_total: number;
   shipment_name: string;
   destination: string | null;
   items: QuestEntry[];
@@ -66,6 +79,10 @@ export type QuestStaticData = {
   foe_len: number;
   kill_kind: string;
   recovery_kind: string;
+  notorious_kind: string;
+  infamous_kind: string;
+  notorious_factions: QuestFaction[];
+  boss_genders: string[];
   destinations: QuestItemResult[];
   max_reward: number;
   title_len: number;
@@ -154,6 +171,15 @@ export const TRAILING = {
   opacity: 0.6,
   fontVariantNumeric: 'tabular-nums',
 } as const;
+
+export function isNotoriousKind(
+  kind: string | undefined,
+  questStatic: QuestStaticData,
+): boolean {
+  return (
+    kind === questStatic.notorious_kind || kind === questStatic.infamous_kind
+  );
+}
 
 export function filterLabel(value: string, warband = false): string {
   if (value === FILTER_ALL) {

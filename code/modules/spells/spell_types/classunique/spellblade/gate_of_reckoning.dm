@@ -39,6 +39,9 @@
 	var/min_momentum = 7
 	var/max_momentum = 10
 
+/datum/action/cooldown/spell/gate_of_reckoning/momentum_empower_threshold()
+	return max_momentum
+
 /datum/action/cooldown/spell/gate_of_reckoning/can_cast_spell(feedback = TRUE)
 	. = ..()
 	if(!.)

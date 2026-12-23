@@ -136,6 +136,9 @@ GLOBAL_LIST_INIT(mockery_insults, list(
 	for(var/statkey in effectedstats)
 		owner.change_stat(statkey, -effectedstats[statkey])
 
+/datum/status_effect/debuff/mockery_stack/proc/at_max()
+	return stacks >= MOCKERY_STACKS_MAX
+
 /datum/status_effect/debuff/mockery_stack/proc/update_alert()
 	if(!linked_alert)
 		return

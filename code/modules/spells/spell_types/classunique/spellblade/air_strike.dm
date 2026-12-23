@@ -42,6 +42,9 @@
 	var/empowered_mult = 2
 	var/momentum_cost = 3
 
+/datum/action/cooldown/spell/air_strike/momentum_empower_threshold()
+	return momentum_cost
+
 /datum/action/cooldown/spell/air_strike/cast(atom/cast_on)
 	. = ..()
 	var/mob/living/carbon/human/H = owner
@@ -259,6 +262,7 @@
 	return turfs
 
 /obj/effect/temp_visual/telegraph/air_strike
+	light_color = GLOW_COLOR_METAL
 	light_outer_range = 1
 	duration = 3
 

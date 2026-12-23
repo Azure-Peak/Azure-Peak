@@ -56,11 +56,7 @@
 	return TRUE
 
 /datum/action/cooldown/spell/geas/proc/apply_geas(turf/T, mob/living/caster)
-	var/list/impact = get_impact_turfs(T)
-	for(var/turf/affected as anything in impact)
-		for(var/mob/living/simple_animal/hostile/animal in affected)
-			animal.Paralyze(hold_duration, updating = TRUE, ignore_canstun = TRUE)
-	for(var/turf/affected as anything in impact)
+	for(var/turf/affected as anything in get_impact_turfs(T))
 		for(var/mob/living/L in affected)
 			if(L.anti_magic_check())
 				L.visible_message(span_warning("The binding can't seem to latch onto [L]!"))
@@ -69,6 +65,8 @@
 			if(spell_guard_check(L, TRUE, caster))
 				L.visible_message(span_warning("[L] breaks free of the binding!"))
 				continue
+			if(istype(L, /mob/living/simple_animal/hostile))
+				L.Paralyze(hold_duration, updating = TRUE, ignore_canstun = TRUE)
 			L.Immobilize(hold_duration)
 			L.OffBalance(hold_duration)
 			L.visible_message(span_warning("[L] is bound fast to the earth!"))

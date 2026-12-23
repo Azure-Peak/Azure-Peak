@@ -79,6 +79,7 @@
 	var/mob/living/carbon/human/caster = owner
 	playsound(center, 'sound/magic/fireball.ogg', 100, TRUE, 6)
 	new /obj/effect/temp_visual/spell_impact(center, spell_color, spell_impact_intensity)
+	var/aim_zone = owner.zone_selected || BODY_ZONE_CHEST
 
 	for(var/turf/T in range(blast_radius, center))
 		for(var/obj/structure/S in T.contents)
@@ -90,11 +91,11 @@
 			if(spell_guard_check(L, TRUE))
 				continue
 			if(istype(caster) && ishuman(L))
-				if(arcyne_strike(caster, L, null, mob_damage, BODY_ZONE_CHEST, BCLASS_BURN, spell_name = "Fire Strike", damage_type = BURN, skip_animation = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)
+				if(arcyne_strike(caster, L, null, mob_damage, aim_zone, BCLASS_BURN, spell_name = "Fire Strike", damage_type = BURN, skip_animation = TRUE, spell_aim = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)
 					continue
 			else
 				L.adjustFireLoss(SPELL_DMG_VS(L, mob_damage))
-			apply_scorch_stack(L, 2)
+			apply_scorch_stack(L, 2, aim_zone)
 			L.Knockdown(3)
 
 	for(var/turf/T in range(blast_radius, center))
