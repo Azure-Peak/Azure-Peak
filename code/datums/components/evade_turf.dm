@@ -26,6 +26,10 @@
 	howner = new_owner
 	parent_turf = parent
 
+	// this makes self-testing way easier
+	if(howner.client.is_localhost())
+		turf_duration = 60 SECONDS
+
 	if(!windup)
 		public_icon = new /obj/effect/temp_visual/custom(parent_turf, turf_duration, 'icons/effects/effects.dmi', "mandodge", null, 0, -4, turf_duration, 3.8)
 		private_icon = new /obj/effect/temp_visual/stress_event/invisible(parent_turf, new_owner, 'icons/effects/effects.dmi', "mandodge_private", null, 0, -4, turf_duration, 3.9)
@@ -131,6 +135,8 @@
 		qdel(RP)
 		if(temp)
 			IP = temp
+	else if(istype(P, /obj/projectile))
+		qdel(P)
 	do_sparks(2, TRUE, get_turf(IP))
 	if(IP)
 		howner.visible_message(span_warning("[howner] blocks \the [IP]!"))
