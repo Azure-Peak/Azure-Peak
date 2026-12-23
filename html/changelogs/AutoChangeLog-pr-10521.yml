@@ -1,4 +1,0 @@
-author: "WeNeedMorePhoron"
-delete-after: True
-changes:
-  - rscadd: "Changed one skewer recipe to avoid linter error and an unreachable recipe"
