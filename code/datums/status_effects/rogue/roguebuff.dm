@@ -119,7 +119,7 @@
 /atom/movable/screen/alert/status_effect/buff/snackbuff
 	name = "Good Snack"
 	desc = "Better than plain bread. Tasty."
-	icon_state = "foodbuff"
+	icon_state = "snackbuff"
 
 /datum/status_effect/buff/snackbuff/on_apply() //can't stack two snack buffs, it'll keep the highest one
 	. = ..()
@@ -147,7 +147,7 @@
 /atom/movable/screen/alert/status_effect/buff/greatsnackbuff
 	name = "Great Snack!"
 	desc = "Nothing like a great and nutritious snack to help you on that final stretch. I feel invigorated."
-	icon_state = "foodbuff"
+	icon_state = "snackbuff"
 
 /datum/status_effect/buff/greatsnackbuff/on_apply()
 	. = ..()
@@ -226,7 +226,7 @@
 /atom/movable/screen/alert/status_effect/buff/sweet
 	name = "Sweet Embrace"
 	desc = "Sweets are always a sign of good luck, everything goes well when you eat some of them."
-	icon_state = "foodbuff"
+	icon_state = "sweetbuff"
 
 /datum/status_effect/buff/sweet/on_apply()
 	. = ..()
@@ -1326,8 +1326,7 @@
 	owner.adjustCloneLoss(-healing_on_tick, 0)
 
 /obj/effect/temp_visual/flies
-	name = "Flylord's triage"
-	icon_state = "flies"
+	name = "Flylord's Triage"
 	duration = 15
 	plane = GAME_PLANE_UPPER
 	layer = ABOVE_ALL_MOB_LAYER

@@ -55,7 +55,7 @@ GLOBAL_LIST_INIT(merc_hirer_categories, list(
 		if(7)
 			return /obj/item/clothing/neck/roguetown/luckcharm/mercmedal/grenzelhoft
 		if(8)
-			return /obj/item/clothing/neck/roguetown/luckcharm/mercmedal/grudgebearer
+			return /obj/item/clothing/neck/roguetown/luckcharm/mercmedal/isenban
 		if(10)
 			return /obj/item/clothing/neck/roguetown/luckcharm/mercmedal/routier
 		if(11)

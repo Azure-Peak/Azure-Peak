@@ -1,6 +1,7 @@
 /obj/item/clothing/gloves/roguetown/plate/dwarven
-	name = "grudgebearer dwarven gauntlets"
-	desc = "Forged to fit the stubbiest of fingers."
+	name = "isenban dwarven gauntlets"
+	desc = "Finely sculpted gauntlets, composed of several carefully engineered layers of steel \
+	shaped to the stout silhouette of a dwarf's hand."
 	icon = 'icons/roguetown/clothing/special/race_armor.dmi'
 	mob_overlay_icon = 'icons/roguetown/clothing/special/onmob/race_armor.dmi'
 	allowed_race = list(/datum/species/dwarf, /datum/species/dwarf/mountain)

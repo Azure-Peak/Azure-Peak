@@ -87,8 +87,8 @@
 	var/leg_pelt_type
 	var/underhide_type
 
-/datum/outfit/job/roguetown/gnoll/pre_equip(mob/living/carbon/human/H)
-	if(!H.mind)
+/datum/outfit/job/roguetown/gnoll/pre_equip(mob/living/carbon/human/H, visualsOnly = FALSE)
+	if(visualsOnly)
 		return
 	H.set_species(/datum/species/gnoll)
 	H.equip_gnoll_pelts(head_pelt_type, torso_pelt_type, arm_pelt_type, leg_pelt_type, underhide_type)
@@ -97,16 +97,16 @@
 	don_pelt(H)
 
 /datum/outfit/job/roguetown/gnoll/proc/don_pelt(mob/living/carbon/human/H)
-	if(H.mind)
-		H.set_blindness(0)
-		H.AddComponent(/datum/component/gnoll_combat_tracker)
-
-		var/mode = SSgnoll_scaling.get_gnoll_scaling()
-		if(mode == GNOLL_SCALING_DYNAMIC)
-			to_chat(H, span_bignotice("I can expect to be joined by my pack this week. I should wait for them and group up."))
-		else
-			to_chat(H, span_bignotice("Isolated from my pack, I am likely a lone soul this week. I should especially avoid getting killed, and look for my pack next week."))
-		to_chat(H, span_bignotice("Graggar is patient, and values good strategy. I mustn't be hasty, especially if my marks prove difficult to isolate.\n Perhaps there is merit in forging alliances, or setting up camp."))
+	H.set_blindness(0)
+	H.AddComponent(/datum/component/gnoll_combat_tracker)
+	if(!H.client)
+		return
+	var/mode = SSgnoll_scaling.get_gnoll_scaling()
+	if(mode == GNOLL_SCALING_DYNAMIC)
+		to_chat(H, span_bignotice("I can expect to be joined by my pack this week. I should wait for them and group up."))
+	else
+		to_chat(H, span_bignotice("Isolated from my pack, I am likely a lone soul this week. I should especially avoid getting killed, and look for my pack next week."))
+	to_chat(H, span_bignotice("Graggar is patient, and values good strategy. I mustn't be hasty, especially if my marks prove difficult to isolate.\n Perhaps there is merit in forging alliances, or setting up camp."))
 
 /datum/class_choice/gnoll_pelt
 	name = "Pelt"

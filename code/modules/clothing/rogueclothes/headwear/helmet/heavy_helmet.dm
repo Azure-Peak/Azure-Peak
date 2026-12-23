@@ -1233,8 +1233,10 @@
 	to_chat(user, span_red("..and like that, the bascinet's visor goes dormant once more - a strange pressure, relieved from your jaw."))
 
 /obj/item/clothing/head/roguetown/helmet/heavy/dwarven
-	name = "grudgebearer dwarven helm"
-	desc = "A hardy dwarven helmet. It lets one's dwarvenly beard to poke out."
+	name = "isenban dwarven helm"
+	desc = "As easily as humens are drawn to working with the earth are dwarves given easily to crafts of \
+	metal. This is a typical example of a heavy dwarven helm, although little less remarkable for it; \
+	there are few forces in the world which could shatter a shield wall of dwarves armed to such a standard."
 	body_parts_covered = HEAD|MOUTH|NOSE|EYES|EARS|NECK	//This specifically omits hair so you could hang your beard out of the helm
 	armor = ARMOR_PLATE
 	allowed_race = list(/datum/species/dwarf, /datum/species/dwarf/mountain)
@@ -1248,7 +1250,7 @@
 	experimental_onhip = FALSE
 
 /obj/item/clothing/head/roguetown/helmet/heavy/dwarven/smith
-	name = "grudgebearer smith helm"
+	name = "isenban smith helm"
 	desc = "A hardy dwarven helmet. It lets one's dwarvenly beard to poke out. \
 	This one is intended for the smiths of the clan. No less protective. All the more stylish."
 	icon_state = "dsmithhead"

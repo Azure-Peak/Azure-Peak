@@ -310,10 +310,10 @@ a.choose-btn:hover {
 <div class="abilities">
 <h4>Abilities</h4>
 <ul>
-<li><b>Azurean Phalanx</b> — Prime your next melee strike with arcyne force. On hit, pierces through enemies in a line behind the target. Empowered (3 momentum): deeper, more damaging pierce.</li>
+<li><b>Azurean Phalanx</b> — Prime your next melee strike with arcyne force. When a strike lands, it pierces through enemies in a line behind the target. Empowered (3 momentum): deeper, more damaging pierce.</li>
 <li><b>Azurean Pilum</b> — Hurl an icy phantom pilum that applies 2 frost stacks on hit. Empowered: applies 3 stacks, guaranteeing a freeze on any frosted target. No slowdown while charging.</li>
-<li><b>Advance!</b> — Leap forward up to 4 tiles, passing through enemies, then stab ahead on landing. Brief chargeup before leaping. Empowered: doubles damage.</li>
-<li><b>Gate of Reckoning</b> — Summon two phantom spears that flank you in formation. For 12 seconds, each melee hit sends the spears thrusting in a 3-wide line ahead of you. Shield-blockable. Overcharged: 6 charges instead of 3.</li>
+<li><b>Advance!</b> — Leap up to 4 tiles onto the aimed tile, striking anyone on it, and then slash a 3x1 area in front of you. Brief chargeup before leaping. Empowered: doubles damage.</li>
+<li><b>Gate of Reckoning</b> — Summon two phantom spears that flank you in formation. For 12 seconds, each melee hit that lands sends the spears thrusting in a 3-wide line ahead of you. Shield-blockable. Overcharged: 6 charges instead of 3.</li>
 </ul>
 </div>
 <p class="weapon-info">[phalanx_weapons]</p>
@@ -329,8 +329,8 @@ a.choose-btn:hover {
 <div class="abilities">
 <h4>Abilities</h4>
 <ul>
-<li><b>Shatter</b> — Wind up a blow, then strike a line straight ahead, hurling those struck back a tile. Cuts or smashes to match your weapon - the blunt head hits a little softer. Stops at walls but batters structures in its path. Empowered: doubles damage.</li>
-<li><b>Tremor</b> — Wind up a strike, then erupt the ground in a ring around you, hurling back everyone adjacent. Follows you as you wind it up; cuts or smashes to match your weapon. Empowered: doubles damage.</li>
+<li><b>Shatter</b> — Wind up a blow, then strike a line straight ahead, hurling those struck back a tile. Cuts or smashes to match your weapon. Stops at walls but batters structures in its path. Empowered: doubles damage.</li>
+<li><b>Aftershock</b> — Slam the ground and send a quake to the aimed spot. After a moment, it erupts in a 3x3 area, smashing everyone caught in it. Builds momentum on hit. Empowered: doubles damage.</li>
 <li><b>Charge!</b> — Instantly dash forward 4 paces, shoving everyone in the path to the sides. Deals no damage — pure mobility and disruption.</li>
 <li><b>Cataclysm</b> — Conjure and hurl an arcyne hammer at a target area. Crushes a 5x5 area and leaves victims Vulnerable. Bonus damage at max momentum.</li>
 </ul>

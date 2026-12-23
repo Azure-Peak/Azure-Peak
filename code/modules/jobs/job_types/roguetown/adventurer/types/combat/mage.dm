@@ -298,9 +298,6 @@
 	)
 	// TODO // FULL ON REWORK Bard.
 	subclass_mage_aspects = list("mastery" = FALSE, "major" = 0, "minor" = 2, "utilities" = 8)
-	subclass_choices = list(
-		/datum/class_choice/cantrip,
-	)
 	subclass_skills = list(
 		/datum/skill/misc/climbing = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/misc/music = SKILL_LEVEL_EXPERT,
@@ -333,6 +330,7 @@
 	I.grant_inspiration(H, bard_tier = BARD_T1)
 	if(H.mind)
 		H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/vicious_mockery)
+		H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/arcyne_lance)
 		H.mind.AddSpell(new /datum/action/cooldown/spell/arcyne_forge)
 		H.mind.AddSpell(new /datum/action/cooldown/spell/conjure_instrument)
 

@@ -1,0 +1,10 @@
+author: "WeNeedMorePhoron"
+delete-after: True
+changes:
+  - balance: "Resting Rhapsody is now T2 Bard only. 6 -> 4 Stamina."
+  - balance: "Frigid and Concussive no longer works through parry / dodge."
+  - balance: "Frigid Crescendo goes from 3 -> 2 frost stacks."
+  - balance: "Accelerating Akathish goes from 3 / 2 speed to 2 / 1 based on tier"
+  - balance: "Psyalmist now picks between T1 Miracles and T2 Bard, or T1 Bard and T2 Miracles"
+  - bugfix: "Incorporated PR #10194 and make unarmed works and also added shamisen to Maestro. Credits to Kiwi."
+  - rscadd: "Adv. Bard now get a gambeson, so they can..adventure"

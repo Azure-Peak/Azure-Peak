@@ -1,0 +1,17 @@
+author: "WeNeedMorePhoron"
+delete-after: True
+changes:
+  - rscadd: "Redid the entire Kinesis school of magic to be focus on displacement with fair telegraph that should be decently strong in PVE but not overly oppressive in PVP and hopefully be a good supportive school of magic."
+  - rscadd: "Empowerable spells for a spellblade is now highlighted and your arcyne momentum is shown on your status effects."
+  - rscadd: "Reworked Cascade to be less punishing if riposted by osmeone after the first shot hit, seeker volley to hit tighter and not target random and added a SPARK mode for Void Beam. It is now a penalty instead of cancel spell."
+  - rscadd: "MASTER SPARK!!!!"
+  - rscadd: "Reworked how telegraphs look for spells in general"
+  - rscadd: "Staff / Books will now take on the school name and get a highlight from non projectile spells like Ferramancy or Kinesis spells"
+  - bugfix: "Fixed issues with Geomancy spells not aiming properly"
+  - rscdel: "Removed Soulshot since it was impossible to balance a hitscan spell."
+  - balance: "Geomancy's Cairn no longer applies Vulnerable. Cairn no longer inflict Vulnerability. Inflicts self-damage again. Gravel Blast additional damage reduced by 25%. Cryo Shard additional damage reduced by 25%.  Cryo will now inflicts Vulnerability on 4 stacks instead of exposed."
+  - rscadd: "Removed hitscans from Fulgurmancy. Arc Bolt -> Thunderbolt, which pierces in a straight line quickly for damage. Bolt of Lightning replaced with Ball Lightning which is a relatively slow projectile that zone an area with zapping. Heaven's Strike moved to an alt mode on Arc Bolt. Fulmination is now strictly an AOE and balanced as such."
+  - rscadd: "Ferramancy has been reworked. Hammerfall fall faster, deal more damage, and no longer applies Vuln. Sorcerer's Lance lock you in place and have a sweet spot but come out much faster."
+  - balance: "Bestow Ward now gives 100 instead of 200 Integrity."
+  - rscadd: "Added magical projectile clashing mid air"
+  - rscadd: "Switched dozens of spells that uses arcyne strike to aim using the spell aiming formula instead of the skills + PER dependent one"
