@@ -149,3 +149,12 @@
 					playsound(src, pick('sound/vo/mobs/rat/rat_life.ogg','sound/vo/mobs/rat/rat_life2.ogg','sound/vo/mobs/rat/rat_life3.ogg'), 100, TRUE, -1)
 					return
 	..()
+
+// rats for steward tower. rats are social so theres two of them
+/obj/item/reagent_containers/food/snacks/smallrat/ratthew
+	name = "Ser Ratthew"
+	desc = "What a well-groomed, well-fed rat! The rotund Ser Ratthew is the sworn knight of the Baron of Cheddar. Long lyve the realm!"
+
+/obj/item/reagent_containers/food/snacks/smallrat/baroncheddar
+	name = "Baron of Cheddar"
+	desc = "A particularly skinny rat with disturbingly scheming mittens. Behold the Baron of Cheddar, the Steward's closest confidant and enemy of Mimsy."
