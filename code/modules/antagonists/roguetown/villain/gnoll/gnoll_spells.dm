@@ -1,148 +1,195 @@
-#define GNOLL_STEALTH_TIMER 60 SECONDS
 #define GNOLL_ABDUCT_TIMER 20 SECONDS
 #define GNOLL_ABDUCT_DAMAGE_TRESHOLD 100
 
-/obj/effect/proc_holder/spell/self/claws/gnoll
+/datum/action/cooldown/spell/gnoll/claws
 	name = "Gnoll Claws"
-	claw_type = /obj/item/rogueweapon/werewolf_claw/gnoll
+	desc = "Unsheathe your claws. Your claws have an alt-grip for digging. And you can DROP them in order to free one hand."
+	button_icon = 'icons/mob/actions/roguespells.dmi'
+	button_icon_state = "claws"
+	click_to_activate = FALSE
+	charge_required = FALSE
+	cooldown_time = 2 SECONDS
+	check_flags = AB_CHECK_CONSCIOUS
+	spell_requirements = SPELL_REQUIRES_HUMAN
+	spell_flags = SPELL_IGNORE_SPELLBLOCK
+	associated_stat = null
+	sound = null
+	has_visual_effects = FALSE
+	hide_charge_effect = TRUE
+	var/left_claw_type = /obj/item/rogueweapon/werewolf_claw/gnoll/generic/left
+	var/right_claw_type = /obj/item/rogueweapon/werewolf_claw/gnoll/generic/right
 
-/obj/effect/proc_holder/spell/self/howl/gnoll
-	howl_sounds = list('sound/vo/mobs/gnoll/yeen_howl.ogg')
-	howl_sounds_far = list('sound/vo/mobs/hyena/gnoll_distant.ogg')
-	wolf_antag_type = /datum/antagonist/gnoll
-	howl_spies_allowed = FALSE
-	howl_distance_limit = 20
+/datum/action/cooldown/spell/gnoll/claws/champion
+	left_claw_type = /obj/item/rogueweapon/werewolf_claw/gnoll/champion/left
+	right_claw_type = /obj/item/rogueweapon/werewolf_claw/gnoll/champion/right
 
-/obj/effect/proc_holder/spell/invoked/gnoll_sniff
+/datum/action/cooldown/spell/gnoll/claws/cast(atom/cast_on)
+	. = ..()
+	var/mob/living/carbon/human/H = owner
+	var/extending = FALSE
+	for(var/hand_index in list(LEFT_HANDS, RIGHT_HANDS))
+		if(H.has_hand_for_held_index(hand_index) && !H.get_item_for_held_index(hand_index))
+			extending = TRUE
+	for(var/hand_index in list(LEFT_HANDS, RIGHT_HANDS))
+		var/obj/item/held = H.get_item_for_held_index(hand_index)
+		if(!extending)
+			if(istype(held, /obj/item/rogueweapon/werewolf_claw/gnoll))
+				H.temporarilyRemoveItemFromInventory(held, force = TRUE)
+				qdel(held)
+			continue
+		if(held || !H.has_hand_for_held_index(hand_index))
+			continue
+		var/claw_type = hand_index == LEFT_HANDS ? left_claw_type : right_claw_type
+		H.put_in_hand(new claw_type(H), hand_index)
+	return TRUE
+
+/datum/action/cooldown/spell/gnoll/howl
+	name = "Howl"
+	desc = "Howl to the moon to communicate with my fellow volves. Do beware, those versed in beasttongue may be listening."
+	button_icon = 'icons/mob/actions/roguespells.dmi'
+	button_icon_state = "howl"
+	click_to_activate = FALSE
+	charge_required = FALSE
+	cooldown_time = 1 MINUTES
+	check_flags = AB_CHECK_CONSCIOUS
+	spell_requirements = SPELL_REQUIRES_HUMAN
+	spell_flags = SPELL_IGNORE_SPELLBLOCK
+	associated_stat = null
+	sound = null
+	has_visual_effects = FALSE
+	hide_charge_effect = TRUE
+
+/datum/action/cooldown/spell/gnoll/howl/cast(atom/cast_on)
+	. = ..()
+	var/message = capitalize(sanitize(input(owner, "Howl at the hidden moon...", "MOONCURSED") as text|null))
+	if(!message)
+		return FALSE
+	if(!owner.client?.prefs?.no_autopunctuate)
+		message = autopunct_bare(message)
+	playsound(owner, 'sound/vo/mobs/hyena/gnoll_distant.ogg', 75, TRUE)
+	for(var/mob/player in GLOB.player_list)
+		if(!player.mind || player.stat == DEAD || isbrain(player))
+			continue
+		if(player.mind.has_antag_datum(/datum/antagonist/gnoll))
+			to_chat(player, span_boldannounce("[owner.real_name] howls to the hidden moon: [message]"))
+		if(player == owner)
+			continue
+		var/player_distance = get_dist(player, owner)
+		if(player_distance > 7 && player_distance <= GNOLL_HOWL_SOUND_RANGE)
+			player.playsound_local(get_turf(player), 'sound/vo/mobs/hyena/gnoll_distant.ogg', 50, FALSE, pressure_affected = FALSE)
+	owner.log_message("howls: [message] (/datum/antagonist/gnoll)", LOG_GAME)
+	return TRUE
+
+/datum/action/cooldown/spell/gnoll/track
 	name = "Track"
 	desc = "Graggar has some worthy folks for you, hunt them down! Cast on self to set target, cast to track target, cast on a person to remember their scent temporarily. Does not break stealth on use."
-	recharge_time = 0.5 SECONDS
-	chargetime = 0
-	overlay_icon = 'icons/mob/actions/gnollmiracles.dmi'
-	action_icon = 'icons/mob/actions/gnollmiracles.dmi'
-	overlay_state = "sniff"
-	invocation_type = "emote"
-	action_icon_state = "sniff"
-	invocation_emote_self = "<span class='notice'>I sniff the air.</span>"
-	var/alist/combat_roles = list(
-		"Orthodoxist" = TRUE,
-		"Absolver" = TRUE,
-		"Templar" = TRUE,
-		"Sergeant" = TRUE,
-		"Man at Arms" = TRUE,
-		"Knight" = TRUE,
-		"Squire" = TRUE,
-		"Mercenary" = TRUE,
-		"Warden" = TRUE,
-		"Acolyte" = TRUE,
-		"Adventurer" = TRUE
-	)
-	var/mob/living/tracked_target = null
-	var/shown_hunt_disclaimer = FALSE
+	button_icon = 'icons/mob/actions/gnollmiracles.dmi'
+	button_icon_state = "sniff"
+	charge_required = FALSE
+	cooldown_time = 0.5 SECONDS
+	check_flags = AB_CHECK_CONSCIOUS
+	spell_requirements = SPELL_REQUIRES_HUMAN | SPELL_REQUIRES_NO_ANTIMAGIC
+	associated_stat = null
+	sound = null
+	has_visual_effects = FALSE
+	hide_charge_effect = TRUE
 	breaks_invisibility = FALSE
+	var/mob/living/tracked_target
+	var/shown_hunt_disclaimer = FALSE
 
-/obj/effect/proc_holder/spell/invoked/gnoll_sniff/cast(list/targets, mob/user)
-	var/mob/living/target = targets[1]
-	if(user.m_intent != MOVE_INTENT_SNEAK)
-		user.emote("sniff")
-	if(!tracked_target || QDELETED(tracked_target) || tracked_target.stat == DEAD || target == user)
-		select_new_target(user)
+/datum/action/cooldown/spell/gnoll/track/cast(atom/cast_on)
+	. = ..()
+	if(owner.m_intent != MOVE_INTENT_SNEAK)
+		owner.emote("sniff")
+	to_chat(owner, span_notice("I sniff the air."))
+	if(!tracked_target || QDELETED(tracked_target) || tracked_target.stat == DEAD || cast_on == owner)
+		select_new_target()
 	else
-		give_tracking_directions(user)
+		give_tracking_directions()
 
-	if(is_valid_hunted(target) && target != user)
-		tracked_target = target
-		to_chat(user, span_notice("You catch the scent of [target.real_name]. The hunt begins!"))
-		user.playsound_local(get_turf(user), 'sound/vo/mobs/wwolf/sniff.ogg', 50, TRUE)
-	else if (!tracked_target)
-		to_chat(user, span_warning("[target] isn't something you can hunt."))
-		revert_cast()
+	if(is_valid_hunted(cast_on) && cast_on != owner)
+		tracked_target = cast_on
+		to_chat(owner, span_notice("You catch the scent of [tracked_target.real_name]. The hunt begins!"))
+		owner.playsound_local(get_turf(owner), 'sound/vo/mobs/wwolf/sniff.ogg', 50, TRUE)
+	else if(!tracked_target)
+		to_chat(owner, span_warning("[cast_on] isn't something you can hunt."))
 		return FALSE
 
 	return TRUE
 
-/obj/effect/proc_holder/spell/invoked/gnoll_sniff/proc/select_new_target(mob/user)
+/datum/action/cooldown/spell/gnoll/track/proc/select_new_target()
 	var/list/possible_targets = list()
-
 	for(var/mob/living/L in GLOB.player_list)
-		if(L == user || istype(L, /mob/living/carbon/human/dummy) || !L.mind)
+		if(L == owner || istype(L, /mob/living/carbon/human/dummy) || !L.mind)
 			continue
-		var/is_hunted = L.has_flaw(/datum/charflaw/hunted)
-		// Don't uncomment for now
-		// var/target_role = L.job
-		var/is_valid_prey = is_hunted
-		// if(!is_valid_prey)
-		//	if(target_role in combat_roles)
-		//		is_valid_prey = TRUE
-		if(is_valid_prey)
-			var/entry_name = "[L.real_name]"
-			possible_targets[entry_name] = L
+		if(L.has_flaw(/datum/charflaw/hunted))
+			possible_targets["[L.real_name]"] = L
 
 	if(!length(possible_targets))
-		to_chat(user, span_warning("The air is stale. No hunted souls are in the region."))
+		to_chat(owner, span_warning("The air is stale. No hunted souls are in the region."))
 		return
 
-	var/selection = tgui_input_list(user, "Whose scent shall we follow?", "The Great Hunt", null|sort_list(possible_targets))
+	var/selection = tgui_input_list(owner, "Whose scent shall we follow?", "The Great Hunt", null|sort_list(possible_targets))
 	if(!selection)
 		return
 
 	if(!shown_hunt_disclaimer)
-		to_chat(user, span_boldnotice("You have chosen your first prey. Remember to judge whether or not your target is a worthy foe. Graggar does not reward spilling the blood of the meek when you have this much to prove."))
-		to_chat(user, span_boldwarning("Hunted targets still may have ERP protections. Escalation is NOT required with the Hunted. If you don't find a compelling reason to pursue them, you do not have to."))
+		to_chat(owner, span_boldnotice("You have chosen your first prey. Remember to judge whether or not your target is a worthy foe. Graggar does not reward spilling the blood of the meek when you have this much to prove."))
+		to_chat(owner, span_boldwarning("Hunted targets still may have ERP protections. Escalation is NOT required with the Hunted. If you don't find a compelling reason to pursue them, you do not have to."))
 		shown_hunt_disclaimer = TRUE
 
 	tracked_target = possible_targets[selection]
-	to_chat(user, span_notice("You focus your senses on [tracked_target.real_name]. (<a href='?src=[REF(user)];task=gnoll_recall_secret;secret_target=[REF(tracked_target)]'>Recall Secrets</a>)"))
-	give_tracking_directions(user)
+	to_chat(owner, span_notice("You focus your senses on [tracked_target.real_name]. (<a href='?src=[REF(owner)];task=gnoll_recall_secret;secret_target=[REF(tracked_target)]'>Recall Secrets</a>)"))
+	give_tracking_directions()
 
-/obj/effect/proc_holder/spell/invoked/gnoll_sniff/proc/give_tracking_directions(mob/user)
+/datum/action/cooldown/spell/gnoll/track/proc/give_tracking_directions()
 	if(!tracked_target || QDELETED(tracked_target) || tracked_target.stat == DEAD)
-		to_chat(user, span_warning("The scent has gone cold... your target is no more."))
+		to_chat(owner, span_warning("The scent has gone cold... your target is no more."))
 		tracked_target = null
 		return
+	sniff_toward(tracked_target, "The prey is right here! Blood and steel!")
 
-	var/turf/user_turf = get_turf(user)
-	var/turf/target_turf = get_turf(tracked_target)
+/datum/action/cooldown/spell/gnoll/proc/sniff_toward(mob/living/target, here_message)
+	var/turf/user_turf = get_turf(owner)
+	var/turf/target_turf = get_turf(target)
 	var/area/target_area = get_area(target_turf)
 	if(target_area)
 		if(target_area.area_sniff_message)
-			to_chat(user, span_notice("[target_area.area_sniff_message]"))
+			to_chat(owner, span_notice("[target_area.area_sniff_message]"))
 		else
-			to_chat(user, span_notice("The scent of the area is difficult to discern."))
+			to_chat(owner, span_notice("The scent of the area is difficult to discern."))
 
 	if(user_turf.z != target_turf.z)
-		to_chat(user, span_notice("The scent of [tracked_target.real_name] drifts from [user_turf.z > target_turf.z ? "below" : "above"] you."))
+		to_chat(owner, span_notice("The scent of [target.real_name] drifts from [user_turf.z > target_turf.z ? "below" : "above"] you."))
+		return
+
+	var/dist = get_dist(owner, target)
+	var/dir_text = dir2text(get_dir(owner, target))
+	if(dist <= 1)
+		to_chat(owner, span_boldnotice(here_message))
+	else if(dist < 10)
+		to_chat(owner, span_notice("The scent is thick to the [dir_text]. They are very close."))
 	else
-		var/dist = get_dist(user, tracked_target)
-		var/dir_text = dir2text(get_dir(user, tracked_target))
+		to_chat(owner, span_notice("You catch a faint whiff of [target.real_name] to the [dir_text]."))
 
-		if(dist <= 1)
-			to_chat(user, span_boldnotice("The prey is right here! Blood and steel!"))
-		else if(dist < 10)
-			to_chat(user, span_notice("The scent is thick to the [dir_text]. They are very close."))
-		else
-			to_chat(user, span_notice("You catch a faint whiff of [tracked_target.real_name] to the [dir_text]."))
-
-/obj/effect/proc_holder/spell/invoked/gnoll_sniff/proc/is_valid_hunted(atom/A)
+/datum/action/cooldown/spell/gnoll/track/proc/is_valid_hunted(atom/A)
 	if(!isliving(A))
 		return FALSE
 	var/mob/living/L = A
-	if(!L || QDELETED(L) || L.stat == DEAD)
+	if(QDELETED(L) || L.stat == DEAD)
 		return FALSE
 	return TRUE
 
 /mob/living/carbon/human/proc/gnoll_recall_tracked_secret(mob/living/secret_target)
-	var/obj/effect/proc_holder/spell/invoked/gnoll_sniff/sniff_spell = \
-		src.HasSpell(/obj/effect/proc_holder/spell/invoked/gnoll_sniff)
-	if(!sniff_spell)
+	var/datum/action/cooldown/spell/gnoll/track/track_spell = mind?.get_spell(/datum/action/cooldown/spell/gnoll/track)
+	if(!track_spell)
 		to_chat(src, span_warning("I cannot remember my prey."))
 		return
 	if(!secret_target || QDELETED(secret_target) || secret_target.stat == DEAD)
 		to_chat(src, span_warning("My prey is gone..."))
 		return
 
-	var/mob/living/tracked_target = sniff_spell.tracked_target
-	if(secret_target != tracked_target)
+	if(secret_target != track_spell.tracked_target)
 		to_chat(src, span_warning("I must track [secret_target.real_name] again if I wish to recall their secret(s)."))
 		return
 	if(!ishuman(secret_target))
@@ -159,44 +206,256 @@
 	var/parsed_secret = parsemarkdown_basic(html_encode(secret), hyperlink = TRUE)
 	to_chat(src, "<span class='info'>[parsed_secret]</span>")
 
-/obj/effect/proc_holder/spell/invoked/abduct
-	name = "Abduct"
-	desc = "Cast on self to set a destination. Cast on an aggressively grabbed human to teleport them and nearby Gnolls to that destination. Much faster on hunted targets. There is a small blood tax for all gnolls involved, be careful. Pursuers may be able to follow. Can't be cast if damaged severely recently."
-	var/turf/destination_turf
-	var/blood_loss = 75
-	recharge_time = 5 MINUTES
-	invocation_type = "emote"
-	invocation_emote_self = "<span class='notice'>I rip a tear in reality with my claw!</span>"
-	overlay_icon = 'icons/mob/actions/gnollmiracles.dmi'
-	action_icon = 'icons/mob/actions/gnollmiracles.dmi'
-	overlay_state = "abduct"
-	action_icon_state = "abduct"
+/datum/action/cooldown/spell/gnoll/trackless
+	name = "Trackless"
+	desc = "You will leave no tracks for a time."
+	button_icon = 'icons/mob/actions/gnollmiracles.dmi'
+	button_icon_state = "stalk"
+	click_to_activate = FALSE
+	charge_required = FALSE
+	cooldown_time = GNOLL_TRACKLESS_COOLDOWN
+	check_flags = AB_CHECK_CONSCIOUS
+	spell_requirements = SPELL_REQUIRES_HUMAN
+	spell_flags = SPELL_IGNORE_SPELLBLOCK
+	associated_stat = null
+	sound = null
+	has_visual_effects = FALSE
+	hide_charge_effect = TRUE
+	breaks_invisibility = FALSE
 
-/obj/effect/proc_holder/spell/invoked/abduct/cast(list/targets, mob/user)
-	if(targets[1] == user)
+/datum/action/cooldown/spell/gnoll/trackless/cast(atom/cast_on)
+	. = ..()
+	var/mob/living/living_owner = owner
+	living_owner.apply_status_effect(/datum/status_effect/buff/trackless)
+	to_chat(owner, span_notice("My feet will no longer leave any tracks. Let the hunt begins."))
+	return TRUE
+
+/datum/action/cooldown/spell/gnoll/relentless
+	name = "Relentless"
+	desc = "I will not be slowed down by ordinary wounds!"
+	button_icon = 'icons/mob/actions/graggarmiracles.dmi'
+	button_icon_state = "vicious_roar"
+	click_to_activate = FALSE
+	charge_required = FALSE
+	cooldown_time = GNOLL_RELENTLESS_COOLDOWN
+	check_flags = AB_CHECK_CONSCIOUS
+	spell_requirements = SPELL_REQUIRES_HUMAN
+	spell_flags = SPELL_IGNORE_SPELLBLOCK
+	associated_stat = null
+	sound = null
+	has_visual_effects = FALSE
+	hide_charge_effect = TRUE
+
+/datum/action/cooldown/spell/gnoll/relentless/cast(atom/cast_on)
+	. = ..()
+	var/mob/living/living_owner = owner
+	living_owner.apply_status_effect(/datum/status_effect/buff/relentless)
+	to_chat(owner, span_notice("Ordinary wounds will slow me no more!"))
+	return TRUE
+
+/datum/action/cooldown/spell/gnoll/pack_tactics
+	name = "Pack Tactics"
+	desc = "Roar to lend +1 Strength to every gnoll in sight."
+	button_icon = 'icons/mob/actions/graggarmiracles.dmi'
+	button_icon_state = "vicious_roar"
+	click_to_activate = FALSE
+	charge_required = FALSE
+	cooldown_time = GNOLL_PACK_TACTICS_COOLDOWN
+	check_flags = AB_CHECK_CONSCIOUS
+	spell_requirements = SPELL_REQUIRES_HUMAN
+	spell_flags = SPELL_IGNORE_SPELLBLOCK
+	associated_stat = null
+	sound = null
+	has_visual_effects = FALSE
+	hide_charge_effect = TRUE
+
+/datum/action/cooldown/spell/gnoll/pack_tactics/cast(atom/cast_on)
+	. = ..()
+	owner.emote("roar")
+	for(var/mob/living/carbon/human/packmate in view(GNOLL_PACK_TACTICS_RANGE, get_turf(owner)))
+		if(packmate.stat == DEAD || !packmate.mind?.has_antag_datum(/datum/antagonist/gnoll))
+			continue
+		packmate.apply_status_effect(/datum/status_effect/buff/pack_tactics)
+		to_chat(packmate, span_notice("Together in a pack, we stands stronger."))
+	return TRUE
+
+/datum/action/cooldown/spell/gnoll/seal_wounds
+	name = "Seal Wounds"
+	desc = "Closes bleeding wounds on myself or one of my fellow gnolls. It will not heal any damage."
+	button_icon = 'icons/mob/actions/genericmiracles.dmi'
+	button_icon_state = "woundheal"
+	click_to_activate = TRUE
+	cast_range = SPELL_RANGE_ADJACENT
+	charge_required = FALSE
+	cooldown_time = GNOLL_SEAL_WOUNDS_COOLDOWN
+	check_flags = AB_CHECK_CONSCIOUS
+	spell_requirements = SPELL_REQUIRES_HUMAN
+	spell_flags = SPELL_IGNORE_SPELLBLOCK
+	associated_stat = null
+	sound = null
+	has_visual_effects = FALSE
+	hide_charge_effect = TRUE
+
+/datum/action/cooldown/spell/gnoll/seal_wounds/cast(atom/cast_on)
+	. = ..()
+	var/mob/living/carbon/human/patient = cast_on
+	if(!istype(patient) || !patient.mind?.has_antag_datum(/datum/antagonist/gnoll))
+		to_chat(owner, span_warning("I can only seal the wounds of my fellow gnolls."))
+		return FALSE
+	var/list/bleeding_wounds = list()
+	for(var/datum/wound/wound as anything in patient.get_sewable_wounds())
+		if(wound.bleed_rate)
+			bleeding_wounds += wound
+	if(!length(bleeding_wounds))
+		to_chat(owner, span_warning("There are no wounds to seal."))
+		return FALSE
+	var/sealed = 0
+	for(var/datum/wound/wound as anything in bleeding_wounds)
+		if(QDELETED(wound))
+			continue
+		if(!do_after(owner, GNOLL_SEAL_WOUND_TIME, target = patient, extra_checks = CALLBACK(src, PROC_REF(unhurt_since), patient, world.time)))
+			break
+		if(QDELETED(wound) || !wound.sew_wound())
+			continue
+		sealed++
+		playsound(patient, 'sound/foley/sewflesh.ogg', 100, TRUE, -2)
+		owner.visible_message(span_notice("[owner] seals \a [wound.name] on [patient]."), span_notice("I seal \a [wound.name] on [patient]."))
+	if(!sealed)
+		return FALSE
+	return TRUE
+
+/datum/action/cooldown/spell/gnoll/seal_wounds/proc/unhurt_since(mob/living/patient, start_time)
+	for(var/mob/living/member as anything in list(owner, patient))
+		var/datum/component/gnoll_combat_tracker/tracker = member.GetComponent(/datum/component/gnoll_combat_tracker)
+		if(tracker && tracker.last_damage_time > start_time)
+			return FALSE
+	return TRUE
+
+/datum/action/cooldown/spell/gnoll/death_sense
+	name = "Death Sense"
+	desc = "Sniff out the direction of a fallen gnoll. It will only follow the most recently departed and it will give me an alert whenever a gnoll dies."
+	button_icon = 'icons/mob/actions/gnollmiracles.dmi'
+	button_icon_state = "stalk"
+	click_to_activate = FALSE
+	charge_required = FALSE
+	cooldown_time = GNOLL_DEATH_SENSE_COOLDOWN
+	check_flags = AB_CHECK_CONSCIOUS
+	spell_requirements = SPELL_REQUIRES_HUMAN
+	spell_flags = SPELL_IGNORE_SPELLBLOCK
+	associated_stat = null
+	sound = null
+	has_visual_effects = FALSE
+	hide_charge_effect = TRUE
+	breaks_invisibility = FALSE
+	var/mob/living/fallen_packmate
+
+/datum/action/cooldown/spell/gnoll/death_sense/cast(atom/cast_on)
+	. = ..()
+	if(owner.m_intent != MOVE_INTENT_SNEAK)
+		owner.emote("sniff")
+	if(!fallen_packmate || QDELETED(fallen_packmate) || fallen_packmate.stat != DEAD)
+		fallen_packmate = null
+		to_chat(owner, span_warning("I don't smell any fallen gnolls."))
+		return TRUE
+	sniff_toward(fallen_packmate, "[fallen_packmate.real_name] lies right here.")
+	return TRUE
+
+/datum/action/cooldown/spell/gnoll/death_sense/proc/on_packmate_death(mob/living/fallen)
+	fallen_packmate = fallen
+	to_chat(owner, span_userdanger("[fallen.real_name] has fallen."))
+
+/datum/action/cooldown/spell/gnoll/blood_cocoon
+	name = "Blood Cocoon"
+	desc = "Uses my own blood to wrap a corpse in a cocoon for consumption later. Corpses inside will not rot."
+	button_icon = 'modular/Mapping/icons/webbing.dmi'
+	button_icon_state = "cocoon_person"
+	click_to_activate = TRUE
+	cast_range = SPELL_RANGE_ADJACENT
+	charge_required = FALSE
+	primary_resource_type = SPELL_COST_BLOOD
+	primary_resource_cost = GNOLL_BLOOD_COCOON_BLOOD_COST
+	cooldown_time = GNOLL_BLOOD_COCOON_COOLDOWN
+	check_flags = AB_CHECK_CONSCIOUS
+	spell_requirements = SPELL_REQUIRES_HUMAN
+	spell_flags = SPELL_IGNORE_SPELLBLOCK
+	associated_stat = null
+	sound = null
+	has_visual_effects = FALSE
+	hide_charge_effect = TRUE
+
+/datum/action/cooldown/spell/gnoll/blood_cocoon/New(Target)
+	desc = "[desc] Costs [primary_resource_cost] blood."
+	return ..()
+
+/datum/action/cooldown/spell/gnoll/blood_cocoon/cast(atom/cast_on)
+	. = ..()
+	var/mob/living/carbon/human/user = owner
+	var/mob/living/corpse = cast_on
+	if(!istype(corpse) || corpse.stat != DEAD || !isturf(corpse.loc))
+		to_chat(user, span_warning("Only a corpse can be cocooned."))
+		return FALSE
+	if(!do_after(user, GNOLL_BLOOD_COCOON_CHANNEL, target = corpse))
+		return FALSE
+	if(QDELETED(corpse) || corpse.stat != DEAD || !isturf(corpse.loc))
+		return FALSE
+	var/obj/structure/spider/cocoon/blood/cocoon = new(corpse.loc)
+	corpse.forceMove(cocoon)
+	playsound(cocoon, 'sound/magic/bloodheal.ogg', 100, TRUE)
+	user.visible_message(span_danger("[user] bleeds over [corpse], the blood hardening and forming a silk-like cocoon that reeks of iron and blood."), span_notice("I wrap [corpse] in my blood."))
+	return TRUE
+
+/datum/action/cooldown/spell/gnoll/abduct
+	name = "Abduct"
+	desc = "Cast on self to set a destination. Cast on an aggressively grabbed human to teleport them to that destination. Much faster on hunted targets. Can't be cast if damaged severely recently."
+	button_icon = 'icons/mob/actions/gnollmiracles.dmi'
+	button_icon_state = "abduct"
+	charge_required = FALSE
+	primary_resource_type = SPELL_COST_BLOOD
+	primary_resource_cost = GNOLL_ABDUCT_BLOOD_COST
+	cooldown_time = 5 MINUTES
+	check_flags = AB_CHECK_CONSCIOUS
+	spell_requirements = SPELL_REQUIRES_HUMAN | SPELL_REQUIRES_NO_ANTIMAGIC
+	associated_stat = null
+	sound = null
+	has_visual_effects = FALSE
+	hide_charge_effect = TRUE
+	var/turf/destination_turf
+	var/corpse_channel_time
+
+/datum/action/cooldown/spell/gnoll/abduct/shaman
+	desc = "Cast on self to set a destination. Cast on an aggressively grabbed human to teleport them to that destination. Much faster on hunted targets and dead gnolls. Can't be cast if damaged severely recently."
+	corpse_channel_time = GNOLL_ABDUCT_CORPSE_CHANNEL
+
+/datum/action/cooldown/spell/gnoll/abduct/New(Target)
+	desc = "[desc] A small blood tax of [primary_resource_cost] blood."
+	return ..()
+
+/datum/action/cooldown/spell/gnoll/abduct/Grant(mob/grant_to)
+	. = ..()
+	if(!destination_turf)
+		destination_turf = get_turf(grant_to)
+
+/datum/action/cooldown/spell/gnoll/abduct/cast(atom/cast_on)
+	. = ..()
+	var/mob/living/carbon/human/user = owner
+	if(cast_on == user)
 		to_chat(user, span_notice("You begin setting your anchor for abduction."))
 		if(do_after(user, 10 SECONDS, target = user))
 			destination_turf = get_turf(user)
 			to_chat(user, span_notice("You anchor your connection to Graggar's plane here. Any abducted will be fetched here."))
-		// We are reverting cast because we're only setting the destination.
-		revert_cast()
 		return FALSE
 
-	var/mob/living/carbon/human/target = targets[1]
-	if(!ishuman(target))
+	if(!ishuman(cast_on))
 		to_chat(user, span_warning("This spell only works on humans or yourself!"))
-		revert_cast()
 		return FALSE
+	var/mob/living/carbon/human/target = cast_on
 
 	if(user.pulling != target || user.grab_state < GRAB_AGGRESSIVE)
 		to_chat(user, span_warning("You must have an aggressive grab on [target] to begin the ritual!"))
-		revert_cast()
 		return FALSE
 
-	// Shouldn't ever prop up, but sanity check!
 	if(!destination_turf)
 		to_chat(user, span_warning("You haven't set a destination anchor yet!"))
-		revert_cast()
 		return FALSE
 
 	var/datum/component/gnoll_combat_tracker/tracker = user.GetComponent(/datum/component/gnoll_combat_tracker)
@@ -205,14 +464,15 @@
 
 	if(tracker.get_recent_damage() > GNOLL_ABDUCT_DAMAGE_TRESHOLD)
 		to_chat(user, span_warning("You've taken too much punishment recently to focus on the abduction, you flinch!"))
-		revert_cast()
 		return FALSE
 
-	// Determine Channel Time
 	var/channel_time = 15 SECONDS
 	if(target.has_flaw(/datum/charflaw/hunted))
 		channel_time = 6 SECONDS
+	if(corpse_channel_time && target.stat == DEAD && isgnoll(target))
+		channel_time = corpse_channel_time
 
+	to_chat(user, span_notice("I rip a tear in reality with my claw!"))
 	to_chat(user, span_notice("You begin pulling [target] into Graggar's plane."))
 	to_chat(target, span_userdanger("The world around you begins to dissolve into a blood scented nightmare!"))
 	user.visible_message(span_userdanger("[user] tears a blood red rift into space with a claw, and begins dragging [target] into it!"))
@@ -220,41 +480,18 @@
 
 	if(!do_after(user, channel_time, target = target))
 		tracker.channeling_abduction = FALSE
-		revert_cast()
 		return FALSE
 
-	// Extra safety check
 	if(tracker.get_recent_damage() > GNOLL_ABDUCT_DAMAGE_TRESHOLD)
 		tracker.channeling_abduction = FALSE
 		to_chat(user, span_warning("The pain of your wounds disrupts the abduction at the last moment!"))
-		revert_cast()
 		return FALSE
 
-	// Ritual Execution
 	var/turf/origin_turf = get_turf(target)
-	var/gnoll_hitchhikers = 0
 
 	do_teleport(user, destination_turf)
 	do_teleport(target, destination_turf)
 
-	if(ishuman(user))
-		var/mob/living/carbon/human/userashuman = user
-		userashuman.blood_volume = max(0, userashuman.blood_volume - blood_loss)
-	for(var/mob/living/carbon/human/H in range(7, origin_turf))
-		if(H.dna?.species?.id == "gnoll" && !user)
-			gnoll_hitchhikers++
-			H.blood_volume = max(0, H.blood_volume - blood_loss)
-			do_teleport(H, destination_turf)
-			to_chat(H, span_notice("You are swept along in the wake of the blood abduction!"))
-
-	// Basically, if a gnoll is baddass enough to abduct his target alone, no one can follow
-	if(gnoll_hitchhikers)
-		var/obj/structure/portal_jaunt/portal = new(origin_turf)
-		portal.linked_turf = destination_turf
-		portal.safe_passage = TRUE
-		portal.name = "fading blood rift"
-		portal.color = "#570f04"
-		portal.max_uses = 1
 	new /obj/effect/gibspawner/human/bodypartless(origin_turf, target)
 
 	to_chat(user, span_warning("The ritual is complete. You have brought them to your anchor."))
@@ -295,70 +532,25 @@
 		new loot(gnoll.loc)
 		gnoll.visible_message(span_notice("A piece of [loot.name] is put down by a bloody ethereal hand, poised neatly by the gnoll's corpse."))
 		death_loot_given = TRUE
-
-/datum/component/gnoll_combat_tracker/proc/can_cast_stealth()
-	// Returns TRUE if 1 minute has passed
-	var/mob/living/carbon/human/H = parent
-	var/datum/status_effect/vampiric_fury/F = H.has_status_effect(/datum/status_effect/vampiric_fury)
-	if(F)
-		to_chat(H, span_userdanger("You are too furious to concentrate on stealth!"))
-		return FALSE
-	return (world.time >= last_damage_time + GNOLL_STEALTH_TIMER)
+	var/mob/living/fallen = parent
+	for(var/mob/living/carbon/human/shaman in GLOB.player_list)
+		if(shaman == fallen || shaman.stat == DEAD || !shaman.mind)
+			continue
+		var/datum/action/cooldown/spell/gnoll/death_sense/sense = shaman.mind.get_spell(/datum/action/cooldown/spell/gnoll/death_sense)
+		if(sense)
+			sense.on_packmate_death(fallen)
 
 /datum/component/gnoll_combat_tracker/proc/get_recent_damage()
 	if(world.time >= last_damage_time + GNOLL_ABDUCT_TIMER)
 		damage_taken = 0
 	return damage_taken
 
-/obj/effect/proc_holder/spell/invoked/invisibility/gnoll
-	name = "Stalk"
-	desc = "Fade from view. Lasts until you attack. Taking damage makes it impossible to go invisible for a minute."
-	var/obj/effect/proc_holder/spell/invoked/gnoll_sniff/sniff_spell
-	recharge_time = 2 MINUTES
-	overlay_icon = 'icons/mob/actions/gnollmiracles.dmi'
-	action_icon = 'icons/mob/actions/gnollmiracles.dmi'
-	overlay_state = "stalk"
-	action_icon_state = "stalk"
-	ignore_combat_tag = TRUE
-
-/obj/effect/proc_holder/spell/invoked/invisibility/gnoll/cast(list/targets, mob/living/user)
-	var/mob/living/target = user
-	if(!isliving(target))
-		revert_cast()
-		return FALSE
-
-	// Check Damage Tracker Component
-	var/datum/component/gnoll_combat_tracker/tracker = user.GetComponent(/datum/component/gnoll_combat_tracker)
-	if(tracker && !tracker.can_cast_stealth())
-		var/wait = (tracker.last_damage_time + 60 SECONDS - world.time) / 10
-		to_chat(user, span_warning("Your blood is pumping too fast to use it to shroud yourself! Wait [round(wait)] seconds."))
-		revert_cast()
-		return FALSE
-
-	if(target.anti_magic_check(TRUE, TRUE))
-		revert_cast()
-		return FALSE
-
-	// Practically indefinite
-	var/base_dur = 999 MINUTES
-
-	target.visible_message(span_warning("[target] vanishes into the scent of the hunt!"), span_notice("You vanish, the hunt guides your shadows."))
-
-	animate(target, alpha = 0, time = 1 SECONDS, easing = EASE_IN)
-	target.mob_timers[MT_INVISIBILITY] = world.time + base_dur
-
-	addtimer(CALLBACK(target, TYPE_PROC_REF(/mob/living, update_sneak_invis), TRUE), base_dur)
-	addtimer(CALLBACK(target, TYPE_PROC_REF(/atom/movable, visible_message), span_warning("[target] lunges out of the shadows!"), span_notice("Your invisibility fades.")), base_dur)
-
-	return TRUE
-
-#undef GNOLL_STEALTH_TIMER
 #undef GNOLL_ABDUCT_TIMER
 #undef GNOLL_ABDUCT_DAMAGE_TRESHOLD
 
 /datum/action/cooldown/spell/gnoll/consume
 	name = "Consume"
-	desc = "Feast on flesh, bones, or bodies to recover from battle. Cast on yourself to consume items in hand, or on a corpse to begin to consume it. More effective on animal corpses. Can heal others when targeting them."
+	desc = "Feast on bodies to recover from battle. Cast on a corpse to begin to consume it. More effective on animal corpses. Can also be used directly on blood cocoon."
 	fluff_desc = "The hunger for flesh is eternal in Gnolls. They hunt to sate this desire, endlessly, for they are Graggar's chosen."
 	button_icon = 'icons/mob/actions/gnollmiracles.dmi'
 	button_icon_state = "consume"
@@ -380,12 +572,13 @@
 
 	spell_requirements = SPELL_REQUIRES_HUMAN | SPELL_REQUIRES_SAME_Z
 
-	/// Internal counter for meat consumption loops
-	var/consume_counter = 0
-
 /datum/action/cooldown/spell/gnoll/consume/cast(atom/cast_on)
 	. = ..()
 	var/mob/living/carbon/human/H = owner
+	var/obj/structure/spider/cocoon/blood/cocoon
+	if(istype(cast_on, /obj/structure/spider/cocoon/blood))
+		cocoon = cast_on
+		cast_on = locate(/mob/living) in cocoon
 
 	// corpse eating
 	if(isliving(cast_on) && !(cast_on == owner))
@@ -405,95 +598,20 @@
 					return FALSE
 
 			to_chat(owner, span_notice("You begin to consume [corpse.name]."))
-			if(do_after(owner, 20 SECONDS, corpse))
-				corpse.gib()
+			if(do_after(owner, 20 SECONDS, cocoon || corpse) && !QDELETED(corpse))
+				corpse.unequip_everything()
+				corpse.gib_without_throwing()
+				if(cocoon)
+					qdel(cocoon)
 				to_chat(owner, span_notice("You finish consuming [corpse.name], restoring your physical form."))
 				H.apply_status_effect(/datum/status_effect/buff/healing, 20)
+				restore_armor_integrity(H, GNOLL_CONSUME_PELT_RESTORE_PERCENT)
 				if(is_animal)
 					heal_gnoll(H, 100)
-					restore_armor_integrity(H, 80)
-				else
-					restore_armor_integrity(H, 35)
 			return TRUE
 
-	// Healing others and self.
-	var/obj/item/reagent_containers/food/snacks/rogue/meat_to_eat = null
-	var/meat_base_armor_heal = 3
-	var/meat_base_heal = 7
-	var/obj/item/held_item = owner.get_active_held_item()
-	if(istype(held_item, /obj/item/reagent_containers/food/snacks/rogue/meat) || istype(held_item, /obj/item/reagent_containers/food/snacks/rogue/meat_rotten))
-		meat_to_eat = held_item
-
-	if(istype(meat_to_eat, /obj/item/reagent_containers/food/snacks/rogue/meat_rotten))
-		meat_base_armor_heal = 1.5
-		meat_base_heal = 3.5
-
-	if(!meat_to_eat)
-		to_chat(H, span_warning("You need to target corpses, yourself, or an ally while holding meat to eat or feed!"))
-		return FALSE
-
-	var/mob/living/carbon/human/receiver = owner
-	if(ishuman(cast_on) && cast_on != owner)
-		receiver = cast_on
-
-	var/holy_level = owner.get_skill_level(/datum/skill/magic/holy)
-	var/heal_multiplier = 1
-
-	if(receiver != owner)
-		if(holy_level > 4)
-			heal_multiplier = 1.3
-		else if(holy_level > 2)
-			heal_multiplier = 1.0
-		else
-			heal_multiplier = 0.6
-	var/receiver_is_gnoll = (receiver.dna?.species?.type == /datum/species/gnoll)
-
-	if(consume_counter == 0)
-		if(receiver == owner)
-			to_chat(owner, span_notice("You begin to consume the [meat_to_eat.name], savoring the taste of fresh meat."))
-		else
-			to_chat(owner, span_notice("You begin feeding the [meat_to_eat.name] to [receiver.name]."))
-			to_chat(receiver, span_notice("[owner.name] begins feeding you [meat_to_eat.name]."))
-	else
-		to_chat(owner, span_notice("You continue consuming the [meat_to_eat.name]... ([consume_counter]/10)"))
-
-	while(consume_counter < 10)
-		if(QDELETED(meat_to_eat) || (meat_to_eat.loc != owner && meat_to_eat != cast_on))
-			to_chat(owner, span_warning("You stop consuming - the meat is gone!"))
-			return FALSE
-		if(!do_after(owner, 2 SECONDS, receiver))
-			to_chat(owner, span_warning("The feeding process was interrupted."))
-			return FALSE
-
-		consume_counter++
-		if(prob(40))
-			playsound(receiver.loc, 'sound/misc/eat.ogg', rand(30,60), TRUE)
-
-		heal_gnoll(receiver, meat_base_heal * heal_multiplier)
-		if(receiver_is_gnoll)
-			restore_armor_integrity(receiver, meat_base_armor_heal * heal_multiplier)
-
-		var/obj/effect/temp_visual/heal/heal_effect = new /obj/effect/temp_visual/heal_rogue(get_turf(receiver))
-		heal_effect.color = "#FF0000"
-
-		if(consume_counter < 10 && prob(25))
-			if(receiver == owner)
-				to_chat(owner, span_notice("You continue consuming the [meat_to_eat.name]..."))
-			else
-				to_chat(owner, span_notice("You continue feeding [receiver.name]..."))
-
-	var/meat_name = meat_to_eat ? meat_to_eat.name : "meat"
-	if(!QDELETED(meat_to_eat))
-		qdel(meat_to_eat)
-
-	if(receiver == owner)
-		to_chat(owner, span_notice("You gluttonously gobble down the [meat_name], feeling reinvigorated."))
-	else
-		to_chat(owner, span_notice("You finish feeding the [meat_name] to [receiver.name]."))
-		to_chat(receiver, span_notice("[owner.name] finishes feeding you the [meat_name], leaving you reinvigorated."))
-
-	consume_counter = 0
-	return TRUE
+	to_chat(H, span_warning("You need to target a corpse!"))
+	return FALSE
 
 /datum/action/cooldown/spell/gnoll/consume/proc/heal_gnoll(mob/living/carbon/human/H, heal_amt = 7)
 	if(!H)
@@ -511,7 +629,6 @@
 	H.adjustToxLoss(-heal_amt, 0)
 	H.adjustOrganLoss(ORGAN_SLOT_BRAIN, -heal_amt)
 	H.adjustCloneLoss(-heal_amt, 0)
-	// 280 for a full piece of meat.
 	// 400 for a corpse.
 	H.energy_add(heal_amt * 4)
 
@@ -519,16 +636,8 @@
 	if(!H)
 		return
 
-	if(!H.skin_armor)
-		return
-
-	var/obj/item/clothing/suit/roguetown/armor/skin_armor = H.skin_armor
-	if(!istype(skin_armor))
-		return
-
-	var/heal_amount = round(skin_armor.max_integrity * (percent / 100))
-
-	skin_armor.obj_integrity = min(skin_armor.obj_integrity + heal_amount, skin_armor.max_integrity)
-
-	if(skin_armor.obj_broken && skin_armor.obj_integrity > 0)
-		skin_armor.obj_fix(null, FALSE)
+	for(var/obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/pelt as anything in H.get_gnoll_pelts())
+		var/heal_amount = round(pelt.max_integrity * (percent / 100))
+		pelt.obj_integrity = min(pelt.obj_integrity + heal_amount, pelt.max_integrity)
+		if(pelt.obj_broken && pelt.obj_integrity > 0)
+			pelt.obj_fix(null, FALSE)

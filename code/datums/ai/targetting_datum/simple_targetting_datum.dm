@@ -28,7 +28,7 @@
 
 	if(ismob(the_target)) //Target is in godmode, ignore it.
 		var/mob/M = the_target
-		if(GODMODE_HIDDEN(M))
+		if(GODMODE_HIDDEN(M) || HAS_TRAIT(M, TRAIT_AI_IGNORED))
 			return FALSE
 		if(istype(M, /mob/living/simple_animal/hostile/retaliate/rogue/ooze_blob/pure_form))
 			var/mob/living/simple_animal/hostile/retaliate/rogue/ooze_blob/pure_form/ooze = M

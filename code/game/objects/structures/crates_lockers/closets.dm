@@ -169,13 +169,14 @@
 		if(AM != src && insert(AM) == -1) // limit reached
 			break
 
-/obj/structure/closet/proc/open(mob/living/user)
+/obj/structure/closet/proc/open(mob/living/user, silent = FALSE)
 	if(opened)
 		return
 	if(user)
 		if(!can_open(user))
 			return
-	playsound(loc, open_sound, open_sound_volume, FALSE, -3)
+	if(!silent)
+		playsound(loc, open_sound, open_sound_volume, FALSE, -3)
 	opened = TRUE
 	if(!dense_when_open)
 		density = FALSE
@@ -230,14 +231,15 @@
 
 	return TRUE
 
-/obj/structure/closet/proc/close(mob/living/user)
+/obj/structure/closet/proc/close(mob/living/user, silent = FALSE)
 	if(!opened)
 		return FALSE
 	if(user)
 		if(!can_close(user))
 			return FALSE
 	take_contents()
-	playsound(loc, close_sound, close_sound_volume, FALSE, -3)
+	if(!silent)
+		playsound(loc, close_sound, close_sound_volume, FALSE, -3)
 //	climb_time = initial(climb_time)
 	opened = FALSE
 	density = TRUE

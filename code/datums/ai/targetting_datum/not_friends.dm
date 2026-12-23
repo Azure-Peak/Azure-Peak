@@ -16,6 +16,8 @@
 		var/mob/mob_target = target
 		if (mob_target.stat > attack_until_past_stat)
 			return FALSE
+		if (HAS_TRAIT(mob_target, TRAIT_AI_IGNORED))
+			return FALSE
 
 	if (living_mob.see_invisible < target.invisibility)
 		return FALSE

@@ -611,3 +611,103 @@
   - balance: Excommunicated is now 'Excommunicated' - Examine wise anyway. Unless
       they're double-wanted in which case you will show up as the filthy heretic beyond
       all redemption you are.
+2026-12-21:
+  Quinalion:
+  - qol: Deadened characters will no longer involuntarily whimper, moan, giggle, chuckle
+      or cackle.
+  - qol: Empathic Bond now senses only hollowness from Deadened characters.
+  dopamiin0:
+  - bugfix: scythe conjured levies should no longer be without any weapon skill whatsoever
+  mumblemancer:
+  - bugfix: blood-loss scaling works at 20 con again
+  - rscadd: crossing tripwire can now make U *gulp or *blink
+2026-12-22:
+  JustSomeGal:
+  - bugfix: The Duke's closet now has the items inside it rather than dumping all
+      its contents onto the floor when they're spawned.
+  OrbisAnima:
+  - balance: Removes the stat debuff for Excomunicado and Apostate. The stress event
+      and the non regeneration of devotion still persist.
+  Quinalion:
+  - rscadd: You can now erase pixels from the base hairstyle in the hair editor. Unlock
+      Base Hair, then RMB to cut pixels and LMB to bring them back.
+  - bugfix: The hair editor no longer flickers or loses pixels while you're painting
+      quickly.
+  - rscadd: Added a folding grill, which can be forged at the anvil and used to grill
+      skewers.
+  - rscadd: Added rous, meat, sausage, vegetable and meat skewers, cooked on the grill
+      or in a pan.
+  - rscadd: Added two types of lula kebab, a skewer rooted in Ranesheni cuisine.
+  ReezeBL:
+  - bugfix: no-armor gloves can be put into other gloves aesthetical storage now.
+  WeNeedMorePhoron:
+  - rscadd: Gave steward / clerk a button to take from royal stockpile, one item at
+      a time (I hate your wrists). On stockpile.
+  - rscadd: Modified how market rarity / shortage interact to prevent shortage x fisher
+      from going crazy. In short high rarity = multiple stock and will fill up the
+      bar of shortage according to actual value.
+  - rscadd: Made the market asymmetrical - 2x as much excessive stocks is drained
+      everyday as supplied, this should make it so that playing as certain towner
+      don't fuck your profit as much.
+  - rscadd: Slightly lowered fish rarity
+  - rscadd: Adjusted certain market targets and how fishes work to better balance
+      towner income sources.
+  - balance: Adjusted fishing curve to make skills matter for the size of the fishes.
+  - rscadd: Damage type of an attack is displayed on an intent
+  - rscadd: Thrown damage weapon no longer always use blunt armor, but their thrown
+      weapon class instead
+  - rscadd: Claws supposed to slash now roll against slashing armor instead of blunt
+      armor
+  - rscadd: Title-cased some display of armor and damage like SLASH to Slash etc.
+  - rscadd: 'Major gnoll reworks. They now choose from 3 classes: Gnoll, Gnoll Champion
+      and Gnoll Shaman. 1 each for Champion and Shaman.'
+  - rscdel: Removed armor shard system, Blood Fury and Toggle Pelt Repair verb.
+  - rscdel: Gnolls can no longer turn invisible. Stalk is gone.
+  - rscadd: 'Gnoll pelts now have five pieces with an underhide that overlap like
+      gambeson and is not regeneratable.](add: Gnoll pelts now have five pieces with
+      an underhide that overlap like gambeson and can only be repaired with Consume.'
+  - rscadd: Gnoll claws can't be dropped forcibly. They can be dropped voluntarily
+      in one hand and an alt grip that let them access SCOOP and act like a shovel.
+  - rscadd: Added and tweaked abilities for gnolls and their balance.
+  - rscadd: ' Shovels has been refactored and scooping is now a component so scoop
+      intent is needed for most shovel interactions now.'
+  changelingonberry:
+  - admin: Being given the deadite datum no longer offers control of your body to
+      other players if you are antag banned.
+2026-12-23:
+  FreeStylaLT:
+  - image: Updated the Stunned status icon.
+  Ryan180602:
+  - bugfix: integrity bugs with the martyr weapons.
+  - bugfix: overstacking oaths.
+  - bugfix: outliving your own oath.
+  - balance: martyr ult channeling can't be interrupted anymore. you can cancel it
+      without cooldown by 1handing your weapon or holstering.
+  - qol: spruces up the ults.
+  - refactor: clean up martyr code
+  - balance: martyr longsword gains its altgrips and intents from the longsword, now.
+  - balance: martyr axe gains its greataxe intents (including hack/sweep)
+  - balance: martyr mace gains its gmace intents
+  - balance: martyr trident is now long.
+  - qol: you re-sneak if you were sneaking and you got into combat.
+  - bugfix: you no longer should stay invisible while riposting/dodging/parrying.
+  - bugfix: if your combat ticker ticks red it instantly forces you to visibility.
+  - bugfix: you no longer sneak/stay invisible when uncon/dead.
+  - bugfix: stops icon regeneration on every sneak/unsneak
+  WeNeedMorePhoron:
+  - rscadd: Added a bunch of the less problematic bronze armor and weapons to Silverface
+      / Goldface so you can drip up as a pspsspthespian. Hopefully this will not cause
+      major balance problems down the lane oh no.
+  - rscadd: Changed one skewer recipe to avoid linter error and an unreachable recipe
+  - rscadd: Added missing icons CI tests from TGstation with modifications and food
+      recipe clashing tests
+  - rscadd: Succession Ritual may now start w/o ever having a Duke
+  - rscadd: Add an unused trait to make AI ignore a mob
+  cartmeow:
+  - bugfix: 0 sharpness no longer causes weapons to deal full damage
+  mumblemancer:
+  - bugfix: having equal weapon skill and 5 less int than someone no longer makes
+      it literally impossible to feint them ever
+  - balance: +2 for for skelelon sappers and toilers :D
+  - bugfix: clashes now disarm the right person. if you were a knight and kept getting
+      disarmed by a peasant w/ jman daggers, it's fixed now.
