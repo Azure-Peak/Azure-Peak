@@ -106,7 +106,7 @@
 /datum/action/cooldown/spell/levinstroke/proc/find_landing_turf(mob/living/user, mob/living/target_mob)
 	var/approach_dir = get_dir(user, target_mob)
 	var/turf/far_side = get_step(target_mob, approach_dir)
-	if(far_side && !far_side.density && !istransparentturf(far_side) && isfloorturf(far_side))
+	if(far_side && !far_side.density && !istransparentturf(far_side) && isfloorturf(far_side) && !far_side.GetComponent(/datum/component/active_evade))
 		return far_side
 	return get_turf(target_mob)
 
