@@ -88,6 +88,7 @@
 
 /datum/intent/shield/block
 	name = "block"
+	desc = "Hold your weapon up to block all incoming projectiles. Block chance is 100% so long as it is held, charged, the attack come from within your view cone and your weapon isn't broken."
 	icon_state = "inblock"
 	tranged = 1 //we can't attack directly with this intent, but we can charge it
 	tshield = 1

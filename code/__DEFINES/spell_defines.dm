@@ -91,6 +91,7 @@
 // Spellblade specific cost
 #define SPELLCOST_SB_POKE 12 // Roughly 3 attacks worth
 #define SPELLCOST_SB_MOBILITY 12 // Dashes / Teleports / Anchor
+#define SPELLCOST_SB_MACEBEARER 10
 #define SPELLCOST_SB_ULT 50 // Their ult
 
 #define SPELLCOST_FORM_BLADE 30
