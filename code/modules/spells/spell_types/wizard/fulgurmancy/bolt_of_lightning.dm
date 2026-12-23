@@ -1,40 +1,3 @@
-// Lightning Bolt - Fulgurmancy staple hitscan CC spell
-// Hitscan projectile that immobilizes and applies lightningstruck (speed -2 for 6s)
-// Has lightning adaptation: ALL CC effects cannot be reapplied within 15 seconds
-/datum/action/cooldown/spell/projectile/lightning_bolt
-	button_icon = 'icons/mob/actions/mage_fulgurmancy.dmi'
-	name = "Bolt of Lightning"
-	desc = "Emit a bolt of lightning that burns a target, slowing them down and impairing their accuracy for 6 seconds. \
-	The CC effects cannot be reapplied to the same target within 15 seconds."
-	button_icon_state = "lightning_bolt"
-	sound = 'sound/magic/lightning.ogg'
-	spell_color = GLOW_COLOR_LIGHTNING
-	glow_intensity = GLOW_INTENSITY_MEDIUM
-	attunement_school = ASPECT_NAME_FULGURMANCY
-
-	projectile_type = /obj/projectile/magic/lightning
-	cast_range = SPELL_RANGE_PROJECTILE
-
-	primary_resource_type = SPELL_COST_STAMINA
-	primary_resource_cost = SPELLCOST_MAJOR_PROJECTILE
-
-	invocations = list("Fulmen!")
-	invocation_type = INVOCATION_SHOUT
-
-	charge_required = TRUE
-	weapon_cast_penalized = TRUE
-	charge_time = CHARGETIME_MAJOR
-	hold_drain = 1
-	charge_slowdown = CHARGING_SLOWDOWN_MEDIUM
-	charge_swingdelay_type = SWINGDELAY_PENALTY
-	charge_sound = 'sound/magic/charging.ogg'
-	cooldown_time = 15 SECONDS
-
-	associated_skill = /datum/skill/magic/arcane
-	spell_impact_intensity = SPELL_IMPACT_MEDIUM
-
-	spell_requirements = SPELL_REQUIRES_NO_ANTIMAGIC | SPELL_REQUIRES_HUMAN
-
 /obj/projectile/magic/lightning
 	name = "bolt of lightning"
 	tracer_type = /obj/effect/projectile/tracer/stun
@@ -53,6 +16,12 @@
 	speed = 0.3
 	flag = "fire"
 	light_outer_range = 7
+	var/pierces = FALSE
+	var/struck_first = FALSE
+
+/obj/projectile/magic/lightning/piercing
+	range = SPELL_RANGE_PROJECTILE
+	pierces = TRUE
 
 /obj/projectile/magic/lightning/on_hit(target, blocked = FALSE)
 	. = ..()
@@ -65,10 +34,14 @@
 			return BULLET_ACT_BLOCK
 		if(isliving(target))
 			var/mob/living/L = target
+			var/first = !struck_first
+			struck_first = TRUE
+			if(first && !out_of_effective_range() && blocked < 100)
+				L.lightning_shock(src)
+			if(pierces)
+				return BULLET_ACT_FORCE_PIERCE
 			if(out_of_effective_range())
 				return
-			if(blocked < 100)
-				L.lightning_shock(src)
 	else if(isturf(target))
 		var/turf/T = target
 		T.fire_act(maxlevel = 1)

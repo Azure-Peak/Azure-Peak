@@ -1,6 +1,9 @@
 /// proc for pulling a ghost in, creating a mob according to their prefs, then returning the new mob. summontype is used in the verbiage of some to_chats. plane must be a valid plane ("fae" "elemental" "infernal" or "void" currently)
-/proc/awaken_familiar(mob/living/carbon/human/user, plane, summontype, where)
+/proc/awaken_familiar(mob/living/carbon/human/user, plane, summontype, where, atom/movable/anchor)
+	var/has_anchor = !isnull(anchor)
 	var/list/candidates = pollGhostCandidates("Do you want to play as a [summontype] for [user.real_name] ([user.get_role_title()])? You will materialize as [(plane == "infernal" || plane == "elemental")?"an":"a"] [plane] familiar.", ROLE_FAMILIAR, null, null, 10 SECONDS, POLL_IGNORE_MAGE_SUMMON)
+	if(has_anchor && QDELETED(anchor))
+		return FALSE
 	if(!LAZYLEN(candidates))
 		to_chat(user,span_warning("No candidate players available."))
 		return FALSE
@@ -19,6 +22,10 @@
 				else
 					// you have all the required fields set for a familiar of this type, congrats you can be summoned
 					preferred_candidates += candidate
+			else if(!client_ref.prefs.familiar_prefs.familiar_names[plane])
+				to_chat(candidate, span_warning("Set a name for your [plane] familiar in Familiar Preferences (Identity tab) to be summoned!"))
+			else
+				to_chat(candidate, span_warning("Set your familiar prefs to be summoned as a [summontype]!"))
 		else
 			// if not, we give you a hint to set your prefs so you can be summoned
 			to_chat(candidate,span_warning("Set your familiar prefs to be summoned as a [summontype]!"))
@@ -28,6 +35,8 @@
 			var/fam_species = GLOB.familiar_display_names[famcand.client.prefs.familiar_prefs.familiar_species[plane]]
 			familiar_choices["[famcand.client.prefs.familiar_prefs.familiar_names[plane]] ([fam_species])"] = famcand
 		var/pretty_choice = (length(familiar_choices) == 1 ? familiar_choices[1] : tgui_input_list(user,"Select a candidate to summon","ACROSS THE VEIL", familiar_choices))
+		if(has_anchor && QDELETED(anchor))
+			return FALSE
 		if(!pretty_choice)
 			return FALSE // this can only happen iffff the summoner disconnects at a bad time so we handle it gracefully
 		var/mob/chosen = familiar_choices[pretty_choice]

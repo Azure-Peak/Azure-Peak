@@ -30,6 +30,9 @@
 	var/push_dist = 0
 	var/empowered = FALSE
 
+/datum/action/cooldown/spell/telegraphed_strike/spellblade/momentum_empower_threshold()
+	return momentum_cost
+
 /datum/action/cooldown/spell/telegraphed_strike/spellblade/get_strike_weapon(mob/living/carbon/human/H)
 	return arcyne_get_weapon(H)
 
@@ -105,5 +108,5 @@
 			V.dir = get_dir(center, T) || facing
 
 /obj/effect/temp_visual/telegraph/arcyne
-	light_color = GLOW_COLOR_ARCANE
+	light_color = GLOW_COLOR_METAL
 	duration = 3 SECONDS

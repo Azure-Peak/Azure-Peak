@@ -841,6 +841,8 @@
 /datum/action/cooldown/spell/void_beam/familiar
 	name = "Abberant Beam"
 	spell_requirements = SPELL_REQUIRES_HUMAN | SPELL_REQUIRES_SAME_Z
+	modes = null
+	beam_visual = /obj/effect/temp_visual/void_beam/aberrant
 
 /datum/action/cooldown/spell/void_beam/familiar/cast(atom/cast_on)
 	if(!isfamiliar(owner))
