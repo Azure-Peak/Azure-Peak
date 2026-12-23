@@ -135,6 +135,8 @@
 		else
 			if(length(patron.miracles))
 				for(var/spell_type in patron.miracles)
+					if(spell_type == /datum/action/cooldown/spell/projectile/vicious_mockery && holder.inspiration?.level == BARD_T1)
+						continue
 					var/required_tier = patron.miracles[spell_type]
 					if(required_tier <= level)
 						if(holder.mind.has_spell(spell_type))

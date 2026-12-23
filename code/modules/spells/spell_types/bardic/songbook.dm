@@ -80,13 +80,14 @@ GLOBAL_LIST_INIT(learnable_songs, list(
 
 	// Rhythms
 	var/list/rhythm_list = list()
-	var/list/available_rhythms = list(
-		/datum/action/cooldown/spell/rhythm/resonating,
-		/datum/action/cooldown/spell/rhythm/concussive,
-		/datum/action/cooldown/spell/rhythm/frigid,
-	)
+	var/list/available_rhythms = list()
 	if(owner?.inspiration?.level >= BARD_T2)
-		available_rhythms += /datum/action/cooldown/spell/rhythm/regenerating
+		available_rhythms = list(
+			/datum/action/cooldown/spell/rhythm/resonating,
+			/datum/action/cooldown/spell/rhythm/concussive,
+			/datum/action/cooldown/spell/rhythm/frigid,
+			/datum/action/cooldown/spell/rhythm/regenerating,
+		)
 
 	var/list/existing_rhythm_types = list()
 	if(owner?.mind)

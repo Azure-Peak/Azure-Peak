@@ -1,6 +1,13 @@
 #define BARD_T1 1 // Lesser Bard (Cantor, Spellsinger, etc.)
 #define BARD_T2 2 // Full Bard (Minstrel, Jester, Psyalmist, Rogue Bard)
 
+#define GREATER_INSTRUMENT_FORCE 10
+#define GREATER_INSTRUMENT_WDEF 4
+#define GREATER_INSTRUMENT_WDEF_WIELDED 5
+#define GREATER_INSTRUMENT_INTEGRITY 150
+#define ARCYNE_NOTE_MAX_HITS 3
+#define BOLSTERING_NOTE_STAMINA 20
+
 // Bardic song costs
 #define SONG_ACTIVATION_COST 30 // Upfront stamina cost to start or swap a song
 #define SONG_SUSTAIN_COST -10 // Blue drained per sustain tick (every 20 seconds)
@@ -18,8 +25,6 @@
 #define RHYTHM_COOLDOWN 15 SECONDS // Shared cooldown after a rhythm successfully procs
 #define RHYTHM_WINDOW 8 SECONDS // Time to land a hit after activating rhythm
 #define RHYTHM_ACTIVATION_COST 5 // Stamina cost to activate rhythm
-#define PIERCING_NOTE_DURATION 30 SECONDS
-#define PIERCING_NOTE_MAX_CHARGES 2
 #define CRESCENDO_STACKS 2 // Rhythm procs needed to unlock Crescendo
 #define CRESCENDO_DECAY 45 SECONDS // Time before Crescendo stacks decay
 
@@ -30,7 +35,7 @@
 #define LEADERSHIP_ORDER_SHARED_COOLDOWN "leadership_order_cooldown"
 
 // Rhythm picks per tier
-#define RHYTHM_PICKS_T1 2
+#define RHYTHM_PICKS_T1 0
 #define RHYTHM_PICKS_T2 2
 
 // Rhythm types

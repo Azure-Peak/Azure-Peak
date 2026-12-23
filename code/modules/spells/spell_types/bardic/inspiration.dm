@@ -31,6 +31,7 @@
 		if(BARD_T1)
 			maxaudience = 4
 			maxsongs = 2
+			H.mind?.RemoveSpell(/datum/action/cooldown/spell/projectile/vicious_mockery)
 		if(BARD_T2)
 			maxaudience = 6
 			maxsongs = 4
@@ -52,8 +53,7 @@
 		return FALSE
 	if(target in audience)
 		audience -= target
-		for(var/datum/status_effect/buff/song/lingering in target.status_effects)
-			target.remove_status_effect(lingering)
+		target.clear_song_buffs()
 		to_chat(holder, span_notice("I stop performing for [target.real_name]."))
 		target.balloon_alert(holder, "removed from audience")
 		return TRUE
@@ -150,11 +150,12 @@
 	var/tier_name = inspiration.level == BARD_T2 ? "Full Bard" : "Lesser Bard"
 	to_chat(src, span_info("Bardic Inspiration allows you to inspire your allies with music. \
 	Set your audience using the 'Audience Choice' verb, or middle-click someone while holding an instrument in your active hand to add or remove them on the spot. \
-	Open your Songbook from the action bar to learn songs and rhythms. \
+	Open your Songbook from the action bar to learn songs[inspiration.level >= BARD_T2 ? " and rhythms" : ""]. \
 	To activate a song, hold an instrument in one hand and toggle the song from your action bar. \
 	Songs are mutually exclusive - activating a new song replaces the current one."))
-	to_chat(src, span_info("Rhythm: Activate a rhythm, then strike within 8 seconds to trigger its effect. \
-	All rhythms share a cooldown. Full Bards can build toward a Crescendo - a powerful blast after 2 rhythm activations."))
+	if(inspiration.level >= BARD_T2)
+		to_chat(src, span_info("Rhythm: Activate a rhythm, then strike within 8 seconds to trigger its effect. \
+		All rhythms share a cooldown. Full Bards can build toward a Crescendo - a powerful blast after 2 rhythm activations."))
 	to_chat(src, span_smallnotice("You're a [tier_name] and can have up to [inspiration.maxaudience] audience members and know [inspiration.maxsongs] songs."))
 
 	return TRUE

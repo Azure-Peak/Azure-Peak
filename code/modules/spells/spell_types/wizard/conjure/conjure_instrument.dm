@@ -33,6 +33,7 @@
 	spell_requirements = SPELL_REQUIRES_NO_ANTIMAGIC | SPELL_REQUIRES_HUMAN | SPELL_REQUIRES_SAME_Z
 
 	var/obj/item/rogue/instrument/conjured_instrument = null
+	var/greater = FALSE
 
 	var/list/instrument = list(
 		"Harp" = /obj/item/rogue/instrument/harp,
@@ -59,7 +60,16 @@
 
 	var/obj/item/rogue/instrument/R = new instrument_choice(user.drop_location())
 	if(!QDELETED(R))
+		if(greater)
+			R.make_greater(user)
 		R.AddComponent(/datum/component/conjured_item, GLOW_COLOR_ARCANE, FALSE, user, src)
 	user.put_in_hands(R)
 	src.conjured_instrument = R
 	return TRUE
+
+// Spellsinger exclusive for defensive purposes
+/datum/action/cooldown/spell/conjure_instrument/greater
+	name = "Conjure Greater Instrument"
+	desc = "Conjure a greater instrument of your choice in your hand. It can be used defensively to parry when wielded in two hands and uses your Arcyne Armament skill. But it will barely do any damage.\n\
+	The instrument will be unsummoned should you conjure a new one or unbind the spell."
+	greater = TRUE

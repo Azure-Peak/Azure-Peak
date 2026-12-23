@@ -65,15 +65,13 @@
 		/obj/item/rogueweapon/scabbard/sheath
 		)
 
-	H.mind?.AddSpell(new /datum/action/cooldown/spell/projectile/vicious_mockery)
-
 	change_origin(H, /datum/virtue/origin/otava, "Holy order")
 
 /datum/class_choice/psyaltrist_calling
 	name = "Calling"
 	options = list(
-		"Devotion" = list("desc" = "T2 miracles and a T1 Bard's songs ."),
-		"Inspiration" = list("desc" = "A T2 Bard's songs and T1 miracles with slower Devotion regen."),
+		"Devotion" = list("stats" = list(STATKEY_SPD = -1), "desc" = "T2 miracles and T1 Bard."),
+		"Inspiration" = list("stats" = list(STATKEY_SPD = -2), "desc" = "T2 Bard and T1 miracles with slower Devotion regen."),
 	)
 
 /datum/class_choice/psyaltrist_calling/apply(mob/living/carbon/human/H, datum/outfit/outfit, option)
@@ -83,6 +81,7 @@
 	if(option == "Inspiration")
 		C.grant_miracles(H, cleric_tier = CLERIC_T1, passive_gain = CLERIC_REGEN_WEAK, devotion_limit = CLERIC_REQ_1)
 		I.grant_inspiration(H, bard_tier = BARD_T2)
+		H.mind?.AddSpell(new /datum/action/cooldown/spell/projectile/vicious_mockery)
 		return
 	C.grant_miracles(H, cleric_tier = CLERIC_T2, passive_gain = CLERIC_REGEN_MINOR, devotion_limit = CLERIC_REQ_2)
 	I.grant_inspiration(H, bard_tier = BARD_T1)

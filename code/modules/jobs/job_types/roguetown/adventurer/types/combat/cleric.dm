@@ -393,7 +393,11 @@
 		"The Verses and Acts of the Ten" = /obj/item/book/rogue/bibble,
 		"The Book" = /obj/item/book/rogue/bibble/psy
 	)
-	extra_context = "This subclass has two choice: You can choose T2 miracles or Bardic Inspirations. Taking songs lower your miracles to T1."
+	subclass_choices = list(
+		/datum/class_choice/instrument,
+		/datum/class_choice/cantor_calling,
+		/datum/class_choice/cantor_cloak,
+	)
 
 /datum/outfit/job/roguetown/adventurer/cantor/pre_equip(mob/living/carbon/human/H)
 	..()
@@ -409,38 +413,14 @@
 	belt = /obj/item/storage/belt/rogue/leather/tossbelt/blade/iron
 	beltr = /obj/item/rogueweapon/huntingknife/idagger/steel/special
 	beltl = /obj/item/storage/belt/rogue/pouch/coins/poor
-	var/is_bard = FALSE
-	if(H.mind)
-		var/callings = list("Devotion","Inspiration")
-		var/calling_choice = tgui_input_list(H, "Devote yourself wholly to your patron, or take up the bard's songs? You cannot walk both paths.", "YOUR CALLING", callings)
-		is_bard = (calling_choice == "Inspiration")
-	var/datum/devotion/C = new /datum/devotion(H, H.patron)
-	if(is_bard)
-		C.grant_miracles(H, cleric_tier = CLERIC_T1, passive_gain = CLERIC_REGEN_WEAK, devotion_limit = CLERIC_REQ_1)
-		var/datum/inspiration/I = new /datum/inspiration(H)
-		I.grant_inspiration(H, bard_tier = BARD_T1)
-		H.mind?.AddSpell(new /datum/action/cooldown/spell/projectile/vicious_mockery)
-	else
-		C.grant_miracles(H, cleric_tier = CLERIC_T2, passive_gain = CLERIC_REGEN_WEAK, devotion_limit = CLERIC_REQ_2)
-		if (istype (H.patron, /datum/patron/inhumen/zizo))
-			if(H.mind)
-				H.mind.AddSpell(new /datum/action/cooldown/spell/minion_order)
-				H.mind.AddSpell(new /datum/action/cooldown/spell/minion_mark)
 	backpack_contents = list(
 		/obj/item/flashlight/flare/torch = 1,
 		/obj/item/rogueweapon/scabbard/sheath = 1
 		)
 	H.cmode_music = 'sound/music/cmode/church/combat_reckoning.ogg'
 	switch(H.patron?.type)
-		if(/datum/patron/old_god)
-			if(H.mind)
-				var/cloaks = list("Robe", "Tabard")
-				var/cloakchoice = tgui_input_list(H,"Choose your covering", "DON THY VESTAMENTS", cloaks)
-				switch(cloakchoice)
-					if("Robe")
-						H.equip_to_slot_or_del(new /obj/item/clothing/cloak/absolutionistrobe/black, SLOT_CLOAK, TRUE)
-					if("Tabard")
-						H.equip_to_slot_or_del(new /obj/item/clothing/cloak/tabard/psydontabard/black, SLOT_CLOAK, TRUE)
+		if(/datum/patron/old_god, /datum/patron/divine/undivided)
+			cloak = null
 		if(/datum/patron/divine/astrata)
 			cloak = /obj/item/clothing/cloak/templar/astratancleric
 		if(/datum/patron/divine/noc)
@@ -461,45 +441,41 @@
 			cloak = /obj/item/clothing/cloak/tabard/devotee/xylix
 		if (/datum/patron/divine/pestra)
 			cloak = /obj/item/clothing/cloak/tabard/devotee/pestra
-		if (/datum/patron/divine/undivided)
-			if(H.mind)
-				var/cloaks = list("Cloak", "Tabard")
-				var/cloakchoice = tgui_input_list(H,"Choose your covering", "TAKE UP FASHION", cloaks)
-				switch(cloakchoice)
-					if("Cloak")
-						H.equip_to_slot_or_del(new /obj/item/clothing/cloak/undividedcleric, SLOT_CLOAK, TRUE)
-					if("Tabard")
-						H.equip_to_slot_or_del(new /obj/item/clothing/cloak/templar/undividedcleric, SLOT_CLOAK, TRUE)
 		else
 			cloak = /obj/item/clothing/cloak/cape/crusader
 	H.set_blindness(0)
-	if(H.mind)
-		var/instruments = list("Harp","Lute","Accordion","Guitar","Hurdy-Gurdy","Viola","Vocal Talisman", "Psyaltery", "Flute", "Drum", "Shamisen")
-		var/instrument_choice = tgui_input_list(H, "Choose your instrument.", "TAKE UP ARMS", instruments)
-		switch(instrument_choice)
-			if("Harp")
-				backr = /obj/item/rogue/instrument/harp
-			if("Lute")
-				backr = /obj/item/rogue/instrument/lute
-			if("Accordion")
-				backr = /obj/item/rogue/instrument/accord
-			if("Guitar")
-				backr = /obj/item/rogue/instrument/guitar
-			if("Hurdy-Gurdy")
-				backr = /obj/item/rogue/instrument/hurdygurdy
-			if("Viola")
-				backr = /obj/item/rogue/instrument/viola
-			if("Vocal Talisman")
-				backr = /obj/item/rogue/instrument/vocals
-			if("Psyaltery")
-				backr = /obj/item/rogue/instrument/psyaltery
-			if("Flute")
-				backr = /obj/item/rogue/instrument/flute
-			if("Drum")
-				backr = /obj/item/rogue/instrument/drum
-			if("Shamisen")
-				backr = /obj/item/rogue/instrument/shamisen
 	neck = apply_cleric_pre_equip(H)
+
+/datum/class_choice/cantor_calling
+	name = "Calling"
+	desc = "Devote yourself wholly to your patron, or take up the bard's songs? You cannot walk both paths."
+	options = list(
+		"Devotion" = list("desc" = "T2 miracles."),
+		"Inspiration" = list("stats" = list(STATKEY_SPD = -1), "desc" = "T1 Bard and T1 miracles."),
+	)
+
+/datum/class_choice/cantor_calling/apply(mob/living/carbon/human/H, datum/outfit/outfit, option)
+	. = ..()
+	var/datum/devotion/C = new /datum/devotion(H, H.patron)
+	if(option == "Inspiration")
+		C.grant_miracles(H, cleric_tier = CLERIC_T1, passive_gain = CLERIC_REGEN_WEAK, devotion_limit = CLERIC_REQ_1)
+		var/datum/inspiration/I = new /datum/inspiration(H)
+		I.grant_inspiration(H, bard_tier = BARD_T1)
+		return
+	C.grant_miracles(H, cleric_tier = CLERIC_T2, passive_gain = CLERIC_REGEN_WEAK, devotion_limit = CLERIC_REQ_2)
+	if(H.mind && istype(H.patron, /datum/patron/inhumen/zizo))
+		H.mind.AddSpell(new /datum/action/cooldown/spell/minion_order)
+		H.mind.AddSpell(new /datum/action/cooldown/spell/minion_mark)
+
+/datum/class_choice/cantor_cloak
+	name = "Cloak"
+	desc = "Choose your covering"
+	options = list(
+		"Robe" = list("patron" = /datum/patron/old_god, "cloak" = /obj/item/clothing/cloak/absolutionistrobe/black),
+		"Psydonite Tabard" = list("patron" = /datum/patron/old_god, "cloak" = /obj/item/clothing/cloak/tabard/psydontabard/black),
+		"Undivided Cloak" = list("patron" = /datum/patron/divine/undivided, "cloak" = /obj/item/clothing/cloak/undividedcleric),
+		"Undivided Tabard" = list("patron" = /datum/patron/divine/undivided, "cloak" = /obj/item/clothing/cloak/templar/undividedcleric),
+	)
 
 /datum/advclass/cleric/missionary
 	name = "Missionary"

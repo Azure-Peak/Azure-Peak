@@ -63,11 +63,15 @@
 	// Explicitly clean up lingering song buffs from the old song
 	if(H.inspiration)
 		for(var/mob/living/carbon/human/guy in H.inspiration.audience)
-			for(var/datum/status_effect/buff/song/old_buff in guy.status_effects)
-				guy.remove_status_effect(old_buff)
+			guy.clear_song_buffs()
 	// Apply new song - on_apply will immediately grant effects
 	H.apply_status_effect(song_effect)
 	return TRUE
+
+/mob/living/proc/clear_song_buffs()
+	for(var/datum/status_effect/effect in status_effects)
+		if(istype(effect, /datum/status_effect/buff/song) || istype(effect, /datum/status_effect/buff/healing/rejuvenationsong))
+			remove_status_effect(effect)
 
 // ---- Playing Status Effects (on the bard, handles ticking) ----
 
@@ -82,8 +86,7 @@
 	for(var/datum/status_effect/buff/playing_melody/melodies in owner.status_effects)
 		owner.remove_status_effect(melodies)
 	for(var/mob/living/carbon/human/guy in owner.inspiration.audience)
-		for(var/datum/status_effect/buff/song/song2remove in guy.status_effects)
-			guy.remove_status_effect(song2remove)
+		guy.clear_song_buffs()
 	to_chat(owner, span_warning("I lost my instrument - my song fades."))
 	return FALSE
 
@@ -149,5 +152,4 @@
 	if(!O.inspiration)
 		return
 	for(var/mob/living/carbon/human/guy in O.inspiration.audience)
-		for(var/datum/status_effect/buff/song/song2remove in guy.status_effects)
-			guy.remove_status_effect(song2remove)
+		guy.clear_song_buffs()

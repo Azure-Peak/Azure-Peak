@@ -286,23 +286,28 @@
 		),
 	)
 
-/datum/advclass/mage/spellsinger
+/datum/advclass/spellsinger
 	name = "Spellsinger"
 	tutorial = "You belong to a school of bards renowned for their study of both the arcane and the arts."
+	allowed_sexes = list(MALE, FEMALE)
 	outfit = /datum/outfit/job/roguetown/adventurer/spellsinger
+	class_select_category = CLASS_CAT_MAGE
+	category_tags = list(CTAG_ADVENTURER, CTAG_COURTAGENT)
+	townie_contract_gate_exempt = TRUE
+	townie_contract_gate_hide_in_list = TRUE
 	traits_applied = list(TRAIT_ARCYNE, TRAIT_EMPATH, TRAIT_GOODLOVER)
 	subclass_stats = list(
 		STATKEY_INT = 2,
 		STATKEY_SPD = 2,
 		STATKEY_WIL = 1,
 	)
-	subclass_choices = list(/datum/class_choice/spellsinger_note)
+	subclass_choices = list(
+		/datum/class_choice/spellsinger_song,
+	)
 	// TODO // FULL ON REWORK Bard.
-	subclass_mage_aspects = list("mastery" = FALSE, "major" = 0, "minor" = 2, "utilities" = 8)
 	subclass_skills = list(
 		/datum/skill/misc/climbing = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/misc/music = SKILL_LEVEL_EXPERT,
-		/datum/skill/combat/swords = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/combat/wrestling = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/combat/unarmed = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/misc/athletics = SKILL_LEVEL_APPRENTICE,
@@ -324,27 +329,57 @@
 	backl = /obj/item/storage/backpack/rogue/satchel
 	beltl = /obj/item/storage/belt/rogue/pouch/coins/poor
 	wrists = /obj/item/clothing/wrists/roguetown/bracers/leather
-	beltr = /obj/item/rogueweapon/scabbard/sword
-	r_hand = /obj/item/rogueweapon/sword/sabre
 	backpack_contents = list(/obj/item/flashlight/flare/torch = 1, /obj/item/chalk = 1, /obj/item/rogueweapon/spellbook = 1, /obj/item/rogueweapon/huntingknife = 1, /obj/item/rogueweapon/scabbard/sheath = 1)
 	var/datum/inspiration/I = new /datum/inspiration(H)
 	I.grant_inspiration(H, bard_tier = BARD_T1)
 	if(H.mind)
-		H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/vicious_mockery)
 		H.mind.AddSpell(new /datum/action/cooldown/spell/arcyne_forge)
-		H.mind.AddSpell(new /datum/action/cooldown/spell/conjure_instrument)
 
 	H.cmode_music = 'sound/music/cmode/adventurer/combat_outlander3.ogg'
 	switch(H.patron?.type)
 		if(/datum/patron/inhumen/zizo)
 			H.cmode_music = 'sound/music/combat_heretic.ogg'
 
-/datum/class_choice/spellsinger_note
-	name = "Note"
+/datum/class_choice/spellsinger_song
+	name = "Song"
+	desc = "Which song do you sing?"
 	options = list(
-		"Piercing Note" = list("spells" = list(/datum/action/cooldown/spell/projectile/arcyne_bolt/piercing_note)),
-		"Fiery Note" = list("spells" = list(/datum/action/cooldown/spell/projectile/arcyne_bolt/piercing_note/fiery)),
+		"Song of Sword and Magick" = list(
+			"traits" = list(TRAIT_ARCYNE),
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_JOURNEYMAN),
+			"spells" = list(/datum/action/cooldown/spell/conjure_instrument),
+			"r_hand" = /obj/item/rogueweapon/sword/sabre,
+			"beltr" = /obj/item/rogueweapon/scabbard/sword,
+			"desc" = "Two minor aspects of your choice, except Autowardry and Aegiscraft, and 8 Utility Points.",
+		),
+		"Song of Magick and Melody" = list(
+			"traits" = list(TRAIT_ARCYNE),
+			"skills" = list(/datum/skill/combat/arcyne = SKILL_LEVEL_JOURNEYMAN),
+			"spells" = list(
+				/datum/action/cooldown/spell/conjure_instrument/greater,
+				/datum/action/cooldown/spell/projectile/arcyne_bolt/arcyne_note,
+			),
+			"desc" = "Your Greater Instrument will parry well but is not a very useful melee weapon. And you gain Arcyne Note, which allows you to perform ranged magickal attack or support. Your minor aspects are always locked to Allowardry and Augmentation. You have 8 Utility Points.",
+		),
 	)
+
+/datum/class_choice/spellsinger_song/apply(mob/living/carbon/human/H, datum/outfit/outfit, option)
+	..()
+	if(!H.mind)
+		return
+	switch(option)
+		if("Song of Sword and Magick")
+			H.mind.setup_mage_aspects(list("mastery" = FALSE, "major" = 0, "minor" = 2, "utilities" = 8, "ward" = TRUE, "allowed_minors" = list(
+				/datum/magic_aspect/artifice,
+				/datum/magic_aspect/illusion,
+				/datum/magic_aspect/allowardry,
+				/datum/magic_aspect/battlewardry,
+				/datum/magic_aspect/augmentation,
+				/datum/magic_aspect/hearthcraft,
+				/datum/magic_aspect/hex,
+			)))
+		if("Song of Magick and Melody")
+			H.mind.setup_mage_aspects(list("mastery" = FALSE, "major" = 0, "minor" = 2, "utilities" = 8, "ward" = TRUE, "locked_aspects" = list(/datum/magic_aspect/allowardry, /datum/magic_aspect/augmentation)))
 
 /datum/advclass/mage/spellfist
 	name = "Spellfist"

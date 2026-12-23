@@ -12,13 +12,13 @@
 	extra_context		= "All paths gain Allegro: every 5th landed rhythm restores energy.<br>\
 							Busker gains Empath, Deceiving Meekness, and Light Step, with Expert Sneaking, Lockpicking, Climbing, and Knives (Parrying Knife).<br>\
 							Cacophonist gains a bonus rhythm pick (3 total) and song slot (5 total), with Expert Swords and Whips & Flails (Alloy-tipped whip & Arming Sword).<br>\
-							Boomwhacker gains Expert Pugilist and +1 Strength, with Expert Unarmed and Wrestling (Knuckle dusters & Katar).<br>\
+							Boomwhacker gains Expert Pugilist, with Expert Unarmed and Wrestling (Knuckle dusters & Katar).<br>\
 							Chanter gains T1 miracles (slow Devotion regen), with Journeyman Holy skill.<br>\
 							Cipher gains one Minor Arcane aspect and eight Utility points."
 	subclass_stats = list(
 		STATKEY_INT = 1,
 		STATKEY_WIL = 2,
-		STATKEY_SPD = 2,
+		STATKEY_SPD = 1,
 	)
 	subclass_skills = list(
 		/datum/skill/misc/music		= SKILL_LEVEL_MASTER,
@@ -117,7 +117,6 @@
 				/datum/skill/combat/unarmed = SKILL_LEVEL_EXPERT,
 				/datum/skill/combat/wrestling = SKILL_LEVEL_EXPERT,
 			),
-			"stats" = list(STATKEY_STR = 1),
 			"backpack_contents" = list(/obj/item/clothing/gloves/roguetown/knuckles = 1),
 			"beltl" = /obj/item/rogueweapon/katar,
 		),
