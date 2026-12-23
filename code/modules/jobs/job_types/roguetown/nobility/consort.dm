@@ -88,7 +88,6 @@
 	head = /obj/item/clothing/head/roguetown/nyle/consortcrown
 	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/lord //weaker than duke's one
 	pants = /obj/item/clothing/under/roguetown/tights/puritan
-	backr = /obj/item/storage/backpack/rogue/satchel/short
 	shoes = /obj/item/clothing/shoes/roguetown/rosa/nine
 	belt = /obj/item/storage/belt/rogue/leather/plaquegold
 	neck = /obj/item/clothing/neck/roguetown/ornateamulet/noble
@@ -124,7 +123,7 @@
 	)
 	if(H.mind)
 		SStreasury.grant_savings(ECONOMIC_RICH, H)
-		record_round_statistic(STATS_MARRIAGES_MADE)//Terrible way to do this but like, it wouldn't work off the "I'm married proc" so here we are.
+		record_round_statistic(STATS_MARRIAGES_MADE) //Terrible way to do this but like, it wouldn't work off the "I'm married proc" so here we are.
 
 /obj/effect/proc_holder/spell/self/convertrole/servant
 	name = "Recruit Servant"

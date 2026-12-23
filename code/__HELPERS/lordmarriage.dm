@@ -20,7 +20,6 @@
 #define DUCAL_HEIR_RELATIONSHIP_COUSINS "Cousins"
 
 GLOBAL_VAR(ducal_heir_relationship)
-GLOBAL_VAR(ducal_lineage_ruler)
 GLOBAL_VAR(ducal_lineage_ruler_mind)
 GLOBAL_VAR(ducal_relationship_status)
 GLOBAL_VAR_INIT(ducal_lineage_revision, 0)
@@ -138,7 +137,7 @@ GLOBAL_LIST_INIT(ducal_consort_pronouns, list())
 	if(owner.job != role || owner.mind?.assigned_role != role)
 		to_chat(owner, span_warning("This surname choice is no longer available for my role."))
 	else if(choice == "yes")
-		give_lord_surname(owner, FALSE, surname)
+		give_lord_surname(owner, surname)
 		to_chat(owner, span_notice("I am known as [html_encode(owner.real_name)]."))
 	else
 		to_chat(owner, span_notice("I will keep my own name."))
@@ -270,7 +269,6 @@ GLOBAL_LIST_INIT(ducal_consort_pronouns, list())
 		to_chat(owner, span_warning("Your court choices are invalid. Please choose them again."))
 		return FALSE
 	GLOB.ducal_heir_relationship = heirs
-	GLOB.ducal_lineage_ruler = owner.real_name
 	GLOB.ducal_lineage_ruler_mind = owner.mind
 	GLOB.ducal_relationship_status = relationship
 	GLOB.ducal_lineage_revision++
@@ -379,7 +377,7 @@ GLOBAL_LIST_INIT(ducal_consort_pronouns, list())
 /proc/notify_ducal_heir(mob/living/carbon/human/heir, mob/recipient)
 	if(heir.job != "Prince" || heir.mind?.assigned_role != "Prince" || !heir.ducal_spawn_ready || !recipient?.client)
 		return
-	if(!GLOB.ducal_heir_relationship || !GLOB.ducal_lineage_ruler)
+	if(!GLOB.ducal_heir_relationship || !GLOB.ducal_lineage_ruler_mind)
 		return
 	if(heir.ducal_lineage_notified_revision == GLOB.ducal_lineage_revision)
 		return

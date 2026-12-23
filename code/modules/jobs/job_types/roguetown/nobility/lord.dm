@@ -146,7 +146,6 @@ GLOBAL_LIST_EMPTY(lord_titles)
 		SSticker.regentmob = null //Time for regent to give up the position.
 
 		GLOB.ducal_heir_relationship = null
-		GLOB.ducal_lineage_ruler = null
 		GLOB.ducal_lineage_ruler_mind = null
 		GLOB.ducal_relationship_status = null
 		if(STATION_TIME_PASSED() <= 30 MINUTES)
@@ -439,18 +438,16 @@ GLOBAL_LIST_EMPTY(lord_titles)
 		return jointext(chopped_name, " ")
 	return "of [lord_name]"
 
-/proc/royal_name_with_surname(current_name, surname, preserve_original = FALSE)
-	if(preserve_original)
-		return "[current_name] [surname]"
+/proc/royal_name_with_surname(current_name, surname)
 	var/list/chopped_name = splittext(current_name, " ")
 	return "[chopped_name[1]] [surname]"
 
-/proc/give_lord_surname(mob/living/carbon/human/family_guy, preserve_original = FALSE, surname)
+/proc/give_lord_surname(mob/living/carbon/human/family_guy, surname)
 	if(isnull(surname))
 		surname = GLOB.lordsurname
 	if(!surname)
 		return
-	var/new_name = royal_name_with_surname(family_guy.real_name, surname, preserve_original)
+	var/new_name = royal_name_with_surname(family_guy.real_name, surname)
 	if(new_name != family_guy.real_name)
 		var/old_name = family_guy.real_name
 		family_guy.update_known_name(new_name)
