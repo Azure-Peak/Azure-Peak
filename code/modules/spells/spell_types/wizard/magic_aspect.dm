@@ -256,8 +256,8 @@ GLOBAL_LIST_INIT(npc_skipped_spells, list(
 /datum/magic_aspect/pseudo/mistwalker
 	name = "Mistwalker"
 
-/datum/magic_aspect/pseudo/slayer
-	name = "Slayer"
+/datum/magic_aspect/pseudo/hornwulf
+	name = "Hornwulf"
 
 /datum/magic_aspect/pseudo/lamplighter
 	name = "Lamplighter"
