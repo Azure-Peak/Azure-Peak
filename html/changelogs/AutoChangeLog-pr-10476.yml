@@ -1,8 +1,0 @@
-author: "Ryan180602"
-delete-after: True
-changes:
-  - qol: "you re-sneak if you were sneaking and you got into combat."
-  - bugfix: "you no longer should stay invisible while riposting/dodging/parrying."
-  - bugfix: "if your combat ticker ticks red it instantly forces you to visibility."
-  - bugfix: "you no longer sneak/stay invisible when uncon/dead."
-  - bugfix: "stops icon regeneration on every sneak/unsneak"
