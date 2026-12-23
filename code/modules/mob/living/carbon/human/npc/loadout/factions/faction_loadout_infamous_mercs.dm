@@ -420,9 +420,9 @@
 	belt = /obj/item/storage/belt/rogue/leather
 
 /datum/npc_loadout/armor/trollslayer
-	armor = /obj/item/clothing/suit/roguetown/armor/manual/pushups/slayer
+	armor = /obj/item/clothing/suit/roguetown/armor/manual/pushups/hornwulf
 	pants = /obj/item/clothing/under/roguetown/heavy_leather_pants
-	belt = /obj/item/storage/belt/rogue/leather/slayer
+	belt = /obj/item/storage/belt/rogue/leather/hornwulf
 	beltr = /obj/item/storage/hip/headhook
 
 /datum/npc_loadout/weapon/grudgebearer
@@ -457,17 +457,17 @@
 	spells = list(/datum/action/cooldown/spell/axedance)
 	beltl = /obj/item/rogueweapon/stoneaxe/woodcut/steel
 	bound_weapons = list(
-		/obj/item/rogueweapon/stoneaxe/woodcut/steel/slayer,
-		/obj/item/rogueweapon/stoneaxe/battle/slayer,
+		/obj/item/rogueweapon/stoneaxe/woodcut/steel/hornwulf,
+		/obj/item/rogueweapon/stoneaxe/battle/hornwulf,
 	)
 
 /datum/npc_loadout/weapon/trollslayer/hatchets
 	traits = list(TRAIT_DUALWIELDER)
-	r_hand = /obj/item/rogueweapon/stoneaxe/woodcut/steel/slayer
-	l_hand = /obj/item/rogueweapon/stoneaxe/woodcut/steel/slayer
+	r_hand = /obj/item/rogueweapon/stoneaxe/woodcut/steel/hornwulf
+	l_hand = /obj/item/rogueweapon/stoneaxe/woodcut/steel/hornwulf
 
 /datum/npc_loadout/weapon/trollslayer/greataxe
-	r_hand = /obj/item/rogueweapon/stoneaxe/battle/slayer
+	r_hand = /obj/item/rogueweapon/stoneaxe/battle/hornwulf
 
 //** GRONN **//
 
