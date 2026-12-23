@@ -45,14 +45,14 @@
 		/obj/item/alch/viscera = 3,
 		)
 	head_butcher = /obj/item/natural/head/troll
-	health = TROLL_HEALTH * 1.1
+	health = TROLL_HEALTH
 	maxHealth = TROLL_HEALTH
 	food_type = list(
 					/obj/item/reagent_containers/food/snacks/rogue/meat,
 					/obj/item/bodypart,
 					/obj/item/organ)
 
-	base_intents = list(/datum/intent/unarmed/claw, /datum/intent/simple/bite)
+	base_intents = list(/datum/intent/unarmed/claw/troll, /datum/intent/simple/bite)
 	attack_sound = list('sound/combat/wooshes/blunt/wooshhuge (1).ogg','sound/combat/wooshes/blunt/wooshhuge (2).ogg','sound/combat/wooshes/blunt/wooshhuge (3).ogg')
 	melee_damage_lower = 40
 	melee_damage_upper = 60
@@ -60,7 +60,7 @@
 
 	STACON = 16
 	STASTR = 16
-	STASPD = 2
+	STASPD = 5
 	STAWIL = 17
 
 	deaggroprob = 0
@@ -73,6 +73,11 @@
 	move_base_delay = MOVEMENT_DELAY_SPD_17
 
 	var/critvuln = FALSE
+	var/regenerates = TRUE
+	var/regen_rate = 0.01
+	var/regen_fire_lockout = 10 SECONDS
+	var/regen_blocked_until = 0
+	var/regen_stalled = FALSE
 
 /mob/living/simple_animal/hostile/retaliate/rogue/troll/Initialize(mapload)
 	. = ..()
@@ -105,12 +110,38 @@
 	ai_controller?.force_aggro(user)
 	return
 
-/mob/living/simple_animal/hostile/retaliate/rogue/troll/Life()
+/mob/living/simple_animal/hostile/retaliate/rogue/troll/Life(seconds, times_fired)
 	..()
 	if(pulledby)
 		ai_controller?.force_aggro(pulledby)
-	if(has_status_effect(/datum/status_effect/fire_handler))
-		adjustHealth(-rand(20,35))
+	if(regenerates && stat != DEAD)
+		handle_regeneration(seconds)
+
+/mob/living/simple_animal/hostile/retaliate/rogue/troll/proc/handle_regeneration(seconds)
+	if(on_fire)
+		adjustFireLoss(rand(20, 35))
+		if(stat == DEAD)
+			return
+	if(world.time < regen_blocked_until)
+		return
+	if(regen_stalled)
+		regen_stalled = FALSE
+		if(bruteloss > 0)
+			visible_message(span_warning("\The [src]'s wounds begin to close."))
+	if(bruteloss > 0)
+		adjustHealth(-maxHealth * regen_rate * seconds)
+
+/mob/living/simple_animal/hostile/retaliate/rogue/troll/adjustFireLoss(amount, updating_health = TRUE, forced = FALSE)
+	. = ..()
+	if(amount > 0 && regenerates && stat != DEAD)
+		stall_regeneration()
+
+/mob/living/simple_animal/hostile/retaliate/rogue/troll/proc/stall_regeneration()
+	regen_blocked_until = world.time + regen_fire_lockout
+	if(regen_stalled)
+		return
+	regen_stalled = TRUE
+	visible_message(span_warning("\The [src]'s wounds stop closing."))
 
 // these procs apply to all trolls. that being said; if you want your regular trolls to hide, USE BOG TROLLS!!
 // normal trolls DO NOT have the overrides to make these function right.

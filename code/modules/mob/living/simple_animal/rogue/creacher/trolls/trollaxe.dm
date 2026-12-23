@@ -11,7 +11,7 @@
 		/obj/item/alch/viscera = 3,
 	)
 	head_butcher = /obj/item/natural/head/troll/axe
-	health = CAVETROLL_HEALTH * 1.1 // More health compared to normal troll
+	health = CAVETROLL_HEALTH // More health compared to normal troll
 	maxHealth = CAVETROLL_HEALTH
 	melee_damage_lower = 55 // More damage compared to the normal troll
 	melee_damage_upper = 70

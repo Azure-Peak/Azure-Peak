@@ -14,6 +14,9 @@
 	maxHealth = TROLL_HEALTH_UNDEAD
 	ai_controller = /datum/ai_controller/undead_troll
 	move_base_delay = MOVEMENT_DELAY_SPD_3
+	base_intents = list(/datum/intent/unarmed/claw, /datum/intent/simple/bite)
+	STASPD = 2
+	regenerates = FALSE
 
 	head_butcher = /obj/item/natural/head/troll/undead
 	// Troll flesh is unnatural and doesn't rot easily
