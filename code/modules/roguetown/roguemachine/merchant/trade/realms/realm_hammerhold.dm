@@ -90,12 +90,12 @@
 		/datum/supply_pack/rogue/hammerhold/ironclad_kit,
 		/datum/supply_pack/rogue/hammerhold/smoked_sausage,
 		/datum/supply_pack/rogue/hammerhold/bacon,
-		/datum/supply_pack/rogue/hammerhold/slayer_axe,
-		/datum/supply_pack/rogue/hammerhold/slayer_greataxe,
-		/datum/supply_pack/rogue/hammerhold/slayer_belt,
+		/datum/supply_pack/rogue/hammerhold/hornwulf_axe,
+		/datum/supply_pack/rogue/hammerhold/hornwulf_greataxe,
+		/datum/supply_pack/rogue/hammerhold/hornwulf_belt,
 		/datum/supply_pack/rogue/hammerhold/dwarven_warpick,
-		/datum/supply_pack/rogue/hammerhold/grudgebearer_smith_kit,
-		/datum/supply_pack/rogue/hammerhold/grudgebearer_soldier_kit,
+		/datum/supply_pack/rogue/hammerhold/isenban_smith_kit,
+		/datum/supply_pack/rogue/hammerhold/isenban_soldier_kit,
 		/datum/supply_pack/rogue/alcohol/voddena,
 		/datum/supply_pack/rogue/alcohol/sazdistal,
 		/datum/supply_pack/rogue/alcohol/nred,
@@ -116,7 +116,7 @@
 		"Voddena! Voddena! Best Voddena in the world! Pure water from the mountains of Hammerhold! \
 		I even have one flavored with fruits, if you have stranger tastes!",
 
-		"Do you have dwarves about? We've got slayer and grudgebearer weaponry, suited for any of their size! AKUR, AKIR, AKAM!", // https://www.youtube.com/watch?v=02nLHpSLTxo
+		"Do you have dwarves about? We've got Hornwulf and Isenban weaponry, suited for any of their size! AKUR, AKIR, AKAM!", // https://www.youtube.com/watch?v=02nLHpSLTxo
 
 		"I saw one of your templar from the pier! A terrifying manne, I thought he was the Brazen Bull of legend! \
 		Swift! In all that Ravoxian plate armor! ...then I saw his catte tail. Safe for the nite, we are!",

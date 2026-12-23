@@ -163,6 +163,8 @@
 	///The job's traits, best used SEPARATELY from subclass traits for your own sanity.
 	var/list/job_traits
 
+	var/datum/species/preview_species
+
 	///The job's subclasses, if any. Overrides job_stats if present.
 	var/list/job_subclasses
 
@@ -520,7 +522,7 @@
 			to_chat(src, "Mugshots are resource intensive. You are limited to one per character.")
 
 /mob/living/carbon/human/proc/add_credit(generate_for_adv_class = FALSE) //Evil code to get the proper image for adv classes after they spawn in.
-	if(!mind || !client)
+	if(!mind || !client || HAS_TRAIT(src, TRAIT_CONTRACT_SPAWNED))
 		return
 	var/thename = "[real_name]"
 	var/datum/job/J = SSjob.GetJob(mind.assigned_role)
@@ -708,6 +710,12 @@
 	var/list/traits = list()
 	for(var/trait in job_traits)
 		traits += list(list("name" = trait, "desc" = GLOB.roguetraits[trait]))
+	if(preview_species)
+		var/datum/species/species = new preview_species
+		for(var/trait in species.inherent_traits)
+			if(trait in GLOB.roguetraits)
+				traits += list(list("name" = trait, "desc" = GLOB.roguetraits[trait]))
+		qdel(species)
 	return list(
 		"title" = title,
 		"tutorial" = tutorial,

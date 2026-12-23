@@ -16,6 +16,11 @@
 #define GLOW_COLOR_WARD "#D4A844" // Warm amber-gold, for battlewardry / protective ward spells
 #define GLOW_COLOR_BARDIC "#E8837C" // Warm rose, for bardic songs and cadences
 
+#define TELEGRAPH_COLOR_EARTHEN "#CDAA6D"
+#define TELEGRAPH_COLOR_ARCANE "#4F9BFF"
+#define TELEGRAPH_COLOR_KINESIS "#9B6BFF"
+#define TELEGRAPH_COLOR_MALUM "#D9722A"
+
 // Constants for spell glow intensity. These are literally 1 2 3 4 but it is for documenting design purposes
 #define GLOW_INTENSITY_LOW 1 // For spam projectiles or generic buffs
 #define GLOW_INTENSITY_MEDIUM 2 // Anything that would hurt quite a bit
@@ -128,6 +133,8 @@
 #define CANCEL_PENALTY_COOLDOWN_MAX 5 SECONDS // We don't want high CD spell to penalize you too hard
 #define CANCEL_GRACE_FRACTION 0.3 // How many decisecond you have to cancel a spell quickly
 #define CANCEL_GRACE_MINIMUM 3
+#define CANCEL_STREAK_WINDOW 6 SECONDS
+#define MT_SPELL_CANCEL "spell_cancel"
 
 // Holding a fully charged spell. Grace is free, then the hold destabilizes until it tears loose.
 #define SPELL_HOLD_GRACE 1.5 SECONDS // How long you may hold a spell without penalty
@@ -140,6 +147,26 @@
 #define SPELL_IMPACT_LOW	1	// 2 wisps — minor pokes, utility
 #define SPELL_IMPACT_MEDIUM 2	// 4 wisps — staple projectiles, soulshot
 #define SPELL_IMPACT_HIGH	3	// 6 wisps — big hits, fireball, boulder
+
+#define PROJECTILE_ELEMENT_FIRE "fire"
+#define PROJECTILE_ELEMENT_FROST "frost"
+#define PROJECTILE_ELEMENT_LIGHTNING "lightning"
+#define PROJECTILE_ELEMENT_EARTH "earth"
+#define PROJECTILE_ELEMENT_IRON "iron"
+#define PROJECTILE_ELEMENT_WATER "water"
+#define PROJECTILE_ELEMENT_ARCYNE "arcyne"
+#define PROJECTILE_ELEMENT_HOLY "holy"
+#define PROJECTILE_ELEMENT_PROFANE "profane"
+
+#define PROJECTILE_COLLISION_MIN_ANGLE 135
+#define PROJECTILE_COLLISION_STRUGGLE 3
+#define PROJECTILE_COLLISION_COUNTER_MULT 2
+#define PROJECTILE_COLLISION_MIN_REMAINDER 0.2
+#define PROJECTILE_COLLISION_SPARK_POWER 25
+#define PROJECTILE_COLLISION_EFFECT_POWER 60
+#define PROJECTILE_COLLISION_EFFECT_COOLDOWN (2 SECONDS)
+#define PROJECTILE_COLLISION_EFFECT_DAMAGE SPELL_DMG(15)
+#define COOLDOWN_PROJECTILE_COLLISION "projectile_collision"
 
 // Rune Ward types and icon states
 #define RUNE_WARD_STUN "stun"
@@ -161,7 +188,8 @@
 #define ASPECT_PSEUDO "pseudo"
 
 // Telegraph delay tiers (in ticks)
-#define TELEGRAPH_SKILLSHOT 4	// Fast - requires prediction to dodge
+#define TELEGRAPH_SKILLSHOT 4	// Fast - requires prediction to dodge. Suitable for 1 tile ground effect spell.
+#define TELEGRAPH_QUICK 6 // Somewhere in between - for 3x3 AOE in particular that I want to have slightly more reaction time on
 #define TELEGRAPH_DODGEABLE 8	// Reactable - can dodge on reaction
 #define TELEGRAPH_HIGH_IMPACT 12 // Slow - highly telegraphed, big payoff
 #define TELEGRAPH_AREA_DENIAL 16 // Very Slow - AOE or ground targeted, requires setup to avoid
@@ -206,9 +234,9 @@
 #define LIGHTNING_ADAPTATION_COOLDOWN 15 SECONDS
 #define MT_LIGHTNING_ADAPTATION "lightning_adaptation"
 
-// Gravity Specific constants
-#define GRAVITY_ADAPTATION_COOLDOWN 15 SECONDS
-#define MT_GRAVITY_ADAPTATION "gravity_adaptation"
+// Kinesis Specific constants
+#define KINETIC_ADAPTATION_COOLDOWN 15 SECONDS
+#define MT_KINETIC_ADAPTATION "kinetic_adaptation"
 
 // Temporary — move back to components.dm once PR #6301 merges
 #define COMSIG_MOB_KICKED_SUCCESSFUL "mob_kicked_successful" //from /mob/living/proc/try_kick(). Sent to target after a kick lands (past dodge/parry).

@@ -559,11 +559,15 @@ GLOBAL_LIST_EMPTY(fishing_challenges_by_user)
 		catch_band = CATCH_BAND_POOR
 
 /datum/fishing_challenge/proc/apply_catch_quality(obj/item/reagent_containers/food/snacks/fish/fish)
+	var/size_mult
 	switch(catch_band)
 		if(CATCH_BAND_CLEAN)
-			fish.randomize_size_and_weight(fish.average_size * FISHING_CLEAN_CATCH_SIZE_MULT, fish.average_weight * FISHING_CLEAN_CATCH_SIZE_MULT)
+			size_mult = fishing_clean_catch_size_mult(user)
 		if(CATCH_BAND_POOR)
-			fish.randomize_size_and_weight(fish.average_size * FISHING_POOR_CATCH_SIZE_MULT, fish.average_weight * FISHING_POOR_CATCH_SIZE_MULT)
+			size_mult = FISHING_POOR_CATCH_SIZE_MULT
+		else
+			return
+	fish.randomize_size_and_weight(fish.average_size * size_mult, fish.average_weight * size_mult, fishing_size_deviation(user))
 
 ///Throws a stack with prefixed text.
 /datum/fishing_challenge/proc/get_stack_trace(init_text)

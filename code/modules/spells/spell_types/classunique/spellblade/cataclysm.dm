@@ -41,6 +41,9 @@
 	var/empowered_momentum = 10
 	var/vulnerable_duration = 6 SECONDS
 
+/datum/action/cooldown/spell/cataclysm/momentum_empower_threshold()
+	return empowered_momentum
+
 /datum/action/cooldown/spell/cataclysm/can_cast_spell(feedback = TRUE)
 	. = ..()
 	if(!.)

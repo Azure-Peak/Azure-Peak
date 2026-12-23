@@ -33,7 +33,11 @@
 			if(istype(weapon) && (!weapon.is_tool || ismob(target)))
 				to_chat(user, span_warning("I cannot properly wield this weapon."))
 				return
-	if(tool_behaviour && target.tool_act(user, src, tool_behaviour))
+	var/tool_type = tool_behaviour
+	var/datum/intent/swing = user.used_intent
+	if(swing?.tool_behaviour && swing.masteritem == src)
+		tool_type = swing.tool_behaviour
+	if(tool_type && target.tool_act(user, src, tool_type))
 		return
 	if(pre_attack(target, user, params))
 		return
@@ -238,6 +242,7 @@
 
 	SEND_SIGNAL(src, COMSIG_ITEM_ATTACK_SUCCESS, M, user)
 	SEND_SIGNAL(M, COMSIG_ITEM_ATTACKED_SUCCESS, src, user)
+	SEND_SIGNAL(user, COMSIG_MOB_ITEM_ATTACK_SUCCESS, M, user, src)
 	if(M.attacked_by(src, user))
 		M.on_hit_as_pacifist(user)
 
@@ -359,7 +364,7 @@
 			strmod += strcappedmod
 		else
 			strmod = ((used_str - 10) * STRENGTH_MULT)
-		if(dullness_ratio && I.sharpness != IS_BLUNT)
+		if(!isnull(dullness_ratio) && I.sharpness != IS_BLUNT)
 			if(dullness_ratio <= SHARPNESS_TIER1_FLOOR)
 				strmod = 0
 			else if(dullness_ratio < SHARPNESS_TIER1_THRESHOLD)
@@ -485,7 +490,7 @@
 		newforce *= 0.5
 	newforce = round(newforce,1)
 	newforce = max(newforce, 1)
-	if(dullness_ratio && I.sharpness != IS_BLUNT)
+	if(!isnull(dullness_ratio) && I.sharpness != IS_BLUNT)
 		if(dullness_ratio < SHARPNESS_TIER2_THRESHOLD)
 			var/lerpratio = LERP(0, SHARPNESS_TIER2_THRESHOLD, (dullness_ratio / SHARPNESS_TIER2_THRESHOLD))	//Yes, it's meant to LERP between 0 and 0.x using ratio / tier2. The damage falls off a cliff. Intended!
 			if(prob(33))

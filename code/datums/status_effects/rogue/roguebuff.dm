@@ -119,7 +119,7 @@
 /atom/movable/screen/alert/status_effect/buff/snackbuff
 	name = "Good Snack"
 	desc = "Better than plain bread. Tasty."
-	icon_state = "foodbuff"
+	icon_state = "snackbuff"
 
 /datum/status_effect/buff/snackbuff/on_apply() //can't stack two snack buffs, it'll keep the highest one
 	. = ..()
@@ -147,7 +147,7 @@
 /atom/movable/screen/alert/status_effect/buff/greatsnackbuff
 	name = "Great Snack!"
 	desc = "Nothing like a great and nutritious snack to help you on that final stretch. I feel invigorated."
-	icon_state = "foodbuff"
+	icon_state = "snackbuff"
 
 /datum/status_effect/buff/greatsnackbuff/on_apply()
 	. = ..()
@@ -226,7 +226,7 @@
 /atom/movable/screen/alert/status_effect/buff/sweet
 	name = "Sweet Embrace"
 	desc = "Sweets are always a sign of good luck, everything goes well when you eat some of them."
-	icon_state = "foodbuff"
+	icon_state = "sweetbuff"
 
 /datum/status_effect/buff/sweet/on_apply()
 	. = ..()
@@ -1326,8 +1326,7 @@
 	owner.adjustCloneLoss(-healing_on_tick, 0)
 
 /obj/effect/temp_visual/flies
-	name = "Flylord's triage"
-	icon_state = "flies"
+	name = "Flylord's Triage"
 	duration = 15
 	plane = GAME_PLANE_UPPER
 	layer = ABOVE_ALL_MOB_LAYER
@@ -2390,6 +2389,60 @@
 	owner.pass_flags &= ~PASSMOB
 	REMOVE_TRAIT(owner, TRAIT_GRABIMMUNE, TRAIT_STATUS_EFFECT)
 	. = ..()
+
+/atom/movable/screen/alert/status_effect/buff/trackless
+	name = "Trackless"
+	desc = "I will leave no tracks."
+	icon = 'icons/mob/actions/gnollmiracles.dmi'
+	icon_state = "stalk"
+
+/datum/status_effect/buff/trackless
+	id = "trackless"
+	alert_type = /atom/movable/screen/alert/status_effect/buff/trackless
+	duration = GNOLL_TRACKLESS_DURATION
+
+/datum/status_effect/buff/trackless/on_apply()
+	ADD_TRAIT(owner, TRAIT_TRACKLESS, TRAIT_STATUS_EFFECT)
+	. = ..()
+
+/datum/status_effect/buff/trackless/on_remove()
+	REMOVE_TRAIT(owner, TRAIT_TRACKLESS, TRAIT_STATUS_EFFECT)
+	to_chat(owner, span_notice("My footsteps can be tracked again."))
+	. = ..()
+
+/atom/movable/screen/alert/status_effect/buff/relentless
+	name = "Relentless"
+	desc = "I will not be slowed down by ordinary wounds."
+	icon = 'icons/mob/actions/graggarmiracles.dmi'
+	icon_state = "vicious_roar"
+
+/datum/status_effect/buff/relentless
+	id = "relentless"
+	alert_type = /atom/movable/screen/alert/status_effect/buff/relentless
+	duration = GNOLL_RELENTLESS_DURATION
+
+/datum/status_effect/buff/relentless/on_apply()
+	ADD_TRAIT(owner, TRAIT_IGNOREDAMAGESLOWDOWN, TRAIT_STATUS_EFFECT)
+	owner.updatehealth()
+	. = ..()
+
+/datum/status_effect/buff/relentless/on_remove()
+	REMOVE_TRAIT(owner, TRAIT_IGNOREDAMAGESLOWDOWN, TRAIT_STATUS_EFFECT)
+	owner.updatehealth()
+	to_chat(owner, span_notice("Ordinary wounds slow me again."))
+	. = ..()
+
+/atom/movable/screen/alert/status_effect/buff/pack_tactics
+	name = "Pack Tactics"
+	desc = "Together in a pack, we stands stronger."
+	icon = 'icons/mob/actions/graggarmiracles.dmi'
+	icon_state = "vicious_roar"
+
+/datum/status_effect/buff/pack_tactics
+	id = "pack_tactics"
+	alert_type = /atom/movable/screen/alert/status_effect/buff/pack_tactics
+	effectedstats = list(STATKEY_STR = 1)
+	duration = GNOLL_PACK_TACTICS_DURATION
 
 /atom/movable/screen/alert/status_effect/buff/phase
 	name = "Phase"
