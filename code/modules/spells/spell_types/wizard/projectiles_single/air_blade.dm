@@ -60,6 +60,7 @@
 
 /obj/projectile/energy/airblade
 	name = "air blade (cut)"
+	collision_element = PROJECTILE_ELEMENT_ARCYNE
 	icon_state = "air_blade_cut"
 	guard_deflectable = TRUE
 	expose_caster_on_deflect = TRUE

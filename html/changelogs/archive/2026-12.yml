@@ -674,3 +674,40 @@
   changelingonberry:
   - admin: Being given the deadite datum no longer offers control of your body to
       other players if you are antag banned.
+2026-12-23:
+  FreeStylaLT:
+  - image: Updated the Stunned status icon.
+  Ryan180602:
+  - bugfix: integrity bugs with the martyr weapons.
+  - bugfix: overstacking oaths.
+  - bugfix: outliving your own oath.
+  - balance: martyr ult channeling can't be interrupted anymore. you can cancel it
+      without cooldown by 1handing your weapon or holstering.
+  - qol: spruces up the ults.
+  - refactor: clean up martyr code
+  - balance: martyr longsword gains its altgrips and intents from the longsword, now.
+  - balance: martyr axe gains its greataxe intents (including hack/sweep)
+  - balance: martyr mace gains its gmace intents
+  - balance: martyr trident is now long.
+  - qol: you re-sneak if you were sneaking and you got into combat.
+  - bugfix: you no longer should stay invisible while riposting/dodging/parrying.
+  - bugfix: if your combat ticker ticks red it instantly forces you to visibility.
+  - bugfix: you no longer sneak/stay invisible when uncon/dead.
+  - bugfix: stops icon regeneration on every sneak/unsneak
+  WeNeedMorePhoron:
+  - rscadd: Added a bunch of the less problematic bronze armor and weapons to Silverface
+      / Goldface so you can drip up as a pspsspthespian. Hopefully this will not cause
+      major balance problems down the lane oh no.
+  - rscadd: Changed one skewer recipe to avoid linter error and an unreachable recipe
+  - rscadd: Added missing icons CI tests from TGstation with modifications and food
+      recipe clashing tests
+  - rscadd: Succession Ritual may now start w/o ever having a Duke
+  - rscadd: Add an unused trait to make AI ignore a mob
+  cartmeow:
+  - bugfix: 0 sharpness no longer causes weapons to deal full damage
+  mumblemancer:
+  - bugfix: having equal weapon skill and 5 less int than someone no longer makes
+      it literally impossible to feint them ever
+  - balance: +2 for for skelelon sappers and toilers :D
+  - bugfix: clashes now disarm the right person. if you were a knight and kept getting
+      disarmed by a peasant w/ jman daggers, it's fixed now.

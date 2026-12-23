@@ -1,4 +1,0 @@
-author: "mumblemancer"
-delete-after: True
-changes:
-  - bugfix: "having equal weapon skill and 5 less int than someone no longer makes it literally impossible to feint them ever"

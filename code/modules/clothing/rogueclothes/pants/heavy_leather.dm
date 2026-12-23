@@ -165,11 +165,6 @@
 	. = ..()
 	loadoutize()
 
-/obj/item/clothing/under/roguetown/heavy_leather_pants/shadowpants/drowraider
-	name = "custom-fit silk tights"
-	desc = "Form-fitting legwear. Almost too form-fitting. Custom-fit for its (now deceased) wearer."
-	allowed_race = list(/datum/species/elf/dark/raider)
-
 /obj/item/clothing/under/roguetown/heavy_leather_pants/shadowpants/spymaster
 	name = "hand's tights"
 	desc = "Tailored from fine, unreflective silk that clings close to the form."

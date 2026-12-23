@@ -53,6 +53,11 @@
 	athletics_skill = get_skill_level(/datum/skill/misc/athletics)
 	max_energy = (STAWIL + (athletics_skill/2 ) ) * 100
 
+/mob/living/proc/fill_energy()
+	calculate_energy()
+	energy = max_energy
+	update_energy_hud()
+
 /mob/proc/energy_add(added as num)
 	return
 

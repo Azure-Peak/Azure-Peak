@@ -21,11 +21,14 @@
 	)
 	boss_mob_types = list(
 		/mob/living/carbon/human/species/human/northern/outlaw_tank = 40,
-		/mob/living/carbon/human/species/human/northern/outlaw_ranger = 30,
-		/mob/living/carbon/human/species/human/northern/outlaw_duelist = 30,
-		/mob/living/carbon/human/species/human/northern/outlaw_pugilist = 30,
-		/mob/living/carbon/human/species/human/northern/outlaw_thespian = 20,
-		/mob/living/carbon/human/species/human/northern/outlaw_paladin = 20,
+		/mob/living/carbon/human/species/human/northern/outlaw_ranger = 20,
+		/mob/living/carbon/human/species/human/northern/outlaw_duelist = 15,
+		/mob/living/carbon/human/species/human/northern/outlaw_pugilist = 25,
+		/mob/living/carbon/human/species/human/northern/outlaw_thespian = 10,
+		/mob/living/carbon/human/species/human/northern/outlaw_paladin = 35,
+		/mob/living/carbon/human/species/human/northern/outlaw_battlemaster/sword = 9,
+		/mob/living/carbon/human/species/human/northern/outlaw_battlemaster/mace = 8,
+		/mob/living/carbon/human/species/human/northern/outlaw_battlemaster/spear = 8,
 		/mob/living/carbon/human/species/human/northern/highwayman/caster/boss/pyromancer = 4,
 		/mob/living/carbon/human/species/human/northern/highwayman/caster/boss/fulgurmancer = 4,
 		/mob/living/carbon/human/species/human/northern/highwayman/caster/boss/geomancer = 4,
@@ -36,6 +39,22 @@
 		/mob/living/carbon/human/species/human/northern/highwayman/spellblade/boss/phalangite = 4,
 		/mob/living/carbon/human/species/human/northern/highwayman/spellblade/boss/macebearer = 4,
 		/mob/living/carbon/human/species/human/northern/highwayman/spellblade/boss/spellfist = 4,
+	)
+	infamous_boss_types = list(
+		/mob/living/carbon/human/species/dwarf/mountain/grudgebearer_soldier = 6,
+		/mob/living/carbon/human/species/dwarf/mountain/trollslayer = 6,
+		/mob/living/carbon/human/species/human/northern/steppesman_szabrista = 2,
+		/mob/living/carbon/human/species/human/northern/steppesman_arkasz = 2,
+		/mob/living/carbon/human/species/human/northern/steppesman_kozak = 2,
+		/mob/living/carbon/human/species/human/northern/hangyaku_kouken = 6,
+		/mob/living/carbon/human/species/human/northern/ruma_gunin = 6,
+		/mob/living/carbon/human/species/human/northern/wretch_free_blade = 6,
+		/mob/living/carbon/human/species/human/northern/wretch_mistwalker = 6,
+		/mob/living/carbon/human/species/human/northern/wretch_heretic_azurcaephan = 6,
+	)
+	infamous_support_types = list(
+		/mob/living/carbon/human/species/human/northern/steppesman_druzhina = 1,
+		/mob/living/carbon/human/species/human/northern/ruma_sasu = 1,
 	)
 	variant_chances = list(
 		/datum/quest_faction_variant/rogue_coven = 10,

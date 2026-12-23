@@ -23,6 +23,10 @@ GLOBAL_LIST_INIT(npc_tactics_tiers, list(
 	var/evade_notice_chance = 65
 	var/evade_mistake_chance = 25
 	var/telegraph_escapes = 1
+	var/spell_reaction = 4
+	var/spell_track_chance = 40
+	var/spell_aim_error = 20
+	var/cast_gap = 4 SECONDS
 
 /datum/npc_tactics/none
 	uses_tactics = FALSE
@@ -36,6 +40,10 @@ GLOBAL_LIST_INIT(npc_tactics_tiers, list(
 	evade_notice_chance = 40
 	evade_mistake_chance = 50
 	telegraph_escapes = 0
+	spell_reaction = 8
+	spell_track_chance = 15
+	spell_aim_error = 35
+	cast_gap = 6 SECONDS
 
 /datum/npc_tactics/basic
 	tactic_chance_mult = 0.75
@@ -46,6 +54,10 @@ GLOBAL_LIST_INIT(npc_tactics_tiers, list(
 	ranged_reaction = 5
 	evade_notice_chance = 55
 	evade_mistake_chance = 40
+	spell_reaction = 6
+	spell_track_chance = 25
+	spell_aim_error = 25
+	cast_gap = 5 SECONDS
 
 /datum/npc_tactics/trained
 
@@ -57,6 +69,10 @@ GLOBAL_LIST_INIT(npc_tactics_tiers, list(
 	ranged_reaction = 3
 	evade_notice_chance = 75
 	evade_mistake_chance = 15
+	spell_reaction = 3
+	spell_track_chance = 50
+	spell_aim_error = 10
+	cast_gap = 3 SECONDS
 
 /mob/living/proc/get_npc_tactics()
 	return GLOB.npc_tactics_tiers[clamp(npc_tactics, NPC_TACTICS_NONE, NPC_TACTICS_ELITE) + 1]

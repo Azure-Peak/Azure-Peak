@@ -15,7 +15,6 @@
 	ai_controller = /datum/ai_controller/human_npc
 	faction = list(FACTION_FAE)
 	ambushable = FALSE
-	dodgetime = 30
 	d_intent = INTENT_PARRY
 	var/cloned_target = FALSE
 	var/clone_ready = FALSE
@@ -69,6 +68,14 @@
 		/datum/magic_aspect/pseudo/spellblade,
 		/datum/magic_aspect/pseudo/spellfist,
 	)
+	var/static/list/mirrored_vices = list(
+		/datum/charflaw/noeyer,
+		/datum/charflaw/noeyel,
+		/datum/charflaw/noeyeall,
+		/datum/charflaw/colorblind,
+		/datum/charflaw/limbloss/arm_r,
+		/datum/charflaw/limbloss/arm_l,
+	)
 
 /mob/living/carbon/human/species/human/northern/doppelganger/Destroy()
 	release_form()
@@ -86,6 +93,11 @@
 		if(worn == form_name)
 			count++
 	return count
+
+/mob/living/carbon/human/species/human/northern/doppelganger/proc/contract_hunters()
+	var/datum/component/contract_soft_leash/leash = GetComponent(/datum/component/contract_soft_leash)
+	var/datum/quest/kill/notorious_bounty/quest = leash?.quest_ref?.resolve()
+	return istype(quest) ? quest.get_hunting_party() : null
 
 /mob/living/carbon/human/species/human/northern/doppelganger/ambush
 	threat_point = THREAT_DANGEROUS_PLUS // Ochre had it at 20, let's go for 35 since it copies you with a stat penalty
@@ -120,7 +132,6 @@
 	ADD_TRAIT(src, TRAIT_HEAVYARMOR, TRAIT_GENERIC)
 	ADD_TRAIT(src, TRAIT_DODGEEXPERT, TRAIT_GENERIC)
 	ADD_TRAIT(src, TRAIT_STEELHEARTED, TRAIT_GENERIC)
-	ADD_TRAIT(src, TRAIT_KNEESTINGER_IMMUNITY, TRAIT_GENERIC)
 	for(var/skill in GLOB.npc_melee_skills + GLOB.npc_brawl_skills + GLOB.npc_athletics_skills + ranged_skills)
 		adjust_skillrank_up_to(skill, SKILL_LEVEL_EXPERT, TRUE)
 	for(var/skill in GLOB.npc_survival_skills)
@@ -144,14 +155,17 @@
 
 // A party tends to enter staggered, so copying the closest player meant it would copy only one person, and sometimes it is the least deadly. So, we wait a moment to spread it out.
 /mob/living/carbon/human/species/human/northern/doppelganger/proc/find_clone_target()
+	if(!isturf(loc))
+		return
+	var/list/hunters = contract_hunters()
 	var/list/freshest = list()
 	var/fewest_copies = INFINITY
-	for(var/mob/living/carbon/human/candidate in GLOB.player_list)
-		if(candidate.stat == DEAD || candidate.z != z)
+	for(var/mob/living/carbon/human/candidate in (hunters || GLOB.player_list))
+		if(candidate.stat == DEAD)
 			continue
 		if(istype(candidate, /mob/living/carbon/human/species/human/northern/doppelganger))
 			continue
-		if(get_dist(src, candidate) > DOPPEL_CLONE_RANGE)
+		if(!hunters && (candidate.z != z || get_dist(src, candidate) > DOPPEL_CLONE_RANGE))
 			continue
 		var/copies = times_worn(candidate.real_name)
 		if(copies < fewest_copies)
@@ -179,6 +193,7 @@
 	for(var/obj/item/shroud_item in get_equipped_items(TRUE) + held_items)
 		qdel(shroud_item)
 	mirror_body(target)
+	mirror_vices(target)
 	mirror_traits(target)
 	mirror_training(target)
 	forms_worn += copied_name
@@ -193,6 +208,10 @@
 		controller_type = /datum/ai_controller/human_npc/melee/abilities
 	if(!client && controller_type)
 		upgrade_ai_controller(controller_type)
+	if(current_fellowship)
+		for(var/datum/action/cooldown/spell/spell in actions)
+			spell.set_fellowship_snap(TRUE)
+	fill_energy()
 	regenerate_icons()
 	return TRUE
 
@@ -241,6 +260,9 @@
 		return FALSE
 	if(istype(victim, /mob/living/carbon/human/species/human/northern/doppelganger))
 		return FALSE
+	var/list/hunters = doppel.contract_hunters()
+	if(hunters)
+		return victim in hunters
 	return victim.z == doppel.z && get_dist(doppel, victim) <= DOPPEL_TAKE_FORM_RANGE
 
 /datum/action/cooldown/doppel_take_form/Activate(atom/target)
@@ -248,7 +270,7 @@
 	if(!istype(doppel) || doppel.cloned_target || choosing)
 		return FALSE
 	var/list/choices = list()
-	for(var/mob/living/carbon/human/candidate in range(DOPPEL_TAKE_FORM_RANGE, doppel))
+	for(var/mob/living/carbon/human/candidate in (doppel.contract_hunters() || range(DOPPEL_TAKE_FORM_RANGE, doppel)))
 		if(!can_copy(doppel, candidate))
 			continue
 		var/label = candidate.real_name
@@ -342,6 +364,14 @@
 	STAINT = target.STAINT
 	STALUC = target.STALUC
 	recalculate_pain_threshold()
+
+/mob/living/carbon/human/species/human/northern/doppelganger/proc/mirror_vices(mob/living/carbon/human/target)
+	for(var/datum/charflaw/their_vice in target.charflaws)
+		if(!(their_vice.type in mirrored_vices) || has_flaw(their_vice.type))
+			continue
+		var/datum/charflaw/our_vice = new their_vice.type()
+		charflaws += our_vice
+		our_vice.apply_body(src)
 
 /mob/living/carbon/human/species/human/northern/doppelganger/proc/mirror_traits(mob/living/carbon/human/target, dressed = FALSE)
 	var/static/list/copied_sources = list(JOB_TRAIT, TRAIT_VIRTUE, TRAIT_GENERIC)
@@ -481,6 +511,7 @@
 				choice_spell = candidate
 				break
 		aspect.grant_npc_spells(src, choice_spell)
+		mirror_pointbuy_spells(target, aspect)
 		if(!controller_type)
 			controller_type = /datum/ai_controller/human_npc/caster
 	if(locate(/datum/action/cooldown/spell/form_blade) in actions)
@@ -498,6 +529,16 @@
 	for(var/datum/action/cooldown/spell/spell in actions)
 		spell.npc_on_spawn(src)
 	return controller_type
+
+/mob/living/carbon/human/species/human/northern/doppelganger/proc/mirror_pointbuy_spells(mob/living/carbon/human/target, datum/magic_aspect/aspect)
+	for(var/datum/action/cooldown/spell/their_spell in target.actions)
+		if(their_spell.source_aspect != aspect.type || !(their_spell.type in aspect.pointbuy_spells))
+			continue
+		if((their_spell.type in GLOB.utility_spells) || (their_spell.type in GLOB.npc_skipped_spells) || (locate(their_spell.type) in actions))
+			continue
+		var/datum/action/cooldown/spell/our_spell = new their_spell.type(src)
+		aspect.mark_aspect_spell(our_spell)
+		our_spell.Grant(src)
 
 /mob/living/carbon/human/species/human/northern/doppelganger/proc/mirror_abilities(mob/living/carbon/human/target)
 	for(var/datum/action/cooldown/spell/their_spell in target.actions)

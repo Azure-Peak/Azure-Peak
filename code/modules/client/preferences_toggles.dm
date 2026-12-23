@@ -249,6 +249,7 @@
 	if(prefs)
 		prefs.ghost_toggles ^= TOGGLE_ANTIGHOST
 		prefs.save_preferences()
+		eject_hidden_orbiters(mob)
 	to_chat(src, "You are currently[prefs.ghost_toggles & TOGGLE_ANTIGHOST ? " not" : ""] orbitable.")
 
 /client/verb/mood_messages_in_chat()

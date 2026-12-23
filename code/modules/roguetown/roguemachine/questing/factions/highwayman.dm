@@ -19,11 +19,15 @@
 		/mob/living/carbon/human/species/human/northern/doppelganger/ambush = 3,
 	)
 	boss_mob_types = list(
-		/mob/living/carbon/human/species/human/northern/outlaw_duelist = 50,
-		/mob/living/carbon/human/species/human/northern/outlaw_pugilist = 30,
-		/mob/living/carbon/human/species/human/northern/outlaw_thespian = 10,
-		/mob/living/carbon/human/species/human/northern/outlaw_paladin = 10,
-		/mob/living/carbon/human/species/human/northern/outlaw_ranger = 30,
+		/mob/living/carbon/human/species/human/northern/outlaw_duelist = 15,
+		/mob/living/carbon/human/species/human/northern/outlaw_pugilist = 25,
+		/mob/living/carbon/human/species/human/northern/outlaw_thespian = 20,
+		/mob/living/carbon/human/species/human/northern/outlaw_paladin = 15,
+		/mob/living/carbon/human/species/human/northern/outlaw_ranger = 25,
+		/mob/living/carbon/human/species/human/northern/outlaw_tank = 15,
+		/mob/living/carbon/human/species/human/northern/outlaw_battlemaster/sword = 9,
+		/mob/living/carbon/human/species/human/northern/outlaw_battlemaster/mace = 8,
+		/mob/living/carbon/human/species/human/northern/outlaw_battlemaster/spear = 8,
 		/mob/living/carbon/human/species/human/northern/highwayman/caster/boss/pyromancer = 4,
 		/mob/living/carbon/human/species/human/northern/highwayman/caster/boss/fulgurmancer = 4,
 		/mob/living/carbon/human/species/human/northern/highwayman/caster/boss/geomancer = 4,
@@ -34,6 +38,23 @@
 		/mob/living/carbon/human/species/human/northern/highwayman/spellblade/boss/phalangite = 4,
 		/mob/living/carbon/human/species/human/northern/highwayman/spellblade/boss/macebearer = 4,
 		/mob/living/carbon/human/species/human/northern/highwayman/spellblade/boss/spellfist = 4,
+	)
+	infamous_boss_types = list(
+		/mob/living/carbon/human/species/human/northern/grenzelhoft_doppelsoldner = 6,
+		/mob/living/carbon/human/species/human/northern/grenzelhoft_halberdier = 6,
+		/mob/living/carbon/human/species/human/northern/grenzelhoft_gefechtsgelehrter = 6,
+		/mob/living/carbon/human/species/human/northern/condottiero = 6,
+		/mob/living/carbon/human/species/human/northern/vaquero = 6,
+		/mob/living/carbon/human/species/elf/wood/blackoak_guardian = 6,
+		/mob/living/carbon/human/species/elf/wood/blackoak_adept = 6,
+		/mob/living/carbon/human/species/human/northern/wretch_outlaw = 6,
+		/mob/living/carbon/human/species/elf/wood/wretch_pariah = 6,
+		/mob/living/carbon/human/species/human/northern/wretch_rogue_mage = 6,
+	)
+	infamous_support_types = list(
+		/mob/living/carbon/human/species/human/northern/grenzelhoft_gefechtsgelehrter = 1,
+		/mob/living/carbon/human/species/elf/wood/blackoak_ranger = 1,
+		/mob/living/carbon/human/species/human/northern/wretch_rogue_mage = 1,
 	)
 	variant_chances = list(
 		/datum/quest_faction_variant/rogue_coven = 10,
