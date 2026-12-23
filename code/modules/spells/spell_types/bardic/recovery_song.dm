@@ -4,11 +4,11 @@
 	button_icon_state = "melody_t2_base"
 	invocations = list("%CASTER plays a gentle-yet-refreshing tune. The nearby air clears.")
 	song_effect = /datum/status_effect/buff/playing_melody/recovery
+	min_bard_tier = BARD_T2
 
 /datum/status_effect/buff/playing_melody/recovery
 	effect = /obj/effect/temp_visual/songs/inspiration_melodyt2
 	buff_to_apply = /datum/status_effect/buff/song/recovery
-	buff_to_apply_full = /datum/status_effect/buff/song/recovery/full
 
 /atom/movable/screen/alert/status_effect/buff/song/recovery
 	name = "Musical Recovery"
@@ -19,10 +19,7 @@
 	id = "recovery_song"
 	alert_type = /atom/movable/screen/alert/status_effect/buff/song/recovery
 	duration = 15 SECONDS
-	var/stamina_recovery = -4 // Lesser bard (66% of 6)
-
-/datum/status_effect/buff/song/recovery/full
-	stamina_recovery = -6 // Full bard (100%)
+	var/stamina_recovery = -4
 
 /datum/status_effect/buff/song/recovery/tick()
 	owner.stamina_add(stamina_recovery)

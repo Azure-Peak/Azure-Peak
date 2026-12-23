@@ -56,6 +56,7 @@
 
 /obj/projectile/magic/divine_bolt
 	name = "divine bolt"
+	collision_element = PROJECTILE_ELEMENT_HOLY
 	icon = 'icons/obj/magic_projectiles.dmi'
 	icon_state = "arcyne_bolt"
 	color = "#00c3ff"
@@ -79,6 +80,7 @@
 
 /obj/projectile/magic/divine_bolt/inhumen
 	name = "profane bolt"
+	collision_element = PROJECTILE_ELEMENT_PROFANE
 	color = "#ff0000"
 
 /obj/projectile/magic/divine_bolt/inhumen/arc

@@ -130,6 +130,7 @@
 	var/guard_deflectable = FALSE
 	/// If TRUE, Guard-deflecting this projectile exposes its firer (riposte punish). Arcyne/wizard bolts opt in.
 	var/expose_caster_on_deflect = FALSE
+	var/reduced_damage = 0
 		//Effects
 	var/stun = 0
 	var/knockdown = 0
@@ -645,6 +646,8 @@
 		time_offset += MODULUS(elapsed_time_deciseconds, speed)
 
 	for(var/i in 1 to required_moves)
+		if(colliding)
+			break
 		pixel_move(1, FALSE)
 
 /obj/projectile/proc/fire(angle, atom/direct_target)
@@ -784,6 +787,8 @@
 	for(var/i in 1 to SSprojectiles.global_iterations_per_move)
 		if(QDELETED(src) || !loc)
 			return
+		if(colliding)
+			return
 		trajectory.increment(trajectory_multiplier)
 		var/turf/T = trajectory.return_turf()
 		if(!istype(T))
@@ -805,7 +810,7 @@
 			step_towards(src, T)
 			hitscan_last = loc
 
-	if(QDELETED(src) || !trajectory || !loc)
+	if(QDELETED(src) || !trajectory || !loc || colliding)
 		return
 	if(!hitscanning && !forcemoved)
 		pixel_x = trajectory.return_px() - trajectory.mpx * trajectory_multiplier * SSprojectiles.global_iterations_per_move
@@ -952,6 +957,11 @@
 
 /obj/projectile/Crossed(atom/movable/AM) //A mob moving on a tile with a projectile is hit by it.
 	. = ..()
+	if(istype(AM, /obj/projectile))
+		var/obj/projectile/other = AM
+		if(can_collide_with(other))
+			begin_collision(other)
+		return
 	if(isliving(AM) && !(pass_flags & PASSMOB))
 		var/mob/living/L = AM
 		if(can_hit_target(L, permutated, (AM == original)))

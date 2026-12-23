@@ -522,7 +522,7 @@
 			to_chat(src, "Mugshots are resource intensive. You are limited to one per character.")
 
 /mob/living/carbon/human/proc/add_credit(generate_for_adv_class = FALSE) //Evil code to get the proper image for adv classes after they spawn in.
-	if(!mind || !client)
+	if(!mind || !client || HAS_TRAIT(src, TRAIT_CONTRACT_SPAWNED))
 		return
 	var/thename = "[real_name]"
 	var/datum/job/J = SSjob.GetJob(mind.assigned_role)

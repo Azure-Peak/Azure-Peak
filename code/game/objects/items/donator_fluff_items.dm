@@ -1907,6 +1907,50 @@
 	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
 	sleeved = 'icons/clothing/onmob/donor_sleeves_armor.dmi'
 
+/obj/item/clothing/head/roguetown/donator_scholar_beret
+	name = "scholar's beret"
+	desc = "A flat-crowned beret of deep violet wool, banded in pale silver, with a silver tassel hanging at the back."
+	icon_state = "scholar_beret"
+	item_state = "scholar_beret"
+	icon = 'icons/clothing/donor_clothes.dmi'
+	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
+	sewrepair = TRUE
+
+/obj/item/clothing/suit/roguetown/shirt/undershirt/donator_scholar_top
+	name = "scholar's blouse and corset"
+	desc = "A white blouse with elbow-length sleeves and a violet bow at the throat, laced under a black corset threaded with silver. It is cut so close that the buttons look braced for the worst, and one has to wonder how anyone ever got into it."
+	icon_state = "scholar_top"
+	item_state = "scholar_top"
+	icon = 'icons/clothing/donor_clothes.dmi'
+	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
+	sleeved = 'icons/clothing/onmob/donor_sleeves_armor.dmi'
+	slot_flags = ITEM_SLOT_SHIRT|ITEM_SLOT_ARMOR
+
+/obj/item/storage/belt/rogue/leather/donator_scholar_skirt
+	name = "scholar's skirt"
+	desc = "A close-cut black skirt, belted at the waist with a narrow band of violet."
+	icon_state = "scholar_skirt"
+	item_state = "scholar_skirt"
+	icon = 'icons/clothing/donor_clothes.dmi'
+	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
+
+/obj/item/clothing/gloves/roguetown/fingerless/donator_scholar_gloves
+	name = "scholar's gloves"
+	desc = "Snug violet gloves that fit close to the hand."
+	icon_state = "scholar_gloves"
+	item_state = "scholar_gloves"
+	icon = 'icons/clothing/donor_clothes.dmi'
+	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
+	sleeved = 'icons/clothing/onmob/donor_sleeves_armor.dmi'
+
+/obj/item/clothing/shoes/roguetown/boots/leather/donator_scholar_boots
+	name = "scholar's boots"
+	desc = "Violet boots with silver at the cuff and a black toe cap."
+	icon_state = "scholar_boots"
+	item_state = "scholar_boots"
+	icon = 'icons/clothing/donor_clothes.dmi'
+	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
+
 // Strudle
 /obj/item/clothing/cloak/tabard/stabard/surcoat/sofiavest
 	name = "grenzelhoftian mages vest"

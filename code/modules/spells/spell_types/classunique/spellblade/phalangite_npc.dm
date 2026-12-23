@@ -79,11 +79,17 @@
 	npc_min_range = 2
 	npc_max_range = 5
 
+/datum/action/cooldown/spell/advance/proc/npc_landing_for(atom/victim_spot)
+	var/turf/spot = get_turf(victim_spot)
+	if(!spot)
+		return null
+	return get_step(spot, get_dir(spot, owner)) || spot
+
 /datum/action/cooldown/spell/advance/npc_use_chance(atom/target)
 	var/mob/living/victim = target
 	if(!isliving(victim))
 		return 0
-	var/list/strike = get_impact_turfs(victim)
+	var/list/strike = get_impact_turfs(npc_landing_for(victim))
 	if(!(get_turf(victim) in strike) || npc_allies_in(strike))
 		return 0
 	. = PHAL_ADVANCE_SCORE
@@ -91,7 +97,7 @@
 		. += PHAL_ADVANCE_STILL_BONUS
 
 /datum/action/cooldown/spell/advance/npc_cast_target(atom/target)
-	return npc_lead_turf(target, charge_time + leap_range * step_delay)
+	return npc_landing_for(npc_lead_turf(target, charge_time + leap_range * step_delay + slash_delay))
 
 #undef PHAL_GATE_SCORE
 #undef PHAL_PHALANX_SCORE
