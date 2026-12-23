@@ -5,7 +5,7 @@
 	ambushable = FALSE
 	d_intent = INTENT_PARRY
 	threat_point = THREAT_APEX
-	boss_class = BOSS_CLASS_GRUDGEBEARER
+	boss_class = BOSS_CLASS_ISENBAN
 	boss_name_file = "strings/rt/names/dwarf/dwarmm.txt"
 	boss_female_name_file = "strings/rt/names/dwarf/dwarmf.txt"
 	npc_archetype = /datum/npc_archetype/infamous/dwarf/grudgebearer_soldier
@@ -21,7 +21,7 @@
 	ambushable = FALSE
 	d_intent = INTENT_PARRY
 	threat_point = THREAT_APEX
-	boss_class = BOSS_CLASS_TROLLSLAYER
+	boss_class = BOSS_CLASS_HORNVULF
 	boss_name_file = "strings/rt/names/dwarf/dwarmm.txt"
 	boss_female_name_file = "strings/rt/names/dwarf/dwarmf.txt"
 	npc_archetype = /datum/npc_archetype/infamous/dwarf/trollslayer
