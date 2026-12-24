@@ -1822,6 +1822,10 @@
 "Rk" = (
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/outdoors/rtfield)
+"Rs" = (
+/mob/living/carbon/human/species/orc/npc/juggernaut,
+/turf/open/floor/rogue/herringbone,
+/area/rogue/under/cave/orcdungeon)
 "Rz" = (
 /obj/machinery/tanningrack,
 /turf/open/floor/rogue/blocks/newstone/alt,
@@ -4515,7 +4519,7 @@ mY
 RL
 RL
 RL
-RL
+Rs
 RL
 RL
 RL
@@ -4570,7 +4574,7 @@ RL
 RL
 mY
 RL
-RL
+Rs
 RL
 Yn
 AO
@@ -4674,7 +4678,7 @@ RL
 RL
 yB
 RL
-RL
+Rs
 RL
 Yn
 AO
@@ -4721,7 +4725,7 @@ dB
 (50,1,1) = {"
 RL
 RL
-RL
+Rs
 RL
 RL
 RL

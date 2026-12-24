@@ -33,7 +33,7 @@ SUBSYSTEM_DEF(dungeons)
 	// Due to initilization order, this is actually the cheapest way we can do it to claim mobs that are already in dungeons.
 	for(var/mob/living/mapped_mob as anything in GLOB.mob_living_list)
 		var/datum/dungeon/dungeon = get_dungeon_at(mapped_mob)
-		dungeon?.claim_mob(mapped_mob)
+		dungeon?.claim_mapped_mob(mapped_mob)
 	for(var/datum/dungeon/dungeon as anything in dungeons)
 		dungeon.setup()
 	return ..()

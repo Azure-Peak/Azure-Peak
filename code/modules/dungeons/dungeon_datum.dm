@@ -9,6 +9,7 @@
 	var/list/guard_spawns = list()
 	var/list/fog_walls = list()
 	var/list/spawned_refs = list()
+	var/list/mapped_mobs = list()
 	var/boss_fight_active = FALSE
 	var/active = FALSE
 	var/presence_timer
@@ -87,6 +88,7 @@
 	boss_ref = WEAKREF(boss)
 	RegisterSignals(boss, list(COMSIG_MOB_DEATH, COMSIG_PARENT_QDELETING), PROC_REF(on_boss_death))
 	spawn_guards(faction)
+	restore_mapped_mobs()
 	occupant = faction
 	state = DUNGEON_STATE_OCCUPIED
 	boss_fight_active = FALSE
@@ -129,6 +131,22 @@
 
 /datum/dungeon/proc/claim_mob(mob/living/claimed)
 	claimed.faction |= FACTION_DUNGEON
+
+/datum/dungeon/proc/claim_mapped_mob(mob/living/mapped)
+	claim_mob(mapped)
+	mapped_mobs += new /datum/dungeon_mapped_mob(mapped)
+
+/datum/dungeon/proc/restore_mapped_mobs()
+	for(var/datum/dungeon_mapped_mob/record as anything in mapped_mobs)
+		var/mob/living/current = record.mob_ref?.resolve()
+		if(current && current.stat != DEAD)
+			continue
+		if(current && !current.mind)
+			qdel(current)
+		var/mob/living/restored = new record.mob_type(record.home)
+		claim_mob(restored)
+		restored.mark_contract_spawned(head_bounty = TRUE)
+		record.mob_ref = WEAKREF(restored)
 
 /datum/dungeon/proc/activate_boss_fight(mob/living/activator)
 	if(state != DUNGEON_STATE_OCCUPIED || boss_fight_active)
@@ -181,3 +199,13 @@
 	reoccupy_timer = addtimer(CALLBACK(src, PROC_REF(on_reoccupy_due)), DUNGEON_REOCCUPY_DELAY, TIMER_STOPPABLE)
 	log_game("Dungeon [name] cleared of [occupant.name_plural].")
 	message_admins("Dungeon [name] cleared of [occupant.name_plural].")
+
+/datum/dungeon_mapped_mob
+	var/mob_type
+	var/turf/home
+	var/datum/weakref/mob_ref
+
+/datum/dungeon_mapped_mob/New(mob/living/mapped)
+	mob_type = mapped.type
+	home = get_turf(mapped)
+	mob_ref = WEAKREF(mapped)

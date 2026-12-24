@@ -132,6 +132,22 @@ export const DungeonDebugPanel = () => {
                         onClick={() => act('slay', { ref: d.ref })}
                       />
                     </Stack.Item>
+                    <Stack.Item>
+                      <Button
+                        icon="skull-crossbones"
+                        tooltip="Kill every dungeon mob, mapped ones and the boss included. Counts as a clear."
+                        disabled={!d.placed}
+                        onClick={() => act('kill_all', { ref: d.ref })}
+                      />
+                    </Stack.Item>
+                    <Stack.Item>
+                      <Button
+                        icon="hourglass-end"
+                        tooltip="End the reoccupy timer now. It will repopulate when no one is inside."
+                        disabled={!d.placed || d.reoccupy_pending}
+                        onClick={() => act('reoccupy', { ref: d.ref })}
+                      />
+                    </Stack.Item>
                   </Stack>
                 </Table.Cell>
               </Table.Row>

@@ -75,4 +75,22 @@ GLOBAL_DATUM_INIT(dungeon_debug_panel, /datum/dungeon_debug_panel, new)
 				return TRUE
 			boss.death()
 			admin_log_fiscal("killed the boss of dungeon [dungeon.name]", "Dungeon Debug Slay")
+		if("kill_all")
+			var/list/targets = list()
+			for(var/datum/weakref/spawned_ref as anything in dungeon.spawned_refs)
+				targets += spawned_ref.resolve()
+			for(var/datum/dungeon_mapped_mob/record as anything in dungeon.mapped_mobs)
+				targets += record.mob_ref?.resolve()
+			var/killed = 0
+			for(var/mob/living/target in targets)
+				if(target.stat != DEAD)
+					target.death()
+					killed++
+			admin_log_fiscal("killed [killed] mobs in dungeon [dungeon.name]", "Dungeon Debug Kill All")
+		if("reoccupy")
+			if(dungeon.reoccupy_pending)
+				return TRUE
+			deltimer(dungeon.reoccupy_timer)
+			dungeon.on_reoccupy_due()
+			admin_log_fiscal("ended the reoccupy timer of dungeon [dungeon.name]", "Dungeon Debug Reoccupy")
 	return TRUE
