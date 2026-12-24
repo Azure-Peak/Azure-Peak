@@ -957,6 +957,7 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 #define TRAIT_CONTRACT_HOSTILE "contract_hostile"
 #define TRAIT_CONTRACT_SPAWNED "contract_spawned"
 #define TRAIT_RELAYING_ATTACKER "relaying_attacker"
+#define TRAIT_MANEATER_IMMUNE "maneater_immune"
 #define TRAIT_FAKEDEATH			"Fake Death" //Makes the owner appear as dead to most forms of medical examination
 #define TRAIT_STUNIMMUNE		"stun_immunity"
 #define TRAIT_STUNRESISTANCE	"stun_resistance"

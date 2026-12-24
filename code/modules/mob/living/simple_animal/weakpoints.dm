@@ -194,14 +194,45 @@
 	broken_parts = null
 	announced_exposed = null
 
+/mob/living/simple_animal/charge_size_points()
+	switch(mob_size)
+		if(MOB_SIZE_TINY, MOB_SIZE_SMALL)
+			return -2
+		if(MOB_SIZE_LARGE)
+			return 3
+		if(MOB_SIZE_MASSIVE to INFINITY)
+			return 99
+	return 0
+
+/mob/living/simple_animal/knocked_down_by_charge()
+	if(has_wound(/datum/wound/cripple/limb/topple))
+		return TRUE
+	if(stat == DEAD || world.time < charge_topple_ready || has_buckled_mobs())
+		return FALSE
+	charge_topple_ready = world.time + 15 SECONDS
+	Stun(mob_size >= MOB_SIZE_LARGE ? 1 SECONDS : 1.5 SECONDS)
+	topple(3 SECONDS)
+	return TRUE
+
 /mob/living/simple_animal/proc/topple(duration = 3 SECONDS)
+	if(has_wound(/datum/wound/cripple/limb/topple))
+		return
 	Knockdown(duration, ignore_canstun = TRUE)
+	set_resting(TRUE, TRUE)
+	if(!topple_upright && !sprite_drawn_prone())
+		topple_upright = matrix(transform)
+		animate(src, transform = turn(topple_upright, 90), time = 2)
 	addtimer(CALLBACK(src, PROC_REF(recover_footing)), duration, TIMER_UNIQUE|TIMER_OVERRIDE)
 
 /mob/living/simple_animal/proc/recover_footing()
-	if(QDELETED(src) || stat == DEAD)
+	if(QDELETED(src))
 		return
 	if(has_wound(/datum/wound/cripple/limb/topple))
+		return
+	if(topple_upright)
+		animate(src, transform = topple_upright, time = 2)
+		topple_upright = null
+	if(stat == DEAD)
 		return
 	SetKnockdown(0, ignore_canstun = TRUE)
 	set_resting(FALSE, TRUE)

@@ -58,6 +58,7 @@
 	)
 	footstep_type = FOOTSTEP_MOB_BAREFOOT
 	STASTR = 15
+	STACON = 20
 	STASPD = 13
 	deaggroprob = 0
 	food = 0
@@ -77,6 +78,7 @@
 		gender = FEMALE
 	update_icon()
 	ai_controller.set_blackboard_key(BB_BASIC_FOODS, food_type)
+	ADD_TRAIT(src, TRAIT_MANEATER_IMMUNE, TRAIT_GENERIC)
 	var/datum/action/cooldown/spell/telegraphed_strike/mob_ability/boar_charge/charge = new charge_type(src)
 	charge.Grant(src)
 
