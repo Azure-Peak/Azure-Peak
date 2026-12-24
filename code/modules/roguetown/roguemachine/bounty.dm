@@ -647,7 +647,7 @@
 			M.emote("superagony")
 			ADD_TRAIT(M, TRAIT_DNR, CASTIFICO_TRAIT) //Skeletonize on the head was used before the DNR Trait came about.
 			if(isconstruct(M))
-				M.visible_message(span_warningbig("The CASTIFICO begins to CUT and TEAR into [M]'s CHEST until the CORE is left a RUINED MESS within it's cavity. Justice has been served."))
+				M.visible_message(span_warningbig("The CASTIFICO begins to CUT and TEAR into [M]'s CHEST until the CORE is left a RUINED MESS within its cavity. Justice has been served."))
 				M.apply_damage(50, BRUTE, BODY_ZONE_CHEST) //Flavour to represent the action.
 			else
 				M.visible_message(span_warningbig("The CASTIFICO begins GRUESOMELY SHAVING OUT every bit and ounce of [M]'s FLESH on their HEAD, leaving only a grinning, bleeding skull behind. Justice has been served."))
