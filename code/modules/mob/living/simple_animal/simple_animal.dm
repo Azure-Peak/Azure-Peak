@@ -382,6 +382,13 @@
 		return
 	return ..()
 
+/mob/living/simple_animal/play_overhead_indicator_flick(icon_path, overlay_name, clear_time, overlay_layer = ABOVE_MOB_LAYER, soundin = null, y_offset = 0, x_offset = 0)
+	var/list/dimensions = get_icon_dimensions(icon)
+	x_offset += round((dimensions["width"] - world.icon_size) / 2)
+	if(y_offset >= 0 && dimensions["height"] > world.icon_size)
+		y_offset += dimensions["height"] - world.icon_size + 8
+	return ..()
+
 /mob/living/simple_animal/update_icon()
 	cut_overlays()
 	. = ..()
