@@ -22,11 +22,15 @@
 	track_target = TRUE
 	damage_structures = FALSE
 
-/datum/action/cooldown/spell/telegraphed_strike/mob_ability/proc/brace_charge(mob/living/charger, mob/living/victim, impact_damage, recovery)
+/datum/action/cooldown/spell/telegraphed_strike/mob_ability/proc/brace_charge(mob/living/charger, mob/living/victim, impact_damage, recovery, stamina_fraction = 1/3)
 	if(!victim.has_status_effect(/datum/status_effect/buff/clash) && !victim.has_status_effect(/datum/status_effect/buff/parry_buffer))
 		return FALSE
-	victim.visible_message(span_boldwarning("<b>[victim]</b> braces, and [charger] halts!"), \
-		span_userdanger("I brace against [charger], the impact drives through my armor!"))
+	if(impact_damage > 0)
+		victim.visible_message(span_boldwarning("<b>[victim]</b> braces, and [charger] halts!"), \
+			span_userdanger("I brace against [charger], the impact drives through my armor!"))
+	else
+		victim.visible_message(span_boldwarning("<b>[victim]</b> braces, and [charger] halts!"), \
+			span_warning("I brace against [charger] and stop it!"))
 	var/obj/item/held = victim.get_active_held_item()
 	if(held?.parrysound)
 		playsound(get_turf(victim), pick(held.parrysound), 100, TRUE)
@@ -35,8 +39,9 @@
 	playsound(get_turf(charger), 'sound/combat/ground_smash_start.ogg', 80, TRUE)
 	victim.remove_status_effect(/datum/status_effect/buff/clash)
 	victim.apply_status_effect(/datum/status_effect/buff/parry_buffer)
-	victim.apply_damage(impact_damage, BRUTE, BODY_ZONE_CHEST, 0, TRUE)
-	victim.stamina_add(victim.max_stamina / 3)
+	if(impact_damage > 0)
+		victim.apply_damage(impact_damage, BRUTE, BODY_ZONE_CHEST, 0, TRUE)
+	victim.stamina_add(victim.max_stamina * stamina_fraction)
 	var/turf/shoved = get_step(get_turf(victim), get_dir(charger, victim))
 	if(shoved && !shoved.density)
 		victim.safe_throw_at(shoved, 1, 1, charger, force = MOVE_FORCE_STRONG)
