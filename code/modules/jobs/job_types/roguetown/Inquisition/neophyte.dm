@@ -64,7 +64,7 @@
 	shirt = /obj/item/clothing/suit/roguetown/shirt/undershirt/priest
 	belt = /obj/item/storage/belt/rogue/leather/rope/upgraded
 	shoes = /obj/item/clothing/shoes/roguetown/sandals
-	beltl = /obj/item/rogueweapon/huntingknife/combat
+	beltl = /obj/item/rogueweapon/huntingknife/idagger/steel
 	beltr = /obj/item/flashlight/flare/torch/lantern
 	backl = /obj/item/storage/backpack/rogue/satchel
 	neck = /obj/item/clothing/neck/roguetown/psicross/silver
@@ -166,7 +166,7 @@
 		"Confessor" = list(
 			"desc" = "Slurbow & Seax",
 			"skills" = list(/datum/skill/combat/crossbows = SKILL_LEVEL_JOURNEYMAN),
-			"r_hand" = /obj/item/rogueweapon/huntingknife/combat,
+			"r_hand" = /obj/item/rogueweapon/huntingknife/idagger/steel/silver,
 			"backl" = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/slurbow,
 			"beltl" = /obj/item/quiver/bolt/light,
 		),
@@ -178,8 +178,8 @@
 		),
 		"Psyaltrist" = list(
 			"desc" = "Instrument & Seax",
-			"skills" = list(/datum/skill/misc/music = SKILL_LEVEL_APPRENTICE),
-			"beltl" = /obj/item/rogueweapon/huntingknife/combat,
+			"skills" = list(/datum/skill/misc/music = SKILL_LEVEL_EXPERT),
+			"beltl" = /obj/item/rogueweapon/huntingknife/idagger/steel,
 		),
 	)
 
@@ -286,6 +286,7 @@
 	. = ..()
 	var/static/list/all_boons = list(
 		"Devoted" = list("desc" = "T1 Miracles"),
+		"Dervish" = list("desc" = "T1 Bard"),
 		"Devious" = list("stats" = list(STATKEY_LCK = 2)),
 		"Determined" = list("traits" = list(TRAIT_NOPAINSTUN), "stats" = list(STATKEY_LCK = -1)),
 		"Daring" = list("traits" = list(TRAIT_MEDIUMARMOR), "stats" = list(STATKEY_LCK = -1)),
@@ -326,13 +327,16 @@
 /datum/class_choice/page_boon/psyaltrist
 	name = "Psyaltrist's Boon"
 	requires = list("Path" = "Psyaltrist")
-	boons = list("Devoted", "Dexterous", "Devious")
+	boons = list("Devoted", "Dervish", "Dexterous", "Devious")
 
 /datum/class_choice/page_boon/post_equip(mob/living/carbon/human/H, option)
-	if(option != "Devoted")
-		return
-	var/datum/devotion/C = new /datum/devotion(H, H.patron)
-	C.grant_miracles(H, cleric_tier = CLERIC_T1, passive_gain = CLERIC_REGEN_DEVOTEE, devotion_limit = CLERIC_REQ_1)
+	switch(option)
+		if("Devoted")
+			var/datum/devotion/C = new /datum/devotion(H, H.patron)
+			C.grant_miracles(H, cleric_tier = CLERIC_T1, passive_gain = CLERIC_REGEN_DEVOTEE, devotion_limit = CLERIC_REQ_1)
+		if("Dervish")
+			var/datum/inspiration/I = new /datum/inspiration(H)
+			I.grant_inspiration(H, bard_tier = BARD_T1)
 
 /datum/advclass/neophyte/oblate
 	name = "Oblate"
