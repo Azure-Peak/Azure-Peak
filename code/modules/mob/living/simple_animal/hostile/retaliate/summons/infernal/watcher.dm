@@ -47,6 +47,8 @@
 	. = ..()
 	var/datum/action/cooldown/spell/projectile/fireball/mob_ability/watcher/great/eyefire = new(src)
 	eyefire.Grant(src)
+	var/datum/action/cooldown/spell/projectile/spitfire/mob_ability/spit = new(src)
+	spit.Grant(src)
 	var/datum/action/cooldown/spell/telegraphed_strike/mob_ability/flame_pulse/pulse = new(src)
 	pulse.Grant(src)
 

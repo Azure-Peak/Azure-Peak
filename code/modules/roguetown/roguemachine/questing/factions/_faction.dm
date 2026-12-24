@@ -9,8 +9,11 @@ GLOBAL_LIST_EMPTY(quest_factions)
 	var/list/mob_types = list()
 	var/list/boss_mob_types = list()
 	var/list/notorious_beast_types
+	var/list/infamous_boss_types
+	var/list/infamous_support_types
 	var/list/lieutenant_mob_types
 	var/list/lieutenant_swaps
+	var/list/backfill_mob_types
 	var/boss_name_file
 	var/boss_female_name_file
 	var/notorious_bounty_amount = 0
@@ -44,26 +47,54 @@ GLOBAL_LIST_EMPTY(quest_factions)
 			return variant_factions[variant_type]
 	return src
 
+/datum/quest_faction/proc/make_custom(list/goons, list/lieutenants)
+	var/datum/quest_faction/custom = new type()
+	if(length(goons))
+		custom.mob_types = goons.Copy()
+		custom.backfill_mob_types = null
+	if(length(lieutenants))
+		custom.lieutenant_mob_types = lieutenants.Copy()
+		custom.lieutenant_swaps = null
+		custom.infamous_support_types = null
+	return custom
+
 /datum/quest_faction/proc/pick_boss_mob_type()
 	if(!length(boss_mob_types))
 		return null
 	return pickweight(boss_mob_types)
 
-// Only human bosses and listed beasts can be handed to a ghost
 /datum/quest_faction/proc/get_playable_boss_types()
-	var/list/playable = list()
-	for(var/path in boss_mob_types)
-		if(ispath(path, /mob/living/carbon/human))
-			playable[path] = boss_mob_types[path]
+	. = playable_types_in(boss_mob_types)
 	for(var/path in notorious_beast_types)
-		playable[path] = notorious_beast_types[path]
+		.[path] = notorious_beast_types[path]
+
+/datum/quest_faction/proc/get_playable_infamous_types()
+	return playable_types_in(infamous_boss_types)
+
+/datum/quest_faction/proc/get_playable_infamous_support_types()
+	return playable_types_in(infamous_support_types)
+
+// Only human bosses can be handed to a ghost
+/datum/quest_faction/proc/playable_types_in(list/roster)
+	var/list/playable = list()
+	for(var/path in roster)
+		if(ispath(path, /mob/living/carbon/human))
+			playable[path] = roster[path]
 	return playable
 
-/datum/quest_faction/proc/roll_boss_gender()
-	return boss_female_name_file ? pick(MALE, FEMALE) : MALE
+/datum/quest_faction/proc/name_file_for(boss_type, gender)
+	var/mob/living/boss_path = boss_type
+	if(ispath(boss_path, /mob/living) && initial(boss_path.boss_name_file))
+		return gender == FEMALE ? initial(boss_path.boss_female_name_file) : initial(boss_path.boss_name_file)
+	return gender == FEMALE ? boss_female_name_file : boss_name_file
 
-/datum/quest_faction/proc/pick_boss_name(gender)
-	var/name_file = (gender == FEMALE && boss_female_name_file) ? boss_female_name_file : boss_name_file
+/datum/quest_faction/proc/roll_boss_gender(boss_type)
+	return name_file_for(boss_type, FEMALE) ? pick(MALE, FEMALE) : MALE
+
+/datum/quest_faction/proc/pick_boss_name(gender, boss_type)
+	var/name_file = gender == FEMALE ? name_file_for(boss_type, FEMALE) : null
+	if(!name_file)
+		name_file = name_file_for(boss_type, MALE)
 	if(!name_file)
 		return null
 	var/list/names = world.file2list(name_file)
@@ -76,7 +107,7 @@ GLOBAL_LIST_EMPTY(quest_factions)
 	if(!length(templates))
 		templates = get_boss_class_titles(pick_boss_mob_type(), gender)
 	var/template = length(templates) ? pick(templates) : "%N"
-	var/name = pick_boss_name(gender)
+	var/name = pick_boss_name(gender, boss_type)
 	if(!name)
 		return "a notorious [name_singular]"
 	return replacetext(template, "%N", name)

@@ -674,3 +674,139 @@
   changelingonberry:
   - admin: Being given the deadite datum no longer offers control of your body to
       other players if you are antag banned.
+2026-12-23:
+  FreeStylaLT:
+  - image: Updated the Stunned status icon.
+  Ryan180602:
+  - bugfix: integrity bugs with the martyr weapons.
+  - bugfix: overstacking oaths.
+  - bugfix: outliving your own oath.
+  - balance: martyr ult channeling can't be interrupted anymore. you can cancel it
+      without cooldown by 1handing your weapon or holstering.
+  - qol: spruces up the ults.
+  - refactor: clean up martyr code
+  - balance: martyr longsword gains its altgrips and intents from the longsword, now.
+  - balance: martyr axe gains its greataxe intents (including hack/sweep)
+  - balance: martyr mace gains its gmace intents
+  - balance: martyr trident is now long.
+  - qol: you re-sneak if you were sneaking and you got into combat.
+  - bugfix: you no longer should stay invisible while riposting/dodging/parrying.
+  - bugfix: if your combat ticker ticks red it instantly forces you to visibility.
+  - bugfix: you no longer sneak/stay invisible when uncon/dead.
+  - bugfix: stops icon regeneration on every sneak/unsneak
+  WeNeedMorePhoron:
+  - rscadd: Added a bunch of the less problematic bronze armor and weapons to Silverface
+      / Goldface so you can drip up as a pspsspthespian. Hopefully this will not cause
+      major balance problems down the lane oh no.
+  - rscadd: Changed one skewer recipe to avoid linter error and an unreachable recipe
+  - rscadd: Added missing icons CI tests from TGstation with modifications and food
+      recipe clashing tests
+  - rscadd: Succession Ritual may now start w/o ever having a Duke
+  - rscadd: Add an unused trait to make AI ignore a mob
+  cartmeow:
+  - bugfix: 0 sharpness no longer causes weapons to deal full damage
+  mumblemancer:
+  - bugfix: having equal weapon skill and 5 less int than someone no longer makes
+      it literally impossible to feint them ever
+  - balance: +2 for for skelelon sappers and toilers :D
+  - bugfix: clashes now disarm the right person. if you were a knight and kept getting
+      disarmed by a peasant w/ jman daggers, it's fixed now.
+2026-12-24:
+  BobProductive:
+  - rscadd: Rope by itself is now climbable without a wall
+  - rscadd: Added rope arrows which drop down a rope which you can climb on
+  - rscadd: Added a rope arrow recipe
+  Quinalion:
+  - image: Food buff icons.
+  Stutternov:
+  - rscadd: Adds new race title for half-orc; that of orc. (Full orc)
+  WeNeedMorePhoron:
+  - rscadd: Redid the entire Kinesis school of magic to be focus on displacement with
+      fair telegraph that should be decently strong in PVE but not overly oppressive
+      in PVP and hopefully be a good supportive school of magic.
+  - rscadd: Empowerable spells for a spellblade is now highlighted and your arcyne
+      momentum is shown on your status effects.
+  - rscadd: Reworked Cascade to be less punishing if riposted by osmeone after the
+      first shot hit, seeker volley to hit tighter and not target random and added
+      a SPARK mode for Void Beam. It is now a penalty instead of cancel spell.
+  - rscadd: MASTER SPARK!!!!
+  - rscadd: Reworked how telegraphs look for spells in general
+  - rscadd: Staff / Books will now take on the school name and get a highlight from
+      non projectile spells like Ferramancy or Kinesis spells
+  - bugfix: Fixed issues with Geomancy spells not aiming properly
+  - rscdel: Removed Soulshot since it was impossible to balance a hitscan spell.
+  - balance: Geomancy's Cairn no longer applies Vulnerable. Cairn no longer inflict
+      Vulnerability. Inflicts self-damage again. Gravel Blast additional damage reduced
+      by 25%. Cryo Shard additional damage reduced by 25%.  Cryo will now inflicts
+      Vulnerability on 4 stacks instead of exposed.
+  - rscadd: Removed hitscans from Fulgurmancy. Arc Bolt -> Thunderbolt, which pierces
+      in a straight line quickly for damage. Bolt of Lightning replaced with Ball
+      Lightning which is a relatively slow projectile that zone an area with zapping.
+      Heaven's Strike moved to an alt mode on Arc Bolt. Fulmination is now strictly
+      an AOE and balanced as such.
+  - rscadd: Ferramancy has been reworked. Hammerfall fall faster, deal more damage,
+      and no longer applies Vuln. Sorcerer's Lance lock you in place and have a sweet
+      spot but come out much faster.
+  - balance: Bestow Ward now gives 100 instead of 200 Integrity.
+  - rscadd: Added magical projectile clashing mid air
+  - rscadd: Switched dozens of spells that uses arcyne strike to aim using the spell
+      aiming formula instead of the skills + PER dependent one
+  - balance: Resting Rhapsody is now T2 Bard only. 6 -> 4 Stamina.
+  - balance: Frigid and Concussive no longer works through parry / dodge.
+  - balance: Frigid Crescendo goes from 3 -> 2 frost stacks.
+  - balance: Accelerating Akathish goes from 3 / 2 speed to 2 / 1 based on tier
+  - balance: Psyalmist now picks between T1 Miracles and T2 Bard, or T1 Bard and T2
+      Miracles
+  - bugfix: 'Incorporated PR #10194 and make unarmed works and also added shamisen
+      to Maestro. Credits to Kiwi.'
+  - rscadd: Adv. Bard now get a gambeson, so they can..adventure
+  - rscadd: Spellspear's Azurean Phalanx and Gate of Reckoning now **respects parry
+      / dodge**, and only activate on a hit that manage to get pass, this should clamp
+      down on their power without making them too hard to deal with. Damage increased
+      slightly on Azurean Phalanx. This in turn should make NPC spellspear less oppressive
+      too.
+  - rscadd: Spellspear's Advance has been reworked. It makes you leap onto the tile,
+      doing damage to anyone beneath, and then slash in 3v1. With a telegraphed tile.
+      This is to partially compensate for losing their guaranteed hit.
+  - rscadd: 'Tremor -> Aftershock: Macebearer kinda..doo doo, so I replaced their
+      second ability with Aftershock, which is a remote 3x3 area bonk.'
+  - rscadd: Macebearer's Shatter now hit a perpendicular line.
+  - rscadd: CHOP intent now give the Blunt airstrike attack.
+  - rscadd: Doppelgangers are no longer kneestingers immune. They also lose leech
+      immunity if taken over by a player :)
+  - rscadd: Notorious quest no longer reserve a spot and can "overbook" them, this
+      allows for more diversities. Increased the amount of slots. Slot are then displaced
+      and assigned from an overtaken quest later.
+  - rscadd: Notorious boss mages get significantly improved armor and better spells.
+  - rscadd: Added Infamous contract for fighting merc / wretch variant.
+  - rscadd: Noto get their stamina / blue refilled properly on spawn.
+  - rscadd: Dodge Expert should now apply symmetrically to NPC
+  - rscadd: Notorious Contracts are now orbitable and will boot ghosts out after.
+  - rscadd: Added different modes to notorious contracts.
+  - rscadd: A lot of general Noto contracts improvements and more diversity.
+  - rscadd: Added Infamous Contract, a variant on Noto contract facing you against
+      Wretches / Mercenaries equivalence.
+  - rscadd: Renamed Grudgebearer to Isenban and Slayer to Hornvulf using new lore
+      written by Hazelrat and Psy-Doner that matches Hammerhold lore.
+  - balance: Took away -1 SPD from Trollslayer.
+  - rscadd: Fixed an issue where all Etruscan Longswords were able to block 40% of
+      all projectile no matter what from any direction by anyone. Instead, the BLOCK
+      intent, accessible by Freifechter Fencer / Free Blade on Longswords in general,
+      will now block 100% (like Shields) when it is actively held. Added a description
+      to the Block intent on how it works.
+  - rscadd: Vampire bat form or animal form and then reverting will no longer apply
+      a complete full heal, which was not intended as damage was meant to carry through.
+  - rscadd: Matthiosite Revival now properly apply death mark and cannot bypass Necra's
+      vow
+  - rscdel: Bombardier lost their STEELHEARTED trait, which was added unatomized and
+      undocumented in a unrelated PR.
+  - rscadd: Royal subsidy class can now be properly tax exempt. This was mostly forgotten
+      due to most of them happening to be noble.
+  - rscadd: Glided Amulet summon now have a 30 minutes instead of 1 minute testing
+      cooldown.
+  - rscdel: Raise Undead Formation no longer drop all nearby NPC's aggro on the caster.
+  - bugfix: Fixed an issue with Matthios Barter double counting item quality on top
+      of real price, which already accounts for item quality
+  - bugfix: Golgatha's Bless Intent is now gated to Absolver only, as intended.
+  jinxynii:
+  - rscadd: Added a donator outfit set for Lucine.

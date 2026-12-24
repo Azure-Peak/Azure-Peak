@@ -235,6 +235,20 @@
 
 /*
 */
+/datum/action/cooldown/spell/projectile/spitfire/mob_ability
+	panel = null
+	retrigger_after_cooldown = FALSE
+	self_cast_possible = FALSE
+	invocations = list()
+	invocation_type = INVOCATION_NONE
+	primary_resource_type = SPELL_COST_NONE
+	spell_requirements = SPELL_REQUIRES_NO_ANTIMAGIC
+	associated_stat = null
+	weapon_cast_penalized = FALSE
+	hold_drain = 0
+
+/*
+*/
 /datum/action/cooldown/spell/projectile/spitfire_bolt
 	name = "Spitfire"
 	desc = "Spits a gobbet of flame."

@@ -39,6 +39,53 @@ GLOBAL_LIST_INIT(npc_patron_amulets, list(
 	/datum/patron/divine/ravox = /obj/item/clothing/neck/roguetown/psicross/ravox,
 	/datum/patron/divine/astrata = /obj/item/clothing/neck/roguetown/psicross/astrata,
 	/datum/patron/divine/malum = /obj/item/clothing/neck/roguetown/psicross/malum,
+	/datum/patron/divine/noc = /obj/item/clothing/neck/roguetown/psicross/noc,
+))
+
+GLOBAL_LIST_INIT(npc_gronn_talismans, list(
+	/datum/patron/inhumen/zizo = /obj/item/clothing/neck/roguetown/psicross/inhumen/gronn,
+	/datum/patron/inhumen/graggar = /obj/item/clothing/neck/roguetown/psicross/inhumen/graggar/gronn,
+	/datum/patron/inhumen/matthios = /obj/item/clothing/neck/roguetown/psicross/inhumen/matthios/gronn,
+	/datum/patron/inhumen/baotha = /obj/item/clothing/neck/roguetown/psicross/inhumen/baothagronn,
+	/datum/patron/divine/abyssor = /obj/item/clothing/neck/roguetown/psicross/abyssor/gronn,
+	/datum/patron/divine/dendor = /obj/item/clothing/neck/roguetown/psicross/dendor/gronn,
+))
+
+GLOBAL_LIST_INIT(npc_steel_upgrades, list(
+	/obj/item/rogueweapon/shield/iron = /obj/item/rogueweapon/shield/tower/metal,
+	/obj/item/rogueweapon/shield/heater = /obj/item/rogueweapon/shield/tower/metal,
+	/obj/item/clothing/head/roguetown/helmet/heavy/aalloy = /obj/item/clothing/head/roguetown/helmet/heavy/paalloy,
+	/obj/item/clothing/head/roguetown/helmet/heavy/guard/aalloy = /obj/item/clothing/head/roguetown/helmet/heavy/guard/paalloy,
+	/obj/item/clothing/head/roguetown/helmet/heavy/knight/aalloy = /obj/item/clothing/head/roguetown/helmet/heavy/knight/paalloy,
+	/obj/item/clothing/head/roguetown/helmet/kettle/aalloy = /obj/item/clothing/head/roguetown/helmet/kettle/paalloy,
+	/obj/item/clothing/mask/rogue/facemask/aalloy = /obj/item/clothing/mask/rogue/facemask/steel/paalloy,
+	/obj/item/clothing/neck/roguetown/chaincoif/iron/aalloy = /obj/item/clothing/neck/roguetown/chaincoif/paalloy,
+	/obj/item/clothing/neck/roguetown/gorget/aalloy = /obj/item/clothing/neck/roguetown/gorget/paalloy,
+	/obj/item/clothing/suit/roguetown/armor/chainmail/aalloy = /obj/item/clothing/suit/roguetown/armor/chainmail/paalloy,
+	/obj/item/clothing/suit/roguetown/armor/chainmail/hauberk/aalloy = /obj/item/clothing/suit/roguetown/armor/chainmail/hauberk/paalloy,
+	/obj/item/clothing/suit/roguetown/armor/chainmail/hauberk/aalloy/heavy = /obj/item/clothing/suit/roguetown/armor/chainmail/hauberk/paalloy/heavy,
+	/obj/item/clothing/suit/roguetown/armor/plate/aalloy = /obj/item/clothing/suit/roguetown/armor/plate/paalloy,
+	/obj/item/clothing/suit/roguetown/armor/plate/cuirass/aalloy = /obj/item/clothing/suit/roguetown/armor/plate/cuirass/paalloy,
+	/obj/item/clothing/wrists/roguetown/bracers/aalloy = /obj/item/clothing/wrists/roguetown/bracers/paalloy,
+	/obj/item/clothing/wrists/roguetown/bracers/aalloy/chain = /obj/item/clothing/wrists/roguetown/bracers/paalloy/chain,
+	/obj/item/clothing/gloves/roguetown/chain/aalloy = /obj/item/clothing/gloves/roguetown/chain/paalloy,
+	/obj/item/clothing/gloves/roguetown/plate/aalloy = /obj/item/clothing/gloves/roguetown/plate/paalloy,
+	/obj/item/clothing/under/roguetown/chainlegs/kilt/aalloy = /obj/item/clothing/under/roguetown/chainlegs/kilt/paalloy,
+	/obj/item/clothing/under/roguetown/platelegs/aalloy = /obj/item/clothing/under/roguetown/platelegs/paalloy,
+	/obj/item/clothing/shoes/roguetown/boots/aalloy = /obj/item/clothing/shoes/roguetown/boots/paalloy,
+	/obj/item/rogueweapon/sword/sabre/alloy = /obj/item/rogueweapon/sword/sabre/palloy,
+	/obj/item/rogueweapon/greatsword/aalloy = /obj/item/rogueweapon/greatsword/paalloy,
+	/obj/item/rogueweapon/greatsword/grenz/flamberge/aalloy = /obj/item/rogueweapon/greatsword/grenz/flamberge/paalloy,
+	/obj/item/rogueweapon/mace/alloy = /obj/item/rogueweapon/mace/steel/palloy,
+	/obj/item/rogueweapon/mace/goden/aalloy = /obj/item/rogueweapon/mace/goden/steel/paalloy,
+	/obj/item/rogueweapon/mace/warhammer/alloy = /obj/item/rogueweapon/mace/warhammer/steel/paalloy,
+	/obj/item/rogueweapon/stoneaxe/woodcut/aaxe = /obj/item/rogueweapon/stoneaxe/woodcut/steel/paaxe,
+	/obj/item/rogueweapon/flail/aflail = /obj/item/rogueweapon/flail/sflail/paflail,
+	/obj/item/rogueweapon/spear/aalloy = /obj/item/rogueweapon/spear/paalloy,
+	/obj/item/rogueweapon/halberd/bardiche/aalloy = /obj/item/rogueweapon/halberd/bardiche/paalloy,
+	/obj/item/rogueweapon/shield/tower/metal/alloy = /obj/item/rogueweapon/shield/tower/metal/palloy,
+	/obj/item/rogueweapon/shield/bronze/aalloy = /obj/item/rogueweapon/shield/bronze/paalloy,
+	/obj/item/rogueweapon/shield/bronze/great/aalloy = /obj/item/rogueweapon/shield/bronze/great/paalloy,
 ))
 
 GLOBAL_LIST_INIT(npc_parts, build_npc_parts())
@@ -81,11 +128,15 @@ GLOBAL_LIST_INIT(npc_parts, build_npc_parts())
 	var/list/traits
 	var/list/weapons
 	var/list/clear_slots
+	var/list/custom_fit_slots
+	var/list/bound_weapons
+	var/list/scavenged_from
 	var/list/backpack_contents
 	var/list/magic_aspects
 	var/list/spells
 	var/spellblade_chant
 	var/miracle_tier
+	var/bard_tier
 
 	var/head
 	var/mask
@@ -136,7 +187,15 @@ GLOBAL_LIST_INIT(npc_parts, build_npc_parts())
 			resolved = npc_patron_amulet(H)
 			if(!resolved)
 				continue
+		if(resolved == NPC_GRONN_TALISMAN)
+			resolved = npc_gronn_talisman(H)
 		outfit.vars[slot] = resolved
+		if(slot in custom_fit_slots)
+			LAZYOR(outfit.custom_fit_types, resolved)
+	for(var/path in bound_weapons)
+		LAZYOR(outfit.bound_types, path)
+	for(var/path in scavenged_from)
+		LAZYSET(outfit.steel_swaps, path, scavenged_from[path])
 	apply_weapons(outfit)
 	apply_backpack(outfit)
 	if(!visualsOnly)
@@ -149,6 +208,10 @@ GLOBAL_LIST_INIT(npc_parts, build_npc_parts())
 	if(!god)
 		return null
 	return GLOB.npc_patron_amulets[god.type]
+
+/datum/npc_loadout/proc/npc_gronn_talisman(mob/living/carbon/human/H)
+	var/datum/patron/god = H?.patron
+	return (god && GLOB.npc_gronn_talismans[god.type]) || /obj/item/clothing/neck/roguetown/psicross/inhumen/gronn/special
 
 /datum/npc_loadout/proc/apply_statpack(mob/living/carbon/human/H)
 	if(!H || !statpack)

@@ -37,6 +37,8 @@
 			controller.clear_blackboard_key(BB_HIGHEST_THREAT_MOB)
 			controller.clear_blackboard_key(target_key)
 			current_target = null
+		else if(controller.pursue_across_z(living_target))
+			return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_FAILED
 		else
 			var/maintain_range = controller.blackboard[BB_AGGRO_MAINTAIN_RANGE] || 12
 

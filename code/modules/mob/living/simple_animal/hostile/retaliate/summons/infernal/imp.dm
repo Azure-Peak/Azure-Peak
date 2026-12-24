@@ -51,6 +51,7 @@
 
 /obj/projectile/magic/firebolt
 	name = "ball of fire"
+	collision_element = PROJECTILE_ELEMENT_FIRE
 	icon_state = "fireball"
 	damage = 20
 	damage_type = BURN

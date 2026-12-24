@@ -127,6 +127,7 @@
 	rune.spell_ref = WEAKREF(src)
 	rune.owner_name = caster.real_name
 	rune.owner_ckey = caster.ckey || "no ckey"
+	rune.aim_zone = caster.zone_selected || BODY_ZONE_CHEST
 	active_runes += rune
 	RegisterSignal(rune, COMSIG_PARENT_QDELETING, PROC_REF(on_rune_destroyed))
 

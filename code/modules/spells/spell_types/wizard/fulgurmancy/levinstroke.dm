@@ -126,10 +126,10 @@
 		if(ishuman(victim))
 			if(arcyne_strike(user, victim, null, strike_damage, def_zone, BCLASS_BURN, \
 				spell_name = "Levinstroke", damage_type = BURN, \
-				skip_animation = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)
+				skip_animation = TRUE, spell_aim = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)
 				continue
 		else
-			victim.electrocute_act(strike_damage, src, 1, SHOCK_NOSTUN)
+			victim.electrocute_act(SPELL_DMG_VS(victim, strike_damage), src, 1, SHOCK_NOSTUN)
 		victim.electrocute_act(0, src, 1, SHOCK_NOSTUN|SHOCK_VISUAL_ONLY)
 		new /obj/effect/temp_visual/spell_impact(get_turf(victim), spell_color, spell_impact_intensity)
 
