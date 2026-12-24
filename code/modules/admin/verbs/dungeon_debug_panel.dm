@@ -23,18 +23,17 @@ GLOBAL_DATUM_INIT(dungeon_debug_panel, /datum/dungeon_debug_panel, new)
 		ui = new(user, src, "DungeonDebugPanel", "Dungeon Debug Panel")
 		ui.open()
 
-/datum/dungeon_debug_panel/ui_static_data(mob/user)
-	var/list/factions = list()
-	for(var/id in GLOB.quest_factions)
-		var/datum/quest_faction/faction = GLOB.quest_factions[id]
-		if(length(faction.mob_types))
-			factions += id
-	return list("factions" = sortList(factions))
-
 /datum/dungeon_debug_panel/ui_data(mob/user)
 	var/list/dungeons = list()
 	for(var/datum/dungeon/dungeon as anything in SSdungeons.dungeons)
 		var/mob/living/boss = dungeon.boss_ref?.resolve()
+		var/list/factions = list()
+		for(var/i in 1 to length(dungeon.occupying_factions))
+			var/datum/dungeon_faction/entry = dungeon.occupying_factions[i]
+			factions += list(list(
+				"value" = i,
+				"displayText" = initial(entry.name),
+			))
 		dungeons += list(list(
 			"ref" = REF(dungeon),
 			"name" = dungeon.name,
@@ -43,7 +42,8 @@ GLOBAL_DATUM_INIT(dungeon_debug_panel, /datum/dungeon_debug_panel, new)
 			"active" = dungeon.active,
 			"reoccupy_in" = dungeon.reoccupy_timer ? round(timeleft(dungeon.reoccupy_timer) / (1 SECONDS)) : null,
 			"reoccupy_pending" = dungeon.reoccupy_pending,
-			"occupant" = dungeon.occupant?.name_plural,
+			"occupant" = dungeon.occupier?.name,
+			"factions" = factions,
 			"boss" = boss?.name,
 			"boss_alive" = !!(boss && boss.stat != DEAD),
 		))
@@ -61,14 +61,16 @@ GLOBAL_DATUM_INIT(dungeon_debug_panel, /datum/dungeon_debug_panel, new)
 			usr.forceMove(get_turf(target))
 			admin_log_fiscal("jumped to dungeon [dungeon.name]", "Dungeon Debug Jump")
 		if("occupy")
-			var/datum/quest_faction/faction = get_quest_faction(params["faction"])
-			if(!length(faction?.mob_types))
+			var/index = params["index"]
+			if(!isnum(index) || index < 1 || index > length(dungeon.occupying_factions))
 				return TRUE
+			var/datum/dungeon_faction/entry = dungeon.occupying_factions[index]
+			var/label = initial(entry.name)
 			dungeon.evict()
-			if(!dungeon.occupy(faction))
-				to_chat(usr, span_warning("[dungeon.name] could not be occupied by [faction.id] and is now empty."))
+			if(!dungeon.occupy(entry))
+				to_chat(usr, span_warning("[dungeon.name] could not be occupied by [label] and is now empty."))
 				return TRUE
-			admin_log_fiscal("occupied dungeon [dungeon.name] with [faction.id]", "Dungeon Debug Occupy")
+			admin_log_fiscal("occupied dungeon [dungeon.name] with [label]", "Dungeon Debug Occupy")
 		if("slay")
 			var/mob/living/boss = dungeon.boss_ref?.resolve()
 			if(!boss || boss.stat == DEAD)

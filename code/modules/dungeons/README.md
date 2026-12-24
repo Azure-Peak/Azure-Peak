@@ -18,6 +18,36 @@ There's three types:
 
 Crossing the fog wall or lever will call a proc called activate_boss_fight() which will do THINGS in the future (Offering to ghost after a delay and delaying the entrance, for examples)
 
+### Occupations
+The occupier of the dungeon is rolled by occupying_factions. Which is a weighted list of datum/dungeon_faction type. If there's more than one faction, reoccupation will not repeat the last faction. A dungeon faction has:
+- name: The name of the faction
+- faction_id: A quest faction from which it pulls mobs for guard landmarks
+- boss_types: Boss mobs, weighted. Leave it empty to use the faction's boss pool.
+
+```
+/datum/dungeon/crypt
+	occupying_factions = list(
+		/datum/dungeon_faction/crypt/lich = 40,
+		/datum/dungeon_faction/crypt/baroness = 30,
+		/datum/dungeon_faction/crypt/deadites = 30,
+	)
+
+/datum/dungeon_faction/crypt/lich
+	name = "the lich"
+	faction_id = QUEST_FACTION_STRAY_DEADITE
+	boss_types = list(/mob/living/simple_animal/hostile/boss/lich)
+
+/datum/dungeon_faction/crypt/baroness
+	name = "the baroness"
+	boss_types = list(/mob/living/simple_animal/hostile/boss/baroness)
+
+/datum/dungeon_faction/crypt/deadites
+	name = "stray deadites"
+	faction_id = QUEST_FACTION_STRAY_DEADITE
+```
+
+Hand-placed mobs will respawn every occupation as the type they were before.
+
 ### Mapping pieces
 
 | Piece | Type | In the map editor |

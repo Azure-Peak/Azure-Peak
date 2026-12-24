@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import {
   Box,
   Button,
@@ -6,6 +5,7 @@ import {
   Section,
   Stack,
   Table,
+  Tooltip,
 } from 'tgui-core/components';
 
 import { useBackend } from '../backend';
@@ -20,13 +20,13 @@ type DungeonRow = {
   reoccupy_in: number | null;
   reoccupy_pending: boolean;
   occupant: string | null;
+  factions: { value: number; displayText: string }[];
   boss: string | null;
   boss_alive: boolean;
 };
 
 type Data = {
   dungeons: DungeonRow[];
-  factions: string[];
 };
 
 const STATE_COLORS: Record<DungeonRow['state'], string> = {
@@ -49,28 +49,12 @@ const formatReoccupy = (d: DungeonRow) => {
 
 export const DungeonDebugPanel = () => {
   const { act, data } = useBackend<Data>();
-  const { dungeons, factions } = data;
-  const [faction, setFaction] = useState(factions[0] || '');
+  const { dungeons } = data;
 
   return (
     <Window width={840} height={420}>
       <Window.Content scrollable>
-        <Section
-          title="Dungeons"
-          buttons={
-            <Stack align="center">
-              <Stack.Item color="label">Occupy with</Stack.Item>
-              <Stack.Item>
-                <Dropdown
-                  width="12em"
-                  selected={faction}
-                  options={factions}
-                  onSelected={(value) => setFaction(value)}
-                />
-              </Stack.Item>
-            </Stack>
-          }
-        >
+        <Section title="Dungeons">
           <Table>
             <Table.Row header>
               <Table.Cell>Dungeon</Table.Cell>
@@ -117,12 +101,22 @@ export const DungeonDebugPanel = () => {
                       />
                     </Stack.Item>
                     <Stack.Item>
-                      <Button
-                        icon="arrows-rotate"
-                        tooltip={`Replace the boss with one from ${faction}`}
-                        disabled={!d.placed || !faction}
-                        onClick={() => act('occupy', { ref: d.ref, faction })}
-                      />
+                      <Tooltip
+                        content="Evict and occupy with one of this dungeon's factions."
+                      >
+                        <Dropdown
+                          icon="arrows-rotate"
+                          iconOnly
+                          noChevron
+                          menuWidth="18em"
+                          selected={null}
+                          options={d.factions}
+                          disabled={!d.placed || !d.factions.length}
+                          onSelected={(index) =>
+                            act('occupy', { ref: d.ref, index })
+                          }
+                        />
+                      </Tooltip>
                     </Stack.Item>
                     <Stack.Item>
                       <Button

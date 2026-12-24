@@ -1,9 +1,10 @@
 /datum/dungeon
 	var/name
 	var/list/area_types = list()
-	var/list/occupations = list()
+	var/list/occupying_factions = list()
 	var/state = DUNGEON_STATE_EMPTY
-	var/datum/quest_faction/occupant
+	var/datum/dungeon_faction/occupier
+	var/datum/quest_faction/quest_faction
 	var/obj/effect/landmark/dungeon_boss/boss_spawn
 	var/datum/weakref/boss_ref
 	var/list/guard_spawns = list()
@@ -21,8 +22,9 @@
 	for(var/area/dungeon_area as anything in GLOB.areas)
 		if(is_type_in_list(dungeon_area, area_types))
 			RegisterSignal(dungeon_area, COMSIG_AREA_ENTERED, PROC_REF(on_area_entered))
-	if(boss_spawn)
-		occupy(roll_occupant())
+	if(!boss_spawn)
+		return
+	occupy(roll_occupier())
 
 /datum/dungeon/proc/on_area_entered(area/source, atom/movable/arrived)
 	SIGNAL_HANDLER
@@ -56,14 +58,13 @@
 	if(reoccupy_pending)
 		reoccupy()
 
-/datum/dungeon/proc/roll_occupant(skip_id)
-	var/list/choices = occupations.Copy()
-	if(length(choices) > 1)
-		choices -= skip_id
+/datum/dungeon/proc/roll_occupier(skip)
+	var/list/choices = occupying_factions.Copy()
+	if(skip && length(choices) > 1)
+		choices -= skip
 	if(!length(choices))
 		return null
-	var/datum/quest_faction/picked = get_quest_faction(pickweight(choices))
-	return picked?.roll_variant()
+	return pickweight(choices)
 
 /datum/dungeon/proc/on_reoccupy_due()
 	reoccupy_timer = null
@@ -73,23 +74,27 @@
 	reoccupy()
 
 /datum/dungeon/proc/reoccupy()
-	var/skip_id = occupant?.id
+	var/skip = occupier?.type
 	evict()
-	occupy(roll_occupant(skip_id))
+	occupy(roll_occupier(skip))
 
-/datum/dungeon/proc/occupy(datum/quest_faction/faction)
-	if(!faction)
+/datum/dungeon/proc/occupy(faction_type)
+	if(!faction_type)
 		return FALSE
-	var/boss_type = pick_boss_type(faction)
+	var/datum/dungeon_faction/rolled = new faction_type()
+	var/datum/quest_faction/faction = rolled.roll_quest_faction()
+	var/boss_type = rolled.pick_boss_type(faction)
 	if(!boss_type)
 		return FALSE
 	occupation_count++
 	var/mob/living/boss = spawn_dungeon_mob(boss_type, boss_spawn)
+	if(faction)
+		spawn_guards(faction)
+	restore_mapped_mobs()
 	boss_ref = WEAKREF(boss)
 	RegisterSignals(boss, list(COMSIG_MOB_DEATH, COMSIG_PARENT_QDELETING), PROC_REF(on_boss_death))
-	spawn_guards(faction)
-	restore_mapped_mobs()
-	occupant = faction
+	occupier = rolled
+	quest_faction = faction
 	state = DUNGEON_STATE_OCCUPIED
 	boss_fight_active = FALSE
 	set_fog(TRUE)
@@ -168,25 +173,14 @@
 		if(spawned && (spawned.stat != DEAD || !spawned.mind))
 			qdel(spawned)
 	spawned_refs.Cut()
-	occupant = null
+	occupier = null
+	quest_faction = null
 	state = DUNGEON_STATE_EMPTY
 	set_fog(FALSE)
 
 /datum/dungeon/proc/set_fog(raised)
 	for(var/obj/effect/oneway/dungeon_fog/fog as anything in fog_walls)
 		fog.set_raised(raised)
-
-/datum/dungeon/proc/pick_boss_type(datum/quest_faction/faction)
-	var/boss_type = faction.pick_boss_mob_type()
-	if(boss_type)
-		return boss_type
-	var/highest_tp = 0
-	for(var/path in faction.mob_types)
-		var/tp = initial_threat_point(path)
-		if(tp > highest_tp)
-			highest_tp = tp
-			boss_type = path
-	return boss_type
 
 /datum/dungeon/proc/on_boss_death(mob/living/source)
 	SIGNAL_HANDLER
@@ -197,8 +191,8 @@
 	state = DUNGEON_STATE_CLEARED
 	set_fog(FALSE)
 	reoccupy_timer = addtimer(CALLBACK(src, PROC_REF(on_reoccupy_due)), DUNGEON_REOCCUPY_DELAY, TIMER_STOPPABLE)
-	log_game("Dungeon [name] cleared of [occupant.name_plural].")
-	message_admins("Dungeon [name] cleared of [occupant.name_plural].")
+	log_game("Dungeon [name] cleared of [occupier?.name].")
+	message_admins("Dungeon [name] cleared of [occupier?.name].")
 
 /datum/dungeon_mapped_mob
 	var/mob_type

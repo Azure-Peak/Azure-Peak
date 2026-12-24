@@ -2082,6 +2082,7 @@
 #include "code\modules\discord\toggle_notify.dm"
 #include "code\modules\droning\droning.dm"
 #include "code\modules\dungeons\dungeon_datum.dm"
+#include "code\modules\dungeons\dungeon_faction.dm"
 #include "code\modules\dungeons\dungeon_gates.dm"
 #include "code\modules\dungeons\dungeon_landmarks.dm"
 #include "code\modules\dungeons\orc_ruin.dm"
