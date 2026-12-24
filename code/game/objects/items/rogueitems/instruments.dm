@@ -28,50 +28,9 @@
 	grid_height = 64
 	grid_width = 32
 	obj_flags = UNIQUE_RENAME
-	var/greater = FALSE
-	var/datum/weakref/greater_owner
-
-/datum/intent/mace/strike/wood/instrument
-	hitsound = list('sound/misc/bonk.ogg')
-
-/obj/item/rogue/instrument/proc/make_greater(mob/living/user)
-	greater = TRUE
-	greater_owner = WEAKREF(user)
-	name = "greater [name]"
-	force = GREATER_INSTRUMENT_FORCE
-	force_wielded = GREATER_INSTRUMENT_FORCE
-	throwforce = GREATER_INSTRUMENT_FORCE
-	associated_skill = /datum/skill/combat/arcyne
-	possible_item_intents = list(/datum/intent/use, /datum/intent/mace/strike/wood/instrument)
-	gripped_intents = list(/datum/intent/use, /datum/intent/mace/strike/wood/instrument)
-	max_integrity = GREATER_INSTRUMENT_INTEGRITY
-	obj_integrity = GREATER_INSTRUMENT_INTEGRITY
-	integrity_failure = GENERIC_INTEG_FAILURE
-	update_force_dynamic()
-
-/obj/item/rogue/instrument/obj_break(damage_flag)
-	. = ..()
-	if(greater)
-		can_parry = FALSE
-
-/obj/item/rogue/instrument/obj_fix(mob/user, full_repair = TRUE)
-	. = ..()
-	if(greater)
-		can_parry = initial(can_parry)
-
-/obj/item/rogue/instrument/rmb_self(mob/user, keybind = FALSE)
-	if(greater)
-		play_instrument(user)
-		return
-	return ..()
 
 /obj/item/rogue/instrument/equipped(mob/living/user, slot)
 	. = ..()
-	if(greater)
-		var/is_owner = greater_owner?.resolve() == user
-		wdefense = is_owner ? GREATER_INSTRUMENT_WDEF : 0
-		wdefense_wbonus = is_owner ? GREATER_INSTRUMENT_WDEF_WIELDED : 0
-		update_wdefense_dynamic()
 	if(playing && user.get_active_held_item() != src)
 		playing = FALSE
 		groupplaying = FALSE
@@ -104,13 +63,10 @@
 		user.remove_status_effect(/datum/status_effect/buff/playing_music)
 
 /obj/item/rogue/instrument/attack_self(mob/living/user)
-	. = ..()
-	if(. || greater)
-		return
-	play_instrument(user)
-
-/obj/item/rogue/instrument/proc/play_instrument(mob/living/user)
 	var/stressevent = /datum/stressevent/music
+	. = ..()
+	if(.)
+		return
 	user.changeNext_move(CLICK_CD_MELEE)
 	if(playing)
 		playing = FALSE

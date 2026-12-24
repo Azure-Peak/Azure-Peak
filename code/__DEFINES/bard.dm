@@ -1,11 +1,7 @@
 #define BARD_T1 1 // Lesser Bard (Cantor, Spellsinger, Psyaltrist, etc.)
 #define BARD_T2 2 // Full Bard (Minstrel, Jester, Rogue Bard)
 
-#define GREATER_INSTRUMENT_FORCE 10
-#define GREATER_INSTRUMENT_WDEF 4
-#define GREATER_INSTRUMENT_WDEF_WIELDED 5
-#define GREATER_INSTRUMENT_INTEGRITY 150
-#define ARCYNE_NOTE_MAX_HITS 3
+#define BOLSTERING_NOTE_MAX_HITS 3
 #define BOLSTERING_NOTE_STAMINA 20
 
 // Bardic song costs
@@ -38,6 +34,7 @@
 // Rhythm picks per tier
 #define RHYTHM_PICKS_T1 0
 #define RHYTHM_PICKS_T2 2
+#define RHYTHM_PICKS_BONUS_SPELLSINGER 1
 
 // Rhythm types
 #define RHYTHM_NONE 0
