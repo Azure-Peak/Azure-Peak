@@ -27,6 +27,7 @@
 #define RHYTHM_ACTIVATION_COST 5 // Stamina cost to activate rhythm
 #define CRESCENDO_STACKS 2 // Rhythm procs needed to unlock Crescendo
 #define CRESCENDO_DECAY 45 SECONDS // Time before Crescendo stacks decay
+#define ALLEGRO_ENERGY 75
 
 // Rhythm shared cooldown group
 #define RHYTHM_SHARED_COOLDOWN "bardic_rhythm"
