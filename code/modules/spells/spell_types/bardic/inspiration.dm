@@ -30,7 +30,6 @@
 		if(BARD_T1)
 			maxaudience = 4
 			maxsongs = 2
-			H.mind?.RemoveSpell(/datum/action/cooldown/spell/projectile/vicious_mockery)
 		if(BARD_T2)
 			maxaudience = 6
 			maxsongs = 4
