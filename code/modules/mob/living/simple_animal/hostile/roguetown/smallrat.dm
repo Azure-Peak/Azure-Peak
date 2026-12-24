@@ -114,7 +114,7 @@
 		dir = pick(GLOB.cardinals)
 		step(src, dir)
 		for(var/obj/item/reagent_containers/food/snacks/S in loc)
-			if(S != src)
+			if(S != src && !istype(S, /obj/item/reagent_containers/food/snacks/smallrat))
 				qdel(S)
 				playsound(src,'sound/misc/eat.ogg', rand(30,60), TRUE)
 				if(prob(23))
