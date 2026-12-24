@@ -1,0 +1,4 @@
+author: "cartmeow"
+delete-after: True
+changes:
+  - bugfix: "missed punches no longer bypass chest limbguard"
