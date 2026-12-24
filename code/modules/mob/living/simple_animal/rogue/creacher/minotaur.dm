@@ -20,7 +20,7 @@
 	STACON = 19
 	STASTR = 16
 	STASPD = 5
-	base_intents = list(/datum/intent/simple/minotaur_unarmed)
+	base_intents = list(/datum/intent/simple/minotaur_unarmed, /datum/intent/simple/minotaur_smash)
 	botched_butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 1,
 						/obj/item/natural/hide = 1, /obj/item/natural/bundle/bone/full = 2)
 	butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 2,
@@ -79,7 +79,7 @@
 	icon_state = "MinotaurMale_Axe"
 	icon_living = "MinotaurMale_Axe"
 	icon_dead = "MinotaurMale_dead"
-	base_intents = list(/datum/intent/simple/minotaur_axe)
+	base_intents = list(/datum/intent/simple/minotaur_axe, /datum/intent/simple/minotaur_axe/heavy)
 	sweep_ability = /datum/action/cooldown/spell/telegraphed_strike/mob_ability/minotaur_sweep/axe
 	melee_damage_lower = 65
 	melee_damage_upper = 85
@@ -147,6 +147,36 @@
 	item_d_type = "stab"
 	clickcd = MINOTAUR_AXE_ATTACK_SPEED
 	cleave = /datum/cleave_pattern/horizontal_sweep
+
+/datum/intent/simple/minotaur_axe/heavy
+	name = "minotaur heavy chop"
+	icon_state = "inhack"
+	swingdelay = 1.3 SECONDS
+	swingdelay_type = SWINGDELAY_CANCEL
+	candodge = FALSE
+	canparry = FALSE
+	clickcd = 1.4 SECONDS
+	ai_reuse_cooldown = 15 SECONDS
+
+/datum/intent/simple/minotaur_smash
+	name = "minotaur smash"
+	icon_state = "insmash"
+	attack_verb = list("smashes", "stomps on", "slams")
+	animname = "strike"
+	blade_class = BCLASS_BLUNT
+	item_d_type = "blunt"
+	hitsound = list('sound/combat/hits/smashlimb (1).ogg','sound/combat/hits/smashlimb (2).ogg','sound/combat/hits/smashlimb (3).ogg')
+	chargetime = 0
+	penfactor = PEN_NONE
+	swingdelay = 1 SECONDS
+	swingdelay_type = SWINGDELAY_CANCEL
+	candodge = FALSE
+	canparry = FALSE
+	clickcd = 1.3 SECONDS
+	ai_reuse_cooldown = 15 SECONDS
+	cleave = /datum/cleave_pattern/horizontal_sweep
+	miss_text = "smashes the ground"
+	miss_sound = "bluntwooshlarge"
 
 // Dungeon-taur - Less health then normal.
 /mob/living/simple_animal/hostile/retaliate/rogue/minotaur/wounded

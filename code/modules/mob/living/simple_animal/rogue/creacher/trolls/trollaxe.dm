@@ -15,7 +15,7 @@
 	maxHealth = CAVETROLL_HEALTH
 	melee_damage_lower = 55 // More damage compared to the normal troll
 	melee_damage_upper = 70
-	base_intents = list(/datum/intent/simple/troll_axe)
+	base_intents = list(/datum/intent/simple/troll_axe, /datum/intent/simple/troll_axe/heavy)
 	attack_sound = list('sound/combat/wooshes/blunt/wooshhuge (1).ogg','sound/combat/wooshes/blunt/wooshhuge (2).ogg','sound/combat/wooshes/blunt/wooshhuge (3).ogg')
 	loot = list(/obj/item/rogueweapon/stoneaxe/woodcut/troll)
 
@@ -33,3 +33,14 @@
 	wbalance = WBALANCE_HEAVY
 	clickcd = TROLL_AXE_ATTACK_SPEED
 	cleave = /datum/cleave_pattern/horizontal_sweep
+
+/datum/intent/simple/troll_axe/heavy
+	name = "troll heavy chop"
+	icon_state = "inhack"
+	damfactor = 1.25
+	swingdelay = 1.3 SECONDS
+	swingdelay_type = SWINGDELAY_CANCEL
+	candodge = FALSE
+	canparry = FALSE
+	clickcd = 1.4 SECONDS
+	ai_reuse_cooldown = 10 SECONDS

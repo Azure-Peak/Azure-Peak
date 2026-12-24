@@ -175,6 +175,7 @@
 
 	var/swinging = FALSE
 	var/cleaving = FALSE
+	var/last_swing_stopped = FALSE
 
 	var/familiar_headshot_link = null
 	var/familiar_ooc_notes = null

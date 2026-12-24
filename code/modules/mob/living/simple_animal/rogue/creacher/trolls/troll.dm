@@ -78,9 +78,6 @@
 	var/regen_fire_lockout = 10 SECONDS
 	var/regen_blocked_until = 0
 	var/regen_stalled = FALSE
-	var/smash_cooldown = 10 SECONDS
-	var/next_smash = 0
-	var/last_swing_stopped = FALSE
 
 /mob/living/simple_animal/hostile/retaliate/rogue/troll/Initialize(mapload)
 	. = ..()
@@ -152,11 +149,11 @@
 	var/datum/intent/swipe = locate(/datum/intent/unarmed/claw/troll) in possible_a_intents
 	if(!swipe)
 		return ..()
+	var/datum/intent/smash = ready_red_swing()
+	if(smash)
+		return smash
 	if(!ishuman(target) || swipe_catches_more(swipe, target))
 		return swipe
-	var/datum/intent/smash = locate(/datum/intent/simple/troll_smash) in possible_a_intents
-	if(smash && last_swing_stopped && world.time >= next_smash)
-		return smash
 	var/datum/intent/bite = locate(/datum/intent/simple/bite/troll) in possible_a_intents
 	if(bite && !intent_gets_through(swipe, target) && intent_gets_through(bite, target))
 		return bite
@@ -181,16 +178,6 @@
 	if(d_type in ARMOR_DR_TYPES)
 		return FALSE
 	return attack.penfactor > worn.armor.getRating(d_type)
-
-/mob/living/simple_animal/hostile/retaliate/rogue/troll/AttackingTarget()
-	var/datum/intent/swung = a_intent
-	var/atom/struck = target
-	. = ..()
-	if(istype(swung, /datum/intent/simple/troll_smash))
-		next_smash = world.time + smash_cooldown
-		last_swing_stopped = FALSE
-	else if(isliving(struck))
-		last_swing_stopped = !.
 
 // these procs apply to all trolls. that being said; if you want your regular trolls to hide, USE BOG TROLLS!!
 // normal trolls DO NOT have the overrides to make these function right.
@@ -232,10 +219,12 @@
 	chargetime = 0
 	penfactor = PEN_NONE
 	damfactor = 1.25
-	swingdelay = 0.8 SECONDS
+	swingdelay = 1 SECONDS
 	swingdelay_type = SWINGDELAY_CANCEL
 	candodge = FALSE
 	canparry = FALSE
-	clickcd = TROLL_SMASH_ATTACK_SPEED
+	clickcd = 1.3 SECONDS
+	ai_reuse_cooldown = 10 SECONDS
+	cleave = /datum/cleave_pattern/horizontal_sweep
 	miss_text = "smashes the ground"
 	miss_sound = "bluntwooshlarge"

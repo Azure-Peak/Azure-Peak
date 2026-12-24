@@ -50,7 +50,10 @@
 	SEND_SIGNAL(src, COMSIG_HOSTILE_ATTACKINGTARGET, target)
 
 	if(!QDELETED(target))
-		return target.attack_animal(src)
+		var/datum/intent/swung = a_intent
+		var/atom/struck = target
+		. = target.attack_animal(src)
+		note_swing_result(swung, struck, .)
 
 /mob/living/simple_animal/hostile/proc/Aggro()
 	if(world.time >= (mob_timers["npc_chatter"] + 15 SECONDS))

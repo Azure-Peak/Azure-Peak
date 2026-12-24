@@ -38,6 +38,7 @@
 	if(forced_zone)
 		basic_mob.zone_selected = forced_zone
 	basic_mob.a_intent = basic_mob.choose_attack_intent(target)
+	basic_mob.used_intent = basic_mob.a_intent
 
 	var/atom/swing_at = resolve_swing_target(controller, basic_mob, target, target_key, hiding_target)
 	if(!swing_at)
@@ -77,7 +78,41 @@
 	return tactics.melee_reaction
 
 /mob/living/simple_animal/proc/choose_attack_intent(atom/target)
+	if(swinging && istype(a_intent, /datum/intent))
+		return a_intent
+	var/datum/intent/red = ready_red_swing()
+	if(red)
+		return red
+	var/list/plain = list()
+	var/list/fallback = list()
+	for(var/datum/intent/option in possible_a_intents)
+		if(option.is_red_swing())
+			continue
+		fallback += option
+		if(option.ai_ready())
+			plain += option
+	if(length(plain))
+		return pick(plain)
+	if(length(fallback))
+		return pick(fallback)
 	return pick(possible_a_intents)
+
+/mob/living/simple_animal/proc/ready_red_swing()
+	if(!last_swing_stopped)
+		return null
+	for(var/datum/intent/option in possible_a_intents)
+		if(option.is_red_swing() && option.ai_ready())
+			return option
+	return null
+
+/mob/living/simple_animal/proc/note_swing_result(datum/intent/swung, atom/struck, landed)
+	if(!istype(swung))
+		return
+	swung.mark_ai_used()
+	if(swung.is_red_swing())
+		last_swing_stopped = FALSE
+	else if(isliving(struck))
+		last_swing_stopped = !landed
 
 /mob/living/proc/pick_swing_target(atom/target, turf/locked_turf, atom/hiding_target)
 	var/swing_reach = used_intent?.reach || 1
