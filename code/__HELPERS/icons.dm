@@ -1539,12 +1539,6 @@ GLOBAL_LIST_INIT(freon_color_matrix, list("#2E5E69", "#60A2A8", "#A1AFB1", rgb(0
 
 GLOBAL_LIST_EMPTY(headshot_cache)
 
-/proc/get_headshot_icon(mob/living/carbon/human/target, size = 64, crop_height = 32)
-	var/headshot = get_headshot_base64(target, size, crop_height)
-	if(!headshot)
-		return ""
-	return "<img src='data:image/png;base64,[headshot]' style='width:[size]px;height:[crop_height]px;image-rendering:pixelated;'>"
-
 /proc/get_headshot_base64(mob/living/carbon/human/target, size = 64, crop_height = 32)
 	if(!target || !istype(target))
 		return null

@@ -75,6 +75,15 @@ export const frameStyle = (color: string): CSSProperties => ({
   minWidth: 0,
 });
 
+export const subTabStyle = (color: string, active: boolean): CSSProperties => ({
+  background: `color-mix(in srgb, ${color} ${active ? 35 : 10}%, transparent)`,
+  border: `1px solid ${active ? frameInk(color) : `color-mix(in srgb, ${frameInk(color)} 45%, transparent)`}`,
+  borderRadius: '3px',
+  color: tintedInk(color),
+  cursor: 'pointer',
+  padding: '3px 12px',
+});
+
 export const gridStyle = (columns: number, gap = '15px'): CSSProperties => ({
   display: 'grid',
   gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`,

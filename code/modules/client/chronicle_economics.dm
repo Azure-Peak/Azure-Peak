@@ -1,45 +1,17 @@
-GLOBAL_DATUM(economic_chronicle, /datum/economic_chronicle)
+/datum/chronicle/proc/build_economics_snapshot()
+	return list(
+		"treasury_balance" = SStreasury ? SStreasury.discretionary_fund?.balance : 0,
+		"treasury" = build_treasury_snapshot(),
+		"economy" = build_economy_snapshot(),
+		"ships" = build_ship_activity_snapshot(),
+		"buckets" = build_navigator_bucket_snapshot(),
+		"contracts" = build_contracts_snapshot(),
+		"royal_favors" = build_royal_favors_snapshot(),
+		"materials" = build_material_flow_snapshot(),
+		"crown_expenses" = build_crown_expense_snapshot(),
+	)
 
-/proc/get_economic_chronicle()
-	if(!GLOB.economic_chronicle)
-		GLOB.economic_chronicle = new /datum/economic_chronicle()
-	return GLOB.economic_chronicle
-
-/datum/economic_chronicle
-
-/datum/economic_chronicle/ui_state(mob/user)
-	return GLOB.always_state
-
-/datum/economic_chronicle/ui_status(mob/user, datum/ui_state/state)
-	if(!can_view_chronicle(user))
-		return UI_CLOSE
-	return ..()
-
-/datum/economic_chronicle/ui_interact(mob/user, datum/tgui/ui)
-	if(!can_view_chronicle(user))
-		return
-	ui = SStgui.try_update_ui(user, src, ui)
-	if(!ui)
-		ui = new(user, src, "EconomicChronicle", "Realm Economics")
-		ui.open()
-		ui.set_autoupdate(FALSE)
-	else
-		update_static_data(user, ui)
-
-/datum/economic_chronicle/ui_static_data(mob/user)
-	var/list/data = list()
-	data["treasury_balance"] = SStreasury ? SStreasury.discretionary_fund?.balance : 0
-	data["treasury"] = build_treasury_snapshot()
-	data["economy"] = build_economy_snapshot()
-	data["ships"] = build_ship_activity_snapshot()
-	data["buckets"] = build_navigator_bucket_snapshot()
-	data["contracts"] = build_contracts_snapshot()
-	data["royal_favors"] = build_royal_favors_snapshot()
-	data["materials"] = build_material_flow_snapshot()
-	data["crown_expenses"] = build_crown_expense_snapshot()
-	return data
-
-/datum/economic_chronicle/proc/build_crown_expense_snapshot()
+/datum/chronicle/proc/build_crown_expense_snapshot()
 	var/list/groups = list()
 	var/total = 0
 	for(var/mechanism in GLOB.treasury_flow_order)
@@ -68,7 +40,7 @@ GLOBAL_DATUM(economic_chronicle, /datum/economic_chronicle)
 		"total" = total,
 	)
 
-/datum/economic_chronicle/proc/build_material_flow_snapshot()
+/datum/chronicle/proc/build_material_flow_snapshot()
 	var/list/outstanding = build_material_demand_outstanding()
 	var/list/in_bucket = GLOB.material_ledger[MATERIAL_FLOW_IN]
 	var/list/out_bucket = GLOB.material_ledger[MATERIAL_FLOW_OUT]
@@ -150,7 +122,7 @@ GLOBAL_DATUM(economic_chronicle, /datum/economic_chronicle)
 		"scrap_value" = GLOB.azure_round_stats[STATS_SCRAP_MAMMONS_PAID] || 0,
 	)
 
-/datum/economic_chronicle/proc/build_treasury_snapshot()
+/datum/chronicle/proc/build_treasury_snapshot()
 	var/list/poll = list(
 		"total" = GLOB.azure_round_stats[STATS_POLL_LEVY_COLLECTED] || 0,
 		"noble" = GLOB.azure_round_stats[STATS_POLL_LEVY_NOBLE] || 0,
@@ -247,7 +219,7 @@ GLOBAL_DATUM(economic_chronicle, /datum/economic_chronicle)
 		"taxes_evaded" = GLOB.azure_round_stats[STATS_TAXES_EVADED] || 0,
 	)
 
-/datum/economic_chronicle/proc/build_economy_snapshot()
+/datum/chronicle/proc/build_economy_snapshot()
 	var/trade_exported_real = GLOB.azure_round_stats[STATS_TRADE_VALUE_EXPORTED] || 0
 	var/trade_exported_bm = GLOB.azure_round_stats[STATS_TRADE_VALUE_EXPORTED_BM] || 0
 	return list(
@@ -278,7 +250,7 @@ GLOBAL_DATUM(economic_chronicle, /datum/economic_chronicle)
 		"peddler" = GLOB.azure_round_stats[STATS_PEDDLER_REVENUE] || 0,
 	)
 
-/datum/economic_chronicle/proc/build_ship_activity_snapshot()
+/datum/chronicle/proc/build_ship_activity_snapshot()
 	var/list/realms = list()
 	var/total_hails = 0
 	if(SSmerchant_trade)
@@ -308,7 +280,7 @@ GLOBAL_DATUM(economic_chronicle, /datum/economic_chronicle)
 		"total_hails" = total_hails,
 	)
 
-/datum/economic_chronicle/proc/build_navigator_bucket_snapshot()
+/datum/chronicle/proc/build_navigator_bucket_snapshot()
 	var/list/real = list()
 	var/list/bm = list()
 	if(SSmerchant_trade)
@@ -328,7 +300,7 @@ GLOBAL_DATUM(economic_chronicle, /datum/economic_chronicle)
 		"black_market" = bm,
 	)
 
-/datum/economic_chronicle/proc/build_contracts_snapshot()
+/datum/chronicle/proc/build_contracts_snapshot()
 	return list(
 		"generated_total" = GLOB.azure_round_stats[STATS_CONTRACTS_GENERATED] || 0,
 		"generated_pool" = GLOB.azure_round_stats[STATS_CONTRACTS_GENERATED_POOL] || 0,
@@ -363,7 +335,7 @@ GLOBAL_DATUM(economic_chronicle, /datum/economic_chronicle)
 		"groups" = build_contract_axis_rows(CONTRACT_AXIS_GROUP, contract_group_order()),
 	)
 
-/datum/economic_chronicle/proc/build_contract_axis_rows(axis, list/keys)
+/datum/chronicle/proc/build_contract_axis_rows(axis, list/keys)
 	var/list/rows = list()
 	for(var/key in keys)
 		rows += list(list(
@@ -385,7 +357,7 @@ GLOBAL_DATUM(economic_chronicle, /datum/economic_chronicle)
 		))
 	return rows
 
-/datum/economic_chronicle/proc/build_royal_favors_snapshot()
+/datum/chronicle/proc/build_royal_favors_snapshot()
 	var/pledge_gen = GLOB.azure_round_stats[STATS_PLEDGE_GENERATED] || 0
 	var/pledge_con = GLOB.azure_round_stats[STATS_PLEDGE_CONSUMED] || 0
 	var/rumor_gen = GLOB.azure_round_stats[STATS_RUMOR_POINTS_GENERATED] || 0

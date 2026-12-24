@@ -1,7 +1,13 @@
 import { type CSSProperties, useState } from 'react';
 
 import { INK_SOFT, tintedInk } from '../common/parchment';
-import { CenteredEmpty, frameStyle, gridStyle, TabHeading } from './shared';
+import {
+  CenteredEmpty,
+  frameStyle,
+  gridStyle,
+  subTabStyle,
+  TabHeading,
+} from './shared';
 import type {
   ChurchSnapshot,
   DevotionPurchase,
@@ -20,15 +26,6 @@ const entryStyle: CSSProperties = {
   marginTop: '6px',
   padding: '6px 10px',
 };
-
-const patronTabStyle = (active: boolean): CSSProperties => ({
-  background: active ? '#6a5420' : '#211d14',
-  border: `1px solid ${active ? GOLD : '#61512e'}`,
-  borderRadius: '3px',
-  color: '#e8dfc7',
-  cursor: 'pointer',
-  padding: '3px 10px',
-});
 
 const BranchList = (props: { purchases: DevotionPurchase[] }) => {
   const branches = [...new Set(props.purchases.map((entry) => entry.branch))];
@@ -94,7 +91,7 @@ const DevotionSection = (props: { church: ChurchSnapshot }) => {
           {groups.map((group) => (
             <div
               key={group}
-              style={patronTabStyle(group === selected)}
+              style={subTabStyle(GOLD, group === selected)}
               onClick={() => setSelected(group)}
             >
               {group}

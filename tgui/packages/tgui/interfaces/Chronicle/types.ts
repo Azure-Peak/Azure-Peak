@@ -1,3 +1,5 @@
+import type { EconomicChronicleData } from '../EconomicChronicle/types';
+
 export type ChronicleTab =
   | 'statistics'
   | 'notables'
@@ -218,4 +220,5 @@ export type ChronicleData = {
   outlaws: OutlawsSnapshot;
   influences: InfluencesSnapshot;
   psydon_lives: boolean;
+  economics: EconomicChronicleData;
 };

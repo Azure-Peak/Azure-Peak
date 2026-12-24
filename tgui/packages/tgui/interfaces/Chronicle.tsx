@@ -5,6 +5,7 @@ import { Window } from '../layouts';
 import { BloodTollTab } from './Chronicle/BloodTollTab';
 import { ChronicleNav } from './Chronicle/ChronicleNav';
 import { ChurchTab } from './Chronicle/ChurchTab';
+import { EconomicsTab } from './Chronicle/EconomicsTab';
 import { GodsTab } from './Chronicle/GodsTab';
 import { HeroesTab } from './Chronicle/HeroesTab';
 import { InfluencesTab } from './Chronicle/InfluencesTab';
@@ -14,20 +15,7 @@ import { StatisticsTab } from './Chronicle/StatisticsTab';
 import type { ChronicleData, ChronicleTab } from './Chronicle/types';
 import { VillainsTab } from './Chronicle/VillainsTab';
 import { WhispersTab } from './Chronicle/WhispersTab';
-import { INK_FAINT, pageStyle } from './common/parchment';
-
-const WRITTEN_TABS: ChronicleTab[] = [
-  'statistics',
-  'blood_toll',
-  'church',
-  'gods',
-  'whispers',
-  'heroes',
-  'villains',
-  'notables',
-  'outlaws',
-  'influences',
-];
+import { pageStyle } from './common/parchment';
 
 export const Chronicle = () => {
   const { data } = useBackend<ChronicleData>();
@@ -54,11 +42,7 @@ export const Chronicle = () => {
               psydonLives={data.psydon_lives}
             />
           )}
-          {!WRITTEN_TABS.includes(tab) && (
-            <div style={{ textAlign: 'center', color: INK_FAINT }}>
-              This page has yet to be written.
-            </div>
-          )}
+          {tab === 'economics' && <EconomicsTab economics={data.economics} />}
         </div>
       </Window.Content>
     </Window>

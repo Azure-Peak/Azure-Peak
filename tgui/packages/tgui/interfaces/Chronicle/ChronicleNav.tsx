@@ -11,6 +11,7 @@ type NavButton = {
   border: string;
   edge: string;
   text: string;
+  solid?: boolean;
 };
 
 const TAB_BUTTONS: NavButton[] = [
@@ -106,6 +107,7 @@ const LARGE_BUTTONS: NavButton[] = [
     border: '#c43030',
     edge: '#ff5a5a',
     text: '#ffe0e0',
+    solid: true,
   },
   {
     key: 'church',
@@ -118,19 +120,29 @@ const LARGE_BUTTONS: NavButton[] = [
   },
 ];
 
+const buttonFill = (button: NavButton, color: string) => {
+  if (button.solid) {
+    return color;
+  }
+  const hue = `color-mix(in srgb, ${color} var(--p-nav-depth, 100%), ${button.edge})`;
+  return `color-mix(in srgb, ${hue} var(--p-nav-strength, 100%), var(--p-bg))`;
+};
+
 const buttonStyle = (
   button: NavButton,
   active: boolean,
   large: boolean,
 ): CSSProperties => ({
-  width: large ? '150px' : '108px',
-  padding: large ? '7px 12px' : '5px 8px',
-  background: `linear-gradient(to bottom, ${button.top}, ${button.bottom})`,
+  boxSizing: 'border-box',
+  flex: large ? '0 0 176px' : '0 1 126px',
+  minWidth: 0,
+  padding: large ? '7px 12px' : '5px 4px',
+  background: `linear-gradient(to bottom, ${buttonFill(button, button.top)}, ${buttonFill(button, button.bottom)})`,
   border: `1px solid ${button.border}`,
   borderBottom: `2px solid ${button.edge}`,
   borderRadius: '2px',
   boxShadow: '0 1px 3px rgba(0, 0, 0, 0.5)',
-  color: button.text,
+  color: button.solid ? button.text : `var(--p-nav-ink, ${button.text})`,
   cursor: 'pointer',
   letterSpacing: large ? '0.08em' : undefined,
   outline: active ? `2px solid ${INK}` : undefined,
@@ -147,7 +159,6 @@ const ButtonRow = (props: {
   <div
     style={{
       display: 'flex',
-      flexWrap: 'wrap',
       justifyContent: 'center',
       gap: '10px',
       margin: '10px 0',
