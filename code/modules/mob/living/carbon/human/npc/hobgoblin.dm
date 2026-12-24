@@ -35,6 +35,7 @@
 	name = "hoblin"
 	icon = 'icons/roguetown/mob/monster/hobgoblins.dmi'
 	icon_state = "hobgoblin"
+	MAP_LABEL("HOBGOB")
 	race = /datum/species/hobgoblin
 	gender = MALE
 	blood_toll_bucket = STATS_KILLED_GOBLINS

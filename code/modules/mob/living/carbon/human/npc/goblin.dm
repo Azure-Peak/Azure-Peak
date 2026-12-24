@@ -4,6 +4,7 @@
 
 	icon = 'icons/roguetown/mob/monster/goblins.dmi'
 	icon_state = "goblin"
+	MAP_LABEL("GOB")
 	race = /datum/species/goblin
 	gender = MALE
 	blood_toll_bucket = STATS_KILLED_GOBLINS
