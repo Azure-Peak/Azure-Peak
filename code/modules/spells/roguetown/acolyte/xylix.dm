@@ -223,7 +223,7 @@
 		H.visible_message(span_xylix("[H] kips up in a fancy display!"))
 		H.set_resting(FALSE)
 		playsound(H, 'sound/combat/wooshes/blunt/wooshmed (1).ogg', 100)
-		playsound(H, 'sound/magic/encore.ogg', 25)
+		playsound(H, 'sound/magic/encoresimple.ogg', 50)
 		cooldown_time = 90 SECONDS
 		return TRUE
 	if(H.stat == DEAD)
