@@ -1,6 +1,0 @@
-author: "BobProductive"
-delete-after: True
-changes:
-  - rscadd: "Rope by itself is now climbable without a wall"
-  - rscadd: "Added rope arrows which drop down a rope which you can climb on"
-  - rscadd: "Added a rope arrow recipe"
