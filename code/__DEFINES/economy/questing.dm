@@ -139,7 +139,7 @@
 #define QUEST_MOB_MIN_TP 10
 #define QUEST_MOB_DUST_DELAY (5 MINUTES)
 #define QUEST_HEAD_DUST_DELAY (5 SECONDS)
-#define QUEST_SPAWN_REVEAL_TIME (6 SECONDS)
+#define QUEST_SPAWN_REVEAL_TIME (10 SECONDS)
 
 #define QUEST_TP_BUDGET_KILL_EASY 35
 // Easy only rolls factions whose average mob costs at most this share of its region-scaled budget
