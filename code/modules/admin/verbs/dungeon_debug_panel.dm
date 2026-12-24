@@ -95,4 +95,7 @@ GLOBAL_DATUM_INIT(dungeon_debug_panel, /datum/dungeon_debug_panel, new)
 			deltimer(dungeon.reoccupy_timer)
 			dungeon.on_reoccupy_due()
 			admin_log_fiscal("ended the reoccupy timer of dungeon [dungeon.name]", "Dungeon Debug Reoccupy")
+		if("report")
+			dungeon.file_report()
+			admin_log_fiscal("filed a scout report for dungeon [dungeon.name]", "Dungeon Debug Report")
 	return TRUE

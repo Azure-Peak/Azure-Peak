@@ -142,6 +142,14 @@ export const DungeonDebugPanel = () => {
                         onClick={() => act('reoccupy', { ref: d.ref })}
                       />
                     </Stack.Item>
+                    <Stack.Item>
+                      <Button
+                        icon="binoculars"
+                        tooltip="File a scout report of the current state now. Skips the clear report delay."
+                        disabled={!d.placed}
+                        onClick={() => act('report', { ref: d.ref })}
+                      />
+                    </Stack.Item>
                   </Stack>
                 </Table.Cell>
               </Table.Row>

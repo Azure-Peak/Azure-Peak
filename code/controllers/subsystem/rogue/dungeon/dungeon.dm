@@ -46,6 +46,20 @@ SUBSYSTEM_DEF(dungeons)
 		dungeon.setup()
 	return ..()
 
+/datum/controller/subsystem/dungeons/proc/build_encampment_rows()
+	var/list/rows = list()
+	for(var/datum/dungeon/dungeon as anything in dungeons)
+		if(!dungeon.boss_spawn)
+			continue
+		rows += list(list(
+			"name" = dungeon.name,
+			"region" = dungeon.threat_region || "",
+			"report" = dungeon.report_state || "",
+			"holder" = dungeon.report_holder ? capitalize(dungeon.report_holder) : "",
+			"reported" = dungeon.report_state ? dungeon.report_age_label() : "",
+		))
+	return rows
+
 /datum/controller/subsystem/dungeons/proc/get_dungeon_at(atom/target)
 	var/area/target_area = get_area(target)
 	if(!target_area)

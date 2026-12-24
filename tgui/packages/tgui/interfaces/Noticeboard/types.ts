@@ -39,6 +39,14 @@ export type ScoutRegion = {
   blockades: ScoutBlockade[];
 };
 
+export type Encampment = {
+  name: string;
+  region: string;
+  report: '' | 'empty' | 'occupied' | 'cleared';
+  holder: string;
+  reported: string;
+};
+
 export type TradeOrderRequirement = {
   label: string;
   quantity: number;
@@ -145,6 +153,7 @@ export type NoticeboardData = {
   realm_name: string;
   postings: Posting[];
   scout_regions: ScoutRegion[];
+  encampments: Encampment[];
   trade_orders: TradeOrder[];
   harbor_demands: HarborDemand[];
   charters: Charter[];

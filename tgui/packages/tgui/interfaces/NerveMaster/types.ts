@@ -1,5 +1,6 @@
 import type { BooleanLike } from 'tgui-core/react';
 
+import type { Encampment } from '../Noticeboard/types';
 import type { SequestrationState } from '../StewardTrade/types';
 
 export type EconomicEvent = {
@@ -59,6 +60,7 @@ export type Data = {
   sequestration: SequestrationState;
   banditry_projection: BanditryProjection;
   blockades: BlockadeRow[];
+  encampments: Encampment[];
   events: EconomicEvent[];
   atc_loan: AtcLoanState;
 };

@@ -1,5 +1,6 @@
 /datum/dungeon/orc_ruin
 	name = "Old Ruin"
+	threat_region = THREAT_REGION_AZUREAN_COAST
 	area_types = list(/area/rogue/under/cave/orcdungeon)
 	occupying_factions = list(
 		/datum/dungeon_faction/orc_ruin/orcs = 60,

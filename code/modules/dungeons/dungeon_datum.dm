@@ -1,5 +1,6 @@
 /datum/dungeon
 	var/name
+	var/threat_region
 	var/list/area_types = list()
 	var/list/occupying_factions = list()
 	var/state = DUNGEON_STATE_EMPTY
@@ -18,6 +19,10 @@
 	var/occupation_count = 0
 	var/reoccupy_timer
 	var/reoccupy_pending = FALSE
+	var/report_state
+	var/report_holder
+	var/report_time
+	var/clear_report_timer
 
 /datum/dungeon/proc/setup()
 	for(var/area/dungeon_area as anything in GLOB.areas)
@@ -38,6 +43,8 @@
 /datum/dungeon/proc/activate()
 	active = TRUE
 	presence_timer = addtimer(CALLBACK(src, PROC_REF(check_presence)), DUNGEON_PRESENCE_CHECK, TIMER_STOPPABLE)
+	if(!clear_report_timer)
+		file_report()
 
 /datum/dungeon/proc/check_presence()
 	presence_timer = null
@@ -170,6 +177,8 @@
 	deltimer(reoccupy_timer)
 	reoccupy_timer = null
 	reoccupy_pending = FALSE
+	deltimer(clear_report_timer)
+	clear_report_timer = null
 	for(var/datum/weakref/spawned_ref as anything in spawned_refs)
 		var/mob/living/spawned = spawned_ref.resolve()
 		if(spawned && (spawned.stat != DEAD || !spawned.mind))
@@ -197,8 +206,24 @@
 	state = DUNGEON_STATE_CLEARED
 	set_fog(FALSE)
 	reoccupy_timer = addtimer(CALLBACK(src, PROC_REF(on_reoccupy_due)), DUNGEON_REOCCUPY_DELAY, TIMER_STOPPABLE)
+	clear_report_timer = addtimer(CALLBACK(src, PROC_REF(file_report)), DUNGEON_CLEAR_REPORT_DELAY, TIMER_STOPPABLE)
 	log_game("Dungeon [name] cleared of [occupier?.name].")
 	message_admins("Dungeon [name] cleared of [occupier?.name].")
+
+/datum/dungeon/proc/file_report()
+	deltimer(clear_report_timer)
+	clear_report_timer = null
+	report_state = state
+	report_holder = occupier?.name
+	report_time = world.time
+
+/datum/dungeon/proc/report_age_label()
+	var/minutes = round((world.time - report_time) / (1 MINUTES))
+	if(minutes < 1)
+		return "just now"
+	if(minutes < 60)
+		return "[minutes]m ago"
+	return "[round(minutes / 60)]h ago"
 
 /datum/dungeon_mapped_mob
 	var/mob_type
