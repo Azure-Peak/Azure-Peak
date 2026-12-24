@@ -646,7 +646,7 @@
 			playsound(src, 'sound/combat/vite.ogg', 100, FALSE, -1)
 			M.emote("superagony")
 			if(isconstruct(M))
-				M.visible_message(span_warningbig("The CASTIFICO begins to CUT and TEAR into [M]'s CHEST until the CORE is left a RUINED MESS within it's cavity. Justice has been served."))
+				M.visible_message(span_warningbig("The CASTIFICO begins to CUT and TEAR into [M]'s CHEST until the CORE is left a RUINED MESS within its cavity. Justice has been served."))
 				victim_head?.skeletonize() //Should this be the chest instead?
 				M.death()
 			else
