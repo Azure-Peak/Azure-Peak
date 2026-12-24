@@ -13,8 +13,8 @@
 							Busker gains Empath, Deceiving Meekness, and Light Step, with Expert Sneaking, Lockpicking, Climbing, and Knives (Parrying Knife).<br>\
 							Cacophonist gains a bonus rhythm pick (3 total) and song slot (5 total), with Expert Swords and Whips & Flails (Alloy-tipped whip & Arming Sword).<br>\
 							Boomwhacker gains Expert Pugilist, with Expert Unarmed and Wrestling (Knuckle dusters & Katar).<br>\
-							Chanter gains T1 miracles (slow Devotion regen), with Journeyman Holy skill.<br>\
-							Cipher gains one Minor Arcane aspect and eight Utility points."
+							Chanter gains T1 miracles (slow Devotion regen) and +1 Speed, with Journeyman Holy skill.<br>\
+							Cipher gains one Minor Arcane aspect, eight Utility points, and +1 Speed."
 	subclass_stats = list(
 		STATKEY_INT = 1,
 		STATKEY_WIL = 2,
@@ -122,10 +122,12 @@
 		),
 		"Chanter" = list(
 			"skills" = list(/datum/skill/magic/holy = SKILL_LEVEL_JOURNEYMAN),
+			"stats" = list(STATKEY_SPD = 1),
 		),
 		"Cipher" = list(
 			"traits" = list(TRAIT_ARCYNE),
 			"skills" = list(/datum/skill/magic/arcane = SKILL_LEVEL_JOURNEYMAN),
+			"stats" = list(STATKEY_SPD = 1),
 			"r_hand" = /obj/item/rogueweapon/spellbook,
 		),
 	)
