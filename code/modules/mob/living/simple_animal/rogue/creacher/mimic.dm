@@ -15,7 +15,7 @@
 	health = MIMIC_HEALTH
 	gender = NEUTER
 	mob_biotypes = NONE
-	base_intents = list(/datum/intent/simple/bite, /datum/intent/simple/bite/crunch, /datum/intent/simple/maul)
+	base_intents = list(/datum/intent/simple/bite, /datum/intent/simple/bite/crunch/committed, /datum/intent/simple/maul)
 	butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 2, /obj/effect/spawner/lootdrop/valuable_jewelry_spawner = 1)
 	see_in_dark = 6
 

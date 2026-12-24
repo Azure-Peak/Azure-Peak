@@ -32,6 +32,18 @@
 	bloods.hud = src
 	static_inventory += bloods
 
+	stamina = new /atom/movable/screen/stamina
+	stamina.hud = src
+	infodisplay += stamina
+
+	energy = new /atom/movable/screen/energy
+	energy.hud = src
+	infodisplay += energy
+
+	hsover = new /atom/movable/screen/heatstamover
+	hsover.hud = src
+	static_inventory += hsover
+
 	cmode_button = new /atom/movable/screen/cmode
 	cmode_button.hud = src
 	cmode_button.update_icon()
@@ -56,6 +68,8 @@
 	static_inventory += zone_select
 
 	update_health_indicator(owner)
+	stamina.set_meter_fill(owner.max_stamina ? 1 - owner.stamina / owner.max_stamina : 0)
+	energy.set_meter_fill(owner.max_energy ? owner.energy / owner.max_energy : 0)
 
 /datum/hud/proc/update_health_indicator(mob/living/creature)
 	if(!bloods || !creature)

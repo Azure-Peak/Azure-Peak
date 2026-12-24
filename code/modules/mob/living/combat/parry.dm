@@ -427,6 +427,8 @@
 			to_chat(src, span_warning("I'm too tired to parry!"))
 			return FALSE //crush through
 	else
+		if(!stamina_add(parrydrain))
+			return FALSE
 		if(parry_weapon)
 			playsound(get_turf(src), pick(parry_weapon.parrysound), 100, FALSE)
 		return TRUE
@@ -451,6 +453,8 @@
 			to_chat(src, span_boldwarning("I'm too tired to parry!"))
 			return FALSE
 	else
+		if(!stamina_add(parrydrain))
+			return FALSE
 		if(src.client)
 			record_round_statistic(STATS_PARRIES)
 			log_combat(src, user, "parried")

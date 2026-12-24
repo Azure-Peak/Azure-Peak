@@ -10,6 +10,10 @@
 	ai_reuse_cooldown = 8 SECONDS
 	miss_sound = "bladewooshmed"
 
+/datum/intent/simple/bite/crunch/committed
+	swingdelay = 0.8 SECONDS
+	swingdelay_type = SWINGDELAY_CANCEL
+
 /datum/intent/simple/claw/mossback/crush
 	name = "crushing claw"
 	icon_state = "incrush"

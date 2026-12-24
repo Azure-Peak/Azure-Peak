@@ -290,6 +290,8 @@
 			to_chat(src, span_info("Roll to dodge... [prob2defend]%"))
 		if(!prob(prob2defend))
 			return FALSE
+		if(!defender.stamina_add(5))
+			return FALSE
 		beast?.spend_dodge_reserve()
 	dodgecd = TRUE
 	playsound(src, 'sound/combat/dodge.ogg', 100, FALSE)

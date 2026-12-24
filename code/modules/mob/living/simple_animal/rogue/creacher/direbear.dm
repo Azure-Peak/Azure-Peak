@@ -11,7 +11,7 @@
 	pixel_x = -16
 	ambushable = FALSE
 	blood_toll_bucket = STATS_KILLED_GREATER_BEASTS
-	base_intents = list(/datum/intent/simple/bite/bear, /datum/intent/simple/bite/crunch, /datum/intent/simple/maul/sweep)
+	base_intents = list(/datum/intent/simple/bite/bear, /datum/intent/simple/bite/crunch/committed, /datum/intent/simple/maul/sweep)
 	botched_butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/bear = 1,
 									/obj/item/natural/hide = 1,
 									/obj/item/natural/fur/direbear = 1,

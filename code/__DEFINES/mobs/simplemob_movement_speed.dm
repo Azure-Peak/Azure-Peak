@@ -15,6 +15,7 @@
 #define SIMPLEMOB_RUN_MULTIPLIER 0.75
 //Applied when a player-controlled creature toggles to sneak.
 #define SIMPLEMOB_SNEAK_MULTIPLIER 1.6
+#define SIMPLEMOB_RUN_STAMINA_COST 2
 
 //Subtracted while a dryad stands on its own vines, halving its delay.
 #define DRYAD_VINE_SPEEDUP -3

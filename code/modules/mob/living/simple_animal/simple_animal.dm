@@ -246,6 +246,10 @@
 		npc_tactics = NPC_TACTICS_TRAINED
 	apply_combat_skill()
 	apply_anatomy_traits()
+	ADD_TRAIT(src, TRAIT_BREADY, TRAIT_GENERIC)
+	calculate_stamina()
+	calculate_energy()
+	energy = max_energy
 	if(length(diet))
 		food_type = feed_types(diet)
 		food_typecache = feed_typecache(diet)
@@ -1303,7 +1307,22 @@
 /mob/living/simple_animal/Move(NewLoc, Dir, step_x, step_y)
 	if(binded)
 		return FALSE
-	return ..()
+	. = ..()
+	if(. && m_intent == MOVE_INTENT_RUN && !buckled && !throwing && !pulledby)
+		stamina_add(SIMPLEMOB_RUN_STAMINA_COST)
+
+/mob/living/simple_animal/calculate_energy()
+	max_energy = STAWIL * 100
+
+/mob/living/simple_animal/update_stamina_hud()
+	if(!client || !hud_used?.stamina || stat == DEAD)
+		return
+	hud_used.stamina.set_meter_fill(max_stamina ? 1 - stamina / max_stamina : 0)
+
+/mob/living/simple_animal/update_energy_hud()
+	if(!client || !hud_used?.energy || stat == DEAD)
+		return
+	hud_used.energy.set_meter_fill(max_energy ? energy / max_energy : 0)
 
 /mob/living/simple_animal/proc/hold_still()
 	if(!ai_controller || ai_controller.has_aggro())
@@ -1337,6 +1356,9 @@
 /mob/living/simple_animal/Life()
 	. = ..()
 	if(.)
+		if(client || stamina > 0 || energy < max_energy)
+			update_energy()
+			update_stamina()
 		if(stat == CONSCIOUS && ai_controller?.ai_status == AI_STATUS_ON)
 			handle_automated_speech()
 		if(food > 0)

@@ -52,6 +52,8 @@
 	if(!QDELETED(target))
 		var/datum/intent/swung = a_intent
 		var/atom/struck = target
+		if(!swinging && isliving(struck) && istype(swung))
+			stamina_add(swung.releasedrain)
 		. = target.attack_animal(src)
 		note_swing_result(swung, struck, .)
 
