@@ -124,7 +124,6 @@ It will also call down lightning strikes from the sky, and fling people with it'
 	hitsound = "genslash"
 	penfactor = PEN_HEAVY
 	item_d_type = "slash"
-	damfactor = 40
 	candodge = TRUE
 	canparry = TRUE
 	miss_text = "slashes the air!"

@@ -52,7 +52,7 @@
 					/obj/item/bodypart,
 					/obj/item/organ)
 
-	base_intents = list(/datum/intent/unarmed/claw/troll, /datum/intent/simple/bite)
+	base_intents = list(/datum/intent/unarmed/claw/troll, /datum/intent/simple/bite/troll, /datum/intent/simple/troll_smash)
 	attack_sound = list('sound/combat/wooshes/blunt/wooshhuge (1).ogg','sound/combat/wooshes/blunt/wooshhuge (2).ogg','sound/combat/wooshes/blunt/wooshhuge (3).ogg')
 	melee_damage_lower = 40
 	melee_damage_upper = 60
@@ -78,6 +78,9 @@
 	var/regen_fire_lockout = 10 SECONDS
 	var/regen_blocked_until = 0
 	var/regen_stalled = FALSE
+	var/smash_cooldown = 10 SECONDS
+	var/next_smash = 0
+	var/last_swing_stopped = FALSE
 
 /mob/living/simple_animal/hostile/retaliate/rogue/troll/Initialize(mapload)
 	. = ..()
@@ -143,6 +146,52 @@
 	regen_stalled = TRUE
 	visible_message(span_warning("\The [src]'s wounds stop closing."))
 
+/mob/living/simple_animal/hostile/retaliate/rogue/troll/choose_attack_intent(atom/target)
+	if(swinging)
+		return a_intent
+	var/datum/intent/swipe = locate(/datum/intent/unarmed/claw/troll) in possible_a_intents
+	if(!swipe)
+		return ..()
+	if(!ishuman(target) || swipe_catches_more(swipe, target))
+		return swipe
+	var/datum/intent/smash = locate(/datum/intent/simple/troll_smash) in possible_a_intents
+	if(smash && last_swing_stopped && world.time >= next_smash)
+		return smash
+	var/datum/intent/bite = locate(/datum/intent/simple/bite/troll) in possible_a_intents
+	if(bite && !intent_gets_through(swipe, target) && intent_gets_through(bite, target))
+		return bite
+	return swipe
+
+/mob/living/simple_animal/hostile/retaliate/rogue/troll/proc/swipe_catches_more(datum/intent/swipe, atom/target)
+	var/turf/origin = get_turf(target)
+	if(!swipe.cleave || !origin)
+		return FALSE
+	for(var/turf/T in swipe.cleave.get_cleave_turfs(src, origin))
+		for(var/mob/living/L in T)
+			if(L == target || L == src || L.stat == DEAD || faction_check_mob(L))
+				continue
+			return TRUE
+	return FALSE
+
+/mob/living/simple_animal/hostile/retaliate/rogue/troll/proc/intent_gets_through(datum/intent/attack, mob/living/carbon/human/victim)
+	var/d_type = attack.item_d_type
+	var/obj/item/clothing/worn = victim.get_best_worn_armor(BODY_ZONE_CHEST, d_type)
+	if(!worn)
+		return TRUE
+	if(d_type in ARMOR_DR_TYPES)
+		return FALSE
+	return attack.penfactor > worn.armor.getRating(d_type)
+
+/mob/living/simple_animal/hostile/retaliate/rogue/troll/AttackingTarget()
+	var/datum/intent/swung = a_intent
+	var/atom/struck = target
+	. = ..()
+	if(istype(swung, /datum/intent/simple/troll_smash))
+		next_smash = world.time + smash_cooldown
+		last_swing_stopped = FALSE
+	else if(isliving(struck))
+		last_swing_stopped = !.
+
 // these procs apply to all trolls. that being said; if you want your regular trolls to hide, USE BOG TROLLS!!
 // normal trolls DO NOT have the overrides to make these function right.
 /mob/living/simple_animal/hostile/retaliate/rogue/troll/proc/hide()
@@ -163,3 +212,30 @@
 /datum/intent/unarmed/claw/troll
 	clickcd = TROLL_ATTACK_SPEED
 	penfactor = PEN_LIGHT
+	wbalance = WBALANCE_HEAVY
+	cleave = /datum/cleave_pattern/horizontal_sweep
+
+/datum/intent/simple/bite/troll
+	clickcd = TROLL_ATTACK_SPEED
+	penfactor = PEN_HEAVY
+	swingdelay = 0.5 SECONDS
+	swingdelay_type = SWINGDELAY_PENALTY
+
+/datum/intent/simple/troll_smash
+	name = "smash"
+	icon_state = "insmash"
+	attack_verb = list("smashes", "slams", "pounds")
+	animname = "strike"
+	blade_class = BCLASS_BLUNT
+	item_d_type = "blunt"
+	hitsound = list('sound/combat/hits/smashlimb (1).ogg','sound/combat/hits/smashlimb (2).ogg','sound/combat/hits/smashlimb (3).ogg')
+	chargetime = 0
+	penfactor = PEN_NONE
+	damfactor = 1.25
+	swingdelay = 0.8 SECONDS
+	swingdelay_type = SWINGDELAY_CANCEL
+	candodge = FALSE
+	canparry = FALSE
+	clickcd = TROLL_SMASH_ATTACK_SPEED
+	miss_text = "smashes the ground"
+	miss_sound = "bluntwooshlarge"

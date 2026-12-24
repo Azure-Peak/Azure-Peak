@@ -129,7 +129,7 @@
 		if(M.obj_damage)
 			. = attack_generic(M, M.obj_damage, M.melee_damage_type, damage_flag, play_soundeffect)
 		else
-			. = attack_generic(M, rand(M.melee_damage_lower,M.melee_damage_upper), M.melee_damage_type, damage_flag, play_soundeffect)
+			. = attack_generic(M, M.roll_melee_damage(), M.melee_damage_type, damage_flag, play_soundeffect)
 		if(. && !play_soundeffect)
 			playsound(src, 'sound/blank.ogg', 100, TRUE)
 

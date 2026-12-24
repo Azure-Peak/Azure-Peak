@@ -37,7 +37,7 @@
 	var/forced_zone = controller.blackboard[BB_FORCED_ATTACK_ZONE]
 	if(forced_zone)
 		basic_mob.zone_selected = forced_zone
-	basic_mob.a_intent = pick(basic_mob.possible_a_intents) //randomized intent
+	basic_mob.a_intent = basic_mob.choose_attack_intent(target)
 
 	var/atom/swing_at = resolve_swing_target(controller, basic_mob, target, target_key, hiding_target)
 	if(!swing_at)
@@ -75,6 +75,9 @@
 /mob/living/proc/npc_reaction_time()
 	var/datum/npc_tactics/tactics = get_npc_tactics()
 	return tactics.melee_reaction
+
+/mob/living/simple_animal/proc/choose_attack_intent(atom/target)
+	return pick(possible_a_intents)
 
 /mob/living/proc/pick_swing_target(atom/target, turf/locked_turf, atom/hiding_target)
 	var/swing_reach = used_intent?.reach || 1

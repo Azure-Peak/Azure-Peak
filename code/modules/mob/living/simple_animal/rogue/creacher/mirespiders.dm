@@ -204,6 +204,7 @@
 
 /datum/intent/simple/bite/mirespider_lurker
 	clickcd = MIRESPIDER_LURKER_ATTACK_SPEED
+	wbalance = WBALANCE_SWIFT
 
 /mob/living/simple_animal/hostile/rogue/mirespider_lurker/proc/add_follower(mob/living/simple_animal/hostile/retaliate/rogue/mirespider)
 	if (!(mirespider in followers))

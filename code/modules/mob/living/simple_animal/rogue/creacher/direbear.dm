@@ -82,6 +82,7 @@
 
 /datum/intent/simple/bite/bear
 	clickcd = RAT_ATTACK_SPEED	//Slightly slower than wolfs by .1
+	wbalance = WBALANCE_HEAVY
 
 /mob/living/simple_animal/hostile/retaliate/rogue/direbear/Initialize(mapload)
 	. = ..()

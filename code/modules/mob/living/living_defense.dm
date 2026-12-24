@@ -122,7 +122,14 @@
 				balance_bonus = min(balance_bonus, 4)
 
 	else
-		balance_bonus = (attacker.STASTR - 10)	// Unarmed, probably.
+		var/datum/intent/natural_intent = attacker.used_intent
+		switch(istype(natural_intent) ? natural_intent.natural_wbalance() : WBALANCE_NORMAL)
+			if(WBALANCE_HEAVY)
+				balance_bonus = (attacker.STASTR - 10) + 2
+			if(WBALANCE_SWIFT)
+				balance_bonus = min(max((attacker.STASPD - 10), (attacker.STASTR - 10)), 4)
+			else
+				balance_bonus = (attacker.STASTR - 10)	// Unarmed, probably.
 	// If our negative sharpness malus is equal or greater than the balance bonus, we neutralize them both.
 	// This is to prevent edge cases where losing sharpness would -increase- our pen damage.
 	// Fundamentally, we shouldn't be penalized via sharpness beyond what we would've gained from our stats.
@@ -576,9 +583,17 @@
 
 	var/cached_intent = M.used_intent
 	if(cached_intent)
+		var/typed_swing = FALSE
 		if(!M.cleaving)
+			if(M.used_intent.swingdelay_type != SWINGDELAY_NORMAL)
+				typed_swing = M.add_swingdelay(M.used_intent)
 			sleep(M.used_intent.swingdelay)
 		M.swinging = FALSE
+		if(typed_swing)
+			var/swing_interrupted = !M.swing_state
+			M.swing_state = FALSE
+			if(swing_interrupted)
+				return FALSE
 		if(M.a_intent != cached_intent)
 			return FALSE
 		if(QDELETED(src) || QDELETED(M))

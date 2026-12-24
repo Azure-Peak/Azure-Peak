@@ -137,6 +137,7 @@
 				prob2defend += 10
 
 	var/obj/item/attacker_weapon = attack_intent.masteritem
+	var/natural_balance = attack_intent.natural_wbalance()
 	if(attacker_weapon)
 		attacker_skill = attacker.get_wskill(attacker_weapon)
 
@@ -147,26 +148,14 @@
 		if(att_swift_capable)
 			if(!has_status_effect(/datum/status_effect/buff/weapon_binded))
 				if((attacker_weapon.wbalance == WBALANCE_SWIFT) && (user.STASPD > src.STASPD)) //enemy weapon is quick, so get a bonus based on spddiff
-					var/spdmod = ((user.STASPD - src.STASPD) * 10)
-					var/permod = ((src.STAPER - user.STAPER) * 5)
-					var/intmod = ((src.STAINT - user.STAINT) * 3)
-					var/ceilclamp = SWIFTCAP_CHEST
-					if(user.zone_selected == BODY_ZONE_CHEST)	// Attacker is targeting chest. Worst boons! INT and PER are subtracted.
-						if(permod > 0)
-							spdmod -= permod
-						if(intmod > 0)
-							spdmod -= intmod
-					else if(user.zone_selected != check_zone(user.zone_selected))	// They are targeting a precise zone. Best boons! No INT/ PER influence.
-						ceilclamp = SWIFTCAP_PRECISE
-					else if((check_zone(user.zone_selected) == user.zone_selected) && user.zone_selected != BODY_ZONE_CHEST)
-						ceilclamp = SWIFTCAP_LIMBS
-						if(permod > 0)
-							spdmod -= permod
-					prob2defend -= clamp(spdmod, 0, ceilclamp)
+					prob2defend -= swift_parry_penalty(user)
 	else
 		attacker_skill = attacker.get_skill_level(/datum/skill/combat/unarmed)
 		prob2defend -= (attacker_skill * PARRY_PER_SKILL_LEVEL)
-		if(user.STASPD > src.STASPD && !HAS_TRAIT(attacker, TRAIT_FREEBLADE)) //unarmed is inherently swift
+		if(natural_balance == WBALANCE_SWIFT)
+			if(att_swift_capable && !has_status_effect(/datum/status_effect/buff/weapon_binded) && user.STASPD > src.STASPD)
+				prob2defend -= swift_parry_penalty(user)
+		else if(natural_balance != WBALANCE_HEAVY && user.STASPD > src.STASPD && !HAS_TRAIT(attacker, TRAIT_FREEBLADE)) //unarmed is inherently swift
 			var/spdmod = ((user.STASPD - src.STASPD) * 10)
 			var/permod = ((src.STAPER - user.STAPER) * 10)
 			var/intmod = ((src.STAINT - user.STAINT) * 3)
@@ -241,9 +230,9 @@
 
 	if(parry_status)
 		if(!has_status_effect(/datum/status_effect/buff/weapon_binded))
-			if(attacker_weapon)
-				if(attacker_weapon.wbalance == WBALANCE_HEAVY && user.STASTR > src.STASTR) //enemy weapon is heavy, so get a bonus scaling on strdiff
-					drained = drained + ( attacker_weapon.wbalance * ((user.STASTR - src.STASTR) * STAM_DRAIN_PER_STR_DIFF_HEAVY_BAL) )
+			var/attack_balance = attacker_weapon ? attacker_weapon.wbalance : natural_balance
+			if(attack_balance == WBALANCE_HEAVY && user.STASTR > src.STASTR) //enemy weapon is heavy, so get a bonus scaling on strdiff
+				drained = drained + ( attack_balance * ((user.STASTR - src.STASTR) * STAM_DRAIN_PER_STR_DIFF_HEAVY_BAL) )
 	else
 		text += span_warning(" The enemy defeated my parry!")
 	if(src.client?.prefs.showrolls)
@@ -382,6 +371,24 @@
 		else
 
 			return FALSE
+
+/mob/living/proc/swift_parry_penalty(mob/living/user)
+	var/spdmod = ((user.STASPD - src.STASPD) * 10)
+	var/permod = ((src.STAPER - user.STAPER) * 5)
+	var/intmod = ((src.STAINT - user.STAINT) * 3)
+	var/ceilclamp = SWIFTCAP_CHEST
+	if(user.zone_selected == BODY_ZONE_CHEST)	// Attacker is targeting chest. Worst boons! INT and PER are subtracted.
+		if(permod > 0)
+			spdmod -= permod
+		if(intmod > 0)
+			spdmod -= intmod
+	else if(user.zone_selected != check_zone(user.zone_selected))	// They are targeting a precise zone. Best boons! No INT/ PER influence.
+		ceilclamp = SWIFTCAP_PRECISE
+	else if((check_zone(user.zone_selected) == user.zone_selected) && user.zone_selected != BODY_ZONE_CHEST)
+		ceilclamp = SWIFTCAP_LIMBS
+		if(permod > 0)
+			spdmod -= permod
+	return clamp(spdmod, 0, ceilclamp)
 
 /mob/proc/do_parry(obj/item/parry_weapon, parrydrain as num, mob/living/user, untrained_armor = FALSE)
 	if(ishuman(src))

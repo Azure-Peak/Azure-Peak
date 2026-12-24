@@ -242,13 +242,19 @@
 		next_attack_msg.Cut()
 		return TRUE
 
+/mob/living/simple_animal/proc/roll_melee_damage()
+	. = rand(melee_damage_lower, melee_damage_upper)
+	var/datum/intent/attack_intent = a_intent
+	if(istype(attack_intent))
+		. *= attack_intent.damfactor
+
 /mob/living/simple_animal/attack_animal(mob/living/simple_animal/M)
 	. = ..()
 	if(.)
 		next_attack_msg.Cut()
 		var/selzone = resolve_melee_zone(M, null, M.a_intent)
 		var/hitlim = simple_limb_hit(selzone)
-		var/damage = rand(M.melee_damage_lower, M.melee_damage_upper)
+		var/damage = M.roll_melee_damage()
 		var/haha = M.a_intent.item_d_type
 		var/armor = run_armor_check(null, haha, armor_penetration = M.a_intent.penfactor, damage = damage)
 		if(armor > 0)

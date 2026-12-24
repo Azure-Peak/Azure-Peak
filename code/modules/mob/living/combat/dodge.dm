@@ -160,6 +160,13 @@
 		if(attacker_weapon.wbalance == WBALANCE_HEAVY && defender.STASPD > attacker.STASPD) //nme weapon is slow, so its easier to dodge if we're faster
 			prob2defend = prob2defend + ( attacker_weapon.wbalance * ((attacker.STASPD - defender.STASPD) * 10) )
 		prob2defend = prob2defend - (attacker_human.get_wskill(attacker_weapon) * 10)
+	else
+		var/datum/intent/natural_intent = attacker?.used_intent
+		var/natural_balance = istype(natural_intent) ? natural_intent.natural_wbalance() : WBALANCE_NORMAL
+		if(natural_balance == WBALANCE_SWIFT && attacker.STASPD > defender.STASPD && !HAS_TRAIT(attacker, TRAIT_FREEBLADE))
+			prob2defend = prob2defend - ( natural_balance * ((attacker.STASPD - defender.STASPD) * 10) )
+		if(natural_balance == WBALANCE_HEAVY && defender.STASPD > attacker.STASPD)
+			prob2defend = prob2defend + ( natural_balance * ((attacker.STASPD - defender.STASPD) * 10) )
 	if(defender_human)
 		if(!defender_human?.check_armor_skill() || defender_human?.legcuffed)
 			defender_human.Knockdown(1)
@@ -276,6 +283,8 @@
 			prob2defend -= attacker_human.get_wskill(attacker_weapon) * SIMPLEMOB_DODGE_PER_SKILL
 		if(beast)
 			prob2defend -= beast.current_dodge_fatigue()
+		if(defender.has_status_effect(/datum/status_effect/swingdelay/penalty))
+			prob2defend -= 50
 		prob2defend = clamp(prob2defend, 5, SIMPLEMOB_DODGE_CAP)
 		if(client?.prefs.showrolls)
 			to_chat(src, span_info("Roll to dodge... [prob2defend]%"))

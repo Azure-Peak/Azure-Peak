@@ -129,6 +129,7 @@
 	canparry = TRUE
 	item_d_type = "stab"
 	clickcd = MINOTAUR_ATTACK_SPEED
+	cleave = /datum/cleave_pattern/horizontal_sweep
 
 /datum/intent/simple/minotaur_axe
 	name = "minotaur axe"
@@ -145,6 +146,7 @@
 	reach = 2
 	item_d_type = "stab"
 	clickcd = MINOTAUR_AXE_ATTACK_SPEED
+	cleave = /datum/cleave_pattern/horizontal_sweep
 
 // Dungeon-taur - Less health then normal.
 /mob/living/simple_animal/hostile/retaliate/rogue/minotaur/wounded

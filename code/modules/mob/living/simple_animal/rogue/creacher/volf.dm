@@ -14,7 +14,7 @@
 	emote_see = null
 	speak_chance = 1
 	see_in_dark = 6
-	base_intents = list(/datum/intent/simple/bite/volf)
+	base_intents = list(/datum/intent/simple/bite/volf/swift)
 	botched_butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/wolf = 1, /obj/item/alch/viscera = 1, /obj/item/alch/sinew = 1, /obj/item/natural/bone = 2)
 	butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/wolf = 2,
 						/obj/item/natural/hide = 2,
@@ -149,3 +149,6 @@
 
 /datum/intent/simple/bite/volf
 	clickcd = WOLF_ATTACK_SPEED
+
+/datum/intent/simple/bite/volf/swift
+	wbalance = WBALANCE_SWIFT

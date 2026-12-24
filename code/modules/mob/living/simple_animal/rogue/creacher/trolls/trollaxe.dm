@@ -30,3 +30,6 @@
 	penfactor = PEN_NONE
 	item_d_type = "slash"
 	swingdelay = 3
+	wbalance = WBALANCE_HEAVY
+	clickcd = TROLL_AXE_ATTACK_SPEED
+	cleave = /datum/cleave_pattern/horizontal_sweep

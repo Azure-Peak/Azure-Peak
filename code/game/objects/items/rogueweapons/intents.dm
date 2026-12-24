@@ -56,6 +56,7 @@
 	var/damfactor = 1
 	/// Multiplied armour penetration modifier.
 	var/penfactor = PEN_NONE
+	var/wbalance = WBALANCE_NORMAL
 	/// Whether the intent itself has integrity damage modifier. Used for rend.
 	var/intent_intdamage_factor = 1
 	/// Intent's demolition mod. Applied to structures / objects and shields.
@@ -934,6 +935,11 @@
 			user.changeNext_move(CLICK_CD_FAST)	// Mostly to prevent spamming the animation too heavily.
 			to_chat(M, span_green("[user] waves friendly at [M]."))
 	return
+
+/datum/intent/proc/natural_wbalance()
+	if(masteritem)
+		return WBALANCE_NORMAL
+	return wbalance
 
 /datum/intent/simple
 	miss_text = "swings at nothing"
