@@ -2,6 +2,7 @@
 
 // ─── Dragons
 #define DRAGON_HEALTH 800
+#define DRAGON_INFAMOUS_HEALTH 1200
 #define DRAGON_BROODMOTHER_HEALTH 1600
 
 // ─── Small Wildlife

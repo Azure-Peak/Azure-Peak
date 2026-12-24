@@ -80,6 +80,7 @@ GLOBAL_LIST_INIT(boss_class_titles, list(
 	BOSS_CLASS_ROGUE_MAGE = list("%N the Rogue Mage"),
 	BOSS_CLASS_GNOLL_CHAMPION = list("%N the Champion"),
 	BOSS_CLASS_MINOTAUR = list("%N the Horned One", "%N the Bull", "%N the Man-Gorer", "%N the Trampler"),
+	BOSS_CLASS_DRAKKYN = list("%N the Wyrm", "%N the Winged", "%N the Drakkyn"),
 	BOSS_CLASS_TROLL = list("%N the Skull-Splitter", "%N the Troll", "%N the Really Hungry", "Fat %N"),
 ))
 

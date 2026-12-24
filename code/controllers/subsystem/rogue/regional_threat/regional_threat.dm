@@ -139,6 +139,7 @@ SUBSYSTEM_DEF(regionthreat)
 			_infamous_target = 3,
 			_infamous_faction_weights = list(
 				QUEST_FACTION_GNOLL = 3,
+				QUEST_FACTION_DRAKKYN = 10,
 			),
 			_blockade_travel_fee = BLOCKADE_TRAVEL_FEE_MOUNTAIN
 		),

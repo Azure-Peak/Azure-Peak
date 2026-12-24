@@ -15,9 +15,6 @@
 	notorious_beast_types = list(
 		/mob/living/simple_animal/hostile/retaliate/rogue/troll/axe = 100,
 	)
-	lieutenant_mob_types = list(
-		/mob/living/simple_animal/hostile/retaliate/rogue/troll/cave = 100,
-	)
 	crime_weights = list(
 		/datum/quest_crime/beast_sheep = 10,
 		/datum/quest_crime/beast_cattle = 8,

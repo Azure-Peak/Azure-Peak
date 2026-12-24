@@ -69,12 +69,12 @@ GLOBAL_LIST_EMPTY(quest_factions)
 		.[path] = notorious_beast_types[path]
 
 /datum/quest_faction/proc/get_playable_infamous_types()
-	return playable_types_in(infamous_boss_types)
+	return infamous_boss_types
 
 /datum/quest_faction/proc/get_playable_infamous_support_types()
-	return playable_types_in(infamous_support_types)
+	return infamous_support_types
 
-// Only human bosses can be handed to a ghost
+// Only human bosses and listed beasts can be handed to a ghost
 /datum/quest_faction/proc/playable_types_in(list/roster)
 	var/list/playable = list()
 	for(var/path in roster)

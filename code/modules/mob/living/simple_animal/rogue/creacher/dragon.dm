@@ -156,6 +156,14 @@
 	var/exp_flash = 3
 	var/exp_fire = 3
 
+/mob/living/simple_animal/hostile/retaliate/rogue/dragon/infamous
+	threat_point = 85
+	boss_class = BOSS_CLASS_DRAKKYN
+	health = DRAGON_INFAMOUS_HEALTH
+	maxHealth = DRAGON_INFAMOUS_HEALTH
+	breath_ability = /datum/action/cooldown/spell/telegraphed_strike/dragons_breath/mob_ability/drakkyn/greater
+	fireball_ability = /datum/action/cooldown/spell/projectile/fireball/mob_ability/drakkyn/greater
+
 /mob/living/simple_animal/hostile/retaliate/rogue/dragon/broodmother
 	threat_point = THREAT_LEGENDARY
 	health = DRAGON_BROODMOTHER_HEALTH

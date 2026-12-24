@@ -451,6 +451,7 @@
 #define BOSS_CLASS_GNOLL_CHAMPION "gnoll_champion"
 #define BOSS_CLASS_MINOTAUR "minotaur"
 #define BOSS_CLASS_TROLL "troll"
+#define BOSS_CLASS_DRAKKYN "drakkyn"
 
 #define NOTORIOUS_BOUNTY_TRIUMPH 1
 #define NOTORIOUS_BOUNTY_ENGAGE_RANGE 10
