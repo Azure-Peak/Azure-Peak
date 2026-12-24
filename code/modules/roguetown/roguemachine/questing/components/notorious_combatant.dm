@@ -58,7 +58,7 @@
 	UnregisterSignal(parent, COMSIG_LIVING_DEATH)
 
 /datum/component/notorious_combatant/proc/take_control(mob/dead/chosen)
-	var/mob/living/carbon/human/outlaw = parent
+	var/mob/living/outlaw = parent
 	if(istype(chosen, /mob/dead/new_player))
 		var/mob/dead/new_player/N = chosen
 		N.close_spawn_windows()
@@ -104,12 +104,15 @@
 			allies += other.combatant_name
 	if(length(allies))
 		to_chat(outlaw, span_boldnotice("[english_list(allies)] fight[length(allies) == 1 ? "s" : ""] beside you."))
-	to_chat(outlaw, span_notice("Nearly all Notorious Contract target starts with a whetstone, a needle, a single alchemical vial and a waterskin. Somewhere on them. Make use of them."))
+	if(isanimal(outlaw))
+		to_chat(outlaw, span_notice("You carry no supplies. Use Mend Wounds to close your wounds and heal between fights."))
+	else
+		to_chat(outlaw, span_notice("Nearly all Notorious Contract target starts with a whetstone, a needle, a single alchemical vial and a waterskin. Somewhere on them. Make use of them."))
 	if(length(quest.rolled_crimes))
 		var/list/accusations = list()
 		for(var/crime in quest.rolled_crimes)
 			accusations += "- [capitalize(crime)]"
-		to_chat(outlaw, "[span_boldnotice("You stand accused of:")]<br>[span_notice(jointext(accusations, "<br>"))]")
+		to_chat(outlaw, "[span_boldnotice(isanimal(outlaw) ? "They say you have:" : "You stand accused of:")]<br>[span_notice(jointext(accusations, "<br>"))]")
 
 /datum/component/notorious_combatant/proc/free_from_grabs_and_stuns()
 	var/mob/living/outlaw = parent

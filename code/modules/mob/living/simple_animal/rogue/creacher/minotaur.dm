@@ -30,6 +30,7 @@
 	head_butcher = /obj/item/natural/head/minotaur
 	faction = list(FACTION_CAVES)
 	threat_point = THREAT_ELITE
+	boss_class = BOSS_CLASS_MINOTAUR
 	ambush_faction = "wildlife"
 	var/sweep_ability = /datum/action/cooldown/spell/telegraphed_strike/mob_ability/minotaur_sweep/slam
 

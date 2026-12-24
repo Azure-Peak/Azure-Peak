@@ -374,6 +374,8 @@
 #define BOSS_CLASS_PUGILIST "pugilist"
 #define BOSS_CLASS_THESPIAN "thespian"
 #define BOSS_CLASS_FALLEN_PALADIN "fallen_paladin"
+#define BOSS_CLASS_MINOTAUR "minotaur"
+#define BOSS_CLASS_TROLL "troll"
 
 #define NOTORIOUS_BOUNTY_TRIUMPH 1
 #define NOTORIOUS_BOUNTY_ENGAGE_RANGE 10

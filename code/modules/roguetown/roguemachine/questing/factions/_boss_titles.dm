@@ -27,6 +27,8 @@ GLOBAL_LIST_INIT(boss_class_titles, list(
 	BOSS_CLASS_PUGILIST = list("%N the Pugilist", "%N the Fist", "%N the Brawler", "%N the Monk"),
 	BOSS_CLASS_THESPIAN = list("%N the Thespian", "%N the Gladiator", "%N the Bronze", "%N the Pitfighter", "%N of Raneshen", "%N the Trident"),
 	BOSS_CLASS_FALLEN_PALADIN = list("%N the Fallen", "%N the Oathbreaker", "%N the Disgraced", "%N the Excommunicated", "%N the Penitent","%N the Defrocked"),
+	BOSS_CLASS_MINOTAUR = list("%N the Horned One", "%N the Bull", "%N the Man-Gorer", "%N the Trampler"),
+	BOSS_CLASS_TROLL = list("%N the Skull-Splitter", "%N the Troll", "%N the Really Hungry", "Fat %N"),
 ))
 
 GLOBAL_LIST_INIT(boss_female_only_titles, list("Matron %N"))

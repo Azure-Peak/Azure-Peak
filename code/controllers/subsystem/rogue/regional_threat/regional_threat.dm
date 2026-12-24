@@ -140,6 +140,9 @@ SUBSYSTEM_DEF(regionthreat)
 				QUEST_FACTION_LICH_DEADITE = 10,
 				QUEST_FACTION_MINOTAUR = 10,
 			),
+			_notorious_faction_weights = list(
+				QUEST_FACTION_MINOTAUR = 0,
+			),
 			_tp_budget_multiplier = 1.5,
 			_delivery_reward_multiplier = 2.0,
 			_payout_multiplier = 1.2,

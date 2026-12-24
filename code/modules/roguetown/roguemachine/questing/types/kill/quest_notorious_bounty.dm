@@ -39,6 +39,7 @@
 	var/stabilise_text = "The scroll spends the last of its magicka keeping you breathing. You come to."
 	var/staunch_text = "The scroll spends the last of its magicka staunching your wounds."
 	var/quarry_noun = "outlaw"
+	var/gang_noun = "gang"
 	var/target_title = "Notorious Bounty Target"
 	var/blood_marques_npc = 0
 	var/blood_marques_played = 0
@@ -235,6 +236,11 @@
 	if(!length(boss_pool))
 		return FALSE
 	target_mob_type = pickweight(boss_pool)
+	if(faction.quarry_noun)
+		quarry_noun = faction.quarry_noun
+		gang_noun = faction.group_word
+		hunt_warn_text = "before the [quarry_noun] escapes"
+		hunt_timeout_text = "<b>The [quarry_noun] has escaped.</b> The scroll crumbles to ash."
 	boss_gender = faction.roll_boss_gender()
 	boss_name = faction.generate_boss_name(target_mob_type, boss_gender)
 	progress_required = 1
@@ -375,6 +381,8 @@
 			break
 		lieutenant.AddComponent(/datum/component/notorious_combatant, src, null, TRUE)
 		var/datum/weakref/lieutenant_ref = WEAKREF(lieutenant)
+		if(isanimal(lieutenant))
+			rename_quest_boss(lieutenant_ref, faction.pick_boss_name())
 		lieutenant_refs += lieutenant_ref
 		addtimer(CALLBACK(src, PROC_REF(preserve_boss_corpse), lieutenant_ref), QUEST_BOSS_RENAME_DELAY)
 		spawn_lieutenant_escort(landmark, lieutenant_slot_tp - initial_threat_point(base_path))
@@ -511,7 +519,7 @@
 	var/npc_bonus = round((solo ? NOTORIOUS_BOUNTY_NPC_BONUS_SOLO : NOTORIOUS_BOUNTY_NPC_BONUS) * unfilled * takeover_bonus_mult)
 	reward_amount += npc_bonus
 	quest_scroll?.update_quest_text()
-	announce_to_bearer("<b>The [quarry_noun]'s gang arrives.</b>[npc_bonus ? " The reward for [boss_name] grows by [npc_bonus] mammon." : ""]")
+	announce_to_bearer("<b>The [quarry_noun]'s [gang_noun] arrives.</b>[npc_bonus ? " The reward for [boss_name] grows by [npc_bonus] mammon." : ""]")
 
 /datum/quest/kill/notorious_bounty/proc/spawn_lieutenant_goons(unfilled)
 	var/obj/effect/landmark/quest_spawner/landmark = pending_landmark_ref?.resolve()
@@ -557,6 +565,8 @@
 
 /datum/quest/kill/notorious_bounty/proc/name_with_class(shown_name, mob/living/outlaw)
 	var/datum/npc_archetype/archetype = get_npc_part(outlaw.npc_archetype)
+	if(isanimal(outlaw))
+		return "[shown_name] ([initial(outlaw.name)])"
 	if(!archetype?.name)
 		return shown_name
 	return "[shown_name] ([archetype.name])"
@@ -1229,7 +1239,11 @@
 /datum/quest/kill/notorious_bounty/region_faction_weights(datum/threat_region/TR)
 	. = TR.faction_weights.Copy()
 	for(var/id in TR.notorious_faction_weights)
-		.[id] = TR.notorious_faction_weights[id]
+		var/weight = TR.notorious_faction_weights[id]
+		if(weight > 0)
+			.[id] = weight
+		else
+			. -= id
 
 /datum/quest/kill/notorious_bounty/faction_fits(datum/quest_faction/F, datum/threat_region/TR)
 	return ..() && F.can_notorious && length(F.get_playable_boss_types())

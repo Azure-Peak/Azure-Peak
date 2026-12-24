@@ -3,6 +3,7 @@
 	desc = "This one seems smarter than the rest... And its axe could cut a man in two."
 	icon = 'icons/roguetown/mob/monster/trolls/troll_axe.dmi'
 	threat_point = THREAT_ELITE
+	boss_class = BOSS_CLASS_TROLL
 	perfect_butcher_results = list(
 		/obj/item/reagent_containers/food/snacks/rogue/meat/steak/troll = 5,
 		/obj/item/natural/hide = 5,
