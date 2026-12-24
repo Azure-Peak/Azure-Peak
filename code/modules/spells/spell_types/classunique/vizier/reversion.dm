@@ -37,8 +37,6 @@
 
 	spell_requirements = SPELL_REQUIRES_NO_ANTIMAGIC | SPELL_REQUIRES_HUMAN | SPELL_REQUIRES_SAME_Z
 
-	cost = 3
-
 /datum/action/cooldown/spell/vizier/reversion/cast(atom/cast_on)
 	. = ..()
 	var/mob/living/carbon/target = cast_on
@@ -49,11 +47,10 @@
 	target.adjust_fire_stacks(-100)
 	target.adjust_fire_stacks(-100, /datum/status_effect/fire_handler/fire_stacks/sunder)
 	target.adjust_fire_stacks(-100, /datum/status_effect/fire_handler/fire_stacks/divine)
-	target.adjustBruteLoss(-300)
-	target.adjustFireLoss(-300)
-	target.adjustOxyLoss(-300)
-	target.adjustToxLoss(-300)
-	target.stamina_add(-200)
+	target.adjustBruteLoss(-200)
+	target.adjustFireLoss(-200)
+	target.adjustOxyLoss(-200)
+	target.adjustToxLoss(-200)
 	target.energy_add(-600)
 
 	var/list/wCount = target.get_wounds()

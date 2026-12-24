@@ -295,11 +295,10 @@
 			),
 			"traits" = list(TRAIT_ARCYNE, TRAIT_MEDICINE_EXPERT, TRAIT_ALCHEMY_EXPERT),
 			"spells" = list(
-				/datum/action/cooldown/spell/projectile/arcyne_bolt,
-				/datum/action/cooldown/spell/blink/shadowstep/vizier,
+				/datum/action/cooldown/spell/kinetic_pulse,
 				/datum/action/cooldown/spell/vizier/restoration/lesser,
-				/datum/action/cooldown/spell/vizier/acceleration,
 				/datum/action/cooldown/spell/bestow_ward,
+				/datum/action/cooldown/spell/mending,
 				/obj/effect/proc_holder/spell/invoked/diagnose/secular,
 			),
 			"r_hand" = /obj/item/rogueweapon/woodstaff/implement,
@@ -325,7 +324,7 @@
 		if("Wandering Yogi (Vizier)")
 			to_chat(H, span_warning("A Vizier healer in training, you practiced Origin Magyck to restore body and spirit in Psydon’s name. Your work drew suspicion, and you were cast out before completing your vows, now wandering in exile with only fragments of the art."))
 			if(H.mind)
-				H.mind.setup_mage_aspects(list("ward" = TRUE, "mastery" = FALSE, "major" = 0, "minor" = 1, "utilities" = 8, "locked_aspects" = list(/datum/magic_aspect/augmentation)))
+				H.mind.setup_mage_aspects(list("ward" = TRUE, "mastery" = FALSE, "major" = 0, "minor" = 0, "utilities" = 0))
 
 /datum/advclass/foreigner/slaver
 	name = "Ranesheni Slaver"

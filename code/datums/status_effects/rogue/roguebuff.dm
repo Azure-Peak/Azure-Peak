@@ -629,7 +629,7 @@
 	H.color = "#ffda95"
 
 	if(owner.blood_volume < BLOOD_VOLUME_NORMAL)
-		owner.blood_volume = min(owner.blood_volume + (BLOOD_VOLUME_NORMAL * 0.02), BLOOD_VOLUME_NORMAL)
+		owner.blood_volume = min(owner.blood_volume + (BLOOD_VOLUME_NORMAL * 0.01), BLOOD_VOLUME_NORMAL)
 
 	// Rewind the most damaged limb.
 	if(ishuman(owner))
@@ -644,12 +644,7 @@
 		if(most_damaged)
 			var/total_damage = most_damaged.brute_dam + most_damaged.burn_dam
 			if(total_damage > 0)
-				var/brute_heal = healing_on_tick
-				var/burn_heal = healing_on_tick
-				// Additional 8% rewind of current limb damage.
-				brute_heal += most_damaged.brute_dam * 0.08
-				burn_heal += most_damaged.burn_dam * 0.08
-				most_damaged.heal_damage(brute_heal, burn_heal)
+				most_damaged.heal_damage(healing_on_tick, healing_on_tick)
 				HM.update_damage_overlays()
 
 	var/list/wCount = owner.get_wounds()
@@ -663,9 +658,6 @@
 
 	owner.adjustOrganLoss(ORGAN_SLOT_BRAIN, -healing_on_tick)
 	owner.adjustCloneLoss(-healing_on_tick, 0)
-
-	owner.stamina_add(-6)
-	owner.energy_add(9)
 
 #undef REWIND_AURA
 
