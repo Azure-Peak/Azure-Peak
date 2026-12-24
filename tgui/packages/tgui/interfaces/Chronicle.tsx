@@ -2,93 +2,39 @@ import { useState } from 'react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
+import { BloodTollTab } from './Chronicle/BloodTollTab';
+import { ChronicleNav } from './Chronicle/ChronicleNav';
+import { ChurchTab } from './Chronicle/ChurchTab';
+import { GodsTab } from './Chronicle/GodsTab';
 import { StatisticsTab } from './Chronicle/StatisticsTab';
 import type { ChronicleData, ChronicleTab } from './Chronicle/types';
-import {
-  INK_FAINT,
-  pageStyle,
-  rulerStyle,
-  subTabBarStyle,
-  subTabStyle,
-  tabBarStyle,
-  tabStyle,
-} from './common/parchment';
+import { WhispersTab } from './Chronicle/WhispersTab';
+import { INK_FAINT, pageStyle } from './common/parchment';
 
-type TabGroup = {
-  name: string;
-  tabs: { key: ChronicleTab; name: string }[];
-};
-
-const TAB_GROUPS: TabGroup[] = [
-  {
-    name: 'The Realm',
-    tabs: [
-      { key: 'statistics', name: 'Statistics' },
-      { key: 'notables', name: 'Notables' },
-      { key: 'economics', name: 'Economics' },
-    ],
-  },
-  {
-    name: 'The Gods',
-    tabs: [
-      { key: 'gods', name: 'Gods' },
-      { key: 'influences', name: 'Influences' },
-      { key: 'church', name: 'Church' },
-    ],
-  },
-  {
-    name: 'Deeds',
-    tabs: [
-      { key: 'heroes', name: 'Heroes' },
-      { key: 'villains', name: 'Villains' },
-      { key: 'outlaws', name: 'Outlaws' },
-      { key: 'blood_toll', name: 'Blood Toll' },
-    ],
-  },
-  {
-    name: 'Whispers',
-    tabs: [{ key: 'whispers', name: 'Whispers' }],
-  },
+const WRITTEN_TABS: ChronicleTab[] = [
+  'statistics',
+  'blood_toll',
+  'church',
+  'gods',
+  'whispers',
 ];
 
 export const Chronicle = () => {
   const { data } = useBackend<ChronicleData>();
   const [tab, setTab] = useState<ChronicleTab>('statistics');
-  const activeGroup =
-    TAB_GROUPS.find((group) => group.tabs.some((entry) => entry.key === tab)) ??
-    TAB_GROUPS[0];
   return (
     <Window title="The Chronicle" width={1200} height={800} theme="parchment">
       <Window.Content scrollable>
         <div style={{ ...pageStyle, padding: '10px 18px 18px 18px' }}>
-          <div style={tabBarStyle}>
-            {TAB_GROUPS.map((group) => (
-              <div
-                key={group.name}
-                style={tabStyle(group === activeGroup)}
-                onClick={() => setTab(group.tabs[0].key)}
-              >
-                {group.name}
-              </div>
-            ))}
-          </div>
-          {activeGroup.tabs.length > 1 && (
-            <div style={{ ...subTabBarStyle, justifyContent: 'center' }}>
-              {activeGroup.tabs.map((entry) => (
-                <div
-                  key={entry.key}
-                  style={subTabStyle(entry.key === tab)}
-                  onClick={() => setTab(entry.key)}
-                >
-                  {entry.name}
-                </div>
-              ))}
-            </div>
-          )}
-          <hr style={rulerStyle} />
-          {tab === 'statistics' ? (
+          <ChronicleNav tab={tab} onSelect={setTab} />
+          {tab === 'statistics' && (
             <StatisticsTab statistics={data.statistics} />
-          ) : (
+          )}
+          {tab === 'blood_toll' && <BloodTollTab toll={data.blood_toll} />}
+          {tab === 'church' && <ChurchTab church={data.church} />}
+          {tab === 'gods' && <GodsTab gods={data.gods} />}
+          {tab === 'whispers' && <WhispersTab whispers={data.whispers} />}
+          {!WRITTEN_TABS.includes(tab) && (
             <div style={{ textAlign: 'center', color: INK_FAINT }}>
               This page has yet to be written.
             </div>

@@ -3,19 +3,17 @@ import { Icon } from 'tgui-core/components';
 
 import {
   BUTTON_BG,
-  cardStyle,
   INK,
   INK_FAINT,
   SEAL_RED,
-  sectionHeaderStyle,
   tintedInk,
 } from '../common/parchment';
+import { pairStyle, rowStyle, StatList, TabHeading } from './shared';
 import type {
   FeaturedCategory,
   FeaturedEntry,
   LeadingGod,
   StatisticsSnapshot,
-  StatRow,
 } from './types';
 
 const OTHER_GROUP = 'Other';
@@ -58,37 +56,20 @@ const groupOf = (key: string) =>
     FEATURED_GROUPS[name].includes(key),
   ) ?? OTHER_GROUP;
 
-const headerStyle: CSSProperties = { ...sectionHeaderStyle, marginTop: 0 };
-
-const pairStyle: CSSProperties = {
-  display: 'grid',
-  gridTemplateColumns: '1fr 1fr',
-  columnGap: '18px',
-  alignItems: 'start',
-};
-
 const columnsStyle: CSSProperties = {
   display: 'grid',
   gridTemplateColumns: '30fr 31fr 39fr',
-  columnGap: '10px',
+  columnGap: '25px',
   alignItems: 'start',
 };
 
 const groupHeaderStyle: CSSProperties = {
   cursor: 'pointer',
-  fontWeight: 'bold',
   color: INK,
   background: BUTTON_BG,
   border: `1px solid ${INK_FAINT}`,
   borderRadius: '2px',
   padding: '1px 6px',
-};
-
-const rowStyle: CSSProperties = {
-  display: 'flex',
-  alignItems: 'center',
-  gap: '6px',
-  padding: '1px 0',
 };
 
 const CollapseMark = (props: { open: boolean }) => (
@@ -98,30 +79,25 @@ const CollapseMark = (props: { open: boolean }) => (
   />
 );
 
-const StatList = (props: { rows: StatRow[] }) => (
-  <div>
-    {props.rows.map((row) => (
-      <div key={row.label} style={rowStyle}>
-        <b style={{ flex: 1, color: tintedInk(row.color) }}>{row.label}:</b>
-        <span style={{ color: INK }}>{row.value}</span>
-      </div>
-    ))}
-  </div>
-);
-
 const LeadingGods = (props: { gods: StatisticsSnapshot['gods'] }) => {
   const { influential, reigning } = props.gods;
   const dominant = influential?.name === reigning?.name;
   const name = (god: LeadingGod) => (
-    <b style={{ color: tintedInk(god.color) }}>{god.name}</b>
+    <span style={{ color: tintedInk(god.color) }}>{god.name}</span>
   );
   return (
-    <div style={{ textAlign: 'center', margin: '6px 0 10px 0' }}>
+    <div
+      style={{
+        textAlign: 'center',
+        fontSize: '1.2em',
+        marginBottom: '18px',
+      }}
+    >
       {!influential && !reigning && (
-        <b>
+        <span>
           No <span style={{ color: SEAL_RED }}>Gods</span>, No{' '}
           <span style={{ color: SEAL_RED }}>Masters</span>
-        </b>
+        </span>
       )}
       {influential && dominant && (
         <div>The most dominant God was {name(influential)}</div>
@@ -146,7 +122,7 @@ const Leaderboard = (props: { entries: FeaturedEntry[] }) => (
         <span style={{ flex: 1, minWidth: 0, overflowWrap: 'anywhere' }}>
           {entry.name}
         </span>
-        <b>{entry.count}</b>
+        <span>{entry.count}</span>
       </div>
     ))}
   </div>
@@ -164,7 +140,6 @@ const FeaturedRow = (props: {
         style={{
           cursor: 'pointer',
           color: tintedInk(category.color),
-          fontWeight: 'bold',
           padding: '1px 0',
         }}
         onClick={onToggle}
@@ -206,8 +181,8 @@ const FeaturedCard = (props: { categories: FeaturedCategory[] }) => {
     }))
     .filter((group) => group.members.length > 0);
   return (
-    <div style={cardStyle}>
-      <div style={headerStyle}>Featured Statistics</div>
+    <div>
+      <TabHeading color="#bd1717">Featured Statistics</TabHeading>
       {groups.map((group) => {
         const open = group.name === openGroup;
         return (
@@ -248,17 +223,17 @@ export const StatisticsTab = (props: { statistics: StatisticsSnapshot }) => {
       <LeadingGods gods={gods} />
       <div style={columnsStyle}>
         <FeaturedCard categories={featured} />
-        <div style={cardStyle}>
-          <div style={headerStyle}>General Statistics</div>
+        <div>
+          <TabHeading color="#bd1717">General Statistics</TabHeading>
           <div style={pairStyle}>
             <StatList rows={general.slice(0, half)} />
             <StatList rows={general.slice(half)} />
           </div>
         </div>
-        <div style={cardStyle}>
-          <div style={headerStyle}>Census</div>
+        <div>
+          <TabHeading color="#bd1717">Census</TabHeading>
           <div style={{ marginBottom: '4px' }}>
-            <b style={{ color: tintedInk('#8f1dc0') }}>Ruler&apos;s Patron:</b>{' '}
+            <span style={{ color: tintedInk('#8f1dc0') }}>Ruler&apos;s Patron:</span>{' '}
             {census.ruler_patron}
           </div>
           <div style={pairStyle}>

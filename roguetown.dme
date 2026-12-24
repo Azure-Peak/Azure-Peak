@@ -1875,6 +1875,8 @@
 #include "code\modules\chatter\chatter.dm"
 #include "code\modules\client\border_control.dm"
 #include "code\modules\client\chronicle.dm"
+#include "code\modules\client\chronicle_deeds.dm"
+#include "code\modules\client\chronicle_gods.dm"
 #include "code\modules\client\client_colour.dm"
 #include "code\modules\client\client_defines.dm"
 #include "code\modules\client\client_procs.dm"

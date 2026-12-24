@@ -50,6 +50,88 @@ export type StatisticsSnapshot = {
   featured: FeaturedCategory[];
 };
 
+export type CountRow = {
+  label: string;
+  value: number;
+};
+
+export type TollGroup = {
+  label: string;
+  color: string;
+  total: number;
+  rows: CountRow[];
+};
+
+export type BloodTollSnapshot = {
+  grade: {
+    grade: string;
+    copy: string;
+    color: string;
+  };
+  grand_total: number;
+  capita: number;
+  per_capita: number;
+  foes: TollGroup[];
+  wilds: TollGroup;
+  notorious: TollGroup[];
+  notorious_plays: number[];
+  notorious_average: number;
+  livestock: number;
+};
+
+export type DevotionPurchase = {
+  name: string;
+  group: string | null;
+  branch: string;
+  time: string;
+};
+
+export type VicarElection = {
+  started: string;
+  status: string;
+  winner: string | null;
+  tie: boolean;
+  candidates: {
+    name: string;
+    votes: number;
+    withdrawn: boolean;
+  }[];
+};
+
+export type ChurchSnapshot = {
+  path: string | null;
+  groups: string[];
+  purchases: DevotionPurchase[];
+  elections: VicarElection[];
+  favor_total: number;
+  favor_sources: CountRow[];
+};
+
+export type GodsSnapshot = {
+  interventions: {
+    name: string;
+    desc: string;
+  }[];
+  rankings: {
+    name: string;
+    color: string;
+    points: number;
+  }[];
+  event_tracks: {
+    name: string;
+    events: CountRow[];
+  }[];
+};
+
+export type WhispersSnapshot = {
+  last_words: string[];
+  prayers: string[];
+};
+
 export type ChronicleData = {
   statistics: StatisticsSnapshot;
+  blood_toll: BloodTollSnapshot;
+  church: ChurchSnapshot;
+  gods: GodsSnapshot;
+  whispers: WhispersSnapshot;
 };

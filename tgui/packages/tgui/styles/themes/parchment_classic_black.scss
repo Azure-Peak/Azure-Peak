@@ -77,9 +77,10 @@
   .TitleBar__title {
     font-family: var(--p-title-font);
     color: var(--p-title);
-    font-size: 16px;
-    letter-spacing: 1px;
-    font-weight: bold;
+    font-size: 18px;
+    letter-spacing: normal;
+    font-weight: normal;
+    text-transform: none;
   }
 
   .TitleBar__close {
@@ -99,13 +100,15 @@
 
   .Section__title {
     color: var(--p-title);
-    letter-spacing: 1px;
-    font-weight: bold;
+    letter-spacing: normal;
+    font-weight: normal;
     border-bottom: 1px solid rgba(123, 83, 83, 0.55);
   }
 
   .Section__titleText {
     font-family: var(--p-title-font);
+    letter-spacing: normal;
+    text-transform: none;
   }
 
   .Button {

@@ -13,7 +13,7 @@ GLOBAL_DATUM(chronicle, /datum/chronicle)
 	return check_rights_for(user.client, R_ADMIN) || check_rights_for(user.client, R_DEBUG)
 
 /datum/chronicle
-	var/list/cached_statistics
+	var/list/cached_sections = list()
 
 /datum/chronicle/ui_state(mob/user)
 	return GLOB.always_state
@@ -36,7 +36,7 @@ GLOBAL_DATUM(chronicle, /datum/chronicle)
 
 /datum/chronicle/ui_static_data(mob/user)
 	var/list/data = list()
-	var/list/statistics = get_statistics_snapshot()
+	var/list/statistics = get_section("statistics")
 	var/list/visible_featured = list()
 	for(var/list/category as anything in statistics["featured"])
 		if(category["admin_only"] && !user.client?.holder)
@@ -48,20 +48,38 @@ GLOBAL_DATUM(chronicle, /datum/chronicle)
 		"census" = statistics["census"],
 		"featured" = visible_featured,
 	)
+	data["blood_toll"] = get_section("blood_toll")
+	data["church"] = get_section("church")
+	data["gods"] = get_section("gods")
+	data["whispers"] = get_section("whispers")
 	return data
 
-/datum/chronicle/proc/get_statistics_snapshot()
-	if(cached_statistics)
-		return cached_statistics
-	var/list/snapshot = list(
+/datum/chronicle/proc/get_section(section)
+	if(cached_sections[section])
+		return cached_sections[section]
+	var/list/snapshot
+	switch(section)
+		if("statistics")
+			snapshot = build_statistics_snapshot()
+		if("blood_toll")
+			snapshot = build_blood_toll_snapshot()
+		if("church")
+			snapshot = build_church_snapshot()
+		if("gods")
+			snapshot = build_gods_snapshot()
+		if("whispers")
+			snapshot = build_whispers_snapshot()
+	if(SSticker.current_state == GAME_STATE_FINISHED)
+		cached_sections[section] = snapshot
+	return snapshot
+
+/datum/chronicle/proc/build_statistics_snapshot()
+	return list(
 		"gods" = build_leading_gods_snapshot(),
 		"general" = build_general_snapshot(),
 		"census" = build_census_snapshot(),
 		"featured" = build_featured_snapshot(),
 	)
-	if(SSticker.current_state == GAME_STATE_FINISHED)
-		cached_statistics = snapshot
-	return snapshot
 
 /datum/chronicle/proc/stat_row(label, color, list/stat_keys)
 	var/total = 0
