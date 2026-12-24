@@ -59,8 +59,9 @@
 	///Protected vars can only be called by things of the same type *or subtypes*.
 	#define VAR_PROTECTED var/SpacemanDMM_protected
 
-	///Editor only icon and text for a mapped type. Run tools/map_labels/build.py after changing one.
+	/// Labels for icon and text for the mob. Format is "FACTION - ROLE". Building will draw the icons automatically.
 	#define MAP_LABEL(X) icon = 'icons/map_icons/npcs.dmi'; icon_state = X
+	#include "../../tools/map_labels/missing_labels.dm"
 #else
 	#define RETURN_TYPE(X)
 	#define SHOULD_CALL_PARENT(X)
