@@ -872,4 +872,4 @@
 	mix_sound = 'sound/items/fillbottle.ogg'
 	id = /datum/reagent/consumable/ethanol/xylix_spice
 	results = list(/datum/reagent/consumable/ethanol/xylix_spice = 2)
-	required_reagents = list(/datum/reagent/consumable/juice/orange = 1, /datum/reagent/consumable/ethanol/sazdistal = 1, /datum/reagent/consumable/allspice = 1)
+	required_reagents = list(/datum/reagent/consumable/juice/orange = 1, /datum/reagent/consumable/ethanol/sazdistal = 1, /datum/reagent/allspice = 1)
