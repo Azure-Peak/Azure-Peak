@@ -154,7 +154,7 @@
 	prioritize_turfs = TRUE
 
 /datum/rmb_intent/swift/special_attack(mob/living/user, atom/target)
-	if(!ishuman(user) || user.IsImmobilized() || user.IsStun() || !(user.mobility_flags & MOBILITY_STAND) || user.stat != DEAD || user.grabbedby)
+	if(!ishuman(user) || user.IsImmobilized() || user.IsStun() || !(user.mobility_flags & MOBILITY_STAND) || user.stat == DEAD || user.grabbedby)
 		return
 
 	if(user.has_status_effect(/datum/status_effect/debuff/markedstepcd))
