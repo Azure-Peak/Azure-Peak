@@ -16,10 +16,12 @@
 	possible_mmb_intents = list(INTENT_SPECIAL, INTENT_JUMP, INTENT_KICK, INTENT_BITE)
 
 /mob/living/carbon/human/species/goblin/npc
+	MAP_LABEL("GOB")
 	ai_controller = /datum/ai_controller/human_npc
 	dodgetime = 30
 
 /mob/living/carbon/human/species/goblin/siege //Slightly smarter varient for players in seiges, meant to last longer than the regular horde's masses + can do specials to make it worth a midround threat
+	MAP_LABEL("GOB - SIEGE")
 	npc_archetype = /datum/npc_archetype/goblin/siege
 
 /mob/living/carbon/human/species/goblin/siege/after_creation()
@@ -30,6 +32,7 @@
 	real_name = "goblin soldier"
 
 /mob/living/carbon/human/species/goblin/npc/siege //Slightly smarter varient for sieges
+	MAP_LABEL("GOB - SIEGE")
 	ai_controller = /datum/ai_controller/human_npc
 	setparrytime = 30 //More competent than their lobotomised counterparts and can parry
 	a_intent = INTENT_HELP
@@ -53,68 +56,89 @@
 	ambush_faction = "goblins"
 
 /mob/living/carbon/human/species/goblin/npc/archer
+	MAP_LABEL("GOB - ARC")
 	threat_point = THREAT_LOW
 	npc_archetype = /datum/npc_archetype/goblin/archer
 
 /mob/living/carbon/human/species/goblin/npc/slinger
+	MAP_LABEL("GOB - SLING")
 	threat_point = THREAT_LOW
 	npc_archetype = /datum/npc_archetype/goblin/slinger
 
 /mob/living/carbon/human/species/goblin/npc/archer/cave
+	MAP_LABEL("CAVEGOB - ARC")
 	race = /datum/species/goblin/cave
 /mob/living/carbon/human/species/goblin/npc/archer/sea
+	MAP_LABEL("SEAGOB - ARC")
 	race = /datum/species/goblin/sea
 /mob/living/carbon/human/species/goblin/npc/archer/moon
+	MAP_LABEL("MOONGOB - ARC")
 	npc_archetype = /datum/npc_archetype/goblin/archer/moon
 	race = /datum/species/goblin/moon
 /mob/living/carbon/human/species/goblin/npc/archer/hell
+	MAP_LABEL("HELLGOB - ARC")
 	npc_archetype = /datum/npc_archetype/goblin/archer/hell
 	race = /datum/species/goblin/hell
 
 /mob/living/carbon/human/species/goblin/npc/slinger/cave
+	MAP_LABEL("CAVEGOB - SLING")
 	race = /datum/species/goblin/cave
 /mob/living/carbon/human/species/goblin/npc/slinger/sea
+	MAP_LABEL("SEAGOB - SLING")
 	race = /datum/species/goblin/sea
 /mob/living/carbon/human/species/goblin/npc/slinger/moon
+	MAP_LABEL("MOONGOB - SLING")
 	npc_archetype = /datum/npc_archetype/goblin/slinger/moon
 	race = /datum/species/goblin/moon
 /mob/living/carbon/human/species/goblin/npc/slinger/hell
+	MAP_LABEL("HELLGOB - SLING")
 	npc_archetype = /datum/npc_archetype/goblin/slinger/hell
 	race = /datum/species/goblin/hell
 
 /mob/living/carbon/human/species/goblin/npc/bomber/cave
+	MAP_LABEL("CAVEGOB - BOMB")
 	race = /datum/species/goblin/cave
 /mob/living/carbon/human/species/goblin/npc/bomber/sea
+	MAP_LABEL("SEAGOB - BOMB")
 	race = /datum/species/goblin/sea
 /mob/living/carbon/human/species/goblin/npc/bomber/moon
+	MAP_LABEL("MOONGOB - BOMB")
 	npc_archetype = /datum/npc_archetype/goblin/bomber/moon
 	race = /datum/species/goblin/moon
 /mob/living/carbon/human/species/goblin/npc/bomber/hell
+	MAP_LABEL("HELLGOB - BOMB")
 	npc_archetype = /datum/npc_archetype/goblin/bomber/hell
 	race = /datum/species/goblin/hell
 
 /mob/living/carbon/human/species/goblin/npc/bomber/lieutenant
+	MAP_LABEL("GOB - BOMB LT")
 	threat_point = THREAT_MODERATE + THREAT_CASTER_PREMIUM
 	npc_archetype = /datum/npc_archetype/goblin/bomber/lieutenant
 /mob/living/carbon/human/species/goblin/npc/bomber/lieutenant/sea
+	MAP_LABEL("SEAGOB - BOMB LT")
 	race = /datum/species/goblin/sea
 /mob/living/carbon/human/species/goblin/npc/bomber/lieutenant/moon
+	MAP_LABEL("MOONGOB - BOMB LT")
 	npc_archetype = /datum/npc_archetype/goblin/bomber/lieutenant/moon
 	race = /datum/species/goblin/moon
 /mob/living/carbon/human/species/goblin/npc/bomber/lieutenant/hell
+	MAP_LABEL("HELLGOB - BOMB LT")
 	npc_archetype = /datum/npc_archetype/goblin/bomber/lieutenant/hell
 	race = /datum/species/goblin/hell
 
 /mob/living/carbon/human/species/goblin/hell
+	MAP_LABEL("HELLGOB")
 	npc_archetype = /datum/npc_archetype/goblin/warrior/hell
 	name = "hell goblin"
 	race = /datum/species/goblin/hell
 
 /mob/living/carbon/human/species/goblin/npc/hell
+	MAP_LABEL("HELLGOB")
 	npc_archetype = /datum/npc_archetype/goblin/warrior/hell
 	race = /datum/species/goblin/hell
 
 /mob/living/carbon/human/species/goblin/npc/ambush/hell
+	MAP_LABEL("HELLGOB")
 	npc_archetype = /datum/npc_archetype/goblin/warrior/hell
 	race = /datum/species/goblin/hell
 
@@ -128,14 +152,17 @@
 	H.visible_message("<span class='blue'>Infernal dust falls from [H]!</span>")
 
 /mob/living/carbon/human/species/goblin/cave
+	MAP_LABEL("CAVEGOB")
 	npc_archetype = null // Player goblin job spawns into this type, it brings its own stats and gear
 	name = "cave goblin"
 	race = /datum/species/goblin/cave
 
 /mob/living/carbon/human/species/goblin/npc/cave
+	MAP_LABEL("CAVEGOB")
 	race = /datum/species/goblin/cave
 
 /mob/living/carbon/human/species/goblin/npc/ambush/cave
+	MAP_LABEL("CAVEGOB")
 	threat_point = THREAT_TRASH
 	race = /datum/species/goblin/cave
 
@@ -144,13 +171,16 @@
 	raceicon = "goblin_cave"
 
 /mob/living/carbon/human/species/goblin/sea
+	MAP_LABEL("SEAGOB")
 	name = "sea goblin"
 	race = /datum/species/goblin/sea
 /mob/living/carbon/human/species/goblin/npc/sea
+	MAP_LABEL("SEAGOB")
 	threat_point = THREAT_TRASH
 	ambush_faction = "goblins"
 	race = /datum/species/goblin/sea
 /mob/living/carbon/human/species/goblin/npc/ambush/sea
+	MAP_LABEL("SEAGOB")
 	threat_point = THREAT_TRASH
 	race = /datum/species/goblin/sea
 /datum/species/goblin/sea
@@ -158,13 +188,16 @@
 	id = "goblin_sea"
 
 /mob/living/carbon/human/species/goblin/moon
+	MAP_LABEL("MOONGOB")
 	npc_archetype = /datum/npc_archetype/goblin/warrior/moon
 	name = "moon goblin"
 	race = /datum/species/goblin/moon
 /mob/living/carbon/human/species/goblin/npc/moon
+	MAP_LABEL("MOONGOB")
 	npc_archetype = /datum/npc_archetype/goblin/warrior/moon
 	race = /datum/species/goblin/moon
 /mob/living/carbon/human/species/goblin/npc/ambush/moon
+	MAP_LABEL("MOONGOB")
 	npc_archetype = /datum/npc_archetype/goblin/warrior/moon
 	threat_point = THREAT_TRASH
 	race = /datum/species/goblin/moon
@@ -459,6 +492,7 @@
 	//Upto is nessessary so latejoin goblins on raids don't have EXPERT SKILLS WHAAAAAAAAAT
 
 /mob/living/carbon/human/species/goblin/npc/bomber
+	MAP_LABEL("GOB - BOMB")
 	name = "goblin pyromancer"
 	threat_point = THREAT_MODERATE
 	npc_archetype = /datum/npc_archetype/goblin/bomber
@@ -470,6 +504,7 @@
 	real_name = "goblin pyromancer"
 
 /mob/living/carbon/human/species/goblin/npc/brickomancer
+	MAP_LABEL("GOB - BRICK")
 	name = "goblin brickomancer"
 	threat_point = THREAT_LOW
 	npc_archetype = /datum/npc_archetype/goblin/brickomancer
@@ -481,17 +516,22 @@
 	real_name = "goblin brickomancer"
 
 /mob/living/carbon/human/species/goblin/npc/brickomancer/cave
+	MAP_LABEL("CAVEGOB - BRICK")
 	race = /datum/species/goblin/cave
 /mob/living/carbon/human/species/goblin/npc/brickomancer/sea
+	MAP_LABEL("SEAGOB - BRICK")
 	race = /datum/species/goblin/sea
 /mob/living/carbon/human/species/goblin/npc/brickomancer/moon
+	MAP_LABEL("MOONGOB - BRICK")
 	npc_archetype = /datum/npc_archetype/goblin/brickomancer/moon
 	race = /datum/species/goblin/moon
 /mob/living/carbon/human/species/goblin/npc/brickomancer/hell
+	MAP_LABEL("HELLGOB - BRICK")
 	npc_archetype = /datum/npc_archetype/goblin/brickomancer/hell
 	race = /datum/species/goblin/hell
 
 /mob/living/carbon/human/species/goblin/npc/knifomancer
+	MAP_LABEL("GOB - KNIFE")
 	name = "goblin knifomancer"
 	threat_point = THREAT_LOW
 	npc_archetype = /datum/npc_archetype/goblin/knifomancer
@@ -503,17 +543,22 @@
 	real_name = "goblin knifomancer"
 
 /mob/living/carbon/human/species/goblin/npc/knifomancer/cave
+	MAP_LABEL("CAVEGOB - KNIFE")
 	race = /datum/species/goblin/cave
 /mob/living/carbon/human/species/goblin/npc/knifomancer/sea
+	MAP_LABEL("SEAGOB - KNIFE")
 	race = /datum/species/goblin/sea
 /mob/living/carbon/human/species/goblin/npc/knifomancer/moon
+	MAP_LABEL("MOONGOB - KNIFE")
 	npc_archetype = /datum/npc_archetype/goblin/knifomancer/moon
 	race = /datum/species/goblin/moon
 /mob/living/carbon/human/species/goblin/npc/knifomancer/hell
+	MAP_LABEL("HELLGOB - KNIFE")
 	npc_archetype = /datum/npc_archetype/goblin/knifomancer/hell
 	race = /datum/species/goblin/hell
 
 /mob/living/carbon/human/species/goblin/npc/magos
+	MAP_LABEL("GOB - MAGE")
 	name = "goblin magos"
 	threat_point = THREAT_MODERATE
 	npc_archetype = /datum/npc_archetype/goblin/magos
@@ -525,13 +570,17 @@
 	real_name = "goblin magos"
 
 /mob/living/carbon/human/species/goblin/npc/magos/cave
+	MAP_LABEL("CAVEGOB - MAGE")
 	race = /datum/species/goblin/cave
 /mob/living/carbon/human/species/goblin/npc/magos/sea
+	MAP_LABEL("SEAGOB - MAGE")
 	race = /datum/species/goblin/sea
 /mob/living/carbon/human/species/goblin/npc/magos/moon
+	MAP_LABEL("MOONGOB - MAGE")
 	npc_archetype = /datum/npc_archetype/goblin/magos/moon
 	race = /datum/species/goblin/moon
 /mob/living/carbon/human/species/goblin/npc/magos/hell
+	MAP_LABEL("HELLGOB - MAGE")
 	npc_archetype = /datum/npc_archetype/goblin/magos/hell
 	race = /datum/species/goblin/hell
 

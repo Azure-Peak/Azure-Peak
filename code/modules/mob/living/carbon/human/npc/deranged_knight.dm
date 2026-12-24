@@ -5,6 +5,7 @@
  */
 
 /mob/living/carbon/human/species/human/northern/deranged_knight
+	MAP_LABEL("DKNIGHT")
 	ai_controller = /datum/ai_controller/human_npc
 	d_intent = INTENT_PARRY
 	faction = list(FACTION_DUNDEAD)
@@ -112,37 +113,45 @@
 */
 
 /mob/living/carbon/human/species/human/northern/highwayman/dk_goon
+	MAP_LABEL("HWYMAN - DK GOON")
 	faction = list(FACTION_DUNDEAD)
 
 /mob/living/carbon/human/species/human/northern/deranged_knight/zizo
+	MAP_LABEL("DKNIGHT - ZIZO")
 	npc_archetype = /datum/npc_archetype/deranged_knight/zizo
 	preset_lines = "zizo"
 	boss_class = BOSS_CLASS_ZIZITE
 
 /mob/living/carbon/human/species/human/northern/deranged_knight/zizo_heavy
+	MAP_LABEL("DKNIGHT - ZIZO HV")
 	npc_archetype = /datum/npc_archetype/deranged_knight/zizo_heavy
 	preset_lines = "zizo"
 	boss_class = BOSS_CLASS_ZIZITE
 
 /mob/living/carbon/human/species/human/northern/deranged_knight/graggar
+	MAP_LABEL("DKNIGHT - GRAG")
 	npc_archetype = /datum/npc_archetype/deranged_knight/graggar
 	preset_lines = "graggar"
 	boss_class = BOSS_CLASS_GRAGGARITE
 
 /mob/living/carbon/human/species/human/northern/deranged_knight/graggar_heavy
+	MAP_LABEL("DKNIGHT - GRAG HV")
 	npc_archetype = /datum/npc_archetype/deranged_knight/graggar_heavy
 	preset_lines = "graggar"
 	boss_class = BOSS_CLASS_GRAGGARITE
 
 /mob/living/carbon/human/species/human/northern/deranged_knight/matthios
+	MAP_LABEL("DKNIGHT - MATT")
 	npc_archetype = /datum/npc_archetype/deranged_knight/matthios_heavy
 	preset_lines = "matthios"
 
 /mob/living/carbon/human/species/human/northern/deranged_knight/baotha
+	MAP_LABEL("DKNIGHT - BAOTHA")
 	d_intent = INTENT_DODGE
 	npc_archetype = /datum/npc_archetype/deranged_knight/baotha
 	preset_lines = "baotha"
 
 /mob/living/carbon/human/species/human/northern/deranged_knight/hedgeknight
+	MAP_LABEL("DKNIGHT - HEDGE")
 	npc_archetype = /datum/npc_archetype/deranged_knight/hedgeknight
 	preset_lines = "hedgeknight"

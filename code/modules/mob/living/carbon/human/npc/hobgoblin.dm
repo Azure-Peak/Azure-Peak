@@ -176,6 +176,7 @@
 
 
 /mob/living/carbon/human/species/hobgoblin/npc
+	MAP_LABEL("HOBGOB")
 	ai_controller = /datum/ai_controller/human_npc
 	dodgetime = 20
 

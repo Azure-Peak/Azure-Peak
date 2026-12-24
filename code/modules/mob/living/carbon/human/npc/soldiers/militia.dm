@@ -1,4 +1,5 @@
 /mob/living/carbon/human/species/human/northern/militia
+	MAP_LABEL("MILITIA")
 	npc_archetype = /datum/npc_archetype/militia
 	ai_controller = /datum/ai_controller/human_npc
 	d_intent = INTENT_PARRY
@@ -11,6 +12,7 @@
 /mob/living/carbon/human/species/human/northern/militia/guard
 
 /mob/living/carbon/human/species/human/northern/militia/deserter
+	MAP_LABEL("MILITIA - DESERT")
 	npc_archetype = /datum/npc_archetype/militia/deserter
 	threat_point = THREAT_MODERATE
 	ambush_faction = "bandits"

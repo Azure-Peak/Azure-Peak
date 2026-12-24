@@ -12,6 +12,7 @@
 #define DOPPEL_MIRROR_EQUAL 0
 
 /mob/living/carbon/human/species/human/northern/doppelganger
+	MAP_LABEL("DOPPEL")
 	ai_controller = /datum/ai_controller/human_npc
 	faction = list(FACTION_FAE)
 	ambushable = FALSE
@@ -92,6 +93,7 @@
 	ambush_faction = "bandits"
 
 /mob/living/carbon/human/species/human/northern/doppelganger/equal
+	MAP_LABEL("DOPPEL - EQUAL")
 	threat_point = THREAT_ELITE
 	boss_class = BOSS_CLASS_DOPPELGANGER
 	mirror_offset = DOPPEL_MIRROR_EQUAL
