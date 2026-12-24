@@ -2917,8 +2917,8 @@ GLOBAL_LIST_INIT(sight_trait_signals, build_sight_trait_signals())
 	return TRUE
 
 /// Marks a freshly-spawned mob as belonging to a contract/quest: strips its head bounty so it
-/// can't be farmed at a HEADEATER, and arranges for the corpse to dust shortly after death.
-/mob/living/proc/mark_contract_spawned(dust_corpse = TRUE)
+/// can't be farmed at a HEADEATER unless head_bounty is set, and arranges for the corpse to dust shortly after death.
+/mob/living/proc/mark_contract_spawned(dust_corpse = TRUE, head_bounty = FALSE)
 	ADD_TRAIT(src, TRAIT_CONTRACT_SPAWNED, CONTRACT_SPAWN_TRAIT)
 	ADD_TRAIT(src, TRAIT_ZOMBIE_IMMUNE, CONTRACT_SPAWN_TRAIT)
 	ADD_TRAIT(src, TRAIT_UNLYCKERABLE, CONTRACT_SPAWN_TRAIT)
@@ -2926,8 +2926,10 @@ GLOBAL_LIST_INIT(sight_trait_signals, build_sight_trait_signals())
 	ADD_TRAIT(src, TRAIT_UNCONVERTIBLE, CONTRACT_SPAWN_TRAIT)
 	AddComponent(/datum/component/contract_spawn, dust_corpse)
 
-/mob/living/carbon/mark_contract_spawned(dust_corpse = TRUE)
+/mob/living/carbon/mark_contract_spawned(dust_corpse = TRUE, head_bounty = FALSE)
 	. = ..()
+	if(head_bounty)
+		return
 	var/obj/item/bodypart/head/head = get_bodypart(BODY_ZONE_HEAD)
 	if(istype(head))
 		head.no_head_bounty = TRUE

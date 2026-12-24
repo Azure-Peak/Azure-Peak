@@ -41,6 +41,8 @@ GLOBAL_DATUM_INIT(dungeon_debug_panel, /datum/dungeon_debug_panel, new)
 			"state" = dungeon.state,
 			"placed" = !!dungeon.boss_spawn,
 			"active" = dungeon.active,
+			"reoccupy_in" = dungeon.reoccupy_timer ? round(timeleft(dungeon.reoccupy_timer) / (1 SECONDS)) : null,
+			"reoccupy_pending" = dungeon.reoccupy_pending,
 			"occupant" = dungeon.occupant?.name_plural,
 			"boss" = boss?.name,
 			"boss_alive" = !!(boss && boss.stat != DEAD),

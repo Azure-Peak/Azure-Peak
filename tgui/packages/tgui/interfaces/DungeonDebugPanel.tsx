@@ -17,6 +17,8 @@ type DungeonRow = {
   state: 'empty' | 'occupied' | 'cleared';
   placed: boolean;
   active: boolean;
+  reoccupy_in: number | null;
+  reoccupy_pending: boolean;
   occupant: string | null;
   boss: string | null;
   boss_alive: boolean;
@@ -33,13 +35,25 @@ const STATE_COLORS: Record<DungeonRow['state'], string> = {
   cleared: 'good',
 };
 
+const formatReoccupy = (d: DungeonRow) => {
+  if (d.reoccupy_pending) {
+    return 'when empty';
+  }
+  if (d.reoccupy_in === null) {
+    return '-';
+  }
+  const minutes = Math.floor(d.reoccupy_in / 60);
+  const seconds = d.reoccupy_in % 60;
+  return `${minutes}:${seconds.toString().padStart(2, '0')}`;
+};
+
 export const DungeonDebugPanel = () => {
   const { act, data } = useBackend<Data>();
   const { dungeons, factions } = data;
   const [faction, setFaction] = useState(factions[0] || '');
 
   return (
-    <Window width={760} height={420}>
+    <Window width={840} height={420}>
       <Window.Content scrollable>
         <Section
           title="Dungeons"
@@ -62,6 +76,7 @@ export const DungeonDebugPanel = () => {
               <Table.Cell>Dungeon</Table.Cell>
               <Table.Cell>State</Table.Cell>
               <Table.Cell>Active</Table.Cell>
+              <Table.Cell>Reoccupy</Table.Cell>
               <Table.Cell>Occupant</Table.Cell>
               <Table.Cell>Boss</Table.Cell>
               <Table.Cell collapsing>Actions</Table.Cell>
@@ -76,6 +91,9 @@ export const DungeonDebugPanel = () => {
                 </Table.Cell>
                 <Table.Cell color={d.active ? 'good' : 'label'}>
                   {d.active ? 'yes' : 'no'}
+                </Table.Cell>
+                <Table.Cell color={d.reoccupy_pending ? 'average' : undefined}>
+                  {formatReoccupy(d)}
                 </Table.Cell>
                 <Table.Cell>{d.occupant || '-'}</Table.Cell>
                 <Table.Cell>

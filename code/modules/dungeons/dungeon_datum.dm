@@ -12,6 +12,9 @@
 	var/boss_fight_active = FALSE
 	var/active = FALSE
 	var/presence_timer
+	var/occupation_count = 0
+	var/reoccupy_timer
+	var/reoccupy_pending = FALSE
 
 /datum/dungeon/proc/setup()
 	for(var/area/dungeon_area as anything in GLOB.areas)
@@ -49,12 +52,29 @@
 	active = FALSE
 	deltimer(presence_timer)
 	presence_timer = null
+	if(reoccupy_pending)
+		reoccupy()
 
-/datum/dungeon/proc/roll_occupant()
-	if(!length(occupations))
+/datum/dungeon/proc/roll_occupant(skip_id)
+	var/list/choices = occupations.Copy()
+	if(length(choices) > 1)
+		choices -= skip_id
+	if(!length(choices))
 		return null
-	var/datum/quest_faction/picked = get_quest_faction(pickweight(occupations))
+	var/datum/quest_faction/picked = get_quest_faction(pickweight(choices))
 	return picked?.roll_variant()
+
+/datum/dungeon/proc/on_reoccupy_due()
+	reoccupy_timer = null
+	if(active)
+		reoccupy_pending = TRUE
+		return
+	reoccupy()
+
+/datum/dungeon/proc/reoccupy()
+	var/skip_id = occupant?.id
+	evict()
+	occupy(roll_occupant(skip_id))
 
 /datum/dungeon/proc/occupy(datum/quest_faction/faction)
 	if(!faction)
@@ -62,9 +82,10 @@
 	var/boss_type = pick_boss_type(faction)
 	if(!boss_type)
 		return FALSE
+	occupation_count++
 	var/mob/living/boss = spawn_dungeon_mob(boss_type, boss_spawn)
 	boss_ref = WEAKREF(boss)
-	RegisterSignal(boss, COMSIG_MOB_DEATH, PROC_REF(on_boss_death))
+	RegisterSignals(boss, list(COMSIG_MOB_DEATH, COMSIG_PARENT_QDELETING), PROC_REF(on_boss_death))
 	spawn_guards(faction)
 	occupant = faction
 	state = DUNGEON_STATE_OCCUPIED
@@ -101,6 +122,8 @@
 /datum/dungeon/proc/spawn_dungeon_mob(mob_type, atom/spawn_point)
 	var/mob/living/spawned = new mob_type(get_turf(spawn_point))
 	claim_mob(spawned)
+	if(occupation_count > 1)
+		spawned.mark_contract_spawned(head_bounty = TRUE)
 	spawned_refs += WEAKREF(spawned)
 	return spawned
 
@@ -117,11 +140,14 @@
 /datum/dungeon/proc/evict()
 	var/mob/living/boss = boss_ref?.resolve()
 	if(boss)
-		UnregisterSignal(boss, COMSIG_MOB_DEATH)
+		UnregisterSignal(boss, list(COMSIG_MOB_DEATH, COMSIG_PARENT_QDELETING))
 	boss_ref = null
+	deltimer(reoccupy_timer)
+	reoccupy_timer = null
+	reoccupy_pending = FALSE
 	for(var/datum/weakref/spawned_ref as anything in spawned_refs)
 		var/mob/living/spawned = spawned_ref.resolve()
-		if(spawned && spawned.stat != DEAD)
+		if(spawned && (spawned.stat != DEAD || !spawned.mind))
 			qdel(spawned)
 	spawned_refs.Cut()
 	occupant = null
@@ -146,11 +172,12 @@
 
 /datum/dungeon/proc/on_boss_death(mob/living/source)
 	SIGNAL_HANDLER
-	UnregisterSignal(source, COMSIG_MOB_DEATH)
+	UnregisterSignal(source, list(COMSIG_MOB_DEATH, COMSIG_PARENT_QDELETING))
 	complete()
 
 /datum/dungeon/proc/complete()
 	state = DUNGEON_STATE_CLEARED
 	set_fog(FALSE)
+	reoccupy_timer = addtimer(CALLBACK(src, PROC_REF(on_reoccupy_due)), DUNGEON_REOCCUPY_DELAY, TIMER_STOPPABLE)
 	log_game("Dungeon [name] cleared of [occupant.name_plural].")
 	message_admins("Dungeon [name] cleared of [occupant.name_plural].")

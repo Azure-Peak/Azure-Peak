@@ -769,9 +769,10 @@
 		head.scale_butchering_quality(head_quality)
 	gib()
 
-/mob/living/simple_animal/mark_contract_spawned(dust_corpse = TRUE)
+/mob/living/simple_animal/mark_contract_spawned(dust_corpse = TRUE, head_bounty = FALSE)
 	. = ..()
-	head_butcher = null
+	if(!head_bounty)
+		head_butcher = null
 
 /mob/living/proc/butcher_summary(botch_count, normal_count, perfect_count, botch_chance, perfect_chance)
 	var/list/parts = list()
