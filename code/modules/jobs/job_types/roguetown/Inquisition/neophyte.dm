@@ -164,7 +164,7 @@
 			"desc" = "Fists, Knuckledusters or Katar",
 		),
 		"Confessor" = list(
-			"desc" = "Slurbow & Seax",
+			"desc" = "Slurbow & Dagger",
 			"skills" = list(/datum/skill/combat/crossbows = SKILL_LEVEL_JOURNEYMAN),
 			"r_hand" = /obj/item/rogueweapon/huntingknife/idagger/steel/silver,
 			"backl" = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/slurbow,
@@ -177,8 +177,8 @@
 			"beltl" = /obj/item/quiver/bolt/standard,
 		),
 		"Psyaltrist" = list(
-			"desc" = "Instrument & Seax",
-			"skills" = list(/datum/skill/misc/music = SKILL_LEVEL_EXPERT),
+			"desc" = "Instrument & Dagger",
+			"skills" = list(/datum/skill/misc/music = SKILL_LEVEL_EXPERT), // so they can upload custom songs
 			"beltl" = /obj/item/rogueweapon/huntingknife/idagger/steel,
 		),
 	)
