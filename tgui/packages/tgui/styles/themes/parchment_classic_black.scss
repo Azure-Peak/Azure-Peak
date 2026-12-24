@@ -1,0 +1,158 @@
+@use 'azure_base' as *;
+
+.theme-parchment-classic-black:root {
+  @include azure-theme((
+    'base':            #000000,
+    'base-light':      #000000,
+    'base-dark':       #000000,
+    'section':         rgba(123, 83, 83, 0.10),
+    'section-title':   #ae3636,
+    'text':            #a89391,
+    'label':           #897472,
+    'accent':          rgba(123, 83, 83, 0.45),
+    'accent-bright':   #7b5353,
+    'border':          rgba(123, 83, 83, 0.45),
+    'btn-text':        #a89391,
+    'btn-selected':    rgba(174, 54, 54, 0.40),
+    'btn-disabled':    #5e5959,
+    'scrollbar-thumb': #4a2e2e,
+    'glow':            rgba(174, 54, 54, 0.08),
+    'link':            #a06c6c,
+    'link-visited':    #a06c6c,
+    'link-hover':      #eac0b9,
+  ), '../assets/azure_default/topbar_red.svg');
+
+  --font-family: 'Pterra';
+  --p-font-family: 'Pterra', 'Lora', Georgia, serif;
+
+  --p-font-tiny: 13px;
+  --p-font-small: 13px;
+  --p-font-body: 14px;
+  --p-font-lead: 14px;
+  --p-font-title: 16px;
+  --p-font-head: 18px;
+
+  --p-title: #ae3636;
+  --p-title-font: 'Pterra', Georgia, serif;
+
+  --p-bg: #000000;
+  --p-bg-deep: #0d0808;
+  --p-bg-shadow: #2a1a1a;
+  --p-ink: #a89391;
+  --p-ink-soft: #897472;
+  --p-ink-faint: #9e6d6d;
+  --p-tint-min: 0.62;
+  --p-tint-max: 1;
+  --p-tint-chroma: 0.4;
+  --p-seal-red: #cf5050;
+  --p-seal-red-soft: #c24a4a;
+  --p-seal-green: #5f9a55;
+  --p-seal-blue: #5f86b8;
+  --p-seal-amber: #d09000;
+  --p-button-bg: rgba(123, 83, 83, 0.14);
+  --p-tab-active-bg: rgba(174, 54, 54, 0.28);
+  --p-card-bg: rgba(123, 83, 83, 0.08);
+  --p-card-shadow: rgba(0, 0, 0, 0.60);
+  --p-banner-bg: rgba(174, 54, 54, 0.22);
+  --p-banner-bg-soft: rgba(174, 54, 54, 0.12);
+  --p-badge-text: #ffffff;
+
+  &, .Window, .Layout, .Layout__content, .Window__rest, .Window__content,
+  .Window__contentPadding {
+    background: #000000 !important;
+    background-image: none !important;
+  }
+
+  .Window__contentPadding {
+    margin: 0;
+    height: 100%;
+  }
+
+  .TitleBar {
+    background-color: #000000;
+    border-bottom: 2px solid #161616;
+    box-shadow: none;
+  }
+
+  .TitleBar__title {
+    font-family: var(--p-title-font);
+    color: var(--p-title);
+    font-size: 16px;
+    letter-spacing: 1px;
+    font-weight: bold;
+  }
+
+  .TitleBar__close {
+    color: #7b5353;
+
+    &:hover {
+      color: #eac0b9;
+      background-color: rgba(174, 54, 54, 0.30);
+    }
+  }
+
+  .Section {
+    background: rgba(123, 83, 83, 0.08);
+    border: 1px solid rgba(123, 83, 83, 0.40);
+    box-shadow: none;
+  }
+
+  .Section__title {
+    color: var(--p-title);
+    letter-spacing: 1px;
+    font-weight: bold;
+    border-bottom: 1px solid rgba(123, 83, 83, 0.55);
+  }
+
+  .Section__titleText {
+    font-family: var(--p-title-font);
+  }
+
+  .Button {
+    border-color: #7b5353;
+    background: rgba(123, 83, 83, 0.14);
+    color: #a89391;
+    box-shadow: none;
+
+    &:hover {
+      border-color: #ae3636;
+      background: rgba(174, 54, 54, 0.22);
+      color: #eac0b9;
+      box-shadow: none;
+    }
+
+    &:active {
+      box-shadow: inset 1px 1px 3px rgba(0, 0, 0, 0.75);
+    }
+  }
+
+  .LabeledList__label {
+    color: #897472;
+  }
+
+  .LabeledList__content {
+    color: #a89391;
+  }
+
+  .Input {
+    background-color: #0d0808;
+    border: 2px solid #7b5353;
+    outline: 1px solid rgba(0, 0, 0, 0.6);
+    color: #eac0b9;
+
+    &:focus-within {
+      border-color: #ae3636;
+      box-shadow: 0 0 5px rgba(174, 54, 54, 0.45);
+    }
+  }
+
+  .Input__input::placeholder,
+  .Input input::placeholder {
+    color: rgba(137, 116, 114, 0.70);
+  }
+
+  .toc-link:hover {
+    text-decoration: underline;
+    color: #eac0b9;
+  }
+}

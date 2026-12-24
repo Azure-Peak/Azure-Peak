@@ -12,7 +12,6 @@ import {
   subTabStyle,
   tabBarStyle,
   tabStyle,
-  titleStyle,
 } from './common/parchment';
 
 type TabGroup = {
@@ -59,10 +58,9 @@ export const Chronicle = () => {
     TAB_GROUPS.find((group) => group.tabs.some((entry) => entry.key === tab)) ??
     TAB_GROUPS[0];
   return (
-    <Window title="The Chronicle" width={1100} height={800} theme="parchment">
+    <Window title="The Chronicle" width={1200} height={800} theme="parchment">
       <Window.Content scrollable>
         <div style={{ ...pageStyle, padding: '10px 18px 18px 18px' }}>
-          <div style={titleStyle}>The Chronicle</div>
           <div style={tabBarStyle}>
             {TAB_GROUPS.map((group) => (
               <div
