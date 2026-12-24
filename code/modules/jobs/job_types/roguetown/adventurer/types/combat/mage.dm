@@ -350,7 +350,7 @@
 			"spells" = list(/datum/action/cooldown/spell/conjure_instrument),
 			"r_hand" = /obj/item/rogueweapon/sword/sabre,
 			"beltr" = /obj/item/rogueweapon/scabbard/sword,
-			"desc" = "Two minor aspects of your choice, except Autowardry and Aegiscraft, and 8 Utility Points.",
+			"desc" = "Two minor aspects of your choice and 8 Utility Points.",
 		),
 		"Song of Magick and Melody" = list(
 			"traits" = list(TRAIT_ARCYNE),
@@ -359,27 +359,13 @@
 				/datum/action/cooldown/spell/conjure_instrument/greater,
 				/datum/action/cooldown/spell/projectile/arcyne_bolt/arcyne_note,
 			),
-			"desc" = "Your Greater Instrument will parry well but is not a very useful melee weapon. And you gain Arcyne Note, which allows you to perform ranged magickal attack or support. Your minor aspects are always locked to Allowardry and Augmentation. You have 8 Utility Points.",
+			"desc" = "Your Greater Instrument will parry well but is not a very useful melee weapon. And you gain Arcyne Note, which allows you to perform ranged magickal attack or support. Two minor aspects of your choice and 8 Utility Points.",
 		),
 	)
 
 /datum/class_choice/spellsinger_song/apply(mob/living/carbon/human/H, datum/outfit/outfit, option)
 	..()
-	if(!H.mind)
-		return
-	switch(option)
-		if("Song of Sword and Magick")
-			H.mind.setup_mage_aspects(list("mastery" = FALSE, "major" = 0, "minor" = 2, "utilities" = 8, "ward" = TRUE, "allowed_minors" = list(
-				/datum/magic_aspect/artifice,
-				/datum/magic_aspect/illusion,
-				/datum/magic_aspect/allowardry,
-				/datum/magic_aspect/battlewardry,
-				/datum/magic_aspect/augmentation,
-				/datum/magic_aspect/hearthcraft,
-				/datum/magic_aspect/hex,
-			)))
-		if("Song of Magick and Melody")
-			H.mind.setup_mage_aspects(list("mastery" = FALSE, "major" = 0, "minor" = 2, "utilities" = 8, "ward" = TRUE, "locked_aspects" = list(/datum/magic_aspect/allowardry, /datum/magic_aspect/augmentation)))
+	H.mind?.setup_mage_aspects(list("mastery" = FALSE, "major" = 0, "minor" = 2, "utilities" = 8, "ward" = TRUE))
 
 /datum/advclass/mage/spellfist
 	name = "Spellfist"
