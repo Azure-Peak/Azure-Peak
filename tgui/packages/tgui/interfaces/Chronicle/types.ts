@@ -177,6 +177,35 @@ export type OutlawsSnapshot = {
   posters: OutlawPoster[];
 };
 
+export type InfluenceRow = {
+  label: string;
+  count: number | string;
+  influence: number;
+};
+
+export type FaithBlock = {
+  name: string;
+  color: string;
+  total: number;
+  rows: InfluenceRow[];
+};
+
+export type GodInfluence = {
+  name: string;
+  rows: InfluenceRow[];
+  bonus: number;
+  total: number;
+};
+
+export type InfluencesSnapshot = {
+  dominant_faith: string;
+  dominant_color: string;
+  faiths: FaithBlock[];
+  psydon: InfluenceRow[];
+  ten: GodInfluence[];
+  inhumen: GodInfluence[];
+};
+
 export type ChronicleData = {
   statistics: StatisticsSnapshot;
   blood_toll: BloodTollSnapshot;
@@ -187,4 +216,6 @@ export type ChronicleData = {
   villains: VillainsSnapshot;
   notables: NotablesSnapshot;
   outlaws: OutlawsSnapshot;
+  influences: InfluencesSnapshot;
+  psydon_lives: boolean;
 };

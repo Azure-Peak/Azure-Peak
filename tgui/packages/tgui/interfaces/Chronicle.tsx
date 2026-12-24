@@ -7,6 +7,7 @@ import { ChronicleNav } from './Chronicle/ChronicleNav';
 import { ChurchTab } from './Chronicle/ChurchTab';
 import { GodsTab } from './Chronicle/GodsTab';
 import { HeroesTab } from './Chronicle/HeroesTab';
+import { InfluencesTab } from './Chronicle/InfluencesTab';
 import { NotablesTab } from './Chronicle/NotablesTab';
 import { OutlawsTab } from './Chronicle/OutlawsTab';
 import { StatisticsTab } from './Chronicle/StatisticsTab';
@@ -25,6 +26,7 @@ const WRITTEN_TABS: ChronicleTab[] = [
   'villains',
   'notables',
   'outlaws',
+  'influences',
 ];
 
 export const Chronicle = () => {
@@ -46,6 +48,12 @@ export const Chronicle = () => {
           {tab === 'villains' && <VillainsTab villains={data.villains} />}
           {tab === 'notables' && <NotablesTab notables={data.notables} />}
           {tab === 'outlaws' && <OutlawsTab outlaws={data.outlaws} />}
+          {tab === 'influences' && (
+            <InfluencesTab
+              influences={data.influences}
+              psydonLives={data.psydon_lives}
+            />
+          )}
           {!WRITTEN_TABS.includes(tab) && (
             <div style={{ textAlign: 'center', color: INK_FAINT }}>
               This page has yet to be written.

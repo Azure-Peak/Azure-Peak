@@ -56,6 +56,8 @@ GLOBAL_DATUM(chronicle, /datum/chronicle)
 	data["villains"] = get_section("villains")
 	data["notables"] = get_section("notables")
 	data["outlaws"] = get_section("outlaws")
+	data["influences"] = get_section("influences")
+	data["psydon_lives"] = psydon_lives_for(user)
 	return data
 
 /datum/chronicle/proc/get_section(section)
@@ -81,6 +83,8 @@ GLOBAL_DATUM(chronicle, /datum/chronicle)
 			snapshot = build_notables_snapshot()
 		if("outlaws")
 			snapshot = build_outlaws_snapshot()
+		if("influences")
+			snapshot = build_influences_snapshot()
 	if(SSticker.current_state == GAME_STATE_FINISHED)
 		cached_sections[section] = snapshot
 	return snapshot
