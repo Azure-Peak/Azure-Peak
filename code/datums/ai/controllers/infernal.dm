@@ -32,3 +32,16 @@
 		/datum/ai_planning_subtree/basic_melee_attack_subtree/spaced,
 		/datum/ai_planning_subtree/simple_self_recovery,
 	)
+
+/datum/ai_controller/infernal/caster
+
+	planning_subtrees = list(
+		/datum/ai_planning_subtree/aggro_find_target,
+		/datum/ai_planning_subtree/attack_obstacle_in_path,
+
+		/datum/ai_planning_subtree/spell_rotation,
+
+		/datum/ai_planning_subtree/spacing/ranged/caster,
+		/datum/ai_planning_subtree/basic_melee_attack_subtree/spaced,
+		/datum/ai_planning_subtree/simple_self_recovery,
+	)

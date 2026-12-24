@@ -24,7 +24,7 @@
 	mob_biotypes = MOB_ORGANIC|MOB_BEAST
 	health = 800
 	maxHealth = 800
-	threat_point = 80
+	threat_point = THREAT_ELITE_PLUS
 	melee_damage_lower = 55
 	melee_damage_upper = 80
 	environment_smash = ENVIRONMENT_SMASH_STRUCTURES

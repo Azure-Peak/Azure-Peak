@@ -26,6 +26,9 @@
 		/mob/living/simple_animal/hostile/retaliate/rogue/infernal/watcher = 60,
 		/mob/living/carbon/human/species/goblin/npc/large/hell = 40,
 	)
+	notorious_beast_types = list(
+		/mob/living/simple_animal/hostile/retaliate/rogue/infernal/watcher = 60,
+	)
 	lieutenant_swaps = list(
 		/mob/living/carbon/human/species/goblin/npc/bomber/hell = /mob/living/carbon/human/species/goblin/npc/bomber/lieutenant/hell,
 	)
