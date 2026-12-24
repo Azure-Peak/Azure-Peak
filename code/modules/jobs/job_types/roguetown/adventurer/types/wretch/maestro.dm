@@ -13,8 +13,8 @@
 							Busker gains Empath, Deceiving Meekness, and Light Step, with Expert Sneaking, Lockpicking, Climbing, and Knives (Parrying Knife).<br>\
 							Cacophonist gains a bonus rhythm pick (3 total) and song slot (5 total), with Expert Swords and Whips & Flails (Alloy-tipped whip & Arming Sword).<br>\
 							Boomwhacker gains Expert Pugilist, with Expert Unarmed and Wrestling (Knuckle dusters & Katar).<br>\
-							Chanter gains T1 miracles (slow Devotion regen) and +1 Speed, with Journeyman Holy skill.<br>\
-							Cipher gains two Minor Arcane aspects, eight Utility points, Arcyne Ward, Bolstering Note, Arcyne Forge, Conjure Instrument, and +1 Speed."
+							Chanter gains T1 miracles (slow Devotion regen) and +1 Speed, with Journeyman Holy skill and a choice of Dagger or Sabre (Journeyman Swords).<br>\
+							Cipher gains two Minor Arcane aspects, eight Utility points, Arcyne Ward, Bolstering Note, Arcyne Forge, Conjure Instrument, and +1 Speed, with a choice of Dagger or Sabre (Journeyman Swords)."
 	subclass_stats = list(
 		STATKEY_INT = 1,
 		STATKEY_WIL = 2,
@@ -38,6 +38,7 @@
 	subclass_choices = list(
 		/datum/class_choice/maestro_instrument,
 		/datum/class_choice/maestro_genre,
+		/datum/class_choice/maestro_weapon,
 	)
 
 /datum/outfit/job/roguetown/wretch/maestro/pre_equip(mob/living/carbon/human/H)
@@ -157,3 +158,18 @@
 			D.grant_miracles(H, cleric_tier = CLERIC_T1, passive_gain = CLERIC_REGEN_WEAK, devotion_limit = CLERIC_REQ_1)
 		if("Cipher")
 			H.mind.setup_mage_aspects(list("mastery" = FALSE, "major" = 0, "minor" = 2, "utilities" = 8, "ward" = TRUE))
+
+/datum/class_choice/maestro_weapon
+	name = "Weapon"
+	requires = list("Genre" = list("Chanter", "Cipher"))
+	options = list(
+		"Dagger" = list(
+			"skills" = list(/datum/skill/combat/knives = SKILL_LEVEL_JOURNEYMAN),
+			"beltr" = /obj/item/rogueweapon/huntingknife/idagger/steel,
+		),
+		"Sabre" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_JOURNEYMAN),
+			"beltr" = /obj/item/rogueweapon/scabbard/sword,
+			"l_hand" = /obj/item/rogueweapon/sword/sabre,
+		),
+	)
