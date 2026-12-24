@@ -51,6 +51,19 @@ export const TabHeading = (props: { color: string; children: ReactNode }) => {
   );
 };
 
+export const SealedNote = () => (
+  <div
+    style={{
+      color: INK_FAINT,
+      fontStyle: 'italic',
+      marginBottom: '15px',
+      textAlign: 'center',
+    }}
+  >
+    Portraits are sealed until the Chronicle closes at round&apos;s end.
+  </div>
+);
+
 export const frameInk = (color: string) =>
   `oklch(from ${color} min(l, var(--p-tint-max)) c h)`;
 

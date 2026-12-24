@@ -1877,6 +1877,7 @@
 #include "code\modules\client\chronicle.dm"
 #include "code\modules\client\chronicle_deeds.dm"
 #include "code\modules\client\chronicle_gods.dm"
+#include "code\modules\client\chronicle_notables.dm"
 #include "code\modules\client\chronicle_reckoning.dm"
 #include "code\modules\client\client_colour.dm"
 #include "code\modules\client\client_defines.dm"

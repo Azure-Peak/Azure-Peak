@@ -150,6 +150,33 @@ export type VillainsSnapshot = {
   false_rumours: string[];
 };
 
+export type NotableEntry = {
+  title: string;
+  color: string;
+  unit: string;
+  person: {
+    name: string;
+    job: string | null;
+    value: number;
+    portrait: string | null;
+  } | null;
+};
+
+export type NotablesSnapshot = {
+  sealed: boolean;
+  people: NotableEntry[];
+};
+
+export type OutlawPoster = {
+  name: string;
+  portrait: string | null;
+};
+
+export type OutlawsSnapshot = {
+  sealed: boolean;
+  posters: OutlawPoster[];
+};
+
 export type ChronicleData = {
   statistics: StatisticsSnapshot;
   blood_toll: BloodTollSnapshot;
@@ -158,4 +185,6 @@ export type ChronicleData = {
   whispers: WhispersSnapshot;
   heroes: ChroniclePerson[];
   villains: VillainsSnapshot;
+  notables: NotablesSnapshot;
+  outlaws: OutlawsSnapshot;
 };
