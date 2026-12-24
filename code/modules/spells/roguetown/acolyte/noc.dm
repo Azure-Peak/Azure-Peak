@@ -305,11 +305,11 @@
 /datum/action/cooldown/spell/noc/spellpack
 	name = "Arcyne Affinity"
 	desc = "Allows you to learn a set of spells. \n \
-	<b>MAGISTER</b>: Arcyne Forge, Mending, Phase, Message, Campfire \n \
+	<b>MAGISTER</b>: Arcyne Bolt (replaces Divine Bolt), Arcyne Forge, Mending, Phase, Message, Campfire \n \
 	<b>ENCHANTER</b>: Battle Ward, Geas, Rune Ward, Forcewall, Blood Rush \n \
 	<b>SEER</b>: Bestow Ward, Guidance, Precognition, Surge, Mindlink"
 	button_icon_state = "spellpack"
-//Magister = Generic magos, all utility; Enchanter = Area denial beast, some utility; Seer = Full support with practically 0 offensive capacity.
+//Magister = Generic magos, mostly utility; Enchanter = Area denial beast, some utility; Seer = Full support with practically 0 offensive capacity.
 	click_to_activate = FALSE
 	primary_resource_cost = SPELLCOST_MIRACLE
 	secondary_resource_cost = SPELLCOST_UTILITY_BUFF
@@ -358,6 +358,8 @@
 	switch(choice)
 		if("Magister")
 			add_spells(owner, magister_bundle, grant_all = TRUE)
+			if(owner.mind?.RemoveSpell(/datum/action/cooldown/spell/projectile/divine_bolt))
+				owner.mind.AddSpell(new /datum/action/cooldown/spell/projectile/arcyne_bolt)
 			owner.mind?.RemoveSpell(src.type)
 			return TRUE
 		if("Enchanter")
