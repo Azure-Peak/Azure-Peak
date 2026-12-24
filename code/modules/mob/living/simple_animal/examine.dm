@@ -109,7 +109,7 @@
 				if(WBALANCE_SWIFT)
 					swift_blows = TRUE
 		if(heavy_blows)
-			. += span_warning("[p_their(TRUE)] blows are heavy.")
+			. += span_warning("[t_He] hit[p_s()] hard.")
 		else if(swift_blows)
 			. += span_warning("[t_He] [t_is] quick.")
 

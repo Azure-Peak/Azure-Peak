@@ -18,7 +18,7 @@
 	damage_structures = TRUE
 	structure_damage = 75
 	knockdown_on_hit = 1 SECONDS
-	strike_sound = null
+	strike_sound = list('sound/combat/wooshes/blunt/wooshhuge (1).ogg','sound/combat/wooshes/blunt/wooshhuge (2).ogg','sound/combat/wooshes/blunt/wooshhuge (3).ogg')
 	hit_sound = list('sound/combat/hits/smashlimb (1).ogg','sound/combat/hits/smashlimb (2).ogg','sound/combat/hits/smashlimb (3).ogg')
 	impact_sound = list('sound/misc/explode/explosionfar (1).ogg')
 	rock_type = /obj/effect/temp_visual/thrown_boulder
