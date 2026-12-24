@@ -17,7 +17,7 @@
 	speak_chance = 1
 	see_in_dark = 6
 	move_base_delay = MOVEMENT_DELAY_CRAWLING
-	base_intents = list(/datum/intent/simple/elementalt2_unarmed)
+	base_intents = list(/datum/intent/simple/elementalt2_unarmed, /datum/intent/simple/body_slam/stone)
 	butcher_results = list()
 	death_loot = list(/obj/item/magic/elemental/fragment = 1)
 	faction = list(FACTION_ELEMENTAL)
@@ -35,7 +35,7 @@
 	deaggroprob = 0
 	canparry = TRUE
 	food = 0
-	attack_sound = 'sound/combat/hits/onstone/wallhit.ogg'
+	attack_sound = BLUNTWOOSH_HUGE
 	dodgetime = 30
 	aggressive = 1
 

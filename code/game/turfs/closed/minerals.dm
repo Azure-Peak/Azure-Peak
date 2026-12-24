@@ -233,6 +233,8 @@
 	addtimer(CALLBACK(src, PROC_REF(AfterChange)), 1, TIMER_UNIQUE)
 
 /turf/closed/mineral/attack_animal(mob/living/simple_animal/user)
+	if(user.melee_damage_upper && attacked_sound)
+		playsound(src, attacked_sound, 100, FALSE)
 	if((user.environment_smash & ENVIRONMENT_SMASH_WALLS) || (user.environment_smash & ENVIRONMENT_SMASH_RWALLS))
 		gets_drilled(user)
 	..()

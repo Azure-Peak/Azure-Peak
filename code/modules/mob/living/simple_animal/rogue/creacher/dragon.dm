@@ -19,7 +19,7 @@
 	speak_chance = 1
 	speak_emote = list("growls")
 	see_in_dark = 6
-	base_intents = list(/datum/intent/simple/bite/dragon_bite)
+	base_intents = list(/datum/intent/simple/bite/dragon_bite, /datum/intent/simple/claw/dragon, /datum/intent/simple/body_slam/heavy/dragon)
 	minbodytemp = 0
 	maxbodytemp = INFINITY
 	damage_coeff = list(BRUTE = 1, BURN = 1, TOX = 1, CLONE = 1, STAMINA = 0, OXY = 1)
@@ -52,7 +52,7 @@
 	STASPD = 13
 	deaggroprob = 0
 	food = 0
-	attack_sound = list('sound/combat/hits/blunt/genblunt (1).ogg','sound/combat/hits/blunt/genblunt (2).ogg','sound/combat/hits/blunt/genblunt (3).ogg','sound/combat/hits/blunt/flailhit.ogg')
+	attack_sound = BLUNTWOOSH_HUGE
 	dodgetime = 30
 	aggressive = 1
 

@@ -612,7 +612,7 @@
 		if(checkdefense(M.a_intent, M))
 			return FALSE
 
-		if(M.attack_sound)
+		if(M.a_intent.hitsound)
 			playsound(loc, M.a_intent.hitsound, 100, FALSE)
 
 		log_combat(M, src, M.cleaving ? "cleaved" : "attacked", zone=M.zone_selected)

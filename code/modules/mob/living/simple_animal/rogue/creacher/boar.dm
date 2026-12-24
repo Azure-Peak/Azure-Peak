@@ -13,7 +13,7 @@
 	emote_see = null
 	speak_chance = 1
 	see_in_dark = 6
-	base_intents = list(/datum/intent/simple/claw/boar)
+	base_intents = list(/datum/intent/simple/claw/boar, /datum/intent/simple/body_slam)
 	// Like a pig, but some of the meat and fat drops are exchanged for hide instead.
 	botched_butcher_results = list(
 		/obj/item/reagent_containers/food/snacks/rogue/meat/fatty = 2,
@@ -105,6 +105,7 @@
 /datum/intent/simple/claw/boar
 	clickcd = BOAR_ATTACK_SPEED
 	name = "tusks"
+	icon_state = "ingouge"
 	attack_verb = list("gores", "impales", "eviscerates")
 	penfactor = PEN_HEAVY
 	blade_class = BCLASS_STAB

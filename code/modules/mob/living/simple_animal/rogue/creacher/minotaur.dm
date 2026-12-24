@@ -80,6 +80,7 @@
 	icon_living = "MinotaurMale_Axe"
 	icon_dead = "MinotaurMale_dead"
 	base_intents = list(/datum/intent/simple/minotaur_axe, /datum/intent/simple/minotaur_axe/heavy)
+	attack_sound = BLADEWOOSH_HUGE
 	sweep_ability = /datum/action/cooldown/spell/telegraphed_strike/mob_ability/minotaur_sweep/axe
 	melee_damage_lower = 65
 	melee_damage_upper = 85
@@ -116,12 +117,13 @@
 			return pick('sound/vo/mobs/minotaur/minoidle.ogg', 'sound/vo/mobs/minotaur/minoidle2.ogg')
 
 /datum/intent/simple/minotaur_unarmed
-	name = "minotaur unarmed"
+	name = "strike"
 	icon_state = "instrike"
 	attack_verb = list("punches", "strikes", "kicks", "steps on", "crushes", "bites")
 	animname = "cut"
 	blade_class = BCLASS_CUT
-	hitsound = "smallslash"
+	hitsound = list('sound/combat/hits/blunt/genblunt (1).ogg','sound/combat/hits/blunt/genblunt (2).ogg','sound/combat/hits/blunt/genblunt (3).ogg')
+	miss_sound = "bluntwooshlarge"
 	chargetime = 0
 	penfactor = PEN_NONE
 	swingdelay = 3
@@ -132,12 +134,14 @@
 	cleave = /datum/cleave_pattern/horizontal_sweep
 
 /datum/intent/simple/minotaur_axe
-	name = "minotaur axe"
-	icon_state = "instrike"
+	name = "chop"
+	icon_state = "inchop"
 	attack_verb = list("hacks at", "slashes", "chops", "cleaves", "carves into", "buries its axe into")
 	animname = "chop"
 	blade_class = BCLASS_CUT
 	hitsound = "genchop"
+	miss_text = "hacks at nothing"
+	miss_sound = "bladewooshhuge"
 	chargetime = 10
 	penfactor = PEN_NONE
 	swingdelay = 3
@@ -149,7 +153,7 @@
 	cleave = /datum/cleave_pattern/horizontal_sweep
 
 /datum/intent/simple/minotaur_axe/heavy
-	name = "minotaur heavy chop"
+	name = "heavy chop"
 	icon_state = "inhack"
 	swingdelay = 1.3 SECONDS
 	swingdelay_type = SWINGDELAY_CANCEL
@@ -159,7 +163,7 @@
 	ai_reuse_cooldown = 15 SECONDS
 
 /datum/intent/simple/minotaur_smash
-	name = "minotaur smash"
+	name = "smash"
 	icon_state = "insmash"
 	attack_verb = list("smashes", "stomps on", "slams")
 	animname = "strike"

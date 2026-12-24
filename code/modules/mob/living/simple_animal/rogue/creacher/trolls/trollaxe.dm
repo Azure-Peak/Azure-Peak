@@ -15,28 +15,46 @@
 	maxHealth = CAVETROLL_HEALTH
 	melee_damage_lower = 55 // More damage compared to the normal troll
 	melee_damage_upper = 70
-	base_intents = list(/datum/intent/simple/troll_axe, /datum/intent/simple/troll_axe/heavy)
-	attack_sound = list('sound/combat/wooshes/blunt/wooshhuge (1).ogg','sound/combat/wooshes/blunt/wooshhuge (2).ogg','sound/combat/wooshes/blunt/wooshhuge (3).ogg')
+	base_intents = list(/datum/intent/simple/troll_axe, /datum/intent/simple/troll_axe/chop, /datum/intent/simple/troll_axe/heavy, /datum/intent/simple/troll_axe/sweep)
+	attack_sound = BLADEWOOSH_HUGE
 	loot = list(/obj/item/rogueweapon/stoneaxe/woodcut/troll)
 
 /datum/intent/simple/troll_axe
-	name = "troll axe"
-	icon_state = "instrike"
-	attack_verb = list("hacks at", "slashes", "chops", "crushes")
-	animname = "chop"
-	hitsound = "genchop"
-	blade_class = BCLASS_CHOP
-	chargetime = 20
-	penfactor = PEN_NONE
+	name = "cut"
+	icon_state = "incut"
+	attack_verb = list("cuts", "slashes")
+	animname = "cut"
+	hitsound = "genslash"
+	blade_class = BCLASS_CUT
+	penfactor = PEN_LIGHT
+	reach = 2
 	item_d_type = "slash"
 	swingdelay = 3
 	wbalance = WBALANCE_HEAVY
 	clickcd = TROLL_AXE_ATTACK_SPEED
-	cleave = /datum/cleave_pattern/horizontal_sweep
+	miss_text = "hacks at nothing"
+	miss_sound = "bladewooshhuge"
+
+/datum/intent/simple/troll_axe/chop
+	name = "chop"
+	icon_state = "inchop"
+	attack_verb = list("chops", "hacks")
+	animname = "chop"
+	hitsound = "genchop"
+	blade_class = BCLASS_CHOP
+	penfactor = PEN_MEDIUM
+	damfactor = 1.15
+	swingdelay = 0.8 SECONDS
+	swingdelay_type = SWINGDELAY_PENALTY
 
 /datum/intent/simple/troll_axe/heavy
-	name = "troll heavy chop"
+	name = "hack"
 	icon_state = "inhack"
+	attack_verb = list("chops", "hacks")
+	animname = "chop"
+	hitsound = "genchop"
+	blade_class = BCLASS_CHOP
+	penfactor = PEN_BSTEEL
 	damfactor = 1.25
 	swingdelay = 1.3 SECONDS
 	swingdelay_type = SWINGDELAY_CANCEL
@@ -44,3 +62,13 @@
 	canparry = FALSE
 	clickcd = 1.4 SECONDS
 	ai_reuse_cooldown = 10 SECONDS
+
+/datum/intent/simple/troll_axe/sweep
+	name = "sweeping cut"
+	icon_state = "insweep"
+	attack_verb = list("sweeps through", "cuts across")
+	penfactor = PEN_NONE
+	damfactor = 0.85
+	reach = 1
+	clickcd = CLICK_CD_MASSIVE
+	cleave = /datum/cleave_pattern/frontal_arc

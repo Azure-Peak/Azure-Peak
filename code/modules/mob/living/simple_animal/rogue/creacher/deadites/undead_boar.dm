@@ -71,10 +71,10 @@
 	canparry = TRUE
 	d_intent = INTENT_PARRY
 	setparrytime = 12
-	base_intents = list(/datum/intent/simple/terrorhog_trample)
+	base_intents = list(/datum/intent/simple/terrorhog_trample, /datum/intent/simple/body_slam)
 	melee_damage_lower = 35
 	melee_damage_upper = 45
-	attack_sound = 'sound/combat/rend_hit.ogg'
+	attack_sound = BLADEWOOSH_LARGE
 	environment_smash = ENVIRONMENT_SMASH_STRUCTURES
 	aggressive = 1
 	deaggroprob = 0

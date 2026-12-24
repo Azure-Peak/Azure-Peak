@@ -2894,6 +2894,7 @@
 #include "code\modules\mob\living\simple_animal\examine.dm"
 #include "code\modules\mob\living\simple_animal\simple_animal.dm"
 #include "code\modules\mob\living\simple_animal\simple_animal_topic.dm"
+#include "code\modules\mob\living\simple_animal\simple_intents.dm"
 #include "code\modules\mob\living\simple_animal\status_procs.dm"
 #include "code\modules\mob\living\simple_animal\weakpoints.dm"
 #include "code\modules\mob\living\simple_animal\friendly\butterfly.dm"

@@ -121,17 +121,12 @@
 		M.emote("custom", message = "[M.friendly_verb_continuous] [src].")
 		return 0
 	else
-		var/play_soundeffect = 1
-		if(M.environment_smash)
-			play_soundeffect = 0
 		var/datum/intent/attack_intent = M.a_intent
 		var/damage_flag = istype(attack_intent) ? attack_intent.item_d_type : "slash"
 		if(M.obj_damage)
-			. = attack_generic(M, M.obj_damage, M.melee_damage_type, damage_flag, play_soundeffect)
+			. = attack_generic(M, M.obj_damage, M.melee_damage_type, damage_flag)
 		else
-			. = attack_generic(M, M.roll_melee_damage(), M.melee_damage_type, damage_flag, play_soundeffect)
-		if(. && !play_soundeffect)
-			playsound(src, 'sound/blank.ogg', 100, TRUE)
+			. = attack_generic(M, M.roll_melee_damage(), M.melee_damage_type, damage_flag)
 
 /obj/force_pushed(atom/movable/pusher, force = MOVE_FORCE_DEFAULT, direction)
 	return TRUE

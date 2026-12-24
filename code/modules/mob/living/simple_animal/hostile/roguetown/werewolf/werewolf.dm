@@ -12,7 +12,7 @@
 	emote_see = null
 	speak_chance = 1
 	see_in_dark = 6
-	base_intents = list(/datum/intent/simple/claw/simplewwnpc)
+	base_intents = list(/datum/intent/simple/claw/simplewwnpc, /datum/intent/simple/bite/crunch, /datum/intent/simple/maul)
 	head_butcher = /obj/item/natural/head/volf
 	faction = list(FACTION_WOLFS)
 	mob_biotypes = MOB_ORGANIC|MOB_BEAST

@@ -975,7 +975,7 @@
 
 /datum/intent/simple/claw
 	name = "claw"
-	icon_state = "instrike"
+	icon_state = "inclaw"
 	attack_verb = list("claws", "pecks")
 	animname = "cut"
 	blade_class = BCLASS_CUT

@@ -52,7 +52,7 @@
 					/obj/item/bodypart,
 					/obj/item/organ)
 
-	base_intents = list(/datum/intent/unarmed/claw/troll, /datum/intent/simple/bite/troll, /datum/intent/simple/troll_smash)
+	base_intents = list(/datum/intent/simple/troll_strike, /datum/intent/simple/troll_sweep, /datum/intent/simple/troll_smash)
 	attack_sound = list('sound/combat/wooshes/blunt/wooshhuge (1).ogg','sound/combat/wooshes/blunt/wooshhuge (2).ogg','sound/combat/wooshes/blunt/wooshhuge (3).ogg')
 	melee_damage_lower = 40
 	melee_damage_upper = 60
@@ -144,20 +144,23 @@
 	visible_message(span_warning("\The [src]'s wounds stop closing."))
 
 /mob/living/simple_animal/hostile/retaliate/rogue/troll/choose_attack_intent(atom/target)
-	if(swinging)
+	if(swinging || !length(possible_a_intents))
 		return a_intent
-	var/datum/intent/swipe = locate(/datum/intent/unarmed/claw/troll) in possible_a_intents
-	if(!swipe)
-		return ..()
-	var/datum/intent/smash = ready_red_swing()
-	if(smash)
-		return smash
-	if(!ishuman(target) || swipe_catches_more(swipe, target))
-		return swipe
-	var/datum/intent/bite = locate(/datum/intent/simple/bite/troll) in possible_a_intents
-	if(bite && !intent_gets_through(swipe, target) && intent_gets_through(bite, target))
-		return bite
-	return swipe
+	var/datum/intent/red = ready_red_swing()
+	if(red)
+		return red
+	for(var/datum/intent/option in possible_a_intents)
+		if(!istype(option.cleave, /datum/cleave_pattern/frontal_arc))
+			continue
+		if(get_dist(src, target) <= option.reach && swipe_catches_more(option, target))
+			return option
+	var/datum/intent/basic = possible_a_intents[1]
+	if(!ishuman(target))
+		return basic
+	var/datum/intent/chop = locate(/datum/intent/simple/troll_axe/chop) in possible_a_intents
+	if(chop && !intent_gets_through(basic, target) && intent_gets_through(chop, target))
+		return chop
+	return basic
 
 /mob/living/simple_animal/hostile/retaliate/rogue/troll/proc/swipe_catches_more(datum/intent/swipe, atom/target)
 	var/turf/origin = get_turf(target)
@@ -196,28 +199,48 @@
 	gender = PLURAL
 	icon_state = "Trolld"
 
-/datum/intent/unarmed/claw/troll
-	clickcd = TROLL_ATTACK_SPEED
-	penfactor = PEN_LIGHT
+/datum/intent/simple/troll_strike
+	name = "strike"
+	icon_state = "instrike"
+	attack_verb = list("strikes", "pummels", "clubs")
+	animname = "strike"
+	blade_class = BCLASS_BLUNT
+	item_d_type = "blunt"
+	hitsound = list('sound/combat/hits/blunt/genblunt (1).ogg','sound/combat/hits/blunt/genblunt (2).ogg','sound/combat/hits/blunt/genblunt (3).ogg')
+	penfactor = PEN_NONE
 	wbalance = WBALANCE_HEAVY
-	cleave = /datum/cleave_pattern/horizontal_sweep
-
-/datum/intent/simple/bite/troll
+	intent_intdamage_factor = BLUNT_DEFAULT_INT_DAMAGEFACTOR
 	clickcd = TROLL_ATTACK_SPEED
-	penfactor = PEN_HEAVY
-	swingdelay = 0.5 SECONDS
-	swingdelay_type = SWINGDELAY_PENALTY
+	miss_sound = "bluntwooshlarge"
+
+/datum/intent/simple/troll_sweep
+	name = "sweeping strike"
+	icon_state = "insweep"
+	attack_verb = list("sweeps through", "smashes across")
+	animname = "strike"
+	blade_class = BCLASS_BLUNT
+	item_d_type = "blunt"
+	hitsound = list('sound/combat/hits/blunt/genblunt (1).ogg','sound/combat/hits/blunt/genblunt (2).ogg','sound/combat/hits/blunt/genblunt (3).ogg')
+	penfactor = PEN_NONE
+	damfactor = 1.1
+	wbalance = WBALANCE_HEAVY
+	intent_intdamage_factor = BLUNT_DEFAULT_INT_DAMAGEFACTOR
+	clickcd = CLICK_CD_GLACIAL
+	cleave = /datum/cleave_pattern/frontal_arc
+	miss_sound = "bluntwooshhuge"
 
 /datum/intent/simple/troll_smash
 	name = "smash"
 	icon_state = "insmash"
 	attack_verb = list("smashes", "slams", "pounds")
 	animname = "strike"
-	blade_class = BCLASS_BLUNT
+	blade_class = BCLASS_SMASH
 	item_d_type = "blunt"
 	hitsound = list('sound/combat/hits/smashlimb (1).ogg','sound/combat/hits/smashlimb (2).ogg','sound/combat/hits/smashlimb (3).ogg')
 	chargetime = 0
 	penfactor = PEN_NONE
+	wbalance = WBALANCE_HEAVY
+	intent_intdamage_factor = BLUNT_DEFAULT_INT_DAMAGEFACTOR
 	damfactor = 1.25
 	swingdelay = 1 SECONDS
 	swingdelay_type = SWINGDELAY_CANCEL

@@ -24,10 +24,10 @@
 	canparry = TRUE
 	d_intent = INTENT_PARRY
 	setparrytime = 12
-	base_intents = list(/datum/intent/simple/stag_gore)
+	base_intents = list(/datum/intent/simple/stag_gore, /datum/intent/simple/body_slam)
 	melee_damage_lower = 45
 	melee_damage_upper = 55
-	attack_sound = 'sound/combat/rend_hit.ogg'
+	attack_sound = BLADEWOOSH_LARGE
 	environment_smash = ENVIRONMENT_SMASH_STRUCTURES
 	aggressive = 1
 	deaggroprob = 0

@@ -35,6 +35,7 @@
 	combat_skill = SKILL_LEVEL_EXPERT
 	health = BEAR_HEALTH	//volf is 120, direbear is 500
 	maxHealth = BEAR_HEALTH
+	base_intents = list(/datum/intent/simple/bite/volf/swift, /datum/intent/simple/bite/crunch, /datum/intent/simple/maul)
 	melee_damage_lower = 50		// Ouch!!
 	melee_damage_upper = 60
 	environment_smash = ENVIRONMENT_SMASH_STRUCTURES // silly furniture won't stop our boy
