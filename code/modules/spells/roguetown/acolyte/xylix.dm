@@ -107,6 +107,7 @@
 		"Angry Skeleton" = 'sound/vo/mobs/skel/skeleton_scream (1).ogg',
 		"Armor Break" = 'sound/combat/armor_degrade1.ogg',
 		"Attack Swing" = 'sound/combat/wooshes/bladed/wooshlarge (1).ogg',
+		"Attention Whistle" = 'sound/vo/attn.ogg',
 		"Bell" = 'sound/misc/bell.ogg',
 		"Bell Jingle" = 'sound/items/jinglebell1.ogg',
 		"Broken Door" = 'sound/combat/hits/onwood/destroywalldoor.ogg',
@@ -118,6 +119,7 @@
 		"Glass Shatter" = 'sound/combat/hits/onglass/glassbreak (2).ogg',
 		"Goblin Jabber" = 'sound/vo/male/goblin/giggle (2).ogg',
 		"Guard Houndstone" = 'sound/misc/garrisonscom.ogg',
+		"GULP" = 'sound/vo/gulp.ogg',
 		"Hallelujah" = 'sound/magic/hallelujah.ogg',
 		"Howl" = 'sound/vo/mobs/wwolf/howl (1).ogg',
 		"Jumping" = 'sound/vo/male/gen/jump.ogg',
@@ -135,6 +137,7 @@
 		"Stress" = 'sound/ddstress.ogg',
 		"Vicious Mockery" = 'sound/magic/mockery.ogg',
 		"Volf Snarl" = 'sound/vo/mobs/vw/idle (1).ogg',
+		"Volf Whistle" = 'sound/vo/wolfwhistle2.ogg',
 	)
 
 /datum/action/cooldown/spell/xylix/ventrilmimic/cast(atom/cast_on)
@@ -160,7 +163,7 @@
 	var/turf/T = get_turf(target)
 	if(!T || !user?.client)
 		return FALSE
-	var/pickedsound = input(user, "Choose a sound, my wise bureaucrat.", "Mimic Sound") as null|anything in soundpick
+	var/pickedsound = tgui_input_list(user, "Choose a sound, my wise bureaucrat.", "Mimic Sound", soundpick)
 	if(!pickedsound)
 		return FALSE
 	new /obj/effect/temp_visual/soundping(T)
