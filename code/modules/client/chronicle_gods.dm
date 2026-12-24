@@ -1,6 +1,6 @@
 /datum/chronicle/proc/plain_text(text)
 	var/static/regex/markup_tags = regex("<\[^>\]*>", "g")
-	return html_decode(markup_tags.Replace("[text]", ""))
+	return STRIP_HTML_SIMPLE(html_decode(markup_tags.Replace("[text]", "")), MAX_MESSAGE_LEN)
 
 /datum/chronicle/proc/plain_text_list(list/entries)
 	var/list/cleaned = list()

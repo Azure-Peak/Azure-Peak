@@ -200,7 +200,7 @@ GLOBAL_DATUM(chronicle, /datum/chronicle)
 		var/list/entries = list()
 		for(var/entry_name in stat_data["entries"])
 			entries += list(list(
-				"name" = html_decode("[entry_name]"),
+				"name" = STRIP_HTML_SIMPLE(html_decode("[entry_name]"), MAX_MESSAGE_LEN),
 				"count" = round(stat_data["entries"][entry_name]),
 			))
 		sortTim(entries, GLOBAL_PROC_REF(cmp_stat_count_desc))
