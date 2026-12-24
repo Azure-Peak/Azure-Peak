@@ -318,9 +318,6 @@
 	primary_resource_cost = SPELLCOST_MIRACLE_MAJOR
 	secondary_resource_cost = SPELLCOST_UTILITY_BUFF
 
-	invocations = "What is their fate?"
-	invocation_type = INVOCATION_WHISPER
-
 	charge_swingdelay_type = SWINGDELAY_PENALTY
 	charge_required = TRUE
 	charge_slowdown = CHARGING_SLOWDOWN_SMALL
