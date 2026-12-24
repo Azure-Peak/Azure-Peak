@@ -1,5 +1,5 @@
-#define BARD_T1 1 // Lesser Bard (Cantor, Spellsinger, etc.)
-#define BARD_T2 2 // Full Bard (Minstrel, Jester, Psyalmist, Rogue Bard)
+#define BARD_T1 1 // Lesser Bard (Cantor, Spellsinger, Psyaltrist, etc.)
+#define BARD_T2 2 // Full Bard (Minstrel, Jester, Rogue Bard)
 
 #define GREATER_INSTRUMENT_FORCE 10
 #define GREATER_INSTRUMENT_WDEF 4
