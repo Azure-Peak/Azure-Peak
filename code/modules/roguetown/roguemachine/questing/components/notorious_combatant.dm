@@ -92,9 +92,11 @@
 	outlaw.ambushable = FALSE
 	REMOVE_TRAIT(outlaw, TRAIT_NPC_EXAMINE, list(TRAIT_GENERIC, INNATE_TRAIT))
 	REMOVE_TRAIT(outlaw, TRAIT_LEECHIMMUNE, null)
-	var/datum/advclass/worn_class = outlaw.get_advclass_datum()
-	if(!worn_class || worn_class.tempo_capable)
-		ADD_TRAIT(outlaw, TRAIT_TEMPO, TRAIT_GENERIC)
+	if(ishuman(outlaw))
+		var/mob/living/carbon/human/human_outlaw = outlaw
+		var/datum/advclass/worn_class = human_outlaw.get_advclass_datum()
+		if(!worn_class || worn_class.tempo_capable)
+			ADD_TRAIT(human_outlaw, TRAIT_TEMPO, TRAIT_GENERIC)
 	outlaw.adjust_skillrank(/datum/skill/misc/tracking, 6, TRUE) //You should be able to hunt your hunters back!
 	outlaw.adjust_skillrank(/datum/skill/misc/climbing, 4, TRUE)
 	outlaw.adjust_skillrank(/datum/skill/misc/swimming, 4, TRUE)
