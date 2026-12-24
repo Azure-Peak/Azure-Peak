@@ -300,11 +300,12 @@
 			variant_entry["swaps"] = list()
 			var/list/swaps = A.variants[variant_name]
 			for(var/base_path in swaps)
-				var/upgrade_path = swaps[base_path]
-				var/list/swap_entry = list()
-				swap_entry["from"] = (base_path == VARIANT_ADDITIVE) ? null : "[base_path]"
-				swap_entry["to"] = build_spell_entry(upgrade_path)
-				variant_entry["swaps"] += list(swap_entry)
+				var/upgrade_paths = swaps[base_path]
+				for(var/upgrade_path in (islist(upgrade_paths) ? upgrade_paths : list(upgrade_paths)))
+					var/list/swap_entry = list()
+					swap_entry["from"] = (base_path == VARIANT_ADDITIVE) ? null : "[base_path]"
+					swap_entry["to"] = build_spell_entry(upgrade_path)
+					variant_entry["swaps"] += list(swap_entry)
 			entry["variants"] += list(variant_entry)
 
 		result += list(entry)

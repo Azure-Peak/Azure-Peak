@@ -3752,6 +3752,7 @@
 #include "code\modules\spells\spell_types\wizard\pyromancy\dragons_breath.dm"
 #include "code\modules\spells\spell_types\wizard\pyromancy\fire_curtain.dm"
 #include "code\modules\spells\spell_types\wizard\pyromancy\fire_strike.dm"
+#include "code\modules\spells\spell_types\wizard\pyromancy\greater_wyrmfire.dm"
 #include "code\modules\spells\spell_types\wizard\pyromancy\pyromancy_npc.dm"
 #include "code\modules\spells\spell_types\wizard\pyromancy\smoke_burst.dm"
 #include "code\modules\spells\spell_types\wizard\pyromancy\spitfire.dm"
