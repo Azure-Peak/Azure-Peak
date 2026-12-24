@@ -31,7 +31,7 @@
 	<b>Resonating:</b> Parry-bypassing brute damage.\n\
 	<b>Concussive:</b> Brute damage + knockback.\n\
 	<b>Frigid:</b> Applies frost stacks to slow/freezes.\n\
-	<b>Regenerating (T2 Bard only):</b> Heal-over-time on hit for your audience."
+	<b>Regenerating:</b> Heal-over-time on hit for your audience."
 	button_icon = 'icons/mob/actions/bardsongs.dmi'
 	button_icon_state = "crescendo"
 	spell_color = GLOW_COLOR_BARDIC
