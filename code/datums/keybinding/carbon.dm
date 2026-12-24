@@ -28,10 +28,10 @@
 	category = CATEGORY_CARBON
 
 /datum/keybinding/carbon/intent_one/down(client/user)
-	if (!iscarbon(user.mob))
+	if (!isliving(user.mob))
 		return FALSE
-	var/mob/living/carbon/C = user.mob
-	C.rog_intent_change(1)
+	var/mob/living/L = user.mob
+	L.rog_intent_change(1)
 /*	if(C.active_hand_index == 2)
 		if(C.swap_hand(1))
 			C.rog_intent_change(1)
@@ -51,10 +51,10 @@
 	category = CATEGORY_CARBON
 
 /datum/keybinding/carbon/intent_two/down(client/user)
-	if (!iscarbon(user.mob))
+	if (!isliving(user.mob))
 		return FALSE
-	var/mob/living/carbon/C = user.mob
-	C.rog_intent_change(2)
+	var/mob/living/L = user.mob
+	L.rog_intent_change(2)
 	return TRUE
 
 /datum/keybinding/carbon/intent_three
@@ -65,10 +65,10 @@
 	category = CATEGORY_CARBON
 
 /datum/keybinding/carbon/intent_three/down(client/user)
-	if (!iscarbon(user.mob))
+	if (!isliving(user.mob))
 		return FALSE
-	var/mob/living/carbon/C = user.mob
-	C.rog_intent_change(3)
+	var/mob/living/L = user.mob
+	L.rog_intent_change(3)
 	return TRUE
 
 /datum/keybinding/carbon/intent_four
@@ -79,10 +79,10 @@
 	category = CATEGORY_CARBON
 
 /datum/keybinding/carbon/intent_four/down(client/user)
-	if (!iscarbon(user.mob))
+	if (!isliving(user.mob))
 		return FALSE
-	var/mob/living/carbon/C = user.mob
-	C.rog_intent_change(4)
+	var/mob/living/L = user.mob
+	L.rog_intent_change(4)
 	return TRUE
 
 /datum/keybinding/carbon/toggle_arc_mode

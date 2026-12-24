@@ -562,7 +562,6 @@
 /mob/living/attack_animal(mob/living/simple_animal/M)
 	if(M.swinging)
 		return
-	M.swinging = TRUE
 	if(!M.cleaving)
 		M.face_atom(src)
 	if(M.melee_damage_upper == 0)
@@ -583,6 +582,7 @@
 
 	var/cached_intent = M.used_intent
 	if(cached_intent)
+		M.swinging = TRUE
 		var/typed_swing = FALSE
 		if(!M.cleaving)
 			if(M.used_intent.swingdelay_type != SWINGDELAY_NORMAL)
