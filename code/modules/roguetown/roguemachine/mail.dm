@@ -699,6 +699,11 @@
 			to_chat(user, span_warning("It needs to be paired with a slip or confession."))
 			return
 
+	if(istype(P, /obj/item/paper/inqslip/arrival/neophyte))
+		var/obj/item/paper/inqslip/arrival/neophyte/slip = P
+		slip.try_mail(user, src)
+		return
+
 	if(istype(P, /obj/item/paper/inqslip/arrival))
 		if((HAS_TRAIT(user, TRAIT_INQUISITION) || HAS_TRAIT(user, TRAIT_PURITAN)))
 			var/obj/item/paper/inqslip/arrival/I = P

@@ -64,10 +64,11 @@
 	shirt = /obj/item/clothing/suit/roguetown/shirt/undershirt/priest
 	belt = /obj/item/storage/belt/rogue/leather/rope/upgraded
 	shoes = /obj/item/clothing/shoes/roguetown/sandals
-	beltl = /obj/item/rogueweapon/huntingknife/combat/silver
+	beltl = /obj/item/rogueweapon/huntingknife/combat
 	beltr = /obj/item/flashlight/flare/torch/lantern
 	backl = /obj/item/storage/backpack/rogue/satchel
 	neck = /obj/item/clothing/neck/roguetown/psicross/silver
+	id = /obj/item/clothing/ring/signet/psy/copper
 	pants = /obj/item/clothing/under/roguetown/heavy_leather_pants/otavan
 	wrists = /obj/item/clothing/wrists/roguetown/bracers/cloth/gladiator
 	gloves = /obj/item/clothing/gloves/roguetown/bandages
@@ -75,7 +76,8 @@
 		/obj/item/needle = 1,
 		/obj/item/storage/keyring/neophyte = 1,
 		/obj/item/natural/cloth = 1,
-		/obj/item/inqarticles/inqslip_kit = 1,
+		/obj/item/paper/inqslip/arrival/neophyte = 1,
+		/obj/item/rogueweapon/huntingknife/idagger/steel/silver/stake/psy = 1,
 	)
 	if(H.mind)
 		SStreasury.give_money_account(ECONOMIC_LOWER_MIDDLE_CLASS, H, "Inquisition Funding.")
@@ -135,6 +137,7 @@
 	beltr = /obj/item/flashlight/flare/torch/lantern
 	backr = /obj/item/storage/backpack/rogue/satchel
 	neck = /obj/item/clothing/neck/roguetown/psicross/silver
+	id = /obj/item/clothing/ring/signet/psy/copper
 	armor = /obj/item/clothing/suit/roguetown/armor/plate/cuirass/fencer/ornate
 	pants = /obj/item/clothing/under/roguetown/heavy_leather_pants/otavan
 	wrists = /obj/item/clothing/wrists/roguetown/bracers/cloth/gladiator
@@ -143,7 +146,8 @@
 		/obj/item/needle = 1,
 		/obj/item/storage/keyring/neophyte = 1,
 		/obj/item/natural/cloth = 1,
-		/obj/item/inqarticles/inqslip_kit = 1,
+		/obj/item/paper/inqslip/arrival/neophyte = 1,
+		/obj/item/rogueweapon/huntingknife/idagger/steel/silver/stake/psy = 1,
 	)
 
 	if(H.mind)
@@ -160,9 +164,9 @@
 			"desc" = "Fists, Knuckledusters or Katar",
 		),
 		"Confessor" = list(
-			"desc" = "Slurbow & Combat Knife",
+			"desc" = "Slurbow & Seax",
 			"skills" = list(/datum/skill/combat/crossbows = SKILL_LEVEL_JOURNEYMAN),
-			"r_hand" = /obj/item/rogueweapon/huntingknife/combat/silver,
+			"r_hand" = /obj/item/rogueweapon/huntingknife/combat,
 			"backl" = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/slurbow,
 			"beltl" = /obj/item/quiver/bolt/light,
 		),
@@ -173,9 +177,9 @@
 			"beltl" = /obj/item/quiver/bolt/standard,
 		),
 		"Psyaltrist" = list(
-			"desc" = "Instrument & Combat Knife",
+			"desc" = "Instrument & Seax",
 			"skills" = list(/datum/skill/misc/music = SKILL_LEVEL_APPRENTICE),
-			"beltl" = /obj/item/rogueweapon/huntingknife/combat/silver,
+			"beltl" = /obj/item/rogueweapon/huntingknife/combat,
 		),
 	)
 
@@ -373,6 +377,7 @@
 	beltr = /obj/item/flashlight/flare/torch/lantern
 	backl = /obj/item/storage/backpack/rogue/satchel
 	neck = /obj/item/clothing/neck/roguetown/psicross/silver/anointed
+	id = /obj/item/clothing/ring/signet/psy/copper
 	pants = /obj/item/clothing/under/roguetown/heavy_leather_pants/otavan
 	wrists = /obj/item/clothing/wrists/roguetown/bracers/cloth/gladiator
 	gloves = /obj/item/clothing/gloves/roguetown/bandages
@@ -380,7 +385,7 @@
 		/obj/item/needle = 1,
 		/obj/item/storage/keyring/neophyte = 1,
 		/obj/item/natural/cloth = 1,
-		/obj/item/inqarticles/inqslip_kit = 1,
+		/obj/item/paper/inqslip/arrival/neophyte = 1,
 		/obj/item/rogueweapon/huntingknife/scissors = 1,
 	)
 	var/datum/devotion/C = new /datum/devotion(H, H.patron)
@@ -695,3 +700,42 @@
 		. += span_notice("It bears the seal of the Inquisition. As one of its own, you may open it.")
 	else
 		. += span_warning("It's stamped with the seal of the Inquisition. Only its members should open it.")
+
+// Arrival slip for Neophytes: mailing it gets them their slip kit instead of MARQUES
+/obj/item/paper/inqslip/arrival/neophyte
+	marquevalue = 0
+
+/obj/item/paper/inqslip/arrival/neophyte/get_mechanics_examine(mob/user)
+	. = list()
+	. += span_info("1. SIGN: left click yourself with the SLIP while bleeding from anywhere on the body.")
+	. += span_info("2. FOLD: activate the signed SLIP in your hand.")
+	. += span_info("3. PREPARE: put red tallow in a tallowpot, melt it with your lamptern, then click the tallowpot with your psydonian signet ring.")
+	. += span_info("4. STAMP: click the folded SLIP with the ring.")
+	. += span_info("5. MAIL: send it through a HERMES yourself. Otava answers with your inquisitorial slip kit, not MARQUES.")
+
+/// Called by the HERMES. Only a signed, folded and stamped SLIP, mailed by its signer, is accepted
+/obj/item/paper/inqslip/arrival/neophyte/proc/try_mail(mob/living/user, obj/structure/roguemachine/mail/hermes)
+	var/problem
+	if(!HAS_TRAIT(user, TRAIT_INQUISITION))
+		problem = "Only a member of the Inquisition may send this."
+	else if(!signed)
+		problem = "It hasn't been signed in blood. I need to make an incision somewhere."
+	else if(signee != user)
+		problem = "It must be mailed by the one who signed it."
+	else if(!sealed)
+		problem = "It hasn't been folded."
+	else if(!waxed)
+		problem = "It hasn't been stamped with redtallow."
+	if(problem)
+		to_chat(user, span_warning("I feel like something is missing?... Ah! [problem]"))
+		return FALSE
+
+	message_admins("INQ ARRIVAL: [user.real_name] ([user.ckey]) has just arrived as a [user.job], receiving a slip kit.")
+	log_game("INQ ARRIVAL: [user.real_name] ([user.ckey]) has just arrived as a [user.job], receiving a slip kit.")
+	hermes.visible_message(span_warning("[user] sends something."))
+	playsound(hermes.loc, 'sound/misc/otavasent.ogg', 100, FALSE, -1)
+	playsound(hermes.loc, 'sound/misc/disposalflush.ogg', 100, FALSE, -1)
+	var/obj/item/inqarticles/inqslip_kit/kit = new(get_turf(hermes))
+	qdel(src)
+	user.put_in_hands(kit)
+	return TRUE
