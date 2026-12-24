@@ -148,7 +148,7 @@
 
 /datum/rmb_intent/swift
 	name = "swift"
-	desc = "Your attacks have less recovery time but are less accurate.\nDrains extra stamina from anyone dodging you, most of all while their dodge is fresh. Does not work with a HEAVY balanced weapon.\n Right click will perform a <b>Juke</b>, dashing them backwards or in a chosen direction if they meet dodge expert requirements. \n If they have Expert weapon skills and are not a mage / high divinity class, the juke will leave two defensive Marked tiles behind."
+	desc = "Your attacks have less recovery time but are less accurate.\nDrains extra stamina from anyone dodging you, most of all while their dodge is fresh. Does not work with a HEAVY balanced weapon.\n Right click will perform a <b>Juke</b>, dashing backwards or in a chosen direction if they meet dodge expert requirements. \n If they have Expert weapon skills and are not a mage / high divinity class, the juke will leave two defensive Marked tiles behind."
 	icon_state = "rmbswift"
 	adjacency = FALSE
 	prioritize_turfs = TRUE
@@ -213,7 +213,7 @@
 		H.visible_message(span_warning("[H] steps into [solid_obstacle]!"), span_warning("I dash into [solid_obstacle]!"))
 		addtimer(CALLBACK(H, TYPE_PROC_REF(/mob/living/carbon/human, Knockdown), 10), 10)
 		if(H.client && !H.client.is_localhost())
-			H.apply_status_effect(/datum/status_effect/debuff/markedstepcd, 10 SECONDS)
+			H.apply_status_effect(/datum/status_effect/debuff/markedstepcd, 20 SECONDS)
 		return
 
 	// Incredibly hacky, but lets us control how fast we move.
