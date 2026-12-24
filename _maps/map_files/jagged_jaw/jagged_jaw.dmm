@@ -24684,7 +24684,6 @@
 /obj/item/roguekey/walls,
 /obj/item/roguekey/walls,
 /obj/item/roguekey/walls,
-/obj/item/reagent_containers/food/snacks/smallrat/ratthew,
 /turf/open/floor/rogue/ruinedwood/spiral,
 /area/rogue/indoors/town/steward)
 "cXf" = (
@@ -26607,7 +26606,6 @@
 /obj/item/roguekey/steward,
 /obj/item/roguekey/walls,
 /obj/item/roguekey/manor,
-/obj/item/reagent_containers/food/snacks/smallrat/baroncheddar,
 /turf/open/floor/rogue/ruinedwood/spiral,
 /area/rogue/indoors/town/steward)
 "diw" = (
@@ -68159,6 +68157,17 @@
 	},
 /turf/open/floor/rogue/ruinedwood/spiral,
 /area/rogue/outdoors/beach/grim)
+"iiW" = (
+/obj/effect/decal/edge{
+	color = "#3f3f3f";
+	dir = 1
+	},
+/mob/living/simple_animal/hostile/retaliate/rogue/cat{
+	name = "Pimsy";
+	desc = "The stewards other beloved cat."
+	},
+/turf/open/floor/rogue/churchbrick,
+/area/rogue/indoors/town/steward)
 "ije" = (
 /obj/structure/fermentation_keg/random,
 /turf/open/floor/rogue/ruinedwood/spiral,
@@ -73876,17 +73885,6 @@
 /obj/structure/fluff/railing/wood,
 /turf/open/floor/rogue/hexstone,
 /area/rogue/outdoors/mountains/decap/stepbelow)
-"iRR" = (
-/obj/effect/decal/edge{
-	color = "#3f3f3f";
-	dir = 1
-	},
-/mob/living/simple_animal/hostile/retaliate/rogue/cat{
-	name = "Pimsy";
-	desc = "The stewards other beloved cat."
-	},
-/turf/open/floor/rogue/tile/checkeralt,
-/area/rogue/indoors/town/steward)
 "iRT" = (
 /obj/structure/fluff/railing/wood/east,
 /obj/machinery/light/rogue/torchholder/hotspring/standing,
@@ -636871,7 +636869,7 @@ kCX
 cOD
 hyx
 mhx
-iRR
+oly
 szE
 rcY
 kCX
@@ -758730,7 +758728,7 @@ kCX
 aRJ
 mhx
 uYN
-tvY
+iiW
 wYH
 wYH
 wAz
