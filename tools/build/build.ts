@@ -67,8 +67,11 @@ export const DmMapsIncludeTarget = new Juke.Target({
 export const NpcMapIconsTarget = new Juke.Target({
   inputs: [
     'code/**/*.dm',
-    'tools/map_labels/*',
+    'tools/map_labels/*.+(py|dm)',
     'icons/map_icons/npcs.dmi',
+    'icons/mob/human.dmi',
+    'icons/clothing/**/*.dmi',
+    'icons/roguetown/**/*.dmi',
   ],
   outputs: ['data/npc_map_icons.stamp'],
   executes: async () => {
@@ -76,10 +79,9 @@ export const NpcMapIconsTarget = new Juke.Target({
       process.platform === 'win32'
         ? 'tools\\bootstrap\\python.bat'
         : 'tools/bootstrap/python';
+    fs.mkdirSync('data', { recursive: true });
     try {
       await Juke.exec(python, ['tools/map_labels/build.py'], { shell: true });
-      fs.mkdirSync('data', { recursive: true });
-      fs.writeFileSync('data/npc_map_icons.stamp', '');
     } catch {
       Juke.logger.warn('Could not update the NPC map icons, continuing');
     }
