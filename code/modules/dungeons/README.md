@@ -56,5 +56,5 @@ Hand-placed mobs will respawn every occupation as the type they were before.
 | Guard landmark | `/obj/effect/landmark/dungeon_guard` | GUARD |
 | Ranged guard landmark | `/obj/effect/landmark/dungeon_guard/ranged` | RGUARD |
 | Thematic guard | Any mob placed straight on the map inside the dungeon area. When the dungeon is reoccupied, it will respawn as a fresh mob of its type. Var edits are lost. | The mob |
-| Lever | `/obj/structure/lever/boss` or `/obj/structure/lever/wall/boss`, with a `/obj/structure/gate` sharing its `redstone_id` | Lever |
+| Lever | `/obj/structure/lever/boss` or `/obj/structure/lever/wall/boss`, with a `/obj/structure/bars/passage` sharing its `redstone_id`. Each new occupation puts a pulled lever back, which shuts the passage again. A `/obj/structure/gate` ignores levers. Only a winch moves it. | Lever |
 | Fog wall | `/obj/effect/oneway/dungeon_fog` with `dir` pointing into the boss room | FOG over a red chevron pointing along `dir` |

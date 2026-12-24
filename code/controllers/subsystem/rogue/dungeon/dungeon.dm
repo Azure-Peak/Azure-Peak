@@ -4,6 +4,7 @@ SUBSYSTEM_DEF(dungeons)
 	init_order = INIT_ORDER_MINOR_MAPPING
 	var/list/dungeons = list()
 	var/list/fog_walls = list()
+	var/list/boss_levers = list()
 
 /datum/controller/subsystem/dungeons/Initialize(mapload)
 	for(var/dungeon_type in subtypesof(/datum/dungeon))
@@ -30,6 +31,13 @@ SUBSYSTEM_DEF(dungeons)
 			continue
 		dungeon.fog_walls += fog
 		fog.dungeon = dungeon
+	for(var/obj/structure/lever/lever as anything in boss_levers)
+		var/datum/dungeon/dungeon = get_dungeon_at(lever)
+		if(!dungeon)
+			stack_trace("Dungeon boss lever outside any dungeon area at [AREACOORD(lever)]")
+			continue
+		dungeon.boss_levers += lever
+		lever.dungeon = dungeon
 	// Due to initilization order, this is actually the cheapest way we can do it to claim mobs that are already in dungeons.
 	for(var/mob/living/mapped_mob as anything in GLOB.mob_living_list)
 		var/datum/dungeon/dungeon = get_dungeon_at(mapped_mob)

@@ -143,7 +143,20 @@ GLOBAL_LIST_EMPTY(redstone_objs)
 	max_integrity = 3000
 	var/toggled = FALSE
 	var/starts_boss_fight = FALSE
+	var/datum/dungeon/dungeon
 	redstone_structure = TRUE
+
+/obj/structure/lever/Initialize(mapload)
+	. = ..()
+	if(starts_boss_fight)
+		SSdungeons.boss_levers += src
+
+/obj/structure/lever/Destroy()
+	if(starts_boss_fight)
+		SSdungeons.boss_levers -= src
+		dungeon?.boss_levers -= src
+		dungeon = null
+	return ..()
 
 /obj/structure/lever/proc/toggle(mob/user)
 	for(var/obj/structure/O in redstone_attached)
@@ -152,8 +165,15 @@ GLOBAL_LIST_EMPTY(redstone_objs)
 	icon_state = "leverfloor[toggled]"
 	playsound(src, 'sound/foley/lever.ogg', 100, extrarange = 3)
 	if(starts_boss_fight)
-		var/datum/dungeon/dungeon = SSdungeons.get_dungeon_at(src)
 		dungeon?.activate_boss_fight(user)
+
+/obj/structure/lever/proc/reset_toggle()
+	if(!toggled)
+		return
+	toggled = FALSE
+	icon_state = initial(icon_state)
+	for(var/obj/structure/attached as anything in redstone_attached)
+		INVOKE_ASYNC(attached, TYPE_PROC_REF(/obj/structure, redstone_triggered))
 
 /obj/structure/lever/get_mechanics_examine(mob/user)
 	. = ..()

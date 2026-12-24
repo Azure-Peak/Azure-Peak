@@ -9,6 +9,7 @@
 	var/datum/weakref/boss_ref
 	var/list/guard_spawns = list()
 	var/list/fog_walls = list()
+	var/list/boss_levers = list()
 	var/list/spawned_refs = list()
 	var/list/mapped_mobs = list()
 	var/boss_fight_active = FALSE
@@ -98,6 +99,7 @@
 	state = DUNGEON_STATE_OCCUPIED
 	boss_fight_active = FALSE
 	set_fog(TRUE)
+	reset_boss_levers()
 	return TRUE
 
 /datum/dungeon/proc/spawn_guards(datum/quest_faction/faction)
@@ -181,6 +183,10 @@
 /datum/dungeon/proc/set_fog(raised)
 	for(var/obj/effect/oneway/dungeon_fog/fog as anything in fog_walls)
 		fog.set_raised(raised)
+
+/datum/dungeon/proc/reset_boss_levers()
+	for(var/obj/structure/lever/lever as anything in boss_levers)
+		lever.reset_toggle()
 
 /datum/dungeon/proc/on_boss_death(mob/living/source)
 	SIGNAL_HANDLER
