@@ -31,7 +31,7 @@
 	hold_drain = 1
 	charge_slowdown = CHARGING_SLOWDOWN_SMALL
 	charge_sound = 'sound/magic/charging.ogg'
-	cooldown_time = 10 SECONDS
+	cooldown_time = 20 SECONDS // 10 seconds was too powerful for a peel / escape. It needed toning down in terms of CD to make it less powerful in combat.
 
 	associated_skill = /datum/skill/magic/arcane
 	spell_tier = 2
@@ -44,13 +44,14 @@
 	impact_radius = 1
 	default_maptext_x = 5
 	modes = list(list("tag" = "CAIRN", "name" = "Cairn", "invocation" = "Surge, Terra!"), list("tag" = "RAM", "name" = "Ramstam", "invocation" = "Volve!"))
-	var/erupt_cooldown = 10 SECONDS
-	var/charge_cooldown = 12 SECONDS
+	var/erupt_cooldown = 20 SECONDS
+	var/charge_cooldown = 30 SECONDS
 
 	var/telegraph_delay = TELEGRAPH_QUICK
 	var/erupt_direct = 40
 	var/erupt_aoe = 20
 	var/erupt_push = 1
+	var/pillar_lifetime = 10 SECONDS
 	var/pillar_integrity = 150
 
 	var/max_tiles = 7
@@ -174,7 +175,7 @@
 	pillar.max_integrity = pillar_integrity
 	pillar.obj_integrity = pillar_integrity
 	pillar.caster_ref = WEAKREF(caster)
-	QDEL_IN(pillar, erupt_cooldown)
+	QDEL_IN(pillar, pillar_lifetime)
 
 /datum/action/cooldown/spell/tumult/proc/cast_charge(mob/living/carbon/human/H, atom/cast_on)
 	if(rolling)
