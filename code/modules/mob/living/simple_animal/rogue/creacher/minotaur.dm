@@ -20,7 +20,7 @@
 	STACON = 19
 	STASTR = 16
 	STASPD = 5
-	base_intents = list(/datum/intent/simple/minotaur_unarmed, /datum/intent/simple/minotaur_smash)
+	base_intents = list(/datum/intent/simple/minotaur_unarmed, /datum/intent/simple/troll_sweep, /datum/intent/simple/minotaur_smash)
 	botched_butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 1,
 						/obj/item/natural/hide = 1, /obj/item/natural/bundle/bone/full = 2)
 	butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 2,
@@ -79,7 +79,7 @@
 	icon_state = "MinotaurMale_Axe"
 	icon_living = "MinotaurMale_Axe"
 	icon_dead = "MinotaurMale_dead"
-	base_intents = list(/datum/intent/simple/minotaur_axe, /datum/intent/simple/minotaur_axe/heavy)
+	base_intents = list(/datum/intent/simple/minotaur_axe, /datum/intent/simple/minotaur_axe/chop, /datum/intent/simple/minotaur_axe/heavy, /datum/intent/simple/troll_axe/sweep)
 	attack_sound = BLADEWOOSH_HUGE
 	sweep_ability = /datum/action/cooldown/spell/telegraphed_strike/mob_ability/minotaur_sweep/axe
 	melee_damage_lower = 65
@@ -94,6 +94,9 @@
 /mob/living/simple_animal/hostile/retaliate/rogue/minotaur/death(gibbed)
 	..()
 	update_icon()
+
+/mob/living/simple_animal/hostile/retaliate/rogue/minotaur/choose_attack_intent(atom/target)
+	return choose_weapon_intent(target)
 
 /mob/living/simple_animal/hostile/retaliate/rogue/minotaur/taunted(mob/user)
 	emote("aggro")
@@ -120,8 +123,8 @@
 	name = "strike"
 	icon_state = "instrike"
 	attack_verb = list("punches", "strikes", "kicks", "steps on", "crushes", "bites")
-	animname = "cut"
-	blade_class = BCLASS_CUT
+	animname = "strike"
+	blade_class = BCLASS_BLUNT
 	hitsound = list('sound/combat/hits/blunt/genblunt (1).ogg','sound/combat/hits/blunt/genblunt (2).ogg','sound/combat/hits/blunt/genblunt (3).ogg')
 	miss_sound = "bluntwooshlarge"
 	chargetime = 0
@@ -129,32 +132,46 @@
 	swingdelay = 3
 	candodge = TRUE
 	canparry = TRUE
-	item_d_type = "stab"
+	item_d_type = "blunt"
+	wbalance = WBALANCE_HEAVY
+	intent_intdamage_factor = BLUNT_DEFAULT_INT_DAMAGEFACTOR
 	clickcd = MINOTAUR_ATTACK_SPEED
-	cleave = /datum/cleave_pattern/horizontal_sweep
 
 /datum/intent/simple/minotaur_axe
-	name = "chop"
-	icon_state = "inchop"
+	name = "cut"
+	icon_state = "incut"
 	attack_verb = list("hacks at", "slashes", "chops", "cleaves", "carves into", "buries its axe into")
-	animname = "chop"
+	animname = "cut"
 	blade_class = BCLASS_CUT
-	hitsound = "genchop"
+	hitsound = "genslash"
 	miss_text = "hacks at nothing"
 	miss_sound = "bladewooshhuge"
-	chargetime = 10
-	penfactor = PEN_NONE
+	penfactor = PEN_LIGHT
 	swingdelay = 3
+	wbalance = WBALANCE_HEAVY
 	candodge = TRUE
 	canparry = TRUE
 	reach = 2
-	item_d_type = "stab"
+	item_d_type = "slash"
 	clickcd = MINOTAUR_AXE_ATTACK_SPEED
-	cleave = /datum/cleave_pattern/horizontal_sweep
+
+/datum/intent/simple/minotaur_axe/chop
+	name = "chop"
+	icon_state = "inchop"
+	animname = "chop"
+	blade_class = BCLASS_CHOP
+	hitsound = "genchop"
+	penfactor = PEN_MEDIUM
+	swingdelay = 0.8 SECONDS
+	swingdelay_type = SWINGDELAY_PENALTY
 
 /datum/intent/simple/minotaur_axe/heavy
-	name = "heavy chop"
+	name = "hack"
 	icon_state = "inhack"
+	animname = "chop"
+	blade_class = BCLASS_CHOP
+	hitsound = "genchop"
+	penfactor = PEN_BSTEEL
 	swingdelay = 1.3 SECONDS
 	swingdelay_type = SWINGDELAY_CANCEL
 	candodge = FALSE
@@ -167,11 +184,13 @@
 	icon_state = "insmash"
 	attack_verb = list("smashes", "stomps on", "slams")
 	animname = "strike"
-	blade_class = BCLASS_BLUNT
+	blade_class = BCLASS_SMASH
 	item_d_type = "blunt"
 	hitsound = list('sound/combat/hits/smashlimb (1).ogg','sound/combat/hits/smashlimb (2).ogg','sound/combat/hits/smashlimb (3).ogg')
 	chargetime = 0
 	penfactor = PEN_NONE
+	wbalance = WBALANCE_HEAVY
+	intent_intdamage_factor = BLUNT_DEFAULT_INT_DAMAGEFACTOR
 	swingdelay = 1 SECONDS
 	swingdelay_type = SWINGDELAY_CANCEL
 	candodge = FALSE

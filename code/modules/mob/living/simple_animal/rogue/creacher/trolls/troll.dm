@@ -144,43 +144,7 @@
 	visible_message(span_warning("\The [src]'s wounds stop closing."))
 
 /mob/living/simple_animal/hostile/retaliate/rogue/troll/choose_attack_intent(atom/target)
-	if(swinging || !length(possible_a_intents))
-		return a_intent
-	var/datum/intent/red = ready_red_swing()
-	if(red)
-		return red
-	for(var/datum/intent/option in possible_a_intents)
-		if(!istype(option.cleave, /datum/cleave_pattern/frontal_arc))
-			continue
-		if(get_dist(src, target) <= option.reach && swipe_catches_more(option, target))
-			return option
-	var/datum/intent/basic = possible_a_intents[1]
-	if(!ishuman(target))
-		return basic
-	var/datum/intent/chop = locate(/datum/intent/simple/troll_axe/chop) in possible_a_intents
-	if(chop && !intent_gets_through(basic, target) && intent_gets_through(chop, target))
-		return chop
-	return basic
-
-/mob/living/simple_animal/hostile/retaliate/rogue/troll/proc/swipe_catches_more(datum/intent/swipe, atom/target)
-	var/turf/origin = get_turf(target)
-	if(!swipe.cleave || !origin)
-		return FALSE
-	for(var/turf/T in swipe.cleave.get_cleave_turfs(src, origin))
-		for(var/mob/living/L in T)
-			if(L == target || L == src || L.stat == DEAD || faction_check_mob(L))
-				continue
-			return TRUE
-	return FALSE
-
-/mob/living/simple_animal/hostile/retaliate/rogue/troll/proc/intent_gets_through(datum/intent/attack, mob/living/carbon/human/victim)
-	var/d_type = attack.item_d_type
-	var/obj/item/clothing/worn = victim.get_best_worn_armor(BODY_ZONE_CHEST, d_type)
-	if(!worn)
-		return TRUE
-	if(d_type in ARMOR_DR_TYPES)
-		return FALSE
-	return attack.penfactor > worn.armor.getRating(d_type)
+	return choose_weapon_intent(target)
 
 // these procs apply to all trolls. that being said; if you want your regular trolls to hide, USE BOG TROLLS!!
 // normal trolls DO NOT have the overrides to make these function right.

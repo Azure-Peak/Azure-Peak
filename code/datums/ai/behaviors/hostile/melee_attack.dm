@@ -97,6 +97,46 @@
 		return pick(fallback)
 	return pick(possible_a_intents)
 
+/mob/living/simple_animal/proc/choose_weapon_intent(atom/target)
+	if(swinging || !length(possible_a_intents))
+		return a_intent
+	var/datum/intent/red = ready_red_swing()
+	if(red)
+		return red
+	var/datum/intent/basic = possible_a_intents[1]
+	var/datum/intent/piercing
+	var/mob/living/carbon/human/victim = ishuman(target) ? target : null
+	var/blocked = victim && !intent_gets_through(basic, victim)
+	for(var/datum/intent/option in possible_a_intents)
+		if(option == basic || option.is_red_swing() || get_dist(src, target) > option.reach)
+			continue
+		if(istype(option.cleave, /datum/cleave_pattern/frontal_arc))
+			if(swipe_catches_more(option, target))
+				return option
+		else if(blocked && !piercing && intent_gets_through(option, victim))
+			piercing = option
+	return piercing || basic
+
+/mob/living/simple_animal/proc/swipe_catches_more(datum/intent/swipe, atom/target)
+	var/turf/origin = get_turf(target)
+	if(!swipe.cleave || !origin)
+		return FALSE
+	for(var/turf/T in swipe.cleave.get_cleave_turfs(src, origin))
+		for(var/mob/living/L in T)
+			if(L == target || L == src || L.stat == DEAD || faction_check_mob(L))
+				continue
+			return TRUE
+	return FALSE
+
+/mob/living/simple_animal/proc/intent_gets_through(datum/intent/attack, mob/living/carbon/human/victim)
+	var/d_type = attack.item_d_type
+	var/obj/item/clothing/worn = victim.get_best_worn_armor(BODY_ZONE_CHEST, d_type)
+	if(!worn)
+		return TRUE
+	if(d_type in ARMOR_DR_TYPES)
+		return FALSE
+	return attack.penfactor > worn.armor.getRating(d_type)
+
 /mob/living/simple_animal/proc/ready_red_swing()
 	if(!last_swing_stopped)
 		return null
