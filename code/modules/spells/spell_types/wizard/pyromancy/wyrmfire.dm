@@ -73,7 +73,6 @@
 	/// Radius for structural damage. Uses arcyne_aoe_radius if not set.
 	var/structural_damage_radius = 0
 	var/blast_name = "Fireball"
-	var/sprite_scale = 1
 
 // Legacy for compatibility reason
 /obj/projectile/magic/aoe/fireball/rogue/arc
@@ -82,15 +81,6 @@
 
 /obj/projectile/magic/aoe/fireball/rogue/get_blast_radius()
 	return arcyne_aoe_radius
-
-/obj/projectile/magic/aoe/fireball/rogue/pixel_move(trajectory_multiplier, hitscanning = FALSE)
-	. = ..()
-	if(sprite_scale == 1 || QDELETED(src))
-		return
-	var/matrix/M = matrix()
-	M.Scale(sprite_scale)
-	M.Turn(Angle)
-	transform = M
 
 /obj/projectile/magic/aoe/fireball/rogue/on_hit(target, blocked = FALSE)
 	..()

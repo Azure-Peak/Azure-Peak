@@ -24,6 +24,9 @@
 
 /obj/projectile/magic/aoe/fireball/rogue/greater
 	name = "great fireball"
+	icon = 'icons/obj/magic_projectiles64.dmi'
+	pixel_w = -16
+	pixel_z = -16
 	light_outer_range = 4
 	speed = 3.5
 	damage = SPELL_DMG(130)
@@ -31,7 +34,6 @@
 	arcyne_aoe_damage = SPELL_DMG(75)
 	structural_damage = 150
 	blast_name = "Greater Fireball"
-	sprite_scale = 1.75
 
 /obj/projectile/magic/aoe/fireball/rogue/greater/arc
 	name = "arced great fireball"
@@ -39,6 +41,9 @@
 
 /obj/projectile/magic/aoe/fireball/rogue/artillery/greater
 	name = "great artillery fireball"
+	icon = 'icons/obj/magic_projectiles64.dmi'
+	pixel_w = -16
+	pixel_z = -16
 	light_outer_range = 4
 	damage = SPELL_DMG(115)
 	arcyne_aoe_radius = 2
@@ -46,7 +51,6 @@
 	structural_damage = 600
 	structural_damage_radius = 2
 	blast_name = "Greater Fireball"
-	sprite_scale = 1.75
 
 /obj/projectile/magic/aoe/fireball/rogue/artillery/greater/arc
 	name = "arced great artillery fireball"
