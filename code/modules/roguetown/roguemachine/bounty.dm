@@ -645,14 +645,14 @@
 			log_admin("[M.real_name] was killed by the EXCIDIUM.")
 			playsound(src, 'sound/combat/vite.ogg', 100, FALSE, -1)
 			M.emote("superagony")
+			ADD_TRAIT(M, TRAIT_DNR, CASTIFICO_TRAIT) //Skeletonize on the head was used before the DNR Trait came about.
 			if(isconstruct(M))
 				M.visible_message(span_warningbig("The CASTIFICO begins to CUT and TEAR into [M]'s CHEST until the CORE is left a RUINED MESS within it's cavity. Justice has been served."))
-				victim_head?.skeletonize() //Should this be the chest instead?
-				M.death()
+				M.apply_damage(50, BRUTE, BODY_ZONE_CHEST) //Flavour to represent the action.
 			else
 				M.visible_message(span_warningbig("The CASTIFICO begins GRUESOMELY SHAVING OUT every bit and ounce of [M]'s FLESH on their HEAD, leaving only a grinning, bleeding skull behind. Justice has been served."))
-				victim_head?.skeletonize()
-				M.death()
+				victim_head?.skeletonize() //With the DNR trait and direct death call, more of a flavour action.
+			M.death()
 			submission = TRUE
 	else
 		M.Unconscious(15 SECONDS)
