@@ -10,7 +10,14 @@ GLOBAL_DATUM(economic_chronicle, /datum/economic_chronicle)
 /datum/economic_chronicle/ui_state(mob/user)
 	return GLOB.always_state
 
+/datum/economic_chronicle/ui_status(mob/user, datum/ui_state/state)
+	if(!can_view_chronicle(user))
+		return UI_CLOSE
+	return ..()
+
 /datum/economic_chronicle/ui_interact(mob/user, datum/tgui/ui)
+	if(!can_view_chronicle(user))
+		return
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
 		ui = new(user, src, "EconomicChronicle", "Realm Economics")

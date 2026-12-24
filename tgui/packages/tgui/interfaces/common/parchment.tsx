@@ -22,6 +22,9 @@ export const BUTTON_BG = 'var(--p-button-bg)';
 export const TITLE = 'var(--p-title)';
 export const TITLE_FONT = 'var(--p-title-font)';
 
+export const tintedInk = (color: string) =>
+  `oklch(from ${color} var(--p-tint-lightness) min(c, 0.15) h)`;
+
 export const SERIF = '"Lora", Georgia, serif';
 
 export const pageStyle: CSSProperties = {

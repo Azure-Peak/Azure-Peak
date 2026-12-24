@@ -1874,6 +1874,7 @@
 #include "code\modules\cargo\packsrogue\wretchcamp\wretch_utility_supplies.dm"
 #include "code\modules\chatter\chatter.dm"
 #include "code\modules\client\border_control.dm"
+#include "code\modules\client\chronicle.dm"
 #include "code\modules\client\client_colour.dm"
 #include "code\modules\client\client_defines.dm"
 #include "code\modules\client\client_procs.dm"

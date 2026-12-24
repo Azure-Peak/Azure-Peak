@@ -231,7 +231,8 @@ GLOBAL_LIST_EMPTY(respawncounts)
 
 	if(!check_rights(R_ADMIN|R_DEBUG))
 		return
-	show_round_stats(pick_assoc(GLOB.featured_stats))
+	var/datum/chronicle/chronicle = get_chronicle()
+	chronicle.ui_interact(mob)
 	log_admin("[key_name(src)] opened the Chronicle preview.")
 	SSblackbox.record_feedback("tally", "admin_verb", 1, "View Chronicle")
 
