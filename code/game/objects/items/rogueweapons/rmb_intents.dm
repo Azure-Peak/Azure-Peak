@@ -213,7 +213,7 @@
 		H.visible_message(span_warning("[H] steps into [solid_obstacle]!"), span_warning("I dash into [solid_obstacle]!"))
 		addtimer(CALLBACK(H, TYPE_PROC_REF(/mob/living/carbon/human, Knockdown), 10), 10)
 		if(H.client && !H.client.is_localhost())
-			H.apply_status_effect(/datum/status_effect/debuff/markedstepcd, 20 SECONDS)
+			H.apply_status_effect(/datum/status_effect/debuff/markedstepcd, 10 SECONDS)
 		return
 
 	// Incredibly hacky, but lets us control how fast we move.
