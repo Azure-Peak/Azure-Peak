@@ -14,7 +14,7 @@
 							Cacophonist gains a bonus rhythm pick (3 total) and song slot (5 total), with Expert Swords and Whips & Flails (Alloy-tipped whip & Arming Sword).<br>\
 							Boomwhacker gains Expert Pugilist, with Expert Unarmed and Wrestling (Knuckle dusters & Katar).<br>\
 							Chanter gains T1 miracles (slow Devotion regen) and +1 Speed, with Journeyman Holy skill.<br>\
-							Cipher gains one Minor Arcane aspect, eight Utility points, and +1 Speed."
+							Cipher gains two Minor Arcane aspects, eight Utility points, Arcyne Ward, Bolstering Note, Arcyne Forge, Conjure Instrument, and +1 Speed."
 	subclass_stats = list(
 		STATKEY_INT = 1,
 		STATKEY_WIL = 2,
@@ -127,6 +127,11 @@
 		"Cipher" = list(
 			"traits" = list(TRAIT_ARCYNE),
 			"skills" = list(/datum/skill/magic/arcane = SKILL_LEVEL_JOURNEYMAN),
+			"spells" = list(
+				/datum/action/cooldown/spell/projectile/bolstering_note,
+				/datum/action/cooldown/spell/arcyne_forge,
+				/datum/action/cooldown/spell/conjure_instrument,
+			),
 			"stats" = list(STATKEY_SPD = 1),
 			"r_hand" = /obj/item/rogueweapon/spellbook,
 		),
@@ -151,4 +156,4 @@
 			var/datum/devotion/D = new /datum/devotion(H, H.patron)
 			D.grant_miracles(H, cleric_tier = CLERIC_T1, passive_gain = CLERIC_REGEN_WEAK, devotion_limit = CLERIC_REQ_1)
 		if("Cipher")
-			H.mind.setup_mage_aspects(list("mastery" = FALSE, "major" = 0, "minor" = 1, "utilities" = 8))
+			H.mind.setup_mage_aspects(list("mastery" = FALSE, "major" = 0, "minor" = 2, "utilities" = 8, "ward" = TRUE))
