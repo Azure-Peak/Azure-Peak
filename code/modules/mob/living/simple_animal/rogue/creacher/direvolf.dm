@@ -31,7 +31,8 @@
 						/obj/item/alch/viscera = 4,
 						/obj/item/natural/fur/wolf = 3,
 						/obj/item/natural/bone = 4)
-	threat_point = THREAT_DEADLY
+	threat_point = THREAT_DANGEROUS_PLUS
+	combat_skill = SKILL_LEVEL_EXPERT
 	health = BEAR_HEALTH	//volf is 120, direbear is 500
 	maxHealth = BEAR_HEALTH
 	melee_damage_lower = 50		// Ouch!!

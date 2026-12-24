@@ -1,7 +1,8 @@
 //chest mimic, ported from ratwood
 
 /mob/living/simple_animal/hostile/retaliate/rogue/mimic
-	threat_point = THREAT_ELITE
+	threat_point = THREAT_DEADLY
+	combat_skill = SKILL_LEVEL_MASTER
 	anatomy_type = /datum/anatomy/amorphous/mimic
 	name = "chest"
 	desc = "A wooden chest with a lid held on metal hinges."
