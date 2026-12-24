@@ -247,6 +247,12 @@
 	var/datum/intent/attack_intent = a_intent
 	if(istype(attack_intent))
 		. *= attack_intent.damfactor
+	. *= max(1 + strength_damage_bonus(STASTR) - strength_damage_bonus(initial(STASTR)), 0.1)
+
+/mob/living/simple_animal/proc/strength_damage_bonus(strength)
+	if(strength > STRENGTH_SOFTCAP && !HAS_TRAIT(src, TRAIT_STRENGTH_UNCAPPED))
+		return (STRENGTH_SOFTCAP - 10) * STRENGTH_MULT + (strength - STRENGTH_SOFTCAP) * STRENGTH_CAPPEDMULT
+	return (strength - 10) * STRENGTH_MULT
 
 /mob/living/simple_animal/attack_animal(mob/living/simple_animal/M)
 	. = ..()
