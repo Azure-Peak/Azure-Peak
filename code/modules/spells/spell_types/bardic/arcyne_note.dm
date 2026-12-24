@@ -75,7 +75,7 @@
 		qdel(src)
 		return FALSE
 	listener.stamina_add(-BOLSTERING_NOTE_STAMINA)
-	listener.balloon_alert_to_viewers("+[BOLSTERING_NOTE_STAMINA] stam!", listener, span_buff())
+	listener.balloon_alert_to_viewers("<font color = '#44bb44'>+[BOLSTERING_NOTE_STAMINA] stam!</font>")
 	to_chat(listener, span_notice("The note passes through me, and I catch my breath."))
 	playsound(get_turf(listener), 'sound/magic/buffrollaccent.ogg', 50, TRUE)
 	hits++
