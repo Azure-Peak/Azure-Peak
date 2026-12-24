@@ -52,6 +52,8 @@ GLOBAL_DATUM(chronicle, /datum/chronicle)
 	data["church"] = get_section("church")
 	data["gods"] = get_section("gods")
 	data["whispers"] = get_section("whispers")
+	data["heroes"] = get_section("heroes")
+	data["villains"] = get_section("villains")
 	return data
 
 /datum/chronicle/proc/get_section(section)
@@ -69,6 +71,10 @@ GLOBAL_DATUM(chronicle, /datum/chronicle)
 			snapshot = build_gods_snapshot()
 		if("whispers")
 			snapshot = build_whispers_snapshot()
+		if("heroes")
+			snapshot = build_heroes_snapshot()
+		if("villains")
+			snapshot = build_villains_snapshot()
 	if(SSticker.current_state == GAME_STATE_FINISHED)
 		cached_sections[section] = snapshot
 	return snapshot

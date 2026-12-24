@@ -128,10 +128,34 @@ export type WhispersSnapshot = {
   prayers: string[];
 };
 
+export type ChroniclePerson = {
+  known: boolean;
+  player?: string;
+  name?: string;
+  role?: string | null;
+  dead?: boolean;
+  objectives: {
+    number: number;
+    text: string;
+    completed: boolean;
+  }[];
+};
+
+export type VillainsSnapshot = {
+  confessors: string[];
+  groups: {
+    name: string;
+    members: ChroniclePerson[];
+  }[];
+  false_rumours: string[];
+};
+
 export type ChronicleData = {
   statistics: StatisticsSnapshot;
   blood_toll: BloodTollSnapshot;
   church: ChurchSnapshot;
   gods: GodsSnapshot;
   whispers: WhispersSnapshot;
+  heroes: ChroniclePerson[];
+  villains: VillainsSnapshot;
 };
