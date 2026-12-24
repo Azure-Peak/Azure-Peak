@@ -149,6 +149,7 @@
 	///If the creature has, and can use, hands.
 	var/dextrous = FALSE
 	var/dextrous_hud_type = /datum/hud/dextrous
+	hud_type = /datum/hud/creature
 
 	///Domestication.
 	var/tame = FALSE
@@ -474,9 +475,7 @@
 	..()
 	update_damage_overlays()
 	show_damage_stage()
-	if(istype(hud_used, /datum/hud/dextrous/oozeling))
-		var/datum/hud/dextrous/oozeling/oozeling_hud = hud_used
-		oozeling_hud.update_health_indicator(src)
+	hud_used?.update_health_indicator(src)
 
 /mob/living/simple_animal/hostile/forceMove(turf/T)
 	var/list/BM = list()
