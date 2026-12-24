@@ -2,6 +2,7 @@
 	abstract_type = /datum/action/cooldown/spell/telegraphed_strike/mob_ability
 	button_icon = 'icons/mob/actions/mob_actions.dmi'
 	button_icon_state = "mob_ability"
+	hide_charge_effect = TRUE
 	panel = null
 	use_chance = 100
 	click_to_activate = TRUE

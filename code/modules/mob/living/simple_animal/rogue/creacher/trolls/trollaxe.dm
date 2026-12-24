@@ -2,6 +2,7 @@
 	name = "troll skull-splitter"
 	desc = "This one seems smarter than the rest... And its axe could cut a man in two."
 	icon = 'icons/roguetown/mob/monster/trolls/troll_axe.dmi'
+	threat_point = THREAT_ELITE
 	perfect_butcher_results = list(
 		/obj/item/reagent_containers/food/snacks/rogue/meat/steak/troll = 5,
 		/obj/item/natural/hide = 5,
@@ -18,6 +19,12 @@
 	base_intents = list(/datum/intent/simple/troll_axe, /datum/intent/simple/troll_axe/chop, /datum/intent/simple/troll_axe/heavy, /datum/intent/simple/troll_axe/sweep)
 	attack_sound = BLADEWOOSH_HUGE
 	loot = list(/obj/item/rogueweapon/stoneaxe/woodcut/troll)
+	ai_controller = /datum/ai_controller/troll_cave
+
+/mob/living/simple_animal/hostile/retaliate/rogue/troll/axe/Initialize(mapload)
+	. = ..()
+	var/datum/action/cooldown/spell/telegraphed_strike/mob_ability/minotaur_sweep/axe/swipe = new(src)
+	swipe.Grant(src)
 
 /datum/intent/simple/troll_axe
 	name = "cut"

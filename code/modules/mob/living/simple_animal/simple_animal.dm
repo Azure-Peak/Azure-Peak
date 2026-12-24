@@ -234,6 +234,11 @@
 /mob/living/simple_animal/get_blood_color()
 	return blood_color
 
+/mob/living/simple_animal/get_bleed_mod()
+	. = ..()
+	if(maxHealth > SIMPLEMOB_BLEED_REFERENCE_HEALTH)
+		. *= SIMPLEMOB_BLEED_REFERENCE_HEALTH / maxHealth
+
 /mob/living/simple_animal/Initialize(mapload)
 	. = ..()
 	if(gender == PLURAL)
@@ -1352,6 +1357,19 @@
 /mob/living/simple_animal/Login()
 	. = ..()
 	walk(src, 0)
+	grant_mend_wounds()
+
+/mob/living/simple_animal/proc/grant_mend_wounds()
+	if(!HAS_TRAIT(src, TRAIT_SIMPLE_WOUNDS) || (locate(/obj/shapeshift_holder) in src))
+		return
+	if(locate(/datum/action/cooldown/spell/mend_wounds) in actions)
+		return
+	var/datum/action/cooldown/spell/mend_wounds/mend = new(src)
+	mend.Grant(src)
+
+/mob/living/simple_animal/proc/close_wounds(amount)
+	var/static/list/unclosable = list(/datum/wound/cripple)
+	return heal_wounds(amount, excluded_types = unclosable)
 
 /mob/living/simple_animal/Life()
 	. = ..()
@@ -1359,6 +1377,8 @@
 		if(client || stamina > 0 || energy < max_energy)
 			update_energy()
 			update_stamina()
+		if(simple_bleeding > 0 && !is_in_combat())
+			close_wounds(SIMPLEMOB_WOUND_CLOSE_RATE)
 		if(stat == CONSCIOUS && ai_controller?.ai_status == AI_STATUS_ON)
 			handle_automated_speech()
 		if(food > 0)
