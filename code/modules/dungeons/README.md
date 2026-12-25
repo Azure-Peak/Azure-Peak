@@ -23,7 +23,7 @@ The occupier of the dungeon is rolled by occupying_factions. Which is a weighted
 - name: The name of the faction
 - faction_id: A quest faction from which it pulls mobs for guard landmarks
 - boss_types: Boss mobs, weighted. Leave it empty to use the faction's boss pool.
-- completion_pool: Rewards that is spawned after the boss is cleared. It despawns on reoccupation
+- completion_pool: Rewards that is spawned after the boss is cleared. It despawns on reoccupation if not picked up
 
 Hand-placed mobs will respawn every occupation as the type they were before.
 

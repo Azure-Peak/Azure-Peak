@@ -24,6 +24,8 @@
 	var/report_time
 	var/clear_report_timer
 	var/datum/weakref/reward_ref
+	var/list/spawn_queue = list()
+	var/spawn_timer
 
 /datum/dungeon/proc/setup()
 	for(var/area/dungeon_area as anything in GLOB.areas)
@@ -98,8 +100,9 @@
 	occupation_count++
 	var/mob/living/boss = spawn_dungeon_mob(boss_type, boss_spawn)
 	if(faction)
-		spawn_guards(faction)
-	restore_mapped_mobs()
+		queue_guards(faction)
+	queue_mapped_mobs()
+	start_spawning()
 	boss_ref = WEAKREF(boss)
 	RegisterSignals(boss, list(COMSIG_MOB_DEATH, COMSIG_PARENT_QDELETING), PROC_REF(on_boss_death))
 	occupier = rolled
@@ -110,7 +113,7 @@
 	reset_boss_levers()
 	return TRUE
 
-/datum/dungeon/proc/spawn_guards(datum/quest_faction/faction)
+/datum/dungeon/proc/queue_guards(datum/quest_faction/faction)
 	if(!length(faction.mob_types))
 		return
 	var/list/ranged_types = list()
@@ -119,15 +122,29 @@
 			ranged_types[path] = faction.mob_types[path]
 	for(var/obj/effect/landmark/dungeon_guard/guard_spawn as anything in guard_spawns)
 		var/list/candidates = (guard_spawn.ranged && length(ranged_types)) ? ranged_types : faction.mob_types
-		spawn_group(candidates, DUNGEON_GUARD_SPOT_BUDGET, DUNGEON_GUARD_SPOT_MAX_MOBS, guard_spawn)
+		queue_group(candidates, DUNGEON_GUARD_SPOT_BUDGET, DUNGEON_GUARD_SPOT_MAX_MOBS, guard_spawn)
 
-/datum/dungeon/proc/spawn_group(list/candidates, budget, max_mobs, atom/spawn_point)
-	var/list/group = list()
+/datum/dungeon/proc/queue_group(list/candidates, budget, max_mobs, atom/spawn_point)
 	var/list/picks = compose_threat_picks(candidates, budget, max_mobs)
 	var/list/spawn_turfs = get_group_turfs(spawn_point)
 	for(var/i in 1 to length(picks))
-		group += spawn_dungeon_mob(picks[i], spawn_turfs[(i - 1) % length(spawn_turfs) + 1])
-	return group
+		spawn_queue += new /datum/dungeon_spawn_order(picks[i], spawn_turfs[(i - 1) % length(spawn_turfs) + 1])
+
+/datum/dungeon/proc/start_spawning()
+	if(spawn_timer || !length(spawn_queue))
+		return
+	spawn_timer = addtimer(CALLBACK(src, PROC_REF(spawn_next_batch)), DUNGEON_SPAWN_INTERVAL, TIMER_STOPPABLE)
+
+/datum/dungeon/proc/spawn_next_batch()
+	spawn_timer = null
+	for(var/i in 1 to min(DUNGEON_SPAWN_BATCH, length(spawn_queue)))
+		var/datum/dungeon_spawn_order/order = popleft(spawn_queue)
+		if(order.record)
+			restore_mapped_mob(order.record)
+		else
+			spawn_dungeon_mob(order.mob_type, order.spawn_turf)
+		qdel(order)
+	start_spawning()
 
 /datum/dungeon/proc/get_group_turfs(atom/spawn_point)
 	var/turf/origin = get_turf(spawn_point)
@@ -151,17 +168,20 @@
 	claim_mob(mapped)
 	mapped_mobs += new /datum/dungeon_mapped_mob(mapped)
 
-/datum/dungeon/proc/restore_mapped_mobs()
+/datum/dungeon/proc/queue_mapped_mobs()
 	for(var/datum/dungeon_mapped_mob/record as anything in mapped_mobs)
 		var/mob/living/current = record.mob_ref?.resolve()
 		if(current && current.stat != DEAD)
 			continue
 		if(current && !current.mind)
 			qdel(current)
-		var/mob/living/restored = new record.mob_type(record.home)
-		claim_mob(restored)
-		restored.mark_contract_spawned(head_bounty = TRUE)
-		record.mob_ref = WEAKREF(restored)
+		spawn_queue += new /datum/dungeon_spawn_order(record.mob_type, record.home, record)
+
+/datum/dungeon/proc/restore_mapped_mob(datum/dungeon_mapped_mob/record)
+	var/mob/living/restored = new record.mob_type(record.home)
+	claim_mob(restored)
+	restored.mark_contract_spawned(head_bounty = TRUE)
+	record.mob_ref = WEAKREF(restored)
 
 /datum/dungeon/proc/activate_boss_fight(mob/living/activator)
 	if(state != DUNGEON_STATE_OCCUPIED || boss_fight_active)
@@ -180,6 +200,9 @@
 	reoccupy_pending = FALSE
 	deltimer(clear_report_timer)
 	clear_report_timer = null
+	deltimer(spawn_timer)
+	spawn_timer = null
+	QDEL_LIST(spawn_queue)
 	var/obj/item/reward = reward_ref?.resolve()
 	if(reward && isturf(reward.loc) && is_type_in_list(get_area(reward), area_types))
 		qdel(reward)
@@ -247,3 +270,13 @@
 	mob_type = mapped.type
 	home = get_turf(mapped)
 	mob_ref = WEAKREF(mapped)
+
+/datum/dungeon_spawn_order
+	var/mob_type
+	var/turf/spawn_turf
+	var/datum/dungeon_mapped_mob/record
+
+/datum/dungeon_spawn_order/New(mob_type, turf/spawn_turf, datum/dungeon_mapped_mob/record)
+	src.mob_type = mob_type
+	src.spawn_turf = spawn_turf
+	src.record = record
