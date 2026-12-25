@@ -1,0 +1,10 @@
+author: "WeNeedMorePhoron"
+delete-after: True
+changes:
+  - rscadd: "Rearranged the Loadout Menu, moved it to Parchment Theme(s) because I like it better and think we should move to it, eventually"
+  - rscadd: "Made the categories show up on the left and sort it properly. Donator and Triumphs go to bottom"
+  - rscadd: "Add a \"Selected Only\" tool"
+  - rscadd: "Add a Mass Color tool because sometimes there's some crazy people who main mage who decide to recolor all of their outfit every round based on a theme or not and they need to save time in their life"
+  - rscadd: "Every ACCOUNT now have 10x loadouts they can save and load between. I chose account based because character based multiplies extremely quickly."
+  - rscadd: "The last 5 descriptor closed is saved - until the window is closed on loadout menu."
+  - rscadd: "All three parchment themes has been recolored to improve contrast to meet the 4.5 to 1 ratio for contrast ratio."
