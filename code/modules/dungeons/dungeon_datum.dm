@@ -25,7 +25,6 @@
 	var/report_state
 	var/report_holder
 	var/report_time
-	var/clear_report_timer
 	var/list/reward_refs = list()
 	var/list/spawn_queue = list()
 	var/spawn_timer
@@ -49,8 +48,7 @@
 /datum/dungeon/proc/activate()
 	active = TRUE
 	presence_timer = addtimer(CALLBACK(src, PROC_REF(check_presence)), DUNGEON_PRESENCE_CHECK, TIMER_STOPPABLE)
-	if(!clear_report_timer)
-		file_report()
+	file_report()
 
 /datum/dungeon/proc/check_presence()
 	presence_timer = null
@@ -199,8 +197,6 @@
 	if(state != DUNGEON_STATE_OCCUPIED || boss_fight_active)
 		return
 	boss_fight_active = TRUE
-	log_game("Dungeon [name] boss fight started by [key_name(activator)].")
-	message_admins("Dungeon [name] boss fight started by [key_name_admin(activator)].")
 
 /datum/dungeon/proc/evict()
 	var/mob/living/boss = boss_ref?.resolve()
@@ -210,8 +206,6 @@
 	deltimer(reoccupy_timer)
 	reoccupy_timer = null
 	reoccupy_pending = FALSE
-	deltimer(clear_report_timer)
-	clear_report_timer = null
 	deltimer(spawn_timer)
 	spawn_timer = null
 	QDEL_LIST(spawn_queue)
@@ -257,11 +251,11 @@
 	state = DUNGEON_STATE_CLEARED
 	set_fog(FALSE)
 	reoccupy_timer = addtimer(CALLBACK(src, PROC_REF(on_reoccupy_due)), DUNGEON_REOCCUPY_DELAY, TIMER_STOPPABLE)
-	clear_report_timer = addtimer(CALLBACK(src, PROC_REF(file_report)), DUNGEON_CLEAR_REPORT_DELAY, TIMER_STOPPABLE)
+	file_report()
 	unseal_chests()
 	spawn_reward()
-	log_game("Dungeon [name] cleared of [occupier?.name].")
-	message_admins("Dungeon [name] cleared of [occupier?.name].")
+	if(major)
+		SSeconomy.relieve_blockade(threat_region, "[name] has been cleared.")
 
 /datum/dungeon/proc/spawn_reward()
 	var/has_faction_reward = length(occupier?.completion_pool)
@@ -303,10 +297,6 @@
 			reward_refs += WEAKREF(valuable)
 
 /datum/dungeon/proc/file_report()
-	deltimer(clear_report_timer)
-	clear_report_timer = null
-	if(major && state == DUNGEON_STATE_CLEARED && report_state != DUNGEON_STATE_CLEARED)
-		SSeconomy.relieve_blockade(threat_region, "[name] has been cleared.")
 	report_state = state
 	report_holder = occupier?.name
 	report_time = world.time

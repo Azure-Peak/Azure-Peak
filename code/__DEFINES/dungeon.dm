@@ -11,9 +11,6 @@
 #define DUNGEON_PRESENCE_CHECK (30 SECONDS)
 #define DUNGEON_REOCCUPY_DELAY (60 MINUTES)
 
-// We want to avoid dungeon clear being insta reported and being too metable.
-#define DUNGEON_CLEAR_REPORT_DELAY (15 MINUTES)
-
 #define DUNGEON_GEAR_DESPAWN_DELAY (10 MINUTES)
 #define DUNGEON_GEAR_DESPAWN_STAGGER (2 MINUTES)
 
