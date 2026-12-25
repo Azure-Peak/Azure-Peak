@@ -1111,11 +1111,13 @@
 	SEND_SIGNAL(owner, COMSIG_MOB_AFTER_SPELL_CAST, src, cast_on)
 
 	// Casting while guarding breaks guard stance with a strain
+	if(isliving(owner))
+		var/mob/living/guarding_caster = owner
+		if(guarding_caster.has_status_effect(/datum/status_effect/buff/clash))
+			guarding_caster.bad_guard(span_warning("I can't focus while casting spells!"), cheesy = TRUE)
+
 	if(ishuman(owner))
 		var/mob/living/carbon/human/H = owner
-		if(H.has_status_effect(/datum/status_effect/buff/clash))
-			H.bad_guard(span_warning("I can't focus while casting spells!"), cheesy = TRUE)
-
 		if(!ignore_combat_tag)
 			H.changeNext_inCombat(IN_COMBAT_DELAY)
 

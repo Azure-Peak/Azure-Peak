@@ -19,6 +19,7 @@
 /mob/living/simple_animal
 	name = "animal"
 	npc_tactics = NPC_TACTICS_BASIC
+	possible_rmb_intents = list(/datum/rmb_intent/feint)
 	icon = 'icons/mob/animal.dmi'
 	health = 20
 	maxHealth = 20

@@ -575,6 +575,10 @@
 		to_chat(M, span_warning("Ah, Lux... I calm down considerably, but my hunger only increases."))
 		M.remove_status_effect(/datum/status_effect/debuff/deadite_grace)
 
+	if(M.has_status_effect(/datum/status_effect/buff/clash))
+		M.bad_guard(span_suicide("I tried to strike while focused on defense whole! It drains me!"), cheesy = TRUE)
+		return FALSE
+
 	if(!M.cleaving)
 		M.do_attack_animation(src, visual_effect_icon = M.a_intent.animname)
 		playsound(get_turf(M), pick(M.attack_sound), 100, FALSE)
@@ -628,7 +632,13 @@
 		var/datum/status_effect/buff/bulwark_of_oil/o = target.has_status_effect(/datum/status_effect/buff/bulwark_of_oil)
 		o.simple_defend(attacker) // I hate this why do we handle simplemob ripostes like this why dont we use signals like every other defense
 		return TRUE
-	if(!(ishuman(target) && target.has_status_effect(/datum/status_effect/buff/clash)))
+	if(!has_status_effect(/datum/status_effect/buff/clash))
+		return FALSE
+	if(isanimal(src))
+		var/mob/living/simple_animal/beast = src
+		beast.guard_riposte(attacker)
+		return TRUE
+	if(!ishuman(target))
 		return FALSE
 	var/obj/item/IM = target.get_active_held_item()
 	target.simple_clash(attacker, IM)

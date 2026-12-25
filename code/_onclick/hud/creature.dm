@@ -55,6 +55,20 @@
 		def_intent.update_icon()
 		static_inventory += def_intent
 
+	rmb_intent = new /atom/movable/screen/rmbintent(owner.client)
+	rmb_intent.hud = src
+	rmb_intent.screen_loc = rogueui_rmbintents
+	rmb_intent.update_icon()
+	static_inventory += rmb_intent
+
+	quad_intents = new /atom/movable/screen/quad_intents/creature
+	quad_intents.hud = src
+	static_inventory += quad_intents
+
+	var/atom/movable/screen/creature_guard/guard_button = new
+	guard_button.hud = src
+	static_inventory += guard_button
+
 	for(var/move_type in list(/atom/movable/screen/rogmove, /atom/movable/screen/rogmove/sprint))
 		var/atom/movable/screen/rogmove/selector = new move_type
 		selector.hud = src
@@ -97,6 +111,47 @@
 /atom/movable/screen/act_intent/rogintent/creature/switch_intent(r_index, l_index, oactive = FALSE)
 	. = ..()
 	border_vis2.icon = null
+
+/atom/movable/screen/quad_intents/creature
+	name = "kick"
+
+/atom/movable/screen/quad_intents/creature/New()
+	..()
+	switch_intent(null)
+
+/atom/movable/screen/quad_intents/creature/switch_intent(input)
+	var/static/list/kick_icons = list()
+	var/kick_state = input == QINTENT_KICK ? "mmbintents3" : "mmbintents0"
+	if(!kick_icons[kick_state])
+		var/icon/kick_row = icon('icons/mob/roguehud.dmi', kick_state)
+		kick_row.DrawBox(null, 1, 1, 32, 8)
+		kick_row.DrawBox(null, 1, 17, 32, 32)
+		kick_icons[kick_state] = kick_row
+	icon = kick_icons[kick_state]
+	icon_state = ""
+
+/atom/movable/screen/quad_intents/creature/Click(location, control, params)
+	if(!isliving(usr))
+		return
+	var/mob/living/creature = usr
+	creature.playsound_local(creature, 'sound/misc/click.ogg', 100)
+	creature.mmb_intent_change(QINTENT_KICK)
+
+/atom/movable/screen/creature_guard
+	name = "defend"
+	icon = 'icons/mob/roguehud.dmi'
+	icon_state = "rmbdef"
+	screen_loc = rogueui_give
+
+/atom/movable/screen/creature_guard/Click(location, control, params)
+	if(!isliving(usr))
+		return
+	var/mob/living/creature = usr
+	creature.playsound_local(creature, 'sound/misc/click.ogg', 100)
+	if(!creature.cmode)
+		to_chat(creature, span_warning("I need to be in combat mode to guard."))
+		return
+	creature.try_guard()
 
 #undef CREATURE_INTENT_TINT_YELLOW
 #undef CREATURE_INTENT_TINT_RED

@@ -242,6 +242,14 @@
 		next_attack_msg.Cut()
 		return TRUE
 
+/mob/living/simple_animal/bullet_act(obj/projectile/P, def_zone = BODY_ZONE_CHEST)
+	if(!(P.original == src && P.firer == src) && guard_deflect_projectile(P))
+		return BULLET_ACT_FORCE_PIERCE
+	return ..()
+
+/mob/living/simple_animal/get_punch_dmg()
+	return max(UNARMED_DAMAGE_DEFAULT * (1 + strength_damage_bonus(STASTR)), 1)
+
 /mob/living/simple_animal/proc/roll_melee_damage()
 	. = rand(melee_damage_lower, melee_damage_upper)
 	var/datum/intent/attack_intent = a_intent

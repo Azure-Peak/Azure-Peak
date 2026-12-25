@@ -126,6 +126,9 @@
 
 /mob/living/simple_animal/hostile/RangedAttack(atom/A, params) //Player firing
 	if(ranged && ranged_cooldown <= world.time)
+		if(has_status_effect(/datum/status_effect/buff/clash))
+			bad_guard("My focus was <b>heavily</b> disrupted!", cheesy = TRUE)
+			return
 		OpenFire(A)
 	..()
 

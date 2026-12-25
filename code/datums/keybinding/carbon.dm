@@ -140,9 +140,9 @@
 	category = CATEGORY_CARBON
 
 /datum/keybinding/carbon/guard/down(client/user)
-	if(!ishuman(user.mob))
+	if(!ishuman(user.mob) && !isanimal(user.mob))
 		return FALSE
-	var/mob/living/carbon/human/H = user.mob
+	var/mob/living/H = user.mob
 	if(!H.cmode)
 		to_chat(H, span_warning("I need to be in combat mode to guard."))
 		return FALSE
@@ -185,9 +185,9 @@
 	category = CATEGORY_CARBON
 
 /datum/keybinding/carbon/kick_intent/down(client/user)
-	if (!iscarbon(user.mob))
+	if (!iscarbon(user.mob) && !isanimal(user.mob))
 		return FALSE
-	var/mob/living/carbon/C = user.mob
+	var/mob/living/C = user.mob
 	C.mmb_intent_change(QINTENT_KICK)
 	return TRUE
 
