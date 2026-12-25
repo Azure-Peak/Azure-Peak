@@ -113,6 +113,7 @@ GLOBAL_LIST_EMPTY(chosen_names)
 	var/no_language_icon = FALSE
 	var/no_redflash = FALSE
 	var/no_storyteller_events = FALSE
+	var/old_human_examine = FALSE
 	var/top_examine = FALSE
 	var/show_nsfw_clothed = FALSE
 
