@@ -810,3 +810,51 @@
   - bugfix: Golgatha's Bless Intent is now gated to Absolver only, as intended.
   jinxynii:
   - rscadd: Added a donator outfit set for Lucine.
+2026-12-25:
+  Ollanius:
+  - code_imp: All .dms (or code files) related to melee weapons, ranged weapons, and
+      tools have been cleaned up. It should now be much cleaner to navigate between
+      different items and intents.
+  - code_imp: All .dmis (or sprite files) related to the aforementioned items have
+      been cleaned up, as well. Most melee weapons are now categorized by alloy instead
+      of individual type, in particular.
+  - code_imp: As frost-related stuff's now incorporated, the related code for elemental
+      frost arrows (and tinctures?) has been un-uncommented out.
+  - qol: Improves the .dmi-specific developer notes (seen in neon pink), so that spriters
+      or developers without any outside assistance can still figure out what to do.
+  - refactor: Consolidates all weapon-related .dmis and .dms into the appropriate
+      files..
+  - rscdel: ..and, in turn, deletes most standalone weapon-related .dmis and .dms
+      whose content has been folded into the appropriate place. If you notice any
+      missing textures or unrendered sprites, notify the developer as soon as possible.
+  - rscdel: Removes the Studded Flail from role loadouts, as it's a legacy asset that
+      was introduced before the advent of Triumph-specific reskins. Still purchasable;
+      will likely convert into a Triumph reskin potion as well, later on.
+  - bugfix: Silver Warclubs are now actually silver.
+  WeNeedMorePhoron:
+  - rscadd: Turn fog into a single scrolling image with torches and lamps that cut
+      holes in it.
+  - rscadd: Rain / blood rain / snow / hail / falling leaves / sakura petals is now
+      looping animations on each tile
+  - rscadd: Necra's Fog event will now end properly. I might do something to remove
+      the unused code and assets soon
+  - rscadd: Removed Virulent blade research that was overwritten during the fog PR
+  - rscdel: Removed the old weather system which is useless
+  - rscadd: Renamed particle weather to weather
+  cartmeow:
+  - bugfix: missed punches no longer bypass chest limbguard
+  dopamiin0:
+  - bugfix: fixed a recipe
+  fffelinid:
+  - rscadd: Added 'Royal Lineage' pop-up for the Duke on spawn, allowing them to choose
+      consort/suitor slots as well as define their relationship with the heirs.
+  - rscadd: Added chat pop-up on spawn that allows the consort & the prince/princess
+      to optionally inherit the Duke's surname.
+  - rscdel: Removes 'colors' choice pop-up from Duke on spawn, as its no longer necessary
+      and can instead be either set in Grand Duke role preferences or using the 'Change
+      Colors' verb on the throne.
+  - qol: Any open Consort & Suitor slots now close when the Duke far travels.
+  - qol: The Duke can now specify a preferred gender for their consort, locking the
+      Consort role to only that gender.
+  mumblemancer:
+  - bugfix: lowercased a few reagent names

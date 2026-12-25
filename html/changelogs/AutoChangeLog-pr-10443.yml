@@ -1,8 +1,0 @@
-author: "fffelinid"
-delete-after: True
-changes:
-  - rscadd: "Added 'Royal Lineage' pop-up for the Duke on spawn, allowing them to choose consort/suitor slots as well as define their relationship with the heirs."
-  - rscadd: "Added chat pop-up on spawn that allows the consort & the prince/princess to optionally inherit the Duke's surname."
-  - rscdel: "Removes 'colors' choice pop-up from Duke on spawn, as its no longer necessary and can instead be either set in Grand Duke role preferences or using the 'Change Colors' verb on the throne."
-  - qol: "Any open Consort & Suitor slots now close when the Duke far travels."
-  - qol: "The Duke can now specify a preferred gender for their consort, locking the Consort role to only that gender."
