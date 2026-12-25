@@ -196,8 +196,8 @@
 	first_time_text = "BANDIT CAMP"
 	converted_type = /area/rogue/indoors/shelter/mountains/decap
 	ceiling_protected = TRUE
-	threat_region = DETAIL_TEXT_DECAP
-	area_sniff_message = "You smell sweat men, women, and pine wood."
+	threat_region = THREAT_REGION_MOUNT_DECAP
+	area_sniff_message = "You smell sweaty men, women, and pine wood."
 
 /area/rogue/under/cave/minotaurcave
 	name = "Minotaur Cave"
