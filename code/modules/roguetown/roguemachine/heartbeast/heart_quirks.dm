@@ -193,20 +193,32 @@
 
 /datum/flesh_quirk/ambitious
 	name = "Ambitious"
-	description = "Responds better to people with titles or authority, may get offended. Inactive on stupid beasts."
+	description = "Responds better to nobles or anyone wearing a crown or circlet, may get offended. Inactive on stupid beasts."
 	rarity = 1
 	quirk_type = QUIRK_LANGUAGE
 	color = "#b22222"
 	required_item = /obj/item/alch/salvia
+	var/list/accepted_headwear = list(
+		/obj/item/clothing/head/roguetown/crown,
+		/obj/item/clothing/head/roguetown/circlet,
+		/obj/item/clothing/head/roguetown/nyle/consortcrown,
+	)
+
+/datum/flesh_quirk/ambitious/proc/has_authority(mob/speaker)
+	if(HAS_TRAIT(speaker, TRAIT_NOBLE))
+		return TRUE
+	if(!ishuman(speaker))
+		return FALSE
+	var/mob/living/carbon/human/human_speaker = speaker
+	return is_type_in_list(human_speaker.head, accepted_headwear) || is_type_in_list(human_speaker.wear_mask, accepted_headwear)
 
 /datum/flesh_quirk/ambitious/apply_language_quirk(mob/speaker, message, response_time, datum/component/chimeric_heart_beast/beast)
-	// Too tired for this, but allow wearing a crown or circlet for this later.
 	var/list/effects = list()
 
 	if(beast.language_tier < 2)
 		return effects
 
-	if(!HAS_TRAIT(speaker, TRAIT_NOBLE))
+	if(!has_authority(speaker))
 		effects["score_penalty"] = 25
 		effects["happiness_multiplier"] = 0.75
 		var/feedback_chance = beast.language_tier * 20
