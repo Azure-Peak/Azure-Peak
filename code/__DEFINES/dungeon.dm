@@ -13,3 +13,12 @@
 
 // We want to avoid dungeon clear being insta reported and being too metable.
 #define DUNGEON_CLEAR_REPORT_DELAY (15 MINUTES)
+
+#define DUNGEON_UNIQUE_FILTER "dungeon_unique_glow"
+#define DUNGEON_UNIQUE_GLOW_DIM "#FFC94D30"
+#define DUNGEON_UNIQUE_GLOW_BRIGHT "#FFC94DB0"
+#define DUNGEON_UNIQUE_GLOW_PULSE (1.5 SECONDS)
+#define DUNGEON_UNIQUE_SELLPRICE 500
+
+#define NIGHTSOIL_POT_PORTIONS 20
+#define NIGHTSOIL_POT_FERTILIZE 150

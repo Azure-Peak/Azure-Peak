@@ -165,7 +165,7 @@ SUBSYSTEM_DEF(church_altar)
 	var/is_precious_metal_weapon = istype(offering, /obj/item/rogueweapon) && (offering.is_silver || offering.smeltresult == /obj/item/ingot/gold)
 	var/category = get_derived_category(offering.type)
 	var/is_fine_garment = category == ITEM_CAT_GARMENT_FINE
-	if((!is_type_in_list(offering, GLOB.offering_treasure_types) && !is_decorated_weapon(offering) && !is_precious_metal_weapon && !is_fine_garment) || istype(offering, /obj/item/roguecoin) || istype(offering, /obj/item/ingot))
+	if((!HAS_TRAIT(offering, TRAIT_RELIC) && !is_type_in_list(offering, GLOB.offering_treasure_types) && !is_decorated_weapon(offering) && !is_precious_metal_weapon && !is_fine_garment) || istype(offering, /obj/item/roguecoin) || istype(offering, /obj/item/ingot))
 		to_chat(user, span_warning("The altar only accepts valuables and artisan goods - not coins, raw ingots/materials, armors, or ordinary weapons."))
 		return ..()
 	var/value = offering.get_real_price()

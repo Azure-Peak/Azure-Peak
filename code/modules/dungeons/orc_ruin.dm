@@ -13,12 +13,19 @@
 	faction_id = QUEST_FACTION_ORC
 	completion_pool = list(
 		/obj/item/rogueweapon/stoneaxe/battle/gutspiller = 1,
+		/obj/item/clothing/head/roguetown/helmet/bascinet/atgervi/gronn/carrion = 1,
 	)
 
 /datum/dungeon_faction/orc_ruin/goblins
 	name = "feral goblins"
 	faction_id = QUEST_FACTION_FOREST_GOBLIN
+	completion_pool = list(
+		/obj/item/nightsoil_pot = 1,
+	)
 
 /datum/dungeon_faction/orc_ruin/deadites
 	name = "stray deadites"
 	faction_id = QUEST_FACTION_STRAY_DEADITE
+	completion_pool = list(
+		/obj/item/clothing/suit/roguetown/armor/plate/full/bronze/fortress = 1,
+	)

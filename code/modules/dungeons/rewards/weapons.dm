@@ -5,7 +5,8 @@
 	force_wielded = 32
 	max_blade_int = 400
 	smeltresult = null
+	sellprice = DUNGEON_UNIQUE_SELLPRICE
 
 /obj/item/rogueweapon/stoneaxe/battle/gutspiller/ComponentInitialize()
 	. = ..()
-	AddComponent(/datum/component/unsellable, "is too infamous")
+	AddComponent(/datum/component/dungeon_unique, "is too famous")
