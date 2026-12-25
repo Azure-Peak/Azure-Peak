@@ -1,0 +1,4 @@
+author: "cartmeow"
+delete-after: True
+changes:
+  - bugfix: "running now has its intended parry chance penalty"
