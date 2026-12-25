@@ -1,6 +1,4 @@
 /obj/item/cooking/skewer
-	force = 15
-	possible_item_intents = list(INTENT_GENERIC)
 	name = "skewer"
 	desc = "A sturdy skewer, smeared with remnants of previous meals."
 	icon_state = "skewer"
@@ -9,5 +7,6 @@
 	lefthand_file = 'icons/mob/inhands/items_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/items_righthand.dmi'
 	sharpness = IS_BLUNT
-	//dropshrink = 0.8
 	slot_flags = null
+	force = 15
+	possible_item_intents = list(INTENT_GENERIC)

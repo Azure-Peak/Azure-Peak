@@ -116,7 +116,7 @@
 /obj/effect/temp_visual/thrown_boulder
 	name = "massive boulder"
 	desc = "A terrifyingly huge slab of rock rocketing through the air."
-	icon = 'icons/roguetown/weapons/ranged/arrow_proj.dmi'
+	icon = 'icons/roguetown/weapons/ranged/arrows32.dmi'
 	icon_state = "boulder"
 	layer = FLY_LAYER
 	plane = GAME_PLANE_UPPER

@@ -106,7 +106,6 @@
 	name = "painted knife"
 	desc = "A simple functional knife made out of paints hardened into a pointy edge. It seems to be able to be used to attune itself with magical paints."
 	icon_state = "paint_dagger"
-	icon = 'icons/roguetown/weapons/dream_weapons.dmi'
 	item_state = "paint_dagger"
 	var/enchant_cooldown
 
@@ -142,7 +141,6 @@
 	name = "sacred paintbrush"
 	desc = "A divine paintbrush of a comical size. The blunt end is quite serviceable as an offensive implement, whilst the brush end lets Abyssorite painted harness their miracles."
 	icon_state = "brush"
-	icon = 'icons/roguetown/weapons/dream_weapons64.dmi'
 	item_state = "brush"
 	// Meant to be slightly better than a normal steel Qstaff, worse than silver/bsteel however.
 	max_integrity = 225
@@ -152,7 +150,6 @@
 	name = "sacred paintbrush"
 	desc = "A divine paintbrush of a comical size. The blunt end is quite serviceable as an offensive implement, whilst the brush end lets Abyssorite painted harness their miracles."
 	icon_state = "brush_heal"
-	icon = 'icons/roguetown/weapons/dream_weapons64.dmi'
 	item_state = "brush_heal"
 	// More defense oriented than the other one.
 	force_wielded = 22

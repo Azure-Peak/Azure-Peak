@@ -1,0 +1,9 @@
+author: "WeNeedMorePhoron"
+delete-after: True
+changes:
+  - rscadd: "Turn fog into a single scrolling image with torches and lamps that cut holes in it."
+  - rscadd: "Rain / blood rain / snow / hail / falling leaves / sakura petals is now looping animations on each tile"
+  - rscadd: "Necra's Fog event will now end properly. I might do something to remove the unused code and assets soon"
+  - rscadd: "Removed Virulent blade research that was overwritten during the fog PR"
+  - rscdel: "Removed the old weather system which is useless"
+  - rscadd: "Renamed particle weather to weather"

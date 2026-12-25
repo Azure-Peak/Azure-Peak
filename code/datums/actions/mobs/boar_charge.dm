@@ -159,7 +159,7 @@
 /obj/projectile/bullet/thorn
 	name = "sharp thorn wood splinter"
 	desc = "A lethal, jagged piece of shattered wood flying at blinding speeds."
-	icon = 'icons/roguetown/weapons/ranged/arrow_proj.dmi'
+	icon = 'icons/roguetown/weapons/ranged/arrows32.dmi'
 	icon_state = "thorn"
 	damage = 60
 	embedchance = 0

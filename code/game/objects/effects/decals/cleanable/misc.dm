@@ -101,7 +101,7 @@
 	return ..()
 
 /obj/effect/decal/cleanable/paint/weather_act_on(weather_trait, severity)
-	if(weather_trait != PARTICLEWEATHER_RAIN)
+	if(weather_trait != WEATHER_RAIN)
 		return
 	qdel(src)
 

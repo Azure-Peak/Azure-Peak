@@ -21,7 +21,7 @@
 		else
 			message = "The sun quickly pales underneath a blanket of pale, sickly fog. An ominious chill seeps into the deepest parts of town."
 	priority_announce("[message]", "Bad Omen", 'sound/misc/evilevent.ogg')
-	SSParticleWeather.run_weather(/datum/particle_weather/fog/zizo, TRUE) //unique sickly fog
+	SSweather.run_weather(/datum/weather/fog/zizo, TRUE) //unique sickly fog
 
 /datum/round_event_control/zizo_pet_cementery
 	name = "Zizo's Pet Cementery"
@@ -45,4 +45,4 @@
 		else
 			message = "The sun quickly pales underneath a blanket of pale, sickly fog. The bell of a distant saiga is followed by the scream of a hunter."
 	priority_announce("[message]", "Bad Omen", 'sound/misc/evilevent.ogg')
-	SSParticleWeather.run_weather(/datum/particle_weather/fog/zizo_short, TRUE) //unique but shorter-lived sickly fog
+	SSweather.run_weather(/datum/weather/fog/zizo_short, TRUE) //unique but shorter-lived sickly fog
