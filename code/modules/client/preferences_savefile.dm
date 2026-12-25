@@ -141,6 +141,7 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	S["stopdroning"]		>> stopdroning
 	S["masked_examine"]		>> masked_examine
 	S["full_examine"]		>> full_examine
+	S["examine_icons"]		>> examine_icons
 	S["mute_animal_emotes"]	>> mute_animal_emotes
 	S["autoconsume"]		>> autoconsume
 	S["no_examine_blocks"]	>> no_examine_blocks
@@ -197,6 +198,7 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	anonymize			= sanitize_bool(anonymize, initial(anonymize))
 	masked_examine		= sanitize_bool(masked_examine, initial(masked_examine))
 	full_examine		= sanitize_bool(full_examine, initial(full_examine))
+	examine_icons		= sanitize_bool(examine_icons, initial(examine_icons))
 	mute_animal_emotes	= sanitize_bool(mute_animal_emotes, initial(mute_animal_emotes))
 	autoconsume			= sanitize_bool(autoconsume, initial(autoconsume))
 	no_examine_blocks	= sanitize_bool(no_examine_blocks, initial(no_examine_blocks))
@@ -302,6 +304,7 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	WRITE_FILE(S["stopdroning"], stopdroning)
 	WRITE_FILE(S["masked_examine"], masked_examine)
 	WRITE_FILE(S["full_examine"], full_examine)
+	WRITE_FILE(S["examine_icons"], examine_icons)
 	WRITE_FILE(S["mute_animal_emotes"], mute_animal_emotes)
 	WRITE_FILE(S["autoconsume"], autoconsume)
 	WRITE_FILE(S["no_examine_blocks"], no_examine_blocks)
