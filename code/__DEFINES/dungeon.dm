@@ -14,6 +14,9 @@
 // We want to avoid dungeon clear being insta reported and being too metable.
 #define DUNGEON_CLEAR_REPORT_DELAY (15 MINUTES)
 
+#define DUNGEON_GEAR_DESPAWN_DELAY (10 MINUTES)
+#define DUNGEON_GEAR_DESPAWN_STAGGER (2 MINUTES)
+
 #define DUNGEON_UNIQUE_FILTER "dungeon_unique_glow"
 #define DUNGEON_UNIQUE_GLOW_DIM_ALPHA "30"
 #define DUNGEON_UNIQUE_GLOW_BRIGHT_ALPHA "B0"

@@ -166,6 +166,14 @@
 
 /datum/dungeon/proc/claim_mob(mob/living/claimed)
 	claimed.faction |= FACTION_DUNGEON
+	addtimer(CALLBACK(src, PROC_REF(tag_gear), WEAKREF(claimed)), CONTRACT_GEAR_MARK_DELAY)
+
+/datum/dungeon/proc/tag_gear(datum/weakref/mob_ref)
+	var/mob/living/owner = mob_ref.resolve()
+	if(!owner)
+		return
+	for(var/obj/item/gear in owner.GetAllContents(/obj/item))
+		gear.AddComponent(/datum/component/dungeon_gear, src)
 
 /datum/dungeon/proc/claim_mapped_mob(mob/living/mapped)
 	claim_mob(mapped)
