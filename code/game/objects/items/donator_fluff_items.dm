@@ -3457,6 +3457,17 @@
 	grid_width = 64
 	bigboy = TRUE
 
+/obj/item/clothing/suit/roguetown/armor/leather/druid/kade
+	name = "shortened druidic robes"
+	desc = "A set of armor, more akin to robes than anything. Layers of bark, cloth, branches, and leather coat the body, as is traditional. Though, these appear to be more personalized to fit a user seeking more mobility and less restriction on the body."
+	icon_state = "kadedruidarmor"
+	item_state = "kadedruidarmor"
+	icon = 'icons/clothing/donor_clothes.dmi'
+	sleeved = 'icons/clothing/onmob/donor_sleeves_armor.dmi'
+	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
+	flags_inv = null
+
+
 // Racobio
 /obj/item/rogueweapon/woodstaff/implement/racobio
 
