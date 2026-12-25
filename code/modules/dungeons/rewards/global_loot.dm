@@ -11,4 +11,28 @@ GLOBAL_LIST_INIT(dungeon_global_loot, list(
 	/obj/item/natural/restoring_whetstone = 1,
 	/obj/item/fishing/bait/endless = 1,
 	/obj/item/nightsoil_pot = 1,
+	/obj/item/fishingrod/alwyn = 1,
+	/obj/item/cooking/pan/blacksteel/holding = 3,
+	/datum/dungeon_loot_batch/tinctures = 1,
 ))
+
+// Each tincture is worth less than a single unique item so they'll come in a batch
+/datum/dungeon_loot_batch
+	var/amount = 1
+	var/list/loot = list()
+
+/datum/dungeon_loot_batch/tinctures
+	amount = DUNGEON_TINCTURE_BATCH
+	loot = list(
+		/obj/item/enchantmentscroll/basic/holding = 3,
+		/obj/item/enchantmentscroll/basic/woodcut = 1,
+		/obj/item/enchantmentscroll/basic/mining = 1,
+		/obj/item/enchantmentscroll/basic/fairseeming = 1,
+		/obj/item/enchantmentscroll/basic/revealinglight = 1,
+		/obj/item/enchantmentscroll/basic/magnifiedlight = 1,
+		/obj/item/enchantmentscroll/superior/nightvision = 1,
+		/obj/item/enchantmentscroll/superior/climbing = 1,
+		/obj/item/enchantmentscroll/superior/lockpicking = 1,
+		/obj/item/enchantmentscroll/superior/smithing = 1,
+		/obj/item/enchantmentscroll/implement/grand = 1,
+	)

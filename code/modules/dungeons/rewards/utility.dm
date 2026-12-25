@@ -1,6 +1,6 @@
 /obj/item/nightsoil_pot
 	name = "endless potte of nitesoil"
-	desc = "A clay pot taken from a goblin's camp. No matter how much is emptied from it, it always refill itself. Does the goblins actually use this to relieve themselves?"
+	desc = "A clay pot taken from a goblin's camp. No matter how much is emptied from it, it always refills itself. Do the goblins actually use this to relieve themselves?"
 	icon = 'icons/roguetown/items/cooking.dmi'
 	icon_state = "clayporcelainpotraw"
 	w_class = WEIGHT_CLASS_NORMAL
@@ -86,7 +86,8 @@
 	AddComponent(/datum/component/dungeon_unique, "is too famous", DUNGEON_UNIQUE_GLOW_PURPLE)
 
 /obj/item/fishing/bait/endless
-	name = "endless bait"
+	name = "bait of endless renewal"
+	desc = "A highly palatable dough that seems to never deplete despite being eaten by a fish. Fishes have been observed to chew endlessly on it without seemingly gaining anything."
 	sellprice = DUNGEON_UNIQUE_SELLPRICE
 
 /obj/item/fishing/bait/endless/ComponentInitialize()
@@ -95,7 +96,7 @@
 
 /obj/structure/haybale/abundance
 	name = "haybale of ever abundance"
-	desc = "When the leylines ripped open in Tarichea, it is said that certain bale of hay was connected to the realm of abundance, or as some scholars say, the realm of hay. These magickal, glowing haybales are widely sought after."
+	desc = "When the leylines ripped open in Tarichea, it is said that a certain bale of hay was connected to the realm of abundance, or as some scholars say, the realm of hay. These magickal, glowing haybales are widely sought after."
 	resistance_flags = INDESTRUCTIBLE
 	flags_1 = CHECK_RICOCHET_1 | NODECONSTRUCT_1
 	feed = HAY_BALE_MAX
@@ -103,6 +104,32 @@
 	sellprice = DUNGEON_UNIQUE_SELLPRICE
 
 /obj/structure/haybale/abundance/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/dungeon_unique, "is too famous")
+
+/obj/item/fishingrod/alwyn
+	name = "fishing rod of Alwyn"
+	desc = "Said to be owned by Alwyn the Hermit and blessed after his death, this fishing rod will catch any and all fishes. It is said he has caught sixteen salmon in a single hour with this, and of course, being the devout he is, cooked and served them all on the spot to his entourage."
+	icon_state = "blacksteelrod"
+	max_integrity = 333
+	is_silver = TRUE
+	difficulty_modifier = ALWYN_ROD_DIFFICULTY
+	bait_height_mult = ALWYN_ROD_BAIT_HEIGHT
+	completion_speed_mult = ALWYN_ROD_COMPLETION_SPEED
+	starting_reel = /obj/item/fishing/reel/leather
+	starting_hook = /obj/item/fishing/hook/iron
+	sellprice = DUNGEON_UNIQUE_SELLPRICE
+
+/obj/item/fishingrod/alwyn/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/dungeon_unique, "is too famous")
+
+/obj/item/cooking/pan/blacksteel/holding
+	name = "blacksteel frying pan of holding"
+	storage_type = /datum/component/storage/concrete/grid/food/cooking/pan/holding
+	sellprice = DUNGEON_UNIQUE_SELLPRICE
+
+/obj/item/cooking/pan/blacksteel/holding/ComponentInitialize()
 	. = ..()
 	AddComponent(/datum/component/dungeon_unique, "is too famous")
 
@@ -133,7 +160,7 @@
 
 /obj/item/reagent_containers/glass/bottle/waterskin/everflowing
 	name = "waterskin of everflowing abundance"
-	desc = "A waterskin that can only hold water, but hold an infinite amount of clean water."
+	desc = "A waterskin that can only hold water, but holds an infinite amount of clean water."
 	list_reagents = list(/datum/reagent/water = 75)
 	sellprice = DUNGEON_UNIQUE_SELLPRICE
 
@@ -155,7 +182,7 @@
 
 /obj/item/reagent_containers/glass/bottle/waterskin/bound/first_warden
 	name = "waterskin of the first warden"
-	desc = "A waterskin said to be blessed and enchanted for the first warden of Azuria, Elanthil of Rosawood, who was later ennobled as a knight and then disappeared on a ship to Etrusca shortly after. This waterskin must be bound to an owner, can only be sipped from by said owner, and contain an infinite mixture of water, lumpy etrusco, and tea."
+	desc = "A waterskin said to be blessed and enchanted for the first warden of Azuria, Elanthil of Rosawood, who was later ennobled as a knight and then disappeared on a ship to Etrusca shortly after. This waterskin must be bound to an owner, can only be sipped from by said owner, and contains an infinite mixture of water, lumpy etruccino, and tea."
 	list_reagents = list(/datum/reagent/water = 25, /datum/reagent/consumable/caffeine/coffee/cheese = 25, /datum/reagent/consumable/caffeine/tea = 25)
 	owner_only = TRUE
 	sellprice = DUNGEON_UNIQUE_SELLPRICE
@@ -176,7 +203,7 @@
 
 /obj/item/reagent_containers/glass/bottle/waterskin/bound/tea_master
 	name = "waterskin of tea master"
-	desc = "Said to be left here by a Lingyuese or Kazengunese tea master. It produces infinite amount of high quality tea, but can only be sipped from by its owner, such is its jealous runes!"
+	desc = "Said to be left here by a Lingyuese or Kazengunese tea master. It produces an infinite amount of high quality tea, but can only be sipped from by its owner, such are its jealous runes!"
 	list_reagents = list(/datum/reagent/consumable/caffeine/tea = 75)
 	owner_only = TRUE
 	sellprice = DUNGEON_UNIQUE_SELLPRICE

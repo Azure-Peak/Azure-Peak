@@ -248,6 +248,15 @@
 		add_reward(pickweight(GLOB.dungeon_global_loot))
 
 /datum/dungeon/proc/add_reward(reward_type)
+	if(ispath(reward_type, /datum/dungeon_loot_batch))
+		var/datum/dungeon_loot_batch/batch = new reward_type
+		var/list/picks = batch.loot.Copy()
+		for(var/i in 1 to min(batch.amount, length(picks)))
+			var/picked = pickweight(picks)
+			picks -= picked
+			add_reward(picked)
+		qdel(batch)
+		return
 	var/atom/movable/reward = new reward_type(get_turf(boss_spawn))
 	reward_refs += WEAKREF(reward)
 

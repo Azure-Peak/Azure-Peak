@@ -25,10 +25,11 @@
 	obj_flags = CAN_BE_HIT
 	twirly = SKILL_LEVEL_EXPERT
 	twirl_cmode = TRUE
+	var/storage_type = /datum/component/storage/concrete/grid/food/cooking/pan
 
 /obj/item/cooking/pan/Initialize()
 	. = ..()
-	AddComponent(/datum/component/storage/concrete/grid/food/cooking/pan)
+	AddComponent(storage_type)
 	AddComponent(/datum/component/container_craft, get_container_craft_family(/datum/container_craft/pan))
 	AddComponent(/datum/component/food_burner, 2 MINUTES, TRUE, CALLBACK(src, PROC_REF(can_burn)))
 
