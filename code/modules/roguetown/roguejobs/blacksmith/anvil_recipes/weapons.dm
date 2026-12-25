@@ -644,7 +644,7 @@
 	name = "Flail, Studded, Iron"
 	category = "Iron"
 	req_bar = /obj/item/ingot/iron
-	created_item = /obj/item/rogueweapon/flail/alt
+	created_item = /obj/item/rogueweapon/flail/studded
 	display_category = ITEM_CAT_WEAPONS_FLAILS
 
 /datum/anvil_recipe/weapons/iron/huntknife

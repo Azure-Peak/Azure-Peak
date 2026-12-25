@@ -62,7 +62,7 @@
 /obj/item/rogueweapon/huntingknife/throwingknife/aetherknife
 	name = "aetherknife"
 	desc = "A knife formed out of congealed magickal energies. Makes for a very deadly melee and throwing weapon."
-	icon_state = "throw_knifecorrupt"
+	icon_state = "aetherknife"
 	force = 15
 	throwforce = 20
 	wdefense = 3

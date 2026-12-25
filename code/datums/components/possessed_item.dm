@@ -69,7 +69,7 @@
 		magic_effect.glow_color = null // we already have our own glow
 		magic_effect.on_apply(parent)
 		// if(change_sprites && istype(parent, /obj/item/rogueweapon/sword) && I.inhand_x_dimension == 64) // swords with a compatible spritesize get temp swapped to the infernal sword sprite - DOES NOT WORK as altgrips (?) overwrite it. someone can put this back if they figure out a way to make it work, cba rn
-		// 	I.icon = 'icons/roguetown/weapons/swords64.dmi'
+		// 	I.icon = 'icons/roguetown/weapons/melee/swords64.dmi'
 		// 	I.icon_state = "blksword"
 	else if(istype(I, /obj/item/clothing) && !isstatring(I))
 		magic_effect = new /datum/magic_item/greater/phoenixguard 	// with how nothingburger firestacks are now this is probably fine. will change it if it becomes
