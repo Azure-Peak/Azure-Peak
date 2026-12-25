@@ -16,7 +16,7 @@
 	emote_see = null
 	speak_chance = 1
 	see_in_dark = 6
-	base_intents = list(/datum/intent/simple/bite)
+	base_intents = list(/datum/intent/simple/watcher_slam, /datum/intent/simple/magma_lash)
 	butcher_results = list()
 	death_loot = list(/obj/item/magic/infernal/core = 1)
 	faction = list(FACTION_INFERNAL)

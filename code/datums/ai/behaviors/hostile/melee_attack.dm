@@ -80,22 +80,32 @@
 /mob/living/simple_animal/proc/choose_attack_intent(atom/target)
 	if(swinging && istype(a_intent, /datum/intent))
 		return a_intent
+	var/distance = get_dist(src, target)
 	var/datum/intent/red = ready_red_swing()
-	if(red)
+	if(red && distance <= red.reach)
 		return red
 	var/list/plain = list()
-	var/list/fallback = list()
 	for(var/datum/intent/option in possible_a_intents)
-		if(option.is_red_swing())
+		if(option.is_red_swing() || distance > option.reach)
 			continue
-		fallback += option
 		if(option.ai_ready())
 			plain += option
 	if(length(plain))
 		return pick(plain)
-	if(length(fallback))
-		return pick(fallback)
-	return pick(possible_a_intents)
+	return possible_a_intents[1]
+
+/mob/living/simple_animal/proc/ready_reaching_swing(atom/target)
+	if(client || swinging || !istype(a_intent, /datum/intent))
+		return
+	var/distance = get_dist(src, target)
+	if(distance <= a_intent.reach)
+		return
+	for(var/datum/intent/option in possible_a_intents)
+		if(option.is_red_swing() || distance > option.reach || !option.ai_ready())
+			continue
+		a_intent = option
+		used_intent = option
+		return
 
 /mob/living/simple_animal/proc/choose_weapon_intent(atom/target)
 	if(swinging || !length(possible_a_intents))
@@ -104,7 +114,8 @@
 	if(red)
 		return red
 	var/datum/intent/basic = possible_a_intents[1]
-	var/datum/intent/piercing
+	var/list/piercing = list()
+	var/datum/intent/crushing
 	var/mob/living/carbon/human/victim = ishuman(target) ? target : null
 	var/blocked = victim && !intent_gets_through(basic, victim)
 	for(var/datum/intent/option in possible_a_intents)
@@ -113,9 +124,13 @@
 		if(istype(option.cleave, /datum/cleave_pattern/frontal_arc))
 			if(swipe_catches_more(option, target))
 				return option
-		else if(blocked && !piercing && intent_gets_through(option, victim))
-			piercing = option
-	return piercing || basic
+		else if(blocked && intent_gets_through(option, victim))
+			piercing += option
+		else if(blocked && !crushing && option.item_d_type == "blunt" && basic.item_d_type != "blunt" && option.ai_ready())
+			crushing = option
+	if(length(piercing))
+		return pick(piercing)
+	return crushing || basic
 
 /mob/living/simple_animal/proc/swipe_catches_more(datum/intent/swipe, atom/target)
 	var/turf/origin = get_turf(target)

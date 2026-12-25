@@ -364,7 +364,7 @@
 		next_attack_msg.Cut()
 
 		var/nodmg = FALSE
-		if(!apply_damage(damage, M.melee_damage_type, affecting, armor))
+		if(!apply_damage(damage, M.get_melee_damage_type(), affecting, armor))
 			nodmg = TRUE
 			next_attack_msg += VISMSG_ARMOR_BLOCKED
 		else

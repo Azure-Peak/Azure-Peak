@@ -17,7 +17,7 @@
 	maxHealth = CAVETROLL_HEALTH
 	melee_damage_lower = 55 // More damage compared to the normal troll
 	melee_damage_upper = 70
-	base_intents = list(/datum/intent/simple/troll_axe, /datum/intent/simple/troll_axe/chop, /datum/intent/simple/troll_axe/heavy, /datum/intent/simple/troll_axe/sweep)
+	base_intents = list(/datum/intent/simple/troll_axe, /datum/intent/simple/troll_axe/chop, /datum/intent/simple/troll_axe/heavy, /datum/intent/simple/troll_stomp)
 	attack_sound = BLADEWOOSH_HUGE
 	loot = list(/obj/item/rogueweapon/stoneaxe/woodcut/troll)
 	ai_controller = /datum/ai_controller/troll_cave
@@ -71,12 +71,20 @@
 	clickcd = 1.4 SECONDS
 	ai_reuse_cooldown = 10 SECONDS
 
-/datum/intent/simple/troll_axe/sweep
-	name = "sweeping cut"
-	icon_state = "insweep"
-	attack_verb = list("sweeps through", "cuts across")
+/datum/intent/simple/troll_stomp
+	name = "stomp"
+	desc = "A slow stomp that wears down armor."
+	icon_state = "insmash"
+	attack_verb = list("stomps on", "tramples")
+	animname = "strike"
+	blade_class = BCLASS_BLUNT
+	item_d_type = "blunt"
+	hitsound = "smashlimb"
 	penfactor = PEN_NONE
-	damfactor = 0.85
-	reach = 1
-	clickcd = CLICK_CD_MASSIVE
-	cleave = /datum/cleave_pattern/frontal_arc
+	intent_intdamage_factor = 2
+	swingdelay = 0.8 SECONDS
+	swingdelay_type = SWINGDELAY_PENALTY
+	clickcd = CLICK_CD_HEAVY
+	ai_reuse_cooldown = 5 SECONDS
+	miss_text = "stomps the ground"
+	miss_sound = "bluntwooshlarge"

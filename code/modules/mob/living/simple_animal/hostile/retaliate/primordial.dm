@@ -31,6 +31,9 @@
 	src.adjust_skillrank(/datum/skill/combat/unarmed, 3, TRUE)
 	. = ..()
 	AddComponent(/datum/component/ai_aggro_system)
+	if(bolt_ability)
+		var/datum/action/cooldown/spell/bolt = new bolt_ability(src)
+		bolt.Grant(src)
 	if(special_ability)
 		var/datum/action/cooldown/spell/special = new special_ability(src)
 		special.Grant(src)
@@ -58,6 +61,16 @@
 	var/next_heal_time = 0
 	var/datum/weakref/summoner_ref
 	var/special_ability
+	var/bolt_ability
+
+/mob/living/simple_animal/hostile/retaliate/rogue/primordial/Login()
+	. = ..()
+	var/datum/action/cooldown/spell/bolt = locate(bolt_ability) in actions
+	if(bolt)
+		to_chat(src, span_notice("You can cast [bolt.name]. Select its button, then hold middle-click to charge and release on a target to fire."))
+	var/datum/action/cooldown/spell/breath = locate(special_ability) in actions
+	if(breath)
+		to_chat(src, span_notice("You can also use [breath.name] from its button. It strikes in the direction you are facing."))
 
 /mob/living/simple_animal/hostile/retaliate/rogue/primordial/death()
 	..()
@@ -95,10 +108,6 @@
 	melee_damage_lower = 30
 	melee_damage_upper = 40
 	environment_smash = ENVIRONMENT_SMASH_NONE
-	ranged = 1
-	ranged_cooldown_time = 4 SECONDS
-	projectiletype = /obj/projectile/magic/spitfire/primordial
-	projectilesound = 'sound/magic/whiteflame.ogg'
 	STACON = 10
 	STASTR = 10
 	STASPD = 13
@@ -107,6 +116,7 @@
 	ai_controller = /datum/ai_controller/primordial
 	move_base_delay = MOVEMENT_DELAY_SPD_17
 	special_ability = /datum/action/cooldown/spell/telegraphed_strike/dragons_breath/mob_ability/primordial/flame
+	bolt_ability = /datum/action/cooldown/spell/projectile/spitfire/primordial
 
 /mob/living/simple_animal/hostile/retaliate/rogue/primordial/fire/lava_immune//regular primordial but immune to lava
 	name = "Deep flame primordial"
@@ -135,10 +145,6 @@
 	melee_damage_lower = 25
 	melee_damage_upper = 35
 	environment_smash = ENVIRONMENT_SMASH_NONE
-	ranged = 1
-	ranged_cooldown_time = 4 SECONDS
-	projectiletype = /obj/projectile/magic/frost_shard/primordial
-	projectilesound = 'sound/spellbooks/icicle.ogg'
 
 	STACON = 10
 	STASTR = 10
@@ -149,6 +155,7 @@
 	ai_controller = /datum/ai_controller/primordial
 	move_base_delay = MOVEMENT_DELAY_SPD_10
 	special_ability = /datum/action/cooldown/spell/telegraphed_strike/dragons_breath/mob_ability/primordial/deluge
+	bolt_ability = /datum/action/cooldown/spell/projectile/primordial/frost_bolt
 
 /obj/effect/deluge
 	name = "floodwaters"
@@ -205,10 +212,6 @@
 	melee_damage_lower = 35
 	melee_damage_upper = 45
 	environment_smash = ENVIRONMENT_SMASH_NONE
-	ranged = 1
-	ranged_cooldown_time = 4 SECONDS
-	projectiletype = /obj/projectile/magic/greater_arcyne_bolt/primordial
-	projectilesound = 'sound/magic/vlightning.ogg'
 
 	STACON = 10
 	STASTR = 10
@@ -219,6 +222,7 @@
 	ai_controller = /datum/ai_controller/primordial
 	move_base_delay = MOVEMENT_DELAY_SPD_23
 	special_ability = /datum/action/cooldown/spell/telegraphed_strike/dragons_breath/mob_ability/primordial/gale
+	bolt_ability = /datum/action/cooldown/spell/projectile/primordial/arcyne_bolt
 
 /obj/effect/temp_visual/dir_setting/gust
 	icon = 'icons/effects/effects.dmi'
@@ -245,19 +249,3 @@
 /datum/status_effect/buff/windswept/on_remove()
 	owner.remove_movespeed_modifier(MOVESPEED_ID_WINDSWEPT, TRUE)
 	. = ..()
-
-/obj/projectile/magic/spitfire/primordial
-	name = "primordial flame"
-	damage = SPELL_DMG(20)
-	arcshot = TRUE
-
-/obj/projectile/magic/frost_shard/primordial
-	name = "primordial frost shard"
-	damage = SPELL_DMG(18)
-	reduced_damage = SPELL_DMG(5)
-	arcshot = TRUE
-
-/obj/projectile/magic/greater_arcyne_bolt/primordial
-	name = "primordial gale"
-	damage = SPELL_DMG(27)
-	arcshot = TRUE

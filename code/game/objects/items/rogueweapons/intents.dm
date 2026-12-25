@@ -894,6 +894,8 @@
 /datum/intent/simple
 	miss_text = "swings at nothing"
 	miss_sound = "punchwoosh"
+	var/self_vulnerable = 0
+	var/melee_damage_type
 
 /datum/intent/simple/headbutt
 	name = "headbutt"

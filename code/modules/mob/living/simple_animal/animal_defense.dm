@@ -257,6 +257,12 @@
 		. *= attack_intent.damfactor
 	. *= max(1 + strength_damage_bonus(STASTR) - strength_damage_bonus(initial(STASTR)), 0.1)
 
+/mob/living/simple_animal/proc/get_melee_damage_type()
+	var/datum/intent/simple/attack_intent = a_intent
+	if(istype(attack_intent) && attack_intent.melee_damage_type)
+		return attack_intent.melee_damage_type
+	return melee_damage_type
+
 /mob/living/simple_animal/proc/strength_damage_bonus(strength)
 	if(strength > STRENGTH_SOFTCAP && !HAS_TRAIT(src, TRAIT_STRENGTH_UNCAPPED))
 		return (STRENGTH_SOFTCAP - 10) * STRENGTH_MULT + (strength - STRENGTH_SOFTCAP) * STRENGTH_CAPPEDMULT
@@ -274,7 +280,7 @@
 		if(armor > 0)
 			next_attack_msg += VISMSG_ARMOR_BLOCKED
 		damage *= weakpoint_damage_mod(selzone)
-		attack_threshold_check(damage, hitlim, M.melee_damage_type, armor)
+		attack_threshold_check(damage, hitlim, M.get_melee_damage_type(), armor)
 		simple_woundcritroll(M.a_intent.blade_class, damage, M, selzone, penfactor = M.a_intent.penfactor, part_mult = M.a_intent.get_part_damage_factor())
 		var/attack_verb = pick(M.a_intent.attack_verb)
 		visible_message(span_danger("\The [M] [attack_verb] [src] in the [span_combatsecondarybp(hitlim)]![next_attack_msg.Join()]"), \

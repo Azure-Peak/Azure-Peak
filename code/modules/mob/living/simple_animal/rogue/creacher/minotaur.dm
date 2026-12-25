@@ -80,7 +80,7 @@
 	icon_state = "MinotaurMale_Axe"
 	icon_living = "MinotaurMale_Axe"
 	icon_dead = "MinotaurMale_dead"
-	base_intents = list(/datum/intent/simple/minotaur_axe, /datum/intent/simple/minotaur_axe/chop, /datum/intent/simple/minotaur_axe/heavy, /datum/intent/simple/troll_axe/sweep)
+	base_intents = list(/datum/intent/simple/minotaur_axe, /datum/intent/simple/minotaur_axe/chop, /datum/intent/simple/minotaur_axe/heavy, /datum/intent/simple/minotaur_gore)
 	attack_sound = BLADEWOOSH_HUGE
 	sweep_ability = /datum/action/cooldown/spell/telegraphed_strike/mob_ability/minotaur_sweep/axe
 	melee_damage_lower = 65
@@ -163,6 +163,7 @@
 	blade_class = BCLASS_CHOP
 	hitsound = "genchop"
 	penfactor = PEN_MEDIUM
+	damfactor = 1.15
 	swingdelay = 0.8 SECONDS
 	swingdelay_type = SWINGDELAY_PENALTY
 
@@ -173,12 +174,29 @@
 	blade_class = BCLASS_CHOP
 	hitsound = "genchop"
 	penfactor = PEN_BSTEEL
+	damfactor = 1.25
 	swingdelay = 1.3 SECONDS
 	swingdelay_type = SWINGDELAY_CANCEL
 	candodge = FALSE
 	canparry = FALSE
 	clickcd = 1.4 SECONDS
 	ai_reuse_cooldown = 15 SECONDS
+
+/datum/intent/simple/minotaur_gore
+	name = "horn gore"
+	desc = "A quick jab with the horns that pierces light armor."
+	icon_state = "instab"
+	attack_verb = list("gores", "impales")
+	animname = "stab"
+	blade_class = BCLASS_STAB
+	item_d_type = "stab"
+	hitsound = "genstab"
+	penfactor = PEN_MEDIUM
+	damfactor = 0.8
+	swingdelay = 3
+	clickcd = CLICK_CD_QUICK
+	miss_text = "gores nothing"
+	miss_sound = "bladewooshmed"
 
 /datum/intent/simple/minotaur_smash
 	name = "smash"

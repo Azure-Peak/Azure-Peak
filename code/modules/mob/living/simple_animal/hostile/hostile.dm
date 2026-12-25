@@ -41,6 +41,13 @@
 	if(target)
 		UnregisterSignal(target, COMSIG_PARENT_QDELETING)
 		target = null
+	if(ranged)
+		to_chat(src, span_notice("You can fire a ranged attack. Left-click a distant target to use it."))
+
+/mob/living/simple_animal/hostile/lmb_farclick(atom/A, obj/item/W, list/modifiers, turf/my_turf)
+	if(ranged)
+		return FALSE
+	return ..()
 
 /mob/living/simple_animal/hostile/proc/AttackingTarget()
 	if(target == src)
@@ -52,9 +59,14 @@
 	if(!QDELETED(target))
 		var/datum/intent/swung = a_intent
 		var/atom/struck = target
-		if(!swinging && isliving(struck) && istype(swung))
+		var/new_swing = !swinging
+		if(new_swing && isliving(struck) && istype(swung))
 			stamina_add(swung.releasedrain)
 		. = target.attack_animal(src)
+		if(new_swing && isliving(struck) && istype(swung, /datum/intent/simple))
+			var/datum/intent/simple/beast_swing = swung
+			if(beast_swing.self_vulnerable)
+				apply_status_effect(/datum/status_effect/debuff/vulnerable, beast_swing.self_vulnerable)
 		note_swing_result(swung, struck, .)
 
 /mob/living/simple_animal/hostile/proc/Aggro()

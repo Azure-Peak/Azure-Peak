@@ -10,7 +10,7 @@
 	icon_living = "dragon"
 	icon_dead = "dragon_dead"
 	pixel_x = -32
-	pixel_y = -16
+	pixel_y = -10
 	footstep_type = FOOTSTEP_MOB_HEAVY
 	gender = MALE
 	blood_toll_bucket = STATS_KILLED_DRAKKYN
@@ -19,7 +19,7 @@
 	speak_chance = 1
 	speak_emote = list("growls")
 	see_in_dark = 6
-	base_intents = list(/datum/intent/simple/bite/dragon_bite, /datum/intent/simple/claw/dragon, /datum/intent/simple/body_slam/heavy/dragon)
+	base_intents = list(/datum/intent/simple/claw/dragon, /datum/intent/simple/bite/dragon, /datum/intent/simple/dragon_tail, /datum/intent/simple/dragon_tail/swipe)
 	minbodytemp = 0
 	maxbodytemp = INFINITY
 	damage_coeff = list(BRUTE = 1, BURN = 1, TOX = 1, CLONE = 1, STAMINA = 0, OXY = 1)
@@ -39,8 +39,8 @@
 	mob_biotypes = MOB_ORGANIC|MOB_BEAST
 	health = DRAGON_HEALTH
 	maxHealth = DRAGON_HEALTH
-	melee_damage_lower = 50
-	melee_damage_upper = 70
+	melee_damage_lower = 45
+	melee_damage_upper = 60
 	environment_smash = ENVIRONMENT_SMASH_NONE
 	food_type = list(/obj/item/reagent_containers/food/snacks/rogue/meat,
 					/obj/item/bodypart,
@@ -135,6 +135,17 @@
 	if(pulledby)
 		ai_controller?.force_aggro(pulledby)
 
+/mob/living/simple_animal/hostile/retaliate/rogue/dragon/note_swing_result(datum/intent/swung, atom/struck, landed)
+	. = ..()
+	if(client || swinging || !length(possible_a_intents))
+		return
+	var/datum/intent/longest = possible_a_intents[1]
+	for(var/datum/intent/option in possible_a_intents)
+		if(!option.is_red_swing() && option.ai_ready() && option.reach > longest.reach)
+			longest = option
+	a_intent = longest
+	used_intent = longest
+
 /datum/intent/simple/bite/dragon_bite //the model/hitbox is too big so it never got to attack. Increase reach
 	reach = 2
 
@@ -173,8 +184,8 @@
 	icon_state = "dragon_cool"
 	icon_living = "dragon_cool"
 	icon_dead = "dragon_cool_dead"
-	melee_damage_lower = 110
-	melee_damage_upper = 130 //big buffs, these guys will drop very very good things
+	melee_damage_lower = 100
+	melee_damage_upper = 115 //big buffs, these guys will drop very very good things
 	ranged_cooldown_time = 10 SECONDS //dark souls prepare to fry edition
 	breath_ability = /datum/action/cooldown/spell/telegraphed_strike/dragons_breath/mob_ability/drakkyn/greater
 	fireball_ability = /datum/action/cooldown/spell/projectile/fireball/mob_ability/drakkyn/greater

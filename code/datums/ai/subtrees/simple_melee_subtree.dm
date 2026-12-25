@@ -7,6 +7,9 @@
 	var/atom/target = controller.blackboard[BB_BASIC_MOB_CURRENT_TARGET]
 	if(QDELETED(target))
 		return
+	if(isanimal(controller.pawn))
+		var/mob/living/simple_animal/beast = controller.pawn
+		beast.ready_reaching_swing(target)
 	controller.queue_behavior(melee_attack_behavior, BB_BASIC_MOB_CURRENT_TARGET, BB_TARGETTING_DATUM, BB_BASIC_MOB_CURRENT_TARGET_HIDING_LOCATION)
 	if (end_planning)
 		return SUBTREE_RETURN_FINISH_PLANNING //we are going into battle...no distractions.
