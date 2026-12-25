@@ -39,6 +39,7 @@ export type QuestScrollData = {
   fellowship_split?: BooleanLike;
   fellowship_threat_pct?: number;
   fellowship_reward_pct?: number;
+  can_refresh_roster?: BooleanLike;
   proclaimed?: BooleanLike;
   proclamation_threat_pct?: number;
   levy_rate?: number;

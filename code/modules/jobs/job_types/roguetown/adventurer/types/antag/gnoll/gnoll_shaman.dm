@@ -53,10 +53,13 @@
 	leg_pelt_type = /obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/legs/shaman
 	underhide_type = /obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/underhide/shaman
 
-/datum/outfit/job/roguetown/gnoll/shaman/pre_equip(mob/living/carbon/human/H)
+/datum/outfit/job/roguetown/gnoll/shaman/pre_equip(mob/living/carbon/human/H, visualsOnly = FALSE)
 	..()
-	if(!H.mind)
+	if(visualsOnly)
 		return
-	r_hand = /obj/item/ritechalk
+	backpack_contents[/obj/item/ritechalk] = 1
+	if(!H.mind)
+		H.grant_npc_miracle_tier(CLERIC_T4)
+		return
 	var/datum/devotion/C = new /datum/devotion(H, H.patron)
 	C.grant_miracles(H, cleric_tier = CLERIC_T4, passive_gain = CLERIC_REGEN_MINOR, start_maxed = TRUE)

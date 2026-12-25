@@ -63,6 +63,9 @@
 	npc_max_range = 7
 	npc_commits_aim = TRUE
 
+/datum/action/cooldown/spell/verglas/npc_aim_delay()
+	return telegraph_delay
+
 /datum/action/cooldown/spell/verglas/npc_use_chance(atom/target)
 	var/mob/living/victim = target
 	if(current_mode != initial(current_mode) || !isliving(victim) || npc_target_shooting(victim))

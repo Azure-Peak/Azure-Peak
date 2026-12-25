@@ -4,10 +4,10 @@
 	source_aspect = /datum/magic_aspect/pseudo/spellblade
 	name = "Gate of Reckoning"
 	desc = "Porta Iudicii - the Gate of Judgement. Summon two phantom spears that flank you in formation. \
-		For the next 12 seconds, each melee hit you land sends the phantom spears thrusting forward \
+		For the next 12 seconds, each melee hit you land through parry or dodge sends the phantom spears thrusting forward \
 		in a 3-wide line in the direction you face, striking all enemies caught in their path. \
-		Requires 7 momentum. 3 charges at 40 damage each. \
-		Overcharged at 10 momentum: 6 charges at 40 damage each. \
+		Requires 7 momentum. 3 charges at 45 damage each. \
+		Overcharged at 10 momentum: 6 charges at 45 damage each. \
 		Phantom strikes can be blocked by shields but cannot be parried."
 	button_icon = 'icons/mob/actions/classuniquespells/spellblade.dmi'
 	button_icon_state = "gate_of_reckoning"
@@ -33,11 +33,14 @@
 	spell_impact_intensity = SPELL_IMPACT_HIGH
 	spell_requirements = SPELL_REQUIRES_NO_ANTIMAGIC | SPELL_REQUIRES_HUMAN
 
-	var/phantom_damage = 40
+	var/phantom_damage = 45
 	var/base_charges = 3
 	var/empowered_charges = 6
 	var/min_momentum = 7
 	var/max_momentum = 10
+
+/datum/action/cooldown/spell/gate_of_reckoning/momentum_empower_threshold()
+	return max_momentum
 
 /datum/action/cooldown/spell/gate_of_reckoning/can_cast_spell(feedback = TRUE)
 	. = ..()
@@ -79,7 +82,7 @@
 		effect.charges = charges
 		effect.max_charges = charges
 		effect.phantom_damage = phantom_damage
-		effect.bound_weapon = held_weapon
+		effect.bind_weapon(held_weapon)
 		effect.update_alert()
 		effect.create_spear_overlays()
 
@@ -165,18 +168,18 @@
 	var/datum/weakref/spell_ref
 	var/charges = 3
 	var/max_charges = 3
-	var/phantom_damage = 40
+	var/phantom_damage = 45
 	var/obj/item/bound_weapon
 	var/list/spear_visuals = list()
 
 /datum/status_effect/buff/gate_phalanx/on_apply()
 	. = ..()
-	RegisterSignal(owner, COMSIG_MOB_ITEM_ATTACK_POST_SWINGDELAY, PROC_REF(on_melee_hit))
 	RegisterSignal(owner, COMSIG_ATOM_DIR_CHANGE, PROC_REF(on_dir_change))
 	owner.add_filter(GATE_PHALANX_FILTER, 2, list("type" = "outline", "color" = "#4488ff", "alpha" = 200, "size" = 2))
 
 /datum/status_effect/buff/gate_phalanx/on_remove()
-	UnregisterSignal(owner, list(COMSIG_MOB_ITEM_ATTACK_POST_SWINGDELAY, COMSIG_ATOM_DIR_CHANGE))
+	UnregisterSignal(owner, COMSIG_ATOM_DIR_CHANGE)
+	unbind_weapon()
 	owner.remove_filter(GATE_PHALANX_FILTER)
 	remove_spear_visuals()
 	if(charges > 0)
@@ -249,11 +252,28 @@
 		spear.pixel_x = 0
 		spear.pixel_y = 0
 
-/datum/status_effect/buff/gate_phalanx/proc/on_melee_hit(mob/living/source, mob/living/target, mob/living/user, obj/item/weapon)
-	SIGNAL_HANDLER
-	if(!isliving(target) || target == owner || target.stat == DEAD)
+/datum/status_effect/buff/gate_phalanx/proc/bind_weapon(obj/item/weapon)
+	unbind_weapon()
+	if(QDELETED(weapon))
 		return
-	if(!bound_weapon || weapon != bound_weapon)
+	bound_weapon = weapon
+	RegisterSignal(bound_weapon, COMSIG_ITEM_ATTACK_SUCCESS, PROC_REF(on_melee_hit))
+	RegisterSignal(bound_weapon, COMSIG_QDELETING, PROC_REF(on_weapon_deleted))
+
+/datum/status_effect/buff/gate_phalanx/proc/unbind_weapon()
+	if(!bound_weapon)
+		return
+	UnregisterSignal(bound_weapon, list(COMSIG_ITEM_ATTACK_SUCCESS, COMSIG_QDELETING))
+	bound_weapon = null
+
+/datum/status_effect/buff/gate_phalanx/proc/on_weapon_deleted(datum/source)
+	SIGNAL_HANDLER
+	unbind_weapon()
+	owner?.remove_status_effect(/datum/status_effect/buff/gate_phalanx)
+
+/datum/status_effect/buff/gate_phalanx/proc/on_melee_hit(obj/item/source, mob/living/target, mob/living/user)
+	SIGNAL_HANDLER
+	if(user != owner || !isliving(target) || target == owner || target.stat == DEAD)
 		return
 	if(charges <= 0)
 		return

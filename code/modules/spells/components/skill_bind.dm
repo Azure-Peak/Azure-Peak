@@ -1,9 +1,9 @@
 #define SKILL_BIND_GLOW_FILTER "skill_bind_glow"
 
 /datum/component/skill_bind
-	var/swapped_skill
-	var/original_skill
-	var/stored = FALSE
+	var/bound_skill
+	var/list/original_secondary
+	var/list/applied_secondary
 	var/datum/weakref/binder_ref
 	var/glow_applied = FALSE
 
@@ -12,16 +12,17 @@
 		return COMPONENT_INCOMPATIBLE
 	if(!skill)
 		return COMPONENT_INCOMPATIBLE
-	swapped_skill = skill
+	bound_skill = skill
 	if(binder)
 		binder_ref = WEAKREF(binder)
 	var/obj/item/I = parent
-	original_skill = I.associated_skill
-	stored = TRUE
-	I.associated_skill = swapped_skill
+	original_secondary = I.secondary_skills
+	applied_secondary = original_secondary ? original_secondary.Copy() : list()
+	applied_secondary[bound_skill] = max(applied_secondary[bound_skill] || 0, 1)
+	I.secondary_skills = applied_secondary
 	apply_glow(I)
 	RegisterSignal(parent, COMSIG_PARENT_EXAMINE, PROC_REF(on_examine))
-	RegisterSignal(parent, COMSIG_ITEM_PICKUP, PROC_REF(on_pickup))
+	RegisterSignal(parent, COMSIG_ITEM_EQUIPPED, PROC_REF(on_equipped))
 
 /datum/component/skill_bind/proc/apply_glow(obj/item/I)
 	if(glow_applied || already_glows(I))
@@ -38,30 +39,30 @@
 			return TRUE
 	return FALSE
 
-/datum/component/skill_bind/proc/on_pickup(datum/source, mob/taker)
+/datum/component/skill_bind/proc/on_equipped(datum/source, mob/equipper, slot)
 	SIGNAL_HANDLER
 	var/mob/binder = binder_ref?.resolve()
-	if(taker && taker == binder)
+	if(equipper && equipper == binder)
 		return
 	var/obj/item/I = parent
 	if(istype(I))
-		I.visible_message(span_warning("The arcyne bond on [I] flickers and dies as it changes hands."))
-		if(taker)
-			to_chat(taker, span_notice("[I] shudders in my grip as an arcyne bond sloughs off of it."))
+		I.visible_message(span_warning("The bond on [I] breaks."))
 	qdel(src)
 
 /datum/component/skill_bind/proc/on_examine(datum/source, mob/user, list/examine_list)
 	SIGNAL_HANDLER
-	examine_list += "An arcyne bond guides this weapon; it answers to a conjurer's training."
+	examine_list += "It is bound. Its caster can use Arcyne Armament with it."
 
 /datum/component/skill_bind/Destroy()
 	var/obj/item/I = parent
 	if(istype(I))
-		if(stored && I.associated_skill == swapped_skill)
-			I.associated_skill = original_skill
+		if(I.secondary_skills == applied_secondary)
+			I.secondary_skills = original_secondary
 		if(glow_applied)
 			I.remove_filter(SKILL_BIND_GLOW_FILTER)
 			glow_applied = FALSE
+	original_secondary = null
+	applied_secondary = null
 	return ..()
 
 #undef SKILL_BIND_GLOW_FILTER

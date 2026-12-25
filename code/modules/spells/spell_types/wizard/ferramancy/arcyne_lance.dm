@@ -39,6 +39,7 @@
 
 /obj/projectile/magic/arcyne_lance
 	name = "arcyne lance"
+	collision_element = PROJECTILE_ELEMENT_IRON
 	icon = 'icons/obj/magic_projectiles.dmi'
 	icon_state = "air_blade_stab"
 	guard_deflectable = TRUE

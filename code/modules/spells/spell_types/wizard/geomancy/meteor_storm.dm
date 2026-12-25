@@ -108,7 +108,7 @@
 		S.take_damage(direct_damage, BRUTE, "blunt", object_damage_multiplier = 2)
 	T.take_damage(direct_damage, BRUTE, "blunt", object_damage_multiplier = 2)
 	var/mob/living/carbon/human/caster = owner
-	var/static/list/random_zones = list(BODY_ZONE_HEAD, BODY_ZONE_CHEST, BODY_ZONE_L_ARM, BODY_ZONE_R_ARM)
+	var/aim_zone = caster.zone_selected || BODY_ZONE_CHEST
 	// Direct hit on impact tile
 	for(var/mob/living/L in T.contents)
 		if(L.anti_magic_check())
@@ -120,10 +120,10 @@
 			continue
 		var/actual_damage = SPELL_DMG(direct_damage)
 		if(istype(caster) && ishuman(L))
-			if(arcyne_strike(caster, L, null, actual_damage, pick(random_zones), \
+			if(arcyne_strike(caster, L, null, actual_damage, aim_zone, \
 				BCLASS_BLUNT, spell_name = "Meteor Strike", \
 				damage_type = BRUTE, \
-				skip_animation = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)
+				skip_animation = TRUE, spell_aim = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)
 				continue
 		else
 			L.adjustBruteLoss(SPELL_DMG_VS(L, actual_damage))
@@ -140,10 +140,10 @@
 				continue
 			var/actual_damage = SPELL_DMG(splash_damage)
 			if(istype(caster) && ishuman(L))
-				if(arcyne_strike(caster, L, null, actual_damage, pick(random_zones), \
+				if(arcyne_strike(caster, L, null, actual_damage, aim_zone, \
 					BCLASS_BLUNT, spell_name = "Meteor Strike", \
 					damage_type = BRUTE, \
-					skip_animation = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)
+					skip_animation = TRUE, spell_aim = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)
 					continue
 			else
 				L.adjustBruteLoss(SPELL_DMG_VS(L, actual_damage))
@@ -187,7 +187,7 @@
 	on_impact?.Invoke()
 
 /obj/effect/temp_visual/telegraph/meteor
-	light_color = GLOW_COLOR_EARTHEN
+	light_color = TELEGRAPH_COLOR_EARTHEN
 	duration = METEOR_TELEGRAPH_TIME
 
 #undef METEOR_STRIKE_RADIUS
