@@ -17,6 +17,12 @@
 	. = ..()
 	if(controller.pawn_is_saddled())
 		return
+	var/datum/component/domestic_animal/domestic = controller.pawn.GetComponent(/datum/component/domestic_animal)
+	if(domestic?.is_full())
+		var/datum/proximity_monitor/field = controller.blackboard[BB_FIND_TARGETS_FIELD(/datum/ai_behavior/find_and_set/in_list)]
+		if(field)
+			qdel(field)
+		return
 	var/atom/target = controller.blackboard[food_key]
 	if(!QDELETED(target))
 		// Busy with something
