@@ -45,6 +45,7 @@ export type Encampment = {
   report: '' | 'empty' | 'occupied' | 'cleared';
   holder: string;
   reported: string;
+  major: boolean;
 };
 
 export type TradeOrderRequirement = {

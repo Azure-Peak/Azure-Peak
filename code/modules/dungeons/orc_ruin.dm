@@ -3,6 +3,7 @@
 	threat_region = THREAT_REGION_AZUREAN_COAST
 	area_types = list(/area/rogue/under/cave/orcdungeon)
 	clear_value = DUNGEON_CLEAR_VALUE_ORC_RUIN
+	major = TRUE
 	occupying_factions = list(
 		/datum/dungeon_faction/orc_ruin/orcs = 60,
 		/datum/dungeon_faction/orc_ruin/goblins = 20,

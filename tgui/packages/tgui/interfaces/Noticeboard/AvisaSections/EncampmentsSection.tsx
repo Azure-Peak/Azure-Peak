@@ -106,6 +106,7 @@ export const EncampmentsSection = ({ data }: { data: NoticeboardData }) => {
                 <tr key={encampment.name}>
                   <td style={{ ...cellStyle, fontWeight: 'bold' }}>
                     {encampment.name}
+                    {!!encampment.major && ' (Major)'}
                   </td>
                   <td style={cellWithDivider}>{encampment.region || '-'}</td>
                   <td
@@ -143,6 +144,7 @@ const HelpPanel = () => (
     }}
   >
     Also known as a dungeon, these will repopulate once every hour and may
-    contain random factions and certain rewards.
+    contain random factions and certain rewards. A blockade can be alternatively
+    cleared by clearing a major encampment or ruin in the region.
   </div>
 );

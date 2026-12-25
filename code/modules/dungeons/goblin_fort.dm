@@ -3,6 +3,7 @@
 	threat_region = THREAT_REGION_MOUNT_DECAP
 	area_types = list(/area/rogue/under/cave/goblinfort)
 	clear_value = DUNGEON_CLEAR_VALUE_GOBLIN_FORT
+	major = TRUE
 	occupying_factions = list(
 		/datum/dungeon_faction/goblin_fort/hell_goblins = 1,
 	)

@@ -46,7 +46,7 @@
 	var/bands = bands_to_clear()
 	if(bands <= 0)
 		return
-	TR.reduce_latent_ambush(bands * THREAT_POINTS_PER_BAND)
+	TR.reduce_latent_ambush(bands * THREAT_POINTS_PER_BAND, relieves_blockade = TRUE)
 	announce_to_bearer("<b>The road is safer.</b> This contract drove [bands] band(s) of threat out of the region.")
 
 /datum/quest/kill/proc/bands_to_clear()

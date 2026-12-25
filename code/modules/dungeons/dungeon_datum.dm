@@ -13,6 +13,7 @@
 	var/list/boss_levers = list()
 	var/list/chests = list()
 	var/clear_value = 0
+	var/major = FALSE
 	var/list/spawned_refs = list()
 	var/list/mapped_mobs = list()
 	var/boss_fight_active = FALSE
@@ -304,6 +305,8 @@
 /datum/dungeon/proc/file_report()
 	deltimer(clear_report_timer)
 	clear_report_timer = null
+	if(major && state == DUNGEON_STATE_CLEARED && report_state != DUNGEON_STATE_CLEARED)
+		SSeconomy.relieve_blockade(threat_region, "[name] has been cleared.")
 	report_state = state
 	report_holder = occupier?.name
 	report_time = world.time

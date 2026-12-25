@@ -7,6 +7,7 @@
 		/area/rogue/under/cave/minotaurcave,
 	)
 	clear_value = DUNGEON_CLEAR_VALUE_BANDIT_CAMP
+	major = TRUE
 	occupying_factions = list(
 		/datum/dungeon_faction/bandit_camp/mount_reavers = 1,
 	)

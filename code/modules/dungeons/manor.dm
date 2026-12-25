@@ -3,6 +3,7 @@
 	threat_region = THREAT_REGION_AZUREAN_COAST
 	area_types = list(/area/rogue/under/cave/dukecourt)
 	clear_value = DUNGEON_CLEAR_VALUE_MANOR
+	major = TRUE
 	occupying_factions = list(
 		/datum/dungeon_faction/manor/fallen_duke = 1,
 	)

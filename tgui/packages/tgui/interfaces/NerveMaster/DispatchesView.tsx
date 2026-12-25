@@ -86,7 +86,7 @@ export const DispatchesView = (props: { data: Data }) => {
 
         {encampments.length > 0 && (
           <div>
-            <div style={headerStyle}>Known Encampments</div>
+            <div style={headerStyle}>Known Encampments & Ruins</div>
             {encampments.map((encampment) => {
               const status = encampmentStatus(encampment);
               return (

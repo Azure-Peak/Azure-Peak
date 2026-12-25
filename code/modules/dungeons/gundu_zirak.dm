@@ -3,6 +3,7 @@
 	threat_region = THREAT_REGION_MOUNT_DECAP
 	area_types = list(/area/rogue/outdoors/mountains/decap/gunduzirak)
 	clear_value = DUNGEON_CLEAR_VALUE_GUNDU_ZIRAK
+	major = TRUE
 	occupying_factions = list(
 		/datum/dungeon_faction/gundu_zirak/baroness = 1,
 	)

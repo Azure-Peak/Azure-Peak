@@ -65,6 +65,7 @@ SUBSYSTEM_DEF(dungeons)
 			"report" = dungeon.report_state || "",
 			"holder" = dungeon.report_holder ? capitalize(dungeon.report_holder) : "",
 			"reported" = dungeon.report_state ? dungeon.report_age_label() : "",
+			"major" = dungeon.major,
 		))
 	return rows
 

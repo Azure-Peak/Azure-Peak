@@ -67,13 +67,20 @@
 		return 0
 	return latent_ambush / max_ambush
 
-/datum/threat_region/proc/reduce_latent_ambush(amount)
+/datum/threat_region/proc/reduce_latent_ambush(amount, relieves_blockade = FALSE)
 	if(fixed_ambush)
 		return
+	var/was_quiet = is_quiet()
 	if(latent_ambush - amount < min_ambush)
 		latent_ambush = min_ambush
 	else
 		latent_ambush -= amount
+	if(relieves_blockade && !was_quiet && is_quiet())
+		SSeconomy.relieve_blockade(region_name, "Threat in [region_name] is low, blockade has been cleared")
+
+/datum/threat_region/proc/is_quiet()
+	var/level = get_danger_level()
+	return level == DANGER_LEVEL_SAFE || level == DANGER_LEVEL_LOW
 
 /datum/threat_region/proc/increase_latent_ambush(amount)
 	if(fixed_ambush)

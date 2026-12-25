@@ -61,7 +61,7 @@ const SECTIONS: SectionMeta[] = [
   },
   {
     key: 'encampments',
-    label: 'Encampments',
+    label: 'Encampments & Ruins',
     blurb: 'Known Encampments of foes hostile to the Duchy.',
   },
   {
