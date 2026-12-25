@@ -23,28 +23,7 @@ The occupier of the dungeon is rolled by occupying_factions. Which is a weighted
 - name: The name of the faction
 - faction_id: A quest faction from which it pulls mobs for guard landmarks
 - boss_types: Boss mobs, weighted. Leave it empty to use the faction's boss pool.
-
-```
-/datum/dungeon/crypt
-	occupying_factions = list(
-		/datum/dungeon_faction/crypt/lich = 40,
-		/datum/dungeon_faction/crypt/baroness = 30,
-		/datum/dungeon_faction/crypt/deadites = 30,
-	)
-
-/datum/dungeon_faction/crypt/lich
-	name = "the lich"
-	faction_id = QUEST_FACTION_STRAY_DEADITE
-	boss_types = list(/mob/living/simple_animal/hostile/boss/lich)
-
-/datum/dungeon_faction/crypt/baroness
-	name = "the baroness"
-	boss_types = list(/mob/living/simple_animal/hostile/boss/baroness)
-
-/datum/dungeon_faction/crypt/deadites
-	name = "stray deadites"
-	faction_id = QUEST_FACTION_STRAY_DEADITE
-```
+- completion_pool: Rewards that is spawned after the boss is cleared. It despawns on reoccupation
 
 Hand-placed mobs will respawn every occupation as the type they were before.
 

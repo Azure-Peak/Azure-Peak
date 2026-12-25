@@ -2,6 +2,7 @@
 	var/name
 	var/faction_id
 	var/list/boss_types = list()
+	var/list/completion_pool = list()
 
 /datum/dungeon_faction/proc/roll_quest_faction()
 	if(!faction_id)

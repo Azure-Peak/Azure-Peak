@@ -101,7 +101,7 @@ export const DispatchesView = (props: { data: Data }) => {
                     <span style={{ color: status.color }}>{status.text}</span>
                     {!!encampment.reported && (
                       <span style={smallSoft}>
-                        , reported {encampment.reported}
+                        , last report {encampment.reported}
                       </span>
                     )}
                   </div>

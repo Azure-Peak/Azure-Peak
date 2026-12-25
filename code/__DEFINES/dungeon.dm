@@ -7,6 +7,7 @@
 
 #define DUNGEON_PRESENCE_CHECK (30 SECONDS)
 #define DUNGEON_REOCCUPY_DELAY (60 MINUTES)
+#define DUNGEON_COMPLETION_PICKS 3
 
 // We want to avoid dungeon clear being insta reported and being too metable.
 #define DUNGEON_CLEAR_REPORT_DELAY (15 MINUTES)

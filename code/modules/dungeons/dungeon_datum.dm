@@ -23,6 +23,7 @@
 	var/report_holder
 	var/report_time
 	var/clear_report_timer
+	var/datum/weakref/reward_chest_ref
 
 /datum/dungeon/proc/setup()
 	for(var/area/dungeon_area as anything in GLOB.areas)
@@ -179,6 +180,12 @@
 	reoccupy_pending = FALSE
 	deltimer(clear_report_timer)
 	clear_report_timer = null
+	var/obj/structure/closet/reward_chest = reward_chest_ref?.resolve()
+	if(reward_chest)
+		for(var/obj/item/left_behind in reward_chest)
+			qdel(left_behind)
+		qdel(reward_chest)
+	reward_chest_ref = null
 	for(var/datum/weakref/spawned_ref as anything in spawned_refs)
 		var/mob/living/spawned = spawned_ref.resolve()
 		if(spawned && (spawned.stat != DEAD || !spawned.mind))
@@ -207,8 +214,19 @@
 	set_fog(FALSE)
 	reoccupy_timer = addtimer(CALLBACK(src, PROC_REF(on_reoccupy_due)), DUNGEON_REOCCUPY_DELAY, TIMER_STOPPABLE)
 	clear_report_timer = addtimer(CALLBACK(src, PROC_REF(file_report)), DUNGEON_CLEAR_REPORT_DELAY, TIMER_STOPPABLE)
+	spawn_reward_chest()
 	log_game("Dungeon [name] cleared of [occupier?.name].")
 	message_admins("Dungeon [name] cleared of [occupier?.name].")
+
+/datum/dungeon/proc/spawn_reward_chest()
+	if(!length(occupier?.completion_pool))
+		return
+	var/obj/structure/closet/crate/chest/neu_fancy/reward_chest = new(get_turf(boss_spawn))
+	reward_chest.anchored = TRUE
+	for(var/i in 1 to DUNGEON_COMPLETION_PICKS)
+		var/reward_type = pickweight(occupier.completion_pool)
+		new reward_type(reward_chest)
+	reward_chest_ref = WEAKREF(reward_chest)
 
 /datum/dungeon/proc/file_report()
 	deltimer(clear_report_timer)
