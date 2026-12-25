@@ -1,43 +1,107 @@
-/particles/weather
-	spawning = 0
-	var/wind = 0 //Left/Right maximum movement increase per tick
-	var/maxSpawning = 0 //Max spawner - Recommend you use this over Spawning, so severity can ease it in
-	var/minSpawning = 0 //Weather should start with 0, but when easing, it will never go below this
-	icon = 'icons/effects/particles/particle.dmi'
+/atom/movable/weather_visual
+	name = ""
+	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+	plane = WEATHER_EFFECT_PLANE
+	vis_flags = VIS_INHERIT_PLANE
+	alpha = 0
+	var/active = FALSE
+	var/icon_large
+	var/icon_small
+	var/datum/weather_motion/motion
+	var/list/atom/movable/weather_sprite/sprites
+	var/tier
 
+/atom/movable/weather_visual/Initialize(mapload)
+	. = ..()
+	var/list/view_size = getviewsize(world.view)
+	pixel_x = -((view_size[1] - 1) / 2) * world.icon_size
+	pixel_y = -((view_size[2] - 1) / 2) * world.icon_size
 
-	spawning = 0
-	width					= 800	// I think this is supposed to be in pixels, but it doesn't match bounds, so idk - 800x800 seems to prevent particle-less edges
-	height					= 800
-	count					= 1200 // max live particles rendered per client
-	//Set bounds to rough screensize + some extra on the side and top movement for "wind"
-	bound1					= list(-500,-256,-10)
-	bound2					= list(500,500,10)
-	lifespan				= 285	// live for 30s max (fadein + lifespan + fade)
-	fade					= 10	// 1s fade out
-	fadein					= 5		// 0.5s fade in
+/atom/movable/weather_visual/proc/show_blocks(new_icon_large, new_icon_small, new_tier, new_color)
+	icon_large = new_icon_large
+	icon_small = new_icon_small
+	tier = null
+	set_tier(new_tier)
+	fade_in(new_color)
 
-	//Obnoxiously 3D -- INCREASE Z level to make them further away
-	transform				= list( 1, 0, 0,	0	,
-									0, 1, 0,	0	,
-									0, 0, 1, 1/4, //Get twice as Small every 4 Z
-									0, 0, 0,	1	)
+/atom/movable/weather_visual/proc/show_sprites(motion_type, new_tier, new_color)
+	motion = new motion_type
+	tier = new_tier
+	var/list/view_size = getviewsize(world.view)
+	var/shown = motion.sprite_count(tier, view_size)
+	sprites = list()
+	for(var/i in 1 to motion.sprite_count(length(motion.densities), view_size))
+		var/atom/movable/weather_sprite/sprite = new
+		sprite.alpha = i <= shown ? 255 : 0
+		sprite.start_motion(motion, view_size[1] * world.icon_size, view_size[2] * world.icon_size)
+		sprites += sprite
+	vis_contents = sprites.Copy(1, shown + 1)
+	fade_in(new_color)
 
-//Animate particle effect to a severity
-/particles/weather/proc/animateSeverity(severityMod)
+/atom/movable/weather_visual/proc/fade_in(new_color)
+	color = new_color
+	active = TRUE
+	animate(src, alpha = 255, time = WEATHER_TILE_FADE_IN_TIME)
 
-	//If we have no severity, just stop spawning
-	if(!severityMod)
-		spawning = 0
+/atom/movable/weather_visual/proc/set_tier(new_tier)
+	if(tier == new_tier)
 		return
+	tier = new_tier
+	if(motion)
+		set_sprite_count(motion.sprite_count(tier, getviewsize(world.view)))
+		return
+	var/list/blocks = list()
+	add_blocks(blocks, icon_large, WEATHER_TILE_LATTICE_LARGE)
+	add_blocks(blocks, icon_small, WEATHER_TILE_LATTICE_SMALL)
+	overlays = blocks
 
-	var newSpawning = max(minSpawning, maxSpawning * severityMod)
+/atom/movable/weather_visual/proc/add_blocks(list/blocks, block_icon, lattice)
+	if(!block_icon)
+		return
+	var/list/view_size = getviewsize(world.view)
+	var/block_size = lattice * world.icon_size
+	for(var/offset_x = 0; offset_x < view_size[1] * world.icon_size; offset_x += block_size)
+		for(var/offset_y = 0; offset_y < view_size[2] * world.icon_size; offset_y += block_size)
+			var/mutable_appearance/block = mutable_appearance(block_icon, "[tier]")
+			block.pixel_x = offset_x
+			block.pixel_y = offset_y
+			blocks += block
 
-	//The higher the severity, the faster the change - elastic easing for flappy wind
-	spawning = newSpawning
+/atom/movable/weather_visual/proc/set_sprite_count(count)
+	for(var/i in 1 to length(sprites))
+		var/atom/movable/weather_sprite/sprite = sprites[i]
+		if(i > count)
+			sprite.fade_to(0)
+			continue
+		if(!(sprite in vis_contents))
+			vis_contents += sprite
+		sprite.fade_to(255)
+	addtimer(CALLBACK(src, PROC_REF(drop_hidden_sprites)), WEATHER_SPRITE_FADE_TIME)
+
+/atom/movable/weather_visual/proc/drop_hidden_sprites()
+	for(var/atom/movable/weather_sprite/sprite as anything in sprites)
+		if(!sprite.alpha)
+			vis_contents -= sprite
+
+/atom/movable/weather_visual/proc/fade_out()
+	animate(src, alpha = 0, time = WEATHER_TILE_FADE_OUT_TIME)
+
+/atom/movable/weather_visual/proc/clear()
+	active = FALSE
+	animate(src)
+	alpha = 0
+	overlays.Cut()
+	vis_contents.Cut()
+	QDEL_LIST(sprites)
+	sprites = null
+	QDEL_NULL(motion)
+	icon_large = null
+	icon_small = null
+	color = null
+	tier = null
 
 /**
- * Shitty particle weather by Gomble
+ * Shitty weather by Gomble
  * Causes weather to occur on a z level in certain area types
  *
  * The effects of weather occur across an entire z-level. For instance, lavaland has periodic ash storms that scorch most unprotected creatures.
@@ -47,7 +111,7 @@
  */
 
 
-/datum/particle_weather
+/datum/weather
 
 	// ==== Modify these ====
 
@@ -66,8 +130,10 @@
 	//Scale volume with severity - good for if you only have 1 sound
 	var/scale_vol_with_severity = FALSE
 
-	//Our particle effect to display - min/max severity effects its wind and count
-	var/particles/weather/particleEffectType = /particles/weather/rain
+	var/tile_icon_large
+	var/tile_icon_small
+	var/tile_color
+	var/sprite_motion
 
 
 	/// See above - this is the lowest possible duration
@@ -90,7 +156,7 @@
 	var/probability = 0
 
 	/// The map weather type to target
-	var/target_trait = PARTICLEWEATHER_RAIN
+	var/target_trait = WEATHER_RAIN
 
 	// ==== Dont modify these ====
 
@@ -99,7 +165,7 @@
 
 	var/running = FALSE
 
-	//Current severity - used for scaling effects, particle appearance, etc.
+	//Current severity - used for scaling effects, tile density, etc.
 	var/severity = 0
 
 	/// Whether a barometer can predict when the weather will happen
@@ -123,20 +189,24 @@
 
 	var/last_message = ""
 
-	var/blend_type
-	var/filter_type
-	var/secondary_filter_type
-
-/datum/particle_weather/proc/severityMod()
+/datum/weather/proc/severityMod()
 	return max(0.3, severity / maxSeverity)
+
+/datum/weather/proc/tile_tier()
+	var/severity_mod = severityMod()
+	if(severity_mod >= WEATHER_TILE_HEAVY_SEVERITY_MOD)
+		return 3
+	if(severity_mod >= WEATHER_TILE_MEDIUM_SEVERITY_MOD)
+		return 2
+	return 1
 /*
-* arbitrary effects to run every time the particle_weather SS ticks
+* arbitrary effects to run every time the weather SS ticks
 * for storms this might be a random chance for lightning, etc.
 */
-/datum/particle_weather/proc/tick()
+/datum/weather/proc/tick()
 	return
 
-/datum/particle_weather/Destroy()
+/datum/weather/Destroy()
 	for(var/S in currentSounds)
 		var/datum/looping_sound/looping_sound = currentSounds[S]
 		if(istype(looping_sound))
@@ -151,21 +221,23 @@
  * Begins dealing effects from weather to mobs in the area
  *
  */
-/datum/particle_weather/proc/start(color)
+/datum/weather/proc/start(color)
 	if(running)
 		return //some cheeky git has started you early
 	weather_duration = rand(weather_duration_lower, weather_duration_upper)
 	running = TRUE
 	addtimer(CALLBACK(src, PROC_REF(wind_down)), weather_duration)
 
-	if(particleEffectType)
-		SSParticleWeather.SetparticleEffect(new particleEffectType, blend_type, filter_type, color, secondary_filter_type)
+	if(tile_icon_large)
+		SSweather.show_weather_blocks(tile_icon_large, tile_icon_small, tile_tier(), color || tile_color)
+	else if(sprite_motion)
+		SSweather.show_weather_sprites(sprite_motion, tile_tier(), color || tile_color)
 
 	//Always step severity to start
 	ChangeSeverity()
 
 
-/datum/particle_weather/proc/ChangeSeverity()
+/datum/weather/proc/ChangeSeverity()
 	if(!running)
 		return
 	severityStepsTaken++
@@ -178,8 +250,8 @@
 		severity = newSeverity
 
 
-	if(SSParticleWeather.particleEffect)
-		SSParticleWeather.particleEffect.animateSeverity(severityMod())
+	if(tile_icon_large || sprite_motion)
+		SSweather.set_weather_visual_tier(tile_tier())
 
 	//Send new severity message if the message has changed
 	if(last_message != scale_range_pick(minSeverity, maxSeverity, severity, weather_messages))
@@ -197,35 +269,33 @@
  * Sends sounds and messages to mobs to notify them
  *
  */
-/datum/particle_weather/proc/wind_down()
+/datum/weather/proc/wind_down()
 	severity = 0
-	if(SSParticleWeather.particleEffect)
-		SSParticleWeather.particleEffect.animateSeverity(severityMod())
-
-		//Wait for the last particle to fade, then qdel yourself
-		addtimer(CALLBACK(src, PROC_REF(end)), SSParticleWeather.particleEffect.lifespan + SSParticleWeather.particleEffect.fade)
+	if(tile_icon_large || sprite_motion)
+		SSweather.fade_weather_visual()
+		addtimer(CALLBACK(src, PROC_REF(end)), WEATHER_TILE_FADE_OUT_TIME)
 
 
 
 /**
  * Fully ends the weather
  *
- * Effects no longer occur and particles are wound down
+ * Effects no longer occur and visuals are cleared
  * Removes weather from processing completely
  *
  */
-/datum/particle_weather/proc/end()
+/datum/weather/proc/end()
 	running = FALSE
 	for(var/mob/living/M in currentSounds)
 		if(M.client)
 			stop_weather_sound_effect(M)
-	SSParticleWeather.stopWeather()
+	SSweather.stopWeather()
 
 
 /**
  * Returns TRUE if the living mob can hear the weather (you might be immune, but you get to listen to the pitter patter)
  */
-/datum/particle_weather/proc/can_weather(mob/living/mob_to_check)
+/datum/weather/proc/can_weather(mob/living/mob_to_check)
 	var/datum/component/area_ambience/area_amb = mob_to_check.GetComponent(/datum/component/area_ambience)
 	if(area_amb)
 		return area_amb.is_outside
@@ -242,7 +312,7 @@
 /**
  * Returns TRUE if the living mob can be affected by the weather
  */
-/datum/particle_weather/proc/can_weather_effect(mob/living/mob_to_check)
+/datum/weather/proc/can_weather_effect(mob/living/mob_to_check)
 
 	//If mob is not in a turf
 	var/turf/mob_turf = get_turf(mob_to_check)
@@ -258,7 +328,7 @@
  * Try to do weather effects - if we can hear sound, play it
  * If we are affected by weather (i.e damage), do effect and send severity message
  */
-/datum/particle_weather/proc/try_weather_act(mob/living/L)
+/datum/weather/proc/try_weather_act(mob/living/L)
 	if(!L.mind)
 		return
 	if(!can_weather(L))
@@ -276,11 +346,11 @@
 
 
 //Overload with weather effects
-/datum/particle_weather/proc/weather_act(mob/living/L)
+/datum/weather/proc/weather_act(mob/living/L)
 	return
 
 //weather effects for objects
-/datum/particle_weather/proc/weather_obj_act(obj/L)
+/datum/weather/proc/weather_obj_act(obj/L)
 	if(can_weather_act_obj(L))
 		L.weather = TRUE
 		L.weather_act_on(target_trait, severity)
@@ -288,7 +358,7 @@
 		L.weather = FALSE
 
 //Not using looping_sounds properly. somebody smart should fix this //actually this kind of works, just done a bit backwards
-/datum/particle_weather/proc/weather_sound_effect(mob/living/L, outside = TRUE)
+/datum/weather/proc/weather_sound_effect(mob/living/L, outside = TRUE)
 	var/datum/looping_sound/currentSound = currentSounds[L]
 	if(currentSound)
 		//SET VOLUME
@@ -313,20 +383,20 @@
 			currentSound.volume = initial(currentSound.volume) * severityMod()
 		currentSound.start()
 
-/datum/particle_weather/proc/stop_weather_sound_effect(mob/living/L)
+/datum/weather/proc/stop_weather_sound_effect(mob/living/L)
 	var/datum/looping_sound/currentSound = currentSounds[L]
 	if(currentSound)
 		currentSounds[L] = null
 		currentSound.stop()
 		qdel(currentSound)
 
-/datum/particle_weather/proc/weather_message(mob/living/L)
+/datum/weather/proc/weather_message(mob/living/L)
 	messagedMobs[L] = world.time + 30 SECONDS //Chunky delay - this spams otherwise - Severity changes and going indoors resets this timer
 	last_message = scale_range_pick(minSeverity, maxSeverity, severity, weather_messages)
 	if(last_message)
 		to_chat(L, last_message)
 
-/datum/particle_weather/proc/can_weather_act_obj(obj/obj_to_check)
+/datum/weather/proc/can_weather_act_obj(obj/obj_to_check)
 	var/turf/obj_turf = get_turf(obj_to_check)
 
 	if(!obj_turf)
@@ -340,36 +410,36 @@
 
 	return TRUE
 
-/client/proc/run_particle_weather()
+/client/proc/run_weather()
 	set category = "Game Master.Events"
-	set name = "Weather - Particle"
-	set desc = "Triggers a particle weather"
+	set name = "Weather - Run"
+	set desc = "Triggers a weather"
 
 
 	if(!holder)
 		return
 
-	var/weather_type = input(usr, "Choose a weather", "Weather")	as null|anything in sortList(subtypesof(/datum/particle_weather), /proc/cmp_typepaths_asc)
+	var/weather_type = input(usr, "Choose a weather", "Weather")	as null|anything in sortList(subtypesof(/datum/weather), /proc/cmp_typepaths_asc)
 	if(!weather_type)
 		return
 
-	SSParticleWeather.run_weather(weather_type, TRUE)
+	SSweather.run_weather(weather_type, TRUE)
 
 	message_admins("[key_name_admin(usr)] started weather of type [weather_type].")
 	log_admin("[key_name(usr)] started weather of type [weather_type].")
-	SSblackbox.record_feedback("tally", "admin_verb", 1, "Run Particle Weather")
+	SSblackbox.record_feedback("tally", "admin_verb", 1, "Run Weather")
 
-/client/proc/run_custom_particle_weather()
+/client/proc/run_custom_weather()
 	set category = "Game Master.Events"
-	set name = "Weather - Color Particle"
-	set desc = "Triggers a particle weather"
+	set name = "Weather - Run Colored"
+	set desc = "Triggers a weather"
 
 
 
 	if(!holder)
 		return
 
-	var/weather_type = input(usr, "Choose a weather", "Weather")	as null|anything in sortList(subtypesof(/datum/particle_weather), /proc/cmp_typepaths_asc)
+	var/weather_type = input(usr, "Choose a weather", "Weather")	as null|anything in sortList(subtypesof(/datum/weather), /proc/cmp_typepaths_asc)
 	if(!weather_type)
 		return
 
@@ -388,8 +458,8 @@
 	if(!color )
 		color = "#ccffff" //base rain color
 
-	SSParticleWeather.run_weather(weather_type, TRUE, color)
+	SSweather.run_weather(weather_type, TRUE, color)
 
 	message_admins("[key_name_admin(usr)] started weather of type [weather_type].")
 	log_admin("[key_name(usr)] started weather of type [weather_type].")
-	SSblackbox.record_feedback("tally", "admin_verb", 1, "Run Custom Particle Weather")
+	SSblackbox.record_feedback("tally", "admin_verb", 1, "Run Custom Weather")

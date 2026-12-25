@@ -148,13 +148,13 @@ SUBSYSTEM_DEF(outdoor_effects)
 		MC_SPLIT_TICK
 	var/i = 0
 
-	//Add our weather particle obj to any new weather screens
-	if(SSParticleWeather.initialized)
+	//Add the fog and weather visuals to any new weather screens
+	if(SSweather.initialized)
 		if(length(weather_planes_need_vis))
 			for (i in 1 to weather_planes_need_vis.len)
 				var/atom/movable/screen/plane_master/weather_effect/W = weather_planes_need_vis[i]
 				if(W)
-					W.vis_contents = list(SSParticleWeather.getweatherEffect())
+					W.vis_contents = list(SSweather.get_fog_visual(), SSweather.get_weather_visual())
 				if(init_tick_checks)
 					CHECK_TICK
 				else if (MC_TICK_CHECK)

@@ -2101,11 +2101,6 @@
 		if("dawn")
 			icon_state = "dawn"
 			name = "Sir Sun - Dawn"
-	for(var/datum/weather/rain/R in SSweather.curweathers)
-		if(R.stage < 2)
-			add_overlay("clouds")
-		if(R.stage == 2)
-			add_overlay("rainlay")
 
 /atom/movable/screen/proc/set_meter_fill(ratio)
 	ratio = clamp(ratio, 0, 1)
