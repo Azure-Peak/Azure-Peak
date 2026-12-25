@@ -29,6 +29,8 @@
 	ADD_TRAIT(src, TRAIT_NOFALLDAMAGE1, TRAIT_GENERIC)
 	ADD_TRAIT(src, TRAIT_BREADY, TRAIT_GENERIC)
 	src.adjust_skillrank(/datum/skill/combat/unarmed, 3, TRUE)
+	if(bolt_ability)
+		ranged = FALSE
 	. = ..()
 	AddComponent(/datum/component/ai_aggro_system)
 	if(bolt_ability)
@@ -212,6 +214,10 @@
 	melee_damage_lower = 35
 	melee_damage_upper = 45
 	environment_smash = ENVIRONMENT_SMASH_NONE
+	ranged = 1
+	ranged_cooldown_time = 4 SECONDS
+	projectiletype = /obj/projectile/magic/greater_arcyne_bolt/primordial
+	projectilesound = 'sound/magic/vlightning.ogg'
 
 	STACON = 10
 	STASTR = 10
@@ -249,3 +255,14 @@
 /datum/status_effect/buff/windswept/on_remove()
 	owner.remove_movespeed_modifier(MOVESPEED_ID_WINDSWEPT, TRUE)
 	. = ..()
+
+/obj/projectile/magic/frost_shard/primordial
+	name = "primordial frost shard"
+	damage = SPELL_DMG(18)
+	reduced_damage = SPELL_DMG(5)
+	arcshot = TRUE
+
+/obj/projectile/magic/greater_arcyne_bolt/primordial
+	name = "primordial gale"
+	damage = SPELL_DMG(27)
+	arcshot = TRUE
