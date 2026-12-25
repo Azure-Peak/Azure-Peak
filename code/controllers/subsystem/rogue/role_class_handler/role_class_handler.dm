@@ -107,6 +107,7 @@ SUBSYSTEM_DEF(role_class_handler)
 		if(LAZYLEN(RT_JOB.advclass_cat_rolls))
 			XTRA_MEATY.class_cat_alloc_attempts = RT_JOB.advclass_cat_rolls
 		else // no advclasses here sire
+			H.queue_ducal_spawn_setup()
 			return
 
 		//if(RT_JOB.PQ_boost_divider)
