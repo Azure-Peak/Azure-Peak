@@ -3363,6 +3363,7 @@
 	icon_state = "kadedruidarmor"
 	item_state = "kadedruidarmor"
 	icon = 'icons/clothing/donor_clothes.dmi'
+	sleeved = 'icons/clothing/onmob/donor_sleeves_armor.dmi'
 	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
 	flags_inv = null
 
