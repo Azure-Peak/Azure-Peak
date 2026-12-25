@@ -132,6 +132,16 @@
 	// Delayed slot reopen after 1 hour — subclass always reopens, global slot only if garrison criteria met
 	addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(wretch_delayed_slot_reopen), M.advjob), 1 HOURS)
 
+/datum/advclass/wretch/post_equip(mob/living/carbon/human/H)
+	. = ..()
+	var/obj/item/goldleech/leech = new(H)
+	for(var/slot in list(SLOT_BACK_L, SLOT_BACK_R, SLOT_BELT))
+		var/obj/item/container = H.get_item_by_slot(slot)
+		if(container && SEND_SIGNAL(container, COMSIG_TRY_STORAGE_INSERT, leech, null, TRUE, TRUE))
+			return
+	qdel(leech)
+	H.mind?.special_items["Goldleech"] = /obj/item/goldleech
+
 /proc/wretch_select_bounty(mob/living/carbon/human/H)
 	var/datum/wanted_bounty/bounty = new /datum/wanted_bounty/wretch(H)
 	bounty.ask(H)
