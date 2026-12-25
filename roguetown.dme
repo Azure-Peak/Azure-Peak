@@ -2086,6 +2086,7 @@
 #include "code\modules\dungeons\dungeon_gates.dm"
 #include "code\modules\dungeons\dungeon_landmarks.dm"
 #include "code\modules\dungeons\orc_ruin.dm"
+#include "code\modules\dungeons\rewards\weapons.dm"
 #include "code\modules\economy\regions\economic_region.dm"
 #include "code\modules\economy\regions\estate_realms.dm"
 #include "code\modules\economy\regions\regions.dm"
