@@ -752,7 +752,7 @@ SUBSYSTEM_DEF(ticker)
 	settod()
 	priority_announce("The Sun is torn from the sky, the world is bleeding!", "Terrible Omen", 'sound/music/wolfintro.ogg') //THE WORLD IS DYING, YOU SHOULD BE SCARED
 	addomen(OMEN_SUNSTEAL)
-	SSParticleWeather.run_weather(/datum/particle_weather/fog/blood, TRUE)
+	SSweather.run_weather(/datum/weather/fog/blood, TRUE)
 	for(var/mob/living/carbon/human/astrater as anything in GLOB.human_list)
 		if(!istype(astrater.patron, /datum/patron/divine/astrata))
 			continue
@@ -852,7 +852,7 @@ SUBSYSTEM_DEF(ticker)
 	if(sun_was_hidden)
 		priority_announce("The air remains unnaturally cold as a wounded sun rises once more.", "A long night comes to an end", 'sound/misc/otavanlament.ogg') //THE WORLD IS TORN OPEN, THE ROT TO SEE. WHY DO YOU STILL ENDURE?
 	settod()
-	SSParticleWeather.run_weather(/datum/particle_weather/rain_gentle, TRUE)
+	SSweather.run_weather(/datum/weather/rain_gentle, TRUE)
 
 /// Returns universe state to normal after the sunscorcher has been slain.
 /datum/controller/subsystem/ticker/proc/on_sunscorcher_death()
@@ -862,4 +862,4 @@ SUBSYSTEM_DEF(ticker)
 	sunscorch_burn_warning_sent = FALSE
 	priority_announce("ASTRATA's now-weary light slowly seeps back into existence. The WORM recedes; the sky is safe. God is here. God is here and all is well once more.", "THIS DAMNED SUN /// EKPYROSIS ENDS", 'sound/misc/otavanlament.ogg')
 	settod()
-	SSParticleWeather.run_weather(/datum/particle_weather/rain_gentle, TRUE)
+	SSweather.run_weather(/datum/weather/rain_gentle, TRUE)

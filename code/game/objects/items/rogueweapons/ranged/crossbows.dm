@@ -1,17 +1,5 @@
-
-/obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/get_draw_time(mob/living/user, arcing = FALSE)
-	. = ..()
-	if(!. || !onehanded)
-		return
-	if(user.get_num_arms(FALSE) < 2 || user.get_inactive_held_item())
-		. *= arcing ? onehanded_arc_draw_mult : onehanded_draw_mult
-
-/obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/get_npc_chargetime(mob/living/user)
-	var/newtime = max(20, reloadtime - user.STASTR - (user.get_skill_level(ranged_skill) * 2))
-	if(chambered)
-		newtime *= chambered.charge_time_mult
-	return (max(0, newtime) + ARCHER_NPC_MIN_AIM_TIME + ARCHER_NPC_NOCK_TIME) * ARCHER_NPC_ROF_PENALTY
-
+// Crossbow.
+	// Retains the charged-and-loaded state no matter what, unlike regular bows.
 /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow
 	has_item_quality = TRUE
 	name = "crossbow"
@@ -20,7 +8,7 @@
 	matter that relies more on raw strength than dexterity to master. </br>A favorite \
 	amongst the Keep's ever-dutiful watchmen, both for its relative ease-of-use and \
 	effectiveness against Psydonia's unchivalrous inhabitants."
-	icon = 'icons/roguetown/weapons/ranged32.dmi'
+	icon = 'icons/roguetown/weapons/ranged/ranged32.dmi'
 	icon_state = "crossbow0"
 	item_state = "crossbow"
 	experimental_onhip = TRUE
@@ -90,6 +78,19 @@
 			if("onbelt")
 				return list("shrink" = 0.3,"sx" = -2,"sy" = -5,"nx" = 4,"ny" = -5,"wx" = 0,"wy" = -5,"ex" = 2,"ey" = -5,"nturn" = 0,"sturn" = 0,"wturn" = 0,"eturn" = 0,"nflip" = 0,"sflip" = 0,"wflip" = 0,"eflip" = 0,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0)
 
+/obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/get_draw_time(mob/living/user, arcing = FALSE)
+	. = ..()
+	if(!. || !onehanded)
+		return
+	if(user.get_num_arms(FALSE) < 2 || user.get_inactive_held_item())
+		. *= arcing ? onehanded_arc_draw_mult : onehanded_draw_mult
+
+/obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/get_npc_chargetime(mob/living/user)
+	var/newtime = max(20, reloadtime - user.STASTR - (user.get_skill_level(ranged_skill) * 2))
+	if(chambered)
+		newtime *= chambered.charge_time_mult
+	return (max(0, newtime) + ARCHER_NPC_MIN_AIM_TIME + ARCHER_NPC_NOCK_TIME) * ARCHER_NPC_ROF_PENALTY
+
 /datum/intent/shoot/crossbow
 	chargedrain = 0 //no drain to aim a crossbow
 	hold_grace = 0
@@ -128,6 +129,19 @@
 	chargetime = 1
 	chargedrain = 0
 
+/datum/intent/buttstroke
+	name = "buttstroke"
+	blade_class = BCLASS_BLUNT
+	attack_verb = list("strikes", "buttstrokes")
+	hitsound = list('sound/combat/hits/blunt/woodblunt (1).ogg', 'sound/combat/hits/blunt/woodblunt (2).ogg')
+	chargetime = 0
+	penfactor = PEN_NONE
+	damfactor = 1.1 //Translates into 11 DMG for a Slurbow, 16.5 DMG for a Crossbow, and 23 DMG for a Siegebow.
+	swingdelay = 0
+	icon_state = "instrike"
+	item_d_type = "blunt"
+	intent_intdamage_factor = BLUNT_DEFAULT_INT_DAMAGEFACTOR - 0.5 //Reduces integrity damage modifier to +10%.
+
 /datum/intent/arc/crossbow/can_charge(atom/clicked_object)
 	if(mastermob && masteritem)
 		var/obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/c_bow = masteritem
@@ -155,9 +169,8 @@
 		cocked = FALSE
 		update_icon()
 
-// Allows slurbow / stakers to be reloaded one handed. Can be adjusted later if it turns out to be an issue
 /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/proc/free_hand_check(mob/user, action = "cock")
-	if(onehanded)
+	if(onehanded) // Allows slurbow / stakers to be reloaded one handed. Can be adjusted later if it turns out to be an issue
 		return TRUE
 	if(user.get_num_arms(FALSE) < 2 || user.get_inactive_held_item())
 		to_chat(user, span_warning("I need a free hand to [action] [src]!"))
@@ -199,7 +212,6 @@
 			..()
 		else
 			to_chat(user, span_warning("I need to cock the bow first."))
-
 
 /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/process_fire(
 	atom/target,
@@ -293,26 +305,13 @@
 	uses a sophisticated mechanism to renock - and retain - its half-length bolts; a matter that relies more on raw \
 	strength than dexterity to master. </br>Once, these mechanical delights bristled the arms of Zaelorian's ancient \
 	empire; now, it shudders in the grasp of Zizo's deathless crusade."
-	icon = 'icons/roguetown/weapons/ranged32.dmi'
+	icon = 'icons/roguetown/weapons/ranged/ranged32.dmi'
 	icon_state = "ancientcrossbow0"
 	item_state = "ancientcrossbow"
 	max_integrity = 80
 
-/datum/intent/buttstroke
-	name = "buttstroke"
-	blade_class = BCLASS_BLUNT
-	attack_verb = list("strikes", "buttstrokes")
-	hitsound = list('sound/combat/hits/blunt/woodblunt (1).ogg', 'sound/combat/hits/blunt/woodblunt (2).ogg')
-	chargetime = 0
-	penfactor = PEN_NONE
-	damfactor = 1.1 //Translates into 11 DMG for a Slurbow, 16.5 DMG for a Crossbow, and 23 DMG for a Siegebow.
-	swingdelay = 0
-	icon_state = "instrike"
-	item_d_type = "blunt"
-	intent_intdamage_factor = BLUNT_DEFAULT_INT_DAMAGEFACTOR - 0.5 //Reduces integrity damage modifier to +10%.
-
-//
-
+// Slurbows.
+	// Lighter version of the Crossbow, sacrificing damage and penetration for the ability to reload on the move and fire one-handed.
 /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/slurbow
 	name = "slurbow"
 	desc = "A lighter weight crossbow with a distinct barrel shroud holding the bolt in place. While its reduced draw-weight \
@@ -344,13 +343,15 @@
 	max_ammo = 1
 	start_empty = TRUE
 
+// Siegebows.
+	// Heavier version of the Crossbow, with an emphasis on environmental destruction and harsh on-impact debuffs.
 /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/heavy
 	name = "siegebow"
 	desc = "A heavier weight crossbow - the basis of a mounted ballista, made fit for handheld usage. Integrated just \
 	beneath the stock is a windlass mechanism, necessary to surmount the siegebow's titanic draw-strength. It loads \
 	heavier, full-length bolts; purpose-made to pulverize. </br>Assembled in Grenzelhoft, championed by Valoria, and \
 	unfamiliar to the highlands of Azure Peak."
-	icon = 'icons/roguetown/weapons/ranged32.dmi'
+	icon = 'icons/roguetown/weapons/ranged/ranged32.dmi'
 	icon_state = "heavybow0"
 	item_state = "heavybow"
 	possible_item_intents = list(/datum/intent/shoot/crossbow/heavy, /datum/intent/arc/crossbow/heavy, /datum/intent/buttstroke/heavy, /datum/intent/effect/daze) //Remember, this is quite heavy.
@@ -435,8 +436,8 @@
 	name = "\"Epistle\""
 	desc = "'I cannot explain what happened in those halls, your eminence..' </br>'..I can only have faith that I did the right thing.'"
 
-//
-
+// Stakers.
+	// Unique variant of the Slurbow that can fire stakes, which're easily made on-the-go.
 /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/staker
 	name = "staker"
 	desc = "An unorthodoxic relative to the Otavan slurbow, rarely seen beyond the grasp of those who've dedicated their lyves to smiting \
@@ -474,5 +475,3 @@
 	caliber = "stake"
 	max_ammo = 1
 	start_empty = TRUE
-
-//

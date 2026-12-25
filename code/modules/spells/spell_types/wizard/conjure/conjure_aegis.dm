@@ -109,7 +109,7 @@
 /obj/item/rogueweapon/shield/arcyne_aegis
 	name = "arcyne aegis"
 	desc = "A rare hunk of arcyne energy projected in front of the caster. Slower and more deliberate movement by blades and melee weapons easily pierce through to the squishy Magi behind."
-	icon = 'icons/roguetown/weapons/prismatic_weapons64.dmi'
+	icon = 'icons/roguetown/weapons/special/special64.dmi'
 	icon_state = "moonlight_shield"
 	pixel_x = -16
 	bigboy = TRUE

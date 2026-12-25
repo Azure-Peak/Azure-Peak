@@ -36,13 +36,8 @@
 	if(L.client && !L.cmode)
 		INVOKE_ASYNC(SSdroning, TYPE_PROC_REF(/datum/controller/subsystem/droning, area_entered), new_area, L.client)
 		INVOKE_ASYNC(SSdroning, TYPE_PROC_REF(/datum/controller/subsystem/droning, play_loop), new_area, L.client)
-		var/found = FALSE
-		for(var/datum/weather/rain/R in SSweather.curweathers)
-			found = TRUE
-		if(found)
-			INVOKE_ASYNC(SSdroning, TYPE_PROC_REF(/datum/controller/subsystem/droning, play_rain), new_area, L.client)
 
-	if(!SSParticleWeather.runningWeather || !SSParticleWeather.runningWeather.running)
+	if(!SSweather.runningWeather || !SSweather.runningWeather.running)
 		return
 
 	if(!old_area)
@@ -54,7 +49,7 @@
 	var/is_outdoors = istype(new_area, /area/rogue/outdoors)
 
 	if((was_indoors && is_outdoors) || (was_outdoors && is_indoors))
-		SSParticleWeather.runningWeather.stop_weather_sound_effect(L)
+		SSweather.runningWeather.stop_weather_sound_effect(L)
 
 /datum/component/area_ambience/proc/update_outside(area/A)
 	if(A && istype(A, /area/rogue/outdoors))

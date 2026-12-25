@@ -432,6 +432,8 @@
 /datum/intent/proc/spec_on_apply_effect(mob/living/H, mob/living/user, params)
 	return
 
+// Intents.
+	// Used as the base for most major interactive actions.
 /datum/intent/use
 	name = "use"
 	icon_state = "inuse"
@@ -497,7 +499,6 @@
 	mid_length = 7
 	volume = 100
 
-
 /datum/intent/hit
 	name = "hit"
 	icon_state = "instrike"
@@ -517,29 +518,6 @@
 	chargetime = 0
 	swingdelay = 0
 
-/datum/intent/stab/militia
-	name = "militia stab"
-	penfactor = PEN_MEDIUM
-
-/datum/intent/pick //now like icepick intent, we really went in a circle huh
-	name = "pick"
-	icon_state = "inpick"
-	attack_verb = list("picks","impales")
-	hitsound = list('sound/combat/hits/pick/genpick (1).ogg', 'sound/combat/hits/pick/genpick (2).ogg')
-	penfactor = PEN_BSTEEL
-	animname = "strike"
-	item_d_type = "stab"
-	blade_class = BCLASS_PICK
-	chargetime = 0
-	clickcd = 14 // Just like knife pick!
-	swingdelay = 12
-	max_intent_damage = 9999
-
-/datum/intent/pick/heavy //Slightly faster swing delay AKA easier to use.
-	name = "heavy pick"
-	icon_state = "inpick"
-	swingdelay = 8
-
 /datum/intent/drill
 	name = "drill"
 	icon_state = "inpick"
@@ -553,49 +531,6 @@
 	clickcd = 4 // Just like knife pick!
 	swingdelay = 1
 	releasedrain = 0 //no stamina loss, as charges are lost as it drills
-
-/datum/intent/pick/bad	//One-handed intents
-	name = "sluggish pick"
-	icon_state = "inpick"
-	attack_verb = list("picks","impales")
-	hitsound = list('sound/combat/hits/pick/genpick (1).ogg', 'sound/combat/hits/pick/genpick (2).ogg')
-	penfactor = PEN_BSTEEL
-	animname = "strike"
-	item_d_type = "stab"
-	blade_class = BCLASS_PICK
-	chargetime = 0
-	clickcd = 16 // Just like knife pick!
-	swingdelay = 16
-	max_intent_damage = 9999
-
-/datum/intent/pick/good //Blacksteel-exclusive. Mine a little better, a little faster, and a little harder.
-	name = "mastered pick"
-	desc = "This intent strikes faster than its standard variant, without any loss to performance."
-	icon_state = "inpick"
-	attack_verb = list("masterfully picks","deftly impales")
-	hitsound = list('sound/combat/hits/pick/genpick (1).ogg', 'sound/combat/hits/pick/genpick (2).ogg')
-	penfactor = PEN_BSTEEL
-	animname = "strike"
-	item_d_type = "stab"
-	blade_class = BCLASS_PICK
-	chargetime = 0
-	clickcd = 12 // Just like knife pick.. but not!
-	swingdelay = 10
-	max_intent_damage = 9999
-
-/datum/intent/pick/ranged
-	name = "ranged pick"
-	icon_state = "inpick"
-	attack_verb = list("stabs", "impales")
-	hitsound = list('sound/combat/hits/bladed/genstab (1).ogg', 'sound/combat/hits/bladed/genstab (2).ogg', 'sound/combat/hits/bladed/genstab (3).ogg')
-	penfactor = PEN_BSTEEL
-	damfactor = 1.1
-	clickcd = CLICK_CD_CHARGED
-	releasedrain = 4
-	reach = 2
-	no_early_release = TRUE
-	blade_class = BCLASS_PICK
-	max_intent_damage = 9999
 
 /datum/intent/shoot //shooting crossbows or other guns, no parrydrain
 	name = "shoot"
@@ -661,6 +596,8 @@
 	if(masteritem && mastermob)
 		mastermob.visible_message(span_warning("[mastermob] swings [masteritem]!"))
 
+// Unarmed-specific Intents.
+	// This stuff should only be seen if you don't have anything in your hands, are unarmed, or are otherwise using a 'faux-unarmed' (i.e; verevolf claw) weapon.
 /datum/intent/unarmed
 	unarmed = TRUE
 
@@ -751,9 +688,8 @@
 				aggro.add_threat_to_mob(user, 300)
 	return
 
-/// A punch with claw visual only. All damage, armor, wound, timing, stamina, and parry behavior remains inherited from punch.
 /datum/intent/unarmed/punch/cosmetic_claw
-	name = "cosmetic claw (punch)"
+	name = "light claw" /// A punch with claw visual only. All damage, armor, wound, timing, stamina, and parry behavior remains inherited from punch.
 	desc = "A punch delivered with natural claws. Its presentation changes, but it behaves exactly like PUNCH."
 	animname = ATTACK_EFFECT_CLAW
 	hitsound = "bluntwooshmed"
@@ -935,6 +871,8 @@
 			to_chat(M, span_green("[user] waves friendly at [M]."))
 	return
 
+// Simplemob-specific Intents.
+	// Exclusively found on NPCs that directly have their attacks coded in, instead of relying on external weapons.
 /datum/intent/simple
 	miss_text = "swings at nothing"
 	miss_sound = "punchwoosh"
@@ -991,7 +929,6 @@
 	miss_sound = "bladewooshsmall"
 	item_d_type = "stab"
 
-
 /datum/intent/simple/axe
 	name = "hack"
 	icon_state = "instrike"
@@ -1024,21 +961,8 @@
 	miss_sound = "bladewooshmed"
 	item_d_type = "stab"
 
-/datum/intent/bless
-	name = "bless"
-	icon_state = "inbless"
-	no_attack = TRUE
-	candodge = TRUE
-	canparry = TRUE
-
-/datum/intent/weep
-	name = "weep"
-	icon_state = "inweep"
-	no_attack = TRUE
-	candodge = FALSE
-	canparry = FALSE
-
-// Hand intents (i.e. prestidigitation)
+// Hand-specific Intents.
+	// Used for Predesignation and Orison spells.
 /datum/intent/hand
 	name = "hand"
 	icon_state = "inuse"
@@ -1077,21 +1001,3 @@
 
 /datum/intent/effect
 	blade_class = BCLASS_EFFECT
-
-/datum/intent/effect/daze
-	name = "dazing strike"
-	desc = "A heavy strike aimed at the head to daze them."
-	icon_state = "indaze"
-	attack_verb = list("dazes")
-	animname = "strike"
-	hitsound = list('sound/combat/hits/blunt/daze_hit.ogg')
-	penfactor = PEN_NONE
-	swingdelay = 1 SECONDS
-	damfactor = 1
-	item_d_type = "blunt"
-	intent_effect = /datum/status_effect/debuff/dazed
-	target_parts = list(BODY_ZONE_HEAD)
-	intent_intdamage_factor = BLUNT_DEFAULT_INT_DAMAGEFACTOR
-	candodge = FALSE
-	canparry = FALSE
-	swingdelay_type = SWINGDELAY_CANCEL
