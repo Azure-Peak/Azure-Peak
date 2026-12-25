@@ -342,26 +342,29 @@
 		return cast_woe(cast_on, H)
 
 /datum/action/cooldown/spell/xylix/tarot/proc/cast_boon(atom/cast_on, mob/living/user)
-	var/mob/living/carbon/human/H = owner
 	var/mob/living/carbon/target = cast_on
 	if(!isliving(target))
 		return FALSE
 	else
 		// No Buffs/Debuffs for the funky gods/godless/literal demons. Even Xylix isn't that crazy.
-		if(ispath(H.patron.associated_faith, /datum/faith/godless))
+		if(ispath(target.patron.associated_faith, /datum/faith/godless))
 			to_chat(target, span_xylix("... yet, there was no story to tell. For one who has no faith cannot be read..."))
 			playsound(target, 'sound/magic/mockery.ogg', 100)
 			return TRUE
-		if(ispath(H.patron.associated_faith, /datum/faith/accelerationism))
+		if(ispath(target.patron.associated_faith, /datum/faith/accelerationism))
 			to_chat(target, span_xylix("... and their story was done. Some sae it was the greatest play ever known to humen kynd, other say that it was the worst story ever told. Thank the gods it's finally over... the curtains opened again, one final act. Encore."))
 			playsound(target, 'sound/magic/mockery.ogg', 100)
 			return TRUE
-		if(ispath(H.patron.associated_faith, /datum/faith/mossmother))
+		if(ispath(target.patron.associated_faith, /datum/faith/mossmother))
 			to_chat(target, span_xylix("... and he saw something peaking through... Who WAS this stranger and why were they here? This was not their story to interrupt- but you know what they say about unpaid debts..."))
 			playsound(target, 'sound/magic/mockery.ogg', 100)
 			return TRUE
 		// Insert joke here about YandereDev here or something
-		switch(H.patron.type)
+		switch(target.patron.type)
+			if(/datum/patron/divine/undivided)
+				to_chat(target, span_xylix("... and the troupe came together. Everyone working in tandem. Every part of the play had its actors, the show was brilliant ..."))
+				target.apply_status_effect(/datum/status_effect/buff/xylix/undivided_boon)
+				playsound(target, 'sound/magic/mockery.ogg', 100)
 			if(/datum/patron/divine/astrata)
 				to_chat(target, span_xylix("... and despite her tyranny, she inspired hope for a brighter future. Boy was it blinding..."))
 				target.apply_status_effect(/datum/status_effect/buff/xylix/astrata_boon)
@@ -427,25 +430,28 @@
 		return TRUE
 
 /datum/action/cooldown/spell/xylix/tarot/proc/cast_woe(atom/cast_on, mob/living/user)
-	var/mob/living/carbon/human/H = owner
 	var/mob/living/carbon/target = cast_on
 	// No buffs/debuffs for the funky gods/godless/literal demons. Even Xylix isn't that crazy.
 	if(!isliving(target))
 		return FALSE
-	if(ispath(H.patron.associated_faith, /datum/faith/godless))
+	if(ispath(target.patron.associated_faith, /datum/faith/godless))
 		to_chat(target, span_xylix("... yet, there was no story to tell. For one who has no faith cannot be read..."))
 		playsound(target, 'sound/magic/mockery.ogg', 100)
 		return TRUE
-	if(ispath(H.patron.associated_faith, /datum/faith/accelerationism))
+	if(ispath(target.patron.associated_faith, /datum/faith/accelerationism))
 		to_chat(target, span_xylix("... and their story was done. Some sae it was the greatest play ever known to humen kynd, other say that it was the worst story ever told. Thank the gods it's finally over... the curtains opened again, one final act. Encore."))
 		playsound(target, 'sound/magic/mockery.ogg', 100)
 		return TRUE
-	if(ispath(H.patron.associated_faith, /datum/faith/mossmother))
+	if(ispath(target.patron.associated_faith, /datum/faith/mossmother))
 		to_chat(target, span_xylix("... and he saw something peaking through... Who WAS this stranger and why were they here? This was not their story to interrupt- but you know what they say about unpaid debts..."))
 		playsound(target, 'sound/magic/mockery.ogg', 100)
 		return TRUE
 	// help
-	switch(H.patron.type)
+	switch(target.patron.type)
+		if(/datum/patron/divine/undivided)
+			to_chat(target, span_xylix("... but they drifted apart. Everyone knows that eventually a circus ends and everyone has to go home, even the carnies running it. Nothing lasts forever ..."))
+			target.apply_status_effect(/datum/status_effect/debuff/xylix/undivided_woe)
+			playsound(target, 'sound/magic/mockery.ogg', 100)
 		if(/datum/patron/divine/astrata)
 			to_chat(target, span_xylix("... blinded by her own light, her vengance and anger drove them awae..."))
 			target.apply_status_effect(/datum/status_effect/debuff/xylix/astrata_woe)
@@ -825,6 +831,15 @@
 	icon_state = null
 
 // Tarot boons
+/datum/status_effect/buff/xylix/undivided_boon
+	id = "undivided tarot boon"
+	effectedstats = list(STATKEY_LCK = 3)
+	alert_type = /atom/movable/screen/alert/status_effect/buff/xylix/undivided_boon
+
+/atom/movable/screen/alert/status_effect/buff/xylix/undivided_boon
+	name = "The Emperor - Upright"
+	icon_state = "undividedbuff"
+
 /datum/status_effect/buff/xylix/astrata_boon
 	id = "astrata tarot boon"
 	effectedstats = list(STATKEY_WIL = 2, STATKEY_LCK = 1)
@@ -969,6 +984,15 @@
 	desc = ""
 	icon = 'icons/mob/screen_alert_xylix.dmi'
 	icon_state = null
+
+/datum/status_effect/debuff/xylix/undivided_woe
+	id = "undivided tarot woe"
+	effectedstats = list(STATKEY_LCK = -3)
+	alert_type = /atom/movable/screen/alert/status_effect/debuff/xylix/undivided_woe
+
+/atom/movable/screen/alert/status_effect/debuff/xylix/undivided_woe
+	name = "The High Priestess - Reversed"
+	icon_state = "undivideddebuff"
 
 /datum/status_effect/debuff/xylix/astrata_woe
 	id = "astrata tarot woe"
