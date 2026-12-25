@@ -1359,6 +1359,14 @@
 	. = ..()
 	walk(src, 0)
 	grant_mend_wounds()
+	grant_see_through()
+
+/mob/living/simple_animal/proc/grant_see_through()
+	if(mob_size < MOB_SIZE_LARGE)
+		return
+	if(!GetComponent(/datum/component/seethrough_mob))
+		AddComponent(/datum/component/seethrough_mob, 128)
+	to_chat(src, span_notice("You can use See Through to see and click what is under you."))
 
 /mob/living/simple_animal/proc/grant_mend_wounds()
 	if(!HAS_TRAIT(src, TRAIT_SIMPLE_WOUNDS) || (locate(/obj/shapeshift_holder) in src))

@@ -13,6 +13,8 @@
 */
 /datum/action/cooldown/spell/telegraphed_strike/dragons_breath/mob_ability/primordial/flame
 	name = "Searing Blast"
+	button_icon = 'icons/mob/actions/mage_pyromancy.dmi'
+	button_icon_state = "fire_blast"
 	desc = "Breathes a searing blast of fire across the ground ahead."
 
 	damage = SPELL_DMG(65)
