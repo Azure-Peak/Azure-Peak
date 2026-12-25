@@ -23,7 +23,7 @@
 	var/report_holder
 	var/report_time
 	var/clear_report_timer
-	var/datum/weakref/reward_ref
+	var/list/reward_refs = list()
 	var/list/spawn_queue = list()
 	var/spawn_timer
 
@@ -203,10 +203,11 @@
 	deltimer(spawn_timer)
 	spawn_timer = null
 	QDEL_LIST(spawn_queue)
-	var/obj/item/reward = reward_ref?.resolve()
-	if(reward && isturf(reward.loc) && is_type_in_list(get_area(reward), area_types))
-		qdel(reward)
-	reward_ref = null
+	for(var/datum/weakref/reward_ref as anything in reward_refs)
+		var/atom/movable/reward = reward_ref.resolve()
+		if(reward && isturf(reward.loc) && is_type_in_list(get_area(reward), area_types))
+			qdel(reward)
+	reward_refs.Cut()
 	for(var/datum/weakref/spawned_ref as anything in spawned_refs)
 		var/mob/living/spawned = spawned_ref.resolve()
 		if(spawned && (spawned.stat != DEAD || !spawned.mind))
@@ -240,11 +241,15 @@
 	message_admins("Dungeon [name] cleared of [occupier?.name].")
 
 /datum/dungeon/proc/spawn_reward()
-	if(!length(occupier?.completion_pool))
-		return
-	var/reward_type = pickweight(occupier.completion_pool)
-	var/obj/item/reward = new reward_type(get_turf(boss_spawn))
-	reward_ref = WEAKREF(reward)
+	var/has_faction_reward = length(occupier?.completion_pool)
+	if(has_faction_reward)
+		add_reward(pickweight(occupier.completion_pool))
+	if(!has_faction_reward || prob(DUNGEON_GLOBAL_LOOT_CHANCE))
+		add_reward(pickweight(GLOB.dungeon_global_loot))
+
+/datum/dungeon/proc/add_reward(reward_type)
+	var/atom/movable/reward = new reward_type(get_turf(boss_spawn))
+	reward_refs += WEAKREF(reward)
 
 /datum/dungeon/proc/file_report()
 	deltimer(clear_report_timer)

@@ -506,6 +506,9 @@
 		to_chat(user, span_warning("[bale] can't hold any more hay."))
 
 /obj/item/rogueweapon/pitchfork/proc/fork_from_bale(obj/structure/haybale/bale, mob/living/user)
+	if(bale.infinite_feed)
+		to_chat(user, span_warning("I can't fork hay out of [bale]."))
+		return
 	var/room = PITCHFORK_MAX_LOAD - load_count()
 	if(room <= 0)
 		to_chat(user, span_warning("I'm carrying enough with the pitchfork."))

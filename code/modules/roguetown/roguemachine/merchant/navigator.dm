@@ -343,7 +343,7 @@
 			if(!E)
 				continue
 			for(var/obj/I in T)
-				if(I.anchored || !isturf(I.loc) || istype(I, /obj/item/roguecoin)|| istype(I, /obj/structure/handcart))
+				if(I.anchored || !isturf(I.loc) || HAS_TRAIT(I, TRAIT_RELIC) || istype(I, /obj/item/roguecoin)|| istype(I, /obj/structure/handcart))
 					continue
 				if(isitem(I))
 					var/obj/item/IT = I

@@ -18,6 +18,8 @@
 	var/quality = 1
 	is_tool = TRUE
 	var/repair_busy = FALSE
+	var/repair_multiplier = 1
+	var/tireless = FALSE
 
 /obj/item/rogueweapon/hammer/get_mechanics_examine(mob/user)
 	. = ..()
@@ -61,7 +63,7 @@
 	. = ..()
 
 /obj/item/rogueweapon/hammer/proc/get_repair_percent(obj/attacked_object)
-	. = 0.025 // 2.5% Repairing per hammer smack
+	. = 0.025 * repair_multiplier // 2.5% Repairing per hammer smack
 	if(locate(/obj/machinery/anvil) in attacked_object.loc)
 		. *= 2 // Double the repair amount if we're using an anvil
 

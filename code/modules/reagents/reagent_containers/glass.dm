@@ -26,7 +26,7 @@
 		var/mob/living/carbon/human/H = user
 		if(!H.patron || !istype(H.patron, /datum/patron/inhumen/baotha))
 			return
-		if(is_infinite)
+		if(is_infinite && !initial(is_infinite))
 			. += span_notice("It's been touched by the Lady... it won't run dry, for now.")
 
 /obj/item/reagent_containers/glass/proc/splash(atom/target, mob/user)
@@ -41,7 +41,7 @@
 	reagents.clear_reagents()
 
 /obj/item/reagent_containers/glass/proc/reset_infinite()
-	is_infinite = FALSE
+	is_infinite = initial(is_infinite)
 
 /obj/item/reagent_containers/glass/proc/set_infinite(mob/user, delay)
 	is_infinite = TRUE

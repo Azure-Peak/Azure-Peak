@@ -25,6 +25,8 @@ The occupier of the dungeon is rolled by occupying_factions. Which is a weighted
 - boss_types: Boss mobs, weighted. Leave it empty to use the faction's boss pool.
 - completion_pool: Rewards that is spawned after the boss is cleared. It despawns on reoccupation if not picked up
 
+Each clear will also roll a chance for an extra global loot, shared by every dungeons. If an occupier has no unique loot pool, they'll always roll for one.
+
 Hand-placed mobs will respawn every occupation as the type they were before.
 
 ### Mapping pieces

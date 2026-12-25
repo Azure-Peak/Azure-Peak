@@ -55,3 +55,132 @@
 	refill_day = GLOB.dayspassed
 	portions = NIGHTSOIL_POT_PORTIONS
 	update_icon()
+
+/obj/item/natural/restoring_whetstone
+	name = "whetstone of sharpening"
+	desc = "If you tire of having to return to a grinding wheel with your weapon after a battle, this whetstone will restore your weapon fully, in no less than two strokes. Highly valued. It is said to be distilled from the purest stone of Mount Golgotha. How do you distill a stone? The magi of Azuria will not divulge their secret..."
+	icon_state = "whetstone"
+	force = 12
+	throwforce = 18
+	w_class = WEIGHT_CLASS_TINY
+	experimental_inhand = FALSE
+	sharpening_factor = 21
+	restores_max_sharpness = TRUE
+	spark_chance = 80
+	smeltresult = null
+	sellprice = DUNGEON_UNIQUE_SELLPRICE
+
+/obj/item/natural/restoring_whetstone/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/dungeon_unique, "is too famous")
+
+/obj/item/reagent_containers/glass/bucket/holding
+	name = "bucket of holding"
+	desc = "It's like a normal bucket, but when you look inside, its bottom seems to go on forever."
+	volume = HOLDING_BUCKET_VOLUME
+	smeltresult = null
+	sellprice = DUNGEON_UNIQUE_SELLPRICE
+
+/obj/item/reagent_containers/glass/bucket/holding/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/dungeon_unique, "is too famous", DUNGEON_UNIQUE_GLOW_PURPLE)
+
+/obj/item/fishing/bait/endless
+	name = "endless bait"
+	sellprice = DUNGEON_UNIQUE_SELLPRICE
+
+/obj/item/fishing/bait/endless/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/dungeon_unique, "is too famous")
+
+/obj/structure/haybale/abundance
+	name = "haybale of ever abundance"
+	desc = "When the leylines ripped open in Tarichea, it is said that certain bale of hay was connected to the realm of abundance, or as some scholars say, the realm of hay. These magickal, glowing haybales are widely sought after."
+	resistance_flags = INDESTRUCTIBLE
+	flags_1 = CHECK_RICOCHET_1 | NODECONSTRUCT_1
+	feed = HAY_BALE_MAX
+	infinite_feed = TRUE
+	sellprice = DUNGEON_UNIQUE_SELLPRICE
+
+/obj/structure/haybale/abundance/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/dungeon_unique, "is too famous")
+
+/obj/item/needle/infinity
+	name = "needle of infinity"
+	desc = "A magically blessed needle said to never run out of thread, and sew armor just as fast."
+	infinite = TRUE
+	repair_multiplier = INFINITY_NEEDLE_REPAIR_MULT
+	smeltresult = null
+	sellprice = DUNGEON_UNIQUE_SELLPRICE
+
+/obj/item/needle/infinity/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/dungeon_unique, "is too famous")
+
+/obj/item/rogueweapon/hammer/steel/malum
+	name = "hammer of Malum"
+	desc = "A glowing hammer that repairs twice as fast and makes masterwork gears easily. Said to be blessed by Malum himself and never tires the smith. Work, work until the dae you die, until your work is perfect, and work some more!"
+	quality = MALUM_HAMMER_QUALITY
+	repair_multiplier = MALUM_HAMMER_REPAIR_MULT
+	tireless = TRUE
+	smeltresult = null
+	sellprice = DUNGEON_UNIQUE_SELLPRICE
+
+/obj/item/rogueweapon/hammer/steel/malum/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/dungeon_unique, "is too famous")
+
+/obj/item/reagent_containers/glass/bottle/waterskin/everflowing
+	name = "waterskin of everflowing abundance"
+	desc = "A waterskin that can only hold water, but hold an infinite amount of clean water."
+	list_reagents = list(/datum/reagent/water = 75)
+	sellprice = DUNGEON_UNIQUE_SELLPRICE
+
+/obj/item/reagent_containers/glass/bottle/waterskin/everflowing/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/dungeon_unique, "is too famous")
+
+/obj/item/reagent_containers/glass/bottle/waterskin/everflowing/on_reagent_change(changetype)
+	. = ..()
+	if(reagents.total_volume < volume || length(reagents.reagent_list) > 1)
+		addtimer(CALLBACK(src, PROC_REF(refill)), 1, TIMER_UNIQUE)
+
+/obj/item/reagent_containers/glass/bottle/waterskin/everflowing/proc/refill()
+	for(var/datum/reagent/contained as anything in reagents.reagent_list.Copy())
+		if(contained.type != /datum/reagent/water)
+			reagents.del_reagent(contained.type)
+	if(reagents.total_volume < volume)
+		reagents.add_reagent(/datum/reagent/water, volume - reagents.total_volume)
+
+/obj/item/reagent_containers/glass/bottle/waterskin/bound/first_warden
+	name = "waterskin of the first warden"
+	desc = "A waterskin said to be blessed and enchanted for the first warden of Azuria, Elanthil of Rosawood, who was later ennobled as a knight and then disappeared on a ship to Etrusca shortly after. This waterskin must be bound to an owner, can only be sipped from by said owner, and contain an infinite mixture of water, lumpy etrusco, and tea."
+	list_reagents = list(/datum/reagent/water = 25, /datum/reagent/consumable/caffeine/coffee/cheese = 25, /datum/reagent/consumable/caffeine/tea = 25)
+	owner_only = TRUE
+	sellprice = DUNGEON_UNIQUE_SELLPRICE
+
+/obj/item/reagent_containers/glass/bottle/waterskin/bound/first_warden/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/dungeon_unique, "is too famous", DUNGEON_UNIQUE_GLOW_RED)
+
+/obj/item/reagent_containers/glass/bottle/waterskin/bound/drunkard
+	name = "waterskin of the drunkard"
+	desc = "Its content tastes like beer-flavored piss. But it is good piss."
+	list_reagents = list(/datum/reagent/consumable/ethanol/beer = 75)
+	sellprice = DUNGEON_UNIQUE_SELLPRICE
+
+/obj/item/reagent_containers/glass/bottle/waterskin/bound/drunkard/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/dungeon_unique, "is too famous", DUNGEON_UNIQUE_GLOW_YELLOW)
+
+/obj/item/reagent_containers/glass/bottle/waterskin/bound/tea_master
+	name = "waterskin of tea master"
+	desc = "Said to be left here by a Lingyuese or Kazengunese tea master. It produces infinite amount of high quality tea, but can only be sipped from by its owner, such is its jealous runes!"
+	list_reagents = list(/datum/reagent/consumable/caffeine/tea = 75)
+	owner_only = TRUE
+	sellprice = DUNGEON_UNIQUE_SELLPRICE
+
+/obj/item/reagent_containers/glass/bottle/waterskin/bound/tea_master/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/dungeon_unique, "is too famous", DUNGEON_UNIQUE_GLOW_GREEN)
