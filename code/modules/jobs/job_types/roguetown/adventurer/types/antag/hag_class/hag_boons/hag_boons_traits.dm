@@ -22,6 +22,9 @@
 	desc = "Allows one to conduct the rituals of their patron."
 	points = 30
 
+/datum/hag_boon/trait/ritualist/apply_boon_effect(mob/living/L)
+	L.adjust_skillrank_up_to(/datum/skill/magic/holy, SKILL_LEVEL_NOVICE, TRUE)
+
 /datum/hag_boon/trait/webwalk
 	name = "Trait - Webwalk"
 	trait_to_apply = TRAIT_WEBWALK
