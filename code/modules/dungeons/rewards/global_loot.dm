@@ -36,3 +36,12 @@ GLOBAL_LIST_INIT(dungeon_global_loot, list(
 		/obj/item/enchantmentscroll/superior/smithing = 1,
 		/obj/item/enchantmentscroll/implement/grand = 1,
 	)
+
+GLOBAL_LIST_INIT(dungeon_valuables, list(
+	/obj/effect/spawner/lootdrop/roguetown/dungeon/money = 4,
+	/obj/effect/spawner/lootdrop/random_gem = 3,
+	/obj/effect/spawner/lootdrop/valuable_jewelry_spawner = 2,
+	/obj/effect/spawner/lootdrop/valuable_clutter_spawner = 2,
+	/obj/effect/spawner/lootdrop/valuable_candle_spawner = 1,
+	/obj/effect/spawner/lootdrop/valuable_tableware_spawner = 1,
+))

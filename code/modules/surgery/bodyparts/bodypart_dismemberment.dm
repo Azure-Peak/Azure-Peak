@@ -484,6 +484,10 @@
 		C.hand_bodyparts[held_index] = src
 		if(C.dna.species.mutanthands && !is_pseudopart)
 			C.put_in_hand(new C.dna.species.mutanthands(), held_index)
+		if(held_weapon_type)
+			var/obj/item/held_weapon = new held_weapon_type()
+			if(!C.put_in_hand(held_weapon, held_index, forced = TRUE))
+				qdel(held_weapon)
 		if(C.hud_used)
 			var/atom/movable/screen/inventory/hand/hand = C.hud_used.hand_slots["[held_index]"]
 			if(hand)

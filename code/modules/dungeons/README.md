@@ -39,3 +39,4 @@ Hand-placed mobs will respawn every occupation as the type they were before.
 | Thematic guard | Any mob placed straight on the map inside the dungeon area. When the dungeon is reoccupied, it will respawn as a fresh mob of its type. Var edits are lost. | The mob |
 | Lever | `/obj/structure/lever/boss` or `/obj/structure/lever/wall/boss`, with a `/obj/structure/bars/passage` sharing its `redstone_id`. Each new occupation puts a pulled lever back, which shuts the passage again. A `/obj/structure/gate` ignores levers. Only a winch moves it. | Lever |
 | Fog wall | `/obj/effect/oneway/dungeon_fog` with `dir` pointing into the boss room | FOG over a red chevron pointing along `dir` |
+| Dungeon chest | `/obj/structure/closet/crate/chest/dungeon`. Invincible dungeon chest that must be opened by the boss's death. It will delete unclaimed valuables and locks it again. | A chest |

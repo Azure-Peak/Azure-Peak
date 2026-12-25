@@ -11,6 +11,8 @@
 	var/list/guard_spawns = list()
 	var/list/fog_walls = list()
 	var/list/boss_levers = list()
+	var/list/chests = list()
+	var/clear_value = 0
 	var/list/spawned_refs = list()
 	var/list/mapped_mobs = list()
 	var/boss_fight_active = FALSE
@@ -111,6 +113,7 @@
 	boss_fight_active = FALSE
 	set_fog(TRUE)
 	reset_boss_levers()
+	seal_chests()
 	return TRUE
 
 /datum/dungeon/proc/queue_guards(datum/quest_faction/faction)
@@ -205,7 +208,9 @@
 	QDEL_LIST(spawn_queue)
 	for(var/datum/weakref/reward_ref as anything in reward_refs)
 		var/atom/movable/reward = reward_ref.resolve()
-		if(reward && isturf(reward.loc) && is_type_in_list(get_area(reward), area_types))
+		if(!reward)
+			continue
+		if((reward.loc in chests) || (isturf(reward.loc) && is_type_in_list(get_area(reward), area_types)))
 			qdel(reward)
 	reward_refs.Cut()
 	for(var/datum/weakref/spawned_ref as anything in spawned_refs)
@@ -226,6 +231,14 @@
 	for(var/obj/structure/lever/lever as anything in boss_levers)
 		lever.reset_toggle()
 
+/datum/dungeon/proc/seal_chests()
+	for(var/obj/structure/closet/crate/chest/dungeon/chest as anything in chests)
+		chest.seal()
+
+/datum/dungeon/proc/unseal_chests()
+	for(var/obj/structure/closet/crate/chest/dungeon/chest as anything in chests)
+		chest.unseal()
+
 /datum/dungeon/proc/on_boss_death(mob/living/source)
 	SIGNAL_HANDLER
 	UnregisterSignal(source, list(COMSIG_MOB_DEATH, COMSIG_PARENT_QDELETING))
@@ -236,6 +249,7 @@
 	set_fog(FALSE)
 	reoccupy_timer = addtimer(CALLBACK(src, PROC_REF(on_reoccupy_due)), DUNGEON_REOCCUPY_DELAY, TIMER_STOPPABLE)
 	clear_report_timer = addtimer(CALLBACK(src, PROC_REF(file_report)), DUNGEON_CLEAR_REPORT_DELAY, TIMER_STOPPABLE)
+	unseal_chests()
 	spawn_reward()
 	log_game("Dungeon [name] cleared of [occupier?.name].")
 	message_admins("Dungeon [name] cleared of [occupier?.name].")
@@ -246,6 +260,7 @@
 		add_reward(pickweight(occupier.completion_pool))
 	if(!has_faction_reward || prob(DUNGEON_GLOBAL_LOOT_CHANCE))
 		add_reward(pickweight(GLOB.dungeon_global_loot))
+	spawn_valuables()
 
 /datum/dungeon/proc/add_reward(reward_type)
 	if(ispath(reward_type, /datum/dungeon_loot_batch))
@@ -259,6 +274,24 @@
 		return
 	var/atom/movable/reward = new reward_type(get_turf(boss_spawn))
 	reward_refs += WEAKREF(reward)
+
+/datum/dungeon/proc/spawn_valuables()
+	var/budget = clear_value
+	var/list/candidates = GLOB.dungeon_valuables.Copy()
+	var/drop_count = 0
+	while(length(candidates))
+		var/obj/effect/spawner/lootdrop/spawner_type = pickweight(candidates)
+		var/cost = initial(spawner_type.loot_value)
+		if(cost <= 0 || cost > budget)
+			candidates -= spawner_type
+			continue
+		budget -= cost
+		drop_count++
+		var/atom/destination = length(chests) ? chests[(drop_count - 1) % length(chests) + 1] : get_turf(boss_spawn)
+		var/list/before = destination.contents.Copy()
+		new spawner_type(destination)
+		for(var/atom/movable/valuable as anything in destination.contents - before)
+			reward_refs += WEAKREF(valuable)
 
 /datum/dungeon/proc/file_report()
 	deltimer(clear_report_timer)

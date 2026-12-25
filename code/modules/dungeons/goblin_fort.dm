@@ -1,0 +1,15 @@
+/datum/dungeon/goblin_fort
+	name = "Goblin Fortress"
+	threat_region = THREAT_REGION_MOUNT_DECAP
+	area_types = list(/area/rogue/under/cave/goblinfort)
+	clear_value = DUNGEON_CLEAR_VALUE_GOBLIN_FORT
+	occupying_factions = list(
+		/datum/dungeon_faction/goblin_fort/hell_goblins = 1,
+	)
+
+/datum/dungeon_faction/goblin_fort/hell_goblins
+	name = "hell goblins"
+	faction_id = QUEST_FACTION_HELL_GOBLIN
+	completion_pool = list(
+		/obj/item/rogueweapon/mace/goden/steel/paalloy/dungeon_unique = 1,
+	)

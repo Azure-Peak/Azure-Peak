@@ -2,6 +2,7 @@
 	name = "Gundu Zirak"
 	threat_region = THREAT_REGION_MOUNT_DECAP
 	area_types = list(/area/rogue/outdoors/mountains/decap/gunduzirak)
+	clear_value = DUNGEON_CLEAR_VALUE_GUNDU_ZIRAK
 	occupying_factions = list(
 		/datum/dungeon_faction/gundu_zirak/baroness = 1,
 	)
@@ -10,4 +11,7 @@
 	name = "the Baroness"
 	boss_types = list(
 		/mob/living/simple_animal/hostile/boss/baroness = 1,
+	)
+	completion_pool = list(
+		/obj/item/clothing/suit/roguetown/armor/plate/full/bronze/dungeon_unique = 1,
 	)
