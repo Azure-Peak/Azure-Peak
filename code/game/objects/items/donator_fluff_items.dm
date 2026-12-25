@@ -3358,7 +3358,7 @@
 	bigboy = TRUE
 
 /obj/item/clothing/suit/roguetown/armor/leather/druid/kade
-	name = "Shortened druidic robes"
+	name = "shortened druidic robes"
 	desc = "A set of armor, more akin to robes than anything. Layers of bark, cloth, branches, and leather coat the body, as is traditional. Though, these appear to be more personalized to fit a user seeking more mobility and less restriction on the body."
 	icon_state = "kadedruidarmor"
 	item_state = "kadedruidarmor"
