@@ -281,14 +281,15 @@
 					visible_message(span_warning("[src] smashes into [L] with no headstart!"), span_warning("I charge into [L] too early!"))
 				if(clash_blocked)
 					visible_message(span_warning("[src] gets tripped by [L]!"), span_warning("I get tripped by [L]!"))
-			else if(self_points < target_points || (self_points == target_points && !target_fell))
-				visible_message(span_warning("[src] charges into [L] and bounces off!"), span_warning("I charge into [L] and bounce off!"))
-			else if(self_points == target_points)
-				visible_message(span_warning("[src] charges into [L] and they both go down!"), span_warning("I charge into [L] and we both go down!"))
-			else if(target_fell)
-				visible_message(span_warning("[src] charges into [L] and knocks [L.p_them()] down!"), span_warning("I charge into [L] and knock [L.p_them()] down!"))
 			else
-				visible_message(span_warning("[src] charges into [L], but [L] keeps [L.p_their()] footing!"), span_warning("I charge into [L], but [L] keeps [L.p_their()] footing!"))
+				if(self_points < target_points || (self_points == target_points && !target_fell))
+					visible_message(span_warning("[src] charges into [L] and bounces off!"), span_warning("I charge into [L] and bounce off!"))
+				else if(self_points == target_points)
+					visible_message(span_warning("[src] charges into [L] and they both go down!"), span_warning("I charge into [L] and we both go down!"))
+				else if(target_fell)
+					visible_message(span_warning("[src] charges into [L] and knocks [L.p_them()] down!"), span_warning("I charge into [L] and knock [L.p_them()] down!"))
+				else
+					visible_message(span_warning("[src] charges into [L], but [L] keeps [L.p_their()] footing!"), span_warning("I charge into [L], but [L] keeps [L.p_their()] footing!"))
 			var/charge_outcome
 			if(self_points > target_points)
 				charge_outcome = "SUCCESS"
