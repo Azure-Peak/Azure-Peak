@@ -994,6 +994,11 @@
 	path = /obj/item/enchantingkit/weapon/athena_solace
 	ckeywhitelist = list("athena14")
 
+/datum/loadout_item/donator/kadedruid
+	name = "Donator kit - Cropped Druid Armor"
+	path = /obj/item/enchantingkit/kadedruid
+	ckeywhitelist = list("shiroseschnee")
+
 /datum/loadout_item/donator/longest_night
 	name = "Donator Item - Longest Night Cloak"
 	path = /obj/item/clothing/cloak/longest_night
