@@ -75,7 +75,7 @@ SUBSYSTEM_DEF(church_altar)
 			. += "<span style='color:[tones[1]]; [outline]'>[splendour[3]]</span>"
 		else
 			. += span_astrata("<span style='[outline]'>[splendour[3]]</span>")
-	. += span_notice("Tithes offered: [tithed_mammon] mammon.")
+	. += span_warning("Tithes offered: [tithed_mammon] mammon.")
 
 /obj/structure/altar/proc/update_splendour_desc()
 	var/list/splendour = get_splendour()
