@@ -81,7 +81,8 @@ type Offering = {
   ref: string;
   name: string;
   icon: string;
-  value: number;
+  donor: string | null;
+  favor_per_minute: number;
 };
 
 type FavorGain = {
@@ -180,7 +181,7 @@ export const ChurchAltar = () => {
                   The altar passively generates divine favor, increased by
                   offerings.
                   <br />
-                  Raw coins, ingots, and town property are not accepted.
+                  Coins become favor at once. Ingots and town property are refused.
                   <br />
                   Duplicate offerings generate less favor.
                 </div>
@@ -222,7 +223,11 @@ export const ChurchAltar = () => {
                     />
                     <div style={{ fontWeight: 'bold' }}>{offering.name}</div>
                     <div style={{ color: INK_SOFT, fontSize: FONT_SMALL }}>
-                      Value: {offering.value} mammon
+                      Favor: {Number(offering.favor_per_minute.toFixed(3))} per
+                      minute
+                    </div>
+                    <div style={{ color: INK_SOFT, fontSize: FONT_SMALL }}>
+                      Offered by: {offering.donor || 'Unknown'}
                     </div>
                   </button>
                 ))}

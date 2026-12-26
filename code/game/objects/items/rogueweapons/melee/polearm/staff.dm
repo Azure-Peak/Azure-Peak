@@ -136,6 +136,9 @@
 
 		playsound(H, 'sound/magic/bless.ogg', 100)
 		new /obj/effect/temp_visual/censer_dust(get_turf(H))
+
+		H.remove_status_effect(/datum/status_effect/debuff/altar_thief) // you are FORGIVEN, ser
+
 		user.visible_message(span_blue("[user] blesses [H]."))
 		return
 

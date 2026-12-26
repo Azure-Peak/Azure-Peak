@@ -718,6 +718,20 @@
 		. += span_userdanger("DEADITE!")
 		. += span_warning("Uneasy steps, the sound of profane flesh and bone knitting itself and a stench of rot. A walking corpse!")
 
+/// Marked altar thieves are felt by the faithful, even behind a mask. The clergy know exactly why.
+/mob/living/carbon/human/proc/altar_thief_examine(mob/user)
+	. = list()
+	if(user == src || !ishuman(user) || !has_status_effect(/datum/status_effect/debuff/altar_thief))
+		return
+	var/mob/living/carbon/human/examiner = user
+	// Clergy are checked first, since they're usually tennites too.
+	if(examiner.job in GLOB.church_positions)
+		. += span_userdanger("THIEVING WRETCH!")
+		. += span_warning("They stole a lot from the altar and the Ten! Ethereal whispers keep muttering their name in scorn...")
+	else if(is_tennite(examiner))
+		. += span_userdanger("SACRILEGE! SHAME!")
+		. += span_warning("They have done something notoriously bad against the Gods. Ethereal whispers keep muttering their name in scorn...")
+
 /mob/living/carbon/human/proc/generate_main_examine_body(mob/user, m1, m2, m3, obscure_name, race_name, origin_name, observer_privilege, list/unknown_names)
 	. = list()
 	var/ssd_examine_text = get_ssd_examine_text(m3)
@@ -725,11 +739,13 @@
 	if((name in unknown_names) && !HN) // the identity datum can set your name to 'unknown' but we do still want full examine unless they're masked
 		. += span_info("ø ------------ ø\nThis is <EM>[name]</EM>.")
 		. += deadite_examine()
+		. += altar_thief_examine(user)
 		if(ssd_examine_text)
 			. += ssd_examine_text
 	else if(obscure_name && !client?.prefs?.masked_examine)
 		. += span_info("ø ------------ ø\nThis is an unknown <EM>[name]</EM>.")
 		. += deadite_examine()
+		. += altar_thief_examine(user)
 		if(ssd_examine_text)
 			. += ssd_examine_text
 	else
@@ -940,6 +956,7 @@
 			. += span_greentext("[m1] wearing a castifico collar with markings belonging to [collar_faction]!")
 
 		. += deadite_examine()
+		. += altar_thief_examine(user)
 		if(ssd_examine_text)
 			. += ssd_examine_text
 

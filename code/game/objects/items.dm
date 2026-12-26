@@ -324,6 +324,8 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 	var/church_relic_patron
 	var/church_relic_guarded = FALSE
 	var/obj/effect/dummy/lighting_obj/church_relic/church_relic_light
+	/// Real name of whoever first offered this to an altar. Never overwritten.
+	var/altar_donor
 
 /obj/item/Initialize(mapload)
 	. = ..()
