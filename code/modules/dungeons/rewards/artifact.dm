@@ -25,7 +25,20 @@
 
 /datum/component/artifact/proc/on_examine(datum/source, mob/user, list/examine_list)
 	SIGNAL_HANDLER
-	examine_list += span_info("This item is an artifact, and cannot be sold at the Navigator.")
+	examine_list += span_info("This item is an artifact, and cannot be sold at the Navigator. <a href='?src=[REF(src)];explain_artifact=1'>{?}</a>")
+
+/datum/component/artifact/Topic(href, list/href_list)
+	. = ..()
+	if(!href_list["explain_artifact"])
+		return
+	var/list/output = list(
+		"An artifact, you can keep it for your own use, or sell or give it to one of the following factions:",
+		"The Church may put it on their altar to generate divine favor.",
+		"The Bathhouse may stash it somewhere to generate a large amount of income.",
+		"The Keep may put it in their vault to generate a modest amount of income and reduce threat generation.",
+		"The Merchant may sell it for a large amount of favor and gold for good.",
+	)
+	to_chat(usr, span_info(output.Join("<br>")))
 
 /datum/component/artifact/proc/on_examine_name(datum/source, mob/user, list/override)
 	SIGNAL_HANDLER

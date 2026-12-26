@@ -32,6 +32,7 @@ export const DispatchesView = (props: { data: Data }) => {
   const events = data.events || [];
   const blockades = data.blockades || [];
   const encampments = data.encampments || [];
+  const vault = data.vault;
 
   const p = data.banditry_projection;
   const hasBrigands = !!p && (p.total > 0 || p.debt > 0 || p.hoard_total > 0);
@@ -62,6 +63,23 @@ export const DispatchesView = (props: { data: Data }) => {
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
         {hasLoan && <ATCLoanSection atc_loan={loan} />}
+
+        {!!vault && (
+          <div>
+            <div style={headerStyle}>State of the Vault</div>
+            <div>
+              Unique artifacts in vault: {vault.artifacts.join(', ') || 'None'}.
+            </div>
+            <div>
+              Generating {vault.income} mammons every {vault.interval}.
+            </div>
+            <div>
+              {vault.artifacts.length > 0
+                ? `Reduces threat generation to ${vault.threat_pct}%.`
+                : `Threat generation is at ${vault.threat_pct}%.`}
+            </div>
+          </div>
+        )}
 
         {blockades.length > 0 && (
           <div>

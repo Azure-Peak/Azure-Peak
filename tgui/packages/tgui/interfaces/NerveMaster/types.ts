@@ -52,6 +52,13 @@ export type AtcLoanState = {
   outstanding: number;
 };
 
+export type VaultState = {
+  artifacts: string[];
+  income: number;
+  interval: string;
+  threat_pct: number;
+};
+
 export type Data = {
   day: number;
   treasury: number;
@@ -61,6 +68,7 @@ export type Data = {
   banditry_projection: BanditryProjection;
   blockades: BlockadeRow[];
   encampments: Encampment[];
+  vault?: VaultState | null;
   events: EconomicEvent[];
   atc_loan: AtcLoanState;
 };
