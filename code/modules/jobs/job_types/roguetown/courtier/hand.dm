@@ -164,10 +164,10 @@
 	if(H.mind)
 		SStreasury.grant_savings(ECONOMIC_RICH, H)
 
-//Advisor Start
+//Arcyne Advisor Start
 /datum/advclass/hand/advisor
-	name = "Advisor"
-	tutorial = " You have played researcher and confidant to the Noble-Family for so long that you are a vault of knowledge, something you exploit with potent conviction. Let no man ever forget the knowledge you wield. You've read more books than any blademaster or spymaster could ever claim to."
+	name = "Arcyne Advisor"
+	tutorial = " You have played researcher and confidant to the Noble-Family for so long that you are a vault of knowledge in addition to a mage, something you exploit with potent conviction. Let no man ever forget the knowledge you wield. You've read more books than any blademaster or spymaster could ever claim to."
 	outfit = /datum/outfit/job/roguetown/hand/advisor
 	category_tags = list(CTAG_HAND)
 	traits_applied = list(TRAIT_ALCHEMY_EXPERT, TRAIT_ARCYNE)
@@ -210,7 +210,7 @@
 	head = /obj/item/clothing/head/roguetown/chaperon/noble/hand/advisor
 	pants = /obj/item/clothing/under/roguetown/tights/puritan
 
-//Advisor start. Trades combat skills for more knowledge and skills - for older hands, hands that don't do combat - people who wanna play wizened old advisors.
+//Advisor start. Trades combat skills for mage abilities and more knowledge and skills - for older hands, hands that don't do combat - people who wanna play wizened old advisors.
 /datum/outfit/job/roguetown/hand/advisor/pre_equip(mob/living/carbon/human/H)
 	backpack_contents = list(
 		/obj/item/rogueweapon/scabbard/sheath/noble = 1,
