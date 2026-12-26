@@ -87,10 +87,33 @@ GLOBAL_LIST_INIT(dungeon_bonus_loot, list(
 		/obj/item/clothing/ring/statdorpel = 5,
 	)
 
+/obj/effect/spawner/lootdrop/dungeon_curio
+	name = "dungeon curio spawner"
+	loot_value = LOOT_VALUE_DUNGEON_CURIO
+	loot = list(
+		/obj/item/clothing/neck/roguetown/skullamulet/gemerald = 2,
+		/obj/item/clothing/head/roguetown/wizhat/gen/wise = 2,
+		/obj/item/mimictrinket = 2,
+		/obj/item/flashlight/flare/torch/lantern/voidlamptern = 2,
+		/obj/effect/spawner/lootdrop/sending_stones = 2,
+		/obj/item/riddleofsteel = 1,
+	)
+
+/obj/effect/spawner/lootdrop/sending_stones
+	name = "sending stones spawner"
+
+/obj/effect/spawner/lootdrop/sending_stones/spawn_loot()
+	var/obj/item/natural/stone/sending/first = new(loc)
+	var/obj/item/natural/stone/sending/second = new(loc)
+	first.pair_with(second)
+	stamp_town_property(first)
+	stamp_town_property(second)
+
 GLOBAL_LIST_INIT(dungeon_valuables, list(
 	/obj/effect/spawner/lootdrop/random_gem = 3,
 	/obj/effect/spawner/lootdrop/valuable_jewelry_spawner = 2,
 	/obj/effect/spawner/lootdrop/valuable_clutter_spawner = 2,
 	/obj/effect/spawner/lootdrop/valuable_candle_spawner = 1,
 	/obj/effect/spawner/lootdrop/valuable_tableware_spawner = 1,
+	/obj/effect/spawner/lootdrop/dungeon_curio = 1,
 ))

@@ -88,6 +88,7 @@
 #define LOOT_VALUE_DUNGEON_FOOD			3
 #define LOOT_VALUE_DUNGEON_SPELLS		50
 #define LOOT_VALUE_SEWERS				5
+#define LOOT_VALUE_DUNGEON_CURIO		95
 
 // Equipment spawners - armor (focused pools, higher expected value)
 #define LOOT_VALUE_LIGHT_ARMOR			22
