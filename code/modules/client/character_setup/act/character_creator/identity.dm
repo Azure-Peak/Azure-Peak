@@ -189,7 +189,9 @@
 			verbose_pref_log_change(user, "notice", "Voice Pack", voice_pack, voicepack_input)
 			voice_pack = voicepack_input
 
-			if(voice_pack != "Default")
+			if(voice_pack == VOICE_PACK_CUSTOM)
+				to_chat(user, span_warning("Your character will now audibly emote with the lines chosen in the Voicepack Select menu.") + span_notice("<br>Lines you haven't replaced will follow your Voice Identity and any Racial / Class-specific voice packs."))
+			else if(voice_pack != "Default")
 				to_chat(user, span_warning("Your character will now audibly emote with a [LOWER_TEXT(voice_pack)] affect.") + span_notice("<br>This will override your Voice Identity and Class-specific voice packs."))
 			else
 				to_chat(user, span_warning("Your character will now audibly emote in accordance to their Voice Identity and any Racial / Class-specific voice packs."))
@@ -203,27 +205,14 @@
 
 		if("voicepack_preview")
 			var/datum/voicepack/VP = get_effective_voicepack()
-			var/modifier
-			if(age == AGE_OLD)
-				modifier = "old"
-			var/voiceline = VP.get_sound(pick(VP.preview), modifier)
-			if(islist(voiceline) && length(voiceline) > 1)
-				voiceline = pick(voiceline)
-			user.playsound_local(user, voiceline, 100, frequency = voice_pitch)
+			preview_voice_line(user, VP, pick(VP.preview))
 			return CHARACTER_ACT_DATA_UPDATE
 
 		if("voicepack_preview_emote")
 			var/datum/voicepack/VP = get_effective_voicepack()
-			var/modifier
-			if(age == AGE_OLD)
-				modifier = "old"
-
 			var/emote_picked = tgui_input_list(user, "Choose emote to preview", "Voicepack Preview", VP.preview)
 			if(emote_picked)
-				var/voiceline = VP.get_sound(emote_picked, modifier)
-				if(islist(voiceline) && length(voiceline) > 1)
-					voiceline = pick(voiceline)
-				user.playsound_local(user, voiceline, 100, frequency = voice_pitch)
+				preview_voice_line(user, VP, emote_picked)
 			return CHARACTER_ACT_DATA_UPDATE
 
 		if("subvirtue")

@@ -122,6 +122,8 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 
 	var/datum/voicepack/soundpack_m = /datum/voicepack/male
 	var/datum/voicepack/soundpack_f = /datum/voicepack/female
+	/// Packs from GLOB.racial_voice_line_sources this species can also use in a custom voicepack, not counting its own
+	var/list/extra_voice_line_sources
 
 	var/hair_color	// this allows races to have specific hair colors... if null, it uses the H's hair/facial hair colors. if "mutcolor", it uses the H's mutant_color
 	var/hair_alpha = 255	// the alpha used by the hair. 255 is completely solid, 0 is transparent.

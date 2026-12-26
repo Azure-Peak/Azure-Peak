@@ -86,6 +86,8 @@
 		ADD_TRAIT(H, TRAIT_EMPATH, TRAIT_GENERIC) // Jester :3
 	else
 		ADD_TRAIT(H, TRAIT_STEELHEARTED, TRAIT_GENERIC) // Joker >:(
+	if(should_wear_masc_clothes(H))
+		H.dna.species.soundpack_m = GLOB.voice_packs[/datum/voicepack/male/jester] // Very funny
 	if(H.mind)
 		SStreasury.grant_savings(ECONOMIC_LETSGOGAMBLING, H)
 

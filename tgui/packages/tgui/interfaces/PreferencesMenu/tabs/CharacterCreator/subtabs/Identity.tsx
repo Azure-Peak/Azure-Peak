@@ -16,6 +16,7 @@ import {
   CLOTHESPREF_TO_ICON,
   PRONOUN_TO_ICON,
   TITLEPREF_TO_ICON,
+  VOICE_PACK_CUSTOM,
   VOICETYPE_TO_ICON,
 } from 'pm/constants';
 import {
@@ -431,6 +432,7 @@ const SubtabIdentityCardVoice = () => {
   const [constantData] = useConstantPrefs();
   const { act, data } = useBackendStrict<IdentityData>();
   const { voice_type, voice_color, voice_pack, voice_pitch } = data;
+  const [, setPopup] = usePopupId();
 
   if (!constantData) {
     return <LoadingScreen label="Loading Voice Data..." />;
@@ -475,7 +477,7 @@ const SubtabIdentityCardVoice = () => {
         </LabeledGridList.Item>
         <LabeledGridList.Item label="Pack">
           <Stack>
-            <Stack.Item grow fontSize={1.2}>
+            <Stack.Item grow minWidth={0} fontSize={1.2}>
               <Dropdown
                 fluid
                 options={voicepacks}
@@ -487,6 +489,18 @@ const SubtabIdentityCardVoice = () => {
                 }
               />
             </Stack.Item>
+            {voice_pack === VOICE_PACK_CUSTOM && (
+              <Stack.Item>
+                <Button
+                  inline
+                  icon="pen"
+                  tooltip="Choose where each voice line comes from"
+                  onClick={() => setPopup('VoicepackSelect')}
+                >
+                  Select
+                </Button>
+              </Stack.Item>
+            )}
             <Stack.Item>
               <Button
                 inline

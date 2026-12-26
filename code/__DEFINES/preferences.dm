@@ -139,31 +139,38 @@ GLOBAL_LIST_INIT(char_toggles, list(
 GLOBAL_LIST_INIT(voice_types_list, list(VOICE_TYPE_MASC, VOICE_TYPE_FEM, VOICE_TYPE_ANDR))
 
 #define VOICE_PACK_DEFAULT	"Default"
+#define VOICE_PACK_CUSTOM "Custom Voicepack"
 #define VOICE_PACK_MASC	"Masculine"
 #define VOICE_PACK_MASC_ELF "Elvish (Masc)"
-#define VOICE_PACK_FOP	"Foppish (Masc)"
-#define VOICE_PACK_STERN "Stern (Masc)"
-#define VOICE_PACK_KNIGHT "Knightly (Masc)"
-#define VOICE_PACK_WARRIOR "Warrior (Masc)"
-#define VOICE_PACK_WIZARD "Wizard (Masc)"
-#define VOICE_PACK_EVIL "Evil (Masc)"
+#define VOICE_PACK_MASC_FOP	"Foppish (Masc)"
+#define VOICE_PACK_MASC_STERN "Stern (Masc)"
+#define VOICE_PACK_MASC_KNIGHT "Knightly (Masc)"
+#define VOICE_PACK_MASC_WARRIOR "Warrior (Masc)"
+#define VOICE_PACK_MASC_WIZARD "Wizard (Masc)"
+#define VOICE_PACK_MASC_EVIL "Evil (Masc)"
+#define VOICE_PACK_MASC_DWARF "Dwarvish (Masc)"
+#define VOICE_PACK_MASC_GOBLIN "Goblin (Masc)"
+#define VOICE_PACK_MASC_MOTH "Moth (Masc)"
 #define VOICE_PACK_FEM	"Feminine"
 #define VOICE_PACK_FEM_DAINTY "Dainty (Fem)"
 #define VOICE_PACK_FEM_HAUGHTY "Haughty (Fem)"
 #define VOICE_PACK_FEM_WARRIOR "Warrior (Fem)"
 #define VOICE_PACK_FEM_ELF	"Elvish (Fem)"
 #define VOICE_PACK_FEM_DWARF "Dwarvish (Fem)"
+#define VOICE_PACK_FEM_GOBLIN "Goblin (Fem)"
+#define VOICE_PACK_FEM_MOTH "Moth (Fem)"
 
 GLOBAL_LIST_INIT(voice_packs_list, list(
 	VOICE_PACK_DEFAULT = null,
+	VOICE_PACK_CUSTOM = /datum/voicepack/custom,
 	VOICE_PACK_MASC = /datum/voicepack/male,
 	VOICE_PACK_MASC_ELF = /datum/voicepack/male/elf,
-	VOICE_PACK_FOP = /datum/voicepack/male/foppish,
-	VOICE_PACK_STERN = /datum/voicepack/male/stern,
-	VOICE_PACK_KNIGHT = /datum/voicepack/male/knight,
-	VOICE_PACK_WARRIOR = /datum/voicepack/male/warrior,
-	VOICE_PACK_WIZARD = /datum/voicepack/male/wizard,
-	VOICE_PACK_EVIL = /datum/voicepack/male/evil,
+	VOICE_PACK_MASC_FOP = /datum/voicepack/male/foppish,
+	VOICE_PACK_MASC_STERN = /datum/voicepack/male/stern,
+	VOICE_PACK_MASC_KNIGHT = /datum/voicepack/male/knight,
+	VOICE_PACK_MASC_WARRIOR = /datum/voicepack/male/warrior,
+	VOICE_PACK_MASC_WIZARD = /datum/voicepack/male/wizard,
+	VOICE_PACK_MASC_EVIL = /datum/voicepack/male/evil,
 	VOICE_PACK_FEM = /datum/voicepack/female,
 	VOICE_PACK_FEM = /datum/voicepack/female/elf,
 	VOICE_PACK_FEM_WARRIOR = /datum/voicepack/female/warrior,
@@ -225,6 +232,7 @@ GLOBAL_LIST_INIT(attack_blip_pref_list, list(
 #define PREFERENCE_POPUP_VERBOSE_LOGS "\"verbose_logs\""
 #define PREFERENCE_POPUP_PATRON_SELECT "\"patron_select\""
 #define PREFERENCE_POPUP_QUIRK "\"quirk\""
+#define PREFERENCE_POPUP_VOICEPACK_SELECT "\"voicepack_select\""
 
 // Keep in sync with tgui/packages/tgui/interfaces/PreferencesMenu/popups/Charflaw.tsx#
 #define PREFERENCE_CHARFLAW_APPROVED 0
