@@ -1,7 +1,10 @@
 /datum/dungeon/skeleton_fort
 	name = "Skeleton Fort"
 	threat_region = THREAT_REGION_TERRORBOG
-	area_types = list(/area/rogue/indoors/shelter/bog/skeletonfort)
+	area_types = list(
+		/area/rogue/indoors/shelter/bog/skeletonfort,
+		/area/rogue/outdoors/mountains/skeletonfort,
+	)
 	clear_value = DUNGEON_CLEAR_VALUE_SKELETON_FORT
 	major = TRUE
 	occupying_factions = list(

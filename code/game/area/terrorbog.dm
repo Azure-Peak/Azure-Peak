@@ -80,22 +80,68 @@
 	loot_budget = LOOT_BUDGET_TERRORBOG_SOUTH
 
 /area/rogue/indoors/shelter/bog/bogmanfort
+	name = "Northern Fort"
 	icon_state = "bog"
 	droning_sound = 'sound/music/area/bog.ogg'
 	droning_sound_dusk = null
 	droning_sound_night = null
 	deathsight_message = "a wretched, fetid bog"
 	loot_budget = LOOT_BUDGET_BOGMANFORT
+	loot_pool_key = "bog_man_fort"
 	ceiling_protected = TRUE
+	dungeon_area = TRUE
+	first_time_text = "NORTHERN FORT"
+	threat_region = THREAT_REGION_TERRORBOG
+	detail_text = DETAIL_TEXT_NORTHERN_FORT
+
+/area/rogue/outdoors/mountains/bogmanfort
+	name = "Northern Fort"
+	icon_state = "bog"
+	droning_sound = 'sound/music/area/bog.ogg'
+	droning_sound_dusk = null
+	droning_sound_night = null
+	converted_type = /area/rogue/indoors/shelter/bog/bogmanfort
+	area_sniff_message = "You smell peat."
+	deathsight_message = "a wretched, fetid bog"
+	loot_budget = LOOT_BUDGET_BOGMANFORT
+	loot_pool_key = "bog_man_fort"
+	ceiling_protected = TRUE
+	dungeon_area = TRUE
+	first_time_text = "NORTHERN FORT"
+	threat_region = THREAT_REGION_TERRORBOG
+	detail_text = DETAIL_TEXT_NORTHERN_FORT
 
 /area/rogue/indoors/shelter/bog/skeletonfort
+	name = "Old Fort"
 	icon_state = "bog"
 	droning_sound = 'sound/music/area/bog.ogg'
 	droning_sound_dusk = null
 	droning_sound_night = null
 	deathsight_message = "a wretched, fetid bog"
 	loot_budget = LOOT_BUDGET_SKELETONFORT
+	loot_pool_key = "skeleton_fort"
 	ceiling_protected = TRUE
+	dungeon_area = TRUE
+	first_time_text = "OLD FORT"
+	threat_region = THREAT_REGION_TERRORBOG
+	detail_text = DETAIL_TEXT_OLD_FORT
+
+/area/rogue/outdoors/mountains/skeletonfort
+	name = "Old Fort"
+	icon_state = "bog"
+	droning_sound = 'sound/music/area/bog.ogg'
+	droning_sound_dusk = null
+	droning_sound_night = null
+	converted_type = /area/rogue/indoors/shelter/bog/skeletonfort
+	area_sniff_message = "You smell peat."
+	deathsight_message = "a wretched, fetid bog"
+	loot_budget = LOOT_BUDGET_SKELETONFORT
+	loot_pool_key = "skeleton_fort"
+	ceiling_protected = TRUE
+	dungeon_area = TRUE
+	first_time_text = "OLD FORT"
+	threat_region = THREAT_REGION_TERRORBOG
+	detail_text = DETAIL_TEXT_OLD_FORT
 
 /area/rogue/indoors/shelter/bog_hag
 	name = "Hag hut"

@@ -44,6 +44,8 @@
 #define DETAIL_TEXT_TERRORBOG "Fetid sulfuric smell. The land is in misery; my feet find sogging ground choked in vine and scumwater. The land itself is engulfed in its own anguish. Somewhere, a baby bird has tumbled out of its nest and landed in a dark puddle, left to an uncertain fate.\n\
 There used to be temples here, she says. And they used to be tall and grand, and sung praises to Him in all His glory. For a moment, my mind's eagle-eye envisions a white-marble basin in upside-down ziggurat, guarded by an angelic protectorate- and then, the moment fades, and I am in the here and now. once more.\n\
 One must wonder if those stygian-filligreed constructs have survived in the peat and moss."
+#define DETAIL_TEXT_OLD_FORT "One of the many forts built on the northern side of River Azur to hold back the Terrorbog, before it expanded after Azuria breached the levees to stop Otava's advance. Here lie many of the adventurers and soldiers who never made it back home."
+#define DETAIL_TEXT_NORTHERN_FORT "The northernmost fort in the Terrorbog before the levees were breached. When the War of the Valley ended, and the Duke fell short on payment for some of their soldiers, a few occupied the abandoned forts inside the Terrorbog and resorted to brigandage."
 
 // North Coast
 #define DETAIL_TEXT_NORTH_COAST "Chilly winds blow from the palagic northways. This is the part of land where the trading ships hook 'round to return to land after months' voyages- and where they are plundered by ne'er-do-wells. \n\

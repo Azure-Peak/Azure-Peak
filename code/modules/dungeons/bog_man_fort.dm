@@ -1,7 +1,10 @@
 /datum/dungeon/bog_man_fort
 	name = "Bog Man Fort"
 	threat_region = THREAT_REGION_TERRORBOG
-	area_types = list(/area/rogue/indoors/shelter/bog/bogmanfort)
+	area_types = list(
+		/area/rogue/indoors/shelter/bog/bogmanfort,
+		/area/rogue/outdoors/mountains/bogmanfort,
+	)
 	clear_value = DUNGEON_CLEAR_VALUE_BOG_MAN_FORT
 	major = TRUE
 	occupying_factions = list(
