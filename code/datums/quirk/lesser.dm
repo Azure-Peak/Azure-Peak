@@ -68,6 +68,16 @@
 	added_traits = list(TRAIT_NIHILIST)
 	ui_fa_icon = "skull"
 
+/datum/quirk/psychosis
+	name = "Unquiet Mind"
+	desc = "Something in my head never falls silent. A droning dread follows me wherever I go, and my sight trembles when blood is about to be spilled."
+	mechdesc = "Replaces area ambience with an unsettling drone, briefly shakes your screen when you enter combat mode, and makes willpower emote rolls harder. Does not cause hallucinations, and does not exempt you from any server rules."
+	ui_fa_icon = "brain"
+
+/datum/quirk/psychosis/apply_to_human(mob/living/carbon/human/recipient)
+	. = ..()
+	ADD_TRAIT(recipient, TRAIT_PSYCHOSIS, TRAIT_QUIRK)
+
 /datum/quirk/familiar_bond
 	name = "Familiar Bond"
 	desc = "Though I may be without arcyne power, I have gained the bond of a magickal familiar. I will gain the spell of \"Summon Familiar\", which allows me to summon a singular familiar without the need for a binding array or arcyne prowess. I do not have access to planar pacts or any other part of binding through my quirk alone."
