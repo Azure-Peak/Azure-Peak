@@ -4,7 +4,7 @@
 // contents via the BMtreasury subsystem.
 /obj/structure/roguemachine/headeater/treasureseeker
 	name = "TREASURE SEEKER"
-	desc = "A kin of the HEADEATER, its brass gullet re-tuned by the Bathhouse for gentler appetites. Feed it any trinket and the prize is whisked away to the hoard."
+	desc = "A kin of the HEADEATER, its brass gullet re-tuned by the Bathhouse for gentler appetites. Feed it any artifact and it will be fed to the hoard."
 	icon_state = "goldeater"
 
 /obj/structure/roguemachine/headeater/treasureseeker/examine()
@@ -13,9 +13,9 @@
 
 /obj/structure/roguemachine/headeater/treasureseeker/get_mechanics_examine(mob/user)
 	. = ..()
-	. += span_info("Left-click to deposit a treasure into the machine. Right-click to deposit all treasures in front of the machine.")
+	. += span_info("Left-click to deposit an artifact into the machine. Right-click to deposit all artifacts in front of the machine.")
 	. += span_info("Items deposited into its maw are sent directly to the Bath House's vault and logged in the BRASSFACE's hoard ledger.")
-	. += span_info("Dross is refused. It swallows only what the hoard can turn a profit on - leaving worthless trinkets, loose coin, and containers behind.")
+	. += span_info("It only accepts artifacts. The vault will pay [BATHHOUSE_VAULT_ARTIFACT_PAY] mammons every [DisplayTimeText(BATHHOUSE_VAULT_PAY_INTERVAL)] for every artifact. Duplicates will not pay anything.")
 
 /// Only the Bathhouse's own may consign to the hoard
 /obj/structure/roguemachine/headeater/treasureseeker/proc/is_bathhouse_consignor(mob/user)
@@ -24,16 +24,6 @@
 	if(user.job in GLOB.bathhouse_positions)
 		return TRUE
 	return HAS_TRAIT(user, TRAIT_AGENT_BATHHOUSE)
-
-/// Collects the open floor turfs of the bath vault area.
-/obj/structure/roguemachine/headeater/treasureseeker/proc/get_vault_turfs()
-	var/area/vault_area = GLOB.areas_by_type[/area/rogue/outdoors/exposed/bath/vault]
-	if(!vault_area)
-		return list()
-	var/list/turfs = list()
-	for(var/turf/open/floor/vault_floor in vault_area)
-		turfs += vault_floor
-	return turfs
 
 /// Records one consigned item in the hoard ledger. Returns the item's appraised value.
 /obj/structure/roguemachine/headeater/treasureseeker/proc/log_consignment(obj/item/I, mob/user)
@@ -69,10 +59,10 @@
 	if(!is_bathhouse_consignor(user))
 		to_chat(user, span_warning("[src] stays shut, its brass jaws sealed - the hoard answers only to the Bathhouse."))
 		return TRUE
-	if(!SSBMtreasury.generates_profit(I))
-		to_chat(user, span_warning("[src] sniffs at [I] and turns its brass nose up - the hoard has no taste for such dross."))
+	if(!HAS_TRAIT(I, TRAIT_RELIC))
+		to_chat(user, span_warning("[src] refuses the item in front of you."))
 		return TRUE
-	var/list/turfs = get_vault_turfs()
+	var/list/turfs = get_vault_floors(/area/rogue/outdoors/exposed/bath/vault)
 	if(!length(turfs))
 		to_chat(user, span_warning("[src] rattles hollowly - the Bathhouse's vault cannot be reached."))
 		return TRUE
@@ -100,17 +90,17 @@
 	for(var/obj/item/I in front.contents)
 		if(I.anchored)
 			continue
-		if(!SSBMtreasury.generates_profit(I)) // Dross is left behind.
+		if(!HAS_TRAIT(I, TRAIT_RELIC)) // Dross is left behind.
 			rejected++
 			continue
 		to_ship += I
 	if(!length(to_ship))
 		if(rejected)
-			to_chat(user, span_warning("[src] turns its brass nose up at the dross before it - nothing there would fatten the hoard."))
+			to_chat(user, span_warning("[src] refuses the item in front of you."))
 		else
 			to_chat(user, span_info("Nothing glitters upon the tile before [src]."))
 		return
-	var/list/turfs = get_vault_turfs()
+	var/list/turfs = get_vault_floors(/area/rogue/outdoors/exposed/bath/vault)
 	if(!length(turfs))
 		to_chat(user, span_warning("[src] rattles hollowly - the Bathhouse's vault cannot be reached."))
 		return

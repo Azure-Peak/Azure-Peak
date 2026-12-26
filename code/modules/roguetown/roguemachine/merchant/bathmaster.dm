@@ -411,11 +411,7 @@ SUBSYSTEM_DEF(BMtreasury)
 	name = "BMtreasury"
 	wait = 60 SECONDS // this should not need to run very often.
 	priority = FIRE_PRIORITY_WATER_LEVEL
-	var/treasury_value = 0
-	var/multiple_item_penalty = 0.7
-	var/interest_rate = 0.15 // Bit more interest, since it's gonna be much harder for the BMaster to get valuables.
 	var/next_treasury_check = 0
-	var/list/vault_accounting = list()
 	/// Reverse-chronological ledger of hoard payouts and TREASURE SEEKER consignments.
 	var/list/hoard_log = list()
 
@@ -431,27 +427,14 @@ SUBSYSTEM_DEF(BMtreasury)
 	if(length(hoard_log) > BM_HOARD_LOG_MAX)
 		hoard_log.Cut(BM_HOARD_LOG_MAX + 1)
 
-/// TRUE if the item would earn the hoard interest while lying in the vault -
-/// worthless dross, loose coin and containers are all refused.
-/datum/controller/subsystem/BMtreasury/proc/generates_profit(obj/item/I)
-	if(I.get_real_price() <= 0 || istype(I, /obj/item/roguecoin) || istype(I, /obj/item/storage) || HAS_TRAIT(I, TRAIT_RELIC))
-		return FALSE
-	return TRUE
-
-/datum/controller/subsystem/BMtreasury/proc/add_to_vault(obj/item/I)
-	if(!generates_profit(I))
-		return
-	if(I.type in vault_accounting)
-		vault_accounting[I.type] *= multiple_item_penalty
-	else
-		vault_accounting[I.type] = I.get_real_price()
-	return (vault_accounting[I.type]*interest_rate)
+/datum/controller/subsystem/BMtreasury/proc/get_vault_income()
+	return length(get_vault_artifacts(/area/rogue/outdoors/exposed/bath/vault)) * BATHHOUSE_VAULT_ARTIFACT_PAY
 
 /datum/controller/subsystem/BMtreasury/fire()
 	if(!(world.time > next_treasury_check)) // Skip this fire if it's not time for another check.
 		return
 
-	next_treasury_check = world.time + 6 MINUTES
+	next_treasury_check = world.time + BATHHOUSE_VAULT_PAY_INTERVAL
 	tick_vault_income()
 
 /datum/controller/subsystem/BMtreasury/proc/tick_vault_income()
@@ -459,23 +442,7 @@ SUBSYSTEM_DEF(BMtreasury)
 	if(!jawbank)
 		return 0
 
-	vault_accounting = list()
-	var/amt_to_generate = 0
-
-	// Still absolutely sucks; Effectively looking through absolutely everything in range to find a couple floors; then again on things on bricks to calculate their value.
-	// Alternatively could check the jawbank's area and iterate through the things within; in area == in world; so that'd be probably worse.
-	// Best way I think would be to add things to a list on area Entered and remove it on area Exit for the purposes of collection-- right now I'm just working on the world loops.
-	for(var/turf/open/floor/rogue/churchbrick/bathbrick in RANGE_TURFS(5, jawbank))
-		for(var/obj/item/item in bathbrick.contents)
-			if(!isturf(item.loc)) // This shouldn't pick up things that aren't on the turf anyway-- should always be false.
-				continue
-			amt_to_generate += add_to_vault(item)
-
-		for(var/obj/structure/closet/closet in bathbrick.contents)
-			for(var/obj/item/item in closet)
-				amt_to_generate += add_to_vault(item)
-
-	amt_to_generate = round(amt_to_generate, 1)
+	var/amt_to_generate = get_vault_income()
 	var/tithe = SStreasury.compute_bathhouse_tithe(amt_to_generate, BATHHOUSE_VAULT_TITHE_RATE)
 	if(tithe > 0 && SStreasury.church_fund)
 		amt_to_generate -= tithe

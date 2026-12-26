@@ -132,6 +132,59 @@ GLOBAL_LIST_INIT(dungeon_bonus_loot, list(
 	stamp_town_property(first)
 	stamp_town_property(second)
 
+/obj/effect/spawner/lootdrop/artifact
+	loot_value = ARTIFACT_SELLPRICE
+
+/obj/effect/spawner/lootdrop/artifact/spawn_loot()
+	if(istype(get_area(src), /area/rogue/outdoors/exposed/bath/vault))
+		town_stamped = TRUE
+	var/static/list/taken = list()
+	var/list/pool = loot.Copy()
+	pool -= taken
+	if(!length(pool))
+		pool = loot
+	var/picked = pickweight(pool)
+	taken |= picked
+	loot = list(picked)
+	return ..()
+
+/obj/effect/spawner/lootdrop/artifact/utility
+	name = "utility artifact spawner"
+	loot = list(
+		/obj/item/needle/infinity = 1,
+		/obj/item/rogueweapon/hammer/steel/malum = 1,
+		/obj/item/reagent_containers/glass/bottle/waterskin/everflowing = 1,
+		/obj/item/reagent_containers/glass/bottle/waterskin/bound/first_warden = 1,
+		/obj/item/reagent_containers/glass/bottle/waterskin/bound/drunkard = 1,
+		/obj/item/reagent_containers/glass/bottle/waterskin/bound/tea_master = 1,
+		/obj/item/reagent_containers/glass/bucket/holding = 1,
+		/obj/item/natural/restoring_whetstone = 1,
+		/obj/item/fishing/bait/endless = 1,
+		/obj/item/nightsoil_pot = 1,
+		/obj/item/fishingrod/alwyn = 1,
+		/obj/item/cooking/pan/blacksteel/holding = 1,
+		/obj/item/clothing/mask/cigarette/rollie/zigar/infinite = 1,
+		/obj/item/storage/backpack/rogue/backpack/loot_gobblen = 1,
+		/obj/item/storage/backpack/rogue/satchel/loot_gobblen = 1,
+	)
+
+/obj/effect/spawner/lootdrop/artifact/weapon
+	name = "weapon artifact spawner"
+	loot = list(
+		/obj/item/ammo_casing/caseless/rogue/javelin/steel/returning = 1,
+		/obj/item/rogueweapon/huntingknife/throwingknife/steel/returning = 1,
+		/obj/item/rogueweapon/stoneaxe/hurlbat/returning = 1,
+		/obj/item/rogueweapon/mace/maul/grand/siege_hammer = 1,
+		/obj/item/rogueweapon/woodstaff/implement/grand/melee_magi = 1,
+		/obj/item/quiver/mechanized/bow/goblin_king = 1,
+		/obj/item/quiver/mechanized/bow/plenty = 1,
+		/obj/item/rogueweapon/sword/long/kriegmesser/gross = 1,
+		/obj/item/rogueweapon/greatsword/grenz/champion = 1,
+		/obj/item/rogueweapon/halberd/champion = 1,
+		/obj/item/gun/ballistic/revolver/grenadelauncher/bow/longbow/fifteen_stones = 1,
+		/obj/item/gun/ballistic/revolver/grenadelauncher/sling/shepherd = 1,
+	)
+
 GLOBAL_LIST_INIT(dungeon_valuables, list(
 	/obj/effect/spawner/lootdrop/random_gem = 3,
 	/obj/effect/spawner/lootdrop/valuable_jewelry_spawner = 2,

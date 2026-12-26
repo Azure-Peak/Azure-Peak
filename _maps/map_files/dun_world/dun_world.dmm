@@ -3270,10 +3270,6 @@
 /obj/structure/flora/roguetree,
 /turf/open/water/swamp,
 /area/rogue/outdoors/bog/south)
-"aDV" = (
-/obj/item/clothing/ring/onyxa,
-/turf/open/floor/rogue/churchbrick,
-/area/rogue/outdoors/exposed/bath/vault)
 "aDX" = (
 /obj/structure/stairs{
 	dir = 8
@@ -21535,10 +21531,6 @@
 /obj/structure/fluff/alch,
 /turf/open/floor/rogue/grasscold,
 /area/rogue/druidsgrove)
-"dFM" = (
-/obj/item/clothing/ring/turq,
-/turf/open/floor/rogue/churchbrick,
-/area/rogue/outdoors/exposed/bath/vault)
 "dFQ" = (
 /turf/closed/wall/mineral/rogue/stone,
 /area/rogue/outdoors/mountains/decap/stepbelow)
@@ -23056,7 +23048,6 @@
 	pixel_y = -15;
 	pixel_x = -3
 	},
-/obj/item/clothing/ring/silver,
 /turf/open/floor/rogue/churchbrick,
 /area/rogue/outdoors/exposed/bath/vault)
 "dSQ" = (
@@ -28945,7 +28936,6 @@
 /turf/open/floor/rogue/churchmarble,
 /area/rogue/under/cave/licharena)
 "eRP" = (
-/obj/item/clothing/ring/jade,
 /obj/structure/lever/wall{
 	dir = 1;
 	pixel_x = -20;
@@ -123529,7 +123519,7 @@
 "utE" = (
 /obj/machinery/light/rogue/candle/blue/r,
 /obj/structure/rack/rogue/shelf/biggest,
-/obj/item/clothing/ring/opal,
+/obj/effect/spawner/lootdrop/artifact/utility,
 /turf/open/floor/rogue/churchbrick{
 	icon_state = "concretefloor1"
 	},
@@ -141292,10 +141282,7 @@
 "xsv" = (
 /obj/machinery/light/rogue/candle/blue/l,
 /obj/structure/rack/rogue/shelf/biggest,
-/obj/item/reagent_containers/glass/cup/golden{
-	pixel_x = 8
-	},
-/obj/item/roguegem/violet,
+/obj/effect/spawner/lootdrop/artifact/utility,
 /turf/open/floor/rogue/churchbrick{
 	icon_state = "concretefloor1"
 	},
@@ -142181,7 +142168,6 @@
 /turf/open/floor/rogue/church,
 /area/rogue/under/cave/scarymaze)
 "xAc" = (
-/obj/item/clothing/ring/rose,
 /turf/open/floor/rogue/churchbrick,
 /area/rogue/outdoors/exposed/bath/vault)
 "xAd" = (
@@ -177814,7 +177800,7 @@ cqm
 cPX
 tuc
 dSP
-dFM
+xAc
 xAc
 tjV
 luY
@@ -178265,7 +178251,7 @@ ylh
 cqm
 cPX
 bVe
-aDV
+xAc
 utE
 giG
 cPX

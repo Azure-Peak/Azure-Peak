@@ -32,3 +32,29 @@
 	var/obj/relic = parent
 	override[EXAMINE_POSITION_NAME] = "<font color='[name_color]'>[relic.name]</font>"
 	return COMPONENT_EXNAME_CHANGED
+
+/proc/get_vault_artifacts(area_type)
+	. = list()
+	var/area/vault = GLOB.areas_by_type[area_type]
+	if(!vault)
+		return
+	var/list/counted_types = list()
+	for(var/obj/thing in vault)
+		var/list/candidates = list(thing)
+		if(istype(thing, /obj/structure/closet))
+			candidates += thing.contents
+		for(var/obj/candidate in candidates)
+			if(!HAS_TRAIT(candidate, TRAIT_RELIC) || (candidate.type in counted_types))
+				continue
+			counted_types += candidate.type
+			. += candidate
+
+/proc/get_vault_floors(area_type)
+	. = list()
+	var/area/vault = GLOB.areas_by_type[area_type]
+	if(!vault)
+		return
+	for(var/turf/open/floor/vault_floor in vault)
+		if(locate(/obj/structure/roguemachine) in vault_floor)
+			continue
+		. += vault_floor
