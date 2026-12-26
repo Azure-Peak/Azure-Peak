@@ -392,7 +392,7 @@
 	brawl = SKILL_LEVEL_APPRENTICE
 	athletics = SKILL_LEVEL_EXPERT
 	ai_controller = /datum/ai_controller/human_npc/melee/abilities
-	traits = list(TRAIT_BADTRAINER, TRAIT_CRITICAL_RESISTANCE, TRAIT_NOPAINSTUN)
+	traits = list(TRAIT_BADTRAINER, TRAIT_CRITICAL_RESISTANCE, TRAIT_NOPAINSTUN, TRAIT_RAGE)
 	skills = list(
 		/datum/skill/combat/axes = SKILL_LEVEL_EXPERT,
 		/datum/skill/combat/wrestling = SKILL_LEVEL_JOURNEYMAN,
@@ -420,10 +420,16 @@
 	belt = /obj/item/storage/belt/rogue/leather
 
 /datum/npc_loadout/armor/trollslayer
-	armor = /obj/item/clothing/suit/roguetown/armor/manual/pushups/hornwulf
+	armor = /obj/item/clothing/suit/roguetown/armor/manual/pushups/hornwulf/torso
+	shirt = /obj/item/clothing/suit/roguetown/armor/manual/pushups/hornwulf/underskin
 	pants = /obj/item/clothing/under/roguetown/heavy_leather_pants
 	belt = /obj/item/storage/belt/rogue/leather/hornwulf
 	beltr = /obj/item/storage/hip/headhook
+
+/datum/npc_loadout/armor/trollslayer/apply(datum/outfit/npc/outfit, mob/living/carbon/human/H, visualsOnly = FALSE)
+	. = ..()
+	if(!visualsOnly && !H.skin_armor)
+		H.skin_armor = new /obj/item/clothing/suit/roguetown/armor/manual/pushups/hornwulf/extremities(H)
 
 /datum/npc_loadout/weapon/grudgebearer
 	abstract_type = /datum/npc_loadout/weapon/grudgebearer
@@ -454,7 +460,7 @@
 
 /datum/npc_loadout/weapon/trollslayer
 	abstract_type = /datum/npc_loadout/weapon/trollslayer
-	spells = list(/datum/action/cooldown/spell/axedance)
+	spells = list(/datum/action/cooldown/spell/rage/axedance)
 	beltl = /obj/item/rogueweapon/stoneaxe/woodcut/steel
 	bound_weapons = list(
 		/obj/item/rogueweapon/stoneaxe/woodcut/steel/hornwulf,
