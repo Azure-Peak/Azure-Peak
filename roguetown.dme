@@ -2107,7 +2107,7 @@
 #include "code\modules\dungeons\orc_stronghold.dm"
 #include "code\modules\dungeons\skeleton_fort.dm"
 #include "code\modules\dungeons\rewards\armor.dm"
-#include "code\modules\dungeons\rewards\dungeon_unique.dm"
+#include "code\modules\dungeons\rewards\artifact.dm"
 #include "code\modules\dungeons\rewards\global_loot.dm"
 #include "code\modules\dungeons\rewards\prosthetics.dm"
 #include "code\modules\dungeons\rewards\returning_weapon.dm"

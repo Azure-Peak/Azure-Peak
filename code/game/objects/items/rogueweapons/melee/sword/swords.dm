@@ -1016,7 +1016,7 @@
 	sheathe_icon = "lordrapier"
 	force = 25
 	smeltresult = null
-	sellprice = DUNGEON_UNIQUE_SELLPRICE
+	sellprice = ARTIFACT_SELLPRICE
 	max_integrity = 300
 	max_blade_int = 300
 	wdefense = 8
@@ -1024,7 +1024,7 @@
 
 /obj/item/rogueweapon/sword/rapier/lord/ComponentInitialize()
 	. = ..()
-	AddComponent(/datum/component/dungeon_unique, "is too famous")
+	AddComponent(/datum/component/artifact)
 
 /obj/item/rogueweapon/sword/rapier/courtphysician
 	name = "cane blade"

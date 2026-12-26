@@ -21,12 +21,12 @@
 /datum/quest/kill/blockade_defense/proc/is_large_party()
 	return participant_count >= BLOCKADE_GREATER_CHALLENGE_LARGE_PARTY
 
-/datum/quest/kill/blockade_defense/proc/count_final_uniques()
+/datum/quest/kill/blockade_defense/proc/count_final_artifacts()
 	if(!greater_challenge)
-		return BLOCKADE_FINAL_WAVE_UNIQUES
-	if(is_large_party() || prob(BLOCKADE_GREATER_CHALLENGE_SECOND_UNIQUE_CHANCE))
-		return BLOCKADE_GREATER_CHALLENGE_UNIQUES
-	return BLOCKADE_FINAL_WAVE_UNIQUES
+		return BLOCKADE_FINAL_WAVE_ARTIFACTS
+	if(is_large_party() || prob(BLOCKADE_GREATER_CHALLENGE_SECOND_ARTIFACT_CHANCE))
+		return BLOCKADE_GREATER_CHALLENGE_ARTIFACTS
+	return BLOCKADE_FINAL_WAVE_ARTIFACTS
 
 /datum/quest/kill/blockade_defense/proc/greater_challenge_blocker()
 	if(!length(faction?.get_playable_boss_types()))
@@ -249,7 +249,7 @@
 	if(drop_turf)
 		var/list/gear = GLOB.dungeon_global_gear.Copy()
 		var/list/utilities = GLOB.dungeon_global_utilities.Copy()
-		for(var/i in 1 to count_final_uniques())
+		for(var/i in 1 to count_final_artifacts())
 			spawn_dungeon_loot(take_global_dungeon_loot(gear, utilities), drop_turf)
 	for(var/datum/weakref/participant_ref as anything in fellowship_roster)
 		var/mob/living/participant = participant_ref.resolve()

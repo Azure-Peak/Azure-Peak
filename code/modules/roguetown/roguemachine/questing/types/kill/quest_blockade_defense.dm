@@ -96,7 +96,7 @@
 			data["blockade_final_offer"] = TRUE
 			data["blockade_greater_blocker"] = greater_challenge_blocker()
 			data["blockade_large_party"] = is_large_party()
-			data["blockade_second_unique_chance"] = BLOCKADE_GREATER_CHALLENGE_SECOND_UNIQUE_CHANCE
+			data["blockade_second_artifact_chance"] = BLOCKADE_GREATER_CHALLENGE_SECOND_ARTIFACT_CHANCE
 		return
 	if(intermission_timer_id)
 		var/rest_left = timeleft(intermission_timer_id)

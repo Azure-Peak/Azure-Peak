@@ -1,11 +1,11 @@
 /obj/item/rogueweapon/contraption/steelprosthetic/sword_arm
 	desc = "A steel prosthetic arm that can hold an entire regenerating steel arming sword within. This is physically impossible, so it must be magick of the ancient empire!"
 	smeltresult = null
-	sellprice = DUNGEON_UNIQUE_SELLPRICE
+	sellprice = ARTIFACT_SELLPRICE
 
 /obj/item/rogueweapon/contraption/steelprosthetic/sword_arm/ComponentInitialize()
 	. = ..()
-	AddComponent(/datum/component/dungeon_unique, "is too famous")
+	AddComponent(/datum/component/artifact)
 
 /obj/item/rogueweapon/contraption/steelprosthetic/sword_arm/attack_self(mob/user)
 	var/choice = tgui_input_list(user, "Choose the side and the limb", "make your choice", list("Left Arm", "Right Arm"))
@@ -20,7 +20,7 @@
 	desc = "A steel prosthetic arm that can hold an entire regenerating steel arming sword within. This is physically impossible, so it must be magick of the ancient empire!"
 	var/datum/action/sword_arm/sword_action
 	smeltresult = null
-	sellprice = DUNGEON_UNIQUE_SELLPRICE
+	sellprice = ARTIFACT_SELLPRICE
 
 /obj/item/bodypart/l_arm/prosthetic/steel/sword_arm/Initialize(mapload)
 	. = ..()
@@ -42,13 +42,13 @@
 
 /obj/item/bodypart/l_arm/prosthetic/steel/sword_arm/ComponentInitialize()
 	. = ..()
-	AddComponent(/datum/component/dungeon_unique, "is too famous")
+	AddComponent(/datum/component/artifact)
 
 /obj/item/bodypart/r_arm/prosthetic/steel/sword_arm
 	desc = "A steel prosthetic arm that can hold an entire regenerating steel arming sword within. This is physically impossible, so it must be magick of the ancient empire!"
 	var/datum/action/sword_arm/sword_action
 	smeltresult = null
-	sellprice = DUNGEON_UNIQUE_SELLPRICE
+	sellprice = ARTIFACT_SELLPRICE
 
 /obj/item/bodypart/r_arm/prosthetic/steel/sword_arm/Initialize(mapload)
 	. = ..()
@@ -70,7 +70,7 @@
 
 /obj/item/bodypart/r_arm/prosthetic/steel/sword_arm/ComponentInitialize()
 	. = ..()
-	AddComponent(/datum/component/dungeon_unique, "is too famous")
+	AddComponent(/datum/component/artifact)
 
 /datum/action/sword_arm
 	name = "Sword Arm"

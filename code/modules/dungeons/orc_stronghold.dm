@@ -13,8 +13,8 @@
 	name = "orcs"
 	faction_id = QUEST_FACTION_ORC
 	completion_pool = list(
-		/obj/item/rogueweapon/stoneaxe/battle/dungeon_unique = 1,
-		/obj/item/clothing/head/roguetown/helmet/bascinet/atgervi/gronn/dungeon_unique = 1,
+		/obj/item/rogueweapon/stoneaxe/battle/artifact = 1,
+		/obj/item/clothing/head/roguetown/helmet/bascinet/atgervi/gronn/artifact = 1,
 		/obj/item/rogueweapon/mace/goden/steel/boulder = 1,
 		/obj/item/quiver/sling/enlarged_pebbles = 1,
 	)
@@ -23,7 +23,7 @@
 	name = "Gronnic raiders"
 	faction_id = QUEST_FACTION_GRONNMAN
 	completion_pool = list(
-		/obj/item/rogueweapon/greataxe/steel/doublehead/dungeon_unique = 1,
+		/obj/item/rogueweapon/greataxe/steel/doublehead/artifact = 1,
 		/obj/item/ammo_casing/caseless/rogue/javelin/steel/returning = 1,
 		/obj/item/rogueweapon/stoneaxe/hurlbat/returning = 1,
 		/obj/item/rogueweapon/halberd/champion = 1,

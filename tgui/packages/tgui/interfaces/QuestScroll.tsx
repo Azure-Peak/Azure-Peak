@@ -160,7 +160,7 @@ const MarginaliaSection = (props: MarginaliaSectionProps) => {
           <div style={marginaliaLine}>
             {data.blockade_large_party
               ? 'A greater challenge will pull 1 to 2 ghosts to take over boss mobs, and will give you two artifacts on success.'
-              : `A greater challenge will summon 1 ghost to take over the boss mob, and will yield you one artifact on success, with a ${data.blockade_second_unique_chance ?? 0}% chance of a second.`}{' '}
+              : `A greater challenge will summon 1 ghost to take over the boss mob, and will yield you one artifact on success, with a ${data.blockade_second_artifact_chance ?? 0}% chance of a second.`}{' '}
             If you die, any
             lost limbs, organs and head are reattached but you will NOT receive an
             artifact.

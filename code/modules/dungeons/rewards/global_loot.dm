@@ -97,7 +97,7 @@ GLOBAL_LIST_INIT(dungeon_bonus_loot, list(
 	amount = DUNGEON_SLURBOW_BATCH
 	allow_repeats = TRUE
 	loot = list(
-		/obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/slurbow/dungeon_unique = 1,
+		/obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/slurbow/artifact = 1,
 	)
 
 /datum/dungeon_loot_batch/magic_ring

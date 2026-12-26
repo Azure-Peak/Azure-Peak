@@ -16,7 +16,7 @@
 	name = "mount reavers"
 	faction_id = QUEST_FACTION_MOUNT_REAVER
 	completion_pool = list(
-		/obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/dungeon_unique = 1,
+		/obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/artifact = 1,
 		/datum/dungeon_loot_batch/reiver_slurbows = 1,
 		/obj/item/rogueweapon/stoneaxe/hurlbat/returning = 1,
 		/obj/item/rogueweapon/huntingknife/throwingknife/steel/returning = 1,
