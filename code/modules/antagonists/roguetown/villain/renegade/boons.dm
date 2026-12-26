@@ -462,6 +462,8 @@
 			return
 	for(var/trait in traits[choice])
 		ADD_TRAIT(user, trait, TRAIT_GENERIC)
+		if(trait == TRAIT_RITUALIST)
+			user.adjust_skillrank_up_to(/datum/skill/magic/holy, SKILL_LEVEL_NOVICE, TRUE)
 	crush(user, "I gain [english_list(traits[choice])].")
 
 /obj/item/renegade_crystal/proc/crush(mob/living/user, outcome)
