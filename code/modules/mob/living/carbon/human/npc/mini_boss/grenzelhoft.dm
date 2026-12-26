@@ -1,4 +1,5 @@
 /mob/living/carbon/human/species/human/northern/grenzelhoft_doppelsoldner
+	MAP_LABEL("GRENZ - DOPPEL")
 	npc_tactics = NPC_TACTICS_ELITE
 	ai_controller = /datum/ai_controller/human_npc
 	faction = list(FACTION_DUNDEAD)
@@ -13,6 +14,7 @@
 	def_intent_change(INTENT_PARRY)
 
 /mob/living/carbon/human/species/human/northern/grenzelhoft_halberdier
+	MAP_LABEL("GRENZ - HALB")
 	npc_tactics = NPC_TACTICS_ELITE
 	ai_controller = /datum/ai_controller/human_npc
 	faction = list(FACTION_DUNDEAD)
@@ -27,6 +29,7 @@
 	def_intent_change(INTENT_PARRY)
 
 /mob/living/carbon/human/species/human/northern/grenzelhoft_armbrustschutze
+	MAP_LABEL("GRENZ - XBOW")
 	npc_tactics = NPC_TACTICS_ELITE
 	ai_controller = /datum/ai_controller/human_npc/archer
 	faction = list(FACTION_DUNDEAD)
@@ -40,6 +43,7 @@
 	def_intent_change(INTENT_DODGE)
 
 /mob/living/carbon/human/species/human/northern/grenzelhoft_gefechtsgelehrter
+	MAP_LABEL("GRENZ - MAGE")
 	npc_tactics = NPC_TACTICS_ELITE
 	ai_controller = /datum/ai_controller/human_npc/caster
 	faction = list(FACTION_DUNDEAD)

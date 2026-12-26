@@ -1,0 +1,10663 @@
+//MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"aa" = (
+/turf/closed/mineral/rogue/bedrock,
+/area/rogue/under/cave/besieged_castle)
+"ab" = (
+/turf/closed/wall/mineral/rogue/pipe,
+/area/rogue/under/cave/besieged_castle)
+"ac" = (
+/turf/closed/wall/mineral/rogue/decostone,
+/area/rogue/under/cave/besieged_castle)
+"ad" = (
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/besieged_castle)
+"ae" = (
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/besieged_castle)
+"af" = (
+/turf/open/floor/rogue/cobblerock,
+/area/rogue/under/cave/besieged_castle)
+"ag" = (
+/obj/structure/flora/roguegrass/bush/wall/tall,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/besieged_castle)
+"ah" = (
+/obj/structure/flora/roguegrass/bush/wall/tall,
+/turf/open/floor/rogue/grassred,
+/area/rogue/under/cave/besieged_castle)
+"ai" = (
+/obj/structure/chair/bench/couchablack,
+/obj/structure/trap/saw_blades,
+/turf/open/floor/carpet/purple,
+/area/rogue/under/cave/besieged_castle)
+"aj" = (
+/obj/structure/trap/wall_projectile,
+/obj/machinery/light/rogue/campfire/fireplace{
+	pixel_y = 0;
+	pixel_x = -32
+	},
+/turf/open/floor/carpet/purple,
+/area/rogue/under/cave/besieged_castle)
+"ak" = (
+/turf/open/floor/carpet/purple,
+/area/rogue/under/cave/besieged_castle)
+"al" = (
+/obj/structure/closet/crate/drawer/inn,
+/turf/open/floor/rogue/herringbone,
+/area/rogue/under/cave/besieged_castle)
+"am" = (
+/turf/closed/mineral/rogue,
+/area/rogue/under/cave/besieged_castle)
+"an" = (
+/turf/closed/wall/mineral/rogue/craftstone,
+/area/rogue/under/cave/besieged_castle)
+"ao" = (
+/obj/structure/fluff/railing/fence{
+	dir = 1
+	},
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/besieged_castle)
+"ap" = (
+/obj/structure/stairs/stone{
+	dir = 1
+	},
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/besieged_castle)
+"aq" = (
+/obj/structure/mineral_door/bars,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/besieged_castle)
+"ar" = (
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/besieged_castle)
+"as" = (
+/obj/structure/rack/rogue/shelf/biggest,
+/obj/item/reagent_containers/glass/cup/wooden,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/besieged_castle)
+"at" = (
+/obj/structure/rack/rogue/shelf/biggest,
+/obj/item/reagent_containers/glass/cup,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/besieged_castle)
+"au" = (
+/obj/structure/flora/roguegrass/bush,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/besieged_castle)
+"av" = (
+/obj/structure/flora/roguegrass/bush/westleach,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/besieged_castle)
+"aw" = (
+/turf/open/floor/rogue/grassred,
+/area/rogue/under/cave/besieged_castle)
+"ax" = (
+/obj/structure/flora/roguegrass/bush/westleach,
+/turf/open/floor/rogue/grassred,
+/area/rogue/under/cave/besieged_castle)
+"ay" = (
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/besieged_castle)
+"az" = (
+/obj/structure/flora/roguegrass/bush,
+/turf/open/floor/rogue/grassred,
+/area/rogue/under/cave/besieged_castle)
+"aA" = (
+/obj/structure/chair/bench/couchablack/r,
+/obj/structure/fluff/walldeco/rpainting/crown{
+	pixel_x = 0;
+	pixel_y = 31
+	},
+/obj/structure/trap/saw_blades,
+/turf/open/floor/carpet/purple,
+/area/rogue/under/cave/besieged_castle)
+"aB" = (
+/obj/structure/trap/wall_projectile,
+/turf/open/floor/carpet/purple,
+/area/rogue/under/cave/besieged_castle)
+"aC" = (
+/obj/effect/decal/cleanable/blood,
+/turf/open/floor/carpet/purple,
+/area/rogue/under/cave/besieged_castle)
+"aD" = (
+/obj/structure/closet/crate/chest/crate,
+/turf/open/floor/rogue/herringbone,
+/area/rogue/under/cave/besieged_castle)
+"aE" = (
+/turf/open/lava,
+/area/rogue/under/cave/besieged_castle)
+"aF" = (
+/obj/structure/roguerock,
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/besieged_castle)
+"aG" = (
+/obj/structure/bars,
+/turf/open/floor/rogue/cobblerock,
+/area/rogue/under/cave/besieged_castle)
+"aH" = (
+/obj/structure/bars,
+/obj/machinery/light/rogue/candle,
+/turf/open/floor/rogue/cobblerock,
+/area/rogue/under/cave/besieged_castle)
+"aI" = (
+/mob/living/carbon/human/species/skeleton/npc/hardspread,
+/turf/open/floor/rogue/cobblerock,
+/area/rogue/under/cave/besieged_castle)
+"aJ" = (
+/obj/structure/table/wood/fancy/purple,
+/obj/machinery/light/rogue/candle,
+/turf/open/floor/carpet/purple,
+/area/rogue/under/cave/besieged_castle)
+"aK" = (
+/turf/open/floor/rogue/herringbone,
+/area/rogue/under/cave/besieged_castle)
+"aL" = (
+/obj/structure/stairs/stone{
+	dir = 8
+	},
+/turf/open/floor/rogue/herringbone,
+/area/rogue/under/cave/besieged_castle)
+"aM" = (
+/obj/structure/fermentation_keg,
+/obj/machinery/light/rogue/candle,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/besieged_castle)
+"aN" = (
+/obj/structure/fermentation_keg,
+/obj/structure/spider/stickyweb,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/besieged_castle)
+"aO" = (
+/obj/structure/closet/crate/chest/neu,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/besieged_castle)
+"aP" = (
+/obj/structure/fermentation_keg/water,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/besieged_castle)
+"aQ" = (
+/obj/structure/fluff/railing/fence{
+	dir = 1
+	},
+/turf/open/floor/rogue/cobblerock,
+/area/rogue/under/cave/besieged_castle)
+"aR" = (
+/obj/structure/roguerock,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/besieged_castle)
+"aS" = (
+/obj/effect/decal/remains/human,
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/besieged_castle)
+"aT" = (
+/obj/machinery/light/rogue/candle,
+/obj/structure/trap/chill,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/besieged_castle)
+"aU" = (
+/obj/structure/trap/chill,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/besieged_castle)
+"aV" = (
+/obj/structure/mineral_door/bars,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/besieged_castle)
+"aW" = (
+/obj/structure/mineral_door/bars,
+/turf/open/floor/rogue/herringbone,
+/area/rogue/under/cave/besieged_castle)
+"aX" = (
+/obj/effect/decal/cleanable/blood,
+/turf/open/floor/rogue/herringbone,
+/area/rogue/under/cave/besieged_castle)
+"aY" = (
+/obj/structure/trap/wall_projectile/acidsplash,
+/turf/open/floor/rogue/herringbone,
+/area/rogue/under/cave/besieged_castle)
+"aZ" = (
+/obj/structure/trap/wall_projectile,
+/turf/open/floor/rogue/herringbone,
+/area/rogue/under/cave/besieged_castle)
+"ba" = (
+/obj/structure/spider/stickyweb,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/besieged_castle)
+"bb" = (
+/obj/structure/closet/crate/chest/old_crate,
+/obj/structure/spider/stickyweb,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/besieged_castle)
+"bc" = (
+/obj/item/ammo_casing/caseless/rogue/arrow,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/besieged_castle)
+"bd" = (
+/obj/structure/fermentation_keg/random/beer,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/besieged_castle)
+"be" = (
+/obj/structure/fermentation_keg/random/beer,
+/obj/item/reagent_containers/glass/cup/wooden,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/besieged_castle)
+"bf" = (
+/obj/structure/fermentation_keg,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/besieged_castle)
+"bg" = (
+/obj/item/reagent_containers/glass/cup,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/besieged_castle)
+"bh" = (
+/obj/structure/fluff/walldeco/painting/queen{
+	pixel_x = 31;
+	pixel_y = -2
+	},
+/turf/open/floor/rogue/herringbone,
+/area/rogue/under/cave/besieged_castle)
+"bi" = (
+/obj/structure/fluff/walldeco/rpainting/forest{
+	pixel_x = 32;
+	pixel_y = 0
+	},
+/turf/open/floor/rogue/herringbone,
+/area/rogue/under/cave/besieged_castle)
+"bj" = (
+/turf/closed/wall/mineral/rogue/tent,
+/area/rogue/under/cave/besieged_castle)
+"bk" = (
+/obj/machinery/light/rogue/candle,
+/obj/structure/trap/saw_blades,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/besieged_castle)
+"bl" = (
+/obj/structure/trap/saw_blades,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/besieged_castle)
+"bm" = (
+/obj/structure/table/wood/crafted,
+/turf/open/floor/rogue/tile/checker,
+/area/rogue/under/cave/besieged_castle)
+"bn" = (
+/obj/structure/table/wood/crafted,
+/obj/item/cooking/platter/copper,
+/turf/open/floor/rogue/tile/checker,
+/area/rogue/under/cave/besieged_castle)
+"bo" = (
+/obj/structure/table/wood/crafted,
+/obj/item/millstone,
+/turf/open/floor/rogue/tile/checker,
+/area/rogue/under/cave/besieged_castle)
+"bp" = (
+/obj/machinery/light/rogue/candle,
+/turf/open/floor/rogue/cobblerock,
+/area/rogue/under/cave/besieged_castle)
+"bq" = (
+/obj/machinery/light/rogue/candle,
+/turf/closed/wall/mineral/rogue/decostone,
+/area/rogue/under/cave/besieged_castle)
+"br" = (
+/obj/machinery/light/rogue/candle,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/besieged_castle)
+"bs" = (
+/obj/structure/stairs/stone,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/besieged_castle)
+"bt" = (
+/obj/item/ammo_casing/caseless/rogue/arrow,
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/besieged_castle)
+"bu" = (
+/obj/structure/fluff/nest,
+/turf/open/floor/rogue/twig,
+/area/rogue/under/cave/besieged_castle)
+"bv" = (
+/turf/open/floor/rogue/twig,
+/area/rogue/under/cave/besieged_castle)
+"bw" = (
+/turf/open/floor/rogue/tile/checker,
+/area/rogue/under/cave/besieged_castle)
+"bx" = (
+/obj/structure/flora/roguegrass/bush,
+/turf/open/floor/rogue/cobblerock,
+/area/rogue/under/cave/besieged_castle)
+"by" = (
+/obj/machinery/light/rogue/firebowl/standing/blue,
+/turf/open/floor/rogue/grassred,
+/area/rogue/under/cave/besieged_castle)
+"bz" = (
+/obj/structure/mineral_door/bars,
+/obj/structure/spider/stickyweb,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/besieged_castle)
+"bA" = (
+/obj/structure/bars,
+/obj/structure/spider/stickyweb,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/besieged_castle)
+"bB" = (
+/obj/structure/bars,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/besieged_castle)
+"bC" = (
+/mob/living/simple_animal/hostile/retaliate/rogue/troll/axe,
+/turf/open/floor/rogue/twig,
+/area/rogue/under/cave/besieged_castle)
+"bD" = (
+/obj/structure/table/wood/crafted,
+/obj/item/cooking/platter/copper,
+/obj/item/reagent_containers/glass/cup/wooden,
+/turf/open/floor/rogue/tile/checker,
+/area/rogue/under/cave/besieged_castle)
+"bE" = (
+/mob/living/carbon/human/species/skeleton/npc/mediumspread,
+/turf/open/floor/rogue/tile/checker,
+/area/rogue/under/cave/besieged_castle)
+"bF" = (
+/obj/machinery/light/rogue/firebowl/standing/blue,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/besieged_castle)
+"bG" = (
+/mob/living/carbon/human/species/skeleton/npc/mediumspread,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/besieged_castle)
+"bH" = (
+/obj/machinery/light/rogue/candle,
+/obj/structure/trap/curse/hidden,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/besieged_castle)
+"bI" = (
+/obj/item/cooking/platter/copper,
+/turf/open/floor/rogue/tile/checker,
+/area/rogue/under/cave/besieged_castle)
+"bJ" = (
+/obj/item/reagent_containers/glass/cup/wooden,
+/turf/open/floor/rogue/tile/checker,
+/area/rogue/under/cave/besieged_castle)
+"bK" = (
+/obj/structure/bars/pipe/left{
+	pixel_x = 7;
+	pixel_y = -8
+	},
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/besieged_castle)
+"bL" = (
+/obj/structure/rack/rogue/shelf/biggest,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/besieged_castle)
+"bM" = (
+/obj/item/natural/rock/dungeon,
+/turf/open/floor/rogue/cobblerock,
+/area/rogue/under/cave/besieged_castle)
+"bN" = (
+/obj/structure/fluff/railing/fence{
+	dir = 1
+	},
+/obj/structure/fluff/railing/fence{
+	dir = 4
+	},
+/turf/open/floor/rogue/cobblerock,
+/area/rogue/under/cave/besieged_castle)
+"bO" = (
+/obj/structure/fluff/railing/fence{
+	dir = 4
+	},
+/turf/open/floor/rogue/cobblerock,
+/area/rogue/under/cave/besieged_castle)
+"bP" = (
+/obj/effect/decal/remains/human,
+/obj/item/flashlight/flare/torch,
+/obj/item/ammo_casing/caseless/rogue/arrow,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/besieged_castle)
+"bQ" = (
+/obj/structure/fluff/railing/fence{
+	dir = 8
+	},
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/besieged_castle)
+"bR" = (
+/obj/structure/roguetent,
+/turf/open/floor/rogue/twig,
+/area/rogue/under/cave/besieged_castle)
+"bS" = (
+/obj/structure/fermentation_keg/random/water,
+/obj/item/reagent_containers/glass/cup,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/besieged_castle)
+"bT" = (
+/obj/item/reagent_containers/glass/cup,
+/turf/open/floor/rogue/tile/checker,
+/area/rogue/under/cave/besieged_castle)
+"bU" = (
+/obj/machinery/light/rogue/oven/west,
+/turf/open/floor/rogue/tile/checker,
+/area/rogue/under/cave/besieged_castle)
+"bV" = (
+/obj/item/natural/stone{
+	desc = "A stone with carved in eyes and a smile... seems friendly.";
+	name = "Barnaby The Rock"
+	},
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/besieged_castle)
+"bW" = (
+/obj/structure/chair/bench,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/besieged_castle)
+"bX" = (
+/obj/structure/well/fountain,
+/turf/open/floor/rogue/cobblerock,
+/area/rogue/under/cave/besieged_castle)
+"bY" = (
+/obj/structure/bed/rogue/shit,
+/turf/open/floor/rogue/twig,
+/area/rogue/under/cave/besieged_castle)
+"bZ" = (
+/obj/structure/bed/rogue/shit,
+/mob/living/carbon/human/species/orc/npc/footsoldier,
+/turf/open/floor/rogue/twig,
+/area/rogue/under/cave/besieged_castle)
+"ca" = (
+/obj/structure/flora/roguegrass/bush/wall/tall,
+/obj/machinery/light/rogue/candle,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/besieged_castle)
+"cb" = (
+/obj/structure/chair/bench{
+	dir = 1
+	},
+/turf/open/floor/rogue/cobblerock,
+/area/rogue/under/cave/besieged_castle)
+"cc" = (
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/besieged_castle)
+"cd" = (
+/obj/item/flashlight/flare/torch,
+/turf/open/floor/rogue/cobblerock,
+/area/rogue/under/cave/besieged_castle)
+"ce" = (
+/obj/structure/chair/stool/rogue,
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/besieged_castle)
+"cf" = (
+/obj/item/flashlight/flare/torch,
+/turf/open/floor/rogue/twig,
+/area/rogue/under/cave/besieged_castle)
+"cg" = (
+/obj/structure/trap/wall_projectile,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/besieged_castle)
+"ch" = (
+/obj/item/reagent_containers/glass/bottle/claybottle/whitewine,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/besieged_castle)
+"ci" = (
+/mob/living/carbon/human/species/goblin/npc/ambush/cave,
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/besieged_castle)
+"cj" = (
+/obj/structure/chair/stool/rogue,
+/turf/open/floor/rogue/cobblerock,
+/area/rogue/under/cave/besieged_castle)
+"ck" = (
+/obj/machinery/light/rogue/campfire/densefire,
+/turf/open/floor/rogue/cobblerock,
+/area/rogue/under/cave/besieged_castle)
+"cl" = (
+/obj/structure/rack/rogue/shelf/biggest,
+/turf/open/floor/rogue/twig,
+/area/rogue/under/cave/besieged_castle)
+"cm" = (
+/obj/machinery/light/rogue/firebowl/standing/blue,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/besieged_castle)
+"cn" = (
+/obj/item/chair/stool/bar/rogue,
+/obj/item/ammo_casing/caseless/rogue/arrow,
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/besieged_castle)
+"co" = (
+/obj/structure/closet/crate/drawer/inn,
+/obj/structure/spider/stickyweb,
+/turf/open/floor/rogue/ruinedwood/spiral,
+/area/rogue/under/cave/besieged_castle)
+"cp" = (
+/obj/structure/spider/stickyweb,
+/turf/open/floor/rogue/ruinedwood/spiral,
+/area/rogue/under/cave/besieged_castle)
+"cq" = (
+/turf/open/floor/rogue/ruinedwood/spiral,
+/area/rogue/under/cave/besieged_castle)
+"cr" = (
+/obj/item/chair/rogue/fancy,
+/turf/open/floor/rogue/ruinedwood/spiral,
+/area/rogue/under/cave/besieged_castle)
+"cs" = (
+/obj/structure/table/wood,
+/turf/open/floor/rogue/ruinedwood/spiral,
+/area/rogue/under/cave/besieged_castle)
+"ct" = (
+/obj/structure/chair/wood{
+	dir = 1
+	},
+/turf/open/floor/rogue/ruinedwood/spiral,
+/area/rogue/under/cave/besieged_castle)
+"cu" = (
+/obj/structure/chair/wood{
+	dir = 4
+	},
+/turf/open/floor/rogue/ruinedwood/spiral,
+/area/rogue/under/cave/besieged_castle)
+"cv" = (
+/obj/structure/fluff/railing/fence{
+	dir = 1
+	},
+/obj/structure/fluff/railing/fence{
+	dir = 8
+	},
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/besieged_castle)
+"cw" = (
+/obj/structure/fluff/railing/fence{
+	dir = 8
+	},
+/turf/open/floor/rogue/cobblerock,
+/area/rogue/under/cave/besieged_castle)
+"cx" = (
+/obj/structure/roguerock,
+/turf/open/floor/rogue/cobblerock,
+/area/rogue/under/cave/besieged_castle)
+"cy" = (
+/obj/structure/flora/roguegrass/bush,
+/obj/machinery/light/rogue/candle,
+/turf/open/floor/rogue/grassred,
+/area/rogue/under/cave/besieged_castle)
+"cz" = (
+/obj/structure/stairs{
+	dir = 1
+	},
+/obj/structure/spider/stickyweb,
+/turf/open/floor/rogue/ruinedwood/spiral,
+/area/rogue/under/cave/besieged_castle)
+"cA" = (
+/mob/living/carbon/human/species/skeleton/npc/mediumspread,
+/turf/open/floor/rogue/ruinedwood/spiral,
+/area/rogue/under/cave/besieged_castle)
+"cB" = (
+/mob/living/carbon/human/species/goblin/npc/ambush/cave,
+/turf/open/floor/rogue/cobblerock,
+/area/rogue/under/cave/besieged_castle)
+"cC" = (
+/obj/structure/stairs{
+	dir = 1
+	},
+/turf/open/floor/rogue/ruinedwood/spiral,
+/area/rogue/under/cave/besieged_castle)
+"cD" = (
+/obj/machinery/light/rogue/candle/r,
+/turf/open/floor/rogue/ruinedwood/spiral,
+/area/rogue/under/cave/besieged_castle)
+"cE" = (
+/obj/item/chair/rogue/fancy{
+	dir = 8
+	},
+/turf/open/floor/rogue/ruinedwood/spiral,
+/area/rogue/under/cave/besieged_castle)
+"cF" = (
+/obj/structure/rack/rogue/shelf/biggest,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/besieged_castle)
+"cG" = (
+/mob/living/carbon/human/species/skeleton/npc/mediumspread,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/besieged_castle)
+"cH" = (
+/obj/structure/mineral_door/bars,
+/turf/open/floor/rogue/ruinedwood/spiral,
+/area/rogue/under/cave/besieged_castle)
+"cI" = (
+/obj/structure/roguewindow/stained/silver,
+/obj/structure/bars,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/besieged_castle)
+"cJ" = (
+/obj/structure/rack/rogue/shelf/biggest,
+/obj/structure/spider/stickyweb,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/besieged_castle)
+"cK" = (
+/obj/structure/fermentation_keg/random/beer,
+/turf/open/floor/rogue/twig,
+/area/rogue/under/cave/besieged_castle)
+"cL" = (
+/obj/item/reagent_containers/glass/cup/wooden,
+/turf/open/floor/rogue/twig,
+/area/rogue/under/cave/besieged_castle)
+"cM" = (
+/obj/structure/trap/wall_projectile,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/besieged_castle)
+"cN" = (
+/obj/structure/stairs/stone{
+	dir = 4
+	},
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/besieged_castle)
+"cO" = (
+/obj/structure/chair/bench/coucha,
+/turf/open/floor/rogue/churchmarble,
+/area/rogue/under/cave/besieged_castle)
+"cP" = (
+/turf/open/floor/rogue/churchmarble,
+/area/rogue/under/cave/besieged_castle)
+"cQ" = (
+/obj/structure/table/vtable,
+/obj/structure/fluff/walldeco/painting/skull{
+	pixel_x = -31;
+	pixel_y = 1
+	},
+/turf/open/floor/rogue/churchmarble,
+/area/rogue/under/cave/besieged_castle)
+"cR" = (
+/obj/structure/fluff/railing/border{
+	dir = 1
+	},
+/obj/structure/fluff/railing/border{
+	dir = 4
+	},
+/obj/structure/fluff/railing/border{
+	dir = 5
+	},
+/obj/structure/flora/ausbushes/sparsegrass,
+/obj/structure/flora/ausbushes/lavendergrass,
+/obj/structure/flora/roguegrass/bush,
+/turf/open/floor/rogue/grassred,
+/area/rogue/under/cave/besieged_castle)
+"cS" = (
+/obj/effect/decal/cobbleedge{
+	icon_state = "borderfall";
+	dir = 1
+	},
+/obj/structure/flora/roguegrass/bush/wall/tall,
+/turf/open/floor/rogue/grassred,
+/area/rogue/under/cave/besieged_castle)
+"cT" = (
+/obj/structure/rack/rogue/shelf/big,
+/obj/structure/spider/stickyweb,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/besieged_castle)
+"cU" = (
+/obj/structure/fermentation_keg,
+/turf/open/floor/rogue/twig,
+/area/rogue/under/cave/besieged_castle)
+"cV" = (
+/obj/structure/table/wood/crafted,
+/obj/item/reagent_containers/glass/cup/wooden,
+/turf/open/floor/rogue/twig,
+/area/rogue/under/cave/besieged_castle)
+"cW" = (
+/obj/structure/table/wood/crafted,
+/turf/open/floor/rogue/twig,
+/area/rogue/under/cave/besieged_castle)
+"cX" = (
+/obj/machinery/light/rogue/candle/blue,
+/obj/structure/chair/bench/coucha/r,
+/turf/open/floor/rogue/churchmarble,
+/area/rogue/under/cave/besieged_castle)
+"cY" = (
+/obj/structure/table/vtable/v2,
+/turf/open/floor/rogue/churchmarble,
+/area/rogue/under/cave/besieged_castle)
+"cZ" = (
+/obj/item/chair/rogue{
+	dir = 4
+	},
+/turf/open/floor/rogue/churchmarble,
+/area/rogue/under/cave/besieged_castle)
+"da" = (
+/obj/effect/decal/cobbleedge{
+	icon_state = "borderfall";
+	dir = 1
+	},
+/obj/structure/flora/roguegrass/bush,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/besieged_castle)
+"db" = (
+/obj/structure/flora/roguegrass/bush,
+/obj/item/ammo_casing/caseless/rogue/arrow,
+/turf/open/floor/rogue/grassred,
+/area/rogue/under/cave/besieged_castle)
+"dc" = (
+/obj/structure/closet/crate/chest/crate,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/besieged_castle)
+"dd" = (
+/obj/effect/decal/cleanable/blood,
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/besieged_castle)
+"de" = (
+/obj/effect/decal/cleanable/blood/gibs/old,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/besieged_castle)
+"df" = (
+/obj/effect/decal/cleanable/blood,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/besieged_castle)
+"dg" = (
+/mob/living/carbon/human/species/orc/npc/footsoldier,
+/turf/open/floor/rogue/twig,
+/area/rogue/under/cave/besieged_castle)
+"dh" = (
+/obj/structure/closet/crate/chest/crate,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/besieged_castle)
+"di" = (
+/obj/structure/fluff/walldeco/painting{
+	pixel_x = -1;
+	pixel_y = 32
+	},
+/turf/open/floor/rogue/churchmarble,
+/area/rogue/under/cave/besieged_castle)
+"dj" = (
+/mob/living/carbon/human/species/skeleton/npc/hardspread,
+/turf/open/floor/rogue/churchmarble,
+/area/rogue/under/cave/besieged_castle)
+"dk" = (
+/obj/structure/table/wood/fancy/black,
+/turf/open/floor/rogue/churchmarble,
+/area/rogue/under/cave/besieged_castle)
+"dl" = (
+/obj/effect/decal/cobbleedge{
+	icon_state = "borderfall";
+	dir = 1
+	},
+/obj/structure/flora/roguegrass/bush/westleach,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/besieged_castle)
+"dm" = (
+/mob/living/carbon/human/species/skeleton/npc/hardspread,
+/turf/open/floor/rogue/grassred,
+/area/rogue/under/cave/besieged_castle)
+"dn" = (
+/obj/structure/rack/rogue/shelf/big,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/besieged_castle)
+"do" = (
+/obj/machinery/light/rogue/candle,
+/turf/closed/wall/mineral/rogue/craftstone,
+/area/rogue/under/cave/besieged_castle)
+"dp" = (
+/obj/effect/decal/cleanable/blood/gibs/torso,
+/turf/open/floor/rogue/cobblerock,
+/area/rogue/under/cave/besieged_castle)
+"dq" = (
+/obj/structure/fermentation_keg/random/water,
+/turf/open/floor/rogue/twig,
+/area/rogue/under/cave/besieged_castle)
+"dr" = (
+/obj/structure/fluff/statue/knight/r,
+/turf/open/floor/rogue/churchmarble,
+/area/rogue/under/cave/besieged_castle)
+"ds" = (
+/obj/item/chair/rogue{
+	dir = 8
+	},
+/turf/open/floor/rogue/churchmarble,
+/area/rogue/under/cave/besieged_castle)
+"dt" = (
+/obj/item/ammo_casing/caseless/rogue/arrow,
+/turf/open/floor/rogue/cobblerock,
+/area/rogue/under/cave/besieged_castle)
+"du" = (
+/obj/effect/decal/cleanable/blood,
+/turf/open/floor/rogue/cobblerock,
+/area/rogue/under/cave/besieged_castle)
+"dv" = (
+/mob/living/carbon/human/species/orc/npc/marauder,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/besieged_castle)
+"dw" = (
+/obj/structure/fluff/railing/fence{
+	dir = 4
+	},
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/besieged_castle)
+"dx" = (
+/obj/machinery/light/rogue/candle/blue,
+/turf/open/floor/rogue/churchbrick,
+/area/rogue/under/cave/besieged_castle)
+"dy" = (
+/obj/structure/fluff/railing/border,
+/turf/open/floor/rogue/churchbrick,
+/area/rogue/under/cave/besieged_castle)
+"dz" = (
+/obj/machinery/light/rogue/candle/blue,
+/turf/open/floor/rogue/churchmarble,
+/area/rogue/under/cave/besieged_castle)
+"dA" = (
+/obj/effect/decal/cobbleedge{
+	icon_state = "borderfall";
+	dir = 1
+	},
+/obj/structure/flora/roguegrass/bush/wall/tall,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/besieged_castle)
+"dB" = (
+/obj/machinery/light/rogue/firebowl,
+/turf/open/floor/rogue/cobblerock,
+/area/rogue/under/cave/besieged_castle)
+"dC" = (
+/obj/machinery/light/rogue/firebowl/church,
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/besieged_castle)
+"dD" = (
+/obj/effect/decal/remains/human,
+/turf/open/floor/rogue/cobblerock,
+/area/rogue/under/cave/besieged_castle)
+"dE" = (
+/obj/effect/decal/cleanable/blood/gibs/old,
+/turf/open/floor/rogue/cobblerock,
+/area/rogue/under/cave/besieged_castle)
+"dF" = (
+/obj/structure/rack/rogue/shelf/biggest,
+/obj/item/reagent_containers/glass/bottle/claybottle/whitewine,
+/turf/open/floor/rogue/tile,
+/area/rogue/under/cave/besieged_castle)
+"dG" = (
+/obj/structure/rack/rogue/shelf/biggest,
+/turf/open/floor/rogue/tile,
+/area/rogue/under/cave/besieged_castle)
+"dH" = (
+/obj/structure/fluff/walldeco/rpainting/forest{
+	pixel_x = 0;
+	pixel_y = 33
+	},
+/obj/structure/table/wood/fancy,
+/turf/open/floor/rogue/churchbrick,
+/area/rogue/under/cave/besieged_castle)
+"dI" = (
+/turf/open/floor/rogue/churchbrick,
+/area/rogue/under/cave/besieged_castle)
+"dJ" = (
+/obj/structure/fluff/railing/border,
+/mob/living/carbon/human/species/skeleton/npc/hard,
+/turf/open/floor/rogue/churchbrick,
+/area/rogue/under/cave/besieged_castle)
+"dK" = (
+/obj/structure/fluff/statue/knight,
+/turf/open/floor/rogue/churchmarble,
+/area/rogue/under/cave/besieged_castle)
+"dL" = (
+/obj/structure/fluff/railing/border{
+	dir = 8
+	},
+/obj/machinery/light/rogue/candle/blue,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/besieged_castle)
+"dM" = (
+/obj/structure/fluff/railing/border{
+	dir = 8
+	},
+/turf/open/floor/rogue/cobblerock,
+/area/rogue/under/cave/besieged_castle)
+"dN" = (
+/obj/structure/fluff/railing/border,
+/obj/structure/fluff/railing/border{
+	dir = 8
+	},
+/obj/structure/fluff/railing/border{
+	dir = 10
+	},
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/besieged_castle)
+"dO" = (
+/obj/effect/decal/cobbleedge{
+	icon_state = "borderfall";
+	dir = 1
+	},
+/obj/structure/flora/roguegrass/bush,
+/turf/open/floor/rogue/grassred,
+/area/rogue/under/cave/besieged_castle)
+"dP" = (
+/obj/machinery/light/rogue/firebowl,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/besieged_castle)
+"dQ" = (
+/mob/living/carbon/human/species/goblin/npc/ambush,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/besieged_castle)
+"dR" = (
+/mob/living/carbon/human/species/orc/npc/marauder,
+/turf/open/floor/rogue/cobblerock,
+/area/rogue/under/cave/besieged_castle)
+"dS" = (
+/obj/effect/decal/cleanable/blood,
+/obj/effect/decal/cleanable/blood/gibs/limb,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/besieged_castle)
+"dT" = (
+/obj/item/alch/bonemeal,
+/obj/structure/fluff/railing/border{
+	dir = 8
+	},
+/turf/open/floor/rogue/metal,
+/area/rogue/under/cave/besieged_castle)
+"dU" = (
+/obj/structure/fluff/railing/border{
+	dir = 8
+	},
+/turf/open/floor/rogue/metal,
+/area/rogue/under/cave/besieged_castle)
+"dV" = (
+/obj/item/ammo_casing/caseless/rogue/arrow,
+/obj/effect/decal/cleanable/blood,
+/obj/structure/fluff/railing/border{
+	dir = 8
+	},
+/turf/open/floor/rogue/metal,
+/area/rogue/under/cave/besieged_castle)
+"dW" = (
+/obj/structure/closet/crate/chest/dungeon,
+/turf/open/floor/rogue/tile,
+/area/rogue/under/cave/besieged_castle)
+"dX" = (
+/turf/open/floor/rogue/tile,
+/area/rogue/under/cave/besieged_castle)
+"dY" = (
+/obj/structure/gate/bars/boss,
+/turf/open/floor/rogue/tile,
+/area/rogue/under/cave/besieged_castle)
+"dZ" = (
+/turf/open/floor/rogue/carpet/lord/left,
+/area/rogue/under/cave/besieged_castle)
+"ea" = (
+/obj/structure/stairs/fancy/l{
+	dir = 1
+	},
+/turf/open/floor/rogue/carpet/lord/left,
+/area/rogue/under/cave/besieged_castle)
+"eb" = (
+/obj/structure/gate{
+	gid = "FireGate3";
+	redstone_id = "FireGate3"
+	},
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/besieged_castle)
+"ec" = (
+/obj/structure/fluff/railing/border{
+	dir = 10
+	},
+/turf/open/floor/rogue/cobblerock,
+/area/rogue/under/cave/besieged_castle)
+"ed" = (
+/obj/structure/stairs/stone{
+	dir = 1
+	},
+/obj/structure/fluff/railing/border{
+	dir = 8
+	},
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/besieged_castle)
+"ee" = (
+/obj/structure/fluff/railing/border{
+	dir = 8
+	},
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/besieged_castle)
+"ef" = (
+/obj/structure/stairs/stone{
+	dir = 1
+	},
+/turf/open/floor/rogue/cobblerock,
+/area/rogue/under/cave/besieged_castle)
+"eg" = (
+/obj/structure/gate/preopen{
+	redstone_id = "FireGate2";
+	gid = "FireGate2";
+	name = "Hearth Gate"
+	},
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/besieged_castle)
+"eh" = (
+/obj/effect/decal/cleanable/blood/gibs/down,
+/turf/open/floor/rogue/cobblerock,
+/area/rogue/under/cave/besieged_castle)
+"ei" = (
+/obj/effect/decal/cleanable/blood,
+/mob/living/simple_animal/hostile/retaliate/rogue/troll/axe,
+/turf/open/floor/rogue/cobblerock,
+/area/rogue/under/cave/besieged_castle)
+"ej" = (
+/obj/structure/gate/preopen{
+	gid = "FireGate1";
+	redstone_id = "FireGate1";
+	name = "Hell Gate"
+	},
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/besieged_castle)
+"ek" = (
+/obj/item/alch/bone,
+/turf/open/floor/rogue/metal/barograte,
+/area/rogue/under/cave/besieged_castle)
+"el" = (
+/obj/effect/decal/remains/human,
+/obj/item/ammo_casing/caseless/rogue/arrow,
+/turf/open/floor/rogue/metal/barograte,
+/area/rogue/under/cave/besieged_castle)
+"em" = (
+/obj/item/alch/bonemeal,
+/obj/effect/decal/cleanable/blood,
+/turf/open/floor/rogue/metal/barograte,
+/area/rogue/under/cave/besieged_castle)
+"en" = (
+/obj/effect/decal/cleanable/blood/gibs/torso,
+/turf/open/floor/rogue/metal/barograte,
+/area/rogue/under/cave/besieged_castle)
+"eo" = (
+/turf/open/floor/rogue/metal/barograte,
+/area/rogue/under/cave/besieged_castle)
+"ep" = (
+/obj/item/ammo_casing/caseless/rogue/arrow,
+/turf/open/floor/rogue/metal/barograte,
+/area/rogue/under/cave/besieged_castle)
+"eq" = (
+/obj/effect/decal/cleanable/blood,
+/obj/effect/decal/cleanable/blood/gibs/torso,
+/turf/open/floor/rogue/metal/barograte,
+/area/rogue/under/cave/besieged_castle)
+"er" = (
+/obj/effect/decal/cleanable/blood/gibs/old,
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/besieged_castle)
+"es" = (
+/obj/item/chair/stool/bar/rogue,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/besieged_castle)
+"et" = (
+/obj/structure/fluff/traveltile/dungeon/pocket_exit/small,
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/besieged_castle)
+"eu" = (
+/obj/structure/fluff/walldeco/bigpainting/lake,
+/obj/structure/table/wood/fancy/royalblack,
+/turf/open/floor/rogue/tile,
+/area/rogue/under/cave/besieged_castle)
+"ev" = (
+/turf/open/floor/rogue/carpet/lord/center,
+/area/rogue/under/cave/besieged_castle)
+"ew" = (
+/obj/structure/chair/wood/rogue/throne,
+/turf/open/floor/rogue/carpet/lord/center,
+/area/rogue/under/cave/besieged_castle)
+"ex" = (
+/obj/effect/landmark/dungeon_boss,
+/turf/open/floor/rogue/carpet/lord/center,
+/area/rogue/under/cave/besieged_castle)
+"ey" = (
+/obj/structure/stairs/fancy/c{
+	dir = 1
+	},
+/turf/open/floor/rogue/carpet/lord/center,
+/area/rogue/under/cave/besieged_castle)
+"ez" = (
+/obj/structure/stairs/stone{
+	dir = 1
+	},
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/besieged_castle)
+"eA" = (
+/obj/effect/decal/remains/human,
+/turf/open/floor/rogue/metal/barograte,
+/area/rogue/under/cave/besieged_castle)
+"eB" = (
+/obj/item/alch/bonemeal,
+/turf/open/floor/rogue/metal/barograte,
+/area/rogue/under/cave/besieged_castle)
+"eC" = (
+/obj/effect/decal/cleanable/blood,
+/turf/open/floor/rogue/metal/barograte,
+/area/rogue/under/cave/besieged_castle)
+"eD" = (
+/mob/living/carbon/human/species/orc/npc/berserker,
+/turf/open/floor/rogue/metal/barograte,
+/area/rogue/under/cave/besieged_castle)
+"eE" = (
+/obj/item/ammo_casing/caseless/rogue/arrow,
+/obj/effect/decal/cleanable/blood,
+/turf/open/floor/rogue/metal/barograte,
+/area/rogue/under/cave/besieged_castle)
+"eF" = (
+/obj/effect/decal/cleanable/blood/gibs/up,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/besieged_castle)
+"eG" = (
+/obj/machinery/light/rogue/campfire/densefire,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/besieged_castle)
+"eH" = (
+/turf/open/floor/rogue/carpet/lord/right,
+/area/rogue/under/cave/besieged_castle)
+"eI" = (
+/obj/structure/stairs/fancy/r{
+	dir = 1
+	},
+/turf/open/floor/rogue/carpet/lord/right,
+/area/rogue/under/cave/besieged_castle)
+"eJ" = (
+/obj/structure/fluff/railing/border{
+	dir = 6
+	},
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/besieged_castle)
+"eK" = (
+/obj/structure/stairs/stone{
+	dir = 1
+	},
+/obj/structure/fluff/railing/border{
+	dir = 4
+	},
+/turf/open/floor/rogue/cobblerock,
+/area/rogue/under/cave/besieged_castle)
+"eL" = (
+/obj/structure/fluff/railing/border{
+	dir = 4
+	},
+/turf/open/floor/rogue/cobblerock,
+/area/rogue/under/cave/besieged_castle)
+"eM" = (
+/obj/structure/fluff/railing/border{
+	dir = 4
+	},
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/besieged_castle)
+"eN" = (
+/obj/effect/decal/cleanable/blood/gibs/down,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/besieged_castle)
+"eO" = (
+/obj/item/alch/bonemeal,
+/obj/item/ammo_casing/caseless/rogue/arrow,
+/turf/open/floor/rogue/metal/barograte,
+/area/rogue/under/cave/besieged_castle)
+"eP" = (
+/obj/effect/decal/cleanable/blood/gibs/old,
+/turf/open/floor/rogue/metal/barograte,
+/area/rogue/under/cave/besieged_castle)
+"eQ" = (
+/mob/living/carbon/human/species/orc/npc/footsoldier,
+/turf/open/floor/rogue/metal/barograte,
+/area/rogue/under/cave/besieged_castle)
+"eR" = (
+/obj/effect/decal/cleanable/blood/gibs/torso,
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/besieged_castle)
+"eS" = (
+/obj/structure/fluff/walldeco/rpainting/crown{
+	pixel_x = 0;
+	pixel_y = 32
+	},
+/obj/structure/table/wood/fancy,
+/turf/open/floor/rogue/churchbrick,
+/area/rogue/under/cave/besieged_castle)
+"eT" = (
+/obj/machinery/light/rogue/candle/blue,
+/turf/open/floor/rogue/cobblerock,
+/area/rogue/under/cave/besieged_castle)
+"eU" = (
+/obj/structure/fluff/railing/border,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/besieged_castle)
+"eV" = (
+/mob/living/carbon/human/species/goblin/npc/ambush,
+/turf/open/floor/rogue/cobblerock,
+/area/rogue/under/cave/besieged_castle)
+"eW" = (
+/obj/effect/decal/cleanable/blood/gibs/old,
+/mob/living/carbon/human/species/orc/npc/marauder,
+/turf/open/floor/rogue/cobblerock,
+/area/rogue/under/cave/besieged_castle)
+"eX" = (
+/obj/item/alch/bonemeal,
+/obj/structure/fluff/railing/border{
+	dir = 4
+	},
+/turf/open/floor/rogue/metal,
+/area/rogue/under/cave/besieged_castle)
+"eY" = (
+/obj/structure/fluff/railing/border{
+	dir = 4
+	},
+/turf/open/floor/rogue/metal,
+/area/rogue/under/cave/besieged_castle)
+"eZ" = (
+/obj/item/alch/bone,
+/obj/structure/fluff/railing/border{
+	dir = 4
+	},
+/turf/open/floor/rogue/metal,
+/area/rogue/under/cave/besieged_castle)
+"fa" = (
+/obj/structure/fluff/railing/border{
+	dir = 4
+	},
+/obj/item/ammo_casing/caseless/rogue/arrow,
+/turf/open/floor/rogue/metal,
+/area/rogue/under/cave/besieged_castle)
+"fb" = (
+/obj/effect/decal/cleanable/blood,
+/obj/effect/decal/cleanable/blood,
+/obj/structure/fluff/railing/border{
+	dir = 4
+	},
+/turf/open/floor/rogue/metal,
+/area/rogue/under/cave/besieged_castle)
+"fc" = (
+/obj/item/ammo_casing/caseless/rogue/arrow,
+/obj/structure/fluff/railing/border{
+	dir = 4
+	},
+/turf/open/floor/rogue/metal,
+/area/rogue/under/cave/besieged_castle)
+"fd" = (
+/obj/item/flashlight/flare/torch,
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/besieged_castle)
+"fe" = (
+/obj/structure/fluff/railing/fence{
+	dir = 8
+	},
+/obj/structure/fluff/railing/fence,
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/besieged_castle)
+"ff" = (
+/obj/structure/winch{
+	gid = "FireGate3";
+	redstone_id = "FireGate3"
+	},
+/turf/open/floor/rogue/cobblerock,
+/area/rogue/under/cave/besieged_castle)
+"fg" = (
+/obj/effect/decal/cleanable/blood,
+/obj/machinery/light/rogue/firebowl/church,
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/besieged_castle)
+"fh" = (
+/obj/structure/fluff/railing/fence,
+/turf/open/floor/rogue/cobblerock,
+/area/rogue/under/cave/besieged_castle)
+"fi" = (
+/obj/item/chair/rogue,
+/turf/open/floor/rogue/churchmarble,
+/area/rogue/under/cave/besieged_castle)
+"fj" = (
+/obj/structure/fluff/railing/border,
+/turf/open/floor/rogue/cobblerock,
+/area/rogue/under/cave/besieged_castle)
+"fk" = (
+/obj/structure/stairs/stone{
+	dir = 4
+	},
+/turf/open/floor/rogue/cobblerock,
+/area/rogue/under/cave/besieged_castle)
+"fl" = (
+/obj/structure/fermentation_keg,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/besieged_castle)
+"fm" = (
+/obj/effect/decal/cleanable/blood,
+/obj/effect/decal/cleanable/blood/gibs/up,
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/besieged_castle)
+"fn" = (
+/obj/structure/fluff/nest,
+/obj/item/natural/rock,
+/obj/item/natural/wood/plank,
+/turf/open/floor/rogue/wood/nosmooth,
+/area/rogue/under/cave/besieged_castle)
+"fo" = (
+/turf/open/floor/rogue/wood/nosmooth,
+/area/rogue/under/cave/besieged_castle)
+"fp" = (
+/obj/structure/fluff/nest,
+/turf/open/floor/rogue/wood/nosmooth,
+/area/rogue/under/cave/besieged_castle)
+"fq" = (
+/obj/item/natural/wood/plank,
+/turf/open/floor/rogue/wood/nosmooth,
+/area/rogue/under/cave/besieged_castle)
+"fr" = (
+/obj/structure/fluff/walldeco/rpainting/forest{
+	pixel_x = 0;
+	pixel_y = 33
+	},
+/turf/open/floor/rogue/churchmarble,
+/area/rogue/under/cave/besieged_castle)
+"fs" = (
+/obj/structure/fluff/railing/border{
+	dir = 8
+	},
+/mob/living/carbon/human/species/skeleton/npc/archer,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/besieged_castle)
+"ft" = (
+/obj/item/paper{
+	pixel_x = 60;
+	pixel_y = -10;
+	name = "Stableboy's Scribbles";
+	desc = "parchment with scribblings of barely legible letters, it says something about buried treasure in a bush nearby."
+	},
+/turf/open/floor/rogue/wood/nosmooth,
+/area/rogue/under/cave/besieged_castle)
+"fu" = (
+/obj/structure/fluff/nest,
+/obj/item/natural/rock,
+/turf/open/floor/rogue/wood/nosmooth,
+/area/rogue/under/cave/besieged_castle)
+"fv" = (
+/obj/machinery/light/rogue/candle/blue,
+/obj/structure/chair/bench/couchablack,
+/turf/open/floor/rogue/churchmarble,
+/area/rogue/under/cave/besieged_castle)
+"fw" = (
+/obj/structure/table/vtable,
+/turf/open/floor/rogue/churchmarble,
+/area/rogue/under/cave/besieged_castle)
+"fx" = (
+/obj/effect/decal/remains/human,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/besieged_castle)
+"fy" = (
+/obj/structure/stairs/stone,
+/turf/open/floor/rogue/herringbone,
+/area/rogue/under/cave/besieged_castle)
+"fz" = (
+/obj/effect/decal/cleanable/blood,
+/obj/effect/decal/cleanable/blood,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/besieged_castle)
+"fA" = (
+/obj/effect/decal/cleanable/blood,
+/turf/closed/mineral/rogue/bedrock,
+/area/rogue/under/cave/besieged_castle)
+"fB" = (
+/obj/structure/bed/rogue/inn/wool,
+/obj/item/bedsheet/rogue/pelt,
+/turf/open/floor/rogue/twig,
+/area/rogue/under/cave/besieged_castle)
+"fC" = (
+/obj/item/natural/rock,
+/turf/open/floor/rogue/wood/nosmooth,
+/area/rogue/under/cave/besieged_castle)
+"fD" = (
+/obj/structure/chair/bench/couchablack/r,
+/turf/open/floor/rogue/churchmarble,
+/area/rogue/under/cave/besieged_castle)
+"fE" = (
+/obj/structure/table/vtable/v2,
+/obj/structure/fluff/walldeco/rpainting/crown{
+	pixel_x = 32;
+	pixel_y = 0
+	},
+/turf/open/floor/rogue/churchmarble,
+/area/rogue/under/cave/besieged_castle)
+"fF" = (
+/obj/structure/fluff/railing/border{
+	dir = 8
+	},
+/obj/structure/fluff/railing/border{
+	dir = 1
+	},
+/obj/structure/fluff/railing/border{
+	dir = 9
+	},
+/obj/structure/flora/ausbushes/lavendergrass,
+/obj/structure/flora/ausbushes/fullgrass,
+/obj/structure/flora/roguegrass/bush,
+/turf/open/floor/rogue/grassred,
+/area/rogue/under/cave/besieged_castle)
+"fG" = (
+/obj/item/natural/stone,
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/besieged_castle)
+"fH" = (
+/obj/structure/bed/rogue/shit,
+/turf/open/floor/rogue/wood/nosmooth,
+/area/rogue/under/cave/besieged_castle)
+"fI" = (
+/obj/structure/fermentation_keg,
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/besieged_castle)
+"fJ" = (
+/obj/structure/fermentation_keg,
+/turf/open/floor/rogue/cobblerock,
+/area/rogue/under/cave/besieged_castle)
+"fK" = (
+/obj/item/natural/stone,
+/obj/item/natural/rock,
+/turf/open/floor/rogue/cobblerock,
+/area/rogue/under/cave/besieged_castle)
+"fL" = (
+/obj/structure/mineral_door/wood/deadbolt,
+/turf/open/floor/rogue/wood/nosmooth,
+/area/rogue/under/cave/besieged_castle)
+"fM" = (
+/obj/structure/bookcase,
+/turf/open/floor/rogue/tile/masonic/inverted,
+/area/rogue/under/cave/besieged_castle)
+"fN" = (
+/turf/open/floor/carpet/red,
+/area/rogue/under/cave/besieged_castle)
+"fO" = (
+/obj/effect/decal/cleanable/blood,
+/turf/open/floor/carpet/red,
+/area/rogue/under/cave/besieged_castle)
+"fP" = (
+/obj/structure/closet/crate/chest,
+/turf/open/floor/rogue/tile/masonic/inverted,
+/area/rogue/under/cave/besieged_castle)
+"fQ" = (
+/obj/structure/rack/rogue/shelf/biggest,
+/turf/open/floor/rogue/herringbone,
+/area/rogue/under/cave/besieged_castle)
+"fR" = (
+/obj/structure/bed/rogue/inn/hay,
+/turf/open/floor/rogue/herringbone,
+/area/rogue/under/cave/besieged_castle)
+"fS" = (
+/obj/structure/spider/stickyweb,
+/obj/structure/bed/rogue/inn/hay,
+/turf/open/floor/rogue/herringbone,
+/area/rogue/under/cave/besieged_castle)
+"fT" = (
+/obj/item/natural/stone,
+/mob/living/carbon/human/species/goblin/npc/ambush/cave,
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/besieged_castle)
+"fU" = (
+/obj/structure/flora/roguegrass/bush/westleach,
+/obj/item/natural/rock,
+/turf/open/floor/rogue/grassred,
+/area/rogue/under/cave/besieged_castle)
+"fV" = (
+/obj/structure/roguewindow/stained/silver,
+/obj/structure/bars,
+/turf/open/floor/rogue/tile/masonic/inverted,
+/area/rogue/under/cave/besieged_castle)
+"fW" = (
+/obj/structure/bookcase/random,
+/turf/open/floor/rogue/tile/masonic/inverted,
+/area/rogue/under/cave/besieged_castle)
+"fX" = (
+/mob/living/carbon/human/species/orc/npc/footsoldier,
+/turf/open/floor/carpet/red,
+/area/rogue/under/cave/besieged_castle)
+"fY" = (
+/obj/structure/table/vtable,
+/turf/open/floor/carpet/red,
+/area/rogue/under/cave/besieged_castle)
+"fZ" = (
+/obj/item/chair/wood,
+/turf/open/floor/carpet/red,
+/area/rogue/under/cave/besieged_castle)
+"ga" = (
+/turf/open/floor/rogue/tile/masonic/inverted,
+/area/rogue/under/cave/besieged_castle)
+"gb" = (
+/obj/structure/closet/crate/chest/crate,
+/obj/machinery/light/rogue/candle,
+/turf/open/floor/rogue/herringbone,
+/area/rogue/under/cave/besieged_castle)
+"gc" = (
+/obj/item/natural/rock,
+/obj/item/natural/stone,
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/besieged_castle)
+"gd" = (
+/obj/item/natural/rock,
+/turf/open/floor/rogue/cobblerock,
+/area/rogue/under/cave/besieged_castle)
+"ge" = (
+/obj/item/natural/rock,
+/turf/open/floor/rogue/grassred,
+/area/rogue/under/cave/besieged_castle)
+"gf" = (
+/mob/living/simple_animal/hostile/retaliate/rogue/saiga,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/besieged_castle)
+"gg" = (
+/obj/structure/bookcase,
+/obj/structure/spider/stickyweb,
+/turf/open/floor/rogue/tile/masonic/inverted,
+/area/rogue/under/cave/besieged_castle)
+"gh" = (
+/obj/item/chair/rogue,
+/turf/open/floor/carpet/red,
+/area/rogue/under/cave/besieged_castle)
+"gi" = (
+/obj/structure/table/vtable/v2,
+/turf/open/floor/carpet/red,
+/area/rogue/under/cave/besieged_castle)
+"gj" = (
+/obj/effect/decal/remains/human,
+/turf/open/floor/rogue/herringbone,
+/area/rogue/under/cave/besieged_castle)
+"gk" = (
+/obj/item/natural/stone,
+/obj/item/natural/rock,
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/besieged_castle)
+"gl" = (
+/obj/machinery/light/rogue/candle,
+/turf/open/floor/rogue/herringbone,
+/area/rogue/under/cave/besieged_castle)
+"gm" = (
+/obj/effect/decal/remains/human,
+/obj/effect/decal/cleanable/blood,
+/turf/open/floor/rogue/herringbone,
+/area/rogue/under/cave/besieged_castle)
+"gn" = (
+/obj/item/natural/stone,
+/turf/open/floor/rogue/cobblerock,
+/area/rogue/under/cave/besieged_castle)
+"go" = (
+/obj/item/chair/stool/bar/rogue,
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/besieged_castle)
+"gp" = (
+/obj/item/natural/rock,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/besieged_castle)
+"gq" = (
+/obj/structure/roguewindow/stained/silver,
+/obj/structure/bars,
+/obj/machinery/light/rogue/candle,
+/turf/open/floor/rogue/tile/masonic/inverted,
+/area/rogue/under/cave/besieged_castle)
+"gr" = (
+/obj/effect/decal/cleanable/blood/gibs/body,
+/obj/effect/decal/cleanable/blood,
+/turf/open/floor/rogue/herringbone,
+/area/rogue/under/cave/besieged_castle)
+"gs" = (
+/obj/effect/decal/cleanable/blood,
+/obj/structure/bed/rogue/inn/hay,
+/turf/open/floor/rogue/herringbone,
+/area/rogue/under/cave/besieged_castle)
+"gt" = (
+/obj/item/natural/rock,
+/obj/item/natural/stone,
+/turf/open/floor/rogue/cobblerock,
+/area/rogue/under/cave/besieged_castle)
+"gu" = (
+/mob/living/carbon/human/species/goblin/npc/ambush/cave,
+/turf/open/floor/rogue/twig,
+/area/rogue/under/cave/besieged_castle)
+"gv" = (
+/obj/structure/flora/roguegrass/bush,
+/obj/machinery/light/rogue/candle,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/besieged_castle)
+"gw" = (
+/mob/living/carbon/human/species/goblin/npc/ambush/cave,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/besieged_castle)
+"gx" = (
+/obj/structure/roguewindow/stained/silver,
+/obj/structure/bars,
+/turf/open/floor/rogue/herringbone,
+/area/rogue/under/cave/besieged_castle)
+"gy" = (
+/obj/item/natural/stone,
+/obj/structure/rack/rogue/shelf/biggest,
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/besieged_castle)
+"gz" = (
+/obj/item/natural/stone,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/besieged_castle)
+"gA" = (
+/obj/item/natural/rock,
+/obj/structure/rack/rogue/shelf/biggest,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/besieged_castle)
+"gB" = (
+/obj/machinery/light/rogue/oven,
+/turf/open/floor/rogue/tile/checker,
+/area/rogue/under/cave/besieged_castle)
+"gC" = (
+/obj/structure/table/wood,
+/obj/item/reagent_containers/glass/cup,
+/turf/open/floor/rogue/tile/checker,
+/area/rogue/under/cave/besieged_castle)
+"gD" = (
+/obj/structure/table/wood/crafted,
+/obj/item/cooking/platter/copper,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/besieged_castle)
+"gE" = (
+/obj/structure/chair/stool/rogue,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/besieged_castle)
+"gF" = (
+/obj/structure/table/wood/crafted,
+/obj/item/reagent_containers/glass/cup,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/besieged_castle)
+"gG" = (
+/obj/structure/table/wood/crafted,
+/obj/item/reagent_containers/food/snacks/rogue/raisins,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/besieged_castle)
+"gH" = (
+/obj/item/natural/rock,
+/obj/structure/rack/rogue/shelf/big,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/besieged_castle)
+"gI" = (
+/obj/item/roguebin/water/gross,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/besieged_castle)
+"gJ" = (
+/obj/effect/decal/cleanable/blood,
+/turf/open/floor/rogue/tile/checker,
+/area/rogue/under/cave/besieged_castle)
+"gK" = (
+/obj/structure/table/wood/crafted,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/besieged_castle)
+"gL" = (
+/obj/item/chair/stool/bar/rogue,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/besieged_castle)
+"gM" = (
+/obj/effect/decal/cleanable/blood,
+/obj/effect/decal/cleanable/blood,
+/mob/living/carbon/human/species/goblin/npc/ambush/cave,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/besieged_castle)
+"gN" = (
+/obj/item/chair/stool/bar/rogue,
+/obj/item/reagent_containers/glass/cup/wooden,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/besieged_castle)
+"gO" = (
+/obj/structure/rack/rogue/shelf/big,
+/obj/machinery/light/rogue/candle,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/besieged_castle)
+"gP" = (
+/obj/item/roguebin/water,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/besieged_castle)
+"gQ" = (
+/obj/structure/table/wood,
+/obj/item/millstone,
+/turf/open/floor/rogue/tile/checker,
+/area/rogue/under/cave/besieged_castle)
+"gR" = (
+/obj/item/cooking/platter/copper,
+/obj/effect/decal/cleanable/blood,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/besieged_castle)
+"gS" = (
+/obj/item/natural/rock,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/besieged_castle)
+"gT" = (
+/obj/item/natural/rock,
+/mob/living/carbon/human/species/goblin/npc/ambush/cave,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/besieged_castle)
+"gU" = (
+/obj/item/cooking/platter/copper,
+/obj/effect/decal/cleanable/blood,
+/turf/open/floor/rogue/tile/checker,
+/area/rogue/under/cave/besieged_castle)
+"gV" = (
+/obj/structure/table/wood/crafted,
+/obj/item/reagent_containers/glass/cup/wooden,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/besieged_castle)
+"gW" = (
+/obj/structure/chair/stool/rogue,
+/obj/effect/decal/remains/human,
+/obj/effect/decal/cleanable/blood,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/besieged_castle)
+"gX" = (
+/obj/effect/decal/cleanable/blood,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/besieged_castle)
+"gY" = (
+/obj/item/reagent_containers/glass/cup/wooden,
+/obj/structure/stairs/stone{
+	dir = 4
+	},
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/besieged_castle)
+"gZ" = (
+/obj/structure/bars,
+/obj/machinery/light/rogue/candle,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/besieged_castle)
+"ha" = (
+/obj/structure/bars,
+/obj/effect/decal/cleanable/blood,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/besieged_castle)
+"hb" = (
+/obj/structure/fluff/nest,
+/mob/living/carbon/human/species/goblin/npc/ambush/cave,
+/turf/open/floor/rogue/twig,
+/area/rogue/under/cave/besieged_castle)
+"hc" = (
+/obj/effect/decal/remains/human,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/besieged_castle)
+"hd" = (
+/obj/item/cooking/platter/copper,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/besieged_castle)
+"he" = (
+/obj/structure/flora/roguegrass/bush/westleach,
+/obj/structure/flora/roguegrass/bush/westleach,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/besieged_castle)
+"hf" = (
+/obj/item/rope/chain,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/besieged_castle)
+"hg" = (
+/obj/item/chair/rogue,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/besieged_castle)
+"hh" = (
+/obj/structure/fermentation_keg/random/water,
+/obj/machinery/light/rogue/candle,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/besieged_castle)
+"hi" = (
+/obj/structure/fermentation_keg/random/water,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/besieged_castle)
+"hj" = (
+/obj/structure/fermentation_keg/random/beer,
+/obj/effect/decal/cleanable/blood,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/besieged_castle)
+"hk" = (
+/mob/living/carbon/human/species/goblin/npc/ambush/cave,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/besieged_castle)
+"hl" = (
+/obj/structure/fluff/walldeco/chains,
+/obj/effect/decal/remains/human,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/besieged_castle)
+"hm" = (
+/obj/effect/decal/cleanable/blood,
+/mob/living/carbon/human/species/goblin/npc/ambush/cave,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/besieged_castle)
+"hn" = (
+/obj/structure/fluff/walldeco/chains,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/besieged_castle)
+"ho" = (
+/obj/item/rope/chain,
+/obj/structure/trap/shock,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/besieged_castle)
+"hp" = (
+/obj/structure/trap/shock,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/besieged_castle)
+"hq" = (
+/obj/structure/closet/crate/roguecloset/crafted,
+/turf/open/floor/rogue/tile/masonic/spiral,
+/area/rogue/under/cave/besieged_castle)
+"hr" = (
+/turf/open/floor/rogue/tile/masonic/spiral,
+/area/rogue/under/cave/besieged_castle)
+"hs" = (
+/obj/machinery/light/rogue/campfire/fireplace{
+	pixel_y = 0;
+	pixel_x = -32
+	},
+/turf/open/floor/rogue/tile/masonic/spiral,
+/area/rogue/under/cave/besieged_castle)
+"ht" = (
+/obj/structure/table/wood,
+/obj/item/paper{
+	pixel_x = 10;
+	pixel_y = 3
+	},
+/turf/open/floor/rogue/tile/masonic/spiral,
+/area/rogue/under/cave/besieged_castle)
+"hu" = (
+/obj/structure/bookcase,
+/turf/open/floor/rogue/tile/masonic/single,
+/area/rogue/under/cave/besieged_castle)
+"hv" = (
+/obj/structure/table/wood,
+/turf/open/floor/rogue/tile/masonic/single,
+/area/rogue/under/cave/besieged_castle)
+"hw" = (
+/obj/structure/table/wood,
+/obj/structure/fluff/walldeco/painting/seraphina{
+	pixel_x = -32;
+	pixel_y = 0
+	},
+/turf/open/floor/rogue/tile/masonic/single,
+/area/rogue/under/cave/besieged_castle)
+"hx" = (
+/obj/structure/closet/crate/chest/neu_fancy,
+/turf/open/floor/rogue/tile/masonic/single,
+/area/rogue/under/cave/besieged_castle)
+"hy" = (
+/obj/structure/closet/crate/chest,
+/turf/open/floor/rogue/tile/masonic/spiral,
+/area/rogue/under/cave/besieged_castle)
+"hz" = (
+/obj/effect/decal/cleanable/blood,
+/turf/open/floor/rogue/tile/masonic/spiral,
+/area/rogue/under/cave/besieged_castle)
+"hA" = (
+/obj/structure/trap/fire,
+/turf/open/floor/rogue/tile/masonic/spiral,
+/area/rogue/under/cave/besieged_castle)
+"hB" = (
+/obj/structure/stairs/stone{
+	dir = 1
+	},
+/turf/open/floor/rogue/ruinedwood/spiral,
+/area/rogue/under/cave/besieged_castle)
+"hC" = (
+/turf/open/transparent/openspace,
+/area/rogue/under/cave/besieged_castle)
+"hD" = (
+/obj/structure/fluff/railing/border{
+	dir = 1
+	},
+/turf/open/floor/rogue/ruinedwood/spiral,
+/area/rogue/under/cave/besieged_castle)
+"hE" = (
+/obj/structure/fluff/walldeco/painting{
+	pixel_x = -32;
+	pixel_y = 1
+	},
+/turf/open/floor/rogue/ruinedwood/spiral,
+/area/rogue/under/cave/besieged_castle)
+"hF" = (
+/obj/structure/trap/wall_projectile,
+/turf/open/floor/rogue/ruinedwood/spiral,
+/area/rogue/under/cave/besieged_castle)
+"hG" = (
+/obj/structure/fluff/walldeco/painting/queen{
+	pixel_x = -32;
+	pixel_y = 0
+	},
+/obj/structure/trap/wall_projectile,
+/turf/open/floor/rogue/ruinedwood/spiral,
+/area/rogue/under/cave/besieged_castle)
+"hH" = (
+/mob/living/carbon/human/species/skeleton/npc/hardspread,
+/turf/open/floor/rogue/tile/masonic/spiral,
+/area/rogue/under/cave/besieged_castle)
+"hI" = (
+/obj/item/paper{
+	pixel_x = 7;
+	pixel_y = -4
+	},
+/obj/item/natural/feather{
+	pixel_x = -6;
+	pixel_y = 4
+	},
+/turf/open/floor/rogue/tile/masonic/spiral,
+/area/rogue/under/cave/besieged_castle)
+"hJ" = (
+/obj/structure/table/vtable,
+/obj/item/paper{
+	pixel_x = 6;
+	pixel_y = 0
+	},
+/obj/item/paper{
+	pixel_x = 2;
+	pixel_y = 11
+	},
+/turf/open/floor/rogue/tile/masonic/spiral,
+/area/rogue/under/cave/besieged_castle)
+"hK" = (
+/obj/structure/bookcase/random/archive,
+/turf/open/floor/rogue/tile/masonic/single,
+/area/rogue/under/cave/besieged_castle)
+"hL" = (
+/obj/effect/decal/cleanable/sigil/NW,
+/obj/effect/decal/cleanable/blood/gibs/limb,
+/turf/open/floor/rogue/tile/masonic/single,
+/area/rogue/under/cave/besieged_castle)
+"hM" = (
+/obj/effect/decal/cleanable/sigil/W,
+/obj/effect/decal/cleanable/blood,
+/turf/open/floor/rogue/tile/masonic/single,
+/area/rogue/under/cave/besieged_castle)
+"hN" = (
+/obj/effect/decal/cleanable/sigil/SW,
+/turf/open/floor/rogue/tile/masonic/single,
+/area/rogue/under/cave/besieged_castle)
+"hO" = (
+/obj/effect/decal/cleanable/blood,
+/turf/open/floor/rogue/tile/masonic/single,
+/area/rogue/under/cave/besieged_castle)
+"hP" = (
+/obj/machinery/light/rogue/candle/blue,
+/obj/effect/decal/cleanable/blood,
+/turf/open/floor/rogue/tile/masonic/spiral,
+/area/rogue/under/cave/besieged_castle)
+"hQ" = (
+/obj/structure/fluff/railing/border,
+/obj/structure/trap/fire,
+/turf/open/floor/rogue/tile/masonic/spiral,
+/area/rogue/under/cave/besieged_castle)
+"hR" = (
+/obj/structure/stairs/stone{
+	dir = 8
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/besieged_castle)
+"hS" = (
+/obj/structure/mineral_door/bars,
+/obj/structure/trap/saw_blades,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/besieged_castle)
+"hT" = (
+/obj/item/paper{
+	pixel_x = 0;
+	pixel_y = -12
+	},
+/turf/open/floor/rogue/tile/masonic/spiral,
+/area/rogue/under/cave/besieged_castle)
+"hU" = (
+/obj/structure/table/vtable/v2,
+/obj/item/paper{
+	pixel_x = -7;
+	pixel_y = 8
+	},
+/turf/open/floor/rogue/tile/masonic/spiral,
+/area/rogue/under/cave/besieged_castle)
+"hV" = (
+/obj/structure/bed/rogue/inn/double,
+/obj/item/bedsheet/rogue/fabric_double,
+/obj/machinery/light/rogue/candle/blue,
+/turf/open/floor/rogue/tile/masonic/single,
+/area/rogue/under/cave/besieged_castle)
+"hW" = (
+/obj/effect/decal/cleanable/sigil/N,
+/obj/effect/decal/cleanable/blood,
+/turf/open/floor/rogue/tile/masonic/single,
+/area/rogue/under/cave/besieged_castle)
+"hX" = (
+/obj/effect/decal/cleanable/sigil,
+/obj/structure/table/optable,
+/obj/effect/decal/cleanable/blood,
+/turf/open/floor/rogue/tile/masonic/single,
+/area/rogue/under/cave/besieged_castle)
+"hY" = (
+/obj/effect/decal/cleanable/sigil/S,
+/obj/effect/decal/cleanable/blood,
+/obj/effect/decal/cleanable/blood/gibs/old,
+/turf/open/floor/rogue/tile/masonic/single,
+/area/rogue/under/cave/besieged_castle)
+"hZ" = (
+/obj/structure/fluff/walldeco/rpainting/crown{
+	pixel_x = -32;
+	pixel_y = 1
+	},
+/turf/open/floor/rogue/tile/masonic/spiral,
+/area/rogue/under/cave/besieged_castle)
+"ia" = (
+/obj/structure/fluff/railing/border,
+/turf/open/floor/rogue/tile/masonic/spiral,
+/area/rogue/under/cave/besieged_castle)
+"ib" = (
+/obj/structure/rack/rogue/shelf/biggest,
+/turf/open/floor/rogue/ruinedwood/spiral,
+/area/rogue/under/cave/besieged_castle)
+"ic" = (
+/obj/structure/fluff/railing/border{
+	dir = 10
+	},
+/obj/machinery/light/rogue/candle,
+/turf/open/floor/rogue/ruinedwood/spiral,
+/area/rogue/under/cave/besieged_castle)
+"id" = (
+/obj/structure/fluff/railing/border{
+	dir = 8
+	},
+/obj/structure/trap/curse/hidden,
+/turf/open/floor/rogue/ruinedwood/spiral,
+/area/rogue/under/cave/besieged_castle)
+"ie" = (
+/obj/structure/fluff/railing/border{
+	dir = 9
+	},
+/turf/open/floor/rogue/ruinedwood/spiral,
+/area/rogue/under/cave/besieged_castle)
+"if" = (
+/obj/structure/table/wood,
+/turf/open/floor/rogue/tile/masonic/spiral,
+/area/rogue/under/cave/besieged_castle)
+"ig" = (
+/obj/structure/closet/crate/drawer/inn,
+/turf/open/floor/rogue/tile/masonic/single,
+/area/rogue/under/cave/besieged_castle)
+"ih" = (
+/obj/effect/decal/cleanable/sigil/NE,
+/mob/living/simple_animal/hostile/retaliate/rogue/bigrat,
+/turf/open/floor/rogue/tile/masonic/single,
+/area/rogue/under/cave/besieged_castle)
+"ii" = (
+/obj/effect/decal/cleanable/sigil/E,
+/turf/open/floor/rogue/tile/masonic/single,
+/area/rogue/under/cave/besieged_castle)
+"ij" = (
+/obj/effect/decal/cleanable/sigil/SE,
+/turf/open/floor/rogue/tile/masonic/single,
+/area/rogue/under/cave/besieged_castle)
+"ik" = (
+/obj/effect/decal/cleanable/blood,
+/obj/effect/decal/cleanable/blood/gibs/up,
+/obj/effect/decal/cleanable/blood/tracks,
+/turf/open/floor/rogue/tile/masonic/single,
+/area/rogue/under/cave/besieged_castle)
+"il" = (
+/obj/structure/mineral_door/wood/violet,
+/obj/effect/decal/cleanable/blood/tracks,
+/turf/open/floor/rogue/tile/masonic/single,
+/area/rogue/under/cave/besieged_castle)
+"im" = (
+/obj/effect/decal/cleanable/blood/tracks,
+/turf/open/floor/rogue/tile/masonic/spiral,
+/area/rogue/under/cave/besieged_castle)
+"in" = (
+/obj/structure/fluff/railing/border{
+	dir = 10
+	},
+/obj/effect/decal/cleanable/blood,
+/turf/open/floor/rogue/tile/masonic/spiral,
+/area/rogue/under/cave/besieged_castle)
+"io" = (
+/obj/structure/fluff/railing/border{
+	dir = 8
+	},
+/turf/open/floor/rogue/tile/masonic/spiral,
+/area/rogue/under/cave/besieged_castle)
+"ip" = (
+/obj/structure/fluff/railing/border{
+	dir = 8
+	},
+/obj/structure/trap/fire,
+/turf/open/floor/rogue/tile/masonic/spiral,
+/area/rogue/under/cave/besieged_castle)
+"iq" = (
+/obj/item/ammo_casing/caseless/rogue/arrow,
+/turf/open/floor/rogue/ruinedwood/spiral,
+/area/rogue/under/cave/besieged_castle)
+"ir" = (
+/mob/living/carbon/human/species/skeleton/npc/hardspread,
+/turf/open/floor/carpet/red,
+/area/rogue/under/cave/besieged_castle)
+"is" = (
+/obj/structure/closet/crate/drawer,
+/turf/open/floor/rogue/tile/masonic/spiral,
+/area/rogue/under/cave/besieged_castle)
+"it" = (
+/obj/structure/bed/rogue/inn,
+/obj/item/bedsheet/rogue/fabric,
+/turf/open/floor/rogue/tile/masonic/spiral,
+/area/rogue/under/cave/besieged_castle)
+"iu" = (
+/obj/structure/easel,
+/turf/open/floor/rogue/tile/masonic/spiral,
+/area/rogue/under/cave/besieged_castle)
+"iv" = (
+/obj/structure/bookcase/random/nonfiction,
+/turf/open/floor/rogue/tile/masonic/single,
+/area/rogue/under/cave/besieged_castle)
+"iw" = (
+/obj/effect/decal/cleanable/blood/gibs/body,
+/obj/effect/decal/cleanable/blood,
+/turf/open/floor/rogue/tile/masonic/single,
+/area/rogue/under/cave/besieged_castle)
+"ix" = (
+/obj/structure/bookcase/random/religion,
+/turf/open/floor/rogue/tile/masonic/single,
+/area/rogue/under/cave/besieged_castle)
+"iy" = (
+/obj/structure/bookcase,
+/turf/open/floor/rogue/tile/masonic/spiral,
+/area/rogue/under/cave/besieged_castle)
+"iz" = (
+/obj/structure/table/wood{
+	icon_state = "largetable";
+	dir = 9
+	},
+/turf/open/floor/rogue/tile/masonic/spiral,
+/area/rogue/under/cave/besieged_castle)
+"iA" = (
+/obj/structure/table/wood{
+	icon_state = "largetable";
+	dir = 10
+	},
+/turf/open/floor/rogue/tile/masonic/spiral,
+/area/rogue/under/cave/besieged_castle)
+"iB" = (
+/obj/structure/bookcase/random,
+/turf/open/floor/rogue/tile/masonic/spiral,
+/area/rogue/under/cave/besieged_castle)
+"iC" = (
+/obj/item/ammo_casing/caseless/rogue/arrow,
+/obj/structure/rack/rogue/shelf/big,
+/turf/open/floor/rogue/ruinedwood/spiral,
+/area/rogue/under/cave/besieged_castle)
+"iD" = (
+/obj/structure/fluff/railing/border{
+	dir = 6
+	},
+/turf/open/floor/rogue/ruinedwood/spiral,
+/area/rogue/under/cave/besieged_castle)
+"iE" = (
+/obj/structure/fluff/railing/border{
+	dir = 4
+	},
+/turf/open/floor/rogue/ruinedwood/spiral,
+/area/rogue/under/cave/besieged_castle)
+"iF" = (
+/turf/closed/wall/mineral/rogue/stone/window,
+/area/rogue/under/cave/besieged_castle)
+"iG" = (
+/obj/structure/trap/wall_projectile{
+	dir = 1
+	},
+/turf/open/floor/rogue/ruinedwood/spiral,
+/area/rogue/under/cave/besieged_castle)
+"iH" = (
+/obj/structure/chair/wood/rogue/chair3{
+	dir = 4
+	},
+/turf/open/floor/carpet/red,
+/area/rogue/under/cave/besieged_castle)
+"iI" = (
+/obj/structure/table/church,
+/obj/item/candle/lit{
+	pixel_x = 2;
+	pixel_y = 4
+	},
+/obj/item/candle/lit{
+	pixel_x = 8;
+	pixel_y = 4
+	},
+/turf/open/floor/rogue/ruinedwood/spiral,
+/area/rogue/under/cave/besieged_castle)
+"iJ" = (
+/obj/structure/roguewindow/stained/silver,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/besieged_castle)
+"iK" = (
+/obj/structure/mineral_door/wood/violet,
+/obj/machinery/light/rogue/candle,
+/turf/open/floor/rogue/ruinedwood/spiral,
+/area/rogue/under/cave/besieged_castle)
+"iL" = (
+/obj/structure/mineral_door/wood/violet,
+/turf/open/floor/rogue/ruinedwood/spiral,
+/area/rogue/under/cave/besieged_castle)
+"iM" = (
+/obj/structure/rack/rogue/shelf/big,
+/turf/open/floor/rogue/ruinedwood/spiral,
+/area/rogue/under/cave/besieged_castle)
+"iN" = (
+/obj/structure/fluff/railing/border,
+/obj/structure/rack/rogue/shelf/biggest,
+/turf/open/floor/rogue/ruinedwood/spiral,
+/area/rogue/under/cave/besieged_castle)
+"iO" = (
+/obj/structure/stairs/stone,
+/turf/open/floor/rogue/ruinedwood/spiral,
+/area/rogue/under/cave/besieged_castle)
+"iP" = (
+/obj/structure/fluff/walldeco/bigpainting,
+/turf/open/floor/rogue/ruinedwood/spiral,
+/area/rogue/under/cave/besieged_castle)
+"iQ" = (
+/obj/structure/chair/wood/rogue/throne,
+/turf/open/floor/carpet/red,
+/area/rogue/under/cave/besieged_castle)
+"iR" = (
+/obj/structure/table/wood,
+/turf/open/floor/carpet/red,
+/area/rogue/under/cave/besieged_castle)
+"iS" = (
+/obj/structure/table/church/m,
+/obj/item/candle/lit{
+	pixel_x = 5;
+	pixel_y = 4
+	},
+/obj/item/candle/lit{
+	pixel_x = 10;
+	pixel_y = 4
+	},
+/obj/item/candle/lit{
+	pixel_x = 1;
+	pixel_y = 10
+	},
+/obj/item/candle/lit{
+	pixel_x = -5;
+	pixel_y = 8
+	},
+/turf/open/floor/rogue/ruinedwood/spiral,
+/area/rogue/under/cave/besieged_castle)
+"iT" = (
+/obj/structure/fluff/railing/border{
+	dir = 1
+	},
+/obj/structure/fluff/railing/border{
+	dir = 4
+	},
+/obj/structure/fluff/railing/border{
+	dir = 5
+	},
+/turf/open/floor/rogue/ruinedwood/spiral,
+/area/rogue/under/cave/besieged_castle)
+"iU" = (
+/obj/structure/fluff/railing/border,
+/obj/structure/fluff/railing/border{
+	dir = 4
+	},
+/obj/structure/fluff/railing/border{
+	dir = 6
+	},
+/turf/open/floor/rogue/ruinedwood/spiral,
+/area/rogue/under/cave/besieged_castle)
+"iV" = (
+/obj/structure/fluff/railing/border{
+	dir = 4
+	},
+/obj/structure/fluff/railing/border{
+	dir = 1
+	},
+/obj/structure/fluff/railing/border{
+	dir = 5
+	},
+/turf/open/floor/rogue/ruinedwood/spiral,
+/area/rogue/under/cave/besieged_castle)
+"iW" = (
+/obj/structure/bars/pipe,
+/turf/open/transparent/openspace,
+/area/rogue/under/cave/besieged_castle)
+"iX" = (
+/obj/structure/fluff/railing/border{
+	dir = 10
+	},
+/turf/open/floor/rogue/ruinedwood/spiral,
+/area/rogue/under/cave/besieged_castle)
+"iY" = (
+/obj/structure/fluff/railing/border{
+	dir = 8
+	},
+/obj/item/ammo_casing/caseless/rogue/arrow,
+/turf/open/floor/rogue/ruinedwood/spiral,
+/area/rogue/under/cave/besieged_castle)
+"iZ" = (
+/obj/structure/fluff/railing/border{
+	dir = 8
+	},
+/obj/structure/spider/stickyweb,
+/turf/open/floor/rogue/ruinedwood/spiral,
+/area/rogue/under/cave/besieged_castle)
+"ja" = (
+/obj/structure/chair/wood/rogue/chair3{
+	dir = 8
+	},
+/turf/open/floor/carpet/red,
+/area/rogue/under/cave/besieged_castle)
+"jb" = (
+/obj/structure/table/church{
+	dir = 1
+	},
+/obj/item/candle/lit{
+	pixel_x = -1;
+	pixel_y = 4
+	},
+/obj/item/candle/lit{
+	pixel_x = -7;
+	pixel_y = 11
+	},
+/turf/open/floor/rogue/ruinedwood/spiral,
+/area/rogue/under/cave/besieged_castle)
+"jc" = (
+/obj/structure/rack/rogue/shelf/biggest,
+/obj/structure/spider/stickyweb,
+/turf/open/floor/rogue/ruinedwood/spiral,
+/area/rogue/under/cave/besieged_castle)
+"jd" = (
+/mob/living/carbon/human/species/skeleton/npc/mediumspread,
+/turf/open/floor/carpet/red,
+/area/rogue/under/cave/besieged_castle)
+"je" = (
+/obj/structure/bars/pipe{
+	dir = 8
+	},
+/turf/open/transparent/openspace,
+/area/rogue/under/cave/besieged_castle)
+"jf" = (
+/obj/structure/bars/pipe{
+	dir = 10
+	},
+/turf/open/transparent/openspace,
+/area/rogue/under/cave/besieged_castle)
+"jg" = (
+/obj/structure/trap/curse/hidden,
+/turf/open/floor/rogue/ruinedwood/spiral,
+/area/rogue/under/cave/besieged_castle)
+"jh" = (
+/obj/structure/bars/pipe{
+	dir = 5;
+	pixel_x = -2;
+	pixel_y = -17
+	},
+/turf/open/transparent/openspace,
+/area/rogue/under/cave/besieged_castle)
+"ji" = (
+/obj/structure/bars/pipe{
+	dir = 4;
+	pixel_x = -2;
+	pixel_y = -16
+	},
+/turf/open/transparent/openspace,
+/area/rogue/under/cave/besieged_castle)
+"jj" = (
+/obj/structure/bars/pipe{
+	dir = 4;
+	pixel_x = -2;
+	pixel_y = -15
+	},
+/turf/open/transparent/openspace,
+/area/rogue/under/cave/besieged_castle)
+"jk" = (
+/obj/structure/bars/pipe{
+	dir = 4;
+	pixel_x = -2;
+	pixel_y = -14
+	},
+/turf/open/transparent/openspace,
+/area/rogue/under/cave/besieged_castle)
+"jl" = (
+/obj/structure/bars/pipe{
+	dir = 10;
+	pixel_x = 17;
+	pixel_y = 19
+	},
+/turf/open/transparent/openspace,
+/area/rogue/under/cave/besieged_castle)
+"jm" = (
+/obj/structure/mineral_door/bars,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/besieged_castle)
+"jn" = (
+/obj/structure/roguewindow/stained/silver,
+/obj/machinery/light/rogue/candle,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/besieged_castle)
+"jo" = (
+/obj/structure/trap/fire,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/besieged_castle)
+"jp" = (
+/obj/structure/chair/wood,
+/obj/structure/spider/stickyweb,
+/turf/open/floor/rogue/ruinedwood/spiral,
+/area/rogue/under/cave/besieged_castle)
+"jq" = (
+/mob/living/carbon/human/species/skeleton/npc/hardspread,
+/turf/open/floor/rogue/ruinedwood/spiral,
+/area/rogue/under/cave/besieged_castle)
+"jr" = (
+/obj/structure/fluff/railing/border{
+	dir = 4
+	},
+/obj/item/chair/rogue/fancy{
+	dir = 8
+	},
+/turf/open/floor/rogue/ruinedwood/spiral,
+/area/rogue/under/cave/besieged_castle)
+"js" = (
+/obj/structure/fluff/railing/border{
+	dir = 4
+	},
+/obj/structure/table/wood,
+/turf/open/floor/rogue/ruinedwood/spiral,
+/area/rogue/under/cave/besieged_castle)
+"jt" = (
+/obj/structure/fluff/railing/border{
+	dir = 4
+	},
+/obj/structure/chair/wood{
+	dir = 1
+	},
+/turf/open/floor/rogue/ruinedwood/spiral,
+/area/rogue/under/cave/besieged_castle)
+"ju" = (
+/mob/living/carbon/human/species/skeleton/npc/archer,
+/turf/open/floor/rogue/ruinedwood/spiral,
+/area/rogue/under/cave/besieged_castle)
+"jv" = (
+/obj/item/soap,
+/turf/open/transparent/openspace,
+/area/rogue/under/cave/besieged_castle)
+"jw" = (
+/obj/structure/fluff/railing/border{
+	dir = 1
+	},
+/obj/structure/fluff/railing/border{
+	dir = 8
+	},
+/obj/structure/fluff/railing/border{
+	dir = 9
+	},
+/obj/structure/table/wood/fancy/purple{
+	pixel_x = 4;
+	pixel_y = -7
+	},
+/turf/open/floor/rogue/ruinedwood/spiral,
+/area/rogue/under/cave/besieged_castle)
+"jx" = (
+/obj/structure/fluff/railing/border{
+	dir = 8
+	},
+/obj/item/chair/rogue/fancy{
+	dir = 8;
+	pixel_x = 8;
+	pixel_y = -2
+	},
+/turf/open/floor/rogue/ruinedwood/spiral,
+/area/rogue/under/cave/besieged_castle)
+"jy" = (
+/obj/structure/fluff/railing/border{
+	dir = 8
+	},
+/turf/open/floor/rogue/ruinedwood/spiral,
+/area/rogue/under/cave/besieged_castle)
+"jz" = (
+/obj/structure/fluff/railing/border,
+/obj/structure/fluff/railing/border{
+	dir = 8
+	},
+/obj/structure/fluff/railing/border{
+	dir = 10
+	},
+/turf/open/floor/rogue/ruinedwood/spiral,
+/area/rogue/under/cave/besieged_castle)
+"jA" = (
+/obj/structure/fluff/railing/border{
+	dir = 4
+	},
+/obj/structure/fluff/railing/border{
+	dir = 5
+	},
+/obj/structure/spider/stickyweb,
+/turf/open/floor/rogue/ruinedwood/spiral,
+/area/rogue/under/cave/besieged_castle)
+"jB" = (
+/obj/structure/fluff/railing/border,
+/obj/structure/fluff/railing/border{
+	dir = 4
+	},
+/obj/structure/fluff/railing/border{
+	dir = 6
+	},
+/obj/structure/spider/stickyweb,
+/turf/open/floor/rogue/ruinedwood/spiral,
+/area/rogue/under/cave/besieged_castle)
+"jC" = (
+/obj/structure/fluff/railing/border{
+	dir = 1
+	},
+/obj/structure/fluff/railing/border{
+	dir = 8
+	},
+/obj/structure/fluff/railing/border{
+	dir = 9
+	},
+/turf/open/floor/rogue/ruinedwood/spiral,
+/area/rogue/under/cave/besieged_castle)
+"jD" = (
+/obj/structure/trap/chill,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/besieged_castle)
+"jE" = (
+/obj/structure/fluff/railing/border{
+	dir = 6
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/besieged_castle)
+"jF" = (
+/obj/structure/fluff/railing/border{
+	dir = 4
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/besieged_castle)
+"jG" = (
+/obj/structure/fluff/railing/border{
+	dir = 5
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/besieged_castle)
+"jH" = (
+/obj/structure/closet/crate/roguecloset/crafted,
+/obj/machinery/light/rogue/candle,
+/turf/open/floor/rogue/tile/masonic/inverted,
+/area/rogue/under/cave/besieged_castle)
+"jI" = (
+/obj/structure/spider/stickyweb,
+/turf/open/floor/rogue/tile/masonic/inverted,
+/area/rogue/under/cave/besieged_castle)
+"jJ" = (
+/obj/structure/mineral_door/wood/violet,
+/turf/open/floor/rogue/tile/bath,
+/area/rogue/under/cave/besieged_castle)
+"jK" = (
+/obj/item/natural/cloth,
+/turf/open/floor/rogue/tile/bath,
+/area/rogue/under/cave/besieged_castle)
+"jL" = (
+/obj/structure/trap/shock,
+/turf/open/water/bath,
+/area/rogue/under/cave/besieged_castle)
+"jM" = (
+/obj/structure/fluff/railing/border,
+/obj/machinery/light/rogue/candle/blue,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/besieged_castle)
+"jN" = (
+/obj/structure/fluff/railing/border{
+	dir = 1
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/besieged_castle)
+"jO" = (
+/obj/structure/mineral_door/bars,
+/turf/open/floor/rogue/tile/masonic/inverted,
+/area/rogue/under/cave/besieged_castle)
+"jP" = (
+/mob/living/carbon/human/species/skeleton/npc/hardspread,
+/turf/open/floor/rogue/tile/masonic/inverted,
+/area/rogue/under/cave/besieged_castle)
+"jQ" = (
+/obj/structure/fluff/walldeco/bigpainting/lake{
+	pixel_x = 0;
+	pixel_y = 32
+	},
+/turf/open/floor/rogue/tile/bath,
+/area/rogue/under/cave/besieged_castle)
+"jR" = (
+/obj/effect/waterfall,
+/obj/structure/trap/shock,
+/turf/open/water/bath,
+/area/rogue/under/cave/besieged_castle)
+"jS" = (
+/obj/machinery/light/rogue/candle,
+/turf/open/transparent/openspace,
+/area/rogue/under/cave/besieged_castle)
+"jT" = (
+/obj/structure/fluff/railing/border{
+	dir = 4
+	},
+/obj/item/ammo_casing/caseless/rogue/arrow,
+/obj/structure/spider/stickyweb,
+/turf/open/floor/rogue/ruinedwood/spiral,
+/area/rogue/under/cave/besieged_castle)
+"jU" = (
+/obj/structure/fluff/railing/border,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/besieged_castle)
+"jV" = (
+/obj/structure/stairs/stone{
+	dir = 4
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/besieged_castle)
+"jW" = (
+/turf/open/floor/rogue/tile/bath,
+/area/rogue/under/cave/besieged_castle)
+"jX" = (
+/obj/item/natural/cloth,
+/obj/structure/trap/shock,
+/turf/open/water/bath,
+/area/rogue/under/cave/besieged_castle)
+"jY" = (
+/obj/effect/waterfall,
+/obj/item/soap/bath,
+/obj/structure/trap/shock,
+/turf/open/water/bath,
+/area/rogue/under/cave/besieged_castle)
+"jZ" = (
+/obj/structure/bed/rogue/inn/double,
+/obj/item/bedsheet/rogue/fabric_double,
+/obj/structure/fluff/walldeco/painting/queen{
+	pixel_x = 31;
+	pixel_y = 0
+	},
+/turf/open/floor/rogue/tile/masonic/inverted,
+/area/rogue/under/cave/besieged_castle)
+"ka" = (
+/mob/living/carbon/human/species/skeleton/npc/bogguard,
+/turf/open/floor/rogue/tile/masonic/inverted,
+/area/rogue/under/cave/besieged_castle)
+"kb" = (
+/obj/structure/bars/pipe{
+	dir = 9;
+	pixel_x = 19;
+	pixel_y = 0
+	},
+/turf/open/transparent/openspace,
+/area/rogue/under/cave/besieged_castle)
+"kc" = (
+/obj/structure/bars/pipe{
+	dir = 6
+	},
+/turf/open/transparent/openspace,
+/area/rogue/under/cave/besieged_castle)
+"kd" = (
+/obj/structure/rack/rogue/shelf/big,
+/obj/structure/spider/stickyweb,
+/turf/open/floor/rogue/ruinedwood/spiral,
+/area/rogue/under/cave/besieged_castle)
+"ke" = (
+/obj/structure/mineral_door/bars,
+/turf/open/floor/rogue/wood/nosmooth,
+/area/rogue/under/cave/besieged_castle)
+"kf" = (
+/obj/structure/winch{
+	name = "Hearth Gate";
+	gid = "FireGate2";
+	redstone_id = "FireGate2"
+	},
+/turf/open/floor/rogue/ruinedwood/spiral,
+/area/rogue/under/cave/besieged_castle)
+"kg" = (
+/obj/structure/spider/stickyweb,
+/turf/open/floor/rogue/wood/nosmooth,
+/area/rogue/under/cave/besieged_castle)
+"kh" = (
+/obj/structure/bars/pipe{
+	dir = 5;
+	pixel_x = -12;
+	pixel_y = 0
+	},
+/turf/open/transparent/openspace,
+/area/rogue/under/cave/besieged_castle)
+"ki" = (
+/obj/structure/bars/pipe{
+	dir = 4;
+	pixel_x = -12;
+	pixel_y = 0
+	},
+/turf/open/transparent/openspace,
+/area/rogue/under/cave/besieged_castle)
+"kj" = (
+/obj/structure/bars/pipe{
+	dir = 4;
+	pixel_x = -11;
+	pixel_y = 0
+	},
+/turf/open/transparent/openspace,
+/area/rogue/under/cave/besieged_castle)
+"kk" = (
+/obj/structure/chair/bench/coucha,
+/obj/structure/spider/stickyweb,
+/turf/open/floor/carpet/royalblack,
+/area/rogue/under/cave/besieged_castle)
+"kl" = (
+/turf/open/floor/carpet/royalblack,
+/area/rogue/under/cave/besieged_castle)
+"km" = (
+/obj/structure/table/wood/crafted,
+/obj/item/reagent_containers/glass/bottle/rogue/whitewine,
+/turf/open/floor/carpet/royalblack,
+/area/rogue/under/cave/besieged_castle)
+"kn" = (
+/obj/structure/bars/pipe{
+	dir = 1;
+	pixel_y = -8
+	},
+/turf/open/transparent/openspace,
+/area/rogue/under/cave/besieged_castle)
+"ko" = (
+/obj/structure/bars/pipe{
+	dir = 1;
+	pixel_y = -1;
+	pixel_x = -11
+	},
+/turf/open/transparent/openspace,
+/area/rogue/under/cave/besieged_castle)
+"kp" = (
+/obj/structure/chair/bench/coucha/r,
+/turf/open/floor/carpet/royalblack,
+/area/rogue/under/cave/besieged_castle)
+"kq" = (
+/obj/structure/table/wood/crafted,
+/turf/open/floor/carpet/royalblack,
+/area/rogue/under/cave/besieged_castle)
+"kr" = (
+/obj/structure/bars/pipe{
+	dir = 8;
+	pixel_x = 1;
+	pixel_y = 6
+	},
+/turf/open/transparent/openspace,
+/area/rogue/under/cave/besieged_castle)
+"ks" = (
+/obj/structure/bars/pipe{
+	dir = 8;
+	pixel_x = 1;
+	pixel_y = 7
+	},
+/turf/open/transparent/openspace,
+/area/rogue/under/cave/besieged_castle)
+"kt" = (
+/obj/structure/bars/pipe{
+	dir = 8;
+	pixel_x = 1;
+	pixel_y = 8
+	},
+/turf/open/transparent/openspace,
+/area/rogue/under/cave/besieged_castle)
+"ku" = (
+/obj/structure/bars/pipe{
+	dir = 1;
+	pixel_y = -8
+	},
+/obj/structure/bars/pipe{
+	dir = 10;
+	pixel_x = 1;
+	pixel_y = 9
+	},
+/turf/open/transparent/openspace,
+/area/rogue/under/cave/besieged_castle)
+"kv" = (
+/obj/structure/bars/pipe{
+	dir = 1;
+	pixel_y = -1;
+	pixel_x = -13
+	},
+/turf/open/transparent/openspace,
+/area/rogue/under/cave/besieged_castle)
+"kw" = (
+/obj/machinery/light/rogue/candle,
+/turf/open/floor/carpet/royalblack,
+/area/rogue/under/cave/besieged_castle)
+"kx" = (
+/obj/structure/spider/stickyweb,
+/turf/open/floor/carpet/royalblack,
+/area/rogue/under/cave/besieged_castle)
+"ky" = (
+/obj/machinery/light/rogue/chand,
+/turf/open/transparent/openspace,
+/area/rogue/under/cave/besieged_castle)
+"kz" = (
+/obj/structure/bars/pipe{
+	dir = 1;
+	pixel_y = -1;
+	pixel_x = -15
+	},
+/turf/open/transparent/openspace,
+/area/rogue/under/cave/besieged_castle)
+"kA" = (
+/obj/structure/bars/pipe{
+	dir = 8;
+	pixel_x = -2;
+	pixel_y = 0
+	},
+/turf/open/transparent/openspace,
+/area/rogue/under/cave/besieged_castle)
+"kB" = (
+/obj/structure/bars/pipe{
+	pixel_y = 1;
+	dir = 8;
+	pixel_x = -2
+	},
+/turf/open/transparent/openspace,
+/area/rogue/under/cave/besieged_castle)
+"kC" = (
+/obj/structure/bars/pipe{
+	dir = 10;
+	pixel_x = -2;
+	pixel_y = 1
+	},
+/turf/open/transparent/openspace,
+/area/rogue/under/cave/besieged_castle)
+"kD" = (
+/obj/structure/chair/bench/couchablack,
+/turf/open/floor/carpet/royalblack,
+/area/rogue/under/cave/besieged_castle)
+"kE" = (
+/mob/living/carbon/human/species/skeleton/npc/mediumspread,
+/turf/open/floor/carpet/royalblack,
+/area/rogue/under/cave/besieged_castle)
+"kF" = (
+/obj/structure/table/wood/crafted,
+/obj/structure/spider/stickyweb,
+/turf/open/floor/carpet/royalblack,
+/area/rogue/under/cave/besieged_castle)
+"kG" = (
+/obj/structure/bars/pipe{
+	dir = 1;
+	pixel_y = -1;
+	pixel_x = -17
+	},
+/turf/open/transparent/openspace,
+/area/rogue/under/cave/besieged_castle)
+"kH" = (
+/obj/structure/bars/pipe{
+	pixel_x = -3;
+	pixel_y = 2
+	},
+/turf/open/transparent/openspace,
+/area/rogue/under/cave/besieged_castle)
+"kI" = (
+/obj/structure/chair/bench/couchablack/r,
+/turf/open/floor/carpet/royalblack,
+/area/rogue/under/cave/besieged_castle)
+"kJ" = (
+/obj/structure/spider/stickyweb,
+/obj/structure/spider/stickyweb,
+/turf/open/floor/carpet/royalblack,
+/area/rogue/under/cave/besieged_castle)
+"kK" = (
+/obj/structure/bars/pipe{
+	dir = 5;
+	pixel_x = -18;
+	pixel_y = -1
+	},
+/turf/open/transparent/openspace,
+/area/rogue/under/cave/besieged_castle)
+"kL" = (
+/obj/structure/bars/pipe{
+	dir = 10;
+	pixel_x = 1;
+	pixel_y = 1
+	},
+/turf/open/transparent/openspace,
+/area/rogue/under/cave/besieged_castle)
+"kM" = (
+/obj/structure/bars/pipe{
+	dir = 5;
+	pixel_x = -4;
+	pixel_y = -15
+	},
+/turf/open/transparent/openspace,
+/area/rogue/under/cave/besieged_castle)
+"kN" = (
+/obj/structure/bars/pipe{
+	dir = 10;
+	pixel_x = -17;
+	pixel_y = 17
+	},
+/turf/open/transparent/openspace,
+/area/rogue/under/cave/besieged_castle)
+"kO" = (
+/obj/structure/bars/pipe{
+	dir = 5;
+	pixel_x = -18;
+	pixel_y = 0
+	},
+/turf/open/transparent/openspace,
+/area/rogue/under/cave/besieged_castle)
+"kP" = (
+/obj/structure/winch{
+	name = "Hell Gate";
+	redstone_id = "FireGate1";
+	gid = "FireGate1"
+	},
+/obj/structure/spider/stickyweb,
+/turf/open/floor/rogue/ruinedwood/spiral,
+/area/rogue/under/cave/besieged_castle)
+"kQ" = (
+/obj/item/natural/rock,
+/obj/item/natural/wood/plank,
+/turf/open/floor/rogue/ruinedwood/turned,
+/area/rogue/under/cave/besieged_castle)
+"kR" = (
+/obj/structure/bookcase/random,
+/obj/machinery/light/rogue/candle,
+/obj/structure/spider/stickyweb,
+/turf/open/floor/rogue/ruinedwood/chevron,
+/area/rogue/under/cave/besieged_castle)
+"kS" = (
+/obj/structure/spider/stickyweb,
+/turf/open/floor/rogue/ruinedwood/chevron,
+/area/rogue/under/cave/besieged_castle)
+"kT" = (
+/obj/structure/fluff/walldeco/painting{
+	pixel_x = -32;
+	pixel_y = 0
+	},
+/obj/structure/spider/stickyweb,
+/mob/living/carbon/human/species/skeleton/npc/mediumspread,
+/turf/open/floor/rogue/ruinedwood/chevron,
+/area/rogue/under/cave/besieged_castle)
+"kU" = (
+/obj/machinery/light/rogue/campfire/fireplace{
+	pixel_y = 0;
+	pixel_x = -32
+	},
+/turf/open/floor/rogue/ruinedwood/chevron,
+/area/rogue/under/cave/besieged_castle)
+"kV" = (
+/turf/open/floor/rogue/ruinedwood/chevron,
+/area/rogue/under/cave/besieged_castle)
+"kW" = (
+/obj/structure/fluff/walldeco/rpainting/forest{
+	pixel_x = -32;
+	pixel_y = 0
+	},
+/obj/structure/spider/stickyweb,
+/turf/open/floor/rogue/ruinedwood/chevron,
+/area/rogue/under/cave/besieged_castle)
+"kX" = (
+/obj/structure/closet/crate/drawer/inn,
+/obj/structure/spider/stickyweb,
+/turf/open/floor/rogue/ruinedwood/chevron,
+/area/rogue/under/cave/besieged_castle)
+"kY" = (
+/obj/item/natural/rock,
+/turf/open/floor/rogue/ruinedwood/spiral,
+/area/rogue/under/cave/besieged_castle)
+"kZ" = (
+/obj/structure/fluff/railing/border{
+	dir = 4
+	},
+/obj/structure/spider/stickyweb,
+/turf/open/floor/rogue/ruinedwood/spiral,
+/area/rogue/under/cave/besieged_castle)
+"la" = (
+/turf/open/floor/rogue/ruinedwood/turned,
+/area/rogue/under/cave/besieged_castle)
+"lb" = (
+/obj/structure/bookcase,
+/obj/structure/spider/stickyweb,
+/turf/open/floor/rogue/ruinedwood/chevron,
+/area/rogue/under/cave/besieged_castle)
+"lc" = (
+/obj/structure/spider/stickyweb,
+/turf/open/floor/carpet/purple,
+/area/rogue/under/cave/besieged_castle)
+"ld" = (
+/obj/structure/table/vtable,
+/obj/structure/spider/stickyweb,
+/turf/open/floor/rogue/ruinedwood/chevron,
+/area/rogue/under/cave/besieged_castle)
+"le" = (
+/obj/item/natural/wood/plank,
+/turf/open/floor/rogue/ruinedwood/turned,
+/area/rogue/under/cave/besieged_castle)
+"lf" = (
+/obj/item/natural/rock,
+/turf/open/floor/rogue/ruinedwood/turned,
+/area/rogue/under/cave/besieged_castle)
+"lg" = (
+/obj/structure/bookcase,
+/turf/open/floor/rogue/ruinedwood/chevron,
+/area/rogue/under/cave/besieged_castle)
+"lh" = (
+/obj/structure/table/vtable/v2,
+/turf/open/floor/rogue/ruinedwood/chevron,
+/area/rogue/under/cave/besieged_castle)
+"li" = (
+/obj/structure/fluff/railing/border{
+	dir = 10
+	},
+/obj/item/natural/rock,
+/turf/open/floor/rogue/ruinedwood/spiral,
+/area/rogue/under/cave/besieged_castle)
+"lj" = (
+/obj/structure/mineral_door/bars,
+/turf/open/floor/rogue/ruinedwood/chevron,
+/area/rogue/under/cave/besieged_castle)
+"lk" = (
+/obj/structure/bed/rogue/inn,
+/obj/item/bedsheet/rogue/fabric{
+	pixel_x = 0;
+	pixel_y = 7
+	},
+/turf/open/floor/rogue/ruinedwood/chevron,
+/area/rogue/under/cave/besieged_castle)
+"ll" = (
+/obj/structure/table/wood/fancy/black,
+/turf/open/floor/rogue/ruinedwood/chevron,
+/area/rogue/under/cave/besieged_castle)
+"lm" = (
+/obj/structure/closet/crate/chest,
+/turf/open/floor/rogue/ruinedwood/chevron,
+/area/rogue/under/cave/besieged_castle)
+"ln" = (
+/obj/machinery/light/rogue/candle/blue,
+/turf/closed/wall/mineral/rogue/decostone,
+/area/rogue/under/cave/besieged_castle)
+"lo" = (
+/obj/structure/roguewindow/stained/silver,
+/obj/machinery/light/rogue/candle/blue,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/besieged_castle)
+"lp" = (
+/obj/item/ammo_casing/caseless/rogue/arrow,
+/mob/living/carbon/human/species/goblin/npc/ambush/cave,
+/turf/open/floor/rogue/ruinedwood/spiral,
+/area/rogue/under/cave/besieged_castle)
+"lq" = (
+/obj/machinery/light/rogue/candle,
+/obj/structure/trap/shock,
+/turf/open/water/bath,
+/area/rogue/under/cave/besieged_castle)
+"lr" = (
+/obj/item/soap/bath,
+/turf/open/floor/rogue/tile/bath,
+/area/rogue/under/cave/besieged_castle)
+"ls" = (
+/obj/item/chair/rogue,
+/turf/open/floor/rogue/ruinedwood/spiral,
+/area/rogue/under/cave/besieged_castle)
+"lt" = (
+/obj/item/ammo_casing/caseless/rogue/arrow,
+/turf/open/transparent/openspace,
+/area/rogue/under/cave/besieged_castle)
+"lu" = (
+/obj/structure/fluff/railing/border{
+	dir = 1
+	},
+/obj/item/chair/rogue,
+/turf/open/floor/rogue/ruinedwood/spiral,
+/area/rogue/under/cave/besieged_castle)
+"lv" = (
+/mob/living/carbon/human/species/skeleton/npc/bogguard,
+/turf/open/floor/rogue/ruinedwood/spiral,
+/area/rogue/under/cave/besieged_castle)
+"lw" = (
+/obj/structure/rack/rogue/shelf/biggest,
+/obj/item/natural/cloth,
+/turf/open/floor/rogue/tile/bath,
+/area/rogue/under/cave/besieged_castle)
+"lx" = (
+/obj/machinery/light/rogue/campfire/fireplace,
+/turf/open/floor/rogue/ruinedwood/spiral,
+/area/rogue/under/cave/besieged_castle)
+"ly" = (
+/obj/structure/chair/bench/coucha,
+/turf/open/floor/carpet/red,
+/area/rogue/under/cave/besieged_castle)
+"lz" = (
+/obj/structure/table/wood/crafted,
+/turf/open/floor/carpet/red,
+/area/rogue/under/cave/besieged_castle)
+"lA" = (
+/obj/structure/rack/rogue/shelf/biggest,
+/obj/item/soap,
+/turf/open/floor/rogue/tile/bath,
+/area/rogue/under/cave/besieged_castle)
+"lB" = (
+/obj/structure/chair/bench/coucha/r,
+/turf/open/floor/carpet/red,
+/area/rogue/under/cave/besieged_castle)
+"lC" = (
+/obj/structure/bars/pipe{
+	dir = 4
+	},
+/obj/machinery/light/rogue/candle/blue,
+/turf/open/transparent/openspace,
+/area/rogue/under/cave/besieged_castle)
+"lD" = (
+/obj/structure/bars/pipe{
+	dir = 4
+	},
+/turf/open/transparent/openspace,
+/area/rogue/under/cave/besieged_castle)
+"lE" = (
+/obj/structure/bars/pipe,
+/obj/structure/bars/pipe{
+	dir = 6
+	},
+/turf/open/transparent/openspace,
+/area/rogue/under/cave/besieged_castle)
+"lF" = (
+/mob/living/carbon/human/species/skeleton/npc/mediumspread,
+/turf/open/floor/rogue/tile/bath,
+/area/rogue/under/cave/besieged_castle)
+"lG" = (
+/obj/item/chair/rogue{
+	dir = 8
+	},
+/turf/open/floor/carpet/red,
+/area/rogue/under/cave/besieged_castle)
+"lH" = (
+/turf/open/floor/rogue/metal,
+/area/rogue/under/cave/besieged_castle)
+"lI" = (
+/obj/structure/fluff/walldeco/rpainting/forest{
+	pixel_x = 32;
+	pixel_y = -2
+	},
+/turf/open/floor/carpet/red,
+/area/rogue/under/cave/besieged_castle)
+"lJ" = (
+/obj/structure/bars/pipe{
+	dir = 9;
+	pixel_x = 5;
+	pixel_y = 1
+	},
+/obj/machinery/light/rogue/candle/blue,
+/turf/open/transparent/openspace,
+/area/rogue/under/cave/besieged_castle)
+"lK" = (
+/obj/structure/bars/pipe{
+	dir = 4;
+	pixel_x = -14;
+	pixel_y = 0
+	},
+/obj/structure/bars/pipe{
+	dir = 6;
+	pixel_x = 34;
+	pixel_y = 48
+	},
+/turf/open/transparent/openspace,
+/area/rogue/under/cave/besieged_castle)
+"lL" = (
+/obj/structure/bars/pipe{
+	dir = 4;
+	pixel_x = -14;
+	pixel_y = 0
+	},
+/turf/open/transparent/openspace,
+/area/rogue/under/cave/besieged_castle)
+"lM" = (
+/obj/structure/bars/pipe{
+	dir = 4;
+	pixel_x = -14;
+	pixel_y = 1
+	},
+/turf/open/transparent/openspace,
+/area/rogue/under/cave/besieged_castle)
+"lN" = (
+/obj/structure/bars/pipe{
+	dir = 6;
+	pixel_x = -14;
+	pixel_y = 0
+	},
+/turf/open/transparent/openspace,
+/area/rogue/under/cave/besieged_castle)
+"lO" = (
+/obj/item/chair/rogue,
+/turf/open/floor/rogue/tile/masonic/inverted,
+/area/rogue/under/cave/besieged_castle)
+"lP" = (
+/obj/structure/chair/wood/rogue/chair3{
+	dir = 4
+	},
+/turf/open/floor/rogue/tile/masonic/inverted,
+/area/rogue/under/cave/besieged_castle)
+"lQ" = (
+/obj/effect/decal/cleanable/blood,
+/turf/open/floor/rogue/tile/masonic/inverted,
+/area/rogue/under/cave/besieged_castle)
+"lR" = (
+/obj/structure/bookcase/random,
+/turf/open/floor/rogue/ruinedwood/spiral,
+/area/rogue/under/cave/besieged_castle)
+"lS" = (
+/obj/structure/closet/crate/chest/old_crate,
+/turf/open/floor/rogue/ruinedwood/spiral,
+/area/rogue/under/cave/besieged_castle)
+"lT" = (
+/obj/structure/chair/wood/rogue/chair3,
+/turf/open/floor/rogue/tile/masonic/inverted,
+/area/rogue/under/cave/besieged_castle)
+"lU" = (
+/obj/structure/table/wood/crafted,
+/turf/open/floor/rogue/tile/masonic/inverted,
+/area/rogue/under/cave/besieged_castle)
+"lV" = (
+/obj/structure/bookcase,
+/obj/machinery/light/rogue/candle/blue,
+/turf/open/floor/rogue/ruinedwood/spiral,
+/area/rogue/under/cave/besieged_castle)
+"lW" = (
+/obj/machinery/light/rogue/candle/blue,
+/turf/closed/wall/mineral/rogue/pipe,
+/area/rogue/under/cave/besieged_castle)
+"lX" = (
+/obj/structure/fluff/railing/border{
+	dir = 4
+	},
+/obj/item/natural/rock,
+/turf/open/floor/rogue/ruinedwood/spiral,
+/area/rogue/under/cave/besieged_castle)
+"lY" = (
+/obj/effect/decal/remains/human,
+/turf/open/floor/rogue/tile/masonic/inverted,
+/area/rogue/under/cave/besieged_castle)
+"lZ" = (
+/obj/effect/decal/remains/human,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/besieged_castle)
+"ma" = (
+/obj/item/natural/rock,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/besieged_castle)
+"mb" = (
+/obj/structure/stairs/stone,
+/obj/item/ammo_casing/caseless/rogue/arrow,
+/turf/open/floor/rogue/ruinedwood/spiral,
+/area/rogue/under/cave/besieged_castle)
+"mc" = (
+/obj/machinery/light/rogue/hearth{
+	pixel_x = 1;
+	pixel_y = 31
+	},
+/turf/open/floor/rogue/tile/masonic/inverted,
+/area/rogue/under/cave/besieged_castle)
+"md" = (
+/mob/living/carbon/human/species/orc/npc/footsoldier,
+/turf/open/floor/rogue/tile/masonic/inverted,
+/area/rogue/under/cave/besieged_castle)
+"me" = (
+/obj/structure/fluff/railing/border{
+	dir = 1
+	},
+/obj/structure/fluff/railing/border{
+	dir = 8
+	},
+/obj/structure/fluff/railing/border{
+	dir = 9
+	},
+/turf/open/floor/rogue/ruinedwood/chevron,
+/area/rogue/under/cave/besieged_castle)
+"mf" = (
+/obj/structure/fluff/railing/border,
+/obj/structure/fluff/railing/border{
+	dir = 8
+	},
+/obj/structure/fluff/railing/border{
+	dir = 10
+	},
+/turf/open/floor/rogue/ruinedwood/chevron,
+/area/rogue/under/cave/besieged_castle)
+"mg" = (
+/obj/structure/fluff/railing/border{
+	dir = 6
+	},
+/mob/living/carbon/human/species/goblin/npc/ambush/hell,
+/turf/open/floor/rogue/tile/masonic/inverted,
+/area/rogue/under/cave/besieged_castle)
+"mh" = (
+/obj/structure/fluff/railing/border{
+	dir = 4
+	},
+/turf/open/floor/rogue/tile/masonic/inverted,
+/area/rogue/under/cave/besieged_castle)
+"mi" = (
+/obj/structure/fluff/railing/border{
+	dir = 4
+	},
+/obj/effect/decal/remains/human,
+/turf/open/floor/rogue/tile/masonic/inverted,
+/area/rogue/under/cave/besieged_castle)
+"mj" = (
+/obj/effect/decal/cleanable/blood,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/besieged_castle)
+"mk" = (
+/obj/item/ammo_casing/caseless/rogue/arrow,
+/obj/item/natural/rock,
+/turf/open/floor/rogue/ruinedwood/spiral,
+/area/rogue/under/cave/besieged_castle)
+"ml" = (
+/obj/structure/fluff/railing/border{
+	dir = 1
+	},
+/turf/open/floor/rogue/ruinedwood/chevron,
+/area/rogue/under/cave/besieged_castle)
+"mm" = (
+/obj/structure/fluff/railing/border,
+/turf/open/floor/rogue/ruinedwood/chevron,
+/area/rogue/under/cave/besieged_castle)
+"mn" = (
+/obj/structure/fluff/railing/border,
+/turf/open/floor/rogue/tile/masonic/inverted,
+/area/rogue/under/cave/besieged_castle)
+"mo" = (
+/obj/structure/fluff/railing/border,
+/obj/structure/fluff/railing/border{
+	dir = 8
+	},
+/obj/structure/fluff/railing/border{
+	dir = 10
+	},
+/obj/structure/table/wood/fancy/red{
+	pixel_x = 4;
+	pixel_y = 3
+	},
+/obj/machinery/light/rogue/candle/blue,
+/turf/open/floor/rogue/ruinedwood/chevron,
+/area/rogue/under/cave/besieged_castle)
+"mp" = (
+/obj/structure/stairs{
+	dir = 4
+	},
+/turf/open/floor/rogue/ruinedwood/chevron,
+/area/rogue/under/cave/besieged_castle)
+"mq" = (
+/obj/structure/fluff/railing/border{
+	dir = 8
+	},
+/obj/structure/fluff/railing/border{
+	dir = 1
+	},
+/obj/structure/fluff/railing/border{
+	dir = 9
+	},
+/obj/structure/table/wood/fancy/red{
+	pixel_x = 5;
+	pixel_y = -5
+	},
+/turf/open/floor/rogue/ruinedwood/chevron,
+/area/rogue/under/cave/besieged_castle)
+"mr" = (
+/obj/structure/rack/rogue/shelf/big,
+/mob/living/carbon/human/species/goblin/npc/ambush/cave,
+/turf/open/floor/rogue/ruinedwood/spiral,
+/area/rogue/under/cave/besieged_castle)
+"ms" = (
+/obj/structure/stairs{
+	dir = 8
+	},
+/turf/open/floor/rogue/tile/masonic/inverted,
+/area/rogue/under/cave/besieged_castle)
+"mt" = (
+/obj/structure/fluff/walldeco/rpainting/forest{
+	pixel_x = -2;
+	pixel_y = 31
+	},
+/turf/open/floor/rogue/ruinedwood/chevron,
+/area/rogue/under/cave/besieged_castle)
+"mu" = (
+/obj/structure/fluff/railing/border{
+	dir = 8
+	},
+/turf/open/floor/carpet/red,
+/area/rogue/under/cave/besieged_castle)
+"mv" = (
+/obj/structure/bars/pipe{
+	dir = 5;
+	pixel_x = -1;
+	pixel_y = 13
+	},
+/turf/open/transparent/openspace,
+/area/rogue/under/cave/besieged_castle)
+"mw" = (
+/obj/structure/bars/pipe{
+	dir = 4;
+	pixel_x = -1;
+	pixel_y = 13
+	},
+/turf/open/transparent/openspace,
+/area/rogue/under/cave/besieged_castle)
+"mx" = (
+/obj/structure/bars/pipe{
+	dir = 10;
+	pixel_x = 18;
+	pixel_y = 13
+	},
+/turf/open/transparent/openspace,
+/area/rogue/under/cave/besieged_castle)
+"my" = (
+/obj/structure/bars/pipe{
+	pixel_x = 18;
+	pixel_y = 13
+	},
+/turf/open/transparent/openspace,
+/area/rogue/under/cave/besieged_castle)
+"mz" = (
+/obj/structure/bars/pipe{
+	dir = 1;
+	pixel_x = 17;
+	pixel_y = 0
+	},
+/turf/open/transparent/openspace,
+/area/rogue/under/cave/besieged_castle)
+"mA" = (
+/obj/structure/closet/crate/chest/crate,
+/turf/open/floor/rogue/ruinedwood/chevron,
+/area/rogue/under/cave/besieged_castle)
+"mB" = (
+/obj/structure/bed/rogue/inn/double,
+/obj/item/bedsheet/rogue/fabric_double,
+/turf/open/floor/carpet/red,
+/area/rogue/under/cave/besieged_castle)
+"mC" = (
+/obj/structure/fluff/walldeco/painting/queen{
+	pixel_x = 29;
+	pixel_y = 0
+	},
+/turf/open/floor/carpet/red,
+/area/rogue/under/cave/besieged_castle)
+"mD" = (
+/obj/structure/closet/crate/drawer/inn,
+/turf/open/floor/rogue/ruinedwood/chevron,
+/area/rogue/under/cave/besieged_castle)
+"mE" = (
+/obj/machinery/light/rogue/candle/blue,
+/turf/closed/mineral/rogue/bedrock,
+/area/rogue/under/cave/besieged_castle)
+
+(1,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+aa
+aa
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ac
+ac
+ac
+ac
+ab
+ab
+ab
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+ae
+af
+ae
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(2,1,1) = {"
+aa
+ac
+ac
+ac
+ac
+ac
+ac
+ab
+ab
+ab
+ab
+ag
+ag
+ah
+ah
+ah
+ah
+ag
+ah
+ah
+ah
+ag
+ah
+ac
+ai
+aj
+ak
+al
+ac
+ac
+ac
+ab
+am
+am
+am
+an
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ao
+ae
+ae
+ae
+ae
+ae
+af
+af
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(3,1,1) = {"
+aa
+ab
+ab
+ac
+ap
+aq
+ar
+as
+as
+at
+ac
+au
+av
+av
+au
+aw
+ax
+aw
+ay
+az
+av
+av
+az
+ac
+aA
+aB
+aC
+aD
+ac
+ac
+ac
+ab
+ab
+ab
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aE
+ao
+ae
+ad
+ae
+af
+ad
+af
+ad
+ad
+aF
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(4,1,1) = {"
+aa
+ac
+ab
+ac
+ap
+aq
+ar
+ar
+ar
+ar
+ac
+aG
+aG
+ac
+aH
+aG
+ac
+ac
+af
+aI
+ac
+aH
+aG
+ac
+aJ
+aC
+ak
+aK
+aL
+aL
+ac
+aM
+aN
+aO
+aP
+ab
+an
+an
+an
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aE
+aE
+aQ
+aR
+af
+af
+ae
+ad
+ad
+aS
+af
+ad
+ad
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(5,1,1) = {"
+aa
+ac
+ab
+ab
+ab
+ac
+aT
+aU
+ar
+ar
+aV
+ae
+ae
+ae
+ae
+ae
+ae
+ae
+ae
+ae
+ae
+ae
+ae
+aW
+aX
+aK
+aY
+aX
+aK
+aZ
+ac
+ba
+bb
+bb
+aN
+ab
+ab
+ab
+ab
+an
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+af
+af
+ae
+ad
+ae
+bc
+ae
+ad
+af
+af
+af
+af
+af
+ad
+af
+ae
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(6,1,1) = {"
+aa
+ac
+bd
+be
+bf
+ar
+bg
+ar
+ar
+ar
+aV
+ae
+ae
+ae
+ae
+ae
+ae
+ae
+ae
+ae
+ae
+ae
+ae
+aW
+aK
+bh
+aY
+aX
+bi
+aX
+aW
+ae
+ae
+ba
+bb
+an
+an
+an
+ab
+an
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+aa
+aa
+ad
+ae
+ae
+ae
+ad
+ae
+aF
+ad
+ad
+af
+bj
+bj
+bj
+ae
+af
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(7,1,1) = {"
+aa
+ac
+bk
+bl
+ar
+ar
+ar
+bm
+bn
+bo
+ac
+aG
+aG
+ac
+bp
+af
+ac
+ac
+aG
+aG
+ac
+aH
+aG
+ac
+bq
+ac
+ac
+ac
+ac
+ac
+ac
+br
+ba
+ba
+ae
+aV
+bs
+an
+ab
+an
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+aa
+aa
+aa
+ad
+ad
+ae
+af
+ad
+af
+bt
+af
+bj
+bu
+bu
+bv
+bj
+af
+ae
+aa
+aa
+aa
+aa
+aa
+"}
+(8,1,1) = {"
+aa
+ac
+bf
+bf
+ar
+ar
+bm
+bm
+bw
+bw
+ab
+ag
+aw
+aw
+ae
+af
+ae
+bx
+ay
+by
+aw
+av
+aw
+au
+au
+aw
+ay
+aw
+au
+ag
+ac
+bz
+bA
+bA
+bB
+an
+an
+an
+ab
+an
+af
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+aa
+aa
+ae
+ae
+ae
+ae
+af
+af
+af
+ad
+bj
+bu
+bC
+bu
+bj
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(9,1,1) = {"
+aa
+ac
+bf
+bf
+ar
+ar
+bD
+bw
+bE
+bw
+ab
+av
+aw
+bF
+aI
+af
+ae
+af
+af
+ae
+aw
+aw
+ay
+ay
+aw
+aw
+ax
+au
+au
+au
+ac
+ba
+ae
+bG
+ae
+an
+an
+an
+an
+an
+af
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+aa
+ad
+ae
+ae
+af
+ae
+af
+ad
+af
+ad
+bj
+bu
+bv
+bv
+bj
+af
+af
+aa
+aa
+aa
+aa
+aa
+"}
+(10,1,1) = {"
+aa
+ac
+bH
+ar
+ar
+ar
+bm
+bw
+bI
+bJ
+ab
+ah
+ay
+ae
+af
+az
+af
+ae
+af
+af
+ae
+ax
+au
+bK
+ay
+ay
+ax
+av
+av
+ag
+ac
+bL
+bL
+bL
+bL
+an
+an
+an
+an
+bM
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+bN
+bO
+ad
+bP
+ae
+ae
+af
+aa
+bQ
+bQ
+ad
+bj
+bR
+bj
+af
+af
+af
+aa
+aa
+aa
+aa
+aa
+"}
+(11,1,1) = {"
+aa
+ac
+bS
+bf
+ar
+ar
+bw
+bT
+bU
+bU
+ab
+au
+af
+ae
+af
+ae
+ax
+af
+ae
+af
+ag
+ag
+au
+ab
+bF
+bV
+az
+ah
+av
+ag
+ac
+ab
+ab
+ab
+an
+an
+ad
+af
+ad
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+aQ
+ad
+ae
+af
+ad
+af
+ao
+af
+ad
+af
+af
+aS
+ad
+af
+bj
+bj
+bj
+aa
+aa
+aa
+aa
+"}
+(12,1,1) = {"
+ab
+ab
+ab
+ab
+aV
+aV
+ac
+ac
+ac
+ac
+ab
+bW
+af
+bX
+af
+af
+az
+ac
+ac
+ac
+ac
+ac
+ac
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+am
+ab
+am
+an
+aE
+af
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+af
+ad
+af
+ad
+ae
+af
+aQ
+ad
+af
+af
+af
+bt
+af
+bj
+bY
+bY
+bZ
+bj
+aa
+aa
+aa
+"}
+(13,1,1) = {"
+aa
+ag
+ah
+ab
+ae
+ae
+ac
+ca
+ag
+aw
+ay
+ae
+ae
+af
+ae
+cb
+au
+ac
+cc
+cc
+cc
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ab
+am
+ab
+am
+an
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+bt
+af
+ae
+ae
+ad
+af
+ao
+ad
+cd
+ce
+ad
+ad
+af
+bj
+cf
+bv
+bv
+bj
+aa
+aa
+aa
+"}
+(14,1,1) = {"
+aa
+ah
+az
+aG
+cg
+ae
+aG
+av
+ay
+bF
+ay
+ay
+ae
+af
+ae
+av
+av
+ac
+cc
+cc
+ch
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+am
+am
+ab
+am
+an
+ad
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+ao
+af
+ae
+ad
+ci
+ad
+aa
+ad
+cj
+ck
+cj
+aa
+ad
+bR
+bv
+cl
+cl
+bj
+aa
+aa
+aa
+"}
+(15,1,1) = {"
+aa
+ag
+ax
+aG
+ae
+ae
+aG
+az
+ay
+ay
+ay
+az
+aw
+cm
+aw
+av
+ag
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+am
+am
+ab
+am
+an
+ad
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+ao
+ae
+af
+ae
+ae
+ad
+ad
+af
+ad
+cn
+af
+ad
+af
+bj
+bv
+bv
+bv
+bj
+aa
+aa
+aa
+"}
+(16,1,1) = {"
+aa
+ah
+au
+aG
+ae
+cg
+aG
+aw
+az
+av
+az
+aw
+aw
+aw
+ay
+av
+ag
+ac
+ac
+ac
+ac
+co
+cp
+cq
+cr
+cs
+ct
+cq
+cq
+cu
+ac
+am
+am
+ab
+am
+an
+af
+af
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+cv
+cw
+ae
+af
+bc
+ae
+aa
+ad
+af
+ad
+ad
+ad
+cx
+ad
+bj
+bY
+bY
+bY
+bj
+aa
+aa
+aa
+"}
+(17,1,1) = {"
+aa
+ag
+az
+ab
+ae
+cg
+ac
+cy
+ah
+ah
+av
+ay
+aw
+ay
+au
+ag
+ag
+ac
+ac
+ac
+cz
+cp
+cq
+cA
+cq
+cq
+cq
+cq
+cq
+cs
+ac
+am
+am
+ab
+am
+an
+af
+aE
+aE
+af
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+aa
+aF
+ad
+ae
+ad
+ae
+ae
+ad
+af
+cB
+af
+ad
+af
+af
+af
+bj
+bj
+bj
+af
+aa
+aa
+aa
+"}
+(18,1,1) = {"
+aa
+ac
+ac
+ab
+aV
+aV
+ab
+ac
+ac
+ac
+ab
+ab
+ab
+ab
+ab
+ab
+ac
+ac
+ac
+ac
+cC
+cD
+cq
+cq
+cq
+cq
+cD
+cq
+cq
+cE
+ac
+an
+an
+ab
+ab
+ab
+an
+an
+an
+af
+af
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+aa
+aa
+af
+ae
+ae
+af
+af
+bj
+bj
+bj
+bR
+bj
+bj
+bj
+ad
+af
+ad
+af
+af
+aa
+aa
+aa
+"}
+(19,1,1) = {"
+aa
+ac
+cF
+cG
+ar
+ar
+ab
+ac
+ac
+ac
+ab
+an
+an
+an
+an
+ab
+ab
+ab
+ab
+ac
+ac
+ac
+cH
+ac
+ac
+cH
+ac
+cI
+cI
+ac
+ac
+cJ
+cJ
+bL
+cJ
+ab
+an
+an
+an
+an
+af
+aE
+aE
+aE
+aE
+aE
+aE
+aa
+aa
+aa
+af
+ae
+ae
+af
+bj
+cK
+bv
+bv
+bv
+bv
+cL
+bv
+bj
+af
+ad
+aF
+ad
+aa
+aa
+aa
+"}
+(20,1,1) = {"
+aa
+ac
+cM
+ar
+cN
+cN
+ab
+ab
+ac
+ac
+an
+an
+cO
+cP
+cQ
+cP
+cR
+an
+cS
+ag
+ay
+au
+ae
+af
+af
+ae
+aw
+ah
+av
+ax
+ac
+cT
+ba
+ae
+ae
+ab
+ab
+ab
+ab
+an
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+aa
+aa
+aa
+af
+ad
+ae
+af
+bj
+cU
+bv
+cV
+bv
+bv
+cW
+bv
+bj
+af
+af
+af
+ad
+aa
+aa
+aa
+"}
+(21,1,1) = {"
+aa
+ac
+ar
+ar
+ac
+ac
+ac
+ac
+ac
+an
+an
+an
+cX
+cP
+cY
+cP
+cZ
+cI
+da
+db
+ay
+ay
+ae
+ae
+af
+af
+af
+ay
+aw
+ab
+ab
+cT
+dc
+dc
+ae
+aV
+bs
+an
+ab
+an
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+dd
+ad
+aF
+af
+de
+ad
+df
+bj
+cU
+dg
+cW
+bv
+cL
+cW
+bv
+bj
+af
+bt
+ad
+ad
+ad
+aa
+aa
+"}
+(22,1,1) = {"
+aa
+ac
+cF
+dh
+ac
+ar
+ac
+ac
+an
+an
+di
+cP
+cP
+cP
+dj
+cP
+dk
+cI
+dl
+ay
+aw
+aw
+dm
+af
+ae
+af
+ae
+af
+ay
+au
+ab
+dn
+ae
+ae
+ba
+an
+do
+an
+ab
+an
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+bt
+af
+af
+ad
+dp
+ae
+bj
+dq
+cL
+bv
+bv
+bv
+bv
+cL
+bj
+af
+ad
+aa
+aS
+af
+aa
+aa
+"}
+(23,1,1) = {"
+aa
+ac
+ac
+ac
+ac
+ac
+ac
+an
+an
+an
+cP
+dr
+cP
+cP
+dr
+cP
+ds
+cI
+dl
+az
+aw
+aw
+ay
+aw
+dt
+af
+ae
+dt
+az
+ag
+ab
+bL
+bL
+cJ
+cJ
+an
+an
+ab
+ab
+an
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+dp
+ad
+af
+du
+dv
+df
+ae
+df
+bj
+bj
+bj
+bR
+bj
+bj
+bj
+ad
+aa
+dw
+dw
+dw
+bO
+dw
+aa
+"}
+(24,1,1) = {"
+aa
+an
+an
+an
+an
+an
+an
+an
+dx
+dy
+cP
+an
+dz
+cP
+an
+dz
+cP
+an
+dA
+au
+av
+az
+ay
+ay
+ay
+ae
+af
+af
+dB
+au
+ab
+ab
+ab
+an
+an
+an
+an
+ab
+an
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+aF
+dC
+dD
+af
+ae
+ad
+ad
+dE
+ad
+aa
+ad
+af
+af
+af
+ad
+ad
+ad
+ad
+af
+ad
+ad
+af
+aa
+"}
+(25,1,1) = {"
+aa
+an
+dF
+dG
+dG
+dG
+an
+dH
+dI
+dJ
+cP
+dK
+cP
+cP
+dK
+cP
+cP
+an
+dL
+dM
+dN
+dO
+az
+ay
+ay
+dP
+ae
+af
+ae
+ae
+an
+an
+dQ
+af
+dR
+dt
+dS
+ab
+an
+dT
+dT
+dU
+dU
+dU
+dU
+dU
+dU
+dV
+ad
+ae
+ad
+ae
+ae
+bc
+ad
+ae
+ae
+ad
+ae
+af
+ae
+aS
+ae
+ae
+ae
+af
+ae
+ae
+ae
+ad
+"}
+(26,1,1) = {"
+aa
+an
+dW
+dX
+dX
+dX
+dY
+dZ
+dZ
+dZ
+ea
+dZ
+dZ
+dZ
+dZ
+dZ
+dZ
+eb
+af
+af
+ec
+ed
+ee
+ee
+dM
+ef
+ae
+af
+ae
+af
+af
+eg
+eh
+ei
+bc
+af
+af
+ej
+ek
+el
+em
+en
+eo
+ep
+eq
+eo
+eo
+eo
+df
+er
+bc
+af
+ae
+dd
+ae
+df
+ad
+bc
+ae
+ad
+cj
+ae
+es
+ae
+ae
+af
+af
+et
+ad
+ae
+"}
+(27,1,1) = {"
+aa
+an
+eu
+dX
+dX
+dX
+dX
+ev
+ew
+ex
+ey
+ev
+ev
+ev
+ev
+ev
+ev
+ae
+af
+ae
+ae
+ez
+af
+ae
+af
+ez
+ae
+aI
+ae
+ae
+ae
+ae
+ae
+dt
+df
+ae
+af
+af
+eA
+eA
+ek
+eB
+eC
+eo
+eD
+eo
+eE
+eo
+ae
+ad
+eF
+af
+dt
+du
+ae
+ad
+ad
+ad
+ae
+af
+ae
+eG
+ad
+af
+ae
+ae
+ad
+ae
+af
+ae
+"}
+(28,1,1) = {"
+aa
+an
+dW
+dX
+dX
+dX
+dX
+eH
+eH
+eH
+eI
+eH
+eH
+eH
+eH
+eH
+eH
+ae
+ae
+ae
+eJ
+eK
+eL
+eM
+eM
+ez
+ae
+ae
+dt
+ae
+ae
+ae
+du
+ae
+eN
+af
+dt
+ae
+ek
+eO
+eA
+eB
+eo
+eP
+eo
+eQ
+eo
+eo
+ae
+eR
+ad
+df
+ae
+af
+af
+ae
+ae
+ad
+ad
+ae
+ad
+es
+ae
+cx
+af
+ae
+ae
+ad
+ae
+af
+"}
+(29,1,1) = {"
+aa
+an
+dG
+dG
+dG
+dG
+an
+eS
+dI
+dJ
+cP
+dr
+cP
+cP
+dr
+cP
+cP
+an
+eT
+af
+eU
+da
+aw
+aw
+az
+dB
+af
+ae
+af
+af
+an
+an
+af
+eV
+eW
+bc
+df
+an
+an
+eX
+eY
+eZ
+fa
+eY
+fb
+fc
+eY
+eY
+bc
+ae
+af
+fd
+ae
+af
+ae
+ae
+aa
+bQ
+fe
+ad
+ad
+ae
+ae
+ad
+bc
+ad
+af
+af
+ae
+ae
+"}
+(30,1,1) = {"
+aa
+an
+an
+an
+an
+an
+an
+an
+dx
+dy
+cP
+an
+dz
+cP
+an
+dz
+cP
+an
+ff
+bc
+eU
+da
+au
+dm
+aw
+aw
+dt
+af
+dB
+av
+an
+an
+an
+an
+an
+ab
+ab
+ab
+an
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+af
+fg
+af
+ad
+aF
+af
+ad
+ad
+ad
+af
+ci
+fh
+bj
+bj
+bj
+bR
+bj
+bj
+bj
+bQ
+cw
+ad
+aa
+"}
+(31,1,1) = {"
+aa
+ac
+ac
+ac
+ac
+ac
+ac
+an
+an
+an
+cP
+dK
+cP
+cP
+dK
+cP
+fi
+cI
+ae
+ae
+fj
+cS
+ag
+ay
+aw
+aw
+fk
+fk
+ax
+au
+ac
+aN
+aN
+fl
+fl
+ab
+an
+an
+an
+an
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+fm
+ad
+ci
+ae
+ae
+ae
+aS
+ae
+ad
+du
+du
+bj
+bY
+bv
+cl
+bv
+cl
+bv
+bY
+bj
+ad
+ad
+aa
+"}
+(32,1,1) = {"
+aa
+ac
+fn
+fo
+fp
+fq
+ab
+ab
+an
+an
+fr
+cP
+cP
+cP
+dj
+cP
+dk
+cI
+ae
+ae
+ec
+dM
+dM
+dM
+ee
+fs
+ae
+ae
+ee
+dM
+ac
+ba
+ae
+ae
+ae
+ab
+ab
+ab
+an
+an
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+ad
+af
+dt
+ae
+aa
+ad
+dd
+de
+eR
+af
+af
+bj
+bY
+bv
+bv
+bv
+bv
+bv
+bY
+bj
+ad
+aa
+aa
+"}
+(33,1,1) = {"
+aa
+ac
+ft
+fq
+fo
+fu
+ab
+ac
+ac
+an
+an
+an
+fv
+cP
+fw
+cP
+ds
+cI
+ae
+af
+af
+af
+ae
+ae
+ae
+ae
+af
+bc
+af
+af
+ac
+fl
+fx
+ae
+ae
+aW
+fy
+ab
+an
+an
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+du
+cx
+ae
+ad
+ad
+fz
+fA
+ad
+ad
+ad
+bj
+bY
+bv
+bv
+fB
+bv
+bv
+bY
+bj
+af
+aa
+aa
+"}
+(34,1,1) = {"
+aa
+ac
+fp
+fo
+fC
+fq
+ab
+ac
+ac
+ac
+an
+an
+fD
+cP
+fE
+cP
+fF
+an
+dP
+ae
+ae
+ae
+ae
+dP
+af
+af
+af
+af
+ae
+dP
+ac
+ae
+fG
+ae
+ae
+an
+do
+ab
+an
+an
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+cv
+bQ
+ad
+ae
+ad
+ae
+af
+ad
+bt
+af
+ad
+bj
+bj
+bj
+bj
+bj
+bj
+bj
+ad
+af
+ad
+aa
+"}
+(35,1,1) = {"
+aa
+ac
+fH
+fq
+fo
+fp
+ab
+ac
+ac
+ab
+ab
+an
+an
+an
+an
+an
+an
+an
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ab
+ab
+ab
+ab
+fI
+fJ
+fG
+fK
+an
+an
+ab
+an
+an
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+ao
+df
+ae
+ad
+ad
+ae
+af
+ad
+af
+dt
+af
+ad
+aa
+aF
+af
+ad
+ad
+aa
+ad
+af
+af
+aa
+"}
+(36,1,1) = {"
+aa
+ac
+ac
+fL
+fq
+ac
+ab
+ab
+ab
+ab
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+fM
+fN
+fN
+fO
+fP
+ac
+fQ
+aK
+fR
+aK
+aK
+fS
+ab
+an
+an
+fK
+fT
+an
+an
+ab
+an
+af
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+ad
+af
+ae
+ae
+ae
+ae
+af
+cx
+ad
+ad
+ad
+ad
+fd
+ad
+af
+af
+af
+ad
+af
+af
+af
+aa
+"}
+(37,1,1) = {"
+aa
+ah
+aw
+ay
+ay
+ax
+az
+au
+av
+ay
+aw
+fU
+az
+aw
+av
+av
+ax
+fV
+fW
+fX
+fY
+fZ
+ga
+ac
+gb
+aX
+ac
+aK
+aX
+ac
+ab
+ab
+am
+gc
+am
+an
+fG
+gd
+af
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+af
+dD
+af
+ae
+dt
+ad
+ae
+af
+af
+ad
+aa
+ad
+ad
+af
+ad
+ad
+ad
+af
+aS
+cx
+ad
+aa
+"}
+(38,1,1) = {"
+aa
+ah
+av
+ay
+ay
+ge
+av
+av
+aw
+aw
+aw
+ay
+ay
+gf
+au
+av
+av
+fV
+gg
+gh
+gi
+fN
+ga
+aW
+aK
+aK
+fR
+aK
+gj
+fR
+ac
+am
+fG
+gd
+gk
+fG
+af
+ad
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+aQ
+cx
+bc
+ad
+ad
+ae
+ad
+af
+af
+af
+ad
+af
+af
+bj
+bj
+bj
+af
+ad
+af
+ad
+aa
+aa
+"}
+(39,1,1) = {"
+aa
+ag
+au
+ay
+aw
+aw
+aw
+ay
+ay
+aw
+ax
+ay
+aw
+aw
+ay
+au
+az
+fV
+gg
+fO
+fN
+fN
+ga
+ac
+gl
+gm
+ac
+aK
+aK
+ac
+ac
+am
+gn
+am
+am
+gn
+gd
+af
+ad
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+ao
+aa
+ae
+af
+ae
+ad
+ad
+go
+ad
+ad
+cj
+ad
+bj
+bv
+bu
+bu
+bj
+ad
+af
+ad
+aa
+aa
+"}
+(40,1,1) = {"
+aa
+ah
+au
+av
+az
+ay
+aw
+gp
+gf
+av
+az
+az
+aw
+aw
+aw
+ay
+ay
+ac
+ac
+gq
+fV
+fV
+ac
+ac
+aK
+aK
+fR
+gr
+aK
+gs
+ac
+an
+gt
+af
+an
+an
+fG
+fG
+ad
+af
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+aa
+aa
+ad
+ad
+ad
+ad
+ae
+ad
+bt
+ck
+af
+af
+bR
+gu
+bv
+bu
+bj
+ad
+af
+aa
+aa
+aa
+"}
+(41,1,1) = {"
+aa
+ac
+ac
+bq
+ac
+ac
+ac
+bq
+ac
+ac
+ac
+gv
+ax
+ax
+ge
+aw
+aw
+aw
+gw
+av
+az
+av
+au
+gx
+aK
+aK
+ac
+aK
+aK
+ac
+ac
+gy
+ad
+gz
+gA
+an
+ab
+an
+an
+af
+af
+ad
+aE
+aE
+aE
+aE
+aE
+aE
+aa
+aa
+aa
+cx
+dt
+ae
+cd
+ad
+ad
+af
+af
+af
+bj
+bu
+bv
+bu
+bj
+af
+ad
+aa
+aa
+aa
+"}
+(42,1,1) = {"
+aa
+ac
+gB
+gC
+bT
+gD
+gE
+ar
+gF
+gG
+ac
+ax
+au
+av
+ay
+aw
+ay
+ay
+aw
+gp
+ay
+ax
+au
+gx
+aK
+aX
+fR
+aK
+aK
+fR
+ac
+gH
+cB
+af
+gI
+ab
+ab
+an
+an
+an
+af
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+aa
+aa
+ae
+ae
+ae
+ae
+ae
+ad
+ad
+af
+go
+af
+ad
+bj
+bj
+bj
+af
+af
+aa
+aa
+aa
+aa
+"}
+(43,1,1) = {"
+aa
+ac
+gB
+bw
+gJ
+gK
+gL
+gM
+gN
+gL
+ac
+aH
+aG
+ac
+bp
+af
+ac
+ac
+aG
+aG
+ac
+aH
+aG
+ac
+bq
+aW
+ac
+bq
+aW
+ac
+ac
+gO
+ae
+ae
+gP
+ab
+an
+an
+an
+an
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+aa
+aa
+aa
+ae
+dD
+af
+ae
+ae
+af
+ad
+aa
+bj
+bR
+bj
+af
+af
+aF
+ad
+aa
+aa
+aa
+aa
+aa
+"}
+(44,1,1) = {"
+ab
+ab
+gQ
+bw
+bw
+gF
+gE
+ar
+ar
+gR
+aV
+df
+gS
+ae
+ae
+gT
+ae
+gS
+ae
+ae
+fx
+gS
+df
+aV
+ae
+ae
+ae
+ae
+fx
+ae
+aV
+df
+ae
+fx
+ae
+aW
+fy
+an
+an
+an
+ad
+aE
+aE
+aE
+aE
+aE
+aE
+aa
+aa
+ae
+ae
+ae
+ad
+af
+ae
+af
+aa
+bj
+bu
+bv
+bu
+bj
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(45,1,1) = {"
+aa
+ab
+gU
+gJ
+gV
+gV
+gW
+ar
+ar
+ar
+aV
+fx
+ae
+ae
+gS
+ae
+df
+ae
+gS
+gS
+dv
+gS
+ae
+aV
+ae
+ae
+ae
+ae
+ae
+df
+aV
+ae
+fx
+ae
+ba
+ab
+an
+an
+an
+an
+af
+af
+ad
+aE
+aE
+aE
+aE
+ao
+af
+ae
+ae
+ad
+ad
+ae
+af
+ad
+ao
+bj
+bu
+bu
+bu
+bj
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(46,1,1) = {"
+aa
+ab
+ar
+gF
+gK
+gL
+ar
+gX
+cN
+gY
+ac
+aH
+aG
+ac
+aH
+aG
+ac
+ac
+gd
+af
+ac
+aH
+aG
+ac
+bq
+aq
+ac
+gZ
+ha
+ac
+ac
+gO
+ae
+ae
+ae
+ab
+ab
+an
+an
+an
+aa
+aa
+af
+ad
+aE
+ad
+dt
+aF
+af
+ae
+ad
+bc
+ae
+ae
+ae
+ad
+ao
+bj
+bv
+hb
+bv
+bj
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(47,1,1) = {"
+ab
+ab
+hc
+gE
+gL
+hd
+gE
+gL
+ac
+ac
+ac
+av
+av
+az
+ax
+au
+ay
+aw
+aw
+aw
+av
+he
+au
+ac
+hf
+ar
+gX
+ar
+hg
+hf
+ac
+cJ
+bL
+cJ
+cJ
+an
+ab
+an
+an
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+af
+af
+af
+af
+ae
+ad
+ae
+bc
+af
+cx
+aQ
+af
+bj
+bj
+bj
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(48,1,1) = {"
+ab
+ac
+hh
+hi
+hj
+hk
+gF
+gV
+ab
+ab
+ac
+ag
+av
+av
+az
+az
+az
+aw
+av
+ge
+av
+au
+ag
+ac
+ar
+gX
+ar
+hl
+hm
+ar
+ab
+ab
+ab
+ab
+an
+an
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+ad
+af
+af
+ae
+ae
+ae
+ae
+af
+ao
+ad
+af
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(49,1,1) = {"
+aa
+ac
+ac
+ab
+ab
+ab
+ab
+ab
+ab
+ac
+ac
+ag
+ag
+ah
+ag
+ah
+ah
+ag
+ag
+ag
+ag
+ag
+ag
+ac
+hn
+hg
+ho
+hp
+ar
+hn
+ab
+am
+am
+ab
+am
+an
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ae
+af
+ae
+ad
+af
+ae
+ad
+ao
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(50,1,1) = {"
+aa
+aa
+aa
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ab
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ae
+ae
+ad
+ad
+ae
+ae
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+
+(1,1,2) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+ad
+ad
+ad
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(2,1,2) = {"
+aa
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ab
+hq
+hr
+hs
+hr
+ht
+ac
+ac
+hu
+hv
+hv
+hw
+hx
+ac
+hy
+ac
+hr
+hr
+hz
+hA
+ac
+an
+an
+an
+an
+an
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+ad
+ad
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(3,1,2) = {"
+aa
+ac
+cq
+hB
+hC
+hD
+hE
+hF
+hG
+cq
+ab
+hy
+hH
+hr
+hI
+hJ
+ac
+ac
+hK
+hL
+hM
+hN
+hO
+ac
+ac
+ac
+hP
+hQ
+hR
+hR
+ab
+ab
+an
+an
+an
+an
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+aa
+aa
+aa
+aa
+hC
+hC
+hC
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(4,1,2) = {"
+aa
+ac
+cq
+hB
+hC
+hD
+fN
+fN
+fN
+cq
+hS
+hr
+hr
+hr
+hT
+hU
+ac
+ac
+hV
+hW
+hX
+hY
+hO
+ac
+hZ
+hr
+hr
+ia
+hC
+hC
+ab
+an
+an
+ib
+ib
+an
+an
+an
+an
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(5,1,2) = {"
+aa
+ac
+ic
+id
+id
+ie
+fN
+fN
+fN
+cq
+ab
+hr
+hr
+hr
+hr
+if
+ac
+ac
+ig
+ih
+ii
+ij
+ik
+il
+im
+hA
+hA
+in
+io
+ip
+ab
+an
+an
+cq
+cq
+cq
+iq
+cq
+an
+an
+hC
+hC
+hC
+hC
+hC
+hC
+aa
+aa
+aa
+aa
+aa
+aa
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(6,1,2) = {"
+aa
+ac
+cq
+fN
+fN
+ir
+fN
+fN
+fN
+hF
+ab
+is
+it
+hr
+hr
+iu
+ac
+ac
+iv
+hO
+iw
+hO
+ix
+ac
+iy
+hr
+iz
+iA
+hr
+iB
+ab
+an
+an
+iC
+cq
+iD
+iE
+iE
+cq
+iF
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+aa
+aa
+aa
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+bj
+bj
+bj
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(7,1,2) = {"
+aa
+ac
+iG
+fN
+iH
+iH
+iH
+iH
+fN
+iI
+ab
+ac
+iJ
+ac
+iK
+ac
+ac
+ac
+ac
+iL
+ac
+ac
+ac
+ac
+ac
+iJ
+iJ
+iJ
+iJ
+ac
+ab
+an
+an
+iM
+cq
+iN
+hC
+iO
+cp
+iF
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+aa
+aa
+aa
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+bj
+bj
+bj
+bj
+bj
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(8,1,2) = {"
+aa
+ac
+iP
+iQ
+iR
+iR
+iR
+iR
+fN
+iS
+ab
+hC
+hC
+iT
+iE
+iU
+hC
+hC
+iV
+iE
+iU
+hC
+hC
+hC
+hC
+hC
+iW
+hC
+hC
+hC
+ab
+an
+an
+iM
+cA
+iX
+iY
+iZ
+cp
+iF
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+aa
+aa
+hC
+hC
+hC
+hC
+aa
+hC
+hC
+hC
+bj
+bj
+bj
+bj
+bj
+hC
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(9,1,2) = {"
+aa
+ac
+iG
+fN
+ja
+ja
+ja
+ja
+fN
+jb
+ac
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+iW
+hC
+hC
+hC
+ab
+an
+an
+cq
+cq
+cq
+cp
+cp
+an
+an
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+aa
+hC
+hC
+hC
+hC
+hC
+aa
+aa
+hC
+hC
+bj
+bj
+bj
+bj
+bj
+hC
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(10,1,2) = {"
+aa
+ac
+jc
+fN
+jd
+fN
+fN
+fN
+fN
+cq
+iJ
+je
+jf
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+iW
+hC
+hC
+hC
+ab
+an
+an
+cq
+cq
+an
+an
+an
+an
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+aa
+aa
+hC
+hC
+hC
+bj
+bj
+bj
+hC
+hC
+hC
+aa
+aa
+aa
+aa
+aa
+"}
+(11,1,2) = {"
+aa
+ac
+jc
+cp
+jg
+cq
+cq
+cq
+cq
+cq
+iJ
+hC
+jh
+ji
+ji
+jj
+jk
+hC
+jl
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+iW
+hC
+hC
+hC
+ab
+ab
+an
+iL
+iL
+an
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+aa
+aa
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+bj
+bj
+bj
+aa
+aa
+aa
+aa
+"}
+(12,1,2) = {"
+aa
+ac
+ac
+ac
+jm
+jm
+ac
+ac
+iJ
+iJ
+ac
+hC
+hC
+hC
+hC
+hC
+hC
+ac
+ac
+ac
+ab
+ab
+ab
+ab
+ac
+jn
+iJ
+iJ
+iJ
+ac
+an
+an
+an
+cq
+cq
+an
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+bj
+bj
+bj
+bj
+bj
+aa
+aa
+aa
+"}
+(13,1,2) = {"
+aa
+hC
+hC
+ab
+cc
+jo
+ac
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+ac
+ab
+ab
+ab
+jp
+cs
+cr
+cq
+cq
+cq
+cq
+cq
+cq
+iL
+cq
+cp
+iq
+cp
+iF
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+aa
+hC
+hC
+bj
+bj
+bj
+bj
+bj
+aa
+aa
+aa
+"}
+(14,1,2) = {"
+aa
+hC
+hC
+ab
+cc
+cc
+iJ
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+ac
+ab
+cp
+cp
+cq
+cq
+cq
+cq
+cq
+cq
+jq
+cq
+cq
+iL
+cp
+cp
+cp
+cp
+iF
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+aa
+aa
+hC
+hC
+hC
+aa
+aa
+hC
+bj
+bj
+bj
+bj
+bj
+aa
+aa
+aa
+"}
+(15,1,2) = {"
+aa
+hC
+hC
+ab
+jo
+cc
+iJ
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+ab
+ab
+cp
+iD
+iE
+iE
+iE
+iE
+jr
+js
+jt
+iE
+iE
+an
+an
+an
+cp
+ju
+iF
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+aa
+aa
+aa
+hC
+hC
+hC
+hC
+hC
+hC
+bj
+bj
+bj
+bj
+bj
+aa
+aa
+aa
+"}
+(16,1,2) = {"
+aa
+hC
+hC
+ab
+jo
+cc
+iJ
+jv
+hC
+jw
+jx
+jy
+jz
+hC
+hC
+hC
+hC
+ab
+cp
+jA
+jB
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+an
+an
+an
+cq
+cq
+an
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+aa
+aa
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+bj
+bj
+bj
+bj
+bj
+aa
+aa
+aa
+"}
+(17,1,2) = {"
+aa
+hC
+hC
+ab
+cc
+cc
+ac
+hC
+jC
+ie
+cq
+cq
+iX
+jz
+hC
+hC
+hC
+ab
+cp
+cC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+an
+an
+an
+iL
+iL
+an
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+aa
+hC
+hC
+hC
+hC
+aa
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+bj
+bj
+bj
+hC
+aa
+aa
+aa
+"}
+(18,1,2) = {"
+aa
+ac
+ac
+ac
+cc
+jD
+ab
+ac
+ac
+ac
+iK
+iL
+ac
+bq
+ac
+ac
+ac
+ac
+cp
+cC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+an
+an
+an
+cq
+cq
+an
+an
+an
+an
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+aa
+aa
+hC
+hC
+hC
+hC
+hC
+bj
+bj
+bj
+bj
+bj
+bj
+bj
+hC
+hC
+hC
+hC
+hC
+aa
+aa
+aa
+"}
+(19,1,2) = {"
+ac
+ac
+ac
+jE
+jF
+jF
+jG
+ac
+jH
+ga
+ga
+jI
+jI
+jJ
+jK
+jL
+jL
+ac
+ac
+iJ
+iJ
+ac
+jn
+iJ
+iJ
+iJ
+ac
+jn
+iJ
+ac
+an
+an
+an
+iM
+cq
+cq
+cp
+cp
+an
+an
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+aa
+aa
+aa
+hC
+hC
+hC
+hC
+bj
+bj
+bj
+bj
+bj
+bj
+bj
+bj
+bj
+hC
+hC
+hC
+hC
+aa
+aa
+aa
+"}
+(20,1,2) = {"
+ac
+ac
+ac
+jM
+hC
+hC
+jN
+jO
+ga
+ga
+jP
+ga
+jI
+ac
+jQ
+jL
+jR
+ac
+jS
+hC
+hC
+hC
+iW
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+an
+an
+an
+iM
+cq
+iD
+iE
+jT
+cp
+iF
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+aa
+aa
+aa
+hC
+hC
+hC
+hC
+bj
+bj
+bj
+bj
+bj
+bj
+bj
+bj
+bj
+hC
+hC
+hC
+hC
+aa
+aa
+aa
+"}
+(21,1,2) = {"
+ac
+cc
+ac
+jU
+jV
+jV
+jN
+jO
+ga
+ga
+ga
+ga
+ga
+ac
+jW
+jX
+jY
+ac
+hC
+hC
+hC
+hC
+iW
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+an
+an
+an
+iC
+cq
+iN
+hC
+iO
+cq
+iF
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+bj
+bj
+bj
+bj
+bj
+bj
+bj
+bj
+bj
+hC
+hC
+hC
+hC
+hC
+aa
+aa
+"}
+(22,1,2) = {"
+ac
+ac
+ac
+cc
+cc
+cc
+cc
+ac
+jH
+ga
+jZ
+ga
+ka
+jJ
+jW
+jL
+jL
+ac
+hC
+hC
+hC
+kb
+kc
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+an
+an
+kd
+cq
+cA
+iX
+jy
+iY
+cq
+iF
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+bj
+bj
+bj
+bj
+bj
+bj
+bj
+bj
+aa
+aa
+hC
+aa
+hC
+hC
+aa
+aa
+"}
+(23,1,2) = {"
+aa
+ac
+ac
+ac
+ke
+ke
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+an
+an
+kd
+cp
+iq
+cq
+cq
+kf
+an
+an
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+aa
+bj
+bj
+bj
+bj
+bj
+bj
+aa
+aa
+hC
+hC
+hC
+aa
+aa
+aa
+"}
+(24,1,2) = {"
+aa
+ac
+kg
+kg
+fo
+fo
+ac
+an
+an
+an
+an
+an
+an
+an
+an
+an
+an
+an
+hC
+hC
+hC
+kh
+ki
+kj
+kj
+kj
+kj
+kj
+kj
+kj
+an
+an
+iF
+iF
+iF
+iF
+ab
+ab
+an
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+aa
+aa
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+aa
+aa
+aa
+aa
+"}
+(25,1,2) = {"
+aa
+ac
+kk
+kl
+km
+kl
+ac
+an
+hC
+hC
+hC
+kn
+hC
+hC
+hC
+ko
+hC
+an
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+an
+an
+hC
+hC
+hC
+hC
+hC
+ab
+an
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+aa
+aa
+aa
+ad
+"}
+(26,1,2) = {"
+aa
+ac
+kp
+kl
+kq
+kl
+ac
+an
+kr
+ks
+kt
+ku
+hC
+hC
+hC
+kv
+hC
+iJ
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+an
+hC
+hC
+hC
+hC
+hC
+ab
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+aa
+aa
+ad
+ad
+ad
+"}
+(27,1,2) = {"
+aa
+ac
+kw
+kl
+kl
+kx
+ac
+do
+hC
+ky
+hC
+kn
+hC
+ky
+hC
+kz
+hC
+iJ
+kA
+kA
+kB
+kC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+an
+hC
+hC
+hC
+hC
+hC
+ab
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+aa
+aa
+aa
+ad
+ad
+"}
+(28,1,2) = {"
+aa
+ac
+kD
+kE
+kF
+kx
+ac
+an
+hC
+hC
+hC
+kn
+hC
+hC
+hC
+kG
+hC
+iJ
+hC
+hC
+hC
+kH
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+an
+hC
+hC
+hC
+hC
+hC
+ab
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+aa
+aa
+aa
+ad
+ad
+"}
+(29,1,2) = {"
+aa
+ac
+kI
+kl
+kF
+kJ
+ac
+an
+jf
+hC
+hC
+kn
+hC
+hC
+hC
+kK
+kL
+an
+hC
+hC
+hC
+kM
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+an
+an
+hC
+hC
+hC
+hC
+hC
+ab
+an
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+aa
+aa
+aa
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+aa
+aa
+aa
+ad
+"}
+(30,1,2) = {"
+aa
+ac
+fo
+fo
+fo
+fo
+ac
+an
+an
+an
+an
+an
+an
+an
+an
+an
+an
+an
+hC
+hC
+hC
+hC
+hC
+kN
+hC
+hC
+hC
+hC
+hC
+hC
+an
+an
+iF
+iF
+iF
+iF
+an
+ab
+an
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+aa
+aa
+aa
+hC
+bj
+bj
+bj
+bj
+bj
+bj
+bj
+aa
+aa
+aa
+aa
+"}
+(31,1,2) = {"
+aa
+ac
+ac
+ke
+ke
+ac
+ac
+aa
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+hC
+hC
+hC
+hC
+hC
+kO
+je
+je
+jf
+hC
+hC
+hC
+an
+an
+iM
+cq
+cq
+iq
+cp
+kP
+an
+an
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+aa
+aa
+aa
+hC
+aa
+aa
+aa
+hC
+bj
+bj
+bj
+bj
+bj
+bj
+bj
+bj
+bj
+hC
+aa
+aa
+"}
+(32,1,2) = {"
+aa
+aa
+hC
+hC
+kQ
+hC
+aa
+aa
+ac
+kR
+kS
+kT
+kU
+kV
+kW
+kS
+kX
+ac
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+iW
+hC
+hC
+hC
+an
+an
+iM
+kY
+cq
+iD
+iE
+kZ
+cp
+iF
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+aa
+aa
+aa
+aa
+aa
+aa
+hC
+hC
+bj
+bj
+bj
+bj
+bj
+bj
+bj
+bj
+bj
+hC
+aa
+aa
+"}
+(33,1,2) = {"
+aa
+aa
+aa
+hC
+hC
+hC
+la
+aa
+ac
+lb
+lc
+ak
+ak
+ak
+ak
+lc
+ld
+ac
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+iW
+hC
+hC
+hC
+an
+an
+an
+iq
+cq
+iN
+hC
+iO
+cq
+iF
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+aa
+aa
+aa
+aa
+hC
+hC
+hC
+bj
+bj
+bj
+bj
+bj
+bj
+bj
+bj
+bj
+hC
+aa
+aa
+"}
+(34,1,2) = {"
+aa
+aa
+aa
+aa
+le
+lf
+le
+la
+ac
+lg
+ak
+ak
+ak
+ak
+ak
+ak
+lh
+ac
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+iW
+hC
+hC
+hC
+an
+an
+an
+hC
+cq
+li
+jy
+jy
+cq
+iF
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+aa
+bj
+bj
+bj
+bj
+bj
+bj
+hC
+hC
+hC
+aa
+"}
+(35,1,2) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+la
+la
+lj
+kV
+kV
+kV
+lk
+ll
+kV
+kV
+lm
+ac
+ac
+ln
+ac
+ac
+ac
+ac
+ac
+lo
+iJ
+iJ
+ac
+ln
+an
+an
+hC
+hC
+hC
+cq
+lp
+cq
+an
+an
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+aa
+aa
+hC
+hC
+hC
+hC
+aa
+aa
+aa
+aa
+aa
+"}
+(36,1,2) = {"
+aa
+ab
+ab
+ab
+ab
+ab
+ab
+ac
+ac
+ac
+iJ
+iJ
+ac
+ac
+iK
+iL
+ac
+ac
+lq
+jL
+lr
+jW
+jW
+jJ
+cq
+fN
+fN
+fN
+ls
+ac
+an
+an
+an
+lt
+hC
+ab
+ab
+ab
+an
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+aa
+aa
+aa
+hC
+hC
+hC
+hC
+hC
+aa
+aa
+aa
+aa
+"}
+(37,1,2) = {"
+aa
+ab
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+iW
+hC
+hC
+lu
+cq
+cq
+lv
+ac
+jL
+jR
+jL
+jW
+lw
+ac
+lx
+ly
+lz
+fN
+cq
+ac
+ab
+an
+am
+hC
+am
+ab
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+aa
+aa
+aa
+hC
+hC
+hC
+hC
+hC
+hC
+aa
+hC
+aa
+"}
+(38,1,2) = {"
+aa
+ab
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+iW
+hC
+hC
+iV
+iE
+iE
+iE
+ac
+jL
+jR
+jX
+jW
+lA
+ac
+cq
+lB
+lz
+fN
+cq
+ac
+ab
+an
+hC
+hC
+hC
+an
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+bj
+bj
+bj
+hC
+hC
+hC
+aa
+aa
+aa
+"}
+(39,1,2) = {"
+aa
+ab
+lC
+lD
+lD
+lD
+lD
+lD
+lD
+lD
+lE
+hC
+hC
+hC
+hC
+hC
+hC
+ac
+jL
+jL
+lF
+jK
+jW
+jJ
+cq
+fN
+lG
+fN
+ib
+ac
+ab
+an
+hC
+am
+am
+an
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+aa
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+bj
+bj
+bj
+bj
+bj
+hC
+hC
+hC
+aa
+aa
+"}
+(40,1,2) = {"
+aa
+ab
+lH
+lH
+hC
+hC
+hC
+hC
+hC
+hC
+iW
+hC
+hC
+hC
+hC
+hC
+hC
+ac
+ac
+ln
+ac
+ac
+ac
+ac
+cq
+fN
+lI
+fN
+ib
+ac
+ab
+an
+hC
+hC
+am
+ab
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+aa
+aa
+aa
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+bj
+bj
+bj
+bj
+bj
+hC
+hC
+aa
+aa
+aa
+"}
+(41,1,2) = {"
+aa
+ab
+ab
+ab
+ac
+lo
+iJ
+ac
+lo
+iJ
+ac
+lJ
+lK
+lL
+lM
+lL
+lL
+lN
+hC
+hC
+hC
+hC
+hC
+ac
+ac
+iL
+ac
+iL
+ac
+ac
+ab
+an
+hC
+hC
+hC
+ab
+ab
+an
+an
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+aa
+aa
+aa
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+bj
+bj
+bj
+bj
+bj
+hC
+hC
+aa
+aa
+aa
+"}
+(42,1,2) = {"
+aa
+ab
+ga
+ga
+lO
+ga
+lP
+lO
+lP
+lQ
+ac
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+ac
+lR
+cq
+cq
+cq
+lS
+ac
+ab
+an
+an
+hC
+hC
+cq
+iq
+cq
+an
+an
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+aa
+aa
+aa
+aa
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+bj
+bj
+bj
+hC
+hC
+aa
+aa
+aa
+aa
+"}
+(43,1,2) = {"
+aa
+ab
+lT
+lU
+lU
+lQ
+lU
+lU
+lU
+ga
+ac
+iJ
+iJ
+ac
+jS
+hC
+ac
+ac
+iJ
+hC
+ac
+hC
+iJ
+ac
+lV
+cq
+lv
+cq
+cq
+ac
+lW
+an
+an
+cq
+hC
+iD
+lX
+iE
+cq
+iF
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+aa
+aa
+aa
+hC
+hC
+hC
+hC
+hC
+hC
+aa
+aa
+bj
+bj
+bj
+hC
+hC
+hC
+hC
+aa
+aa
+aa
+aa
+aa
+"}
+(44,1,2) = {"
+aa
+ab
+lO
+lU
+ga
+lY
+ga
+ga
+lQ
+ga
+jm
+cc
+lZ
+ma
+hC
+hC
+hC
+hC
+hC
+cc
+hC
+hC
+cc
+jm
+cq
+cq
+cq
+cq
+cq
+ac
+ab
+an
+an
+iM
+cq
+iN
+hC
+mb
+cq
+iF
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+aa
+aa
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+aa
+bj
+bj
+bj
+bj
+bj
+hC
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(45,1,2) = {"
+aa
+ac
+mc
+md
+ga
+me
+mf
+mg
+mh
+mi
+jm
+ma
+mj
+cc
+cc
+hC
+hC
+hC
+hC
+cc
+cc
+ma
+cc
+jm
+cq
+cq
+cq
+cq
+cq
+ac
+ab
+an
+an
+iM
+mk
+iX
+jy
+jy
+cq
+iF
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+aa
+bj
+bj
+bj
+bj
+bj
+hC
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(46,1,2) = {"
+aa
+ac
+lQ
+lQ
+ga
+ml
+mm
+mn
+hC
+hC
+ac
+iJ
+hC
+ac
+lo
+iJ
+ac
+ac
+ma
+iJ
+ac
+jn
+iJ
+ac
+mo
+mp
+cq
+mp
+mq
+ac
+lW
+an
+an
+mr
+cq
+cq
+iq
+cq
+an
+an
+aa
+aa
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+aa
+aa
+hC
+hC
+hC
+hC
+aa
+aa
+bj
+bj
+bj
+bj
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(47,1,2) = {"
+aa
+ab
+lT
+lU
+ga
+ms
+ms
+mn
+jV
+jV
+iJ
+hC
+hC
+iW
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+hC
+ac
+mt
+fN
+mu
+fN
+kV
+ac
+ab
+an
+an
+cq
+cq
+ab
+ab
+an
+an
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+hC
+hC
+aa
+aa
+aa
+aa
+aa
+aa
+hC
+hC
+hC
+hC
+bj
+bj
+bj
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(48,1,2) = {"
+aa
+ab
+lQ
+lY
+ga
+ga
+ga
+ga
+ga
+lQ
+iJ
+hC
+hC
+iW
+mv
+mw
+mx
+hC
+hC
+kb
+lD
+lD
+lD
+iJ
+kV
+fN
+fN
+fN
+kV
+ac
+ab
+an
+an
+ab
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+ad
+aa
+aa
+aa
+aa
+hC
+hC
+hC
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(49,1,2) = {"
+aa
+ab
+ab
+ab
+ac
+bq
+ac
+ac
+bq
+ac
+ac
+jS
+hC
+iW
+hC
+hC
+my
+hC
+hC
+mz
+hC
+hC
+hC
+ac
+mA
+fN
+mB
+mC
+mD
+ac
+an
+an
+an
+an
+an
+an
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+ad
+ad
+ad
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(50,1,2) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+mE
+aa
+aa
+aa
+aa
+ac
+ac
+ac
+ac
+ln
+ac
+ac
+an
+an
+an
+an
+an
+an
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+ad
+ad
+ad
+ad
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}

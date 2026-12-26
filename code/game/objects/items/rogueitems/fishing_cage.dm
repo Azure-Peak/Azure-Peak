@@ -63,6 +63,9 @@
 			if(do_after(user, deploy_speed, target = src))
 				STOP_PROCESSING(SSobj, src)
 				deployed = 0
+				if(bait && HAS_TRAIT(bait, TRAIT_BAIT_UNCONSUMABLE))
+					bait.forceMove(get_turf(user))
+					bait = null
 				QDEL_NULL(bait)
 				desc = initial(desc)
 				icon_state = initial(icon_state)
@@ -99,9 +102,10 @@
 			var/datum/fish_source/source = GLOB.preset_fish_sources[/datum/fish_source/cage]
 			caught = pickweight(source.get_fish_table(get_turf(src)))
 			icon_state = "fishingcage_caught"
-			bait.baitresilience--
-			if(bait.baitresilience <= 0)
-				QDEL_NULL(bait)
+			if(!HAS_TRAIT(bait, TRAIT_BAIT_UNCONSUMABLE))
+				bait.baitresilience--
+				if(bait.baitresilience <= 0)
+					QDEL_NULL(bait)
 			STOP_PROCESSING(SSobj, src)
 	..()
 

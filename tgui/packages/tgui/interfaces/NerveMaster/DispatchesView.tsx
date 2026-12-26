@@ -13,6 +13,7 @@ import {
   SEAL_RED,
   sectionHeaderStyle,
 } from '../common/parchment';
+import { encampmentStatus } from '../Noticeboard/AvisaSections/EncampmentsSection';
 import { ATCLoanSection } from './ATCLoanSection';
 import type { Data, EconomicEvent } from './types';
 
@@ -30,6 +31,7 @@ export const DispatchesView = (props: { data: Data }) => {
   const { data } = props;
   const events = data.events || [];
   const blockades = data.blockades || [];
+  const encampments = data.encampments || [];
 
   const p = data.banditry_projection;
   const hasBrigands = !!p && (p.total > 0 || p.debt > 0 || p.hoard_total > 0);
@@ -79,6 +81,33 @@ export const DispatchesView = (props: { data: Data }) => {
                 ))}
               </div>
             ))}
+          </div>
+        )}
+
+        {encampments.length > 0 && (
+          <div>
+            <div style={headerStyle}>Known Encampments & Ruins</div>
+            {encampments.map((encampment) => {
+              const status = encampmentStatus(encampment);
+              return (
+                <div key={encampment.name} style={{ marginBottom: '6px' }}>
+                  <div>
+                    <b>{encampment.name}</b>
+                    {!!encampment.region && (
+                      <span style={smallSoft}> - {encampment.region}</span>
+                    )}
+                  </div>
+                  <div style={{ paddingLeft: '10px' }}>
+                    <span style={{ color: status.color }}>{status.text}</span>
+                    {!!encampment.reported && (
+                      <span style={smallSoft}>
+                        , last report {encampment.reported}
+                      </span>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
           </div>
         )}
 

@@ -508,6 +508,13 @@
 		/obj/item/rogueore/silver = 3,
 	)
 
+/obj/effect/spawner/lootdrop/blacksteel_ingot
+	name = "blacksteel bar spawner"
+	icon_state = "material"
+	lootcount = 1
+	loot_value = LOOT_VALUE_BLACKSTEEL_INGOT
+	loot = list(/obj/item/ingot/blacksteel = 1)
+
 /obj/effect/spawner/lootdrop/spider_cave_loot
 	name = "spider cave loot spawner"
 	icon_state = "genhi"

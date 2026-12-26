@@ -3,6 +3,7 @@
 
 /// Items supplied by the church cannot be donated to its altar.
 #define TRAIT_CHURCH_IMPORTED "church_imported"
+#define TRAIT_RELIC "relic"
 
 // ROGUETRAITS (description when rmb skills button)
 #define TRAIT_WEBWALK "Webwalker"

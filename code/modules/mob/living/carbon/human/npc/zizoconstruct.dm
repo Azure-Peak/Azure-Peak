@@ -1,4 +1,5 @@
 /mob/living/carbon/human/species/construct/metal/zizoconstruct
+	MAP_LABEL("ZIZO - CONSTR")
 
 	race = /datum/species/construct/metal
 	name_override = "Bronze Construct"

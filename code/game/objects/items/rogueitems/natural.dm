@@ -11,6 +11,7 @@
 	grid_width = 32
 	grid_height = 32
 	var/sharpening_factor = 0
+	var/restores_max_sharpness = FALSE
 	var/spark_chance = 0
 
 /obj/item/natural/attackby(obj/item/W, mob/living/user)

@@ -1,0 +1,150 @@
+import { type CSSProperties, useState } from 'react';
+
+import {
+  FONT_BODY,
+  INK,
+  INK_FAINT,
+  INK_SOFT,
+  inkButtonStyle,
+  PARCHMENT_SHADOW,
+  SEAL_AMBER,
+  SEAL_GREEN,
+  SEAL_RED,
+  SERIF,
+} from '../../common/parchment';
+import type { Encampment, NoticeboardData } from '../types';
+
+const tableStyle: CSSProperties = {
+  width: '100%',
+  borderCollapse: 'collapse',
+  fontFamily: SERIF,
+  fontSize: FONT_BODY,
+};
+
+const headerCellStyle: CSSProperties = {
+  textAlign: 'left',
+  padding: '4px 8px 6px 8px',
+  color: SEAL_AMBER,
+  borderBottom: `1px solid ${INK_FAINT}`,
+};
+
+const headerCellWithDivider: CSSProperties = {
+  ...headerCellStyle,
+  borderLeft: `1px dashed ${PARCHMENT_SHADOW}`,
+};
+
+const cellStyle: CSSProperties = {
+  padding: '6px 8px',
+  borderBottom: `1px dashed ${PARCHMENT_SHADOW}`,
+  verticalAlign: 'top',
+  color: INK,
+};
+
+const cellWithDivider: CSSProperties = {
+  ...cellStyle,
+  borderLeft: `1px dashed ${PARCHMENT_SHADOW}`,
+};
+
+export const encampmentStatus = (encampment: Encampment) => {
+  switch (encampment.report) {
+    case 'occupied':
+      return { text: encampment.holder, color: SEAL_RED };
+    case 'cleared':
+      return { text: 'Cleared', color: SEAL_GREEN };
+    case 'empty':
+      return { text: 'Abandoned', color: INK_FAINT };
+    default:
+      return { text: 'Unknown', color: INK_FAINT };
+  }
+};
+
+export const EncampmentsSection = ({ data }: { data: NoticeboardData }) => {
+  const encampments = data.encampments ?? [];
+  const [helpOpen, setHelpOpen] = useState(false);
+
+  return (
+    <>
+      <div style={{ marginBottom: 10 }}>
+        <button
+          type="button"
+          style={{
+            ...inkButtonStyle({}),
+            fontSize: FONT_BODY,
+            padding: '2px 6px',
+          }}
+          onClick={() => setHelpOpen((v) => !v)}
+        >
+          ?
+        </button>
+        {helpOpen && <HelpPanel />}
+      </div>
+
+      {encampments.length === 0 ? (
+        <div
+          style={{
+            color: INK_FAINT,
+            textAlign: 'center',
+            padding: '24px 0',
+          }}
+        >
+          No encampments known.
+        </div>
+      ) : (
+        <table style={tableStyle}>
+          <thead>
+            <tr>
+              <th style={headerCellStyle}>Encampment</th>
+              <th style={headerCellWithDivider}>Region</th>
+              <th style={headerCellWithDivider}>Occupied By</th>
+              <th style={headerCellWithDivider}>Last Report</th>
+            </tr>
+          </thead>
+          <tbody>
+            {encampments.map((encampment) => {
+              const status = encampmentStatus(encampment);
+              return (
+                <tr key={encampment.name}>
+                  <td style={{ ...cellStyle, fontWeight: 'bold' }}>
+                    {encampment.name}
+                    {!!encampment.major && ' (Major)'}
+                  </td>
+                  <td style={cellWithDivider}>{encampment.region || '-'}</td>
+                  <td
+                    style={{
+                      ...cellWithDivider,
+                      color: status.color,
+                      fontWeight: 'bold',
+                    }}
+                  >
+                    {status.text}
+                  </td>
+                  <td style={{ ...cellWithDivider, color: INK_SOFT }}>
+                    {encampment.reported || '-'}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      )}
+    </>
+  );
+};
+
+const HelpPanel = () => (
+  <div
+    style={{
+      marginTop: 8,
+      padding: '8px 12px',
+      background: 'var(--p-card-bg)',
+      border: `1px solid ${INK_FAINT}`,
+      color: INK_SOFT,
+      fontSize: FONT_BODY,
+      lineHeight: 1.5,
+    }}
+  >
+    Also known as a dungeon, these will repopulate once every hour and may
+    contain random factions and certain rewards. A blockade can be alternatively
+    cleared by clearing a major encampment or ruin in the region.
+  </div>
+);

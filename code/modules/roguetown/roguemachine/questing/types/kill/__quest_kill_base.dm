@@ -46,7 +46,7 @@
 	var/bands = bands_to_clear()
 	if(bands <= 0)
 		return
-	TR.reduce_latent_ambush(bands * THREAT_POINTS_PER_BAND)
+	TR.reduce_latent_ambush(bands * THREAT_POINTS_PER_BAND, relieves_blockade = TRUE)
 	announce_to_bearer("<b>The road is safer.</b> This contract drove [bands] band(s) of threat out of the region.")
 
 /datum/quest/kill/proc/bands_to_clear()
@@ -661,61 +661,15 @@
 	var/list/result = list()
 	if(!faction || !length(faction.mob_types) || tp_budget <= 0)
 		return result
-	var/budget = scaled_threat_budget() - reserved_tp
 	var/list/candidates = compose_candidates()
 	if(!length(candidates))
 		return result
-	// First purchase.
-	var/first_pick = pickweight(candidates)
-	result += first_pick
-	budget -= max(initial_threat_point(first_pick), 1)
-	// Continue until budget runs dry or hard cap.
-	while(budget > 0 && length(result) < QUEST_KILL_MAX_MOBS)
-		var/picked = pickweight(candidates)
-		if(!picked)
-			break
-		var/cost = max(initial_threat_point(picked), 1)
-		// If this pick overshoots, try one re-roll for a cheaper pick.
-		if(cost > budget)
-			picked = pickweight(candidates)
-			cost = max(initial_threat_point(picked), 1)
-			if(cost > budget)
-				break
-		result += picked
-		budget -= cost
-	if(budget > 0 && length(result) >= QUEST_KILL_MAX_MOBS)
-		upgrade_warband(result, candidates, budget)
-	// Top up to min_mobs even if budget is spent — ensures e.g. Easy Kill always has ≥2 targets.
-	while(length(result) < min_mobs && length(result) < QUEST_KILL_MAX_MOBS)
-		var/picked = pickweight(candidates)
-		if(!picked)
-			break
-		result += picked
+	result = compose_threat_picks(candidates, scaled_threat_budget() - reserved_tp, QUEST_KILL_MAX_MOBS, min_mobs)
 	if(fellowship_extras && fellowship_threat_mult > 1)
 		var/floor_count = min(estimate_mob_count() + fellowship_extras, QUEST_KILL_MAX_MOBS)
 		while(length(result) < floor_count)
 			result += pickweight(candidates)
 	return result
-
-/datum/quest/kill/proc/upgrade_warband(list/result, list/candidates, budget)
-	while(budget > 0)
-		var/cheapest_index = 0
-		var/cheapest_cost = INFINITY
-		for(var/i in 1 to length(result))
-			var/cost = initial_threat_point(result[i])
-			if(cost < cheapest_cost)
-				cheapest_cost = cost
-				cheapest_index = i
-		var/list/upgrades = list()
-		for(var/path in candidates)
-			var/cost = initial_threat_point(path)
-			if(cost > cheapest_cost && cost - cheapest_cost <= budget)
-				upgrades[path] = candidates[path]
-		if(!length(upgrades))
-			return
-		var/picked = pickweight(upgrades)
-		budget -= initial_threat_point(picked) - cheapest_cost
-		result[cheapest_index] = picked
 
 /datum/quest/kill/get_additional_reward(turf/origin_turf, turf/target_turf)
 	if(streams)

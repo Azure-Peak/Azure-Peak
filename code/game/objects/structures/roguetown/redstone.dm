@@ -133,6 +133,9 @@ GLOBAL_LIST_EMPTY(redstone_objs)
 /obj/structure/proc/redstone_triggered(mob/user)
 	return
 
+/obj/structure/proc/set_gate_open(open)
+	return
+
 /obj/structure/lever
 	name = "lever"
 	desc = "I want to pull it."
@@ -142,7 +145,54 @@ GLOBAL_LIST_EMPTY(redstone_objs)
 	anchored = TRUE
 	max_integrity = 3000
 	var/toggled = FALSE
+	var/starts_boss_fight = FALSE
+	var/datum/dungeon/dungeon
 	redstone_structure = TRUE
+
+/obj/structure/lever/Initialize(mapload)
+	. = ..()
+	if(starts_boss_fight)
+		SSdungeons.boss_levers += src
+
+/obj/structure/lever/Destroy()
+	if(starts_boss_fight)
+		SSdungeons.boss_levers -= src
+		dungeon?.boss_levers -= src
+		dungeon = null
+	return ..()
+
+/obj/structure/lever/proc/toggle(mob/user)
+	if(starts_boss_fight && dungeon)
+		switch(dungeon.offer_challenge(user, src))
+			if(DUNGEON_TRIGGER_BLOCKED)
+				return
+			if(DUNGEON_TRIGGER_CHALLENGED)
+				flip()
+				return
+	flip()
+	actuate(user)
+
+/obj/structure/lever/proc/flip()
+	toggled = !toggled
+	icon_state = "leverfloor[toggled]"
+	playsound(src, 'sound/foley/lever.ogg', 100, extrarange = 3)
+
+/obj/structure/lever/proc/actuate(mob/user)
+	for(var/obj/structure/O in redstone_attached)
+		INVOKE_ASYNC(O, TYPE_PROC_REF(/obj/structure, redstone_triggered))
+	if(!starts_boss_fight || !dungeon)
+		return
+	dungeon.set_boss_gates_open(toggled)
+	if(toggled)
+		dungeon.activate_boss_fight(user)
+
+/obj/structure/lever/proc/reset_toggle()
+	if(!toggled)
+		return
+	toggled = FALSE
+	icon_state = initial(icon_state)
+	for(var/obj/structure/attached as anything in redstone_attached)
+		INVOKE_ASYNC(attached, TYPE_PROC_REF(/obj/structure, redstone_triggered))
 
 /obj/structure/lever/get_mechanics_examine(mob/user)
 	. = ..()
@@ -158,11 +208,7 @@ GLOBAL_LIST_EMPTY(redstone_objs)
 		user.visible_message(span_warning("[user] pulls the lever."))
 		log_game("[key_name(user)] pulled the lever with redstone id \"[redstone_id]\"")
 		if(do_after(user, used_time, target = user))
-			for(var/obj/structure/O in redstone_attached)
-				spawn(0) O.redstone_triggered()
-			toggled = !toggled
-			icon_state = "leverfloor[toggled]"
-			playsound(src, 'sound/foley/lever.ogg', 100, extrarange = 3)
+			toggle(user)
 
 
 /obj/structure/lever/attackby(obj/item/I, mob/user, params)
@@ -194,11 +240,7 @@ GLOBAL_LIST_EMPTY(redstone_objs)
 		user.visible_message("<span class='warning'>[user] kicks the lever!</span>")
 		playsound(src, 'sound/combat/hits/onwood/woodimpact (1).ogg', 100)
 		if(prob(L.STASTR * 4))
-			for(var/obj/structure/O in redstone_attached)
-				spawn(0) O.redstone_triggered()
-			toggled = !toggled
-			icon_state = "leverfloor[toggled]"
-			playsound(src, 'sound/foley/lever.ogg', 100, extrarange = 3)
+			toggle(user)
 
 /obj/structure/lever/wall
 	icon_state = "leverwall0"

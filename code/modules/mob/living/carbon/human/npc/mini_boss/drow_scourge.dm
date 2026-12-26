@@ -1,4 +1,5 @@
 /mob/living/carbon/human/species/elf/dark/drowraider/scourge
+	MAP_LABEL("DROW - BOSS")
 	threat_point = THREAT_ELITE
 	boss_class = BOSS_CLASS_SCOURGE
 	npc_archetype = /datum/npc_archetype/drow/scourge

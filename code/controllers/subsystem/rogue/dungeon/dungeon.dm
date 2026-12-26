@@ -1,0 +1,203 @@
+SUBSYSTEM_DEF(dungeons)
+	name = "Dungeons"
+	flags = SS_NO_FIRE
+	init_order = INIT_ORDER_MINOR_MAPPING
+	var/list/dungeons = list()
+	var/list/fog_walls = list()
+	var/list/boss_levers = list()
+	var/list/boss_winches = list()
+	var/list/boss_gates = list()
+	var/list/dungeon_chests = list()
+	var/list/layout_levels = list()
+	var/list/unknown_portals = list()
+
+/datum/controller/subsystem/dungeons/PreInit()
+	for(var/dungeon_type in subtypesof(/datum/dungeon))
+		dungeons += new dungeon_type()
+
+/datum/controller/subsystem/dungeons/Initialize(mapload)
+	for(var/obj/effect/landmark/dungeon_boss/boss_spawn in GLOB.landmarks_list)
+		var/datum/dungeon/dungeon = get_dungeon_at(boss_spawn)
+		if(!dungeon)
+			stack_trace("Dungeon boss landmark outside any dungeon area at [AREACOORD(boss_spawn)]")
+			continue
+		if(dungeon.boss_spawn)
+			stack_trace("Second boss landmark for [dungeon.name] at [AREACOORD(boss_spawn)]")
+			continue
+		dungeon.boss_spawn = boss_spawn
+	for(var/obj/effect/landmark/dungeon_guard/guard_spawn in GLOB.landmarks_list)
+		var/datum/dungeon/dungeon = get_dungeon_at(guard_spawn)
+		if(!dungeon)
+			stack_trace("Dungeon guard landmark outside any dungeon area at [AREACOORD(guard_spawn)]")
+			continue
+		dungeon.guard_spawns += guard_spawn
+	for(var/obj/effect/oneway/dungeon_fog/fog as anything in fog_walls)
+		var/datum/dungeon/dungeon = get_dungeon_at(fog)
+		if(!dungeon)
+			stack_trace("Dungeon fog wall outside any dungeon area at [AREACOORD(fog)]")
+			continue
+		dungeon.fog_walls += fog
+		fog.dungeon = dungeon
+	for(var/obj/structure/lever/lever as anything in boss_levers)
+		var/datum/dungeon/dungeon = get_dungeon_at(lever)
+		if(!dungeon)
+			stack_trace("Dungeon boss lever outside any dungeon area at [AREACOORD(lever)]")
+			continue
+		dungeon.boss_levers += lever
+		lever.dungeon = dungeon
+	for(var/obj/structure/winch/winch as anything in boss_winches)
+		var/datum/dungeon/dungeon = get_dungeon_at(winch)
+		if(!dungeon)
+			stack_trace("Dungeon boss winch outside any dungeon area at [AREACOORD(winch)]")
+			continue
+		winch.dungeon = dungeon
+	for(var/obj/structure/boss_gate as anything in boss_gates)
+		var/datum/dungeon/dungeon = get_dungeon_at(boss_gate)
+		if(!dungeon)
+			stack_trace("Dungeon boss gate outside any dungeon area at [AREACOORD(boss_gate)]")
+			continue
+		dungeon.boss_gates += boss_gate
+	for(var/obj/structure/closet/crate/chest/dungeon/chest as anything in dungeon_chests)
+		var/datum/dungeon/dungeon = get_dungeon_at(chest)
+		if(!dungeon)
+			stack_trace("Dungeon chest outside any dungeon area at [AREACOORD(chest)]")
+			continue
+		dungeon.chests += chest
+		chest.dungeon = dungeon
+	// Due to initilization order, this is actually the cheapest way we can do it to claim mobs that are already in dungeons.
+	for(var/mob/living/mapped_mob as anything in GLOB.mob_living_list)
+		var/datum/dungeon/dungeon = get_dungeon_at(mapped_mob)
+		dungeon?.claim_mapped_mob(mapped_mob)
+	for(var/datum/dungeon/dungeon as anything in dungeons)
+		dungeon.setup()
+	return ..()
+
+/datum/controller/subsystem/dungeons/proc/load_layouts()
+	find_layout_levels()
+	var/list/unused = list()
+	for(var/datum/dungeon/dungeon as anything in dungeons)
+		if(length(dungeon.layouts))
+			unused += dungeon
+	for(var/obj/structure/fluff/traveltile/dungeon/unknown_portal/portal as anything in shuffle(unknown_portals))
+		if(!length(unused))
+			return
+		var/datum/dungeon/dungeon = pick_n_take(unused)
+		var/turf/corner = load_layout(dungeon)
+		if(corner)
+			link_portal(portal, dungeon)
+
+/datum/controller/subsystem/dungeons/proc/load_layout(datum/dungeon/dungeon)
+	var/datum/map_template/dungeon_layout/layout_type = pickweight(dungeon.layouts)
+	var/datum/map_template/dungeon_layout/layout = SSmapping.map_templates[initial(layout_type.id)]
+	if(!istype(layout, layout_type) || !layout.width)
+		stack_trace("Dungeon layout [layout_type] for [dungeon.name] has no usable map")
+		return null
+	var/turf/corner = place_layout(layout)
+	if(!corner || !layout.load(corner, place_on_top = FALSE))
+		stack_trace("Dungeon layout [layout_type] for [dungeon.name] failed to load")
+		return null
+	dungeon.layout = layout
+	dungeon.layout_corner = corner
+	return corner
+
+/datum/controller/subsystem/dungeons/proc/link_portal(obj/structure/fluff/traveltile/dungeon/unknown_portal/portal, datum/dungeon/dungeon)
+	dungeon.portal = portal
+	portal.dungeon = dungeon
+	portal.desc = "A portal made from ruptured leylines, leading to one of the old ruins of Tarichea. It requires a fellowship of [dungeon.min_party] or more."
+	var/area/portal_area = get_area(portal)
+	dungeon.threat_region = portal_area.threat_region
+	for(var/turf/tile as anything in dungeon.get_layout_turfs())
+		var/obj/structure/fluff/traveltile/dungeon/pocket_exit/exit = locate() in tile
+		if(!exit)
+			continue
+		portal.aportalid = "[dungeon.type]_portal"
+		portal.aportalgoesto = "[dungeon.type]_exit"
+		exit.aportalid = portal.aportalgoesto
+		exit.aportalgoesto = portal.aportalid
+		exit.dungeon = dungeon
+		dungeon.exit_portal = exit
+		return
+	stack_trace("Dungeon layout [dungeon.layout.type] for [dungeon.name] has no exit")
+
+/datum/controller/subsystem/dungeons/proc/find_layout_levels()
+	var/datum/dungeon_layout_level/current
+	for(var/z in SSmapping.levels_by_trait(ZTRAIT_DUNGEON_LAYOUTS))
+		if(current && z == current.bottom_z + current.floors && SSmapping.level_trait(z, ZTRAIT_DOWN))
+			current.floors++
+			continue
+		current = new /datum/dungeon_layout_level(z, 1)
+		layout_levels += current
+
+/datum/controller/subsystem/dungeons/proc/place_layout(datum/map_template/dungeon_layout/layout)
+	for(var/datum/dungeon_layout_level/level as anything in layout_levels)
+		var/turf/corner = level.place(layout)
+		if(corner)
+			return corner
+	var/datum/dungeon_layout_level/new_level = add_layout_level(layout)
+	return new_level.place(layout)
+
+/datum/controller/subsystem/dungeons/proc/add_layout_level(datum/map_template/dungeon_layout/layout)
+	world.increase_max_x(layout.width + 2)
+	world.increase_max_y(layout.height + 2)
+	var/bottom_z
+	for(var/story in 1 to layout.floors)
+		var/list/traits = list(
+			ZTRAIT_STATION = TRUE,
+			ZTRAIT_IGNORE_WEATHER_TRAIT = TRUE,
+			ZTRAIT_DUNGEON_LAYOUTS = TRUE,
+		)
+		if(story < layout.floors)
+			traits[ZTRAIT_UP] = TRUE
+		if(story > 1)
+			traits[ZTRAIT_DOWN] = TRUE
+		var/datum/space_level/space_level = SSmapping.add_new_zlevel("Dungeon Layouts [story]", traits)
+		if(!bottom_z)
+			bottom_z = space_level.z_value
+	var/datum/dungeon_layout_level/level = new(bottom_z, layout.floors)
+	layout_levels += level
+	return level
+
+/datum/controller/subsystem/dungeons/proc/claim_mapped_loot()
+	if(initialized)
+		return
+	var/list/claimed_spawners = list()
+	for(var/obj/effect/spawner/lootdrop/spawner as anything in GLOB.loot_spawners_pending)
+		var/datum/dungeon/dungeon = get_dungeon_at(spawner)
+		if(!dungeon)
+			continue
+		dungeon.mapped_loot += new /datum/dungeon_mapped_loot(spawner.type, get_turf(spawner), spawner.loot_value)
+		claimed_spawners += spawner
+	GLOB.loot_spawners_pending -= claimed_spawners
+	QDEL_LIST(claimed_spawners)
+	var/list/claimed_chests = list()
+	for(var/obj/structure/closet/crate/chest/loot_chest/chest as anything in GLOB.loot_chests_pending)
+		var/datum/dungeon/dungeon = get_dungeon_at(chest)
+		if(!dungeon)
+			continue
+		dungeon.mapped_loot += new /datum/dungeon_mapped_loot(chest.type, get_turf(chest), chest.loot_value, chest)
+		claimed_chests += chest
+	GLOB.loot_chests_pending -= claimed_chests
+
+/datum/controller/subsystem/dungeons/proc/build_encampment_rows()
+	var/list/rows = list()
+	for(var/datum/dungeon/dungeon as anything in dungeons)
+		if(!dungeon.boss_spawn || dungeon.layout)
+			continue
+		rows += list(list(
+			"name" = dungeon.name,
+			"region" = dungeon.threat_region || "",
+			"report" = dungeon.report_state || "",
+			"holder" = dungeon.report_holder ? capitalize(dungeon.report_holder) : "",
+			"reported" = dungeon.report_state ? dungeon.report_age_label() : "",
+			"major" = dungeon.major,
+		))
+	return rows
+
+/datum/controller/subsystem/dungeons/proc/get_dungeon_at(atom/target)
+	var/area/target_area = get_area(target)
+	if(!target_area)
+		return null
+	for(var/datum/dungeon/dungeon as anything in dungeons)
+		if(is_type_in_list(target_area, dungeon.area_types))
+			return dungeon
+	return null

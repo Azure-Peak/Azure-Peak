@@ -94,6 +94,11 @@ jobs:
       - name: Run DMI Tests
         if: steps.linter-setup.conclusion == 'success' && !cancelled()
         run: tools/bootstrap/python -m dmi.test
+
+      - name: Check NPC Map Labels
+        if: steps.linter-setup.conclusion == 'success' && !cancelled()
+        run: tools/bootstrap/python tools/map_labels/build.py --check
+
       - name: Check File Directories
 
         if: steps.linter-setup.conclusion == 'success' && !cancelled()

@@ -83,3 +83,53 @@
 	slot_flags = ITEM_SLOT_HIP
 	dropshrink = FALSE
 
+/obj/item/reagent_containers/glass/bottle/waterskin/bound
+	possible_item_intents = list(INTENT_POUR, INTENT_GENERIC)
+	is_infinite = TRUE
+	var/owner_only = FALSE
+	var/datum/weakref/owner_ref
+	var/datum/weakref/attuner_ref
+	var/attune_timer
+
+/obj/item/reagent_containers/glass/bottle/waterskin/bound/Destroy()
+	deltimer(attune_timer)
+	return ..()
+
+/obj/item/reagent_containers/glass/bottle/waterskin/bound/toggle_cork(mob/user)
+	to_chat(user, span_warning("[src] can only be drunk from."))
+
+/obj/item/reagent_containers/glass/bottle/waterskin/bound/pre_attack(atom/A, mob/living/user, params)
+	if(user.used_intent?.type == INTENT_POUR && ismob(A))
+		if(!owner_only || A == owner_ref?.resolve())
+			return ..()
+		to_chat(user, span_warning("[src] is not attuned to [A == user ? "me" : A]."))
+		return TRUE
+	if(user.used_intent?.type == INTENT_GENERIC && !A.reagents)
+		return ..()
+	to_chat(user, span_warning("[src] can only be drunk from."))
+	return TRUE
+
+/obj/item/reagent_containers/glass/bottle/waterskin/bound/attackby(obj/item/I, mob/user, params)
+	if(I.reagents || istype(I, /obj/item/natural/cloth))
+		to_chat(user, span_warning("[src] can only be drunk from."))
+		return TRUE
+	return ..()
+
+/obj/item/reagent_containers/glass/bottle/waterskin/bound/equipped(mob/user, slot, initial = FALSE)
+	. = ..()
+	if(!owner_only || user == owner_ref?.resolve() || user == attuner_ref?.resolve())
+		return
+	deltimer(attune_timer)
+	attuner_ref = WEAKREF(user)
+	attune_timer = addtimer(CALLBACK(src, PROC_REF(finish_attuning)), BOUND_WATERSKIN_ATTUNE_TIME, TIMER_STOPPABLE)
+	to_chat(user, span_notice("I begin attuning to [src]."))
+
+/obj/item/reagent_containers/glass/bottle/waterskin/bound/proc/finish_attuning()
+	attune_timer = null
+	var/mob/attuner = attuner_ref?.resolve()
+	attuner_ref = null
+	if(!attuner || get(src, /mob) != attuner)
+		return
+	owner_ref = WEAKREF(attuner)
+	to_chat(attuner, span_notice("[src] is now attuned to me."))
+

@@ -1,4 +1,5 @@
 /mob/living/carbon/human/species/orc/
+	MAP_LABEL("ORC")
 	name = "orc"
 	skin_tone = SKIN_COLOR_GROONN
 	hairstyle = "Bald"
@@ -17,6 +18,7 @@
 	possible_mmb_intents = list(INTENT_SPECIAL, INTENT_JUMP, INTENT_KICK, INTENT_BITE)
 
 /mob/living/carbon/human/species/orc/npc
+	MAP_LABEL("ORC - SAVAGE")
 	npc_archetype = /datum/npc_archetype/orc/savage
 	faction = list(FACTION_ORCS, FACTION_STATION)
 	ai_controller = /datum/ai_controller/human_npc
@@ -24,36 +26,44 @@
 	ambush_faction = "orcs"
 
 /mob/living/carbon/human/species/orc/npc/archer
+	MAP_LABEL("ORC - ARC")
 	npc_archetype = /datum/npc_archetype/orc/savage/archer
 	threat_point = THREAT_HIGH
 
 /mob/living/carbon/human/species/orc/npc/footsoldier
+	MAP_LABEL("ORC - FOOT")
 	npc_archetype = /datum/npc_archetype/orc/footsoldier
 	threat_point = THREAT_HIGH
 	ambush_faction = "orcs"
 
 /mob/living/carbon/human/species/orc/npc/marauder
+	MAP_LABEL("ORC - MARAUD")
 	npc_archetype = /datum/npc_archetype/orc/marauder
 	threat_point = THREAT_DANGEROUS
 
 /mob/living/carbon/human/species/orc/npc/berserker
+	MAP_LABEL("ORC - BERS")
 	npc_archetype = /datum/npc_archetype/orc/berserker
 	threat_point = THREAT_DANGEROUS
 
 /mob/living/carbon/human/species/orc/npc/warlord
+	MAP_LABEL("ORC - WARLRD")
 	npc_archetype = /datum/npc_archetype/orc/warlord
 	threat_point = THREAT_DEADLY
 	boss_class = BOSS_CLASS_WARLORD
 
 /mob/living/carbon/human/species/orc/npc/juggernaut
+	MAP_LABEL("ORC - JUGG")
 	npc_archetype = /datum/npc_archetype/orc/warlord/juggernaut
 	threat_point = THREAT_ELITE
 	ambush_faction = "orcs"
 
 /mob/living/carbon/human/species/orc/npc/warlord/graggarite
+	MAP_LABEL("ORC - WAR GR")
 	npc_archetype = /datum/npc_archetype/orc/warlord/graggarite
 	threat_point = THREAT_ELITE_PLUS
 
 /mob/living/carbon/human/species/orc/npc/juggernaut/graggarite
+	MAP_LABEL("ORC - JUGG GR")
 	npc_archetype = /datum/npc_archetype/orc/warlord/juggernaut/graggarite
 	threat_point = THREAT_ELITE_PLUS

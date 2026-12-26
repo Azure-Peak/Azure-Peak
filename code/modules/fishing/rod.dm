@@ -245,7 +245,7 @@
 		return
 	var/isfish = isfish(reward)
 	// catching things that aren't fish or alive mobs doesn't consume baits.
-	if(isnull(baited) || HAS_TRAIT(baited, TRAIT_BAIT_UNCONSUMABLE))
+	if(isnull(baited))
 		return
 	if(isliving(reward))
 		var/mob/living/caught_mob = reward
@@ -268,6 +268,8 @@
 		record_round_statistic(STATS_FISH_CAUGHT)
 		record_featured_stat(FEATURED_STATS_FISHERS, user)
 
+	if(HAS_TRAIT(baited, TRAIT_BAIT_UNCONSUMABLE))
+		return
 	if(!prob(FISHING_BAIT_SPEND_CHANCE_BASE - user.get_skill_level(/datum/skill/labor/fishing) * FISHING_BAIT_SPEND_CHANCE_PER_SKILL))
 		return
 	if(baited.baitresilience > 1)

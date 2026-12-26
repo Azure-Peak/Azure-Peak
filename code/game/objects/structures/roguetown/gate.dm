@@ -20,6 +20,7 @@ GLOBAL_LIST_EMPTY(biggates)
 	var/gid
 	attacked_sound = list('sound/combat/hits/onmetal/sheet (1).ogg', 'sound/combat/hits/onmetal/sheet (2).ogg')
 	var/obj/structure/attached_to
+	var/boss_gate = FALSE
 
 /obj/structure/gate/get_mechanics_examine(mob/user)
 	. = ..()
@@ -75,6 +76,8 @@ GLOBAL_LIST_EMPTY(biggates)
 			var/G = new /obj/gblock(blocker_tile)
 			blockers += G
 	GLOB.biggates += src
+	if(boss_gate)
+		SSdungeons.boss_gates += src
 
 /obj/structure/gate/Destroy()
 	for(var/A in blockers)
@@ -83,7 +86,14 @@ GLOBAL_LIST_EMPTY(biggates)
 		var/obj/structure/winch/W = attached_to
 		W.attached_gate = null
 	GLOB.biggates -= src
+	if(boss_gate)
+		SSdungeons.boss_gates -= src
+		var/datum/dungeon/dungeon = SSdungeons.get_dungeon_at(src)
+		dungeon?.boss_gates -= src
 	..()
+
+/obj/structure/gate/set_gate_open(opening)
+	INVOKE_ASYNC(src, opening ? PROC_REF(open) : PROC_REF(close))
 
 /obj/structure/gate/update_icon()
 	cut_overlays()
@@ -162,6 +172,8 @@ GLOBAL_LIST_EMPTY(biggates)
 	max_integrity = 0
 	var/gid
 	var/obj/structure/gate/attached_gate
+	var/starts_boss_fight = FALSE
+	var/datum/dungeon/dungeon
 
 /obj/structure/winch/get_mechanics_examine(mob/user)
 	. = ..()
@@ -169,22 +181,49 @@ GLOBAL_LIST_EMPTY(biggates)
 
 /obj/structure/winch/Initialize(mapload)
 	. = ..()
+	if(starts_boss_fight)
+		SSdungeons.boss_winches += src
 	return INITIALIZE_HINT_LATELOAD
 
 /obj/structure/winch/Destroy()
 	if(attached_gate)
 		var/obj/structure/gate/W = attached_gate
 		W.attached_to = null
+	if(starts_boss_fight)
+		SSdungeons.boss_winches -= src
+		dungeon = null
 	..()
 
 /obj/structure/winch/LateInitialize()
+	if(starts_boss_fight)
+		return
 	for(var/obj/structure/gate/G in GLOB.biggates)
-		if(G.gid == gid)
+		if(G.gid == gid && !G.boss_gate)
 			attached_gate = G
 			G.attached_to = src
 
+/obj/structure/winch/proc/crank_boss_gates(mob/living/user)
+	if(!dungeon)
+		to_chat(user, span_warning("The chain is not attached to anything."))
+		return
+	user.changeNext_move(CLICK_CD_INTENTCAP)
+	user.visible_message(span_warning("[user] cranks the winch."))
+	playsound(src, 'sound/foley/winch.ogg', 100, extrarange = 3)
+	if(!do_after(user, 105 - (user.STASTR * 10), target = user))
+		return
+	if(dungeon.offer_challenge(user, src) != DUNGEON_TRIGGER_PROCEED)
+		return
+	var/opening = !dungeon.boss_gates_open
+	dungeon.set_boss_gates_open(opening)
+	if(opening)
+		dungeon.activate_boss_fight(user)
+
 /obj/structure/winch/attack_hand(mob/user)
 	. = ..()
+	if(starts_boss_fight)
+		if(isliving(user))
+			crank_boss_gates(user)
+		return
 	if(!attached_gate)
 		to_chat(user, span_warning("The chain is not attached to anything."))
 		return

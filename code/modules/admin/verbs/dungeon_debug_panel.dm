@@ -1,0 +1,101 @@
+GLOBAL_DATUM_INIT(dungeon_debug_panel, /datum/dungeon_debug_panel, new)
+
+/client/proc/cmd_admin_dungeon_debug_panel()
+	set category = "Debug"
+	set name = "Dungeon Debug Panel"
+	set desc = "Inspect dungeons and swap their occupants for testing."
+
+	if(!check_rights(R_ADMIN|R_DEBUG))
+		return
+	GLOB.dungeon_debug_panel.ui_interact(usr)
+	SSblackbox.record_feedback("tally", "admin_verb", 1, "Dungeon Debug Panel")
+
+/datum/dungeon_debug_panel
+
+/datum/dungeon_debug_panel/ui_state(mob/user)
+	if(user.client && check_rights_for(user.client, R_ADMIN|R_DEBUG))
+		return GLOB.always_state
+	return GLOB.never_state
+
+/datum/dungeon_debug_panel/ui_interact(mob/user, datum/tgui/ui)
+	ui = SStgui.try_update_ui(user, src, ui)
+	if(!ui)
+		ui = new(user, src, "DungeonDebugPanel", "Dungeon Debug Panel")
+		ui.open()
+
+/datum/dungeon_debug_panel/ui_data(mob/user)
+	var/list/dungeons = list()
+	for(var/datum/dungeon/dungeon as anything in SSdungeons.dungeons)
+		var/mob/living/boss = dungeon.boss_ref?.resolve()
+		var/list/factions = list()
+		for(var/i in 1 to length(dungeon.occupying_factions))
+			var/datum/dungeon_faction/entry = dungeon.occupying_factions[i]
+			factions += list(list(
+				"value" = i,
+				"displayText" = initial(entry.name),
+			))
+		dungeons += list(list(
+			"ref" = REF(dungeon),
+			"name" = dungeon.name,
+			"state" = dungeon.state,
+			"placed" = !!dungeon.boss_spawn,
+			"active" = dungeon.active,
+			"reoccupy_in" = dungeon.reoccupy_timer ? round(timeleft(dungeon.reoccupy_timer) / (1 SECONDS)) : null,
+			"reoccupy_pending" = dungeon.reoccupy_pending,
+			"occupant" = dungeon.occupier?.name,
+			"factions" = factions,
+			"boss" = boss?.name,
+			"boss_alive" = !!(boss && boss.stat != DEAD),
+		))
+	return list("dungeons" = dungeons)
+
+/datum/dungeon_debug_panel/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
+	if(..())
+		return TRUE
+	var/datum/dungeon/dungeon = locate(params["ref"])
+	if(!istype(dungeon) || !dungeon.boss_spawn)
+		return TRUE
+	switch(action)
+		if("jump")
+			var/atom/target = dungeon.boss_ref?.resolve() || dungeon.boss_spawn
+			usr.forceMove(get_turf(target))
+			admin_log_fiscal("jumped to dungeon [dungeon.name]", "Dungeon Debug Jump")
+		if("occupy")
+			var/index = params["index"]
+			if(!isnum(index) || index < 1 || index > length(dungeon.occupying_factions))
+				return TRUE
+			var/datum/dungeon_faction/entry = dungeon.occupying_factions[index]
+			var/label = initial(entry.name)
+			dungeon.evict()
+			if(!dungeon.occupy(entry))
+				to_chat(usr, span_warning("[dungeon.name] could not be occupied by [label] and is now empty."))
+				return TRUE
+			admin_log_fiscal("occupied dungeon [dungeon.name] with [label]", "Dungeon Debug Occupy")
+		if("slay")
+			var/mob/living/boss = dungeon.boss_ref?.resolve()
+			if(!boss || boss.stat == DEAD)
+				return TRUE
+			boss.death()
+			admin_log_fiscal("killed the boss of dungeon [dungeon.name]", "Dungeon Debug Slay")
+		if("kill_all")
+			var/list/targets = list()
+			for(var/datum/weakref/spawned_ref as anything in dungeon.spawned_refs)
+				targets += spawned_ref.resolve()
+			for(var/datum/dungeon_mapped_mob/record as anything in dungeon.mapped_mobs)
+				targets += record.mob_ref?.resolve()
+			var/killed = 0
+			for(var/mob/living/target in targets)
+				if(target.stat != DEAD)
+					target.death()
+					killed++
+			admin_log_fiscal("killed [killed] mobs in dungeon [dungeon.name]", "Dungeon Debug Kill All")
+		if("reoccupy")
+			if(dungeon.reoccupy_pending)
+				return TRUE
+			deltimer(dungeon.reoccupy_timer)
+			dungeon.on_reoccupy_due()
+			admin_log_fiscal("ended the reoccupy timer of dungeon [dungeon.name]", "Dungeon Debug Reoccupy")
+		if("report")
+			dungeon.file_report()
+			admin_log_fiscal("filed a scout report for dungeon [dungeon.name]", "Dungeon Debug Report")
+	return TRUE

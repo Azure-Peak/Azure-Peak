@@ -1,4 +1,5 @@
 /mob/living/carbon/human/species/human/northern/bum
+	MAP_LABEL("BUM")
 	npc_tactics = NPC_TACTICS_BASIC
 	ai_controller = /datum/ai_controller/human_npc
 	d_intent = INTENT_PARRY

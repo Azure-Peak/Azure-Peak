@@ -53,18 +53,38 @@
 	deathsight_message = "a dark cave where Abyssor's dream echoes"
 	detail_text = DETAIL_TEXT_TEMPLE_SHATTERED_GOD
 
-/area/rogue/under/cave/orcdungeon
-	name = "Old Ruin"
-	loot_budget = LOOT_BUDGET_ORC_DUNGEON
+/area/rogue/under/cave/orc_stronghold
+	name = "Orc Stronghold"
+	loot_budget = LOOT_BUDGET_ORC_STRONGHOLD
 	icon_state = "under"
-	first_time_text = "OLD RUIN"
+	first_time_text = "ORC STRONGHOLD"
 	droning_sound = 'sound/music/area/dungeon.ogg'
 	droning_sound_dusk = null
 	droning_sound_night = null
 	ceiling_protected = TRUE
 	dungeon_area = TRUE
 	deathsight_message = "a dark cave where Abyssor's dream echoes"
-	detail_text = DETAIL_TEXT_ORC_RUIN
+	detail_text = DETAIL_TEXT_ORC_STRONGHOLD
+
+/area/rogue/under/cave/orc_arena
+	name = "Arena of the Sinistar"
+	icon_state = "under"
+	first_time_text = "ARENA OF THE SINISTAR"
+	droning_sound = 'sound/music/area/dungeon2.ogg'
+	droning_sound_dusk = null
+	droning_sound_night = null
+	ceiling_protected = TRUE
+	dungeon_area = TRUE
+
+/area/rogue/under/cave/besieged_castle
+	name = "Besieged Castle"
+	icon_state = "under"
+	first_time_text = "BESIEGED CASTLE"
+	droning_sound = 'sound/music/area/dungeon2.ogg'
+	droning_sound_dusk = null
+	droning_sound_night = null
+	ceiling_protected = TRUE
+	dungeon_area = TRUE
 
 /area/rogue/under/cave/menageriedungeon
 	name = "Menagerie"

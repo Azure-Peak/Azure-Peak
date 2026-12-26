@@ -108,7 +108,7 @@
 				if(!hingot.currecipe)
 					return
 				var/used_str = user.STASTR
-				if(iscarbon(user))
+				if(iscarbon(user) && !hammer.tireless)
 					var/mob/living/carbon/carbon_user = user
 					if(carbon_user.domhand)
 						used_str = carbon_user.get_str_arms(carbon_user.used_hand)

@@ -434,7 +434,7 @@ SUBSYSTEM_DEF(BMtreasury)
 /// TRUE if the item would earn the hoard interest while lying in the vault -
 /// worthless dross, loose coin and containers are all refused.
 /datum/controller/subsystem/BMtreasury/proc/generates_profit(obj/item/I)
-	if(I.get_real_price() <= 0 || istype(I, /obj/item/roguecoin) || istype(I, /obj/item/storage))
+	if(I.get_real_price() <= 0 || istype(I, /obj/item/roguecoin) || istype(I, /obj/item/storage) || HAS_TRAIT(I, TRAIT_RELIC))
 		return FALSE
 	return TRUE
 

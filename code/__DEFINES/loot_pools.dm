@@ -14,7 +14,7 @@
 #define LOOT_BUDGET_HIS_VAULT			4500
 #define LOOT_BUDGET_FORSAKEN_CATHEDRAL	300
 #define LOOT_BUDGET_TEMPLE_SHATTERED	550
-#define LOOT_BUDGET_ORC_DUNGEON			1550
+#define LOOT_BUDGET_ORC_STRONGHOLD			1550
 #define LOOT_BUDGET_DRAGON_DEN			750
 #define LOOT_BUDGET_GOBLIN_FORT			650
 #define LOOT_BUDGET_NECRAN_LABYRINTH	2550
@@ -126,6 +126,7 @@
 // Gem and special loot spawners
 #define LOOT_VALUE_RANDOM_GEM			56	// actual weighted avg ~56 from gem sellprices
 #define LOOT_VALUE_SPIDER_CAVE_LOOT		80	// steel/plate armor and weapons
+#define LOOT_VALUE_BLACKSTEEL_INGOT		100
 
 // Potion spawners
 #define LOOT_VALUE_POTION_VITALS		20

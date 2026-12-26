@@ -1,4 +1,5 @@
 /mob/living/carbon/human/species/human/northern/forlorn_hope
+	MAP_LABEL("FORLORN")
 	npc_tactics = NPC_TACTICS_ELITE
 	ai_controller = /datum/ai_controller/human_npc
 	faction = list(FACTION_DUNDEAD)

@@ -355,6 +355,10 @@
 /obj/item/reagent_containers/food/snacks/butter,
 /turf/open/floor/rogue/ruinedwood/herringbone,
 /area/rogue/indoors)
+"iy" = (
+/obj/structure/mineral_door/wood,
+/turf/open/floor/rogue/herringbone,
+/area/rogue/under/cave/orc_stronghold)
 "iD" = (
 /obj/machinery/light/rogue/hearth,
 /obj/item/cooking/pan,
@@ -415,6 +419,10 @@
 	},
 /turf/open/floor/rogue/tile/harem,
 /area/rogue/indoors)
+"ky" = (
+/obj/structure/closet/crate/chest/dungeon,
+/turf/open/floor/rogue/herringbone,
+/area/rogue/under/cave/orc_stronghold)
 "kF" = (
 /obj/machinery/light/rogue/candle/blue,
 /obj/machinery/tanningrack,
@@ -473,6 +481,9 @@
 /obj/machinery/light/rogue/firebowl/stump,
 /turf/open/floor/rogue/grass,
 /area/rogue/outdoors)
+"mv" = (
+/turf/closed/wall/mineral/rogue/decostone,
+/area/rogue/under/cave/orc_stronghold)
 "mA" = (
 /obj/structure/mineral_door/swing_door{
 	keylock = 1;
@@ -509,6 +520,10 @@
 /obj/structure/chair/arrestchair/inquisition,
 /turf/open/floor/rogue/blocks/newstone/alt,
 /area/rogue/indoors/town/manor)
+"mY" = (
+/obj/effect/landmark/dungeon_guard,
+/turf/open/floor/rogue/herringbone,
+/area/rogue/under/cave/orc_stronghold)
 "ne" = (
 /turf/open/floor/rogue/churchbrick,
 /area/rogue/indoors/town/bath)
@@ -957,6 +972,10 @@
 /obj/structure/roguemachine/headeater,
 /turf/open/floor/rogue/carpet/lord/right,
 /area/rogue/indoors/town/manor)
+"wK" = (
+/obj/effect/landmark/dungeon_boss,
+/turf/open/floor/rogue/herringbone,
+/area/rogue/under/cave/orc_stronghold)
 "wQ" = (
 /obj/machinery/light/rogue/candle,
 /turf/open/floor/rogue/cobble,
@@ -1049,6 +1068,10 @@
 /obj/item/needle,
 /turf/open/floor/rogue/blocks/newstone/alt,
 /area/rogue/indoors/town/physician)
+"yB" = (
+/obj/effect/landmark/dungeon_guard/ranged,
+/turf/open/floor/rogue/herringbone,
+/area/rogue/under/cave/orc_stronghold)
 "yF" = (
 /turf/closed/mineral/rogue/bedrock,
 /area/rogue/indoors/shelter/mountains/decap)
@@ -1324,6 +1347,10 @@
 /obj/machinery/light/rogue/forge,
 /turf/open/floor/rogue/ruinedwood,
 /area/rogue/indoors/town/dwarfin)
+"ED" = (
+/obj/structure/gate/boss/orc_stronghold,
+/turf/open/floor/rogue/herringbone,
+/area/rogue/under/cave/orc_stronghold)
 "EG" = (
 /obj/structure/table/wood{
 	icon_state = "longtable"
@@ -1731,6 +1758,10 @@
 /obj/item/dream_material/parchment_raw,
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/outdoors)
+"Ox" = (
+/obj/structure/winch/boss/orc_stronghold,
+/turf/open/floor/rogue/herringbone,
+/area/rogue/under/cave/orc_stronghold)
 "OI" = (
 /turf/closed/wall/mineral/rogue/decostone/long{
 	dir = 1
@@ -1803,6 +1834,10 @@
 "Rk" = (
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/outdoors/rtfield)
+"Rs" = (
+/mob/living/carbon/human/species/orc/npc/juggernaut,
+/turf/open/floor/rogue/herringbone,
+/area/rogue/under/cave/orc_stronghold)
 "Rz" = (
 /obj/machinery/tanningrack,
 /turf/open/floor/rogue/blocks/newstone/alt,
@@ -1818,6 +1853,9 @@
 	},
 /turf/open/floor/rogue/hexstone,
 /area/rogue/indoors/town/church/chapel)
+"RL" = (
+/turf/open/floor/rogue/herringbone,
+/area/rogue/under/cave/orc_stronghold)
 "Sc" = (
 /obj/machinery/gear_painter,
 /turf/open/floor/rogue/dirt/road,
@@ -1990,6 +2028,10 @@
 	},
 /turf/open/floor/rogue/concrete,
 /area/rogue/indoors/town/church/chapel)
+"VC" = (
+/obj/structure/fluff/traveltile/dungeon/unknown_portal,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/underdark/north)
 "VD" = (
 /obj/structure/fluff/customsign{
 	desc = "COURIER QUEST"
@@ -3234,7 +3276,7 @@ bW
 bW
 bW
 bW
-bW
+VC
 rk
 "}
 (22,1,1) = {"
@@ -4382,13 +4424,13 @@ cQ
 il
 "}
 (44,1,1) = {"
-dB
-dB
-dB
-dB
-dB
-AO
-AO
+mv
+mv
+iy
+mv
+mv
+mv
+mv
 AO
 Wt
 Wt
@@ -4434,13 +4476,13 @@ il
 il
 "}
 (45,1,1) = {"
-dB
-dB
-dB
-dB
-dB
-AO
-AO
+RL
+RL
+RL
+Ox
+mv
+RL
+RL
 AO
 AO
 AO
@@ -4486,16 +4528,16 @@ dB
 dB
 "}
 (46,1,1) = {"
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-AO
+mY
+RL
+RL
+RL
+ED
+RL
+RL
+RL
+RL
+RL
 AO
 Hh
 UE
@@ -4538,16 +4580,16 @@ dB
 dB
 "}
 (47,1,1) = {"
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-AO
+RL
+RL
+Rs
+RL
+RL
+mY
+RL
+Rs
+RL
+RL
 AO
 zM
 XI
@@ -4590,16 +4632,16 @@ dB
 dB
 "}
 (48,1,1) = {"
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-AO
+RL
+RL
+RL
+RL
+RL
+RL
+RL
+wK
+RL
+RL
 AO
 Hh
 UE
@@ -4642,16 +4684,16 @@ dB
 dB
 "}
 (49,1,1) = {"
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-AO
+RL
+yB
+RL
+RL
+mv
+yB
+RL
+Rs
+RL
+RL
 AO
 ov
 MC
@@ -4694,16 +4736,16 @@ dB
 dB
 "}
 (50,1,1) = {"
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-dB
-AO
+RL
+RL
+Rs
+RL
+mv
+RL
+RL
+RL
+ky
+RL
 AO
 Oa
 ad

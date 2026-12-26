@@ -648,7 +648,7 @@
 		if("Rite of Sea-grounds Aplenty")
 			var/list/offered = list()
 			for(var/obj/item/fishing/bait/bait in get_turf(src))
-				if(istype(bait, /obj/item/fishing/bait/deluxe))
+				if(istype(bait, /obj/item/fishing/bait/deluxe) || HAS_TRAIT(bait, TRAIT_BAIT_UNCONSUMABLE))
 					continue
 				offered += bait
 				if(length(offered) >= FISHING_ENCHANT_RITE_BAITS)

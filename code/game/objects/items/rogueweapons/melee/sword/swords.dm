@@ -1014,11 +1014,17 @@
 	to the siege that smashed the Mad Duke's keep to rubble, and burnt the Duke himself to cinders."
 	icon_state = "lordrap"
 	sheathe_icon = "lordrapier"
-	sellprice = 150
+	force = 25
+	smeltresult = null
+	sellprice = DUNGEON_UNIQUE_SELLPRICE
 	max_integrity = 300
 	max_blade_int = 300
-	wdefense = 7
+	wdefense = 8
 	no_loot_taint = TRUE //unique blade
+
+/obj/item/rogueweapon/sword/rapier/lord/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/dungeon_unique, "is too famous")
 
 /obj/item/rogueweapon/sword/rapier/courtphysician
 	name = "cane blade"

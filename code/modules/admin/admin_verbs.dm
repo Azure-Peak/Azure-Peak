@@ -240,6 +240,7 @@ GLOBAL_PROTECT(admin_verbs_debug)
 	/client/proc/cleanup_stress_test_mobs,
 	/client/proc/cmd_admin_economic_panel,
 	/client/proc/cmd_admin_quest_debug_panel,
+	/client/proc/cmd_admin_dungeon_debug_panel,
 	/client/proc/cmd_admin_ledger_report,
 	/client/proc/cmd_admin_view_chronicle
 	)

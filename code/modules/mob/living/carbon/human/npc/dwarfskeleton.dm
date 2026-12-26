@@ -1,4 +1,5 @@
 /mob/living/carbon/human/species/dwarfskeleton
+	MAP_LABEL("DWFSKEL")
 
 	race = /datum/species/dwarf/mountain
 	gender = MALE
@@ -64,4 +65,5 @@
 	update_body()
 
 /mob/living/carbon/human/species/dwarfskeleton/ambush/knight
+	MAP_LABEL("DWFSKEL - KNIGHT")
 	npc_archetype = /datum/npc_archetype/dwarfskeleton/knight

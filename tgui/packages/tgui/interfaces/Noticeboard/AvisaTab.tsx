@@ -12,6 +12,7 @@ import {
   titleStyle,
 } from '../common/parchment';
 import { ChartersSection } from './AvisaSections/ChartersSection';
+import { EncampmentsSection } from './AvisaSections/EncampmentsSection';
 import { EventsSection } from './AvisaSections/EventsSection';
 import { HarborSection } from './AvisaSections/HarborSection';
 import { MarketSection } from './AvisaSections/MarketSection';
@@ -25,6 +26,7 @@ type AvisaSection =
   | 'harbor'
   | 'market'
   | 'scouts'
+  | 'encampments'
   | 'events'
   | 'assembly';
 
@@ -56,6 +58,11 @@ const SECTIONS: SectionMeta[] = [
     key: 'scouts',
     label: 'Scouts',
     blurb: 'The wardens report on the dangers of each region.',
+  },
+  {
+    key: 'encampments',
+    label: 'Encampments & Ruins',
+    blurb: 'Known Encampments of foes hostile to the Duchy.',
   },
   {
     key: 'events',
@@ -131,6 +138,7 @@ export const AvisaTab = ({ data, act }: TabProps) => {
       {section === 'harbor' && <HarborSection data={data} />}
       {section === 'market' && <MarketSection data={data} />}
       {section === 'scouts' && <ScoutsSection data={data} />}
+      {section === 'encampments' && <EncampmentsSection data={data} />}
       {section === 'events' && <EventsSection data={data} />}
       {section === 'assembly' && <AssemblySection act={act} />}
     </>
