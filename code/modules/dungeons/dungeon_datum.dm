@@ -211,7 +211,7 @@
 /datum/dungeon/proc/respawn_mapped_loot()
 	for(var/datum/weakref/loot_ref as anything in loot_refs)
 		var/obj/loot = loot_ref.resolve()
-		if(loot && (isturf(loot.loc) || istype(loot.loc, /obj/structure/closet/crate/chest/loot_chest)) && is_type_in_list(get_area(loot), area_types))
+		if(loot && (isturf(loot.loc) || istype(loot.loc, /obj/structure/closet)) && is_type_in_list(get_area(loot), area_types))
 			qdel(loot)
 	loot_refs.Cut()
 	var/list/pools = list()
@@ -454,7 +454,14 @@
 		chest.generate_loot()
 	else
 		new loot_type(home)
-	return holder.contents - before
+	. = holder.contents - before
+	if(chest)
+		return
+	var/obj/structure/closet/closet = locate() in home
+	if(!closet || closet.opened)
+		return
+	for(var/obj/item/loot in .)
+		loot.forceMove(closet)
 
 /datum/dungeon_spawn_order
 	var/mob_type
