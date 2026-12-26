@@ -14179,6 +14179,10 @@
 /obj/structure/flora/hotspring_rocks/grassy,
 /turf/open/floor/rogue/grassyel,
 /area/rogue/outdoors/rtfield/abandonedhotsprings)
+"cvf" = (
+/obj/effect/landmark/dungeon_guard,
+/turf/open/floor/rogue/grasscold,
+/area/rogue/outdoors/mountains/decap/banditcamp)
 "cvg" = (
 /obj/structure/fluff/walldeco/church/line{
 	dir = 1
@@ -30456,7 +30460,7 @@
 /obj/effect/decal/mossy{
 	dir = 4
 	},
-/mob/living/carbon/human/species/human/northern/highwayman,
+/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/grasscold,
 /area/rogue/outdoors/mountains/decap/banditcamp)
 "ffB" = (
@@ -45023,7 +45027,7 @@
 /turf/open/water/ocean,
 /area/rogue/under/cavewet/bogcaves/north)
 "hFX" = (
-/mob/living/carbon/human/species/human/northern/highwayman,
+/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/woodturned,
 /area/rogue/outdoors/mountains/decap/banditcamp)
 "hGa" = (
@@ -55754,6 +55758,10 @@
 /obj/structure/chair/bench/couchablack,
 /turf/open/floor/rogue/wood,
 /area/rogue/indoors/town/tavern)
+"jul" = (
+/obj/effect/landmark/dungeon_boss,
+/turf/open/floor/rogue/wood,
+/area/rogue/indoors/shelter/mountains/decap/banditcamp)
 "jus" = (
 /obj/structure/table/wood/long_table,
 /obj/item/reagent_containers/glass/cup/steel,
@@ -57344,10 +57352,6 @@
 /obj/structure/closet/crate/chest/old_crate,
 /turf/open/floor/rogue/cobble,
 /area/rogue/indoors/town)
-"jHA" = (
-/mob/living/carbon/human/species/human/northern/highwayman,
-/turf/open/floor/rogue/dirt/road,
-/area/rogue/outdoors/mountains/decap/banditcamp)
 "jHB" = (
 /obj/structure/hotspring/border/ten,
 /turf/open/floor/rogue/grasscold,
@@ -71358,6 +71362,10 @@
 	},
 /turf/open/floor/rogue/wood,
 /area/rogue/indoors/town/dwarfin)
+"lVy" = (
+/obj/effect/landmark/dungeon_guard,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/outdoors/mountains/decap/banditcamp)
 "lVE" = (
 /obj/machinery/light/rogue/candle/blue/r,
 /obj/effect/decal/edge{
@@ -72088,10 +72096,6 @@
 	},
 /turf/open/floor/rogue/grassyel,
 /area/rogue/outdoors/mountains/decap/gunduzirak)
-"mbP" = (
-/mob/living/carbon/human/species/human/northern/highwayman,
-/turf/open/floor/rogue/grasscold,
-/area/rogue/outdoors/mountains/decap/banditcamp)
 "mbX" = (
 /obj/structure/flora/roguegrass/herb/atropa,
 /turf/open/floor/rogue/grasscold,
@@ -81154,7 +81158,7 @@
 /turf/open/floor/rogue/grassyel,
 /area/rogue/outdoors/exposed/church)
 "nGB" = (
-/mob/living/carbon/human/species/human/northern/highwayman,
+/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/indoors/shelter/mountains/decap/banditcamp)
 "nGC" = (
@@ -93890,6 +93894,10 @@
 /obj/item/reagent_containers/glass/bucket/pot/stone,
 /turf/open/floor/rogue/grass,
 /area/rogue/druidsgrove)
+"pJK" = (
+/obj/effect/landmark/dungeon_guard/ranged,
+/turf/open/floor/rogue/grasscold,
+/area/rogue/outdoors/mountains/decap/banditcamp)
 "pJM" = (
 /obj/structure/mineral_door/wood/donjon/stone/broken,
 /turf/open/floor/rogue/hexstone,
@@ -103303,6 +103311,10 @@
 /obj/structure/flora/sakura,
 /turf/open/floor/rogue/grassred,
 /area/rogue/outdoors/rtfield/eora)
+"rmV" = (
+/obj/effect/landmark/dungeon_guard/ranged,
+/turf/open/floor/rogue/woodturned,
+/area/rogue/outdoors/mountains/decap/banditcamp)
 "rmZ" = (
 /obj/machinery/light/rogue/torchholder/l,
 /turf/open/floor/rogue/blocks,
@@ -113555,7 +113567,7 @@
 /area/rogue/indoors/town/church/chapel)
 "sUG" = (
 /obj/structure/bed/rogue/shit,
-/mob/living/carbon/human/species/human/northern/highwayman,
+/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/wood,
 /area/rogue/indoors/shelter/mountains/decap/banditcamp)
 "sUK" = (
@@ -126414,7 +126426,7 @@
 /area/rogue/under/town/sewer)
 "vdo" = (
 /obj/structure/chair/stool/rogue,
-/mob/living/carbon/human/species/human/northern/highwayman,
+/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/woodturned,
 /area/rogue/outdoors/mountains/decap/banditcamp)
 "vds" = (
@@ -129708,6 +129720,7 @@
 "vGy" = (
 /obj/structure/bed/rogue/shit,
 /obj/effect/spawner/lootdrop/potion_stats,
+/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/indoors/shelter/mountains/decap/banditcamp)
 "vGz" = (
@@ -495844,7 +495857,7 @@ dzn
 qrX
 iWi
 oyp
-mbP
+cvf
 iHb
 dzn
 dzn
@@ -496297,7 +496310,7 @@ uix
 myp
 oyp
 oyp
-iHb
+cvf
 aAI
 nGB
 vGy
@@ -496744,7 +496757,7 @@ iWp
 hSJ
 naD
 naD
-naD
+jul
 eBN
 myp
 oyp
@@ -496755,7 +496768,7 @@ dqa
 ofu
 dzn
 iHb
-mbP
+iHb
 iHb
 ckE
 jbJ
@@ -497207,7 +497220,7 @@ dqa
 snL
 dzn
 eBp
-iHb
+cvf
 iHb
 ckE
 jbJ
@@ -498559,7 +498572,7 @@ iHb
 iHb
 iWp
 iWp
-iHb
+pJK
 iHb
 iHb
 iWp
@@ -499001,13 +499014,13 @@ lbN
 iWp
 iWp
 vyJ
-mbP
+cvf
 xAS
 iHb
 vyJ
 reD
 reD
-reD
+rmV
 iWp
 iWp
 iWp
@@ -500811,7 +500824,7 @@ czA
 iHb
 vyJ
 iHb
-iHb
+pJK
 iHb
 iHb
 buI
@@ -502160,7 +502173,7 @@ oyf
 lbN
 lbN
 iHb
-oyp
+lVy
 oyp
 bkM
 bkM
@@ -502612,7 +502625,7 @@ oyf
 lbN
 iHb
 iHb
-jHA
+oyp
 bkM
 bkM
 bkM
@@ -503079,7 +503092,7 @@ hps
 qNs
 kAK
 oFn
-iHb
+pJK
 dgZ
 reD
 vdo
