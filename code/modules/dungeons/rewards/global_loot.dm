@@ -41,6 +41,7 @@ GLOBAL_LIST_INIT(dungeon_global_gear, list(
 	/obj/item/clothing/neck/roguetown/coif/heavypadding/spidersilk = 1,
 	/obj/item/clothing/wrists/roguetown/bracers/cloth/monk/master = 1,
 	/obj/item/clothing/gloves/roguetown/plate/azurian_knight = 1,
+	/datum/dungeon_loot_batch/magic_ring = 10,
 ))
 
 GLOBAL_LIST_INIT(dungeon_bonus_loot, list(
@@ -74,6 +75,16 @@ GLOBAL_LIST_INIT(dungeon_bonus_loot, list(
 	allow_repeats = TRUE
 	loot = list(
 		/obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/slurbow/dungeon_unique = 1,
+	)
+
+/datum/dungeon_loot_batch/magic_ring
+	loot = list(
+		/obj/item/clothing/ring/statgemerald = 20,
+		/obj/item/clothing/ring/statonyx = 20,
+		/obj/item/clothing/ring/statamythortz = 20,
+		/obj/item/clothing/ring/statrontz = 20,
+		/obj/item/clothing/ring/dragon_ring = 10,
+		/obj/item/clothing/ring/statdorpel = 5,
 	)
 
 GLOBAL_LIST_INIT(dungeon_valuables, list(
