@@ -212,3 +212,64 @@
 /obj/item/rogueweapon/woodstaff/implement/grand/melee_magi/ComponentInitialize()
 	. = ..()
 	AddComponent(/datum/component/dungeon_unique, "is too famous", DUNGEON_UNIQUE_GLOW_PURPLE)
+
+/obj/item/rogueweapon/sword/long/kriegmesser/grob
+	name = "Grobkriegmesser"
+	desc = "All Grenzelhoftians know that simply by prefixing your kriegmesser with the word 'Great', can one achieve greatness by heaving your enemy in half!"
+	force = parent_type::force + DUNGEON_UNIQUE_1H_FORCE
+	force_wielded = parent_type::force_wielded + DUNGEON_UNIQUE_2H_FORCE
+	max_blade_int = parent_type::max_blade_int + DUNGEON_UNIQUE_SHARPNESS
+	smeltresult = null
+	sellprice = DUNGEON_UNIQUE_SELLPRICE
+
+/obj/item/rogueweapon/sword/long/kriegmesser/grob/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/dungeon_unique, "is too famous")
+
+/obj/item/rogueweapon/greatsword/grenz/champion
+	name = "zweihander of the champion"
+	desc = "A zweihander specifically forged for a Grenzelhoftian count or a duke's personal champion, glistening with magickal light. Its edge seems exceptionally sharp."
+	force = parent_type::force + DUNGEON_UNIQUE_1H_FORCE
+	force_wielded = parent_type::force_wielded + DUNGEON_UNIQUE_2H_FORCE
+	max_blade_int = parent_type::max_blade_int + DUNGEON_UNIQUE_SHARPNESS
+	smeltresult = null
+	sellprice = DUNGEON_UNIQUE_SELLPRICE
+
+/obj/item/rogueweapon/greatsword/grenz/champion/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/dungeon_unique, "is too famous")
+
+/obj/item/rogueweapon/halberd/champion
+	name = "halberd of the champion"
+	desc = "A halberd specifically forged for a Grenzelhoftian count or a duke's personal champion, glistening with magickal light. Its shaft seems exceptionally sturdy."
+	force = parent_type::force + DUNGEON_UNIQUE_1H_FORCE
+	force_wielded = parent_type::force_wielded + DUNGEON_UNIQUE_2H_FORCE
+	max_integrity = parent_type::max_integrity + DUNGEON_UNIQUE_2H_INTEGRITY
+	smeltresult = null
+	sellprice = DUNGEON_UNIQUE_SELLPRICE
+
+/obj/item/rogueweapon/halberd/champion/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/dungeon_unique, "is too famous")
+
+/obj/item/gun/ballistic/revolver/grenadelauncher/bow/longbow/fifteen_stones
+	name = "fifteen-stones longbow"
+	desc = "An enchanted longbow made out of the finest Rosawood yew, supposedly with a draw weight of fifteen stone, a number that appears very often in the history of Azuria and blamed for no less than fifteen assassinations. Arrows shot out from it are more accurate and stronger."
+	damfactor = parent_type::damfactor + DUNGEON_UNIQUE_DAMFACTOR
+	accfactor = parent_type::accfactor + DUNGEON_UNIQUE_ACCFACTOR
+	sellprice = DUNGEON_UNIQUE_SELLPRICE
+
+/obj/item/gun/ballistic/revolver/grenadelauncher/bow/longbow/fifteen_stones/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/dungeon_unique, "is too famous")
+
+/obj/item/gun/ballistic/revolver/grenadelauncher/sling/shepherd
+	name = "sling of the shepherd"
+	desc = "An enchanted sling that looks like it is made of ordinary fabric, but imparts additional speed and magickal accuracy to projectiles it shoots."
+	damfactor = parent_type::damfactor + DUNGEON_UNIQUE_DAMFACTOR
+	accfactor = parent_type::accfactor + DUNGEON_UNIQUE_ACCFACTOR
+	sellprice = DUNGEON_UNIQUE_SELLPRICE
+
+/obj/item/gun/ballistic/revolver/grenadelauncher/sling/shepherd/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/dungeon_unique, "is too famous")
