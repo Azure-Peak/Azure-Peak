@@ -85,10 +85,7 @@
 	var/output = get_altgrip_text(user, index)
 	if(!output)
 		return FALSE
-	output = span_info(output)
-	if(user?.client && !user.client.prefs.no_examine_blocks)
-		output = examine_block(output)
-	to_chat(user, output)
+	to_chat(user, examine_output(user?.client, span_info(output)))
 	return TRUE
 
 /obj/item/proc/get_altgrip_text(mob/user, index)

@@ -91,11 +91,10 @@ function handleLinkClick(e: MouseEvent) {
   if (!href) {
     return;
   }
-  if (href.startsWith('?')) {
-    return;
-  }
   const protocol = href.slice(0, href.indexOf(':') + 1).toLowerCase();
-  if (ALLOWED_LINK_PROTOCOLS.includes(protocol)) {
+  if (href.startsWith('?') || ALLOWED_LINK_PROTOCOLS.includes(protocol)) {
+    // Topic links never enter the browser history, so :visited can't mark them.
+    anchor.classList.add('visited');
     return;
   }
   e.preventDefault();

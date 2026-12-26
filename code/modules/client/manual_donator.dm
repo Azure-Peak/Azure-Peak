@@ -56,7 +56,8 @@ GLOBAL_VAR_INIT(donatorLoaded, 0)
 /proc/donator_chat_badge(key)
 	if(get_donator_tier(key) < DONATOR_TIER_TWO || donator_badge_hidden(key))
 		return ""
-	return "<i class='fa-solid fa-crown' style='color:#DAA520' title='Donator'></i> "
+	// Not SPAN_TOOLTIP: its class would put a dashed underline beneath the crown
+	return "<span data-component='Tooltip' data-content='Donator'><i class='fa-solid fa-crown' style='color:#DAA520'></i></span> "
 
 /proc/donator_addkey(key, tier = DONATOR_TIER_ONE)
 	key = ckey(key)

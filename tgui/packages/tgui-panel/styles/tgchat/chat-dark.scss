@@ -100,8 +100,10 @@ em {
   font-family: Pterra;
 }
 
+// Set through the variables, as a color here would override the hover and visited rules above.
 a:link {
-  color: #ae83cb;
+  --color-hyperlink: #ae83cb;
+  --color-hyperlink-visited: #8a7a99;
   font-weight: bold;
 }
 
@@ -888,11 +890,37 @@ $plain-gods: (
   }
 }
 
-.examine_block {
-  background: #1b1c1e;
-  border: 1px solid #a4bad6;
-  margin: 0.5em;
-  padding: 0.5em 0.75em;
+// The box itself comes from .boxed_message. A fieldset would otherwise refuse to shrink below its widest line.
+fieldset.examine_block {
+  min-width: 0;
+}
+
+// A section of an examine sets one size: the lines inside keep their colours and bold, but nested size classes would otherwise multiply.
+.examine_section span {
+  font-size: inherit;
+}
+
+// Items in an examine read as plain bold text until hovered.
+a.examine_item {
+  color: inherit;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  &.visited {
+    color: var(--color-hyperlink-visited);
+  }
+}
+
+.examine_separator {
+  display: inline-block;
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-top: 1px solid hsla(220, 40%, 75%, 0.25);
+  vertical-align: middle;
 }
 
 .examine_block .icon {
@@ -930,7 +958,6 @@ $plain-gods: (
   position: relative;
   max-width: 95%;
   font-size: 120%;
-  background-color: var(--color-section);
   padding: var(--space-s) var(--space-m);
   border-color: inherit;
   z-index: 0;
@@ -944,6 +971,31 @@ $plain-gods: (
     border-radius: var(--border-radius-medium);
     mask-image: linear-gradient(to top, black 50%, transparent 50%);
     z-index: -1;
+  }
+
+  // The background stops inside the outline, as a background spreading under it shows its blended edge past the outline's rounded corners.
+  &:after {
+    content: '';
+    position: absolute;
+    inset: var(--border-thickness-tiny);
+    background-color: var(--color-section);
+    border-radius: calc(
+      var(--border-radius-medium) - var(--border-thickness-tiny)
+    );
+    z-index: -2;
+  }
+}
+
+// Outside a box (examine blocks off) there is no border to sit on, so the title is just underlined.
+:not(fieldset) > .fieldset_legend {
+  &:before {
+    border-width: 0 0 var(--border-thickness-tiny);
+    border-radius: 0;
+    mask-image: none;
+  }
+
+  &:after {
+    border-radius: 0;
   }
 }
 

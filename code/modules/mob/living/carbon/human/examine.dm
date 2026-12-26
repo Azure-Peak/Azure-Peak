@@ -1,385 +1,630 @@
-/mob/living/carbon/human/proc/on_examine_face(mob/living/carbon/human/user)
-	if(!istype(user))
-		return
-	if(user.mind && src.client)
-		user.mind.i_know_person(src)
-	if(user.has_flaw(/datum/charflaw/paranoid))	//The weak should fear the strong..
-		if((STASTR - user.STASTR) > 1 && !has_flaw(/datum/charflaw/paranoid))
-			user.add_stress(/datum/stressevent/parastr)
-	if(HAS_TRAIT(user, TRAIT_JESTERPHOBIA) && job == "Jester")
-		user.add_stress(/datum/stressevent/jesterphobia)
-	if(HAS_TRAIT(src, TRAIT_BEAUTIFUL) && user != src)
-		user.add_stress(/datum/stressevent/beautiful)
-	if(HAS_TRAIT(src, TRAIT_UNSEEMLY) && user != src)
-		if(!HAS_TRAIT(user, TRAIT_UNSEEMLY))
-			user.add_stress(/datum/stressevent/unseemly)
-	if(HAS_TRAIT(src, TRAIT_LEPROSY) && user != src)
-		user.add_stress(/datum/stressevent/leprosy)
-	if(HAS_TRAIT(user, TRAIT_XYLIX) && !user.has_status_effect(/datum/status_effect/buff/xylix_joy) && user.has_stress_event(/datum/stressevent/beautiful))
-		user.apply_status_effect(/datum/status_effect/buff/xylix_joy)
-		to_chat(user, span_info("Their beauty brings a smile to my face, and fortune to my steps!"))
-
 /mob/living/carbon/human/examine(mob/user)
-	. = list()
-	if(!user.client?.prefs?.top_examine)
-		. += span_info("ø ------------ ø")
+	// Every sentence below goes through these, so it reads correctly for any pronouns and in first person on ourselves.
+	var/self = (user == src)
+	var/they = self ? "I" : p_they(TRUE)
+	var/their = self ? "my" : p_their()
+	var/Their = capitalize(their)
+	var/them = self ? "me" : p_them()
+	var/they_are = self ? "I am" : "[they] [p_are()]"
+	var/they_have = self ? "I have" : "[they] [p_have()]"
+	var/verb_s = self ? "" : p_s()
+
+	var/mob/living/living_user = isliving(user) ? user : null
+	var/mob/living/carbon/human/human_user = ishuman(user) ? user : null
 	var/observer_privilege = isobserver(user)
-	var/t_He = p_they(TRUE)
-	var/t_his = p_their()
-	var/t_has = p_have()
-	var/t_is = p_are()
-	var/obscure_name = FALSE
-	var/race_name = "<a href='?src=[REF(src)];species_lore=1'><u>[dna.species.race_title || dna.species.name]</u></A> "
-	var/origin_name = "<a href='?src=[REF(src)];origin_lore=1'><u>[dna.species.origin]</u></A>"
+	var/meek = HAS_TRAIT(src, TRAIT_DECEIVING_MEEKNESS)
 	var/datum/antagonist/maniac/maniac = user.mind?.has_antag_datum(/datum/antagonist/maniac) //obfusicate examining other races
-	var/datum/antagonist/zombie/zombie = user.mind?.has_antag_datum(/datum/antagonist/zombie) //obfusicate examining other races
-	var/datum/antagonist/skeleton/skeleton = mind?.has_antag_datum(/datum/antagonist/skeleton) //obfusicate race
-	var/datum/antagonist/lich/lich = mind?.has_antag_datum(/datum/antagonist/lich) //obfusicate race
+
+	var/is_smart = FALSE
+	var/is_stupid = FALSE
+	var/is_normal = FALSE
+	var/guarded = FALSE
+	if(human_user)
+		is_smart = HAS_TRAIT(human_user, TRAIT_INTELLECTUAL) || human_user.get_skill_level(/datum/skill/craft/blacksmithing) >= SKILL_LEVEL_EXPERT
+		is_stupid = !is_smart && ((human_user.STAINT - 10) + round((human_user.STAPER - 10) / 2) + human_user.get_skill_level(/datum/skill/misc/reading)) < 0
+		is_normal = ((human_user.STAINT - 10) + (human_user.STAPER - 10) + human_user.get_skill_level(/datum/skill/misc/reading)) >= 5
+		guarded = !self && meek
+
+	var/title // Heads the examine box with top examine, or opens the closing section about who they are without it.
+	var/list/identity = list()
+	var/list/alarms = list()
+	var/list/standing = list()
+	var/list/looks = list()
+	var/list/look_blocks = list() // Descriptors and pose, which are block elements and can't sit inside the span.
+	var/list/gear = list()
+	var/list/linked_items = list() // REFs of the items linked in this examine; the only ones this viewer's links may open.
+	var/list/condition = list() // Soul and body: wounds, blood, limbs.
+	var/list/state = list() // Needs, mood and consciousness.
+	var/list/effects = list() // Status effects.
+	var/list/insights = list()
+	var/list/interactions = list() // Clickable lines, gathered at the bottom.
+	var/list/action_links = list()
+
+	// ------ Identity: who this is and how they stand with the viewer. Appearance: how they look ------
+
+	var/race_name = "<a href='?src=[REF(src)];species_lore=1'><u>[dna.species.race_title || dna.species.name]</u></A>"
+	var/origin_name = "<a href='?src=[REF(src)];origin_lore=1'><u>[dna.species.origin]</u></A>"
 	//outwards examine obfusicates
-	if(maniac && (user != src) && !isobserver(user)) //don't obfusicate in dchat
-		race_name = "disgusting pig"
-	if(zombie && (user != src) && !isobserver(user)) //don't obfusicate in dchat
-		race_name = span_boldred("[pick("Shambling Thing", "Taut Thing", "Decrepit Thing", "Wyrd thing", "UHHHHHHH...", "Something", "Walking Thing", "Decaying Thing")]")
-		origin_name = "[pick("what..", "huh..", "remember..", "home..", "hell..", "heaven..", "where..", "here..", "somewhere..", "where am I..")]" //confused walking corpse hours
+	if(!self && !observer_privilege) //don't obfusicate in dchat
+		if(maniac)
+			race_name = "disgusting pig"
+		if(user.mind?.has_antag_datum(/datum/antagonist/zombie)) //obfusicate examining other races
+			race_name = span_boldred("[pick("Shambling Thing", "Taut Thing", "Decrepit Thing", "Wyrd thing", "UHHHHHHH...", "Something", "Walking Thing", "Decaying Thing")]")
+			origin_name = "[pick("what..", "huh..", "remember..", "home..", "hell..", "heaven..", "where..", "here..", "somewhere..", "where am I..")]" //confused walking corpse hours
 	//inwards I.E we don't show race of these antags, but examining others shows their races
-	if(skeleton && !lich)
-		race_name = span_boldred("[pick("Shambling Skeleton", "Ancient Skeleton", "Taut Skeleton", "Decrepit Skeleton")]")
-	if(lich)
+	if(mind?.has_antag_datum(/datum/antagonist/lich))
 		race_name = span_boldred("[pick("Ancient Skeleton", "Unnatural Skeleton", "Decrepit Skeleton")]")
-
-	var/m1 = "[t_He] [t_is]"
-	var/m2 = "[t_his]"
-	var/m3 = "[t_He] [t_has]"
-	if(user == src)
-		m1 = "I am"
-		m2 = "my"
-		m3 = "I have"
-
-	if(isliving(user))
-		var/mob/living/L = user
-		if(HAS_TRAIT(L, TRAIT_PROSOPAGNOSIA))
-			obscure_name = TRUE
+	else if(mind?.has_antag_datum(/datum/antagonist/skeleton))
+		race_name = span_boldred("[pick("Shambling Skeleton", "Ancient Skeleton", "Taut Skeleton", "Decrepit Skeleton")]")
 
 	var/static/list/unknown_names = list(
 		"Unknown",
 		"Unknown Man",
 		"Unknown Woman",
 	)
-	if(get_face_name("U") != get_unmasked_name()) // 'U' is an impossible name to actually enter; thus, setting that as the default will properly differentiate between having the name 'Unknown' and being masked
-		obscure_name = TRUE
+	var/masked = get_face_name("U") != get_unmasked_name() // 'U' is an impossible name to actually enter; thus, setting that as the default will properly differentiate between having the name 'Unknown' and being masked
+	var/obscure_name = !observer_privilege && (HAS_TRAIT(user, TRAIT_PROSOPAGNOSIA) || masked)
+	var/datum/component/hag_name/hag_name = GetComponent(/datum/component/hag_name)
 
-	if(observer_privilege)
-		obscure_name = FALSE
+	if((name in unknown_names) && !hag_name) // the identity datum can set your name to 'unknown' but we do still want full examine unless they're masked
+		title = "This is [name == "Unknown" ? "someone <EM>Unknown</EM>" : "an <EM>[name]</EM>"]."
+	else if(obscure_name && !client?.prefs?.masked_examine)
+		title = "This is an unknown <EM>[name]</EM>."
+	else
+		if(human_user)
+			if(client)
+				human_user.mind?.i_know_person(src)
+			if(human_user.has_flaw(/datum/charflaw/paranoid) && (STASTR - human_user.STASTR) > 1 && !has_flaw(/datum/charflaw/paranoid)) //The weak should fear the strong..
+				human_user.add_stress(/datum/stressevent/parastr)
+			if(HAS_TRAIT(human_user, TRAIT_JESTERPHOBIA) && job == "Jester")
+				human_user.add_stress(/datum/stressevent/jesterphobia)
+			if(!self)
+				if(HAS_TRAIT(src, TRAIT_BEAUTIFUL))
+					human_user.add_stress(/datum/stressevent/beautiful)
+				if(HAS_TRAIT(src, TRAIT_UNSEEMLY) && !HAS_TRAIT(human_user, TRAIT_UNSEEMLY))
+					human_user.add_stress(/datum/stressevent/unseemly)
+				if(HAS_TRAIT(src, TRAIT_LEPROSY))
+					human_user.add_stress(/datum/stressevent/leprosy)
+			if(HAS_TRAIT(human_user, TRAIT_XYLIX) && !human_user.has_status_effect(/datum/status_effect/buff/xylix_joy) && human_user.has_stress_event(/datum/stressevent/beautiful))
+				human_user.apply_status_effect(/datum/status_effect/buff/xylix_joy)
+				to_chat(human_user, span_info("[Their] beauty brings a smile to my face, and fortune to my steps!"))
 
-	if(user.client?.prefs?.top_examine)
-		. += generate_main_examine_body(user, m1, m2, m3, obscure_name, race_name, origin_name, observer_privilege, unknown_names)
+		var/datum/antagonist/vampire/vampire_datum = mind?.has_antag_datum(/datum/antagonist/vampire)
+		var/datum/antagonist/vampire/lord/vampire_lord_datum = mind?.has_antag_datum(/datum/antagonist/vampire/lord)
+		var/datum/antagonist/lich/lich_datum = mind?.has_antag_datum(/datum/antagonist/lich)
+		var/disguised = SEND_SIGNAL(src, COMSIG_DISGUISE_STATUS)
 
-	if(user != src && HAS_TRAIT(user, TRAIT_MATTHIOS_EYES) && !HAS_TRAIT(src, TRAIT_DECEIVING_MEEKNESS))
-		var/atom/item = get_most_expensive()
-		if(item)
-			. += span_notice("You get the feeling [src]'s most valuable possession is \a [item].")
-		var/mammonsonperson = get_mammons_in_atom(src)
-		var/mammonsinbank = SStreasury.get_balance(src)
-		var/totalvalue = mammonsonperson + mammonsinbank
-		if(totalvalue && HAS_TRAIT(user, TRAIT_GILDED_SIGHT))
-			. += span_notice("They carry [mammonsonperson] mammons, with [format_mammon(mammonsinbank)] stored away, totaling [format_mammon(totalvalue)].")
-		else if(mammonsonperson && mammonsonperson >= 100)
-			. += span_notice("They carry about [mammonsonperson] mammons with them.")
-	var/obscured = check_obscured_slots()
-	var/skipface = (wear_mask && (wear_mask.flags_inv & HIDEFACE)) || (head && (head.flags_inv & HIDEFACE))
-	if(HAS_TRAIT(user, TRAIT_ROYALSERVANT))
-		var/datum/job/our_job = SSjob.name_occupations[job]
-		if(is_type_in_list(our_job, list(/datum/job/roguetown/lord, /datum/job/roguetown/lady, /datum/job/roguetown/exlady, /datum/job/roguetown/prince)))
-			var/list/tastes = list()
-			if(favorite_cuisine)
-				tastes += "[culinary_flag_name(GLOB.culinary_cuisines, favorite_cuisine)] cuisine"
-			if(favorite_dish)
-				tastes += culinary_flag_name(GLOB.culinary_dishes, favorite_dish)
-			if(favorite_drink)
-				tastes += culinary_flag_name(GLOB.culinary_drinks, favorite_drink)
-			if(length(tastes))
-				. += span_notice("They have a taste for [english_list(tastes)].")
+		var/used_title = get_role_title()
+		if(HAS_TRAIT(src, TRAIT_WELLKNOWN) && used_title == "Licker" && licker_subclass)
+			used_title = licker_subclass.name
+		var/is_vicar = GLOB.church_election.is_vicar(src)
+		if(is_vicar)
+			used_title = used_title ? "[used_title] Vicar" : "Vicar"
+		if(SSticker.rulermob != src)
+			if(SSticker.regentmob == src)
+				used_title = vampire_lord_datum ? "Ancient Lord Regent" : "[used_title] Regent"
+			else if(lich_datum)
+				used_title = "Lich"
+			else if(vampire_lord_datum)
+				used_title = "Ancient Lord"
 
-	var/is_stupid = FALSE
-	var/is_smart = FALSE
-	var/is_normal = FALSE
-	var/guarded = FALSE
-	if(ishuman(user))
-		var/mob/living/carbon/human/H = user
+		var/display_as_wanderer = FALSE
+		var/datum/migrant_role/migrant = migrant_type ? MIGRANT_ROLE(migrant_type) : null
+		if(migrant?.job_type == /datum/job/roguetown/migrant)
+			display_as_wanderer = migrant.show_wanderer_examine
+		else if(job)
+			var/datum/job/job_datum = SSjob.GetJob(job)
+			display_as_wanderer = !job_datum || (job_datum.wanderer_examine && !HAS_TRAIT(src, TRAIT_WELLKNOWN))
+		if(lich_datum)
+			display_as_wanderer = FALSE
+		if(vampire_lord_datum && SSticker.rulermob != src && SSticker.regentmob != src)
+			display_as_wanderer = TRUE
+		if(fake_title)
+			used_title = fake_title
+			display_as_wanderer = FALSE
 
-		if(HAS_TRAIT(H, TRAIT_INTELLECTUAL) || H.get_skill_level(H, /datum/skill/craft/blacksmithing) >= SKILL_EXP_EXPERT)
-			is_smart = TRUE
-		if(((H?.STAINT - 10) + round((H?.STAPER - 10) / 2) + H.get_skill_level(/datum/skill/misc/reading)) < 0 && !is_smart)
-			is_stupid = TRUE
-		if(((H?.STAINT - 10) + (H?.STAPER - 10) + H.get_skill_level(/datum/skill/misc/reading)) >= 5)
-			is_normal = TRUE
+		var/displayed_headshot = headshot_link
+		if(vampire_datum && !disguised && !isnull(vampire_headshot_link))
+			displayed_headshot = vampire_headshot_link
+		else if(lich_datum && !isnull(lich_headshot_link))
+			displayed_headshot = lich_headshot_link
 
-		if(user != src)
-			if(HAS_TRAIT(src, TRAIT_DECEIVING_MEEKNESS))
-				guarded = TRUE
+		var/title_text = race_name
+		if(display_as_wanderer)
+			title_text = "wandering [race_name]"
+		else if(used_title)
+			title_text = "[race_name] [used_title]"
+		if(valid_headshot_link(src, displayed_headshot, TRUE) && user.client?.prefs.chatheadshot)
+			identity += chat_headshot(displayed_headshot)
+		title = "This is <EM>[observer_privilege ? get_unmasked_name() : name]</EM>, the [title_text]."
+		if(hag_name?.identity.name == "Unknown")
+			identity += span_redtext("Surely [they] must have a name, but... I can't seem to recall it?") // freaky
 
-	if(HAS_TRAIT(user, TRAIT_DEADITE) && !HAS_TRAIT(src, TRAIT_ZOMBIE_IMMUNE) && src.stat == !DEAD) //don't add DNR to the checks, I know they can't turn but you're meant to still hunt them down and kill them.
-		. += span_cult(pick("KILL IT. KILL IT", "FLESH. HUNGER.", "KILL. CONSUME.", "CONSUME.", "CLAW. BITE. KILL.", "EAT. FLESH. HUNGER.", "KILL THE RASPING THING.", "HUNGER.", "EAT IT.", "MUST HAVE FLESH."))
-
-	if(user != src)
-		var/datum/mind/Umind = user.mind
-		if(Umind && mind)
-			for(var/datum/antagonist/aD in mind.antag_datums)
-				for(var/datum/antagonist/bD in Umind.antag_datums)
-					var/shit = bD.examine_friendorfoe(aD,user,src)
-					if(shit)
-						. += shit
-		if(user.mind?.has_antag_datum(/datum/antagonist/vampire) || user.mind?.has_antag_datum(/datum/antagonist/vampire))
-			. += span_userdanger("<a href='?src=[REF(src)];task=bloodpoolinfo;'>Vitae: [(mind && !clan) ? (bloodpool * CLIENT_VITAE_MULTIPLIER) : bloodpool]; Blood: [blood_volume]</a>")
-
-	if(is_npc(src) && src.stat == CONSCIOUS)
-		. += span_warning("[src]'s hollow expression is filled with mindless anger!")
-
-	if(wear_shirt && !(SLOT_SHIRT in obscured))
-		var/str = "[m3] [wear_shirt.generate_tooltip(wear_shirt.get_examine_string(user))]. "
-		str += "[wear_shirt.integrity_check(is_smart, guarded)]"
-		if(is_stupid)
-			str = "[m3] some kind of shirt!"
-		. += str
-
-	if(wear_pants && !(SLOT_PANTS in obscured))
-		var/accessory_msg
-		if(istype(wear_pants, /obj/item/clothing/under))
-			var/obj/item/clothing/under/U = wear_pants
-			if(U.attached_accessory)
-				accessory_msg += " with [icon2html(U.attached_accessory, user)] \a [U.attached_accessory]"
-		var/str = "[m3] [wear_pants.generate_tooltip(wear_pants.get_examine_string(user))][accessory_msg]. "
-		str += wear_pants.integrity_check(is_smart, guarded)
-		if(is_stupid)
-			str = "[m3] a pair of some pants! "
-		. += str
-
-	if(head && !(SLOT_HEAD in obscured))
-		var/str = "[m3] [head.generate_tooltip(head.get_examine_string(user))] on [m2] head. "
-		str += head.integrity_check(is_smart)
-		if(is_stupid)
-			if(istype(head,/obj/item/clothing/head/roguetown/helmet))
-				str = "[m3] some kinda helmet!"
-			else
-				str = "[m3] some kinda hat!"
-		. += str
-
-	if(wear_armor && !(SLOT_ARMOR in obscured))
-		var/str = "[m3] [wear_armor.generate_tooltip(wear_armor.get_examine_string(user))]. "
-		str += wear_armor.integrity_check(is_smart, guarded)
-		if (is_stupid)
-			if(istype(wear_armor, /obj/item/clothing/suit/roguetown/armor))
-				var/obj/item/clothing/suit/roguetown/armor/examined_armor = wear_armor
-				switch(examined_armor.armor_class)
-					if(ARMOR_CLASS_LIGHT)
-						str = "[m3] some flimsy leathers!"
-					if(ARMOR_CLASS_MEDIUM)
-						if(!HAS_TRAIT(user, TRAIT_MEDIUMARMOR))
-							str = "[m3] some metal and leather!"
-					if(ARMOR_CLASS_HEAVY)
-						if(!HAS_TRAIT(user, TRAIT_HEAVYARMOR))
-							str = "[m3] some heavy metal stuff!"
-		. += str
-		if(s_store && !(SLOT_S_STORE in obscured))
-			if(is_normal || is_smart)
-				. += "[m1] carrying [get_item_examine_label(s_store, user)] on [m2] [wear_armor.name]."
-
-	if(cloak && !(SLOT_CLOAK in obscured))
-		var/str
-		if(istype(cloak, /obj/item/clothing))
-			var/obj/item/clothing/CL = cloak
-			str = "[m3] [CL.generate_tooltip(CL.get_examine_string(user))] on [m2] shoulders. "
+		var/origin_text
+		if(dna.species.use_skin_tone_wording_for_examine)
+			var/origin_clause = dna.species.origin == "Unknown" ? span_bold("is implacable..") : "originates in [origin_name]"
+			origin_text = "[Their] [LOWER_TEXT(dna.species.skin_tone_wording)] [origin_clause]."
 		else
-			str = "[m3] [cloak.get_examine_string(user)] on [m2] shoulders. "
-		str += cloak.integrity_check(is_smart, guarded)
-		if (is_stupid)
-			if(!istype(cloak, /obj/item/clothing/cloak/tabard/stabard) && user.get_skill_level(/datum/skill/misc/reading) == 0)
-				str = "[m3] some kinda clothy thing on [m2] shoulders!"
-		. += str
+			origin_text = "[they] hail[verb_s] from [dna.species.origin == "Unknown" ? span_bold("nowhere..") : dna.species.origin]."
+		if(HAS_TRAIT(user, TRAIT_ASTRATAN_AFFINITY) && get_dist(user, src) <= 2 && !meek && (issunelf(src) || patron?.type == /datum/patron/divine/astrata))
+			origin_text += " [SPAN_TOOLTIP("One of Astrata's [issunelf(src) ? "chosen" : "followers"]", icon2html('icons/misc/language.dmi', world, "celestial"))]"
+		identity += span_info(origin_text)
 
-	if(backr && !(SLOT_BACK_R in obscured))
-		var/str = "[m3] [get_item_examine_label(backr, user)] on [m2] back. "
-		str += backr.integrity_check(is_smart, guarded)
-		. += str
-
-	if(backl && !(SLOT_BACK_L in obscured))
-		var/str = "[m3] [get_item_examine_label(backl, user)] on [m2] back. "
-		str += backl.integrity_check(is_smart, guarded)
-		. += str
-
-	for(var/obj/item/I in held_items)
-		if(!(I.item_flags & ABSTRACT) && !(I.item_flags & INHANDS_INVISIBLE))
-			var/str = "[m1] holding [get_item_examine_label(I, user)] in [m2] [get_held_index_name(get_held_index_of_item(I))]. "
-			str += I.integrity_check(is_smart, guarded)
-			. += str
-
-	var/datum/component/forensics/FR = GetComponent(/datum/component/forensics)
-	if(gloves && !(SLOT_GLOVES in obscured))
-		var/str = "[m3] [gloves.generate_tooltip(gloves.get_examine_string(user))] on [m2] hands. "
-		str += gloves.integrity_check(is_smart, guarded)
-		if(is_stupid)
-			str = "[m3] a pair of gloves of some kind!"
-		. += str
-	else if(FR && length(FR.blood_DNA))
-		var/hand_number = get_num_arms(FALSE)
-		if(hand_number)
-			if(is_stupid)
-				. += "[m3] got weird hands! They don't look right!"
+		if(HAS_TRAIT(src, TRAIT_WITCH))
+			if(HAS_TRAIT(user, TRAIT_NOBLE) || HAS_TRAIT(user, TRAIT_INQUISITION) || HAS_TRAIT(user, TRAIT_WITCH))
+				standing += span_warning("A witch! [Their] presence brings an unsettling aura.")
+			else if(HAS_TRAIT(user, TRAIT_FREEMAN) || HAS_TRAIT(user, TRAIT_CABAL) || HAS_TRAIT(user, TRAIT_HORDE) || HAS_TRAIT(user, TRAIT_DEPRAVED))
+				standing += span_notice("A practitioner of the old ways.")
 			else
-				. += "[m3][hand_number > 1 ? "" : " a"] <span class='bloody'>blood-stained</span> hand[hand_number > 1 ? "s" : ""]!"
+				standing += span_notice("Something about [them] seems... different.")
 
-	if(belt && !(SLOT_BELT in obscured))
-		var/str = "[m3] [get_item_examine_label(belt, user)] about [m2] waist. "
-		str += belt.integrity_check(is_smart, guarded)
-		. += str
+		var/user_is_fey_touched = HAS_TRAIT(user, TRAIT_FEYBOUND) || HAS_TRAIT(user, TRAIT_FEYTOUCHED) || istype(user, /mob/living/carbon/human/species/familiar/fae)
+		if((user_is_fey_touched || HAS_TRAIT(user, TRAIT_ANCIENT_HAG)) && (HAS_TRAIT(src, TRAIT_FEYBOUND) || HAS_TRAIT(src, TRAIT_FEYTOUCHED)))
+			standing += span_nicegreen("Someone touched by, or created by fey. Perhaps a vessel of the past, or a deeply affected puppet.")
+		if(user_is_fey_touched && HAS_TRAIT(src, TRAIT_ANCIENT_HAG))
+			standing += span_nicegreen("A true force of the fey, the mossmother speaks to this one closely.")
 
-	if(beltr && !(SLOT_BELT_R in obscured))
-		var/str = "[m3] [get_item_examine_label(beltr, user)] on [m2] belt. "
-		str += beltr.integrity_check(is_smart, guarded)
-		. += str
+		if(is_vicar)
+			standing += span_notice("<b>The acting head of the Church.</b>")
 
-	if(beltl && !(SLOT_BELT_L in obscured))
-		var/str = "[m3] [get_item_examine_label(beltl, user)] on [m2] belt. "
-		str += beltl.integrity_check(is_smart)
-		. += str
+		var/is_ruler = SSticker.rulermob == src
+		if(is_ruler)
+			standing += span_notice("<b>The ruler of this land.</b>")
+		else if(GLOB.lord_titles[name])
+			standing += span_notice("[they_have] been granted the title of \"[GLOB.lord_titles[name]]\".")
 
-	if(shoes && !(SLOT_SHOES in obscured))
-		var/str = "[m3] [shoes.generate_tooltip(shoes.get_examine_string(user))] on [m2] feet. "
-		str += shoes.integrity_check(is_smart, guarded)
-		if(is_stupid)
-			str = "[m3] some shoes on [m2] feet!"
-		. += str
+		if(show_descriptors || observer_privilege)
+			var/datum/political_faction/faction = political_faction_seen_by(user)
+			var/fellow = !self && is_political_noble(user)
+			if(is_political_noble(src) && !is_ruler)
+				var/noble_line = "[fellow ? "A fellow" : "A"] noble"
+				if(noble_rank > NOBLE_RANK_NONE)
+					noble_line += " ([SPAN_TOOLTIP(GLOB.noble_rank_descs[noble_rank], GLOB.noble_rank_titles[noble_rank])])"
+				if(faction && !faction.examine_text)
+					noble_line += " of the [faction.name] faction"
+				var/datum/noble_estate/estate = SSeconomy.estates[src]
+				if(estate && (fellow || observer_privilege) && !HAS_TRAIT(src, TRAIT_OUTLAW))
+					var/estate_name = estate.estate_name()
+					if(estate.region_id == ESTATE_LANDLESS)
+						noble_line += ", without any significant estates"
+					else if(estate_name)
+						noble_line += ", with an estate in [estate_name]"
+				standing += span_notice("[noble_line].")
+				if(faction?.examine_text)
+					standing += span_notice(faction.examine_line(TRUE, self))
+			else if(faction && faction.id != POLITICAL_FACTION_NEUTRAL) // Neutrality only says something about a noble.
+				standing += span_notice(faction.examine_line(is_political_noble(src), self))
 
-	if(wear_mask && !(SLOT_WEAR_MASK in obscured))
-		var/str = "[m3] [wear_mask.generate_tooltip(wear_mask.get_examine_string(user))] on [m2] face. "
-		str += wear_mask.integrity_check(is_smart, guarded)
-		if(is_stupid)
-			str = "[m3] some kinda thing on [m2] face!"
-		. += str
+		if(HAS_TRAIT(src, TRAIT_RESIDENT))
+			standing += span_notice("A chartered resident of Azuria.")
+		if(HAS_TRAIT(src, TRAIT_AGENT_MERCHANT))
+			standing += span_notice("An agent of the Azurian Trading Company.")
+		if(HAS_TRAIT_FROM(src, TRAIT_BADTRAINER, REF(user)))
+			standing += span_nicegreen("This is my protégé.")
+		else if(HAS_TRAIT_FROM(user, TRAIT_BADTRAINER, REF(src)))
+			standing += span_nicegreen("This is my mentor.")
+		// only bath-house workers and other bath-house agents can recognize bath-house agents
+		if(HAS_TRAIT(src, TRAIT_AGENT_BATHHOUSE) && human_user && ((human_user.job in GLOB.bathhouse_positions) || HAS_TRAIT(human_user, TRAIT_AGENT_BATHHOUSE)))
+			standing += span_notice("[they_are] an agent of the Bathhouse.")
+		if(HAS_TRAIT(src, TRAIT_ARMOR_BREAK))
+			condition += "[Their] armor hangs on by a thread..."
+		if(job in GLOB.church_positions)
+			if(!HAS_TRAIT(user, TRAIT_CLERGY))
+				standing += span_notice("A member of the Church of Azuria.")
+		else if(HAS_TRAIT(src, TRAIT_AGENT_CHURCH))
+			standing += span_notice("A benefactor of the Church of Azuria.")
+		if((job in GLOB.inquisition_positions) && !HAS_TRAIT(user, TRAIT_INQUISITION))
+			standing += span_notice("An adherent of the Holy Otavan Inquisition.")
 
-	if(mouth && !(SLOT_MOUTH in obscured))
-		var/str
-		if(istype(mouth, /obj/item/clothing))
-			var/obj/item/clothing/CM = mouth
-			str = "[m3] [CM.generate_tooltip(CM.get_examine_string(user))] in [m2] mouth. "
-		else
-			str = "[m3] [get_item_examine_label(mouth, user)] in [m2] mouth. "
-		str += mouth.integrity_check(is_smart, guarded)
-		if(is_stupid)
-			str = "[m3] some kinda thing on [m2] mouth!"
-		. += str
+		var/user_serves_crown = human_user && ((human_user.job in GLOB.garrison_positions) || (human_user.job in GLOB.retinue_positions) || (human_user.job in GLOB.courtier_positions) || (human_user.job in GLOB.noble_positions))
+		if(HAS_TRAIT(src, TRAIT_DEBTOR) && human_user)
+			var/saw_specific = FALSE
+			if(HAS_TRAIT(src, TRAIT_DEBTOR_CHURCH) && (human_user.job in GLOB.church_positions))
+				alarms += span_userdanger("DEFAULT DEBTOR OF THE CHURCH!")
+				saw_specific = TRUE
+			if(HAS_TRAIT(src, TRAIT_DEBTOR_MERCHANT) && (human_user.job == "Merchant" || human_user.job == "Shophand" || HAS_TRAIT(human_user, TRAIT_AGENT_MERCHANT)))
+				alarms += span_userdanger("DEFAULT DEBTOR OF THE TRADING COMPANY!")
+				saw_specific = TRUE
+			if(HAS_TRAIT(src, TRAIT_DEBTOR_BATHHOUSE) && (human_user.job == "Bathmaster" || human_user.job == "Bathhouse Attendant" || HAS_TRAIT(human_user, TRAIT_AGENT_BATHHOUSE)))
+				alarms += span_userdanger("DEFAULT DEBTOR OF THE BATHHOUSE!")
+				saw_specific = TRUE
+			if(!saw_specific && HAS_TRAIT(src, TRAIT_DEBTOR_CROWN) && user_serves_crown)
+				alarms += span_userdanger("DEFAULT DEBTOR OF THE CROWN!")
 
-	if(wear_neck && !(SLOT_NECK in obscured))
-		var/str = "[m3] [wear_neck.generate_tooltip(wear_neck.get_examine_string(user))] around [m2] neck. "
-		str += wear_neck.integrity_check(is_smart, guarded)
-		if (is_stupid)
-			str = "[m3] something on [m2] neck!"
-		. += str
+		if(name in GLOB.excommunicated_players)
+			alarms += span_userdanger("HERETIC! SHAME!")
+		if(HAS_TRAIT(src, TRAIT_EXCOMMUNICATED))
+			alarms += span_userdanger("EXCOMMUNICATED! SHAME!")
+		if(name in GLOB.outlawed_players)
+			alarms += span_userdanger("OUTLAW!")
+		if(istype(wear_neck, /obj/item/clothing/neck/roguetown/collar/prisoner))
+			var/obj/item/clothing/neck/roguetown/collar/prisoner/castifico_collar = wear_neck
+			var/collar_faction = "unknown"
+			switch(castifico_collar.issuing_faction)
+				if("crown")
+					collar_faction = "the Justiciary of Azuria"
+				if("church")
+					collar_faction = "the Church of the Ten"
+				if("inquisition")
+					collar_faction = "the Otavan Inquisition"
+			standing += span_greentext("[they_are] wearing a castifico collar with markings belonging to [collar_faction]!")
+		if(vampire_lord_datum && !disguised)
+			alarms += span_userdanger("A MONSTER!")
+		if(HAS_TRAIT(src, TRAIT_ARREARS) && user_serves_crown)
+			standing += span_smallred("Destitute..")
 
-	if(!(SLOT_GLASSES in obscured))
-		if(glasses)
-			. += "[m3] [get_item_examine_label(glasses, user)] covering [m2] eyes."
-		else if(eye_color == BLOODCULT_EYE)
-			. += span_warning("<B>[m2] eyes are glowing an unnatural red!</B>")
+		if(length(GLOB.tennite_schisms))
+			var/datum/tennite_schism/schism = GLOB.tennite_schisms[1]
+			var/user_side = (WEAKREF(user) in schism.supporters_astrata) ? "astrata" : (WEAKREF(user) in schism.supporters_challenger) ? "challenger" : null
+			var/mob_side = (WEAKREF(src) in schism.supporters_astrata) ? "astrata" : (WEAKREF(src) in schism.supporters_challenger) ? "challenger" : null
+			if(user_side && mob_side)
+				var/datum/patron/their_god = (mob_side == "astrata") ? schism.astrata_god.resolve() : schism.challenger_god.resolve()
+				if(their_god)
+					standing += (user_side == mob_side) ? span_notice("Fellow [their_god.name] supporter!") : span_userdanger("<b>Vile [their_god.name] supporter!</b>")
 
-	if(ears && !(SLOT_HEAD in obscured))
-		. += "[m3] [get_item_examine_label(ears, user)] on [m2] ears."
+		var/family_relation
+		if(human_user && !self)
+			family_relation = ducal_family_relationship(ducal_family_role(human_user), ducal_family_role(src), GLOB.ducal_heir_relationship, pronouns)
+			if(family_relation)
+				standing += span_love(family_relation)
+		if(human_user?.marriedto == name && !(family_relation in list("My husband.", "My wife.", "My spouse.")))
+			standing += span_love("It's my spouse.")
 
-	if(wear_ring && !(SLOT_RING in obscured))
-		var/str = "[m3] [wear_ring.generate_tooltip(wear_ring.get_examine_string(user))] on [m2] hands. "
-		if(is_smart && istype(wear_ring, /obj/item/clothing/ring/active))
-			var/obj/item/clothing/ring/active/AR = wear_ring
-			if(AR.cooldowny)
-				if(world.time < AR.cooldowny + AR.cdtime)
-					str += span_warning("It cannot activate again, yet.")
+		if(HAS_TRAIT(user, TRAIT_JUSTICARSIGHT) && !meek)
+			for(var/datum/bounty/bounty in GLOB.head_bounties)
+				if(bounty.target == real_name)
+					standing += span_syndradio("[they_have] a bounty on [their] head of [bounty.amount] mammon for [bounty.reason], issued by [bounty.employer].")
+					break
+
+		if(name in GLOB.court_agents)
+			var/datum/job/user_job = SSjob.GetJob(user.mind?.assigned_role)
+			if(user_job?.department_flag & GARRISON || user_job?.department_flag & NOBLEMEN || user_job?.department_flag & COURTIERS || user_job?.department_flag & RETINUE)
+				standing += span_greentext("<b>[they_are] an agent of the court!</b>")
+
+		// Kindred vices
+		if(!self && !meek)
+			if(has_flaw(/datum/charflaw/addiction/lovefiend) && user.has_flaw(/datum/charflaw/addiction/lovefiend))
+				standing += span_aiprivradio("[they_are] as lovesick as I.")
+			if(has_flaw(/datum/charflaw/addiction/junkie) && user.has_flaw(/datum/charflaw/addiction/junkie))
+				standing += span_deadsay("[they_are] carrying the same dust marks on [their] nose as I.")
+			if(has_flaw(/datum/charflaw/addiction/smoker) && user.has_flaw(/datum/charflaw/addiction/smoker))
+				standing += span_suppradio("[they_are] enveloped by the familiar, faint stench of smoke. I know it well.")
+			if(has_flaw(/datum/charflaw/addiction/alcoholic) && user.has_flaw(/datum/charflaw/addiction/alcoholic))
+				standing += span_syndradio("[they_are] struggling to hide the hangover, and the stench of spirits. We're alike.")
+			if(human_user && user.has_flaw(/datum/charflaw/addiction/factionalist))
+				var/datum/charflaw/addiction/factionalist/faction_flaw = user.get_flaw(/datum/charflaw/addiction/factionalist)
+				if(has_flaw(/datum/charflaw/addiction/factionalist))
+					standing += span_nicegreen("[they_are] the kind who stick[verb_s] to [their] own. I understand.")
+					user.sate_addiction(/datum/charflaw/addiction/factionalist)
+				else if(faction_flaw)
+					if(faction_flaw.check_faction(src))
+						standing += span_nicegreen("One of my own.")
+						user.sate_addiction(/datum/charflaw/addiction/factionalist)
+					else
+						user.add_stress(/datum/stressevent/paracrowd)
+			if(has_flaw(/datum/charflaw/addiction/masochist) && user.has_flaw(/datum/charflaw/addiction/sadist))
+				standing += span_secradio("[they_are] marked by scars inflicted for pleasure. A delectable target for my urges.")
+			if(has_flaw(/datum/charflaw/addiction/sadist) && user.has_flaw(/datum/charflaw/addiction/masochist))
+				standing += span_secradio("[they_are] looking with eyes filled with a desire to inflict pain. So exciting.")
+			if(has_flaw(/datum/charflaw/addiction/thrillseeker) && user.has_flaw(/datum/charflaw/addiction/thrillseeker))
+				standing += span_rose("[they_are] twitching for a thrilling fight. So am I.")
+			if(user.has_flaw(/datum/charflaw/averse))
+				var/datum/charflaw/averse/averse_flaw = user.get_flaw(/datum/charflaw/averse)
+				if(averse_flaw?.check_aversion(user, src))
+					user.add_stress(/datum/stressevent/averse)
+					standing += span_secradio("One of <b>them...</b>")
+			if(user.has_flaw(/datum/charflaw/addiction/voyeur) && get_dist(src, user) <= 3 && length(charflaws))
+				var/list/vice_descriptors = list()
+				for(var/datum/charflaw/flaw in charflaws)
+					if(flaw.voyeur_descriptor)
+						vice_descriptors += flaw.voyeur_descriptor
+				if(length(vice_descriptors))
+					standing += span_voyeurvice("[they_are] [english_list(vice_descriptors)]...")
+			if(has_flaw(/datum/charflaw/sleepless) && HAS_TRAIT(user, TRAIT_INK_AFFINITY))
+				standing += span_secradio("[they_are] forsaken by the Dream, sleep escapes [them] entirely.")
+			if(HAS_TRAIT(user, TRAIT_EMPATH) && HAS_TRAIT(src, TRAIT_PERMAMUTE))
+				standing += span_notice("[they_have] no voice. [they_are] mute!") // [they have] no voice [they are] mute.
+
+		// Antagonist and faction recognition
+		var/villain_text = get_villain_text(user)
+		if(villain_text)
+			alarms += villain_text
+
+		if(!meek)
+			var/list/heretic_lines = list()
+			var/seer = HAS_TRAIT(user, TRAIT_HERETIC_SEER)
+			if(HAS_TRAIT(src, TRAIT_DUSTRUNNER))
+				if(HAS_TRAIT(user, TRAIT_DUSTRUNNER))
+					heretic_lines += "Fellow runner. The dust moves."
+				else if(living_user?.patron?.type == /datum/patron/inhumen/matthios)
+					heretic_lines += "A Guild runner, by the look of [them]."
+				else if(user.job in GLOB.bathhouse_positions)
+					heretic_lines += "One of the Guild's runners. I know the signs."
+			if(HAS_TRAIT(src, TRAIT_FREEMAN))
+				if(seer)
+					heretic_lines += "Matthiosian."
+					if(HAS_TRAIT(user, TRAIT_FREEMAN))
+						heretic_lines += "To share with. To take with. For all, and us."
+				else if(HAS_TRAIT(user, TRAIT_FREEMAN))
+					heretic_lines += "Fellow Free Man!"
+			else if(seer && HAS_TRAIT(src, TRAIT_CABAL))
+				heretic_lines += "A member of Zizo's cabal."
+				if(!self && HAS_TRAIT(user, TRAIT_CABAL))
+					heretic_lines += "May [their] ambitions not interfere with mine."
+			else if(seer && HAS_TRAIT(src, TRAIT_HORDE))
+				heretic_lines += "Hardened by Graggar's Rituals."
+				if(HAS_TRAIT(user, TRAIT_HORDE))
+					heretic_lines += "Mine were a glorious memory."
+			else if(seer && HAS_TRAIT(src, TRAIT_DEPRAVED))
+				heretic_lines += "Baotha's Touched."
+				if(HAS_TRAIT(user, TRAIT_DEPRAVED))
+					heretic_lines += "She leads us to the greatest ends."
+			if(length(heretic_lines))
+				standing += span_notice(heretic_lines.Join(" "))
+
+		if(HAS_TRAIT(user, TRAIT_INQUISITION))
+			var/inquisition_text
+			if(HAS_TRAIT(src, TRAIT_INQUISITION))
+				inquisition_text = "A fellow adherent to the Holy Otavan Inquisition's missives."
+			if(HAS_TRAIT(src, TRAIT_PURITAN))
+				inquisition_text = "My superior, sent by the Holy Otavan Inquisition to lead our sect."
+			if(HAS_TRAIT(src, TRAIT_INQUISITION) && HAS_TRAIT(user, TRAIT_PURITAN))
+				inquisition_text = "A subordinate to my authority, within the Holy Otavan Inquisition."
+			if(HAS_TRAIT(src, TRAIT_PURITAN) && HAS_TRAIT(user, TRAIT_PURITAN))
+				inquisition_text = "Myself. I lead this sect of the Holy Otavan Inquisition."
+			if(HAS_TRAIT(src, TRAIT_MANORKEEPER))
+				inquisition_text = "Our honored priest, this estate's keeper, and my superior's confidant."
+			if(HAS_TRAIT(src, TRAIT_MANORKEEPER) && HAS_TRAIT(user, TRAIT_PURITAN))
+				inquisition_text = "Our honored priest, this estate's keeper, and my trusted confidant."
+			if(HAS_TRAIT(src, TRAIT_MANORKEEPER) && HAS_TRAIT(user, TRAIT_MANORKEEPER))
+				inquisition_text = "Myself. I am an honored priest, this estate's keeper, and the Inquisitor's confidant."
+			if(inquisition_text)
+				standing += span_notice(inquisition_text)
+
+		if(HAS_TRAIT(user, TRAIT_CLERGY))
+			var/clergy_text
+			if(HAS_TRAIT(src, TRAIT_CLERGY))
+				clergy_text = "A fellow member of the Azurian Church of the Ten."
+			if(HAS_TRAIT(src, TRAIT_CHOSEN))
+				clergy_text = "The Bishop, the leader of my Church and Chosen of the Ten."
+			if(HAS_TRAIT(src, TRAIT_CLERGY) && HAS_TRAIT(user, TRAIT_CHOSEN))
+				clergy_text = "A member of the clergy under my leadership, as willed by the Ten."
+			if(HAS_TRAIT(src, TRAIT_CHOSEN) && HAS_TRAIT(user, TRAIT_CHOSEN))
+				clergy_text = "Myself. I am the Bishop of Azuria, voice of the Ten in these lands."
+			if(clergy_text)
+				standing += span_notice(clergy_text)
+
+		if(HAS_TRAIT(src, TRAIT_LEPROSY))
+			looks += "<b>A LEPER...</b>"
+
+		var/we_got_spooked = FALSE
+		if(HAS_TRAIT(src, TRAIT_BEAUTIFUL_UNCANNY) && !self)
+			we_got_spooked = prob(50)
+			user.add_stress(we_got_spooked ? /datum/stressevent/uncanny : /datum/stressevent/beautiful)
+
+		if(HAS_TRAIT(src, TRAIT_BEAUTIFUL) || HAS_TRAIT(src, TRAIT_BEAUTIFUL_UNCANNY) || (issunelf(src) && issunelf(user)))
+			var/spook_text = we_got_spooked ? " ...Something is deeply wrong." : ""
+			switch(pronouns)
+				if(HE_HIM)
+					looks += span_beautiful_masc("[they_are] handsome![spook_text]")
+				if(SHE_HER)
+					looks += span_beautiful_fem("[they_are] beautiful![spook_text]")
+				if(THEY_THEM, IT_ITS)
+					looks += span_beautiful_nb("[they_are] good-looking![spook_text]")
+
+		if(HAS_TRAIT(src, TRAIT_UNSEEMLY))
+			switch(pronouns)
+				if(HE_HIM)
+					looks += span_redtext("[they_are] revolting!")
+				if(SHE_HER)
+					looks += span_redtext("[they_are] repugnant!")
+				if(THEY_THEM, IT_ITS)
+					looks += span_redtext("[they_are] repulsive!")
+
+		if(vampire_datum && !disguised)
+			looks += span_redtext("[they_have] strange glowing eyes and fangs!")
+
+		if(HAS_TRAIT(src, TRAIT_DNR) && !self)
+			if(HAS_TRAIT(user, TRAIT_DEATHSIGHT))
+				if(HAS_TRAIT_FROM_ONLY(src, TRAIT_DNR, GRAGGAR_ASSASSINATED))
+					condition += span_cult("[Their] soul is screaming! It's been stolen by an Assassin of Graggar! Find and destroy the dagger that contains it to bring [them] back!")
 				else
-					str += span_warning("It is ready to use.")
-		if(is_stupid)
-			str = "[m3] some sort of ring!"
-		. += str
+					condition += span_danger("<b>[they] extrude[verb_s] a pale aura. [Their] soul [stat == DEAD ? "was not" : "is not"] clean. This [stat == DEAD ? "was" : "is"] [their] only chance at lyfe.</b>")
+			else if(stat == DEAD)
+				if(HAS_TRAIT_FROM_ONLY(src, TRAIT_DNR, GRAGGAR_ASSASSINATED))
+					condition += span_cult("A ghastly red-mist spills from [their] chest. [Their] soul yearns to be returned to [their] body...")
+				else
+					condition += span_danger("<b>[Their] body holds not even a glimmer of life. No miracle or medicine can bring [them] back.</b>")
+			else if(user.get_skill_level(/datum/skill/misc/medicine) >= SKILL_LEVEL_EXPERT)
+				condition += span_danger("<b>[Their] humors are visibly unbalanced. This will be [their] only chance at lyfe.</b>")
 
-	if(wear_wrists && !(SLOT_WRISTS in obscured))
-		var/str = "[m3] [wear_wrists.generate_tooltip(wear_wrists.get_examine_string(user))] on [m2] wrists."
-		str += wear_wrists.integrity_check(is_smart, guarded)
-		if (is_stupid)
-			str = "[m3] something on [m2] wrists!"
-		. += str
+	// Zombies always show up as deadites to others, even behind masks. OOC hint, not metagaming: you can very clearly tell what this abomination is.
+	if(HAS_TRAIT(src, TRAIT_DEADITE))
+		alarms += span_userdanger("DEADITE!")
+		looks += span_warning("Uneasy steps, the sound of profane flesh and bone knitting itself and a stench of rot. A walking corpse!")
+
+	var/ssd_text = get_ssd_examine_text(they_have)
+	if(ssd_text)
+		state += ssd_text
+
+	if(dna?.species?.type == /datum/species/gnoll && human_user?.dna?.species?.type == /datum/species/gnoll && advjob)
+		standing += span_notice("<i>[they_are] [findtext("aeiou", LOWER_TEXT(copytext(advjob, 1, 2))) ? "an" : "a"] [advjob] of the pack.</i>")
+
+	if(show_descriptors)
+		var/list/descriptor_lines
+		if(masked && !observer_privilege)
+			descriptor_lines = build_cool_description_unknown(get_mob_descriptors_unknown(obscure_name, user), src)
+		else
+			descriptor_lines = build_cool_description(get_mob_descriptors(obscure_name, user), src)
+		if(length(descriptor_lines))
+			var/descriptor_text = span_info(descriptor_lines.Join("<br>"))
+			look_blocks += user.client?.prefs?.full_examine ? descriptor_text : "<details><summary>[span_info("Details")]</summary>[descriptor_text]</details>"
+
+	if(pose_text)
+		look_blocks += fieldset_block("Pose", pose_text, "pose_block")
+
+	// ------ Gear: everything visibly carried or worn, top to bottom ------
+
+	var/list/obscured = check_obscured_slots()
+
+	var/accessory_text = ""
+	if(istype(wear_pants, /obj/item/clothing/under))
+		var/obj/item/clothing/under/pants = wear_pants
+		if(pants.attached_accessory && !(SLOT_PANTS in obscured) && !is_stupid)
+			linked_items += REF(pants.attached_accessory)
+			accessory_text = " with [pants.attached_accessory.get_examine_icon(user)] <a class='examine_item' href='?src=[REF(src)];examine_item=[REF(pants.attached_accessory)]'>[pants.attached_accessory.get_examine_string(user)]</a>"
+
+	var/armor_dim_text
+	if(istype(wear_armor, /obj/item/clothing/suit/roguetown/armor))
+		var/obj/item/clothing/suit/roguetown/armor/worn_armor = wear_armor
+		switch(worn_armor.armor_class)
+			if(ARMOR_CLASS_LIGHT)
+				armor_dim_text = "[they_have] some flimsy leathers!"
+			if(ARMOR_CLASS_MEDIUM)
+				if(!HAS_TRAIT(user, TRAIT_MEDIUMARMOR))
+					armor_dim_text = "[they_have] some metal and leather!"
+			if(ARMOR_CLASS_HEAVY)
+				if(!HAS_TRAIT(user, TRAIT_HEAVYARMOR))
+					armor_dim_text = "[they_have] some heavy metal stuff!"
+
+	var/ring_status_text = ""
+	if(is_smart && istype(wear_ring, /obj/item/clothing/ring/active))
+		var/obj/item/clothing/ring/active/active_ring = wear_ring
+		if(active_ring.cooldowny)
+			ring_status_text = " [world.time < active_ring.cooldowny + active_ring.cdtime ? "It cannot activate again, yet." : "It is ready to use."]"
+
+	var/head_dim_text = "[they_have] some kinda [istype(head, /obj/item/clothing/head/roguetown/helmet) ? "helmet" : "hat"]!"
+	var/cloak_dim_text = (!istype(cloak, /obj/item/clothing/cloak/tabard/stabard) && user.get_skill_level(/datum/skill/misc/reading) == 0) ? "[they_have] some kinda clothy thing on [their] shoulders!" : null
+	var/show_armor_storage = (is_normal || is_smart) && wear_armor && !(SLOT_ARMOR in obscured)
+
+	// Each entry: item, slot that hides it, how the sentence opens, how it closes, what a dim-witted viewer sees instead.
+	var/list/visible_items = list()
+	for(var/obj/item/held_item in held_items)
+		if(!(held_item.item_flags & (ABSTRACT|INHANDS_INVISIBLE)))
+			visible_items += list(list(held_item, null, "[they_are] holding", " in [their] [get_held_index_name(get_held_index_of_item(held_item))].", null))
+	visible_items += list(
+		list(head, SLOT_HEAD, they_have, " on [their] head.", head_dim_text),
+		list(wear_mask, SLOT_WEAR_MASK, they_have, " on [their] face.", "[they_have] some kinda thing on [their] face!"),
+		list(mouth, SLOT_MOUTH, they_have, " in [their] mouth.", "[they_have] some kinda thing on [their] mouth!"),
+		list(glasses, SLOT_GLASSES, they_have, " covering [their] eyes.", null),
+		list(ears, SLOT_HEAD, they_have, " on [their] ears.", null),
+		list(wear_neck, SLOT_NECK, they_have, " around [their] neck.", "[they_have] something on [their] neck!"),
+		list(cloak, SLOT_CLOAK, they_have, " on [their] shoulders.", cloak_dim_text),
+		list(wear_armor, SLOT_ARMOR, they_have, ".", armor_dim_text),
+		list(show_armor_storage ? s_store : null, SLOT_S_STORE, "[they_are] carrying", " on [their] [wear_armor?.name].", null),
+		list(wear_shirt, SLOT_SHIRT, they_have, ".", "[they_have] some kind of shirt!"),
+		list(wear_wrists, SLOT_WRISTS, they_have, " on [their] wrists.", "[they_have] something on [their] wrists!"),
+		list(gloves, SLOT_GLOVES, they_have, " on [their] hands.", "[they_have] a pair of gloves of some kind!"),
+		list(wear_ring, SLOT_RING, they_have, " on [their] finger.[ring_status_text]", "[they_have] some sort of ring!"),
+		list(belt, SLOT_BELT, they_have, " about [their] waist.", null),
+		list(beltr, SLOT_BELT_R, they_have, " on [their] belt.", null),
+		list(beltl, SLOT_BELT_L, they_have, " on [their] belt.", null),
+		list(backr, SLOT_BACK_R, they_have, " on [their] back.", null),
+		list(backl, SLOT_BACK_L, they_have, " on [their] back.", null),
+		list(wear_pants, SLOT_PANTS, they_have, "[accessory_text].", "[they_have] a pair of some pants!"),
+		list(shoes, SLOT_SHOES, they_have, " on [their] feet.", "[they_have] some shoes on [their] feet!"),
+	)
+
+	for(var/list/entry as anything in visible_items)
+		var/obj/item/item = entry[1]
+		var/hiding_slot = entry[2]
+		if(!item || (hiding_slot && (hiding_slot in obscured)))
+			continue
+		if(is_stupid && entry[5])
+			gear += entry[5]
+			continue
+		linked_items += REF(item)
+		var/item_text = "<a class='examine_item' href='?src=[REF(src)];examine_item=[REF(item)]'>[item.get_examine_string(user)]</a>"
+		if(istype(item, /obj/item/clothing))
+			item_text = item.generate_tooltip(item_text)
+		else
+			var/highlight_status = item.get_examine_highlight_status()
+			if(highlight_status)
+				var/severity = highlight_status[1]
+				item_text = SPAN_TOOLTIP_DANGEROUS_HTML(item.get_examine_highlight_description(highlight_status) + "<br>" + item.get_examine_highlight_explanation(severity), item.get_examine_highlight_labeled_string(severity, item_text))
+		var/integrity_text = item.integrity_check(is_smart, guarded)
+		gear += "[entry[3]] [item.get_examine_icon(user)] [item_text][entry[4]][integrity_text ? " [integrity_text]" : ""]"
+
+	if(!glasses && eye_color == BLOODCULT_EYE && !(SLOT_GLASSES in obscured))
+		looks += "<B>[Their] eyes are glowing an unnatural red!</B>"
+
+	if(lip_style && (lip_color in list("red", "purple", "lime", "black")))
+		looks += "[they_are] wearing [lip_color] lipstick."
 
 	if(istype(skin_armor, /obj/item/clothing/suit/roguetown/armor/manual/arcyne_ward))
 		var/obj/item/clothing/suit/roguetown/armor/manual/arcyne_ward/ward = skin_armor
-		var/str = "[m3] <font color='[ward.ward_color]'>[ward.generate_tooltip(ward.get_examine_string(user))] shimmering around [user == src ? "me" : p_them()].</font>"
-		str += ward.integrity_check(is_smart, guarded)
-		if (is_stupid)
-			str = "[m3] some weird shiny thing!"
-		. += str
-
-	if(handcuffed)
-		if(user == src)
-			. += "<span class='warning'>[m1] tied up with \a [handcuffed]!</span>"
+		if(is_stupid)
+			gear += "[they_have] some weird shiny thing!"
 		else
-			. += "<A href='?src=[REF(src)];item=[SLOT_HANDCUFFED]'><span class='warning'>[m1] tied up with \a [handcuffed]!</span></A>"
+			var/integrity_text = ward.integrity_check(is_smart, guarded)
+			var/ward_duration_text = ""
+			if(istype(ward, /obj/item/clothing/suit/roguetown/armor/manual/arcyne_ward/bestowed))
+				var/obj/item/clothing/suit/roguetown/armor/manual/arcyne_ward/bestowed/bestowed_ward = ward
+				var/total_seconds = round(max(0, bestowed_ward.expires_at - world.time) / 10)
+				var/minutes = floor(total_seconds / 60)
+				var/seconds = total_seconds % 60
+				ward_duration_text = " It will last for [minutes > 0 ? "[minutes] minute[minutes == 1 ? "" : "s"], " : ""][seconds] second[seconds == 1 ? "" : "s"]."
+			linked_items += REF(ward)
+			gear += "[they_have] <font color='[ward.ward_color]'>[ward.generate_tooltip("<a class='examine_item' href='?src=[REF(src)];examine_item=[REF(ward)]'>[ward.get_examine_string(user)]</a>")] shimmering around [them].</font>[ward_duration_text][integrity_text ? " [integrity_text]" : ""]"
 
-	if(legcuffed)
-		. += "<A href='?src=[REF(src)];item=[SLOT_LEGCUFFED]'><span class='warning'>[m3] \a [legcuffed] around [m2] legs!</span></A>"
+	// Each viewer's latest examine replaces their earlier links, so stale ones stop working.
+	if(length(linked_items))
+		LAZYSET(examine_linked_items, REF(user), linked_items)
+	else
+		LAZYREMOVE(examine_linked_items, REF(user))
 
-	var/datum/status_effect/bugged/effect = has_status_effect(/datum/status_effect/bugged)
-	if(effect && HAS_TRAIT(user, TRAIT_INQUISITION))
-		. += "<A href='?src=[REF(src)];item=[effect.device]'><span class='warning'>[m3] \a [effect.device] implanted.</span></A>"
+	// ------ Condition: soul and body, then needs and state of mind, then status effects; restraints go to the clickable lines ------
 
-	if(HAS_TRAIT(src, TRAIT_SILVER_BLESSED) && user.mind?.has_antag_datum(/datum/antagonist/vampire))
-		. += span_redtext ("SILVER-BLOODED...")
+	var/appears_dead = stat == DEAD || HAS_TRAIT(src, TRAIT_FAKEDEATH)
+	var/skipface = (wear_mask && (wear_mask.flags_inv & HIDEFACE)) || (head && (head.flags_inv & HIDEFACE))
 
-	var/list/msg = list()
+	if(get_bodypart(BODY_ZONE_HEAD)?.grievously_wounded)
+		condition += span_bloody("<b>[Their] neck is a ghastly ruin of blood and bone, barely hanging on!</b>")
 
-	var/appears_dead = FALSE
-	if(stat == DEAD || (HAS_TRAIT(src, TRAIT_FAKEDEATH)))
-		appears_dead = TRUE
-
-	var/temp = 0
-	for(var/obj/item/bodypart/part as anything in bodyparts)
-		if(part.max_damage)
-			temp = max(temp, part.get_damage() / part.max_damage)
-	if(!HAS_TRAIT(src, TRAIT_NOPAIN))
-		temp = max(temp, get_complex_pain() / max(pain_threshold, 1))
-
-	if (get_bodypart(BODY_ZONE_HEAD)?.grievously_wounded)
-		msg += span_bloody("<b>[p_their(TRUE)] neck is a ghastly ruin of blood and bone, barely hanging on!</b>")
-
-	if(!(user == src && src.hal_screwyhud == SCREWYHUD_HEALTHY))
-		switch(temp)
+	if(!(self && hal_screwyhud == SCREWYHUD_HEALTHY))
+		var/worst_damage = 0
+		for(var/obj/item/bodypart/part as anything in bodyparts)
+			if(part.max_damage)
+				worst_damage = max(worst_damage, part.get_damage() / part.max_damage)
+		if(!HAS_TRAIT(src, TRAIT_NOPAIN))
+			worst_damage = max(worst_damage, get_complex_pain() / max(pain_threshold, 1))
+		switch(worst_damage)
 			if(0.05 to 0.25)
-				msg += "[m1] a little wounded."
+				condition += "[they_are] a little wounded."
 			if(0.25 to 0.5)
-				msg += "[m1] wounded."
+				condition += "[they_are] wounded."
 			if(0.5 to CRIT_DISMEMBER_DAMAGE_THRESHOLD)
-				msg += "<B>[m1] severely wounded.</B>"
+				condition += "<B>[they_are] severely wounded.</B>"
 			if(CRIT_DISMEMBER_DAMAGE_THRESHOLD to INFINITY)
-				msg += span_danger("[m1] gravely wounded.")
+				condition += "<B>[they_are] gravely wounded.</B>"
 
 	switch(blood_volume)
 		if(-INFINITY to BLOOD_VOLUME_SURVIVE)
-			msg += span_artery("<B>[m1] extremely pale and sickly.</B>")
+			condition += span_artery("<B>[they_are] extremely pale and sickly.</B>")
 		if(BLOOD_VOLUME_SURVIVE to BLOOD_VOLUME_BAD)
-			msg += span_artery("<B>[m1] very pale.</B>")
+			condition += span_artery("<B>[they_are] very pale.</B>")
 		if(BLOOD_VOLUME_BAD to BLOOD_VOLUME_OKAY)
-			msg += span_artery("[m1] pale.")
+			condition += span_artery("[they_are] pale.")
 		if(BLOOD_VOLUME_OKAY to BLOOD_VOLUME_SAFE)
-			msg += span_artery("[m1] a little pale.")
+			condition += span_artery("[they_are] a little pale.")
 
 	var/bleed_rate = get_bleed_rate()
 	if(bleed_rate)
-		if(!is_stupid)
+		if(is_stupid)
+			if(living_user)
+				condition += span_bloody("[they_are] [living_user.patron.type == /datum/patron/inhumen/graggar ? "shedding lyfe's blood, exposing weakness!" : "letting out the red stuff!"]")
+		else
 			bleed_rate *= get_bleed_mod() * physiology.bleed_mod
-			var/wording = "gushing blood"
+			var/bleed_wording = "gushing blood"
 			switch(bleed_rate)
 				if(0 to 1)
-					wording = "bleeding slightly"
+					bleed_wording = "bleeding slightly"
 				if(1 to 3)
-					wording = "bleeding"
+					bleed_wording = "bleeding"
 				if(3 to 8)
-					wording = "bleeding a lot"
+					bleed_wording = "bleeding a lot"
 				if(8 to 18)
-					wording = "bleeding profusely"
+					bleed_wording = "bleeding profusely"
 			var/list/bleeding_limbs = list()
 			var/static/list/bleed_zones = list(
 				BODY_ZONE_HEAD,
@@ -391,178 +636,206 @@
 			)
 			for(var/bleed_zone in bleed_zones)
 				var/obj/item/bodypart/bleeder = get_bodypart(bleed_zone)
-				if(!bleeder?.get_bleed_rate() || (!observer_privilege && !get_location_accessible(src, bleeder.body_zone)))
-					continue
-				bleeding_limbs += parse_zone(bleeder.body_zone)
-			if(length(bleeding_limbs))
-				if(bleed_rate >= 3)
-					msg += span_bloody("<B>[capitalize(m2)] [english_list(bleeding_limbs)] [bleeding_limbs.len > 1 ? "are" : "is"] [wording]!</B>")
-				else
-					msg += span_bloody("[capitalize(m2)] [english_list(bleeding_limbs)] [bleeding_limbs.len > 1 ? "are" : "is"] [wording]!")
-			else
-				if(bleed_rate >= 3)
-					msg += span_bloody("<B>[m1] [wording]</B>!")
-				else
-					msg += span_bloody("[m1] [wording]!")
-		else
-			if(isliving(user))
-				var/mob/living/M = user
-				if(M.patron.type == /datum/patron/inhumen/graggar)
-					msg += span_bloody("[m1] shedding lyfe's blood, exposing weakness!")
-				else
-					msg += span_bloody("[m1] letting out the red stuff!")
+				if(bleeder?.get_bleed_rate() && (observer_privilege || get_location_accessible(src, bleeder.body_zone)))
+					bleeding_limbs += parse_zone(bleeder.body_zone)
+			var/bleed_text = length(bleeding_limbs) ? "[Their] [english_list(bleeding_limbs)] [length(bleeding_limbs) > 1 ? "are" : "is"] [bleed_wording]!" : "[they_are] [bleed_wording]!"
+			condition += span_bloody("[bleed_rate >= 3 ? "<B>[bleed_text]</B>" : bleed_text]")
 
-	var/missing_head = FALSE
+	var/datum/component/forensics/forensics = GetComponent(/datum/component/forensics)
+	if(!(gloves && !(SLOT_GLOVES in obscured)) && length(forensics?.blood_DNA))
+		var/hand_count = get_num_arms(FALSE)
+		if(hand_count)
+			condition += is_stupid ? "[they_have] got weird hands! They don't look right!" : "[they_have] [hand_count > 1 ? "" : "a "]blood-stained hand[hand_count > 1 ? "s" : ""]!"
+
 	var/list/missing_limbs = list()
 	for(var/missing_zone in get_missing_limbs())
-		if(missing_zone == BODY_ZONE_HEAD)
-			missing_head = TRUE
-			if (isdullahan(src))
-				var/datum/species/dullahan/user_species = dna.species
-				if(user_species.headless && user != src && !isdullahan(user))
-					user.add_stress(/datum/stressevent/headless)
+		if(missing_zone == BODY_ZONE_HEAD && isdullahan(src))
+			var/datum/species/dullahan/dullahan_species = dna.species
+			if(dullahan_species.headless && !self && !isdullahan(user))
+				user.add_stress(/datum/stressevent/headless)
 		missing_limbs += parse_zone(missing_zone)
-
 	if(length(missing_limbs))
-		var/missing_limb_message = "<B>[capitalize(m2)] [english_list(missing_limbs)] [missing_limbs.len > 1 ? "are" : "is"] gone.</B>"
-		if(missing_head)
-			missing_limb_message = span_dead("[missing_limb_message]")
-		else
-			missing_limb_message = span_danger("[missing_limb_message]")
-		msg += missing_limb_message
+		var/missing_text = "<B>[Their] [english_list(missing_limbs)] [length(missing_limbs) > 1 ? "are" : "is"] gone.</B>"
+		condition += missing_text
 
-	if(pulledby && pulledby.grab_state)
-		msg += "[m1] being grabbed by [pulledby]."
+	for(var/obj/item/bodypart/part as anything in bodyparts)
+		for(var/obj/item/stuck_thing as anything in part.embedded_objects)
+			if(stuck_thing.w_class >= WEIGHT_CLASS_SMALL)
+				condition += "<b>[they_have] \a [stuck_thing] stuck in [their] [part.name]!</b>"
+
+	if(handcuffed)
+		var/handcuff_text = "[they_are] tied up with <b>\a [handcuffed]</b>!"
+		interactions += self ? handcuff_text : "<A href='?src=[REF(src)];item=[SLOT_HANDCUFFED]'>[handcuff_text]</A>"
+	if(legcuffed)
+		interactions += "<A href='?src=[REF(src)];item=[SLOT_LEGCUFFED]'>[they_have] <b>\a [legcuffed]</b> around [their] legs!</A>"
+
+	var/datum/status_effect/bugged/bug_effect = has_status_effect(/datum/status_effect/bugged)
+	if(bug_effect && HAS_TRAIT(user, TRAIT_INQUISITION))
+		interactions += "<A href='?src=[REF(src)];item=[bug_effect.device]'>[they_have] <b>\a [bug_effect.device]</b> implanted.</A>"
+
+	if(pulledby?.grab_state)
+		state += "[they_are] being grabbed by [pulledby]."
 
 	if(nutrition < (NUTRITION_LEVEL_STARVING - 50))
-		msg += "[m1] looking emaciated."
+		state += "[they_are] looking emaciated."
 
 	if(HAS_TRAIT(user, TRAIT_EXTEROCEPTION))
 		switch(nutrition)
 			if(NUTRITION_LEVEL_HUNGRY to NUTRITION_LEVEL_FED)
-				msg += "[m1] looking peckish."
+				state += "[they_are] looking peckish."
 			if(NUTRITION_LEVEL_STARVING to NUTRITION_LEVEL_HUNGRY)
-				msg += "[m1] looking hungry."
+				state += "[they_are] looking hungry."
 			if(NUTRITION_LEVEL_STARVING-50 to NUTRITION_LEVEL_STARVING)
-				msg += "[m1] looking starved."
+				state += "[they_are] looking starved."
 		switch(hydration)
 			if(HYDRATION_LEVEL_THIRSTY to HYDRATION_LEVEL_SMALLTHIRST)
-				msg += "[m1] looking like [m2] mouth is dry."
+				state += "[they_are] looking like [their] mouth is dry."
 			if(HYDRATION_LEVEL_DEHYDRATED to HYDRATION_LEVEL_THIRSTY)
-				msg += "[m1] looking thirsty for a drink."
+				state += "[they_are] looking thirsty for a drink."
 			if(0 to HYDRATION_LEVEL_DEHYDRATED)
-				msg += "[m1] looking parched."
+				state += "[they_are] looking parched."
 
 	if(has_status_effect(/datum/status_effect/fire_handler))
-		msg += "[m1] covered in something flammable."
+		state += "[they_are] covered in something flammable."
 	if(has_status_effect(/datum/status_effect/fire_handler/wet_stacks))
-		msg += "[m1] soaked."
+		state += "[they_are] soaked."
 
-	var/list/status_examines = status_effect_examines()
-	if(length(status_examines))
-		msg += status_examines
+	// Status effect text is written third person singular, e.g. "SUBJECTPRONOUN looks well-rested!"
+	var/static/regex/singular_verb = regex(@"SUBJECTPRONOUN ((?:\w+ly )?\w+)s\b")
+	for(var/datum/status_effect/effect as anything in status_effects)
+		if(!effect.examine_text)
+			continue
+		var/status_text = replacetext(effect.examine_text, "SUBJECTPRONOUN's", Their)
+		status_text = replacetext(status_text, "SUBJECTPRONOUN is", they_are)
+		status_text = replacetext(status_text, "SUBJECTPRONOUN are", they_are)
+		status_text = replacetext(status_text, "SUBJECTPRONOUN has", they_have)
+		status_text = replacetext(status_text, "SUBJECTPRONOUN have", they_have)
+		if(!verb_s)
+			status_text = replacetext(status_text, "SUBJECTPRONOUN carries", "[they] carry")
+			status_text = singular_verb.Replace(status_text, "[they] $1")
+		effects += replacetext(status_text, "SUBJECTPRONOUN", they)
 
 	if(islist(stun_absorption))
-		for(var/i in stun_absorption)
-			if(stun_absorption[i]["end_time"] > world.time && stun_absorption[i]["examine_message"])
-				msg += "[m1][stun_absorption[i]["examine_message"]]"
+		for(var/absorption in stun_absorption)
+			if(stun_absorption[absorption]["end_time"] > world.time && stun_absorption[absorption]["examine_message"])
+				effects += "[they_are][stun_absorption[absorption]["examine_message"]]"
 
-	if(src.skin_armor && istype(src.skin_armor, /obj/item/clothing/suit/roguetown/armor/manual/arcyne_ward/bestowed))
-		var/obj/item/clothing/suit/roguetown/armor/manual/arcyne_ward/bestowed/W = src.skin_armor
-		var/time_remaining = max(0, W.expires_at - world.time)
-		var/total_seconds = round(time_remaining / 10)
-		var/minutes = floor(total_seconds / 60)
-		var/seconds = total_seconds % 60
-		if(minutes > 0)
-			msg += "<font color='#ffbd09'>A temporary ward surrounds them. It will last for [minutes] minute[minutes == 1 ? "" : "s"], [seconds] second[seconds == 1 ? "" : "s"].</font>"
-		else
-			msg += "<font color='#ffbd09'>A temporary ward surrounds them. It will last for [seconds] second[seconds == 1 ? "" : "s"].</font>"
-
-	if(!appears_dead)
+	if(appears_dead)
+		state += "[they_are] unconscious."
+	else
 		if(!skipface)
 			switch(disgust)
 				if(DISGUST_LEVEL_SLIGHTLYGROSS to DISGUST_LEVEL_GROSS)
-					msg += "[m1] a little disgusted."
+					state += "[they_are] a little disgusted."
 				if(DISGUST_LEVEL_GROSS to DISGUST_LEVEL_VERYGROSS)
-					msg += "[m1] disgusted."
+					state += "[they_are] disgusted."
 				if(DISGUST_LEVEL_VERYGROSS to DISGUST_LEVEL_DISGUSTED)
-					msg += "[m1] really disgusted."
+					state += "[they_are] really disgusted."
 				if(DISGUST_LEVEL_DISGUSTED to INFINITY)
-					msg += "<B>[m1] extremely disgusted.</B>"
+					state += "<B>[they_are] extremely disgusted.</B>"
 
 			switch(drunkenness)
 				if(11 to 21)
-					msg += "[m1] slightly flushed."
+					state += "[they_are] slightly flushed."
 				if(21.01 to 41)
-					msg += "[m1] flushed."
+					state += "[they_are] flushed."
 				if(41.01 to 51)
-					msg += "[m1] quite flushed and [m2] breath smells of alcohol."
+					state += "[they_are] quite flushed and [their] breath smells of alcohol."
 				if(51.01 to 61)
-					msg += "[m1] very flushed, with breath reeking of alcohol."
+					state += "[they_are] very flushed, with breath reeking of alcohol."
 				if(61.01 to 91)
-					msg += "[m1] looking like a drunken mess."
+					state += "[they_are] looking like a drunken mess."
 				if(91.01 to INFINITY)
-					msg += "[m1] a shitfaced, slobbering wreck."
+					state += "[they_are] a shitfaced, slobbering wreck."
 
-			if(user.has_empath_for(src) && HAS_TRAIT(src, TRAIT_DETACHED))
-				msg += "[m1] completely hollow inside, radiating a deep, tragic silence."
+			var/user_has_empathy = user.has_empath_for(src)
+			if(user_has_empathy && HAS_TRAIT(src, TRAIT_DETACHED))
+				state += "[they_are] completely hollow inside, radiating a deep, tragic silence."
 
 			var/stress = get_stress_amount()
-			if(user.has_empath_for(src))
+			if(user_has_empathy)
 				switch(stress)
 					if(20 to INFINITY)
-						msg += "[m1] extremely stressed."
+						state += "[they_are] extremely stressed."
 					if(10 to 19)
-						msg += "[m1] very stressed."
+						state += "[they_are] very stressed."
 					if(1 to 9)
-						msg += "[m1] a little stressed."
+						state += "[they_are] a little stressed."
 					if(-9 to 0)
-						msg += "[m1] not stressed."
+						state += "[they_are] not stressed."
 					if(-19 to -10)
-						msg += "[m1] somewhat at peace."
-					if(-20 to INFINITY)
-						msg += "[m1] at peace inside."
+						state += "[they_are] somewhat at peace."
+					if(-INFINITY to -20)
+						state += "[they_are] at peace inside."
 			else if(stress > 10)
-				msg += "[m3] stress all over [m2] face."
+				state += "[they_have] stress all over [their] face."
 
 		switch(jitteriness)
 			if(300 to INFINITY)
-				msg += "<B>[m1] convulsing violently!</B>"
+				state += "<B>[they_are] convulsing violently!</B>"
 			if(200 to 300)
-				msg += "[m1] extremely jittery."
+				state += "[they_are] extremely jittery."
 			if(100 to 200)
-				msg += "[m1] twitching ever so slightly."
+				state += "[they_are] twitching ever so slightly."
 
 		if(InCritical())
-			msg += span_warning("[m1] barely conscious.")
-		else
-			if(stat >= UNCONSCIOUS)
-				msg += "[m1] [IsSleeping() ? "sleeping" : "unconscious"]."
-			else if(eyesclosed)
-				msg += "[capitalize(m2)] eyes are closed."
-			else if(has_status_effect(/datum/status_effect/debuff/sleepytime))
-				msg += "[m1] looking a little tired."
-	else
-		msg += "[m1] unconscious."
+			state += span_warning("[they_are] barely conscious.")
+		else if(stat >= UNCONSCIOUS)
+			state += "[they_are] [IsSleeping() ? "sleeping" : "unconscious"]."
+		else if(eyesclosed)
+			state += "[Their] eyes are closed."
+		else if(has_status_effect(/datum/status_effect/debuff/sleepytime))
+			state += "[they_are] looking a little tired."
 
-	if(length(msg))
-		. += span_warning("[msg.Join("\n")]")
+	// ------ Insights: what this particular viewer's traits and allegiances let them read ------
 
-	for(var/obj/item/bodypart/part as anything in bodyparts)
-		if(LAZYLEN(part.embedded_objects))
-			for(var/obj/item/stuck_thing as anything in part.embedded_objects)
-				if(stuck_thing.w_class >= WEIGHT_CLASS_SMALL)
-					. += span_bloody("<b>[m3] \a [stuck_thing] stuck in [m2] [part.name]!</b>")
+	if(HAS_TRAIT(user, TRAIT_DEADITE) && !HAS_TRAIT(src, TRAIT_ZOMBIE_IMMUNE) && stat == CONSCIOUS) //don't add DNR to the checks, I know they can't turn but you're meant to still hunt them down and kill them.
+		insights += "<b>[pick("KILL IT. KILL IT", "FLESH. HUNGER.", "KILL. CONSUME.", "CONSUME.", "CLAW. BITE. KILL.", "EAT. FLESH. HUNGER.", "KILL THE RASPING THING.", "HUNGER.", "EAT IT.", "MUST HAVE FLESH.")]</b>"
 
-	if((user != src) && isliving(user))
-		var/mob/living/L = user
-		var/final_str = STASTR
-		var/final_con = STACON
-		if(HAS_TRAIT(src, TRAIT_DECEIVING_MEEKNESS))
-			final_str = L.STASTR - rand(1,2)
-			final_con = L.STACON - rand(1,2)
-		var/strength_diff = final_str - L.STASTR
-		var/con_diff = final_con - L.STACON
+	if(is_npc(src) && stat == CONSCIOUS)
+		insights += span_warning("[src]'s hollow expression is filled with mindless anger!")
+
+	if(!self)
+		if(user.mind && mind)
+			for(var/datum/antagonist/their_antag in mind.antag_datums)
+				for(var/datum/antagonist/user_antag in user.mind.antag_datums)
+					var/friend_or_foe = user_antag.examine_friendorfoe(their_antag, user, src)
+					if(friend_or_foe)
+						insights += friend_or_foe
+		if(user.mind?.has_antag_datum(/datum/antagonist/vampire))
+			interactions += span_userdanger("<a href='?src=[REF(src)];task=bloodpoolinfo;'>Vitae: [(mind && !clan) ? (bloodpool * CLIENT_VITAE_MULTIPLIER) : bloodpool]; Blood: [blood_volume]</a>")
+
+	if(HAS_TRAIT(src, TRAIT_SILVER_BLESSED) && user.mind?.has_antag_datum(/datum/antagonist/vampire))
+		insights += "<b>SILVER-BLOODED...</b>"
+
+	if(!self && HAS_TRAIT(user, TRAIT_MATTHIOS_EYES) && !meek)
+		var/atom/most_valuable = get_most_expensive()
+		if(most_valuable)
+			insights += span_notice("I get the feeling [src]'s most valuable possession is <b>\a [most_valuable]</b>.")
+		var/mammons_carried = get_mammons_in_atom(src)
+		var/mammons_banked = SStreasury.get_balance(src)
+		var/mammons_total = mammons_carried + mammons_banked
+		if(mammons_total && HAS_TRAIT(user, TRAIT_GILDED_SIGHT))
+			insights += span_notice("[they_have] [mammons_carried] mammons on [them], with [format_mammon(mammons_banked)] stored away, totaling [format_mammon(mammons_total)].")
+		else if(mammons_carried >= 100)
+			insights += span_notice("[they_have] about [mammons_carried] mammons on [them].")
+
+	if(HAS_TRAIT(user, TRAIT_ROYALSERVANT) && is_type_in_list(SSjob.name_occupations[job], list(/datum/job/roguetown/lord, /datum/job/roguetown/lady, /datum/job/roguetown/exlady, /datum/job/roguetown/prince)))
+		var/list/tastes = list()
+		if(favorite_cuisine)
+			tastes += "[culinary_flag_name(GLOB.culinary_cuisines, favorite_cuisine)] cuisine"
+		if(favorite_dish)
+			tastes += culinary_flag_name(GLOB.culinary_dishes, favorite_dish)
+		if(favorite_drink)
+			tastes += culinary_flag_name(GLOB.culinary_drinks, favorite_drink)
+		if(length(tastes))
+			insights += span_notice("[they_have] a taste for [english_list(tastes)].")
+
+	if(!self && living_user)
+		var/final_str = meek ? living_user.STASTR - rand(1, 2) : STASTR
+		var/final_con = meek ? living_user.STACON - rand(1, 2) : STACON
+		var/strength_diff = final_str - living_user.STASTR
+		var/con_diff = final_con - living_user.STACON
 
 		var/str_desc
 		var/str_extreme = FALSE
@@ -592,525 +865,69 @@
 				con_desc = "much frailer"
 				con_extreme = TRUE
 
-		var/is_extreme = str_extreme || con_extreme
-		var/phys_msg
+		var/physique_text
 		if(str_desc && con_desc)
-			var/connector = ((strength_diff > 0) == (con_diff > 0)) ? "and" : "but"
-			phys_msg = "[t_He] look[p_s()] [str_desc] [connector] [con_desc] than me."
-		else if(str_desc)
-			phys_msg = "[t_He] look[p_s()] [str_desc] than me."
-		else if(con_desc)
-			phys_msg = "[t_He] look[p_s()] [con_desc] than me."
-		else
-			phys_msg = "[t_He] look[p_s()] about as strong as I."
-
-		if(is_extreme)
-			. += span_warning("<B>[phys_msg]</B>")
+			physique_text = "[str_desc] [((strength_diff > 0) == (con_diff > 0)) ? "and" : "but"] [con_desc] than me"
 		else if(str_desc || con_desc)
-			. += span_warning(phys_msg)
+			physique_text = "[str_desc || con_desc] than me"
 		else
-			. += phys_msg
+			physique_text = "about as strong as I"
+		physique_text = "[they] look[verb_s] [physique_text]."
 
-	if((HAS_TRAIT(user,TRAIT_INTELLECTUAL)))
-		var/mob/living/L = user
-		var/final_int = STAINT
-		if(HAS_TRAIT(src, TRAIT_DECEIVING_MEEKNESS))
-			final_int = L.STAINT
-		var/int_diff = final_int - L.STAINT
-		switch(int_diff)
+		if(str_extreme || con_extreme)
+			insights += span_warning("<B>[physique_text]</B>")
+		else if(str_desc || con_desc)
+			insights += span_warning(physique_text)
+		else
+			insights += physique_text
+
+	if(HAS_TRAIT(user, TRAIT_INTELLECTUAL) && living_user)
+		switch((meek ? living_user.STAINT : STAINT) - living_user.STAINT)
 			if(5 to INFINITY)
-				. += span_revenwarning("[t_He] look[p_s()] far more intelligent than me.")
+				insights += span_revenwarning("[they] look[verb_s] far more intelligent than me.")
 			if(2 to 5)
-				. += span_revenminor("[t_He] look[p_s()] smarter than me.")
+				insights += span_revenminor("[they] look[verb_s] smarter than me.")
 			if(-1 to 1)
-				. += "[t_He] look[p_s()] about as intelligent as I."
+				insights += "[they] look[verb_s] about as intelligent as I."
 			if(-5 to -2)
-				. += span_revennotice("[t_He] look[p_s()] dumber than me.")
+				insights += span_revennotice("[they] look[verb_s] dumber than me.")
 			if(-INFINITY to -5)
-				. += span_revennotice("[t_He] look[p_s()] as blunt-minded as a rock.")
+				insights += span_revennotice("[they] look[verb_s] as blunt-minded as a rock.")
 
 	if(maniac)
 		var/obj/item/organ/heart/heart = getorganslot(ORGAN_SLOT_HEART)
 		if(heart?.inscryption && (heart.inscryption_key in maniac.key_nums))
-			. += span_danger("[t_He] know[p_s()] [heart.inscryption_key], I AM SURE OF IT!")
+			insights += span_danger("<b>[they] know[verb_s] [heart.inscryption_key], I AM SURE OF IT!</b>")
 
-	if(!HAS_TRAIT(src, TRAIT_DECEIVING_MEEKNESS) && user != src)
-		if(isliving(user))
-			var/mob/living/L = user
-			if((L.STAINT > 9 && L.STAPER > 9) || HAS_TRAIT(L, TRAIT_INTELLECTUAL))
-				if(HAS_TRAIT(src, TRAIT_COMBAT_AWARE))
-					. += span_warning("<i>[m1] battle-aware.</i>")
-				if(HAS_TRAIT(src, TRAIT_DEATHLESS) && !mind?.has_antag_datum(/datum/antagonist/vampire))
-					. += span_warning("<i>[m1] absent of lyfe. [t_He] will linger even without blood.</i>")
-				if(HAS_TRAIT(user, TRAIT_COMBAT_AWARE))
-					var/obj/item/userheld = user.get_active_held_item()
-					var/obj/item/srcheld = get_active_held_item()
-					var/skilldiff = round(user.get_wskill(userheld, /datum/skill/combat/unarmed) - get_wskill(srcheld, /datum/skill/combat/unarmed), 1)
-					if(!skilldiff)
-						. += "<font size = 3><i>[skilldiff_report(skilldiff)] in our wielded skills.</i></font>"
-					else
-						. += "<font size = 3><i>[skilldiff_report(skilldiff)] in my wielded skill than they are in theirs.</i></font>"
+	if(!self && !meek && living_user && (HAS_TRAIT(living_user, TRAIT_INTELLECTUAL) || (living_user.STAINT > 9 && living_user.STAPER > 9)))
+		if(HAS_TRAIT(src, TRAIT_COMBAT_AWARE))
+			insights += span_warning("<i>[they_are] battle-aware.</i>")
+		if(HAS_TRAIT(src, TRAIT_DEATHLESS) && !mind?.has_antag_datum(/datum/antagonist/vampire))
+			insights += span_warning("<i>[they_are] absent of lyfe. [they] will linger even without blood.</i>")
+		if(HAS_TRAIT(user, TRAIT_COMBAT_AWARE))
+			var/skill_diff = round(user.get_wskill(user.get_active_held_item(), /datum/skill/combat/unarmed) - get_wskill(get_active_held_item(), /datum/skill/combat/unarmed), 1)
+			insights += "<i>[skilldiff_report(skill_diff)] [skill_diff ? "in my wielded skill than [p_they()] [p_are()] in [their] own" : "in our wielded skills"].</i>"
 
-	if(lip_style)
-		switch(lip_color)
-			if("red")
-				. += "<span class='info' style='color: #a81324'>[m1] wearing red lipstick.</span>"
-			if("purple")
-				. += "<span class='info' style='color: #800080'>[m1] wearing purple lipstick.</span>"
-			if("lime")
-				. += "<span class='info' style='color: #00FF00'>[m1] wearing lime lipstick.</span>"
-			if("black")
-				. += "<span class='info' style='color: #313131ff'>[m1] wearing black lipstick.</span>"
+	if(HAS_TRAIT(src, TRAIT_CRITICAL_WEAKNESS) && !meek && living_user && living_user.STAINT > 9 && living_user.STAPER > 9)
+		insights += span_redtext("<i>[they_are] critically fragile!</i>")
 
-	if(show_descriptors)
-		var/list/lines
-		if((get_face_name("U") != get_unmasked_name()) && !observer_privilege)
-			lines = build_cool_description_unknown(get_mob_descriptors_unknown(obscure_name, user), src)
-		else
-			lines = build_cool_description(get_mob_descriptors(obscure_name, user), src)
+	if(HAS_TRAIT(user, TRAIT_ASSASSIN) && has_flaw(/datum/charflaw/targeted) && human_user && (locate(/obj/item/rogueweapon/huntingknife/idagger/steel/profane) in human_user.get_all_gear()))
+		if(HAS_TRAIT(src, TRAIT_CLAIMED_BY_DARKSTAR))
+			insights += "<span style='color:#3F5C6D'>The profane dagger</span> whispers, " + span_cult("<i>\"That's [real_name]! Successfully claimed!\"</i>")
+		else if(stat != DEAD)
+			insights += "<span style='color:#3F5C6D'>The profane dagger</span> whispers, " + span_cult("<i>\"That's [real_name]! SLAY [uppertext(p_them())]!\"</i>")
 
-		var/app_str
-		if(!(user.client?.prefs?.full_examine))
-			app_str = "<details><summary>[span_info("Details")]</summary>"
+	var/trait_examine_text = common_trait_examine()
+	if(trait_examine_text)
+		insights += trait_examine_text
 
-		for(var/i in 1 to length(lines))
-			app_str += span_info(lines[i])
-			if(i != length(lines))
-				app_str += "<br>"
-		if(!(user.client?.prefs?.full_examine))
-			if(length(lines))
-				app_str += "</details>"
+	SEND_SIGNAL(src, COMSIG_PARENT_EXAMINE, user, insights)
 
-		. += app_str
+	// ------ Actions: one row of links ------
 
-	if(dna?.species?.type == /datum/species/gnoll)
-		if(istype(user, /mob/living/carbon/human))
-			var/mob/living/carbon/human/H = user
-			if(H.dna?.species?.type == /datum/species/gnoll)
-				if(user.advjob)
-					. += span_notice("<i>They are a [advjob] of the pack.</i>")
-
-	var/trait_exam = common_trait_examine()
-	if(!isnull(trait_exam))
-		. += trait_exam
-
-	if(!user.client?.prefs?.top_examine)
-		. += generate_main_examine_body(user, m1, m2, m3, obscure_name, race_name, origin_name, observer_privilege, unknown_names)
-
-	if(pose_text)
-		. += fieldset_block("Pose", pose_text, "pose_block")
-
-	if(HAS_TRAIT(user, TRAIT_ASSASSIN) && src.has_flaw(/datum/charflaw/targeted))
-		if(ishuman(user))
-			var/mob/living/carbon/human/H = user
-			if(locate(/obj/item/rogueweapon/huntingknife/idagger/steel/profane) in H.get_all_gear())
-				if(HAS_TRAIT(src, TRAIT_CLAIMED_BY_DARKSTAR))
-					. += "<span style='color:#3F5C6D'>The profane dagger</span> whispers, " + span_cult("<i>\"That's [src.real_name]! Successfully claimed!\"</i>")
-				else if(src.stat != DEAD)
-					. += "<span style='color:#3F5C6D'>The profane dagger</span> whispers, " + span_cult("<i>\"That's [src.real_name]! SLAY THEM!\"</i>")
-
-	SEND_SIGNAL(src, COMSIG_PARENT_EXAMINE, user, .)
-
-/// Zombies always show up as deadites to others, even behind masks. OOC hint, not metagaming: you can very clearly tell what this abomination is.
-/mob/living/carbon/human/proc/deadite_examine()
-	. = list()
-	if(HAS_TRAIT(src, TRAIT_DEADITE))
-		. += span_userdanger("DEADITE!")
-		. += span_warning("Uneasy steps, the sound of profane flesh and bone knitting itself and a stench of rot. A walking corpse!")
-
-/mob/living/carbon/human/proc/generate_main_examine_body(mob/user, m1, m2, m3, obscure_name, race_name, origin_name, observer_privilege, list/unknown_names)
-	. = list()
-	var/ssd_examine_text = get_ssd_examine_text(m3)
-	var/datum/component/hag_name/HN = GetComponent(/datum/component/hag_name)
-	if((name in unknown_names) && !HN) // the identity datum can set your name to 'unknown' but we do still want full examine unless they're masked
-		. += span_info("ø ------------ ø\nThis is <EM>[name]</EM>.")
-		. += deadite_examine()
-		if(ssd_examine_text)
-			. += ssd_examine_text
-	else if(obscure_name && !client?.prefs?.masked_examine)
-		. += span_info("ø ------------ ø\nThis is an unknown <EM>[name]</EM>.")
-		. += deadite_examine()
-		if(ssd_examine_text)
-			. += ssd_examine_text
-	else
-		on_examine_face(user)
-		var/used_name = name
-		var/used_title = get_role_title()
-		if(HAS_TRAIT(src, TRAIT_WELLKNOWN) && used_title == "Licker" && licker_subclass)
-			used_title = licker_subclass.name
-		if(GLOB.church_election.is_vicar(src))
-			used_title = used_title ? "[used_title] Vicar" : "Vicar"
-		if(SSticker.rulermob != src)
-			if(SSticker.regentmob == src)
-				if(src.mind?.has_antag_datum(/datum/antagonist/vampire/lord))
-					used_title = "Ancient Lord Regent"
-				else
-					used_title = "[used_title] Regent"
-			else if(src.mind?.has_antag_datum(/datum/antagonist/lich))
-				used_title = "Lich"
-			else if(src.mind?.has_antag_datum(/datum/antagonist/vampire/lord))
-				used_title = "Ancient Lord"
-		var/display_as_wanderer = FALSE
-		if(observer_privilege)
-			used_name = get_unmasked_name()
-		var/datum/migrant_role/migrant = migrant_type ? MIGRANT_ROLE(migrant_type) : null
-		if(migrant?.job_type == /datum/job/roguetown/migrant)
-			if(migrant.show_wanderer_examine)
-				display_as_wanderer = TRUE
-		else if(job)
-			var/datum/job/J = SSjob.GetJob(job)
-			if(!J || (J.wanderer_examine && !(HAS_TRAIT(src, TRAIT_WELLKNOWN))))
-				display_as_wanderer = TRUE
-		if(src.mind?.has_antag_datum(/datum/antagonist/lich))
-			display_as_wanderer = FALSE
-		if(src.mind?.has_antag_datum(/datum/antagonist/vampire/lord) && SSticker.rulermob != src && SSticker.regentmob != src)
-			display_as_wanderer = TRUE
-		if(fake_title)
-			used_title = fake_title
-			display_as_wanderer = FALSE
-		var/displayed_headshot
-		var/datum/antagonist/vampire/vampireplayer = src.mind?.has_antag_datum(/datum/antagonist/vampire)
-		var/datum/antagonist/lich/lichplayer = src.mind?.has_antag_datum(/datum/antagonist/lich)
-		if(vampireplayer && (!SEND_SIGNAL(src, COMSIG_DISGUISE_STATUS))&& !isnull(vampire_headshot_link))
-			displayed_headshot = src.vampire_headshot_link
-		else if (lichplayer && !isnull(src.lich_headshot_link))
-			displayed_headshot = src.lich_headshot_link
-		else
-			displayed_headshot = src.headshot_link
-
-		if ((valid_headshot_link(src, displayed_headshot, TRUE)) && (user.client?.prefs.chatheadshot))
-			if(display_as_wanderer)
-				. += (span_info("ø ------------ ø\n[chat_headshot(displayed_headshot)]\nThis is <EM>[used_name]</EM>, the wandering [race_name]."))
-			else if(used_title)
-				. += (span_info("ø ------------ ø\n[chat_headshot(displayed_headshot)]\nThis is <EM>[used_name]</EM>, the [race_name] [used_title]."))
-			else
-				. += (span_info("ø ------------ ø\n[chat_headshot(displayed_headshot)]\nThis is the <EM>[used_name]</EM>, the [race_name]."))
-		else
-			if(display_as_wanderer)
-				. += (span_info("ø ------------ ø\nThis is <EM>[used_name]</EM>, the wandering [race_name]."))
-			else if(used_title)
-				. += (span_info("ø ------------ ø\nThis is <EM>[used_name]</EM>, the [race_name] [used_title]."))
-			else
-				. += (span_info("ø ------------ ø\nThis is the <EM>[used_name]</EM>, the [race_name]."))
-
-		if(HN && HN.identity.name == "Unknown")
-			. += (span_redtext("Surely they must have a name, but... I can't seem to recall it?")) // freaky
-
-		var/pronoun
-		if(!dna.species.use_skin_tone_wording_for_examine)
-			if(user == src)
-				pronoun = "I"
-			else
-				pronoun = capitalize(p_they(TRUE))
-		else
-			pronoun = capitalize(m2)
-		var/wording = (dna.species.use_skin_tone_wording_for_examine ? "[LOWER_TEXT(dna.species.skin_tone_wording)]" : "hail[(user == src) ? "" : "s"] from")
-		var/origin
-		if(dna.species.use_skin_tone_wording_for_examine)
-			if(dna.species.origin == "Unknown")
-				origin = span_bold("is implacable..")
-			else
-				origin = "originates in [origin_name]"
-		else
-			if(dna.species.origin == "Unknown")
-				origin = span_bold("nowhere..")
-			else
-				origin = dna.species.origin
-		var/astratan_symbol
-		var/astratan_tooltip
-		if(HAS_TRAIT(user, TRAIT_ASTRATAN_AFFINITY) && get_dist(user, src) <= 2)
-			if(!HAS_TRAIT(src, TRAIT_DECEIVING_MEEKNESS))
-				if(issunelf(src) || patron?.type == /datum/patron/divine/astrata)
-					astratan_symbol = icon2html('icons/misc/language.dmi', world, "celestial")
-					astratan_tooltip = SPAN_TOOLTIP("One of Astrata's [issunelf(src) ? "chosen" : "followers"]", astratan_symbol)
-		. += span_info("[pronoun] [wording] [origin]. [astratan_tooltip]")
-
-		if(HAS_TRAIT(src, TRAIT_WITCH))
-			if(HAS_TRAIT(user, TRAIT_NOBLE) || HAS_TRAIT(user, TRAIT_INQUISITION) || HAS_TRAIT(user, TRAIT_WITCH))
-				. += span_warning("A witch! Their presence brings an unsettling aura.")
-			else if(HAS_TRAIT(user, TRAIT_FREEMAN) || HAS_TRAIT(user, TRAIT_CABAL) || HAS_TRAIT(user, TRAIT_HORDE) || HAS_TRAIT(user, TRAIT_DEPRAVED))
-				. += span_notice("A practitioner of the old ways.")
-			else
-				. += span_notice("Something about them seems... different.")
-
-		if((HAS_TRAIT(user, TRAIT_ANCIENT_HAG) || HAS_TRAIT(user, TRAIT_FEYBOUND) || HAS_TRAIT(user, TRAIT_FEYTOUCHED) || istype(user, /mob/living/carbon/human/species/familiar/fae)) && (HAS_TRAIT(src, TRAIT_FEYBOUND) || HAS_TRAIT(src, TRAIT_FEYTOUCHED)))
-			. += span_nicegreen("Someone touched by, or created by fey. Perhaps a vessel of the past, or a deeply affected puppet.")
-
-		if((HAS_TRAIT(user, TRAIT_FEYBOUND) || HAS_TRAIT(user, TRAIT_FEYTOUCHED) ||	istype(user, /mob/living/carbon/human/species/familiar/fae)) && HAS_TRAIT(src, TRAIT_ANCIENT_HAG))
-			. += span_nicegreen("A true force of the fey, the mossmother speaks to this one closely.")
-
-		if(GLOB.church_election.is_vicar(src))
-			. += span_notice("<b>The acting head of the Church.</b>")
-
-		var/is_ruler = SSticker.rulermob == src
-		var/list/standing = list()
-		if(is_ruler)
-			standing += "<b>The ruler of this land.</b>"
-		else if(GLOB.lord_titles[name])
-			. += span_notice("[m3] been granted the title of \"[GLOB.lord_titles[name]]\".")
-
-		if(show_descriptors || observer_privilege)
-			var/datum/political_faction/faction = political_faction_seen_by(user)
-			var/fellow = user != src && is_political_noble(user)
-			if(is_political_noble(src) && !is_ruler)
-				var/noble_line = "[fellow ? "A fellow" : "A"] noble"
-				if(noble_rank > NOBLE_RANK_NONE)
-					noble_line += " (<span class='tooltip' title=\"[GLOB.noble_rank_descs[noble_rank]]\">[GLOB.noble_rank_titles[noble_rank]]</span>)"
-				if(faction && !faction.examine_text)
-					noble_line += " of the [faction.name] faction"
-				var/datum/noble_estate/estate = SSeconomy.estates[src]
-				if(estate && (fellow || observer_privilege) && !HAS_TRAIT(src, TRAIT_OUTLAW))
-					var/estate_name = estate.estate_name()
-					if(estate.region_id == ESTATE_LANDLESS)
-						noble_line += ", without any significant estates"
-					else if(estate_name)
-						noble_line += ", with an estate in [estate_name]"
-				standing += "[noble_line]."
-				if(faction?.examine_text)
-					standing += faction.examine_line(TRUE, user == src)
-			else if(faction)
-				standing += faction.examine_line(is_political_noble(src), user == src)
-
-		if(length(standing))
-			. += span_smallnotice(jointext(standing, " "))
-
-		if(HAS_TRAIT(src, TRAIT_RESIDENT))
-			. += span_notice("A chartered resident of Azuria.")
-
-		if(HAS_TRAIT(src, TRAIT_AGENT_MERCHANT))
-			. += span_notice("An agent of the Azurian Trading Company.")
-
-		if(HAS_TRAIT_FROM(src, TRAIT_BADTRAINER, REF(user)))
-			. += span_nicegreen("This is my protégé.")
-		else if(HAS_TRAIT_FROM(user, TRAIT_BADTRAINER, REF(src)))
-			. += span_nicegreen("This is my mentor.")
-
-		// only bath-house workers and other bath-house agents can recognize bath-house agents
-		if(HAS_TRAIT(src, TRAIT_AGENT_BATHHOUSE) && ishuman(user))
-			var/mob/living/carbon/human/bath_viewer = user
-			if((bath_viewer.job in GLOB.bathhouse_positions) || HAS_TRAIT(bath_viewer, TRAIT_AGENT_BATHHOUSE))
-				. += span_notice("[m1] an agent of the Bathhouse.")
-
-		if(HAS_TRAIT(src, TRAIT_ARMOR_BREAK))
-			. += span_phobia("[capitalize(m2)] armor hangs on by a thread...")
-
-		if(src.job in GLOB.church_positions)
-			if(!HAS_TRAIT(user, TRAIT_CLERGY))
-				. += span_notice("A member of the Church of Azuria.")
-		else if(HAS_TRAIT(src, TRAIT_AGENT_CHURCH))
-			. += span_notice("A benefactor of the Church of Azuria.")
-
-		if(src.job in GLOB.inquisition_positions && !HAS_TRAIT(user, TRAIT_INQUISITION))
-			. += span_notice("An adherent of the Holy Otavan Inquisition.")
-
-		if(HAS_TRAIT(src, TRAIT_DEBTOR))
-			if(ishuman(user))
-				var/mob/living/carbon/human/viewer = user
-				var/saw_specific = FALSE
-				if(HAS_TRAIT(src, TRAIT_DEBTOR_CHURCH) && (viewer.job in GLOB.church_positions))
-					. += span_userdanger("DEFAULT DEBTOR OF THE CHURCH!")
-					saw_specific = TRUE
-				if(HAS_TRAIT(src, TRAIT_DEBTOR_MERCHANT) && (viewer.job == "Merchant" || viewer.job == "Shophand" || HAS_TRAIT(viewer, TRAIT_AGENT_MERCHANT)))
-					. += span_userdanger("DEFAULT DEBTOR OF THE TRADING COMPANY!")
-					saw_specific = TRUE
-				if(HAS_TRAIT(src, TRAIT_DEBTOR_BATHHOUSE) && (viewer.job == "Bathmaster" || viewer.job == "Bathhouse Attendant" || HAS_TRAIT(viewer, TRAIT_AGENT_BATHHOUSE)))
-					. += span_userdanger("DEFAULT DEBTOR OF THE BATHHOUSE!")
-					saw_specific = TRUE
-				if(!saw_specific && HAS_TRAIT(src, TRAIT_DEBTOR_CROWN))
-					if((viewer.job in GLOB.garrison_positions) || (viewer.job in GLOB.retinue_positions) || (viewer.job in GLOB.courtier_positions) || (viewer.job in GLOB.noble_positions))
-						. += span_userdanger("DEFAULT DEBTOR OF THE CROWN!")
-
-		if(name in GLOB.excommunicated_players)
-			. += span_userdanger("HERETIC! SHAME!")
-
-		if(HAS_TRAIT(src, TRAIT_EXCOMMUNICATED))
-			. += span_userdanger("EXCOMMUNICATED! SHAME!")
-		if(name in GLOB.outlawed_players)
-			. += span_userdanger("OUTLAW!")
-		if(wear_neck && istype(wear_neck, /obj/item/clothing/neck/roguetown/collar/prisoner))
-			var/obj/item/clothing/neck/roguetown/collar/prisoner/castifico_collar = wear_neck
-			var/collar_faction = "unknown"
-			switch(castifico_collar.issuing_faction)
-				if("crown")
-					collar_faction = "the Justiciary of Azuria"
-				if("church")
-					collar_faction = "the Church of the Ten"
-				if("inquisition")
-					collar_faction = "the Otavan Inquisition"
-			. += span_greentext("[m1] wearing a castifico collar with markings belonging to [collar_faction]!")
-
-		. += deadite_examine()
-		if(ssd_examine_text)
-			. += ssd_examine_text
-
-		var/datum/antagonist/vampire/vamp_inspect_vlord = src.mind?.has_antag_datum(/datum/antagonist/vampire/lord)
-		if(vamp_inspect_vlord && (!SEND_SIGNAL(src, COMSIG_DISGUISE_STATUS)))
-			. += span_userdanger("A MONSTER!")
-
-		if(HAS_TRAIT(src, TRAIT_ARREARS))
-			if(ishuman(user))
-				var/mob/living/carbon/human/viewer = user
-				if((viewer.job in GLOB.garrison_positions) || (viewer.job in GLOB.retinue_positions) || (viewer.job in GLOB.courtier_positions) || (viewer.job in GLOB.noble_positions))
-					. += span_smallred("Destitute..")
-
-		if(length(GLOB.tennite_schisms))
-			var/datum/tennite_schism/S = GLOB.tennite_schisms[1]
-			var/user_side = (WEAKREF(user) in S.supporters_astrata) ? "astrata" : (WEAKREF(user) in S.supporters_challenger) ? "challenger" : null
-			var/mob_side = (WEAKREF(src) in S.supporters_astrata) ? "astrata" : (WEAKREF(src) in S.supporters_challenger) ? "challenger" : null
-
-			if(user_side && mob_side)
-				var/datum/patron/their_god = (mob_side == "astrata") ? S.astrata_god.resolve() : S.challenger_god.resolve()
-				if(their_god)
-					. += (user_side == mob_side) ? span_notice("Fellow [their_god.name] supporter!") : span_userdanger("Vile [their_god.name] supporter!")
-
-		if(ishuman(user))
-			var/mob/living/carbon/human/H = user
-			var/family_relation
-			if(H != src)
-				family_relation = ducal_family_relationship(ducal_family_role(H), ducal_family_role(src), GLOB.ducal_heir_relationship, pronouns)
-				if(family_relation)
-					. += span_love(family_relation)
-			if(H.marriedto == name && !(family_relation in list("My husband.", "My wife.", "My spouse.")))
-				. += span_love("It's my spouse.")
-
-		if(HAS_TRAIT(user, TRAIT_JUSTICARSIGHT) && !HAS_TRAIT(src, TRAIT_DECEIVING_MEEKNESS))
-			for(var/datum/bounty/b in GLOB.head_bounties)
-				if(b.target == real_name)
-					. += span_syndradio("[m3] a bounty on [m2] head of [b.amount] mammon for [b.reason], issued by [b.employer].")
-					break
-
-		if(name in GLOB.court_agents)
-			var/datum/job/J = SSjob.GetJob(user.mind?.assigned_role)
-			if(J?.department_flag & GARRISON || J?.department_flag & NOBLEMEN || J?.department_flag & COURTIERS || J?.department_flag & RETINUE)
-				. += span_greentext("<b>[m1] an agent of the court!</b>")
-
-		if(user != src && !HAS_TRAIT(src, TRAIT_DECEIVING_MEEKNESS))
-			if(has_flaw(/datum/charflaw/addiction/lovefiend) && user.has_flaw(/datum/charflaw/addiction/lovefiend))
-				. += span_aiprivradio("[m1] as lovesick as I.")
-
-			if(has_flaw(/datum/charflaw/addiction/junkie) && user.has_flaw(/datum/charflaw/addiction/junkie))
-				. += span_deadsay("[m1] carrying the same dust marks on their nose as I.")
-
-			if(has_flaw(/datum/charflaw/addiction/smoker) && user.has_flaw(/datum/charflaw/addiction/smoker))
-				. += span_suppradio("[m1] enveloped by the familiar, faint stench of smoke. I know it well.")
-
-			if(has_flaw(/datum/charflaw/addiction/alcoholic) && user.has_flaw(/datum/charflaw/addiction/alcoholic))
-				. += span_syndradio("[m1] struggling to hide the hangover, and the stench of spirits. We're alike.")
-
-			if(user.has_flaw(/datum/charflaw/addiction/factionalist))
-				var/datum/charflaw/addiction/factionalist/pflaw = user.get_flaw(/datum/charflaw/addiction/factionalist)
-				if(ishuman(user))
-					if(has_flaw(/datum/charflaw/addiction/factionalist))
-						. += span_nicegreen("[m1] is the kind who sticks to their own. I understand.")
-						user.sate_addiction(/datum/charflaw/addiction/factionalist)
-					else if(pflaw)
-						if(pflaw.check_faction(src))
-							. += span_nicegreen("One of my own.")
-							user.sate_addiction(/datum/charflaw/addiction/factionalist)
-						else
-							user.add_stress(/datum/stressevent/paracrowd)
-
-			if(has_flaw(/datum/charflaw/addiction/masochist) && user.has_flaw(/datum/charflaw/addiction/sadist))
-				. += span_secradio("[m1] marked by scars inflicted for pleasure. A delectable target for my urges.")
-
-			if(has_flaw(/datum/charflaw/addiction/sadist) && user.has_flaw(/datum/charflaw/addiction/masochist))
-				. += span_secradio("[m1] looking with eyes filled with a desire to inflict pain. So exciting.")
-
-			if(has_flaw(/datum/charflaw/addiction/thrillseeker) && user.has_flaw(/datum/charflaw/addiction/thrillseeker))
-				. += span_rose("[m1] twitching for a thrilling fight. So am I.")
-
-			if(user.has_flaw(/datum/charflaw/averse))
-				var/datum/charflaw/averse/averseflaw = user.get_flaw(/datum/charflaw/averse)
-				if(averseflaw?.check_aversion(user, src))
-					user.add_stress(/datum/stressevent/averse)
-					. += span_secradio("One of <b>them...</b>")
-
-			if(user.has_flaw(/datum/charflaw/addiction/voyeur) && get_dist(src, user) <= 3)
-				if(charflaws.len)
-					var/list/vice_desc = list()
-					for(var/datum/charflaw/cf in charflaws)
-						if(cf.voyeur_descriptor)
-							vice_desc.Add(cf.voyeur_descriptor)
-					if(length(vice_desc))
-						. += span_voyeurvice("[m1] [english_list(vice_desc)]...")
-
-			if(has_flaw(/datum/charflaw/sleepless) && HAS_TRAIT(user, TRAIT_INK_AFFINITY))
-				. += span_secradio("[m1] forsaken by the Dream, sleep escapes them entirely.")
-
-			if(HAS_TRAIT(user, TRAIT_EMPATH) && HAS_TRAIT(src, TRAIT_PERMAMUTE))
-				. += span_notice("[m3] no voice. [m1] mute!") // [they have] no voice [they are] mute.
-
-		var/villain_text = get_villain_text(user)
-		if(villain_text)
-			. += villain_text
-		var/heretic_text = get_heretic_text(user)
-		if(heretic_text)
-			. += span_notice(heretic_text)
-		var/inquisition_text = get_inquisition_text(user)
-		if(inquisition_text)
-			. +=span_notice(inquisition_text)
-		var/clergy_text = get_clergy_text(user)
-		if(clergy_text)
-			. +=span_notice(clergy_text)
-
-		if (HAS_TRAIT(src, TRAIT_LEPROSY))
-			. += span_necrosis("A LEPER...")
-
-		var/we_got_spooked
-		if (HAS_TRAIT(src, TRAIT_BEAUTIFUL_UNCANNY) && user != src)
-			we_got_spooked = prob(50)
-			if(we_got_spooked)
-				user.add_stress(/datum/stressevent/uncanny)
-			else
-				user.add_stress(/datum/stressevent/beautiful)
-
-		if (HAS_TRAIT(src, TRAIT_BEAUTIFUL) || HAS_TRAIT(src, TRAIT_BEAUTIFUL_UNCANNY) || (issunelf(src) && issunelf(user)))
-			switch (pronouns)
-				if (HE_HIM)
-					. += span_beautiful_masc("[m1] handsome! [we_got_spooked ? "...Something is deeply wrong." : ""]")
-				if (SHE_HER)
-					. += span_beautiful_fem("[m1] beautiful! [we_got_spooked ? "...Something is deeply wrong." : ""]")
-				if (THEY_THEM, IT_ITS)
-					. += span_beautiful_nb("[m1] good-looking! [we_got_spooked ? "...Something is deeply wrong." : ""]")
-
-		if (HAS_TRAIT(src, TRAIT_UNSEEMLY))
-			switch (pronouns)
-				if (HE_HIM)
-					. += span_redtext("[m1] revolting!")
-				if (SHE_HER)
-					. += span_redtext("[m1] repugnant!")
-				if (THEY_THEM, IT_ITS)
-					. += span_redtext("[m1] repulsive!")
-
-		var/datum/antagonist/vampire/vamp_inspect =src.mind?.has_antag_datum(/datum/antagonist/vampire)
-		if(vamp_inspect && (!SEND_SIGNAL(src, COMSIG_DISGUISE_STATUS)))
-			. += span_redtext("[m3] strange glowing eyes and fangs!")
-
-		if(HAS_TRAIT(src, TRAIT_DNR) && src != user)
-			if(!HAS_TRAIT(user, TRAIT_DEATHSIGHT))
-				if(src.stat == DEAD)
-					if(HAS_TRAIT_FROM_ONLY(src, TRAIT_DNR, GRAGGAR_ASSASSINATED))
-						. += span_cult("A ghastly red-mist spills from their chest. Their soul yearns to be returned to their body...")
-					else
-						. += span_danger("Their body holds not even a glimmer of life. No miracle or medicine can bring them back.")
-				else if(user.get_skill_level(/datum/skill/misc/medicine) >= SKILL_LEVEL_EXPERT)
-					. += span_danger("Their humors are visibly unbalanced. This will be their only chance at lyfe.")
-			else if(HAS_TRAIT(user, TRAIT_DEATHSIGHT))
-				if(HAS_TRAIT_FROM_ONLY(src, TRAIT_DNR, GRAGGAR_ASSASSINATED))
-					. += span_cult("Their soul is screaming! It's been stolen by an Assassin of Graggar! Find and destroy the dagger that contains it to bring them back!")
-				else
-					. += span_danger("They extrude a pale aura. Their soul [stat == DEAD ? "was not" : "is not"] clean. This [stat == DEAD ? "was" : "is"] their only chance at lyfe.")
-
-	if (HAS_TRAIT(src, TRAIT_CRITICAL_WEAKNESS) && (!HAS_TRAIT(src, TRAIT_DECEIVING_MEEKNESS)))
-		if(isliving(user))
-			var/mob/living/L = user
-			if(L.STAINT > 9 && L.STAPER > 9)
-				. += span_redtext("<i>[m1] critically fragile!</i>")
-
-	var/medical_text = ""
 	if(Adjacent(user))
 		if(observer_privilege)
-			var/static/list/check_zones = list(
+			var/static/list/inspectable_zones = list(
 				BODY_ZONE_HEAD,
 				BODY_ZONE_CHEST,
 				BODY_ZONE_R_ARM,
@@ -1118,100 +935,93 @@
 				BODY_ZONE_R_LEG,
 				BODY_ZONE_L_LEG,
 			)
-			for(var/zone in check_zones)
-				var/obj/item/bodypart/bodypart = get_bodypart(zone)
-				if(!bodypart)
-					continue
-				. += "<a href='?src=[REF(src)];inspect_limb=[zone]'>Inspect [parse_zone(zone)]</a>"
-			. += "<a href='?src=[REF(src)];check_hb=1'>Check Heartbeat</a>"
+			for(var/zone in inspectable_zones)
+				if(get_bodypart(zone))
+					action_links += "<a href='?src=[REF(src)];inspect_limb=[zone]'>Inspect [parse_zone(zone)]</a>"
+			action_links += "<a href='?src=[REF(src)];check_hb=1'>Check Heartbeat</a>"
 		else
+			if(!(mobility_flags & MOBILITY_STAND) && !self && user.zone_selected == BODY_ZONE_CHEST)
+				action_links += "<a href='?src=[REF(src)];check_hb=1'>Listen to Heartbeat</a>"
 			var/checked_zone = check_zone(user.zone_selected)
-			var/heartbeat
-			if(!(mobility_flags & MOBILITY_STAND) && user != src && (user.zone_selected == BODY_ZONE_CHEST))
-				heartbeat = "<a href='?src=[REF(src)];check_hb=1'>Listen to Heartbeat</a>"
-			medical_text = "[heartbeat ? "[heartbeat] | " : ""]<a href='?src=[REF(src)];inspect_limb=[checked_zone]'>Inspect [parse_zone(checked_zone)]</a>"
+			action_links += "<a href='?src=[REF(src)];inspect_limb=[checked_zone]'>Inspect [parse_zone(checked_zone)]</a>"
 
-	if(medical_text)
-		. += medical_text
+	var/recognized = !obscure_name || client?.prefs.masked_examine
+	if(recognized && (flavortext || headshot_link || ooc_notes))
+		action_links += "<a href='?src=[REF(src)];task=view_headshot;'>Examine closer</a>"
+		if(human_user && get_dist(src, human_user) <= 2 + clamp(floor(human_user.STAPER - 10), -1, 4) + HAS_TRAIT(user, TRAIT_INTELLECTUAL))
+			action_links += "<a href='?src=[REF(src)];task=assess;'>Assess</a>"
 
-	var/showassess = FALSE
-	if(ishuman(user))
-		var/mob/living/carbon/human/H = user
-		if(get_dist(src, H) <= ((2 + clamp(floor(((H.STAPER - 10))),-1, 4)) + HAS_TRAIT(user, TRAIT_INTELLECTUAL)))
-			showassess = TRUE
+	if(recognized && (length(rumour_cached) || length(noble_gossip_cached)))
+		action_links += "<a href='?src=[REF(src)];task=view_rumours_gossip;'>Recall Rumours & Gossip</a>"
 
-	if((!obscure_name || client?.prefs.masked_examine) && (flavortext || headshot_link || ooc_notes))
-		. += "<a href='?src=[REF(src)];task=view_headshot;'>Examine closer</a> [showassess ? " | <a href='?src=[REF(src)];task=assess;'>Assess</a>" : ""]"
+	if((recognized || observer_privilege) && length(get_examine_secrets_for(user)))
+		action_links += "<a href='?src=[REF(src)];task=view_secrets;'>Recall Secrets</a>"
 
-	if(length(rumour_cached) || length(noble_gossip_cached))
-		if(!obscure_name || (obscure_name && client?.prefs.masked_examine) || observer_privilege)
-			. += "<a href='?src=[REF(src)];task=view_rumours_gossip;'>Recall Rumours & Gossip</a>"
+	// ------ Assembly: who they are, what they carry and how they fare, divided by separators, empty ones skipped ------
 
-	// Secrets
-	var/list/known_secrets = get_examine_secrets_for(user)
-	if(length(known_secrets))
-		if(!obscure_name || (obscure_name && client?.prefs.masked_examine) || observer_privilege)
-			. += "<a href='?src=[REF(src)];task=view_secrets;'>Recall Secrets</a>"
+	// Each block takes one base style from its examine_section span, which keeps the colours and bold of the lines inside but not their font sizes, so nesting can't shrink them.
+	identity += alarms
+	if(length(standing))
+		identity += "<span class='smallnotice examine_section'>[bold_lines_first(standing.Join("\n"))]</span>"
+	if(length(looks))
+		identity += "<span class='info examine_section'>[bold_lines_first(looks.Join("\n"))]</span>"
+	if(length(gear))
+		gear = list("<span class='examine_section'>[gear.Join("\n")]</span>")
+	// Bold lines lead the whole section, each tier keeping the groups in order, and anything clickable ends it.
+	var/list/condition_lines = list()
+	var/list/grouped = condition + state + effects + insights
+	if(length(grouped))
+		condition_lines += bold_lines_first(grouped.Join("\n"))
+	condition_lines += interactions
+	condition = length(condition_lines) ? list("<span class='warning examine_section'>[condition_lines.Join("\n")]</span>") : list()
 
-/mob/living/proc/status_effect_examines(pronoun_replacement)
-	var/list/dat = list()
-	if(!pronoun_replacement)
-		pronoun_replacement = p_they(TRUE)
-	for(var/V in status_effects)
-		var/datum/status_effect/E = V
-		if(E.examine_text)
-			var/new_text = replacetext(E.examine_text, "SUBJECTPRONOUN", pronoun_replacement)
-			new_text = replacetext(new_text, "[pronoun_replacement] is", "[pronoun_replacement] [p_are()]")
-			dat += "[new_text]\n"
-	if(dat.len)
-		return dat.Join()
+	// With top examine, who they are comes first under a titled box. Without it, they close the examine, opened by the name, as they always have.
+	var/top_examine = user.client?.prefs?.top_examine
+	var/list/sections = top_examine ? list(identity + look_blocks, gear, condition) : list(gear, condition, list(title) + identity + look_blocks)
+	// The links close the last section rather than taking one of their own.
+	if(length(action_links))
+		for(var/i in length(sections) to 1 step -1)
+			var/list/last_section = sections[i]
+			if(length(last_section))
+				last_section += action_links.Join(" | ")
+				break
+	var/list/output = list()
+	// examinate() joins these entries with newlines, and chat is pre-wrap: a newline beside a <details> or <fieldset> shows as a blank line, so those share an entry with their neighbours.
+	var/share_next_entry = FALSE
+	for(var/list/section as anything in sections)
+		if(!length(section))
+			continue
+		var/list/lines = length(output) ? list(EXAMINE_SEPARATOR) + section : section
+		for(var/line in lines)
+			var/is_block = findtext(line, "<details") == 1 || findtext(line, "<fieldset") == 1
+			if(length(output) && (is_block || share_next_entry))
+				output[length(output)] += line
+			else
+				output += line
+			share_next_entry = is_block
+	// examinate() turns an examine that opens with a legend into a titled box. Sharing the first entry keeps a newline from opening the box with a blank line.
+	if(top_examine)
+		if(length(output))
+			output[1] = "<legend class='fieldset_legend'>[title]</legend>" + output[1]
+		else
+			output += "<legend class='fieldset_legend'>[title]</legend>"
+	return output
 
-/// Returns patron-related examine text for the mob, if any. Can return null.
-/mob/living/proc/get_heretic_text(mob/examiner)
-	var/heretic_text = null
-	var/seer
+/// Moves the fully bold lines of newline-joined text ahead of the plain ones, keeping each group's order, so the serious ones read together.
+/proc/bold_lines_first(text)
+	// Colour spans around a line don't change whether all of it is bold.
+	var/static/regex/colour_tags = regex(@"</?(?:span|font)\b[^>]*>", "gi")
+	var/list/bold = list()
+	var/list/plain = list()
+	for(var/line in splittext(text, "\n"))
+		var/bare = colour_tags.Replace(line, "")
+		if(findtext(bare, "<b>") == 1 && cmptext(copytext(bare, -4), "</b>"))
+			bold += line
+		else
+			plain += line
+	return jointext(bold + plain, "\n")
 
-	if(HAS_TRAIT(src,TRAIT_DECEIVING_MEEKNESS))
-		return null
-
-	if(HAS_TRAIT(examiner, TRAIT_HERETIC_SEER))
-		seer = TRUE
-
-	if(HAS_TRAIT(src, TRAIT_DUSTRUNNER))
-		var/mob/living/living_examiner = examiner
-		if(HAS_TRAIT(examiner, TRAIT_DUSTRUNNER))
-			heretic_text += "Fellow runner. The dust moves."
-		else if(isliving(examiner) && living_examiner.patron?.type == /datum/patron/inhumen/matthios)
-			heretic_text += "A Guild runner, by the look of them."
-		else if(examiner.job in GLOB.bathhouse_positions)
-			heretic_text += "One of the Guild's runners. I know the signs."
-
-	if(HAS_TRAIT(src, TRAIT_FREEMAN))
-		if(seer)
-			heretic_text += "Matthiosian."
-			if(HAS_TRAIT(examiner, TRAIT_FREEMAN))
-				heretic_text += " To share with. To take with. For all, and us."
-		else if(HAS_TRAIT(examiner, TRAIT_FREEMAN))
-			heretic_text += "Fellow Free Man!"
-	else if((HAS_TRAIT(src, TRAIT_CABAL)))
-		if(seer)
-			heretic_text += "A member of Zizo's cabal."
-			if(HAS_TRAIT(examiner, TRAIT_CABAL))
-				heretic_text += " May their ambitions not interfere with mine."
-	else if((HAS_TRAIT(src, TRAIT_HORDE)))
-		if(seer)
-			heretic_text += "Hardened by Graggar's Rituals."
-			if(HAS_TRAIT(examiner, TRAIT_HORDE))
-				heretic_text += " Mine were a glorious memory."
-	else if((HAS_TRAIT(src, TRAIT_DEPRAVED)))
-		if(seer)
-			heretic_text += "Baotha's Touched."
-			if(HAS_TRAIT(examiner, TRAIT_DEPRAVED))
-				heretic_text += " She leads us to the greatest ends."
-
-	return heretic_text
-
-/// Same as get_heretic_text, but returns a simple symbol depending on the type of heretic!
+/// Returns a simple symbol depending on the type of heretic!
 /mob/living/proc/get_heretic_symbol(mob/examiner)
 	var/heretic_text
 	if(HAS_TRAIT(src, TRAIT_DECEIVING_MEEKNESS))
@@ -1225,41 +1035,6 @@
 
 	return heretic_text
 
-/mob/living/proc/get_inquisition_text(mob/examiner)
-	var/inquisition_text
-	if(!HAS_TRAIT(examiner, TRAIT_INQUISITION))
-		return null
-	if(HAS_TRAIT(src, TRAIT_INQUISITION) && HAS_TRAIT(examiner, TRAIT_INQUISITION))
-		inquisition_text = "A fellow adherent to the Holy Otavan Inquisition's missives."
-	if(HAS_TRAIT(src, TRAIT_PURITAN) && HAS_TRAIT(examiner, TRAIT_INQUISITION))
-		inquisition_text = "My superior, sent by the Holy Otavan Inquisition to lead our sect."
-	if(HAS_TRAIT(src, TRAIT_INQUISITION) && HAS_TRAIT(examiner, TRAIT_PURITAN))
-		inquisition_text = "A subordinate to my authority, within the Holy Otavan Inquisition."
-	if(HAS_TRAIT(src, TRAIT_PURITAN) && HAS_TRAIT(examiner, TRAIT_PURITAN))
-		inquisition_text = "Myself. I lead this sect of the Holy Otavan Inquisition."
-	if(HAS_TRAIT(src, TRAIT_MANORKEEPER) && HAS_TRAIT(examiner, TRAIT_INQUISITION))
-		inquisition_text = "Our honored priest, this estate's keeper, and my superior's confidant."
-	if(HAS_TRAIT(src, TRAIT_MANORKEEPER) && HAS_TRAIT(examiner, TRAIT_PURITAN))
-		inquisition_text = "Our honored priest, this estate's keeper, and my trusted confidant."
-	if(HAS_TRAIT(src, TRAIT_MANORKEEPER) && HAS_TRAIT(examiner, TRAIT_MANORKEEPER))
-		inquisition_text = "Myself. I am a honored priest, this estate's keeper, and the Inquisitor's confidant."
-	return inquisition_text
-
-/mob/living/proc/get_clergy_text(mob/examiner)
-	var/clergy_text
-	if(!HAS_TRAIT(examiner, TRAIT_CLERGY))
-		return null
-	if(HAS_TRAIT(src, TRAIT_CLERGY) && HAS_TRAIT(examiner, TRAIT_CLERGY))
-		clergy_text = "A fellow member of the Azurian Church of the Ten."
-	if(HAS_TRAIT(src, TRAIT_CHOSEN) && HAS_TRAIT(examiner, TRAIT_CLERGY))
-		clergy_text = "The Bishop, the leader of my Church and Chosen of the Ten."
-	if(HAS_TRAIT(src, TRAIT_CLERGY) && HAS_TRAIT(examiner, TRAIT_CHOSEN))
-		clergy_text = "A member of the clergy under my leadership, as willed by the Ten."
-	if(HAS_TRAIT(src, TRAIT_CHOSEN) && HAS_TRAIT(examiner, TRAIT_CHOSEN))
-		clergy_text = "Myself. I am the Bishop of Azuria, voice of the Ten in these lands."
-
-	return clergy_text
-
 /// Returns antagonist-related examine text for the mob, if any. Can return null.
 /mob/living/proc/get_villain_text(mob/examiner)
 	var/villain_text
@@ -1267,11 +1042,10 @@
 		if(mind.special_role == "Bandit")
 			if(HAS_TRAIT(examiner, TRAIT_FREEMAN))
 				villain_text = span_notice("Free man!")
-			if(HAS_TRAIT(src,TRAIT_KNOWNCRIMINAL))
+			if(HAS_TRAIT(src, TRAIT_KNOWNCRIMINAL))
 				villain_text = span_userdanger("BANDIT!")
 		if(mind.assigned_role == "Lunatic")
 			villain_text += span_userdanger("LUNATIC!")
-
 	return villain_text
 
 /proc/get_blade_dulling_text(obj/item/rogueweapon/I, verbose = FALSE)
@@ -1288,12 +1062,3 @@
 			return "[verbose ? "Conjured" : "(C. shaft)"]"
 		else
 			return null
-
-/mob/living/proc/get_item_examine_label(obj/item/I, mob/living/user)
-	var/examine_highlight_status = I.get_examine_highlight_status()
-	var/item_examine_string = I.get_examine_string(user)
-	if(examine_highlight_status)
-		var/severity = examine_highlight_status[1]
-		var/heresy_examine_tooltip = I.get_examine_highlight_description(examine_highlight_status) + "<br>" + I.get_examine_highlight_explanation(severity)
-		item_examine_string = SPAN_TOOLTIP_DANGEROUS_HTML(heresy_examine_tooltip, I.get_examine_highlight_labeled_string(severity, item_examine_string))
-	return item_examine_string

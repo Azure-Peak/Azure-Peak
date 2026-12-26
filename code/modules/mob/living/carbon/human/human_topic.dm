@@ -1,6 +1,10 @@
 GLOBAL_VAR_INIT(year, time2text(world.realtime,"YYYY"))
 GLOBAL_VAR_INIT(year_integer, text2num(year)) // = 2013???
 
+/mob/living/carbon/human
+	/// Viewer REF to the REFs of the items their latest examine of us linked.
+	var/list/examine_linked_items
+
 /mob/living/carbon/human/Topic(href, href_list)
 	var/observer_privilege = isobserver(usr)
 
@@ -21,6 +25,15 @@ GLOBAL_VAR_INIT(year_integer, text2num(year)) // = 2013???
 	if(href_list["task"] == "gnoll_recall_secret")
 		var/mob/living/secret_target = locate(href_list["secret_target"])
 		gnoll_recall_tracked_secret(secret_target)
+		return
+
+	if(href_list["examine_item"])
+		var/obj/item/item = locate(href_list["examine_item"])
+		// Only what usr's latest examine linked and is still on them, so a forged or stale link can't look into bags or covered slots.
+		var/list/linked = LAZYACCESS(examine_linked_items, REF(usr))
+		var/on_body = istype(item) && (item.loc == src || (istype(item.loc, /obj/item/clothing/under) && item.loc.loc == src))
+		if(on_body && (REF(item) in linked) && (observer_privilege || (src in view(usr))))
+			usr.examinate(item)
 		return
 
 	if(href_list["inspect_limb"] && (observer_privilege || usr.canUseTopic(src, BE_CLOSE, NO_DEXTERITY)))

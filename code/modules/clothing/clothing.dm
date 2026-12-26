@@ -722,46 +722,27 @@ BLIND		// can't see anything
 	return examine_text
 
 /obj/item/clothing/generate_tooltip(examine_text)
+	// The item's own examine stats, one per row so nothing wraps mid-line.
+	var/list/rows = list()
+	if(armor && (armor.blunt || armor.slash || armor.stab || armor.piercing))
+		rows += "<tr><td><b>ABSORB:</b></td><td>[colorgrade_rating("Blunt", armor.blunt, elaborate = TRUE, max_tier = 5)]</td></tr>"
+		rows += "<tr><td><b>REDUCE:</b></td><td>[colorgrade_rating("Burn", armor.fire, elaborate = TRUE, max_tier = 5)]</td></tr>"
+		rows += "<tr><td><b>BLOCK:</b></td><td>[colorgrade_rating("Slash", armor.slash, elaborate = TRUE)]</td></tr>"
+		rows += "<tr><td></td><td>[colorgrade_rating("Stab", armor.stab, elaborate = TRUE)]</td></tr>"
+		rows += "<tr><td></td><td>[colorgrade_rating("Piercing", armor.piercing, elaborate = TRUE)]</td></tr>"
+		var/list/zones = list()
+		for(var/zone in body_parts_covered2organ_names(body_parts_covered_dynamic))
+			zones += capitalize(zone)
+		rows += "<tr><td><b>COVERAGE:</b></td><td>[length(zones) ? zones.Join(", ") : "None"]</td></tr>"
+	if(max_integrity)
+		rows += "<tr><td><b>TOTAL DURABILITY:</b></td><td>[floor(max_integrity - (max_integrity * integrity_failure))]</td></tr>"
+	var/tooltip = length(rows) ? "<table>[rows.Join()]</table>" : ""
+
 	var/examine_highlight_status = get_examine_highlight_status()
-	if(!armor)	// No armor
-		if(examine_highlight_status)
-			var/severity = examine_highlight_status[1]
-			var/labeled_string = get_examine_highlight_labeled_string(severity, examine_text)
-			var/tooltip_string = get_examine_highlight_tooltip_string(examine_highlight_status)
-			return SPAN_TOOLTIP_DANGEROUS_HTML(tooltip_string, labeled_string)
-		else
-			return examine_text
-
-	// Fake armor
-	if(armor.getRating("slash") == 0 && armor.getRating("stab") == 0 && armor.getRating("blunt") == 0 && armor.getRating("piercing") == 0)
-		if(examine_highlight_status)
-			var/severity = examine_highlight_status[1]
-			var/labeled_string = get_examine_highlight_labeled_string(severity, examine_text)
-			var/tooltip_string = get_examine_highlight_tooltip_string(examine_highlight_status)
-			return SPAN_TOOLTIP_DANGEROUS_HTML(tooltip_string, labeled_string)
-		else
-			return examine_text
-
-	var/str
-	str += "<b>ABSORPTION:</b> [colorgrade_rating("🔨 Blunt", armor.blunt, elaborate = TRUE, max_tier = 5)]<br>"
-	str += "<b>BLOCK:</b> "
-	str += "[colorgrade_rating("🪓 Slash", armor.slash, elaborate = TRUE)] | "
-	str += "[colorgrade_rating("🗡️ Stab", armor.stab, elaborate = TRUE)] | "
-	str += "[colorgrade_rating("🏹 Pierce", armor.piercing, elaborate = TRUE)]"
-	if(armor.fire > NONE)
-		str += "<br><b>RESIST:</b> [colorgrade_rating("🔥 Fire", armor.fire, elaborate = TRUE)]"
-
 	if(examine_highlight_status)
-		var/heresy_desc = get_examine_highlight_description(examine_highlight_status)
-		var/severity = examine_highlight_status[1]
-		if(heresy_desc)
-			str += "<br>" + heresy_desc
-			str += "<br>" + get_examine_highlight_explanation(severity)
-		examine_text = get_examine_highlight_labeled_string(severity, examine_text)
-	else
-		//This makes it appear darker than the rest of examine text. Draws the cursor to it like to a Wetsquires.rt link.
-		examine_text = "<font color = '#808080'>[examine_text]</font>"
-	return SPAN_TOOLTIP_DANGEROUS_HTML(str, examine_text)
+		tooltip += get_examine_highlight_tooltip_string(examine_highlight_status)
+		examine_text = get_examine_highlight_labeled_string(examine_highlight_status[1], examine_text)
+	return tooltip ? SPAN_TOOLTIP_DANGEROUS_HTML(tooltip, examine_text) : examine_text
 
 /obj/item/clothing/proc/get_armor_integ()
 	var/eff_maxint = max_integrity - (max_integrity * integrity_failure)

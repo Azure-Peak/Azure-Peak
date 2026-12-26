@@ -186,7 +186,7 @@
 	if(prefs)
 		prefs.top_examine = !prefs.top_examine
 		prefs.save_preferences()
-		to_chat(src, "Main Examines will be at the [prefs.top_examine ? "top" : "bottom"].")
+		to_chat(src, "The character examine block will be at the [prefs.top_examine ? "top" : "bottom"].")
 
 /client/verb/toggle_lobby_music()
 	set name = "Toggle Lobby Music"
