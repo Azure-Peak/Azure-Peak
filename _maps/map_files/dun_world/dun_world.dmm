@@ -32807,6 +32807,14 @@
 	},
 /turf/open/floor/carpet/royalblack,
 /area/rogue/indoors/town)
+"fAa" = (
+/obj/effect/decal/cleanable/blood,
+/obj/structure/spider/stickyweb{
+	dir = 8;
+	icon_state = "stickyweb2"
+	},
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/indoors/cave)
 "fAb" = (
 /obj/structure/rack/rogue,
 /obj/item/storage/roguebag,
@@ -324279,9 +324287,9 @@ qPv
 qPv
 qPv
 qPv
-pNv
+fAa
 qPv
-fnC
+qPv
 qPv
 qPv
 qPv
