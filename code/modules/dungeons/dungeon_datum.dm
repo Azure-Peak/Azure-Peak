@@ -11,6 +11,8 @@
 	var/list/guard_spawns = list()
 	var/list/fog_walls = list()
 	var/list/boss_levers = list()
+	var/list/boss_gates = list()
+	var/boss_gates_open = FALSE
 	var/list/chests = list()
 	var/clear_value = 0
 	var/major = FALSE
@@ -120,6 +122,7 @@
 	boss_fight_active = FALSE
 	set_fog(TRUE)
 	reset_boss_levers()
+	set_boss_gates_open(FALSE)
 	seal_chests()
 	return TRUE
 
@@ -212,14 +215,19 @@
 	var/mob/living/boss = boss_ref?.resolve()
 	return boss && boss.stat != DEAD && !boss.key
 
-/datum/dungeon/proc/ask_challenge(mob/user)
-	return tgui_alert(user, "You pull at the lever... DO YOU WISH TO SUMMON A GREATER CHALLENGE?", name, list("Yes", "No")) == "Yes"
-
-/datum/dungeon/proc/start_challenge(mob/living/puller, obj/structure/lever/lever)
+/datum/dungeon/proc/offer_challenge(mob/living/user, obj/structure/trigger)
+	if(challenge?.polling)
+		to_chat(user, span_warning("[trigger] seems stuck."))
+		return DUNGEON_TRIGGER_BLOCKED
 	if(!can_challenge())
-		return FALSE
-	challenge = new /datum/dungeon_challenge(src, lever, puller)
-	return TRUE
+		return DUNGEON_TRIGGER_PROCEED
+	var/accepted = tgui_alert(user, "You pull at the [trigger.name]... DO YOU WISH TO SUMMON A GREATER CHALLENGE?", name, list("Yes", "No")) == "Yes"
+	if(QDELETED(trigger) || !user.Adjacent(trigger) || !can_challenge())
+		return DUNGEON_TRIGGER_BLOCKED
+	if(!accepted)
+		return DUNGEON_TRIGGER_PROCEED
+	challenge = new /datum/dungeon_challenge(src)
+	return DUNGEON_TRIGGER_CHALLENGED
 
 /datum/dungeon/proc/evict()
 	challenge?.end()
@@ -258,6 +266,11 @@
 	for(var/obj/structure/lever/lever as anything in boss_levers)
 		lever.reset_toggle()
 
+/datum/dungeon/proc/set_boss_gates_open(open)
+	boss_gates_open = open
+	for(var/obj/structure/boss_gate as anything in boss_gates)
+		boss_gate.set_gate_open(open)
+
 /datum/dungeon/proc/seal_chests()
 	for(var/obj/structure/closet/crate/chest/dungeon/chest as anything in chests)
 		chest.seal()
@@ -274,6 +287,7 @@
 /datum/dungeon/proc/complete()
 	state = DUNGEON_STATE_CLEARED
 	set_fog(FALSE)
+	set_boss_gates_open(TRUE)
 	reoccupy_timer = addtimer(CALLBACK(src, PROC_REF(on_reoccupy_due)), DUNGEON_REOCCUPY_DELAY, TIMER_STOPPABLE)
 	file_report()
 	unseal_chests()

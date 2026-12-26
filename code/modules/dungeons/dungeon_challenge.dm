@@ -1,19 +1,16 @@
 /datum/dungeon_challenge
 	var/datum/dungeon/dungeon
-	var/datum/weakref/lever_ref
-	var/datum/weakref/puller_ref
 	var/datum/weakref/boss_ref
 	var/polling = TRUE
+	var/gate_opened = FALSE
 	var/taken = FALSE
 	var/list/challengers = list()
 	var/list/severed_limbs = list()
 	var/list/lost_organs = list()
 	var/tick_timer
 
-/datum/dungeon_challenge/New(datum/dungeon/dungeon, obj/structure/lever/lever, mob/living/puller)
+/datum/dungeon_challenge/New(datum/dungeon/dungeon)
 	src.dungeon = dungeon
-	lever_ref = WEAKREF(lever)
-	puller_ref = WEAKREF(puller)
 	announce(span_warning("The gate is shut while a greater challenge is being summoned."))
 	INVOKE_ASYNC(src, PROC_REF(poll))
 
@@ -72,9 +69,11 @@
 	message_admins("[key_name_admin(boss)] took the boss of [dungeon.name] in a dungeon challenge at [ADMIN_COORDJMP(boss)].")
 
 /datum/dungeon_challenge/proc/open_gate()
-	var/obj/structure/lever/lever = lever_ref?.resolve()
-	lever_ref = null
-	lever?.actuate(puller_ref?.resolve())
+	if(gate_opened)
+		return
+	gate_opened = TRUE
+	dungeon.set_boss_gates_open(TRUE)
+	dungeon.activate_boss_fight()
 
 /datum/dungeon_challenge/proc/announce(message)
 	for(var/mob/living/player as anything in dungeon.get_players())

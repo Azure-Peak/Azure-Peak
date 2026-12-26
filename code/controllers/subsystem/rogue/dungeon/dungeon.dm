@@ -5,6 +5,8 @@ SUBSYSTEM_DEF(dungeons)
 	var/list/dungeons = list()
 	var/list/fog_walls = list()
 	var/list/boss_levers = list()
+	var/list/boss_winches = list()
+	var/list/boss_gates = list()
 	var/list/dungeon_chests = list()
 
 /datum/controller/subsystem/dungeons/Initialize(mapload)
@@ -39,6 +41,18 @@ SUBSYSTEM_DEF(dungeons)
 			continue
 		dungeon.boss_levers += lever
 		lever.dungeon = dungeon
+	for(var/obj/structure/winch/winch as anything in boss_winches)
+		var/datum/dungeon/dungeon = get_dungeon_at(winch)
+		if(!dungeon)
+			stack_trace("Dungeon boss winch outside any dungeon area at [AREACOORD(winch)]")
+			continue
+		winch.dungeon = dungeon
+	for(var/obj/structure/boss_gate as anything in boss_gates)
+		var/datum/dungeon/dungeon = get_dungeon_at(boss_gate)
+		if(!dungeon)
+			stack_trace("Dungeon boss gate outside any dungeon area at [AREACOORD(boss_gate)]")
+			continue
+		dungeon.boss_gates += boss_gate
 	for(var/obj/structure/closet/crate/chest/dungeon/chest as anything in dungeon_chests)
 		var/datum/dungeon/dungeon = get_dungeon_at(chest)
 		if(!dungeon)

@@ -463,6 +463,19 @@
 	max_integrity = 2000
 	redstone_structure = TRUE
 	broken_icon_state = "passage1b"
+	var/boss_gate = FALSE
+
+/obj/structure/bars/passage/Initialize(mapload)
+	. = ..()
+	if(boss_gate)
+		SSdungeons.boss_gates += src
+
+/obj/structure/bars/passage/Destroy()
+	if(boss_gate)
+		SSdungeons.boss_gates -= src
+		var/datum/dungeon/dungeon = SSdungeons.get_dungeon_at(src)
+		dungeon?.boss_gates -= src
+	return ..()
 
 /obj/structure/bars/passage/get_mechanics_examine(mob/user)
 	. = ..()
@@ -476,14 +489,13 @@
 	max_integrity = 2500
 
 /obj/structure/bars/passage/redstone_triggered()
+	set_gate_open(density)
+
+/obj/structure/bars/passage/set_gate_open(open)
 	if(obj_broken)
 		return
-	if(density)
-		icon_state = "passage1"
-		density = FALSE
-	else
-		icon_state = "passage0"
-		density = TRUE
+	density = !open
+	icon_state = "passage[open ? 1 : 0]"
 
 /obj/structure/bars/passage/shutter
 	icon_state = "shutter0"
@@ -491,17 +503,12 @@
 	opacity = TRUE
 	redstone_structure = TRUE
 
-/obj/structure/bars/passage/shutter/redstone_triggered()
+/obj/structure/bars/passage/shutter/set_gate_open(open)
 	if(obj_broken)
 		return
-	if(density)
-		icon_state = "shutter1"
-		density = FALSE
-		set_opacity(FALSE)
-	else
-		icon_state = "shutter0"
-		density = TRUE
-		set_opacity(TRUE)
+	density = !open
+	icon_state = "shutter[open ? 1 : 0]"
+	set_opacity(!open)
 
 /obj/structure/bars/passage/shutter/open
 	icon_state = "shutter1"

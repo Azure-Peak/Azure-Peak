@@ -5,6 +5,10 @@
 	anchorable = FALSE
 	resistance_flags = INDESTRUCTIBLE
 	var/datum/dungeon/dungeon
+#ifdef SPACEMAN_DMM
+	icon = 'icons/effects/dungeon_landmarks.dmi'
+	icon_state = "chest"
+#endif
 
 /obj/structure/closet/crate/chest/dungeon/Initialize(mapload)
 	. = ..()

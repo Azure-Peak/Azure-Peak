@@ -133,6 +133,9 @@ GLOBAL_LIST_EMPTY(redstone_objs)
 /obj/structure/proc/redstone_triggered(mob/user)
 	return
 
+/obj/structure/proc/set_gate_open(open)
+	return
+
 /obj/structure/lever
 	name = "lever"
 	desc = "I want to pull it."
@@ -160,14 +163,10 @@ GLOBAL_LIST_EMPTY(redstone_objs)
 
 /obj/structure/lever/proc/toggle(mob/user)
 	if(starts_boss_fight && dungeon)
-		if(dungeon.challenge?.polling)
-			to_chat(user, span_warning("[src] seems stuck."))
-			return
-		if(!toggled && dungeon.can_challenge())
-			var/challenged = dungeon.ask_challenge(user)
-			if(toggled || QDELETED(src) || !user.Adjacent(src))
+		switch(dungeon.offer_challenge(user, src))
+			if(DUNGEON_TRIGGER_BLOCKED)
 				return
-			if(challenged && dungeon.start_challenge(user, src))
+			if(DUNGEON_TRIGGER_CHALLENGED)
 				flip()
 				return
 	flip()
@@ -181,8 +180,11 @@ GLOBAL_LIST_EMPTY(redstone_objs)
 /obj/structure/lever/proc/actuate(mob/user)
 	for(var/obj/structure/O in redstone_attached)
 		INVOKE_ASYNC(O, TYPE_PROC_REF(/obj/structure, redstone_triggered))
-	if(starts_boss_fight)
-		dungeon?.activate_boss_fight(user)
+	if(!starts_boss_fight || !dungeon)
+		return
+	dungeon.set_boss_gates_open(toggled)
+	if(toggled)
+		dungeon.activate_boss_fight(user)
 
 /obj/structure/lever/proc/reset_toggle()
 	if(!toggled)

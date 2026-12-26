@@ -41,3 +41,21 @@
 
 /obj/structure/lever/wall/boss
 	starts_boss_fight = TRUE
+
+/obj/structure/winch/boss
+	starts_boss_fight = TRUE
+
+/obj/structure/bars/passage/boss
+	boss_gate = TRUE
+
+/obj/structure/bars/passage/steel/boss
+	boss_gate = TRUE
+
+/obj/structure/bars/passage/shutter/boss
+	boss_gate = TRUE
+
+/obj/structure/gate/boss
+	boss_gate = TRUE
+
+/obj/structure/gate/bars/boss
+	boss_gate = TRUE

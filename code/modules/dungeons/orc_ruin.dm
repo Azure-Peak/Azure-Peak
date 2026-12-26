@@ -28,3 +28,7 @@
 /datum/dungeon_faction/orc_ruin/deadites
 	name = "stray deadites"
 	faction_id = QUEST_FACTION_STRAY_DEADITE
+
+/obj/structure/winch/boss/orc_ruin
+
+/obj/structure/gate/boss/orc_ruin

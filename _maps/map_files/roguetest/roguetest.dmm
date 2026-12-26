@@ -419,6 +419,10 @@
 	},
 /turf/open/floor/rogue/tile/harem,
 /area/rogue/indoors)
+"ky" = (
+/obj/structure/closet/crate/chest/dungeon,
+/turf/open/floor/rogue/herringbone,
+/area/rogue/under/cave/orcdungeon)
 "kF" = (
 /obj/machinery/light/rogue/candle/blue,
 /obj/machinery/tanningrack,
@@ -1343,6 +1347,10 @@
 /obj/machinery/light/rogue/forge,
 /turf/open/floor/rogue/ruinedwood,
 /area/rogue/indoors/town/dwarfin)
+"ED" = (
+/obj/structure/gate/boss/orc_ruin,
+/turf/open/floor/rogue/herringbone,
+/area/rogue/under/cave/orcdungeon)
 "EG" = (
 /obj/structure/table/wood{
 	icon_state = "longtable"
@@ -1750,6 +1758,10 @@
 /obj/item/dream_material/parchment_raw,
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/outdoors)
+"Ox" = (
+/obj/structure/winch/boss/orc_ruin,
+/turf/open/floor/rogue/herringbone,
+/area/rogue/under/cave/orcdungeon)
 "OI" = (
 /turf/closed/wall/mineral/rogue/decostone/long{
 	dir = 1
@@ -2128,9 +2140,6 @@
 /obj/item/roguebin/water/gross,
 /turf/open/floor/rogue/ruinedwood,
 /area/rogue/indoors/town/dwarfin)
-"Yn" = (
-/turf/open/floor/rogue/herringbone,
-/area/rogue/indoors)
 "YT" = (
 /obj/structure/table/wood{
 	icon_state = "longtable"
@@ -4466,8 +4475,8 @@ il
 RL
 RL
 RL
-RL
-RL
+Ox
+mv
 RL
 RL
 AO
@@ -4519,12 +4528,12 @@ mY
 RL
 RL
 RL
-Rs
+ED
 RL
 RL
 RL
 RL
-Yn
+RL
 AO
 Hh
 UE
@@ -4569,14 +4578,14 @@ dB
 (47,1,1) = {"
 RL
 RL
-RL
+Rs
 RL
 RL
 mY
 RL
 Rs
 RL
-Yn
+RL
 AO
 zM
 XI
@@ -4622,13 +4631,13 @@ dB
 RL
 RL
 RL
+RL
+RL
+RL
+RL
 wK
 RL
 RL
-RL
-RL
-RL
-Yn
 AO
 Hh
 UE
@@ -4675,12 +4684,12 @@ RL
 yB
 RL
 RL
-RL
+mv
 yB
 RL
 Rs
 RL
-Yn
+RL
 AO
 ov
 MC
@@ -4727,12 +4736,12 @@ RL
 RL
 Rs
 RL
+mv
 RL
 RL
 RL
+ky
 RL
-RL
-Yn
 AO
 Oa
 ad
