@@ -374,6 +374,10 @@
 			else
 				SStreasury.mint(SStreasury.discretionary_fund, leftover, "Blockade defense reward (unbanked holder)", null, LEDGER_CROWN_REV_BLOCKADE)
 				announce_to_bearer("The blockade breaks. You have no bank account. Your share went to the Treasury.")
+		for(var/mob/living/payee as anything in shares)
+			SStreasury.collect_goldleech_debt(payee)
+		if(leftover > 0 && sink)
+			SStreasury.collect_goldleech_debt(sink)
 		record_round_statistic(STATS_BLOCKADE_REWARDS_PAID, payout)
 	else
 		announce_to_bearer("The blockade breaks. A Request carries no reward.")
