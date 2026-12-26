@@ -97,9 +97,9 @@
 
 /obj/item/rogueweapon/greataxe/steel/doublehead/dungeon_unique
 	name = "manheaver"
-	force = parent_type::force + DUNGEON_UNIQUE_1H_FORCE
-	force_wielded = parent_type::force_wielded + DUNGEON_UNIQUE_2H_FORCE
-	wdefense = parent_type::wdefense + DUNGEON_UNIQUE_WDEF
+	force = 15 + DUNGEON_UNIQUE_1H_FORCE
+	force_wielded = 35 + DUNGEON_UNIQUE_2H_FORCE
+	wdefense = 3 + DUNGEON_UNIQUE_WDEF
 	smeltresult = null
 	sellprice = DUNGEON_UNIQUE_SELLPRICE
 
@@ -189,10 +189,10 @@
 /obj/item/rogueweapon/stoneaxe/battle/hornwulf/aspirant
 	name = "axe of the Aspirant"
 	desc = "A vicious, two-handed long axe for those who aspires to kill their way to divinity."
-	force = parent_type::force + DUNGEON_UNIQUE_1H_FORCE
-	force_wielded = parent_type::force_wielded + DUNGEON_UNIQUE_2H_FORCE
-	max_blade_int = parent_type::max_blade_int + DUNGEON_UNIQUE_SHARPNESS
-	wdefense = parent_type::wdefense + DUNGEON_UNIQUE_WDEF
+	force = 20 + DUNGEON_UNIQUE_1H_FORCE
+	force_wielded = 34 + DUNGEON_UNIQUE_2H_FORCE
+	max_blade_int = 350 + DUNGEON_UNIQUE_SHARPNESS
+	wdefense = 4 + DUNGEON_UNIQUE_WDEF
 	smeltresult = null
 	sellprice = DUNGEON_UNIQUE_SELLPRICE
 
@@ -216,9 +216,9 @@
 /obj/item/rogueweapon/sword/long/kriegmesser/grob
 	name = "Grobkriegmesser"
 	desc = "All Grenzelhoftians know that simply by prefixing your kriegmesser with the word 'Great', can one achieve greatness by heaving your enemy in half!"
-	force = parent_type::force + DUNGEON_UNIQUE_1H_FORCE
-	force_wielded = parent_type::force_wielded + DUNGEON_UNIQUE_2H_FORCE
-	max_blade_int = parent_type::max_blade_int + DUNGEON_UNIQUE_SHARPNESS
+	force = 25 + DUNGEON_UNIQUE_1H_FORCE
+	force_wielded = 30 + DUNGEON_UNIQUE_2H_FORCE
+	max_blade_int = 320 + DUNGEON_UNIQUE_SHARPNESS
 	smeltresult = null
 	sellprice = DUNGEON_UNIQUE_SELLPRICE
 
@@ -229,9 +229,9 @@
 /obj/item/rogueweapon/greatsword/grenz/champion
 	name = "zweihander of the champion"
 	desc = "A zweihander specifically forged for a Grenzelhoftian count or a duke's personal champion, glistening with magickal light. Its edge seems exceptionally sharp."
-	force = parent_type::force + DUNGEON_UNIQUE_1H_FORCE
-	force_wielded = parent_type::force_wielded + DUNGEON_UNIQUE_2H_FORCE
-	max_blade_int = parent_type::max_blade_int + DUNGEON_UNIQUE_SHARPNESS
+	force = 14 + DUNGEON_UNIQUE_1H_FORCE
+	force_wielded = 35 + DUNGEON_UNIQUE_2H_FORCE
+	max_blade_int = 240 + DUNGEON_UNIQUE_SHARPNESS
 	smeltresult = null
 	sellprice = DUNGEON_UNIQUE_SELLPRICE
 
@@ -242,9 +242,9 @@
 /obj/item/rogueweapon/halberd/champion
 	name = "halberd of the champion"
 	desc = "A halberd specifically forged for a Grenzelhoftian count or a duke's personal champion, glistening with magickal light. Its shaft seems exceptionally sturdy."
-	force = parent_type::force + DUNGEON_UNIQUE_1H_FORCE
-	force_wielded = parent_type::force_wielded + DUNGEON_UNIQUE_2H_FORCE
-	max_integrity = parent_type::max_integrity + DUNGEON_UNIQUE_2H_INTEGRITY
+	force = 15 + DUNGEON_UNIQUE_1H_FORCE
+	force_wielded = 30 + DUNGEON_UNIQUE_2H_FORCE
+	max_integrity = 250 + DUNGEON_UNIQUE_2H_INTEGRITY
 	smeltresult = null
 	sellprice = DUNGEON_UNIQUE_SELLPRICE
 
@@ -255,8 +255,8 @@
 /obj/item/gun/ballistic/revolver/grenadelauncher/bow/longbow/fifteen_stones
 	name = "fifteen-stones longbow"
 	desc = "An enchanted longbow made out of the finest Rosawood yew, supposedly with a draw weight of fifteen stone, a number that appears very often in the history of Azuria and blamed for no less than fifteen assassinations. Arrows shot out from it are more accurate and stronger."
-	damfactor = parent_type::damfactor + DUNGEON_UNIQUE_DAMFACTOR
-	accfactor = parent_type::accfactor + DUNGEON_UNIQUE_ACCFACTOR
+	damfactor = 1.3 + DUNGEON_UNIQUE_DAMFACTOR
+	accfactor = 0.9 + DUNGEON_UNIQUE_ACCFACTOR
 	sellprice = DUNGEON_UNIQUE_SELLPRICE
 
 /obj/item/gun/ballistic/revolver/grenadelauncher/bow/longbow/fifteen_stones/ComponentInitialize()
@@ -266,8 +266,8 @@
 /obj/item/gun/ballistic/revolver/grenadelauncher/sling/shepherd
 	name = "sling of the shepherd"
 	desc = "An enchanted sling that looks like it is made of ordinary fabric, but imparts additional speed and magickal accuracy to projectiles it shoots."
-	damfactor = parent_type::damfactor + DUNGEON_UNIQUE_DAMFACTOR
-	accfactor = parent_type::accfactor + DUNGEON_UNIQUE_ACCFACTOR
+	damfactor = 1 + DUNGEON_UNIQUE_DAMFACTOR
+	accfactor = 1 + DUNGEON_UNIQUE_ACCFACTOR
 	sellprice = DUNGEON_UNIQUE_SELLPRICE
 
 /obj/item/gun/ballistic/revolver/grenadelauncher/sling/shepherd/ComponentInitialize()
