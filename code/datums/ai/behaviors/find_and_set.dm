@@ -107,12 +107,21 @@ GLOBAL_LIST_INIT(find_and_set_interested_atoms, typecacheof(list(/obj/item, /mob
 		return null
 	if(!HAS_TRAIT(controller.pawn, TRAIT_DOMESTIC_ANIMAL))
 		return pick(found)
+	for(var/atom/thing as anything in found)
+		if(thing.Adjacent(controller.pawn))
+			return thing
 	for(var/i in 1 to min(length(found), LIVESTOCK_FOOD_PATH_TRIES))
 		var/atom/thing = pick_n_take(found)
 		if(can_get_to(controller.pawn, thing))
 			return thing
 	var/mob/living/simple_animal/animal = controller.pawn
 	animal.overhead_emote("struggles to reach some food", "struggle to reach some food")
+	controller.set_blackboard_key(BB_LIVESTOCK_FOOD_UNREACHABLE_UNTIL, world.time + LIVESTOCK_FOOD_UNREACHABLE_WAIT)
+
+/datum/ai_behavior/find_and_set/in_list/new_turf_found(turf/found, datum/ai_controller/controller)
+	if(world.time < controller.blackboard[BB_LIVESTOCK_FOOD_UNREACHABLE_UNTIL])
+		return
+	return ..()
 
 /datum/ai_behavior/find_and_set/in_list/saiga
 	vision_range = 12
