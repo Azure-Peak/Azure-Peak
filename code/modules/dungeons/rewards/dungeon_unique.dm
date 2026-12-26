@@ -14,6 +14,7 @@
 	if(isitem(relic))
 		var/obj/item/item = relic
 		item.is_important = TRUE
+		item.unenchantable = TRUE
 	ADD_TRAIT(relic, TRAIT_RELIC, TRAIT_GENERIC)
 	var/dim = "[glow_color][DUNGEON_UNIQUE_GLOW_DIM_ALPHA]"
 	var/bright = "[glow_color][DUNGEON_UNIQUE_GLOW_BRIGHT_ALPHA]"
