@@ -12,7 +12,6 @@
 	heat = 1000
 	var/wax = 1000
 	var/lit = FALSE
-	var/infinite = FALSE
 	var/start_lit = FALSE
 	var/melted_item = /obj/item/trash/candle
 
@@ -89,8 +88,6 @@
 /obj/item/candle/process()
 	if(!lit)
 		return PROCESS_KILL
-	if(!infinite)
-		wax--
 	if(!wax)
 		new melted_item(loc)
 		qdel(src)
@@ -117,7 +114,6 @@
 	icon_state = "candle_eora"
 	melted_item = /obj/item/trash/candle/eora
 	light_color = "#ff13d8ff"
-	infinite = TRUE
 
 /obj/item/candle/eora/update_icon()
 	icon_state = "candle_eora[lit ? "_lit" : ""]"
@@ -126,15 +122,10 @@
 	start_lit = TRUE
 	icon_state = "candle_eora_lit"
 
-/obj/item/candle/infinite
-	infinite = TRUE
-	start_lit = TRUE
-
 /obj/item/candle/skull
 	icon = 'icons/roguetown/items/lighting.dmi'
 	icon_state = "skullcandle"
 	desc = "A rather macabre way to hold a candle. Fit for crypts and old dusty libraries."
-	infinite = TRUE
 
 /obj/item/candle/skull/update_icon()
 	icon_state = "skullcandle[lit ? "_lit" : ""]"
@@ -147,7 +138,6 @@
 	name = "three-stick gold candlestick"
 	icon = 'icons/roguetown/items/lighting.dmi'
 	icon_state = "gcandelabra"
-	infinite = TRUE
 	sellprice = 40
 	possible_item_intents = list(/datum/intent/use, /datum/intent/hit)
 	force = 12 //Bludgeons!
@@ -163,7 +153,6 @@
 	name = "three-stick silver candlestick"
 	icon = 'icons/roguetown/items/lighting.dmi'
 	icon_state = "scandelabra"
-	infinite = TRUE
 	sellprice = 60
 	is_silver = TRUE
 	is_lesser_silver = TRUE
@@ -181,7 +170,6 @@
 	name = "one-stick gold candlestick"
 	icon = 'icons/roguetown/items/lighting.dmi'
 	icon_state = "singlegcandelabra"
-	infinite = TRUE
 	sellprice = 30
 	possible_item_intents = list(/datum/intent/use, /datum/intent/hit)
 	force = 12 //Bludgeons!
@@ -191,13 +179,11 @@
 
 /obj/item/candle/candlestick/gold/single/lit
 	icon_state = "singlegcandelabra_lit"
-	start_lit = TRUE
 
 /obj/item/candle/candlestick/silver/single
 	name = "one-stick silver candlestick"
 	icon = 'icons/roguetown/items/lighting.dmi'
 	icon_state = "singlescandelabra"
-	infinite = TRUE
 	sellprice = 50
 	possible_item_intents = list(/datum/intent/use, /datum/intent/hit)
 	force = 12 //Bludgeons!
@@ -215,7 +201,6 @@
 	name = "gold candle"
 	icon = 'icons/roguetown/items/lighting.dmi'
 	icon_state = "gcandle"
-	infinite = TRUE
 	sellprice = 30
 
 /obj/item/candle/gold/update_icon()
@@ -229,7 +214,6 @@
 	name = "silver candle"
 	icon = 'icons/roguetown/items/lighting.dmi'
 	icon_state = "scandle"
-	infinite = TRUE
 	sellprice = 50
 	is_silver = TRUE
 	is_lesser_silver = TRUE
