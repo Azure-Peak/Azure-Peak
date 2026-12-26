@@ -1294,7 +1294,7 @@
 /obj/effect/decal/cobbleedge{
 	icon_state = "cobbleedge-sread"
 	},
-/mob/living/carbon/human/species/orc/npc/berserker,
+/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/under/cave/orcdungeon)
 "alo" = (
@@ -16968,7 +16968,7 @@
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/outdoors/woods/northwest)
 "cSP" = (
-/mob/living/carbon/human/species/orc/npc/berserker,
+/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/herringbone,
 /area/rogue/under/cave/orcdungeon)
 "cSS" = (
@@ -18635,7 +18635,7 @@
 /turf/open/floor/rogue/hexstone,
 /area/rogue/under/cave/fishmandungeon)
 "djl" = (
-/mob/living/carbon/human/species/orc/npc/marauder,
+/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/dirt,
 /area/rogue/under/cave/orcdungeon)
 "djq" = (
@@ -21745,10 +21745,6 @@
 /obj/item/reagent_containers/glass/bucket,
 /turf/open/floor/rogue/blocks,
 /area/rogue/indoors/town)
-"dJI" = (
-/mob/living/carbon/human/species/orc/npc/berserker,
-/turf/open/floor/rogue/cobble,
-/area/rogue/under/cave/orcdungeon)
 "dJK" = (
 /obj/machinery/light/oldlight{
 	dir = 1
@@ -21988,10 +21984,6 @@
 	},
 /turf/open/floor/rogue/metal/barograte,
 /area/rogue/outdoors/beach)
-"dLI" = (
-/mob/living/carbon/human/species/orc/npc/berserker,
-/turf/open/floor/rogue/church,
-/area/rogue/under/cave/orcdungeon)
 "dLK" = (
 /obj/structure/roguewindow/openclose/reinforced{
 	dir = 1
@@ -22073,6 +22065,10 @@
 	},
 /turf/open/floor/rogue/ruinedwood/spiral,
 /area/rogue/indoors/shelter/woods)
+"dMr" = (
+/obj/effect/landmark/dungeon_guard,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/orcdungeon)
 "dMs" = (
 /obj/structure/chair/stool/rogue,
 /turf/open/floor/rogue/cobblerock,
@@ -26717,7 +26713,7 @@
 /obj/structure/fluff/walldeco/church/line{
 	dir = 8
 	},
-/mob/living/carbon/human/species/orc/npc/marauder,
+/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/churchbrick,
 /area/rogue/under/cave/orcdungeon)
 "eBe" = (
@@ -34188,11 +34184,6 @@
 /obj/structure/rack/rogue,
 /turf/open/floor/rogue/blocks/stonered/tiny,
 /area/rogue/indoors/town)
-"fKK" = (
-/mob/living/carbon/human/species/orc/npc/warlord,
-/obj/structure/bed/rogue/shit,
-/turf/open/floor/rogue/twig,
-/area/rogue/under/cave/orcdungeon)
 "fKL" = (
 /obj/structure/chair/bench/coucha/r{
 	pixel_y = 2
@@ -36022,7 +36013,7 @@
 /area/rogue/under/cave/menageriedeep)
 "gbq" = (
 /obj/structure/chair/stool/rogue,
-/mob/living/carbon/human/species/orc/npc/footsoldier,
+/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/cobble,
 /area/rogue/under/cave/orcdungeon)
 "gbr" = (
@@ -39495,11 +39486,6 @@
 /obj/effect/spawner/trap,
 /turf/open/water/swamp/deep,
 /area/rogue/indoors/cave)
-"gHA" = (
-/mob/living/carbon/human/species/orc/npc/marauder,
-/obj/structure/bed/rogue/shit,
-/turf/open/floor/rogue/twig,
-/area/rogue/under/cave/orcdungeon)
 "gHC" = (
 /obj/effect/decal/cobbleedge{
 	dir = 5;
@@ -44663,10 +44649,6 @@
 /obj/structure/flora/roguetree/burnt,
 /turf/open/floor/rogue/dirt,
 /area/rogue/outdoors/beach/central)
-"hCN" = (
-/mob/living/carbon/human/species/orc/npc/warlord,
-/turf/open/floor/rogue/church,
-/area/rogue/under/cave/orcdungeon)
 "hCU" = (
 /obj/structure/fluff/railing/corner/south_west,
 /obj/effect/decal/edge{
@@ -48394,7 +48376,7 @@
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/under/cave/abyssor)
 "ijl" = (
-/mob/living/carbon/human/species/orc/npc/archer,
+/obj/effect/landmark/dungeon_guard/ranged,
 /turf/open/floor/rogue/wood,
 /area/rogue/under/cave/orcdungeon)
 "ijm" = (
@@ -56873,7 +56855,7 @@
 /turf/open/floor/carpet/royalblack,
 /area/rogue/indoors/town/physician)
 "jDt" = (
-/mob/living/carbon/human/species/orc/npc/archer,
+/obj/effect/landmark/dungeon_guard/ranged,
 /turf/open/floor/rogue/cobble,
 /area/rogue/under/cave/orcdungeon)
 "jDv" = (
@@ -70758,6 +70740,10 @@
 /obj/structure/fermentation_keg,
 /turf/open/floor/rogue/dirt,
 /area/rogue/outdoors/town)
+"lQm" = (
+/obj/effect/landmark/dungeon_guard,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/orcdungeon)
 "lQv" = (
 /turf/open/floor/rogue/churchmarble,
 /area/rogue/under/underdark/north)
@@ -73348,7 +73334,7 @@
 /obj/effect/decal/cleanable/blood/tracks{
 	dir = 4
 	},
-/mob/living/carbon/human/species/orc/npc/berserker,
+/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/church,
 /area/rogue/under/cave/orcdungeon)
 "mlD" = (
@@ -77062,7 +77048,7 @@
 /turf/open/floor/rogue/blocks/stonered/tiny,
 /area/rogue/indoors/inq/basement)
 "mVn" = (
-/mob/living/carbon/human/species/orc/npc/archer,
+/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/tile/bfloorz,
 /area/rogue/under/cave/orcdungeon)
 "mVr" = (
@@ -77497,7 +77483,7 @@
 /area/rogue/outdoors/mountains/decap/minotaurfort)
 "mYU" = (
 /obj/structure/chair/stool/rogue,
-/mob/living/carbon/human/species/orc/npc/footsoldier,
+/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/twig,
 /area/rogue/under/cave/orcdungeon)
 "mZa" = (
@@ -78574,7 +78560,7 @@
 /area/rogue/under/cave/taricheamanor)
 "niP" = (
 /obj/structure/chair/wood/rogue/fancy,
-/mob/living/carbon/human/species/orc/npc/warlord,
+/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/carpet/royalblack,
 /area/rogue/under/cave/orcdungeon)
 "niR" = (
@@ -86123,7 +86109,7 @@
 /turf/open/floor/rogue/cobble/mossy,
 /area/rogue/under/cave/his_vault)
 "owM" = (
-/mob/living/carbon/human/species/orc/npc/footsoldier,
+/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/wood,
 /area/rogue/under/cave/orcdungeon)
 "owN" = (
@@ -93926,10 +93912,6 @@
 /obj/item/rope/chain,
 /turf/open/floor/rogue/naturalstone,
 /area/rogue/under/cave/his_vault)
-"pJR" = (
-/mob/living/carbon/human/species/orc/npc/footsoldier,
-/turf/open/floor/rogue/cobble,
-/area/rogue/under/cave/orcdungeon)
 "pJS" = (
 /obj/structure/mineral_door/wood{
 	locked = 1;
@@ -94060,6 +94042,11 @@
 	},
 /turf/open/floor/rogue/cobble/mossy,
 /area/rogue/outdoors/town)
+"pKM" = (
+/obj/machinery/light/rogue/torchholder/l,
+/obj/effect/landmark/dungeon_guard,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/orcdungeon)
 "pKN" = (
 /obj/structure/stairs{
 	dir = 1
@@ -100966,10 +100953,6 @@
 	},
 /turf/open/floor/rogue/cobble,
 /area/rogue/indoors/town/zhurch)
-"qRU" = (
-/mob/living/carbon/human/species/orc/npc/warlord,
-/turf/open/floor/rogue/cobble,
-/area/rogue/under/cave/orcdungeon)
 "qRV" = (
 /obj/item/roguebin/water,
 /turf/open/floor/rogue/ruinedwood/herringbone,
@@ -102092,7 +102075,7 @@
 /turf/open/water/cleanshallow,
 /area/rogue/under/cave/his_vault)
 "rbs" = (
-/mob/living/carbon/human/species/orc/npc/marauder,
+/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/churchbrick,
 /area/rogue/under/cave/orcdungeon)
 "rbu" = (
@@ -106298,7 +106281,7 @@
 /area/rogue/outdoors/rtfield/abandonedhotsprings)
 "rMj" = (
 /obj/structure/fluff/walldeco/church/line,
-/mob/living/carbon/human/species/orc/npc/berserker,
+/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/churchbrick,
 /area/rogue/under/cave/orcdungeon)
 "rMk" = (
@@ -109993,10 +109976,7 @@
 	icon_state = "borderfall"
 	},
 /obj/structure/chair/wood/rogue/throne,
-/mob/living/carbon/human/species/orc/npc/warlord{
-	health = 650;
-	name = "Orc Chief"
-	},
+/obj/effect/landmark/dungeon_boss,
 /turf/open/floor/rogue/church,
 /area/rogue/under/cave/orcdungeon)
 "sqW" = (
@@ -116436,10 +116416,6 @@
 /obj/structure/rack/rogue,
 /turf/open/floor/rogue/ruinedwood/spiral,
 /area/rogue/indoors/town/physician)
-"ttg" = (
-/mob/living/carbon/human/species/orc/npc/warlord,
-/turf/open/floor/rogue/herringbone,
-/area/rogue/under/cave/orcdungeon)
 "ttj" = (
 /obj/structure/roguewindow,
 /obj/structure/curtain/red,
@@ -123661,11 +123637,6 @@
 	},
 /turf/open/floor/rogue/dirt,
 /area/rogue/under/cave/dukecourt)
-"uEr" = (
-/obj/structure/chair/stool/rogue,
-/mob/living/carbon/human/species/orc/npc/marauder,
-/turf/open/floor/rogue/cobble,
-/area/rogue/under/cave/orcdungeon)
 "uEy" = (
 /obj/structure/table/wood/long_table,
 /obj/item/needle/thorn,
@@ -124191,6 +124162,10 @@
 "uJq" = (
 /turf/open/water/cleanshallow,
 /area/rogue/indoors/town/church/basement)
+"uJr" = (
+/obj/effect/landmark/dungeon_guard,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/orcdungeon)
 "uJt" = (
 /obj/structure/flora/roguegrass,
 /obj/structure/flora/ausbushes/ppflowers,
@@ -136450,11 +136425,6 @@
 /obj/structure/flora/rock/jungle,
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/under/cave)
-"wMB" = (
-/obj/effect/decal/cleanable/blood,
-/mob/living/carbon/human/species/orc/npc/marauder,
-/turf/open/floor/rogue/churchbrick,
-/area/rogue/under/cave/orcdungeon)
 "wMJ" = (
 /obj/structure/spider/stickyweb,
 /turf/open/floor/rogue/cobblerock,
@@ -141203,7 +141173,7 @@
 /turf/open/floor/rogue/concrete,
 /area/rogue/under/underdark/north)
 "xBE" = (
-/mob/living/carbon/human/species/orc/npc/marauder,
+/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/church,
 /area/rogue/under/cave/orcdungeon)
 "xBF" = (
@@ -141872,6 +141842,7 @@
 /area/rogue/indoors/town/manor)
 "xHU" = (
 /obj/structure/bed/rogue/shit,
+/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/twig,
 /area/rogue/under/cave/orcdungeon)
 "xHV" = (
@@ -235076,10 +235047,10 @@ mAa
 eNM
 eNM
 jDM
-qRU
+uJr
 iPx
 vPJ
-wXK
+lQm
 muc
 muc
 muc
@@ -235091,7 +235062,7 @@ qkF
 mMU
 jDM
 wmA
-hCN
+xBE
 stq
 gSI
 wmA
@@ -236437,7 +236408,7 @@ qaf
 cSP
 jDM
 qHB
-gHA
+xHU
 vKV
 xHU
 qHB
@@ -236895,8 +236866,8 @@ wFE
 qHB
 wjv
 jDM
-mMU
-mMU
+jDt
+jDt
 jDM
 hPd
 snP
@@ -237338,7 +237309,7 @@ pYt
 jDM
 yld
 iwS
-ttg
+cSP
 jDM
 usK
 qHB
@@ -237793,7 +237764,7 @@ vcX
 qaf
 jDM
 qHB
-fKK
+xHU
 ncA
 xHU
 qHB
@@ -238249,7 +238220,7 @@ xhR
 ncA
 kBb
 qHB
-fRO
+qHB
 nlf
 mMU
 mMU
@@ -239151,7 +239122,7 @@ kUe
 qHB
 xHU
 ncA
-gHA
+xHU
 qHB
 qHB
 jDM
@@ -239600,14 +239571,14 @@ jzQ
 qHB
 qHB
 xEa
-svO
+dMr
 jeG
 ncA
 nEG
 qHB
 qHB
 jDM
-mMU
+uJr
 mMU
 jDM
 gjX
@@ -240065,7 +240036,7 @@ jDM
 stq
 stq
 hag
-dLI
+xBE
 stq
 jDM
 yhQ
@@ -240515,7 +240486,7 @@ mMU
 mMU
 jDM
 wmA
-hCN
+xBE
 stq
 stq
 wmA
@@ -350797,8 +350768,8 @@ qPv
 qPv
 ujm
 poh
-sAO
-wMB
+rbs
+sJi
 sAO
 sAO
 cCb
@@ -352616,8 +352587,8 @@ mMU
 vtW
 mMU
 mMU
-iPx
-uEr
+pKM
+wvN
 mMU
 gGA
 gbq
@@ -353065,7 +353036,7 @@ wpu
 diL
 mpQ
 mMU
-dJI
+uJr
 mMU
 mMU
 wvN
@@ -353975,7 +353946,7 @@ aGf
 mMU
 mMU
 mMU
-gbq
+wvN
 wvN
 mMU
 mMU
@@ -354428,7 +354399,7 @@ rol
 lEQ
 mMU
 mMU
-mMU
+uJr
 mMU
 wvN
 mMU
@@ -355327,7 +355298,7 @@ jnq
 mMU
 mMU
 mMU
-uEr
+gbq
 mMU
 wvN
 mMU
@@ -356682,7 +356653,7 @@ lWp
 anL
 mdR
 mMU
-pJR
+uJr
 iPx
 mMU
 adF
@@ -357138,8 +357109,8 @@ mMU
 mMU
 mMU
 adF
-pJR
 mMU
+uJr
 mMU
 mMU
 mMU

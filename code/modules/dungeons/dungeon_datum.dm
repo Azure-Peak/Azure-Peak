@@ -9,12 +9,16 @@
 	var/obj/effect/landmark/dungeon_boss/boss_spawn
 	var/datum/weakref/boss_ref
 	var/list/guard_spawns = list()
+	var/guard_spot_budget = DUNGEON_GUARD_SPOT_BUDGET
 	var/list/fog_walls = list()
 	var/list/boss_levers = list()
 	var/list/boss_gates = list()
 	var/boss_gates_open = FALSE
 	var/list/chests = list()
 	var/clear_value = 0
+	var/obj/effect/spawner/lootdrop/guaranteed_valuable
+	var/guaranteed_valuable_min = 0
+	var/guaranteed_valuable_max = 0
 	var/major = FALSE
 	var/threat_bands_cleared = DUNGEON_CLEAR_THREAT_BANDS
 	var/datum/dungeon_challenge/challenge
@@ -139,7 +143,7 @@
 			ranged_types[path] = faction.mob_types[path]
 	for(var/obj/effect/landmark/dungeon_guard/guard_spawn as anything in guard_spawns)
 		var/list/candidates = (guard_spawn.ranged && length(ranged_types)) ? ranged_types : faction.mob_types
-		queue_group(candidates, DUNGEON_GUARD_SPOT_BUDGET, DUNGEON_GUARD_SPOT_MAX_MOBS, guard_spawn)
+		queue_group(candidates, guard_spot_budget, DUNGEON_GUARD_SPOT_MAX_MOBS, guard_spawn)
 
 /datum/dungeon/proc/queue_group(list/candidates, budget, max_mobs, atom/spawn_point)
 	var/list/picks = compose_threat_picks(candidates, budget, max_mobs)
@@ -381,8 +385,13 @@
 
 /datum/dungeon/proc/spawn_valuables()
 	var/budget = clear_value
-	var/list/candidates = GLOB.dungeon_valuables.Copy()
 	var/drop_count = 0
+	if(guaranteed_valuable)
+		for(var/i in 1 to rand(guaranteed_valuable_min, guaranteed_valuable_max))
+			budget -= initial(guaranteed_valuable.loot_value)
+			drop_count++
+			drop_valuable(guaranteed_valuable, drop_count)
+	var/list/candidates = GLOB.dungeon_valuables.Copy()
 	while(length(candidates))
 		var/obj/effect/spawner/lootdrop/spawner_type = pickweight(candidates)
 		var/cost = initial(spawner_type.loot_value)
@@ -391,11 +400,14 @@
 			continue
 		budget -= cost
 		drop_count++
-		var/atom/destination = length(chests) ? chests[(drop_count - 1) % length(chests) + 1] : get_turf(boss_spawn)
-		var/list/before = destination.contents.Copy()
-		new spawner_type(destination)
-		for(var/atom/movable/valuable as anything in destination.contents - before)
-			reward_refs += WEAKREF(valuable)
+		drop_valuable(spawner_type, drop_count)
+
+/datum/dungeon/proc/drop_valuable(spawner_type, drop_count)
+	var/atom/destination = length(chests) ? chests[(drop_count - 1) % length(chests) + 1] : get_turf(boss_spawn)
+	var/list/before = destination.contents.Copy()
+	new spawner_type(destination)
+	for(var/atom/movable/valuable as anything in destination.contents - before)
+		reward_refs += WEAKREF(valuable)
 
 /datum/dungeon/proc/file_report()
 	report_state = state

@@ -126,6 +126,7 @@
 // Gem and special loot spawners
 #define LOOT_VALUE_RANDOM_GEM			56	// actual weighted avg ~56 from gem sellprices
 #define LOOT_VALUE_SPIDER_CAVE_LOOT		80	// steel/plate armor and weapons
+#define LOOT_VALUE_BLACKSTEEL_INGOT		100
 
 // Potion spawners
 #define LOOT_VALUE_POTION_VITALS		20
