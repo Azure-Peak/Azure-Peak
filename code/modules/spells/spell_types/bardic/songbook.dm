@@ -80,13 +80,7 @@ GLOBAL_LIST_INIT(learnable_songs, list(
 
 	// Rhythms
 	var/list/rhythm_list = list()
-	var/list/available_rhythms = list(
-		/datum/action/cooldown/spell/rhythm/resonating,
-		/datum/action/cooldown/spell/rhythm/concussive,
-		/datum/action/cooldown/spell/rhythm/frigid,
-	)
-	if(owner?.inspiration?.level >= BARD_T2)
-		available_rhythms += /datum/action/cooldown/spell/rhythm/regenerating
+	var/list/available_rhythms = owner?.inspiration?.get_available_rhythms()
 
 	var/list/existing_rhythm_types = list()
 	if(owner?.mind)
@@ -102,7 +96,7 @@ GLOBAL_LIST_INIT(learnable_songs, list(
 			"known" = (rhythm_path in existing_rhythm_types),
 		))
 
-	var/max_picks = (owner?.inspiration?.level >= BARD_T2 ? RHYTHM_PICKS_T2 : RHYTHM_PICKS_T1) + (owner?.inspiration?.bonus_rhythm_picks || 0)
+	var/max_picks = owner?.inspiration?.get_rhythm_picks() || 0
 	data["rhythms"] = rhythm_list
 	data["rhythm_slots_remaining"] = max_picks - existing_rhythm_types.len
 	data["can_unlearn"] = can_unlearn()
@@ -163,18 +157,12 @@ GLOBAL_LIST_INIT(learnable_songs, list(
 			var/rhythm_path = text2path(params["type_path"])
 			if(!rhythm_path)
 				return TRUE
-			var/list/valid = list(
-				/datum/action/cooldown/spell/rhythm/resonating,
-				/datum/action/cooldown/spell/rhythm/concussive,
-				/datum/action/cooldown/spell/rhythm/frigid,
-				/datum/action/cooldown/spell/rhythm/regenerating,
-			)
-			if(!(rhythm_path in valid))
+			if(!(rhythm_path in owner.inspiration.get_available_rhythms()))
 				return TRUE
 			for(var/datum/action/cooldown/spell/rhythm/existing in owner.mind.spell_list)
 				if(existing.type == rhythm_path)
 					return TRUE
-			var/max_picks = (owner.inspiration.level >= BARD_T2 ? RHYTHM_PICKS_T2 : RHYTHM_PICKS_T1) + owner.inspiration.bonus_rhythm_picks
+			var/max_picks = owner.inspiration.get_rhythm_picks()
 			var/existing_count = 0
 			for(var/datum/action/cooldown/spell/rhythm/R in owner.mind.spell_list)
 				existing_count++

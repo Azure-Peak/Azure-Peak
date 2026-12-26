@@ -72,6 +72,7 @@
 	var/structural_damage = 60
 	/// Radius for structural damage. Uses arcyne_aoe_radius if not set.
 	var/structural_damage_radius = 0
+	var/blast_name = "Fireball"
 
 // Legacy for compatibility reason
 /obj/projectile/magic/aoe/fireball/rogue/arc
@@ -117,10 +118,10 @@
 					continue
 				if(L.anti_magic_check())
 					continue
-				if(L.guard_deflect_spell("Fireball", TRUE, caster, punish_caster = FALSE))
+				if(L.guard_deflect_spell(blast_name, TRUE, caster, punish_caster = FALSE))
 					continue
 				if(arcyne_strike(caster, L, null, aoe_damage, def_zone || BODY_ZONE_CHEST, \
-					BCLASS_BURN, spell_name = "Fireball (Blast)", \
+					BCLASS_BURN, spell_name = "[blast_name] (Blast)", \
 					allow_shield_check = TRUE, damage_type = BURN, \
 					skip_animation = TRUE, spell_aim = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)
 					continue
@@ -168,7 +169,10 @@
 	for(var/i in stats.Copy())
 		if(findtext(i, "Damage:") || findtext(i, "Arc Mode"))
 			stats -= i
-	stats += span_info("Damage: Fireball [SPELL_DMG(FIREBALL_DAMAGE)] (+[SPELL_DMG(FIREBALL_AOE_DAMAGE)] splash) / Artillery [SPELL_DMG(ARTILLERY_FIREBALL_DAMAGE)] (+[SPELL_DMG(ARTILLERY_FIREBALL_AOE_DAMAGE)] splash) / Pillar of Flame [pillar_damage] (3x3)")
+	var/obj/projectile/magic/aoe/fireball/rogue/ball = modes[1]["proj"]
+	var/obj/projectile/magic/aoe/fireball/rogue/shell = modes[2]["proj"]
+	var/pillar_width = pillar_radius * 2 + 1
+	stats += span_info("Damage: Fireball [initial(ball.damage)] (+[initial(ball.arcyne_aoe_damage)] splash) / Artillery [initial(shell.damage)] (+[initial(shell.arcyne_aoe_damage)] splash) / Pillar of Flame [pillar_damage] ([pillar_width]x[pillar_width])")
 	stats += span_info("Firing mode (Shift+G): Fireball (direct) / Artillery Fireball (lobbed bombardment) / Pillar of Flame (ground-target eruption).")
 	return stats
 
@@ -243,7 +247,6 @@
 
 /obj/projectile/magic/aoe/fireball/rogue/artillery/arc
 	name = "arced artillery fireball"
-	damage = SPELL_DMG(60)
 	arcshot = TRUE
 
 /obj/projectile/magic/aoe/fireball/rogue/artillery/on_hit(target)

@@ -1,6 +1,4 @@
-#define MOCKERY_STACKS_MAX 2
-#define MOCKERY_STACK_DURATION 30 SECONDS
-#define MOCKERY_STAT_PER_STACK -1 // Each stack applies this to STR, SPD, INT, WIL
+#define MOCKERY_DURATION 30 SECONDS
 #define MOCKERY_COOLDOWN 20 SECONDS
 
 GLOBAL_LIST_INIT(mockery_insults, list(
@@ -24,7 +22,7 @@ GLOBAL_LIST_INIT(mockery_insults, list(
 /datum/action/cooldown/spell/projectile/vicious_mockery
 	source_aspect = /datum/magic_aspect/pseudo/bardic
 	name = "Vicious Mockery"
-	desc = "Hurl a musical insult at your target. Stacks up to 2 times, increasingly reducing their stats."
+	desc = "Hurl a musical insult at your target, reducing their Speed and Willpower."
 	button_icon = 'icons/mob/actions/xylixmiracles.dmi'
 	button_icon_state = "mockery"
 	spell_color = GLOW_COLOR_BARDIC
@@ -81,74 +79,32 @@ GLOBAL_LIST_INIT(mockery_insults, list(
 			return BULLET_ACT_BLOCK
 		if(out_of_effective_range())
 			return
-		// Stack the debuff
-		var/datum/status_effect/debuff/mockery_stack/existing = M.has_status_effect(/datum/status_effect/debuff/mockery_stack)
-		if(existing)
-			existing.add_stack()
-		else
-			M.apply_status_effect(/datum/status_effect/debuff/mockery_stack)
+		M.apply_status_effect(/datum/status_effect/debuff/mockery)
 		if(firer)
 			SEND_SIGNAL(firer, COMSIG_VICIOUSLY_MOCKED, target)
 		playsound(get_turf(target), hitsound, 60, TRUE)
 	return ..()
 
-// ---- Stacking Mockery Debuff ----
+/datum/status_effect/debuff/mockery
+	id = "mockery"
+	alert_type = /atom/movable/screen/alert/status_effect/debuff/mockery
+	effectedstats = list(STATKEY_SPD = -1, STATKEY_WIL = -1)
+	duration = MOCKERY_DURATION
 
-/datum/status_effect/debuff/mockery_stack
-	id = "mockery_stack"
-	alert_type = /atom/movable/screen/alert/status_effect/debuff/mockery_stack
-	duration = MOCKERY_STACK_DURATION
-	var/stacks = 1
-
-/atom/movable/screen/alert/status_effect/debuff/mockery_stack
+/atom/movable/screen/alert/status_effect/debuff/mockery
 	name = "Vicious Mockery"
 	desc = "<span class='warning'>That bard's words cut deeper than any blade!</span>\n"
 
-/datum/status_effect/debuff/mockery_stack/on_apply()
+/datum/status_effect/debuff/mockery/on_apply()
 	. = ..()
-	apply_stack_effects()
-	owner.balloon_alert_to_viewers("mocked (x[stacks])")
+	owner.balloon_alert_to_viewers("mocked")
 	owner.visible_message(
 		span_warning("[owner] flinches from the mockery!"),
 		span_userdanger("The bard's words sting - I can't focus!"))
 
-/datum/status_effect/debuff/mockery_stack/proc/add_stack()
-	remove_stack_effects()
-	stacks = min(stacks + 1, MOCKERY_STACKS_MAX)
-	refresh()
-	apply_stack_effects()
-	owner.balloon_alert_to_viewers("mocked (x[stacks])")
-	if(stacks >= MOCKERY_STACKS_MAX)
-		to_chat(owner, span_userdanger("The mockery digs deeper - I can barely think straight!"))
-	update_alert()
-
-/datum/status_effect/debuff/mockery_stack/proc/apply_stack_effects()
-	if(!owner)
-		return
-	var/penalty = stacks * MOCKERY_STAT_PER_STACK
-	effectedstats = list(STATKEY_STR = penalty, STATKEY_SPD = penalty, STATKEY_INT = penalty, STATKEY_WIL = penalty)
-	for(var/statkey in effectedstats)
-		owner.change_stat(statkey, effectedstats[statkey])
-
-/datum/status_effect/debuff/mockery_stack/proc/remove_stack_effects()
-	if(!owner || !effectedstats)
-		return
-	for(var/statkey in effectedstats)
-		owner.change_stat(statkey, -effectedstats[statkey])
-
-/datum/status_effect/debuff/mockery_stack/proc/at_max()
-	return stacks >= MOCKERY_STACKS_MAX
-
-/datum/status_effect/debuff/mockery_stack/proc/update_alert()
-	if(!linked_alert)
-		return
-	linked_alert.name = "Vicious Mockery ([stacks]/[MOCKERY_STACKS_MAX])"
-
-/datum/status_effect/debuff/mockery_stack/on_remove()
+/datum/status_effect/debuff/mockery/on_remove()
 	to_chat(owner, span_info("The sting of mockery fades."))
 	. = ..()
 
-#undef MOCKERY_STACKS_MAX
-#undef MOCKERY_STACK_DURATION
-#undef MOCKERY_STAT_PER_STACK
+#undef MOCKERY_DURATION
 #undef MOCKERY_COOLDOWN

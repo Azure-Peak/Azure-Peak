@@ -305,11 +305,11 @@
 /datum/action/cooldown/spell/noc/spellpack
 	name = "Arcyne Affinity"
 	desc = "Allows you to learn a set of spells. \n \
-	<b>MAGISTER</b>: Greater Arcyne Bolt, Thunderbolt, Phase, Message, Campfire \n \
-	<b>ENCHANTER</b>: Stygian Efflorescence, Geas, Rune Ward, Forcewall, Blood Rush \n \
+	<b>MAGISTER</b>: Arcyne Bolt (replaces Divine Bolt), Arcyne Forge, Mending, Phase, Message, Campfire \n \
+	<b>ENCHANTER</b>: Battle Ward, Geas, Rune Ward, Forcewall, Blood Rush \n \
 	<b>SEER</b>: Bestow Ward, Guidance, Precognition, Surge, Mindlink"
 	button_icon_state = "spellpack"
-//Magister = Generic magos, low utility mostly damage; Enchanter = Area denial beast, some utility; Seer = Full support with practically 0 offensive capacity.
+//Magister = Generic magos, mostly utility; Enchanter = Area denial beast, some utility; Seer = Full support with practically 0 offensive capacity.
 	click_to_activate = FALSE
 	primary_resource_cost = SPELLCOST_MIRACLE
 	secondary_resource_cost = SPELLCOST_UTILITY_BUFF
@@ -322,14 +322,14 @@
 	var/choosing_bundle = FALSE
 	var/chosen_bundle
 	var/list/magister_bundle = list(
-		/datum/action/cooldown/spell/projectile/greater_arcyne_bolt,
-		/datum/action/cooldown/spell/projectile/thunderbolt,
+		/datum/action/cooldown/spell/arcyne_forge,
+		/datum/action/cooldown/spell/mending,
 		/datum/action/cooldown/spell/phase,
 		/datum/action/cooldown/spell/message,
 		/datum/action/cooldown/spell/create_campfire
 	)
 	var/list/enchanter_bundle = list(
-		/datum/action/cooldown/spell/projectile/stygian_efflorescence,
+		/datum/action/cooldown/spell/battle_ward,
 		/datum/action/cooldown/spell/geas,
 		/datum/action/cooldown/spell/touch/rune_ward,
 		/datum/action/cooldown/spell/forcewall,
@@ -358,6 +358,8 @@
 	switch(choice)
 		if("Magister")
 			add_spells(owner, magister_bundle, grant_all = TRUE)
+			if(owner.mind?.RemoveSpell(/datum/action/cooldown/spell/projectile/divine_bolt))
+				owner.mind.AddSpell(new /datum/action/cooldown/spell/projectile/arcyne_bolt)
 			owner.mind?.RemoveSpell(src.type)
 			return TRUE
 		if("Enchanter")

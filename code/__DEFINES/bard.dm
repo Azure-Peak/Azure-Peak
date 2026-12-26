@@ -1,5 +1,8 @@
-#define BARD_T1 1 // Lesser Bard (Cantor, Spellsinger, etc.)
-#define BARD_T2 2 // Full Bard (Minstrel, Jester, Psyalmist, Rogue Bard)
+#define BARD_T1 1 // Lesser Bard (Cantor, Spellsinger, Psyaltrist, etc.)
+#define BARD_T2 2 // Full Bard (Minstrel, Jester, Rogue Bard)
+
+#define BOLSTERING_NOTE_MAX_HITS 3
+#define BOLSTERING_NOTE_STAMINA 20
 
 // Bardic song costs
 #define SONG_ACTIVATION_COST 30 // Upfront stamina cost to start or swap a song
@@ -15,11 +18,12 @@
 #define BARD_STAT_LESSER 2 // Cantor / Spellsinger (T1)
 
 // Rhythm system (on-hit melee effects for bards)
-#define RHYTHM_COOLDOWN 7 SECONDS // Shared cooldown after a rhythm successfully procs
+#define RHYTHM_COOLDOWN 15 SECONDS // Shared cooldown after a rhythm successfully procs
 #define RHYTHM_WINDOW 8 SECONDS // Time to land a hit after activating rhythm
 #define RHYTHM_ACTIVATION_COST 5 // Stamina cost to activate rhythm
-#define CRESCENDO_STACKS 3 // Rhythm procs needed to unlock Crescendo
-#define CRESCENDO_DECAY 20 SECONDS // Time before Crescendo stacks decay
+#define CRESCENDO_STACKS 2 // Rhythm procs needed to unlock Crescendo
+#define CRESCENDO_DECAY 45 SECONDS // Time before Crescendo stacks decay
+#define ALLEGRO_ENERGY 75
 
 // Rhythm shared cooldown group
 #define RHYTHM_SHARED_COOLDOWN "bardic_rhythm"
@@ -28,8 +32,9 @@
 #define LEADERSHIP_ORDER_SHARED_COOLDOWN "leadership_order_cooldown"
 
 // Rhythm picks per tier
-#define RHYTHM_PICKS_T1 2
+#define RHYTHM_PICKS_T1 0
 #define RHYTHM_PICKS_T2 2
+#define RHYTHM_PICKS_BONUS_SPELLSINGER 1
 
 // Rhythm types
 #define RHYTHM_NONE 0

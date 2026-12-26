@@ -14,7 +14,7 @@
 		/datum/action/cooldown/spell/mirror_transform
 	)
 	var/list/offensive_bundle = list(
-		/datum/action/cooldown/spell/projectile/arcyne_lance
+		/datum/action/cooldown/spell/projectile/arcyne_bolt
 	)
 	var/list/buff_bundle = list( //Support a knight, maybe. Or like, ERP harder without stamcritting.
 		/datum/action/cooldown/spell/augment_buff/blood_rush,

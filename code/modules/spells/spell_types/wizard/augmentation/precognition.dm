@@ -44,3 +44,23 @@
 	if(S.duration <= world.time)
 		target.remove_status_effect(effect_type)
 	return TRUE
+
+/obj/effect/temp_visual/origin_haste
+	icon = 'icons/effects/effects.dmi'
+	icon_state = "chronofield"
+	duration = 10
+	layer = ABOVE_MOB_LAYER
+	alpha = 200
+	color = "#66ffcc"
+
+/obj/effect/temp_visual/origin_haste/Initialize(mapload)
+	. = ..()
+	transform = matrix()*3
+	animate(src, transform = matrix()*0.1, alpha = 0, time = duration, easing = EASE_IN)
+	return INITIALIZE_HINT_NORMAL
+
+/obj/effect/temp_visual/origin_haste/Destroy()
+	if(ismob(loc))
+		var/mob/M = loc
+		M.vis_contents -= src
+	return ..()

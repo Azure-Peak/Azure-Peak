@@ -9,16 +9,16 @@
 	class_select_category = CLASS_CAT_ROGUE
 	category_tags		= list(CTAG_WRETCH)
 	traits_applied		= list(TRAIT_DODGEEXPERT, TRAIT_GOODLOVER, TRAIT_INSPIRING_MUSICIAN)
-	extra_context		= "All paths gain Allegro: every 5th landed rhythm restores energy.<br>\
+	extra_context		= "Allegro: All Maestros restore 75 Energy on every Crescendo.<br>\
 							Busker gains Empath, Deceiving Meekness, and Light Step, with Expert Sneaking, Lockpicking, Climbing, and Knives (Parrying Knife).<br>\
 							Cacophonist gains a bonus rhythm pick (3 total) and song slot (5 total), with Expert Swords and Whips & Flails (Alloy-tipped whip & Arming Sword).<br>\
-							Boomwhacker gains Expert Pugilist and +1 Strength, with Expert Unarmed and Wrestling (Knuckle dusters & Katar).<br>\
-							Chanter gains T1 miracles (slow Devotion regen), with Journeyman Holy skill.<br>\
-							Cipher gains one Minor Arcane aspect, five Utility points, and one offensive cantrip of choice."
+							Boomwhacker gains Expert Pugilist, with Expert Unarmed and Wrestling (Knuckle dusters & Katar).<br>\
+							Chanter gains T1 miracles (slow Devotion regen) and +1 Speed, with Journeyman Holy skill and a choice of Dagger or Sabre (Journeyman Swords).<br>\
+							Cipher gains two Minor Arcane aspects, eight Utility points, Arcyne Ward, Bolstering Note, Arcyne Forge, Conjure Instrument, and +1 Speed, with a choice of Dagger or Sabre (Journeyman Swords)."
 	subclass_stats = list(
 		STATKEY_INT = 1,
 		STATKEY_WIL = 2,
-		STATKEY_SPD = 2,
+		STATKEY_SPD = 1,
 	)
 	subclass_skills = list(
 		/datum/skill/misc/music		= SKILL_LEVEL_MASTER,
@@ -38,7 +38,7 @@
 	subclass_choices = list(
 		/datum/class_choice/maestro_instrument,
 		/datum/class_choice/maestro_genre,
-		/datum/class_choice/cantrip/maestro,
+		/datum/class_choice/maestro_weapon,
 	)
 
 /datum/outfit/job/roguetown/wretch/maestro/pre_equip(mob/living/carbon/human/H)
@@ -66,7 +66,7 @@
 
 	var/datum/inspiration/I = new /datum/inspiration(H)
 	I.grant_inspiration(H, bard_tier = BARD_T2)
-	I.allegro_enabled = TRUE // Allegro — every 5th landed rhythm restores energy
+	I.allegro_enabled = TRUE
 
 	if(H.mind)
 		H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/vicious_mockery)
@@ -118,16 +118,22 @@
 				/datum/skill/combat/unarmed = SKILL_LEVEL_EXPERT,
 				/datum/skill/combat/wrestling = SKILL_LEVEL_EXPERT,
 			),
-			"stats" = list(STATKEY_STR = 1),
 			"backpack_contents" = list(/obj/item/clothing/gloves/roguetown/knuckles = 1),
 			"beltl" = /obj/item/rogueweapon/katar,
 		),
 		"Chanter" = list(
 			"skills" = list(/datum/skill/magic/holy = SKILL_LEVEL_JOURNEYMAN),
+			"stats" = list(STATKEY_SPD = 1),
 		),
 		"Cipher" = list(
 			"traits" = list(TRAIT_ARCYNE),
 			"skills" = list(/datum/skill/magic/arcane = SKILL_LEVEL_JOURNEYMAN),
+			"spells" = list(
+				/datum/action/cooldown/spell/projectile/bolstering_note,
+				/datum/action/cooldown/spell/arcyne_forge,
+				/datum/action/cooldown/spell/conjure_instrument,
+			),
+			"stats" = list(STATKEY_SPD = 1),
 			"r_hand" = /obj/item/rogueweapon/spellbook,
 		),
 	)
@@ -151,4 +157,19 @@
 			var/datum/devotion/D = new /datum/devotion(H, H.patron)
 			D.grant_miracles(H, cleric_tier = CLERIC_T1, passive_gain = CLERIC_REGEN_WEAK, devotion_limit = CLERIC_REQ_1)
 		if("Cipher")
-			H.mind.setup_mage_aspects(list("mastery" = FALSE, "major" = 0, "minor" = 1, "utilities" = 8))
+			H.mind.setup_mage_aspects(list("mastery" = FALSE, "major" = 0, "minor" = 2, "utilities" = 8, "ward" = TRUE))
+
+/datum/class_choice/maestro_weapon
+	name = "Weapon"
+	requires = list("Genre" = list("Chanter", "Cipher"))
+	options = list(
+		"Dagger" = list(
+			"skills" = list(/datum/skill/combat/knives = SKILL_LEVEL_JOURNEYMAN),
+			"beltr" = /obj/item/rogueweapon/huntingknife/idagger/steel,
+		),
+		"Sabre" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_JOURNEYMAN),
+			"beltr" = /obj/item/rogueweapon/scabbard/sword,
+			"l_hand" = /obj/item/rogueweapon/sword/sabre,
+		),
+	)

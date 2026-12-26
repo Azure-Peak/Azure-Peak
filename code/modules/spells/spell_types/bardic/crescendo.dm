@@ -1,4 +1,4 @@
-// Crescendo - activated ability for T2 Bards after building 3 rhythm procs
+// Crescendo - activated ability for T2 Bards after building 2 rhythm procs
 // Primes the next melee strike to fire a cone effect based on the last rhythm type
 
 #define CRESCENDO_FILTER "crescendo_glow"
@@ -27,11 +27,11 @@
 /datum/action/cooldown/spell/crescendo
 	source_aspect = /datum/magic_aspect/pseudo/bardic
 	name = "Crescendo"
-	desc = "Prime your next melee strike to unleash a 3x3 blast based on your last rhythm. Build 3 rhythm procs to unlock.\n\n\
+	desc = "Prime your next melee strike to unleash a 3x3 blast based on your last rhythm. Build 2 rhythm activations to unlock.\n\n\
 	<b>Resonating:</b> Parry-bypassing brute damage.\n\
 	<b>Concussive:</b> Brute damage + knockback.\n\
 	<b>Frigid:</b> Applies frost stacks to slow/freezes.\n\
-	<b>Regenerating (T2 Bard only):</b> Heal-over-time on hit for your audience."
+	<b>Regenerating:</b> Heal-over-time on hit for your audience."
 	button_icon = 'icons/mob/actions/bardsongs.dmi'
 	button_icon_state = "crescendo"
 	spell_color = GLOW_COLOR_BARDIC
@@ -136,6 +136,9 @@
 	tracker.greater_stacks = 0
 	tracker.last_rhythm_type = RHYTHM_NONE
 	tracker.update_crescendo_button()
+
+	if(H.inspiration?.allegro_enabled)
+		INVOKE_ASYNC(H, TYPE_PROC_REF(/mob, energy_add), ALLEGRO_ENERGY)
 
 /// Crescendo window expired without hitting
 /datum/action/cooldown/spell/crescendo/proc/crescendo_fizzle()
