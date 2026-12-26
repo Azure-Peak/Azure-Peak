@@ -19,6 +19,7 @@ GLOBAL_LIST_INIT(dungeon_global_loot, list(
 // Each tincture is worth less than a single unique item so they'll come in a batch
 /datum/dungeon_loot_batch
 	var/amount = 1
+	var/allow_repeats = FALSE
 	var/list/loot = list()
 
 /datum/dungeon_loot_batch/tinctures
@@ -35,6 +36,13 @@ GLOBAL_LIST_INIT(dungeon_global_loot, list(
 		/obj/item/enchantmentscroll/superior/lockpicking = 1,
 		/obj/item/enchantmentscroll/superior/smithing = 1,
 		/obj/item/enchantmentscroll/implement/grand = 1,
+	)
+
+/datum/dungeon_loot_batch/reiver_slurbows
+	amount = DUNGEON_SLURBOW_BATCH
+	allow_repeats = TRUE
+	loot = list(
+		/obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/slurbow/dungeon_unique = 1,
 	)
 
 GLOBAL_LIST_INIT(dungeon_valuables, list(

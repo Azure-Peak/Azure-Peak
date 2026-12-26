@@ -367,9 +367,12 @@
 	if(ispath(reward_type, /datum/dungeon_loot_batch))
 		var/datum/dungeon_loot_batch/batch = new reward_type
 		var/list/picks = batch.loot.Copy()
-		for(var/i in 1 to min(batch.amount, length(picks)))
+		for(var/i in 1 to batch.amount)
+			if(!length(picks))
+				break
 			var/picked = pickweight(picks)
-			picks -= picked
+			if(!batch.allow_repeats)
+				picks -= picked
 			add_reward(picked)
 		qdel(batch)
 		return

@@ -1,4 +1,5 @@
 /obj/item/rogueweapon/contraption/steelprosthetic/sword_arm
+	desc = "A steel prosthetic arm that can hold an entire steel arming sword within. This is physically impossible, so it must be magick of the ancient empire!"
 	smeltresult = null
 	sellprice = DUNGEON_UNIQUE_SELLPRICE
 
@@ -16,6 +17,7 @@
 	user.put_in_hands(arm)
 
 /obj/item/bodypart/l_arm/prosthetic/steel/sword_arm
+	desc = "A steel prosthetic arm that can hold an entire steel arming sword within. This is physically impossible, so it must be magick of the ancient empire!"
 	held_weapon_type = /obj/item/rogueweapon/sword/arm_blade
 	smeltresult = null
 	sellprice = DUNGEON_UNIQUE_SELLPRICE
@@ -25,6 +27,7 @@
 	AddComponent(/datum/component/dungeon_unique, "is too famous")
 
 /obj/item/bodypart/r_arm/prosthetic/steel/sword_arm
+	desc = "A steel prosthetic arm that can hold an entire steel arming sword within. This is physically impossible, so it must be magick of the ancient empire!"
 	held_weapon_type = /obj/item/rogueweapon/sword/arm_blade
 	smeltresult = null
 	sellprice = DUNGEON_UNIQUE_SELLPRICE

@@ -59,6 +59,7 @@
 /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/dungeon_unique
 	name = "reiver's crossbow"
 	desc = "A specially modified crossbow made to hit harder and load faster, probably a prized possession of a bandit leader."
+	damfactor = 1.32
 	accfactor = 1.3
 	reloadtime = 30
 	smeltresult = null
@@ -71,7 +72,7 @@
 /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/slurbow/dungeon_unique
 	name = "reiver's slurbow"
 	desc = "A custom-modified slurbow made to hit much harder than the usual slurbow, with enchanted rune that enhance the force of any bolt coming out of it."
-	damfactor = 1.2
+	damfactor = 0.66
 	smeltresult = null
 	sellprice = DUNGEON_UNIQUE_SELLPRICE
 
