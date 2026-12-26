@@ -41,17 +41,20 @@
 	deathsight_message = "dank, moldy caverns flowing with foul water from a rotten swamp"
 
 /area/rogue/under/cave/mazedungeon
-	name = "Temple of the Shattered God"
-	loot_budget = LOOT_BUDGET_TEMPLE_SHATTERED
+	name = "Old Temple of the Ten"
+	loot_budget = LOOT_BUDGET_OLD_TEMPLE
 	icon_state = "under"
-	first_time_text = "TEMPLE OF THE SHATTERED GOD"
+	first_time_text = "OLD TEMPLE OF THE TEN"
 	droning_sound = 'sound/music/area/dungeon2.ogg'
 	droning_sound_dusk = null
 	droning_sound_night = null
 	ceiling_protected = TRUE
 	dungeon_area = TRUE
 	deathsight_message = "a dark cave where Abyssor's dream echoes"
-	detail_text = DETAIL_TEXT_TEMPLE_SHATTERED_GOD
+	detail_text = DETAIL_TEXT_OLD_TEMPLE
+
+/area/rogue/under/cave/mazedungeon/upper
+	loot_budget = LOOT_BUDGET_OLD_TEMPLE_UPPER
 
 /area/rogue/under/cave/orc_stronghold
 	name = "Orc Stronghold"
