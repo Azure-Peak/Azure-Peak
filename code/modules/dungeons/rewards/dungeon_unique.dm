@@ -2,11 +2,13 @@
 	dupe_mode = COMPONENT_DUPE_UNIQUE
 	var/unsellable_reason
 
-/datum/component/dungeon_unique/Initialize(unsellable_reason, glow_color = DUNGEON_UNIQUE_GLOW_GOLD)
+/datum/component/dungeon_unique/Initialize(unsellable_reason, glow_color = DUNGEON_UNIQUE_GLOW_GOLD, extra_desc)
 	if(!isobj(parent))
 		return COMPONENT_INCOMPATIBLE
 	src.unsellable_reason = unsellable_reason
 	var/obj/relic = parent
+	if(extra_desc)
+		relic.desc = "[relic.desc]</br>[extra_desc]"
 	if(isitem(relic))
 		var/obj/item/item = relic
 		item.is_important = TRUE

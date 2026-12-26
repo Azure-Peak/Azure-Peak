@@ -20,6 +20,9 @@
 /datum/dungeon_faction/orc_ruin/gronn
 	name = "Gronnic raiders"
 	faction_id = QUEST_FACTION_GRONNMAN
+	completion_pool = list(
+		/obj/item/rogueweapon/greataxe/steel/doublehead/dungeon_unique = 1,
+	)
 
 /obj/structure/winch/boss/orc_ruin
 

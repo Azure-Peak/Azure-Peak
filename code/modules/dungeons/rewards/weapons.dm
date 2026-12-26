@@ -55,3 +55,63 @@
 				return list("shrink" = 0.7 * GOBLIN_CLUB_SCALE,"sx" = 5,"sy" = -4,"nx" = -5,"ny" = -4,"wx" = -5,"wy" = -3,"ex" = 7,"ey" = -4,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0,"nturn" = -45,"sturn" = 45,"wturn" = -45,"eturn" = 45,"nflip" = 8,"sflip" = 0,"wflip" = 8,"eflip" = 0)
 			if("onbelt")
 				return list("shrink" = 0.45 * GOBLIN_CLUB_SCALE,"sx" = -2,"sy" = -5,"nx" = 4,"ny" = -5,"wx" = 0,"wy" = -5,"ex" = 2,"ey" = -5,"nturn" = 0,"sturn" = 0,"wturn" = 0,"eturn" = 0,"nflip" = 0,"sflip" = 0,"wflip" = 0,"eflip" = 0,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0)
+
+/obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/dungeon_unique
+	name = "reiver's crossbow"
+	desc = "A specially modified crossbow made to hit harder and load faster, probably a prized possession of a bandit leader."
+	accfactor = 1.3
+	reloadtime = 30
+	smeltresult = null
+	sellprice = DUNGEON_UNIQUE_SELLPRICE
+
+/obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/dungeon_unique/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/dungeon_unique, "is too famous")
+
+/obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/slurbow/dungeon_unique
+	name = "reiver's slurbow"
+	desc = "A custom-modified slurbow made to hit much harder than the usual slurbow, with enchanted rune that enhance the force of any bolt coming out of it."
+	damfactor = 1.2
+	smeltresult = null
+	sellprice = DUNGEON_UNIQUE_SELLPRICE
+
+/obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/slurbow/dungeon_unique/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/dungeon_unique, "is too famous")
+
+/obj/item/rogueweapon/pick/militia/steel/warpick/dungeon_unique
+	name = "warpick of Gundu Zirak"
+	desc = "A stronger, sturdier warpick that hits even harder than its ordinary counterpart."
+	force = 28
+	force_wielded = 33
+	max_blade_int = 240
+	max_integrity = 800
+	smeltresult = null
+	sellprice = DUNGEON_UNIQUE_SELLPRICE
+
+/obj/item/rogueweapon/pick/militia/steel/warpick/dungeon_unique/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/dungeon_unique, "is too famous")
+
+/obj/item/rogueweapon/shield/tower/metal/dwarf/dungeon_unique
+	name = "shield of Gundu Zirak"
+	desc = "A dwarven war shield of exceptional craftsmanship and durability."
+	max_integrity = 450
+	smeltresult = null
+	sellprice = DUNGEON_UNIQUE_SELLPRICE
+
+/obj/item/rogueweapon/shield/tower/metal/dwarf/dungeon_unique/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/dungeon_unique, "is too famous")
+
+/obj/item/rogueweapon/greataxe/steel/doublehead/dungeon_unique
+	name = "manheaver"
+	force = 18
+	force_wielded = 38
+	wdefense = 4
+	smeltresult = null
+	sellprice = DUNGEON_UNIQUE_SELLPRICE
+
+/obj/item/rogueweapon/greataxe/steel/doublehead/dungeon_unique/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/dungeon_unique, "is too famous", extra_desc = "Perfectly suited for heaving a man in half.")

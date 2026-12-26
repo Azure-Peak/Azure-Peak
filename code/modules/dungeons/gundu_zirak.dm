@@ -15,4 +15,6 @@
 	)
 	completion_pool = list(
 		/obj/item/clothing/suit/roguetown/armor/plate/full/bronze/dungeon_unique = 1,
+		/obj/item/rogueweapon/pick/militia/steel/warpick/dungeon_unique = 1,
+		/obj/item/rogueweapon/shield/tower/metal/dwarf/dungeon_unique = 1,
 	)
