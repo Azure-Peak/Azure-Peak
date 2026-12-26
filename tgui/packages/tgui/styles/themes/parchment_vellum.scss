@@ -1,6 +1,12 @@
 @use 'parchment_base' as *;
 
 .theme-parchment-vellum:root {
+  --p-tint-min: 0.45;
+  --p-tint-max: 0.45;
+  --p-nav-depth: 8%;
+  --p-nav-strength: 50%;
+  --p-nav-ink: var(--p-ink);
+
   @include parchment-skin(
     (
       'bg': #f4e7c6,

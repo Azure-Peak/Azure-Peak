@@ -1,6 +1,12 @@
 @use 'parchment_base' as *;
 
 .theme-parchment:root {
+  --p-tint-min: 0.37;
+  --p-tint-max: 0.37;
+  --p-nav-depth: 12%;
+  --p-nav-strength: 55%;
+  --p-nav-ink: var(--p-ink);
+
   @include parchment-skin(
     (
       'bg': #cdb98c,

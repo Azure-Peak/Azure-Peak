@@ -1,6 +1,9 @@
 @use 'parchment_base' as *;
 
 .theme-parchment-leatherbound:root {
+  --p-tint-min: 0.75;
+  --p-tint-max: 0.75;
+
   @include parchment-skin(
     (
       'bg': #332a1f,

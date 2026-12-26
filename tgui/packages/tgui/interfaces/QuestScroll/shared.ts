@@ -1,6 +1,8 @@
 import type { CSSProperties } from 'react';
 import type { BooleanLike } from 'tgui-core/react';
 
+import { SERIF } from '../common/parchment';
+
 export type QuestScrollData = {
   empty?: BooleanLike;
   title?: string;
@@ -95,7 +97,7 @@ export const capitalize = (s: string) =>
 
 export const parchment: CSSProperties = {
   color: 'var(--p-ink)',
-  fontFamily: "'Lora', Georgia, serif",
+  fontFamily: SERIF,
   padding: '24px 28px',
   minHeight: '100%',
   boxSizing: 'border-box',
