@@ -15,6 +15,8 @@
 	completion_pool = list(
 		/obj/item/rogueweapon/stoneaxe/battle/dungeon_unique = 1,
 		/obj/item/clothing/head/roguetown/helmet/bascinet/atgervi/gronn/dungeon_unique = 1,
+		/obj/item/rogueweapon/mace/goden/steel/boulder = 1,
+		/obj/item/quiver/sling/enlarged_pebbles = 1,
 	)
 
 /datum/dungeon_faction/orc_stronghold/gronn

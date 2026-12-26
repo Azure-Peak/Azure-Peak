@@ -258,3 +258,73 @@
 		var/goblin_type = picks[i]
 		var/mob/living/goblin = new goblin_type(spawn_turfs[(i - 1) % length(spawn_turfs) + 1])
 		goblin.mark_contract_spawned()
+
+/obj/item/clothing/mask/cigarette/rollie/zigar/infinite
+	name = "infinite zigar"
+	sellprice = DUNGEON_UNIQUE_SELLPRICE
+
+/obj/item/clothing/mask/cigarette/rollie/zigar/infinite/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/dungeon_unique, "is too famous")
+
+/obj/item/clothing/mask/cigarette/rollie/zigar/infinite/process()
+	smoketime = initial(smoketime)
+	if(reagents.total_volume < reagents.maximum_volume)
+		reagents.clear_reagents()
+		reagents.add_reagent_list(list_reagents)
+	return ..()
+
+/obj/item/clothing/mask/cigarette/rollie/zigar/infinite/attack_self(mob/user)
+	if(lit)
+		extinguish()
+		return
+	return ..()
+
+/obj/item/quiver/mechanized/bow/goblin_king
+	name = "rain of the goblin king"
+	endless_ammo_type = /obj/item/ammo_casing/caseless/rogue/arrow/stone
+	smeltresult = null
+	sellprice = DUNGEON_UNIQUE_SELLPRICE
+
+/obj/item/quiver/mechanized/bow/goblin_king/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/dungeon_unique, "is too famous")
+
+/obj/item/quiver/mechanized/bow/plenty
+	name = "quiver of plenty"
+	endless_ammo_type = /obj/item/ammo_casing/caseless/rogue/arrow/iron/conjured
+	endless_ammo_conjured = TRUE
+	smeltresult = null
+	sellprice = DUNGEON_UNIQUE_SELLPRICE
+
+/obj/item/quiver/mechanized/bow/plenty/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/dungeon_unique, "is too famous")
+
+/obj/item/quiver/sling/enlarged_pebbles
+	name = "bag of enlarged pebbles"
+	endless_ammo_type = /obj/item/ammo_casing/caseless/rogue/sling_bullet/heavy_sling_bullet/conjured
+	endless_ammo_conjured = TRUE
+	sellprice = DUNGEON_UNIQUE_SELLPRICE
+
+/obj/item/quiver/sling/enlarged_pebbles/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/dungeon_unique, "is too famous")
+
+/obj/item/storage/backpack/rogue/backpack/loot_gobblen
+	name = "backpack of the loot gobblen"
+	component_type = /datum/component/storage/concrete/roguetown/backpack/loot
+	sellprice = DUNGEON_UNIQUE_SELLPRICE
+
+/obj/item/storage/backpack/rogue/backpack/loot_gobblen/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/dungeon_unique, "is too famous")
+
+/obj/item/storage/backpack/rogue/satchel/loot_gobblen
+	name = "satchel of the loot gobblen"
+	component_type = /datum/component/storage/concrete/roguetown/satchel/loot
+	sellprice = DUNGEON_UNIQUE_SELLPRICE
+
+/obj/item/storage/backpack/rogue/satchel/loot_gobblen/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/dungeon_unique, "is too famous")

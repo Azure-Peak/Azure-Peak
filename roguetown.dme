@@ -2108,6 +2108,7 @@
 #include "code\modules\dungeons\rewards\dungeon_unique.dm"
 #include "code\modules\dungeons\rewards\global_loot.dm"
 #include "code\modules\dungeons\rewards\prosthetics.dm"
+#include "code\modules\dungeons\rewards\returning_weapon.dm"
 #include "code\modules\dungeons\rewards\utility.dm"
 #include "code\modules\dungeons\rewards\weapons.dm"
 #include "code\modules\economy\regions\economic_region.dm"

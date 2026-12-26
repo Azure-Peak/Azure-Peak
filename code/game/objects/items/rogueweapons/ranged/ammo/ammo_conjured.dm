@@ -32,6 +32,22 @@
 	QDEL_NULL(dropped)
 	return
 
+/obj/item/ammo_casing/caseless/rogue/sling_bullet/heavy_sling_bullet/conjured
+	name = "phantasmal heavy sling bullet"
+	color = GLOW_COLOR_ARCANE
+	projectile_type = /obj/projectile/bullet/reusable/sling_bullet/heavy_sling_bullet/conjured
+
+/obj/projectile/bullet/reusable/sling_bullet/heavy_sling_bullet/conjured
+	color = GLOW_COLOR_ARCANE
+
+/obj/projectile/bullet/reusable/sling_bullet/heavy_sling_bullet/conjured/on_hit(atom/target)
+	. = ..()
+	QDEL_NULL(dropped)
+
+/obj/projectile/bullet/reusable/sling_bullet/heavy_sling_bullet/conjured/handle_drop()
+	QDEL_NULL(dropped)
+	return
+
 /obj/item/quiver/bolt/conjured
 	name = "phantasmal quiver"
 	desc = "A shimmering quiver of conjured bolts."

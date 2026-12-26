@@ -1,5 +1,5 @@
 // Global Loot are utilities / towner designed items that can spawn in addition to dungeon themed gears or loot
-GLOBAL_LIST_INIT(dungeon_global_loot, list(
+GLOBAL_LIST_INIT(dungeon_global_utilities, list(
 	/obj/structure/haybale/abundance = 1,
 	/obj/item/needle/infinity = 1,
 	/obj/item/rogueweapon/hammer/steel/malum = 1,
@@ -13,7 +13,20 @@ GLOBAL_LIST_INIT(dungeon_global_loot, list(
 	/obj/item/nightsoil_pot = 1,
 	/obj/item/fishingrod/alwyn = 1,
 	/obj/item/cooking/pan/blacksteel/holding = 3,
+	/obj/item/clothing/mask/cigarette/rollie/zigar/infinite = 1,
+	/obj/item/storage/backpack/rogue/backpack/loot_gobblen = 1,
+	/obj/item/storage/backpack/rogue/satchel/loot_gobblen = 1,
 	/datum/dungeon_loot_batch/tinctures = 1,
+))
+
+GLOBAL_LIST_INIT(dungeon_global_weapons, list(
+	/obj/item/ammo_casing/caseless/rogue/javelin/steel/returning = 1,
+	/obj/item/rogueweapon/huntingknife/throwingknife/steel/returning = 1,
+	/obj/item/rogueweapon/stoneaxe/hurlbat/returning = 1,
+	/obj/item/rogueweapon/mace/maul/grand/siege_hammer = 1,
+	/obj/item/rogueweapon/woodstaff/implement/grand/melee_magi = 1,
+	/obj/item/quiver/mechanized/bow/goblin_king = 1,
+	/obj/item/quiver/mechanized/bow/plenty = 1,
 ))
 
 // Each tincture is worth less than a single unique item so they'll come in a batch

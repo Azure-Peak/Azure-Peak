@@ -106,3 +106,109 @@
 /obj/item/rogueweapon/greataxe/steel/doublehead/dungeon_unique/ComponentInitialize()
 	. = ..()
 	AddComponent(/datum/component/dungeon_unique, "is too famous", extra_desc = "Perfectly suited for heaving a man in half.")
+
+/obj/item/ammo_casing/caseless/rogue/javelin/steel/returning
+	name = "javelin of return"
+	desc = "A steel javelin that is enchanted to return to the thrower after being thrown."
+	max_integrity = 300
+	sellprice = DUNGEON_UNIQUE_SELLPRICE
+
+/obj/item/ammo_casing/caseless/rogue/javelin/steel/returning/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/dungeon_unique, "is too famous")
+	AddComponent(/datum/component/returning_weapon)
+
+/obj/item/rogueweapon/huntingknife/throwingknife/steel/returning
+	name = "tossblade of return"
+	desc = "A steel tossblade that is enchanted to return to the thrower after being thrown."
+	max_integrity = 300
+	sellprice = DUNGEON_UNIQUE_SELLPRICE
+
+/obj/item/rogueweapon/huntingknife/throwingknife/steel/returning/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/dungeon_unique, "is too famous")
+	AddComponent(/datum/component/returning_weapon)
+
+/obj/item/rogueweapon/stoneaxe/hurlbat/returning
+	name = "hurlbat of return"
+	desc = "A steel hurlbat that is enchanted to return to the thrower after being thrown."
+	max_integrity = 300
+	smeltresult = null
+	sellprice = DUNGEON_UNIQUE_SELLPRICE
+
+/obj/item/rogueweapon/stoneaxe/hurlbat/returning/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/dungeon_unique, "is too famous")
+	AddComponent(/datum/component/returning_weapon)
+
+/obj/item/rogueweapon/mace/goden/steel/boulder
+	name = "boulder of the Berserker"
+	desc = "SMASH."
+	icon = 'icons/roguetown/items/natural.dmi'
+	icon_state = "stonebig1"
+	pixel_x = 0
+	pixel_y = 0
+	inhand_x_dimension = 32
+	inhand_y_dimension = 32
+	bigboy = FALSE
+	gripsprite = FALSE
+	force = 15
+	force_wielded = 37
+	minstr = 13
+	max_integrity = 500
+	smeltresult = null
+	sellprice = DUNGEON_UNIQUE_SELLPRICE
+
+/obj/item/rogueweapon/mace/goden/steel/boulder/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/dungeon_unique, "is too famous")
+
+/obj/item/rogueweapon/mace/goden/steel/boulder/getonmobprop(tag)
+	. = ..()
+	if(tag)
+		switch(tag)
+			if("gen")
+				return list("shrink" = 0.6 * BOULDER_MACE_SCALE,"sx" = -8,"sy" = -4,"nx" = 8,"ny" = -4,"wx" = -5,"wy" = -4,"ex" = 5,"ey" = -4,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0,"nturn" = 0,"sturn" = 0,"wturn" = 0,"eturn" = 0,"nflip" = 0,"sflip" = 0,"wflip" = 0,"eflip" = 0)
+			if("wielded")
+				return list("shrink" = BOULDER_MACE_SCALE,"sx" = 0,"sy" = -2,"nx" = 0,"ny" = -2,"wx" = -7,"wy" = -2,"ex" = 7,"ey" = -2,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 1,"nturn" = 0,"sturn" = 0,"wturn" = 0,"eturn" = 0,"nflip" = 0,"sflip" = 0,"wflip" = 0,"eflip" = 0)
+
+/obj/item/rogueweapon/mace/maul/grand/siege_hammer
+	name = "Festungsmauerzertrümmerungshammer"
+	desc = "It means fortress wall-breaking hammer in Grenzelhoftian. And is obviously a serious and usable name."
+	force_wielded = 35
+	gripped_intents = list(/datum/intent/mace/smash/crush/demolish, /datum/intent/mace/strike/grand)
+	demolish_percent = SIEGE_HAMMER_DEMOLISH_PERCENT
+	max_integrity = 900
+	smeltresult = null
+	sellprice = DUNGEON_UNIQUE_SELLPRICE
+
+/obj/item/rogueweapon/mace/maul/grand/siege_hammer/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/dungeon_unique, "is too famous")
+
+/obj/item/rogueweapon/stoneaxe/battle/hornwulf/aspirant
+	name = "axe of the Aspirant"
+	desc = "A vicious, two-handed long axe for those who aspires to kill their way to divinity."
+	force = 22
+	force_wielded = 37
+	max_blade_int = 450
+	wdefense = 5
+	smeltresult = null
+	sellprice = DUNGEON_UNIQUE_SELLPRICE
+
+/obj/item/rogueweapon/stoneaxe/battle/hornwulf/aspirant/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/dungeon_unique, "is too famous")
+
+/obj/item/rogueweapon/woodstaff/implement/grand/melee_magi
+	name = "grand staff of the melee magi"
+	desc = "A reinforced grand staff that is able to hit someone from two paces away."
+	base_implement_name = null
+	implement_upgradable = FALSE
+	gripped_intents = list(/datum/intent/spear/bash/ranged/quarterstaff, /datum/intent/spear/thrust/quarterstaff, /datum/intent/mace/smash/wood/ranged)
+	smeltresult = null
+	sellprice = DUNGEON_UNIQUE_SELLPRICE
+
+/obj/item/rogueweapon/woodstaff/implement/grand/melee_magi/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/dungeon_unique, "is too famous", DUNGEON_UNIQUE_GLOW_PURPLE)
