@@ -176,7 +176,7 @@
 	icon_state = "chronobolt"
 	damage = 15
 	damage_type = BRUTE
-	flag = "peircing"
+	flag = "piercing"
 	nodamage = FALSE
 	expose_caster_on_deflect = TRUE
 	armor_penetration = PEN_BSTEEL
