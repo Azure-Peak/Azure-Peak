@@ -4037,7 +4037,6 @@
 "aKH" = (
 /obj/structure/closet/crate/chest/dungeon,
 /obj/machinery/light/rogue/campfire/fireplace,
-/obj/item/ingot/bronze,
 /turf/open/floor/rogue/church,
 /area/rogue/under/cave/orcdungeon)
 "aKI" = (
@@ -102634,9 +102633,8 @@
 /turf/open/floor/rogue/cobble,
 /area/rogue/outdoors/town/roofs/keep)
 "rgv" = (
-/obj/structure/closet/crate/chest/neu_fancy,
 /obj/machinery/light/rogue/campfire/fireplace,
-/obj/effect/spawner/lootdrop/general_loot_hi/x3,
+/obj/structure/closet/crate/chest/dungeon,
 /turf/open/floor/rogue/church,
 /area/rogue/under/cave/orcdungeon)
 "rgw" = (
