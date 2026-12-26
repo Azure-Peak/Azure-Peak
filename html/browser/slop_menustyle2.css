@@ -8,7 +8,10 @@ body {
 }
 
 #top_handwriting {
-	font-family: "Jacquarda Bastarda 9", serif;
+	/* [NEW-DAWN-EDIT] - FONTS */
+	/* font-family: "Jacquarda Bastarda 9", serif; */ /* NEW-DAWN-EDIT - ORIGINAL */
+	font-family: "New Dawn Title", "New Dawn Body", Georgia, serif;
+	/* [/NEW-DAWN-EDIT] */
 	font-weight: 400;
 	font-style: normal;
 	font-size: 32px;
@@ -37,7 +40,10 @@ img.ninetysskull{
 
 a.vagrant:link, a.vagrant:visited, a.vagrant:active, .linkOn, .linkOff
 {
-	font-family: "VT323", monospace;
+	/* [NEW-DAWN-EDIT] - FONTS */
+	/* font-family: "VT323", monospace; */ /* NEW-DAWN-EDIT - ORIGINAL */
+	font-family: "New Dawn Body", Georgia, serif;
+	/* [/NEW-DAWN-EDIT] */
 	font-weight: 400;
 	font-style: normal;
 	font-size: 24px;
@@ -64,7 +70,10 @@ a.vagrant:hover img.ninetysskull {
 }
 
 a.bottom_buttons, a.bottom_buttons:link, a.bottom_buttons:visited, a.bottom_buttons:active {
-	font-family: "Jacquarda Bastarda 9", serif;
+	/* [NEW-DAWN-EDIT] - FONTS */
+	/* font-family: "Jacquarda Bastarda 9", serif; */ /* NEW-DAWN-EDIT - ORIGINAL */
+	font-family: "New Dawn Title", "New Dawn Body", Georgia, serif;
+	/* [/NEW-DAWN-EDIT] */
 	font-weight: 400;
 	font-style: normal;
 	font-size: 24px;
@@ -86,7 +95,10 @@ a.bottom_buttons:hover
 }
 
 a.mo_bottom_buttons, a.mo_bottom_buttons:link, a.mo_bottom_buttons:visited, a.mo_bottom_buttons:active {
-	font-family: "VT323", monospace;
+	/* [NEW-DAWN-EDIT] - FONTS */
+	/* font-family: "VT323", monospace; */ /* NEW-DAWN-EDIT - ORIGINAL */
+	font-family: "New Dawn Body", Georgia, serif;
+	/* [/NEW-DAWN-EDIT] */
 	font-weight: 400;
 	font-style: normal;
 	font-size: 20px;
@@ -108,7 +120,10 @@ a.mo_bottom_buttons:hover
 }
 
 .bottom_button_cost {
-	font-family: "Silkscreen", sans-serif;
+	/* [NEW-DAWN-EDIT] - FONTS */
+	/* font-family: "Silkscreen", sans-serif; */ /* NEW-DAWN-EDIT - ORIGINAL */
+	font-family: "New Dawn Body", Georgia, serif;
+	/* [/NEW-DAWN-EDIT] */
 	font-weight: 400;
 	font-style: normal;
 	font-size: 12px;
@@ -117,7 +132,10 @@ a.mo_bottom_buttons:hover
 
 
 a.class_desc_YES_LINK, a.class_desc_YES_LINK:link, a.class_desc_YES_LINK:visited, a.class_desc_YES_LINK:active {
-	font-family: "Jacquarda Bastarda 9", serif;
+	/* [NEW-DAWN-EDIT] - FONTS */
+	/* font-family: "Jacquarda Bastarda 9", serif; */ /* NEW-DAWN-EDIT - ORIGINAL */
+	font-family: "New Dawn Title", "New Dawn Body", Georgia, serif;
+	/* [/NEW-DAWN-EDIT] */
 	font-weight: 400;
 	font-style: normal;
 	font-size: 24px;
@@ -152,7 +170,10 @@ a.class_desc_YES_LINK:hover
 }
 
 .title_shit {
-	font-family: "VT323", monospace;
+	/* [NEW-DAWN-EDIT] - FONTS */
+	/* font-family: "VT323", monospace; */ /* NEW-DAWN-EDIT - ORIGINAL */
+	font-family: "New Dawn Body", Georgia, serif;
+	/* [/NEW-DAWN-EDIT] */
 	font-weight: 400;
 	font-style: normal;
 	font-size: 26px;
@@ -160,14 +181,20 @@ a.class_desc_YES_LINK:hover
 }
 
 .post_title_shit{
-	font-family: "Silkscreen", sans-serif;
+	/* [NEW-DAWN-EDIT] - FONTS */
+	/* font-family: "Silkscreen", sans-serif; */ /* NEW-DAWN-EDIT - ORIGINAL */
+	font-family: "New Dawn Body", Georgia, serif;
+	/* [/NEW-DAWN-EDIT] */
 	font-weight: 400;
 	font-style: normal;
 	color: #ffffff;
 }
 
 .subclassorz{
-    font-family: "VT323", monospace;
+    /* [NEW-DAWN-EDIT] - FONTS */
+    /* font-family: "VT323", monospace; */ /* NEW-DAWN-EDIT - ORIGINAL */
+    font-family: "New Dawn Body", Georgia, serif;
+    /* [/NEW-DAWN-EDIT] */
     font-weight: 400;
     font-style: normal;
     font-size: 26px;
@@ -175,7 +202,10 @@ a.class_desc_YES_LINK:hover
 }
 
 .subclass_title{
-	font-family: "Silkscreen", sans-serif;
+	/* [NEW-DAWN-EDIT] - FONTS */
+	/* font-family: "Silkscreen", sans-serif; */ /* NEW-DAWN-EDIT - ORIGINAL */
+	font-family: "New Dawn Body", Georgia, serif;
+	/* [/NEW-DAWN-EDIT] */
 	font-weight: 400;
 	font-style: normal;
 	color: #fdf4c5;
@@ -206,7 +236,10 @@ a.class_desc_YES_LINK:hover
 .class_dropdown {
     margin: 1px 0;
 	text-align: center; 
-    font-family: 'VT323', monospace;
+    /* [NEW-DAWN-EDIT] - FONTS */
+    /* font-family: 'VT323', monospace; */ /* NEW-DAWN-EDIT - ORIGINAL */
+    font-family: "New Dawn Body", Georgia, serif;
+    /* [/NEW-DAWN-EDIT] */
     color: #e5e6cc;
 }
 

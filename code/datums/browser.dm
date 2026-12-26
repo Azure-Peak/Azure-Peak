@@ -92,6 +92,9 @@
 	var/datum/asset/simple/namespaced/common/common_asset = get_asset_datum(/datum/asset/simple/namespaced/common)
 	var/list/new_head_content = list()
 	new_head_content += "<link rel='stylesheet' type='text/css' href='[common_asset.get_url_mappings()["common.css"]]'>"
+	// [NEW-DAWN-ADD] - FONTS
+	new_head_content += new_dawn_font_css(user)
+	// [/NEW-DAWN-ADD]
 	for(var/file in stylesheets)
 		new_head_content += "<link rel='stylesheet' type='text/css' href='[SSassets.transport.get_asset_url(file)]'>"
 

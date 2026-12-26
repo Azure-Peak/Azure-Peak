@@ -4027,4 +4027,5 @@
 #include "modular\piercing\piercings.dm"
 #include "modular\piercing\supply.dm"
 #include "modular\ze_genesis_call\genesis_call.dm"
+#include "modular_new_dawn\code\modules\asset_cache\browser_fonts.dm"
 // END_INCLUDE

@@ -15,6 +15,9 @@
 @include meta.load-css('~tgui-core/styles/all-atomic.scss');
 @include meta.load-css('~tgui-core/styles/all-themes.scss');
 
+// [NEW-DAWN-ADD] - FONTS
+@include meta.load-css('~newdawn/styles/fonts.scss');
+// [/NEW-DAWN-ADD]
 // Themes
 @include meta.load-css('./themes/azure_default.scss');
 @include meta.load-css('./themes/azure_ascendant.scss');

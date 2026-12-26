@@ -139,7 +139,10 @@ export const WaxSeal = (props: WaxSealProps) => {
       ) : (
         <text
           fill={palette.glyph}
-          fontFamily='"Lora", Georgia, serif'
+          // [NEW-DAWN-EDIT] - FONTS
+          // fontFamily='"Lora", Georgia, serif' // NEW-DAWN-EDIT - ORIGINAL
+          fontFamily='"New Dawn Text", Georgia, serif'
+          // [/NEW-DAWN-EDIT]
           fontSize="30"
           fontWeight="700"
           stroke={palette.detail}

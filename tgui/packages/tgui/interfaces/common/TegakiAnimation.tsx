@@ -1,4 +1,7 @@
-import { type ReactNode, useEffect, useState } from 'react';
+// [NEW-DAWN-EDIT] - FONTS
+// import { type ReactNode, useEffect, useState } from 'react'; // NEW-DAWN-EDIT - ORIGINAL
+import { Children, type ReactNode, useEffect, useState } from 'react';
+// [/NEW-DAWN-EDIT]
 import {
   createBundle,
   type TegakiBundle,
@@ -29,6 +32,11 @@ export type TegakiAnimationProps = { height: number } & Pick<
   'time' | 'children' | 'style'
 >;
 
+// [NEW-DAWN-ADD] - FONTS
+const hasCyrillic = (children: ReactNode) =>
+  /[\u0400-\u04FF]/.test(Children.toArray(children).join(''));
+// [/NEW-DAWN-ADD]
+
 export const TegakiAnimation = (props: TegakiAnimationProps) => {
   const { height } = props;
   const [font, setFont] = useState<undefined | null | TegakiBundle>(undefined);
@@ -42,10 +50,16 @@ export const TegakiAnimation = (props: TegakiAnimationProps) => {
   let inner: ReactNode;
   if (font === undefined) {
     inner = null;
-  } else if (font === null) {
+    // [NEW-DAWN-EDIT] - FONTS
+    // } else if (font === null) { // NEW-DAWN-EDIT - ORIGINAL
+  } else if (font === null || hasCyrillic(props.children)) {
+    // [/NEW-DAWN-EDIT]
     inner = (
       <Box
-        fontFamily="MedievalSharp"
+        // [NEW-DAWN-EDIT] - FONTS
+        // fontFamily="MedievalSharp" // NEW-DAWN-EDIT - ORIGINAL
+        fontFamily="New Dawn Title"
+        // [/NEW-DAWN-EDIT]
         style={{
           animation: 'fadeIn 5s',
           ...props.style,

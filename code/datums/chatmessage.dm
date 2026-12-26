@@ -132,7 +132,10 @@
 	// BYOND Bug #2563917
 	// Construct text
 	var/static/regex/html_metachars = new(@"&[A-Za-z]{1,7};", "g")
-	var/complete_text = "<span class='center maptext [extra_classes.Join(" ")]' style='color: [tgt_color]; font-size:[font_size]pt; font-family:\"Pterra\"; -dm-text-outline:1px #000;'>[text]</span>"
+	// [NEW-DAWN-EDIT] - FONTS
+	// var/complete_text = "<span class='center maptext [extra_classes.Join(" ")]' style='color: [tgt_color]; font-size:[font_size]pt; font-family:\"Pterra\"; -dm-text-outline:1px #000;'>[text]</span>" // NEW-DAWN-EDIT - ORIGINAL
+	var/complete_text = "<span class='center maptext [extra_classes.Join(" ")]' style='color: [tgt_color]; font-size:[font_size]pt; font-family:\"New Dawn Body\"; -dm-text-outline:1px #000;'>[text]</span>"
+	// [/NEW-DAWN-EDIT]
 
 	var/mheight
 	WXH_TO_HEIGHT(owned_by.MeasureText(complete_text, null, CHAT_MESSAGE_WIDTH), mheight)

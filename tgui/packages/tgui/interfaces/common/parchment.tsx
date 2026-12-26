@@ -22,7 +22,10 @@ export const BUTTON_BG = 'var(--p-button-bg)';
 export const TITLE = 'var(--p-title)';
 export const TITLE_FONT = 'var(--p-title-font)';
 
-export const SERIF = '"Lora", Georgia, serif';
+// [NEW-DAWN-EDIT] - FONTS
+// export const SERIF = '"Lora", Georgia, serif'; // NEW-DAWN-EDIT - ORIGINAL
+export const SERIF = '"New Dawn Text", Georgia, serif';
+// [/NEW-DAWN-EDIT]
 
 export const pageStyle: CSSProperties = {
   position: 'relative',

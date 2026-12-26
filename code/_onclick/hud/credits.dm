@@ -72,10 +72,16 @@
 		if(credit_data["vc"])
 			voicecolor = credit_data["vc"]
 	icon_state = credited
+	// [NEW-DAWN-EDIT] - FONTS
+	// maptext = {"<span style='vertical-align:top; text-align:center; // NEW-DAWN-EDIT - ORIGINAL
+	// 			color: [voicecolor]; font-size: 100%; // NEW-DAWN-EDIT - ORIGINAL
+	// 			text-shadow: 1px 1px 2px black, 0 0 1em black, 0 0 0.2em black; // NEW-DAWN-EDIT - ORIGINAL
+	// 			font-family: "Pterra";'>[credited] the [credited_title]</span>"} // NEW-DAWN-EDIT - ORIGINAL
 	maptext = {"<span style='vertical-align:top; text-align:center;
 				color: [voicecolor]; font-size: 100%;
 				text-shadow: 1px 1px 2px black, 0 0 1em black, 0 0 0.2em black;
-				font-family: "Pterra";'>[credited] the [credited_title]</span>"}
+				font-family: "New Dawn Body";'>[credited] the [credited_title]</span>"}
+	// [/NEW-DAWN-EDIT]
 	creditee = credited
 	maptext_x = -32
 	maptext_y = 8

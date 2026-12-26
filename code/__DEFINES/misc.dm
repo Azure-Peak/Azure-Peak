@@ -139,10 +139,16 @@
 // Used by NewsCaster and NewsPaper.
 // Used by Modular Computers
 #define PEN_FONT "Verdana"
-#define FOUNTAIN_PEN_FONT "Segoe Script"
+// [NEW-DAWN-EDIT] - FONTS
+// #define FOUNTAIN_PEN_FONT "Segoe Script" // NEW-DAWN-EDIT - ORIGINAL
+#define FOUNTAIN_PEN_FONT "New Dawn Quill, Segoe Script"
+// [/NEW-DAWN-EDIT]
 #define CRAYON_FONT "Comic Sans MS"
 #define PRINTER_FONT "Times New Roman"
-#define SIGNFONT "Vladimir Script, Gabriola"
+// [NEW-DAWN-EDIT] - FONTS
+// #define SIGNFONT "Vladimir Script, Gabriola" // NEW-DAWN-EDIT - ORIGINAL
+#define SIGNFONT "New Dawn Signature, Gabriola"
+// [/NEW-DAWN-EDIT]
 
 #define RESIZE_DEFAULT_SIZE 1
 

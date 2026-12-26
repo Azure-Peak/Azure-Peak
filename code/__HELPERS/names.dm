@@ -49,12 +49,21 @@ GLOBAL_VAR(command_name)
 	GLOB.station_name = newname
 
 #ifdef ROGUEWORLD
-	world.name = "AZURE PEAK"
+	// [NEW-DAWN-EDIT] - REBRAND
+	// world.name = "AZURE PEAK" // NEW-DAWN-EDIT - ORIGINAL
+	world.name = "NEW DAWN"
+	// [/NEW-DAWN-EDIT]
 #else
-	world.name = "AZURE PEAK"
+	// [NEW-DAWN-EDIT] - REBRAND
+	// world.name = "AZURE PEAK" // NEW-DAWN-EDIT - ORIGINAL
+	world.name = "NEW DAWN"
+	// [/NEW-DAWN-EDIT]
 #endif
 #ifdef TESTSERVER
-	world.name = "AZURE PEAK (TESTING)"
+	// [NEW-DAWN-EDIT] - REBRAND
+	// world.name = "AZURE PEAK (TESTING)" // NEW-DAWN-EDIT - ORIGINAL
+	world.name = "NEW DAWN (TESTING)"
+	// [/NEW-DAWN-EDIT]
 #endif
 
 

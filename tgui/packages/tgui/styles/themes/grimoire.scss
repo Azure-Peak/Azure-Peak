@@ -37,7 +37,10 @@
   }
 
   .TitleBar__title {
-    font-family: 'Lora', Georgia, serif;
+    // [NEW-DAWN-EDIT] - FONTS
+    // font-family: 'Lora', Georgia, serif; // NEW-DAWN-EDIT - ORIGINAL
+    font-family: 'New Dawn Text', Georgia, serif;
+    // [/NEW-DAWN-EDIT]
     color: rgba(200, 170, 100, 0.4);
     font-size: 13px;
     letter-spacing: 3px;

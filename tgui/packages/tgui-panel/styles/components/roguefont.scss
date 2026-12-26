@@ -1,96 +1,84 @@
-@font-face {
-  font-family: 'Pterra';
-  src: url('~roguefont/pterra.ttf');
-}
+// [NEW-DAWN-EDIT] - FONTS
+@use 'sass:meta';
 
-// Pterra has no emoji and its .notdef is blank, which hides them when fallback fails (Wine).
-@font-face {
-  font-family: 'Pterra';
-  src: local('Segoe UI Emoji'), url('~roguefont/noto/notocoloremoji.ttf');
-  unicode-range: U+200D, U+FE0F, U+1F000-1FAFF;
-}
-
-@font-face {
-  font-family: 'Dauphin';
-  src: url('~roguefont/languages/elf.ttf') format('truetype');
-}
-
-@font-face {
-  font-family: 'MasonAlternate';
-  src: url('~roguefont/languages/dwarf.ttf');
-}
-
-@font-face {
-  font-family: 'Furqan';
-  src: url('~roguefont/languages/celestial.ttf');
-}
-
-@font-face {
-  font-family: 'Furqan';
-  src: url('~roguefont/languages/raneshi.ttf');
-}
-
-@font-face {
-  font-family: 'Xaphan';
-  src: url('~roguefont/languages/hell.ttf');
-}
-
-@font-face {
-  font-family: 'FriskyVampire';
-  src: url('~roguefont/languages/undead.ttf');
-}
-
-@font-face {
-  font-family: 'Thief by The Riddler';
-  src: url('~roguefont/languages/orc.ttf');
-}
-
-@font-face {
-  font-family: 'Kingthings Petrock';
-  src: url('~roguefont/languages/draconic.ttf');
-}
-
-@font-face {
-  font-family: 'Emperialisme';
-  src: url('~roguefont/languages/grenzelhoftian.ttf');
-}
-
-@font-face {
-  font-family: 'Yuji Boku';
-  src: url('~roguefont/languages/kazengunese.ttf');
-}
-
-@font-face {
-  font-family: 'ZCOOL XiaoWei';
-  src: url('~roguefont/languages/lingyuese.ttf');
-}
-
-@font-face {
-	font-family: "Evil Bible";
-	src: url('~roguefont/languages/undercommon.ttf');
-}
-
-@font-face {
-  font-family: 'ArkansasDB';
-  src: url('~roguefont/languages/otavan.ttf');
-}
-
-@font-face {
-  font-family: 'BaggageMasterText79 ttcon';
-  src: url('~roguefont/languages/oldazure.ttf');
-}
-
-@font-face {
-  font-family: 'Feronia';
-  src: url('~roguefont/languages/etruscan.ttf');
-}
-
-@font-face {
-  font-family: 'Jorvik Informal';
-  src: url('~roguefont/languages/gronnic.ttf');
-}
-
-@font-face {
-  font-family: 'Romeodn';
-  src: url('~roguefont/languages/aavnic.ttf');
-}
+// @font-face { // NEW-DAWN-EDIT - ORIGINAL
+//   font-family: 'Pterra'; // NEW-DAWN-EDIT - ORIGINAL
+//   src: url('~roguefont/pterra.ttf'); // NEW-DAWN-EDIT - ORIGINAL
+// } // NEW-DAWN-EDIT - ORIGINAL
+// // Pterra has no emoji and its .notdef is blank, which hides them when fallback fails (Wine). // NEW-DAWN-EDIT - ORIGINAL
+// @font-face { // NEW-DAWN-EDIT - ORIGINAL
+//   font-family: 'Pterra'; // NEW-DAWN-EDIT - ORIGINAL
+//   src: local('Segoe UI Emoji'), url('~roguefont/noto/notocoloremoji.ttf'); // NEW-DAWN-EDIT - ORIGINAL
+//   unicode-range: U+200D, U+FE0F, U+1F000-1FAFF; // NEW-DAWN-EDIT - ORIGINAL
+// } // NEW-DAWN-EDIT - ORIGINAL
+// @font-face { // NEW-DAWN-EDIT - ORIGINAL
+//   font-family: 'Dauphin'; // NEW-DAWN-EDIT - ORIGINAL
+//   src: url('~roguefont/languages/elf.ttf') format('truetype'); // NEW-DAWN-EDIT - ORIGINAL
+// } // NEW-DAWN-EDIT - ORIGINAL
+// @font-face { // NEW-DAWN-EDIT - ORIGINAL
+//   font-family: 'MasonAlternate'; // NEW-DAWN-EDIT - ORIGINAL
+//   src: url('~roguefont/languages/dwarf.ttf'); // NEW-DAWN-EDIT - ORIGINAL
+// } // NEW-DAWN-EDIT - ORIGINAL
+// @font-face { // NEW-DAWN-EDIT - ORIGINAL
+//   font-family: 'Furqan'; // NEW-DAWN-EDIT - ORIGINAL
+//   src: url('~roguefont/languages/celestial.ttf'); // NEW-DAWN-EDIT - ORIGINAL
+// } // NEW-DAWN-EDIT - ORIGINAL
+// @font-face { // NEW-DAWN-EDIT - ORIGINAL
+//   font-family: 'Furqan'; // NEW-DAWN-EDIT - ORIGINAL
+//   src: url('~roguefont/languages/raneshi.ttf'); // NEW-DAWN-EDIT - ORIGINAL
+// } // NEW-DAWN-EDIT - ORIGINAL
+// @font-face { // NEW-DAWN-EDIT - ORIGINAL
+//   font-family: 'Xaphan'; // NEW-DAWN-EDIT - ORIGINAL
+//   src: url('~roguefont/languages/hell.ttf'); // NEW-DAWN-EDIT - ORIGINAL
+// } // NEW-DAWN-EDIT - ORIGINAL
+// @font-face { // NEW-DAWN-EDIT - ORIGINAL
+//   font-family: 'FriskyVampire'; // NEW-DAWN-EDIT - ORIGINAL
+//   src: url('~roguefont/languages/undead.ttf'); // NEW-DAWN-EDIT - ORIGINAL
+// } // NEW-DAWN-EDIT - ORIGINAL
+// @font-face { // NEW-DAWN-EDIT - ORIGINAL
+//   font-family: 'Thief by The Riddler'; // NEW-DAWN-EDIT - ORIGINAL
+//   src: url('~roguefont/languages/orc.ttf'); // NEW-DAWN-EDIT - ORIGINAL
+// } // NEW-DAWN-EDIT - ORIGINAL
+// @font-face { // NEW-DAWN-EDIT - ORIGINAL
+//   font-family: 'Kingthings Petrock'; // NEW-DAWN-EDIT - ORIGINAL
+//   src: url('~roguefont/languages/draconic.ttf'); // NEW-DAWN-EDIT - ORIGINAL
+// } // NEW-DAWN-EDIT - ORIGINAL
+// @font-face { // NEW-DAWN-EDIT - ORIGINAL
+//   font-family: 'Emperialisme'; // NEW-DAWN-EDIT - ORIGINAL
+//   src: url('~roguefont/languages/grenzelhoftian.ttf'); // NEW-DAWN-EDIT - ORIGINAL
+// } // NEW-DAWN-EDIT - ORIGINAL
+// @font-face { // NEW-DAWN-EDIT - ORIGINAL
+//   font-family: 'Yuji Boku'; // NEW-DAWN-EDIT - ORIGINAL
+//   src: url('~roguefont/languages/kazengunese.ttf'); // NEW-DAWN-EDIT - ORIGINAL
+// } // NEW-DAWN-EDIT - ORIGINAL
+// @font-face { // NEW-DAWN-EDIT - ORIGINAL
+//   font-family: 'ZCOOL XiaoWei'; // NEW-DAWN-EDIT - ORIGINAL
+//   src: url('~roguefont/languages/lingyuese.ttf'); // NEW-DAWN-EDIT - ORIGINAL
+// } // NEW-DAWN-EDIT - ORIGINAL
+// @font-face { // NEW-DAWN-EDIT - ORIGINAL
+// 	font-family: "Evil Bible"; // NEW-DAWN-EDIT - ORIGINAL
+// 	src: url('~roguefont/languages/undercommon.ttf'); // NEW-DAWN-EDIT - ORIGINAL
+// } // NEW-DAWN-EDIT - ORIGINAL
+// @font-face { // NEW-DAWN-EDIT - ORIGINAL
+//   font-family: 'ArkansasDB'; // NEW-DAWN-EDIT - ORIGINAL
+//   src: url('~roguefont/languages/otavan.ttf'); // NEW-DAWN-EDIT - ORIGINAL
+// } // NEW-DAWN-EDIT - ORIGINAL
+// @font-face { // NEW-DAWN-EDIT - ORIGINAL
+//   font-family: 'BaggageMasterText79 ttcon'; // NEW-DAWN-EDIT - ORIGINAL
+//   src: url('~roguefont/languages/oldazure.ttf'); // NEW-DAWN-EDIT - ORIGINAL
+// } // NEW-DAWN-EDIT - ORIGINAL
+// @font-face { // NEW-DAWN-EDIT - ORIGINAL
+//   font-family: 'Feronia'; // NEW-DAWN-EDIT - ORIGINAL
+//   src: url('~roguefont/languages/etruscan.ttf'); // NEW-DAWN-EDIT - ORIGINAL
+// } // NEW-DAWN-EDIT - ORIGINAL
+// @font-face { // NEW-DAWN-EDIT - ORIGINAL
+//   font-family: 'Jorvik Informal'; // NEW-DAWN-EDIT - ORIGINAL
+//   src: url('~roguefont/languages/gronnic.ttf'); // NEW-DAWN-EDIT - ORIGINAL
+// } // NEW-DAWN-EDIT - ORIGINAL
+// @font-face { // NEW-DAWN-EDIT - ORIGINAL
+//   font-family: 'Romeodn'; // NEW-DAWN-EDIT - ORIGINAL
+//   src: url('~roguefont/languages/aavnic.ttf'); // NEW-DAWN-EDIT - ORIGINAL
+// } // NEW-DAWN-EDIT - ORIGINAL
+@include meta.load-css('~newdawn/styles/fonts.scss');
+@include meta.load-css('~newdawn/styles/language_fonts.scss');
+// [/NEW-DAWN-EDIT]

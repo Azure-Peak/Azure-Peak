@@ -26,7 +26,10 @@
   );
 
   --tooltip-background: var(--color-base);
-  --font-family: 'Lora', Georgia, serif;
+  // [NEW-DAWN-EDIT] - FONTS
+  // --font-family: 'Lora', Georgia, serif; // NEW-DAWN-EDIT - ORIGINAL
+  --font-family: 'New Dawn Text', Georgia, serif;
+  // [/NEW-DAWN-EDIT]
 
   --p-font-tiny: 12px;
   --p-font-small: 12px;
@@ -36,7 +39,10 @@
   --p-font-head: 15px;
 
   --p-title: #58180d;
-  --p-title-font: 'MedievalSharp', Georgia, serif;
+  // [NEW-DAWN-EDIT] - FONTS
+  // --p-title-font: 'MedievalSharp', Georgia, serif; // NEW-DAWN-EDIT - ORIGINAL
+  --p-title-font: 'New Dawn Title', 'New Dawn Body', Georgia, serif;
+  // [/NEW-DAWN-EDIT]
 
   --p-bg: #c2ad7c;
   --p-bg-deep: #a8915f;

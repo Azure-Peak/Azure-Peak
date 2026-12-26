@@ -37,11 +37,16 @@
 			<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"/>
 			<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
 			<style>
-				@import url('https://fonts.googleapis.com/css2?family=Aclonica&display=swap');
-				@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
-				@import url('https://fonts.googleapis.com/css2?family=Nosifer&display=swap');
-				@import url('https://fonts.googleapis.com/css2?family=Jersey+25&display=swap');
+				/* \[NEW-DAWN-EDIT\] - FONTS */
+				/* @import url('https://fonts.googleapis.com/css2?family=Aclonica&display=swap'); */ /* NEW-DAWN-EDIT - ORIGINAL */
+				/* @import url('https://fonts.googleapis.com/css2?family=VT323&display=swap'); */ /* NEW-DAWN-EDIT - ORIGINAL */
+				/* @import url('https://fonts.googleapis.com/css2?family=Nosifer&display=swap'); */ /* NEW-DAWN-EDIT - ORIGINAL */
+				/* @import url('https://fonts.googleapis.com/css2?family=Jersey+25&display=swap'); */ /* NEW-DAWN-EDIT - ORIGINAL */
+				/* \[/NEW-DAWN-EDIT\] */
 			</style>
+			<!-- \[NEW-DAWN-ADD\] - FONTS -->
+			[new_dawn_font_css(linked_client)]
+			<!-- \[/NEW-DAWN-ADD\] -->
 			<link rel='stylesheet' type='text/css' href='slop_menustyle3.css'>
 		</head>
 	"}

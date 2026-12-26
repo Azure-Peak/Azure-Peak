@@ -229,10 +229,16 @@ GLOBAL_VAR_INIT(date_override_offset, 0)
 		mind.areas_entered += dedup_key
 		var/atom/movable/screen/area_text/T = new()
 		client.screen += T
+		// [NEW-DAWN-EDIT] - FONTS
+		// T.maptext = {"<span style='vertical-align:top; text-align:center; // NEW-DAWN-EDIT - ORIGINAL
+		// 			color: #7c5b10; font-size: 150%; // NEW-DAWN-EDIT - ORIGINAL
+		// 			text-shadow: 1px 1px 2px black, 0 0 1em black, 0 0 0.2em black; // NEW-DAWN-EDIT - ORIGINAL
+		// 			font-family: "Nosfer", "Pterra";'>[text_to_show]</span>"} // NEW-DAWN-EDIT - ORIGINAL
 		T.maptext = {"<span style='vertical-align:top; text-align:center;
 					color: #7c5b10; font-size: 150%;
 					text-shadow: 1px 1px 2px black, 0 0 1em black, 0 0 0.2em black;
-					font-family: "Nosfer", "Pterra";'>[text_to_show]</span>"}
+					font-family: "New Dawn Title", "New Dawn Body";'>[text_to_show]</span>"}
+		// [/NEW-DAWN-EDIT]
 		T.maptext_width = 205
 		T.maptext_height = 209
 		T.maptext_x = 12

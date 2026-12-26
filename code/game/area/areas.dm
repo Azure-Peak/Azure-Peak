@@ -405,10 +405,16 @@ GLOBAL_LIST_EMPTY(teleportlocs)
 	mind.areas_entered += A.first_time_text
 	var/atom/movable/screen/area_text/T = new()
 	client.screen += T
+	// [NEW-DAWN-EDIT] - FONTS
+	// T.maptext = {"<span style='vertical-align:top; text-align:center; // NEW-DAWN-EDIT - ORIGINAL
+	// 			color: #820000; font-size: 300%; // NEW-DAWN-EDIT - ORIGINAL
+	// 			text-shadow: 1px 1px 2px black, 0 0 1em black, 0 0 0.2em black; // NEW-DAWN-EDIT - ORIGINAL
+	// 			font-family: "Blackmoor LET", "Pterra";'>[A.first_time_text]</span>"} // NEW-DAWN-EDIT - ORIGINAL
 	T.maptext = {"<span style='vertical-align:top; text-align:center;
 				color: #820000; font-size: 300%;
 				text-shadow: 1px 1px 2px black, 0 0 1em black, 0 0 0.2em black;
-				font-family: "Blackmoor LET", "Pterra";'>[A.first_time_text]</span>"}
+				font-family: "New Dawn Title", "New Dawn Body";'>[A.first_time_text]</span>"}
+	// [/NEW-DAWN-EDIT]
 	T.maptext_width = 205
 	T.maptext_height = 209
 	T.maptext_x = 12

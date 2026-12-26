@@ -76,7 +76,10 @@ a#triumph_close_button:hover{
 	border-bottom: 1px solid rgb(128, 103, 81);
 	border-right: 1px solid rgb(106, 83, 65);
 	vertical-align: top;
-	font-family: "Aclonica", sans-serif;
+	/* [NEW-DAWN-EDIT] - FONTS */
+	/* font-family: "Aclonica", sans-serif; */ /* NEW-DAWN-EDIT - ORIGINAL */
+	font-family: "New Dawn Body", Georgia, serif;
+	/* [/NEW-DAWN-EDIT] */
 	font-weight: 400;
 	font-style: normal;
 	font-size: 22px;
@@ -89,7 +92,10 @@ a#triumph_close_button:hover{
 	padding: 0.1em 0.25em;
 	border-bottom: 1px solid rgb(128, 103, 81);
 	vertical-align: top;
-	font-family: "Aclonica", sans-serif;
+	/* [NEW-DAWN-EDIT] - FONTS */
+	/* font-family: "Aclonica", sans-serif; */ /* NEW-DAWN-EDIT - ORIGINAL */
+	font-family: "New Dawn Body", Georgia, serif;
+	/* [/NEW-DAWN-EDIT] */
 	font-weight: 400;
 	font-style: normal;
 	font-size: 22px;
@@ -108,7 +114,10 @@ a#triumph_close_button:hover{
 }
 
 .triumph_cost_wrapper {
-	font-family: "Nosifer", sans-serif;
+	/* [NEW-DAWN-EDIT] - FONTS */
+	/* font-family: "Nosifer", sans-serif; */ /* NEW-DAWN-EDIT - ORIGINAL */
+	font-family: "New Dawn Title", "New Dawn Body", Georgia, serif;
+	/* [/NEW-DAWN-EDIT] */
 	font-weight: 400;
 	font-style: normal;
 	font-size:24px;
@@ -131,7 +140,10 @@ a#triumph_close_button:hover{
 
 
 a.triumph_text_buy, a.triumph_text_buy:link, a.triumph_text_buy:visited, a.triumph_text_buy:active {
-	font-family: "Jersey 25", sans-serif;
+	/* [NEW-DAWN-EDIT] - FONTS */
+	/* font-family: "Jersey 25", sans-serif; */ /* NEW-DAWN-EDIT - ORIGINAL */
+	font-family: "New Dawn Body", Georgia, serif;
+	/* [/NEW-DAWN-EDIT] */
 	font-weight: 400;
 	font-style: normal;
 	font-size: 22px;
@@ -227,7 +239,10 @@ a.triumph_categories_selected, a.triumph_categories_selected:link, a.triumph_cat
 
 a.triumph_numbers_normal, a.triumph_numbers_normal:link, a.triumph_numbers_normal:visited, a.triumph_numbers_normal:active,
 a.triumph_numbers_selected, a.triumph_numbers_selected:link, a.triumph_numbers_selected:visited, a.triumph_numbers_selected:active {
-	font-family: "VT323", monospace;
+	/* [NEW-DAWN-EDIT] - FONTS */
+	/* font-family: "VT323", monospace; */ /* NEW-DAWN-EDIT - ORIGINAL */
+	font-family: "New Dawn Body", Georgia, serif;
+	/* [/NEW-DAWN-EDIT] */
 	font-weight: 400;
 	font-style: normal;
 	font-size: 32px;

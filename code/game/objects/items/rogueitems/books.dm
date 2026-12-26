@@ -781,9 +781,14 @@
 	if(!user.can_read(src))
 		return
 	if(in_range(user, src) || isobserver(user))
+		// [NEW-DAWN-EDIT] - FONTS
+		// var/dat = {"<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01 Transitional//EN\" \"http://www.w3.org/TR/html4/loose.dtd\"> // NEW-DAWN-EDIT - ORIGINAL
+		// 	<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><style type=\"text/css\"> // NEW-DAWN-EDIT - ORIGINAL
+		// 			body { background-image:url('book.png');background-repeat: repeat; }</style></head><body scroll=yes>"} // NEW-DAWN-EDIT - ORIGINAL
 		var/dat = {"<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01 Transitional//EN\" \"http://www.w3.org/TR/html4/loose.dtd\">
-			<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><style type=\"text/css\">
+			<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8">[new_dawn_font_css(user, "New Dawn Text")]<style type=\"text/css\">
 					body { background-image:url('book.png');background-repeat: repeat; }</style></head><body scroll=yes>"}
+		// [/NEW-DAWN-EDIT]
 		for(var/I in page_texts)
 			dat += "<p>[user.read_langs(I)]</p>"
 		dat += "<br>"

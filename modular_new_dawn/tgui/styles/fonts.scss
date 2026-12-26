@@ -1,0 +1,59 @@
+@font-face {
+  font-family: 'New Dawn Body';
+  src: url('~newdawnfont/body/newdawn_body.ttf');
+}
+
+@font-face {
+  font-family: 'New Dawn Body';
+  src: url('~newdawnfont/body/newdawn_body_bold.ttf');
+  font-weight: bold;
+}
+
+@font-face {
+  font-family: 'New Dawn Body';
+  src: url('~newdawnfont/body/newdawn_body_italic.ttf');
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'New Dawn Text';
+  src: url('~newdawnfont/text/newdawn_text.ttf');
+}
+
+@font-face {
+  font-family: 'New Dawn Text';
+  src: url('~newdawnfont/text/newdawn_text_bold.ttf');
+  font-weight: bold;
+}
+
+@font-face {
+  font-family: 'New Dawn Text';
+  src: url('~newdawnfont/text/newdawn_text_italic.ttf');
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'New Dawn Title';
+  src: url('~newdawnfont/title/newdawn_title.ttf');
+}
+
+@font-face {
+  font-family: 'New Dawn Quill';
+  src: url('~newdawnfont/quill/newdawn_quill.ttf');
+}
+
+@font-face {
+  font-family: 'New Dawn Signature';
+  src: url('~newdawnfont/signature/newdawn_signature.ttf');
+}
+
+@font-face {
+  font-family: 'New Dawn Cant';
+  src: url('~newdawnfont/cant/newdawn_cant.ttf');
+}
+
+@font-face {
+  font-family: 'New Dawn Body';
+  src: local('Segoe UI Emoji'), url('~roguefont/noto/notocoloremoji.ttf');
+  unicode-range: U+200D, U+FE0F, U+1F000-1FAFF;
+}

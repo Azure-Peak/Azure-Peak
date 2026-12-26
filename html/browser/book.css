@@ -1,6 +1,9 @@
 body
 {
-	font-family: Pterra, TrueType;
+	/* [NEW-DAWN-EDIT] - FONTS */
+	/* font-family: Pterra, TrueType; */ /* NEW-DAWN-EDIT - ORIGINAL */
+	font-family: "New Dawn Body", Georgia, serif;
+	/* [/NEW-DAWN-EDIT] */
 	background-image: url('html/book.png');
 	background-repeat: repeat;
 	padding: 0;

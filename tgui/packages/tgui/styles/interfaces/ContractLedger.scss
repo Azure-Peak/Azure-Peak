@@ -5,7 +5,10 @@
   display: flex;
   flex-direction: column;
   height: 100%;
-  font-family: 'Lora', Georgia, serif;
+  // [NEW-DAWN-EDIT] - FONTS
+  // font-family: 'Lora', Georgia, serif; // NEW-DAWN-EDIT - ORIGINAL
+  font-family: 'New Dawn Text', Georgia, serif;
+  // [/NEW-DAWN-EDIT]
 }
 
 .ContractLedger__Header {
@@ -300,7 +303,10 @@
 
 // Wax-seal sign button
 .ContractLedger__SignButton {
-  font-family: 'Lora', Georgia, serif;
+  // [NEW-DAWN-EDIT] - FONTS
+  // font-family: 'Lora', Georgia, serif; // NEW-DAWN-EDIT - ORIGINAL
+  font-family: 'New Dawn Text', Georgia, serif;
+  // [/NEW-DAWN-EDIT]
   font-weight: bold;
   font-size: 0.85em;
   text-transform: uppercase;
@@ -473,7 +479,10 @@
 .ContractLedger__InnkeeperSelect {
   flex: 1;
   min-width: 0;
-  font-family: 'Lora', Georgia, serif;
+  // [NEW-DAWN-EDIT] - FONTS
+  // font-family: 'Lora', Georgia, serif; // NEW-DAWN-EDIT - ORIGINAL
+  font-family: 'New Dawn Text', Georgia, serif;
+  // [/NEW-DAWN-EDIT]
   font-size: 0.95em;
   color: hsl(28, 52%, 20%);
   background-color: hsla(46, 44%, 96%, 0.9);

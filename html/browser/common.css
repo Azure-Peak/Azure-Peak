@@ -1,6 +1,9 @@
 body
 {
-	font-family: Pterra, TrueType;
+	/* [NEW-DAWN-EDIT] - FONTS */
+	/* font-family: Pterra, TrueType; */ /* NEW-DAWN-EDIT - ORIGINAL */
+	font-family: "New Dawn Body", Georgia, serif;
+	/* [/NEW-DAWN-EDIT] */
 	padding: 0;
 	margin: 0;
 	background-color: #000000;
@@ -17,7 +20,10 @@ hr
 
 a, button, a:link, a:visited, a:active, .linkOn, .linkOff
 {
-	font-family: Pterra, TrueType;
+	/* [NEW-DAWN-EDIT] - FONTS */
+	/* font-family: Pterra, TrueType; */ /* NEW-DAWN-EDIT - ORIGINAL */
+	font-family: "New Dawn Body", Georgia, serif;
+	/* [/NEW-DAWN-EDIT] */
 	color: #7b5353;
 	text-decoration: none;
 	background: #000000;
@@ -100,7 +106,10 @@ img, a img
 
 h1, h2, h3, h4, h5, h6
 {
-	font-family: Pterra, TrueType;
+	/* [NEW-DAWN-EDIT] - FONTS */
+	/* font-family: Pterra, TrueType; */ /* NEW-DAWN-EDIT - ORIGINAL */
+	font-family: "New Dawn Body", Georgia, serif;
+	/* [/NEW-DAWN-EDIT] */
 	margin: 0;
 	padding: 16px 0 8px 0;
 	color: #ae3636;
@@ -135,7 +144,10 @@ h4
 
 .uiTitle
 {
-	font-family: Nosfer, TrueType;
+	/* [NEW-DAWN-EDIT] - FONTS */
+	/* font-family: Nosfer, TrueType; */ /* NEW-DAWN-EDIT - ORIGINAL */
+	font-family: "New Dawn Title", "New Dawn Body", Georgia, serif;
+	/* [/NEW-DAWN-EDIT] */
 	clear: both;
 	padding: 6px 8px 6px 8px;
 	border-bottom: 2px solid #161616;
@@ -155,7 +167,10 @@ h4
 {
 	clear: both;
 	padding: 8px;
-	font-family: Pterra, TrueType;
+	/* [NEW-DAWN-EDIT] - FONTS */
+	/* font-family: Pterra, TrueType; */ /* NEW-DAWN-EDIT - ORIGINAL */
+	font-family: "New Dawn Body", Georgia, serif;
+	/* [/NEW-DAWN-EDIT] */
 }
 
 .good

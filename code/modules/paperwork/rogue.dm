@@ -82,9 +82,14 @@
 
 /obj/item/paper/scroll/proc/ghost_browse_read(mob/user)
 	user << browse_rsc('html/book.png')
+	// [NEW-DAWN-EDIT] - FONTS
+	// var/dat = {"<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01 Transitional//EN\" \"http://www.w3.org/TR/html4/loose.dtd\"> // NEW-DAWN-EDIT - ORIGINAL
+	// 	<html><head><style type=\"text/css\"> // NEW-DAWN-EDIT - ORIGINAL
+	// 	body { background-image:url('book.png');background-repeat: repeat; }</style></head><body scroll=yes>"} // NEW-DAWN-EDIT - ORIGINAL
 	var/dat = {"<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01 Transitional//EN\" \"http://www.w3.org/TR/html4/loose.dtd\">
-		<html><head><style type=\"text/css\">
+		<html><head><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\">[new_dawn_font_css(user, "New Dawn Text")]<style type=\"text/css\">
 		body { background-image:url('book.png');background-repeat: repeat; }</style></head><body scroll=yes>"}
+	// [/NEW-DAWN-EDIT]
 	dat += info
 	dat += "<br>"
 	dat += "<a href='?src=[REF(src)];close=1' style='position:absolute;right:50px'>Close</a>"
@@ -498,14 +503,20 @@
 /obj/item/paper/scroll/sell_price_changes/proc/rebuild_info()
 	info = null
 	info += "<div style='vertical-align:top'>"
-	info += "<h2 style='color:#06080F;font-family:\"Segoe Script\"'>Purchasing Prices</h2>"
+	// [NEW-DAWN-EDIT] - FONTS
+	// info += "<h2 style='color:#06080F;font-family:\"Segoe Script\"'>Purchasing Prices</h2>" // NEW-DAWN-EDIT - ORIGINAL
+	info += "<h2 style='color:#06080F;font-family:[FOUNTAIN_PEN_FONT]'>Purchasing Prices</h2>"
+	// [/NEW-DAWN-EDIT]
 	info += "<hr/>"
 
 	if(sell_prices.len)
 		info += "<ul>"
 		for(var/atom/type_path as anything in sell_prices)
 			var/list/prices = sell_prices[type_path]
-			info += "<li style='color:#06080F;font-size:9px;font-family:\"Segoe Script\"'>[initial(type_path.name)] [prices[1]] > [prices[2]] mammons</li><br/>"
+			// [NEW-DAWN-EDIT] - FONTS
+			// info += "<li style='color:#06080F;font-size:9px;font-family:\"Segoe Script\"'>[initial(type_path.name)] [prices[1]] > [prices[2]] mammons</li><br/>" // NEW-DAWN-EDIT - ORIGINAL
+			info += "<li style='color:#06080F;font-size:9px;font-family:[FOUNTAIN_PEN_FONT]'>[initial(type_path.name)] [prices[1]] > [prices[2]] mammons</li><br/>"
+			// [/NEW-DAWN-EDIT]
 		info += "</ul>"
 
 	info += "<br/></font>"

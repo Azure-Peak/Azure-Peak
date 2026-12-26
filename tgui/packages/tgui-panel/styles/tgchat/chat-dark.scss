@@ -76,7 +76,10 @@ body {
   overflow-y: scroll;
   color: #c9c1ba;
   font-size: 19px;
-  font-family: 'Pterra';
+  // [NEW-DAWN-EDIT] - FONTS
+  // font-family: 'Pterra'; // NEW-DAWN-EDIT - ORIGINAL
+  font-family: 'New Dawn Body', Georgia, serif;
+  // [/NEW-DAWN-EDIT]
   text-shadow:
     -1px -1px 0 #000,
     1px -1px 0 #000,
@@ -91,13 +94,19 @@ h4,
 h5,
 h6 {
   color: #c9c1ba;
-  font-family: Pterra;
+  // [NEW-DAWN-EDIT] - FONTS
+  // font-family: Pterra; // NEW-DAWN-EDIT - ORIGINAL
+  font-family: 'New Dawn Body', Georgia, serif;
+  // [/NEW-DAWN-EDIT]
 }
 
 em {
   font-style: normal;
   font-weight: bold;
-  font-family: Pterra;
+  // [NEW-DAWN-EDIT] - FONTS
+  // font-family: Pterra; // NEW-DAWN-EDIT - ORIGINAL
+  font-family: 'New Dawn Body', Georgia, serif;
+  // [/NEW-DAWN-EDIT]
 }
 
 a:link {
@@ -107,7 +116,10 @@ a:link {
 
 .motd {
   color: #638500;
-  font-family: Pterra;
+  // [NEW-DAWN-EDIT] - FONTS
+  // font-family: Pterra; // NEW-DAWN-EDIT - ORIGINAL
+  font-family: 'New Dawn Body', Georgia, serif;
+  // [/NEW-DAWN-EDIT]
 }
 .motd h1,
 .motd h2,
@@ -128,7 +140,10 @@ a:link {
 h1.alert,
 h2.alert {
   color: #c9c1ba;
-  font-family: Pterra, TrueType;
+  // [NEW-DAWN-EDIT] - FONTS
+  // font-family: Pterra, TrueType; // NEW-DAWN-EDIT - ORIGINAL
+  font-family: 'New Dawn Body', Georgia, serif;
+  // [/NEW-DAWN-EDIT]
 }
 .italic,
 .italics {
@@ -146,7 +161,10 @@ h2.alert {
 .ooc {
   color: #c5c5c5;
   font-weight: bold;
-  font-family: Pterra;
+  // [NEW-DAWN-EDIT] - FONTS
+  // font-family: Pterra; // NEW-DAWN-EDIT - ORIGINAL
+  font-family: 'New Dawn Body', Georgia, serif;
+  // [/NEW-DAWN-EDIT]
 }
 
 .adminsay {
@@ -163,7 +181,10 @@ h2.alert {
 }
 
 .say {
-  font-family: Pterra;
+  // [NEW-DAWN-EDIT] - FONTS
+  // font-family: Pterra; // NEW-DAWN-EDIT - ORIGINAL
+  font-family: 'New Dawn Body', Georgia, serif;
+  // [/NEW-DAWN-EDIT]
 }
 
 .deadsay {
@@ -459,96 +480,181 @@ h2.alert {
   font-family: 'Comic Sans MS', cursive, sans-serif;
 }
 .papyrus {
-  font-family: 'Papyrus', cursive, sans-serif;
+  // [NEW-DAWN-EDIT] - FONTS
+  // font-family: 'Papyrus', cursive, sans-serif; // NEW-DAWN-EDIT - ORIGINAL
+  font-family: 'New Dawn Cant', 'Papyrus', cursive;
+  // [/NEW-DAWN-EDIT]
 }
 .robot {
   font-family: 'Courier New', cursive, sans-serif;
 }
 
+// [NEW-DAWN-EDIT] - FONTS
+// .human { // NEW-DAWN-EDIT - ORIGINAL
+//   font-family: 'Honoka Mincho', 'Pterra'; // NEW-DAWN-EDIT - ORIGINAL
+// } // NEW-DAWN-EDIT - ORIGINAL
+// .elf { // NEW-DAWN-EDIT - ORIGINAL
+//   font-family: 'Dauphin', cursive, 'Pterra'; // NEW-DAWN-EDIT - ORIGINAL
+// } // NEW-DAWN-EDIT - ORIGINAL
+// .oldazure { // NEW-DAWN-EDIT - ORIGINAL
+//   font-family: 'BaggageMasterText79 ttcon', 'Pterra'; // NEW-DAWN-EDIT - ORIGINAL
+//   font-size: 110%; // NEW-DAWN-EDIT - ORIGINAL
+// } // NEW-DAWN-EDIT - ORIGINAL
+// .dwarf { // NEW-DAWN-EDIT - ORIGINAL
+//   font-family: 'MasonAlternate', 'Pterra'; // NEW-DAWN-EDIT - ORIGINAL
+// } // NEW-DAWN-EDIT - ORIGINAL
+// .sandspeak { // NEW-DAWN-EDIT - ORIGINAL
+//   font-family: 'Furqan', 'Pterra'; // NEW-DAWN-EDIT - ORIGINAL
+// } // NEW-DAWN-EDIT - ORIGINAL
+// .delf { // NEW-DAWN-EDIT - ORIGINAL
+//   font-family: 'Dauphin', cursive, 'Pterra'; // NEW-DAWN-EDIT - ORIGINAL
+//   font-style: italic; // NEW-DAWN-EDIT - ORIGINAL
+// } // NEW-DAWN-EDIT - ORIGINAL
+// .hellspeak { // NEW-DAWN-EDIT - ORIGINAL
+//   font-family: 'Xaphan', 'Pterra'; // NEW-DAWN-EDIT - ORIGINAL
+//   font-size: 110%; // NEW-DAWN-EDIT - ORIGINAL
+// } // NEW-DAWN-EDIT - ORIGINAL
+// .undead { // NEW-DAWN-EDIT - ORIGINAL
+//   font-family: 'FriskyVampire', 'Pterra'; // NEW-DAWN-EDIT - ORIGINAL
+// } // NEW-DAWN-EDIT - ORIGINAL
+// .orc { // NEW-DAWN-EDIT - ORIGINAL
+//   font-family: 'Thief by The Riddler', Pterra; // NEW-DAWN-EDIT - ORIGINAL
+// } // NEW-DAWN-EDIT - ORIGINAL
+// .beast { // NEW-DAWN-EDIT - ORIGINAL
+//   font-family: 'Thief by The Riddler', Pterra; // NEW-DAWN-EDIT - ORIGINAL
+// } // NEW-DAWN-EDIT - ORIGINAL
+// .reptile { // NEW-DAWN-EDIT - ORIGINAL
+//   font-family: 'Kingthings Petrock', Pterra; // NEW-DAWN-EDIT - ORIGINAL
+//   font-size: 120%; // NEW-DAWN-EDIT - ORIGINAL
+// } // NEW-DAWN-EDIT - ORIGINAL
+// .grenzelhoftian { // NEW-DAWN-EDIT - ORIGINAL
+//   font-family: 'Emperialisme', 'Pterra'; // NEW-DAWN-EDIT - ORIGINAL
+//   font-size: 120%; // NEW-DAWN-EDIT - ORIGINAL
+// } // NEW-DAWN-EDIT - ORIGINAL
+// .kazengunese { // NEW-DAWN-EDIT - ORIGINAL
+//   font-family: 'Yuji Boku', Pterra; // NEW-DAWN-EDIT - ORIGINAL
+// } // NEW-DAWN-EDIT - ORIGINAL
+// .lingyuese { // NEW-DAWN-EDIT - ORIGINAL
+//   font-family: 'ZCOOL XiaoWei', Pterra; // NEW-DAWN-EDIT - ORIGINAL
+// } // NEW-DAWN-EDIT - ORIGINAL
+// .undercommon { // NEW-DAWN-EDIT - ORIGINAL
+//   font-family: 'Evil Bible', Pterra; // NEW-DAWN-EDIT - ORIGINAL
+//   font-size: 100%; // NEW-DAWN-EDIT - ORIGINAL
+// } // NEW-DAWN-EDIT - ORIGINAL
+// .orc { // NEW-DAWN-EDIT - ORIGINAL
+//   font-family: 'Thief by The Riddler', 'Pterra'; // NEW-DAWN-EDIT - ORIGINAL
+// } // NEW-DAWN-EDIT - ORIGINAL
+// .beast { // NEW-DAWN-EDIT - ORIGINAL
+//   font-family: 'Thief by The Riddler', 'Pterra'; // NEW-DAWN-EDIT - ORIGINAL
+// } // NEW-DAWN-EDIT - ORIGINAL
+// .reptile { // NEW-DAWN-EDIT - ORIGINAL
+//   font-family: 'Kingthings Petrock', 'Pterra'; // NEW-DAWN-EDIT - ORIGINAL
+//   font-size: 120%; // NEW-DAWN-EDIT - ORIGINAL
+// } // NEW-DAWN-EDIT - ORIGINAL
+// .otavan { // NEW-DAWN-EDIT - ORIGINAL
+//   font-family: 'ArkansasDB', 'Pterra'; // NEW-DAWN-EDIT - ORIGINAL
+//   font-size: 120%; // NEW-DAWN-EDIT - ORIGINAL
+// } // NEW-DAWN-EDIT - ORIGINAL
+// .etruscan { // NEW-DAWN-EDIT - ORIGINAL
+//   font-family: 'Feronia', 'Pterra'; // NEW-DAWN-EDIT - ORIGINAL
+//   font-size: 100%; // NEW-DAWN-EDIT - ORIGINAL
+// } // NEW-DAWN-EDIT - ORIGINAL
+// .gronnic { // NEW-DAWN-EDIT - ORIGINAL
+//   font-family: 'Jorvik Informal', 'Pterra'; // NEW-DAWN-EDIT - ORIGINAL
+//   font-size: 100%; // NEW-DAWN-EDIT - ORIGINAL
+// } // NEW-DAWN-EDIT - ORIGINAL
+// .aavnic { // NEW-DAWN-EDIT - ORIGINAL
+//   font-family: 'Romeodn', 'Pterra'; // NEW-DAWN-EDIT - ORIGINAL
+//   font-size: 100%; // NEW-DAWN-EDIT - ORIGINAL
+// } // NEW-DAWN-EDIT - ORIGINAL
 .human {
-  font-family: 'Honoka Mincho', 'Pterra';
+  font-family: 'New Dawn Body', Georgia, serif;
 }
 .elf {
-  font-family: 'Dauphin', cursive, 'Pterra';
+  font-family: 'New Dawn Elf', 'New Dawn Body', Georgia, serif;
 }
 .oldazure {
-  font-family: 'BaggageMasterText79 ttcon', 'Pterra';
+  font-family: 'New Dawn Oldazure', 'New Dawn Body', Georgia, serif;
   font-size: 110%;
 }
 .dwarf {
-  font-family: 'MasonAlternate', 'Pterra';
+  font-family: 'New Dawn Dwarf', 'New Dawn Body', Georgia, serif;
 }
 .sandspeak {
-  font-family: 'Furqan', 'Pterra';
+  font-family: 'New Dawn Raneshi', 'New Dawn Body', Georgia, serif;
 }
 .delf {
-  font-family: 'Dauphin', cursive, 'Pterra';
+  font-family: 'New Dawn Elf', 'New Dawn Body', Georgia, serif;
   font-style: italic;
 }
 .hellspeak {
-  font-family: 'Xaphan', 'Pterra';
+  font-family: 'New Dawn Hell', 'New Dawn Body', Georgia, serif;
   font-size: 110%;
 }
 .undead {
-  font-family: 'FriskyVampire', 'Pterra';
+  font-family: 'New Dawn Undead', 'New Dawn Body', Georgia, serif;
 }
 .orc {
-  font-family: 'Thief by The Riddler', Pterra;
+  font-family: 'New Dawn Orc', 'New Dawn Body', Georgia, serif;
 }
 .beast {
-  font-family: 'Thief by The Riddler', Pterra;
+  font-family: 'New Dawn Orc', 'New Dawn Body', Georgia, serif;
 }
 .reptile {
-  font-family: 'Kingthings Petrock', Pterra;
+  font-family: 'New Dawn Draconic', 'New Dawn Body', Georgia, serif;
   font-size: 120%;
 }
 .grenzelhoftian {
-  font-family: 'Emperialisme', 'Pterra';
+  font-family: 'New Dawn Grenzelhoftian', 'New Dawn Body', Georgia, serif;
   font-size: 120%;
 }
 .kazengunese {
-  font-family: 'Yuji Boku', Pterra;
+  font-family: 'New Dawn Kazengunese', 'New Dawn Body', Georgia, serif;
 }
 .lingyuese {
-  font-family: 'ZCOOL XiaoWei', Pterra;
+  font-family: 'New Dawn Lingyuese', 'New Dawn Body', Georgia, serif;
 }
 .undercommon {
-  font-family: 'Evil Bible', Pterra;
+  font-family: 'New Dawn Undercommon', 'New Dawn Body', Georgia, serif;
   font-size: 100%;
 }
 .orc {
-  font-family: 'Thief by The Riddler', 'Pterra';
+  font-family: 'New Dawn Orc', 'New Dawn Body', Georgia, serif;
 }
 .beast {
-  font-family: 'Thief by The Riddler', 'Pterra';
+  font-family: 'New Dawn Orc', 'New Dawn Body', Georgia, serif;
 }
 .reptile {
-  font-family: 'Kingthings Petrock', 'Pterra';
+  font-family: 'New Dawn Draconic', 'New Dawn Body', Georgia, serif;
   font-size: 120%;
 }
 .otavan {
-  font-family: 'ArkansasDB', 'Pterra';
+  font-family: 'New Dawn Otavan', 'New Dawn Body', Georgia, serif;
   font-size: 120%;
 }
 .etruscan {
-  font-family: 'Feronia', 'Pterra';
+  font-family: 'New Dawn Etruscan', 'New Dawn Body', Georgia, serif;
   font-size: 100%;
 }
 .gronnic {
-  font-family: 'Jorvik Informal', 'Pterra';
+  font-family: 'New Dawn Gronnic', 'New Dawn Body', Georgia, serif;
   font-size: 100%;
 }
 .aavnic {
-  font-family: 'Romeodn', 'Pterra';
+  font-family: 'New Dawn Aavnic', 'New Dawn Body', Georgia, serif;
   font-size: 100%;
 }
+// [/NEW-DAWN-EDIT]
 
 .small {
   font-size: 50%;
 }
 .smallyell {
   font-size: 70%;
-  font-family: Pterra;
+  // [NEW-DAWN-EDIT] - FONTS
+  // font-family: Pterra; // NEW-DAWN-EDIT - ORIGINAL
+  font-family: 'New Dawn Body', Georgia, serif;
+  // [/NEW-DAWN-EDIT]
 }
 .big {
   font-size: 120%;

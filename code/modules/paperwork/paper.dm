@@ -197,9 +197,14 @@
 	if(in_range(user, src) || ghost)
 //		var/obj/screen/read/R = user.hud_used.reads
 		user << browse_rsc('html/book.png')
+		// [NEW-DAWN-EDIT] - FONTS
+		// var/dat = {"<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01 Transitional//EN\" \"http://www.w3.org/TR/html4/loose.dtd\"> // NEW-DAWN-EDIT - ORIGINAL
+		// 	<html><head><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><style type=\"text/css\"> // NEW-DAWN-EDIT - ORIGINAL
+		// 	body { background-image:url('book.png');background-repeat: repeat; }</style></head><body scroll=yes>"} // NEW-DAWN-EDIT - ORIGINAL
 		var/dat = {"<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01 Transitional//EN\" \"http://www.w3.org/TR/html4/loose.dtd\">
-			<html><head><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><style type=\"text/css\">
+			<html><head><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\">[new_dawn_font_css(user, "New Dawn Text")]<style type=\"text/css\">
 			body { background-image:url('book.png');background-repeat: repeat; }</style></head><body scroll=yes>"}
+		// [/NEW-DAWN-EDIT]
 		dat += user.read_langs(info)
 		dat += "<br>"
 		dat += "<a href='?src=[REF(src)];close=1' style='position:absolute;right:50px'>Close</a>"
@@ -223,9 +228,14 @@
 
 /obj/item/paper/proc/format_browse(t, mob/user)
 	user << browse_rsc('html/book.png')
+	// [NEW-DAWN-EDIT] - FONTS
+	// var/dat = {"<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01 Transitional//EN\" \"http://www.w3.org/TR/html4/loose.dtd\"> // NEW-DAWN-EDIT - ORIGINAL
+	// 		<html><head><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><style type=\"text/css\"> // NEW-DAWN-EDIT - ORIGINAL
+	// 		body { background-image:url('book.png');background-repeat: repeat; }</style></head><body scroll=yes>"} // NEW-DAWN-EDIT - ORIGINAL
 	var/dat = {"<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01 Transitional//EN\" \"http://www.w3.org/TR/html4/loose.dtd\">
-			<html><head><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><style type=\"text/css\">
+			<html><head><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\">[new_dawn_font_css(user, "New Dawn Text")]<style type=\"text/css\">
 			body { background-image:url('book.png');background-repeat: repeat; }</style></head><body scroll=yes>"}
+	// [/NEW-DAWN-EDIT]
 	dat += "[user.read_langs(t)]<br>"
 	dat += "<a href='?src=[REF(src)];close=1' style='position:absolute;right:50px'>Close</a>"
 	dat += "</body></html>"

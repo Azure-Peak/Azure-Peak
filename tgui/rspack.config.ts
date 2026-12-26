@@ -137,6 +137,10 @@ export default defineConfig({
       'tgui-dev-server': path.resolve(dirname, './packages/tgui-dev-server'),
       'tgui-webworkers': path.resolve(dirname, './packages/tgui-webworkers'),
       // Roguefont
+      // [NEW-DAWN-ADD] - FONTS
+      newdawn: path.resolve(dirname, '../modular_new_dawn/tgui'),
+      newdawnfont: path.resolve(dirname, '../modular_new_dawn/fonts'),
+      // [/NEW-DAWN-ADD]
       roguefont: path.resolve(dirname, '../interface/fonts'),
       'roguefont/languages': path.resolve(
         dirname,

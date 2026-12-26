@@ -5,7 +5,10 @@
 	--bg-panel: #0a0a0a;
 	--text: #efefef;
 	--text-muted: #d5d5d5;
-	--accent: #f0d24a;
+	/* [NEW-DAWN-EDIT] - STATPANEL */
+	/* --accent: #f0d24a; */ /* NEW-DAWN-EDIT - ORIGINAL */
+	--accent: #c4c4c4;
+	/* [/NEW-DAWN-EDIT] */
 	--line-border: rgba(255, 255, 255, 0.08);
 	--rule: rgba(255, 255, 255, 0.32);
 
@@ -19,8 +22,12 @@
 	);
 	--tab-hover-border: #9a9a9a #3a3a3a #161616 #7a7a7a;
 	--tab-active-grad: linear-gradient(180deg, #343434 0%, #262626 100%);
-	--tab-active-border: #e6cd6a #4a4014 #2e2810 #c9b25e;
-	--tab-active-text: #f4e7b0;
+	/* [NEW-DAWN-EDIT] - STATPANEL */
+	/* --tab-active-border: #e6cd6a #4a4014 #2e2810 #c9b25e; */ /* NEW-DAWN-EDIT - ORIGINAL */
+	/* --tab-active-text: #f4e7b0; */ /* NEW-DAWN-EDIT - ORIGINAL */
+	--tab-active-border: #d0d0d0 #404040 #282828 #b0b0b0;
+	--tab-active-text: #ffffff;
+	/* [/NEW-DAWN-EDIT] */
 	--tab-inset:
 		inset 0 1px 0 rgba(255, 255, 255, 0.07), inset 0 -1px 0 rgba(0, 0, 0, 0.78);
 	--text-shadow: 0 1px 0 #000, 0 0 4px rgba(0, 0, 0, 0.35);

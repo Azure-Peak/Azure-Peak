@@ -94,7 +94,10 @@ export const capitalize = (s: string) =>
 
 export const parchment: CSSProperties = {
   color: 'var(--p-ink)',
-  fontFamily: "'Lora', Georgia, serif",
+  // [NEW-DAWN-EDIT] - FONTS
+  // fontFamily: "'Lora', Georgia, serif", // NEW-DAWN-EDIT - ORIGINAL
+  fontFamily: "'New Dawn Text', Georgia, serif",
+  // [/NEW-DAWN-EDIT]
   padding: '24px 28px',
   minHeight: '100%',
   boxSizing: 'border-box',

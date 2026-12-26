@@ -71,14 +71,21 @@
 /obj/item/paper/scroll/trade_requests/proc/rebuild_info()
 	info = null
 	info += "<div style='vertical-align:top'>"
-	info += "<h2 style='color:#06080F;font-family:\"Segoe Script\"'>Trade Request</h2>"
+	// [NEW-DAWN-EDIT] - FONTS
+	// info += "<h2 style='color:#06080F;font-family:\"Segoe Script\"'>Trade Request</h2>" // NEW-DAWN-EDIT - ORIGINAL
+	info += "<h2 style='color:#06080F;font-family:[FOUNTAIN_PEN_FONT]'>Trade Request</h2>"
+	// [/NEW-DAWN-EDIT]
 	info += "<hr/>"
 
 	if(requests.len)
 		info += "<ul>"
 		for(var/datum/trade_request/request in requests)
-			info += "<li style='color:#06080F;font-size:11px;font-family:\"Segoe Script\"'>[request.input_name]x[request.input_amount] for [request.output_name]x[request.output_amount]</li><br/>"
-			info += "<li style='color:#06080F;font-size:11px;font-family:\"Segoe Script\"'>Limit of [request.start_total_trade] Trades.</li><br/>"
+			// [NEW-DAWN-EDIT] - FONTS
+			// info += "<li style='color:#06080F;font-size:11px;font-family:\"Segoe Script\"'>[request.input_name]x[request.input_amount] for [request.output_name]x[request.output_amount]</li><br/>" // NEW-DAWN-EDIT - ORIGINAL
+			// info += "<li style='color:#06080F;font-size:11px;font-family:\"Segoe Script\"'>Limit of [request.start_total_trade] Trades.</li><br/>" // NEW-DAWN-EDIT - ORIGINAL
+			info += "<li style='color:#06080F;font-size:11px;font-family:[FOUNTAIN_PEN_FONT]'>[request.input_name]x[request.input_amount] for [request.output_name]x[request.output_amount]</li><br/>"
+			info += "<li style='color:#06080F;font-size:11px;font-family:[FOUNTAIN_PEN_FONT]'>Limit of [request.start_total_trade] Trades.</li><br/>"
+			// [/NEW-DAWN-EDIT]
 			info += "<br>"
 		info += "</ul>"
 
