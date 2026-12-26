@@ -212,3 +212,49 @@
 /obj/item/reagent_containers/glass/bottle/waterskin/bound/tea_master/ComponentInitialize()
 	. = ..()
 	AddComponent(/datum/component/dungeon_unique, "is too famous", DUNGEON_UNIQUE_GLOW_GREEN)
+
+/obj/item/goblin_horn
+	name = "warhorn of the goblin king"
+	desc = "It is unknown whether a goblin king really exists. What is for certain, though, is that blowing this horn will summon goblins from out of nowhere."
+	icon = 'icons/obj/items/signalhorn.dmi'
+	icon_state = "signalhorn"
+	slot_flags = ITEM_SLOT_HIP|ITEM_SLOT_NECK
+	w_class = WEIGHT_CLASS_NORMAL
+	grid_height = 64
+	grid_width = 32
+	sellprice = DUNGEON_UNIQUE_SELLPRICE
+	COOLDOWN_DECLARE(horn_cooldown)
+
+/obj/item/goblin_horn/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/dungeon_unique, "is too famous")
+
+/obj/item/goblin_horn/attack_self(mob/living/user)
+	. = ..()
+	if(!can_sound(user))
+		return
+	user.visible_message(span_userdanger("[user] is about to sound [src]!"))
+	if(!do_after(user, GOBLIN_HORN_WINDUP) || !can_sound(user))
+		return
+	sound_horn(user)
+
+/obj/item/goblin_horn/proc/can_sound(mob/living/user)
+	if(!COOLDOWN_FINISHED(src, horn_cooldown))
+		to_chat(user, span_warning("[src] cannot be blown again yet."))
+		return FALSE
+	if(!length(user.get_possible_ambush_spawn(GOBLIN_HORN_MIN_DIST, GOBLIN_HORN_MAX_DIST)))
+		to_chat(user, span_warning("This place is too lightly vegetated for enemies to hide."))
+		return FALSE
+	return TRUE
+
+/obj/item/goblin_horn/proc/sound_horn(mob/living/user)
+	COOLDOWN_START(src, horn_cooldown, GOBLIN_HORN_COOLDOWN)
+	user.visible_message(span_userdanger("[user] blows the horn!"))
+	playsound(src, 'sound/items/horn/signalhorn.ogg', 100, TRUE)
+	var/datum/quest_faction/goblins = get_quest_faction(QUEST_FACTION_FOREST_GOBLIN)
+	var/list/spawn_turfs = shuffle(user.get_possible_ambush_spawn(GOBLIN_HORN_MIN_DIST, GOBLIN_HORN_MAX_DIST))
+	var/list/picks = compose_threat_picks(goblins.mob_types, GOBLIN_HORN_BUDGET, GOBLIN_HORN_MAX_GOBLINS)
+	for(var/i in 1 to length(picks))
+		var/goblin_type = picks[i]
+		var/mob/living/goblin = new goblin_type(spawn_turfs[(i - 1) % length(spawn_turfs) + 1])
+		goblin.mark_contract_spawned()

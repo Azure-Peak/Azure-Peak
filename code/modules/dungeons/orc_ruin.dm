@@ -6,8 +6,7 @@
 	major = TRUE
 	occupying_factions = list(
 		/datum/dungeon_faction/orc_ruin/orcs = 60,
-		/datum/dungeon_faction/orc_ruin/goblins = 20,
-		/datum/dungeon_faction/orc_ruin/deadites = 20,
+		/datum/dungeon_faction/orc_ruin/gronn = 40,
 	)
 
 /datum/dungeon_faction/orc_ruin/orcs
@@ -18,16 +17,9 @@
 		/obj/item/clothing/head/roguetown/helmet/bascinet/atgervi/gronn/dungeon_unique = 1,
 	)
 
-/datum/dungeon_faction/orc_ruin/goblins
-	name = "feral goblins"
-	faction_id = QUEST_FACTION_FOREST_GOBLIN
-	completion_pool = list(
-		/obj/item/nightsoil_pot = 1,
-	)
-
-/datum/dungeon_faction/orc_ruin/deadites
-	name = "stray deadites"
-	faction_id = QUEST_FACTION_STRAY_DEADITE
+/datum/dungeon_faction/orc_ruin/gronn
+	name = "Gronnic raiders"
+	faction_id = QUEST_FACTION_GRONNMAN
 
 /obj/structure/winch/boss/orc_ruin
 
