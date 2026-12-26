@@ -126,6 +126,7 @@
 
 /obj/item/cooking/pan/blacksteel/holding
 	name = "blacksteel frying pan of holding"
+	desc = "A great frying pan that can hold more than the usual amount of goods."
 	storage_type = /datum/component/storage/concrete/grid/food/cooking/pan/holding
 	sellprice = DUNGEON_UNIQUE_SELLPRICE
 

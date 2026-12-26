@@ -20,6 +20,8 @@
 	var/datum/dungeon_challenge/challenge
 	var/list/spawned_refs = list()
 	var/list/mapped_mobs = list()
+	var/list/mapped_loot = list()
+	var/list/loot_refs = list()
 	var/boss_fight_active = FALSE
 	var/active = FALSE
 	var/presence_timer
@@ -38,6 +40,7 @@
 		if(is_type_in_list(dungeon_area, area_types))
 			RegisterSignal(dungeon_area, COMSIG_AREA_ENTERED, PROC_REF(on_area_entered))
 	if(!boss_spawn)
+		respawn_mapped_loot()
 		return
 	occupy(roll_occupier())
 
@@ -124,6 +127,7 @@
 	reset_boss_levers()
 	set_boss_gates_open(FALSE)
 	seal_chests()
+	respawn_mapped_loot()
 	return TRUE
 
 /datum/dungeon/proc/queue_guards(datum/quest_faction/faction)
@@ -203,6 +207,52 @@
 	claim_mob(restored)
 	restored.mark_contract_spawned(head_bounty = TRUE)
 	record.mob_ref = WEAKREF(restored)
+
+/datum/dungeon/proc/respawn_mapped_loot()
+	for(var/datum/weakref/loot_ref as anything in loot_refs)
+		var/obj/loot = loot_ref.resolve()
+		if(loot && (isturf(loot.loc) || istype(loot.loc, /obj/structure/closet/crate/chest/loot_chest)) && is_type_in_list(get_area(loot), area_types))
+			qdel(loot)
+	loot_refs.Cut()
+	var/list/pools = list()
+	for(var/datum/dungeon_mapped_loot/record as anything in mapped_loot)
+		record.reset_chest()
+		var/key = get_area_pool_key(get_area(record.home))
+		if(!pools[key])
+			pools[key] = list()
+		pools[key] += record
+	for(var/key in pools)
+		var/list/records = pools[key]
+		var/datum/dungeon_mapped_loot/first = records[1]
+		var/area/rogue/pool_area = get_area(first.home)
+		roll_mapped_loot(records, pool_area.loot_budget)
+
+/datum/dungeon/proc/roll_mapped_loot(list/records, budget)
+	var/unbudgeted = budget <= 0
+	var/list/funded = list()
+	for(var/datum/dungeon_mapped_loot/record as anything in shuffle(records))
+		if(!unbudgeted)
+			if(record.cost > budget)
+				continue
+			budget -= record.cost
+		add_mapped_loot(record)
+		if(!record.chest_ref)
+			funded += record
+	if(unbudgeted)
+		return
+	var/bonus_left = max(length(funded), 1)
+	while(budget > 0 && bonus_left && length(funded))
+		var/datum/dungeon_mapped_loot/record = pick(funded)
+		if(record.cost > budget)
+			funded -= record
+			continue
+		budget -= record.cost
+		add_mapped_loot(record)
+		bonus_left--
+
+/datum/dungeon/proc/add_mapped_loot(datum/dungeon_mapped_loot/record)
+	for(var/obj/loot in record.spawn_loot())
+		loot_refs += WEAKREF(loot)
 
 /datum/dungeon/proc/activate_boss_fight(mob/living/activator)
 	if(state != DUNGEON_STATE_OCCUPIED || boss_fight_active)
@@ -300,13 +350,18 @@
 	region?.reduce_latent_ambush(threat_bands_cleared * THREAT_POINTS_PER_BAND)
 
 /datum/dungeon/proc/spawn_reward(extra_rolls = 0)
-	var/has_faction_reward = length(occupier?.completion_pool)
-	var/list/main_pool = has_faction_reward ? occupier.completion_pool : GLOB.dungeon_global_loot
+	var/list/global_pool = GLOB.dungeon_global_loot.Copy()
+	var/list/faction_pool = occupier?.completion_pool?.Copy()
+	var/has_faction_reward = length(faction_pool)
 	for(var/i in 1 to 1 + extra_rolls)
-		add_reward(pickweight(main_pool))
+		add_reward(take_reward(length(faction_pool) ? faction_pool : global_pool))
 	if(has_faction_reward && prob(DUNGEON_GLOBAL_LOOT_CHANCE))
-		add_reward(pickweight(GLOB.dungeon_global_loot))
+		add_reward(take_reward(global_pool))
 	spawn_valuables()
+
+/datum/dungeon/proc/take_reward(list/pool)
+	. = pickweight(pool)
+	pool -= .
 
 /datum/dungeon/proc/add_reward(reward_type)
 	if(ispath(reward_type, /datum/dungeon_loot_batch))
@@ -361,6 +416,42 @@
 	mob_type = mapped.type
 	home = get_turf(mapped)
 	mob_ref = WEAKREF(mapped)
+
+/datum/dungeon_mapped_loot
+	var/loot_type
+	var/turf/home
+	var/cost
+	var/datum/weakref/chest_ref
+
+/datum/dungeon_mapped_loot/New(loot_type, turf/home, cost, obj/structure/closet/crate/chest/loot_chest/chest)
+	src.loot_type = loot_type
+	src.home = home
+	src.cost = cost
+	if(chest)
+		chest_ref = WEAKREF(chest)
+
+/datum/dungeon_mapped_loot/proc/reset_chest()
+	if(!chest_ref)
+		return
+	var/obj/structure/closet/crate/chest/loot_chest/chest = chest_ref.resolve()
+	if(QDELETED(chest))
+		chest = new loot_type(home)
+		GLOB.loot_chests_pending -= chest
+		chest_ref = WEAKREF(chest)
+	chest.close()
+	chest.locked = initial(chest.locked)
+
+/datum/dungeon_mapped_loot/proc/spawn_loot()
+	var/obj/structure/closet/crate/chest/loot_chest/chest = chest_ref?.resolve()
+	if(chest_ref && QDELETED(chest))
+		return list()
+	var/atom/holder = chest || home
+	var/list/before = holder.contents.Copy()
+	if(chest)
+		chest.generate_loot()
+	else
+		new loot_type(home)
+	return holder.contents - before
 
 /datum/dungeon_spawn_order
 	var/mob_type

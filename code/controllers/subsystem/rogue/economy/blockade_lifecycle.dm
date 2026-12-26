@@ -33,7 +33,10 @@
 		if(recently_cleared)
 			continue
 		var/threat_region_id = get_subroute_threat_region(subroute)
-		if(!pick_blockade_faction_for(SSregionthreat.get_region(threat_region_id)))
+		var/datum/threat_region/threat_region = SSregionthreat.get_region(threat_region_id)
+		if(threat_region?.get_danger_level() == DANGER_LEVEL_SAFE)
+			continue
+		if(!pick_blockade_faction_for(threat_region))
 			continue
 		if(!SSquestpool.has_landmark_for_region(threat_region_id))
 			continue

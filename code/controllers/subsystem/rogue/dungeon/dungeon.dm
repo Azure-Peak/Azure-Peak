@@ -9,9 +9,11 @@ SUBSYSTEM_DEF(dungeons)
 	var/list/boss_gates = list()
 	var/list/dungeon_chests = list()
 
-/datum/controller/subsystem/dungeons/Initialize(mapload)
+/datum/controller/subsystem/dungeons/PreInit()
 	for(var/dungeon_type in subtypesof(/datum/dungeon))
 		dungeons += new dungeon_type()
+
+/datum/controller/subsystem/dungeons/Initialize(mapload)
 	for(var/obj/effect/landmark/dungeon_boss/boss_spawn in GLOB.landmarks_list)
 		var/datum/dungeon/dungeon = get_dungeon_at(boss_spawn)
 		if(!dungeon)
@@ -67,6 +69,27 @@ SUBSYSTEM_DEF(dungeons)
 	for(var/datum/dungeon/dungeon as anything in dungeons)
 		dungeon.setup()
 	return ..()
+
+/datum/controller/subsystem/dungeons/proc/claim_mapped_loot()
+	if(initialized)
+		return
+	var/list/claimed_spawners = list()
+	for(var/obj/effect/spawner/lootdrop/spawner as anything in GLOB.loot_spawners_pending)
+		var/datum/dungeon/dungeon = get_dungeon_at(spawner)
+		if(!dungeon)
+			continue
+		dungeon.mapped_loot += new /datum/dungeon_mapped_loot(spawner.type, get_turf(spawner), spawner.loot_value)
+		claimed_spawners += spawner
+	GLOB.loot_spawners_pending -= claimed_spawners
+	QDEL_LIST(claimed_spawners)
+	var/list/claimed_chests = list()
+	for(var/obj/structure/closet/crate/chest/loot_chest/chest as anything in GLOB.loot_chests_pending)
+		var/datum/dungeon/dungeon = get_dungeon_at(chest)
+		if(!dungeon)
+			continue
+		dungeon.mapped_loot += new /datum/dungeon_mapped_loot(chest.type, get_turf(chest), chest.loot_value, chest)
+		claimed_chests += chest
+	GLOB.loot_chests_pending -= claimed_chests
 
 /datum/controller/subsystem/dungeons/proc/build_encampment_rows()
 	var/list/rows = list()
