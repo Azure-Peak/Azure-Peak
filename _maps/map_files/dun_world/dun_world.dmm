@@ -72929,9 +72929,6 @@
 /turf/open/floor/rogue/underworld/space/sparkle_quiet/dense,
 /area/rogue/under/cave/menageriedeep)
 "mcL" = (
-/obj/item/roguestatue/silver{
-	pixel_y = 11
-	},
 /obj/structure/table/wood/fancy/black,
 /turf/open/floor/rogue/herringbone,
 /area/rogue/under/cave/mazedungeon)
