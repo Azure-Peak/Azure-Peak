@@ -3,7 +3,7 @@
 	desc = "Lowers its head and barrels forward."
 	button_icon_state = "boar_charge"
 	cooldown_time = 20 SECONDS
-	npc_min_range = 2
+	npc_min_range = 3
 	npc_max_range = 7
 	required_zones = list(BODY_ZONE_L_LEG, BODY_ZONE_R_LEG, BODY_ZONE_L_ARM, BODY_ZONE_R_ARM)
 
@@ -11,74 +11,28 @@
 	telegraph_sound = list('sound/vo//mobs/boar/boar_charge.ogg')
 	strike_sound = null
 	freeze_cast = FALSE
-	allow_cross_z = TRUE
 
 	var/step_delay = 0.5
 	var/gore_damage = 60
-	var/brace_damage = 40
+	var/gore_exposed = 6 SECONDS
+	var/brace_damage = 0
+	var/brace_stamina = 0.25
 	var/brace_recovery = 3 SECONDS
-	var/missed_once = FALSE
+	var/brace_stun = 3 SECONDS
+	var/brace_exposed = 6 SECONDS
+	var/miss_vulnerable = 3 SECONDS
 
 /datum/action/cooldown/spell/telegraphed_strike/mob_ability/boar_charge/get_pattern_offsets()
 	. = list()
 	for(var/d in 1 to npc_max_range)
 		. += list(list(-1, d), list(0, d), list(1, d))
 
-/datum/action/cooldown/spell/telegraphed_strike/mob_ability/boar_charge/can_use(atom/target)
-	var/turf/here = get_turf(owner)
-	var/turf/there = get_turf(target)
-	if(QDELETED(target) || !here || !there || here.z == there.z)
-		return ..()
-	if(!can_charge_between(here, there))
-		return FALSE
-	var/turf/projected = locate(there.x, there.y, here.z)
-	var/dist = get_dist(here, projected)
-	if(dist < npc_min_range || dist > npc_max_range)
-		return FALSE
-	return (projected in get_pattern_turfs(owner, telegraph_cardinal(get_dir(here, projected))))
-
-/datum/action/cooldown/spell/telegraphed_strike/mob_ability/boar_charge/proc/can_charge_between(turf/here, turf/there)
-	var/turf/above_here = GET_TURF_ABOVE(here)
-	if(above_here?.z == there.z)
-		return istype(above_here, /turf/open/transparent/openspace)
-	var/turf/above_there = GET_TURF_ABOVE(there)
-	if(above_there?.z == here.z)
-		return istype(above_there, /turf/open/transparent/openspace)
-	return FALSE
-
 /datum/action/cooldown/spell/telegraphed_strike/mob_ability/boar_charge/strike(mob/living/H, facing, list/indicator, atom/cast_on)
 	clear_indicators(indicator)
 	if(QDELETED(cast_on) || H.buckled || H.incapacitated())
 		return
 	H.visible_message(span_danger("<b>[H]</b> charges!"))
-	INVOKE_ASYNC(src, PROC_REF(charge), H, facing, cast_on)
-
-/datum/action/cooldown/spell/telegraphed_strike/mob_ability/boar_charge/proc/charge(mob/living/boar, facing, atom/quarry)
-	ADD_TRAIT(boar, TRAIT_CHARGE_AIRBORNE, REF(src))
-	leap_up(boar, quarry)
-	charge_run(boar, facing, quarry)
-	if(QDELETED(boar))
-		return
-	REMOVE_TRAIT(boar, TRAIT_CHARGE_AIRBORNE, REF(src))
-	var/turf/landing = get_turf(boar)
-	landing?.zFall(boar)
-
-/datum/action/cooldown/spell/telegraphed_strike/mob_ability/boar_charge/proc/leap_up(mob/living/boar, atom/quarry)
-	var/turf/here = get_turf(boar)
-	var/turf/there = get_turf(quarry)
-	if(!here || !there)
-		return
-	var/turf/above = GET_TURF_ABOVE(here)
-	if(above?.z == there.z && istype(above, /turf/open/transparent/openspace))
-		boar.forceMove(above)
-
-/datum/action/cooldown/spell/telegraphed_strike/mob_ability/boar_charge/proc/over_quarry(mob/living/boar, atom/quarry)
-	var/turf/here = get_turf(boar)
-	var/turf/there = get_turf(quarry)
-	if(QDELETED(quarry) || !there || !istype(here, /turf/open/transparent/openspace))
-		return FALSE
-	var/turf/below = GET_TURF_BELOW(here)
-	return below?.z == there.z && get_dist(below, there) <= 1
+	INVOKE_ASYNC(src, PROC_REF(charge_run), H, facing)
 
 /datum/action/cooldown/spell/telegraphed_strike/mob_ability/boar_charge/proc/perpendicular_dirs(facing)
 	switch(facing)
@@ -93,7 +47,7 @@
 		if(flank && !flank.density)
 			. += flank
 
-/datum/action/cooldown/spell/telegraphed_strike/mob_ability/boar_charge/proc/charge_run(mob/living/boar, facing, atom/quarry)
+/datum/action/cooldown/spell/telegraphed_strike/mob_ability/boar_charge/proc/charge_run(mob/living/boar, facing)
 	var/swing_sfx = pick('sound/combat/ground_smash_start.ogg', 'sound/combat/flail_sweep_hit_minor.ogg')
 	playsound(get_turf(boar), swing_sfx, 80, TRUE)
 	for(var/i in 1 to npc_max_range)
@@ -125,21 +79,16 @@
 				return
 
 		step(boar, facing)
-		if(over_quarry(boar, quarry))
-			missed_once = FALSE
-			return
 		sleep(step_delay)
 
-	if(!missed_once)
-		missed_once = TRUE
-		reset_spell_cooldown()
-		boar.visible_message(span_notice("[boar] skids to a halt and prepares to lunge again!"))
-	else
-		missed_once = FALSE
+	boar.visible_message(span_notice("[boar] skids to a halt!"))
+	boar.apply_status_effect(/datum/status_effect/debuff/vulnerable, miss_vulnerable)
+	boar.apply_status_effect(/datum/status_effect/debuff/clickcd, miss_vulnerable)
 
 /datum/action/cooldown/spell/telegraphed_strike/mob_ability/boar_charge/proc/gore(mob/living/boar, mob/living/victim)
-	if(brace_charge(boar, victim, brace_damage, brace_recovery))
-		missed_once = FALSE
+	if(brace_charge(boar, victim, brace_damage, brace_recovery, brace_stamina))
+		boar.Stun(brace_stun)
+		boar.apply_status_effect(/datum/status_effect/debuff/exposed, brace_exposed)
 		return
 	victim.visible_message(span_userdanger("[boar] gores [victim]!"))
 	if(iscarbon(victim))
@@ -147,12 +96,10 @@
 		var/obj/item/bodypart/chest = C.get_bodypart(BODY_ZONE_CHEST)
 		if(chest)
 			chest.add_wound(/datum/wound/slash/boar_gore)
-	victim.Stun(2 SECONDS)
-	victim.apply_status_effect(/datum/status_effect/debuff/exposed, 10 SECONDS)
+	victim.apply_status_effect(/datum/status_effect/debuff/exposed, gore_exposed)
 	boar.Stun(3 SECONDS)
 	arcyne_strike(boar, victim, null, gore_damage, BODY_ZONE_CHEST, BCLASS_STAB, armor_penetration = PEN_HEAVY, spell_name = name, skip_animation = TRUE, exact_zone = TRUE)
 	playsound(victim, 'sound/combat/crit.ogg', 75, TRUE)
-	missed_once = FALSE
 
 /datum/action/cooldown/spell/telegraphed_strike/mob_ability/boar_charge/proc/slam_into_wall(mob/living/boar, list/blocked_turfs)
 	var/turf/impact_turf = blocked_turfs[1]
@@ -167,11 +114,8 @@
 	for(var/mob/living/L in range(1, impact_turf))
 		if(L == boar)
 			continue
-		L.visible_message(span_warning("The shockwave from [boar]'s impact staggers [L]!"))
-		L.apply_status_effect(/datum/status_effect/debuff/vulnerable, 6 SECONDS)
-		L.apply_status_effect(/datum/status_effect/debuff/dazed)
+		L.visible_message(span_warning("The shockwave from [boar]'s impact hits [L]!"))
 		arcyne_strike(boar, L, null, 20, BODY_ZONE_CHEST, BCLASS_BLUNT, spell_name = name, skip_animation = TRUE, exact_zone = TRUE)
-	missed_once = FALSE
 
 /datum/action/cooldown/spell/telegraphed_strike/mob_ability/boar_charge/proc/on_wall_impact(mob/living/boar, list/blocked_turfs)
 	return

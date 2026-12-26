@@ -1717,7 +1717,7 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 			var/armor_block = target.run_armor_check(selzone, "blunt", blade_dulling = BCLASS_BLUNT, damage = damage)
 			target.next_attack_msg.Cut()
 			var/nodmg = FALSE
-			if(!target.apply_damage(damage, user.dna.species.attack_type, affecting, armor_block))
+			if(!target.apply_damage(damage, ishuman(user) ? user.dna.species.attack_type : BRUTE, affecting, armor_block))
 				nodmg = TRUE
 				target.next_attack_msg += VISMSG_ARMOR_BLOCKED
 			else
@@ -1850,7 +1850,7 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 			affecting = target.get_bodypart(BODY_ZONE_CHEST)
 		var/armor_block = target.run_armor_check(selzone, "blunt", blade_dulling = BCLASS_BLUNT)
 		var/damage = user.get_punch_dmg()
-		if(!target.apply_damage(damage, user.dna.species.attack_type, affecting, armor_block))
+		if(!target.apply_damage(damage, ishuman(user) ? user.dna.species.attack_type : BRUTE, affecting, armor_block))
 			target.next_attack_msg += VISMSG_ARMOR_BLOCKED
 		else
 			affecting.bodypart_attacked_by(BCLASS_BLUNT, damage, user, selzone)

@@ -402,15 +402,6 @@
 
 	update_health_indicator(owner)
 
-/datum/hud/dextrous/oozeling/proc/update_health_indicator(mob/living/simple_animal/oozeling)
-	if(!bloods || !oozeling)
-		return
-
-	var/health_percent = oozeling.maxHealth > 0 ? CLAMP(oozeling.health / oozeling.maxHealth * 100, 0, 100) : 0
-	var/damage_percent = 100 - health_percent
-	var/damage_state = round(damage_percent, 10)
-	bloods.icon_state = damage_state <= 80 ? "dam[damage_state]" : "damelse"
-
 /datum/hud/dextrous/oozeling/build_hand_slots()
 	for(var/hand_index in hand_slots)
 		var/atom/movable/screen/old_hand = hand_slots[hand_index]

@@ -9,7 +9,7 @@
 	icon_dead = "saiga_dead"
 	livestock_profile = null
 
-	base_intents = list(/datum/intent/simple/headbutt/saiga)
+	base_intents = list(/datum/intent/simple/headbutt/saiga, /datum/intent/simple/body_slam/heavy)
 
 	health = SAIGA_HEALTH_UNDEAD
 	maxHealth = SAIGA_HEALTH_UNDEAD

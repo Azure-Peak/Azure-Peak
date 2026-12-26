@@ -122,7 +122,14 @@
 				balance_bonus = min(balance_bonus, 4)
 
 	else
-		balance_bonus = (attacker.STASTR - 10)	// Unarmed, probably.
+		var/datum/intent/natural_intent = attacker.used_intent
+		switch(istype(natural_intent) ? natural_intent.natural_wbalance() : WBALANCE_NORMAL)
+			if(WBALANCE_HEAVY)
+				balance_bonus = (attacker.STASTR - 10) + 2
+			if(WBALANCE_SWIFT)
+				balance_bonus = min(max((attacker.STASPD - 10), (attacker.STASTR - 10)), 4)
+			else
+				balance_bonus = (attacker.STASTR - 10)	// Unarmed, probably.
 	// If our negative sharpness malus is equal or greater than the balance bonus, we neutralize them both.
 	// This is to prevent edge cases where losing sharpness would -increase- our pen damage.
 	// Fundamentally, we shouldn't be penalized via sharpness beyond what we would've gained from our stats.
@@ -555,7 +562,6 @@
 /mob/living/attack_animal(mob/living/simple_animal/M)
 	if(M.swinging)
 		return
-	M.swinging = TRUE
 	if(!M.cleaving)
 		M.face_atom(src)
 	if(M.melee_damage_upper == 0)
@@ -569,6 +575,10 @@
 		to_chat(M, span_warning("Ah, Lux... I calm down considerably, but my hunger only increases."))
 		M.remove_status_effect(/datum/status_effect/debuff/deadite_grace)
 
+	if(M.has_status_effect(/datum/status_effect/buff/clash))
+		M.bad_guard(span_suicide("I tried to strike while focused on defense whole! It drains me!"), cheesy = TRUE)
+		return FALSE
+
 	if(!M.cleaving)
 		M.do_attack_animation(src, visual_effect_icon = M.a_intent.animname)
 		playsound(get_turf(M), pick(M.attack_sound), 100, FALSE)
@@ -576,9 +586,18 @@
 
 	var/cached_intent = M.used_intent
 	if(cached_intent)
+		M.swinging = TRUE
+		var/typed_swing = FALSE
 		if(!M.cleaving)
+			if(M.used_intent.swingdelay_type != SWINGDELAY_NORMAL)
+				typed_swing = M.add_swingdelay(M.used_intent)
 			sleep(M.used_intent.swingdelay)
 		M.swinging = FALSE
+		if(typed_swing)
+			var/swing_interrupted = !M.swing_state
+			M.swing_state = FALSE
+			if(swing_interrupted)
+				return FALSE
 		if(M.a_intent != cached_intent)
 			return FALSE
 		if(QDELETED(src) || QDELETED(M))
@@ -597,7 +616,7 @@
 		if(checkdefense(M.a_intent, M))
 			return FALSE
 
-		if(M.attack_sound)
+		if(M.a_intent.hitsound)
 			playsound(loc, M.a_intent.hitsound, 100, FALSE)
 
 		log_combat(M, src, M.cleaving ? "cleaved" : "attacked", zone=M.zone_selected)
@@ -613,7 +632,13 @@
 		var/datum/status_effect/buff/bulwark_of_oil/o = target.has_status_effect(/datum/status_effect/buff/bulwark_of_oil)
 		o.simple_defend(attacker) // I hate this why do we handle simplemob ripostes like this why dont we use signals like every other defense
 		return TRUE
-	if(!(ishuman(target) && target.has_status_effect(/datum/status_effect/buff/clash)))
+	if(!has_status_effect(/datum/status_effect/buff/clash))
+		return FALSE
+	if(isanimal(src))
+		var/mob/living/simple_animal/beast = src
+		beast.guard_riposte(attacker)
+		return TRUE
+	if(!ishuman(target))
 		return FALSE
 	var/obj/item/IM = target.get_active_held_item()
 	target.simple_clash(attacker, IM)

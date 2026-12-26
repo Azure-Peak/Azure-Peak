@@ -37,16 +37,16 @@
 		if(world.time >= chomp_cd + 120 SECONDS)
 			chomp_roll = STASTR + (rand(0,6))
 			if(chomp_roll > C.STACON)
-				C.Knockdown(20)
+				C.apply_slowdown(2 SECONDS)
 				C.visible_message(
-					span_danger("\The [src] chomps \the [C]'s legs, knocking them down!"),
-					span_danger("\The [src] tugs me to the ground! I'm winded!")
+					span_danger("\The [src] chomps \the [C]'s legs, slowing them!"),
+					span_danger("\The [src] chomps my legs, slowing me! I'm winded!")
 				)
 				C.adjustOxyLoss(10)
 				C.emote("gasp")
-				playsound(C, 'sound/foley/zfall.ogg', 100, FALSE)
+				playsound(C, 'sound/combat/hits/bladed/genstab (1).ogg', 80, TRUE)
 			else
-				C.visible_message(span_danger("\The [src] fails to drag \the [C] down!"))
+				C.visible_message(span_danger("\The [src] fails to catch \the [C]'s legs!"))
 			chomp_cd = world.time
 
 /mob/living/simple_animal/hostile/retaliate/rogue/revenant/wolf/get_sound(input)

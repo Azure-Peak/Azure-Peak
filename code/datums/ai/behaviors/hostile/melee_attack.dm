@@ -37,7 +37,8 @@
 	var/forced_zone = controller.blackboard[BB_FORCED_ATTACK_ZONE]
 	if(forced_zone)
 		basic_mob.zone_selected = forced_zone
-	basic_mob.a_intent = pick(basic_mob.possible_a_intents) //randomized intent
+	basic_mob.a_intent = basic_mob.choose_attack_intent(target)
+	basic_mob.used_intent = basic_mob.a_intent
 
 	var/atom/swing_at = resolve_swing_target(controller, basic_mob, target, target_key, hiding_target)
 	if(!swing_at)
@@ -75,6 +76,98 @@
 /mob/living/proc/npc_reaction_time()
 	var/datum/npc_tactics/tactics = get_npc_tactics()
 	return tactics.melee_reaction
+
+/mob/living/simple_animal/proc/choose_attack_intent(atom/target)
+	if(swinging && istype(a_intent, /datum/intent))
+		return a_intent
+	var/distance = get_dist(src, target)
+	var/datum/intent/red = ready_red_swing()
+	if(red && distance <= red.reach)
+		return red
+	var/list/plain = list()
+	for(var/datum/intent/option in possible_a_intents)
+		if(option.is_red_swing() || distance > option.reach)
+			continue
+		if(option.ai_ready())
+			plain += option
+	if(length(plain))
+		return pick(plain)
+	return possible_a_intents[1]
+
+/mob/living/simple_animal/proc/ready_reaching_swing(atom/target)
+	if(client || swinging || !istype(a_intent, /datum/intent))
+		return
+	var/distance = get_dist(src, target)
+	if(distance <= a_intent.reach)
+		return
+	for(var/datum/intent/option in possible_a_intents)
+		if(option.is_red_swing() || distance > option.reach || !option.ai_ready())
+			continue
+		a_intent = option
+		used_intent = option
+		return
+
+/mob/living/simple_animal/proc/choose_weapon_intent(atom/target)
+	if(swinging || !length(possible_a_intents))
+		return a_intent
+	var/datum/intent/red = ready_red_swing()
+	if(red)
+		return red
+	var/datum/intent/basic = possible_a_intents[1]
+	var/list/piercing = list()
+	var/datum/intent/crushing
+	var/mob/living/carbon/human/victim = ishuman(target) ? target : null
+	var/blocked = victim && !intent_gets_through(basic, victim)
+	for(var/datum/intent/option in possible_a_intents)
+		if(option == basic || option.is_red_swing() || get_dist(src, target) > option.reach)
+			continue
+		if(istype(option.cleave, /datum/cleave_pattern/frontal_arc))
+			if(swipe_catches_more(option, target))
+				return option
+		else if(blocked && intent_gets_through(option, victim))
+			piercing += option
+		else if(blocked && !crushing && option.item_d_type == "blunt" && basic.item_d_type != "blunt" && option.ai_ready())
+			crushing = option
+	if(length(piercing))
+		return pick(piercing)
+	return crushing || basic
+
+/mob/living/simple_animal/proc/swipe_catches_more(datum/intent/swipe, atom/target)
+	var/turf/origin = get_turf(target)
+	if(!swipe.cleave || !origin)
+		return FALSE
+	for(var/turf/T in swipe.cleave.get_cleave_turfs(src, origin))
+		for(var/mob/living/L in T)
+			if(L == target || L == src || L.stat == DEAD || faction_check_mob(L))
+				continue
+			return TRUE
+	return FALSE
+
+/mob/living/simple_animal/proc/intent_gets_through(datum/intent/attack, mob/living/carbon/human/victim)
+	var/d_type = attack.item_d_type
+	var/obj/item/clothing/worn = victim.get_best_worn_armor(BODY_ZONE_CHEST, d_type)
+	if(!worn)
+		return TRUE
+	if(d_type in ARMOR_DR_TYPES)
+		return FALSE
+	return attack.penfactor > worn.armor.getRating(d_type)
+
+/mob/living/simple_animal/proc/ready_red_swing()
+	if(!last_swing_stopped)
+		return null
+	for(var/datum/intent/option in possible_a_intents)
+		if(option.is_red_swing() && option.ai_ready())
+			return option
+	return null
+
+/mob/living/simple_animal/proc/note_swing_result(datum/intent/swung, atom/struck, landed)
+	if(!istype(swung))
+		return
+	swung.mark_ai_used()
+	if(swung.is_red_swing())
+		last_swing_stopped = FALSE
+	else if(isliving(struck))
+		last_swing_stopped = !landed
 
 /mob/living/proc/pick_swing_target(atom/target, turf/locked_turf, atom/hiding_target)
 	var/swing_reach = used_intent?.reach || 1

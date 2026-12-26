@@ -19,6 +19,7 @@
 /mob/living/simple_animal
 	name = "animal"
 	npc_tactics = NPC_TACTICS_BASIC
+	possible_rmb_intents = list(/datum/rmb_intent/feint)
 	icon = 'icons/mob/animal.dmi'
 	health = 20
 	maxHealth = 20
@@ -149,6 +150,7 @@
 	///If the creature has, and can use, hands.
 	var/dextrous = FALSE
 	var/dextrous_hud_type = /datum/hud/dextrous
+	hud_type = /datum/hud/creature
 
 	///Domestication.
 	var/tame = FALSE
@@ -175,6 +177,9 @@
 
 	var/swinging = FALSE
 	var/cleaving = FALSE
+	var/last_swing_stopped = FALSE
+	var/matrix/topple_upright
+	var/charge_topple_ready = 0
 
 	var/familiar_headshot_link = null
 	var/familiar_ooc_notes = null
@@ -230,6 +235,11 @@
 /mob/living/simple_animal/get_blood_color()
 	return blood_color
 
+/mob/living/simple_animal/get_bleed_mod()
+	. = ..()
+	if(maxHealth > SIMPLEMOB_BLEED_REFERENCE_HEALTH)
+		. *= SIMPLEMOB_BLEED_REFERENCE_HEALTH / maxHealth
+
 /mob/living/simple_animal/Initialize(mapload)
 	. = ..()
 	if(gender == PLURAL)
@@ -242,6 +252,10 @@
 		npc_tactics = NPC_TACTICS_TRAINED
 	apply_combat_skill()
 	apply_anatomy_traits()
+	ADD_TRAIT(src, TRAIT_BREADY, TRAIT_GENERIC)
+	calculate_stamina()
+	calculate_energy()
+	energy = max_energy
 	if(length(diet))
 		food_type = feed_types(diet)
 		food_typecache = feed_typecache(diet)
@@ -379,6 +393,13 @@
 		return
 	return ..()
 
+/mob/living/simple_animal/play_overhead_indicator_flick(icon_path, overlay_name, clear_time, overlay_layer = ABOVE_MOB_LAYER, soundin = null, y_offset = 0, x_offset = 0)
+	var/list/dimensions = get_icon_dimensions(icon)
+	x_offset += round((dimensions["width"] - world.icon_size) / 2)
+	if(y_offset >= 0 && dimensions["height"] > world.icon_size)
+		y_offset += dimensions["height"] - world.icon_size + 8
+	return ..()
+
 /mob/living/simple_animal/update_icon()
 	cut_overlays()
 	. = ..()
@@ -464,9 +485,7 @@
 	..()
 	update_damage_overlays()
 	show_damage_stage()
-	if(istype(hud_used, /datum/hud/dextrous/oozeling))
-		var/datum/hud/dextrous/oozeling/oozeling_hud = hud_used
-		oozeling_hud.update_health_indicator(src)
+	hud_used?.update_health_indicator(src)
 
 /mob/living/simple_animal/hostile/forceMove(turf/T)
 	var/list/BM = list()
@@ -1294,7 +1313,22 @@
 /mob/living/simple_animal/Move(NewLoc, Dir, step_x, step_y)
 	if(binded)
 		return FALSE
-	return ..()
+	. = ..()
+	if(. && m_intent == MOVE_INTENT_RUN && !buckled && !throwing && !pulledby)
+		stamina_add(SIMPLEMOB_RUN_STAMINA_COST)
+
+/mob/living/simple_animal/calculate_energy()
+	max_energy = STAWIL * 100
+
+/mob/living/simple_animal/update_stamina_hud()
+	if(!client || !hud_used?.stamina || stat == DEAD)
+		return
+	hud_used.stamina.set_meter_fill(max_stamina ? 1 - stamina / max_stamina : 0)
+
+/mob/living/simple_animal/update_energy_hud()
+	if(!client || !hud_used?.energy || stat == DEAD)
+		return
+	hud_used.energy.set_meter_fill(max_energy ? energy / max_energy : 0)
 
 /mob/living/simple_animal/proc/hold_still()
 	if(!ai_controller || ai_controller.has_aggro())
@@ -1324,10 +1358,36 @@
 /mob/living/simple_animal/Login()
 	. = ..()
 	walk(src, 0)
+	grant_mend_wounds()
+	grant_see_through()
+
+/mob/living/simple_animal/proc/grant_see_through()
+	if(mob_size < MOB_SIZE_LARGE)
+		return
+	if(!GetComponent(/datum/component/seethrough_mob))
+		AddComponent(/datum/component/seethrough_mob, 128)
+	to_chat(src, span_notice("You can use See Through to see and click what is under you."))
+
+/mob/living/simple_animal/proc/grant_mend_wounds()
+	if(!HAS_TRAIT(src, TRAIT_SIMPLE_WOUNDS) || (locate(/obj/shapeshift_holder) in src))
+		return
+	if(locate(/datum/action/cooldown/spell/mend_wounds) in actions)
+		return
+	var/datum/action/cooldown/spell/mend_wounds/mend = new(src)
+	mend.Grant(src)
+
+/mob/living/simple_animal/proc/close_wounds(amount)
+	var/static/list/unclosable = list(/datum/wound/cripple)
+	return heal_wounds(amount, excluded_types = unclosable)
 
 /mob/living/simple_animal/Life()
 	. = ..()
 	if(.)
+		if(client || stamina > 0 || energy < max_energy)
+			update_energy()
+			update_stamina()
+		if(simple_bleeding > 0 && !is_in_combat())
+			close_wounds(SIMPLEMOB_WOUND_CLOSE_RATE)
 		if(stat == CONSCIOUS && ai_controller?.ai_status == AI_STATUS_ON)
 			handle_automated_speech()
 		if(food > 0)

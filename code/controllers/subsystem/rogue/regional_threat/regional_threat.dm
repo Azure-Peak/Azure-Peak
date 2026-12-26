@@ -139,6 +139,7 @@ SUBSYSTEM_DEF(regionthreat)
 			_infamous_target = 3,
 			_infamous_faction_weights = list(
 				QUEST_FACTION_GNOLL = 3,
+				QUEST_FACTION_DRAKKYN = 10,
 			),
 			_blockade_travel_fee = BLOCKADE_TRAVEL_FEE_MOUNTAIN
 		),
@@ -157,6 +158,9 @@ SUBSYSTEM_DEF(regionthreat)
 				QUEST_FACTION_MOON_GOBLIN = 25,
 				QUEST_FACTION_LICH_DEADITE = 10,
 				QUEST_FACTION_MINOTAUR = 10,
+			),
+			_notorious_faction_weights = list(
+				QUEST_FACTION_MINOTAUR = 0,
 			),
 			_tp_budget_multiplier = 1.5,
 			_delivery_reward_multiplier = 2.0,

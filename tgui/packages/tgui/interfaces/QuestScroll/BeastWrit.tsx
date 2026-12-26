@@ -4,6 +4,7 @@ import { SealLine } from './Seals';
 import { writParagraph } from './shared';
 
 export const BeastWrit = (props: {
+  named?: string | null;
   nameSingular?: string | null;
   realm: string;
   crimes: string[];
@@ -21,6 +22,7 @@ export const BeastWrit = (props: {
   recoveryCircumstance?: string;
 }) => {
   const {
+    named,
     nameSingular,
     realm,
     crimes,
@@ -58,7 +60,8 @@ export const BeastWrit = (props: {
   return (
     <>
       <p style={writParagraph}>
-        A {beast} preys upon {realm}, to the great hurt of the country.
+        {named ? `${named}, a ${beast},` : `A ${beast}`} preys upon {realm}, to
+        the great hurt of the country.
       </p>
       {deeds && <p style={writParagraph}>{deeds}</p>}
       <p style={writParagraph}>

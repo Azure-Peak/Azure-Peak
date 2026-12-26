@@ -1,7 +1,8 @@
 //chest mimic, ported from ratwood
 
 /mob/living/simple_animal/hostile/retaliate/rogue/mimic
-	threat_point = THREAT_ELITE
+	threat_point = THREAT_DEADLY
+	combat_skill = SKILL_LEVEL_MASTER
 	anatomy_type = /datum/anatomy/amorphous/mimic
 	name = "chest"
 	desc = "A wooden chest with a lid held on metal hinges."
@@ -14,7 +15,7 @@
 	health = MIMIC_HEALTH
 	gender = NEUTER
 	mob_biotypes = NONE
-	base_intents = list(/datum/intent/simple/bite)
+	base_intents = list(/datum/intent/simple/bite, /datum/intent/simple/bite/crunch/committed, /datum/intent/simple/maul)
 	butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 2, /obj/effect/spawner/lootdrop/valuable_jewelry_spawner = 1)
 	see_in_dark = 6
 

@@ -81,7 +81,7 @@
 /datum/action/cooldown/spell/projectile/spitfire/proc/ultio_detonate(turf/target_turf, def_zone)
 	if(QDELETED(src) || QDELETED(owner) || QDELETED(target_turf))
 		return
-	var/mob/living/carbon/human/caster = owner
+	var/mob/living/caster = owner
 	playsound(target_turf, pick('sound/misc/explode/incendiary (1).ogg', 'sound/misc/explode/incendiary (2).ogg'), 100, TRUE, 4)
 	new /obj/effect/temp_visual/spell_impact(target_turf, spell_color, spell_impact_intensity)
 	new /obj/effect/temp_visual/dragonfire(target_turf)
@@ -100,7 +100,7 @@
 		if(spell_guard_check(L, TRUE, punish_caster = FALSE))
 			L.visible_message(span_warning("[L] shrugs off the flames!"))
 			continue
-		if(istype(caster) && ishuman(L))
+		if(isliving(caster) && ishuman(L))
 			if(arcyne_strike(caster, L, null, ultio_damage, def_zone, BCLASS_BURN, spell_name = "Ultio", damage_type = BURN, skip_animation = TRUE, spell_aim = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)
 				continue
 		else

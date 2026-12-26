@@ -110,6 +110,12 @@
 	last_bumped = world.time
 
 //Called when we bump onto a mob
+/mob/living/proc/charge_size_points()
+	return 0
+
+/mob/living/proc/knocked_down_by_charge()
+	return Knockdown(1)
+
 /mob/living/proc/MobBump(mob/M)
 	//Even if we don't push/swap places, we "touched" them, so spread fire
 	spreadFire(M)
@@ -199,7 +205,7 @@
 			var/mob/living/L = M
 
 			var/self_points = FLOOR((STACON + STASTR)/2, 1)
-			var/target_points = FLOOR((L.STACON + L.STASTR)/2, 1)
+			var/target_points = FLOOR((L.STACON + L.STASTR)/2, 1) + L.charge_size_points()
 
 			switch(sprint_distance)
 				// Point blank
@@ -253,12 +259,13 @@
 					playsound(src, 'sound/combat/clash_charge.ogg', 100)
 				clash_blocked = TRUE
 				fail_reason = "target was clashing"
+			var/target_fell = FALSE
 			if(self_points > target_points)
-				L.Knockdown(1)
+				target_fell = L.knocked_down_by_charge()
 			if(self_points < target_points)
 				Knockdown(30)
 			if(self_points == target_points)
-				L.Knockdown(1)
+				target_fell = L.knocked_down_by_charge()
 				Knockdown(30)
 			Immobilize(5)
 			var/playsound = FALSE
@@ -275,7 +282,14 @@
 				if(clash_blocked)
 					visible_message(span_warning("[src] gets tripped by [L]!"), span_warning("I get tripped by [L]!"))
 			else
-				visible_message(span_warning("[src] charges into [L]!"), span_warning("I charge into [L]!"))
+				if(self_points < target_points || (self_points == target_points && !target_fell))
+					visible_message(span_warning("[src] charges into [L] and bounces off!"), span_warning("I charge into [L] and bounce off!"))
+				else if(self_points == target_points)
+					visible_message(span_warning("[src] charges into [L] and they both go down!"), span_warning("I charge into [L] and we both go down!"))
+				else if(target_fell)
+					visible_message(span_warning("[src] charges into [L] and knocks [L.p_them()] down!"), span_warning("I charge into [L] and knock [L.p_them()] down!"))
+				else
+					visible_message(span_warning("[src] charges into [L], but [L] keeps [L.p_their()] footing!"), span_warning("I charge into [L], but [L] keeps [L.p_their()] footing!"))
 			var/charge_outcome
 			if(self_points > target_points)
 				charge_outcome = "SUCCESS"

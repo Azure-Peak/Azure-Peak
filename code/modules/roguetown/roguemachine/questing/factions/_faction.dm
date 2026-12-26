@@ -8,6 +8,7 @@ GLOBAL_LIST_EMPTY(quest_factions)
 	var/faction_tag
 	var/list/mob_types = list()
 	var/list/boss_mob_types = list()
+	var/list/notorious_beast_types
 	var/list/infamous_boss_types
 	var/list/infamous_support_types
 	var/list/lieutenant_mob_types
@@ -21,6 +22,7 @@ GLOBAL_LIST_EMPTY(quest_factions)
 	var/category = FACTION_CAT_HUMANOID
 	var/list/crime_weights
 	var/progress_noun = "malefactors"
+	var/quarry_noun
 	var/patron_name
 	var/cmode_music = 'sound/music/cmode/antag/combat_thewall.ogg'
 	var/list/variant_chances
@@ -62,15 +64,17 @@ GLOBAL_LIST_EMPTY(quest_factions)
 	return pickweight(boss_mob_types)
 
 /datum/quest_faction/proc/get_playable_boss_types()
-	return playable_types_in(boss_mob_types)
+	. = playable_types_in(boss_mob_types)
+	for(var/path in notorious_beast_types)
+		.[path] = notorious_beast_types[path]
 
 /datum/quest_faction/proc/get_playable_infamous_types()
-	return playable_types_in(infamous_boss_types)
+	return infamous_boss_types
 
 /datum/quest_faction/proc/get_playable_infamous_support_types()
-	return playable_types_in(infamous_support_types)
+	return infamous_support_types
 
-// Only human bosses can be handed to a ghost
+// Only human bosses and listed beasts can be handed to a ghost
 /datum/quest_faction/proc/playable_types_in(list/roster)
 	var/list/playable = list()
 	for(var/path in roster)

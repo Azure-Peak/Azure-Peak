@@ -2,6 +2,7 @@
 
 // ─── Dragons
 #define DRAGON_HEALTH 800
+#define DRAGON_INFAMOUS_HEALTH 1200
 #define DRAGON_BROODMOTHER_HEALTH 1600
 
 // ─── Small Wildlife
@@ -78,3 +79,6 @@
 
 // ─── Legendary
 #define WHITE_STAG_HEALTH 1600
+
+#define SIMPLEMOB_BLEED_REFERENCE_HEALTH 200
+#define SIMPLEMOB_WOUND_CLOSE_RATE 10

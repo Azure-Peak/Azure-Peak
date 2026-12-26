@@ -272,6 +272,7 @@ const WRIT_TYPE_RENDERERS: Record<string, WritRenderer> = {
 const FACTION_WRIT_RENDERERS: Record<string, WritRenderer> = {
   [FACTION_CAT_BEAST]: (props) => (
     <BeastWrit
+      named={props.data.named_target}
       nameSingular={props.data.faction_name_singular}
       realm={props.realm}
       crimes={props.crimes}

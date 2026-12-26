@@ -45,14 +45,14 @@
 		/obj/item/alch/viscera = 3,
 		)
 	head_butcher = /obj/item/natural/head/troll
-	health = TROLL_HEALTH * 1.1
+	health = TROLL_HEALTH
 	maxHealth = TROLL_HEALTH
 	food_type = list(
 					/obj/item/reagent_containers/food/snacks/rogue/meat,
 					/obj/item/bodypart,
 					/obj/item/organ)
 
-	base_intents = list(/datum/intent/unarmed/claw, /datum/intent/simple/bite)
+	base_intents = list(/datum/intent/simple/troll_strike, /datum/intent/simple/troll_sweep, /datum/intent/simple/troll_smash)
 	attack_sound = list('sound/combat/wooshes/blunt/wooshhuge (1).ogg','sound/combat/wooshes/blunt/wooshhuge (2).ogg','sound/combat/wooshes/blunt/wooshhuge (3).ogg')
 	melee_damage_lower = 40
 	melee_damage_upper = 60
@@ -60,7 +60,7 @@
 
 	STACON = 16
 	STASTR = 16
-	STASPD = 2
+	STASPD = 5
 	STAWIL = 17
 
 	deaggroprob = 0
@@ -73,6 +73,11 @@
 	move_base_delay = MOVEMENT_DELAY_SPD_17
 
 	var/critvuln = FALSE
+	var/regenerates = TRUE
+	var/regen_rate = 0.01
+	var/regen_fire_lockout = 10 SECONDS
+	var/regen_blocked_until = 0
+	var/regen_stalled = FALSE
 
 /mob/living/simple_animal/hostile/retaliate/rogue/troll/Initialize(mapload)
 	. = ..()
@@ -105,12 +110,41 @@
 	ai_controller?.force_aggro(user)
 	return
 
-/mob/living/simple_animal/hostile/retaliate/rogue/troll/Life()
+/mob/living/simple_animal/hostile/retaliate/rogue/troll/Life(seconds, times_fired)
 	..()
 	if(pulledby)
 		ai_controller?.force_aggro(pulledby)
-	if(has_status_effect(/datum/status_effect/fire_handler))
-		adjustHealth(-rand(20,35))
+	if(regenerates && stat != DEAD)
+		handle_regeneration(seconds)
+
+/mob/living/simple_animal/hostile/retaliate/rogue/troll/proc/handle_regeneration(seconds)
+	if(on_fire)
+		adjustFireLoss(rand(20, 35))
+		if(stat == DEAD)
+			return
+	if(world.time < regen_blocked_until)
+		return
+	if(regen_stalled)
+		regen_stalled = FALSE
+		if(bruteloss > 0)
+			visible_message(span_warning("\The [src]'s wounds begin to close."))
+	if(bruteloss > 0)
+		adjustHealth(-maxHealth * regen_rate * seconds)
+
+/mob/living/simple_animal/hostile/retaliate/rogue/troll/adjustFireLoss(amount, updating_health = TRUE, forced = FALSE)
+	. = ..()
+	if(amount > 0 && regenerates && stat != DEAD)
+		stall_regeneration()
+
+/mob/living/simple_animal/hostile/retaliate/rogue/troll/proc/stall_regeneration()
+	regen_blocked_until = world.time + regen_fire_lockout
+	if(regen_stalled)
+		return
+	regen_stalled = TRUE
+	visible_message(span_warning("\The [src]'s wounds stop closing."))
+
+/mob/living/simple_animal/hostile/retaliate/rogue/troll/choose_attack_intent(atom/target)
+	return choose_weapon_intent(target)
 
 // these procs apply to all trolls. that being said; if you want your regular trolls to hide, USE BOG TROLLS!!
 // normal trolls DO NOT have the overrides to make these function right.
@@ -129,6 +163,55 @@
 	gender = PLURAL
 	icon_state = "Trolld"
 
-/datum/intent/unarmed/claw/troll
+/datum/intent/simple/troll_strike
+	name = "strike"
+	icon_state = "instrike"
+	attack_verb = list("strikes", "pummels", "clubs")
+	animname = "strike"
+	blade_class = BCLASS_BLUNT
+	item_d_type = "blunt"
+	hitsound = list('sound/combat/hits/blunt/genblunt (1).ogg','sound/combat/hits/blunt/genblunt (2).ogg','sound/combat/hits/blunt/genblunt (3).ogg')
+	penfactor = PEN_NONE
+	wbalance = WBALANCE_HEAVY
+	intent_intdamage_factor = BLUNT_DEFAULT_INT_DAMAGEFACTOR
 	clickcd = TROLL_ATTACK_SPEED
-	penfactor = PEN_LIGHT
+	miss_sound = "bluntwooshlarge"
+
+/datum/intent/simple/troll_sweep
+	name = "sweeping strike"
+	icon_state = "insweep"
+	attack_verb = list("sweeps through", "smashes across")
+	animname = "strike"
+	blade_class = BCLASS_BLUNT
+	item_d_type = "blunt"
+	hitsound = list('sound/combat/hits/blunt/genblunt (1).ogg','sound/combat/hits/blunt/genblunt (2).ogg','sound/combat/hits/blunt/genblunt (3).ogg')
+	penfactor = PEN_NONE
+	damfactor = 1.1
+	wbalance = WBALANCE_HEAVY
+	intent_intdamage_factor = BLUNT_DEFAULT_INT_DAMAGEFACTOR
+	clickcd = CLICK_CD_GLACIAL
+	cleave = /datum/cleave_pattern/frontal_arc
+	miss_sound = "bluntwooshhuge"
+
+/datum/intent/simple/troll_smash
+	name = "smash"
+	icon_state = "insmash"
+	attack_verb = list("smashes", "slams", "pounds")
+	animname = "strike"
+	blade_class = BCLASS_SMASH
+	item_d_type = "blunt"
+	hitsound = list('sound/combat/hits/smashlimb (1).ogg','sound/combat/hits/smashlimb (2).ogg','sound/combat/hits/smashlimb (3).ogg')
+	chargetime = 0
+	penfactor = PEN_NONE
+	wbalance = WBALANCE_HEAVY
+	intent_intdamage_factor = BLUNT_DEFAULT_INT_DAMAGEFACTOR
+	damfactor = 1.25
+	swingdelay = 1 SECONDS
+	swingdelay_type = SWINGDELAY_CANCEL
+	candodge = FALSE
+	canparry = FALSE
+	clickcd = 1.3 SECONDS
+	ai_reuse_cooldown = 10 SECONDS
+	cleave = /datum/cleave_pattern/horizontal_sweep
+	miss_text = "smashes the ground"
+	miss_sound = "bluntwooshlarge"

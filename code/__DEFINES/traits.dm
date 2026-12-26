@@ -959,7 +959,7 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 #define TRAIT_FORCED_ORBITABLE "forced_orbitable"
 #define TRAIT_NPC_STEEL_KIT "npc_steel_kit"
 #define TRAIT_RELAYING_ATTACKER "relaying_attacker"
-#define TRAIT_CHARGE_AIRBORNE "charge_airborne"
+#define TRAIT_MANEATER_IMMUNE "maneater_immune"
 #define TRAIT_FAKEDEATH			"Fake Death" //Makes the owner appear as dead to most forms of medical examination
 #define TRAIT_STUNIMMUNE		"stun_immunity"
 #define TRAIT_STUNRESISTANCE	"stun_resistance"

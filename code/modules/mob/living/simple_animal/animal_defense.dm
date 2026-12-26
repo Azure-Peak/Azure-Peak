@@ -242,19 +242,45 @@
 		next_attack_msg.Cut()
 		return TRUE
 
+/mob/living/simple_animal/bullet_act(obj/projectile/P, def_zone = BODY_ZONE_CHEST)
+	if(!(P.original == src && P.firer == src) && guard_deflect_projectile(P))
+		return BULLET_ACT_FORCE_PIERCE
+	return ..()
+
+/mob/living/simple_animal/get_punch_dmg()
+	return max(UNARMED_DAMAGE_DEFAULT * (1 + strength_damage_bonus(STASTR)), 1)
+
+/mob/living/simple_animal/proc/roll_melee_damage()
+	. = rand(melee_damage_lower, melee_damage_upper)
+	var/datum/intent/attack_intent = a_intent
+	if(istype(attack_intent))
+		. *= attack_intent.damfactor
+	. *= max(1 + strength_damage_bonus(STASTR) - strength_damage_bonus(initial(STASTR)), 0.1)
+
+/mob/living/simple_animal/proc/get_melee_damage_type()
+	var/datum/intent/simple/attack_intent = a_intent
+	if(istype(attack_intent) && attack_intent.melee_damage_type)
+		return attack_intent.melee_damage_type
+	return melee_damage_type
+
+/mob/living/simple_animal/proc/strength_damage_bonus(strength)
+	if(strength > STRENGTH_SOFTCAP && !HAS_TRAIT(src, TRAIT_STRENGTH_UNCAPPED))
+		return (STRENGTH_SOFTCAP - 10) * STRENGTH_MULT + (strength - STRENGTH_SOFTCAP) * STRENGTH_CAPPEDMULT
+	return (strength - 10) * STRENGTH_MULT
+
 /mob/living/simple_animal/attack_animal(mob/living/simple_animal/M)
 	. = ..()
 	if(.)
 		next_attack_msg.Cut()
 		var/selzone = resolve_melee_zone(M, null, M.a_intent)
 		var/hitlim = simple_limb_hit(selzone)
-		var/damage = rand(M.melee_damage_lower, M.melee_damage_upper)
+		var/damage = M.roll_melee_damage()
 		var/haha = M.a_intent.item_d_type
-		var/armor = run_armor_check(null, haha, armor_penetration = M.a_intent.penfactor, damage = damage)
+		var/armor = run_armor_check(null, haha, armor_penetration = M.a_intent.penfactor, damage = damage, intdamfactor = M.a_intent.intent_intdamage_factor)
 		if(armor > 0)
 			next_attack_msg += VISMSG_ARMOR_BLOCKED
 		damage *= weakpoint_damage_mod(selzone)
-		attack_threshold_check(damage, hitlim, M.melee_damage_type, armor)
+		attack_threshold_check(damage, hitlim, M.get_melee_damage_type(), armor)
 		simple_woundcritroll(M.a_intent.blade_class, damage, M, selzone, penfactor = M.a_intent.penfactor, part_mult = M.a_intent.get_part_damage_factor())
 		var/attack_verb = pick(M.a_intent.attack_verb)
 		visible_message(span_danger("\The [M] [attack_verb] [src] in the [span_combatsecondarybp(hitlim)]![next_attack_msg.Join()]"), \

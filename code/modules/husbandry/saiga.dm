@@ -164,6 +164,7 @@
 
 /mob/living/simple_animal/hostile/retaliate/rogue/saiga/Initialize(mapload)
 	. = ..()
+	ADD_TRAIT(src, TRAIT_MANEATER_IMMUNE, TRAIT_GENERIC)
 	AddElement(/datum/element/ai_retaliate)
 	ai_controller.set_blackboard_key(BB_BASIC_FOODS, food_typecache)
 

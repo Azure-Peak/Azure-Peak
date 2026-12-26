@@ -1587,6 +1587,10 @@
 /datum/status_effect/buff/clash/proc/process_bite(mob/living/carbon/human/parent, mob/living/user)
 	if(!ishuman(user))
 		return
+	if(isanimal(owner))
+		var/mob/living/simple_animal/beast = owner
+		beast.guard_riposte(user)
+		return COMPONENT_HAND_NO_ATTACK
 	var/obj/item/I = parent.get_active_held_item()
 	parent.process_clash(user, I, null, is_bite = TRUE)
 	return COMPONENT_HAND_NO_ATTACK
@@ -1606,10 +1610,13 @@
 			IU = user.used_intent.masteritem
 		HM.process_clash(user, IM, IU)
 		return COMPONENT_NO_ATTACK
+	if(isanimal(target) && target.has_status_effect(/datum/status_effect/buff/clash))
+		var/mob/living/simple_animal/beast = target
+		beast.guard_riposte(user, user.used_intent.masteritem)
+		return COMPONENT_NO_ATTACK
 	if(bad_guard)
-		if(ishuman(user))
-			var/mob/living/carbon/human/H = user
-			H.bad_guard(span_suicide("I tried to strike while focused on defense whole! It drains me!"), cheesy = TRUE)
+		if(isliving(user))
+			U.bad_guard(span_suicide("I tried to strike while focused on defense whole! It drains me!"), cheesy = TRUE)
 
 //Mostly here so the child (limbguard) can have special behaviour.
 // Deflectable magic projectiles are handled earlier via guard_deflect_projectile() in bullet_act,
@@ -1634,34 +1641,25 @@
 
 //Our guard was disrupted by normal means.
 /datum/status_effect/buff/clash/proc/guard_disrupted()
-	if(ishuman(owner))
-		var/mob/living/carbon/human/H = owner
-		H.bad_guard("My focus was disrupted!")
+	owner.bad_guard("My focus was disrupted!")
 
 //We tried to cheese it. Generally reserved for egregious things, like attacking / casting while its active.
 /datum/status_effect/buff/clash/proc/guard_disrupted_cheesy()
-	if(ishuman(owner))
-		var/mob/living/carbon/human/H = owner
-		H.bad_guard("My focus was <b>heavily</b> disrupted!")
+	owner.bad_guard("My focus was <b>heavily</b> disrupted!")
 
 /datum/status_effect/buff/clash/on_apply()
 	. = ..()
-	if(!ishuman(owner))
-		return
 	dur = world.time
-	var/mob/living/carbon/human/H = owner
 	if(sfx_on_apply)
-		playsound(H, sfx_on_apply, 100, TRUE)
+		playsound(owner, sfx_on_apply, 100, TRUE)
 
 /datum/status_effect/buff/clash/tick()
 	if(!(owner.mobility_flags & MOBILITY_STAND))
-		var/mob/living/carbon/human/H = owner
-		H.bad_guard()
+		owner.bad_guard()
 		return
 	if(!owner.get_active_held_item())
-		if(!ishuman(owner) || owner.get_skill_level(/datum/skill/combat/unarmed) < 3)
-			var/mob/living/carbon/human/H = owner
-			H.bad_guard(span_warning("I'm not skilled enough in the art of unarmed combat to maintain my guard without a weapon!"))
+		if(!owner.can_guard_unarmed())
+			owner.bad_guard(span_warning("I'm not skilled enough in the art of unarmed combat to maintain my guard without a weapon!"))
 
 /datum/status_effect/buff/clash/on_remove()
 	. = ..()
