@@ -11134,6 +11134,10 @@
 	},
 /turf/open/floor/carpet/royalblack,
 /area/rogue/indoors/town/manor)
+"bRq" = (
+/obj/structure/fluff/psycross/graggar/decorated,
+/turf/open/floor/rogue/grass,
+/area/rogue/outdoors/beach/forest/south)
 "bRs" = (
 /obj/structure/chair/wood/rogue{
 	dir = 1
@@ -55674,6 +55678,13 @@
 /obj/machinery/light/rogue/campfire/fireplace,
 /turf/open/floor/carpet/stellar,
 /area/rogue/indoors/town/manor)
+"jok" = (
+/obj/structure/fluff/sign{
+	name = "ARENA OF THE SINISTAR";
+	desc = "ONLY THE WORTHY MAY ENTER AND CLAIMS HIS PRIZE"
+	},
+/turf/open/floor/rogue/grass,
+/area/rogue/outdoors/beach/forest/south)
 "jop" = (
 /obj/effect/decal/cleanable/blood{
 	icon_state = "floor6-old"
@@ -94770,6 +94781,10 @@
 /obj/item/storage/roguebag,
 /turf/open/floor/rogue/hexstone,
 /area/rogue/indoors/town/dwarfin)
+"pIl" = (
+/obj/structure/fluff/traveltile/dungeon/unknown_portal/besieged_castle,
+/turf/closed/mineral/random/rogue,
+/area/rogue/outdoors/mountains/decap)
 "pIn" = (
 /obj/structure/flora/roguegrass,
 /obj/effect/falling_sakura,
@@ -102415,6 +102430,10 @@
 	},
 /turf/open/floor/rogue/cobble,
 /area/rogue/indoors/town/dwarfin)
+"qUI" = (
+/obj/structure/fluff/traveltile/dungeon/unknown_portal/orc_arena,
+/turf/closed/mineral/rogue/bedrock,
+/area/rogue/indoors/cave)
 "qUL" = (
 /obj/structure/rack/rogue/shelf/biggest,
 /obj/item/paper/scroll,
@@ -461732,9 +461751,9 @@ ujm
 ujm
 ujm
 ujm
-ujm
-ujm
-ujm
+qUI
+bRq
+oal
 oal
 oal
 sNN
@@ -462185,7 +462204,7 @@ ujm
 ujm
 ujm
 ujm
-ujm
+oal
 oal
 oal
 oal
@@ -462637,7 +462656,7 @@ ujm
 ujm
 ujm
 ujm
-ujm
+oal
 oal
 oal
 oal
@@ -463089,7 +463108,7 @@ ujm
 ujm
 ujm
 ujm
-oal
+jok
 oal
 oal
 eTa
@@ -509617,7 +509636,7 @@ wHi
 wHi
 oyf
 oyf
-oyf
+pIl
 eAq
 eAq
 eAq
@@ -511426,8 +511445,8 @@ wHi
 wHi
 wHi
 wHi
-oyf
-oyf
+eAq
+eAq
 eAq
 eAq
 eAq
