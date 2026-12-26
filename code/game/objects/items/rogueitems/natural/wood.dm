@@ -24,24 +24,7 @@
 	. = ..()
 	. += span_info("Full logs can be halved by left-clicking them with an axe. The chance of successfully halving it into two small logs scales with your Woodcutting skill.")
 	. += span_info("Full logs and small logs can both be manually hatcheted apart, otherwise, to bypass the standard timed action. Hatcheting a small log will turn it into sticks.")
-	. += span_info("Full logs, small logs, and sticks can be 'slapcrafted' into new items by left-clicking them with certain tools and materials. 'Slapcrafted' items don't require a Crafting skill to make.")
-	. += span_info("'Slapcrafts' for full logs include quarterstaffs, bows, oars, and boats.")
-
-/obj/item/grown/log/tree/Initialize(mapload)
-	. = ..()
-	var/static/list/slapcraft_recipe_list = list(
-		/datum/crafting_recipe/roguetown/survival/woodstaff,
-		/datum/crafting_recipe/roguetown/survival/quarterstaff,
-		/datum/crafting_recipe/roguetown/survival/recurvepartial,
-		/datum/crafting_recipe/roguetown/survival/longbowpartial,
-		/datum/crafting_recipe/roguetown/survival/oar,
-		/datum/crafting_recipe/roguetown/survival/boat,
-		)
-
-	AddElement(
-		/datum/element/slapcrafting,\
-		slapcraft_recipes = slapcraft_recipe_list,\
-		)
+	. += span_info("Full logs are used to craft quarterstaffs, bows, oars, and boats.")
 
 /obj/item/grown/log/tree/attacked_by(obj/item/I, mob/living/user) //This serves to reward woodcutting
 	user.changeNext_move(CLICK_CD_INTENTCAP)
@@ -136,59 +119,7 @@
 
 /obj/item/grown/log/tree/small/get_mechanics_examine(mob/user)
 	. = ..()
-	. += span_info("'Slapcrafts' for small logs include stone-and-wooden tools, cutlery, prosthetics, buckets, paper, weapons, shields, tarots, and bows. Left-clicking a small log with a handsaw turns it into planks, which is quite useful for carpentry and construction.")
-
-/obj/item/grown/log/tree/small/Initialize(mapload)
-	. = ..()
-	var/static/list/slapcraft_recipe_list = list(
-		/datum/crafting_recipe/roguetown/survival/stoneaxe,
-		/datum/crafting_recipe/roguetown/survival/stonehammer,
-		/datum/crafting_recipe/roguetown/survival/stonepick,
-		/datum/crafting_recipe/roguetown/survival/stonehoe,
-		/datum/crafting_recipe/roguetown/survival/woodspade,
-		/datum/crafting_recipe/roguetown/survival/woodhammer,
-		/datum/crafting_recipe/roguetown/survival/stonesword,
-		/datum/crafting_recipe/roguetown/survival/woodclub,
-		/datum/crafting_recipe/roguetown/survival/fishingcage,
-		/datum/crafting_recipe/roguetown/survival/rod,
-		/datum/crafting_recipe/roguetown/survival/bowpartial,
-		/datum/crafting_recipe/roguetown/survival/recurvepartial,
-		/datum/crafting_recipe/roguetown/survival/longbowpartial,
-		/datum/crafting_recipe/roguetown/survival/billhook,
-		/datum/crafting_recipe/roguetown/survival/goedendag,
-		/datum/crafting_recipe/roguetown/survival/woodsword,
-		/datum/crafting_recipe/roguetown/survival/woodshield,
-		/datum/crafting_recipe/roguetown/survival/spoon,
-		/datum/crafting_recipe/roguetown/survival/fork,
-		/datum/crafting_recipe/roguetown/survival/platter,
-		/datum/crafting_recipe/roguetown/survival/rollingpin,
-		/datum/crafting_recipe/roguetown/survival/woodbucket,
-		/datum/crafting_recipe/roguetown/survival/woodcup,
-		/datum/crafting_recipe/roguetown/survival/woodtray,
-		/datum/crafting_recipe/roguetown/survival/woodbowl,
-		/datum/crafting_recipe/roguetown/survival/pipe,
-		/datum/crafting_recipe/roguetown/survival/paperscroll,
-		/datum/crafting_recipe/roguetown/survival/boneaxe,
-		/datum/crafting_recipe/roguetown/survival/prosthetic/woodleftarm,
-		/datum/crafting_recipe/roguetown/survival/prosthetic/woodrightarm,
-		/datum/crafting_recipe/roguetown/survival/prosthetic/woodleftleft,
-		/datum/crafting_recipe/roguetown/survival/prosthetic/woodrightleg,
-		/datum/crafting_recipe/roguetown/survival/tarot_deck,
-		/datum/crafting_recipe/roguetown/survival/heatershield,
-		/datum/crafting_recipe/roguetown/survival/peasantry/thresher/whetstone,
-		/datum/crafting_recipe/roguetown/survival/peasantry/shovel/whetstone,
-		/datum/crafting_recipe/roguetown/survival/peasantry/hoe/whetstone,
-		/datum/crafting_recipe/roguetown/survival/peasantry/pitchfork/whetstone,
-		/datum/crafting_recipe/roguetown/survival/peasantry/peasantwarflail,
-		/datum/crafting_recipe/roguetown/survival/peasantry/waraxe,
-		/datum/crafting_recipe/roguetown/survival/peasantry/warspear_hoe,
-		/datum/crafting_recipe/roguetown/survival/peasantry/warspear_pitchfork,
-		/datum/crafting_recipe/roguetown/survival/peasantry/scythe,)
-
-	AddElement(
-		/datum/element/slapcrafting,\
-		slapcraft_recipes = slapcraft_recipe_list,\
-		)
+	. += span_info("Small logs are used to craft stone-and-wooden tools, cutlery, prosthetics, buckets, paper, weapons, shields, tarots, and bows. Left-clicking a small log with a handsaw turns it into planks, which is quite useful for carpentry and construction.")
 
 /obj/item/grown/log/tree/small/attackby(obj/item/I, mob/living/user, params)
 	if(item_flags & IN_STORAGE)
@@ -246,38 +177,15 @@
 	smeltresult = /obj/item/rogueore/coal
 	lumber_amount = 0
 
-/obj/item/grown/log/tree/bowpartial/Initialize(mapload)
-	. = ..()
-	var/static/list/slapcraft_recipe_list = list(
-		/datum/crafting_recipe/roguetown/survival/bow,
-		)
-
-	AddElement(
-		/datum/element/slapcrafting,\
-		slapcraft_recipes = slapcraft_recipe_list,\
-		)
-
 /obj/item/grown/log/tree/bowpartial/recurve
 	name = "recurve bowstave"
 	desc = "An incomplete recurve bow, waiting to be strung."
 	icon_state = "recurve_stave"
 
-/obj/item/grown/log/tree/bowpartial/recurve/Initialize(mapload)
-	. = ..()
-	var/static/list/slapcraft_recipe_list = list(
-		/datum/crafting_recipe/roguetown/survival/recurvebow,
-		)
-
 /obj/item/grown/log/tree/bowpartial/longbow
 	name = "long bowstave"
 	desc = "An incomplete longbow, waiting to be strung."
 	icon_state = "longbow_stave"
-
-/obj/item/grown/log/tree/bowpartial/longbow/Initialize(mapload)
-	. = ..()
-	var/static/list/slapcraft_recipe_list = list(
-		/datum/crafting_recipe/roguetown/survival/longbow,
-		)
 
 /obj/item/grown/log/tree/stick
 	name = "stick"
@@ -301,7 +209,7 @@
 
 /obj/item/grown/log/tree/stick/get_mechanics_examine(mob/user)
 	. = ..()
-	. += span_info("'Slapcrafts' for sticks include torches, arrows, spades, tools, and knives. Left-click a stick with a tool that has the 'CUT' intent selected to carve it into a stake.")
+	. += span_info("Sticks are used to craft torches, arrows, spades, tools, and knives. Left-click a stick with a tool that has the 'CUT' intent selected to carve it into a stake.")
 
 /obj/item/grown/log/tree/stick/Crossed(mob/living/L)
 	. = ..()
@@ -326,29 +234,6 @@
 	if(random_icon)
 		icon_state = "stick[rand(1,2)]"
 	..()
-	var/static/list/slapcraft_recipe_list = list(
-		/datum/crafting_recipe/roguetown/survival/fishingcage,
-		/datum/crafting_recipe/roguetown/survival/woodspade,
-		/datum/crafting_recipe/roguetown/survival/stonetongs,
-		/datum/crafting_recipe/roguetown/survival/stoneknife,
-		/datum/crafting_recipe/roguetown/survival/broom,
-		/datum/crafting_recipe/roguetown/survival/woodcross,
-		/datum/crafting_recipe/roguetown/survival/dye_brush,
-		/datum/crafting_recipe/roguetown/survival/peasantry/thresher,
-		/datum/crafting_recipe/roguetown/survival/peasantry/shovel,
-		/datum/crafting_recipe/roguetown/survival/peasantry/hoe,
-		/datum/crafting_recipe/roguetown/survival/peasantry/pitchfork,
-		/datum/crafting_recipe/roguetown/survival/wickercloak,
-		/datum/crafting_recipe/roguetown/survival/torch,
-		/datum/crafting_recipe/roguetown/survival/stonearrow,
-		/datum/crafting_recipe/roguetown/survival/stonearrow_six,
-		/datum/crafting_recipe/roguetown/survival/wood_stake
-		)
-
-	AddElement(
-		/datum/element/slapcrafting,\
-		slapcraft_recipes = slapcraft_recipe_list,\
-		)
 
 /obj/item/grown/log/tree/stick/attack_self(mob/living/user)
 	if(!fragile)
@@ -461,17 +346,6 @@
 				return list("shrink" = 0.4,"sx" = -10,"sy" = 0,"nx" = 11,"ny" = 0,"wx" = -4,"wy" = 0,"ex" = 2,"ey" = 0,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0,"nturn" = 0,"sturn" = 0,"wturn" = 0,"eturn" = 0,"nflip" = 0,"sflip" = 8,"wflip" = 8,"eflip" = 0)
 			if("onbelt")
 				return list("shrink" = 0.3,"sx" = -2,"sy" = -5,"nx" = 4,"ny" = -5,"wx" = 0,"wy" = -5,"ex" = 2,"ey" = -5,"nturn" = 0,"sturn" = 0,"wturn" = 0,"eturn" = 0,"nflip" = 0,"sflip" = 0,"wflip" = 0,"eflip" = 0,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0)
-
-/obj/item/grown/log/tree/stake/Initialize(mapload)
-	. = ..()
-	var/static/list/slapcraft_recipe_list = list(
-		/datum/crafting_recipe/roguetown/survival/whetstone,
-		)
-
-	AddElement(
-		/datum/element/slapcrafting,\
-		slapcraft_recipes = slapcraft_recipe_list,\
-		)
 
 /obj/item/grown/log/tree/stake/ComponentInitialize()
 	. = ..()
@@ -599,4 +473,4 @@
 /obj/item/grown/log/tree/stick/dowel/get_mechanics_examine(mob/user)
 	. = ..()
 	. += span_info("All stick recipes will accept wood dowels as a substitute for sticks. However some recipes, such as fancy furniture, mechanisms, or other high-end crafts involving wood, will use dowels specifically.")
-	. += span_info("'Slapcrafts' for wood dowels include torches, arrows, spades, tools, and knives. Left-click a wood dowel with a tool that has the 'CUT' intent selected to carve it into a stake.")
+	. += span_info("Wood dowels are used to craft torches, arrows, spades, tools, and knives. Left-click a wood dowel with a tool that has the 'CUT' intent selected to carve it into a stake.")

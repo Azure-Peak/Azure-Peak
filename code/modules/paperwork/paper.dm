@@ -131,31 +131,6 @@
 	pixel_x = rand(-9, 9)
 	update_icon_state()
 	updateinfolinks()
-	var/static/list/slapcraft_recipe_list = list(
-		/datum/crafting_recipe/roguetown/cooking/sigsweet,
-		/datum/crafting_recipe/roguetown/cooking/sigdry,
-		/datum/crafting_recipe/roguetown/cooking/rocknutdry,
-		/datum/crafting_recipe/roguetown/cooking/menthadry,
-		/datum/crafting_recipe/roguetown/cooking/blackberrydry,
-		/datum/crafting_recipe/roguetown/cooking/appledry,
-		/datum/crafting_recipe/roguetown/cooking/menthaappledry,
-		/datum/crafting_recipe/roguetown/cooking/chocolatedry,
-		/datum/crafting_recipe/roguetown/cooking/strawberrydry,
-		/datum/crafting_recipe/roguetown/cooking/carrotdry,
-		/datum/crafting_recipe/roguetown/cooking/limedry,
-		/datum/crafting_recipe/roguetown/cooking/salviadry,
-		/datum/crafting_recipe/roguetown/cooking/salviavalerianadry,
-		/datum/crafting_recipe/roguetown/cooking/calenduladry,
-		/datum/crafting_recipe/roguetown/cooking/jacksberriesdry,
-		/datum/crafting_recipe/roguetown/cooking/jacksberriespoisondry,
-		/datum/crafting_recipe/roguetown/cooking/abyssdry,
-		/datum/crafting_recipe/roguetown/cooking/zigardry,
-		)
-
-	AddElement(
-		/datum/element/slapcrafting,\
-		slapcraft_recipes = slapcraft_recipe_list,\
-		)
 
 /obj/item/paper/update_icon_state()
 	if(mailer)
