@@ -4,6 +4,7 @@
 	min_party = DUNGEON_MIN_PARTY_BESIEGED_CASTLE
 	clear_value = DUNGEON_CLEAR_VALUE_BESIEGED_CASTLE_MIN
 	clear_value_max = DUNGEON_CLEAR_VALUE_BESIEGED_CASTLE_MAX
+	threat_bands_cleared = DUNGEON_CLEAR_THREAT_BANDS_BESIEGED_CASTLE
 	reoccupy_delay = DUNGEON_POCKET_REOCCUPY_DELAY
 	layouts = list(
 		/datum/map_template/dungeon_layout/besieged_castle = 1,

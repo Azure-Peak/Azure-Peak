@@ -48,6 +48,13 @@ export type Encampment = {
   major: boolean;
 };
 
+export type LeylineRupture = {
+  name: string;
+  region: string;
+  location: string;
+  bands: number;
+};
+
 export type TradeOrderRequirement = {
   label: string;
   quantity: number;
@@ -155,6 +162,7 @@ export type NoticeboardData = {
   postings: Posting[];
   scout_regions: ScoutRegion[];
   encampments: Encampment[];
+  ruptures: LeylineRupture[];
   trade_orders: TradeOrder[];
   harbor_demands: HarborDemand[];
   charters: Charter[];

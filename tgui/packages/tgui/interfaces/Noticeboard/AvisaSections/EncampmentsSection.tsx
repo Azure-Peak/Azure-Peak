@@ -11,8 +11,9 @@ import {
   SEAL_GREEN,
   SEAL_RED,
   SERIF,
+  sectionHeaderStyle,
 } from '../../common/parchment';
-import type { Encampment, NoticeboardData } from '../types';
+import type { Encampment, LeylineRupture, NoticeboardData } from '../types';
 
 const tableStyle: CSSProperties = {
   width: '100%',
@@ -60,6 +61,7 @@ export const encampmentStatus = (encampment: Encampment) => {
 
 export const EncampmentsSection = ({ data }: { data: NoticeboardData }) => {
   const encampments = data.encampments ?? [];
+  const ruptures = data.ruptures ?? [];
   const [helpOpen, setHelpOpen] = useState(false);
 
   return (
@@ -127,9 +129,57 @@ export const EncampmentsSection = ({ data }: { data: NoticeboardData }) => {
           </tbody>
         </table>
       )}
+
+      {ruptures.length > 0 && <RupturesTable ruptures={ruptures} />}
     </>
   );
 };
+
+const RupturesTable = ({ ruptures }: { ruptures: LeylineRupture[] }) => (
+  <div style={{ marginTop: 20 }}>
+    <div style={sectionHeaderStyle}>Leyline Ruptures</div>
+    <div style={{ color: INK_SOFT, fontSize: FONT_BODY, marginBottom: 8 }}>
+      Occasionally, the leylines in Kingshold can rupture, leading to pockets of
+      ruin from the older days of Tarichea, or as some scholars say, pockets of
+      ruins from another dimension or time. They are quite profitable to dive
+      into.
+    </div>
+    <div
+      style={{
+        color: INK_SOFT,
+        fontStyle: 'italic',
+        fontSize: FONT_BODY,
+        marginBottom: 8,
+      }}
+    >
+      These are the rumors of leyline ruptures in Kingshold, the alleged ruins
+      they lead to, and how many bands of threats they will clear once cleared.
+    </div>
+    <table style={tableStyle}>
+      <thead>
+        <tr>
+          <th style={headerCellStyle}>Alleged Ruin</th>
+          <th style={headerCellWithDivider}>Region</th>
+          <th style={headerCellWithDivider}>Threat Cleared</th>
+        </tr>
+      </thead>
+      <tbody>
+        {ruptures.map((rupture) => (
+          <tr key={rupture.name}>
+            <td style={{ ...cellStyle, fontWeight: 'bold' }}>{rupture.name}</td>
+            <td style={cellWithDivider}>
+              {[rupture.region, rupture.location].filter(Boolean).join(', ') ||
+                '-'}
+            </td>
+            <td style={cellWithDivider}>
+              {rupture.bands ? `${rupture.bands} bands` : '-'}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+);
 
 const HelpPanel = () => (
   <div

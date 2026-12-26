@@ -85,7 +85,7 @@
 		var/area/spot_area = get_area(spot)
 		if(isturf(spot.loc) && spot_area.threat_region == threat_region)
 			spots += spot.loc
-	exit_turf = length(spots) ? pick(spots) : get_turf(portal)
+	exit_turf = length(spots) ? pick(spots) : portal.get_front_turf()
 	return exit_turf
 
 /datum/dungeon/proc/get_return_block(mob/living/user)
@@ -97,7 +97,7 @@
 	return "Only the leader of my fellowship can open the portal."
 
 /datum/dungeon/proc/open_return()
-	send_return_area(state == DUNGEON_STATE_CLEARED ? get_exit_turf() : get_turf(portal))
+	send_return_area(state == DUNGEON_STATE_CLEARED ? get_exit_turf() : portal.get_front_turf())
 
 /datum/dungeon/proc/send_return_area(turf/destination)
 	var/list/untouched = get_untouched_objects()

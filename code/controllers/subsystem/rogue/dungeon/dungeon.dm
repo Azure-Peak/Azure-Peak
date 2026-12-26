@@ -116,8 +116,9 @@ SUBSYSTEM_DEF(dungeons)
 	dungeon.portal = portal
 	portal.dungeon = dungeon
 	portal.desc = "A portal made from ruptured leylines, leading to one of the old ruins of Tarichea. It requires a fellowship of [dungeon.min_party] or more."
-	var/area/portal_area = get_area(portal)
+	var/area/portal_area = get_area(portal.get_front_turf())
 	dungeon.threat_region = portal_area.threat_region
+	portal.rough_location = portal.get_rough_location(dungeon.threat_region)
 	for(var/turf/tile as anything in dungeon.get_layout_turfs())
 		var/obj/structure/fluff/traveltile/dungeon/pocket_exit/exit = locate() in tile
 		if(!exit)
@@ -202,6 +203,19 @@ SUBSYSTEM_DEF(dungeons)
 			"holder" = dungeon.report_holder ? capitalize(dungeon.report_holder) : "",
 			"reported" = dungeon.report_state ? dungeon.report_age_label() : "",
 			"major" = dungeon.major,
+		))
+	return rows
+
+/datum/controller/subsystem/dungeons/proc/build_rupture_rows()
+	var/list/rows = list()
+	for(var/datum/dungeon/dungeon as anything in dungeons)
+		if(!dungeon.portal)
+			continue
+		rows += list(list(
+			"name" = dungeon.name,
+			"region" = dungeon.threat_region || "",
+			"location" = dungeon.portal.rough_location || "",
+			"bands" = dungeon.threat_region ? dungeon.threat_bands_cleared : 0,
 		))
 	return rows
 

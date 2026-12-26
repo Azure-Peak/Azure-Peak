@@ -108,6 +108,7 @@
 	var/list/data = list()
 	data["scout_regions"] = SSregionthreat.build_scout_region_rows()
 	data["encampments"] = SSdungeons.build_encampment_rows()
+	data["ruptures"] = SSdungeons.build_rupture_rows()
 	data["trade_orders"] = build_trade_orders()
 	data["harbor_demands"] = build_harbor_demands()
 	data["charters"] = build_charters()
