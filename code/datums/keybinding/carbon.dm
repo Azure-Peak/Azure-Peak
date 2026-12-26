@@ -286,7 +286,7 @@
 	if (!iscarbon(user.mob))
 		return FALSE
 	var/mob/living/carbon/C = user.mob
-	C.swap_rmb_intent(null, 1)
+	C.swap_rmb_intent(/datum/rmb_intent/feint)
 	return TRUE
 
 /datum/keybinding/carbon/rmb_intent_2
@@ -300,7 +300,7 @@
 	if (!iscarbon(user.mob))
 		return FALSE
 	var/mob/living/carbon/C = user.mob
-	C.swap_rmb_intent(null, 2)
+	C.swap_rmb_intent(/datum/rmb_intent/aimed)
 	return TRUE
 
 /datum/keybinding/carbon/rmb_intent_3
@@ -314,7 +314,7 @@
 	if (!iscarbon(user.mob))
 		return FALSE
 	var/mob/living/carbon/C = user.mob
-	C.swap_rmb_intent(null, 3)
+	C.swap_rmb_intent(/datum/rmb_intent/strong)
 	return TRUE
 
 /datum/keybinding/carbon/rmb_intent_4
@@ -328,7 +328,7 @@
 	if (!iscarbon(user.mob))
 		return FALSE
 	var/mob/living/carbon/C = user.mob
-	C.swap_rmb_intent(null, 4)
+	C.swap_rmb_intent(/datum/rmb_intent/swift)
 	return TRUE
 
 /datum/keybinding/carbon/rmb_intent_5
@@ -342,7 +342,7 @@
 	if (!iscarbon(user.mob))
 		return FALSE
 	var/mob/living/carbon/C = user.mob
-	C.swap_rmb_intent(null, 5)
+	C.swap_rmb_intent(/datum/rmb_intent/riposte)
 	return TRUE
 
 /datum/keybinding/carbon/rmb_intent_6
@@ -356,7 +356,7 @@
 	if (!iscarbon(user.mob))
 		return FALSE
 	var/mob/living/carbon/C = user.mob
-	C.swap_rmb_intent(null, 6)
+	C.swap_rmb_intent(/datum/rmb_intent/weak)
 	return TRUE
 
 /datum/keybinding/carbon/cycle_rmb_intent
