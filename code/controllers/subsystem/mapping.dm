@@ -84,12 +84,12 @@ SUBSYSTEM_DEF(mapping)
 	repopulate_sorted_areas()
 	process_teleport_locs()			//Sets up the wizard teleport locations
 	preloadTemplates()
-	SSdungeons.load_layouts()
 	// Add the transit level
 	transit = add_new_zlevel("Transit/Reserved", list(ZTRAIT_RESERVED = TRUE))
 	repopulate_sorted_areas()
 	initialize_reserved_level(transit.z_value)
 	generate_z_level_linkages()
+	SSdungeons.load_layouts()
 	return ..()
 
 /datum/controller/subsystem/mapping/proc/generate_z_level_linkages()
