@@ -3,6 +3,8 @@
 	var/threat_region
 	var/list/area_types = list()
 	var/list/occupying_factions = list()
+	var/list/layouts = list()
+	var/datum/map_template/dungeon_layout/layout
 	var/state = DUNGEON_STATE_EMPTY
 	var/datum/dungeon_faction/occupier
 	var/datum/quest_faction/quest_faction

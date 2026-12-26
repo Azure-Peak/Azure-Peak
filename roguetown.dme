@@ -2089,6 +2089,7 @@
 #include "code\modules\dungeons\dungeon_gates.dm"
 #include "code\modules\dungeons\dungeon_gear.dm"
 #include "code\modules\dungeons\dungeon_landmarks.dm"
+#include "code\modules\dungeons\dungeon_layouts.dm"
 #include "code\modules\dungeons\goblin_fort.dm"
 #include "code\modules\dungeons\gundu_zirak.dm"
 #include "code\modules\dungeons\manor.dm"

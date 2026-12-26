@@ -3,6 +3,7 @@
 	var/id = null //The internal ID of a template, so we don't need to use name
 	var/width = 0
 	var/height = 0
+	var/floors = 0
 	var/mappath = null
 	var/loaded = 0 // Times loaded this round
 	var/datum/parsed_map/cached_map
@@ -28,6 +29,7 @@
 	if(bounds)
 		width = bounds[MAP_MAXX] // Assumes all templates are rectangular, have a single Z level, and begin at 1,1,1
 		height = bounds[MAP_MAXY]
+		floors = bounds[MAP_MAXZ]
 		if(cache)
 			cached_map = parsed
 	return bounds
@@ -78,7 +80,7 @@
 
 	return level
 
-/datum/map_template/proc/load(turf/T, centered = FALSE)
+/datum/map_template/proc/load(turf/T, centered = FALSE, place_on_top = TRUE)
 	if(centered)
 		T = locate(T.x - round(width/2) , T.y - round(height/2) , T.z)
 	if(!T)
@@ -98,7 +100,7 @@
 	// ruins clogging up memory for the whole round.
 	var/datum/parsed_map/parsed = cached_map || new(file(mappath))
 	cached_map = keep_cached_map ? parsed : null
-	if(!parsed.load(T.x, T.y, T.z, crop_map = TRUE, no_changeturf=(SSatoms.initialized == INITIALIZATION_INSSATOMS), place_on_top = TRUE))
+	if(!parsed.load(T.x, T.y, T.z, crop_map = TRUE, no_changeturf=(SSatoms.initialized == INITIALIZATION_INSSATOMS), place_on_top = place_on_top))
 		return
 	var/list/bounds = parsed.bounds
 	if(!bounds)

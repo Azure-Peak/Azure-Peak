@@ -8,6 +8,7 @@ SUBSYSTEM_DEF(dungeons)
 	var/list/boss_winches = list()
 	var/list/boss_gates = list()
 	var/list/dungeon_chests = list()
+	var/list/layout_levels = list()
 
 /datum/controller/subsystem/dungeons/PreInit()
 	for(var/dungeon_type in subtypesof(/datum/dungeon))
@@ -69,6 +70,60 @@ SUBSYSTEM_DEF(dungeons)
 	for(var/datum/dungeon/dungeon as anything in dungeons)
 		dungeon.setup()
 	return ..()
+
+/datum/controller/subsystem/dungeons/proc/load_layouts()
+	find_layout_levels()
+	for(var/datum/dungeon/dungeon as anything in dungeons)
+		if(!length(dungeon.layouts))
+			continue
+		var/datum/map_template/dungeon_layout/layout_type = pickweight(dungeon.layouts)
+		var/datum/map_template/dungeon_layout/layout = SSmapping.map_templates[initial(layout_type.id)]
+		if(!istype(layout, layout_type) || !layout.width)
+			stack_trace("Dungeon layout [layout_type] for [dungeon.name] has no usable map")
+			continue
+		var/turf/corner = place_layout(layout)
+		if(!corner || !layout.load(corner, place_on_top = FALSE))
+			stack_trace("Dungeon layout [layout_type] for [dungeon.name] failed to load")
+			continue
+		dungeon.layout = layout
+
+/datum/controller/subsystem/dungeons/proc/find_layout_levels()
+	var/datum/dungeon_layout_level/current
+	for(var/z in SSmapping.levels_by_trait(ZTRAIT_DUNGEON_LAYOUTS))
+		if(current && z == current.bottom_z + current.floors && SSmapping.level_trait(z, ZTRAIT_DOWN))
+			current.floors++
+			continue
+		current = new /datum/dungeon_layout_level(z, 1)
+		layout_levels += current
+
+/datum/controller/subsystem/dungeons/proc/place_layout(datum/map_template/dungeon_layout/layout)
+	for(var/datum/dungeon_layout_level/level as anything in layout_levels)
+		var/turf/corner = level.place(layout)
+		if(corner)
+			return corner
+	var/datum/dungeon_layout_level/new_level = add_layout_level(layout)
+	return new_level.place(layout)
+
+/datum/controller/subsystem/dungeons/proc/add_layout_level(datum/map_template/dungeon_layout/layout)
+	world.increase_max_x(layout.width + 2)
+	world.increase_max_y(layout.height + 2)
+	var/bottom_z
+	for(var/story in 1 to layout.floors)
+		var/list/traits = list(
+			ZTRAIT_STATION = TRUE,
+			ZTRAIT_IGNORE_WEATHER_TRAIT = TRUE,
+			ZTRAIT_DUNGEON_LAYOUTS = TRUE,
+		)
+		if(story < layout.floors)
+			traits[ZTRAIT_UP] = TRUE
+		if(story > 1)
+			traits[ZTRAIT_DOWN] = TRUE
+		var/datum/space_level/space_level = SSmapping.add_new_zlevel("Dungeon Layouts [story]", traits)
+		if(!bottom_z)
+			bottom_z = space_level.z_value
+	var/datum/dungeon_layout_level/level = new(bottom_z, layout.floors)
+	layout_levels += level
+	return level
 
 /datum/controller/subsystem/dungeons/proc/claim_mapped_loot()
 	if(initialized)
