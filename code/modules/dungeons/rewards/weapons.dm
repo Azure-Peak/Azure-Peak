@@ -97,9 +97,9 @@
 
 /obj/item/rogueweapon/greataxe/steel/doublehead/dungeon_unique
 	name = "manheaver"
-	force = 18
-	force_wielded = 38
-	wdefense = 4
+	force = parent_type::force + DUNGEON_UNIQUE_1H_FORCE
+	force_wielded = parent_type::force_wielded + DUNGEON_UNIQUE_2H_FORCE
+	wdefense = parent_type::wdefense + DUNGEON_UNIQUE_WDEF
 	smeltresult = null
 	sellprice = DUNGEON_UNIQUE_SELLPRICE
 
@@ -189,10 +189,10 @@
 /obj/item/rogueweapon/stoneaxe/battle/hornwulf/aspirant
 	name = "axe of the Aspirant"
 	desc = "A vicious, two-handed long axe for those who aspires to kill their way to divinity."
-	force = 22
-	force_wielded = 37
-	max_blade_int = 450
-	wdefense = 5
+	force = parent_type::force + DUNGEON_UNIQUE_1H_FORCE
+	force_wielded = parent_type::force_wielded + DUNGEON_UNIQUE_2H_FORCE
+	max_blade_int = parent_type::max_blade_int + DUNGEON_UNIQUE_SHARPNESS
+	wdefense = parent_type::wdefense + DUNGEON_UNIQUE_WDEF
 	smeltresult = null
 	sellprice = DUNGEON_UNIQUE_SELLPRICE
 

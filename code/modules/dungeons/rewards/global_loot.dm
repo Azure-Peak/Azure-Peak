@@ -19,7 +19,7 @@ GLOBAL_LIST_INIT(dungeon_global_utilities, list(
 	/datum/dungeon_loot_batch/tinctures = 1,
 ))
 
-GLOBAL_LIST_INIT(dungeon_global_weapons, list(
+GLOBAL_LIST_INIT(dungeon_global_gear, list(
 	/obj/item/ammo_casing/caseless/rogue/javelin/steel/returning = 1,
 	/obj/item/rogueweapon/huntingknife/throwingknife/steel/returning = 1,
 	/obj/item/rogueweapon/stoneaxe/hurlbat/returning = 1,
@@ -27,6 +27,15 @@ GLOBAL_LIST_INIT(dungeon_global_weapons, list(
 	/obj/item/rogueweapon/woodstaff/implement/grand/melee_magi = 1,
 	/obj/item/quiver/mechanized/bow/goblin_king = 1,
 	/obj/item/quiver/mechanized/bow/plenty = 1,
+	/obj/item/clothing/suit/roguetown/armor/leather/heavy/coat/drakkynhide = 1,
+	/obj/item/clothing/head/roguetown/headband/monk/master = 1,
+	/obj/item/clothing/suit/roguetown/armor/gambeson/heavy/besilked = 1,
+	/obj/item/clothing/suit/roguetown/armor/plate/full/siegebow_proofed = 1,
+	/obj/item/clothing/suit/roguetown/armor/brigandine/heavy/silk_reinforced = 1,
+	/obj/item/clothing/suit/roguetown/armor/brigandine/light/reiver = 1,
+	/obj/item/clothing/neck/roguetown/coif/heavypadding/spidersilk = 1,
+	/obj/item/clothing/wrists/roguetown/bracers/cloth/monk/master = 1,
+	/obj/item/clothing/gloves/roguetown/plate/azurian_knight = 1,
 ))
 
 // Each tincture is worth less than a single unique item so they'll come in a batch

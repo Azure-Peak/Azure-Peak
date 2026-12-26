@@ -389,22 +389,22 @@
 	region?.reduce_latent_ambush(threat_bands_cleared * THREAT_POINTS_PER_BAND)
 
 /datum/dungeon/proc/spawn_reward(extra_rolls = 0)
-	var/list/global_weapons = GLOB.dungeon_global_weapons.Copy()
+	var/list/global_gear = GLOB.dungeon_global_gear.Copy()
 	var/list/global_utilities = GLOB.dungeon_global_utilities.Copy()
 	var/list/faction_pool = occupier?.completion_pool?.Copy()
 	var/has_faction_reward = length(faction_pool)
 	for(var/i in 1 to 1 + extra_rolls)
-		add_reward(length(faction_pool) ? take_reward(faction_pool) : take_global_reward(global_weapons, global_utilities))
+		add_reward(length(faction_pool) ? take_reward(faction_pool) : take_global_reward(global_gear, global_utilities))
 	if(has_faction_reward && prob(DUNGEON_GLOBAL_LOOT_CHANCE))
-		add_reward(take_global_reward(global_weapons, global_utilities))
+		add_reward(take_global_reward(global_gear, global_utilities))
 	spawn_valuables()
 
 /datum/dungeon/proc/take_reward(list/pool)
 	. = pickweight(pool)
 	pool -= .
 
-/datum/dungeon/proc/take_global_reward(list/weapons, list/utilities)
-	return take_reward(prob(DUNGEON_GLOBAL_WEAPON_CHANCE) ? weapons : utilities)
+/datum/dungeon/proc/take_global_reward(list/gear, list/utilities)
+	return take_reward(prob(DUNGEON_GLOBAL_GEAR_CHANCE) ? gear : utilities)
 
 /datum/dungeon/proc/add_reward(reward_type)
 	if(ispath(reward_type, /datum/dungeon_loot_batch))
