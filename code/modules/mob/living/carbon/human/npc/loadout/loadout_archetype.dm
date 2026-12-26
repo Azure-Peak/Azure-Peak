@@ -62,6 +62,7 @@ GLOBAL_LIST_INIT(npc_crafting_skills, list(
 	var/list/variants
 	var/ai_controller
 	var/default_ward = /datum/action/cooldown/spell/conjure_arcyne_ward
+	var/aspect_variant
 	var/list/traits
 	var/taur_type
 	var/list/taur_colors
@@ -229,7 +230,7 @@ GLOBAL_LIST_INIT(npc_crafting_skills, list(
 		if(!aspect)
 			stack_trace("npc archetype [type] names unknown magic aspect [aspect_type]")
 			continue
-		aspect.grant_npc_spells(H, aspects[aspect_type])
+		aspect.grant_npc_spells(H, aspects[aspect_type], aspect_variant)
 	if(default_ward)
 		for(var/datum/action/cooldown/spell/conjure_arcyne_ward/upgraded in H.actions)
 			if(upgraded.type == default_ward)

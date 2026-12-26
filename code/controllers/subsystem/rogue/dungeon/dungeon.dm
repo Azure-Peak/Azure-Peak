@@ -78,13 +78,25 @@ SUBSYSTEM_DEF(dungeons)
 	for(var/datum/dungeon/dungeon as anything in dungeons)
 		if(length(dungeon.layouts))
 			unused += dungeon
+	var/list/random_portals = list()
 	for(var/obj/structure/fluff/traveltile/dungeon/unknown_portal/portal as anything in shuffle(unknown_portals))
+		if(!portal.dungeon_type)
+			random_portals += portal
+			continue
+		var/datum/dungeon/dungeon = locate(portal.dungeon_type) in unused
+		if(!dungeon)
+			stack_trace("[portal.type] at [AREACOORD(portal)] has no free [portal.dungeon_type]")
+			continue
+		unused -= dungeon
+		open_layout(portal, dungeon)
+	for(var/obj/structure/fluff/traveltile/dungeon/unknown_portal/portal as anything in random_portals)
 		if(!length(unused))
 			return
-		var/datum/dungeon/dungeon = pick_n_take(unused)
-		var/turf/corner = load_layout(dungeon)
-		if(corner)
-			link_portal(portal, dungeon)
+		open_layout(portal, pick_n_take(unused))
+
+/datum/controller/subsystem/dungeons/proc/open_layout(obj/structure/fluff/traveltile/dungeon/unknown_portal/portal, datum/dungeon/dungeon)
+	if(load_layout(dungeon))
+		link_portal(portal, dungeon)
 
 /datum/controller/subsystem/dungeons/proc/load_layout(datum/dungeon/dungeon)
 	var/datum/map_template/dungeon_layout/layout_type = pickweight(dungeon.layouts)

@@ -364,6 +364,7 @@
 	melee = SKILL_LEVEL_EXPERT
 	brawl = SKILL_LEVEL_EXPERT
 	magic = SKILL_LEVEL_EXPERT
+	aspect_variant = "mastery"
 	armor_training = ARMOR_CLASS_HEAVY
 	loadouts = list(
 		/datum/npc_loadout/armor/luxplate/zizo_heavy,
