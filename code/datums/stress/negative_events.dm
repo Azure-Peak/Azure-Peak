@@ -516,6 +516,11 @@
 	stressadd = 4
 	desc = span_boldred("I feel watched... did something *hear* me?")
 
+/datum/stressevent/dendor_treechop
+	timer = 5 MINUTES
+	stressadd = 3
+	desc = span_boldred("The great tree of time was felled! Dendor's fury cries out upon the lands!")
+
 /datum/stressevent/something_stirs/telescope
 	desc = span_boldred("That THING'S red eyes are still burning in my mind...")
 

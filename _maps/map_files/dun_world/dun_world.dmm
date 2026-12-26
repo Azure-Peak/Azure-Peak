@@ -87386,8 +87386,6 @@
 	pixel_x = 0
 	},
 /obj/structure/flora/roguetree/wise/druids{
-	max_integrity = 5000;
-	name = "The Great Tree of Time";
 	pixel_x = -9;
 	pixel_y = 1
 	},

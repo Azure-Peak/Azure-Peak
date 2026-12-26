@@ -147,6 +147,7 @@
 	max_integrity = 400
 	var/activated = FALSE
 	var/cooldown = FALSE
+	var/druidic = FALSE
 	var/retaliation_messages = list(
 		"LEAVE FOREST ALONE!",
 		"DENDOR PROTECTS!",
@@ -157,12 +158,31 @@
 /obj/structure/flora/roguetree/wise/Initialize(mapload)
 	. = ..()
 	icon_state = "mystical"
+	if(druidic)
+		set_light(3, 3, 3, l_color = "#66FF99") //magical glow
 
 /obj/structure/flora/roguetree/wise/attackby(obj/item/I, mob/user, params)
 	. = ..()
 	if(activated && !cooldown)
 		retaliate(user)
 
+/obj/structure/flora/roguetree/wise/Destroy()
+	if(druidic)
+		launch_omen_event() //its kind of important, man.
+		visible_message(span_userdanger("A great rumble fills the air as [src] is felled, the ground shakes as something roars out in anger..."))
+		priority_announce("A sudden loud rumbling echos from the grove, as the distant wails of creachers echo from the forest as if compelled by divine fury, something important has been cut down!", "Bad Omen", 'sound/misc/evilevent.ogg')
+		for(var/mob/M in range(7,src))
+			shake_camera(M, 7, 1)
+		SSParticleWeather.run_weather(/datum/particle_weather/blood_rain_storm, TRUE)
+		//every dendorite is going to hate you for this
+		for(var/mob/living/carbon/human/dendorfollower as anything in GLOB.human_list)
+			if(!istype(dendorfollower.patron, /datum/patron/divine/dendor))
+				continue
+			to_chat(dendorfollower, span_userdanger("You feel the pain of [dendorfollower.patron]!"))
+			dendorfollower.add_stress(/datum/stressevent/dendor_treechop)
+			dendorfollower.playsound_local(get_turf(dendorfollower), 'sound/misc/astratascream.ogg', 60, FALSE, pressure_affected = FALSE) //Only Dendorites can hear their god scream in agony.
+			dendorfollower.emote("painscream", intentional = FALSE)
+	. = ..()
 
 /obj/structure/flora/roguetree/wise/proc/retaliate(mob/living/target)
 	if(cooldown || !istype(target) || !activated)
@@ -183,6 +203,27 @@
 	// clear any pre-exising sound
 	SEND_SOUND(usr, sound(null))
 	user.playsound_local(src, 'sound/music/tree.ogg', 80, FALSE)
+	if(ishuman(user) && druidic)
+		var/mob/living/carbon/human/H = user
+		if(H.patron.type == /datum/patron/divine/dendor)
+			. += skill_check_text("Dendor", TRUE, "The divine tree of Dendor. For untold ages, this tree has stood testament against Aeon's grip itself.")
+			. += span_boldwarning("As it is murmured through the Earth itself, etched into your very mind, the Treefather oft communes through few but the most longest lasting trees in the forests...")
+			. += span_boldwarning("And although he oft remains restless, maddened and oft in fury towards the ever present defilement of nature, the Treefather's madness holds a hallowed truth;")
+			. += span_boldwarning("to stray too far from the wilds into a future of stone coffins and steel artifice, would get us nowhere. For without nature to provide, the lands would not exist that sustain us.")
+			. += span_boldwarning("And without the lands to sustain us, we would simply cease to grow and blossum into something greater, lyfe and death alyke are nessessity for true change, it is nature itself.")
+		else
+			. += skill_check_text("Dendor", FALSE, "My devotion to Dendor is too weak, the whispers of the void remain silent.")
+
+/obj/structure/flora/roguetree/wise/druids
+	name = "the Great Tree of Time"
+	desc = "A blessed and sacred relic of a primordial tree, ancient beyond years. Said to be an emanation of the \
+	Tree Father himself, whose presence imbues druids with wild energies. It is wildly taboo \
+	among Dendorites to fell a tree through which their God is peering. But this tree in particular \
+	is said to be a gift of Dendor himself, to his followers to fell it would be an afront beyond measure."
+	druidic = TRUE
+	activated = TRUE
+	max_integrity = 1600 //no longer 5000, throws you back with every hit. reasonably high you can't 4 tap it with an axe but you can destroy it with persistance and an axe without needing half of a round or 2 blast satchels.
+
 
 /obj/structure/flora/roguetree/wise/druids/take_damage(damage_amount, damage_type = BRUTE || BURN, damage_flag, sound_effect = TRUE)
 	. = ..()
