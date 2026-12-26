@@ -10,7 +10,16 @@
 	var/list/layout_tiles = list()
 	var/list/layout_objects = list()
 	var/list/layout_clutter = list()
-	var/wipe_timer
+	var/empty_timer
+	var/min_party = DUNGEON_MIN_PARTY
+	var/run_timer
+	var/run_deadline = 0
+	var/turf/exit_turf
+	var/datum/weakref/run_leader
+	var/obj/structure/fluff/traveltile/dungeon/pocket_exit/exit_portal
+	var/list/party = list()
+	var/list/entered_ckeys = list()
+	var/list/cleared_ckeys = list()
 	var/state = DUNGEON_STATE_EMPTY
 	var/datum/dungeon_faction/occupier
 	var/datum/quest_faction/quest_faction
@@ -24,6 +33,7 @@
 	var/boss_gates_open = FALSE
 	var/list/chests = list()
 	var/clear_value = 0
+	var/clear_value_max = 0
 	var/obj/effect/spawner/lootdrop/guaranteed_valuable
 	var/guaranteed_valuable_min = 0
 	var/guaranteed_valuable_max = 0
@@ -72,8 +82,8 @@
 
 /datum/dungeon/proc/activate()
 	active = TRUE
-	deltimer(wipe_timer)
-	wipe_timer = null
+	deltimer(empty_timer)
+	empty_timer = null
 	presence_timer = addtimer(CALLBACK(src, PROC_REF(check_presence)), DUNGEON_PRESENCE_CHECK, TIMER_STOPPABLE)
 	file_report()
 
@@ -99,8 +109,8 @@
 	presence_timer = null
 	if(reoccupy_pending)
 		reoccupy()
-	else if(layout && state == DUNGEON_STATE_OCCUPIED && has_fallen_players())
-		wipe_timer = addtimer(CALLBACK(src, PROC_REF(on_wipe_due)), DUNGEON_POCKET_WIPE_DELAY, TIMER_STOPPABLE)
+	else if(layout && state == DUNGEON_STATE_OCCUPIED)
+		empty_timer = addtimer(CALLBACK(src, PROC_REF(on_empty_due)), DUNGEON_POCKET_EMPTY_DELAY, TIMER_STOPPABLE)
 
 /datum/dungeon/proc/roll_occupier(skip)
 	var/list/choices = occupying_factions.Copy()
@@ -308,8 +318,8 @@
 	deltimer(reoccupy_timer)
 	reoccupy_timer = null
 	reoccupy_pending = FALSE
-	deltimer(wipe_timer)
-	wipe_timer = null
+	deltimer(empty_timer)
+	empty_timer = null
 	deltimer(spawn_timer)
 	spawn_timer = null
 	QDEL_LIST(spawn_queue)
@@ -331,6 +341,7 @@
 	set_fog(FALSE)
 	if(layout)
 		clean_layout()
+		release_party()
 
 /datum/dungeon/proc/set_fog(raised)
 	for(var/obj/effect/oneway/dungeon_fog/fog as anything in fog_walls)
@@ -361,10 +372,13 @@
 
 /datum/dungeon/proc/complete()
 	state = DUNGEON_STATE_CLEARED
+	cleared_ckeys |= entered_ckeys
 	set_fog(FALSE)
 	set_boss_gates_open(TRUE)
 	reoccupy_timer = addtimer(CALLBACK(src, PROC_REF(on_reoccupy_due)), reoccupy_delay, TIMER_STOPPABLE)
 	file_report()
+	if(layout)
+		start_looting()
 	unseal_chests()
 	spawn_reward(challenge?.taken ? DUNGEON_CHALLENGE_EXTRA_ROLLS : 0)
 	if(challenge)
@@ -405,7 +419,7 @@
 	reward_refs += WEAKREF(reward)
 
 /datum/dungeon/proc/spawn_valuables()
-	var/budget = clear_value
+	var/budget = clear_value_max ? rand(clear_value, clear_value_max) : clear_value
 	var/drop_count = 0
 	if(guaranteed_valuable)
 		for(var/i in 1 to rand(guaranteed_valuable_min, guaranteed_valuable_max))

@@ -69,8 +69,8 @@
 	for(var/datum/dungeon_mapped_mob/record as anything in mapped_mobs)
 		if(record.mob_ref?.resolve() == occupant)
 			return
-	if(portal && (occupant.mind || is_tame(occupant)))
-		occupant.forceMove(get_turf(portal))
+	if(occupant.mind || is_tame(occupant))
+		occupant.forceMove(get_exit_turf())
 		return
 	qdel(occupant)
 
@@ -86,10 +86,14 @@
 			return TRUE
 	return FALSE
 
-/datum/dungeon/proc/on_wipe_due()
-	wipe_timer = null
-	if(state == DUNGEON_STATE_OCCUPIED && !has_players())
-		reoccupy()
+/datum/dungeon/proc/on_empty_due()
+	empty_timer = null
+	if(state != DUNGEON_STATE_OCCUPIED || has_players())
+		return
+	if(has_fallen_players())
+		end_run()
+	else
+		release_party()
 
 /datum/dungeon_layout_tile
 	var/turf/tile

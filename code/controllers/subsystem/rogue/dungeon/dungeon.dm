@@ -102,6 +102,10 @@ SUBSYSTEM_DEF(dungeons)
 
 /datum/controller/subsystem/dungeons/proc/link_portal(obj/structure/fluff/traveltile/dungeon/unknown_portal/portal, datum/dungeon/dungeon)
 	dungeon.portal = portal
+	portal.dungeon = dungeon
+	portal.desc = "A portal made from ruptured leylines, leading to one of the old ruins of Tarichea. It requires a fellowship of [dungeon.min_party] or more."
+	var/area/portal_area = get_area(portal)
+	dungeon.threat_region = portal_area.threat_region
 	for(var/turf/tile as anything in dungeon.get_layout_turfs())
 		var/obj/structure/fluff/traveltile/dungeon/pocket_exit/exit = locate() in tile
 		if(!exit)
@@ -110,6 +114,8 @@ SUBSYSTEM_DEF(dungeons)
 		portal.aportalgoesto = "[dungeon.type]_exit"
 		exit.aportalid = portal.aportalgoesto
 		exit.aportalgoesto = portal.aportalid
+		exit.dungeon = dungeon
+		dungeon.exit_portal = exit
 		return
 	stack_trace("Dungeon layout [dungeon.layout.type] for [dungeon.name] has no exit")
 

@@ -68,7 +68,6 @@
 
 /area/rogue/under/cave/orc_arena
 	name = "Arena of the Sinistar"
-	loot_budget = LOOT_BUDGET_ORC_ARENA
 	icon_state = "under"
 	first_time_text = "ARENA OF THE SINISTAR"
 	droning_sound = 'sound/music/area/dungeon2.ogg'

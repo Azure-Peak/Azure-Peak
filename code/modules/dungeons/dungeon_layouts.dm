@@ -47,6 +47,7 @@
 	name = "Portal to an Unknown Dungeon"
 	aportalid = null
 	aportalgoesto = null
+	var/datum/dungeon/dungeon
 
 /obj/structure/fluff/traveltile/dungeon/unknown_portal/New(loc, ...)
 	SSdungeons.unknown_portals += src
@@ -54,11 +55,118 @@
 
 /obj/structure/fluff/traveltile/dungeon/unknown_portal/Destroy()
 	SSdungeons.unknown_portals -= src
+	if(dungeon)
+		dungeon.portal = null
+		dungeon = null
 	return ..()
+
+/obj/structure/fluff/traveltile/dungeon/unknown_portal/get_mechanics_examine(mob/user)
+	. = ..()
+	if(dungeon)
+		. += span_info("The leader of the fellowship must spend [DisplayTimeText(DUNGEON_OPEN_TIME)] opening the portal. Nobody can enter while in combat.")
+		. += span_info("You have [DisplayTimeText(DUNGEON_RUN_TIME + DUNGEON_RUN_WARNING)] total to clear a ruin before you are booted out, regardless of success.")
+		. += span_info("A ruin is considered cleared once its owner is killed.")
+		. += span_info("Upon clearing a ruin, you have [DisplayTimeText(DUNGEON_LOOT_TIME)] to take any spoils to the [DUNGEON_RETURN_RANGE * 2 + 1]x[DUNGEON_RETURN_RANGE * 2 + 1] area at the entrance. You, and anything except stationary structures near there, will be taken out.")
+		. += span_info("Only the fellowship leader can activate the return portal, after [DisplayTimeText(DUNGEON_RETURN_TIME)].")
+		. += span_info("Clearing a ruin will lower the threat in the region it is in.")
+		. += span_info("A ruin will regenerate and can be raided by another party [DisplayTimeText(dungeon.reoccupy_delay)] after it is cleared.")
+		. += span_info("After clearing a ruin, or being wiped out, the fellowship within will be tossed outside into a random Forlorne spot with the spoils on their body.")
+
+/obj/structure/fluff/traveltile/dungeon/unknown_portal/can_go(atom/movable/AM)
+	. = ..()
+	if(!. || !dungeon)
+		return
+	var/block_reason = dungeon.get_entry_block(AM)
+	if(block_reason)
+		to_chat(AM, span_warning(block_reason))
+		return FALSE
+
+/obj/structure/fluff/traveltile/dungeon/unknown_portal/try_living_travel(obj/structure/fluff/traveltile/T, mob/living/L)
+	if(!dungeon || length(dungeon.party))
+		return ..()
+	if(L.doing || L.pulledby || !can_go(L))
+		return FALSE
+	L.visible_message(span_warning("[L] begins to open [src]!"), span_notice("I begin to open [src]..."))
+	if(!do_after(L, DUNGEON_OPEN_TIME, needhand = FALSE, target = src, extra_checks = CALLBACK(dungeon, TYPE_PROC_REF(/datum/dungeon, can_enter), L)))
+		var/block_reason = dungeon.get_entry_block(L)
+		if(block_reason)
+			to_chat(L, span_warning(block_reason))
+		return FALSE
+	if(L.pulledby)
+		to_chat(L, span_warning("I can't go, something's holding onto me."))
+		return FALSE
+	perform_travel(T, L)
+	return TRUE
+
+/obj/structure/fluff/traveltile/dungeon/unknown_portal/perform_travel(obj/structure/fluff/traveltile/T, mob/living/L)
+	if(!dungeon)
+		return ..()
+	var/block_reason = dungeon.get_entry_block(L)
+	if(block_reason)
+		to_chat(L, span_warning(block_reason))
+		return
+	var/list/passengers = get_passengers(L)
+	for(var/mob/living/carbon/human/passenger as anything in passengers)
+		if(passenger.is_in_combat() || !dungeon.is_eligible(passenger) || !is_in_party(passenger, L))
+			to_chat(L, span_warning("[passenger] cannot enter the portal!"))
+			return
+	dungeon.enter_run(L)
+	for(var/mob/living/carbon/human/passenger as anything in passengers)
+		dungeon.enter_run(passenger)
+	return ..()
+
+/obj/structure/fluff/traveltile/dungeon/unknown_portal/proc/is_in_party(mob/living/passenger, mob/living/user)
+	if(length(dungeon.party))
+		return WEAKREF(passenger) in dungeon.party
+	return user.current_fellowship.has_member(passenger)
+
+/obj/structure/fluff/traveltile/dungeon/unknown_portal/proc/get_passengers(mob/living/user)
+	. = list()
+	var/list/carried = list(user)
+	if(length(user.buckled_mobs))
+		carried += user.buckled_mobs
+	if(user.pulling)
+		carried += user.pulling
+		if(length(user.pulling.buckled_mobs))
+			carried += user.pulling.buckled_mobs
+	for(var/atom/movable/carrier as anything in carried)
+		if(ishuman(carrier))
+			. |= carrier
+		for(var/mob/living/carbon/human/hidden in carrier.GetAllContents())
+			. |= hidden
+	. -= user
 
 /obj/structure/fluff/traveltile/dungeon/pocket_exit
 	aportalid = null
 	aportalgoesto = null
+	var/datum/dungeon/dungeon
+
+/obj/structure/fluff/traveltile/dungeon/pocket_exit/Destroy()
+	if(dungeon)
+		dungeon.exit_portal = null
+		dungeon = null
+	return ..()
+
+/obj/structure/fluff/traveltile/dungeon/pocket_exit/get_mechanics_examine(mob/user)
+	. = ..()
+	if(dungeon)
+		. += span_info("Upon clearing a ruin, you have [DisplayTimeText(DUNGEON_LOOT_TIME)] to take any spoils to the [DUNGEON_RETURN_RANGE * 2 + 1]x[DUNGEON_RETURN_RANGE * 2 + 1] area at the entrance. You, and anything except stationary structures near there, will be taken out.")
+		. += span_info("Only the fellowship leader can activate the return portal, after [DisplayTimeText(DUNGEON_RETURN_TIME)].")
+
+/obj/structure/fluff/traveltile/dungeon/pocket_exit/try_living_travel(obj/structure/fluff/traveltile/T, mob/living/L)
+	if(!dungeon)
+		return ..()
+	if(L.doing || L.pulledby || !can_go(L))
+		return FALSE
+	var/block_reason = dungeon.get_return_block(L)
+	if(block_reason)
+		to_chat(L, span_warning(block_reason))
+		return FALSE
+	L.visible_message(span_warning("[L] begins to open [src]!"), span_notice("I begin to open [src]..."))
+	if(!do_after(L, DUNGEON_RETURN_TIME, needhand = FALSE, target = src) || L.pulledby)
+		return FALSE
+	dungeon.open_return()
+	return TRUE
 
 /obj/structure/fluff/traveltile/dungeon/pocket_exit/graggar
 	name = "portal"

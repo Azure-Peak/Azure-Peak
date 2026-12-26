@@ -1,7 +1,8 @@
 /datum/dungeon/orc_arena
 	name = "Arena of the Sinistar"
 	area_types = list(/area/rogue/under/cave/orc_arena)
-	clear_value = DUNGEON_CLEAR_VALUE_ORC_ARENA
+	clear_value = DUNGEON_CLEAR_VALUE_ORC_ARENA_MIN
+	clear_value_max = DUNGEON_CLEAR_VALUE_ORC_ARENA_MAX
 	reoccupy_delay = DUNGEON_POCKET_REOCCUPY_DELAY
 	layouts = list(
 		/datum/map_template/dungeon_layout/orc_arena = 1,
