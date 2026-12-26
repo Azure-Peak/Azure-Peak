@@ -382,7 +382,8 @@ SUBSYSTEM_DEF(church_altar)
 		if(!istype(user))
 			return FALSE
 		var/is_thief = !has_church_head_authority(user)
-		if(is_thief && world.time < user.next_altar_theft_allowed)
+		var/is_church = (user.job in GLOB.church_positions)
+		if(is_thief && !is_church && world.time < user.next_altar_theft_allowed)
 			altar_smite(user)
 			return TRUE
 		var/offering_name = html_encode(offering.name)
@@ -390,11 +391,10 @@ SUBSYSTEM_DEF(church_altar)
 		if(!QDELETED(offering) && offering.loc == src)
 			to_chat(user, span_warning("The offering could not be removed from the altar."))
 			return FALSE
-		var/is_church = (user.job in GLOB.church_positions)
-		if(GLOB.church_devotion.has_undivided_upgrade("voice_heavens"))
+		if(is_thief && GLOB.church_devotion.has_undivided_upgrade("voice_heavens"))
 			if(is_church)
 				GLOB.church_devotion.notify_clergy("An ethereal voice rings through your head: [html_encode(user.real_name)], of the Church, is removing [offering_name] from the altar.")
-			else if(is_thief)
+			else
 				GLOB.church_devotion.notify_clergy("An ethereal voice rings through your head: [offering_name] has been stolen from the altar.")
 		if(is_thief)
 			user.next_altar_theft_allowed = world.time + ALTAR_THEFT_COOLDOWN
