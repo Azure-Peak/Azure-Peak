@@ -67,7 +67,7 @@ export const DmMapsIncludeTarget = new Juke.Target({
 export const NpcMapIconsTarget = new Juke.Target({
   inputs: [
     'code/**/*.dm',
-    'tools/map_labels/*.+(py|dm)',
+    'tools/map_labels/*.py',
     'icons/map_icons/npcs.dmi',
     'icons/mob/human.dmi',
     'icons/clothing/**/*.dmi',

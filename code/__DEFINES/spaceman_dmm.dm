@@ -61,7 +61,6 @@
 
 	/// Labels for icon and text for the mob. Format is "FACTION - ROLE". Building will draw the icons automatically.
 	#define MAP_LABEL(X) icon = 'icons/map_icons/npcs.dmi'; icon_state = X
-	#include "../../tools/map_labels/missing_labels.dm"
 #else
 	#define RETURN_TYPE(X)
 	#define SHOULD_CALL_PARENT(X)
