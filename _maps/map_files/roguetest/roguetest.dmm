@@ -2028,6 +2028,10 @@
 	},
 /turf/open/floor/rogue/concrete,
 /area/rogue/indoors/town/church/chapel)
+"VC" = (
+/obj/structure/fluff/traveltile/dungeon/unknown_portal,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/underdark/north)
 "VD" = (
 /obj/structure/fluff/customsign{
 	desc = "COURIER QUEST"
@@ -3272,7 +3276,7 @@ bW
 bW
 bW
 bW
-bW
+VC
 rk
 "}
 (22,1,1) = {"

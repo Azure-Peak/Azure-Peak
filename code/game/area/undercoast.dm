@@ -66,6 +66,17 @@
 	deathsight_message = "a dark cave where Abyssor's dream echoes"
 	detail_text = DETAIL_TEXT_ORC_STRONGHOLD
 
+/area/rogue/under/cave/orc_arena
+	name = "Arena of the Sinistar"
+	loot_budget = LOOT_BUDGET_ORC_ARENA
+	icon_state = "under"
+	first_time_text = "ARENA OF THE SINISTAR"
+	droning_sound = 'sound/music/area/dungeon2.ogg'
+	droning_sound_dusk = null
+	droning_sound_night = null
+	ceiling_protected = TRUE
+	dungeon_area = TRUE
+
 /area/rogue/under/cave/menageriedungeon
 	name = "Menagerie"
 	loot_budget = LOOT_BUDGET_MENAGERIE

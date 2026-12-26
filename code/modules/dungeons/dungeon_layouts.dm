@@ -42,3 +42,20 @@
 		if(tile.type != world.turf)
 			return FALSE
 	return TRUE
+
+/obj/structure/fluff/traveltile/dungeon/unknown_portal
+	name = "Portal to an Unknown Dungeon"
+	aportalid = null
+	aportalgoesto = null
+
+/obj/structure/fluff/traveltile/dungeon/unknown_portal/New(loc, ...)
+	SSdungeons.unknown_portals += src
+	return ..()
+
+/obj/structure/fluff/traveltile/dungeon/unknown_portal/Destroy()
+	SSdungeons.unknown_portals -= src
+	return ..()
+
+/obj/structure/fluff/traveltile/dungeon/pocket_exit
+	aportalid = null
+	aportalgoesto = null

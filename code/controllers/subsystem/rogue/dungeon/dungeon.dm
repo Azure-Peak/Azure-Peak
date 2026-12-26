@@ -9,6 +9,7 @@ SUBSYSTEM_DEF(dungeons)
 	var/list/boss_gates = list()
 	var/list/dungeon_chests = list()
 	var/list/layout_levels = list()
+	var/list/unknown_portals = list()
 
 /datum/controller/subsystem/dungeons/PreInit()
 	for(var/dungeon_type in subtypesof(/datum/dungeon))
@@ -73,19 +74,43 @@ SUBSYSTEM_DEF(dungeons)
 
 /datum/controller/subsystem/dungeons/proc/load_layouts()
 	find_layout_levels()
+	var/list/unused = list()
 	for(var/datum/dungeon/dungeon as anything in dungeons)
-		if(!length(dungeon.layouts))
+		if(length(dungeon.layouts))
+			unused += dungeon
+	for(var/obj/structure/fluff/traveltile/dungeon/unknown_portal/portal as anything in shuffle(unknown_portals))
+		if(!length(unused))
+			return
+		var/datum/dungeon/dungeon = pick_n_take(unused)
+		var/turf/corner = load_layout(dungeon)
+		if(corner)
+			link_portal(portal, dungeon, corner)
+
+/datum/controller/subsystem/dungeons/proc/load_layout(datum/dungeon/dungeon)
+	var/datum/map_template/dungeon_layout/layout_type = pickweight(dungeon.layouts)
+	var/datum/map_template/dungeon_layout/layout = SSmapping.map_templates[initial(layout_type.id)]
+	if(!istype(layout, layout_type) || !layout.width)
+		stack_trace("Dungeon layout [layout_type] for [dungeon.name] has no usable map")
+		return null
+	var/turf/corner = place_layout(layout)
+	if(!corner || !layout.load(corner, place_on_top = FALSE))
+		stack_trace("Dungeon layout [layout_type] for [dungeon.name] failed to load")
+		return null
+	dungeon.layout = layout
+	return corner
+
+/datum/controller/subsystem/dungeons/proc/link_portal(obj/structure/fluff/traveltile/dungeon/unknown_portal/portal, datum/dungeon/dungeon, turf/corner)
+	var/turf/far_corner = locate(corner.x + dungeon.layout.width - 1, corner.y + dungeon.layout.height - 1, corner.z + dungeon.layout.floors - 1)
+	for(var/turf/tile as anything in block(corner, far_corner))
+		var/obj/structure/fluff/traveltile/dungeon/pocket_exit/exit = locate() in tile
+		if(!exit)
 			continue
-		var/datum/map_template/dungeon_layout/layout_type = pickweight(dungeon.layouts)
-		var/datum/map_template/dungeon_layout/layout = SSmapping.map_templates[initial(layout_type.id)]
-		if(!istype(layout, layout_type) || !layout.width)
-			stack_trace("Dungeon layout [layout_type] for [dungeon.name] has no usable map")
-			continue
-		var/turf/corner = place_layout(layout)
-		if(!corner || !layout.load(corner, place_on_top = FALSE))
-			stack_trace("Dungeon layout [layout_type] for [dungeon.name] failed to load")
-			continue
-		dungeon.layout = layout
+		portal.aportalid = "[dungeon.type]_portal"
+		portal.aportalgoesto = "[dungeon.type]_exit"
+		exit.aportalid = portal.aportalgoesto
+		exit.aportalgoesto = portal.aportalid
+		return
+	stack_trace("Dungeon layout [dungeon.layout.type] for [dungeon.name] has no exit")
 
 /datum/controller/subsystem/dungeons/proc/find_layout_levels()
 	var/datum/dungeon_layout_level/current
@@ -149,7 +174,7 @@ SUBSYSTEM_DEF(dungeons)
 /datum/controller/subsystem/dungeons/proc/build_encampment_rows()
 	var/list/rows = list()
 	for(var/datum/dungeon/dungeon as anything in dungeons)
-		if(!dungeon.boss_spawn)
+		if(!dungeon.boss_spawn || dungeon.layout)
 			continue
 		rows += list(list(
 			"name" = dungeon.name,

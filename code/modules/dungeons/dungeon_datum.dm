@@ -32,6 +32,7 @@
 	var/active = FALSE
 	var/presence_timer
 	var/occupation_count = 0
+	var/reoccupy_delay = DUNGEON_REOCCUPY_DELAY
 	var/reoccupy_timer
 	var/reoccupy_pending = FALSE
 	var/report_state
@@ -344,7 +345,7 @@
 	state = DUNGEON_STATE_CLEARED
 	set_fog(FALSE)
 	set_boss_gates_open(TRUE)
-	reoccupy_timer = addtimer(CALLBACK(src, PROC_REF(on_reoccupy_due)), DUNGEON_REOCCUPY_DELAY, TIMER_STOPPABLE)
+	reoccupy_timer = addtimer(CALLBACK(src, PROC_REF(on_reoccupy_due)), reoccupy_delay, TIMER_STOPPABLE)
 	file_report()
 	unseal_chests()
 	spawn_reward(challenge?.taken ? DUNGEON_CHALLENGE_EXTRA_ROLLS : 0)
