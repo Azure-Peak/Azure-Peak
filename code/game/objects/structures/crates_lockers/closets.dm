@@ -40,6 +40,7 @@
 	var/lockid = null
 	var/masterkey = FALSE
 	var/lock_strength = 100
+	var/lock_complexity = 4
 	throw_speed = 1
 	throw_range = 1
 	anchored = FALSE
@@ -272,9 +273,6 @@
 	if(istype(W, /obj/item/lockpick))
 		trypicklock(W, user)
 		return
-	if(istype(W, /obj/item/melee/touch_attack/lesserknock))
-		trypicklock(W, user)
-		return
 	if(istype(W,/obj/item/lockpickring))
 		var/obj/item/lockpickring/pickring = W
 		if(pickring.picks.len)
@@ -330,65 +328,10 @@
 		to_chat(user, "<span class='warning'>The lock is obj_broken.</span>")
 		return
 	else
-		var/lockprogress = 0
-		var/locktreshold = lock_strength
-
-		var/obj/item/lockpick/P = I
-		var/mob/living/L = user
-
-		var/pickskill = user.get_skill_level(/datum/skill/misc/lockpicking)
-		var/perbonus = L.STAPER/5
-		var/picktime = 70
-		var/pickchance = 35
-		var/moveup = 10
-
-		var/silentpick = HAS_TRAIT(user, TRAIT_SILENT_LOCKPICK)
-		var/gildedeyes = HAS_TRAIT(user, TRAIT_GILDED_SIGHT)
-
-		picktime -= (pickskill * 10)
-		picktime = clamp(picktime, 10, 70)
-
-		moveup += (pickskill * 3)
-		moveup = clamp(moveup, 10, 30)
-
-		pickchance += pickskill * 10
-		pickchance += perbonus
-		pickchance *= P.picklvl
-		pickchance = clamp(pickchance, 1, 95)
-
-		if(gildedeyes)
-			picktime = clamp(picktime, 10, 15)
-
-		while(!QDELETED(I) &&(lockprogress < locktreshold))
-			if(!do_after(user, picktime, target = src))
-				break
-			if(prob(pickchance))
-				lockprogress += moveup
-				if(silentpick)
-					playsound(src.loc, pick('sound/items/pickgood1.ogg','sound/items/pickgood2.ogg'), 2, TRUE)
-				else
-					playsound(src.loc, pick('sound/items/pickgood1.ogg','sound/items/pickgood2.ogg'), 5, TRUE)
-				to_chat(user, "<span class='warning'>Click...</span>")
-				if(L.mind)
-					add_sleep_experience(L, /datum/skill/misc/lockpicking, L.STAINT/2)
-				if(lockprogress >= locktreshold)
-					to_chat(user, "<span class='deadsay'>The locking mechanism gives.</span>")
-					record_featured_stat(FEATURED_STATS_CRIMINALS, user)
-					record_round_statistic(STATS_LOCKS_PICKED)
-					togglelock(user)
-					break
-				else
-					continue
-			else
-				if(silentpick)
-					playsound(loc, 'sound/items/pickbad.ogg', 2, TRUE)
-				else
-					playsound(loc, 'sound/items/pickbad.ogg', 40, TRUE)
-				I.take_damage(1, BRUTE, "blunt")
-				to_chat(user, "<span class='warning'>Clack.</span>")
-				add_sleep_experience(L, /datum/skill/misc/lockpicking, L.STAINT/4)
-				continue
-		return
+		if(!istype(user, /mob/living))
+			return
+		var/mob/living/H = user
+		H.try_pick(src, I, lock_strength)
 
 /obj/structure/closet/proc/tool_interact(obj/item/W, mob/user)//returns TRUE if attackBy call shouldnt be continued (because tool was used/closet was of wrong type), FALSE if otherwise
 	. = FALSE

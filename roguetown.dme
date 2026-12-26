@@ -984,6 +984,7 @@
 #include "code\datums\loadout\loadout_shoes.dm"
 #include "code\datums\loadout\loadout_tools.dm"
 #include "code\datums\loadout\loadout_triumph.dm"
+#include "code\datums\lockpicking\lockpicking.dm"
 #include "code\datums\looping_sounds\_looping_sound.dm"
 #include "code\datums\looping_sounds\item_sounds.dm"
 #include "code\datums\looping_sounds\weather.dm"
