@@ -426,7 +426,8 @@
 			budget -= initial(guaranteed_valuable.loot_value)
 			drop_count++
 			drop_valuable(guaranteed_valuable, drop_count)
-	var/list/candidates = GLOB.dungeon_valuables.Copy()
+	var/list/faction_valuables = occupier?.valuables
+	var/list/candidates = length(faction_valuables) ? faction_valuables.Copy() : GLOB.dungeon_valuables.Copy()
 	while(length(candidates))
 		var/obj/effect/spawner/lootdrop/spawner_type = pickweight(candidates)
 		var/cost = initial(spawner_type.loot_value)
