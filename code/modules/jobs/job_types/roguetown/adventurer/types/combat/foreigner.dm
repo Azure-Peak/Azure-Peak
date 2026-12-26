@@ -296,6 +296,7 @@
 			"traits" = list(TRAIT_ARCYNE, TRAIT_MEDICINE_EXPERT, TRAIT_ALCHEMY_EXPERT),
 			"spells" = list(
 				/datum/action/cooldown/spell/kinetic_pulse,
+				/datum/action/cooldown/spell/kinetic_pulse/self_pulse,
 				/datum/action/cooldown/spell/vizier/restoration/lesser,
 				/datum/action/cooldown/spell/bestow_ward,
 				/datum/action/cooldown/spell/mending,
