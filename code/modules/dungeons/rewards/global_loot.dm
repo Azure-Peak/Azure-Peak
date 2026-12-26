@@ -27,7 +27,7 @@ GLOBAL_LIST_INIT(dungeon_global_gear, list(
 	/obj/item/rogueweapon/woodstaff/implement/grand/melee_magi = 1,
 	/obj/item/quiver/mechanized/bow/goblin_king = 1,
 	/obj/item/quiver/mechanized/bow/plenty = 1,
-	/obj/item/rogueweapon/sword/long/kriegmesser/grob = 1,
+	/obj/item/rogueweapon/sword/long/kriegmesser/gross = 1,
 	/obj/item/rogueweapon/greatsword/grenz/champion = 1,
 	/obj/item/rogueweapon/halberd/champion = 1,
 	/obj/item/gun/ballistic/revolver/grenadelauncher/bow/longbow/fifteen_stones = 1,
@@ -41,6 +41,10 @@ GLOBAL_LIST_INIT(dungeon_global_gear, list(
 	/obj/item/clothing/neck/roguetown/coif/heavypadding/spidersilk = 1,
 	/obj/item/clothing/wrists/roguetown/bracers/cloth/monk/master = 1,
 	/obj/item/clothing/gloves/roguetown/plate/azurian_knight = 1,
+))
+
+GLOBAL_LIST_INIT(dungeon_bonus_loot, list(
+	/obj/item/rogueweapon/sword/long/kriegmesser/grob = 1,
 ))
 
 // Each tincture is worth less than a single unique item so they'll come in a batch

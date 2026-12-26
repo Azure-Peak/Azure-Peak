@@ -397,6 +397,8 @@
 		add_reward(length(faction_pool) ? take_reward(faction_pool) : take_global_reward(global_gear, global_utilities))
 	if(has_faction_reward && prob(DUNGEON_GLOBAL_LOOT_CHANCE))
 		add_reward(take_global_reward(global_gear, global_utilities))
+	if(prob(DUNGEON_BONUS_LOOT_CHANCE))
+		add_reward(pickweight(GLOB.dungeon_bonus_loot))
 	spawn_valuables()
 
 /datum/dungeon/proc/take_reward(list/pool)

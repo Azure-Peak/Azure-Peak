@@ -213,12 +213,25 @@
 	. = ..()
 	AddComponent(/datum/component/dungeon_unique, "is too famous", DUNGEON_UNIQUE_GLOW_PURPLE)
 
-/obj/item/rogueweapon/sword/long/kriegmesser/grob
-	name = "Grobkriegmesser"
+/obj/item/rogueweapon/sword/long/kriegmesser/gross
+	name = "Großkriegmesser"
 	desc = "All Grenzelhoftians know that simply by prefixing your kriegmesser with the word 'Great', can one achieve greatness by heaving your enemy in half!"
 	force = 25 + DUNGEON_UNIQUE_1H_FORCE
 	force_wielded = 30 + DUNGEON_UNIQUE_2H_FORCE
 	max_blade_int = 320 + DUNGEON_UNIQUE_SHARPNESS
+	smeltresult = null
+	sellprice = DUNGEON_UNIQUE_SELLPRICE
+
+/obj/item/rogueweapon/sword/long/kriegmesser/gross/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/dungeon_unique, "is too famous")
+
+/obj/item/rogueweapon/sword/long/kriegmesser/grob
+	name = "Grobkriegmesser"
+	desc = "One of the first things taught in the Celestial Academy of Magos in Grenzelhoft is that words have power, and you must be precise lest you invoke the wrong spell, enchantment, or summon a demon. You are staring down the creation of one such mistake, likely by a foreign student in the academy. Someone has confused Groß for Grob, and has thus made a kriegmesser that is utterly inferior to even an ordinary one. Not to be confused with Großkriegmesser. At least it will make a good display piece."
+	force = 25 - DUNGEON_UNIQUE_1H_FORCE
+	force_wielded = 30 - DUNGEON_UNIQUE_2H_FORCE
+	max_blade_int = 320 - DUNGEON_UNIQUE_SHARPNESS
 	smeltresult = null
 	sellprice = DUNGEON_UNIQUE_SELLPRICE
 
@@ -273,3 +286,17 @@
 /obj/item/gun/ballistic/revolver/grenadelauncher/sling/shepherd/ComponentInitialize()
 	. = ..()
 	AddComponent(/datum/component/dungeon_unique, "is too famous")
+
+/obj/item/rogueweapon/greatsword/grenz/flamberge/paalloy/exarch
+	name = "flamberge of the exarch's champion"
+	desc = "For the power of Tarichea must be defended with gilbranze and magick alyke."
+	force = 14 + DUNGEON_UNIQUE_1H_FORCE
+	force_wielded = 35 + DUNGEON_UNIQUE_2H_FORCE
+	max_blade_int = 180 + DUNGEON_UNIQUE_SHARPNESS
+	max_integrity = 130 + DUNGEON_UNIQUE_2H_INTEGRITY
+	smeltresult = null
+	sellprice = DUNGEON_UNIQUE_SELLPRICE
+
+/obj/item/rogueweapon/greatsword/grenz/flamberge/paalloy/exarch/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/dungeon_unique, "is too famous", DUNGEON_UNIQUE_GLOW_PURPLE)

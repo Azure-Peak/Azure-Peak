@@ -16,4 +16,5 @@
 	)
 	completion_pool = list(
 		/obj/item/rogueweapon/contraption/steelprosthetic/sword_arm = 1,
+		/obj/item/rogueweapon/greatsword/grenz/flamberge/paalloy/exarch = 1,
 	)

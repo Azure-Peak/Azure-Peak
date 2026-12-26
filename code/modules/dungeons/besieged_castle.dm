@@ -19,6 +19,9 @@
 	boss_types = list(
 		/mob/living/carbon/human/species/skeleton/unstrippable_npc/zizo_pyromancer = 1,
 	)
+	completion_pool = list(
+		/obj/item/rogueweapon/greatsword/grenz/flamberge/paalloy/exarch = 1,
+	)
 
 /datum/map_template/dungeon_layout/besieged_castle
 	name = "Besieged Castle"
