@@ -5,17 +5,16 @@
 	worshippers = "Gamblers, Bards, Artists, and the Silver-Tongued"
 	mob_traits = list(TRAIT_XYLIX)
 	miracles = list(/datum/action/cooldown/spell/touch/orison					= CLERIC_ORI,
-					/obj/effect/proc_holder/spell/self/xylixslip				= CLERIC_T0,
-					/obj/effect/proc_holder/spell/invoked/ventriloquism			= CLERIC_T0,
-					/obj/effect/proc_holder/spell/invoked/mimicry				= CLERIC_T0,
+					/datum/action/cooldown/spell/xylix/xylixslip				= CLERIC_T0,
+					/datum/action/cooldown/spell/xylix/ventrilmimic				= CLERIC_T0,
+					/datum/action/cooldown/spell/xylix/encore					= CLERIC_T1,
 					/datum/action/cooldown/spell/miracle/heal					= CLERIC_T1,
 					/datum/action/cooldown/spell/miracle/bloodmiracle			= CLERIC_T1,
-					/obj/effect/proc_holder/spell/invoked/tipscales				= CLERIC_T1,
 					/datum/action/cooldown/spell/projectile/vicious_mockery		= CLERIC_T1,
-					/obj/effect/proc_holder/spell/invoked/vendetta				= CLERIC_T2,
-					/obj/effect/proc_holder/spell/invoked/mastersillusion		= CLERIC_T2,
-					/obj/effect/proc_holder/spell/targeted/touch/parlor_trick	= CLERIC_T3,
-					/obj/effect/proc_holder/spell/invoked/abscond				= CLERIC_T4,
+					/datum/action/cooldown/spell/xylix/mastersillusion			= CLERIC_T2,
+					/datum/action/cooldown/spell/xylix/tarot					= CLERIC_T2,
+					/datum/action/cooldown/spell/touch/xylix/parlor_trick		= CLERIC_T3,
+					/datum/action/cooldown/spell/xylix/abscond					= CLERIC_T4,
 					/obj/effect/proc_holder/spell/invoked/resurrect/xylix		= CLERIC_T4,
 	)
 	traits_tier = list(TRAIT_XYLIX_DEVOTEE = CLERIC_T0) //Requires a minimal holy skill or the 'Devotee' virtue to unlock. Rerolls luck events
