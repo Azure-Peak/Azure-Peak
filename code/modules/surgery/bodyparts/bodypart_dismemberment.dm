@@ -595,6 +595,12 @@
 		holder.temporarilyRemoveItemFromInventory(head, TRUE)
 	return head.attach_limb(src)
 
+/mob/living/carbon/human/proc/restore_fallen_body(list/severed, list/lost)
+	if(!get_bodypart(BODY_ZONE_HEAD))
+		reattach_head()
+	restore_limbs(severed)
+	restore_organs(lost)
+
 /mob/living/carbon/human/proc/restore_limbs(list/severed)
 	. = FALSE
 	for(var/zone in severed)

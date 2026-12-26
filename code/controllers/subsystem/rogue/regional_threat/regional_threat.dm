@@ -107,8 +107,7 @@ SUBSYSTEM_DEF(regionthreat)
 			_infamous_target = 5,
 			_infamous_faction_weights = list(
 				QUEST_FACTION_GNOLL = 7,
-			),
-			_blockade_travel_fee = BLOCKADE_TRAVEL_FEE_COAST
+			)
 		),
 		new /datum/threat_region(
 			_region_name = THREAT_REGION_MOUNT_DECAP,
@@ -139,8 +138,7 @@ SUBSYSTEM_DEF(regionthreat)
 			_infamous_target = 3,
 			_infamous_faction_weights = list(
 				QUEST_FACTION_GNOLL = 3,
-			),
-			_blockade_travel_fee = BLOCKADE_TRAVEL_FEE_MOUNTAIN
+			)
 		),
 		// Underdark cannot be tamed — min_ambush is high, keeping the region permanently dangerous.
 		new /datum/threat_region(
@@ -163,8 +161,7 @@ SUBSYSTEM_DEF(regionthreat)
 			_payout_multiplier = 1.2,
 			_kill_target_floor = 6,
 			_notorious_target = 4,
-			_infamous_target = 3,
-			_blockade_travel_fee = BLOCKADE_TRAVEL_FEE_MOUNTAIN
+			_infamous_target = 3
 		)
 	)
 

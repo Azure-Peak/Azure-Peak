@@ -2937,3 +2937,21 @@ GLOBAL_LIST_INIT(sight_trait_signals, build_sight_trait_signals())
 ///the humanmob version of this proc accounts for hag names. in general, use real_name directly when you want to use it INTERNALLY. use get_unmasked_name if you want to display someone's "real name" to players
 /mob/living/proc/get_unmasked_name()
 	return real_name
+
+/mob/living/proc/accept_ghost_player(mob/dead/chosen)
+	if(istype(chosen, /mob/dead/new_player))
+		var/mob/dead/new_player/lobby = chosen
+		lobby.close_spawn_windows()
+	pulledby?.stop_pulling()
+	set_cmode(FALSE)
+	key = chosen.key
+	stop_sound_channel(CHANNEL_LOBBYMUSIC)
+	set_cmode(TRUE)
+	ambushable = FALSE
+	REMOVE_TRAIT(src, TRAIT_NPC_EXAMINE, list(TRAIT_GENERIC, INNATE_TRAIT))
+
+/mob/living/proc/release_ghost_player()
+	if(!key)
+		return
+	ghostize(FALSE)
+	ADD_TRAIT(src, TRAIT_NPC_EXAMINE, TRAIT_GENERIC)

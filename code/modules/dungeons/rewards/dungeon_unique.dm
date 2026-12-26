@@ -27,7 +27,7 @@
 
 /datum/component/dungeon_unique/proc/on_examine(datum/source, mob/user, list/examine_list)
 	SIGNAL_HANDLER
-	examine_list += span_info("It [unsellable_reason]; no captain will buy it.")
+	examine_list += span_info("This looks like an artifact.")
 
 /datum/component/dungeon_unique/proc/on_examine_name(datum/source, mob/user, list/override)
 	SIGNAL_HANDLER

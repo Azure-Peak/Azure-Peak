@@ -38,6 +38,9 @@
 	clear_hunt_timers()
 	clear_stream_timers()
 	stop_leash_tick()
+	drive_out_threat()
+
+/datum/quest/kill/proc/drive_out_threat()
 	if(threat_bands_cleared <= 0 || !region)
 		return
 	var/datum/threat_region/TR = SSregionthreat.get_region(region)

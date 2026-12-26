@@ -397,35 +397,16 @@
 		global_gear -= faction_pool
 		global_utilities -= faction_pool
 	for(var/i in 1 to 1 + extra_rolls)
-		add_reward(length(faction_pool) ? take_reward(faction_pool) : take_global_reward(global_gear, global_utilities))
+		add_reward(length(faction_pool) ? take_dungeon_loot(faction_pool) : take_global_dungeon_loot(global_gear, global_utilities))
 	if(has_faction_reward && prob(DUNGEON_GLOBAL_LOOT_CHANCE))
-		add_reward(take_global_reward(global_gear, global_utilities))
+		add_reward(take_global_dungeon_loot(global_gear, global_utilities))
 	if(prob(DUNGEON_BONUS_LOOT_CHANCE))
 		add_reward(pickweight(GLOB.dungeon_bonus_loot))
 	spawn_valuables()
 
-/datum/dungeon/proc/take_reward(list/pool)
-	. = pickweight(pool)
-	pool -= .
-
-/datum/dungeon/proc/take_global_reward(list/gear, list/utilities)
-	return take_reward(prob(DUNGEON_GLOBAL_GEAR_CHANCE) ? gear : utilities)
-
 /datum/dungeon/proc/add_reward(reward_type)
-	if(ispath(reward_type, /datum/dungeon_loot_batch))
-		var/datum/dungeon_loot_batch/batch = new reward_type
-		var/list/picks = batch.loot.Copy()
-		for(var/i in 1 to batch.amount)
-			if(!length(picks))
-				break
-			var/picked = pickweight(picks)
-			if(!batch.allow_repeats)
-				picks -= picked
-			add_reward(picked)
-		qdel(batch)
-		return
-	var/atom/movable/reward = new reward_type(get_turf(boss_spawn))
-	reward_refs += WEAKREF(reward)
+	for(var/atom/movable/reward as anything in spawn_dungeon_loot(reward_type, get_turf(boss_spawn)))
+		reward_refs += WEAKREF(reward)
 
 /datum/dungeon/proc/spawn_valuables()
 	var/budget = clear_value_max ? rand(clear_value, clear_value_max) : clear_value

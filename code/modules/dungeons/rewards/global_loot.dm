@@ -54,6 +54,29 @@ GLOBAL_LIST_INIT(dungeon_bonus_loot, list(
 	var/allow_repeats = FALSE
 	var/list/loot = list()
 
+/proc/take_dungeon_loot(list/pool)
+	. = pickweight(pool)
+	pool -= .
+
+/proc/take_global_dungeon_loot(list/gear, list/utilities)
+	return take_dungeon_loot(prob(DUNGEON_GLOBAL_GEAR_CHANCE) ? gear : utilities)
+
+/proc/spawn_dungeon_loot(loot_type, turf/spawn_turf)
+	. = list()
+	if(!ispath(loot_type, /datum/dungeon_loot_batch))
+		. += new loot_type(spawn_turf)
+		return
+	var/datum/dungeon_loot_batch/batch = new loot_type
+	var/list/picks = batch.loot.Copy()
+	for(var/i in 1 to batch.amount)
+		if(!length(picks))
+			break
+		var/picked = pickweight(picks)
+		if(!batch.allow_repeats)
+			picks -= picked
+		. += spawn_dungeon_loot(picked, spawn_turf)
+	qdel(batch)
+
 /datum/dungeon_loot_batch/tinctures
 	amount = DUNGEON_TINCTURE_BATCH
 	loot = list(

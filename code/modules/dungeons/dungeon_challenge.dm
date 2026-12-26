@@ -48,22 +48,13 @@
 	return "Play [boss?.real_name] in [dungeon.name] against [english_list(names, nothing_text = "adventurers")]?"
 
 /datum/dungeon_challenge/proc/hand_over(mob/living/boss, mob/dead/chosen)
-	if(istype(chosen, /mob/dead/new_player))
-		var/mob/dead/new_player/lobby = chosen
-		lobby.close_spawn_windows()
-	boss.pulledby?.stop_pulling()
-	boss.set_cmode(FALSE)
-	boss.key = chosen.key
-	boss.stop_sound_channel(CHANNEL_LOBBYMUSIC)
-	boss.set_cmode(TRUE)
-	boss.ambushable = FALSE
-	REMOVE_TRAIT(boss, TRAIT_NPC_EXAMINE, list(TRAIT_GENERIC, INNATE_TRAIT))
+	boss.accept_ghost_player(chosen)
 	boss_ref = WEAKREF(boss)
 	RegisterSignal(boss, COMSIG_MOVABLE_MOVED, PROC_REF(on_boss_moved))
 	taken = TRUE
 	to_chat(boss, span_danger("You are [boss.real_name], the owner of [dungeon.name]. Foolish adventurers have come for you!"))
 	to_chat(boss, span_danger("You cannot leave. The battle ends when you die or the challenger does."))
-	to_chat(boss, span_boldnotice("You may kill them. Do not remove them from the round or do unnecessary damage beyond what an NPC would do. There's no need to follow escalation rules as you likely are backed up by NPCs who will attack immediately for now, unless you are alone."))
+	to_chat(boss, span_boldnotice(GHOST_BOSS_RULES_LINE))
 	log_game("[key_name(boss)] took the boss of [dungeon.name] in a dungeon challenge.")
 	message_admins("[key_name_admin(boss)] took the boss of [dungeon.name] in a dungeon challenge at [ADMIN_COORDJMP(boss)].")
 
@@ -188,8 +179,7 @@
 		to_chat(boss, span_warning("The battle is over."))
 		boss.fully_heal()
 	boss.adjust_triumphs(DUNGEON_CHALLENGE_TRIUMPH, TRUE, "dungeon challenge: played the boss of [dungeon.name]")
-	boss.ghostize(FALSE)
-	ADD_TRAIT(boss, TRAIT_NPC_EXAMINE, TRAIT_GENERIC)
+	boss.release_ghost_player()
 
 /datum/dungeon_challenge/proc/restore_fallen()
 	for(var/datum/weakref/challenger_ref as anything in challengers)
@@ -200,7 +190,4 @@
 		if(!ishuman(challenger) || challenger.stat != DEAD)
 			continue
 		var/mob/living/carbon/human/fallen = challenger
-		if(!fallen.get_bodypart(BODY_ZONE_HEAD))
-			fallen.reattach_head()
-		fallen.restore_limbs(severed_limbs[challenger_ref])
-		fallen.restore_organs(lost_organs[challenger_ref])
+		fallen.restore_fallen_body(severed_limbs[challenger_ref], lost_organs[challenger_ref])

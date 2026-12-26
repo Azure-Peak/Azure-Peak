@@ -36,6 +36,7 @@
 #define DUNGEON_CHALLENGE_TICK (10 SECONDS)
 #define DUNGEON_CHALLENGE_EXTRA_ROLLS 1
 #define DUNGEON_CHALLENGE_TRIUMPH NOTORIOUS_BOUNTY_TRIUMPH
+#define GHOST_BOSS_RULES_LINE "You may kill them. Do not remove them from the round or do unnecessary damage beyond what an NPC would do. There's no need to follow escalation rules as you likely are backed up by NPCs who will attack immediately for now, unless you are alone."
 #define DUNGEON_BOSS_OUTLINE "dungeon_boss_outline"
 #define DUNGEON_BOSS_OUTLINE_COLOR "#ffee00"
 

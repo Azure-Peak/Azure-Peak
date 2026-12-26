@@ -99,9 +99,9 @@
 
 		<p><b>Blockade Scrolls</b> costs [BLOCKADE_SCROLL_PLEDGE_COST]m
 		draft regardless of region. The scroll pays a base of [BLOCKADE_SCROLL_REWARD]m
-		plus a flat travel stipend based on distance. The blockade is the same strength
+		times the same regional pay multiplier as other contracts. The blockade is the same strength
 		everywhere. The actual threat varies with regional faction composition.
-		Each person in range of the blockade (14 tiles) when the fight starts beyond <b>[BLOCKADE_FELLOWSHIP_REQUIREMENT]</b> will increase the threat by [QUEST_FELLOWSHIP_THREAT_PER_EXTRA_BLOCKADE * 100]%, up to a maximum of <b>[QUEST_FELLOWSHIP_SCALE_MAX]</b>. Each person past [BLOCKADE_FELLOWSHIP_REQUIREMENT] adds [QUEST_FELLOWSHIP_REWARD_PER_EXTRA * 100]% reward (multiplicative), but no more than +[(QUEST_FELLOWSHIP_REWARD_MULT_CAP - 1) * 100]%. A 6th defender will still add more threat proportionally. This non-linear scaling is meant to encourage you to bring extra friends along for your blockade!
+		Each person in range of the blockade (14 tiles) when the fight starts beyond <b>[BLOCKADE_FELLOWSHIP_REQUIREMENT]</b> will increase the threat by [QUEST_FELLOWSHIP_THREAT_PER_EXTRA_BLOCKADE * 100]%, up to a maximum of <b>[QUEST_FELLOWSHIP_SCALE_MAX]</b>. Each person past [BLOCKADE_FELLOWSHIP_REQUIREMENT] adds [QUEST_FELLOWSHIP_REWARD_PER_EXTRA * 100]% reward (multiplicative), but no more than +[(QUEST_FELLOWSHIP_REWARD_MULT_CAP - 1) * 100]%. The reward also rises with the added threat. Each person short of [BLOCKADE_FELLOWSHIP_REQUIREMENT] cuts the reward and the share of any hoard by [BLOCKADE_MISSING_DEFENDER_PAY_CUT * 100]%. This non-linear scaling is meant to encourage you to bring extra friends along for your blockade!
 		Completing a blockade gives a triumph reward of [BLOCKADE_CLEAR_TRIUMPHS] to all participants in the fellowship.
 		Every Steward and Clerk in the realm also gains [BLOCKADE_CLEAR_OFFICIAL_TRIUMPHS].
 		</p>
@@ -114,8 +114,8 @@
 		until the next day. The escort costs more the longer the blockade remains. Deals in a
 		blockaded region are halved in size, and no tribute comes through.</p>
 
-		<p>A Blockade Scroll may be withdrawn from Your Postings until the first wave
-		begins. The waves begin when the holder arrives. Each wave must be broken
+		<p>A Blockade Scroll may be withdrawn from Your Postings until the first attack
+		begins. The attacks begin when the holder arrives. Each attack must be broken
 		within [QUEST_STREAM_TIMER_DS / 600] minutes of spawning. There are warnings
 		at [DisplayTimeText(QUEST_STREAM_WARN_FIRST)], [DisplayTimeText(QUEST_STREAM_WARN_SECOND)] and
 		[DisplayTimeText(QUEST_STREAM_WARN_THIRD)] left.</p>
