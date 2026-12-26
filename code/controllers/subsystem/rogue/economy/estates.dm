@@ -19,6 +19,7 @@
 	var/rank = NOBLE_RANK_NONE
 	var/pay_rank = NOBLE_RANK_NONE
 	var/coin_override = 0
+	var/ministry_income = 0
 	var/undelivered_days = 0
 	var/undelivered_gifts = 0
 	var/unsent_parcels = 0
@@ -36,7 +37,7 @@
 				coin = ESTATE_COIN_GENTRY
 	if(get_realm())
 		coin = whole_mammon(coin * (1 - ESTATE_FOREIGN_ATC_FEE))
-	return coin
+	return coin + ministry_income
 
 /datum/noble_estate/proc/parcels_per_day()
 	var/parcels = 0
@@ -205,6 +206,11 @@
 			var/obj/item/gift = new gift_type()
 			gift.mark_as_gift()
 			items += gift
+	if(ishuman(H))
+		var/mob/living/carbon/human/councillor = H
+		var/datum/ministry/office = councillor.ministry_active
+		if(office)
+			office.add_package_items(items)
 	if(!length(items))
 		return
 	var/list/deliveries = list()

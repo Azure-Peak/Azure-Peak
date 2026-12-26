@@ -33,6 +33,11 @@
 		/datum/advclass/councillor/castellan
 	)
 
+/datum/job/roguetown/councillor/after_spawn(mob/living/H, mob/M, latejoin)
+	. = ..()
+	if(length(GLOB.ministry_bureaus))
+		H.mind?.AddSpell(new /obj/effect/proc_holder/spell/self/petition_ministry, H)
+
 /datum/advclass/councillor/herald
 	name = "Herald"
 	tutorial = "While lacking in some faculties, such as wealth and courtly advice, you have the uncanny ability to spread the word of the court, and rally people to your liege's cause. The crown saw it fit to employ you as a messenger, but may still lend an ear if you speak your mind. You may be the lowest rung of the ladder, but that rung still towers over everyone else in town."

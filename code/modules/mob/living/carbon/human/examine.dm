@@ -842,6 +842,9 @@
 		if(GLOB.church_election.is_vicar(src))
 			. += span_notice("<b>The acting head of the Church.</b>")
 
+		if(ministry_active)
+			. += span_smallnotice("[m3] been appointed as the <b>[ministry_active.office_title]</b>.")
+
 		var/is_ruler = SSticker.rulermob == src
 		var/list/standing = list()
 		if(is_ruler)

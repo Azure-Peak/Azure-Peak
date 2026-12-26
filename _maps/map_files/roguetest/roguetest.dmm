@@ -132,10 +132,6 @@
 "cQ" = (
 /turf/open/floor/rogue/dirt,
 /area/rogue/outdoors/beach/forest/north)
-"cU" = (
-/obj/structure/fluff/railing/corner/north_east,
-/turf/open/floor/rogue/tile/harem,
-/area/rogue/indoors)
 "cY" = (
 /obj/structure/flora/newtree,
 /turf/open/floor/rogue/grass,
@@ -409,12 +405,6 @@
 /obj/structure/fluff/alch,
 /turf/open/floor/rogue/blocks/newstone/alt,
 /area/rogue/indoors/town/physician)
-"kv" = (
-/obj/structure/fluff/railing/border{
-	dir = 10
-	},
-/turf/open/floor/rogue/tile/harem,
-/area/rogue/indoors)
 "kF" = (
 /obj/machinery/light/rogue/candle/blue,
 /obj/machinery/tanningrack,
@@ -750,10 +740,6 @@
 /obj/structure/flora/roguegrass/bush,
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/outdoors/woods/north)
-"rp" = (
-/obj/structure/fluff/railing/border/east,
-/turf/open/floor/rogue/tile/harem,
-/area/rogue/indoors)
 "rt" = (
 /obj/effect/landmark/quest_spawner/generic,
 /turf/open/floor/rogue/cobblerock,
@@ -826,14 +812,6 @@
 /obj/item/clothing/neck/roguetown/chaincoif,
 /obj/item/clothing/mask/rogue/facemask/steel,
 /turf/open/floor/rogue/dirt/road,
-/area/rogue/indoors)
-"tj" = (
-/obj/structure/fluff/railing/border{
-	dir = 9;
-	pixel_x = 0;
-	pixel_y = 3
-	},
-/turf/open/floor/rogue/tile/harem,
 /area/rogue/indoors)
 "tt" = (
 /mob/living/simple_animal/hostile/retaliate/rogue/saiga/saigabuck/tame/saddled,
@@ -947,12 +925,6 @@
 /obj/effect/landmark/start,
 /turf/open/floor/rogue/carpet/lord/right,
 /area/rogue/indoors/town/manor)
-"wv" = (
-/obj/structure/fluff/railing/border{
-	dir = 8
-	},
-/turf/open/floor/rogue/tile/harem,
-/area/rogue/indoors)
 "wE" = (
 /obj/structure/roguemachine/headeater,
 /turf/open/floor/rogue/carpet/lord/right,
@@ -1002,7 +974,6 @@
 /area/rogue/indoors)
 "xI" = (
 /obj/machinery/light/rogue/candle/r,
-/obj/structure/table/wood,
 /turf/open/floor/rogue/tile/harem,
 /area/rogue/indoors)
 "xO" = (
@@ -1074,10 +1045,6 @@
 /obj/item/flint,
 /obj/item/storage/bag/tray/peel,
 /turf/open/floor/rogue/blocks/stonered/tiny,
-/area/rogue/indoors)
-"zb" = (
-/obj/structure/fluff/railing/corner/south_east,
-/turf/open/floor/rogue/tile/harem,
 /area/rogue/indoors)
 "zf" = (
 /obj/structure/roguethrone,
@@ -1155,7 +1122,7 @@
 /area/rogue/indoors)
 "Ba" = (
 /obj/machinery/light/rogue/candle/l,
-/obj/structure/table/wood,
+/obj/structure/roguemachine/ministry_bureau,
 /turf/open/floor/rogue/tile/harem,
 /area/rogue/indoors)
 "Bf" = (
@@ -2312,9 +2279,9 @@ zo
 IJ
 Ey
 Ey
-kv
-wv
-tj
+Ey
+Ey
+Ey
 zo
 AO
 dB
@@ -2364,9 +2331,9 @@ zo
 Lv
 Ey
 Ey
-zb
-rp
-cU
+Ey
+Ey
+Ey
 zo
 AO
 dB
@@ -2416,9 +2383,9 @@ zo
 MZ
 Ey
 Ey
-zo
+Ey
 xI
-zo
+Ey
 zo
 AO
 AO

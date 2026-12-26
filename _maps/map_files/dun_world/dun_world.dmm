@@ -37396,11 +37396,7 @@
 /turf/open/floor/rogue/churchbrick,
 /area/rogue/indoors/town/bath)
 "gog" = (
-/obj/structure/table/wood/poor,
-/obj/item/natural/feather{
-	pixel_x = 6;
-	pixel_y = 5
-	},
+/obj/structure/roguemachine/ministry_bureau,
 /turf/open/floor/carpet/royalblack,
 /area/rogue/indoors/town/manor)
 "goi" = (
@@ -120308,6 +120304,10 @@
 "uaM" = (
 /obj/structure/table/wood/poor,
 /obj/item/paper/scroll,
+/obj/item/natural/feather{
+	pixel_x = 6;
+	pixel_y = 5
+	},
 /turf/open/floor/carpet/royalblack,
 /area/rogue/indoors/town/manor)
 "uaQ" = (

@@ -105898,15 +105898,9 @@
 	},
 /area/rogue/under/cave/dungeon1/gethsmane/inner)
 "mMb" = (
-/obj/structure/closet/crate/chest,
-/obj/item/paper/scroll,
-/obj/item/paper/scroll,
-/obj/item/paper/scroll,
-/obj/item/paper/scroll,
-/obj/item/paper/scroll,
-/obj/item/rope/chain,
-/obj/item/rope/chain,
-/obj/item/rope/chain,
+/obj/machinery/light/rogue/candle{
+	pixel_y = -32
+	},
 /turf/open/floor/rogue/blocks,
 /area/rogue/indoors/town/manor/grim)
 "mMd" = (
@@ -132042,11 +132036,7 @@
 /turf/open/floor/rogue/cobble/mossy,
 /area/rogue/under/cave/his_vault)
 "pTk" = (
-/obj/structure/table/wood/poor,
-/obj/item/millstone{
-	pixel_x = 0;
-	pixel_y = 7
-	},
+/obj/structure/roguemachine/ministry_bureau,
 /turf/open/floor/rogue/blocks,
 /area/rogue/indoors/town/manor/grim)
 "pTm" = (
@@ -171471,6 +171461,10 @@
 /obj/structure/fluff/railing/border,
 /turf/open/floor/rogue/churchrough,
 /area/rogue/indoors/inq/basement)
+"uCT" = (
+/obj/machinery/gear_painter,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/town/basement/keep/grim)
 "uDb" = (
 /obj/effect/decal/edge_corner{
 	color = "#3f3f3f"
@@ -185123,7 +185117,15 @@
 /turf/open/floor/rogue/tile/brownbrick/browner,
 /area/rogue/indoors/town/church/chapel/grim/almonry)
 "wgg" = (
-/obj/machinery/light/rogue/hearth,
+/obj/structure/closet/crate/chest,
+/obj/item/paper/scroll,
+/obj/item/paper/scroll,
+/obj/item/paper/scroll,
+/obj/item/paper/scroll,
+/obj/item/paper/scroll,
+/obj/item/rope/chain,
+/obj/item/rope/chain,
+/obj/item/rope/chain,
 /obj/structure/fluff/railing/border/north,
 /turf/open/floor/rogue/blocks,
 /area/rogue/indoors/town/manor/grim)
@@ -396141,7 +396143,7 @@ rOV
 rOV
 uLo
 xAn
-xAn
+uCT
 rOV
 rOV
 rOV
