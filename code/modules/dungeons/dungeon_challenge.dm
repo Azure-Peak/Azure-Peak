@@ -58,7 +58,6 @@
 	boss.set_cmode(TRUE)
 	boss.ambushable = FALSE
 	REMOVE_TRAIT(boss, TRAIT_NPC_EXAMINE, list(TRAIT_GENERIC, INNATE_TRAIT))
-	boss.add_filter(DUNGEON_CHALLENGE_OUTLINE, 1, list("type" = "drop_shadow", "color" = DUNGEON_CHALLENGE_OUTLINE_COLOR, "size" = 0.1))
 	boss_ref = WEAKREF(boss)
 	RegisterSignal(boss, COMSIG_MOVABLE_MOVED, PROC_REF(on_boss_moved))
 	taken = TRUE
@@ -181,7 +180,6 @@
 	if(!boss)
 		return
 	UnregisterSignal(boss, COMSIG_MOVABLE_MOVED)
-	boss.remove_filter(DUNGEON_CHALLENGE_OUTLINE)
 	if(!boss.key)
 		return
 	if(boss.stat == DEAD)

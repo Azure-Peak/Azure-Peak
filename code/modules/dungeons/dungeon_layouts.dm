@@ -59,3 +59,10 @@
 /obj/structure/fluff/traveltile/dungeon/pocket_exit
 	aportalid = null
 	aportalgoesto = null
+
+/obj/structure/fluff/traveltile/dungeon/pocket_exit/graggar
+	name = "portal"
+	desc = null
+	icon = 'icons/roguetown/misc/structure.dmi'
+	icon_state = "graggarportal"
+	bound_width = 32

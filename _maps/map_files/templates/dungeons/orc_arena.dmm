@@ -576,10 +576,6 @@
 /obj/structure/flora/roguegrass/bush,
 /turf/open/floor/rogue/grassred,
 /area/rogue/under/cave/orc_arena)
-"bZ" = (
-/obj/structure/fluff/traveltile/dungeon/pocket_exit,
-/turf/open/floor/rogue/blocks/stonered,
-/area/rogue/under/cave/orc_arena)
 "ca" = (
 /obj/structure/ladder,
 /obj/effect/decal/cleanable/blood,
@@ -919,6 +915,10 @@
 "cU" = (
 /obj/structure/ladder,
 /turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/orc_arena)
+"Lp" = (
+/obj/structure/fluff/traveltile/dungeon/pocket_exit/graggar,
+/turf/open/floor/rogue/blocks/stonered,
 /area/rogue/under/cave/orc_arena)
 
 (1,1,1) = {"
@@ -1801,7 +1801,7 @@ ag
 ag
 bu
 aV
-bZ
+ag
 aV
 bu
 ag
@@ -1833,7 +1833,7 @@ ag
 ag
 bu
 ag
-ag
+Lp
 ca
 bu
 ag
@@ -1864,9 +1864,9 @@ aa
 aa
 aa
 aa
-ag
-ag
-ag
+aa
+aa
+aa
 aa
 aa
 aa

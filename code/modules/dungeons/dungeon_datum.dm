@@ -120,6 +120,7 @@
 		return FALSE
 	occupation_count++
 	var/mob/living/boss = spawn_dungeon_mob(boss_type, boss_spawn)
+	boss.add_filter(DUNGEON_BOSS_OUTLINE, 1, list("type" = "drop_shadow", "color" = DUNGEON_BOSS_OUTLINE_COLOR, "size" = 0.1))
 	if(faction)
 		queue_guards(faction)
 	queue_mapped_mobs()
@@ -339,6 +340,7 @@
 /datum/dungeon/proc/on_boss_death(mob/living/source)
 	SIGNAL_HANDLER
 	UnregisterSignal(source, list(COMSIG_MOB_DEATH, COMSIG_PARENT_QDELETING))
+	source.remove_filter(DUNGEON_BOSS_OUTLINE)
 	complete()
 
 /datum/dungeon/proc/complete()
