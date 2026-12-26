@@ -9,6 +9,7 @@
 	AddComponent(/datum/component/dungeon_unique, "is too famous", extra_desc = "This helmet has been specifically reinforced with bands of the best Grenzelhoftian steel.")
 
 /obj/item/clothing/suit/roguetown/armor/plate/full/bronze/dungeon_unique
+	name = "legionnaire's mantle"
 	max_integrity = ARMOR_INT_CHEST_PLATE_BRONZE + 200
 	smeltresult = null
 	sellprice = DUNGEON_UNIQUE_SELLPRICE
