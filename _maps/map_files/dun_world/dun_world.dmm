@@ -46248,7 +46248,9 @@
 /turf/open/floor/rogue/cobble,
 /area/rogue/under/cave/his_vault)
 "hRz" = (
-/obj/structure/roguemachine/mail/r,
+/obj/structure/roguemachine/mail/r{
+	mailtag = "Abandoned Inn"
+	},
 /obj/item/roguecoin/aalloy,
 /turf/open/floor/rogue/concrete,
 /area/rogue/indoors)
@@ -131110,12 +131112,6 @@
 	},
 /turf/open/floor/rogue/cobble/mossy,
 /area/rogue/under/cave/his_vault)
-"vUP" = (
-/obj/structure/mineral_door/wood/window{
-	name = "Abandoned Inn"
-	},
-/turf/open/floor/rogue/ruinedwood,
-/area/rogue/indoors)
 "vUV" = (
 /obj/effect/decal/edge{
 	color = "#3f3f3f";
@@ -450386,7 +450382,7 @@ noO
 vSx
 uYV
 bnA
-vUP
+bGC
 usj
 pIE
 mxk
@@ -450838,7 +450834,7 @@ mqu
 uYQ
 fRY
 bnA
-vUP
+bGC
 usj
 usj
 usj
