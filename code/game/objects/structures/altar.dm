@@ -21,11 +21,9 @@ GLOBAL_LIST_EMPTY(church_altars)
 	var/list/offering_icons = list()
 	var/list/offering_sprites = list()
 	var/list/sorted_offerings = list()
-	/// Favor per minute each offering is currently generating.
-	var/list/offering_rates = list()
+	var/list/offering_rates = list() // favor per minute of all offerings
 	var/total_favor_per_minute = ALTAR_BASE_FAVOR_PER_MINUTE
-	/// Mammon that has melted into this altar, which decides how lavish it looks.
-	var/tithed_mammon = 0
+	var/tithed_mammon = 0 // progression system records here!!
 
 SUBSYSTEM_DEF(church_altar)
 	name = "Church Altar"
@@ -49,6 +47,7 @@ SUBSYSTEM_DEF(church_altar)
 	. = ..()
 	GLOB.church_altars += src
 	update_devotion_icon()
+	update_splendour_desc()
 
 /obj/structure/altar/Destroy()
 	GLOB.church_altars -= src
@@ -69,11 +68,38 @@ SUBSYSTEM_DEF(church_altar)
 			. += span_notice("The Church has yet to have its path firmly set.")
 	var/list/splendour = get_splendour()
 	if(splendour)
-		. += span_silver(splendour[2])
-		. += span_astrata(splendour[3])
+		var/list/tones = get_splendour_colors(splendour[1])
+		var/edge = tones[2]
+		var/outline = "text-shadow: -1.5px -1.5px 0 [edge], 0 -1.5px 0 [edge], 1.5px -1.5px 0 [edge], -1.5px 0 0 [edge], 1.5px 0 0 [edge], -1.5px 1.5px 0 [edge], 0 1.5px 0 [edge], 1.5px 1.5px 0 [edge];"
+		if(tones[1])
+			. += "<span style='color:[tones[1]]; [outline]'>[splendour[3]]</span>"
+		else
+			. += span_astrata("<span style='[outline]'>[splendour[3]]</span>")
+	. += span_notice("Tithes offered: [tithed_mammon] mammon.")
 
-/// The highest tier reached: list(mammon needed, appearance, divine presence), or null.
-/obj/structure/altar/proc/get_splendour()
+/obj/structure/altar/proc/update_splendour_desc()
+	var/list/splendour = get_splendour()
+	desc = "[initial(desc)] [span_silver("<u>[splendour[2]]</u>")]"
+
+/obj/structure/altar/proc/get_splendour_colors(threshold) // i just found this new SHINY TITHE FONT please dont steal
+	switch(threshold)
+		if(0)
+			return list("#b4b4b4", "#3f3f3f") // sad gray
+		if(1 to 30)
+			return list("#c8724a", "#6e3822") // copper
+		if(60)
+			return list("#a8823e", "#5a441c") // bronze
+		if(100 to 225)
+			return list("#bcc6d0", "#626c78") // silver
+		if(325)
+			return list("#d8c790", "#7a6c40") // silver turning gold
+		if(450 to 1350)
+			return list("#d4af37", "#735c14") // gold
+		if(1700 to 8300)
+			return list("#ffd700", "#8c7300") // radiant gold
+	return list(null, "#8c6a10") // top tier
+
+/obj/structure/altar/proc/get_splendour() //list(mammon needed, appearance, divine presence)
 	var/static/list/tiers = list(
 		list(0, "A bare stone altar, with nothing to distinguish it. Perhaps the Ten await a reason to adorn it.", "It is quiet. No sign of divine favour can be felt here."),
 		list(1, "A small copper offering rests at its foot, the first mark of devotion.", "A faint warmth lingers around the offering."),
@@ -197,8 +223,7 @@ SUBSYSTEM_DEF(church_altar)
 	// Accept an offering if its type matches any of the collected weapon types.
 	return is_type_in_list(offering, decorated_weapons)
 
-/// An unseen force shoves a refused offering off the altar, onto the ground beside the giver.
-/obj/structure/altar/proc/reject_offering(obj/item/offering, mob/living/user)
+/obj/structure/altar/proc/reject_offering(obj/item/offering, mob/living/user) // force push...!
 	if(!user.dropItemToGround(offering))
 		return
 	user.visible_message(span_danger("An unseen force shoves [offering] off [src], sending it to the ground!"), span_danger("An unseen force shoves [offering] from my grasp, off [src] and onto the ground!"))
@@ -297,6 +322,7 @@ SUBSYSTEM_DEF(church_altar)
 	user.playsound_local(user, 'sound/misc/notice (2).ogg', 100, FALSE)
 	qdel(coins)
 	tithed_mammon += mammon
+	update_splendour_desc()
 	GLOB.church_favor.earn(mammon, "UNDIVIDED - ALTAR TITHE")
 	SStgui.update_uis(src)
 
@@ -307,37 +333,35 @@ SUBSYSTEM_DEF(church_altar)
 	user.changeNext_move(CLICK_CD_INTENTCAP)
 	ui_interact(user)
 
-/// Escalates with each theft: nothing, then a public alarm, then the thief's true name and a mark.
-/// Returns TRUE if the theft goes unnoticed.
+/// thief esc goes here, first we do nothing thus letting any stealing within 10 mins happen scot-free (sans any upgrades that would announce thievery), then if you commit and take another, a public alarm ('red-handed thief'), then if that doesn't stop you, the thief's true name is displayed on the clergy upgrade, n they're given a mark for 45 mins, thing returns TRUE if the theft goes unnoticed.
 /obj/structure/altar/proc/handle_theft(mob/living/user, offering_name)
-	// Taking an offering back must not leave the donor's blessing behind.
-	user.remove_status_effect(/datum/status_effect/buff/altar_divine_favor)
-	user.remove_stress(/datum/stressevent/gave_altar_offering)
 
-	// The window runs from the first theft; later thefts don't extend it.
-	if(world.time >= user.altar_theft_window_end)
+	user.remove_status_effect(/datum/status_effect/buff/altar_divine_favor) // this is warranted, filthy backstabber
+	user.remove_stress(/datum/stressevent/gave_altar_offering)
+	if(ishuman(user) && is_tennite(user)) // tennites always feel it, noticed or not
+		user.add_stress(/datum/stressevent/took_altar_offering)
+
+	if(world.time >= user.altar_theft_window_end) // we count 10 mins from the first theft, further ones don't extend the window, mostly to not discourage TOO much
 		user.altar_theft_count = 0
 		user.altar_theft_window_end = world.time + ALTAR_THEFT_WINDOW
 	user.altar_theft_count++
 	if(user.altar_theft_count == 1)
-		// The voice still tells the clergy; a first theft just carries no consequences.
-		if(GLOB.church_devotion.has_undivided_upgrade("voice_heavens"))
-			GLOB.church_devotion.notify_clergy("An ethereal voice rings through your head: [html_encode(user.get_visible_name())] has stolen [offering_name] from the altar.")
+		if(GLOB.church_devotion.has_undivided_upgrade("voice_heavens")) // first one happens as per normal, but happens without causing a commotion aside this upgrade, the soul of this is that you can get away with it if you steal 1 at a time every 10 minutes, or if you drive-by swat and book it, cause at least it was 'just' 1, get it?
+			GLOB.church_devotion.notify_clergy("An ethereal voice rings through your head: Someone has stolen [offering_name] from the altar.")
 		return TRUE
 
 	var/visible_name = user.get_visible_name()
 	var/reported_name = visible_name
+	var/role_is = user.get_role_title()
 	if(user.altar_theft_count >= 3)
 		reported_name = user.real_name
-		user.apply_status_effect(/datum/status_effect/debuff/altar_thief)
+		user.apply_status_effect(/datum/status_effect/debuff/altar_thief) // ser, you have passed the stealing speed limit, ser! you're going to crash into big titty mommy templar, ser! you spammed her like 20 times with your deeds, ser!!! she's reaching ser! you're FUCKED ser!! she wants you PREGNANT!
 
 	playsound(user, pick('sound/effects/thief_alert1.ogg', 'sound/effects/thief_alert2.ogg'), 100, TRUE)
 	user.visible_message(span_alert("A THIEF! [html_encode(visible_name)]!"), ignored_mobs = list(user), vision_distance = 5)
 	user.apply_status_effect(/datum/status_effect/debuff/thiefalert)
-	if(ishuman(user) && is_tennite(user))
-		user.add_stress(/datum/stressevent/took_altar_offering)
 	if(GLOB.church_devotion.has_undivided_upgrade("voice_heavens"))
-		GLOB.church_devotion.notify_clergy("An ethereal voice rings through your head: [html_encode(reported_name)] has stolen [offering_name] from the altar.")
+		GLOB.church_devotion.notify_clergy("An ethereal voice rings through your head: [html_encode(reported_name)], the [html_encode(role_is)], has stolen [offering_name] from the altar!")
 
 /obj/structure/altar/ui_interact(mob/user, datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)
