@@ -5,6 +5,10 @@ GLOBAL_LIST_EMPTY(church_altars)
 #define ALTAR_FAVOR_PROCESS_INTERVAL (6 MINUTES)
 #define ALTAR_MINIMUM_OFFERING_VALUE 30
 #define TRAIT_ALTAR_DONATED "altar_donated"
+#define ALTAR_THEFT_COOLDOWN (10 MINUTES)
+
+/mob/living
+	var/next_altar_theft_allowed = 0
 
 /obj/structure/altar
 	name = "The Divine Altar of The Ten"
@@ -21,6 +25,8 @@ GLOBAL_LIST_EMPTY(church_altars)
 	var/list/offering_sprites = list()
 	var/list/sorted_offerings = list()
 	var/total_favor_per_minute = ALTAR_BASE_FAVOR_PER_MINUTE
+	/// Mammon that has melted into this altar, which decides how lavish it looks.
+	var/tithed_mammon = 0
 
 SUBSYSTEM_DEF(church_altar)
 	name = "Church Altar"
@@ -62,6 +68,43 @@ SUBSYSTEM_DEF(church_altar)
 			. += span_notice("The Church follows the Old Ways, traditional Azurian religious practices focusing on individual gods.")
 		else
 			. += span_notice("The Church has yet to have its path firmly set.")
+	var/list/splendour = get_splendour()
+	if(splendour)
+		. += span_notice(splendour[2])
+		. += span_notice(splendour[3])
+
+/// The highest tier reached: list(mammon needed, appearance, divine presence), or null.
+/obj/structure/altar/proc/get_splendour()
+	var/static/list/tiers = list(
+		list(1, "A single miserable smear of melted coin dirties the stone.", "If the Ten noticed, they give no sign of it."),
+		list(5, "A few threads of copper have seeped into its cracks.", "A faint warmth lingers in the stone."),
+		list(15, "Its cracks are stitched shut with thin seams of metal.", "The air beside it feels a little calmer."),
+		list(30, "Bright veins of coin branch across its surface.", "A soft hum can be felt by those standing close."),
+		list(60, "Its corners are capped in polished bronze.", "Candle flames nearby lean gently toward it."),
+		list(100, "Silver tracery winds around every carving.", "A sense of quiet welcome settles over you."),
+		list(150, "The holy symbols are filled with gleaming silver.", "The symbols glimmer even where no light falls."),
+		list(225, "A rim of solid silver crowns its edges.", "A scent of incense rises from it, though none burns."),
+		list(325, "Gold has begun to bloom through the silver.", "Your aches seem smaller in its presence."),
+		list(450, "Its face is richly gilded from end to end.", "A golden glow pools around its base."),
+		list(600, "Ornate reliefs of the Ten have risen from the molten gold.", "You catch whispers, like a congregation at prayer."),
+		list(800, "Delicate golden filigree cascades down its sides.", "The air shimmers with sacred heat."),
+		list(1050, "Its steps and pillars shine like a royal treasury.", "Your knees ache to bend before it."),
+		list(1350, "Not a speck of bare stone remains beneath the gold.", "A distant choir sings just at the edge of hearing."),
+		list(1700, "The gold has been worked, as if by unseen hands, into scenes of the Ten.", "The carved eyes seem to follow you with patient regard."),
+		list(2100, "Crests of gold rise from it like the rays of a sunrise.", "Light spills from it, and shadows shrink away."),
+		list(2600, "It towers in splendour that would humble a duke's court.", "Your heart beats in time with its slow, deep hum."),
+		list(3200, "Molten gold flows endlessly across it without ever spilling.", "Motes of holy light drift about it like falling snow."),
+		list(3900, "Its gold is so pure that it mirrors your very soul.", "Every sin you carry feels plainly seen."),
+		list(4700, "It gleams as though hammered from the sun itself.", "To look upon it is to feel Astrata's noon upon your face."),
+		list(5700, "Its shape is nearly lost within a blaze of living gold.", "The ground trembles softly with the breath of something vast."),
+		list(6900, "A halo of liquid gold turns slowly in the air above it.", "Voices older than the realm speak your name."),
+		list(8300, "No mortal smith could name the radiant metal it has become.", "The veil is thin here. The Ten are watching."),
+		list(10000, "It is less an altar than a piece of the heavens set upon the earth.", "The presence of the Ten is overwhelming, and tears come unbidden."),
+	)
+	for(var/list/tier as anything in tiers)
+		if(tithed_mammon < tier[1])
+			break
+		. = tier
 
 /obj/structure/altar/proc/update_devotion_icon()
 	switch(GLOB.church_devotion.selected_path?.id)
@@ -129,6 +172,7 @@ SUBSYSTEM_DEF(church_altar)
 	. = ..()
 	. += span_info("The altar passively generates divine favor. Offerings increase the rate at which divine favor is gained based on their value.")
 	. += span_info("Additional favor can be earned through hosting sermons, feeding the hungry blessed food, blessing crops, performing successful sunblessed revivals, giving the permanently deceased a proper burial, communing with the Pestran heartbeast, delivering prophecies, taking good care of pomegranate trees, and capturing bounties at the church's Castifico.")
+	. += span_info("Coins offered to the altar become divine favor, one point for each mammon.")
 	. += span_info("Faithful who donate to the altar receive the Ten's blessing and peace of mind.")
 	. += span_info("The gods will frown upon tennites who steal from the altar.")
 	. += span_info("In the absence of a living Bishop, the church can also use the altar to elect a Vicar to temporarily assume leadership of the clergy.")
@@ -151,26 +195,42 @@ SUBSYSTEM_DEF(church_altar)
 	// Accept an offering if its type matches any of the collected weapon types.
 	return is_type_in_list(offering, decorated_weapons)
 
+/// An unseen force shoves a refused offering off the altar, onto the ground beside the giver.
+/obj/structure/altar/proc/reject_offering(obj/item/offering, mob/living/user)
+	if(!user.dropItemToGround(offering))
+		return
+	user.visible_message(span_danger("An unseen force shoves [offering] off [src], sending it clattering to the ground!"), span_danger("An unseen force shoves [offering] from my grasp, off [src] and onto the ground!"))
+	playsound(src, 'sound/magic/holyshield.ogg', 60, TRUE)
+	offering.throw_at(get_step(user, get_dir(src, user)), 1, 1)
+
 /obj/structure/altar/attackby(obj/item/offering, mob/living/user, params)
 	if(istype(offering, /obj/item/clothing/neck/roguetown/psicross/inhumen))
 		to_chat(user, span_warning("THE ALTAR REJECTS SYMBOLS OF THE FALSE GODS. BEGONE!"))
+		reject_offering(offering, user)
 		return TRUE
 	if(HAS_TRAIT(offering, TRAIT_CHURCH_IMPORTED))
 		to_chat(user, span_warning("The altar refuses items imported by the Church."))
+		reject_offering(offering, user)
 		return TRUE
 	for(var/obj/item/item as anything in offering.GetAllContents(/obj/item))
 		if(item.unmintable)
 			to_chat(user, span_warning("The altar refuses stolen goods and town property."))
+			reject_offering(offering, user)
 			return TRUE
+	if(istype(offering, /obj/item/roguecoin))
+		offer_mammon(offering, user)
+		return TRUE
 	var/is_precious_metal_weapon = istype(offering, /obj/item/rogueweapon) && (offering.is_silver || offering.smeltresult == /obj/item/ingot/gold)
 	var/category = get_derived_category(offering.type)
 	var/is_fine_garment = category == ITEM_CAT_GARMENT_FINE
-	if((!is_type_in_list(offering, GLOB.offering_treasure_types) && !is_decorated_weapon(offering) && !is_precious_metal_weapon && !is_fine_garment) || istype(offering, /obj/item/roguecoin) || istype(offering, /obj/item/ingot))
-		to_chat(user, span_warning("The altar only accepts valuables and artisan goods - not coins, raw ingots/materials, armors, or ordinary weapons."))
-		return ..()
+	if((!is_type_in_list(offering, GLOB.offering_treasure_types) && !is_decorated_weapon(offering) && !is_precious_metal_weapon && !is_fine_garment) || istype(offering, /obj/item/ingot))
+		to_chat(user, span_warning("The altar only accepts valuables, coin tithes and artisan goods - not raw ingots/materials, armors, or ordinary weapons."))
+		reject_offering(offering, user)
+		return TRUE
 	var/value = offering.get_real_price()
 	if(value < ALTAR_MINIMUM_OFFERING_VALUE)
 		to_chat(user, span_warning("[offering] must be worth at least [ALTAR_MINIMUM_OFFERING_VALUE] mammon to offer."))
+		reject_offering(offering, user)
 		return TRUE
 	if(!user.transferItemToLoc(offering, src))
 		to_chat(user, span_warning("[offering] is stuck to your hand!"))
@@ -203,12 +263,42 @@ SUBSYSTEM_DEF(church_altar)
 	SStgui.update_uis(src)
 	return TRUE
 
+/obj/structure/altar/proc/offer_mammon(obj/item/roguecoin/coins, mob/living/user)
+	if(user.job in GLOB.church_positions)
+		to_chat(user, span_warning("The altar will not take coin from the clergy. My service is my tithe."))
+		reject_offering(coins, user)
+		return
+	var/mammon = floor(coins.get_real_price())
+	if(mammon < 1)
+		to_chat(user, span_warning("The altar has no use for worthless coin."))
+		reject_offering(coins, user)
+		return
+	user.visible_message(span_notice("[user] lays coin upon [src]. It softens, melts and melds into the altar, leaving it gleaming all the richer."), span_notice("My coin softens beneath my fingers, melting and melding into the altar. It gleams all the richer for my gift."))
+	playsound(src, 'sound/foley/coins1.ogg', 100, TRUE)
+	qdel(coins)
+	tithed_mammon += mammon
+	GLOB.church_favor.earn(mammon, "UNDIVIDED - ALTAR TITHE")
+	SStgui.update_uis(src)
+
 /obj/structure/altar/attack_hand(mob/living/user)
 	. = ..()
 	if(.)
 		return
 	user.changeNext_move(CLICK_CD_INTENTCAP)
 	ui_interact(user)
+
+/obj/structure/altar/proc/altar_smite(mob/living/user)
+	var/list/whole_limbs = list()
+	for(var/zone in list(BODY_ZONE_L_ARM, BODY_ZONE_R_ARM, BODY_ZONE_L_LEG, BODY_ZONE_R_LEG))
+		var/obj/item/bodypart/limb = user.get_bodypart(zone)
+		if(limb && !limb.has_wound(/datum/wound/fracture))
+			whole_limbs += limb
+	if(!length(whole_limbs))
+		to_chat(user, span_warning("The altar holds fast against my greed."))
+		return
+	var/obj/item/bodypart/target = pick(whole_limbs)
+	user.visible_message(span_danger("Divine wrath shatters [user]'s [parse_zone(target.body_zone)]!"), span_userdanger("The Ten shatter my [parse_zone(target.body_zone)] for my greed!"))
+	target.add_wound(/datum/wound/fracture/no_bleed)
 
 /obj/structure/altar/ui_interact(mob/user, datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)
@@ -291,14 +381,23 @@ SUBSYSTEM_DEF(church_altar)
 		var/mob/living/user = ui.user
 		if(!istype(user))
 			return FALSE
+		var/is_thief = !has_church_head_authority(user)
+		if(is_thief && world.time < user.next_altar_theft_allowed)
+			altar_smite(user)
+			return TRUE
 		var/offering_name = html_encode(offering.name)
 		user.put_in_hands(offering)
 		if(!QDELETED(offering) && offering.loc == src)
 			to_chat(user, span_warning("The offering could not be removed from the altar."))
 			return FALSE
-		if(!has_church_head_authority(user))
-			if(GLOB.church_devotion.has_undivided_upgrade("voice_heavens"))
+		var/is_church = (user.job in GLOB.church_positions)
+		if(GLOB.church_devotion.has_undivided_upgrade("voice_heavens"))
+			if(is_church)
+				GLOB.church_devotion.notify_clergy("An ethereal voice rings through your head: [html_encode(user.real_name)], of the Church, is removing [offering_name] from the altar.")
+			else if(is_thief)
 				GLOB.church_devotion.notify_clergy("An ethereal voice rings through your head: [offering_name] has been stolen from the altar.")
+		if(is_thief)
+			user.next_altar_theft_allowed = world.time + ALTAR_THEFT_COOLDOWN
 			user.remove_status_effect(/datum/status_effect/buff/altar_divine_favor)
 			user.remove_stress(/datum/stressevent/gave_altar_offering)
 			if(ishuman(user) && is_tennite(user))
@@ -311,3 +410,4 @@ SUBSYSTEM_DEF(church_altar)
 #undef ALTAR_FAVOR_PROCESS_INTERVAL
 #undef ALTAR_MINIMUM_OFFERING_VALUE
 #undef TRAIT_ALTAR_DONATED
+#undef ALTAR_THEFT_COOLDOWN

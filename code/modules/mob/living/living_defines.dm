@@ -273,3 +273,6 @@
 
 	/// i hate this, AKA, grace window against wake/sleep spam
 	var/sleep_wake_timer
+
+	/// this is why we can't have nice things
+	var/next_altar_theft_allowed = 0
