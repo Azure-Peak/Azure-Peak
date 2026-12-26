@@ -1842,7 +1842,7 @@
 		return
 	else if(slot == SLOT_NECK)
 		active_item = TRUE
-		to_chat(user, span_warning("This accursed collar blocks my spellcasting!"))
+		to_chat(user, span_danger("Your wicked deeds have finally caught up to you, but this need not be the end of your story. The collar fastened around you neck may temporarily weaken you, but your freedom is not beyond reach. Seek out a LIBERTAS machine, purchase a key of liberation through the black market, or work with your captors and negotiate to earn your freedom. This tale is far from over, and the next chapter is yours to write."))
 		ADD_TRAIT(user, TRAIT_SPELLCOCKBLOCK, "castificocollar")
 		if(bounty_amount >= 100 && bounty_amount <= 250)
 			user.apply_status_effect(/datum/status_effect/debuff/castificot1)
