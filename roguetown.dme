@@ -2082,6 +2082,7 @@
 #include "code\modules\discord\toggle_notify.dm"
 #include "code\modules\droning\droning.dm"
 #include "code\modules\dungeons\bandit_camp.dm"
+#include "code\modules\dungeons\dungeon_challenge.dm"
 #include "code\modules\dungeons\dungeon_chest.dm"
 #include "code\modules\dungeons\dungeon_datum.dm"
 #include "code\modules\dungeons\dungeon_faction.dm"

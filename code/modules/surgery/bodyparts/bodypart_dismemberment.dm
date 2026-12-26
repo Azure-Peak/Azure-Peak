@@ -587,6 +587,60 @@
 		L.attach_limb(src, 1)
 		return 1
 
+/mob/living/carbon/human/proc/reattach_head()
+	var/mob/living/brain/brainmob = last_mind?.current
+	if(!istype(brainmob))
+		return FALSE
+	var/obj/item/bodypart/head/head = brainmob.loc
+	if(!istype(head) || QDELETED(head) || head.owner || !head.brain)
+		return FALSE
+	if(ismob(head.loc))
+		var/mob/holder = head.loc
+		holder.temporarilyRemoveItemFromInventory(head, TRUE)
+	return head.attach_limb(src)
+
+/mob/living/carbon/human/proc/restore_limbs(list/severed)
+	. = FALSE
+	for(var/zone in severed)
+		if(get_bodypart(zone))
+			continue
+		var/datum/weakref/limb_ref = severed[zone]
+		var/obj/item/bodypart/limb = limb_ref.resolve()
+		if(QDELETED(limb))
+			if(regenerate_limb(zone))
+				. = TRUE
+			continue
+		if(limb.owner)
+			continue
+		if(ismob(limb.loc))
+			var/mob/holder = limb.loc
+			holder.temporarilyRemoveItemFromInventory(limb, TRUE)
+		if(limb.attach_limb(src))
+			. = TRUE
+
+/mob/living/carbon/human/proc/restore_organs(list/lost)
+	. = FALSE
+	for(var/slot in lost)
+		if(getorganslot(slot))
+			continue
+		var/datum/weakref/organ_ref = lost[slot]
+		var/obj/item/organ/organ = organ_ref.resolve()
+		var/reused = !QDELETED(organ) && !organ.owner
+		if(!reused)
+			var/datum/organ_dna/blueprint = dna.organ_dna[slot]
+			if(!blueprint?.can_create_organ())
+				continue
+			organ = blueprint.create_organ()
+		if(!get_bodypart(check_zone(organ.zone)))
+			if(!reused)
+				qdel(organ)
+			continue
+		if(ismob(organ.loc))
+			var/mob/holder = organ.loc
+			holder.temporarilyRemoveItemFromInventory(organ, TRUE)
+		organ.Insert(src)
+		. = TRUE
+
 /// Grants or removes the overclock spell based on current prosthetic count
 /obj/item/bodypart/proc/sync_overclock_spell(mob/living/carbon/human/H)
 	if(!ishuman(H) || !H.mind)

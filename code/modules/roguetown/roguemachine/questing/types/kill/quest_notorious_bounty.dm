@@ -1097,10 +1097,12 @@
 			continue
 		var/body_restored = FALSE
 		if(ishuman(M))
-			if(M.stat == DEAD && !M.get_bodypart(BODY_ZONE_HEAD))
-				reattach_head(M)
-			body_restored = restore_limbs(M)
-			if(restore_organs(M))
+			var/mob/living/carbon/human/H = M
+			var/datum/weakref/W = WEAKREF(H)
+			if(H.stat == DEAD && !H.get_bodypart(BODY_ZONE_HEAD))
+				H.reattach_head()
+			body_restored = H.restore_limbs(severed_limbs[W])
+			if(H.restore_organs(lost_organs[W]))
 				body_restored = TRUE
 		if(M.stat == DEAD)
 			if(HAS_TRAIT(M, TRAIT_DNR))
@@ -1163,62 +1165,6 @@
 		M.setToxLoss(NOTORIOUS_BOUNTY_SUCCOUR_DAMAGE, FALSE)
 		. = TRUE
 	M.updatehealth()
-
-/datum/quest/kill/notorious_bounty/proc/reattach_head(mob/living/carbon/human/M)
-	var/mob/living/brain/B = M.last_mind?.current
-	if(!istype(B))
-		return FALSE
-	var/obj/item/bodypart/head/H = B.loc
-	if(!istype(H) || QDELETED(H) || H.owner || !H.brain)
-		return FALSE
-	if(ismob(H.loc))
-		var/mob/holder = H.loc
-		holder.temporarilyRemoveItemFromInventory(H, TRUE)
-	return H.attach_limb(M)
-
-/datum/quest/kill/notorious_bounty/proc/restore_limbs(mob/living/carbon/human/M)
-	. = FALSE
-	var/list/lost = severed_limbs[WEAKREF(M)]
-	for(var/zone in lost)
-		if(M.get_bodypart(zone))
-			continue
-		var/datum/weakref/limb_ref = lost[zone]
-		var/obj/item/bodypart/limb = limb_ref.resolve()
-		if(QDELETED(limb))
-			if(M.regenerate_limb(zone))
-				. = TRUE
-			continue
-		if(limb.owner)
-			continue
-		if(ismob(limb.loc))
-			var/mob/holder = limb.loc
-			holder.temporarilyRemoveItemFromInventory(limb, TRUE)
-		if(limb.attach_limb(M))
-			. = TRUE
-
-/datum/quest/kill/notorious_bounty/proc/restore_organs(mob/living/carbon/human/M)
-	. = FALSE
-	var/list/lost = lost_organs[WEAKREF(M)]
-	for(var/slot in lost)
-		if(M.getorganslot(slot))
-			continue
-		var/datum/weakref/organ_ref = lost[slot]
-		var/obj/item/organ/organ = organ_ref.resolve()
-		var/reused = !QDELETED(organ) && !organ.owner
-		if(!reused)
-			var/datum/organ_dna/blueprint = M.dna.organ_dna[slot]
-			if(!blueprint?.can_create_organ())
-				continue
-			organ = blueprint.create_organ()
-		if(!M.get_bodypart(check_zone(organ.zone)))
-			if(!reused)
-				qdel(organ)
-			continue
-		if(ismob(organ.loc))
-			var/mob/holder = organ.loc
-			holder.temporarilyRemoveItemFromInventory(organ, TRUE)
-		organ.Insert(M)
-		. = TRUE
 
 /datum/quest/kill/notorious_bounty/proc/grant_darkvision(mob/living/M)
 	if(QDELETED(M))

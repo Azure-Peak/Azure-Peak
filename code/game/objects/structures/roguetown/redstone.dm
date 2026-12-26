@@ -159,11 +159,28 @@ GLOBAL_LIST_EMPTY(redstone_objs)
 	return ..()
 
 /obj/structure/lever/proc/toggle(mob/user)
-	for(var/obj/structure/O in redstone_attached)
-		spawn(0) O.redstone_triggered()
+	if(starts_boss_fight && dungeon)
+		if(dungeon.challenge?.polling)
+			to_chat(user, span_warning("[src] seems stuck."))
+			return
+		if(!toggled && dungeon.can_challenge())
+			var/challenged = dungeon.ask_challenge(user)
+			if(toggled || QDELETED(src) || !user.Adjacent(src))
+				return
+			if(challenged && dungeon.start_challenge(user, src))
+				flip()
+				return
+	flip()
+	actuate(user)
+
+/obj/structure/lever/proc/flip()
 	toggled = !toggled
 	icon_state = "leverfloor[toggled]"
 	playsound(src, 'sound/foley/lever.ogg', 100, extrarange = 3)
+
+/obj/structure/lever/proc/actuate(mob/user)
+	for(var/obj/structure/O in redstone_attached)
+		INVOKE_ASYNC(O, TYPE_PROC_REF(/obj/structure, redstone_triggered))
 	if(starts_boss_fight)
 		dungeon?.activate_boss_fight(user)
 

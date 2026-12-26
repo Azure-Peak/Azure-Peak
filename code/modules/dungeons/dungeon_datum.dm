@@ -14,6 +14,8 @@
 	var/list/chests = list()
 	var/clear_value = 0
 	var/major = FALSE
+	var/threat_bands_cleared = DUNGEON_CLEAR_THREAT_BANDS
+	var/datum/dungeon_challenge/challenge
 	var/list/spawned_refs = list()
 	var/list/mapped_mobs = list()
 	var/boss_fight_active = FALSE
@@ -39,10 +41,13 @@
 
 /datum/dungeon/proc/on_area_entered(area/source, atom/movable/arrived)
 	SIGNAL_HANDLER
-	if(active || !isliving(arrived))
+	if(!isliving(arrived))
 		return
 	var/mob/living/arrived_mob = arrived
-	if(arrived_mob.client && arrived_mob.stat != DEAD)
+	if(!arrived_mob.client || arrived_mob.stat == DEAD)
+		return
+	challenge?.enlist(arrived_mob)
+	if(!active)
 		activate()
 
 /datum/dungeon/proc/activate()
@@ -58,10 +63,13 @@
 	presence_timer = addtimer(CALLBACK(src, PROC_REF(check_presence)), DUNGEON_PRESENCE_CHECK, TIMER_STOPPABLE)
 
 /datum/dungeon/proc/has_players()
+	return length(get_players())
+
+/datum/dungeon/proc/get_players()
+	. = list()
 	for(var/mob/living/player in GLOB.player_list)
 		if(player.stat != DEAD && is_type_in_list(get_area(player), area_types))
-			return TRUE
-	return FALSE
+			. += player
 
 /datum/dungeon/proc/deactivate()
 	active = FALSE
@@ -198,7 +206,23 @@
 		return
 	boss_fight_active = TRUE
 
+/datum/dungeon/proc/can_challenge()
+	if(state != DUNGEON_STATE_OCCUPIED || boss_fight_active || challenge)
+		return FALSE
+	var/mob/living/boss = boss_ref?.resolve()
+	return boss && boss.stat != DEAD && !boss.key
+
+/datum/dungeon/proc/ask_challenge(mob/user)
+	return tgui_alert(user, "You pull at the lever... DO YOU WISH TO SUMMON A GREATER CHALLENGE?", name, list("Yes", "No")) == "Yes"
+
+/datum/dungeon/proc/start_challenge(mob/living/puller, obj/structure/lever/lever)
+	if(!can_challenge())
+		return FALSE
+	challenge = new /datum/dungeon_challenge(src, lever, puller)
+	return TRUE
+
 /datum/dungeon/proc/evict()
+	challenge?.end()
 	var/mob/living/boss = boss_ref?.resolve()
 	if(boss)
 		UnregisterSignal(boss, list(COMSIG_MOB_DEATH, COMSIG_PARENT_QDELETING))
@@ -253,15 +277,20 @@
 	reoccupy_timer = addtimer(CALLBACK(src, PROC_REF(on_reoccupy_due)), DUNGEON_REOCCUPY_DELAY, TIMER_STOPPABLE)
 	file_report()
 	unseal_chests()
-	spawn_reward()
+	spawn_reward(challenge?.taken ? DUNGEON_CHALLENGE_EXTRA_ROLLS : 0)
+	if(challenge)
+		INVOKE_ASYNC(challenge, TYPE_PROC_REF(/datum/dungeon_challenge, end))
 	if(major)
 		SSeconomy.relieve_blockade(threat_region, "[name] has been cleared.")
+	var/datum/threat_region/region = SSregionthreat.get_region(threat_region)
+	region?.reduce_latent_ambush(threat_bands_cleared * THREAT_POINTS_PER_BAND)
 
-/datum/dungeon/proc/spawn_reward()
+/datum/dungeon/proc/spawn_reward(extra_rolls = 0)
 	var/has_faction_reward = length(occupier?.completion_pool)
-	if(has_faction_reward)
-		add_reward(pickweight(occupier.completion_pool))
-	if(!has_faction_reward || prob(DUNGEON_GLOBAL_LOOT_CHANCE))
+	var/list/main_pool = has_faction_reward ? occupier.completion_pool : GLOB.dungeon_global_loot
+	for(var/i in 1 to 1 + extra_rolls)
+		add_reward(pickweight(main_pool))
+	if(has_faction_reward && prob(DUNGEON_GLOBAL_LOOT_CHANCE))
 		add_reward(pickweight(GLOB.dungeon_global_loot))
 	spawn_valuables()
 

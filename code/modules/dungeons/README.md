@@ -18,6 +18,18 @@ There's three types:
 
 Crossing the fog wall or lever will call a proc called activate_boss_fight() which will do THINGS in the future (Offering to ghost after a delay and delaying the entrance, for examples)
 
+### Ghost Boss
+Currently only for dungeon gated by a lever. When the lever is pulled, the puller will be asked if they want a greater challenge.
+
+Yes will poll ghosts for the boss and the gate will be shut until it ends.
+
+- The ghost boss cannot leave the dungeon, get pinged where the nearaest player is, and will get TRIUMPH
+- If the adventurers leave the dungeon, they are considered to have fled.
+- If the adventurers are killed, they'll have their head, limbs and rogans reattached back when it ends
+- It ends when the boss dies, the player leaves or no player is left alive inside
+- Killing a ghost boss will give a reward roll
+
+
 ### Occupations
 The occupier of the dungeon is rolled by occupying_factions. Which is a weighted list of datum/dungeon_faction type. If there's more than one faction, reoccupation will not repeat the last faction. A dungeon faction has:
 - name: The name of the faction
@@ -26,6 +38,8 @@ The occupier of the dungeon is rolled by occupying_factions. Which is a weighted
 - completion_pool: Rewards that is spawned after the boss is cleared. It despawns on reoccupation if not picked up
 
 Each clear will also roll a chance for an extra global loot, shared by every dungeons. If an occupier has no unique loot pool, they'll always roll for one.
+
+Each clear removes 2 bands of threat from the region (`threat_bands_cleared`).
 
 Hand-placed mobs will respawn every occupation as the type they were before.
 
