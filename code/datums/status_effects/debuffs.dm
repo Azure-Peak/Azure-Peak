@@ -865,6 +865,22 @@
 		duration = new_dur
 	return ..()
 
+/atom/movable/screen/alert/status_effect/debuff/markedstepcd
+	name = "Marked Step Cooldown"
+	desc = "I must wait. This hurts the joints, you know."
+	icon_state = "cd_markedstep"
+	icon = 'icons/mob/screen_alert_combat.dmi'
+
+/datum/status_effect/debuff/markedstepcd
+	id = "markedstepcd"
+	alert_type = /atom/movable/screen/alert/status_effect/debuff/markedstepcd
+	duration = 45 SECONDS
+
+/datum/status_effect/debuff/markedstepcd/on_creation(mob/living/new_owner, new_dur)
+	if(new_dur)
+		duration = new_dur
+	return ..()
+
 
 /datum/status_effect/debuff/feintcd
 	id = "feintcd"

@@ -112,6 +112,9 @@
 				all_turfs |= deep
 				next_row += deep
 		row_turfs = next_row
+	for(var/turf/T in all_turfs)
+		if(T && T.GetComponent(/datum/component/active_evade))
+			all_turfs -= T
 	return all_turfs
 
 /datum/action/cooldown/spell/fire_curtain/proc/spawn_curtain(list/turfs, mob/living/caster, aim_zone)

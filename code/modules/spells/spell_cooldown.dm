@@ -843,7 +843,8 @@
 	if(!epicenter || isnull(impact_radius))
 		return
 	for(var/turf/affected in range(impact_radius, epicenter))
-		. += affected
+		if(affected && !affected.GetComponent(/datum/component/active_evade))
+			. += affected
 
 /proc/get_visible_area_turfs(turf/center, radius)
 	. = list()
@@ -852,7 +853,8 @@
 	var/list/visible = get_hear(radius, center)
 	for(var/turf/T in range(radius, center))
 		if(T in visible)
-			. += T
+			if(!T.GetComponent(/datum/component/active_evade))
+				. += T
 
 /**
  * Check if the target we're casting on is a valid target.

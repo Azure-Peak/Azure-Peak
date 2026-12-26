@@ -468,6 +468,9 @@
 				if(!adj.is_blocked_turf(TRUE))
 					next_frontier += adj
 		frontier = next_frontier
+	for(var/turf/T in affected)
+		if(T && T.GetComponent(/datum/component/active_evade))
+			affected -= T
 	return affected
 
 #undef FIREBALL_DAMAGE

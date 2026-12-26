@@ -48,6 +48,9 @@
 			. |= near
 	for(var/turf/near in range(initial(ball.linger_radius), epicenter))
 		. |= near
+	for(var/turf/T in .)
+		if(T.GetComponent(/datum/component/active_evade))
+			. -= T
 	. -= start
 
 /obj/effect/temp_visual/telegraph/ball_lightning

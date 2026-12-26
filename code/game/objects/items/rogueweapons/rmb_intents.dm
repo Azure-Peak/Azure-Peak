@@ -148,8 +148,135 @@
 
 /datum/rmb_intent/swift
 	name = "swift"
-	desc = "Your attacks have less recovery time but are less accurate.\nDrains extra stamina from anyone dodging you, most of all while their dodge is fresh. Does not work with a HEAVY balanced weapon."
+	desc = "Your attacks have less recovery time but are less accurate.\nDrains extra stamina from anyone dodging you, most of all while their dodge is fresh. Does not work with a HEAVY balanced weapon.\n Right click will perform a <b>Juke</b>, dashing backwards or in a chosen direction if they meet dodge expert requirements. \n If they have Expert weapon skills and are not a mage / high divinity class, the juke will leave two defensive Marked tiles behind."
 	icon_state = "rmbswift"
+	adjacency = FALSE
+	prioritize_turfs = TRUE
+
+/datum/rmb_intent/swift/special_attack(mob/living/user, atom/target)
+	if(!ishuman(user) || user.IsImmobilized() || user.IsStun() || !(user.mobility_flags & MOBILITY_STAND) || user.stat == DEAD || user.grabbedby)
+		return
+
+	if(user.has_status_effect(/datum/status_effect/debuff/markedstepcd))
+		return
+
+	var/mob/living/carbon/human/H = user
+
+	var/obj/item/rogueweapon/mainhand = H.get_active_held_item()
+	var/obj/item/rogueweapon/offhand = H.get_inactive_held_item()
+
+	if((mainhand && istype(mainhand, /obj/item/rogueweapon/shield)) || (offhand && istype(offhand, /obj/item/rogueweapon/shield)))
+		to_chat(user, span_warning("The shield encumbers me too much to perform this."))
+		return
+
+	var/dodge_variant = FALSE
+	if(H.check_dodge_skill(TRUE))
+		dodge_variant = TRUE
+
+	// Hyper-specific anti Heretic Wretch Spy check. I -really- don't think that class needs a noclip dash.
+	// Tentative, though!
+	if(H.devotion)
+		if(H.devotion.level >= CLERIC_T3 && dodge_variant)
+			dodge_variant = FALSE
+
+	var/turf/move_destination
+	var/turf/origin = get_turf(user)
+
+	if(dodge_variant)
+		var/turf/clicked_on = target
+		if(!isturf(target))
+			clicked_on = get_turf(target)
+		var/dest_dir = get_dir(origin, clicked_on)
+		move_destination = get_step(origin, dest_dir)
+		user.pass_flags |= PASSMOB	// if this works like this it'll be the best hackjob of my lyfe
+	else
+		move_destination = get_step(get_turf(user), turn(user.dir, 180))
+
+	if(!move_destination)
+		return
+
+	var/solid_obstacle
+	if(move_destination.density)
+		solid_obstacle = move_destination
+	else
+		for(var/obj/structure/S in move_destination.contents)
+			if(S && S.density)
+				solid_obstacle = S
+
+	// 1:1 taken from running into walls.
+	if(solid_obstacle)
+		H.do_jump_animation()
+		H.Immobilize(10)
+		H.apply_damage(15, BRUTE, "head", H.run_armor_check("head", "blunt", damage = 15))
+		H.toggle_rogmove_intent(MOVE_INTENT_WALK, TRUE)
+		playsound(src, "genblunt", 100, TRUE)
+		H.visible_message(span_warning("[H] steps into [solid_obstacle]!"), span_warning("I dash into [solid_obstacle]!"))
+		addtimer(CALLBACK(H, TYPE_PROC_REF(/mob/living/carbon/human, Knockdown), 10), 10)
+		if(H.client && !H.client.is_localhost())
+			H.apply_status_effect(/datum/status_effect/debuff/markedstepcd, 15 SECONDS)
+		return
+
+	// Incredibly hacky, but lets us control how fast we move.
+	// And works diagonally.
+	H.set_glide_size(12)
+	if(!H.fixedeye)
+		H.nodirchange = TRUE
+	H.Move(move_destination)
+	if(!user.has_status_effect(/datum/status_effect/buff/dagger_dash))
+		user.pass_flags &= ~PASSMOB // EDIT: (it worked)
+	if(!H.fixedeye)
+		H.nodirchange = FALSE
+
+	// Not really a balancing thing, just prevents odd jittering if the user keeps moving right after this.
+	// Dodge variant moves forwards, which doesn't have this problem (as much).
+	if(!dodge_variant)
+		H.Immobilize(0.2 SECONDS)
+
+	if((H.last_fatigued + 8) > world.time)
+		H.update_stamina(8)
+
+	var/simple_ver = FALSE
+	if(H.devotion)
+		if(H.devotion.level > CLERIC_T1)
+			simple_ver = TRUE
+
+	if(length(H.mind?.major_aspects))
+		simple_ver = TRUE
+
+	if(!simple_ver)
+		if(mainhand)
+			if((user.get_skill_level(mainhand?.associated_skill) < SKILL_LEVEL_EXPERT))
+				simple_ver = TRUE
+		if(offhand)
+			if((user.get_skill_level(offhand?.associated_skill) < SKILL_LEVEL_EXPERT))
+				simple_ver = TRUE
+
+		if(!offhand && !mainhand)
+			if(user.get_skill_level(/datum/skill/combat/unarmed) < SKILL_LEVEL_EXPERT)
+				simple_ver = TRUE
+
+	if(HAS_TRAIT(H, TRAIT_BATTLEMASTER))
+		simple_ver = FALSE
+
+	if(H.mind)
+		if(H.mind.has_spell(/datum/action/cooldown/spell/caedo) || H.mind.has_spell(/datum/action/cooldown/spell/azurean_phalanx) || H.mind.has_spell(/datum/action/cooldown/spell/telegraphed_strike/spellblade/shatter))
+			simple_ver = TRUE
+
+	if(H.client && !H.client.is_localhost())
+		H.apply_status_effect(/datum/status_effect/debuff/markedstepcd)
+
+	if(simple_ver)
+		H.energy_add(-(H.max_energy / 30)) // 3% of blue.
+		playsound(user, 'sound/combat/marked_step_simple.ogg', 100, TRUE)
+		return
+
+	H.energy_add(-(H.max_energy / 16.6)) // ~6% of blue.
+	playsound(user, 'sound/combat/marked_step_init.ogg', 100, TRUE)
+	if(!origin.GetComponent(/datum/component/active_evade))
+		origin.AddComponent(/datum/component/active_evade, user, (dodge_variant ? null : TRUE))
+	if(!move_destination.GetComponent(/datum/component/active_evade))
+		move_destination.AddComponent(/datum/component/active_evade, user)
+
 
 /datum/rmb_intent/special
 	name = "special"

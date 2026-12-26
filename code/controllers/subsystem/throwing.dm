@@ -223,6 +223,10 @@ SUBSYSTEM_DEF(throwing)
 			finalize()
 			return
 
+		if (step.GetComponent(/datum/component/active_evade))
+			finalize()
+			return
+
 		AM.Move(step, get_dir(AM, step), DELAY_TO_GLIDE_SIZE(1 / speed))
 
 		if (!AM.throwing) // we hit something during our move

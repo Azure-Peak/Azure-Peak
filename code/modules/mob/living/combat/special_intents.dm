@@ -259,7 +259,7 @@ This allows the devs to draw whatever shape they want at the cost of it feeling 
 			wave = list()
 			affected_turfs[dtimer] = wave
 		var/turf/step = locate(origin.x + l[1] * xx + l[2] * xy, origin.y + l[1] * yx + l[2] * yy, origin.z)
-		if(step && !step.density)	//We try to avoid doing Specials in walls.
+		if(step && !step.density && !step.GetComponent(/datum/component/active_evade))	//We try to avoid doing Specials in walls.
 			wave += step
 
 ///More like manages gridS. Calls process on every made grid with the appropriate timer.
@@ -325,6 +325,11 @@ This allows the devs to draw whatever shape they want at the cost of it feeling 
 			to_chat(howner, span_danger("I moved too far from my manoeuvre!"))
 			return
 	for(var/turf/T in turfs)
+		// Our Special landed in an active evade turf. The Special is denied in that tile.
+		var/datum/component/active_evade/AE = T.GetComponent(/datum/component/active_evade)
+		if(AE)
+			AE.denied_aoe()
+			continue
 		if(post_icon_state)
 			var/obj/effect/temp_visual/special_intent/fx = new (T, fade_delay)
 			fx.icon = _icon

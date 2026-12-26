@@ -833,6 +833,7 @@
 #include "code\datums\components\earprotection.dm"
 #include "code\datums\components\edit_complainer.dm"
 #include "code\datums\components\empprotection.dm"
+#include "code\datums\components\evade_turf.dm"
 #include "code\datums\components\explodable.dm"
 #include "code\datums\components\familial_bond.dm"
 #include "code\datums\components\food_burner.dm"

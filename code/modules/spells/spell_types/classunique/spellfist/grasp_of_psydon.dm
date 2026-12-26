@@ -54,7 +54,8 @@
 	if(!epicenter)
 		return
 	for(var/turf/affected in range(area_of_effect, epicenter))
-		. += affected
+		if(affected && !affected.GetComponent(/datum/component/active_evade))
+			. += affected
 	. -= get_turf(owner)
 
 /datum/action/cooldown/spell/grasp_of_psydon/cast(atom/cast_on)

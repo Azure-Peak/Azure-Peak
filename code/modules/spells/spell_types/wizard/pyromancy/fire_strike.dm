@@ -62,7 +62,11 @@
 	var/turf/epicenter = get_turf(center)
 	if(!epicenter)
 		return list()
-	return RANGE_TURFS(blast_radius, epicenter)
+	var/list/all_turfs = RANGE_TURFS(blast_radius, epicenter)
+	for(var/turf/T in all_turfs)
+		if(T && T.GetComponent(/datum/component/active_evade))
+			all_turfs -= T
+	return all_turfs
 
 /datum/action/cooldown/spell/fire_strike/proc/drop_fireball(turf/center)
 	if(QDELETED(src) || QDELETED(owner))
