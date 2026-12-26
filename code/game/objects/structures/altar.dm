@@ -59,13 +59,6 @@ SUBSYSTEM_DEF(church_altar)
 
 /obj/structure/altar/examine(mob/user)
 	. = ..()
-	switch(GLOB.church_devotion.selected_path?.id)
-		if("undivided")
-			. += span_notice("The Church follows the path of the Undivided, bringing closer unity with the See.")
-		if("fragmented")
-			. += span_notice("The Church follows the Old Ways, traditional Azurian religious practices focusing on individual gods.")
-		else
-			. += span_notice("The Church has yet to have its path firmly set.")
 	var/list/splendour = get_splendour()
 	if(splendour)
 		var/list/tones = get_splendour_colors(splendour[1])
@@ -75,29 +68,36 @@ SUBSYSTEM_DEF(church_altar)
 			. += "<span style='color:[tones[1]]; [outline]'>[splendour[3]]</span>"
 		else
 			. += span_astrata("<span style='[outline]'>[splendour[3]]</span>")
-	. += span_warning("Tithes offered: [tithed_mammon] mammon.")
+	. += span_warning("<font color='#ffd700'>Tithes offered in coin: [tithed_mammon] mammon.<br>")
+	switch(GLOB.church_devotion.selected_path?.id)
+		if("undivided")
+			. += span_notice("The Church follows the path of the Undivided, bringing closer unity with the See.")
+		if("fragmented")
+			. += span_notice("The Church follows the Old Ways, traditional Azurian religious practices focusing on individual gods.")
+		else
+			. += span_notice("The Church has yet to have its path firmly set.")
 
 /obj/structure/altar/proc/update_splendour_desc()
 	var/list/splendour = get_splendour()
-	desc = "[initial(desc)] [span_silver("<u>[splendour[2]]</u>")]"
+	desc = "[initial(desc)]<br><br><i>[splendour[2]]</i><br>"
 
 /obj/structure/altar/proc/get_splendour_colors(threshold) // i just found this new SHINY TITHE FONT please dont steal
 	switch(threshold)
 		if(0)
-			return list("#b4b4b4", "#3f3f3f") // sad gray
+			return list("#9e9e9e", "#000000") // sad gray
 		if(1 to 30)
-			return list("#c8724a", "#6e3822") // copper
+			return list("#c8724a", "#000000") // copper
 		if(60)
-			return list("#a8823e", "#5a441c") // bronze
+			return list("#a8823e", "#000000") // bronze
 		if(100 to 225)
-			return list("#bcc6d0", "#626c78") // silver
+			return list("#bcc6d0", "#4e4e4e") // silver
 		if(325)
-			return list("#d8c790", "#7a6c40") // silver turning gold
+			return list("#d8c790", "#4e4e4e") // silver turning gold
 		if(450 to 1350)
-			return list("#d4af37", "#735c14") // gold
+			return list("#d4af37", "#9b9b9b") // gold
 		if(1700 to 8300)
-			return list("#ffd700", "#8c7300") // radiant gold
-	return list(null, "#8c6a10") // top tier
+			return list("#ffd700", "#9b9b9b") // radiant gold
+	return list(null, "#ffe679") // top tier
 
 /obj/structure/altar/proc/get_splendour() //list(mammon needed, appearance, divine presence)
 	var/static/list/tiers = list(
