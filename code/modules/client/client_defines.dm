@@ -149,10 +149,6 @@
 	/// Messages currently seen by this client
 	var/list/seen_messages
 
-	var/list/current_weathers = list()
-	var/last_weather_x
-	var/last_weather_y
-	var/last_weather_z
 	/// our current tab
 	var/stat_tab
 
@@ -182,94 +178,3 @@
 	/// Last asset send job id.
 	var/last_asset_job = 0
 	var/last_completed_asset_job = 0
-
-/client/proc/update_weather(force)
-	if(!mob)
-		return
-	if(!isobserver(mob) && !isliving(mob))
-		return
-	if(!force && mob.x == last_weather_x && mob.y == last_weather_y && mob.z == last_weather_z)
-		return
-	last_weather_x = mob.x
-	last_weather_y = mob.y
-	last_weather_z = mob.z
-	var/area/A = get_area(mob)
-	var/obj/PMW = locate(/atom/movable/screen/plane_master/weather) in screen
-	if(PMW && A)
-		if(A.outdoors)
-			PMW.filters = list()
-		else
-			if(!PMW.filters || !islist(PMW.filters) || !PMW.filters.len)
-				PMW.filters = filter(type="alpha", render_source = "*rainzone", flags = MASK_INVERSE)
-
-	for(var/W in current_weathers)
-		var/found = FALSE
-		for(var/datum/weather/WE in SSweather.curweathers)
-			if(WE.type == W)
-				if(WE.stage == MAIN_STAGE)
-					for(var/image/I in current_weathers[W])
-						if(!(I in images))
-							images += I
-					for(var/obj/O in current_weathers[W])
-						if(!(O in screen))
-							screen += O
-					found = TRUE
-		if(!found)
-			for(var/I in current_weathers[W])
-				current_weathers[W] -= I
-				fade_weather(I)
-
-	for(var/datum/weather/WE in SSweather.curweathers)
-		if(WE.stage != MAIN_STAGE)
-			continue
-		if(!current_weathers[WE.type])
-			current_weathers[WE.type] = list()
-		for(var/image/P in current_weathers[WE.type]) //need to update position of particles
-			current_weathers[WE.type] -= P
-			fade_weather(P)
-		for(var/P in WE.particles)
-			if(ispath(P,/obj/emitters/weather))
-				var/obj/emitters/PE = new P
-				var/image/I = image(null,mob.loc)
-				I.plane = WEATHER_PLANE
-				I.vis_contents += PE
-				images += I
-				current_weathers[WE.type] += I
-			else
-				var/found = FALSE
-				for(var/atom/movable/screen/WO in current_weathers[WE.type])
-					if(istype(WO,P))
-						found = TRUE
-						break
-				if(found)
-					continue
-				var/atom/movable/screen/PE = new P()
-				screen += PE
-				current_weathers[WE.type] += PE
-
-/client/proc/fade_weather(W)
-	if(!W)
-		return
-	var/image/P = W
-	if(istype(P))
-		animate(P,alpha = 0, time=20)
-		addtimer(CALLBACK(src,PROC_REF(kill_weather),P),20)
-	else //screen obj
-		var/atom/movable/screen/O = W
-		animate(O,alpha = 0, time=10)
-		addtimer(CALLBACK(src,PROC_REF(kill_weather),O),10)
-
-
-/client/proc/kill_weather(P)
-	if(!P)
-		return
-	var/image/I = P
-	if(istype(I))
-		images -= I
-		for(var/obj/O in I.vis_contents)
-			I.vis_contents -= O
-			qdel(O)
-		qdel(I)
-	else
-		screen -= P
-		qdel(P)

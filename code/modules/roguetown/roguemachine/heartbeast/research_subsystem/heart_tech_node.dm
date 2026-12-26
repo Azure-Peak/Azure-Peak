@@ -212,15 +212,8 @@
 	selection_weight = 8
 	prerequisites = list("INFESTATION_ROT_MULTIPLE_1")
 
-/datum/chimeric_tech_node/infestation_attack_vector
-	name = "Virulent blade"
-	description = "Pestilent blade now has a small chance to trigger when landing a successful blow, even whilst the target isn't infected."
-	string_id = "INFESTATION_ATTACK_VECTOR"
-	required_tier = 1
-	cost = 5
-	selection_weight = 2
-
 // SPECIAL RESEARCH
+/datum/chimeric_tech_node/sanctified_lampterns
 	name = "Sanctified lampterns"
 	description = "Allows fashioning fog repelling lampterns at anvils."
 	string_id = "SANCTIFIED_LAMPTERNS"
