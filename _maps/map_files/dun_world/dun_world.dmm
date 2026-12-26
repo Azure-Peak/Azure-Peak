@@ -65581,12 +65581,12 @@
 /obj/structure/fermentation_keg/random/water{
 	icon_state = "barrel_tapped_ready";
 	pixel_x = -7;
-	pixel_y = 6
+	pixel_y = 16
 	},
 /obj/structure/fermentation_keg/random/beer{
 	icon_state = "barrel_tapped_ready";
 	pixel_x = 7;
-	pixel_y = 6
+	pixel_y = 16
 	},
 /obj/structure/fluff/railing/border,
 /turf/open/floor/rogue/ruinedwood/spiral,
