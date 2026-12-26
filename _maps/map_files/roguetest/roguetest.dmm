@@ -358,7 +358,7 @@
 "iy" = (
 /obj/structure/mineral_door/wood,
 /turf/open/floor/rogue/herringbone,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "iD" = (
 /obj/machinery/light/rogue/hearth,
 /obj/item/cooking/pan,
@@ -422,7 +422,7 @@
 "ky" = (
 /obj/structure/closet/crate/chest/dungeon,
 /turf/open/floor/rogue/herringbone,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "kF" = (
 /obj/machinery/light/rogue/candle/blue,
 /obj/machinery/tanningrack,
@@ -483,7 +483,7 @@
 /area/rogue/outdoors)
 "mv" = (
 /turf/closed/wall/mineral/rogue/decostone,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "mA" = (
 /obj/structure/mineral_door/swing_door{
 	keylock = 1;
@@ -523,7 +523,7 @@
 "mY" = (
 /obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/herringbone,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "ne" = (
 /turf/open/floor/rogue/churchbrick,
 /area/rogue/indoors/town/bath)
@@ -975,7 +975,7 @@
 "wK" = (
 /obj/effect/landmark/dungeon_boss,
 /turf/open/floor/rogue/herringbone,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "wQ" = (
 /obj/machinery/light/rogue/candle,
 /turf/open/floor/rogue/cobble,
@@ -1071,7 +1071,7 @@
 "yB" = (
 /obj/effect/landmark/dungeon_guard/ranged,
 /turf/open/floor/rogue/herringbone,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "yF" = (
 /turf/closed/mineral/rogue/bedrock,
 /area/rogue/indoors/shelter/mountains/decap)
@@ -1348,9 +1348,9 @@
 /turf/open/floor/rogue/ruinedwood,
 /area/rogue/indoors/town/dwarfin)
 "ED" = (
-/obj/structure/gate/boss/orc_ruin,
+/obj/structure/gate/boss/orc_stronghold,
 /turf/open/floor/rogue/herringbone,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "EG" = (
 /obj/structure/table/wood{
 	icon_state = "longtable"
@@ -1759,9 +1759,9 @@
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/outdoors)
 "Ox" = (
-/obj/structure/winch/boss/orc_ruin,
+/obj/structure/winch/boss/orc_stronghold,
 /turf/open/floor/rogue/herringbone,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "OI" = (
 /turf/closed/wall/mineral/rogue/decostone/long{
 	dir = 1
@@ -1837,7 +1837,7 @@
 "Rs" = (
 /mob/living/carbon/human/species/orc/npc/juggernaut,
 /turf/open/floor/rogue/herringbone,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "Rz" = (
 /obj/machinery/tanningrack,
 /turf/open/floor/rogue/blocks/newstone/alt,
@@ -1855,7 +1855,7 @@
 /area/rogue/indoors/town/church/chapel)
 "RL" = (
 /turf/open/floor/rogue/herringbone,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "Sc" = (
 /obj/machinery/gear_painter,
 /turf/open/floor/rogue/dirt/road,

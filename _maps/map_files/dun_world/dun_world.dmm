@@ -201,7 +201,7 @@
 "aaW" = (
 /obj/effect/decal/cleanable/blood/gibs/core,
 /turf/open/floor/rogue/hay,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "aaX" = (
 /obj/structure/stairs/stone{
 	dir = 1
@@ -495,7 +495,7 @@
 	dir = 4
 	},
 /turf/open/floor/rogue/cobble,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "adI" = (
 /obj/structure/bars/passage{
 	density = 0;
@@ -938,7 +938,7 @@
 	pixel_y = 10
 	},
 /turf/open/floor/rogue/blocks,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "air" = (
 /obj/structure/fluff/walldeco/stone/bronze{
 	pixel_x = 32
@@ -1296,7 +1296,7 @@
 	},
 /obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/dirt/road,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "alo" = (
 /obj/structure/fluff/railing/wood/west,
 /turf/open/floor/rogue/ruinedwood,
@@ -1403,7 +1403,7 @@
 	dir = 4
 	},
 /turf/open/floor/rogue/church,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "amg" = (
 /obj/structure/table/wood,
 /obj/structure/mineral_door/wood/deadbolt/shutter{
@@ -1586,7 +1586,7 @@
 "anL" = (
 /obj/structure/stairs/stone,
 /turf/open/floor/rogue/cobble,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "anR" = (
 /obj/structure/fireaxecabinet/south,
 /obj/structure/closet/crate/chest/crate,
@@ -1941,7 +1941,7 @@
 "arz" = (
 /obj/structure/fluff/walldeco/church/line,
 /turf/open/floor/rogue/churchbrick,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "arA" = (
 /obj/effect/decal/cobbleedge{
 	dir = 10;
@@ -2176,7 +2176,7 @@
 "atQ" = (
 /obj/structure/flora/roguegrass,
 /turf/open/floor/rogue/dirt/road,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "atR" = (
 /obj/item/roguegear{
 	pixel_x = 5;
@@ -2596,7 +2596,7 @@
 /obj/structure/table/wood/large_table/north_west,
 /obj/effect/spawner/lootdrop/general_loot_low,
 /turf/open/floor/rogue/cobble,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "axX" = (
 /turf/open/floor/rogue/cobble/mossy,
 /area/rogue/under/town/sewer)
@@ -3470,7 +3470,7 @@
 "aGf" = (
 /obj/structure/chair/stool/rogue,
 /turf/open/floor/rogue/twig,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "aGi" = (
 /obj/structure/fluff/railing/border,
 /turf/open/floor/rogue/blocks/stonered/tiny,
@@ -3578,7 +3578,7 @@
 "aHk" = (
 /obj/machinery/light/rogue/candle/blue,
 /turf/open/floor/rogue/churchbrick,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "aHm" = (
 /obj/structure/vine,
 /turf/open/floor/rogue/naturalstone,
@@ -4038,7 +4038,7 @@
 /obj/structure/closet/crate/chest/dungeon,
 /obj/machinery/light/rogue/campfire/fireplace,
 /turf/open/floor/rogue/church,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "aKI" = (
 /obj/effect/decal/cobbleedge{
 	dir = 10;
@@ -4454,7 +4454,7 @@
 	dir = 4
 	},
 /turf/open/floor/rogue/dirt,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "aPf" = (
 /obj/structure/fermentation_keg/random/water,
 /turf/open/floor/rogue/blocks,
@@ -10672,7 +10672,7 @@
 "bOR" = (
 /obj/effect/decal/cleanable/dirt/cobweb/cobweb2,
 /turf/open/floor/rogue/blocks,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "bOS" = (
 /obj/effect/decal/cobbleedge{
 	dir = 10;
@@ -10805,7 +10805,7 @@
 	pixel_y = 6
 	},
 /turf/open/floor/rogue/cobble,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "bPY" = (
 /obj/effect/decal/cleanable/blood/splatter,
 /obj/structure/bookcase/random/archive,
@@ -11029,7 +11029,7 @@
 "bRP" = (
 /obj/structure/bed/rogue/shit,
 /turf/open/floor/rogue/wood,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "bSb" = (
 /obj/structure/stairs/stone{
 	dir = 4
@@ -11504,7 +11504,7 @@
 "bWa" = (
 /obj/effect/decal/remains/human,
 /turf/open/floor/rogue/churchbrick,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "bWg" = (
 /turf/open/floor/rogue/hexstone,
 /area/rogue/indoors/shelter/woods)
@@ -12802,7 +12802,7 @@
 "cjD" = (
 /obj/machinery/light/rogue/torchholder/l,
 /turf/open/floor/rogue/tile/masonic/inverted,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "cjE" = (
 /obj/structure/fluff/railing/border/north,
 /obj/structure/roguemachine/noticeboard,
@@ -12888,7 +12888,7 @@
 "ckp" = (
 /obj/effect/decal/cleanable/blood/gibs/up,
 /turf/open/floor/rogue/church,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "cku" = (
 /turf/open/water/river/flow/north,
 /area/rogue/outdoors/woods/northwest)
@@ -14684,7 +14684,7 @@
 "czu" = (
 /obj/machinery/light/rogue/torchholder/l,
 /turf/open/floor/rogue/ruinedwood/spiral,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "czx" = (
 /obj/effect/decal/carpet/kover_darkred{
 	pixel_y = 14;
@@ -15032,7 +15032,7 @@
 	dir = 4
 	},
 /turf/open/floor/rogue/churchbrick,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "cCf" = (
 /obj/item/grown/log/tree/small,
 /turf/open/floor/rogue/ruinedwood,
@@ -16704,7 +16704,7 @@
 "cQt" = (
 /obj/structure/fluff/railing/fence,
 /turf/open/floor/rogue/cobble,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "cQy" = (
 /obj/structure/flora/hotspring_rocks/small/five,
 /obj/structure/flora/roguegrass,
@@ -16973,7 +16973,7 @@
 "cSP" = (
 /obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/herringbone,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "cSS" = (
 /obj/structure/fluff/railing/border{
 	dir = 5
@@ -17170,7 +17170,7 @@
 "cUu" = (
 /mob/living/simple_animal/hostile/retaliate/rogue/spider,
 /turf/open/floor/rogue/dirt,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "cUE" = (
 /obj/structure/glowshroom,
 /turf/open/water/swamp/deep,
@@ -17640,7 +17640,7 @@
 "cYS" = (
 /obj/effect/landmark/chest_or_mimic/locked_or_trapped,
 /turf/open/floor/rogue/church,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "cYX" = (
 /obj/structure/fluff/railing/corner{
 	dir = 5
@@ -18587,7 +18587,7 @@
 /area/rogue/outdoors/woods/north)
 "diL" = (
 /turf/open/floor/rogue/tile/bfloorz,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "diN" = (
 /turf/closed/wall/mineral/rogue/wooddark/end/east,
 /area/rogue/indoors/shelter/woods)
@@ -18640,7 +18640,7 @@
 "djl" = (
 /obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/dirt,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "djq" = (
 /turf/closed/wall/mineral/rogue/decostone/long{
 	dir = 1
@@ -19308,7 +19308,7 @@
 	dir = 9
 	},
 /turf/open/floor/rogue/dirt/road,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "dpe" = (
 /obj/effect/decal/cobbleedge{
 	dir = 5;
@@ -19913,7 +19913,7 @@
 /obj/structure/table/wood/large_table/south_east,
 /obj/effect/spawner/lootdrop/potion_vitals,
 /turf/open/floor/rogue/cobble,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "dtV" = (
 /turf/open/floor/rogue/ruinedwood/spiral,
 /area/rogue/indoors/town/dwarfin)
@@ -22071,7 +22071,7 @@
 "dMr" = (
 /obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/blocks,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "dMs" = (
 /obj/structure/chair/stool/rogue,
 /turf/open/floor/rogue/cobblerock,
@@ -22860,7 +22860,7 @@
 /obj/structure/fluff/psycross/zizocross,
 /obj/effect/decal/cleanable/blood,
 /turf/open/floor/rogue/cobble,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "dTk" = (
 /obj/effect/decal/edge_corner{
 	color = "#3f3f3f"
@@ -24153,7 +24153,7 @@
 	},
 /obj/effect/spawner/lootdrop/roguetown/dungeon,
 /turf/open/floor/rogue/ruinedwood/spiral,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "edQ" = (
 /obj/effect/spawner/lootdrop/random_gem,
 /turf/open/floor/rogue/dirt/road,
@@ -25040,7 +25040,7 @@
 "emg" = (
 /obj/structure/fluff/statue/knight,
 /turf/open/floor/rogue/cobble,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "emh" = (
 /obj/structure/fluff/railing/fence{
 	dir = 4
@@ -25138,7 +25138,7 @@
 "emP" = (
 /mob/living/simple_animal/hostile/retaliate/rogue/minotaur/wounded/chained,
 /turf/open/floor/rogue/dirt,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "emQ" = (
 /obj/machinery/light/rogue/candle,
 /turf/open/floor/rogue/ruinedwood/spiral,
@@ -25956,7 +25956,7 @@
 /obj/structure/rack/rogue/shelf,
 /obj/item/reagent_containers/glass/cup/wooden,
 /turf/open/floor/rogue/blocks,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "euP" = (
 /obj/structure/bed/rogue,
 /obj/item/bedsheet/rogue/cloth,
@@ -26718,7 +26718,7 @@
 	},
 /obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/churchbrick,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "eBe" = (
 /obj/structure/fluff/railing/corner,
 /obj/machinery/light/rogue/torchholder/r,
@@ -28085,7 +28085,7 @@
 "eNw" = (
 /obj/structure/flora/rock/pile,
 /turf/open/floor/rogue/dirt,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "eNx" = (
 /obj/structure/table/wood/long_table,
 /obj/effect/spawner/lootdrop/roguetown/dungeon/medical,
@@ -28414,7 +28414,7 @@
 /obj/item/clothing/neck/roguetown/psicross/astrata,
 /obj/effect/decal/cleanable/blood,
 /turf/open/floor/rogue/hexstone,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "ePU" = (
 /obj/machinery/light/rogue/candle/off,
 /obj/structure/roguerock,
@@ -28714,7 +28714,7 @@
 "eRK" = (
 /obj/structure/table/wood/large_table/north_west,
 /turf/open/floor/rogue/cobble,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "eRL" = (
 /obj/structure/flora/roguegrass,
 /turf/open/floor/rogue/grasscold,
@@ -28752,7 +28752,7 @@
 "eSe" = (
 /obj/machinery/light/rogue/firebowl,
 /turf/open/floor/rogue/cobble,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "eSf" = (
 /obj/structure/fluff/walldeco/chains{
 	pixel_x = 1;
@@ -28848,7 +28848,7 @@
 "eSC" = (
 /obj/structure/flora/roguegrass/water,
 /turf/open/water/bloody,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "eSH" = (
 /obj/structure/stairs{
 	dir = 1
@@ -29296,7 +29296,7 @@
 /obj/structure/table/wood/large_table/south_east,
 /obj/item/reagent_containers/glass/bucket/pot,
 /turf/open/floor/rogue/cobble,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "eWM" = (
 /obj/machinery/light/rogue/candle/blue,
 /mob/living/carbon/human/species/skeleton/npc/medium,
@@ -29421,7 +29421,7 @@
 	locked = 1
 	},
 /turf/open/floor/rogue/blocks,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "eYb" = (
 /turf/open/floor/rogue/ruinedwood/herringbone,
 /area/rogue/indoors/town/manor)
@@ -29907,7 +29907,7 @@
 /obj/structure/rack/rogue,
 /obj/effect/spawner/lootdrop/roguetown/dungeon/weapons,
 /turf/open/floor/rogue/ruinedwood/spiral,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "fbg" = (
 /obj/structure/roguewindow/openclose/reinforced,
 /turf/open/floor/rogue/concrete,
@@ -30994,11 +30994,11 @@
 "fjF" = (
 /obj/structure/fluff/walldeco/innsign,
 /turf/closed/wall/mineral/rogue/stonebrick,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "fjI" = (
 /obj/machinery/light/rogue/torchholder/l,
 /turf/open/floor/rogue/blocks,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "fjJ" = (
 /obj/item/roguegear{
 	pixel_x = 6;
@@ -31729,7 +31729,7 @@
 "fpK" = (
 /obj/machinery/anvil/crafted,
 /turf/open/floor/rogue/cobble,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "fpM" = (
 /obj/structure/fluff/railing/border/east,
 /turf/open/floor/rogue/cobble/mossy,
@@ -33047,7 +33047,7 @@
 "fAX" = (
 /obj/effect/landmark/chest_or_mimic/locked_or_trapped,
 /turf/open/floor/rogue/dirt,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "fBa" = (
 /obj/structure/fluff/walldeco/customflag{
 	pixel_y = -32
@@ -34957,7 +34957,7 @@
 "fRO" = (
 /obj/effect/landmark/dungeon_guard/ranged,
 /turf/open/floor/rogue/blocks,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "fRR" = (
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/outdoors/mountains/decap)
@@ -35478,7 +35478,7 @@
 /obj/effect/decal/cleanable/blood,
 /obj/effect/decal/cleanable/blood/gibs/up,
 /turf/open/floor/rogue/churchbrick,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "fWQ" = (
 /obj/structure/fluff/railing/border/east,
 /obj/machinery/light/rogue/firebowl/stump,
@@ -35573,7 +35573,7 @@
 /obj/structure/closet/crate/chest/old_crate,
 /obj/effect/spawner/lootdrop/roguetown/dungeon/misc,
 /turf/open/floor/rogue/blocks,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "fXQ" = (
 /obj/item/reagent_containers/glass/bottle/rogue/manapot,
 /turf/open/floor/rogue/cobble,
@@ -36018,7 +36018,7 @@
 /obj/structure/chair/stool/rogue,
 /obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/cobble,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "gbr" = (
 /obj/structure/mineral_door/wood/deadbolt{
 	dir = 1
@@ -36074,7 +36074,7 @@
 "gcj" = (
 /obj/structure/closet/crate/chest,
 /turf/open/floor/rogue/ruinedwood/spiral,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "gck" = (
 /obj/effect/decal/cobbleedge{
 	icon_state = "cobbleedge-sread";
@@ -36565,7 +36565,7 @@
 /obj/structure/table/wood/large_table/north_west,
 /obj/effect/spawner/lootdrop/roguetown/dungeon/food,
 /turf/open/floor/rogue/cobble,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "ghe" = (
 /obj/effect/decal/cleanable/blood/tracks{
 	dir = 4
@@ -36900,7 +36900,7 @@
 	pixel_x = 2
 	},
 /turf/open/floor/rogue/church,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "gjY" = (
 /obj/effect/turf_decal/trimline/yellow/filled/line{
 	dir = 4
@@ -37492,7 +37492,7 @@
 "gph" = (
 /obj/item/clothing/suit/roguetown/shirt/robe/astrata,
 /turf/open/floor/rogue/hexstone,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "gpl" = (
 /obj/effect/decal/cobbleedge{
 	dir = 1;
@@ -38811,7 +38811,7 @@
 "gAL" = (
 /obj/machinery/light/rogue/torchholder/l,
 /turf/open/floor/rogue/dirt,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "gAM" = (
 /turf/open/transparent/openspace,
 /area/rogue/outdoors/bog/north)
@@ -39366,7 +39366,7 @@
 /obj/structure/chair/stool/rogue,
 /obj/machinery/light/rogue/torchholder/l,
 /turf/open/floor/rogue/cobble,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "gGB" = (
 /obj/structure/mineral_door/swing_door{
 	keylock = 1;
@@ -40153,7 +40153,7 @@
 	dir = 4
 	},
 /turf/open/floor/rogue/blocks,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "gNK" = (
 /obj/structure/fluff/walldeco/church/line{
 	dir = 4
@@ -40667,7 +40667,7 @@
 	},
 /obj/effect/decal/cleanable/blood,
 /turf/open/floor/rogue/church,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "gSJ" = (
 /obj/structure/fluff/railing/border/west,
 /turf/closed/mineral/random/rogue,
@@ -41515,7 +41515,7 @@
 /obj/effect/decal/remains/human,
 /obj/effect/decal/cleanable/blood,
 /turf/open/floor/rogue/church,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "hah" = (
 /obj/structure/stairs{
 	dir = 8
@@ -41753,7 +41753,7 @@
 /area/rogue/under/cavewet/bogcaves/north)
 "hcf" = (
 /turf/closed/wall/mineral/rogue/stone/red_moss,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "hcl" = (
 /obj/structure/fluff/railing/fence{
 	dir = 4
@@ -41976,7 +41976,7 @@
 "hem" = (
 /obj/effect/spawner/lootdrop/random_gem,
 /turf/open/floor/rogue/dirt,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "hep" = (
 /obj/structure/mineral_door/wood/donjon{
 	locked = 1;
@@ -42362,7 +42362,7 @@
 	dir = 10
 	},
 /turf/open/floor/rogue/tile/bfloorz,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "hhL" = (
 /obj/structure/fluff/walldeco/church/line{
 	dir = 1
@@ -42464,7 +42464,7 @@
 	icon_state = "borderfall"
 	},
 /turf/open/floor/rogue/church,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "hir" = (
 /obj/machinery/light/rogue/candle/blue{
 	pixel_y = -32
@@ -43031,7 +43031,7 @@
 /obj/structure/rack/rogue,
 /obj/effect/spawner/lootdrop/steel_weapon_spawner,
 /turf/open/floor/rogue/blocks,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "hnA" = (
 /obj/structure/fluff/statue/femalestatue/zizo{
 	name = "Ancient Statue";
@@ -43395,7 +43395,7 @@
 "hqW" = (
 /obj/effect/spawner/lootdrop/silver_weapon_spawner,
 /turf/open/floor/rogue/hexstone,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "hqX" = (
 /obj/structure/fluff/railing/wood/north,
 /obj/machinery/light/rogue/torchholder/l,
@@ -43623,7 +43623,7 @@
 	locked = 1
 	},
 /turf/open/floor/rogue/dirt,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "htm" = (
 /obj/effect/decal/cleanable/blood/splatter,
 /turf/open/floor/rogue/hay,
@@ -44524,7 +44524,7 @@
 	faction = list("orcs")
 	},
 /turf/open/floor/rogue/dirt/road,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "hBU" = (
 /turf/open/floor/rogue/ruinedwood/herringbone,
 /area/rogue/under/town/basement/keep)
@@ -44883,7 +44883,7 @@
 "hER" = (
 /obj/structure/closet/crate/chest,
 /turf/open/floor/rogue/blocks,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "hES" = (
 /obj/structure/flora/hotspring_rocks/small/five,
 /turf/open/floor/rogue/grassred,
@@ -45100,7 +45100,7 @@
 "hGM" = (
 /obj/effect/spawner/lootdrop/valuable_jewelry_spawner,
 /turf/open/floor/rogue/hexstone,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "hGN" = (
 /obj/effect/decal/cobbleedge{
 	dir = 9
@@ -45572,7 +45572,7 @@
 	dir = 4
 	},
 /turf/open/floor/rogue/cobble,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "hKH" = (
 /obj/structure/chair/wood/rogue/fancy{
 	dir = 8
@@ -46135,7 +46135,7 @@
 /area/rogue/indoors/abandonedhotsprings)
 "hPd" = (
 /turf/open/floor/rogue/wood,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "hPg" = (
 /turf/open/water/sewer,
 /area/rogue/under/cavewet/bogcaves/north)
@@ -46794,7 +46794,7 @@
 "hVJ" = (
 /obj/structure/flora/rock,
 /turf/open/floor/rogue/dirt,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "hVK" = (
 /obj/effect/decal/edge{
 	color = "#3f3f3f"
@@ -47820,7 +47820,7 @@
 	dir = 1
 	},
 /turf/open/floor/rogue/blocks,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "iec" = (
 /obj/structure/roguerock,
 /obj/structure/fluff/railing/border/west,
@@ -47941,7 +47941,7 @@
 "ieS" = (
 /obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/ruinedwood/spiral,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "ieT" = (
 /obj/effect/decal/cleanable/vomit/old,
 /turf/open/floor/rogue/church,
@@ -48185,7 +48185,7 @@
 	},
 /obj/item/natural/feather,
 /turf/open/floor/carpet/royalblack,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "ihk" = (
 /obj/structure/table/wood/poor,
 /obj/item/candle/yellow{
@@ -48381,7 +48381,7 @@
 "ijl" = (
 /obj/effect/landmark/dungeon_guard/ranged,
 /turf/open/floor/rogue/wood,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "ijm" = (
 /obj/effect/decal/edge{
 	color = "#3f3f3f";
@@ -48626,7 +48626,7 @@
 /obj/item/cooking/platter,
 /obj/structure/rack/rogue/shelf,
 /turf/open/floor/rogue/cobble,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "ikR" = (
 /obj/effect/decal/edge{
 	color = "#3f3f3f";
@@ -49471,7 +49471,7 @@
 /obj/item/cooking/platter/copper,
 /obj/item/reagent_containers/food/snacks/rogue/meat/steak,
 /turf/open/floor/rogue/cobble,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "irT" = (
 /obj/structure/flora/roguegrass,
 /turf/open/floor/rogue/grass,
@@ -50167,7 +50167,7 @@
 	pixel_y = 9
 	},
 /turf/open/floor/carpet/royalblack,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "iwT" = (
 /obj/machinery/light/roguestreet{
 	dir = 1
@@ -52178,7 +52178,7 @@
 "iPx" = (
 /obj/machinery/light/rogue/torchholder/l,
 /turf/open/floor/rogue/cobble,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "iPz" = (
 /mob/living/carbon/human/species/goblin/npc/cave,
 /turf/open/floor/rogue/dirt/road,
@@ -52358,7 +52358,7 @@
 "iRm" = (
 /obj/structure/closet/crate/roguecloset/dark,
 /turf/open/floor/rogue/ruinedwood/spiral,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "iRp" = (
 /obj/structure/table/wood/fancy/navy,
 /obj/item/candle/candlestick/silver/lit{
@@ -52943,7 +52943,7 @@
 "iXj" = (
 /obj/machinery/light/rogue/torchholder/c,
 /turf/open/floor/rogue/herringbone,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "iXl" = (
 /obj/structure/fluff/walldeco/wantedposter,
 /obj/structure/chair/bench/church/smallbench,
@@ -52968,7 +52968,7 @@
 	icon_state = "cobbleedge-e"
 	},
 /turf/open/floor/rogue/blocks,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "iXx" = (
 /obj/structure/chair/wood/rogue/fancy,
 /obj/effect/decal/edge{
@@ -53641,7 +53641,7 @@
 	pixel_y = -8
 	},
 /turf/open/floor/rogue/twig,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "jdL" = (
 /obj/effect/decal/cobbleedge{
 	dir = 10
@@ -53757,7 +53757,7 @@
 "jeG" = (
 /obj/structure/closet/crate/chest/crate,
 /turf/open/floor/rogue/twig,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "jeI" = (
 /turf/closed/wall/mineral/rogue/pipe/joint/four{
 	dir = 1
@@ -53906,7 +53906,7 @@
 /obj/effect/spawner/lootdrop/general_loot_mid,
 /obj/effect/spawner/lootdrop/roguetown/dungeon/clothing,
 /turf/open/floor/rogue/wood,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "jfE" = (
 /obj/structure/table/church,
 /obj/item/reagent_containers/glass/cup/skull,
@@ -54991,7 +54991,7 @@
 /obj/structure/mineral_door/wood/window,
 /obj/effect/spawner/trap,
 /turf/open/floor/rogue/concrete,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "jns" = (
 /obj/structure/mineral_door/bars{
 	lockid = "garrison"
@@ -55079,7 +55079,7 @@
 /area/rogue/under/cave)
 "jnX" = (
 /turf/open/floor/rogue/tile/masonic/inverted,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "job" = (
 /obj/structure/fluff/railing/corner/south_east,
 /obj/structure/chair/wood/rogue/chair3,
@@ -56043,7 +56043,7 @@
 "jwL" = (
 /obj/effect/spawner/roguemap/stump,
 /turf/open/floor/rogue/dirt,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "jwR" = (
 /obj/structure/fluff/railing/border/east{
 	pixel_y = -3
@@ -56089,7 +56089,7 @@
 "jxk" = (
 /obj/structure/chair/stool/rogue,
 /turf/open/floor/rogue/wood,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "jxl" = (
 /obj/machinery/light/rogue/candle/off/l,
 /turf/open/floor/rogue/cobble,
@@ -56420,7 +56420,7 @@
 	pixel_y = -2
 	},
 /turf/open/floor/rogue/blocks,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "jzR" = (
 /obj/structure/stairs/stone{
 	dir = 8
@@ -56864,7 +56864,7 @@
 "jDt" = (
 /obj/effect/landmark/dungeon_guard/ranged,
 /turf/open/floor/rogue/cobble,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "jDv" = (
 /obj/structure/flora/roguegrass,
 /turf/open/floor/rogue/grasscold,
@@ -56888,7 +56888,7 @@
 	dir = 8
 	},
 /turf/open/floor/rogue/church,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "jDG" = (
 /obj/effect/decal/cobbleedge{
 	dir = 1;
@@ -56910,7 +56910,7 @@
 /area/rogue/outdoors/mountains/decap/minotaurfort)
 "jDM" = (
 /turf/closed/wall/mineral/rogue/stonebrick,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "jDX" = (
 /obj/structure/fluff/walldeco/church/line,
 /obj/machinery/light/rogue/candle/blue/l,
@@ -57668,7 +57668,7 @@
 	pixel_y = 4
 	},
 /turf/open/floor/rogue/concrete,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "jKK" = (
 /obj/structure/rack/rogue{
 	pixel_y = 8
@@ -58261,7 +58261,7 @@
 /area/rogue/indoors/town/tavern)
 "jPu" = (
 /turf/open/floor/rogue/ruinedwood/spiral,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "jPv" = (
 /obj/structure/fluff/alch,
 /turf/open/floor/rogue/tile,
@@ -58399,7 +58399,7 @@
 "jQG" = (
 /obj/structure/fluff/railing/wood,
 /turf/open/floor/rogue/wood,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "jQJ" = (
 /obj/item/reagent_containers/glass/bowl/iron{
 	name = "pewter bowl";
@@ -58814,7 +58814,7 @@
 "jUj" = (
 /obj/machinery/light/rogue/hearth,
 /turf/open/floor/rogue/cobble,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "jUm" = (
 /obj/structure/flora/newleaf,
 /obj/structure/fluff/railing/border{
@@ -59427,7 +59427,7 @@
 /obj/effect/decal/cleanable/blood/gibs/old,
 /obj/effect/decal/cleanable/blood,
 /turf/open/floor/rogue/hay,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "jZF" = (
 /obj/structure/fluff/walldeco/church/line{
 	dir = 1
@@ -59492,7 +59492,7 @@
 "kal" = (
 /obj/structure/table/wood/large_table/south_east,
 /turf/open/floor/rogue/cobble,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "kan" = (
 /obj/effect/decal/remains/human,
 /obj/effect/spawner/lootdrop/valuable_candle_spawner,
@@ -60777,7 +60777,7 @@
 "klb" = (
 /mob/living/simple_animal/hostile/retaliate/rogue/minotaur/axe,
 /turf/open/floor/rogue/dirt/road,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "kle" = (
 /obj/structure/fluff/walldeco/customflag{
 	pixel_y = -32
@@ -62515,7 +62515,7 @@
 /obj/structure/closet/crate/chest/crate,
 /obj/effect/spawner/lootdrop/roguetown/dungeon/clothing,
 /turf/open/floor/rogue/twig,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "kBf" = (
 /obj/effect/decal/carpet/square/black{
 	dir = 8;
@@ -62596,7 +62596,7 @@
 	pixel_y = 1
 	},
 /turf/open/floor/rogue/dirt/road,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "kBZ" = (
 /obj/structure/table/church/end,
 /obj/machinery/light/rogue/candle/blue,
@@ -63349,7 +63349,7 @@
 	dir = 4
 	},
 /turf/open/floor/rogue/concrete,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "kIw" = (
 /obj/structure/bars/pipe{
 	dir = 1
@@ -63563,7 +63563,7 @@
 "kKb" = (
 /obj/structure/fermentation_keg/random,
 /turf/open/floor/rogue/ruinedwood/spiral,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "kKe" = (
 /obj/structure/bars/cemetery,
 /turf/open/floor/rogue/dirt,
@@ -63880,7 +63880,7 @@
 	},
 /obj/machinery/light/rogue/torchholder/c,
 /turf/open/floor/rogue/tile/bfloorz,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "kMS" = (
 /obj/structure/mineral_door/wood/towner/generic,
 /turf/open/floor/rogue/ruinedwood/spiral,
@@ -63978,7 +63978,7 @@
 /obj/structure/fluff/alch,
 /obj/machinery/light/rogue/candle/blue,
 /turf/open/floor/rogue/churchbrick,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "kNS" = (
 /obj/structure/closet/crate/roguecloset/inn,
 /obj/item/clothing/suit/roguetown/shirt/dress/gown/fallgown,
@@ -64145,7 +64145,7 @@
 	dir = 4
 	},
 /turf/open/floor/rogue/wood,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "kPg" = (
 /obj/structure/fluff/railing/border/east,
 /turf/open/lava/acid,
@@ -64838,7 +64838,7 @@
 	locked = 1
 	},
 /turf/open/floor/rogue/concrete,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "kUj" = (
 /obj/structure/flora/ausbushes/ppflowers,
 /turf/open/floor/rogue/grass,
@@ -65065,7 +65065,7 @@
 "kWh" = (
 /obj/structure/fermentation_keg/random/beer,
 /turf/open/floor/rogue/cobble,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "kWl" = (
 /obj/effect/decal/mossy{
 	dir = 4;
@@ -65640,7 +65640,7 @@
 /obj/effect/decal/cleanable/blood,
 /obj/effect/decal/remains/human,
 /turf/open/floor/rogue/cobble,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "laL" = (
 /obj/effect/landmark/events/deadite_animal_migration_point{
 	order = 2
@@ -65855,7 +65855,7 @@
 	dir = 10
 	},
 /turf/open/floor/rogue/tile/bfloorz,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "lcG" = (
 /obj/structure/fluff/railing/fence{
 	dir = 1
@@ -66089,7 +66089,7 @@
 	pixel_x = -6
 	},
 /turf/open/floor/rogue/concrete,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "leO" = (
 /obj/structure/table/wood/poor,
 /obj/item/reagent_containers/glass/cup/wooden{
@@ -66123,7 +66123,7 @@
 /obj/effect/spawner/lootdrop/roguetown/dungeon/food,
 /obj/effect/spawner/lootdrop/roguetown/dungeon/food,
 /turf/open/floor/rogue/ruinedwood/spiral,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "lfe" = (
 /obj/effect/wisp/prestidigitation/willowwisp{
 	pixel_x = 0
@@ -66517,7 +66517,7 @@
 "lic" = (
 /obj/structure/table/wood/large_table/middle_west,
 /turf/open/floor/rogue/twig,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "lid" = (
 /obj/effect/decal/cobbleedge{
 	dir = 10;
@@ -66817,7 +66817,7 @@
 "llC" = (
 /obj/structure/roguewindow,
 /turf/open/floor/rogue/concrete,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "llD" = (
 /mob/living/simple_animal/hostile/retaliate/rogue/bigrat/gethsmane,
 /turf/open/floor/rogue/dirt/road,
@@ -67951,7 +67951,7 @@
 	icon_state = "chains8"
 	},
 /turf/open/floor/rogue/church,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "lty" = (
 /turf/open/floor/rogue/wood/herringbone,
 /area/rogue/indoors/town/dwarfin)
@@ -69324,7 +69324,7 @@
 /obj/structure/table/wood/large_table/south_west,
 /obj/item/reagent_containers/food/snacks/rogue/meat/steak,
 /turf/open/floor/rogue/cobble,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "lES" = (
 /obj/structure/fluff/railing/corner/south_west,
 /obj/structure/fluff/walldeco/church/line,
@@ -69834,7 +69834,7 @@
 	redstone_id = "orcfort1"
 	},
 /turf/closed/wall/mineral/rogue/stone/red_moss,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "lJi" = (
 /obj/structure/closet/crate/roguecloset,
 /obj/item/clothing/cloak/tabard/psydontabard,
@@ -70248,7 +70248,7 @@
 "lMp" = (
 /obj/machinery/light/rogue/forge,
 /turf/open/floor/rogue/cobble,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "lMq" = (
 /obj/structure/fluff/statue/gargoyle/moss/candles,
 /turf/open/floor/rogue/cobble,
@@ -70746,7 +70746,7 @@
 "lQm" = (
 /obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/dirt/road,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "lQv" = (
 /turf/open/floor/rogue/churchmarble,
 /area/rogue/under/underdark/north)
@@ -70844,7 +70844,7 @@
 	locked = 1
 	},
 /turf/open/floor/rogue/blocks,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "lRl" = (
 /obj/item/rogueweapon/shield/heater{
 	anchored = 1;
@@ -71415,7 +71415,7 @@
 /area/rogue/outdoors/mountains/decap)
 "lWp" = (
 /turf/open/transparent/openspace,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "lWr" = (
 /obj/structure/table/church,
 /obj/effect/spawner/lootdrop/random_gem,
@@ -71458,7 +71458,7 @@
 /obj/item/cooking/platter/gold,
 /obj/item/reagent_containers/food/snacks/rogue/meat/steak,
 /turf/open/floor/rogue/cobble,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "lWB" = (
 /obj/effect/decal/mossy{
 	dir = 4
@@ -71831,7 +71831,7 @@
 /obj/effect/decal/cleanable/blood,
 /obj/effect/spawner/lootdrop/roguetown/sewers,
 /turf/open/floor/rogue/wood,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "lZC" = (
 /obj/structure/crabnest,
 /turf/open/water/swamp/deep,
@@ -71948,7 +71948,7 @@
 "mau" = (
 /obj/structure/fermentation_keg,
 /turf/open/floor/rogue/ruinedwood/spiral,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "may" = (
 /obj/structure/spider/stickyweb,
 /turf/open/floor/rogue/cobble,
@@ -72440,7 +72440,7 @@
 	},
 /obj/effect/spawner/trap,
 /turf/open/floor/rogue/cobble,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "mdW" = (
 /obj/machinery/light/rogue/torchholder/r,
 /obj/effect/decal/cleanable/blood/tracks,
@@ -73339,7 +73339,7 @@
 	},
 /obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/church,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "mlD" = (
 /obj/structure/table/wood/poor,
 /obj/item/grown/log/tree/small,
@@ -73509,7 +73509,7 @@
 /obj/structure/meathook,
 /obj/effect/decal/cleanable/blood,
 /turf/open/floor/rogue/concrete,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "mno" = (
 /obj/item/candle/skull/lit,
 /obj/effect/decal/cleanable/blood/old,
@@ -73763,7 +73763,7 @@
 	},
 /obj/item/rogueweapon/huntingknife/chefknife/cleaver,
 /turf/open/floor/rogue/concrete,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "mqd" = (
 /obj/structure/fluff/psycross/copper,
 /turf/open/floor/rogue/concrete,
@@ -73872,9 +73872,9 @@
 /turf/open/water/river/flow/east,
 /area/rogue/outdoors/rtfield)
 "mqJ" = (
-/obj/structure/gate/boss/orc_ruin,
+/obj/structure/gate/boss/orc_stronghold,
 /turf/open/floor/rogue/concrete,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "mqM" = (
 /obj/structure/closet/crate/chest/old_crate{
 	name = "scraps chest"
@@ -73938,7 +73938,7 @@
 	},
 /obj/machinery/light/rogue/smelter,
 /turf/open/floor/rogue/cobble,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "mrw" = (
 /obj/machinery/light/small/broken{
 	dir = 4
@@ -74213,7 +74213,7 @@
 /area/rogue/outdoors/rtfield/abandonedhotsprings)
 "muc" = (
 /turf/closed/mineral/random/rogue,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "mue" = (
 /obj/effect/decal/edge{
 	color = "#3f3f3f";
@@ -75123,7 +75123,7 @@
 	locked = 1
 	},
 /turf/open/floor/rogue/dirt/road,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "mCu" = (
 /turf/closed/wall/mineral/rogue/decowood,
 /area/rogue/indoors/cave/underhamlet)
@@ -75203,7 +75203,7 @@
 "mDm" = (
 /obj/machinery/light/rogue/torchholder/r,
 /turf/open/floor/rogue/cobble,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "mDn" = (
 /obj/machinery/light/rogue/candle{
 	pixel_y = -32
@@ -76083,7 +76083,7 @@
 "mLI" = (
 /obj/machinery/light/rogue/torchholder/r,
 /turf/open/floor/rogue/blocks,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "mLK" = (
 /obj/effect/decal/cobbleedge{
 	dir = 10;
@@ -76208,10 +76208,10 @@
 "mMT" = (
 /obj/structure/bars/tough,
 /turf/closed/wall/mineral/rogue/pipe,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "mMU" = (
 /turf/open/floor/rogue/cobble,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "mMX" = (
 /obj/structure/fluff/walldeco/church/line,
 /obj/structure/fluff/railing/fence{
@@ -76655,7 +76655,7 @@
 "mRo" = (
 /obj/machinery/light/rogue/firebowl,
 /turf/open/floor/rogue/wood,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "mRp" = (
 /turf/open/transparent/openspace,
 /area/rogue/outdoors/beach/forest/north)
@@ -76862,7 +76862,7 @@
 "mTq" = (
 /obj/structure/chair/stool/rogue,
 /turf/open/floor/rogue/blocks,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "mTu" = (
 /turf/closed/wall/mineral/rogue/pipe,
 /area/rogue/outdoors/mountains/decap)
@@ -77050,7 +77050,7 @@
 "mVn" = (
 /obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/tile/bfloorz,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "mVr" = (
 /obj/effect/decal/cobbleedge{
 	dir = 10;
@@ -77154,7 +77154,7 @@
 "mWv" = (
 /obj/effect/decal/remains/human,
 /turf/open/floor/rogue/dirt/road,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "mWx" = (
 /obj/effect/decal/cobbleedge{
 	dir = 4
@@ -77485,7 +77485,7 @@
 /obj/structure/chair/stool/rogue,
 /obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/twig,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "mZa" = (
 /mob/living/simple_animal/hostile/retaliate/rogue/bigrat,
 /turf/open/floor/rogue/blocks/green,
@@ -77867,7 +77867,7 @@
 /area/rogue/under/town/basement/keep)
 "ncA" = (
 /turf/open/floor/rogue/twig,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "ncC" = (
 /obj/machinery/light/rogue/campfire/fireplace,
 /turf/open/floor/rogue/wood,
@@ -78360,7 +78360,7 @@
 "ngW" = (
 /obj/effect/decal/remains/human,
 /turf/open/floor/rogue/hay,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "ngY" = (
 /obj/structure/flora/roguegrass,
 /turf/open/floor/rogue/dirt,
@@ -78459,7 +78459,7 @@
 /obj/structure/table/wood/large_table/north,
 /obj/item/reagent_containers/food/snacks/rogue/meat/salami,
 /turf/open/floor/rogue/cobble,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "nhU" = (
 /obj/item/clothing/neck/roguetown/psicross/inhumen/aalloy,
 /turf/open/floor/rogue/hexstone,
@@ -78562,7 +78562,7 @@
 /obj/structure/chair/wood/rogue/fancy,
 /obj/effect/landmark/dungeon_guard,
 /turf/open/floor/carpet/royalblack,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "niR" = (
 /obj/effect/decal/cleanable/dirt/cobweb{
 	dir = 8
@@ -78814,7 +78814,7 @@
 	icon_state = "passage1"
 	},
 /turf/open/floor/rogue/concrete,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "nli" = (
 /turf/open/floor/rogue/blocks,
 /area/rogue/outdoors/mountains/decap/minotaurfort)
@@ -78948,7 +78948,7 @@
 	pixel_y = 9
 	},
 /turf/open/floor/rogue/church,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "nmk" = (
 /obj/effect/decal/mossy{
 	dir = 4;
@@ -79491,7 +79491,7 @@
 	},
 /obj/item/reagent_containers/glass/cup/aalloymug,
 /turf/open/floor/rogue/concrete,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "nqX" = (
 /obj/structure/fluff/walldeco/church/line{
 	dir = 8;
@@ -79569,7 +79569,7 @@
 "nrA" = (
 /obj/effect/spawner/lootdrop/roguetown/sewers,
 /turf/open/water/bloody,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "nrJ" = (
 /obj/structure/mineral_door/wood/deadbolt{
 	dir = 4;
@@ -80031,7 +80031,7 @@
 "nvi" = (
 /obj/effect/landmark/dungeon_guard/ranged,
 /turf/open/floor/rogue/ruinedwood/spiral,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "nvk" = (
 /obj/structure/chair/wood/rogue/chair3{
 	dir = 4
@@ -80919,7 +80919,7 @@
 "nEc" = (
 /obj/structure/closet/crate/chest/lootbox,
 /turf/open/floor/rogue/ruinedwood/spiral,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "nEg" = (
 /obj/structure/closet/crate/chest/gold,
 /obj/item/roguestatue/gold/loot,
@@ -80956,7 +80956,7 @@
 /obj/effect/spawner/lootdrop/roguetown/dungeon/clothing,
 /obj/effect/spawner/lootdrop/general_loot_mid,
 /turf/open/floor/rogue/twig,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "nEI" = (
 /obj/structure/table/wood/long_table,
 /turf/open/floor/rogue/wood,
@@ -80986,7 +80986,7 @@
 /area/rogue/indoors/town/tavern)
 "nEP" = (
 /turf/open/floor/rogue/hay,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "nEQ" = (
 /obj/structure/fluff/statue/knight/interior,
 /turf/open/floor/rogue/churchmarble,
@@ -82280,7 +82280,7 @@
 /obj/structure/table/wood/large_table/north_east,
 /obj/effect/spawner/lootdrop/general_loot_low,
 /turf/open/floor/rogue/twig,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "nQO" = (
 /obj/structure/stairs/stone{
 	dir = 1
@@ -82695,7 +82695,7 @@
 	faction = list("orcs")
 	},
 /turf/open/floor/rogue/cobble,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "nUd" = (
 /obj/structure/spider/stickyweb,
 /turf/open/floor/rogue/ruinedwood,
@@ -83319,7 +83319,7 @@
 /area/rogue/outdoors/mountains)
 "nYS" = (
 /turf/closed/wall/mineral/rogue/craftstone,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "nYZ" = (
 /obj/structure/fluff/statue/knight/interior,
 /turf/open/floor/rogue/tile,
@@ -83339,7 +83339,7 @@
 /obj/machinery/light/rogue/firebowl,
 /obj/machinery/light/rogue/torchholder/c,
 /turf/open/floor/rogue/cobble,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "nZs" = (
 /obj/structure/roguemachine/scomm{
 	scom_tag = "Arena"
@@ -83700,7 +83700,7 @@
 "och" = (
 /obj/effect/decal/remains/human,
 /turf/open/floor/rogue/wood,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "oci" = (
 /turf/closed/wall/mineral/rogue/roofwall/outercorner,
 /area/rogue/indoors/town)
@@ -83948,7 +83948,7 @@
 /obj/effect/spawner/lootdrop/roguetown/dungeon/clothing,
 /obj/effect/spawner/lootdrop/steel_weapon_spawner,
 /turf/open/floor/rogue/blocks,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "oeB" = (
 /obj/structure/fluff/railing/border/north{
 	dir = 8
@@ -84198,7 +84198,7 @@
 /obj/machinery/light/rogue/torchholder/c,
 /obj/structure/closet/crate/roguecloset/inn,
 /turf/open/floor/rogue/herringbone,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "ogu" = (
 /obj/structure/stairs{
 	dir = 1
@@ -84560,7 +84560,7 @@
 	dir = 4
 	},
 /turf/open/floor/rogue/tile/masonic/inverted,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "ojP" = (
 /obj/structure/roguewindow/harem3{
 	name = "frosted window";
@@ -84821,7 +84821,7 @@
 	lockid = list("church")
 	},
 /turf/open/floor/rogue/hexstone,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "olA" = (
 /obj/effect/decal/edge_corner{
 	color = "#3f3f3f";
@@ -86111,7 +86111,7 @@
 "owM" = (
 /obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/wood,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "owN" = (
 /obj/structure/mineral_door/wood/donjon/highsecurity{
 	locked = 1;
@@ -86631,7 +86631,7 @@
 	dir = 1
 	},
 /turf/open/floor/rogue/blocks,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "oAH" = (
 /obj/item/reagent_containers/food/snacks/fish/creepy_squid,
 /turf/open/floor/carpet/stellar,
@@ -87009,7 +87009,7 @@
 /obj/item/cooking/platter/aalloy,
 /obj/item/reagent_containers/food/snacks/rogue/meat/steak,
 /turf/open/floor/rogue/cobble,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "oDy" = (
 /turf/closed/wall/mineral/rogue/stone/moss/unbreakable,
 /area/rogue/under/cave/his_vault/four)
@@ -87170,7 +87170,7 @@
 /obj/structure/table/vtable,
 /obj/item/flashlight/flare/torch/lantern,
 /turf/open/floor/rogue/blocks,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "oFa" = (
 /obj/structure/roguemachine/scomm/l{
 	scom_tag = "Manor - Lobby"
@@ -87521,7 +87521,7 @@
 "oHw" = (
 /obj/structure/fluff/walldeco/wantedposter,
 /turf/open/floor/rogue/tile/masonic/inverted,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "oHD" = (
 /obj/structure/roguewindow,
 /obj/structure/curtain/black,
@@ -88868,7 +88868,7 @@
 	icon_state = "borderfall"
 	},
 /turf/open/floor/rogue/church,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "oSo" = (
 /obj/structure/stairs/d,
 /obj/structure/fluff/railing/border/west,
@@ -88974,7 +88974,7 @@
 /obj/effect/spawner/lootdrop/heavy_armor_spawner,
 /obj/effect/spawner/lootdrop/medium_armor_spawner,
 /turf/open/floor/rogue/blocks,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "oTf" = (
 /obj/item/bedroll,
 /turf/open/floor/rogue/naturalstone,
@@ -89398,7 +89398,7 @@
 /obj/item/cooking/pan,
 /obj/machinery/light/rogue/oven/south,
 /turf/open/floor/rogue/concrete,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "oXl" = (
 /obj/structure/closet/crate/roguecloset/inn,
 /obj/item/natural/cloth{
@@ -89425,7 +89425,7 @@
 /obj/structure/fluff/walldeco/chains,
 /obj/structure/bed/rogue/shit,
 /turf/open/floor/rogue/hexstone,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "oXw" = (
 /obj/structure/fluff/railing/border/east,
 /obj/structure/fluff/railing/border/west,
@@ -90498,7 +90498,7 @@
 	pixel_y = -4
 	},
 /turf/open/floor/rogue/cobble,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "pgI" = (
 /obj/structure/closet/crate/roguecloset/inn,
 /obj/item/reagent_containers/glass/bucket/pot,
@@ -90868,7 +90868,7 @@
 	pixel_y = 10
 	},
 /turf/open/floor/rogue/cobble,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "piV" = (
 /obj/structure/chair/wood/rogue{
 	dir = 4
@@ -91443,7 +91443,7 @@
 "poh" = (
 /obj/structure/roguewindow/stained/zizo,
 /turf/closed/wall/mineral/rogue/stonebrick,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "poi" = (
 /obj/structure/table/wood,
 /obj/item/seeds/coffee,
@@ -91600,7 +91600,7 @@
 /obj/structure/rack/rogue,
 /obj/effect/spawner/lootdrop/roguetown/dungeon/armor,
 /turf/open/floor/rogue/ruinedwood/spiral,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "ppX" = (
 /obj/structure/fluff/walldeco/church/line{
 	dir = 1
@@ -94050,7 +94050,7 @@
 /obj/machinery/light/rogue/torchholder/l,
 /obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/cobble,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "pKN" = (
 /obj/structure/stairs{
 	dir = 1
@@ -95603,7 +95603,7 @@
 "pXV" = (
 /obj/effect/spawner/lootdrop/roguetown/sewers,
 /turf/open/floor/rogue/dirt/road,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "pXW" = (
 /obj/structure/fluff/railing/wood,
 /turf/open/floor/rogue/ruinedwood,
@@ -95830,7 +95830,7 @@
 /area/rogue/outdoors/beach/central)
 "qaf" = (
 /turf/open/floor/rogue/herringbone,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "qah" = (
 /obj/structure/fluff/railing/border/east,
 /obj/effect/decal/cobbleedge{
@@ -96721,7 +96721,7 @@
 "qgM" = (
 /mob/living/simple_animal/hostile/retaliate/rogue/minotaur/wounded/chained,
 /turf/open/floor/rogue/hexstone,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "qgQ" = (
 /obj/item/bedsheet/rogue/cloth{
 	pixel_x = -8;
@@ -97101,7 +97101,7 @@
 	icon_state = "cobbleedge-sread"
 	},
 /turf/open/floor/rogue/dirt/road,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "qjS" = (
 /obj/structure/closet/crate/roguecloset,
 /obj/item/candle/yellow,
@@ -97222,7 +97222,7 @@
 	},
 /obj/machinery/light/rogue/torchholder/l,
 /turf/open/floor/rogue/dirt/road,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "qkN" = (
 /obj/effect/decal/cobbleedge{
 	dir = 10
@@ -97669,7 +97669,7 @@
 "qoX" = (
 /obj/machinery/light/rogue/torchholder/c,
 /turf/open/floor/rogue/cobble,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "qoZ" = (
 /obj/structure/stairs{
 	dir = 8
@@ -98369,7 +98369,7 @@
 /obj/machinery/light/rogue/torchholder/c,
 /obj/effect/landmark/chimeric_calyx_spawner,
 /turf/open/floor/rogue/cobble,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "qvG" = (
 /obj/effect/spawner/lootdrop/elemental,
 /turf/open/floor/rogue/cobble,
@@ -98999,7 +98999,7 @@
 "qAZ" = (
 /obj/structure/flora/roguegrass,
 /turf/open/floor/rogue/dirt,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "qBb" = (
 /obj/structure/stairs{
 	dir = 4
@@ -99777,7 +99777,7 @@
 /area/rogue/druidsgrove)
 "qHB" = (
 /turf/open/floor/rogue/blocks,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "qHE" = (
 /obj/effect/decal/cobbleedge{
 	dir = 10;
@@ -99815,7 +99815,7 @@
 "qHN" = (
 /obj/structure/closet/crate/chest/old_crate,
 /turf/open/floor/rogue/ruinedwood/spiral,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "qHP" = (
 /obj/effect/decal/edge{
 	color = "#3f3f3f";
@@ -99942,11 +99942,11 @@
 "qIN" = (
 /obj/structure/fluff/railing/border/west,
 /turf/open/transparent/openspace,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "qIP" = (
 /obj/machinery/light/rogue/torchholder/l,
 /turf/open/transparent/openspace,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "qIQ" = (
 /obj/structure/fluff/railing/wood/west,
 /turf/open/floor/rogue/cobblerock,
@@ -100560,7 +100560,7 @@
 /area/rogue/under/cave/his_vault/four)
 "qNO" = (
 /turf/open/floor/rogue/dirt,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "qNQ" = (
 /obj/structure/rack/rogue,
 /obj/item/rogueweapon/whip,
@@ -101682,7 +101682,7 @@
 /obj/effect/decal/cleanable/blood,
 /obj/effect/decal/cleanable/blood/gibs/torso,
 /turf/open/floor/rogue/churchbrick,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "qYu" = (
 /obj/structure/rack/rogue/shelf/big{
 	icon_state = "shelf_biggest";
@@ -102081,7 +102081,7 @@
 "rbs" = (
 /obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/churchbrick,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "rbu" = (
 /turf/open/floor/rogue/ruinedwood/spiral,
 /area/rogue/indoors/town/tavern)
@@ -102636,7 +102636,7 @@
 /obj/machinery/light/rogue/campfire/fireplace,
 /obj/structure/closet/crate/chest/dungeon,
 /turf/open/floor/rogue/church,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "rgw" = (
 /obj/item/natural/stone,
 /turf/open/floor/rogue/cobblerock,
@@ -102869,7 +102869,7 @@
 "riJ" = (
 /obj/effect/decal/cleanable/blood/gibs/old,
 /turf/open/floor/rogue/churchbrick,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "riK" = (
 /obj/structure/fluff/railing/corner,
 /obj/machinery/light/rogue/candle/r,
@@ -103307,7 +103307,7 @@
 	},
 /obj/machinery/light/rogue/torchholder/c,
 /turf/open/floor/rogue/wood,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "rmU" = (
 /obj/structure/flora/sakura,
 /turf/open/floor/rogue/grassred,
@@ -103457,7 +103457,7 @@
 	},
 /obj/effect/spawner/lootdrop/potion_vitals,
 /turf/open/floor/rogue/cobble,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "ron" = (
 /obj/structure/hotspring,
 /obj/structure/bars/pipe{
@@ -105837,7 +105837,7 @@
 "rIN" = (
 /obj/machinery/light/rogue/firebowl,
 /turf/open/floor/rogue/dirt,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "rIO" = (
 /obj/structure/stairs/d,
 /obj/structure/fluff/railing/border/west,
@@ -106134,7 +106134,7 @@
 "rKY" = (
 /obj/effect/decal/cleanable/blood/gibs/limb,
 /turf/open/floor/rogue/hay,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "rLb" = (
 /obj/structure/chair/stool/rogue,
 /turf/open/floor/rogue/carpet,
@@ -106295,7 +106295,7 @@
 /obj/structure/fluff/walldeco/church/line,
 /obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/churchbrick,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "rMk" = (
 /obj/structure/bars/cemetery,
 /turf/open/floor/rogue/cobble,
@@ -106649,7 +106649,7 @@
 "rPe" = (
 /obj/item/natural/rock/coal,
 /turf/open/floor/rogue/dirt,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "rPi" = (
 /obj/structure/table/wood/map/six,
 /turf/open/floor/rogue/herringbone,
@@ -108197,7 +108197,7 @@
 "scc" = (
 /obj/structure/table/wood/large_table/north_east,
 /turf/open/floor/rogue/cobble,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "scd" = (
 /obj/structure/flora/rogueshroom{
 	icon_state = "mush3"
@@ -108208,7 +108208,7 @@
 /obj/structure/table/wood/large_table/middle_east,
 /obj/item/candle/candlestick/gold/lit,
 /turf/open/floor/rogue/cobble,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "sch" = (
 /obj/effect/decal/cleanable/blood/gibs/down,
 /mob/living/simple_animal/hostile/retaliate/rogue/mudcrab/cabbit/undead,
@@ -109010,7 +109010,7 @@
 "siB" = (
 /obj/structure/fluff/statue/astrata,
 /turf/open/floor/rogue/blocks,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "siC" = (
 /obj/effect/spawner/lootdrop/roguetown/dungeon/misc,
 /turf/open/floor/rogue/blocks/stonered/tiny,
@@ -109040,7 +109040,7 @@
 "siU" = (
 /obj/structure/mineral_door/wood/violet,
 /turf/open/floor/rogue/blocks,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "siW" = (
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/indoors)
@@ -109359,7 +109359,7 @@
 /area/rogue/indoors/shelter)
 "slU" = (
 /turf/open/floor/rogue/concrete,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "slW" = (
 /obj/machinery/light/rogue/candle/weak/r,
 /turf/open/floor/rogue/herringbone,
@@ -109610,7 +109610,7 @@
 	},
 /obj/structure/fluff/walldeco/chains,
 /turf/open/floor/rogue/church,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "snT" = (
 /obj/structure/fluff/railing/corner/north_east,
 /obj/effect/decal/edge{
@@ -109990,7 +109990,7 @@
 /obj/structure/chair/wood/rogue/throne,
 /obj/effect/landmark/dungeon_boss,
 /turf/open/floor/rogue/church,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "sqW" = (
 /obj/structure/fluff/pillow/blue{
 	dir = 1
@@ -110282,7 +110282,7 @@
 /area/rogue/under/cave)
 "stq" = (
 /turf/open/floor/rogue/church,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "str" = (
 /obj/structure/fluff/railing/border,
 /obj/structure/winch{
@@ -110768,7 +110768,7 @@
 /obj/structure/closet/crate/chest,
 /obj/machinery/light/rogue/torchholder/r,
 /turf/open/floor/rogue/ruinedwood/spiral,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "sxw" = (
 /obj/effect/decal/cobbleedge{
 	dir = 10;
@@ -111188,7 +111188,7 @@
 /area/rogue/outdoors/woods/northwest)
 "sAO" = (
 /turf/open/floor/rogue/churchbrick,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "sAP" = (
 /obj/machinery/light/rogue/firebowl/standing,
 /obj/structure/fluff/railing/border/east,
@@ -112230,7 +112230,7 @@
 "sJi" = (
 /obj/effect/decal/cleanable/blood,
 /turf/open/floor/rogue/churchbrick,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "sJk" = (
 /obj/structure/rack/rogue/shelf/biggest,
 /turf/open/floor/rogue/dirt/road,
@@ -112891,7 +112891,7 @@
 	pixel_y = 16
 	},
 /turf/open/floor/rogue/cobble,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "sPI" = (
 /obj/structure/roguemachine/scomm/l{
 	scom_tag = "Apothecary - Clinic";
@@ -113245,7 +113245,7 @@
 "sRR" = (
 /obj/structure/bed/rogue/shit,
 /turf/open/floor/rogue/hay,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "sRU" = (
 /obj/structure/chair/wood/rogue/fancy{
 	dir = 1
@@ -114536,7 +114536,7 @@
 "tdg" = (
 /mob/living/simple_animal/hostile/retaliate/rogue/spider,
 /turf/open/floor/rogue/dirt/road,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "tdj" = (
 /obj/structure/fluff/railing/wood/north,
 /turf/open/floor/rogue/cobblerock,
@@ -114579,7 +114579,7 @@
 /obj/structure/table/vtable/v2,
 /obj/item/clothing/neck/roguetown/psicross/astrata,
 /turf/open/floor/rogue/blocks,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "tdE" = (
 /obj/effect/spawner/lootdrop/roguetown/dungeon/misc,
 /turf/open/water/bloody,
@@ -114675,7 +114675,7 @@
 	dir = 4
 	},
 /turf/open/floor/rogue/dirt/road,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "ten" = (
 /obj/structure/lever{
 	redstone_id = "hidden_grove"
@@ -115069,7 +115069,7 @@
 "thD" = (
 /obj/effect/landmark/chimeric_calyx_spawner/fifteen,
 /turf/open/floor/rogue/blocks,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "thF" = (
 /obj/structure/stairs,
 /obj/structure/fluff/railing/border/east,
@@ -116173,7 +116173,7 @@
 	locked = 1
 	},
 /turf/open/floor/rogue/concrete,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "trs" = (
 /obj/structure/mineral_door/wood/donjon{
 	dir = 8;
@@ -117790,7 +117790,7 @@
 "tEF" = (
 /obj/structure/fermentation_keg/random/water,
 /turf/open/floor/rogue/cobble,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "tEM" = (
 /obj/structure/closet/crate/roguecloset/dark,
 /obj/item/clothing/suit/roguetown/shirt/robe/mage,
@@ -117819,7 +117819,7 @@
 	pixel_y = 37
 	},
 /turf/closed/wall/mineral/rogue/stone,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "tFh" = (
 /obj/structure/fluff/railing/border/north,
 /turf/open/floor/rogue/blocks/stonered,
@@ -118178,7 +118178,7 @@
 	dir = 1
 	},
 /turf/open/floor/rogue/blocks,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "tIG" = (
 /obj/effect/decal/cleanable/blood/old,
 /obj/effect/decal/cleanable/debris/glassy,
@@ -118716,7 +118716,7 @@
 	dir = 1
 	},
 /turf/open/transparent/openspace,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "tNF" = (
 /obj/structure/fluff/railing/border/west,
 /obj/structure/flora/junglebush/c,
@@ -118804,7 +118804,7 @@
 "tOw" = (
 /obj/effect/decal/cleanable/blood,
 /turf/open/floor/rogue/tile/masonic/inverted,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "tOz" = (
 /obj/effect/decal/cobbleedge{
 	dir = 1;
@@ -120441,7 +120441,7 @@
 "ucn" = (
 /obj/structure/fermentation_keg/water,
 /turf/open/floor/rogue/tile/bfloorz,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "ucq" = (
 /turf/closed/mineral/rogue,
 /area/rogue/under/underdark/north)
@@ -121943,7 +121943,7 @@
 	dir = 5
 	},
 /turf/open/floor/rogue/ruinedwood/spiral,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "upp" = (
 /obj/structure/fluff/railing/wood,
 /obj/structure/fluff/railing/border/north,
@@ -122385,7 +122385,7 @@
 "usK" = (
 /obj/machinery/light/rogue/torchholder/c,
 /turf/open/floor/rogue/blocks,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "usL" = (
 /obj/structure/flora/roguetree/burnt,
 /turf/open/floor/rogue/grass,
@@ -122466,7 +122466,7 @@
 /area/rogue/indoors/shelter/bog/bogmanfort)
 "utw" = (
 /turf/open/floor/rogue/hexstone,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "utz" = (
 /obj/structure/table/wood{
 	dir = 1;
@@ -123099,7 +123099,7 @@
 	icon_state = "chains5"
 	},
 /turf/open/floor/rogue/church,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "uzQ" = (
 /obj/item/rogueweapon/stoneaxe/battle,
 /obj/structure/closet/crate/chest/inqcrate,
@@ -123410,7 +123410,7 @@
 /obj/machinery/light/rogue/candle/blue,
 /obj/effect/spawner/lootdrop/valuable_jewelry_spawner,
 /turf/open/floor/rogue/churchbrick,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "uCo" = (
 /obj/effect/decal/cobbleedge{
 	dir = 10;
@@ -123979,7 +123979,7 @@
 	},
 /obj/effect/decal/cleanable/blood/tracks,
 /turf/open/floor/rogue/concrete,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "uHG" = (
 /mob/living/carbon/human/species/skeleton/npc/medium,
 /turf/open/floor/rogue/dirt/road,
@@ -124031,7 +124031,7 @@
 	faction = list("orcs")
 	},
 /turf/open/floor/rogue/wood,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "uIg" = (
 /obj/structure/fluff/statue/gargoyle,
 /obj/effect/decal/edge{
@@ -124169,7 +124169,7 @@
 "uJr" = (
 /obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/cobble,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "uJt" = (
 /obj/structure/flora/roguegrass,
 /obj/structure/flora/ausbushes/ppflowers,
@@ -124867,7 +124867,7 @@
 /area/rogue/indoors/cave/southern)
 "uPw" = (
 /turf/closed/wall/mineral/rogue/stone,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "uPA" = (
 /obj/effect/decal/cobbleedge{
 	dir = 10
@@ -126373,9 +126373,9 @@
 /turf/open/floor/rogue/ruinedwood/spiral,
 /area/rogue/indoors/shelter)
 "vcX" = (
-/obj/structure/winch/boss/orc_ruin,
+/obj/structure/winch/boss/orc_stronghold,
 /turf/open/floor/rogue/herringbone,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "vcZ" = (
 /obj/effect/decal/edge_corner{
 	color = "#3f3f3f";
@@ -126686,7 +126686,7 @@
 	pixel_x = -6
 	},
 /turf/open/floor/rogue/cobble,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "vfz" = (
 /obj/machinery/light/rogue/torchholder/l,
 /turf/open/floor/rogue/cobblerock,
@@ -127865,7 +127865,7 @@
 "vpM" = (
 /obj/structure/chair/bench,
 /turf/open/floor/rogue/blocks,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "vpN" = (
 /mob/living/carbon/human/species/goblin/npc/ambush,
 /turf/open/floor/rogue/dirt/road,
@@ -128349,7 +128349,7 @@
 "vtW" = (
 /obj/effect/decal/cleanable/blood,
 /turf/open/floor/rogue/cobble,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "vua" = (
 /obj/structure/table/wood/poor,
 /obj/machinery/light/rogue/candle,
@@ -128586,7 +128586,7 @@
 /obj/effect/decal/cleanable/blood,
 /obj/effect/decal/remains/human,
 /turf/open/floor/rogue/tile/bfloorz,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "vvV" = (
 /obj/item/clothing/cloak/cape/fur,
 /turf/open/floor/rogue/dirt/road,
@@ -129032,7 +129032,7 @@
 /obj/effect/decal/cleanable/blood,
 /obj/effect/decal/cleanable/blood/gibs/limb,
 /turf/open/floor/rogue/churchbrick,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "vAs" = (
 /obj/structure/bars/passage/steel{
 	redstone_id = "duke"
@@ -129131,7 +129131,7 @@
 "vBo" = (
 /obj/structure/table/wood/large_table,
 /turf/open/floor/rogue/cobble,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "vBq" = (
 /obj/structure/stairs/stone{
 	dir = 1
@@ -129479,7 +129479,7 @@
 	pixel_y = 7
 	},
 /turf/open/floor/rogue/wood,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "vEC" = (
 /obj/machinery/light/rogue/candle/floorcandle/alt,
 /obj/structure/table/wood/long_table/right,
@@ -129921,7 +129921,7 @@
 	pixel_x = -4
 	},
 /turf/open/floor/rogue/cobble,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "vIk" = (
 /obj/structure/fluff/railing/fence,
 /obj/structure/fluff/railing/fence{
@@ -130241,7 +130241,7 @@
 "vKV" = (
 /obj/machinery/light/rogue/torchholder/l,
 /turf/open/floor/rogue/twig,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "vKZ" = (
 /obj/structure/chair/wood/rogue/chair3{
 	dir = 8
@@ -130806,7 +130806,7 @@
 	pixel_x = -10
 	},
 /turf/open/floor/rogue/dirt/road,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "vPK" = (
 /obj/effect/spawner/lootdrop/roguetown/sewers,
 /turf/open/water/sewer,
@@ -131584,7 +131584,7 @@
 	faction = list("orcs")
 	},
 /turf/open/floor/rogue/wood,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "vWy" = (
 /obj/structure/lever/wall{
 	redstone_id = "wretchinn";
@@ -132312,7 +132312,7 @@
 	},
 /obj/structure/leyline/normal/coast,
 /turf/open/floor/rogue/churchbrick,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "wcX" = (
 /obj/structure/closet/crate/chest/crate,
 /obj/item/clothing/suit/roguetown/shirt/tunic/black,
@@ -132917,7 +132917,7 @@
 	locked = 1
 	},
 /turf/open/floor/rogue/concrete,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "whY" = (
 /turf/open/floor/rogue/carpet/lord/center,
 /area/rogue/under/town/basement/keep)
@@ -133063,7 +133063,7 @@
 	},
 /obj/structure/table/wood,
 /turf/open/floor/rogue/blocks,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "wjy" = (
 /obj/effect/decal/mossy{
 	dir = 8
@@ -133466,7 +133466,7 @@
 "wmA" = (
 /obj/machinery/light/rogue/firebowl,
 /turf/open/floor/rogue/church,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "wmD" = (
 /mob/living/carbon/human/species/goblin/npc/ambush/cave,
 /turf/open/floor/rogue/dirt/road,
@@ -133812,7 +133812,7 @@
 	dir = 4
 	},
 /turf/open/floor/rogue/tile/bfloorz,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "wpB" = (
 /obj/structure/roguewindow,
 /turf/open/floor/rogue/concrete,
@@ -134464,7 +134464,7 @@
 "wvN" = (
 /obj/structure/chair/stool/rogue,
 /turf/open/floor/rogue/cobble,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "wvP" = (
 /obj/effect/decal/edge{
 	color = "#3f3f3f"
@@ -134682,13 +134682,13 @@
 /area/rogue/indoors/town/bath)
 "wxW" = (
 /turf/open/water/swamp,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "wxY" = (
 /obj/structure/table/wood/large_table/north_west,
 /obj/item/cooking/platter/copper,
 /obj/item/reagent_containers/food/snacks/rogue/meat/steak,
 /turf/open/floor/rogue/twig,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "wxZ" = (
 /obj/effect/spawner/lootdrop/valuable_tableware_spawner,
 /obj/structure/table/wood/poor,
@@ -135230,7 +135230,7 @@
 /area/rogue/under/cave/his_vault)
 "wCQ" = (
 /turf/closed/mineral/rogue/bedrock,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "wCR" = (
 /obj/structure/roguemachine/scomm{
 	scom_tag = "Inn - 3rd Floor"
@@ -135619,7 +135619,7 @@
 /obj/effect/spawner/lootdrop/general_loot_mid,
 /obj/effect/spawner/lootdrop/general_loot_mid,
 /turf/open/floor/rogue/twig,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "wFF" = (
 /obj/structure/fluff/railing/border/north,
 /turf/open/floor/rogue/naturalstone,
@@ -137835,7 +137835,7 @@
 /area/rogue/outdoors/woods/southeast)
 "wXK" = (
 /turf/open/floor/rogue/dirt/road,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "wXO" = (
 /obj/structure/bed/rogue/shit,
 /turf/open/floor/rogue/ruinedwood,
@@ -138805,7 +138805,7 @@
 "xhy" = (
 /obj/effect/decal/remains/human,
 /turf/open/floor/rogue/hexstone,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "xhC" = (
 /obj/structure/roguewindow/openclose/reinforced,
 /turf/open/floor/rogue/ruinedwood/spiral,
@@ -138834,7 +138834,7 @@
 /obj/structure/closet/crate/chest/crate,
 /obj/effect/spawner/lootdrop/roguetown/dungeon/medical,
 /turf/open/floor/rogue/twig,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "xhS" = (
 /obj/item/rogue/instrument/guitar,
 /obj/structure/closet/crate/chest/crate,
@@ -140830,7 +140830,7 @@
 	},
 /obj/effect/spawner/trap,
 /turf/open/floor/rogue/concrete,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "xyE" = (
 /mob/living/simple_animal/butterfly,
 /turf/open/floor/rogue/grassred,
@@ -141179,7 +141179,7 @@
 "xBE" = (
 /obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/church,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "xBF" = (
 /obj/structure/closet/crate/chest/gold,
 /obj/effect/spawner/lootdrop/roguetown/dungeon,
@@ -141452,12 +141452,12 @@
 "xEa" = (
 /obj/structure/bars/cemetery,
 /turf/open/floor/rogue/concrete,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "xEd" = (
 /obj/structure/table/wood/long_table,
 /obj/effect/spawner/lootdrop/roguetown/dungeon/food,
 /turf/open/floor/rogue/concrete,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "xEe" = (
 /obj/machinery/light/rogue/hearth{
 	icon_state = "hearth0";
@@ -141848,7 +141848,7 @@
 /obj/structure/bed/rogue/shit,
 /obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/twig,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "xHV" = (
 /turf/open/transparent/openspace,
 /area/rogue/indoors/town/dwarfin)
@@ -141952,7 +141952,7 @@
 	dir = 4
 	},
 /turf/open/floor/rogue/church,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "xJA" = (
 /obj/machinery/light/rogue/firebowl/standing/blue,
 /turf/open/floor/rogue/dirt,
@@ -142776,7 +142776,7 @@
 /area/rogue/indoors/shelter/woods)
 "xQI" = (
 /turf/open/water/bloody,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "xQL" = (
 /obj/effect/decal/cobbleedge{
 	dir = 1;
@@ -143036,7 +143036,7 @@
 	},
 /obj/effect/decal/cleanable/blood,
 /turf/open/floor/rogue/church,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "xSr" = (
 /obj/structure/table/wood/poor,
 /obj/item/rogueweapon/huntingknife/chefknife{
@@ -144736,7 +144736,7 @@
 "ygq" = (
 /obj/item/rogueweapon/pick/copper,
 /turf/open/floor/rogue/dirt/road,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "ygu" = (
 /obj/structure/bars/pipe{
 	dir = 8;
@@ -145343,7 +145343,7 @@
 /area/rogue/indoors/town)
 "yld" = (
 /turf/open/floor/carpet/royalblack,
-/area/rogue/under/cave/orcdungeon)
+/area/rogue/under/cave/orc_stronghold)
 "ylh" = (
 /turf/open/floor/rogue/blocks/green,
 /area/rogue/under/town/sewer)

@@ -1,15 +1,15 @@
-/datum/dungeon/orc_ruin
-	name = "Old Ruin"
+/datum/dungeon/orc_stronghold
+	name = "Orc Stronghold"
 	threat_region = THREAT_REGION_AZUREAN_COAST
-	area_types = list(/area/rogue/under/cave/orcdungeon)
-	clear_value = DUNGEON_CLEAR_VALUE_ORC_RUIN
+	area_types = list(/area/rogue/under/cave/orc_stronghold)
+	clear_value = DUNGEON_CLEAR_VALUE_ORC_STRONGHOLD
 	major = TRUE
 	occupying_factions = list(
-		/datum/dungeon_faction/orc_ruin/orcs = 60,
-		/datum/dungeon_faction/orc_ruin/gronn = 40,
+		/datum/dungeon_faction/orc_stronghold/orcs = 60,
+		/datum/dungeon_faction/orc_stronghold/gronn = 40,
 	)
 
-/datum/dungeon_faction/orc_ruin/orcs
+/datum/dungeon_faction/orc_stronghold/orcs
 	name = "orcs"
 	faction_id = QUEST_FACTION_ORC
 	completion_pool = list(
@@ -17,13 +17,13 @@
 		/obj/item/clothing/head/roguetown/helmet/bascinet/atgervi/gronn/dungeon_unique = 1,
 	)
 
-/datum/dungeon_faction/orc_ruin/gronn
+/datum/dungeon_faction/orc_stronghold/gronn
 	name = "Gronnic raiders"
 	faction_id = QUEST_FACTION_GRONNMAN
 	completion_pool = list(
 		/obj/item/rogueweapon/greataxe/steel/doublehead/dungeon_unique = 1,
 	)
 
-/obj/structure/winch/boss/orc_ruin
+/obj/structure/winch/boss/orc_stronghold
 
-/obj/structure/gate/boss/orc_ruin
+/obj/structure/gate/boss/orc_stronghold

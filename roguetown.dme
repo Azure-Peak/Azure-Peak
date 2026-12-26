@@ -2092,7 +2092,7 @@
 #include "code\modules\dungeons\goblin_fort.dm"
 #include "code\modules\dungeons\gundu_zirak.dm"
 #include "code\modules\dungeons\manor.dm"
-#include "code\modules\dungeons\orc_ruin.dm"
+#include "code\modules\dungeons\orc_stronghold.dm"
 #include "code\modules\dungeons\rewards\armor.dm"
 #include "code\modules\dungeons\rewards\dungeon_unique.dm"
 #include "code\modules\dungeons\rewards\global_loot.dm"
