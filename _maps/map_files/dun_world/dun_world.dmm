@@ -102167,12 +102167,6 @@
 	},
 /turf/open/floor/rogue/cobble/mossy,
 /area/rogue/under/town/basement/keep)
-"reS" = (
-/obj/structure/roguemachine/talkstatue/mercenary{
-	pixel_y = -32
-	},
-/turf/open/floor/rogue/twig,
-/area/rogue/outdoors/woods/north)
 "reY" = (
 /obj/structure/roguetent,
 /turf/open/floor/rogue/naturalstone,
@@ -131112,6 +131106,10 @@
 	},
 /turf/open/floor/rogue/cobble/mossy,
 /area/rogue/under/cave/his_vault)
+"vUP" = (
+/obj/structure/roguemachine/talkstatue/mercenary,
+/turf/closed/wall/mineral/rogue/wooddark,
+/area/rogue/indoors)
 "vUV" = (
 /obj/effect/decal/edge{
 	color = "#3f3f3f";
@@ -449929,8 +449927,8 @@ idd
 idd
 idd
 dIL
-reS
-bwv
+bnA
+vUP
 usj
 mxk
 usj
