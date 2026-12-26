@@ -1518,7 +1518,7 @@
 	sheathe_icon = "decbollockdagger"
 	icon = 'icons/obj/items/donor_weapons.dmi'
 
-/obj/item/rogueweapon/donator_longsword
+/obj/item/rogueweapon/example/donator_longsword
 	name = "elegant longsword"
 	desc = "A lethal and perfectly balanced weapon, endowed with regional flair. The longsword is the protagonist of endless tales and myths \
 	all across Psydonia, seen in the hands of noblemen and an ever-decreasing quantity of master duelists. \
