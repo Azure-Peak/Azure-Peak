@@ -2089,6 +2089,7 @@
 #include "code\modules\dungeons\bandit_camp.dm"
 #include "code\modules\dungeons\dungeon_challenge.dm"
 #include "code\modules\dungeons\dungeon_chest.dm"
+#include "code\modules\dungeons\dungeon_cleanup.dm"
 #include "code\modules\dungeons\dungeon_datum.dm"
 #include "code\modules\dungeons\dungeon_faction.dm"
 #include "code\modules\dungeons\dungeon_gates.dm"

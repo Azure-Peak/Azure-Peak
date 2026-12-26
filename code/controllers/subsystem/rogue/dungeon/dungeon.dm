@@ -84,7 +84,7 @@ SUBSYSTEM_DEF(dungeons)
 		var/datum/dungeon/dungeon = pick_n_take(unused)
 		var/turf/corner = load_layout(dungeon)
 		if(corner)
-			link_portal(portal, dungeon, corner)
+			link_portal(portal, dungeon)
 
 /datum/controller/subsystem/dungeons/proc/load_layout(datum/dungeon/dungeon)
 	var/datum/map_template/dungeon_layout/layout_type = pickweight(dungeon.layouts)
@@ -97,11 +97,12 @@ SUBSYSTEM_DEF(dungeons)
 		stack_trace("Dungeon layout [layout_type] for [dungeon.name] failed to load")
 		return null
 	dungeon.layout = layout
+	dungeon.layout_corner = corner
 	return corner
 
-/datum/controller/subsystem/dungeons/proc/link_portal(obj/structure/fluff/traveltile/dungeon/unknown_portal/portal, datum/dungeon/dungeon, turf/corner)
-	var/turf/far_corner = locate(corner.x + dungeon.layout.width - 1, corner.y + dungeon.layout.height - 1, corner.z + dungeon.layout.floors - 1)
-	for(var/turf/tile as anything in block(corner, far_corner))
+/datum/controller/subsystem/dungeons/proc/link_portal(obj/structure/fluff/traveltile/dungeon/unknown_portal/portal, datum/dungeon/dungeon)
+	dungeon.portal = portal
+	for(var/turf/tile as anything in dungeon.get_layout_turfs())
 		var/obj/structure/fluff/traveltile/dungeon/pocket_exit/exit = locate() in tile
 		if(!exit)
 			continue

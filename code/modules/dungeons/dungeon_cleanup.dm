@@ -1,0 +1,176 @@
+/datum/dungeon/proc/get_layout_turfs()
+	if(!layout_corner)
+		return list()
+	return block(layout_corner, locate(layout_corner.x + layout.width - 1, layout_corner.y + layout.height - 1, layout_corner.z + layout.floors - 1))
+
+/datum/dungeon/proc/record_layout()
+	for(var/turf/tile as anything in get_layout_turfs())
+		layout_tiles += new /datum/dungeon_layout_tile(tile)
+		for(var/obj/mapped in tile)
+			if(isstructure(mapped) || ismachinery(mapped))
+				layout_objects += new /datum/dungeon_layout_object(mapped, is_fixed_object(mapped))
+			else if(isitem(mapped) || istype(mapped, /obj/effect/decal))
+				layout_clutter[WEAKREF(mapped)] = TRUE
+
+/datum/dungeon/proc/is_fixed_object(obj/mapped)
+	if((mapped in chests) || (mapped in boss_gates))
+		return TRUE
+	return is_type_in_list(mapped, list(
+		/obj/structure/fluff/traveltile,
+		/obj/structure/lever,
+		/obj/structure/winch,
+		/obj/structure/gate,
+		/obj/structure/closet/crate/chest/loot_chest,
+	))
+
+/datum/dungeon/proc/clean_layout()
+	save_crown_items()
+	for(var/datum/dungeon_layout_tile/record as anything in layout_tiles)
+		record.restore()
+	var/list/kept = layout_clutter.Copy()
+	for(var/datum/dungeon_layout_object/record as anything in layout_objects)
+		if(!record.fixed)
+			record.restore(area_types)
+		kept[record.object_ref] = TRUE
+	var/list/turfs = get_layout_turfs()
+	for(var/turf/tile as anything in turfs)
+		for(var/obj/structure/container in tile)
+			if(istype(container, /obj/structure/closet) || istype(container, /obj/structure/handcart))
+				container.dump_contents()
+		for(var/obj/placed in tile)
+			if((isstructure(placed) || ismachinery(placed)) && !kept[WEAKREF(placed)] && !is_fixed_object(placed))
+				qdel(placed)
+	for(var/turf/tile as anything in turfs)
+		for(var/mob/living/occupant in tile)
+			clean_mob(occupant)
+	for(var/turf/tile as anything in turfs)
+		for(var/obj/clutter in tile)
+			if((isitem(clutter) || istype(clutter, /obj/effect/decal)) && !kept[WEAKREF(clutter)])
+				qdel(clutter)
+		for(var/obj/structure/closet/closet in tile)
+			closet.close()
+
+/datum/dungeon/proc/save_crown_items()
+	var/obj/item/clothing/head/roguetown/crown/serpcrown/crown = SSroguemachine.crown
+	if(crown && is_type_in_list(get_area(crown), area_types))
+		crown.anti_stall()
+	var/obj/item/roguekey/lord/key = SSroguemachine.key
+	if(key && is_type_in_list(get_area(key), area_types))
+		key.anti_stall()
+
+/datum/dungeon/proc/clean_mob(mob/living/occupant)
+	if(occupant.stat == DEAD)
+		if(occupant.key)
+			occupant.ghostize(FALSE)
+		qdel(occupant)
+		return
+	if(occupant.client)
+		return
+	for(var/datum/dungeon_mapped_mob/record as anything in mapped_mobs)
+		if(record.mob_ref?.resolve() == occupant)
+			return
+	if(portal && (occupant.mind || is_tame(occupant)))
+		occupant.forceMove(get_turf(portal))
+		return
+	qdel(occupant)
+
+/datum/dungeon/proc/is_tame(mob/living/occupant)
+	if(!isanimal(occupant))
+		return FALSE
+	var/mob/living/simple_animal/animal = occupant
+	return animal.tame
+
+/datum/dungeon/proc/has_fallen_players()
+	for(var/mob/living/carbon/human/fallen as anything in GLOB.human_list)
+		if(fallen.stat == DEAD && (fallen.mind || fallen.last_mind) && is_type_in_list(get_area(fallen), area_types))
+			return TRUE
+	return FALSE
+
+/datum/dungeon/proc/on_wipe_due()
+	wipe_timer = null
+	if(state == DUNGEON_STATE_OCCUPIED && !has_players())
+		reoccupy()
+
+/datum/dungeon_layout_tile
+	var/turf/tile
+	var/tile_type
+	var/tile_dir
+	var/list/tile_baseturfs
+
+/datum/dungeon_layout_tile/New(turf/tile)
+	src.tile = tile
+	tile_type = tile.type
+	tile_dir = tile.dir
+	tile_baseturfs = tile.baseturfs
+
+/datum/dungeon_layout_tile/proc/restore()
+	if(tile.type == tile_type)
+		return
+	tile = tile.ChangeTurf(tile_type, tile_baseturfs)
+	tile.setDir(tile_dir)
+
+/datum/dungeon_layout_object
+	var/object_type
+	var/turf/home
+	var/datum/weakref/object_ref
+	var/fixed
+	var/object_name
+	var/object_desc
+	var/object_dir
+	var/object_layer
+	var/object_pixel_x
+	var/object_pixel_y
+	var/object_locked
+	var/was_lit
+
+/datum/dungeon_layout_object/New(obj/mapped, fixed)
+	object_type = mapped.type
+	home = get_turf(mapped)
+	object_ref = WEAKREF(mapped)
+	src.fixed = fixed
+	object_name = mapped.name
+	object_desc = mapped.desc
+	object_dir = mapped.dir
+	object_layer = mapped.layer
+	object_pixel_x = mapped.pixel_x
+	object_pixel_y = mapped.pixel_y
+	if(istype(mapped, /obj/structure/mineral_door))
+		var/obj/structure/mineral_door/door = mapped
+		object_locked = door.locked
+	else if(istype(mapped, /obj/structure/closet))
+		var/obj/structure/closet/closet = mapped
+		object_locked = closet.locked
+	else if(istype(mapped, /obj/machinery/light))
+		var/obj/machinery/light/light = mapped
+		was_lit = light.on
+
+/datum/dungeon_layout_object/proc/restore(list/area_types)
+	var/obj/current = object_ref.resolve()
+	if(is_worn(current))
+		if(current && is_type_in_list(get_area(current), area_types))
+			qdel(current)
+		current = new object_type(home)
+		current.name = object_name
+		current.desc = object_desc
+		current.setDir(object_dir)
+		current.layer = object_layer
+		current.pixel_x = object_pixel_x
+		current.pixel_y = object_pixel_y
+		object_ref = WEAKREF(current)
+	if(istype(current, /obj/structure/mineral_door))
+		var/obj/structure/mineral_door/door = current
+		if(door.door_opened)
+			door.force_closed()
+		door.locked = object_locked
+	else if(istype(current, /obj/structure/closet))
+		var/obj/structure/closet/closet = current
+		closet.locked = object_locked
+		closet.update_icon()
+
+/datum/dungeon_layout_object/proc/is_worn(obj/current)
+	if(!current || current.loc != home || current.obj_broken || current.obj_integrity < current.max_integrity)
+		return TRUE
+	if(!was_lit)
+		return FALSE
+	var/obj/machinery/light/light = current
+	return !light.on

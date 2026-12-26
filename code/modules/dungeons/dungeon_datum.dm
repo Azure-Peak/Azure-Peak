@@ -5,6 +5,12 @@
 	var/list/occupying_factions = list()
 	var/list/layouts = list()
 	var/datum/map_template/dungeon_layout/layout
+	var/turf/layout_corner
+	var/obj/structure/fluff/traveltile/dungeon/unknown_portal/portal
+	var/list/layout_tiles = list()
+	var/list/layout_objects = list()
+	var/list/layout_clutter = list()
+	var/wipe_timer
 	var/state = DUNGEON_STATE_EMPTY
 	var/datum/dungeon_faction/occupier
 	var/datum/quest_faction/quest_faction
@@ -46,6 +52,8 @@
 	for(var/area/dungeon_area as anything in GLOB.areas)
 		if(is_type_in_list(dungeon_area, area_types))
 			RegisterSignal(dungeon_area, COMSIG_AREA_ENTERED, PROC_REF(on_area_entered))
+	if(layout)
+		record_layout()
 	if(!boss_spawn)
 		respawn_mapped_loot()
 		return
@@ -64,6 +72,8 @@
 
 /datum/dungeon/proc/activate()
 	active = TRUE
+	deltimer(wipe_timer)
+	wipe_timer = null
 	presence_timer = addtimer(CALLBACK(src, PROC_REF(check_presence)), DUNGEON_PRESENCE_CHECK, TIMER_STOPPABLE)
 	file_report()
 
@@ -89,6 +99,8 @@
 	presence_timer = null
 	if(reoccupy_pending)
 		reoccupy()
+	else if(layout && state == DUNGEON_STATE_OCCUPIED && has_fallen_players())
+		wipe_timer = addtimer(CALLBACK(src, PROC_REF(on_wipe_due)), DUNGEON_POCKET_WIPE_DELAY, TIMER_STOPPABLE)
 
 /datum/dungeon/proc/roll_occupier(skip)
 	var/list/choices = occupying_factions.Copy()
@@ -296,6 +308,8 @@
 	deltimer(reoccupy_timer)
 	reoccupy_timer = null
 	reoccupy_pending = FALSE
+	deltimer(wipe_timer)
+	wipe_timer = null
 	deltimer(spawn_timer)
 	spawn_timer = null
 	QDEL_LIST(spawn_queue)
@@ -315,6 +329,8 @@
 	quest_faction = null
 	state = DUNGEON_STATE_EMPTY
 	set_fog(FALSE)
+	if(layout)
+		clean_layout()
 
 /datum/dungeon/proc/set_fog(raised)
 	for(var/obj/effect/oneway/dungeon_fog/fog as anything in fog_walls)
