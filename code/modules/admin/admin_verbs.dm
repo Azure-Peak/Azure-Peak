@@ -161,10 +161,9 @@ GLOBAL_LIST_INIT(admin_verbs_fun, list(
 	/client/proc/view_storyteller_vote_log,
 	/client/proc/reset_storyteller_vote_multipliers,
 //	/client/proc/admin_change_sec_level,
-//	/client/proc/run_weather,
-	/client/proc/run_particle_weather,
+	/client/proc/run_weather,
 	/client/proc/manage_fog_schedule,
-	/client/proc/run_custom_particle_weather,
+	/client/proc/run_custom_weather,
 	/client/proc/show_tip,
 	/client/proc/smite
 	))
@@ -216,7 +215,6 @@ GLOBAL_PROTECT(admin_verbs_debug)
 	/client/proc/test_movable_UI,
 	/client/proc/test_snap_UI,
 	/client/proc/check_bomb_impacts,
-	/client/proc/debug_influences,
 	/client/proc/get_dynex_power,		//*debug verbs for dynex explosions.
 	/client/proc/get_dynex_range,		//*debug verbs for dynex explosions.
 	/client/proc/set_dynex_scale,
@@ -243,8 +241,7 @@ GLOBAL_PROTECT(admin_verbs_debug)
 	/client/proc/cmd_admin_economic_panel,
 	/client/proc/cmd_admin_quest_debug_panel,
 	/client/proc/cmd_admin_ledger_report,
-	/client/proc/cmd_admin_view_chronicle,
-	/client/proc/cmd_admin_view_economics
+	/client/proc/cmd_admin_view_chronicle
 	)
 GLOBAL_LIST_INIT(admin_verbs_possess, list(/proc/possess, GLOBAL_PROC_REF(release)))
 GLOBAL_PROTECT(admin_verbs_possess)

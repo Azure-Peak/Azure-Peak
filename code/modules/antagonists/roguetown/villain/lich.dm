@@ -176,39 +176,42 @@
 	//Some of these will be replaced by class, but its a much healthier lich balance, all in in.
 
 	//Our general combat skills
-	H.adjust_skillrank_up_to(/datum/skill/combat/polearms, 5, TRUE) //Always Master, they virtually always got this anyway
-	H.adjust_skillrank_up_to(/datum/skill/combat/staves, 5, TRUE)
-	H.adjust_skillrank_up_to(/datum/skill/combat/wrestling, 4, TRUE) //Always expert minimal. Tackle protection + Ability to Overpower most people.
-	H.adjust_skillrank_up_to(/datum/skill/combat/unarmed, 4, TRUE) //Protection vs the dorpel floorkick.
-	H.adjust_skillrank_up_to(/datum/skill/combat/swords, 5, TRUE) //Better than Skeles in swords, Zizo armor sets grant a sword.
-	H.adjust_skillrank_up_to(/datum/skill/combat/shields, 4, TRUE) //If they take medium set, they can use the shield, very well.
-	H.adjust_skillrank_up_to(/datum/skill/combat/knives, 6, TRUE) //always gets legendary knives regardless of specialisation.
+	H.adjust_skillrank_up_to(/datum/skill/combat/polearms, SKILL_LEVEL_MASTER, TRUE) //Always Master, they virtually always got this anyway
+	H.adjust_skillrank_up_to(/datum/skill/combat/staves, SKILL_LEVEL_MASTER, TRUE)
+	H.adjust_skillrank_up_to(/datum/skill/combat/wrestling, SKILL_LEVEL_EXPERT, TRUE) //Always expert minimal. Tackle protection + Ability to Overpower most people.
+	H.adjust_skillrank_up_to(/datum/skill/combat/unarmed, SKILL_LEVEL_EXPERT, TRUE) //Protection vs the dorpel floorkick.
+	H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_MASTER, TRUE) //Better than Skeles in swords, Zizo armor sets grant a sword.
+	H.adjust_skillrank_up_to(/datum/skill/combat/shields, SKILL_LEVEL_EXPERT, TRUE) //If they take medium set, they can use the shield, very well.
+	H.adjust_skillrank_up_to(/datum/skill/combat/knives, SKILL_LEVEL_LEGENDARY, TRUE) //always gets legendary knives regardless of specialisation.
 	H.adjust_skillrank_up_to(/datum/skill/combat/arcyne, SKILL_LEVEL_MASTER, TRUE)
 
 	//Mobility Nessessities
-	H.adjust_skillrank_up_to(/datum/skill/misc/swimming, 3, TRUE) //Above bandits/wretch, despite infinite stamina.
-	H.adjust_skillrank_up_to(/datum/skill/misc/climbing, 5, TRUE) //Always master minimal, to climb walls most can't (you had infinite stamina anyway).
-	H.adjust_skillrank_up_to(/datum/skill/misc/athletics, 6, TRUE) //Doing flips and shit, because its badass. Otherwise misc skill.
-	H.adjust_skillrank_up_to(/datum/skill/misc/riding, 4, TRUE)
+	H.adjust_skillrank_up_to(/datum/skill/misc/swimming, SKILL_LEVEL_JOURNEYMAN, TRUE) //Above bandits/wretch, despite infinite stamina.
+	H.adjust_skillrank_up_to(/datum/skill/misc/climbing, SKILL_LEVEL_MASTER, TRUE) //Always master minimal, to climb walls most can't (you had infinite stamina anyway).
+	H.adjust_skillrank_up_to(/datum/skill/misc/athletics, SKILL_LEVEL_LEGENDARY, TRUE) //Doing flips and shit, because its badass. Otherwise misc skill.
+	H.adjust_skillrank_up_to(/datum/skill/misc/riding, SKILL_LEVEL_EXPERT, TRUE)
 
 	//QOL skillup minimals, adjust as-needed
-	H.adjust_skillrank_up_to(/datum/skill/craft/crafting, 2, TRUE)
-	H.adjust_skillrank_up_to(/datum/skill/craft/carpentry, 2, TRUE)
-	H.adjust_skillrank_up_to(/datum/skill/craft/masonry, 2, TRUE)
-	H.adjust_skillrank_up_to(/datum/skill/craft/sewing, 2, TRUE)
-	H.adjust_skillrank_up_to(/datum/skill/craft/engineering, 2, TRUE)
-	H.adjust_skillrank_up_to(/datum/skill/craft/smelting, 3, TRUE)
-	H.adjust_skillrank_up_to(/datum/skill/labor/mining, 3, TRUE)
-	H.adjust_skillrank_up_to(/datum/skill/labor/lumberjacking, 3, TRUE)
+	H.adjust_skillrank_up_to(/datum/skill/craft/crafting, SKILL_LEVEL_APPRENTICE, TRUE)
+	H.adjust_skillrank_up_to(/datum/skill/craft/carpentry, SKILL_LEVEL_APPRENTICE, TRUE)
+	H.adjust_skillrank_up_to(/datum/skill/craft/masonry, SKILL_LEVEL_APPRENTICE, TRUE)
+	H.adjust_skillrank_up_to(/datum/skill/craft/sewing, SKILL_LEVEL_APPRENTICE, TRUE)
+	H.adjust_skillrank_up_to(/datum/skill/craft/engineering, SKILL_LEVEL_APPRENTICE, TRUE)
+	H.adjust_skillrank_up_to(/datum/skill/craft/smelting, SKILL_LEVEL_JOURNEYMAN, TRUE)
+	H.adjust_skillrank_up_to(/datum/skill/labor/mining, SKILL_LEVEL_JOURNEYMAN, TRUE)
+	H.adjust_skillrank_up_to(/datum/skill/labor/lumberjacking, SKILL_LEVEL_JOURNEYMAN, TRUE)
 
 	//Misc skills for immersion/funny moments/repurposing dungeons
-	H.adjust_skillrank_up_to(/datum/skill/craft/traps, 4, TRUE) //Takeover dungeons by disabling traps.
-	H.adjust_skillrank_up_to(/datum/skill/misc/medicine, 4, TRUE) //Minimal for reviving with lux.
-	H.adjust_skillrank_up_to(/datum/skill/misc/sneaking, 4, TRUE) //Lich under table jumpscare.
-	H.adjust_skillrank_up_to(/datum/skill/misc/lockpicking, 3, TRUE) //Keeping doors closed to summon out-of-sight to recover.
-	H.adjust_skillrank_up_to(/datum/skill/misc/reading, 6, TRUE)
-	H.adjust_skillrank_up_to(/datum/skill/craft/alchemy, 6, TRUE)
-	H.adjust_skillrank_up_to(/datum/skill/magic/arcane, 6, TRUE)
+	H.adjust_skillrank_up_to(/datum/skill/craft/traps, SKILL_LEVEL_EXPERT, TRUE) //Takeover dungeons by disabling traps.
+	H.adjust_skillrank_up_to(/datum/skill/misc/medicine, SKILL_LEVEL_EXPERT, TRUE) //Minimal for reviving with lux.
+	H.adjust_skillrank_up_to(/datum/skill/misc/sneaking, SKILL_LEVEL_EXPERT, TRUE) //Lich under table jumpscare.
+	H.adjust_skillrank_up_to(/datum/skill/misc/lockpicking, SKILL_LEVEL_JOURNEYMAN, TRUE) //Keeping doors closed to summon out-of-sight to recover.
+	H.adjust_skillrank_up_to(/datum/skill/misc/reading, SKILL_LEVEL_LEGENDARY, TRUE)
+	H.adjust_skillrank_up_to(/datum/skill/craft/alchemy, SKILL_LEVEL_LEGENDARY, TRUE)
+	H.adjust_skillrank_up_to(/datum/skill/magic/arcane, SKILL_LEVEL_LEGENDARY, TRUE)
+
+	//So they can use ritualist
+	H.adjust_skillrank_up_to(/datum/skill/magic/holy, 1, TRUE)
 
 	H?.mind.setup_mage_aspects(list("mastery" = TRUE, "major" = 2, "minor" = 4, "utilities" = 13, "locked_aspects" = list(/datum/magic_aspect/necromancy, /datum/magic_aspect/lesser_necromancy), "post_aspect_spells" = list(/obj/effect/proc_holder/spell/invoked/diagnose/secular/zizo), "ward" = TRUE))
 	// Give it decent combat stats to make up for loss of 2 extra lives
@@ -225,6 +228,7 @@
 	H.grant_language(/datum/language/undead)
 	// Grant a chalk so the lich can do rituals
 	H.equip_to_slot_or_del(new /obj/item/ritechalk,SLOT_IN_BACKPACK, TRUE)
+	H.equip_to_slot_or_del(new /obj/item/lockpickring/mundane,SLOT_IN_BACKPACK, TRUE)
 	change_origin(H, /datum/virtue/origin/unknown, "Origin") //Prevents Grenzelhoft origin
 
 	if(H.mind)
@@ -362,6 +366,7 @@
 	new_body.update_a_intents()
 	// Grant a chalk post-equip so the lich can do rituals again
 	new_body.equip_to_slot_or_del(new /obj/item/ritechalk,SLOT_IN_BACKPACK, TRUE)
+	new_body.equip_to_slot_or_del(new /obj/item/lockpickring/mundane,SLOT_IN_BACKPACK, TRUE)
 	// Delete the old body if it still exists
 	if (!QDELETED(old_body))
 		old_body.visible_message(

@@ -4,16 +4,40 @@
 #define LOADOUT_MAX_POINTS 10
 #define LOADOUT_MAX_NAME_LEN 64
 #define LOADOUT_MAX_DESC_LEN 1024
+#define LOADOUT_SAVED_NAME_LEN 32
 
 /datum/loadout_menu
 	var/client/owner
 	var/list/gear_list = list()
+	var/brush_color
+	var/undo_channel
+	var/list/undo_colors
+	var/static/list/color_channel_keys = list(
+		"primary" = "color",
+		"detail" = "detail_color",
+		"altdetail" = "altdetail_color"
+	)
+	var/static/list/color_channel_titles = list(
+		"primary" = "Main Color",
+		"detail" = "Detail Color",
+		"altdetail" = "Alt. Detail Color"
+	)
+	var/static/list/saved_meta_keys = list(
+		"color",
+		"detail_color",
+		"altdetail_color",
+		"custom_name",
+		"custom_desc"
+	)
+	var/list/library
 
 /datum/loadout_menu/New(client/C)
 	owner = C
+	library = new /list(LOADOUT_LIBRARY_SIZE)
 	if(C?.prefs)
 		// Deep copy so we don't modify prefs until it is confirmed
 		gear_list = deepCopyList(C.prefs.gear_list)
+		library = C.prefs.load_loadout_library()
 
 /datum/loadout_menu/Destroy()
 	owner = null
@@ -43,25 +67,19 @@
 
 	for(var/item_name as anything in GLOB.loadout_items_by_name)
 		var/datum/loadout_item/LI = GLOB.loadout_items_by_name[item_name]
-		if(LI.donoritem && !LI.donator_ckey_check(user.ckey, user?.client))
+		if(!can_use_item(LI))
 			continue
 
 		var/cat = LI.sort_category
 		categories |= cat
 
-		// Detect color channels dynamically from the item's compiled defaults
-		var/obj/item/target = LI.path
-		var/list/color_channels = list("primary")
+		var/list/color_channels = list()
+		for(var/channel in color_channel_keys)
+			if(has_channel(LI, channel))
+				color_channels += channel
 		var/list/preview_layers
 		if(ispath(LI.path, /obj/item))
-			if(initial(target.detail_tag))
-				color_channels += "detail"
-			if(initial(target.altdetail_tag))
-				color_channels += "altdetail"
-			preview_layers = preview_layers_for(target)
-
-		if(LI.name == "Parent loadout datum")
-			continue
+			preview_layers = preview_layers_for(LI.path)
 
 		items += list(list(
 			"name" = LI.name,
@@ -76,11 +94,128 @@
 	var/tier = donator_tier()
 	data["categories"] = categories
 	data["items"] = items
-	data["max_points"] = LOADOUT_MAX_POINTS + donator_loadout_bonus(tier)
+	data["max_points"] = max_points()
 	data["is_donator"] = tier > DONATOR_TIER_NONE
 	data["triumph_discount"] = donator_triumph_discount(tier)
 	data["donator_bonus"] = donator_loadout_bonus(tier)
 	return data
+
+/datum/loadout_menu/proc/max_points()
+	return LOADOUT_MAX_POINTS + donator_loadout_bonus(donator_tier())
+
+/datum/loadout_menu/proc/gear_cost(list/items)
+	. = 0
+	for(var/item_name in items)
+		var/datum/loadout_item/LI = GLOB.loadout_items_by_name[item_name]
+		if(LI)
+			. += LI.cost
+
+/datum/loadout_menu/proc/can_use_item(datum/loadout_item/LI)
+	if(!istype(LI) || LI.name == "Parent loadout datum")
+		return FALSE
+	if(LI.donoritem && !LI.donator_ckey_check(owner?.ckey, owner))
+		return FALSE
+	return TRUE
+
+/datum/loadout_menu/proc/apply_custom_name(list/meta, custom_name)
+	custom_name = istext(custom_name) ? replacetext(custom_name, "\n", "") : null
+	if(!custom_name)
+		meta -= "custom_name"
+		meta -= "custom_name_parsed"
+		return
+	meta["custom_name"] = copytext(custom_name, 1, LOADOUT_MAX_NAME_LEN + 1)
+	meta["custom_name_parsed"] = parsemarkdown_basic(html_encode(meta["custom_name"]), limited = TRUE)
+	if(findtext(meta["custom_name_parsed"], "\\improper") == 1) // \improper at the start of a string - convert it to a byond macro
+		meta["custom_name_parsed"] = ("\improper"+copytext(meta["custom_name_parsed"], 10)) // this is useful for when you have lowercase text encased in markdown tags
+
+/datum/loadout_menu/proc/apply_custom_desc(list/meta, custom_desc)
+	if(!istext(custom_desc) || !custom_desc)
+		meta -= "custom_desc"
+		meta -= "custom_desc_parsed"
+		return
+	meta["custom_desc"] = copytext(custom_desc, 1, LOADOUT_MAX_DESC_LEN + 1)
+	meta["custom_desc_parsed"] = parsemarkdown_basic(html_encode(meta["custom_desc"]))
+	meta["custom_desc_parsed"] = replacetext(meta["custom_desc_parsed"], "\n", "<br/>") // markdown processor eats newlines otherwise
+
+/datum/loadout_menu/proc/library_index(index)
+	if(!isnum(index) || index != round(index) || index < 1 || index > LOADOUT_LIBRARY_SIZE)
+		return null
+	return index
+
+/datum/loadout_menu/proc/pack_meta(list/meta)
+	var/list/raw = list()
+	if(islist(meta))
+		for(var/key in saved_meta_keys)
+			if(meta[key])
+				raw[key] = meta[key]
+	return raw
+
+/datum/loadout_menu/proc/build_meta(datum/loadout_item/LI, list/raw)
+	var/list/meta = list()
+	if(!islist(raw))
+		return meta
+	for(var/channel in color_channel_keys)
+		var/meta_key = color_channel_keys[channel]
+		var/saved_color = sanitize_hexcolor(raw[meta_key], 6, TRUE, null, TRUE)
+		if(saved_color && has_channel(LI, channel))
+			meta[meta_key] = saved_color
+	apply_custom_name(meta, raw["custom_name"])
+	apply_custom_desc(meta, raw["custom_desc"])
+	return meta
+
+/datum/loadout_menu/proc/pack_saved_loadout(loadout_name)
+	var/list/items = list()
+	for(var/item_name in gear_list)
+		items[item_name] = pack_meta(gear_list[item_name])
+	return list("name" = loadout_name, "items" = items)
+
+/datum/loadout_menu/proc/unpack_saved_loadout(list/saved)
+	var/list/items = saved["items"]
+	var/list/new_gear = list()
+	var/list/dropped = list()
+	var/budget = max_points()
+	var/spent = 0
+	for(var/item_name in items)
+		if(!istext(item_name))
+			continue
+		var/datum/loadout_item/LI = GLOB.loadout_items_by_name[item_name]
+		if(!can_use_item(LI) || spent + LI.cost > budget)
+			dropped += item_name
+			continue
+		spent += LI.cost
+		new_gear[item_name] = build_meta(LI, items[item_name])
+	gear_list = new_gear
+	return dropped
+
+/datum/loadout_menu/proc/has_channel(datum/loadout_item/LI, channel)
+	if(channel == "primary")
+		return TRUE
+	if(!ispath(LI.path, /obj/item))
+		return FALSE
+	var/obj/item/target = LI.path
+	switch(channel)
+		if("detail")
+			return !!initial(target.detail_tag)
+		if("altdetail")
+			return !!initial(target.altdetail_tag)
+	return FALSE
+
+/datum/loadout_menu/proc/can_color(item_name, channel)
+	if(!(item_name in gear_list) || !(channel in color_channel_keys))
+		return FALSE
+	var/datum/loadout_item/LI = GLOB.loadout_items_by_name[item_name]
+	return LI && has_channel(LI, channel)
+
+/datum/loadout_menu/proc/clear_undo()
+	undo_channel = null
+	undo_colors = null
+
+/datum/loadout_menu/proc/meta_for(item_name)
+	var/list/meta = gear_list[item_name]
+	if(!islist(meta))
+		meta = list()
+		gear_list[item_name] = meta
+	return meta
 
 /datum/loadout_menu/proc/preview_layers_for(obj/item/target)
 	var/icon_file = initial(target.icon)
@@ -143,6 +278,21 @@
 	data["total_triumph_cost"] = total_triumph_cost
 	data["effective_triumph_cost"] = max(0, total_triumph_cost - triumph_discount)
 	data["player_triumphs"] = user.get_triumphs() || 0
+	data["brush_color"] = brush_color
+	data["can_undo"] = !!undo_channel
+
+	var/list/saved_loadouts = list()
+	for(var/list/saved as anything in library)
+		if(!islist(saved))
+			saved_loadouts += list(null)
+			continue
+		var/list/saved_items = saved["items"]
+		saved_loadouts += list(list(
+			"name" = saved["name"],
+			"count" = length(saved_items),
+			"cost" = gear_cost(saved_items)
+		))
+	data["saved_loadouts"] = saved_loadouts
 	return data
 
 /datum/loadout_menu/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
@@ -150,55 +300,127 @@
 		return TRUE
 
 	switch(action)
+		if("library_save")
+			var/index = library_index(params["index"])
+			if(!index || !owner?.prefs)
+				return TRUE
+			var/list/old_saved = library[index]
+			var/default_name = islist(old_saved) ? old_saved["name"] : "Loadout [index]"
+			var/loadout_name = tgui_input_text(ui.user, "Name this loadout", "Save Loadout", default_name, max_length = LOADOUT_SAVED_NAME_LEN, encode = FALSE)
+			loadout_name = trim(loadout_name)
+			if(!loadout_name || !owner?.prefs)
+				return TRUE
+			library[index] = pack_saved_loadout(loadout_name)
+			owner.prefs.save_loadout_library(library)
+			return TRUE
+
+		if("library_load")
+			var/index = library_index(params["index"])
+			var/list/saved = index && library[index]
+			if(!islist(saved))
+				return TRUE
+			clear_undo()
+			var/list/dropped = unpack_saved_loadout(saved)
+			if(length(dropped))
+				to_chat(owner, span_warning("Not loaded from [html_encode(saved["name"])]: [english_list(dropped)]."))
+			return TRUE
+
+		if("library_delete")
+			var/index = library_index(params["index"])
+			var/list/saved = index && library[index]
+			if(!islist(saved) || !owner?.prefs)
+				return TRUE
+			if(tgui_alert(ui.user, "Delete [saved["name"]]?", "Delete Loadout", list("Delete", "Cancel")) != "Delete" || !owner?.prefs)
+				return TRUE
+			library[index] = null
+			owner.prefs.save_loadout_library(library)
+			return TRUE
+
 		if("toggle_item")
 			var/item_name = params["name"]
-			if(!item_name)
+			if(!istext(item_name))
 				return TRUE
 			if(item_name in gear_list)
 				gear_list -= item_name
-			else
-				var/datum/loadout_item/LI = GLOB.loadout_items_by_name[item_name]
-				if(!LI)
-					return TRUE
-				var/total_cost = 0
-				for(var/existing_name in gear_list)
-					var/datum/loadout_item/existing = GLOB.loadout_items_by_name[existing_name]
-					if(existing)
-						total_cost += existing.cost
-				var/max_points = LOADOUT_MAX_POINTS + donator_loadout_bonus(donator_tier())
-				if((total_cost + LI.cost) <= max_points)
-					gear_list[item_name] = list()
+				return TRUE
+			var/datum/loadout_item/LI = GLOB.loadout_items_by_name[item_name]
+			if(can_use_item(LI) && gear_cost(gear_list) + LI.cost <= max_points())
+				gear_list[item_name] = build_meta(LI, params["restore"])
 			return TRUE
 
-		if("set_color", "set_detail_color", "set_altdetail_color")
+		if("set_color")
 			var/item_name = params["name"]
-			if(!item_name || !(item_name in gear_list))
+			var/channel = params["channel"]
+			if(!can_color(item_name, channel))
 				return TRUE
-			var/list/meta = gear_list[item_name]
-			if(!islist(meta))
-				meta = list()
-				gear_list[item_name] = meta
-			// Determine which meta key to set
-			var/meta_key
-			var/title
-			switch(action)
-				if("set_color")
-					meta_key = "color"
-					title = "Main Color"
-				if("set_detail_color")
-					meta_key = "detail_color"
-					title = "Detail Color"
-				if("set_altdetail_color")
-					meta_key = "altdetail_color"
-					title = "Alt. Detail Color"
+			var/list/meta = meta_for(item_name)
+			var/meta_key = color_channel_keys[channel]
 			if(params["clear"])
 				meta -= meta_key
-			else
-				// Open color picker modal with dye presets
-				var/current = meta[meta_key] || "#FFFFFF"
-				var/picked = tgui_color_picker(ui.user, "Choose color for [item_name]", "Loadout Item [title]", current, named_presets = COLOR_MAP)
-				if(picked)
-					meta[meta_key] = picked
+				return TRUE
+			var/current = meta[meta_key] || "#FFFFFF"
+			var/picked = tgui_color_picker(ui.user, "Choose color for [item_name]", "Loadout Item [color_channel_titles[channel]]", current, named_presets = COLOR_MAP, theme = "parchment")
+			if(picked)
+				meta[meta_key] = picked
+			return TRUE
+
+		if("pick_brush")
+			var/picked = tgui_color_picker(ui.user, "Choose a color to apply", "Loadout Mass Color", brush_color || "#FFFFFF", named_presets = COLOR_MAP, theme = "parchment")
+			if(picked)
+				brush_color = picked
+			return TRUE
+
+		if("set_brush")
+			var/new_color = sanitize_hexcolor(params["color"], 6, TRUE, null, TRUE)
+			if(new_color)
+				brush_color = new_color
+			return TRUE
+
+		if("clear_brush")
+			brush_color = null
+			return TRUE
+
+		if("paint")
+			var/item_name = params["name"]
+			var/channel = params["channel"]
+			if(!brush_color || !can_color(item_name, channel))
+				return TRUE
+			var/list/meta = meta_for(item_name)
+			meta[color_channel_keys[channel]] = brush_color
+			return TRUE
+
+		if("paint_all")
+			var/channel = params["channel"]
+			var/list/names = params["names"]
+			if(!brush_color || !islist(names) || !(channel in color_channel_keys))
+				return TRUE
+			var/meta_key = color_channel_keys[channel]
+			var/list/old_colors = list()
+			for(var/item_name in names)
+				if((item_name in old_colors) || !can_color(item_name, channel))
+					continue
+				var/list/meta = meta_for(item_name)
+				old_colors[item_name] = meta[meta_key]
+				meta[meta_key] = brush_color
+			if(length(old_colors))
+				undo_channel = channel
+				undo_colors = old_colors
+			return TRUE
+
+		if("undo_paint")
+			if(!undo_channel)
+				return TRUE
+			var/meta_key = color_channel_keys[undo_channel]
+			for(var/item_name in undo_colors)
+				if(!(item_name in gear_list))
+					continue
+				var/list/meta = meta_for(item_name)
+				var/old_color = undo_colors[item_name]
+				if(old_color)
+					meta[meta_key] = old_color
+				else
+					meta -= meta_key
+			clear_undo()
 			return TRUE
 
 		if("set_custom_name")
@@ -206,19 +428,7 @@
 			var/custom_name = params["custom_name"]
 			if(!item_name || !(item_name in gear_list))
 				return TRUE
-			var/list/meta = gear_list[item_name]
-			if(!islist(meta))
-				meta = list()
-				gear_list[item_name] = meta
-			custom_name = replacetext(custom_name, "\n", "")
-			if(custom_name)
-				meta["custom_name"] = copytext(custom_name, 1, LOADOUT_MAX_NAME_LEN + 1)
-				meta["custom_name_parsed"] = parsemarkdown_basic(html_encode(meta["custom_name"]), limited = TRUE)
-				if(findtext(meta["custom_name_parsed"], "\\improper") == 1) // \improper at the start of a string - convert it to a byond macro
-					meta["custom_name_parsed"] = ("\improper"+copytext(meta["custom_name_parsed"], 10)) // this is useful for when you have lowercase text encased in markdown tags
-			else
-				meta -= "custom_name"
-				meta -= "custom_name_parsed"
+			apply_custom_name(meta_for(item_name), custom_name)
 			return TRUE
 
 		if("set_custom_desc")
@@ -226,21 +436,12 @@
 			var/custom_desc = params["custom_desc"]
 			if(!item_name || !(item_name in gear_list))
 				return TRUE
-			var/list/meta = gear_list[item_name]
-			if(!islist(meta))
-				meta = list()
-				gear_list[item_name] = meta
-			if(custom_desc)
-				meta["custom_desc"] = copytext(custom_desc, 1, LOADOUT_MAX_DESC_LEN + 1)
-				meta["custom_desc_parsed"] = parsemarkdown_basic(html_encode(meta["custom_desc"]))
-				meta["custom_desc_parsed"] = replacetext(meta["custom_desc_parsed"], "\n", "<br/>") // markdown processor eats newlines otherwise
-			else
-				meta -= "custom_desc"
-				meta -= "custom_desc_parsed"
+			apply_custom_desc(meta_for(item_name), custom_desc)
 			return TRUE
 
 		if("clear_all")
 			gear_list.Cut()
+			clear_undo()
 			return TRUE
 
 		if("confirm")
@@ -254,3 +455,4 @@
 #undef LOADOUT_MAX_POINTS
 #undef LOADOUT_MAX_NAME_LEN
 #undef LOADOUT_MAX_DESC_LEN
+#undef LOADOUT_SAVED_NAME_LEN

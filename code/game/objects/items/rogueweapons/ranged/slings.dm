@@ -1,84 +1,9 @@
-//intents
-
-/proc/sling_draw_sound(chargetime)
-	switch(chargetime)
-		if(0 to 11)
-			return 'sound/combat/Ranged/sling-draw-01.ogg'
-		else
-			return 'sound/combat/Ranged/sling-draw-01-14ds.ogg'
-
-/datum/intent/swing/sling
-	chargetime = 1 //used for edge cases only, the sling's get_draw_time() handles the actual number
-	chargedrain = SLING_CHARGEDRAIN
-	charging_slowdown = 3
-	needs_loaded_launcher = TRUE
-
-/datum/intent/swing/sling/can_charge(atom/clicked_object)
-	if(istype(clicked_object, /obj/item/quiver) && istype(mastermob?.get_active_held_item(), /obj/item/gun/ballistic))
-		return FALSE
-	if(needs_loaded_launcher && !launcher_is_loaded())
-		to_chat(mastermob, span_warning("I have nothing loaded!"))
-		return FALSE
-
-	return TRUE
-
-/datum/intent/swing/sling/prewarning()
-	if(!mastermob || mastermob.next_move > world.time)
-		return
-	if(last_prewarning_sound > world.time)
-		return
-	last_prewarning_sound = world.time + clickcd
-	mastermob.visible_message(span_warning("[mastermob] swings [masteritem]!"))
-	playsound(mastermob, sling_draw_sound(get_chargetime()), 100, FALSE, channel = CHANNEL_WEAPON_DRAW)
-
-/datum/intent/swing/sling/get_chargetime() //swing length lives on the sling itself so players and NPCs share one curve. damage is in /obj/item/gun/ballistic/revolver/grenadelauncher/sling/process_fire
-	if(mastermob && chargetime)
-		var/obj/item/gun/ballistic/revolver/grenadelauncher/sling/sling = masteritem
-		if(istype(sling))
-			var/newtime = sling.get_draw_time(mastermob, FALSE)
-			if(newtime)
-				return newtime
-	return chargetime //failsafe default value should the above conditions not be met
-
-/datum/intent/arc/sling
-	chargetime = 1
-	chargedrain = SLING_CHARGEDRAIN
-	charging_slowdown = 3
-	ready_sound = 'sound/foley/slingload.ogg'
-
-/datum/intent/arc/sling/can_charge(atom/clicked_object)
-	if(istype(clicked_object, /obj/item/quiver) && istype(mastermob?.get_active_held_item(), /obj/item/gun/ballistic))
-		return FALSE
-	if(needs_loaded_launcher && !launcher_is_loaded())
-		to_chat(mastermob, span_warning("I have nothing loaded!"))
-		return FALSE
-
-	return TRUE
-
-/datum/intent/arc/sling/prewarning()
-	if(!mastermob || mastermob.next_move > world.time)
-		return
-	if(last_prewarning_sound > world.time)
-		return
-	last_prewarning_sound = world.time + clickcd
-	mastermob.visible_message(span_warning("[mastermob] swings [masteritem] in an arc!"))
-	playsound(mastermob, sling_draw_sound(get_chargetime()), 100, FALSE, channel = CHANNEL_WEAPON_DRAW)
-
-/datum/intent/arc/sling/get_chargetime() //same curve as swing but slower, for throwing through teammates
-	if(mastermob && chargetime)
-		var/obj/item/gun/ballistic/revolver/grenadelauncher/sling/sling = masteritem
-		if(istype(sling))
-			var/newtime = sling.get_draw_time(mastermob, TRUE)
-			if(newtime)
-				return newtime
-	return chargetime //failsafe default value should the above conditions not be met
-
-//objs
-
+// Slings.
+	// Smallest of the reloadable ranged weapons, but very easy to use and master.
 /obj/item/gun/ballistic/revolver/grenadelauncher/sling
 	name = "sling"
 	desc = "Twisted fibers manifest into a strung pouch capable of hurling stones afar."
-	icon = 'icons/roguetown/weapons/ranged32.dmi'
+	icon = 'icons/roguetown/weapons/ranged/ranged32.dmi'
 	icon_state = "sling"
 	item_state = "sling"
 	experimental_onhip = TRUE
@@ -220,6 +145,78 @@
 		return
 	var/mob/M = loc
 	M.update_inv_hands()
+/proc/sling_draw_sound(chargetime)
+	switch(chargetime)
+		if(0 to 11)
+			return 'sound/combat/Ranged/sling-draw-01.ogg'
+		else
+			return 'sound/combat/Ranged/sling-draw-01-14ds.ogg'
+
+/datum/intent/swing/sling
+	chargetime = 1 //used for edge cases only, the sling's get_draw_time() handles the actual number
+	chargedrain = SLING_CHARGEDRAIN
+	charging_slowdown = 3
+	needs_loaded_launcher = TRUE
+
+/datum/intent/swing/sling/can_charge(atom/clicked_object)
+	if(istype(clicked_object, /obj/item/quiver) && istype(mastermob?.get_active_held_item(), /obj/item/gun/ballistic))
+		return FALSE
+	if(needs_loaded_launcher && !launcher_is_loaded())
+		to_chat(mastermob, span_warning("I have nothing loaded!"))
+		return FALSE
+
+	return TRUE
+
+/datum/intent/swing/sling/prewarning()
+	if(!mastermob || mastermob.next_move > world.time)
+		return
+	if(last_prewarning_sound > world.time)
+		return
+	last_prewarning_sound = world.time + clickcd
+	mastermob.visible_message(span_warning("[mastermob] swings [masteritem]!"))
+	playsound(mastermob, sling_draw_sound(get_chargetime()), 100, FALSE, channel = CHANNEL_WEAPON_DRAW)
+
+/datum/intent/swing/sling/get_chargetime() //swing length lives on the sling itself so players and NPCs share one curve. damage is in /obj/item/gun/ballistic/revolver/grenadelauncher/sling/process_fire
+	if(mastermob && chargetime)
+		var/obj/item/gun/ballistic/revolver/grenadelauncher/sling/sling = masteritem
+		if(istype(sling))
+			var/newtime = sling.get_draw_time(mastermob, FALSE)
+			if(newtime)
+				return newtime
+	return chargetime //failsafe default value should the above conditions not be met
+
+/datum/intent/arc/sling
+	chargetime = 1
+	chargedrain = SLING_CHARGEDRAIN
+	charging_slowdown = 3
+	ready_sound = 'sound/foley/slingload.ogg'
+
+/datum/intent/arc/sling/can_charge(atom/clicked_object)
+	if(istype(clicked_object, /obj/item/quiver) && istype(mastermob?.get_active_held_item(), /obj/item/gun/ballistic))
+		return FALSE
+	if(needs_loaded_launcher && !launcher_is_loaded())
+		to_chat(mastermob, span_warning("I have nothing loaded!"))
+		return FALSE
+
+	return TRUE
+
+/datum/intent/arc/sling/prewarning()
+	if(!mastermob || mastermob.next_move > world.time)
+		return
+	if(last_prewarning_sound > world.time)
+		return
+	last_prewarning_sound = world.time + clickcd
+	mastermob.visible_message(span_warning("[mastermob] swings [masteritem] in an arc!"))
+	playsound(mastermob, sling_draw_sound(get_chargetime()), 100, FALSE, channel = CHANNEL_WEAPON_DRAW)
+
+/datum/intent/arc/sling/get_chargetime() //same curve as swing but slower, for throwing through teammates
+	if(mastermob && chargetime)
+		var/obj/item/gun/ballistic/revolver/grenadelauncher/sling/sling = masteritem
+		if(istype(sling))
+			var/newtime = sling.get_draw_time(mastermob, TRUE)
+			if(newtime)
+				return newtime
+	return chargetime //failsafe default value should the above conditions not be met
 
 /obj/item/ammo_box/magazine/internal/shot/sling
 	ammo_type = /obj/item/ammo_casing/caseless/rogue/sling_bullet
@@ -228,7 +225,6 @@
 	start_empty = TRUE
 
 // RESKINS GO BELOW. THIS IS MOSTLY FOR FLAVOR/SOVL. P L E A S E DON'T MAKE THIS ANY DIFFERENT FROM YOUR NORMAL SLING, THANK YOU.
-
 /datum/intent/swing/sling/wood/prewarning()
 	if(!mastermob || mastermob.next_move > world.time)
 		return

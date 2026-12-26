@@ -1,5 +1,0 @@
-author: "WeNeedMorePhoron"
-delete-after: True
-changes:
-  - rscadd: "Renamed Grudgebearer to Isenban and Slayer to Hornvulf using new lore written by Hazelrat and Psy-Doner that matches Hammerhold lore."
-  - balance: "Took away -1 SPD from Trollslayer."
