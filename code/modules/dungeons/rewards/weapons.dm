@@ -14,7 +14,7 @@
 /obj/item/rogueweapon/mace/goden/dungeon_unique
 	name = "war club of the goblin chief"
 	desc = "SMASH TINY HUMAN!!!"
-	icon = 'icons/roguetown/weapons/blunt32.dmi'
+	icon = 'icons/roguetown/weapons/melee/blunt32.dmi'
 	icon_state = "club1"
 	pixel_x = 0
 	pixel_y = 0
