@@ -12,7 +12,6 @@
 	name = "hell goblins"
 	faction_id = QUEST_FACTION_HELL_GOBLIN
 	completion_pool = list(
-		/obj/item/rogueweapon/mace/goden/steel/paalloy/dungeon_unique = 1,
 		/obj/item/rogueweapon/mace/goden/dungeon_unique = 1,
 		/obj/item/goblin_horn = 1,
 		/obj/item/nightsoil_pot = 1,
