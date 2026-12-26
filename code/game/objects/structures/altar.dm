@@ -7,9 +7,6 @@ GLOBAL_LIST_EMPTY(church_altars)
 #define TRAIT_ALTAR_DONATED "altar_donated"
 #define ALTAR_THEFT_COOLDOWN (10 MINUTES)
 
-/mob/living
-	var/next_altar_theft_allowed = 0
-
 /obj/structure/altar
 	name = "The Divine Altar of The Ten"
 	icon = 'icons/obj/sacrifice_altar.dmi'
