@@ -27344,7 +27344,7 @@
 /turf/open/floor/rogue/twig,
 /area/rogue/under/cave)
 "eGH" = (
-/mob/living/simple_animal/hostile/boss/baroness,
+/obj/effect/landmark/dungeon_boss,
 /turf/open/floor/rogue/wood/herringbone,
 /area/rogue/outdoors/mountains/decap/gunduzirak/bossarena)
 "eGK" = (
@@ -62478,8 +62478,7 @@
 /area/rogue/indoors/cave/west)
 "kAs" = (
 /obj/structure/table/church/end,
-/obj/item/ingot/blacksteel,
-/obj/item/ingot/blacksteel,
+/obj/structure/closet/crate/chest/dungeon,
 /turf/open/floor/rogue/tile/masonic/inverted,
 /area/rogue/outdoors/mountains/decap/gunduzirak/bossarena)
 "kAt" = (
@@ -75413,10 +75412,8 @@
 /turf/open/floor/rogue/hotspring,
 /area/rogue/outdoors/rtfield/abandonedhotsprings)
 "mEZ" = (
-/obj/effect/oneway/baroness{
-	opacity = 1
-	},
 /obj/structure/mineral_door/wood/donjon/stone,
+/obj/effect/oneway/dungeon_fog,
 /turf/open/floor/rogue/concrete/bronze,
 /area/rogue/outdoors/mountains/decap/gunduzirak/bossarena)
 "mFa" = (
@@ -77307,10 +77304,8 @@
 /turf/open/floor/rogue/greenstone,
 /area/rogue/outdoors/mountains/decap/gunduzirak/bossarena)
 "mXk" = (
-/obj/effect/oneway/baroness{
-	opacity = 1
-	},
 /obj/structure/mineral_door/wood/donjon/stone,
+/obj/effect/oneway/dungeon_fog,
 /turf/open/floor/rogue/cobble,
 /area/rogue/outdoors/mountains/decap/gunduzirak/bossarena)
 "mXl" = (
@@ -92661,7 +92656,7 @@
 /area/rogue/under/underdark/north)
 "pAh" = (
 /obj/structure/table/church,
-/obj/effect/spawner/lootdrop/valuable_jewelry_spawner,
+/obj/structure/closet/crate/chest/dungeon,
 /turf/open/floor/rogue/tile/masonic/inverted,
 /area/rogue/outdoors/mountains/decap/gunduzirak/bossarena)
 "pAi" = (
@@ -102937,6 +102932,10 @@
 /obj/structure/roguemachine/atm,
 /turf/closed/wall/mineral/rogue/stone/window,
 /area/rogue/indoors/town/dwarfin)
+"rjI" = (
+/obj/structure/closet/crate/chest/dungeon,
+/turf/open/floor/rogue/wood/herringbone,
+/area/rogue/outdoors/mountains/decap/gunduzirak/bossarena)
 "rjJ" = (
 /obj/structure/curtain/black,
 /obj/structure/fluff/railing/corner/north_east,
@@ -142150,10 +142149,8 @@
 	dir = 10;
 	icon_state = "cobbleedge-w"
 	},
-/obj/effect/oneway/baroness{
-	opacity = 1
-	},
 /obj/structure/mineral_door/wood/donjon/stone,
+/obj/effect/oneway/dungeon_fog,
 /turf/open/floor/rogue/naturalstone,
 /area/rogue/outdoors/mountains/decap/gunduzirak/bossarena)
 "xKL" = (
@@ -386071,7 +386068,7 @@ elH
 elH
 uCx
 bCn
-qKD
+rjI
 elH
 qWp
 qWp
