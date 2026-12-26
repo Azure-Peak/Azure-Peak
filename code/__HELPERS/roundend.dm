@@ -419,6 +419,7 @@
 /datum/controller/subsystem/ticker/proc/players_report()
 	for(var/client/C in GLOB.clients)
 		give_show_playerlist_button(C)
+		CHECK_TICK
 
 /datum/controller/subsystem/ticker/proc/display_report(popcount)
 	GLOB.common_report = build_roundend_report()
@@ -559,8 +560,8 @@
 /datum/controller/subsystem/ticker/proc/give_show_playerlist_button(client/C)
 	set waitfor = 0
 	to_chat(C,"<a href='?src=[C];playerlistrogue=1'>* SHOW PLAYER LIST *</a>")
-	to_chat(C,"<a href='byond://?src=[C];viewstats=1'>* View Statistics *</a>")
-	C.show_round_stats(pick_assoc(GLOB.featured_stats))
+	to_chat(C,"<a href='byond://?src=[C];viewstats=1'>* View Chronicle *</a>")
+	C.open_chronicle()
 	C.commendsomeone(forced = TRUE)
 
 /datum/action/report

@@ -1,0 +1,5 @@
+author: "WeNeedMorePhoron"
+delete-after: True
+changes:
+  - rscadd: "Moved Chronicle to TGUI and moved the Economics / Gods Influence theme into it"
+  - rscadd: "Added a new \"Charcoal\" theme for Parchments that closely match the classical RT look"

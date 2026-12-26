@@ -28,7 +28,7 @@
 
 	if(ismob(the_target)) //Target is in godmode, ignore it.
 		var/mob/M = the_target
-		if(GODMODE_HIDDEN(M))
+		if(GODMODE_HIDDEN(M) || HAS_TRAIT(M, TRAIT_AI_IGNORED))
 			return FALSE
 		if(istype(M, /mob/living/simple_animal/hostile/retaliate/rogue/ooze_blob/pure_form))
 			var/mob/living/simple_animal/hostile/retaliate/rogue/ooze_blob/pure_form/ooze = M
@@ -69,9 +69,7 @@
 
 /datum/targetting_datum/basic/marked/can_attack(mob/living/living_mob, atom/the_target)
 	if(!(WEAKREF(the_target) in marks))
-		var/list/aggro_table = living_mob.ai_controller?.blackboard[BB_MOB_AGGRO_TABLE]
-		if(!aggro_table?[the_target])
-			return FALSE
+		return FALSE
 	return ..()
 
 GLOBAL_DATUM_INIT(conjured_targetting, /datum/targetting_datum/basic/conjured, new)

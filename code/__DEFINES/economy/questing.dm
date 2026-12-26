@@ -2,6 +2,7 @@
 #define QUEST_DIFFICULTY_MEDIUM "Medium"
 #define QUEST_DIFFICULTY_HARD "Hard"
 #define QUEST_DIFFICULTY_NOTORIOUS "Notorious"
+#define QUEST_DIFFICULTY_INFAMOUS "Infamous"
 #define QUEST_DIFFICULTY_INCURSION "Incursion"
 #define QUEST_DIFFICULTY_SPECIAL "Special"
 
@@ -27,6 +28,7 @@
 #define QUEST_TOWNER_VALUABLES "Valuables"
 #define QUEST_TOWNER_FISHER_CARRIAGE "Fisher Carriage"
 #define QUEST_NOTORIOUS_BOUNTY "Notorious Bounty"
+#define QUEST_INFAMOUS_BOUNTY "Infamous Bounty"
 #define QUEST_PURGE "Purge"
 #define QUEST_GM_KILL "Special Hunt"
 #define QUEST_GM_RECOVERY "Special Recovery"
@@ -37,12 +39,13 @@
 #define QUEST_CHRONICLE_ORDER_INCURSION 4
 #define QUEST_CHRONICLE_ORDER_BOUNTY 5
 #define QUEST_CHRONICLE_ORDER_NOTORIOUS_BOUNTY 6
-#define QUEST_CHRONICLE_ORDER_PURGE 7
-#define QUEST_CHRONICLE_ORDER_RECOVERY 8
-#define QUEST_CHRONICLE_ORDER_RETRIEVAL 9
-#define QUEST_CHRONICLE_ORDER_COURIER 10
-#define QUEST_CHRONICLE_ORDER_BLOCKADE_DEFENSE 11
-#define QUEST_CHRONICLE_ORDER_HOARD_RECOVERY 12
+#define QUEST_CHRONICLE_ORDER_INFAMOUS_BOUNTY 7
+#define QUEST_CHRONICLE_ORDER_PURGE 8
+#define QUEST_CHRONICLE_ORDER_RECOVERY 9
+#define QUEST_CHRONICLE_ORDER_RETRIEVAL 10
+#define QUEST_CHRONICLE_ORDER_COURIER 11
+#define QUEST_CHRONICLE_ORDER_BLOCKADE_DEFENSE 12
+#define QUEST_CHRONICLE_ORDER_HOARD_RECOVERY 13
 #define QUEST_CHRONICLE_ORDER_TOWNER 20
 #define QUEST_CHRONICLE_ORDER_GM 30
 #define QUEST_CHRONICLE_ORDER_DEFAULT 100
@@ -100,6 +103,7 @@
 #define QUEST_POOL_KILL "kill"
 #define QUEST_POOL_EVERGREEN "evergreen"
 #define QUEST_POOL_NOTORIOUS "notorious"
+#define QUEST_POOL_INFAMOUS "infamous"
 
 // Relative odds of each type to generate within their own pool
 // KILL pool (Kill quests dependent on regional threats to generate)
@@ -116,6 +120,7 @@
 
 // NOTORIOUS pool - We don't want them to compete with regular quests or their landmarks.
 #define QUEST_POOL_WEIGHT_NOTORIOUS_BOUNTY 100
+#define QUEST_POOL_WEIGHT_INFAMOUS_BOUNTY 100
 
 #define QUEST_POOL_UNDERSTOCK_WEIGHT_MULT 10
 
@@ -130,6 +135,7 @@
 #define QUEST_PROCLAMATION_THREAT_REWARD_MULT 0.6 // Slightly less efficiency
 #define QUEST_PROCLAMATION_ELITE_BIAS 1
 #define QUEST_PROCLAMATION_RANGED_WEIGHT_MULT 2
+#define QUEST_FAST_MOB_MIN_SPD 12
 #define QUEST_PROCLAMATION_PAY_MULT (1 + (QUEST_PROCLAMATION_THREAT_MULT - 1) * QUEST_PROCLAMATION_THREAT_REWARD_MULT / QUEST_KILL_THREAT_MULT)
 #define QUEST_PROCLAMATION_HELP "Proclaim you are hunting the foes openly, making more of them come to defeat you but also improving the rewards and the villains ridden off."
 
@@ -139,7 +145,10 @@
 #define QUEST_MOB_MIN_TP 10
 #define QUEST_MOB_DUST_DELAY (5 MINUTES)
 #define QUEST_HEAD_DUST_DELAY (5 SECONDS)
+#define QUEST_GNOLL_MELT_DELAY (NOTORIOUS_BOUNTY_DEATH_RELEASE + 5 SECONDS)
+#define QUEST_GNOLL_MELT_TIME (2 SECONDS)
 #define QUEST_SPAWN_REVEAL_TIME (6 SECONDS)
+#define QUEST_SPAWN_RADIUS 7
 
 #define QUEST_TP_BUDGET_KILL_EASY 35
 // Easy only rolls factions whose average mob costs at most this share of its region-scaled budget
@@ -176,12 +185,14 @@
 #define QUEST_DIFFICULTY_BONUS_MEDIUM 0
 #define QUEST_DIFFICULTY_BONUS_HARD 25
 #define QUEST_DIFFICULTY_BONUS_NOTORIOUS 75
+#define QUEST_DIFFICULTY_BONUS_INFAMOUS 75
 #define QUEST_DIFFICULTY_BONUS_INCURSION 25
 
 #define QUEST_DEPOSIT_EASY 5
 #define QUEST_DEPOSIT_MEDIUM 10
 #define QUEST_DEPOSIT_HARD 20
-#define QUEST_DEPOSIT_NOTORIOUS 20
+#define QUEST_DEPOSIT_NOTORIOUS 10
+#define QUEST_DEPOSIT_INFAMOUS 20
 #define QUEST_DEPOSIT_INCURSION 20
 
 
@@ -280,15 +291,18 @@
 #define QUEST_LANDMARK_MAX_LOCK_DURATION (60 MINUTES)
 
 
-#define NOTORIOUS_BOUNTY_POLL_TIME (10 SECONDS)
+#define NOTORIOUS_BOUNTY_POLL_TIME (20 SECONDS)
 #define NOTORIOUS_BOUNTY_POLL_WIDTH 520
 #define NOTORIOUS_BOUNTY_POLL_HEIGHT 300
+#define NOTORIOUS_BOUNTY_REPLAY_WEIGHTS list(16, 4, 1)
 #define NOTORIOUS_BOUNTY_PROX_RANGE 35
+#define NOTORIOUS_BOUNTY_RETRIGGER_COOLDOWN (1.5 MINUTES)
 #define NOTORIOUS_BOUNTY_ARRIVAL_REPULSE_RANGE 2
 #define NOTORIOUS_BOUNTY_ARRIVAL_REPULSE_THROW 3
+#define NOTORIOUS_BOUNTY_ARRIVAL_MIN_DIST 5
 
 #define NOTORIOUS_BOUNTY_HUNT_TIMER (12 MINUTES)
-#define NOTORIOUS_BOUNTY_MAX_PER_PARTY 2
+#define NOTORIOUS_BOUNTY_MAX_PER_PARTY 4
 #define NOTORIOUS_BOUNTY_LEASH_RANGE 40
 #define NOTORIOUS_BOUNTY_GROUND_TICK (2 SECONDS)
 #define NOTORIOUS_BOUNTY_FLEE_TIME (60 SECONDS)
@@ -299,39 +313,48 @@
 #define NOTORIOUS_BOUNTY_BORDER_COLOR "#ff3030"
 #define NOTORIOUS_BOUNTY_BORDER_ALPHA 170
 #define NOTORIOUS_BOUNTY_BORDER_WIDTH 4
-#define NOTORIOUS_BOUNTY_INTERFERENCE_STRIKES 3
+#define NOTORIOUS_BOUNTY_INTERFERENCE_STRIKES 2
 #define NOTORIOUS_BOUNTY_INTERFERENCE_STRIKE_GAP (2 SECONDS)
-#define NOTORIOUS_BOUNTY_INTERFERENCE_TP 60
-#define NOTORIOUS_BOUNTY_INTERFERENCE_CAP 6
-#define NOTORIOUS_BOUNTY_INTERFERENCE_LEVY_TP THREAT_MODERATE
+#define NOTORIOUS_BOUNTY_INTERFERENCE_TP 120
+#define NOTORIOUS_BOUNTY_INTERFERENCE_CAP 8
+#define NOTORIOUS_BOUNTY_INTERFERENCE_ESCALATION 0.5
 #define NOTORIOUS_BOUNTY_INTERFERENCE_SPAWN_RANGE 4
 #define NOTORIOUS_BOUNTY_INTERFERENCE_FILTER "interference_outline"
 #define NOTORIOUS_BOUNTY_INTERFERENCE_COLOR_LEVY "#3b82f6"
 #define NOTORIOUS_BOUNTY_INTERFERENCE_COLOR_OUTLAW "#dc2626"
+#define NOTORIOUS_BOUNTY_INTERFERENCE_RANGED_BIAS 4
+#define NOTORIOUS_BOUNTY_INTERFERENCE_FAST_BIAS 3
 #define NOTORIOUS_BOUNTY_HUNT_TICK (10 SECONDS)
-#define NOTORIOUS_BOUNTY_PARTY_DOWN_GRACE (20 SECONDS)
+#define NOTORIOUS_BOUNTY_PARTY_DOWN_GRACE (10 SECONDS)
 
 // How many players is needed for each outlaw.
 #define NOTORIOUS_BOUNTY_HUNTERS_PER_BOSS 2
 #define NOTORIOUS_BOUNTY_HUNT_TIMER_PER_EXTRA_BOSS (2 MINUTES)
 #define NOTORIOUS_BOUNTY_NAME_ROLLS 5
-#define NOTORIOUS_BOUNTY_SKIRMISH_HELP "Provoke the gang of outlaws, ensuring that they will send their best instead of whatever lieutenants are present."
+#define NOTORIOUS_BOUNTY_SKIRMISH_HELP "Proclaiming will send the best of the foes after you, meaning they will have steel-equivalence armor."
+#define NOTORIOUS_BOUNTY_SKIRMISH_PAY_MULT 1.25
+#define NOTORIOUS_BOUNTY_LIEUTENANT_MODE_HELP "Weaker lieutenants will reinforce the outlaw instead of other stronger outlaws, making it easier if you bring more than 1 person."
 
 #define NOTORIOUS_BOUNTY_REINFORCE_TP 140
 #define NOTORIOUS_BOUNTY_REINFORCE_CAP 7
 #define NOTORIOUS_BOUNTY_REINFORCE_TP_SOLO 70
 #define NOTORIOUS_BOUNTY_REINFORCE_CAP_SOLO 4
 #define NOTORIOUS_BOUNTY_REWARD_MULT 0.8
-#define NOTORIOUS_BOUNTY_PLAYER_BONUS 100
-#define NOTORIOUS_BOUNTY_PLAYER_BONUS_EXTRA 60
-#define NOTORIOUS_BOUNTY_LIEUTENANT_BONUS 36 // Its still a player
+#define INFAMOUS_BOUNTY_REWARD_MULT 0.9
+#define INFAMOUS_BOUNTY_GHOST_BONUS_MULT 1.5
+#define INFAMOUS_BOUNTY_SUPPORT_CHANCE 50
+#define INFAMOUS_BOUNTY_INTERFERENCE_TP 180
+#define NOTORIOUS_BOUNTY_PLAYER_BONUS 80
+#define NOTORIOUS_BOUNTY_PLAYER_BONUS_EXTRA 50
+#define NOTORIOUS_BOUNTY_LIEUTENANT_BONUS 30 // Its still a player
 // A lieutenant worth less threat than this brings escorts to make up the difference.
 #define NOTORIOUS_BOUNTY_LIEUTENANT_SLOT_TP 30
 #define NOTORIOUS_BOUNTY_LIEUTENANT_ESCORT_CAP 3
-// Roster entries below this are only made lieutenant when the faction has nothing better.
-#define NOTORIOUS_BOUNTY_LIEUTENANT_MIN_TP THREAT_LOW
-// Roster weight is multiplied by threat points when picking a lieutenant so we are biased toward the dangerous one.
-#define NOTORIOUS_BOUNTY_LIEUTENANT_THREAT_BIAS 2
+// Roster entries below this are only made goons when the faction has nothing better.
+#define NOTORIOUS_BOUNTY_GOON_MIN_TP THREAT_LOW
+// Roster weight is multiplied by threat points when picking goons so we are biased toward the dangerous one.
+#define NOTORIOUS_BOUNTY_GOON_THREAT_BIAS 2
+#define NOTORIOUS_BOUNTY_GOON_MAX_OVERSHOOT 1.5
 
 // When there's not enough goons, lieutenant will be compensated for with NPC goons
 #define NOTORIOUS_BOUNTY_LIEUTENANT_GOON_TP 25
@@ -340,7 +363,7 @@
 #define NOTORIOUS_BOUNTY_SUCCOUR_BLOOD 250
 #define NOTORIOUS_BOUNTY_SUCCOUR_DAMAGE 50
 #define NOTORIOUS_BOUNTY_SUCCOUR_RECHECK (5 SECONDS)
-#define NOTORIOUS_BOUNTY_OOC_NOTE_LINE "A Notorious Contract heals its participants when the contract ends, win or lose. But only to the point of survival. This is an OOC abstraction and should not be talked about. DNR will be respected and these characters will not receive any revival. Anyone who dies will receive the revived penalty."
+#define NOTORIOUS_BOUNTY_OOC_NOTE_LINE "A Notorious or Infamous Contract heals its participants when the contract ends, win or lose. But only to the point of survival. This is an OOC abstraction and should not be talked about. DNR will be respected and these characters will not receive any revival. Anyone who dies will receive the revived penalty."
 #define NOTORIOUS_BOUNTY_NPC_BONUS 48
 #define NOTORIOUS_BOUNTY_SOLO_SHARE 0.4
 #define NOTORIOUS_BOUNTY_PLAYER_BONUS_SOLO round(NOTORIOUS_BOUNTY_PLAYER_BONUS * NOTORIOUS_BOUNTY_SOLO_SHARE, 1)
@@ -374,6 +397,58 @@
 #define BOSS_CLASS_PUGILIST "pugilist"
 #define BOSS_CLASS_THESPIAN "thespian"
 #define BOSS_CLASS_FALLEN_PALADIN "fallen_paladin"
+#define BOSS_CLASS_BATTLEMASTER "battlemaster"
+#define BOSS_CLASS_SWORDMASTER "swordmaster"
+#define BOSS_CLASS_MACEMASTER "macemaster"
+#define BOSS_CLASS_SPEARMASTER "spearmaster"
+#define BOSS_CLASS_PURSUER "pursuer"
+#define BOSS_CLASS_ASSASSIN "assassin"
+#define BOSS_CLASS_DOPPELSOLDNER "doppelsoldner"
+#define BOSS_CLASS_HALBERDIER "halberdier"
+#define BOSS_CLASS_GEFECHTSGELEHRTER "gefechtsgelehrter"
+#define BOSS_CLASS_ISENBAN "grudgebearer"
+#define BOSS_CLASS_HORNVULF "trollslayer"
+#define BOSS_CLASS_VARANGIAN "varangian"
+#define BOSS_CLASS_JARNKLAEDDUR "jarnklaeddur"
+#define BOSS_CLASS_LEDURHALS "ledurhals"
+#define BOSS_CLASS_SKEMMDARVARGUR "skemmdarvargur"
+#define BOSS_CLASS_ROUTIER "routier"
+#define BOSS_CLASS_ROUTIER_MACE "routier_mace"
+#define BOSS_CLASS_ROUTIER_FLAIL "routier_flail"
+#define BOSS_CLASS_ROUTIER_LANCER "routier_lancer"
+#define BOSS_CLASS_ROUTIER_LONGSWORD "routier_longsword"
+#define BOSS_CLASS_ROUTIER_STRETCHER "routier_stretcher"
+#define BOSS_CLASS_FORLORN "forlorn"
+#define BOSS_CLASS_JANISSARY "janissary"
+#define BOSS_CLASS_ZEYBEK "zeybek"
+#define BOSS_CLASS_CONDOTTIERO "condottiero"
+#define BOSS_CLASS_FREIFECHTER_FENCER "freifechter_fencer"
+#define BOSS_CLASS_FREIFECHTER_LANCER "freifechter_lancer"
+#define BOSS_CLASS_FREIFECHTER_SABRIST "freifechter_sabrist"
+#define BOSS_CLASS_KOUKEN "kouken"
+#define BOSS_CLASS_SZABRISTA "szabrista"
+#define BOSS_CLASS_ARKASZ "arkasz"
+#define BOSS_CLASS_KOZAK "kozak"
+#define BOSS_CLASS_ALMAH "almah"
+#define BOSS_CLASS_SAHIR "sahir"
+#define BOSS_CLASS_SHAMAN "shaman"
+#define BOSS_CLASS_HIEROPHANT "hierophant"
+#define BOSS_CLASS_PONTIFEX "pontifex"
+#define BOSS_CLASS_BLACKOAK_GUARDIAN "blackoak_guardian"
+#define BOSS_CLASS_BLACKOAK_ADEPT "blackoak_adept"
+#define BOSS_CLASS_GUNIN "gunin"
+#define BOSS_CLASS_VAQUERO "vaquero"
+#define BOSS_CLASS_OUTLAW "outlaw"
+#define BOSS_CLASS_FREE_BLADE "free_blade"
+#define BOSS_CLASS_DESERTER "deserter"
+#define BOSS_CLASS_DISGRACED_KNIGHT "disgraced_knight"
+#define BOSS_CLASS_MISTWALKER "mistwalker"
+#define BOSS_CLASS_PARIAH "pariah"
+#define BOSS_CLASS_MAESTRO "maestro"
+#define BOSS_CLASS_HERETIC_AZURCAEPHAN "heretic_azurcaephan"
+#define BOSS_CLASS_HERETIC_SPELLFIST "heretic_spellfist"
+#define BOSS_CLASS_ROGUE_MAGE "rogue_mage"
+#define BOSS_CLASS_GNOLL_CHAMPION "gnoll_champion"
 
 #define NOTORIOUS_BOUNTY_TRIUMPH 1
 #define NOTORIOUS_BOUNTY_ENGAGE_RANGE 10

@@ -1,6 +1,7 @@
 /obj/item/clothing/gloves/roguetown/plate/dwarven
-	name = "grudgebearer dwarven gauntlets"
-	desc = "Forged to fit the stubbiest of fingers."
+	name = "isenban dwarven gauntlets"
+	desc = "Finely sculpted gauntlets, composed of several carefully engineered layers of steel \
+	shaped to the stout silhouette of a dwarf's hand."
 	icon = 'icons/roguetown/clothing/special/race_armor.dmi'
 	mob_overlay_icon = 'icons/roguetown/clothing/special/onmob/race_armor.dmi'
 	allowed_race = list(/datum/species/dwarf, /datum/species/dwarf/mountain)
@@ -60,7 +61,7 @@
 /obj/item/clothing/gloves/roguetown/knuckles
 	name = "steel knuckles"
 	desc = "A mean looking pair of steel knuckles."
-	icon = 'icons/roguetown/weapons/unarmed32.dmi'
+	icon = 'icons/roguetown/weapons/melee/unarmed32.dmi'
 	icon_state = "steelknuckle"
 	mob_overlay_icon = 'icons/roguetown/clothing/onmob/gloves.dmi'
 	w_class = WEIGHT_CLASS_SMALL
@@ -112,7 +113,7 @@
 /obj/item/clothing/gloves/roguetown/knuckles/iron
 	name = "iron knuckles"
 	desc = "A mean looking pair of iron knuckles, not that good in quality but they do the job."
-	icon = 'icons/roguetown/weapons/unarmed32.dmi'
+	icon = 'icons/roguetown/weapons/melee/unarmed32.dmi'
 	icon_state = "ironknuckle"
 	mob_overlay_icon = 'icons/roguetown/clothing/onmob/gloves.dmi'
 	w_class = WEIGHT_CLASS_SMALL

@@ -22,6 +22,8 @@ GLOBAL_LIST_INIT(target_interested_atoms, typecacheof(list(/mob)))
 
 	var/atom/current_target = controller.blackboard[target_key]
 	var/atom/quarry = current_target || controller.search_quarry()
+	if(controller.pursue_across_z(quarry))
+		return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_FAILED
 	if (targetting_datum.can_attack(living_mob, quarry))
 		if(controller.track_target_sight(quarry))
 			controller.clear_blackboard_key(BB_TARGET_SEARCH_TURF)

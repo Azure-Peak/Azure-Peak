@@ -70,7 +70,8 @@
 	else if(aim_locked_turf && isliving(owner))
 		var/mob/living/caster = owner
 		var/obj/projectile/active_type = active_projectile_type()
-		target = caster.get_ranged_lead_turf(target, aim_locked_turf, initial(active_type.speed), caster.STAINT, CASTER_NPC_LEAD_ERROR_BONUS) || target
+		var/datum/npc_tactics/tactics = caster.get_npc_tactics()
+		target = caster.get_ranged_lead_turf(target, aim_locked_turf, initial(active_type.speed), caster.STAINT, tactics.spell_aim_error) || target
 
 	fire_projectile(target)
 	aim_locked_turf = null
@@ -109,11 +110,6 @@
 	if(isliving(user))
 		var/mob/living/L = user
 		L.apply_spell_accuracy(to_fire)
-
-	// Apply attunement glow if the caster is holding a spell implement
-	if(attunement_school && ishuman(user))
-		var/obj/item/rogueweapon/best_implement = get_held_implement(user)
-		best_implement?.attune_implement(spell_color, attunement_school)
 
 	to_fire.preparePixelProjectile(target, user)
 
@@ -156,6 +152,8 @@
 			arc_holder.maptext = null
 
 /datum/action/cooldown/spell/projectile/get_spell_statistics(mob/living/user)
+	if(LAZYLEN(modes) && modes[current_mode]["ground"])
+		return ..(user)
 	var/list/stats = ..(user)
 	// Replace cast range with projectile range
 	for(var/i in stats)
@@ -168,7 +166,10 @@
 	// Auto-display projectile damage
 	var/proj_damage = initial(projectile_type.damage)
 	if(proj_damage > 0)
-		if(projectiles_per_fire > 1)
+		var/follow_damage = initial(projectile_type.reduced_damage)
+		if(projectiles_per_fire > 1 && follow_damage)
+			stats += span_info("Damage: [proj_damage], then [follow_damage] x[projectiles_per_fire - 1]")
+		else if(projectiles_per_fire > 1)
 			stats += span_info("Damage: [proj_damage] x[projectiles_per_fire]")
 		else
 			stats += span_info("Damage: [proj_damage]")
