@@ -7,7 +7,7 @@
 	Strikes your aimed bodypart. Adaptable to intent: \
 		- Cut: 3x1 perpendicular line, multiple targets. (30/60 damage) \
 		- Stab: 3x1 forward line, pierces through enemies. (20/40 damage, LIGHT PENETRATION) \
-		- Blunt: All force focused on a single target. (45/90 damage)"
+		- Blunt / Chop: All force focused on a single target. (45/90 damage)"
 	button_icon = 'icons/mob/actions/classuniquespells/spellblade.dmi'
 	button_icon_state = "air_strike"
 	sound = 'sound/combat/wooshes/bladed/wooshsmall (1).ogg'
@@ -42,6 +42,9 @@
 	var/empowered_mult = 2
 	var/momentum_cost = 3
 
+/datum/action/cooldown/spell/air_strike/momentum_empower_threshold()
+	return momentum_cost
+
 /datum/action/cooldown/spell/air_strike/cast(atom/cast_on)
 	. = ..()
 	var/mob/living/carbon/human/H = owner
@@ -71,7 +74,7 @@
 	switch(blade_class)
 		if(BCLASS_STAB, BCLASS_PICK)
 			do_stab_strike(H, held_weapon, empowered, target_turf, facing)
-		if(BCLASS_BLUNT, BCLASS_SMASH)
+		if(BCLASS_BLUNT, BCLASS_SMASH, BCLASS_CHOP)
 			do_blunt_strike(H, held_weapon, empowered, target_turf)
 		else
 			do_cut_strike(H, held_weapon, empowered, target_turf, facing)
@@ -218,7 +221,7 @@
 	switch(blade_class)
 		if(BCLASS_STAB, BCLASS_PICK)
 			return get_forward_line(origin, facing, 3)
-		if(BCLASS_BLUNT, BCLASS_SMASH)
+		if(BCLASS_BLUNT, BCLASS_SMASH, BCLASS_CHOP)
 			return list(origin)
 	return get_perpendicular_line(origin, facing)
 
@@ -226,7 +229,7 @@
 	switch(blade_class)
 		if(BCLASS_STAB, BCLASS_PICK)
 			return stab_damage
-		if(BCLASS_BLUNT, BCLASS_SMASH)
+		if(BCLASS_BLUNT, BCLASS_SMASH, BCLASS_CHOP)
 			return blunt_damage
 	return cut_damage
 
@@ -259,6 +262,7 @@
 	return turfs
 
 /obj/effect/temp_visual/telegraph/air_strike
+	light_color = GLOW_COLOR_METAL
 	light_outer_range = 1
 	duration = 3
 

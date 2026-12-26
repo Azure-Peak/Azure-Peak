@@ -12,7 +12,6 @@
 	ambushable = FALSE
 	cmode = 1
 	setparrytime = 20
-	dodgetime = 20
 	a_intent = INTENT_HELP
 	d_intent = INTENT_PARRY
 	possible_mmb_intents = list(INTENT_BITE, INTENT_JUMP, INTENT_KICK, INTENT_SPECIAL)

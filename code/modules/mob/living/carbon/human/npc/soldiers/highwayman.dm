@@ -4,7 +4,6 @@
 	ai_controller = /datum/ai_controller/human_npc
 	faction = list(FACTION_BANDITS, FACTION_STATION)
 	ambushable = FALSE
-	dodgetime = 30
 	d_intent = INTENT_PARRY
 	blood_toll_bucket = STATS_KILLED_HIGHWAYMEN
 
@@ -46,7 +45,7 @@
 /mob/living/carbon/human/species/human/northern/highwayman/caster
 	MAP_LABEL("HWYMAN - MAGE")
 	npc_archetype = /datum/npc_archetype/highwayman/caster/mixed
-	threat_point = THREAT_DANGEROUS
+	threat_point = THREAT_HIGH + THREAT_CASTER_PREMIUM
 	ambush_faction = "bandits"
 
 /mob/living/carbon/human/species/human/northern/highwayman/caster/pyromancer
@@ -76,7 +75,7 @@
 /mob/living/carbon/human/species/human/northern/highwayman/caster/magister
 	MAP_LABEL("HWYMAN - MAGSTR")
 	npc_archetype = /datum/npc_archetype/highwayman/caster/magister
-	threat_point = THREAT_DEADLY
+	threat_point = THREAT_DANGEROUS_PLUS + THREAT_CASTER_PREMIUM
 
 /mob/living/carbon/human/species/human/northern/highwayman/caster/boss
 	MAP_LABEL("HWYBOSS - MAGE")
@@ -116,7 +115,7 @@
 /mob/living/carbon/human/species/human/northern/highwayman/spellblade
 	MAP_LABEL("HWYMAN - SPBLD")
 	npc_archetype = /datum/npc_archetype/highwayman/spellblade/mixed
-	threat_point = THREAT_DANGEROUS + THREAT_SPELLBLADE_PREMIUM
+	threat_point = THREAT_TOUGH + THREAT_CASTER_PREMIUM + THREAT_SPELLBLADE_PREMIUM
 	ambush_faction = "bandits"
 
 /mob/living/carbon/human/species/human/northern/highwayman/spellblade/blade
@@ -137,8 +136,8 @@
 
 /mob/living/carbon/human/species/human/northern/highwayman/spellblade/champion
 	MAP_LABEL("HWYMAN - CHAMP")
-	npc_archetype = /datum/npc_archetype/highwayman/spellblade/champion
-	threat_point = THREAT_DEADLY + THREAT_SPELLBLADE_PREMIUM
+	npc_archetype = /datum/npc_archetype/highwayman/spellblade/champion/mixed
+	threat_point = THREAT_DANGEROUS + THREAT_CASTER_PREMIUM + THREAT_SPELLBLADE_PREMIUM
 
 /mob/living/carbon/human/species/human/northern/highwayman/spellblade/boss
 	MAP_LABEL("HWYBOSS - SPBLD")

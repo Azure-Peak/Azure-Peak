@@ -25,6 +25,10 @@ GLOBAL_LIST_EMPTY(last_words)
 		spawn_gibs(no_bodyparts)
 	qdel(src)
 
+/mob/living/proc/gib_without_throwing()
+	spill_organs(no_bodyparts = TRUE, throw_organs = FALSE)
+	gib(no_brain = TRUE, no_organs = TRUE, no_bodyparts = TRUE)
+
 /mob/living/proc/gib_animation()
 	return
 
@@ -35,7 +39,7 @@ GLOBAL_LIST_EMPTY(last_words)
 	for(var/obj/item/embedded_item as anything in simple_embedded_objects)
 		simple_remove_embedded_object(embedded_item)
 
-/mob/living/proc/spill_organs()
+/mob/living/proc/spill_organs(no_brain, no_organs, no_bodyparts, throw_organs = TRUE)
 	return
 
 /mob/living/proc/spread_bodyparts()
@@ -196,7 +200,7 @@ GLOBAL_LIST_EMPTY(last_words)
 		gib()
 		return TRUE
 
-	if(client && !HAS_TRAIT(src, TRAIT_CONTRACT_SPAWNED) && !gibbed)
+	if(client && !HAS_TRAIT(src, TRAIT_CONTRACT_SPAWNED) && !gibbed && !in_notorious_fight())
 		if(!mind?.has_antag_datum(/datum/antagonist/skeleton) && !HAS_TRAIT(src, TRAIT_SECONDLIFE) && !HAS_TRAIT(src, TRAIT_IWASROTCURED) && !HAS_TRAIT(src, TRAIT_UNFORGIVABLE))
 			for(var/mob/living/player in GLOB.player_list)
 				if(player.stat == DEAD)

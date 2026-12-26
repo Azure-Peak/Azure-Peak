@@ -203,7 +203,7 @@
 			qdel(src)
 		return
 
-	var/wet = SSParticleWeather.runningWeather?.running && SSParticleWeather.runningWeather.target_trait == PARTICLEWEATHER_RAIN && location.outdoor_effect && !location.outdoor_effect.weatherproof
+	var/wet = SSweather.runningWeather?.running && SSweather.runningWeather.target_trait == WEATHER_RAIN && location.outdoor_effect && !location.outdoor_effect.weatherproof
 	fuel -= (wet ? firelevel * 2 : firelevel) * FIRE_STEP * BURN_RATE
 	if(fuel <= 0)
 		qdel(src)

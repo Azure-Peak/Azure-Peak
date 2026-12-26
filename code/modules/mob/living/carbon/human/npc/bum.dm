@@ -5,7 +5,6 @@
 	d_intent = INTENT_PARRY
 	faction = list(FACTION_BUMS, FACTION_STATION)
 	ambushable = FALSE
-	dodgetime = 30
 
 /mob/living/carbon/human/species/human/northern/bum/ambush
 

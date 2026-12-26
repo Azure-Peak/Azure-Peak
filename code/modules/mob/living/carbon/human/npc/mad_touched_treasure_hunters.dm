@@ -9,7 +9,6 @@
 	d_intent = INTENT_PARRY
 	faction = list(FACTION_MADMEN, FACTION_BANDITS) // Avoid them hitting bandits in dungeon
 	ambushable = FALSE
-	dodgetime = 15
 	npc_archetype = /datum/npc_archetype/mad_touched/hunter
 
 /mob/living/carbon/human/species/human/northern/mad_touched_treasure_hunter/ambush

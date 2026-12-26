@@ -53,7 +53,7 @@ GLOBAL_LIST_INIT(poll_ignore_desc, list(
 	POLL_IGNORE_NECROMANCER_SKELETON = "Necromancer Skeleton",
 	POLL_IGNORE_MAGE_SUMMON = "Mage Summon",
 	POLL_IGNORE_VL_SERVANT = "Vampire Summon",
-	POLL_IGNORE_NOTORIOUS_BOUNTY = "Notorious Bounty Target",
+	POLL_IGNORE_NOTORIOUS_BOUNTY = "Notorious or Infamous Bounty Target"
 	POLL_IGNORE_DUNGEON_BOSS = "Dungeon Boss"
 ))
 GLOBAL_LIST_INIT(poll_ignore, init_poll_ignore())

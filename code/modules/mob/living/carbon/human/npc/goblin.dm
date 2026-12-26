@@ -10,7 +10,6 @@
 	blood_toll_bucket = STATS_KILLED_GOBLINS
 	bodyparts = list(/obj/item/bodypart/chest/goblin, /obj/item/bodypart/head/goblin, /obj/item/bodypart/l_arm/goblin,
 					/obj/item/bodypart/r_arm/goblin, /obj/item/bodypart/r_leg/goblin, /obj/item/bodypart/l_leg/goblin)
-	rot_type = /datum/component/rot/corpse/goblin
 	ambushable = FALSE
 	base_intents = list(INTENT_HELP, INTENT_DISARM, INTENT_GRAB, /datum/intent/unarmed/claw)
 	a_intent = INTENT_HELP
@@ -19,7 +18,6 @@
 /mob/living/carbon/human/species/goblin/npc
 	MAP_LABEL("GOB")
 	ai_controller = /datum/ai_controller/human_npc
-	dodgetime = 30
 
 /mob/living/carbon/human/species/goblin/siege //Slightly smarter varient for players in seiges, meant to last longer than the regular horde's masses + can do specials to make it worth a midround threat
 	MAP_LABEL("GOB - SIEGE")
@@ -371,48 +369,6 @@
 	if(is_species(src, /datum/species/goblin/sea))
 		ADD_TRAIT(src, TRAIT_NOBREATH, TRAIT_GENERIC)
 	ADD_TRAIT(src, TRAIT_TOXIMMUNE, TRAIT_GENERIC)
-
-/datum/component/rot/corpse/goblin/process()
-	var/amt2add = 10 //1 second
-	var/time_elapsed = last_process ? (world.time - last_process)/10 : 1
-	if(last_process)
-		amt2add = ((world.time - last_process)/10) * amt2add
-	last_process = world.time
-	amount += amt2add
-	if(has_world_trait(/datum/world_trait/pestra_mercy))
-		amount -= 5 * time_elapsed
-	var/mob/living/carbon/C = parent
-	if(!C)
-		qdel(src)
-		return
-	if(C.stat != DEAD)
-		qdel(src)
-		return
-	var/should_update = FALSE
-	if(amount > 20 MINUTES)
-		for(var/obj/item/bodypart/B in C.bodyparts)
-			if(!B.skeletonized)
-				B.skeletonized = TRUE
-				should_update = TRUE
-	else if(amount > 12 MINUTES)
-		for(var/obj/item/bodypart/B in C.bodyparts)
-			if(!B.rotted)
-				B.rotted = TRUE
-				should_update = TRUE
-			if(B.rotted)
-				var/turf/open/T = C.loc
-				if(istype(T))
-					T.pollute_turf(/datum/pollutant/rot, 1)
-	if(should_update)
-		C.update_body()
-	if(amount > 20 MINUTES)
-		if(C.mind || C.last_mind || C.ckey)
-			qdel(src)
-			return
-		if(amount > 25 MINUTES)
-			qdel(src)
-			C.dust(drop_items = FALSE)
-
 
 //////////////////	OUTFITS	//////////////////
 /datum/outfit/job/roguetown/npc/goblin/pre_equip(mob/living/carbon/human/H)

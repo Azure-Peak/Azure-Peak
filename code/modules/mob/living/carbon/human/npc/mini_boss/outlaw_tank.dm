@@ -4,7 +4,6 @@
 	ai_controller = /datum/ai_controller/human_npc
 	faction = list(FACTION_DUNDEAD)
 	ambushable = FALSE
-	dodgetime = 40
 	d_intent = INTENT_PARRY
 	threat_point = THREAT_ELITE
 	boss_class = BOSS_CLASS_TANK

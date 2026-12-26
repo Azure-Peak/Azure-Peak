@@ -141,10 +141,10 @@
 			apply_frost_stack(L, 1)
 			var/actual_damage = SPELL_DMG(rand(5, tick_damage))
 			if(ishuman(L) && ishuman(caster))
-				if(arcyne_strike(caster, L, null, actual_damage, BODY_ZONE_CHEST, \
+				if(arcyne_strike(caster, L, null, actual_damage, caster.zone_selected || BODY_ZONE_CHEST, \
 					BCLASS_BURN, spell_name = "Frozen Mist", \
 					damage_type = BURN, \
-					skip_animation = TRUE, skip_message = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)
+					skip_animation = TRUE, skip_message = TRUE, spell_aim = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)
 					continue
 			else
 				L.adjustFireLoss(SPELL_DMG_VS(L, actual_damage))

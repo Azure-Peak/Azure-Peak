@@ -5,7 +5,6 @@
 	d_intent = INTENT_PARRY
 	faction = list(FACTION_NEUTRAL)
 	ambushable = FALSE
-	dodgetime = 25
 	var/loadout = "swordsman"
 	var/arcane_scale = 3
 	var/gear_tier = 1

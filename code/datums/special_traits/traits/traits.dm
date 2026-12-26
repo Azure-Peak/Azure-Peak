@@ -43,6 +43,7 @@
 
 /datum/special_trait/deadened/on_apply(mob/living/carbon/human/character, silent)
 	ADD_TRAIT(character, TRAIT_NOMOOD, "[type]")
+	ADD_TRAIT(character, TRAIT_DETACHED, "[type]")
 	ADD_TRAIT(character, TRAIT_CRITICAL_RESISTANCE, "[type]")
 
 /datum/special_trait/latentmagic

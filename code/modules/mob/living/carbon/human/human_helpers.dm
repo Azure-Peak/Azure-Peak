@@ -32,14 +32,17 @@
 	new_name = reject_bad_name(new_name, max_length = MAX_NAME_LEN)
 	if(!new_name)
 		return FALSE
+	update_known_name(new_name)
+	real_name = new_name
+	SStreasury?.rename_account(src, new_name)
+	return TRUE
+
+/mob/living/carbon/human/proc/update_known_name(new_name)
 	for(var/mob/living/carbon/human/H in GLOB.player_list)
 		var/datum/mind/M = H.mind
 		if(M && (real_name in M.known_people))
 			M.known_people[new_name] = M.known_people[real_name]
 			M.known_people.Remove(real_name)
-	real_name = new_name
-	SStreasury?.rename_account(src, new_name)
-	return TRUE
 
 /mob/living/carbon/human/restrained(ignore_grab = TRUE)
 	. = ((wear_armor && wear_armor.breakouttime) || ..())
@@ -141,7 +144,7 @@
 		if("werewolf")
 			return H.mind.has_antag_datum(/datum/antagonist/werewolf)
 		if("wretch")
-			return H.mind.has_antag_datum(/datum/antagonist/wretch) || H.mind.assigned_role == "Wretch" || H.job == "Wretch"
+			return H.mind.has_antag_datum(/datum/antagonist/wretch) || H.mind.assigned_role == "Wretch" || H.job == "Wretch" || H.mind.has_antag_datum(/datum/antagonist/gnoll)
 	return FALSE
 
 /// Checks remote Secret access.
@@ -203,7 +206,7 @@
 /mob/living/carbon/human/proc/can_access_secret_on_examine(mob/viewer, secret_type)
 	if(!secrets?[secret_type])
 		return FALSE
-	if(secret_type == "assassin" || secret_type == "dreamwalker" || secret_type == "gnoll")
+	if(secret_type == "assassin" || secret_type == "dreamwalker")
 		return can_access_secret_remotely(viewer, secret_type)
 	return is_secret_audience(viewer, secret_type)
 

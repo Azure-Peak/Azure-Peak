@@ -69,16 +69,14 @@
 
 	. = ..()
 
-/obj/structure/spike_pit/attackby(obj/item/I, mob/user, params)
-
-	if(istype(I, /obj/item/rogueweapon/shovel))
-		playsound(loc,'sound/items/dig_shovel.ogg', 100, TRUE)
-		to_chat(user, span_info("I start covering up \the [name]..."))
-		if(do_after(user, 5 SECONDS, src))
-			playsound(loc,'sound/items/empty_shovel.ogg', 100, TRUE)
-			qdel(src)
-			return
-	. = ..()
+/obj/structure/spike_pit/shovel_act(mob/living/user, obj/item/I)
+	..()
+	playsound(loc,'sound/items/dig_shovel.ogg', 100, TRUE)
+	to_chat(user, span_info("I start covering up \the [name]..."))
+	if(do_after(user, 5 SECONDS, src))
+		playsound(loc,'sound/items/empty_shovel.ogg', 100, TRUE)
+		qdel(src)
+	return TRUE
 
 /obj/structure/spike_pit/attack_hand(mob/user)
 	if(has_buckled_mobs())

@@ -23,6 +23,7 @@
 	associated_skill = /datum/skill/misc/music
 
 	var/datum/status_effect/song_effect = null
+	var/min_bard_tier = BARD_T1
 
 /// Check if user is holding an instrument in either hand
 /datum/action/cooldown/spell/song/proc/has_instrument(mob/living/carbon/human/user)

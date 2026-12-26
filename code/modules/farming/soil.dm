@@ -134,16 +134,16 @@ GLOBAL_LIST_EMPTY(soil_list)
 		return TRUE
 	return FALSE
 
-/obj/structure/soil/proc/try_handle_uprooting(obj/item/attacking_item, mob/user, params)
-	if(istype(attacking_item, /obj/item/rogueweapon/shovel))
-		to_chat(user, span_notice("I begin to uproot the crop..."))
+/obj/structure/soil/shovel_act(mob/living/user, obj/item/I)
+	..()
+	user.changeNext_move(CLICK_CD_FAST)
+	to_chat(user, span_notice("I begin to uproot the crop..."))
+	playsound(src,'sound/items/dig_shovel.ogg', 100, TRUE)
+	if(do_after(user, get_farming_do_time(user, 4 SECONDS), target = src))
+		to_chat(user, span_notice("I uproot the crop."))
 		playsound(src,'sound/items/dig_shovel.ogg', 100, TRUE)
-		if(do_after(user, get_farming_do_time(user, 4 SECONDS), target = src))
-			to_chat(user, span_notice("I uproot the crop."))
-			playsound(src,'sound/items/dig_shovel.ogg', 100, TRUE)
-			uproot()
-		return TRUE
-	return FALSE
+		uproot()
+	return TRUE
 
 /obj/structure/soil/proc/try_handle_tilling(obj/item/attacking_item, mob/user, params)
 	if(istype(attacking_item, /obj/item/rogueweapon/hoe))
@@ -238,7 +238,7 @@ GLOBAL_LIST_EMPTY(soil_list)
 /obj/structure/soil/proc/try_handle_flatten(obj/item/attacking_item, mob/user, params)
 	if(plant)
 		return FALSE
-	if(istype(attacking_item, /obj/item/rogueweapon/shovel))
+	if(attacking_item?.GetComponent(/datum/component/spade) && user.used_intent?.tool_behaviour == TOOL_SHOVEL)
 		to_chat(user, span_notice("I begin flattening the soil with \the [attacking_item]..."))
 		playsound(src,'sound/items/dig_shovel.ogg', 100, TRUE)
 		if(do_after(user, get_farming_do_time(user, 3 SECONDS), target = src))
@@ -282,8 +282,6 @@ GLOBAL_LIST_EMPTY(soil_list)
 /obj/structure/soil/attackby(obj/item/attacking_item, mob/user, params)
 	user.changeNext_move(CLICK_CD_FAST)
 	if(try_handle_seed_planting(attacking_item, user, params))
-		return
-	if(try_handle_uprooting(attacking_item, user, params))
 		return
 	if(try_handle_tilling(attacking_item, user, params))
 		return
@@ -439,7 +437,7 @@ GLOBAL_LIST_EMPTY(soil_list)
 		needs_icon_update = FALSE
 
 /obj/structure/soil/weather_act_on(weather_trait, severity)
-	if(weather_trait != PARTICLEWEATHER_RAIN)
+	if(weather_trait != WEATHER_RAIN)
 		return
 	adjust_water(min(5, severity / 4))
 

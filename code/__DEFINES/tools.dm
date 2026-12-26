@@ -24,6 +24,10 @@
 #define TOOL_IMPROVISED_HEMOSTAT "improvised_hemostat"
 #define TOOL_IMPROVISED_SAW	"improvsaw"
 
+#define SCOOP_MODE_HOLE 1
+#define SCOOP_MODE_SOLIDS 2
+#define SCOOP_MODE_BAIT 3
+
 // If delay between the start and the end of tool operation is less than MIN_TOOL_SOUND_DELAY,
 // tool sound is only played when op is started. If not, it's played twice.
 #define MIN_TOOL_SOUND_DELAY 20
