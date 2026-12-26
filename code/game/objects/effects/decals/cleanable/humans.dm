@@ -87,7 +87,7 @@
 	return ..()
 
 /obj/effect/decal/cleanable/blood/weather_act_on(weather_trait, severity)
-	if(weather_trait != PARTICLEWEATHER_RAIN)
+	if(weather_trait != WEATHER_RAIN)
 		return
 	qdel(src)
 
@@ -200,7 +200,7 @@
 	return ..()
 
 /obj/effect/decal/cleanable/trail_holder/weather_act_on(weather_trait, severity)
-	if(weather_trait != PARTICLEWEATHER_RAIN)
+	if(weather_trait != WEATHER_RAIN)
 		return
 	qdel(src)
 

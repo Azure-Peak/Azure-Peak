@@ -223,7 +223,7 @@
 		turn_off()
 
 /obj/item/flashlight/flare/torch/weather_act_on(weather_trait, severity)
-	if(weather_trait != PARTICLEWEATHER_RAIN)
+	if(weather_trait != WEATHER_RAIN)
 		return
 	if(weather_resistant)
 		return

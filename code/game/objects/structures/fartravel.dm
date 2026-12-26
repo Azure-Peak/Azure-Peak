@@ -62,6 +62,9 @@
 		for(var/atom/movable/content as anything in contents)
 			content_names += content.name
 		dat += " [content_names.Join(", ")]."
+	if(SSticker.rulermob == src)
+		close_ducal_court(SSjob.GetJob("Consort"), SSjob.GetJob("Suitor"))
+		SSticker.rulermob = null
 	if(mind)
 		release_far_travel_job()
 		mind.unknow_all_people()
@@ -75,8 +78,6 @@
 	for(var/mob/living/carbon/human/hag in GLOB.active_hags)
 		var/datum/component/hag_curio_tracker/HCT = hag.GetComponent(/datum/component/hag_curio_tracker)
 		HCT.boon_registry -= real_name
-	if(SSticker.rulermob == src)
-		SSticker.rulermob = null
 	if(SSticker.regentmob == src)
 		SSticker.regentmob = null
 	GLOB.chosen_names -= real_name

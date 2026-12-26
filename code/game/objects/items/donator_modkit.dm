@@ -414,14 +414,14 @@
 	target_items = list(
 		/obj/item/rogueweapon/sword/long
 	)
-	result_item = /obj/item/rogueweapon/donator_longsword
+	result_item = /obj/item/rogueweapon/example/donator_longsword
 
 /obj/item/enchantingkit/weapon/donator_imbuedlongsword
 	name = "'Imbued Longsword' morphing elixir"
 	target_items = list(
 		/obj/item/rogueweapon/sword/long
 	)
-	result_item = /obj/item/rogueweapon/donator_imbuedlongsword
+	result_item = /obj/item/rogueweapon/example/donator_imbuedlongsword
 
 /obj/item/enchantingkit/jadehalfmask
 	name = "'Jade Halfmask' morphing elixir"
@@ -1550,6 +1550,14 @@
 		/obj/item/rogueweapon/greataxe
 	)
 	result_item = /obj/item/rogueweapon/example/kadeguandao
+
+/obj/item/enchantingkit/kadedruid
+	name = "'Cropped druidic armor' morphing elixir"
+	desc = "A small container of special morphing dust, perfect to make a specific item. It can be used to alter the appearance of A druid's armor."
+	target_items = list(
+		/obj/item/clothing/suit/roguetown/armor/leather/druid
+	)
+	result_item = /obj/item/clothing/suit/roguetown/armor/leather/druid/kade
 
 /obj/item/enchantingkit/weapon/kadedao
 	name = "'Spring Cometh' morphing elixr"
