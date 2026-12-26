@@ -485,3 +485,30 @@
 	verbage = "chars"
 	craftdiff = 0
 	time = 10 SECONDS
+
+/datum/crafting_recipe/roguetown/survival/canvas
+	display_category = ITEM_CAT_TOOLS_SUNDRIES
+	name = "Canvas"
+	result = /obj/item/canvas
+	reqs =	list(/obj/item/grown/log/tree/stick = 1,
+				/obj/item/paper = 1)
+	craftdiff = 1
+
+/datum/crafting_recipe/roguetown/survival/paint_palette
+	display_category = ITEM_CAT_TOOLS_SUNDRIES
+	name = "paint palette"
+	result = /obj/item/paint_palette
+	reqs =	list(/obj/item/grown/log/tree/small = 1,
+				/obj/item/reagent_containers/food/snacks/tallow = 2)
+	craftdiff = 1
+
+/datum/crafting_recipe/roguetown/survival/paint_brush
+	name = "paint brush"
+	display_category = ITEM_CAT_TOOLS_SUNDRIES
+	result = /obj/item/paint_brush
+	reqs = list(
+		/obj/item/grown/log/tree/stick = 1,
+		/obj/item/natural/fur = 1
+		)
+	craftdiff = 1
+	subtype_reqs = TRUE

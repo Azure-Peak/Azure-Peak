@@ -2085,3 +2085,11 @@
 		/obj/item/grown/log/tree/stick = 1,
 		/obj/item/natural/cloth = 1
 	)
+
+/datum/crafting_recipe/roguetown/structure/easel
+	name = "easel"
+	category = "Misc"
+	result = /obj/structure/easel
+	reqs = list(/obj/item/natural/wood/plank = 2)
+	verbage_simple = "construct"
+	verbage = "constructs"
