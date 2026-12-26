@@ -168,12 +168,19 @@ SUBSYSTEM_DEF(regionthreat)
 /datum/controller/subsystem/regionthreat/fire(resumed)
 	var/player_count = (SSeconomy && SSeconomy.simulated_player_scalar > 0) ? SSeconomy.simulated_player_scalar : GLOB.player_list.len
 	var/ishighpop = player_count >= LOWPOP_THRESHOLD
+	var/growth_mult = get_threat_growth_pct() / 100
 	for(var/T in threat_regions)
 		var/datum/threat_region/TR = T
 		if(ishighpop)
-			TR.increase_latent_ambush(TR.highpop_tick)
+			TR.increase_latent_ambush(TR.highpop_tick * growth_mult)
 		else
-			TR.increase_latent_ambush(TR.lowpop_tick)
+			TR.increase_latent_ambush(TR.lowpop_tick * growth_mult)
+
+/datum/controller/subsystem/regionthreat/proc/get_threat_growth_pct()
+	if(!SStreasury.find_jawbank_for_fund_id("crown"))
+		return 100
+	var/artifact_count = length(get_vault_artifacts("crown"))
+	return max(THREAT_GROWTH_BASE_PCT - artifact_count * THREAT_GROWTH_ARTIFACT_CUT_PCT, THREAT_GROWTH_MIN_PCT)
 
 /datum/controller/subsystem/regionthreat/proc/get_region(region_name)
 	for(var/T in threat_regions)

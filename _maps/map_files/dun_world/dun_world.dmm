@@ -52330,6 +52330,7 @@
 /area/rogue/outdoors/exposed/magiciantower)
 "iMT" = (
 /obj/structure/rack/rogue/shelf/biggest,
+/obj/effect/spawner/lootdrop/artifact/utility,
 /obj/structure/fluff/walldeco/painting/flower{
 	pixel_x = 32
 	},
@@ -74862,6 +74863,11 @@
 /obj/structure/curtain/magenta,
 /turf/open/floor/rogue/concrete,
 /area/rogue/indoors/shelter/woods)
+"muA" = (
+/obj/item/roguebin/water,
+/obj/structure/roguemachine/headeater/treasureseeker/keep,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/indoors/town/steward)
 "muB" = (
 /turf/open/floor/rogue/ruinedwood/herringbone,
 /area/rogue/indoors/town/magician)
@@ -125273,6 +125279,7 @@
 /area/rogue/indoors/town)
 "uJK" = (
 /obj/structure/rack/rogue/shelf/biggest,
+/obj/effect/spawner/lootdrop/artifact/utility,
 /obj/structure/fluff/walldeco/painting/dawn{
 	pixel_x = -32
 	},
@@ -307980,7 +307987,7 @@ xqO
 xqO
 acQ
 fIQ
-jPl
+muA
 qLE
 qLE
 qLE

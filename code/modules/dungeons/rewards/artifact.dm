@@ -33,28 +33,32 @@
 	override[EXAMINE_POSITION_NAME] = "<font color='[name_color]'>[relic.name]</font>"
 	return COMPONENT_EXNAME_CHANGED
 
-/proc/get_vault_artifacts(area_type)
+/proc/get_vault_turfs(fund_id)
 	. = list()
-	var/area/vault = GLOB.areas_by_type[area_type]
-	if(!vault)
+	var/obj/structure/roguemachine/vaultbank/jawbank = SStreasury.find_jawbank_for_fund_id(fund_id)
+	if(!jawbank)
 		return
-	var/list/counted_types = list()
-	for(var/obj/thing in vault)
-		var/list/candidates = list(thing)
-		if(istype(thing, /obj/structure/closet))
-			candidates += thing.contents
-		for(var/obj/candidate in candidates)
-			if(!HAS_TRAIT(candidate, TRAIT_RELIC) || (candidate.type in counted_types))
-				continue
-			counted_types += candidate.type
-			. += candidate
+	for(var/turf/nearby in RANGE_TURFS(VAULT_JAWBANK_RANGE, jawbank))
+		if(istype(nearby.loc, jawbank.vault_area))
+			. += nearby
 
-/proc/get_vault_floors(area_type)
+/proc/get_vault_artifacts(fund_id)
 	. = list()
-	var/area/vault = GLOB.areas_by_type[area_type]
-	if(!vault)
-		return
-	for(var/turf/open/floor/vault_floor in vault)
+	var/list/counted_types = list()
+	for(var/turf/vault_turf as anything in get_vault_turfs(fund_id))
+		for(var/obj/thing in vault_turf)
+			var/list/candidates = list(thing)
+			if(istype(thing, /obj/structure/closet))
+				candidates += thing.contents
+			for(var/obj/candidate in candidates)
+				if(!HAS_TRAIT(candidate, TRAIT_RELIC) || (candidate.type in counted_types))
+					continue
+				counted_types += candidate.type
+				. += candidate
+
+/proc/get_vault_floors(fund_id)
+	. = list()
+	for(var/turf/open/floor/vault_floor in get_vault_turfs(fund_id))
 		if(locate(/obj/structure/roguemachine) in vault_floor)
 			continue
 		. += vault_floor

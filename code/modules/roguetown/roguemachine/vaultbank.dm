@@ -11,6 +11,7 @@
 	animate_dmg = TRUE
 	attacked_sound = list("sound/combat/hits/onmetal/metalimpact (1).ogg", "sound/combat/hits/onmetal/metalimpact (2).ogg")
 	var/datum/fund/linked_fund
+	var/vault_area = /area/rogue/indoors/town/vault
 	COOLDOWN_DECLARE(patronage_writ_cooldown)
 	var/fund_warned = FALSE
 	var/alert_jobs = list("Grand Duke", "Steward", "Clerk")
@@ -818,6 +819,7 @@
 	desc = "A biomechanical obelisk that secures the takings of the Azurian Bathhouse. Throttle it with a strike to spill that which is rightfully yours."
 	alert_jobs = list("Bathmaster", "Bathhouse Attendant")
 	alert_location = "the Bathhouse"
+	vault_area = /area/rogue/outdoors/exposed/bath/vault
 	bash_floor = 500
 	lump_payout = 100
 	allowance_groups = list(ALLOWANCE_GROUP_WORKER = "Workers", ALLOWANCE_GROUP_AGENT = "Agents")

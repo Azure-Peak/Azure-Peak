@@ -150,15 +150,21 @@ SUBSYSTEM_DEF(treasury)
 			if(!initial_payment_done)
 				initial_payment_done = TRUE
 				distribute_daily_payments()
-		var/area/A = GLOB.areas_by_type[/area/rogue/indoors/town/vault]
-		for(var/obj/structure/roguemachine/vaultbank/VB in A)
-			if(istype(VB))
-				VB.update_icon()
+			tick_keep_vault_income()
+		var/obj/structure/roguemachine/vaultbank/jawbank = find_jawbank_for_fund_id("crown")
+		jawbank?.update_icon()
 
 	if(ledger_closed_day < GLOB.dayspassed - 1)
 		// Value the stockpile before the totals are frozen so the day closes with it included.
 		revalue_stockpile_inventory()
 		close_books_through(GLOB.dayspassed - 1)
+
+/datum/controller/subsystem/treasury/proc/tick_keep_vault_income()
+	if(!discretionary_fund)
+		return
+	var/income = length(get_vault_artifacts("crown")) * KEEP_VAULT_ARTIFACT_PAY
+	if(income > 0)
+		mint(discretionary_fund, income, "Keep Vault", null, LEDGER_CROWN_REV_OTHER)
 
 /datum/controller/subsystem/treasury/proc/tick_rural_tax()
 	if(!discretionary_fund)

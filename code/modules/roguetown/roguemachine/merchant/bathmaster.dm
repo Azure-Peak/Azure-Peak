@@ -428,7 +428,7 @@ SUBSYSTEM_DEF(BMtreasury)
 		hoard_log.Cut(BM_HOARD_LOG_MAX + 1)
 
 /datum/controller/subsystem/BMtreasury/proc/get_vault_income()
-	return length(get_vault_artifacts(/area/rogue/outdoors/exposed/bath/vault)) * BATHHOUSE_VAULT_ARTIFACT_PAY
+	return length(get_vault_artifacts("bathhouse")) * BATHHOUSE_VAULT_ARTIFACT_PAY
 
 /datum/controller/subsystem/BMtreasury/fire()
 	if(!(world.time > next_treasury_check)) // Skip this fire if it's not time for another check.
