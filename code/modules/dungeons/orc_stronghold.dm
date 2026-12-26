@@ -24,6 +24,9 @@
 	faction_id = QUEST_FACTION_GRONNMAN
 	completion_pool = list(
 		/obj/item/rogueweapon/greataxe/steel/doublehead/dungeon_unique = 1,
+		/obj/item/ammo_casing/caseless/rogue/javelin/steel/returning = 1,
+		/obj/item/rogueweapon/stoneaxe/hurlbat/returning = 1,
+		/obj/item/rogueweapon/halberd/champion = 1,
 	)
 
 /obj/structure/winch/boss/orc_stronghold

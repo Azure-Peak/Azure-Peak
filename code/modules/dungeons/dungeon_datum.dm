@@ -393,6 +393,9 @@
 	var/list/global_utilities = GLOB.dungeon_global_utilities.Copy()
 	var/list/faction_pool = occupier?.completion_pool?.Copy()
 	var/has_faction_reward = length(faction_pool)
+	if(has_faction_reward)
+		global_gear -= faction_pool
+		global_utilities -= faction_pool
 	for(var/i in 1 to 1 + extra_rolls)
 		add_reward(length(faction_pool) ? take_reward(faction_pool) : take_global_reward(global_gear, global_utilities))
 	if(has_faction_reward && prob(DUNGEON_GLOBAL_LOOT_CHANCE))

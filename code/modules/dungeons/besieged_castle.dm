@@ -21,6 +21,10 @@
 	)
 	completion_pool = list(
 		/obj/item/rogueweapon/greatsword/grenz/flamberge/paalloy/exarch = 1,
+		/obj/item/rogueweapon/greatsword/grenz/champion = 1,
+		/obj/item/rogueweapon/halberd/champion = 1,
+		/obj/item/rogueweapon/mace/maul/grand/siege_hammer = 1,
+		/obj/item/gun/ballistic/revolver/grenadelauncher/bow/longbow/fifteen_stones = 1,
 	)
 
 /datum/map_template/dungeon_layout/besieged_castle

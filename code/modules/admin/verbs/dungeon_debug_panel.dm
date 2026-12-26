@@ -39,6 +39,7 @@ GLOBAL_DATUM_INIT(dungeon_debug_panel, /datum/dungeon_debug_panel, new)
 			"name" = dungeon.name,
 			"state" = dungeon.state,
 			"placed" = !!dungeon.boss_spawn,
+			"instanced" = !!length(dungeon.layouts),
 			"active" = dungeon.active,
 			"reoccupy_in" = dungeon.reoccupy_timer ? round(timeleft(dungeon.reoccupy_timer) / (1 SECONDS)) : null,
 			"reoccupy_pending" = dungeon.reoccupy_pending,
