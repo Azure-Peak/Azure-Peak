@@ -1,4 +1,0 @@
-author: "cartmeow"
-delete-after: True
-changes:
-  - bugfix: "you can no longer deflect objects/weapons thrown from outside your vision cone"
