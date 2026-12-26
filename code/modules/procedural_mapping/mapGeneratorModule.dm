@@ -22,22 +22,31 @@
 
 //Generates its spawnable atoms and turfs
 /datum/mapGeneratorModule/proc/generate()
+	SHOULD_NOT_SLEEP(TRUE)
 	if(!mother)
 		return
 	excluded_turfs = typecacheof(excluded_turfs)
 	allowed_turfs = typecacheof(allowed_turfs)
 	allowed_areas = typecacheof(allowed_areas, only_root_path = !include_subtypes)
 	var/list/map = mother.map
-	for(var/turf/T in map)
+	var/list/turfs_wanted = length(allowed_turfs) ? allowed_turfs : null
+	var/list/turfs_unwanted = length(excluded_turfs) ? excluded_turfs : null
+	var/list/areas_wanted = length(allowed_areas) ? allowed_areas : null
+	for(var/turf/T as anything in map)
+		var/turf_type = T.type
+		if(turfs_wanted && !turfs_wanted[turf_type])
+			continue
+		if(turfs_unwanted && turfs_unwanted[turf_type])
+			continue
+		if(areas_wanted && !areas_wanted[T.loc.type])
+			continue
 		place(T)
-		CHECK_TICK
 
 
 //Place a spawnable atom or turf on this turf
 /datum/mapGeneratorModule/proc/place(turf/T)
-	if(!T)
-		return 0
-	var/clustering = 0
+	SHOULD_NOT_SLEEP(TRUE)
+	var/clustering = FALSE
 	var/skipLoopIteration = FALSE
 
 	if(excluded_turfs[T.type])
@@ -46,30 +55,29 @@
 	if(allowed_turfs.len && !allowed_turfs[T.type])
 		return
 
-	if(allowed_areas.len)
-		var/area/A = get_area(T)
-		if(!allowed_areas[A.type])
-			return
+	if(allowed_areas.len && !allowed_areas[T.loc.type])
+		return
 
+	var/list/spawnableTurfs = src.spawnableTurfs
+	var/list/spawnableAtoms = src.spawnableAtoms
+	var/cluster_same_turfs = clusterCheckFlags & CLUSTER_CHECK_SAME_TURFS
+	var/cluster_diff_turfs = clusterCheckFlags & CLUSTER_CHECK_DIFFERENT_TURFS
 	//Turfs don't care whether atoms can be placed here
 	for(var/turfPath in spawnableTurfs)
+		if(!prob(spawnableTurfs[turfPath]))
+			continue
 
 		//Clustering!
 		if(clusterMax && clusterMin)
 
 			//You're the same as me? I hate you I'm going home
-			if(clusterCheckFlags & CLUSTER_CHECK_SAME_TURFS)
+			if(cluster_same_turfs)
 				clustering = rand(clusterMin,clusterMax)
-				for(var/turf/F as anything in RANGE_TURFS(clustering,T))
-					if(istype(F,turfPath))
-						skipLoopIteration = TRUE
-						break
-				if(skipLoopIteration)
-					skipLoopIteration = FALSE
+				if(locate(turfPath) in RANGE_TURFS(clustering,T))
 					continue
 
 			//You're DIFFERENT to me? I hate you I'm going home
-			if(clusterCheckFlags & CLUSTER_CHECK_DIFFERENT_TURFS)
+			if(cluster_diff_turfs)
 				clustering = rand(clusterMin,clusterMax)
 				for(var/turf/F as anything in RANGE_TURFS(clustering,T))
 					if(!(istype(F,turfPath)))
@@ -80,20 +88,23 @@
 					continue
 
 		//Success!
-		if(prob(spawnableTurfs[turfPath]))
-			T.ChangeTurf(turfPath)
+		T.ChangeTurf(turfPath)
 
 
 	//Atoms DO care whether atoms can be placed here
-	if(checkPlaceAtom(T))
+	if(length(spawnableAtoms) && checkPlaceAtom(T))
+		var/cluster_same_atoms = clusterCheckFlags & CLUSTER_CHECK_SAME_ATOMS
+		var/cluster_diff_atoms = clusterCheckFlags & CLUSTER_CHECK_DIFFERENT_ATOMS
 
 		for(var/atomPath in spawnableAtoms)
+			if(!prob(spawnableAtoms[atomPath]))
+				continue
 
 			//Clustering!
 			if(clusterMax && clusterMin)
 
 				//You're the same as me? I hate you I'm going home
-				if(clusterCheckFlags & CLUSTER_CHECK_SAME_ATOMS)
+				if(cluster_same_atoms)
 					clustering = rand(clusterMin, clusterMax)
 					for(var/atom/movable/M in range(clustering,T))
 						if(istype(M,atomPath))
@@ -104,7 +115,7 @@
 						continue
 
 				//You're DIFFERENT from me? I hate you I'm going home
-				if(clusterCheckFlags & CLUSTER_CHECK_DIFFERENT_ATOMS)
+				if(cluster_diff_atoms)
 					clustering = rand(clusterMin, clusterMax)
 					for(var/atom/movable/M in range(clustering,T))
 						if(!(istype(M,atomPath)))
@@ -115,11 +126,10 @@
 						continue
 
 			//Success!
-			if(prob(spawnableAtoms[atomPath]))
-				//Don't let Forlorne vice characters spawn on top of a maneater
-				if(ispath(atomPath, /obj/structure/flora/roguegrass/maneater/real) && (locate(/obj/effect/landmark/forlorne) in T))
-					continue
-				new atomPath(T)
+			//Don't let Forlorne vice characters spawn on top of a maneater
+			if(ispath(atomPath, /obj/structure/flora/roguegrass/maneater/real) && (locate(/obj/effect/landmark/forlorne) in T))
+				continue
+			new atomPath(T)
 
 	. = 1
 
