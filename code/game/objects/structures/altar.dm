@@ -85,47 +85,50 @@ SUBSYSTEM_DEF(church_altar)
 	switch(threshold)
 		if(0)
 			return list("#9e9e9e", "#000000") // sad gray
-		if(1 to 30)
+		if(20 to 833)
 			return list("#c8724a", "#000000") // copper
-		if(60)
+		if(1042)
 			return list("#a8823e", "#000000") // bronze
-		if(100 to 225)
+		if(1250 to 1667)
 			return list("#bcc6d0", "#4e4e4e") // silver
-		if(325)
+		if(1875)
 			return list("#d8c790", "#4e4e4e") // silver turning gold
-		if(450 to 1350)
-			return list("#d4af37", "#9b9b9b") // gold
-		if(1700 to 8300)
-			return list("#ffd700", "#9b9b9b") // radiant gold
+		if(2083 to 2917)
+			return list("#d4af37", "#4e4e4e") // gold
+		if(3125 to 4792)
+			return list("#ffd700", "#4e4e4e") // radiant gold
 	return list(null, "#ffe679") // top tier
 
 /obj/structure/altar/proc/get_splendour() //list(mammon needed, appearance, divine presence)
 	var/static/list/tiers = list(
-		list(0, "A bare stone altar, with nothing to distinguish it. Perhaps the Ten await a reason to adorn it.", "It is quiet. No sign of divine favour can be felt here."),
-		list(1, "A small copper offering rests at its foot, the first mark of devotion.", "A faint warmth lingers around the offering."),
-		list(5, "Thin copper lines have appeared along the edges of its carvings.", "The stone feels ever so slightly warmer."),
-		list(15, "Small copper symbols of the Ten have been miraculously engraved along its sides.", "A faint sense of approval settles over the altar."),
-		list(30, "Copper ornaments now decorate its corners, bearing the first marks of sacred craftsmanship.", "A soft, distant hum resonates from its stone."),
-		list(60, "Polished bronze candleholders have been added to its sides, their bases adorned with holy motifs.", "Nearby candle flames burn a little steadier."),
-		list(100, "Silver inlays now trace the holy symbols carved upon its surface.", "The altar carries an air of quiet welcome."),
-		list(150, "Small silver runes of the Ten have been created among its ornaments.", "The effigies glimmer faintly, even without light."),
-		list(225, "An ornate silver relief depicting the Ten's divine order adorns its front.", "A pleasant scent of incense lingers around it."),
-		list(325, "Golden accents have begun appearing among the silver, forming intricate divine patterns.", "A gentle warmth spreads from the altar."),
-		list(450, "Gold now adorns its edges and carvings, with delicate depictions of the Ten's deeds.", "A soft golden radiance gathers around its base."),
-		list(600, "Elaborate golden reliefs of the Ten have been added to its sides, each depicting their divine works.", "You can almost hear the distant murmur of a congregation in prayer."),
-		list(800, "Golden filigree winds around its ornaments, joining the various holy symbols into a single work of art.", "The air shimmers faintly with sacred warmth."),
-		list(1050, "Small statues of the Ten now stand upon its corners, each crafted with remarkable detail.", "A feeling of reverence comes naturally to those who approach."),
-		list(1350, "Its sides are adorned with elaborate scenes of divine creation, each one worked in gold and silver.", "A distant choir seems to accompany the silence."),
-		list(1700, "Intricate depictions of the Ten's miracles now surround the altar, their figures sculpted with impossible precision.", "The carved figures seem almost alive beneath your gaze."),
-		list(2100, "A magnificent golden crest bearing the symbols of the Ten has been added above the altar.", "A gentle radiance spills across the surrounding ground."),
-		list(2600, "The altar is now accompanied by exquisite statues and ornaments, worthy of a royal cathedral.", "A deep, soothing hum resonates through the stone."),
-		list(3200, "Delicate golden sculptures have appeared throughout its decorations, depicting the Ten's divine works in astonishing detail.", "Tiny motes of golden light drift lazily around its ornaments."),
-		list(3900, "Every carving and ornament has become a masterpiece, depicting the Ten's glory in metals beyond mortal craftsmanship.", "Standing before it feels like having one's soul laid bare."),
-		list(4700, "A magnificent crown of golden craftsmanship now rests above it, shaped in the likeness of Astrata's radiant sun.", "Its golden ornaments shine with the warmth of the noon sun."),
-		list(5700, "The altar's decorations have become almost impossibly intricate, with sacred figures and symbols seemingly brought to life.", "The ground hums softly beneath your feet."),
-		list(6900, "A great halo of sculpted gold now hangs above the altar, adorned with the sacred emblems of the Ten.", "Whispers of ancient prayers seem to echo around it."),
-		list(8300, "No mortal artisan could recreate the divine craftsmanship now adorning the altar. Every ornament seems touched by a higher hand.", "The air feels sacred, as though the Ten themselves have drawn near."),
-		list(10000, "The altar remains, yet its every surface bears an overwhelming display of divine artistry, a testament to the generosity of the faithful and the favour of the Ten.", "The presence of the Ten is overwhelming. Their approval seems to radiate from every sacred ornament."),
+		list(0, "A bare stone altar, patient and unadorned, awaiting the first gesture of faith.", "The altar is only stone, and the air around it is still."),
+		list(20, "A single copper star has kindled within the stone, where a gift was received.", "The quiet around the altar seems ordinary, though it invites a second look."),
+		list(80, "Motes of copper light have settled into the altar, tracing a faint circle of blessing.", "For an instant the altar feels different, then it is only stone again."),
+		list(150, "A copper bloom has opened upon the face of the altar, its petals born of devotion.", "Something may have turned its notice to the altar. It is hard to say."),
+		list(208, "A band of sacred copper now embraces the base, sealed by no mortal hand.", "The silence is slightly deeper beside the altar than a few paces away."),
+		list(417, "Thin copper lines flow along the carvings like veins, awakening symbols long asleep.", "Voices tend to drop near the altar, without anyone deciding to lower them."),
+		list(625, "The ten holy sigils have surfaced in copper along the sides, each glowing in turn.", "The space around the altar no longer feels entirely empty."),
+		list(833, "Copper ornaments crown the corners, woven into being by faith made manifest.", "Something attends to the altar, faintly but steadily."),
+		list(1042, "Bronze candleholders have risen from the stone, their flames bowing as one.", "Those who pass the altar tend to pause, as if interrupting something."),
+		list(1250, "Silver light has poured into the holy symbols and stayed there, soft as moonrise.", "A presence lingers at the altar, and it does not fade when you look away."),
+		list(1458, "Runes of silver shimmer into being, spelling blessings in an elder tongue.", "Whatever dwells about the altar is plainly aware of those who approach."),
+		list(1667, "A silver relief of the divine order has revealed itself, as if it had always been within.", "The presence at the altar seems to be more than one, though none can be counted."),
+		list(1875, "Dawn-bright gold now threads through the silver, two lights in holy harmony.", "Attention pours toward the altar from somewhere very far above."),
+		list(2083, "Gold has blossomed along every edge, warm to the touch, as though the altar were glad of company.", "The air about the altar feels occupied. Few would call this an empty place."),
+		list(2292, "Golden reliefs have unfurled upon the sides, their holy figures leaning gently toward those who kneel.", "A solemn weight surrounds the altar and settles on all who come near."),
+		list(2500, "Golden filigree binds the ten sigils together, with room in the weave left for mortal hands.", "Idle talk dies before the altar. It feels unwise to speak carelessly here."),
+		list(2708, "Small statues have taken form, their faces turned not to the heavens, but to whoever draws near.", "The altar is watched over, from no direction in particular and from all of them."),
+		list(2917, "Scenes of creation turn slowly across the gold, and among them are small, humble hands offering gifts.", "The presence at the altar is constant, as plain as the air before a storm."),
+		list(3125, "Holy miracles surround the altar, each one seeming to have been wrought for someone dear.", "Beside the altar, mortal concerns seem very small."),
+		list(3333, "A golden crest of the Ten hovers above the altar, sheltering all who stand beneath it.", "The presence reaches beyond the altar, felt well before one draws close."),
+		list(3542, "Statues and ornaments worthy of a royal cathedral stand in holy radiance, yet the altar feels like home.", "Several vast wills bear upon the altar, distinct and unmistakable."),
+		list(3750, "Golden sculptures have budded across the altar, each a keepsake of a moment someone chose to give.", "The presence around the altar is dense enough to press upon the mind."),
+		list(3958, "Every carving is now a masterwork, lovingly finished, as one finishes a gift for a dear friend.", "Awe hangs over the altar, sharp enough to border on fear."),
+		list(4167, "A radiant golden crown rests above the altar, casting its light downward upon the faithful.", "Before the altar, knees want to bend whatever their owners intended."),
+		list(4375, "The sacred figures stir and make room among themselves, as a family does at the hearth.", "The attention fixed upon the altar is hard to endure for long."),
+		list(4583, "A great halo of gold hangs above, its ten emblems wheeling slowly, as if in embrace.", "Doubt cannot hold near the altar. The gods are close, and it is known."),
+		list(4792, "The stone is all but lost beneath divine handiwork, every ornament an answer to an act of faith.", "At the altar, the boundary between the world and the heavens is perilously thin."),
+		list(5000, "The altar stands transfigured in light and holy metal, giving back all that was poured into it.", "All Ten are present at the altar. No shape, no voice, only an immensity that fills the air."),
 	)
 	for(var/list/tier as anything in tiers)
 		if(tithed_mammon < tier[1])
