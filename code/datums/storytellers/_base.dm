@@ -72,12 +72,16 @@
 	// --- Gamemode preset configuration ---
 	/// Which vote pool this preset belongs to (GAMEMODE_POOL_*). Presets sharing a pool are excluded together the round after one wins.
 	var/preset_pool
-	/// If TRUE, a roundstart hard antag (Bandit/Lich/Werewolf/Vampire Lord) is guaranteed to roll (still needs pop >= HARD_ANTAG_MIN_POP).
+	/// If TRUE, one of main_villains always rolls at roundstart (still needs pop >= HARD_ANTAG_MIN_POP).
 	var/guaranteed_hard = FALSE
-	/// Whether the Dreamwalker roundstart event is allowed to roll under this preset.
+	/// Whether the midround Dreamwalker event is allowed to roll under this preset.
 	var/allow_dreamwalker = FALSE
-	/// Lite antag events this preset can roll at roundstart, event type -> most antags it spawns.
-	var/list/lite_antags
+	/// Villain and lite events the main roundstart roll can pick. Lite events only ever roll from here.
+	var/list/main_villains
+	/// Events of which one may be picked to roll alongside the main roundstart antag. Midround ones only roll if picked.
+	var/list/side_villains
+	/// Weight of the side villain roll picking nothing.
+	var/side_none = 10
 	/// Most Renegades the midround check hands out under this preset.
 	var/midround_renegades = 0
 	/// How many Hag slots this preset opens (0 or 1).

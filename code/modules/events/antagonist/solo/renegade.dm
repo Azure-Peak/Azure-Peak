@@ -37,12 +37,16 @@
 	storyteller_antag_flags = STORYTELLER_ANTAG_LITE
 	storyteller_pill_label = "Renegade"
 	storyteller_rumour_name = null
+	maximum_antags = 1
 	weight = 8
 
 /proc/renegade_midround()
 	var/datum/storyteller/preset = active_preset()
 	if(!preset?.midround_renegades || SSgamemode.halted_storyteller)
 		log_storyteller("Renegade midround check skipped under preset [preset?.name || "none"].")
+		return
+	if((/datum/round_event_control/antagonist/solo/renegade in preset.side_villains) && SSgamemode.side_pick != /datum/round_event_control/antagonist/solo/renegade)
+		log_storyteller("Renegade midround check skipped: Renegades were not the side villain.")
 		return
 	var/list/candidates = SSgamemode.get_candidates(ROLE_RENEGADE, ROLE_RENEGADE, FALSE, FALSE, TRUE, midround_antag_pref = TRUE, restricted_roles = RENEGADE_BLACKLISTED_ROLES)
 	for(var/mob/living/carbon/human/H in candidates)
