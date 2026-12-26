@@ -29,7 +29,9 @@
 		record.restore()
 	var/list/kept = layout_clutter.Copy()
 	for(var/datum/dungeon_layout_object/record as anything in layout_objects)
-		if(!record.fixed)
+		if(record.fixed)
+			record.reset_gate()
+		else
 			record.restore(area_types)
 		kept[record.object_ref] = TRUE
 	var/list/turfs = get_layout_turfs()
@@ -126,12 +128,14 @@
 	var/object_pixel_y
 	var/object_locked
 	var/was_lit
+	var/starts_open
 
 /datum/dungeon_layout_object/New(obj/mapped, fixed)
 	object_type = mapped.type
 	home = get_turf(mapped)
 	object_ref = WEAKREF(mapped)
 	src.fixed = fixed
+	starts_open = istype(mapped, /obj/structure/gate/preopen) || istype(mapped, /obj/structure/gate/bars/preopen)
 	object_name = mapped.name
 	object_desc = mapped.desc
 	object_dir = mapped.dir
@@ -147,6 +151,13 @@
 	else if(istype(mapped, /obj/machinery/light))
 		var/obj/machinery/light/light = mapped
 		was_lit = light.on
+
+/datum/dungeon_layout_object/proc/reset_gate()
+	var/obj/structure/gate/gate = object_ref.resolve()
+	if(!istype(gate) || gate.boss_gate)
+		return
+	gate.obj_integrity = gate.max_integrity
+	gate.set_gate_open(starts_open)
 
 /datum/dungeon_layout_object/proc/restore(list/area_types)
 	var/obj/current = object_ref.resolve()

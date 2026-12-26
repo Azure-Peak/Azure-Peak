@@ -168,6 +168,13 @@
 	dungeon.open_return()
 	return TRUE
 
+/obj/structure/fluff/traveltile/dungeon/pocket_exit/small
+	name = "portal"
+	desc = null
+	icon = 'icons/roguetown/misc/structure.dmi'
+	icon_state = "shitportal"
+	bound_width = 32
+
 /obj/structure/fluff/traveltile/dungeon/pocket_exit/graggar
 	name = "portal"
 	desc = null

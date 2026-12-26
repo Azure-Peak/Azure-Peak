@@ -76,6 +76,16 @@
 	ceiling_protected = TRUE
 	dungeon_area = TRUE
 
+/area/rogue/under/cave/besieged_castle
+	name = "Besieged Castle"
+	icon_state = "under"
+	first_time_text = "BESIEGED CASTLE"
+	droning_sound = 'sound/music/area/dungeon2.ogg'
+	droning_sound_dusk = null
+	droning_sound_night = null
+	ceiling_protected = TRUE
+	dungeon_area = TRUE
+
 /area/rogue/under/cave/menageriedungeon
 	name = "Menagerie"
 	loot_budget = LOOT_BUDGET_MENAGERIE

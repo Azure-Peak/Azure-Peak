@@ -353,6 +353,25 @@
 		/datum/npc_loadout/weapon/zizo_heavy,
 	)
 
+/datum/npc_archetype/skeleton/zizo_pyromancer
+	name = "Avantyne Skeleton Pyromancer"
+	threat_point = THREAT_ELITE_PLUS + THREAT_CASTER_PREMIUM
+	statpack = /datum/npc_statpack/caster/t4
+	stat_modifiers = list("constitution" = 4, "willpower" = 2)
+	tactics = NPC_TACTICS_TRAINED
+	ai_controller = /datum/ai_controller/human_npc/caster
+	patron = /datum/patron/inhumen/zizo
+	melee = SKILL_LEVEL_EXPERT
+	brawl = SKILL_LEVEL_EXPERT
+	magic = SKILL_LEVEL_EXPERT
+	armor_training = ARMOR_CLASS_HEAVY
+	loadouts = list(
+		/datum/npc_loadout/armor/luxplate/zizo_heavy,
+		/datum/npc_loadout/kit/zizo_skele_avantyne_flavor,
+		/datum/npc_loadout/kit/skeleton_tabard,
+		/datum/npc_loadout/kit/zizo_pyromancer,
+	)
+
 //caster skeletons
 
 /datum/npc_archetype/skeleton/caster
@@ -847,6 +866,14 @@
 		/datum/magic_aspect/cryomancy,
 	)
 	r_hand = /obj/item/rogueweapon/woodstaff/implement/amethyst
+
+/datum/npc_loadout/kit/zizo_pyromancer
+	magic_aspects = list(
+		/datum/magic_aspect/pyromancy,
+	)
+	spells = list(/datum/action/cooldown/spell/blink)
+	skills = list(/datum/skill/combat/staves = SKILL_LEVEL_EXPERT)
+	r_hand = /obj/item/rogueweapon/woodstaff/implement/grand
 
 /datum/npc_loadout/kit/caster_skele_pyromancer
 	magic_aspects = list(

@@ -442,3 +442,14 @@
 /mob/living/carbon/human/species/skeleton/unstrippable_npc/zizo_heavy/after_creation()
 	..()
 	AddComponent(/datum/component/npc_barks, /datum/npc_voice/skeleton/smart)
+
+/mob/living/carbon/human/species/skeleton/unstrippable_npc/zizo_pyromancer
+	MAP_LABEL("SKEL - ZIZO PYR")
+	threat_point = THREAT_ELITE_PLUS + THREAT_CASTER_PREMIUM
+	boss_class = BOSS_CLASS_PYROMANCER
+	skel_fragile = FALSE
+	npc_archetype = /datum/npc_archetype/skeleton/zizo_pyromancer
+
+/mob/living/carbon/human/species/skeleton/unstrippable_npc/zizo_pyromancer/after_creation()
+	..()
+	AddComponent(/datum/component/npc_barks, /datum/npc_voice/skeleton/smart)
