@@ -1,4 +1,5 @@
 /mob/living/carbon/human/species/human/northern/freifechter_fencer
+	MAP_LABEL("FREI - FENCER")
 	npc_tactics = NPC_TACTICS_ELITE
 	ai_controller = /datum/ai_controller/human_npc
 	faction = list(FACTION_DUNDEAD)
@@ -13,6 +14,7 @@
 	def_intent_change(INTENT_PARRY)
 
 /mob/living/carbon/human/species/human/northern/freifechter_lancer
+	MAP_LABEL("FREI - LANCER")
 	npc_tactics = NPC_TACTICS_ELITE
 	ai_controller = /datum/ai_controller/human_npc
 	faction = list(FACTION_DUNDEAD)
@@ -27,6 +29,7 @@
 	def_intent_change(INTENT_PARRY)
 
 /mob/living/carbon/human/species/human/northern/freifechter_sabrist
+	MAP_LABEL("FREI - SABRE")
 	npc_tactics = NPC_TACTICS_ELITE
 	ai_controller = /datum/ai_controller/human_npc
 	faction = list(FACTION_DUNDEAD)

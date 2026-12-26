@@ -11,6 +11,7 @@
 /mob/living/carbon/human/species/human/northern/militia/guard
 
 /mob/living/carbon/human/species/human/northern/militia/bowman
+	MAP_LABEL("MILITIA - ARC")
 	npc_archetype = /datum/npc_archetype/militia/bowman
 
 /mob/living/carbon/human/species/human/northern/militia/deserter
