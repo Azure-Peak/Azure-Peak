@@ -273,3 +273,8 @@
 
 	/// i hate this, AKA, grace window against wake/sleep spam
 	var/sleep_wake_timer
+
+	/// Offerings taken from the altar in the current theft window.
+	var/altar_theft_count = 0
+	/// world.time at which the theft count starts over.
+	var/altar_theft_window_end = 0

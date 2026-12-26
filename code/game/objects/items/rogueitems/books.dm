@@ -217,6 +217,7 @@
 			to_chat(user, span_warning("I don't understand these scribbly black lines."))
 			return
 		var/mob/living/to_bless = M
+		to_bless.remove_status_effect(/datum/status_effect/debuff/altar_thief) // you are FORGIVEN, ser
 		to_bless.apply_status_effect(/datum/status_effect/buff/blessed)
 		to_bless.add_stress(/datum/stressevent/blessed)
 		user.visible_message(span_notice("[user] blesses [M]."))

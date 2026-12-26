@@ -36,6 +36,17 @@
 	desc = "The Ten have accepted my offering. I am blessed."
 	icon_state = "stressvg"
 
+/// Marks a repeat altar thief on examine, thus making them valid, but can be removed if we bless someone.
+/datum/status_effect/debuff/altar_thief
+	id = "altar_thief"
+	duration = 45 MINUTES
+	status_type = STATUS_EFFECT_REFRESH
+	alert_type = /atom/movable/screen/alert/status_effect/debuff/altar_thief
+
+/atom/movable/screen/alert/status_effect/debuff/altar_thief
+	name = "Sacrilegist"
+	desc = "I have taken from the Ten too many times. I should probably avoid Tennites for a while, or have this blessed away."
+	icon_state = "thiefalert"
 
 /datum/status_effect/buff/drunk
 	id = "drunk"

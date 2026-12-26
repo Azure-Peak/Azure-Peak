@@ -409,6 +409,13 @@
 			return
 
 /obj/structure/flora/roguetree/stump/log/proc/hideinside(mob/living/user)
+
+	if(user.has_status_effect(/datum/status_effect/debuff/thiefalert))
+		to_chat(user, span_warning("I am too rattled to do this! Carkshite! I need to RUN!"))
+		return
+	if(user.is_in_combat())
+		return
+
 	var/sneak_level = user.get_skill_level(/datum/skill/misc/sneaking) || 0
 	var/sneaktime = max(10, 50 - (sneak_level * 10)) // Hard caps at 1 second at Expert and above.
 	if(user.loc == src)
@@ -701,6 +708,13 @@
 				to_chat(user, span_warning("Picked clean... I should try later."))
 
 /obj/structure/flora/roguegrass/bush/proc/hideinside(mob/living/user)
+
+	if(user.has_status_effect(/datum/status_effect/debuff/thiefalert))
+		to_chat(user, span_warning("I am too rattled to do this! Carkshite! I need to RUN!"))
+		return
+	if(user.is_in_combat())
+		return
+
 	var/sneak_level = user.get_skill_level(/datum/skill/misc/sneaking) || 0
 	var/sneaktime = max(10, 50 - (sneak_level * 10)) // Hard caps at 1 second at Expert and above.
 	if(user.loc == src)
