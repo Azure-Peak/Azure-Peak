@@ -1,0 +1,7 @@
+author: "changelingonberry"
+delete-after: True
+changes:
+  - refactor: "Speech modifier procs"
+  - rscadd: "Being sundered always slurs your speech."
+  - bugfix: "Being drunk no longer makes your text hideous with doubled punctuation, etc"
+  - qol: "Pain stuttering is milder"

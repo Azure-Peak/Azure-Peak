@@ -1,0 +1,6 @@
+author: "borneblood"
+delete-after: True
+changes:
+  - rscadd: "Added a Farming skill option to Labourious Apprentice."
+  - rscadd: "Added supply bundles to Labourious Apprentice that you can unwrap to get several items."
+  - rscadd: "Added tooltips to Labourious Apprentice choices."
