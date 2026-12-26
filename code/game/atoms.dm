@@ -424,7 +424,7 @@
 	if(reagents)
 		if(reagents.flags & TRANSPARENT)
 			if(length(reagents.reagent_list))
-				if(user.can_identify_reagents(src))
+				if(user.can_identify_reagents(src) || reagents.flags & IDENTIFIABLE)
 					. += "It contains:"
 					for(var/datum/reagent/R in reagents.reagent_list)
 						. += reagents.examine_line(R)
