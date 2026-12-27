@@ -20,7 +20,7 @@
 
 	point_cost = 0
 
-	required_items = null // Xylix isn't picky, lets people act like they're other faiths
+	required_items = list(/obj/item/clothing/neck/roguetown/psicross) // Xylix isn't picky, lets people act like they're other faiths
 
 //////////////////////
 //    T0 MIRACES    //
@@ -202,7 +202,7 @@
 	if(!istype(H))
 		return FALSE
 	if(H.stat == SOFT_CRIT || H.stat == UNCONSCIOUS)
-		H.visible_message(span_xylix("[H] kips up from near death!"))
+		H.visible_message(span_xylix("[H] kips up somehow despite the odds!"))
 		H.blood_volume = min((H.blood_volume + 500), BLOOD_VOLUME_NORMAL)
 		H.adjustOxyLoss(-100)
 		if(H.IsImmobilized()) // In case you cast it right after you are knocked from something like a charge
@@ -342,98 +342,111 @@
 		return cast_woe(cast_on, H)
 
 /datum/action/cooldown/spell/xylix/tarot/proc/cast_boon(atom/cast_on, mob/living/user)
+	var/mob/living/carbon/human/H = owner
 	var/mob/living/carbon/target = cast_on
 	if(!isliving(target))
 		return FALSE
-	else
-		// No Buffs/Debuffs for the funky gods/godless/literal demons. Even Xylix isn't that crazy.
-		if(ispath(target.patron.associated_faith, /datum/faith/godless))
-			to_chat(target, span_xylix("... yet, there was no story to tell. For one who has no faith cannot be read..."))
-			playsound(target, 'sound/magic/mockery.ogg', 100)
-			return TRUE
-		if(ispath(target.patron.associated_faith, /datum/faith/accelerationism))
-			to_chat(target, span_xylix("... and their story was done. Some sae it was the greatest play ever known to humen kynd, other say that it was the worst story ever told. Thank the gods it's finally over... the curtains opened again, one final act. Encore."))
-			playsound(target, 'sound/magic/mockery.ogg', 100)
-			return TRUE
-		if(ispath(target.patron.associated_faith, /datum/faith/mossmother))
-			to_chat(target, span_xylix("... and he saw something peaking through... Who WAS this stranger and why were they here? This was not their story to interrupt- but you know what they say about unpaid debts..."))
-			playsound(target, 'sound/magic/mockery.ogg', 100)
-			return TRUE
-		// Insert joke here about YandereDev here or something
-		switch(target.patron.type)
-			if(/datum/patron/divine/undivided)
-				to_chat(target, span_xylix("... and the troupe came together. Everyone working in tandem. Every part of the play had its actors, the show was brilliant ..."))
-				target.apply_status_effect(/datum/status_effect/buff/xylix/undivided_boon)
-				playsound(target, 'sound/magic/mockery.ogg', 100)
-			if(/datum/patron/divine/astrata)
-				to_chat(target, span_xylix("... and despite her tyranny, she inspired hope for a brighter future. Boy was it blinding..."))
-				target.apply_status_effect(/datum/status_effect/buff/xylix/astrata_boon)
-				playsound(target, 'sound/magic/mockery.ogg', 100)
-			if(/datum/patron/divine/noc)
-				to_chat(target, span_xylix("... and he looked to the stars, infinite possibility, a landscape to shape for the fools below to look up to and ponder."))
-				target.apply_status_effect(/datum/status_effect/buff/xylix/noc_boon)
-				playsound(target, 'sound/magic/mockery.ogg', 100)
-			if(/datum/patron/divine/abyssor)
-				to_chat(target, span_xylix("... The visions inspired artists across the relm, new inspiration driven by thyngs seen in their dreams. It was beautiful, it was horrifying..."))
-				target.apply_status_effect(/datum/status_effect/buff/xylix/abyssor_boon)
-				playsound(target, 'sound/magic/mockery.ogg', 100)
-			if(/datum/patron/divine/dendor)
-				to_chat(target, span_xylix("... the dirt beneath their feet, the breeze between the trees. The beauty in Nature was one to behold, limitless inspiration ..."))
-				target.apply_status_effect(/datum/status_effect/buff/xylix/dendor_boon)
-				playsound(target, 'sound/magic/mockery.ogg', 100)
-			if(/datum/patron/divine/ravox)
-				to_chat(target, span_xylix("... and it was a creative use of punishment. A lesson learned, with the harshness dulled to a blunt. An ending that everyone could agree with..."))
-				target.apply_status_effect(/datum/status_effect/buff/xylix/ravox_boon)
-				playsound(target, 'sound/magic/mockery.ogg', 100)
-			if(/datum/patron/divine/eora)
-				to_chat(target, span_xylix("... and she stopped the blade from striking down, flesh somehow stopping steel. She bled, but her act inspired an alternate solution, one of peace..."))
-				target.apply_status_effect(/datum/status_effect/buff/xylix/eora_boon)
-				playsound(target, 'sound/magic/mockery.ogg', 100)
-			if(/datum/patron/divine/xylix)
-				to_chat(target, span_xylix("... and we laughed, and we sang. We danced and pranced. We spoke of our homes stories, about brighter futures that we could make happen..."))
-				target.apply_status_effect(/datum/status_effect/buff/xylix/xylix_boon)
-				playsound(target, 'sound/magic/mockery.ogg', 100)
-			if(/datum/patron/divine/necra)
-				to_chat(target, span_xylix("... could not believe it, she agreed! The finale had yet to come... and the show must go on."))
-				target.apply_status_effect(/datum/status_effect/buff/xylix/necra_boon)
-				playsound(target, 'sound/magic/mockery.ogg', 100)
-			if(/datum/patron/divine/malum)
-				to_chat(target, span_xylix("... he worked into the night, inspiration took him. He did not sleep for two daes, and when it was done? It was beautiful."))
-				target.apply_status_effect(/datum/status_effect/buff/xylix/malum_boon)
-				playsound(target, 'sound/magic/mockery.ogg', 100)
-			if(/datum/patron/divine/pestra)
-				to_chat(target, span_xylix("... but we always got humors mixed up with humors. They do always say laughter is the best medicine! ..."))
-				target.apply_status_effect(/datum/status_effect/buff/xylix/pestra_boon)
-				playsound(target, 'sound/magic/mockery.ogg', 100)
-			if(/datum/patron/old_god)
-				to_chat(target, span_xylix("... and he was happy, the sacrifice meant that the rest could live on, and they did..."))
-				target.apply_status_effect(/datum/status_effect/buff/xylix/psydon_boon)
-				playsound(target, 'sound/magic/mockery.ogg', 100)
-			if(/datum/patron/inhumen/zizo)
-				to_chat(target, span_xylix("... they knew that atropy happened without change, and oh was change coming, for better or for worse."))
-				target.apply_status_effect(/datum/status_effect/buff/xylix/zizo_boon)
-				playsound(target, 'sound/magic/mockery.ogg', 100)
-			if(/datum/patron/inhumen/graggar)
-				to_chat(target, span_xylix("... it was almost inspiring. A bit of a faux pas but everyone is a critique... truelee an inspired view on freedom."))
-				target.apply_status_effect(/datum/status_effect/buff/xylix/graggar_boon)
-				playsound(target, 'sound/magic/mockery.ogg', 100)
-			if(/datum/patron/inhumen/matthios)
-				to_chat(target, span_xylix("... he always had a sweet spot for them. A trick so good that even he smiled at it behind his mask. What a heist..."))
-				target.apply_status_effect(/datum/status_effect/buff/xylix/matthios_boon)
-				playsound(target, 'sound/magic/mockery.ogg', 100)
-			if(/datum/patron/inhumen/baotha)
-				to_chat(target, span_xylix("... always got along with her, those creecher comforts were a great blessing. What great parties we had..."))
-				target.apply_status_effect(/datum/status_effect/buff/xylix/baotha_boon)
-				playsound(target, 'sound/magic/mockery.ogg', 100)
-			else
-				return FALSE
+	if(spell_guard_check(target, TRUE)) // Reflected onto the caster
+		to_chat(target, span_xylix("... and with a flash of their wits, their fate was in their own hands..."))
+		to_chat(H, span_xylix("... but they would not listen. Not everyone wishes to know their fate..."))
+		H.apply_status_effect(/datum/status_effect/buff/xylix/xylix_boon)
+		playsound(H, 'sound/magic/mockery.ogg', 100)
 		return TRUE
+	// No Buffs/Debuffs for the funky gods/godless/literal demons. Even Xylix isn't that crazy.
+	if(ispath(target.patron.associated_faith, /datum/faith/godless))
+		to_chat(target, span_xylix("... yet, there was no story to tell. For one who has no faith cannot be read..."))
+		playsound(target, 'sound/magic/mockery.ogg', 100)
+		return TRUE
+	if(ispath(target.patron.associated_faith, /datum/faith/accelerationism))
+		to_chat(target, span_xylix("... and their story was done. Some sae it was the greatest play ever known to humen kynd, other say that it was the worst story ever told. Thank the gods it's finally over... the curtains opened again, one final act. Encore."))
+		playsound(target, 'sound/magic/mockery.ogg', 100)
+		return TRUE
+	if(ispath(target.patron.associated_faith, /datum/faith/mossmother))
+		to_chat(target, span_xylix("... and he saw something peaking through... Who WAS this stranger and why were they here? This was not their story to interrupt- but you know what they say about unpaid debts..."))
+		playsound(target, 'sound/magic/mockery.ogg', 100)
+		return TRUE
+	// Insert joke here about YandereDev here or something
+	switch(target.patron.type)
+		if(/datum/patron/divine/undivided)
+			to_chat(target, span_xylix("... and the troupe came together. Everyone working in tandem. Every part of the play had its actors, the show was brilliant ..."))
+			target.apply_status_effect(/datum/status_effect/buff/xylix/undivided_boon)
+			playsound(target, 'sound/magic/mockery.ogg', 100)
+		if(/datum/patron/divine/astrata)
+			to_chat(target, span_xylix("... and despite her tyranny, she inspired hope for a brighter future. Boy was it blinding..."))
+			target.apply_status_effect(/datum/status_effect/buff/xylix/astrata_boon)
+			playsound(target, 'sound/magic/mockery.ogg', 100)
+		if(/datum/patron/divine/noc)
+			to_chat(target, span_xylix("... and he looked to the stars, infinite possibility, a landscape to shape for the fools below to look up to and ponder."))
+			target.apply_status_effect(/datum/status_effect/buff/xylix/noc_boon)
+			playsound(target, 'sound/magic/mockery.ogg', 100)
+		if(/datum/patron/divine/abyssor)
+			to_chat(target, span_xylix("... The visions inspired artists across the relm, new inspiration driven by thyngs seen in their dreams. It was beautiful, it was horrifying..."))
+			target.apply_status_effect(/datum/status_effect/buff/xylix/abyssor_boon)
+			playsound(target, 'sound/magic/mockery.ogg', 100)
+		if(/datum/patron/divine/dendor)
+			to_chat(target, span_xylix("... the dirt beneath their feet, the breeze between the trees. The beauty in Nature was one to behold, limitless inspiration ..."))
+			target.apply_status_effect(/datum/status_effect/buff/xylix/dendor_boon)
+			playsound(target, 'sound/magic/mockery.ogg', 100)
+		if(/datum/patron/divine/ravox)
+			to_chat(target, span_xylix("... and it was a creative use of punishment. A lesson learned, with the harshness dulled to a blunt. An ending that everyone could agree with..."))
+			target.apply_status_effect(/datum/status_effect/buff/xylix/ravox_boon)
+			playsound(target, 'sound/magic/mockery.ogg', 100)
+		if(/datum/patron/divine/eora)
+			to_chat(target, span_xylix("... and she stopped the blade from striking down, flesh somehow stopping steel. She bled, but her act inspired an alternate solution, one of peace..."))
+			target.apply_status_effect(/datum/status_effect/buff/xylix/eora_boon)
+			playsound(target, 'sound/magic/mockery.ogg', 100)
+		if(/datum/patron/divine/xylix)
+			to_chat(target, span_xylix("... and we laughed, and we sang. We danced and pranced. We spoke of our homes stories, about brighter futures that we could make happen..."))
+			target.apply_status_effect(/datum/status_effect/buff/xylix/xylix_boon)
+			playsound(target, 'sound/magic/mockery.ogg', 100)
+		if(/datum/patron/divine/necra)
+			to_chat(target, span_xylix("... could not believe it, she agreed! The finale had yet to come... and the show must go on."))
+			target.apply_status_effect(/datum/status_effect/buff/xylix/necra_boon)
+			playsound(target, 'sound/magic/mockery.ogg', 100)
+		if(/datum/patron/divine/malum)
+			to_chat(target, span_xylix("... he worked into the night, inspiration took him. He did not sleep for two daes, and when it was done? It was beautiful."))
+			target.apply_status_effect(/datum/status_effect/buff/xylix/malum_boon)
+			playsound(target, 'sound/magic/mockery.ogg', 100)
+		if(/datum/patron/divine/pestra)
+			to_chat(target, span_xylix("... but we always got humors mixed up with humors. They do always say laughter is the best medicine! ..."))
+			target.apply_status_effect(/datum/status_effect/buff/xylix/pestra_boon)
+			playsound(target, 'sound/magic/mockery.ogg', 100)
+		if(/datum/patron/old_god)
+			to_chat(target, span_xylix("... and he was happy, the sacrifice meant that the rest could live on, and they did..."))
+			target.apply_status_effect(/datum/status_effect/buff/xylix/psydon_boon)
+			playsound(target, 'sound/magic/mockery.ogg', 100)
+		if(/datum/patron/inhumen/zizo)
+			to_chat(target, span_xylix("... they knew that atropy happened without change, and oh was change coming, for better or for worse."))
+			target.apply_status_effect(/datum/status_effect/buff/xylix/zizo_boon)
+			playsound(target, 'sound/magic/mockery.ogg', 100)
+		if(/datum/patron/inhumen/graggar)
+			to_chat(target, span_xylix("... it was almost inspiring. A bit of a faux pas but everyone is a critique... truelee an inspired view on freedom."))
+			target.apply_status_effect(/datum/status_effect/buff/xylix/graggar_boon)
+			playsound(target, 'sound/magic/mockery.ogg', 100)
+		if(/datum/patron/inhumen/matthios)
+			to_chat(target, span_xylix("... he always had a sweet spot for them. A trick so good that even he smiled at it behind his mask. What a heist..."))
+			target.apply_status_effect(/datum/status_effect/buff/xylix/matthios_boon)
+			playsound(target, 'sound/magic/mockery.ogg', 100)
+		if(/datum/patron/inhumen/baotha)
+			to_chat(target, span_xylix("... always got along with her, those creecher comforts were a great blessing. What great parties we had..."))
+			target.apply_status_effect(/datum/status_effect/buff/xylix/baotha_boon)
+			playsound(target, 'sound/magic/mockery.ogg', 100)
+		else
+			return FALSE
+	return TRUE
 
 /datum/action/cooldown/spell/xylix/tarot/proc/cast_woe(atom/cast_on, mob/living/user)
+	var/mob/living/carbon/human/H = owner
 	var/mob/living/carbon/target = cast_on
-	// No buffs/debuffs for the funky gods/godless/literal demons. Even Xylix isn't that crazy.
 	if(!isliving(target))
 		return FALSE
+	if(spell_guard_check(target, TRUE)) // Reflected onto the caster
+		to_chat(target, span_xylix("... squinted upon the cards being laid infront of them. They saw it, they saw the trick... It was never their fortune, it was an elaborate lie..."))
+		to_chat(H, span_xylix("... smiled, the smile they always gave when they were caught. Not every trick lands, and this one definitely did not. What a poor poor fool they were..."))
+		H.apply_status_effect(/datum/status_effect/debuff/xylix/xylix_woe)
+		playsound(H, 'sound/magic/mockery.ogg', 100)
+		return TRUE
+	// No buffs/debuffs for the funky gods/godless/literal demons. Even Xylix isn't that crazy.
 	if(ispath(target.patron.associated_faith, /datum/faith/godless))
 		to_chat(target, span_xylix("... yet, there was no story to tell. For one who has no faith cannot be read..."))
 		playsound(target, 'sound/magic/mockery.ogg', 100)
@@ -977,7 +990,7 @@
 
 // Tarot woes
 /datum/status_effect/debuff/xylix
-	duration = 3 MINUTES
+	duration = 2 MINUTES
 
 /atom/movable/screen/alert/status_effect/debuff/xylix
 	name = "Xylix Debuffs - If you see this something is broken :)"
