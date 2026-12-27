@@ -30,6 +30,7 @@
 		BB.arcshot = launcher.npc_force_arc
 	if(BB.arcshot)
 		BB.range = get_dist_euclidian(target, user)
+	BB.zcross_delay = ZCROSS_RANGED_STRIKE_DELAY
 	BB.fired_from = fired_from
 	if (zone_override)
 		BB.def_zone = zone_override

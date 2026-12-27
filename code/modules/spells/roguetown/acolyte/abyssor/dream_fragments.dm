@@ -21,8 +21,8 @@ GLOBAL_DATUM_INIT(dream_omens_handler, /datum/dream_omens_handler, new)
 
 /datum/dream_omens_handler/proc/handle_drown(mob/living/carbon/human/unfortunate_soul)
 	var/list/d_list = unfortunate_soul.get_mob_descriptors()
-	var/trait_desc = "[capitalize(build_coalesce_description_nofluff(d_list, unfortunate_soul, list(MOB_DESCRIPTOR_SLOT_TRAIT), "%DESC1%"))]"
-	var/stature_desc = "[capitalize(build_coalesce_description_nofluff(d_list, unfortunate_soul, list(MOB_DESCRIPTOR_SLOT_STATURE), "%DESC1%"))]"
+	var/trait_desc = build_coalesce_description_nofluff(d_list, unfortunate_soul, list(MOB_DESCRIPTOR_SLOT_TRAIT), "%DESC1%")
+	var/stature_desc = build_coalesce_description_nofluff(d_list, unfortunate_soul, list(MOB_DESCRIPTOR_SLOT_STATURE), "%DESC1%")
 	last_drown_desc = "[trait_desc] [stature_desc]" // you don't get a name, even if they're unmasked
 	last_drown_area = get_area(unfortunate_soul)
 

@@ -14,7 +14,7 @@
 	var/weapon_type = controller.blackboard[BB_WEAPON_TYPE]
 	var/list/weapons = list()
 	for(var/obj/item/local_candidate in oview(search_range, controller.pawn))
-		if(!istype(local_candidate, weapon_type) || (local_candidate.flags_ai_inventory & AI_ITEM_THROWING))
+		if(!istype(local_candidate, weapon_type) || (local_candidate.flags_ai_inventory & AI_ITEM_THROWING) || ai_ignores_ground_weapon(local_candidate))
 			continue
 		if(held_item)
 			if(held_item.force >= local_candidate.force)
@@ -37,7 +37,7 @@
 	if(!istype(checking, controller.blackboard[BB_WEAPON_TYPE]))
 		return FALSE
 	var/obj/item/candidate = checking
-	if(candidate.flags_ai_inventory & AI_ITEM_THROWING)
+	if((candidate.flags_ai_inventory & AI_ITEM_THROWING) || ai_ignores_ground_weapon(candidate))
 		return FALSE
 	var/obj/item/held_item = living_pawn.get_active_held_item()
 	if(istype(held_item, /obj/item/rogueweapon/shield))

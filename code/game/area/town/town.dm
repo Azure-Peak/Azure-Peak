@@ -403,6 +403,13 @@
 	droning_sound_night = null
 	first_time_text = "CATHEDRAL CELLARAGE"
 
+/area/rogue/indoors/town/church/import
+	first_time_text = null
+	droning_sound = null
+	droning_sound_dusk = null
+	droning_sound_night = null
+	droning_sound_dawn = null
+
 /area/rogue/indoors/town/fire_chamber
 	name = "incinerator"
 	icon_state = "fire_chamber"

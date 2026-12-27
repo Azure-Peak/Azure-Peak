@@ -355,3 +355,564 @@
   - bugfix: orb of wisdom can no longer be clicked 50 billion times to use the proc
       50 billion times
   - bugfix: fixed some spelling/errant stuff in enchantments
+2026-12-11:
+  BurpleBineapple:
+  - rscadd: Donator longsword morph kit for PurplePineapple
+  - image: Donator longsword sprites for PurplePineapple
+  CydiaButt13:
+  - rscadd: Added zard Snake Tails
+  - rscadd: Added large_snake_striped
+  WeNeedMorePhoron:
+  - rscadd: Added reminder for what is the Northern Hemisphere Meteorlogical Season
+      equiivalence of the IC months.
+2026-12-12:
+  Clem-The-Duck:
+  - rscadd: Added another ckey locked donator muzzle
+  Dunn:
+  - qol: Item examines always provide detailed subzones for the face instead of always
+      giving face protection knowledge that's inaccurate. This applies to encyclopedia
+      entries as well.
+  - qol: Item examines now reflect the adjusted state of an item when applicable.
+  JustSomeGal:
+  - rscadd: Wildshaping into a form that has Dodge Expert will now set your defense
+      mode to parry (it reverts to whatever it was before when you shift back)
+  Ollanius:
+  - bugfix: Tweaks the offset of the Warstaff, Grasshand's one, to be more displaced
+      when held in one hand. If this looks wonky, let me know.
+  - rscadd: Gendered sprites for the snowcoat and snowdress. The old gendered requirements
+      (forked from the longcoat) are removed too, as they're no longer necessary.
+  Quinalion:
+  - bugfix: Fixed an incorrect slot selection in the Noccian Acolyte's loadout.
+  Ryan180602:
+  - rscadd: donor items for ckey
+  - rscadd: ckeys to existing donor item
+  WeNeedMorePhoron:
+  - bugfix: Removed a line that multiplied healing that doesn't work
+  mumblemancer:
+  - image: alchemical mortars have fillsprites now and display when theyre filled.
+      awesome
+  - qol: corked/uncorked status should be easier to read
+  - qol: you can see whats inside cauldrons now if youre like an alchemist or whatever
+2026-12-13:
+  Quinalion:
+  - bugfix: Fluvian Fluff is no longer hidden behind Fluvian Wings.
+  - bugfix: Tying someone up is now interrupted if either of you moves, crawling included.
+  Ryan180602:
+  - code_imp: Adjust density of icon changes to mitigate corruption
+  - bugfix: lickers taking the higher bounties now get their outlaw tags
+  ToasterStrudes:
+  - bugfix: fixed the Azurian Fellowshippe Staffs donator item intents.
+2026-12-14:
+  BobProductive:
+  - rscadd: Items with the INVISIBLE_INHAND flag no longer do the pickup animation.
+  Dunn:
+  - bugfix: Gronnic amulets for Matthios and Graggar properly reflect the heretical
+      text they're meant to have.
+2026-12-15:
+  FreeStylaLT:
+  - bugfix: Fixed limbguard not stopping stamina regen in some circumstances.
+  - balance: Limbguard startup delay increased slightly.
+  Stutternov:
+  - balance: Changes crude handsaw to cost 3 whetstone instead of 3 scrap
+  - balance: Increases sawmill tray size from 6 to 20
+  WeNeedMorePhoron:
+  - rscadd: Notorious contracts now spawn independently in a different pool from kill
+      contracts and have a minimum per region target, with regions with more landmarks
+      having more targets (3 in Grove, 2 in Coast etc.). This should provide more
+      varieties for everyone's favorite low stress PVP activities.
+  - rscadd: Notorious contracts now have the concept of "Lieutenant", which are lower
+      tier goons (favoring higher threat mobs) that spawn in and can be taken over
+      by players. When there's insufficient ghost / lieutenant, NPC goons take over.
+  - rscadd: 'Notorious Contracts now have two types of scaling and a "Skirmish" mode
+      (Its own version of Proclamation). For fellowship size from 1 to 6: 1 Outlaw,
+      1 Outlaw + 1 Lieutenant, 2 Outlaw + 1 Lieutenant and so on. If proclaimed /
+      skirmished, it is all outlaws.'
+  - rscadd: Replaced the hard border on Notorious contract with a "soft" leashing
+      mechanics, that allows you to stray up to 40 tiles from the center of the fight
+      for 60 seconds total. It will refill by 1 second every 2 seconds you stay inside.
+      Also added a bell noise and a (currently no icon) debuff effect to make it feel
+      fairer and more organic.
+  - rscadd: Reworked the sign up for Notorious to be better and more informative
+  - rscadd: A SPECIAL section has been added to the Ledger, accessible by adventurers
+      who can call for hoard recovery and the INQUISITION
+  - rscadd: Inquisition can call for a PURGE contract, which scales to fellowship
+      size, and is a variant of the Notorious Contract, targeted against the new Zizite
+      Cult and Graggarite Cult faction, using the old deranged knights mob (Which
+      are very beefy). These heretics give marquees when downed. NPC give 2, PC 8.
+  - rscadd: There's a "PVE Only" mode that do not offer them to ghosts but give much
+      less rewards. You are not immune to being escalated on or attacked if you go
+      out. This MIGHT be removed if it causes behavioral issues.
+  - rscadd: Attacking someone in a Noto / Purge contract will result in interference
+      forces spawning in and attacking you.
+  - rscadd: Cmode toggling is now on a helper proc and I have made it consistent so
+      that music is not lost when you reconnect. Cmode is now OFF on Notorious, and
+      ghosting / aghosting will replay combat music.
+  - rscadd: Lowered, and disinflated most of the stats and skills on Notorious and
+      Bounty target from Master -> Expert (Note that players were capped at Expert
+      already).
+  - rscadd: Gave all Notorious Bounty target NPC a prelit lamptern, a half-full waterskin
+      and an alchemical vial of red as standard gears.
+  - rscadd: Drider should no longer be as unreasonably tanky.
+  - rscadd: Lowered blockade reward to match their now shorter length.
+  - rscadd: Added Doppelganger contract
+  - rscadd: NPCs in a contract will give up chasing an uninvolved person (I.e. one
+      not in the actual contract fellowship) after 15 seconds IF you do not engage
+      in active combat and will have voicelines for that.
+  - rscadd: Added anti cheese to noto on spawn
+  - rscadd: Orcs changed to a variant of sea raider voicelines
+  - rscadd: Made NPC sprinting / chasing less aggressive
+  - rscadd: Fixed an issue with goblin eyes not being compatible with hobgoblin
+  - rscadd: You can take 2 Notorious at once, also, contracts can no longer spawn
+      on you while another is already active in your fellowship
+  - rscadd: Added a visible barrier to Notorious Contracts, for the people involved.
+      A lot of and a lot of unatomized Notorious and NPC improvements and balance
+      adjustment.
+  - rscadd: Reworked spells like Rage, Axe Dance (Trollslayer) and other spells to
+      be copyable by Doppel and usable by AI.
+  - rscadd: Mercenary now shows their subclass on examine and their subclass show
+      properly for Notorious
+  - rscadd: Added a much more diverse NPC pool for Notorious Contracts, made the healing
+      cover more edge cases..
+  - rscadd: Renamed user facing mention of Avar to Aavnr.
+  - bugfix: Fixed moved() and crossed() signals being called twice, increasing the
+      chance of something like thorn brekaing on steps, effects on move triggering
+      twice etc.
+  - rscadd: When you join as a class that is restricted by faith or virtues / vice
+      it will show what is blocking you.
+  kilozombie:
+  - rscadd: Donor item for kilozombie
+  - bugfix: Woodcutter's axe sprite now aligned properly
+  moltosotto:
+  - balance: Makes the Adventurer Yogi's version of Restoration more useful by lessening
+      the base CD to 15s.
+  plsleavemealon:
+  - rscadd: Added some new chest customization options
+  - rscadd: Added some new piercings and underwear
+  - bugfix: Fixed bulky male bodytype piercings
+  radarseas:
+  - bugfix: fixes smart skeles using bandit lines
+  - rscadd: adds some more voicelines to skeles + zombie reactions (its mostly just
+      *rage and *sigh for zombies)
+  - bugfix: Matthios is holding me hostage with a churn wealthy to my head to fix
+      his amulets again, Send help. The deed is done.
+  - balance: Ornate amulets of Matthios now can be worn in any slots, albeit they
+      only provide effects in the ring/wrists/neck slots. Removing them will still
+      remove your effects until one is worn back in a correct slot.
+  - code_imp: completely refactored how the Matthios gilded amulet works, instead
+      of summoning an entirely new item its a self-contained item now.
+2026-12-16:
+  radarseas:
+  - code_imp: combat_manic track ingame correctly says what song it is for combat
+      music selection. + credits file updated.
+2026-12-17:
+  JustSomeGalSS13:
+  - rscadd: The job title for Routier is singular now, rather than plural
+  WeNeedMorePhoron:
+  - rscdel: Bombs thrown by non-ckey mobs no longer post admin log
+2026-12-18:
+  BobProductive:
+  - bugfix: Fixes more places where climbing gear could break
+  FreeStylaLT:
+  - rscadd: Fine Sash to Triumph and Donator loadout.
+  - rscadd: Three new items to the Donator loadout (Ragged Longcoat / Frayed Longcoat
+      / Harlotous Toga)
+  - qol: Clarified the names of the newly added toga / longcoats for their bodytype
+      compatibility.
+  - bugfix: Fixed an overlooked riposte and swingdelay interaction.
+  OrbisAnima:
+  - qol: Mortar capacity buffed to 120. Juicing stuff now results in 30 units instead
+      of 25.
+  - rscadd: Sugar, Pepper and Peppercorn now can be grinded to get their reagents,
+      should you desire it.
+  WeNeedMorePhoron:
+  - rscadd: Saddleborn, and class mount now starts branded to their owner and with
+      breeding off.
+  - rscadd: Platter with food cannot be carried in container.
+  - rscadd: Make tray a non-grid container with 12 slots that can carry platter.
+  - rscadd: Trays cannot be carried on belt anymore
+  - rscdel: Removed Enchanter Apprentice to reduce the proliferation of enchantment
+      without being a magical role.
+  - rscadd: Added Familiar Bond lesser quirk which allows you to summon a familiar
+      without needing enchantment apprentice.
+  - rscadd: Reworked Bone Cataclysm to be weaker and not apply clickCD and exposed
+      for 8 / 10 seconds while sending splinters, instead having a fuse time of 3
+      seconds and inflicting a large contained explosion. It will also affect its
+      caster.
+  changelingonberry:
+  - qol: Examining an item shows the space it takes in the inventory grid instead
+      of pixel sizes.
+  - rscdel: Items no longer receive the "scavenged" prefix.
+  chaoko99:
+  - rscadd: Genitals now use the same colors as the human mob.
+  jinxynii:
+  - rscadd: Added a second player to the Violet Silk Gown donator slot
+  kilozombie:
+  - qol: Acolyte and Templar have new class descriptions (nothing else is altered)
+2026-12-19:
+  JustSomeGal:
+  - rscadd: The Altar of the Ten now shows what path the church is following when
+      examined
+  changelingonberry:
+  - bugfix: The head is no longer counted as a face subzone for accuracy calculations.
+  - bugfix: Ignition miracle has a cooldown when used on turfs now.
+  mumblemancer:
+  - image: minds eye expended telescope effect now has a little spyglass icon :)
+  - image: zuranus's negative debuff is now set to zizospite
+2026-12-20:
+  BurpleBineapple:
+  - bugfix: Heavy leather and studded heartplates now use the correct leather heartplate
+      icon.
+  OrbisAnima:
+  - qol: Reduces size of platters, cups and bowls to 1x1.
+  - qol: Buffed Cups from 25 to 30 capacity. Bottles from 50 to 60 capacity. Made
+      adjustments to spawn stuff like drinks and health potions to reflect this new
+      capacity.
+  - qol: Buckets and Pots now transfer 30 units at a time, from 25. You are all free
+      of sin now, all cooks, alchemists and tea brewers, you are free.
+  Ryan180602:
+  - balance: Add stair fumbling to mitigate stair cheese by giving halved parry/dodge
+      + 2s offbalance on consistent z transition in combat.
+  TankTheBirb:
+  - bugfix: made crude saw smelt result into ash due to not being made out of iron
+      anymore
+  WeNeedMorePhoron:
+  - rscadd: In combat mode, you will now be able to see sprites of other mobs hiding
+      under multiple tile shrooms or trees and click through to them whether it is
+      with melee or ranged attacks. This will not apply to statue or any other items.
+  - rscadd: Adds a telegraph effect that telegraph cross Z projectiles, instead of
+      completely nuking cross Z shooting. Default time is 0.4s for ranged projectiles,
+      0.8s for everything else.
+  - rscadd: You will get a "can't reach here" message if you try to fire a non-arcing
+      projectile while looking at another Z instead of firing it on your level.
+  - rscadd: Slayer axe, stunmace (what) now have the Hefty Flourish special which
+      is usable one-handed instead of the two-handed version
+  - rscdel: Hurlbat no longer has a special it can't use or any special
+  - rscadd: Blacksteel Warhammer now have Dazing Swing like other 1handed hammer
+  - rscadd: Stunmace and Oar has dazing swing. Certain parasols that shouldn't have
+      specials that they couldn't use now have no specials.
+  fffelinid:
+  - rscadd: Added fancy 'imperial' clothes and leather thighboots.
+  mumblemancer:
+  - bugfix: (potentially) fixed stupid offbalance bug w/ levitate
+  - bugfix: you can see your offbalanced status effect again
+  - bugfix: brick stacks of stone/clay varietals will no longer be flammable
+  plsleavemealon:
+  - balance: "swapped Nistean, V\xE9g\xE9tal, and Tainted from quirks to lesser vices\
+      \ (requires extra vice)"
+  radarseas:
+  - balance: Some wanted vagabonds received hoods so they don't instantly get outed
+      and hunted seconds after spawning in, thrall received a rag mask to hide their
+      vampirism better.
+  - balance: Excommunicated now gets proper cmode music + amulet + vestaments instead
+      of just generic rags. (These ones are NOT armored at all)
+  - rscdel: Vagabonds no longer get gender-based clothing
+  - code_imp: Vagabond code cleaned up, it all inherets now.
+  - balance: All vagabonds get a terrible quality rope belt now.
+  - balance: Excommunicated is now 'Excommunicated' - Examine wise anyway. Unless
+      they're double-wanted in which case you will show up as the filthy heretic beyond
+      all redemption you are.
+2026-12-21:
+  Quinalion:
+  - qol: Deadened characters will no longer involuntarily whimper, moan, giggle, chuckle
+      or cackle.
+  - qol: Empathic Bond now senses only hollowness from Deadened characters.
+  dopamiin0:
+  - bugfix: scythe conjured levies should no longer be without any weapon skill whatsoever
+  mumblemancer:
+  - bugfix: blood-loss scaling works at 20 con again
+  - rscadd: crossing tripwire can now make U *gulp or *blink
+2026-12-22:
+  JustSomeGal:
+  - bugfix: The Duke's closet now has the items inside it rather than dumping all
+      its contents onto the floor when they're spawned.
+  OrbisAnima:
+  - balance: Removes the stat debuff for Excomunicado and Apostate. The stress event
+      and the non regeneration of devotion still persist.
+  Quinalion:
+  - rscadd: You can now erase pixels from the base hairstyle in the hair editor. Unlock
+      Base Hair, then RMB to cut pixels and LMB to bring them back.
+  - bugfix: The hair editor no longer flickers or loses pixels while you're painting
+      quickly.
+  - rscadd: Added a folding grill, which can be forged at the anvil and used to grill
+      skewers.
+  - rscadd: Added rous, meat, sausage, vegetable and meat skewers, cooked on the grill
+      or in a pan.
+  - rscadd: Added two types of lula kebab, a skewer rooted in Ranesheni cuisine.
+  ReezeBL:
+  - bugfix: no-armor gloves can be put into other gloves aesthetical storage now.
+  WeNeedMorePhoron:
+  - rscadd: Gave steward / clerk a button to take from royal stockpile, one item at
+      a time (I hate your wrists). On stockpile.
+  - rscadd: Modified how market rarity / shortage interact to prevent shortage x fisher
+      from going crazy. In short high rarity = multiple stock and will fill up the
+      bar of shortage according to actual value.
+  - rscadd: Made the market asymmetrical - 2x as much excessive stocks is drained
+      everyday as supplied, this should make it so that playing as certain towner
+      don't fuck your profit as much.
+  - rscadd: Slightly lowered fish rarity
+  - rscadd: Adjusted certain market targets and how fishes work to better balance
+      towner income sources.
+  - balance: Adjusted fishing curve to make skills matter for the size of the fishes.
+  - rscadd: Damage type of an attack is displayed on an intent
+  - rscadd: Thrown damage weapon no longer always use blunt armor, but their thrown
+      weapon class instead
+  - rscadd: Claws supposed to slash now roll against slashing armor instead of blunt
+      armor
+  - rscadd: Title-cased some display of armor and damage like SLASH to Slash etc.
+  - rscadd: 'Major gnoll reworks. They now choose from 3 classes: Gnoll, Gnoll Champion
+      and Gnoll Shaman. 1 each for Champion and Shaman.'
+  - rscdel: Removed armor shard system, Blood Fury and Toggle Pelt Repair verb.
+  - rscdel: Gnolls can no longer turn invisible. Stalk is gone.
+  - rscadd: 'Gnoll pelts now have five pieces with an underhide that overlap like
+      gambeson and is not regeneratable.](add: Gnoll pelts now have five pieces with
+      an underhide that overlap like gambeson and can only be repaired with Consume.'
+  - rscadd: Gnoll claws can't be dropped forcibly. They can be dropped voluntarily
+      in one hand and an alt grip that let them access SCOOP and act like a shovel.
+  - rscadd: Added and tweaked abilities for gnolls and their balance.
+  - rscadd: ' Shovels has been refactored and scooping is now a component so scoop
+      intent is needed for most shovel interactions now.'
+  changelingonberry:
+  - admin: Being given the deadite datum no longer offers control of your body to
+      other players if you are antag banned.
+2026-12-23:
+  FreeStylaLT:
+  - image: Updated the Stunned status icon.
+  Ryan180602:
+  - bugfix: integrity bugs with the martyr weapons.
+  - bugfix: overstacking oaths.
+  - bugfix: outliving your own oath.
+  - balance: martyr ult channeling can't be interrupted anymore. you can cancel it
+      without cooldown by 1handing your weapon or holstering.
+  - qol: spruces up the ults.
+  - refactor: clean up martyr code
+  - balance: martyr longsword gains its altgrips and intents from the longsword, now.
+  - balance: martyr axe gains its greataxe intents (including hack/sweep)
+  - balance: martyr mace gains its gmace intents
+  - balance: martyr trident is now long.
+  - qol: you re-sneak if you were sneaking and you got into combat.
+  - bugfix: you no longer should stay invisible while riposting/dodging/parrying.
+  - bugfix: if your combat ticker ticks red it instantly forces you to visibility.
+  - bugfix: you no longer sneak/stay invisible when uncon/dead.
+  - bugfix: stops icon regeneration on every sneak/unsneak
+  WeNeedMorePhoron:
+  - rscadd: Added a bunch of the less problematic bronze armor and weapons to Silverface
+      / Goldface so you can drip up as a pspsspthespian. Hopefully this will not cause
+      major balance problems down the lane oh no.
+  - rscadd: Changed one skewer recipe to avoid linter error and an unreachable recipe
+  - rscadd: Added missing icons CI tests from TGstation with modifications and food
+      recipe clashing tests
+  - rscadd: Succession Ritual may now start w/o ever having a Duke
+  - rscadd: Add an unused trait to make AI ignore a mob
+  cartmeow:
+  - bugfix: 0 sharpness no longer causes weapons to deal full damage
+  mumblemancer:
+  - bugfix: having equal weapon skill and 5 less int than someone no longer makes
+      it literally impossible to feint them ever
+  - balance: +2 for for skelelon sappers and toilers :D
+  - bugfix: clashes now disarm the right person. if you were a knight and kept getting
+      disarmed by a peasant w/ jman daggers, it's fixed now.
+2026-12-24:
+  BobProductive:
+  - rscadd: Rope by itself is now climbable without a wall
+  - rscadd: Added rope arrows which drop down a rope which you can climb on
+  - rscadd: Added a rope arrow recipe
+  Quinalion:
+  - image: Food buff icons.
+  Stutternov:
+  - rscadd: Adds new race title for half-orc; that of orc. (Full orc)
+  WeNeedMorePhoron:
+  - rscadd: Redid the entire Kinesis school of magic to be focus on displacement with
+      fair telegraph that should be decently strong in PVE but not overly oppressive
+      in PVP and hopefully be a good supportive school of magic.
+  - rscadd: Empowerable spells for a spellblade is now highlighted and your arcyne
+      momentum is shown on your status effects.
+  - rscadd: Reworked Cascade to be less punishing if riposted by osmeone after the
+      first shot hit, seeker volley to hit tighter and not target random and added
+      a SPARK mode for Void Beam. It is now a penalty instead of cancel spell.
+  - rscadd: MASTER SPARK!!!!
+  - rscadd: Reworked how telegraphs look for spells in general
+  - rscadd: Staff / Books will now take on the school name and get a highlight from
+      non projectile spells like Ferramancy or Kinesis spells
+  - bugfix: Fixed issues with Geomancy spells not aiming properly
+  - rscdel: Removed Soulshot since it was impossible to balance a hitscan spell.
+  - balance: Geomancy's Cairn no longer applies Vulnerable. Cairn no longer inflict
+      Vulnerability. Inflicts self-damage again. Gravel Blast additional damage reduced
+      by 25%. Cryo Shard additional damage reduced by 25%.  Cryo will now inflicts
+      Vulnerability on 4 stacks instead of exposed.
+  - rscadd: Removed hitscans from Fulgurmancy. Arc Bolt -> Thunderbolt, which pierces
+      in a straight line quickly for damage. Bolt of Lightning replaced with Ball
+      Lightning which is a relatively slow projectile that zone an area with zapping.
+      Heaven's Strike moved to an alt mode on Arc Bolt. Fulmination is now strictly
+      an AOE and balanced as such.
+  - rscadd: Ferramancy has been reworked. Hammerfall fall faster, deal more damage,
+      and no longer applies Vuln. Sorcerer's Lance lock you in place and have a sweet
+      spot but come out much faster.
+  - balance: Bestow Ward now gives 100 instead of 200 Integrity.
+  - rscadd: Added magical projectile clashing mid air
+  - rscadd: Switched dozens of spells that uses arcyne strike to aim using the spell
+      aiming formula instead of the skills + PER dependent one
+  - balance: Resting Rhapsody is now T2 Bard only. 6 -> 4 Stamina.
+  - balance: Frigid and Concussive no longer works through parry / dodge.
+  - balance: Frigid Crescendo goes from 3 -> 2 frost stacks.
+  - balance: Accelerating Akathish goes from 3 / 2 speed to 2 / 1 based on tier
+  - balance: Psyalmist now picks between T1 Miracles and T2 Bard, or T1 Bard and T2
+      Miracles
+  - bugfix: 'Incorporated PR #10194 and make unarmed works and also added shamisen
+      to Maestro. Credits to Kiwi.'
+  - rscadd: Adv. Bard now get a gambeson, so they can..adventure
+  - rscadd: Spellspear's Azurean Phalanx and Gate of Reckoning now **respects parry
+      / dodge**, and only activate on a hit that manage to get pass, this should clamp
+      down on their power without making them too hard to deal with. Damage increased
+      slightly on Azurean Phalanx. This in turn should make NPC spellspear less oppressive
+      too.
+  - rscadd: Spellspear's Advance has been reworked. It makes you leap onto the tile,
+      doing damage to anyone beneath, and then slash in 3v1. With a telegraphed tile.
+      This is to partially compensate for losing their guaranteed hit.
+  - rscadd: 'Tremor -> Aftershock: Macebearer kinda..doo doo, so I replaced their
+      second ability with Aftershock, which is a remote 3x3 area bonk.'
+  - rscadd: Macebearer's Shatter now hit a perpendicular line.
+  - rscadd: CHOP intent now give the Blunt airstrike attack.
+  - rscadd: Doppelgangers are no longer kneestingers immune. They also lose leech
+      immunity if taken over by a player :)
+  - rscadd: Notorious quest no longer reserve a spot and can "overbook" them, this
+      allows for more diversities. Increased the amount of slots. Slot are then displaced
+      and assigned from an overtaken quest later.
+  - rscadd: Notorious boss mages get significantly improved armor and better spells.
+  - rscadd: Added Infamous contract for fighting merc / wretch variant.
+  - rscadd: Noto get their stamina / blue refilled properly on spawn.
+  - rscadd: Dodge Expert should now apply symmetrically to NPC
+  - rscadd: Notorious Contracts are now orbitable and will boot ghosts out after.
+  - rscadd: Added different modes to notorious contracts.
+  - rscadd: A lot of general Noto contracts improvements and more diversity.
+  - rscadd: Added Infamous Contract, a variant on Noto contract facing you against
+      Wretches / Mercenaries equivalence.
+  - rscadd: Renamed Grudgebearer to Isenban and Slayer to Hornvulf using new lore
+      written by Hazelrat and Psy-Doner that matches Hammerhold lore.
+  - balance: Took away -1 SPD from Trollslayer.
+  - rscadd: Fixed an issue where all Etruscan Longswords were able to block 40% of
+      all projectile no matter what from any direction by anyone. Instead, the BLOCK
+      intent, accessible by Freifechter Fencer / Free Blade on Longswords in general,
+      will now block 100% (like Shields) when it is actively held. Added a description
+      to the Block intent on how it works.
+  - rscadd: Vampire bat form or animal form and then reverting will no longer apply
+      a complete full heal, which was not intended as damage was meant to carry through.
+  - rscadd: Matthiosite Revival now properly apply death mark and cannot bypass Necra's
+      vow
+  - rscdel: Bombardier lost their STEELHEARTED trait, which was added unatomized and
+      undocumented in a unrelated PR.
+  - rscadd: Royal subsidy class can now be properly tax exempt. This was mostly forgotten
+      due to most of them happening to be noble.
+  - rscadd: Glided Amulet summon now have a 30 minutes instead of 1 minute testing
+      cooldown.
+  - rscdel: Raise Undead Formation no longer drop all nearby NPC's aggro on the caster.
+  - bugfix: Fixed an issue with Matthios Barter double counting item quality on top
+      of real price, which already accounts for item quality
+  - bugfix: Golgatha's Bless Intent is now gated to Absolver only, as intended.
+  jinxynii:
+  - rscadd: Added a donator outfit set for Lucine.
+2026-12-25:
+  Ollanius:
+  - code_imp: All .dms (or code files) related to melee weapons, ranged weapons, and
+      tools have been cleaned up. It should now be much cleaner to navigate between
+      different items and intents.
+  - code_imp: All .dmis (or sprite files) related to the aforementioned items have
+      been cleaned up, as well. Most melee weapons are now categorized by alloy instead
+      of individual type, in particular.
+  - code_imp: As frost-related stuff's now incorporated, the related code for elemental
+      frost arrows (and tinctures?) has been un-uncommented out.
+  - qol: Improves the .dmi-specific developer notes (seen in neon pink), so that spriters
+      or developers without any outside assistance can still figure out what to do.
+  - refactor: Consolidates all weapon-related .dmis and .dms into the appropriate
+      files..
+  - rscdel: ..and, in turn, deletes most standalone weapon-related .dmis and .dms
+      whose content has been folded into the appropriate place. If you notice any
+      missing textures or unrendered sprites, notify the developer as soon as possible.
+  - rscdel: Removes the Studded Flail from role loadouts, as it's a legacy asset that
+      was introduced before the advent of Triumph-specific reskins. Still purchasable;
+      will likely convert into a Triumph reskin potion as well, later on.
+  - bugfix: Silver Warclubs are now actually silver.
+  WeNeedMorePhoron:
+  - rscadd: Turn fog into a single scrolling image with torches and lamps that cut
+      holes in it.
+  - rscadd: Rain / blood rain / snow / hail / falling leaves / sakura petals is now
+      looping animations on each tile
+  - rscadd: Necra's Fog event will now end properly. I might do something to remove
+      the unused code and assets soon
+  - rscadd: Removed Virulent blade research that was overwritten during the fog PR
+  - rscdel: Removed the old weather system which is useless
+  - rscadd: Renamed particle weather to weather
+  cartmeow:
+  - bugfix: missed punches no longer bypass chest limbguard
+  dopamiin0:
+  - bugfix: fixed a recipe
+  fffelinid:
+  - rscadd: Added 'Royal Lineage' pop-up for the Duke on spawn, allowing them to choose
+      consort/suitor slots as well as define their relationship with the heirs.
+  - rscadd: Added chat pop-up on spawn that allows the consort & the prince/princess
+      to optionally inherit the Duke's surname.
+  - rscdel: Removes 'colors' choice pop-up from Duke on spawn, as its no longer necessary
+      and can instead be either set in Grand Duke role preferences or using the 'Change
+      Colors' verb on the throne.
+  - qol: Any open Consort & Suitor slots now close when the Duke far travels.
+  - qol: The Duke can now specify a preferred gender for their consort, locking the
+      Consort role to only that gender.
+  mumblemancer:
+  - bugfix: lowercased a few reagent names
+2026-12-26:
+  OrbisAnima:
+  - qol: Removes the arcane trait required to apply enchantments. Now enchantments
+      can be applied by anyone like in the past.
+  WeNeedMorePhoron:
+  - rscadd: Rearranged the Loadout Menu, moved it to Parchment Theme(s) because I
+      like it better and think we should move to it, eventually
+  - rscadd: Made the categories show up on the left and sort it properly. Donator
+      and Triumphs go to bottom
+  - rscadd: Add a "Selected Only" tool
+  - rscadd: Add a Mass Color tool because sometimes there's some crazy people who
+      main mage who decide to recolor all of their outfit every round based on a theme
+      or not and they need to save time in their life
+  - rscadd: Every ACCOUNT now have 10x loadouts they can save and load between. I
+      chose account based because character based multiplies extremely quickly.
+  - rscadd: The last 5 descriptor closed is saved - until the window is closed on
+      loadout menu.
+  - rscadd: All three parchment themes has been recolored to improve contrast to meet
+      the 4.5 to 1 ratio for contrast ratio.
+  cartmeow:
+  - bugfix: you can no longer deflect objects/weapons thrown from outside your vision
+      cone
+  - bugfix: running now has its intended parry chance penalty
+2026-12-27:
+  WeNeedMorePhoron:
+  - rscadd: Bloodless mobs no longer vomit and immobilize for at least 20 seconds
+      when ribcracked.
+  - rscadd: Moved Chronicle to TGUI and moved the Economics / Gods Influence theme
+      into it
+  - rscadd: Added a new "Charcoal" theme for Parchments that closely match the classical
+      RT look
+  borneblood:
+  - rscadd: Added a Farming skill option to Labourious Apprentice.
+  - rscadd: Added supply bundles to Labourious Apprentice that you can unwrap to get
+      several items.
+  - rscadd: Added tooltips to Labourious Apprentice choices.
+  changelingonberry:
+  - bugfix: Forlorne can no longer spawn you on maneaters
+  - refactor: Speech modifier procs
+  - rscadd: Being sundered always slurs your speech.
+  - bugfix: Being drunk no longer makes your text hideous with doubled punctuation,
+      etc
+  - qol: Pain stuttering is milder
+  mumblemancer:
+  - code_imp: replaced the previous stat description text w/ "better" text
+  plsleavemealon:
+  - balance: Pestran Missionaries have Expert Medicine skill
+  radarseas:
+  - bugfix: Ritualist now gives you novice holy skill so you can actually use it in
+      cases you got it.
+  - balance: Lich gets a lockpick ring in line for the upcoming lockpick rework.
+  - refactor: Lich now uses the proper system instead of numbers for skill levels
+  - refactor: Dreamwalker rites properly use less code w/ _ and now use the proper
+      system for skill levels instead of numbers... again.
+  - refactor: Dreamwalker job is now gone, it wasn't properly ever applied anyway
+      to you and was just sitting unused.
+  - refactor: Vampire Lord now uses the proper system instead of numbers for skill
+      levels

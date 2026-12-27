@@ -1,6 +1,8 @@
+#define FLOATING_STATUS "status_effect_floating"
+
 /datum/action/cooldown/spell/levitation
 	name = "Levitation"
-	desc = "Casting this spell allows you to float whimsically (a small amount in the air). Gravity sadly will still affect you, but your footsteps will be silent (You will also be off balanced for the duration that you float)."
+	desc = "Casting this spell allows you to float whimsically (a small amount in the air). Gravity sadly will still affect you, but your footsteps will be silent. (You will also be off balanced for the duration that you float.)"
 	button_icon = 'icons/mob/actions/roguespells.dmi'
 	button_icon_state = "rune5"
 	sound = 'sound/magic/whiteflame.ogg'
@@ -33,29 +35,36 @@
 
 	var/original_pixel_y = 0 // so we can go back to our old position
 	var/floating = FALSE
-	var/hadtrait = FALSE // failsafe for if someone has silent footsteps so we don't remove it when they stop floating
 
 /datum/action/cooldown/spell/levitation/cast(mob/living/user)
 	. = ..()
+	if(!ishuman(user))
+		to_chat(user, span_danger("You can't do that!"))
+		return FALSE
+	var/mob/living/carbon/human/spellcaster = user
 	if(floating == FALSE)
 		floating = TRUE
 		original_pixel_y = user.pixel_y
 		animate(user, pixel_y = original_pixel_y + 4, time = 0, loop = -1)
 		animate(pixel_y = original_pixel_y - 2, time = 15, loop = -1)
 		animate(pixel_y = original_pixel_y + 4, time = 15, loop = -1)
-		if(HAS_TRAIT(user, TRAIT_SILENT_FOOTSTEPS))
-			hadtrait = TRUE
-		else
-			ADD_TRAIT(owner, TRAIT_SILENT_FOOTSTEPS, "floating")
-		user.apply_status_effect(STATUS_EFFECT_OFFBALANCED, -1, "floatingoff")
+		// apply debuff & buff
+		ADD_TRAIT(spellcaster, TRAIT_SILENT_FOOTSTEPS, FLOATING_STATUS)
+		spellcaster.apply_status_effect(STATUS_EFFECT_OFFBALANCED, -1, FLOATING_STATUS)
 		to_chat(user, span_notice("I begin to float gently in the air."))
 		return TRUE
 	else
 		floating = FALSE
 		animate(user, time = 0)
 		animate(user, pixel_y = original_pixel_y, time = 5)
-		if(hadtrait == FALSE)
-			REMOVE_TRAIT(owner, TRAIT_SILENT_FOOTSTEPS, "floating")
-		user.apply_status_effect(STATUS_EFFECT_OFFBALANCED, 1, "floatingoff")
+		// footsteps return, but ONLY those w/ our defined source as the source
+		REMOVE_TRAIT(spellcaster, TRAIT_SILENT_FOOTSTEPS, FLOATING_STATUS)
+		// remove the offbalance
+		var/old_sts = spellcaster.has_status_effect(STATUS_EFFECT_OFFBALANCED)
+		spellcaster.remove_status_effect(old_sts)
+		// oh right just in case some Smart Guy tries to be Funny and Haha Break the Game. Fuck You
+		spellcaster.apply_status_effect(STATUS_EFFECT_OFFBALANCED, 2 SECONDS)
 		to_chat(user, span_notice("I descend back to the ground."))
 		return TRUE
+
+#undef FLOATING_STATUS

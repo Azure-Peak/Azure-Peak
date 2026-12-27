@@ -74,7 +74,7 @@
 			"assassin" = "Assassin (Targeted)",
 			"bandit" = "Bandit",
 			"dreamwalker" = "Dreamwalker (Marked)",
-			"gnoll" = "Gnoll (Hunted)",
+			"gnoll" = "Gnoll",
 			"hag" = "Hag",
 			"lich" = "Lich",
 			"maniac" = "Maniac",

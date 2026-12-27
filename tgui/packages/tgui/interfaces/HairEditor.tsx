@@ -42,7 +42,9 @@ type HairEditorData = {
   palette: PaletteEntry[];
   paintColor: string;
   activeGuideIcon: string | null;
+  activeBareIcon: string | null;
   activeColorMasks: MaskLayer[];
+  activeEraseMask: string | null;
   directions: DirButton[];
   directionIcons: DirGuide[];
 };
@@ -50,6 +52,8 @@ type HairEditorData = {
 const CELL_COUNT = 32;
 const CANVAS_SIZE = 32;
 const BACKGROUND = '#241b18';
+
+type BaseMode = 'none' | 'erase' | 'restore';
 
 const iconSrc = (icon?: string | null) => {
   if (!icon) {
@@ -196,6 +200,9 @@ const maskLayersKey = (layers: MaskLayer[]) =>
     .map((layer) => `${layer.color.toLowerCase()}:${layer.mask || ''}`)
     .join('|');
 
+const commitKey = (layers: MaskLayer[], eraseMask: string | null) =>
+  `${maskLayersKey(layers)}#${eraseMask || ''}`;
+
 const forEachMaskBitInRange = (
   mask: string | null | undefined,
   editMinX: number,
@@ -289,6 +296,53 @@ const drawOverlay = (
   }
 };
 
+const loadGuideImage = (src: string | null) =>
+  new Promise<HTMLImageElement | null>((resolve) => {
+    if (!src) {
+      resolve(null);
+      return;
+    }
+    const image = new Image();
+    image.onload = () => resolve(image);
+    image.onerror = () => resolve(null);
+    image.src = src;
+  });
+
+const cropGuideImage = (
+  image: HTMLImageElement,
+  editMinX: number,
+  editMinY: number,
+  editMaxY: number,
+  cropWidth: number,
+  bandHeight: number,
+) => {
+  const canvas = document.createElement('canvas');
+  canvas.width = cropWidth;
+  canvas.height = bandHeight;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) {
+    return null;
+  }
+
+  ctx.fillStyle = BACKGROUND;
+  ctx.fillRect(0, 0, cropWidth, bandHeight);
+  const srcTop = CANVAS_SIZE - editMaxY;
+  const srcBottom = CANVAS_SIZE - editMinY + 1;
+  const srcHeight = Math.max(1, srcBottom - srcTop);
+  ctx.drawImage(
+    image,
+    editMinX - 1,
+    srcTop,
+    cropWidth,
+    srcHeight,
+    0,
+    0,
+    cropWidth,
+    srcHeight,
+  );
+  return ctx.getImageData(0, 0, cropWidth, bandHeight);
+};
+
 const drawOverlayPixel = (
   ctx: CanvasRenderingContext2D,
   pixelX: number,
@@ -317,7 +371,9 @@ export const HairEditor = () => {
     palette = [],
     paintColor: paintColour,
     activeGuideIcon,
+    activeBareIcon = null,
     activeColorMasks = [],
+    activeEraseMask = null,
     directions = [],
     directionIcons = [],
   } = data;
@@ -342,7 +398,13 @@ export const HairEditor = () => {
   const occupancyRef = useRef<Map<number, string>>(
     buildOccupancy(activeColorMasks, editMinX, editMaxX, editMinY, editMaxY),
   );
+  const eraseCharsRef = useRef<string[]>(maskChars(activeEraseMask));
+  const hairGuideRef = useRef<ImageData | null>(null);
+  const bareGuideRef = useRef<ImageData | null>(null);
+  const [baseUnlocked, setBaseUnlocked] = useState<boolean>(false);
   const strokeDirtyRef = useRef<boolean>(false);
+  const deferredSyncRef = useRef<boolean>(false);
+  const [syncTick, setSyncTick] = useState<number>(0);
   const pendingCommitRef = useRef<string | null>(null);
   const pendingCommitDirRef = useRef<number | null>(null);
   const pendingPointRef = useRef<PlotPoint | null>(null);
@@ -351,11 +413,13 @@ export const HairEditor = () => {
   const strokeRef = useRef<{
     active: boolean;
     remove: boolean;
+    baseMode: BaseMode;
     dir: number;
     colour: string;
   }>({
     active: false,
     remove: false,
+    baseMode: 'none',
     dir: activeDir,
     colour: paintColour,
   });
@@ -411,9 +475,74 @@ export const HairEditor = () => {
     }
   };
 
+  const guideDataIndex = (pixelX: number, pixelY: number) =>
+    ((editMaxY - pixelY) * cropWidth + (pixelX - editMinX)) * 4;
+
+  const guideDataFits = (data: ImageData | null): data is ImageData =>
+    !!data && data.width === cropWidth && data.height === bandHeight;
+
+  const renderGuide = () => {
+    const ctx = guideCanvasRef.current?.getContext('2d');
+    if (!ctx) {
+      return;
+    }
+    const hairData = hairGuideRef.current;
+    if (!guideDataFits(hairData)) {
+      ctx.fillStyle = BACKGROUND;
+      ctx.fillRect(0, 0, cropWidth, bandHeight);
+      return;
+    }
+
+    const composite = new ImageData(
+      new Uint8ClampedArray(hairData.data),
+      cropWidth,
+      bandHeight,
+    );
+    const bareData = bareGuideRef.current;
+    if (guideDataFits(bareData)) {
+      forEachMaskBitInRange(
+        eraseCharsRef.current.join(''),
+        editMinX,
+        editMaxX,
+        editMinY,
+        editMaxY,
+        (pixelX, pixelY) => {
+          const index = guideDataIndex(pixelX, pixelY);
+          composite.data.set(bareData.data.subarray(index, index + 4), index);
+        },
+      );
+    }
+    ctx.putImageData(composite, 0, 0);
+  };
+
+  const drawGuidePixel = (pixelX: number, pixelY: number, erased: boolean) => {
+    const ctx = guideCanvasRef.current?.getContext('2d');
+    const hairData = hairGuideRef.current;
+    const bareData = bareGuideRef.current;
+    if (!ctx || !guideDataFits(hairData)) {
+      return;
+    }
+    let source = hairData;
+    if (erased && guideDataFits(bareData)) {
+      source = bareData;
+    }
+    const index = guideDataIndex(pixelX, pixelY);
+    ctx.putImageData(
+      new ImageData(source.data.slice(index, index + 4), 1, 1),
+      pixelX - editMinX,
+      editMaxY - pixelY,
+    );
+  };
+
   useEffect(() => {
+    if (strokeRef.current.active) {
+      deferredSyncRef.current = true;
+      return;
+    }
+    deferredSyncRef.current = false;
+
     const incomingLayers = activeColorMasks;
-    const incomingKey = maskLayersKey(incomingLayers);
+    const incomingKey = commitKey(incomingLayers, activeEraseMask);
     const pendingCommit = pendingCommitRef.current;
 
     if (pendingCommitDirRef.current !== activeDir) {
@@ -437,9 +566,20 @@ export const HairEditor = () => {
       editMinY,
       editMaxY,
     );
+    eraseCharsRef.current = maskChars(activeEraseMask);
     strokeDirtyRef.current = false;
     setMaskLayers(incomingLayers);
-  }, [activeColorMasks, activeDir, editMinX, editMaxX, editMinY, editMaxY]);
+    renderGuide();
+  }, [
+    activeColorMasks,
+    activeEraseMask,
+    syncTick,
+    activeDir,
+    editMinX,
+    editMaxX,
+    editMinY,
+    editMaxY,
+  ]);
 
   useEffect(() => {
     maskLayersRef.current = maskLayers;
@@ -454,65 +594,43 @@ export const HairEditor = () => {
     strokeRef.current.colour = localPaintColour;
   }, [activeDir, localPaintColour]);
 
+  const guideSrc = iconSrc(activeGuideIcon || activeGuide?.icon);
+  const bareSrc = iconSrc(activeBareIcon);
+
   useEffect(() => {
-    const canvas = guideCanvasRef.current;
-    if (!canvas) {
-      return;
-    }
-    const ctx = canvas.getContext('2d');
-    if (!ctx) {
-      return;
-    }
-
-    ctx.clearRect(0, 0, CANVAS_SIZE, bandHeight);
-    ctx.fillStyle = BACKGROUND;
-    ctx.fillRect(0, 0, CANVAS_SIZE, bandHeight);
-
-    const drawGuide = (image?: HTMLImageElement | null) => {
-      ctx.clearRect(0, 0, cropWidth, bandHeight);
-      ctx.fillStyle = BACKGROUND;
-      ctx.fillRect(0, 0, cropWidth, bandHeight);
-
-      if (!image) {
-        return;
-      }
-
-      const srcTop = CANVAS_SIZE - editMaxY;
-      const srcBottom = CANVAS_SIZE - editMinY + 1;
-      const srcHeight = Math.max(1, srcBottom - srcTop);
-      ctx.drawImage(
-        image,
-        editMinX - 1,
-        srcTop,
-        cropWidth,
-        srcHeight,
-        0,
-        0,
-        cropWidth,
-        srcHeight,
-      );
+    let cancelled = false;
+    Promise.all([loadGuideImage(guideSrc), loadGuideImage(bareSrc)]).then(
+      ([hairImage, bareImage]) => {
+        if (cancelled) {
+          return;
+        }
+        hairGuideRef.current = hairImage
+          ? cropGuideImage(
+              hairImage,
+              editMinX,
+              editMinY,
+              editMaxY,
+              cropWidth,
+              bandHeight,
+            )
+          : null;
+        bareGuideRef.current = bareImage
+          ? cropGuideImage(
+              bareImage,
+              editMinX,
+              editMinY,
+              editMaxY,
+              cropWidth,
+              bandHeight,
+            )
+          : null;
+        renderGuide();
+      },
+    );
+    return () => {
+      cancelled = true;
     };
-
-    const src = iconSrc(activeGuideIcon || activeGuide?.icon);
-    if (!src) {
-      drawGuide(null);
-      return;
-    }
-
-    const image = new Image();
-    image.onload = () => {
-      drawGuide(image);
-    };
-    image.src = src;
-  }, [
-    activeGuide,
-    activeGuideIcon,
-    editMinX,
-    editMaxY,
-    editMinY,
-    cropWidth,
-    bandHeight,
-  ]);
+  }, [guideSrc, bareSrc, editMinX, editMinY, editMaxY, cropWidth, bandHeight]);
 
   useEffect(() => {
     const canvas = overlayCanvasRef.current;
@@ -539,17 +657,24 @@ export const HairEditor = () => {
     strokeRef.current.active = false;
     lastPointRef.current = null;
     if (!strokeDirtyRef.current) {
+      if (deferredSyncRef.current) {
+        setSyncTick((tick) => tick + 1);
+      }
       return;
     }
 
     strokeDirtyRef.current = false;
     const nextLayers = cloneMaskLayers(maskLayersRef.current);
-    pendingCommitRef.current = maskLayersKey(nextLayers);
+    const nextEraseMask = maskCharsHaveBits(eraseCharsRef.current)
+      ? eraseCharsRef.current.join('')
+      : null;
+    pendingCommitRef.current = commitKey(nextLayers, nextEraseMask);
     pendingCommitDirRef.current = strokeRef.current.dir;
     setMaskLayers(nextLayers);
     act('plot_commit', {
       dir: strokeRef.current.dir,
       colorMasks: nextLayers,
+      eraseMask: nextEraseMask,
     });
   };
 
@@ -585,6 +710,7 @@ export const HairEditor = () => {
     points: PlotPoint[],
     remove: boolean,
     colour: string,
+    baseMode: BaseMode,
   ) => {
     const layerMasks = new Map<string, { color: string; chars: string[] }>();
     for (const layer of maskLayersRef.current) {
@@ -597,10 +723,20 @@ export const HairEditor = () => {
     let changed = false;
     const nextColour = colour.toLowerCase();
     const overlayCtx = overlayCanvasRef.current?.getContext('2d');
+    const eraseChars = eraseCharsRef.current;
 
     for (const point of points) {
       const key = pixelIndex(point.x, point.y);
       const currentColour = occupancy.get(key);
+      if (baseMode !== 'none') {
+        const erase = baseMode === 'erase';
+        if (setMaskCharsBit(eraseChars, point.x, point.y, erase)) {
+          drawGuidePixel(point.x, point.y, erase);
+          changed = true;
+        }
+        continue;
+      }
+
       if (remove && !currentColour) {
         continue;
       }
@@ -643,6 +779,7 @@ export const HairEditor = () => {
       return;
     }
 
+    strokeDirtyRef.current = true;
     const nextLayers: MaskLayer[] = [];
     for (const layer of layerMasks.values()) {
       if (maskCharsHaveBits(layer.chars)) {
@@ -650,7 +787,6 @@ export const HairEditor = () => {
       }
     }
     maskLayersRef.current = nextLayers;
-    strokeDirtyRef.current = true;
   };
 
   const flushPendingStrokePoint = () => {
@@ -665,6 +801,7 @@ export const HairEditor = () => {
       points,
       strokeRef.current.remove,
       strokeRef.current.colour,
+      strokeRef.current.baseMode,
     );
     lastPointRef.current = point;
   };
@@ -754,10 +891,15 @@ export const HairEditor = () => {
     strokeRef.current.remove = remove;
     strokeRef.current.dir = activeDir;
     strokeRef.current.colour = localPaintColour;
+    let baseMode: BaseMode = 'none';
+    if (baseUnlocked) {
+      baseMode = remove ? 'erase' : 'restore';
+    }
+    strokeRef.current.baseMode = baseMode;
     strokeDirtyRef.current = false;
     clearQueuedStrokePoint();
     lastPointRef.current = point;
-    applyStrokePoints([point], remove, localPaintColour);
+    applyStrokePoints([point], remove, localPaintColour, baseMode);
   };
 
   if (!ready) {
@@ -773,7 +915,7 @@ export const HairEditor = () => {
   }
 
   return (
-    <Window title="Custom Hair" width={420} height={600}>
+    <Window title="Custom Hair" width={420} height={650}>
       <Window.Content>
         <Stack vertical fill>
           <Stack.Item>
@@ -790,7 +932,26 @@ export const HairEditor = () => {
               <Stack.Item>
                 <Stack>
                   <Stack.Item>
-                    <Button color="average" onClick={() => act('clear')}>
+                    <Button
+                      icon={baseUnlocked ? 'unlock' : 'lock'}
+                      color={baseUnlocked ? 'bad' : 'transparent'}
+                      selected={baseUnlocked}
+                      tooltip={
+                        baseUnlocked
+                          ? 'Base hair is unlocked: RMB cuts pixels out of the hairstyle, LMB brings them back. Painting is off.'
+                          : 'Base hair is locked: RMB only removes pixels you added. Unlock to cut pixels out of the hairstyle itself.'
+                      }
+                      onClick={() => setBaseUnlocked(!baseUnlocked)}
+                    >
+                      Base Hair
+                    </Button>
+                  </Stack.Item>
+                  <Stack.Item>
+                    <Button
+                      color="average"
+                      tooltip="Removes added pixels and restores cut out ones."
+                      onClick={() => act('clear')}
+                    >
                       Reset Edits
                     </Button>
                   </Stack.Item>
@@ -912,8 +1073,9 @@ export const HairEditor = () => {
                 />
               </Box>
               <Box mt={1} textAlign="center" fontSize={0.9} textColor="#c7b8a1">
-                LMB to add pixels (You can drag-click). Alt+LMB to pick colour.
-                RMB to delete added pixels.
+                LMB to add pixels, RMB to delete them (hold to drag). Alt+LMB to
+                pick colour. Unlocked Base Hair: RMB cuts the hairstyle, LMB
+                restores it.
               </Box>
             </Section>
           </Stack.Item>

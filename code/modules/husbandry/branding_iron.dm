@@ -108,5 +108,5 @@
 	if(!do_after(user, LIVESTOCK_BRAND_TIME, target = animal) || QDELETED(domestic) || animal.stat == DEAD || !is_hot())
 		return
 	domestic.set_brand(my_brand)
-	playsound(animal, 'sound/items/firesnuff.ogg', 60, TRUE)
+	playsound(animal, "burn", 100, TRUE)
 	to_chat(user, span_notice("\The [animal] [domestic.count > 1 ? "are" : "is"] branded as mine now.[length(my_brand.herds)] out of [my_brand.max_herds] herds."))

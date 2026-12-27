@@ -6,6 +6,7 @@ MAP=$1
 echo Testing $MAP
 
 tools/deploy.sh ci_test
+find modular -name "*.dmi" -exec cp --parents {} ci_test/ \;
 mkdir ci_test/config
 mkdir ci_test/data
 

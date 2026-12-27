@@ -1,7 +1,7 @@
 /obj/structure/roguemachine/contractledger/proc/play_reject_sound()
 	playsound(src, 'sound/misc/machineno.ogg', 80, FALSE, -1)
 
-/obj/structure/roguemachine/contractledger/proc/sign_contract(mob/user, ref, proclaimed = FALSE, foes = null)
+/obj/structure/roguemachine/contractledger/proc/sign_contract(mob/user, ref, proclaimed = FALSE, foes = null, lieutenant_mode = FALSE)
 	if(!ref)
 		return
 	if(!SStreasury.has_account(user))
@@ -79,8 +79,14 @@
 	if(uses_solo_allowance)
 		SSquestpool.mark_solo_signed(user, Q)
 
+	var/lieutenant_note = ""
+	if(lieutenant_mode && istype(Q, /datum/quest/kill/notorious_bounty))
+		var/datum/quest/kill/notorious_bounty/bounty = Q
+		if(bounty.enable_lieutenant_mode())
+			lieutenant_note = "Lieutenant Mode "
+
 	Q.bind_new_scroll(user, get_turf(src))
-	log_quest(user.ckey, user.mind, user, "Sign [Q.proclaimed ? "Proclaimed " : ""][Q.quest_type]")
+	log_quest(user.ckey, user.mind, user, "Sign [Q.proclaimed ? "Proclaimed " : ""][lieutenant_note][Q.quest_type]")
 	Q.take_deposit(SStreasury.get_account(user))
 
 /obj/structure/roguemachine/contractledger/proc/resolve_turnin_mode(mob/user, obj/item/quest_writ/scroll, mob/living/holder)
@@ -113,6 +119,9 @@
 	var/datum/quest/completed_quest = scroll.assigned_quest
 	var/holder_name = completed_quest.quest_receiver_name
 	var/mob/beneficiary = (mode == QUEST_TURNIN_OFFICIAL) ? holder : user
+	if(completed_quest.is_reward_barred(beneficiary))
+		say("[beneficiary == user ? "You" : beneficiary.real_name] fled the fight and can't be paid. Another member of the fellowship must turn it in.")
+		return
 	var/datum/fund/benef_account = SStreasury.get_account(beneficiary)
 	if(!benef_account)
 		if(mode == QUEST_TURNIN_OFFICIAL)

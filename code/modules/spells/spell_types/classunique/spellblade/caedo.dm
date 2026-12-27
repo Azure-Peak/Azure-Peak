@@ -36,6 +36,9 @@
 	var/strike_damage = 40
 	var/empower_cost = 3
 
+/datum/action/cooldown/spell/caedo/momentum_empower_threshold()
+	return empower_cost
+
 /datum/action/cooldown/spell/caedo/cast(atom/cast_on)
 	. = ..()
 	var/mob/living/carbon/human/H = owner

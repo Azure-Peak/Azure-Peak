@@ -1,5 +1,6 @@
 /obj/projectile/magic/seeker_orb
 	name = "seeker orb"
+	collision_element = PROJECTILE_ELEMENT_ARCYNE
 	icon = 'icons/obj/magic_projectiles.dmi'
 	icon_state = "seeker_orb"
 	damage = SPELL_DMG(5)
@@ -26,6 +27,9 @@
 /obj/projectile/magic/seeker_orb/process_homing()
 	if(QDELETED(homing_target))
 		homing = FALSE
+		return FALSE
+	if(loc == homing_target)
+		qdel(src)
 		return FALSE
 	var/desired_angle = Get_Angle(src, homing_target)
 	var/diff = closer_angle_difference(Angle, desired_angle)

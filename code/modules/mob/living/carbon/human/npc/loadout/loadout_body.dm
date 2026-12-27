@@ -3,6 +3,7 @@
 	abstract_type = /datum/npc_body
 	var/species
 	var/list/species_pool
+	var/list/excluded_species
 	var/body_gender
 	var/randomise_character = TRUE
 	var/random_hair = TRUE
@@ -11,6 +12,8 @@
 	var/random_voice = TRUE
 	var/male_name_file
 	var/female_name_file
+	var/male_epithet_file
+	var/female_epithet_file
 	var/aggro_system = TRUE
 	var/voice
 	var/list/voicepacks
@@ -31,10 +34,13 @@
 		return
 	var/chosen_species = species
 	if(!chosen_species && length(species_pool))
-		chosen_species = pick(species_pool)
+		chosen_species = pick(species_pool - excluded_species)
 	if(chosen_species)
 		H.set_species(chosen_species)
-	H.gender = body_gender ? body_gender : pick(MALE, FEMALE)
+	apply_gender(H, body_gender ? body_gender : pick(MALE, FEMALE))
+
+/datum/npc_body/proc/apply_gender(mob/living/carbon/human/H, new_gender)
+	H.gender = new_gender
 	if(randomise_character)
 		H.dna.species.random_character(H)
 
@@ -86,6 +92,9 @@
 	if(!name_file)
 		return
 	H.real_name = pick(world.file2list(name_file))
+	var/epithet_file = (H.gender == FEMALE) ? female_epithet_file : male_epithet_file
+	if(epithet_file)
+		H.real_name = "[H.real_name] [pick(world.file2list(epithet_file))]"
 
 /datum/npc_body/proc/finish(mob/living/carbon/human/H)
 	if(!H)

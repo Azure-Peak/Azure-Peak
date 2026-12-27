@@ -65,7 +65,7 @@
 
 	var/cast_dir = H.dir
 	for(var/turf/affected_turf in affected_turfs)
-		new /obj/effect/temp_visual/telegraph/wall(affected_turf)
+		new /obj/effect/temp_visual/telegraph/wall/ward(affected_turf)
 		addtimer(CALLBACK(src, PROC_REF(spawn_ward), affected_turf, H, cast_dir), 1 SECONDS)
 
 	H.visible_message(span_notice("[H] raises a shimmering arrow ward!"))
@@ -120,3 +120,6 @@
 /obj/structure/arrow_ward/examine(mob/user)
 	. = ..()
 	. += span_info("The ward shimmers faintly. Projectiles from the front are deflected, but you can walk and shoot through from behind.")
+
+/obj/effect/temp_visual/telegraph/wall/ward
+	light_color = GLOW_COLOR_WARD

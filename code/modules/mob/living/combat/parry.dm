@@ -16,9 +16,6 @@
 //	if(!cmode) // not currently used, see cmode check above
 //		prob2defend = max(prob2defend-15,0)
 
-	if(m_intent == MOVE_INTENT_RUN)
-		prob2defend = max(prob2defend-15,0)
-
 	if(HAS_TRAIT(src, TRAIT_CHUNKYFINGERS))
 		return FALSE
 	if(pulledby || pulling)
@@ -207,6 +204,9 @@
 		if(HAS_TRAIT(attacker, TRAIT_FENCERDEXTERITY))
 			prob2defend -= 5
 
+	if(m_intent == MOVE_INTENT_RUN)
+		prob2defend -= 15
+
 	prob2defend = clamp(prob2defend, 5, 90)
 	if(HAS_TRAIT(user, TRAIT_HARDSHELL) && defender.client)	//Dwarf-merc specific limitation w/ their armor on in pvp
 		prob2defend = clamp(prob2defend, 5, 70)
@@ -226,6 +226,9 @@
 
 	if(has_status_effect(/datum/status_effect/swingdelay/penalty))
 		prob2defend = clamp(prob2defend - 50, 5, 90)
+
+	if(world.time < mob_timers[MT_STUMBLE])
+		prob2defend = round(prob2defend * 0.5)
 
 	if(HAS_TRAIT(src, TRAIT_NODEF))
 		prob2defend = 0

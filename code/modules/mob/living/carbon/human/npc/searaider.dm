@@ -4,7 +4,6 @@
 	d_intent = INTENT_PARRY
 	faction = list(FACTION_GRONNMEN, FACTION_STATION)
 	ambushable = FALSE
-	dodgetime = 30
 	blood_toll_bucket = STATS_KILLED_GRONNMEN
 
 /mob/living/carbon/human/species/human/northern/searaider/ambush
@@ -28,6 +27,11 @@
 /mob/living/carbon/human/species/human/northern/searaider/huscarl/ambush
 	threat_point = THREAT_DEADLY
 	ambush_faction = "raiders"
+
+/mob/living/carbon/human/species/human/northern/searaider/berserker
+	npc_archetype = /datum/npc_archetype/searaider/berserker
+	threat_point = THREAT_ELITE
+	boss_class = BOSS_CLASS_BERSERKER
 
 /mob/living/carbon/human/species/human/northern/searaider/shaman
 	npc_archetype = /datum/npc_archetype/searaider/shaman

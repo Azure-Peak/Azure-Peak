@@ -32,6 +32,8 @@
 // Harmless water bolt
 /obj/projectile/energy/waterbolt
 	name = "water bolt"
+	collision_element = PROJECTILE_ELEMENT_WATER
+	collision_power = SPELL_DMG(30)
 	icon = 'icons/obj/magic_projectiles.dmi'
 	icon_state = "arcyne_bolt"
 	guard_deflectable = TRUE

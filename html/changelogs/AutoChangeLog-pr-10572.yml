@@ -1,0 +1,5 @@
+author: "Quinalion"
+delete-after: True
+changes:
+  - bugfix: "Mace smashes deal their intended bonus damage to armor integrity again."
+  - bugfix: "Arbelos cuts are now as fast as a katar's, as intended."

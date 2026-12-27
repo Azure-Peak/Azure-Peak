@@ -47,6 +47,9 @@
 	var/min_momentum = 7
 	var/empowered_momentum = 10
 
+/datum/action/cooldown/spell/storm_of_psydon/momentum_empower_threshold()
+	return empowered_momentum
+
 /datum/action/cooldown/spell/storm_of_psydon/get_spell_statistics(mob/living/user)
 	var/list/stats = ..()
 	stats += span_info("Damage: [punch_damage] blunt per punch, [kick_damage] blunt kick")

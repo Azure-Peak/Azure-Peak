@@ -17,6 +17,7 @@ import {
   RetrievalProgressLine,
   WhisperLine,
 } from './QuestScroll/Marginalia';
+import { PurgeWrit } from './QuestScroll/PurgeWrit';
 import { RecoveryWrit } from './QuestScroll/RecoveryWrit';
 import {
   COMMISSION_SEAL,
@@ -40,6 +41,7 @@ import {
   parchment,
   titleHint,
   WRIT_TYPE_CARRIAGE,
+  WRIT_TYPE_PURGE,
   WRIT_TYPE_RECOVERY,
   WRIT_TYPE_TOWNER,
   writBody,
@@ -158,6 +160,13 @@ const MarginaliaSection = (props: MarginaliaSectionProps) => {
           </i>
         </div>
       )}
+      {!!data.can_refresh_roster && (
+        <div style={marginaliaLine}>
+          <Button onClick={() => act('refresh_roster')}>
+            Count my current fellowship
+          </Button>
+        </div>
+      )}
       {!!data.is_towner && !data.complete && (
         <div style={marginaliaLine}>
           <i>
@@ -239,6 +248,15 @@ const WRIT_TYPE_RENDERERS: Record<string, WritRenderer> = {
       deliveryItem={props.data.delivery_item}
       {...rewardPropsOf(props)}
       {...sealPropsOf(props)}
+    />
+  ),
+  [WRIT_TYPE_PURGE]: (props) => (
+    <PurgeWrit
+      realm={props.realm}
+      named={props.data.named_target}
+      patron={props.data.faction_patron}
+      crimes={props.crimes}
+      {...factionGroupPropsOf(props)}
     />
   ),
   [WRIT_TYPE_TOWNER]: (props) => (
@@ -378,6 +396,7 @@ export const QuestScroll = () => {
     hasHuntTimer ||
     !!data.blockade_armed ||
     !!data.armed ||
+    !!data.can_refresh_roster ||
     hasTownerSeal;
   const hasSealBanners = !!(data.shows_commission_seal || data.levy_exempt);
 

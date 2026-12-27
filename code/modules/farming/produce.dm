@@ -517,6 +517,7 @@
 	icon_state = "sugar"
 	tastes = list("sweet" = 1)
 	list_reagents = list(/datum/reagent/consumable/sugar = 15)
+	grind_results = list(/datum/reagent/consumable/sugar = 15)
 
 /obj/item/reagent_containers/food/snacks/pepper
 	name = "pepper"
@@ -525,6 +526,7 @@
 	icon_state = "pepper"
 	tastes = list("tingling spiciness" = 1, "a subtle hint of bitterness" = 1)
 	list_reagents = list(/datum/reagent/consumable/blackpepper = 1)
+	grind_results = list(/datum/reagent/consumable/blackpepper = 1)
 
 /obj/item/reagent_containers/food/snacks/grown/pepperseed
 	name = "pepperberries"
@@ -535,6 +537,7 @@
 	tastes = list("spiciness" = 1, "slightly less bitterness" = 1)
 	grind_results = list(/datum/reagent/consumable/blackpepper = 1)
 	mill_result = /obj/item/reagent_containers/food/snacks/pepper
+	grind_results = list(/datum/reagent/consumable/blackpepper = 1)
 
 /obj/item/reagent_containers/food/snacks/allspice
 	name = "allspice"

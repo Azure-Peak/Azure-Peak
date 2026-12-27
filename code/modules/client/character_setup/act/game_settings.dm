@@ -46,6 +46,8 @@
 				PM.backdrop(parent.mob)
 				PM = locate(/atom/movable/screen/plane_master/game_world_above) in parent.screen
 				PM.backdrop(parent.mob)
+				PM = locate(/atom/movable/screen/plane_master/canopy) in parent.screen
+				PM.backdrop(parent.mob)
 			return TRUE
 		if("windowflashing")
 			windowflashing = !windowflashing

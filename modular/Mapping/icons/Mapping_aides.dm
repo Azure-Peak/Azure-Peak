@@ -118,3 +118,17 @@
 			L.remove_status_effect(/datum/status_effect/buff/healing/spider_cocoon)
 		A.forceMove(T)
 	return ..()
+
+/obj/structure/spider/cocoon/blood
+	name = "red cocoon"
+	desc = "A red-tinted cocoon that smells faintly of iron and blood, terrifying."
+	color = "#8a1a0f"
+	static_debris = null
+
+/obj/structure/spider/cocoon/blood/Entered(atom/movable/AM, atom/oldLoc)
+	. = ..()
+	ADD_TRAIT(AM, TRAIT_NO_ROT, REF(src))
+
+/obj/structure/spider/cocoon/blood/Exited(atom/movable/AM, atom/newLoc)
+	. = ..()
+	REMOVE_TRAIT(AM, TRAIT_NO_ROT, REF(src))

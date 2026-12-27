@@ -4,6 +4,10 @@
 #define FIELD_OF_VISION_BLOCKER_PLANE -199
 #define FIELD_OF_VISION_BLOCKER_RENDER_TARGET "*fovblock"
 
+#define CANOPY_CUTOUT_PLANE -198
+#define CANOPY_CUTOUT_RENDER_TARGET "*canopy_cutout"
+#define CANOPY_CUTOUT_ALPHA 128
+
 #define CLICKCATCHER_PLANE -99
 
 #define PLANE_SPACE -95
@@ -25,6 +29,7 @@
 #define GAME_PLANE_HIGHEST -2
 #define WEATHER_EFFECT_PLANE -1
 #define BLACKNESS_PLANE 0
+#define CANOPY_PLANE 1
 
 #define SPACE_LAYER 1.8
 //#define TURF_LAYER 2 //For easy recordkeeping; this is a byond define
@@ -113,13 +118,9 @@
 
 #define GRAIN_LAYER 13
 
-#define WEATHER_PLANE 13
-
 /// Fog weather rendering
 #define PLANE_FOG_CUTTER 14
 #define FOG_RENDER_TARGET "*FOG_RENDER_TARGET"
-
-#define INDOOR_PLANE 15
 
 #define SUNLIGHTING_PLANE 16
 #define SUNLIGHTING_RENDER_TARGET "*SUNLIGHT_PLANE"

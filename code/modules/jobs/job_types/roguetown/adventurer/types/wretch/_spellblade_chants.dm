@@ -58,7 +58,7 @@ GLOBAL_LIST_INIT_TYPED(npc_spellblade_chants, /datum/spellblade_chant, build_spe
 	name = "macebearer"
 	subclass_spells = list(
 		/datum/action/cooldown/spell/telegraphed_strike/spellblade/shatter,
-		/datum/action/cooldown/spell/telegraphed_strike/spellblade/tremor,
+		/datum/action/cooldown/spell/telegraphed_strike/spellblade/aftershock,
 		/datum/action/cooldown/spell/charge,
 		/datum/action/cooldown/spell/cataclysm
 	)

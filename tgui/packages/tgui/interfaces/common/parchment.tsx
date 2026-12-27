@@ -22,7 +22,10 @@ export const BUTTON_BG = 'var(--p-button-bg)';
 export const TITLE = 'var(--p-title)';
 export const TITLE_FONT = 'var(--p-title-font)';
 
-export const SERIF = '"Lora", Georgia, serif';
+export const tintedInk = (color: string) =>
+  `oklch(from ${color} clamp(var(--p-tint-min), l, var(--p-tint-max)) min(c, var(--p-tint-chroma, 0.15)) h)`;
+
+export const SERIF = 'var(--p-font-family, "Lora", Georgia, serif)';
 
 export const pageStyle: CSSProperties = {
   position: 'relative',

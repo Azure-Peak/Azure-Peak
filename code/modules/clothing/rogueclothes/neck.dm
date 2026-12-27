@@ -463,7 +463,7 @@
 /obj/item/clothing/neck/roguetown/fencerguard/update_icon()
 	cut_overlays()
 	if(get_detail_tag())
-		var/mutable_appearance/pic = mutable_appearance(icon(icon, "[icon_state][detail_tag]"))
+		var/mutable_appearance/pic = mutable_appearance(icon, "[icon_state][detail_tag]")
 		pic.appearance_flags = RESET_COLOR
 		if(get_detail_color())
 			pic.color = get_detail_color()
@@ -563,6 +563,7 @@
 	/// Used to see whether or not we display the wrist icon or the neck icon regardless.
 	var/wrist_display = FALSE
 	no_loot_taint = TRUE
+	allowed_race = list(RACES_CLOTHED /datum/species/gnoll)
 
 /obj/item/clothing/neck/roguetown/psicross/mob_can_equip(mob/living/M, mob/living/equipper, slot, disable_warning = FALSE, bypass_equip_delay_self = FALSE)
 	if(slot == SLOT_WRISTS || (wrist_display && slot != SLOT_NECK))
@@ -1841,7 +1842,7 @@
 		return
 	else if(slot == SLOT_NECK)
 		active_item = TRUE
-		to_chat(user, span_warning("This accursed collar blocks my spellcasting!"))
+		to_chat(user, span_danger("Your wicked deeds have finally caught up to you, but this need not be the end of your story. The collar fastened around your neck may temporarily weaken you, but your freedom is not beyond reach. Seek out a LIBERTAS machine, purchase a key of liberation through the black market, or work with your captors and negotiate to earn your freedom."))
 		ADD_TRAIT(user, TRAIT_SPELLCOCKBLOCK, "castificocollar")
 		if(bounty_amount >= 100 && bounty_amount <= 250)
 			user.apply_status_effect(/datum/status_effect/debuff/castificot1)

@@ -64,6 +64,7 @@
 	data["below_reserve"] = (data["food_stipend"] && SStreasury.discretionary_fund.balance < wage_reserve) ? TRUE : FALSE
 	data["no_deposit"] = TRUE
 	withdraw_tab.add_export_licence(data, user)
+	withdraw_tab.add_royal_withdraw(data, user)
 	data["next_market_day_minutes"] = max(1, CEILING(seconds_until_market_day() / 60, 1))
 	data["title"] = "Vomitorium"
 	data["subtitle"] = "Put in mammon, then withdraw goods from the local stockpile."
@@ -82,6 +83,11 @@
 			if(!D)
 				return TRUE
 			if(withdraw_tab.do_withdraw(D, usr))
+				flick("submit_anim", src)
+			return TRUE
+		if("withdraw_royal")
+			var/datum/roguestock/D = locate(params["ref"]) in SStreasury.stockpile_datums
+			if(D && withdraw_tab.do_royal_withdraw(D, usr))
 				flick("submit_anim", src)
 			return TRUE
 		if("set_category")

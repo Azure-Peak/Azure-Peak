@@ -48,41 +48,10 @@
 		data["unavailable"] = JOB_UNAVAILABLE_PQ
 		data["unavailable_details"] = "(Max PQ: [job.max_pq])"
 		return data
-	var/list/restricted_quirks = job.get_quirk_job_lock_names(src)
-	if(length(restricted_quirks))
+	var/virtue_vice_details = job.get_unavailable_details(JOB_UNAVAILABLE_VIRTUESVICE, src)
+	if(virtue_vice_details)
 		data["unavailable"] = JOB_UNAVAILABLE_VIRTUESVICE
-		data["unavailable_details"] = "(Disallowed by Quirk: [english_list(restricted_quirks)])"
-		return data
-	var/list/restricted_virtues = job.get_restricted_virtue_names(src)
-	if(length(restricted_virtues) && length(job.vice_restrictions))
-		var/list/restricted_list = restricted_virtues.Copy()
-		for(var/cf_type in charflaws)
-			if(cf_type in job.vice_restrictions)
-				var/datum/charflaw/cf = GLOB.character_flaws_singletons[cf_type]
-				restricted_list.Add(cf.name)
-		if(length(restricted_list))
-			var/restrict_text = english_list(restricted_list)
-			data["unavailable"] = JOB_UNAVAILABLE_VIRTUESVICE
-			data["unavailable_details"] = "(Disallowed by Virtues / Vice: [restrict_text])"
-			return data
-	if(length(restricted_virtues))
-		data["unavailable"] = JOB_UNAVAILABLE_VIRTUESVICE
-		data["unavailable_details"] = "(Disallowed by Virtue: [english_list(restricted_virtues)])"
-		return data
-	if(length(job.vice_restrictions))
-		var/list/restricted_list = list()
-		for(var/cf_type in charflaws)
-			if(cf_type in job.vice_restrictions)
-				var/datum/charflaw/cf = GLOB.character_flaws_singletons[cf_type]
-				restricted_list.Add(cf.name)
-		if(length(restricted_list))
-			var/restrict_text = english_list(restricted_list)
-			data["unavailable"] = JOB_UNAVAILABLE_VIRTUESVICE
-			data["unavailable_details"] = "(Disallowed by Vice: [restrict_text])"
-			return data
-	if(job.prefs_all_subclasses_restricted(user.client))
-		data["unavailable"] = JOB_UNAVAILABLE_VIRTUESVICE
-		data["unavailable_details"] = "(Disallowed by Subclass Virtues/Vice)"
+		data["unavailable_details"] = virtue_vice_details
 		return data
 	var/job_unavailable = JOB_AVAILABLE
 	if(isnewplayer(parent?.mob))
@@ -94,6 +63,7 @@
 	)
 	if(!(job_unavailable in acceptable_unavailables))
 		data["unavailable"] = job_unavailable
+		data["unavailable_details"] = job.get_unavailable_details(job_unavailable, src) || ""
 		return data
 
 	return data
