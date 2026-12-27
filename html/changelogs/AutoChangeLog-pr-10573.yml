@@ -1,0 +1,5 @@
+author: "ShadowLarkens"
+delete-after: True
+changes:
+  - bugfix: "Chat should scroll a little more consistently, more chat fixes coming soon"
+  - bugfix: "TGUI now has 60 seconds to open a new window instead of timing out after <10 seconds. Should take less time to detect broken zombie windows too."
