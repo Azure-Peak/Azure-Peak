@@ -992,6 +992,7 @@
 /turf/open/floor/rogue/hexstone,
 /area/rogue/under/cave/dwarven_workshop)
 "de" = (
+/obj/effect/landmark/dungeon_stash,
 /obj/structure/chair/stool/rogue{
 	pixel_x = -6;
 	pixel_y = 3
@@ -1732,6 +1733,32 @@
 /mob/living/simple_animal/hostile/retaliate/rogue/infernal/watcher,
 /turf/open/floor/rogue/blocks,
 /area/rogue/under/cave/dwarven_workshop)
+"ru" = (
+/obj/effect/landmark/dungeon_stash,
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/dwarven_workshop)
+"tw" = (
+/obj/effect/landmark/dungeon_stash,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/dwarven_workshop)
+"GE" = (
+/obj/effect/landmark/dungeon_stash,
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/dwarven_workshop)
+"LD" = (
+/obj/effect/landmark/dungeon_stash,
+/mob/living/simple_animal/hostile/retaliate/rogue/infernal/hellhound,
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/dwarven_workshop)
+"TP" = (
+/obj/effect/landmark/dungeon_stash,
+/turf/open/floor/rogue/volcanic,
+/area/rogue/under/cave/dwarven_workshop)
+"XX" = (
+/obj/effect/landmark/dungeon_stash,
+/obj/effect/decal/cleanable/blood/old,
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/dwarven_workshop)
 
 (1,1,1) = {"
 aa
@@ -2136,7 +2163,7 @@ ab
 at
 ay
 ay
-ay
+tw
 ay
 ax
 af
@@ -2299,7 +2326,7 @@ ah
 aM
 af
 ak
-ah
+ru
 aL
 af
 aa
@@ -2387,7 +2414,7 @@ bf
 ah
 be
 ah
-ah
+ru
 bd
 bc
 bb
@@ -2509,7 +2536,7 @@ aa
 aa
 bH
 br
-br
+GE
 bA
 aa
 aa
@@ -2992,7 +3019,7 @@ aa
 br
 aa
 bl
-bl
+TP
 aa
 cl
 br
@@ -3062,7 +3089,7 @@ cJ
 ah
 ah
 cC
-aw
+XX
 an
 ak
 af
@@ -3586,7 +3613,7 @@ aa
 ae
 ee
 aO
-an
+LD
 ah
 ak
 ak

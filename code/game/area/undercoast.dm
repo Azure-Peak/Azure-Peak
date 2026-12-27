@@ -95,7 +95,7 @@
 
 /area/rogue/under/cave/dwarven_workshop
 	name = "Ancient Dwarven Workshop"
-	loot_budget = LOOT_BUDGET_DWARVEN_WORKSHOP
+	loot_budget = DWARVEN_WORKSHOP_LOOSE_LOOT
 	icon_state = "under"
 	first_time_text = "ANCIENT DWARVEN WORKSHOP"
 	deathsight_message = "deep in the womb of Mount Golgotha, air crackling in heat  deep within volcanic caverns, air thick with heat distortion"
