@@ -310,6 +310,7 @@
 
 /obj/item/storage/backpack/rogue/backpack/artifact
 	name = "backpack of the loot gobblen"
+	desc = "For the REALLY discerning goblins to loot an entire ruin and the Duchy empty."
 	component_type = /datum/component/storage/concrete/roguetown/backpack/loot
 	sellprice = ARTIFACT_SELLPRICE
 
@@ -319,6 +320,7 @@
 
 /obj/item/storage/backpack/rogue/satchel/artifact
 	name = "satchel of the loot gobblen"
+	desc = "For the discerning goblins to loot an entire ruin empty."
 	component_type = /datum/component/storage/concrete/roguetown/satchel/loot
 	sellprice = ARTIFACT_SELLPRICE
 

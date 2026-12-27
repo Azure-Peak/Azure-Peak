@@ -297,3 +297,114 @@
 /obj/item/rogueweapon/greatsword/grenz/flamberge/paalloy/artifact/ComponentInitialize()
 	. = ..()
 	AddComponent(/datum/component/artifact, ARTIFACT_GLOW_PURPLE)
+
+/obj/item/rogueweapon/sword/artifact
+	name = "arming sword of the shieldward"
+	desc = "Go forth! My squire, with our shield and sword we shall crush the foes of the Duchy! Charge!"
+	force = 22 + ARTIFACT_1H_FORCE
+	force_wielded = 25 + ARTIFACT_2H_FORCE
+	max_blade_int = 200 + ARTIFACT_SHARPNESS
+	wdefense = 4 + ARTIFACT_WDEF
+	smeltresult = null
+	sellprice = ARTIFACT_SELLPRICE
+
+/obj/item/rogueweapon/sword/artifact/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/artifact)
+
+/obj/item/rogueweapon/sword/long/artifact
+	name = "longsword of the errant knight"
+	desc = "A weapon from an age gone by, but nevertheless the symbol of chivalry and honor. This one was probably left behind by a great knight battling evils on Azuria."
+	force = 25 + ARTIFACT_1H_FORCE
+	force_wielded = 30 + ARTIFACT_2H_FORCE
+	max_blade_int = 320 + ARTIFACT_SHARPNESS
+	wdefense = 4 + ARTIFACT_WDEF
+	smeltresult = null
+	sellprice = ARTIFACT_SELLPRICE
+
+/obj/item/rogueweapon/sword/long/artifact/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/artifact)
+
+/obj/item/rogueweapon/sword/sabre/artifact
+	name = "freefencer's sabre"
+	desc = "A sabre with an exceptionally well-balanced and swift blade. It just feels oddly swift in anyone's hand, even a novice.</br></br>Best used for the Aavnic hand-slice, a well-known technique that has felled many a foe."
+	force = 22 + ARTIFACT_1H_FORCE
+	force_wielded = 25 + ARTIFACT_2H_FORCE
+	max_blade_int = 230 + ARTIFACT_SHARPNESS
+	wdefense = 7 + ARTIFACT_WDEF
+	smeltresult = null
+	sellprice = ARTIFACT_SELLPRICE
+
+/obj/item/rogueweapon/sword/sabre/artifact/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/artifact)
+
+/obj/item/rogueweapon/sword/rapier/artifact
+	name = "duelist's spear"
+	desc = "A rapier is but a spear you can carry, legally. And this one will certainly prove its worth."
+	force = 25
+	max_integrity = 300
+	max_blade_int = 300
+	wdefense = 8
+	smeltresult = null
+	sellprice = ARTIFACT_SELLPRICE
+
+/obj/item/rogueweapon/sword/rapier/artifact/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/artifact)
+
+/obj/item/rogueweapon/estoc/artifact
+	name = "stag-killer"
+	desc = "An exceptionally well-reinforced and pointy estoc that can be used as a substitute for a lance and still not break."
+	force = 20 + ARTIFACT_1H_FORCE
+	force_wielded = 28 + ARTIFACT_2H_FORCE
+	max_blade_int = 400 + ARTIFACT_SHARPNESS
+	max_integrity = 300 + ARTIFACT_ESTOC_INTEGRITY
+	wdefense = 3 + ARTIFACT_WDEF
+	smeltresult = null
+	sellprice = ARTIFACT_SELLPRICE
+
+/obj/item/rogueweapon/estoc/artifact/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/artifact)
+
+/obj/item/rogueweapon/huntingknife/idagger/steel/artifact
+	name = "heartfelt romance"
+	desc = "The quickest way to a man's heart."
+	force = 20 + ARTIFACT_DAGGER_FORCE
+	max_blade_int = 200 + ARTIFACT_SHARPNESS
+	max_integrity = 150 + ARTIFACT_1H_INTEGRITY
+	wdefense = 3 + ARTIFACT_WDEF
+	smeltresult = null
+	sellprice = ARTIFACT_SELLPRICE
+
+/obj/item/rogueweapon/huntingknife/idagger/steel/artifact/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/artifact)
+
+/obj/item/rogueweapon/huntingknife/idagger/steel/parrying/artifact
+	name = "second shield"
+	desc = "So you thought I was disarmed!"
+	max_integrity = 200 + ARTIFACT_1H_INTEGRITY
+	wdefense = 9 + ARTIFACT_WDEF
+	smeltresult = null
+	sellprice = ARTIFACT_SELLPRICE
+
+/obj/item/rogueweapon/huntingknife/idagger/steel/parrying/artifact/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/artifact)
+
+/obj/item/rogueweapon/mace/warhammer/steel/artifact
+	name = "Ritterknacker"
+	desc = "Groß for cracking a knight's skull open!"
+	force = 25 + ARTIFACT_1H_FORCE
+	force_wielded = 27 + ARTIFACT_2H_FORCE
+	max_integrity = 200 + ARTIFACT_1H_INTEGRITY
+	wdefense = 4 + ARTIFACT_WDEF
+	smeltresult = null
+	sellprice = ARTIFACT_SELLPRICE
+
+/obj/item/rogueweapon/mace/warhammer/steel/artifact/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/artifact)
