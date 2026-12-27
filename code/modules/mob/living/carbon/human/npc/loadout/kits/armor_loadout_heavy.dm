@@ -49,14 +49,14 @@
 	gloves = /obj/item/clothing/gloves/roguetown/plate/iron/banded
 
 /datum/npc_loadout/armor/heavy/desert_raider
-	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy/hierophant
+	custom_fit_slots = list("head", "neck", "armor", "shirt", "gloves", "wrists", "pants", "shoes")
+	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy/raneshen
 	armor = list(
-		/obj/item/clothing/suit/roguetown/armor/leather/heavy/coat,
-		/obj/item/clothing/suit/roguetown/armor/brigandine/heavy,
-		/obj/item/clothing/suit/roguetown/armor/plate/scale,
+		/obj/item/clothing/suit/roguetown/armor/leather/heavy/coat/raneshen,
+		/obj/item/clothing/suit/roguetown/armor/plate/scale/iron,
 	)
 	neck = /obj/item/clothing/neck/roguetown/coif/padded
-	head = /obj/item/clothing/head/roguetown/roguehood/shalal
+	head = /obj/item/clothing/head/roguetown/helmet/sallet/raneshen
 	gloves = /obj/item/clothing/gloves/roguetown/plate/iron
 	wrists = /obj/item/clothing/wrists/roguetown/bracers/iron
 	pants = /obj/item/clothing/under/roguetown/chainlegs/iron

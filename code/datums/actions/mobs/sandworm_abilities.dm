@@ -86,7 +86,11 @@
 	windup_time = TELEGRAPH_DODGEABLE
 	telegraph_sound = list('sound/combat/shieldraise.ogg')
 	pounce_damage = 30
-	knockdown_duration = 2.5 SECONDS
 	launch_text = "charges forward"
-	hit_text = "slams full force into"
 	wall_text = "slams into the wall"
+
+/datum/action/cooldown/spell/telegraphed_strike/mob_ability/deepone_pounce/sandworm_charge/pounce_hit(mob/living/hound, mob/living/victim)
+	victim.visible_message(span_userdanger("[hound] slams full force into [victim]!"))
+	victim.apply_status_effect(/datum/status_effect/debuff/vulnerable, 4 SECONDS)
+	arcyne_strike(hound, victim, null, pounce_damage, BODY_ZONE_CHEST, BCLASS_BLUNT, spell_name = name, skip_animation = TRUE, exact_zone = TRUE)
+	playsound(victim, 'sound/combat/hits/blunt/metalblunt (1).ogg', 75, TRUE)

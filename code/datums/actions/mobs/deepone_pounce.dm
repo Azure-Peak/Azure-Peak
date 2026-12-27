@@ -11,12 +11,11 @@
 	strike_sound = null
 	freeze_cast = FALSE
 
+	var/launch_text = "leaps forward"
+	var/wall_text = "leaps directly into the wall"
 	var/step_delay = 0.3
 	var/pounce_damage = 32
 	var/knockdown_duration = 3 SECONDS
-	var/launch_text = "leaps forward"
-	var/hit_text = "pounces on"
-	var/wall_text = "leaps directly into the wall"
 
 /datum/action/cooldown/spell/telegraphed_strike/mob_ability/deepone_pounce/get_pattern_offsets()
 	. = list()
@@ -67,7 +66,7 @@
 		sleep(step_delay)
 
 /datum/action/cooldown/spell/telegraphed_strike/mob_ability/deepone_pounce/proc/pounce_hit(mob/living/hound, mob/living/victim)
-	victim.visible_message(span_userdanger("[hound] [hit_text] [victim]!"))
+	victim.visible_message(span_userdanger("[hound] pounces on [victim]!"))
 	victim.Knockdown(knockdown_duration)
 	victim.apply_status_effect(/datum/status_effect/debuff/vulnerable, 4 SECONDS)
 	arcyne_strike(hound, victim, null, pounce_damage, BODY_ZONE_CHEST, BCLASS_BLUNT, spell_name = name, skip_animation = TRUE, exact_zone = TRUE)
