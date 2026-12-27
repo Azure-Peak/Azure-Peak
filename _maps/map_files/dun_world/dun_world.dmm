@@ -2818,7 +2818,7 @@
 /area/rogue/under/cave/dukecourt)
 "azU" = (
 /turf/open/floor/rogue/wood/nosmooth,
-/area/rogue/outdoors/mountains)
+/area/rogue/outdoors/mountains/skeletonfort)
 "azV" = (
 /obj/structure/fluff/walldeco/chains{
 	icon_state = "chains4"
@@ -4440,7 +4440,7 @@
 	icon_state = "cobbleedge-n"
 	},
 /turf/open/floor/rogue/wood/nosmooth,
-/area/rogue/outdoors/mountains)
+/area/rogue/outdoors/mountains/skeletonfort)
 "aOS" = (
 /obj/item/rogueweapon/pick,
 /obj/structure/closet/crate/chest/old_crate,
@@ -4888,7 +4888,7 @@
 	dir = 8
 	},
 /turf/open/floor/rogue/twig,
-/area/rogue/outdoors/mountains)
+/area/rogue/outdoors/mountains/skeletonfort)
 "aSa" = (
 /turf/closed/wall/mineral/rogue/pipe/line/four,
 /area/rogue/indoors/cave/east)
@@ -6666,8 +6666,7 @@
 /turf/open/floor/rogue/wood,
 /area/rogue/indoors/shelter/mountains/decap)
 "bgK" = (
-/obj/structure/closet/crate/chest/lootbox,
-/obj/effect/spawner/lootdrop/general_loot_mid/x3,
+/obj/structure/closet/crate/chest/dungeon,
 /turf/open/floor/rogue/cobble,
 /area/rogue/indoors/shelter/bog/skeletonfort)
 "bgL" = (
@@ -7548,6 +7547,9 @@
 	},
 /turf/open/floor/rogue/hexstone,
 /area/rogue/indoors/town/pestra_sanctum)
+"bnZ" = (
+/turf/open/floor/rogue/cobble,
+/area/rogue/outdoors/mountains/bogmanfort)
 "bob" = (
 /obj/structure/fluff/railing/border/north,
 /turf/open/floor/rogue/dirt,
@@ -8145,7 +8147,7 @@
 /turf/open/floor/rogue/hexstone,
 /area/rogue/under/cave/dukecourt)
 "btt" = (
-/mob/living/carbon/human/species/human/northern/bog_deserters/better_gear,
+/obj/effect/landmark/dungeon_boss,
 /turf/open/floor/rogue/cobble/mossy,
 /area/rogue/indoors/shelter/bog/bogmanfort)
 "btx" = (
@@ -12433,12 +12435,6 @@
 /obj/machinery/light/rogue/candle/off/r,
 /turf/open/floor/rogue/ruinedwood,
 /area/rogue/under/town/basement)
-"cfy" = (
-/obj/structure/closet/crate/chest/old_crate,
-/obj/effect/spawner/lootdrop/valuable_clutter_spawner,
-/obj/effect/spawner/lootdrop/heavy_armor_spawner,
-/turf/open/floor/rogue/cobble/mossy,
-/area/rogue/indoors/shelter/bog/bogmanfort)
 "cfz" = (
 /obj/structure/bars/pipe{
 	dir = 8
@@ -18214,7 +18210,7 @@
 	icon_state = "cobbleedge-e"
 	},
 /turf/open/floor/rogue/twig,
-/area/rogue/outdoors/mountains)
+/area/rogue/outdoors/mountains/skeletonfort)
 "ddB" = (
 /obj/structure/table/church,
 /obj/item/clothing/neck/roguetown/psicross/abyssor{
@@ -25773,6 +25769,10 @@
 /obj/effect/decal/cleanable/blood/old,
 /turf/open/floor/rogue/ruinedwood/turned,
 /area/rogue/indoors/shelter)
+"eqN" = (
+/obj/structure/fluff/railing/wood/north,
+/turf/open/floor/rogue/twig,
+/area/rogue/outdoors/mountains/bogmanfort)
 "eqQ" = (
 /turf/open/floor/rogue/cobblerock,
 /area/rogue/under/cave/his_vault)
@@ -31090,7 +31090,7 @@
 	},
 /obj/structure/fluff/railing/border/north,
 /turf/open/floor/rogue/twig,
-/area/rogue/outdoors/mountains)
+/area/rogue/outdoors/mountains/bogmanfort)
 "fiO" = (
 /obj/structure/chair/wood/rogue/fancy{
 	dir = 4
@@ -32237,7 +32237,7 @@
 	icon_state = "cobbleedge-e"
 	},
 /turf/open/floor/rogue/twig,
-/area/rogue/outdoors/mountains)
+/area/rogue/outdoors/mountains/skeletonfort)
 "fsb" = (
 /obj/machinery/light/rogue/candle/weak/l,
 /turf/open/floor/rogue/wood,
@@ -33391,6 +33391,9 @@
 /obj/structure/flora/hotspring_rocks/small/two,
 /turf/open/floor/rogue/naturalstone,
 /area/rogue/under/cave/his_vault/four)
+"fCj" = (
+/turf/closed/wall/mineral/rogue/wooddark,
+/area/rogue/outdoors/mountains/bogmanfort)
 "fCl" = (
 /obj/structure/fluff/railing/border/east,
 /obj/effect/decal/mossy{
@@ -34623,7 +34626,7 @@
 "fMk" = (
 /obj/structure/roguetent,
 /turf/open/floor/rogue/wood/nosmooth,
-/area/rogue/outdoors/mountains)
+/area/rogue/outdoors/mountains/bogmanfort)
 "fMx" = (
 /obj/structure/fluff/walldeco/church/line{
 	dir = 1
@@ -34746,6 +34749,9 @@
 /obj/structure/flora/ausbushes/ppflowers,
 /turf/open/floor/rogue/grass,
 /area/rogue/outdoors/rtfield/eora)
+"fNy" = (
+/turf/open/floor/rogue/woodturned/nosmooth,
+/area/rogue/outdoors/mountains/bogmanfort)
 "fNz" = (
 /obj/structure/bars/cemetery{
 	max_integrity = 1500;
@@ -35200,7 +35206,7 @@
 	icon_state = "cobbleedge-w"
 	},
 /turf/open/floor/rogue/twig,
-/area/rogue/outdoors/mountains)
+/area/rogue/outdoors/mountains/skeletonfort)
 "fRn" = (
 /obj/structure/fluff/railing/corner,
 /turf/open/floor/rogue/dirt/road,
@@ -36101,7 +36107,7 @@
 /obj/structure/bed/rogue/shit,
 /mob/living/carbon/human/species/human/northern/bog_deserters,
 /turf/open/floor/rogue/cobble/mossy,
-/area/rogue/indoors/shelter/bog/bogmanfort)
+/area/rogue/outdoors/mountains/bogmanfort)
 "fZN" = (
 /turf/open/floor/rogue/naturalstone,
 /area/rogue/outdoors/mountains)
@@ -37139,7 +37145,6 @@
 "gjs" = (
 /obj/structure/rack/rogue,
 /obj/machinery/light/rogue/torchholder/c,
-/obj/effect/spawner/lootdrop/heavy_armor_spawner,
 /turf/open/floor/rogue/cobble,
 /area/rogue/indoors/shelter/bog/skeletonfort)
 "gjv" = (
@@ -42681,6 +42686,9 @@
 	},
 /turf/open/floor/rogue/cobble/mossy,
 /area/rogue/outdoors/town)
+"hgR" = (
+/turf/open/floor/rogue/twig,
+/area/rogue/outdoors/mountains/bogmanfort)
 "hgS" = (
 /obj/effect/decal/cobbleedge{
 	dir = 1;
@@ -44512,7 +44520,7 @@
 "hxv" = (
 /obj/structure/fluff/railing/fence,
 /turf/open/floor/rogue/twig,
-/area/rogue/outdoors/mountains)
+/area/rogue/outdoors/mountains/skeletonfort)
 "hxw" = (
 /mob/living/simple_animal/hostile/retaliate/rogue/wolf,
 /turf/open/floor/rogue/naturalstone,
@@ -48503,7 +48511,7 @@
 "ifJ" = (
 /mob/living/carbon/human/species/human/northern/bog_deserters/better_gear,
 /turf/open/floor/rogue/twig,
-/area/rogue/outdoors/mountains)
+/area/rogue/outdoors/mountains/bogmanfort)
 "ifK" = (
 /obj/structure/stairs{
 	dir = 8
@@ -48759,7 +48767,7 @@
 "iil" = (
 /mob/living/carbon/human/species/skeleton/npc/bogguard,
 /turf/open/floor/rogue/woodturned/nosmooth,
-/area/rogue/outdoors/mountains)
+/area/rogue/outdoors/mountains/skeletonfort)
 "iin" = (
 /obj/structure/closet/crate/chest/neu_fancy,
 /obj/structure/fluff/railing/border/east,
@@ -49344,7 +49352,7 @@
 	icon_state = "cobbleedge-n"
 	},
 /turf/open/floor/rogue/twig,
-/area/rogue/outdoors/mountains)
+/area/rogue/outdoors/mountains/skeletonfort)
 "ind" = (
 /obj/structure/mineral_door/bars{
 	lockid = "zhurch"
@@ -52357,7 +52365,7 @@
 	icon_state = "cobbleedge-w"
 	},
 /turf/open/floor/rogue/woodturned/nosmooth,
-/area/rogue/outdoors/mountains)
+/area/rogue/outdoors/mountains/skeletonfort)
 "iNb" = (
 /obj/structure/fluff/walldeco/mageguild{
 	pixel_y = 32
@@ -53831,6 +53839,10 @@
 /mob/living/simple_animal/hostile/retaliate/rogue/minotaur/axe,
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/under/cave/orc_stronghold)
+"jbj" = (
+/obj/structure/roguetent,
+/turf/open/floor/rogue/cobble,
+/area/rogue/outdoors/mountains/bogmanfort)
 "jbk" = (
 /obj/machinery/light/rogue/torchholder/l,
 /turf/open/floor/rogue/dirt/road,
@@ -54019,7 +54031,7 @@
 	dir = 4
 	},
 /turf/open/floor/rogue/wood/nosmooth,
-/area/rogue/outdoors/mountains)
+/area/rogue/outdoors/mountains/skeletonfort)
 "jcN" = (
 /obj/machinery/light/rogue/lanternpost,
 /turf/open/floor/rogue/grass,
@@ -54547,7 +54559,7 @@
 	},
 /obj/structure/fluff/railing/border,
 /turf/open/floor/rogue/twig,
-/area/rogue/outdoors/mountains)
+/area/rogue/outdoors/mountains/bogmanfort)
 "jgV" = (
 /obj/machinery/light/rogue/campfire/fireplace,
 /turf/open/floor/rogue/ruinedwood/turned,
@@ -60360,7 +60372,7 @@
 	},
 /mob/living/carbon/human/species/skeleton/npc/bogguard,
 /turf/open/floor/rogue/wood/nosmooth,
-/area/rogue/outdoors/mountains)
+/area/rogue/outdoors/mountains/skeletonfort)
 "kds" = (
 /obj/structure/fluff/railing/corner,
 /turf/open/floor/rogue/dirt/road,
@@ -61902,6 +61914,9 @@
 /obj/item/natural/rock,
 /turf/open/floor/rogue/cobblerock,
 /area/rogue/indoors/cave)
+"krG" = (
+/turf/open/floor/rogue/twig,
+/area/rogue/outdoors/mountains/skeletonfort)
 "krI" = (
 /obj/machinery/light/rogue/torchholder/r,
 /turf/open/floor/rogue/wood/nosmooth,
@@ -63142,7 +63157,7 @@
 	dir = 1
 	},
 /turf/open/floor/rogue/twig,
-/area/rogue/outdoors/mountains)
+/area/rogue/outdoors/mountains/skeletonfort)
 "kCl" = (
 /obj/structure/stairs/stone{
 	dir = 1
@@ -64526,6 +64541,12 @@
 /obj/machinery/light/rogue/candle/off/r,
 /turf/open/floor/rogue/cobble/mossy,
 /area/rogue/under/cave/his_vault)
+"kNU" = (
+/obj/structure/fluff/railing/fence{
+	dir = 4
+	},
+/turf/open/floor/rogue/twig,
+/area/rogue/outdoors/mountains/skeletonfort)
 "kNW" = (
 /obj/structure/fluff/railing/corner/south_west,
 /obj/structure/fluff/walldeco/customflag{
@@ -64982,6 +65003,9 @@
 	},
 /turf/open/floor/rogue/naturalstone,
 /area/rogue/outdoors/bog/south)
+"kRU" = (
+/turf/closed/wall/mineral/rogue/wooddark,
+/area/rogue/outdoors/mountains/skeletonfort)
 "kRX" = (
 /turf/open/floor/rogue/grasscold,
 /area/rogue/indoors/town/church/chapel)
@@ -66788,7 +66812,7 @@
 "lgh" = (
 /mob/living/carbon/human/species/skeleton/npc/bogguard,
 /turf/open/floor/rogue/wood/nosmooth,
-/area/rogue/outdoors/mountains)
+/area/rogue/outdoors/mountains/skeletonfort)
 "lgl" = (
 /obj/structure/chair/wood/rogue/chair3{
 	dir = 8
@@ -67910,7 +67934,7 @@
 /turf/open/floor/rogue/hotspring,
 /area/rogue/outdoors/rtfield/abandonedhotsprings)
 "loS" = (
-/mob/living/carbon/human/species/skeleton/npc/bogguard/master,
+/obj/effect/landmark/dungeon_boss,
 /turf/open/floor/rogue/cobble,
 /area/rogue/indoors/shelter/bog/skeletonfort)
 "loY" = (
@@ -68780,7 +68804,7 @@
 	icon_state = "cobbleedge-sread"
 	},
 /turf/open/floor/rogue/twig,
-/area/rogue/outdoors/mountains)
+/area/rogue/outdoors/mountains/skeletonfort)
 "lwi" = (
 /obj/structure/fluff/railing/wood,
 /obj/structure/fluff/railing/corner/north_east,
@@ -69930,7 +69954,7 @@
 	dir = 8
 	},
 /turf/open/floor/rogue/wood/nosmooth,
-/area/rogue/outdoors/mountains)
+/area/rogue/outdoors/mountains/bogmanfort)
 "lFI" = (
 /obj/structure/table/church/end,
 /turf/open/floor/rogue/churchmarble,
@@ -70833,7 +70857,7 @@
 	},
 /mob/living/carbon/human/species/skeleton/npc/bogguard,
 /turf/open/floor/rogue/twig,
-/area/rogue/outdoors/mountains)
+/area/rogue/outdoors/mountains/skeletonfort)
 "lMM" = (
 /obj/effect/decal/cobbleedge{
 	dir = 5;
@@ -72446,7 +72470,7 @@
 /obj/structure/fluff/railing/wood,
 /mob/living/carbon/human/species/human/northern/bog_deserters,
 /turf/open/floor/rogue/twig,
-/area/rogue/outdoors/mountains)
+/area/rogue/outdoors/mountains/bogmanfort)
 "lZQ" = (
 /obj/machinery/light/rogue/smelter,
 /turf/open/floor/rogue/blocks,
@@ -75259,6 +75283,9 @@
 	},
 /turf/open/floor/rogue/concrete,
 /area/rogue/indoors/town)
+"mxO" = (
+/turf/open/floor/rogue/woodturned/nosmooth,
+/area/rogue/outdoors/mountains/skeletonfort)
 "mxP" = (
 /obj/machinery/light/rogue/candle,
 /obj/item/cooking/pan{
@@ -75888,7 +75915,7 @@
 	icon_state = "cobbleedge-w"
 	},
 /turf/open/floor/rogue/woodturned/nosmooth,
-/area/rogue/outdoors/mountains)
+/area/rogue/outdoors/mountains/skeletonfort)
 "mDv" = (
 /obj/structure/fluff/railing/border/west,
 /obj/machinery/light/rogue/firebowl/standing/blue,
@@ -77338,7 +77365,7 @@
 	icon_state = "cobbleedge-sread"
 	},
 /turf/open/floor/rogue/wood/nosmooth,
-/area/rogue/outdoors/mountains)
+/area/rogue/outdoors/mountains/skeletonfort)
 "mRp" = (
 /turf/open/transparent/openspace,
 /area/rogue/outdoors/beach/forest/north)
@@ -78107,7 +78134,7 @@
 	icon_state = "cobbleedge-w"
 	},
 /turf/open/floor/rogue/twig,
-/area/rogue/outdoors/mountains)
+/area/rogue/outdoors/mountains/skeletonfort)
 "mYr" = (
 /obj/structure/rack/rogue/shelf/biggest,
 /obj/item/reagent_containers/glass/bottle/rogue/elfred{
@@ -78295,7 +78322,7 @@
 	icon_state = "cobbleedge-sread"
 	},
 /turf/open/floor/rogue/twig,
-/area/rogue/outdoors/mountains)
+/area/rogue/outdoors/mountains/skeletonfort)
 "mZZ" = (
 /obj/effect/decal/edge_corner{
 	color = "#3f3f3f";
@@ -79564,10 +79591,6 @@
 	},
 /turf/open/floor/carpet/royalblack,
 /area/rogue/indoors/shelter/woods)
-"nlP" = (
-/obj/structure/roguetent,
-/turf/open/floor/rogue/cobble,
-/area/rogue/outdoors/mountains)
 "nlQ" = (
 /turf/closed/wall/mineral/rogue/wooddark{
 	icon_state = "wooddark-k"
@@ -80810,10 +80833,6 @@
 	},
 /turf/open/floor/rogue/dirt,
 /area/rogue/under/cavewet/bogcaves/west)
-"nwr" = (
-/obj/effect/decal/cleanable/blood,
-/turf/open/floor/rogue/cobble,
-/area/rogue/outdoors/mountains)
 "nws" = (
 /obj/effect/landmark/forlorne,
 /turf/open/floor/rogue/naturalstone,
@@ -84249,6 +84268,9 @@
 	},
 /turf/open/floor/rogue/ruinedwood/herringbone,
 /area/rogue/indoors/town/manor)
+"oak" = (
+/turf/closed/wall/mineral/rogue/stone,
+/area/rogue/outdoors/mountains/bogmanfort)
 "oal" = (
 /turf/open/floor/rogue/grass,
 /area/rogue/outdoors/beach/forest/south)
@@ -84708,6 +84730,10 @@
 /obj/machinery/light/rogue/campfire,
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/outdoors/town)
+"oeA" = (
+/obj/effect/decal/cleanable/blood,
+/turf/open/floor/rogue/cobble,
+/area/rogue/outdoors/mountains/bogmanfort)
 "oeB" = (
 /obj/structure/fluff/railing/border/north{
 	dir = 8
@@ -85261,7 +85287,7 @@
 "ojl" = (
 /obj/effect/decal/cleanable/blood,
 /turf/open/floor/rogue/twig,
-/area/rogue/outdoors/mountains)
+/area/rogue/outdoors/mountains/bogmanfort)
 "ojp" = (
 /turf/open/floor/rogue/cobblerock,
 /area/rogue/outdoors/rtfield/abandonedhotsprings)
@@ -86459,6 +86485,9 @@
 	},
 /turf/open/floor/rogue/naturalstone,
 /area/rogue/under/cave/his_vault)
+"otv" = (
+/turf/open/floor/rogue/wood/nosmooth,
+/area/rogue/outdoors/mountains/bogmanfort)
 "otA" = (
 /obj/structure/bars/steel,
 /turf/open/transparent/openspace,
@@ -89651,7 +89680,7 @@
 "oSu" = (
 /mob/living/carbon/human/species/human/northern/bog_deserters,
 /turf/open/floor/rogue/twig,
-/area/rogue/outdoors/mountains)
+/area/rogue/outdoors/mountains/bogmanfort)
 "oSw" = (
 /obj/structure/chair/stool/rogue,
 /turf/open/floor/rogue/ruinedwood/spiral,
@@ -90199,7 +90228,7 @@
 	pixel_y = -6
 	},
 /turf/open/floor/rogue/twig,
-/area/rogue/outdoors/mountains)
+/area/rogue/outdoors/mountains/bogmanfort)
 "oXH" = (
 /obj/structure/fluff/railing/wood,
 /turf/open/floor/rogue/ruinedwood/spiral,
@@ -91659,7 +91688,7 @@
 	icon_state = "cobbleedge-e"
 	},
 /turf/open/floor/rogue/twig,
-/area/rogue/outdoors/mountains)
+/area/rogue/outdoors/mountains/skeletonfort)
 "pjl" = (
 /obj/structure/table/wood/poor,
 /obj/item/reagent_containers/glass/bottle/rogue/wine{
@@ -92138,10 +92167,7 @@
 /turf/open/floor/rogue/grassred,
 /area/rogue/outdoors/woods/south)
 "pnl" = (
-/obj/structure/bars/passage{
-	max_integrity = 3000;
-	redstone_id = "bog_dung_banditfort"
-	},
+/obj/structure/bars/passage/boss,
 /turf/open/floor/rogue/cobble,
 /area/rogue/indoors/shelter/bog/bogmanfort)
 "pno" = (
@@ -94173,7 +94199,7 @@
 	pixel_y = -5
 	},
 /turf/open/floor/rogue/cobble,
-/area/rogue/outdoors/mountains)
+/area/rogue/outdoors/mountains/bogmanfort)
 "pFT" = (
 /obj/effect/decal/edge{
 	color = "#3f3f3f";
@@ -95286,7 +95312,6 @@
 	dir = 10;
 	pixel_y = 1
 	},
-/obj/effect/spawner/lootdrop/random_gem,
 /turf/open/floor/rogue/cobble/mossy,
 /area/rogue/indoors/shelter/bog/skeletonfort)
 "pOj" = (
@@ -96415,10 +96440,6 @@
 	},
 /turf/open/floor/rogue/hexstone,
 /area/rogue/outdoors/mountains/decap/gunduzirak/bossarena)
-"pXq" = (
-/obj/structure/roguetent,
-/turf/open/floor/rogue/wood/nosmooth,
-/area/rogue/indoors/shelter/bog/bogmanfort)
 "pXs" = (
 /obj/structure/roguemachine/scomm/r{
 	scom_tag = "University - Archive"
@@ -98464,7 +98485,7 @@
 	},
 /mob/living/carbon/human/species/skeleton/npc/bogguard,
 /turf/open/floor/rogue/twig,
-/area/rogue/outdoors/mountains)
+/area/rogue/outdoors/mountains/skeletonfort)
 "qoz" = (
 /obj/structure/mineral_door/wood{
 	locked = 1;
@@ -98826,7 +98847,7 @@
 	dir = 8
 	},
 /turf/open/floor/rogue/wood/nosmooth,
-/area/rogue/outdoors/mountains)
+/area/rogue/outdoors/mountains/skeletonfort)
 "qrB" = (
 /obj/effect/spawner/lootdrop/roguetown/sewers,
 /turf/open/floor/rogue/naturalstone,
@@ -101433,7 +101454,7 @@
 	},
 /mob/living/carbon/human/species/skeleton/npc/bogguard,
 /turf/open/floor/rogue/wood/nosmooth,
-/area/rogue/outdoors/mountains)
+/area/rogue/outdoors/mountains/skeletonfort)
 "qNL" = (
 /obj/structure/bars/passage/shutter{
 	max_integrity = 15000;
@@ -104195,7 +104216,7 @@
 "rmF" = (
 /obj/structure/roguetent,
 /turf/open/floor/rogue/woodturned/nosmooth,
-/area/rogue/indoors/shelter/bog/bogmanfort)
+/area/rogue/outdoors/mountains/bogmanfort)
 "rmH" = (
 /obj/effect/decal/remains/human,
 /turf/open/floor/rogue/AzureSand,
@@ -105196,9 +105217,8 @@
 "rvF" = (
 /obj/structure/rack/rogue,
 /obj/item/bedroll,
-/obj/structure/lever/wall{
-	pixel_y = 32;
-	redstone_id = "bog_dung_banditfort"
+/obj/structure/lever/wall/boss{
+	pixel_y = 32
 	},
 /turf/open/floor/rogue/cobble/mossy,
 /area/rogue/indoors/shelter/bog/bogmanfort)
@@ -105776,7 +105796,7 @@
 	icon_state = "cobbleedge-n"
 	},
 /turf/open/floor/rogue/twig,
-/area/rogue/outdoors/mountains)
+/area/rogue/outdoors/mountains/skeletonfort)
 "rAg" = (
 /obj/structure/table/wood/poor,
 /obj/structure/fermentation_keg/water{
@@ -108141,6 +108161,9 @@
 /obj/structure/table/wood,
 /turf/open/floor/rogue/woodturned,
 /area/rogue/under/cave/goblinfort)
+"rTh" = (
+/turf/closed/wall/mineral/rogue/wooddark/window,
+/area/rogue/outdoors/mountains/skeletonfort)
 "rTi" = (
 /obj/structure/rack/rogue/shelf/big,
 /obj/item/candle/skull/lit{
@@ -109024,6 +109047,10 @@
 /obj/item/bedsheet/rogue/cloth,
 /turf/open/floor/rogue/wood/nosmooth,
 /area/rogue/under/underdark/south)
+"say" = (
+/obj/structure/fluff/railing/wood,
+/turf/open/floor/rogue/twig,
+/area/rogue/outdoors/mountains/bogmanfort)
 "saH" = (
 /obj/machinery/light/rogue/hearth,
 /turf/open/floor/rogue/cobble,
@@ -109229,7 +109256,7 @@
 	},
 /obj/structure/fluff/railing/wood,
 /turf/open/floor/rogue/twig,
-/area/rogue/outdoors/mountains)
+/area/rogue/outdoors/mountains/bogmanfort)
 "scs" = (
 /obj/structure/stairs{
 	dir = 1
@@ -110066,7 +110093,7 @@
 "sjq" = (
 /mob/living/carbon/human/species/human/northern/bog_deserters/better_gear,
 /turf/open/floor/rogue/cobble,
-/area/rogue/outdoors/mountains)
+/area/rogue/outdoors/mountains/bogmanfort)
 "sjr" = (
 /obj/structure/table/wood/long_table,
 /obj/item/candle/candlestick/silver/lit,
@@ -110414,7 +110441,7 @@
 	icon_state = "cobbleedge-n"
 	},
 /turf/open/floor/rogue/wood/nosmooth,
-/area/rogue/outdoors/mountains)
+/area/rogue/outdoors/mountains/skeletonfort)
 "smE" = (
 /obj/structure/bed/rogue,
 /obj/effect/landmark/start/guardsman,
@@ -111592,7 +111619,7 @@
 	pixel_y = 7
 	},
 /turf/open/floor/rogue/twig,
-/area/rogue/outdoors/mountains)
+/area/rogue/outdoors/mountains/bogmanfort)
 "swa" = (
 /obj/effect/decal/edge_corner{
 	color = "#3f3f3f"
@@ -112041,9 +112068,7 @@
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/outdoors/mountains/decap)
 "szP" = (
-/obj/structure/closet/crate/chest/old_crate,
-/obj/effect/spawner/lootdrop/valuable_jewelry_spawner,
-/obj/effect/spawner/lootdrop/heavy_armor_spawner,
+/obj/structure/closet/crate/chest/dungeon,
 /turf/open/floor/rogue/cobble/mossy,
 /area/rogue/indoors/shelter/bog/bogmanfort)
 "szR" = (
@@ -112166,7 +112191,7 @@
 "sAT" = (
 /mob/living/carbon/human/species/skeleton/npc/bogguard,
 /turf/open/floor/rogue/twig,
-/area/rogue/outdoors/mountains)
+/area/rogue/outdoors/mountains/skeletonfort)
 "sAU" = (
 /obj/effect/decal/edge{
 	color = "#3f3f3f"
@@ -113323,7 +113348,7 @@
 	icon_state = "cobbleedge-sread"
 	},
 /turf/open/floor/rogue/wood/nosmooth,
-/area/rogue/outdoors/mountains)
+/area/rogue/outdoors/mountains/skeletonfort)
 "sKm" = (
 /obj/structure/fluff/railing/corner/south_west,
 /turf/open/floor/rogue/grassred,
@@ -120030,7 +120055,7 @@
 	dir = 8
 	},
 /turf/open/floor/rogue/cobble,
-/area/rogue/indoors/shelter/bog/bogmanfort)
+/area/rogue/outdoors/mountains/bogmanfort)
 "tQA" = (
 /obj/item/reagent_containers/powder/salt,
 /turf/open/floor/rogue/dirt/road,
@@ -120506,12 +120531,6 @@
 "tTH" = (
 /turf/open/floor/rogue/dirt,
 /area/rogue/indoors/shelter/bog/skeletonfort)
-"tTI" = (
-/obj/structure/rack/rogue,
-/obj/effect/spawner/lootdrop/roguetown/dungeon/armor,
-/obj/effect/spawner/lootdrop/heavy_armor_spawner,
-/turf/open/floor/rogue/cobble,
-/area/rogue/indoors/shelter/bog/skeletonfort)
 "tTL" = (
 /obj/structure/rack/rogue/shelf,
 /obj/item/reagent_containers/glass/bottle/rogue/redwine{
@@ -120915,7 +120934,7 @@
 	icon_state = "cobbleedge-n"
 	},
 /turf/open/floor/rogue/wood/nosmooth,
-/area/rogue/outdoors/mountains)
+/area/rogue/outdoors/mountains/skeletonfort)
 "tXa" = (
 /obj/effect/oneway/psy_bog_two{
 	dir = 1
@@ -121423,7 +121442,7 @@
 	icon_state = "cobbleedge-n"
 	},
 /turf/open/floor/rogue/twig,
-/area/rogue/outdoors/mountains)
+/area/rogue/outdoors/mountains/skeletonfort)
 "ubS" = (
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/outdoors/rtfield/abandonedhotsprings)
@@ -122001,7 +122020,7 @@
 	},
 /obj/structure/fluff/railing/wood/north,
 /turf/open/floor/rogue/twig,
-/area/rogue/outdoors/mountains)
+/area/rogue/outdoors/mountains/bogmanfort)
 "ugO" = (
 /turf/closed/wall/mineral/rogue/decostone/mossy,
 /area/rogue/indoors/inq/chapel)
@@ -125742,6 +125761,9 @@
 	},
 /turf/open/floor/rogue/naturalstone,
 /area/rogue/outdoors/woods/southwest)
+"uOa" = (
+/turf/closed/wall/mineral/rogue/wooddark/end/north,
+/area/rogue/outdoors/mountains/bogmanfort)
 "uOe" = (
 /mob/living/carbon/human/species/elf/dark/drowraider,
 /turf/open/floor/rogue/naturalstone,
@@ -126138,7 +126160,7 @@
 /obj/structure/fluff/railing/fence,
 /mob/living/carbon/human/species/skeleton/npc/bogguard,
 /turf/open/floor/rogue/woodturned/nosmooth,
-/area/rogue/outdoors/mountains)
+/area/rogue/outdoors/mountains/skeletonfort)
 "uRC" = (
 /obj/structure/stairs{
 	dir = 1
@@ -127157,7 +127179,7 @@
 	},
 /mob/living/carbon/human/species/skeleton/npc/bogguard,
 /turf/open/floor/rogue/woodturned/nosmooth,
-/area/rogue/outdoors/mountains)
+/area/rogue/outdoors/mountains/skeletonfort)
 "vau" = (
 /obj/structure/fluff/railing/corner,
 /turf/open/floor/rogue/hexstone,
@@ -130285,7 +130307,7 @@
 	icon_state = "cobbleedge-w"
 	},
 /turf/open/floor/rogue/twig,
-/area/rogue/outdoors/mountains)
+/area/rogue/outdoors/mountains/skeletonfort)
 "vBH" = (
 /turf/open/floor/rogue/grass,
 /area/rogue/outdoors/mountains)
@@ -134353,7 +134375,7 @@
 "wkS" = (
 /obj/structure/fluff/railing/fence,
 /turf/open/floor/rogue/woodturned/nosmooth,
-/area/rogue/outdoors/mountains)
+/area/rogue/outdoors/mountains/skeletonfort)
 "wkU" = (
 /obj/structure/table/finestone,
 /obj/machinery/light/rogue/candle/blue,
@@ -138484,7 +138506,7 @@
 "wTO" = (
 /obj/structure/trap/rock_fall,
 /turf/open/floor/rogue/wood/nosmooth,
-/area/rogue/outdoors/mountains)
+/area/rogue/outdoors/mountains/bogmanfort)
 "wTP" = (
 /obj/effect/decal/cobbleedge{
 	icon_state = "cobbleedge-sread"
@@ -386502,7 +386524,7 @@ kxr
 fuN
 pkl
 pkl
-tTI
+rtZ
 tNM
 tNM
 sxN
@@ -404054,7 +404076,7 @@ okU
 okU
 okU
 mzQ
-cfy
+mzQ
 npo
 pMO
 pMO
@@ -494972,9 +494994,9 @@ azU
 azU
 azU
 azU
-oJW
-oJW
-oJW
+krG
+krG
+krG
 azU
 azU
 azU
@@ -495423,16 +495445,16 @@ aOP
 jcL
 jcL
 jcL
-wxg
+kNU
 lME
-rep
-jjR
-jjR
-jjR
-jjR
-jjR
-jjR
-jjR
+kRU
+rTh
+rTh
+rTh
+rTh
+rTh
+rTh
+rTh
 pkl
 pkl
 qna
@@ -496338,7 +496360,7 @@ aBB
 aBB
 aBB
 aBB
-jjR
+rTh
 iNa
 mDu
 aBB
@@ -496790,8 +496812,8 @@ aBB
 aBB
 aBB
 aBB
-jjR
-uLQ
+rTh
+mxO
 wkS
 aBB
 aBB
@@ -497224,7 +497246,7 @@ aBB
 aBB
 aBB
 kCg
-uLQ
+mxO
 wkS
 aBB
 aBB
@@ -497242,8 +497264,8 @@ aBB
 aBB
 aBB
 aBB
-jjR
-uLQ
+rTh
+mxO
 uRv
 aBB
 aBB
@@ -497676,7 +497698,7 @@ aBB
 aBB
 aBB
 val
-uLQ
+mxO
 wkS
 aBB
 aBB
@@ -497694,8 +497716,8 @@ aBB
 aBB
 aBB
 aBB
-jjR
-uLQ
+rTh
+mxO
 wkS
 aBB
 aBB
@@ -498128,7 +498150,7 @@ aBB
 aBB
 aBB
 kCg
-uLQ
+mxO
 wkS
 aBB
 aBB
@@ -498146,7 +498168,7 @@ aBB
 aBB
 aBB
 aBB
-jjR
+rTh
 iil
 wkS
 aBB
@@ -498580,7 +498602,7 @@ aBB
 aBB
 aBB
 kCg
-uLQ
+mxO
 uRv
 aBB
 aBB
@@ -498598,8 +498620,8 @@ aBB
 aBB
 aBB
 aBB
-jjR
-oJW
+rTh
+krG
 wkS
 aBB
 aBB
@@ -499032,13 +499054,13 @@ aBB
 aBB
 aBB
 kCg
-oJW
+krG
 wkS
 aBB
 aBB
 fuN
 kCg
-oJW
+krG
 fuN
 fuN
 aBB
@@ -499050,8 +499072,8 @@ aBB
 aBB
 aBB
 aBB
-jjR
-oJW
+rTh
+krG
 wkS
 aBB
 aBB
@@ -499484,13 +499506,13 @@ aBB
 aBB
 aBB
 kCg
-oJW
+krG
 hxv
 aBB
 aBB
 aBB
 kCg
-oJW
+krG
 hxv
 aBB
 aBB
@@ -499502,8 +499524,8 @@ aBB
 aBB
 aBB
 aBB
-jjR
-oJW
+rTh
+krG
 hxv
 aBB
 aBB
@@ -499942,7 +499964,7 @@ aBB
 aBB
 aBB
 kCg
-oJW
+krG
 hxv
 aBB
 aBB
@@ -499954,7 +499976,7 @@ aBB
 aBB
 aBB
 aBB
-jjR
+rTh
 frY
 qoy
 aBB
@@ -500394,7 +500416,7 @@ aBB
 aBB
 aBB
 kCg
-oJW
+krG
 hxv
 aBB
 aBB
@@ -500845,18 +500867,18 @@ tNM
 tNM
 ubQ
 aRZ
-oJW
-oJW
-oJW
-rep
-jjR
-jjR
-jjR
-jjR
-jjR
-jjR
-jjR
-jjR
+krG
+krG
+krG
+kRU
+rTh
+rTh
+rTh
+rTh
+rTh
+rTh
+rTh
+rTh
 pkl
 pkl
 qna
@@ -501297,17 +501319,17 @@ nJT
 eqh
 rAb
 sAT
-oJW
-oJW
-oJW
-oJW
+krG
+krG
+krG
+krG
 lgh
 azU
 azU
-oJW
-oJW
-oJW
-oJW
+krG
+krG
+krG
+krG
 mZY
 xFC
 nJT
@@ -501748,18 +501770,18 @@ kJZ
 pkl
 pkl
 ina
-wxg
-wxg
-wxg
-wxg
-wxg
-wxg
+kNU
+kNU
+kNU
+kNU
+kNU
+kNU
 jcL
 kdm
 jcL
 jcL
-wxg
-wxg
+kNU
+kNU
 lwh
 pkl
 pkl
@@ -512530,8 +512552,8 @@ aBB
 aBB
 aBB
 rep
-szz
-omO
+fCj
+jbj
 pFM
 rep
 aBB
@@ -512982,9 +513004,9 @@ aBB
 aBB
 aBB
 rep
-oJW
-uLQ
-oJW
+hgR
+fNy
+hgR
 rep
 aBB
 aBB
@@ -513434,9 +513456,9 @@ aBB
 aBB
 aBB
 qFM
-oJW
-uLQ
-oJW
+hgR
+fNy
+hgR
 yjL
 aBB
 aBB
@@ -513887,8 +513909,8 @@ aBB
 aBB
 qFM
 ifJ
-uLQ
-oJW
+fNy
+hgR
 yjL
 aBB
 aBB
@@ -514338,8 +514360,8 @@ aBB
 aBB
 aBB
 qFM
-oJW
-uLQ
+hgR
+fNy
 ifJ
 yjL
 aBB
@@ -514790,9 +514812,9 @@ aBB
 aBB
 aBB
 qFM
-oJW
-uLQ
-oJW
+hgR
+fNy
+hgR
 yjL
 aBB
 aBB
@@ -515242,9 +515264,9 @@ aBB
 aBB
 aBB
 qFM
-oJW
-uLQ
-oJW
+hgR
+fNy
+hgR
 yjL
 aBB
 aBB
@@ -515694,9 +515716,9 @@ aBB
 aBB
 aBB
 qFM
-oJW
-uLQ
-oJW
+hgR
+fNy
+hgR
 yjL
 aBB
 aBB
@@ -516146,9 +516168,9 @@ aBB
 aBB
 aBB
 qFM
-oJW
-uLQ
-oJW
+hgR
+fNy
+hgR
 yjL
 aBB
 aBB
@@ -516600,7 +516622,7 @@ aBB
 qFM
 svZ
 rmF
-szz
+fCj
 szz
 aBB
 aBB
@@ -517050,8 +517072,8 @@ aBB
 aBB
 wJN
 npo
-npo
-kVn
+oak
+oeA
 fZL
 npo
 npo
@@ -518867,14 +518889,14 @@ okU
 npo
 oXD
 oSu
-oJW
+hgR
 ojl
-oJW
-oJW
-rep
-oJW
-rep
-kVn
+hgR
+hgR
+fCj
+hgR
+fCj
+oeA
 okU
 vhb
 kVn
@@ -519317,16 +519339,16 @@ okU
 okU
 okU
 okU
-pXq
-azU
-azU
-azU
-azU
-azU
 fMk
-azU
+otv
+otv
+otv
+otv
+otv
+fMk
+otv
 wTO
-omO
+jbj
 okU
 mzQ
 all
@@ -519758,7 +519780,7 @@ aBB
 aBB
 aBB
 qFM
-nlP
+jbj
 okU
 okU
 rNx
@@ -519769,16 +519791,16 @@ okU
 okU
 okU
 boC
-szz
-oJW
+fCj
+hgR
 oSu
-oJW
-oJW
-rep
+hgR
+hgR
+fCj
 ojl
-oJW
-oJW
-szz
+hgR
+hgR
+fCj
 lsO
 pan
 gdg
@@ -520210,7 +520232,7 @@ aBB
 aBB
 aBB
 qFM
-nlP
+jbj
 sjq
 okU
 okU
@@ -520662,9 +520684,9 @@ aBB
 aBB
 aBB
 qFM
-nlP
-lXa
-nwr
+jbj
+bnZ
+oeA
 olw
 lIZ
 kVn
@@ -520684,9 +520706,9 @@ aBB
 aBB
 aBB
 rep
-npo
+oak
 tQx
-fni
+uOa
 rep
 aBB
 aBB
@@ -521115,8 +521137,8 @@ aBB
 aBB
 gVZ
 uWQ
-nlP
-lXa
+jbj
+bnZ
 wJN
 szz
 okU
@@ -521137,7 +521159,7 @@ aBB
 aBB
 qFM
 ugN
-azU
+otv
 scq
 yjL
 aBB
@@ -521568,7 +521590,7 @@ aBB
 aBB
 gVZ
 uWQ
-nlP
+jbj
 rNx
 okU
 omO
@@ -521588,9 +521610,9 @@ aBB
 aBB
 aBB
 qFM
-oTC
-azU
-son
+eqN
+otv
+say
 yjL
 aBB
 aBB
@@ -522041,8 +522063,8 @@ aBB
 aBB
 rep
 oSu
-azU
-oJW
+otv
+hgR
 rep
 aBB
 aBB
@@ -522492,9 +522514,9 @@ aBB
 aBB
 aBB
 qFM
-oTC
-azU
-son
+eqN
+otv
+say
 yjL
 aBB
 aBB
@@ -522944,8 +522966,8 @@ aBB
 aBB
 aBB
 qFM
-oTC
-azU
+eqN
+otv
 lZO
 yjL
 aBB
@@ -523396,9 +523418,9 @@ aBB
 aBB
 aBB
 rep
-oJW
-azU
-oJW
+hgR
+otv
+hgR
 rep
 aBB
 aBB
@@ -523848,9 +523870,9 @@ aBB
 aBB
 aBB
 qFM
-oTC
-azU
-son
+eqN
+otv
+say
 yjL
 aBB
 wRB
@@ -524300,9 +524322,9 @@ aBB
 aBB
 aBB
 qFM
-oTC
-azU
-son
+eqN
+otv
+say
 yjL
 wRB
 wRB
@@ -524752,9 +524774,9 @@ aBB
 aBB
 aBB
 rep
-oJW
-azU
-oJW
+hgR
+otv
+hgR
 rep
 wRB
 wRB
@@ -525204,9 +525226,9 @@ aBB
 aBB
 aBB
 qFM
-oTC
-azU
-son
+eqN
+otv
+say
 avH
 wRB
 fgI
@@ -525656,9 +525678,9 @@ aBB
 aBB
 aBB
 qFM
-oTC
-azU
-son
+eqN
+otv
+say
 avH
 wRB
 rGU

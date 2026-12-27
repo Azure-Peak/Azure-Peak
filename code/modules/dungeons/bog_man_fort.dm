@@ -14,6 +14,14 @@
 /datum/dungeon_faction/bog_man_fort/bogmen
 	name = "bogmen"
 	faction_id = QUEST_FACTION_BOGMAN
+	valuables = list(
+		/obj/effect/spawner/lootdrop/deserter_weapon_spawner = 5,
+		/obj/effect/spawner/lootdrop/heavy_armor_spawner = 3,
+		/obj/effect/spawner/lootdrop/medium_armor_spawner = 3,
+		/obj/effect/spawner/lootdrop/helmet_spawner = 2,
+		/obj/effect/spawner/lootdrop/valuable_jewelry_spawner = 1,
+		/obj/effect/spawner/lootdrop/random_gem = 1,
+	)
 	completion_pool = list(
 		/obj/item/rogueweapon/halberd/champion = 1,
 		/obj/item/rogueweapon/sword/long/kriegmesser/gross = 1,

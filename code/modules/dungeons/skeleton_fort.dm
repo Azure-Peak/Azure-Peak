@@ -14,6 +14,14 @@
 /datum/dungeon_faction/skeleton_fort/bog_deadites
 	name = "bog deadites"
 	faction_id = QUEST_FACTION_BOG_DEADITE
+	valuables = list(
+		/obj/effect/spawner/lootdrop/steel_weapon_spawner = 4,
+		/obj/effect/spawner/lootdrop/heavy_armor_spawner = 3,
+		/obj/effect/spawner/lootdrop/medium_armor_spawner = 3,
+		/obj/effect/spawner/lootdrop/silver_weapon_spawner = 1,
+		/obj/effect/spawner/lootdrop/valuable_jewelry_spawner = 1,
+		/obj/effect/spawner/lootdrop/random_gem = 2,
+	)
 	completion_pool = list(
 		/obj/item/rogueweapon/halberd/champion = 1,
 		/obj/item/rogueweapon/greatsword/grenz/champion = 1,

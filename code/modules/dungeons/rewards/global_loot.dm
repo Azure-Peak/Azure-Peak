@@ -185,6 +185,22 @@ GLOBAL_LIST_INIT(dungeon_bonus_loot, list(
 		/obj/item/gun/ballistic/revolver/grenadelauncher/sling/shepherd = 1,
 	)
 
+/obj/effect/spawner/lootdrop/deserter_weapon_spawner
+	name = "deserter weapon spawner"
+	icon_state = "steelweapon"
+	loot_value = LOOT_VALUE_STEEL_WEAPON
+	loot = list(
+		/obj/item/rogueweapon/greatsword/grenz = 4,
+		/obj/item/rogueweapon/greatsword = 2,
+		/obj/item/rogueweapon/halberd = 3,
+		/obj/item/rogueweapon/spear/billhook = 2,
+		/obj/item/rogueweapon/eaglebeak = 2,
+		/obj/item/rogueweapon/sword/long = 3,
+		/obj/item/rogueweapon/stoneaxe/battle = 2,
+		/obj/item/rogueweapon/mace/steel = 2,
+		/obj/item/rogueweapon/flail/sflail = 2,
+	)
+
 GLOBAL_LIST_INIT(dungeon_valuables, list(
 	/obj/effect/spawner/lootdrop/random_gem = 3,
 	/obj/effect/spawner/lootdrop/valuable_jewelry_spawner = 2,
