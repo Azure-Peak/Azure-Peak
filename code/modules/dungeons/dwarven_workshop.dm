@@ -17,11 +17,6 @@
 		/datum/dungeon_faction/goblin_fort/hell_goblins = 15,
 		/datum/dungeon_faction/drow = 20,
 	)
-	home_mobs = list(
-		/datum/dungeon_faction/dwarven_workshop/infernals = list(
-			/mob/living/simple_animal/hostile/retaliate/rogue/infernal,
-		),
-	)
 
 /datum/dungeon_faction/dwarven_workshop/infernals
 	name = "infernals"
@@ -30,6 +25,7 @@
 	)
 	mook_types = list(
 		/mob/living/simple_animal/hostile/retaliate/rogue/infernal/imp = 1,
+		/mob/living/simple_animal/hostile/retaliate/rogue/infernal/hellhound = 1,
 	)
 	guard_types = list(
 		/mob/living/simple_animal/hostile/retaliate/rogue/infernal/imp = 2,

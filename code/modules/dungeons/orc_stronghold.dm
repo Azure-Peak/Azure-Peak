@@ -27,6 +27,19 @@
 		/mob/living/carbon/human/species/orc/npc/warlord,
 		/mob/living/carbon/human/species/orc/npc/juggernaut,
 	)
+	mook_types = list(
+		/mob/living/carbon/human/species/goblin/npc/ambush/cave = 3,
+		/mob/living/carbon/human/species/goblin/npc/ambush = 2,
+		/mob/living/carbon/human/species/goblin/npc/ambush/sea = 1,
+		/mob/living/carbon/human/species/goblin/npc/archer = 2,
+		/mob/living/carbon/human/species/goblin/npc/slinger = 1,
+		/mob/living/carbon/human/species/hobgoblin/npc/ambush = 1,
+	)
+	elite_types = list(
+		/mob/living/carbon/human/species/orc/npc/warlord = 2,
+		/mob/living/carbon/human/species/orc/npc/juggernaut = 2,
+		/mob/living/carbon/human/species/goblin/npc/large = 1,
+	)
 	completion_pool = list(
 		/obj/item/rogueweapon/stoneaxe/battle/artifact = 1,
 		/obj/item/clothing/head/roguetown/helmet/bascinet/atgervi/gronn/artifact = 1,
@@ -37,6 +50,10 @@
 /datum/dungeon_faction/orc_stronghold/gronn
 	name = "Gronnic raiders"
 	faction_id = QUEST_FACTION_GRONNMAN
+	elite_types = list(
+		/mob/living/carbon/human/species/human/northern/searaider/huscarl/ambush = 3,
+		/mob/living/carbon/human/species/human/northern/searaider/berserker = 1,
+	)
 	completion_pool = list(
 		/obj/item/rogueweapon/greataxe/steel/doublehead/artifact = 1,
 		/obj/item/ammo_casing/caseless/rogue/javelin/steel/artifact = 1,

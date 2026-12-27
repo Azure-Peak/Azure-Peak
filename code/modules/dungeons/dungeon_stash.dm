@@ -124,14 +124,13 @@ GLOBAL_LIST_INIT(dungeon_room_chests, list(
 /datum/dungeon/proc/is_room_on_side2(obj/effect/landmark/dungeon_stash/spot)
 	var/closest = INFINITY
 	. = FALSE
-	for(var/datum/dungeon_mapped_mob/record as anything in mapped_mobs)
-		var/home_index = get_home_index(record.mob_type)
-		if(!home_index || record.home.z != spot.z)
+	for(var/obj/effect/landmark/dungeon_guard/guard_spot as anything in guard_spawns)
+		if(guard_spot.z != spot.z)
 			continue
-		var/distance = get_dist(record.home, spot)
+		var/distance = get_dist(guard_spot, spot)
 		if(distance < closest)
 			closest = distance
-			. = home_index == 2
+			. = guard_spot.faction2
 
 /datum/dungeon/proc/fill_rooms()
 	for(var/obj/effect/landmark/dungeon_stash/spot as anything in picked_lever_rooms)

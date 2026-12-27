@@ -107,8 +107,6 @@
 		if(!spawned || spawned.stat == DEAD)
 			return TRUE
 	for(var/datum/dungeon_mapped_mob/record as anything in mapped_mobs)
-		if(record.replaced)
-			continue
 		var/mob/living/mapped = record.mob_ref?.resolve()
 		if(!mapped || mapped.stat == DEAD)
 			return TRUE

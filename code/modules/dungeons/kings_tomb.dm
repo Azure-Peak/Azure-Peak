@@ -1,6 +1,7 @@
 /datum/dungeon/kings_tomb
 	name = "Tomb of the Forgotten Exarch"
 	area_types = list(/area/rogue/under/cave/kings_tomb)
+	mook_spot_budget = KINGS_TOMB_MOOK_SPOT_BUDGET
 	clear_value = KINGS_TOMB_CLEAR_VALUE_MIN
 	clear_value_max = KINGS_TOMB_CLEAR_VALUE_MAX
 	boss_guards = KINGS_TOMB_BOSS_GUARDS
@@ -16,12 +17,6 @@
 		/datum/dungeon_faction/zizites = 30,
 		/datum/dungeon_faction/madmen = 30,
 	)
-	home_mobs = list(
-		/datum/dungeon_faction/kings_tomb/undead = list(
-			/mob/living/carbon/human/species/skeleton/unstrippable_npc,
-			/mob/living/simple_animal/hostile/rogue/spectral,
-		),
-	)
 
 /datum/dungeon_faction/kings_tomb/undead
 	name = "undead"
@@ -29,6 +24,7 @@
 		/mob/living/carbon/human/species/skeleton/unstrippable_npc/forgotten_king = 1,
 	)
 	mook_types = list(
+		/mob/living/simple_animal/hostile/rogue/spectral = 1,
 		/mob/living/simple_animal/hostile/rogue/spectral/servant = 1,
 	)
 	guard_types = list(
@@ -37,7 +33,8 @@
 		/mob/living/carbon/human/species/skeleton/unstrippable_npc/king_guard = 1,
 	)
 	elite_types = list(
-		/mob/living/carbon/human/species/skeleton/unstrippable_npc/king_guard = 1,
+		/mob/living/carbon/human/species/skeleton/unstrippable_npc/king_guard = 6,
+		/mob/living/simple_animal/hostile/retaliate/rogue/troll/undead = 1,
 	)
 	boss_guard_types = list(
 		/mob/living/carbon/human/species/skeleton/unstrippable_npc/king_guard = 1,

@@ -69,7 +69,7 @@
 /turf/open/floor/rogue/concrete,
 /area/rogue/under/cave/dwarven_workshop)
 "an" = (
-/mob/living/simple_animal/hostile/retaliate/rogue/infernal/hellhound,
+/obj/effect/landmark/dungeon_guard/mook,
 /turf/open/floor/rogue/blocks/stonered/tiny,
 /area/rogue/under/cave/dwarven_workshop)
 "ao" = (
@@ -241,7 +241,7 @@
 /area/rogue/under/cave/dwarven_workshop)
 "aP" = (
 /obj/effect/decal/cleanable/blood/old,
-/mob/living/simple_animal/hostile/retaliate/rogue/infernal/watcher,
+/obj/effect/landmark/dungeon_guard/elite,
 /turf/open/floor/rogue/blocks/stonered/tiny,
 /area/rogue/under/cave/dwarven_workshop)
 "aQ" = (
@@ -380,7 +380,7 @@
 /turf/open/floor/rogue/blocks/stonered/tiny,
 /area/rogue/under/cave/dwarven_workshop)
 "bp" = (
-/mob/living/simple_animal/hostile/retaliate/rogue/infernal/watcher,
+/obj/effect/landmark/dungeon_guard/elite,
 /turf/open/floor/rogue/blocks/stonered/tiny,
 /area/rogue/under/cave/dwarven_workshop)
 "bq" = (
@@ -424,7 +424,7 @@
 "bx" = (
 /obj/effect/decal/cleanable/blood/old,
 /obj/effect/spawner/lootdrop/general_loot_mid,
-/mob/living/simple_animal/hostile/retaliate/rogue/infernal/imp,
+/obj/effect/landmark/dungeon_guard/mook,
 /turf/open/floor/rogue/blocks/stonered/tiny,
 /area/rogue/under/cave/dwarven_workshop)
 "by" = (
@@ -549,7 +549,7 @@
 /area/rogue/under/cave/dwarven_workshop)
 "bU" = (
 /obj/structure/bed/rogue/inn/wool,
-/mob/living/simple_animal/hostile/retaliate/rogue/infernal/imp,
+/obj/effect/landmark/dungeon_guard/mook,
 /turf/open/floor/rogue/hexstone,
 /area/rogue/under/cave/dwarven_workshop)
 "bV" = (
@@ -618,10 +618,6 @@
 	dir = 5
 	},
 /turf/open/floor/rogue/naturalstone,
-/area/rogue/under/cave/dwarven_workshop)
-"cg" = (
-/mob/living/simple_animal/hostile/retaliate/rogue/infernal/imp,
-/turf/open/floor/rogue/blocks/stonered/tiny,
 /area/rogue/under/cave/dwarven_workshop)
 "ch" = (
 /obj/structure/bars/passage/shutter{
@@ -811,7 +807,7 @@
 "cH" = (
 /obj/structure/bed/rogue/inn/wool,
 /obj/item/bedsheet/rogue/cloth,
-/mob/living/simple_animal/hostile/retaliate/rogue/infernal/imp,
+/obj/effect/landmark/dungeon_guard/mook,
 /turf/open/floor/rogue/blocks/stonered/tiny,
 /area/rogue/under/cave/dwarven_workshop)
 "cI" = (
@@ -823,12 +819,7 @@
 /area/rogue/under/cave/dwarven_workshop)
 "cJ" = (
 /obj/effect/decal/cleanable/blood/old,
-/mob/living/simple_animal/hostile/retaliate/rogue/infernal/hellhound,
-/turf/open/floor/rogue/blocks/stonered/tiny,
-/area/rogue/under/cave/dwarven_workshop)
-"cK" = (
-/obj/effect/decal/cleanable/blood/old,
-/mob/living/simple_animal/hostile/retaliate/rogue/infernal/imp,
+/obj/effect/landmark/dungeon_guard/mook,
 /turf/open/floor/rogue/blocks/stonered/tiny,
 /area/rogue/under/cave/dwarven_workshop)
 "cL" = (
@@ -934,7 +925,7 @@
 /obj/effect/decal/cleanable/blood/tracks{
 	dir = 4
 	},
-/mob/living/simple_animal/hostile/retaliate/rogue/infernal/imp,
+/obj/effect/landmark/dungeon_guard/mook,
 /turf/open/floor/rogue/blocks/stonered/tiny,
 /area/rogue/under/cave/dwarven_workshop)
 "cZ" = (
@@ -1078,7 +1069,7 @@
 	color = "#3f3f3f";
 	dir = 8
 	},
-/mob/living/simple_animal/hostile/retaliate/rogue/infernal/hellhound,
+/obj/effect/landmark/dungeon_guard/mook,
 /obj/effect/decal/cleanable/debris/stony,
 /turf/open/floor/rogue/hexstone,
 /area/rogue/under/cave/dwarven_workshop)
@@ -1168,7 +1159,7 @@
 /turf/open/floor/rogue/hexstone,
 /area/rogue/under/cave/dwarven_workshop)
 "dC" = (
-/mob/living/simple_animal/hostile/retaliate/rogue/infernal/imp,
+/obj/effect/landmark/dungeon_guard/mook,
 /turf/open/floor/rogue/hexstone,
 /area/rogue/under/cave/dwarven_workshop)
 "dD" = (
@@ -1381,7 +1372,7 @@
 /turf/open/floor/rogue/concrete/bronze,
 /area/rogue/under/cave/dwarven_workshop)
 "ek" = (
-/mob/living/simple_animal/hostile/retaliate/rogue/infernal/hellhound,
+/obj/effect/landmark/dungeon_guard/mook,
 /turf/open/floor/rogue/concrete/bronze,
 /area/rogue/under/cave/dwarven_workshop)
 "el" = (
@@ -1480,21 +1471,14 @@
 /obj/structure/dungeontool/mover{
 	dir = 4
 	},
-/mob/living/simple_animal/hostile/retaliate/rogue/infernal/imp,
-/turf/open/floor/rogue/blocks,
-/area/rogue/under/cave/dwarven_workshop)
-"ez" = (
-/obj/structure/dungeontool/mover{
-	dir = 4
-	},
-/mob/living/simple_animal/hostile/retaliate/rogue/infernal/hellhound,
+/obj/effect/landmark/dungeon_guard/mook,
 /turf/open/floor/rogue/blocks,
 /area/rogue/under/cave/dwarven_workshop)
 "eA" = (
 /obj/structure/dungeontool/mover{
 	dir = 4
 	},
-/mob/living/simple_animal/hostile/retaliate/rogue/infernal/watcher,
+/obj/effect/landmark/dungeon_guard/elite,
 /turf/open/floor/rogue/blocks,
 /area/rogue/under/cave/dwarven_workshop)
 "eB" = (
@@ -1716,21 +1700,14 @@
 /obj/structure/dungeontool/mover{
 	dir = 8
 	},
-/mob/living/simple_animal/hostile/retaliate/rogue/infernal/imp,
-/turf/open/floor/rogue/blocks,
-/area/rogue/under/cave/dwarven_workshop)
-"ff" = (
-/obj/structure/dungeontool/mover{
-	dir = 8
-	},
-/mob/living/simple_animal/hostile/retaliate/rogue/infernal/hellhound,
+/obj/effect/landmark/dungeon_guard/mook,
 /turf/open/floor/rogue/blocks,
 /area/rogue/under/cave/dwarven_workshop)
 "fg" = (
 /obj/structure/dungeontool/mover{
 	dir = 8
 	},
-/mob/living/simple_animal/hostile/retaliate/rogue/infernal/watcher,
+/obj/effect/landmark/dungeon_guard/elite,
 /turf/open/floor/rogue/blocks,
 /area/rogue/under/cave/dwarven_workshop)
 "ru" = (
@@ -1747,7 +1724,7 @@
 /area/rogue/under/cave/dwarven_workshop)
 "LD" = (
 /obj/effect/landmark/dungeon_stash,
-/mob/living/simple_animal/hostile/retaliate/rogue/infernal/hellhound,
+/obj/effect/landmark/dungeon_guard/mook,
 /turf/open/floor/rogue/blocks/stonered/tiny,
 /area/rogue/under/cave/dwarven_workshop)
 "TP" = (
@@ -2802,7 +2779,7 @@ an
 ah
 ch
 ah
-cg
+an
 ah
 ah
 ah
@@ -2840,7 +2817,7 @@ br
 ci
 av
 ah
-cg
+an
 ah
 ah
 ah
@@ -2852,7 +2829,7 @@ ch
 ah
 ah
 ah
-cg
+an
 ah
 ah
 ah
@@ -3079,7 +3056,7 @@ af
 ah
 cM
 cL
-cK
+cJ
 ah
 cD
 ag
@@ -4412,7 +4389,7 @@ aa
 ex
 eA
 ex
-ez
+ey
 ex
 ey
 ex
@@ -5084,7 +5061,7 @@ aa
 ex
 fg
 ex
-ff
+fe
 ex
 fe
 ex

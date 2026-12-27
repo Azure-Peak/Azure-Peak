@@ -5,6 +5,8 @@
 		/area/rogue/indoors/shelter/bog/skeletonfort,
 		/area/rogue/outdoors/mountains/skeletonfort,
 	)
+	guard_spot_budget = SKELETON_FORT_GUARD_SPOT_BUDGET
+	mook_spot_budget = SKELETON_FORT_MOOK_SPOT_BUDGET
 	clear_value = SKELETON_FORT_CLEAR_VALUE
 	stash_rooms = SKELETON_FORT_STASH_ROOMS
 	stash_room_loot = SKELETON_FORT_STASH_ROOM_LOOT
@@ -14,11 +16,6 @@
 		/datum/dungeon_faction/skeleton_fort/bog_deadites = 40,
 		/datum/dungeon_faction/bog_man_fort/bogmen = 30,
 		/datum/dungeon_faction/zizites = 30,
-	)
-	home_mobs = list(
-		/datum/dungeon_faction/skeleton_fort/bog_deadites = list(
-			/mob/living/carbon/human/species/skeleton/npc,
-		),
 	)
 
 /datum/dungeon_faction/skeleton_fort/bog_deadites
@@ -31,6 +28,14 @@
 		/obj/effect/spawner/lootdrop/silver_weapon_spawner = 1,
 		/obj/effect/spawner/lootdrop/valuable_jewelry_spawner = 1,
 		/obj/effect/spawner/lootdrop/random_gem = 2,
+	)
+	mook_types = list(
+		/mob/living/carbon/human/species/skeleton/npc/bogguard = 3,
+		/mob/living/carbon/human/species/skeleton/npc/bogguard/archer = 1,
+	)
+	elite_types = list(
+		/mob/living/carbon/human/species/skeleton/npc/bogguard/master = 3,
+		/mob/living/simple_animal/hostile/retaliate/rogue/troll/undead = 1,
 	)
 	completion_pool = list(
 		/obj/item/rogueweapon/halberd/artifact = 1,

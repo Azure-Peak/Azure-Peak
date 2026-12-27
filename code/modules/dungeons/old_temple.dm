@@ -26,6 +26,19 @@
 		/mob/living/carbon/human/species/orc/npc/marauder = 1,
 		/mob/living/carbon/human/species/orc/npc/archer = 1,
 	)
+	mook_types = list(
+		/mob/living/carbon/human/species/goblin/npc/ambush/cave = 3,
+		/mob/living/carbon/human/species/goblin/npc/ambush = 2,
+		/mob/living/carbon/human/species/goblin/npc/ambush/sea = 1,
+		/mob/living/carbon/human/species/goblin/npc/archer = 2,
+		/mob/living/carbon/human/species/goblin/npc/slinger = 1,
+		/mob/living/carbon/human/species/hobgoblin/npc/ambush = 1,
+	)
+	elite_types = list(
+		/mob/living/carbon/human/species/orc/npc/warlord = 2,
+		/mob/living/carbon/human/species/orc/npc/juggernaut = 2,
+		/mob/living/carbon/human/species/goblin/npc/large = 1,
+	)
 	completion_pool = list(
 		/datum/dungeon_loot_batch/global_gear = 3,
 		/obj/item/rogueweapon/woodstaff/implement/grand/artifact = 1,

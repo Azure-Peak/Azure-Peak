@@ -1,6 +1,7 @@
 /datum/dungeon/besieged_castle
 	name = "Besieged Castle"
 	area_types = list(/area/rogue/under/cave/besieged_castle)
+	guard_spot_budget = BESIEGED_CASTLE_GUARD_SPOT_BUDGET
 	clear_value = BESIEGED_CASTLE_CLEAR_VALUE_MIN
 	clear_value_max = BESIEGED_CASTLE_CLEAR_VALUE_MAX
 	artifact_rolls = BESIEGED_CASTLE_ARTIFACT_ROLLS
@@ -24,16 +25,6 @@
 		list(/datum/dungeon_faction/besieged_castle/undead, /datum/dungeon_faction/orc_stronghold/gronn) = 20,
 		list(/datum/dungeon_faction/rogue_mages, /datum/dungeon_faction/orc_stronghold/orcs) = 20,
 	)
-	home_mobs = list(
-		/datum/dungeon_faction/besieged_castle/undead = list(
-			/mob/living/carbon/human/species/skeleton/npc,
-			/mob/living/carbon/human/species/skeleton/unstrippable_npc,
-		),
-		/datum/dungeon_faction/orc_stronghold/orcs = list(
-			/mob/living/carbon/human/species/orc/npc,
-			/mob/living/carbon/human/species/goblin/npc,
-		),
-	)
 
 /datum/dungeon_faction/besieged_castle/undead
 	name = "undead"
@@ -44,6 +35,16 @@
 	boss_guard_types = list(
 		/mob/living/carbon/human/species/skeleton/npc/hard = 1,
 		/mob/living/carbon/human/species/skeleton/npc/hardspread = 1,
+	)
+	mook_types = list(
+		/mob/living/carbon/human/species/skeleton/npc/easy = 3,
+		/mob/living/carbon/human/species/skeleton/npc/supereasy = 2,
+		/mob/living/carbon/human/species/skeleton/npc/ambush = 1,
+	)
+	elite_types = list(
+		/mob/living/carbon/human/species/skeleton/unstrippable_npc/zizo = 3,
+		/mob/living/carbon/human/species/skeleton/unstrippable_npc/zizo_heavy = 1,
+		/mob/living/carbon/human/species/dwarfskeleton/ambush/knight = 2,
 	)
 	completion_pool = list(
 		/obj/item/rogueweapon/greatsword/grenz/flamberge/paalloy/artifact = 1,

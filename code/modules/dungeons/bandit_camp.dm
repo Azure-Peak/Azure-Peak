@@ -24,6 +24,14 @@
 /datum/dungeon_faction/bandit_camp/mount_reavers
 	name = "mount reavers"
 	faction_id = QUEST_FACTION_MOUNT_REAVER
+	mook_types = list(
+		/mob/living/carbon/human/species/human/northern/militia/deserter = 1,
+	)
+	elite_types = list(
+		/mob/living/carbon/human/species/human/northern/highwayman/road_knight = 2,
+		/mob/living/carbon/human/species/human/northern/highwayman/sharpshooter = 2,
+		/mob/living/carbon/human/species/human/northern/highwayman/spellblade/champion = 1,
+	)
 	completion_pool = list(
 		/obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/artifact = 1,
 		/datum/dungeon_loot_batch/reiver_slurbows = 1,

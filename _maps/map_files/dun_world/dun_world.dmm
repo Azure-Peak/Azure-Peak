@@ -1733,7 +1733,7 @@
 /turf/open/floor/rogue/blocks,
 /area/rogue/under/town/basement/keep)
 "apr" = (
-/mob/living/carbon/human/species/skeleton/npc/archer,
+/obj/effect/landmark/dungeon_guard/ranged,
 /turf/open/floor/rogue/wood,
 /area/rogue/under/cave/taricheamanor)
 "apt" = (
@@ -3379,7 +3379,7 @@
 	pixel_x = 13;
 	pixel_y = -3
 	},
-/mob/living/carbon/human/species/human/northern/mad_touched_treasure_hunter,
+/obj/effect/landmark/dungeon_guard/elite,
 /turf/open/floor/rogue/churchrough,
 /area/rogue/under/cave/scarymaze)
 "aEL" = (
@@ -3582,7 +3582,7 @@
 /obj/structure/fluff/walldeco/church/line{
 	dir = 8
 	},
-/mob/living/carbon/human/species/human/northern/bog_deserters/better_gear,
+/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/church,
 /area/rogue/under/cave/scarymaze)
 "aHa" = (
@@ -3611,7 +3611,7 @@
 /turf/open/floor/rogue/naturalstone,
 /area/rogue/under/cavewet/bogcaves/west)
 "aHn" = (
-/mob/living/carbon/human/species/dwarfskeleton/ambush,
+/obj/effect/landmark/dungeon_guard/elite,
 /obj/effect/decal/cobbleedge{
 	dir = 10;
 	icon_state = "cobbleedge-e"
@@ -5245,7 +5245,7 @@
 /turf/open/floor/rogue/ruinedwood/spiral,
 /area/rogue/indoors/town/magician)
 "aVi" = (
-/mob/living/carbon/human/species/skeleton/npc/mediumspread,
+/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/ruinedwood/spiral,
 /area/rogue/under/cave/dukecourt)
 "aVm" = (
@@ -5349,7 +5349,7 @@
 /area/rogue/druidsgrove)
 "aVR" = (
 /obj/effect/decal/cleanable/debris/stony,
-/mob/living/carbon/human/species/human/northern/bog_deserters,
+/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/churchbrick,
 /area/rogue/under/cave/scarymaze)
 "aVT" = (
@@ -6294,7 +6294,7 @@
 /turf/open/floor/rogue/wood,
 /area/rogue/indoors/shelter)
 "bde" = (
-/mob/living/carbon/human/species/skeleton/npc/mediumspread,
+/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/twig,
 /area/rogue/under/cave/taricheamanor)
 "bdf" = (
@@ -7219,7 +7219,7 @@
 /turf/open/floor/rogue/ruinedwood/herringbone,
 /area/rogue/indoors/town/magician)
 "blp" = (
-/mob/living/carbon/human/species/dwarfskeleton/ambush,
+/obj/effect/landmark/dungeon_guard/elite,
 /turf/open/floor/rogue/concrete,
 /area/rogue/outdoors/mountains/decap/gunduzirak)
 "blr" = (
@@ -8487,7 +8487,7 @@
 /area/rogue/under/cave/scarymaze)
 "bwa" = (
 /obj/machinery/light/rogue/candle/blue/l,
-/mob/living/carbon/human/species/skeleton/npc/medium,
+/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/wood,
 /area/rogue/under/cave/taricheamanor)
 "bwf" = (
@@ -8879,9 +8879,7 @@
 /turf/open/floor/rogue/hexstone,
 /area/rogue/under/town/sewer)
 "bzE" = (
-/mob/living/carbon/human/species/goblin/npc/sea{
-	faction = list("orcs")
-	},
+/obj/effect/landmark/dungeon_guard/mook,
 /turf/open/floor/rogue/wood,
 /area/rogue/under/cave/orc_stronghold)
 "bzJ" = (
@@ -9402,9 +9400,7 @@
 /obj/structure/chair/wood/rogue/chair3{
 	dir = 8
 	},
-/mob/living/carbon/human/species/goblin/npc/sea{
-	faction = list("orcs")
-	},
+/obj/effect/landmark/dungeon_guard/mook,
 /turf/open/floor/rogue/wood,
 /area/rogue/under/cave/orc_stronghold)
 "bEn" = (
@@ -10145,7 +10141,7 @@
 /obj/machinery/light/rogue/candle/blue{
 	pixel_y = -32
 	},
-/mob/living/carbon/human/species/goblin/npc/hell,
+/obj/effect/landmark/dungeon_guard/mook,
 /turf/open/floor/rogue/blocks,
 /area/rogue/under/cave/goblinfort)
 "bKF" = (
@@ -11695,7 +11691,7 @@
 "bWP" = (
 /obj/structure/fluff/walldeco/bigpainting,
 /obj/effect/decal/cleanable/dirt/dust,
-/mob/living/carbon/human/species/skeleton/npc/hard,
+/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/wood,
 /area/rogue/under/cave/dukecourt)
 "bWU" = (
@@ -12765,7 +12761,7 @@
 /turf/open/floor/rogue/cobble,
 /area/rogue/indoors/town)
 "chT" = (
-/mob/living/carbon/human/species/skeleton/npc/mediumspread,
+/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/herringbone,
 /area/rogue/under/cave/dukecourt)
 "cic" = (
@@ -13842,7 +13838,7 @@
 /area/rogue/outdoors/rtfield/eora)
 "cqu" = (
 /obj/machinery/light/rogue/torchholder/l,
-/mob/living/carbon/human/species/skeleton/npc/bogguard,
+/obj/effect/landmark/dungeon_guard/mook,
 /turf/open/floor/rogue/twig,
 /area/rogue/indoors/shelter/bog/skeletonfort)
 "cqv" = (
@@ -16153,7 +16149,7 @@
 /turf/open/floor/rogue/twig,
 /area/rogue/indoors/town/garrison)
 "cKE" = (
-/mob/living/carbon/human/species/dwarfskeleton/ambush,
+/obj/effect/landmark/dungeon_guard/elite,
 /turf/open/floor/rogue/naturalstone,
 /area/rogue/outdoors/mountains/decap/gunduzirak)
 "cKH" = (
@@ -17607,7 +17603,7 @@
 /obj/structure/fluff/walldeco/chains{
 	icon_state = "chains7"
 	},
-/mob/living/carbon/human/species/goblin/npc/hell,
+/obj/effect/landmark/dungeon_guard/mook,
 /turf/open/floor/rogue/blocks,
 /area/rogue/under/cave/goblinfort)
 "cWV" = (
@@ -18594,10 +18590,6 @@
 /obj/structure/flora/roguegrass,
 /turf/open/floor/rogue/cobble/mossy,
 /area/rogue/under/cave/his_vault)
-"dhA" = (
-/mob/living/simple_animal/hostile/retaliate/rogue/infernal/hellhound,
-/turf/open/floor/carpet/stellar,
-/area/rogue/under/cave/goblinfort)
 "dhD" = (
 /obj/structure/chair/wood/rogue/chair5{
 	dir = 1
@@ -19899,7 +19891,7 @@
 /area/rogue/indoors/town/magician)
 "drM" = (
 /obj/effect/decal/cleanable/dirt/dust,
-/mob/living/carbon/human/species/skeleton/npc/mediumspread,
+/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/tile/masonic/single,
 /area/rogue/under/cave/dukecourt)
 "drN" = (
@@ -20538,7 +20530,7 @@
 /area/rogue/indoors/town/steward)
 "dxw" = (
 /obj/effect/decal/cleanable/debris/stony,
-/mob/living/carbon/human/species/human/northern/bog_deserters/better_gear,
+/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/churchrough,
 /area/rogue/under/cave/scarymaze)
 "dxx" = (
@@ -20667,7 +20659,7 @@
 /area/rogue/under/underdark/north)
 "dys" = (
 /obj/structure/chair/stool/rogue,
-/mob/living/carbon/human/species/goblin/npc/hell,
+/obj/effect/landmark/dungeon_guard/mook,
 /turf/open/floor/rogue/woodturned,
 /area/rogue/under/cave/goblinfort)
 "dyt" = (
@@ -21143,7 +21135,7 @@
 /turf/open/floor/rogue/concrete,
 /area/rogue/indoors/town/physician)
 "dBJ" = (
-/mob/living/carbon/human/species/skeleton/npc/bogguard,
+/obj/effect/landmark/dungeon_guard/mook,
 /turf/open/floor/rogue/cobble,
 /area/rogue/indoors/shelter/bog/skeletonfort)
 "dBN" = (
@@ -21403,7 +21395,7 @@
 /area/rogue/indoors/town)
 "dEj" = (
 /obj/effect/landmark/dungeon_stash,
-/mob/living/carbon/human/species/skeleton/npc/mediumspread,
+/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/tile,
 /area/rogue/under/cave/taricheamanor)
 "dEk" = (
@@ -25282,7 +25274,7 @@
 /area/rogue/indoors/town/steward)
 "elu" = (
 /obj/effect/landmark/dungeon_stash,
-/mob/living/carbon/human/species/skeleton/npc/mediumspread,
+/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/hexstone,
 /area/rogue/under/cave/taricheamanor)
 "elv" = (
@@ -25555,7 +25547,7 @@
 /turf/open/floor/rogue/naturalstone,
 /area/rogue/indoors/cave/central)
 "enW" = (
-/mob/living/carbon/human/species/skeleton/npc/bogguard,
+/obj/effect/landmark/dungeon_guard/mook,
 /turf/open/floor/rogue/dirt,
 /area/rogue/indoors/shelter/bog/skeletonfort)
 "enX" = (
@@ -26602,7 +26594,7 @@
 /area/rogue/under/cave/his_vault/four)
 "exQ" = (
 /obj/structure/chair/bench,
-/mob/living/carbon/human/species/human/northern/bog_deserters,
+/obj/effect/landmark/dungeon_guard,
 /obj/structure/fluff/walldeco/stone/stone2{
 	pixel_y = 32
 	},
@@ -28721,7 +28713,7 @@
 /turf/open/floor/rogue/ruinedwood/turned,
 /area/rogue/under/town/sewer)
 "eQa" = (
-/mob/living/simple_animal/hostile/retaliate/rogue/troll/undead,
+/obj/effect/landmark/dungeon_guard/elite,
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/under/cave/dukecourt)
 "eQc" = (
@@ -36205,7 +36197,7 @@
 	dir = 4
 	},
 /obj/structure/bed/rogue/shit,
-/mob/living/carbon/human/species/human/northern/bog_deserters,
+/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/cobble/mossy,
 /area/rogue/outdoors/mountains/bogmanfort)
 "fZN" = (
@@ -36553,7 +36545,7 @@
 /obj/structure/fluff/railing/fence{
 	dir = 8
 	},
-/mob/living/carbon/human/species/skeleton/npc/archer,
+/obj/effect/landmark/dungeon_guard/ranged,
 /obj/structure/fluff/railing/wood/east{
 	layer = 2.8
 	},
@@ -37032,7 +37024,7 @@
 /turf/open/floor/rogue/cobble/mossy,
 /area/rogue/under/cave/his_vault)
 "ghJ" = (
-/mob/living/carbon/human/species/goblin/npc/hell,
+/obj/effect/landmark/dungeon_guard/mook,
 /turf/open/floor/rogue/grasscold,
 /area/rogue/under/cave/goblinfort)
 "ghN" = (
@@ -37274,7 +37266,7 @@
 /turf/open/floor/rogue/twig,
 /area/rogue/outdoors/mountains)
 "gjJ" = (
-/mob/living/carbon/human/species/goblin/npc/hell,
+/obj/effect/landmark/dungeon_guard/mook,
 /turf/open/floor/rogue/concrete,
 /area/rogue/under/cave/goblinfort)
 "gjO" = (
@@ -38096,7 +38088,7 @@
 /turf/open/floor/rogue/naturalstone,
 /area/rogue/indoors/town/zhurch)
 "gqY" = (
-/mob/living/simple_animal/hostile/retaliate/rogue/infernal/hellhound,
+/obj/effect/landmark/dungeon_guard/mook,
 /turf/open/floor/rogue/hexstone,
 /area/rogue/under/cave/goblinfort)
 "grb" = (
@@ -39036,7 +39028,7 @@
 /area/rogue/indoors/inq/office)
 "gyE" = (
 /obj/effect/decal/cleanable/dirt/dust,
-/mob/living/carbon/human/species/skeleton/npc/mediumspread,
+/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/ruinedwood/spiral,
 /area/rogue/under/cave/dukecourt)
 "gyH" = (
@@ -39748,7 +39740,7 @@
 /obj/effect/decal/cleanable/blood{
 	icon_state = "floor6-old"
 	},
-/mob/living/carbon/human/species/skeleton/npc/mediumspread,
+/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/hay,
 /area/rogue/under/cave/taricheamanor)
 "gFy" = (
@@ -41751,7 +41743,7 @@
 /obj/structure/fluff/railing/fence{
 	dir = 4
 	},
-/mob/living/carbon/human/species/skeleton/npc/archer,
+/obj/effect/landmark/dungeon_guard/ranged,
 /obj/structure/fluff/railing/wood/west,
 /turf/open/floor/rogue/woodturned/nosmooth,
 /area/rogue/indoors/shelter/bog/skeletonfort)
@@ -43953,7 +43945,7 @@
 /turf/open/floor/rogue/ruinedwood/spiral,
 /area/rogue/indoors/town)
 "hrn" = (
-/mob/living/carbon/human/species/skeleton/npc/medium,
+/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/carpet/royalblack,
 /area/rogue/under/cave/taricheamanor)
 "hrq" = (
@@ -44510,7 +44502,7 @@
 /obj/structure/chair/wood/rogue{
 	dir = 8
 	},
-/mob/living/carbon/human/species/goblin/npc/hell,
+/obj/effect/landmark/dungeon_guard/mook,
 /turf/open/floor/carpet/red,
 /area/rogue/under/cave/goblinfort)
 "hwe" = (
@@ -44835,7 +44827,7 @@
 /area/rogue/indoors/town/tavern)
 "hyZ" = (
 /obj/structure/flora/roguegrass,
-/mob/living/carbon/human/species/skeleton/npc/bogguard,
+/obj/effect/landmark/dungeon_guard/mook,
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/indoors/shelter/bog/skeletonfort)
 "hzb" = (
@@ -45886,7 +45878,7 @@
 /area/rogue/indoors/town/steward)
 "hIB" = (
 /obj/structure/fluff/walldeco/wantedposter/l,
-/mob/living/carbon/human/species/human/northern/bog_deserters,
+/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/cobble,
 /area/rogue/indoors/shelter/bog/bogmanfort)
 "hIC" = (
@@ -48630,10 +48622,6 @@
 /obj/item/rogueweapon/stoneaxe/woodcut,
 /turf/open/floor/rogue/grass,
 /area/rogue/outdoors/beach/forest/north)
-"ifJ" = (
-/mob/living/carbon/human/species/human/northern/bog_deserters/better_gear,
-/turf/open/floor/rogue/twig,
-/area/rogue/outdoors/mountains/bogmanfort)
 "ifK" = (
 /obj/structure/stairs{
 	dir = 8
@@ -48887,7 +48875,7 @@
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/indoors/shelter/bog/skeletonfort)
 "iil" = (
-/mob/living/carbon/human/species/skeleton/npc/bogguard,
+/obj/effect/landmark/dungeon_guard/mook,
 /turf/open/floor/rogue/woodturned/nosmooth,
 /area/rogue/outdoors/mountains/skeletonfort)
 "iin" = (
@@ -50294,7 +50282,7 @@
 	dir = 4
 	},
 /obj/effect/decal/cleanable/debris/stony,
-/mob/living/carbon/human/species/human/northern/bog_deserters,
+/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/churchbrick,
 /area/rogue/under/cave/scarymaze)
 "itv" = (
@@ -50626,7 +50614,7 @@
 "iwb" = (
 /obj/machinery/light/rogue/candle/blue,
 /obj/structure/chair/stool/rogue,
-/mob/living/carbon/human/species/human/northern/bog_deserters/better_gear,
+/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/church,
 /area/rogue/under/cave/scarymaze)
 "iwd" = (
@@ -51747,7 +51735,7 @@
 "iGw" = (
 /obj/machinery/light/rogue/candle/blue/r,
 /obj/structure/fluff/clodpile,
-/mob/living/carbon/human/species/human/northern/mad_touched_treasure_hunter,
+/obj/effect/landmark/dungeon_guard/elite,
 /turf/open/floor/rogue/church,
 /area/rogue/under/cave/scarymaze)
 "iGA" = (
@@ -52092,7 +52080,7 @@
 /obj/structure/fluff/walldeco/bigpainting{
 	pixel_x = 0
 	},
-/mob/living/carbon/human/species/skeleton/npc/mediumspread,
+/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/carpet/red,
 /area/rogue/under/cave/taricheamanor)
 "iJg" = (
@@ -53605,7 +53593,7 @@
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/indoors/cave/east)
 "iXg" = (
-/mob/living/carbon/human/species/human/northern/bog_deserters/better_gear,
+/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/church,
 /area/rogue/under/cave/scarymaze)
 "iXl" = (
@@ -56082,10 +56070,6 @@
 	},
 /turf/open/floor/carpet/royalblack,
 /area/rogue/indoors/town/manor)
-"jrD" = (
-/mob/living/simple_animal/hostile/retaliate/rogue/infernal/imp,
-/turf/open/floor/rogue/concrete,
-/area/rogue/under/cave/goblinfort)
 "jrE" = (
 /obj/structure/closet/crate/coffin/keylock/psydung,
 /obj/item/skull,
@@ -57383,7 +57367,7 @@
 /obj/machinery/light/rogue/candle/blue{
 	pixel_y = -32
 	},
-/mob/living/carbon/human/species/skeleton/npc/mediumspread,
+/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/wood,
 /area/rogue/under/cave/taricheamanor)
 "jCh" = (
@@ -57515,7 +57499,7 @@
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/indoors/shelter)
 "jDd" = (
-/mob/living/carbon/human/species/human/northern/bog_deserters,
+/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/twig,
 /area/rogue/indoors/shelter/bog/bogmanfort)
 "jDe" = (
@@ -59962,7 +59946,7 @@
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/indoors/shelter/bog/skeletonfort)
 "jYB" = (
-/mob/living/carbon/human/species/skeleton/npc/archer,
+/obj/effect/landmark/dungeon_guard/ranged,
 /turf/open/floor/rogue/hexstone,
 /area/rogue/under/cave/taricheamanor)
 "jYC" = (
@@ -60558,7 +60542,7 @@
 /obj/structure/fluff/railing/fence{
 	dir = 4
 	},
-/mob/living/carbon/human/species/skeleton/npc/bogguard,
+/obj/effect/landmark/dungeon_guard/mook,
 /turf/open/floor/rogue/wood/nosmooth,
 /area/rogue/outdoors/mountains/skeletonfort)
 "kds" = (
@@ -60690,7 +60674,7 @@
 	dir = 1
 	},
 /obj/effect/decal/cleanable/debris/stony,
-/mob/living/carbon/human/species/human/northern/mad_touched_treasure_hunter,
+/obj/effect/landmark/dungeon_guard/elite,
 /turf/open/floor/rogue/churchrough,
 /area/rogue/under/cave/scarymaze)
 "kdW" = (
@@ -63284,7 +63268,7 @@
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/indoors/shelter/mountains/decap/banditcamp)
 "kBz" = (
-/mob/living/carbon/human/species/skeleton/npc/mediumspread,
+/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/dirt,
 /area/rogue/under/cave/dukecourt)
 "kBD" = (
@@ -63573,7 +63557,7 @@
 /turf/open/floor/rogue/cobblerock,
 /area/rogue/indoors/town/bath)
 "kEF" = (
-/mob/living/simple_animal/hostile/retaliate/rogue/infernal/imp,
+/obj/effect/landmark/dungeon_guard/mook,
 /obj/effect/spawner/lootdrop/random_gem,
 /turf/open/floor/rogue/church,
 /area/rogue/under/cave/goblinfort)
@@ -66995,7 +66979,7 @@
 	},
 /area/rogue/under/cave/dukecourt)
 "lgh" = (
-/mob/living/carbon/human/species/skeleton/npc/bogguard,
+/obj/effect/landmark/dungeon_guard/mook,
 /turf/open/floor/rogue/wood/nosmooth,
 /area/rogue/outdoors/mountains/skeletonfort)
 "lgl" = (
@@ -68417,7 +68401,7 @@
 "lrv" = (
 /obj/structure/fluff/walldeco/church/line,
 /obj/structure/chair/stool/rogue,
-/mob/living/carbon/human/species/human/northern/bog_deserters/better_gear,
+/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/churchmarble,
 /area/rogue/under/cave/scarymaze)
 "lrw" = (
@@ -70144,7 +70128,7 @@
 /turf/open/floor/rogue/churchmarble,
 /area/rogue/outdoors/beach)
 "lFJ" = (
-/mob/living/carbon/human/species/human/northern/bog_deserters,
+/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/cobble,
 /area/rogue/indoors/shelter/bog/bogmanfort)
 "lFK" = (
@@ -71042,7 +71026,7 @@
 /obj/structure/fluff/railing/fence{
 	dir = 4
 	},
-/mob/living/carbon/human/species/skeleton/npc/bogguard,
+/obj/effect/landmark/dungeon_guard/mook,
 /turf/open/floor/rogue/twig,
 /area/rogue/outdoors/mountains/skeletonfort)
 "lMM" = (
@@ -72427,7 +72411,7 @@
 /area/rogue/under/underdark/north)
 "lXT" = (
 /obj/structure/ritualcircle/matthios,
-/mob/living/carbon/human/species/human/northern/bog_deserters,
+/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/churchmarble,
 /area/rogue/under/cave/scarymaze)
 "lXZ" = (
@@ -72521,7 +72505,7 @@
 /turf/open/floor/carpet/red,
 /area/rogue/indoors/town/bath)
 "lYE" = (
-/mob/living/carbon/human/species/goblin/npc/hell,
+/obj/effect/landmark/dungeon_guard/mook,
 /turf/open/floor/rogue/cobble,
 /area/rogue/under/cave/goblinfort)
 "lYG" = (
@@ -72659,7 +72643,7 @@
 /area/rogue/outdoors/mountains/decap/gunduzirak/bossarena)
 "lZO" = (
 /obj/structure/fluff/railing/wood,
-/mob/living/carbon/human/species/human/northern/bog_deserters,
+/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/twig,
 /area/rogue/outdoors/mountains/bogmanfort)
 "lZQ" = (
@@ -74691,7 +74675,7 @@
 	dir = 8
 	},
 /obj/structure/fluff/railing/fence,
-/mob/living/carbon/human/species/skeleton/npc/archer,
+/obj/effect/landmark/dungeon_guard/ranged,
 /obj/structure/fluff/railing/wood/east{
 	layer = 2.8
 	},
@@ -80499,7 +80483,7 @@
 /area/rogue/under/cave/minotaurcave)
 "nrN" = (
 /obj/item/chair/stool/bar/rogue/crafted,
-/mob/living/carbon/human/species/dwarfskeleton/ambush,
+/obj/effect/landmark/dungeon_guard/elite,
 /turf/open/floor/rogue/blocks,
 /area/rogue/outdoors/mountains/decap/gunduzirak)
 "nrR" = (
@@ -81648,7 +81632,7 @@
 /area/rogue/under/cavewet/bogcaves/north)
 "nCe" = (
 /obj/machinery/light/rogue/torchholder/l,
-/mob/living/carbon/human/species/human/northern/bog_deserters/better_gear,
+/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/dirt,
 /area/rogue/indoors/shelter/bog/bogmanfort)
 "nCf" = (
@@ -82195,9 +82179,7 @@
 /turf/open/water/ocean,
 /area/rogue/outdoors/beach/central)
 "nHe" = (
-/mob/living/carbon/human/species/goblin/npc/sea{
-	faction = list("orcs")
-	},
+/obj/effect/landmark/dungeon_guard/mook,
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/under/cave/orc_stronghold)
 "nHj" = (
@@ -84049,7 +84031,7 @@
 /turf/open/floor/rogue/wood,
 /area/rogue/indoors/town/tavern)
 "nWJ" = (
-/mob/living/carbon/human/species/human/northern/mad_touched_treasure_hunter,
+/obj/effect/landmark/dungeon_guard/elite,
 /turf/open/floor/rogue/churchrough,
 /area/rogue/under/cave/scarymaze)
 "nWL" = (
@@ -84270,7 +84252,7 @@
 "nYq" = (
 /obj/machinery/light/rogue/candle/blue/l,
 /obj/structure/chair/stool/rogue,
-/mob/living/carbon/human/species/human/northern/mad_touched_treasure_hunter,
+/obj/effect/landmark/dungeon_guard/elite,
 /turf/open/floor/rogue/church,
 /area/rogue/under/cave/scarymaze)
 "nYs" = (
@@ -84515,7 +84497,7 @@
 /area/rogue/outdoors/beach/forest/south)
 "oan" = (
 /obj/effect/decal/cleanable/dirt/dust,
-/mob/living/carbon/human/species/skeleton/npc/archer,
+/obj/effect/landmark/dungeon_guard/ranged,
 /turf/open/floor/rogue/tile/masonic/single,
 /area/rogue/under/cave/dukecourt)
 "oaq" = (
@@ -85814,7 +85796,7 @@
 /obj/effect/decal/cleanable/dirt/cobweb{
 	dir = 8
 	},
-/mob/living/carbon/human/species/human/northern/bog_deserters,
+/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/cobble,
 /area/rogue/indoors/shelter/bog/bogmanfort)
 "oly" = (
@@ -87362,9 +87344,7 @@
 /turf/open/floor/rogue/grassred,
 /area/rogue/outdoors/beach/forest/south)
 "oyz" = (
-/mob/living/carbon/human/species/goblin/npc/sea{
-	faction = list("orcs")
-	},
+/obj/effect/landmark/dungeon_guard/mook,
 /turf/open/floor/rogue/cobble,
 /area/rogue/under/cave/orc_stronghold)
 "oyB" = (
@@ -87423,7 +87403,7 @@
 /turf/open/floor/rogue/blocks,
 /area/rogue/under/cave/mazedungeon/upper)
 "oyW" = (
-/mob/living/carbon/human/species/dwarfskeleton/ambush,
+/obj/effect/landmark/dungeon_guard/elite,
 /turf/open/floor/rogue/hexstone,
 /area/rogue/outdoors/mountains/decap/gunduzirak)
 "ozb" = (
@@ -87958,7 +87938,7 @@
 /turf/open/floor/rogue/naturalstone,
 /area/rogue/outdoors/mountains/decap/gunduzirak)
 "oDg" = (
-/mob/living/carbon/human/species/human/northern/bog_deserters/better_gear,
+/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/churchrough,
 /area/rogue/under/cave/scarymaze)
 "oDh" = (
@@ -89290,7 +89270,7 @@
 /area/rogue/indoors/town)
 "oNF" = (
 /obj/structure/fluff/railing/corner/south_east,
-/mob/living/carbon/human/species/skeleton/npc/mediumspread,
+/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/hexstone,
 /area/rogue/under/cave/taricheamanor)
 "oNH" = (
@@ -89617,7 +89597,7 @@
 /turf/open/floor/rogue/ruinedwood/spiral,
 /area/rogue/outdoors/town)
 "oQD" = (
-/mob/living/carbon/human/species/skeleton/npc/bogguard,
+/obj/effect/landmark/dungeon_guard/mook,
 /turf/open/floor/rogue/twig,
 /area/rogue/indoors/shelter/bog/skeletonfort)
 "oQE" = (
@@ -89890,7 +89870,7 @@
 /turf/open/floor/rogue/concrete,
 /area/rogue/indoors/town/magician)
 "oSu" = (
-/mob/living/carbon/human/species/human/northern/bog_deserters,
+/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/twig,
 /area/rogue/outdoors/mountains/bogmanfort)
 "oSw" = (
@@ -92863,7 +92843,7 @@
 /turf/open/floor/rogue/dirt,
 /area/rogue/under/cavewet/bogcaves/north)
 "prM" = (
-/mob/living/carbon/human/species/skeleton/npc/bogguard,
+/obj/effect/landmark/dungeon_guard/mook,
 /turf/open/water/swamp,
 /area/rogue/indoors/shelter/bog/skeletonfort)
 "prN" = (
@@ -93320,7 +93300,7 @@
 	dir = 4
 	},
 /obj/structure/chair/stool/rogue,
-/mob/living/carbon/human/species/human/northern/bog_deserters/better_gear,
+/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/churchmarble,
 /area/rogue/under/cave/scarymaze)
 "pwG" = (
@@ -94174,7 +94154,7 @@
 /area/rogue/under/cave)
 "pDG" = (
 /obj/structure/fluff/walldeco/church/line,
-/mob/living/carbon/human/species/human/northern/bog_deserters/better_gear,
+/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/church,
 /area/rogue/under/cave/scarymaze)
 "pDI" = (
@@ -95367,7 +95347,7 @@
 /area/rogue/indoors/town/church/chapel)
 "pMC" = (
 /obj/effect/decal/cleanable/dirt/dust,
-/mob/living/carbon/human/species/skeleton/npc/mediumspread,
+/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/wood,
 /area/rogue/under/cave/dukecourt)
 "pMF" = (
@@ -95410,7 +95390,7 @@
 /turf/open/floor/rogue/cobble,
 /area/rogue/outdoors/exposed/town/keep)
 "pNg" = (
-/mob/living/carbon/human/species/dwarfskeleton/ambush,
+/obj/effect/landmark/dungeon_guard/elite,
 /obj/effect/decal/cobbleedge{
 	dir = 10;
 	icon_state = "cobbleedge-w"
@@ -95689,7 +95669,7 @@
 /area/rogue/indoors/town/magician)
 "pPa" = (
 /obj/effect/decal/cleanable/blood/tracks,
-/mob/living/carbon/human/species/skeleton/npc/mediumspread,
+/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/wood,
 /area/rogue/under/cave/taricheamanor)
 "pPb" = (
@@ -96387,7 +96367,7 @@
 /area/rogue/indoors/town/church/chapel)
 "pUi" = (
 /obj/effect/decal/cleanable/debris/stony,
-/mob/living/carbon/human/species/human/northern/mad_touched_treasure_hunter,
+/obj/effect/landmark/dungeon_guard/elite,
 /turf/open/floor/rogue/church,
 /area/rogue/under/cave/scarymaze)
 "pUo" = (
@@ -97312,7 +97292,7 @@
 /turf/open/floor/rogue/metal/barograte,
 /area/rogue/under/underdark/north)
 "qcY" = (
-/mob/living/carbon/human/species/dwarfskeleton/ambush,
+/obj/effect/landmark/dungeon_guard/elite,
 /turf/open/floor/rogue/blocks,
 /area/rogue/outdoors/mountains/decap/gunduzirak)
 "qdb" = (
@@ -98452,7 +98432,7 @@
 /obj/structure/fluff/railing/fence{
 	dir = 4
 	},
-/mob/living/carbon/human/species/skeleton/npc/archer,
+/obj/effect/landmark/dungeon_guard/ranged,
 /obj/structure/fluff/railing/fence,
 /obj/structure/fluff/railing/wood/west{
 	layer = 2.8
@@ -98682,7 +98662,7 @@
 	},
 /area/rogue/under/town/sewer)
 "qoh" = (
-/mob/living/carbon/human/species/dwarfskeleton/ambush,
+/obj/effect/landmark/dungeon_guard/elite,
 /obj/effect/decal/cobbleedge{
 	dir = 10;
 	icon_state = "cobbleedge-w"
@@ -98724,7 +98704,7 @@
 	dir = 10;
 	icon_state = "cobbleedge-e"
 	},
-/mob/living/carbon/human/species/skeleton/npc/bogguard,
+/obj/effect/landmark/dungeon_guard/mook,
 /turf/open/floor/rogue/twig,
 /area/rogue/outdoors/mountains/skeletonfort)
 "qoz" = (
@@ -99302,7 +99282,7 @@
 /turf/open/floor/rogue/cobblerock,
 /area/rogue/outdoors/mountains)
 "qty" = (
-/mob/living/carbon/human/species/dwarfskeleton/ambush,
+/obj/effect/landmark/dungeon_guard/elite,
 /turf/open/floor/rogue/herringbone,
 /area/rogue/outdoors/mountains/decap/gunduzirak)
 "qtz" = (
@@ -99955,7 +99935,7 @@
 /area/rogue/indoors/town/bath)
 "qzq" = (
 /obj/structure/fluff/walldeco/chains,
-/mob/living/carbon/human/species/goblin/npc/hell,
+/obj/effect/landmark/dungeon_guard/mook,
 /turf/open/floor/rogue/blocks,
 /area/rogue/under/cave/goblinfort)
 "qzs" = (
@@ -99972,7 +99952,7 @@
 /turf/open/floor/rogue/naturalstone,
 /area/rogue/outdoors/mountains/decap/gunduzirak)
 "qzw" = (
-/mob/living/carbon/human/species/goblin/npc/hell,
+/obj/effect/landmark/dungeon_guard/mook,
 /turf/open/floor/rogue/dirt,
 /area/rogue/under/cave/goblinfort)
 "qzy" = (
@@ -100801,7 +100781,7 @@
 /area/rogue/under/cave/licharena)
 "qGr" = (
 /obj/structure/bed/rogue/inn/hay,
-/mob/living/carbon/human/species/skeleton/npc/bogguard,
+/obj/effect/landmark/dungeon_guard/mook,
 /turf/open/floor/rogue/twig,
 /area/rogue/indoors/shelter/bog/skeletonfort)
 "qGt" = (
@@ -101060,7 +101040,7 @@
 /turf/open/floor/rogue/ruinedwood,
 /area/rogue/under/town/basement)
 "qIt" = (
-/mob/living/carbon/human/species/human/northern/bog_deserters,
+/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/cobble/mossy,
 /area/rogue/indoors/shelter/bog/bogmanfort)
 "qIx" = (
@@ -101706,7 +101686,7 @@
 /obj/structure/fluff/railing/fence{
 	dir = 8
 	},
-/mob/living/carbon/human/species/skeleton/npc/bogguard,
+/obj/effect/landmark/dungeon_guard/mook,
 /turf/open/floor/rogue/wood/nosmooth,
 /area/rogue/outdoors/mountains/skeletonfort)
 "qNL" = (
@@ -101799,7 +101779,7 @@
 /turf/open/floor/rogue/tile,
 /area/rogue/indoors/town/magician)
 "qOB" = (
-/mob/living/carbon/human/species/skeleton/npc/mediumspread,
+/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/wood,
 /area/rogue/under/cave/taricheamanor)
 "qOD" = (
@@ -102827,7 +102807,7 @@
 /area/rogue/under/cave/scarymaze)
 "qYj" = (
 /obj/effect/landmark/dungeon_stash,
-/mob/living/carbon/human/species/skeleton/npc/bogguard,
+/obj/effect/landmark/dungeon_guard/mook,
 /turf/open/floor/rogue/cobble,
 /area/rogue/indoors/shelter/bog/skeletonfort)
 "qYn" = (
@@ -104725,7 +104705,7 @@
 /turf/open/water/cleanshallow,
 /area/rogue/indoors/town/church/basement)
 "rpU" = (
-/mob/living/carbon/human/species/goblin/npc/hell,
+/obj/effect/landmark/dungeon_guard/mook,
 /turf/open/floor/carpet/stellar,
 /area/rogue/under/cave/goblinfort)
 "rpZ" = (
@@ -106988,7 +106968,7 @@
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/outdoors/exposed/magiciantower)
 "rHQ" = (
-/mob/living/carbon/human/species/skeleton/npc/mediumspread,
+/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/blocks,
 /area/rogue/under/cave/taricheamanor)
 "rHU" = (
@@ -109451,7 +109431,7 @@
 /turf/closed/mineral/random/rogue,
 /area/rogue/outdoors/mountains/decap)
 "sbP" = (
-/mob/living/carbon/human/species/skeleton/npc/bogguard,
+/obj/effect/landmark/dungeon_guard/mook,
 /turf/open/floor/rogue/cobble/mossy,
 /area/rogue/indoors/shelter/bog/skeletonfort)
 "sbR" = (
@@ -110363,7 +110343,7 @@
 /turf/open/floor/rogue/tile,
 /area/rogue/indoors/town/manor)
 "sjq" = (
-/mob/living/carbon/human/species/human/northern/bog_deserters/better_gear,
+/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/cobble,
 /area/rogue/outdoors/mountains/bogmanfort)
 "sjr" = (
@@ -112024,7 +112004,7 @@
 /area/rogue/outdoors/beach)
 "sxh" = (
 /obj/effect/decal/cleanable/blood,
-/mob/living/carbon/human/species/human/northern/bog_deserters,
+/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/cobble,
 /area/rogue/indoors/shelter/bog/bogmanfort)
 "sxm" = (
@@ -112456,7 +112436,7 @@
 /turf/open/floor/rogue/blocks/stonered,
 /area/rogue/under/cave/menageriedungeon)
 "sAT" = (
-/mob/living/carbon/human/species/skeleton/npc/bogguard,
+/obj/effect/landmark/dungeon_guard/mook,
 /turf/open/floor/rogue/twig,
 /area/rogue/outdoors/mountains/skeletonfort)
 "sAU" = (
@@ -113133,7 +113113,7 @@
 	dir = 1
 	},
 /obj/effect/decal/remains/human,
-/mob/living/carbon/human/species/human/northern/mad_touched_treasure_hunter,
+/obj/effect/landmark/dungeon_guard/elite,
 /turf/open/floor/rogue/churchrough,
 /area/rogue/under/cave/scarymaze)
 "sGn" = (
@@ -113957,7 +113937,7 @@
 /obj/structure/chair/wood/rogue{
 	dir = 4
 	},
-/mob/living/carbon/human/species/goblin/npc/hell,
+/obj/effect/landmark/dungeon_guard/mook,
 /turf/open/floor/carpet/red,
 /area/rogue/under/cave/goblinfort)
 "sNA" = (
@@ -117787,7 +117767,7 @@
 /turf/open/floor/rogue/concrete,
 /area/rogue/indoors/town/magician)
 "ttQ" = (
-/mob/living/carbon/human/species/skeleton/npc/hard,
+/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/carpet/red,
 /area/rogue/under/cave/taricheamanor)
 "ttV" = (
@@ -118661,7 +118641,7 @@
 /turf/open/floor/rogue/carpet,
 /area/rogue/indoors/town/shop)
 "tAQ" = (
-/mob/living/carbon/human/species/skeleton/npc/mediumspread,
+/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/tile/bfloorz,
 /area/rogue/under/cave/taricheamanor)
 "tAR" = (
@@ -119562,7 +119542,7 @@
 /area/rogue/outdoors/mountains/decap)
 "tJs" = (
 /obj/machinery/light/rogue/candle/blue/l,
-/mob/living/carbon/human/species/skeleton/npc/hard,
+/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/blocks,
 /area/rogue/under/cave/taricheamanor)
 "tJA" = (
@@ -120416,7 +120396,7 @@
 /turf/open/floor/rogue/wood/herringbone,
 /area/rogue/indoors/town)
 "tRj" = (
-/mob/living/carbon/human/species/human/northern/bog_deserters/better_gear,
+/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/churchbrick,
 /area/rogue/under/cave/scarymaze)
 "tRk" = (
@@ -121748,7 +121728,7 @@
 /turf/open/floor/rogue/cobble,
 /area/rogue/indoors/town/garrison)
 "uch" = (
-/mob/living/carbon/human/species/goblin/npc/hell,
+/obj/effect/landmark/dungeon_guard/mook,
 /turf/open/floor/rogue/blocks,
 /area/rogue/under/cave/goblinfort)
 "ucm" = (
@@ -123379,7 +123359,7 @@
 /turf/open/floor/rogue/woodturned,
 /area/rogue/indoors/shelter)
 "upT" = (
-/mob/living/simple_animal/hostile/retaliate/rogue/infernal/imp,
+/obj/effect/landmark/dungeon_guard/mook,
 /turf/open/floor/rogue/church,
 /area/rogue/under/cave/goblinfort)
 "upX" = (
@@ -124353,7 +124333,7 @@
 /turf/open/transparent/openspace,
 /area/rogue/outdoors/rtfield)
 "uyN" = (
-/mob/living/carbon/human/species/goblin/npc/hell,
+/obj/effect/landmark/dungeon_guard/mook,
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/under/cave/goblinfort)
 "uyQ" = (
@@ -126437,7 +126417,7 @@
 /area/rogue/under/cave/taricheamanor)
 "uRv" = (
 /obj/structure/fluff/railing/fence,
-/mob/living/carbon/human/species/skeleton/npc/bogguard,
+/obj/effect/landmark/dungeon_guard/mook,
 /turf/open/floor/rogue/woodturned/nosmooth,
 /area/rogue/outdoors/mountains/skeletonfort)
 "uRC" = (
@@ -126810,7 +126790,7 @@
 /turf/open/floor/rogue/tile/harem1,
 /area/rogue/indoors/town/manor)
 "uUx" = (
-/mob/living/carbon/human/species/skeleton/npc/mediumspread,
+/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/hexstone,
 /area/rogue/under/cave/taricheamanor)
 "uUC" = (
@@ -127464,7 +127444,7 @@
 /obj/structure/fluff/railing/fence{
 	dir = 1
 	},
-/mob/living/carbon/human/species/skeleton/npc/bogguard,
+/obj/effect/landmark/dungeon_guard/mook,
 /turf/open/floor/rogue/woodturned/nosmooth,
 /area/rogue/outdoors/mountains/skeletonfort)
 "vau" = (
@@ -127678,7 +127658,7 @@
 /obj/structure/lever/dungeon/lock/wall{
 	pixel_y = 32
 	},
-/mob/living/carbon/human/species/human/northern/bog_deserters,
+/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/cobble,
 /area/rogue/indoors/shelter/bog/bogmanfort)
 "vbW" = (
@@ -128532,7 +128512,7 @@
 /area/rogue/indoors/cave/southern)
 "vkc" = (
 /obj/structure/chair/stool/rogue,
-/mob/living/carbon/human/species/human/northern/bog_deserters/better_gear,
+/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/church,
 /area/rogue/under/cave/scarymaze)
 "vkd" = (
@@ -129219,7 +129199,7 @@
 /area/rogue/outdoors/rtfield)
 "vpn" = (
 /obj/structure/fluff/walldeco/chains,
-/mob/living/carbon/human/species/human/northern/bog_deserters,
+/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/cobble,
 /area/rogue/indoors/shelter/bog/bogmanfort)
 "vpo" = (
@@ -129270,7 +129250,7 @@
 /obj/machinery/light/rogue/candle/blue{
 	pixel_y = -32
 	},
-/mob/living/carbon/human/species/human/northern/bog_deserters/better_gear,
+/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/church,
 /area/rogue/under/cave/scarymaze)
 "vpY" = (
@@ -129751,7 +129731,7 @@
 /turf/open/floor/rogue/dirt,
 /area/rogue/under/cave)
 "vtV" = (
-/mob/living/carbon/human/species/dwarfskeleton/ambush,
+/obj/effect/landmark/dungeon_guard/elite,
 /turf/open/floor/rogue/cobble,
 /area/rogue/outdoors/mountains/decap/gunduzirak)
 "vtY" = (
@@ -130821,11 +130801,6 @@
 /obj/structure/fluff/railing/border/west,
 /turf/open/floor/rogue/naturalstone,
 /area/rogue/outdoors/woods/south)
-"vDK" = (
-/obj/effect/decal/cleanable/blood,
-/mob/living/carbon/human/species/human/northern/bog_deserters/better_gear,
-/turf/open/floor/rogue/cobble,
-/area/rogue/indoors/shelter/bog/bogmanfort)
 "vDO" = (
 /turf/open/floor/rogue/hexstone,
 /area/rogue/under/cave/taricheamanor)
@@ -134969,7 +134944,7 @@
 /area/rogue/indoors/town/dwarfin)
 "wmY" = (
 /obj/structure/flora/roguegrass,
-/mob/living/carbon/human/species/skeleton/npc/bogguard,
+/obj/effect/landmark/dungeon_guard/mook,
 /turf/open/water/swamp,
 /area/rogue/indoors/shelter/bog/skeletonfort)
 "wna" = (
@@ -137400,7 +137375,7 @@
 /turf/open/floor/rogue/grass,
 /area/rogue/outdoors/rtfield/eora)
 "wIE" = (
-/mob/living/carbon/human/species/skeleton/npc/mediumspread,
+/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/cobble,
 /area/rogue/under/cave/taricheamanor)
 "wIL" = (
@@ -141541,7 +141516,7 @@
 	pixel_x = -3;
 	pixel_y = 12
 	},
-/mob/living/carbon/human/species/human/northern/bog_deserters,
+/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/churchrough,
 /area/rogue/under/cave/scarymaze)
 "xry" = (
@@ -141649,7 +141624,7 @@
 /area/rogue/outdoors/exposed/bath/vault)
 "xsw" = (
 /obj/structure/chair/wood/rogue/fancy,
-/mob/living/carbon/human/species/skeleton/npc/archer,
+/obj/effect/landmark/dungeon_guard/ranged,
 /turf/open/floor/rogue/hexstone,
 /area/rogue/under/cave/taricheamanor)
 "xsz" = (
@@ -142006,7 +141981,7 @@
 /turf/open/floor/rogue/wood/herringbone,
 /area/rogue/indoors/town/dwarfin)
 "xvv" = (
-/mob/living/carbon/human/species/dwarfskeleton/ambush,
+/obj/effect/landmark/dungeon_guard/elite,
 /turf/open/floor/rogue/concrete/bronze,
 /area/rogue/outdoors/mountains/decap/gunduzirak)
 "xvy" = (
@@ -142503,7 +142478,7 @@
 /area/rogue/under/cave/mazedungeon)
 "xzN" = (
 /obj/effect/decal/cleanable/dirt/dust,
-/mob/living/carbon/human/species/skeleton/npc/mediumspread,
+/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/tile/masonic{
 	dir = 4
 	},
@@ -146041,10 +146016,6 @@
 /obj/item/rope/chain,
 /turf/open/floor/rogue/ruinedwood/herringbone,
 /area/rogue/indoors/town/tavern)
-"yee" = (
-/mob/living/carbon/human/species/skeleton/npc/medium,
-/turf/open/floor/rogue/dirt,
-/area/rogue/under/cave/dukecourt)
 "yef" = (
 /obj/structure/bars/pipe{
 	dir = 1;
@@ -439050,7 +439021,7 @@ giw
 iYj
 etM
 eaq
-yee
+kBz
 jFu
 tKo
 sbR
@@ -514244,7 +514215,7 @@ aBB
 aBB
 aBB
 qFM
-ifJ
+oSu
 fNy
 hgR
 yjL
@@ -514698,7 +514669,7 @@ aBB
 qFM
 hgR
 fNy
-ifJ
+oSu
 yjL
 aBB
 aBB
@@ -520120,7 +520091,7 @@ jbj
 okU
 okU
 rNx
-vDK
+sxh
 okU
 okU
 okU
@@ -538982,13 +538953,13 @@ oyf
 oyf
 mQP
 uPk
-jrD
+gjJ
 tVR
 hrT
 hrT
 hrT
 jCj
-jrD
+gjJ
 uPk
 mQP
 enB
@@ -544409,7 +544380,7 @@ xPz
 mQP
 kpt
 tGM
-dhA
+rpU
 tGM
 tGM
 tGM

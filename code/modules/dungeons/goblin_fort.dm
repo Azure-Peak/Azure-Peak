@@ -14,12 +14,6 @@
 		/datum/dungeon_faction/drow = 25,
 		/datum/dungeon_faction/orc_stronghold/orcs = 15,
 	)
-	home_mobs = list(
-		/datum/dungeon_faction/goblin_fort/hell_goblins = list(
-			/mob/living/carbon/human/species/goblin/npc,
-			/mob/living/simple_animal/hostile/retaliate/rogue/infernal,
-		),
-	)
 
 /datum/dungeon_faction/goblin_fort/hell_goblins
 	name = "hell goblins"
@@ -28,6 +22,19 @@
 		/mob/living/carbon/human/species/hobgoblin/npc/ambush = 2,
 		/mob/living/carbon/human/species/goblin/npc/archer/hell = 1,
 		/mob/living/simple_animal/hostile/retaliate/rogue/infernal/hellhound = 1,
+	)
+	mook_types = list(
+		/mob/living/carbon/human/species/goblin/npc/ambush/hell = 6,
+		/mob/living/carbon/human/species/goblin/npc/archer/hell = 2,
+		/mob/living/carbon/human/species/goblin/npc/slinger/hell = 1,
+		/mob/living/carbon/human/species/goblin/npc/bomber/hell = 1,
+		/mob/living/simple_animal/hostile/retaliate/rogue/infernal/imp = 2,
+		/mob/living/simple_animal/hostile/retaliate/rogue/infernal/hellhound = 1,
+	)
+	elite_types = list(
+		/mob/living/carbon/human/species/goblin/npc/large/hell = 3,
+		/mob/living/simple_animal/hostile/retaliate/rogue/minotaur = 1,
+		/mob/living/simple_animal/hostile/retaliate/rogue/infernal/watcher = 1,
 	)
 	completion_pool = list(
 		/obj/item/rogueweapon/mace/goden/artifact = 1,

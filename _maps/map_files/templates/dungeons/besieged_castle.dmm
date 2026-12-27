@@ -143,7 +143,7 @@
 /turf/open/floor/rogue/cobblerock,
 /area/rogue/under/cave/besieged_castle)
 "aI" = (
-/mob/living/carbon/human/species/skeleton/npc/hardspread,
+/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/cobblerock,
 /area/rogue/under/cave/besieged_castle)
 "aJ" = (
@@ -361,7 +361,7 @@
 /area/rogue/under/cave/besieged_castle)
 "bG" = (
 /obj/effect/spawner/lootdrop/general_loot_mid,
-/mob/living/carbon/human/species/skeleton/npc/mediumspread,
+/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/cobble,
 /area/rogue/under/cave/besieged_castle)
 "bH" = (
@@ -457,7 +457,7 @@
 /area/rogue/under/cave/besieged_castle)
 "bZ" = (
 /obj/structure/bed/rogue/shit,
-/mob/living/carbon/human/species/orc/npc/footsoldier,
+/obj/effect/landmark/dungeon_guard/faction2,
 /turf/open/floor/rogue/twig,
 /area/rogue/under/cave/besieged_castle)
 "ca" = (
@@ -495,7 +495,7 @@
 /turf/open/floor/rogue/blocks,
 /area/rogue/under/cave/besieged_castle)
 "ci" = (
-/mob/living/carbon/human/species/goblin/npc/ambush/cave,
+/obj/effect/landmark/dungeon_guard/faction2/mook,
 /turf/open/floor/rogue/naturalstone,
 /area/rogue/under/cave/besieged_castle)
 "cj" = (
@@ -584,11 +584,11 @@
 /turf/open/floor/rogue/ruinedwood/spiral,
 /area/rogue/under/cave/besieged_castle)
 "cA" = (
-/mob/living/carbon/human/species/skeleton/npc/mediumspread,
+/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/ruinedwood/spiral,
 /area/rogue/under/cave/besieged_castle)
 "cB" = (
-/mob/living/carbon/human/species/goblin/npc/ambush/cave,
+/obj/effect/landmark/dungeon_guard/faction2/mook,
 /turf/open/floor/rogue/cobblerock,
 /area/rogue/under/cave/besieged_castle)
 "cC" = (
@@ -744,7 +744,7 @@
 /turf/open/floor/rogue/cobble,
 /area/rogue/under/cave/besieged_castle)
 "dg" = (
-/mob/living/carbon/human/species/orc/npc/footsoldier,
+/obj/effect/landmark/dungeon_guard/faction2,
 /turf/open/floor/rogue/twig,
 /area/rogue/under/cave/besieged_castle)
 "dh" = (
@@ -759,7 +759,7 @@
 /turf/open/floor/rogue/churchmarble,
 /area/rogue/under/cave/besieged_castle)
 "dj" = (
-/mob/living/carbon/human/species/skeleton/npc/hardspread,
+/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/churchmarble,
 /area/rogue/under/cave/besieged_castle)
 "dk" = (
@@ -809,7 +809,7 @@
 /turf/open/floor/rogue/cobblerock,
 /area/rogue/under/cave/besieged_castle)
 "dv" = (
-/mob/living/carbon/human/species/orc/npc/marauder,
+/obj/effect/landmark/dungeon_guard/faction2,
 /turf/open/floor/rogue/cobble,
 /area/rogue/under/cave/besieged_castle)
 "dw" = (
@@ -876,7 +876,7 @@
 /area/rogue/under/cave/besieged_castle)
 "dJ" = (
 /obj/structure/fluff/railing/border,
-/mob/living/carbon/human/species/skeleton/npc/hard,
+/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/churchbrick,
 /area/rogue/under/cave/besieged_castle)
 "dK" = (
@@ -919,11 +919,11 @@
 /turf/open/floor/rogue/cobble,
 /area/rogue/under/cave/besieged_castle)
 "dQ" = (
-/mob/living/carbon/human/species/goblin/npc/ambush,
+/obj/effect/landmark/dungeon_guard/faction2/mook,
 /turf/open/floor/rogue/cobble,
 /area/rogue/under/cave/besieged_castle)
 "dR" = (
-/mob/living/carbon/human/species/orc/npc/marauder,
+/obj/effect/landmark/dungeon_guard/faction2,
 /turf/open/floor/rogue/cobblerock,
 /area/rogue/under/cave/besieged_castle)
 "dS" = (
@@ -1113,10 +1113,6 @@
 /obj/effect/decal/cleanable/blood,
 /turf/open/floor/rogue/metal/barograte,
 /area/rogue/under/cave/besieged_castle)
-"eD" = (
-/mob/living/carbon/human/species/orc/npc/berserker,
-/turf/open/floor/rogue/metal/barograte,
-/area/rogue/under/cave/besieged_castle)
 "eE" = (
 /obj/item/ammo_casing/caseless/rogue/arrow,
 /obj/effect/decal/cleanable/blood,
@@ -1180,7 +1176,7 @@
 /turf/open/floor/rogue/metal/barograte,
 /area/rogue/under/cave/besieged_castle)
 "eQ" = (
-/mob/living/carbon/human/species/orc/npc/footsoldier,
+/obj/effect/landmark/dungeon_guard/faction2,
 /turf/open/floor/rogue/metal/barograte,
 /area/rogue/under/cave/besieged_castle)
 "eR" = (
@@ -1203,13 +1199,9 @@
 /obj/structure/fluff/railing/border,
 /turf/open/floor/rogue/cobble,
 /area/rogue/under/cave/besieged_castle)
-"eV" = (
-/mob/living/carbon/human/species/goblin/npc/ambush,
-/turf/open/floor/rogue/cobblerock,
-/area/rogue/under/cave/besieged_castle)
 "eW" = (
 /obj/effect/decal/cleanable/blood/gibs/old,
-/mob/living/carbon/human/species/orc/npc/marauder,
+/obj/effect/landmark/dungeon_guard/faction2,
 /turf/open/floor/rogue/cobblerock,
 /area/rogue/under/cave/besieged_castle)
 "eX" = (
@@ -1478,7 +1470,7 @@
 /turf/open/floor/rogue/tile/masonic/inverted,
 /area/rogue/under/cave/besieged_castle)
 "fX" = (
-/mob/living/carbon/human/species/orc/npc/footsoldier,
+/obj/effect/landmark/dungeon_guard/faction2,
 /turf/open/floor/carpet/red,
 /area/rogue/under/cave/besieged_castle)
 "fY" = (
@@ -1582,7 +1574,7 @@
 /turf/open/floor/rogue/cobblerock,
 /area/rogue/under/cave/besieged_castle)
 "gu" = (
-/mob/living/carbon/human/species/goblin/npc/ambush/cave,
+/obj/effect/landmark/dungeon_guard/faction2/mook,
 /turf/open/floor/rogue/twig,
 /area/rogue/under/cave/besieged_castle)
 "gv" = (
@@ -1602,7 +1594,7 @@
 /area/rogue/under/cave/besieged_castle)
 "gz" = (
 /obj/item/natural/stone,
-/mob/living/carbon/human/species/goblin/npc/ambush/cave,
+/obj/effect/landmark/dungeon_guard/faction2/mook,
 /turf/open/floor/rogue/cobble,
 /area/rogue/under/cave/besieged_castle)
 "gA" = (
@@ -1732,7 +1724,7 @@
 /area/rogue/under/cave/besieged_castle)
 "hb" = (
 /obj/structure/fluff/nest,
-/mob/living/carbon/human/species/goblin/npc/ambush/cave,
+/obj/effect/landmark/dungeon_guard/faction2/mook,
 /turf/open/floor/rogue/twig,
 /area/rogue/under/cave/besieged_castle)
 "hc" = (
@@ -1771,7 +1763,7 @@
 /turf/open/floor/rogue/hexstone,
 /area/rogue/under/cave/besieged_castle)
 "hk" = (
-/mob/living/carbon/human/species/goblin/npc/ambush/cave,
+/obj/effect/landmark/dungeon_guard/faction2/mook,
 /turf/open/floor/rogue/hexstone,
 /area/rogue/under/cave/besieged_castle)
 "hl" = (
@@ -2091,7 +2083,7 @@
 /turf/open/floor/rogue/ruinedwood/spiral,
 /area/rogue/under/cave/besieged_castle)
 "ir" = (
-/mob/living/carbon/human/species/skeleton/npc/hardspread,
+/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/carpet/red,
 /area/rogue/under/cave/besieged_castle)
 "is" = (
@@ -2403,10 +2395,6 @@
 /obj/structure/spider/stickyweb,
 /turf/open/floor/rogue/ruinedwood/spiral,
 /area/rogue/under/cave/besieged_castle)
-"jq" = (
-/mob/living/carbon/human/species/skeleton/npc/hardspread,
-/turf/open/floor/rogue/ruinedwood/spiral,
-/area/rogue/under/cave/besieged_castle)
 "jr" = (
 /obj/structure/fluff/railing/border{
 	dir = 4
@@ -2433,7 +2421,7 @@
 /turf/open/floor/rogue/ruinedwood/spiral,
 /area/rogue/under/cave/besieged_castle)
 "ju" = (
-/mob/living/carbon/human/species/skeleton/npc/archer,
+/obj/effect/landmark/dungeon_guard/ranged,
 /turf/open/floor/rogue/ruinedwood/spiral,
 /area/rogue/under/cave/besieged_castle)
 "jv" = (
@@ -2575,7 +2563,7 @@
 /turf/open/floor/rogue/tile/masonic/inverted,
 /area/rogue/under/cave/besieged_castle)
 "jP" = (
-/mob/living/carbon/human/species/skeleton/npc/hardspread,
+/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/tile/masonic/inverted,
 /area/rogue/under/cave/besieged_castle)
 "jQ" = (
@@ -2636,7 +2624,7 @@
 /turf/open/floor/rogue/tile/masonic/inverted,
 /area/rogue/under/cave/besieged_castle)
 "ka" = (
-/mob/living/carbon/human/species/skeleton/npc/bogguard,
+/obj/effect/landmark/dungeon_guard/mook,
 /turf/open/floor/rogue/tile/masonic/inverted,
 /area/rogue/under/cave/besieged_castle)
 "kb" = (
@@ -2925,7 +2913,7 @@
 	pixel_y = 0
 	},
 /obj/structure/spider/stickyweb,
-/mob/living/carbon/human/species/skeleton/npc/mediumspread,
+/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/ruinedwood/chevron,
 /area/rogue/under/cave/besieged_castle)
 "kU" = (
@@ -3058,7 +3046,7 @@
 /turf/open/floor/rogue/ruinedwood/spiral,
 /area/rogue/under/cave/besieged_castle)
 "lv" = (
-/mob/living/carbon/human/species/skeleton/npc/bogguard,
+/obj/effect/landmark/dungeon_guard/mook,
 /turf/open/floor/rogue/ruinedwood/spiral,
 /area/rogue/under/cave/besieged_castle)
 "lw" = (
@@ -3241,7 +3229,7 @@
 /turf/open/floor/rogue/tile/masonic/inverted,
 /area/rogue/under/cave/besieged_castle)
 "md" = (
-/mob/living/carbon/human/species/orc/npc/footsoldier,
+/obj/effect/landmark/dungeon_guard/faction2,
 /turf/open/floor/rogue/tile/masonic/inverted,
 /area/rogue/under/cave/besieged_castle)
 "me" = (
@@ -3293,7 +3281,7 @@
 "mk" = (
 /obj/item/ammo_casing/caseless/rogue/arrow,
 /obj/item/natural/rock,
-/mob/living/carbon/human/species/goblin/npc/ambush/cave,
+/obj/effect/landmark/dungeon_guard/faction2/mook,
 /turf/open/floor/rogue/ruinedwood/spiral,
 /area/rogue/under/cave/besieged_castle)
 "ml" = (
@@ -3350,7 +3338,7 @@
 /area/rogue/under/cave/besieged_castle)
 "mr" = (
 /obj/structure/rack/rogue/shelf/big,
-/mob/living/carbon/human/species/goblin/npc/ambush/cave,
+/obj/effect/landmark/dungeon_guard/faction2/mook,
 /turf/open/floor/rogue/ruinedwood/spiral,
 /area/rogue/under/cave/besieged_castle)
 "ms" = (
@@ -3449,7 +3437,7 @@
 /turf/closed/wall/mineral/rogue/decostone,
 /area/rogue/under/cave/besieged_castle)
 "sB" = (
-/mob/living/carbon/human/species/skeleton/npc/archer,
+/obj/effect/landmark/dungeon_guard/ranged,
 /turf/open/floor/rogue/grassred,
 /area/rogue/under/cave/besieged_castle)
 "sW" = (
@@ -3485,11 +3473,11 @@
 /area/rogue/under/cave/besieged_castle)
 "xD" = (
 /obj/structure/spider/stickyweb,
-/mob/living/carbon/human/species/skeleton/npc/archer,
+/obj/effect/landmark/dungeon_guard/ranged,
 /turf/open/floor/carpet/purple,
 /area/rogue/under/cave/besieged_castle)
 "yr" = (
-/mob/living/carbon/human/species/skeleton/npc/mediumspread,
+/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/blocks,
 /area/rogue/under/cave/besieged_castle)
 "yw" = (
@@ -3497,12 +3485,8 @@
 /obj/effect/landmark/dungeon_stash,
 /turf/open/floor/rogue/cobble,
 /area/rogue/under/cave/besieged_castle)
-"yR" = (
-/mob/living/carbon/human/species/skeleton/npc/hardspread,
-/turf/open/floor/rogue/cobble,
-/area/rogue/under/cave/besieged_castle)
 "zE" = (
-/mob/living/carbon/human/species/goblin/npc/ambush/cave,
+/obj/effect/landmark/dungeon_guard/faction2/mook,
 /turf/open/floor/rogue/herringbone,
 /area/rogue/under/cave/besieged_castle)
 "Bn" = (
@@ -3514,7 +3498,7 @@
 /obj/structure/chair/wood/rogue/chair3{
 	dir = 8
 	},
-/mob/living/carbon/human/species/skeleton/npc/archer,
+/obj/effect/landmark/dungeon_guard/ranged,
 /turf/open/floor/carpet/red,
 /area/rogue/under/cave/besieged_castle)
 "CF" = (
@@ -3525,7 +3509,7 @@
 /area/rogue/under/cave/besieged_castle)
 "CS" = (
 /obj/structure/chair/stool/rogue,
-/mob/living/carbon/human/species/goblin/npc/ambush/cave,
+/obj/effect/landmark/dungeon_guard/faction2/mook,
 /turf/open/floor/rogue/hexstone,
 /area/rogue/under/cave/besieged_castle)
 "Dj" = (
@@ -3554,7 +3538,7 @@
 "Fm" = (
 /obj/effect/waterfall,
 /obj/structure/trap/shock,
-/mob/living/carbon/human/species/skeleton/npc/bogguard,
+/obj/effect/landmark/dungeon_guard/mook,
 /turf/open/water/bath,
 /area/rogue/under/cave/besieged_castle)
 "GK" = (
@@ -3563,7 +3547,7 @@
 /turf/open/floor/rogue/cobble,
 /area/rogue/under/cave/besieged_castle)
 "Hv" = (
-/mob/living/carbon/human/species/skeleton/npc/archer,
+/obj/effect/landmark/dungeon_guard/ranged,
 /turf/open/floor/rogue/cobble,
 /area/rogue/under/cave/besieged_castle)
 "HJ" = (
@@ -3583,7 +3567,7 @@
 /turf/open/floor/rogue/carpet/lord/right,
 /area/rogue/under/cave/besieged_castle)
 "Kr" = (
-/mob/living/carbon/human/species/skeleton/npc/mediumspread,
+/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/cobble,
 /area/rogue/under/cave/besieged_castle)
 "Lc" = (
@@ -3618,7 +3602,7 @@
 /turf/open/floor/rogue/blocks,
 /area/rogue/under/cave/besieged_castle)
 "Mo" = (
-/mob/living/carbon/human/species/skeleton/unstrippable_npc/zizo,
+/obj/effect/landmark/dungeon_guard/elite,
 /turf/open/floor/rogue/cobblerock,
 /area/rogue/under/cave/besieged_castle)
 "MH" = (
@@ -3626,7 +3610,7 @@
 /turf/open/floor/rogue/metal,
 /area/rogue/under/cave/besieged_castle)
 "MI" = (
-/mob/living/carbon/human/species/goblin/npc/ambush/hell,
+/obj/effect/landmark/dungeon_guard/faction2/mook,
 /turf/open/floor/rogue/tile/masonic/inverted,
 /area/rogue/under/cave/besieged_castle)
 "Oh" = (
@@ -3636,27 +3620,27 @@
 "OP" = (
 /obj/structure/bars,
 /obj/structure/spider/stickyweb,
-/mob/living/carbon/human/species/skeleton/npc/mediumspread,
+/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/cobble,
 /area/rogue/under/cave/besieged_castle)
 "OX" = (
-/mob/living/carbon/human/species/skeleton/npc/archer,
+/obj/effect/landmark/dungeon_guard/ranged,
 /turf/open/floor/rogue/cobblerock,
 /area/rogue/under/cave/besieged_castle)
 "Pz" = (
 /obj/structure/chair/wood/rogue/chair3{
 	dir = 4
 	},
-/mob/living/carbon/human/species/skeleton/npc/hardspread,
+/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/carpet/red,
 /area/rogue/under/cave/besieged_castle)
 "PA" = (
-/mob/living/carbon/human/species/goblin/npc/ambush/cave,
+/obj/effect/landmark/dungeon_guard/faction2/mook,
 /turf/open/floor/carpet/red,
 /area/rogue/under/cave/besieged_castle)
 "PM" = (
 /obj/effect/decal/cleanable/blood,
-/mob/living/carbon/human/species/skeleton/npc/mediumspread,
+/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/carpet/purple,
 /area/rogue/under/cave/besieged_castle)
 "PP" = (
@@ -3677,12 +3661,8 @@
 /obj/effect/spawner/lootdrop/roguetown/dungeon/food,
 /turf/open/floor/rogue/tile/checker,
 /area/rogue/under/cave/besieged_castle)
-"SU" = (
-/mob/living/carbon/human/species/goblin/npc/ambush/cave,
-/turf/open/floor/rogue/cobble,
-/area/rogue/under/cave/besieged_castle)
 "TK" = (
-/mob/living/carbon/human/species/skeleton/npc/mediumspread,
+/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/tile/masonic/spiral,
 /area/rogue/under/cave/besieged_castle)
 "Ub" = (
@@ -3717,7 +3697,7 @@
 /turf/open/floor/rogue/carpet/lord/left,
 /area/rogue/under/cave/besieged_castle)
 "Zp" = (
-/mob/living/carbon/human/species/skeleton/npc/archer,
+/obj/effect/landmark/dungeon_guard/ranged,
 /turf/open/floor/rogue/tile/bath,
 /area/rogue/under/cave/besieged_castle)
 
@@ -5614,7 +5594,7 @@ ev
 ae
 Mo
 ae
-yR
+Kr
 ez
 af
 ae
@@ -5638,7 +5618,7 @@ ek
 eB
 eC
 eo
-eD
+eQ
 eo
 eE
 eo
@@ -5685,7 +5665,7 @@ eH
 eH
 ae
 ae
-yR
+Kr
 eJ
 eK
 eL
@@ -5771,7 +5751,7 @@ af
 an
 an
 af
-eV
+cB
 eW
 bc
 df
@@ -6837,7 +6817,7 @@ gS
 ae
 gS
 ae
-SU
+dQ
 fx
 gS
 df
@@ -8286,7 +8266,7 @@ cq
 cq
 ju
 cq
-jq
+cA
 cq
 cq
 iL

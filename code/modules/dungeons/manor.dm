@@ -2,6 +2,7 @@
 	name = "Mad Duke's Manor"
 	threat_region = THREAT_REGION_AZUREAN_COAST
 	area_types = list(/area/rogue/under/cave/dukecourt)
+	guard_spot_budget = MANOR_GUARD_SPOT_BUDGET
 	clear_value = MANOR_CLEAR_VALUE
 	boss_guards = MANOR_BOSS_GUARDS
 	stash_rooms = MANOR_STASH_ROOMS
@@ -13,11 +14,6 @@
 		/datum/dungeon_faction/rogue_mages = 30,
 		/datum/dungeon_faction/highwaymen = 30,
 	)
-	home_mobs = list(
-		/datum/dungeon_faction/manor/fallen_duke = list(
-			/mob/living/carbon/human/species/skeleton/npc,
-		),
-	)
 
 /datum/dungeon_faction/manor/fallen_duke
 	name = "the Fallen Duke"
@@ -28,6 +24,15 @@
 	boss_guard_types = list(
 		/mob/living/carbon/human/species/skeleton/npc/hardspread = 2,
 		/mob/living/carbon/human/species/skeleton/npc/archer = 1,
+	)
+	mook_types = list(
+		/mob/living/carbon/human/species/skeleton/npc/easy = 3,
+		/mob/living/carbon/human/species/skeleton/npc/supereasy = 2,
+		/mob/living/carbon/human/species/skeleton/npc/ambush = 1,
+	)
+	elite_types = list(
+		/mob/living/simple_animal/hostile/retaliate/rogue/troll/undead = 2,
+		/mob/living/carbon/human/species/dwarfskeleton/ambush/knight = 1,
 	)
 	completion_pool = list(
 		/obj/item/rogueweapon/contraption/steelprosthetic/artifact = 1,

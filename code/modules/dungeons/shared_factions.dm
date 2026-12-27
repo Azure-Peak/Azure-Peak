@@ -36,6 +36,12 @@
 	name = "rogue Azurcaephans"
 	faction_id = QUEST_FACTION_HIGHWAYMAN
 	faction_variant = /datum/quest_faction_variant/rogue_azurcaephan
+	mook_types = list(
+		/mob/living/carbon/human/species/human/northern/militia/deserter = 1,
+	)
+	elite_types = list(
+		/mob/living/carbon/human/species/human/northern/highwayman/spellblade/champion = 1,
+	)
 	completion_pool = list(
 		/obj/item/rogueweapon/halberd/artifact = 1,
 		/obj/item/rogueweapon/greatsword/grenz/artifact = 1,
@@ -73,6 +79,10 @@
 /datum/dungeon_faction/madmen
 	name = "madmen"
 	faction_id = QUEST_FACTION_MADMAN
+	elite_types = list(
+		/mob/living/carbon/human/species/human/northern/mad_touched_treasure_hunter/ambush = 3,
+		/mob/living/carbon/human/species/human/northern/mad_touched_treasure_hunter/archer/ambush = 1,
+	)
 	completion_pool = list(
 		/obj/item/rogueweapon/halberd/artifact = 1,
 		/obj/item/rogueweapon/sword/long/kriegmesser/artifact/great = 1,
@@ -83,6 +93,15 @@
 /datum/dungeon_faction/drow
 	name = "drow raiders"
 	faction_id = QUEST_FACTION_DROW
+	mook_types = list(
+		/mob/living/simple_animal/hostile/retaliate/rogue/spider = 3,
+		/mob/living/carbon/human/species/elf/dark/drowraider/ambush = 1,
+	)
+	elite_types = list(
+		/mob/living/carbon/human/species/elf/dark/drowraider/spellblade = 3,
+		/mob/living/carbon/human/species/elf/dark/drowraider/drider/ambush = 2,
+		/mob/living/simple_animal/hostile/retaliate/rogue/minotaur = 1,
+	)
 	completion_pool = list(
 		/obj/item/clothing/suit/roguetown/armor/leather/heavy/coat/artifact = 1,
 		/obj/item/rogueweapon/huntingknife/throwingknife/steel/artifact = 1,
@@ -119,6 +138,19 @@
 /datum/dungeon_faction/graggarites
 	name = "Graggarite cultists"
 	faction_id = QUEST_FACTION_GRAGGARITE_CULT
+	mook_types = list(
+		/mob/living/carbon/human/species/goblin/npc/ambush/cave = 3,
+		/mob/living/carbon/human/species/goblin/npc/ambush = 2,
+		/mob/living/carbon/human/species/goblin/npc/archer = 2,
+		/mob/living/carbon/human/species/goblin/npc/slinger = 1,
+		/mob/living/carbon/human/species/hobgoblin/npc/ambush = 1,
+	)
+	elite_types = list(
+		/mob/living/carbon/human/species/orc/npc/warlord/graggarite = 2,
+		/mob/living/carbon/human/species/orc/npc/juggernaut/graggarite = 2,
+		/mob/living/carbon/human/species/goblin/npc/large = 1,
+		/mob/living/carbon/human/species/human/northern/highwayman/road_knight = 1,
+	)
 	completion_pool = list(
 		/obj/item/rogueweapon/stoneaxe/battle/artifact = 1,
 		/obj/item/rogueweapon/greataxe/steel/doublehead/artifact = 1,
@@ -129,6 +161,14 @@
 /datum/dungeon_faction/highwaymen
 	name = "highwaymen"
 	faction_id = QUEST_FACTION_HIGHWAYMAN
+	mook_types = list(
+		/mob/living/carbon/human/species/human/northern/militia/deserter = 1,
+	)
+	elite_types = list(
+		/mob/living/carbon/human/species/human/northern/highwayman/road_knight = 2,
+		/mob/living/carbon/human/species/human/northern/highwayman/sharpshooter = 2,
+		/mob/living/carbon/human/species/human/northern/highwayman/caster/magister = 1,
+	)
 	completion_pool = list(
 		/obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/artifact = 1,
 		/obj/item/rogueweapon/stoneaxe/hurlbat/artifact = 1,

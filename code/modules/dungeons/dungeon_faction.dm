@@ -68,22 +68,5 @@
 			ranged_types[path] = candidates[path]
 	return length(ranged_types) ? ranged_types : candidates
 
-/datum/dungeon_faction/proc/pick_stand_in(mob_type)
-	var/list/candidates = get_guard_types()
-	for(var/list/tier_types as anything in list(mook_types, elite_types))
-		for(var/path in tier_types)
-			candidates[path] = tier_types[path]
-	if(is_ranged_mob_type(mob_type))
-		candidates = prefer_ranged(candidates)
-	var/threat = initial_threat_point(mob_type)
-	var/closest = INFINITY
-	for(var/path in candidates)
-		closest = min(closest, abs(initial_threat_point(path) - threat))
-	var/list/matches = list()
-	for(var/path in candidates)
-		if(abs(initial_threat_point(path) - threat) <= closest + DUNGEON_STAND_IN_THREAT_MARGIN)
-			matches[path] = candidates[path]
-	return length(matches) ? pickweight(matches) : null
-
 /datum/dungeon_faction/proc/get_valuables()
 	return length(valuables) ? valuables : GLOB.dungeon_valuables

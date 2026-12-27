@@ -22,12 +22,6 @@
 		/datum/dungeon_faction/drow = 15,
 		/datum/dungeon_faction/rogue_azurcaephans = 10,
 	)
-	home_mobs = list(
-		/datum/dungeon_faction/necran_labyrinth/matthiosian_knights = list(
-			/mob/living/carbon/human/species/human/northern/bog_deserters,
-			/mob/living/carbon/human/species/human/northern/mad_touched_treasure_hunter,
-		),
-	)
 
 /datum/dungeon_faction/necran_labyrinth/matthiosian_knights
 	name = "Matthiosian knights"
@@ -55,6 +49,14 @@
 		/obj/effect/spawner/lootdrop/silver_weapon_spawner = 2,
 		/obj/effect/spawner/lootdrop/component_spawner/tier_3 = 2,
 		/obj/effect/spawner/lootdrop/helmet_spawner = 1,
+	)
+	mook_types = list(
+		/mob/living/carbon/human/species/human/northern/militia/deserter = 1,
+	)
+	elite_types = list(
+		/mob/living/carbon/human/species/human/northern/mad_touched_treasure_hunter/ambush = 3,
+		/mob/living/carbon/human/species/human/northern/mad_touched_treasure_hunter/archer/ambush = 1,
+		/mob/living/carbon/human/species/human/northern/highwayman/road_knight = 1,
 	)
 	completion_pool = list(
 		/obj/item/clothing/suit/roguetown/armor/plate/full/artifact = 1,

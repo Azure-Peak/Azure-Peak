@@ -36,7 +36,7 @@
 /area/rogue/under/cave/kings_tomb)
 "af" = (
 /obj/machinery/light/rogue/candle/blue/l,
-/mob/living/simple_animal/hostile/rogue/spectral/servant,
+/obj/effect/landmark/dungeon_guard/mook/ranged,
 /turf/open/floor/rogue/blocks,
 /area/rogue/under/cave/kings_tomb)
 "ag" = (
@@ -224,7 +224,7 @@
 /obj/effect/decal/cleanable/debris/woody{
 	dir = 4
 	},
-/mob/living/carbon/human/species/skeleton/unstrippable_npc/king_guard,
+/obj/effect/landmark/dungeon_guard/elite,
 /turf/open/floor/rogue/dirt,
 /area/rogue/under/cave/kings_tomb)
 "aK" = (
@@ -247,7 +247,7 @@
 /area/rogue/under/cave/kings_tomb)
 "aN" = (
 /obj/machinery/light/rogue/candle/blue,
-/mob/living/carbon/human/species/skeleton/unstrippable_npc/king_guard,
+/obj/effect/landmark/dungeon_guard/elite,
 /turf/open/floor/rogue/ruinedwood/herringbone,
 /area/rogue/under/cave/kings_tomb)
 "aO" = (
@@ -257,7 +257,7 @@
 /turf/open/floor/rogue/blocks,
 /area/rogue/under/cave/kings_tomb)
 "aP" = (
-/mob/living/simple_animal/hostile/rogue/spectral/servant,
+/obj/effect/landmark/dungeon_guard/mook/ranged,
 /turf/open/floor/rogue/blocks,
 /area/rogue/under/cave/kings_tomb)
 "aQ" = (
@@ -310,7 +310,7 @@
 /turf/open/floor/rogue/blocks,
 /area/rogue/under/cave/kings_tomb)
 "aZ" = (
-/mob/living/carbon/human/species/skeleton/unstrippable_npc/king_guard,
+/obj/effect/landmark/dungeon_guard/elite,
 /turf/open/floor/rogue/ruinedwood/herringbone,
 /area/rogue/under/cave/kings_tomb)
 "ba" = (
@@ -669,7 +669,7 @@
 /turf/open/floor/rogue/ruinedwood/herringbone,
 /area/rogue/under/cave/kings_tomb)
 "bS" = (
-/mob/living/simple_animal/hostile/rogue/spectral,
+/obj/effect/landmark/dungeon_guard/mook,
 /turf/open/floor/rogue/ruinedwood/herringbone,
 /area/rogue/under/cave/kings_tomb)
 "bT" = (
@@ -696,7 +696,7 @@
 /turf/closed/wall/mineral/rogue/decostone/center,
 /area/rogue/under/cave/kings_tomb)
 "bY" = (
-/mob/living/simple_animal/hostile/rogue/spectral,
+/obj/effect/landmark/dungeon_guard/mook,
 /turf/open/floor/rogue/churchbrick,
 /area/rogue/under/cave/kings_tomb)
 "bZ" = (
@@ -704,7 +704,7 @@
 /turf/open/floor/rogue/blocks,
 /area/rogue/under/cave/kings_tomb)
 "ca" = (
-/mob/living/carbon/human/species/skeleton/unstrippable_npc/king_guard,
+/obj/effect/landmark/dungeon_guard/elite,
 /turf/open/floor/rogue/churchmarble,
 /area/rogue/under/cave/kings_tomb)
 "cb" = (
@@ -901,7 +901,7 @@
 /area/rogue/under/cave/kings_tomb)
 "cJ" = (
 /obj/structure/bed/rogue/bedroll,
-/mob/living/simple_animal/hostile/rogue/spectral/servant,
+/obj/effect/landmark/dungeon_guard/mook/ranged,
 /turf/open/floor/rogue/blocks,
 /area/rogue/under/cave/kings_tomb)
 "cK" = (
@@ -936,7 +936,7 @@
 /turf/open/floor/rogue/blocks,
 /area/rogue/under/cave/kings_tomb)
 "cQ" = (
-/mob/living/carbon/human/species/skeleton/unstrippable_npc/king_guard,
+/obj/effect/landmark/dungeon_guard/elite,
 /turf/open/floor/rogue/blocks,
 /area/rogue/under/cave/kings_tomb)
 "cR" = (
@@ -963,7 +963,7 @@
 	pixel_y = 2
 	},
 /obj/effect/decal/cleanable/debris/stony,
-/mob/living/simple_animal/hostile/rogue/spectral/servant,
+/obj/effect/landmark/dungeon_guard/mook/ranged,
 /turf/open/floor/rogue/blocks,
 /area/rogue/under/cave/kings_tomb)
 "cV" = (
@@ -1245,7 +1245,7 @@
 /obj/structure/fluff/railing/border/north{
 	dir = 4
 	},
-/mob/living/carbon/human/species/skeleton/unstrippable_npc/king_guard,
+/obj/effect/landmark/dungeon_guard/elite,
 /turf/open/floor/rogue/cobble,
 /area/rogue/under/cave/kings_tomb)
 "dR" = (
@@ -1281,7 +1281,7 @@
 /turf/open/floor/rogue/blocks,
 /area/rogue/under/cave/kings_tomb)
 "dX" = (
-/mob/living/simple_animal/hostile/rogue/spectral,
+/obj/effect/landmark/dungeon_guard/mook,
 /turf/open/floor/rogue/blocks,
 /area/rogue/under/cave/kings_tomb)
 "dY" = (
@@ -1408,7 +1408,7 @@
 /turf/open/water/cleanshallow,
 /area/rogue/under/cave/kings_tomb)
 "ey" = (
-/mob/living/simple_animal/hostile/rogue/spectral/servant,
+/obj/effect/landmark/dungeon_guard/mook/ranged,
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/under/cave/kings_tomb)
 "ez" = (
@@ -1549,7 +1549,7 @@
 /area/rogue/under/cave/kings_tomb)
 "eV" = (
 /obj/structure/flora/ausbushes/ppflowers,
-/mob/living/simple_animal/hostile/rogue/spectral,
+/obj/effect/landmark/dungeon_guard/mook,
 /turf/open/floor/rogue/grass,
 /area/rogue/under/cave/kings_tomb)
 "eW" = (
@@ -1767,7 +1767,7 @@
 /area/rogue/under/cave/kings_tomb)
 "fF" = (
 /obj/structure/flora/roguegrass/water/reeds,
-/mob/living/simple_animal/hostile/rogue/spectral/servant,
+/obj/effect/landmark/dungeon_guard/mook/ranged,
 /turf/open/water/cleanshallow,
 /area/rogue/under/cave/kings_tomb)
 "fG" = (
@@ -1790,7 +1790,7 @@
 /turf/open/floor/rogue/carpet/lord/center,
 /area/rogue/under/cave/kings_tomb)
 "fK" = (
-/mob/living/carbon/human/species/skeleton/unstrippable_npc/king_guard,
+/obj/effect/landmark/dungeon_guard/elite,
 /turf/open/floor/rogue/carpet/lord/center,
 /area/rogue/under/cave/kings_tomb)
 "fL" = (
@@ -1988,7 +1988,7 @@
 	pixel_x = 13;
 	pixel_y = -1
 	},
-/mob/living/simple_animal/hostile/rogue/spectral,
+/obj/effect/landmark/dungeon_guard/mook,
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/under/cave/kings_tomb)
 "gp" = (
@@ -2074,7 +2074,7 @@
 /obj/structure/fluff/railing/border/north{
 	dir = 8
 	},
-/mob/living/carbon/human/species/skeleton/unstrippable_npc/king_guard,
+/obj/effect/landmark/dungeon_guard/elite,
 /turf/open/floor/rogue/cobble,
 /area/rogue/under/cave/kings_tomb)
 "gE" = (
@@ -2085,12 +2085,12 @@
 /obj/effect/decal/cleanable/dirt/cobweb{
 	dir = 8
 	},
-/mob/living/simple_animal/hostile/rogue/spectral,
+/obj/effect/landmark/dungeon_guard/mook,
 /turf/open/floor/rogue/blocks,
 /area/rogue/under/cave/kings_tomb)
 "gG" = (
 /obj/structure/bed/rogue,
-/mob/living/simple_animal/hostile/rogue/spectral,
+/obj/effect/landmark/dungeon_guard/mook,
 /turf/open/floor/rogue/blocks,
 /area/rogue/under/cave/kings_tomb)
 "gH" = (
@@ -2182,9 +2182,7 @@
 /turf/open/floor/rogue/blocks,
 /area/rogue/under/cave/kings_tomb)
 "gV" = (
-/mob/living/simple_animal/hostile/retaliate/rogue/troll/undead{
-	faction = list("undead")
-	},
+/obj/effect/landmark/dungeon_guard/elite,
 /obj/structure/fluff/walldeco/chains{
 	icon_state = "chains2"
 	},
@@ -2304,7 +2302,7 @@
 /turf/closed/mineral/random/rogue,
 /area/rogue/under/cave/kings_tomb)
 "hq" = (
-/mob/living/simple_animal/hostile/rogue/spectral,
+/obj/effect/landmark/dungeon_guard/mook,
 /turf/open/floor/rogue/cobble,
 /area/rogue/under/cave/kings_tomb)
 "hr" = (
@@ -2314,7 +2312,7 @@
 /turf/open/floor/rogue/cobblerock,
 /area/rogue/under/cave/kings_tomb)
 "hs" = (
-/mob/living/carbon/human/species/skeleton/unstrippable_npc/king_guard,
+/obj/effect/landmark/dungeon_guard/elite,
 /turf/open/floor/rogue/cobblerock,
 /area/rogue/under/cave/kings_tomb)
 "ht" = (
@@ -2482,12 +2480,6 @@
 /area/rogue/under/cave/kings_tomb)
 "hV" = (
 /turf/closed/wall/mineral/rogue/stonebrick,
-/area/rogue/under/cave/kings_tomb)
-"hW" = (
-/mob/living/simple_animal/hostile/retaliate/rogue/troll/undead{
-	faction = list("undead")
-	},
-/turf/open/floor/rogue/blocks,
 /area/rogue/under/cave/kings_tomb)
 "hX" = (
 /obj/structure/table/optable,
@@ -3113,7 +3105,7 @@
 /area/rogue/under/cave/kings_tomb)
 "nn" = (
 /obj/effect/landmark/dungeon_stash,
-/mob/living/simple_animal/hostile/rogue/spectral/servant,
+/obj/effect/landmark/dungeon_guard/mook/ranged,
 /turf/open/floor/rogue/blocks,
 /area/rogue/under/cave/kings_tomb)
 "FD" = (
@@ -7074,7 +7066,7 @@ ac
 ak
 ab
 hX
-hW
+cQ
 hH
 gU
 ai

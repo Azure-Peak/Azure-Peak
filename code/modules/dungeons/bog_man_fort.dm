@@ -23,11 +23,6 @@
 		/datum/dungeon_faction/rogue_azurcaephans = 10,
 		/datum/dungeon_faction/orc_stronghold/orcs = 15,
 	)
-	home_mobs = list(
-		/datum/dungeon_faction/bog_man_fort/bogmen = list(
-			/mob/living/carbon/human/species/human/northern/bog_deserters,
-		),
-	)
 
 /datum/dungeon_faction/bog_man_fort/bogmen
 	name = "bogmen"
@@ -39,6 +34,13 @@
 		/obj/effect/spawner/lootdrop/helmet_spawner = 2,
 		/obj/effect/spawner/lootdrop/valuable_jewelry_spawner = 1,
 		/obj/effect/spawner/lootdrop/random_gem = 1,
+	)
+	mook_types = list(
+		/mob/living/carbon/human/species/human/northern/militia/deserter = 1,
+	)
+	elite_types = list(
+		/mob/living/carbon/human/species/human/northern/bog_deserters/marshal/ambush = 3,
+		/mob/living/carbon/human/species/human/northern/bog_deserters/phalangite = 1,
 	)
 	completion_pool = list(
 		/obj/item/rogueweapon/halberd/artifact = 1,

@@ -3,6 +3,7 @@
 	threat_region = THREAT_REGION_MOUNT_DECAP
 	major = TRUE
 	area_types = list(/area/rogue/under/cave/taricheamanor)
+	guard_spot_budget = TARICHEA_MANOR_GUARD_SPOT_BUDGET
 	clear_value = TARICHEA_MANOR_CLEAR_VALUE
 	boss_guards = TARICHEA_MANOR_BOSS_GUARDS
 	ghost_boss_guards = TARICHEA_MANOR_GHOST_BOSS_GUARDS
@@ -18,11 +19,6 @@
 		/datum/dungeon_faction/rogue_mages = 20,
 		/datum/dungeon_faction/madmen = 20,
 	)
-	home_mobs = list(
-		/datum/dungeon_faction/tarichea_manor/deadites = list(
-			/mob/living/carbon/human/species/skeleton/npc,
-		),
-	)
 
 /datum/dungeon_faction/tarichea_manor/deadites
 	name = "Tarichean deadites"
@@ -36,6 +32,15 @@
 		/obj/effect/spawner/lootdrop/valuable_jewelry_spawner = 1,
 		/obj/effect/spawner/lootdrop/valuable_clutter_spawner = 2,
 		/obj/effect/spawner/lootdrop/random_gem = 2,
+	)
+	mook_types = list(
+		/mob/living/carbon/human/species/skeleton/npc/easy = 3,
+		/mob/living/carbon/human/species/skeleton/npc/supereasy = 2,
+		/mob/living/carbon/human/species/skeleton/npc/ambush = 1,
+	)
+	elite_types = list(
+		/mob/living/carbon/human/species/dwarfskeleton/ambush = 3,
+		/mob/living/simple_animal/hostile/retaliate/rogue/troll/undead = 1,
 	)
 	completion_pool = list(
 		/obj/item/rogueweapon/greatsword/grenz/flamberge/paalloy/artifact = 1,

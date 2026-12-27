@@ -27,6 +27,10 @@
 	boss_guard_types = list(
 		/mob/living/carbon/human/species/dwarfskeleton/ambush/knight = 1,
 	)
+	elite_types = list(
+		/mob/living/carbon/human/species/dwarfskeleton/ambush = 4,
+		/mob/living/carbon/human/species/dwarfskeleton/ambush/knight = 1,
+	)
 	completion_pool = list(
 		/obj/item/clothing/suit/roguetown/armor/plate/full/bronze/artifact = 1,
 		/obj/item/rogueweapon/pick/militia/steel/warpick/artifact = 1,
