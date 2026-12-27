@@ -1071,7 +1071,7 @@ GLOBAL_LIST_INIT(averse_factions, list(
 /datum/charflaw/hemophage/on_mob_creation(mob/user)
 	. = ..()
 	ADD_TRAIT(user, TRAIT_HEMOPHAGE, "[type]")
-  
+
 /datum/charflaw/nistean
 	name = "Nistean"
 	desc = "For religious or digestive reasons, I've sworn off meat. Abyssor's gifts, however, are fair game."
