@@ -68,7 +68,7 @@
 /datum/dungeon/proc/is_boss_locked()
 	if(state != DUNGEON_STATE_OCCUPIED || boss_fight_active)
 		return FALSE
-	for(var/obj/structure/lever/lever as anything in lock_levers)
+	for(var/obj/structure/lever/lever as anything in picked_levers)
 		if(!lever.toggled)
 			return TRUE
 	return FALSE
@@ -77,7 +77,7 @@
 	var/static/list/floor_names = list("FIRST FLOOR", "SECOND FLOOR", "THIRD FLOOR")
 	var/bottom_z = layout_corner ? layout_corner.z : trigger.z
 	var/list/directions_by_floor = list()
-	for(var/obj/structure/lever/lever as anything in lock_levers)
+	for(var/obj/structure/lever/lever as anything in picked_levers)
 		if(lever.toggled)
 			continue
 		var/floor_name = floor_names[clamp(lever.z - bottom_z + 1, 1, length(floor_names))]

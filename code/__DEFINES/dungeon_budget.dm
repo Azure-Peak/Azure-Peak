@@ -1,0 +1,39 @@
+// Rooms
+// How far a lever room or a stash room is counted from its landmark, within line of sight
+#define DUNGEON_ROOM_RANGE 7
+// The spread of loot i.e. 0.4 = +/- 40% from the loot budget
+#define DUNGEON_ROOM_LOOT_SPREAD 0.4
+// Extra chests placed in each room
+#define DUNGEON_ROOM_CHESTS_MIN 1
+#define DUNGEON_ROOM_CHESTS_MAX 2
+// Most guards a single room can get
+#define DUNGEON_ROOM_MAX_GUARDS 4
+
+// Besieged Castle
+// Boss room guards, in order: solo, 2 to 3 players, 4 to 5 players, 6 players
+#define BESIEGED_CASTLE_BOSS_GUARDS list(0, 2, 4, 6)
+// The same, when a ghost plays the boss
+#define BESIEGED_CASTLE_GHOST_BOSS_GUARDS list(0, 1, 3, 4)
+// Levers needed to unlock the boss
+#define BESIEGED_CASTLE_LEVER_ROOMS 2
+// Average loot value of a lever room
+#define BESIEGED_CASTLE_LEVER_ROOM_LOOT 75
+// Threat points of guards in a lever room
+#define BESIEGED_CASTLE_LEVER_ROOM_GUARDS 50
+// Stash rooms picked each run
+#define BESIEGED_CASTLE_STASH_ROOMS 3
+// Average loot value of a stash room
+#define BESIEGED_CASTLE_STASH_ROOM_LOOT 100
+// Threat points of guards in a stash room
+#define BESIEGED_CASTLE_STASH_ROOM_GUARDS 60
+// Loot value shared by all mapped loot spawners. 0 means no limit, not no loot
+#define BESIEGED_CASTLE_LOOSE_LOOT 250
+// Value of the boss chest
+#define BESIEGED_CASTLE_CLEAR_VALUE_MIN 600
+#define BESIEGED_CASTLE_CLEAR_VALUE_MAX 800
+// Artifacts in the boss chest
+#define BESIEGED_CASTLE_ARTIFACT_ROLLS 2
+// Percent chance of global gear in the boss chest
+#define BESIEGED_CASTLE_GLOBAL_GEAR_CHANCE 100
+// Threat bands cleared in the region on a win
+#define BESIEGED_CASTLE_THREAT_BANDS 8

@@ -1,13 +1,19 @@
 /datum/dungeon/besieged_castle
 	name = "Besieged Castle"
 	area_types = list(/area/rogue/under/cave/besieged_castle)
-	clear_value = DUNGEON_CLEAR_VALUE_BESIEGED_CASTLE_MIN
-	clear_value_max = DUNGEON_CLEAR_VALUE_BESIEGED_CASTLE_MAX
-	artifact_rolls = DUNGEON_ARTIFACT_ROLLS_BESIEGED_CASTLE
-	global_gear_chance = DUNGEON_GLOBAL_GEAR_CHANCE_BESIEGED_CASTLE
-	boss_guards = DUNGEON_FIGHT_GUARDS_BESIEGED_CASTLE
-	ghost_boss_guards = DUNGEON_FIGHT_GHOST_GUARDS_BESIEGED_CASTLE
-	threat_bands_cleared = DUNGEON_CLEAR_THREAT_BANDS_BESIEGED_CASTLE
+	clear_value = BESIEGED_CASTLE_CLEAR_VALUE_MIN
+	clear_value_max = BESIEGED_CASTLE_CLEAR_VALUE_MAX
+	artifact_rolls = BESIEGED_CASTLE_ARTIFACT_ROLLS
+	global_gear_chance = BESIEGED_CASTLE_GLOBAL_GEAR_CHANCE
+	boss_guards = BESIEGED_CASTLE_BOSS_GUARDS
+	ghost_boss_guards = BESIEGED_CASTLE_GHOST_BOSS_GUARDS
+	lever_rooms = BESIEGED_CASTLE_LEVER_ROOMS
+	lever_room_loot = BESIEGED_CASTLE_LEVER_ROOM_LOOT
+	lever_room_guards = BESIEGED_CASTLE_LEVER_ROOM_GUARDS
+	stash_rooms = BESIEGED_CASTLE_STASH_ROOMS
+	stash_room_loot = BESIEGED_CASTLE_STASH_ROOM_LOOT
+	stash_room_guards = BESIEGED_CASTLE_STASH_ROOM_GUARDS
+	threat_bands_cleared = BESIEGED_CASTLE_THREAT_BANDS
 	reoccupy_delay = DUNGEON_POCKET_REOCCUPY_DELAY
 	layouts = list(
 		/datum/map_template/dungeon_layout/besieged_castle = 1,

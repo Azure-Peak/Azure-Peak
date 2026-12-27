@@ -58,9 +58,17 @@
 	var/list/mapped_loot = list()
 	var/list/loot_refs = list()
 	var/list/stash_spots = list()
-	var/stash_rooms_min = DUNGEON_STASH_ROOMS_MIN
-	var/stash_rooms_max = DUNGEON_STASH_ROOMS_MAX
-	var/stash_value = DUNGEON_STASH_VALUE
+	var/list/room_turfs = list()
+	var/list/picked_levers = list()
+	var/list/picked_stashes = list()
+	/// How many lever rooms are picked each run. A lever room is a room with a lever that gates the boss fight, and usually comes with extra guards and loot.
+	var/lever_rooms = 0
+	var/lever_room_loot = 0
+	var/lever_room_guards = 0
+	/// How many stash rooms are picked each run. See /obj/effect/landmark/dungeon_stash.
+	var/stash_rooms = 0
+	var/stash_room_loot = 0
+	var/stash_room_guards = 0
 	var/boss_fight_active = FALSE
 	var/boss_waits = FALSE
 	var/boss_held = FALSE
@@ -86,6 +94,7 @@
 	if(!boss_spawn)
 		respawn_mapped_loot()
 		return
+	record_rooms()
 	occupy(roll_occupier())
 
 /datum/dungeon/proc/on_area_entered(area/source, atom/movable/arrived)
@@ -170,6 +179,7 @@
 	occupier = rolled
 	if(length(sides) > 1 && has_faction2_spots())
 		occupier2 = create_occupier(sides[2])
+	pick_rooms()
 	populate(boss_type)
 	seal_chests()
 	respawn_mapped_loot()
@@ -206,6 +216,7 @@
 	if(boss_type2)
 		register_boss(spawn_dungeon_mob(boss_type2, boss_spawn2, TRUE))
 	queue_guards()
+	queue_room_guards()
 	queue_mapped_mobs()
 	start_spawning()
 	state = DUNGEON_STATE_OCCUPIED
@@ -327,7 +338,7 @@
 		var/datum/dungeon_mapped_loot/first = records[1]
 		var/area/rogue/pool_area = get_area(first.home)
 		roll_mapped_loot(records, pool_area.loot_budget)
-	fill_stashes()
+	fill_rooms()
 
 /datum/dungeon/proc/roll_mapped_loot(list/records, budget)
 	var/unbudgeted = budget <= 0

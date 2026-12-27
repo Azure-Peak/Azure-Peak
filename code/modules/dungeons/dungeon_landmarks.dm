@@ -7,6 +7,8 @@
 	name = "dungeon boss (faction 2)"
 	color = "#ff8080"
 
+/// Dungeon stash is a room with extra guards and loot, designed to replace the old loot spawner system and encourage people to "full clear" a dungeon, alongside the lever room.
+/// A "room" is defined as an up to 7 range area from the landmark, excluding walls and anything behind them.
 /obj/effect/landmark/dungeon_stash
 	name = "dungeon stash room"
 	icon = 'icons/effects/dungeon_landmarks.dmi'

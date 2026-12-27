@@ -83,7 +83,7 @@
 
 /area/rogue/under/cave/besieged_castle
 	name = "Besieged Castle"
-	loot_budget = LOOT_BUDGET_BESIEGED_CASTLE
+	loot_budget = BESIEGED_CASTLE_LOOSE_LOOT
 	icon_state = "under"
 	first_time_text = "BESIEGED CASTLE"
 	deathsight_message = "a fortress where the forces of Z and G clash"

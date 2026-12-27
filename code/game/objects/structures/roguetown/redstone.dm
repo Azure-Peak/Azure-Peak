@@ -145,8 +145,13 @@ GLOBAL_LIST_EMPTY(redstone_objs)
 	anchored = TRUE
 	max_integrity = 3000
 	var/toggled = FALSE
+	/// Whether it will start the boss fight in a dungeon.
 	var/starts_boss_fight = FALSE
+	/// Whether it is needed to start a boss fight in a dungeon. All levers picked for the run must be activated for it.
 	var/locks_boss_fight = FALSE
+	/// Which part of the dungeon this lock lever is in, such as "west" or "east". Any text works, set it on the map.
+	/// Levers with the same wing are not picked together unless there are too few wings to go around. Leave it empty to ignore this.
+	var/wing
 	var/datum/dungeon/dungeon
 	redstone_structure = TRUE
 
@@ -165,6 +170,7 @@ GLOBAL_LIST_EMPTY(redstone_objs)
 	if(locks_boss_fight)
 		SSdungeons.lock_levers -= src
 		dungeon?.lock_levers -= src
+		dungeon?.picked_levers -= src
 		dungeon = null
 	return ..()
 

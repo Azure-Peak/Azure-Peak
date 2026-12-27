@@ -61,6 +61,7 @@
 #include "code\__DEFINES\directional.dm"
 #include "code\__DEFINES\DNA.dm"
 #include "code\__DEFINES\dungeon.dm"
+#include "code\__DEFINES\dungeon_budget.dm"
 #include "code\__DEFINES\dye_keys.dm"
 #include "code\__DEFINES\elastic.dm"
 #include "code\__DEFINES\events.dm"
