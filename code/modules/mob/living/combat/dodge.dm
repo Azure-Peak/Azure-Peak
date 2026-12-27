@@ -106,6 +106,8 @@
 		return FALSE
 	if(check_turf.density)
 		return FALSE
+	if(check_turf.GetComponent(/datum/component/active_evade))
+		return FALSE
 	for(var/atom/movable/AM in check_turf.contents)
 		if(AM.density)
 			return FALSE

@@ -242,7 +242,7 @@
 	for(var/list/off in (offs || get_pattern_offsets()))
 		var/list/r = rotate_offset(off[1], off[2], facing)
 		var/turf/T = locate(origin.x + r[1], origin.y + r[2], origin.z)
-		if(!T || T.density)
+		if(!T || T.density || T.GetComponent(/datum/component/active_evade))
 			continue
 		if(stop_at_dense && path_blocked(origin, T))
 			continue
@@ -254,6 +254,8 @@
 	var/obj/item/weapon = get_strike_weapon(H)
 	var/dmg = get_strike_damage()
 	var/hit_any = FALSE
+	if(T.GetComponent(/datum/component/active_evade))
+		return FALSE	// We ignore the effect on this turf, we don't get deflected / riposted.
 	for(var/mob/living/L in T.contents)
 		if(L == H)
 			continue
