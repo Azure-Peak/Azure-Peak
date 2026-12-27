@@ -459,7 +459,10 @@ GLOBAL_LIST_INIT(t4rune_types, generate_t4rune_types())
 		else
 			to_chat(user, span_notice("You reach across the veil, attempting to draw in the familiar's mind..."))
 		busy = TRUE
-		var/mob/living/carbon/human/species/familiar/F = awaken_familiar(user, plane, "familiar", loc)
+		var/atom/movable/anchor = summoned_thing
+		var/mob/living/carbon/human/species/familiar/F = awaken_familiar(user, plane, "familiar", loc, anchor)
+		if(QDELETED(src) || QDELETED(anchor))
+			return TRUE
 		if(F)
 			QDEL_NULL(summoned_thing)
 			busy = FALSE
@@ -473,7 +476,6 @@ GLOBAL_LIST_INIT(t4rune_types, generate_t4rune_types())
 			to_chat(user, span_warning(FAMILIAR_MSG_NO_CANDIDATE))
 			busy = FALSE
 			return FALSE
-	sleep(2 SECONDS)
 	return FALSE
 
 /obj/effect/decal/cleanable/roguerune/arcyne/binding/attack_right(mob/user)
@@ -496,17 +498,19 @@ GLOBAL_LIST_INIT(t4rune_types, generate_t4rune_types())
 	if(!..())
 		return
 	if(ritual_result)
-		summoned_thing = ritual_result
+		if(ismovable(ritual_result))
+			summoned_thing = ritual_result
 		pickritual.cleanup_atoms(selected_atoms)
 	invoke_cleanup()
 
+	var/datum/runeritual/binding/bindingritual = runeritual
+	var/chant = initial(bindingritual.invocation)
 	for(var/atom/invoker in invokers)
 		if(!isliving(invoker))
 			continue
 		var/mob/living/living_invoker = invoker
-		var/datum/runeritual/binding/bindingritual = runeritual
-		if(bindingritual.invocation)
-			living_invoker.say(bindingritual.invocation, language = /datum/language/common, ignore_spam = TRUE, forced = "cult invocation")
+		if(chant)
+			living_invoker.say(chant, language = /datum/language/common, ignore_spam = TRUE, forced = "cult invocation")
 		if(invoke_damage)
 			living_invoker.apply_damage(invoke_damage, BRUTE)
 			to_chat(living_invoker, span_italics("[src] saps your strength!"))

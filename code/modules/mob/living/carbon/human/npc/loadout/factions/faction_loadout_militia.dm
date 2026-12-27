@@ -17,6 +17,18 @@
 		/datum/npc_loadout/weapon/militia_melee,
 	)
 
+/datum/npc_archetype/militia/bowman
+	name = "Militia Bowman"
+	job = "Militia Bowman"
+	statpack = /datum/npc_statpack/marksman/t1
+	skills = list(/datum/skill/combat/bows = SKILL_LEVEL_JOURNEYMAN)
+	loadouts = list(
+		/datum/npc_loadout/armor/light/gambeson/helmeted,
+		/datum/npc_loadout/kit/militia_flavor,
+		/datum/npc_loadout/weapon/militia_bow,
+	)
+	ai_controller = /datum/ai_controller/human_npc/archer
+
 /datum/npc_archetype/militia/deserter
 	name = "Militia Deserter"
 	category = FACTION_BANDITS
@@ -72,3 +84,8 @@
 		list(/obj/item/rogueweapon/flail/peasantwarflail),
 		list(/obj/item/rogueweapon/huntingknife/idagger, /obj/item/rogueweapon/shield/wood),
 	)
+
+/datum/npc_loadout/weapon/militia_bow
+	r_hand = /obj/item/rogueweapon/huntingknife/idagger
+	backr = /obj/item/gun/ballistic/revolver/grenadelauncher/bow
+	backl = /obj/item/quiver/npc

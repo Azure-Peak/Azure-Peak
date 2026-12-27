@@ -319,6 +319,11 @@
 /proc/capitalize(t as text)
 	return uppertext(copytext_char(t, 1, 2)) + copytext_char(t, 2)
 
+/// Like capitalize(), but leaves the text alone if its first word already has a capital letter in it, e.g. "d'Atagne"
+/proc/capitalize_uncased(text)
+	var/static/regex/cased_first_word = regex(@"^[\w']*[A-Z]")
+	return findtext(text, cased_first_word) ? text : capitalize(text)
+
 /proc/full_capitalize(input)
 	var/regex/first_letter = new(@"[^A-z]*?([A-z]*)", "g")
 	return replacetext(input, first_letter, /proc/capitalize)

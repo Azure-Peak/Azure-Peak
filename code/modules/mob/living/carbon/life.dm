@@ -96,7 +96,7 @@
 						emote("superagony")
 						to_chat(src, span_userdanger("THE SACRED FLAMES, I FEEL PAIN AGAIN!"))
 						stuttering += 5
-						cultslurring += 10 //To indicate this isn't a natural kind of agony
+						cultslurring += 15 //To indicate this isn't a natural kind of agony, about half a minute after being sunder crit
 						addtimer(CALLBACK(src, PROC_REF(Stun), 110), 10)
 						addtimer(CALLBACK(src, PROC_REF(Knockdown), 110), 10)
 						mob_timers["painstun"] = world.time + 160
@@ -383,10 +383,6 @@ GLOBAL_LIST_INIT(ballmer_windows_me_msg, list("Yo man, what if, we like, uh, put
 
 		apply_status_effect(/datum/status_effect/debuff/sunder_stacks) //You survived an EXTREMELY lethal blow, you might want to keep back for now
 
-		if(sunder_stacks >= 21)
-			if(cultslurring < 5) //Fucks up our ability to talk, completely until we're below 20 stacks
-				cultslurring += 1.2
-
 		if(sunder_stacks >= 31)
 			adjustBruteLoss(1)
 			if(prob(3)) //3% chance of blood vomiting
@@ -406,6 +402,10 @@ GLOBAL_LIST_INIT(ballmer_windows_me_msg, list("Yo man, what if, we like, uh, put
 				blur_eyes(5)
 				Knockdown(5) //can't stand at all hardly, mortality almost forced upon a form that cannot sustain it.
 			Dizzy(25)//You are completely fucked up at this point, any more stacks of SUNDER and you're DEAD.
+
+	if(has_status_effect(/datum/status_effect/fire_handler/fire_stacks/sunder) || has_status_effect(/datum/status_effect/fire_handler/fire_stacks/sunder/blessed))
+		if(cultslurring < 5)
+			cultslurring += 1.2 //Fucks up your speech
 
 /////////
 //LIVER//

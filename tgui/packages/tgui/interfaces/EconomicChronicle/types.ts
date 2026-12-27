@@ -243,7 +243,7 @@ export type CrownExpenseSnapshot = {
   total: number;
 };
 
-export type ChronicleTab = 'realm' | 'trade' | 'materials' | 'contracts';
+export type EconomicsPage = 'realm' | 'trade' | 'materials' | 'contracts';
 
 export type EconomicChronicleData = {
   treasury_balance: number;

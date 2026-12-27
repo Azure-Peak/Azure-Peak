@@ -141,7 +141,7 @@
 	var/datum/custom_descriptor_entry/entry = described.custom_descriptors[custom_index]
 	if(!length(entry.content_text))
 		return voice_gender
-	return "[capitalize(entry.content_text)] [voice_gender]"
+	return "[capitalize_uncased(entry.content_text)] [voice_gender]"
 
 /datum/mob_descriptor/voice/custom/nine
 	name = "Custom Voice"

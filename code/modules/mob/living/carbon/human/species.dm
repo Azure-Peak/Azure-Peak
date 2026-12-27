@@ -1389,6 +1389,12 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 			to_chat(user, span_warning("Unfortunately, there's nothing there."))
 			return 0
 
+		var/datum/status_effect/buff/clash/limbguard/LG = target.has_status_effect(/datum/status_effect/buff/clash/limbguard)
+		if(LG)
+			if(LG.protected_zone == selzone && LG.is_active)    // We "missed" into limbguard's protected zone.
+				LG.process_touch(target, user, target)
+				return
+
 		if(!target.lying_attack_check(user))
 			return 0
 

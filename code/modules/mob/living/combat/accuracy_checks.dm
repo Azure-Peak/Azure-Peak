@@ -141,11 +141,13 @@
 	to_chat(user, span_warning("[roll_out?["double_fail"] ? "Double accuracy fail!" : "Accuracy fail!"] [roll_out?["chance"]]% - hit the [hit_zone_name(landed_zone)] instead."))
 
 // Based on the remaining accuracy of the projectile and the aimed zone, return the zone, precise zone or chest
-/mob/living/proc/bullet_hit_accuracy_check(final_accuracy, def_zone = BODY_ZONE_CHEST, list/roll_out, obj/projectile/P)
+/mob/living/proc/bullet_hit_accuracy_check(final_accuracy, def_zone = BODY_ZONE_CHEST, list/roll_out, obj/projectile/P, mob/living/firer)
+	if(!firer)
+		firer = P?.firer
 	var/zone_type = ranged_zone_difficulty(def_zone)
-	var/chance2hit = final_accuracy + get_zone_ranged_hit_bonus(def_zone, P.firer)
+	var/chance2hit = final_accuracy + get_zone_ranged_hit_bonus(def_zone, firer)
 
-	if(P.steady_aim)
+	if(P?.steady_aim)
 		zone_type = NO_PENALTY_ZONE
 
 	switch(zone_type)
@@ -179,10 +181,13 @@
 		return
 	P.aim_peak = ACC_RANGED_NPC_BASE
 
+/mob/living/proc/get_spell_aim()
+	return ACC_RANGED_BASE + ((STAPER - ACC_SPELL_PER_BASELINE) * ACC_SPELL_PER_STEP)
+
 /mob/living/proc/apply_spell_accuracy(obj/projectile/P)
 	if(!P)
 		return
-	P.aim_peak = ACC_RANGED_BASE + ((STAPER - ACC_SPELL_PER_BASELINE) * ACC_SPELL_PER_STEP)
+	P.aim_peak = get_spell_aim()
 /// aim_stat defaults to Perception, the archery case. Spells pass Intelligence.
 /mob/living/proc/get_ranged_lead_error(moved, aim_stat, error_bonus = 0)
 	// If you have not moved, they don't miss

@@ -15,6 +15,7 @@ GLOBAL_LIST_INIT(parchment_skins, list(
 	"vellum" = "Vellum",
 	"parchment" = "Parchment",
 	"leatherbound" = "Leatherbound",
+	"classic_black" = "Charcoal",
 ))
 
 GLOBAL_LIST_INIT(statbrowser_themes, list(

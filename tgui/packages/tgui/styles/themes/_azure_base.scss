@@ -17,6 +17,7 @@
  *   btn-text        – button label color
  *   btn-selected    – selected-state button background
  *   btn-disabled    – disabled transparent-button text
+ *   btn-selected-text – optional, selected transparent-button text (default #fff)
  *   scrollbar-thumb – scrollbar thumb color
  *   section-title   – section heading text (bright accent, like chant's col_header)
  *   glow            – box-shadow rgba for section depth (e.g. rgba(139,85,85,0.15))
@@ -67,6 +68,11 @@
 }
 
 @mixin azure-theme($colors, $topbar-svg) {
+  $selected-text: #fff;
+  @if map.has-key($colors, 'btn-selected-text') {
+    $selected-text: map.get($colors, 'btn-selected-text');
+  }
+
   // ── Core variables ──────────────────────────────────────────────
   --color-base: #{map.get($colors, 'base')};
   --color-base-start: #{map.get($colors, 'base-light')};
@@ -227,8 +233,8 @@
 
     &.Button--selected {
       background-color: map.get($colors, 'btn-selected');
-      --button-color: #fff;
-      color: #fff !important;
+      --button-color: #{$selected-text};
+      color: $selected-text !important;
       border-color: transparent;
       outline: none;
       box-shadow: none;

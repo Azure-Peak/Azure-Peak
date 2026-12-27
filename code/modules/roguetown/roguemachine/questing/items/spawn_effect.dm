@@ -146,6 +146,13 @@
 		return
 	begin_reveal()
 
+/obj/effect/quest_spawn/notorious/begin_reveal()
+	var/datum/quest/kill/notorious_bounty/quest = get_notorious_quest()
+	var/turf/arrival = istype(quest) ? quest.pick_arrival_turf() : null
+	if(arrival)
+		forceMove(arrival)
+	return ..()
+
 /obj/effect/quest_spawn/notorious/finish_reveal()
 	var/mob/living/arrival = isliving(contained_atom) ? contained_atom : null
 	. = ..()

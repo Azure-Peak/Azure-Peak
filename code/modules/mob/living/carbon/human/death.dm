@@ -119,7 +119,7 @@
 		/*
 			ZOMBIFICATION BY DEATH BEGINS HERE
 		*/
-		if(!has_world_trait(/datum/world_trait/necra_requiem))
+		if(!has_world_trait(/datum/world_trait/necra_requiem) && !in_notorious_fight())
 			if(!is_in_roguetown(src) || has_world_trait(/datum/world_trait/zizo_defilement))
 				if(!zombie_check_can_convert()) //Gives the dead unit the zombie antag flag
 					to_chat(src, span_userdanger("..is this to be my end..?"))

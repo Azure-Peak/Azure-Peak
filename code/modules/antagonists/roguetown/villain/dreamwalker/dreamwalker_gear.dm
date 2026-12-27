@@ -184,7 +184,7 @@
 	. = ..()
 	AddComponent(/datum/component/dream_weapon, null, 20 SECONDS)
 
-/datum/outfit/job/roguetown/dreamwalker_armorrite/pre_equip(mob/living/carbon/human/H)
+/datum/outfit/job/roguetown/dreamwalker/pre_equip(mob/living/carbon/human/H)
 	..()
 	var/list/items = list()
 	items |= H.get_equipped_items(TRUE)

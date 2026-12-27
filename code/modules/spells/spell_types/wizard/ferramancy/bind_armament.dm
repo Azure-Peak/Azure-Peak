@@ -1,6 +1,6 @@
 /datum/action/cooldown/spell/bind_armament
 	name = "Bind Armament"
-	desc = "Bind a weapon, changing its skills to Arcyne Armament instead of its original skill. Once it is unbound, it returns to the original skill. Cast with an empty hand to release the bond. If another takes up the weapon, the bond snaps."
+	desc = "Bind a weapon, adding Arcyne Armament to the skills on top of its original skill. Cast with an empty hand to release the bond. If another takes up the weapon, the bond dissipates."
 	button_icon = 'icons/mob/actions/classuniquespells/spellblade.dmi'
 	button_icon_state = "bind_weapon"
 	spell_color = GLOW_COLOR_ARCANE
@@ -63,15 +63,15 @@
 		to_chat(H, span_warning("I have no bound weapon to release!"))
 		return FALSE
 	if(!istype(weapon, /obj/item/rogueweapon) || !ispath(weapon.associated_skill, /datum/skill/combat))
-		to_chat(H, span_warning("[weapon] is not something my arts can guide."))
+		to_chat(H, span_warning("[weapon] is not something I can bind."))
 		return FALSE
 	if(weapon.GetComponent(/datum/component/skill_bind))
-		to_chat(H, span_warning("[weapon] already carries an arcyne bond."))
+		to_chat(H, span_warning("[weapon] already has an arcyne bond."))
 		return FALSE
 	release_bind()
 	weapon.AddComponent(/datum/component/skill_bind, bind_skill, H)
 	bound = weapon
-	to_chat(H, span_notice("I lay an arcyne bond on [weapon]; it answers to my conjurer's training now."))
+	to_chat(H, span_notice("I bind [weapon]. I can use Arcyne Armament with it."))
 	playsound(get_turf(H), 'sound/magic/charged.ogg', 50, TRUE)
 	H.visible_message(span_notice("[H] passes a hand over [weapon], which glows faintly."))
 	return TRUE

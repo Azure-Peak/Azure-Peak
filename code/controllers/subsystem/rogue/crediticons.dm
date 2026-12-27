@@ -25,22 +25,3 @@ SUBSYSTEM_DEF(crediticons)
 		actor.add_credit(processing[queued_ckey])
 		processing -= queued_ckey
 		return
-
-/datum/controller/subsystem/crediticons/proc/get_credit_icon(mob/living/carbon/human/target, crop_to_upper_half = FALSE)
-	if(!target || !istype(target) || !target.mind || !target.client)
-		return null
-
-
-	var/credit_name = "[target.real_name]"
-
-	if(!GLOB.credits_icons[credit_name]?["icon"])
-		return null
-
-	var/icon/credit_icon = GLOB.credits_icons[credit_name]["icon"]
-
-	if(crop_to_upper_half)
-		var/icon/cropped_icon = icon(credit_icon)
-		cropped_icon.Crop(1, 49, 96, 96)
-		return cropped_icon
-
-	return credit_icon

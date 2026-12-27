@@ -313,6 +313,7 @@ GLOBAL_LIST_EMPTY(quest_scrolls)
 	data["progress_current"] = assigned_quest.progress_current
 	data["complete"] = assigned_quest.complete
 	data["levy_exempt"] = assigned_quest.levy_exempt
+	data["can_refresh_roster"] = assigned_quest.can_refresh_roster(user)
 	assigned_quest.populate_scroll_ui_data(data)
 	return data
 
@@ -324,6 +325,14 @@ GLOBAL_LIST_EMPTY(quest_scrolls)
 		var/datum/quest/kill/blockade_defense/blockade_quest = assigned_quest
 		if(istype(blockade_quest))
 			return blockade_quest.call_next_wave(usr)
+	if(action == "refresh_roster")
+		var/mob/living/user = usr
+		if(!istype(user) || !assigned_quest?.can_refresh_roster(user))
+			return FALSE
+		assigned_quest.refresh_roster(user)
+		to_chat(user, span_notice("The contract now counts [length(assigned_quest.fellowship_roster)] of your fellowship."))
+		update_quest_text()
+		return TRUE
 
 /obj/item/quest_writ/proc/update_quest_text()
 	SStgui.update_uis(src)

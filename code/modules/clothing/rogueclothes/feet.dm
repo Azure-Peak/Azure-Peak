@@ -309,8 +309,11 @@
 	loadoutize()
 
 /obj/item/clothing/shoes/roguetown/boots/armor/dwarven
-	name = "grudgebearer dwarven boots"
-	desc = "Clatters mightily."
+	name = "isenban dwarven boots"
+	desc = "A pair of stout plate boots, perhaps two-thirds the length at the sole of any \
+	such footwear designed for a humen. It is heavily padded on the interior for the wearer's \
+	comfort; no self-respecting dwarf abides blisters while travelling through the mountains, \
+	nor risks abandoning their plate while on the march."
 	icon = 'icons/roguetown/clothing/special/race_armor.dmi'
 	mob_overlay_icon = 'icons/roguetown/clothing/special/onmob/race_armor.dmi'
 	allowed_race = list(/datum/species/dwarf, /datum/species/dwarf/mountain)

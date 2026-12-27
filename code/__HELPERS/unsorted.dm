@@ -214,7 +214,7 @@ Turf and target are separate in case you want to teleport some distance from a t
 			continue
 		if(M.client && M.client.holder && M.client.holder.fakekey) //stealthmins
 			continue
-		if(skip_mindless && skip_antighost && (M.client?.prefs.ghost_toggles & TOGGLE_ANTIGHOST))
+		if(skip_antighost && has_ghost_protection(M))
 			continue
 		var/name = avoid_assoc_duplicate_keys(M.real_name, namecounts)
 
@@ -1601,6 +1601,8 @@ GLOBAL_LIST_INIT(duplicate_forbidden_vars,list(
 	if(!isliving(target))
 		return FALSE
 	var/mob/living/living_target = target
+	if(HAS_TRAIT(living_target, TRAIT_FORCED_ORBITABLE))
+		return FALSE
 	return !!(living_target.client?.prefs.ghost_toggles & TOGGLE_ANTIGHOST)
 
 //Admins keep their existing observer tooling even when a target has ghost protection.
@@ -1618,10 +1620,14 @@ GLOBAL_LIST_INIT(duplicate_forbidden_vars,list(
 		return FALSE
 	return has_ghost_protection(target)
 
-/proc/get_hidden_ghosts_for_target(atom/target)
-	. = list()
-	if(!has_ghost_protection(target))
+/proc/eject_hidden_orbiters(atom/target)
+	var/datum/component/orbiter/orbit = target?.orbiters
+	if(!orbit || !has_ghost_protection(target))
 		return
-	for(var/mob/dead/observer/observer in GLOB.player_list)
-		if(is_hidden_from_ghosts(target, observer))
-			. += observer
+	for(var/mob/dead/observer/ghost in orbit.orbiters.Copy())
+		if(QDELETED(orbit))
+			return
+		if(!is_hidden_from_ghosts(target, ghost))
+			continue
+		orbit.end_orbit(ghost)
+		to_chat(ghost, span_notice("That target is protected from ghost orbit."))

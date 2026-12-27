@@ -956,6 +956,8 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 #define TRAIT_FRESHSPAWN "freshspawn"
 #define TRAIT_CONTRACT_HOSTILE "contract_hostile"
 #define TRAIT_CONTRACT_SPAWNED "contract_spawned"
+#define TRAIT_FORCED_ORBITABLE "forced_orbitable"
+#define TRAIT_NPC_STEEL_KIT "npc_steel_kit"
 #define TRAIT_RELAYING_ATTACKER "relaying_attacker"
 #define TRAIT_CHARGE_AIRBORNE "charge_airborne"
 #define TRAIT_FAKEDEATH			"Fake Death" //Makes the owner appear as dead to most forms of medical examination
@@ -1091,6 +1093,7 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 #define HOT_POTATO_TRAIT "hot-potato"
 #define HUGBOX_TRAIT "hugbox"
 #define GRAGGAR_ASSASSINATED "graggar_assassinated"
+#define CASTIFICO_TRAIT "castifico"
 #define CONTRACT_SPAWN_TRAIT "contract-spawn"
 
 #define TRAIT_I_AM_INVISIBLE_ON_A_BOAT "invisible_on_tram"

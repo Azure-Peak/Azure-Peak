@@ -18,6 +18,9 @@
 /obj/effect/temp_visual/telegraph/Initialize(mapload, custom_duration)
 	if(custom_duration)
 		duration = custom_duration
+	if(light_color && icon_state == "warning")
+		icon_state = "warning_grey"
+		color = light_color
 	. = ..()
 	for(var/mob/living/standing in loc)
 		SEND_SIGNAL(standing, COMSIG_LIVING_TELEGRAPH_UNDER, src)

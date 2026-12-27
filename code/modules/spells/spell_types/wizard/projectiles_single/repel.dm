@@ -1,8 +1,8 @@
 /datum/action/cooldown/spell/projectile/repel
 	name = "Repel"
 	desc = "Shoot out a magical bolt that pushes away a freestanding item from the caster. Doesn't work on large or living targets. Instead of repelling a target, it will throw an object in your hand if cast while in throw mode."
-	button_icon = 'icons/mob/actions/roguespells.dmi'
-	button_icon_state = "fetch"
+	button_icon = 'icons/mob/actions/mage_kinesis.dmi'
+	button_icon_state = "repel"
 	sound = 'sound/magic/unmagnet.ogg'
 	spell_color = GLOW_COLOR_DISPLACEMENT
 	glow_intensity = GLOW_INTENSITY_LOW

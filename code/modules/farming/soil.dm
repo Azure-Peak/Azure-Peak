@@ -433,7 +433,7 @@ GLOBAL_LIST_EMPTY(soil_list)
 		needs_icon_update = FALSE
 
 /obj/structure/soil/weather_act_on(weather_trait, severity)
-	if(weather_trait != PARTICLEWEATHER_RAIN)
+	if(weather_trait != WEATHER_RAIN)
 		return
 	adjust_water(min(5, severity / 4))
 
