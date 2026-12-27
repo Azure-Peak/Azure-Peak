@@ -157,6 +157,10 @@
 	if(!ishuman(user) || user.IsImmobilized() || user.IsStun() || !(user.mobility_flags & MOBILITY_STAND) || user.stat == DEAD || user.grabbedby)
 		return
 
+	// Infinite blue = This would be without cost.
+	if(user.mind && user.mind.has_antag_datum(/datum/antagonist/skeleton))
+		return
+
 	if(user.has_status_effect(/datum/status_effect/debuff/markedstepcd))
 		return
 
