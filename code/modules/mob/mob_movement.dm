@@ -694,7 +694,9 @@
 	// We don't get to sneak OR sprint.
 	if(isliving(src))	// ugh
 		var/mob/living/L = src
-		if(L.has_status_effect(/datum/status_effect/debuff/thiefalert) && m_intent != MOVE_INTENT_WALK)
+		if(L.has_status_effect(/datum/status_effect/debuff/thiefalert))
+			if(intent != MOVE_INTENT_WALK && !silent)
+				to_chat(L, span_warning("I've been caught red-handed stealing, I can't run for now!"))
 			m_intent = MOVE_INTENT_WALK
 			if(hud_used?.static_inventory) //Update UI
 				for(var/atom/movable/screen/rogmove/selector in hud_used.static_inventory)
