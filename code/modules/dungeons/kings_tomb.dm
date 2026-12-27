@@ -12,13 +12,32 @@
 		/datum/map_template/dungeon_layout/kings_tomb = 1,
 	)
 	occupying_factions = list(
-		/datum/dungeon_faction/kings_tomb/undead = 1,
+		/datum/dungeon_faction/kings_tomb/undead = 60,
+		/datum/dungeon_faction/zizites = 20,
+		/datum/dungeon_faction/madmen = 20,
+	)
+	home_mobs = list(
+		/datum/dungeon_faction/kings_tomb/undead = list(
+			/mob/living/carbon/human/species/skeleton/unstrippable_npc,
+			/mob/living/simple_animal/hostile/rogue/spectral,
+		),
 	)
 
 /datum/dungeon_faction/kings_tomb/undead
 	name = "undead"
 	boss_types = list(
 		/mob/living/carbon/human/species/skeleton/unstrippable_npc/forgotten_king = 1,
+	)
+	mook_types = list(
+		/mob/living/simple_animal/hostile/rogue/spectral/servant = 1,
+	)
+	guard_types = list(
+		/mob/living/simple_animal/hostile/rogue/spectral = 3,
+		/mob/living/simple_animal/hostile/rogue/spectral/servant = 3,
+		/mob/living/carbon/human/species/skeleton/unstrippable_npc/king_guard = 1,
+	)
+	elite_types = list(
+		/mob/living/carbon/human/species/skeleton/unstrippable_npc/king_guard = 1,
 	)
 	boss_guard_types = list(
 		/mob/living/carbon/human/species/skeleton/unstrippable_npc/king_guard = 1,

@@ -17,6 +17,9 @@
 
 /datum/dungeon_faction/dragon_den/broodmother
 	name = "the Broodmother"
+	guard_types = list(
+		/mob/living/simple_animal/hostile/retaliate/rogue/dragon = 1,
+	)
 	boss_guard_types = list(
 		/mob/living/simple_animal/hostile/retaliate/rogue/dragon = 1,
 	)

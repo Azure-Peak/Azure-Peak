@@ -114,6 +114,7 @@
 /mob/living/carbon/human/species/human/northern/highwayman/dk_goon
 	MAP_LABEL("HWYMAN - DK GOON")
 	faction = list(FACTION_DUNDEAD)
+	threat_point = THREAT_HIGH
 
 /mob/living/carbon/human/species/human/northern/deranged_knight/zizo
 	MAP_LABEL("DKNIGHT - ZIZO")

@@ -165,7 +165,8 @@
 	for(var/datum/charflaw/cf in src.charflaws)
 		QDEL_NULL(cf)
 	update_body()
-	faction = list(FACTION_ORCS)
+	faction -= FACTION_NEUTRAL
+	faction |= FACTION_ORCS
 	name = "hoblin"
 	real_name = "hoblin"
 	ADD_TRAIT(src, TRAIT_NOMOOD, TRAIT_GENERIC)

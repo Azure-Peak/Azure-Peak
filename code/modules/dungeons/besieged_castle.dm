@@ -19,7 +19,20 @@
 		/datum/map_template/dungeon_layout/besieged_castle = 1,
 	)
 	occupying_factions = list(
-		/datum/dungeon_faction/besieged_castle/undead = 1,
+		list(/datum/dungeon_faction/besieged_castle/undead, /datum/dungeon_faction/orc_stronghold/orcs) = 40,
+		list(/datum/dungeon_faction/zizites, /datum/dungeon_faction/orc_stronghold/orcs) = 20,
+		list(/datum/dungeon_faction/besieged_castle/undead, /datum/dungeon_faction/orc_stronghold/gronn) = 20,
+		list(/datum/dungeon_faction/rogue_mages, /datum/dungeon_faction/orc_stronghold/orcs) = 20,
+	)
+	home_mobs = list(
+		/datum/dungeon_faction/besieged_castle/undead = list(
+			/mob/living/carbon/human/species/skeleton/npc,
+			/mob/living/carbon/human/species/skeleton/unstrippable_npc,
+		),
+		/datum/dungeon_faction/orc_stronghold/orcs = list(
+			/mob/living/carbon/human/species/orc/npc,
+			/mob/living/carbon/human/species/goblin/npc,
+		),
 	)
 
 /datum/dungeon_faction/besieged_castle/undead

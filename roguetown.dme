@@ -2113,6 +2113,7 @@
 #include "code\modules\dungeons\old_temple.dm"
 #include "code\modules\dungeons\orc_arena.dm"
 #include "code\modules\dungeons\orc_stronghold.dm"
+#include "code\modules\dungeons\shared_factions.dm"
 #include "code\modules\dungeons\skeleton_fort.dm"
 #include "code\modules\dungeons\tarichea_manor.dm"
 #include "code\modules\dungeons\rewards\ammunition.dm"

@@ -11,7 +11,14 @@
 	stash_room_guards = SKELETON_FORT_STASH_ROOM_GUARDS
 	major = TRUE
 	occupying_factions = list(
-		/datum/dungeon_faction/skeleton_fort/bog_deadites = 1,
+		/datum/dungeon_faction/skeleton_fort/bog_deadites = 60,
+		/datum/dungeon_faction/bog_man_fort/bogmen = 20,
+		/datum/dungeon_faction/zizites = 20,
+	)
+	home_mobs = list(
+		/datum/dungeon_faction/skeleton_fort/bog_deadites = list(
+			/mob/living/carbon/human/species/skeleton/npc,
+		),
 	)
 
 /datum/dungeon_faction/skeleton_fort/bog_deadites

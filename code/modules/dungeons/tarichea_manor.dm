@@ -13,7 +13,15 @@
 	stash_room_loot = TARICHEA_MANOR_STASH_ROOM_LOOT
 	stash_room_guards = TARICHEA_MANOR_STASH_ROOM_GUARDS
 	occupying_factions = list(
-		/datum/dungeon_faction/tarichea_manor/deadites = 1,
+		/datum/dungeon_faction/tarichea_manor/deadites = 60,
+		/datum/dungeon_faction/drow = 15,
+		/datum/dungeon_faction/madmen = 10,
+		/datum/dungeon_faction/rogue_mages = 15,
+	)
+	home_mobs = list(
+		/datum/dungeon_faction/tarichea_manor/deadites = list(
+			/mob/living/carbon/human/species/skeleton/npc,
+		),
 	)
 
 /datum/dungeon_faction/tarichea_manor/deadites

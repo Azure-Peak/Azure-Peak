@@ -3,6 +3,7 @@
 	npc_archetype = /datum/npc_archetype/bog_deserter/mixed
 	ai_controller = /datum/ai_controller/human_npc
 	faction = list(FACTION_BANDITS)
+	threat_point = THREAT_DANGEROUS
 	ambushable = FALSE
 	cmode = 1
 	setparrytime = 30

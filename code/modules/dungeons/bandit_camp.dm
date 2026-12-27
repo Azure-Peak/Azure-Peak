@@ -13,7 +13,11 @@
 	stash_room_guards = BANDIT_CAMP_STASH_ROOM_GUARDS
 	major = TRUE
 	occupying_factions = list(
-		/datum/dungeon_faction/bandit_camp/mount_reavers = 1,
+		/datum/dungeon_faction/bandit_camp/mount_reavers = 60,
+		/datum/dungeon_faction/orc_stronghold/orcs = 10,
+		/datum/dungeon_faction/orc_stronghold/gronn = 10,
+		/datum/dungeon_faction/rogue_mages = 10,
+		/datum/dungeon_faction/drow = 10,
 	)
 
 /datum/dungeon_faction/bandit_camp/mount_reavers

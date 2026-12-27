@@ -3,6 +3,9 @@
 	var/threat_region
 	var/list/area_types = list()
 	var/list/occupying_factions = list()
+	/// Which hand placed mobs belong to which faction, as faction type = list of mob types. If another faction occupies the dungeon, its mobs take their place.
+	/// If two factions are listed, the first list follows the first holder and the second list the second holder.
+	var/list/home_mobs = list()
 	var/list/layouts = list()
 	var/datum/map_template/dungeon_layout/layout
 	var/turf/layout_corner
@@ -198,7 +201,7 @@
 	return names.Join(" vs ")
 
 /datum/dungeon/proc/has_faction2_spots()
-	if(boss_spawn2)
+	if(boss_spawn2 || length(home_mobs) > 1)
 		return TRUE
 	for(var/obj/effect/landmark/dungeon_guard/spot as anything in guard_spawns + boss_fight_spawns)
 		if(spot.faction2)
@@ -292,8 +295,14 @@
 	return spawned
 
 /datum/dungeon/proc/claim_mob(mob/living/claimed, side)
-	claimed.faction |= side
+	set_side(claimed, side)
 	addtimer(CALLBACK(src, PROC_REF(tag_gear), WEAKREF(claimed)), CONTRACT_GEAR_MARK_DELAY)
+
+/datum/dungeon/proc/set_side(mob/living/claimed, side)
+	claimed.faction -= list(FACTION_DUNGEON, FACTION_DUNGEON_2)
+	claimed.faction |= side
+	if(occupier2)
+		claimed.faction -= DUNGEON_SHARED_FACTIONS
 
 /datum/dungeon/proc/tag_gear(datum/weakref/mob_ref)
 	var/mob/living/owner = mob_ref.resolve()
@@ -306,10 +315,60 @@
 	claim_mob(mapped, list(FACTION_DUNGEON, FACTION_DUNGEON_2))
 	mapped_mobs += new /datum/dungeon_mapped_mob(mapped)
 
+/datum/dungeon/proc/get_home_index(mob_type)
+	for(var/i in 1 to length(home_mobs))
+		for(var/home_type in home_mobs[home_mobs[i]])
+			if(ispath(mob_type, home_type))
+				return i
+	return 0
+
+/datum/dungeon/proc/get_mapped_side(mob_type)
+	var/home_index = get_home_index(mob_type)
+	if(!occupier2 || !home_index)
+		return list(FACTION_DUNGEON, FACTION_DUNGEON_2)
+	return home_index == 2 ? FACTION_DUNGEON_2 : FACTION_DUNGEON
+
+/datum/dungeon/proc/needs_stand_in(mob_type)
+	var/home_index = get_home_index(mob_type)
+	if(!home_index)
+		return FALSE
+	var/datum/dungeon_faction/holder = (home_index == 2 && occupier2) ? occupier2 : occupier
+	return holder.type != home_mobs[home_index]
+
+/datum/dungeon/proc/queue_stand_in(datum/dungeon_mapped_mob/record, funds)
+	var/on_side2 = occupier2 && get_home_index(record.mob_type) == 2
+	var/datum/dungeon_faction/holder = on_side2 ? occupier2 : occupier
+	var/stand_in = holder.pick_stand_in(record.mob_type)
+	if(!stand_in)
+		return 0
+	var/cost = initial_threat_point(stand_in)
+	if(cost > funds)
+		return 0
+	spawn_queue += new /datum/dungeon_spawn_order(stand_in, record.home, null, on_side2)
+	return cost
+
+/datum/dungeon/proc/remove_mapped_mob(datum/dungeon_mapped_mob/record)
+	var/mob/living/current = record.mob_ref?.resolve()
+	if(!current || current.mind || is_tame(current))
+		return
+	if(current.stat != DEAD && !is_type_in_list(get_area(current), area_types))
+		return
+	record.mob_ref = null
+	qdel(current)
+
 /datum/dungeon/proc/queue_mapped_mobs()
-	for(var/datum/dungeon_mapped_mob/record as anything in mapped_mobs)
+	var/list/funds = list(0, 0)
+	for(var/datum/dungeon_mapped_mob/record as anything in shuffle(mapped_mobs))
+		record.replaced = needs_stand_in(record.mob_type)
+		if(record.replaced)
+			remove_mapped_mob(record)
+			var/home_index = get_home_index(record.mob_type)
+			funds[home_index] += initial_threat_point(record.mob_type)
+			funds[home_index] -= queue_stand_in(record, funds[home_index])
+			continue
 		var/mob/living/current = record.mob_ref?.resolve()
 		if(current && current.stat != DEAD)
+			set_side(current, get_mapped_side(record.mob_type))
 			continue
 		if(current && !current.mind)
 			qdel(current)
@@ -317,7 +376,7 @@
 
 /datum/dungeon/proc/restore_mapped_mob(datum/dungeon_mapped_mob/record)
 	var/mob/living/restored = new record.mob_type(record.home)
-	claim_mob(restored, list(FACTION_DUNGEON, FACTION_DUNGEON_2))
+	claim_mob(restored, get_mapped_side(record.mob_type))
 	restored.mark_contract_spawned(head_bounty = TRUE)
 	record.mob_ref = WEAKREF(restored)
 
@@ -565,6 +624,7 @@
 	var/mob_type
 	var/turf/home
 	var/datum/weakref/mob_ref
+	var/replaced = FALSE
 
 /datum/dungeon_mapped_mob/New(mob/living/mapped)
 	mob_type = mapped.type

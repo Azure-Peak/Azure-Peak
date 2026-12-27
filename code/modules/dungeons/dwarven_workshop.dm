@@ -12,13 +12,31 @@
 		/datum/map_template/dungeon_layout/dwarven_workshop = 1,
 	)
 	occupying_factions = list(
-		/datum/dungeon_faction/dwarven_workshop/infernals = 1,
+		/datum/dungeon_faction/dwarven_workshop/infernals = 60,
+		/datum/dungeon_faction/rogue_mages = 20,
+		/datum/dungeon_faction/goblin_fort/hell_goblins = 10,
+		/datum/dungeon_faction/drow = 10,
+	)
+	home_mobs = list(
+		/datum/dungeon_faction/dwarven_workshop/infernals = list(
+			/mob/living/simple_animal/hostile/retaliate/rogue/infernal,
+		),
 	)
 
 /datum/dungeon_faction/dwarven_workshop/infernals
 	name = "infernals"
 	boss_types = list(
 		/mob/living/simple_animal/hostile/retaliate/rogue/infernal/fiend = 1,
+	)
+	mook_types = list(
+		/mob/living/simple_animal/hostile/retaliate/rogue/infernal/imp = 1,
+	)
+	guard_types = list(
+		/mob/living/simple_animal/hostile/retaliate/rogue/infernal/imp = 2,
+		/mob/living/simple_animal/hostile/retaliate/rogue/infernal/hellhound = 3,
+	)
+	elite_types = list(
+		/mob/living/simple_animal/hostile/retaliate/rogue/infernal/watcher = 1,
 	)
 	boss_guard_types = list(
 		/mob/living/simple_animal/hostile/retaliate/rogue/infernal/hellhound = 1,

@@ -14,7 +14,10 @@
 		/datum/map_template/dungeon_layout/orc_arena = 1,
 	)
 	occupying_factions = list(
-		/datum/dungeon_faction/orc_stronghold/orcs = 1,
+		/datum/dungeon_faction/orc_stronghold/orcs = 60,
+		/datum/dungeon_faction/orc_stronghold/gronn = 15,
+		/datum/dungeon_faction/graggarites = 15,
+		/datum/dungeon_faction/goblin_fort/hell_goblins = 10,
 	)
 
 /datum/map_template/dungeon_layout/orc_arena

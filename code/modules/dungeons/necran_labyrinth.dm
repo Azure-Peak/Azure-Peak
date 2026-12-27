@@ -16,13 +16,26 @@
 	stash_room_loot = NECRAN_LABYRINTH_STASH_ROOM_LOOT
 	stash_room_guards = NECRAN_LABYRINTH_STASH_ROOM_GUARDS
 	occupying_factions = list(
-		/datum/dungeon_faction/necran_labyrinth/matthiosian_knights = 1,
+		/datum/dungeon_faction/necran_labyrinth/matthiosian_knights = 60,
+		/datum/dungeon_faction/zizites = 20,
+		/datum/dungeon_faction/madmen = 10,
+		/datum/dungeon_faction/drow = 10,
+	)
+	home_mobs = list(
+		/datum/dungeon_faction/necran_labyrinth/matthiosian_knights = list(
+			/mob/living/carbon/human/species/human/northern/bog_deserters,
+			/mob/living/carbon/human/species/human/northern/mad_touched_treasure_hunter,
+		),
 	)
 
 /datum/dungeon_faction/necran_labyrinth/matthiosian_knights
 	name = "Matthiosian knights"
 	boss_types = list(
 		/mob/living/carbon/human/species/human/northern/deranged_knight/matthios = 1,
+	)
+	guard_types = list(
+		/mob/living/carbon/human/species/human/northern/highwayman/dk_goon = 3,
+		/mob/living/carbon/human/species/human/northern/bog_deserters/better_gear/ambush = 2,
 	)
 	boss_guard_types = list(
 		/mob/living/carbon/human/species/human/northern/highwayman/dk_goon = 1,

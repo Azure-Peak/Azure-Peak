@@ -116,8 +116,22 @@ GLOBAL_LIST_INIT(dungeon_room_chests, list(
 			free_turfs += tile
 	if(!length(free_turfs))
 		free_turfs += get_turf(spot)
-	for(var/mob_type in compose_threat_picks(occupier.get_guard_types(), budget, DUNGEON_ROOM_MAX_GUARDS))
-		spawn_queue += new /datum/dungeon_spawn_order(mob_type, pick(free_turfs))
+	var/on_side2 = occupier2 && is_room_on_side2(spot)
+	var/datum/dungeon_faction/holder = on_side2 ? occupier2 : occupier
+	for(var/mob_type in compose_threat_picks(holder.get_guard_types(), budget, DUNGEON_ROOM_MAX_GUARDS))
+		spawn_queue += new /datum/dungeon_spawn_order(mob_type, pick(free_turfs), null, on_side2)
+
+/datum/dungeon/proc/is_room_on_side2(obj/effect/landmark/dungeon_stash/spot)
+	var/closest = INFINITY
+	. = FALSE
+	for(var/datum/dungeon_mapped_mob/record as anything in mapped_mobs)
+		var/home_index = get_home_index(record.mob_type)
+		if(!home_index || record.home.z != spot.z)
+			continue
+		var/distance = get_dist(record.home, spot)
+		if(distance < closest)
+			closest = distance
+			. = home_index == 2
 
 /datum/dungeon/proc/fill_rooms()
 	for(var/obj/effect/landmark/dungeon_stash/spot as anything in picked_lever_rooms)

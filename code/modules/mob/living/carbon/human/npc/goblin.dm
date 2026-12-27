@@ -353,9 +353,10 @@
 		charflaws.Remove(cf)
 		QDEL_NULL(cf)
 	update_body()
-	faction = list(FACTION_ORCS)
+	faction -= FACTION_NEUTRAL
+	faction |= FACTION_ORCS
 	if(is_species(src, /datum/species/goblin/hell))
-		faction += FACTION_INFERNAL
+		faction |= FACTION_INFERNAL
 		ADD_TRAIT(src, TRAIT_FIRE_RESIST, TRAIT_GENERIC) //50% less fire damage.
 	name = "goblin"
 	real_name = "goblin"
