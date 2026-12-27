@@ -1,0 +1,4 @@
+author: "WeNeedMorePhoron"
+delete-after: True
+changes:
+  - rscdel: "Deleted the TG slapcrafting system. Food slapcrafting, stake sharpening etc. still works"
