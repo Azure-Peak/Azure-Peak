@@ -1,0 +1,6 @@
+author: "WeNeedMorePhoron"
+delete-after: True
+changes:
+  - rscadd: "Rotten eggs disappear"
+  - rscadd: "Made chickens hatching try to respect herd limits etc and less laggy, also tried to make food finding less laggy."
+  - rscadd: "Autosmither goods count as locally crafted."
