@@ -81,6 +81,7 @@
 
 /area/rogue/under/cave/besieged_castle
 	name = "Besieged Castle"
+	loot_budget = LOOT_BUDGET_BESIEGED_CASTLE
 	icon_state = "under"
 	first_time_text = "BESIEGED CASTLE"
 	droning_sound = 'sound/music/area/dungeon2.ogg'
