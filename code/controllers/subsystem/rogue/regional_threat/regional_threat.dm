@@ -182,6 +182,15 @@ SUBSYSTEM_DEF(regionthreat)
 	var/artifact_count = length(get_vault_artifacts("crown"))
 	return max(THREAT_GROWTH_BASE_PCT - artifact_count * THREAT_GROWTH_ARTIFACT_CUT_PCT, THREAT_GROWTH_MIN_PCT)
 
+/datum/controller/subsystem/regionthreat/proc/reduce_highest_threat(bands)
+	var/datum/threat_region/highest
+	for(var/datum/threat_region/region as anything in threat_regions)
+		if(region.fixed_ambush || region.latent_ambush <= region.min_ambush)
+			continue
+		if(!highest || region.get_threat_weight() > highest.get_threat_weight())
+			highest = region
+	highest?.reduce_latent_ambush(bands * THREAT_POINTS_PER_BAND)
+
 /datum/controller/subsystem/regionthreat/proc/get_region(region_name)
 	for(var/T in threat_regions)
 		var/datum/threat_region/TR = T

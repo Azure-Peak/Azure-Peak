@@ -7078,6 +7078,12 @@
 /obj/item/natural/stone,
 /turf/open/floor/rogue/cobble,
 /area/rogue/under/underdark/north)
+"bkF" = (
+/obj/structure/rack/rogue/shelf/biggest,
+/obj/effect/spawner/lootdrop/artifact/utility,
+/obj/effect/spawner/lootdrop/artifact/utility,
+/turf/open/floor/rogue/churchbrick,
+/area/rogue/outdoors/exposed/bath/vault)
 "bkG" = (
 /obj/structure/bars/cemetery,
 /turf/open/floor/rogue/grasscold,
@@ -178184,7 +178190,7 @@ ylh
 cqm
 cPX
 bVe
-xAc
+bkF
 utE
 giG
 cPX

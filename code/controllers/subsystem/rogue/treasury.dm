@@ -99,6 +99,7 @@ SUBSYSTEM_DEF(treasury)
 /datum/controller/subsystem/treasury/Initialize(mapload)
 	var/seed = CROWN_PURSE_SEED_BASE + rand(800, 1200)
 	SSticker.OnRoundstart(CALLBACK(src, PROC_REF(seed_treasury)))
+	SSticker.OnRoundstart(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(record_starting_vault_artifacts)))
 	init_chart_of_accounts()
 	discretionary_fund = new("Treasury", null, seed, CURRENCY_MAMMON)
 	discretionary_fund.ledger_book = LEDGER_BOOK_CROWN
@@ -162,6 +163,7 @@ SUBSYSTEM_DEF(treasury)
 /datum/controller/subsystem/treasury/proc/tick_keep_vault_income()
 	if(!discretionary_fund)
 		return
+	pay_vault_bonus("crown")
 	var/income = length(get_vault_artifacts("crown")) * KEEP_VAULT_ARTIFACT_PAY
 	if(income > 0)
 		mint(discretionary_fund, income, "Keep Vault", null, LEDGER_CROWN_REV_OTHER)

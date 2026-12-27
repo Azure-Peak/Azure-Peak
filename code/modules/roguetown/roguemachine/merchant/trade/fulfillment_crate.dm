@@ -382,14 +382,16 @@
 		to_chat(user, span_warning("[artifact] is stuck to your hand!"))
 		return
 	var/artifact_name = artifact.name
+	var/datum/component/artifact/relic = artifact.GetComponent(/datum/component/artifact)
+	var/payout = relic?.deposited ? ARTIFACT_SHIPMENT_MAMMON_DEPOSITED : ARTIFACT_SHIPMENT_MAMMON
 	log_game("[key_name(user)] shipped the artifact [artifact_name] ([artifact.type]) with [ship.ship_name].")
 	qdel(artifact)
 	SSmerchant_trade.adjust_merchant_favor(ARTIFACT_SHIPMENT_FAVOR)
 	record_round_statistic(STATS_ARTIFACTS_SHIPPED)
-	record_round_statistic(STATS_ARTIFACT_SHIPMENT_REVENUE, ARTIFACT_SHIPMENT_MAMMON)
+	record_round_statistic(STATS_ARTIFACT_SHIPMENT_REVENUE, payout)
 	record_round_statistic(STATS_ARTIFACT_SHIPMENT_FAVOR, ARTIFACT_SHIPMENT_FAVOR)
-	SStreasury.mint(SStreasury.merchant_fund, ARTIFACT_SHIPMENT_MAMMON, "Artifact shipment: [artifact_name] -> [ship.ship_name]", null, LEDGER_MERCHANT_MARGIN_IN)
-	SSmerchant_trade.log_fund_movement("Artifact shipment ([ship.ship_name])", ARTIFACT_SHIPMENT_MAMMON)
+	SStreasury.mint(SStreasury.merchant_fund, payout, "Artifact shipment: [artifact_name] -> [ship.ship_name]", null, LEDGER_MERCHANT_MARGIN_IN)
+	SSmerchant_trade.log_fund_movement("Artifact shipment ([ship.ship_name])", payout)
 	to_chat(user, span_notice("You sell [artifact_name] to the [ship.ship_name]."))
 	playsound(loc, 'sound/misc/disposalflush.ogg', 100, FALSE, -1)
 

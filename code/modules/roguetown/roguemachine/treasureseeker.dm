@@ -23,6 +23,7 @@
 	. = list()
 	. += span_info("Items deposited into its maw are sent directly to the Bath House's vault and logged in the BRASSFACE's hoard ledger.")
 	. += span_info("It only accepts artifacts. The vault will pay [BATHHOUSE_VAULT_ARTIFACT_PAY] mammons every [DisplayTimeText(BATHHOUSE_VAULT_PAY_INTERVAL)] for every artifact. Duplicates will not pay anything.")
+	. += span_info("Depositing a treasure this way also pays you a lump sum for the artifact immediately ([BATHHOUSE_VAULT_ARTIFACT_BONUS] mammons).")
 
 /obj/structure/roguemachine/headeater/treasureseeker/proc/can_consign(mob/user)
 	if(!bathhouse_only)
@@ -60,6 +61,11 @@
 	for(var/mob/M in hearers(7, destination))
 		to_chat(M, span_notice("[count] items of treasure suddenly appear in a golden flash upon the ground of the vault."))
 
+/obj/structure/roguemachine/headeater/treasureseeker/proc/pay_bonus(mob/user)
+	var/bonus = pay_vault_bonus(vault_fund_id)
+	if(bonus)
+		to_chat(user, span_notice("The vault is paid [bonus] mammons."))
+
 /obj/structure/roguemachine/headeater/treasureseeker/attackby(obj/item/I, mob/user, params)
 	var/mob/living/L = user
 	if(istype(L) && L.used_intent && L.used_intent.type == INTENT_HARM)
@@ -82,6 +88,7 @@
 	announce_arrival(I, destination)
 	playsound(loc, 'sound/misc/machinevomit.ogg', 100, TRUE, -1)
 	to_chat(user, span_danger("[src] gulps down [I], whisking it away."))
+	pay_bonus(user)
 	return TRUE
 
 /obj/structure/roguemachine/headeater/treasureseeker/attack_right(mob/user)
@@ -141,6 +148,7 @@
 	if(shipped)
 		playsound(loc, 'sound/misc/machinevomit.ogg', 100, TRUE, -1)
 		to_chat(user, span_danger("[src] gulps down [shipped] treasure[shipped > 1 ? "s" : ""], whisking them away."))
+		pay_bonus(user)
 		if(rejected)
 			to_chat(user, span_warning("[src] leaves [rejected] trifle[rejected > 1 ? "s" : ""] untouched - the hoard has no taste for such dross."))
 
@@ -153,6 +161,7 @@
 	. = list()
 	. += span_info("It only accepts artifacts.")
 	. += get_keep_vault_info()
+	. += span_info("Depositing a treasure this way also pays the Crown a lump sum for the artifact immediately ([KEEP_VAULT_ARTIFACT_BONUS] mammons).")
 
 /obj/structure/roguemachine/headeater/treasureseeker/keep/log_consignment(obj/item/I, mob/user)
 	log_game("[key_name(user)] sent [I] ([I.type]) to the Keep's Vault.")

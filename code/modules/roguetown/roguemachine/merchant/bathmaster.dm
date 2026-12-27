@@ -460,18 +460,21 @@ SUBSYSTEM_DEF(BMtreasury)
 	if(!jawbank)
 		return 0
 
-	var/amt_to_generate = get_vault_income()
-	var/tithe = SStreasury.compute_bathhouse_tithe(amt_to_generate, BATHHOUSE_VAULT_TITHE_RATE)
+	pay_vault_bonus("bathhouse")
+	return mint_vault_income(get_vault_income(), "Regular income", "Income from smuggling hoard")
+
+/datum/controller/subsystem/BMtreasury/proc/mint_vault_income(amount, note_label, log_text)
+	var/tithe = SStreasury.compute_bathhouse_tithe(amount, BATHHOUSE_VAULT_TITHE_RATE)
 	if(tithe > 0 && SStreasury.church_fund)
-		amt_to_generate -= tithe
+		amount -= tithe
 		SStreasury.mint(SStreasury.church_fund, tithe, "Bathhouse vault tithe", null, LEDGER_CHURCH_TITHE_IN)
 		record_round_statistic(STATS_BATHHOUSE_VAULT_TITHE, tithe)
-	if(SStreasury.bathhouse_fund && amt_to_generate > 0)
-		SStreasury.mint(SStreasury.bathhouse_fund, amt_to_generate, "Bathhouse vault income", null, LEDGER_BATHHOUSE_MARGIN_IN)
-	send_ooc_note("Regular income to the Bathhouse Fund: +[amt_to_generate][tithe > 0 ? " (after [tithe]m tithe to the Church)" : ""]", job = "Bathmaster")
-	if(amt_to_generate > 0)
-		add_hoard_log("payout", "Income from smuggling hoard", amt_to_generate)
-	record_round_statistic(STATS_BATHMATRON_VAULT_TOTAL_REVENUE, amt_to_generate)
-	return amt_to_generate
+	if(SStreasury.bathhouse_fund && amount > 0)
+		SStreasury.mint(SStreasury.bathhouse_fund, amount, "Bathhouse vault income", null, LEDGER_BATHHOUSE_MARGIN_IN)
+	send_ooc_note("[note_label] to the Bathhouse Fund: +[amount][tithe > 0 ? " (after [tithe]m tithe to the Church)" : ""]", job = "Bathmaster")
+	if(amount > 0)
+		add_hoard_log("payout", log_text, amount)
+	record_round_statistic(STATS_BATHMATRON_VAULT_TOTAL_REVENUE, amount)
+	return amount
 
 #undef BM_HOARD_LOG_MAX
