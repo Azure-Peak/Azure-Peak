@@ -1102,7 +1102,7 @@
 /turf/open/floor/rogue/churchrough,
 /area/rogue/indoors/town/church/chapel)
 "ajM" = (
-/obj/structure/fluff/traveltile/dungeon/unknown_portal/besieged_castle,
+/obj/structure/fluff/traveltile/dungeon/unknown_portal,
 /turf/closed/mineral/random/rogue,
 /area/rogue/outdoors/mountains/decap)
 "ajN" = (
@@ -78871,7 +78871,7 @@
 /turf/open/floor/rogue/cobble,
 /area/rogue/indoors/town/garrison)
 "neR" = (
-/obj/structure/fluff/traveltile/dungeon/unknown_portal/orc_arena,
+/obj/structure/fluff/traveltile/dungeon/unknown_portal,
 /turf/closed/mineral/rogue/bedrock,
 /area/rogue/indoors/cave)
 "neU" = (

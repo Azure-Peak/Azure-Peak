@@ -53,6 +53,8 @@
 	var/list/mapped_loot = list()
 	var/list/loot_refs = list()
 	var/boss_fight_active = FALSE
+	var/boss_waits = FALSE
+	var/boss_held = FALSE
 	var/active = FALSE
 	var/presence_timer
 	var/occupation_count = 0
@@ -178,6 +180,8 @@
 	set_fog(TRUE)
 	reset_boss_levers()
 	set_boss_gates_open(FALSE)
+	if(boss_waits)
+		hold_boss()
 
 /datum/dungeon/proc/queue_guards(datum/quest_faction/faction, list/excluded_types)
 	var/list/guard_types = faction.mob_types.Copy()
@@ -309,6 +313,7 @@
 	if(state != DUNGEON_STATE_OCCUPIED || boss_fight_active)
 		return
 	boss_fight_active = TRUE
+	release_boss()
 	if(length(boss_fight_spawns))
 		INVOKE_ASYNC(src, PROC_REF(scale_boss_fight))
 

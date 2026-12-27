@@ -93,6 +93,30 @@
 	ceiling_protected = TRUE
 	dungeon_area = TRUE
 
+/area/rogue/under/cave/dwarven_workshop
+	name = "Ancient Dwarven Workshop"
+	loot_budget = LOOT_BUDGET_DWARVEN_WORKSHOP
+	icon_state = "under"
+	first_time_text = "ANCIENT DWARVEN WORKSHOP"
+	deathsight_message = "deep in the womb of Mount Golgotha, air crackling in heat  deep within volcanic caverns, air thick with heat distortion"
+	droning_sound = 'sound/music/area/grimdepths.ogg'
+	droning_sound_dusk = null
+	droning_sound_night = null
+	ceiling_protected = TRUE
+	dungeon_area = TRUE
+
+/area/rogue/under/cave/kings_tomb
+	name = "Tomb of the Forgotten Exarch"
+	loot_budget = LOOT_BUDGET_KINGS_TOMB
+	icon_state = "under"
+	first_time_text = "TOMB OF THE FORGOTTEN EXARCH"
+	deathsight_message = "a forgotten tomb, where the warriors of old chant the name of the Archenemy"
+	droning_sound = 'sound/music/area/dungeon2.ogg'
+	droning_sound_dusk = null
+	droning_sound_night = null
+	ceiling_protected = TRUE
+	dungeon_area = TRUE
+
 /area/rogue/under/cave/menageriedungeon
 	name = "Menagerie"
 	loot_budget = LOOT_BUDGET_MENAGERIE

@@ -51,12 +51,6 @@
 	var/rough_location
 	var/datum/dungeon/dungeon
 
-/obj/structure/fluff/traveltile/dungeon/unknown_portal/orc_arena
-	dungeon_type = /datum/dungeon/orc_arena
-
-/obj/structure/fluff/traveltile/dungeon/unknown_portal/besieged_castle
-	dungeon_type = /datum/dungeon/besieged_castle
-
 /obj/structure/fluff/traveltile/dungeon/unknown_portal/New(loc, ...)
 	SSdungeons.unknown_portals += src
 	return ..()

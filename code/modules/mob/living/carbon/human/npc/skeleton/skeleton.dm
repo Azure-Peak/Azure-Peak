@@ -453,3 +453,19 @@
 /mob/living/carbon/human/species/skeleton/unstrippable_npc/zizo_pyromancer/after_creation()
 	..()
 	AddComponent(/datum/component/npc_barks, /datum/npc_voice/skeleton/smart)
+
+/mob/living/carbon/human/species/skeleton/unstrippable_npc/king_guard
+	MAP_LABEL("SKEL - KING GD")
+	threat_point = THREAT_ELITE
+	npc_archetype = /datum/npc_archetype/skeleton/king_guard
+
+/mob/living/carbon/human/species/skeleton/unstrippable_npc/forgotten_king
+	MAP_LABEL("SKEL - KING")
+	threat_point = THREAT_ELITE_PLUS
+	boss_class = BOSS_CLASS_LICH
+	skel_fragile = FALSE
+	npc_archetype = /datum/npc_archetype/skeleton/forgotten_king
+
+/mob/living/carbon/human/species/skeleton/unstrippable_npc/forgotten_king/after_creation()
+	..()
+	AddComponent(/datum/component/npc_barks, /datum/npc_voice/skeleton/smart)

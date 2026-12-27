@@ -5,7 +5,30 @@
 	living_bosses += WEAKREF(boss)
 	RegisterSignals(boss, list(COMSIG_MOB_DEATH, COMSIG_PARENT_QDELETING), PROC_REF(on_boss_death))
 
+/datum/dungeon/proc/hold_boss()
+	var/mob/living/boss = boss_ref?.resolve()
+	if(!boss?.ai_controller)
+		return
+	boss_held = TRUE
+	boss.ai_controller.PauseAi(INFINITY)
+	RegisterSignal(boss, COMSIG_ATOM_WAS_ATTACKED, PROC_REF(on_held_boss_attacked))
+
+/datum/dungeon/proc/release_boss()
+	if(!boss_held)
+		return
+	boss_held = FALSE
+	var/mob/living/boss = boss_ref?.resolve()
+	if(!boss)
+		return
+	UnregisterSignal(boss, COMSIG_ATOM_WAS_ATTACKED)
+	boss.ai_controller?.PauseAi(0)
+
+/datum/dungeon/proc/on_held_boss_attacked(mob/living/source, atom/attacker, damage)
+	SIGNAL_HANDLER
+	activate_boss_fight()
+
 /datum/dungeon/proc/unregister_bosses()
+	release_boss()
 	for(var/datum/weakref/living_ref as anything in living_bosses)
 		var/mob/living/boss = living_ref.resolve()
 		if(boss)

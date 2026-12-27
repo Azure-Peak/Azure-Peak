@@ -373,6 +373,36 @@
 		/datum/npc_loadout/kit/zizo_pyromancer,
 	)
 
+/datum/npc_archetype/skeleton/king_guard
+	name = "Forgotten Exarch Guard"
+	threat_point = THREAT_ELITE
+	statpack = /datum/npc_statpack/line/t4
+	stat_modifiers = null
+	tactics = NPC_TACTICS_TRAINED
+	melee = SKILL_LEVEL_EXPERT
+	brawl = SKILL_LEVEL_EXPERT
+	survival = SKILL_LEVEL_APPRENTICE
+	armor_training = ARMOR_CLASS_HEAVY
+	loadouts = list(
+		/datum/npc_loadout/armor/heavy/king_guard,
+		/datum/npc_loadout/weapon/king_guard,
+	)
+
+/datum/npc_archetype/skeleton/forgotten_king
+	name = "Forgotten Exarch"
+	threat_point = THREAT_ELITE_PLUS
+	statpack = /datum/npc_statpack/skeleton/forgotten_king
+	stat_modifiers = null
+	tactics = NPC_TACTICS_TRAINED
+	melee = SKILL_LEVEL_MASTER
+	brawl = SKILL_LEVEL_MASTER
+	survival = SKILL_LEVEL_APPRENTICE
+	armor_training = ARMOR_CLASS_HEAVY
+	loadouts = list(
+		/datum/npc_loadout/armor/luxplate/blacksteel,
+		/datum/npc_loadout/weapon/forgotten_king,
+	)
+
 //caster skeletons
 
 /datum/npc_archetype/skeleton/caster
@@ -473,6 +503,14 @@
 	constitution = 15
 	willpower = 13
 	intelligence = 5
+
+/datum/npc_statpack/skeleton/forgotten_king
+	strength = 18
+	speed = 14
+	constitution = 18
+	willpower = 16
+	perception = 14
+	intelligence = 18
 
 /datum/npc_statpack/skeleton/lich
 	strength = 15
@@ -803,6 +841,12 @@
 /datum/npc_loadout/weapon/lich_knight/notorious/zweihander
 	skills = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT)
 	weapons = list(list(/obj/item/rogueweapon/greatsword/zwei))
+
+/datum/npc_loadout/weapon/king_guard
+	r_hand = /obj/item/rogueweapon/greatsword/zwei
+
+/datum/npc_loadout/weapon/forgotten_king
+	r_hand = /obj/item/rogueweapon/mace/maul/spiked
 
 /datum/npc_loadout/weapon/ancient_knight
 	abstract_type = /datum/npc_loadout/weapon/ancient_knight

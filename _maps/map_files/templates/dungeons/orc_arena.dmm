@@ -407,10 +407,6 @@
 /obj/structure/fluff/walldeco/med2,
 /turf/closed/wall/mineral/rogue/stonebrick,
 /area/rogue/under/cave/orc_arena)
-"bC" = (
-/obj/effect/landmark/dungeon_guard,
-/turf/open/water/swamp,
-/area/rogue/under/cave/orc_arena)
 "bD" = (
 /turf/open/water/swamp,
 /area/rogue/under/cave/orc_arena)
@@ -437,11 +433,6 @@
 /area/rogue/under/cave/orc_arena)
 "bM" = (
 /obj/effect/landmark/dungeon_boss,
-/obj/effect/decal/cleanable/blood,
-/turf/open/water/swamp,
-/area/rogue/under/cave/orc_arena)
-"bN" = (
-/obj/effect/landmark/dungeon_guard,
 /obj/effect/decal/cleanable/blood,
 /turf/open/water/swamp,
 /area/rogue/under/cave/orc_arena)
@@ -881,10 +872,6 @@
 /obj/effect/spawner/lootdrop/roguetown/dungeon/weapons,
 /turf/open/floor/rogue/dirt,
 /area/rogue/under/cave/orc_arena)
-"Lp" = (
-/obj/structure/fluff/traveltile/dungeon/pocket_exit/graggar,
-/turf/open/floor/rogue/blocks/stonered,
-/area/rogue/under/cave/orc_arena)
 "PN" = (
 /obj/effect/landmark/dungeon_guard/boss_fight,
 /turf/open/water/swamp,
@@ -913,6 +900,10 @@
 	dir = 8
 	},
 /obj/effect/spawner/lootdrop/general_loot_low,
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/orc_arena)
+"ZO" = (
+/obj/structure/fluff/traveltile/dungeon/pocket_exit/graggar,
 /turf/open/floor/rogue/blocks/stonered/tiny,
 /area/rogue/under/cave/orc_arena)
 
@@ -1473,12 +1464,12 @@ aO
 aO
 aO
 bA
-bC
+PN
 bD
 bE
 bD
 bF
-bC
+PN
 bA
 aO
 aO
@@ -1573,7 +1564,7 @@ bD
 bL
 bE
 bM
-bN
+qU
 bD
 bA
 ag
@@ -1601,7 +1592,7 @@ aO
 ag
 ag
 aa
-bC
+PN
 bO
 bD
 bD
@@ -1796,7 +1787,7 @@ ag
 ag
 bu
 ag
-Lp
+ag
 ag
 bu
 ag
@@ -2757,7 +2748,7 @@ cl
 cl
 cl
 cl
-cl
+ZO
 cl
 cl
 cl

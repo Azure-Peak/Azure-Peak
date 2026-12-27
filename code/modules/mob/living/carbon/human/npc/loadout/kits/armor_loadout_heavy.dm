@@ -169,3 +169,15 @@
 		/obj/item/clothing/head/roguetown/helmet/blacksteel/modern = 80,
 		/obj/item/clothing/head/roguetown/helmet/blacksteel/modern/grenzelhoft = 20,
 	)
+
+/datum/npc_loadout/armor/heavy/king_guard
+	armor = /obj/item/clothing/suit/roguetown/armor/plate/scale
+	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy
+	pants = /obj/item/clothing/under/roguetown/platelegs
+	shoes = /obj/item/clothing/shoes/roguetown/boots/armor
+	wrists = /obj/item/clothing/wrists/roguetown/bracers
+	gloves = /obj/item/clothing/gloves/roguetown/plate
+	head = /obj/item/clothing/head/roguetown/helmet/heavy/knight/armet
+	neck = /obj/item/clothing/neck/roguetown/chaincoif
+	cloak = /obj/item/clothing/cloak/tabard/stabard/dungeon
+	belt = /obj/item/storage/belt/rogue/leather

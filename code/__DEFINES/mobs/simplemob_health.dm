@@ -37,6 +37,8 @@
 
 // ─── Monsters
 #define HAUNT_HEALTH 50
+#define SPECTRAL_GUARD_HEALTH 280
+#define SPECTRAL_SERVANT_HEALTH 150
 #define SKELETON_HEALTH 100
 #define OOZE_BLOB_HEALTH 120 //NPC Oozes
 #define OOZE_PURE_HEALTH 400 //Player-controlled Oozes
