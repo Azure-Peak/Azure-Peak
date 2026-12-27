@@ -760,6 +760,20 @@
 	taste_description = "leather, bitter herbs, and regret" // what did you expect
 	color = "#3a1d18"
 
+/datum/reagent/consumable/ethanol/whipwine/on_mob_metabolize(mob/living/M)
+	var/mob/living/carbon/carbon_consumer = M
+	if(!istype(carbon_consumer))
+		return ..()
+	to_chat(M, span_warning("That doesn't taste so good..."))
+	// if youre a little weakling you'll spit up blood bc its Made with Poison
+	if(prob(100 - ((M.STACON - 10) * 4))) // start at 40% chance. go down by 4 per WILP above 10.
+		to_chat(M, span_userdanger("Oh... oh no..."))
+		carbon_consumer.vomit(5, blood = TRUE, stun = TRUE)
+	else
+		to_chat(M, span_info("I feel alright, actually."))
+	return ..()
+
+
 /datum/reagent/consumable/ethanol/truewhipwine
 	cuisine = CUISINE_SOUTHEASTERN
 	drink_type = DRINKTYPE_RICEWINE
