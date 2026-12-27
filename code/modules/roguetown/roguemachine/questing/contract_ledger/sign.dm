@@ -161,6 +161,10 @@
 		tax_amt += leftover_tax
 		guild_fee_paid += leftover_fee
 		leftover_net = leftover - leftover_tax - leftover_fee
+	for(var/mob/living/payee as anything in shares)
+		SStreasury.collect_goldleech_debt(payee)
+	if(leftover_net > 0)
+		SStreasury.collect_goldleech_debt(sink)
 	var/unbanked = split_ways ? split_ways - length(shares) : 0
 	var/take_home = base_reward - tax_amt - guild_fee_paid
 	SSquestpool.record_completion(user, completed_quest, take_home, tax_amt)
