@@ -520,11 +520,6 @@
 /obj/item/natural/rock,
 /turf/open/floor/rogue/metal,
 /area/rogue/under/cave/underground_goblin_camp)
-"bQ" = (
-/obj/structure/closet/crate/chest,
-/turf/open/floor/rogue/cobble,
-/turf/open/floor/rogue/greenstone,
-/area/rogue/under/cave/underground_goblin_camp)
 "bR" = (
 /obj/structure/closet/crate/chest,
 /turf/open/floor/rogue/greenstone,
@@ -584,11 +579,6 @@
 /area/rogue/under/cave/underground_goblin_camp)
 "cc" = (
 /obj/structure/rack/rogue,
-/turf/open/floor/rogue/cobble,
-/turf/open/floor/rogue/greenstone,
-/area/rogue/under/cave/underground_goblin_camp)
-"cd" = (
-/turf/open/floor/rogue/cobble,
 /turf/open/floor/rogue/greenstone,
 /area/rogue/under/cave/underground_goblin_camp)
 "ce" = (
@@ -2277,7 +2267,7 @@ ax
 af
 bR
 bK
-bQ
+bR
 af
 ae
 bP
@@ -2323,8 +2313,8 @@ ax
 ax
 ae
 ce
-cd
-cd
+eM
+eM
 cc
 ag
 cb
@@ -2369,8 +2359,8 @@ aj
 aj
 aS
 af
-bQ
-cd
+bR
+eM
 bK
 cc
 af

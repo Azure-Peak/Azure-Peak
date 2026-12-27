@@ -1,6 +1,6 @@
 /obj/effect/temp_visual/sand_burst
 	name = "sand burst"
-	icon = 'icons/obj/meteor.dmi'
+	icon = 'icons/effects/sand_burst.dmi'
 	icon_state = "dust"
 	duration = 0.5 SECONDS
 

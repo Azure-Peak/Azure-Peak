@@ -976,7 +976,7 @@
 /obj/structure/closet/crate/chest/gold,
 /mob/living/simple_animal/hostile/retaliate/rogue/bigrat,
 /obj/item/clothing/head/roguetown/decoration/gazelleskull,
-C:/Program Files/Git/obj/effect/spawner/lootdrop/staff_spawner,
+/obj/effect/spawner/lootdrop/staff_spawner,
 /obj/effect/spawner/lootdrop/roguetown/dungeon/weapons,
 /turf/open/floor/rogue/cobble/mossy,
 /area/rogue/under/cave/kings_tomb)
@@ -2406,7 +2406,7 @@ C:/Program Files/Git/obj/effect/spawner/lootdrop/staff_spawner,
 /obj/effect/spawner/lootdrop/roguetown/dungeon/money,
 /obj/effect/spawner/lootdrop/valuable_clutter_spawner,
 /obj/item/clothing/head/roguetown/wizhat,
-C:/Program Files/Git/obj/effect/spawner/lootdrop/staff_spawner,
+/obj/effect/spawner/lootdrop/staff_spawner,
 /turf/open/floor/rogue/blocks,
 /area/rogue/under/cave/kings_tomb)
 "hO" = (
