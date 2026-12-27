@@ -280,8 +280,8 @@ GLOBAL_LIST_INIT(primordial_wounds, init_primordial_wounds())
 	// wounds bad enough to have 0 sleepheal kill way faster than you can sleep them off anyway... for everyone BUT
 	// deathless/deadite-immune players, who also have a good chance of being RRd by them if they die in a random cave
 	// so we let them sleepheal over at most 10 minutes to prevent that kind of softlock (note from kuan: value can be adjusted as you'd please, just chnge w/e is in MINUTES down there)
-	if(!sleep_healing && (HAS_TRAIT(affected, TRAIT_ZOMBIE_IMMUNE) || HAS_TRAIT(affected, TRAIT_DEATHLESS)))
-		sleep_healing = max(0.5, CEILING(whp * (SSmobs.wait / (10 MINUTES)), DAMAGE_PRECISION))
+	if(HAS_TRAIT(affected, TRAIT_ZOMBIE_IMMUNE) || HAS_TRAIT(affected, TRAIT_DEATHLESS))
+		sleep_healing = max(sleep_healing, 0.5, CEILING(whp * (SSmobs.wait / (10 MINUTES)), DAMAGE_PRECISION))
 
 /// Removes this wound from a given, simpler than adding to a bodypart - No extra effects
 /datum/wound/proc/remove_from_mob()
