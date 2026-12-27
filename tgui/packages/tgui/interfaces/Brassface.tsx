@@ -229,7 +229,9 @@ export const Brassface = () => {
               orders={data.smuggling_orders}
               deliveries={data.smuggling_deliveries}
               quietOrders={data.smuggling_quiet_orders}
-              onTake={(index) => act('take_order', { index })}
+              shareMin={data.smuggling_share_min}
+              shareMax={data.smuggling_share_max}
+              onTake={(id, share) => act('take_order', { id, share })}
             />
           )}
           {tab === 'hoard' && canAccessSecrets && (

@@ -213,6 +213,81 @@
 	. = ..()
 	AddComponent(/datum/component/artifact, ARTIFACT_GLOW_GREEN)
 
+/obj/item/reagent_containers/glass/bottle/waterskin/bound/artifact/red
+	name = "waterskin of red"
+	volume = RED_WATERSKIN_VOLUME
+	list_reagents = list(/datum/reagent/medicine/healthpot = RED_WATERSKIN_VOLUME)
+	is_infinite = FALSE
+	sellprice = ARTIFACT_SELLPRICE
+
+/obj/item/reagent_containers/glass/bottle/waterskin/bound/artifact/red/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/artifact, ARTIFACT_GLOW_RED)
+
+/obj/item/reagent_containers/glass/bottle/waterskin/bound/artifact/red/get_mechanics_examine(mob/user)
+	. = ..()
+	. += span_info("It regenerates [RED_WATERSKIN_REFILL] drams of health potion every minute.")
+
+/obj/item/reagent_containers/glass/bottle/waterskin/bound/artifact/red/on_reagent_change(changetype)
+	. = ..()
+	if(reagents.total_volume < volume)
+		addtimer(CALLBACK(src, PROC_REF(regenerate)), RED_WATERSKIN_REFILL_DELAY, TIMER_UNIQUE)
+
+/obj/item/reagent_containers/glass/bottle/waterskin/bound/artifact/red/proc/regenerate()
+	reagents.add_reagent(/datum/reagent/medicine/healthpot, min(RED_WATERSKIN_REFILL, volume - reagents.total_volume))
+
+/obj/item/endless_bandages
+	name = "endless bandages"
+	icon = 'icons/roguetown/items/surgery.dmi'
+	icon_state = "bandageroll2"
+	w_class = WEIGHT_CLASS_SMALL
+	slot_flags = ITEM_SLOT_HIP
+	grid_width = 64
+	grid_height = 32
+	sellprice = ARTIFACT_SELLPRICE
+	var/bandages = ENDLESS_BANDAGES_MAX
+
+/obj/item/endless_bandages/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/artifact, ARTIFACT_GLOW_GREEN)
+
+/obj/item/endless_bandages/examine(mob/user)
+	. = ..()
+	. += span_info("It holds [bandages] of [ENDLESS_BANDAGES_MAX] bandages.")
+
+/obj/item/endless_bandages/get_mechanics_examine(mob/user)
+	. = ..()
+	. += span_info("Use it in hand, or right-click it with a free hand, to take a bandage. A new one grows every minute.")
+
+/obj/item/endless_bandages/attack_self(mob/living/user)
+	. = ..()
+	take_bandage(user)
+
+/obj/item/endless_bandages/attack_right(mob/user)
+	if(item_flags & IN_STORAGE)
+		return
+	take_bandage(user)
+
+/obj/item/endless_bandages/proc/take_bandage(mob/user)
+	if(!bandages)
+		to_chat(user, span_warning("[src] has no bandages left."))
+		return
+	bandages--
+	var/obj/item/natural/cloth/bandage/bandage = new(user.drop_location())
+	bandage.AddComponent(/datum/component/unsellable, "was grown by magick")
+	user.put_in_hands(bandage)
+	update_icon_state()
+	addtimer(CALLBACK(src, PROC_REF(grow_bandage)), ENDLESS_BANDAGES_DELAY, TIMER_UNIQUE)
+
+/obj/item/endless_bandages/proc/grow_bandage()
+	bandages++
+	update_icon_state()
+	if(bandages < ENDLESS_BANDAGES_MAX)
+		addtimer(CALLBACK(src, PROC_REF(grow_bandage)), ENDLESS_BANDAGES_DELAY, TIMER_UNIQUE)
+
+/obj/item/endless_bandages/update_icon_state()
+	icon_state = bandages == ENDLESS_BANDAGES_MAX ? "bandageroll2" : "bandageroll1"
+
 /obj/item/goblin_horn
 	name = "warhorn of the goblin king"
 	desc = "It is unknown whether a goblin king really exists. What is for certain, though, is that blowing this horn will summon goblins from out of nowhere."

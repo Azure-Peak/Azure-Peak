@@ -244,6 +244,8 @@
 		data["smuggling_orders"] = SSBMtreasury.build_smuggling_order_rows()
 		data["smuggling_deliveries"] = SSBMtreasury.get_smuggling_deliveries_today()
 		data["smuggling_quiet_orders"] = SMUGGLING_QUIET_ORDERS_PER_DAY
+		data["smuggling_share_min"] = SMUGGLING_BATHHOUSE_SHARE_MIN
+		data["smuggling_share_max"] = SMUGGLING_BATHHOUSE_SHARE_MAX
 	return data
 
 /obj/structure/roguemachine/bathvend/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
@@ -278,7 +280,7 @@
 			return handle_buy(H, params)
 		if("take_order")
 			if(!is_public && (H.job in profit_id))
-				SSBMtreasury.take_smuggling_order(text2num(params["index"]), H)
+				SSBMtreasury.take_smuggling_order(params["id"], text2num(params["share"]), H)
 			return TRUE
 		if("secrets")
 			return handle_secrets(H, params)
@@ -423,8 +425,7 @@ SUBSYSTEM_DEF(BMtreasury)
 	/// Reverse-chronological ledger of hoard payouts and TREASURE SEEKER consignments.
 	var/list/hoard_log = list()
 	var/list/smuggling_orders = list()
-	var/list/last_smuggled_drugs = list()
-	var/next_smuggling_order = 0
+	var/smuggling_board_day = -1
 	var/smuggling_deliveries = 0
 	var/smuggling_delivery_day = 0
 	var/list/smuggling_letter_regions = list()

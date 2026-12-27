@@ -21,6 +21,10 @@
 		/mob/living/carbon/human/species/orc/npc/marauder = 1,
 		/mob/living/carbon/human/species/orc/npc/archer = 1,
 	)
+	completion_pool = list(
+		/datum/dungeon_loot_batch/global_gear = 3,
+		/obj/item/rogueweapon/woodstaff/implement/grand/artifact = 1,
+	)
 	valuables = list(
 		/obj/effect/spawner/lootdrop/random_gem = 8,
 		/obj/effect/spawner/lootdrop/valuable_clutter_spawner = 6,

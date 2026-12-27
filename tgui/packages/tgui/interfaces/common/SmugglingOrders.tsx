@@ -1,4 +1,5 @@
-import type { CSSProperties } from 'react';
+import { type CSSProperties, useState } from 'react';
+import { NumberInput } from 'tgui-core/components';
 import type { BooleanLike } from 'tgui-core/react';
 
 import {
@@ -10,6 +11,7 @@ import {
 } from './parchment';
 
 export type SmugglingOrder = {
+  id: string;
   goods: { name: string; wanted: number; pay: number }[];
   total_pay: number;
   share: number;
@@ -36,11 +38,69 @@ const numberStyle: CSSProperties = {
   whiteSpace: 'nowrap',
 };
 
+const OrderRow = (props: {
+  order: SmugglingOrder;
+  shareMin: number;
+  shareMax: number;
+  onTake: (id: string, share: number) => void;
+}) => {
+  const { order } = props;
+  const [picked, setPicked] = useState(order.share);
+  const share = order.taken ? order.share : picked;
+  return (
+    <tr>
+      <td style={cellStyle}>
+        {order.goods.map((good) => (
+          <div key={good.name} title={`${good.pay}m each`}>
+            {good.wanted} {good.name}
+          </div>
+        ))}
+      </td>
+      <td style={cellStyle}>{order.region}</td>
+      <td style={{ ...cellStyle, ...numberStyle }}>{order.total_pay}m</td>
+      <td style={{ ...cellStyle, ...numberStyle }}>
+        {order.taken ? (
+          `${share}%`
+        ) : (
+          <NumberInput
+            step={5}
+            minValue={props.shareMin}
+            maxValue={props.shareMax}
+            unit="%"
+            width="55px"
+            value={picked}
+            onChange={setPicked}
+          />
+        )}{' '}
+        ({Math.floor((order.total_pay * share) / 100)}m)
+      </td>
+      <td style={{ ...cellStyle, ...numberStyle }}>
+        {order.taken ? `${order.minutes_left} min` : 'Until dawn'}
+      </td>
+      <td style={{ ...cellStyle, ...numberStyle, paddingRight: 0 }}>
+        {order.taken ? (
+          <span style={{ color: SEAL_AMBER }}>Taken</span>
+        ) : (
+          <button
+            type="button"
+            style={compactButtonStyle({})}
+            onClick={() => props.onTake(order.id, picked)}
+          >
+            Take
+          </button>
+        )}
+      </td>
+    </tr>
+  );
+};
+
 export const SmugglingOrders = (props: {
   orders?: SmugglingOrder[];
   deliveries?: number;
   quietOrders?: number;
-  onTake: (index: number) => void;
+  shareMin?: number;
+  shareMax?: number;
+  onTake: (id: string, share: number) => void;
 }) => {
   const orders = props.orders || [];
   return (
@@ -65,37 +125,14 @@ export const SmugglingOrders = (props: {
             </tr>
           </thead>
           <tbody>
-            {orders.map((order, i) => (
-              <tr key={`${i}-${order.goods.map((good) => good.name).join()}`}>
-                <td style={cellStyle}>
-                  {order.goods.map((good) => (
-                    <div key={good.name} title={`${good.pay}m each`}>
-                      {good.wanted} {good.name}
-                    </div>
-                  ))}
-                </td>
-                <td style={cellStyle}>{order.region}</td>
-                <td style={{ ...cellStyle, ...numberStyle }}>
-                  {order.total_pay}m
-                </td>
-                <td style={{ ...cellStyle, ...numberStyle }}>{order.share}m</td>
-                <td style={{ ...cellStyle, ...numberStyle }}>
-                  {order.minutes_left} min
-                </td>
-                <td style={{ ...cellStyle, ...numberStyle, paddingRight: 0 }}>
-                  {order.taken ? (
-                    <span style={{ color: SEAL_AMBER }}>Taken</span>
-                  ) : (
-                    <button
-                      type="button"
-                      style={compactButtonStyle({})}
-                      onClick={() => props.onTake(i + 1)}
-                    >
-                      Take
-                    </button>
-                  )}
-                </td>
-              </tr>
+            {orders.map((order) => (
+              <OrderRow
+                key={order.id}
+                order={order}
+                shareMin={props.shareMin ?? 0}
+                shareMax={props.shareMax ?? 100}
+                onTake={props.onTake}
+              />
             ))}
           </tbody>
         </table>

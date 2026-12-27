@@ -47,6 +47,8 @@ export type BrassfaceData = {
   smuggling_orders?: SmugglingOrder[];
   smuggling_deliveries?: number;
   smuggling_quiet_orders?: number;
+  smuggling_share_min?: number;
+  smuggling_share_max?: number;
 };
 
 export type ActFn = (action: string, params?: Record<string, unknown>) => void;

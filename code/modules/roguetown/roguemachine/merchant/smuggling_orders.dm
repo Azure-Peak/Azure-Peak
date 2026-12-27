@@ -9,6 +9,7 @@
 	var/expires_at = 0
 	var/taken = FALSE
 	var/settled = FALSE
+	var/bathhouse_share = SMUGGLING_BATHHOUSE_SHARE_DEFAULT
 	var/region
 	var/obj/item/smuggling_order/paper
 	var/obj/structure/flora/roguetree/stump/smuggler/stump
@@ -37,6 +38,9 @@
 	. = 0
 	for(var/path in wanted)
 		. += wanted[path] * get_drug_pay(path)
+
+/datum/smuggling_order/proc/get_bathhouse_pay()
+	return round(get_total_pay() * bathhouse_share / 100)
 
 /datum/smuggling_order/proc/get_minutes_left()
 	return max(0, CEILING((expires_at - world.time) / (1 MINUTES), 1))
@@ -94,7 +98,7 @@
 		record_material_flow(MATERIAL_FLOW_OUT, MATERIAL_SOURCE_BLACK_MARKET, drug.type, 1, 0)
 		qdel(drug)
 	var/total_pay = get_total_pay()
-	var/share = round(total_pay * SMUGGLING_BATHHOUSE_SHARE)
+	var/share = get_bathhouse_pay()
 	SStreasury.mint(SStreasury.bathhouse_fund, share, "Smuggling order", null, LEDGER_BATHHOUSE_MARGIN_IN)
 	SSBMtreasury.add_hoard_log("payout", "Smuggling order", share)
 	settled = TRUE
@@ -150,7 +154,7 @@
 	if(!order)
 		return
 	. += span_info("Deliver [order.describe()] to the marked tree stump in [order.region].")
-	. += span_info("Pays [order.get_total_pay()] mammons. [SMUGGLING_BATHHOUSE_SHARE * 100]% of it goes to the Bathhouse.")
+	. += span_info("Pays [order.get_total_pay()] mammons. [order.bathhouse_share]% of it goes to the Bathhouse.")
 	. += span_info("The stump is [get_stump_direction(user)].")
 	. += span_warning("[order.get_minutes_left()] minutes left.")
 
@@ -233,14 +237,17 @@ GLOBAL_LIST_INIT(smuggling_letter_roles, list(
 
 /datum/controller/subsystem/BMtreasury/proc/tick_smuggling_orders()
 	for(var/datum/smuggling_order/order as anything in smuggling_orders.Copy())
-		if(world.time >= order.expires_at)
+		if(order.taken && world.time >= order.expires_at)
 			close_smuggling_order(order)
-	var/added = 0
-	while(length(smuggling_orders) < SMUGGLING_ORDER_SLOTS && world.time >= next_smuggling_order)
+	if(smuggling_board_day == ECONOMY_DAY)
+		return
+	smuggling_board_day = ECONOMY_DAY
+	for(var/datum/smuggling_order/order as anything in smuggling_orders.Copy())
+		if(!order.taken)
+			close_smuggling_order(order)
+	for(var/i in 1 to SMUGGLING_ORDERS_PER_DAY)
 		add_smuggling_order()
-		added++
-	if(added)
-		send_ooc_note("[added] new smuggling order\s on the BRASSFACE.", job = GLOB.bathhouse_positions)
+	send_ooc_note("[SMUGGLING_ORDERS_PER_DAY] new smuggling orders on the BRASSFACE.", job = GLOB.bathhouse_positions)
 
 /datum/controller/subsystem/BMtreasury/proc/add_smuggling_order()
 	var/list/max_amounts = SMUGGLING_ORDER_MAX_AMOUNTS
@@ -249,46 +256,42 @@ GLOBAL_LIST_INIT(smuggling_letter_roles, list(
 		choices += path
 	var/list/times_wanted = list()
 	for(var/datum/smuggling_order/other as anything in smuggling_orders)
+		if(other.taken)
+			continue
 		for(var/path in other.wanted)
 			times_wanted[path]++
 			if(times_wanted[path] >= SMUGGLING_ORDERS_PER_DRUG)
 				choices -= path
 	var/datum/smuggling_order/order = new
-	var/list/fresh_choices = choices - last_smuggled_drugs
 	for(var/i in 1 to SMUGGLING_ORDER_GOODS)
-		var/path = pick(length(fresh_choices) ? fresh_choices : choices)
+		var/path = pick(choices)
 		choices -= path
-		fresh_choices.Cut()
 		var/max_amount = max_amounts[path]
 		order.wanted[path] = rand(CEILING(max_amount / 2, 1), max_amount)
 	order.roll_region()
-	order.expires_at = world.time + SMUGGLING_ORDER_DURATION
 	smuggling_orders += order
 
 /datum/controller/subsystem/BMtreasury/proc/close_smuggling_order(datum/smuggling_order/order)
 	if(order.taken && !order.settled)
 		record_round_statistic(STATS_SMUGGLING_ORDERS_FAILED)
-	last_smuggled_drugs = order.wanted.Copy()
 	smuggling_orders -= order
-	next_smuggling_order = world.time + SMUGGLING_ORDER_COOLDOWN
 	qdel(order)
 
-/datum/controller/subsystem/BMtreasury/proc/take_smuggling_order(index, mob/living/user)
-	if(index < 1 || index > length(smuggling_orders))
-		return
-	var/datum/smuggling_order/order = smuggling_orders[index]
-	if(order.paper)
+/datum/controller/subsystem/BMtreasury/proc/take_smuggling_order(id, share, mob/living/user)
+	var/datum/smuggling_order/order = locate(id) in smuggling_orders
+	if(!order || order.taken || !isnum(share))
 		return
 	if(!order.place_stump())
 		to_chat(user, span_warning("There is nowhere to deliver this order."))
 		return
 	order.taken = TRUE
+	order.bathhouse_share = clamp(round(share), SMUGGLING_BATHHOUSE_SHARE_MIN, SMUGGLING_BATHHOUSE_SHARE_MAX)
 	record_round_statistic(STATS_SMUGGLING_ORDERS_TAKEN)
 	order.expires_at = world.time + SMUGGLING_ORDER_RUN_DURATION
 	order.paper = new(get_turf(user))
 	order.paper.order = order
 	user.put_in_hands(order.paper)
-	log_game("[key_name(user)] took a smuggling order of [order.describe()] to [order.region].")
+	log_game("[key_name(user)] took a smuggling order of [order.describe()] to [order.region] with a [order.bathhouse_share]% Bathhouse share.")
 
 /datum/controller/subsystem/BMtreasury/proc/build_smuggling_order_rows()
 	var/list/rows = list()
@@ -300,13 +303,13 @@ GLOBAL_LIST_INIT(smuggling_letter_roles, list(
 				"wanted" = order.wanted[path],
 				"pay" = order.get_drug_pay(path),
 			))
-		var/total_pay = order.get_total_pay()
 		rows += list(list(
+			"id" = REF(order),
 			"goods" = goods,
-			"total_pay" = total_pay,
-			"share" = round(total_pay * SMUGGLING_BATHHOUSE_SHARE),
+			"total_pay" = order.get_total_pay(),
+			"share" = order.bathhouse_share,
 			"region" = order.region,
-			"taken" = order.paper ? TRUE : FALSE,
+			"taken" = order.taken,
 			"minutes_left" = order.get_minutes_left(),
 		))
 	return rows

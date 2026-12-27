@@ -273,6 +273,30 @@
 	. = ..()
 	AddComponent(/datum/component/artifact)
 
+/obj/item/gun/ballistic/revolver/grenadelauncher/bow/recurve/artifact
+	name = "eariiman's bow"
+	desc = "A bow forged by an exceptional Earii bowyer. It seems to be made from parts taken from a white stag, and is exceptionally powerful and accurate."
+	damfactor = 1 + ARTIFACT_DAMFACTOR
+	accfactor = 1 + ARTIFACT_ACCFACTOR
+	sellprice = ARTIFACT_SELLPRICE
+
+/obj/item/gun/ballistic/revolver/grenadelauncher/bow/recurve/artifact/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/artifact)
+
+/obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/heavy/artifact
+	name = "siegebreaker"
+	desc = "A very sturdy, reinforced siege bow."
+	damfactor = 1 + ARTIFACT_DAMFACTOR
+	accfactor = 0.5 + ARTIFACT_ACCFACTOR
+	max_integrity = 150 + ARTIFACT_2H_INTEGRITY
+	smeltresult = null
+	sellprice = ARTIFACT_SELLPRICE
+
+/obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/heavy/artifact/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/artifact)
+
 /obj/item/gun/ballistic/revolver/grenadelauncher/sling/artifact
 	name = "sling of the shepherd"
 	desc = "An enchanted sling that looks like it is made of ordinary fabric, but imparts additional speed and magickal accuracy to projectiles it shoots."

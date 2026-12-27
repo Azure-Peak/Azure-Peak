@@ -73,6 +73,7 @@
 	name = "Arena of the Sinistar"
 	icon_state = "under"
 	first_time_text = "ARENA OF THE SINISTAR"
+	deathsight_message = "a roaring applause, the scent of blood in the air"
 	droning_sound = 'sound/music/area/dungeon2.ogg'
 	droning_sound_dusk = null
 	droning_sound_night = null
@@ -84,6 +85,7 @@
 	loot_budget = LOOT_BUDGET_BESIEGED_CASTLE
 	icon_state = "under"
 	first_time_text = "BESIEGED CASTLE"
+	deathsight_message = "a fortress where the forces of Z and G clash"
 	droning_sound = 'sound/music/area/dungeon2.ogg'
 	droning_sound_dusk = null
 	droning_sound_night = null

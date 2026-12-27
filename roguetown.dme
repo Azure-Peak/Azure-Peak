@@ -2113,6 +2113,7 @@
 #include "code\modules\dungeons\tarichea_manor.dm"
 #include "code\modules\dungeons\rewards\armor.dm"
 #include "code\modules\dungeons\rewards\artifact.dm"
+#include "code\modules\dungeons\rewards\enchantments.dm"
 #include "code\modules\dungeons\rewards\global_loot.dm"
 #include "code\modules\dungeons\rewards\prosthetics.dm"
 #include "code\modules\dungeons\rewards\returning_weapon.dm"

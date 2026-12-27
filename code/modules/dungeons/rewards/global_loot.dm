@@ -7,6 +7,8 @@ GLOBAL_LIST_INIT(dungeon_global_utilities, list(
 	/obj/item/reagent_containers/glass/bottle/waterskin/bound/artifact/first_warden = 1,
 	/obj/item/reagent_containers/glass/bottle/waterskin/bound/artifact/drunkard = 1,
 	/obj/item/reagent_containers/glass/bottle/waterskin/bound/artifact/tea_master = 1,
+	/obj/item/reagent_containers/glass/bottle/waterskin/bound/artifact/red = 1,
+	/obj/item/endless_bandages = 1,
 	/obj/item/reagent_containers/glass/bucket/artifact = 1,
 	/obj/item/natural/restoring_whetstone = 1,
 	/obj/item/fishing/bait/artifact = 1,
@@ -17,6 +19,7 @@ GLOBAL_LIST_INIT(dungeon_global_utilities, list(
 	/obj/item/storage/backpack/rogue/backpack/artifact = 1,
 	/obj/item/storage/backpack/rogue/satchel/artifact = 1,
 	/datum/dungeon_loot_batch/tinctures = 1,
+	/datum/dungeon_loot_batch/dendor_tinctures = 1,
 ))
 
 GLOBAL_LIST_INIT(dungeon_global_gear, list(
@@ -39,6 +42,8 @@ GLOBAL_LIST_INIT(dungeon_global_gear, list(
 	/obj/item/rogueweapon/huntingknife/idagger/steel/parrying/artifact = 1,
 	/obj/item/rogueweapon/mace/warhammer/steel/artifact = 1,
 	/obj/item/gun/ballistic/revolver/grenadelauncher/bow/longbow/artifact = 1,
+	/obj/item/gun/ballistic/revolver/grenadelauncher/bow/recurve/artifact = 1,
+	/obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/heavy/artifact = 1,
 	/obj/item/gun/ballistic/revolver/grenadelauncher/sling/artifact = 1,
 	/obj/item/clothing/suit/roguetown/armor/leather/heavy/coat/artifact = 1,
 	/obj/item/clothing/head/roguetown/headband/monk/artifact = 1,
@@ -99,6 +104,15 @@ GLOBAL_LIST_INIT(dungeon_bonus_loot, list(
 		/obj/item/enchantmentscroll/superior/lockpicking = 1,
 		/obj/item/enchantmentscroll/superior/smithing = 1,
 		/obj/item/enchantmentscroll/implement/grand = 1,
+		/obj/item/enchantmentscroll/dungeon/sure_footing = 1,
+		/obj/item/enchantmentscroll/dungeon/webwalking = 1,
+	)
+
+/datum/dungeon_loot_batch/dendor_tinctures
+	amount = DUNGEON_DENDOR_TINCTURE_BATCH
+	allow_repeats = TRUE
+	loot = list(
+		/obj/item/enchantmentscroll/dungeon/dendor = 1,
 	)
 
 /datum/dungeon_loot_batch/reiver_slurbows
@@ -107,6 +121,10 @@ GLOBAL_LIST_INIT(dungeon_bonus_loot, list(
 	loot = list(
 		/obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/slurbow/artifact = 1,
 	)
+
+/datum/dungeon_loot_batch/global_gear/New()
+	. = ..()
+	loot = GLOB.dungeon_global_gear.Copy()
 
 /datum/dungeon_loot_batch/magic_ring
 	loot = list(
@@ -165,6 +183,8 @@ GLOBAL_LIST_INIT(dungeon_bonus_loot, list(
 		/obj/item/reagent_containers/glass/bottle/waterskin/bound/artifact/first_warden = 1,
 		/obj/item/reagent_containers/glass/bottle/waterskin/bound/artifact/drunkard = 1,
 		/obj/item/reagent_containers/glass/bottle/waterskin/bound/artifact/tea_master = 1,
+		/obj/item/reagent_containers/glass/bottle/waterskin/bound/artifact/red = 1,
+		/obj/item/endless_bandages = 1,
 		/obj/item/reagent_containers/glass/bucket/artifact = 1,
 		/obj/item/natural/restoring_whetstone = 1,
 		/obj/item/fishing/bait/artifact = 1,
@@ -198,6 +218,8 @@ GLOBAL_LIST_INIT(dungeon_bonus_loot, list(
 		/obj/item/rogueweapon/huntingknife/idagger/steel/parrying/artifact = 1,
 		/obj/item/rogueweapon/mace/warhammer/steel/artifact = 1,
 		/obj/item/gun/ballistic/revolver/grenadelauncher/bow/longbow/artifact = 1,
+		/obj/item/gun/ballistic/revolver/grenadelauncher/bow/recurve/artifact = 1,
+		/obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/heavy/artifact = 1,
 		/obj/item/gun/ballistic/revolver/grenadelauncher/sling/artifact = 1,
 	)
 
