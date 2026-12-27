@@ -978,7 +978,7 @@
 /turf/open/floor/rogue/carpet/lord/left,
 /area/rogue/under/cave/besieged_castle)
 "eb" = (
-/obj/structure/gate{
+/obj/structure/gate/boss{
 	gid = "FireGate3";
 	redstone_id = "FireGate3"
 	},
@@ -1271,7 +1271,7 @@
 /turf/open/floor/rogue/naturalstone,
 /area/rogue/under/cave/besieged_castle)
 "ff" = (
-/obj/structure/winch{
+/obj/structure/winch/boss{
 	gid = "FireGate3";
 	redstone_id = "FireGate3"
 	},
@@ -3459,6 +3459,26 @@
 /obj/machinery/light/rogue/candle/blue,
 /turf/closed/mineral/rogue/bedrock,
 /area/rogue/under/cave/besieged_castle)
+"pd" = (
+/obj/effect/landmark/dungeon_guard/boss_fight/extra_boss,
+/turf/open/floor/rogue/carpet/lord/left,
+/area/rogue/under/cave/besieged_castle)
+"sW" = (
+/obj/effect/landmark/dungeon_guard/boss_fight,
+/turf/open/floor/rogue/churchmarble,
+/area/rogue/under/cave/besieged_castle)
+"JW" = (
+/obj/effect/landmark/dungeon_guard/boss_fight/extra_boss,
+/turf/open/floor/rogue/carpet/lord/right,
+/area/rogue/under/cave/besieged_castle)
+"RZ" = (
+/obj/effect/landmark/dungeon_guard/boss_fight,
+/turf/open/floor/rogue/carpet/lord/right,
+/area/rogue/under/cave/besieged_castle)
+"Ze" = (
+/obj/effect/landmark/dungeon_guard/boss_fight,
+/turf/open/floor/rogue/carpet/lord/left,
+/area/rogue/under/cave/besieged_castle)
 
 (1,1,1) = {"
 aa
@@ -4986,7 +5006,7 @@ an
 di
 cP
 cP
-cP
+sW
 dj
 cP
 dk
@@ -5130,7 +5150,7 @@ dy
 cP
 an
 dz
-cP
+sW
 an
 dz
 cP
@@ -5269,12 +5289,12 @@ dX
 dX
 dY
 dZ
-dZ
+pd
 dZ
 ea
+Ze
 dZ
-dZ
-dZ
+Ze
 dZ
 dZ
 dZ
@@ -5413,12 +5433,12 @@ dX
 dX
 dX
 eH
-eH
+JW
 eH
 eI
+RZ
 eH
-eH
-eH
+RZ
 eH
 eH
 eH
@@ -5562,7 +5582,7 @@ dy
 cP
 an
 dz
-cP
+sW
 an
 dz
 cP
@@ -5706,7 +5726,7 @@ an
 fr
 cP
 cP
-cP
+sW
 dj
 cP
 dk

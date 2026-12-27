@@ -2105,6 +2105,7 @@
 #include "code\modules\dungeons\goblin_fort.dm"
 #include "code\modules\dungeons\gundu_zirak.dm"
 #include "code\modules\dungeons\manor.dm"
+#include "code\modules\dungeons\necran_labyrinth.dm"
 #include "code\modules\dungeons\old_temple.dm"
 #include "code\modules\dungeons\orc_arena.dm"
 #include "code\modules\dungeons\orc_stronghold.dm"

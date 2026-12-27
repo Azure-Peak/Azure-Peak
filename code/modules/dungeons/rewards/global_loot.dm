@@ -212,6 +212,33 @@ GLOBAL_LIST_INIT(dungeon_bonus_loot, list(
 		/obj/item/ingot/silver = 1,
 	)
 
+/obj/effect/spawner/lootdrop/crypt_treasure_spawner
+	name = "crypt treasure spawner"
+	icon_state = "material"
+	loot_value = LOOT_VALUE_CRYPT_TREASURE
+	loot = list(
+		/obj/item/rogueweapon/shield/tower/metal/gold = 1,
+		/obj/item/rogueweapon/sword/gold = 2,
+		/obj/item/roguestatue/blacksteel = 2,
+		/obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/heavy/paalloy = 2,
+	)
+
+/obj/effect/spawner/lootdrop/crypt_relic_spawner
+	name = "crypt relic spawner"
+	icon_state = "material"
+	loot_value = LOOT_VALUE_CRYPT_RELIC
+	loot = list(
+		/obj/item/rogueweapon/shovel/silver = 1,
+		/obj/item/clothing/neck/roguetown/psicross/silver/necra = 1,
+		/obj/item/roguestatue/silver = 1,
+		/obj/item/roguestatue/gold = 1,
+		/obj/item/reagent_containers/glass/bowl/gold = 1,
+		/obj/item/rogueore/gold = 1,
+		/obj/item/clothing/neck/roguetown/psicross/inhumen/matthios = 1,
+		/obj/item/reagent_containers/glass/cup/golden = 1,
+		/obj/item/quiver/bolt/heavy/paalloy = 1,
+	)
+
 GLOBAL_LIST_INIT(dungeon_valuables, list(
 	/obj/effect/spawner/lootdrop/random_gem = 3,
 	/obj/effect/spawner/lootdrop/valuable_jewelry_spawner = 2,

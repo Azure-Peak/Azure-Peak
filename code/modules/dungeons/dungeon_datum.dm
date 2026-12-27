@@ -37,6 +37,8 @@
 	var/list/chests = list()
 	var/clear_value = 0
 	var/clear_value_max = 0
+	var/artifact_rolls = DUNGEON_ARTIFACT_ROLLS
+	var/min_unique_rolls = DUNGEON_MIN_UNIQUE_ROLLS
 	var/obj/effect/spawner/lootdrop/guaranteed_valuable
 	var/guaranteed_valuable_min = 0
 	var/guaranteed_valuable_max = 0
@@ -421,8 +423,8 @@
 	if(has_faction_reward)
 		global_gear -= faction_pool
 		global_utilities -= faction_pool
-	for(var/i in 1 to 1 + extra_rolls)
-		add_reward(length(faction_pool) ? take_dungeon_loot(faction_pool) : take_global_dungeon_loot(global_gear, global_utilities))
+	for(var/i in 1 to artifact_rolls + extra_rolls)
+		add_reward((i <= min_unique_rolls && length(faction_pool)) ? take_dungeon_loot(faction_pool) : take_global_dungeon_loot(global_gear, global_utilities))
 	if(has_faction_reward && prob(DUNGEON_GLOBAL_LOOT_CHANCE))
 		add_reward(take_global_dungeon_loot(global_gear, global_utilities))
 	if(prob(DUNGEON_BONUS_LOOT_CHANCE))

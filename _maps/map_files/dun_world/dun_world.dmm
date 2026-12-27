@@ -653,6 +653,10 @@
 /obj/machinery/light/rogue/candle/blue/r,
 /turf/open/floor/rogue/cobble/mossy,
 /area/rogue/indoors/cave/southern)
+"afk" = (
+/obj/effect/landmark/dungeon_guard/boss_fight,
+/turf/open/floor/rogue/carpet/lord/center,
+/area/rogue/under/cave/scarymaze)
 "afl" = (
 /obj/structure/closet/crate/chest/inqcrate,
 /turf/open/floor/rogue/herringbone,
@@ -1648,6 +1652,10 @@
 /obj/structure/fluff/railing/corner/north_east,
 /turf/open/transparent/openspace,
 /area/rogue/outdoors/beach/forest/hamlet)
+"aoA" = (
+/obj/effect/landmark/dungeon_guard/boss_fight,
+/turf/open/floor/rogue/carpet/lord/left,
+/area/rogue/under/cave/scarymaze)
 "aoC" = (
 /obj/structure/table/wood/large_table,
 /obj/item/reagent_containers/glass/bottle/rogue/healthpot{
@@ -9839,12 +9847,6 @@
 /obj/structure/fluff/railing/corner/south_west,
 /turf/open/floor/rogue/AzureSand,
 /area/rogue/outdoors/beach)
-"bIz" = (
-/obj/structure/rack/rogue,
-/obj/item/clothing/neck/roguetown/psicross/inhumen/matthios,
-/obj/effect/spawner/lootdrop/elven_equipment_spawner,
-/turf/open/floor/rogue/churchrough,
-/area/rogue/under/cave/scarymaze)
 "bIC" = (
 /obj/structure/fluff/railing/wood,
 /obj/structure/chair/wood/rogue{
@@ -14624,14 +14626,6 @@
 /obj/item/natural/stone,
 /turf/open/floor/rogue/naturalstone,
 /area/rogue/outdoors/beach/north)
-"cyg" = (
-/obj/structure/fluff/walldeco/church/line{
-	dir = 4
-	},
-/obj/structure/rack/rogue,
-/obj/effect/spawner/lootdrop/silver_weapon_spawner,
-/turf/open/floor/rogue/churchmarble,
-/area/rogue/under/cave/scarymaze)
 "cyj" = (
 /obj/structure/far_travel,
 /turf/open/floor/rogue/metal/barograte,
@@ -21013,7 +21007,7 @@
 /turf/open/floor/rogue/ruinedwood/spiral,
 /area/rogue/indoors/town)
 "dBl" = (
-/mob/living/carbon/human/species/human/northern/deranged_knight/matthios,
+/obj/effect/landmark/dungeon_guard/boss_fight/extra_boss,
 /turf/open/floor/rogue/carpet/lord/right,
 /area/rogue/under/cave/scarymaze)
 "dBt" = (
@@ -23607,10 +23601,6 @@
 /area/rogue/indoors/town/tavern)
 "dXO" = (
 /obj/structure/table/church/m,
-/obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/heavy/paalloy{
-	pixel_x = 5;
-	pixel_y = 10
-	},
 /turf/open/floor/rogue/carpet/lord/center,
 /area/rogue/under/cave/scarymaze)
 "dXP" = (
@@ -23750,7 +23740,7 @@
 /obj/structure/stairs/fancy/l{
 	dir = 1
 	},
-/mob/living/carbon/human/species/human/northern/highwayman/dk_goon,
+/obj/effect/landmark/dungeon_guard/boss_fight,
 /turf/open/floor/rogue/carpet/lord/left,
 /area/rogue/under/cave/scarymaze)
 "dZc" = (
@@ -23997,8 +23987,7 @@
 /turf/closed/wall/mineral/rogue/wooddark,
 /area/rogue/outdoors/woods/north)
 "eaY" = (
-/obj/structure/closet/crate/chest/neu_fancy,
-/obj/item/roguestatue/silver,
+/obj/structure/closet/crate/chest/dungeon,
 /turf/open/floor/rogue/churchmarble,
 /area/rogue/under/cave/scarymaze)
 "eaZ" = (
@@ -30857,10 +30846,6 @@
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/indoors/town)
 "fhl" = (
-/obj/item/roguecoin/gold{
-	pixel_x = -6;
-	pixel_y = 5
-	},
 /obj/item/ammo_casing/caseless/rogue/heavy_bolt/paalloy{
 	pixel_x = -19;
 	pixel_y = -3
@@ -31929,11 +31914,6 @@
 /obj/structure/fluff/railing/border,
 /turf/open/floor/rogue/grass,
 /area/rogue/outdoors/woods/southeast)
-"fpE" = (
-/obj/structure/rack/rogue,
-/obj/effect/spawner/lootdrop/heavy_armor_spawner,
-/turf/open/floor/rogue/churchrough,
-/area/rogue/under/cave/scarymaze)
 "fpH" = (
 /obj/effect/decal/cobbleedge{
 	dir = 10;
@@ -37122,13 +37102,6 @@
 	pixel_y = 11
 	},
 /obj/structure/table/wood/poor,
-/obj/item/reagent_containers/glass/cup/golden/small{
-	pixel_x = -8;
-	pixel_y = 16
-	},
-/obj/item/roguecoin/copper/pile{
-	pixel_x = -4
-	},
 /turf/open/floor/rogue/carpet/lord/right,
 /area/rogue/under/cave/scarymaze)
 "gjs" = (
@@ -38559,10 +38532,6 @@
 /turf/closed/wall/mineral/rogue/pipe,
 /area/rogue/outdoors/mountains/decap/stepbelow)
 "gvF" = (
-/obj/item/rogueweapon/shield/tower/metal/gold{
-	pixel_x = 5;
-	pixel_y = 4
-	},
 /obj/structure/table/wood/poor,
 /obj/item/rogueweapon/shovel/small{
 	pixel_x = -7;
@@ -50572,16 +50541,8 @@
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/outdoors/town)
 "iwM" = (
-/obj/item/rogueweapon/shovel/silver{
-	pixel_x = 3;
-	pixel_y = 4
-	},
 /obj/structure/table/wood/poor,
 /obj/machinery/light/rogue/candle/blue/l,
-/obj/item/reagent_containers/glass/bowl/gold{
-	pixel_x = 11;
-	pixel_y = 11
-	},
 /turf/open/floor/rogue/churchrough,
 /area/rogue/under/cave/scarymaze)
 "iwN" = (
@@ -58466,9 +58427,6 @@
 /turf/open/floor/rogue/wood,
 /area/rogue/under/cave/taricheamanor)
 "jNn" = (
-/obj/item/candle/candlestick/gold/single{
-	pixel_x = -8
-	},
 /obj/effect/decal/cleanable/debris/stony,
 /turf/open/floor/rogue/carpet/lord/left,
 /area/rogue/under/cave/scarymaze)
@@ -64021,19 +63979,6 @@
 /obj/structure/flagpole,
 /turf/open/floor/rogue/dirt,
 /area/rogue/outdoors/rtfield)
-"kJC" = (
-/obj/item/roguecoin/gold{
-	pixel_x = 5;
-	pixel_y = 4
-	},
-/obj/item/roguecoin/gold{
-	pixel_x = -8;
-	pixel_y = -6
-	},
-/obj/effect/spawner/lootdrop/valuable_tableware_spawner,
-/mob/living/carbon/human/species/human/northern/highwayman/dk_goon,
-/turf/open/floor/rogue/churchrough,
-/area/rogue/under/cave/scarymaze)
 "kJE" = (
 /obj/structure/closet/crate/chest/crate,
 /obj/item/rogueweapon/mace/wsword,
@@ -66155,14 +66100,6 @@
 "lao" = (
 /obj/structure/table/church/end,
 /obj/machinery/light/rogue/candle/blue,
-/obj/item/roguecoin/gold/pile{
-	pixel_x = 2;
-	pixel_y = 11
-	},
-/obj/item/rogueweapon/sword/gold{
-	pixel_x = -3;
-	pixel_y = 12
-	},
 /turf/open/floor/rogue/carpet/lord/right,
 /area/rogue/under/cave/scarymaze)
 "lap" = (
@@ -67670,10 +67607,7 @@
 /turf/open/floor/rogue/cobble,
 /area/rogue/under/town/sewer)
 "lmJ" = (
-/obj/item/roguecoin/gold{
-	pixel_x = 5;
-	pixel_y = 5
-	},
+/obj/effect/landmark/dungeon_guard/boss_fight,
 /turf/open/floor/rogue/carpet/lord/right,
 /area/rogue/under/cave/scarymaze)
 "lmL" = (
@@ -68197,7 +68131,7 @@
 /obj/structure/stairs/fancy/r{
 	dir = 1
 	},
-/mob/living/carbon/human/species/human/northern/highwayman/dk_goon,
+/obj/effect/landmark/dungeon_guard/boss_fight,
 /turf/open/floor/rogue/carpet/lord/right,
 /area/rogue/under/cave/scarymaze)
 "lrj" = (
@@ -68272,9 +68206,6 @@
 /obj/item/reagent_containers/glass/bottle/rogue/strongpoison{
 	pixel_x = -4;
 	pixel_y = 7
-	},
-/obj/item/rogueore/gold{
-	pixel_x = 8
 	},
 /turf/open/floor/rogue/churchmarble,
 /area/rogue/under/cave/scarymaze)
@@ -85219,10 +85150,6 @@
 /turf/open/floor/rogue/wood,
 /area/rogue/indoors/town/magician)
 "oiv" = (
-/obj/item/roguecoin/gold{
-	pixel_x = 17;
-	pixel_y = 8
-	},
 /obj/item/rogueweapon/pick/stone{
 	pixel_x = 7;
 	pixel_y = -13
@@ -86722,9 +86649,7 @@
 /obj/structure/fluff/walldeco/church/line{
 	dir = 4
 	},
-/obj/structure/closet/crate/chest/neu_fancy,
-/obj/effect/spawner/lootdrop/general_loot_hi,
-/obj/effect/spawner/lootdrop/general_loot_hi,
+/obj/structure/closet/crate/chest/dungeon,
 /turf/open/floor/rogue/churchmarble,
 /area/rogue/under/cave/scarymaze)
 "ovt" = (
@@ -88013,19 +87938,6 @@
 /area/rogue/druidsgrove)
 "oFE" = (
 /obj/structure/table/wood/poor,
-/obj/effect/spawner/lootdrop/valuable_tableware_spawner,
-/obj/item/candle/candlestick/silver/single{
-	pixel_x = -9;
-	pixel_y = 24
-	},
-/obj/item/reagent_containers/glass/cup/golden{
-	pixel_x = 11;
-	pixel_y = 20
-	},
-/obj/item/roguecoin/copper/pile{
-	pixel_x = 6;
-	pixel_y = 6
-	},
 /turf/open/floor/rogue/churchrough,
 /area/rogue/under/cave/scarymaze)
 "oFI" = (
@@ -88536,22 +88448,6 @@
 /obj/item/rogueweapon/huntingknife/stoneknife,
 /turf/open/floor/rogue/naturalstone,
 /area/rogue/outdoors/mountains/decap/gunduzirak)
-"oJC" = (
-/obj/structure/table/wood/poor,
-/obj/item/candle/candlestick/gold{
-	pixel_x = 8;
-	pixel_y = 5
-	},
-/obj/item/roguecoin/copper/pile{
-	pixel_x = -10;
-	pixel_y = 9
-	},
-/obj/item/roguestatue/blacksteel{
-	pixel_x = -7;
-	pixel_y = -1
-	},
-/turf/open/floor/rogue/churchrough,
-/area/rogue/under/cave/scarymaze)
 "oJH" = (
 /obj/effect/particle_effect/smoke{
 	lifetime = 144000;
@@ -93317,15 +93213,7 @@
 /turf/open/water/pond,
 /area/rogue/outdoors/town)
 "pyM" = (
-/obj/item/roguecoin/gold{
-	pixel_x = -5;
-	pixel_y = 11
-	},
-/obj/item/roguecoin/silver{
-	pixel_x = 9;
-	pixel_y = -3
-	},
-/mob/living/carbon/human/species/human/northern/highwayman/dk_goon,
+/obj/effect/landmark/dungeon_guard/boss_fight,
 /turf/open/floor/rogue/churchrough,
 /area/rogue/under/cave/scarymaze)
 "pyT" = (
@@ -95960,7 +95848,7 @@
 /turf/closed/mineral/random/rogue,
 /area/rogue/outdoors/rtfield)
 "pSo" = (
-/mob/living/carbon/human/species/human/northern/deranged_knight/matthios,
+/obj/effect/landmark/dungeon_guard/boss_fight/extra_boss,
 /turf/open/floor/rogue/carpet/lord/left,
 /area/rogue/under/cave/scarymaze)
 "pSr" = (
@@ -102333,13 +102221,6 @@
 	},
 /turf/open/floor/rogue/churchrough,
 /area/rogue/indoors/inq/basement)
-"qWg" = (
-/obj/item/candle/silver{
-	pixel_x = -5;
-	pixel_y = 11
-	},
-/turf/open/floor/rogue/carpet/lord/left,
-/area/rogue/under/cave/scarymaze)
 "qWj" = (
 /obj/structure/fluff/railing/wood,
 /turf/open/floor/rogue/dirt/road,
@@ -104260,7 +104141,7 @@
 /turf/open/floor/rogue/concrete,
 /area/rogue/indoors/town/pestra_sanctum)
 "rne" = (
-/mob/living/carbon/human/species/human/northern/deranged_knight/matthios,
+/obj/effect/landmark/dungeon_boss,
 /turf/open/floor/rogue/carpet/lord/center,
 /area/rogue/under/cave/scarymaze)
 "rnf" = (
@@ -106792,7 +106673,7 @@
 /turf/open/floor/rogue/woodturned,
 /area/rogue/indoors/town/bath)
 "rIA" = (
-/obj/structure/winch{
+/obj/structure/winch/boss{
 	name = "Ducal Crypt Entrance";
 	redstone_id = "ducalcrypt";
 	gid = "ducalcrypt"
@@ -106993,12 +106874,6 @@
 /obj/structure/fluff/railing/border/west,
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/under/cave/licharena)
-"rKg" = (
-/obj/structure/table/finestone,
-/obj/machinery/light/rogue/candle/floorcandle,
-/obj/effect/spawner/lootdrop/component_spawner/tier_3,
-/turf/open/floor/rogue/dirt,
-/area/rogue/under/cave/scarymaze)
 "rKh" = (
 /turf/open/floor/rogue/rooftop/green,
 /area/rogue/under/underdark)
@@ -107855,8 +107730,6 @@
 /area/rogue/outdoors/mountains)
 "rQH" = (
 /obj/structure/rack/rogue,
-/obj/effect/spawner/lootdrop/valuable_clutter_spawner,
-/obj/effect/spawner/lootdrop/helmet_spawner,
 /turf/open/floor/rogue/churchmarble,
 /area/rogue/under/cave/scarymaze)
 "rQI" = (
@@ -118140,7 +118013,6 @@
 	dir = 4
 	},
 /obj/structure/rack/rogue,
-/obj/effect/spawner/lootdrop/heavy_armor_spawner,
 /turf/open/floor/rogue/churchmarble,
 /area/rogue/under/cave/scarymaze)
 "tyS" = (
@@ -118200,20 +118072,6 @@
 	},
 /turf/open/floor/rogue/cobble,
 /area/rogue/under/cave/his_vault)
-"tzf" = (
-/obj/structure/table/wood/poor,
-/obj/item/clothing/neck/roguetown/psicross/silver/necra{
-	pixel_x = -5;
-	pixel_y = 15
-	},
-/obj/item/roguecoin/gold/pile{
-	pixel_x = 8
-	},
-/obj/item/reagent_containers/glass/cup/golden{
-	pixel_x = -8
-	},
-/turf/open/floor/rogue/churchrough,
-/area/rogue/under/cave/scarymaze)
 "tzg" = (
 /obj/item/rogueweapon/shovel,
 /obj/structure/closet/dirthole/grave,
@@ -120593,13 +120451,6 @@
 /obj/effect/landmark/dungeon_guard/boss_fight,
 /turf/open/floor/carpet/red,
 /area/rogue/under/cave/taricheamanor)
-"tUc" = (
-/obj/item/roguecoin/silver{
-	pixel_x = 6;
-	pixel_y = 8
-	},
-/turf/open/floor/rogue/carpet/lord/left,
-/area/rogue/under/cave/scarymaze)
 "tUf" = (
 /obj/structure/fluff/railing/border/west,
 /turf/open/floor/rogue/blocks/stonered,
@@ -120758,13 +120609,6 @@
 /obj/structure/hotspring/border/three,
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/outdoors/rtfield/abandonedhotsprings)
-"tVy" = (
-/obj/item/roguecoin/silver{
-	pixel_x = -5;
-	pixel_y = 7
-	},
-/turf/open/floor/rogue/carpet/lord/center,
-/area/rogue/under/cave/scarymaze)
 "tVz" = (
 /obj/machinery/light/rogue/torchholder{
 	dir = 4
@@ -123321,19 +123165,7 @@
 /area/rogue/outdoors/beach)
 "urL" = (
 /obj/structure/table/church,
-/obj/item/quiver/bolt/heavy/paalloy{
-	pixel_x = 27;
-	pixel_y = 10
-	},
 /obj/machinery/light/rogue/candle/blue,
-/obj/item/roguestatue/gold{
-	pixel_x = -7;
-	pixel_y = 14
-	},
-/obj/item/candle/candlestick/gold/lit{
-	pixel_x = 12;
-	pixel_y = 13
-	},
 /turf/open/floor/rogue/carpet/lord/left,
 /area/rogue/under/cave/scarymaze)
 "urN" = (
@@ -126318,7 +126150,7 @@
 /turf/open/floor/carpet/purple,
 /area/rogue/indoors/town/magician)
 "uSD" = (
-/obj/structure/gate{
+/obj/structure/gate/boss{
 	name = "Ducal Crypt";
 	redstone_id = "ducalcrypt";
 	gid = "ducalcrypt"
@@ -127597,14 +127429,6 @@
 /obj/item/reagent_containers/glass/bottle/rogue/strong_antidote{
 	pixel_x = -4;
 	pixel_y = 7
-	},
-/obj/item/rogueore/gold{
-	pixel_x = 7;
-	pixel_y = -1
-	},
-/obj/item/rogueore/gold{
-	pixel_x = 7;
-	pixel_y = 9
 	},
 /turf/open/floor/rogue/churchmarble,
 /area/rogue/under/cave/scarymaze)
@@ -131651,11 +131475,10 @@
 /turf/open/floor/rogue/concrete,
 /area/rogue/indoors/town/physician)
 "vNl" = (
+/obj/structure/closet/crate/chest/dungeon,
 /obj/structure/fluff/walldeco/church/line{
 	dir = 8
 	},
-/obj/structure/closet/crate/chest/neu_fancy,
-/obj/effect/spawner/lootdrop/general_loot_hi/x3,
 /turf/open/floor/rogue/churchmarble,
 /area/rogue/under/cave/scarymaze)
 "vNn" = (
@@ -132116,11 +131939,6 @@
 	},
 /turf/open/floor/rogue/dirt,
 /area/rogue/outdoors/mountains/decap)
-"vRu" = (
-/obj/structure/rack/rogue,
-/obj/effect/spawner/lootdrop/valuable_tableware_spawner,
-/turf/open/floor/rogue/churchmarble,
-/area/rogue/under/cave/scarymaze)
 "vRw" = (
 /obj/structure/fluff/railing/corner/north_east,
 /turf/open/transparent/openspace,
@@ -137829,7 +137647,6 @@
 	dir = 8
 	},
 /obj/structure/rack/rogue/shelf/biggest,
-/obj/effect/spawner/lootdrop/roguetown/dungeon/spells,
 /turf/open/floor/rogue/churchmarble,
 /area/rogue/under/cave/scarymaze)
 "wOt" = (
@@ -145059,14 +144876,6 @@
 	},
 /turf/open/floor/rogue/ruinedwood/spiral,
 /area/rogue/under/cave/mazedungeon)
-"xZp" = (
-/obj/structure/winch{
-	name = "Exit Winch";
-	redstone_id = "cryptexit";
-	gid = "cryptexit"
-	},
-/turf/open/floor/rogue/churchrough,
-/area/rogue/under/cave/scarymaze)
 "xZu" = (
 /obj/structure/fluff/railing/border/east,
 /turf/open/transparent/openspace,
@@ -409441,7 +409250,7 @@ vUn
 mnW
 tiX
 cnq
-rKg
+vUn
 uhV
 tiX
 roX
@@ -411244,11 +411053,11 @@ gsm
 wHi
 ijG
 gWc
-bIz
+pZS
 pyM
-oJC
+oFE
 iwM
-tzf
+oFE
 iFR
 pOg
 ijG
@@ -411698,10 +411507,10 @@ tiX
 urL
 pSo
 dYW
+aoA
 rJl
-qWg
-tUc
 rJl
+aoA
 jNn
 uSD
 rAP
@@ -412150,8 +411959,8 @@ tiX
 dXO
 rne
 mCP
-tVy
 iHJ
+afk
 qad
 oiv
 fhl
@@ -413052,9 +412861,9 @@ gsm
 wHi
 ijG
 gWc
-xZp
-kJC
-fpE
+hBk
+pyM
+pZS
 iGo
 eUl
 hBk
@@ -413958,7 +413767,7 @@ wHi
 tiX
 gvF
 iOG
-vRu
+rQH
 tiX
 eaY
 iOG
@@ -414410,7 +414219,7 @@ wHi
 tiX
 ovp
 wPY
-cyg
+tyP
 tiX
 tyP
 wPY
