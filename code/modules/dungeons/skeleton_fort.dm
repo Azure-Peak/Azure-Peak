@@ -33,6 +33,11 @@
 		/mob/living/carbon/human/species/skeleton/npc/bogguard = 3,
 		/mob/living/carbon/human/species/skeleton/npc/bogguard/archer = 1,
 	)
+	guard_types = list(
+		/mob/living/carbon/human/species/skeleton/npc/bogguard/master = 2,
+		/mob/living/carbon/human/species/skeleton/npc/bogguard = 1,
+		/mob/living/carbon/human/species/skeleton/npc/bogguard/archer = 1,
+	)
 	elite_types = list(
 		/mob/living/carbon/human/species/skeleton/npc/bogguard/master = 3,
 		/mob/living/simple_animal/hostile/retaliate/rogue/troll/undead = 1,
