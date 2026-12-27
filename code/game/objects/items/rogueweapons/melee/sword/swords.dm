@@ -1017,6 +1017,7 @@
 	force = 25
 	smeltresult = null
 	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_RED
 	max_integrity = 300
 	max_blade_int = 300
 	wdefense = 8

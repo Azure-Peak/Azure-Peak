@@ -6,6 +6,7 @@
 	max_blade_int = 400
 	smeltresult = null
 	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_RED
 
 /obj/item/rogueweapon/stoneaxe/battle/artifact/ComponentInitialize()
 	. = ..()
@@ -20,6 +21,7 @@
 	max_integrity = 800
 	smeltresult = null
 	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_ORANGE
 
 /obj/item/rogueweapon/pick/militia/steel/warpick/artifact/ComponentInitialize()
 	. = ..()
@@ -31,6 +33,7 @@
 	max_integrity = 450
 	smeltresult = null
 	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_GOLD
 
 /obj/item/rogueweapon/shield/tower/metal/dwarf/artifact/ComponentInitialize()
 	. = ..()
@@ -38,24 +41,27 @@
 
 /obj/item/rogueweapon/stoneaxe/battle/ice/artifact
 	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_BLUE
 
 /obj/item/rogueweapon/stoneaxe/battle/ice/artifact/ComponentInitialize()
 	. = ..()
-	AddComponent(/datum/component/artifact, ARTIFACT_GLOW_BLUE)
+	AddComponent(/datum/component/artifact)
 
 /obj/item/rogueweapon/huntingknife/idagger/steel/fire/artifact
 	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_RED
 
 /obj/item/rogueweapon/huntingknife/idagger/steel/fire/artifact/ComponentInitialize()
 	. = ..()
-	AddComponent(/datum/component/artifact, ARTIFACT_GLOW_RED)
+	AddComponent(/datum/component/artifact)
 
 /obj/item/rogueweapon/sword/sabre/bane/artifact
 	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_GREEN
 
 /obj/item/rogueweapon/sword/sabre/bane/artifact/ComponentInitialize()
 	. = ..()
-	AddComponent(/datum/component/artifact, ARTIFACT_GLOW_GREEN)
+	AddComponent(/datum/component/artifact)
 
 /obj/item/rogueweapon/sword/artifact
 	name = "arming sword of the shieldward"
@@ -66,6 +72,7 @@
 	wdefense = 4 + ARTIFACT_WDEF
 	smeltresult = null
 	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_BLUE
 
 /obj/item/rogueweapon/sword/artifact/ComponentInitialize()
 	. = ..()
@@ -80,6 +87,7 @@
 	wdefense = 7 + ARTIFACT_WDEF
 	smeltresult = null
 	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_TEAL
 
 /obj/item/rogueweapon/sword/sabre/artifact/ComponentInitialize()
 	. = ..()
@@ -94,6 +102,7 @@
 	wdefense = 6 + ARTIFACT_WDEF
 	smeltresult = null
 	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_ORANGE
 
 /obj/item/rogueweapon/sword/sabre/shamshir/artifact/ComponentInitialize()
 	. = ..()
@@ -108,6 +117,7 @@
 	wdefense = 8
 	smeltresult = null
 	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_SILVER
 
 /obj/item/rogueweapon/sword/rapier/artifact/ComponentInitialize()
 	. = ..()
@@ -122,6 +132,7 @@
 	wdefense = 3 + ARTIFACT_WDEF
 	smeltresult = null
 	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_PINK
 
 /obj/item/rogueweapon/huntingknife/idagger/steel/artifact/ComponentInitialize()
 	. = ..()
@@ -134,6 +145,7 @@
 	wdefense = 9 + ARTIFACT_WDEF
 	smeltresult = null
 	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_BLUE
 
 /obj/item/rogueweapon/huntingknife/idagger/steel/parrying/artifact/ComponentInitialize()
 	. = ..()
@@ -148,6 +160,7 @@
 	wdefense = 4 + ARTIFACT_WDEF
 	smeltresult = null
 	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_SILVER
 
 /obj/item/rogueweapon/mace/warhammer/steel/artifact/ComponentInitialize()
 	. = ..()

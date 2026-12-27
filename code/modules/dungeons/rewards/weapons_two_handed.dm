@@ -17,6 +17,7 @@
 	max_integrity = 400
 	smeltresult = null
 	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_GREEN
 
 /obj/item/rogueweapon/mace/goden/artifact/ComponentInitialize()
 	. = ..()
@@ -40,6 +41,7 @@
 	wdefense = 3 + ARTIFACT_WDEF
 	smeltresult = null
 	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_ORANGE
 
 /obj/item/rogueweapon/greataxe/steel/doublehead/artifact/ComponentInitialize()
 	. = ..()
@@ -62,6 +64,7 @@
 	max_integrity = 500
 	smeltresult = null
 	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_RED
 
 /obj/item/rogueweapon/mace/goden/steel/artifact/ComponentInitialize()
 	. = ..()
@@ -85,6 +88,7 @@
 	max_integrity = 900
 	smeltresult = null
 	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_GOLD
 
 /obj/item/rogueweapon/mace/maul/grand/artifact/ComponentInitialize()
 	. = ..()
@@ -99,6 +103,7 @@
 	wdefense = 4 + ARTIFACT_WDEF
 	smeltresult = null
 	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_PURPLE
 
 /obj/item/rogueweapon/stoneaxe/battle/hornwulf/artifact/ComponentInitialize()
 	. = ..()
@@ -112,10 +117,11 @@
 	gripped_intents = list(/datum/intent/spear/bash/ranged/quarterstaff, /datum/intent/spear/thrust/quarterstaff, /datum/intent/mace/smash/wood/ranged)
 	smeltresult = null
 	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_PURPLE
 
 /obj/item/rogueweapon/woodstaff/implement/grand/artifact/ComponentInitialize()
 	. = ..()
-	AddComponent(/datum/component/artifact, ARTIFACT_GLOW_PURPLE)
+	AddComponent(/datum/component/artifact)
 
 /obj/item/rogueweapon/sword/long/kriegmesser/artifact
 	abstract_type = /obj/item/rogueweapon/sword/long/kriegmesser/artifact
@@ -129,6 +135,7 @@
 /obj/item/rogueweapon/sword/long/kriegmesser/artifact/great
 	name = "Großkriegmesser"
 	desc = "All Grenzelhoftians know that simply by prefixing your kriegmesser with the word 'Great', can one achieve greatness by heaving your enemy in half!"
+	artifact_glow = ARTIFACT_GLOW_ORANGE
 	force = 25 + ARTIFACT_1H_FORCE
 	force_wielded = 30 + ARTIFACT_2H_FORCE
 	max_blade_int = 320 + ARTIFACT_SHARPNESS
@@ -136,6 +143,7 @@
 /obj/item/rogueweapon/sword/long/kriegmesser/artifact/fake
 	name = "Grobkriegmesser"
 	desc = "One of the first things taught in the Celestial Academy of Magos in Grenzelhoft is that words have power, and you must be precise lest you invoke the wrong spell, enchantment, or summon a demon. You are staring down the creation of one such mistake, likely by a foreign student in the academy. Someone has confused Groß for Grob, and has thus made a kriegmesser that is utterly inferior to even an ordinary one. Not to be confused with Großkriegmesser. At least it will make a good display piece."
+	artifact_glow = ARTIFACT_GLOW_PINK
 	force = 25 - ARTIFACT_1H_FORCE
 	force_wielded = 30 - ARTIFACT_2H_FORCE
 	max_blade_int = 320 - ARTIFACT_SHARPNESS
@@ -148,6 +156,7 @@
 	max_blade_int = 240 + ARTIFACT_SHARPNESS
 	smeltresult = null
 	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_BLUE
 
 /obj/item/rogueweapon/greatsword/grenz/artifact/ComponentInitialize()
 	. = ..()
@@ -161,6 +170,7 @@
 	max_integrity = 250 + ARTIFACT_2H_INTEGRITY
 	smeltresult = null
 	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_TEAL
 
 /obj/item/rogueweapon/halberd/artifact/ComponentInitialize()
 	. = ..()
@@ -175,10 +185,11 @@
 	max_integrity = 130 + ARTIFACT_2H_INTEGRITY
 	smeltresult = null
 	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_PURPLE
 
 /obj/item/rogueweapon/greatsword/grenz/flamberge/paalloy/artifact/ComponentInitialize()
 	. = ..()
-	AddComponent(/datum/component/artifact, ARTIFACT_GLOW_PURPLE)
+	AddComponent(/datum/component/artifact)
 
 /obj/item/rogueweapon/sword/long/artifact
 	name = "longsword of the errant knight"
@@ -189,6 +200,7 @@
 	wdefense = 4 + ARTIFACT_WDEF
 	smeltresult = null
 	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_GOLD
 
 /obj/item/rogueweapon/sword/long/artifact/ComponentInitialize()
 	. = ..()
@@ -204,6 +216,7 @@
 	wdefense = 3 + ARTIFACT_WDEF
 	smeltresult = null
 	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_GREEN
 
 /obj/item/rogueweapon/estoc/artifact/ComponentInitialize()
 	. = ..()

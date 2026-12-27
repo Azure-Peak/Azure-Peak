@@ -3,11 +3,12 @@
 	var/name_color
 	var/deposited = FALSE
 
-/datum/component/artifact/Initialize(glow_color = ARTIFACT_GLOW_GOLD, extra_desc)
+/datum/component/artifact/Initialize(extra_desc)
 	if(!isobj(parent))
 		return COMPONENT_INCOMPATIBLE
-	name_color = glow_color
 	var/obj/relic = parent
+	var/glow_color = relic.artifact_glow || ARTIFACT_GLOW_GOLD
+	name_color = glow_color
 	if(extra_desc)
 		relic.desc = "[relic.desc]</br>[extra_desc]"
 	if(isitem(relic))

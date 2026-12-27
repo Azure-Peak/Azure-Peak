@@ -10,6 +10,7 @@
 	grid_height = 64
 	smeltresult = null
 	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_GREEN
 	var/portions = NIGHTSOIL_POT_PORTIONS
 	var/refill_day = 0
 
@@ -67,6 +68,7 @@
 	spark_chance = 80
 	smeltresult = null
 	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_SILVER
 
 /obj/item/natural/restoring_whetstone/ComponentInitialize()
 	. = ..()
@@ -78,15 +80,17 @@
 	volume = HOLDING_BUCKET_VOLUME
 	smeltresult = null
 	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_PURPLE
 
 /obj/item/reagent_containers/glass/bucket/artifact/ComponentInitialize()
 	. = ..()
-	AddComponent(/datum/component/artifact, ARTIFACT_GLOW_PURPLE)
+	AddComponent(/datum/component/artifact)
 
 /obj/item/fishing/bait/artifact
 	name = "bait of endless renewal"
 	desc = "A highly palatable dough that seems to never deplete despite being eaten by a fish. Fishes have been observed to chew endlessly on it without seemingly gaining anything."
 	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_TEAL
 
 /obj/item/fishing/bait/artifact/ComponentInitialize()
 	. = ..()
@@ -100,6 +104,7 @@
 	feed = HAY_BALE_MAX
 	infinite_feed = TRUE
 	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_GOLD
 
 /obj/structure/haybale/artifact/ComponentInitialize()
 	. = ..()
@@ -117,6 +122,7 @@
 	starting_reel = /obj/item/fishing/reel/leather
 	starting_hook = /obj/item/fishing/hook/iron
 	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_BLUE
 
 /obj/item/fishingrod/artifact/ComponentInitialize()
 	. = ..()
@@ -127,6 +133,7 @@
 	desc = "A great frying pan that can hold more than the usual amount of goods."
 	storage_type = /datum/component/storage/concrete/grid/food/cooking/pan/holding
 	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_PURPLE
 
 /obj/item/cooking/pan/blacksteel/artifact/ComponentInitialize()
 	. = ..()
@@ -139,6 +146,7 @@
 	repair_multiplier = INFINITY_NEEDLE_REPAIR_MULT
 	smeltresult = null
 	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_PINK
 
 /obj/item/needle/artifact/ComponentInitialize()
 	. = ..()
@@ -152,6 +160,7 @@
 	tireless = TRUE
 	smeltresult = null
 	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_ORANGE
 
 /obj/item/rogueweapon/hammer/steel/artifact/ComponentInitialize()
 	. = ..()
@@ -162,6 +171,7 @@
 	desc = "A waterskin that can only hold water, but holds an infinite amount of clean water."
 	list_reagents = list(/datum/reagent/water = 75)
 	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_BLUE
 
 /obj/item/reagent_containers/glass/bottle/waterskin/artifact/ComponentInitialize()
 	. = ..()
@@ -185,20 +195,22 @@
 	list_reagents = list(/datum/reagent/water = 25, /datum/reagent/consumable/caffeine/coffee/cheese = 25, /datum/reagent/consumable/caffeine/tea = 25)
 	owner_only = TRUE
 	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_ORANGE
 
 /obj/item/reagent_containers/glass/bottle/waterskin/bound/artifact/first_warden/ComponentInitialize()
 	. = ..()
-	AddComponent(/datum/component/artifact, ARTIFACT_GLOW_RED)
+	AddComponent(/datum/component/artifact)
 
 /obj/item/reagent_containers/glass/bottle/waterskin/bound/artifact/drunkard
 	name = "waterskin of the drunkard"
 	desc = "Its content tastes like beer-flavored piss. But it is good piss."
 	list_reagents = list(/datum/reagent/consumable/ethanol/beer = 75)
 	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_YELLOW
 
 /obj/item/reagent_containers/glass/bottle/waterskin/bound/artifact/drunkard/ComponentInitialize()
 	. = ..()
-	AddComponent(/datum/component/artifact, ARTIFACT_GLOW_YELLOW)
+	AddComponent(/datum/component/artifact)
 
 /obj/item/reagent_containers/glass/bottle/waterskin/bound/artifact/tea_master
 	name = "waterskin of tea master"
@@ -206,10 +218,11 @@
 	list_reagents = list(/datum/reagent/consumable/caffeine/tea = 75)
 	owner_only = TRUE
 	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_GREEN
 
 /obj/item/reagent_containers/glass/bottle/waterskin/bound/artifact/tea_master/ComponentInitialize()
 	. = ..()
-	AddComponent(/datum/component/artifact, ARTIFACT_GLOW_GREEN)
+	AddComponent(/datum/component/artifact)
 
 /obj/item/reagent_containers/glass/bottle/waterskin/bound/artifact/red
 	name = "waterskin of red"
@@ -218,10 +231,11 @@
 	list_reagents = list(/datum/reagent/medicine/healthpot = RED_WATERSKIN_VOLUME)
 	is_infinite = FALSE
 	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_RED
 
 /obj/item/reagent_containers/glass/bottle/waterskin/bound/artifact/red/ComponentInitialize()
 	. = ..()
-	AddComponent(/datum/component/artifact, ARTIFACT_GLOW_RED)
+	AddComponent(/datum/component/artifact)
 
 /obj/item/reagent_containers/glass/bottle/waterskin/bound/artifact/red/on_reagent_change(changetype)
 	. = ..()
@@ -241,10 +255,11 @@
 	grid_width = 64
 	grid_height = 32
 	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_GREEN
 
 /obj/item/endless_bandages/ComponentInitialize()
 	. = ..()
-	AddComponent(/datum/component/artifact, ARTIFACT_GLOW_GREEN)
+	AddComponent(/datum/component/artifact)
 	AddComponent(/datum/component/conjured_supply, /obj/item/natural/cloth/bandage, ENDLESS_BANDAGES_MAX, ENDLESS_BANDAGES_DELAY, CALLBACK(src, PROC_REF(on_grown)))
 
 /obj/item/endless_bandages/examine(mob/user)
@@ -313,6 +328,7 @@
 	grid_height = 64
 	grid_width = 32
 	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_RED
 	COOLDOWN_DECLARE(horn_cooldown)
 
 /obj/item/goblin_horn/ComponentInitialize()
@@ -353,6 +369,7 @@
 	name = "infinite zigar"
 	desc = "A zigar that has passed between no less than four users, quite likely to satisfy their addiction. And kill them."
 	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_ORANGE
 
 /obj/item/clothing/mask/cigarette/rollie/zigar/artifact/ComponentInitialize()
 	. = ..()
@@ -376,6 +393,7 @@
 	desc = "For the REALLY discerning goblins to loot an entire ruin and the Duchy empty."
 	component_type = /datum/component/storage/concrete/roguetown/backpack/loot
 	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_PURPLE
 
 /obj/item/storage/backpack/rogue/backpack/artifact/ComponentInitialize()
 	. = ..()
@@ -386,6 +404,7 @@
 	desc = "For the discerning goblins to loot an entire ruin empty."
 	component_type = /datum/component/storage/concrete/roguetown/satchel/loot
 	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_TEAL
 
 /obj/item/storage/backpack/rogue/satchel/artifact/ComponentInitialize()
 	. = ..()
@@ -427,6 +446,7 @@
 /obj/item/reagent_containers/food/snacks/artifact/squyres_delight
 	name = "endless squyre's delight"
 	desc = "It is unknown who conceived this piece of magickal item, or how old it is. But for a piece of fried, battered butter, it is surprisingly delicious, and seems to regrow itself and can never be eaten fully."
+	artifact_glow = ARTIFACT_GLOW_GOLD
 	icon = 'modular/Neu_Food/icons/cooked/cooked_deep_fried.dmi'
 	icon_state = "squiresdelight"
 	dish_type = DISH_SWEET|DISH_DAIRY|DISH_EGG|DISH_MEAT|DISH_VEGETABLE
@@ -438,6 +458,7 @@
 /obj/item/reagent_containers/food/snacks/artifact/second_cake
 	name = "second cake"
 	desc = "You cannot slice it. And it seems to go on endlessly."
+	artifact_glow = ARTIFACT_GLOW_PINK
 	icon = 'modular/Neu_Food/icons/cooked/cooked_cakes.dmi'
 	icon_state = "frostedcake"
 	dish_type = DISH_PASTRY|DISH_DAIRY|DISH_EGG|DISH_SWEET
@@ -454,10 +475,11 @@
 	light_outer_range = UNDYING_LAMPTERN_RANGE
 	smeltresult = null
 	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_YELLOW
 
 /obj/item/flashlight/flare/torch/lantern/artifact/ComponentInitialize()
 	. = ..()
-	AddComponent(/datum/component/artifact, ARTIFACT_GLOW_YELLOW)
+	AddComponent(/datum/component/artifact)
 
 /obj/item/flashlight/flare/torch/lantern/artifact/process()
 	fuel = initial(fuel)
@@ -468,10 +490,11 @@
 	desc = "As good as an inn's bed! In fact, even better!"
 	smeltresult = null
 	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_GREEN
 
 /obj/item/bedroll/artifact/ComponentInitialize()
 	. = ..()
-	AddComponent(/datum/component/artifact, ARTIFACT_GLOW_GREEN)
+	AddComponent(/datum/component/artifact)
 
 /obj/item/bedroll/artifact/lay_out(mob/user)
 	var/obj/structure/bed/rogue/bedroll/artifact/bed = new(get_turf(src))
@@ -518,6 +541,7 @@
 	possible_item_intents = list(INTENT_POUR)
 	smeltresult = null
 	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_ORANGE
 
 /obj/item/reagent_containers/glass/souppe_pot/ComponentInitialize()
 	. = ..()
@@ -550,6 +574,7 @@
 	work_time_mult = QUICK_GRAPPLER_TIME_MULT
 	smeltresult = null
 	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_SILVER
 
 /obj/item/grapplinghook/artifact/ComponentInitialize()
 	. = ..()

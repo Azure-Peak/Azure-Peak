@@ -3,6 +3,7 @@
 	max_integrity = ARMOR_INT_HELMET_HEAVY_STEEL
 	smeltresult = null
 	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_RED
 
 /obj/item/clothing/head/roguetown/helmet/bascinet/atgervi/gronn/artifact/ComponentInitialize()
 	. = ..()
@@ -13,6 +14,7 @@
 	max_integrity = ARMOR_INT_CHEST_PLATE_BRONZE + 200
 	smeltresult = null
 	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_GOLD
 
 /obj/item/clothing/suit/roguetown/armor/plate/full/bronze/artifact/ComponentInitialize()
 	. = ..()
@@ -23,6 +25,7 @@
 	desc = "A hardened leather coat made from drakkynhide, worked by a tailor and mage both. It is more durable than your usual coat."
 	max_integrity = ARMOR_INT_CHEST_LIGHT_MASTER + ARTIFACT_LIGHT_ARMOR_INTEGRITY
 	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_RED
 
 /obj/item/clothing/suit/roguetown/armor/leather/heavy/coat/artifact/ComponentInitialize()
 	. = ..()
@@ -33,6 +36,7 @@
 	desc = "A padded headband said to have been weaved in Lingyue, offering superior protection to a normal headband."
 	max_integrity = ARMOR_INT_SIDE_STEEL + ARTIFACT_SIDE_ARMOR_INTEGRITY
 	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_TEAL
 
 /obj/item/clothing/head/roguetown/headband/monk/artifact/ComponentInitialize()
 	. = ..()
@@ -43,6 +47,7 @@
 	desc = "A padded gambeson weaved from only the most quality underdark spider silk, much more durable than a normal one."
 	max_integrity = ARMOR_INT_CHEST_LIGHT_MASTER + ARTIFACT_LIGHT_ARMOR_INTEGRITY
 	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_PURPLE
 
 /obj/item/clothing/suit/roguetown/armor/gambeson/heavy/artifact/ComponentInitialize()
 	. = ..()
@@ -54,6 +59,7 @@
 	max_integrity = ARMOR_INT_CHEST_PLATE_STEEL + ARTIFACT_HEAVY_ARMOR_INTEGRITY
 	smeltresult = null
 	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_SILVER
 
 /obj/item/clothing/suit/roguetown/armor/plate/full/artifact/ComponentInitialize()
 	. = ..()
@@ -65,6 +71,7 @@
 	max_integrity = ARMOR_INT_CHEST_PLATE_BRIGANDINE + ARMOR_INT_CHEST_PLATE_BRIGANDINE_WEIGHT_MODIFIER + ARTIFACT_HEAVY_ARMOR_INTEGRITY
 	smeltresult = null
 	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_BLUE
 
 /obj/item/clothing/suit/roguetown/armor/brigandine/heavy/artifact/ComponentInitialize()
 	. = ..()
@@ -76,6 +83,7 @@
 	max_integrity = ARMOR_INT_CHEST_PLATE_BRIGANDINE - ARMOR_INT_CHEST_PLATE_BRIGANDINE_WEIGHT_MODIFIER + ARTIFACT_LIGHT_ARMOR_INTEGRITY
 	smeltresult = null
 	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_ORANGE
 
 /obj/item/clothing/suit/roguetown/armor/brigandine/light/artifact/ComponentInitialize()
 	. = ..()
@@ -86,6 +94,7 @@
 	desc = "A heavy padded coif weaved with spidersilk for extra resilience and lighter weight."
 	max_integrity = ARMOR_INT_CHEST_LIGHT_MASTER + ARTIFACT_LIGHT_ARMOR_INTEGRITY
 	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_PINK
 
 /obj/item/clothing/neck/roguetown/coif/heavypadding/artifact/ComponentInitialize()
 	. = ..()
@@ -96,6 +105,7 @@
 	desc = "Padded arm wrapping made from unknown textiles imported from east Psydonia for extra durability."
 	max_integrity = ARMOR_INT_SIDE_STEEL + ARTIFACT_SIDE_ARMOR_INTEGRITY
 	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_ORANGE
 
 /obj/item/clothing/wrists/roguetown/bracers/cloth/monk/artifact/ComponentInitialize()
 	. = ..()
@@ -107,6 +117,7 @@
 	max_integrity = ARMOR_INT_SIDE_STEEL + ARTIFACT_SIDE_ARMOR_INTEGRITY
 	smeltresult = null
 	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_BLUE
 
 /obj/item/clothing/gloves/roguetown/plate/artifact/ComponentInitialize()
 	. = ..()

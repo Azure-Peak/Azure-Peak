@@ -6,6 +6,7 @@
 	reloadtime = 30
 	smeltresult = null
 	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_ORANGE
 
 /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/artifact/ComponentInitialize()
 	. = ..()
@@ -17,6 +18,7 @@
 	damfactor = 0.66
 	smeltresult = null
 	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_RED
 
 /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/slurbow/artifact/ComponentInitialize()
 	. = ..()
@@ -28,6 +30,7 @@
 	damfactor = 1.3 + ARTIFACT_DAMFACTOR
 	accfactor = 0.9 + ARTIFACT_ACCFACTOR
 	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_GREEN
 
 /obj/item/gun/ballistic/revolver/grenadelauncher/bow/longbow/artifact/ComponentInitialize()
 	. = ..()
@@ -39,11 +42,11 @@
 	damfactor = 1 + ARTIFACT_DAMFACTOR
 	accfactor = 1 + ARTIFACT_ACCFACTOR
 	sellprice = ARTIFACT_SELLPRICE
-	var/artifact_glow = ARTIFACT_GLOW_GOLD
+	artifact_glow = ARTIFACT_GLOW_SILVER
 
 /obj/item/gun/ballistic/revolver/grenadelauncher/bow/recurve/artifact/ComponentInitialize()
 	. = ..()
-	AddComponent(/datum/component/artifact, artifact_glow)
+	AddComponent(/datum/component/artifact)
 
 /obj/item/gun/ballistic/revolver/grenadelauncher/bow/recurve/artifact/janissary
 	name = "janissary's bow"
@@ -58,6 +61,7 @@
 	max_integrity = 150 + ARTIFACT_2H_INTEGRITY
 	smeltresult = null
 	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_SILVER
 
 /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/heavy/artifact/ComponentInitialize()
 	. = ..()
@@ -69,6 +73,7 @@
 	damfactor = 1 + ARTIFACT_DAMFACTOR
 	accfactor = 1 + ARTIFACT_ACCFACTOR
 	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_TEAL
 
 /obj/item/gun/ballistic/revolver/grenadelauncher/sling/artifact/ComponentInitialize()
 	. = ..()
