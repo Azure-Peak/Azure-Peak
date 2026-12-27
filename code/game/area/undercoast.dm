@@ -107,7 +107,7 @@
 
 /area/rogue/under/cave/kings_tomb
 	name = "Tomb of the Forgotten Exarch"
-	loot_budget = LOOT_BUDGET_KINGS_TOMB
+	loot_budget = KINGS_TOMB_LOOSE_LOOT
 	icon_state = "under"
 	first_time_text = "TOMB OF THE FORGOTTEN EXARCH"
 	deathsight_message = "a forgotten tomb, where the warriors of old chant the name of the Archenemy"

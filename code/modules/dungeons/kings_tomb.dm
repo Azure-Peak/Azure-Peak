@@ -1,9 +1,12 @@
 /datum/dungeon/kings_tomb
 	name = "Tomb of the Forgotten Exarch"
 	area_types = list(/area/rogue/under/cave/kings_tomb)
-	clear_value = DUNGEON_CLEAR_VALUE_KINGS_TOMB_MIN
-	clear_value_max = DUNGEON_CLEAR_VALUE_KINGS_TOMB_MAX
-	boss_guards = DUNGEON_FIGHT_GUARDS_KINGS_TOMB
+	clear_value = KINGS_TOMB_CLEAR_VALUE_MIN
+	clear_value_max = KINGS_TOMB_CLEAR_VALUE_MAX
+	boss_guards = KINGS_TOMB_BOSS_GUARDS
+	stash_rooms = KINGS_TOMB_STASH_ROOMS
+	stash_room_loot = KINGS_TOMB_STASH_ROOM_LOOT
+	stash_room_guards = KINGS_TOMB_STASH_ROOM_GUARDS
 	reoccupy_delay = DUNGEON_POCKET_REOCCUPY_DELAY
 	layouts = list(
 		/datum/map_template/dungeon_layout/kings_tomb = 1,

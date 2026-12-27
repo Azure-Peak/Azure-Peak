@@ -338,6 +338,7 @@
 /turf/open/floor/rogue/ruinedwood/herringbone,
 /area/rogue/under/cave/kings_tomb)
 "bc" = (
+/obj/effect/landmark/dungeon_stash,
 /obj/structure/table/wood/fancy/royalblack,
 /obj/structure/trap/curse,
 /obj/item/cooking/platter/aalloy,
@@ -1496,6 +1497,7 @@
 /turf/open/floor/rogue/blocks,
 /area/rogue/under/cave/kings_tomb)
 "eN" = (
+/obj/effect/landmark/dungeon_stash,
 /obj/structure/rack/rogue,
 /obj/item/rogueweapon/sword/long/dec,
 /obj/item/rogueweapon/halberd/bardiche{
@@ -3109,6 +3111,28 @@
 /obj/structure/fluff/railing/border,
 /turf/open/floor/rogue/grass,
 /area/rogue/under/cave/kings_tomb)
+"nn" = (
+/obj/effect/landmark/dungeon_stash,
+/mob/living/simple_animal/hostile/rogue/spectral/servant,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"FD" = (
+/obj/effect/landmark/dungeon_stash,
+/turf/open/floor/rogue/cobblerock,
+/area/rogue/under/cave/kings_tomb)
+"JE" = (
+/obj/effect/landmark/dungeon_stash,
+/obj/structure/closet/crate/chest/coffinlootbox_middle,
+/turf/open/floor/rogue/cobblerock,
+/area/rogue/under/cave/kings_tomb)
+"XN" = (
+/obj/effect/landmark/dungeon_stash,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"XW" = (
+/obj/effect/landmark/dungeon_stash,
+/turf/open/floor/rogue/churchbrick,
+/area/rogue/under/cave/kings_tomb)
 
 (1,1,1) = {"
 aa
@@ -3813,7 +3837,7 @@ aa
 ab
 bl
 ai
-aP
+nn
 ai
 ab
 bk
@@ -3821,7 +3845,7 @@ ab
 bj
 ai
 bi
-ai
+XN
 bh
 ai
 ai
@@ -4261,7 +4285,7 @@ bM
 cE
 bM
 bM
-bM
+XW
 cD
 cD
 cC
@@ -5555,7 +5579,7 @@ dN
 eX
 eW
 eV
-eU
+JE
 ab
 eT
 ed
@@ -6670,7 +6694,7 @@ aa
 aa
 ab
 hu
-ai
+XN
 ai
 aO
 ai
@@ -6784,7 +6808,7 @@ hz
 dz
 dz
 hc
-ew
+FD
 ew
 hc
 ew
