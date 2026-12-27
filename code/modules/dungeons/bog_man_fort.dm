@@ -5,10 +5,16 @@
 		/area/rogue/indoors/shelter/bog/bogmanfort,
 		/area/rogue/outdoors/mountains/bogmanfort,
 	)
-	clear_value = DUNGEON_CLEAR_VALUE_BOG_MAN_FORT
-	boss_guards = DUNGEON_FIGHT_GUARDS_BOG_MAN_FORT
-	ghost_boss_guards = DUNGEON_FIGHT_GHOST_GUARDS_BOG_MAN_FORT
-	extra_bosses = DUNGEON_FIGHT_EXTRA_BOSSES_BOG_MAN_FORT
+	clear_value = BOG_MAN_FORT_CLEAR_VALUE
+	boss_guards = BOG_MAN_FORT_BOSS_GUARDS
+	ghost_boss_guards = BOG_MAN_FORT_GHOST_BOSS_GUARDS
+	extra_bosses = BOG_MAN_FORT_EXTRA_BOSSES
+	lever_rooms = BOG_MAN_FORT_LEVER_ROOMS
+	lever_room_loot = BOG_MAN_FORT_LEVER_ROOM_LOOT
+	lever_room_guards = BOG_MAN_FORT_LEVER_ROOM_GUARDS
+	stash_rooms = BOG_MAN_FORT_STASH_ROOMS
+	stash_room_loot = BOG_MAN_FORT_STASH_ROOM_LOOT
+	stash_room_guards = BOG_MAN_FORT_STASH_ROOM_GUARDS
 	major = TRUE
 	occupying_factions = list(
 		/datum/dungeon_faction/bog_man_fort/bogmen = 1,

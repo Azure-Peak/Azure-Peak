@@ -86,7 +86,7 @@
 	droning_sound_dusk = null
 	droning_sound_night = null
 	deathsight_message = "a wretched, fetid bog"
-	loot_budget = LOOT_BUDGET_BOGMANFORT
+	loot_budget = BOG_MAN_FORT_LOOSE_LOOT
 	loot_pool_key = "bog_man_fort"
 	ceiling_protected = TRUE
 	dungeon_area = TRUE
@@ -103,7 +103,7 @@
 	converted_type = /area/rogue/indoors/shelter/bog/bogmanfort
 	area_sniff_message = "You smell peat."
 	deathsight_message = "a wretched, fetid bog"
-	loot_budget = LOOT_BUDGET_BOGMANFORT
+	loot_budget = BOG_MAN_FORT_LOOSE_LOOT
 	loot_pool_key = "bog_man_fort"
 	ceiling_protected = TRUE
 	dungeon_area = TRUE

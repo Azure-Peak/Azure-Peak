@@ -3,12 +3,18 @@
 	threat_region = THREAT_REGION_MOUNT_DECAP
 	major = TRUE
 	area_types = list(/area/rogue/under/cave/scarymaze)
-	clear_value = DUNGEON_CLEAR_VALUE_NECRAN_LABYRINTH
-	artifact_rolls = DUNGEON_ARTIFACT_ROLLS_NECRAN_LABYRINTH
-	global_gear_chance = DUNGEON_GLOBAL_GEAR_CHANCE_NECRAN_LABYRINTH
-	boss_guards = DUNGEON_FIGHT_GUARDS_NECRAN_LABYRINTH
-	ghost_boss_guards = DUNGEON_FIGHT_GHOST_GUARDS_NECRAN_LABYRINTH
-	extra_bosses = DUNGEON_FIGHT_EXTRA_BOSSES_NECRAN_LABYRINTH
+	clear_value = NECRAN_LABYRINTH_CLEAR_VALUE
+	artifact_rolls = NECRAN_LABYRINTH_ARTIFACT_ROLLS
+	global_gear_chance = NECRAN_LABYRINTH_GLOBAL_GEAR_CHANCE
+	boss_guards = NECRAN_LABYRINTH_BOSS_GUARDS
+	ghost_boss_guards = NECRAN_LABYRINTH_GHOST_BOSS_GUARDS
+	extra_bosses = NECRAN_LABYRINTH_EXTRA_BOSSES
+	lever_rooms = NECRAN_LABYRINTH_LEVER_ROOMS
+	lever_room_loot = NECRAN_LABYRINTH_LEVER_ROOM_LOOT
+	lever_room_guards = NECRAN_LABYRINTH_LEVER_ROOM_GUARDS
+	stash_rooms = NECRAN_LABYRINTH_STASH_ROOMS
+	stash_room_loot = NECRAN_LABYRINTH_STASH_ROOM_LOOT
+	stash_room_guards = NECRAN_LABYRINTH_STASH_ROOM_GUARDS
 	occupying_factions = list(
 		/datum/dungeon_faction/necran_labyrinth/matthiosian_knights = 1,
 	)

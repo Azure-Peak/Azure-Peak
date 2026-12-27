@@ -141,7 +141,7 @@
 
 /area/rogue/under/cave/scarymaze
 	name = "Necran Labyrinth"
-	loot_budget = LOOT_BUDGET_NECRAN_LABYRINTH
+	loot_budget = NECRAN_LABYRINTH_LOOSE_LOOT
 	icon_state = "spidercave"
 	first_time_text = "NECRAN LABYRINTH"
 	droning_sound = 'sound/music/area/underworlddrone.ogg'
