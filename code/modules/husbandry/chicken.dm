@@ -112,14 +112,20 @@
 	var/datum/component/domestic_animal/domestic = GetComponent(/datum/component/domestic_animal)
 	if(!istype(domestic?.current_task, /datum/livestock_task/reproduce/lay_eggs) || !domestic.task_ready())
 		return
-	if(locate(/obj/structure/fluff/nest) in loc)
+	var/obj/structure/fluff/nest/current_nest = locate() in loc
+	if(current_nest && !current_nest.is_full())
 		return
+	var/nest_nearby = !!current_nest
 	//look for nests
 	var/list/foundnests = list()
 	for(var/obj/structure/fluff/nest/N in oview(src))
-		foundnests += N
+		nest_nearby = TRUE
+		if(!N.is_full())
+			foundnests += N
 	if(foundnests.len)
 		ai_controller?.travel_for(get_turf(pick(foundnests)), 15 SECONDS)
+		return
+	if(nest_nearby)
 		return
 	//if no nests, look for chaff in our loc first and build one
 	var/obj/item/CH = locate(/obj/item/natural/fibers) in loc
@@ -228,3 +234,11 @@
 	layer = 2.8
 	max_integrity = 40
 	static_debris = list(/obj/item/natural/fibers = 1)
+
+/obj/structure/fluff/nest/proc/is_full()
+	var/eggs = 0
+	for(var/obj/item/reagent_containers/food/snacks/rogue/egg/egg in loc)
+		eggs++
+		if(eggs >= CHICKEN_NEST_FULL_EGGS)
+			return TRUE
+	return FALSE
