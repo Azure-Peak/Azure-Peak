@@ -12,9 +12,9 @@
 		/datum/map_template/dungeon_layout/kings_tomb = 1,
 	)
 	occupying_factions = list(
-		/datum/dungeon_faction/kings_tomb/undead = 60,
-		/datum/dungeon_faction/zizites = 20,
-		/datum/dungeon_faction/madmen = 20,
+		/datum/dungeon_faction/kings_tomb/undead = 40,
+		/datum/dungeon_faction/zizites = 30,
+		/datum/dungeon_faction/madmen = 30,
 	)
 	home_mobs = list(
 		/datum/dungeon_faction/kings_tomb/undead = list(

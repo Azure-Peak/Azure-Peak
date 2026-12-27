@@ -1,10 +1,12 @@
 /datum/dungeon_faction
 	var/name
 	var/faction_id
+	var/faction_variant
 	var/datum/quest_faction/quest_faction
 	var/list/boss_types = list()
 	var/list/boss_guard_types = list()
 	var/list/guard_types = list()
+	var/list/extra_guard_types = list()
 	var/list/mook_types = list()
 	var/list/elite_types = list()
 	var/list/excluded_guard_types = list()
@@ -15,7 +17,7 @@
 	if(!faction_id)
 		return
 	var/datum/quest_faction/base = get_quest_faction(faction_id)
-	quest_faction = base?.roll_variant()
+	quest_faction = faction_variant ? base?.variant_factions[faction_variant] : base?.roll_variant()
 
 /datum/dungeon_faction/proc/pick_boss_type()
 	if(length(boss_types))
@@ -44,6 +46,8 @@
 	else if(quest_faction)
 		candidates = quest_faction.mob_types.Copy()
 		candidates -= excluded_guard_types
+		for(var/path in extra_guard_types)
+			candidates[path] += extra_guard_types[path]
 	return ranged ? prefer_ranged(candidates) : candidates
 
 /datum/dungeon_faction/proc/pick_boss_guard_type(ranged = FALSE)

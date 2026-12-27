@@ -16,10 +16,11 @@
 	stash_room_loot = NECRAN_LABYRINTH_STASH_ROOM_LOOT
 	stash_room_guards = NECRAN_LABYRINTH_STASH_ROOM_GUARDS
 	occupying_factions = list(
-		/datum/dungeon_faction/necran_labyrinth/matthiosian_knights = 60,
+		/datum/dungeon_faction/necran_labyrinth/matthiosian_knights = 40,
 		/datum/dungeon_faction/zizites = 20,
-		/datum/dungeon_faction/madmen = 10,
-		/datum/dungeon_faction/drow = 10,
+		/datum/dungeon_faction/madmen = 15,
+		/datum/dungeon_faction/drow = 15,
+		/datum/dungeon_faction/rogue_azurcaephans = 10,
 	)
 	home_mobs = list(
 		/datum/dungeon_faction/necran_labyrinth/matthiosian_knights = list(

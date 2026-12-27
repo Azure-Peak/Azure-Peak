@@ -12,10 +12,10 @@
 		/datum/map_template/dungeon_layout/dwarven_workshop = 1,
 	)
 	occupying_factions = list(
-		/datum/dungeon_faction/dwarven_workshop/infernals = 60,
-		/datum/dungeon_faction/rogue_mages = 20,
-		/datum/dungeon_faction/goblin_fort/hell_goblins = 10,
-		/datum/dungeon_faction/drow = 10,
+		/datum/dungeon_faction/dwarven_workshop/infernals = 40,
+		/datum/dungeon_faction/rogue_mages = 25,
+		/datum/dungeon_faction/goblin_fort/hell_goblins = 15,
+		/datum/dungeon_faction/drow = 20,
 	)
 	home_mobs = list(
 		/datum/dungeon_faction/dwarven_workshop/infernals = list(

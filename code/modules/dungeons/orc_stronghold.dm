@@ -14,10 +14,10 @@
 	stash_room_guards = ORC_STRONGHOLD_STASH_ROOM_GUARDS
 	major = TRUE
 	occupying_factions = list(
-		/datum/dungeon_faction/orc_stronghold/orcs = 50,
+		/datum/dungeon_faction/orc_stronghold/orcs = 40,
 		/datum/dungeon_faction/orc_stronghold/gronn = 30,
-		/datum/dungeon_faction/graggarites = 10,
-		/datum/dungeon_faction/highwaymen = 10,
+		/datum/dungeon_faction/graggarites = 15,
+		/datum/dungeon_faction/highwaymen = 15,
 	)
 
 /datum/dungeon_faction/orc_stronghold/orcs

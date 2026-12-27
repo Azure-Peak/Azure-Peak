@@ -1,14 +1,7 @@
 /datum/dungeon_faction/rogue_mages
 	name = "rogue mages"
-	boss_types = list(
-		/mob/living/carbon/human/species/human/northern/highwayman/caster/boss/pyromancer = 1,
-		/mob/living/carbon/human/species/human/northern/highwayman/caster/boss/fulgurmancer = 1,
-		/mob/living/carbon/human/species/human/northern/highwayman/caster/boss/geomancer = 1,
-		/mob/living/carbon/human/species/human/northern/highwayman/caster/boss/telomancer = 1,
-		/mob/living/carbon/human/species/human/northern/highwayman/caster/boss/cryomancer = 1,
-		/mob/living/carbon/human/species/human/northern/highwayman/caster/boss/ferramancer = 1,
-		/mob/living/carbon/human/species/human/northern/wretch_rogue_mage = 2,
-	)
+	faction_id = QUEST_FACTION_HIGHWAYMAN
+	faction_variant = /datum/quest_faction_variant/rogue_coven
 	boss_guard_types = list(
 		/mob/living/carbon/human/species/human/northern/highwayman/caster = 3,
 		/mob/living/simple_animal/hostile/retaliate/rogue/elemental/warden = 1,
@@ -16,10 +9,11 @@
 	mook_types = list(
 		/mob/living/simple_animal/hostile/retaliate/rogue/elemental/crawler = 1,
 	)
-	guard_types = list(
-		/mob/living/carbon/human/species/human/northern/highwayman/caster = 6,
-		/mob/living/simple_animal/hostile/retaliate/rogue/elemental/warden = 2,
-		/mob/living/simple_animal/hostile/retaliate/rogue/elemental/crawler = 2,
+	extra_guard_types = list(
+		/mob/living/carbon/human/species/human/northern/highwayman/caster = 40,
+		/mob/living/carbon/human/species/human/northern/highwayman/spellblade = 10,
+		/mob/living/simple_animal/hostile/retaliate/rogue/elemental/warden = 15,
+		/mob/living/simple_animal/hostile/retaliate/rogue/elemental/crawler = 15,
 	)
 	elite_types = list(
 		/mob/living/carbon/human/species/human/northern/highwayman/caster/magister = 3,
@@ -36,6 +30,17 @@
 	completion_pool = list(
 		/datum/dungeon_loot_batch/global_gear = 3,
 		/obj/item/rogueweapon/woodstaff/implement/grand/artifact = 1,
+	)
+
+/datum/dungeon_faction/rogue_azurcaephans
+	name = "rogue Azurcaephans"
+	faction_id = QUEST_FACTION_HIGHWAYMAN
+	faction_variant = /datum/quest_faction_variant/rogue_azurcaephan
+	completion_pool = list(
+		/obj/item/rogueweapon/halberd/artifact = 1,
+		/obj/item/rogueweapon/greatsword/grenz/artifact = 1,
+		/obj/item/rogueweapon/mace/goden/steel/artifact = 1,
+		/obj/item/rogueweapon/sword/long/artifact = 1,
 	)
 
 /datum/dungeon_faction/zizites

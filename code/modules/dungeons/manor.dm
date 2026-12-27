@@ -9,9 +9,9 @@
 	stash_room_guards = MANOR_STASH_ROOM_GUARDS
 	major = TRUE
 	occupying_factions = list(
-		/datum/dungeon_faction/manor/fallen_duke = 60,
-		/datum/dungeon_faction/rogue_mages = 20,
-		/datum/dungeon_faction/highwaymen = 20,
+		/datum/dungeon_faction/manor/fallen_duke = 40,
+		/datum/dungeon_faction/rogue_mages = 30,
+		/datum/dungeon_faction/highwaymen = 30,
 	)
 	home_mobs = list(
 		/datum/dungeon_faction/manor/fallen_duke = list(
