@@ -67,6 +67,34 @@
 		/obj/item/rogueweapon/sword/long/artifact = 1,
 	)
 
+/datum/dungeon_faction/fallen_ravoxites
+	name = "fallen Ravoxites"
+	boss_types = list(
+		/mob/living/carbon/human/species/human/northern/outlaw_paladin/ravox = 1,
+	)
+	boss_guard_types = list(
+		/mob/living/carbon/human/species/human/northern/fallen_ravoxite = 2,
+		/mob/living/carbon/human/species/human/northern/fallen_ravoxite/templar = 1,
+		/mob/living/carbon/human/species/human/northern/fallen_ravoxite/acolyte = 1,
+	)
+	mook_types = list(
+		/mob/living/carbon/human/species/human/northern/militia/deserter = 1,
+	)
+	guard_types = list(
+		/mob/living/carbon/human/species/human/northern/fallen_ravoxite = 5,
+		/mob/living/carbon/human/species/human/northern/fallen_ravoxite/crossbowman = 2,
+		/mob/living/carbon/human/species/human/northern/fallen_ravoxite/acolyte = 2,
+	)
+	elite_types = list(
+		/mob/living/carbon/human/species/human/northern/fallen_ravoxite/templar = 1,
+	)
+	completion_pool = list(
+		/obj/item/rogueweapon/greatsword/grenz/artifact = 1,
+		/obj/item/rogueweapon/mace/goden/steel/artifact = 1,
+		/obj/item/rogueweapon/sword/long/artifact = 1,
+		/obj/item/clothing/suit/roguetown/armor/plate/full/artifact = 1,
+	)
+
 /datum/dungeon_faction/zizites
 	name = "Zizite cultists"
 	faction_id = QUEST_FACTION_ZIZITE_CULT

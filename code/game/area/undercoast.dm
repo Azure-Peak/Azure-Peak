@@ -128,6 +128,17 @@
 	ceiling_protected = TRUE
 	dungeon_area = TRUE
 
+/area/rogue/under/cave/gaolers_keep
+	name = "Gaoler's Keep"
+	loot_budget = GAOLERS_KEEP_LOOSE_LOOT
+	icon_state = "under"
+	first_time_text = "GAOLER'S KEEP"
+	droning_sound = 'sound/music/area/dungeon2.ogg'
+	droning_sound_dusk = null
+	droning_sound_night = null
+	ceiling_protected = TRUE
+	dungeon_area = TRUE
+
 /area/rogue/under/cave/buried_palace
 	name = "Buried Palace"
 	loot_budget = BURIED_PALACE_LOOSE_LOOT
