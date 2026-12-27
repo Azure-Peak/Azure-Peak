@@ -3,3 +3,5 @@
 #define MT_FOUNDSNEAK "3"	
 #define MT_INVISIBILITY "4"
 #define MT_CRUSHED_UNDERFOOT "crushed_underfoot"
+#define MT_STAIRS "5"
+#define MT_STUMBLE "6"

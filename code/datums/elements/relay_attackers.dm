@@ -15,6 +15,9 @@
 		RegisterSignal(target, COMSIG_ATOM_HITBY, PROC_REF(on_hitby))
 		RegisterSignal(target, COMSIG_MOB_ITEM_BEING_ATTACKED, PROC_REF(on_rogue_weapon_attack))
 		RegisterSignal(target, COMSIG_MOB_ATTACKED_BY_HAND, PROC_REF(on_rogue_hand_attack))
+		RegisterSignal(target, COMSIG_MOB_ATTACKED_BY_BITE, PROC_REF(on_bite))
+		RegisterSignal(target, COMSIG_MOB_CHEWED, PROC_REF(on_chew))
+		RegisterSignal(target, COMSIG_MOB_KICKED_SUCCESSFUL, PROC_REF(on_kicked))
 	ADD_TRAIT(target, TRAIT_RELAYING_ATTACKER, REF(src))
 
 /datum/element/relay_attackers/Detach(datum/source, ...)
@@ -26,6 +29,9 @@
 		COMSIG_ATOM_HITBY,
 		COMSIG_MOB_ITEM_BEING_ATTACKED,
 		COMSIG_MOB_ATTACKED_BY_HAND,
+		COMSIG_MOB_ATTACKED_BY_BITE,
+		COMSIG_MOB_CHEWED,
+		COMSIG_MOB_KICKED_SUCCESSFUL,
 	))
 	REMOVE_TRAIT(source, TRAIT_RELAYING_ATTACKER, REF(src))
 
@@ -55,6 +61,24 @@
 /datum/element/relay_attackers/proc/on_rogue_hand_attack(atom/target, mob/living/attacker, atom/victim, datum/martial_art/style)
 	SIGNAL_HANDLER
 	if(!isliving(attacker) || !attacker.cmode)
+		return
+	relay_attacker(target, attacker, attacker.get_punch_dmg())
+
+/datum/element/relay_attackers/proc/on_bite(atom/target, mob/living/attacker)
+	SIGNAL_HANDLER
+	if(!isliving(attacker))
+		return
+	relay_attacker(target, attacker, attacker.get_punch_dmg())
+
+/datum/element/relay_attackers/proc/on_chew(atom/target, mob/living/attacker, damage)
+	SIGNAL_HANDLER
+	if(!isliving(attacker))
+		return
+	relay_attacker(target, attacker, damage)
+
+/datum/element/relay_attackers/proc/on_kicked(atom/target, mob/living/attacker)
+	SIGNAL_HANDLER
+	if(!isliving(attacker))
 		return
 	relay_attacker(target, attacker, attacker.get_punch_dmg())
 

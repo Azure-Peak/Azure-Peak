@@ -317,8 +317,8 @@
 		var/hand_notes_html = agent_prefs?["hand_file_notes"]
 
 		var/list/d_list = agent.get_mob_descriptors()
-		var/trait_desc = "[capitalize(build_coalesce_description_nofluff(d_list, agent, list(MOB_DESCRIPTOR_SLOT_TRAIT), "%DESC1%"))]"
-		var/stature_desc = "[capitalize(build_coalesce_description_nofluff(d_list, agent, list(MOB_DESCRIPTOR_SLOT_STATURE), "%DESC1%"))]"
+		var/trait_desc = build_coalesce_description_nofluff(d_list, agent, list(MOB_DESCRIPTOR_SLOT_TRAIT), "%DESC1%")
+		var/stature_desc = build_coalesce_description_nofluff(d_list, agent, list(MOB_DESCRIPTOR_SLOT_STATURE), "%DESC1%")
 		var/descriptor_name = "[trait_desc] [stature_desc]"
 		var/HTML = {"<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01 Transitional//EN\" \"http://www.w3.org/TR/html4/loose.dtd\">
 			<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><style type=\"text/css\">

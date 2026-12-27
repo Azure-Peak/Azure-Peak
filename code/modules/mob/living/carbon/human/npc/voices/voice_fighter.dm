@@ -91,6 +91,10 @@
 		"Hold still!",
 		"Stop dancing about!",
 	)
+	outplayed = list(
+		"FUCK!",
+		"Damnit!",
+	)
 	dodged_shot = list(
 		"Hah! Missed!",
 		"Too slow!",

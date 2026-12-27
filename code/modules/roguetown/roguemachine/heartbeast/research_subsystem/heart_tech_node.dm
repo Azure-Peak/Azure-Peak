@@ -80,6 +80,38 @@
 		return FALSE
 	return M.get_skill_level(/datum/skill/magic/holy) >= 4
 
+/datum/chimeric_tech_node/divine_favor
+	name = "Nurture Divine Favor I"
+	description = "Increases all divine favor generation to 120%."
+	string_id = "DIVINE_FAVOR_TIER1"
+	required_tier = 1
+	cost = 30
+	selection_weight = 10
+	should_notify = TRUE
+	unlock_message = "The realm's connection to the Ten feels strengthened. Divine Favor generation is slightly improved."
+
+/datum/chimeric_tech_node/divine_favor/tier_2
+	name = "Nurture Divine Favor II"
+	description = "Increases all divine favor generation to 150%."
+	string_id = "DIVINE_FAVOR_TIER2"
+	required_tier = 2
+	cost = 60
+	selection_weight = 8
+	prerequisites = list("DIVINE_FAVOR_TIER1")
+	should_notify = TRUE
+	unlock_message = "The Ten's favor flows more freely through the faithful. Divine Favor generation is moderately improved."
+
+/datum/chimeric_tech_node/divine_favor/tier_3
+	name = "Nurture Divine Favor III"
+	description = "Increases all divine favor generation to 200%."
+	string_id = "DIVINE_FAVOR_TIER3"
+	required_tier = 3
+	cost = 120
+	selection_weight = 6
+	prerequisites = list("DIVINE_FAVOR_TIER2")
+	should_notify = TRUE
+	unlock_message = "The blessings of the Ten descend upon the realm with renewed abundance. Divine Favor generation is greatly improved."
+
 // CRAFTING RECIPE TECHS
 /datum/chimeric_tech_node/residual_frankenbrew
 	name = "Impure lux filtration"
@@ -180,15 +212,8 @@
 	selection_weight = 8
 	prerequisites = list("INFESTATION_ROT_MULTIPLE_1")
 
-/datum/chimeric_tech_node/infestation_attack_vector
-	name = "Virulent blade"
-	description = "Pestilent blade now has a small chance to trigger when landing a successful blow, even whilst the target isn't infected."
-	string_id = "INFESTATION_ATTACK_VECTOR"
-	required_tier = 1
-	cost = 5
-	selection_weight = 2
-
 // SPECIAL RESEARCH
+/datum/chimeric_tech_node/sanctified_lampterns
 	name = "Sanctified lampterns"
 	description = "Allows fashioning fog repelling lampterns at anvils."
 	string_id = "SANCTIFIED_LAMPTERNS"

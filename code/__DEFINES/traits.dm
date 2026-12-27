@@ -1,6 +1,9 @@
 #define SIGNAL_ADDTRAIT(trait_ref) ("addtrait " + trait_ref)
 #define SIGNAL_REMOVETRAIT(trait_ref) ("removetrait " + trait_ref)
 
+/// Items supplied by the church cannot be donated to its altar.
+#define TRAIT_CHURCH_IMPORTED "church_imported"
+
 // ROGUETRAITS (description when rmb skills button)
 #define TRAIT_WEBWALK "Webwalker"
 #define TRAIT_WEBSPINNER "Webspinner"
@@ -181,6 +184,7 @@
 
 //AREA BASED STATBOONS/MALUSES
 #define TRAIT_GUARDSMAN "Vigilant Guardsman"
+#define TRAIT_SACRED_GROUNDS "Sacred Grounds"
 #define TRAIT_GUARDSMAN_DISGRACED "Disgraced Guardsman"
 #define TRAIT_WOODSMAN "Talented Woodsman" //warden/poacher
 #define TRAIT_TAVERN_FIGHTER "Tavern Fighter"
@@ -194,6 +198,8 @@
 #define TRAIT_PERFECT_TRACKER "Huntmaster" //Will always find any tracks and analyzes them perfectly.
 #define TRAIT_DEATHSIGHT "Veiled Whispers" // Is notified when a player character dies, but not told exactly where or how.
 //Hearthstone/Azure end.
+#define TRAIT_TRACKLESS "Trackless"
+#define TRAIT_NO_ROT "No Rot"
 
 // ROGUEspecialTRAITS (description when rmb skills button)
 #define TRAIT_CIVILIZEDBARBARIAN "Expert Pugilist"
@@ -432,7 +438,6 @@
 #define TRAIT_UNSEEMLY "Ugly"
 #define TRAIT_DUALWIELDER "Dual Wielder"
 #define TRAIT_AMBIDEXTROUS "Ambidextrous"
-#define TRAIT_SENTINELOFWITS "Sentinel of Wits"
 #define TRAIT_KEENEARS "Keen Ears"
 #define TRAIT_CICERONE "Cicerone"
 #define TRAIT_FACELESS_KNOWN "Faceless but Known" //recognizable despite having no face (skeletonized head - for skeleton) — does NOT bypass TRAIT_DISFIGURED
@@ -530,6 +535,7 @@ GLOBAL_LIST_INIT(roguetraits, list(
 	TRAIT_RALLIED = span_info("I have been encouraged to keep myself together, I will not falter in face of the terrors of Psydonia."),
 	TRAIT_TAVERN_FIGHTER = span_info("I am vigilant in my duties. The Tavern is my home, none shall dare oppose me or skip out on payment."),
 	TRAIT_GUARDSMAN = span_info("I am vigilant in my duties. In the town of Azure Peak, my abilities are sharper due to my routine and familiarity."),
+	TRAIT_SACRED_GROUNDS = span_info("The Ten strengthen me within their church's consecrated halls."),
 	TRAIT_GUARDSMAN_DISGRACED = span_warning("I have betrayed my oath. My vigilance falters in the town. I must beg forgiveness to restore my honor, or see my betrayal through to the end."),
 	TRAIT_WOODSMAN = span_info("I am vigilant in my duties. In the grove and coast of Azure Peak, my abilities are sharper due to my routine and familiarity."),
 	TRAIT_ANTHRAXI = span_info("I am the deadliest being in the underdark. No beast or foe can ever hope to match me in the caves."),
@@ -689,7 +695,6 @@ GLOBAL_LIST_INIT(roguetraits, list(
 	TRAIT_HERETIC_SEER = span_info("I can tell other Ascendant followers without sharing their faith."),
 	TRAIT_DUALWIELDER = span_info("While wielding two one-hand weapons with at least Journeyman skill on each, I alternate attacks between them. After 4 strikes, I'll attack with both at once. My parry and dodge are reduced by 5% while holding two weapons (or no weapons)."),
 	TRAIT_AMBIDEXTROUS = span_info("I can use either hand at full strength."),
-	TRAIT_SENTINELOFWITS = span_info("My Intelligence aids in my defense. Every 2 points above 10 INT become an additional 10% chance to dodge or parry. Does not count positive buffs from potions or substances."),
 	TRAIT_KEENEARS = span_info("I've a good pair of ears, and can tell who is speaking, even when they're out of sight. I can also hear whispers from further away."),
 	TRAIT_SCREENSHAKE = span_suicide("I don't feel very steady anymore..."),
 	TRAIT_GRAVEROBBER = span_info("My experience with 'post-mortem artifact recovery' has allowed me to resist Necra's curse placed upon those who disturb resting places."),
@@ -950,6 +955,9 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 #define TRAIT_DEATHCOMA			"Death Coma" //Causes death-like unconsciousness
 #define TRAIT_FRESHSPAWN "freshspawn"
 #define TRAIT_CONTRACT_HOSTILE "contract_hostile"
+#define TRAIT_CONTRACT_SPAWNED "contract_spawned"
+#define TRAIT_FORCED_ORBITABLE "forced_orbitable"
+#define TRAIT_NPC_STEEL_KIT "npc_steel_kit"
 #define TRAIT_RELAYING_ATTACKER "relaying_attacker"
 #define TRAIT_CHARGE_AIRBORNE "charge_airborne"
 #define TRAIT_FAKEDEATH			"Fake Death" //Makes the owner appear as dead to most forms of medical examination
@@ -1023,6 +1031,7 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 #define TRAIT_NODROP_LITE		"nodroplite" // prevents the item from being removed from your hands while unconscious, i.e. by sleeping/crit
 #define TRAIT_NOEMBED			"noembed"
 #define TRAIT_NO_TELEPORT		"no-teleport" //you just can't
+#define TRAIT_CONTRACT_GEAR		"contract_gear" // spawn gears from a contract mob. If it despawns it will be deleted.
 
 //quirk traits
 #define TRAIT_AGEUSIA			"ageusia"
@@ -1054,6 +1063,7 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 #define EYE_DAMAGE "eye_damage"
 #define GENETIC_MUTATION "genetic"
 #define MAGIC_TRAIT "magic"
+#define CHURCH_MIRACLES_TRAIT "church_miracles"
 #define TRAUMA_TRAIT "trauma"
 #define SPECIES_TRAIT "species"
 #define ORGAN_TRAIT "organ"
@@ -1083,12 +1093,14 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 #define HOT_POTATO_TRAIT "hot-potato"
 #define HUGBOX_TRAIT "hugbox"
 #define GRAGGAR_ASSASSINATED "graggar_assassinated"
+#define CASTIFICO_TRAIT "castifico"
 #define CONTRACT_SPAWN_TRAIT "contract-spawn"
 
 #define TRAIT_I_AM_INVISIBLE_ON_A_BOAT "invisible_on_tram"
 
 //for ai
 #define TRAIT_SUBTREE_REQUIRED_OPERATIONAL_DATUM "element-required"
+#define TRAIT_AI_IGNORED "ai_ignored"
 
 /*/mob/living/proc/on_trait_gain(trait, source)
 	SEND_SIGNAL(src, COMSIG_TRAIT_GAIN, trait, source)

@@ -122,5 +122,4 @@
 			x++
 		else if((direct & WEST) && x > 1)
 			x--
-
-	Moved(oldloc, direct)
+		Moved(oldloc, direct)

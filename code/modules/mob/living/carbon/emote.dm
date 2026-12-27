@@ -87,6 +87,7 @@
 	message = "moans."
 	message_mime = "appears to moan!"
 	emote_type = EMOTE_AUDIBLE
+	needs_emotion = TRUE
 
 /datum/emote/living/carbon/roll
 	key = "roll"

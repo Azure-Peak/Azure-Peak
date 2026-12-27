@@ -271,7 +271,7 @@
 		hit_any = TRUE
 		sweep_hit_count++
 		var/target_zone = H.zone_selected || BODY_ZONE_CHEST
-		if(arcyne_strike(H, L, weapon, dmg, target_zone, blade_class, armor_penetration = strike_armor_pen, spell_name = name, damage_type = strike_damage_type, skip_animation = TRUE, intdamage_mult = strike_intdamage_mult) == ARCYNE_STRIKE_WARDED)
+		if(arcyne_strike(H, L, weapon, dmg, target_zone, blade_class, armor_penetration = get_strike_pen(), spell_name = name, damage_type = strike_damage_type, skip_animation = TRUE, intdamage_mult = strike_intdamage_mult) == ARCYNE_STRIKE_WARDED)
 			continue
 		if(length(hit_sound))
 			playsound(get_turf(L), hit_sound, 100, TRUE)
@@ -325,6 +325,9 @@
 
 /datum/action/cooldown/spell/telegraphed_strike/proc/get_strike_damage()
 	return damage
+
+/datum/action/cooldown/spell/telegraphed_strike/proc/get_strike_pen()
+	return strike_armor_pen
 
 /datum/action/cooldown/spell/telegraphed_strike/proc/on_hit_target(mob/living/H, mob/living/L, facing)
 	return

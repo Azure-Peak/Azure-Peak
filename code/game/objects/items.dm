@@ -258,7 +258,7 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 	///played when an item that is equipped blocks a hit
 	var/list/blocksound
 
-	var/thrown_damage_flag = "blunt"
+	var/thrown_damage_flag
 
 	var/holster_sound // played when item is placed on hip_r or hip_l, the belt side slots
 
@@ -321,6 +321,9 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 	var/vorpal = FALSE
 	/// aspects of prima materia for alchemical use. see prima_materia.dm
 	var/list/materia = list()
+	var/church_relic_patron
+	var/church_relic_guarded = FALSE
+	var/obj/effect/dummy/lighting_obj/church_relic/church_relic_light
 
 /obj/item/Initialize(mapload)
 	. = ..()
@@ -760,7 +763,9 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 			if(rog_ammo.BB) //javelins are in the same path but have no projectile variables, causing a runtime when you exmaine them, lets check if there are actual projectile attributes first
 				if(rog_ammo.BB.damage)
 					inspec += "\n<b>PROJECTILE DAMAGE:</b> [rog_ammo.BB.damage]"
-				inspec += "\n<b>Armor Penetration:</b> [rog_ammo.BB.armor_penetration > PEN_NONE ? colorgrade_rating(uppertext(rog_ammo.BB.flag), rog_ammo.BB.armor_penetration) : "<font color='#808080'>NONE</font>"]"
+				if(rog_ammo.BB.flag)
+					inspec += "\n<b>Damage Type:</b> [capitalize(rog_ammo.BB.flag)]"
+				inspec += "\n<b>Armor Penetration:</b> [rog_ammo.BB.armor_penetration > PEN_NONE ? colorgrade_rating(capitalize(rog_ammo.BB.flag), rog_ammo.BB.armor_penetration) : "<font color='#808080'>None</font>"]"
 				if(rog_ammo.BB.min_range)
 					inspec += "\n<b>MINIMUM EFFECTIVE RANGE:</b> [rog_ammo.BB.min_range] tile(s)"
 				if(rog_ammo.BB.max_range)
@@ -778,9 +783,9 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 			inspec += C.defense_examine()
 			inspec += "<table align='center'; width='100%'; height='100%';border: 1px solid white;border-collapse: collapse><tr style='vertical-align:top'><td width = 35%>"
 			inspec += "<b>COVERAGE: <br></b>"
-			if(!C.body_parts_covered)
+			var/list/zonelist = body_parts_covered2organ_names(C.body_parts_covered_dynamic)
+			if(!length(zonelist))
 				inspec += "<b>NONE!</b>"
-			var/list/zonelist = body_parts_covered2organ_names(C.body_parts_covered)
 			var/count = 0
 			for(var/zone in zonelist)
 				var/add_divider = TRUE
@@ -999,6 +1004,9 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 
 /obj/item/proc/afterdrop(mob/user)
 
+/obj/item/proc/on_drop_key(mob/living/user)
+	return FALSE
+
 // called when "found" in pockets and storage items. Returns 1 if the search should end.
 /obj/item/proc/on_found(mob/finder)
 	return
@@ -1065,6 +1073,8 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 //If you are making custom procs but would like to retain partial or complete functionality of this one, include a 'return ..()' to where you want this to happen.
 //Set disable_warning to TRUE if you wish it to not give you outputs.
 /obj/item/proc/mob_can_equip(mob/living/M, mob/living/equipper, slot, disable_warning = FALSE, bypass_equip_delay_self = FALSE)
+	if(SEND_SIGNAL(src, COMSIG_ITEM_MOB_CAN_EQUIP, M, slot, disable_warning) & COMPONENT_ITEM_BLOCK_EQUIP)
+		return FALSE
 	if((is_silver || (is_even_lesser_silver && is_npc(M)) || smeltresult == /obj/item/ingot/silver) && !is_lesser_silver && (HAS_TRAIT(M, TRAIT_SILVER_WEAK) &&	!M.has_status_effect(STATUS_EFFECT_ANTIMAGIC)))
 		var/datum/antagonist/vampire/V_lord = M.mind?.has_antag_datum(/datum/antagonist/vampire/)
 		if(V_lord?.generation >= GENERATION_METHUSELAH)
@@ -1194,7 +1204,7 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 		var/itempush = 0
 		if(w_class < 4)
 			itempush = 0 //too light to push anything
-		return hit_atom.hitby(src, 0, itempush, throwingdatum=throwingdatum, damage_flag = thrown_damage_flag)
+		return hit_atom.hitby(src, 0, itempush, throwingdatum=throwingdatum, damage_flag = thrown_damage_flag || bclass_to_armor_rating(thrown_bclass))
 
 /obj/item/throw_at(atom/target, range, speed, mob/thrower, spin=1, diagonals_first = 0, datum/callback/callback, force)
 	thrownby = thrower
@@ -1237,9 +1247,37 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 	if(!ismob(loc))
 		return
 	var/mob/owner = loc
-	var/mob/living/carbon/human/H
 	if(ishuman(owner))
-		H = owner
+		var/mob/living/carbon/human/H = owner
+		if(H.gloves == src)
+			H.update_inv_gloves()
+		else if(H.wear_mask == src)
+			H.update_inv_wear_mask()
+		else if(H.shoes == src)
+			H.update_inv_shoes()
+		else if(H.wear_ring == src)
+			H.update_inv_wear_id()
+		else if(H.wear_wrists == src)
+			H.update_inv_wrists()
+		else if(H.back == src || H.backr == src || H.backl == src)
+			H.update_inv_back()
+		else if(H.wear_neck == src)
+			H.update_inv_neck()
+		else if(H.wear_pants == src)
+			H.update_inv_pants()
+		else if(H.cloak == src)
+			H.update_inv_cloak()
+		else if(H.head == src)
+			H.update_inv_head()
+		else if(H.wear_armor == src)
+			H.update_inv_armor()
+		else if(H.wear_shirt == src)
+			H.update_inv_shirt()
+		else if(H.mouth == src)
+			H.update_inv_mouth()
+		else if(H.belt == src || H.beltr == src || H.beltl == src)
+			H.update_inv_belt()
+		return
 	var/flags = slot_flags
 	if(flags & ITEM_SLOT_GLOVES)
 		owner.update_inv_gloves()
@@ -1259,32 +1297,16 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 		owner.update_inv_pants()
 	if(flags & ITEM_SLOT_CLOAK)
 		owner.update_inv_cloak()
-	if(H)
-		if(flags & ITEM_SLOT_HEAD && H.head == src)
-			owner.update_inv_head()
-		if(flags & ITEM_SLOT_ARMOR && H.wear_armor == src)
-			owner.update_inv_armor()
-		if(flags & ITEM_SLOT_SHIRT && H.wear_shirt == src)
-			owner.update_inv_shirt()
-		if(flags & ITEM_SLOT_MOUTH && H.mouth == src)
-			owner.update_inv_mouth()
-		if(flags & ITEM_SLOT_BELT && H.belt == src)
-			owner.update_inv_belt()
-		if(flags & ITEM_SLOT_HIP && (H.beltr == src || H.beltl == src) )
-			owner.update_inv_belt()
-	else
-		if(flags & ITEM_SLOT_HEAD)
-			owner.update_inv_head()
-		if(flags & ITEM_SLOT_ARMOR)
-			owner.update_inv_armor()
-		if(flags & ITEM_SLOT_SHIRT)
-			owner.update_inv_shirt()
-		if(flags & ITEM_SLOT_MOUTH)
-			owner.update_inv_mouth()
-		if(flags & ITEM_SLOT_BELT)
-			owner.update_inv_belt()
-		if(flags & ITEM_SLOT_HIP)
-			owner.update_inv_belt()
+	if(flags & ITEM_SLOT_HEAD)
+		owner.update_inv_head()
+	if(flags & ITEM_SLOT_ARMOR)
+		owner.update_inv_armor()
+	if(flags & ITEM_SLOT_SHIRT)
+		owner.update_inv_shirt()
+	if(flags & ITEM_SLOT_MOUTH)
+		owner.update_inv_mouth()
+	if(flags & (ITEM_SLOT_BELT|ITEM_SLOT_HIP))
+		owner.update_inv_belt()
 
 
 ///Returns the temperature of src. If you want to know if an item is hot use this proc.
@@ -1730,14 +1752,14 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 			if(!def_armor.blunt && !def_armor.slash && !def_armor.stab && !def_armor.piercing)
 				str += "<b>NO ARMOR!</b>"
 			else
-				var/defense = "[SPAN_TOOLTIP(stat_hint_absorb(), "<u><b>ABSORB:</b></u>")] [colorgrade_rating("BLUNT", def_armor.blunt, elaborate = TRUE, max_tier = 5)]"
+				var/defense = "[SPAN_TOOLTIP(stat_hint_absorb(), "<u><b>ABSORB:</b></u>")] [colorgrade_rating("Blunt", def_armor.blunt, elaborate = TRUE, max_tier = 5)]"
 				defense += "<br>"
-				defense += "[SPAN_TOOLTIP(stat_hint_reduce(), "<u><b>REDUCE:</b></u>")] [colorgrade_rating("BURN", def_armor.fire, elaborate = TRUE, max_tier = 5)]"
+				defense += "[SPAN_TOOLTIP(stat_hint_reduce(), "<u><b>REDUCE:</b></u>")] [colorgrade_rating("Burn", def_armor.fire, elaborate = TRUE, max_tier = 5)]"
 				defense += "<br>"
 				defense += "[SPAN_TOOLTIP(stat_hint_block(), "<u><b>BLOCK:</b></u>")] "
-				defense += "[colorgrade_rating("SLASH", def_armor.slash, elaborate = TRUE)] | "
-				defense += "[colorgrade_rating("STAB", def_armor.stab, elaborate = TRUE)] | "
-				defense += "[colorgrade_rating("PIERCING", def_armor.piercing, elaborate = TRUE)]"
+				defense += "[colorgrade_rating("Slash", def_armor.slash, elaborate = TRUE)] | "
+				defense += "[colorgrade_rating("Stab", def_armor.stab, elaborate = TRUE)] | "
+				defense += "[colorgrade_rating("Piercing", def_armor.piercing, elaborate = TRUE)]"
 				str += "[defense]<br>"
 		else
 			str += "<b>NO ARMOR!</b>"
@@ -1837,7 +1859,7 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 			size_word = "huge"
 		if(WEIGHT_CLASS_GIGANTIC)
 			size_word = "gigantic"
-	return "Size: [size_word] ([grid_width]x[grid_height])."
+	return "Size: [size_word] ([grid_width / world.icon_size]x[grid_height / world.icon_size])."
 
 /obj/item/proc/apply_quality(mob/crafter, skill_path, forced_tier = null)
 	var/tier
@@ -1851,8 +1873,6 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 	item_quality = tier
 	var/prefix
 	switch(tier)
-		if(ITEM_QUALITY_LOOTED)
-			prefix = ITEM_QUALITY_PREFIX_LOOTED
 		if(ITEM_QUALITY_RUINED)
 			prefix = ITEM_QUALITY_PREFIX_RUINED
 		if(ITEM_QUALITY_AWFUL)
@@ -1881,21 +1901,20 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 		return 1
 	return ITEM_QUALITY_MULT(item_quality)
 
+/obj/item/proc/get_stockpile_units()
+	return max(1, FLOOR(get_stockpile_quality_mult(), 1))
+
 /obj/item/proc/mark_as_looted()
 	if(looted)
 		return
 	looted = TRUE
 	item_quality = ITEM_QUALITY_LOOTED
-	if(!no_looted_prefix) //anti metagame check
-		name = "[ITEM_QUALITY_PREFIX_LOOTED] [name]"
 
 /obj/item/proc/unmark_as_looted()
 	if(!looted)
 		return
 	looted = FALSE
 	item_quality = ITEM_QUALITY_STANDARD
-	if(!no_looted_prefix) //in case of fuckery
-		name = replacetext(name, "[ITEM_QUALITY_PREFIX_LOOTED] ", "")
 
 // Do not rename the item
 /obj/item/proc/mark_as_worn()

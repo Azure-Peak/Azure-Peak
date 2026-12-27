@@ -19,6 +19,8 @@
 	obfuscated_job = TRUE
 
 	advclass_cat_rolls = list(CTAG_GNOLL = 20)
+	job_traits = list(TRAIT_OUTLAW)
+	preview_species = /datum/species/gnoll
 	PQ_boost_divider = 10
 	round_contrib_points = 2
 
@@ -36,12 +38,18 @@
 		/datum/virtue/utility/bronzelimbs, //They should feel pain in their limbs given their state
 		/datum/virtue/movement/acrobatic, //This should be given to them when they are actually after a Hunted
 		/datum/virtue/utility/woodwalker, //This should be given to them when they are actually after a Hunted
+		/datum/virtue/combat/devotee, // Nope, give Blood Rush at T0 which is pretty powerful
+		/datum/virtue/combat/second_chance,
+		/datum/virtue/utility/prowler,
+		/datum/virtue/utility/drover, // No raising chicken you powergamer
+		/datum/virtue/utility/riding, // Illegal, sire
+		/datum/virtue/items/arsonist,
+		/datum/virtue/thief/drug_runner,
 		)
 	quirk_restrictions = list(/datum/quirk/noble)
 	job_subclasses = list(
-		/datum/advclass/gnoll/berserker,
-		/datum/advclass/gnoll/knight,
-		/datum/advclass/gnoll/templar,
+		/datum/advclass/gnoll/generic,
+		/datum/advclass/gnoll/champion,
 		/datum/advclass/gnoll/shaman,
 	)
 	vice_restrictions = list(/datum/charflaw/hunted, /datum/charflaw/targeted)
@@ -71,32 +79,34 @@
 			var/datum/antagonist/new_antag = new /datum/antagonist/gnoll()
 			H.mind.add_antag_datum(new_antag)
 			add_verb(H, /mob/living/carbon/human/proc/gnoll_inspect_skin)
-			add_verb(H, /mob/living/carbon/human/proc/gnoll_toggle_pelt_repair)
+
+/datum/outfit/job/roguetown/gnoll
+	var/head_pelt_type
+	var/torso_pelt_type
+	var/arm_pelt_type
+	var/leg_pelt_type
+	var/underhide_type
+
+/datum/outfit/job/roguetown/gnoll/pre_equip(mob/living/carbon/human/H, visualsOnly = FALSE)
+	if(visualsOnly)
+		return
+	H.set_species(/datum/species/gnoll)
+	H.equip_gnoll_pelts(head_pelt_type, torso_pelt_type, arm_pelt_type, leg_pelt_type, underhide_type)
+	backr = /obj/item/storage/backpack/rogue/satchel/gnoll
+	backpack_contents = list(/obj/item/storage/belt/rogue/pouch/healing = 1)
+	don_pelt(H)
 
 /datum/outfit/job/roguetown/gnoll/proc/don_pelt(mob/living/carbon/human/H)
-	if(H.mind)
-		H.set_blindness(0)
-		H.AddSpell(new /obj/effect/proc_holder/spell/self/claws/gnoll)
-		H.AddSpell(new /obj/effect/proc_holder/spell/self/howl/gnoll)
-		H.mind.AddSpell(new /datum/action/cooldown/spell/gnoll/consume)
-		H.AddComponent(/datum/component/gnoll_combat_tracker)
-
-		var/obj/effect/proc_holder/spell/invoked/gnoll_sniff/F = new()
-		var/obj/effect/proc_holder/spell/invoked/invisibility/gnoll/I = new()
-		I.sniff_spell = F // Link them
-
-		var/obj/effect/proc_holder/spell/invoked/abduct/S = new /obj/effect/proc_holder/spell/invoked/abduct()
-		S.destination_turf = get_turf(H) // Set the anchor to where they spawn/don the outfit
-		H.AddSpell(S)
-		H.AddSpell(F)
-		H.AddSpell(I)
-
-		var/mode = SSgnoll_scaling.get_gnoll_scaling()
-		if(mode == GNOLL_SCALING_DYNAMIC)
-			to_chat(H, span_bignotice("I can expect to be joined by my pack this week. I should wait for them and group up."))
-		else
-			to_chat(H, span_bignotice("Isolated from my pack, I am likely a lone soul this week. I should especially avoid getting killed, and look for my pack next week."))
-		to_chat(H, span_bignotice("Graggar is patient, and values good strategy. I mustn't be hasty, especially if my marks prove difficult to isolate.\n Perhaps there is merit in forging alliances, or setting up camp."))
+	H.set_blindness(0)
+	H.AddComponent(/datum/component/gnoll_combat_tracker)
+	if(!H.client)
+		return
+	var/mode = SSgnoll_scaling.get_gnoll_scaling()
+	if(mode == GNOLL_SCALING_DYNAMIC)
+		to_chat(H, span_bignotice("I can expect to be joined by my pack this week. I should wait for them and group up."))
+	else
+		to_chat(H, span_bignotice("Isolated from my pack, I am likely a lone soul this week. I should especially avoid getting killed, and look for my pack next week."))
+	to_chat(H, span_bignotice("Graggar is patient, and values good strategy. I mustn't be hasty, especially if my marks prove difficult to isolate.\n Perhaps there is merit in forging alliances, or setting up camp."))
 
 /datum/class_choice/gnoll_pelt
 	name = "Pelt"
@@ -165,25 +175,22 @@
 	set name = "Inspect Pelt"
 	set category = "RoleUnique.Gnoll"
 	set desc = "Examine your gnoll skin armor"
-	if(!istype(skin_armor, /obj/item/clothing/suit/roguetown/armor/vampiric/gnoll))
+	var/found = FALSE
+	for(var/obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/pelt as anything in get_gnoll_pelts())
+		pelt.Topic(null, list("inspect" = "1"), src)
+		found = TRUE
+	if(!found)
 		to_chat(src, span_warning("You don't have any gnoll skin armor to inspect!"))
-		return
-	var/obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/GA = skin_armor
-	GA.Topic(null, list("inspect" = "1"), src)
 
-/mob/living/carbon/human/proc/gnoll_toggle_pelt_repair()
-	set name = "Toggle Pelt Repair From Shards"
-	set category = "RoleUnique.Gnoll"
-	set desc = "Toggle whether vampiric shard consumption repairs your skin armor."
+/mob/living/carbon/human/proc/equip_gnoll_pelts(head_pelt_type, torso_pelt_type, arm_pelt_type, leg_pelt_type, underhide_type)
+	skin_armor = new head_pelt_type(src)
+	equip_to_slot(new torso_pelt_type(src), SLOT_ARMOR, TRUE)
+	equip_to_slot(new arm_pelt_type(src), SLOT_CLOAK, TRUE)
+	equip_to_slot(new leg_pelt_type(src), SLOT_PANTS, TRUE)
+	equip_to_slot(new underhide_type(src), SLOT_SHIRT, TRUE)
 
-	var/datum/component/vampiric_striker/vamp_comp = GetComponent(/datum/component/vampiric_striker)
-	if(!vamp_comp)
-		to_chat(src, span_warning("You don't possess the ability required to attune your pelt!"))
-		return
-
-	vamp_comp.repairs_enabled = !vamp_comp.repairs_enabled
-
-	if(vamp_comp.repairs_enabled)
-		to_chat(src, span_notice("Armor shards will now repair your pelt."))
-	else
-		to_chat(src, span_warning("Armor shards will no longer repair your pelt. Warning, this prevents gaining buffs from picking up shards."))
+/mob/living/carbon/human/proc/get_gnoll_pelts()
+	var/list/pelts = list()
+	for(var/obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/pelt in list(skin_armor, wear_armor, cloak, wear_pants, wear_shirt))
+		pelts += pelt
+	return pelts

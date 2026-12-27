@@ -30,6 +30,9 @@
 
 
 //Loot
+/obj/item/roguekey/psy_bog
+	abstract_type = /obj/item/roguekey/psy_bog
+
 /obj/item/roguekey/psy_bog/exit
 	name = "Rusted key"
 	desc = "A strange key...ever enduring."

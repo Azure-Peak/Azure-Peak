@@ -184,7 +184,7 @@
 
 /obj/item/organ/eyes/night_vision/wild_goblin/on_life()
 	. = ..()
-	if(!istype(owner, /mob/living/carbon/human/species/goblin) && !istype(owner?.dna?.species, /datum/species/goblin))
+	if(!istype(owner, /mob/living/carbon/human/species/goblin) && !istype(owner?.dna?.species, /datum/species/goblin) && !istype(owner?.dna?.species, /datum/species/hobgoblin))
 		if(prob(10))
 			pain_from_rejection()
 

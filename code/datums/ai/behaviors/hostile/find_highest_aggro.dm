@@ -37,6 +37,8 @@
 			controller.clear_blackboard_key(BB_HIGHEST_THREAT_MOB)
 			controller.clear_blackboard_key(target_key)
 			current_target = null
+		else if(controller.pursue_across_z(living_target))
+			return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_FAILED
 		else
 			var/maintain_range = controller.blackboard[BB_AGGRO_MAINTAIN_RANGE] || 12
 
@@ -159,7 +161,7 @@
 	if(length(candidates) == 1)
 		return candidates[1]
 
-	var/crowd_penalty = living_mob.contract_spawned ? AGGRO_CROWD_PENALTY_WARBAND : AGGRO_CROWD_PENALTY_BASE
+	var/crowd_penalty = HAS_TRAIT(living_mob, TRAIT_CONTRACT_SPAWNED) ? AGGRO_CROWD_PENALTY_WARBAND : AGGRO_CROWD_PENALTY_BASE
 	var/list/weights = list()
 
 	for(var/mob/living/candidate as anything in candidates)

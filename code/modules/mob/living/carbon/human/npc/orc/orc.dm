@@ -49,3 +49,11 @@
 	npc_archetype = /datum/npc_archetype/orc/warlord/juggernaut
 	threat_point = THREAT_ELITE
 	ambush_faction = "orcs"
+
+/mob/living/carbon/human/species/orc/npc/warlord/graggarite
+	npc_archetype = /datum/npc_archetype/orc/warlord/graggarite
+	threat_point = THREAT_ELITE_PLUS
+
+/mob/living/carbon/human/species/orc/npc/juggernaut/graggarite
+	npc_archetype = /datum/npc_archetype/orc/warlord/juggernaut/graggarite
+	threat_point = THREAT_ELITE_PLUS

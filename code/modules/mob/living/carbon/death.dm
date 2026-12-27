@@ -48,7 +48,7 @@
 		for(var/obj/item/embedded_item as anything in bodypart.embedded_objects)
 			bodypart.remove_embedded_object(embedded_item)
 
-/mob/living/carbon/spill_organs(no_brain, no_organs, no_bodyparts)
+/mob/living/carbon/spill_organs(no_brain, no_organs, no_bodyparts, throw_organs = TRUE)
 	var/atom/Tsec = drop_location()
 	if(!no_bodyparts)
 		if(no_organs)//so the organs don't get transfered inside the bodyparts we'll drop.
@@ -65,7 +65,8 @@
 				if(org_zone == BODY_ZONE_CHEST)
 					O.Remove(src)
 					O.forceMove(Tsec)
-					O.throw_at(get_edge_target_turf(src,pick(GLOB.alldirs)),rand(1,3),5)
+					if(throw_organs)
+						O.throw_at(get_edge_target_turf(src,pick(GLOB.alldirs)),rand(1,3),5)
 	else
 		for(var/X in internal_organs)
 			var/obj/item/organ/I = X
@@ -77,7 +78,8 @@
 				continue
 			I.Remove(src)
 			I.forceMove(Tsec)
-			I.throw_at(get_edge_target_turf(src,pick(GLOB.alldirs)),rand(1,3),5)
+			if(throw_organs)
+				I.throw_at(get_edge_target_turf(src,pick(GLOB.alldirs)),rand(1,3),5)
 
 /mob/living/carbon/spread_bodyparts()
 	for(var/obj/item/bodypart/bodypart as anything in bodyparts)

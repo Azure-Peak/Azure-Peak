@@ -1,5 +1,5 @@
 /obj/effect/temp_visual/telegraph/marker
-	light_color = GLOW_COLOR_EARTHEN
+	light_color = TELEGRAPH_COLOR_EARTHEN
 	light_outer_range = 2
 	duration = 1.5 SECONDS
 

@@ -20,6 +20,7 @@ export type ColorPickerData = {
   default_color: string;
   message: string;
   named_presets: Record<string, string> | null;
+  theme: string | null;
 };
 
 export const ColorPickerModal = () => {
@@ -30,6 +31,7 @@ export const ColorPickerModal = () => {
     title,
     default_color = '#000000',
     message,
+    theme,
   } = data;
 
   const [selectedColor, setSelectedColor] = useState<HsvaColor>(
@@ -41,6 +43,7 @@ export const ColorPickerModal = () => {
       height={message ? 465 : 430}
       title={title || 'Colour Editor'}
       width={700}
+      theme={theme || undefined}
     >
       {!!timeout && <Loader value={timeout} />}
       <Window.Content className="ColorPicker">

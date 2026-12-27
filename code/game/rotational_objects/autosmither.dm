@@ -526,6 +526,7 @@
 	var/atom/drop_target = get_turf(src)
 	for(var/i in 1 to current.createditem_num)
 		new_item = new current.created_item(drop_target)
+		new_item.was_crafted = TRUE
 		new_item.add_seals(current_seals & ITEM_SEALS_SURVIVE_CRAFTING)
 		if(new_item.obj_integrity < new_item.max_integrity)
 			new_item.obj_integrity = new_item.max_integrity

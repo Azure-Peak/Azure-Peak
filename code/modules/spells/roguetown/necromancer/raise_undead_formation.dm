@@ -75,32 +75,6 @@
 		if(!S)
 			continue
 
-		var/aggro_range = 8
-
-		for(var/mob/living/M in view(aggro_range, S))
-			if(M == S)
-				continue
-			if(M.stat == DEAD)
-				continue
-			if(M.mind)
-				continue
-			if(!M.ai_controller)
-				continue
-			if(M.faction_check_mob(S))
-				continue
-			if(M.faction_check_mob(owner))
-				continue
-
-			M.ai_controller.set_blackboard_key(BB_BASIC_MOB_CURRENT_TARGET, S)
-			M.ai_controller.set_blackboard_key(BB_HIGHEST_THREAT_MOB, S)
-
-			var/datum/component/ai_aggro_system/aggro = M.GetComponent(/datum/component/ai_aggro_system)
-
-			if(aggro)
-				aggro.add_threat_to_mob(S, 1000)
-				aggro.add_threat_to_mob(owner, -1000)
-
-
 		apply_mob_lifespan(S, owner, spawn_lifespan)
 
 	return TRUE

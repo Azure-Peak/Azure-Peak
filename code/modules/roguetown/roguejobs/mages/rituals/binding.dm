@@ -196,59 +196,22 @@
 				to_chat(user, span_notice("You channel the ritual's magic into the vestige, returning [vestige.stored_familiar.name] to this plane!"))
 				vestige.stored_familiar.loc = loc
 				vestige.stored_familiar.grab_ghost(force = TRUE)
-				vestige.stored_familiar.familiar_summoner = user
+				if(QDELETED(vestige.stored_familiar.familiar_summoner))
+					vestige.stored_familiar.familiar_summoner = user
 				vestige.stored_familiar.update_icon()
 				vestige.stored_familiar.visible_message(span_notice("[vestige.stored_familiar.name] is restored to life by [user]'s magic!"))
 				vestige.stored_familiar = null
 				. = TRUE
 
 /datum/runeritual/binding/release_familiar
-	name = "Release Familiar"
-	desc = "Terminate your contract with a familiar, sending them back from whence they came unharmed."
+	name = FAMILIAR_RELEASE_NAME
+	desc = FAMILIAR_RELEASE_DESC
 	blacklisted = FALSE
 	invocation = "Exsolvo spiritus!" // "release spirit." very creative
 
 /datum/runeritual/binding/release_familiar/on_finished_recipe(mob/living/user, list/selected_atoms, turf/loc)
-	. = ..()
-	var/mob/living/carbon/human/species/familiar/fam
-	for(var/mob/living/carbon/human/species/familiar/existing_fam in GLOB.alive_mob_list + GLOB.dead_mob_list)
-		if(existing_fam.familiar_summoner == user)
-			fam = existing_fam
-	if(!istype(fam))
-		return FALSE
-	if(!isturf(fam.loc) && !istype(fam.loc, /obj/item/magic/familiar)) // if they're not in a vestige or on the ground, they might be possessing someone, so don't allow them to be desummoned
-		to_chat(user, span_warning("The familiar or its vestige must be on the ground."))
-		return FALSE
-	if(QDELETED(fam))
-		to_chat(user, span_warning("The familiar is already gone."))
-		return
-	to_chat(user, span_warning("You feel your link with [fam.name] break."))
-	to_chat(fam, span_warning("You feel your link with [user.name] break, you are free."))
-
-	fam.familiar_summoner = null
-	GLOB.character_ckey_list -= fam.real_name
-
-	user.mind?.RemoveSpell(/datum/action/cooldown/spell/message_familiar)
-	fam.mind?.RemoveSpell(/datum/action/cooldown/spell/message_summoner)
-	fam.mind?.unknow_all_people()
-
-	if(istype(fam, /mob/living/carbon/human/species/familiar/void))
-		var/static/list/refund_costs = list(/obj/item/magic/artifact = 1, /obj/item/magic/voidstone = 2, /obj/item/magic/leyline = 1)
-		for(var/index in refund_costs)
-			for(var/i in 1 to refund_costs[index])
-				new index(loc)
-
-	var/exit_msg
-	if(isdead(fam))
-		exit_msg = "[fam.name]'s vestige vanishes in a puff of smoke."
-	else
-		exit_msg = "[fam.name] looks in the direction of [user.name] one last time, before opening a portal and vanishing into it."
-	var/obj/item/vestige = fam.loc // can actually be a conjured weapon, vestige, or orb
-	if(istype(vestige))
-		QDEL_NULL(vestige)
-	fam.visible_message(span_warning(exit_msg))
-	QDEL_NULL(fam)
-	return TRUE
+	..()
+	return user.release_bound_familiar(loc)
 
 /datum/runeritual/binding/planar_pact
 	name = "Planar Pact"

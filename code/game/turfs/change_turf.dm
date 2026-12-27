@@ -100,8 +100,6 @@ GLOBAL_LIST_INIT(blacklisted_automated_baseturfs, typecacheof(list(
 
 	var/oldPA = primary_area
 
-	STOP_PROCESSING(SSweather,src)
-
 	var/list/old_baseturfs = baseturfs
 
 	var/list/post_change_callbacks = list()
@@ -141,13 +139,11 @@ GLOBAL_LIST_INIT(blacklisted_automated_baseturfs, typecacheof(list(
 
 	W.primary_area = oldPA
 
-	START_PROCESSING(SSweather,W)
 	if(isopenspa)
 		var/turf/belo = get_step_multiz(W, DOWN)
 		for(var/x in 1 to 5)
 			if(belo)
 				belo.update_see_sky()
-				START_PROCESSING(SSweather,belo)
 				belo = get_step_multiz(belo, DOWN)
 			else
 				break

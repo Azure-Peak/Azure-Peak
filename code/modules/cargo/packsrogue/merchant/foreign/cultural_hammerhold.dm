@@ -78,24 +78,24 @@
 	ship_qty_min = 2
 	ship_qty_max = 5
 
-/datum/supply_pack/rogue/hammerhold/slayer_axe
-	name = "Slayer Axe"
+/datum/supply_pack/rogue/hammerhold/hornwulf_axe
+	name = "Hornwulf's Axe"
 	cost = 600
-	contains = list(/obj/item/rogueweapon/stoneaxe/woodcut/steel/slayer)
+	contains = list(/obj/item/rogueweapon/stoneaxe/woodcut/steel/hornwulf)
 	ship_qty_min = 1
 	ship_qty_max = 1
 
-/datum/supply_pack/rogue/hammerhold/slayer_greataxe
-	name = "Slayer Greataxe"
+/datum/supply_pack/rogue/hammerhold/hornwulf_greataxe
+	name = "Hornwulf's Greataxe"
 	cost = 750
-	contains = list(/obj/item/rogueweapon/stoneaxe/battle/slayer)
+	contains = list(/obj/item/rogueweapon/stoneaxe/battle/hornwulf)
 	ship_qty_min = 1
 	ship_qty_max = 1
 
-/datum/supply_pack/rogue/hammerhold/slayer_belt
+/datum/supply_pack/rogue/hammerhold/hornwulf_belt
 	name = "Rugged Dwarven Belt"
 	cost = 80
-	contains = list(/obj/item/storage/belt/rogue/leather/slayer)
+	contains = list(/obj/item/storage/belt/rogue/leather/hornwulf)
 	ship_qty_min = 1
 	ship_qty_max = 2
 
@@ -106,8 +106,8 @@
 	ship_qty_min = 1
 	ship_qty_max = 2
 
-/datum/supply_pack/rogue/hammerhold/grudgebearer_smith_kit
-	name = "Grudgebearer Smith Harness"
+/datum/supply_pack/rogue/hammerhold/isenban_smith_kit
+	name = "Isenban War-Smith Harness"
 	no_name_quantity = TRUE
 	cost = 720
 	contains = list(
@@ -119,8 +119,8 @@
 	ship_qty_min = 1
 	ship_qty_max = 1
 
-/datum/supply_pack/rogue/hammerhold/grudgebearer_soldier_kit
-	name = "Grudgebearer Soldier Harness"
+/datum/supply_pack/rogue/hammerhold/isenban_soldier_kit
+	name = "Isenban Dreng Harness"
 	no_name_quantity = TRUE
 	cost = 1000
 	contains = list(

@@ -1,7 +1,7 @@
 /datum/action/cooldown/spell/advance
 	source_aspect = /datum/magic_aspect/pseudo/spellblade
 	name = "Advance!"
-	desc = "Leap forward up to 4 tiles, passing through enemies, then stab ahead on landing. \
+	desc = "Leap up to 4 tiles onto the aimed tile, striking anyone on it, and then slash a 3x1 area in front of you. \
 		At 3+ momentum: consumes 3 to double damage. \
 		Strikes your aimed bodypart. Can be deflected by Defend stance."
 	button_icon = 'icons/mob/actions/classuniquespells/spellblade.dmi'
@@ -33,9 +33,14 @@
 
 	var/leap_range = 4
 	var/base_damage = 30
+	var/landing_damage = 40
 	var/empowered_mult = 2
 	var/momentum_cost = 3
 	var/step_delay = 1
+	var/slash_delay = TELEGRAPH_SKILLSHOT
+
+/datum/action/cooldown/spell/advance/momentum_empower_threshold()
+	return momentum_cost
 
 /datum/action/cooldown/spell/advance/cast(atom/cast_on)
 	. = ..()
@@ -50,13 +55,12 @@
 
 	H.say("Procede!", forced = "spell", language = /datum/language/common)
 
-	var/turf/target_turf = get_turf(cast_on)
 	var/turf/start = get_turf(H)
-	var/facing = get_dir(start, target_turf) || H.dir
+	var/turf/aim = get_aim_turf(start, cast_on)
 	var/def_zone = H.zone_selected || BODY_ZONE_CHEST
 
-	var/turf/first_step = get_step(start, facing)
-	if(!first_step || first_step.density)
+	var/first_dir = next_leap_dir(start, start, aim)
+	if(!first_dir || !can_leap_into(get_step(start, first_dir)))
 		to_chat(H, span_warning("There's no room to leap!"))
 		return FALSE
 
@@ -68,6 +72,13 @@
 		to_chat(H, span_notice("[momentum_cost] momentum released - empowered advance!"))
 
 	var/damage = empowered ? (base_damage * empowered_mult) : base_damage
+	var/impact_damage = empowered ? (landing_damage * empowered_mult) : landing_damage
+
+	var/list/landing_mark = list()
+	var/list/plan = simulate_leap(start, aim)
+	var/turf/predicted = plan[1]
+	if(predicted != start)
+		telegraph_apply(landing_mark, list(predicted), /obj/effect/temp_visual/telegraph/arcyne)
 
 	if(H.buckled)
 		H.buckled.unbuckle_mob(H, TRUE)
@@ -86,23 +97,23 @@
 
 	animate(H, pixel_z = prev_pixel_z + 18, time = 1, easing = EASE_OUT)
 
-	var/max_steps = leap_range
-	if(facing & (facing - 1))
-		max_steps = max(1, round(leap_range / sqrt(2), 1))
-
 	var/steps_taken = 0
-	for(var/i in 1 to max_steps)
+	var/last_dir = first_dir
+	for(var/i in 1 to leap_range)
 		if(H.stat != CONSCIOUS || H.IsParalyzed() || H.IsStun() || QDELETED(H))
 			break
 		var/turf/before = get_turf(H)
-		var/completed = leap_step(H, facing)
+		var/step_dir = next_leap_dir(before, start, aim)
+		if(!step_dir)
+			break
+		if(i > 1)
+			sleep(step_delay)
+		var/completed = leap_step(H, step_dir)
 		if(get_turf(H) != before) // a blocked diagonal can still leave us on the corner tile
 			steps_taken++
+			last_dir = step_dir
 		if(!completed)
 			break
-
-		if(i < max_steps)
-			sleep(step_delay)
 
 	// Slam down - fast drop with impact tilt
 	var/land_angle = pick(-20, -15, 15, 20)
@@ -112,48 +123,68 @@
 
 	H.pass_flags = old_pass
 	qdel(leap)
+	telegraph_clear(landing_mark)
 
-	var/turf/landing_turf = get_turf(H)
-	if(landing_turf?.zFall(H))
+	var/turf/landing = get_turf(H)
+	if(landing?.zFall(H))
 		return TRUE
 
 	if(steps_taken == 0)
 		to_chat(H, span_warning("My leap is blocked!"))
 		return TRUE
 
-	// Strike phase - stab 1 tile ahead of landing
-	var/turf/jab_turf = get_step(get_turf(H), facing)
-	if(!jab_turf)
-		H.visible_message(span_notice("[H] lands with a thrust at the air."))
-		return TRUE
-
 	var/hit_count = 0
 	var/deflected = FALSE
-	for(var/mob/living/victim in jab_turf)
+	var/list/struck = list()
+	new /obj/effect/temp_visual/kinetic_blast(landing)
+	for(var/mob/living/victim in landing)
 		if(victim == H || victim.stat == DEAD)
 			continue
 		if(spell_guard_check(victim, FALSE, H, punish_caster = deflected ? FALSE : null))
 			deflected = TRUE
 			continue
-		arcyne_strike(H, victim, held_weapon, damage, def_zone, BCLASS_STAB, spell_name = "Advance!")
+		arcyne_strike(H, victim, held_weapon, impact_damage, def_zone, BCLASS_STAB, spell_name = "Advance!", skip_animation = TRUE)
+		struck += victim
 		hit_count++
 
-	if(!hit_count)
-		// Also check landing tile for targets standing on top of caster
-		var/turf/landing = get_turf(H)
-		for(var/mob/living/victim in landing)
-			if(victim == H || victim.stat == DEAD)
+	var/slash_dir = last_dir
+	H.setDir(slash_dir)
+	var/list/slash_turfs = get_slash_turfs(landing, slash_dir)
+	var/list/indicator = list()
+	telegraph_apply(indicator, slash_turfs, /obj/effect/temp_visual/telegraph/arcyne)
+	H.changeNext_move(slash_delay)
+	H.Immobilize(slash_delay, ignore_canstun = TRUE)
+	sleep(slash_delay)
+	telegraph_clear(indicator)
+	if(QDELETED(H))
+		return TRUE
+	H.SetImmobilized(0, ignore_canstun = TRUE)
+	if(H.stat != CONSCIOUS || H.IsParalyzed() || H.IsStun())
+		return TRUE
+	var/turf/slash_center = get_step(landing, slash_dir)
+	if(slash_center)
+		H.do_attack_animation(slash_center, ATTACK_EFFECT_SLASH, held_weapon, item_animation_override = ATTACK_ANIMATION_SWIPE, used_intent = H.a_intent)
+	for(var/turf/T in slash_turfs)
+		var/obj/effect/temp_visual/special_intent/fx = new(T, 0.5 SECONDS)
+		fx.icon = 'icons/effects/effects.dmi'
+		fx.icon_state = "sweep_fx"
+	playsound(landing, pick('sound/combat/hits/bladed/largeslash (1).ogg', 'sound/combat/hits/bladed/largeslash (2).ogg', 'sound/combat/hits/bladed/largeslash (3).ogg'), 70, TRUE)
+
+	for(var/turf/T in slash_turfs)
+		for(var/mob/living/victim in T)
+			if(victim == H || victim.stat == DEAD || (victim in struck))
 				continue
 			if(spell_guard_check(victim, FALSE, H, punish_caster = deflected ? FALSE : null))
 				deflected = TRUE
 				continue
-			arcyne_strike(H, victim, held_weapon, damage, def_zone, BCLASS_STAB, spell_name = "Advance!")
+			arcyne_strike(H, victim, held_weapon, damage, def_zone, BCLASS_CUT, spell_name = "Advance!", skip_animation = TRUE)
+			struck += victim
 			hit_count++
 
 	if(!hit_count)
-		H.visible_message(span_notice("[H] lands with a thrust at the air."))
+		H.visible_message(span_notice("[H] lands with a slash at the air."))
 	else
-		H.visible_message(span_danger("[H] lands and drives [H.p_their()] [held_weapon.name] forward!"))
+		H.visible_message(span_danger("[H] lands and sweeps [H.p_their()] [held_weapon.name] in a wide arc!"))
 
 	log_combat(H, null, "used Advance! ([hit_count] hits)")
 	return TRUE
@@ -185,28 +216,57 @@
 		return get_turf(H) == destination
 	return FALSE
 
+/datum/action/cooldown/spell/advance/proc/get_aim_turf(turf/start, atom/aimed)
+	var/turf/aim = get_turf(aimed)
+	if(aim && aim != start)
+		return aim
+	return get_ranged_target_turf(start, owner.dir, leap_range)
+
+/datum/action/cooldown/spell/advance/proc/next_leap_dir(turf/current, turf/start, turf/aim)
+	if(!current || !aim || current == aim)
+		return 0
+	var/step_dir = get_dir(current, aim)
+	var/turf/next = get_step(current, step_dir)
+	if(!next || get_dist_euclidian(start, next) > leap_range + 0.5)
+		return 0
+	return step_dir
+
 /datum/action/cooldown/spell/advance/get_impact_turfs(atom/center)
 	. = list()
 	var/turf/start = get_turf(owner)
-	var/turf/aim = get_turf(center)
-	if(!start || !aim)
+	if(!start)
 		return
-	var/facing = get_dir(start, aim)
-	if(!facing)
+	var/turf/aim = get_aim_turf(start, center)
+	if(!aim)
 		return
-	var/diagonal = facing & (facing - 1)
-	var/max_steps = diagonal ? max(1, round(leap_range / sqrt(2), 1)) : leap_range
-	var/turf/landing = start
-	for(var/i in 1 to max_steps)
-		var/turf/next = get_step(landing, facing)
-		if(!can_leap_into(next))
-			break
-		if(diagonal && !can_leap_into(get_step(landing, facing & (NORTH|SOUTH))) && !can_leap_into(get_step(landing, facing & (EAST|WEST))))
-			break
-		landing = next
+	var/list/plan = simulate_leap(start, aim)
+	var/turf/landing = plan[1]
 	if(landing == start)
 		return
 	. += landing
-	var/turf/jab = get_step(landing, facing)
-	if(jab)
-		. += jab
+	. += get_slash_turfs(landing, plan[2])
+
+/datum/action/cooldown/spell/advance/proc/simulate_leap(turf/start, turf/aim)
+	var/turf/landing = start
+	var/last_dir = 0
+	for(var/i in 1 to leap_range)
+		var/step_dir = next_leap_dir(landing, start, aim)
+		if(!step_dir)
+			break
+		var/turf/next = get_step(landing, step_dir)
+		if(!can_leap_into(next))
+			break
+		if((step_dir & (step_dir - 1)) && !can_leap_into(get_step(landing, step_dir & (NORTH|SOUTH))) && !can_leap_into(get_step(landing, step_dir & (EAST|WEST))))
+			break
+		landing = next
+		last_dir = step_dir
+	return list(landing, last_dir)
+
+/datum/action/cooldown/spell/advance/proc/get_slash_turfs(turf/landing, facing)
+	. = list()
+	if(!landing || !facing)
+		return
+	for(var/slash_dir in list(turn(facing, 45), facing, turn(facing, -45)))
+		var/turf/T = get_step(landing, slash_dir)
+		if(T && !T.density)
+			. += T

@@ -15,30 +15,25 @@
 		/datum/skill/misc/medicine = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/craft/crafting = SKILL_LEVEL_APPRENTICE,
 	)
-	extra_context = "Contains randomized skills and stats."
+	extra_context = "Contains randomized skills and stats. Necra recieves lesser ritualist. Starts Heretic branded always + Excommunicated branded, unless wanted."
 
 /datum/outfit/job/roguetown/vagabond/excommunicated/pre_equip(mob/living/carbon/human/H)
 	..()
-	if(should_wear_femme_clothes(H))
-		armor = /obj/item/clothing/suit/roguetown/shirt/rags
-	else if(should_wear_masc_clothes(H))
-		pants = /obj/item/clothing/under/roguetown/tights/vagrant
-		if(prob(50))
-			pants = /obj/item/clothing/under/roguetown/tights/vagrant/l
-		shirt = /obj/item/clothing/suit/roguetown/shirt/undershirt/vagrant
-		if(prob(50))
-			shirt = /obj/item/clothing/suit/roguetown/shirt/undershirt/vagrant/l
+	//inheret the other stuff
 
-	if(prob(33))
-		cloak = /obj/item/clothing/cloak/half/brown
-		gloves = /obj/item/clothing/gloves/roguetown/fingerless
-
+	head = /obj/item/clothing/head/roguetown/roguehood
+	armor = /obj/item/clothing/suit/roguetown/shirt/undershirt/priest //more distinctly 'faithful' look, their robes were taken away though.
+	H.cmode_music = 'sound/music/cmode/church/combat_acolyte.ogg' // our cleric pre_equip handles cmode music this is our fallback
+	neck = apply_cleric_pre_equip(H) //needed to cast + adjusts cmode music
 	r_hand = /obj/item/rogueweapon/woodstaff
 
 	if (H.mind)
 		var/datum/devotion/C = new /datum/devotion(H, H.patron)
 		C.grant_miracles(H, cleric_tier = CLERIC_T4, passive_gain = CLERIC_REGEN_MINOR)
-		GLOB.excommunicated_players += H.real_name // john roguetown, you are EXCOMMUNICADO.
+		GLOB.excommunicated_players += H.real_name // HERETIC, SHAME!
+		if (!H.has_flaw(/datum/charflaw/wanted)) // wanted vagabonds do not get that you are EXCOMMUNICADO'd leeway, you know what you signed up. Fuck you.
+			ADD_TRAIT(H, TRAIT_EXCOMMUNICATED, TRAIT_GENERIC)
+			//no debuffs, look into the bishop's job file and those debuffs from there. It wouldn't be playable 1:1
 		H.adjust_skillrank(/datum/skill/magic/holy, rand(1,4), TRUE)
 		H.adjust_skillrank(/datum/skill/craft/cooking, rand(1,4), TRUE)
 		H.STAWIL = rand(8, 20) //Many fall in the face of chaos, but not this one, not today.

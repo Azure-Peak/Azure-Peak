@@ -8,7 +8,7 @@
  * * timeout - The timeout of the picker, after which the modal will close and qdel itself. Set to zero for no timeout.
  * * autofocus - The bool that controls if this picker should grab window focus.
  */
-/proc/tgui_color_picker(mob/user, message, title, default = "#000000", timeout = 0, autofocus = TRUE, desired_format = 6, include_crunch = TRUE, list/named_presets)
+/proc/tgui_color_picker(mob/user, message, title, default = "#000000", timeout = 0, autofocus = TRUE, desired_format = 6, include_crunch = TRUE, list/named_presets, theme)
 	if (!user)
 		user = usr
 	if (!istype(user))
@@ -21,7 +21,7 @@
 	if(isnull(user.client))
 		return null
 
-	var/datum/tgui_color_picker/picker = new(user, message, title, default, timeout, autofocus, desired_format, include_crunch, named_presets)
+	var/datum/tgui_color_picker/picker = new(user, message, title, default, timeout, autofocus, desired_format, include_crunch, named_presets, theme)
 	picker.ui_interact(user)
 	picker.wait()
 	if (picker)
@@ -56,8 +56,10 @@
 	var/include_crunch = null
 	/// Named preset colors (assoc list of name = hex), shown as a labeled grid in the picker
 	var/list/named_presets
+	var/theme
 
-/datum/tgui_color_picker/New(mob/user, message, title, default, timeout, autofocus, desired_format, include_crunch, list/named_presets)
+/datum/tgui_color_picker/New(mob/user, message, title, default, timeout, autofocus, desired_format, include_crunch, list/named_presets, theme)
+	src.theme = theme
 	src.autofocus = autofocus
 	src.title = title
 	src.default = default
@@ -105,6 +107,7 @@
 	.["default_color"] = default
 	.["message"] = message
 	.["named_presets"] = named_presets || null
+	.["theme"] = theme
 
 /datum/tgui_color_picker/ui_data(mob/user)
 	. = list()

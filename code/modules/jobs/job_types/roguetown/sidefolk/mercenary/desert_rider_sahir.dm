@@ -1,4 +1,8 @@
 #define SAHIR_PHASE_DURATION_MULTIPLIER 2
+#define ZIQA_PRESSED_SCORE 45
+#define ZIQA_EXTRA_HOSTILE_BONUS 15
+#define ZIQA_WOUNDED_BONUS 20
+#define ZIQA_WOUNDED_RATIO 0.5
 
 /datum/advclass/mercenary/desert_rider_sahir
 	name = "Desert Rider Sahir"
@@ -103,6 +107,7 @@
 	cooldown_time = 45 SECONDS
 	spell_impact_intensity = SPELL_IMPACT_LOW
 	spell_requirements = SPELL_REQUIRES_NO_ANTIMAGIC | SPELL_REQUIRES_HUMAN
+	npc_escape = TRUE
 
 /datum/action/cooldown/spell/sahir_sandstorm/can_cast_spell(feedback = TRUE)
 	. = ..()
@@ -132,6 +137,27 @@
 		new /obj/effect/particle_effect/smoke/sahir_sandstorm(storm_turf)
 	return TRUE
 
+/datum/action/cooldown/spell/sahir_sandstorm/can_use(atom/target)
+	return isliving(owner)
+
+/datum/action/cooldown/spell/sahir_sandstorm/npc_cast_target(atom/target)
+	return owner
+
+/datum/action/cooldown/spell/sahir_sandstorm/npc_use_chance(atom/target)
+	var/mob/living/sahir = owner
+	if(!istype(sahir) || sahir.has_status_effect(/datum/status_effect/debuff/slip_recovery))
+		return 0
+	var/hostiles = npc_hostiles_in(npc_turfs_around(get_turf(sahir), 1))
+	if(!hostiles)
+		return 0
+	var/wounded = sahir.health < sahir.maxHealth * ZIQA_WOUNDED_RATIO
+	var/datum/ai_controller/controller = sahir.ai_controller
+	if(hostiles < 2 && !wounded && controller && controller.blackboard[BB_CASTER_MELEE])
+		return 0
+	. = ZIQA_PRESSED_SCORE + ZIQA_EXTRA_HOSTILE_BONUS * (hostiles - 1)
+	if(wounded)
+		. += ZIQA_WOUNDED_BONUS
+
 /obj/effect/particle_effect/smoke/sahir_sandstorm
 	name = "sandstorm"
 	color = "#e3c68a"
@@ -139,3 +165,7 @@
 	breathin = FALSE
 
 #undef SAHIR_PHASE_DURATION_MULTIPLIER
+#undef ZIQA_PRESSED_SCORE
+#undef ZIQA_EXTRA_HOSTILE_BONUS
+#undef ZIQA_WOUNDED_BONUS
+#undef ZIQA_WOUNDED_RATIO

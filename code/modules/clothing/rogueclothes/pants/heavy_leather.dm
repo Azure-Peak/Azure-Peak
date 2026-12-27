@@ -53,7 +53,7 @@
 /obj/item/clothing/under/roguetown/heavy_leather_pants/otavan/generic/update_icon()
 	cut_overlays()
 	if(get_detail_tag())
-		var/mutable_appearance/pic = mutable_appearance(icon(icon, "[icon_state][detail_tag]"))
+		var/mutable_appearance/pic = mutable_appearance(icon, "[icon_state][detail_tag]")
 		pic.appearance_flags = RESET_COLOR
 		if(get_detail_color())
 			pic.color = get_detail_color()
@@ -104,7 +104,7 @@
 /obj/item/clothing/under/roguetown/heavy_leather_pants/grenzelpants/update_icon()
 	cut_overlays()
 	if(get_detail_tag())
-		var/mutable_appearance/pic = mutable_appearance(icon(icon, "[icon_state][detail_tag]"))
+		var/mutable_appearance/pic = mutable_appearance(icon, "[icon_state][detail_tag]")
 		pic.appearance_flags = RESET_COLOR
 		if(get_detail_color())
 			pic.color = get_detail_color()
@@ -164,11 +164,6 @@
 /obj/item/clothing/under/roguetown/heavy_leather_pants/shadowpants/loadout/Initialize(mapload)
 	. = ..()
 	loadoutize()
-
-/obj/item/clothing/under/roguetown/heavy_leather_pants/shadowpants/drowraider
-	name = "custom-fit silk tights"
-	desc = "Form-fitting legwear. Almost too form-fitting. Custom-fit for its (now deceased) wearer."
-	allowed_race = list(/datum/species/elf/dark/raider)
 
 /obj/item/clothing/under/roguetown/heavy_leather_pants/shadowpants/spymaster
 	name = "hand's tights"

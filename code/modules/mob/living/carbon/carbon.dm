@@ -878,6 +878,10 @@
 		see_invisible = see_override
 	. = ..()
 
+/mob/living/carbon/proc/reset_lightning()
+	if(lightning_flashing)
+		lightning_flashing = FALSE
+		update_sight()
 
 //to recalculate and update the mob's total tint from tinted equipment it's wearing.
 /mob/living/carbon/proc/update_tint()

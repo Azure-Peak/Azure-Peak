@@ -145,7 +145,7 @@
 	name = "Saw bone"
 	implements = list(
 		TOOL_SAW = 80,
-		TOOL_SHOVEL = 50,
+		/obj/item/rogueweapon/shovel = 50,
 		TOOL_SHARP = 25,
 	)
 	possible_locs = list(

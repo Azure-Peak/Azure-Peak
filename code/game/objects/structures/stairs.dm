@@ -153,6 +153,13 @@
 
 	if(traveler.pulling == pull_target && pull_target && (QDELETED(pull_target) || !traveler.Adjacent(pull_target)))
 		traveler.stop_pulling()
+	if(traveler.loc == newtarg && traveler.mind && !isanimal(traveler) && traveler.is_in_combat())
+		var/last = traveler.mob_timers[MT_STAIRS]
+		if(last && world.time < last + 5 SECONDS)
+			traveler.OffBalance(2 SECONDS)
+			traveler.mob_timers[MT_STUMBLE] = world.time + 2 SECONDS
+			to_chat(traveler, span_warning("I stumble on the stairs!"))
+		traveler.mob_timers[MT_STAIRS] = world.time
 
 /mob/living/proc/travel_z_with_riders(turf/destination)
 	var/atom/origin = loc

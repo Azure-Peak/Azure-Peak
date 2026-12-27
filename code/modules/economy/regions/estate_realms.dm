@@ -30,8 +30,8 @@ GLOBAL_LIST_INIT(estate_realms, init_estate_realms())
 		TRADE_GOOD_SALT = ESTATE_GOOD_OCCASIONAL,
 	)
 	gifts = list(
-		/obj/item/reagent_containers/glass/bottle/rogue/beer/avarmead,
-		/obj/item/reagent_containers/glass/bottle/rogue/beer/avarrice,
+		/obj/item/reagent_containers/glass/bottle/rogue/beer/aavnrmead,
+		/obj/item/reagent_containers/glass/bottle/rogue/beer/aavnrrice,
 		/obj/item/reagent_containers/glass/bottle/rogue/beer/saigamilk,
 	)
 

@@ -6,6 +6,7 @@
 //Hilarious
 
 /datum/action/cooldown/spell/psydon/enduring_blast //Hilarious
+	source_aspect = /datum/magic_aspect/pseudo/psydonite
 	name = "ENDURING BLAST"
 	desc = "'Now, where did I put that..?' </br>Checks your boot - or failing that, your surroundings - for something worthy of enacting HIS divine fury."
 	button_icon_state = "ENDURINGBLAST"

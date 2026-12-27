@@ -198,10 +198,6 @@
 			prob2defend *= 0.25
 			ignore_DE_bonus = TRUE
 
-		if(defender_human && HAS_TRAIT(defender_human, TRAIT_SENTINELOFWITS))
-			var/sentinel = defender_human.calculate_sentinel_bonus()
-			prob2defend += sentinel
-
 		if(attacker_human && HAS_TRAIT(attacker_human, TRAIT_ARMOUR_LIKED))
 			if(HAS_TRAIT(attacker_human, TRAIT_FENCERDEXTERITY))
 				prob2defend -= 10
@@ -241,6 +237,9 @@
 		var/dualwield_penalty = HAS_TRAIT(src, TRAIT_DUALWIELDER) && (defender_human.can_dualwield(defender_mainhand, defender_offhand) || defender_human.can_unarmed_dualwield())
 		if(dualwield_penalty)
 			prob2defend = max(prob2defend - 5, 0)
+
+		if(world.time < mob_timers[MT_STUMBLE])
+			prob2defend = round(prob2defend * 0.5)
 
 		if(src.client?.prefs.showrolls)
 			var/text = "Roll to dodge... [HAS_TRAIT(user, TRAIT_DECEIVING_MEEKNESS) ? "???" : prob2defend]%"

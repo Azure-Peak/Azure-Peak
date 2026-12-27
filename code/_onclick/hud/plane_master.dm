@@ -131,17 +131,6 @@
 	appearance_flags = PLANE_MASTER
 	blend_mode = BLEND_OVERLAY
 
-/atom/movable/screen/plane_master/indoor_mask
-	plane = INDOOR_PLANE
-	mouse_opacity = 0
-	render_target = "*rainzone"
-	appearance_flags = PLANE_MASTER
-
-/atom/movable/screen/plane_master/weather
-	plane = WEATHER_PLANE
-	mouse_opacity = 0
-	appearance_flags = PLANE_MASTER
-
 /atom/movable/screen/plane_master/game_world_fov_hidden
 	name = "game world fov hidden plane master"
 	plane = GAME_PLANE_FOV_HIDDEN
@@ -178,6 +167,41 @@
 			var/mob/living/L = mymob
 			if(L.has_status_effect(/datum/status_effect/buff/druqks))
 				add_filter("druqks_color", 2, color_matrix_filter(list(0,0,1,0, 0,1,0,0, 1,0,0,0, 0,0,0,1, 0,0,0,0)))
+
+/atom/movable/screen/plane_master/canopy
+	name = "canopy plane master"
+	plane = CANOPY_PLANE
+	appearance_flags = PLANE_MASTER
+	blend_mode = BLEND_OVERLAY
+
+/atom/movable/screen/plane_master/canopy/backdrop(mob/mymob)
+	clear_filters()
+	mouse_opacity = initial(mouse_opacity)
+	if(!istype(mymob))
+		return
+	if(mymob.client?.prefs?.ambientocclusion)
+		filters += AMBIENT_OCCLUSION
+	if(mymob.eye_blurry)
+		filters += GAUSSIAN_BLUR(CLAMP(mymob.eye_blurry*0.1,0.6,3))
+	if(isliving(mymob))
+		var/mob/living/L = mymob
+		if(L.has_status_effect(/datum/status_effect/buff/druqks))
+			filters += filter(type = "color", color = list(0,0,1,0, 0,1,0,0, 1,0,0,0, 0,0,0,1, 0,0,0,0))
+	if(mymob.cmode)
+		filters += filter(type = "alpha", render_source = CANOPY_CUTOUT_RENDER_TARGET, flags = MASK_INVERSE)
+		mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+
+/atom/movable/screen/plane_master/canopy_cutout
+	name = "canopy cutout plane master"
+	plane = CANOPY_CUTOUT_PLANE
+	render_target = CANOPY_CUTOUT_RENDER_TARGET
+	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+	appearance_flags = PLANE_MASTER
+
+/atom/movable/screen/plane_master/canopy_cutout/Initialize(mapload)
+	. = ..()
+	filters += filter(type = "alpha", render_source = FIELD_OF_VISION_BLOCKER_RENDER_TARGET, flags = MASK_INVERSE)
+
 /atom/movable/screen/plane_master/field_of_vision_blocker
 	name = "field of vision blocker plane master"
 	plane = FIELD_OF_VISION_BLOCKER_PLANE
@@ -262,17 +286,32 @@
 	name = "weather effect plane master"
 	plane = WEATHER_EFFECT_PLANE
 	blend_mode = BLEND_OVERLAY
-	screen_loc = "CENTER-2:-16, CENTER"
 	//render_relay_plane = RENDER_PLANE_GAME
 
 /atom/movable/screen/plane_master/weather_effect/Initialize(mapload)
 	. = ..()
 	//filters += filter(type="alpha", render_source=WEATHER_RENDER_TARGET)
 	SSoutdoor_effects.weather_planes_need_vis |= src
+	SSweather.weather_planes += src
+	update_masks()
 
 /atom/movable/screen/plane_master/weather_effect/Destroy()
 	. = ..()
 	SSoutdoor_effects.weather_planes_need_vis -= src
+	SSweather.weather_planes -= src
+
+/atom/movable/screen/plane_master/weather_effect/proc/update_masks()
+	if(SSweather.fog_visual?.active)
+		filters = list(
+			filter(type = "alpha", render_source = WEATHER_RENDER_TARGET),
+			filter(type = "alpha", render_source = O_LIGHTING_VISUAL_RENDER_TARGET, flags = MASK_INVERSE),
+			filter(type = "alpha", render_source = FOG_RENDER_TARGET, flags = MASK_INVERSE),
+		)
+	else if(SSweather.weather_visual?.active)
+		filters = list(filter(type = "alpha", render_source = WEATHER_RENDER_TARGET))
+	else
+		filters = list()
+
 /* Our sunlight planemaster mashes all of our sunlight overlays together into one				*/
 /* The fullscreen then grabs the plane_master with a layer filter, and colours it				*/
 /* We do this so the sunlight fullscreen acts as a big lighting object, in our lighting plane */

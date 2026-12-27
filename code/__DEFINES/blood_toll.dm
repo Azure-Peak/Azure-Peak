@@ -13,3 +13,7 @@
 #define STATS_KILLED_ELEMENTALS "killed_elementals"
 #define STATS_KILLED_FAE "killed_fae"
 #define STATS_KILLED_LIVESTOCK "killed_livestock"
+#define STATS_KILLED_NOTORIOUS_OUTLAW_NPC "killed_notorious_outlaw_npc"
+#define STATS_KILLED_NOTORIOUS_OUTLAW_PC "killed_notorious_outlaw_pc"
+#define STATS_KILLED_NOTORIOUS_LIEUTENANT_NPC "killed_notorious_lieutenant_npc"
+#define STATS_KILLED_NOTORIOUS_LIEUTENANT_PC "killed_notorious_lieutenant_pc"

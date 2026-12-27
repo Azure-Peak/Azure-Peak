@@ -48,6 +48,9 @@
 	icon_state = "post"
 	cuttable = FALSE
 
+/obj/structure/fence/cut
+	abstract_type = /obj/structure/fence/cut
+
 /obj/structure/fence/cut/medium
 	icon_state = "straight_cut2"
 	hole_size = MEDIUM_HOLE

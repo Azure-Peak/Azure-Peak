@@ -11,7 +11,7 @@
 	dropshrink = 0.8
 	w_class = WEIGHT_CLASS_NORMAL
 	experimental_inhand = TRUE
-	volume = 25
+	volume = 30
 	obj_flags = CAN_BE_HIT
 	drinksounds = list('sound/items/drink_cup (1).ogg','sound/items/drink_cup (2).ogg','sound/items/drink_cup (3).ogg','sound/items/drink_cup (4).ogg','sound/items/drink_cup (5).ogg')
 	fillsounds = list('sound/items/fillcup.ogg')

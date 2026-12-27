@@ -21,31 +21,6 @@
 	var/matthios_chains = FALSE
 	dropshrink = 0.9
 
-/obj/item/rope/Initialize(mapload)
-	. = ..()
-	var/static/list/slapcraft_recipe_list = list(
-		/datum/crafting_recipe/roguetown/survival/ropebelt,
-		/datum/crafting_recipe/roguetown/survival/net,
-		/datum/crafting_recipe/roguetown/survival/billhook,
-		/datum/crafting_recipe/roguetown/survival/goedendag,
-		/datum/crafting_recipe/roguetown/survival/rucksack,
-		/datum/crafting_recipe/roguetown/survival/peasantry/thresher/whetstone,
-		/datum/crafting_recipe/roguetown/survival/peasantry/shovel/whetstone,
-		/datum/crafting_recipe/roguetown/survival/peasantry/hoe/whetstone,
-		/datum/crafting_recipe/roguetown/survival/peasantry/pitchfork/whetstone,
-		/datum/crafting_recipe/roguetown/survival/peasantry/peasantwarflail,
-		/datum/crafting_recipe/roguetown/survival/peasantry/goedendag,
-		/datum/crafting_recipe/roguetown/survival/peasantry/waraxe,
-		/datum/crafting_recipe/roguetown/survival/peasantry/warspear_hoe,
-		/datum/crafting_recipe/roguetown/survival/peasantry/warspear_pitchfork,
-		/datum/crafting_recipe/roguetown/survival/peasantry/scythe,
-		)
-
-	AddElement(
-		/datum/element/slapcrafting,\
-		slapcraft_recipes = slapcraft_recipe_list,\
-		)
-
 /datum/intent/tie
 	name = "tie"
 	chargetime = 0
@@ -116,7 +91,9 @@
 						span_userdanger("[user] is trying to tie my arms with [src.name]!"))
 	playsound(loc, cuffsound, 100, TRUE, -2)
 
-	if(!(do_mob(user, C, 60 * surrender_mod, double_progress = TRUE, can_move = FALSE) && C.get_num_arms(FALSE)))
+	var/datum/callback/stay_still = CALLBACK(src, PROC_REF(check_still_in_place), user, user.loc, C, C.loc)
+
+	if(!(do_mob(user, C, 60 * surrender_mod, extra_checks = stay_still, double_progress = TRUE, can_move = FALSE) && C.get_num_arms(FALSE)))
 		to_chat(user, span_warning("I fail to tie up [C]!"))
 		return
 
@@ -159,7 +136,9 @@
 
 	playsound(loc, cuffsound, 30, TRUE, -2)
 
-	if(!do_mob(user, C, 60 * surrender_mod, double_progress = TRUE, can_move = FALSE) || C.get_num_legs(FALSE) < 2)
+	var/datum/callback/stay_still = CALLBACK(src, PROC_REF(check_still_in_place), user, user.loc, C, C.loc)
+
+	if(!do_mob(user, C, 60 * surrender_mod, extra_checks = stay_still, double_progress = TRUE, can_move = FALSE) || C.get_num_legs(FALSE) < 2)
 		to_chat(user, span_warning("I fail to tie up [C]!"))
 		return
 
@@ -172,6 +151,9 @@
 	SSblackbox.record_feedback("tally", "legcuffs", 1, type)
 
 	log_combat(user, C, "legcuffed", TRUE)
+
+/obj/item/rope/proc/check_still_in_place(mob/user, atom/user_loc, mob/target, atom/target_loc)
+	return user.loc == user_loc && target.loc == target_loc
 
 /obj/item/rope/proc/apply_cuffs(mob/living/carbon/target, mob/user, leg = FALSE)
 	if(!leg)

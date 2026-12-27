@@ -35,6 +35,8 @@
 	var/able_to_progress = TRUE
 	/// Whether the prompt is active
 	var/path_choice_prompt = FALSE
+	/// Granted by a NPC - a reminder to recreate the HUD and button when a player take over
+	var/npc_granted = FALSE
 
 /datum/devotion/New(mob/living/carbon/human/holder, datum/patron/patron)
 	. = ..()
@@ -69,7 +71,12 @@
 	var/devotion_multiplier = 1
 	if(holder?.mind)
 		devotion_multiplier += (holder.get_skill_level(/datum/skill/magic/holy) / SKILL_LEVEL_LEGENDARY)
-	update_devotion((passive_devotion_gain * devotion_multiplier), (passive_progression_gain * devotion_multiplier), silent = TRUE)
+	var/devotion_gain = passive_devotion_gain
+	if(GLOB.tod == "day" && istype(patron, /datum/patron/divine) && GLOB.church_devotion.has_undivided_upgrade("sunlight_1"))
+		devotion_gain += 0.3
+	if(GLOB.church_devotion.has_fragmented_upgrade(holder?.patron, "faith_2"))
+		devotion_gain += 0.3
+	update_devotion((devotion_gain * devotion_multiplier), (passive_progression_gain * devotion_multiplier), silent = TRUE)
 
 /datum/devotion/proc/check_devotion(obj/effect/proc_holder/spell/spell)
 	if(devotion - spell.devotion_cost < 0)

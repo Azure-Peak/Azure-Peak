@@ -1,0 +1,242 @@
+@use 'sass:map';
+@use 'azure_base' as *;
+
+@mixin parchment-skin($t) {
+  $bg: map.get($t, 'bg');
+  $ink: map.get($t, 'ink');
+  $line: map.get($t, 'line');
+  $rule: map.get($t, 'rule');
+  $control-bg: map.get($t, 'control-bg');
+  $hover-bg: map.get($t, 'hover-bg');
+  $hover-border: map.get($t, 'hover-border');
+  $selected-bg: map.get($t, 'selected-bg');
+  $selected-text: map.get($t, 'selected-text');
+  $field-bg: map.get($t, 'field-bg');
+
+  @include azure-theme(
+    (
+      'base': $bg,
+      'base-light': map.get($t, 'bg-light'),
+      'base-dark': map.get($t, 'titlebar'),
+      'section': map.get($t, 'section'),
+      'section-title': $ink,
+      'text': $ink,
+      'label': map.get($t, 'label'),
+      'accent': map.get($t, 'accent'),
+      'accent-bright': map.get($t, 'accent-bright'),
+      'border': map.get($t, 'border'),
+      'btn-text': $ink,
+      'btn-selected': $selected-bg,
+      'btn-selected-text': $selected-text,
+      'btn-disabled': map.get($t, 'disabled'),
+      'scrollbar-thumb': map.get($t, 'scrollbar-thumb'),
+      'glow': map.get($t, 'glow'),
+      'link': map.get($t, 'link'),
+      'link-visited': map.get($t, 'link-visited'),
+      'link-hover': map.get($t, 'link-hover'),
+    ),
+    '../assets/azure_default/topbar_red.svg'
+  );
+
+  --tooltip-background: var(--color-base);
+  --font-family: 'Lora', Georgia, serif;
+
+  --p-font-tiny: 12px;
+  --p-font-small: 12px;
+  --p-font-body: 13px;
+  --p-font-lead: 13px;
+  --p-font-title: 14px;
+  --p-font-head: 15px;
+
+  --p-title: #{map.get($t, 'title')};
+  --p-title-font: 'MedievalSharp', Georgia, serif;
+
+  --p-bg: #{$bg};
+  --p-bg-deep: #{map.get($t, 'bg-deep')};
+  --p-bg-shadow: #{map.get($t, 'bg-shadow')};
+  --p-ink: #{$ink};
+  --p-ink-soft: #{map.get($t, 'ink-soft')};
+  --p-ink-faint: #{map.get($t, 'ink-faint')};
+  --p-seal-red: #{map.get($t, 'seal-red')};
+  --p-seal-red-soft: #{map.get($t, 'seal-red-soft')};
+  --p-seal-green: #{map.get($t, 'seal-green')};
+  --p-seal-blue: #{map.get($t, 'seal-blue')};
+  --p-seal-amber: #{map.get($t, 'seal-amber')};
+  --p-button-bg: #{map.get($t, 'button-bg')};
+  --p-tab-active-bg: #{map.get($t, 'tab-active-bg')};
+  --p-card-bg: #{map.get($t, 'card-bg')};
+  --p-card-shadow: #{map.get($t, 'card-shadow')};
+  --p-banner-bg: #{map.get($t, 'banner-bg')};
+  --p-banner-bg-soft: #{map.get($t, 'banner-bg-soft')};
+  --p-badge-text: #{map.get($t, 'badge-text')};
+
+  --color-good: var(--p-seal-green);
+  --color-bad: var(--p-seal-red);
+  --color-average: var(--p-seal-amber);
+
+  &,
+  .Window,
+  .Layout,
+  .Layout__content,
+  .Window__rest,
+  .Window__content,
+  .Window__contentPadding {
+    background: $bg !important;
+    background-image: none !important;
+  }
+
+  .Window__contentPadding {
+    margin: 0;
+    height: 100%;
+  }
+
+  .TitleBar {
+    background-color: map.get($t, 'titlebar');
+    border-bottom: 1px solid $rule;
+    box-shadow: map.get($t, 'titlebar-shadow');
+  }
+
+  .TitleBar__title {
+    color: var(--p-title);
+    font-size: 14px;
+    letter-spacing: 1px;
+    font-weight: bold;
+  }
+
+  .TitleBar__close {
+    color: map.get($t, 'close');
+
+    &:hover {
+      color: map.get($t, 'close-hover');
+      background-color: map.get($t, 'close-hover-bg');
+    }
+  }
+
+  .Section {
+    background: map.get($t, 'section');
+    border: 1px solid map.get($t, 'accent');
+    box-shadow: map.get($t, 'section-shadow');
+  }
+
+  .Section__title {
+    color: var(--p-title);
+    letter-spacing: 1px;
+    font-weight: bold;
+    border-bottom: 1px solid $rule;
+  }
+
+  .Button {
+    border: 1px solid $line;
+    background: $control-bg;
+    color: $ink;
+    box-shadow: none;
+
+    &:hover {
+      border-color: $hover-border;
+      background: $hover-bg;
+      box-shadow: map.get($t, 'hover-shadow');
+    }
+
+    &:active {
+      background: map.get($t, 'active-bg');
+      box-shadow: map.get($t, 'active-shadow');
+    }
+
+    &.Button--selected {
+      background: $selected-bg;
+      border-color: map.get($t, 'selected-border');
+      color: $selected-text;
+    }
+  }
+
+  .NumberInput {
+    border: 1px solid $line;
+    background: $control-bg;
+    color: $ink;
+  }
+
+  .NumberInput__content {
+    color: $ink;
+  }
+
+  .NumberInput__bar {
+    background: $line;
+  }
+
+  .NumberInput__input {
+    background: $field-bg;
+    color: $ink;
+    border: none;
+    text-align: center;
+  }
+
+  .Input {
+    border: 1px solid $line;
+    background: $control-bg;
+    color: $ink;
+  }
+
+  .Input__input {
+    color: $ink;
+
+    &::placeholder {
+      color: map.get($t, 'ink-faint');
+      opacity: 1;
+    }
+  }
+
+  .Dropdown__control,
+  .Dropdown__input {
+    border: 1px solid $line;
+    background: $control-bg;
+    color: $ink;
+    box-shadow: none;
+
+    &:hover {
+      border-color: $hover-border;
+      background: $hover-bg;
+    }
+  }
+
+  .Dropdown__input::placeholder {
+    color: $ink;
+    opacity: 1;
+  }
+
+  .Dropdown__menu {
+    border: 1px solid $line;
+    background: $field-bg;
+    color: $ink;
+  }
+
+  .Dropdown__menu--entry {
+    color: $ink;
+
+    &:hover {
+      background: $hover-bg;
+    }
+
+    &.selected {
+      background: $selected-bg;
+      color: $selected-text;
+    }
+  }
+
+  ::selection {
+    background: map.get($t, 'selection-bg');
+    color: $selected-text;
+  }
+
+  .LabeledList__label {
+    color: map.get($t, 'label');
+  }
+
+  .LabeledList__content {
+    color: $ink;
+  }
+
+  .toc-link:hover {
+    text-decoration: underline;
+    color: var(--p-ink);
+  }
+}

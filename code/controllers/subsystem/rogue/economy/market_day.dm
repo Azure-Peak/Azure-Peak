@@ -148,6 +148,8 @@
 	if(!share)
 		return 0
 	var/step = abs(gap) * rate / 100
+	if(gap < 0)
+		step *= MARKET_DAY_SURPLUS_MULT
 	if(use_floor)
 		step = max(step, market_target * MARKET_DAY_FLOOR / 100)
 	step = min(round(step * share, 1), abs(gap))

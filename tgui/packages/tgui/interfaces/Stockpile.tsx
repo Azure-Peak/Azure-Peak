@@ -94,6 +94,7 @@ type Data = {
   bounties: Bounty[];
   no_deposit: BooleanLike;
   export_licence?: { left: number; total: number; in_use: BooleanLike };
+  royal_withdraw: BooleanLike;
   next_market_day_minutes: number;
   title: string;
   subtitle: string;
@@ -128,6 +129,8 @@ const StockRowView = (props: {
     ),
     row.royal_amount > 0 ? row.royal_amount : (row.next_buy?.count ?? 1),
   );
+  const canTake = !!data.royal_withdraw;
+  const sideWidth = (noDeposit ? 96 : 190) + (canTake ? 94 : 0);
   return (
     <div
       style={{
@@ -197,7 +200,7 @@ const StockRowView = (props: {
       </div>
       <div
         style={{
-          flex: noDeposit ? '0 0 96px' : '0 0 190px',
+          flex: `0 0 ${sideWidth}px`,
           display: 'flex',
           gap: '4px',
           justifyContent: 'flex-end',
@@ -265,6 +268,29 @@ const StockRowView = (props: {
               ? 'Out of stock'
               : `Buy ${formatMammon(row.withdraw_price)}m`}
         </button>
+        {canTake && (
+          <button
+            type="button"
+            style={{
+              ...inkButtonStyle({
+                color: SEAL_GREEN,
+                disabled: row.royal_amount <= 0,
+              }),
+              width: '90px',
+              textAlign: 'center',
+              boxSizing: 'border-box',
+            }}
+            disabled={row.royal_amount <= 0}
+            onClick={() => act('withdraw_royal', { ref: row.ref })}
+            title={
+              row.royal_amount <= 0
+                ? 'There is none in the royal stockpile.'
+                : 'Take one from the royal stockpile. No subsidy is spent. It comes out stamped and cannot be exported.'
+            }
+          >
+            Take ({row.royal_amount})
+          </button>
+        )}
       </div>
       {!compact && <MarketBar row={row} />}
     </div>

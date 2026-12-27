@@ -1,7 +1,7 @@
 /datum/action/cooldown/spell/projectile/fetch
 	name = "Fetch"
 	desc = "Shoot out a magical bolt that draws in a freestanding item towards the caster. Doesn't work on living targets."
-	button_icon = 'icons/mob/actions/roguespells.dmi'
+	button_icon = 'icons/mob/actions/mage_kinesis.dmi'
 	button_icon_state = "fetch"
 	sound = 'sound/magic/magnet.ogg'
 	spell_color = GLOW_COLOR_ARCANE
