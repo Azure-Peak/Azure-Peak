@@ -1817,6 +1817,9 @@
 /area/rogue/under/cave/besieged_castle)
 "hv" = (
 /obj/structure/table/wood,
+/obj/structure/lever/wall/boss_lock{
+	pixel_x = -32
+	},
 /turf/open/floor/rogue/tile/masonic/single,
 /area/rogue/under/cave/besieged_castle)
 "hw" = (
@@ -1825,7 +1828,9 @@
 	pixel_x = -32;
 	pixel_y = 0
 	},
-/turf/open/floor/rogue/tile/masonic/single,
+/turf/open/floor/rogue/tile/masonic/single{
+	pixel_x = 32
+	},
 /area/rogue/under/cave/besieged_castle)
 "hx" = (
 /obj/effect/spawner/lootdrop/general_loot_low,
@@ -3493,6 +3498,13 @@
 /obj/structure/chair/stool/rogue,
 /mob/living/carbon/human/species/goblin/npc/ambush/cave,
 /turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/besieged_castle)
+"Dj" = (
+/obj/structure/trap/shock,
+/obj/structure/lever/wall/boss_lock{
+	pixel_y = 32
+	},
+/turf/open/water/bath,
 /area/rogue/under/cave/besieged_castle)
 "Du" = (
 /obj/effect/spawner/lootdrop/roguetown/dungeon/misc,
@@ -9930,7 +9942,7 @@ iE
 iE
 iE
 ac
-jL
+Dj
 jR
 jX
 Zp

@@ -32,6 +32,7 @@
 	var/guard_spot_budget = DUNGEON_GUARD_SPOT_BUDGET
 	var/list/fog_walls = list()
 	var/list/boss_levers = list()
+	var/list/lock_levers = list()
 	var/list/boss_gates = list()
 	var/boss_gates_open = FALSE
 	var/list/chests = list()
@@ -327,6 +328,9 @@
 	if(challenge?.polling)
 		to_chat(user, span_warning("[trigger] seems stuck."))
 		return DUNGEON_TRIGGER_BLOCKED
+	if(is_boss_locked())
+		to_chat(user, span_warning("You try to pull the [trigger.name], but it won't move. [get_lock_hint(trigger)]"))
+		return DUNGEON_TRIGGER_BLOCKED
 	if(!can_challenge())
 		return DUNGEON_TRIGGER_PROCEED
 	var/accepted = tgui_alert(user, "You pull at the [trigger.name]... DO YOU WISH TO SUMMON A GREATER CHALLENGE?", name, list("Yes", "No")) == "Yes"
@@ -377,7 +381,7 @@
 		fog.set_raised(raised)
 
 /datum/dungeon/proc/reset_boss_levers()
-	for(var/obj/structure/lever/lever as anything in boss_levers)
+	for(var/obj/structure/lever/lever as anything in boss_levers + lock_levers)
 		lever.reset_toggle()
 
 /datum/dungeon/proc/set_boss_gates_open(open)

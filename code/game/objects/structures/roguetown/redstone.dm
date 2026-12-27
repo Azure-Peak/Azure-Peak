@@ -146,6 +146,7 @@ GLOBAL_LIST_EMPTY(redstone_objs)
 	max_integrity = 3000
 	var/toggled = FALSE
 	var/starts_boss_fight = FALSE
+	var/locks_boss_fight = FALSE
 	var/datum/dungeon/dungeon
 	redstone_structure = TRUE
 
@@ -153,15 +154,24 @@ GLOBAL_LIST_EMPTY(redstone_objs)
 	. = ..()
 	if(starts_boss_fight)
 		SSdungeons.boss_levers += src
+	if(locks_boss_fight)
+		SSdungeons.lock_levers += src
 
 /obj/structure/lever/Destroy()
 	if(starts_boss_fight)
 		SSdungeons.boss_levers -= src
 		dungeon?.boss_levers -= src
 		dungeon = null
+	if(locks_boss_fight)
+		SSdungeons.lock_levers -= src
+		dungeon?.lock_levers -= src
+		dungeon = null
 	return ..()
 
 /obj/structure/lever/proc/toggle(mob/user)
+	if(locks_boss_fight && toggled)
+		to_chat(user, span_warning("[src] seems stuck."))
+		return
 	if(starts_boss_fight && dungeon)
 		switch(dungeon.offer_challenge(user, src))
 			if(DUNGEON_TRIGGER_BLOCKED)

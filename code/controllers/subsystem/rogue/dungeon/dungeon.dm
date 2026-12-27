@@ -5,6 +5,7 @@ SUBSYSTEM_DEF(dungeons)
 	var/list/dungeons = list()
 	var/list/fog_walls = list()
 	var/list/boss_levers = list()
+	var/list/lock_levers = list()
 	var/list/boss_winches = list()
 	var/list/boss_gates = list()
 	var/list/dungeon_chests = list()
@@ -47,6 +48,13 @@ SUBSYSTEM_DEF(dungeons)
 			stack_trace("Dungeon boss lever outside any dungeon area at [AREACOORD(lever)]")
 			continue
 		dungeon.boss_levers += lever
+		lever.dungeon = dungeon
+	for(var/obj/structure/lever/lever as anything in lock_levers)
+		var/datum/dungeon/dungeon = get_dungeon_at(lever)
+		if(!dungeon)
+			stack_trace("Dungeon lock lever outside any dungeon area at [AREACOORD(lever)]")
+			continue
+		dungeon.lock_levers += lever
 		lever.dungeon = dungeon
 	for(var/obj/structure/winch/winch as anything in boss_winches)
 		var/datum/dungeon/dungeon = get_dungeon_at(winch)

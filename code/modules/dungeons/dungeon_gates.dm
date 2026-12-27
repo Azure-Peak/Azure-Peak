@@ -59,6 +59,43 @@
 /obj/structure/lever/wall/boss
 	starts_boss_fight = TRUE
 
+/obj/structure/lever/boss_lock
+	locks_boss_fight = TRUE
+
+/obj/structure/lever/wall/boss_lock
+	locks_boss_fight = TRUE
+
+/datum/dungeon/proc/is_boss_locked()
+	if(state != DUNGEON_STATE_OCCUPIED || boss_fight_active)
+		return FALSE
+	for(var/obj/structure/lever/lever as anything in lock_levers)
+		if(!lever.toggled)
+			return TRUE
+	return FALSE
+
+/datum/dungeon/proc/get_lock_hint(obj/structure/trigger)
+	var/static/list/floor_names = list("FIRST FLOOR", "SECOND FLOOR", "THIRD FLOOR")
+	var/bottom_z = layout_corner ? layout_corner.z : trigger.z
+	var/list/directions_by_floor = list()
+	for(var/obj/structure/lever/lever as anything in lock_levers)
+		if(lever.toggled)
+			continue
+		var/floor_name = floor_names[clamp(lever.z - bottom_z + 1, 1, length(floor_names))]
+		var/x_offset = lever.x - trigger.x
+		var/y_offset = lever.y - trigger.y
+		var/direction
+		if(abs(x_offset) >= abs(y_offset))
+			direction = x_offset < 0 ? "WEST" : "EAST"
+		else
+			direction = y_offset < 0 ? "SOUTH" : "NORTH"
+		if(!directions_by_floor[floor_name])
+			directions_by_floor[floor_name] = list()
+		directions_by_floor[floor_name] |= direction
+	var/list/sounds = list()
+	for(var/floor_name in directions_by_floor)
+		sounds += "to the [english_list(directions_by_floor[floor_name])], from the [floor_name]"
+	return "You hear creaking [english_list(sounds)]."
+
 /obj/structure/winch/boss
 	starts_boss_fight = TRUE
 
