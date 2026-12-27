@@ -383,20 +383,6 @@
 		/obj/item/ammo_casing/caseless/rogue/arrow/steel = 15,
 	)
 
-/obj/item/quiver/npc
-	var/fill_type = /obj/item/ammo_casing/caseless/rogue/arrow/iron
-
-/obj/item/quiver/npc/Initialize(mapload)
-	. = ..()
-	if(fill_type)
-		for(var/i in 1 to max_storage)
-			var/obj/item/ammo_casing/caseless/rogue/arrow/A = new fill_type()
-			arrows += A
-	update_icon()
-
-/obj/item/quiver/npc/stone
-	fill_type = /obj/item/ammo_casing/caseless/rogue/arrow/stone
-
 // Bolt Quivers.
 	// Used for Crossbows instead of regular Bows.
 /obj/item/quiver/bolt
@@ -477,12 +463,6 @@
 		icon_state = "boltpouch0"
 
 /obj/item/quiver/bolt/standard/
-	starting_ammo = /obj/item/ammo_casing/caseless/rogue/bolt
-
-/obj/item/quiver/bolt/npc
-	fill_amount = 8
-
-/obj/item/quiver/bolt/npc/
 	starting_ammo = /obj/item/ammo_casing/caseless/rogue/bolt
 
 /obj/item/quiver/bolt/aalloy/
@@ -689,11 +669,6 @@
 	return
 
 /obj/item/quiver/sling/stone/
-	starting_ammo = /obj/item/ammo_casing/caseless/rogue/sling_bullet/stone
-/obj/item/quiver/sling/npc
-	max_storage = 20
-
-/obj/item/quiver/sling/npc/
 	starting_ammo = /obj/item/ammo_casing/caseless/rogue/sling_bullet/stone
 
 /obj/item/quiver/sling/iron/
