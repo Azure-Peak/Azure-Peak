@@ -44,6 +44,7 @@ GLOBAL_LIST_INIT(npc_crafting_skills, list(
 	var/faction_tag
 	var/threat_point = 0
 	var/body
+	var/name_culture
 	var/statpack
 	var/patron
 	var/joins_cabal = TRUE
@@ -116,7 +117,7 @@ GLOBAL_LIST_INIT(npc_crafting_skills, list(
 	apply_stat_modifiers(H)
 	if(npc_body)
 		npc_body.apply_appearance(H)
-		npc_body.apply_name(H)
+		npc_body.apply_name(H, get_npc_part(name_culture))
 		npc_body.finish(H)
 	H.fill_energy()
 

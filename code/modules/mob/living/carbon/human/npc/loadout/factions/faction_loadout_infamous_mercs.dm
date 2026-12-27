@@ -139,6 +139,7 @@
 	abstract_type = /datum/npc_archetype/infamous/grenzelhoft
 	category = FACTION_BANDITS
 	faction_tag = "bandits"
+	name_culture = /datum/name_culture/grenzelhoft
 	body = /datum/npc_body/northern_commoner/outlaw/battlemaster
 	brawl = SKILL_LEVEL_APPRENTICE
 	survival = SKILL_LEVEL_APPRENTICE
@@ -475,6 +476,7 @@
 	abstract_type = /datum/npc_archetype/infamous/gronn
 	category = FACTION_GRONNMEN
 	faction_tag = "raiders"
+	name_culture = /datum/name_culture/gronn
 	body = /datum/npc_body/northern_commoner/searaider
 	patron = list(
 		/datum/patron/inhumen/graggar = 40,
@@ -694,6 +696,7 @@
 	job = "Routier"
 	category = FACTION_BANDITS
 	faction_tag = "bandits"
+	name_culture = /datum/name_culture/otava
 	body = /datum/npc_body/northern_commoner/outlaw/routier
 	stat_modifiers = list("constitution" = 4, "willpower" = 2, "strength" = 2, "perception" = 1, "speed" = -1)
 	armor_training = ARMOR_CLASS_HEAVY
@@ -814,6 +817,7 @@
 	job = "Forlorn Hope Mercenary"
 	category = FACTION_BANDITS
 	faction_tag = "bandits"
+	name_culture = /datum/name_culture/forlorn_hope
 	body = /datum/npc_body/northern_commoner/outlaw/battlemaster
 	stat_modifiers = list("willpower" = 3, "strength" = 2, "constitution" = 2)
 	brawl = SKILL_LEVEL_APPRENTICE
@@ -898,6 +902,7 @@
 	abstract_type = /datum/npc_archetype/infamous/desert_rider
 	category = FACTION_BANDITS
 	faction_tag = "bandits"
+	name_culture = /datum/name_culture/raneshen
 	body = /datum/npc_body/northern_commoner/outlaw/battlemaster
 
 /datum/npc_archetype/infamous/desert_rider/janissary
@@ -1226,6 +1231,7 @@
 	abstract_type = /datum/npc_archetype/infamous/etrusca
 	category = FACTION_BANDITS
 	faction_tag = "bandits"
+	name_culture = /datum/name_culture/etrusca
 
 /datum/npc_archetype/infamous/etrusca/condottiero
 	name = "Condottiero Ringleader"
@@ -1274,6 +1280,7 @@
 	name = "Vaquero"
 	job = "Vaquero"
 	body = /datum/npc_body/northern_commoner/outlaw/duelist/vaquero
+	name_culture = /datum/name_culture/vaquero
 	stat_modifiers = list("speed" = 3, "intelligence" = 2, "willpower" = 1)
 	player_statpack = /datum/statpack/agile/deft
 	brawl = SKILL_LEVEL_JOURNEYMAN
@@ -1353,6 +1360,7 @@
 	abstract_type = /datum/npc_archetype/infamous/freifechter
 	category = FACTION_BANDITS
 	faction_tag = "bandits"
+	name_culture = /datum/name_culture/aavnr
 	body = /datum/npc_body/northern_commoner/outlaw/duelist
 	patron = /datum/patron/old_god
 	player_statpack = /datum/statpack/mental/precise
@@ -1468,6 +1476,7 @@
 	job = "Hangyaku-Kouken"
 	category = FACTION_BANDITS
 	faction_tag = "bandits"
+	name_culture = /datum/name_culture/kazengun
 	body = /datum/npc_body/northern_commoner/outlaw/tank
 	stat_modifiers = list("strength" = 2, "constitution" = 2, "willpower" = 2, "perception" = 2, "intelligence" = 1, "speed" = -1)
 	armor_training = ARMOR_CLASS_HEAVY
@@ -1534,6 +1543,7 @@
 	abstract_type = /datum/npc_archetype/infamous/steppesman
 	category = FACTION_BANDITS
 	faction_tag = "bandits"
+	name_culture = /datum/name_culture/aavnr
 	body = /datum/npc_body/northern_commoner/outlaw/duelist
 	brawl = SKILL_LEVEL_APPRENTICE
 	survival = SKILL_LEVEL_JOURNEYMAN
@@ -1695,6 +1705,7 @@
 	abstract_type = /datum/npc_archetype/infamous/naledi
 	category = FACTION_BANDITS
 	faction_tag = "bandits"
+	name_culture = /datum/name_culture/naledi
 	patron = /datum/patron/old_god
 	default_ward = /datum/action/cooldown/spell/conjure_arcyne_ward/crystalhide
 
@@ -2017,6 +2028,7 @@
 	abstract_type = /datum/npc_archetype/infamous/ruma
 	category = FACTION_BANDITS
 	faction_tag = "bandits"
+	name_culture = /datum/name_culture/ruma
 	body = /datum/npc_body/northern_commoner/outlaw/ruma
 	brawl = SKILL_LEVEL_JOURNEYMAN
 	traits = list(TRAIT_BADTRAINER, TRAIT_BLOOD_RESISTANCE, TRAIT_NOPAINSTUN, TRAIT_HONORBOUND)
