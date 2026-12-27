@@ -1,6 +1,5 @@
 #define FERRA_HAMMER_STILL_BONUS 30
 #define FERRA_LANCE_STILL_BONUS 35
-#define FERRA_LANCE_TIP_BONUS 25
 #define FERRA_REARM_SCORE 90
 #define FERRA_TRACK_CUTOFF 4
 
@@ -16,16 +15,12 @@
 	return npc_strike_score(target, 50)
 
 /datum/action/cooldown/spell/ferramancy_strike/sorcerers_lance
-	npc_max_range = 3
+	npc_max_range = 5
 
 /datum/action/cooldown/spell/ferramancy_strike/sorcerers_lance/npc_use_chance(atom/target)
 	. = npc_strike_score(target, 25)
-	if(!.)
-		return
-	if(npc_target_stationary(target))
+	if(. && npc_target_stationary(target))
 		. += FERRA_LANCE_STILL_BONUS
-	if(get_dist(owner, target) == line_length)
-		. += FERRA_LANCE_TIP_BONUS
 
 /datum/action/cooldown/spell/ferramancy_strike/heavens_hammer
 	npc_max_range = 3
@@ -58,6 +53,5 @@
 
 #undef FERRA_HAMMER_STILL_BONUS
 #undef FERRA_LANCE_STILL_BONUS
-#undef FERRA_LANCE_TIP_BONUS
 #undef FERRA_REARM_SCORE
 #undef FERRA_TRACK_CUTOFF
