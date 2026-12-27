@@ -37,6 +37,8 @@
 	return length(options) ? pick(options) : null
 
 /datum/name_culture/aavnr
+	male_name_file = "strings/rt/names/human/aavnrm.txt"
+	female_name_file = "strings/rt/names/human/aavnrf.txt"
 
 /datum/name_culture/etrusca
 	mixed_cultures = list(
@@ -45,8 +47,12 @@
 	)
 
 /datum/name_culture/etruscan_italian
+	male_name_file = "strings/rt/names/human/etruscaitalianm.txt"
+	female_name_file = "strings/rt/names/human/etruscaitalianf.txt"
 
 /datum/name_culture/etruscan_spanish
+	male_name_file = "strings/rt/names/human/etruscaspanishm.txt"
+	female_name_file = "strings/rt/names/human/etruscaspanishf.txt"
 
 /datum/name_culture/forlorn_hope
 	mixed_cultures = list(
@@ -60,20 +66,32 @@
 	)
 
 /datum/name_culture/grenzelhoft
+	male_name_file = "strings/rt/names/human/grenzelhoftm.txt"
+	female_name_file = "strings/rt/names/human/grenzelhoftf.txt"
 
 /datum/name_culture/gronn
 	male_name_file = "strings/rt/names/human/vikingm.txt"
 	female_name_file = "strings/rt/names/human/vikingf.txt"
 
 /datum/name_culture/kazengun
+	male_name_file = "strings/rt/names/human/kazengunm.txt"
+	female_name_file = "strings/rt/names/human/kazengunf.txt"
 
 /datum/name_culture/naledi
+	male_name_file = "strings/rt/names/human/naledim.txt"
+	female_name_file = "strings/rt/names/human/naledif.txt"
 
 /datum/name_culture/otava
+	male_name_file = "strings/rt/names/human/otavam.txt"
+	female_name_file = "strings/rt/names/human/otavaf.txt"
 
 /datum/name_culture/raneshen
+	male_name_file = "strings/rt/names/human/raneshenm.txt"
+	female_name_file = "strings/rt/names/human/raneshenf.txt"
 
 /datum/name_culture/ruma
+	male_name_file = "strings/rt/names/human/rumam.txt"
+	female_name_file = "strings/rt/names/human/rumaf.txt"
 
 /datum/name_culture/vaquero
 	mixed_cultures = list(
