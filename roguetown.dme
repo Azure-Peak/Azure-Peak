@@ -2108,6 +2108,7 @@
 #include "code\modules\dungeons\dungeon_party.dm"
 #include "code\modules\dungeons\dungeon_stash.dm"
 #include "code\modules\dungeons\dwarven_workshop.dm"
+#include "code\modules\dungeons\gethsmane.dm"
 #include "code\modules\dungeons\goblin_fort.dm"
 #include "code\modules\dungeons\gundu_zirak.dm"
 #include "code\modules\dungeons\kings_tomb.dm"
