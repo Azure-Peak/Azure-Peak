@@ -6,7 +6,11 @@
 		/area/rogue/indoors/shelter/mountains/decap/banditcamp,
 		/area/rogue/under/cave/minotaurcave,
 	)
-	clear_value = DUNGEON_CLEAR_VALUE_BANDIT_CAMP
+	clear_value = BANDIT_CAMP_CLEAR_VALUE
+	boss_guards = BANDIT_CAMP_BOSS_GUARDS
+	stash_rooms = BANDIT_CAMP_STASH_ROOMS
+	stash_room_loot = BANDIT_CAMP_STASH_ROOM_LOOT
+	stash_room_guards = BANDIT_CAMP_STASH_ROOM_GUARDS
 	major = TRUE
 	occupying_factions = list(
 		/datum/dungeon_faction/bandit_camp/mount_reavers = 1,

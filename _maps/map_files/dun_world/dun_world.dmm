@@ -11366,8 +11366,6 @@
 /area/rogue/outdoors/mountains/decap/gunduzirak)
 "bTO" = (
 /obj/structure/closet/crate/chest/dungeon,
-/obj/effect/spawner/lootdrop/roguetown/dungeon/misc,
-/obj/effect/spawner/lootdrop/general_loot_hi,
 /turf/open/floor/rogue/twig,
 /area/rogue/under/cave/minotaurcave)
 "bTS" = (
@@ -15955,6 +15953,10 @@
 /obj/structure/flora/roguegrass/bush/westleach,
 /turf/open/floor/rogue/grass,
 /area/rogue/outdoors/exposed/church)
+"cIw" = (
+/obj/effect/landmark/dungeon_stash,
+/turf/open/floor/rogue/dirt,
+/area/rogue/outdoors/mountains/decap/banditcamp)
 "cIC" = (
 /turf/open/floor/rogue/greenstone/glyph3,
 /area/rogue/indoors/town/vault)
@@ -36557,6 +36559,10 @@
 	},
 /turf/open/floor/rogue/woodturned/nosmooth,
 /area/rogue/indoors/shelter/bog/skeletonfort)
+"gcY" = (
+/obj/effect/landmark/dungeon_stash,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/indoors/shelter/mountains/decap/banditcamp)
 "gdg" = (
 /mob/living/simple_animal/hostile/retaliate/rogue/wolf{
 	name = "Bitey"
@@ -49389,6 +49395,10 @@
 /obj/machinery/light/rogue/candle/r,
 /turf/open/floor/rogue/wood,
 /area/rogue/indoors/town/tavern)
+"ims" = (
+/obj/effect/landmark/dungeon_stash,
+/turf/open/floor/rogue/grasscold,
+/area/rogue/outdoors/mountains/decap/banditcamp)
 "imu" = (
 /obj/structure/stairs{
 	dir = 8
@@ -80484,9 +80494,7 @@
 	locked = 1
 	},
 /obj/effect/spawner/trap,
-/obj/structure/bars/passage/shutter{
-	redstone_id = "minocave"
-	},
+/obj/structure/bars/passage/shutter/boss,
 /turf/open/floor/rogue/naturalstone,
 /area/rogue/under/cave/minotaurcave)
 "nrN" = (
@@ -126571,6 +126579,10 @@
 /obj/structure/fluff/railing/border/west,
 /turf/open/floor/rogue/cobblerock,
 /area/rogue/outdoors/woods/south)
+"uSx" = (
+/obj/effect/landmark/dungeon_stash,
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/minotaurcave)
 "uSy" = (
 /mob/living/simple_animal/hostile/retaliate/rogue/bigrat,
 /turf/open/floor/rogue/dirt/road,
@@ -135003,9 +135015,7 @@
 /turf/open/floor/rogue/grass,
 /area/rogue/under/cave)
 "wnK" = (
-/obj/structure/lever{
-	redstone_id = "minocave"
-	},
+/obj/structure/lever/dungeon/boss,
 /turf/open/floor/rogue/naturalstone,
 /area/rogue/under/cave/minotaurcave)
 "wnM" = (
@@ -139035,6 +139045,10 @@
 /obj/item/grown/log/tree/small,
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/indoors/shelter/woods)
+"wVG" = (
+/obj/effect/landmark/dungeon_boss,
+/turf/open/floor/rogue/twig,
+/area/rogue/under/cave/minotaurcave)
 "wVI" = (
 /obj/structure/hotspring/border/fourteen,
 /turf/open/floor/rogue/grasscold,
@@ -139876,7 +139890,7 @@
 /turf/open/floor/rogue/tile/brownbrick,
 /area/rogue/under/town/sewer)
 "xcJ" = (
-/obj/effect/landmark/dungeon_boss,
+/obj/effect/landmark/dungeon_stash,
 /turf/open/floor/rogue/wood,
 /area/rogue/indoors/shelter/mountains/decap/banditcamp)
 "xcP" = (
@@ -144765,6 +144779,10 @@
 /obj/effect/decal/remains/wolf,
 /turf/open/floor/rogue/cobble,
 /area/rogue/under/underdark/north)
+"xUm" = (
+/obj/effect/landmark/dungeon_guard/boss_fight,
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/minotaurcave)
 "xUr" = (
 /obj/machinery/light/small/broken{
 	dir = 4
@@ -493339,7 +493357,7 @@ oyf
 oyf
 oyf
 oyf
-gsm
+wHi
 gsm
 gsm
 gsm
@@ -493791,7 +493809,7 @@ lxD
 hSg
 oyf
 oyf
-gsm
+wHi
 gsm
 gsm
 gsm
@@ -494232,10 +494250,10 @@ oyf
 hSg
 hSg
 gdO
-oyf
-oyf
-oyf
-oyf
+hSg
+hSg
+hSg
+hSg
 qrB
 gdO
 hSg
@@ -494243,7 +494261,7 @@ eUi
 qLH
 qrB
 oyf
-oyf
+wHi
 gsm
 gsm
 gsm
@@ -494684,18 +494702,18 @@ gdO
 eSj
 hSg
 hSg
-oyf
-oyf
-oyf
-oyf
 hSg
 hSg
 hSg
 hSg
 hSg
 hSg
+hSg
+hSg
+hSg
+hSg
 oyf
-oyf
+wHi
 oyf
 gsm
 gsm
@@ -495137,17 +495155,17 @@ hSg
 hSg
 eSj
 hSg
-oyf
 hSg
+uSx
 ubC
 hSg
 qLH
 kHJ
-lbN
+xMh
 hSg
 hSg
 hSg
-oyf
+wHi
 oyf
 oyf
 oyf
@@ -495593,13 +495611,13 @@ hSg
 hSg
 hSg
 hSg
-lbN
-lbN
-lbN
-lbN
+hSg
+xMh
+xMh
+xMh
 jZg
 jZg
-oyf
+wHi
 oyf
 oyf
 oyf
@@ -496044,10 +496062,10 @@ hSg
 hSg
 qLH
 hSg
-lbN
-lbN
-lbN
-lbN
+hSg
+hSg
+xMh
+xMh
 gdO
 wTD
 wTD
@@ -496493,13 +496511,13 @@ hSg
 cqW
 mmu
 qrB
-lbN
+hSg
 gdO
-lbN
-lbN
-lbN
-lbN
-lbN
+hSg
+hSg
+xMh
+xMh
+xMh
 lhT
 edw
 edw
@@ -496944,13 +496962,13 @@ hSg
 hSg
 eSj
 rNI
-lbN
-lbN
-lbN
-lbN
-lbN
-lbN
-lbN
+hSg
+hSg
+xMh
+xMh
+xMh
+xMh
+xMh
 iHb
 kXb
 iHb
@@ -497396,9 +497414,9 @@ hSg
 hSg
 hSg
 hSg
-lbN
-lbN
-lbN
+hSg
+xMh
+xMh
 iWi
 dzn
 dzn
@@ -497847,9 +497865,9 @@ wHi
 nrJ
 xMh
 xMh
-lbN
-lbN
-lbN
+xMh
+xMh
+xMh
 iWp
 hgW
 bjd
@@ -498313,7 +498331,7 @@ oyp
 oyp
 iHb
 dzn
-dqa
+gcY
 ofu
 dzn
 iHb
@@ -499199,8 +499217,8 @@ frU
 fyh
 wHi
 hGu
-vJL
-hSg
+wVG
+xUm
 dOO
 xMh
 lbN
@@ -501467,7 +501485,7 @@ iWp
 iHb
 ekE
 iHb
-xAS
+cIw
 nGf
 xAS
 iHb
@@ -502837,7 +502855,7 @@ iWp
 iWp
 iWp
 iHb
-iHb
+ims
 iHb
 sLi
 wdS

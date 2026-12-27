@@ -173,7 +173,7 @@
 /area/rogue/outdoors/mountains/decap/banditcamp
 	name = "Bandit Camp"
 	icon_state = "decap"
-	loot_budget = LOOT_BUDGET_BANDIT_CAMP
+	loot_budget = BANDIT_CAMP_LOOSE_LOOT
 	loot_pool_key = "decap_bandit_camp"
 	droning_sound = 'sound/music/area/decap.ogg'
 	droning_sound_dusk = null
@@ -187,7 +187,7 @@
 /area/rogue/indoors/shelter/mountains/decap/banditcamp
 	name = "Bandit Camp"
 	icon_state = "decap"
-	loot_budget = LOOT_BUDGET_BANDIT_CAMP
+	loot_budget = BANDIT_CAMP_LOOSE_LOOT
 	loot_pool_key = "decap_bandit_camp"
 	droning_sound = 'sound/music/area/decap.ogg'
 	droning_sound_dusk = null
@@ -200,7 +200,7 @@
 
 /area/rogue/under/cave/minotaurcave
 	name = "Minotaur Cave"
-	loot_budget = LOOT_BUDGET_MINOTAUR_CAVE
+	loot_budget = BANDIT_CAMP_CAVE_LOOSE_LOOT
 	ceiling_protected = TRUE
 	icon_state = "under"
 	first_time_text = "MINOTAUR CAVE"
