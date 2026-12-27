@@ -1178,6 +1178,13 @@
 /obj/structure/flora/roguegrass,
 /turf/open/floor/rogue/grass,
 /area/rogue/outdoors/rtfield)
+"aki" = (
+/obj/structure/lever/dungeon/lock/wall{
+	pixel_y = 32;
+	wing = "east"
+	},
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/dragonden)
 "aks" = (
 /obj/structure/fluff/walldeco/church/line,
 /obj/structure/fluff/walldeco/church/line{
@@ -7880,6 +7887,10 @@
 	},
 /turf/open/floor/rogue/hexstone,
 /area/rogue/indoors/town/pestra_sanctum)
+"bqx" = (
+/obj/effect/landmark/dungeon_stash,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/outdoors/mountains/decap/gunduzirak)
 "bqD" = (
 /obj/effect/decal/cleanable/blood/tracks,
 /turf/open/floor/rogue/churchmarble,
@@ -23281,6 +23292,10 @@
 /obj/structure/flora/ausbushes/ppflowers,
 /turf/open/floor/rogue/grasscold,
 /area/rogue/outdoors/exposed/magiciantower)
+"dUg" = (
+/obj/effect/landmark/dungeon_stash,
+/turf/open/floor/rogue/metal,
+/area/rogue/outdoors/mountains/decap/gunduzirak)
 "dUh" = (
 /obj/structure/flora/roguetree/stump/log,
 /turf/open/floor/rogue/dirt/road,
@@ -53018,6 +53033,13 @@
 	},
 /turf/open/floor/rogue/concrete,
 /area/rogue/indoors/town/magician)
+"iRU" = (
+/obj/structure/lever/dungeon/lock/wall{
+	pixel_y = 32;
+	wing = "west"
+	},
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/dragonden)
 "iSa" = (
 /mob/living/carbon/human/species/lizardfolk/psy_vault_guard,
 /obj/structure/fluff/railing/border/west,
@@ -56053,6 +56075,10 @@
 /obj/effect/decal/cleanable/blood/gibs/up,
 /turf/open/floor/rogue/naturalstone,
 /area/rogue/under/cave)
+"jrH" = (
+/obj/effect/landmark/dungeon_stash,
+/turf/open/floor/rogue/cobble,
+/area/rogue/outdoors/mountains/decap/gunduzirak)
 "jrI" = (
 /obj/effect/decal/cobbleedge{
 	dir = 6
@@ -90721,6 +90747,10 @@
 /obj/structure/fluff/railing/border,
 /turf/open/floor/rogue/twig,
 /area/rogue/outdoors/exposed/town/keep)
+"pal" = (
+/obj/effect/landmark/dungeon_stash,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/outdoors/mountains/decap/gunduzirak)
 "pam" = (
 /obj/structure/closet/crate/chest/old_crate,
 /obj/item/reagent_containers/glass/bottle/rogue/manapot,
@@ -106501,6 +106531,13 @@
 /obj/item/clothing/head/roguetown/wizhat/black,
 /turf/open/floor/carpet/purple,
 /area/rogue/indoors/town/magician)
+"rDM" = (
+/obj/effect/landmark/dungeon_stash,
+/obj/effect/decal/cobbleedge{
+	dir = 4
+	},
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/outdoors/mountains/decap/gunduzirak)
 "rDS" = (
 /obj/structure/table/wood,
 /obj/item/kitchen/spoon/bronze{
@@ -109767,6 +109804,10 @@
 	smooth = 0
 	},
 /area/rogue/indoors/town/magician)
+"seA" = (
+/obj/effect/landmark/dungeon_stash,
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/dragonden)
 "seF" = (
 /obj/machinery/light/rogue/candle/r,
 /obj/structure/chair/stool/rogue,
@@ -116356,6 +116397,10 @@
 /obj/item/natural/rock,
 /turf/open/floor/rogue/dirt,
 /area/rogue/under/cave/dungeon1/gethsmane)
+"tiP" = (
+/obj/effect/landmark/dungeon_stash,
+/turf/open/floor/rogue/concrete/bronze,
+/area/rogue/outdoors/mountains/decap/gunduzirak)
 "tiQ" = (
 /obj/structure/flora/roguegrass,
 /turf/open/floor/rogue/cobble/mossy,
@@ -143871,6 +143916,10 @@
 /obj/item/restraints/legcuffs/beartrap/armed,
 /turf/open/floor/rogue/ruinedwood/turned,
 /area/rogue/indoors/town)
+"xOl" = (
+/obj/effect/landmark/dungeon_stash,
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/outdoors/mountains/decap/gunduzirak)
 "xOo" = (
 /obj/effect/decal/cobbleedge{
 	dir = 6
@@ -382853,7 +382902,7 @@ wHi
 wHi
 wHi
 enr
-qTf
+iRU
 qTf
 qTf
 fZg
@@ -383309,7 +383358,7 @@ ozJ
 qTf
 qTf
 qTf
-qTf
+seA
 qTf
 rmE
 qTf
@@ -387899,7 +387948,7 @@ gmZ
 cFt
 xyM
 xyM
-xyM
+bqx
 xyM
 xPe
 sIK
@@ -388779,7 +388828,7 @@ sIK
 sIK
 sIK
 sIK
-aIc
+tiP
 aIc
 oCS
 iPr
@@ -389185,7 +389234,7 @@ ozJ
 qTf
 qTf
 qTf
-qTf
+seA
 qTf
 rmE
 qTf
@@ -389633,7 +389682,7 @@ wHi
 wHi
 wHi
 enr
-qTf
+aki
 qTf
 qTf
 iTe
@@ -393764,7 +393813,7 @@ pPN
 pPN
 xbY
 jzo
-oCS
+rDM
 xPe
 bsm
 bsm
@@ -396029,7 +396078,7 @@ aXo
 xUJ
 xUJ
 xUJ
-sIK
+jrH
 dCb
 cCu
 lpu
@@ -396454,7 +396503,7 @@ oyf
 oyf
 lpu
 aXo
-ehp
+dUg
 ehp
 lpu
 fNJ
@@ -396947,7 +396996,7 @@ hpy
 iCy
 lpu
 lpu
-llg
+pal
 vmX
 vmX
 llg
@@ -401435,7 +401484,7 @@ nXY
 aXo
 ntL
 mgi
-aIc
+tiP
 sIK
 jif
 eoo
@@ -402822,7 +402871,7 @@ xUJ
 llg
 xPe
 xUJ
-llg
+pal
 rZH
 rCu
 xUJ
@@ -403713,7 +403762,7 @@ iMq
 xUJ
 pBn
 wlu
-xPe
+xOl
 lpu
 xUJ
 xUJ

@@ -2,9 +2,15 @@
 	name = "Den of Dragons"
 	threat_region = THREAT_REGION_MOUNT_DECAP
 	area_types = list(/area/rogue/under/cave/dragonden)
-	clear_value = DUNGEON_CLEAR_VALUE_DRAGON_DEN
-	boss_guards = DUNGEON_FIGHT_GUARDS_DRAGON_DEN
-	ghost_boss_guards = DUNGEON_FIGHT_GHOST_GUARDS_DRAGON_DEN
+	clear_value = DRAGON_DEN_CLEAR_VALUE
+	boss_guards = DRAGON_DEN_BOSS_GUARDS
+	ghost_boss_guards = DRAGON_DEN_GHOST_BOSS_GUARDS
+	lever_rooms = DRAGON_DEN_LEVER_ROOMS
+	lever_room_loot = DRAGON_DEN_LEVER_ROOM_LOOT
+	lever_room_guards = DRAGON_DEN_LEVER_ROOM_GUARDS
+	stash_rooms = DRAGON_DEN_STASH_ROOMS
+	stash_room_loot = DRAGON_DEN_STASH_ROOM_LOOT
+	stash_room_guards = DRAGON_DEN_STASH_ROOM_GUARDS
 	occupying_factions = list(
 		/datum/dungeon_faction/dragon_den/broodmother = 1,
 	)

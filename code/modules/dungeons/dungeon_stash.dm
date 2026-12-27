@@ -148,7 +148,7 @@ GLOBAL_LIST_INIT(dungeon_room_chests, list(
 	. = list()
 	for(var/turf/tile as anything in room_turfs[spot])
 		for(var/obj/structure/closet/container in tile)
-			if(container.locked || istype(container, /obj/structure/closet/crate/chest/dungeon))
+			if(container.locked || istype(container, /obj/structure/closet/crate/chest/dungeon) || istype(container, /obj/structure/closet/dirthole))
 				continue
 			container.close()
 			if(!container.opened)

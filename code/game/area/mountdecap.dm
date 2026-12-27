@@ -80,7 +80,7 @@
 
 /area/rogue/outdoors/mountains/decap/gunduzirak
 	name = "Gundu Zirak"
-	loot_budget = LOOT_BUDGET_GUNDU_ZIRAK
+	loot_budget = GUNDU_ZIRAK_LOOSE_LOOT
 	loot_pool_key = "gundu_zirak"
 	icon_state = "decap"
 	ambush_mobs = list(
@@ -108,7 +108,6 @@
 
 /area/rogue/under/cave/dragonden
 	name = "Den of Dragons"
-	loot_budget = LOOT_BUDGET_DRAGON_DEN
 	icon_state = "under"
 	first_time_text = "DEN OF DRAGONS"
 	droning_sound = 'sound/music/area/dragonden.ogg'
