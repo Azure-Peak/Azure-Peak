@@ -211,8 +211,7 @@
 	/obj/item/reagent_containers/powder/starsugar = 6,\
 	/obj/item/reagent_containers/powder/starsugar/skysugar = 3,\
 )
-#define ILLEGAL_DRUG_SEIZURE_RATE 0.4
-#define SMUGGLING_DEPOSIT_RATE 0.2
+#define ILLEGAL_DRUG_SEIZURE_RATE 0.3
 
 #define VHESLIE_CATEGORIES list(\
 	"Apparel (Ascendant Amulets)",\

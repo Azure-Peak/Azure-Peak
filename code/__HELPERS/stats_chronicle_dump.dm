@@ -234,7 +234,6 @@
 	out += chronicle_kv("Orders (taken / delivered / seized / failed)", "[GLOB.azure_round_stats[STATS_SMUGGLING_ORDERS_TAKEN] || 0] / [GLOB.azure_round_stats[STATS_SMUGGLING_ORDERS_DELIVERED] || 0] / [GLOB.azure_round_stats[STATS_SMUGGLING_ORDERS_SEIZED] || 0] / [GLOB.azure_round_stats[STATS_SMUGGLING_ORDERS_FAILED] || 0]")
 	out += chronicle_kv("Smuggling paid (carrier / bathhouse)", "[GLOB.azure_round_stats[STATS_SMUGGLING_PAID_TO_CARRIERS] || 0] / [GLOB.azure_round_stats[STATS_SMUGGLING_PAID_TO_BATHHOUSE] || 0]")
 	out += chronicle_kv("Seizure bounties", "[GLOB.azure_round_stats[STATS_SMUGGLING_PAID_FOR_SEIZURES] || 0]")
-	out += chronicle_kv("Smuggling deposits lost", "[GLOB.azure_round_stats[STATS_SMUGGLING_DEPOSITS_LOST] || 0]")
 	out += chronicle_kv("Bathhouse vault (income / tithe)", "[GLOB.azure_round_stats[STATS_BATHMATRON_VAULT_TOTAL_REVENUE] || 0] / [GLOB.azure_round_stats[STATS_BATHHOUSE_VAULT_TITHE] || 0]")
 	out += chronicle_kv("Keep vault income", "[GLOB.azure_round_stats[STATS_KEEP_VAULT_TOTAL_REVENUE] || 0]")
 	out += chronicle_kv("Artifacts shipped (count / mammons / favor)", "[GLOB.azure_round_stats[STATS_ARTIFACTS_SHIPPED] || 0] / [GLOB.azure_round_stats[STATS_ARTIFACT_SHIPMENT_REVENUE] || 0] / [GLOB.azure_round_stats[STATS_ARTIFACT_SHIPMENT_FAVOR] || 0]")

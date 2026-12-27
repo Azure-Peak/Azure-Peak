@@ -303,9 +303,7 @@
 	budget -= cost
 	on_purchase(PA, cost, tax_amt, H)
 	for(var/pathi in PA.contains)
-		var/obj/item/reagent_containers/bought = new pathi(get_turf(H))
-		if(istype(bought) && bought.smuggling_value)
-			bought.AddComponent(/datum/component/unsellable, "was bought from the Bathhouse")
+		new pathi(get_turf(H))
 	return TRUE
 
 /// Tariff routing: when the Ordinance is in force, the Crown's import tariff is

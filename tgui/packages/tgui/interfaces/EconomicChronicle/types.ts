@@ -257,7 +257,6 @@ export type VenturesSnapshot = {
   paid_to_carriers: number;
   paid_to_bathhouse: number;
   paid_for_seizures: number;
-  deposits_lost: number;
   bathhouse_vault_income: number;
   bathhouse_vault_tithe: number;
   bathhouse_vault_artifacts: number;

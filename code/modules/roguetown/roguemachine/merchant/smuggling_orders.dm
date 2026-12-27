@@ -7,8 +7,8 @@
 /datum/smuggling_order
 	var/list/wanted = list()
 	var/expires_at = 0
-	var/deposit_paid = 0
-	var/seized = FALSE
+	var/taken = FALSE
+	var/settled = FALSE
 	var/region
 	var/obj/item/smuggling_order/paper
 	var/obj/structure/flora/roguetree/stump/smuggler/stump
@@ -38,9 +38,6 @@
 	for(var/path in wanted)
 		. += wanted[path] * get_drug_pay(path)
 
-/datum/smuggling_order/proc/get_deposit()
-	return CEILING(get_total_pay() * SMUGGLING_DEPOSIT_RATE, 1)
-
 /datum/smuggling_order/proc/get_minutes_left()
 	return max(0, CEILING((expires_at - world.time) / (1 MINUTES), 1))
 
@@ -50,7 +47,7 @@
 	for(var/obj/item/reagent_containers/drug in carrier.GetAllContents())
 		if(counts[drug.type] >= wanted[drug.type])
 			continue
-		if(for_delivery && ((drug.flags_1 & HOARDMASTER_SPAWNED_1) || drug.GetComponent(/datum/component/unsellable)))
+		if(for_delivery && (drug.flags_1 & HOARDMASTER_SPAWNED_1))
 			continue
 		counts[drug.type]++
 		found += drug
@@ -83,7 +80,7 @@
 
 /datum/smuggling_order/proc/deliver(mob/living/user)
 	if(length(find_drugs(user, TRUE)) < get_wanted_count())
-		to_chat(user, span_warning("You need to carry all of the drugs on the order: [describe()]. Drugs bought from a vendor do not count."))
+		to_chat(user, span_warning("You need to carry all of the drugs on the order: [describe()]. Drugs bought from the Hoardmaster do not count."))
 		return
 	user.visible_message(span_warning("[user] starts stuffing something into [stump]!"), span_notice("You start stuffing the drugs into [stump]."))
 	if(!do_after(user, SMUGGLING_DELIVERY_TIME, target = stump))
@@ -100,9 +97,7 @@
 	var/share = round(total_pay * SMUGGLING_BATHHOUSE_SHARE)
 	SStreasury.mint(SStreasury.bathhouse_fund, share, "Smuggling order", null, LEDGER_BATHHOUSE_MARGIN_IN)
 	SSBMtreasury.add_hoard_log("payout", "Smuggling order", share)
-	SStreasury.mint(SStreasury.bathhouse_fund, deposit_paid, "Smuggling deposit returned", null, LEDGER_BATHHOUSE_MARGIN_IN)
-	SSBMtreasury.add_hoard_log("payout", "Smuggling deposit returned", deposit_paid)
-	deposit_paid = 0
+	settled = TRUE
 	record_round_statistic(STATS_SMUGGLING_ORDERS_DELIVERED)
 	record_round_statistic(STATS_SMUGGLING_PAID_TO_CARRIERS, total_pay - share)
 	record_round_statistic(STATS_SMUGGLING_PAID_TO_BATHHOUSE, share)
@@ -124,7 +119,7 @@
 		qdel(drug)
 	var/gross = round(value * ILLEGAL_DRUG_SEIZURE_RATE)
 	var/net = machine.payout(user, gross)
-	seized = TRUE
+	settled = TRUE
 	record_round_statistic(STATS_SMUGGLING_ORDERS_SEIZED)
 	record_round_statistic(STATS_SMUGGLING_PAID_FOR_SEIZURES, gross)
 	log_game("[key_name(user)] turned in a smuggling order with [length(drugs)] drugs for [net]m.")
@@ -162,7 +157,6 @@
 /obj/item/smuggling_order/get_mechanics_examine(mob/user)
 	. = ..()
 	. += span_info("Carry all of the drugs and use this on the stump to get paid. Anyone can deliver it.")
-	. += span_info("Smuggling order will cost [SMUGGLING_DEPOSIT_RATE * 100]% of its pay in deposit, which is lost if the order is turned in or seized or failed.")
 	. += span_info("Each day, the first [SMUGGLING_QUIET_ORDERS_PER_DAY] finished smuggling orders will not raise threat. Each one after that will raise the threat in its region by [SMUGGLING_THREAT_BANDS] band, and the Steward, Clerk and Duke will be warned by letter.")
 	. += span_info("The garrison and the retinue can use this on the HEADEATER with the drugs on them, for [ILLEGAL_DRUG_SEIZURE_RATE * 100]% of the pay.")
 
@@ -272,10 +266,8 @@ GLOBAL_LIST_INIT(smuggling_letter_roles, list(
 	smuggling_orders += order
 
 /datum/controller/subsystem/BMtreasury/proc/close_smuggling_order(datum/smuggling_order/order)
-	if(order.deposit_paid)
-		record_round_statistic(STATS_SMUGGLING_DEPOSITS_LOST, order.deposit_paid)
-		if(!order.seized)
-			record_round_statistic(STATS_SMUGGLING_ORDERS_FAILED)
+	if(order.taken && !order.settled)
+		record_round_statistic(STATS_SMUGGLING_ORDERS_FAILED)
 	last_smuggled_drugs = order.wanted.Copy()
 	smuggling_orders -= order
 	next_smuggling_order = world.time + SMUGGLING_ORDER_COOLDOWN
@@ -287,17 +279,11 @@ GLOBAL_LIST_INIT(smuggling_letter_roles, list(
 	var/datum/smuggling_order/order = smuggling_orders[index]
 	if(order.paper)
 		return
-	var/deposit = order.get_deposit()
-	if(SStreasury.bathhouse_fund.balance < deposit)
-		to_chat(user, span_warning("The Bathhouse Fund needs [deposit] mammons for the deposit."))
-		return
 	if(!order.place_stump())
 		to_chat(user, span_warning("There is nowhere to deliver this order."))
 		return
-	SStreasury.burn(SStreasury.bathhouse_fund, deposit, "Smuggling deposit", LEDGER_BATHHOUSE_MARGIN_IN)
-	order.deposit_paid = deposit
+	order.taken = TRUE
 	record_round_statistic(STATS_SMUGGLING_ORDERS_TAKEN)
-	add_hoard_log("deposit", "Smuggling deposit paid", deposit, user.real_name)
 	order.expires_at = world.time + SMUGGLING_ORDER_RUN_DURATION
 	order.paper = new(get_turf(user))
 	order.paper.order = order
@@ -318,7 +304,6 @@ GLOBAL_LIST_INIT(smuggling_letter_roles, list(
 		rows += list(list(
 			"goods" = goods,
 			"total_pay" = total_pay,
-			"deposit" = order.get_deposit(),
 			"share" = round(total_pay * SMUGGLING_BATHHOUSE_SHARE),
 			"region" = order.region,
 			"taken" = order.paper ? TRUE : FALSE,

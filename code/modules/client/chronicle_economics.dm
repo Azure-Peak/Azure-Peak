@@ -269,7 +269,6 @@
 		"paid_to_carriers" = GLOB.azure_round_stats[STATS_SMUGGLING_PAID_TO_CARRIERS] || 0,
 		"paid_to_bathhouse" = GLOB.azure_round_stats[STATS_SMUGGLING_PAID_TO_BATHHOUSE] || 0,
 		"paid_for_seizures" = GLOB.azure_round_stats[STATS_SMUGGLING_PAID_FOR_SEIZURES] || 0,
-		"deposits_lost" = GLOB.azure_round_stats[STATS_SMUGGLING_DEPOSITS_LOST] || 0,
 		"bathhouse_vault_income" = GLOB.azure_round_stats[STATS_BATHMATRON_VAULT_TOTAL_REVENUE] || 0,
 		"bathhouse_vault_tithe" = GLOB.azure_round_stats[STATS_BATHHOUSE_VAULT_TITHE] || 0,
 		"bathhouse_vault_artifacts" = length(get_vault_artifacts("bathhouse")),

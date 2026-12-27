@@ -131,7 +131,6 @@
 #define STATS_SMUGGLING_PAID_TO_CARRIERS "smuggling_paid_to_carriers"
 #define STATS_SMUGGLING_PAID_TO_BATHHOUSE "smuggling_paid_to_bathhouse"
 #define STATS_SMUGGLING_PAID_FOR_SEIZURES "smuggling_paid_for_seizures"
-#define STATS_SMUGGLING_DEPOSITS_LOST "smuggling_deposits_lost"
 #define STATS_BATHHOUSE_VAULT_TITHE "bathhouse_vault_tithe"
 #define STATS_KEEP_VAULT_TOTAL_REVENUE "keep_vault_total_revenue"
 #define STATS_ARTIFACTS_SHIPPED "artifacts_shipped"

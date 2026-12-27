@@ -1,4 +1,4 @@
-import { INK_SOFT, SEAL_RED } from '../common/parchment';
+import { INK_SOFT } from '../common/parchment';
 import { SummarySegment } from '../common/SummarySegment';
 import {
   columnSubheadStyle,
@@ -41,7 +41,6 @@ export const VenturesSection = (props: { v: VenturesSnapshot }) => {
                 <Row label="Paid to Carriers" value={v.paid_to_carriers} />
                 <Row label="Bathhouse Share" value={v.paid_to_bathhouse} />
                 <Row label="Seizure Bounties" value={v.paid_for_seizures} />
-                <Row label="Deposits Lost" value={v.deposits_lost} color={SEAL_RED} />
               </tbody>
             </table>
           </div>
