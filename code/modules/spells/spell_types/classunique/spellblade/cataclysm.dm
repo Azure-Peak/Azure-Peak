@@ -160,7 +160,7 @@
 			playsound(affected_turf, pick('sound/combat/ground_smash1.ogg', 'sound/combat/ground_smash2.ogg', 'sound/combat/ground_smash3.ogg'), 60, TRUE)
 
 /obj/effect/temp_visual/cataclysm_boulder
-	icon = 'icons/roguetown/weapons/blunt32.dmi'
+	icon = 'icons/roguetown/weapons/melee/blunt32.dmi'
 	icon_state = "iwarhammer"
 	name = "arcyne hammer"
 	desc = "A hammer of pure arcyne force."

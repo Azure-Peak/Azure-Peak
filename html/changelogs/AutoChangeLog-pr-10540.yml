@@ -1,0 +1,9 @@
+author: "radarseas"
+delete-after: True
+changes:
+  - bugfix: "Ritualist now gives you novice holy skill so you can actually use it in cases you got it."
+  - balance: "Lich gets a lockpick ring in line for the upcoming lockpick rework."
+  - refactor: "Lich now uses the proper system instead of numbers for skill levels"
+  - refactor: "Dreamwalker rites properly use less code w/ _ and now use the proper system for skill levels instead of numbers... again."
+  - refactor: "Dreamwalker job is now gone, it wasn't properly ever applied anyway to you and was just sitting unused."
+  - refactor: "Vampire Lord now uses the proper system instead of numbers for skill levels"

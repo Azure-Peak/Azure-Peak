@@ -1,0 +1,4 @@
+author: "mumblemancer"
+delete-after: True
+changes:
+  - code_imp: "replaced the previous stat description text w/ \"better\" text"

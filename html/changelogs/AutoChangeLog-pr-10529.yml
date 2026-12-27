@@ -1,0 +1,4 @@
+author: "WeNeedMorePhoron"
+delete-after: True
+changes:
+  - rscadd: "Bloodless mobs no longer vomit and immobilize for at least 20 seconds when ribcracked."

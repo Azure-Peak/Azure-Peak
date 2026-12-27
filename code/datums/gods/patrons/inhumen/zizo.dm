@@ -63,8 +63,8 @@
 			return FALSE
 		return TRUE
 	//allows prayers during Zizo mist events
-	var/datum/particle_weather/W = SSParticleWeather?.runningWeather
-	if(istype(W, /datum/particle_weather/fog/zizo) || istype(W, /datum/particle_weather/fog/zizo_short))
+	var/datum/weather/W = SSweather?.runningWeather
+	if(istype(W, /datum/weather/fog/zizo) || istype(W, /datum/weather/fog/zizo_short))
 		if(istype(get_area(follower), /area/rogue/outdoors))
 			return TRUE
 	// Allows prayer near a grave.

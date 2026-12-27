@@ -116,6 +116,9 @@
 
 			//Success!
 			if(prob(spawnableAtoms[atomPath]))
+				//Don't let Forlorne vice characters spawn on top of a maneater
+				if(ispath(atomPath, /obj/structure/flora/roguegrass/maneater/real) && (locate(/obj/effect/landmark/forlorne) in T))
+					continue
 				new atomPath(T)
 
 	. = 1

@@ -1,19 +1,15 @@
 /obj/item/rogueweapon/scabbard
 	name = "scabbard"
-	desc = ""
-
-	icon = 'icons/obj/items/scabbard.dmi'
+	desc = "A scabbard that feels out-of-place in this world. If you're seeing this, it's time to start praying for divine intervention."
+	icon = 'icons/roguetown/weapons/melee/scabbard32.dmi'
 	lefthand_file = 'icons/mob/inhands/equipment/backpack_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/equipment/backpack_righthand.dmi'
 	icon_state = "scabbard"
 	item_state = "scabbard"
-
 	parrysound = "parrywood"
 	attacked_sound = "parrywood"
-
 	anvilrepair = /datum/skill/craft/blacksmithing
 	sewrepair = TRUE
-
 	slot_flags = ITEM_SLOT_HIP|ITEM_SLOT_BACK
 	possible_item_intents = list(SHIELD_BASH)
 	sharpness = IS_BLUNT
@@ -166,15 +162,13 @@
 					"westabove" = 1
 				)
 
-
-//////////////////////
-//	DAGGER SHEATHS	//
-//////////////////////
-
+// Sheath.
+	// Houses most Daggers, Knives, and other fittable one-handed stabbers.
+	// Three main varieties (leather, silver, gold) with some one-off variants.
 /obj/item/rogueweapon/scabbard/sheath
 	name = "dagger sheath"
 	desc = "A slingable sheath made of leather, meant to host surprises in smaller sizes."
-
+	icon = 'icons/roguetown/weapons/melee/sheath32.dmi'
 	icon_state = "sheath"
 	item_state = "sheath"
 
@@ -393,25 +387,21 @@
 	wdefense = 4
 	resistance_flags = null
 
-///////////////////////
-//	SWORD SCABBARDS	//
-///////////////////////
 
+// Scabbard
+	// Houses most Swords.
+	// Three main varieties (leather, silver, gold) with some one-off variants.
 /obj/item/rogueweapon/scabbard/sword
 	name = "simple scabbard"
 	desc = "The natural evolution to the advent of longblades."
-
 	icon_state = "scabbard"
 	item_state = "scabbard"
-
-
 	valid_blade = /obj/item/rogueweapon/sword
 	invalid_blades = list(
 		/obj/item/rogueweapon/sword/long/exe,
 		/obj/item/rogueweapon/sword/long/martyr,
 		/obj/item/rogueweapon/sword/long/exe/berserk
 	)
-
 	force = 7
 	max_integrity = 750
 
@@ -542,14 +532,11 @@
 	resistance_flags = null
 	cant_strip = TRUE
 
-//
-
 /obj/item/rogueweapon/scabbard/sword/kazengun
 	name = "simple kazengun scabbard"
 	desc = "A piece of steel lined with wood. Great for batting away blows."
 	icon_state = "kazscab"
 	item_state = "kazscab"
-
 	force = 20
 	valid_blade = /obj/item/rogueweapon/sword/sabre/mulyeog
 	associated_skill = /datum/skill/combat/swords
@@ -560,18 +547,15 @@
 	wdefense = 8
 	special = /datum/special_intent/limbguard
 	cant_strip = TRUE
-
 	max_integrity = 200
 
 /obj/item/rogueweapon/scabbard/sword/kazengun/noparry
 	name = "ceremonial kazengun scabbard"
 	desc = "A simple wooden scabbard, trimmed with bronze. Unlike its steel cousins, this one cannot parry."
-
 	valid_blade = /obj/item/rogueweapon/sword/long/kriegmesser/ssangsudo
 	can_parry = FALSE
 	special = null
 	max_integrity = 0
-
 
 /obj/item/rogueweapon/scabbard/sword/kazengun/steel
 	name = "hwang scabbard"
@@ -580,7 +564,6 @@
 	item_state = "kazscab_steel"
 	valid_blade = /obj/item/rogueweapon/sword/sabre/mulyeog/rumahench
 	max_integrity = 220
-
 
 /obj/item/rogueweapon/scabbard/sword/kazengun/gold
 	name = "gold-stained Xinyi scabbard"
@@ -615,7 +598,6 @@
 	valid_blades = list(
 		/obj/item/rogueweapon/huntingknife/idagger/steel/kazengun,
 		/obj/item/rogueweapon/huntingknife/idagger/blacksteel/kazengun)
-
 
 /obj/item/rogueweapon/scabbard/sheath/courtphysician
 	name = "fancy cane"
@@ -685,7 +667,6 @@
 	name = "velvet sister"
 	desc = "Sleek, fashionable and deadly. Traits shared by both staff and the one holding it. Never let yourself be outdone, never rely on merely one trick.\
 	The rontz embedded in the handle serves as focus for arcyne arts."
-	icon = 'icons/roguetown/weapons/special/hand32.dmi'
 	icon_state = "staffsheath"
 	item_state = "staffsheath"
 	valid_blade = /obj/item/rogueweapon/sword/rapier/hand
@@ -698,35 +679,30 @@
 	AddComponent(/datum/component/holster/handstaff, valid_blade, null, null, sheathe_time)
 
 
-///////////////////////
-//	GREATWEP. STRAPS //
-///////////////////////
-
+// Greatweapon Straps.
+	// Intended for bigger, two-handed weapons (namely greatswords and polearms) that should have a delay for drawning out of storage.
+	// Intentionally cumbersome.
 /obj/item/rogueweapon/scabbard/gwstrap
 	name = "greatweapon strap"
 	desc = "A buckled sling that can support the weight of weapons too weighty for one's belt. Be mindful, as it takes a couple seconds to properly unfasten-and-refasten the latches."
-
 	icon_state = "gws0"
 	item_state = "gwstrap"
-	icon = 'icons/obj/items/gwstrap.dmi'
+	icon = 'icons/roguetown/weapons/melee/scabbard64.dmi'
 	lefthand_file = 'icons/mob/inhands/equipment/backpack_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/equipment/backpack_righthand.dmi'
 	pixel_y = -16
 	pixel_x = -16
 	inhand_x_dimension = 64
 	inhand_y_dimension = 64
-
 	w_class = WEIGHT_CLASS_BULKY
 	slot_flags = ITEM_SLOT_BACK
 	resistance_flags = NONE
 	experimental_onback = FALSE
 	bigboy = TRUE
-
 	equip_delay_self = 5 SECONDS
 	unequip_delay_self = 5 SECONDS
 	strip_delay = STRIP_DELAY_FAST
 	sheathe_time = 2 SECONDS
-
 	max_integrity = 0
 
 /obj/item/rogueweapon/scabbard/gwstrap/ComponentInitialize()
@@ -794,7 +770,6 @@
 /obj/item/rogueweapon/scabbard/gwstrap/nodachi
 	name = "saya"
 	desc = "A well maintained strap connected to a lacquered wood scabbard with a metal finish. It appears designed to hold an exceptionally long blade."
-
 	icon_state = "nodachi0"
 	item_state = "nodachi0"
 	valid_blade = /obj/item/rogueweapon/greatsword/nodachi
