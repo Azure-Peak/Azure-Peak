@@ -20280,9 +20280,7 @@
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/under/cave/dukecourt)
 "dvs" = (
-/obj/structure/bars/passage/shutter{
-	redstone_id = "scary_manor"
-	},
+/obj/structure/bars/passage/shutter/boss,
 /turf/open/floor/carpet/red,
 /area/rogue/under/cave/taricheamanor)
 "dvu" = (
@@ -20539,9 +20537,7 @@
 /turf/open/floor/rogue/cobble/mossy,
 /area/rogue/under/cave/his_vault)
 "dxP" = (
-/obj/structure/closet/crate/chest/old_crate,
-/obj/item/clothing/gloves/roguetown/plate/aalloy,
-/obj/item/clothing/neck/roguetown/gorget/aalloy,
+/obj/structure/closet/crate/chest/dungeon,
 /turf/open/floor/rogue/metal{
 	icon_state = "plating2"
 	},
@@ -56357,12 +56353,6 @@
 /obj/effect/landmark/chimeric_calyx_spawner/fifteen,
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/under/cavewet/bogcaves/south)
-"jvk" = (
-/obj/structure/closet/crate/chest/lootbox,
-/obj/machinery/light/rogue/candle/blue,
-/obj/effect/spawner/lootdrop/random_gem,
-/turf/open/floor/rogue/tile,
-/area/rogue/under/cave/taricheamanor)
 "jvl" = (
 /obj/effect/decal/edge{
 	color = "#3f3f3f";
@@ -59487,6 +59477,15 @@
 	},
 /turf/open/floor/rogue/cobblerock,
 /area/rogue/indoors/town/zhurch)
+"jVY" = (
+/obj/structure/closet/crate/chest/old_crate,
+/obj/item/clothing/gloves/roguetown/plate/aalloy,
+/obj/item/clothing/neck/roguetown/gorget/aalloy,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/materials,
+/turf/open/floor/rogue/metal{
+	icon_state = "plating2"
+	},
+/area/rogue/under/cave/taricheamanor)
 "jWe" = (
 /obj/structure/fluff/railing/wood/east,
 /turf/open/floor/rogue/cobble,
@@ -74809,6 +74808,10 @@
 "mtF" = (
 /turf/open/water/swamp,
 /area/rogue/outdoors/woods/northwest)
+"mtH" = (
+/obj/effect/landmark/dungeon_boss,
+/turf/open/floor/carpet/red,
+/area/rogue/under/cave/taricheamanor)
 "mtJ" = (
 /obj/structure/chair/bench{
 	dir = 4;
@@ -108809,12 +108812,6 @@
 "rYq" = (
 /turf/closed/wall/mineral/rogue/decostone/cand,
 /area/rogue/under/cave/dukecourt)
-"rYs" = (
-/obj/structure/closet/crate/chest/lootbox,
-/obj/machinery/light/rogue/candle/blue,
-/obj/effect/spawner/lootdrop/silver_weapon_spawner,
-/turf/open/floor/rogue/tile,
-/area/rogue/under/cave/taricheamanor)
 "rYv" = (
 /obj/structure/rack/rogue/shelf,
 /obj/effect/spawner/lootdrop/roguetown/dungeon/armor,
@@ -114792,9 +114789,7 @@
 /turf/open/floor/rogue/rooftop/green/north,
 /area/rogue/outdoors/town/roofs)
 "sWI" = (
-/obj/structure/lever{
-	redstone_id = "scary_manor"
-	},
+/obj/structure/lever/boss,
 /turf/open/floor/rogue/hexstone,
 /area/rogue/under/cave/taricheamanor)
 "sWK" = (
@@ -120778,9 +120773,7 @@
 	},
 /area/rogue/indoors/shelter)
 "tVK" = (
-/obj/structure/lever{
-	redstone_id = "scary_manor"
-	},
+/obj/structure/lever/boss,
 /turf/open/floor/rogue/concrete,
 /area/rogue/under/cave/taricheamanor)
 "tVN" = (
@@ -536333,7 +536326,7 @@ ogs
 (98,1,4) = {"
 qlb
 oRA
-rYs
+ctv
 wzL
 bfy
 oRA
@@ -537689,7 +537682,7 @@ ogs
 (101,1,4) = {"
 qlb
 oRA
-jvk
+ctv
 wzL
 rxX
 oRA
@@ -538614,7 +538607,7 @@ oRA
 pJg
 lah
 lbV
-daH
+mtH
 kDp
 daH
 daH
@@ -545379,7 +545372,7 @@ fCB
 kzX
 vDO
 dxP
-xxg
+jVY
 vDO
 oRA
 sMC
