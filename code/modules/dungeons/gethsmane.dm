@@ -14,9 +14,10 @@
 	stash_room_guards = GETHSMANE_STASH_ROOM_GUARDS
 	occupying_factions = list(
 		/datum/dungeon_faction/zizites/gethsmane = 40,
-		/datum/dungeon_faction/rogue_mages = 20,
-		/datum/dungeon_faction/madmen = 20,
-		/datum/dungeon_faction/highwaymen = 20,
+		/datum/dungeon_faction/deep_ones = 20,
+		/datum/dungeon_faction/tarichea_manor/deadites = 15,
+		/datum/dungeon_faction/rogue_mages = 15,
+		/datum/dungeon_faction/madmen = 10,
 	)
 
 /datum/dungeon_faction/zizites/gethsmane
