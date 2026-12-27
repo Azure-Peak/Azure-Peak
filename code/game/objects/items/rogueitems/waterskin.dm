@@ -104,7 +104,7 @@
 			return ..()
 		to_chat(user, span_warning("[src] is not attuned to [A == user ? "me" : A]."))
 		return TRUE
-	if(user.used_intent?.type == INTENT_GENERIC && !A.reagents)
+	if(user.used_intent?.type == INTENT_GENERIC && !A.reagents && !istype(A, /obj/item/natural/cloth))
 		return ..()
 	to_chat(user, span_warning("[src] can only be drunk from."))
 	return TRUE

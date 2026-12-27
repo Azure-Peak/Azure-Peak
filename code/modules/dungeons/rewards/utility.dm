@@ -1,3 +1,5 @@
+
+
 /obj/item/nightsoil_pot
 	name = "endless potte of nitesoil"
 	desc = "A clay pot taken from a goblin's camp. No matter how much is emptied from it, it always refills itself. Do the goblins actually use this to relieve themselves?"
@@ -31,10 +33,6 @@
 	. = ..()
 	refill()
 	. += span_info("It holds [portions] of [NIGHTSOIL_POT_PORTIONS] portions.")
-
-/obj/item/nightsoil_pot/get_mechanics_examine(mob/user)
-	. = ..()
-	. += span_info("Left-click a patch of soil to fertilize it. It will refill every dae.")
 
 /obj/item/nightsoil_pot/pre_attack(atom/A, mob/living/user, params)
 	if(!istype(A, /obj/structure/soil))
@@ -215,6 +213,7 @@
 
 /obj/item/reagent_containers/glass/bottle/waterskin/bound/artifact/red
 	name = "waterskin of red"
+	desc = "A magical waterskin that regenerates a small amount of health potion once in a while."
 	volume = RED_WATERSKIN_VOLUME
 	list_reagents = list(/datum/reagent/medicine/healthpot = RED_WATERSKIN_VOLUME)
 	is_infinite = FALSE
@@ -223,10 +222,6 @@
 /obj/item/reagent_containers/glass/bottle/waterskin/bound/artifact/red/ComponentInitialize()
 	. = ..()
 	AddComponent(/datum/component/artifact, ARTIFACT_GLOW_RED)
-
-/obj/item/reagent_containers/glass/bottle/waterskin/bound/artifact/red/get_mechanics_examine(mob/user)
-	. = ..()
-	. += span_info("It regenerates [RED_WATERSKIN_REFILL] drams of health potion every minute.")
 
 /obj/item/reagent_containers/glass/bottle/waterskin/bound/artifact/red/on_reagent_change(changetype)
 	. = ..()
@@ -238,6 +233,7 @@
 
 /obj/item/endless_bandages
 	name = "endless bandages"
+	desc = "A roll of bandages that just seems to never, ever end."
 	icon = 'icons/roguetown/items/surgery.dmi'
 	icon_state = "bandageroll2"
 	w_class = WEIGHT_CLASS_SMALL
@@ -245,19 +241,19 @@
 	grid_width = 64
 	grid_height = 32
 	sellprice = ARTIFACT_SELLPRICE
-	var/bandages = ENDLESS_BANDAGES_MAX
 
 /obj/item/endless_bandages/ComponentInitialize()
 	. = ..()
 	AddComponent(/datum/component/artifact, ARTIFACT_GLOW_GREEN)
+	AddComponent(/datum/component/conjured_supply, /obj/item/natural/cloth/bandage, ENDLESS_BANDAGES_MAX, ENDLESS_BANDAGES_DELAY, CALLBACK(src, PROC_REF(on_grown)))
 
 /obj/item/endless_bandages/examine(mob/user)
 	. = ..()
-	. += span_info("It holds [bandages] of [ENDLESS_BANDAGES_MAX] bandages.")
+	. += span_info("It holds [length(contents)] of [ENDLESS_BANDAGES_MAX] bandages.")
 
 /obj/item/endless_bandages/get_mechanics_examine(mob/user)
 	. = ..()
-	. += span_info("Use it in hand, or right-click it with a free hand, to take a bandage. A new one grows every minute.")
+	. += span_info("It will conjure a new bandage every [DisplayTimeText(ENDLESS_BANDAGES_DELAY)] while there's less than [ENDLESS_BANDAGES_MAX].")
 
 /obj/item/endless_bandages/attack_self(mob/living/user)
 	. = ..()
@@ -268,25 +264,44 @@
 		return
 	take_bandage(user)
 
-/obj/item/endless_bandages/proc/take_bandage(mob/user)
-	if(!bandages)
-		to_chat(user, span_warning("[src] has no bandages left."))
-		return
-	bandages--
-	var/obj/item/natural/cloth/bandage/bandage = new(user.drop_location())
-	bandage.AddComponent(/datum/component/unsellable, "was grown by magick")
-	user.put_in_hands(bandage)
-	update_icon_state()
-	addtimer(CALLBACK(src, PROC_REF(grow_bandage)), ENDLESS_BANDAGES_DELAY, TIMER_UNIQUE)
+/obj/item/endless_bandages/attackby(obj/item/I, mob/user, params)
+	var/datum/component/conjured_supply/supply = GetComponent(/datum/component/conjured_supply)
+	if(!(I in supply.unused))
+		return ..()
+	user.transferItemToLoc(I, src)
+	return TRUE
 
-/obj/item/endless_bandages/proc/grow_bandage()
-	bandages++
+/obj/item/endless_bandages/Entered(atom/movable/arrived, atom/old_loc)
+	. = ..()
 	update_icon_state()
-	if(bandages < ENDLESS_BANDAGES_MAX)
-		addtimer(CALLBACK(src, PROC_REF(grow_bandage)), ENDLESS_BANDAGES_DELAY, TIMER_UNIQUE)
+
+/obj/item/endless_bandages/Exited(atom/movable/gone, direction)
+	. = ..()
+	update_icon_state()
 
 /obj/item/endless_bandages/update_icon_state()
-	icon_state = bandages == ENDLESS_BANDAGES_MAX ? "bandageroll2" : "bandageroll1"
+	icon_state = length(contents) >= ENDLESS_BANDAGES_MAX ? "bandageroll2" : "bandageroll1"
+
+/obj/item/endless_bandages/proc/take_bandage(mob/user)
+	var/obj/item/natural/cloth/bandage/bandage = locate() in src
+	if(!bandage)
+		to_chat(user, span_warning("[src] is empty."))
+		return
+	bandage.forceMove(user.drop_location())
+	user.put_in_hands(bandage)
+
+/obj/item/endless_bandages/proc/on_grown(obj/item/bandage)
+	update_icon_state()
+	RegisterSignal(bandage, COMSIG_MOVABLE_MOVED, PROC_REF(on_bandage_moved))
+
+/obj/item/endless_bandages/proc/on_bandage_moved(obj/item/bandage, atom/old_loc)
+	SIGNAL_HANDLER
+	if(istype(bandage.loc, /obj/item/bodypart))
+		var/datum/component/conjured_supply/supply = GetComponent(/datum/component/conjured_supply)
+		supply.on_used(bandage)
+	else if(istype(old_loc, /obj/item/bodypart) && !QDELETED(bandage))
+		var/datum/component/conjured_item/conjured = bandage.GetComponent(/datum/component/conjured_item)
+		addtimer(CALLBACK(conjured, TYPE_PROC_REF(/datum/component/conjured_item, dispel)), 1)
 
 /obj/item/goblin_horn
 	name = "warhorn of the goblin king"
@@ -336,6 +351,7 @@
 
 /obj/item/clothing/mask/cigarette/rollie/zigar/artifact
 	name = "infinite zigar"
+	desc = "A zigar that has passed between no less than four users, quite likely to satisfy their addiction. And kill them."
 	sellprice = ARTIFACT_SELLPRICE
 
 /obj/item/clothing/mask/cigarette/rollie/zigar/artifact/ComponentInitialize()
@@ -355,34 +371,6 @@
 		return
 	return ..()
 
-/obj/item/quiver/mechanized/bow/artifact
-	abstract_type = /obj/item/quiver/mechanized/bow/artifact
-	smeltresult = null
-	sellprice = ARTIFACT_SELLPRICE
-
-/obj/item/quiver/mechanized/bow/artifact/ComponentInitialize()
-	. = ..()
-	AddComponent(/datum/component/artifact)
-
-/obj/item/quiver/mechanized/bow/artifact/goblin_king
-	name = "rain of the goblin king"
-	endless_ammo_type = /obj/item/ammo_casing/caseless/rogue/arrow/stone
-
-/obj/item/quiver/mechanized/bow/artifact/plenty
-	name = "quiver of plenty"
-	endless_ammo_type = /obj/item/ammo_casing/caseless/rogue/arrow/iron/conjured
-	endless_ammo_conjured = TRUE
-
-/obj/item/quiver/sling/artifact
-	name = "bag of enlarged pebbles"
-	endless_ammo_type = /obj/item/ammo_casing/caseless/rogue/sling_bullet/heavy_sling_bullet/conjured
-	endless_ammo_conjured = TRUE
-	sellprice = ARTIFACT_SELLPRICE
-
-/obj/item/quiver/sling/artifact/ComponentInitialize()
-	. = ..()
-	AddComponent(/datum/component/artifact)
-
 /obj/item/storage/backpack/rogue/backpack/artifact
 	name = "backpack of the loot gobblen"
 	desc = "For the REALLY discerning goblins to loot an entire ruin and the Duchy empty."
@@ -400,5 +388,169 @@
 	sellprice = ARTIFACT_SELLPRICE
 
 /obj/item/storage/backpack/rogue/satchel/artifact/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/artifact)
+
+/obj/item/reagent_containers/food/snacks/artifact
+	abstract_type = /obj/item/reagent_containers/food/snacks/artifact
+	faretype = FARE_FINE
+	resistance_flags = FIRE_PROOF
+	smeltresult = null
+	sellprice = ARTIFACT_SELLPRICE
+	COOLDOWN_DECLARE(regrow_cooldown)
+
+/obj/item/reagent_containers/food/snacks/artifact/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/artifact)
+
+/obj/item/reagent_containers/food/snacks/artifact/cooking(input as num, burninput, atom/A)
+	return
+
+/obj/item/reagent_containers/food/snacks/artifact/burning(input as num)
+	return
+
+/obj/item/reagent_containers/food/snacks/artifact/attack(mob/living/M, mob/living/user, def_zone)
+	if(!COOLDOWN_FINISHED(src, regrow_cooldown))
+		return FALSE
+	return ..()
+
+/obj/item/reagent_containers/food/snacks/artifact/On_Consume(mob/living/eater)
+	var/finished = bitecount >= bitesize
+	if(finished)
+		for(var/reagent_type in list_reagents)
+			reagents.add_reagent(reagent_type, list_reagents[reagent_type], tastes.Copy())
+	..()
+	if(finished)
+		bitecount = 0
+		COOLDOWN_START(src, regrow_cooldown, ENDLESS_FOOD_REGROW_DELAY)
+
+/obj/item/reagent_containers/food/snacks/artifact/squyres_delight
+	name = "endless squyre's delight"
+	desc = "It is unknown who conceived this piece of magickal item, or how old it is. But for a piece of fried, battered butter, it is surprisingly delicious, and seems to regrow itself and can never be eaten fully."
+	icon = 'modular/Neu_Food/icons/cooked/cooked_deep_fried.dmi'
+	icon_state = "squiresdelight"
+	dish_type = DISH_SWEET|DISH_DAIRY|DISH_EGG|DISH_MEAT|DISH_VEGETABLE
+	list_reagents = list(/datum/reagent/consumable/nutriment = BUTTER_NUTRITION * 2)
+	tastes = list("crunchy toastcrumbs" = 1, "molten butter" = 1)
+	bitesize = 6
+	eat_effect = /datum/status_effect/buff/greatsnackbuff
+
+/obj/item/reagent_containers/food/snacks/artifact/second_cake
+	name = "second cake"
+	desc = "You cannot slice it. And it seems to goes on endlessly."
+	icon = 'modular/Neu_Food/icons/cooked/cooked_cakes.dmi'
+	icon_state = "frostedcake"
+	dish_type = DISH_PASTRY|DISH_DAIRY|DISH_EGG|DISH_SWEET
+	list_reagents = list(/datum/reagent/consumable/nutriment = NUTRITION_HALF_MEAL)
+	tastes = list("cake" = 1, "sugary frosting" = 1)
+	w_class = WEIGHT_CLASS_NORMAL
+	bitesize = 3
+	eat_effect = /datum/status_effect/buff/snackbuff
+	extra_eat_effect = /datum/status_effect/buff/sweet
+
+/obj/item/flashlight/flare/torch/lantern/artifact
+	name = "undying lamptern"
+	desc = "LET THERE BE LIGHT."
+	light_outer_range = UNDYING_LAMPTERN_RANGE
+	smeltresult = null
+	sellprice = ARTIFACT_SELLPRICE
+
+/obj/item/flashlight/flare/torch/lantern/artifact/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/artifact, ARTIFACT_GLOW_YELLOW)
+
+/obj/item/flashlight/flare/torch/lantern/artifact/process()
+	fuel = initial(fuel)
+	return ..()
+
+/obj/item/bedroll/artifact
+	name = "traveller's bedroll"
+	desc = "As good as an inn's bed! In fact, even better!"
+	smeltresult = null
+	sellprice = ARTIFACT_SELLPRICE
+
+/obj/item/bedroll/artifact/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/artifact, ARTIFACT_GLOW_GREEN)
+
+/obj/item/bedroll/artifact/lay_out(mob/user)
+	var/obj/structure/bed/rogue/bedroll/artifact/bed = new(get_turf(src))
+	bed.color = color
+	if(!user.transferItemToLoc(src, bed))
+		qdel(bed)
+
+/obj/structure/bed/rogue/bedroll/artifact
+	name = "traveller's bedroll"
+	desc = "As good as an inn's bed! In fact, even better!"
+	sleepy = TRAVELLERS_BEDROLL_SLEEP
+
+/obj/structure/bed/rogue/bedroll/artifact/roll_up()
+	qdel(src)
+
+/obj/structure/bed/rogue/bedroll/artifact/Destroy()
+	for(var/obj/item/bedroll/artifact/bedroll in src)
+		bedroll.color = color
+		bedroll.forceMove(drop_location())
+	return ..()
+
+/obj/item/reagent_containers/glass/souppe_pot
+	name = "potte of endless souppe"
+	desc = "A kettle of souppe that never runs out. Highly nutritious. But it cannot be poured from, only eaten from with or without a spoon."
+	icon = 'modular/Neu_Food/icons/cookware/pot.dmi'
+	icon_state = "kettle"
+	item_state = "pot"
+	experimental_inhand = TRUE
+	drop_sound = 'sound/foley/dropsound/shovel_drop.ogg'
+	force = 10
+	throwforce = 10
+	w_class = WEIGHT_CLASS_NORMAL
+	grid_width = 32
+	grid_height = 64
+	volume = ENDLESS_SOUPPE_PER_SOUP * 3
+	list_reagents = list(
+		/datum/reagent/consumable/soup/veggie/thickfrypotato = ENDLESS_SOUPPE_PER_SOUP,
+		/datum/reagent/consumable/soup/veggie/thickfryonion = ENDLESS_SOUPPE_PER_SOUP,
+		/datum/reagent/consumable/soup/veggie/thickfrycabbage = ENDLESS_SOUPPE_PER_SOUP,
+	)
+	is_infinite = TRUE
+	reagent_flags = NONE
+	spillable = FALSE
+	possible_item_intents = list(INTENT_POUR)
+	smeltresult = null
+	sellprice = ARTIFACT_SELLPRICE
+
+/obj/item/reagent_containers/glass/souppe_pot/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/artifact)
+
+/obj/item/reagent_containers/glass/souppe_pot/update_overlays()
+	. = ..()
+	if(!reagents?.total_volume)
+		return
+	var/mutable_appearance/filling = mutable_appearance(icon, "pote_full")
+	filling.color = mix_color_from_reagents(reagents.reagent_list)
+	. += filling
+
+/obj/item/reagent_containers/glass/souppe_pot/attack_obj(obj/target, mob/living/user)
+	return
+
+/obj/item/reagent_containers/glass/souppe_pot/attackby(obj/item/I, mob/user, params)
+	if(!istype(I, /obj/item/kitchen/spoon))
+		return ..()
+	if(!canconsume(user, user) || !do_after(user, 1 SECONDS, target = src))
+		return TRUE
+	playsound(src, 'sound/misc/eat.ogg', rand(30, 60), TRUE)
+	user.visible_message(span_info("[user] eats from [src]."))
+	reagents.trans_to(user, amount_per_gulp, transfered_by = user, method = INGEST, consume_source = FALSE)
+	return TRUE
+
+/obj/item/grapplinghook/artifact
+	name = "quick grappling hook"
+	desc = "An enchanted grappling hook, faster than usual."
+	work_time_mult = QUICK_GRAPPLER_TIME_MULT
+	smeltresult = null
+	sellprice = ARTIFACT_SELLPRICE
+
+/obj/item/grapplinghook/artifact/ComponentInitialize()
 	. = ..()
 	AddComponent(/datum/component/artifact)

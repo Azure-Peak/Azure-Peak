@@ -23,14 +23,6 @@
 	glow_color = ARTIFACT_GLOW_GREEN
 	worn_traits = list(TRAIT_KNEESTINGER_IMMUNITY, TRAIT_LEECHIMMUNE)
 
-/datum/magic_item/dungeon/sure_footing
-	name = "sure footing"
-	worn_traits = list(TRAIT_LONGSTRIDER, TRAIT_NOFALLDAMAGE1)
-
-/datum/magic_item/dungeon/webwalking
-	name = "webwalking"
-	worn_traits = list(TRAIT_WEBWALK)
-
 /obj/item/enchantmentscroll/dungeon
 	abstract_type = /obj/item/enchantmentscroll/dungeon
 	apply_to_pretty = "Can be applied to boots."
@@ -51,20 +43,9 @@
 
 /obj/item/enchantmentscroll/dungeon/dendor
 	name = "tincture of Dendor's Blessings"
+	desc = "A tincture sure to make you strive in Dendor's favorite environment - the terrorbogge!"
 	component = /datum/magic_item/dungeon/dendor
 	enchantable_types = list(/obj/item/clothing)
 	enchanted_suffix = "Dendor's Blessings"
 	apply_to_pretty = "Can be applied to clothing."
 	effects_pretty = "Grants the wearer immunity to kneestingers and leeches."
-
-/obj/item/enchantmentscroll/dungeon/sure_footing
-	name = "runic tincture of sure footing"
-	component = /datum/magic_item/dungeon/sure_footing
-	enchanted_suffix = "sure footing"
-	effects_pretty = "Removes the slowdown from mud and dirt, and softens minor falls."
-
-/obj/item/enchantmentscroll/dungeon/webwalking
-	name = "runic tincture of webwalking"
-	component = /datum/magic_item/dungeon/webwalking
-	enchanted_suffix = "webwalking"
-	effects_pretty = "Allows the wearer to move freely through webs."

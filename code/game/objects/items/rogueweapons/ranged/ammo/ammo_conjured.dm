@@ -32,6 +32,23 @@
 	QDEL_NULL(dropped)
 	return
 
+/obj/item/ammo_casing/caseless/rogue/arrow/stone/conjured
+	name = "phantasmal stone arrow"
+	color = GLOW_COLOR_ARCANE
+	projectile_type = /obj/projectile/bullet/reusable/arrow/stone/conjured
+
+/obj/projectile/bullet/reusable/arrow/stone/conjured
+	color = GLOW_COLOR_ARCANE
+	trains_ranged_skill = FALSE
+
+/obj/projectile/bullet/reusable/arrow/stone/conjured/on_hit()
+	. = ..()
+	QDEL_NULL(dropped)
+
+/obj/projectile/bullet/reusable/arrow/stone/conjured/handle_drop()
+	QDEL_NULL(dropped)
+	return
+
 /obj/item/ammo_casing/caseless/rogue/sling_bullet/heavy_sling_bullet/conjured
 	name = "phantasmal heavy sling bullet"
 	color = GLOW_COLOR_ARCANE

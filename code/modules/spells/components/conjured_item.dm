@@ -35,6 +35,7 @@ by Arcyne user after a duration
 	I.craft_blocked = TRUE
 	I.sellprice = 0
 	I.static_price = TRUE
+	I.AddComponent(/datum/component/unsellable, "was conjured by magick")
 	nodecay = do_not_decay
 	update_decay_timer()
 
