@@ -7,7 +7,6 @@
 	global_gear_chance = DUNGEON_GLOBAL_GEAR_CHANCE_BESIEGED_CASTLE
 	boss_guards = DUNGEON_FIGHT_GUARDS_BESIEGED_CASTLE
 	ghost_boss_guards = DUNGEON_FIGHT_GHOST_GUARDS_BESIEGED_CASTLE
-	extra_bosses = DUNGEON_FIGHT_EXTRA_BOSSES_BESIEGED_CASTLE
 	threat_bands_cleared = DUNGEON_CLEAR_THREAT_BANDS_BESIEGED_CASTLE
 	reoccupy_delay = DUNGEON_POCKET_REOCCUPY_DELAY
 	layouts = list(
@@ -24,8 +23,8 @@
 		/mob/living/carbon/human/species/skeleton/unstrippable_npc/zizo_pyromancer = 1,
 	)
 	boss_guard_types = list(
-		/mob/living/carbon/human/species/skeleton/unstrippable_npc/zizo = 2,
-		/mob/living/carbon/human/species/skeleton/unstrippable_npc/zizo_heavy = 1,
+		/mob/living/carbon/human/species/skeleton/npc/hard = 1,
+		/mob/living/carbon/human/species/skeleton/npc/hardspread = 1,
 	)
 	completion_pool = list(
 		/obj/item/rogueweapon/greatsword/grenz/flamberge/paalloy/artifact = 1,
