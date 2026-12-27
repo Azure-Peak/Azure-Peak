@@ -1178,6 +1178,15 @@
 /obj/machinery/light/rogue/candle/blue/r,
 /turf/open/floor/rogue/tile/checkeralt,
 /area/rogue/under/cave/buried_palace)
+"iU" = (
+/obj/effect/decal/carpet/square/black,
+/obj/effect/landmark/dungeon_guard/elite,
+/turf/open/floor/rogue/darkpath,
+/area/rogue/under/cave/buried_palace)
+"zp" = (
+/obj/effect/landmark/dungeon_guard/elite,
+/turf/open/floor/rogue/darkpath,
+/area/rogue/under/cave/buried_palace)
 
 (1,1,1) = {"
 aa
@@ -2503,7 +2512,7 @@ af
 af
 bh
 bh
-aL
+zp
 ah
 ab
 bg
@@ -3254,7 +3263,7 @@ af
 ah
 ab
 af
-cA
+iU
 ah
 af
 af
@@ -3926,7 +3935,7 @@ aa
 aa
 ab
 aJ
-aL
+zp
 af
 af
 aJ

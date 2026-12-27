@@ -24,6 +24,12 @@
 	},
 /turf/open/rebound,
 /area/rogue/outdoors)
+"aw" = (
+/obj/structure/fluff/traveltile/dungeon/unknown_portal{
+	dungeon_type = /datum/dungeon/buried_palace
+	},
+/turf/open/floor/rogue/grass,
+/area/rogue/outdoors)
 "aC" = (
 /obj/structure/mineral_door/bars,
 /turf/open/floor/rogue/church,
@@ -1390,6 +1396,12 @@
 /obj/structure/roguemachine/headeater/treasureseeker,
 /turf/open/floor/rogue/blocks/newstone/alt,
 /area/rogue/indoors/town/manor)
+"FA" = (
+/obj/structure/fluff/traveltile/dungeon/unknown_portal{
+	dungeon_type = /datum/dungeon/desert_pyramid
+	},
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/outdoors)
 "FP" = (
 /obj/structure/table/wood{
 	icon_state = "longtable_mid";
@@ -3432,7 +3444,7 @@ LM
 LM
 wQ
 fE
-vq
+aw
 mq
 vq
 vq
@@ -3640,7 +3652,7 @@ xy
 CZ
 fE
 fE
-rT
+FA
 vq
 rT
 rT

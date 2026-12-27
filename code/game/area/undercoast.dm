@@ -139,6 +139,17 @@
 	ceiling_protected = TRUE
 	dungeon_area = TRUE
 
+/area/rogue/under/cave/infernal_workshop
+	name = "Infernal Workshop"
+	loot_budget = INFERNAL_WORKSHOP_LOOSE_LOOT
+	icon_state = "under"
+	first_time_text = "INFERNAL WORKSHOP"
+	droning_sound = 'sound/music/area/dungeon2.ogg'
+	droning_sound_dusk = null
+	droning_sound_night = null
+	ceiling_protected = TRUE
+	dungeon_area = TRUE
+
 /area/rogue/under/cave/underground_goblin_camp
 	name = "Underground Goblin Encampment"
 	loot_budget = UNDERGROUND_GOBLIN_CAMP_LOOSE_LOOT
@@ -149,29 +160,3 @@
 	droning_sound_night = null
 	ceiling_protected = TRUE
 	dungeon_area = TRUE
-
-/area/rogue/under/cave/menageriedungeon
-	name = "Menagerie"
-	loot_budget = LOOT_BUDGET_MENAGERIE
-	icon_state = "under"
-	first_time_text = "MENAGERIE"
-	droning_sound = 'sound/music/area/dungeon.ogg'
-	droning_sound_dusk = null
-	droning_sound_night = null
-	ceiling_protected = TRUE
-	dungeon_area = TRUE
-	deathsight_message = "a twisted collection of cages and cells"
-	detail_text = DETAIL_TEXT_MENAGERIE
-
-/area/rogue/under/cave/menageriedeep
-	name = "Menagerie Deep"
-	loot_budget = LOOT_BUDGET_MENAGERIE_DEEP
-	icon_state = "under"
-	first_time_text = "BENEATH"
-	droning_sound = 'sound/music/area/dungeon2.ogg'
-	droning_sound_dusk = null
-	droning_sound_night = null
-	ceiling_protected = TRUE
-	dungeon_area = TRUE
-	deathsight_message = "a twisted collection of cages and cells"
-	detail_text = DETAIL_TEXT_MENAGERIE_DEEP
