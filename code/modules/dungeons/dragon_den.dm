@@ -12,6 +12,16 @@
 	boss_types = list(
 		/mob/living/simple_animal/hostile/retaliate/rogue/dragon/broodmother = 1,
 	)
+	valuables = list(
+		/obj/effect/spawner/lootdrop/blacksteel_equipment_spawner = 1,
+		/obj/effect/spawner/lootdrop/blacksteel_ingot = 3,
+		/obj/effect/spawner/lootdrop/valuable_jewelry_spawner = 3,
+		/obj/effect/spawner/lootdrop/component_spawner/tier_4 = 2,
+		/obj/effect/spawner/lootdrop/dragon_hoard_spawner = 2,
+		/obj/effect/spawner/lootdrop/potion_stats = 3,
+		/obj/effect/spawner/lootdrop/random_gem = 2,
+		/obj/effect/spawner/lootdrop/valuable_clutter_spawner = 1,
+	)
 	completion_pool = list(
 		/obj/item/clothing/suit/roguetown/armor/leather/heavy/coat/drakkynhide = 1,
 		/obj/item/clothing/suit/roguetown/armor/plate/full/siegebow_proofed = 1,

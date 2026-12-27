@@ -51,6 +51,7 @@
 
 /obj/structure/bars/passage/steel/boss
 	boss_gate = TRUE
+	max_integrity = DUNGEON_BOSS_BARS_INTEGRITY
 
 /obj/structure/bars/passage/shutter/boss
 	boss_gate = TRUE

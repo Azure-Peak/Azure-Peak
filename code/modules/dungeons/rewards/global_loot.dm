@@ -201,6 +201,17 @@ GLOBAL_LIST_INIT(dungeon_bonus_loot, list(
 		/obj/item/rogueweapon/flail/sflail = 2,
 	)
 
+/obj/effect/spawner/lootdrop/dragon_hoard_spawner
+	name = "dragon hoard spawner"
+	icon_state = "material"
+	loot_value = LOOT_VALUE_DRAGON_HOARD
+	loot = list(
+		/obj/item/storage/belt/rogue/pouch/coins/rich = 1,
+		/obj/item/clothing/neck/roguetown/talkstone = 1,
+		/obj/item/scomstone = 1,
+		/obj/item/ingot/silver = 1,
+	)
+
 GLOBAL_LIST_INIT(dungeon_valuables, list(
 	/obj/effect/spawner/lootdrop/random_gem = 3,
 	/obj/effect/spawner/lootdrop/valuable_jewelry_spawner = 2,

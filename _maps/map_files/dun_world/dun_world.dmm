@@ -14374,9 +14374,7 @@
 /turf/open/floor/rogue/grassyel,
 /area/rogue/outdoors/rtfield/abandonedhotsprings)
 "cvY" = (
-/mob/living/simple_animal/hostile/retaliate/rogue/dragon/broodmother{
-	faction = list("wolfs")
-	},
+/obj/effect/landmark/dungeon_boss,
 /turf/open/floor/rogue/naturalstone,
 /area/rogue/under/cave/dragonden)
 "cvZ" = (
@@ -14512,9 +14510,7 @@
 /turf/open/floor/rogue/cobble,
 /area/rogue/under/town/basement/keep)
 "cxm" = (
-/obj/structure/bars/passage/steel{
-	redstone_id = "dragonlair"
-	},
+/obj/structure/bars/passage/steel/boss,
 /turf/open/floor/rogue/naturalstone,
 /area/rogue/under/cave/dragonden)
 "cxq" = (
@@ -35963,14 +35959,6 @@
 "fYR" = (
 /turf/closed/wall/mineral/rogue/wooddark,
 /area/rogue/under/underdark/south)
-"fYS" = (
-/obj/structure/closet/crate/chest/lootbox,
-/obj/item/storage/belt/rogue/pouch/coins/rich,
-/obj/item/clothing/neck/roguetown/talkstone,
-/obj/effect/spawner/lootdrop/valuable_jewelry_spawner,
-/obj/effect/spawner/lootdrop/component_spawner/tier_4,
-/turf/open/floor/rogue/naturalstone,
-/area/rogue/under/cave/dragonden)
 "fYT" = (
 /turf/closed/wall/mineral/rogue/wooddark/window,
 /area/rogue/under/underdark/north)
@@ -46769,9 +46757,7 @@
 /turf/open/floor/rogue/ruinedwood/spiral,
 /area/rogue/indoors/town/tavern)
 "hQO" = (
-/obj/structure/closet/crate/chest/lootbox,
-/obj/item/rogueweapon/greatsword/grenz/flamberge/blacksteel,
-/obj/item/scomstone,
+/obj/structure/closet/crate/chest/dungeon,
 /turf/open/floor/rogue/naturalstone,
 /area/rogue/under/cave/dragonden)
 "hQS" = (
@@ -70557,8 +70543,6 @@
 /area/rogue/outdoors/woods/southeast)
 "lJR" = (
 /obj/structure/closet/crate/chest/loot_chest/locked,
-/obj/item/ingot/silver,
-/obj/effect/spawner/lootdrop/valuable_clutter_spawner,
 /turf/open/floor/rogue/naturalstone,
 /area/rogue/under/cave/dragonden)
 "lJT" = (
@@ -108221,9 +108205,7 @@
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/under/cave)
 "rTC" = (
-/obj/structure/lever{
-	redstone_id = "dragonlair"
-	},
+/obj/structure/lever/boss,
 /turf/open/floor/rogue/naturalstone,
 /area/rogue/under/cave/dragonden)
 "rTF" = (
@@ -124282,14 +124264,7 @@
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/under/underdark/north)
 "uAU" = (
-/obj/structure/closet/crate/chest/lootbox,
-/obj/effect/spawner/lootdrop/potion_stats,
-/obj/effect/spawner/lootdrop/potion_stats,
-/obj/item/ingot/blacksteel,
-/obj/item/ingot/blacksteel,
-/obj/item/ingot/blacksteel,
 /obj/structure/bed/rogue/shit,
-/obj/effect/spawner/lootdrop/valuable_jewelry_spawner,
 /turf/open/floor/rogue/naturalstone,
 /area/rogue/under/cave/dragonden)
 "uAY" = (
@@ -382648,7 +382623,7 @@ oVU
 jSK
 ebK
 uAU
-fYS
+qTf
 enr
 wHi
 wHi
