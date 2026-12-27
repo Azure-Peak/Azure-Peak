@@ -3,21 +3,27 @@
 	faction_id = QUEST_FACTION_HIGHWAYMAN
 	faction_variant = /datum/quest_faction_variant/rogue_coven
 	boss_guard_types = list(
-		/mob/living/carbon/human/species/human/northern/highwayman/caster = 3,
-		/mob/living/simple_animal/hostile/retaliate/rogue/elemental/warden = 1,
+		/mob/living/simple_animal/hostile/retaliate/rogue/elemental/warden = 2,
+		/mob/living/carbon/human/species/human/northern/highwayman/bulwark = 2,
+		/mob/living/carbon/human/species/human/northern/highwayman/caster = 1,
 	)
 	mook_types = list(
 		/mob/living/simple_animal/hostile/retaliate/rogue/elemental/crawler = 1,
+		/mob/living/carbon/human/species/human/northern/militia/deserter = 1,
 	)
-	extra_guard_types = list(
-		/mob/living/carbon/human/species/human/northern/highwayman/caster = 40,
-		/mob/living/carbon/human/species/human/northern/highwayman/spellblade = 10,
+	guard_types = list(
+		/mob/living/carbon/human/species/human/northern/highwayman/ambush = 30,
+		/mob/living/carbon/human/species/human/northern/highwayman/bulwark = 20,
+		/mob/living/carbon/human/species/human/northern/highwayman/archer = 20,
+		/mob/living/carbon/human/species/human/northern/highwayman/caster = 15,
 		/mob/living/simple_animal/hostile/retaliate/rogue/elemental/warden = 15,
 		/mob/living/simple_animal/hostile/retaliate/rogue/elemental/crawler = 15,
+		/mob/living/carbon/human/species/human/northern/highwayman/spellblade = 5,
 	)
 	elite_types = list(
-		/mob/living/carbon/human/species/human/northern/highwayman/caster/magister = 3,
-		/mob/living/carbon/human/species/human/northern/highwayman/spellblade/champion = 1,
+		/mob/living/carbon/human/species/human/northern/highwayman/bulwark = 2,
+		/mob/living/carbon/human/species/human/northern/highwayman/caster/magister = 1,
+		/mob/living/simple_animal/hostile/retaliate/rogue/elemental/warden = 1,
 	)
 	valuables = list(
 		/obj/effect/spawner/lootdrop/random_gem = 8,
@@ -36,10 +42,22 @@
 	name = "rogue Azurcaephans"
 	faction_id = QUEST_FACTION_HIGHWAYMAN
 	faction_variant = /datum/quest_faction_variant/rogue_azurcaephan
+	boss_guard_types = list(
+		/mob/living/carbon/human/species/human/northern/highwayman/ambush = 2,
+		/mob/living/carbon/human/species/human/northern/highwayman/bulwark = 1,
+		/mob/living/carbon/human/species/human/northern/highwayman/spellblade = 1,
+	)
 	mook_types = list(
 		/mob/living/carbon/human/species/human/northern/militia/deserter = 1,
 	)
+	guard_types = list(
+		/mob/living/carbon/human/species/human/northern/highwayman/ambush = 48,
+		/mob/living/carbon/human/species/human/northern/highwayman/archer = 25,
+		/mob/living/carbon/human/species/human/northern/highwayman/bulwark = 15,
+		/mob/living/carbon/human/species/human/northern/highwayman/spellblade = 12,
+	)
 	elite_types = list(
+		/mob/living/carbon/human/species/human/northern/highwayman/road_knight = 2,
 		/mob/living/carbon/human/species/human/northern/highwayman/spellblade/champion = 1,
 	)
 	completion_pool = list(
