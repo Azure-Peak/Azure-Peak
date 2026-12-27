@@ -58,8 +58,8 @@ GLOBAL_LIST_INIT(dungeon_bonus_loot, list(
 	. = pickweight(pool)
 	pool -= .
 
-/proc/take_global_dungeon_loot(list/gear, list/utilities)
-	return take_dungeon_loot(prob(DUNGEON_GLOBAL_GEAR_CHANCE) ? gear : utilities)
+/proc/take_global_dungeon_loot(list/gear, list/utilities, gear_chance = DUNGEON_GLOBAL_GEAR_CHANCE)
+	return take_dungeon_loot(prob(gear_chance) ? gear : utilities)
 
 /proc/spawn_dungeon_loot(loot_type, turf/spawn_turf)
 	. = list()
