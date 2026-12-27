@@ -13,8 +13,7 @@
 /obj/effect/landmark/dungeon_stash
 	name = "dungeon stash room"
 	icon = 'icons/effects/dungeon_landmarks.dmi'
-	icon_state = "guard"
-	color = "#60ff60"
+	icon_state = "stash"
 
 /obj/effect/landmark/dungeon_guard
 	name = "dungeon guard"

@@ -1335,6 +1335,10 @@
 	name = "Stableboy's Scribbles";
 	desc = "parchment with scribblings of barely legible letters, it says something about buried treasure in a bush nearby."
 	},
+/obj/structure/lever/dungeon/lock/wall{
+	pixel_y = 32;
+	wing = "east"
+	},
 /turf/open/floor/rogue/wood/nosmooth,
 /area/rogue/under/cave/besieged_castle)
 "fu" = (
@@ -1479,6 +1483,7 @@
 /area/rogue/under/cave/besieged_castle)
 "fY" = (
 /obj/structure/table/vtable,
+/obj/effect/landmark/dungeon_stash,
 /turf/open/floor/carpet/red,
 /area/rogue/under/cave/besieged_castle)
 "fZ" = (
@@ -1818,7 +1823,8 @@
 "hv" = (
 /obj/structure/table/wood,
 /obj/structure/lever/dungeon/lock/wall{
-	pixel_x = -32
+	pixel_x = -32;
+	wing = "west"
 	},
 /turf/open/floor/rogue/tile/masonic/single,
 /area/rogue/under/cave/besieged_castle)
@@ -1979,6 +1985,7 @@
 /obj/effect/decal/cleanable/sigil,
 /obj/structure/table/optable,
 /obj/effect/decal/cleanable/blood,
+/obj/effect/landmark/dungeon_stash,
 /turf/open/floor/rogue/tile/masonic/single,
 /area/rogue/under/cave/besieged_castle)
 "hY" = (
@@ -3363,6 +3370,7 @@
 /obj/structure/fluff/railing/border{
 	dir = 8
 	},
+/obj/effect/landmark/dungeon_stash,
 /turf/open/floor/carpet/red,
 /area/rogue/under/cave/besieged_castle)
 "mv" = (
@@ -3434,6 +3442,12 @@
 /obj/effect/landmark/dungeon_guard/boss_fight/extra_boss,
 /turf/open/floor/rogue/carpet/lord/left,
 /area/rogue/under/cave/besieged_castle)
+"qw" = (
+/obj/structure/lever/dungeon/lock/wall{
+	wing = "west"
+	},
+/turf/closed/wall/mineral/rogue/decostone,
+/area/rogue/under/cave/besieged_castle)
 "sB" = (
 /mob/living/carbon/human/species/skeleton/npc/archer,
 /turf/open/floor/rogue/grassred,
@@ -3456,6 +3470,14 @@
 /obj/effect/spawner/lootdrop/general_loot_hi,
 /turf/open/floor/rogue/tile/masonic/inverted,
 /area/rogue/under/cave/besieged_castle)
+"wn" = (
+/obj/effect/landmark/dungeon_stash,
+/turf/open/floor/rogue/tile/masonic/spiral,
+/area/rogue/under/cave/besieged_castle)
+"wU" = (
+/obj/effect/landmark/dungeon_stash,
+/turf/open/floor/rogue/tile/masonic/inverted,
+/area/rogue/under/cave/besieged_castle)
 "xB" = (
 /obj/effect/spawner/lootdrop/cheap_tableware_spawner,
 /obj/structure/table/wood,
@@ -3472,6 +3494,7 @@
 /area/rogue/under/cave/besieged_castle)
 "yw" = (
 /obj/effect/spawner/lootdrop/roguetown/dungeon/armor,
+/obj/effect/landmark/dungeon_stash,
 /turf/open/floor/rogue/cobble,
 /area/rogue/under/cave/besieged_castle)
 "yR" = (
@@ -3494,6 +3517,12 @@
 /mob/living/carbon/human/species/skeleton/npc/archer,
 /turf/open/floor/carpet/red,
 /area/rogue/under/cave/besieged_castle)
+"CF" = (
+/obj/structure/lever/dungeon/lock/wall{
+	wing = "east"
+	},
+/turf/closed/wall/mineral/rogue/decostone,
+/area/rogue/under/cave/besieged_castle)
 "CS" = (
 /obj/structure/chair/stool/rogue,
 /mob/living/carbon/human/species/goblin/npc/ambush/cave,
@@ -3502,7 +3531,8 @@
 "Dj" = (
 /obj/structure/trap/shock,
 /obj/structure/lever/dungeon/lock/wall{
-	pixel_y = 32
+	pixel_y = 32;
+	wing = "east"
 	},
 /turf/open/water/bath,
 /area/rogue/under/cave/besieged_castle)
@@ -3536,6 +3566,13 @@
 /mob/living/carbon/human/species/skeleton/npc/archer,
 /turf/open/floor/rogue/cobble,
 /area/rogue/under/cave/besieged_castle)
+"HJ" = (
+/obj/machinery/light/rogue/candle,
+/obj/structure/lever/dungeon/lock/wall{
+	wing = "east"
+	},
+/turf/closed/wall/mineral/rogue/decostone,
+/area/rogue/under/cave/besieged_castle)
 "JF" = (
 /obj/effect/spawner/lootdrop/roguetown/dungeon/weapons,
 /obj/structure/rack/rogue/shelf/biggest,
@@ -3549,6 +3586,11 @@
 /mob/living/carbon/human/species/skeleton/npc/mediumspread,
 /turf/open/floor/rogue/cobble,
 /area/rogue/under/cave/besieged_castle)
+"Lc" = (
+/obj/structure/table/wood,
+/obj/effect/landmark/dungeon_stash,
+/turf/open/floor/carpet/red,
+/area/rogue/under/cave/besieged_castle)
 "Li" = (
 /obj/effect/spawner/lootdrop/potion_vitals,
 /obj/structure/table/wood/crafted,
@@ -3558,6 +3600,18 @@
 /obj/effect/spawner/lootdrop/general_loot_mid,
 /obj/structure/rack/rogue/shelf/biggest,
 /turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/besieged_castle)
+"Lx" = (
+/obj/structure/spider/stickyweb,
+/obj/structure/lever/dungeon/lock/wall{
+	pixel_y = 32;
+	wing = "west"
+	},
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/besieged_castle)
+"Mb" = (
+/obj/effect/landmark/dungeon_stash,
+/turf/open/floor/rogue/wood/nosmooth,
 /area/rogue/under/cave/besieged_castle)
 "Md" = (
 /obj/structure/mineral_door/wood/violet,
@@ -3574,6 +3628,10 @@
 "MI" = (
 /mob/living/carbon/human/species/goblin/npc/ambush/hell,
 /turf/open/floor/rogue/tile/masonic/inverted,
+/area/rogue/under/cave/besieged_castle)
+"Oh" = (
+/obj/effect/landmark/dungeon_stash,
+/turf/open/floor/carpet/purple,
 /area/rogue/under/cave/besieged_castle)
 "OP" = (
 /obj/structure/bars,
@@ -3631,6 +3689,11 @@
 /obj/effect/spawner/lootdrop/roguetown/dungeon/food,
 /obj/structure/table/wood/crafted,
 /turf/open/floor/rogue/tile/masonic/inverted,
+/area/rogue/under/cave/besieged_castle)
+"Wv" = (
+/obj/structure/trap/shock,
+/obj/effect/landmark/dungeon_stash,
+/turf/open/water/bath,
 /area/rogue/under/cave/besieged_castle)
 "Xn" = (
 /obj/effect/spawner/lootdrop/general_loot_low,
@@ -4266,7 +4329,7 @@ au
 au
 au
 ac
-ba
+Lx
 yw
 bG
 ae
@@ -5967,7 +6030,7 @@ aa
 ac
 ft
 fq
-fo
+Mb
 fu
 ab
 ac
@@ -6489,7 +6552,7 @@ ac
 gq
 fV
 fV
-ac
+CF
 ac
 aK
 aK
@@ -7272,6 +7335,7 @@ aa
 aa
 ac
 ac
+qw
 ac
 ac
 ac
@@ -7285,8 +7349,7 @@ ac
 ac
 ac
 ac
-ac
-ac
+qw
 ac
 ac
 ac
@@ -7339,7 +7402,7 @@ ac
 ac
 ac
 ac
-ac
+qw
 ac
 ac
 ab
@@ -7488,7 +7551,7 @@ fN
 cq
 hS
 hr
-hr
+wn
 TK
 hT
 hU
@@ -7502,7 +7565,7 @@ hO
 ac
 hZ
 hr
-hr
+wn
 ia
 hC
 hC
@@ -7769,7 +7832,7 @@ ac
 iP
 iQ
 xB
-iR
+Lc
 xB
 iR
 fN
@@ -9433,7 +9496,7 @@ ac
 ac
 ac
 ac
-ac
+CF
 ac
 ac
 ac
@@ -9576,7 +9639,7 @@ ac
 lb
 xD
 ak
-ak
+Oh
 ak
 ak
 lc
@@ -9872,7 +9935,7 @@ cq
 ac
 jL
 Fm
-jL
+Wv
 jW
 lw
 ac
@@ -10504,7 +10567,7 @@ aa
 ac
 lQ
 lQ
-ga
+wU
 ml
 mm
 mn
@@ -10721,7 +10784,7 @@ ab
 ab
 ab
 ac
-bq
+HJ
 ac
 ac
 bq
@@ -10813,7 +10876,7 @@ aa
 aa
 ac
 ac
-ac
+CF
 ac
 ln
 ac
