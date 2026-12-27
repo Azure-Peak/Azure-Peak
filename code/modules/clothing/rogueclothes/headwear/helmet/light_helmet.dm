@@ -214,7 +214,7 @@
 	icon_state = "briarthorns"
 	max_integrity = 150
 	body_parts_covered = HEAD|HAIR|EARS
-	armor = ARMOR_CLOTHING
+	armor = ARMOR_PADDED_BAD
 	salvage_result = /obj/item/natural/fibers
 	salvage_amount = 1
 
