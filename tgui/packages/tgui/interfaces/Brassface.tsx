@@ -227,6 +227,8 @@ export const Brassface = () => {
           {tab === 'orders' && canAccessSecrets && (
             <SmugglingOrders
               orders={data.smuggling_orders}
+              deliveries={data.smuggling_deliveries}
+              quietOrders={data.smuggling_quiet_orders}
               onTake={(index) => act('take_order', { index })}
             />
           )}

@@ -45,6 +45,8 @@ export type BrassfaceData = {
   packs: VendingPack[];
   hoard_log: HoardEntry[];
   smuggling_orders?: SmugglingOrder[];
+  smuggling_deliveries?: number;
+  smuggling_quiet_orders?: number;
 };
 
 export type ActFn = (action: string, params?: Record<string, unknown>) => void;

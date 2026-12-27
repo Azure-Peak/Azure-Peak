@@ -242,6 +242,8 @@
 	data["hoard_log"] = hoard_entries
 	if(can_see_contraband)
 		data["smuggling_orders"] = SSBMtreasury.build_smuggling_order_rows()
+		data["smuggling_deliveries"] = SSBMtreasury.get_smuggling_deliveries_today()
+		data["smuggling_quiet_orders"] = SMUGGLING_QUIET_ORDERS_PER_DAY
 	return data
 
 /obj/structure/roguemachine/bathvend/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
@@ -425,6 +427,9 @@ SUBSYSTEM_DEF(BMtreasury)
 	var/list/smuggling_orders = list()
 	var/list/last_smuggled_drugs = list()
 	var/next_smuggling_order = 0
+	var/smuggling_deliveries = 0
+	var/smuggling_delivery_day = 0
+	var/list/smuggling_letter_regions = list()
 
 /// Adds an entry to the hoard ledger. kind is "payout" or "deposit".
 /datum/controller/subsystem/BMtreasury/proc/add_hoard_log(kind, text, amount, who)

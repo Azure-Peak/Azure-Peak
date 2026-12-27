@@ -39,12 +39,18 @@ const numberStyle: CSSProperties = {
 
 export const SmugglingOrders = (props: {
   orders?: SmugglingOrder[];
+  deliveries?: number;
+  quietOrders?: number;
   onTake: (index: number) => void;
 }) => {
   const orders = props.orders || [];
   return (
     <div>
       <div style={sectionHeaderStyle}>Smuggling Orders</div>
+      <div style={{ color: INK_SOFT }}>
+        Delivered this dae: {props.deliveries ?? 0}. Orders past{' '}
+        {props.quietOrders ?? 0} raise threat.
+      </div>
       {orders.length === 0 ? (
         <div style={{ color: INK_SOFT }}>No orders right now.</div>
       ) : (

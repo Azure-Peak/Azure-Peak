@@ -107,8 +107,7 @@
 	record_round_statistic(STATS_SMUGGLING_PAID_TO_CARRIERS, total_pay - share)
 	record_round_statistic(STATS_SMUGGLING_PAID_TO_BATHHOUSE, share)
 	record_round_statistic(STATS_TRADE_VALUE_EXPORTED_BM, total_pay)
-	var/datum/threat_region/threat = SSregionthreat.get_region(region)
-	threat?.increase_latent_ambush(SMUGGLING_THREAT_BANDS * THREAT_POINTS_PER_BAND)
+	SSBMtreasury.count_smuggling_delivery(region)
 	log_game("[key_name(user)] delivered a smuggling order of [describe()] for [total_pay]m at [AREACOORD(user)].")
 	budget2change(total_pay - share, user)
 	to_chat(user, span_notice("You deliver the order and find [total_pay - share] mammons in [stump]. [share] mammons go to the Bathhouse."))
@@ -164,7 +163,7 @@
 	. = ..()
 	. += span_info("Carry all of the drugs and use this on the stump to get paid. Anyone can deliver it.")
 	. += span_info("Smuggling order will cost half of its cost in deposit, which is lost if the order is turned in or seized or failed.")
-	. += span_info("Each finished smuggling order will raise the threat in a region by [SMUGGLING_THREAT_BANDS] bands.")
+	. += span_info("Each day, the first [SMUGGLING_QUIET_ORDERS_PER_DAY] finished smuggling orders will not raise threat. Each one after that will raise the threat in its region by [SMUGGLING_THREAT_BANDS] band, and the Steward, Clerk and Duke will be warned by letter.")
 	. += span_info("The garrison and the retinue can use this on the HEADEATER with the drugs on them, for [ILLEGAL_DRUG_SEIZURE_RATE * 100]% of the pay.")
 
 /obj/item/smuggling_order/attack_self(mob/user)
@@ -204,6 +203,39 @@
 		return TRUE
 	order.deliver(user)
 	return TRUE
+
+GLOBAL_LIST_INIT(smuggling_letter_roles, list(
+	"Steward",
+	"Clerk",
+	"Grand Duke",
+))
+
+/datum/controller/subsystem/BMtreasury/proc/get_smuggling_deliveries_today()
+	return smuggling_delivery_day == ECONOMY_DAY ? smuggling_deliveries : 0
+
+/datum/controller/subsystem/BMtreasury/proc/count_smuggling_delivery(region)
+	smuggling_deliveries = get_smuggling_deliveries_today() + 1
+	smuggling_delivery_day = ECONOMY_DAY
+	if(smuggling_deliveries <= SMUGGLING_QUIET_ORDERS_PER_DAY)
+		return
+	var/datum/threat_region/threat = SSregionthreat.get_region(region)
+	if(!threat)
+		return
+	threat.increase_latent_ambush(SMUGGLING_THREAT_BANDS * THREAT_POINTS_PER_BAND)
+	if(!length(smuggling_letter_regions))
+		addtimer(CALLBACK(src, PROC_REF(send_smuggling_letters)), SMUGGLING_LETTER_DELAY)
+	smuggling_letter_regions |= region
+
+/datum/controller/subsystem/BMtreasury/proc/send_smuggling_letters()
+	var/regions = english_list(smuggling_letter_regions)
+	smuggling_letter_regions.Cut()
+	for(var/mob/living/carbon/human/recipient in GLOB.human_list)
+		if(recipient.stat == DEAD || !(recipient.job in GLOB.smuggling_letter_roles))
+			continue
+		var/obj/item/paper/letter = new
+		letter.info = "Wardens have reported more than the usual drug smuggling activities in [regions], and it is affecting the region's security."
+		if(!deliver_mail(letter, recipient.real_name, "the Wardens", "smuggling report"))
+			qdel(letter)
 
 /datum/controller/subsystem/BMtreasury/proc/tick_smuggling_orders()
 	for(var/datum/smuggling_order/order as anything in smuggling_orders.Copy())
