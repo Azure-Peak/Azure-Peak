@@ -154,7 +154,7 @@
 					BCLASS_CUT, spell_name = "Blade Dance", \
 					damage_type = BRUTE, \
 					skip_animation = TRUE, skip_message = TRUE, \
-					allow_shield_check = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)
+					allow_shield_check = TRUE, spell_aim = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)
 					continue
 			else
 				L.adjustBruteLoss(SPELL_DMG_VS(L, tick_damage))

@@ -4,7 +4,6 @@
 	name = "unusually large goblin"
 	npc_archetype = /datum/npc_archetype/goblin/chief
 	faction = list(FACTION_DUNDEAD, FACTION_ORCS)
-	dodgetime = 20
 	d_intent = INTENT_PARRY
 	ai_controller = /datum/ai_controller/human_npc/melee/abilities
 

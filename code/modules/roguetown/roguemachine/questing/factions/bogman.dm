@@ -19,12 +19,15 @@
 		/mob/living/carbon/human/species/human/northern/bog_deserters/tosser/better_gear/ambush = 3,
 	)
 	boss_mob_types = list(
-		/mob/living/carbon/human/species/human/northern/outlaw_tank = 40,
-		/mob/living/carbon/human/species/human/northern/outlaw_ranger = 30,
-		/mob/living/carbon/human/species/human/northern/outlaw_duelist = 30,
-		/mob/living/carbon/human/species/human/northern/outlaw_pugilist = 30,
-		/mob/living/carbon/human/species/human/northern/outlaw_thespian = 20,
-		/mob/living/carbon/human/species/human/northern/outlaw_paladin = 20,
+		/mob/living/carbon/human/species/human/northern/outlaw_tank = 30,
+		/mob/living/carbon/human/species/human/northern/outlaw_ranger = 40,
+		/mob/living/carbon/human/species/human/northern/outlaw_duelist = 15,
+		/mob/living/carbon/human/species/human/northern/outlaw_pugilist = 25,
+		/mob/living/carbon/human/species/human/northern/outlaw_thespian = 15,
+		/mob/living/carbon/human/species/human/northern/outlaw_paladin = 15,
+		/mob/living/carbon/human/species/human/northern/outlaw_battlemaster/sword = 9,
+		/mob/living/carbon/human/species/human/northern/outlaw_battlemaster/mace = 8,
+		/mob/living/carbon/human/species/human/northern/outlaw_battlemaster/spear = 8,
 		/mob/living/carbon/human/species/human/northern/highwayman/caster/boss/pyromancer = 4,
 		/mob/living/carbon/human/species/human/northern/highwayman/caster/boss/fulgurmancer = 4,
 		/mob/living/carbon/human/species/human/northern/highwayman/caster/boss/geomancer = 4,
@@ -35,6 +38,25 @@
 		/mob/living/carbon/human/species/human/northern/highwayman/spellblade/boss/phalangite = 4,
 		/mob/living/carbon/human/species/human/northern/highwayman/spellblade/boss/macebearer = 4,
 		/mob/living/carbon/human/species/human/northern/highwayman/spellblade/boss/spellfist = 4,
+	)
+	infamous_boss_types = list(
+		/mob/living/carbon/human/species/human/northern/forlorn_hope = 6,
+		/mob/living/carbon/human/species/human/northern/routier = 1,
+		/mob/living/carbon/human/species/human/northern/routier/mace = 1,
+		/mob/living/carbon/human/species/human/northern/routier/flail = 1,
+		/mob/living/carbon/human/species/human/northern/routier/lancer = 1,
+		/mob/living/carbon/human/species/human/northern/routier/longsword = 1,
+		/mob/living/carbon/human/species/human/northern/routier/stretcher = 1,
+		/mob/living/carbon/human/species/human/northern/freifechter_fencer = 2,
+		/mob/living/carbon/human/species/human/northern/freifechter_lancer = 2,
+		/mob/living/carbon/human/species/human/northern/freifechter_sabrist = 2,
+		/mob/living/carbon/human/species/human/northern/wretch_deserter = 6,
+		/mob/living/carbon/human/species/human/northern/wretch_disgraced_knight = 6,
+		/mob/living/carbon/human/species/human/northern/wretch_maestro = 6,
+	)
+	infamous_support_types = list(
+		/mob/living/carbon/human/species/human/northern/wretch_poacher = 1,
+		/mob/living/carbon/human/species/human/northern/wretch_maestro = 1,
 	)
 	boss_name_file = "strings/rt/names/human/humnorm.txt"
 	boss_female_name_file = "strings/rt/names/human/humnorf.txt"

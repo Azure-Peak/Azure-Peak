@@ -280,15 +280,18 @@
 	spells = list(/datum/action/cooldown/spell/projectile/spitfire)
 
 /datum/npc_loadout/kit/goblin_brick
+	skills = list(/datum/skill/combat/staves = SKILL_LEVEL_JOURNEYMAN)
 	armor = /obj/item/clothing/suit/roguetown/armor/leather/hide/goblin
 	spells = list(/datum/action/cooldown/spell/magicians_brick = 2)
 
 /datum/npc_loadout/kit/goblin_bolt
+	skills = list(/datum/skill/combat/staves = SKILL_LEVEL_JOURNEYMAN)
 	armor = /obj/item/clothing/suit/roguetown/armor/leather/hide/goblin
 	r_hand = /obj/item/rogueweapon/woodstaff/implement
 	spells = list(/datum/action/cooldown/spell/projectile/greater_arcyne_bolt)
 
 /datum/npc_loadout/kit/goblin_aetherknife
+	skills = list(/datum/skill/combat/staves = SKILL_LEVEL_JOURNEYMAN)
 	armor = /obj/item/clothing/suit/roguetown/armor/leather/hide/goblin
 	spells = list(/datum/action/cooldown/spell/aetherknife)
 

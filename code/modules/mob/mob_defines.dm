@@ -227,6 +227,8 @@
 	///Currently-channeling spell_cooldown datum, set by on_start_charge() and cleared by end_charging().
 	///Cached so checkdefense() can block parry without iterating /actions on every incoming swing.
 	var/datum/action/cooldown/spell/channeling_spell
+	// Cancel streak meant to prevent scummy canceling nonstop
+	var/spell_cancel_streak = 0
 
 	///For storing what do_after's someone has, key = string, value = amount of interactions of that type happening.
 	var/list/do_afters

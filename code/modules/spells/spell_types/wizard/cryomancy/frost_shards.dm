@@ -50,6 +50,7 @@
 
 /obj/projectile/magic/frost_shard
 	name = "frost shard"
+	collision_element = PROJECTILE_ELEMENT_FROST
 	expose_caster_on_deflect = TRUE
 	icon_state = "ice_2"
 	damage = SPELL_DMG(35)
@@ -63,13 +64,13 @@
 	nodamage = FALSE
 	intdamfactor = SPELL_INTDAM(1)
 	spell_damage_scaled = TRUE
-	var/reduced_damage = SPELL_DMG(9)
+	reduced_damage = SPELL_DMG(6.75)
 	var/repeat_hit = FALSE
 
 /obj/projectile/magic/frost_shard/arc
 	name = "arced frost shard"
 	damage = SPELL_DMG(30)
-	reduced_damage = SPELL_DMG(8)
+	reduced_damage = SPELL_DMG(6)
 	arcshot = TRUE
 
 /obj/projectile/magic/frost_shard/prehit(atom/target)

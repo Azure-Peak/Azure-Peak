@@ -65,6 +65,9 @@ GLOBAL_LIST_INIT(averse_factions, list(
 /datum/charflaw/proc/flaw_on_life(mob/user)
 	return
 
+/datum/charflaw/proc/apply_body(mob/living/carbon/human/H)
+	return
+
 /mob/proc/has_flaw(flaw)
 	return
 
@@ -365,6 +368,9 @@ GLOBAL_LIST_INIT(averse_factions, list(
 	var/mob/living/carbon/human/H = user
 	if(!H.wear_mask)
 		H.equip_to_slot_or_del(new /obj/item/clothing/mask/rogue/eyepatch(H), SLOT_WEAR_MASK)
+	apply_body(H)
+
+/datum/charflaw/noeyer/apply_body(mob/living/carbon/human/H)
 	var/obj/item/bodypart/head/head = H.get_bodypart(BODY_ZONE_HEAD)
 	head?.add_wound(/datum/wound/facial/eyes/right/permanent)
 	H.update_fov_angles()
@@ -381,6 +387,9 @@ GLOBAL_LIST_INIT(averse_factions, list(
 	var/mob/living/carbon/human/H = user
 	if(!H.wear_mask)
 		H.equip_to_slot_or_del(new /obj/item/clothing/mask/rogue/eyepatch/left(H), SLOT_WEAR_MASK)
+	apply_body(H)
+
+/datum/charflaw/noeyel/apply_body(mob/living/carbon/human/H)
 	var/obj/item/bodypart/head/head = H.get_bodypart(BODY_ZONE_HEAD)
 	head?.add_wound(/datum/wound/facial/eyes/left/permanent)
 	H.update_fov_angles()
@@ -397,6 +406,9 @@ GLOBAL_LIST_INIT(averse_factions, list(
 	var/mob/living/carbon/human/H = user
 	if(!H.wear_mask)
 		H.equip_to_slot_or_del(new /obj/item/clothing/mask/rogue/blindfold(H), SLOT_WEAR_MASK)
+	apply_body(H)
+
+/datum/charflaw/noeyeall/apply_body(mob/living/carbon/human/H)
 	H.overlay_fullscreen("blind_flaw", /atom/movable/screen/fullscreen/impaired, 2)
 	ADD_TRAIT(H, TRAIT_NITEVISION, TRAIT_GENERIC)
 	H.update_sight()
@@ -408,7 +420,10 @@ GLOBAL_LIST_INIT(averse_factions, list(
 
 /datum/charflaw/colorblind/on_mob_creation(mob/user)
 	..()
-	user.add_client_colour(/datum/client_colour/monochrome)
+	apply_body(user)
+
+/datum/charflaw/colorblind/apply_body(mob/living/carbon/human/H)
+	H.add_client_colour(/datum/client_colour/monochrome)
 
 /datum/charflaw/armor_break
 	name = "Loose Straps"

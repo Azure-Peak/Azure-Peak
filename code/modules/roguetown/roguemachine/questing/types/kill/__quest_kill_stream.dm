@@ -249,7 +249,7 @@
 
 /datum/quest/kill/proc/start_stream_timers()
 	clear_stream_timers()
-	stream_tick_id = addtimer(CALLBACK(src, PROC_REF(stream_tick)), QUEST_STREAM_TICK, TIMER_STOPPABLE | TIMER_LOOP)
+	stream_tick_id = addtimer(CALLBACK(src, PROC_REF(stream_tick)), QUEST_STREAM_TICK, TIMER_STOPPABLE | TIMER_LOOP | TIMER_DELETE_ME)
 	deadline_timer_id = addtimer(CALLBACK(src, PROC_REF(on_stream_timeout)), QUEST_STREAM_TIMER_DS, TIMER_STOPPABLE)
 	if(QUEST_STREAM_TIMER_DS > QUEST_STREAM_WARN_FIRST)
 		deadline_warn_first_id = addtimer(CALLBACK(src, PROC_REF(warn_stream_time_left), DisplayTimeText(QUEST_STREAM_WARN_FIRST)), QUEST_STREAM_TIMER_DS - QUEST_STREAM_WARN_FIRST, TIMER_STOPPABLE)

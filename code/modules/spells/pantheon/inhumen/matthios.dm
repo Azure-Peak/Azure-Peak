@@ -1,4 +1,5 @@
 #define EQUALIZED_GLOW "equalizer glow"
+#define MATTHIOS_BARTER_MIN_CUT 10
 
 /datum/action/cooldown/spell/matthios
 	background_icon = 'icons/mob/actions/matthiosmiracles.dmi'
@@ -119,7 +120,7 @@
 		//enables thieves' cant when worn on neck
 		"Gilded Amulet of Matthios" = list(
 			path = /obj/item/clothing/neck/roguetown/psicross/inhumen/mgilded,
-			m_cooldown = 1 MINUTES,
+			m_cooldown = 30 MINUTES,
 			m_devotion = 50,
 			m_rank = SKILL_LEVEL_NONE,
 			category = "Gilded Tools",
@@ -526,11 +527,9 @@
 	if(!I.Adjacent(owner))
 		return TRUE
 
-	var/item_value = I.get_real_price()
-	var/quality_multiplier = I.has_item_quality ? ITEM_QUALITY_MULT(I.item_quality) : 1
-	var/final_value = round(item_value * quality_multiplier)
-	var/god_favor = 90 - (20 * owner.get_skill_level(associated_skill))
-	var/matthios_cut = rand(10, god_favor)
+	var/final_value = I.get_real_price()
+	var/god_favor = max(MATTHIOS_BARTER_MIN_CUT, 90 - (20 * owner.get_skill_level(associated_skill)))
+	var/matthios_cut = rand(MATTHIOS_BARTER_MIN_CUT, god_favor)
 	if(I.has_item_quality && I.item_quality > ITEM_QUALITY_STANDARD)
 		matthios_cut *= 0.5
 	var/mammonreward = round(final_value * (1 - (matthios_cut / 100)))
@@ -560,7 +559,7 @@
 	else if(I.has_item_quality && I.item_quality >= ITEM_QUALITY_FINE)
 		testing_his_patience = 0
 
-	to_chat(owner, span_notice("You offer the item to Matthios. In the silence of prayer, He names its worth: [item_value] mammons."))
+	to_chat(owner, span_notice("You offer the item to Matthios. In the silence of prayer, He names its worth: [final_value] mammons."))
 
 	if(!I.has_item_quality || I.item_quality == ITEM_QUALITY_STANDARD || I.item_quality == ITEM_QUALITY_ROUGH)
 		to_chat(owner, span_warning("<font color='#fffb00'>Matthios regards the offering with indifference. The appraisal stands at [final_value] mammons."))
@@ -805,6 +804,7 @@
 	to_chat(owner, "<font color='yellow'>My fire returns!</font>")
 
 #undef EQUALIZED_GLOW
+#undef MATTHIOS_BARTER_MIN_CUT
 
 ////////////////////////
 // T4 - Churn Wealthy //

@@ -1,6 +1,26 @@
 #define MOMENTUM_FILTER "momentum_glow"
 #define MOMENTUM_DECAY_DELAY (8 SECONDS)
 #define SECOND_PER_MOMENTUM (6 SECONDS) // Time between each stack lost during decay.
+#define MOMENTUM_BUTTON_FILTER "momentum_empowered"
+#define MOMENTUM_BUTTON_COLOUR "#ffe14d"
+
+/datum/action/cooldown/spell/proc/momentum_empower_threshold()
+	return 0
+
+/datum/action/cooldown/spell/update_button_status(atom/movable/screen/movable/action_button/button, force = FALSE)
+	. = ..()
+	var/threshold = momentum_empower_threshold()
+	if(!threshold)
+		return
+	var/empowered = get_arcyne_momentum(owner) >= threshold && IsAvailable()
+	if(empowered == !!button.get_filter(MOMENTUM_BUTTON_FILTER))
+		return
+	if(!empowered)
+		button.remove_filter(MOMENTUM_BUTTON_FILTER)
+		return
+	button.add_filter(MOMENTUM_BUTTON_FILTER, 1, list("type" = "outline", "color" = MOMENTUM_BUTTON_COLOUR, "size" = 1))
+	animate(button.get_filter(MOMENTUM_BUTTON_FILTER), size = 2, time = 0.6 SECONDS, easing = SINE_EASING, loop = -1)
+	animate(size = 1, time = 0.6 SECONDS, easing = SINE_EASING)
 
 /atom/movable/screen/alert/status_effect/buff/arcyne_momentum
 	name = "Arcyne Momentum (0)"
@@ -27,6 +47,11 @@
 	var/last_melee_gain = 0
 	var/melee_gain_cooldown = 2 SECONDS
 
+/datum/status_effect/buff/arcyne_momentum/on_creation(mob/living/new_owner, ...)
+	. = ..()
+	if(.)
+		update_alert()
+
 /datum/status_effect/buff/arcyne_momentum/on_apply()
 	. = ..()
 	RegisterSignal(owner, COMSIG_LIVING_STATUS_STUN, PROC_REF(on_stunned))
@@ -43,6 +68,8 @@
 	if(is_overcharged)
 		owner.cut_overlay(electricity_overlay)
 	owner.remove_filter(MOMENTUM_FILTER)
+	stacks = 0
+	update_spell_buttons()
 	. = ..()
 
 // Call this after setting chant to register the appropriate signals
@@ -166,6 +193,14 @@
 	if(!linked_alert)
 		return
 	linked_alert.name = "Arcyne Momentum ([stacks]/[max_stacks])"
+	var/colour = "#c8c8c8"
+	if(stacks >= max_stacks)
+		colour = "#ffe14d"
+	else if(stacks >= overcharge_threshold)
+		colour = "#c79bff"
+	else if(stacks >= 3)
+		colour = "#7fbfff"
+	linked_alert.maptext = "<span style='font-family: \"Pterra\"; font-size: 8pt; font-weight: bold; text-align: center; vertical-align: middle; color: [colour]; -dm-text-outline: 1px black'>[stacks]</span>"
 
 /datum/status_effect/buff/arcyne_momentum/proc/update_spell_buttons()
 	if(!owner?.mind)
@@ -223,3 +258,5 @@
 #undef MOMENTUM_FILTER
 #undef MOMENTUM_DECAY_DELAY
 #undef SECOND_PER_MOMENTUM
+#undef MOMENTUM_BUTTON_FILTER
+#undef MOMENTUM_BUTTON_COLOUR

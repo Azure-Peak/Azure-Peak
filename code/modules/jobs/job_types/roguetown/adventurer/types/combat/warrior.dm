@@ -497,11 +497,6 @@
 			"beltr" = /obj/item/rogueweapon/flail,
 			"backr" = /obj/item/rogueweapon/shield/iron,
 		),
-		"Studded Flail + Shield" = list(
-			"skills" = list(/datum/skill/combat/whipsflails = SKILL_LEVEL_JOURNEYMAN, /datum/skill/combat/shields = SKILL_LEVEL_JOURNEYMAN),
-			"beltr" = /obj/item/rogueweapon/flail/alt,
-			"backr" = /obj/item/rogueweapon/shield/iron,
-		),
 		"Lucerne" = list(
 			"skills" = list(/datum/skill/combat/polearms = SKILL_LEVEL_JOURNEYMAN),
 			"r_hand" = /obj/item/rogueweapon/eaglebeak/lucerne,

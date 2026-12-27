@@ -88,8 +88,10 @@
 	loadoutize()
 
 /obj/item/clothing/suit/roguetown/armor/plate/full/dwarven
-	name = "grudgebearer dwarven plate"
-	desc = "A sturdy set of dwarven plate armor, forged in the old ways. It cannot be worked on without intrinsic dwarven knowledge."
+	name = "isenban dwarven plate"
+	desc = "The pride of the Mountainhomes, and the progenitor of many of their victories; \
+	a multi-layered set of dwarven steel plate designed to fit a stout figure. By these means \
+	will tales of triumph be written, to be retold to the next generation."
 	icon = 'icons/roguetown/clothing/special/race_armor.dmi'
 	mob_overlay_icon = 'icons/roguetown/clothing/special/onmob/race_armor.dmi'
 	allowed_race = list(/datum/species/dwarf, /datum/species/dwarf/mountain)
@@ -98,8 +100,10 @@
 	smelt_bar_num = 4
 
 /obj/item/clothing/suit/roguetown/armor/plate/full/dwarven/smith
-	name = "grudgebearer splint apron"
-	desc = "A mixture of plate and maille, worn by dwarven smiths. It cannot be worked on without intrinsic dwarven knowledge."
+	name = "isenban splint apron"
+	desc = "This is what qualifies as light armour in the throngs of the Mountainhomes; thin steel \
+	plate, under which is layered dense maille. Dwarves can rarely be said to leave things to chance. \
+	Affectionately dubbed an 'apron' by the soldiers of Isenban companies, as it is usually worn by smiths."
 	icon_state = "dsmithchest"
 	item_state = "dsmithchest"
 	armor_class = ARMOR_CLASS_MEDIUM

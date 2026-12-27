@@ -1539,9 +1539,9 @@ GLOBAL_LIST_INIT(freon_color_matrix, list("#2E5E69", "#60A2A8", "#A1AFB1", rgb(0
 
 GLOBAL_LIST_EMPTY(headshot_cache)
 
-/proc/get_headshot_icon(mob/living/carbon/human/target, size = 64, crop_height = 32)
+/proc/get_headshot_base64(mob/living/carbon/human/target, size = 64, crop_height = 32)
 	if(!target || !istype(target))
-		return ""
+		return null
 
 	var/datum/weakref/weak_target = WEAKREF(target)
 	var/cache_key = weak_target
@@ -1551,7 +1551,7 @@ GLOBAL_LIST_EMPTY(headshot_cache)
 	if(cache_entry)
 		var/mob/living/cached_target = weak_target.resolve()
 		if(cached_target && cache_entry["signature"] == appearance_signature)
-			return cache_entry["html"]
+			return cache_entry["base64"]
 		else
 			GLOB.headshot_cache -= cache_key
 
@@ -1579,7 +1579,7 @@ GLOBAL_LIST_EMPTY(headshot_cache)
 	headshot.Scale(size, size)
 	headshot.Crop(1, size - crop_height + 1, size, size)
 
-	var/icon_html = "<img src='data:image/png;base64,[icon2base64(headshot)]' style='width:[size]px;height:[crop_height]px;image-rendering:pixelated;'>"
+	var/headshot_base64 = icon2base64(headshot)
 
 	if(length(GLOB.headshot_cache) >= 200)
 		var/num_to_remove = round(200 * 0.15)
@@ -1588,6 +1588,6 @@ GLOBAL_LIST_EMPTY(headshot_cache)
 
 	GLOB.headshot_cache[cache_key] = list(
 		"signature" = appearance_signature,
-		"html" = icon_html
+		"base64" = headshot_base64
 	)
-	return icon_html
+	return headshot_base64
