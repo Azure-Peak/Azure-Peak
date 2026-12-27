@@ -273,6 +273,27 @@
 	. = ..()
 	AddComponent(/datum/component/artifact)
 
+/obj/item/rogueweapon/stoneaxe/battle/ice/artifact
+	sellprice = ARTIFACT_SELLPRICE
+
+/obj/item/rogueweapon/stoneaxe/battle/ice/artifact/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/artifact, ARTIFACT_GLOW_BLUE)
+
+/obj/item/rogueweapon/huntingknife/idagger/steel/fire/artifact
+	sellprice = ARTIFACT_SELLPRICE
+
+/obj/item/rogueweapon/huntingknife/idagger/steel/fire/artifact/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/artifact, ARTIFACT_GLOW_RED)
+
+/obj/item/rogueweapon/sword/sabre/bane/artifact
+	sellprice = ARTIFACT_SELLPRICE
+
+/obj/item/rogueweapon/sword/sabre/bane/artifact/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/artifact, ARTIFACT_GLOW_GREEN)
+
 /obj/item/gun/ballistic/revolver/grenadelauncher/bow/recurve/artifact
 	name = "eariiman's bow"
 	desc = "A bow forged by an exceptional Earii bowyer. It seems to be made from parts taken from a white stag, and is exceptionally powerful and accurate."

@@ -229,6 +229,8 @@ export const Brassface = () => {
               orders={data.smuggling_orders}
               deliveries={data.smuggling_deliveries}
               quietOrders={data.smuggling_quiet_orders}
+              bonusAfter={data.smuggling_bonus_after}
+              bonusPercent={data.smuggling_bonus_percent}
               shareMin={data.smuggling_share_min}
               shareMax={data.smuggling_share_max}
               onTake={(id, share) => act('take_order', { id, share })}

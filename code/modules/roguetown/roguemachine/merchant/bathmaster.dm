@@ -244,6 +244,8 @@
 		data["smuggling_orders"] = SSBMtreasury.build_smuggling_order_rows()
 		data["smuggling_deliveries"] = SSBMtreasury.get_smuggling_deliveries_today()
 		data["smuggling_quiet_orders"] = SMUGGLING_QUIET_ORDERS_PER_DAY
+		data["smuggling_bonus_after"] = SMUGGLING_BONUS_AFTER_ORDERS
+		data["smuggling_bonus_percent"] = SMUGGLING_BONUS_PERCENT
 		data["smuggling_share_min"] = SMUGGLING_BATHHOUSE_SHARE_MIN
 		data["smuggling_share_max"] = SMUGGLING_BATHHOUSE_SHARE_MAX
 	return data

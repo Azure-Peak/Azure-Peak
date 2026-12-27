@@ -35,6 +35,7 @@
 		<h3>Smuggling Orders</h3>
 		<ul>
 			<li>Each dae, the first [SMUGGLING_QUIET_ORDERS_PER_DAY] finished smuggling orders will not raise threat. Each one after that will raise the threat in its region by [SMUGGLING_THREAT_BANDS] band, and the Steward, Clerk and Duke will be warned by letter.</li>
+			<li>Deliveries past the first [SMUGGLING_BONUS_AFTER_ORDERS] each dae pay [SMUGGLING_BONUS_PERCENT]% more.</li>
 		</ul>
 		[smuggling_table()]
 

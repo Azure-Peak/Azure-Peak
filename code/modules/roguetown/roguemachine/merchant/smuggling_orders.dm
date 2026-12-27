@@ -38,6 +38,8 @@
 	. = 0
 	for(var/path in wanted)
 		. += wanted[path] * get_drug_pay(path)
+	if(SSBMtreasury.get_smuggling_deliveries_today() >= SMUGGLING_BONUS_AFTER_ORDERS)
+		. = round(. * (100 + SMUGGLING_BONUS_PERCENT) / 100)
 
 /datum/smuggling_order/proc/get_bathhouse_pay()
 	return round(get_total_pay() * bathhouse_share / 100)
@@ -162,6 +164,7 @@
 	. = ..()
 	. += span_info("Carry all of the drugs and use this on the stump to get paid. Anyone can deliver it.")
 	. += span_info("Each day, the first [SMUGGLING_QUIET_ORDERS_PER_DAY] finished smuggling orders will not raise threat. Each one after that will raise the threat in its region by [SMUGGLING_THREAT_BANDS] band, and the Steward, Clerk and Duke will be warned by letter.")
+	. += span_info("Deliveries past the first [SMUGGLING_BONUS_AFTER_ORDERS] each day pay [SMUGGLING_BONUS_PERCENT]% more.")
 	. += span_info("The garrison and the retinue can use this on the HEADEATER with the drugs on them, for [ILLEGAL_DRUG_SEIZURE_RATE * 100]% of the pay.")
 
 /obj/item/smuggling_order/attack_self(mob/user)

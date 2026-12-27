@@ -98,6 +98,8 @@ export const SmugglingOrders = (props: {
   orders?: SmugglingOrder[];
   deliveries?: number;
   quietOrders?: number;
+  bonusAfter?: number;
+  bonusPercent?: number;
   shareMin?: number;
   shareMax?: number;
   onTake: (id: string, share: number) => void;
@@ -108,7 +110,8 @@ export const SmugglingOrders = (props: {
       <div style={sectionHeaderStyle}>Smuggling Orders</div>
       <div style={{ color: INK_SOFT }}>
         Delivered this dae: {props.deliveries ?? 0}. Orders past{' '}
-        {props.quietOrders ?? 0} raise threat.
+        {props.quietOrders ?? 0} raise threat. Deliveries past the first{' '}
+        {props.bonusAfter ?? 0} pay {props.bonusPercent ?? 0}% more.
       </div>
       {orders.length === 0 ? (
         <div style={{ color: INK_SOFT }}>No orders right now.</div>
