@@ -71,6 +71,7 @@
 
 /area/rogue/under/cave/orc_arena
 	name = "Arena of the Sinistar"
+	loot_budget = LOOT_BUDGET_ORC_ARENA
 	icon_state = "under"
 	first_time_text = "ARENA OF THE SINISTAR"
 	deathsight_message = "a roaring applause, the scent of blood in the air"

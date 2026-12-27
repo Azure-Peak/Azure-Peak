@@ -3461,6 +3461,10 @@
 /mob/living/carbon/human/species/skeleton/npc/archer,
 /turf/open/floor/carpet/purple,
 /area/rogue/under/cave/besieged_castle)
+"yr" = (
+/mob/living/carbon/human/species/skeleton/npc/mediumspread,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/besieged_castle)
 "yw" = (
 /obj/effect/spawner/lootdrop/roguetown/dungeon/armor,
 /turf/open/floor/rogue/cobble,
@@ -3468,6 +3472,10 @@
 "yR" = (
 /mob/living/carbon/human/species/skeleton/npc/hardspread,
 /turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/besieged_castle)
+"zE" = (
+/mob/living/carbon/human/species/goblin/npc/ambush/cave,
+/turf/open/floor/rogue/herringbone,
 /area/rogue/under/cave/besieged_castle)
 "Bn" = (
 /obj/effect/spawner/lootdrop/roguetown/dungeon/weapons,
@@ -3525,6 +3533,10 @@
 /obj/effect/landmark/dungeon_guard/boss_fight/extra_boss,
 /turf/open/floor/rogue/carpet/lord/right,
 /area/rogue/under/cave/besieged_castle)
+"Kr" = (
+/mob/living/carbon/human/species/skeleton/npc/mediumspread,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/besieged_castle)
 "Li" = (
 /obj/effect/spawner/lootdrop/potion_vitals,
 /obj/structure/table/wood/crafted,
@@ -3534,6 +3546,10 @@
 /obj/effect/spawner/lootdrop/general_loot_mid,
 /obj/structure/rack/rogue/shelf/biggest,
 /turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/besieged_castle)
+"Md" = (
+/obj/structure/mineral_door/wood/violet,
+/turf/open/floor/rogue/blocks,
 /area/rogue/under/cave/besieged_castle)
 "Mo" = (
 /mob/living/carbon/human/species/skeleton/unstrippable_npc/zizo,
@@ -3568,6 +3584,11 @@
 /mob/living/carbon/human/species/goblin/npc/ambush/cave,
 /turf/open/floor/carpet/red,
 /area/rogue/under/cave/besieged_castle)
+"PM" = (
+/obj/effect/decal/cleanable/blood,
+/mob/living/carbon/human/species/skeleton/npc/mediumspread,
+/turf/open/floor/carpet/purple,
+/area/rogue/under/cave/besieged_castle)
 "PP" = (
 /obj/effect/spawner/lootdrop/roguetown/dungeon/misc,
 /obj/structure/table/wood/crafted,
@@ -3589,6 +3610,10 @@
 "SU" = (
 /mob/living/carbon/human/species/goblin/npc/ambush/cave,
 /turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/besieged_castle)
+"TK" = (
+/mob/living/carbon/human/species/skeleton/npc/mediumspread,
+/turf/open/floor/rogue/tile/masonic/spiral,
 /area/rogue/under/cave/besieged_castle)
 "Ub" = (
 /obj/effect/spawner/lootdrop/roguetown/dungeon/food,
@@ -3863,7 +3888,7 @@ aH
 aG
 ac
 aJ
-aC
+PM
 ak
 aK
 aL
@@ -4433,7 +4458,7 @@ af
 az
 ac
 ac
-ac
+Md
 ac
 ac
 ac
@@ -4506,7 +4531,7 @@ au
 ac
 cc
 cc
-cc
+yr
 ac
 ac
 ac
@@ -4797,7 +4822,7 @@ ac
 cz
 cp
 cq
-cq
+cA
 cq
 cq
 cq
@@ -5023,7 +5048,7 @@ ax
 ac
 cT
 ba
-ae
+Kr
 ae
 ab
 ab
@@ -5166,7 +5191,7 @@ ay
 au
 ab
 dn
-ae
+Kr
 ae
 ba
 an
@@ -6311,7 +6336,7 @@ fN
 ga
 aW
 aK
-aK
+zE
 fR
 aK
 gj
@@ -6529,7 +6554,7 @@ gx
 aK
 aK
 ac
-aK
+zE
 aK
 ac
 ac
@@ -7452,7 +7477,7 @@ cq
 hS
 hr
 hr
-hr
+TK
 hT
 hU
 ac

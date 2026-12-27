@@ -634,13 +634,6 @@
 	},
 /turf/open/floor/rogue/blocks/stonered/tiny,
 /area/rogue/under/cave/orc_arena)
-"cz" = (
-/obj/structure/chair/wood/rogue/chair3{
-	dir = 8
-	},
-/obj/machinery/light/rogue/torchholder/c,
-/turf/open/floor/rogue/blocks/stonered/tiny,
-/area/rogue/under/cave/orc_arena)
 "cA" = (
 /obj/structure/chair/wood/rogue/chair3{
 	dir = 8
@@ -745,15 +738,6 @@
 /obj/item/organ/stomach,
 /turf/open/floor/rogue/blocks/stonered/tiny,
 /area/rogue/under/cave/orc_arena)
-"cP" = (
-/obj/structure/table/wood/fancy/red,
-/obj/item/cooking/platter/copper,
-/obj/item/kitchen/fork/iron{
-	pixel_x = -10
-	},
-/obj/item/organ/tongue,
-/turf/open/floor/rogue/blocks/stonered/tiny,
-/area/rogue/under/cave/orc_arena)
 "cQ" = (
 /obj/structure/table/wood/fancy/red,
 /obj/item/cooking/platter/copper,
@@ -780,6 +764,52 @@
 /obj/structure/ladder,
 /turf/open/floor/rogue/blocks/stonered/tiny,
 /area/rogue/under/cave/orc_arena)
+"es" = (
+/obj/effect/spawner/lootdrop/general_loot_low,
+/turf/open/floor/rogue/grassred,
+/area/rogue/under/cave/orc_arena)
+"fx" = (
+/obj/structure/chair/wood/rogue/chair3{
+	dir = 8
+	},
+/obj/machinery/light/rogue/torchholder/c,
+/obj/effect/spawner/lootdrop/general_loot_low,
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/orc_arena)
+"fR" = (
+/obj/effect/decal/remains/human,
+/obj/effect/decal/remains/human{
+	pixel_x = 6;
+	pixel_y = 12
+	},
+/obj/effect/decal/remains/human{
+	pixel_x = 6
+	},
+/obj/effect/spawner/lootdrop/roguetown/dungeon/weapons,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/orc_arena)
+"iX" = (
+/obj/effect/spawner/lootdrop/general_loot_mid,
+/turf/open/floor/rogue/grassred,
+/area/rogue/under/cave/orc_arena)
+"kz" = (
+/obj/structure/table/wood/fancy/red,
+/obj/item/cooking/platter/copper,
+/obj/item/kitchen/fork/iron{
+	pixel_x = -10
+	},
+/obj/item/organ/heart,
+/obj/effect/spawner/lootdrop/cheap_candle_spawner,
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/orc_arena)
+"kF" = (
+/obj/effect/decal/remains/human,
+/obj/effect/decal/remains/human{
+	pixel_x = 6
+	},
+/obj/effect/spawner/lootdrop/roguetown/dungeon/weapons,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/orc_arena)
 "mk" = (
 /obj/effect/dungeon_fight_trigger,
 /obj/effect/decal/cleanable/blood/tracks{
@@ -787,15 +817,69 @@
 	},
 /turf/open/floor/rogue/churchbrick,
 /area/rogue/under/cave/orc_arena)
+"oX" = (
+/obj/effect/decal/remains/human{
+	pixel_x = 6;
+	pixel_y = 12
+	},
+/obj/effect/spawner/lootdrop/roguetown/dungeon/armor,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/orc_arena)
 "pX" = (
 /obj/effect/landmark/dungeon_guard/boss_fight,
 /obj/effect/decal/cleanable/blood/gibs/down,
 /turf/open/water/swamp,
 /area/rogue/under/cave/orc_arena)
+"qe" = (
+/obj/effect/decal/remains/human,
+/obj/effect/decal/remains/human{
+	pixel_x = 6;
+	pixel_y = 12
+	},
+/obj/effect/decal/remains/human{
+	pixel_x = 6
+	},
+/obj/effect/spawner/lootdrop/general_loot_hi,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/orc_arena)
 "qU" = (
 /obj/effect/landmark/dungeon_guard/boss_fight,
 /obj/effect/decal/cleanable/blood,
 /turf/open/water/swamp,
+/area/rogue/under/cave/orc_arena)
+"rN" = (
+/obj/effect/decal/cleanable/blood,
+/obj/effect/landmark/dungeon_guard,
+/turf/open/floor/rogue/grassred,
+/area/rogue/under/cave/orc_arena)
+"wV" = (
+/obj/structure/table/wood/fancy/red,
+/obj/item/cooking/platter/copper,
+/obj/item/kitchen/fork/iron{
+	pixel_x = -10
+	},
+/obj/item/organ/stomach,
+/obj/effect/spawner/lootdrop/cheap_candle_spawner,
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/orc_arena)
+"Fe" = (
+/obj/machinery/light/rogue/torchholder/l,
+/obj/effect/spawner/lootdrop/valuable_jewelry_spawner,
+/turf/open/floor/rogue/blocks/stonered,
+/area/rogue/under/cave/orc_arena)
+"GU" = (
+/obj/structure/fluff/railing/border{
+	layer = 2
+	},
+/obj/structure/chair/wood/rogue/chair3{
+	dir = 8
+	},
+/obj/effect/spawner/lootdrop/general_loot_low,
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/orc_arena)
+"KY" = (
+/obj/effect/spawner/lootdrop/roguetown/dungeon/weapons,
+/turf/open/floor/rogue/dirt,
 /area/rogue/under/cave/orc_arena)
 "Lp" = (
 /obj/structure/fluff/traveltile/dungeon/pocket_exit/graggar,
@@ -804,6 +888,32 @@
 "PN" = (
 /obj/effect/landmark/dungeon_guard/boss_fight,
 /turf/open/water/swamp,
+/area/rogue/under/cave/orc_arena)
+"TM" = (
+/obj/effect/decal/cleanable/blood/drip,
+/obj/effect/spawner/lootdrop/general_loot_mid,
+/turf/open/floor/rogue/grassred,
+/area/rogue/under/cave/orc_arena)
+"TO" = (
+/obj/effect/landmark/dungeon_guard,
+/turf/open/floor/rogue/grassred,
+/area/rogue/under/cave/orc_arena)
+"Vm" = (
+/obj/structure/table/wood/fancy/red,
+/obj/item/cooking/platter/copper,
+/obj/item/kitchen/fork/iron{
+	pixel_x = -10
+	},
+/obj/item/organ/tongue,
+/obj/effect/spawner/lootdrop/cheap_candle_spawner,
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/orc_arena)
+"VP" = (
+/obj/structure/chair/wood/rogue/chair3{
+	dir = 8
+	},
+/obj/effect/spawner/lootdrop/general_loot_low,
+/turf/open/floor/rogue/blocks/stonered/tiny,
 /area/rogue/under/cave/orc_arena)
 
 (1,1,1) = {"
@@ -1047,7 +1157,7 @@ aO
 aV
 aW
 aX
-aV
+Fe
 aO
 aT
 aT
@@ -1083,7 +1193,7 @@ ag
 aO
 aS
 aT
-aT
+iX
 aT
 aO
 ag
@@ -1096,7 +1206,7 @@ aa
 "}
 (10,1,1) = {"
 aa
-ae
+KY
 be
 af
 ag
@@ -1105,7 +1215,7 @@ ag
 aO
 aT
 aT
-aT
+iX
 aT
 bf
 ag
@@ -1160,8 +1270,8 @@ aa
 "}
 (12,1,1) = {"
 aa
-ap
-ad
+qe
+kF
 af
 ag
 ag
@@ -1186,8 +1296,8 @@ ag
 ag
 ag
 af
-be
-ap
+oX
+fR
 aa
 "}
 (13,1,1) = {"
@@ -1297,7 +1407,7 @@ ag
 aO
 aT
 aS
-aT
+es
 aT
 bf
 au
@@ -1452,7 +1562,7 @@ ag
 ag
 aO
 aT
-aT
+es
 aU
 aU
 aO
@@ -1485,7 +1595,7 @@ ag
 aO
 aU
 aT
-aT
+TO
 aT
 aO
 ag
@@ -1502,8 +1612,8 @@ ag
 ag
 aO
 aT
-bQ
-bh
+rN
+TM
 aT
 bS
 ag
@@ -1613,7 +1723,7 @@ ag
 aO
 aT
 aU
-aT
+es
 bX
 aO
 ag
@@ -2314,7 +2424,7 @@ aa
 (18,1,2) = {"
 aa
 cr
-cr
+VP
 cs
 aj
 cb
@@ -2338,7 +2448,7 @@ cb
 cb
 cb
 ah
-cz
+fx
 cr
 cr
 aa
@@ -2445,7 +2555,7 @@ cr
 cr
 cr
 cl
-cs
+GU
 cb
 cb
 cb
@@ -2528,7 +2638,7 @@ cb
 cB
 cG
 cr
-cr
+VP
 cl
 cr
 cr
@@ -2576,7 +2686,7 @@ cl
 cr
 cr
 cI
-cr
+VP
 cA
 cr
 cr
@@ -2635,7 +2745,7 @@ aa
 aa
 cl
 cJ
-cO
+wV
 cl
 cL
 cM
@@ -2651,7 +2761,7 @@ cl
 cl
 cl
 cl
-cP
+Vm
 cQ
 cl
 cl
@@ -2659,7 +2769,7 @@ cR
 cO
 cl
 cL
-cL
+kz
 cl
 aa
 "}
