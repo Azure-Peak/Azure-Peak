@@ -8,16 +8,16 @@
 	icon = 'icons/roguetown/desert/drapes.dmi'
 	icon_state = "desertdrape"
 
-/obj/structure/drape/zybantine
-	name = "zybantine drape"
+/obj/structure/drape/raneshen
+	name = "raneshen drape"
 	desc = "Made from prestigious fabric, a display of wealth."
 	icon = 'icons/roguetown/desert/drapes.dmi'
-	icon_state = "zybantinedrape1"
+	icon_state = "raneshendrape1"
 	color = "#a3a3a3"
 
-/obj/structure/drape/zybantine/Initialize()
+/obj/structure/drape/raneshen/Initialize()
 	. = ..()
-	icon_state = "zybantinedrape[rand(1, 2)]"
+	icon_state = "raneshendrape[rand(1, 2)]"
 
 //cushion
 /obj/item/cushion/desert1
@@ -30,10 +30,10 @@
 	icon = 'icons/roguetown/desert/cushions.dmi'
 	icon_state = "desertcushion2"
 
-/obj/item/cushion/zybantine
-	name = "zybantine cushion"
+/obj/item/cushion/raneshen
+	name = "raneshen cushion"
 	icon = 'icons/roguetown/desert/cushions.dmi'
-	icon_state = "zybantinecushion"
+	icon_state = "raneshencushion"
 
 //kegs
 
@@ -41,7 +41,7 @@
 
 /obj/structure/fermentation_keg/sandpot
 	name = "sand pot"
-	desc = "A common clay pot used for storing and sometimes fermenting fluids. Favoured over wooden barrels in the desert of Zybantium due to the relative scarcity of wood."
+	desc = "A common clay pot used for storing and sometimes fermenting fluids. Favoured over wooden barrels in the desert of Raneshen due to the relative scarcity of wood."
 	icon = 'icons/roguetown/desert/pots.dmi'
 	icon_state = "sandpot1"
 
@@ -158,14 +158,14 @@
 
 ////chairs
 
-/obj/structure/chair/wood/zybantine
-	name = "zybantine chair"
+/obj/structure/chair/wood/raneshen
+	name = "raneshen chair"
 	icon = 'icons/roguetown/desert/chairs.dmi'
-	icon_state = "zybantinechair"
+	icon_state = "raneshenchair"
 
-/obj/structure/chair/wood/rogue/throne/zybantine
-	name = "zybantine throne"
-	icon_state = "zybantinethrone"
+/obj/structure/chair/wood/rogue/throne/raneshen
+	name = "raneshen throne"
+	icon_state = "raneshenthrone"
 	icon = 'icons/roguetown/desert/throne.dmi'
 	pixel_x = -16
 
@@ -183,16 +183,16 @@
 /obj/structure/chair/sofa/corner
 	icon_state = "sofacorner"
 
-/obj/structure/chair/zybantine_sofa/right
-	name = "zybantine sofa"
-	icon_state = "zybantinesofa_right"
+/obj/structure/chair/raneshen_sofa/right
+	name = "raneshen sofa"
+	icon_state = "raneshensofa_right"
 	icon = 'icons/roguetown/desert/chairs.dmi'
 	buildstackamount = 1
 	item_chair = null
 
-/obj/structure/chair/zybantine_sofa/left
-	name = "zybantine sofa"
-	icon_state = "zybantinesofa_left"
+/obj/structure/chair/raneshen_sofa/left
+	name = "raneshen sofa"
+	icon_state = "raneshensofa_left"
 	icon = 'icons/roguetown/desert/chairs.dmi'
 	buildstackamount = 1
 	item_chair = null
@@ -255,7 +255,7 @@
 
 /obj/structure/flora/roguegrass/bush/desertshrub
 	name = "treelet"
-	desc = "A rounded bush-like tree or perhaps tree-like bush native to Zybantium. A valuable source of wood in the sparse desert."
+	desc = "A rounded bush-like tree or perhaps tree-like bush native to Raneshen. A valuable source of wood in the sparse desert."
 	icon = 'icons/roguetown/desert/flora.dmi'
 	icon_state = "bushshrub1"
 	attacked_sound = 'sound/misc/woodhit.ogg'
