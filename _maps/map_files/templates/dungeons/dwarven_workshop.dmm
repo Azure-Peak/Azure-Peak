@@ -481,7 +481,7 @@
 /turf/open/floor/rogue/naturalstone,
 /area/rogue/under/cave/dwarven_workshop)
 "bH" = (
-/obj/item/roguegem/random,
+/obj/effect/spawner/lootdrop/random_gem,
 /turf/open/floor/rogue/naturalstone,
 /area/rogue/under/cave/dwarven_workshop)
 "bI" = (
@@ -1625,7 +1625,7 @@
 	pixel_y = 21
 	},
 /obj/item/rogueweapon/scabbard/sword/royal,
-/obj/item/rogueweapon/sword/blacksteel/decorated,
+/obj/effect/spawner/lootdrop/blacksteel_equipment_spawner,
 /turf/open/floor/rogue/concrete/bronze,
 /area/rogue/under/cave/dwarven_workshop)
 "eV" = (

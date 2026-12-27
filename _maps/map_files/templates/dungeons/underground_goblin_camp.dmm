@@ -761,7 +761,7 @@
 /area/rogue/under/cave/underground_goblin_camp)
 "cG" = (
 /obj/structure/closet/crate/roguecloset/inn/south,
-/obj/item/clothing/cloak/lordcloak,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/clothing,
 /turf/open/floor/rogue/blocks/stonered,
 /area/rogue/under/cave/underground_goblin_camp)
 "cH" = (
@@ -934,7 +934,7 @@
 /area/rogue/under/cave/underground_goblin_camp)
 "do" = (
 /obj/structure/closet/crate/chest,
-/obj/item/roguegem/green,
+/obj/effect/spawner/lootdrop/random_gem,
 /turf/open/floor/rogue/cobble/mossy,
 /area/rogue/under/cave/underground_goblin_camp)
 "dp" = (
@@ -1022,9 +1022,7 @@
 "dC" = (
 /obj/structure/bed/rogue/inn/wooldouble,
 /obj/item/bedsheet/rogue/double_pelt,
-/obj/item/clothing/head/roguetown/crown/surplus{
-	pixel_x = 10
-	},
+/obj/effect/spawner/lootdrop/valuable_clutter_spawner,
 /turf/open/floor/carpet/red,
 /area/rogue/under/cave/underground_goblin_camp)
 "dD" = (

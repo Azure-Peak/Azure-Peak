@@ -364,14 +364,12 @@
 "be" = (
 /obj/structure/table/wood/fancy/royalblack,
 /obj/structure/trap/curse,
-/obj/item/cooking/platter/silver,
+/obj/effect/spawner/lootdrop/valuable_tableware_spawner,
 /obj/item/kitchen/fork/silver{
 	pixel_x = 14;
 	pixel_y = 6
 	},
-/obj/item/reagent_containers/glass/cup/silver{
-	pixel_y = -8
-	},
+/obj/effect/spawner/lootdrop/valuable_tableware_spawner,
 /turf/open/floor/rogue/ruinedwood/herringbone,
 /area/rogue/under/cave/kings_tomb)
 "bf" = (
@@ -458,13 +456,7 @@
 /area/rogue/under/cave/kings_tomb)
 "bq" = (
 /obj/structure/table/wood/fancy/royalblack,
-/obj/item/forgeable/silver/vase,
-/obj/structure/trap/curse,
-/turf/open/floor/rogue/ruinedwood/herringbone,
-/area/rogue/under/cave/kings_tomb)
-"br" = (
-/obj/structure/table/wood/fancy/royalblack,
-/obj/item/forgeable/gold/vase,
+/obj/effect/spawner/lootdrop/valuable_clutter_spawner,
 /obj/structure/trap/curse,
 /turf/open/floor/rogue/ruinedwood/herringbone,
 /area/rogue/under/cave/kings_tomb)
@@ -983,12 +975,9 @@
 "cY" = (
 /obj/structure/closet/crate/chest/gold,
 /mob/living/simple_animal/hostile/retaliate/rogue/bigrat,
-/obj/item/clothing/head/roguetown/decoration/gazelleskull{
-	name = "Horned Rous Skull";
-	desc = "A wearable skull, that seemingly belonged to a giant rous. Suspiciously enough, this one seemed to had pair of horns. On the other hand, those could have been attached later. That's what a reasonable person would think."
-	},
-/obj/item/rogueweapon/woodstaff/implement/greater,
-/obj/item/rogueweapon/huntingknife/idagger/steel/silver/elvish,
+/obj/item/clothing/head/roguetown/decoration/gazelleskull,
+C:/Program Files/Git/obj/effect/spawner/lootdrop/staff_spawner,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/weapons,
 /turf/open/floor/rogue/cobble/mossy,
 /area/rogue/under/cave/kings_tomb)
 "cZ" = (
@@ -1212,14 +1201,14 @@
 /obj/structure/table/wood,
 /obj/item/ingot/steel,
 /obj/item/ingot/steel,
-/obj/item/ingot/blacksteel,
+/obj/effect/spawner/lootdrop/blacksteel_ingot,
 /turf/open/floor/rogue/blocks,
 /area/rogue/under/cave/kings_tomb)
 "dL" = (
 /obj/structure/table/wood,
 /obj/item/ingot/steel,
 /obj/item/ingot/steel,
-/obj/item/ingot/blacksteel,
+/obj/effect/spawner/lootdrop/blacksteel_ingot,
 /turf/open/floor/rogue/blocks,
 /area/rogue/under/cave/kings_tomb)
 "dM" = (
@@ -1433,7 +1422,7 @@
 "eC" = (
 /obj/structure/rack/rogue,
 /obj/item/clothing/under/roguetown/heavy_leather_pants,
-/obj/item/clothing/suit/roguetown/armor/plate/cuirass/fluted,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/armor,
 /obj/item/clothing/neck/roguetown/coif/heavypadding,
 /turf/open/floor/rogue/blocks,
 /area/rogue/under/cave/kings_tomb)
@@ -1442,7 +1431,7 @@
 /obj/item/rogueweapon/sword{
 	pixel_y = 3
 	},
-/obj/item/rogueweapon/sword/sabre/dec,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/weapons,
 /turf/open/floor/rogue/blocks,
 /area/rogue/under/cave/kings_tomb)
 "eE" = (
@@ -1492,17 +1481,15 @@
 /area/rogue/under/cave/kings_tomb)
 "eM" = (
 /obj/structure/rack/rogue,
-/obj/item/clothing/suit/roguetown/armor/gambeson/lord/heavy,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/armor,
 /obj/item/clothing/head/roguetown/helmet/kettle,
 /turf/open/floor/rogue/blocks,
 /area/rogue/under/cave/kings_tomb)
 "eN" = (
 /obj/effect/landmark/dungeon_stash,
 /obj/structure/rack/rogue,
-/obj/item/rogueweapon/sword/long/dec,
-/obj/item/rogueweapon/halberd/bardiche{
-	pixel_x = -10
-	},
+/obj/effect/spawner/lootdrop/roguetown/dungeon/weapons,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/weapons,
 /turf/open/floor/rogue/blocks,
 /area/rogue/under/cave/kings_tomb)
 "eO" = (
@@ -1515,26 +1502,26 @@
 /area/rogue/under/cave/kings_tomb)
 "eQ" = (
 /obj/structure/closet/crate/chest/gold,
-/obj/item/roguecoin/gold/pile,
-/obj/item/roguecoin/silver/pile,
-/obj/item/clothing/ring/gold,
-/obj/item/forgeable/gold/bust,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/money,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/money,
+/obj/effect/spawner/lootdrop/cheap_jewelry_spawner,
+/obj/effect/spawner/lootdrop/valuable_clutter_spawner,
 /obj/effect/spawner/lootdrop/general_loot_hi/x3,
 /turf/open/floor/rogue/churchmarble,
 /area/rogue/under/cave/kings_tomb)
 "eR" = (
 /obj/structure/closet/crate/chest/gold,
-/obj/item/roguestatue/gold,
-/obj/item/roguestatue/silver,
-/obj/item/clothing/neck/roguetown/carved/goldopal,
+/obj/effect/spawner/lootdrop/valuable_clutter_spawner,
+/obj/effect/spawner/lootdrop/valuable_clutter_spawner,
+/obj/effect/spawner/lootdrop/valuable_jewelry_spawner,
 /obj/effect/spawner/lootdrop/general_loot_hi/x3,
 /turf/open/floor/rogue/churchmarble,
 /area/rogue/under/cave/kings_tomb)
 "eS" = (
 /obj/structure/closet/crate/chest/gold,
-/obj/item/roguecoin/gold/pile,
-/obj/item/roguecoin/silver/pile,
-/obj/item/clothing/neck/roguetown/carved/goldcoral,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/money,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/money,
+/obj/effect/spawner/lootdrop/valuable_jewelry_spawner,
 /turf/open/floor/rogue/churchmarble,
 /area/rogue/under/cave/kings_tomb)
 "eT" = (
@@ -1584,13 +1571,13 @@
 "fa" = (
 /obj/structure/rack/rogue,
 /obj/item/clothing/shoes/roguetown/boots/armor/iron,
-/obj/item/clothing/neck/roguetown/gorget/steel,
-/obj/item/clothing/head/roguetown/helmet/heavy/knight/armet,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/armor,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/armor,
 /turf/open/floor/rogue/blocks,
 /area/rogue/under/cave/kings_tomb)
 "fb" = (
 /obj/structure/rack/rogue,
-/obj/item/rogueweapon/eaglebeak,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/weapons,
 /obj/item/rogueweapon/mace,
 /turf/open/floor/rogue/blocks,
 /area/rogue/under/cave/kings_tomb)
@@ -1620,8 +1607,8 @@
 /area/rogue/under/cave/kings_tomb)
 "fg" = (
 /obj/structure/table/wood/fancy/royalblack,
-/obj/item/clothing/head/roguetown/helmet/heavy/knight/gold/king,
-/obj/item/clothing/neck/roguetown/carved/goldamber,
+/obj/effect/spawner/lootdrop/crypt_relic_spawner,
+/obj/effect/spawner/lootdrop/valuable_jewelry_spawner,
 /turf/open/floor/rogue/churchmarble,
 /area/rogue/under/cave/kings_tomb)
 "fh" = (
@@ -1739,7 +1726,7 @@
 /area/rogue/under/cave/kings_tomb)
 "fz" = (
 /obj/structure/table/wood/fancy/royalblack,
-/obj/item/forgeable/gold/bigurn,
+/obj/effect/spawner/lootdrop/valuable_clutter_spawner,
 /turf/open/floor/rogue/carpet/lord/left,
 /area/rogue/under/cave/kings_tomb)
 "fA" = (
@@ -1845,8 +1832,8 @@
 /area/rogue/under/cave/kings_tomb)
 "fT" = (
 /obj/structure/table/wood/fancy/royalblack,
-/obj/item/rogueweapon/shield/tower/metal/gold,
-/obj/item/rogueweapon/sword/gold,
+/obj/effect/spawner/lootdrop/crypt_treasure_spawner,
+/obj/effect/spawner/lootdrop/crypt_relic_spawner,
 /obj/item/rogueweapon/scabbard/sword/royal,
 /turf/open/floor/rogue/carpet/lord/center,
 /area/rogue/under/cave/kings_tomb)
@@ -1927,15 +1914,7 @@
 /area/rogue/under/cave/kings_tomb)
 "gg" = (
 /obj/structure/table/wood/fancy/royalblack,
-/obj/item/enchantmentscroll/superior/featherstep,
-/obj/item/enchantmentscroll/greater/lifesteal{
-	pixel_x = -10;
-	pixel_y = 10
-	},
-/obj/item/enchantmentscroll/basic/xylix{
-	pixel_y = -10;
-	pixel_x = -10
-	},
+/obj/effect/spawner/lootdrop/dungeon_curio,
 /turf/open/floor/rogue/carpet/lord/right,
 /area/rogue/under/cave/kings_tomb)
 "gh" = (
@@ -1965,15 +1944,9 @@
 /area/rogue/under/cave/kings_tomb)
 "gm" = (
 /obj/structure/table/wood/fancy/royalblack,
-/obj/item/enchantmentscroll/greater/woundclosing{
-	pixel_y = 15;
-	pixel_x = 10
-	},
-/obj/item/enchantmentscroll/greater/lightning{
-	pixel_x = 5
-	},
-/obj/item/roguecoin/silver/pile,
-/obj/item/roguecoin/gold/pile,
+/obj/effect/spawner/lootdrop/dungeon_curio,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/money,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/money,
 /turf/open/floor/rogue/churchmarble,
 /area/rogue/under/cave/kings_tomb)
 "gn" = (
@@ -2022,7 +1995,7 @@
 /obj/structure/closet/crate/chest/gold,
 /obj/effect/spawner/lootdrop/silver_weapon_spawner,
 /obj/effect/spawner/lootdrop/silver_weapon_spawner,
-/obj/item/forgeable/gold/saiga,
+/obj/effect/spawner/lootdrop/valuable_clutter_spawner,
 /turf/open/floor/rogue/churchmarble,
 /area/rogue/under/cave/kings_tomb)
 "gv" = (
@@ -2036,7 +2009,7 @@
 /obj/effect/spawner/lootdrop/blacksteel_equipment_spawner,
 /obj/effect/spawner/lootdrop/blacksteel_equipment_spawner,
 /obj/effect/spawner/lootdrop/blacksteel_equipment_spawner,
-/obj/item/clothing/suit/roguetown/armor/chainmail/hauberk/gold,
+/obj/effect/spawner/lootdrop/crypt_treasure_spawner,
 /turf/open/floor/rogue/churchmarble,
 /area/rogue/under/cave/kings_tomb)
 "gx" = (
@@ -2198,7 +2171,7 @@
 /turf/open/floor/rogue/blocks,
 /area/rogue/under/cave/kings_tomb)
 "gY" = (
-/obj/item/roguecoin/gold/pile,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/money,
 /obj/structure/table/wood,
 /turf/open/floor/rogue/blocks,
 /area/rogue/under/cave/kings_tomb)
@@ -2233,8 +2206,8 @@
 /area/rogue/under/cave/kings_tomb)
 "hf" = (
 /obj/structure/table/wood/poor/alt,
-/obj/item/clothing/neck/roguetown/psicross/g,
-/obj/item/rogueweapon/huntingknife/idagger/steel/silver,
+/obj/effect/spawner/lootdrop/cheap_jewelry_spawner,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/weapons,
 /obj/effect/spawner/lootdrop/roguetown/dungeon/money,
 /turf/open/floor/rogue/blocks,
 /area/rogue/under/cave/kings_tomb)
@@ -2243,7 +2216,7 @@
 /turf/open/floor/rogue/blocks,
 /area/rogue/under/cave/kings_tomb)
 "hh" = (
-/obj/item/rogueweapon/sword/rapier/dec/donator_elegant,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/weapons,
 /obj/structure/table/wood,
 /obj/item/rogueweapon/scabbard/sword/noble,
 /turf/open/floor/rogue/blocks,
@@ -2431,11 +2404,9 @@
 "hN" = (
 /obj/structure/table/wood/poor/alt,
 /obj/effect/spawner/lootdrop/roguetown/dungeon/money,
-/obj/item/roguestatue/silver{
-	pixel_y = 11
-	},
+/obj/effect/spawner/lootdrop/valuable_clutter_spawner,
 /obj/item/clothing/head/roguetown/wizhat,
-/obj/item/rogueweapon/woodstaff/implement/greater/ruby,
+C:/Program Files/Git/obj/effect/spawner/lootdrop/staff_spawner,
 /turf/open/floor/rogue/blocks,
 /area/rogue/under/cave/kings_tomb)
 "hO" = (
@@ -3941,7 +3912,7 @@ bu
 bt
 bs
 bp
-br
+bq
 bp
 bq
 bp

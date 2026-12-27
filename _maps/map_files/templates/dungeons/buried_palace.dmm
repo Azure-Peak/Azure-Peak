@@ -678,7 +678,7 @@
 	dir = 1;
 	icon_state = "tablewood1"
 	},
-/obj/item/storage/belt/rogue/pouch/coins/mid,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/money,
 /turf/open/floor/rogue/sandbrick,
 /area/rogue/under/cave/buried_palace)
 "cM" = (
@@ -824,7 +824,7 @@
 	dir = 9;
 	icon_state = "largetable"
 	},
-/obj/item/cooking/platter/silver,
+/obj/effect/spawner/lootdrop/valuable_tableware_spawner,
 /obj/item/reagent_containers/food/snacks/badrecipe{
 	pixel_y = 5
 	},
@@ -937,7 +937,7 @@
 	dir = 6;
 	icon_state = "largetable"
 	},
-/obj/item/reagent_containers/glass/cup/silver,
+/obj/effect/spawner/lootdrop/valuable_tableware_spawner,
 /turf/open/floor/carpet/royalblack,
 /area/rogue/under/cave/buried_palace)
 "dz" = (
@@ -1034,7 +1034,7 @@
 /area/rogue/under/cave/buried_palace)
 "dR" = (
 /obj/structure/closet/crate/chest/gold,
-/obj/item/roguecoin/copper/pile,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/money,
 /obj/machinery/light/rogue/candle/blue/l,
 /turf/open/floor/rogue/tile/checkeralt,
 /area/rogue/under/cave/buried_palace)
@@ -1042,12 +1042,6 @@
 /turf/open/floor/rogue/tile,
 /area/rogue/under/cave/buried_palace)
 "dT" = (
-/turf/open/floor/rogue/tile/checkeralt,
-/area/rogue/under/cave/buried_palace)
-"dU" = (
-/obj/structure/closet/crate/chest/gold,
-/obj/item/roguecoin/silver/pile,
-/obj/machinery/light/rogue/candle/blue/l,
 /turf/open/floor/rogue/tile/checkeralt,
 /area/rogue/under/cave/buried_palace)
 "dV" = (
@@ -1079,7 +1073,7 @@
 /turf/open/floor/rogue/sandbrick,
 /area/rogue/under/cave/buried_palace)
 "ea" = (
-/obj/item/rogueweapon/sword/sabre/dec,
+/obj/effect/spawner/lootdrop/steel_weapon_spawner,
 /obj/structure/rack/rogue,
 /turf/open/floor/rogue/tile,
 /area/rogue/under/cave/buried_palace)
@@ -1123,7 +1117,7 @@
 /turf/open/floor/rogue/tile,
 /area/rogue/under/cave/buried_palace)
 "eg" = (
-/obj/item/roguestatue/gold/loot,
+/obj/effect/spawner/lootdrop/valuable_clutter_spawner,
 /turf/open/floor/rogue/tile,
 /area/rogue/under/cave/buried_palace)
 "eh" = (
@@ -1157,7 +1151,7 @@
 	dir = 1;
 	icon_state = "tablewood1"
 	},
-/obj/item/clothing/neck/roguetown/psicross/silver,
+/obj/effect/spawner/lootdrop/cheap_jewelry_spawner,
 /turf/open/floor/rogue/deserttile,
 /area/rogue/under/cave/buried_palace)
 "em" = (
@@ -1172,13 +1166,12 @@
 /turf/open/floor/rogue/tile,
 /area/rogue/under/cave/buried_palace)
 "eo" = (
-/obj/item/roguestatue/silver,
+/obj/effect/spawner/lootdrop/valuable_clutter_spawner,
 /obj/machinery/light/rogue/candle/blue/r,
 /turf/open/floor/rogue/tile/checkeralt,
 /area/rogue/under/cave/buried_palace)
 "ep" = (
 /obj/structure/closet/crate/chest/dungeon,
-/obj/item/roguecoin/gold/pile,
 /turf/open/floor/rogue/tile/checkeralt,
 /area/rogue/under/cave/buried_palace)
 "eq" = (
@@ -5225,7 +5218,7 @@ aa
 aa
 aa
 ab
-dU
+dR
 dS
 dT
 dS

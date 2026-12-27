@@ -146,7 +146,7 @@
 "aC" = (
 /obj/effect/decal/carpet,
 /obj/structure/table/wood/poor,
-/obj/item/reagent_containers/glass/cup/golden/small,
+/obj/effect/spawner/lootdrop/valuable_tableware_spawner,
 /turf/open/floor/rogue/citybrick/citybrick1,
 /area/rogue/under/cave/desert_pyramid)
 "aD" = (
@@ -216,7 +216,7 @@
 /area/rogue/under/cave/desert_pyramid)
 "aQ" = (
 /obj/structure/table/church/m,
-/obj/item/reagent_containers/glass/cup/golden,
+/obj/effect/spawner/lootdrop/valuable_tableware_spawner,
 /turf/open/floor/rogue/darkpath,
 /area/rogue/under/cave/desert_pyramid)
 "aR" = (
@@ -225,7 +225,6 @@
 /area/rogue/under/cave/desert_pyramid)
 "aS" = (
 /obj/structure/table/church/m,
-/obj/item/clothing/ring/dragon_ring,
 /obj/machinery/light/rogue/candle,
 /turf/open/floor/rogue/darkpath,
 /area/rogue/under/cave/desert_pyramid)
@@ -375,10 +374,7 @@
 /obj/effect/decal/carpet/kover_purple,
 /obj/structure/table/wood/poor,
 /obj/item/reagent_containers/food/snacks/grown/rogue/swampweeddry,
-/obj/item/reagent_containers/glass/cup/silver/small{
-	pixel_x = 8;
-	pixel_y = 7
-	},
+/obj/effect/spawner/lootdrop/valuable_tableware_spawner,
 /turf/open/floor/rogue/citybrick/citybrick1,
 /area/rogue/under/cave/desert_pyramid)
 "br" = (
@@ -435,10 +431,7 @@
 	pixel_x = 6;
 	pixel_y = 7
 	},
-/obj/item/reagent_containers/glass/cup/silver/small{
-	pixel_x = -6;
-	pixel_y = 17
-	},
+/obj/effect/spawner/lootdrop/valuable_tableware_spawner,
 /turf/open/floor/rogue/citybrick/citybrick1,
 /area/rogue/under/cave/desert_pyramid)
 "bA" = (

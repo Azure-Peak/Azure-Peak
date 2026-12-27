@@ -51,6 +51,7 @@
 		/obj/item/rogueweapon/greatsword/grenz/flamberge/paalloy/artifact = 1,
 		/obj/item/rogueweapon/mace/maul/grand/artifact = 1,
 		/obj/item/clothing/suit/roguetown/armor/plate/full/artifact = 1,
+		/obj/item/clothing/ring/dragon_ring = 1,
 	)
 
 /datum/map_template/dungeon_layout/desert_pyramid
