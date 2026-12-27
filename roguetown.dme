@@ -2141,6 +2141,7 @@
 #include "code\modules\dungeons\rewards\utility.dm"
 #include "code\modules\dungeons\rewards\weapons_one_handed.dm"
 #include "code\modules\dungeons\rewards\weapons_ranged.dm"
+#include "code\modules\dungeons\rewards\weapons_thrown.dm"
 #include "code\modules\dungeons\rewards\weapons_two_handed.dm"
 #include "code\modules\economy\regions\economic_region.dm"
 #include "code\modules\economy\regions\estate_realms.dm"
