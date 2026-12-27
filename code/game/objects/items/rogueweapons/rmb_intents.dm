@@ -236,8 +236,11 @@
 	if(!dodge_variant)
 		H.Immobilize(0.2 SECONDS)
 
-	if((H.last_fatigued + 8) > world.time)
-		H.update_stamina(8)
+	if((H.last_fatigued + 6) > world.time)
+		H.update_stamina(6)
+
+	// We pay 5% blue to get a boost in green regen. Tentative. Might
+	H.stamina = min((H.stamina - (H.max_stamina / 4)), 0)
 
 	var/simple_ver = FALSE
 	if(H.devotion)
