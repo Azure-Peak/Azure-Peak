@@ -9,6 +9,7 @@
 	has_item_quality = TRUE
 	is_carved = TRUE
 	was_crafted = TRUE
+	obj_flags = UNIQUE_RENAME // lets u rename and describe ur cool creations
 
 //...........................................//
 
