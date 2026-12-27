@@ -1093,6 +1093,7 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 #define HOT_POTATO_TRAIT "hot-potato"
 #define HUGBOX_TRAIT "hugbox"
 #define GRAGGAR_ASSASSINATED "graggar_assassinated"
+#define CASTIFICO_TRAIT "castifico"
 #define CONTRACT_SPAWN_TRAIT "contract-spawn"
 
 #define TRAIT_I_AM_INVISIBLE_ON_A_BOAT "invisible_on_tram"
