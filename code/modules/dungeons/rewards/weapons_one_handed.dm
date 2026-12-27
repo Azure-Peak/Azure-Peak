@@ -1,0 +1,154 @@
+/obj/item/rogueweapon/stoneaxe/battle/artifact
+	name = "gutspiller"
+	desc = "A steel battleaxe of war. Has a wicked edge. Stained in the blood of countless victims."
+	force = 27
+	force_wielded = 32
+	max_blade_int = 400
+	smeltresult = null
+	sellprice = ARTIFACT_SELLPRICE
+
+/obj/item/rogueweapon/stoneaxe/battle/artifact/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/artifact)
+
+/obj/item/rogueweapon/pick/militia/steel/warpick/artifact
+	name = "warpick of Gundu Zirak"
+	desc = "A stronger, sturdier warpick that hits even harder than its ordinary counterpart."
+	force = 28
+	force_wielded = 33
+	max_blade_int = 240
+	max_integrity = 800
+	smeltresult = null
+	sellprice = ARTIFACT_SELLPRICE
+
+/obj/item/rogueweapon/pick/militia/steel/warpick/artifact/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/artifact)
+
+/obj/item/rogueweapon/shield/tower/metal/dwarf/artifact
+	name = "shield of Gundu Zirak"
+	desc = "A dwarven war shield of exceptional craftsmanship and durability."
+	max_integrity = 450
+	smeltresult = null
+	sellprice = ARTIFACT_SELLPRICE
+
+/obj/item/rogueweapon/shield/tower/metal/dwarf/artifact/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/artifact)
+
+/obj/item/rogueweapon/stoneaxe/battle/ice/artifact
+	sellprice = ARTIFACT_SELLPRICE
+
+/obj/item/rogueweapon/stoneaxe/battle/ice/artifact/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/artifact, ARTIFACT_GLOW_BLUE)
+
+/obj/item/rogueweapon/huntingknife/idagger/steel/fire/artifact
+	sellprice = ARTIFACT_SELLPRICE
+
+/obj/item/rogueweapon/huntingknife/idagger/steel/fire/artifact/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/artifact, ARTIFACT_GLOW_RED)
+
+/obj/item/rogueweapon/sword/sabre/bane/artifact
+	sellprice = ARTIFACT_SELLPRICE
+
+/obj/item/rogueweapon/sword/sabre/bane/artifact/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/artifact, ARTIFACT_GLOW_GREEN)
+
+/obj/item/rogueweapon/sword/artifact
+	name = "arming sword of the shieldward"
+	desc = "Go forth! My squire, with our shield and sword we shall crush the foes of the Duchy! Charge!"
+	force = 22 + ARTIFACT_1H_FORCE
+	force_wielded = 25 + ARTIFACT_2H_FORCE
+	max_blade_int = 200 + ARTIFACT_SHARPNESS
+	wdefense = 4 + ARTIFACT_WDEF
+	smeltresult = null
+	sellprice = ARTIFACT_SELLPRICE
+
+/obj/item/rogueweapon/sword/artifact/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/artifact)
+
+/obj/item/rogueweapon/sword/sabre/artifact
+	name = "freefencer's sabre"
+	desc = "A sabre with an exceptionally well-balanced and swift blade. It just feels oddly swift in anyone's hand, even a novice.</br></br>Best used for the Aavnic hand-slice, a well-known technique that has felled many a foe."
+	force = 22 + ARTIFACT_1H_FORCE
+	force_wielded = 25 + ARTIFACT_2H_FORCE
+	max_blade_int = 230 + ARTIFACT_SHARPNESS
+	wdefense = 7 + ARTIFACT_WDEF
+	smeltresult = null
+	sellprice = ARTIFACT_SELLPRICE
+
+/obj/item/rogueweapon/sword/sabre/artifact/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/artifact)
+
+/obj/item/rogueweapon/sword/sabre/shamshir/artifact
+	name = "sabre of the dune"
+	desc = "May your enemies be parted as quick as sand between your hands."
+	force = 24 + ARTIFACT_1H_FORCE
+	force_wielded = 25 + ARTIFACT_2H_FORCE
+	max_blade_int = 230 + ARTIFACT_SHARPNESS
+	wdefense = 6 + ARTIFACT_WDEF
+	smeltresult = null
+	sellprice = ARTIFACT_SELLPRICE
+
+/obj/item/rogueweapon/sword/sabre/shamshir/artifact/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/artifact)
+
+/obj/item/rogueweapon/sword/rapier/artifact
+	name = "duelist's spear"
+	desc = "A rapier is but a spear you can carry, legally. And this one will certainly prove its worth."
+	force = 25
+	max_integrity = 300
+	max_blade_int = 300
+	wdefense = 8
+	smeltresult = null
+	sellprice = ARTIFACT_SELLPRICE
+
+/obj/item/rogueweapon/sword/rapier/artifact/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/artifact)
+
+/obj/item/rogueweapon/huntingknife/idagger/steel/artifact
+	name = "heartfelt romance"
+	desc = "The quickest way to a man's heart."
+	force = 20 + ARTIFACT_DAGGER_FORCE
+	max_blade_int = 200 + ARTIFACT_SHARPNESS
+	max_integrity = 150 + ARTIFACT_1H_INTEGRITY
+	wdefense = 3 + ARTIFACT_WDEF
+	smeltresult = null
+	sellprice = ARTIFACT_SELLPRICE
+
+/obj/item/rogueweapon/huntingknife/idagger/steel/artifact/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/artifact)
+
+/obj/item/rogueweapon/huntingknife/idagger/steel/parrying/artifact
+	name = "second shield"
+	desc = "So you thought I was disarmed!"
+	max_integrity = 200 + ARTIFACT_1H_INTEGRITY
+	wdefense = 9 + ARTIFACT_WDEF
+	smeltresult = null
+	sellprice = ARTIFACT_SELLPRICE
+
+/obj/item/rogueweapon/huntingknife/idagger/steel/parrying/artifact/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/artifact)
+
+/obj/item/rogueweapon/mace/warhammer/steel/artifact
+	name = "Ritterknacker"
+	desc = "Groß for cracking a knight's skull open!"
+	force = 25 + ARTIFACT_1H_FORCE
+	force_wielded = 27 + ARTIFACT_2H_FORCE
+	max_integrity = 200 + ARTIFACT_1H_INTEGRITY
+	wdefense = 4 + ARTIFACT_WDEF
+	smeltresult = null
+	sellprice = ARTIFACT_SELLPRICE
+
+/obj/item/rogueweapon/mace/warhammer/steel/artifact/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/artifact)

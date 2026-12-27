@@ -187,8 +187,8 @@
 		/mob/living/carbon/human/species/human/northern/desert_rider_zeybek/bow = 1,
 	)
 	completion_pool = list(
-		/obj/item/rogueweapon/sword/sabre/artifact = 1,
-		/obj/item/gun/ballistic/revolver/grenadelauncher/bow/longbow/artifact = 1,
+		/obj/item/rogueweapon/sword/sabre/shamshir/artifact = 1,
+		/obj/item/gun/ballistic/revolver/grenadelauncher/bow/recurve/artifact/janissary = 1,
 		/obj/item/clothing/suit/roguetown/armor/leather/heavy/coat/artifact = 1,
 		/obj/item/rogueweapon/huntingknife/throwingknife/steel/artifact = 1,
 	)

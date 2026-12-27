@@ -1,8 +1,8 @@
 /datum/action/cooldown/spell/projectile/deepone_spit
 	name = "Spit"
 	desc = "Spits a stone at a distant foe."
-	button_icon = 'icons/mob/actions/mob_actions.dmi'
-	button_icon_state = "stone_throw"
+	button_icon = 'icons/mob/actions/dungeon_mob_actions.dmi'
+	button_icon_state = "spit"
 	panel = null
 	use_chance = 80
 	shared_cooldown = "mob_special"

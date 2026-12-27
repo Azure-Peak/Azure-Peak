@@ -7,6 +7,8 @@
 /datum/action/cooldown/spell/telegraphed_strike/mob_ability/ground/sandworm_burrow
 	name = "Burrow"
 	desc = "Burrows underground and erupts behind its quarry."
+	button_icon = 'icons/mob/actions/dungeon_mob_actions.dmi'
+	button_icon_state = "burrow"
 	cooldown_time = 15 SECONDS
 	use_chance = 60
 	npc_min_range = 0
@@ -55,7 +57,8 @@
 /datum/action/cooldown/spell/telegraphed_strike/mob_ability/sandworm_slam
 	name = "Slam"
 	desc = "Rears up and slams down on whatever is in front of it."
-	button_icon_state = "ground_slam"
+	button_icon = 'icons/mob/actions/dungeon_mob_actions.dmi'
+	button_icon_state = "sandworm_slam"
 	cooldown_time = 12 SECONDS
 	use_chance = 60
 	npc_max_range = 1
@@ -77,6 +80,7 @@
 /datum/action/cooldown/spell/telegraphed_strike/mob_ability/deepone_pounce/sandworm_charge
 	name = "Charge"
 	desc = "Coils back and charges, bowling over the first thing in its way."
+	button_icon_state = "sandworm_charge"
 	cooldown_time = 14 SECONDS
 	npc_max_range = 6
 	windup_time = TELEGRAPH_DODGEABLE

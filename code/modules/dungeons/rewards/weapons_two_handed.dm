@@ -1,16 +1,3 @@
-/obj/item/rogueweapon/stoneaxe/battle/artifact
-	name = "gutspiller"
-	desc = "A steel battleaxe of war. Has a wicked edge. Stained in the blood of countless victims."
-	force = 27
-	force_wielded = 32
-	max_blade_int = 400
-	smeltresult = null
-	sellprice = ARTIFACT_SELLPRICE
-
-/obj/item/rogueweapon/stoneaxe/battle/artifact/ComponentInitialize()
-	. = ..()
-	AddComponent(/datum/component/artifact)
-
 /obj/item/rogueweapon/mace/goden/artifact
 	name = "war club of the goblin chief"
 	desc = "SMASH TINY HUMAN!!!"
@@ -46,55 +33,6 @@
 			if("onbelt")
 				return list("shrink" = 0.45 * GOBLIN_CLUB_SCALE,"sx" = -2,"sy" = -5,"nx" = 4,"ny" = -5,"wx" = 0,"wy" = -5,"ex" = 2,"ey" = -5,"nturn" = 0,"sturn" = 0,"wturn" = 0,"eturn" = 0,"nflip" = 0,"sflip" = 0,"wflip" = 0,"eflip" = 0,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0)
 
-/obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/artifact
-	name = "reiver's crossbow"
-	desc = "A specially modified crossbow made to hit harder and load faster, probably a prized possession of a bandit leader."
-	damfactor = 1.32
-	accfactor = 1.3
-	reloadtime = 30
-	smeltresult = null
-	sellprice = ARTIFACT_SELLPRICE
-
-/obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/artifact/ComponentInitialize()
-	. = ..()
-	AddComponent(/datum/component/artifact)
-
-/obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/slurbow/artifact
-	name = "reiver's slurbow"
-	desc = "A custom-modified slurbow made to hit much harder than the usual slurbow, with enchanted rune that enhance the force of any bolt coming out of it."
-	damfactor = 0.66
-	smeltresult = null
-	sellprice = ARTIFACT_SELLPRICE
-
-/obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/slurbow/artifact/ComponentInitialize()
-	. = ..()
-	AddComponent(/datum/component/artifact)
-
-/obj/item/rogueweapon/pick/militia/steel/warpick/artifact
-	name = "warpick of Gundu Zirak"
-	desc = "A stronger, sturdier warpick that hits even harder than its ordinary counterpart."
-	force = 28
-	force_wielded = 33
-	max_blade_int = 240
-	max_integrity = 800
-	smeltresult = null
-	sellprice = ARTIFACT_SELLPRICE
-
-/obj/item/rogueweapon/pick/militia/steel/warpick/artifact/ComponentInitialize()
-	. = ..()
-	AddComponent(/datum/component/artifact)
-
-/obj/item/rogueweapon/shield/tower/metal/dwarf/artifact
-	name = "shield of Gundu Zirak"
-	desc = "A dwarven war shield of exceptional craftsmanship and durability."
-	max_integrity = 450
-	smeltresult = null
-	sellprice = ARTIFACT_SELLPRICE
-
-/obj/item/rogueweapon/shield/tower/metal/dwarf/artifact/ComponentInitialize()
-	. = ..()
-	AddComponent(/datum/component/artifact)
-
 /obj/item/rogueweapon/greataxe/steel/doublehead/artifact
 	name = "manheaver"
 	force = 15 + ARTIFACT_1H_FORCE
@@ -106,40 +44,6 @@
 /obj/item/rogueweapon/greataxe/steel/doublehead/artifact/ComponentInitialize()
 	. = ..()
 	AddComponent(/datum/component/artifact, extra_desc = "Perfectly suited for heaving a man in half.")
-
-/obj/item/ammo_casing/caseless/rogue/javelin/steel/artifact
-	name = "javelin of return"
-	desc = "A steel javelin that is enchanted to return to the thrower after being thrown."
-	max_integrity = 300
-	sellprice = ARTIFACT_SELLPRICE
-
-/obj/item/ammo_casing/caseless/rogue/javelin/steel/artifact/ComponentInitialize()
-	. = ..()
-	AddComponent(/datum/component/artifact)
-	AddComponent(/datum/component/returning_weapon)
-
-/obj/item/rogueweapon/huntingknife/throwingknife/steel/artifact
-	name = "tossblade of return"
-	desc = "A steel tossblade that is enchanted to return to the thrower after being thrown."
-	max_integrity = 300
-	sellprice = ARTIFACT_SELLPRICE
-
-/obj/item/rogueweapon/huntingknife/throwingknife/steel/artifact/ComponentInitialize()
-	. = ..()
-	AddComponent(/datum/component/artifact)
-	AddComponent(/datum/component/returning_weapon)
-
-/obj/item/rogueweapon/stoneaxe/hurlbat/artifact
-	name = "hurlbat of return"
-	desc = "A steel hurlbat that is enchanted to return to the thrower after being thrown."
-	max_integrity = 300
-	smeltresult = null
-	sellprice = ARTIFACT_SELLPRICE
-
-/obj/item/rogueweapon/stoneaxe/hurlbat/artifact/ComponentInitialize()
-	. = ..()
-	AddComponent(/datum/component/artifact)
-	AddComponent(/datum/component/returning_weapon)
 
 /obj/item/rogueweapon/mace/goden/steel/artifact
 	name = "boulder of the Berserker"
@@ -262,73 +166,6 @@
 	. = ..()
 	AddComponent(/datum/component/artifact)
 
-/obj/item/gun/ballistic/revolver/grenadelauncher/bow/longbow/artifact
-	name = "fifteen-stones longbow"
-	desc = "An enchanted longbow made out of the finest Rosawood yew, supposedly with a draw weight of fifteen stone, a number that appears very often in the history of Azuria and blamed for no less than fifteen assassinations. Arrows shot out from it are more accurate and stronger."
-	damfactor = 1.3 + ARTIFACT_DAMFACTOR
-	accfactor = 0.9 + ARTIFACT_ACCFACTOR
-	sellprice = ARTIFACT_SELLPRICE
-
-/obj/item/gun/ballistic/revolver/grenadelauncher/bow/longbow/artifact/ComponentInitialize()
-	. = ..()
-	AddComponent(/datum/component/artifact)
-
-/obj/item/rogueweapon/stoneaxe/battle/ice/artifact
-	sellprice = ARTIFACT_SELLPRICE
-
-/obj/item/rogueweapon/stoneaxe/battle/ice/artifact/ComponentInitialize()
-	. = ..()
-	AddComponent(/datum/component/artifact, ARTIFACT_GLOW_BLUE)
-
-/obj/item/rogueweapon/huntingknife/idagger/steel/fire/artifact
-	sellprice = ARTIFACT_SELLPRICE
-
-/obj/item/rogueweapon/huntingknife/idagger/steel/fire/artifact/ComponentInitialize()
-	. = ..()
-	AddComponent(/datum/component/artifact, ARTIFACT_GLOW_RED)
-
-/obj/item/rogueweapon/sword/sabre/bane/artifact
-	sellprice = ARTIFACT_SELLPRICE
-
-/obj/item/rogueweapon/sword/sabre/bane/artifact/ComponentInitialize()
-	. = ..()
-	AddComponent(/datum/component/artifact, ARTIFACT_GLOW_GREEN)
-
-/obj/item/gun/ballistic/revolver/grenadelauncher/bow/recurve/artifact
-	name = "eariiman's bow"
-	desc = "A bow forged by an exceptional Earii bowyer. It seems to be made from parts taken from a white stag, and is exceptionally powerful and accurate."
-	damfactor = 1 + ARTIFACT_DAMFACTOR
-	accfactor = 1 + ARTIFACT_ACCFACTOR
-	sellprice = ARTIFACT_SELLPRICE
-
-/obj/item/gun/ballistic/revolver/grenadelauncher/bow/recurve/artifact/ComponentInitialize()
-	. = ..()
-	AddComponent(/datum/component/artifact)
-
-/obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/heavy/artifact
-	name = "siegebreaker"
-	desc = "A very sturdy, reinforced siege bow."
-	damfactor = 1 + ARTIFACT_DAMFACTOR
-	accfactor = 0.5 + ARTIFACT_ACCFACTOR
-	max_integrity = 150 + ARTIFACT_2H_INTEGRITY
-	smeltresult = null
-	sellprice = ARTIFACT_SELLPRICE
-
-/obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/heavy/artifact/ComponentInitialize()
-	. = ..()
-	AddComponent(/datum/component/artifact)
-
-/obj/item/gun/ballistic/revolver/grenadelauncher/sling/artifact
-	name = "sling of the shepherd"
-	desc = "An enchanted sling that looks like it is made of ordinary fabric, but imparts additional speed and magickal accuracy to projectiles it shoots."
-	damfactor = 1 + ARTIFACT_DAMFACTOR
-	accfactor = 1 + ARTIFACT_ACCFACTOR
-	sellprice = ARTIFACT_SELLPRICE
-
-/obj/item/gun/ballistic/revolver/grenadelauncher/sling/artifact/ComponentInitialize()
-	. = ..()
-	AddComponent(/datum/component/artifact)
-
 /obj/item/rogueweapon/greatsword/grenz/flamberge/paalloy/artifact
 	name = "flamberge of the exarch's champion"
 	desc = "For the power of Tarichea must be defended with gilbranze and magick alyke."
@@ -342,20 +179,6 @@
 /obj/item/rogueweapon/greatsword/grenz/flamberge/paalloy/artifact/ComponentInitialize()
 	. = ..()
 	AddComponent(/datum/component/artifact, ARTIFACT_GLOW_PURPLE)
-
-/obj/item/rogueweapon/sword/artifact
-	name = "arming sword of the shieldward"
-	desc = "Go forth! My squire, with our shield and sword we shall crush the foes of the Duchy! Charge!"
-	force = 22 + ARTIFACT_1H_FORCE
-	force_wielded = 25 + ARTIFACT_2H_FORCE
-	max_blade_int = 200 + ARTIFACT_SHARPNESS
-	wdefense = 4 + ARTIFACT_WDEF
-	smeltresult = null
-	sellprice = ARTIFACT_SELLPRICE
-
-/obj/item/rogueweapon/sword/artifact/ComponentInitialize()
-	. = ..()
-	AddComponent(/datum/component/artifact)
 
 /obj/item/rogueweapon/sword/long/artifact
 	name = "longsword of the errant knight"
@@ -371,34 +194,6 @@
 	. = ..()
 	AddComponent(/datum/component/artifact)
 
-/obj/item/rogueweapon/sword/sabre/artifact
-	name = "freefencer's sabre"
-	desc = "A sabre with an exceptionally well-balanced and swift blade. It just feels oddly swift in anyone's hand, even a novice.</br></br>Best used for the Aavnic hand-slice, a well-known technique that has felled many a foe."
-	force = 22 + ARTIFACT_1H_FORCE
-	force_wielded = 25 + ARTIFACT_2H_FORCE
-	max_blade_int = 230 + ARTIFACT_SHARPNESS
-	wdefense = 7 + ARTIFACT_WDEF
-	smeltresult = null
-	sellprice = ARTIFACT_SELLPRICE
-
-/obj/item/rogueweapon/sword/sabre/artifact/ComponentInitialize()
-	. = ..()
-	AddComponent(/datum/component/artifact)
-
-/obj/item/rogueweapon/sword/rapier/artifact
-	name = "duelist's spear"
-	desc = "A rapier is but a spear you can carry, legally. And this one will certainly prove its worth."
-	force = 25
-	max_integrity = 300
-	max_blade_int = 300
-	wdefense = 8
-	smeltresult = null
-	sellprice = ARTIFACT_SELLPRICE
-
-/obj/item/rogueweapon/sword/rapier/artifact/ComponentInitialize()
-	. = ..()
-	AddComponent(/datum/component/artifact)
-
 /obj/item/rogueweapon/estoc/artifact
 	name = "stag-killer"
 	desc = "An exceptionally well-reinforced and pointy estoc that can be used as a substitute for a lance and still not break."
@@ -411,45 +206,5 @@
 	sellprice = ARTIFACT_SELLPRICE
 
 /obj/item/rogueweapon/estoc/artifact/ComponentInitialize()
-	. = ..()
-	AddComponent(/datum/component/artifact)
-
-/obj/item/rogueweapon/huntingknife/idagger/steel/artifact
-	name = "heartfelt romance"
-	desc = "The quickest way to a man's heart."
-	force = 20 + ARTIFACT_DAGGER_FORCE
-	max_blade_int = 200 + ARTIFACT_SHARPNESS
-	max_integrity = 150 + ARTIFACT_1H_INTEGRITY
-	wdefense = 3 + ARTIFACT_WDEF
-	smeltresult = null
-	sellprice = ARTIFACT_SELLPRICE
-
-/obj/item/rogueweapon/huntingknife/idagger/steel/artifact/ComponentInitialize()
-	. = ..()
-	AddComponent(/datum/component/artifact)
-
-/obj/item/rogueweapon/huntingknife/idagger/steel/parrying/artifact
-	name = "second shield"
-	desc = "So you thought I was disarmed!"
-	max_integrity = 200 + ARTIFACT_1H_INTEGRITY
-	wdefense = 9 + ARTIFACT_WDEF
-	smeltresult = null
-	sellprice = ARTIFACT_SELLPRICE
-
-/obj/item/rogueweapon/huntingknife/idagger/steel/parrying/artifact/ComponentInitialize()
-	. = ..()
-	AddComponent(/datum/component/artifact)
-
-/obj/item/rogueweapon/mace/warhammer/steel/artifact
-	name = "Ritterknacker"
-	desc = "Groß for cracking a knight's skull open!"
-	force = 25 + ARTIFACT_1H_FORCE
-	force_wielded = 27 + ARTIFACT_2H_FORCE
-	max_integrity = 200 + ARTIFACT_1H_INTEGRITY
-	wdefense = 4 + ARTIFACT_WDEF
-	smeltresult = null
-	sellprice = ARTIFACT_SELLPRICE
-
-/obj/item/rogueweapon/mace/warhammer/steel/artifact/ComponentInitialize()
 	. = ..()
 	AddComponent(/datum/component/artifact)

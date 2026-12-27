@@ -2,6 +2,7 @@
 	name = "Pounce"
 	desc = "Gathers momentum and leaps forward onto its target, knocking down anything in its trajectory."
 	button_icon_state = "pounce"
+	button_icon = 'icons/mob/actions/dungeon_mob_actions.dmi'
 	cooldown_time = 15 SECONDS
 	npc_min_range = 2
 	npc_max_range = 5

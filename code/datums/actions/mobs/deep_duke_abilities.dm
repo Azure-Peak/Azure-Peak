@@ -1,6 +1,7 @@
 /datum/action/cooldown/spell/projectile/deepone_spit/volley
 	name = "Spit Volley"
 	desc = "Spits a fan of stones at a distant foe."
+	button_icon_state = "spit_volley"
 	use_chance = 70
 	cooldown_time = 12 SECONDS
 	lockout_time = 3 SECONDS
@@ -27,7 +28,8 @@
 /datum/action/cooldown/spell/telegraphed_strike/mob_ability/elemental_slam/tidal_wave
 	name = "Tidal Wave"
 	desc = "Swells and releases a wave that rolls outward in every direction."
-	button_icon_state = "ground_slam"
+	button_icon = 'icons/mob/actions/dungeon_mob_actions.dmi'
+	button_icon_state = "tidal_wave"
 	cooldown_time = 30 SECONDS
 	npc_max_range = 3
 	use_chance = 50
@@ -67,7 +69,8 @@
 /datum/action/cooldown/spell/telegraphed_strike/mob_ability/ground/whirlpool
 	name = "Whirlpool"
 	desc = "Opens a swirling vortex beneath a distant foe and floods the ground."
-	button_icon_state = "ground_slam"
+	button_icon = 'icons/mob/actions/dungeon_mob_actions.dmi'
+	button_icon_state = "whirlpool"
 	cooldown_time = 25 SECONDS
 	npc_min_range = 2
 	npc_max_range = 7
@@ -103,6 +106,8 @@
 /datum/action/cooldown/spell/telegraphed_strike/mob_ability/ground/quake/coral
 	name = "Coral Eruption"
 	desc = "Coral violently erupts from the ground under a distant foe."
+	button_icon = 'icons/mob/actions/dungeon_mob_actions.dmi'
+	button_icon_state = "coral_eruption"
 	cooldown_time = 30 SECONDS
 	required_zones = null
 	telegraph_type = /obj/effect/temp_visual/telegraph/primordial/water
@@ -122,8 +127,8 @@
 /datum/action/cooldown/spell/deep_call
 	name = "Call of the Deep"
 	desc = "Calls Deep Ones to the Duke's side."
-	button_icon = 'icons/mob/actions/mob_actions.dmi'
-	button_icon_state = "mob_ability"
+	button_icon = 'icons/mob/actions/dungeon_mob_actions.dmi'
+	button_icon_state = "deep_call"
 	panel = null
 	use_chance = 100
 	cooldown_time = 45 SECONDS

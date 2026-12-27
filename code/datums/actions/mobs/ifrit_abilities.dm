@@ -1,6 +1,8 @@
 /datum/action/cooldown/spell/telegraphed_strike/dragons_breath/mob_ability/ifrit
 	name = "Fire Cone"
 	desc = "Breathe a cone of fire at a target."
+	button_icon = 'icons/mob/actions/dungeon_mob_actions.dmi'
+	button_icon_state = "fire_cone"
 	cooldown_time = 25 SECONDS
 	use_chance = 70
 	npc_max_range = 3
@@ -16,6 +18,8 @@
 /datum/action/cooldown/spell/telegraphed_strike/dragons_breath/mob_ability/fire_wheel
 	name = "Fire Wheel"
 	desc = "Breathe flames in all directions."
+	button_icon = 'icons/mob/actions/dungeon_mob_actions.dmi'
+	button_icon_state = "fire_wheel"
 	cooldown_time = 65 SECONDS
 	use_chance = 40
 	npc_max_range = 8
