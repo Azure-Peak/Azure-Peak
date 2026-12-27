@@ -292,6 +292,15 @@ SUBSYSTEM_DEF(church_altar)
 		if(!istype(user))
 			return FALSE
 		var/offering_name = html_encode(offering.name)
+		if(!has_church_head_authority(user))
+			if(user.doing)
+				return FALSE
+			user.visible_message(span_warning("[user] starts taking [offering] from [src]!"), span_warning("I start taking [offering] from the altar..."))
+			if(!do_after(user, 4 SECONDS, target = src))
+				return FALSE
+			if(QDELETED(offering) || offering.loc != src)
+				to_chat(user, span_warning("That offering is no longer on the altar."))
+				return FALSE
 		user.put_in_hands(offering)
 		if(!QDELETED(offering) && offering.loc == src)
 			to_chat(user, span_warning("The offering could not be removed from the altar."))
