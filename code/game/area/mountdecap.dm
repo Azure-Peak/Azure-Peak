@@ -125,7 +125,7 @@
 
 /area/rogue/under/cave/goblinfort
 	name = "Goblin Fortress"
-	loot_budget = LOOT_BUDGET_GOBLIN_FORT
+	loot_budget = GOBLIN_FORT_LOOSE_LOOT
 	icon_state = "spidercave"
 	first_time_text = "GOBLIN FORTRESS"
 	droning_sound = 'sound/music/area/dungeon2.ogg'

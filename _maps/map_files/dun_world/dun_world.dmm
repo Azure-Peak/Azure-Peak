@@ -33623,6 +33623,10 @@
 	},
 /turf/open/floor/rogue/concrete,
 /area/rogue/under/town/basement/keep)
+"fDn" = (
+/obj/effect/landmark/dungeon_stash,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/dukecourt)
 "fDo" = (
 /obj/machinery/light/rogue/firebowl,
 /obj/machinery/light/rogue/torchholder/c,
@@ -46818,6 +46822,10 @@
 /obj/structure/table/church,
 /turf/open/floor/rogue/blocks,
 /area/rogue/under/cave/goblinfort)
+"hPT" = (
+/obj/effect/landmark/dungeon_stash,
+/turf/open/floor/rogue/tile,
+/area/rogue/under/cave/dukecourt)
 "hQa" = (
 /obj/structure/flora/roguegrass/water/reeds,
 /turf/open/floor/rogue/grass,
@@ -58185,6 +58193,7 @@
 /turf/open/water/bloody,
 /area/rogue/under/cave/orc_stronghold)
 "jJm" = (
+/obj/effect/landmark/dungeon_stash,
 /obj/structure/chair/wood/rogue/fancy,
 /turf/open/floor/rogue/ruinedwood/spiral,
 /area/rogue/under/cave/dukecourt)
@@ -84841,6 +84850,11 @@
 	},
 /turf/open/floor/rogue/cobble,
 /area/rogue/under/cave/his_vault)
+"ods" = (
+/obj/effect/landmark/dungeon_stash,
+/obj/machinery/light/rogue/firebowl/standing/blue,
+/turf/open/floor/rogue/concrete,
+/area/rogue/under/cave/goblinfort)
 "odv" = (
 /obj/structure/chair/hotspring_bench,
 /turf/open/floor/rogue/cobble/mossy,
@@ -92500,6 +92514,10 @@
 /obj/machinery/light/rogue/candle/floorcandle,
 /turf/open/floor/carpet/purple,
 /area/rogue/indoors/town/bath)
+"poY" = (
+/obj/effect/landmark/dungeon_stash,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/goblinfort)
 "ppb" = (
 /obj/effect/decal/cobble/mossy{
 	dir = 9
@@ -105829,6 +105847,10 @@
 "ryO" = (
 /turf/open/floor/rogue/wood,
 /area/rogue/indoors/town/dwarfin)
+"ryQ" = (
+/obj/effect/landmark/dungeon_stash,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/goblinfort)
 "ryS" = (
 /obj/effect/decal/edge{
 	color = "#3f3f3f"
@@ -118459,6 +118481,10 @@
 	},
 /turf/open/floor/rogue/churchbrick,
 /area/rogue/under/cave/scarymaze)
+"tzC" = (
+/obj/effect/landmark/dungeon_stash,
+/turf/open/floor/rogue/grasscold,
+/area/rogue/under/cave/goblinfort)
 "tzG" = (
 /obj/effect/decal/edge_corner{
 	color = "#3f3f3f";
@@ -124875,6 +124901,7 @@
 /turf/closed/wall/mineral/rogue/wooddark/end/east,
 /area/rogue/indoors)
 "uEd" = (
+/obj/effect/landmark/dungeon_stash,
 /obj/effect/spawner/lootdrop/roguetown/dungeon/clothing,
 /turf/open/water/sewer,
 /area/rogue/under/cave/dukecourt)
@@ -126192,6 +126219,10 @@
 	},
 /turf/open/floor/rogue/ruinedwood/spiral,
 /area/rogue/indoors/town)
+"uQw" = (
+/obj/effect/landmark/dungeon_stash,
+/turf/open/floor/carpet/red,
+/area/rogue/under/cave/dukecourt)
 "uQC" = (
 /obj/effect/decal/remains/human,
 /obj/effect/decal/cleanable/blood,
@@ -128432,6 +128463,7 @@
 /turf/open/floor/rogue/dirt,
 /area/rogue/outdoors/mountains)
 "vjP" = (
+/obj/effect/landmark/dungeon_stash,
 /obj/structure/table/wood,
 /obj/effect/spawner/lootdrop/potion_poisons,
 /obj/effect/spawner/lootdrop/potion_poisons,
@@ -436687,7 +436719,7 @@ kMe
 pAB
 bts
 oaq
-bts
+fDn
 kKp
 kMe
 vNN
@@ -538462,13 +538494,13 @@ mRu
 snq
 uch
 cmU
-qJN
+ods
 cmU
 vqO
 ihC
 vqO
 cmU
-qJN
+ods
 cmU
 vqO
 bRx
@@ -539353,7 +539385,7 @@ uXU
 uXU
 mQP
 ygM
-unE
+ryQ
 aXR
 unE
 tvQ
@@ -540701,7 +540733,7 @@ uPk
 mQP
 oZc
 uHZ
-vqO
+poY
 vqO
 bKE
 mQP
@@ -542982,13 +543014,13 @@ mRu
 fwy
 vqO
 cmU
-qJN
+ods
 cmU
 vqO
 ihC
 vqO
 cmU
-qJN
+ods
 cmU
 vqO
 bRx
@@ -546148,7 +546180,7 @@ rXp
 rXp
 rXp
 tvQ
-tvQ
+tzC
 tvQ
 tvQ
 kvN
@@ -553755,7 +553787,7 @@ oXn
 giw
 cDB
 uIV
-xhk
+uQw
 wUe
 eNc
 cDB
@@ -554203,7 +554235,7 @@ vDl
 cDB
 sVN
 xhk
-xhk
+uQw
 giw
 cDB
 eAk
@@ -560079,7 +560111,7 @@ kpS
 cDB
 giw
 xhk
-xhk
+uQw
 giw
 cDB
 bbI
@@ -560535,7 +560567,7 @@ oXn
 giw
 cDB
 bbI
-bbI
+hPT
 chT
 uld
 cDB

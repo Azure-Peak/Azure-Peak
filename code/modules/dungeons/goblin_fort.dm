@@ -2,8 +2,11 @@
 	name = "Goblin Fortress"
 	threat_region = THREAT_REGION_MOUNT_DECAP
 	area_types = list(/area/rogue/under/cave/goblinfort)
-	clear_value = DUNGEON_CLEAR_VALUE_GOBLIN_FORT
-	boss_guards = DUNGEON_FIGHT_GUARDS_GOBLIN_FORT
+	clear_value = GOBLIN_FORT_CLEAR_VALUE
+	boss_guards = GOBLIN_FORT_BOSS_GUARDS
+	stash_rooms = GOBLIN_FORT_STASH_ROOMS
+	stash_room_loot = GOBLIN_FORT_STASH_ROOM_LOOT
+	stash_room_guards = GOBLIN_FORT_STASH_ROOM_GUARDS
 	major = TRUE
 	occupying_factions = list(
 		/datum/dungeon_faction/goblin_fort/hell_goblins = 1,

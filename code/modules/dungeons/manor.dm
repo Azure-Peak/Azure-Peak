@@ -2,8 +2,11 @@
 	name = "Mad Duke's Manor"
 	threat_region = THREAT_REGION_AZUREAN_COAST
 	area_types = list(/area/rogue/under/cave/dukecourt)
-	clear_value = DUNGEON_CLEAR_VALUE_MANOR
-	boss_guards = DUNGEON_FIGHT_GUARDS_MANOR
+	clear_value = MANOR_CLEAR_VALUE
+	boss_guards = MANOR_BOSS_GUARDS
+	stash_rooms = MANOR_STASH_ROOMS
+	stash_room_loot = MANOR_STASH_ROOM_LOOT
+	stash_room_guards = MANOR_STASH_ROOM_GUARDS
 	major = TRUE
 	occupying_factions = list(
 		/datum/dungeon_faction/manor/fallen_duke = 1,
