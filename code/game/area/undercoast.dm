@@ -117,6 +117,17 @@
 	ceiling_protected = TRUE
 	dungeon_area = TRUE
 
+/area/rogue/under/cave/desert_pyramid
+	name = "Tomb of the Ancient"
+	loot_budget = DESERT_PYRAMID_LOOSE_LOOT
+	icon_state = "under"
+	first_time_text = "TOMB OF THE ANCIENT"
+	droning_sound = 'sound/music/area/dungeon2.ogg'
+	droning_sound_dusk = null
+	droning_sound_night = null
+	ceiling_protected = TRUE
+	dungeon_area = TRUE
+
 /area/rogue/under/cave/menageriedungeon
 	name = "Menagerie"
 	loot_budget = LOOT_BUDGET_MENAGERIE
