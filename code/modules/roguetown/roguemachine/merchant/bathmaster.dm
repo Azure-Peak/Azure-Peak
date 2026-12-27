@@ -459,6 +459,7 @@ SUBSYSTEM_DEF(BMtreasury)
 	if(tithe > 0 && SStreasury.church_fund)
 		amt_to_generate -= tithe
 		SStreasury.mint(SStreasury.church_fund, tithe, "Bathhouse vault tithe", null, LEDGER_CHURCH_TITHE_IN)
+		record_round_statistic(STATS_BATHHOUSE_VAULT_TITHE, tithe)
 	if(SStreasury.bathhouse_fund && amt_to_generate > 0)
 		SStreasury.mint(SStreasury.bathhouse_fund, amt_to_generate, "Bathhouse vault income", null, LEDGER_BATHHOUSE_MARGIN_IN)
 	send_ooc_note("Regular income to the Bathhouse Fund: +[amt_to_generate][tithe > 0 ? " (after [tithe]m tithe to the Church)" : ""]", job = "Bathmaster")

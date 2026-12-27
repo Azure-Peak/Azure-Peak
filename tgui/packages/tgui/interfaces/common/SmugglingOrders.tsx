@@ -13,6 +13,7 @@ export type SmugglingOrder = {
   goods: { name: string; wanted: number; pay: number }[];
   total_pay: number;
   share: number;
+  deposit: number;
   region: string | null;
   taken: BooleanLike;
   minutes_left: number;
@@ -54,6 +55,12 @@ export const SmugglingOrders = (props: {
               <th style={headStyle}>Region</th>
               <th style={{ ...headStyle, ...numberStyle }}>Pay</th>
               <th style={{ ...headStyle, ...numberStyle }}>Bathhouse Share</th>
+              <th
+                style={{ ...headStyle, ...numberStyle }}
+                title="Taken from the Bathhouse Fund. Returned when the order is delivered."
+              >
+                Deposit
+              </th>
               <th style={{ ...headStyle, ...numberStyle }}>Time Left</th>
               <th style={headStyle} />
             </tr>
@@ -73,6 +80,9 @@ export const SmugglingOrders = (props: {
                   {order.total_pay}m
                 </td>
                 <td style={{ ...cellStyle, ...numberStyle }}>{order.share}m</td>
+                <td style={{ ...cellStyle, ...numberStyle }}>
+                  {order.deposit}m
+                </td>
                 <td style={{ ...cellStyle, ...numberStyle }}>
                   {order.minutes_left} min
                 </td>

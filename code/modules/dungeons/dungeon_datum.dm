@@ -39,6 +39,7 @@
 	var/guaranteed_valuable_max = 0
 	var/major = FALSE
 	var/threat_bands_cleared = DUNGEON_CLEAR_THREAT_BANDS
+	var/clear_count = 0
 	var/datum/dungeon_challenge/challenge
 	var/list/spawned_refs = list()
 	var/list/mapped_mobs = list()
@@ -372,6 +373,11 @@
 
 /datum/dungeon/proc/complete()
 	state = DUNGEON_STATE_CLEARED
+	clear_count++
+	record_round_statistic(STATS_DUNGEONS_CLEARED)
+	record_round_statistic(STATS_DUNGEON_THREAT_BANDS, threat_bands_cleared)
+	if(challenge?.taken)
+		record_round_statistic(STATS_DUNGEON_CHALLENGES_WON)
 	cleared_ckeys |= entered_ckeys
 	set_fog(FALSE)
 	set_boss_gates_open(TRUE)
@@ -410,6 +416,7 @@
 
 /datum/dungeon/proc/spawn_valuables()
 	var/budget = clear_value_max ? rand(clear_value, clear_value_max) : clear_value
+	var/starting_budget = budget
 	var/drop_count = 0
 	if(guaranteed_valuable)
 		for(var/i in 1 to rand(guaranteed_valuable_min, guaranteed_valuable_max))
@@ -427,6 +434,7 @@
 		budget -= cost
 		drop_count++
 		drop_valuable(spawner_type, drop_count)
+	record_round_statistic(STATS_DUNGEON_VALUABLES_VALUE, starting_budget - budget)
 
 /datum/dungeon/proc/drop_valuable(spawner_type, drop_count)
 	var/atom/destination = length(chests) ? chests[(drop_count - 1) % length(chests) + 1] : get_turf(boss_spawn)

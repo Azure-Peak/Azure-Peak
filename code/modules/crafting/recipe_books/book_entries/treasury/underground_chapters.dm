@@ -33,6 +33,10 @@
 		</ul>
 
 		<h3>Smuggling Orders</h3>
+		<ul>
+			<li>Smuggling order will cost half of its cost in deposit, which is lost if the order is turned in or seized or failed.</li>
+			<li>Each finished smuggling order will raise the threat in a region by [SMUGGLING_THREAT_BANDS] bands.</li>
+		</ul>
 		[smuggling_table()]
 
 		<h3>The Ordinance</h3>

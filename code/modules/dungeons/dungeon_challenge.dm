@@ -52,6 +52,7 @@
 	boss_ref = WEAKREF(boss)
 	RegisterSignal(boss, COMSIG_MOVABLE_MOVED, PROC_REF(on_boss_moved))
 	taken = TRUE
+	record_round_statistic(STATS_DUNGEON_CHALLENGES_TAKEN)
 	to_chat(boss, span_danger("You are [boss.real_name], the owner of [dungeon.name]. Foolish adventurers have come for you!"))
 	to_chat(boss, span_danger("You cannot leave. The battle ends when you die or the challenger does."))
 	to_chat(boss, span_boldnotice(GHOST_BOSS_RULES_LINE))
