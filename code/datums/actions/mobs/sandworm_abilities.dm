@@ -6,7 +6,7 @@
 
 /datum/action/cooldown/spell/telegraphed_strike/mob_ability/ground/sandworm_burrow
 	name = "Burrow"
-	desc = "Dives beneath the sand and erupts behind its quarry."
+	desc = "Burrows underground and erupts behind its quarry."
 	cooldown_time = 15 SECONDS
 	use_chance = 60
 	npc_min_range = 0
@@ -83,6 +83,6 @@
 	telegraph_sound = list('sound/combat/shieldraise.ogg')
 	pounce_damage = 30
 	knockdown_duration = 2.5 SECONDS
-	launch_text = "charges across the sand"
+	launch_text = "charges forward"
 	hit_text = "slams full force into"
 	wall_text = "slams into the wall"

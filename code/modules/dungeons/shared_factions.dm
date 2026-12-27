@@ -163,6 +163,35 @@
 		/obj/item/clothing/suit/roguetown/armor/plate/full/artifact = 1,
 	)
 
+/datum/dungeon_faction/desert_raiders
+	name = "desert raiders"
+	boss_types = list(
+		/mob/living/carbon/human/species/human/northern/desert_rider_zeybek = 3,
+		/mob/living/carbon/human/species/human/northern/desert_rider_janissary = 1,
+		/mob/living/carbon/human/species/human/northern/desert_rider_almah = 1,
+		/mob/living/carbon/human/species/human/northern/desert_rider_sahir = 1,
+	)
+	boss_guard_types = list(
+		/mob/living/carbon/human/species/human/northern/desert_raider/better_gear = 1,
+	)
+	mook_types = list(
+		/mob/living/simple_animal/hostile/retaliate/rogue/hyena = 1,
+	)
+	guard_types = list(
+		/mob/living/carbon/human/species/human/northern/desert_raider = 3,
+		/mob/living/carbon/human/species/human/northern/desert_raider/better_gear = 1,
+	)
+	elite_types = list(
+		/mob/living/carbon/human/species/human/northern/desert_raider/better_gear = 3,
+		/mob/living/carbon/human/species/human/northern/desert_rider_zeybek/bow = 1,
+	)
+	completion_pool = list(
+		/obj/item/rogueweapon/sword/sabre/artifact = 1,
+		/obj/item/gun/ballistic/revolver/grenadelauncher/bow/longbow/artifact = 1,
+		/obj/item/clothing/suit/roguetown/armor/leather/heavy/coat/artifact = 1,
+		/obj/item/rogueweapon/huntingknife/throwingknife/steel/artifact = 1,
+	)
+
 /datum/dungeon_faction/deep_ones
 	name = "Deep Ones"
 	boss_types = list(

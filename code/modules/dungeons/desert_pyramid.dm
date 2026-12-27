@@ -16,10 +16,11 @@
 	)
 	occupying_factions = list(
 		/datum/dungeon_faction/desert_pyramid/void_drake = 40,
-		/datum/dungeon_faction/desert_beasts = 20,
-		/datum/dungeon_faction/zizites = 15,
+		/datum/dungeon_faction/desert_beasts = 15,
+		/datum/dungeon_faction/desert_raiders = 15,
+		/datum/dungeon_faction/zizites = 10,
 		/datum/dungeon_faction/madmen = 10,
-		/datum/dungeon_faction/rogue_mages = 15,
+		/datum/dungeon_faction/rogue_mages = 10,
 	)
 
 /datum/dungeon_faction/desert_pyramid/void_drake

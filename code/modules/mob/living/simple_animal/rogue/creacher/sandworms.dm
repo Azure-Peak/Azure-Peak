@@ -32,6 +32,9 @@
 	var/static/list/burrow_turfs = typecacheof(list(
 		/turf/open/floor/rogue/dunes,
 		/turf/open/floor/rogue/AzureSand,
+		/turf/open/floor/rogue/citybrick,
+		/turf/open/floor/rogue/sandbrick,
+		/turf/open/floor/rogue/darkpath,
 	))
 
 /mob/living/simple_animal/hostile/retaliate/rogue/sandworm/Initialize(mapload)
@@ -54,7 +57,7 @@
 	if(burrowed)
 		return
 	burrowed = TRUE
-	visible_message(span_warning("[src] dives beneath the sand!"))
+	visible_message(span_warning("[src] burrows into the ground!"))
 	play_burrow_fx(burrow_fx_state)
 	addtimer(CALLBACK(src, PROC_REF(go_underground)), min(burrow_anim_time, duration))
 	addtimer(CALLBACK(src, PROC_REF(emerge)), duration + 1 SECONDS)
@@ -77,7 +80,7 @@
 	mouse_opacity = initial(mouse_opacity)
 	if(destination && can_burrow(destination))
 		forceMove(destination)
-	visible_message(span_danger("[src] erupts from beneath the sand!"))
+	visible_message(span_danger("[src] erupts from the ground!"))
 	play_burrow_fx(emerge_fx_state)
 
 /mob/living/simple_animal/hostile/retaliate/rogue/sandworm/proc/play_burrow_fx(state)
