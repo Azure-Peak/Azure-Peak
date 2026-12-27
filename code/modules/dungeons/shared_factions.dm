@@ -196,27 +196,26 @@
 /datum/dungeon_faction/deep_ones
 	name = "Deep Ones"
 	boss_types = list(
-		/mob/living/simple_animal/hostile/rogue/deepone/wiz/boss = 1,
+		/mob/living/carbon/human/species/deepone/wiz/boss = 1,
 	)
 	boss_guard_types = list(
-		/mob/living/simple_animal/hostile/rogue/deepone/arm = 2,
-		/mob/living/simple_animal/hostile/rogue/deepone/hound = 1,
-		/mob/living/simple_animal/hostile/rogue/deepone/spit = 1,
+		/mob/living/carbon/human/species/deepone/arm = 2,
+		/mob/living/simple_animal/hostile/rogue/depth_hound = 1,
+		/mob/living/carbon/human/species/deepone/spit = 1,
 	)
 	mook_types = list(
-		/mob/living/simple_animal/hostile/rogue/deepone = 1,
+		/mob/living/carbon/human/species/deepone = 1,
 	)
 	guard_types = list(
-		/mob/living/simple_animal/hostile/rogue/deepone = 3,
-		/mob/living/simple_animal/hostile/rogue/deepone/arm = 2,
-		/mob/living/simple_animal/hostile/rogue/deepone/hound = 2,
-		/mob/living/simple_animal/hostile/rogue/deepone/spit = 2,
-		/mob/living/simple_animal/hostile/rogue/deepone/wiz = 1,
+		/mob/living/carbon/human/species/deepone = 3,
+		/mob/living/carbon/human/species/deepone/arm = 2,
+		/mob/living/simple_animal/hostile/rogue/depth_hound = 2,
+		/mob/living/carbon/human/species/deepone/spit = 2,
+		/mob/living/carbon/human/species/deepone/wiz = 1,
 	)
 	elite_types = list(
-		/mob/living/simple_animal/hostile/rogue/deepone/arm = 2,
-		/mob/living/simple_animal/hostile/rogue/deepone/hound = 1,
-		/mob/living/simple_animal/hostile/rogue/deepone/wiz = 1,
+		/mob/living/carbon/human/species/deepone/arm = 2,
+		/mob/living/carbon/human/species/deepone/wiz = 1,
 	)
 	completion_pool = list(
 		/obj/item/ammo_casing/caseless/rogue/javelin/steel/artifact = 1,

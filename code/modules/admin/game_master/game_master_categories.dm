@@ -44,7 +44,8 @@ GLOBAL_LIST_INIT(gm_category_rules, list(
 	/mob/living/simple_animal/hostile/retaliate/rogue/elemental = FACTION_ELEMENTAL,
 	/mob/living/simple_animal/hostile/retaliate/rogue/primordial = FACTION_PRIMORDIAL,
 	/mob/living/simple_animal/hostile/rogue/dreamfiend = FACTION_DREAM,
-	/mob/living/simple_animal/hostile/rogue/deepone = FACTION_DEEPONE,
+	/mob/living/carbon/human/species/deepone = FACTION_DEEPONE,
+	/mob/living/simple_animal/hostile/rogue/depth_hound = FACTION_DEEPONE,
 	/mob/living/simple_animal/hostile/retaliate/rogue/troll = FACTION_TROLLS,
 	/mob/living/simple_animal/hostile/retaliate/rogue/mimic = FACTION_MIMIC,
 

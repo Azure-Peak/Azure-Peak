@@ -10277,7 +10277,7 @@
 /area/rogue/indoors/town)
 "bLJ" = (
 /obj/structure/chair/bench/church,
-/mob/living/simple_animal/hostile/rogue/deepone/arm,
+/mob/living/carbon/human/species/deepone/arm,
 /turf/open/floor/rogue/hexstone,
 /area/rogue/under/cave/fishmandungeon)
 "bLK" = (
@@ -24737,7 +24737,7 @@
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/under/cavewet/bogcaves/west)
 "egO" = (
-/mob/living/simple_animal/hostile/rogue/deepone,
+/mob/living/carbon/human/species/deepone,
 /turf/open/floor/rogue/hexstone,
 /area/rogue/under/cavewet/bogcaves/north)
 "egQ" = (
@@ -29413,7 +29413,7 @@
 /area/rogue/outdoors/beach/forest/south)
 "eVb" = (
 /obj/structure/chair/bench/church,
-/mob/living/simple_animal/hostile/rogue/deepone/wiz,
+/mob/living/carbon/human/species/deepone/wiz,
 /turf/open/floor/carpet/stellar,
 /area/rogue/under/cave/fishmandungeon)
 "eVe" = (
@@ -32158,7 +32158,7 @@
 /turf/open/floor/rogue/hexstone,
 /area/rogue/indoors/town/shop)
 "fqG" = (
-/mob/living/simple_animal/hostile/rogue/deepone/arm,
+/mob/living/carbon/human/species/deepone/arm,
 /turf/open/floor/rogue/hexstone,
 /area/rogue/under/cave/fishmandungeon)
 "fqI" = (
@@ -48385,7 +48385,7 @@
 /turf/open/floor/rogue/ruinedwood/turned,
 /area/rogue/indoors/cave/northern)
 "idS" = (
-/mob/living/simple_animal/hostile/rogue/deepone/wiz,
+/mob/living/carbon/human/species/deepone/wiz,
 /turf/open/floor/rogue/naturalstone,
 /area/rogue/under/cave/fishmandungeon)
 "idT" = (
@@ -54181,7 +54181,7 @@
 /turf/closed/wall/mineral/rogue/wooddark,
 /area/rogue/outdoors/mountains/decap/minotaurfort)
 "jcQ" = (
-/mob/living/simple_animal/hostile/rogue/deepone/spit,
+/mob/living/carbon/human/species/deepone/spit,
 /obj/structure/fluff/pillow/blue{
 	dir = 1
 	},
@@ -58954,7 +58954,7 @@
 /turf/closed/mineral/random/rogue,
 /area/rogue/under/cavewet/bogcaves/south)
 "jPQ" = (
-/mob/living/simple_animal/hostile/rogue/deepone/arm,
+/mob/living/carbon/human/species/deepone/arm,
 /turf/open/floor/rogue/naturalstone,
 /area/rogue/under/cave/fishmandungeon)
 "jPY" = (
@@ -66728,7 +66728,7 @@
 /area/rogue/outdoors/beach/forest/hamlet)
 "ldY" = (
 /obj/structure/chair/bench/church/r,
-/mob/living/simple_animal/hostile/rogue/deepone/arm,
+/mob/living/carbon/human/species/deepone/arm,
 /turf/open/floor/rogue/hexstone,
 /area/rogue/under/cave/fishmandungeon)
 "lea" = (
@@ -69732,7 +69732,7 @@
 /turf/open/floor/rogue/cobble,
 /area/rogue/under/cave/menageriedeep)
 "lCZ" = (
-/mob/living/simple_animal/hostile/rogue/deepone,
+/mob/living/carbon/human/species/deepone,
 /turf/open/floor/rogue/dirt,
 /area/rogue/under/cavewet/bogcaves/north)
 "lDb" = (
@@ -77924,7 +77924,7 @@
 /area/rogue/indoors/town/physician)
 "mUU" = (
 /obj/structure/chair/bench/church/r,
-/mob/living/simple_animal/hostile/rogue/deepone/spit,
+/mob/living/carbon/human/species/deepone/spit,
 /turf/open/floor/carpet/stellar,
 /area/rogue/under/cave/fishmandungeon)
 "mUZ" = (
@@ -87398,7 +87398,7 @@
 /turf/open/floor/rogue/cobble/mossy,
 /area/rogue/indoors/town)
 "ozf" = (
-/mob/living/simple_animal/hostile/rogue/deepone/wiz,
+/mob/living/carbon/human/species/deepone/wiz,
 /turf/open/floor/rogue/hexstone,
 /area/rogue/under/cave/fishmandungeon)
 "ozh" = (
@@ -116330,7 +116330,7 @@
 /turf/closed/wall/mineral/rogue/stonebrick,
 /area/rogue/under/cavewet/bogcaves/central)
 "thO" = (
-/mob/living/simple_animal/hostile/rogue/deepone,
+/mob/living/carbon/human/species/deepone,
 /turf/open/floor/rogue/hexstone,
 /area/rogue/under/cave/fishmandungeon)
 "thP" = (
@@ -116981,7 +116981,7 @@
 /obj/structure/bed/rogue/shit{
 	name = "makeshift bed"
 	},
-/mob/living/simple_animal/hostile/rogue/deepone,
+/mob/living/carbon/human/species/deepone,
 /turf/open/floor/rogue/hexstone,
 /area/rogue/under/cave/fishmandungeon)
 "tnb" = (
@@ -120018,7 +120018,7 @@
 /turf/open/floor/rogue/wood/nosmooth,
 /area/rogue/indoors/town/dwarfin)
 "tNL" = (
-/mob/living/simple_animal/hostile/rogue/deepone/spit,
+/mob/living/carbon/human/species/deepone/spit,
 /turf/open/floor/rogue/naturalstone,
 /area/rogue/under/cave/fishmandungeon)
 "tNM" = (
@@ -120055,7 +120055,7 @@
 /turf/open/floor/rogue/dirt,
 /area/rogue/outdoors/rtfield/abandonedhotsprings)
 "tOe" = (
-/mob/living/simple_animal/hostile/rogue/deepone/wiz/boss,
+/mob/living/carbon/human/species/deepone/wiz/boss,
 /turf/open/floor/carpet/stellar,
 /area/rogue/under/cave/fishmandungeon)
 "tOh" = (
@@ -121504,7 +121504,7 @@
 /turf/open/floor/rogue/blocks,
 /area/rogue/under/town/basement)
 "uao" = (
-/mob/living/simple_animal/hostile/rogue/deepone,
+/mob/living/carbon/human/species/deepone,
 /turf/open/floor/rogue/naturalstone,
 /area/rogue/under/cavewet/bogcaves/north)
 "uap" = (
@@ -134513,7 +134513,7 @@
 /turf/open/floor/rogue/blocks/green,
 /area/rogue/under/cave)
 "wjH" = (
-/mob/living/simple_animal/hostile/rogue/deepone/spit,
+/mob/living/carbon/human/species/deepone/spit,
 /obj/structure/fluff/pillow/blue,
 /turf/open/floor/rogue/hexstone,
 /area/rogue/under/cave/fishmandungeon)
@@ -143523,7 +143523,7 @@
 /turf/open/floor/rogue/cobble/mossy,
 /area/rogue/outdoors/bog/north)
 "xKk" = (
-/mob/living/simple_animal/hostile/rogue/deepone,
+/mob/living/carbon/human/species/deepone,
 /turf/open/floor/rogue/naturalstone,
 /area/rogue/under/cave/fishmandungeon)
 "xKm" = (

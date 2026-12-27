@@ -17715,7 +17715,7 @@
 /turf/open/floor/rogue/blocks,
 /area/rogue/indoors/town/tavern/grim)
 "cfN" = (
-/mob/living/simple_animal/hostile/rogue/deepone,
+/mob/living/carbon/human/species/deepone,
 /turf/open/floor/rogue/hexstone,
 /area/rogue/under/cave/fishmandungeon)
 "cfO" = (
@@ -38437,7 +38437,7 @@
 /turf/open/floor/rogue/concrete,
 /area/rogue/indoors/town/garrison/grim)
 "eES" = (
-/mob/living/simple_animal/hostile/rogue/deepone/wiz,
+/mob/living/carbon/human/species/deepone/wiz,
 /turf/open/floor/rogue/hexstone,
 /area/rogue/under/cave/fishmandungeon)
 "eET" = (
@@ -92787,7 +92787,7 @@
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/indoors/shelter/woods/grim)
 "lgd" = (
-/mob/living/simple_animal/hostile/rogue/deepone/spit,
+/mob/living/carbon/human/species/deepone/spit,
 /turf/open/floor/rogue/naturalstone,
 /area/rogue/under/cave/fishmandungeon)
 "lge" = (
@@ -101117,7 +101117,7 @@
 /turf/open/floor/rogue/dirt,
 /area/rogue/outdoors/town/grim)
 "mjd" = (
-/mob/living/simple_animal/hostile/rogue/deepone,
+/mob/living/carbon/human/species/deepone,
 /turf/open/floor/rogue/naturalstone,
 /area/rogue/indoors/cave/central)
 "mjf" = (
@@ -105537,7 +105537,7 @@
 /turf/open/floor/rogue/concrete,
 /area/rogue/indoors/town/manor/grim)
 "mKM" = (
-/mob/living/simple_animal/hostile/rogue/deepone/arm,
+/mob/living/carbon/human/species/deepone/arm,
 /turf/open/floor/rogue/naturalstone,
 /area/rogue/under/cave/fishmandungeon)
 "mKN" = (
@@ -112558,7 +112558,7 @@
 /turf/open/floor/rogue/naturalstone,
 /area/rogue/outdoors/woods/grim/south)
 "nCF" = (
-/mob/living/simple_animal/hostile/rogue/deepone/wiz,
+/mob/living/carbon/human/species/deepone/wiz,
 /turf/open/floor/rogue/naturalstone,
 /area/rogue/under/cave/fishmandungeon)
 "nCI" = (
@@ -145991,7 +145991,7 @@
 /turf/open/floor/rogue/grass,
 /area/rogue/outdoors/bog/north/grim)
 "rDD" = (
-/mob/living/simple_animal/hostile/rogue/deepone,
+/mob/living/carbon/human/species/deepone,
 /turf/open/floor/rogue/dirt,
 /area/rogue/under/cave/fishmandungeon)
 "rDF" = (
@@ -175862,7 +175862,7 @@
 /turf/open/floor/rogue/naturalstone,
 /area/rogue/under/cavewet/bogcaves/north)
 "vcW" = (
-/mob/living/simple_animal/hostile/rogue/deepone/arm,
+/mob/living/carbon/human/species/deepone/arm,
 /turf/open/floor/rogue/hexstone,
 /area/rogue/under/cave/fishmandungeon)
 "vcX" = (
@@ -180188,7 +180188,7 @@
 /turf/open/floor/rogue/church,
 /area/rogue/under/cave/water_temple/one)
 "vDn" = (
-/mob/living/simple_animal/hostile/rogue/deepone,
+/mob/living/carbon/human/species/deepone,
 /turf/open/floor/rogue/naturalstone,
 /area/rogue/under/cave/fishmandungeon)
 "vDq" = (
@@ -189137,7 +189137,7 @@
 /obj/structure/bed/rogue/shit{
 	name = "makeshift bed"
 	},
-/mob/living/simple_animal/hostile/rogue/deepone,
+/mob/living/carbon/human/species/deepone,
 /turf/open/floor/rogue/hexstone,
 /area/rogue/under/cave/fishmandungeon)
 "wFt" = (

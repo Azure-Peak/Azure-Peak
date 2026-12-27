@@ -67,7 +67,6 @@
 #define CAVETROLL_HEALTH 650
 
 // ─── Deep Ones
-#define DEEPONE_HEALTH 140
 #define DEEPONE_HOUND_HEALTH 200
 
 // ─── Dreamfiends
