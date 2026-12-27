@@ -144,7 +144,7 @@
 	for(var/obj/structure/lever/dungeon/lever as anything in lock_levers)
 		if(lever.toggled)
 			continue
-		var/floor_name = floor_names[clamp(lever.z - bottom_z + 1, 1, length(floor_names))]
+		var/floor_name = lever.z < bottom_z ? "BASEMENT" : floor_names[min(lever.z - bottom_z + 1, length(floor_names))]
 		var/x_offset = lever.x - trigger.x
 		var/y_offset = lever.y - trigger.y
 		var/direction
