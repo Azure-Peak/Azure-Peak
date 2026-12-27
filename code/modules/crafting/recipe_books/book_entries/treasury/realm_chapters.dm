@@ -43,7 +43,7 @@
 
 
 /datum/book_entry/treasury_realm/defense
-	name = "02. Defense and Blockades"
+	name = "02. Defense, Blockades and the Vault"
 
 /datum/book_entry/treasury_realm/defense/inner_book_html(mob/user)
 	var/list/region_mults = list()

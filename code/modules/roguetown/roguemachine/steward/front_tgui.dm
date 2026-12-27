@@ -36,7 +36,7 @@
 	data["banditry_projection"] = SSeconomy.preview_banditry_drain()
 	data["blockades"] = blockade_rows()
 	data["encampments"] = SSdungeons.build_encampment_rows()
-	if(user.job == "Steward")
+	if(user.job in GLOB.keep_vault_viewer_roles)
 		data["vault"] = vault_state()
 
 	var/list/events = list()
@@ -66,6 +66,13 @@
 		"outstanding" = SStreasury.atc_loan_arrears_consumed ? SStreasury.treasury_debt : 0,
 	)
 	return data
+
+GLOBAL_LIST_INIT(keep_vault_viewer_roles, list(
+	"Steward",
+	"Clerk",
+	"Grand Duke",
+	"Hand",
+))
 
 /datum/steward_front_panel/proc/vault_state()
 	if(!SStreasury.find_jawbank_for_fund_id("crown"))
