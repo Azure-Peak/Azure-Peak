@@ -172,6 +172,15 @@
 	diet = /mob/living/simple_animal/hostile/retaliate/rogue/saiga::diet
 	carcass = /mob/living/simple_animal/hostile/retaliate/rogue/saiga::butcher_results
 
+/datum/book_entry/husbandry/animal/camel
+	name = "Camels"
+	book_priority = 75
+	females = list(/mob/living/simple_animal/hostile/retaliate/rogue/camel)
+	males = list(/mob/living/simple_animal/hostile/retaliate/rogue/camel/bull)
+	young = list(/mob/living/simple_animal/hostile/retaliate/rogue/camel/calf)
+	diet = /mob/living/simple_animal/hostile/retaliate/rogue/camel::diet
+	carcass = /mob/living/simple_animal/hostile/retaliate/rogue/camel::butcher_results
+
 /datum/book_entry/husbandry/animal/fogbeast
 	name = "Fogbeasts"
 	description = "Fogbeast is a rarer counterpart to the saigas, and come from an island in the southern ocean. They are pricier than saiga, but also harder to find and make a starting stock of. Fogbeasts are pickier than saigas and will not graze on normal grass."

@@ -55,6 +55,7 @@ GLOBAL_LIST_INIT(gm_category_rules, list(
 	/mob/living/simple_animal/hostile/retaliate/rogue/spider = FACTION_SPIDERS,
 
 	/mob/living/simple_animal/hostile/retaliate/rogue/saiga = FACTION_SAIGA,
+	/mob/living/simple_animal/hostile/retaliate/rogue/camel = FACTION_SAIGA,
 	/mob/living/simple_animal/hostile/retaliate/rogue/boar = FACTION_BOARS,
 	/mob/living/simple_animal/hostile/retaliate/rogue/swine = FACTION_BOARS,
 	/mob/living/simple_animal/hostile/retaliate/rogue/wolf = FACTION_WOLFS,

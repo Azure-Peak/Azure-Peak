@@ -2293,6 +2293,7 @@
 #include "code\modules\hotspring\falling_leaves.dm"
 #include "code\modules\hotspring\hotspring.dm"
 #include "code\modules\husbandry\branding_iron.dm"
+#include "code\modules\husbandry\camel.dm"
 #include "code\modules\husbandry\chicken.dm"
 #include "code\modules\husbandry\cow.dm"
 #include "code\modules\husbandry\domestic_animal.dm"

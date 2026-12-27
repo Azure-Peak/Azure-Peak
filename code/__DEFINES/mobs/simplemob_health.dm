@@ -19,10 +19,12 @@
 
 // ─── Large wildlife
 #define SAIGA_CALF_HEALTH 20
+#define CAMEL_CALF_HEALTH 20
 #define GOAT_WILD_HEALTH 180
 #define MOSSBACK_HEALTH 200
 #define MOLE_HEALTH 340
 #define SAIGA_HEALTH 400
+#define CAMEL_HEALTH 500
 #define BEAR_HEALTH 500
 #define BOAR_HEALTH 600
 
