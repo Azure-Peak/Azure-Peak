@@ -1,4 +1,7 @@
 /mob/living/simple_animal/hostile/retaliate/rogue/hyena
+	attack_aim = MOB_AIM_LOW
+	anatomy_type = /datum/anatomy/quadruped/trash
+	threat_point = THREAT_LOW
 	icon = 'icons/roguetown/mob/monster/Hyena.dmi'
 	name = "hyena"
 	desc = "Usually content to leave menfolk alone if well-fed, but something in the wilds turns them hungry, persistent, and vicious."
@@ -6,7 +9,7 @@
 	icon_living = "yeen"
 	icon_dead = "yeend"
 
-	faction = list("orcs", "wolfs")
+	faction = list(FACTION_ORCS, FACTION_WOLFS)
 	emote_hear = null
 	emote_see = null
 	see_in_dark = 9
@@ -41,6 +44,7 @@
 
 	///this mob was updated to new ai
 	ai_controller = /datum/ai_controller/volf
+	move_base_delay = MOVEMENT_DELAY_SPD_3
 
 /obj/effect/decal/remains/hyena
 	name = "remains"
@@ -48,10 +52,11 @@
 	icon_state = "bones"
 	icon = 'icons/roguetown/mob/monster/Hyena.dmi'
 
-/mob/living/simple_animal/hostile/retaliate/rogue/hyena/Initialize()
+/mob/living/simple_animal/hostile/retaliate/rogue/hyena/Initialize(mapload)
 	. = ..()
-	AddElement(/datum/element/ai_flee_while_injured, 0.75, 0.4)
 	AddComponent(/datum/component/ai_aggro_system)
+	AddElement(/datum/element/ai_flee_while_injured, 0.75, 0.4)
+	ai_controller.set_blackboard_key(BB_BASIC_FOODS, food_type)
 
 	gender = MALE
 	if(prob(33))
@@ -90,46 +95,3 @@
 		if(isliving(pulledby))
 			var/mob/living/living_pull = pulledby
 			ai_controller?.force_aggro(living_pull)
-
-
-/mob/living/simple_animal/hostile/retaliate/rogue/hyena/simple_limb_hit(zone)
-	if(!zone)
-		return ""
-	switch(zone)
-		if(BODY_ZONE_PRECISE_R_EYE)
-			return "head"
-		if(BODY_ZONE_PRECISE_L_EYE)
-			return "head"
-		if(BODY_ZONE_PRECISE_NOSE)
-			return "nose"
-		if(BODY_ZONE_PRECISE_MOUTH)
-			return "mouth"
-		if(BODY_ZONE_PRECISE_SKULL)
-			return "head"
-		if(BODY_ZONE_PRECISE_EARS)
-			return "head"
-		if(BODY_ZONE_PRECISE_NECK)
-			return "neck"
-		if(BODY_ZONE_PRECISE_L_HAND)
-			return "foreleg"
-		if(BODY_ZONE_PRECISE_R_HAND)
-			return "foreleg"
-		if(BODY_ZONE_PRECISE_L_FOOT)
-			return "leg"
-		if(BODY_ZONE_PRECISE_R_FOOT)
-			return "leg"
-		if(BODY_ZONE_PRECISE_STOMACH)
-			return "stomach"
-		if(BODY_ZONE_PRECISE_GROIN)
-			return "tail"
-		if(BODY_ZONE_HEAD)
-			return "head"
-		if(BODY_ZONE_R_LEG)
-			return "leg"
-		if(BODY_ZONE_L_LEG)
-			return "leg"
-		if(BODY_ZONE_R_ARM)
-			return "foreleg"
-		if(BODY_ZONE_L_ARM)
-			return "foreleg"
-	return ..()

@@ -1,0 +1,24 @@
+/mob/living/carbon/human/species/human/northern/desert_raider
+	MAP_LABEL("DESRAID")
+	npc_archetype = /datum/npc_archetype/desert_raider/raider
+	ai_controller = /datum/ai_controller/human_npc
+	faction = list(FACTION_BANDITS)
+	threat_point = THREAT_HIGH
+	ambushable = FALSE
+	cmode = 1
+	setparrytime = 30
+	a_intent = INTENT_HELP
+	d_intent = INTENT_PARRY
+	possible_mmb_intents = list(INTENT_BITE, INTENT_JUMP, INTENT_KICK, INTENT_SPECIAL)
+	blood_toll_bucket = STATS_KILLED_HIGHWAYMEN
+
+/mob/living/carbon/human/species/human/northern/desert_raider/ambush
+	ambush_faction = "bandits"
+
+/mob/living/carbon/human/species/human/northern/desert_raider/better_gear
+	MAP_LABEL("DESRAID - VET")
+	npc_archetype = /datum/npc_archetype/desert_raider/veteran
+	threat_point = THREAT_TOUGH
+
+/mob/living/carbon/human/species/human/northern/desert_raider/better_gear/ambush
+	ambush_faction = "bandits"

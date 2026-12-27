@@ -135,6 +135,34 @@
 		/obj/item/clothing/suit/roguetown/armor/leather/heavy/coat/artifact = 1,
 	)
 
+/datum/dungeon_faction/desert_beasts
+	name = "desert beasts"
+	boss_types = list(
+		/mob/living/simple_animal/hostile/retaliate/rogue/ifrit/matriarch = 1,
+	)
+	boss_guard_types = list(
+		/mob/living/simple_animal/hostile/retaliate/rogue/ifrit = 1,
+	)
+	mook_types = list(
+		/mob/living/simple_animal/hostile/retaliate/rogue/hyena = 3,
+		/mob/living/simple_animal/hostile/retaliate/rogue/sandworm/wormling = 2,
+	)
+	guard_types = list(
+		/mob/living/simple_animal/hostile/retaliate/rogue/sandworm/stalker = 2,
+		/mob/living/simple_animal/hostile/retaliate/rogue/antlion = 2,
+		/mob/living/simple_animal/hostile/retaliate/rogue/ifrit = 1,
+	)
+	elite_types = list(
+		/mob/living/simple_animal/hostile/retaliate/rogue/sandworm/elder = 1,
+		/mob/living/simple_animal/hostile/retaliate/rogue/ifrit = 1,
+	)
+	completion_pool = list(
+		/obj/item/rogueweapon/greatsword/grenz/artifact = 1,
+		/obj/item/rogueweapon/greatsword/grenz/flamberge/paalloy/artifact = 1,
+		/obj/item/rogueweapon/mace/maul/grand/artifact = 1,
+		/obj/item/clothing/suit/roguetown/armor/plate/full/artifact = 1,
+	)
+
 /datum/dungeon_faction/deep_ones
 	name = "Deep Ones"
 	boss_types = list(

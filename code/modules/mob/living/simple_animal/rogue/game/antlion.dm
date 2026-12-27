@@ -1,4 +1,6 @@
 /mob/living/simple_animal/hostile/retaliate/rogue/antlion
+	attack_aim = MOB_AIM_LOW
+	anatomy_type = /datum/anatomy/spider
 	icon = 'icons/roguetown/mob/monster/antlion.dmi'
 	name = "antlion"
 	desc = ""
@@ -55,10 +57,10 @@
 
 /mob/living/simple_animal/hostile/retaliate/rogue/antlion/Initialize(mapload)
 	. = ..()
-	if(ai_controller)
-		AddComponent(/datum/component/ai_aggro_system)
-		AddElement(/datum/element/ai_retaliate)
-		AddElement(/datum/element/ai_flee_while_injured, 0.3, 0.5)
+	AddComponent(/datum/component/ai_aggro_system)
+	AddElement(/datum/element/ai_retaliate)
+	AddElement(/datum/element/ai_flee_while_injured, 0.3, 0.5)
+	ai_controller.set_blackboard_key(BB_BASIC_FOODS, food_typecache)
 	ADD_TRAIT(src, TRAIT_CRITICAL_RESISTANCE, TRAIT_GENERIC)
 	ADD_TRAIT(src, TRAIT_NOFALLDAMAGE2, TRAIT_GENERIC)
 	ADD_TRAIT(src, TRAIT_NOFIRE, TRAIT_GENERIC)
@@ -67,18 +69,16 @@
 	cut_overlays()
 	..()
 	if(stat != DEAD)
-		if(ssaddle)
-			var/mutable_appearance/saddlet = mutable_appearance(icon, "saddle-above", 4.3)
-			add_overlay(saddlet)
-			saddlet = mutable_appearance(icon, "saddle")
-			add_overlay(saddlet)
-		if(has_buckled_mobs())
-			var/mutable_appearance/mounted = mutable_appearance(icon, "antlion_mounted", 4.3)
-			add_overlay(mounted)
+		add_saddleicon("saddle-above", "saddle")
+		add_ridericon("antlion_mounted")
 
 /mob/living/simple_animal/hostile/retaliate/rogue/antlion/tamed()
 	..()
 	deaggroprob = 20
+	ai_controller?.set_blackboard_key(BB_BASIC_MOB_TAMED, TRUE)
+	setup_antlion_mount()
+
+/mob/living/simple_animal/hostile/retaliate/rogue/antlion/proc/setup_antlion_mount()
 	setup_mount(list(TEXT_NORTH = list(0, 9), TEXT_SOUTH = list(0, 9), TEXT_EAST = list(-1, 9), TEXT_WEST = list(-1, 9)), south_layer = OBJ_LAYER, north_layer = MOB_LAYER+0.5)
 	var/datum/component/riding/D = GetComponent(/datum/component/riding)
 	if(D)
@@ -105,62 +105,9 @@
 		ai_controller?.force_aggro(user)
 	return
 
-/mob/living/simple_animal/hostile/retaliate/rogue/antlion/eat_plants()
-	..()
-	var/obj/structure/vine/SV = locate(/obj/structure/vine) in loc
-	if(SV)
-		SV.eat(src)
-		food = max(food + 30, 100)
-
-/mob/living/simple_animal/hostile/retaliate/rogue/antlion/Life()
-	..()
-	if(stat == CONSCIOUS)
-		if(!pulledby)
-			for(var/direction in shuffle(list(1,2,4,8,5,6,9,10)))
-				var/step = get_step(src, direction)
-				if(step)
-					if(locate(/obj/structure/vine) in step || locate(/obj/structure/glowshroom) in step)
-						Move(step, get_dir(src, step))
-
-
-/mob/living/simple_animal/hostile/retaliate/rogue/antlion/simple_limb_hit(zone)
-	if(!zone)
-		return ""
-	switch(zone)
-		if(BODY_ZONE_PRECISE_R_EYE)
-			return "head"
-		if(BODY_ZONE_PRECISE_L_EYE)
-			return "head"
-		if(BODY_ZONE_PRECISE_NOSE)
-			return "snout"
-		if(BODY_ZONE_PRECISE_MOUTH)
-			return "snout"
-		if(BODY_ZONE_PRECISE_SKULL)
-			return "head"
-		if(BODY_ZONE_PRECISE_EARS)
-			return "head"
-		if(BODY_ZONE_HEAD)
-			return "head"
-		if(BODY_ZONE_CHEST)
-			return "thorax"
-		if(BODY_ZONE_PRECISE_GROIN)
-			return "abdomen"
-		if(BODY_ZONE_L_ARM)
-			return "front right leg"
-		if(BODY_ZONE_R_ARM)
-			return "front left leg"
-		if(BODY_ZONE_L_LEG)
-			return "hind right leg"
-		if(BODY_ZONE_R_LEG)
-			return "hind left leg"
-	return "thorax"
-
-/mob/living/simple_animal/hostile/retaliate/rogue/antlion/tame/saddled/Initialize()
+/mob/living/simple_animal/hostile/retaliate/rogue/antlion/tame/saddled/Initialize(mapload)
 	. = ..()
-	setup_mount(list(TEXT_NORTH = list(0, 9), TEXT_SOUTH = list(0, 9), TEXT_EAST = list(-1, 9), TEXT_WEST = list(-1, 9)), south_layer = OBJ_LAYER, north_layer = MOB_LAYER+0.5)
-	var/datum/component/riding/D = GetComponent(/datum/component/riding)
-	if(D)
-		D.riding_offsets["2"] = list(TEXT_NORTH = list(0, 1), TEXT_SOUTH = list(0, 17), TEXT_EAST = list(-9, 9), TEXT_WEST = list(7, 9))
+	setup_antlion_mount()
 	var/obj/item/natural/saddle/S = new(src)
 	ssaddle = S
 	update_icon()

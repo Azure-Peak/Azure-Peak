@@ -9,6 +9,16 @@
 	pants = /obj/item/clothing/under/roguetown/trou/leather
 	shoes = /obj/item/clothing/shoes/roguetown/boots/leather
 
+/datum/npc_loadout/armor/light/gambeson/desert_raider
+	shirt = /obj/item/clothing/suit/roguetown/shirt/undershirt
+	armor = /obj/item/clothing/suit/roguetown/armor/gambeson
+	neck = /obj/item/clothing/neck/roguetown/coif/heavypadding
+	head = /obj/item/clothing/head/roguetown/roguehood/shalal
+	gloves = /obj/item/clothing/gloves/roguetown/bandages
+	wrists = /obj/item/clothing/wrists/roguetown/bracers/jackchain
+	pants = /obj/item/clothing/under/roguetown/splintlegs
+	shoes = /obj/item/clothing/shoes/roguetown/boots/armor/iron
+
 /datum/npc_loadout/armor/light/gambeson/helmeted
 	armor = list(
 		/obj/item/clothing/suit/roguetown/armor/leather = 1,

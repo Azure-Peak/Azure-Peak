@@ -48,6 +48,20 @@
 	head = /obj/item/clothing/head/roguetown/helmet/sallet/iron/banded
 	gloves = /obj/item/clothing/gloves/roguetown/plate/iron/banded
 
+/datum/npc_loadout/armor/heavy/desert_raider
+	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy/hierophant
+	armor = list(
+		/obj/item/clothing/suit/roguetown/armor/leather/heavy/coat,
+		/obj/item/clothing/suit/roguetown/armor/brigandine/heavy,
+		/obj/item/clothing/suit/roguetown/armor/plate/scale,
+	)
+	neck = /obj/item/clothing/neck/roguetown/coif/padded
+	head = /obj/item/clothing/head/roguetown/roguehood/shalal
+	gloves = /obj/item/clothing/gloves/roguetown/plate/iron
+	wrists = /obj/item/clothing/wrists/roguetown/bracers/iron
+	pants = /obj/item/clothing/under/roguetown/chainlegs/iron
+	shoes = /obj/item/clothing/shoes/roguetown/boots/armor/iron
+
 //** BANDED IRON **//
 
 /datum/npc_loadout/armor/heavy/banded_iron

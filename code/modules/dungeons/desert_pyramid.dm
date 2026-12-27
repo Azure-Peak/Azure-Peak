@@ -16,9 +16,10 @@
 	)
 	occupying_factions = list(
 		/datum/dungeon_faction/desert_pyramid/void_drake = 40,
-		/datum/dungeon_faction/zizites = 20,
-		/datum/dungeon_faction/madmen = 20,
-		/datum/dungeon_faction/rogue_mages = 20,
+		/datum/dungeon_faction/desert_beasts = 20,
+		/datum/dungeon_faction/zizites = 15,
+		/datum/dungeon_faction/madmen = 10,
+		/datum/dungeon_faction/rogue_mages = 15,
 	)
 
 /datum/dungeon_faction/desert_pyramid/void_drake
@@ -27,7 +28,7 @@
 		/mob/living/simple_animal/hostile/retaliate/rogue/voiddragon/no_loot = 1,
 	)
 	mook_types = list(
-		/mob/living/simple_animal/hostile/retaliate/rogue/spider = 3,
+		/mob/living/simple_animal/hostile/retaliate/rogue/spider/rock = 3,
 		/mob/living/carbon/human/species/skeleton/npc/easy = 2,
 	)
 	guard_types = list(

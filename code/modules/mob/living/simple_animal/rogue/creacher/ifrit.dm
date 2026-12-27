@@ -38,6 +38,7 @@
 
 	ai_controller = /datum/ai_controller/ifrit
 	move_base_delay = MOVEMENT_DELAY_SPD_3
+	var/breath_ability = /datum/action/cooldown/spell/telegraphed_strike/dragons_breath/mob_ability/ifrit
 
 /mob/living/simple_animal/hostile/retaliate/rogue/ifrit/get_sound(input)
 	switch(input)
@@ -48,18 +49,17 @@
 		if("death")
 			return pick('sound/magic/charging_fire.ogg')
 
-/datum/intent/simple/bite/frit
-	clickcd = WOLF_ATTACK_SPEED
-
 /mob/living/simple_animal/hostile/retaliate/rogue/ifrit/Initialize(mapload)
 	. = ..()
 	AddComponent(/datum/component/ai_aggro_system)
-	var/datum/action/cooldown/mob_cooldown/fire_breath/cone/ifrit/fire = new(src)
-	fire.Grant(src)
+	if(breath_ability)
+		var/datum/action/cooldown/spell/telegraphed_strike/breath = new breath_ability(src)
+		breath.Grant(src)
 	ADD_TRAIT(src, TRAIT_BLOODLOSS_IMMUNE, TRAIT_GENERIC)
 	ADD_TRAIT(src, TRAIT_NOFIRE, TRAIT_GENERIC)
 
 /mob/living/simple_animal/hostile/retaliate/rogue/ifrit/matriarch
+	threat_point = THREAT_LEGENDARY
 	icon = 'icons/roguetown/mob/monster/ifritmatriarch.dmi'
 	health = 6000
 	maxHealth = 6000
@@ -68,22 +68,18 @@
 	icon_living = "ifrit_queen"
 	icon_dead = "ifrit_queen_dead"
 	base_intents = list(/datum/intent/unarmed/dragonclaw)
-	ranged_cooldown_time = 20 SECONDS
-	var/datum/action/cooldown/mob_cooldown/fire_breath/cone/ifrit/fire_breath
-	var/datum/action/cooldown/mob_cooldown/fire_breath/mass_fire/firewheel
 	pixel_x = -32
 	STACON = 20
 	STASTR = 20
 	STASPD = 13
+	breath_ability = /datum/action/cooldown/spell/telegraphed_strike/dragons_breath/mob_ability/ifrit/matriarch
+	var/wheel_ability = /datum/action/cooldown/spell/telegraphed_strike/dragons_breath/mob_ability/fire_wheel
 
 /mob/living/simple_animal/hostile/retaliate/rogue/ifrit/matriarch/Initialize(mapload)
 	. = ..()
-	fire_breath = new(src)
-	fire_breath.Grant(src)
-
-	firewheel = new(src)
-	firewheel.Grant(src)
-
+	if(wheel_ability)
+		var/datum/action/cooldown/spell/telegraphed_strike/wheel = new wheel_ability(src)
+		wheel.Grant(src)
 	ADD_TRAIT(src, TRAIT_NOMOOD, TRAIT_GENERIC)
 	ADD_TRAIT(src, TRAIT_INFINITE_STAMINA, TRAIT_GENERIC)
 	ADD_TRAIT(src, TRAIT_NOHUNGER, TRAIT_GENERIC)
@@ -100,12 +96,3 @@
 	ADD_TRAIT(src, TRAIT_NOFALLDAMAGE1, TRAIT_GENERIC)
 	ADD_TRAIT(src, TRAIT_BREADY, TRAIT_GENERIC)
 	src.adjust_skillrank(/datum/skill/combat/unarmed, 5, TRUE)
-
-/mob/living/simple_animal/hostile/retaliate/rogue/ifrit/matriarch/Destroy()
-	if(fire_breath)
-		fire_breath.Remove(src)
-		QDEL_NULL(fire_breath)
-	if(firewheel)
-		firewheel.Remove(src)
-		QDEL_NULL(firewheel)
-	return ..()
