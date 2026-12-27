@@ -393,3 +393,67 @@
 		/obj/item/natural/ash = 3,
 		/obj/item/storage/roguebag = 1
 	)
+
+// Ruina recipes: original ingredients, buff potions swapped for loversruin, we use miracle skill to gate those
+
+/datum/crafting_recipe/roguetown/alchemy/ruina
+	abstract_type = /datum/crafting_recipe/roguetown/alchemy/ruina
+	category = "Table"
+	required_trait = TRAIT_CRACKHEAD
+	skillcraft = /datum/skill/magic/holy // we use miracle skill instead, to prevent devotee from being too strong
+
+/datum/crafting_recipe/roguetown/alchemy/ruina/ozium
+	name = "ozium (ruina)"
+	result = list(/obj/item/reagent_containers/powder/ozium)
+	reqs = list(/obj/item/natural/ash = 2, /datum/reagent/berrypoison = 2, /obj/item/reagent_containers/food/snacks/grown/rogue/swampweeddry = 1)
+	craftdiff = 1
+
+/datum/crafting_recipe/roguetown/alchemy/ruina/moondust
+	name = "moondust (ruina)"
+	result = list(/obj/item/reagent_containers/powder/moondust)
+	reqs = list(/obj/item/natural/ash = 2, /obj/item/reagent_containers/food/snacks/grown/rogue/pipeweeddry = 1, /datum/reagent/berrypoison = 2)
+	craftdiff = 1
+
+/datum/crafting_recipe/roguetown/alchemy/ruina/moondust_purest
+	name = "purified moondust (ruina)"
+	result = list(/obj/item/reagent_containers/powder/moondust_purest)
+	reqs = list(/obj/item/reagent_containers/powder/moondust = 1, /datum/reagent/consumable/ethanol/loversruin = 30)
+	craftdiff = 2
+
+/datum/crafting_recipe/roguetown/alchemy/ruina/spice_compost
+	name = "spice (compost) (ruina)"
+	result = list(/obj/item/reagent_containers/powder/spice)
+	reqs = list(/obj/item/natural/ash = 2, /obj/item/compost = 2, /datum/reagent/berrypoison = 2)
+	craftdiff = 1
+
+/datum/crafting_recipe/roguetown/alchemy/ruina/spice_poo
+	name = "spice (nightsoil) (ruina)"
+	result = list(/obj/item/reagent_containers/powder/spice)
+	reqs = list(/obj/item/natural/ash = 2, /obj/item/natural/poo = 1, /datum/reagent/berrypoison = 2)
+	craftdiff = 1
+
+/datum/crafting_recipe/roguetown/alchemy/ruina/herozium
+	name = "herozium (ruina)"
+	result = list(/obj/item/reagent_containers/powder/herozium)
+	reqs = list(/obj/item/reagent_containers/powder/ozium = 1, /datum/reagent/consumable/ethanol/loversruin = 15, /obj/item/natural/ash = 2)
+	craftdiff = 3
+
+/datum/crafting_recipe/roguetown/alchemy/ruina/starsugar
+	name = "starsugar (ruina)"
+	result = list(/obj/item/reagent_containers/powder/starsugar)
+	reqs = list(/obj/item/alch/solardust = 1, /obj/item/alch/salvia = 1, /datum/reagent/consumable/ethanol/loversruin = 15, /obj/item/alch/sleep_powder = 1)
+	craftdiff = 2
+
+/datum/crafting_recipe/roguetown/alchemy/ruina/skysugarbase
+	name = "panacea of skysugar (ruina)"
+	result = list(/obj/item/reagent_containers/food/snacks/skysugarbase)
+	reqs = list(/obj/item/reagent_containers/food/snacks/rogue/raisins/blackberry = 1, /obj/item/reagent_containers/lux_impure = 1, /obj/item/reagent_containers/powder/starsugar = 1)
+	craftdiff = 5 // only if you are a devotee heretic, ser
+
+/datum/crafting_recipe/roguetown/alchemy/ruina/skysugar
+	name = "skysugar powder (x3) (ruina)"
+	result = list(/obj/item/reagent_containers/powder/starsugar/skysugar,
+					/obj/item/reagent_containers/powder/starsugar/skysugar,
+					/obj/item/reagent_containers/powder/starsugar/skysugar)
+	reqs = list(/obj/item/reagent_containers/food/snacks/skysugarslab = 1)
+	craftdiff = 5 // only if you are a devotee heretic, ser
