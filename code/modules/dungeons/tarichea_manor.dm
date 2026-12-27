@@ -3,9 +3,15 @@
 	threat_region = THREAT_REGION_MOUNT_DECAP
 	major = TRUE
 	area_types = list(/area/rogue/under/cave/taricheamanor)
-	clear_value = DUNGEON_CLEAR_VALUE_TARICHEA_MANOR
-	boss_guards = DUNGEON_FIGHT_GUARDS_TARICHEA_MANOR
-	ghost_boss_guards = DUNGEON_FIGHT_GHOST_GUARDS_TARICHEA_MANOR
+	clear_value = TARICHEA_MANOR_CLEAR_VALUE
+	boss_guards = TARICHEA_MANOR_BOSS_GUARDS
+	ghost_boss_guards = TARICHEA_MANOR_GHOST_BOSS_GUARDS
+	lever_rooms = TARICHEA_MANOR_LEVER_ROOMS
+	lever_room_loot = TARICHEA_MANOR_LEVER_ROOM_LOOT
+	lever_room_guards = TARICHEA_MANOR_LEVER_ROOM_GUARDS
+	stash_rooms = TARICHEA_MANOR_STASH_ROOMS
+	stash_room_loot = TARICHEA_MANOR_STASH_ROOM_LOOT
+	stash_room_guards = TARICHEA_MANOR_STASH_ROOM_GUARDS
 	occupying_factions = list(
 		/datum/dungeon_faction/tarichea_manor/deadites = 1,
 	)

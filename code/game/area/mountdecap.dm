@@ -216,7 +216,7 @@
 
 /area/rogue/under/cave/taricheamanor
 	name = "Tarichean Manor"
-	loot_budget = LOOT_BUDGET_TARICHEA_MANOR
+	loot_budget = TARICHEA_MANOR_LOOSE_LOOT
 	ceiling_protected = TRUE
 	icon_state = "under"
 	first_time_text = "TARICHEAN MANOR"

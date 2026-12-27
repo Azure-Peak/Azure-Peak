@@ -58,7 +58,7 @@
 
 /area/rogue/under/cave/orc_stronghold
 	name = "Orc Stronghold"
-	loot_budget = LOOT_BUDGET_ORC_STRONGHOLD
+	loot_budget = ORC_STRONGHOLD_LOOSE_LOOT
 	icon_state = "under"
 	first_time_text = "ORC STRONGHOLD"
 	droning_sound = 'sound/music/area/dungeon.ogg'
