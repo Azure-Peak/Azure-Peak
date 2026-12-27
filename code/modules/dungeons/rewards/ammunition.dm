@@ -9,13 +9,13 @@
 
 /obj/item/quiver/mechanized/bow/artifact/goblin_king
 	name = "rain of the goblin king"
-	desc = "An artificer must've been kidnapped to create this mechanical quiver of exceptional craftsmanship that create conjured arrow. It is also of questionable taste, because it makes conjured stone arrows."
+	desc = "An artificer must've been kidnapped to create this mechanical quiver of exceptional craftsmanship that creates conjured arrows. It is also of questionable taste, because it makes conjured stone arrows."
 	endless_ammo_type = /obj/item/ammo_casing/caseless/rogue/arrow/stone/conjured
 	endless_ammo_conjured = TRUE
 
 /obj/item/quiver/mechanized/bow/artifact/plenty
 	name = "quiver of plenty"
-	desc = "A mechanical quiver that produce an endless stream of conjured broadhead arrows."
+	desc = "A mechanical quiver that produces an endless stream of conjured broadhead arrows."
 	endless_ammo_type = /obj/item/ammo_casing/caseless/rogue/arrow/iron/conjured
 	endless_ammo_conjured = TRUE
 
@@ -52,7 +52,7 @@
 
 /obj/item/twstrap/bombstrap/artifact/pyromaniac
 	name = "bandolier of the pyromaniac"
-	desc = "For the maniac who believes the world will be reborne in Astrata's fire."
+	desc = "For the maniac who believes the world will be reborn in Astrata's fire."
 	storable_types = list(/obj/item/explosive/fused/bottle)
 	grown_type = /obj/item/explosive/fused/bottle
 	glow_color = ARTIFACT_GLOW_RED
@@ -66,7 +66,7 @@
 
 /obj/item/quiver/bolt/artifact
 	name = "pouch of fire bolts"
-	desc = "A pouch of regenerating fire bolts for crossbowmen who really wants to lay on the hurt."
+	desc = "A pouch of regenerating fire bolts for crossbowmen who really want to lay on the hurt."
 	max_storage = FIRE_BOLT_POUCH_MAX
 	allowed_ammo_type = /obj/item/ammo_casing/caseless/rogue/bolt/pyro
 	smeltresult = null

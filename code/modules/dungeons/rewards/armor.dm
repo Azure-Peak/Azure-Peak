@@ -1,6 +1,5 @@
 /obj/item/clothing/head/roguetown/helmet/bascinet/atgervi/gronn/artifact
 	name = "helm of the warchief"
-	desc = "A skull-faced helmet that looks more reinforced than usual."
 	max_integrity = ARMOR_INT_HELMET_HEAVY_STEEL
 	smeltresult = null
 	sellprice = ARTIFACT_SELLPRICE
@@ -11,7 +10,6 @@
 
 /obj/item/clothing/suit/roguetown/armor/plate/full/bronze/artifact
 	name = "legionnaire's mantle"
-	desc = "The warrior of Tarichea shall never fall."
 	max_integrity = ARMOR_INT_CHEST_PLATE_BRONZE + 200
 	smeltresult = null
 	sellprice = ARTIFACT_SELLPRICE

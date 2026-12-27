@@ -43,7 +43,7 @@
 
 /obj/item/enchantmentscroll/dungeon/dendor
 	name = "tincture of Dendor's Blessings"
-	desc = "A tincture sure to make you strive in Dendor's favorite environment - the terrorbogge!"
+	desc = "A tincture sure to make you thrive in Dendor's favorite environment - the terrorbogge!"
 	component = /datum/magic_item/dungeon/dendor
 	enchantable_types = list(/obj/item/clothing)
 	enchanted_suffix = "Dendor's Blessings"

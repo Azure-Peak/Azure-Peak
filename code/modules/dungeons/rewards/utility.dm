@@ -437,7 +437,7 @@
 
 /obj/item/reagent_containers/food/snacks/artifact/second_cake
 	name = "second cake"
-	desc = "You cannot slice it. And it seems to goes on endlessly."
+	desc = "You cannot slice it. And it seems to go on endlessly."
 	icon = 'modular/Neu_Food/icons/cooked/cooked_cakes.dmi'
 	icon_state = "frostedcake"
 	dish_type = DISH_PASTRY|DISH_DAIRY|DISH_EGG|DISH_SWEET

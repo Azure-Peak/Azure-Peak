@@ -241,6 +241,7 @@
 		))
 	data["hoard_log"] = hoard_entries
 	if(can_see_contraband)
+		data["smuggler_market"] = SSmerchant_trade.build_bm_market_data()
 		data["smuggling_orders"] = SSBMtreasury.build_smuggling_order_rows()
 		data["smuggling_deliveries"] = SSBMtreasury.get_smuggling_deliveries_today()
 		data["smuggling_quiet_orders"] = SMUGGLING_QUIET_ORDERS_PER_DAY

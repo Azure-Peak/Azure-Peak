@@ -1,6 +1,7 @@
 import type { BooleanLike } from 'tgui-core/react';
 
 import type { SmugglingOrder } from '../common/SmugglingOrders';
+import type { MarketData } from '../Noticeboard/types';
 
 export type VendingPack = {
   ref: string;
@@ -44,6 +45,7 @@ export type BrassfaceData = {
   total_matches: number;
   packs: VendingPack[];
   hoard_log: HoardEntry[];
+  smuggler_market?: MarketData;
   smuggling_orders?: SmugglingOrder[];
   smuggling_deliveries?: number;
   smuggling_quiet_orders?: number;
