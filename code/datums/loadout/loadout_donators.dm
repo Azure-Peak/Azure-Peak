@@ -1022,7 +1022,7 @@
 /datum/loadout_item/donator/kadedruid
 	name = "Donator kit - Cropped Druid Armor"
 	path = /obj/item/enchantingkit/kadedruid
-	ckeywhitelist = list("shiroseschnee")
+	ckeywhitelist = list("shiroseschnee, limetease")
 
 /datum/loadout_item/donator/longest_night
 	name = "Donator Item - Longest Night Cloak"
