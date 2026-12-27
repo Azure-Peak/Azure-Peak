@@ -270,7 +270,9 @@
 	result_item = null
 	custom_name = TRUE
 
+// Visually look skimpier for coverage, so making them reject artifacts for now.
 /obj/item/enchantingkit/triumph_transmutekit_armorkinis
+	reject_artifacts = TRUE
 	name = "'Armorkini' transmutation elixir"
 	desc = "A small container of special morphing dust, perfect to make a specific item. It can be used to turn a set of Hide Armor, Leather Armor, Studded Leather Armor, Haubergeon, or Plate Armor into their corseted equivalents."
 	target_items = list(
