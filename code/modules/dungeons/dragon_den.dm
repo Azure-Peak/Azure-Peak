@@ -28,8 +28,8 @@
 		/obj/effect/spawner/lootdrop/valuable_clutter_spawner = 1,
 	)
 	completion_pool = list(
-		/obj/item/clothing/suit/roguetown/armor/leather/heavy/coat/drakkynhide = 1,
-		/obj/item/clothing/suit/roguetown/armor/plate/full/siegebow_proofed = 1,
-		/obj/item/rogueweapon/greatsword/grenz/champion = 1,
-		/obj/item/rogueweapon/mace/maul/grand/siege_hammer = 1,
+		/obj/item/clothing/suit/roguetown/armor/leather/heavy/coat/artifact = 1,
+		/obj/item/clothing/suit/roguetown/armor/plate/full/artifact = 1,
+		/obj/item/rogueweapon/greatsword/grenz/artifact = 1,
+		/obj/item/rogueweapon/mace/maul/grand/artifact = 1,
 	)

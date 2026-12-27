@@ -74,27 +74,27 @@
 	. = ..()
 	AddComponent(/datum/component/artifact)
 
-/obj/item/reagent_containers/glass/bucket/holding
+/obj/item/reagent_containers/glass/bucket/artifact
 	name = "bucket of holding"
 	desc = "It's like a normal bucket, but when you look inside, its bottom seems to go on forever."
 	volume = HOLDING_BUCKET_VOLUME
 	smeltresult = null
 	sellprice = ARTIFACT_SELLPRICE
 
-/obj/item/reagent_containers/glass/bucket/holding/ComponentInitialize()
+/obj/item/reagent_containers/glass/bucket/artifact/ComponentInitialize()
 	. = ..()
 	AddComponent(/datum/component/artifact, ARTIFACT_GLOW_PURPLE)
 
-/obj/item/fishing/bait/endless
+/obj/item/fishing/bait/artifact
 	name = "bait of endless renewal"
 	desc = "A highly palatable dough that seems to never deplete despite being eaten by a fish. Fishes have been observed to chew endlessly on it without seemingly gaining anything."
 	sellprice = ARTIFACT_SELLPRICE
 
-/obj/item/fishing/bait/endless/ComponentInitialize()
+/obj/item/fishing/bait/artifact/ComponentInitialize()
 	. = ..()
 	AddComponent(/datum/component/artifact)
 
-/obj/structure/haybale/abundance
+/obj/structure/haybale/artifact
 	name = "haybale of ever abundance"
 	desc = "When the leylines ripped open in Tarichea, it is said that a certain bale of hay was connected to the realm of abundance, or as some scholars say, the realm of hay. These magickal, glowing haybales are widely sought after."
 	resistance_flags = INDESTRUCTIBLE
@@ -103,11 +103,11 @@
 	infinite_feed = TRUE
 	sellprice = ARTIFACT_SELLPRICE
 
-/obj/structure/haybale/abundance/ComponentInitialize()
+/obj/structure/haybale/artifact/ComponentInitialize()
 	. = ..()
 	AddComponent(/datum/component/artifact)
 
-/obj/item/fishingrod/alwyn
+/obj/item/fishingrod/artifact
 	name = "fishing rod of Alwyn"
 	desc = "Said to be owned by Alwyn the Hermit and blessed after his death, this fishing rod will catch any and all fishes. It is said he has caught sixteen salmon in a single hour with this, and of course, being the devout he is, cooked and served them all on the spot to his entourage."
 	icon_state = "blacksteelrod"
@@ -120,21 +120,21 @@
 	starting_hook = /obj/item/fishing/hook/iron
 	sellprice = ARTIFACT_SELLPRICE
 
-/obj/item/fishingrod/alwyn/ComponentInitialize()
+/obj/item/fishingrod/artifact/ComponentInitialize()
 	. = ..()
 	AddComponent(/datum/component/artifact)
 
-/obj/item/cooking/pan/blacksteel/holding
+/obj/item/cooking/pan/blacksteel/artifact
 	name = "blacksteel frying pan of holding"
 	desc = "A great frying pan that can hold more than the usual amount of goods."
 	storage_type = /datum/component/storage/concrete/grid/food/cooking/pan/holding
 	sellprice = ARTIFACT_SELLPRICE
 
-/obj/item/cooking/pan/blacksteel/holding/ComponentInitialize()
+/obj/item/cooking/pan/blacksteel/artifact/ComponentInitialize()
 	. = ..()
 	AddComponent(/datum/component/artifact)
 
-/obj/item/needle/infinity
+/obj/item/needle/artifact
 	name = "needle of infinity"
 	desc = "A magically blessed needle said to never run out of thread, and sew armor just as fast."
 	infinite = TRUE
@@ -142,11 +142,11 @@
 	smeltresult = null
 	sellprice = ARTIFACT_SELLPRICE
 
-/obj/item/needle/infinity/ComponentInitialize()
+/obj/item/needle/artifact/ComponentInitialize()
 	. = ..()
 	AddComponent(/datum/component/artifact)
 
-/obj/item/rogueweapon/hammer/steel/malum
+/obj/item/rogueweapon/hammer/steel/artifact
 	name = "hammer of Malum"
 	desc = "A glowing hammer that repairs twice as fast and makes masterwork gears easily. Said to be blessed by Malum himself and never tires the smith. Work, work until the dae you die, until your work is perfect, and work some more!"
 	quality = MALUM_HAMMER_QUALITY
@@ -155,61 +155,61 @@
 	smeltresult = null
 	sellprice = ARTIFACT_SELLPRICE
 
-/obj/item/rogueweapon/hammer/steel/malum/ComponentInitialize()
+/obj/item/rogueweapon/hammer/steel/artifact/ComponentInitialize()
 	. = ..()
 	AddComponent(/datum/component/artifact)
 
-/obj/item/reagent_containers/glass/bottle/waterskin/everflowing
+/obj/item/reagent_containers/glass/bottle/waterskin/artifact
 	name = "waterskin of everflowing abundance"
 	desc = "A waterskin that can only hold water, but holds an infinite amount of clean water."
 	list_reagents = list(/datum/reagent/water = 75)
 	sellprice = ARTIFACT_SELLPRICE
 
-/obj/item/reagent_containers/glass/bottle/waterskin/everflowing/ComponentInitialize()
+/obj/item/reagent_containers/glass/bottle/waterskin/artifact/ComponentInitialize()
 	. = ..()
 	AddComponent(/datum/component/artifact)
 
-/obj/item/reagent_containers/glass/bottle/waterskin/everflowing/on_reagent_change(changetype)
+/obj/item/reagent_containers/glass/bottle/waterskin/artifact/on_reagent_change(changetype)
 	. = ..()
 	if(reagents.total_volume < volume || length(reagents.reagent_list) > 1)
 		addtimer(CALLBACK(src, PROC_REF(refill)), 1, TIMER_UNIQUE)
 
-/obj/item/reagent_containers/glass/bottle/waterskin/everflowing/proc/refill()
+/obj/item/reagent_containers/glass/bottle/waterskin/artifact/proc/refill()
 	for(var/datum/reagent/contained as anything in reagents.reagent_list.Copy())
 		if(contained.type != /datum/reagent/water)
 			reagents.del_reagent(contained.type)
 	if(reagents.total_volume < volume)
 		reagents.add_reagent(/datum/reagent/water, volume - reagents.total_volume)
 
-/obj/item/reagent_containers/glass/bottle/waterskin/bound/first_warden
+/obj/item/reagent_containers/glass/bottle/waterskin/bound/artifact/first_warden
 	name = "waterskin of the first warden"
 	desc = "A waterskin said to be blessed and enchanted for the first warden of Azuria, Elanthil of Rosawood, who was later ennobled as a knight and then disappeared on a ship to Etrusca shortly after. This waterskin must be bound to an owner, can only be sipped from by said owner, and contains an infinite mixture of water, lumpy etruccino, and tea."
 	list_reagents = list(/datum/reagent/water = 25, /datum/reagent/consumable/caffeine/coffee/cheese = 25, /datum/reagent/consumable/caffeine/tea = 25)
 	owner_only = TRUE
 	sellprice = ARTIFACT_SELLPRICE
 
-/obj/item/reagent_containers/glass/bottle/waterskin/bound/first_warden/ComponentInitialize()
+/obj/item/reagent_containers/glass/bottle/waterskin/bound/artifact/first_warden/ComponentInitialize()
 	. = ..()
 	AddComponent(/datum/component/artifact, ARTIFACT_GLOW_RED)
 
-/obj/item/reagent_containers/glass/bottle/waterskin/bound/drunkard
+/obj/item/reagent_containers/glass/bottle/waterskin/bound/artifact/drunkard
 	name = "waterskin of the drunkard"
 	desc = "Its content tastes like beer-flavored piss. But it is good piss."
 	list_reagents = list(/datum/reagent/consumable/ethanol/beer = 75)
 	sellprice = ARTIFACT_SELLPRICE
 
-/obj/item/reagent_containers/glass/bottle/waterskin/bound/drunkard/ComponentInitialize()
+/obj/item/reagent_containers/glass/bottle/waterskin/bound/artifact/drunkard/ComponentInitialize()
 	. = ..()
 	AddComponent(/datum/component/artifact, ARTIFACT_GLOW_YELLOW)
 
-/obj/item/reagent_containers/glass/bottle/waterskin/bound/tea_master
+/obj/item/reagent_containers/glass/bottle/waterskin/bound/artifact/tea_master
 	name = "waterskin of tea master"
 	desc = "Said to be left here by a Lingyuese or Kazengunese tea master. It produces an infinite amount of high quality tea, but can only be sipped from by its owner, such are its jealous runes!"
 	list_reagents = list(/datum/reagent/consumable/caffeine/tea = 75)
 	owner_only = TRUE
 	sellprice = ARTIFACT_SELLPRICE
 
-/obj/item/reagent_containers/glass/bottle/waterskin/bound/tea_master/ComponentInitialize()
+/obj/item/reagent_containers/glass/bottle/waterskin/bound/artifact/tea_master/ComponentInitialize()
 	. = ..()
 	AddComponent(/datum/component/artifact, ARTIFACT_GLOW_GREEN)
 
@@ -259,72 +259,69 @@
 		var/mob/living/goblin = new goblin_type(spawn_turfs[(i - 1) % length(spawn_turfs) + 1])
 		goblin.mark_contract_spawned()
 
-/obj/item/clothing/mask/cigarette/rollie/zigar/infinite
+/obj/item/clothing/mask/cigarette/rollie/zigar/artifact
 	name = "infinite zigar"
 	sellprice = ARTIFACT_SELLPRICE
 
-/obj/item/clothing/mask/cigarette/rollie/zigar/infinite/ComponentInitialize()
+/obj/item/clothing/mask/cigarette/rollie/zigar/artifact/ComponentInitialize()
 	. = ..()
 	AddComponent(/datum/component/artifact)
 
-/obj/item/clothing/mask/cigarette/rollie/zigar/infinite/process()
+/obj/item/clothing/mask/cigarette/rollie/zigar/artifact/process()
 	smoketime = initial(smoketime)
 	if(reagents.total_volume < reagents.maximum_volume)
 		reagents.clear_reagents()
 		reagents.add_reagent_list(list_reagents)
 	return ..()
 
-/obj/item/clothing/mask/cigarette/rollie/zigar/infinite/attack_self(mob/user)
+/obj/item/clothing/mask/cigarette/rollie/zigar/artifact/attack_self(mob/user)
 	if(lit)
 		extinguish()
 		return
 	return ..()
 
-/obj/item/quiver/mechanized/bow/goblin_king
-	name = "rain of the goblin king"
-	endless_ammo_type = /obj/item/ammo_casing/caseless/rogue/arrow/stone
+/obj/item/quiver/mechanized/bow/artifact
+	abstract_type = /obj/item/quiver/mechanized/bow/artifact
 	smeltresult = null
 	sellprice = ARTIFACT_SELLPRICE
 
-/obj/item/quiver/mechanized/bow/goblin_king/ComponentInitialize()
+/obj/item/quiver/mechanized/bow/artifact/ComponentInitialize()
 	. = ..()
 	AddComponent(/datum/component/artifact)
 
-/obj/item/quiver/mechanized/bow/plenty
+/obj/item/quiver/mechanized/bow/artifact/goblin_king
+	name = "rain of the goblin king"
+	endless_ammo_type = /obj/item/ammo_casing/caseless/rogue/arrow/stone
+
+/obj/item/quiver/mechanized/bow/artifact/plenty
 	name = "quiver of plenty"
 	endless_ammo_type = /obj/item/ammo_casing/caseless/rogue/arrow/iron/conjured
 	endless_ammo_conjured = TRUE
-	smeltresult = null
-	sellprice = ARTIFACT_SELLPRICE
 
-/obj/item/quiver/mechanized/bow/plenty/ComponentInitialize()
-	. = ..()
-	AddComponent(/datum/component/artifact)
-
-/obj/item/quiver/sling/enlarged_pebbles
+/obj/item/quiver/sling/artifact
 	name = "bag of enlarged pebbles"
 	endless_ammo_type = /obj/item/ammo_casing/caseless/rogue/sling_bullet/heavy_sling_bullet/conjured
 	endless_ammo_conjured = TRUE
 	sellprice = ARTIFACT_SELLPRICE
 
-/obj/item/quiver/sling/enlarged_pebbles/ComponentInitialize()
+/obj/item/quiver/sling/artifact/ComponentInitialize()
 	. = ..()
 	AddComponent(/datum/component/artifact)
 
-/obj/item/storage/backpack/rogue/backpack/loot_gobblen
+/obj/item/storage/backpack/rogue/backpack/artifact
 	name = "backpack of the loot gobblen"
 	component_type = /datum/component/storage/concrete/roguetown/backpack/loot
 	sellprice = ARTIFACT_SELLPRICE
 
-/obj/item/storage/backpack/rogue/backpack/loot_gobblen/ComponentInitialize()
+/obj/item/storage/backpack/rogue/backpack/artifact/ComponentInitialize()
 	. = ..()
 	AddComponent(/datum/component/artifact)
 
-/obj/item/storage/backpack/rogue/satchel/loot_gobblen
+/obj/item/storage/backpack/rogue/satchel/artifact
 	name = "satchel of the loot gobblen"
 	component_type = /datum/component/storage/concrete/roguetown/satchel/loot
 	sellprice = ARTIFACT_SELLPRICE
 
-/obj/item/storage/backpack/rogue/satchel/loot_gobblen/ComponentInitialize()
+/obj/item/storage/backpack/rogue/satchel/artifact/ComponentInitialize()
 	. = ..()
 	AddComponent(/datum/component/artifact)

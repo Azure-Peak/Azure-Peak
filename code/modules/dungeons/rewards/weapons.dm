@@ -107,41 +107,41 @@
 	. = ..()
 	AddComponent(/datum/component/artifact, extra_desc = "Perfectly suited for heaving a man in half.")
 
-/obj/item/ammo_casing/caseless/rogue/javelin/steel/returning
+/obj/item/ammo_casing/caseless/rogue/javelin/steel/artifact
 	name = "javelin of return"
 	desc = "A steel javelin that is enchanted to return to the thrower after being thrown."
 	max_integrity = 300
 	sellprice = ARTIFACT_SELLPRICE
 
-/obj/item/ammo_casing/caseless/rogue/javelin/steel/returning/ComponentInitialize()
+/obj/item/ammo_casing/caseless/rogue/javelin/steel/artifact/ComponentInitialize()
 	. = ..()
 	AddComponent(/datum/component/artifact)
 	AddComponent(/datum/component/returning_weapon)
 
-/obj/item/rogueweapon/huntingknife/throwingknife/steel/returning
+/obj/item/rogueweapon/huntingknife/throwingknife/steel/artifact
 	name = "tossblade of return"
 	desc = "A steel tossblade that is enchanted to return to the thrower after being thrown."
 	max_integrity = 300
 	sellprice = ARTIFACT_SELLPRICE
 
-/obj/item/rogueweapon/huntingknife/throwingknife/steel/returning/ComponentInitialize()
+/obj/item/rogueweapon/huntingknife/throwingknife/steel/artifact/ComponentInitialize()
 	. = ..()
 	AddComponent(/datum/component/artifact)
 	AddComponent(/datum/component/returning_weapon)
 
-/obj/item/rogueweapon/stoneaxe/hurlbat/returning
+/obj/item/rogueweapon/stoneaxe/hurlbat/artifact
 	name = "hurlbat of return"
 	desc = "A steel hurlbat that is enchanted to return to the thrower after being thrown."
 	max_integrity = 300
 	smeltresult = null
 	sellprice = ARTIFACT_SELLPRICE
 
-/obj/item/rogueweapon/stoneaxe/hurlbat/returning/ComponentInitialize()
+/obj/item/rogueweapon/stoneaxe/hurlbat/artifact/ComponentInitialize()
 	. = ..()
 	AddComponent(/datum/component/artifact)
 	AddComponent(/datum/component/returning_weapon)
 
-/obj/item/rogueweapon/mace/goden/steel/boulder
+/obj/item/rogueweapon/mace/goden/steel/artifact
 	name = "boulder of the Berserker"
 	desc = "SMASH."
 	icon = 'icons/roguetown/items/natural.dmi'
@@ -159,11 +159,11 @@
 	smeltresult = null
 	sellprice = ARTIFACT_SELLPRICE
 
-/obj/item/rogueweapon/mace/goden/steel/boulder/ComponentInitialize()
+/obj/item/rogueweapon/mace/goden/steel/artifact/ComponentInitialize()
 	. = ..()
 	AddComponent(/datum/component/artifact)
 
-/obj/item/rogueweapon/mace/goden/steel/boulder/getonmobprop(tag)
+/obj/item/rogueweapon/mace/goden/steel/artifact/getonmobprop(tag)
 	. = ..()
 	if(tag)
 		switch(tag)
@@ -172,7 +172,7 @@
 			if("wielded")
 				return list("shrink" = BOULDER_MACE_SCALE,"sx" = 0,"sy" = -2,"nx" = 0,"ny" = -2,"wx" = -7,"wy" = -2,"ex" = 7,"ey" = -2,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 1,"nturn" = 0,"sturn" = 0,"wturn" = 0,"eturn" = 0,"nflip" = 0,"sflip" = 0,"wflip" = 0,"eflip" = 0)
 
-/obj/item/rogueweapon/mace/maul/grand/siege_hammer
+/obj/item/rogueweapon/mace/maul/grand/artifact
 	name = "Festungsmauerzertrümmerungshammer"
 	desc = "It means fortress wall-breaking hammer in Grenzelhoftian. And is obviously a serious and usable name."
 	force_wielded = 35
@@ -182,11 +182,11 @@
 	smeltresult = null
 	sellprice = ARTIFACT_SELLPRICE
 
-/obj/item/rogueweapon/mace/maul/grand/siege_hammer/ComponentInitialize()
+/obj/item/rogueweapon/mace/maul/grand/artifact/ComponentInitialize()
 	. = ..()
 	AddComponent(/datum/component/artifact)
 
-/obj/item/rogueweapon/stoneaxe/battle/hornwulf/aspirant
+/obj/item/rogueweapon/stoneaxe/battle/hornwulf/artifact
 	name = "axe of the Aspirant"
 	desc = "A vicious, two-handed long axe for those who aspires to kill their way to divinity."
 	force = 20 + ARTIFACT_1H_FORCE
@@ -196,11 +196,11 @@
 	smeltresult = null
 	sellprice = ARTIFACT_SELLPRICE
 
-/obj/item/rogueweapon/stoneaxe/battle/hornwulf/aspirant/ComponentInitialize()
+/obj/item/rogueweapon/stoneaxe/battle/hornwulf/artifact/ComponentInitialize()
 	. = ..()
 	AddComponent(/datum/component/artifact)
 
-/obj/item/rogueweapon/woodstaff/implement/grand/melee_magi
+/obj/item/rogueweapon/woodstaff/implement/grand/artifact
 	name = "grand staff of the melee magi"
 	desc = "A reinforced grand staff that is able to hit someone from two paces away."
 	base_implement_name = null
@@ -209,37 +209,34 @@
 	smeltresult = null
 	sellprice = ARTIFACT_SELLPRICE
 
-/obj/item/rogueweapon/woodstaff/implement/grand/melee_magi/ComponentInitialize()
+/obj/item/rogueweapon/woodstaff/implement/grand/artifact/ComponentInitialize()
 	. = ..()
 	AddComponent(/datum/component/artifact, ARTIFACT_GLOW_PURPLE)
 
-/obj/item/rogueweapon/sword/long/kriegmesser/gross
+/obj/item/rogueweapon/sword/long/kriegmesser/artifact
+	abstract_type = /obj/item/rogueweapon/sword/long/kriegmesser/artifact
+	smeltresult = null
+	sellprice = ARTIFACT_SELLPRICE
+
+/obj/item/rogueweapon/sword/long/kriegmesser/artifact/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/artifact)
+
+/obj/item/rogueweapon/sword/long/kriegmesser/artifact/great
 	name = "Großkriegmesser"
 	desc = "All Grenzelhoftians know that simply by prefixing your kriegmesser with the word 'Great', can one achieve greatness by heaving your enemy in half!"
 	force = 25 + ARTIFACT_1H_FORCE
 	force_wielded = 30 + ARTIFACT_2H_FORCE
 	max_blade_int = 320 + ARTIFACT_SHARPNESS
-	smeltresult = null
-	sellprice = ARTIFACT_SELLPRICE
 
-/obj/item/rogueweapon/sword/long/kriegmesser/gross/ComponentInitialize()
-	. = ..()
-	AddComponent(/datum/component/artifact)
-
-/obj/item/rogueweapon/sword/long/kriegmesser/grob
+/obj/item/rogueweapon/sword/long/kriegmesser/artifact/fake
 	name = "Grobkriegmesser"
 	desc = "One of the first things taught in the Celestial Academy of Magos in Grenzelhoft is that words have power, and you must be precise lest you invoke the wrong spell, enchantment, or summon a demon. You are staring down the creation of one such mistake, likely by a foreign student in the academy. Someone has confused Groß for Grob, and has thus made a kriegmesser that is utterly inferior to even an ordinary one. Not to be confused with Großkriegmesser. At least it will make a good display piece."
 	force = 25 - ARTIFACT_1H_FORCE
 	force_wielded = 30 - ARTIFACT_2H_FORCE
 	max_blade_int = 320 - ARTIFACT_SHARPNESS
-	smeltresult = null
-	sellprice = ARTIFACT_SELLPRICE
 
-/obj/item/rogueweapon/sword/long/kriegmesser/grob/ComponentInitialize()
-	. = ..()
-	AddComponent(/datum/component/artifact)
-
-/obj/item/rogueweapon/greatsword/grenz/champion
+/obj/item/rogueweapon/greatsword/grenz/artifact
 	name = "zweihander of the champion"
 	desc = "A zweihander specifically forged for a Grenzelhoftian count or a duke's personal champion, glistening with magickal light. Its edge seems exceptionally sharp."
 	force = 14 + ARTIFACT_1H_FORCE
@@ -248,11 +245,11 @@
 	smeltresult = null
 	sellprice = ARTIFACT_SELLPRICE
 
-/obj/item/rogueweapon/greatsword/grenz/champion/ComponentInitialize()
+/obj/item/rogueweapon/greatsword/grenz/artifact/ComponentInitialize()
 	. = ..()
 	AddComponent(/datum/component/artifact)
 
-/obj/item/rogueweapon/halberd/champion
+/obj/item/rogueweapon/halberd/artifact
 	name = "halberd of the champion"
 	desc = "A halberd specifically forged for a Grenzelhoftian count or a duke's personal champion, glistening with magickal light. Its shaft seems exceptionally sturdy."
 	force = 15 + ARTIFACT_1H_FORCE
@@ -261,33 +258,33 @@
 	smeltresult = null
 	sellprice = ARTIFACT_SELLPRICE
 
-/obj/item/rogueweapon/halberd/champion/ComponentInitialize()
+/obj/item/rogueweapon/halberd/artifact/ComponentInitialize()
 	. = ..()
 	AddComponent(/datum/component/artifact)
 
-/obj/item/gun/ballistic/revolver/grenadelauncher/bow/longbow/fifteen_stones
+/obj/item/gun/ballistic/revolver/grenadelauncher/bow/longbow/artifact
 	name = "fifteen-stones longbow"
 	desc = "An enchanted longbow made out of the finest Rosawood yew, supposedly with a draw weight of fifteen stone, a number that appears very often in the history of Azuria and blamed for no less than fifteen assassinations. Arrows shot out from it are more accurate and stronger."
 	damfactor = 1.3 + ARTIFACT_DAMFACTOR
 	accfactor = 0.9 + ARTIFACT_ACCFACTOR
 	sellprice = ARTIFACT_SELLPRICE
 
-/obj/item/gun/ballistic/revolver/grenadelauncher/bow/longbow/fifteen_stones/ComponentInitialize()
+/obj/item/gun/ballistic/revolver/grenadelauncher/bow/longbow/artifact/ComponentInitialize()
 	. = ..()
 	AddComponent(/datum/component/artifact)
 
-/obj/item/gun/ballistic/revolver/grenadelauncher/sling/shepherd
+/obj/item/gun/ballistic/revolver/grenadelauncher/sling/artifact
 	name = "sling of the shepherd"
 	desc = "An enchanted sling that looks like it is made of ordinary fabric, but imparts additional speed and magickal accuracy to projectiles it shoots."
 	damfactor = 1 + ARTIFACT_DAMFACTOR
 	accfactor = 1 + ARTIFACT_ACCFACTOR
 	sellprice = ARTIFACT_SELLPRICE
 
-/obj/item/gun/ballistic/revolver/grenadelauncher/sling/shepherd/ComponentInitialize()
+/obj/item/gun/ballistic/revolver/grenadelauncher/sling/artifact/ComponentInitialize()
 	. = ..()
 	AddComponent(/datum/component/artifact)
 
-/obj/item/rogueweapon/greatsword/grenz/flamberge/paalloy/exarch
+/obj/item/rogueweapon/greatsword/grenz/flamberge/paalloy/artifact
 	name = "flamberge of the exarch's champion"
 	desc = "For the power of Tarichea must be defended with gilbranze and magick alyke."
 	force = 14 + ARTIFACT_1H_FORCE
@@ -297,6 +294,6 @@
 	smeltresult = null
 	sellprice = ARTIFACT_SELLPRICE
 
-/obj/item/rogueweapon/greatsword/grenz/flamberge/paalloy/exarch/ComponentInitialize()
+/obj/item/rogueweapon/greatsword/grenz/flamberge/paalloy/artifact/ComponentInitialize()
 	. = ..()
 	AddComponent(/datum/component/artifact, ARTIFACT_GLOW_PURPLE)

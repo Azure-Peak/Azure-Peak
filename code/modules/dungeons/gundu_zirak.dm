@@ -24,6 +24,6 @@
 		/obj/item/clothing/suit/roguetown/armor/plate/full/bronze/artifact = 1,
 		/obj/item/rogueweapon/pick/militia/steel/warpick/artifact = 1,
 		/obj/item/rogueweapon/shield/tower/metal/dwarf/artifact = 1,
-		/obj/item/rogueweapon/stoneaxe/battle/hornwulf/aspirant = 1,
+		/obj/item/rogueweapon/stoneaxe/battle/hornwulf/artifact = 1,
 		/obj/item/dmusicbox = 1,
 	)

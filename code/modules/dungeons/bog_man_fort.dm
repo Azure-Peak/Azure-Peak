@@ -26,8 +26,8 @@
 		/obj/effect/spawner/lootdrop/random_gem = 1,
 	)
 	completion_pool = list(
-		/obj/item/rogueweapon/halberd/champion = 1,
-		/obj/item/rogueweapon/sword/long/kriegmesser/gross = 1,
-		/obj/item/rogueweapon/stoneaxe/hurlbat/returning = 1,
-		/obj/item/gun/ballistic/revolver/grenadelauncher/bow/longbow/fifteen_stones = 1,
+		/obj/item/rogueweapon/halberd/artifact = 1,
+		/obj/item/rogueweapon/sword/long/kriegmesser/artifact/great = 1,
+		/obj/item/rogueweapon/stoneaxe/hurlbat/artifact = 1,
+		/obj/item/gun/ballistic/revolver/grenadelauncher/bow/longbow/artifact = 1,
 	)

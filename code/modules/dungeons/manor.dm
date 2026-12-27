@@ -15,9 +15,9 @@
 		/mob/living/carbon/human/species/skeleton/npc/fallenduke = 1,
 	)
 	completion_pool = list(
-		/obj/item/rogueweapon/contraption/steelprosthetic/sword_arm = 1,
-		/obj/item/rogueweapon/greatsword/grenz/flamberge/paalloy/exarch = 1,
-		/obj/item/rogueweapon/sword/long/kriegmesser/gross = 1,
-		/obj/item/rogueweapon/woodstaff/implement/grand/melee_magi = 1,
-		/obj/item/rogueweapon/greatsword/grenz/champion = 1,
+		/obj/item/rogueweapon/contraption/steelprosthetic/artifact = 1,
+		/obj/item/rogueweapon/greatsword/grenz/flamberge/paalloy/artifact = 1,
+		/obj/item/rogueweapon/sword/long/kriegmesser/artifact/great = 1,
+		/obj/item/rogueweapon/woodstaff/implement/grand/artifact = 1,
+		/obj/item/rogueweapon/greatsword/grenz/artifact = 1,
 	)

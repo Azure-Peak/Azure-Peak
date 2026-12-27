@@ -24,8 +24,8 @@
 		/obj/effect/spawner/lootdrop/random_gem = 2,
 	)
 	completion_pool = list(
-		/obj/item/rogueweapon/greatsword/grenz/flamberge/paalloy/exarch = 1,
-		/obj/item/rogueweapon/greatsword/grenz/champion = 1,
-		/obj/item/rogueweapon/halberd/champion = 1,
-		/obj/item/ammo_casing/caseless/rogue/javelin/steel/returning = 1,
+		/obj/item/rogueweapon/greatsword/grenz/flamberge/paalloy/artifact = 1,
+		/obj/item/rogueweapon/greatsword/grenz/artifact = 1,
+		/obj/item/rogueweapon/halberd/artifact = 1,
+		/obj/item/ammo_casing/caseless/rogue/javelin/steel/artifact = 1,
 	)

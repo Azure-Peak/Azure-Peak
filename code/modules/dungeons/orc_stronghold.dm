@@ -18,8 +18,8 @@
 	completion_pool = list(
 		/obj/item/rogueweapon/stoneaxe/battle/artifact = 1,
 		/obj/item/clothing/head/roguetown/helmet/bascinet/atgervi/gronn/artifact = 1,
-		/obj/item/rogueweapon/mace/goden/steel/boulder = 1,
-		/obj/item/quiver/sling/enlarged_pebbles = 1,
+		/obj/item/rogueweapon/mace/goden/steel/artifact = 1,
+		/obj/item/quiver/sling/artifact = 1,
 	)
 
 /datum/dungeon_faction/orc_stronghold/gronn
@@ -27,9 +27,9 @@
 	faction_id = QUEST_FACTION_GRONNMAN
 	completion_pool = list(
 		/obj/item/rogueweapon/greataxe/steel/doublehead/artifact = 1,
-		/obj/item/ammo_casing/caseless/rogue/javelin/steel/returning = 1,
-		/obj/item/rogueweapon/stoneaxe/hurlbat/returning = 1,
-		/obj/item/rogueweapon/halberd/champion = 1,
+		/obj/item/ammo_casing/caseless/rogue/javelin/steel/artifact = 1,
+		/obj/item/rogueweapon/stoneaxe/hurlbat/artifact = 1,
+		/obj/item/rogueweapon/halberd/artifact = 1,
 	)
 
 /obj/structure/winch/boss/orc_stronghold

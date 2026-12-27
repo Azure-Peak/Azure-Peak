@@ -15,7 +15,7 @@
 		/obj/item/rogueweapon/mace/goden/artifact = 1,
 		/obj/item/goblin_horn = 1,
 		/obj/item/nightsoil_pot = 1,
-		/obj/item/rogueweapon/mace/goden/steel/boulder = 1,
-		/obj/item/quiver/sling/enlarged_pebbles = 1,
+		/obj/item/rogueweapon/mace/goden/steel/artifact = 1,
+		/obj/item/quiver/sling/artifact = 1,
 		/obj/item/dmusicbox = 1,
 	)

@@ -1,13 +1,13 @@
-/obj/item/rogueweapon/contraption/steelprosthetic/sword_arm
+/obj/item/rogueweapon/contraption/steelprosthetic/artifact
 	desc = "A steel prosthetic arm that can hold an entire regenerating steel arming sword within. This is physically impossible, so it must be magick of the ancient empire!"
 	smeltresult = null
 	sellprice = ARTIFACT_SELLPRICE
 
-/obj/item/rogueweapon/contraption/steelprosthetic/sword_arm/ComponentInitialize()
+/obj/item/rogueweapon/contraption/steelprosthetic/artifact/ComponentInitialize()
 	. = ..()
 	AddComponent(/datum/component/artifact)
 
-/obj/item/rogueweapon/contraption/steelprosthetic/sword_arm/attack_self(mob/user)
+/obj/item/rogueweapon/contraption/steelprosthetic/artifact/attack_self(mob/user)
 	var/choice = tgui_input_list(user, "Choose the side and the limb", "make your choice", list("Left Arm", "Right Arm"))
 	if(!choice || QDELETED(src) || !user.is_holding(src))
 		return
