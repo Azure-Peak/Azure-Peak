@@ -5,6 +5,13 @@
 /datum/book_entry/treasury_underground/black_market
 	name = "01. The Black Market"
 
+/datum/book_entry/treasury_underground/black_market/proc/smuggling_table()
+	. = "<table><tr><th>Drug</th><th>Order Pay</th><th>Illegal</th></tr>"
+	for(var/path in SMUGGLING_ORDER_MAX_AMOUNTS)
+		var/obj/item/reagent_containers/drug = path
+		. += "<tr><td>[capitalize(get_smuggled_drug_name(path))]</td><td>[initial(drug.smuggling_value)]m</td><td>[initial(drug.illegal_drug) ? "Yes" : "No"]</td></tr>"
+	. += "</table>"
+
 /datum/book_entry/treasury_underground/black_market/inner_book_html(mob/user)
 	return {"
 		<div>
@@ -24,6 +31,9 @@
 			BRASSFACE. The difference is what categories are exposed and whether packs
 			flagged as contraband are filtered.</li>
 		</ul>
+
+		<h3>Smuggling Orders</h3>
+		[smuggling_table()]
 
 		<h3>The Ordinance</h3>
 		<ul>

@@ -3296,6 +3296,7 @@
 #include "code\modules\roguetown\roguemachine\merchant\churchvendor.dm"
 #include "code\modules\roguetown\roguemachine\merchant\copperface.dm"
 #include "code\modules\roguetown\roguemachine\merchant\navigator.dm"
+#include "code\modules\roguetown\roguemachine\merchant\smuggling_orders.dm"
 #include "code\modules\roguetown\roguemachine\merchant\trade\foreign_realm.dm"
 #include "code\modules\roguetown\roguemachine\merchant\trade\fulfillment_crate.dm"
 #include "code\modules\roguetown\roguemachine\merchant\trade\merchant_catalog.dm"

@@ -28,6 +28,7 @@ import {
   tabStyle,
   titleStyle,
 } from './common/parchment';
+import { SmugglingOrders } from './common/SmugglingOrders';
 
 const HoardRow = (props: { entry: HoardEntry }) => {
   const { entry } = props;
@@ -110,7 +111,7 @@ const LockedView = (props: { motto: string; canRead: boolean }) => (
 
 export const Brassface = () => {
   const { act, data } = useBackend<BrassfaceData>();
-  const [tab, setTab] = useState<'shop' | 'hoard'>('shop');
+  const [tab, setTab] = useState<'shop' | 'hoard' | 'orders'>('shop');
   const canRead = !!data.can_read;
   const isPublic = !!data.is_public;
   const locked = !!data.locked;
@@ -159,6 +160,15 @@ export const Brassface = () => {
                 onClick={() => setTab('hoard')}
               >
                 Hoard
+              </button>
+            )}
+            {canAccessSecrets && (
+              <button
+                type="button"
+                style={tabStyle(tab === 'orders')}
+                onClick={() => setTab('orders')}
+              >
+                Orders
               </button>
             )}
           </div>
@@ -213,6 +223,12 @@ export const Brassface = () => {
                 act={act}
               />
             </>
+          )}
+          {tab === 'orders' && canAccessSecrets && (
+            <SmugglingOrders
+              orders={data.smuggling_orders}
+              onTake={(index) => act('take_order', { index })}
+            />
           )}
           {tab === 'hoard' && canAccessSecrets && (
             <HoardTab entries={data.hoard_log} canRead={canRead} />

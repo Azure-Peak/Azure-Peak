@@ -1,5 +1,7 @@
 import type { BooleanLike } from 'tgui-core/react';
 
+import type { SmugglingOrder } from '../common/SmugglingOrders';
+
 export type VendingPack = {
   ref: string;
   name: string;
@@ -42,6 +44,7 @@ export type BrassfaceData = {
   total_matches: number;
   packs: VendingPack[];
   hoard_log: HoardEntry[];
+  smuggling_orders?: SmugglingOrder[];
 };
 
 export type ActFn = (action: string, params?: Record<string, unknown>) => void;

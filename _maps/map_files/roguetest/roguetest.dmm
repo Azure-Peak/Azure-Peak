@@ -195,7 +195,7 @@
 /turf/closed/mineral/random/rogue/med,
 /area/rogue/outdoors/rtfield)
 "eu" = (
-/obj/item/clothing/ring/band/gold,
+/obj/effect/spawner/lootdrop/artifact/utility,
 /turf/open/floor/rogue/churchbrick,
 /area/rogue/outdoors/exposed/bath/vault)
 "ev" = (
@@ -368,10 +368,6 @@
 /obj/machinery/light/rogue/smelter,
 /turf/open/floor/rogue/ruinedwood,
 /area/rogue/indoors/town/dwarfin)
-"jd" = (
-/obj/item/clothing/ring/diamond,
-/turf/open/floor/rogue/churchbrick,
-/area/rogue/outdoors/exposed/bath/vault)
 "jr" = (
 /obj/structure/table/wood{
 	icon_state = "tablewood1"
@@ -504,10 +500,6 @@
 /obj/item/inhand_tester,
 /turf/open/floor/rogue/cobblerock,
 /area/rogue/indoors)
-"mP" = (
-/obj/item/clothing/ring/emeralds,
-/turf/open/floor/rogue/churchbrick,
-/area/rogue/outdoors/exposed/bath/vault)
 "mS" = (
 /obj/item/candle/candlestick/gold/lit{
 	pixel_x = -2;
@@ -567,10 +559,6 @@
 /obj/item/needle/pestra,
 /turf/open/floor/rogue/blocks/newstone/alt,
 /area/rogue/indoors/town/physician)
-"oc" = (
-/obj/item/clothing/ring/emerald,
-/turf/open/floor/rogue/churchbrick,
-/area/rogue/outdoors/exposed/bath/vault)
 "oh" = (
 /obj/structure/roguemachine/vaultbank/church,
 /turf/open/floor/rogue/blocks/newstone/alt,
@@ -1038,10 +1026,6 @@
 /obj/effect/landmark/quest_spawner/generic,
 /turf/open/floor/rogue/cobblerock,
 /area/rogue/outdoors/rtfield)
-"xX" = (
-/obj/item/clothing/ring/jade,
-/turf/open/floor/rogue/churchbrick,
-/area/rogue/outdoors/exposed/bath/vault)
 "xY" = (
 /obj/structure/table/wood{
 	dir = 1;
@@ -1181,10 +1165,6 @@
 /obj/structure/table/wood,
 /turf/open/floor/rogue/tile/harem,
 /area/rogue/indoors)
-"Bf" = (
-/obj/item/clothing/ring/gold,
-/turf/open/floor/rogue/churchbrick,
-/area/rogue/outdoors/exposed/bath/vault)
 "Bg" = (
 /turf/closed/mineral/rogue/bedrock,
 /area/rogue/indoors/town/manor)
@@ -4011,7 +3991,7 @@ il
 dn
 fC
 kf
-mP
+fC
 Ab
 AV
 Zu
@@ -4061,7 +4041,7 @@ il
 "}
 (37,1,1) = {"
 ne
-oc
+eu
 ZE
 eu
 ne
@@ -4113,9 +4093,9 @@ il
 "}
 (38,1,1) = {"
 ne
-xX
-jd
-Bf
+fC
+fC
+fC
 ne
 Qe
 Zu

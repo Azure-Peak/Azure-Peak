@@ -240,6 +240,8 @@
 			"who" = entry["who"],
 		))
 	data["hoard_log"] = hoard_entries
+	if(can_see_contraband)
+		data["smuggling_orders"] = SSBMtreasury.build_smuggling_order_rows()
 	return data
 
 /obj/structure/roguemachine/bathvend/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
@@ -272,6 +274,10 @@
 			return TRUE
 		if("buy")
 			return handle_buy(H, params)
+		if("take_order")
+			if(!is_public && (H.job in profit_id))
+				SSBMtreasury.take_smuggling_order(text2num(params["index"]), H)
+			return TRUE
 		if("secrets")
 			return handle_secrets(H, params)
 
@@ -295,7 +301,9 @@
 	budget -= cost
 	on_purchase(PA, cost, tax_amt, H)
 	for(var/pathi in PA.contains)
-		new pathi(get_turf(H))
+		var/obj/item/reagent_containers/bought = new pathi(get_turf(H))
+		if(istype(bought) && bought.smuggling_value)
+			bought.AddComponent(/datum/component/unsellable, "was bought from the Bathhouse")
 	return TRUE
 
 /// Tariff routing: when the Ordinance is in force, the Crown's import tariff is
@@ -414,6 +422,9 @@ SUBSYSTEM_DEF(BMtreasury)
 	var/next_treasury_check = 0
 	/// Reverse-chronological ledger of hoard payouts and TREASURE SEEKER consignments.
 	var/list/hoard_log = list()
+	var/list/smuggling_orders = list()
+	var/list/last_smuggled_drugs = list()
+	var/next_smuggling_order = 0
 
 /// Adds an entry to the hoard ledger. kind is "payout" or "deposit".
 /datum/controller/subsystem/BMtreasury/proc/add_hoard_log(kind, text, amount, who)
@@ -431,6 +442,7 @@ SUBSYSTEM_DEF(BMtreasury)
 	return length(get_vault_artifacts("bathhouse")) * BATHHOUSE_VAULT_ARTIFACT_PAY
 
 /datum/controller/subsystem/BMtreasury/fire()
+	tick_smuggling_orders()
 	if(!(world.time > next_treasury_check)) // Skip this fire if it's not time for another check.
 		return
 

@@ -180,6 +180,36 @@
 #define NAVIGATOR_SMUGGLER_FEE 0.5
 #define NAVIGATOR_SMUGGLER_FACILITATOR_RANGE 7
 #define GOLDFACE_PUBLIC_FEE 0.5
+
+#define SMUGGLING_ORDER_SLOTS 8
+#define SMUGGLING_ORDER_GOODS 2
+#define SMUGGLING_ORDERS_PER_DRUG 4
+#define SMUGGLING_ORDER_DURATION (60 MINUTES)
+#define SMUGGLING_ORDER_RUN_DURATION (30 MINUTES)
+#define SMUGGLING_ORDER_COOLDOWN (10 MINUTES)
+#define SMUGGLING_DELIVERY_TIME (10 SECONDS)
+#define SMUGGLING_BATHHOUSE_SHARE 0.3
+#define SMUGGLING_REGION_PAY_MULTS list(\
+	THREAT_REGION_AZURE_BASIN = 0.8,\
+	THREAT_REGION_AZURE_GROVE = 0.8,\
+	THREAT_REGION_AZUREAN_COAST = 1,\
+	THREAT_REGION_TERRORBOG = 1.15,\
+	THREAT_REGION_MOUNT_DECAP = 1.3,\
+)
+#define SMUGGLING_PAY_SPICE 25
+#define SMUGGLING_PAY_MOONDUST_PUREST 45
+#define SMUGGLING_PAY_HEROZIUM 60
+#define SMUGGLING_PAY_STARSUGAR 60
+#define SMUGGLING_PAY_SKYSUGAR 150
+#define SMUGGLING_ORDER_MAX_AMOUNTS list(\
+	/obj/item/reagent_containers/powder/spice = 8,\
+	/obj/item/reagent_containers/powder/moondust_purest = 6,\
+	/obj/item/reagent_containers/powder/herozium = 6,\
+	/obj/item/reagent_containers/powder/starsugar = 6,\
+	/obj/item/reagent_containers/powder/starsugar/skysugar = 3,\
+)
+#define ILLEGAL_DRUG_SEIZURE_RATE 0.5
+
 #define VHESLIE_CATEGORIES list(\
 	"Apparel (Ascendant Amulets)",\
 	"Illicit Medical Supplies",\

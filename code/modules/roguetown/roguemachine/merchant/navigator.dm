@@ -357,6 +357,12 @@
 						continue
 					if(IT.item_quality == ITEM_QUALITY_GIFT)
 						continue
+					var/obj/item/reagent_containers/drug = IT
+					if(istype(drug) && drug.illegal_drug && !is_bm_export)
+						if(!refused_announced)
+							refused_announced = TRUE
+							I.visible_message(span_warning("The balloon refuses [I]. It is illegal."))
+						continue
 				var/base_price = I.get_real_price()
 				var/category = get_derived_category(I.type) || ITEM_CAT_MISCELLANEOUS
 				var/bucket = get_navigator_bucket_for_item(I, category)
