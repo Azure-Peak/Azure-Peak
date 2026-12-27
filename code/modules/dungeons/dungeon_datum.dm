@@ -17,9 +17,11 @@
 	var/obj/structure/fluff/traveltile/dungeon/pocket_exit/exit_portal
 	var/list/cleared_ckeys = list()
 	var/state = DUNGEON_STATE_EMPTY
+	var/rolled_occupation
 	var/datum/dungeon_faction/occupier
-	var/datum/quest_faction/quest_faction
+	var/datum/dungeon_faction/occupier2
 	var/obj/effect/landmark/dungeon_boss/boss_spawn
+	var/obj/effect/landmark/dungeon_boss/faction2/boss_spawn2
 	var/datum/weakref/boss_ref
 	var/list/living_bosses = list()
 	var/list/guard_spawns = list()
@@ -30,6 +32,8 @@
 	var/fight_scale = 0
 	var/challenge_beaten = FALSE
 	var/guard_spot_budget = DUNGEON_GUARD_SPOT_BUDGET
+	var/mook_spot_budget = DUNGEON_MOOK_SPOT_BUDGET
+	var/elite_spot_budget = DUNGEON_ELITE_SPOT_BUDGET
 	var/list/fog_walls = list()
 	var/list/boss_levers = list()
 	var/list/lock_levers = list()
@@ -53,6 +57,10 @@
 	var/list/fixtures = list()
 	var/list/mapped_loot = list()
 	var/list/loot_refs = list()
+	var/list/stash_spots = list()
+	var/stash_rooms_min = DUNGEON_STASH_ROOMS_MIN
+	var/stash_rooms_max = DUNGEON_STASH_ROOMS_MAX
+	var/stash_value = DUNGEON_STASH_VALUE
 	var/boss_fight_active = FALSE
 	var/boss_waits = FALSE
 	var/boss_held = FALSE
@@ -129,7 +137,7 @@
 /datum/dungeon/proc/roll_occupier(skip)
 	var/list/choices = occupying_factions.Copy()
 	if(skip && length(choices) > 1)
-		choices -= skip
+		choices -= list(skip)
 	if(!length(choices))
 		return null
 	return pickweight(choices)
@@ -144,36 +152,62 @@
 	reoccupy()
 
 /datum/dungeon/proc/reoccupy()
-	var/skip = occupier?.type
+	var/skip = rolled_occupation
 	evict()
 	reset_fixtures()
 	return_survivors()
 	occupy(roll_occupier(skip))
 
-/datum/dungeon/proc/occupy(faction_type)
-	if(!faction_type)
+/datum/dungeon/proc/occupy(occupation)
+	if(!occupation)
 		return FALSE
-	var/datum/dungeon_faction/rolled = new faction_type()
-	var/datum/quest_faction/faction = rolled.roll_quest_faction()
-	var/boss_type = rolled.pick_boss_type(faction)
+	var/list/sides = islist(occupation) ? occupation : list(occupation)
+	var/datum/dungeon_faction/rolled = create_occupier(sides[1])
+	var/boss_type = rolled.pick_boss_type()
 	if(!boss_type)
 		return FALSE
-	populate(rolled, faction, boss_type)
+	rolled_occupation = occupation
+	occupier = rolled
+	if(length(sides) > 1 && has_faction2_spots())
+		occupier2 = create_occupier(sides[2])
+	populate(boss_type)
 	seal_chests()
 	respawn_mapped_loot()
 	return TRUE
 
-/datum/dungeon/proc/populate(datum/dungeon_faction/rolled, datum/quest_faction/faction, boss_type)
+/datum/dungeon/proc/create_occupier(faction_type)
+	var/datum/dungeon_faction/created = new faction_type()
+	created.roll_quest_faction()
+	return created
+
+/datum/dungeon/proc/get_occupation_name(occupation)
+	var/list/names = list()
+	for(var/datum/dungeon_faction/side as anything in (islist(occupation) ? occupation : list(occupation)))
+		names += initial(side.name)
+	return names.Join(" vs ")
+
+/datum/dungeon/proc/has_faction2_spots()
+	if(boss_spawn2)
+		return TRUE
+	for(var/obj/effect/landmark/dungeon_guard/spot as anything in guard_spawns + boss_fight_spawns)
+		if(spot.faction2)
+			return TRUE
+	return FALSE
+
+/datum/dungeon/proc/get_holder_name()
+	return occupier2 ? "[occupier.name] vs [occupier2.name]" : occupier?.name
+
+/datum/dungeon/proc/populate(boss_type)
 	occupation_count++
 	var/mob/living/boss = spawn_dungeon_mob(boss_type, boss_spawn)
 	register_boss(boss)
-	if(faction)
-		queue_guards(faction, rolled.excluded_guard_types)
+	boss_ref = WEAKREF(boss)
+	var/boss_type2 = boss_spawn2 ? occupier2?.pick_boss_type() : null
+	if(boss_type2)
+		register_boss(spawn_dungeon_mob(boss_type2, boss_spawn2, TRUE))
+	queue_guards()
 	queue_mapped_mobs()
 	start_spawning()
-	boss_ref = WEAKREF(boss)
-	occupier = rolled
-	quest_faction = faction
 	state = DUNGEON_STATE_OCCUPIED
 	boss_fight_active = FALSE
 	fight_scale = 0
@@ -184,24 +218,35 @@
 	if(boss_waits)
 		hold_boss()
 
-/datum/dungeon/proc/queue_guards(datum/quest_faction/faction, list/excluded_types)
-	var/list/guard_types = faction.mob_types.Copy()
-	guard_types -= excluded_types
-	if(!length(guard_types))
-		return
-	var/list/ranged_types = list()
-	for(var/path in guard_types)
-		if(is_ranged_mob_type(path))
-			ranged_types[path] = guard_types[path]
-	for(var/obj/effect/landmark/dungeon_guard/guard_spawn as anything in guard_spawns)
-		var/list/candidates = (guard_spawn.ranged && length(ranged_types)) ? ranged_types : guard_types
-		queue_group(candidates, guard_spot_budget, DUNGEON_GUARD_SPOT_MAX_MOBS, guard_spawn)
+/datum/dungeon/proc/queue_guards()
+	var/list/carried = list()
+	for(var/obj/effect/landmark/dungeon_guard/spot as anything in shuffle(guard_spawns))
+		var/on_side2 = spot.faction2 && occupier2
+		var/datum/dungeon_faction/holder = on_side2 ? occupier2 : occupier
+		var/list/candidates = holder.get_guard_types(spot.ranged, spot.tier)
+		if(!length(candidates))
+			continue
+		var/budget = guard_spot_budget
+		var/max_mobs = DUNGEON_GUARD_SPOT_MAX_MOBS
+		switch(spot.tier)
+			if(DUNGEON_SPOT_MOOK)
+				budget = mook_spot_budget
+				max_mobs = DUNGEON_MOOK_SPOT_MAX_MOBS
+			if(DUNGEON_SPOT_ELITE)
+				budget = elite_spot_budget
+				max_mobs = DUNGEON_ELITE_SPOT_MAX_MOBS
+		var/carry_key = "[spot.tier][on_side2 ? 2 : 1]"
+		var/funds = budget + carried[carry_key]
+		var/spent = queue_group(candidates, funds, max_mobs, spot, on_side2)
+		carried[carry_key] = clamp(funds - spent, -budget, budget)
 
-/datum/dungeon/proc/queue_group(list/candidates, budget, max_mobs, atom/spawn_point)
+/datum/dungeon/proc/queue_group(list/candidates, budget, max_mobs, atom/spawn_point, on_side2 = FALSE)
 	var/list/picks = compose_threat_picks(candidates, budget, max_mobs)
 	var/list/spawn_turfs = get_group_turfs(spawn_point)
+	. = 0
 	for(var/i in 1 to length(picks))
-		spawn_queue += new /datum/dungeon_spawn_order(picks[i], spawn_turfs[(i - 1) % length(spawn_turfs) + 1])
+		. += max(initial_threat_point(picks[i]), 1)
+		spawn_queue += new /datum/dungeon_spawn_order(picks[i], spawn_turfs[(i - 1) % length(spawn_turfs) + 1], null, on_side2)
 
 /datum/dungeon/proc/start_spawning()
 	if(spawn_timer || !length(spawn_queue))
@@ -215,7 +260,7 @@
 		if(order.record)
 			restore_mapped_mob(order.record)
 		else
-			spawn_dungeon_mob(order.mob_type, order.spawn_turf)
+			spawn_dungeon_mob(order.mob_type, order.spawn_turf, order.on_side2)
 		qdel(order)
 	start_spawning()
 
@@ -226,16 +271,16 @@
 		if(get_area(neighbor) == get_area(origin) && !neighbor.is_blocked_turf())
 			. += neighbor
 
-/datum/dungeon/proc/spawn_dungeon_mob(mob_type, atom/spawn_point)
+/datum/dungeon/proc/spawn_dungeon_mob(mob_type, atom/spawn_point, on_side2 = FALSE)
 	var/mob/living/spawned = new mob_type(get_turf(spawn_point))
-	claim_mob(spawned)
+	claim_mob(spawned, on_side2 ? FACTION_DUNGEON_2 : FACTION_DUNGEON)
 	if(occupation_count > 1)
 		spawned.mark_contract_spawned(head_bounty = TRUE)
 	spawned_refs += WEAKREF(spawned)
 	return spawned
 
-/datum/dungeon/proc/claim_mob(mob/living/claimed)
-	claimed.faction |= FACTION_DUNGEON
+/datum/dungeon/proc/claim_mob(mob/living/claimed, side)
+	claimed.faction |= side
 	addtimer(CALLBACK(src, PROC_REF(tag_gear), WEAKREF(claimed)), CONTRACT_GEAR_MARK_DELAY)
 
 /datum/dungeon/proc/tag_gear(datum/weakref/mob_ref)
@@ -246,7 +291,7 @@
 		gear.AddComponent(/datum/component/dungeon_gear, src)
 
 /datum/dungeon/proc/claim_mapped_mob(mob/living/mapped)
-	claim_mob(mapped)
+	claim_mob(mapped, list(FACTION_DUNGEON, FACTION_DUNGEON_2))
 	mapped_mobs += new /datum/dungeon_mapped_mob(mapped)
 
 /datum/dungeon/proc/queue_mapped_mobs()
@@ -260,7 +305,7 @@
 
 /datum/dungeon/proc/restore_mapped_mob(datum/dungeon_mapped_mob/record)
 	var/mob/living/restored = new record.mob_type(record.home)
-	claim_mob(restored)
+	claim_mob(restored, list(FACTION_DUNGEON, FACTION_DUNGEON_2))
 	restored.mark_contract_spawned(head_bounty = TRUE)
 	record.mob_ref = WEAKREF(restored)
 
@@ -282,6 +327,7 @@
 		var/datum/dungeon_mapped_loot/first = records[1]
 		var/area/rogue/pool_area = get_area(first.home)
 		roll_mapped_loot(records, pool_area.loot_budget)
+	fill_stashes()
 
 /datum/dungeon/proc/roll_mapped_loot(list/records, budget)
 	var/unbudgeted = budget <= 0
@@ -362,7 +408,7 @@
 	reward_refs.Cut()
 	clear_spawned_mobs()
 	occupier = null
-	quest_faction = null
+	occupier2 = null
 	state = DUNGEON_STATE_EMPTY
 	set_fog(FALSE)
 	if(layout)
@@ -436,7 +482,7 @@
 /datum/dungeon/proc/spawn_reward(extra_rolls = 0)
 	var/list/global_gear = GLOB.dungeon_global_gear.Copy()
 	var/list/global_utilities = GLOB.dungeon_global_utilities.Copy()
-	var/list/faction_pool = occupier?.completion_pool?.Copy()
+	var/list/faction_pool = merge_loot(occupier?.completion_pool, occupier2?.completion_pool)
 	var/has_faction_reward = length(faction_pool)
 	if(has_faction_reward)
 		global_gear -= faction_pool
@@ -448,6 +494,14 @@
 	if(prob(DUNGEON_BONUS_LOOT_CHANCE))
 		add_reward(pickweight(GLOB.dungeon_bonus_loot))
 	spawn_valuables()
+
+/datum/dungeon/proc/merge_loot(list/first, list/second)
+	var/list/merged = list()
+	for(var/path in first)
+		merged[path] = first[path]
+	for(var/path in second)
+		merged[path] = max(merged[path], second[path])
+	return merged
 
 /datum/dungeon/proc/add_reward(reward_type)
 	for(var/atom/movable/reward as anything in spawn_dungeon_loot(reward_type, get_turf(boss_spawn)))
@@ -463,8 +517,7 @@
 			budget -= initial(guaranteed_valuable.loot_value)
 			drop_count++
 			drop_valuable(guaranteed_valuable, drop_count)
-	var/list/faction_valuables = occupier?.valuables
-	var/list/candidates = length(faction_valuables) ? faction_valuables.Copy() : GLOB.dungeon_valuables.Copy()
+	var/list/candidates = merge_loot(occupier?.get_valuables(), occupier2?.get_valuables())
 	while(length(candidates))
 		var/obj/effect/spawner/lootdrop/spawner_type = pickweight(candidates)
 		var/cost = initial(spawner_type.loot_value)
@@ -485,7 +538,7 @@
 
 /datum/dungeon/proc/file_report()
 	report_state = state
-	report_holder = occupier?.name
+	report_holder = get_holder_name()
 	report_time = world.time
 
 /datum/dungeon/proc/report_age_label()
@@ -553,8 +606,10 @@
 	var/mob_type
 	var/turf/spawn_turf
 	var/datum/dungeon_mapped_mob/record
+	var/on_side2
 
-/datum/dungeon_spawn_order/New(mob_type, turf/spawn_turf, datum/dungeon_mapped_mob/record)
+/datum/dungeon_spawn_order/New(mob_type, turf/spawn_turf, datum/dungeon_mapped_mob/record, on_side2 = FALSE)
 	src.mob_type = mob_type
 	src.spawn_turf = spawn_turf
+	src.on_side2 = on_side2
 	src.record = record

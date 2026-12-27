@@ -113,7 +113,7 @@
 	return FALSE
 
 /datum/dungeon/proc/restock()
-	var/boss_type = occupier.pick_boss_type(quest_faction)
+	var/boss_type = occupier.pick_boss_type()
 	if(!boss_type)
 		return
 	challenge?.end()
@@ -124,7 +124,7 @@
 	QDEL_LIST(spawn_queue)
 	clear_spawned_mobs()
 	return_survivors()
-	populate(occupier, quest_faction, boss_type)
+	populate(boss_type)
 
 /datum/dungeon_layout_tile
 	var/turf/tile

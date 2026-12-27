@@ -2009,7 +2009,9 @@
 /turf/open/floor/rogue/concrete,
 /area/rogue/indoors/town/church/chapel)
 "VC" = (
-/obj/structure/fluff/traveltile/dungeon/unknown_portal,
+/obj/structure/fluff/traveltile/dungeon/unknown_portal{
+	dungeon_type = /datum/dungeon/besieged_castle
+	},
 /turf/open/floor/rogue/dirt,
 /area/rogue/under/underdark/north)
 "VD" = (

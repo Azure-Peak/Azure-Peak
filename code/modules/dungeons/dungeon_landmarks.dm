@@ -3,14 +3,76 @@
 	icon = 'icons/effects/dungeon_landmarks.dmi'
 	icon_state = "boss"
 
+/obj/effect/landmark/dungeon_boss/faction2
+	name = "dungeon boss (faction 2)"
+	color = "#ff8080"
+
+/obj/effect/landmark/dungeon_stash
+	name = "dungeon stash room"
+	icon = 'icons/effects/dungeon_landmarks.dmi'
+	icon_state = "guard"
+	color = "#60ff60"
+
 /obj/effect/landmark/dungeon_guard
 	name = "dungeon guard"
 	icon = 'icons/effects/dungeon_landmarks.dmi'
 	icon_state = "guard"
 	var/ranged = FALSE
+	var/tier = DUNGEON_SPOT_GUARD
+	var/faction2 = FALSE
 
 /obj/effect/landmark/dungeon_guard/ranged
 	name = "dungeon ranged guard"
+	icon_state = "rguard"
+	ranged = TRUE
+
+/obj/effect/landmark/dungeon_guard/mook
+	name = "dungeon mook"
+	color = "#a0a0a0"
+	tier = DUNGEON_SPOT_MOOK
+
+/obj/effect/landmark/dungeon_guard/mook/ranged
+	name = "dungeon ranged mook"
+	icon_state = "rguard"
+	ranged = TRUE
+
+/obj/effect/landmark/dungeon_guard/elite
+	name = "dungeon elite"
+	color = "#ffd040"
+	tier = DUNGEON_SPOT_ELITE
+
+/obj/effect/landmark/dungeon_guard/elite/ranged
+	name = "dungeon ranged elite"
+	icon_state = "rguard"
+	ranged = TRUE
+
+/obj/effect/landmark/dungeon_guard/faction2
+	name = "dungeon guard (faction 2)"
+	color = "#ff8080"
+	faction2 = TRUE
+
+/obj/effect/landmark/dungeon_guard/faction2/ranged
+	name = "dungeon ranged guard (faction 2)"
+	icon_state = "rguard"
+	ranged = TRUE
+
+/obj/effect/landmark/dungeon_guard/faction2/mook
+	name = "dungeon mook (faction 2)"
+	color = "#a05050"
+	tier = DUNGEON_SPOT_MOOK
+
+/obj/effect/landmark/dungeon_guard/faction2/mook/ranged
+	name = "dungeon ranged mook (faction 2)"
+	icon_state = "rguard"
+	ranged = TRUE
+
+/obj/effect/landmark/dungeon_guard/faction2/elite
+	name = "dungeon elite (faction 2)"
+	color = "#ff30c0"
+	tier = DUNGEON_SPOT_ELITE
+
+/obj/effect/landmark/dungeon_guard/faction2/elite/ranged
+	name = "dungeon ranged elite (faction 2)"
 	icon_state = "rguard"
 	ranged = TRUE
 
@@ -20,6 +82,16 @@
 
 /obj/effect/landmark/dungeon_guard/boss_fight/ranged
 	name = "boss fight ranged guard"
+	icon_state = "rguard"
+	ranged = TRUE
+
+/obj/effect/landmark/dungeon_guard/boss_fight/faction2
+	name = "boss fight guard (faction 2)"
+	color = "#ff8080"
+	faction2 = TRUE
+
+/obj/effect/landmark/dungeon_guard/boss_fight/faction2/ranged
+	name = "boss fight ranged guard (faction 2)"
 	icon_state = "rguard"
 	ranged = TRUE
 

@@ -73,10 +73,12 @@
 		if(state != DUNGEON_STATE_OCCUPIED)
 			return
 		var/obj/effect/landmark/dungeon_guard/boss_fight/spot = spots[(i - 1) % length(spots) + 1]
-		var/mob_type = are_bosses ? occupier.pick_boss_type(quest_faction) : occupier.pick_boss_guard_type(quest_faction, spot.ranged)
+		var/on_side2 = spot.faction2 && occupier2
+		var/datum/dungeon_faction/holder = on_side2 ? occupier2 : occupier
+		var/mob_type = are_bosses ? holder.pick_boss_type() : holder.pick_boss_guard_type(spot.ranged)
 		if(!mob_type)
 			return
-		var/mob/living/spawned = spawn_dungeon_mob(mob_type, i > length(spots) ? pick(get_group_turfs(spot)) : spot)
+		var/mob/living/spawned = spawn_dungeon_mob(mob_type, i > length(spots) ? pick(get_group_turfs(spot)) : spot, on_side2)
 		if(are_bosses)
 			register_boss(spawned)
 
@@ -85,22 +87,3 @@
 
 /datum/dungeon/proc/scale_clear_budget(budget)
 	return round(budget * (1 + DUNGEON_FIGHT_VALUE_PER_RUNG * get_fight_rung(fight_scale)))
-
-/datum/dungeon_faction/proc/pick_boss_guard_type(datum/quest_faction/faction, ranged = FALSE)
-	var/list/candidates = list()
-	if(length(boss_guard_types))
-		candidates = boss_guard_types.Copy()
-	else if(faction)
-		candidates = faction.mob_types.Copy()
-		candidates -= faction.boss_mob_types
-		candidates -= excluded_guard_types
-	if(!length(candidates))
-		return null
-	if(ranged)
-		var/list/ranged_types = list()
-		for(var/path in candidates)
-			if(is_ranged_mob_type(path))
-				ranged_types[path] = candidates[path]
-		if(length(ranged_types))
-			candidates = ranged_types
-	return pickweight(candidates)

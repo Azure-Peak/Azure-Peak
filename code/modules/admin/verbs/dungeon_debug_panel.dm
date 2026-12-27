@@ -29,10 +29,9 @@ GLOBAL_DATUM_INIT(dungeon_debug_panel, /datum/dungeon_debug_panel, new)
 		var/mob/living/boss = dungeon.boss_ref?.resolve()
 		var/list/factions = list()
 		for(var/i in 1 to length(dungeon.occupying_factions))
-			var/datum/dungeon_faction/entry = dungeon.occupying_factions[i]
 			factions += list(list(
 				"value" = i,
-				"displayText" = initial(entry.name),
+				"displayText" = dungeon.get_occupation_name(dungeon.occupying_factions[i]),
 			))
 		dungeons += list(list(
 			"ref" = REF(dungeon),
@@ -43,7 +42,7 @@ GLOBAL_DATUM_INIT(dungeon_debug_panel, /datum/dungeon_debug_panel, new)
 			"active" = dungeon.active,
 			"reoccupy_in" = dungeon.reoccupy_timer ? round(timeleft(dungeon.reoccupy_timer) / (1 SECONDS)) : null,
 			"reoccupy_pending" = dungeon.reoccupy_pending,
-			"occupant" = dungeon.occupier?.name,
+			"occupant" = dungeon.get_holder_name(),
 			"factions" = factions,
 			"boss" = boss?.name,
 			"boss_alive" = !!length(dungeon.living_bosses),
@@ -65,8 +64,8 @@ GLOBAL_DATUM_INIT(dungeon_debug_panel, /datum/dungeon_debug_panel, new)
 			var/index = params["index"]
 			if(!isnum(index) || index < 1 || index > length(dungeon.occupying_factions))
 				return TRUE
-			var/datum/dungeon_faction/entry = dungeon.occupying_factions[index]
-			var/label = initial(entry.name)
+			var/entry = dungeon.occupying_factions[index]
+			var/label = dungeon.get_occupation_name(entry)
 			dungeon.evict()
 			if(!dungeon.occupy(entry))
 				to_chat(usr, span_warning("[dungeon.name] could not be occupied by [label] and is now empty."))

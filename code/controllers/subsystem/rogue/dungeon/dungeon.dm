@@ -22,6 +22,9 @@ SUBSYSTEM_DEF(dungeons)
 		if(!dungeon)
 			stack_trace("Dungeon boss landmark outside any dungeon area at [AREACOORD(boss_spawn)]")
 			continue
+		if(istype(boss_spawn, /obj/effect/landmark/dungeon_boss/faction2))
+			dungeon.boss_spawn2 = boss_spawn
+			continue
 		if(dungeon.boss_spawn)
 			stack_trace("Second boss landmark for [dungeon.name] at [AREACOORD(boss_spawn)]")
 			continue
@@ -35,6 +38,12 @@ SUBSYSTEM_DEF(dungeons)
 			dungeon.boss_fight_spawns += guard_spawn
 		else
 			dungeon.guard_spawns += guard_spawn
+	for(var/obj/effect/landmark/dungeon_stash/stash_spot in GLOB.landmarks_list)
+		var/datum/dungeon/dungeon = get_dungeon_at(stash_spot)
+		if(!dungeon)
+			stack_trace("Dungeon stash landmark outside any dungeon area at [AREACOORD(stash_spot)]")
+			continue
+		dungeon.stash_spots += stash_spot
 	for(var/obj/effect/oneway/dungeon_fog/fog as anything in fog_walls)
 		var/datum/dungeon/dungeon = get_dungeon_at(fog)
 		if(!dungeon)
