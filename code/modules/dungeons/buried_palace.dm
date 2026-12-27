@@ -15,7 +15,7 @@
 		/datum/map_template/dungeon_layout/buried_palace = 1,
 	)
 	occupying_factions = list(
-		/datum/dungeon_faction/desert_raiders = 40,
+		/datum/dungeon_faction/ranesheni_raiders = 40,
 		/datum/dungeon_faction/besieged_castle/undead = 15,
 		/datum/dungeon_faction/zizites = 15,
 		/datum/dungeon_faction/rogue_mages = 10,

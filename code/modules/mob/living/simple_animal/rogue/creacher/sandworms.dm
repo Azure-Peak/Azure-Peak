@@ -124,7 +124,7 @@
 
 /mob/living/simple_animal/hostile/retaliate/rogue/sandworm/stalker
 	name = "sand stalker"
-	threat_point = THREAT_HIGH
+	threat_point = THREAT_DANGEROUS
 	icon_living = "juvenile"
 	icon_state = "juvenile"
 	icon_dead = "juvenile-dead"

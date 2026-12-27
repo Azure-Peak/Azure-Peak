@@ -4,7 +4,7 @@
 	icon = 'icons/roguetown/mob/monster/antlion.dmi'
 	name = "antlion"
 	desc = "A gigantic oversized antlion."
-	threat_point = THREAT_TOUGH
+	threat_point = THREAT_ELITE
 	pixel_x = -2
 	pixel_y = 7
 	faction = list("antlion")

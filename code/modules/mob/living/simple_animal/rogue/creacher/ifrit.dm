@@ -1,5 +1,5 @@
 /mob/living/simple_animal/hostile/retaliate/rogue/ifrit
-	threat_point = THREAT_DANGEROUS
+	threat_point = THREAT_DEADLY
 	icon = 'icons/roguetown/mob/monster/ifrit.dmi'
 	name = "ifrit"
 	icon_state = "ifrit"

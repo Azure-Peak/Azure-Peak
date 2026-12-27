@@ -48,7 +48,7 @@
 	head = /obj/item/clothing/head/roguetown/helmet/sallet/iron/banded
 	gloves = /obj/item/clothing/gloves/roguetown/plate/iron/banded
 
-/datum/npc_loadout/armor/heavy/desert_raider
+/datum/npc_loadout/armor/heavy/ranesheni_raider
 	custom_fit_slots = list("head", "neck", "armor", "shirt", "gloves", "wrists", "pants", "shoes")
 	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy/raneshen
 	armor = list(
