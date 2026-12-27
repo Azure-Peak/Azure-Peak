@@ -155,7 +155,7 @@
 	icon_living = "spiderrock"
 	icon_dead = "spiderrock-dead"
 	name = "rockspider"
-	desc = "These beasts, native to rockhill, are similar in behaviour and tenacity to the beespider, differing in their recessed heads and hairy brown bodies."
+	desc = "A spider with rock-hardened chitin, not native to Azuria."
 
 	botched_butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/spider = 1)
 	butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/spider = 1,

@@ -3,6 +3,7 @@
 	var/threat_region
 	var/list/area_types = list()
 	var/list/occupying_factions = list()
+	var/list/fixed_boss_types = list()
 	var/list/layouts = list()
 	var/datum/map_template/dungeon_layout/layout
 	var/turf/layout_corner
@@ -173,7 +174,7 @@
 		return FALSE
 	var/list/sides = islist(occupation) ? occupation : list(occupation)
 	var/datum/dungeon_faction/rolled = create_occupier(sides[1])
-	var/boss_type = rolled.pick_boss_type()
+	var/boss_type = pick_boss_type(rolled)
 	if(!boss_type)
 		return FALSE
 	rolled_occupation = occupation
@@ -185,6 +186,11 @@
 	seal_chests()
 	respawn_mapped_loot()
 	return TRUE
+
+/datum/dungeon/proc/pick_boss_type(datum/dungeon_faction/holder)
+	if(length(fixed_boss_types))
+		return pickweight(fixed_boss_types)
+	return holder.pick_boss_type()
 
 /datum/dungeon/proc/create_occupier(faction_type)
 	var/datum/dungeon_faction/created = new faction_type()

@@ -113,7 +113,7 @@
 	return FALSE
 
 /datum/dungeon/proc/restock()
-	var/boss_type = occupier.pick_boss_type()
+	var/boss_type = pick_boss_type(occupier)
 	if(!boss_type)
 		return
 	challenge?.end()

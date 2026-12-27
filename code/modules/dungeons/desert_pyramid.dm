@@ -14,6 +14,10 @@
 	layouts = list(
 		/datum/map_template/dungeon_layout/desert_pyramid = 1,
 	)
+	fixed_boss_types = list(
+		/mob/living/simple_animal/hostile/retaliate/rogue/voiddragon/no_loot = 2,
+		/mob/living/simple_animal/hostile/retaliate/rogue/ifrit/matriarch = 2,
+	)
 	occupying_factions = list(
 		/datum/dungeon_faction/desert_pyramid/void_drake = 40,
 		/datum/dungeon_faction/desert_beasts = 15,
@@ -25,9 +29,6 @@
 
 /datum/dungeon_faction/desert_pyramid/void_drake
 	name = "the void drake"
-	boss_types = list(
-		/mob/living/simple_animal/hostile/retaliate/rogue/voiddragon/no_loot = 1,
-	)
 	mook_types = list(
 		/mob/living/simple_animal/hostile/retaliate/rogue/spider/rock = 3,
 		/mob/living/carbon/human/species/skeleton/npc/easy = 2,
