@@ -97,8 +97,6 @@
 	assemble_baseturfs()
 
 	levelupdate()
-	if(smooth)
-		queue_smooth(src)
 
 	for(var/atom/movable/AM in src)
 		Entered(AM)
@@ -129,7 +127,8 @@
 
 	if(smooth & USES_SMOOTHING)
 		QUEUE_SMOOTH(src)
-		QUEUE_SMOOTH_NEIGHBORS(src)
+		if(!mapload || SSicon_smooth.initialized)
+			QUEUE_SMOOTH_NEIGHBORS(src)
 
 	ComponentInitialize()
 
