@@ -1,0 +1,5 @@
+author: "WeNeedMorePhoron"
+delete-after: True
+changes:
+  - balance: "Psydonite's passive has been nerfed back to its state before #9721 's massive stealth buff that allowed it to heal 1 WHP per wound across the body on top of all brute / burn damage, increasing linearly per wound. It now heals each wound 1 by 1 and do not heal general HP."
+  - rscadd: "Health Panel is now in TGUI"
