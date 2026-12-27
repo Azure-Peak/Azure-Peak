@@ -3,6 +3,7 @@
 	var/faction_id
 	var/list/boss_types = list()
 	var/list/boss_guard_types = list()
+	var/list/excluded_guard_types = list()
 	var/list/completion_pool = list()
 	var/list/valuables = list()
 

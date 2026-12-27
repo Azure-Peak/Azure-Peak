@@ -94,8 +94,37 @@
 		return
 	if(has_fallen_players())
 		end_run()
-	else
-		release_party()
+		return
+	release_party()
+	if(has_losses())
+		restock()
+
+/datum/dungeon/proc/has_losses()
+	if(boss_fight_active)
+		return TRUE
+	for(var/datum/weakref/spawned_ref as anything in spawned_refs)
+		var/mob/living/spawned = spawned_ref.resolve()
+		if(!spawned || spawned.stat == DEAD)
+			return TRUE
+	for(var/datum/dungeon_mapped_mob/record as anything in mapped_mobs)
+		var/mob/living/mapped = record.mob_ref?.resolve()
+		if(!mapped || mapped.stat == DEAD)
+			return TRUE
+	return FALSE
+
+/datum/dungeon/proc/restock()
+	var/boss_type = occupier.pick_boss_type(quest_faction)
+	if(!boss_type)
+		return
+	challenge?.end()
+	unregister_bosses()
+	boss_ref = null
+	deltimer(spawn_timer)
+	spawn_timer = null
+	QDEL_LIST(spawn_queue)
+	clear_spawned_mobs()
+	return_survivors()
+	populate(occupier, quest_faction, boss_type)
 
 /datum/dungeon_layout_tile
 	var/turf/tile

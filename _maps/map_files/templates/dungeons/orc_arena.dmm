@@ -462,7 +462,7 @@
 /turf/open/floor/rogue/metal,
 /area/rogue/under/cave/orc_arena)
 "bT" = (
-/obj/effect/landmark/dungeon_guard,
+/obj/effect/landmark/dungeon_guard/boss_fight,
 /obj/item/organ/stomach,
 /obj/effect/decal/cleanable/blood/gibs/down,
 /obj/effect/decal/cleanable/blood,
@@ -780,9 +780,30 @@
 /obj/structure/ladder,
 /turf/open/floor/rogue/blocks/stonered/tiny,
 /area/rogue/under/cave/orc_arena)
+"mk" = (
+/obj/effect/dungeon_fight_trigger,
+/obj/effect/decal/cleanable/blood/tracks{
+	dir = 4
+	},
+/turf/open/floor/rogue/churchbrick,
+/area/rogue/under/cave/orc_arena)
+"pX" = (
+/obj/effect/landmark/dungeon_guard/boss_fight,
+/obj/effect/decal/cleanable/blood/gibs/down,
+/turf/open/water/swamp,
+/area/rogue/under/cave/orc_arena)
+"qU" = (
+/obj/effect/landmark/dungeon_guard/boss_fight,
+/obj/effect/decal/cleanable/blood,
+/turf/open/water/swamp,
+/area/rogue/under/cave/orc_arena)
 "Lp" = (
 /obj/structure/fluff/traveltile/dungeon/pocket_exit/graggar,
 /turf/open/floor/rogue/blocks/stonered,
+/area/rogue/under/cave/orc_arena)
+"PN" = (
+/obj/effect/landmark/dungeon_guard/boss_fight,
+/turf/open/water/swamp,
 /area/rogue/under/cave/orc_arena)
 
 (1,1,1) = {"
@@ -1312,8 +1333,8 @@ bz
 aa
 bA
 aa
-aW
-aW
+mk
+mk
 bB
 bA
 aa
@@ -1376,7 +1397,7 @@ ag
 bw
 bD
 bG
-bC
+PN
 bG
 bD
 bD
@@ -1407,11 +1428,11 @@ ag
 ag
 bA
 bD
-bF
+pX
 bK
 bG
 bK
-bD
+PN
 bA
 ag
 ag
@@ -1474,7 +1495,7 @@ bC
 bO
 bD
 bD
-bO
+qU
 bD
 bP
 ag

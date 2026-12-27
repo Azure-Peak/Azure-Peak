@@ -15,6 +15,10 @@
 /datum/dungeon_faction/orc_stronghold/orcs
 	name = "orcs"
 	faction_id = QUEST_FACTION_ORC
+	excluded_guard_types = list(
+		/mob/living/carbon/human/species/orc/npc/warlord,
+		/mob/living/carbon/human/species/orc/npc/juggernaut,
+	)
 	completion_pool = list(
 		/obj/item/rogueweapon/stoneaxe/battle/artifact = 1,
 		/obj/item/clothing/head/roguetown/helmet/bascinet/atgervi/gronn/artifact = 1,

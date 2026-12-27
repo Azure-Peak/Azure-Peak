@@ -4,6 +4,7 @@
 	area_types = list(/area/rogue/under/cave/mazedungeon)
 	clear_value = DUNGEON_CLEAR_VALUE_OLD_TEMPLE_MIN
 	clear_value_max = DUNGEON_CLEAR_VALUE_OLD_TEMPLE_MAX
+	boss_guards = DUNGEON_FIGHT_GUARDS_OLD_TEMPLE
 	major = TRUE
 	occupying_factions = list(
 		/datum/dungeon_faction/old_temple/orcs = 1,
@@ -14,6 +15,11 @@
 	faction_id = QUEST_FACTION_ORC
 	boss_types = list(
 		/mob/living/simple_animal/hostile/retaliate/rogue/dragon/broodmother = 1,
+	)
+	boss_guard_types = list(
+		/mob/living/carbon/human/species/orc/npc/berserker = 1,
+		/mob/living/carbon/human/species/orc/npc/marauder = 1,
+		/mob/living/carbon/human/species/orc/npc/archer = 1,
 	)
 	valuables = list(
 		/obj/effect/spawner/lootdrop/random_gem = 8,

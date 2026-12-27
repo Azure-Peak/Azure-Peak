@@ -155,11 +155,17 @@
 	var/boss_type = rolled.pick_boss_type(faction)
 	if(!boss_type)
 		return FALSE
+	populate(rolled, faction, boss_type)
+	seal_chests()
+	respawn_mapped_loot()
+	return TRUE
+
+/datum/dungeon/proc/populate(datum/dungeon_faction/rolled, datum/quest_faction/faction, boss_type)
 	occupation_count++
 	var/mob/living/boss = spawn_dungeon_mob(boss_type, boss_spawn)
 	register_boss(boss)
 	if(faction)
-		queue_guards(faction)
+		queue_guards(faction, rolled.excluded_guard_types)
 	queue_mapped_mobs()
 	start_spawning()
 	boss_ref = WEAKREF(boss)
@@ -172,19 +178,18 @@
 	set_fog(TRUE)
 	reset_boss_levers()
 	set_boss_gates_open(FALSE)
-	seal_chests()
-	respawn_mapped_loot()
-	return TRUE
 
-/datum/dungeon/proc/queue_guards(datum/quest_faction/faction)
-	if(!length(faction.mob_types))
+/datum/dungeon/proc/queue_guards(datum/quest_faction/faction, list/excluded_types)
+	var/list/guard_types = faction.mob_types.Copy()
+	guard_types -= excluded_types
+	if(!length(guard_types))
 		return
 	var/list/ranged_types = list()
-	for(var/path in faction.mob_types)
+	for(var/path in guard_types)
 		if(is_ranged_mob_type(path))
-			ranged_types[path] = faction.mob_types[path]
+			ranged_types[path] = guard_types[path]
 	for(var/obj/effect/landmark/dungeon_guard/guard_spawn as anything in guard_spawns)
-		var/list/candidates = (guard_spawn.ranged && length(ranged_types)) ? ranged_types : faction.mob_types
+		var/list/candidates = (guard_spawn.ranged && length(ranged_types)) ? ranged_types : guard_types
 		queue_group(candidates, guard_spot_budget, DUNGEON_GUARD_SPOT_MAX_MOBS, guard_spawn)
 
 /datum/dungeon/proc/queue_group(list/candidates, budget, max_mobs, atom/spawn_point)
@@ -346,11 +351,7 @@
 		if((reward.loc in chests) || (isturf(reward.loc) && is_type_in_list(get_area(reward), area_types)))
 			qdel(reward)
 	reward_refs.Cut()
-	for(var/datum/weakref/spawned_ref as anything in spawned_refs)
-		var/mob/living/spawned = spawned_ref.resolve()
-		if(spawned && (spawned.stat != DEAD || !spawned.mind))
-			qdel(spawned)
-	spawned_refs.Cut()
+	clear_spawned_mobs()
 	occupier = null
 	quest_faction = null
 	state = DUNGEON_STATE_EMPTY
@@ -358,6 +359,13 @@
 	if(layout)
 		clean_layout()
 		release_party()
+
+/datum/dungeon/proc/clear_spawned_mobs()
+	for(var/datum/weakref/spawned_ref as anything in spawned_refs)
+		var/mob/living/spawned = spawned_ref.resolve()
+		if(spawned && (spawned.stat != DEAD || !spawned.mind))
+			qdel(spawned)
+	spawned_refs.Cut()
 
 /datum/dungeon/proc/set_fog(raised)
 	for(var/obj/effect/oneway/dungeon_fog/fog as anything in fog_walls)

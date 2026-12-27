@@ -36,6 +36,23 @@
 	raised = new_raised
 	invisibility = raised ? 0 : INVISIBILITY_MAXIMUM
 
+/obj/effect/dungeon_fight_trigger
+	name = "boss fight trigger"
+	icon = 'icons/effects/mapping_helpers.dmi'
+	icon_state = "field_dir"
+	invisibility = INVISIBILITY_MAXIMUM
+	anchored = TRUE
+
+/obj/effect/dungeon_fight_trigger/Crossed(atom/movable/AM, oldloc)
+	. = ..()
+	if(!isliving(AM))
+		return
+	var/mob/living/crosser = AM
+	if(!crosser.client || crosser.stat == DEAD)
+		return
+	var/datum/dungeon/dungeon = SSdungeons.get_dungeon_at(src)
+	dungeon?.activate_boss_fight(crosser)
+
 /obj/structure/lever/boss
 	starts_boss_fight = TRUE
 

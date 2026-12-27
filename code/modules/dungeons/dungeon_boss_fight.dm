@@ -70,6 +70,7 @@
 	else if(faction)
 		candidates = faction.mob_types.Copy()
 		candidates -= faction.boss_mob_types
+		candidates -= excluded_guard_types
 	if(!length(candidates))
 		return null
 	if(ranged)

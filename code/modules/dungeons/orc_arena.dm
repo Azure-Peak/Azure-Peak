@@ -4,6 +4,7 @@
 	clear_value = DUNGEON_CLEAR_VALUE_ORC_ARENA_MIN
 	clear_value_max = DUNGEON_CLEAR_VALUE_ORC_ARENA_MAX
 	threat_bands_cleared = DUNGEON_CLEAR_THREAT_BANDS_ORC_ARENA
+	boss_guards = DUNGEON_FIGHT_GUARDS_ORC_ARENA
 	reoccupy_delay = DUNGEON_POCKET_REOCCUPY_DELAY
 	layouts = list(
 		/datum/map_template/dungeon_layout/orc_arena = 1,

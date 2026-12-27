@@ -12054,6 +12054,10 @@
 	},
 /turf/open/floor/rogue/cobble,
 /area/rogue/under/cave/his_vault/four)
+"caY" = (
+/obj/effect/dungeon_fight_trigger,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/mazedungeon)
 "cbc" = (
 /obj/structure/fluff/statue/astrata,
 /turf/open/floor/rogue/hexstone,
@@ -12104,6 +12108,17 @@
 	},
 /turf/open/floor/carpet/stellar,
 /area/rogue/under/town/sewer)
+"cbM" = (
+/obj/effect/landmark/dungeon_guard/boss_fight,
+/obj/effect/decal/cobbleedge{
+	dir = 1;
+	icon_state = "borderfall"
+	},
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/rogue/tile/masonic{
+	dir = 4
+	},
+/area/rogue/under/cave/dukecourt)
 "cbQ" = (
 /obj/structure/closet/crate/chest/inqcrate{
 	name = "Prisoner Clothes"
@@ -13906,6 +13921,7 @@
 /turf/open/floor/rogue/cobble/mossy,
 /area/rogue/under/cave/his_vault/four)
 "crB" = (
+/obj/effect/spawner/lootdrop/roguetown/dungeon/armor,
 /obj/structure/rack/rogue,
 /obj/item/ingot/bronze,
 /turf/open/floor/rogue/herringbone,
@@ -14339,6 +14355,10 @@
 /obj/machinery/light/rogue/candle/blue,
 /turf/open/floor/rogue/hexstone,
 /area/rogue/indoors/town/pestra_sanctum)
+"cvB" = (
+/obj/effect/landmark/dungeon_guard/boss_fight,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/mazedungeon)
 "cvC" = (
 /obj/structure/chair/bench/church/smallbench{
 	dir = 8;
@@ -15107,6 +15127,7 @@
 /turf/open/floor/rogue/blocks,
 /area/rogue/indoors/town)
 "cCp" = (
+/obj/effect/spawner/lootdrop/roguetown/dungeon/weapons,
 /obj/structure/rack/rogue,
 /obj/item/ingot/tin,
 /turf/open/floor/rogue/herringbone,
@@ -15121,6 +15142,7 @@
 /turf/open/floor/rogue/dirt,
 /area/rogue/outdoors/mountains)
 "cCu" = (
+/obj/effect/spawner/lootdrop/medium_armor_spawner,
 /obj/structure/closet/crate/chest,
 /obj/item/reagent_containers/powder/salt,
 /obj/item/reagent_containers/powder/salt,
@@ -15357,6 +15379,7 @@
 /turf/open/transparent/openspace,
 /area/rogue/indoors/town)
 "cEh" = (
+/obj/effect/spawner/lootdrop/roguetown/dungeon/materials,
 /obj/structure/rack/rogue,
 /obj/item/ingot/copper,
 /turf/open/floor/rogue/herringbone,
@@ -30655,6 +30678,7 @@
 /turf/open/floor/rogue/hexstone,
 /area/rogue/indoors/town/church/chapel)
 "ffq" = (
+/obj/effect/dungeon_fight_trigger,
 /obj/structure/bars/passage/shutter{
 	redstone_id = "prisongate1"
 	},
@@ -34882,6 +34906,7 @@
 /turf/open/floor/rogue/grassyel,
 /area/rogue/druidsgrove)
 "fOD" = (
+/obj/effect/spawner/lootdrop/roguetown/dungeon/materials,
 /obj/structure/rack/rogue,
 /obj/item/ingot/iron,
 /turf/open/floor/rogue/herringbone,
@@ -36307,6 +36332,17 @@
 	},
 /turf/open/water/bloody,
 /area/rogue/under/cave/taricheamanor)
+"gbA" = (
+/obj/effect/landmark/dungeon_guard/boss_fight,
+/obj/effect/decal/cobbleedge{
+	dir = 1;
+	icon_state = "borderfall"
+	},
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/rogue/tile/masonic{
+	dir = 8
+	},
+/area/rogue/under/cave/dukecourt)
 "gbB" = (
 /obj/structure/mineral_door/wood/towner/fisher,
 /turf/open/floor/rogue/ruinedwood/herringbone,
@@ -41133,6 +41169,7 @@
 /turf/open/floor/rogue/grassred,
 /area/rogue/druidsgrove)
 "gUE" = (
+/obj/effect/spawner/lootdrop/roguetown/dungeon/armor,
 /obj/structure/rack/rogue,
 /obj/item/reagent_containers/glass/cup,
 /obj/item/reagent_containers/glass/bottle/rogue/beer/stonebeardreserve,
@@ -46339,6 +46376,7 @@
 /turf/open/floor/rogue/grass,
 /area/rogue/outdoors/mountains)
 "hMT" = (
+/obj/effect/dungeon_fight_trigger,
 /obj/structure/bars/passage/steel{
 	redstone_id = "duke"
 	},
@@ -51093,6 +51131,7 @@
 /turf/closed/mineral/rogue/bedrock,
 /area/rogue/under/cave/dungeon1/gethsmane)
 "iCy" = (
+/obj/effect/spawner/lootdrop/roguetown/dungeon/money,
 /obj/structure/closet/crate/roguecloset/crafted,
 /obj/item/clothing/head/roguetown/roguehood/black,
 /obj/item/storage/belt/rogue/leather/black,
@@ -51185,6 +51224,7 @@
 /turf/open/floor/rogue/ruinedwood,
 /area/rogue/indoors/town)
 "iDD" = (
+/obj/effect/dungeon_fight_trigger,
 /obj/structure/gate{
 	gid = "psydoor";
 	name = "Ancient Library";
@@ -53147,6 +53187,7 @@
 /turf/open/floor/rogue/cobble,
 /area/rogue/under/cave/menageriedungeon)
 "iUV" = (
+/obj/effect/spawner/lootdrop/valuable_tableware_spawner,
 /obj/structure/table/church/m/alt,
 /obj/item/natural/stone,
 /turf/open/floor/rogue/blocks,
@@ -54699,6 +54740,7 @@
 /turf/open/transparent/openspace,
 /area/rogue/outdoors/mountains/decap/gunduzirak)
 "jij" = (
+/obj/effect/spawner/lootdrop/general_loot_hi,
 /obj/structure/closet/crate/roguecloset/inn/chest,
 /obj/item/clothing/suit/roguetown/armor/leather/jacket/artijacket,
 /obj/item/clothing/suit/roguetown/shirt/undershirt/artificer,
@@ -54793,6 +54835,7 @@
 /turf/open/floor/rogue/churchrough,
 /area/rogue/indoors/town/church/chapel)
 "jja" = (
+/obj/effect/spawner/lootdrop/roguetown/dungeon/money,
 /obj/structure/closet/crate/roguecloset/crafted,
 /turf/open/floor/rogue/blocks,
 /area/rogue/outdoors/mountains/decap/gunduzirak)
@@ -64232,6 +64275,15 @@
 /obj/item/natural/feather,
 /turf/open/floor/rogue/blocks,
 /area/rogue/under/cave/taricheamanor)
+"kLF" = (
+/obj/effect/landmark/dungeon_guard/boss_fight,
+/obj/effect/decal/cobbleedge{
+	dir = 1;
+	icon_state = "borderfall"
+	},
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/rogue/tile/masonic/single,
+/area/rogue/under/cave/dukecourt)
 "kLH" = (
 /obj/structure/plasticflaps,
 /obj/effect/decal/remains/human,
@@ -68844,6 +68896,10 @@
 /obj/structure/fluff/railing/fence,
 /turf/open/floor/rogue/grasscold,
 /area/rogue/outdoors/mountains/decap)
+"lxf" = (
+/obj/effect/landmark/dungeon_guard/boss_fight,
+/turf/open/floor/rogue/concrete,
+/area/rogue/under/cave/goblinfort)
 "lxg" = (
 /obj/structure/fluff/railing/corner/north_east,
 /turf/open/transparent/openspace,
@@ -69486,6 +69542,7 @@
 /turf/open/floor/rogue/hexstone,
 /area/rogue/under/cave/fishmandungeon)
 "lCW" = (
+/obj/effect/spawner/lootdrop/general_loot_hi,
 /obj/structure/closet/crate/roguecloset/inn/chest,
 /obj/item/rogueweapon/huntingknife/idagger/navaja,
 /turf/open/floor/rogue/blocks,
@@ -77018,6 +77075,12 @@
 	},
 /turf/open/floor/rogue/AzureSand,
 /area/rogue/outdoors/beach)
+"mOl" = (
+/obj/effect/spawner/lootdrop/roguetown/dungeon/tools,
+/obj/structure/rack/rogue,
+/obj/item/quiver/javelin/iron,
+/turf/open/floor/rogue/cobble,
+/area/rogue/outdoors/mountains/decap/gunduzirak)
 "mOs" = (
 /obj/effect/decal/cleanable/dirt/cobweb{
 	dir = 4
@@ -81196,6 +81259,10 @@
 	},
 /turf/open/floor/rogue/cobble/mossy,
 /area/rogue/outdoors/town)
+"nAz" = (
+/obj/effect/landmark/dungeon_guard/boss_fight,
+/turf/open/floor/rogue/church,
+/area/rogue/under/cave/goblinfort)
 "nAA" = (
 /obj/structure/fluff/walldeco/painting/seraphina{
 	pixel_y = 32
@@ -87646,6 +87713,7 @@
 /turf/open/floor/rogue/blocks/stonered,
 /area/rogue/under/underdark/north)
 "oDf" = (
+/obj/effect/spawner/lootdrop/roguetown/dungeon/weapons,
 /obj/structure/rack/rogue,
 /obj/item/flashlight/flare/torch/lantern/copper,
 /turf/open/floor/rogue/naturalstone,
@@ -88117,6 +88185,7 @@
 /turf/open/floor/rogue/ruinedwood/herringbone,
 /area/rogue/indoors/town)
 "oGT" = (
+/obj/effect/spawner/lootdrop/valuable_tableware_spawner,
 /obj/structure/table/wood/poor,
 /obj/item/storage/belt/rogue/leather/plaquegold,
 /obj/machinery/light/rogue/candle/off,
@@ -95253,6 +95322,7 @@
 /turf/open/floor/rogue/churchbrick,
 /area/rogue/under/cave/scarymaze)
 "pOB" = (
+/obj/effect/spawner/lootdrop/helmet_spawner,
 /obj/structure/closet/crate/chest,
 /obj/item/compost,
 /obj/item/compost,
@@ -96135,6 +96205,7 @@
 /turf/open/transparent/openspace,
 /area/rogue/outdoors/town/roofs/keep)
 "pVl" = (
+/obj/effect/spawner/lootdrop/medium_armor_spawner,
 /obj/structure/closet/crate/chest,
 /obj/item/reagent_containers/food/snacks/rogue/egg,
 /obj/item/reagent_containers/food/snacks/rogue/egg,
@@ -97945,6 +98016,10 @@
 	},
 /turf/open/floor/rogue/hexstone,
 /area/rogue/indoors/shelter/woods)
+"qkf" = (
+/obj/effect/landmark/dungeon_guard/boss_fight,
+/turf/open/floor/carpet/stellar,
+/area/rogue/under/cave/goblinfort)
 "qkh" = (
 /turf/open/floor/rogue/rooftop/north,
 /area/rogue/outdoors/beach/forest/south)
@@ -99428,6 +99503,7 @@
 /turf/open/floor/rogue/blocks,
 /area/rogue/outdoors/beach/forest/south)
 "qxX" = (
+/obj/effect/spawner/lootdrop/roguetown/dungeon/armor,
 /obj/structure/rack/rogue,
 /obj/item/clothing/shoes/roguetown/boots/armor/iron,
 /turf/open/floor/rogue/cobble,
@@ -103774,6 +103850,7 @@
 /turf/open/floor/rogue/dirt,
 /area/rogue/outdoors/mountains/decap)
 "rjO" = (
+/obj/effect/spawner/lootdrop/roguetown/dungeon/weapons,
 /obj/structure/rack/rogue,
 /obj/item/rogueweapon/sickle/copper,
 /turf/open/floor/rogue/cobble,
@@ -105301,6 +105378,7 @@
 /turf/open/floor/rogue/cobble,
 /area/rogue/under/cave/menageriedeep)
 "rwL" = (
+/obj/effect/dungeon_fight_trigger,
 /obj/structure/bars/passage/steel{
 	redstone_id = "duke"
 	},
@@ -114361,6 +114439,7 @@
 /turf/open/water/ocean,
 /area/rogue/outdoors/beach)
 "sUa" = (
+/obj/effect/spawner/lootdrop/roguetown/dungeon/weapons,
 /obj/structure/rack/rogue,
 /obj/item/rogueweapon/spear/stone/copper,
 /turf/open/floor/rogue/naturalstone,
@@ -119172,6 +119251,7 @@
 /turf/open/floor/rogue/ruinedwood/spiral,
 /area/rogue/indoors)
 "tJC" = (
+/obj/effect/spawner/lootdrop/cheap_jewelry_spawner,
 /obj/structure/table/church/m/alt,
 /obj/item/clothing/cloak/tabard/devotee/malum,
 /obj/item/clothing/neck/roguetown/psicross/malum,
@@ -122145,6 +122225,7 @@
 /turf/open/floor/rogue/cobble,
 /area/rogue/under/cave/his_vault)
 "ujl" = (
+/obj/effect/spawner/lootdrop/roguetown/dungeon/money,
 /obj/structure/closet/crate/chest/neu,
 /obj/item/reagent_containers/glass/bottle/alchemical/perpot,
 /turf/open/floor/rogue/naturalstone,
@@ -124082,6 +124163,7 @@
 /turf/open/water/ocean/deep,
 /area/rogue/outdoors/beach)
 "uAn" = (
+/obj/effect/spawner/lootdrop/valuable_tableware_spawner,
 /obj/structure/table/wood/fancy/orange,
 /obj/item/reagent_containers/glass/bottle/waterskin/purifier,
 /turf/open/floor/rogue/herringbone,
@@ -129991,6 +130073,7 @@
 /turf/open/floor/rogue/ruinedwood/spiral,
 /area/rogue/indoors/town)
 "vAs" = (
+/obj/effect/dungeon_fight_trigger,
 /obj/structure/bars/passage/steel{
 	redstone_id = "duke"
 	},
@@ -131092,6 +131175,7 @@
 /turf/open/floor/rogue/ruinedwood,
 /area/rogue/indoors)
 "vJY" = (
+/obj/effect/spawner/lootdrop/roguetown/dungeon/weapons,
 /obj/structure/rack/rogue,
 /obj/item/quiver/javelin/iron,
 /turf/open/floor/rogue/cobble,
@@ -140181,6 +140265,7 @@
 /turf/open/floor/rogue/tile,
 /area/rogue/under/cave/mazedungeon)
 "xlv" = (
+/obj/effect/spawner/lootdrop/roguetown/dungeon/armor,
 /obj/structure/rack/rogue,
 /obj/item/ammo_casing/caseless/rogue/arrow/elemental/fire,
 /turf/open/floor/rogue/concrete,
@@ -141920,6 +142005,7 @@
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/druidsgrove)
 "xzd" = (
+/obj/effect/spawner/lootdrop/roguetown/dungeon/armor,
 /obj/structure/rack/rogue,
 /obj/item/storage/roguebag,
 /obj/item/rogueweapon/pick/steel,
@@ -208999,10 +209085,10 @@ xlz
 xlz
 bnv
 cHe
+cvB
 cHe
 cHe
-cHe
-cHe
+cvB
 gCP
 iDD
 cHe
@@ -209456,7 +209542,7 @@ oxH
 oxH
 oxH
 cHe
-cHe
+caY
 cHe
 cHe
 wCE
@@ -209908,7 +209994,7 @@ vto
 xHF
 iIH
 bnv
-cHe
+caY
 gCP
 cHe
 ilG
@@ -211263,7 +211349,7 @@ oxH
 oxH
 oxH
 oxH
-cHe
+cvB
 ifT
 dKf
 wAJ
@@ -211711,7 +211797,7 @@ mam
 xlz
 cHe
 cHe
-cHe
+cvB
 cHe
 cHe
 bnv
@@ -324166,7 +324252,7 @@ fzX
 ucm
 dBW
 hOT
-rmi
+kLF
 ufh
 dXP
 nXO
@@ -325070,7 +325156,7 @@ fzX
 bHS
 ucm
 keQ
-uNL
+cbM
 bnX
 xIJ
 kii
@@ -327782,7 +327868,7 @@ fzX
 vZU
 ucm
 ucm
-cLs
+gbA
 iHi
 eFL
 exw
@@ -328686,7 +328772,7 @@ fzX
 pMC
 dBW
 cck
-rmi
+kLF
 nZf
 aJj
 nXO
@@ -387536,7 +387622,7 @@ xPe
 sIK
 sIK
 ubJ
-vJY
+mOl
 sIK
 vJY
 lpu
@@ -538917,7 +539003,7 @@ oyf
 mRu
 uPk
 cmU
-hrT
+nAz
 hrT
 wRb
 upT
@@ -540726,9 +540812,9 @@ mQP
 uPk
 qJN
 cmU
+lxf
 cmU
-cmU
-cmU
+lxf
 cmU
 qJN
 uPk
@@ -542082,9 +542168,9 @@ mQP
 uPk
 tWB
 uPk
+qkf
 tGM
-tGM
-tGM
+qkf
 uPk
 tWB
 uPk

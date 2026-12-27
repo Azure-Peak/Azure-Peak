@@ -3,6 +3,7 @@
 	threat_region = THREAT_REGION_AZUREAN_COAST
 	area_types = list(/area/rogue/under/cave/dukecourt)
 	clear_value = DUNGEON_CLEAR_VALUE_MANOR
+	boss_guards = DUNGEON_FIGHT_GUARDS_MANOR
 	major = TRUE
 	occupying_factions = list(
 		/datum/dungeon_faction/manor/fallen_duke = 1,
@@ -13,6 +14,10 @@
 	faction_id = QUEST_FACTION_LICH_DEADITE
 	boss_types = list(
 		/mob/living/carbon/human/species/skeleton/npc/fallenduke = 1,
+	)
+	boss_guard_types = list(
+		/mob/living/carbon/human/species/skeleton/npc/hardspread = 2,
+		/mob/living/carbon/human/species/skeleton/npc/archer = 1,
 	)
 	completion_pool = list(
 		/obj/item/rogueweapon/contraption/steelprosthetic/artifact = 1,
