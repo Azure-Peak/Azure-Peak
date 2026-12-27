@@ -2,6 +2,9 @@
 	if(istype(mapped, /obj/structure/mineral_door))
 		var/obj/structure/mineral_door/door = mapped
 		return !door.brokenstate
+	if(istype(mapped, /obj/structure/lever/dungeon))
+		var/obj/structure/lever/dungeon/lever = mapped
+		return !lever.locks_boss_fight
 	return istype(mapped, /obj/structure/bars/passage) || istype(mapped, /obj/structure/gate) || istype(mapped, /obj/structure/lever)
 
 /datum/dungeon/proc/reset_fixtures()
@@ -11,7 +14,7 @@
 		if(record.boss_gate)
 			boss_gates |= current
 		if(record.boss_lever)
-			var/obj/structure/lever/lever = current
+			var/obj/structure/lever/dungeon/lever = current
 			lever.dungeon = src
 			boss_levers |= lever
 
@@ -77,8 +80,8 @@
 		boss_gate = gate.boss_gate
 		if(gate.attached_to)
 			winch_ref = WEAKREF(gate.attached_to)
-	else if(istype(mapped, /obj/structure/lever))
-		var/obj/structure/lever/lever = mapped
+	else if(istype(mapped, /obj/structure/lever/dungeon))
+		var/obj/structure/lever/dungeon/lever = mapped
 		boss_lever = lever.starts_boss_fight
 
 /datum/dungeon_layout_object/fixture/is_worn(obj/current)

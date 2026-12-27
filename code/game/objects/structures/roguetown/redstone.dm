@@ -145,46 +145,9 @@ GLOBAL_LIST_EMPTY(redstone_objs)
 	anchored = TRUE
 	max_integrity = 3000
 	var/toggled = FALSE
-	/// Whether it will start the boss fight in a dungeon.
-	var/starts_boss_fight = FALSE
-	/// Whether it is needed to start a boss fight in a dungeon. All levers picked for the run must be activated for it.
-	var/locks_boss_fight = FALSE
-	/// Which part of the dungeon this lock lever is in, such as "west" or "east". Any text works, set it on the map.
-	/// Levers with the same wing are not picked together unless there are too few wings to go around. Leave it empty to ignore this.
-	var/wing
-	var/datum/dungeon/dungeon
 	redstone_structure = TRUE
 
-/obj/structure/lever/Initialize(mapload)
-	. = ..()
-	if(starts_boss_fight)
-		SSdungeons.boss_levers += src
-	if(locks_boss_fight)
-		SSdungeons.lock_levers += src
-
-/obj/structure/lever/Destroy()
-	if(starts_boss_fight)
-		SSdungeons.boss_levers -= src
-		dungeon?.boss_levers -= src
-		dungeon = null
-	if(locks_boss_fight)
-		SSdungeons.lock_levers -= src
-		dungeon?.lock_levers -= src
-		dungeon?.picked_levers -= src
-		dungeon = null
-	return ..()
-
 /obj/structure/lever/proc/toggle(mob/user)
-	if(locks_boss_fight && toggled)
-		to_chat(user, span_warning("[src] seems stuck."))
-		return
-	if(starts_boss_fight && dungeon)
-		switch(dungeon.offer_challenge(user, src))
-			if(DUNGEON_TRIGGER_BLOCKED)
-				return
-			if(DUNGEON_TRIGGER_CHALLENGED)
-				flip()
-				return
 	flip()
 	actuate(user)
 
@@ -196,19 +159,6 @@ GLOBAL_LIST_EMPTY(redstone_objs)
 /obj/structure/lever/proc/actuate(mob/user)
 	for(var/obj/structure/O in redstone_attached)
 		INVOKE_ASYNC(O, TYPE_PROC_REF(/obj/structure, redstone_triggered))
-	if(!starts_boss_fight || !dungeon)
-		return
-	dungeon.set_boss_gates_open(toggled)
-	if(toggled)
-		dungeon.activate_boss_fight(user)
-
-/obj/structure/lever/proc/reset_toggle()
-	if(!toggled)
-		return
-	toggled = FALSE
-	icon_state = initial(icon_state)
-	for(var/obj/structure/attached as anything in redstone_attached)
-		INVOKE_ASYNC(attached, TYPE_PROC_REF(/obj/structure, redstone_triggered))
 
 /obj/structure/lever/get_mechanics_examine(mob/user)
 	. = ..()

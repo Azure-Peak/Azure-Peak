@@ -1817,7 +1817,7 @@
 /area/rogue/under/cave/besieged_castle)
 "hv" = (
 /obj/structure/table/wood,
-/obj/structure/lever/wall/boss_lock{
+/obj/structure/lever/dungeon/lock/wall{
 	pixel_x = -32
 	},
 /turf/open/floor/rogue/tile/masonic/single,
@@ -3501,7 +3501,7 @@
 /area/rogue/under/cave/besieged_castle)
 "Dj" = (
 /obj/structure/trap/shock,
-/obj/structure/lever/wall/boss_lock{
+/obj/structure/lever/dungeon/lock/wall{
 	pixel_y = 32
 	},
 /turf/open/water/bath,

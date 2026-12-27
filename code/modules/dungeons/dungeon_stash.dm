@@ -15,74 +15,120 @@ GLOBAL_LIST_INIT(dungeon_room_chests, list(
 	/obj/structure/closet/crate/chest/neu = 1,
 ))
 
-/datum/dungeon/proc/record_rooms()
-	for(var/atom/center as anything in lock_levers + stash_spots)
-		room_turfs[center] = find_room_turfs(center)
+/datum/dungeon_layout_object/fixture/lock_lever
+	var/wing
+	var/obj/effect/landmark/dungeon_stash/spot
 
-/datum/dungeon/proc/find_room_turfs(atom/center)
+/datum/dungeon_layout_object/fixture/lock_lever/New(obj/structure/lever/dungeon/mapped, obj/effect/landmark/dungeon_stash/spot)
+	..(mapped)
+	wing = mapped.wing
+	src.spot = spot
+
+/datum/dungeon/proc/record_rooms()
+	for(var/obj/effect/landmark/dungeon_stash/spot as anything in stash_spots)
+		room_turfs[spot] = find_room_turfs(spot)
+	for(var/obj/structure/lever/dungeon/lever as anything in lock_levers)
+		lever_records += new /datum/dungeon_layout_object/fixture/lock_lever(lever, find_lever_spot(lever))
+
+/datum/dungeon/proc/find_lever_spot(obj/structure/lever/dungeon/lever)
+	var/turf/lever_turf = get_turf(lever)
+	var/closest = INFINITY
+	for(var/obj/effect/landmark/dungeon_stash/spot as anything in stash_spots)
+		if(spot.z != lever_turf.z)
+			continue
+		var/distance = get_dist(spot, lever_turf)
+		if(distance >= closest || !(lever_turf in dview(DUNGEON_ROOM_RANGE, get_turf(spot))))
+			continue
+		closest = distance
+		. = spot
+
+/datum/dungeon/proc/find_room_turfs(obj/effect/landmark/dungeon_stash/spot)
 	. = list()
-	for(var/turf/open/tile in dview(DUNGEON_ROOM_RANGE, get_turf(center)))
+	for(var/turf/open/tile in dview(DUNGEON_ROOM_RANGE, get_turf(spot)))
 		if(istype(tile, /turf/open/transparent/openspace) || istype(tile, /turf/open/water) || istype(tile, /turf/open/lava))
 			continue
 		if(is_type_in_list(get_area(tile), area_types))
 			. += tile
 
 /datum/dungeon/proc/pick_rooms()
-	picked_levers.Cut()
-	picked_stashes.Cut()
-	var/list/spare_levers = list()
-	var/list/used_wings = list()
-	for(var/obj/structure/lever/lever as anything in shuffle(lock_levers))
-		if(length(picked_levers) >= lever_rooms || (lever.wing && (lever.wing in used_wings)))
-			spare_levers += lever
-			continue
-		picked_levers += lever
-		used_wings += lever.wing
-	while(length(picked_levers) < lever_rooms && length(spare_levers))
-		picked_levers += popleft(spare_levers)
-	for(var/obj/structure/lever/lever as anything in lock_levers)
-		lever.invisibility = (lever in picked_levers) ? 0 : INVISIBILITY_MAXIMUM
+	picked_lever_rooms.Cut()
+	picked_stash_rooms.Cut()
+	var/list/picked_records = pick_lever_records()
+	for(var/datum/dungeon_layout_object/fixture/lock_lever/record as anything in lever_records)
+		if(record in picked_records)
+			restore_lock_lever(record)
+			if(record.spot)
+				picked_lever_rooms |= record.spot
+		else
+			var/obj/structure/lever/dungeon/unpicked = record.object_ref.resolve()
+			if(unpicked)
+				qdel(unpicked)
 	for(var/obj/effect/landmark/dungeon_stash/spot as anything in shuffle(stash_spots))
-		if(length(picked_stashes) >= stash_rooms)
+		if(length(picked_stash_rooms) >= stash_rooms)
 			break
 		if(!is_in_picked_room(spot))
-			picked_stashes += spot
+			picked_stash_rooms += spot
 
-/datum/dungeon/proc/is_in_picked_room(atom/spot)
+/datum/dungeon/proc/pick_lever_records()
+	. = list()
+	var/list/spare_records = list()
+	var/list/used_wings = list()
+	var/list/used_spots = list()
+	for(var/datum/dungeon_layout_object/fixture/lock_lever/record as anything in shuffle(lever_records))
+		if(length(.) >= lever_rooms || (record.wing && (record.wing in used_wings)) || (record.spot && (record.spot in used_spots)))
+			spare_records += record
+			continue
+		. += record
+		used_wings += record.wing
+		used_spots += record.spot
+	while(length(.) < lever_rooms && length(spare_records))
+		. += popleft(spare_records)
+
+/datum/dungeon/proc/restore_lock_lever(datum/dungeon_layout_object/fixture/lock_lever/record)
+	record.restore(area_types)
+	var/obj/structure/lever/dungeon/lever = record.object_ref.resolve()
+	lever.wing = record.wing
+	lever.dungeon = src
+	lock_levers |= lever
+
+/datum/dungeon/proc/is_in_picked_room(obj/effect/landmark/dungeon_stash/spot)
+	var/list/picked_rooms = picked_lever_rooms + picked_stash_rooms
+	if(spot in picked_rooms)
+		return TRUE
 	var/turf/spot_turf = get_turf(spot)
-	for(var/atom/center as anything in picked_levers + picked_stashes)
-		if(spot_turf in room_turfs[center])
+	for(var/obj/effect/landmark/dungeon_stash/picked_spot as anything in picked_rooms)
+		if(spot_turf in room_turfs[picked_spot])
 			return TRUE
 	return FALSE
 
 /datum/dungeon/proc/queue_room_guards()
-	for(var/atom/center as anything in picked_levers)
-		queue_room_group(center, lever_room_guards)
-	for(var/atom/center as anything in picked_stashes)
-		queue_room_group(center, stash_room_guards)
+	for(var/obj/effect/landmark/dungeon_stash/spot as anything in picked_lever_rooms)
+		queue_room_group(spot, lever_room_guards)
+	for(var/obj/effect/landmark/dungeon_stash/spot as anything in picked_stash_rooms)
+		queue_room_group(spot, stash_room_guards)
 
-/datum/dungeon/proc/queue_room_group(atom/center, budget)
+/datum/dungeon/proc/queue_room_group(obj/effect/landmark/dungeon_stash/spot, budget)
 	if(budget <= 0)
 		return
 	var/list/free_turfs = list()
-	for(var/turf/tile as anything in room_turfs[center])
+	for(var/turf/tile as anything in room_turfs[spot])
 		if(!tile.is_blocked_turf())
 			free_turfs += tile
 	if(!length(free_turfs))
-		free_turfs += get_turf(center)
+		free_turfs += get_turf(spot)
 	for(var/mob_type in compose_threat_picks(occupier.get_guard_types(), budget, DUNGEON_ROOM_MAX_GUARDS))
 		spawn_queue += new /datum/dungeon_spawn_order(mob_type, pick(free_turfs))
 
 /datum/dungeon/proc/fill_rooms()
-	for(var/atom/center as anything in picked_levers)
-		fill_room(center, lever_room_loot)
-	for(var/atom/center as anything in picked_stashes)
-		fill_room(center, stash_room_loot)
+	for(var/obj/effect/landmark/dungeon_stash/spot as anything in picked_lever_rooms)
+		fill_room(spot, lever_room_loot)
+	for(var/obj/effect/landmark/dungeon_stash/spot as anything in picked_stash_rooms)
+		fill_room(spot, stash_room_loot)
 
-/datum/dungeon/proc/fill_room(atom/center, average_loot)
+/datum/dungeon/proc/fill_room(obj/effect/landmark/dungeon_stash/spot, average_loot)
 	if(average_loot <= 0)
 		return
-	var/list/containers = get_room_containers(center) + place_room_chests(center)
+	var/list/containers = get_room_containers(spot) + place_room_chests(spot)
 	var/budget = rand(round(average_loot * (1 - DUNGEON_ROOM_LOOT_SPREAD)), round(average_loot * (1 + DUNGEON_ROOM_LOOT_SPREAD)))
 	var/list/candidates = GLOB.dungeon_room_loot.Copy()
 	while(length(candidates))
@@ -92,15 +138,15 @@ GLOBAL_LIST_INIT(dungeon_room_chests, list(
 			candidates -= spawner_type
 			continue
 		budget -= cost
-		var/atom/destination = length(containers) ? pick(containers) : get_turf(center)
+		var/atom/destination = length(containers) ? pick(containers) : get_turf(spot)
 		var/list/before = destination.contents.Copy()
 		new spawner_type(destination)
 		for(var/obj/loot in destination.contents - before)
 			loot_refs += WEAKREF(loot)
 
-/datum/dungeon/proc/get_room_containers(atom/center)
+/datum/dungeon/proc/get_room_containers(obj/effect/landmark/dungeon_stash/spot)
 	. = list()
-	for(var/turf/tile as anything in room_turfs[center])
+	for(var/turf/tile as anything in room_turfs[spot])
 		for(var/obj/structure/closet/container in tile)
 			if(container.locked || istype(container, /obj/structure/closet/crate/chest/dungeon))
 				continue
@@ -108,10 +154,10 @@ GLOBAL_LIST_INIT(dungeon_room_chests, list(
 			if(!container.opened)
 				. += container
 
-/datum/dungeon/proc/place_room_chests(atom/center)
+/datum/dungeon/proc/place_room_chests(obj/effect/landmark/dungeon_stash/spot)
 	. = list()
 	var/list/chest_turfs = list()
-	for(var/turf/tile as anything in room_turfs[center])
+	for(var/turf/tile as anything in room_turfs[spot])
 		if(can_hold_chest(tile))
 			chest_turfs += tile
 	for(var/i in 1 to min(rand(DUNGEON_ROOM_CHESTS_MIN, DUNGEON_ROOM_CHESTS_MAX), length(chest_turfs)))

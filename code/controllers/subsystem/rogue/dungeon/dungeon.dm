@@ -51,14 +51,14 @@ SUBSYSTEM_DEF(dungeons)
 			continue
 		dungeon.fog_walls += fog
 		fog.dungeon = dungeon
-	for(var/obj/structure/lever/lever as anything in boss_levers)
+	for(var/obj/structure/lever/dungeon/lever as anything in boss_levers)
 		var/datum/dungeon/dungeon = get_dungeon_at(lever)
 		if(!dungeon)
 			stack_trace("Dungeon boss lever outside any dungeon area at [AREACOORD(lever)]")
 			continue
 		dungeon.boss_levers += lever
 		lever.dungeon = dungeon
-	for(var/obj/structure/lever/lever as anything in lock_levers)
+	for(var/obj/structure/lever/dungeon/lever as anything in lock_levers)
 		var/datum/dungeon/dungeon = get_dungeon_at(lever)
 		if(!dungeon)
 			stack_trace("Dungeon lock lever outside any dungeon area at [AREACOORD(lever)]")

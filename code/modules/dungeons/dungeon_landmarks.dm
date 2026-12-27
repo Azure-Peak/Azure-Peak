@@ -9,6 +9,7 @@
 
 /// Dungeon stash is a room with extra guards and loot, designed to replace the old loot spawner system and encourage people to "full clear" a dungeon, alongside the lever room.
 /// A "room" is defined as an up to 7 range area from the landmark, excluding walls and anything behind them.
+/// If there's a boss fight lever, it will be used as a lever room instead of a normal stash room. It will be placed in middle of each side room you want to have loot in. If it is not picked as a lever room, the dungeon lever will be deleted after the fact.
 /obj/effect/landmark/dungeon_stash
 	name = "dungeon stash room"
 	icon = 'icons/effects/dungeon_landmarks.dmi'

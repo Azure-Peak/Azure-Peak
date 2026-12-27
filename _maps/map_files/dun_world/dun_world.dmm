@@ -105239,7 +105239,7 @@
 "rvF" = (
 /obj/structure/rack/rogue,
 /obj/item/bedroll,
-/obj/structure/lever/wall/boss{
+/obj/structure/lever/dungeon/boss/wall{
 	pixel_y = 32
 	},
 /turf/open/floor/rogue/cobble/mossy,
@@ -108233,7 +108233,7 @@
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/under/cave)
 "rTC" = (
-/obj/structure/lever/boss,
+/obj/structure/lever/dungeon/boss,
 /turf/open/floor/rogue/naturalstone,
 /area/rogue/under/cave/dragonden)
 "rTF" = (
@@ -114804,7 +114804,7 @@
 /turf/open/floor/rogue/rooftop/green/north,
 /area/rogue/outdoors/town/roofs)
 "sWI" = (
-/obj/structure/lever/boss,
+/obj/structure/lever/dungeon/boss,
 /turf/open/floor/rogue/hexstone,
 /area/rogue/under/cave/taricheamanor)
 "sWK" = (
@@ -120768,7 +120768,7 @@
 	},
 /area/rogue/indoors/shelter)
 "tVK" = (
-/obj/structure/lever/boss,
+/obj/structure/lever/dungeon/boss,
 /turf/open/floor/rogue/concrete,
 /area/rogue/under/cave/taricheamanor)
 "tVN" = (

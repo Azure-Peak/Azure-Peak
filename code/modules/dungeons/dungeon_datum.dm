@@ -59,8 +59,9 @@
 	var/list/loot_refs = list()
 	var/list/stash_spots = list()
 	var/list/room_turfs = list()
-	var/list/picked_levers = list()
-	var/list/picked_stashes = list()
+	var/list/lever_records = list()
+	var/list/picked_lever_rooms = list()
+	var/list/picked_stash_rooms = list()
 	/// How many lever rooms are picked each run. A lever room is a room with a lever that gates the boss fight, and usually comes with extra guards and loot.
 	var/lever_rooms = 0
 	var/lever_room_loot = 0
@@ -438,7 +439,7 @@
 		fog.set_raised(raised)
 
 /datum/dungeon/proc/reset_boss_levers()
-	for(var/obj/structure/lever/lever as anything in boss_levers + lock_levers)
+	for(var/obj/structure/lever/dungeon/lever as anything in boss_levers + lock_levers)
 		lever.reset_toggle()
 
 /datum/dungeon/proc/set_boss_gates_open(open)

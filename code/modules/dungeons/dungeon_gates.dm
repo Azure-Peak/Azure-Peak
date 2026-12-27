@@ -53,22 +53,86 @@
 	var/datum/dungeon/dungeon = SSdungeons.get_dungeon_at(src)
 	dungeon?.activate_boss_fight(crosser)
 
-/obj/structure/lever/boss
+/obj/structure/lever/dungeon
+	var/datum/dungeon/dungeon
+	/// Whether it will start the boss fight in a dungeon.
+	var/starts_boss_fight = FALSE
+	/// Whether it is needed to start a boss fight in a dungeon. All levers picked for the run must be activated for it.
+	var/locks_boss_fight = FALSE
+	/// Which part of the dungeon this lock lever is in, such as "west" or "east". Any text works, set it on the map.
+	/// Levers with the same wing are not picked together unless there are too few wings to go around. Leave it empty to ignore this.
+	var/wing
+	var/lever_icon = "leverfloor"
+
+/obj/structure/lever/dungeon/Initialize(mapload)
+	. = ..()
+	if(starts_boss_fight)
+		SSdungeons.boss_levers += src
+	if(locks_boss_fight)
+		SSdungeons.lock_levers += src
+
+/obj/structure/lever/dungeon/Destroy()
+	SSdungeons.boss_levers -= src
+	SSdungeons.lock_levers -= src
+	if(dungeon)
+		dungeon.boss_levers -= src
+		dungeon.lock_levers -= src
+		dungeon = null
+	return ..()
+
+/obj/structure/lever/dungeon/toggle(mob/user)
+	if(locks_boss_fight && toggled)
+		to_chat(user, span_warning("[src] seems stuck."))
+		return
+	if(starts_boss_fight && dungeon)
+		switch(dungeon.offer_challenge(user, src))
+			if(DUNGEON_TRIGGER_BLOCKED)
+				return
+			if(DUNGEON_TRIGGER_CHALLENGED)
+				flip()
+				return
+	return ..()
+
+/obj/structure/lever/dungeon/flip()
+	..()
+	icon_state = "[lever_icon][toggled]"
+
+/obj/structure/lever/dungeon/actuate(mob/user)
+	..()
+	if(!starts_boss_fight || !dungeon)
+		return
+	dungeon.set_boss_gates_open(toggled)
+	if(toggled)
+		dungeon.activate_boss_fight(user)
+
+/obj/structure/lever/dungeon/proc/reset_toggle()
+	if(!toggled)
+		return
+	toggled = FALSE
+	icon_state = initial(icon_state)
+	for(var/obj/structure/attached as anything in redstone_attached)
+		INVOKE_ASYNC(attached, TYPE_PROC_REF(/obj/structure, redstone_triggered))
+
+/// Starts the boss fight.
+/obj/structure/lever/dungeon/boss
 	starts_boss_fight = TRUE
 
-/obj/structure/lever/wall/boss
-	starts_boss_fight = TRUE
+/obj/structure/lever/dungeon/boss/wall
+	icon_state = "leverwall0"
+	lever_icon = "leverwall"
 
-/obj/structure/lever/boss_lock
+/// A lever room is a room with a lever that gates the boss fight, and usually comes with extra guards and loot. This is that lever.
+/obj/structure/lever/dungeon/lock
 	locks_boss_fight = TRUE
 
-/obj/structure/lever/wall/boss_lock
-	locks_boss_fight = TRUE
+/obj/structure/lever/dungeon/lock/wall
+	icon_state = "leverwall0"
+	lever_icon = "leverwall"
 
 /datum/dungeon/proc/is_boss_locked()
 	if(state != DUNGEON_STATE_OCCUPIED || boss_fight_active)
 		return FALSE
-	for(var/obj/structure/lever/lever as anything in picked_levers)
+	for(var/obj/structure/lever/dungeon/lever as anything in lock_levers)
 		if(!lever.toggled)
 			return TRUE
 	return FALSE
@@ -77,7 +141,7 @@
 	var/static/list/floor_names = list("FIRST FLOOR", "SECOND FLOOR", "THIRD FLOOR")
 	var/bottom_z = layout_corner ? layout_corner.z : trigger.z
 	var/list/directions_by_floor = list()
-	for(var/obj/structure/lever/lever as anything in picked_levers)
+	for(var/obj/structure/lever/dungeon/lever as anything in lock_levers)
 		if(lever.toggled)
 			continue
 		var/floor_name = floor_names[clamp(lever.z - bottom_z + 1, 1, length(floor_names))]
