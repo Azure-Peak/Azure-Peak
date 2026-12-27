@@ -128,7 +128,7 @@ SUBSYSTEM_DEF(dungeons)
 /datum/controller/subsystem/dungeons/proc/link_portal(obj/structure/fluff/traveltile/dungeon/unknown_portal/portal, datum/dungeon/dungeon)
 	dungeon.portal = portal
 	portal.dungeon = dungeon
-	portal.desc = "A portal made from ruptured leylines, leading to one of the old ruins of Tarichea. It requires a fellowship of [dungeon.min_party] or more."
+	portal.desc = "A portal made from ruptured leylines, leading to one of the old ruins of Tarichea."
 	var/area/portal_area = get_area(portal.get_front_turf())
 	dungeon.threat_region = portal_area.threat_region
 	portal.rough_location = portal.get_rough_location(dungeon.threat_region)

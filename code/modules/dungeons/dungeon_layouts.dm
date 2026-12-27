@@ -111,14 +111,15 @@
 /obj/structure/fluff/traveltile/dungeon/unknown_portal/get_mechanics_examine(mob/user)
 	. = ..()
 	if(dungeon)
-		. += span_info("The leader of the fellowship must spend [DisplayTimeText(DUNGEON_OPEN_TIME)] opening the portal. Nobody can enter while in combat.")
+		. += span_info("The first person to enter must spend [DisplayTimeText(DUNGEON_OPEN_TIME)] opening the portal. Nobody can enter while in combat.")
 		. += span_info("You have [DisplayTimeText(DUNGEON_RUN_TIME + DUNGEON_RUN_WARNING)] total to clear a ruin before you are booted out, regardless of success.")
 		. += span_info("A ruin is considered cleared once its owner is killed.")
 		. += span_info("Upon clearing a ruin, you have [DisplayTimeText(DUNGEON_LOOT_TIME)] to take any spoils to the [DUNGEON_RETURN_RANGE * 2 + 1]x[DUNGEON_RETURN_RANGE * 2 + 1] area at the entrance. You, and anything except stationary structures near there, will be taken out.")
-		. += span_info("Only the fellowship leader can activate the return portal, after [DisplayTimeText(DUNGEON_RETURN_TIME)].")
+		. += span_info("The return portal takes [DisplayTimeText(DUNGEON_RETURN_TIME)] to activate.")
 		. += span_info("Clearing a ruin will lower the threat in the region it is in.")
-		. += span_info("A ruin will regenerate and can be raided by another party [DisplayTimeText(dungeon.reoccupy_delay)] after it is cleared.")
-		. += span_info("After clearing a ruin, or being wiped out, the fellowship within will be tossed outside into a random Forlorne spot with the spoils on their body.")
+		. += span_info("Once a ruin is cleared, or everyone inside is wiped out, nobody can enter for [DisplayTimeText(dungeon.reoccupy_delay)] while it stabilizes.")
+		. += span_info("After clearing a ruin, or being wiped out, everyone within will be tossed outside into a random Forlorne spot with the spoils on their body.")
+		. += span_info("Only people inside the ruin when it is cleared will count as having cleared the ruin, and may not re-enter the ruin for the rest of the round.")
 
 /obj/structure/fluff/traveltile/dungeon/unknown_portal/can_go(atom/movable/AM)
 	. = ..()
@@ -130,7 +131,7 @@
 		return FALSE
 
 /obj/structure/fluff/traveltile/dungeon/unknown_portal/try_living_travel(obj/structure/fluff/traveltile/T, mob/living/L)
-	if(!dungeon || length(dungeon.party))
+	if(!dungeon || dungeon.run_deadline)
 		return ..()
 	if(L.doing || L.pulledby || !can_go(L))
 		return FALSE
@@ -155,18 +156,13 @@
 		return
 	var/list/passengers = get_passengers(L)
 	for(var/mob/living/carbon/human/passenger as anything in passengers)
-		if(passenger.is_in_combat() || !dungeon.is_eligible(passenger) || !is_in_party(passenger, L))
+		if(passenger.is_in_combat() || !dungeon.is_eligible(passenger))
 			to_chat(L, span_warning("[passenger] cannot enter the portal!"))
 			return
 	dungeon.enter_run(L)
 	for(var/mob/living/carbon/human/passenger as anything in passengers)
 		dungeon.enter_run(passenger)
 	return ..()
-
-/obj/structure/fluff/traveltile/dungeon/unknown_portal/proc/is_in_party(mob/living/passenger, mob/living/user)
-	if(length(dungeon.party))
-		return WEAKREF(passenger) in dungeon.party
-	return user.current_fellowship.has_member(passenger)
 
 /obj/structure/fluff/traveltile/dungeon/unknown_portal/proc/get_passengers(mob/living/user)
 	. = list()
@@ -199,7 +195,7 @@
 	. = ..()
 	if(dungeon)
 		. += span_info("Upon clearing a ruin, you have [DisplayTimeText(DUNGEON_LOOT_TIME)] to take any spoils to the [DUNGEON_RETURN_RANGE * 2 + 1]x[DUNGEON_RETURN_RANGE * 2 + 1] area at the entrance. You, and anything except stationary structures near there, will be taken out.")
-		. += span_info("Only the fellowship leader can activate the return portal, after [DisplayTimeText(DUNGEON_RETURN_TIME)].")
+		. += span_info("The return portal takes [DisplayTimeText(DUNGEON_RETURN_TIME)] to activate.")
 
 /obj/structure/fluff/traveltile/dungeon/pocket_exit/try_living_travel(obj/structure/fluff/traveltile/T, mob/living/L)
 	if(!dungeon)

@@ -11,14 +11,10 @@
 	var/list/layout_objects = list()
 	var/list/layout_clutter = list()
 	var/empty_timer
-	var/min_party = DUNGEON_MIN_PARTY
 	var/run_timer
 	var/run_deadline = 0
 	var/turf/exit_turf
-	var/datum/weakref/run_leader
 	var/obj/structure/fluff/traveltile/dungeon/pocket_exit/exit_portal
-	var/list/party = list()
-	var/list/entered_ckeys = list()
 	var/list/cleared_ckeys = list()
 	var/state = DUNGEON_STATE_EMPTY
 	var/datum/dungeon_faction/occupier
@@ -118,7 +114,10 @@
 	presence_timer = null
 	if(reoccupy_pending)
 		reoccupy()
-	else if(layout && state == DUNGEON_STATE_OCCUPIED)
+	else if(layout && state == DUNGEON_STATE_OCCUPIED && !reoccupy_timer)
+		if(has_fallen_players())
+			end_run()
+			return
 		empty_timer = addtimer(CALLBACK(src, PROC_REF(on_empty_due)), DUNGEON_POCKET_EMPTY_DELAY, TIMER_STOPPABLE)
 
 /datum/dungeon/proc/roll_occupier(skip)
@@ -131,6 +130,8 @@
 
 /datum/dungeon/proc/on_reoccupy_due()
 	reoccupy_timer = null
+	if(run_timer)
+		end_run()
 	if(active)
 		reoccupy_pending = TRUE
 		return
@@ -393,12 +394,12 @@
 	record_round_statistic(STATS_DUNGEON_THREAT_BANDS, threat_bands_cleared)
 	if(challenge_beaten)
 		record_round_statistic(STATS_DUNGEON_CHALLENGES_WON)
-	cleared_ckeys |= entered_ckeys
 	set_fog(FALSE)
 	set_boss_gates_open(TRUE)
 	reoccupy_timer = addtimer(CALLBACK(src, PROC_REF(on_reoccupy_due)), reoccupy_delay, TIMER_STOPPABLE)
 	file_report()
 	if(layout)
+		record_clearers()
 		start_looting()
 	unseal_chests()
 	var/extra_rolls = challenge_beaten ? DUNGEON_CHALLENGE_EXTRA_ROLLS : 0

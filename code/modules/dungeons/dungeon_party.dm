@@ -3,20 +3,10 @@
 		if(user.has_flaw(/datum/charflaw/hunted))
 			return "Hunted players may not enter a portaled dungeon."
 		return "I have already cleared this ruin."
-	if(state == DUNGEON_STATE_CLEARED)
-		return "This ruin has been cleared already. It is closed for now."
+	if(state != DUNGEON_STATE_OCCUPIED || reoccupy_timer || reoccupy_pending)
+		return "The portal to the ruin is unstable. It is closed for now."
 	if(user.is_in_combat())
 		return "I cannot enter while in combat."
-	if(length(party))
-		return (WEAKREF(user) in party) ? null : "Another fellowship is inside."
-	var/fellowship_size = length(user.current_fellowship?.get_members())
-	if(fellowship_size < min_party)
-		return "I need a fellowship of [min_party] to enter. [fellowship_size ? "Mine only has [fellowship_size]." : "I am not in one."]"
-	if(!user.current_fellowship.is_leader(user))
-		return "Only the leader of my fellowship can open the portal."
-	var/present = count_present(user.current_fellowship)
-	if(present < min_party)
-		return "I need [min_party] of my fellowship near the portal to enter. Only [present] can go."
 	return null
 
 /datum/dungeon/proc/can_enter(mob/living/user)
@@ -25,34 +15,33 @@
 /datum/dungeon/proc/is_eligible(mob/living/user)
 	return !user.has_flaw(/datum/charflaw/hunted) && !(user.ckey in cleared_ckeys)
 
-/datum/dungeon/proc/count_present(datum/fellowship/fellowship)
-	. = 0
-	for(var/mob/living/member as anything in fellowship.get_members())
-		if(member.client && member.stat != DEAD && !member.is_in_combat() && is_eligible(member) && get_dist(member, portal) <= DUNGEON_PARTY_RANGE && member.z == portal.z)
-			.++
-
-/datum/dungeon/proc/start_run(datum/fellowship/fellowship)
-	run_leader = fellowship.leader
-	for(var/mob/living/member as anything in fellowship.get_members())
-		if(is_eligible(member))
-			party += WEAKREF(member)
+/datum/dungeon/proc/start_run()
 	run_deadline = world.time + DUNGEON_RUN_TIME + DUNGEON_RUN_WARNING
 	run_timer = addtimer(CALLBACK(src, PROC_REF(warn_party)), DUNGEON_RUN_TIME, TIMER_STOPPABLE)
 
 /datum/dungeon/proc/enter_run(mob/living/user)
-	if(!length(party))
-		start_run(user.current_fellowship)
-	if(user.ckey)
-		entered_ckeys |= user.ckey
+	if(!run_deadline)
+		start_run()
+	else if(run_deadline - world.time <= DUNGEON_RUN_WARNING)
+		to_chat(user, span_userdanger("The portal will throw me out in [DisplayTimeText(run_deadline - world.time)]."))
+
+/datum/dungeon/proc/record_clearers()
+	var/mob/living/boss = boss_ref?.resolve()
+	for(var/mob/living/clearer as anything in GLOB.mob_living_list)
+		if(clearer == boss || !is_type_in_list(get_area(clearer), area_types))
+			continue
+		var/clearer_ckey = clearer.ckey || ckey(clearer.mind?.key)
+		if(!clearer_ckey && iscarbon(clearer))
+			var/mob/living/carbon/body = clearer
+			clearer_ckey = ckey(body.last_mind?.key)
+		if(clearer_ckey)
+			cleared_ckeys |= clearer_ckey
 
 /datum/dungeon/proc/release_party()
-	party.Cut()
-	entered_ckeys.Cut()
 	deltimer(run_timer)
 	run_timer = null
 	run_deadline = 0
 	exit_turf = null
-	run_leader = null
 
 /datum/dungeon/proc/tell_players(message)
 	for(var/mob/living/player as anything in get_players())
@@ -71,11 +60,14 @@
 	tell_players(span_userdanger("The ruin has been cleared. The portal will throw me out in [DisplayTimeText(loot_time)]."))
 
 /datum/dungeon/proc/end_run()
+	deltimer(run_timer)
 	run_timer = null
 	challenge?.end()
 	toss_players()
-	if(state == DUNGEON_STATE_OCCUPIED)
-		reoccupy()
+	if(state != DUNGEON_STATE_OCCUPIED)
+		return
+	release_party()
+	reoccupy_timer = addtimer(CALLBACK(src, PROC_REF(on_reoccupy_due)), reoccupy_delay, TIMER_STOPPABLE)
 
 /datum/dungeon/proc/get_exit_turf()
 	if(exit_turf)
@@ -91,10 +83,7 @@
 /datum/dungeon/proc/get_return_block(mob/living/user)
 	if(user == boss_ref?.resolve())
 		return "I cannot leave [name]."
-	var/mob/living/leader = run_leader?.resolve()
-	if(!leader || leader == user || leader.stat == DEAD || !leader.client || !is_type_in_list(get_area(leader), area_types))
-		return null
-	return "Only the leader of my fellowship can open the portal."
+	return null
 
 /datum/dungeon/proc/open_return()
 	send_return_area(state == DUNGEON_STATE_CLEARED ? get_exit_turf() : portal.get_front_turf())

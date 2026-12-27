@@ -1,7 +1,6 @@
 /datum/dungeon/besieged_castle
 	name = "Besieged Castle"
 	area_types = list(/area/rogue/under/cave/besieged_castle)
-	min_party = DUNGEON_MIN_PARTY_BESIEGED_CASTLE
 	clear_value = DUNGEON_CLEAR_VALUE_BESIEGED_CASTLE_MIN
 	clear_value_max = DUNGEON_CLEAR_VALUE_BESIEGED_CASTLE_MAX
 	threat_bands_cleared = DUNGEON_CLEAR_THREAT_BANDS_BESIEGED_CASTLE
