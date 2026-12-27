@@ -21,27 +21,36 @@
 	var/x = next_x
 	var/top = row_top
 	var/tallest = row_height
-	if(x + layout.width > world.maxx && x > 2)
-		x = 2
-		top -= tallest + DUNGEON_LAYOUT_MARGIN
-		tallest = 0
-	var/y = top - layout.height + 1
-	if(y < 2 || x + layout.width > world.maxx)
-		return null
-	if(!is_empty(x, y, layout.width, layout.height))
-		return null
+	var/wrapped = FALSE
+	var/y
+	while(TRUE)
+		if(x + layout.width > world.maxx)
+			if(wrapped || x <= 2)
+				return null
+			wrapped = TRUE
+			x = 2
+			top -= tallest + DUNGEON_LAYOUT_MARGIN
+			tallest = 0
+		y = top - layout.height + 1
+		if(y < 2)
+			return null
+		var/blocked_x = get_blocked_x(x, y, layout.width, layout.height)
+		if(!blocked_x)
+			break
+		x = blocked_x + DUNGEON_LAYOUT_MARGIN + 1
 	next_x = x + layout.width + DUNGEON_LAYOUT_MARGIN
 	row_top = top
 	row_height = max(tallest, layout.height)
 	return locate(x, y, bottom_z)
 
-/datum/dungeon_layout_level/proc/is_empty(x, y, width, height)
+/datum/dungeon_layout_level/proc/get_blocked_x(x, y, width, height)
 	var/turf/low_corner = locate(max(x - DUNGEON_LAYOUT_MARGIN, 1), max(y - DUNGEON_LAYOUT_MARGIN, 1), bottom_z)
 	var/turf/high_corner = locate(min(x + width - 1 + DUNGEON_LAYOUT_MARGIN, world.maxx), min(y + height - 1 + DUNGEON_LAYOUT_MARGIN, world.maxy), bottom_z + floors - 1)
+	var/blocked_x = 0
 	for(var/turf/tile as anything in block(low_corner, high_corner))
 		if(tile.type != world.turf)
-			return FALSE
-	return TRUE
+			blocked_x = max(blocked_x, tile.x)
+	return blocked_x
 
 /obj/structure/fluff/traveltile/dungeon/unknown_portal
 	name = "Portal to an Unknown Dungeon"
