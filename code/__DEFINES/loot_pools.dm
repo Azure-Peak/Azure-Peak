@@ -8,7 +8,6 @@
 // Total mammon value of loot that can spawn per area. Spawners compete for budget.
 // When budget runs out, remaining spawners get junk instead of real loot.
 #define LOOT_BUDGET_CAVE_DEFAULT		600
-#define LOOT_BUDGET_FISHMAN_DUNGEON		550
 #define LOOT_BUDGET_HIS_VAULT			4500
 #define LOOT_BUDGET_FORSAKEN_CATHEDRAL	300
 #define LOOT_BUDGET_LICH_ARENA			1450

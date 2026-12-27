@@ -3182,6 +3182,10 @@
 /obj/item/candle/candlestick/silver/lit,
 /turf/open/floor/rogue/greenstone,
 /area/rogue/outdoors/mountains/decap/gunduzirak/bossarena)
+"aDe" = (
+/obj/effect/landmark/dungeon_guard/boss_fight,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/fishmandungeon)
 "aDf" = (
 /obj/structure/plasticflaps,
 /turf/open/floor/rogue/churchrough,
@@ -10275,11 +10279,6 @@
 /obj/effect/decal/cleanable/debris/glassy,
 /turf/open/floor/rogue/ruinedwood,
 /area/rogue/indoors/town)
-"bLJ" = (
-/obj/structure/chair/bench/church,
-/mob/living/carbon/human/species/deepone/arm,
-/turf/open/floor/rogue/hexstone,
-/area/rogue/under/cave/fishmandungeon)
 "bLK" = (
 /obj/structure/fluff/railing/border/north,
 /turf/open/floor/rogue/cobble,
@@ -22214,6 +22213,10 @@
 /obj/structure/flora/roguegrass/herb/rosa,
 /turf/open/floor/rogue/grass,
 /area/rogue/outdoors/rtfield/eora)
+"dLt" = (
+/obj/effect/landmark/dungeon_boss,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/fishmandungeon)
 "dLB" = (
 /obj/structure/table/wood{
 	dir = 1;
@@ -26282,10 +26285,6 @@
 "evu" = (
 /turf/open/lava,
 /area/rogue/indoors/cave)
-"evv" = (
-/obj/structure/table/wood/large_table/north,
-/turf/open/floor/rogue/hexstone,
-/area/rogue/under/cave/fishmandungeon)
 "evz" = (
 /obj/structure/fluff/railing/corner,
 /turf/open/floor/rogue/hexstone,
@@ -28057,6 +28056,11 @@
 "eKy" = (
 /turf/closed/wall/mineral/rogue/decostone/end/north,
 /area/rogue/indoors/shelter)
+"eKz" = (
+/obj/structure/table/wood/large_table/south_east,
+/obj/item/carvedgem/coral/jaw,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/fishmandungeon)
 "eKB" = (
 /obj/structure/table/wood/poor,
 /obj/item/rogueweapon/huntingknife/chefknife{
@@ -29413,7 +29417,6 @@
 /area/rogue/outdoors/beach/forest/south)
 "eVb" = (
 /obj/structure/chair/bench/church,
-/mob/living/carbon/human/species/deepone/wiz,
 /turf/open/floor/carpet/stellar,
 /area/rogue/under/cave/fishmandungeon)
 "eVe" = (
@@ -32157,10 +32160,6 @@
 /obj/structure/curtain/black,
 /turf/open/floor/rogue/hexstone,
 /area/rogue/indoors/town/shop)
-"fqG" = (
-/mob/living/carbon/human/species/deepone/arm,
-/turf/open/floor/rogue/hexstone,
-/area/rogue/under/cave/fishmandungeon)
 "fqI" = (
 /obj/structure/gate/bars/preopen{
 	gid = "innersouthgate";
@@ -44887,11 +44886,6 @@
 	},
 /turf/open/floor/rogue/concrete,
 /area/rogue/indoors/town/tavern)
-"hzw" = (
-/obj/structure/table/wood/large_table/north,
-/obj/item/carvedgem/coral/shark,
-/turf/open/floor/rogue/hexstone,
-/area/rogue/under/cave/fishmandungeon)
 "hzA" = (
 /obj/effect/spawner/lootdrop/cheap_jewelry_spawner,
 /turf/open/floor/rogue/churchmarble,
@@ -48385,7 +48379,7 @@
 /turf/open/floor/rogue/ruinedwood/turned,
 /area/rogue/indoors/cave/northern)
 "idS" = (
-/mob/living/carbon/human/species/deepone/wiz,
+/obj/effect/landmark/dungeon_guard/elite,
 /turf/open/floor/rogue/naturalstone,
 /area/rogue/under/cave/fishmandungeon)
 "idT" = (
@@ -54181,7 +54175,7 @@
 /turf/closed/wall/mineral/rogue/wooddark,
 /area/rogue/outdoors/mountains/decap/minotaurfort)
 "jcQ" = (
-/mob/living/carbon/human/species/deepone/spit,
+/obj/effect/landmark/dungeon_guard/ranged,
 /obj/structure/fluff/pillow/blue{
 	dir = 1
 	},
@@ -54529,6 +54523,10 @@
 /obj/effect/spawner/trap,
 /turf/open/floor/rogue/ruinedwood,
 /area/rogue/under/cave/dukecourt)
+"jfm" = (
+/obj/effect/decal/remains/cabbit,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/fishmandungeon)
 "jfq" = (
 /obj/effect/decal/cobbleedge{
 	dir = 10;
@@ -58713,6 +58711,7 @@
 /turf/open/floor/rogue/grassyel,
 /area/rogue/outdoors/town)
 "jNQ" = (
+/obj/effect/landmark/dungeon_stash,
 /obj/structure/closet/crate/chest/crate,
 /obj/item/rogueweapon/greataxe/militia,
 /turf/open/floor/rogue/naturalstone,
@@ -58954,7 +58953,7 @@
 /turf/closed/mineral/random/rogue,
 /area/rogue/under/cavewet/bogcaves/south)
 "jPQ" = (
-/mob/living/carbon/human/species/deepone/arm,
+/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/naturalstone,
 /area/rogue/under/cave/fishmandungeon)
 "jPY" = (
@@ -60373,6 +60372,10 @@
 	},
 /turf/open/floor/rogue/blocks/stonered,
 /area/rogue/under/cave/menageriedungeon)
+"kbY" = (
+/obj/effect/decal/remains/bear,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/fishmandungeon)
 "kbZ" = (
 /obj/effect/decal/cobbleedge{
 	dir = 1;
@@ -60902,6 +60905,10 @@
 	},
 /turf/open/floor/rogue/blocks,
 /area/rogue/indoors/town/manor)
+"kfN" = (
+/obj/structure/closet/crate/chest/dungeon,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/fishmandungeon)
 "kfR" = (
 /obj/structure/closet/crate/roguecloset,
 /turf/open/floor/rogue/tile/brownbrick,
@@ -61267,6 +61274,11 @@
 /obj/structure/fluff/walldeco/customflag,
 /turf/closed/wall/mineral/rogue/craftstone,
 /area/rogue/outdoors/town)
+"kju" = (
+/obj/effect/landmark/dungeon_stash,
+/obj/effect/landmark/dungeon_guard/mook,
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/fishmandungeon)
 "kjx" = (
 /obj/effect/landmark/quest_spawner/generic,
 /turf/open/floor/rogue/grass,
@@ -66726,11 +66738,6 @@
 /obj/item/roguebin/water/gross,
 /turf/open/floor/rogue/dirt,
 /area/rogue/outdoors/beach/forest/hamlet)
-"ldY" = (
-/obj/structure/chair/bench/church/r,
-/mob/living/carbon/human/species/deepone/arm,
-/turf/open/floor/rogue/hexstone,
-/area/rogue/under/cave/fishmandungeon)
 "lea" = (
 /obj/structure/flora/roguegrass/water/reeds,
 /turf/open/water/swamp,
@@ -77924,7 +77931,6 @@
 /area/rogue/indoors/town/physician)
 "mUU" = (
 /obj/structure/chair/bench/church/r,
-/mob/living/carbon/human/species/deepone/spit,
 /turf/open/floor/carpet/stellar,
 /area/rogue/under/cave/fishmandungeon)
 "mUZ" = (
@@ -82693,6 +82699,11 @@
 /obj/item/roguekey/apartments/stall1,
 /turf/open/floor/rogue/ruinedwood/herringbone,
 /area/rogue/indoors/town)
+"nLp" = (
+/obj/structure/table/wood/large_table/middle,
+/obj/item/carvedgem/coral/shark,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/fishmandungeon)
 "nLr" = (
 /obj/structure/bars/tough,
 /turf/open/water/river/flow/east,
@@ -85546,6 +85557,10 @@
 /obj/effect/decal/remains/human,
 /turf/open/floor/rogue/tile/bfloorz,
 /area/rogue/under/cave/orc_stronghold)
+"ojS" = (
+/obj/effect/decal/remains/bigrat,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/fishmandungeon)
 "ojT" = (
 /obj/structure/bars,
 /turf/open/floor/rogue/naturalstone,
@@ -87398,7 +87413,7 @@
 /turf/open/floor/rogue/cobble/mossy,
 /area/rogue/indoors/town)
 "ozf" = (
-/mob/living/carbon/human/species/deepone/wiz,
+/obj/effect/landmark/dungeon_guard/elite,
 /turf/open/floor/rogue/hexstone,
 /area/rogue/under/cave/fishmandungeon)
 "ozh" = (
@@ -87720,6 +87735,10 @@
 "oBQ" = (
 /turf/closed/mineral/random/rogue,
 /area/rogue/under/cavewet/bogcaves/north)
+"oBR" = (
+/obj/effect/landmark/dungeon_guard,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/fishmandungeon)
 "oBV" = (
 /obj/structure/fluff/railing/wood,
 /turf/open/floor/rogue/wood,
@@ -90554,8 +90573,7 @@
 /turf/open/floor/rogue/metal,
 /area/rogue/outdoors/mountains/decap/minotaurfort)
 "oYO" = (
-/obj/structure/table/wood/large_table/north,
-/obj/item/carvedgem/onyxa/fish,
+/obj/structure/winch/boss,
 /turf/open/floor/rogue/hexstone,
 /area/rogue/under/cave/fishmandungeon)
 "oYQ" = (
@@ -91295,6 +91313,10 @@
 /obj/structure/fermentation_keg/beer,
 /turf/open/floor/rogue/blocks,
 /area/rogue/under/town/basement)
+"pfh" = (
+/obj/effect/decal/remains/bobcat,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/fishmandungeon)
 "pfi" = (
 /obj/structure/fluff/railing/corner,
 /turf/open/floor/rogue/dirt,
@@ -103077,6 +103099,11 @@
 	},
 /turf/open/floor/rogue/churchrough,
 /area/rogue/under/cave/scarymaze)
+"rar" = (
+/obj/structure/table/wood/large_table/north_east,
+/obj/item/carvedgem/onyxa/obelisk,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/fishmandungeon)
 "rav" = (
 /obj/structure/stairs{
 	dir = 1
@@ -108862,6 +108889,12 @@
 	},
 /turf/open/floor/rogue/concrete,
 /area/rogue/indoors/town/church/basement)
+"rWV" = (
+/obj/structure/lever/dungeon/lock{
+	wing = "west"
+	},
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/fishmandungeon)
 "rWW" = (
 /obj/item/restraints/legcuffs/beartrap/armed,
 /turf/open/floor/rogue/dirt/road,
@@ -110159,6 +110192,10 @@
 "shu" = (
 /turf/open/floor/rogue/hexstone,
 /area/rogue/outdoors/mountains/decap/minotaurfort)
+"shv" = (
+/obj/structure/gate/boss,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/fishmandungeon)
 "shw" = (
 /obj/structure/flora/roguegrass,
 /turf/open/floor/rogue/grassred,
@@ -114480,6 +114517,11 @@
 /obj/structure/fluff/railing/corner/south_west,
 /turf/open/floor/rogue/grassred,
 /area/rogue/outdoors/woods/southwest)
+"sRT" = (
+/obj/structure/table/wood/large_table/middle,
+/obj/item/carvedgem/onyxa/fish,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/fishmandungeon)
 "sRU" = (
 /obj/structure/chair/wood/rogue/fancy{
 	dir = 1
@@ -116330,7 +116372,7 @@
 /turf/closed/wall/mineral/rogue/stonebrick,
 /area/rogue/under/cavewet/bogcaves/central)
 "thO" = (
-/mob/living/carbon/human/species/deepone,
+/obj/effect/landmark/dungeon_guard/mook,
 /turf/open/floor/rogue/hexstone,
 /area/rogue/under/cave/fishmandungeon)
 "thP" = (
@@ -116978,10 +117020,10 @@
 /turf/open/floor/rogue/woodturned,
 /area/rogue/outdoors/mountains)
 "tna" = (
+/obj/effect/landmark/dungeon_guard/mook,
 /obj/structure/bed/rogue/shit{
 	name = "makeshift bed"
 	},
-/mob/living/carbon/human/species/deepone,
 /turf/open/floor/rogue/hexstone,
 /area/rogue/under/cave/fishmandungeon)
 "tnb" = (
@@ -117957,6 +117999,9 @@
 /obj/structure/fluff/railing/wood/north,
 /turf/open/floor/rogue/ruinedwood/herringbone,
 /area/rogue/outdoors/town)
+"tvy" = (
+/turf/open/water,
+/area/rogue/under/cave/fishmandungeon)
 "tvB" = (
 /obj/effect/decal/cobbleedge{
 	dir = 8
@@ -118902,6 +118947,10 @@
 /obj/structure/fluff/railing/border,
 /turf/open/floor/rogue/cobblerock,
 /area/rogue/outdoors/woods/northwest)
+"tCT" = (
+/obj/effect/landmark/dungeon_stash,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/fishmandungeon)
 "tDb" = (
 /obj/structure/stairs/stone,
 /obj/structure/fluff/railing/border/west,
@@ -120018,7 +120067,7 @@
 /turf/open/floor/rogue/wood/nosmooth,
 /area/rogue/indoors/town/dwarfin)
 "tNL" = (
-/mob/living/carbon/human/species/deepone/spit,
+/obj/effect/landmark/dungeon_guard/ranged,
 /turf/open/floor/rogue/naturalstone,
 /area/rogue/under/cave/fishmandungeon)
 "tNM" = (
@@ -128442,6 +128491,10 @@
 "vjg" = (
 /turf/closed/wall/mineral/rogue/pipe/joint/eight,
 /area/rogue/under/cave/dungeon1/gethsmane/inner)
+"vjh" = (
+/obj/effect/decal/remains/cow,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/fishmandungeon)
 "vjj" = (
 /obj/structure/closet/crate/coffin,
 /turf/open/floor/rogue/dirt/road,
@@ -134513,7 +134566,7 @@
 /turf/open/floor/rogue/blocks/green,
 /area/rogue/under/cave)
 "wjH" = (
-/mob/living/carbon/human/species/deepone/spit,
+/obj/effect/landmark/dungeon_guard/ranged,
 /obj/structure/fluff/pillow/blue,
 /turf/open/floor/rogue/hexstone,
 /area/rogue/under/cave/fishmandungeon)
@@ -134585,11 +134638,6 @@
 	},
 /turf/open/floor/rogue/grassyel,
 /area/rogue/druidsgrove)
-"wjW" = (
-/obj/structure/table/wood/large_table/north_west,
-/obj/item/carvedgem/onyxa/obelisk,
-/turf/open/floor/rogue/hexstone,
-/area/rogue/under/cave/fishmandungeon)
 "wjZ" = (
 /obj/effect/spawner/roguemap/hauntpile,
 /turf/open/floor/rogue/cobble,
@@ -141603,6 +141651,10 @@
 "xsh" = (
 /turf/open/floor/rogue/naturalstone,
 /area/rogue/outdoors/exposed/town/keep/unbuildable)
+"xso" = (
+/obj/effect/landmark/dungeon_stash,
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/fishmandungeon)
 "xsp" = (
 /obj/effect/decal/cobbleedge{
 	dir = 10;
@@ -141763,11 +141815,6 @@
 /obj/structure/fluff/walldeco/church/line,
 /turf/open/floor/rogue/cobble/mossy,
 /area/rogue/under/cave/his_vault)
-"xtC" = (
-/obj/structure/table/wood/large_table/north,
-/obj/item/carvedgem/coral/jaw,
-/turf/open/floor/rogue/hexstone,
-/area/rogue/under/cave/fishmandungeon)
 "xtE" = (
 /obj/structure/closet/crate/roguecloset/inn,
 /obj/machinery/light/rogue/candle/r,
@@ -141982,10 +142029,6 @@
 /obj/structure/fluff/walldeco/wantedposter,
 /turf/open/floor/rogue/cobble,
 /area/rogue/outdoors/town)
-"xvr" = (
-/obj/structure/table/wood/large_table/north_east,
-/turf/open/floor/rogue/hexstone,
-/area/rogue/under/cave/fishmandungeon)
 "xvu" = (
 /obj/machinery/light/rogue/campfire/fireplace,
 /turf/open/floor/rogue/wood/herringbone,
@@ -142322,6 +142365,12 @@
 /obj/structure/flora/roguegrass,
 /turf/open/floor/rogue/grassred,
 /area/rogue/outdoors/exposed/town/keep)
+"xyk" = (
+/obj/structure/lever/dungeon/lock{
+	wing = "east"
+	},
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/fishmandungeon)
 "xym" = (
 /obj/structure/table/wood/poor/alt_alt,
 /turf/open/floor/rogue/ruinedwood/spiral,
@@ -143373,6 +143422,12 @@
 /obj/structure/fluff/walldeco/stone/stone4,
 /turf/closed/wall/mineral/rogue/craftstone,
 /area/rogue/indoors/town/garrison)
+"xIq" = (
+/obj/structure/lever/dungeon/lock{
+	wing = "middle"
+	},
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/fishmandungeon)
 "xIz" = (
 /obj/structure/bed/rogue/inn/wool,
 /obj/item/bedsheet/rogue/pelt,
@@ -143523,7 +143578,7 @@
 /turf/open/floor/rogue/cobble/mossy,
 /area/rogue/outdoors/bog/north)
 "xKk" = (
-/mob/living/carbon/human/species/deepone,
+/obj/effect/landmark/dungeon_guard/mook,
 /turf/open/floor/rogue/naturalstone,
 /area/rogue/under/cave/fishmandungeon)
 "xKm" = (
@@ -143957,6 +144012,9 @@
 /obj/structure/flora/roguegrass/thorn_bush,
 /turf/open/floor/rogue/grass,
 /area/rogue/under/underdark/north)
+"xNQ" = (
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/fishmandungeon)
 "xNS" = (
 /obj/structure/table/wood/poor,
 /obj/item/millstone{
@@ -239873,7 +239931,7 @@ fES
 rTG
 uWs
 uWs
-fES
+rWV
 gng
 gng
 gng
@@ -240327,9 +240385,9 @@ uWs
 uWs
 fES
 gng
-fqG
+oBR
 fES
-fES
+rWV
 gng
 gng
 gng
@@ -240781,7 +240839,7 @@ fES
 aXq
 fES
 oLX
-fES
+tCT
 aXq
 fES
 gng
@@ -241222,7 +241280,7 @@ lhD
 bdN
 gRM
 fES
-fES
+tCT
 uWs
 uWs
 oIw
@@ -241231,7 +241289,7 @@ uWs
 uWs
 fES
 gng
-fqG
+fES
 fES
 fES
 gng
@@ -243043,7 +243101,7 @@ gng
 jPN
 jPN
 gng
-fqG
+oBR
 gng
 uyh
 fTm
@@ -243948,7 +244006,7 @@ gng
 fES
 fES
 fES
-oJA
+aXq
 fES
 gng
 uyh
@@ -245315,17 +245373,17 @@ uyh
 uyh
 uyh
 uyh
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
+uyh
+uyh
+uyh
+uyh
+uyh
+uyh
+uyh
+uyh
+uyh
+uyh
+uyh
 uZv
 uZv
 uZv
@@ -245745,13 +245803,13 @@ nZK
 nZK
 gRM
 fES
-fqG
+oBR
 fES
 fES
 fES
 rjQ
 gng
-fES
+xIq
 thO
 fES
 nrS
@@ -245766,18 +245824,18 @@ gng
 gng
 gng
 gng
+kqT
+kqT
+kqT
+kqT
+kqT
+kqT
+kqT
+kqT
+kqT
+kqT
+kqT
 uyh
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
 sKk
 uZv
 uZv
@@ -246211,25 +246269,25 @@ gng
 gng
 fES
 isU
-fqG
+oBR
 pcS
 pcS
 pcS
 fES
 jcQ
 gng
+tvy
+tvy
+tvy
+tvy
+tvy
+tvy
+tvy
+tvy
+tvy
+tvy
+kqT
 uyh
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
 oBQ
 uZv
 uZv
@@ -246656,7 +246714,7 @@ gng
 gng
 gng
 lCS
-fES
+tCT
 thO
 fES
 gng
@@ -246670,18 +246728,18 @@ fES
 fES
 eAV
 gng
+tvy
+xNQ
+xNQ
+xNQ
+xNQ
+xNQ
+xNQ
+xNQ
+xNQ
+tvy
+kqT
 uyh
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
 oBQ
 uZv
 uZv
@@ -247117,23 +247175,23 @@ pde
 fES
 fES
 fES
-fES
+tCT
 fES
 fES
 pcS
 gng
+tvy
+xNQ
+xNQ
+aDe
+xNQ
+xNQ
+aDe
+xNQ
+xNQ
+tvy
+kqT
 uyh
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
 oBQ
 uZv
 uZv
@@ -247574,18 +247632,18 @@ fES
 fES
 jVJ
 gng
+tvy
+xNQ
+xNQ
+xNQ
+xNQ
+xNQ
+xNQ
+xNQ
+xNQ
+tvy
+kqT
 uyh
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
 oBQ
 uZv
 uZv
@@ -248006,7 +248064,7 @@ uyh
 gng
 mEv
 fES
-fES
+tCT
 fES
 vDe
 gng
@@ -248026,18 +248084,18 @@ aXq
 lSw
 kqT
 kqT
+tvy
+xNQ
+xNQ
+xNQ
+xNQ
+xNQ
+xNQ
+xNQ
+xNQ
+tvy
+kqT
 uyh
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
 oBQ
 uZv
 uZv
@@ -248457,9 +248515,9 @@ oBQ
 uyh
 gng
 nrf
-fqG
+oBR
 fES
-fES
+xIq
 aoC
 gng
 uyh
@@ -248469,27 +248527,27 @@ dGK
 pmq
 gYl
 nhB
-fES
-fES
-fES
-fES
+rar
+sRT
+nLp
+eKz
 fES
 fES
 fES
 cZr
 kqT
+tvy
+xNQ
+xNQ
+kqT
+xNQ
+xNQ
+kqT
+xNQ
+xNQ
+tvy
+kqT
 uyh
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
 oBQ
 uZv
 uZv
@@ -248924,24 +248982,24 @@ bvI
 hnQ
 mOV
 fES
-bLJ
-fES
+mOV
+oBR
 fES
 cNz
-wjW
+fES
+kqT
+tvy
+xNQ
+xNQ
+xNQ
+xNQ
+xNQ
+xNQ
+xNQ
+xNQ
+tvy
 kqT
 uyh
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
 oBQ
 uZv
 uZv
@@ -249381,19 +249439,19 @@ fES
 fct
 arq
 oYO
-lSw
+kqT
+tvy
+xNQ
+xNQ
+xNQ
+jfm
+xNQ
+xNQ
+ojS
+xNQ
+tvy
+kqT
 uyh
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
 uZv
 uZv
 uZv
@@ -249832,20 +249890,20 @@ psV
 fES
 fct
 fct
-evv
-dGK
+fES
+shv
+xNQ
+xNQ
+xNQ
+xNQ
+xNQ
+xNQ
+xNQ
+xNQ
+xNQ
+tvy
+kqT
 uyh
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
 uZv
 uZv
 uZv
@@ -250284,20 +250342,20 @@ mOV
 fES
 fct
 fct
-xtC
-dGK
+fES
+fES
+xNQ
+xNQ
+xNQ
+xNQ
+xNQ
+xNQ
+dLt
+xNQ
+kfN
+tvy
+kqT
 uyh
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
 uZv
 uZv
 uZv
@@ -250732,24 +250790,24 @@ bvI
 fES
 joP
 lif
-ldY
+joP
+oBR
 fES
 fES
 fES
-hzw
-lSw
+fES
+xNQ
+xNQ
+kbY
+xNQ
+pfh
+xNQ
+xNQ
+xNQ
+xNQ
+tvy
+kqT
 uyh
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
 uZv
 uZv
 uZv
@@ -251188,20 +251246,20 @@ fES
 fES
 fES
 fES
-xvr
+fES
+kqT
+tvy
+xNQ
+xNQ
+xNQ
+xNQ
+xNQ
+xNQ
+xNQ
+xNQ
+tvy
 kqT
 uyh
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
 uZv
 uZv
 uZv
@@ -251642,18 +251700,18 @@ pcS
 pcS
 kqT
 kqT
+tvy
+xNQ
+xNQ
+xNQ
+xNQ
+vjh
+xNQ
+xNQ
+xNQ
+tvy
+kqT
 uyh
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
 uZv
 uZv
 uZv
@@ -252094,18 +252152,18 @@ kqT
 kqT
 kqT
 gng
+tvy
+xNQ
+xNQ
+kqT
+xNQ
+xNQ
+kqT
+xNQ
+xNQ
+tvy
+kqT
 uyh
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
 uZv
 uZv
 uZv
@@ -252546,18 +252604,18 @@ fES
 nDL
 kqT
 gng
+tvy
+xNQ
+xNQ
+xNQ
+xNQ
+xNQ
+xNQ
+xNQ
+xNQ
+tvy
+kqT
 uyh
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
 plu
 uZv
 uZv
@@ -252972,7 +253030,7 @@ uir
 uyh
 grO
 cxv
-xKk
+kju
 uyh
 uyh
 grO
@@ -252998,18 +253056,18 @@ fES
 nRm
 kqT
 gng
+tvy
+xNQ
+xNQ
+xNQ
+xNQ
+xNQ
+xNQ
+xNQ
+xNQ
+tvy
+kqT
 uyh
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
 plu
 uZv
 uZv
@@ -253450,18 +253508,18 @@ fES
 lKU
 kqT
 gng
+tvy
+xNQ
+xNQ
+aDe
+xNQ
+xNQ
+aDe
+xNQ
+xNQ
+tvy
+kqT
 uyh
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
 plu
 uZv
 uZv
@@ -253888,7 +253946,7 @@ uyh
 grO
 grO
 rsI
-cxv
+xyk
 uyh
 oBQ
 oBQ
@@ -253902,18 +253960,18 @@ kqT
 kqT
 kqT
 gng
+tvy
+xNQ
+xNQ
+xNQ
+xNQ
+xNQ
+xNQ
+xNQ
+xNQ
+tvy
+kqT
 uyh
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
 oBQ
 uZv
 uZv
@@ -254339,7 +254397,7 @@ grO
 grO
 grO
 lyM
-cxv
+xso
 jPQ
 uyh
 oBQ
@@ -254354,18 +254412,18 @@ gng
 gng
 gng
 gng
+tvy
+tvy
+tvy
+tvy
+tvy
+tvy
+tvy
+tvy
+tvy
+tvy
+kqT
 uyh
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
 oBQ
 sKk
 uZv
@@ -254806,18 +254864,18 @@ uyh
 uyh
 uyh
 uyh
+kqT
+kqT
+kqT
+kqT
+kqT
+kqT
+kqT
+kqT
+kqT
+kqT
+kqT
 uyh
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
 oBQ
 oBQ
 sKk
@@ -255235,7 +255293,7 @@ oBQ
 uyh
 rBP
 xKk
-cxv
+xyk
 cxv
 wZS
 cxv
@@ -255258,18 +255316,18 @@ oBQ
 oBQ
 oBQ
 oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
-oBQ
+uyh
+uyh
+uyh
+uyh
+uyh
+uyh
+uyh
+uyh
+uyh
+uyh
+uyh
+uyh
 oBQ
 oBQ
 oBQ

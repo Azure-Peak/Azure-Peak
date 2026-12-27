@@ -26,7 +26,7 @@
 #define THREAT_ELITE 50		// Minotaur, mirespider lurker/paralytic, dwarf skeleton, deadite troll/saiga, mad-touched — boss-tier mobs
 #define THREAT_ELITE_PLUS 60	// For mad-touched madman so we can account for their strength w/o nerfing them
 #define THREAT_APEX 70		// Half-drakkyn, ancient dreamfiend
-#define THREAT_LEGENDARY 100 // Drakkyn broodmother
+#define THREAT_LEGENDARY 100 // Drakkyn broodmother, Duke of the Deep
 #define THREAT_CASTER_PREMIUM 15
 #define THREAT_SPELLBLADE_PREMIUM 10
 

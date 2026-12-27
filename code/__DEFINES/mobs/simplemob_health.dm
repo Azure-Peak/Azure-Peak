@@ -68,6 +68,7 @@
 
 // ─── Deep Ones
 #define DEEPONE_HOUND_HEALTH 200
+#define DEEP_DUKE_HEALTH 4500
 
 // ─── Dreamfiends
 #define MINOR_DREAMFIEND_HEALTH 225
