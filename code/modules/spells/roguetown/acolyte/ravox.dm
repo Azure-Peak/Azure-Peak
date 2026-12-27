@@ -705,7 +705,7 @@ GLOBAL_LIST_EMPTY(arenafolks) // we're just going to use a list and add to it. S
 
 
 /obj/structure/fluff/ravox
-	icon = 'icons/roguetown/rav/obj/flags.dmi'
+	icon = 'icons/roguetown/misc/ravox_flags.dmi'
 	density = FALSE
 	anchored = TRUE
 	blade_dulling = DULLING_BASHCHOP

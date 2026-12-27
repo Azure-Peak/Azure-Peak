@@ -95,7 +95,7 @@
 	name = "black cat"
 	desc = "Possessed of lamplike eyes and a meow that sounds like the rattle of bones. Black cats are sacred to Necra, said to bring wandering spirits to the Ferryman."
 	gender = FEMALE
-	icon = 'icons/roguetown/topadd/takyon/Cat.dmi'
+	icon = 'icons/roguetown/mob/monster/cat.dmi'
 	icon_state = "cat"
 	icon_living = "cat"
 	icon_dead = "cat_dead"
