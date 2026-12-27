@@ -14260,6 +14260,10 @@
 	},
 /turf/open/floor/rogue/ruinedwood/spiral,
 /area/rogue/indoors)
+"cuC" = (
+/obj/structure/fluff/traveltile/dungeon/unknown_portal,
+/turf/closed/mineral/rogue/bedrock,
+/area/rogue/outdoors/mountains)
 "cuD" = (
 /obj/structure/gate{
 	gid = "dungeondoor";
@@ -73921,6 +73925,10 @@
 /obj/machinery/light/rogue/candle,
 /turf/open/floor/carpet/royalblack,
 /area/rogue/indoors/town/church/chapel)
+"mkN" = (
+/obj/structure/fluff/traveltile/dungeon/unknown_portal,
+/turf/closed/mineral/random/rogue/high,
+/area/rogue/outdoors/mountains)
 "mkQ" = (
 /obj/structure/table/wood/long_table/mid/alt,
 /obj/item/reagent_containers/glass/cup/wooden{
@@ -384188,9 +384196,9 @@ qwK
 qwK
 qwK
 qwK
-qwK
-qwK
-qwK
+mkN
+irm
+irm
 irm
 irm
 irm
@@ -384641,7 +384649,7 @@ qwK
 qwK
 qwK
 qwK
-qwK
+irm
 irm
 irm
 irm
@@ -387356,7 +387364,7 @@ uHo
 eWk
 vBs
 vBs
-vBs
+irm
 vBs
 vBs
 qvi
@@ -426609,7 +426617,7 @@ fnC
 ujm
 cxA
 cxA
-cxA
+cuC
 abn
 bkZ
 bkZ
