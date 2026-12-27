@@ -2,9 +2,12 @@
 	name = "Old Temple of the Ten"
 	threat_region = THREAT_REGION_AZUREAN_COAST
 	area_types = list(/area/rogue/under/cave/mazedungeon)
-	clear_value = DUNGEON_CLEAR_VALUE_OLD_TEMPLE_MIN
-	clear_value_max = DUNGEON_CLEAR_VALUE_OLD_TEMPLE_MAX
-	boss_guards = DUNGEON_FIGHT_GUARDS_OLD_TEMPLE
+	clear_value = OLD_TEMPLE_CLEAR_VALUE_MIN
+	clear_value_max = OLD_TEMPLE_CLEAR_VALUE_MAX
+	boss_guards = OLD_TEMPLE_BOSS_GUARDS
+	stash_rooms = OLD_TEMPLE_STASH_ROOMS
+	stash_room_loot = OLD_TEMPLE_STASH_ROOM_LOOT
+	stash_room_guards = OLD_TEMPLE_STASH_ROOM_GUARDS
 	major = TRUE
 	occupying_factions = list(
 		/datum/dungeon_faction/old_temple/orcs = 1,

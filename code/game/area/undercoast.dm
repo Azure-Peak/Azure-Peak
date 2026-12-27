@@ -42,7 +42,7 @@
 
 /area/rogue/under/cave/mazedungeon
 	name = "Old Temple of the Ten"
-	loot_budget = LOOT_BUDGET_OLD_TEMPLE
+	loot_budget = OLD_TEMPLE_LOOSE_LOOT
 	icon_state = "under"
 	first_time_text = "OLD TEMPLE OF THE TEN"
 	droning_sound = 'sound/music/area/dungeon2.ogg'
@@ -54,7 +54,7 @@
 	detail_text = DETAIL_TEXT_OLD_TEMPLE
 
 /area/rogue/under/cave/mazedungeon/upper
-	loot_budget = LOOT_BUDGET_OLD_TEMPLE_UPPER
+	loot_budget = OLD_TEMPLE_UPPER_LOOSE_LOOT
 
 /area/rogue/under/cave/orc_stronghold
 	name = "Orc Stronghold"

@@ -17092,6 +17092,7 @@
 /turf/open/floor/rogue/hexstone,
 /area/rogue/indoors/town/church/chapel)
 "cSu" = (
+/obj/effect/landmark/dungeon_stash,
 /obj/effect/decal/cobbleedge{
 	dir = 9
 	},
@@ -44444,6 +44445,10 @@
 /obj/item/natural/glass_shard,
 /turf/open/floor/rogue/metal,
 /area/rogue/under/town/sewer)
+"hvJ" = (
+/obj/effect/landmark/dungeon_stash,
+/turf/open/floor/rogue/twig,
+/area/rogue/indoors/shelter/bog/skeletonfort)
 "hvK" = (
 /obj/machinery/light/rogue/candle/l,
 /obj/effect/decal/wood/herringbone2{
@@ -54245,6 +54250,14 @@
 	},
 /turf/open/floor/rogue/ruinedwood/herringbone,
 /area/rogue/outdoors/town)
+"jdt" = (
+/obj/effect/landmark/dungeon_stash,
+/obj/structure/fluff/railing/fence{
+	dir = 8
+	},
+/obj/structure/fluff/railing/fence,
+/turf/open/floor/rogue/dirt,
+/area/rogue/indoors/shelter/bog/skeletonfort)
 "jdu" = (
 /turf/open/floor/rogue/cobble,
 /area/rogue/indoors/town)
@@ -59934,6 +59947,10 @@
 	},
 /turf/open/floor/rogue/churchbrick,
 /area/rogue/indoors/town/bath)
+"jYy" = (
+/obj/effect/landmark/dungeon_stash,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/indoors/shelter/bog/skeletonfort)
 "jYB" = (
 /mob/living/carbon/human/species/skeleton/npc/archer,
 /turf/open/floor/rogue/hexstone,
@@ -78273,6 +78290,10 @@
 	},
 /turf/open/floor/rogue/blocks/stonered/tiny,
 /area/rogue/indoors/inq)
+"mYd" = (
+/obj/effect/landmark/dungeon_stash,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/mazedungeon)
 "mYe" = (
 /obj/structure/table/wood/poor,
 /obj/effect/spawner/lootdrop/roguetown/dungeon/armor,
@@ -81535,6 +81556,10 @@
 /obj/item/natural/stone,
 /turf/open/floor/rogue/churchmarble,
 /area/rogue/under/underdark/north)
+"nBe" = (
+/obj/effect/landmark/dungeon_stash,
+/turf/open/water/swamp,
+/area/rogue/indoors/shelter/bog/skeletonfort)
 "nBf" = (
 /obj/structure/hotspring,
 /obj/item/alch/salvia,
@@ -96060,6 +96085,10 @@
 /obj/machinery/light/rogue/torchholder/l,
 /turf/open/floor/rogue/hexstone,
 /area/rogue/indoors/town/tavern)
+"pRK" = (
+/obj/effect/landmark/dungeon_stash,
+/turf/open/floor/rogue/herringbone,
+/area/rogue/under/cave/mazedungeon)
 "pRL" = (
 /obj/machinery/light/rogue/candle/l,
 /obj/structure/mannequin/male/decorative/training_dummy_style{
@@ -102788,6 +102817,11 @@
 /obj/effect/decal/cleanable/debris/stony,
 /turf/open/floor/rogue/churchbrick,
 /area/rogue/under/cave/scarymaze)
+"qYj" = (
+/obj/effect/landmark/dungeon_stash,
+/mob/living/carbon/human/species/skeleton/npc/bogguard,
+/turf/open/floor/rogue/cobble,
+/area/rogue/indoors/shelter/bog/skeletonfort)
 "qYn" = (
 /obj/effect/decal/cobbleedge{
 	dir = 4
@@ -122600,6 +122634,10 @@
 /obj/structure/vine,
 /turf/open/floor/rogue/dirt,
 /area/rogue/under/cavewet/bogcaves/west)
+"ujF" = (
+/obj/effect/landmark/dungeon_stash,
+/turf/open/floor/rogue/ruinedwood/spiral,
+/area/rogue/under/cave/mazedungeon/upper)
 "ujG" = (
 /turf/open/floor/rogue/AzureSand,
 /area/rogue/outdoors/beach/central)
@@ -124473,6 +124511,10 @@
 /obj/item/reagent_containers/glass/bottle/waterskin/purifier,
 /turf/open/floor/rogue/herringbone,
 /area/rogue/outdoors/mountains/decap/gunduzirak)
+"uAp" = (
+/obj/effect/landmark/dungeon_stash,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/mazedungeon/upper)
 "uAq" = (
 /obj/structure/fluff/railing/border,
 /turf/open/floor/rogue/naturalstone,
@@ -130852,6 +130894,10 @@
 /obj/structure/flora/hotspring_rocks/small/two,
 /turf/open/floor/rogue/grass,
 /area/rogue/outdoors/rtfield/eora)
+"vEt" = (
+/obj/effect/landmark/dungeon_stash,
+/turf/open/floor/rogue/blocks/stonered,
+/area/rogue/under/cave/mazedungeon)
 "vEC" = (
 /obj/machinery/light/rogue/candle/floorcandle/alt,
 /obj/structure/table/wood/long_table/right,
@@ -142437,6 +142483,10 @@
 /obj/item/cooking/pan,
 /turf/open/floor/rogue/grass,
 /area/rogue/druidsgrove)
+"xzL" = (
+/obj/effect/landmark/dungeon_stash,
+/turf/open/floor/rogue/grass,
+/area/rogue/under/cave/mazedungeon)
 "xzN" = (
 /obj/effect/decal/cleanable/dirt/dust,
 /mob/living/carbon/human/species/skeleton/npc/mediumspread,
@@ -214869,7 +214919,7 @@ joR
 mam
 oMM
 kRy
-kRy
+mYd
 sqJ
 sIM
 uCa
@@ -218498,7 +218548,7 @@ eVM
 dde
 hWs
 jub
-dQe
+xzL
 hWs
 uCa
 sIM
@@ -219415,7 +219465,7 @@ uCa
 eVM
 cRk
 kRy
-kRy
+mYd
 eVM
 yhQ
 tjf
@@ -221205,7 +221255,7 @@ pYt
 eVM
 mAj
 jRc
-jRc
+vEt
 wxC
 jRc
 jRc
@@ -223024,7 +223074,7 @@ vZc
 vZc
 inF
 inF
-inF
+pRK
 inF
 eVM
 eVM
@@ -330593,7 +330643,7 @@ ujm
 ujm
 kJS
 nwP
-vaj
+ujF
 eUg
 uBm
 vaj
@@ -333300,7 +333350,7 @@ ujm
 kJS
 buN
 vaj
-vaj
+ujF
 pdf
 feW
 feW
@@ -334213,7 +334263,7 @@ drd
 drd
 drd
 drd
-drd
+uAp
 drd
 drd
 ufm
@@ -379993,7 +380043,7 @@ qlt
 qwK
 pkl
 hvX
-dBJ
+qYj
 ngg
 pkl
 fuN
@@ -380012,7 +380062,7 @@ fwB
 fuN
 pkl
 iHR
-dBJ
+qYj
 gUT
 byS
 wal
@@ -380907,7 +380957,7 @@ ewW
 svX
 svX
 svX
-gSo
+jdt
 caJ
 svX
 oqQ
@@ -384970,7 +385020,7 @@ ewW
 ewW
 qeM
 enW
-unP
+jYy
 unP
 aCV
 unP
@@ -385427,7 +385477,7 @@ gTy
 aCV
 unP
 tTH
-ewW
+nBe
 ewW
 ewW
 ewW
@@ -386340,7 +386390,7 @@ fwB
 fuN
 pkl
 gjs
-dBJ
+qYj
 gUT
 tNM
 sxN
@@ -497972,7 +498022,7 @@ aBB
 aBB
 iQm
 ieK
-svX
+hvJ
 svX
 hOb
 svX

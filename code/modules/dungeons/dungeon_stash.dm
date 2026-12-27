@@ -129,6 +129,8 @@ GLOBAL_LIST_INIT(dungeon_room_chests, list(
 	if(average_loot <= 0)
 		return
 	var/list/containers = get_room_containers(spot) + place_room_chests(spot)
+	if(!length(containers))
+		containers = get_room_surfaces(spot)
 	var/budget = rand(round(average_loot * (1 - DUNGEON_ROOM_LOOT_SPREAD)), round(average_loot * (1 + DUNGEON_ROOM_LOOT_SPREAD)))
 	var/list/candidates = GLOB.dungeon_room_loot.Copy()
 	while(length(candidates))
@@ -153,6 +155,12 @@ GLOBAL_LIST_INIT(dungeon_room_chests, list(
 			container.close()
 			if(!container.opened)
 				. += container
+
+/datum/dungeon/proc/get_room_surfaces(obj/effect/landmark/dungeon_stash/spot)
+	. = list()
+	for(var/turf/tile as anything in room_turfs[spot])
+		if((locate(/obj/structure/rack) in tile) || (locate(/obj/structure/table) in tile))
+			. += tile
 
 /datum/dungeon/proc/place_room_chests(obj/effect/landmark/dungeon_stash/spot)
 	. = list()

@@ -5,7 +5,10 @@
 		/area/rogue/indoors/shelter/bog/skeletonfort,
 		/area/rogue/outdoors/mountains/skeletonfort,
 	)
-	clear_value = DUNGEON_CLEAR_VALUE_SKELETON_FORT
+	clear_value = SKELETON_FORT_CLEAR_VALUE
+	stash_rooms = SKELETON_FORT_STASH_ROOMS
+	stash_room_loot = SKELETON_FORT_STASH_ROOM_LOOT
+	stash_room_guards = SKELETON_FORT_STASH_ROOM_GUARDS
 	major = TRUE
 	occupying_factions = list(
 		/datum/dungeon_faction/skeleton_fort/bog_deadites = 1,
