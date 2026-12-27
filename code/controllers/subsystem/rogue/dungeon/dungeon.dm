@@ -10,6 +10,7 @@ SUBSYSTEM_DEF(dungeons)
 	var/list/boss_gates = list()
 	var/list/dungeon_chests = list()
 	var/list/layout_levels = list()
+	var/can_add_layout_levels = FALSE
 	var/list/unknown_portals = list()
 
 /datum/controller/subsystem/dungeons/PreInit()
@@ -118,14 +119,17 @@ SUBSYSTEM_DEF(dungeons)
 			stack_trace("[portal.type] at [AREACOORD(portal)] has no free [portal.dungeon_type]")
 			continue
 		unused -= dungeon
-		open_layout(portal, dungeon)
+		if(!open_layout(portal, dungeon))
+			random_portals += portal
 	for(var/obj/structure/fluff/traveltile/dungeon/unknown_portal/portal as anything in random_portals)
 		var/list/choices = get_portal_choices(portal, unused)
-		if(!length(choices))
-			continue
-		var/datum/dungeon/picked = pick(choices)
-		unused -= picked
-		open_layout(portal, picked)
+		while(length(choices))
+			var/datum/dungeon/picked = pick_n_take(choices)
+			unused -= picked
+			if(open_layout(portal, picked))
+				break
+		if(!portal.dungeon)
+			log_mapping("No dungeon layout left for [portal.type] at [AREACOORD(portal)]")
 
 /datum/controller/subsystem/dungeons/proc/get_portal_choices(obj/structure/fluff/traveltile/dungeon/unknown_portal/portal, list/unused)
 	. = list()
@@ -135,8 +139,10 @@ SUBSYSTEM_DEF(dungeons)
 			. += dungeon
 
 /datum/controller/subsystem/dungeons/proc/open_layout(obj/structure/fluff/traveltile/dungeon/unknown_portal/portal, datum/dungeon/dungeon)
-	if(load_layout(dungeon))
-		link_portal(portal, dungeon)
+	if(!load_layout(dungeon))
+		return FALSE
+	link_portal(portal, dungeon)
+	return TRUE
 
 /datum/controller/subsystem/dungeons/proc/load_layout(datum/dungeon/dungeon)
 	var/datum/map_template/dungeon_layout/layout_type = pickweight(dungeon.layouts)
@@ -145,7 +151,10 @@ SUBSYSTEM_DEF(dungeons)
 		stack_trace("Dungeon layout [layout_type] for [dungeon.name] has no usable map")
 		return null
 	var/turf/corner = place_layout(layout)
-	if(!corner || !layout.load(corner, place_on_top = FALSE))
+	if(!corner)
+		log_mapping("Dungeon layout [layout_type] for [dungeon.name] does not fit on the mapped levels")
+		return null
+	if(!layout.load(corner, place_on_top = FALSE))
 		stack_trace("Dungeon layout [layout_type] for [dungeon.name] failed to load")
 		return null
 	dungeon.layout = layout
@@ -180,12 +189,15 @@ SUBSYSTEM_DEF(dungeons)
 			continue
 		current = new /datum/dungeon_layout_level(z, 1)
 		layout_levels += current
+	can_add_layout_levels = !length(layout_levels)
 
 /datum/controller/subsystem/dungeons/proc/place_layout(datum/map_template/dungeon_layout/layout)
 	for(var/datum/dungeon_layout_level/level as anything in layout_levels)
 		var/turf/corner = level.place(layout)
 		if(corner)
 			return corner
+	if(!can_add_layout_levels)
+		return null
 	var/datum/dungeon_layout_level/new_level = add_layout_level(layout)
 	return new_level.place(layout)
 
