@@ -73,6 +73,10 @@
 		return FALSE
 	if(user.current_fellowship && user.current_fellowship != src)
 		return FALSE
+	var/notorious_block = notorious_join_block_reason(src, user)
+	if(notorious_block)
+		to_chat(user, span_warning(notorious_block))
+		return FALSE
 	members += WEAKREF(user)
 	user.current_fellowship = src
 	user.faction |= faction_tag

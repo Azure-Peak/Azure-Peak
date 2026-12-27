@@ -100,8 +100,7 @@
 	. = ..()
 	if(!.)
 		return
-	if(owner.cmode)
-		owner.cmode = 0
+	owner.set_cmode(FALSE)
 	SSdroning.kill_droning(owner.client)
 	SSdroning.kill_loop(owner.client)
 	SSdroning.kill_rain(owner.client)
@@ -862,6 +861,22 @@
 	mob_effect_layer = MOB_EFFECT_LAYER_VULNERABLE
 
 /datum/status_effect/debuff/vulnerable/on_creation(mob/living/new_owner, new_dur)
+	if(new_dur)
+		duration = new_dur
+	return ..()
+
+/atom/movable/screen/alert/status_effect/debuff/markedstepcd
+	name = "Marked Step Cooldown"
+	desc = "I must wait. This hurts the joints, you know."
+	icon_state = "cd_markedstep"
+	icon = 'icons/mob/screen_alert_combat.dmi'
+
+/datum/status_effect/debuff/markedstepcd
+	id = "markedstepcd"
+	alert_type = /atom/movable/screen/alert/status_effect/debuff/markedstepcd
+	duration = 45 SECONDS
+
+/datum/status_effect/debuff/markedstepcd/on_creation(mob/living/new_owner, new_dur)
 	if(new_dur)
 		duration = new_dur
 	return ..()

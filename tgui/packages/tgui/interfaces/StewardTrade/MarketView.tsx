@@ -98,11 +98,13 @@ const MarketDae = (props: { data: Data }) => {
     rental_pay,
     rental_rate,
     market_day_base_rate,
+    market_day_surplus_mult,
     market_day_floor,
     is_steward_role,
   } = props.data;
   const midday = dae.rate - 100;
-  const tradeHover = `Every dae, traders will come in and replenish stock toward the target, or remove excessive stock and move it toward the market target. A minimum of ${market_day_floor}% movement will be done, but otherwise, ${market_day_base_rate}% of the gap between the target and the current stock will be adjusted. Every rented caravan increases this by ${rental_rate}%, and if it exceeds 100%, then there will be a midday trade too.`;
+  const surplusRate = Math.min(100, dae.rate * market_day_surplus_mult);
+  const tradeHover = `Every dae, traders will come in and replenish stock toward the target, or remove excessive stock and move it toward the market target. A minimum of ${market_day_floor}% movement will be done, but otherwise, ${market_day_base_rate}% of the gap between the target and the current stock will be adjusted. Excess stock will be removed ${market_day_surplus_mult}x as fast. Every rented caravan increases this by ${rental_rate}%, and if it exceeds 100%, then there will be a midday trade too.`;
   const rentBlocker = !is_steward_role
     ? 'Only Crown officials can rent out caravans.'
     : dae.rent_blocker;
@@ -119,7 +121,7 @@ const MarketDae = (props: { data: Data }) => {
       <div style={{ color: INK, marginBottom: '4px' }}>
         Next market dae in <MinutesLeft seconds={dae.next_seconds} />.{' '}
         <span title={tradeHover} style={{ cursor: 'help' }}>
-          Trade {dae.rate}%
+          Trade {dae.rate}%, excess {surplusRate}%
           {midday > 0 ? `, then ${midday}% more at midday` : ''}.
         </span>
         {dae.midday_rate > 0 &&

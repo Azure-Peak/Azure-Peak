@@ -23,11 +23,24 @@
 					/obj/item/explosive/fused/bottle
 				)
 
+/datum/supply_pack/rogue/medical_utility_wretch/goldleech
+	name = "Goldleech III Pack"
+	cost = 30
+	contains = list(
+					/obj/item/goldleech,
+					/obj/item/goldleech,
+					/obj/item/goldleech
+				)
+
 /datum/supply_pack/rogue/medical_utility_wretch/lockpicks
 	name = "Ring of Lockpicks, III"
 	cost = 15 //Cheaper, because Matthiosian miracles exist
 	contains = list(/obj/item/lockpickring/mundane)
 
+/datum/supply_pack/rogue/medical_utility_wretch/prybar
+	name = "Prybar"
+	cost = 30 //Cheaper, because Matthiosian miracles exist
+	contains = list(/obj/item/prybar)
 
 /datum/supply_pack/rogue/medical_utility_wretch/castificopick
 	name = "Key of Liberation"

@@ -220,6 +220,8 @@
 			continue
 		if(mob.stat == DEAD)
 			continue
+		if(HAS_TRAIT(mob, TRAIT_AI_IGNORED))
+			continue
 		if(pawn.faction_check_mob(mob, FALSE))
 			continue
 		if(!mob.stat && mob.getBruteLoss() <= 500)

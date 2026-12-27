@@ -414,14 +414,14 @@
 	target_items = list(
 		/obj/item/rogueweapon/sword/long
 	)
-	result_item = /obj/item/rogueweapon/donator_longsword
+	result_item = /obj/item/rogueweapon/example/donator_longsword
 
 /obj/item/enchantingkit/weapon/donator_imbuedlongsword
 	name = "'Imbued Longsword' morphing elixir"
 	target_items = list(
 		/obj/item/rogueweapon/sword/long
 	)
-	result_item = /obj/item/rogueweapon/donator_imbuedlongsword
+	result_item = /obj/item/rogueweapon/example/donator_imbuedlongsword
 
 /obj/item/enchantingkit/jadehalfmask
 	name = "'Jade Halfmask' morphing elixir"
@@ -1551,6 +1551,14 @@
 	)
 	result_item = /obj/item/rogueweapon/example/kadeguandao
 
+/obj/item/enchantingkit/kadedruid
+	name = "'Cropped druidic armor' morphing elixir"
+	desc = "A small container of special morphing dust, perfect to make a specific item. It can be used to alter the appearance of A druid's armor."
+	target_items = list(
+		/obj/item/clothing/suit/roguetown/armor/leather/druid
+	)
+	result_item = /obj/item/clothing/suit/roguetown/armor/leather/druid/kade
+
 /obj/item/enchantingkit/weapon/kadedao
 	name = "'Spring Cometh' morphing elixr"
 	desc = "A small container of special morphing dust, perfect to make a specific item."
@@ -1841,6 +1849,20 @@
 	target_items = list(/obj/item/rogueweapon/sword/rapier)
 	result_item = /obj/item/rogueweapon/sword/rapier/terrydactyl_fatalis
 
+// Kilozombie
+/obj/item/enchantingkit/donator_kilozombie_woodaxe
+	name = "'chipped woodcutter's axe' elixir"
+	desc = "A small container of special morphing dust, perfect to make a specific item. It can be used to alter the appearance of a Woodcutter's Axe."
+	target_items = list(/obj/item/rogueweapon/stoneaxe/woodcut/steel/woodcutter)
+	result_item = /obj/item/rogueweapon/stoneaxe/woodcut/steel/woodcutter/chipped
+
+// Flybrokenwings, Revennui
+/obj/item/enchantingkit/slagsword
+	name = "'slag sword' morphing elixir"
+	desc = "A small container of special morphing dust, perfect to make a specific item. It can be used to alter the appearance of a Longsword."
+	target_items = list(/obj/item/rogueweapon/sword/long = /obj/item/rogueweapon/sword/long/slagsword)
+	exact_type = TRUE
+
 // No_Originality
 /obj/item/enchantingkit/donator_norgi_deccrossbow
 	name = "'Decorated Crossbow' morphing elixir"
@@ -1893,3 +1915,11 @@
 		/obj/item/rogueweapon/woodstaff/quarterstaff
 	)
 	result_item = /obj/item/rogueweapon/example/goblinstaff
+
+// PurplePineapple
+/obj/item/enchantingkit/weapon/litepurple_longsword
+	name = "'swept-hilt longsword' morphin elixer"
+	desc = "A small container of special morphing dust, perfect to make a specific item. It can be used to alter the appearance of any Longsword."
+	target_items = list(/obj/item/rogueweapon/sword/long)
+	result_item = /obj/item/rogueweapon/sword/long/litepurple
+	custom_name = TRUE

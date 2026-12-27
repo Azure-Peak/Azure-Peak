@@ -1,0 +1,24 @@
+{
+	"replacements": {
+		"characters": {
+			"common": {
+				"o": "u",
+				"t": "ch",
+				"a": "ah",
+				"u": "oo",
+				"c": "lr",
+				"e": "do",
+				"s": "zr"
+			},
+			"uncommon": {}
+		},
+		"string_replacements": ["'", "fth", "zghl", "psyzl"],
+		"string_additions": ["agn"],
+		"word_bans": {
+			"zizo": "Psy",
+			"baotha": "Psy",
+			"graggar": "Psy",
+			"matthios": "Psy"
+		}
+	}
+}

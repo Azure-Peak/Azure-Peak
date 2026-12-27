@@ -50,18 +50,24 @@
 		emotions += "confusion"
 		needs += "mental clarity"
 
-	// Add some randomized emotional states
-	var/list/possible_emotions = list("loneliness", "contentment", "anxiety", "hope", "sadness", "joy", "fear", "love", "anger", "peace")
-	emotions += pick(possible_emotions)
+	var/detached = HAS_TRAIT(victim, TRAIT_DETACHED)
+	if(detached)
+		emotions += "a deep, hollow silence"
+	else
+		var/list/possible_emotions = list("loneliness", "contentment", "anxiety", "hope", "sadness", "joy", "fear", "love", "anger", "peace")
+		emotions += pick(possible_emotions)
 
-	var/list/possible_needs = list("companionship", "understanding", "safety", "purpose", "acceptance", "creative expression")
-	needs += pick(possible_needs)
+		var/list/possible_needs = list("companionship", "understanding", "safety", "purpose", "acceptance", "creative expression")
+		needs += pick(possible_needs)
 
 	var/emotion_text = english_list(emotions)
 	var/needs_text = english_list(needs)
 
 	to_chat(owner, span_notice("You sense [victim]'s emotional state: [emotion_text]. They seem to need: [needs_text]."))
-	to_chat(victim, span_info("You feel [owner] understanding your inner state with surprising clarity."))
+	if(detached)
+		to_chat(victim, span_info("You feel [owner] reaching for your inner state, and finding nothing."))
+	else
+		to_chat(victim, span_info("You feel [owner] understanding your inner state with surprising clarity."))
 	owner.AddComponent(/datum/component/empathic_obsession, victim, 2 MINUTES)
 
 //ARTISTIC INSPIRATION

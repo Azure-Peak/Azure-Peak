@@ -1,6 +1,8 @@
 import type { CSSProperties } from 'react';
 import type { BooleanLike } from 'tgui-core/react';
 
+import { SERIF } from '../common/parchment';
+
 export type QuestScrollData = {
   empty?: BooleanLike;
   title?: string;
@@ -17,6 +19,7 @@ export type QuestScrollData = {
   faction_name_singular?: string | null;
   faction_name_plural?: string | null;
   faction_progress_noun?: string | null;
+  faction_patron?: string | null;
   crimes?: string[];
   sacral_invoked?: BooleanLike;
   oath_breach?: BooleanLike;
@@ -38,6 +41,7 @@ export type QuestScrollData = {
   fellowship_split?: BooleanLike;
   fellowship_threat_pct?: number;
   fellowship_reward_pct?: number;
+  can_refresh_roster?: BooleanLike;
   proclaimed?: BooleanLike;
   proclamation_threat_pct?: number;
   levy_rate?: number;
@@ -79,6 +83,7 @@ export const CONDEMNATION_VOLKOMIR = 'volkomir';
 export const WRIT_TYPE_RECOVERY = 'recovery';
 export const WRIT_TYPE_CARRIAGE = 'carriage';
 export const WRIT_TYPE_TOWNER = 'towner';
+export const WRIT_TYPE_PURGE = 'purge';
 
 export const formatMinSec = (totalSeconds: number) => {
   if (totalSeconds <= 0) return '0:00';
@@ -92,7 +97,7 @@ export const capitalize = (s: string) =>
 
 export const parchment: CSSProperties = {
   color: 'var(--p-ink)',
-  fontFamily: "'Lora', Georgia, serif",
+  fontFamily: SERIF,
   padding: '24px 28px',
   minHeight: '100%',
   boxSizing: 'border-box',

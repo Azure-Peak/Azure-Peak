@@ -6,6 +6,7 @@
 	category = FACTION_DUNDEAD
 	faction_tag = "undead"
 	stat_modifiers = list("constitution" = -2, "willpower" = 2, "intelligence" = -6)
+	tactics = NPC_TACTICS_NONE
 
 /datum/npc_archetype/dwarfskeleton/warrior
 	name = "Dwarf Skeleton"

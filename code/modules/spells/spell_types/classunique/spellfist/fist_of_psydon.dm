@@ -42,6 +42,9 @@
 	var/area_of_effect = 1 // 1-tile radius = 3x3
 	var/telegraph_delay = TELEGRAPH_DODGEABLE
 
+/datum/action/cooldown/spell/fist_of_psydon/momentum_empower_threshold()
+	return momentum_cost
+
 /datum/action/cooldown/spell/fist_of_psydon/get_spell_statistics(mob/living/user)
 	var/list/stats = ..()
 	stats += span_info("Damage: [base_damage] blunt ([base_damage * empowered_mult] at [momentum_cost]+ momentum)")
@@ -74,7 +77,7 @@
 
 	// Telegraph on 3x3 area
 	for(var/turf/affected_turf in get_hear(area_of_effect, T))
-		new /obj/effect/temp_visual/telegraph/air_strike(affected_turf)
+		new /obj/effect/temp_visual/telegraph/fist_of_psydon(affected_turf)
 	playsound(T, pick('sound/combat/ground_smash1.ogg', 'sound/combat/ground_smash2.ogg', 'sound/combat/ground_smash3.ogg'), 60, TRUE)
 	H.emote("attackgrunt", forced = TRUE)
 
@@ -108,3 +111,7 @@
 
 	log_combat(H, null, "used Fist of Psydon[empowered ? " (empowered)" : ""]")
 	return TRUE
+
+/obj/effect/temp_visual/telegraph/fist_of_psydon
+	light_outer_range = 1
+	duration = 3

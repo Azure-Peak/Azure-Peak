@@ -4,11 +4,10 @@
 #define AI_STATUS_OFF		2
 #define AI_STATUS_IDLE		3
 
-/// INT baseline at which NPC tactical chances are at 100%. Below scales down, above stays capped.
-#define AI_INT_BASELINE 10
-#define AI_PER_BASELINE 10
-/// Scales a probability by the pawn's INT relative to baseline. INT 4 = 40%, INT 10 = 100%. Capped at 100%.
-#define AI_INT_SCALE_PROB(pawn, chance) prob(min(chance, chance * pawn.STAINT / AI_INT_BASELINE))
+#define NPC_TACTICS_NONE 0
+#define NPC_TACTICS_BASIC 1
+#define NPC_TACTICS_TRAINED 2
+#define NPC_TACTICS_ELITE 3
 
 ///Carbon checks
 #define SHOULD_RESIST(source) (source.on_fire || source.buckled || HAS_TRAIT(source, TRAIT_RESTRAINED) || source.pulledby)
@@ -96,8 +95,16 @@
 #define BB_TARGET_LAST_SEEN_TURF	"target_last_seen_turf"
 #define BB_TARGET_LAST_SEEN_TIME	"target_last_seen_time"
 #define BB_TARGET_SEARCH_TURF		"target_search_turf"
+#define BB_PURSUIT_TARGET			"pursuit_target"
 #define AI_TARGET_SIGHT_MEMORY		(5 SECONDS)
 #define AI_HOT_PURSUIT_GRACE		(15 SECONDS)
+
+#define BB_GUARD_LEADER				"guard_leader"
+#define AI_GUARD_FOLLOW_DISTANCE	2
+#define AI_GUARD_FOLLOW_COOLDOWN	(1 SECONDS)
+#define AI_GUARD_LEASH_RANGE		7
+#define AI_GUARD_DEFEND_THREAT		24
+#define AI_GUARD_ASSIST_THREAT		18
 
 ///time until we should next eat, set by the generic hunger subtree
 #define BB_NEXT_HUNGRY "BB_NEXT_HUNGRY"
@@ -142,6 +149,7 @@
 #define BB_CASTER_BIG_READY_AT			"caster_big_ready_at"
 #define BB_CASTER_HOLD_UNTIL			"caster_hold_until"
 #define BB_CASTER_MELEE					"caster_melee"
+#define BB_CASTER_LAST_FIGHT			"caster_last_fight"
 #define BB_MELEE_CLOSE_IN_UNTIL			"melee_close_in_until"
 #define BB_NPC_WINDED					"npc_winded"
 #define BB_NPC_WINDED_AT				"npc_winded_at"
@@ -236,7 +244,6 @@
 #define ARCHER_NPC_LEAD_ERROR_PER_POOR	5
 #define ARCHER_NPC_LEAD_ERROR_FLOOR		5
 #define ARCHER_NPC_LEAD_ERROR_CEILING	85
-#define CASTER_NPC_LEAD_ERROR_BONUS		20
 #define ARCHER_NPC_MISS_OFFSET_TILES	1
 #define ARCHER_NPC_BASE_SPREAD			30
 #define ARCHER_NPC_SPREAD_BASELINE		15
@@ -248,40 +255,26 @@
 #define ARCHER_NPC_LANE_SEARCH			3
 #define ARCHER_NPC_DEFAULT_PROJECTILE_SPEED 0.8
 
-#define MELEE_NPC_REACTION_TIME_BASE		5
-#define MELEE_NPC_REACTION_TIME_MIN		2
-#define MELEE_NPC_REACTION_PER_STAT_POINT 12
-#define MELEE_NPC_WHIFF_FLOOR_CHANCE		8
-#define MELEE_NPC_TRACK_CEILING_CHANCE	40
-
 #define BB_EVADE_SHOOTER				"evade_shooter"
 #define BB_EVADE_UNTIL					"evade_until"
 #define BB_EVADE_ESCAPING				"evade_escaping"
-#define BB_EVADE_COMMIT_UNTIL			"evade_commit_until"
-#define RANGED_NPC_REACTION_TIME_BASE	5
-#define RANGED_NPC_REACTION_TIME_MIN	3
-#define RANGED_NPC_REACTION_PER_STAT_POINT 12
 #define RANGED_NPC_REACTION_JITTER		5
 #define RANGED_EVADE_SIDESTEP_COOLDOWN			(3 SECONDS)
 #define RANGED_EVADE_NOTICE_RANGE		10
 #define RANGED_EVADE_WINDOW_MARGIN		(2 SECONDS)
-#define RANGED_EVADE_NOTICE_BASE		60
-#define RANGED_EVADE_NOTICE_PER_STAT_POINT		5
 #define RANGED_EVADE_NOTICE_PERIPHERAL	20
 #define RANGED_EVADE_NOTICE_PER_ENEMY	10
 #define RANGED_EVADE_NOTICE_MIN			10
 #define RANGED_EVADE_NOTICE_MAX			95
 #define RANGED_EVADE_NOTICE_UNWATCHED_MULT 0.5
 #define RANGED_EVADE_TELEGRAPH_ESCAPE_STEPS 3
-#define RANGED_EVADE_TELEGRAPH_MIN_INT	8
 #define RANGED_EVADE_TELEGRAPH_RENOTICE	(1 SECONDS)
 #define RANGED_EVADE_BOW_REACTION_MULT	3
 #define RANGED_EVADE_JUKE_CHANCE		50
 #define RANGED_EVADE_TELEGRAPH_COMMIT_CHANCE	30
 #define RANGED_EVADE_TELEGRAPH_COMMIT_MELEE	25
-#define RANGED_EVADE_JUKE_TIMING_ERROR	3
-#define RANGED_EVADE_MISTAKE_BASE		30
-#define RANGED_EVADE_MISTAKE_PER_STAT_POINT	3
+#define RANGED_EVADE_TELEGRAPH_READ_TIME	(2.5 SECONDS)
+#define RANGED_EVADE_TELEGRAPH_BALK		(0.6 SECONDS)
 #define RANGED_EVADE_MISTAKE_PER_ENEMY	10
 #define RANGED_EVADE_MISTAKE_MELEE		20
 #define RANGED_EVADE_MISTAKE_MIN		10

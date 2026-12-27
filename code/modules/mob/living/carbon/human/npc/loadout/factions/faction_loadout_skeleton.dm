@@ -3,6 +3,7 @@
 /datum/npc_archetype/skeleton
 	abstract_type = /datum/npc_archetype/skeleton
 	stat_modifiers = list("constitution" = -2, "willpower" = 2, "intelligence" = -6)
+	tactics = NPC_TACTICS_NONE
 	category = FACTION_UNDEAD
 	faction_tag = "undead"
 
@@ -230,6 +231,7 @@
 	name = "The Fallen 'Duke'"
 	threat_point = THREAT_ELITE
 	stat_modifiers = null
+	tactics = NPC_TACTICS_TRAINED
 	statpack = /datum/npc_statpack/skeleton/fallenduke
 	patron = /datum/patron/inhumen/zizo
 	melee = SKILL_LEVEL_MASTER
@@ -247,6 +249,7 @@
 	name = "Lich Knight"
 	threat_point = THREAT_ELITE
 	stat_modifiers = null
+	tactics = NPC_TACTICS_TRAINED
 	statpack = /datum/npc_statpack/skeleton/lich
 	patron = /datum/patron/inhumen/zizo
 	melee = SKILL_LEVEL_JOURNEYMAN
@@ -263,6 +266,56 @@
 		/datum/npc_loadout/weapon/lich_knight,
 	)
 
+/datum/npc_archetype/skeleton/notorious
+	abstract_type = /datum/npc_archetype/skeleton/notorious
+	threat_point = THREAT_ELITE
+	statpack = /datum/npc_statpack/racial_base
+	stat_modifiers = list("strength" = 3, "speed" = -1, "constitution" = -1, "intelligence" = -2)
+	player_statpack = /datum/statpack/physical/trained
+	tactics = NPC_TACTICS_ELITE
+	patron = /datum/patron/inhumen/zizo
+	armor_training = ARMOR_CLASS_HEAVY
+	melee = SKILL_LEVEL_JOURNEYMAN
+	brawl = SKILL_LEVEL_APPRENTICE
+	athletics = SKILL_LEVEL_EXPERT
+	crafting = SKILL_LEVEL_NOVICE
+	skills = list(
+		/datum/skill/combat/wrestling = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/misc/climbing = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/misc/riding = SKILL_LEVEL_APPRENTICE,
+	)
+
+/datum/npc_archetype/skeleton/notorious/lich_knight
+	name = "Lich Knight"
+	loadouts = list(
+		/datum/npc_loadout/armor/heavy/black_knight/padded,
+		list(
+			/datum/npc_loadout/weapon/lich_knight/notorious/lucerne = 1,
+			/datum/npc_loadout/weapon/lich_knight/notorious/zweihander = 1,
+		),
+	)
+
+/datum/npc_archetype/skeleton/notorious/ancient_knight
+	name = "Ancient Death Knight"
+	loadouts = list(
+		/datum/npc_loadout/armor/heavy/paalloy_halfplate,
+		list(
+			/datum/npc_loadout/weapon/ancient_knight/khopesh = 1,
+			/datum/npc_loadout/weapon/ancient_knight/greatsword = 1,
+			/datum/npc_loadout/weapon/ancient_knight/bardiche = 1,
+			/datum/npc_loadout/weapon/ancient_knight/grand_mace = 1,
+		),
+	)
+
+/datum/npc_archetype/skeleton/notorious/bog_master
+	name = "Bog Skeleton Master"
+	stat_modifiers = list("strength" = 2, "willpower" = 1, "constitution" = 2)
+	loadouts = list(
+		/datum/npc_loadout/kit/bog_skeleton,
+		/datum/npc_loadout/kit/bog_skeleton_master/notorious,
+		/datum/npc_loadout/weapon/bog_skeleton_master/notorious,
+	)
+
 //avantyne clad skeletons that will be used for adminbus + maybe a future dungeon, we'll see
 //please, for the love of all that is (un?)holy, do not make this gear on luxplate skeles strippable, we do not need free ritual gear
 
@@ -270,6 +323,7 @@
 	name = "Avantyne Skeleton Warrior"
 	statpack = /datum/npc_statpack/line/t3 //on par w/ dwarf skeletons
 	stat_modifiers = null
+	tactics = NPC_TACTICS_TRAINED
 	patron = /datum/patron/inhumen/zizo
 	melee = SKILL_LEVEL_EXPERT
 	brawl = SKILL_LEVEL_EXPERT //needed so you can't tacklepin them
@@ -286,6 +340,7 @@
 	name = "Avantyne Skeleton Bulwark"
 	statpack = /datum/npc_statpack/line/t3 //on par w/ dwarf skeletons
 	stat_modifiers = null
+	tactics = NPC_TACTICS_TRAINED
 	patron = /datum/patron/inhumen/zizo
 	melee = SKILL_LEVEL_EXPERT
 	brawl = SKILL_LEVEL_EXPERT //needed so you can't tacklepin them
@@ -304,6 +359,7 @@
 	abstract_type = /datum/npc_archetype/skeleton/caster
 	statpack = /datum/npc_statpack/caster/t2 //decent but not high-end
 	stat_modifiers = null
+	tactics = NPC_TACTICS_BASIC
 	ai_controller = /datum/ai_controller/human_npc/caster
 	patron = /datum/patron/inhumen/zizo
 	magic = SKILL_LEVEL_JOURNEYMAN
@@ -399,11 +455,10 @@
 	intelligence = 5
 
 /datum/npc_statpack/skeleton/lich
-	strength = 20
+	strength = 15
 	speed = 10
-	constitution = 20
-	willpower = 20
-	perception = 20
+	constitution = 15
+	willpower = 13
 	intelligence = 1
 
 //** FLAVOR **//
@@ -597,6 +652,9 @@
 	shoes = /obj/item/clothing/shoes/roguetown/boots/armor/iron
 	belt = /obj/item/storage/belt/rogue/leather
 
+/datum/npc_loadout/kit/bog_skeleton_master/notorious
+	wrists = /obj/item/clothing/wrists/roguetown/bracers/iron
+
 /datum/npc_loadout/kit/fallen_duke
 	traits = list(TRAIT_NOBLE) //Its a duke, sire. Sovl (also its only 1 NPC, it won't affect Astrata's score that badly)
 	cloak = /obj/item/clothing/cloak/lordcloak
@@ -697,15 +755,64 @@
 /datum/npc_loadout/weapon/bog_skeleton_master
 	r_hand = /obj/item/rogueweapon/halberd
 
+/datum/npc_loadout/weapon/bog_skeleton_master/notorious
+	skills = list(/datum/skill/combat/polearms = SKILL_LEVEL_EXPERT)
+	beltl = /obj/item/rogueweapon/sword/iron
+
 /datum/npc_loadout/weapon/fallen_duke
 	r_hand = /obj/item/rogueweapon/sword/rapier/lord
 	l_hand = /obj/item/rogueweapon/shield/tower/metal/alloy
 
 /datum/npc_loadout/weapon/lich_knight
+	beltl = /obj/item/rogueweapon/sword
+	beltr = /obj/item/flashlight/flare/torch/lantern/prelit
+	backpack_contents = list(/obj/item/natural/whetstone)
 	weapons = list(
 		list(/obj/item/rogueweapon/eaglebeak/lucerne),
 		list(/obj/item/rogueweapon/greatsword/zwei),
 	)
+
+/datum/npc_loadout/weapon/lich_knight/notorious
+	abstract_type = /datum/npc_loadout/weapon/lich_knight/notorious
+	beltl = /obj/item/rogueweapon/sword/iron
+
+/datum/npc_loadout/weapon/lich_knight/notorious/lucerne
+	skills = list(/datum/skill/combat/polearms = SKILL_LEVEL_EXPERT)
+	weapons = list(list(/obj/item/rogueweapon/eaglebeak/lucerne))
+
+/datum/npc_loadout/weapon/lich_knight/notorious/zweihander
+	skills = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT)
+	weapons = list(list(/obj/item/rogueweapon/greatsword/zwei))
+
+/datum/npc_loadout/weapon/ancient_knight
+	abstract_type = /datum/npc_loadout/weapon/ancient_knight
+	beltl = /obj/item/rogueweapon/sword/sabre/palloy
+	scavenged_from = list(
+		/obj/item/rogueweapon/sword/sabre/palloy = /obj/item/rogueweapon/sword/sabre/alloy,
+		/obj/item/rogueweapon/shield/tower/metal/palloy = /obj/item/rogueweapon/shield/tower/metal/alloy,
+		/obj/item/rogueweapon/greatsword/paalloy = /obj/item/rogueweapon/greatsword/aalloy,
+		/obj/item/rogueweapon/halberd/bardiche/paalloy = /obj/item/rogueweapon/halberd/bardiche/aalloy,
+		/obj/item/rogueweapon/mace/goden/steel/paalloy = /obj/item/rogueweapon/mace/goden/aalloy,
+		/obj/item/rogueweapon/mace/steel/palloy = /obj/item/rogueweapon/mace/alloy,
+	)
+
+/datum/npc_loadout/weapon/ancient_knight/khopesh
+	skills = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT)
+	r_hand = /obj/item/rogueweapon/sword/sabre/palloy
+	l_hand = /obj/item/rogueweapon/shield/tower/metal/palloy
+
+/datum/npc_loadout/weapon/ancient_knight/greatsword
+	skills = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT)
+	r_hand = /obj/item/rogueweapon/greatsword/paalloy
+
+/datum/npc_loadout/weapon/ancient_knight/bardiche
+	skills = list(/datum/skill/combat/polearms = SKILL_LEVEL_EXPERT)
+	r_hand = /obj/item/rogueweapon/halberd/bardiche/paalloy
+
+/datum/npc_loadout/weapon/ancient_knight/grand_mace
+	skills = list(/datum/skill/combat/maces = SKILL_LEVEL_EXPERT)
+	r_hand = /obj/item/rogueweapon/mace/goden/steel/paalloy
+	beltl = /obj/item/rogueweapon/mace/steel/palloy
 
 //casters
 

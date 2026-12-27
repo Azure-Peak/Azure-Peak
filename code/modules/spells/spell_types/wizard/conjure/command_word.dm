@@ -202,7 +202,7 @@
 	if(!ishuman(summon))
 		return FALSE
 	var/mob/living/carbon/human/H = summon
-	H.cmode = TRUE
+	H.set_cmode(TRUE)
 	return H.try_guard()
 
 /datum/action/cooldown/spell/command_word/proc/summon_feint(mob/living/summon, atom/aim)
@@ -315,7 +315,7 @@
 			if(victim.guard_deflect_spell("Overloaded", TRUE, caster, punish_caster = FALSE))
 				continue
 			if(caster && !QDELETED(caster))
-				if(arcyne_strike(caster, victim, null, damage, zone, BCLASS_BURN, spell_name = "Overloaded", damage_type = BURN, skip_animation = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)
+				if(arcyne_strike(caster, victim, null, damage, zone, BCLASS_BURN, spell_name = "Overloaded", damage_type = BURN, skip_animation = TRUE, spell_aim = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)
 					continue
 			else
 				victim.adjustFireLoss(SPELL_DMG_VS(victim, damage))

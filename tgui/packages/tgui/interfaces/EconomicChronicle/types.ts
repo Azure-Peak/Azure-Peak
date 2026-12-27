@@ -158,6 +158,9 @@ export type ContractsSnapshot = {
   lapsed_rumor: number;
   lapsed_defense: number;
   players_total: number;
+  participants_total: number;
+  joined_total: number;
+  connected_total: number;
   types: ContractStatRow[];
   regions: ContractStatRow[];
   groups: ContractStatRow[];
@@ -169,6 +172,7 @@ export type ContractStatRow = {
   taken: number;
   lapsed: number;
   players: number;
+  participants: number;
   completed: number;
   failed: number;
   abandoned: number;
@@ -239,7 +243,7 @@ export type CrownExpenseSnapshot = {
   total: number;
 };
 
-export type ChronicleTab = 'realm' | 'trade' | 'materials' | 'contracts';
+export type EconomicsPage = 'realm' | 'trade' | 'materials' | 'contracts';
 
 export type EconomicChronicleData = {
   treasury_balance: number;

@@ -482,7 +482,7 @@
 
 /obj/item/rogueweapon/example/valorian_sword
 	name = "valorian sword"
-	icon = 'icons/roguetown/weapons/swords32.dmi'
+	icon = 'icons/roguetown/weapons/melee/swords32.dmi'
 	desc = "A modest take on a mythical design, hailing from the forges of \
 	Rockhill. It feels right at home, in the palm of your hand."
 	icon_state = "iswordalt"
@@ -490,7 +490,7 @@
 
 /obj/item/rogueweapon/example/valorian_broadsword
 	name = "valorian broadsword"
-	icon = 'icons/roguetown/weapons/64.dmi'
+	icon = 'icons/roguetown/weapons/melee/swords64.dmi'
 	desc = "A lethal and well-balanced weapon. The broadsword - better known as a 'hand-and-a-halfer' - has dutifully served the \
 	swordsmen of Psydonia in their clashes against man-and-monster alike since time immemmorial. The edge glimmers with purpose."
 	icon_state = "longsword_rockhillalt"
@@ -498,7 +498,7 @@
 
 /obj/item/rogueweapon/example/valorian_greatsword
 	name = "valorian claymore"
-	icon = 'icons/roguetown/weapons/64.dmi'
+	icon = 'icons/roguetown/weapons/melee/swords64.dmi'
 	desc = "A massive two-handed sword, wieldable by only the strongest of Psydonia's children. One swing could surely cleave \
 	even the mightiest foes in twain - not even a horde's might could hope to stop you, now!"
 	icon_state = "longsword_rockhillg"
@@ -506,7 +506,7 @@
 
 /obj/item/rogueweapon/example/kaskara
 	name = "kaskara"
-	icon = 'icons/roguetown/weapons/swords32.dmi'
+	icon = 'icons/roguetown/weapons/melee/swords32.dmi'
 	desc = "A heavier arming sword that's popular amongst the southern reaches of Psydonia. The Lakkarians were the first to lovingly assemble \
 	its design, the Naledians were the first to bristle their armies with its blade, and the Ranesheni were the first to make a killing off its exports."
 	icon_state = "kaskara"
@@ -514,7 +514,7 @@
 
 /obj/item/rogueweapon/example/ida
 	name = "ida"
-	icon = 'icons/roguetown/weapons/swords32.dmi'
+	icon = 'icons/roguetown/weapons/melee/swords32.dmi'
 	desc = "A heavier alternative to the 'Njora' dagger, lengthened to adopt the more rigorous labors of fighting fiends. These Naledic-Lakkarian shortswords \
 	are said to be the closest inheritors of an ancient design; of the first swords wielded by Man, in the tymes before Syon, against the ultimate evil."
 	icon_state = "ida"
@@ -522,35 +522,35 @@
 
 /obj/item/rogueweapon/sword/khanda
 	name = "steel khanda"
-	icon = 'icons/roguetown/weapons/swords32.dmi'
+	icon = 'icons/roguetown/weapons/melee/swords32.dmi'
 	desc = "A flat headed, double-edged straight sword hailing from Raneshen, Xylix is oft depicted wielding this blade in ancient Ranesheni murals. The Khanda been long adapted as a symbol for freedom-fighters across the nation."
 	icon_state = "khanda"
 	sheathe_icon = "sbroadsword"
 
 /obj/item/rogueweapon/sword/iron/khanda
 	name = "iron khanda"
-	icon = 'icons/roguetown/weapons/swords32.dmi'
+	icon = 'icons/roguetown/weapons/melee/swords32.dmi'
 	desc = "A flat headed, double-edged straight sword hailing from Raneshen, Xylix is oft depicted wielding this blade in ancient Ranesheni murals. The Khanda been long adapted as a symbol for freedom-fighters across the nation."
 	icon_state = "ikhanda"
 	sheathe_icon = "sbroadsword"
 
 /obj/item/rogueweapon/sword/silver/khanda
 	name = "silver khanda"
-	icon = 'icons/roguetown/weapons/swords32.dmi'
+	icon = 'icons/roguetown/weapons/melee/swords32.dmi'
 	desc = "A flat headed, double-edged straight sword hailing from Raneshen, Xylix is oft depicted wielding this blade in ancient Ranesheni murals. The Khanda been long adapted as a symbol for freedom-fighters across the nation."
 	icon_state = "silver_khanda"
 	sheathe_icon = "sbroadsword"
 
 /obj/item/rogueweapon/sword/bronze/khanda
 	name = "bronze khanda"
-	icon = 'icons/roguetown/weapons/swords32.dmi'
+	icon = 'icons/roguetown/weapons/melee/swords32.dmi'
 	desc = "A flat headed, double-edged straight sword hailing from Raneshen, Xylix is oft depicted wielding this blade in ancient Ranesheni murals. The Khanda been long adapted as a symbol for freedom-fighters across the nation."
 	icon_state = "bronze_khanda"
 	sheathe_icon = "sbroadsword"
 
 /obj/item/rogueweapon/example/hwi
 	name = "hwi"
-	icon = 'icons/roguetown/weapons/swords32.dmi'
+	icon = 'icons/roguetown/weapons/melee/swords32.dmi'
 	desc = "A cleaving sword with a wide crossguard, curled to protect the wielder's knuckles against harm. Like many weapons hailing from Psydonia's southern \
 	reaches, so too does this one incorporate a sense of ornamentality into the blade. Pieces of metal have been meticulously punched out of the inner spine's \
 	curve, in order to mimic the guise of a gazing saiga."
@@ -559,7 +559,7 @@
 
 /obj/item/rogueweapon/example/ngombe
 	name = "ngombe"
-	icon = 'icons/roguetown/weapons/swords32.dmi'
+	icon = 'icons/roguetown/weapons/melee/swords32.dmi'
 	desc = "At the height of Naledian indulgance, it was an executioner's honor; a hooked edge, sharp enough to sever a fogbeast's head from its neck without \
 	qualm. Ever since the collapse, however, it has lost all ornamentality. Amongst the sands, it now lyves as a weapon without purpose, wielded for a war without reason."
 	icon_state = "ngombe"
@@ -567,7 +567,7 @@
 
 /obj/item/rogueweapon/example/ada
 	name = "ada"
-	icon = 'icons/roguetown/weapons/swords32.dmi'
+	icon = 'icons/roguetown/weapons/melee/swords32.dmi'
 	desc = "Before heraldry was woven into parchment, it was forged into steel. As per ancient traditions, the most important facets of a family would be meticulously \
 	pounded into the surface of a heirloom's blade; such was to ensure that the millennial descendants of its wielder would never lose the truths of their bloodline."
 	icon_state = "ada"
@@ -575,7 +575,7 @@
 
 /obj/item/rogueweapon/example/sengese
 	name = "sengese"
-	icon = 'icons/roguetown/weapons/swords32.dmi'
+	icon = 'icons/roguetown/weapons/melee/swords32.dmi'
 	desc = "Hooked swords like these have always been archaic in nature, seldom-favorable for the fields of fire. Then again, even the dullest blade can be turned into \
 	a lethal implement, if entrusted to the hands of a wielder whose skill in swordsmanship lays unmatched."
 	icon_state = "sengese"
@@ -583,7 +583,7 @@
 
 /obj/item/rogueweapon/example/clericsword
 	name = "anointed longsword"
-	icon = 'icons/roguetown/weapons/swords64.dmi'
+	icon = 'icons/roguetown/weapons/melee/swords64.dmi'
 	desc = "A cleric's longsword, adorned with a blade of cold iron and blessed to smite evil. Though this blessed alloy lacks the strength to \
 	sunder those who bare greater curses, it nevertheless channels enough power to dispel the lesser curses of mindless fiends-and-foes. </br>'Strike \
 	true, my child, for thy blade is thine God..'"
@@ -602,7 +602,7 @@
 	desc = "A lethal and perfectly balanced weapon, the longsword is the protagonist of endless tales and myths \
 	all across Psydonia. This particular variant has a stouter crossguard and wider blade; a prevaling design \
 	from the preceding century, oft-mantled in the homes of now-retired adventurers."
-	icon = 'icons/roguetown/weapons/64.dmi'	//Framework for Triumph-purchasable longswords.
+	icon = 'icons/roguetown/weapons/melee/swords64.dmi'	//Framework for Triumph-purchasable longswords.
 	icon_state = "longsword_triumph"
 
 /obj/item/rogueweapon/sword/long/triumph/getonmobprop(tag)
@@ -627,7 +627,7 @@
 
 /obj/item/rogueweapon/sword/long/exe/rockhill //Alternate version of the Executioner Sword.
 	name = "valorian claymore"
-	icon = 'icons/roguetown/weapons/64.dmi'
+	icon = 'icons/roguetown/weapons/melee/swords64.dmi'
 	desc = "A lethal and perfectly balanced weapon, the longsword is the protagonist of endless tales and myths \
 	all across Psydonia. This sharp-edged variant has a narrow crossguard and lengthened blade; the proportions \
 	of an ancient hero's claymore, resurrected through modern smithing techniques."
@@ -655,7 +655,7 @@
 
 /obj/item/rogueweapon/sword/long/kriegmesser/sabreguard
 	name = "valorian greatsabre"
-	icon = 'icons/roguetown/weapons/64.dmi'
+	icon = 'icons/roguetown/weapons/melee/swords64.dmi'
 	desc = "A lethal and perfectly balanced weapon, the longsword is the protagonist of endless tales and myths \
 	all across Psydonia. This broad-edged variant has a curved crossguard and stouter blade; hallmarks of nobility, \
 	whether professed atop a saiga or against a villain's edge."
@@ -684,7 +684,7 @@
 
 /obj/item/rogueweapon/sword/rapier/wideguard //Alternate variant for the Rapier.
 	name = "valorian greatrapier"
-	icon = 'icons/roguetown/weapons/64.dmi'
+	icon = 'icons/roguetown/weapons/melee/swords64.dmi'
 	desc = "A lethal and perfectly balanced weapon, the longsword is the protagonist of endless tales and myths \
 	all across Psydonia. This well-honed variant has a widened crossguard, adored by lightly-armored mercenaries \
 	who cannot afford to leave a single riposte without interception."
@@ -714,7 +714,7 @@
 
 /obj/item/rogueweapon/sword/long/psysword/psycrucifix //Alternate variant for the Psydonic Longswords.
 	name = "valorian silver longsword"
-	icon = 'icons/roguetown/weapons/64.dmi'
+	icon = 'icons/roguetown/weapons/melee/swords64.dmi'
 	desc = "A lethal and perfectly balanced weapon, the longsword is the protagonist of endless tales and myths \
 	all across Psydonia. This silvered variant has a psycruciformed crossguard; a masterwork, held in silent \
 	reverence by those who've vowed to never forget the ultimate sacrifice."
@@ -736,7 +736,7 @@
 
 /obj/item/rogueweapon/sword/long/oldpsysword/psycrucifix //Alternate variant for the Old Psydonic Longswords.
 	name = "valorian psycrucific longsword"
-	icon = 'icons/roguetown/weapons/64.dmi'
+	icon = 'icons/roguetown/weapons/melee/swords64.dmi'
 	desc = "A lethal and perfectly balanced weapon, the longsword is the protagonist of endless tales and myths \
 	all across Psydonia. This silvered variant has a psycruciformed crossguard; a masterwork, held in silent \
 	reverence by those who've vowed to never forget the ultimate sacrifice."
@@ -758,7 +758,7 @@
 
 /obj/item/rogueweapon/estoc/triumph //Alternate variants for the Estoc series.
 	name = "azurian estoc"
-	icon = 'icons/roguetown/weapons/swords64.dmi'
+	icon = 'icons/roguetown/weapons/melee/swords64.dmi'
 	icon_state = "estoc_triumph"
 	desc = "A deviation from the traditional longsword, meant to pierce maille or find the gaps in an \
 	opponent's plate armor. This edgeless blade is almost exclusively half-sworded on foot, or as a lance \
@@ -768,7 +768,7 @@
 
 /obj/item/rogueweapon/sword/long/ap/triumph //Alternate variants for the Estoc series.
 	name = "kriegstecher"
-	icon = 'icons/roguetown/weapons/swords64.dmi'
+	icon = 'icons/roguetown/weapons/melee/swords64.dmi'
 	icon_state = "aplongsword_triumph"
 	sheathe_icon = "aplongsword"
 	desc = "A sword possessed of a quite long and tapered blade that is intended to be thrust between the \
@@ -1188,10 +1188,10 @@
 	item_state = "classicbeakhelm"
 
 /obj/item/rogueweapon/mace/cudgel/psy/triumph_classic
-	icon_state = "psyflangedmacelegacy"
+	icon_state = "psyflangedcudgel"
 
 /obj/item/rogueweapon/mace/cudgel/psy/old/triumph_classic
-	icon_state = "opsyflangedmacelegacy"
+	icon_state = "opsyflangedcudgel"
 
 /obj/item/clothing/suit/roguetown/armor/brigandine/heavy/triumph
 	name = "brigandine with plate"

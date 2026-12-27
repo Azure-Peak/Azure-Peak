@@ -6,6 +6,7 @@
 	faction_tag = FACTION_ORCS
 	can_blockade = TRUE
 	category = FACTION_CAT_GOBLINOID
+	cmode_music = 'sound/music/cmode/antag/combat_darkstar.ogg'
 	mob_types = list(
 		/mob/living/carbon/human/species/orc/npc/footsoldier = 30,
 		/mob/living/carbon/human/species/orc/npc/archer = 31, // ~30% of the orc humanoid line
@@ -21,3 +22,4 @@
 		/datum/quest_faction_variant/orc_elites = 10,
 	)
 	boss_name_file = "strings/rt/names/other/halforcm.txt"
+	boss_female_name_file = "strings/rt/names/other/halforcf.txt"

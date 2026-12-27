@@ -1,9 +1,9 @@
 /mob/living/carbon/human/species/human/northern/conjured_champion
+	npc_tactics = NPC_TACTICS_ELITE
 	ai_controller = /datum/ai_controller/human_npc/melee
 	d_intent = INTENT_PARRY
 	faction = list(FACTION_NEUTRAL)
 	ambushable = FALSE
-	dodgetime = 25
 	var/loadout = "swordsman"
 	var/arcane_scale = 3
 	var/gear_tier = 1

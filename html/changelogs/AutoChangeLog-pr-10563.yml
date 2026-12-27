@@ -1,0 +1,6 @@
+author: "mumblemancer"
+delete-after: True
+changes:
+  - rscadd: "whip wine now has a chance to make you cough up blood!"
+  - bugfix: "errant .s on taste descs are no more"
+  - code_imp: "removed bad comment"

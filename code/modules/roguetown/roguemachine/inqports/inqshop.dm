@@ -452,6 +452,11 @@ GLOBAL_LIST_EMPTY(inqsupplies)
 	item_type = /obj/item/clothing/climbing_gear
 	marquescost = 6
 
+/datum/inqports/equipment/prybar
+	name = "1 Pry Bar"
+	item_type = /obj/item/prybar
+	marquescost = 2
+
 /datum/inqports/equipment/psybles
 	name = "3 Books of the Psydonic Orthodoxy"
 	item_type = /obj/structure/closet/crate/chest/inqcrate/articles

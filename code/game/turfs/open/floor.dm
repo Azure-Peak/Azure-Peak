@@ -159,4 +159,8 @@
 		if(L.has_status_effect(/datum/status_effect/debuff/climbing_lfwb))
 			if(do_after(L, 10, target = src))
 				L.forceMove(src)
+				if(L.wallpressed) //when we climb onto solid ground we remove the wallpressed things
+					L.wallpressed = FALSE
+					L.reset_offsets("wall_press")
+					L.update_wallpress_slowdown()
 				return

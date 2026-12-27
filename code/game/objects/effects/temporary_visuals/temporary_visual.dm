@@ -10,6 +10,8 @@
 	var/fade_time
 
 /obj/effect/temp_visual/Initialize(mapload)
+	if(light_power && light_outer_range && light_on)
+		light_system = MOVABLE_LIGHT
 	. = ..()
 	if(randomdir)
 		setDir(pick(GLOB.cardinals))
@@ -112,6 +114,21 @@
 		duration = customdur
 	if(customstate)
 		icon_state = customstate
+	if(customcolor)
+		add_atom_colour(customcolor, FIXED_COLOUR_PRIORITY)
+	. = ..()
+
+/obj/effect/temp_visual/custom/Initialize(mapload, customdur, customicon, customstate, customplane, customlayer, customcolor)
+	if(customdur)
+		duration = customdur
+	if(customicon)
+		icon = customicon
+	if(customstate)
+		icon_state = customstate
+	if(customplane)
+		plane = customplane
+	if(customlayer)
+		layer = customlayer
 	if(customcolor)
 		add_atom_colour(customcolor, FIXED_COLOUR_PRIORITY)
 	. = ..()

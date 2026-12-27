@@ -1,6 +1,10 @@
 /datum/component/ranged_evade
 	var/escaping_zone = FALSE
 	var/telegraph_check_pending = FALSE
+	var/telegraph_read_until = 0
+	var/telegraph_committed = FALSE
+	var/telegraph_escapes_left = 0
+	var/telegraph_balk_until = 0
 	var/datum/weakref/last_shooter_ref
 	var/last_shot_at = 0
 	var/list/volley_lines
@@ -14,33 +18,69 @@
 	RegisterSignal(parent, COMSIG_LIVING_RANGED_WINDUP_SEEN, PROC_REF(on_windup_seen))
 	RegisterSignal(parent, COMSIG_LIVING_PROJECTILE_INCOMING, PROC_REF(on_projectile_incoming))
 	RegisterSignal(parent, COMSIG_LIVING_TELEGRAPH_UNDER, PROC_REF(on_telegraph_under))
+	RegisterSignal(parent, COMSIG_LIVING_HAZARD_UNDER, PROC_REF(on_hazard_under))
 
 /datum/component/ranged_evade/UnregisterFromParent()
-	UnregisterSignal(parent, list(COMSIG_LIVING_RANGED_WINDUP_SEEN, COMSIG_LIVING_PROJECTILE_INCOMING, COMSIG_LIVING_TELEGRAPH_UNDER))
+	UnregisterSignal(parent, list(COMSIG_LIVING_RANGED_WINDUP_SEEN, COMSIG_LIVING_PROJECTILE_INCOMING, COMSIG_LIVING_TELEGRAPH_UNDER, COMSIG_LIVING_HAZARD_UNDER))
+
+/datum/component/ranged_evade/proc/on_hazard_under(mob/living/source, list/zone)
+	SIGNAL_HANDLER
+	if(escaping_zone || !source.npc_evades())
+		return
+	var/blocker = body_blocker(source)
+	if(blocker)
+		AI_THINK(source, "EVADE: standing in a live hazard, can't move ([blocker])")
+		return
+	escaping_zone = TRUE
+	var/react_in = reaction_time(source)
+	AI_THINK(source, "EVADE: standing in a live hazard, moving in [react_in * 0.1]s")
+	addtimer(CALLBACK(src, PROC_REF(escape_zone), RANGED_EVADE_TELEGRAPH_ESCAPE_STEPS, zone.Copy()), react_in)
 
 /datum/component/ranged_evade/proc/on_telegraph_under(mob/living/source, obj/effect/temp_visual/telegraph/telegraph)
 	SIGNAL_HANDLER
 	var/datum/ai_controller/controller = source.ai_controller
-	if(telegraph_check_pending || escaping_zone || !controller || source.client)
+	if(telegraph_check_pending || escaping_zone || !controller || source.client || !source.npc_evades())
 		return
-	if(world.time < controller.blackboard[BB_EVADE_COMMIT_UNTIL])
-		return
-	var/commit_chance = RANGED_EVADE_TELEGRAPH_COMMIT_CHANCE + (melee_blocker(source) ? RANGED_EVADE_TELEGRAPH_COMMIT_MELEE : 0)
-	if(prob(commit_chance))
-		controller.set_blackboard_key(BB_EVADE_COMMIT_UNTIL, world.time + telegraph.duration)
-		AI_THINK(source, "EVADE: pushing through the telegraph ([commit_chance]%)")
+	if(!read_telegraph(source))
 		return
 	notice_telegraph()
+
+/datum/component/ranged_evade/proc/read_telegraph(mob/living/source)
+	if(world.time < telegraph_read_until)
+		return !telegraph_committed
+	telegraph_read_until = world.time + RANGED_EVADE_TELEGRAPH_READ_TIME
+	telegraph_balk_until = 0
+	var/commit_chance = RANGED_EVADE_TELEGRAPH_COMMIT_CHANCE + (melee_blocker(source) ? RANGED_EVADE_TELEGRAPH_COMMIT_MELEE : 0)
+	telegraph_committed = prob(commit_chance)
+	var/datum/npc_tactics/tactics = source.get_npc_tactics()
+	telegraph_escapes_left = telegraph_committed ? 0 : tactics.telegraph_escapes
+	if(telegraph_committed)
+		AI_THINK(source, "EVADE: pushing through the telegraph ([commit_chance]%)")
+	else
+		AI_THINK(source, "EVADE: wary of the telegraph")
+	return !telegraph_committed
+
+/datum/component/ranged_evade/proc/balks_at_telegraph(mob/living/source)
+	if(!read_telegraph(source))
+		return FALSE
+	if(!telegraph_balk_until)
+		telegraph_balk_until = world.time + RANGED_EVADE_TELEGRAPH_BALK + rand(0, RANGED_NPC_REACTION_JITTER)
+		AI_THINK(source, "EVADE: balking at the telegraph's edge")
+	return world.time < telegraph_balk_until
 
 /datum/component/ranged_evade/proc/notice_telegraph()
 	var/mob/living/source = parent
 	telegraph_check_pending = FALSE
 	if(!in_danger(get_turf(source)))
 		return
+	if(telegraph_escapes_left <= 0)
+		AI_THINK(source, "EVADE: caught in the telegraph, no escape left")
+		return
 	if(!escaping_zone)
 		var/blocker = body_blocker(source)
 		if(!blocker)
 			escaping_zone = TRUE
+			telegraph_escapes_left--
 			var/react_in = reaction_time(source)
 			AI_THINK(source, "EVADE: standing in a telegraph, moving in [react_in * 0.1]s")
 			addtimer(CALLBACK(src, PROC_REF(escape_zone), RANGED_EVADE_TELEGRAPH_ESCAPE_STEPS), react_in)
@@ -50,7 +90,8 @@
 	addtimer(CALLBACK(src, PROC_REF(notice_telegraph)), RANGED_EVADE_TELEGRAPH_RENOTICE)
 
 /datum/component/ranged_evade/proc/mistake_chance(mob/living/source)
-	var/chance = RANGED_EVADE_MISTAKE_BASE - (source.STAINT - AI_INT_BASELINE) * RANGED_EVADE_MISTAKE_PER_STAT_POINT
+	var/datum/npc_tactics/tactics = source.get_npc_tactics()
+	var/chance = tactics.evade_mistake_chance
 	chance += max(0, count_enemies(source) - 1) * RANGED_EVADE_MISTAKE_PER_ENEMY
 	if(melee_blocker(source))
 		chance += RANGED_EVADE_MISTAKE_MELEE
@@ -174,10 +215,10 @@
 	var/datum/ai_controller/controller = source.ai_controller
 	controller.set_blackboard_key(BB_EVADE_SHOOTER, shooter)
 	controller.set_blackboard_key(BB_EVADE_UNTIL, world.time + windup + RANGED_EVADE_WINDOW_MARGIN)
-	if(!reaction_mult || !prob(RANGED_EVADE_JUKE_CHANCE / reaction_mult))
+	if(!reaction_mult || !source.npc_evades() || !prob(RANGED_EVADE_JUKE_CHANCE / reaction_mult))
 		AI_THINK(source, "EVADE: saw [shooter]'s windup ([windup * 0.1]s), charging on")
 		return
-	var/juke_in = max(reaction_time(source), windup + rand(-RANGED_EVADE_JUKE_TIMING_ERROR, RANGED_EVADE_JUKE_TIMING_ERROR))
+	var/juke_in = reaction_time(source)
 	AI_THINK(source, "EVADE: saw [shooter]'s windup ([windup * 0.1]s), juking in [juke_in * 0.1]s")
 	addtimer(CALLBACK(src, PROC_REF(juke), WEAKREF(shooter)), juke_in)
 
@@ -202,7 +243,7 @@
 /datum/component/ranged_evade/proc/on_projectile_incoming(mob/living/source, obj/projectile/incoming)
 	SIGNAL_HANDLER
 	var/mob/living/shooter = incoming.firer
-	if(!isliving(shooter))
+	if(!isliving(shooter) || !source.npc_evades())
 		return
 	var/same_volley = (last_shot_at == world.time && last_shooter_ref?.resolve() == shooter)
 	last_shooter_ref = WEAKREF(shooter)
@@ -313,7 +354,8 @@
 	return controller.blackboard[BB_EVADE_SHOOTER] == shooter && world.time < controller.blackboard[BB_EVADE_UNTIL]
 
 /datum/component/ranged_evade/proc/notice_chance(mob/living/source, mob/living/shooter)
-	var/chance = RANGED_EVADE_NOTICE_BASE + (source.STAPER - AI_PER_BASELINE) * RANGED_EVADE_NOTICE_PER_STAT_POINT
+	var/datum/npc_tactics/tactics = source.get_npc_tactics()
+	var/chance = tactics.evade_notice_chance
 	var/facing = source.dir
 	if(!(get_dir(source, shooter) in list(facing, turn(facing, 45), turn(facing, -45))))
 		chance -= RANGED_EVADE_NOTICE_PERIPHERAL
@@ -328,7 +370,8 @@
 			.++
 
 /datum/component/ranged_evade/proc/reaction_time(mob/living/source)
-	return max(RANGED_NPC_REACTION_TIME_MIN, RANGED_NPC_REACTION_TIME_BASE - round((source.STAPER + source.STAINT) / RANGED_NPC_REACTION_PER_STAT_POINT)) + rand(0, RANGED_NPC_REACTION_JITTER)
+	var/datum/npc_tactics/tactics = source.get_npc_tactics()
+	return tactics.ranged_reaction + rand(0, RANGED_NPC_REACTION_JITTER)
 
 /datum/component/ranged_evade/proc/evasion_blocker(mob/living/source, mob/living/shooter)
 	var/blocker = body_blocker(source)

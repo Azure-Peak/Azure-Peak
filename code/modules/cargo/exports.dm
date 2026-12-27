@@ -30,7 +30,6 @@
 	var/looted = FALSE
 	var/worn_out = FALSE
 	var/no_loot_taint = FALSE
-	var/no_looted_prefix = FALSE //anti metagaming check. If TRUE, the item will not show "scavenged" in its name text.
 	/// An item spawned via the handle_special_items_retrieval proc, that is not triumph
 	var/special_item = FALSE
 
@@ -57,6 +56,8 @@
 		if(derived)
 			sellprice = max(1, round(derived, 1))
 			randomize_price()
+	if(!sellprice)
+		return 0
 	if(worn_out)
 		return max(1, round(sellprice * WORN_SELL_MULT))
 	if(looted)

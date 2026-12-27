@@ -53,6 +53,9 @@
 	desc = ""
 	icon_state = "drake_statue_falling"
 
+/obj/structure/fluff/paper
+	abstract_type = /obj/structure/fluff/paper
+
 /obj/structure/fluff/paper/corner
 	icon_state = "papercorner"
 
@@ -1586,19 +1589,9 @@
 				return TRUE
 	..()
 
-/obj/structure/fluff/statue/evil
-	name = "idol"
-	desc = "A statue built to the robber-god, Matthios, who stole the gift of fire from the underworld. It is said that he grants the wishes of those pagan bandits (free folk) who feed him money and valuable metals."
-	icon_state = "evilidol"
-	icon = 'icons/roguetown/misc/structure.dmi'
-// What items the idol will accept
-	var/treasuretypes = list(
-		/obj/item/roguecoin,
+GLOBAL_LIST_INIT(offering_treasure_types, list(
 		/obj/item/roguegem,
 		/obj/item/clothing/ring,
-		/obj/item/ingot/gold,
-		/obj/item/ingot/silver,
-		/obj/item/ingot/blacksteel,
 		/obj/item/clothing/neck/roguetown/psicross,
 		/obj/item/reagent_containers/glass/cup,
 		/obj/item/candle/gold,
@@ -1638,7 +1631,27 @@
 		/obj/item/reagent_containers/glass/bucket/pot/carved,
 		/obj/item/clothing/mask/rogue/facemask/carved,
 		/obj/item/cooking/platter/carved,
-		/obj/item/reagent_containers/lux
+		/obj/item/reagent_containers/lux,
+		/obj/item/forgeable,
+		/obj/item/clothing/neck/roguetown/skullamulet,
+		/obj/item/clothing/neck/roguetown/ornateamulet
+))
+
+/obj/structure/fluff/statue/evil
+	name = "idol"
+	desc = "A statue built to the robber-god, Matthios, who stole the gift of fire from the underworld. It is said that he grants the wishes of those pagan bandits (free folk) who feed him money and valuable metals."
+	icon_state = "evilidol"
+	icon = 'icons/roguetown/misc/structure.dmi'
+// What items the idol will accept
+	var/treasuretypes
+
+/obj/structure/fluff/statue/evil/Initialize(mapload)
+	. = ..()
+	treasuretypes = GLOB.offering_treasure_types + list(
+		/obj/item/roguecoin,
+		/obj/item/ingot/gold,
+		/obj/item/ingot/silver,
+		/obj/item/ingot/blacksteel,
 	)
 
 /obj/structure/fluff/statue/evil/attackby(obj/item/W, mob/user, params)
@@ -2030,55 +2043,29 @@
 		var/diff = power - M.confused
 		M.confused += min(power, diff)
 
-/obj/structure/fluff/psycross/proc/summon_martyr_weapon_tgui(mob/user)
-	if(!user.mind)
-		return
-
-	var/list/weapon_choices = list(
-		"Sword" = CALLBACK(src, PROC_REF(summon_and_equip), user, /obj/item/rogueweapon/sword/long/martyr),
-		"Axe" = CALLBACK(src, PROC_REF(summon_and_equip), user, /obj/item/rogueweapon/greataxe/steel/doublehead/martyr),
-		"Mace" = CALLBACK(src, PROC_REF(summon_and_equip), user, /obj/item/rogueweapon/mace/goden/martyr),
-		"Trident" = CALLBACK(src, PROC_REF(summon_and_equip), user, /obj/item/rogueweapon/spear/partizan/martyr)
-	)
-
-	var/result = tgui_input_list(user, "Choose a martyr weapon to summon:", "Martyr Weapon", weapon_choices)
-
-	if(result && weapon_choices[result])
-		var/datum/callback/selected_callback = weapon_choices[result]
-		selected_callback.Invoke()
-	else
-		to_chat(user, span_warning("No weapon was chosen."))
-
-/obj/structure/fluff/psycross/proc/summon_and_equip(mob/user, obj/item/rogueweapon/weapontype)
-	var/obj/item/rogueweapon/old_weapon = SSroguemachine.martyrweapon
-	var/integrity
-
-	if(old_weapon)
-		integrity = old_weapon.obj_integrity
-		old_weapon.visible_message(span_danger("[old_weapon] dissolves into mere dust, and flitters away - unbound."))
-		SSroguemachine.martyrweapon = null
-		qdel(old_weapon)
-
-	var/obj/item/rogueweapon/new_weapon = new weapontype(src.loc)
-	new_weapon.obj_integrity = integrity
-	SSroguemachine.martyrweapon = new_weapon
-
-	if(user.put_in_hands(new_weapon))
-		to_chat(user, span_notice("[new_weapon] appears in your hand."))
-	else
-		to_chat(user, span_warning("Your hands are full! [new_weapon] falls to your feet."))
-
-	return new_weapon
-
 /obj/structure/fluff/psycross/attack_hand(mob/user)
 	. = ..()
-	if(.)
+	if(. || user.job != "Martyr" || !user.mind)
 		return
-	if(user.job != "Martyr")
+	var/datum/component/martyrweapon/ult = SSroguemachine.martyrweapon?.GetComponent(/datum/component/martyrweapon)
+	if(ult?.phase)
 		return
-	if((HAS_TRAIT(user, TRAIT_NOPAIN) && HAS_TRAIT(user, TRAIT_STRENGTH_UNCAPPED) && HAS_TRAIT(user, TRAIT_BLOODLOSS_IMMUNE))) // So that the martyr could not change weapons during his special ability... I do not know how to make it smarter.
+	var/choice = tgui_input_list(user, "Choose a martyr weapon to summon:", "Martyr Weapon", GLOB.martyr_weapons)
+	if(!choice)
+		to_chat(user, span_warning("No weapon was chosen."))
 		return
-	summon_martyr_weapon_tgui(user)
+	ult = SSroguemachine.martyrweapon?.GetComponent(/datum/component/martyrweapon)
+	if(QDELETED(src) || QDELETED(user) || ult?.phase || user.incapacitated() || !user.Adjacent(src))
+		return
+	var/weapontype = GLOB.martyr_weapons[choice]
+	var/obj/item/rogueweapon/newweapon = ult ? ult.reforge(weapontype, loc) : new weapontype(loc)
+	if(user.put_in_hands(newweapon))
+		to_chat(user, span_notice("[newweapon] appears in your hand."))
+	else
+		to_chat(user, span_warning("Your hands are full! [newweapon] falls to your feet."))
+
+/obj/structure/fluff/beach_umbrella
+	abstract_type = /obj/structure/fluff/beach_umbrella
 
 /obj/structure/fluff/beach_umbrella/security
 	icon_state = "hos_brella"
@@ -2251,6 +2238,12 @@
 	name = "standing statue of Noc"
 	icon = 'icons/roguetown/misc/64x128.dmi'
 
+/obj/structure/fluff/clutter
+	abstract_type = /obj/structure/fluff/clutter
+
+/obj/structure/fluff/clutter/shrub
+	abstract_type = /obj/structure/fluff/clutter/shrub
+
 /obj/structure/fluff/clutter/shrub/red
 	name = "potted shrub"
 	desc = "A stone pot with a red autumnal shrub there-in."
@@ -2291,6 +2284,9 @@
 	icon_state = "moonrug"
 	density = FALSE
 	anchored = FALSE
+
+/obj/structure/fluff/fibermat
+	abstract_type = /obj/structure/fluff/fibermat
 
 /obj/structure/fluff/fibermat/square
 	name = "square fiber mat"

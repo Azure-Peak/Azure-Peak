@@ -2,7 +2,6 @@
 	ai_controller = /datum/ai_controller/human_npc
 	faction = list(FACTION_THIEVES)
 	ambushable = FALSE
-	dodgetime = 30
 	a_intent = INTENT_HELP
 	m_intent = MOVE_INTENT_SNEAK
 	d_intent = INTENT_DODGE
@@ -71,6 +70,7 @@
 	H.STAWIL = 5
 	H.STAPER = 11
 	H.STAINT = 1
+	H.npc_tactics = NPC_TACTICS_NONE
 	H.adjust_skillrank_up_to(/datum/skill/combat/knives, SKILL_LEVEL_JOURNEYMAN, TRUE)
 	H.adjust_skillrank_up_to(/datum/skill/combat/maces, SKILL_LEVEL_APPRENTICE, TRUE)
 	H.adjust_skillrank_up_to(/datum/skill/combat/unarmed, SKILL_LEVEL_APPRENTICE, TRUE)

@@ -1,9 +1,9 @@
 /mob/living/carbon/human/species/human/northern/conjured_attacker
+	npc_tactics = NPC_TACTICS_ELITE
 	ai_controller = /datum/ai_controller/human_npc/melee
 	d_intent = INTENT_DODGE
 	faction = list(FACTION_NEUTRAL)
 	ambushable = FALSE
-	dodgetime = 20
 	var/loadout = "sabre"
 	var/arcane_scale = 3
 	var/gear_tier = 1

@@ -139,11 +139,11 @@
 
 	switch(holy_skill)
 		if(3)
-			max_beneficiaries = 2
-		if(4, 5)
 			max_beneficiaries = 3
+		if(4, 5)
+			max_beneficiaries = 5
 		if(6)
-			max_beneficiaries = 4
+			max_beneficiaries = 7
 		else
 			max_beneficiaries = 1
 
@@ -200,16 +200,15 @@
 		"kra'khen, coat this steel!"
 	)
 	invocation_type = INVOCATION_SHOUT
-	charge_required = TRUE
-	charge_time = 0.5 SECONDS
-	cooldown_time = 35 SECONDS
+	charge_required = FALSE
+	cooldown_time = 15 SECONDS
 	devotion_cost = 25
 	associated_skill = /datum/skill/magic/holy
 
 	modes = list(
 		list("tag" = "SHARD", "name" = "Shard", "color" = PATRON_COLOR_ABYSSOR, "bow" = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/short/paint),
 		list("tag" = "COAT", "name" = "Coat", "color" = PATRON_COLOR_ABYSSOR, "bow" = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/short/paint/coat),
-		list("tag" = "GRASP", "name" = "Coat", "color" = PATRON_COLOR_ABYSSOR, "bow" = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/short/paint/grasp),
+		list("tag" = "GRASP", "name" = "Grasp", "color" = PATRON_COLOR_ABYSSOR, "bow" = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/short/paint/grasp),
 	)
 
 /datum/action/cooldown/spell/dreamwakers_bow/cast(atom/cast_on)
@@ -268,6 +267,7 @@
 	associated_skill = /datum/skill/magic/holy
 	var/transmute_range = 4
 	var/temp_cooldown_multiplier = 1.0
+	spell_flags = SPELL_PSYDON // technically this is beneficial, but in the same way dream visions are - which have specific versions for psydonites. also some psydonites believe abyssor IS psydon, so.
 
 /datum/action/cooldown/spell/ink_blessing/Grant(mob/grant_to)
 	. = ..()
@@ -365,7 +365,7 @@
 	sound = 'sound/foley/bubb (1).ogg'
 	invocations = list("Wake the dream, consume what Is!") // differentiate from normal call dreamfiend
 	invocation_type = INVOCATION_SHOUT
-	cooldown_time = 10 MINUTES // twice normal call dreamfiend, plus it only starts once the fiend is gone
+	cooldown_time = 5 MINUTES // only starts once the fiend is gone. this is a once-per-fight spell.
 	spell_color = "#125a00"
 
 	primary_resource_type = SPELL_COST_DEVOTION
@@ -382,6 +382,7 @@
 	var/mob/living/simple_animal/hostile/rogue/dreamfiend/fiend
 	var/static/list/ancient_roles = list("Bishop")
 	var/static/list/ancient_advjobs = list("Heretic", "Heretic Spy")
+	spell_flags = SPELL_PSYDON
 
 /datum/action/cooldown/spell/wake_dreamfiend/cast(atom/cast_on)
 	. = ..()
@@ -405,7 +406,7 @@
 	fiend = summon_dreamfiend(
 		target = target,
 		user = owner,
-		F = ((H.job in ancient_roles) || (H.advjob in ancient_advjobs)) ? /mob/living/simple_animal/hostile/rogue/dreamfiend/ancient/summoned : /mob/living/simple_animal/hostile/rogue/dreamfiend/major,
+		F = ((H.job in ancient_roles) || (H.advjob in ancient_advjobs)) ? /mob/living/simple_animal/hostile/rogue/dreamfiend/ancient/summoned : /mob/living/simple_animal/hostile/rogue/dreamfiend/major/summoned,
 		outer_tele_radius = outer_tele_radius,
 		inner_tele_radius = inner_tele_radius,
 		include_dense = FALSE,
@@ -422,12 +423,17 @@
 
 /datum/action/cooldown/spell/wake_dreamfiend/proc/handle_point(mob/living/carbon/human/source, atom/target)
 	SIGNAL_HANDLER
-	if(fiend && isliving(target) && source.cmode)
-		fiend.visible_message(span_warning("[fiend] abruptly changes targets, lunging at [target]!"))
-		fiend.stop_all_doing()
-		fiend.ai_controller.set_blackboard_key(BB_BASIC_MOB_CURRENT_TARGET, target)
-		fiend.ai_controller.set_blackboard_key(BB_MAIN_TARGET, target)
-		fiend.ai_controller.insert_blackboard_key_lazylist(BB_BASIC_MOB_RETALIATE_LIST, target)
+	if(source.cmode && isliving(target))
+		retarget(target)
+
+/datum/action/cooldown/spell/wake_dreamfiend/proc/retarget(mob/living/target)
+	if(!fiend)
+		return
+	fiend.visible_message(span_warning("[fiend] abruptly changes targets, lunging at [target]!"))
+	fiend.stop_all_doing()
+	fiend.ai_controller.set_blackboard_key(BB_BASIC_MOB_CURRENT_TARGET, target)
+	fiend.ai_controller.set_blackboard_key(BB_MAIN_TARGET, target)
+	fiend.ai_controller.insert_blackboard_key_lazylist(BB_BASIC_MOB_RETALIATE_LIST, target)
 
 /datum/action/cooldown/spell/wake_dreamfiend/proc/handle_death()
 	SIGNAL_HANDLER
@@ -693,3 +699,49 @@
 		qdel(src)
 	else
 		visible_message(span_info("The talisman remains silent, its call unanswered."))
+
+// PAINTER PATH MISSIONARY ONLY: they get this instead of dbolt, as they REALLY REALLY NEED IT. replacement for dblast which was removed from missionary
+// instead of being. what dblast was. it just augments their existing kit with a mark debuff on struck foes. which makes paint stuff a bit more usable
+// in pve at least
+/datum/action/cooldown/spell/projectile/divine_bolt/painter
+	name = "Abyssal Blast"
+	desc = "Fire a bolt of sacred paint at a single target, placing an oneiric mark upon them. Anyone with such a mark will find sacred paints become as thorns to their touch, and summoned dreamfiends will prioritize targeting them. \
+	Toggle arc mode (Shift+G) while the spell is active to lob it over obstacles at reduced damage."
+	fluff_desc = "The Painters of Abyssor swear oaths not to harm those they are granted visions for; it is, however, increasingly common for those of them who wander to need defense. Thus do they call upon abyssal paints, to mark as foes those their oaths do not apply to."
+	button_icon_state = "greater_arcyne_bolt"
+	sound = 'sound/foley/jumpland/waterland.ogg'
+	spell_color = "#330066"
+
+	projectile_type = /obj/projectile/magic/divine_bolt/painter
+	projectile_type_arc = /obj/projectile/magic/divine_bolt/painter/arc
+
+	invocations = list("Fragmenta Somnii!")
+
+	associated_skill = /datum/skill/magic/holy
+	spell_flags = SPELL_PSYDON
+
+/obj/projectile/magic/divine_bolt/painter
+	name = "painted blast"
+	color = "#00c3ff"
+	hitsound = 'sound/magic/slimesquish.ogg' // sploosh
+	impact_sounds = list()
+
+/obj/projectile/magic/divine_bolt/painter/arc
+	name = "arced painted blast"
+	damage = 20
+	arcshot = TRUE
+
+/obj/projectile/magic/divine_bolt/painter/on_hit(target, blocked = FALSE)
+	. = ..()
+	if(. == BULLET_ACT_BLOCK || blocked >= 100)
+		return
+	if(!isliving(target))
+		return
+	var/mob/living/L = target
+	to_chat(L, span_userdanger("MARKED.")) // aura. can change this to something more specific if you figure one out i guess
+	L.apply_status_effect(/datum/status_effect/debuff/oneiric_mark)
+	if(firer && ismob(firer))
+		var/mob/M = firer
+		var/datum/action/cooldown/spell/wake_dreamfiend/spell = M.mind?.get_spell(/datum/action/cooldown/spell/wake_dreamfiend)
+		if(spell)
+			spell.retarget(L)

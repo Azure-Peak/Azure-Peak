@@ -8,6 +8,7 @@
 #define NPC_BARK_LOST_TARGET "lost_target"
 #define NPC_BARK_FOUND_TARGET "found_target"
 #define NPC_BARK_GAVE_UP "gave_up"
+#define NPC_BARK_LET_GO "let_go"
 #define NPC_BARK_TARGET_FLED "target_fled"
 #define NPC_BARK_WEAKPOINT "weakpoint"
 #define NPC_BARK_ARMOR_READ "armor_read"
@@ -22,6 +23,8 @@
 #define NPC_BARK_TARGET_DOWN "target_down"
 #define NPC_BARK_DEFENDED "defended"
 #define NPC_BARK_ATTACK_EVADED "attack_evaded"
+#define NPC_BARK_OUTPLAYED "outplayed"
+#define NPC_BARK_CRIT_TAKEN "crit_taken"
 #define NPC_BARK_DODGED_SHOT "dodged_shot"
 #define NPC_BARK_HIT_HEAVY "hit_heavy"
 #define NPC_BARK_ARMOR_HELD "armor_held"
@@ -43,7 +46,7 @@
 
 #define NPC_BARK_GROUP_RANGE 7
 #define NPC_BARK_PERSONAL_GAP (4 SECONDS)
-#define NPC_BARK_GROUP_GAP (4 SECONDS)
+#define NPC_BARK_GROUP_GAP (3 SECONDS)
 #define NPC_BARK_CALLOUT_SHARE (10 SECONDS)
 #define NPC_BARK_ENGAGE_MEMORY (30 SECONDS)
 #define NPC_BARK_DEATH_CHANCE 25

@@ -261,6 +261,10 @@
 	name = "Gift - Belted Plackart of Steel"
 	path = /obj/item/storage/belt/rogue/leather/donator_steelgirdle
 
+/datum/loadout_item/donator/universal/finesash
+	name = "Gift - Fine Sash"
+	path = /obj/item/storage/belt/rogue/leather/sash
+
 /datum/loadout_item/donator/universal/armorpiece_shoulderguard
 	name = "Gift - Armor Cosmetic, Shoulderguard"
 	path = /obj/item/clothing/cloak/tabard/stabard/donator_shoulderguard
@@ -352,6 +356,18 @@
 /datum/loadout_item/donator/universal/noblezigbox
 	name = "Gift - Ornate Zigbox"
 	path = /obj/item/storage/belt/rogue/pouch/zigarrete/noble
+
+/datum/loadout_item/donator/universal/squidqueen_longcoat
+	name = "Gift - Ragged Longcoat (Fem. Bodies Only)"
+	path = /obj/item/enchantingkit/squidqueen_longcoat
+
+/datum/loadout_item/donator/universal/squidqueen_longcoat_alt
+	name = "Gift - Frayed Longcoat (Fem. Bodies Only)"
+	path = /obj/item/enchantingkit/squidqueen_longcoat_alt
+
+/datum/loadout_item/donator/universal/squidqueen_harlottoga
+	name = "Gift - Harlotous Toga (Masc. Bodies Only)"
+	path = /obj/item/clothing/cloak/tabard/donator_squidqueen_harlottoga
 
 /datum/loadout_item/donator/universal/lockwoodamulet
 	name = "Donator Item - Onyxa Amulet"
@@ -503,6 +519,31 @@
 /datum/loadout_item/donator/fregian_mage
 	name = "Violet Silk Gown"
 	path = /obj/item/clothing/suit/roguetown/shirt/dress/silkdress/steward/donator_fregian_mage
+	ckeywhitelist = list("lucine", "boryatheslayer")
+
+/datum/loadout_item/donator/lucine_scholar_beret
+	name = "Scholar's Beret"
+	path = /obj/item/clothing/head/roguetown/donator_scholar_beret
+	ckeywhitelist = list("lucine")
+
+/datum/loadout_item/donator/lucine_scholar_top
+	name = "Scholar's Blouse and Corset"
+	path = /obj/item/clothing/suit/roguetown/shirt/undershirt/donator_scholar_top
+	ckeywhitelist = list("lucine")
+
+/datum/loadout_item/donator/lucine_scholar_skirt
+	name = "Scholar's Skirt"
+	path = /obj/item/storage/belt/rogue/leather/donator_scholar_skirt
+	ckeywhitelist = list("lucine")
+
+/datum/loadout_item/donator/lucine_scholar_gloves
+	name = "Scholar's Gloves"
+	path = /obj/item/clothing/gloves/roguetown/fingerless/donator_scholar_gloves
+	ckeywhitelist = list("lucine")
+
+/datum/loadout_item/donator/lucine_scholar_boots
+	name = "Scholar's Boots"
+	path = /obj/item/clothing/shoes/roguetown/boots/leather/donator_scholar_boots
 	ckeywhitelist = list("lucine")
 
 /datum/loadout_item/donator/lucine_enduring_codex
@@ -978,6 +1019,11 @@
 	path = /obj/item/enchantingkit/weapon/athena_solace
 	ckeywhitelist = list("athena14")
 
+/datum/loadout_item/donator/kadedruid
+	name = "Donator kit - Cropped Druid Armor"
+	path = /obj/item/enchantingkit/kadedruid
+	ckeywhitelist = list("shiroseschnee, limetease")
+
 /datum/loadout_item/donator/longest_night
 	name = "Donator Item - Longest Night Cloak"
 	path = /obj/item/clothing/cloak/longest_night
@@ -1067,21 +1113,6 @@
 	name = "Donator Kit - Stechhelm"
 	path = /obj/item/enchantingkit/lamprey_stechhelm
 	ckeywhitelist = list("derpi559")
-
-/datum/loadout_item/donator/squidqueen_longcoat
-	name = "Donator Kit - Ragged Longcoat"
-	path = /obj/item/enchantingkit/squidqueen_longcoat
-	ckeywhitelist = list("lmwevil")
-
-/datum/loadout_item/donator/squidqueen_longcoat_alt
-	name = "Donator Kit - Frayed Longcoat"
-	path = /obj/item/enchantingkit/squidqueen_longcoat_alt
-	ckeywhitelist = list("lmwevil")
-
-/datum/loadout_item/donator/squidqueen_harlottoga
-	name = "Donator Item - Harlotous Toga"
-	path = /obj/item/clothing/cloak/tabard/donator_squidqueen_harlottoga
-	ckeywhitelist = list("lmwevil")
 
 /datum/loadout_item/donator/hellpossum_apostle_armor
 	name = "Donator Kit - Apostle's Armor"
@@ -1258,6 +1289,11 @@
 	name = "Donator Kit - Prowler Mask"
 	path = /obj/item/enchantingkit/donator_sanshoom_prowlermask
 	ckeywhitelist = list("sanshoom")
+
+/datum/loadout_item/donator/kilozombie_woodaxe
+	name = "Donator Kit - Chipped Woodcutter's Axe"
+	path = /obj/item/enchantingkit/donator_kilozombie_woodaxe
+	ckeywhitelist = list("kilozombie")
 
 /datum/loadout_item/donator/trueterrydactyl_shibari
 	name = "Donator Item - Smallclothes, Shibari"
@@ -1437,6 +1473,11 @@
 	path = /obj/item/clothing/mask/rogue/lunarmuzzle
 	ckeywhitelist = list("clemtheduck", "persephoneq")
 
+/datum/loadout_item/donator/cmuzzle
+	name = "Donator Item - Basic Muzzle"
+	path = /obj/item/clothing/mask/rogue/cmuzzle
+	ckeywhitelist = list("clemtheduck", "ryan180602")
+
 /datum/loadout_item/donator/bloakplate
 	name = "Donator Kit - Woad Blessed Cuirass"
 	path = /obj/item/enchantingkit/bloakplate
@@ -1450,7 +1491,7 @@
 /datum/loadout_item/donator/easternpipe
 	name = "Donator Item - Ornate Eastern Pipe"
 	path = /obj/item/clothing/mask/cigarette/pipe/donator_eastern
-	ckeywhitelist = list("eldritchlullaby", "ryan180602", "thestripes")
+	ckeywhitelist = list("eldritchlullaby", "ryan180602", "thestripes", "clemtheduck", "ceehaw", "hawkefire", "persephoneq")
 
 /datum/loadout_item/donator/forgefiendrobe
 	name = "Donator Item - Forgefiend Robes"
@@ -1465,6 +1506,11 @@
 	name = "Donator Kit - Fatalis"
 	path = /obj/item/enchantingkit/terry_rapier
 	ckeywhitelist = list("trueterrydactyl")
+
+/datum/loadout_item/donator/slagsword
+	name = "Donator Kit - Slag Sword"
+	path = /obj/item/enchantingkit/slagsword
+	ckeywhitelist = list("flybrokenwings", "revennui")
 
 /datum/loadout_item/donator/norgi_leaf_cloak
 	name = "Donator Item - Leafed Cloak"
@@ -1490,3 +1536,23 @@
 	name = "Donator Kit, Goblin Warstaff"
 	path = /obj/item/enchantingkit/weapon/grasshand_gobstaff
 	ckeywhitelist = list("grasshand")
+
+/datum/loadout_item/donator/litepurple_longsword
+	name = "Donator Kit, Swept-hilt Longsword"
+	path = /obj/item/enchantingkit/weapon/litepurple_longsword
+	ckeywhitelist = list("purplepineapple")
+
+/datum/loadout_item/donator/teoti_gloves
+	name = "Donator Item - Stately Gloves"
+	path = /obj/item/clothing/gloves/roguetown/rosa/ten
+	ckeywhitelist = list("teoti")
+
+/datum/loadout_item/donator/teoti_shoes
+	name = "Donator Item - Stately Shoes"
+	path = /obj/item/clothing/shoes/roguetown/rosa/ten
+	ckeywhitelist = list("teoti")
+
+/datum/loadout_item/donator/teoti_coat
+	name = "Donator Item - Stately Coat"
+	path = /obj/item/clothing/suit/roguetown/shirt/tunic/rosacoat/four
+	ckeywhitelist = list("teoti")

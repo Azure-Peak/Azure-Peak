@@ -26,6 +26,14 @@
 		"*groan",
 		"*groan",
 		"*groan",
-		"*sigh",
+	)
+	outplayed = list(
+		"*scream",
+		"*rage",
+	)
+	grabbed = list(
+		"*scream", //lore accurate, trust me
+	)
+	gave_up = list(
 		"*sigh",
 	)

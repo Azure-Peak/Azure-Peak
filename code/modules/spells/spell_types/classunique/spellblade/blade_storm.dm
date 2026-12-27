@@ -48,6 +48,9 @@
 	var/cached_p_cuts = 4
 	var/cached_locked_zone = BODY_ZONE_CHEST
 
+/datum/action/cooldown/spell/blade_storm/momentum_empower_threshold()
+	return empowered_momentum
+
 /datum/action/cooldown/spell/blade_storm/can_cast_spell(feedback = TRUE)
 	. = ..()
 	if(!.)
@@ -188,11 +191,12 @@
 			if(dx == 0 && dy == 0)
 				continue
 			var/turf/T = locate(center.x + dx, center.y + dy, center.z)
-			if(T)
+			if(T && !T.GetComponent(/datum/component/active_evade))
 				ring += T
 	return ring
 
 /obj/effect/temp_visual/telegraph/blade_storm
+	light_color = GLOW_COLOR_METAL
 	light_outer_range = 1
 	duration = 8
 

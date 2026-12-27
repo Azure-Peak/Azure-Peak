@@ -33,7 +33,14 @@
 			compute_auto_prices(tg)
 	return
 
-/datum/roguestock/proc/get_quality_settlement(obj/item/I, baseline)
+/datum/roguestock/proc/dispense(atom/drop, price, stamped = TRUE)
+	var/obj/item/I = new item_type(drop)
+	I.stockpile_stamped = stamped
+	I.sellprice = max(1, round(price))
+	I.static_price = TRUE
+	return I
+
+/datum/roguestock/proc/get_quality_settlement(obj/item/I, baseline, units = 1)
 	var/list/out = list(
 		"seller_payout" = baseline,
 		"baseline" = baseline,
@@ -41,12 +48,13 @@
 	)
 	if(!istype(I))
 		return out
-	var/q_mult = I.get_stockpile_quality_mult()
+	var/q_mult = I.get_stockpile_quality_mult() / units
 	if(q_mult == 1.0)
 		return out
 	var/buy_price = baseline * q_mult
-	var/loss = baseline - buy_price
-	var/seller_payout = buy_price - (loss * STOCKPILE_QUALITY_LOSS_SELLER_SHARE)
+	var/seller_payout = buy_price
+	if(q_mult < 1)
+		seller_payout -= (baseline - buy_price) * STOCKPILE_QUALITY_LOSS_SELLER_SHARE
 	out["seller_payout"] = stockpile_price(seller_payout)
 	out["q_mult"] = q_mult
 	return out
@@ -119,7 +127,7 @@
 		var/still_glutted = FALSE
 		for(var/good_id in E.glut_goods)
 			var/datum/roguestock/D = SStreasury.stockpile_by_trade_good[good_id]
-			if(D && D.market_stock * 100 / D.market_target >= MARKET_RATIO_OVERSTOCKED)
+			if(D && D.market_stock * 100 / D.market_target >= MARKET_RATIO_ABUNDANT)
 				still_glutted = TRUE
 				break
 		if(!still_glutted)

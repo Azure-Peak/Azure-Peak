@@ -76,7 +76,7 @@
 
 /datum/supply_pack/rogue/iron_weapons/flailalt
 	name = "Flail, Studded"
-	contains = list(/obj/item/rogueweapon/flail/alt)
+	contains = list(/obj/item/rogueweapon/flail/studded)
 
 /datum/supply_pack/rogue/iron_weapons/hammer
 	name = "Warhammer"

@@ -1,0 +1,6 @@
+author: "changelingonberry"
+delete-after: True
+changes:
+  - qol: "Auto-capitalization of custom descriptors now allows for Otavan grammar à la \"d'Atagne\" without capitalizing the D."
+  - bugfix: "Makes the \"Print descriptor setup to chat\" button actually mimic how a real descriptor set will look."
+  - qol: "Prominent descriptors are no longer required."

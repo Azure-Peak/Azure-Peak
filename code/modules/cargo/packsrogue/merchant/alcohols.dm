@@ -141,15 +141,15 @@
 	cost = 25
 	contains = list(/obj/item/reagent_containers/glass/bottle/rogue/beer/gronnmead)
 
-/datum/supply_pack/rogue/alcohol/avarmead
+/datum/supply_pack/rogue/alcohol/aavnrmead
 	name = "Zögiin Bal Mead"
 	cost = 20
-	contains = list(/obj/item/reagent_containers/glass/bottle/rogue/beer/avarmead)
+	contains = list(/obj/item/reagent_containers/glass/bottle/rogue/beer/aavnrmead)
 
-/datum/supply_pack/rogue/alcohol/avarrice
+/datum/supply_pack/rogue/alcohol/aavnrrice
 	name = "Makkolir Rice Wine"
 	cost = 30
-	contains = list(/obj/item/reagent_containers/glass/bottle/rogue/beer/avarrice)
+	contains = list(/obj/item/reagent_containers/glass/bottle/rogue/beer/aavnrrice)
 
 /datum/supply_pack/rogue/alcohol/saigamilk
 	name = "Bökhiin Milk-Arkhi"

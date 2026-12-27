@@ -73,6 +73,8 @@
 	var/prime_timer_id = null
 	var/datum/rhythm_tracker/tracker = null
 	var/prime_alert = "Rhythm!"
+	var/prime_signal = COMSIG_MOB_ITEM_ATTACK_POST_SWINGDELAY
+	var/unarmed_prime_signal = COMSIG_HUMAN_MELEE_UNARMED_ATTACK
 
 /// Check if user is holding an instrument in either hand
 /datum/action/cooldown/spell/rhythm/proc/has_instrument(mob/living/carbon/human/user)
@@ -108,12 +110,21 @@
 	H.balloon_alert_to_viewers(prime_alert)
 	playsound(H, 'sound/magic/buffrollaccent.ogg', 30, TRUE)
 
-	// Register for the next melee hit (pre-defense, rhythm always lands)
-	RegisterSignal(H, COMSIG_MOB_ITEM_ATTACK_POST_SWINGDELAY, PROC_REF(on_melee_hit))
+	// Register for the next melee hit
+	RegisterSignal(H, prime_signal, PROC_REF(on_melee_hit))
+	RegisterSignal(H, unarmed_prime_signal, PROC_REF(on_unarmed_hit))
 
 	// Start the window timer
 	prime_timer_id = addtimer(CALLBACK(src, PROC_REF(rhythm_fizzle)), RHYTHM_WINDOW, TIMER_STOPPABLE)
 	return TRUE
+
+/datum/action/cooldown/spell/rhythm/proc/on_unarmed_hit(mob/living/source, atom/target, proximity)
+	SIGNAL_HANDLER
+	if(!proximity)
+		return
+	if(!istype(owner.used_intent, INTENT_HARM))
+		return
+	on_melee_hit(owner, target, owner, null)
 
 /// Melee hit while primed - fire the rhythm effect
 /datum/action/cooldown/spell/rhythm/proc/on_melee_hit(mob/living/source, mob/living/target, mob/living/user, obj/item/weapon)
@@ -124,7 +135,7 @@
 		return
 
 	primed = FALSE
-	UnregisterSignal(owner, COMSIG_MOB_ITEM_ATTACK_POST_SWINGDELAY)
+	UnregisterSignal(owner, list(prime_signal, unarmed_prime_signal))
 	if(prime_timer_id)
 		deltimer(prime_timer_id)
 		prime_timer_id = null
@@ -154,7 +165,7 @@
 		return
 	primed = FALSE
 	prime_timer_id = null
-	UnregisterSignal(owner, COMSIG_MOB_ITEM_ATTACK_POST_SWINGDELAY)
+	UnregisterSignal(owner, list(prime_signal, unarmed_prime_signal))
 	owner.remove_filter(RHYTHM_FILTER)
 	to_chat(owner, span_warning("I failed to strike in time. My song goes unheard."))
 
@@ -177,7 +188,7 @@
 /datum/action/cooldown/spell/rhythm/Remove(mob/remove_from)
 	if(primed)
 		primed = FALSE
-		UnregisterSignal(remove_from, COMSIG_MOB_ITEM_ATTACK_POST_SWINGDELAY)
+		UnregisterSignal(remove_from, list(prime_signal, unarmed_prime_signal))
 		if(prime_timer_id)
 			deltimer(prime_timer_id)
 			prime_timer_id = null
@@ -209,10 +220,12 @@
 
 /datum/action/cooldown/spell/rhythm/concussive
 	name = "Concussive"
-	desc = "Repels the target backward on hit."
+	desc = "Repels the target backward on hit. Parried or dodged strikes don't trigger it."
 	button_icon_state = "rhythm_concussive"
 	rhythm_type = RHYTHM_CONCUSSIVE
 	prime_alert = "Rhythm: Concuss!"
+	prime_signal = COMSIG_MOB_ITEM_ATTACK_SUCCESS
+	unarmed_prime_signal = COMSIG_HUMAN_MELEE_UNARMED_ATTACK_SUCCESS
 
 /datum/action/cooldown/spell/rhythm/concussive/apply_rhythm(mob/living/target, mob/living/user)
 	new /obj/effect/temp_visual/kinetic_blast(get_turf(target))
@@ -231,10 +244,12 @@
 
 /datum/action/cooldown/spell/rhythm/frigid
 	name = "Frigid"
-	desc = "Applies a frost stack to the target, slowing and eventually freezing them."
+	desc = "Applies a frost stack to the target, slowing and eventually freezing them. Parried or dodged strikes don't trigger it."
 	button_icon_state = "rhythm_frigid"
 	rhythm_type = RHYTHM_FRIGID
 	prime_alert = "Rhythm: Chill!"
+	prime_signal = COMSIG_MOB_ITEM_ATTACK_SUCCESS
+	unarmed_prime_signal = COMSIG_HUMAN_MELEE_UNARMED_ATTACK_SUCCESS
 
 /datum/action/cooldown/spell/rhythm/frigid/apply_rhythm(mob/living/target, mob/living/user)
 	apply_frost_stack(target)

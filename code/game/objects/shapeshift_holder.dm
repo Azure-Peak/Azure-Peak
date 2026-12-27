@@ -16,6 +16,7 @@
 	var/mob/living/stored
 	var/mob/living/shape
 	var/restoring = FALSE
+	var/start_damage_percent = 0
 
 	var/datum/soullink/shapeshift/slink
 	var/obj/effect/proc_holder/spell/targeted/shapeshift/source
@@ -80,6 +81,7 @@
 		var/damage_percent = (stored.maxHealth - stored.health) / max(stored.maxHealth, 1)
 		var/damapply = damage_percent * shape.maxHealth
 		shape.apply_damage(damapply, source.convert_damage_type, forced = TRUE)
+		start_damage_percent = (shape.maxHealth - shape.health) / max(shape.maxHealth, 1)
 
 	slink = soullink(/datum/soullink/shapeshift, stored, shape)
 	if(slink)
@@ -182,11 +184,10 @@
 	if(death)
 		temp.death()
 	else if(source?.convert_damage && shape)
-		temp.revive(full_heal = TRUE, admin_revive = FALSE)
-
 		var/damage_percent = (shape.maxHealth - shape.health) / max(shape.maxHealth, 1)
-		var/damapply = temp.maxHealth * damage_percent
-		temp.apply_damage(damapply, source.convert_damage_type, forced = TRUE)
+		var/damapply = temp.maxHealth * max(0, damage_percent - start_damage_percent)
+		if(damapply > 0)
+			temp.apply_damage(damapply, source.convert_damage_type, forced = TRUE)
 
 	if(shape)
 		var/mob/living/old_shape = shape

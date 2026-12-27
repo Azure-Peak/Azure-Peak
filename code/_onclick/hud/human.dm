@@ -127,6 +127,7 @@
 
 	cmode_button = new /atom/movable/screen/cmode
 	cmode_button.hud = src
+	cmode_button.update_icon()
 	static_inventory += cmode_button
 
 	give_intent = new /atom/movable/screen/give_intent

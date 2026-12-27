@@ -5,6 +5,7 @@
 		bad_guard(span_warning("I hit myself."))
 		return
 	var/mob/living/carbon/human/H = user
+	SEND_SIGNAL(H, COMSIG_LIVING_RIPOSTED, src)
 	if(H.has_status_effect(/datum/status_effect/buff/clash))	//They also have Riposte active. It'll trigger the special event.
 		clash(user, IM, IU)
 		return
@@ -95,6 +96,7 @@
 	if(user == src)
 		bad_guard(span_warning("I hit myself."))
 		return
+	SEND_SIGNAL(L, COMSIG_LIVING_RIPOSTED, src)
 	if(!IM)
 		visible_message(span_warning("[src] deflects [L]'s strike with [p_their()] bare hands!"))
 		playsound(src, 'sound/combat/clash_struck.ogg', 100)
@@ -196,16 +198,16 @@
 	var/success
 	if(prob(prob_us))
 		HU.play_overhead_indicator('icons/mob/overhead_effects.dmi', "clashtwo", 1 SECONDS, OBJ_LAYER, soundin = 'sound/combat/clash_disarm_us.ogg', y_offset = 24)
-		if(IM)
-			disarmed(IM)
+		if(IU)
+			HU.disarmed(IU)
 		else
 			apply_status_effect(/datum/status_effect/debuff/vulnerable, 5 SECONDS)
 			apply_status_effect(/datum/status_effect/debuff/clickcd, 3 SECONDS)
 		apply_slowdown(9 SECONDS)
 		success = TRUE
 	if(prob(prob_opp))
-		if(IU)
-			HU.disarmed(IU)
+		if(IM)
+			src.disarmed(IM)
 		else
 			HU.apply_status_effect(/datum/status_effect/debuff/vulnerable, 3 SECONDS)
 			HU.apply_status_effect(/datum/status_effect/debuff/clickcd, 3 SECONDS)
@@ -544,6 +546,26 @@
 				return FALSE
 			if(has_status_effect(/datum/status_effect/buff/tempo_two))
 				return FALSE
+			if(has_status_effect(/datum/status_effect/buff/tempo_three))
+				return FALSE
+			else
+				return TRUE
+		// Whether marked tiles slow us.
+		if(TEMPO_MARK_SLOW)
+			if(has_status_effect(/datum/status_effect/buff/tempo_one))
+				return TRUE
+			if(has_status_effect(/datum/status_effect/buff/tempo_two))
+				return FALSE
+			if(has_status_effect(/datum/status_effect/buff/tempo_three))
+				return FALSE
+			else
+				return TRUE
+		// Whether marked tiles do anything at all if stepped on.
+		if(TEMPO_MARK_EFFECT)
+			if(has_status_effect(/datum/status_effect/buff/tempo_one))
+				return TRUE
+			if(has_status_effect(/datum/status_effect/buff/tempo_two))
+				return TRUE
 			if(has_status_effect(/datum/status_effect/buff/tempo_three))
 				return FALSE
 			else

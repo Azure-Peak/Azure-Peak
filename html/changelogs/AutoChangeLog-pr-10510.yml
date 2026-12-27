@@ -1,0 +1,8 @@
+author: "borneblood"
+delete-after: True
+changes:
+  - refactor: "Converted Baotha's miracles to the new spell system."
+  - refactor: "Baotha miracle stamina costs and cooldowns now follow the new spell system."
+  - refactor: "Converted Baotha miracles now require a psicross worn to be used."
+  - qol: "Phentis / Melancholia no longer needs a target to be used."
+  - bugfix: "False Serenity Bloom now places its ring on the clicked tile."

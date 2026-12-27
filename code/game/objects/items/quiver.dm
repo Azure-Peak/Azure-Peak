@@ -1,10 +1,15 @@
+// Quivers.
+	// Stores everything you need to keep on fighting.
+	// This one's for Arrows. Preloaded paths for Quivers should never fork off an existing one, or else they'll spawn with extra ammunition.
 /obj/item/quiver
 	name = "quiver"
 	desc = "A light, slingable bag that can store arrows. It is the best friend of many-a-plucksome archer."
 	icon_state = "quiver0"
 	item_state = "quiver"
 	flags_ai_inventory = AI_ITEM_QUIVER
-	icon = 'icons/roguetown/weapons/ammo.dmi'
+	icon = 'icons/roguetown/weapons/ranged/ammo32.dmi'
+	//lefthand_file = 'icons/mob/inhands/equipment/backpack_lefthand.dmi'
+	//righthand_file = 'icons/mob/inhands/equipment/backpack_righthand.dmi'
 	w_class = WEIGHT_CLASS_NORMAL
 	slot_flags = ITEM_SLOT_HIP|ITEM_SLOT_BACK
 	resistance_flags = FIRE_PROOF
@@ -345,7 +350,8 @@
 /obj/item/quiver/blacksteelarrows/
 	starting_ammo = /obj/item/ammo_casing/caseless/rogue/arrow/blacksteel
 
-//////////// AI ARCHER QUIVERS ////////////
+// AI-specific Quivers.
+	// Logic used for the Quivers that're given to NPC-specific archers.
 /obj/item/quiver/randomfill
 	var/list/fill_table
 
@@ -391,10 +397,8 @@
 /obj/item/quiver/npc/stone
 	fill_type = /obj/item/ammo_casing/caseless/rogue/arrow/stone
 
-//////////// Note - silver quivers and bolt pouches shouldn't be obtainable through normal circumstances.
-// BOLTS	// For now, they should only be available as uncraftable singles.
-////////////
-
+// Bolt Quivers.
+	// Used for Crossbows instead of regular Bows.
 /obj/item/quiver/bolt
 	name = "bolt pouch"
 	desc = "A leather canister that can be used to carry bolts. Smaller, sleeker, yet nevertheless spacious enough to pack enough ammunition for a full nite's hunt."
@@ -514,10 +518,8 @@
 /obj/item/quiver/bolt/blacksteel/
 	starting_ammo = /obj/item/ammo_casing/caseless/rogue/bolt/blacksteel
 
-/////////////
-// BOLT, H.//
-/////////////
-
+// Heavy Bolt Quivers.
+	// This is for carrying Siegebolts and Siegestakes. Pray you packed-double, tonight.
 /obj/item/quiver/bolt/heavy
 	name = "heavy bolt pouch"
 	desc = "A heavy leather canister that can be used to carry heavier bolts. Casketed inside are the missiles that, whether launched from a mounted ballista or handheld siegebow, will devastate without quarter."
@@ -566,10 +568,8 @@
 /obj/item/quiver/bolt/heavy/stake_silver/
 	starting_ammo = /obj/item/ammo_casing/caseless/rogue/heavy_bolt/stake_silver
 
-/////////////
-// STAKES	//
-/////////////
-
+// Stake Quivers.
+	// Same deal, albeit for Stakers. Note to self; eventually replace with gravity-based magazines?
 /obj/item/quiver/bolt/stake
 	name = "shotstake pouch"
 	desc = "A light leather canister with specially-tailored hoops on the inside, made for carrying heat-treated shotstakes by the dozens."
@@ -600,10 +600,8 @@
 /obj/item/quiver/bolt/stake/silver/
 	starting_ammo = /obj/item/ammo_casing/caseless/rogue/stake/silver
 
-//////////////
-// JAVELINS //
-//////////////
-
+// Javelin Quivers.
+	// Contrary to the name, they're actually Bags instead of Quivers. Mechanically, however, they work just about the same.
 /obj/item/quiver/javelin
 	name = "javelinbag"
 	desc = "A heavy, hip-hookable sleeve that can carry javelins. It has yet to reclaim the same love it once had, during the wars of pre-Syonic antiquity."
@@ -628,6 +626,16 @@
 	else
 		icon_state = "javelinbag0"
 
+/obj/item/quiver/javelin/ai_get_custom_inventory()
+	return arrows
+
+/obj/item/quiver/javelin/ai_withdraw_item(obj/item/it, mob/living/user)
+	if(it in arrows)
+		arrows -= it
+		update_icon()
+		return TRUE
+	return FALSE
+
 /obj/item/quiver/javelin/iron/
 	starting_ammo = /obj/item/ammo_casing/caseless/rogue/javelin
 
@@ -643,14 +651,12 @@
 /obj/item/quiver/javelin/blacksteel/
 	starting_ammo = /obj/item/ammo_casing/caseless/rogue/javelin/blacksteel
 
-////////////
-// SLINGS //
-////////////
-
+// Bullet Quivers.
+	// Ditto, albeit for Slings.
 /obj/item/quiver/sling
 	name = "sling bullet pouch"
-	desc = "A pouch that can be packed with a perplexing amount of pebble-like projectiles. </br>'This pouch packs the ouch!' </br>I can quickly ready a bullet by left-clicking on the pouch with my sling."
-	icon = 'icons/roguetown/weapons/ammo.dmi'
+	desc = "A pouch that can be packed with a perplexing amount of pebble-like projectiles. </br>'This pouch packs the ouch!'"
+	icon = 'icons/roguetown/weapons/ranged/ammo32.dmi'
 	icon_state = "slingpouch"
 	item_state = "slingpouch"
 	slot_flags = ITEM_SLOT_HIP | ITEM_SLOT_NECK
@@ -689,6 +695,7 @@
 
 /obj/item/quiver/sling/npc/
 	starting_ammo = /obj/item/ammo_casing/caseless/rogue/sling_bullet/stone
+
 /obj/item/quiver/sling/iron/
 	starting_ammo = /obj/item/ammo_casing/caseless/rogue/sling_bullet/iron
 /obj/item/quiver/sling/steel/
@@ -711,24 +718,17 @@
 	starting_ammo = /obj/item/ammo_casing/caseless/rogue/sling_bullet/blacksteel
 /obj/item/quiver/sling/bs_scattershot/
 	starting_ammo = /obj/item/ammo_casing/caseless/rogue/sling_bullet/bs_scattershot
-// ============================================================
-// MECHANIZED QUIVERS
-// Three variants: bow, crossbow, siegebow
-// - Auto-pickup of matching ammo when walking over it
-// - Stores the matching ranged weapon via holster component
-// - Crafted at the autosmither
-// ============================================================
 
-// ---- BASE TYPE ----
-
+// Mechanized Quivers.
+	// Artificer-specific craft that lets you autocollect ammunition by running over it. Run and gun, baby!
 /obj/item/quiver/mechanized
 	name = "mechanized quiver"
 	desc = "A cogwork quiver that automatically collects ammunition."
-	icon = 'icons/roguetown/weapons/ammo.dmi'
+	icon = 'icons/roguetown/weapons/ranged/ammo32.dmi'
 	icon_state = "mechquiver0"
-	w_class = WEIGHT_CLASS_BULKY
-	slot_flags = ITEM_SLOT_BACK
-	resistance_flags = FIRE_PROOF
+	w_class = WEIGHT_CLASS_BULKY // Three variants: bow, crossbow, siegebow
+	slot_flags = ITEM_SLOT_BACK // - Stores the matching ranged weapon via holster component
+	resistance_flags = FIRE_PROOF // - Crafted at the autosmither
 	max_integrity = 400
 	sewrepair = FALSE
 	anvilrepair = /datum/skill/craft/engineering
@@ -869,11 +869,7 @@
 	holstered_weapon = null
 	return ..()
 
-// ============================================================
-// QUIVERS
-// ============================================================
-
-//bow and arrows
+// This part's for the Bow-specific Mechanized Quivers.
 /obj/item/quiver/mechanized/bow
 	name = "mechanized bow quiver"
 	desc = "A mechanical quiver for bows and arrows, it will suck up arrows off the ground and hold a bow!"
@@ -892,7 +888,7 @@
 	if(length(new_overlays))
 		overlays = new_overlays
 
-//crossbow, slurbow, bolts, and light bolts
+// This part's for the Crossbow-specific Mechanized Quivers.
 /obj/item/quiver/mechanized/crossbow
 	name = "mechanized bolt quiver"
 	desc = "A mechanical bolt pouch for crossbows and bolts. It will suck up bolts off the ground and hold a crossbow!"
@@ -1018,10 +1014,7 @@
 		playsound(src, 'sound/misc/chestclose.ogg', 30, TRUE)
 		update_icon()
 
-// ============================================================
-// SIEGEBOW QUIVER — heavy bolts only, siegebow only
-// ============================================================
-
+// This part's for the Siegebow-specific Mechanized Quivers.
 /obj/item/quiver/mechanized/siegebow
 	name = "mechanized heavy bolt quiver"
 	desc = "A mechanical heavy bolt pouch for siegebows and heavy bolts. It will suck up heavy bolts off the ground and hold a siegebow!"

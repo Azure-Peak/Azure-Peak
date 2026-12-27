@@ -57,7 +57,7 @@
 		if(isconstruct(src))
 			record_round_statistic(STATS_CONSTRUCT_DEATHS)
 		if(mind)
-			cmode = FALSE
+			set_cmode(FALSE)
 			if(mind.assigned_role in GLOB.church_positions)
 				record_round_statistic(STATS_CLERGY_DEATHS)
 			if(mind.has_antag_datum(/datum/antagonist/vampire))
@@ -86,6 +86,8 @@
 				head.drop_limb()
 		var/delete_gear = HAS_TRAIT(src, TRAIT_DUST_DELETE_GEAR)
 		if(delete_gear)
+			var/datum/component/contract_spawn/contract = GetComponent(/datum/component/contract_spawn)
+			contract?.drop_foreign_gear()
 			for(var/obj/item/gear in get_equipped_items(TRUE) + held_items)
 				qdel(gear)
 		dust(just_ash=TRUE, drop_items=!delete_gear)
@@ -117,7 +119,7 @@
 		/*
 			ZOMBIFICATION BY DEATH BEGINS HERE
 		*/
-		if(!has_world_trait(/datum/world_trait/necra_requiem))
+		if(!has_world_trait(/datum/world_trait/necra_requiem) && !in_notorious_fight())
 			if(!is_in_roguetown(src) || has_world_trait(/datum/world_trait/zizo_defilement))
 				if(!zombie_check_can_convert()) //Gives the dead unit the zombie antag flag
 					to_chat(src, span_userdanger("..is this to be my end..?"))

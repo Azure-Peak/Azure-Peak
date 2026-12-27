@@ -30,6 +30,7 @@
 	// If there's no fog event, get rid of the component!
 	if(!SSevent_scheduler.fog_active)
 		qdel(src)
+		return
 
 	var/mob/living/L = parent
 	if(L.mob_timers["ambush_cooldown"] && world.time < L.mob_timers["ambush_cooldown"])

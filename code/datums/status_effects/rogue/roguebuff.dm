@@ -25,6 +25,17 @@
 			qdel(loser) // Destroy() handles list cleanup + on_remove
 	return ..()
 
+/datum/status_effect/buff/altar_divine_favor
+	id = "altar_divine_favor"
+	alert_type = /atom/movable/screen/alert/status_effect/buff/altar_divine_favor
+	duration = 10 MINUTES
+	effectedstats = list(STATKEY_WIL = 1, STATKEY_LCK = 1)
+
+/atom/movable/screen/alert/status_effect/buff/altar_divine_favor
+	name = "Divine Favor"
+	desc = "The Ten have accepted my offering. I am blessed."
+	icon_state = "stressvg"
+
 
 /datum/status_effect/buff/drunk
 	id = "drunk"
@@ -108,7 +119,7 @@
 /atom/movable/screen/alert/status_effect/buff/snackbuff
 	name = "Good Snack"
 	desc = "Better than plain bread. Tasty."
-	icon_state = "foodbuff"
+	icon_state = "snackbuff"
 
 /datum/status_effect/buff/snackbuff/on_apply() //can't stack two snack buffs, it'll keep the highest one
 	. = ..()
@@ -136,7 +147,7 @@
 /atom/movable/screen/alert/status_effect/buff/greatsnackbuff
 	name = "Great Snack!"
 	desc = "Nothing like a great and nutritious snack to help you on that final stretch. I feel invigorated."
-	icon_state = "foodbuff"
+	icon_state = "snackbuff"
 
 /datum/status_effect/buff/greatsnackbuff/on_apply()
 	. = ..()
@@ -215,7 +226,7 @@
 /atom/movable/screen/alert/status_effect/buff/sweet
 	name = "Sweet Embrace"
 	desc = "Sweets are always a sign of good luck, everything goes well when you eat some of them."
-	icon_state = "foodbuff"
+	icon_state = "sweetbuff"
 
 /datum/status_effect/buff/sweet/on_apply()
 	. = ..()
@@ -226,6 +237,7 @@
 	alert_type = /atom/movable/screen/alert/status_effect/buff/druqks
 	effectedstats = list(STATKEY_INT = 5,STATKEY_SPD = 3,STATKEY_LCK = -5)
 	duration = 2 MINUTES
+	examine_text = "They're high as a kite! They seem wired, with blown pupils and words tumbling out too fast."
 
 /datum/status_effect/buff/druqks/on_apply()
 	. = ..()
@@ -237,6 +249,8 @@
 			PM.backdrop(owner)
 			PM = locate(/atom/movable/screen/plane_master/game_world_above) in owner.client.screen
 			PM.backdrop(owner)
+			PM = locate(/atom/movable/screen/plane_master/canopy) in owner.client.screen
+			PM.backdrop(owner)
 			owner.add_stress(/datum/stressevent/high)
 
 /datum/status_effect/buff/druqks/on_remove()
@@ -247,6 +261,8 @@
 			PM = locate(/atom/movable/screen/plane_master/game_world_fov_hidden) in owner.client.screen
 			PM.backdrop(owner)
 			PM = locate(/atom/movable/screen/plane_master/game_world_above) in owner.client.screen
+			PM.backdrop(owner)
+			PM = locate(/atom/movable/screen/plane_master/canopy) in owner.client.screen
 			PM.backdrop(owner)
 			owner.remove_stress(/datum/stressevent/high)
 
@@ -262,6 +278,7 @@
 	alert_type = /atom/movable/screen/alert/status_effect/buff/druqks
 	effectedstats = list(STATKEY_SPD = -5, STATKEY_PER = 2)
 	duration = 30 SECONDS
+	examine_text = "They're high as a kite! They seem dull-eyed and sluggish, numb to any pain."
 
 /datum/status_effect/buff/ozium/on_apply()
 	. = ..()
@@ -278,6 +295,7 @@
 	alert_type = /atom/movable/screen/alert/status_effect/buff/druqks
 	effectedstats = list(STATKEY_SPD = 2, STATKEY_WIL = 2, STATKEY_INT = -2)
 	duration = 30 SECONDS
+	examine_text = "They're high as a kite! They seem twitchy, sniffling and unable to keep still."
 
 /datum/status_effect/buff/moondust/on_apply()
 	. = ..()
@@ -288,6 +306,7 @@
 	alert_type = /atom/movable/screen/alert/status_effect/buff/druqks
 	effectedstats = list(STATKEY_SPD = 3, STATKEY_WIL = 3, STATKEY_INT = -2)
 	duration = 40 SECONDS
+	examine_text = "They're high as a kite! They seem violently jittery, jaw grinding and eyes darting everywhere."
 
 /datum/status_effect/buff/moondust_purest/on_apply()
 	. = ..()
@@ -299,6 +318,7 @@
 	effectedstats = list(STATKEY_SPD = -5, STATKEY_WIL = 4, STATKEY_INT = -3, STATKEY_CON = 3)
 	duration = 80 SECONDS
 	var/originalcmode = ""
+	examine_text = "They're high as a kite! They seem heavy-lidded and slow, as if transcending reality in their own lenses."
 
 /datum/status_effect/buff/herozium/on_apply()
 	. = ..()
@@ -321,6 +341,7 @@
 	effectedstats = list(STATKEY_SPD = 4, STATKEY_WIL = 4, STATKEY_INT = -3, STATKEY_CON = -3)
 	duration = 80 SECONDS
 	var/originalcmode = ""
+	examine_text = "They're high as a kite! They seem frantic, with huge pupils and a body that won't stop moving."
 
 /datum/status_effect/buff/starsugar/on_apply()
 	. = ..()
@@ -345,6 +366,7 @@
 	alert_type = /atom/movable/screen/alert/status_effect/buff/weed
 	effectedstats = list(STATKEY_INT = 2,STATKEY_SPD = -2,STATKEY_LCK = 2)
 	duration = 10 SECONDS
+	examine_text = "They're high as a kite! They seem mellow and red-eyed, lost in slow thought."
 
 /datum/status_effect/buff/weed/on_apply()
 	. = ..()
@@ -357,6 +379,8 @@
 			PM.backdrop(owner)
 			PM = locate(/atom/movable/screen/plane_master/game_world_above) in owner.client.screen
 			PM.backdrop(owner)
+			PM = locate(/atom/movable/screen/plane_master/canopy) in owner.client.screen
+			PM.backdrop(owner)
 
 /datum/status_effect/buff/weed/on_remove()
 	if(owner?.client)
@@ -366,6 +390,8 @@
 			PM = locate(/atom/movable/screen/plane_master/game_world_fov_hidden) in owner.client.screen
 			PM.backdrop(owner)
 			PM = locate(/atom/movable/screen/plane_master/game_world_above) in owner.client.screen
+			PM.backdrop(owner)
+			PM = locate(/atom/movable/screen/plane_master/canopy) in owner.client.screen
 			PM.backdrop(owner)
 
 	. = ..()
@@ -396,6 +422,7 @@
 	alert_type = /atom/movable/screen/alert/status_effect/buff/druqks
 	effectedstats = list(STATKEY_SPD = -1, STATKEY_PER = 1)
 	duration = 30 SECONDS
+	examine_text = "They're high as a kite! They seem paranoid, staring at things that aren't there."
 
 /datum/status_effect/buff/abyss/on_apply()
 	. = ..()
@@ -1307,8 +1334,7 @@
 	owner.adjustCloneLoss(-healing_on_tick, 0)
 
 /obj/effect/temp_visual/flies
-	name = "Flylord's triage"
-	icon_state = "flies"
+	name = "Flylord's Triage"
 	duration = 15
 	plane = GAME_PLANE_UPPER
 	layer = ABOVE_ALL_MOB_LAYER
@@ -1520,7 +1546,7 @@
 	alert_type = /atom/movable/screen/alert/status_effect/buff/druqks
 	effectedstats = list(STATKEY_INT = 2, STATKEY_WIL = 4, STATKEY_SPD = -3)
 	duration = 20 SECONDS
-
+	examine_text = "They're high as a kite! They seem dreamy and faraway."
 
 /datum/status_effect/buff/clash
 	id = "clash"
@@ -1714,7 +1740,7 @@
 
 	var/protected_zone
 	var/obj/shield_origin
-	var/start_delay = 0.5 SECONDS
+	var/start_delay = 0.6 SECONDS
 	var/is_active = FALSE
 
 	mob_effect_dur = 9999 SECONDS	//It's a toggle, so we'll try to delete this manually when we can.
@@ -2371,6 +2397,60 @@
 	owner.pass_flags &= ~PASSMOB
 	REMOVE_TRAIT(owner, TRAIT_GRABIMMUNE, TRAIT_STATUS_EFFECT)
 	. = ..()
+
+/atom/movable/screen/alert/status_effect/buff/trackless
+	name = "Trackless"
+	desc = "I will leave no tracks."
+	icon = 'icons/mob/actions/gnollmiracles.dmi'
+	icon_state = "stalk"
+
+/datum/status_effect/buff/trackless
+	id = "trackless"
+	alert_type = /atom/movable/screen/alert/status_effect/buff/trackless
+	duration = GNOLL_TRACKLESS_DURATION
+
+/datum/status_effect/buff/trackless/on_apply()
+	ADD_TRAIT(owner, TRAIT_TRACKLESS, TRAIT_STATUS_EFFECT)
+	. = ..()
+
+/datum/status_effect/buff/trackless/on_remove()
+	REMOVE_TRAIT(owner, TRAIT_TRACKLESS, TRAIT_STATUS_EFFECT)
+	to_chat(owner, span_notice("My footsteps can be tracked again."))
+	. = ..()
+
+/atom/movable/screen/alert/status_effect/buff/relentless
+	name = "Relentless"
+	desc = "I will not be slowed down by ordinary wounds."
+	icon = 'icons/mob/actions/graggarmiracles.dmi'
+	icon_state = "vicious_roar"
+
+/datum/status_effect/buff/relentless
+	id = "relentless"
+	alert_type = /atom/movable/screen/alert/status_effect/buff/relentless
+	duration = GNOLL_RELENTLESS_DURATION
+
+/datum/status_effect/buff/relentless/on_apply()
+	ADD_TRAIT(owner, TRAIT_IGNOREDAMAGESLOWDOWN, TRAIT_STATUS_EFFECT)
+	owner.updatehealth()
+	. = ..()
+
+/datum/status_effect/buff/relentless/on_remove()
+	REMOVE_TRAIT(owner, TRAIT_IGNOREDAMAGESLOWDOWN, TRAIT_STATUS_EFFECT)
+	owner.updatehealth()
+	to_chat(owner, span_notice("Ordinary wounds slow me again."))
+	. = ..()
+
+/atom/movable/screen/alert/status_effect/buff/pack_tactics
+	name = "Pack Tactics"
+	desc = "Together in a pack, we stands stronger."
+	icon = 'icons/mob/actions/graggarmiracles.dmi'
+	icon_state = "vicious_roar"
+
+/datum/status_effect/buff/pack_tactics
+	id = "pack_tactics"
+	alert_type = /atom/movable/screen/alert/status_effect/buff/pack_tactics
+	effectedstats = list(STATKEY_STR = 1)
+	duration = GNOLL_PACK_TACTICS_DURATION
 
 /atom/movable/screen/alert/status_effect/buff/phase
 	name = "Phase"

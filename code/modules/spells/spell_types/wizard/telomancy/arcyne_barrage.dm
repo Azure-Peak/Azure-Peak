@@ -124,6 +124,7 @@
 
 /obj/projectile/magic/arcyne_barrage_bolt
 	name = "greater arcyne bolt"
+	collision_element = PROJECTILE_ELEMENT_ARCYNE
 	icon = 'icons/obj/magic_projectiles.dmi'
 	icon_state = "arcyne_bolt"
 	damage = SPELL_DMG(45)

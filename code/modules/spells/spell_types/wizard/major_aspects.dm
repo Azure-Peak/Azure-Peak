@@ -19,18 +19,15 @@
 		"Ignis, a me discede!",
 	)
 	fixed_spells = list(
+		/datum/action/cooldown/spell/projectile/spitfire,
 		/datum/action/cooldown/spell/telegraphed_strike/dragons_breath,
 		/datum/action/cooldown/spell/projectile/fireball/barrage,
 		/datum/action/cooldown/spell/fire_curtain,
 		/datum/action/cooldown/spell/projectile/smoke_burst,
 		/datum/action/cooldown/spell/create_campfire,
 	)
-	choice_spells = list(
-		/datum/action/cooldown/spell/projectile/spitfire,
-		/datum/action/cooldown/spell/ultio,
-	)
 	spell_order = list(
-		ASPECT_CHOICE,
+		/datum/action/cooldown/spell/projectile/spitfire,
 		/datum/action/cooldown/spell/telegraphed_strike/dragons_breath,
 		/datum/action/cooldown/spell/projectile/fireball/barrage,
 		/datum/action/cooldown/spell/fire_curtain,
@@ -109,15 +106,15 @@
 		"Fulmen, a me discede!",
 	)
 	fixed_spells = list(
-		/datum/action/cooldown/spell/projectile/arc_bolt,
-		/datum/action/cooldown/spell/projectile/lightning_bolt,
+		/datum/action/cooldown/spell/projectile/thunderbolt,
+		/datum/action/cooldown/spell/projectile/ball_lightning,
 		/datum/action/cooldown/spell/fulmination,
 		/datum/action/cooldown/spell/levinstroke,
 		/datum/action/cooldown/spell/light,
 	)
 	variants = list(
 		"mastery" = list(
-			VARIANT_ADDITIVE =/datum/action/cooldown/spell/greater_thunderstrike,
+			VARIANT_ADDITIVE =/datum/action/cooldown/spell/projectile/greater_ball_lightning,
 		),
 	)
 
@@ -179,16 +176,18 @@
 		"Vis, a me discede!",
 	)
 	fixed_spells = list(
-		/datum/action/cooldown/spell/projectile/basic_offensive,
-		/datum/action/cooldown/spell/crush,
-		/datum/action/cooldown/spell/gravity,
-		/datum/action/cooldown/spell/telegraphed_strike/kinetic_burst,
-		/datum/action/cooldown/spell/arcyne_forge,
+		/datum/action/cooldown/spell/breach,
+		/datum/action/cooldown/spell/kinetic_pulse,
+		/datum/action/cooldown/spell/mass_displace,
+		/datum/action/cooldown/spell/kinetic_blast,
+		/datum/action/cooldown/spell/kinetic_pulse/self_pulse,
+		/datum/action/cooldown/spell/projectile/fetch,
+		/datum/action/cooldown/spell/projectile/repel,
 		/datum/action/cooldown/spell/levitation,
 	)
 	variants = list(
 		"mastery" = list(
-			VARIANT_ADDITIVE =/datum/action/cooldown/spell/mass_crush,
+			VARIANT_ADDITIVE = /datum/action/cooldown/spell/kinetic_blast/greater,
 		),
 	)
 
@@ -220,6 +219,7 @@
 	variants = list(
 		"mastery" = list(
 			VARIANT_ADDITIVE = /datum/action/cooldown/spell/projectile/arcyne_barrage,
+			/datum/action/cooldown/spell/void_beam = /datum/action/cooldown/spell/void_beam/mastery,
 		),
 	)
 

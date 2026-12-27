@@ -40,6 +40,9 @@
 	var/empowered_damage = 40
 	var/momentum_cost = 3
 
+/datum/action/cooldown/spell/grasp_of_psydon/momentum_empower_threshold()
+	return momentum_cost
+
 /datum/action/cooldown/spell/grasp_of_psydon/get_spell_statistics(mob/living/user)
 	var/list/stats = ..()
 	stats += span_info("Damage: [base_damage] blunt (+[empowered_damage] at [momentum_cost]+ momentum)")
@@ -51,7 +54,8 @@
 	if(!epicenter)
 		return
 	for(var/turf/affected in range(area_of_effect, epicenter))
-		. += affected
+		if(affected && !affected.GetComponent(/datum/component/active_evade))
+			. += affected
 	. -= get_turf(owner)
 
 /datum/action/cooldown/spell/grasp_of_psydon/cast(atom/cast_on)

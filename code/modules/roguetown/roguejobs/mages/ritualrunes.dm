@@ -445,7 +445,7 @@ GLOBAL_LIST_INIT(t4rune_types, generate_t4rune_types())
 			return
 		for(var/mob/living/carbon/human/species/familiar/existing_fam in GLOB.alive_mob_list + GLOB.dead_mob_list)
 			if(existing_fam.familiar_summoner == user)
-				to_chat(user, span_warning("You can only bind one familiar at once!"))
+				to_chat(user, span_warning(FAMILIAR_MSG_ONE_BOUND))
 				return FALSE
 		var/plane
 		if(isfamiliar(summoned_thing))
@@ -459,34 +459,23 @@ GLOBAL_LIST_INIT(t4rune_types, generate_t4rune_types())
 		else
 			to_chat(user, span_notice("You reach across the veil, attempting to draw in the familiar's mind..."))
 		busy = TRUE
-		var/mob/living/carbon/human/species/familiar/F = awaken_familiar(user, plane, "familiar", loc)
+		var/atom/movable/anchor = summoned_thing
+		var/mob/living/carbon/human/species/familiar/F = awaken_familiar(user, plane, "familiar", loc, anchor)
+		if(QDELETED(src) || QDELETED(anchor))
+			return TRUE
 		if(F)
 			QDEL_NULL(summoned_thing)
 			busy = FALSE
 			playsound(user, 'sound/magic/teleport_diss.ogg', 75, TRUE)
 			do_invoke_glow()
 			clear_obstacles(user)
-			var/tutorial = null
-			if(istype(F,/mob/living/carbon/human/species/familiar/fae))
-				tutorial = "You are a familiar: a lesser being drawn from the outer planes. The faewyld is a primal place, and those that grow beyond their station are often pruned... for those of little power like yourself, the mortal realm is a safer place to grow. Serve your summoner, learn from this realm, and return stronger."
-			else if(istype(F,/mob/living/carbon/human/species/familiar/infernal))
-				tutorial = "You are a familiar: a lesser being drawn from the outer planes. The hells are a brutal place, and those with ambition beyond their ability are often culled... for those of little power like yourself, the mortal realm is a safer place to refuel. Serve your summoner, learn from this realm, and return stronger... or at least, let them think that is your intent. In truth, you are a being of malevolence, and once you gain sufficient power to control them, you are under no obligation to refrain from acting on your malice." // t2 infernals can possess and act against their summoner. daemonbinding is, as it turns out, a bad idea!
-			else if(istype(F,/mob/living/carbon/human/species/familiar/elemental))
-				tutorial = "You are a familiar: a lesser being drawn from the outer planes. The depths are an unchanging place, and pebbles that stick up are eroded down... for those of little power like yourself, the mortal realm is a safer place to accumulate. Serve your summoner, learn from this realm, and return stronger."
-			else
-				tutorial = "You are a Void Drakeling: a being entirely new to this world, and all others. A fragment of draconic power torn from elsewhere, if you are ever to become as strong as what you were once part of, you must sate this hunger. Serve your creator, and be voracious; planar beings shall be the fuel for your ascension."
-			spawn(5 SECONDS) // stagger these...
-				to_chat(F, span_notice(tutorial))
-			if(F.tutorial_message)
-				spawn(10 SECONDS) // ...to avoid them being caught up in chat spam
-					to_chat(F, F.tutorial_message)
+			F.send_summon_tutorial()
 			return F
 		else
 			// nobody has valid familiar prefs. woe!
-			to_chat(user, span_warning("No valid familiar candidate found!"))
+			to_chat(user, span_warning(FAMILIAR_MSG_NO_CANDIDATE))
 			busy = FALSE
 			return FALSE
-	sleep(2 SECONDS)
 	return FALSE
 
 /obj/effect/decal/cleanable/roguerune/arcyne/binding/attack_right(mob/user)
@@ -509,17 +498,19 @@ GLOBAL_LIST_INIT(t4rune_types, generate_t4rune_types())
 	if(!..())
 		return
 	if(ritual_result)
-		summoned_thing = ritual_result
+		if(ismovable(ritual_result))
+			summoned_thing = ritual_result
 		pickritual.cleanup_atoms(selected_atoms)
 	invoke_cleanup()
 
+	var/datum/runeritual/binding/bindingritual = runeritual
+	var/chant = initial(bindingritual.invocation)
 	for(var/atom/invoker in invokers)
 		if(!isliving(invoker))
 			continue
 		var/mob/living/living_invoker = invoker
-		var/datum/runeritual/binding/bindingritual = runeritual
-		if(bindingritual.invocation)
-			living_invoker.say(bindingritual.invocation, language = /datum/language/common, ignore_spam = TRUE, forced = "cult invocation")
+		if(chant)
+			living_invoker.say(chant, language = /datum/language/common, ignore_spam = TRUE, forced = "cult invocation")
 		if(invoke_damage)
 			living_invoker.apply_damage(invoke_damage, BRUTE)
 			to_chat(living_invoker, span_italics("[src] saps your strength!"))

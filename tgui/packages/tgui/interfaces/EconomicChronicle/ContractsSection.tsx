@@ -60,7 +60,11 @@ const lowTake = (row: ContractStatRow) => {
   return row.posted >= LOW_TAKE_MIN_POSTED && rate !== null && rate < LOW_TAKE_RATE;
 };
 
-const sumRows = (rows: ContractStatRow[], players: number): ContractStatRow =>
+const sumRows = (
+  rows: ContractStatRow[],
+  players: number,
+  participants: number,
+): ContractStatRow =>
   rows.reduce(
     (acc, r) => ({
       ...acc,
@@ -83,6 +87,7 @@ const sumRows = (rows: ContractStatRow[], players: number): ContractStatRow =>
       taken: 0,
       lapsed: 0,
       players,
+      participants,
       completed: 0,
       failed: 0,
       abandoned: 0,
@@ -237,12 +242,14 @@ const rewardsCol = (edge = false): Column => ({
   edge,
 });
 
-const outcomeColumns: Column[] = [
+const outcomeColumns = (joined: number): Column[] => [
   { label: 'Posted', render: (r) => r.posted },
   { label: 'Taken', render: (r) => r.taken },
   lapsedCol,
   takePct,
-  { label: 'Players', render: (r) => r.players },
+  { label: 'Signers', render: (r) => r.players },
+  { label: 'Particip.', render: (r) => r.participants },
+  { label: '% joined', render: (r) => formatPct(pct(r.participants, joined)) },
   doneCol(true),
   failedCol,
   { label: 'Aband.', render: (r) => r.abandoned },
@@ -274,7 +281,7 @@ const regionColumns: Column[] = [
 
 const groupColumns: Column[] = [
   { label: 'Taken', render: (r) => r.taken },
-  { label: 'Players', render: (r) => r.players },
+  { label: 'Signers', render: (r) => r.players },
   doneCol(true),
   failedCol,
   donePct,
@@ -297,7 +304,7 @@ const Headline = (props: Props & { total: ContractStatRow }) => {
             value: withPct(total.completed, pct(total.completed, total.taken)),
             color: SEAL_GREEN,
           },
-          { label: 'Players', value: c.players_total },
+          { label: 'Signers', value: c.players_total },
           { label: 'Rewards', value: `${total.paid}m` },
         ]}
       />
@@ -329,6 +336,37 @@ const Headline = (props: Props & { total: ContractStatRow }) => {
           />
         </div>
       </div>
+    </div>
+  );
+};
+
+const Participation = (props: { c: ContractsSnapshot }) => {
+  const { c } = props;
+  const observed = Math.max(0, c.connected_total - c.joined_total);
+  return (
+    <div style={compactCardStyle}>
+      <SummarySegment
+        title="Participation"
+        items={[
+          { label: 'Connected', value: c.connected_total },
+          {
+            label: 'Joined',
+            value: withPct(c.joined_total, pct(c.joined_total, c.connected_total)),
+          },
+          {
+            label: 'Observed only',
+            value: withPct(observed, pct(observed, c.connected_total)),
+          },
+          {
+            label: 'Participants',
+            value: withPct(
+              c.participants_total,
+              pct(c.participants_total, c.joined_total),
+            ),
+            color: SEAL_GREEN,
+          },
+        ]}
+      />
     </div>
   );
 };
@@ -414,22 +452,23 @@ const SourceTable = (props: { c: ContractsSnapshot }) => {
 export const ContractsSection = (props: Props) => {
   const { c, rf } = props;
   const types = c.types || [];
-  const total = sumRows(types, c.players_total);
+  const total = sumRows(types, c.players_total, c.participants_total);
   const takenTypes = types.filter((r) => r.taken > 0);
   const activeRegions = (c.regions || []).filter((r) => !isIdle(r));
   const activeGroups = (c.groups || []).filter((r) => r.taken > 0);
   return (
     <>
       <Headline c={c} rf={rf} total={total} />
+      <Participation c={c} />
       <SourceTable c={c} />
       <StatTable
         title="Contract Types"
         keyLabel="Contract"
-        columns={outcomeColumns}
+        columns={outcomeColumns(c.joined_total)}
         rows={types}
         total={total}
         groups={[
-          { label: 'Uptake', span: 5 },
+          { label: 'Uptake', span: 7 },
           { label: 'Outcome', span: 6, edge: true },
         ]}
       />

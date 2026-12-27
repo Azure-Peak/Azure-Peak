@@ -370,13 +370,13 @@
 	src.STACON = 9 //3 less than players
 	src.STAWIL = 13
 	src.STAINT = 1
+	npc_tactics = NPC_TACTICS_NONE
 	src.STAPER = 12 //1 less than players
 
 	//Give the body deadite AI - Override the AI too.
 	QDEL_NULL(ai_controller) //upgrade_ai_controller would keep subtypes like archer
 	upgrade_ai_controller(/datum/ai_controller/human_npc) //TODO someone kill this for custom AI
 	src.d_intent = INTENT_DODGE //To simulate that deadites CANNOT parry
-	src.dodgetime = 10
 
 	//lastly, nessessity for ALL NPCs -> our examine trait
 	ADD_TRAIT(src, TRAIT_NPC_EXAMINE, TRAIT_GENERIC)

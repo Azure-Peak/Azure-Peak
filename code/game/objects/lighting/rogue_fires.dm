@@ -310,7 +310,6 @@
 				update_icon()
 				if(soundloop)
 					soundloop.start()
-				addtimer(CALLBACK(src, PROC_REF(trigger_weather)), rand(5,20))
 				return TRUE
 
 /obj/machinery/light/rogue/torchholder/Initialize(mapload)
@@ -385,7 +384,6 @@
 					on = TRUE
 					update()
 					update_icon()
-					addtimer(CALLBACK(src, PROC_REF(trigger_weather)), rand(5,20))
 					return
 			if(!LR.on && on)
 				if(LR.fuel > 0)
@@ -401,7 +399,6 @@
 				on = TRUE
 				update()
 				update_icon()
-				addtimer(CALLBACK(src, PROC_REF(trigger_weather)), rand(5,20))
 			else
 				if(!user.transferItemToLoc(LR, src))
 					return

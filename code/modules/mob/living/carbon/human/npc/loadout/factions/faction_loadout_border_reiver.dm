@@ -9,6 +9,7 @@
 	traits = list(TRAIT_STEELHEARTED)
 
 /datum/npc_archetype/border_reiver/lowgear
+	tactics = NPC_TACTICS_BASIC
 	name = "Border Reiver (Low Gear)"
 	statpack = /datum/npc_statpack/light/t2
 	melee = SKILL_LEVEL_JOURNEYMAN

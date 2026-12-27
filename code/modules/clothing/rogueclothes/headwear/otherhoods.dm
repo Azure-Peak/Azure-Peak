@@ -10,7 +10,7 @@
 	slot_flags = ITEM_SLOT_HEAD
 	dynamic_hair_suffix = ""
 	max_integrity = 80
-	armor = ARMOR_CLOTHING
+	armor = ARMOR_PADDED_BAD
 	anvilrepair = null
 	sewrepair = TRUE
 	blocksound = SOFTHIT
@@ -123,7 +123,7 @@
 /obj/item/clothing/head/roguetown/jester/update_icon()
 	cut_overlays()
 	if(get_detail_tag())
-		var/mutable_appearance/pic = mutable_appearance(icon(icon, "[get_detail_state(icon_state)][detail_tag]"))
+		var/mutable_appearance/pic = mutable_appearance(icon, "[get_detail_state(icon_state)][detail_tag]")
 		pic.appearance_flags = RESET_COLOR
 		if(get_detail_color())
 			pic.color = get_detail_color()

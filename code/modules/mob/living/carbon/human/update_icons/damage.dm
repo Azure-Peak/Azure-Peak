@@ -154,12 +154,18 @@
 			used_offset = BP.offset_f
 
 		for(var/mutable_appearance/M in damage_overlays)
+			if(!icon_exists(M.icon, M.icon_state))
+				continue
 			apply_offset(M, used_offset)
 			limb_overlaysa += M
 		for(var/mutable_appearance/M in legdam_overlays)
+			if(!icon_exists(M.icon, M.icon_state))
+				continue
 			apply_offset(M, used_offset)
 			limb_overlaysb += M
 		for(var/mutable_appearance/M in armdam_overlays)
+			if(!icon_exists(M.icon, M.icon_state))
+				continue
 			apply_offset(M, used_offset)
 			limb_overlaysc += M
 

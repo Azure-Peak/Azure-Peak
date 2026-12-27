@@ -1,3 +1,6 @@
+/obj/item/flashlight/lantern
+	abstract_type = /obj/item/flashlight/lantern
+
 /obj/item/flashlight/lantern/shrunken
 	name = "shrunken lamp"
 	desc = "A beacon."

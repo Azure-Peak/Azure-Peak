@@ -120,7 +120,7 @@
 		return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_FAILED // lost the throwable mid-windup, bail and restore
 	var/turf/target_turf = get_turf(target)
 	var/turf/aim = controller.blackboard[BB_THROW_AIM_TURF] || target_turf
-	if(aim != target_turf && AI_INT_SCALE_PROB(pawn, THROW_NPC_TRACK_CHANCE))
+	if(aim != target_turf && pawn.npc_tactic_prob(THROW_NPC_TRACK_CHANCE))
 		aim = target_turf
 	pawn.throw_item(aim)
 	return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_SUCCEEDED

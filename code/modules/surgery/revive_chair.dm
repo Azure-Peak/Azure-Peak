@@ -1,5 +1,3 @@
-#define WEATHER_RAIN "rain"
-
 // The immovable chair structure
 /obj/structure/chair/frankenstein
 	name = "Fulmenor Chair"
@@ -332,4 +330,3 @@
 		addtimer(CALLBACK(src, GLOBAL_PROC_REF(deathmark), occupant), DEATHMARK_GRACE_PERIOD) //Performs a check after the listed time has elapsed, post-resurrection. If the target is still alive by then, it'll apply the 'DNR' trait.
 		return TRUE
 
-#undef WEATHER_RAIN
