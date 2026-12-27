@@ -3,6 +3,9 @@
 	threat_region = THREAT_REGION_AZUREAN_COAST
 	area_types = list(/area/rogue/under/cave/orc_stronghold)
 	clear_value = DUNGEON_CLEAR_VALUE_ORC_STRONGHOLD
+	boss_guards = DUNGEON_FIGHT_GUARDS_ORC_STRONGHOLD
+	ghost_boss_guards = DUNGEON_FIGHT_GHOST_GUARDS_ORC_STRONGHOLD
+	extra_bosses = DUNGEON_FIGHT_EXTRA_BOSSES_ORC_STRONGHOLD
 	major = TRUE
 	occupying_factions = list(
 		/datum/dungeon_faction/orc_stronghold/orcs = 60,

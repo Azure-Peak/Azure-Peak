@@ -30,7 +30,10 @@ SUBSYSTEM_DEF(dungeons)
 		if(!dungeon)
 			stack_trace("Dungeon guard landmark outside any dungeon area at [AREACOORD(guard_spawn)]")
 			continue
-		dungeon.guard_spawns += guard_spawn
+		if(istype(guard_spawn, /obj/effect/landmark/dungeon_guard/boss_fight))
+			dungeon.boss_fight_spawns += guard_spawn
+		else
+			dungeon.guard_spawns += guard_spawn
 	for(var/obj/effect/oneway/dungeon_fog/fog as anything in fog_walls)
 		var/datum/dungeon/dungeon = get_dungeon_at(fog)
 		if(!dungeon)

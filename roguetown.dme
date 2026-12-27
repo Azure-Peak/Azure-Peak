@@ -2090,6 +2090,7 @@
 #include "code\modules\dungeons\besieged_castle.dm"
 #include "code\modules\dungeons\bog_man_fort.dm"
 #include "code\modules\dungeons\dragon_den.dm"
+#include "code\modules\dungeons\dungeon_boss_fight.dm"
 #include "code\modules\dungeons\dungeon_challenge.dm"
 #include "code\modules\dungeons\dungeon_chest.dm"
 #include "code\modules\dungeons\dungeon_cleanup.dm"

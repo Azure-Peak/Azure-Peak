@@ -4,6 +4,8 @@
 	major = TRUE
 	area_types = list(/area/rogue/under/cave/taricheamanor)
 	clear_value = DUNGEON_CLEAR_VALUE_TARICHEA_MANOR
+	boss_guards = DUNGEON_FIGHT_GUARDS_TARICHEA_MANOR
+	ghost_boss_guards = DUNGEON_FIGHT_GHOST_GUARDS_TARICHEA_MANOR
 	occupying_factions = list(
 		/datum/dungeon_faction/tarichea_manor/deadites = 1,
 	)

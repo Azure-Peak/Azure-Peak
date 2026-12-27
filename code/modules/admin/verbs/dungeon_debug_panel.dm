@@ -46,7 +46,7 @@ GLOBAL_DATUM_INIT(dungeon_debug_panel, /datum/dungeon_debug_panel, new)
 			"occupant" = dungeon.occupier?.name,
 			"factions" = factions,
 			"boss" = boss?.name,
-			"boss_alive" = !!(boss && boss.stat != DEAD),
+			"boss_alive" = !!length(dungeon.living_bosses),
 		))
 	return list("dungeons" = dungeons)
 
@@ -73,10 +73,11 @@ GLOBAL_DATUM_INIT(dungeon_debug_panel, /datum/dungeon_debug_panel, new)
 				return TRUE
 			admin_log_fiscal("occupied dungeon [dungeon.name] with [label]", "Dungeon Debug Occupy")
 		if("slay")
-			var/mob/living/boss = dungeon.boss_ref?.resolve()
-			if(!boss || boss.stat == DEAD)
+			if(!length(dungeon.living_bosses))
 				return TRUE
-			boss.death()
+			for(var/datum/weakref/living_ref as anything in dungeon.living_bosses.Copy())
+				var/mob/living/boss = living_ref.resolve()
+				boss?.death()
 			admin_log_fiscal("killed the boss of dungeon [dungeon.name]", "Dungeon Debug Slay")
 		if("kill_all")
 			var/list/targets = list()

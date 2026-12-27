@@ -8,6 +8,7 @@
 	var/list/severed_limbs = list()
 	var/list/lost_organs = list()
 	var/tick_timer
+	var/gate_timer
 
 /datum/dungeon_challenge/New(datum/dungeon/dungeon)
 	src.dungeon = dungeon
@@ -16,6 +17,7 @@
 
 /datum/dungeon_challenge/Destroy()
 	deltimer(tick_timer)
+	deltimer(gate_timer)
 	dungeon = null
 	return ..()
 
@@ -23,7 +25,6 @@
 	var/list/candidates = pollGhostCandidates(get_question(), ROLE_NOTORIOUS_BOUNTY, null, null, DUNGEON_CHALLENGE_POLL_TIME, POLL_IGNORE_DUNGEON_BOSS)
 	if(QDELETED(src))
 		return
-	polling = FALSE
 	var/list/eligible = list()
 	for(var/mob/dead/candidate in candidates)
 		if(candidate.key)
@@ -31,10 +32,11 @@
 	var/mob/living/boss = dungeon.boss_ref?.resolve()
 	if(length(eligible) && boss && boss.stat != DEAD && !boss.key && dungeon.state == DUNGEON_STATE_OCCUPIED)
 		hand_over(boss, pick(eligible))
-	open_gate()
+	dungeon.activate_boss_fight()
 	if(!taken)
-		end()
+		gate_timer = addtimer(CALLBACK(src, PROC_REF(end)), DUNGEON_CHALLENGE_GATE_DELAY, TIMER_STOPPABLE)
 		return
+	gate_timer = addtimer(CALLBACK(src, PROC_REF(open_gate)), DUNGEON_CHALLENGE_GATE_DELAY, TIMER_STOPPABLE)
 	announce(span_danger("A greater challenge comes in."))
 	for(var/mob/living/player as anything in dungeon.get_players())
 		enlist(player)
@@ -63,8 +65,8 @@
 	if(gate_opened)
 		return
 	gate_opened = TRUE
+	polling = FALSE
 	dungeon.set_boss_gates_open(TRUE)
-	dungeon.activate_boss_fight()
 
 /datum/dungeon_challenge/proc/announce(message)
 	for(var/mob/living/player as anything in dungeon.get_players())

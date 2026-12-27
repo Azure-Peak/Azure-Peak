@@ -6,6 +6,9 @@
 		/area/rogue/outdoors/mountains/bogmanfort,
 	)
 	clear_value = DUNGEON_CLEAR_VALUE_BOG_MAN_FORT
+	boss_guards = DUNGEON_FIGHT_GUARDS_BOG_MAN_FORT
+	ghost_boss_guards = DUNGEON_FIGHT_GHOST_GUARDS_BOG_MAN_FORT
+	extra_bosses = DUNGEON_FIGHT_EXTRA_BOSSES_BOG_MAN_FORT
 	major = TRUE
 	occupying_factions = list(
 		/datum/dungeon_faction/bog_man_fort/bogmen = 1,

@@ -30352,6 +30352,10 @@
 /obj/structure/fluff/railing/border/west,
 /turf/open/floor/rogue/cobblerock,
 /area/rogue/under/underdark)
+"fdh" = (
+/obj/effect/landmark/dungeon_guard/boss_fight,
+/turf/open/floor/rogue/wood/herringbone,
+/area/rogue/outdoors/mountains/decap/gunduzirak/bossarena)
 "fdj" = (
 /obj/structure/flora/newbranch/leafless{
 	dir = 4;
@@ -31372,6 +31376,7 @@
 /turf/open/floor/rogue/ruinedwood/spiral,
 /area/rogue/indoors/shelter/woods)
 "fkF" = (
+/obj/effect/landmark/dungeon_guard/boss_fight,
 /obj/machinery/light/rogue/torchholder/l,
 /turf/open/floor/rogue/concrete,
 /area/rogue/under/cave/taricheamanor)
@@ -44192,6 +44197,10 @@
 "huw" = (
 /turf/closed/wall/mineral/rogue/stone,
 /area/rogue/under/cavewet/bogcaves/central)
+"huA" = (
+/obj/effect/landmark/dungeon_guard/boss_fight/extra_boss,
+/turf/open/floor/rogue/cobble/mossy,
+/area/rogue/indoors/shelter/bog/bogmanfort)
 "huC" = (
 /obj/structure/fluff/railing/wood/east,
 /turf/open/floor/rogue/wood/nosmooth,
@@ -45983,6 +45992,7 @@
 /turf/open/floor/rogue/hexstone,
 /area/rogue/indoors/town/magician)
 "hJZ" = (
+/obj/effect/landmark/dungeon_guard/boss_fight,
 /obj/machinery/light/rogue/torchholder/r,
 /turf/open/floor/rogue/concrete,
 /area/rogue/under/cave/taricheamanor)
@@ -63256,7 +63266,7 @@
 /turf/closed/mineral/rogue/bedrock,
 /area/rogue/outdoors/woods/north)
 "kDp" = (
-/mob/living/carbon/human/species/skeleton/npc/archer,
+/obj/effect/landmark/dungeon_guard/boss_fight/ranged,
 /turf/open/floor/carpet/red,
 /area/rogue/under/cave/taricheamanor)
 "kDr" = (
@@ -78414,6 +78424,13 @@
 /obj/structure/fluff/railing/border/west,
 /turf/open/floor/rogue/grasscold,
 /area/rogue/outdoors/mountains/decap/banditcamp)
+"naT" = (
+/obj/effect/landmark/dungeon_guard/boss_fight/extra_boss,
+/obj/effect/decal/cleanable/blood/tracks{
+	dir = 4
+	},
+/turf/open/floor/rogue/church,
+/area/rogue/under/cave/orc_stronghold)
 "nbb" = (
 /obj/structure/flora/roguegrass,
 /obj/structure/fluff/statue/small{
@@ -82187,6 +82204,10 @@
 	},
 /turf/open/floor/rogue/churchmarble,
 /area/rogue/indoors/town/bath)
+"nJh" = (
+/obj/effect/landmark/dungeon_guard/boss_fight,
+/turf/open/floor/rogue/cobble,
+/area/rogue/indoors/shelter/bog/bogmanfort)
 "nJk" = (
 /obj/effect/decal/cleanable/debris/woody,
 /turf/open/floor/rogue/wood/nosmooth,
@@ -89890,7 +89911,7 @@
 /turf/open/floor/rogue/grass,
 /area/rogue/outdoors/exposed/town/keep)
 "oUH" = (
-/mob/living/carbon/human/species/skeleton/npc/mediumspread,
+/obj/effect/landmark/dungeon_guard/boss_fight,
 /turf/open/floor/rogue/concrete,
 /area/rogue/under/cave/taricheamanor)
 "oUK" = (
@@ -90687,6 +90708,10 @@
 /obj/structure/stone_tile/surrounding_tile/cracked,
 /turf/open/floor/rogue/cobble/mossy,
 /area/rogue/under/underdark/north)
+"pbE" = (
+/obj/effect/landmark/dungeon_guard/boss_fight,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/outdoors/mountains/decap/gunduzirak/bossarena)
 "pbF" = (
 /turf/closed/mineral/random/rogue,
 /area/rogue/under/cavewet/bogcaves/west)
@@ -93701,10 +93726,10 @@
 /turf/open/floor/carpet/purple,
 /area/rogue/indoors/town/bath)
 "pCe" = (
+/obj/effect/landmark/dungeon_guard/boss_fight,
 /obj/effect/decal/cleanable/blood/tracks{
 	dir = 4
 	},
-/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/church,
 /area/rogue/under/cave/orc_stronghold)
 "pCf" = (
@@ -98611,6 +98636,10 @@
 	},
 /turf/open/floor/rogue/naturalstone,
 /area/rogue/outdoors/mountains/decap/gunduzirak)
+"qpI" = (
+/obj/effect/landmark/dungeon_guard/boss_fight,
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/dragonden)
 "qpP" = (
 /obj/machinery/light/rogue/candle/off,
 /obj/effect/decal/cleanable/dirt/cobweb{
@@ -120560,6 +120589,10 @@
 /obj/structure/bed/rogue/shit,
 /turf/open/floor/rogue/grass,
 /area/rogue/outdoors/town)
+"tUb" = (
+/obj/effect/landmark/dungeon_guard/boss_fight,
+/turf/open/floor/carpet/red,
+/area/rogue/under/cave/taricheamanor)
 "tUc" = (
 /obj/item/roguecoin/silver{
 	pixel_x = 6;
@@ -132294,6 +132327,10 @@
 	color = "#3b444b"
 	},
 /area/rogue/under/cave/dungeon1/gethsmane/inner)
+"vTi" = (
+/obj/effect/landmark/dungeon_guard/boss_fight/extra_boss,
+/turf/open/floor/rogue/church,
+/area/rogue/under/cave/orc_stronghold)
 "vTj" = (
 /obj/effect/decal/cobbleedge{
 	dir = 4
@@ -134925,6 +134962,10 @@
 /obj/effect/decal/cleanable/blood/old,
 /turf/open/floor/rogue/wood,
 /area/rogue/under/underdark/south)
+"wpI" = (
+/obj/effect/landmark/dungeon_guard/boss_fight/extra_boss,
+/turf/open/floor/rogue/cobble,
+/area/rogue/indoors/shelter/bog/bogmanfort)
 "wpJ" = (
 /obj/structure/fermentation_keg/water,
 /obj/machinery/light/rogue/candle{
@@ -138681,7 +138722,7 @@
 /turf/open/floor/rogue/grass,
 /area/rogue/outdoors/exposed/town/keep)
 "wVo" = (
-/obj/effect/landmark/dungeon_guard,
+/obj/effect/landmark/dungeon_guard/boss_fight,
 /turf/open/floor/rogue/church,
 /area/rogue/under/cave/orc_stronghold)
 "wVw" = (
@@ -237180,7 +237221,7 @@ dHM
 nXi
 wVo
 nXi
-qua
+naT
 nXi
 dHM
 yhQ
@@ -241700,7 +241741,7 @@ dHM
 iZh
 wVo
 nXi
-nXi
+vTi
 iZh
 dHM
 yhQ
@@ -383987,7 +384028,7 @@ enr
 enr
 enr
 ozJ
-rmE
+qTf
 qTf
 qTf
 qTf
@@ -384888,7 +384929,7 @@ enr
 enr
 enr
 ozJ
-qTf
+qpI
 enr
 enr
 enr
@@ -384990,7 +385031,7 @@ qlQ
 pQn
 elH
 fiU
-qKD
+fdh
 nlE
 elH
 cmG
@@ -385437,8 +385478,8 @@ hya
 hya
 elH
 hQJ
-hya
-hya
+pbE
+pbE
 hya
 elH
 vvW
@@ -386243,7 +386284,7 @@ qTf
 qTf
 gCw
 sbp
-qTf
+qpI
 qTf
 qTf
 cxm
@@ -386341,8 +386382,8 @@ hya
 wvg
 elH
 hya
-hya
-hya
+pbE
+pbE
 iDl
 elH
 bsM
@@ -386798,7 +386839,7 @@ qLt
 xoK
 elH
 sks
-qKD
+fdh
 qKD
 elH
 cmG
@@ -387148,7 +387189,7 @@ enr
 enr
 enr
 ozJ
-qTf
+qpI
 enr
 enr
 enr
@@ -388055,7 +388096,7 @@ enr
 enr
 enr
 qTf
-rmE
+qTf
 qTf
 fqn
 vyS
@@ -404041,8 +404082,8 @@ sNl
 npo
 dlt
 okU
-okU
-okU
+nJh
+nJh
 mzQ
 mzQ
 npo
@@ -404492,7 +404533,7 @@ okU
 okU
 npo
 aXA
-okU
+wpI
 wJN
 rNx
 btt
@@ -405396,7 +405437,7 @@ npo
 vZZ
 szz
 scI
-mzQ
+huA
 mzQ
 vfY
 vfY
@@ -537678,7 +537719,7 @@ oRA
 oRA
 oRA
 daH
-ttQ
+tUb
 vKc
 lNk
 gwD
@@ -539486,7 +539527,7 @@ oRA
 oRA
 oRA
 daH
-ttQ
+tUb
 vKc
 lNk
 tri

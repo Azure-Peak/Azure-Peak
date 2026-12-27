@@ -3,12 +3,17 @@
 	threat_region = THREAT_REGION_MOUNT_DECAP
 	area_types = list(/area/rogue/under/cave/dragonden)
 	clear_value = DUNGEON_CLEAR_VALUE_DRAGON_DEN
+	boss_guards = DUNGEON_FIGHT_GUARDS_DRAGON_DEN
+	ghost_boss_guards = DUNGEON_FIGHT_GHOST_GUARDS_DRAGON_DEN
 	occupying_factions = list(
 		/datum/dungeon_faction/dragon_den/broodmother = 1,
 	)
 
 /datum/dungeon_faction/dragon_den/broodmother
 	name = "the Broodmother"
+	boss_guard_types = list(
+		/mob/living/simple_animal/hostile/retaliate/rogue/dragon = 1,
+	)
 	boss_types = list(
 		/mob/living/simple_animal/hostile/retaliate/rogue/dragon/broodmother = 1,
 	)

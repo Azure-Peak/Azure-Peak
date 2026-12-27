@@ -682,6 +682,7 @@ GLOBAL_LIST_EMPTY(notorious_hunt_finished_at)
 	if(ishuman(boss))
 		var/mob/living/carbon/human/human_boss = boss
 		human_boss.set_npc_gender(outlaw_gender)
+		ADD_TRAIT(human_boss, TRAIT_TEMPO, TRAIT_GENERIC)
 	grant_darkvision(boss)
 	if(proclaimed)
 		ADD_TRAIT(boss, TRAIT_NPC_STEEL_KIT, CONTRACT_SPAWN_TRAIT)

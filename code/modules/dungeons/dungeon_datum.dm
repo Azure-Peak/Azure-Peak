@@ -25,7 +25,14 @@
 	var/datum/quest_faction/quest_faction
 	var/obj/effect/landmark/dungeon_boss/boss_spawn
 	var/datum/weakref/boss_ref
+	var/list/living_bosses = list()
 	var/list/guard_spawns = list()
+	var/list/boss_fight_spawns = list()
+	var/list/boss_guards = list()
+	var/list/ghost_boss_guards = list()
+	var/list/extra_bosses = list()
+	var/fight_scale = 0
+	var/challenge_beaten = FALSE
 	var/guard_spot_budget = DUNGEON_GUARD_SPOT_BUDGET
 	var/list/fog_walls = list()
 	var/list/boss_levers = list()
@@ -146,17 +153,18 @@
 		return FALSE
 	occupation_count++
 	var/mob/living/boss = spawn_dungeon_mob(boss_type, boss_spawn)
-	boss.add_filter(DUNGEON_BOSS_OUTLINE, 1, list("type" = "drop_shadow", "color" = DUNGEON_BOSS_OUTLINE_COLOR, "size" = 0.1))
+	register_boss(boss)
 	if(faction)
 		queue_guards(faction)
 	queue_mapped_mobs()
 	start_spawning()
 	boss_ref = WEAKREF(boss)
-	RegisterSignals(boss, list(COMSIG_MOB_DEATH, COMSIG_PARENT_QDELETING), PROC_REF(on_boss_death))
 	occupier = rolled
 	quest_faction = faction
 	state = DUNGEON_STATE_OCCUPIED
 	boss_fight_active = FALSE
+	fight_scale = 0
+	challenge_beaten = FALSE
 	set_fog(TRUE)
 	reset_boss_levers()
 	set_boss_gates_open(FALSE)
@@ -292,6 +300,8 @@
 	if(state != DUNGEON_STATE_OCCUPIED || boss_fight_active)
 		return
 	boss_fight_active = TRUE
+	if(length(boss_fight_spawns))
+		INVOKE_ASYNC(src, PROC_REF(scale_boss_fight))
 
 /datum/dungeon/proc/can_challenge()
 	if(state != DUNGEON_STATE_OCCUPIED || boss_fight_active || challenge)
@@ -315,9 +325,7 @@
 
 /datum/dungeon/proc/evict()
 	challenge?.end()
-	var/mob/living/boss = boss_ref?.resolve()
-	if(boss)
-		UnregisterSignal(boss, list(COMSIG_MOB_DEATH, COMSIG_PARENT_QDELETING))
+	unregister_bosses()
 	boss_ref = null
 	deltimer(reoccupy_timer)
 	reoccupy_timer = null
@@ -372,14 +380,18 @@
 	SIGNAL_HANDLER
 	UnregisterSignal(source, list(COMSIG_MOB_DEATH, COMSIG_PARENT_QDELETING))
 	source.remove_filter(DUNGEON_BOSS_OUTLINE)
-	complete()
+	if(challenge?.taken && source == boss_ref?.resolve())
+		challenge_beaten = TRUE
+	drop_boss(source)
+	if(!length(living_bosses))
+		complete()
 
 /datum/dungeon/proc/complete()
 	state = DUNGEON_STATE_CLEARED
 	clear_count++
 	record_round_statistic(STATS_DUNGEONS_CLEARED)
 	record_round_statistic(STATS_DUNGEON_THREAT_BANDS, threat_bands_cleared)
-	if(challenge?.taken)
+	if(challenge_beaten)
 		record_round_statistic(STATS_DUNGEON_CHALLENGES_WON)
 	cleared_ckeys |= entered_ckeys
 	set_fog(FALSE)
@@ -389,7 +401,10 @@
 	if(layout)
 		start_looting()
 	unseal_chests()
-	spawn_reward(challenge?.taken ? DUNGEON_CHALLENGE_EXTRA_ROLLS : 0)
+	var/extra_rolls = challenge_beaten ? DUNGEON_CHALLENGE_EXTRA_ROLLS : 0
+	if(fight_scale >= DUNGEON_FIGHT_EXTRA_ROLL_PLAYERS)
+		extra_rolls++
+	spawn_reward(extra_rolls)
 	if(challenge)
 		INVOKE_ASYNC(challenge, TYPE_PROC_REF(/datum/dungeon_challenge, end))
 	if(major)
@@ -419,6 +434,7 @@
 
 /datum/dungeon/proc/spawn_valuables()
 	var/budget = clear_value_max ? rand(clear_value, clear_value_max) : clear_value
+	budget = scale_clear_budget(budget)
 	var/starting_budget = budget
 	var/drop_count = 0
 	if(guaranteed_valuable)
