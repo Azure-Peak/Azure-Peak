@@ -5,6 +5,7 @@
 	var/list/occupying_factions = list()
 	var/list/fixed_boss_types = list()
 	var/list/layouts = list()
+	var/list/portal_regions = list()
 	var/datum/map_template/dungeon_layout/layout
 	var/turf/layout_corner
 	var/obj/structure/fluff/traveltile/dungeon/unknown_portal/portal

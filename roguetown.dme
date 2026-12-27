@@ -2130,6 +2130,7 @@
 #include "code\modules\dungeons\shared_factions.dm"
 #include "code\modules\dungeons\skeleton_fort.dm"
 #include "code\modules\dungeons\tarichea_manor.dm"
+#include "code\modules\dungeons\underground_goblin_camp.dm"
 #include "code\modules\dungeons\rewards\ammunition.dm"
 #include "code\modules\dungeons\rewards\armor.dm"
 #include "code\modules\dungeons\rewards\artifact.dm"

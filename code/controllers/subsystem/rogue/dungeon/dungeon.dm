@@ -120,9 +120,19 @@ SUBSYSTEM_DEF(dungeons)
 		unused -= dungeon
 		open_layout(portal, dungeon)
 	for(var/obj/structure/fluff/traveltile/dungeon/unknown_portal/portal as anything in random_portals)
-		if(!length(unused))
-			return
-		open_layout(portal, pick_n_take(unused))
+		var/list/choices = get_portal_choices(portal, unused)
+		if(!length(choices))
+			continue
+		var/datum/dungeon/picked = pick(choices)
+		unused -= picked
+		open_layout(portal, picked)
+
+/datum/controller/subsystem/dungeons/proc/get_portal_choices(obj/structure/fluff/traveltile/dungeon/unknown_portal/portal, list/unused)
+	. = list()
+	var/area/portal_area = get_area(portal.get_front_turf())
+	for(var/datum/dungeon/dungeon as anything in unused)
+		if(!length(dungeon.portal_regions) || (portal_area.threat_region in dungeon.portal_regions))
+			. += dungeon
 
 /datum/controller/subsystem/dungeons/proc/open_layout(obj/structure/fluff/traveltile/dungeon/unknown_portal/portal, datum/dungeon/dungeon)
 	if(load_layout(dungeon))
