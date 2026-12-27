@@ -201,9 +201,23 @@
 			return NORTHEAST
 	return FALSE
 
-/datum/component/personal_crafting/proc/construct_item_repeatable(mob/user, datum/crafting_recipe/R, amount = 1, auto)
+/datum/component/personal_crafting/proc/can_use_recipe(mob/user, datum/crafting_recipe/R)
+	if(!R.always_availible && !(R.type in user?.mind?.learned_recipes))
+		return FALSE
+	if(R.required_tech_node && !R.tech_unlocked)
+		return FALSE
 	if(R.required_trait && !HAS_TRAIT(user, R.required_trait))
+		return FALSE
+	return TRUE
+
+/datum/component/personal_crafting/proc/find_recipe(path)
+	if(!ispath(path, /datum/crafting_recipe))
 		return
+	for(var/datum/crafting_recipe/R as anything in GLOB.crafting_recipes)
+		if(R.type == path)
+			return R
+
+/datum/component/personal_crafting/proc/construct_item_repeatable(mob/user, datum/crafting_recipe/R, amount = 1, auto)
 	while(amount > 0 || auto)
 		amount--
 		var/result = construct_item(user, R)
@@ -211,6 +225,9 @@
 			break
 
 /datum/component/personal_crafting/proc/construct_item(mob/user, datum/crafting_recipe/R)
+	if(!can_use_recipe(user, R))
+		to_chat(user, span_warning("I don't know how to make that."))
+		return
 	if (HAS_TRAIT(user, TRAIT_CURSE_MALUM))
 		to_chat(user, span_warning("Your cursed hands tremble and fail to craft... Malum forbids it."))
 		return
@@ -682,11 +699,7 @@
 	for(var/rec in GLOB.crafting_recipes)
 		var/datum/crafting_recipe/R = rec
 
-		if(!R.always_availible && !(R.type in user?.mind?.learned_recipes)) //User doesn't actually know how to make this.
-			continue
-		if(R.required_tech_node && !R.tech_unlocked)
-			continue
-		if(R.required_trait && !HAS_TRAIT(user, R.required_trait))
+		if(!can_use_recipe(user, R))
 			continue
 
 		craftability[R.name] = check_contents(R, surroundings)
@@ -702,11 +715,7 @@
 	for(var/datum/crafting_recipe/R as anything in GLOB.crafting_recipes)
 		if(!R.name)
 			continue
-		if(!R.always_availible && !(R.type in user?.mind?.learned_recipes))
-			continue
-		if(R.required_tech_node && !R.tech_unlocked)
-			continue
-		if(R.required_trait && !HAS_TRAIT(user, R.required_trait))
+		if(!can_use_recipe(user, R))
 			continue
 		if(isnull(crafting_recipes[R.cached_category]))
 			crafting_recipes[R.cached_category] = list()
@@ -738,10 +747,11 @@
 	. = ..()
 	switch(action)
 		if("craft")
-			var/path = text2path(params["item"])
+			var/datum/crafting_recipe/recipe = find_recipe(text2path(params["item"]))
+			if(!recipe)
+				return
 			var/amount = params["amount"] || 1
 			var/auto = params["auto"]
-			var/recipe = new path
 			construct_item_repeatable(usr, recipe, amount, auto)
 			usr.mind.lastrecipe = recipe
 		if("checkboxonlycraftable")
