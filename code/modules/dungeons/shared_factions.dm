@@ -179,6 +179,7 @@
 	)
 	guard_types = list(
 		/mob/living/carbon/human/species/human/northern/desert_raider = 3,
+		/mob/living/carbon/human/species/human/northern/desert_raider/archer = 2,
 		/mob/living/carbon/human/species/human/northern/desert_raider/better_gear = 1,
 	)
 	elite_types = list(

@@ -22,6 +22,18 @@
 		/datum/npc_loadout/weapon/desert_raider_melee,
 	)
 
+/datum/npc_archetype/desert_raider/archer
+	name = "Desert Raider Archer"
+	job = "Desert Raider Archer"
+	statpack = /datum/npc_statpack/marksman/t2
+	skills = list(/datum/skill/combat/bows = SKILL_LEVEL_EXPERT)
+	loadouts = list(
+		/datum/npc_loadout/armor/light/gambeson/desert_raider,
+		/datum/npc_loadout/kit/deserter_flavor/desert_raider,
+		/datum/npc_loadout/weapon/desert_raider_bow,
+	)
+	ai_controller = /datum/ai_controller/human_npc/archer
+
 /datum/npc_archetype/desert_raider/veteran
 	name = "Desert Raider Veteran"
 	job = "Desert Raider Veteran"
@@ -45,6 +57,11 @@
 		list(/obj/item/rogueweapon/sword/iron, /obj/item/rogueweapon/shield/iron),
 		list(/obj/item/rogueweapon/spear, /obj/item/rogueweapon/shield/iron),
 	)
+
+/datum/npc_loadout/weapon/desert_raider_bow
+	r_hand = /obj/item/rogueweapon/sword/sabre/iron
+	backr = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/recurve
+	backl = /obj/item/quiver/npc
 
 /datum/npc_loadout/weapon/desert_raider_melee_hard
 	weapons = list(

@@ -15,6 +15,13 @@
 /mob/living/carbon/human/species/human/northern/desert_raider/ambush
 	ambush_faction = "bandits"
 
+/mob/living/carbon/human/species/human/northern/desert_raider/archer
+	MAP_LABEL("DESRAID - ARC")
+	npc_archetype = /datum/npc_archetype/desert_raider/archer
+
+/mob/living/carbon/human/species/human/northern/desert_raider/archer/ambush
+	ambush_faction = "bandits"
+
 /mob/living/carbon/human/species/human/northern/desert_raider/better_gear
 	MAP_LABEL("DESRAID - VET")
 	npc_archetype = /datum/npc_archetype/desert_raider/veteran
