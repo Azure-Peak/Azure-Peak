@@ -1,0 +1,5 @@
+author: "Potatocrip"
+delete-after: True
+changes:
+  - rscadd: "added new 'Hemophage' vice"
+  - rscdel: "removed 'Sanguivore' quirk"
