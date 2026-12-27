@@ -755,6 +755,10 @@
 /obj/structure/ladder,
 /turf/open/floor/rogue/blocks/stonered/tiny,
 /area/rogue/under/cave/orc_arena)
+"ds" = (
+/obj/effect/landmark/dungeon_stash,
+/turf/open/floor/rogue/carpet/lord/center,
+/area/rogue/under/cave/orc_arena)
 "es" = (
 /obj/effect/spawner/lootdrop/general_loot_low,
 /turf/open/floor/rogue/grassred,
@@ -850,6 +854,10 @@
 /obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/grassred,
 /area/rogue/under/cave/orc_arena)
+"tE" = (
+/obj/effect/landmark/dungeon_stash,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/orc_arena)
 "wV" = (
 /obj/structure/table/wood/fancy/red,
 /obj/item/cooking/platter/copper,
@@ -878,6 +886,10 @@
 	},
 /obj/effect/spawner/lootdrop/general_loot_low,
 /turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/orc_arena)
+"IV" = (
+/obj/effect/landmark/dungeon_stash,
+/turf/open/floor/rogue/blocks/stonered,
 /area/rogue/under/cave/orc_arena)
 "KY" = (
 /obj/effect/spawner/lootdrop/roguetown/dungeon/weapons,
@@ -911,6 +923,10 @@
 	dir = 8
 	},
 /obj/effect/spawner/lootdrop/general_loot_low,
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/orc_arena)
+"ZD" = (
+/obj/effect/landmark/dungeon_stash,
 /turf/open/floor/rogue/blocks/stonered/tiny,
 /area/rogue/under/cave/orc_arena)
 "ZO" = (
@@ -993,7 +1009,7 @@ at
 au
 av
 ag
-ag
+IV
 aw
 aa
 ak
@@ -1003,7 +1019,7 @@ an
 az
 aa
 aA
-ag
+IV
 ag
 av
 ag
@@ -1113,7 +1129,7 @@ aa
 (7,1,1) = {"
 aa
 ae
-ae
+tE
 af
 ag
 aN
@@ -1138,7 +1154,7 @@ at
 ag
 ag
 af
-ae
+tE
 ad
 aa
 "}
@@ -1991,7 +2007,7 @@ cb
 aD
 ce
 ch
-ce
+ds
 ci
 ce
 aH
@@ -2641,7 +2657,7 @@ cB
 cG
 cr
 VP
-cl
+ZD
 cr
 cr
 cl
@@ -2653,7 +2669,7 @@ cl
 cl
 cl
 cl
-cl
+ZD
 cl
 cl
 cu

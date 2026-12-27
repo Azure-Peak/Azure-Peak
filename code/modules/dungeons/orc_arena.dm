@@ -1,10 +1,13 @@
 /datum/dungeon/orc_arena
 	name = "Arena of the Sinistar"
 	area_types = list(/area/rogue/under/cave/orc_arena)
-	clear_value = DUNGEON_CLEAR_VALUE_ORC_ARENA_MIN
-	clear_value_max = DUNGEON_CLEAR_VALUE_ORC_ARENA_MAX
-	threat_bands_cleared = DUNGEON_CLEAR_THREAT_BANDS_ORC_ARENA
-	boss_guards = DUNGEON_FIGHT_GUARDS_ORC_ARENA
+	clear_value = ORC_ARENA_CLEAR_VALUE_MIN
+	clear_value_max = ORC_ARENA_CLEAR_VALUE_MAX
+	threat_bands_cleared = ORC_ARENA_THREAT_BANDS
+	boss_guards = ORC_ARENA_BOSS_GUARDS
+	stash_rooms = ORC_ARENA_STASH_ROOMS
+	stash_room_loot = ORC_ARENA_STASH_ROOM_LOOT
+	stash_room_guards = ORC_ARENA_STASH_ROOM_GUARDS
 	boss_waits = TRUE
 	reoccupy_delay = DUNGEON_POCKET_REOCCUPY_DELAY
 	layouts = list(
