@@ -783,6 +783,9 @@
 /obj/effect/spawner/lootdrop/general_loot_mid,
 /turf/open/floor/rogue/grassred,
 /area/rogue/under/cave/orc_arena)
+"jb" = (
+/turf/closed/wall/mineral/rogue/wooddark/window,
+/area/rogue/under/cave/orc_arena)
 "kz" = (
 /obj/structure/table/wood/fancy/red,
 /obj/item/cooking/platter/copper,
@@ -807,6 +810,10 @@
 	dir = 4
 	},
 /turf/open/floor/rogue/churchbrick,
+/area/rogue/under/cave/orc_arena)
+"nB" = (
+/obj/structure/mineral_door/wood,
+/turf/closed/wall/mineral/rogue/stonebrick,
 /area/rogue/under/cave/orc_arena)
 "oX" = (
 /obj/effect/decal/remains/human{
@@ -851,6 +858,10 @@
 	},
 /obj/item/organ/stomach,
 /obj/effect/spawner/lootdrop/cheap_candle_spawner,
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/orc_arena)
+"yR" = (
+/obj/structure/mineral_door/wood,
 /turf/open/floor/rogue/blocks/stonered/tiny,
 /area/rogue/under/cave/orc_arena)
 "Fe" = (
@@ -2650,12 +2661,12 @@ cw
 cw
 cw
 cH
-cl
-cl
-cl
-cl
+aa
+jb
+jb
+jb
+aa
 cH
-cw
 cw
 cw
 cx
@@ -2682,12 +2693,12 @@ cA
 cr
 cr
 cl
+aa
 cl
 cl
 cl
+aa
 cl
-cl
-cr
 cr
 cr
 cr
@@ -2714,11 +2725,11 @@ cl
 cl
 cl
 cl
+aa
 cl
 cl
 cl
-cl
-cl
+aa
 cl
 cl
 cl
@@ -2746,11 +2757,11 @@ cN
 cO
 cl
 cl
-cl
+nB
 cl
 ZO
 cl
-cl
+yR
 cl
 Vm
 cQ
@@ -2778,11 +2789,11 @@ cl
 cl
 cl
 cT
-cl
+aa
 cl
 cl
 cU
-cl
+aa
 cT
 cl
 cl
