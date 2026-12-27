@@ -215,11 +215,11 @@
 	area_sniff_message = "You smell beef and undergrowth."
 
 /area/rogue/under/cave/taricheamanor
-	name = "Manor of Tarichea"
+	name = "Tarichean Manor"
 	loot_budget = LOOT_BUDGET_TARICHEA_MANOR
 	ceiling_protected = TRUE
 	icon_state = "under"
-	first_time_text = "MANOR OF TARICHEA"
+	first_time_text = "TARICHEAN MANOR"
 	droning_sound = 'sound/music/area/decap.ogg'
 	droning_sound_dusk = null
 	droning_sound_night = null

@@ -1,6 +1,7 @@
 /datum/dungeon/tarichea_manor
-	name = "Manor of Tarichea"
+	name = "Tarichean Manor"
 	threat_region = THREAT_REGION_MOUNT_DECAP
+	major = TRUE
 	area_types = list(/area/rogue/under/cave/taricheamanor)
 	clear_value = DUNGEON_CLEAR_VALUE_TARICHEA_MANOR
 	occupying_factions = list(

@@ -162,16 +162,7 @@
 /datum/dungeon_layout_object/proc/restore(list/area_types)
 	var/obj/current = object_ref.resolve()
 	if(is_worn(current))
-		if(current && is_type_in_list(get_area(current), area_types))
-			qdel(current)
-		current = new object_type(home)
-		current.name = object_name
-		current.desc = object_desc
-		current.setDir(object_dir)
-		current.layer = object_layer
-		current.pixel_x = object_pixel_x
-		current.pixel_y = object_pixel_y
-		object_ref = WEAKREF(current)
+		current = replace(current, area_types)
 	if(istype(current, /obj/structure/mineral_door))
 		var/obj/structure/mineral_door/door = current
 		if(door.door_opened)
@@ -181,6 +172,19 @@
 		var/obj/structure/closet/closet = current
 		closet.locked = object_locked
 		closet.update_icon()
+
+/datum/dungeon_layout_object/proc/replace(obj/current, list/area_types)
+	if(current && is_type_in_list(get_area(current), area_types))
+		qdel(current)
+	current = new object_type(home)
+	current.name = object_name
+	current.desc = object_desc
+	current.setDir(object_dir)
+	current.layer = object_layer
+	current.pixel_x = object_pixel_x
+	current.pixel_y = object_pixel_y
+	object_ref = WEAKREF(current)
+	return current
 
 /datum/dungeon_layout_object/proc/is_worn(obj/current)
 	if(!current || current.loc != home || current.obj_broken || current.obj_integrity < current.max_integrity)

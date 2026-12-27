@@ -68,9 +68,19 @@ SUBSYSTEM_DEF(dungeons)
 	for(var/mob/living/mapped_mob as anything in GLOB.mob_living_list)
 		var/datum/dungeon/dungeon = get_dungeon_at(mapped_mob)
 		dungeon?.claim_mapped_mob(mapped_mob)
+	record_fixtures()
 	for(var/datum/dungeon/dungeon as anything in dungeons)
 		dungeon.setup()
 	return ..()
+
+/datum/controller/subsystem/dungeons/proc/record_fixtures()
+	for(var/obj/structure/mapped in world)
+		if(!istype(mapped, /obj/structure/mineral_door) && !istype(mapped, /obj/structure/bars/passage) && !istype(mapped, /obj/structure/gate) && !istype(mapped, /obj/structure/lever))
+			continue
+		var/datum/dungeon/dungeon = get_dungeon_at(mapped)
+		if(!dungeon?.boss_spawn || dungeon.layout || !dungeon.is_fixture(mapped))
+			continue
+		dungeon.fixtures += new /datum/dungeon_layout_object/fixture(mapped)
 
 /datum/controller/subsystem/dungeons/proc/load_layouts()
 	find_layout_levels()

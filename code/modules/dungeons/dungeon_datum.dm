@@ -43,6 +43,7 @@
 	var/datum/dungeon_challenge/challenge
 	var/list/spawned_refs = list()
 	var/list/mapped_mobs = list()
+	var/list/fixtures = list()
 	var/list/mapped_loot = list()
 	var/list/loot_refs = list()
 	var/boss_fight_active = FALSE
@@ -131,6 +132,8 @@
 /datum/dungeon/proc/reoccupy()
 	var/skip = occupier?.type
 	evict()
+	reset_fixtures()
+	return_survivors()
 	occupy(roll_occupier(skip))
 
 /datum/dungeon/proc/occupy(faction_type)

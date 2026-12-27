@@ -2095,6 +2095,7 @@
 #include "code\modules\dungeons\dungeon_cleanup.dm"
 #include "code\modules\dungeons\dungeon_datum.dm"
 #include "code\modules\dungeons\dungeon_faction.dm"
+#include "code\modules\dungeons\dungeon_fixtures.dm"
 #include "code\modules\dungeons\dungeon_gates.dm"
 #include "code\modules\dungeons\dungeon_gear.dm"
 #include "code\modules\dungeons\dungeon_landmarks.dm"
