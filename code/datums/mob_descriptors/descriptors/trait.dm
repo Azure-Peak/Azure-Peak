@@ -318,5 +318,5 @@
 	return LOWER_TEXT(get_description(described))
 
 /datum/mob_descriptor/trait/custom/twelve
-	name = "Custom Trait"
+	name = "Custom Physical Descriptor"
 	custom_index = 12

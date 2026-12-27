@@ -4,12 +4,25 @@
 	var/default_descriptor
 	var/list/descriptors = list()
 
+/// Moves "None" and the custom descriptors to the top of the picker
+/datum/descriptor_choice/New()
+	. = ..()
+	var/list/top = list()
+	for(var/path in descriptors)
+		if(path == /datum/mob_descriptor/prominent/none || findtext("[path]", "/custom/"))
+			top += path
+	descriptors = top | descriptors
+
 /datum/descriptor_choice/proc/constant_ui_data()
 	return list(
 		"name" = name,
 		// json_encode(list(/datum)) == ["/datum"] just as we want
 		"descriptors" = descriptors
 	)
+
+/// The descriptor these preferences start with, null if it's picked at random
+/datum/descriptor_choice/proc/get_default_descriptor(datum/preferences/prefs)
+	return default_descriptor
 
 /datum/descriptor_choice/face
 	name = "Face"
@@ -225,6 +238,14 @@
 		/datum/mob_descriptor/stature/survivor,
 		/datum/mob_descriptor/stature/custom/ten,
 	)
+
+/datum/descriptor_choice/stature/get_default_descriptor(datum/preferences/prefs)
+	switch(prefs.pronouns)
+		if(SHE_HER)
+			return /datum/mob_descriptor/stature/woman
+		if(THEY_THEM, IT_ITS)
+			return /datum/mob_descriptor/stature/person
+	return default_descriptor
 
 /datum/descriptor_choice/voice
 	name = "Voice"
@@ -605,12 +626,12 @@
 /datum/descriptor_choice/prominent_one
 	name = "Prominent #1"
 	default_descriptor = /datum/mob_descriptor/prominent/unkempt
-	descriptors = list(PROMINENT_DESCRIPTORS)
+	descriptors = list(/datum/mob_descriptor/prominent/none, PROMINENT_DESCRIPTORS)
 
 /datum/descriptor_choice/prominent_two
 	name = "Prominent #2"
 	default_descriptor = /datum/mob_descriptor/prominent/dim_look
-	descriptors = list(PROMINENT_DESCRIPTORS)
+	descriptors = list(/datum/mob_descriptor/prominent/none, PROMINENT_DESCRIPTORS)
 
 /datum/descriptor_choice/prominent_three
 	name = "Prominent #3"
@@ -625,12 +646,12 @@
 /datum/descriptor_choice/prominent_one_wild
 	name = "Prominent #1"
 	default_descriptor = /datum/mob_descriptor/prominent/unkempt
-	descriptors = list(PROMINENT_WILDKIN, PROMINENT_DESCRIPTORS)
+	descriptors = list(/datum/mob_descriptor/prominent/none, PROMINENT_WILDKIN, PROMINENT_DESCRIPTORS)
 
 /datum/descriptor_choice/prominent_two_wild
 	name = "Prominent #2"
 	default_descriptor = /datum/mob_descriptor/prominent/dim_look
-	descriptors = list(PROMINENT_WILDKIN, PROMINENT_DESCRIPTORS)
+	descriptors = list(/datum/mob_descriptor/prominent/none, PROMINENT_WILDKIN, PROMINENT_DESCRIPTORS)
 
 /datum/descriptor_choice/prominent_three_wild
 	name = "Prominent #3"
