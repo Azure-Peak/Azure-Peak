@@ -253,6 +253,7 @@
 	apply_combat_skill()
 	apply_anatomy_traits()
 	ADD_TRAIT(src, TRAIT_BREADY, TRAIT_GENERIC)
+	ADD_TRAIT(src, TRAIT_DARKVISION, TRAIT_GENERIC)
 	calculate_stamina()
 	calculate_energy()
 	energy = max_energy
@@ -1049,7 +1050,12 @@
 
 	see_invisible = initial(see_invisible)
 	see_in_dark = initial(see_in_dark)
+	lighting_alpha = initial(lighting_alpha)
 	sight = initial(sight)
+
+	if(HAS_TRAIT(src, TRAIT_DARKVISION))
+		lighting_alpha = min(lighting_alpha, LIGHTING_PLANE_ALPHA_DARKVISION)
+		see_in_dark = max(see_in_dark, 12)
 
 	if(client.eye != src)
 		var/atom/A = client.eye
