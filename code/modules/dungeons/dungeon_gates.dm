@@ -38,8 +38,8 @@
 
 /obj/effect/dungeon_fight_trigger
 	name = "boss fight trigger"
-	icon = 'icons/effects/mapping_helpers.dmi'
-	icon_state = "field_dir"
+	icon = 'icons/effects/landmarks_static.dmi'
+	icon_state = "x2"
 	invisibility = INVISIBILITY_MAXIMUM
 	anchored = TRUE
 
