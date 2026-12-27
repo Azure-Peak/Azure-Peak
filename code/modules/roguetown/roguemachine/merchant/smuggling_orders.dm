@@ -162,7 +162,7 @@
 /obj/item/smuggling_order/get_mechanics_examine(mob/user)
 	. = ..()
 	. += span_info("Carry all of the drugs and use this on the stump to get paid. Anyone can deliver it.")
-	. += span_info("Smuggling order will cost half of its cost in deposit, which is lost if the order is turned in or seized or failed.")
+	. += span_info("Smuggling order will cost [SMUGGLING_DEPOSIT_RATE * 100]% of its pay in deposit, which is lost if the order is turned in or seized or failed.")
 	. += span_info("Each day, the first [SMUGGLING_QUIET_ORDERS_PER_DAY] finished smuggling orders will not raise threat. Each one after that will raise the threat in its region by [SMUGGLING_THREAT_BANDS] band, and the Steward, Clerk and Duke will be warned by letter.")
 	. += span_info("The garrison and the retinue can use this on the HEADEATER with the drugs on them, for [ILLEGAL_DRUG_SEIZURE_RATE * 100]% of the pay.")
 
