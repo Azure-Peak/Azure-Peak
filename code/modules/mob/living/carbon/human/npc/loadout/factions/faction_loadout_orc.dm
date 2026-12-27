@@ -232,7 +232,7 @@
 /datum/npc_loadout/weapon/orc_bow
 	r_hand = /obj/item/rogueweapon/stoneaxe/boneaxe
 	backr = /obj/item/gun/ballistic/revolver/grenadelauncher/bow
-	backl = /obj/item/quiver/npc
+	backl = /obj/item/quiver
 
 /datum/npc_loadout/weapon/orc_footsoldier
 	weapons = list(

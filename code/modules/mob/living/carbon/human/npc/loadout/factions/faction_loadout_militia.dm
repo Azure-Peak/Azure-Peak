@@ -88,4 +88,4 @@
 /datum/npc_loadout/weapon/militia_bow
 	r_hand = /obj/item/rogueweapon/huntingknife/idagger
 	backr = /obj/item/gun/ballistic/revolver/grenadelauncher/bow
-	backl = /obj/item/quiver/npc
+	backl = /obj/item/quiver

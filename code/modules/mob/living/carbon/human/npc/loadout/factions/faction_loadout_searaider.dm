@@ -265,7 +265,7 @@
 /datum/npc_loadout/weapon/searaider_bow
 	r_hand = /obj/item/rogueweapon/sword/iron
 	backr = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/recurve
-	backl = /obj/item/quiver/npc
+	backl = /obj/item/quiver
 
 /datum/npc_loadout/weapon/searaider_bow/reaver
 	backl = /obj/item/quiver/randomfill/reaver
