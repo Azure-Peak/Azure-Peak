@@ -2054,6 +2054,20 @@
 	icon = 'icons/clothing/donor_clothes.dmi'
 	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
 
+/obj/item/rogueweapon/sword/sabre/tribute
+	name = "'Tribute' sabre"
+	desc = "A sabre that has been crafted and refined with unmatched care; a testament to the skill and dedication of its maker. \
+	The word <i>'Tribute'</i> is inscribed along the fuller of the blade. The inscription itself written in a flowing, elegant script. \
+	<br><br> \
+	This is accompanied by a strange crimson gem embedded in the handle of the blade, setting forth a red, shimmering light upon reflection. \
+	When holding the blade you swear you can almost hear an odd whisper emenating from the gem itself. Like a low-toned whistle of the wind.."
+	icon_state = "tribute_sabre"
+	icon = 'icons/obj/items/donor_weapons_64.dmi'
+	sheathe_icon = "tribute_sabre"
+	bigboy = TRUE
+	inhand_x_dimension = 64
+	inhand_y_dimension = 64
+
 // Bigfoot
 /obj/item/clothing/head/roguetown/helmet/heavy/knight/gilded
 	name = "gilded knight's helmet"
@@ -5748,3 +5762,4 @@
 	icon_state = "litepurple_longsword"
 	icon = 'icons/obj/items/donor_weapons_64.dmi'
 	sheathe_icon = "litepurple_longsword"
+
