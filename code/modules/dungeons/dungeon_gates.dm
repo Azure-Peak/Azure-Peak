@@ -64,9 +64,12 @@
 	/// Levers with the same wing are not picked together unless there are too few wings to go around. Leave it empty to ignore this.
 	var/wing
 	var/lever_icon = "leverfloor"
+	var/outline_color
 
 /obj/structure/lever/dungeon/Initialize(mapload)
 	. = ..()
+	if(outline_color)
+		add_filter(DUNGEON_LEVER_OUTLINE, 1, list("type" = "outline", "color" = outline_color, "size" = 1))
 	if(starts_boss_fight)
 		SSdungeons.boss_levers += src
 	if(locks_boss_fight)
@@ -80,6 +83,11 @@
 		dungeon.lock_levers -= src
 		dungeon = null
 	return ..()
+
+/obj/structure/lever/dungeon/examine(mob/user)
+	. = ..()
+	if(starts_boss_fight && dungeon?.is_boss_locked())
+		. += span_warning("It won't move. [dungeon.get_lock_hint(src)]")
 
 /obj/structure/lever/dungeon/toggle(mob/user)
 	if(locks_boss_fight && toggled)
@@ -116,7 +124,10 @@
 
 /// Starts the boss fight.
 /obj/structure/lever/dungeon/boss
+	name = "great lever"
+	desc = "It opens the way to the master of this place."
 	starts_boss_fight = TRUE
+	outline_color = DUNGEON_BOSS_LEVER_OUTLINE_COLOR
 
 /obj/structure/lever/dungeon/boss/wall
 	icon_state = "leverwall0"
@@ -124,7 +135,10 @@
 
 /// A lever room is a room with a lever that gates the boss fight, and usually comes with extra guards and loot. This is that lever.
 /obj/structure/lever/dungeon/lock
+	name = "lesser lever"
+	desc = "It frees a greater lever elsewhere."
 	locks_boss_fight = TRUE
+	outline_color = DUNGEON_LOCK_LEVER_OUTLINE_COLOR
 
 /obj/structure/lever/dungeon/lock/wall
 	icon_state = "leverwall0"
