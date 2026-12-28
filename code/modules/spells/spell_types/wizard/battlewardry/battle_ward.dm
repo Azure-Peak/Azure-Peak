@@ -36,7 +36,7 @@
 
 	spell_requirements = SPELL_REQUIRES_NO_ANTIMAGIC | SPELL_REQUIRES_HUMAN | SPELL_REQUIRES_SAME_Z
 
-	var/telegraph_time = TELEGRAPH_AREA_DENIAL
+	var/telegraph_time = TELEGRAPH_QUICK
 	var/ward_mode = RUNE_WARD_STUN
 	var/list/ward_modes = list(RUNE_WARD_STUN, RUNE_WARD_FIRE, RUNE_WARD_CHILL, RUNE_WARD_DAMAGE)
 	var/static/list/ward_mode_labels = list(RUNE_WARD_STUN = "STUN", RUNE_WARD_FIRE = "FIRE", RUNE_WARD_CHILL = "CHILL", RUNE_WARD_DAMAGE = "DMG")
@@ -65,17 +65,19 @@
 	playsound(target, 'sound/magic/whiteflame.ogg', 60, TRUE)
 	H.visible_message(span_warning("[H] completes an inscription - a [initial(rune_path.name)] begins to materialize!"), span_notice("I finish inscribing the [ward_mode] ward."))
 
-	addtimer(CALLBACK(src, PROC_REF(spawn_rune), target, rune_path, H.real_name, H.ckey || "no ckey"), telegraph_time)
+	addtimer(CALLBACK(src, PROC_REF(spawn_rune), target, rune_path, H.real_name, H.ckey || "no ckey", WEAKREF(H), H.zone_selected || BODY_ZONE_CHEST), telegraph_time)
 	return TRUE
 
-/datum/action/cooldown/spell/battle_ward/proc/spawn_rune(turf/T, rune_path, caster_name, caster_ckey)
+/datum/action/cooldown/spell/battle_ward/proc/spawn_rune(turf/T, rune_path, caster_name, caster_ckey, casterref, aimzone)
 	if(T.density)
 		return
 	var/obj/structure/rune_ward/rune = new rune_path(T)
 	rune.owner_name = caster_name
 	rune.owner_ckey = caster_ckey
+	rune.aim_zone = aimzone
 	rune.max_integrity = 50
 	rune.obj_integrity = 50
+	rune.owner_ref = casterref
 	QDEL_IN(rune, BATTLE_WARD_RUNE_DURATION)
 
 /datum/action/cooldown/spell/battle_ward/proc/get_rune_path()
