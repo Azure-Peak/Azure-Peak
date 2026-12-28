@@ -33,8 +33,8 @@
 						/obj/item/natural/bone = 4)
 	threat_point = THREAT_DANGEROUS_PLUS
 	combat_skill = SKILL_LEVEL_EXPERT
-	health = BEAR_HEALTH	//volf is 120, direbear is 500
-	maxHealth = BEAR_HEALTH
+	health = DIREVOLF_HEALTH	//volf is 120, direbear is 650
+	maxHealth = DIREVOLF_HEALTH
 	base_intents = list(/datum/intent/simple/bite/volf/swift, /datum/intent/simple/bite/crunch/committed, /datum/intent/simple/maul)
 	melee_damage_lower = 50		// Ouch!!
 	melee_damage_upper = 60
