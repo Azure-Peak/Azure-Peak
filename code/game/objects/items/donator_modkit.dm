@@ -716,6 +716,11 @@
 	target_items = list(/obj/item/clothing/head/roguetown/helmet/sallet/visored)
 	result_item = /obj/item/clothing/head/roguetown/helmet/sallet/visored/gilded
 
+/obj/item/enchantingkit/rebel_sabre
+	name = "'Tribute' morphing elixir"
+	target_items = list(/obj/item/rogueweapon/sword/sabre)
+	result_item = /obj/item/rogueweapon/sword/sabre/tribute
+
 // Bigfoot
 /obj/item/enchantingkit/bigfoot
 	name = "'Gilded Knight Helm' morphing elixir"

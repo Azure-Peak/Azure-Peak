@@ -598,6 +598,11 @@
 	path = /obj/item/enchantingkit/rebel
 	ckeywhitelist = list("rebel0")
 
+/datum/loadout_item/donator/rebel_sword
+	name = "Donator Kit - 'Tribute' Sabre"
+	path = /obj/item/enchantingkit/rebel_sabre
+	ckeywhitelist = list("rebel0")
+
 /datum/loadout_item/donator/bigfoot
 	name = "Donator Kit - Gilded Knight Helm"
 	path = /obj/item/enchantingkit/bigfoot
