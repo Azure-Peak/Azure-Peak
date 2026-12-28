@@ -19,7 +19,12 @@
 /mob/living/simple_animal
 	name = "animal"
 	npc_tactics = NPC_TACTICS_BASIC
-	possible_rmb_intents = list(/datum/rmb_intent/feint)
+	possible_rmb_intents = list(/datum/rmb_intent/feint,\
+	/datum/rmb_intent/aimed,\
+	/datum/rmb_intent/strong,\
+	/datum/rmb_intent/swift,\
+	/datum/rmb_intent/riposte,\
+	/datum/rmb_intent/weak)
 	icon = 'icons/mob/animal.dmi'
 	health = 20
 	maxHealth = 20
@@ -187,6 +192,7 @@
 
 	buckle_lying = FALSE
 	cmode = 1
+	canparry = TRUE
 
 	var/remains_type
 	var/binded = FALSE // Whether it is bound to a summoning circle or not

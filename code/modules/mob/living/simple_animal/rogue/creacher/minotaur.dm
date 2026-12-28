@@ -92,6 +92,10 @@
 	icon_living = "MinotaurFem_Axe"
 	icon_dead = "MinotaurFem_dead"
 
+/mob/living/simple_animal/hostile/retaliate/rogue/minotaur/axe/notorious
+	health = MINOTAUR_NOTORIOUS_HEALTH
+	maxHealth = MINOTAUR_NOTORIOUS_HEALTH
+
 /mob/living/simple_animal/hostile/retaliate/rogue/minotaur/death(gibbed)
 	..()
 	update_icon()

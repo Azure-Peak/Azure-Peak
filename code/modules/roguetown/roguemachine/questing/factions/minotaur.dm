@@ -13,7 +13,7 @@
 		/mob/living/simple_animal/hostile/retaliate/rogue/troll/cave = 5,
 	)
 	notorious_beast_types = list(
-		/mob/living/simple_animal/hostile/retaliate/rogue/minotaur/axe = 100,
+		/mob/living/simple_animal/hostile/retaliate/rogue/minotaur/axe/notorious = 100,
 	)
 	crime_weights = list(
 		/datum/quest_crime/beast_traveller = 10,

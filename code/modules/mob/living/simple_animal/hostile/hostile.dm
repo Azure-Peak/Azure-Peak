@@ -61,7 +61,10 @@
 		var/atom/struck = target
 		var/new_swing = !swinging
 		if(new_swing && isliving(struck) && istype(swung))
-			stamina_add(swung.releasedrain)
+			var/rmb_stam_penalty = 1
+			if(istype(rmb_intent, /datum/rmb_intent/strong) || istype(rmb_intent, /datum/rmb_intent/swift))
+				rmb_stam_penalty = 6
+			stamina_add(ceil(swung.releasedrain * rmb_stam_penalty))
 		. = target.attack_animal(src)
 		if(new_swing && isliving(struck) && istype(swung, /datum/intent/simple))
 			var/datum/intent/simple/beast_swing = swung

@@ -459,6 +459,7 @@
 			record_round_statistic(STATS_PARRIES)
 			log_combat(src, user, "parried")
 		playsound(get_turf(src), pick(parry_sound), 100, FALSE)
+		visible_message(span_warning("<b>[src]</b> parries [user]!"))
 		return TRUE
 
 /mob/living/proc/pick_bind_sfx(wbalance)

@@ -256,6 +256,10 @@
 	if(istype(attack_intent))
 		. *= attack_intent.damfactor
 	. *= max(1 + strength_damage_bonus(STASTR) - strength_damage_bonus(initial(STASTR)), 0.1)
+	if(istype(rmb_intent, /datum/rmb_intent/strong))
+		. *= 1 + STRONG_STANCE_DMG_BONUS
+	else if(istype(rmb_intent, /datum/rmb_intent/weak))
+		. *= WEAK_STANCE_DMG_MULT
 
 /mob/living/simple_animal/proc/get_melee_damage_type()
 	var/datum/intent/simple/attack_intent = a_intent

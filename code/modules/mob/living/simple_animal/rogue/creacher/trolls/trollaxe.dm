@@ -27,6 +27,10 @@
 	var/datum/action/cooldown/spell/telegraphed_strike/mob_ability/minotaur_sweep/axe/swipe = new(src)
 	swipe.Grant(src)
 
+/mob/living/simple_animal/hostile/retaliate/rogue/troll/axe/notorious
+	health = TROLL_NOTORIOUS_HEALTH
+	maxHealth = TROLL_NOTORIOUS_HEALTH
+
 /datum/intent/simple/troll_axe
 	name = "cut"
 	icon_state = "incut"
