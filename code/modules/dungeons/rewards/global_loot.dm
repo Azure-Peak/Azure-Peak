@@ -87,6 +87,7 @@ GLOBAL_LIST_INIT(dungeon_global_gear, list(
 	/obj/item/rogueweapon/flail/sflail/artifact = 1,
 	/obj/item/clothing/gloves/roguetown/chain/contraption/voltic/artifact = 1,
 	/datum/dungeon_loot_batch/magic_ring = 10,
+	/datum/dungeon_loot_batch/combat_enchantments = 5,
 ))
 
 GLOBAL_LIST_INIT(dungeon_bonus_loot, list(
@@ -167,6 +168,22 @@ GLOBAL_LIST_INIT(dungeon_bonus_loot, list(
 	allow_repeats = TRUE
 	loot = list(
 		/obj/item/enchantmentscroll/dungeon/dendor = 1,
+	)
+
+/datum/dungeon_loot_batch/combat_enchantments
+	amount = DUNGEON_COMBAT_ENCHANTMENT_BATCH
+	loot = list(
+		/obj/item/enchantmentscroll/greater/lifesteal = DUNGEON_GREATER_ENCHANTMENT_WEIGHT,
+		/obj/item/enchantmentscroll/greater/lightning = DUNGEON_GREATER_ENCHANTMENT_WEIGHT,
+		/obj/item/enchantmentscroll/greater/frostveil = DUNGEON_GREATER_ENCHANTMENT_WEIGHT,
+		/obj/item/enchantmentscroll/greater/phoenixguard = DUNGEON_GREATER_ENCHANTMENT_WEIGHT,
+		/obj/item/enchantmentscroll/greater/woundclosing = DUNGEON_GREATER_ENCHANTMENT_WEIGHT,
+		/obj/item/enchantmentscroll/greater/returningweapon = DUNGEON_GREATER_ENCHANTMENT_WEIGHT,
+		/obj/item/enchantmentscroll/greater/archery = DUNGEON_GREATER_ENCHANTMENT_WEIGHT,
+		/obj/item/enchantmentscroll/mythic/infernalflame = DUNGEON_MYTHIC_ENCHANTMENT_WEIGHT,
+		/obj/item/enchantmentscroll/mythic/freeze = DUNGEON_MYTHIC_ENCHANTMENT_WEIGHT,
+		/obj/item/enchantmentscroll/mythic/rewind = DUNGEON_MYTHIC_ENCHANTMENT_WEIGHT,
+		/obj/item/enchantmentscroll/mythic/briars = DUNGEON_MYTHIC_ENCHANTMENT_WEIGHT,
 	)
 
 /datum/dungeon_loot_batch/reiver_slurbows
