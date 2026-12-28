@@ -77,6 +77,10 @@
 	if(!reagents || !reagents.total_volume)
 		to_chat(user, span_warning("[src] is empty!"))
 		return
+	// shut u down early if it's closed
+	if(src.closed)
+		to_chat(user, span_warning("[src] is closed!"))
+		return FALSE
 	if(user.used_intent.type == INTENT_SPLASH)
 		var/R
 		if(istype(M, /mob/living/simple_animal/hostile/retaliate/rogue/ooze_blob/pure_form))
@@ -154,19 +158,25 @@
 				if(they_closed)
 					to_chat(user, span_warning("[src] and [target] are corked!"))
 					nodup = TRUE
+					return FALSE
 				else
 					to_chat(user, span_warning("[src] I'm trying to pour from is corked!"))
+					return FALSE
 			if(they_closed && !nodup)
-				to_chat(user, span_warning("[src] I'm trying to fill up is corked!"))
+				to_chat(user, span_warning("[target] I'm trying to fill up is corked!"))
+				return FALSE
 		if(INTENT_FILL)
-			if(closed)
+			if(src.closed)
 				if(they_closed)
 					to_chat(user, span_warning("[src] and [target] are corked!"))
 					nodup = TRUE
+					return FALSE
 				else
 					to_chat(user, span_warning("[src] I'm trying to fill up is corked!"))
+					return FALSE
 			if(they_closed && !nodup)
-				to_chat(user, span_warning("[src] I'm trying to pour from is corked!"))
+				to_chat(user, span_warning("[target] I'm trying to pour from is corked!"))
+				return FALSE
 		if(INTENT_SPLASH)
 			if(closed)
 				if(!user.mob_timers["splashclosed_notif"] || (world.time > (user.mob_timers["splashclosed_notif"] + 0.3 SECONDS)))
