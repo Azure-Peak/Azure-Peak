@@ -147,7 +147,7 @@
 	icon = 'icons/roguetown/mob/monster/crow.dmi'
 	icon_state = "crow"
 	name = "scrying zad"
-	duration = ZAD_VOYEUR_DURATION
+	duration = ZAD_VOYEUR_DURATION + ZAD_VOYEUR_DOAFTER
 	pixel_y = 20
 
 /obj/effect/temp_visual/zad_tracked/zad_scry_marker/Initialize(mapload)

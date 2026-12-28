@@ -634,7 +634,7 @@
 		Bathmaster's Zadcote may scry through the bonded zad on a Zadcage. Scrying
 		is free, but a Zadcote can only scry once every
 		[DisplayTimeText(ZAD_VOYEUR_COOLDOWN)]. The Zadcage holder is warned that the
-		zad is being used. The zadcage will caws and an outlined zad will appears above the holder of the cage. The cage will also glows blue while the scrying is active. The view
+		zad is being used. The zadcage will caw and an outlined zad will appear above the holder of the cage. The cage will also glow blue while the scrying is active. The view
 		lasts [DisplayTimeText(ZAD_VOYEUR_DURATION)]. The Steward and Crown have no scrying
 		access through Zadcotes. They must rely on the Court Mage's scrying.</p>
 

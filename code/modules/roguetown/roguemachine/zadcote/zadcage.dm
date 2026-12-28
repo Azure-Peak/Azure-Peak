@@ -32,6 +32,7 @@ GLOBAL_LIST_EMPTY(cagent_zadcages)
 	STOP_PROCESSING(SSroguemachine, src)
 	if(voyeur_screye)
 		finish_voyeur()
+	end_voyeur_visuals()
 	var/datum/zadlink/link = resolve_link()
 	if(link)
 		link.cage_ref = null
