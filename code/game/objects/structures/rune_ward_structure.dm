@@ -14,6 +14,7 @@
 	max_integrity = 300
 
 	var/datum/weakref/owner_ref
+	var/datum/weakref/caster_ref
 	var/datum/weakref/spell_ref
 	var/owner_name = "unknown"
 	var/owner_ckey = "unknown"
@@ -66,6 +67,7 @@
 
 /obj/structure/rune_ward/Destroy()
 	owner_ref = null
+	caster_ref = null
 	spell_ref = null
 	return ..()
 
@@ -115,6 +117,10 @@
 	name = "force rune"
 	icon_state = RUNE_WARD_ICON_DAMAGE
 	var/rune_damage = SPELL_DMG(80)
+	var/rune_pen = PEN_HEAVY
+
+/obj/structure/rune_ward/damage/battle
+	rune_pen = PEN_MEDIUM
 
 /obj/structure/rune_ward/damage/rune_effect(mob/living/L)
 	to_chat(L, span_danger("<B>Arcyne blades erupt from the rune!</B>"))
@@ -122,10 +128,10 @@
 	playsound(src, pick('sound/combat/hits/bladed/genstab (1).ogg', 'sound/combat/hits/bladed/genstab (2).ogg', 'sound/combat/hits/bladed/genstab (3).ogg'), 80, TRUE)
 	new /obj/effect/temp_visual/blade_burst(get_turf(src))
 	L.apply_slowdown(7 SECONDS)
-	var/mob/living/carbon/human/owner = owner_ref?.resolve()
-	if(ishuman(owner) && ishuman(L))
-		arcyne_strike(owner, L, null, rune_damage, aim_zone, \
-			BCLASS_STAB, armor_penetration = PEN_HEAVY, spell_name = "Force Rune", \
+	if(ishuman(L))
+		var/mob/living/caster = caster_ref?.resolve() || owner_ref?.resolve() || L
+		arcyne_strike(caster, L, null, rune_damage, aim_zone, \
+			BCLASS_STAB, armor_penetration = rune_pen, spell_name = "Force Rune", \
 			damage_type = BRUTE, skip_animation = TRUE, spell_aim = TRUE, SPELL_STRIKE_SCALING)
 	else
 		L.adjustBruteLoss(SPELL_DMG_VS(L, rune_damage))
