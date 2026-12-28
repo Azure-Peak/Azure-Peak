@@ -112,14 +112,19 @@ GLOBAL_LIST_INIT(dungeon_room_chests, list(
 		return
 	var/list/free_turfs = list()
 	for(var/turf/tile as anything in room_turfs[spot])
-		if(!tile.is_blocked_turf())
+		if(!tile.is_blocked_turf() && can_claim_spawn_turf(tile))
 			free_turfs += tile
 	if(!length(free_turfs))
-		free_turfs += get_turf(spot)
+		var/turf/spot_turf = get_turf(spot)
+		if(!can_claim_spawn_turf(spot_turf))
+			return
+		free_turfs += spot_turf
 	var/on_side2 = occupier2 && is_room_on_side2(spot)
 	var/datum/dungeon_faction/holder = on_side2 ? occupier2 : occupier
-	for(var/mob_type in compose_threat_picks(holder.get_guard_types(), budget, DUNGEON_ROOM_MAX_GUARDS))
-		spawn_queue += new /datum/dungeon_spawn_order(mob_type, pick(free_turfs), null, on_side2)
+	for(var/mob_type in compose_threat_picks(holder.get_guard_types(), budget, min(DUNGEON_ROOM_MAX_GUARDS, length(free_turfs))))
+		var/turf/spawn_turf = pick_n_take(free_turfs)
+		claimed_spawn_turfs += spawn_turf
+		spawn_queue += new /datum/dungeon_spawn_order(mob_type, spawn_turf, null, on_side2)
 
 /datum/dungeon/proc/is_room_on_side2(obj/effect/landmark/dungeon_stash/spot)
 	var/closest = INFINITY

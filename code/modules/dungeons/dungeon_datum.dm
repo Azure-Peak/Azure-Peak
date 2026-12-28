@@ -55,6 +55,7 @@
 	var/clear_count = 0
 	var/datum/dungeon_challenge/challenge
 	var/list/spawned_refs = list()
+	var/list/claimed_spawn_turfs = list()
 	var/list/mapped_mobs = list()
 	var/list/fixtures = list()
 	var/list/mapped_loot = list()
@@ -223,6 +224,7 @@
 	var/boss_type2 = boss_spawn2 ? occupier2?.pick_boss_type() : null
 	if(boss_type2)
 		register_boss(spawn_dungeon_mob(boss_type2, boss_spawn2, TRUE))
+	claimed_spawn_turfs.Cut()
 	queue_guards()
 	queue_room_guards()
 	queue_mapped_mobs()
@@ -263,12 +265,25 @@
 		carried[carry_key] = min(funds - spent, budget)
 
 /datum/dungeon/proc/queue_group(list/candidates, budget, max_mobs, atom/spawn_point, on_side2 = FALSE)
-	var/list/picks = compose_threat_picks(candidates, budget, max_mobs)
-	var/list/spawn_turfs = get_group_turfs(spawn_point)
 	. = 0
+	var/list/spawn_turfs = list()
+	for(var/turf/tile as anything in get_group_turfs(spawn_point))
+		if(can_claim_spawn_turf(tile))
+			spawn_turfs += tile
+	if(!length(spawn_turfs))
+		return
+	var/list/picks = compose_threat_picks(candidates, budget, min(max_mobs, length(spawn_turfs)))
 	for(var/i in 1 to length(picks))
 		. += max(initial_threat_point(picks[i]), 1)
-		spawn_queue += new /datum/dungeon_spawn_order(picks[i], spawn_turfs[(i - 1) % length(spawn_turfs) + 1], null, on_side2)
+		claimed_spawn_turfs += spawn_turfs[i]
+		spawn_queue += new /datum/dungeon_spawn_order(picks[i], spawn_turfs[i], null, on_side2)
+
+/datum/dungeon/proc/can_claim_spawn_turf(turf/tile)
+	if(tile in claimed_spawn_turfs)
+		return FALSE
+	for(var/obj/structure/ladder/ladder in range(DUNGEON_LADDER_CLEARANCE, tile))
+		return FALSE
+	return TRUE
 
 /datum/dungeon/proc/start_spawning()
 	if(spawn_timer || !length(spawn_queue))

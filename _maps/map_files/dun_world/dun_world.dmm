@@ -51319,6 +51319,7 @@
 	dir = 10;
 	icon_state = "cobbleedge-w"
 	},
+/obj/effect/landmark/dungeon_guard/mook,
 /turf/open/floor/rogue/woodturned/nosmooth,
 /area/rogue/outdoors/mountains/skeletonfort)
 "iNb" = (
@@ -100534,7 +100535,6 @@
 /area/rogue/under/cave/scarymaze)
 "qYj" = (
 /obj/effect/landmark/dungeon_stash,
-/obj/effect/landmark/dungeon_guard/mook,
 /turf/open/floor/rogue/cobble,
 /area/rogue/indoors/shelter/bog/skeletonfort)
 "qYn" = (
@@ -491931,7 +491931,7 @@ qna
 nJT
 xFC
 smA
-azU
+lgh
 azU
 azU
 azU
@@ -498270,7 +498270,7 @@ azU
 krG
 krG
 krG
-krG
+sAT
 mZY
 xFC
 nJT
