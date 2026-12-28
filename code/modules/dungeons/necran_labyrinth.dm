@@ -29,6 +29,9 @@
 	boss_types = list(
 		/mob/living/carbon/human/species/human/northern/deranged_knight/matthios = 1,
 	)
+	extra_boss_types = list(
+		/mob/living/carbon/human/species/human/northern/highwayman/road_knight = 1,
+	)
 	guard_types = list(
 		/mob/living/carbon/human/species/human/northern/highwayman/dk_goon = 3,
 		/mob/living/carbon/human/species/human/northern/bog_deserters/better_gear/ambush = 2,

@@ -99,6 +99,9 @@
 /datum/dungeon_faction/zizites
 	name = "Zizite cultists"
 	faction_id = QUEST_FACTION_ZIZITE_CULT
+	extra_boss_types = list(
+		/mob/living/carbon/human/species/skeleton/unstrippable_npc/zizo = 1,
+	)
 	boss_guard_types = list(
 		/mob/living/carbon/human/species/skeleton/npc/hard = 2,
 		/mob/living/carbon/human/species/skeleton/npc/archer = 1,
@@ -281,6 +284,10 @@
 /datum/dungeon_faction/graggarites
 	name = "Graggarite cultists"
 	faction_id = QUEST_FACTION_GRAGGARITE_CULT
+	extra_boss_types = list(
+		/mob/living/carbon/human/species/orc/npc/warlord/graggarite = 1,
+		/mob/living/carbon/human/species/orc/npc/juggernaut/graggarite = 1,
+	)
 	mook_types = list(
 		/mob/living/carbon/human/species/goblin/npc/ambush/cave = 3,
 		/mob/living/carbon/human/species/goblin/npc/ambush = 2,
@@ -306,6 +313,7 @@
 		/mob/living/carbon/human/species/orc/npc/warlord = 1,
 		/mob/living/carbon/human/species/orc/npc/juggernaut = 1,
 	)
+	extra_boss_types = list()
 	elite_types = list(
 		/mob/living/carbon/human/species/goblin/npc/large = 2,
 		/mob/living/carbon/human/species/human/northern/highwayman/road_knight = 1,
