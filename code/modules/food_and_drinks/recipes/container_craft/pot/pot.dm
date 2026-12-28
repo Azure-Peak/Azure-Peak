@@ -79,12 +79,6 @@
 	wildcard_requirements = list(/obj/item/reagent_containers/food/snacks/rogue/bookbread_slice = 1)
 	created_reagent = /datum/reagent/consumable/soup/porridge/thick
 
-/datum/container_craft/cooking/allspice
-	name = "Allspice"
-	wildcard_requirements = list(/obj/item/reagent_containers/food/snacks/allspice = 1)
-	created_reagent = /datum/reagent/allspice
-	crafting_time = 180 SECONDS
-
 /datum/container_craft/cooking/breadpudding_rbread_half
 	name = "Berried Porridge-pudding"
 	wildcard_requirements = list(/obj/item/reagent_containers/food/snacks/rogue/rbread_half = 1)

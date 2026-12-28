@@ -579,6 +579,10 @@ GLOBAL_LIST_INIT(food_preserving_locs, typecacheof(list(
 		..() // -> item/attackby()
 		return 0
 
+	if(istype(W, /obj/item/reagent_containers/food/snacks/allspice))
+		season_with_allspice(W, user)
+		return TRUE
+
 /*	if(istype(W, /obj/item/reagent_containers/food/snacks))
 		var/obj/item/reagent_containers/food/snacks/S = W
 		if(custom_food_type && ispath(custom_food_type))
@@ -607,6 +611,25 @@ GLOBAL_LIST_INIT(food_preserving_locs, typecacheof(list(
 		else if(slice(W, user))
 			return 1*/
 	..()
+
+/obj/item/reagent_containers/food/snacks/proc/season_with_allspice(obj/item/reagent_containers/food/snacks/allspice/spice, mob/user)
+	if(eat_effect == /datum/status_effect/buff/greatmealbuff)
+		to_chat(user, span_warning("[src] is already a great meal."))
+		return FALSE
+	if(eat_effect != /datum/status_effect/buff/mealbuff)
+		to_chat(user, span_warning("Allspice only improves a good meal."))
+		return FALSE
+	if(!do_after(user, 2 SECONDS, target = src))
+		return FALSE
+	if(QDELETED(spice) || eat_effect != /datum/status_effect/buff/mealbuff)
+		return FALSE
+	eat_effect = /datum/status_effect/buff/greatmealbuff
+	slice_path = null
+	spice.reagents?.trans_to(src, spice.reagents.total_volume, transfered_by = user)
+	user.visible_message(span_notice("[user] seasons [src] with allspice."), span_notice("I season [src] with allspice."))
+	qdel(spice)
+	return TRUE
+
 //Called when you finish tablecrafting a snack.
 /obj/item/reagent_containers/food/snacks/CheckParts(list/parts_list, datum/crafting_recipe/food/R)
 	..()

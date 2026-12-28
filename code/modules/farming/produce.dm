@@ -544,9 +544,13 @@
 	desc = "A blend of spices that can liven up even the dreariest broths."
 	icon = 'icons/roguetown/items/produce.dmi'
 	icon_state = "spice_good"
-	tastes = list("fragrant spices" = 1, "a pleasantly complex aroma" = 1) //Very low nutritional content, but can be applied to add a very solid moodboost to broths. Futurecoders could add it to meals, later, too.
+	tastes = list("fragrant spices" = 1, "a pleasantly complex aroma" = 1)
 	list_reagents = list(/datum/reagent/consumable/allspice = 1)
-	grind_results = list(/datum/reagent/consumable/allspice = 1)
+	grind_results = list(/datum/reagent/consumable/allspice = 10)
+
+/obj/item/reagent_containers/food/snacks/allspice/get_mechanics_examine(mob/user)
+	. = ..()
+	. += span_info("Use it on a dish that gives Good Meal to make it give Great Meal instead. A seasoned dish can't be sliced.")
 
 /obj/item/reagent_containers/food/snacks/grown/vegetable/turnip
 	dish_type = DISH_VEGETABLE
