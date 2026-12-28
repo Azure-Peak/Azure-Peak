@@ -4,8 +4,8 @@
 	button_icon = 'icons/mob/actions/mage_allowardry.dmi'
 	name = "Battle Ward"
 	desc = "Channel arcyne energy to inscribe a single rune ward on a targeted tile. The rune visibly takes shape before it arms, and lasts for one minute before fading. \
-	Battle Wards are indiscriminate unlike permanent Rune Wards, and will hit the caster and their allies. They can be circumvented by jumping or flying over them, or destroyed with a few solid hits. The type of rune placed depends on your current ward mode.\n\
-	Use the Alt Mode keybind to cycle between Stun, Fire, Chill, and Damage."
+	Battle Wards only spare their caster unlike permanent rune wards, and will hit your allies. They can be circumvented by jumping or flying over them, or destroyed with a few solid hits. The type of rune placed depends on your current ward mode.\n\
+	Use the Alt Mode keybind to cycle between Stun, Fire, Chill, and Damage. Aims at the same limb you do when you place it."
 	button_icon_state = "battle_ward"
 	sound = 'sound/magic/charging.ogg'
 	spell_color = GLOW_COLOR_WARD
