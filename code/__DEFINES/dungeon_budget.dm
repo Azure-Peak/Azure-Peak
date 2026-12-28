@@ -217,7 +217,6 @@
 #define MANOR_CLEAR_VALUE 350
 
 // Old Temple of the Ten
-#define OLD_TEMPLE_THREAT_BANDS 4
 #define OLD_TEMPLE_BOSS_GUARDS list(0, 2, 3, 4)
 #define OLD_TEMPLE_STASH_ROOMS 4
 #define OLD_TEMPLE_STASH_ROOM_LOOT 100

@@ -293,6 +293,16 @@
 		/obj/item/rogueweapon/mace/maul/grand/artifact = 1,
 	)
 
+/datum/dungeon_faction/graggarites/orc_led
+	boss_types = list(
+		/mob/living/carbon/human/species/orc/npc/warlord = 1,
+		/mob/living/carbon/human/species/orc/npc/juggernaut = 1,
+	)
+	elite_types = list(
+		/mob/living/carbon/human/species/goblin/npc/large = 2,
+		/mob/living/carbon/human/species/human/northern/highwayman/road_knight = 1,
+	)
+
 /datum/dungeon_faction/highwaymen
 	name = "highwaymen"
 	faction_id = QUEST_FACTION_HIGHWAYMAN

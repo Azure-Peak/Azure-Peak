@@ -17,8 +17,8 @@
 		/datum/map_template/dungeon_layout/underground_goblin_camp = 1,
 	)
 	occupying_factions = list(
-		/datum/dungeon_faction/graggarites = 40,
-		/datum/dungeon_faction/goblin_fort/hell_goblins = 20,
+		/datum/dungeon_faction/graggarites/orc_led = 40,
+		/datum/dungeon_faction/goblin_fort/hell_goblins/goblin_led = 20,
 		/datum/dungeon_faction/orc_stronghold/orcs = 20,
 		/datum/dungeon_faction/orc_stronghold/gronn = 20,
 	)

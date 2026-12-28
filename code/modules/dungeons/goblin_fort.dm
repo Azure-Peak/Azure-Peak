@@ -45,3 +45,12 @@
 		/obj/item/quiver/sling/artifact = 1,
 		/obj/item/dmusicbox = 1,
 	)
+
+/datum/dungeon_faction/goblin_fort/hell_goblins/goblin_led
+	boss_types = list(
+		/mob/living/carbon/human/species/goblin/npc/large/hell = 1,
+	)
+	elite_types = list(
+		/mob/living/carbon/human/species/goblin/npc/large/hell = 3,
+		/mob/living/simple_animal/hostile/retaliate/rogue/minotaur = 1,
+	)
