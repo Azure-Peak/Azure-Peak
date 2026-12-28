@@ -2055,7 +2055,7 @@
 	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
 
 /obj/item/rogueweapon/sword/sabre/tribute
-	name = "'Tribute' sabre"
+	name = "'Tribute'"
 	desc = "A sabre that has been crafted and refined with unmatched care; a testament to the skill and dedication of its maker. \
 	The word <i>'Tribute'</i> is inscribed along the fuller of the blade. The inscription itself written in a flowing, elegant script. \
 	<br><br> \
