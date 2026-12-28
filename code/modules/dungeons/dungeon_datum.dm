@@ -31,6 +31,7 @@
 	var/list/boss_guards = list()
 	var/list/ghost_boss_guards = list()
 	var/list/extra_bosses = DUNGEON_EXTRA_BOSSES
+	var/horde_boss_fight = FALSE
 	var/fight_scale = 0
 	var/challenge_beaten = FALSE
 	var/guard_spot_budget = DUNGEON_GUARD_SPOT_BUDGET

@@ -7,6 +7,7 @@
 	artifact_rolls = NECRAN_LABYRINTH_ARTIFACT_ROLLS
 	global_gear_chance = NECRAN_LABYRINTH_GLOBAL_GEAR_CHANCE
 	boss_guards = NECRAN_LABYRINTH_BOSS_GUARDS
+	horde_boss_fight = TRUE
 	ghost_boss_guards = NECRAN_LABYRINTH_GHOST_BOSS_GUARDS
 	extra_bosses = NECRAN_LABYRINTH_EXTRA_BOSSES
 	lever_rooms = NECRAN_LABYRINTH_LEVER_ROOMS

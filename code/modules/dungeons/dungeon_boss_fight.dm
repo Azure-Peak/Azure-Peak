@@ -136,10 +136,14 @@
 			boss_spots += spot
 		else
 			guard_spots += spot
-	if(length(extra_bosses))
-		spawn_boss_fighters(boss_spots, extra_bosses[rung], TRUE)
-	if(length(guard_counts))
-		spawn_boss_fighters(guard_spots, guard_counts[rung])
+	var/extra_count = length(extra_bosses) ? extra_bosses[rung] : 0
+	var/guard_count = length(guard_counts) ? guard_counts[rung] : 0
+	if(extra_count)
+		spawn_boss_fighters(boss_spots, extra_count, TRUE)
+		guard_count = max(guard_count - extra_count, 0)
+		if(!horde_boss_fight)
+			guard_count = min(guard_count, max(fight_scale - length(living_bosses), 0))
+	spawn_boss_fighters(guard_spots, guard_count)
 
 /datum/dungeon/proc/spawn_boss_fighters(list/spots, count, are_bosses = FALSE)
 	if(!length(spots) && !are_bosses)

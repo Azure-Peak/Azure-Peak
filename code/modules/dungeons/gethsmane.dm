@@ -5,6 +5,7 @@
 	area_types = list(/area/rogue/under/cave/dungeon1/gethsmane)
 	clear_value = GETHSMANE_CLEAR_VALUE
 	boss_guards = GETHSMANE_BOSS_GUARDS
+	horde_boss_fight = TRUE
 	ghost_boss_guards = GETHSMANE_GHOST_BOSS_GUARDS
 	lever_rooms = GETHSMANE_LEVER_ROOMS
 	lever_room_loot = GETHSMANE_LEVER_ROOM_LOOT

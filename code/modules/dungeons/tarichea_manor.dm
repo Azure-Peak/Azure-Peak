@@ -6,6 +6,7 @@
 	guard_spot_budget = TARICHEA_MANOR_GUARD_SPOT_BUDGET
 	clear_value = TARICHEA_MANOR_CLEAR_VALUE
 	boss_guards = TARICHEA_MANOR_BOSS_GUARDS
+	horde_boss_fight = TRUE
 	ghost_boss_guards = TARICHEA_MANOR_GHOST_BOSS_GUARDS
 	lever_rooms = TARICHEA_MANOR_LEVER_ROOMS
 	lever_room_loot = TARICHEA_MANOR_LEVER_ROOM_LOOT

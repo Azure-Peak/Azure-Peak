@@ -5,6 +5,7 @@
 	clear_value_max = ORC_ARENA_CLEAR_VALUE_MAX
 	threat_bands_cleared = ORC_ARENA_THREAT_BANDS
 	boss_guards = ORC_ARENA_BOSS_GUARDS
+	horde_boss_fight = TRUE
 	stash_rooms = ORC_ARENA_STASH_ROOMS
 	stash_room_loot = ORC_ARENA_STASH_ROOM_LOOT
 	stash_room_guards = ORC_ARENA_STASH_ROOM_GUARDS
