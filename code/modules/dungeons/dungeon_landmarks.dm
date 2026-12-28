@@ -5,6 +5,7 @@
 
 /obj/effect/landmark/dungeon_boss/faction2
 	name = "dungeon boss (faction 2)"
+	icon_state = "boss2"
 	color = "#ff8080"
 
 /// Dungeon stash is a room with extra guards and loot, designed to replace the old loot spawner system and encourage people to "full clear" a dungeon, alongside the lever room.
@@ -50,12 +51,13 @@
 
 /obj/effect/landmark/dungeon_guard/faction2
 	name = "dungeon guard (faction 2)"
+	icon_state = "guard2"
 	color = "#ff8080"
 	faction2 = TRUE
 
 /obj/effect/landmark/dungeon_guard/faction2/ranged
 	name = "dungeon ranged guard (faction 2)"
-	icon_state = "rguard"
+	icon_state = "rguard2"
 	ranged = TRUE
 
 /obj/effect/landmark/dungeon_guard/faction2/mook
@@ -65,7 +67,7 @@
 
 /obj/effect/landmark/dungeon_guard/faction2/mook/ranged
 	name = "dungeon ranged mook (faction 2)"
-	icon_state = "rguard"
+	icon_state = "rguard2"
 	ranged = TRUE
 
 /obj/effect/landmark/dungeon_guard/faction2/elite
@@ -75,7 +77,7 @@
 
 /obj/effect/landmark/dungeon_guard/faction2/elite/ranged
 	name = "dungeon ranged elite (faction 2)"
-	icon_state = "rguard"
+	icon_state = "rguard2"
 	ranged = TRUE
 
 /obj/effect/landmark/dungeon_guard/boss_fight
@@ -89,12 +91,13 @@
 
 /obj/effect/landmark/dungeon_guard/boss_fight/faction2
 	name = "boss fight guard (faction 2)"
+	icon_state = "guard2"
 	color = "#ff8080"
 	faction2 = TRUE
 
 /obj/effect/landmark/dungeon_guard/boss_fight/faction2/ranged
 	name = "boss fight ranged guard (faction 2)"
-	icon_state = "rguard"
+	icon_state = "rguard2"
 	ranged = TRUE
 
 /obj/effect/landmark/dungeon_guard/boss_fight/extra_boss
