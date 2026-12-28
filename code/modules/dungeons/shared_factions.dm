@@ -303,6 +303,40 @@
 		/mob/living/carbon/human/species/human/northern/highwayman/road_knight = 1,
 	)
 
+/datum/dungeon_faction/gnolls
+	name = "gnolls"
+	faction_id = QUEST_FACTION_GNOLL
+	boss_guard_types = list(
+		/mob/living/carbon/human/species/gnoll/notorious = 1,
+		/mob/living/carbon/human/species/gnoll/notorious/impure = 3,
+		/mob/living/carbon/human/species/hobgoblin/npc/ambush = 1,
+		/mob/living/carbon/human/species/goblin/npc/ambush = 2,
+		/mob/living/carbon/human/species/goblin/npc/archer = 2,
+	)
+	guard_types = list(
+		/mob/living/carbon/human/species/gnoll/notorious = 2,
+		/mob/living/carbon/human/species/gnoll/notorious/impure = 3,
+		/mob/living/carbon/human/species/hobgoblin/npc/ambush = 1,
+		/mob/living/carbon/human/species/goblin/npc/ambush = 2,
+		/mob/living/carbon/human/species/goblin/npc/archer = 2,
+	)
+	mook_types = list(
+		/mob/living/carbon/human/species/gnoll/notorious/impure = 1,
+		/mob/living/carbon/human/species/goblin/npc/ambush = 3,
+		/mob/living/carbon/human/species/goblin/npc/archer = 2,
+		/mob/living/carbon/human/species/goblin/npc/slinger = 1,
+		/mob/living/carbon/human/species/hobgoblin/npc/ambush = 1,
+	)
+	elite_types = list(
+		/mob/living/carbon/human/species/gnoll/notorious = 1,
+	)
+	completion_pool = list(
+		/obj/item/rogueweapon/stoneaxe/battle/artifact = 1,
+		/obj/item/rogueweapon/greataxe/steel/doublehead/artifact = 1,
+		/obj/item/rogueweapon/mace/goden/steel/artifact = 1,
+		/obj/item/rogueweapon/mace/maul/grand/artifact = 1,
+	)
+
 /datum/dungeon_faction/highwaymen
 	name = "highwaymen"
 	faction_id = QUEST_FACTION_HIGHWAYMAN

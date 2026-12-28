@@ -17,7 +17,7 @@
 		/datum/dungeon_faction/orc_stronghold/orcs = 40,
 		/datum/dungeon_faction/orc_stronghold/gronn = 20,
 		/datum/dungeon_faction/graggarites = 25,
-		/datum/dungeon_faction/goblin_fort/hell_goblins = 15,
+		/datum/dungeon_faction/gnolls = 15,
 	)
 
 /datum/map_template/dungeon_layout/orc_arena
