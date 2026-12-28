@@ -7,6 +7,7 @@
 	)
 	guard_spot_budget = SKELETON_FORT_GUARD_SPOT_BUDGET
 	mook_spot_budget = SKELETON_FORT_MOOK_SPOT_BUDGET
+	threat_bands_cleared = SKELETON_FORT_THREAT_BANDS
 	clear_value = SKELETON_FORT_CLEAR_VALUE
 	stash_rooms = SKELETON_FORT_STASH_ROOMS
 	stash_room_loot = SKELETON_FORT_STASH_ROOM_LOOT

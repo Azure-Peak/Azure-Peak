@@ -2,6 +2,7 @@
 	name = "Goblin Fortress"
 	threat_region = THREAT_REGION_MOUNT_DECAP
 	area_types = list(/area/rogue/under/cave/goblinfort)
+	threat_bands_cleared = GOBLIN_FORT_THREAT_BANDS
 	clear_value = GOBLIN_FORT_CLEAR_VALUE
 	boss_guards = GOBLIN_FORT_BOSS_GUARDS
 	stash_rooms = GOBLIN_FORT_STASH_ROOMS

@@ -5,6 +5,7 @@
 		/area/rogue/indoors/shelter/bog/bogmanfort,
 		/area/rogue/outdoors/mountains/bogmanfort,
 	)
+	threat_bands_cleared = BOG_MAN_FORT_THREAT_BANDS
 	clear_value = BOG_MAN_FORT_CLEAR_VALUE
 	boss_guards = BOG_MAN_FORT_BOSS_GUARDS
 	ghost_boss_guards = BOG_MAN_FORT_GHOST_BOSS_GUARDS

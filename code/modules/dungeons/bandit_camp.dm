@@ -6,6 +6,7 @@
 		/area/rogue/indoors/shelter/mountains/decap/banditcamp,
 		/area/rogue/under/cave/minotaurcave,
 	)
+	threat_bands_cleared = BANDIT_CAMP_THREAT_BANDS
 	clear_value = BANDIT_CAMP_CLEAR_VALUE
 	boss_guards = BANDIT_CAMP_BOSS_GUARDS
 	stash_rooms = BANDIT_CAMP_STASH_ROOMS

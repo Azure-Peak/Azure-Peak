@@ -1,6 +1,7 @@
 /datum/dungeon/dwarven_workshop
 	name = "Ancient Dwarven Workshop"
 	area_types = list(/area/rogue/under/cave/dwarven_workshop)
+	threat_bands_cleared = DWARVEN_WORKSHOP_THREAT_BANDS
 	clear_value = DWARVEN_WORKSHOP_CLEAR_VALUE_MIN
 	clear_value_max = DWARVEN_WORKSHOP_CLEAR_VALUE_MAX
 	boss_guards = DWARVEN_WORKSHOP_BOSS_GUARDS

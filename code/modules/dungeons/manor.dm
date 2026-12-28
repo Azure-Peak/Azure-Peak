@@ -3,6 +3,7 @@
 	threat_region = THREAT_REGION_AZUREAN_COAST
 	area_types = list(/area/rogue/under/cave/dukecourt)
 	guard_spot_budget = MANOR_GUARD_SPOT_BUDGET
+	threat_bands_cleared = MANOR_THREAT_BANDS
 	clear_value = MANOR_CLEAR_VALUE
 	boss_guards = MANOR_BOSS_GUARDS
 	stash_rooms = MANOR_STASH_ROOMS
