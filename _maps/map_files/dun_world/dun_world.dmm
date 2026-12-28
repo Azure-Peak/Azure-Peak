@@ -23132,6 +23132,17 @@
 /obj/machinery/anvil/crafted,
 /turf/open/floor/rogue/cobblerock,
 /area/rogue/under/cave/mazedungeon)
+"dTE" = (
+/obj/structure/noose/gallows{
+	pixel_x = -6;
+	pixel_y = -2
+	},
+/obj/item/chair/stool/bar/rogue{
+	pixel_x = 15;
+	pixel_y = 5
+	},
+/turf/open/floor/rogue/ruinedwood/turned,
+/area/rogue/indoors/shelter/woods)
 "dTG" = (
 /obj/structure/fluff/railing/border/north,
 /turf/open/floor/rogue/grassyel,
@@ -32088,6 +32099,10 @@
 "fqY" = (
 /turf/open/water/swamp/deep,
 /area/rogue/under/underdark/south)
+"fre" = (
+/obj/structure/fluff/railing/wood,
+/turf/open/floor/rogue/ruinedwood/turned,
+/area/rogue/indoors/shelter/woods)
 "frg" = (
 /obj/structure/fluff/statue/myth,
 /turf/open/floor/rogue/blocks,
@@ -38032,6 +38047,10 @@
 /obj/item/clothing/head/roguetown/helmet/heavy/knight/old,
 /turf/open/floor/rogue/tile,
 /area/rogue/under/town/basement/keep)
+"grE" = (
+/obj/structure/fluff/railing/border/west,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/outdoors/woods/southeast)
 "grF" = (
 /obj/structure/bed/rogue/shit,
 /obj/item/rogueweapon/surgery/retractor/improv,
@@ -101668,16 +101687,9 @@
 /area/rogue/indoors/inq/chapel)
 "qPn" = (
 /obj/structure/fluff/railing/wood,
-/obj/structure/noose/gallows{
-	pixel_x = 2;
-	pixel_y = 16
-	},
-/obj/item/chair/stool/bar/rogue{
-	pixel_x = 15;
-	pixel_y = 5
-	},
+/obj/machinery/light/rogue/torchholder/l,
 /turf/open/floor/rogue/ruinedwood/turned,
-/area/rogue/outdoors/woods/southeast)
+/area/rogue/indoors/shelter/woods)
 "qPp" = (
 /obj/structure/table/wood/poor,
 /obj/item/candle/skull{
@@ -108077,16 +108089,9 @@
 /area/rogue/indoors/town/magician)
 "rRX" = (
 /obj/structure/fluff/railing/wood,
-/obj/structure/noose/gallows{
-	pixel_x = 2;
-	pixel_y = 16
-	},
-/obj/item/chair/stool/bar/rogue{
-	pixel_x = 9;
-	pixel_y = 15
-	},
+/obj/machinery/light/rogue/torchholder/r,
 /turf/open/floor/rogue/ruinedwood/turned,
-/area/rogue/outdoors/woods/southeast)
+/area/rogue/indoors/shelter/woods)
 "rRY" = (
 /obj/structure/bars,
 /turf/open/floor/rogue/churchbrick{
@@ -346295,9 +346300,9 @@ hJk
 hJk
 hJk
 xYb
-xYb
 iHE
 rhI
+hCA
 hCA
 wVe
 ebU
@@ -346747,10 +346752,10 @@ hJk
 hJk
 xRY
 jhf
-xYb
 apd
 cKM
-vTt
+gnI
+apU
 oDU
 ebU
 ebU
@@ -347199,9 +347204,9 @@ hJk
 hJk
 xRY
 xRY
-xYb
 apd
 gxh
+dTE
 qPn
 oDU
 ebU
@@ -347651,10 +347656,10 @@ hJk
 xRY
 xRY
 xRY
-xRY
-apd
+fpz
 gxh
-qTn
+qjY
+fre
 oDU
 ebU
 ebU
@@ -348103,10 +348108,10 @@ hJk
 xRY
 xRY
 xRY
-xRY
-apd
+fpz
 gxh
-qPn
+dTE
+fre
 oDU
 xgc
 ebU
@@ -348555,10 +348560,10 @@ jYX
 xRY
 xRY
 xRY
-xRY
-apd
+fpz
 gxh
-qTn
+qjY
+fre
 oDU
 xgc
 ebU
@@ -349007,9 +349012,9 @@ jYX
 jYX
 xRY
 xRY
-xYb
 apd
 gxh
+dTE
 rRX
 oDU
 xgc
@@ -349458,11 +349463,11 @@ xRY
 jYX
 jYX
 jYX
-xRY
-xYb
+jhf
 apd
 hfM
-vTt
+gnI
+apU
 oDU
 xgc
 ebU
@@ -349911,9 +349916,9 @@ xRY
 jYX
 xRY
 xRY
-jhf
 bsO
 bVr
+grE
 wwB
 eNp
 xgc
@@ -462010,8 +462015,8 @@ aBB
 aBB
 aBB
 aBB
-aBB
-aBB
+nRO
+ier
 aBB
 aBB
 aBB
@@ -462462,8 +462467,8 @@ aBB
 aBB
 aBB
 aBB
-aBB
-aBB
+nRO
+ier
 aBB
 aBB
 aBB
@@ -462914,8 +462919,8 @@ aBB
 aBB
 aBB
 aBB
-aBB
-aBB
+nRO
+ier
 aBB
 aBB
 aBB
@@ -463366,8 +463371,8 @@ aBB
 aBB
 aBB
 aBB
-aBB
-aBB
+nRO
+ier
 aBB
 aBB
 aBB
@@ -463818,8 +463823,8 @@ aBB
 aBB
 aBB
 aBB
-aBB
-aBB
+nRO
+ier
 aBB
 aBB
 aBB
@@ -464270,8 +464275,8 @@ aBB
 aBB
 aBB
 aBB
-aBB
-aBB
+nRO
+ier
 aBB
 aBB
 aBB
@@ -464722,8 +464727,8 @@ aBB
 aBB
 aBB
 aBB
-aBB
-aBB
+nRO
+ier
 aBB
 aBB
 aBB
