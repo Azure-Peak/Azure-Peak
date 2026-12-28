@@ -101668,13 +101668,13 @@
 /area/rogue/indoors/inq/chapel)
 "qPn" = (
 /obj/structure/fluff/railing/wood,
-/obj/structure/noose/gallows{
-	pixel_x = 2;
-	pixel_y = 16
-	},
 /obj/item/chair/stool/bar/rogue{
 	pixel_x = 15;
 	pixel_y = 5
+	},
+/obj/structure/noose/gallows{
+	pixel_x = -6;
+	pixel_y = -2
 	},
 /turf/open/floor/rogue/ruinedwood/turned,
 /area/rogue/outdoors/woods/southeast)
@@ -108077,13 +108077,13 @@
 /area/rogue/indoors/town/magician)
 "rRX" = (
 /obj/structure/fluff/railing/wood,
-/obj/structure/noose/gallows{
-	pixel_x = 2;
-	pixel_y = 16
-	},
 /obj/item/chair/stool/bar/rogue{
 	pixel_x = 9;
 	pixel_y = 15
+	},
+/obj/structure/noose/gallows{
+	pixel_x = -6;
+	pixel_y = -2
 	},
 /turf/open/floor/rogue/ruinedwood/turned,
 /area/rogue/outdoors/woods/southeast)
