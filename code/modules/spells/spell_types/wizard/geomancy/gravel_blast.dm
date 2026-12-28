@@ -49,6 +49,9 @@
 		var/turf/ray_end = get_turf_in_angle(base_angle + ((i - center_index) * spread_step), start, reach)
 		if(ray_end)
 			. |= getline(start, ray_end)
+	for(var/turf/T in .)
+		if(T && T.GetComponent(/datum/component/active_evade))
+			. -= T
 	. -= start
 
 /datum/action/cooldown/spell/projectile/gravel_blast/ready_projectile(obj/projectile/to_fire, atom/target, mob/user, iteration)

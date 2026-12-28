@@ -4,7 +4,7 @@
 /mob/living/proc/update_energy_hud()
 	return
 
-/mob/living/proc/update_stamina() //update hud and regen after last_fatigued delay on taking
+/mob/living/proc/update_stamina(delay_override) //update hud and regen after last_fatigued delay on taking
 	calculate_stamina()
 	var/delay = 20
 	if(HAS_TRAIT(src, TRAIT_APRICITY))
@@ -13,6 +13,8 @@
 				delay = 13
 			if("night", "dusk")
 				delay = 16
+	if(delay_override)
+		delay = delay_override
 	if(world.time > last_fatigued + delay) //regen fatigue
 		var/added = energy / max_energy
 		added = round(-10 + (added * - 40))
