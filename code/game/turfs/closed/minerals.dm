@@ -99,6 +99,8 @@
 		return
 	lastminer = user
 	..()
+	if(turf_flags & TURF_UNBREAKABLE)
+		return
 	if(istype(I, /obj/item/rogueweapon/pick)||istype(I, /obj/item/rogueweapon/contraption/pick/drill))
 		if(!isliving(user))
 			return
