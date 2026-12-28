@@ -632,10 +632,9 @@
 
 		<h3>Scrying (ATC and Bathhouse only)</h3> <p>The Merchant's Zadcote and the
 		Bathmaster's Zadcote may scry through the bonded zad on a Zadcage. Scrying
-		draws from a small <b>scrying fund</b> kept by the Zadcote itself. Feed coins
-		of any denomination directly into the Zadcote to add to the fund. Each scry
-		deducts [ZAD_VOYEUR_COST_MAMMON] mammon. The Zadcage holder is warned that the
-		zad is being used, and the cage glows blue while the scrying is active. The view
+		is free, but a Zadcote can only scry once every
+		[DisplayTimeText(ZAD_VOYEUR_COOLDOWN)]. The Zadcage holder is warned that the
+		zad is being used. The zadcage will caws and an outlined zad will appears above the holder of the cage. The cage will also glows blue while the scrying is active. The view
 		lasts [DisplayTimeText(ZAD_VOYEUR_DURATION)]. The Steward and Crown have no scrying
 		access through Zadcotes. They must rely on the Court Mage's scrying.</p>
 

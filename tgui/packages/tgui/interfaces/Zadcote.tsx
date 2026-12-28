@@ -95,8 +95,7 @@ type ZadcoteData = {
   bomb_stock_cap: number;
   bomb_cooldown_remaining: number;
   allows_voyeur: boolean;
-  voyeur_fund: number;
-  voyeur_cost: number;
+  voyeur_cooldown_remaining: number;
   slots: ZadcoteSlot[];
   payload_in_hand: PayloadItem[];
   mail_log: MailEntry[];
@@ -137,12 +136,12 @@ const HeaderStat = (props: { label: string; value: React.ReactNode }) => (
 const ReserveHeader = (props: {
   data: ZadcoteData;
   onHelp: () => void;
-  act: (action: string, payload?: Record<string, unknown>) => void;
 }) => {
-  const { data, onHelp, act } = props;
+  const { data, onHelp } = props;
   const lowReserve =
     data.reserve <= Math.max(2, Math.floor(data.reserve_start * 0.2));
   const bombsReady = data.bomb_cooldown_remaining <= 0;
+  const scryReady = data.voyeur_cooldown_remaining <= 0;
   return (
     <div style={{ position: 'relative' }}>
       <button
@@ -212,49 +211,13 @@ const ReserveHeader = (props: {
               }
             />
           )}
-          {data.allows_voyeur && (
+          {data.allows_voyeur && !scryReady && (
             <HeaderStat
-              label="Scrying fund"
+              label="Scrying ready in"
               value={
-                <div
-                  style={{
-                    display: 'flex',
-                    alignItems: 'baseline',
-                    gap: '8px',
-                  }}
-                >
-                  <div>
-                    <span
-                      style={{
-                        color:
-                          data.voyeur_fund < data.voyeur_cost ? SEAL_RED : INK,
-                        fontWeight: 'bold',
-                      }}
-                    >
-                      {data.voyeur_fund}m
-                    </span>
-                    <span style={{ color: INK_SOFT }}>
-                      {' '}
-                      ({data.voyeur_cost}m / scry)
-                    </span>
-                  </div>
-                  <button
-                    type="button"
-                    disabled={data.voyeur_fund <= 0}
-                    style={inkButtonStyle({ disabled: data.voyeur_fund <= 0 })}
-                    title={
-                      data.voyeur_fund <= 0
-                        ? 'The scrying basin is empty.'
-                        : `Drain ${data.voyeur_fund}m from the scrying basin into coin.`
-                    }
-                    onClick={() => {
-                      if (data.voyeur_fund <= 0) return;
-                      act('withdraw_voyeur');
-                    }}
-                  >
-                    Withdraw
-                  </button>
-                </div>
+                <span style={{ color: SEAL_AMBER, fontWeight: 'bold' }}>
+                  {formatCountdown(data.voyeur_cooldown_remaining)}
+                </span>
               }
             />
           )}
@@ -684,9 +647,9 @@ const SlotRow = (props: {
 }) => {
   const { data, slot, expanded, onToggle, act } = props;
   const canSever = slot.bonded && !slot.severed;
-  const fundsOk = data.voyeur_fund >= data.voyeur_cost;
+  const scryReady = data.voyeur_cooldown_remaining <= 0;
   const canVoyeur =
-    data.allows_voyeur && slot.bonded && !slot.severed && fundsOk;
+    data.allows_voyeur && slot.bonded && !slot.severed && scryReady;
   return (
     <div
       style={{
@@ -721,10 +684,10 @@ const SlotRow = (props: {
               style={inkButtonStyle({ disabled: !canVoyeur })}
               disabled={!canVoyeur}
               title={
-                !fundsOk
-                  ? `The scrying fund is empty. Feed at least ${data.voyeur_cost}m in mammon coins into the zadcote.`
+                !scryReady
+                  ? `You can scry again in ${formatCountdown(data.voyeur_cooldown_remaining)}.`
                   : canVoyeur
-                    ? `Scry through the bonded zad. Costs ${data.voyeur_cost}m from the zadcote's scrying fund.`
+                    ? 'Scry through the bonded zad.'
                     : "You can't scry right now."
               }
               onClick={() => {
@@ -785,7 +748,7 @@ export const Zadcote = () => {
     <Window title="Zadcote" width={720} height={760} theme="parchment">
       <Window.Content scrollable>
         <div style={pageStyle}>
-          <ReserveHeader data={data} onHelp={() => act('help')} act={act} />
+          <ReserveHeader data={data} onHelp={() => act('help')} />
           <div style={{ display: 'flex', gap: '6px', margin: '8px 0' }}>
             <TabButton active={tab === 'slots'} onClick={() => setTab('slots')}>
               Zadlinks

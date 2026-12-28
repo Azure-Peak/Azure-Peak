@@ -16,6 +16,8 @@ GLOBAL_LIST_EMPTY(cagent_zadcages)
 	var/list/obj/item/held_payload = list()
 	var/datum/weakref/voyeur_screye
 	var/datum/weakref/voyeur_holder
+	var/datum/weakref/voyeur_marker
+	var/voyeur_timer
 
 /obj/item/zadcage/update_icon()
 	cut_overlays()

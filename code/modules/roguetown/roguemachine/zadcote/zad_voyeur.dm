@@ -9,20 +9,25 @@
 	if(!cage)
 		to_chat(operator, span_warning("That zadlink has no bonded zadcage."))
 		return FALSE
-	if(voyeur_fund < ZAD_VOYEUR_COST_MAMMON)
-		to_chat(operator, span_warning("The scrying fund is empty. Feed at least [ZAD_VOYEUR_COST_MAMMON]m in mammon coins into the zadcote."))
+	if(cage.voyeur_screye?.resolve())
+		to_chat(operator, span_warning("That zadcage is already being scried."))
 		return FALSE
-	voyeur_fund -= ZAD_VOYEUR_COST_MAMMON
-	to_chat(operator, span_notice("You whisper into the zadcote. The bonded zad stirs from afar... ([voyeur_fund]m left for scrying.)"))
+	if(world.time < voyeur_cooldown_until)
+		to_chat(operator, span_warning("You can scry again in [DisplayTimeText(voyeur_cooldown_until - world.time)]."))
+		return FALSE
+	to_chat(operator, span_notice("You put your hands onto the zadcote. Arcyne energy flows from the zadcote to you..."))
 	if(!do_after(operator, ZAD_VOYEUR_DOAFTER, target = src))
-		voyeur_fund += ZAD_VOYEUR_COST_MAMMON
 		return FALSE
-	cage.start_voyeur(operator)
+	if(QDELETED(cage) || link.severed || world.time < voyeur_cooldown_until || cage.voyeur_screye?.resolve())
+		return FALSE
+	if(!cage.start_voyeur(operator))
+		return FALSE
+	voyeur_cooldown_until = world.time + ZAD_VOYEUR_COOLDOWN
 	return TRUE
 
 /obj/item/zadcage/proc/start_voyeur(mob/living/carbon/human/operator)
 	if(!operator || !operator.key)
-		return
+		return FALSE
 	var/mob/holder = holder_mob()
 	var/atom/movable/target = holder || src
 	var/turf/cage_turf = get_turf(src)
@@ -42,26 +47,34 @@
 	var/mob/dead/observer/eye/screye/zadcote_voyeur/S = operator.scry_ghost(/mob/dead/observer/eye/screye/zadcote_voyeur)
 	if(!S)
 		end_voyeur_visuals()
-		return
+		return FALSE
 	S.bonded_cage = WEAKREF(src)
 	voyeur_screye = WEAKREF(S)
+	var/obj/effect/temp_visual/zad_tracked/zad_scry_marker/marker = new(get_turf(src))
+	marker.start_tracking(src)
+	voyeur_marker = WEAKREF(marker)
+	playsound(src, pick('sound/vo/mobs/bird/CROW_01.ogg','sound/vo/mobs/bird/CROW_02.ogg','sound/vo/mobs/bird/CROW_03.ogg'), 70, TRUE, 2)
 	if(holder)
 		voyeur_holder = WEAKREF(holder)
 	S.ManualFollow(target)
 	operator.visible_message(span_danger("[operator] stares into the zadcote as [operator.p_their()] eyes roll back into [operator.p_their()] head."))
-	to_chat(S, span_notice("You see through the zad's eyes. Click <b>Stop Scrying</b> in the IC tab to return early. The bond breaks on its own after [ZAD_VOYEUR_DURATION / (1 MINUTES)] minute\s."))
+	to_chat(S, span_notice("Your vision is replaced with that of a zad. Click <b>Stop Scrying</b> in the IC Tab to return early. The scry will end on its own after [ZAD_VOYEUR_DURATION / (1 MINUTES)] minute\s."))
 	if(holder && holder.stat != DEAD && holder.stat != UNCONSCIOUS)
 		holder.throw_alert("scryingeye", /atom/movable/screen/alert/scryingeye, override = TRUE)
 		to_chat(holder, span_warning("The zad in your zadcage stirs. You feel a pair of eyes peering through it."))
 		holder.balloon_alert_to_viewers("<font color='#b388ff'>scried!</font>")
 		holder.playsound_local(holder, 'sound/magic/scryed_on.ogg', 75, TRUE)
-	addtimer(CALLBACK(src, PROC_REF(finish_voyeur)), ZAD_VOYEUR_DURATION)
+	voyeur_timer = addtimer(CALLBACK(src, PROC_REF(finish_voyeur)), ZAD_VOYEUR_DURATION, TIMER_STOPPABLE)
+	return TRUE
 
 /obj/item/zadcage/proc/finish_voyeur()
 	var/mob/dead/observer/eye/screye/zadcote_voyeur/S = voyeur_screye?.resolve()
 	var/mob/holder = voyeur_holder?.resolve()
 	voyeur_screye = null
 	voyeur_holder = null
+	if(voyeur_timer)
+		deltimer(voyeur_timer)
+		voyeur_timer = null
 	end_voyeur_visuals()
 	if(holder)
 		holder.clear_alert("scryingeye", TRUE)
@@ -72,6 +85,10 @@
 /obj/item/zadcage/proc/end_voyeur_visuals()
 	remove_filter("zad_voyeur_glow")
 	set_light(0)
+	var/obj/effect/temp_visual/zad_tracked/zad_scry_marker/marker = voyeur_marker?.resolve()
+	voyeur_marker = null
+	if(marker && !QDELETED(marker))
+		qdel(marker)
 
 /mob/dead/observer/eye/screye/zadcote_voyeur
 	name = "scrying through a zad"
