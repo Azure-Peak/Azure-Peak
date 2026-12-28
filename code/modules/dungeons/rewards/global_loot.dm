@@ -28,6 +28,7 @@ GLOBAL_LIST_INIT(dungeon_global_utilities, list(
 	/obj/item/storage/backpack/rogue/backpack/artifact = 1,
 	/obj/item/storage/backpack/rogue/satchel/artifact = 1,
 	/obj/item/storage/backpack/rogue/satchel/beltpack/artifact = 1,
+	/obj/item/clothing/cloak/wickercloak/artifact = 1,
 	/datum/dungeon_loot_batch/tinctures = 1,
 	/datum/dungeon_loot_batch/dendor_tinctures = 1,
 ))
@@ -77,6 +78,11 @@ GLOBAL_LIST_INIT(dungeon_global_gear, list(
 	/obj/item/clothing/gloves/roguetown/knuckles/artifact = 1,
 	/obj/item/clothing/shoes/roguetown/boots/armor/artifact/nimbleness = 1,
 	/obj/item/clothing/shoes/roguetown/boots/armor/artifact/bog_guard = 1,
+	/obj/item/rogueweapon/huntingknife/idagger/steel/silver/elvish/artifact = 1,
+	/obj/item/rogueweapon/mace/artifact = 1,
+	/obj/item/rogueweapon/whip/spiderwhip/artifact = 1,
+	/obj/item/rogueweapon/flail/sflail/artifact = 1,
+	/obj/item/clothing/gloves/roguetown/chain/contraption/voltic/artifact = 1,
 	/datum/dungeon_loot_batch/magic_ring = 10,
 ))
 

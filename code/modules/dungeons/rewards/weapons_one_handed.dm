@@ -175,6 +175,25 @@
 	. = ..()
 	AddComponent(/datum/component/artifact)
 
+/obj/item/rogueweapon/huntingknife/idagger/steel/silver/elvish/artifact
+	name = "Eadric's revenge"
+	desc = "What looks like an ordinary elvish dagger is in fact a poisoned dagger with enough strength to puncture through plate armor."
+	force = 22 + ARTIFACT_DAGGER_FORCE
+	max_blade_int = 200 + ARTIFACT_SHARPNESS
+	max_integrity = 100 + ARTIFACT_1H_INTEGRITY
+	wdefense = 6 + ARTIFACT_WDEF
+	smeltresult = null
+	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_PURPLE
+
+/obj/item/rogueweapon/huntingknife/idagger/steel/silver/elvish/artifact/Initialize(mapload)
+	. = ..()
+	AddElement(/datum/element/envenomed_blade)
+
+/obj/item/rogueweapon/huntingknife/idagger/steel/silver/elvish/artifact/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/artifact)
+
 /obj/item/rogueweapon/mace/warhammer/steel/artifact
 	name = "Ritterknacker"
 	desc = "Groß for cracking a knight's skull open!"
@@ -189,3 +208,49 @@
 /obj/item/rogueweapon/mace/warhammer/steel/artifact/ComponentInitialize()
 	. = ..()
 	AddComponent(/datum/component/artifact)
+
+/obj/item/rogueweapon/mace/artifact
+	name = "Dukeslayer"
+	desc = "For Duke Cynefrio was a most valiant man, and even on the ground while assaulted by twelve Eariimen he would not fall, parrying their blows with every last breath and movement of his. And where the blows and weapons went pass his skilled arms, it would be stopped by his finest blacksteel armor. That is, until the strongest Eariiman of them all picked out a large, rounded rock from the stream, and thrown it with the force of four men unto the Duke's head. And with a bloody crack of the skull, Duke Cynefrio's time on Psydonia was brought to an end."
+	icon = 'icons/roguetown/items/natural.dmi'
+	icon_state = "stone1"
+	force = DUKESLAYER_FORCE
+	force_wielded = DUKESLAYER_FORCE
+	throwforce = DUKESLAYER_FORCE
+	possible_item_intents = list(/datum/intent/mace/strike, /datum/intent/mace/smash)
+	gripped_intents = null
+	max_integrity = DUKESLAYER_INTEGRITY
+	smeltresult = null
+	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_RED
+
+/obj/item/rogueweapon/mace/artifact/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/artifact, artifact_tag = ARTIFACT_TAG_REGALIA)
+	AddComponent(/datum/component/returning_weapon)
+
+/obj/item/rogueweapon/whip/spiderwhip/artifact
+	name = "Wretchcracker"
+	desc = "A fitting name given by the fittingly scornful drow to an enchanted whip."
+	force = 22 + ARTIFACT_1H_FORCE
+	max_integrity = 250 + ARTIFACT_1H_INTEGRITY
+	smeltresult = null
+	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_PURPLE
+
+/obj/item/rogueweapon/whip/spiderwhip/artifact/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/artifact)
+
+/obj/item/rogueweapon/flail/sflail/artifact
+	name = "Ravoxian justice"
+	desc = "For the cracked skulls cannot enact injustice. So sayeth the radical Ravoxian."
+	force = 30 + ARTIFACT_1H_FORCE
+	max_integrity = 150 + ARTIFACT_1H_INTEGRITY
+	smeltresult = null
+	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_RED
+
+/obj/item/rogueweapon/flail/sflail/artifact/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/artifact, artifact_tag = ARTIFACT_TAG_HOLY)

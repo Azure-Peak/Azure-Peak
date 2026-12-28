@@ -136,6 +136,24 @@
 	. = ..()
 	AddComponent(/datum/component/artifact)
 
+/obj/item/clothing/gloves/roguetown/chain/contraption/voltic/artifact
+	name = "assuredly self-shocking voltaic gauntlets"
+	desc = "This great invention taps into some unknown horrid dimension to ensure you will NEVER need to recharge this with gears to shock someone. Once every minute."
+	max_integrity = ARMOR_INT_SIDE_BRONZE + ARTIFACT_SIDE_ARMOR_INTEGRITY
+	accepted_power_source = null
+	current_charge = 1
+	misfire_chance = 0
+	smeltresult = null
+	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_YELLOW
+
+/obj/item/clothing/gloves/roguetown/chain/contraption/voltic/artifact/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/artifact)
+
+/obj/item/clothing/gloves/roguetown/chain/contraption/voltic/artifact/charge_deduction(obj/O, mob/living/user, deduction)
+	return
+
 /obj/item/clothing/shoes/roguetown/boots/armor/artifact
 	abstract_type = /obj/item/clothing/shoes/roguetown/boots/armor/artifact
 	smeltresult = null

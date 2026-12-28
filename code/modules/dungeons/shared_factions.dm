@@ -93,6 +93,7 @@
 		/obj/item/rogueweapon/mace/goden/steel/artifact = 1,
 		/obj/item/rogueweapon/sword/long/artifact = 1,
 		/obj/item/clothing/suit/roguetown/armor/plate/full/artifact = 1,
+		/obj/item/rogueweapon/flail/sflail/artifact = 1,
 	)
 
 /datum/dungeon_faction/zizites
@@ -134,6 +135,7 @@
 		/obj/item/rogueweapon/sword/long/kriegmesser/artifact/great = 1,
 		/obj/item/gun/ballistic/revolver/grenadelauncher/bow/longbow/artifact = 1,
 		/obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/artifact = 1,
+		/obj/item/clothing/cloak/wickercloak/artifact = 1,
 	)
 
 /datum/dungeon_faction/drow
@@ -153,6 +155,7 @@
 		/obj/item/rogueweapon/huntingknife/throwingknife/steel/artifact = 1,
 		/obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/artifact = 1,
 		/obj/item/rogueweapon/halberd/artifact = 1,
+		/obj/item/rogueweapon/whip/spiderwhip/artifact = 1,
 	)
 
 /datum/dungeon_faction/fae

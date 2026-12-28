@@ -9,6 +9,10 @@
 	screen_max_rows = 7
 	screen_max_columns = 5
 
+/datum/component/storage/concrete/roguetown/satchel/artifact_pack
+	screen_max_rows = ARTIFACT_PACK_ROWS
+	screen_max_columns = ARTIFACT_PACK_COLUMNS
+
 /datum/component/storage/concrete/roguetown/satchel/cloth
 	screen_max_rows = 3
 	screen_max_columns = 2

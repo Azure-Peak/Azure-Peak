@@ -44,6 +44,7 @@
 		/obj/item/rogueweapon/mace/maul/grand/artifact = 1,
 		/obj/item/rogueweapon/halberd/artifact = 1,
 		/obj/item/clothing/suit/roguetown/armor/plate/full/artifact = 1,
+		/obj/item/clothing/gloves/roguetown/chain/contraption/voltic/artifact = 1,
 	)
 
 /datum/map_template/dungeon_layout/dwarven_workshop
