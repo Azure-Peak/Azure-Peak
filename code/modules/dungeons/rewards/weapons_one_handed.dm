@@ -228,7 +228,7 @@
 /obj/item/rogueweapon/mace/artifact/ComponentInitialize()
 	. = ..()
 	AddComponent(/datum/component/artifact)
-	AddComponent(/datum/component/returning_weapon)
+	AddComponent(/datum/component/bound_spell, /datum/action/cooldown/spell/recall_weapon/bound)
 
 /obj/item/rogueweapon/mace/cudgel/flanged/artifact
 	name = "mace of Eadbirga"

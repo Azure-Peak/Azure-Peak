@@ -8,7 +8,7 @@
 /obj/item/ammo_casing/caseless/rogue/javelin/steel/artifact/ComponentInitialize()
 	. = ..()
 	AddComponent(/datum/component/artifact)
-	AddComponent(/datum/component/returning_weapon)
+	AddComponent(/datum/component/bound_spell, /datum/action/cooldown/spell/recall_weapon/bound)
 
 /obj/item/rogueweapon/huntingknife/throwingknife/steel/artifact
 	name = "tossblade of return"
@@ -20,7 +20,7 @@
 /obj/item/rogueweapon/huntingknife/throwingknife/steel/artifact/ComponentInitialize()
 	. = ..()
 	AddComponent(/datum/component/artifact)
-	AddComponent(/datum/component/returning_weapon)
+	AddComponent(/datum/component/bound_spell, /datum/action/cooldown/spell/recall_weapon/bound)
 
 /obj/item/rogueweapon/stoneaxe/hurlbat/artifact
 	name = "hurlbat of return"
@@ -33,4 +33,4 @@
 /obj/item/rogueweapon/stoneaxe/hurlbat/artifact/ComponentInitialize()
 	. = ..()
 	AddComponent(/datum/component/artifact)
-	AddComponent(/datum/component/returning_weapon)
+	AddComponent(/datum/component/bound_spell, /datum/action/cooldown/spell/recall_weapon/bound)
