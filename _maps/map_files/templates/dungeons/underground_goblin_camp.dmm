@@ -905,14 +905,6 @@
 /obj/structure/bearpelt,
 /turf/open/floor/rogue/cobble,
 /area/rogue/under/cave/underground_goblin_camp)
-"dl" = (
-/obj/effect/landmark/dungeon_boss,
-/turf/open/floor/rogue/blocks/stonered,
-/area/rogue/under/cave/underground_goblin_camp)
-"dm" = (
-/obj/effect/landmark/dungeon_guard/boss_fight,
-/turf/open/floor/carpet/red,
-/area/rogue/under/cave/underground_goblin_camp)
 "dn" = (
 /obj/structure/closet/crate/drawer,
 /obj/machinery/light/rogue/candle/blue,
@@ -1074,10 +1066,6 @@
 /obj/structure/chair/wood/rogue/throne,
 /turf/open/floor/carpet/royalblack,
 /area/rogue/under/cave/underground_goblin_camp)
-"dM" = (
-/obj/structure/mineral_door/wood/fancywood,
-/turf/open/floor/rogue/cobble,
-/area/rogue/under/cave/underground_goblin_camp)
 "dN" = (
 /obj/structure/table/wood{
 	icon_state = "tablewood1"
@@ -1137,10 +1125,6 @@
 /obj/structure/rack/rogue,
 /obj/item/rogueweapon/spear,
 /turf/open/floor/rogue/cobble/mossy,
-/area/rogue/under/cave/underground_goblin_camp)
-"dV" = (
-/obj/structure/toilet,
-/turf/open/floor/rogue/cobble,
 /area/rogue/under/cave/underground_goblin_camp)
 "dW" = (
 /obj/structure/rack/rogue/shelf/big,
@@ -1582,6 +1566,55 @@
 	dir = 5
 	},
 /turf/open/floor/rogue/cobble/mossy,
+/area/rogue/under/cave/underground_goblin_camp)
+"ii" = (
+/obj/structure/table/wood,
+/obj/item/reagent_containers/glass/bowl,
+/obj/item/reagent_containers/food/snacks/smallrat,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/underground_goblin_camp)
+"kp" = (
+/obj/effect/decal/cleanable/blood/splatter,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/underground_goblin_camp)
+"kz" = (
+/obj/structure/rack/rogue,
+/obj/item/rogueweapon/stoneaxe,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/underground_goblin_camp)
+"nE" = (
+/obj/machinery/light/rogue/torchholder{
+	dir = 4
+	},
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/underground_goblin_camp)
+"oR" = (
+/obj/effect/decal/cleanable/blood/old,
+/turf/open/floor/rogue/blocks/stonered,
+/area/rogue/under/cave/underground_goblin_camp)
+"qr" = (
+/obj/structure/table/wood,
+/obj/item/reagent_containers/glass/cup/wooden,
+/obj/item/reagent_containers/glass/cup/wooden,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/underground_goblin_camp)
+"An" = (
+/obj/structure/bearpelt,
+/obj/effect/landmark/dungeon_boss,
+/turf/open/floor/rogue/blocks/stonered,
+/area/rogue/under/cave/underground_goblin_camp)
+"BZ" = (
+/obj/structure/rack/rogue,
+/obj/item/rogueweapon/mace/woodclub,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/underground_goblin_camp)
+"Ne" = (
+/obj/machinery/light/rogue/firebowl,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/underground_goblin_camp)
+"ZM" = (
+/obj/effect/landmark/dungeon_guard/boss_fight,
+/turf/open/floor/rogue/cobble,
 /area/rogue/under/cave/underground_goblin_camp)
 
 (1,1,1) = {"
@@ -2534,8 +2567,8 @@ cW
 aS
 ae
 dn
-dm
-dl
+di
+cg
 dk
 ax
 ax
@@ -2621,14 +2654,14 @@ aa
 (23,1,1) = {"
 aa
 aa
-aa
-aa
-aa
-aa
-aa
-af
-af
-dM
+ae
+ax
+aS
+nE
+ax
+ax
+aS
+ax
 af
 af
 af
@@ -2668,14 +2701,14 @@ aa
 (24,1,1) = {"
 aa
 aa
-aa
-aa
-aa
-aa
-aa
-aa
-af
-dV
+ae
+BZ
+ax
+ax
+ax
+aS
+ax
+ax
 af
 dU
 dT
@@ -2715,14 +2748,14 @@ aa
 (25,1,1) = {"
 aa
 aa
-aa
-aa
-aa
-aa
-aa
-aa
 af
-af
+kz
+ZM
+ax
+kp
+ax
+ZM
+ax
 af
 ef
 aS
@@ -2762,14 +2795,14 @@ aa
 (26,1,1) = {"
 aa
 aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
+ae
+ax
+ax
+cg
+cg
+oR
+ax
+aS
 af
 ek
 aS
@@ -2809,14 +2842,14 @@ aa
 (27,1,1) = {"
 aa
 aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
+ae
+qr
+aS
+cg
+cg
+cg
+ax
+aG
 af
 ez
 bd
@@ -2856,14 +2889,14 @@ aa
 (28,1,1) = {"
 aa
 aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
+af
+ii
+dO
+cg
+An
+cg
+ax
+dJ
 af
 eG
 ax
@@ -2903,14 +2936,14 @@ aa
 (29,1,1) = {"
 aa
 aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
+ae
+aS
+ZM
+cg
+cg
+cg
+ax
+dJ
 ae
 eP
 eh
@@ -2950,14 +2983,14 @@ aa
 (30,1,1) = {"
 aa
 aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
+ae
+Ne
+ax
+cx
+aS
+cx
+ax
+Ne
 ae
 fb
 fa
@@ -2997,14 +3030,14 @@ aa
 (31,1,1) = {"
 aa
 aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
+af
+ae
+cB
+af
+ae
+ae
+dj
+ae
 af
 af
 af
