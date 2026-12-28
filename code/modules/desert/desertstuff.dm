@@ -175,20 +175,6 @@
 	icon = 'icons/roguetown/desert/throne.dmi'
 	pixel_x = -16
 
-/obj/structure/chair/sofa
-	name = "old ratty sofa"
-	buildstackamount = 1
-	item_chair = null
-
-/obj/structure/chair/sofa/left
-	icon_state = "sofaend_left"
-
-/obj/structure/chair/sofa/right
-	icon_state = "sofaend_right"
-
-/obj/structure/chair/sofa/corner
-	icon_state = "sofacorner"
-
 /obj/structure/chair/raneshen_sofa/right
 	name = "raneshen sofa"
 	icon_state = "raneshensofa_right"
