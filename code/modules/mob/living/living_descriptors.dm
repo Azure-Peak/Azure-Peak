@@ -252,5 +252,5 @@
 		string = replacetext(string, "%SPEAK%", "speaks with")
 	string = replacetext(string, "%MAN%", man_replace)
 	string = replacetext(string, "%HIM%", him_replace)
-	string = capitalize(string)
+	string = capitalize_uncased(string)
 	return string

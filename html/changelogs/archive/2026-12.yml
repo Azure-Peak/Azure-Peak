@@ -810,3 +810,191 @@
   - bugfix: Golgatha's Bless Intent is now gated to Absolver only, as intended.
   jinxynii:
   - rscadd: Added a donator outfit set for Lucine.
+2026-12-25:
+  Ollanius:
+  - code_imp: All .dms (or code files) related to melee weapons, ranged weapons, and
+      tools have been cleaned up. It should now be much cleaner to navigate between
+      different items and intents.
+  - code_imp: All .dmis (or sprite files) related to the aforementioned items have
+      been cleaned up, as well. Most melee weapons are now categorized by alloy instead
+      of individual type, in particular.
+  - code_imp: As frost-related stuff's now incorporated, the related code for elemental
+      frost arrows (and tinctures?) has been un-uncommented out.
+  - qol: Improves the .dmi-specific developer notes (seen in neon pink), so that spriters
+      or developers without any outside assistance can still figure out what to do.
+  - refactor: Consolidates all weapon-related .dmis and .dms into the appropriate
+      files..
+  - rscdel: ..and, in turn, deletes most standalone weapon-related .dmis and .dms
+      whose content has been folded into the appropriate place. If you notice any
+      missing textures or unrendered sprites, notify the developer as soon as possible.
+  - rscdel: Removes the Studded Flail from role loadouts, as it's a legacy asset that
+      was introduced before the advent of Triumph-specific reskins. Still purchasable;
+      will likely convert into a Triumph reskin potion as well, later on.
+  - bugfix: Silver Warclubs are now actually silver.
+  WeNeedMorePhoron:
+  - rscadd: Turn fog into a single scrolling image with torches and lamps that cut
+      holes in it.
+  - rscadd: Rain / blood rain / snow / hail / falling leaves / sakura petals is now
+      looping animations on each tile
+  - rscadd: Necra's Fog event will now end properly. I might do something to remove
+      the unused code and assets soon
+  - rscadd: Removed Virulent blade research that was overwritten during the fog PR
+  - rscdel: Removed the old weather system which is useless
+  - rscadd: Renamed particle weather to weather
+  cartmeow:
+  - bugfix: missed punches no longer bypass chest limbguard
+  dopamiin0:
+  - bugfix: fixed a recipe
+  fffelinid:
+  - rscadd: Added 'Royal Lineage' pop-up for the Duke on spawn, allowing them to choose
+      consort/suitor slots as well as define their relationship with the heirs.
+  - rscadd: Added chat pop-up on spawn that allows the consort & the prince/princess
+      to optionally inherit the Duke's surname.
+  - rscdel: Removes 'colors' choice pop-up from Duke on spawn, as its no longer necessary
+      and can instead be either set in Grand Duke role preferences or using the 'Change
+      Colors' verb on the throne.
+  - qol: Any open Consort & Suitor slots now close when the Duke far travels.
+  - qol: The Duke can now specify a preferred gender for their consort, locking the
+      Consort role to only that gender.
+  mumblemancer:
+  - bugfix: lowercased a few reagent names
+2026-12-26:
+  OrbisAnima:
+  - qol: Removes the arcane trait required to apply enchantments. Now enchantments
+      can be applied by anyone like in the past.
+  WeNeedMorePhoron:
+  - rscadd: Rearranged the Loadout Menu, moved it to Parchment Theme(s) because I
+      like it better and think we should move to it, eventually
+  - rscadd: Made the categories show up on the left and sort it properly. Donator
+      and Triumphs go to bottom
+  - rscadd: Add a "Selected Only" tool
+  - rscadd: Add a Mass Color tool because sometimes there's some crazy people who
+      main mage who decide to recolor all of their outfit every round based on a theme
+      or not and they need to save time in their life
+  - rscadd: Every ACCOUNT now have 10x loadouts they can save and load between. I
+      chose account based because character based multiplies extremely quickly.
+  - rscadd: The last 5 descriptor closed is saved - until the window is closed on
+      loadout menu.
+  - rscadd: All three parchment themes has been recolored to improve contrast to meet
+      the 4.5 to 1 ratio for contrast ratio.
+  cartmeow:
+  - bugfix: you can no longer deflect objects/weapons thrown from outside your vision
+      cone
+  - bugfix: running now has its intended parry chance penalty
+2026-12-27:
+  WeNeedMorePhoron:
+  - rscadd: Bloodless mobs no longer vomit and immobilize for at least 20 seconds
+      when ribcracked.
+  - rscadd: Moved Chronicle to TGUI and moved the Economics / Gods Influence theme
+      into it
+  - rscadd: Added a new "Charcoal" theme for Parchments that closely match the classical
+      RT look
+  borneblood:
+  - rscadd: Added a Farming skill option to Labourious Apprentice.
+  - rscadd: Added supply bundles to Labourious Apprentice that you can unwrap to get
+      several items.
+  - rscadd: Added tooltips to Labourious Apprentice choices.
+  changelingonberry:
+  - bugfix: Forlorne can no longer spawn you on maneaters
+  - refactor: Speech modifier procs
+  - rscadd: Being sundered always slurs your speech.
+  - bugfix: Being drunk no longer makes your text hideous with doubled punctuation,
+      etc
+  - qol: Pain stuttering is milder
+  mumblemancer:
+  - code_imp: replaced the previous stat description text w/ "better" text
+  plsleavemealon:
+  - balance: Pestran Missionaries have Expert Medicine skill
+  radarseas:
+  - bugfix: Ritualist now gives you novice holy skill so you can actually use it in
+      cases you got it.
+  - balance: Lich gets a lockpick ring in line for the upcoming lockpick rework.
+  - refactor: Lich now uses the proper system instead of numbers for skill levels
+  - refactor: Dreamwalker rites properly use less code w/ _ and now use the proper
+      system for skill levels instead of numbers... again.
+  - refactor: Dreamwalker job is now gone, it wasn't properly ever applied anyway
+      to you and was just sitting unused.
+  - refactor: Vampire Lord now uses the proper system instead of numbers for skill
+      levels
+2026-12-28:
+  FreeStylaLT:
+  - rscadd: Added a Swift Stance Rclick -- Juke
+  OrbisAnima:
+  - rscadd: Adds the Canvas, Paint Brush, Paint Palette and Easel recipes to the crafting
+      menu.
+  Potatocrip:
+  - rscadd: added new 'Hemophage' vice
+  - rscdel: removed 'Sanguivore' quirk
+  Quinalion:
+  - bugfix: Mace smashes deal their intended bonus damage to armor integrity again.
+  - bugfix: Arbelos cuts are now as fast as a katar's, as intended.
+  Ryan180602:
+  - rscadd: two ckeys to a donor item
+  ShadowLarkens:
+  - bugfix: Chat should scroll a little more consistently, more chat fixes coming
+      soon
+  - bugfix: TGUI now has 60 seconds to open a new window instead of timing out after
+      <10 seconds. Should take less time to detect broken zombie windows too.
+  WeNeedMorePhoron:
+  - rscadd: Rotten eggs disappear
+  - rscadd: Made chickens hatching try to respect herd limits etc and less laggy,
+      also tried to make food finding less laggy.
+  - rscadd: Autosmither goods count as locally crafted.
+  - rscdel: Removed the Sentinel of Wits virtue.
+  - bugfix: Fixed NPC not switching intents
+  - rscadd: Swift intent has been readded to Skeletons.
+  - rscadd: 'Numerous items that used to have clothing armor, including but not limited
+      to: Dark Boots, Noble Boots, Fur Lined Boots, Anklets, Tricorns, Briar''s Thorns,
+      Antlerhood, Leather Boots now have some poor armor (bad padded armor, protect
+      vs blunt and penned by anything with pen)'
+  - rscdel: Deleted the TG slapcrafting system. Food slapcrafting, stake sharpening
+      etc. still works
+  - rscdel: deleted a large amount unused assets. Report any oddities.
+  - rscadd: Implemented a 4 seconds do after for stealing from the Church's altar
+  - rscadd: Also fix up the red-handed alert to block you from running with feedback,
+      and give you it if you steal from the altar.  It will also reveal you if you
+      were stealthed
+  - rscadd: Added GOLDLEECH, a special leech all wretches starts with that allows
+      them to press against a living person (with a meister account) to rob them of
+      some deposit. It is time-gated and clamped to 25% of your balance or 100m maximum,
+      whichever is lesser.
+  - rscadd: Ported 4 PRs and deleted an unused z level to cut down initialization
+      time by around 30 - 35% on dun world.
+  - balance: 'Psydonite''s passive has been nerfed back to its state before #9721
+      ''s massive stealth buff that allowed it to heal 1 WHP per wound across the
+      body on top of all brute / burn damage, increasing linearly per wound. It now
+      heals each wound 1 by 1 and do not heal general HP.'
+  - rscadd: Health Panel is now in TGUI
+  borneblood:
+  - refactor: Converted Baotha's miracles to the new spell system.
+  - refactor: Baotha miracle stamina costs and cooldowns now follow the new spell
+      system.
+  - refactor: Converted Baotha miracles now require a psicross worn to be used.
+  - qol: Phentis / Melancholia no longer needs a target to be used.
+  - bugfix: False Serenity Bloom now places its ring on the clicked tile.
+  - rscadd: People examining you can now tell when you're high, with a different description
+      for each drug.
+  changelingonberry:
+  - qol: "Auto-capitalization of custom descriptors now allows for Otavan grammar\
+      \ \xE0 la \"d'Atagne\" without capitalizing the D."
+  - bugfix: Makes the "Print descriptor setup to chat" button actually mimic how a
+      real descriptor set will look.
+  - qol: Prominent descriptors are no longer required.
+  dopamiin0:
+  - balance: berserk sword wielded wdef 13 -> 9
+  fffelinid:
+  - qol: Changed the text when getting Castifico'd to more clearly explain how to
+      remove the collars.
+  mumblemancer:
+  - rscadd: whip wine now has a chance to make you cough up blood!
+  - bugfix: errant .s on taste descs are no more
+  - code_imp: removed bad comment
+  - rscadd: you can rename all  of the gemcrafting stuff & any statues/statuettes/figurines/stuff
+      u make from the forge
+  - rscadd: the steward's rats have returned...
+  - code_imp: hardcoded steward's cats
+  radarseas:
+  - bugfix: Profane shard can actually hurt you again instead of only hitting your
+      armor due to the wrong flags.
+  - balance: Profane shard actually does damage with armor now instead of entirely
+      ignoring you for it. As was likely intended.

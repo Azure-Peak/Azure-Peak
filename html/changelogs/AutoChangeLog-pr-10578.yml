@@ -1,0 +1,5 @@
+author: "mumblemancer"
+delete-after: True
+changes:
+  - bugfix: "corks now prevent pouring, filling, splashing, ETC."
+  - qol: "two-handing buckets, pots, ETC, now has \"fast pour\" intent, which feeds into containers at 1.5x the rate. fill up barrels and stuff with 1.5x the ease!"

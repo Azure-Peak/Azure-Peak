@@ -50,7 +50,7 @@
 	// Apply the effects of Acorn Coffee
 	if(ishuman(M))
 		var/mob/living/carbon/human/H = M
-		if(!HAS_TRAIT(H, TRAIT_NOHUNGER))
+		if(!HAS_TRAIT(H, TRAIT_NOHUNGER) && !HAS_TRAIT(H, TRAIT_HEMOPHAGE))
 			H.adjust_hydration(hydration)
 		if(M.blood_volume < BLOOD_VOLUME_NORMAL)
 			M.blood_volume = min(M.blood_volume+10, BLOOD_VOLUME_NORMAL)
@@ -98,7 +98,7 @@
 		. = 1
 	if(ishuman(M))
 		var/mob/living/carbon/human/H = M
-		if(!HAS_TRAIT(H, TRAIT_NOHUNGER))
+		if(!HAS_TRAIT(H, TRAIT_NOHUNGER) && !HAS_TRAIT(H, TRAIT_HEMOPHAGE))
 			H.adjust_hydration(10)
 		if(H.blood_volume < BLOOD_VOLUME_NORMAL)
 			H.blood_volume = min(H.blood_volume+10, BLOOD_VOLUME_NORMAL)
@@ -226,7 +226,7 @@
 
 /datum/reagent/consumable/virgin_drink/lemonade
 	cuisine = CUISINE_ETRUSCAN
-	name = "Lemonade"
+	name = "lemonade"
 	description = "A sweet and slightly tangy joy to the senses. Tastes like summer."
 	color = "#FFFEEE"
 	taste_description = "sweet tangy-ness"
@@ -241,11 +241,11 @@
 
 /datum/reagent/consumable/virgin_drink/strawberry_lemonade
 	cuisine = CUISINE_RANESHENI
-	name = "Strawberry Lemonade"
+	name = "strawberry lemonade"
 	description = "A sweet, fruity, and slightly tangy joy to the senses. Tastes like a romantic summer."
 	color = "#FFD1C9"
 	quality = DRINK_FANTASTIC
-	taste_description = "a sweet strawberry and lemon mix."
+	taste_description = "a sweet strawberry and lemon mix"
 
 /datum/chemical_reaction/alch/strawlemonade
 	name = "strawberry lemonade"
@@ -276,11 +276,11 @@
 
 /datum/reagent/consumable/virgin_drink/fruit_punch
 	cuisine = CUISINE_NORTH_IMPERIAL|CUISINE_SOUTH_IMPERIAL|CUISINE_OTAVAIS|CUISINE_NORTHERN|CUISINE_ETRUSCAN|CUISINE_SOUTHEASTERN|CUISINE_RANESHENI
-	name = "Fruit punch"
+	name = "fruit punch"
 	description = "A testament to true peace, the most refreshing mix of all the fruits."
 	color = "#8A0B0B"
 	quality = DRINK_FANTASTIC
-	taste_description = "an overwhelming fruitiness."
+	taste_description = "an overwhelming fruitiness"
 	hydration_factor = 20
 
 /datum/chemical_reaction/alch/fruitpunch

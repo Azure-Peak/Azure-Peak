@@ -131,7 +131,7 @@
 /obj/effect/temp_visual/stress_event/invisible
 	icon_state = null
 
-/obj/effect/temp_visual/stress_event/invisible/Initialize(mapload, mob/seer, path, iname, list/offsets, y_offset = 12, plane, custom_dur)
+/obj/effect/temp_visual/stress_event/invisible/Initialize(mapload, mob/seer, path, iname, list/offsets, y_offset = 12, plane, custom_dur, custom_layer)
 	if(custom_dur)
 		duration = custom_dur
 	. = ..()
@@ -139,6 +139,8 @@
 	I.alpha = 255
 	if(plane)
 		I.plane = plane
+	if(custom_layer)
+		I.layer = custom_layer
 	I.appearance_flags = RESET_ALPHA
 	if(offsets)
 		I.pixel_x += (offsets[1])

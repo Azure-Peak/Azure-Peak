@@ -117,3 +117,18 @@
 	if(customcolor)
 		add_atom_colour(customcolor, FIXED_COLOUR_PRIORITY)
 	. = ..()
+
+/obj/effect/temp_visual/custom/Initialize(mapload, customdur, customicon, customstate, customplane, customlayer, customcolor)
+	if(customdur)
+		duration = customdur
+	if(customicon)
+		icon = customicon
+	if(customstate)
+		icon_state = customstate
+	if(customplane)
+		plane = customplane
+	if(customlayer)
+		layer = customlayer
+	if(customcolor)
+		add_atom_colour(customcolor, FIXED_COLOUR_PRIORITY)
+	. = ..()

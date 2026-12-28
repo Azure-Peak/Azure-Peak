@@ -414,14 +414,14 @@
 	target_items = list(
 		/obj/item/rogueweapon/sword/long
 	)
-	result_item = /obj/item/rogueweapon/donator_longsword
+	result_item = /obj/item/rogueweapon/example/donator_longsword
 
 /obj/item/enchantingkit/weapon/donator_imbuedlongsword
 	name = "'Imbued Longsword' morphing elixir"
 	target_items = list(
 		/obj/item/rogueweapon/sword/long
 	)
-	result_item = /obj/item/rogueweapon/donator_imbuedlongsword
+	result_item = /obj/item/rogueweapon/example/donator_imbuedlongsword
 
 /obj/item/enchantingkit/jadehalfmask
 	name = "'Jade Halfmask' morphing elixir"

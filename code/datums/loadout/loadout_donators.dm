@@ -1022,7 +1022,7 @@
 /datum/loadout_item/donator/kadedruid
 	name = "Donator kit - Cropped Druid Armor"
 	path = /obj/item/enchantingkit/kadedruid
-	ckeywhitelist = list("shiroseschnee")
+	ckeywhitelist = list("shiroseschnee, limetease")
 
 /datum/loadout_item/donator/longest_night
 	name = "Donator Item - Longest Night Cloak"
@@ -1491,7 +1491,7 @@
 /datum/loadout_item/donator/easternpipe
 	name = "Donator Item - Ornate Eastern Pipe"
 	path = /obj/item/clothing/mask/cigarette/pipe/donator_eastern
-	ckeywhitelist = list("eldritchlullaby", "ryan180602", "thestripes", "clemtheduck", "ceehaw")
+	ckeywhitelist = list("eldritchlullaby", "ryan180602", "thestripes", "clemtheduck", "ceehaw", "hawkefire", "persephoneq")
 
 /datum/loadout_item/donator/forgefiendrobe
 	name = "Donator Item - Forgefiend Robes"

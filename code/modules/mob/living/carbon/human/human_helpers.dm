@@ -32,14 +32,17 @@
 	new_name = reject_bad_name(new_name, max_length = MAX_NAME_LEN)
 	if(!new_name)
 		return FALSE
+	update_known_name(new_name)
+	real_name = new_name
+	SStreasury?.rename_account(src, new_name)
+	return TRUE
+
+/mob/living/carbon/human/proc/update_known_name(new_name)
 	for(var/mob/living/carbon/human/H in GLOB.player_list)
 		var/datum/mind/M = H.mind
 		if(M && (real_name in M.known_people))
 			M.known_people[new_name] = M.known_people[real_name]
 			M.known_people.Remove(real_name)
-	real_name = new_name
-	SStreasury?.rename_account(src, new_name)
-	return TRUE
 
 /mob/living/carbon/human/restrained(ignore_grab = TRUE)
 	. = ((wear_armor && wear_armor.breakouttime) || ..())
@@ -86,8 +89,8 @@
 	if(HAS_TRAIT(src, TRAIT_DECEIVING_MEEKNESS) && !show_descriptors)
 		return "Unknown"
 	var/list/d_list = get_mob_descriptors()
-	var/trait_desc = "[capitalize(build_coalesce_description_nofluff(d_list, src, list(MOB_DESCRIPTOR_SLOT_TRAIT), "%DESC1%"))]"
-	var/stature_desc = "[capitalize(build_coalesce_description_nofluff(d_list, src, list(MOB_DESCRIPTOR_SLOT_STATURE), "%DESC1%"))]"
+	var/trait_desc = build_coalesce_description_nofluff(d_list, src, list(MOB_DESCRIPTOR_SLOT_TRAIT), "%DESC1%")
+	var/stature_desc = build_coalesce_description_nofluff(d_list, src, list(MOB_DESCRIPTOR_SLOT_STATURE), "%DESC1%")
 	var/descriptor_name = "[trait_desc] [stature_desc]"
 	if(descriptor_name != " ")
 		return descriptor_name
