@@ -98,6 +98,7 @@ export const EncampmentsSection = ({ data }: { data: NoticeboardData }) => {
               <th style={headerCellStyle}>Encampment</th>
               <th style={headerCellWithDivider}>Region</th>
               <th style={headerCellWithDivider}>Occupied By</th>
+              <th style={headerCellWithDivider}>Rumored Artifact</th>
               <th style={headerCellWithDivider}>Last Report</th>
             </tr>
           </thead>
@@ -110,7 +111,11 @@ export const EncampmentsSection = ({ data }: { data: NoticeboardData }) => {
                     {encampment.name}
                     {!!encampment.major && ' (Major)'}
                   </td>
-                  <td style={cellWithDivider}>{encampment.region || '-'}</td>
+                  <td style={cellWithDivider}>
+                    {[encampment.region, encampment.location]
+                      .filter(Boolean)
+                      .join(', ') || '-'}
+                  </td>
                   <td
                     style={{
                       ...cellWithDivider,
@@ -120,6 +125,7 @@ export const EncampmentsSection = ({ data }: { data: NoticeboardData }) => {
                   >
                     {status.text}
                   </td>
+                  <td style={cellWithDivider}>{encampment.rumor || '-'}</td>
                   <td style={{ ...cellWithDivider, color: INK_SOFT }}>
                     {encampment.reported || '-'}
                   </td>
@@ -160,6 +166,7 @@ const RupturesTable = ({ ruptures }: { ruptures: LeylineRupture[] }) => (
         <tr>
           <th style={headerCellStyle}>Alleged Ruin</th>
           <th style={headerCellWithDivider}>Region</th>
+          <th style={headerCellWithDivider}>Rumored Artifact</th>
           <th style={headerCellWithDivider}>Threat Cleared</th>
         </tr>
       </thead>
@@ -171,6 +178,7 @@ const RupturesTable = ({ ruptures }: { ruptures: LeylineRupture[] }) => (
               {[rupture.region, rupture.location].filter(Boolean).join(', ') ||
                 '-'}
             </td>
+            <td style={cellWithDivider}>{rupture.rumor || '-'}</td>
             <td style={cellWithDivider}>
               {rupture.bands ? `${rupture.bands} bands` : '-'}
             </td>

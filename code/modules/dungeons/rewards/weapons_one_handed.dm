@@ -223,10 +223,11 @@
 	smeltresult = null
 	sellprice = ARTIFACT_SELLPRICE
 	artifact_glow = ARTIFACT_GLOW_RED
+	artifact_tag = ARTIFACT_TAG_REGALIA
 
 /obj/item/rogueweapon/mace/artifact/ComponentInitialize()
 	. = ..()
-	AddComponent(/datum/component/artifact, artifact_tag = ARTIFACT_TAG_REGALIA)
+	AddComponent(/datum/component/artifact)
 	AddComponent(/datum/component/returning_weapon)
 
 /obj/item/rogueweapon/mace/cudgel/flanged/artifact
@@ -238,10 +239,11 @@
 	smeltresult = null
 	sellprice = ARTIFACT_SELLPRICE
 	artifact_glow = ARTIFACT_GLOW_GOLD
+	artifact_tag = ARTIFACT_TAG_REGALIA
 
 /obj/item/rogueweapon/mace/cudgel/flanged/artifact/ComponentInitialize()
 	. = ..()
-	AddComponent(/datum/component/artifact, artifact_tag = ARTIFACT_TAG_REGALIA)
+	AddComponent(/datum/component/artifact)
 
 /obj/item/rogueweapon/whip/spiderwhip/artifact
 	name = "Wretchcracker"
@@ -264,7 +266,8 @@
 	smeltresult = null
 	sellprice = ARTIFACT_SELLPRICE
 	artifact_glow = ARTIFACT_GLOW_RED
+	artifact_tag = ARTIFACT_TAG_HOLY
 
 /obj/item/rogueweapon/flail/sflail/artifact/ComponentInitialize()
 	. = ..()
-	AddComponent(/datum/component/artifact, artifact_tag = ARTIFACT_TAG_HOLY)
+	AddComponent(/datum/component/artifact)

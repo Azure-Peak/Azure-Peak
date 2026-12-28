@@ -81,36 +81,6 @@
 			return front
 	return home
 
-/obj/structure/fluff/traveltile/dungeon/unknown_portal/proc/get_rough_location(threat_region)
-	if(!threat_region)
-		return null
-	var/low_x = x
-	var/high_x = x
-	var/low_y = y
-	var/high_y = y
-	for(var/area/region_area as anything in GLOB.areas)
-		if(region_area.threat_region != threat_region)
-			continue
-		for(var/turf/tile in region_area)
-			if(tile.z != z)
-				continue
-			low_x = min(low_x, tile.x)
-			high_x = max(high_x, tile.x)
-			low_y = min(low_y, tile.y)
-			high_y = max(high_y, tile.y)
-	var/third_x = (high_x - low_x) / 3
-	var/third_y = (high_y - low_y) / 3
-	var/direction = NONE
-	if(x > high_x - third_x)
-		direction |= EAST
-	else if(x < low_x + third_x)
-		direction |= WEST
-	if(y > high_y - third_y)
-		direction |= NORTH
-	else if(y < low_y + third_y)
-		direction |= SOUTH
-	return direction ? capitalize(dir2text(direction)) : "Center"
-
 /obj/structure/fluff/traveltile/dungeon/unknown_portal/get_mechanics_examine(mob/user)
 	. = ..()
 	if(dungeon)

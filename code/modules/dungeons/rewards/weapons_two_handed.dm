@@ -258,10 +258,11 @@
 	smeltresult = null
 	sellprice = ARTIFACT_SELLPRICE
 	artifact_glow = ARTIFACT_GLOW_RED
+	artifact_tag = ARTIFACT_TAG_REGALIA
 
 /obj/item/rogueweapon/spear/lance/artifact/ComponentInitialize()
 	. = ..()
-	AddComponent(/datum/component/artifact, artifact_tag = ARTIFACT_TAG_REGALIA)
+	AddComponent(/datum/component/artifact)
 
 /obj/item/rogueweapon/woodstaff/quarterstaff/gold/artifact
 	name = "resplendent golden staff"
@@ -270,10 +271,11 @@
 	smeltresult = null
 	sellprice = ARTIFACT_SELLPRICE
 	artifact_glow = ARTIFACT_GLOW_YELLOW
+	artifact_tag = ARTIFACT_TAG_HOLY
 
 /obj/item/rogueweapon/woodstaff/quarterstaff/gold/artifact/ComponentInitialize()
 	. = ..()
-	AddComponent(/datum/component/artifact, artifact_tag = ARTIFACT_TAG_HOLY)
+	AddComponent(/datum/component/artifact)
 
 /obj/item/rogueweapon/greatsword/elvish/artifact
 	name = "Morvan's sword"

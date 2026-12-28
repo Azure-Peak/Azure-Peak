@@ -86,6 +86,8 @@
 	var/report_state
 	var/report_holder
 	var/report_time
+	var/rough_location
+	var/rumored_artifact
 	var/list/reward_refs = list()
 	var/list/spawn_queue = list()
 	var/spawn_timer
@@ -534,13 +536,47 @@
 	if(has_faction_reward)
 		global_gear -= faction_pool
 		global_utilities -= faction_pool
-	for(var/i in 1 to artifact_rolls + extra_rolls)
+	var/first_roll = 1
+	if(rumored_artifact)
+		faction_pool -= rumored_artifact
+		global_gear -= rumored_artifact
+		global_utilities -= rumored_artifact
+		add_reward(rumored_artifact)
+		rumored_artifact = null
+		first_roll = 2
+	for(var/i in first_roll to artifact_rolls + extra_rolls)
 		add_reward((i <= min_unique_rolls && length(faction_pool)) ? take_dungeon_loot(faction_pool) : take_global_dungeon_loot(global_gear, global_utilities, global_gear_chance))
 	if(has_faction_reward && prob(DUNGEON_GLOBAL_LOOT_CHANCE))
 		add_reward(take_global_dungeon_loot(global_gear, global_utilities, global_gear_chance))
 	if(prob(DUNGEON_BONUS_LOOT_CHANCE))
 		add_reward(pickweight(GLOB.dungeon_bonus_loot))
 	spawn_valuables()
+
+/datum/dungeon/proc/roll_rumored_artifact()
+	var/list/pools = list(
+		"holder" = get_rumor_candidates(merge_loot(occupier?.completion_pool, occupier2?.completion_pool)),
+		"tagged" = get_rumor_candidates(GLOB.dungeon_global_gear, tagged_only = TRUE) + get_rumor_candidates(GLOB.dungeon_global_utilities, tagged_only = TRUE),
+		"global" = get_rumor_candidates(GLOB.dungeon_global_gear),
+	)
+	var/list/weights = list(
+		"holder" = DUNGEON_RUMOR_HOLDER_WEIGHT,
+		"tagged" = DUNGEON_RUMOR_TAGGED_WEIGHT,
+		"global" = DUNGEON_RUMOR_GLOBAL_WEIGHT,
+	)
+	for(var/source in pools)
+		if(!length(pools[source]))
+			weights -= source
+	if(!length(weights))
+		return FALSE
+	rumored_artifact = pick(pools[pickweight(weights)])
+	SSdungeons.dropped_loot |= rumored_artifact
+	return TRUE
+
+/datum/dungeon/proc/get_rumor_name()
+	if(!rumored_artifact)
+		return null
+	var/obj/rumored = rumored_artifact
+	return initial(rumored.name)
 
 /datum/dungeon/proc/merge_loot(list/first, list/second)
 	var/list/merged = list()
@@ -587,6 +623,11 @@
 	report_state = state
 	report_holder = get_holder_name()
 	report_time = world.time
+
+/datum/dungeon/proc/get_rough_location()
+	if(!rough_location)
+		rough_location = SSdungeons.get_rough_location(boss_spawn, threat_region)
+	return rough_location
 
 /datum/dungeon/proc/report_age_label()
 	var/minutes = round((world.time - report_time) / (1 MINUTES))

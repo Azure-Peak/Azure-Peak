@@ -9,6 +9,23 @@
 	. = ..()
 	AddComponent(/datum/component/artifact, extra_desc = "This helmet has been specifically reinforced with bands of the best Grenzelhoftian steel.")
 
+/obj/item/clothing/head/roguetown/helmet/skullcap/steel/artifact
+	name = "wreath of Azurosa"
+	desc = "Allegedly the wreath given to the first King of the Azurian, Eadri. The Azurosa seems to never wilt, and it also makes for a competent helmet."
+	icon = 'icons/obj/items/donor_objects.dmi'
+	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
+	icon_state = "azurosa_crown"
+	item_state = "azurosa_crown"
+	dynamic_hair_suffix = ""
+	smeltresult = null
+	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_BLUE
+	artifact_tag = ARTIFACT_TAG_REGALIA
+
+/obj/item/clothing/head/roguetown/helmet/skullcap/steel/artifact/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/artifact)
+
 /obj/item/clothing/suit/roguetown/armor/plate/full/bronze/artifact
 	name = "legionnaire's mantle"
 	max_integrity = ARMOR_INT_CHEST_PLATE_BRONZE + 200

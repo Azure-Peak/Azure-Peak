@@ -13,6 +13,7 @@ SUBSYSTEM_DEF(dungeons)
 	var/can_add_layout_levels = FALSE
 	var/list/unknown_portals = list()
 	var/list/dropped_loot = list()
+	var/list/region_bounds = list()
 
 /datum/controller/subsystem/dungeons/PreInit()
 	for(var/dungeon_type in subtypesof(/datum/dungeon))
@@ -93,7 +94,19 @@ SUBSYSTEM_DEF(dungeons)
 	record_fixtures()
 	for(var/datum/dungeon/dungeon as anything in dungeons)
 		dungeon.setup()
+	roll_rumors()
 	return ..()
+
+/datum/controller/subsystem/dungeons/proc/roll_rumors()
+	var/list/candidates = list()
+	for(var/datum/dungeon/dungeon as anything in dungeons)
+		if(dungeon.occupier && (dungeon.portal || !dungeon.layout))
+			candidates += dungeon
+	var/rumors_left = DUNGEON_RUMOR_COUNT
+	while(rumors_left > 0 && length(candidates))
+		var/datum/dungeon/dungeon = pick_n_take(candidates)
+		if(dungeon.roll_rumored_artifact())
+			rumors_left--
 
 /datum/controller/subsystem/dungeons/proc/record_fixtures()
 	for(var/obj/structure/mapped in world)
@@ -175,7 +188,7 @@ SUBSYSTEM_DEF(dungeons)
 	portal.desc = "A portal made from ruptured leylines, leading to one of the old ruins of Tarichea."
 	var/area/portal_area = get_area(portal.get_front_turf())
 	dungeon.threat_region = portal_area.threat_region
-	portal.rough_location = portal.get_rough_location(dungeon.threat_region)
+	portal.rough_location = get_rough_location(portal, dungeon.threat_region)
 	for(var/turf/tile as anything in dungeon.get_layout_turfs())
 		var/obj/structure/fluff/traveltile/dungeon/pocket_exit/exit = locate() in tile
 		if(!exit)
@@ -259,6 +272,8 @@ SUBSYSTEM_DEF(dungeons)
 		rows += list(list(
 			"name" = dungeon.name,
 			"region" = dungeon.threat_region || "",
+			"location" = dungeon.get_rough_location() || "",
+			"rumor" = dungeon.get_rumor_name() || "",
 			"report" = dungeon.report_state || "",
 			"holder" = dungeon.report_holder ? capitalize(dungeon.report_holder) : "",
 			"reported" = dungeon.report_state ? dungeon.report_age_label() : "",
@@ -275,9 +290,51 @@ SUBSYSTEM_DEF(dungeons)
 			"name" = dungeon.name,
 			"region" = dungeon.threat_region || "",
 			"location" = dungeon.portal.rough_location || "",
+			"rumor" = dungeon.get_rumor_name() || "",
 			"bands" = dungeon.threat_region ? dungeon.threat_bands_cleared : 0,
 		))
 	return rows
+
+/datum/controller/subsystem/dungeons/proc/get_region_bounds(threat_region, level)
+	var/list/levels = region_bounds[threat_region]
+	if(!levels)
+		levels = list()
+		for(var/area/region_area as anything in GLOB.areas)
+			if(region_area.threat_region != threat_region)
+				continue
+			for(var/turf/tile in region_area)
+				var/list/bounds = levels["[tile.z]"]
+				if(!bounds)
+					levels["[tile.z]"] = list(tile.x, tile.x, tile.y, tile.y)
+					continue
+				bounds[1] = min(bounds[1], tile.x)
+				bounds[2] = max(bounds[2], tile.x)
+				bounds[3] = min(bounds[3], tile.y)
+				bounds[4] = max(bounds[4], tile.y)
+		region_bounds[threat_region] = levels
+	return levels["[level]"]
+
+/datum/controller/subsystem/dungeons/proc/get_rough_location(atom/spot, threat_region)
+	var/turf/where = get_turf(spot)
+	if(!threat_region || !where)
+		return null
+	var/list/bounds = get_region_bounds(threat_region, where.z)
+	var/low_x = bounds ? min(bounds[1], where.x) : where.x
+	var/high_x = bounds ? max(bounds[2], where.x) : where.x
+	var/low_y = bounds ? min(bounds[3], where.y) : where.y
+	var/high_y = bounds ? max(bounds[4], where.y) : where.y
+	var/third_x = (high_x - low_x) / 3
+	var/third_y = (high_y - low_y) / 3
+	var/direction = NONE
+	if(where.x > high_x - third_x)
+		direction |= EAST
+	else if(where.x < low_x + third_x)
+		direction |= WEST
+	if(where.y > high_y - third_y)
+		direction |= NORTH
+	else if(where.y < low_y + third_y)
+		direction |= SOUTH
+	return direction ? capitalize(dir2text(direction)) : "Center"
 
 /datum/controller/subsystem/dungeons/proc/get_dungeon_at(atom/target)
 	var/area/target_area = get_area(target)

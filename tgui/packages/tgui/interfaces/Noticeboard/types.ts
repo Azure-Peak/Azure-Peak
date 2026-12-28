@@ -42,6 +42,8 @@ export type ScoutRegion = {
 export type Encampment = {
   name: string;
   region: string;
+  location: string;
+  rumor: string;
   report: '' | 'empty' | 'occupied' | 'cleared';
   holder: string;
   reported: string;
@@ -52,6 +54,7 @@ export type LeylineRupture = {
   name: string;
   region: string;
   location: string;
+  rumor: string;
   bands: number;
 };
 

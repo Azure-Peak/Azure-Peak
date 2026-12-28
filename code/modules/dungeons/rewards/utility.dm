@@ -405,10 +405,11 @@
 	component_type = /datum/component/storage/concrete/roguetown/satchel/artifact_pack
 	sellprice = ARTIFACT_SELLPRICE
 	artifact_glow = ARTIFACT_GLOW_GREY
+	artifact_tag = ARTIFACT_TAG_INQUISITION
 
 /obj/item/storage/backpack/rogue/satchel/beltpack/artifact/ComponentInitialize()
 	. = ..()
-	AddComponent(/datum/component/artifact, artifact_tag = ARTIFACT_TAG_INQUISITION)
+	AddComponent(/datum/component/artifact)
 
 /obj/item/clothing/cloak/wickercloak/artifact
 	name = "cloak of holdeing"
@@ -418,6 +419,26 @@
 	artifact_glow = ARTIFACT_GLOW_ORANGE
 
 /obj/item/clothing/cloak/wickercloak/artifact/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/artifact)
+
+/obj/item/clothing/cloak/tabard/stabard/artifact
+	name = "surcoat of the House of Eadrings"
+	desc = "A surcoat worn by one of the Knight of the House of Eadrings in the Battle of Cabbit Hill. Holds more than the usual coat."
+	color = CLOTHING_BLUE
+	detail_tag = "_quad"
+	detail_color = CLOTHING_WHITE
+	custom_design = TRUE
+	storage = /datum/component/storage/concrete/roguetown/cloak/artifact_surcoat
+	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_BLUE
+	artifact_tag = ARTIFACT_TAG_REGALIA
+
+/obj/item/clothing/cloak/tabard/stabard/artifact/Initialize(mapload)
+	. = ..()
+	update_icon()
+
+/obj/item/clothing/cloak/tabard/stabard/artifact/ComponentInitialize()
 	. = ..()
 	AddComponent(/datum/component/artifact)
 

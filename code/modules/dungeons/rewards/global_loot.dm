@@ -81,6 +81,8 @@ GLOBAL_LIST_INIT(dungeon_global_gear, list(
 	/obj/item/rogueweapon/huntingknife/idagger/steel/silver/elvish/artifact = 1,
 	/obj/item/rogueweapon/mace/artifact = 1,
 	/obj/item/rogueweapon/mace/cudgel/flanged/artifact = 1,
+	/obj/item/clothing/head/roguetown/helmet/skullcap/steel/artifact = 1,
+	/obj/item/clothing/cloak/tabard/stabard/artifact = 1,
 	/obj/item/rogueweapon/whip/spiderwhip/artifact = 1,
 	/obj/item/rogueweapon/flail/sflail/artifact = 1,
 	/obj/item/clothing/gloves/roguetown/chain/contraption/voltic/artifact = 1,
@@ -112,6 +114,18 @@ GLOBAL_LIST_INIT(dungeon_bonus_loot, list(
 	pool -= .
 	if(!ispath(., /datum/dungeon_loot_batch))
 		SSdungeons.dropped_loot |= .
+
+/proc/get_rumor_candidates(list/pool, tagged_only = FALSE)
+	. = list()
+	for(var/loot_type in pool)
+		if(ispath(loot_type, /datum/dungeon_loot_batch) || (loot_type in SSdungeons.dropped_loot))
+			continue
+		var/obj/loot_path = loot_type
+		if(!initial(loot_path.artifact_glow))
+			continue
+		if(tagged_only && !initial(loot_path.artifact_tag))
+			continue
+		. += loot_type
 
 /proc/take_global_dungeon_loot(list/gear, list/utilities, gear_chance = DUNGEON_GLOBAL_GEAR_CHANCE)
 	return take_dungeon_loot(prob(gear_chance) ? gear : utilities)

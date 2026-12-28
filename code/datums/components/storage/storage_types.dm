@@ -116,6 +116,10 @@
 	screen_max_rows = 2
 	screen_max_columns = 2
 
+/datum/component/storage/concrete/roguetown/cloak/artifact_surcoat
+	screen_max_rows = ARTIFACT_SURCOAT_ROWS
+	screen_max_columns = ARTIFACT_SURCOAT_COLUMNS
+
 /datum/component/storage/concrete/roguetown/cloak/lord
 	max_w_class = WEIGHT_CLASS_BULKY
 

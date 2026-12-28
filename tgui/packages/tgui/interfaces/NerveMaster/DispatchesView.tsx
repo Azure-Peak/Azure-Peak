@@ -112,7 +112,12 @@ export const DispatchesView = (props: { data: Data }) => {
                   <div>
                     <b>{encampment.name}</b>
                     {!!encampment.region && (
-                      <span style={smallSoft}> - {encampment.region}</span>
+                      <span style={smallSoft}>
+                        {' - '}
+                        {[encampment.region, encampment.location]
+                          .filter(Boolean)
+                          .join(', ')}
+                      </span>
                     )}
                   </div>
                   <div style={{ paddingLeft: '10px' }}>
@@ -123,6 +128,13 @@ export const DispatchesView = (props: { data: Data }) => {
                       </span>
                     )}
                   </div>
+                  {!!encampment.rumor && (
+                    <div style={{ paddingLeft: '10px' }}>
+                      <span style={smallSoft}>
+                        Rumored artifact: {encampment.rumor}
+                      </span>
+                    </div>
+                  )}
                 </div>
               );
             })}

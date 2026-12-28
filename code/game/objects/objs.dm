@@ -42,6 +42,7 @@
 	var/blade_dulling = FALSE
 
 	var/artifact_glow
+	var/artifact_tag
 
 	var/debris = null
 	var/static_debris = null
