@@ -1,4 +1,4 @@
-// BASE
+// BASEgfdaggg
 /obj/item/clothing/suit/roguetown/armor/plate
 	slot_flags = ITEM_SLOT_ARMOR
 	name = "steel half-plate"
