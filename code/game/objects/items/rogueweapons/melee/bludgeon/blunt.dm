@@ -720,6 +720,16 @@
 	smelt_bar_num = 3 //Please don't...
 	max_integrity = 370
 
+/obj/item/rogueweapon/mace/maul/noc //Mace/Maul for Noccite Azurcaephan
+	name = "Umbra"
+	desc = "A maul which takes origin in the deepest depths of Hammerhold, design modernized and modified to bear both lighter material and enchantment. \
+	The moonlit hue shall divine dark from lite and knowledge from ignorance with a single swoop of its might. <br><br> \
+	<font color='1B1B2A'>'--For as surely as Nite is to turn into Dae, so too shall Dae turn into Nite'</font>"
+	icon_state = "nochammer"
+	smeltresult = /obj/item/ingot/steel
+	minstr = 10 // Lowered to 10 from 11 to allow for statpacks that decrease strength.
+	wdefense_wbonus = 4 // May be changed. Trying to get a feel for it.
+
 /obj/item/rogueweapon/mace/maul/grand
 	name = "grand maul"
 	desc = "You could probably crack a man's spine just by tapping them with this. \

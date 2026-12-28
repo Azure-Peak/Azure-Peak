@@ -194,6 +194,11 @@
 			"r_hand" = /obj/item/rogueweapon/mace/goden/steel,
 			"backr" = /obj/item/rogueweapon/scabbard/gwstrap,
 		),
+		"Umbra" = list(
+			"skills" = list(/datum/skill/combat/maces = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/mace/maul/noc,
+			"backr" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
 		"Holy See Axe" = list(
 			"skills" = list(/datum/skill/combat/axes = SKILL_LEVEL_EXPERT),
 			"r_hand" = /obj/item/rogueweapon/stoneaxe/battle/holyseeaxe,
