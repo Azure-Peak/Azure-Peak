@@ -151,3 +151,8 @@
 #define SEVERITY_TYPE_WHP "whp"
 /// Wound severity is determined by how burnt the host limb is (burn_dam as a percent of max_damage)
 #define SEVERITY_TYPE_BURN "burn"
+
+#define PSYDONITE_REGEN_WOUND_HEAL 0.4
+#define PSYDONITE_REGEN_BLOODED_WOUND_HEAL 0.6
+#define PSYDONITE_REGEN_MAX_SEVERITY WOUND_SEVERITY_SEVERE
+#define PSYDONIAN_GRIT_PAIN_RELIEF 0.2

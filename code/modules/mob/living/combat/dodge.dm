@@ -106,6 +106,8 @@
 		return FALSE
 	if(check_turf.density)
 		return FALSE
+	if(check_turf.GetComponent(/datum/component/active_evade))
+		return FALSE
 	for(var/atom/movable/AM in check_turf.contents)
 		if(AM.density)
 			return FALSE
@@ -197,10 +199,6 @@
 		if(!(defender.mobility_flags & MOBILITY_STAND))
 			prob2defend *= 0.25
 			ignore_DE_bonus = TRUE
-
-		if(defender_human && HAS_TRAIT(defender_human, TRAIT_SENTINELOFWITS))
-			var/sentinel = defender_human.calculate_sentinel_bonus()
-			prob2defend += sentinel
 
 		if(attacker_human && HAS_TRAIT(attacker_human, TRAIT_ARMOUR_LIKED))
 			if(HAS_TRAIT(attacker_human, TRAIT_FENCERDEXTERITY))

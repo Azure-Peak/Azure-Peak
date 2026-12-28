@@ -246,8 +246,8 @@
 		perp_dir2 = SOUTH
 	var/turf/left = get_step(center, perp_dir1)
 	var/turf/right = get_step(center, perp_dir2)
-	if(left) turfs += left
-	if(right) turfs += right
+	if(left && !left.GetComponent(/datum/component/active_evade)) turfs += left
+	if(right && !right.GetComponent(/datum/component/active_evade)) turfs += right
 	return turfs
 
 /datum/action/cooldown/spell/air_strike/proc/get_forward_line(turf/center, facing, length = 3)

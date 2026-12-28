@@ -84,6 +84,8 @@ SUBSYSTEM_DEF(treasury)
 	var/list/poll_levy_owed = list()
 	var/list/poll_levies = list()
 	var/list/poll_levy_grace_until = list()
+	var/list/goldleech_debts = list()
+	var/list/goldleech_draw_until = list()
 	var/levy_rates_changed_day = -1
 	var/list/royal_subsidy_spent = list()
 	var/list/cached_market_rows = null
@@ -338,6 +340,7 @@ SUBSYSTEM_DEF(treasury)
 		send_ooc_note(source ? "<b>MEISTER:</b> You received [format_mammon(amt)]m. ([source])" : "<b>MEISTER:</b> You received [format_mammon(amt)]m.", name = target_name)
 		log_game("CROWN GRANT: [usr ? key_name(usr) : "system"] granted [amt]m to [istype(target, /mob/living) ? key_name(target) : target_name] via [source || "unknown"]")
 		if(isliving(target))
+			collect_goldleech_debt(target)
 			collect_poll_levy_arrears(target)
 	else
 		if(SSgamemode?.roundvoteend)
@@ -387,6 +390,7 @@ SUBSYSTEM_DEF(treasury)
 	if(!account)
 		return FALSE
 	mint(account, amt, "Meister deposit by [character.real_name]", null, LEDGER_CITIZEN_COIN_IN)
+	collect_goldleech_debt(character)
 	collect_poll_levy_arrears(character)
 	return list(amt, 0)
 
@@ -507,6 +511,8 @@ SUBSYSTEM_DEF(treasury)
 	write_off_poll_levy_receivable(poll_levy_owed[person] || 0, "Poll levy arrears written off (departed)")
 	poll_levy_owed -= person
 	poll_levy_grace_until -= person
+	goldleech_debts -= person
+	goldleech_draw_until -= person
 	return TRUE
 
 /datum/controller/subsystem/treasury/proc/apply_rate_adjustments(list/adjustments, good_announcement_text, bad_announcement_text)

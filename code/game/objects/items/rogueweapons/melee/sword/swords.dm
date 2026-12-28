@@ -2202,6 +2202,7 @@
 	wbalance = WBALANCE_HEAVY //Stronger but sturdier executioner's sword, exchanging its peelage for an armor-piercing variant of Ansari's knockback variable.
 	minstr = 13 //Should be uncraftable, but obtainable through other variants. Challenge classes, dungeon rewards?
 	wdefense = 9
+	wdefense_wbonus = 0
 	minstr_req = TRUE
 	max_blade_int = 400
 
