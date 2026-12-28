@@ -78,7 +78,7 @@
 	var/zap_targets = 2
 	var/zap_interval = 1 SECONDS
 	var/list/last_zapped = list()
-	var/linger_delay = 1 SECONDS
+	var/linger_delay = 1.5 SECONDS
 	var/linger_time = 5 SECONDS
 	var/linger_interval = 0.5 SECONDS
 	var/linger_radius = 2
