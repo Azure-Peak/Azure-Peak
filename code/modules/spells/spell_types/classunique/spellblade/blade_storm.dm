@@ -191,7 +191,7 @@
 			if(dx == 0 && dy == 0)
 				continue
 			var/turf/T = locate(center.x + dx, center.y + dy, center.z)
-			if(T)
+			if(T && !T.GetComponent(/datum/component/active_evade))
 				ring += T
 	return ring
 

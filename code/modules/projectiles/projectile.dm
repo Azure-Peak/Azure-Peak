@@ -462,6 +462,11 @@
 		if(damage)
 			damage = round(damage * dam_falloff_factor)
 
+	if(T && T.GetComponent(/datum/component/active_evade))
+		var/datum/component/active_evade/AE = T.GetComponent(/datum/component/active_evade)
+		AE.projectile_react(src)
+		return
+
 	if(QDELETED(src) || !T || !target)		//We're done, nothing's left.
 		if((qdel_self == FORCE_QDEL) || ((qdel_self == QDEL_SELF) && !temporary_unstoppable_movement && !CHECK_BITFIELD(movement_type, UNSTOPPABLE)))
 			qdel(src)
@@ -793,6 +798,10 @@
 		var/turf/T = trajectory.return_turf()
 		if(!istype(T))
 			qdel(src)
+			return
+		if(T.GetComponent(/datum/component/active_evade))
+			var/datum/component/active_evade/AE = T.GetComponent(/datum/component/active_evade)
+			AE.projectile_react(src)
 			return
 		if(T.z != loc.z)
 			var/old = loc

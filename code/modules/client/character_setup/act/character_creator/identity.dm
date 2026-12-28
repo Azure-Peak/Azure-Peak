@@ -99,7 +99,13 @@
 			var/pronouns_input = tgui_input_list(user, "Choose your character's pronouns", "PRONOUNS", GLOB.pronouns_list, pronouns)
 			if(pronouns_input)
 				verbose_pref_log_change(user, "notice", "Pronouns", pronouns, pronouns_input)
+				var/datum/descriptor_choice/stature_choice = DESCRIPTOR_CHOICE(/datum/descriptor_choice/stature)
+				var/datum/descriptor_entry/stature_entry = get_descriptor_entry_for_choice(/datum/descriptor_choice/stature)
+				var/stature_is_default = stature_entry?.descriptor_type == stature_choice.get_default_descriptor(src)
 				pronouns = pronouns_input
+				// Keep an untouched stature in line with the new pronouns
+				if(stature_is_default)
+					stature_entry.descriptor_type = stature_choice.get_default_descriptor(src)
 			return CHARACTER_ACT_DATA_UPDATE
 
 		if("titles")

@@ -109,7 +109,7 @@
 /datum/brewing_recipe/luxintenebre
 	name = "Wine, Lux"
 	category = "Other"
-	bottle_name = "luxintebere" // knockoff divine whip wine (magical penis wine)
+	bottle_name = "luxintebere"
 	bottle_desc = "A potentially heretickal brew, Lux, when fermented, breaks down into Vitae, which can further ferment into a delectable wine."
 	reagent_to_brew = /datum/reagent/consumable/ethanol/luxwine
 	output_bottle_type = /obj/item/reagent_containers/glass/bottle/brewing_bottle/luxintenebre

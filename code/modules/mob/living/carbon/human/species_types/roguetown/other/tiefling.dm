@@ -143,7 +143,8 @@
 		"Tosiz" = SKIN_COLOR_TOSIZ,
 		"Velothel" = SKIN_COLOR_VELOTHEL,
 		"Xir" = SKIN_COLOR_XIR,
-		"Esse" = SKIN_COLOR_ESSE
+		"Esse" = SKIN_COLOR_ESSE,
+		"Saphyra" = SKIN_COLOR_SAPHYRA
 	)
 
 /datum/species/tieberian/get_hairc_list()

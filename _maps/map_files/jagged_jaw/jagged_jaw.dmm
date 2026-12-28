@@ -24684,6 +24684,7 @@
 /obj/item/roguekey/walls,
 /obj/item/roguekey/walls,
 /obj/item/roguekey/walls,
+/obj/item/reagent_containers/food/snacks/smallrat/baroncheddar,
 /turf/open/floor/rogue/ruinedwood/spiral,
 /area/rogue/indoors/town/steward)
 "cXf" = (
@@ -26606,6 +26607,7 @@
 /obj/item/roguekey/steward,
 /obj/item/roguekey/walls,
 /obj/item/roguekey/manor,
+/obj/item/reagent_containers/food/snacks/smallrat/ratthew,
 /turf/open/floor/rogue/ruinedwood/spiral,
 /area/rogue/indoors/town/steward)
 "diw" = (
@@ -40996,17 +40998,6 @@
 /obj/structure/stairs/stone,
 /turf/open/floor/rogue/naturalstone,
 /area/rogue/under/cave/grim)
-"eUc" = (
-/obj/effect/decal/edge{
-	color = "#3f3f3f";
-	dir = 1
-	},
-/mob/living/simple_animal/hostile/retaliate/rogue/cat{
-	name = "Pimsy";
-	desc = "The stewards other beloved cat."
-	},
-/turf/open/floor/rogue/churchbrick,
-/area/rogue/indoors/town/steward)
 "eUe" = (
 /obj/structure/fluff/railing/border,
 /turf/open/floor/rogue/ruinedwood/turned,
@@ -137624,6 +137615,10 @@
 "qBI" = (
 /turf/closed/wall/mineral/rogue/stonebrick,
 /area/rogue/outdoors/town/grim)
+"qBK" = (
+/mob/living/simple_animal/pet/cat/rogue/steward2,
+/turf/open/floor/rogue/ruinedwood/spiral,
+/area/rogue/indoors/town/steward)
 "qBL" = (
 /obj/structure/rack/rogue/shelf/big{
 	icon_state = "shelf_biggest";
@@ -635340,7 +635335,7 @@ poX
 mPE
 afY
 gkl
-mhx
+qBK
 mhx
 fNH
 vDi
@@ -758728,7 +758723,7 @@ kCX
 aRJ
 mhx
 uYN
-eUc
+tvY
 wYH
 wYH
 wAz

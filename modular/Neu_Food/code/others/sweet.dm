@@ -30,17 +30,6 @@
 		eater.adjustToxLoss(5)
 	return ..()
 
-/obj/item/reagent_containers/food/snacks/chocolate/Initialize(mapload)
-	. = ..()
-	var/static/list/slapcraft_recipe_list = list(
-		/datum/crafting_recipe/roguetown/cooking/chocolatedry,
-		)
-
-	AddElement(
-		/datum/element/slapcrafting,\
-		slapcraft_recipes = slapcraft_recipe_list,\
-		)
-
 /obj/item/reagent_containers/food/snacks/chocolate/slice
 	name = "quarter chocolate ingot"
 	desc = "An unbelievably decadent quarter of fudge, made with Etrusca's cocoa beans and Aavnr's saiga milk. A \

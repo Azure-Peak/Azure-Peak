@@ -61,6 +61,7 @@ SUBSYSTEM_DEF(outdoor_effects)
 														new /datum/time_of_day/midnight())
 	var/alist/turf_weather_affectable_z_levels = alist()
 	var/next_day = FALSE // Resets when station_time is less than the next start time.
+	var/ceiling_pass = 0
 
 // /datum/controller/subsystem/outdoor_effects/proc/fullPlonk()
 //	for(var/zlevel in SSmapping.levels_by_trait(ZTRAIT_WEATHER_STUFF))
@@ -163,10 +164,11 @@ SUBSYSTEM_DEF(outdoor_effects)
 				weather_planes_need_vis.Cut(1, i+1)
 				i = 0
 
+	ceiling_pass++
 	for (i in 1 to GLOB.SUNLIGHT_QUEUE_WORK.len)
 		var/turf/T = GLOB.SUNLIGHT_QUEUE_WORK[i]
 		if(T)
-			T.update_sky_and_weather_states()
+			T.update_sky_and_weather_states(ceiling_pass)
 			if(T.outdoor_effect)
 				GLOB.SUNLIGHT_QUEUE_UPDATE += T.outdoor_effect
 
