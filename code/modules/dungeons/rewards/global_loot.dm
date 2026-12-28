@@ -77,11 +77,23 @@ GLOBAL_LIST_INIT(dungeon_bonus_loot, list(
 /datum/dungeon_loot_batch
 	var/amount = 1
 	var/allow_repeats = FALSE
+	var/avoids_dropped_loot = FALSE
 	var/list/loot = list()
 
 /proc/take_dungeon_loot(list/pool)
-	. = pickweight(pool)
+	var/list/fresh = pool.Copy()
+	fresh -= SSdungeons.dropped_loot
+	var/has_fresh_unique = FALSE
+	for(var/loot_type in fresh)
+		if(!ispath(loot_type, /datum/dungeon_loot_batch))
+			has_fresh_unique = TRUE
+			break
+	. = pickweight(has_fresh_unique ? fresh : pool)
+	if(!.)
+		return
 	pool -= .
+	if(!ispath(., /datum/dungeon_loot_batch))
+		SSdungeons.dropped_loot |= .
 
 /proc/take_global_dungeon_loot(list/gear, list/utilities, gear_chance = DUNGEON_GLOBAL_GEAR_CHANCE)
 	return take_dungeon_loot(prob(gear_chance) ? gear : utilities)
@@ -96,7 +108,7 @@ GLOBAL_LIST_INIT(dungeon_bonus_loot, list(
 	for(var/i in 1 to batch.amount)
 		if(!length(picks))
 			break
-		var/picked = pickweight(picks)
+		var/picked = batch.avoids_dropped_loot ? take_dungeon_loot(picks) : pickweight(picks)
 		if(!batch.allow_repeats)
 			picks -= picked
 		. += spawn_dungeon_loot(picked, spawn_turf)
@@ -131,6 +143,9 @@ GLOBAL_LIST_INIT(dungeon_bonus_loot, list(
 	loot = list(
 		/obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/slurbow/artifact = 1,
 	)
+
+/datum/dungeon_loot_batch/global_gear
+	avoids_dropped_loot = TRUE
 
 /datum/dungeon_loot_batch/global_gear/New()
 	. = ..()

@@ -12,6 +12,7 @@ SUBSYSTEM_DEF(dungeons)
 	var/list/layout_levels = list()
 	var/can_add_layout_levels = FALSE
 	var/list/unknown_portals = list()
+	var/list/dropped_loot = list()
 
 /datum/controller/subsystem/dungeons/PreInit()
 	for(var/dungeon_type in subtypesof(/datum/dungeon))
