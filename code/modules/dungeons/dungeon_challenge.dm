@@ -1,6 +1,9 @@
 /datum/dungeon_challenge
 	var/datum/dungeon/dungeon
-	var/datum/weakref/boss_ref
+	var/list/ghost_boss_refs = list()
+	var/list/waiting
+	var/contested = FALSE
+	var/ghost_extra_bosses = 0
 	var/polling = TRUE
 	var/gate_opened = FALSE
 	var/taken = FALSE
@@ -22,6 +25,7 @@
 	return ..()
 
 /datum/dungeon_challenge/proc/poll()
+	ghost_extra_bosses = dungeon.get_ghost_extra_boss_count()
 	var/list/candidates = pollGhostCandidates(get_question(), ROLE_NOTORIOUS_BOUNTY, null, null, DUNGEON_CHALLENGE_POLL_TIME, POLL_IGNORE_DUNGEON_BOSS)
 	if(QDELETED(src))
 		return
@@ -31,9 +35,11 @@
 			eligible += candidate
 	var/mob/living/boss = dungeon.boss_ref?.resolve()
 	if(length(eligible) && boss && boss.stat != DEAD && !boss.key && dungeon.state == DUNGEON_STATE_OCCUPIED)
-		hand_over(boss, pick_ghost_roll_winner(eligible, length(eligible) > 1, DUNGEON_CHALLENGE_ROLL_LABEL))
-		award_ghost_roll_tokens(eligible, DUNGEON_CHALLENGE_ROLL_LABEL)
+		contested = length(eligible) > 1 + ghost_extra_bosses
+		hand_over(boss, pick_ghost_roll_winner(eligible, contested, DUNGEON_CHALLENGE_ROLL_LABEL))
+		waiting = eligible
 	dungeon.activate_boss_fight()
+	settle_roll()
 	notify_spectators()
 	if(!taken)
 		gate_timer = addtimer(CALLBACK(src, PROC_REF(end)), DUNGEON_CHALLENGE_GATE_DELAY, TIMER_STOPPABLE)
@@ -55,20 +61,44 @@
 	var/list/names = list()
 	for(var/mob/living/player as anything in dungeon.get_players())
 		names += player.real_name
-	return "Would you like to play as [boss?.real_name], Dungeon Boss of [dungeon.name], fighting: [english_list(names, nothing_text = "adventurers")]?"
+	. = "Would you like to play as [boss?.real_name], Dungeon Boss of [dungeon.name], fighting: [english_list(names, nothing_text = "adventurers")]?"
+	if(ghost_extra_bosses)
+		. += " [ghost_extra_bosses] more winner\s will play another boss."
 
-/datum/dungeon_challenge/proc/hand_over(mob/living/boss, mob/dead/chosen)
+/datum/dungeon_challenge/proc/fill_extra_bosses(list/extras)
+	. = 0
+	if(taken)
+		for(var/mob/living/extra as anything in extras)
+			if(. >= ghost_extra_bosses || !length(waiting))
+				break
+			hand_over(extra, pick_ghost_roll_winner(waiting, contested, DUNGEON_CHALLENGE_ROLL_LABEL), TRUE)
+			.++
+	settle_roll()
+
+/datum/dungeon_challenge/proc/settle_roll()
+	if(length(waiting))
+		award_ghost_roll_tokens(waiting, DUNGEON_CHALLENGE_ROLL_LABEL)
+	waiting = null
+
+/datum/dungeon_challenge/proc/is_ghost_boss(mob/living/target)
+	return WEAKREF(target) in ghost_boss_refs
+
+/datum/dungeon_challenge/proc/hand_over(mob/living/boss, mob/dead/chosen, is_extra = FALSE)
 	boss.accept_ghost_player(chosen)
-	boss_ref = WEAKREF(boss)
+	ghost_boss_refs += WEAKREF(boss)
 	RegisterSignal(boss, COMSIG_MOVABLE_MOVED, PROC_REF(on_boss_moved))
-	taken = TRUE
-	record_round_statistic(STATS_DUNGEON_CHALLENGES_TAKEN)
 	record_notorious_play(boss.ckey)
-	to_chat(boss, span_danger("You are [boss.real_name], the owner of [dungeon.name]. Foolish adventurers have come for you!"))
+	if(is_extra)
+		to_chat(boss, span_danger("You are [boss.real_name], a second boss of [dungeon.name]. Foolish adventurers have come for you!"))
+	else
+		taken = TRUE
+		record_round_statistic(STATS_DUNGEON_CHALLENGES_TAKEN)
+		to_chat(boss, span_danger("You are [boss.real_name], the owner of [dungeon.name]. Foolish adventurers have come for you!"))
 	to_chat(boss, span_danger("You cannot leave. The battle ends when you die or the challenger does."))
 	to_chat(boss, span_boldnotice(GHOST_BOSS_RULES_LINE))
-	log_game("[key_name(boss)] took the boss of [dungeon.name] in a dungeon challenge.")
-	message_admins("[key_name_admin(boss)] took the boss of [dungeon.name] in a dungeon challenge at [ADMIN_COORDJMP(boss)].")
+	var/role = is_extra ? "an extra boss" : "the boss"
+	log_game("[key_name(boss)] took [role] of [dungeon.name] in a dungeon challenge.")
+	message_admins("[key_name_admin(boss)] took [role] of [dungeon.name] in a dungeon challenge at [ADMIN_COORDJMP(boss)].")
 
 /datum/dungeon_challenge/proc/open_gate()
 	if(gate_opened)
@@ -82,7 +112,7 @@
 		to_chat(player, message)
 
 /datum/dungeon_challenge/proc/enlist(mob/living/player)
-	if(!taken || player == boss_ref?.resolve())
+	if(!taken || is_ghost_boss(player))
 		return
 	var/datum/weakref/player_ref = WEAKREF(player)
 	if(player_ref in challengers)
@@ -123,8 +153,8 @@
 
 /datum/dungeon_challenge/proc/tick()
 	tick_timer = null
-	var/mob/living/boss = boss_ref?.resolve()
-	if(!boss || boss.stat == DEAD || !boss.key)
+	var/list/playing = get_playing_bosses()
+	if(!length(playing))
 		end()
 		return
 	drop_fled()
@@ -132,8 +162,19 @@
 	if(!length(active))
 		end()
 		return
-	ping_nearest(boss, active)
+	for(var/mob/living/boss as anything in playing)
+		ping_nearest(boss, active)
 	tick_timer = addtimer(CALLBACK(src, PROC_REF(tick)), DUNGEON_CHALLENGE_TICK, TIMER_STOPPABLE)
+
+/datum/dungeon_challenge/proc/get_playing_bosses()
+	. = list()
+	for(var/datum/weakref/boss_ref as anything in ghost_boss_refs.Copy())
+		var/mob/living/boss = boss_ref.resolve()
+		if(boss && boss.stat != DEAD && boss.key)
+			. += boss
+			continue
+		ghost_boss_refs -= boss_ref
+		release_boss(boss)
 
 /datum/dungeon_challenge/proc/drop_fled()
 	for(var/datum/weakref/challenger_ref as anything in challengers.Copy())
@@ -173,13 +214,14 @@
 	if(QDELETED(src))
 		return
 	open_gate()
-	release_boss()
+	for(var/datum/weakref/boss_ref as anything in ghost_boss_refs)
+		release_boss(boss_ref.resolve())
+	ghost_boss_refs.Cut()
 	restore_fallen()
 	dungeon.challenge = null
 	qdel(src)
 
-/datum/dungeon_challenge/proc/release_boss()
-	var/mob/living/boss = boss_ref?.resolve()
+/datum/dungeon_challenge/proc/release_boss(mob/living/boss)
 	if(!boss)
 		return
 	UnregisterSignal(boss, COMSIG_MOVABLE_MOVED)

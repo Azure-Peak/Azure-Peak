@@ -22,6 +22,9 @@
 	boss_types = list(
 		/mob/living/carbon/human/species/skeleton/npc/fallenduke = 1,
 	)
+	extra_boss_types = list(
+		/mob/living/carbon/human/species/dwarfskeleton/ambush/knight = 1,
+	)
 	boss_guard_types = list(
 		/mob/living/carbon/human/species/skeleton/npc/hardspread = 2,
 		/mob/living/carbon/human/species/skeleton/npc/archer = 1,

@@ -24,9 +24,8 @@
 		to_chat(user, span_userdanger("The portal will throw me out in [DisplayTimeText(run_deadline - world.time)]."))
 
 /datum/dungeon/proc/record_clearers()
-	var/mob/living/boss = boss_ref?.resolve()
 	for(var/mob/living/clearer as anything in GLOB.mob_living_list)
-		if(clearer == boss || !is_type_in_list(get_area(clearer), area_types))
+		if(is_boss(clearer) || !is_type_in_list(get_area(clearer), area_types))
 			continue
 		var/clearer_ckey = clearer.ckey || ckey(clearer.mind?.key)
 		if(!clearer_ckey && iscarbon(clearer))
@@ -79,7 +78,7 @@
 	return exit_turf
 
 /datum/dungeon/proc/get_return_block(mob/living/user)
-	if(user == boss_ref?.resolve())
+	if(is_boss(user))
 		return "I cannot leave [name]."
 	return null
 
@@ -111,16 +110,15 @@
 /datum/dungeon/proc/can_return(mob/living/occupant)
 	if(occupant.stat == DEAD)
 		return TRUE
-	if(occupant == boss_ref?.resolve())
+	if(is_boss(occupant))
 		return FALSE
 	return occupant.client || occupant.mind || had_player(occupant) || is_tame(occupant)
 
 /datum/dungeon/proc/toss_players()
 	tell_players(span_warning("The portal throws me out."))
 	send_return_area(get_exit_turf())
-	var/mob/living/boss = boss_ref?.resolve()
 	for(var/mob/living/player as anything in GLOB.mob_living_list.Copy())
-		if(player == boss || !is_type_in_list(get_area(player), area_types))
+		if(is_boss(player) || !is_type_in_list(get_area(player), area_types))
 			continue
 		if(isbrain(player))
 			if(player.mind)

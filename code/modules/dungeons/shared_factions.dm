@@ -160,6 +160,7 @@
 
 /datum/dungeon_faction/fae
 	name = "fae"
+	extra_boss_allowed = FALSE
 	boss_types = list(
 		/mob/living/simple_animal/hostile/retaliate/rogue/fae/sylph = 1,
 	)
@@ -186,6 +187,7 @@
 
 /datum/dungeon_faction/desert_beasts
 	name = "desert beasts"
+	extra_boss_allowed = FALSE
 	boss_types = list(
 		/mob/living/simple_animal/hostile/retaliate/rogue/ifrit/matriarch = 1,
 	)

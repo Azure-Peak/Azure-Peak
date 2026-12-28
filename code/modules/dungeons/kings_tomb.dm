@@ -24,6 +24,9 @@
 	boss_types = list(
 		/mob/living/carbon/human/species/skeleton/unstrippable_npc/forgotten_king = 1,
 	)
+	extra_boss_types = list(
+		/mob/living/carbon/human/species/skeleton/unstrippable_npc/king_guard = 1,
+	)
 	mook_types = list(
 		/mob/living/simple_animal/hostile/rogue/spectral = 1,
 		/mob/living/simple_animal/hostile/rogue/spectral/servant = 1,

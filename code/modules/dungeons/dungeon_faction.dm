@@ -5,6 +5,7 @@
 	var/datum/quest_faction/quest_faction
 	var/list/boss_types = list()
 	var/list/extra_boss_types = list()
+	var/extra_boss_allowed = TRUE
 	var/list/boss_guard_types = list()
 	var/list/guard_types = list()
 	var/list/extra_guard_types = list()

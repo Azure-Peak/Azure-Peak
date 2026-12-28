@@ -4,6 +4,7 @@
 	clear_value = DESERT_PYRAMID_CLEAR_VALUE_MIN
 	clear_value_max = DESERT_PYRAMID_CLEAR_VALUE_MAX
 	boss_guards = DESERT_PYRAMID_BOSS_GUARDS
+	extra_bosses = list()
 	lever_rooms = DESERT_PYRAMID_LEVER_ROOMS
 	lever_room_loot = DESERT_PYRAMID_LEVER_ROOM_LOOT
 	lever_room_guards = DESERT_PYRAMID_LEVER_ROOM_GUARDS
@@ -30,6 +31,7 @@
 
 /datum/dungeon_faction/desert_pyramid/void_drake
 	name = "the void drake"
+	extra_boss_allowed = FALSE
 	mook_types = list(
 		/mob/living/simple_animal/hostile/retaliate/rogue/spider/rock = 3,
 		/mob/living/carbon/human/species/skeleton/npc/easy = 2,

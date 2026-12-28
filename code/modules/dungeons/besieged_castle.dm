@@ -8,7 +8,6 @@
 	global_gear_chance = BESIEGED_CASTLE_GLOBAL_GEAR_CHANCE
 	boss_guards = BESIEGED_CASTLE_BOSS_GUARDS
 	ghost_boss_guards = BESIEGED_CASTLE_GHOST_BOSS_GUARDS
-	extra_bosses = list()
 	lever_rooms = BESIEGED_CASTLE_LEVER_ROOMS
 	lever_room_loot = BESIEGED_CASTLE_LEVER_ROOM_LOOT
 	lever_room_guards = BESIEGED_CASTLE_LEVER_ROOM_GUARDS
@@ -33,6 +32,9 @@
 	faction_id = QUEST_FACTION_LICH_DEADITE
 	boss_types = list(
 		/mob/living/carbon/human/species/skeleton/unstrippable_npc/zizo_pyromancer = 1,
+	)
+	extra_boss_types = list(
+		/mob/living/carbon/human/species/dwarfskeleton/ambush/knight = 1,
 	)
 	boss_guard_types = list(
 		/mob/living/carbon/human/species/skeleton/npc/hard = 1,

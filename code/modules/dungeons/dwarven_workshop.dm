@@ -22,6 +22,7 @@
 
 /datum/dungeon_faction/dwarven_workshop/infernals
 	name = "infernals"
+	extra_boss_allowed = FALSE
 	boss_types = list(
 		/mob/living/simple_animal/hostile/retaliate/rogue/infernal/fiend = 1,
 	)
