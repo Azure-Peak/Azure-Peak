@@ -36,7 +36,10 @@
 	)
 	variants = list(
 		"mastery" = list(
-			VARIANT_ADDITIVE =/datum/action/cooldown/spell/projectile/pyroclasm,
+			VARIANT_ADDITIVE = list(
+				/datum/action/cooldown/spell/projectile/fireball/barrage/greater,
+				/datum/action/cooldown/spell/projectile/pyroclasm,
+			),
 		),
 		"gefechtsgelehrter" = list(
 			VARIANT_ADDITIVE = /datum/action/cooldown/spell/fire_strike,

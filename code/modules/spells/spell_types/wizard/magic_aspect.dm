@@ -144,10 +144,11 @@ GLOBAL_LIST_INIT(npc_skipped_spells, list(
 	for(var/base_path in swaps)
 		var/upgrade_path = swaps[base_path]
 		if(base_path == VARIANT_ADDITIVE)
-			// Additive mastery - grant new spell without removing anything
-			var/datum/added = new upgrade_path
-			mark_aspect_spell(added)
-			target.AddSpell(added)
+			// Additive mastery - grant new spells without removing anything
+			for(var/added_path in (islist(upgrade_path) ? upgrade_path : list(upgrade_path)))
+				var/datum/added = new added_path
+				mark_aspect_spell(added)
+				target.AddSpell(added)
 			continue
 		var/datum/existing = target.get_spell(base_path)
 		if(existing)
@@ -191,12 +192,13 @@ GLOBAL_LIST_INIT(npc_skipped_spells, list(
 	for(var/variant_name in variants)
 		var/list/swaps = variants[variant_name]
 		for(var/base_path in swaps)
-			var/upgrade_path = swaps[base_path]
-			if(LAZYLEN(skip_spells) && (upgrade_path in skip_spells))
-				continue
-			var/datum/existing = target.get_spell(upgrade_path, specific = TRUE)
-			if(existing)
-				target.RemoveSpell(existing)
+			var/upgrade_paths = swaps[base_path]
+			for(var/upgrade_path in (islist(upgrade_paths) ? upgrade_paths : list(upgrade_paths)))
+				if(LAZYLEN(skip_spells) && (upgrade_path in skip_spells))
+					continue
+				var/datum/existing = target.get_spell(upgrade_path, specific = TRUE)
+				if(existing)
+					target.RemoveSpell(existing)
 	for(var/spell_path in pointbuy_spells)
 		if(LAZYLEN(skip_spells) && (spell_path in skip_spells))
 			continue
