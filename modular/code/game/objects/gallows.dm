@@ -95,7 +95,7 @@
 
 			var/mob/living/carbon/human/hanged_mob = M
 			if(HAS_TRAIT(hanged_mob, TRAIT_EASYDISMEMBER) || HAS_TRAIT(hanged_mob, TRAIT_CRITICAL_WEAKNESS))	//Revenants & those with crit-weakness have a chance to have their head pop off.
-				if(prob(25))
+				if(prob(10))
 					if(head.dismemberable)
 						playsound(buckled_mob.loc, 'sound/items/uncork.ogg', 30, 1, -1)
 						playsound(buckled_mob.loc, 'sound/combat/crit2.ogg', 30, 1, -1)
