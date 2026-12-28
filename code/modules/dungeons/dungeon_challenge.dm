@@ -31,8 +31,10 @@
 			eligible += candidate
 	var/mob/living/boss = dungeon.boss_ref?.resolve()
 	if(length(eligible) && boss && boss.stat != DEAD && !boss.key && dungeon.state == DUNGEON_STATE_OCCUPIED)
-		hand_over(boss, pick(eligible))
+		hand_over(boss, pick_ghost_roll_winner(eligible, length(eligible) > 1, DUNGEON_CHALLENGE_ROLL_LABEL))
+		award_ghost_roll_tokens(eligible, DUNGEON_CHALLENGE_ROLL_LABEL)
 	dungeon.activate_boss_fight()
+	notify_spectators()
 	if(!taken)
 		gate_timer = addtimer(CALLBACK(src, PROC_REF(end)), DUNGEON_CHALLENGE_GATE_DELAY, TIMER_STOPPABLE)
 		return
@@ -41,6 +43,12 @@
 	for(var/mob/living/player as anything in dungeon.get_players())
 		enlist(player)
 	tick_timer = addtimer(CALLBACK(src, PROC_REF(tick)), DUNGEON_CHALLENGE_TICK, TIMER_STOPPABLE)
+
+/datum/dungeon_challenge/proc/notify_spectators()
+	var/mob/living/boss = dungeon.boss_ref?.resolve()
+	if(!boss || boss.stat == DEAD)
+		return
+	notify_ghosts("Adventurers challenge [boss.real_name] in [dungeon.name].", source = boss, action = NOTIFY_ORBIT, header = "Dungeon Boss", ignore_key = POLL_IGNORE_DUNGEON_BOSS)
 
 /datum/dungeon_challenge/proc/get_question()
 	var/mob/living/boss = dungeon.boss_ref?.resolve()
@@ -55,6 +63,7 @@
 	RegisterSignal(boss, COMSIG_MOVABLE_MOVED, PROC_REF(on_boss_moved))
 	taken = TRUE
 	record_round_statistic(STATS_DUNGEON_CHALLENGES_TAKEN)
+	record_notorious_play(boss.ckey)
 	to_chat(boss, span_danger("You are [boss.real_name], the owner of [dungeon.name]. Foolish adventurers have come for you!"))
 	to_chat(boss, span_danger("You cannot leave. The battle ends when you die or the challenger does."))
 	to_chat(boss, span_boldnotice(GHOST_BOSS_RULES_LINE))

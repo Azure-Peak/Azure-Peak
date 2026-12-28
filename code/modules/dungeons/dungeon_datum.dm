@@ -30,7 +30,7 @@
 	var/list/boss_fight_spawns = list()
 	var/list/boss_guards = list()
 	var/list/ghost_boss_guards = list()
-	var/list/extra_bosses = list()
+	var/list/extra_bosses = DUNGEON_EXTRA_BOSSES
 	var/fight_scale = 0
 	var/challenge_beaten = FALSE
 	var/guard_spot_budget = DUNGEON_GUARD_SPOT_BUDGET
@@ -410,8 +410,7 @@
 		return
 	boss_fight_active = TRUE
 	release_boss()
-	if(length(boss_fight_spawns))
-		INVOKE_ASYNC(src, PROC_REF(scale_boss_fight))
+	INVOKE_ASYNC(src, PROC_REF(scale_boss_fight))
 
 /datum/dungeon/proc/can_challenge()
 	if(state != DUNGEON_STATE_OCCUPIED || boss_fight_active || challenge)

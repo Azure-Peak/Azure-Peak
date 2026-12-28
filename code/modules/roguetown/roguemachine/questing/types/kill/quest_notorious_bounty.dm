@@ -851,7 +851,7 @@ GLOBAL_LIST_EMPTY(notorious_hunt_finished_at)
 	var/contested = length(eligible) > open_slots
 	var/list/roll_entries = list()
 	for(var/mob/dead/M as anything in eligible)
-		roll_entries[M.ckey] = "plays [GLOB.notorious_plays[M.ckey] || 0], tokens [GLOB.notorious_roll_tokens[M.ckey] || 0], weight [takeover_weight(M.ckey)]"
+		roll_entries[M.ckey] = "plays [GLOB.notorious_plays[M.ckey] || 0], tokens [GLOB.notorious_roll_tokens[M.ckey] || 0], weight [get_ghost_roll_weight(M.ckey)]"
 	var/list/roll_winners = list()
 	var/unfilled = 0
 	var/unfilled_lieutenants = 0
@@ -866,12 +866,12 @@ GLOBAL_LIST_EMPTY(notorious_hunt_finished_at)
 			else
 				unfilled++
 			continue
-		var/mob/dead/chosen = pick_takeover_candidate(eligible, contested)
+		var/mob/dead/chosen = pick_ghost_roll_winner(eligible, contested, NOTORIOUS_BOUNTY_ROLL_LABEL)
 		roll_winners[chosen.ckey] = combatant.lieutenant ? "lieutenant" : "boss"
 		hand_over_boss(combatant, chosen)
 		taken = TRUE
 	if(taken)
-		award_roll_tokens(eligible)
+		award_ghost_roll_tokens(eligible, NOTORIOUS_BOUNTY_ROLL_LABEL)
 		start_ground()
 		log_takeover()
 	if(length(roll_entries))
@@ -882,30 +882,30 @@ GLOBAL_LIST_EMPTY(notorious_hunt_finished_at)
 	if(offers_takeover)
 		notify_spectators()
 
-/datum/quest/kill/notorious_bounty/proc/takeover_weight(ckey)
+/proc/get_ghost_roll_weight(ckey)
 	var/list/token_weights = ROLL_TOKEN_WEIGHTS
 	var/list/replay_weights = NOTORIOUS_BOUNTY_REPLAY_WEIGHTS
 	var/tokens = clamp(GLOB.notorious_roll_tokens[ckey] || 0, 0, MAX_ROLL_TOKENS)
 	var/plays = min(GLOB.notorious_plays[ckey] || 0, length(replay_weights) - 1)
 	return token_weights[tokens + 1] * replay_weights[plays + 1]
 
-/datum/quest/kill/notorious_bounty/proc/pick_takeover_candidate(list/eligible, contested)
+/proc/pick_ghost_roll_winner(list/eligible, contested, label)
 	var/list/pool = list()
 	for(var/mob/dead/M as anything in eligible)
-		pool[M] = takeover_weight(M.ckey)
+		pool[M] = get_ghost_roll_weight(M.ckey)
 	var/mob/dead/winner = pickweight(pool)
 	eligible -= winner
 	if(contested)
 		var/spent = GLOB.notorious_roll_tokens[winner.ckey]
 		GLOB.notorious_roll_tokens -= winner.ckey
-		to_chat(winner, span_notice("I won the roll for a Notorious or Infamous bounty.[spent ? " Tokens spent." : ""]"))
+		to_chat(winner, span_notice("I won the roll for [label].[spent ? " Tokens spent." : ""]"))
 	return winner
 
-/datum/quest/kill/notorious_bounty/proc/award_roll_tokens(list/losers)
+/proc/award_ghost_roll_tokens(list/losers, label)
 	for(var/mob/dead/M as anything in losers)
 		var/tokens = min((GLOB.notorious_roll_tokens[M.ckey] || 0) + 1, MAX_ROLL_TOKENS)
 		GLOB.notorious_roll_tokens[M.ckey] = tokens
-		to_chat(M, span_notice("I lost the roll for a Notorious or Infamous bounty. I now have [tokens] roll token\s for this round."))
+		to_chat(M, span_notice("I lost the roll for [label]. I now have [tokens] roll token\s for this round."))
 
 /datum/quest/kill/notorious_bounty/proc/log_takeover_roll(list/roll_entries, list/roll_winners, open_slots, contested)
 	var/list/results = list()

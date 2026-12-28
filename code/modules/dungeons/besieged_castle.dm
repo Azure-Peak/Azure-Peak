@@ -8,6 +8,7 @@
 	global_gear_chance = BESIEGED_CASTLE_GLOBAL_GEAR_CHANCE
 	boss_guards = BESIEGED_CASTLE_BOSS_GUARDS
 	ghost_boss_guards = BESIEGED_CASTLE_GHOST_BOSS_GUARDS
+	extra_bosses = list()
 	lever_rooms = BESIEGED_CASTLE_LEVER_ROOMS
 	lever_room_loot = BESIEGED_CASTLE_LEVER_ROOM_LOOT
 	lever_room_guards = BESIEGED_CASTLE_LEVER_ROOM_GUARDS

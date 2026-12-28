@@ -42,12 +42,14 @@
 #define DUNGEON_FIGHT_PLAYERS_PER_RUNG 2
 #define DUNGEON_FIGHT_VALUE_PER_RUNG 0.20
 #define DUNGEON_FIGHT_EXTRA_ROLL_PLAYERS 6
+#define DUNGEON_EXTRA_BOSSES list(0, 0, 1, 1)
 
 #define DUNGEON_CHALLENGE_POLL_TIME (20 SECONDS)
 #define DUNGEON_CHALLENGE_GATE_DELAY (5 SECONDS)
 #define DUNGEON_CHALLENGE_TICK (10 SECONDS)
 #define DUNGEON_CHALLENGE_EXTRA_ROLLS 1
 #define DUNGEON_CHALLENGE_TRIUMPH NOTORIOUS_BOUNTY_TRIUMPH
+#define DUNGEON_CHALLENGE_ROLL_LABEL "a dungeon boss"
 #define GHOST_BOSS_RULES_LINE "You may kill them. Do not remove them from the round or do unnecessary damage beyond what an NPC would do. There's no need to follow escalation rules as you likely are backed up by NPCs who will attack immediately for now, unless you are alone."
 #define DUNGEON_BOSS_OUTLINE "dungeon_boss_outline"
 #define DUNGEON_BOSS_OUTLINE_COLOR "#ffee00"

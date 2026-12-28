@@ -123,7 +123,7 @@
 	return min(length(fighters), FELLOWSHIP_MAX_MEMBERS)
 
 /datum/dungeon/proc/scale_boss_fight()
-	if(!length(boss_guards))
+	if(!length(boss_guards) && !length(extra_bosses))
 		return
 	fight_scale = count_fighters()
 	var/rung = get_fight_rung(fight_scale) + 1
@@ -138,23 +138,35 @@
 			guard_spots += spot
 	if(length(extra_bosses))
 		spawn_boss_fighters(boss_spots, extra_bosses[rung], TRUE)
-	spawn_boss_fighters(guard_spots, guard_counts[rung])
+	if(length(guard_counts))
+		spawn_boss_fighters(guard_spots, guard_counts[rung])
 
 /datum/dungeon/proc/spawn_boss_fighters(list/spots, count, are_bosses = FALSE)
-	if(!length(spots))
+	if(!length(spots) && !are_bosses)
 		return
 	for(var/i in 1 to count)
 		if(state != DUNGEON_STATE_OCCUPIED)
 			return
-		var/obj/effect/landmark/dungeon_guard/boss_fight/spot = spots[(i - 1) % length(spots) + 1]
-		var/on_side2 = spot.faction2 && occupier2
+		var/obj/effect/landmark/dungeon_guard/boss_fight/spot = length(spots) ? spots[(i - 1) % length(spots) + 1] : null
+		var/on_side2 = spot?.faction2 && occupier2
 		var/datum/dungeon_faction/holder = on_side2 ? occupier2 : occupier
-		var/mob_type = are_bosses ? holder.pick_boss_type() : holder.pick_boss_guard_type(spot.ranged)
+		var/mob_type = are_bosses ? holder.pick_extra_boss_type() : holder.pick_boss_guard_type(spot.ranged)
 		if(!mob_type)
 			return
-		var/mob/living/spawned = spawn_dungeon_mob(mob_type, i > length(spots) ? pick(get_group_turfs(spot)) : spot, on_side2)
+		var/atom/spawn_point = spot
+		if(!spot)
+			spawn_point = get_boss_side_turf()
+		else if(i > length(spots))
+			spawn_point = pick(get_group_turfs(spot))
+		var/mob/living/spawned = spawn_dungeon_mob(mob_type, spawn_point, on_side2)
 		if(are_bosses)
 			register_boss(spawned)
+
+/datum/dungeon/proc/get_boss_side_turf()
+	var/list/turfs = get_group_turfs(boss_spawn)
+	if(length(turfs) > 1)
+		turfs.Cut(1, 2)
+	return pick(turfs)
 
 /datum/dungeon/proc/get_fight_rung(fighters)
 	return FLOOR(fighters / DUNGEON_FIGHT_PLAYERS_PER_RUNG, 1)

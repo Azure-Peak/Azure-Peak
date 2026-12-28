@@ -4,6 +4,7 @@
 	var/faction_variant
 	var/datum/quest_faction/quest_faction
 	var/list/boss_types = list()
+	var/list/extra_boss_types = list()
 	var/list/boss_guard_types = list()
 	var/list/guard_types = list()
 	var/list/extra_guard_types = list()
@@ -18,6 +19,11 @@
 		return
 	var/datum/quest_faction/base = get_quest_faction(faction_id)
 	quest_faction = faction_variant ? base?.variant_factions[faction_variant] : base?.roll_variant()
+
+/datum/dungeon_faction/proc/pick_extra_boss_type()
+	if(length(extra_boss_types))
+		return pickweight(extra_boss_types)
+	return pick_boss_type()
 
 /datum/dungeon_faction/proc/pick_boss_type()
 	if(length(boss_types))

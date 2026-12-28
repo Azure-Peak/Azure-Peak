@@ -20,6 +20,9 @@
 	boss_types = list(
 		/mob/living/simple_animal/hostile/boss/baroness = 1,
 	)
+	extra_boss_types = list(
+		/mob/living/carbon/human/species/dwarfskeleton/ambush/knight = 1,
+	)
 	guard_types = list(
 		/mob/living/carbon/human/species/dwarfskeleton/ambush = 3,
 		/mob/living/carbon/human/species/dwarfskeleton/ambush/knight = 1,

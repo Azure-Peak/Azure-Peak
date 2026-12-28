@@ -247,6 +247,9 @@
 	boss_types = list(
 		/mob/living/carbon/human/species/deepone/wiz/boss = 1,
 	)
+	extra_boss_types = list(
+		/mob/living/carbon/human/species/deepone/wiz = 1,
+	)
 	boss_guard_types = list(
 		/mob/living/carbon/human/species/deepone/arm = 2,
 		/mob/living/simple_animal/hostile/rogue/depth_hound = 1,
