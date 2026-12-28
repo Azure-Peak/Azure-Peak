@@ -805,7 +805,7 @@
 	pixel_x = 9;
 	pixel_y = 14
 	},
-/obj/item/reagent_containers/glass/cup/silver,
+/obj/effect/spawner/lootdrop/valuable_tableware_spawner,
 /turf/open/floor/rogue/blocks{
 	dir = 8
 	},
@@ -1170,7 +1170,7 @@
 /area/rogue/under/cave/gaolers_keep)
 "de" = (
 /obj/structure/closet/crate/chest,
-/obj/item/reagent_containers/glass/cup/silver,
+/obj/effect/spawner/lootdrop/valuable_tableware_spawner,
 /turf/open/floor/rogue/blocks/green,
 /area/rogue/under/cave/gaolers_keep)
 "df" = (
@@ -1372,10 +1372,7 @@
 	pixel_x = 3;
 	pixel_y = -4
 	},
-/obj/item/reagent_containers/glass/cup/silver{
-	pixel_x = -6;
-	pixel_y = 15
-	},
+/obj/effect/spawner/lootdrop/valuable_tableware_spawner,
 /obj/effect/decal/cobbleedge{
 	dir = 5
 	},
@@ -1864,7 +1861,7 @@
 /obj/structure/closet/crate/chest/old_crate,
 /obj/effect/spawner/lootdrop/roguetown/dungeon/weapons,
 /obj/effect/spawner/lootdrop/roguetown/dungeon/armor,
-/obj/item/reagent_containers/glass/cup/silver,
+/obj/effect/spawner/lootdrop/valuable_tableware_spawner,
 /obj/machinery/light/rogue/candle/r,
 /turf/open/floor/rogue/blocks/green{
 	dir = 8

@@ -6348,7 +6348,7 @@
 /turf/open/floor/rogue/churchmarble,
 /area/rogue/under/cave/licharena/bossroom)
 "bfy" = (
-/obj/item/roguestatue/gold,
+/obj/effect/spawner/lootdrop/valuable_clutter_spawner,
 /obj/structure/table/wood,
 /obj/machinery/light/rogue/candle/blue{
 	pixel_y = -32
@@ -14929,7 +14929,7 @@
 /area/rogue/under/cave)
 "cDr" = (
 /obj/structure/table/wood/large_table/south_west,
-/obj/item/cooking/platter/silver,
+/obj/effect/spawner/lootdrop/valuable_tableware_spawner,
 /turf/open/floor/rogue/grasscold,
 /area/rogue/outdoors/mountains/decap/banditcamp)
 "cDs" = (
@@ -19483,10 +19483,7 @@
 	pixel_x = 7;
 	pixel_y = 4
 	},
-/obj/item/rogueore/gold{
-	pixel_x = -3;
-	pixel_y = -2
-	},
+/obj/effect/spawner/lootdrop/random_gem,
 /turf/open/floor/rogue/church,
 /area/rogue/under/cave/scarymaze)
 "dso" = (
@@ -26333,7 +26330,7 @@
 /area/rogue/indoors/town)
 "eAV" = (
 /obj/structure/rack/rogue,
-/obj/item/roguegem/coral,
+/obj/effect/spawner/lootdrop/random_gem,
 /turf/open/floor/rogue/hexstone,
 /area/rogue/under/cave/fishmandungeon)
 "eAW" = (
@@ -27396,7 +27393,7 @@
 /area/rogue/indoors/shelter)
 "eKz" = (
 /obj/structure/table/wood/large_table/south_east,
-/obj/item/carvedgem/coral/jaw,
+/obj/effect/spawner/lootdrop/random_gem,
 /turf/open/floor/rogue/hexstone,
 /area/rogue/under/cave/fishmandungeon)
 "eKB" = (
@@ -27748,10 +27745,7 @@
 /area/rogue/indoors/town/manor)
 "eNU" = (
 /obj/structure/table/wood/long_table/right,
-/obj/item/reagent_containers/glass/cup/silver{
-	pixel_x = 10;
-	pixel_y = 9
-	},
+/obj/effect/spawner/lootdrop/valuable_tableware_spawner,
 /obj/item/reagent_containers/glass/bottle/rogue/wine{
 	pixel_x = -8;
 	pixel_y = 9
@@ -28790,7 +28784,7 @@
 /area/rogue/outdoors/woods/southeast)
 "eVw" = (
 /obj/structure/table/wood/large_table/middle_west,
-/obj/item/cooking/platter/gold,
+/obj/effect/spawner/lootdrop/valuable_tableware_spawner,
 /obj/item/reagent_containers/food/snacks/rogue/meat/steak,
 /turf/open/floor/rogue/cobble,
 /area/rogue/under/cave/orc_stronghold)
@@ -29293,7 +29287,7 @@
 /area/rogue/outdoors/beach/forest/hamlet)
 "eZv" = (
 /obj/structure/table/church/end,
-/obj/item/clothing/neck/roguetown/psicross/abyssor/g,
+/obj/effect/spawner/lootdrop/valuable_jewelry_spawner,
 /obj/effect/decal/edge{
 	color = "#3f3f3f";
 	dir = 5
@@ -30270,9 +30264,7 @@
 /area/rogue/indoors/inq/basement)
 "fhs" = (
 /obj/structure/table/wood/poor,
-/obj/item/cooking/platter/silver{
-	pixel_y = -4
-	},
+/obj/effect/spawner/lootdrop/valuable_tableware_spawner,
 /turf/open/floor/rogue/naturalstone,
 /area/rogue/outdoors/mountains/decap/gunduzirak)
 "fhu" = (
@@ -32107,11 +32099,6 @@
 /obj/structure/fluff/railing/border,
 /turf/open/floor/rogue/grass,
 /area/rogue/outdoors/beach)
-"fwy" = (
-/obj/structure/table/church/m,
-/obj/item/reagent_containers/glass/bowl/gold,
-/turf/open/floor/rogue/blocks,
-/area/rogue/under/cave/goblinfort)
 "fwB" = (
 /turf/closed/wall/mineral/rogue/wooddark/end/east,
 /area/rogue/indoors/shelter/bog/skeletonfort)
@@ -34245,14 +34232,8 @@
 	pixel_x = -12;
 	pixel_y = 4
 	},
-/obj/item/reagent_containers/glass/cup/silver{
-	pixel_x = 8;
-	pixel_y = 13
-	},
-/obj/item/reagent_containers/glass/cup/golden/small{
-	pixel_x = -7;
-	pixel_y = 16
-	},
+/obj/effect/spawner/lootdrop/valuable_tableware_spawner,
+/obj/effect/spawner/lootdrop/valuable_tableware_spawner,
 /obj/item/bedroll{
 	pixel_x = 7
 	},
@@ -34529,7 +34510,7 @@
 /area/rogue/outdoors/bog/north)
 "fRq" = (
 /obj/structure/table/wood,
-/obj/item/reagent_containers/glass/cup/silver,
+/obj/effect/spawner/lootdrop/valuable_tableware_spawner,
 /turf/open/floor/carpet/red,
 /area/rogue/under/cave/taricheamanor)
 "fRw" = (
@@ -42596,7 +42577,7 @@
 /area/rogue/outdoors/exposed/church)
 "hoa" = (
 /obj/structure/table/church/end/alt/north,
-/obj/item/cooking/platter/silver,
+/obj/effect/spawner/lootdrop/valuable_tableware_spawner,
 /turf/open/floor/rogue/blocks,
 /area/rogue/outdoors/mountains/decap/gunduzirak)
 "hoc" = (
@@ -46915,7 +46896,7 @@
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/outdoors/town)
 "iay" = (
-/obj/item/rogueore/silver,
+/obj/effect/spawner/lootdrop/random_gem,
 /turf/open/floor/rogue/naturalstone,
 /area/rogue/outdoors/mountains/decap/gunduzirak)
 "iaE" = (
@@ -48914,10 +48895,7 @@
 /area/rogue/indoors/town/bath)
 "irz" = (
 /obj/structure/table/wood,
-/obj/item/reagent_containers/glass/cup/silver{
-	pixel_x = 10;
-	pixel_y = 9
-	},
+/obj/effect/spawner/lootdrop/valuable_tableware_spawner,
 /turf/open/floor/rogue/ruinedwood/chevron,
 /area/rogue/under/cave/dukecourt)
 "irA" = (
@@ -65828,7 +65806,7 @@
 /area/rogue/under/cave/dukecourt)
 "liJ" = (
 /obj/effect/decal/cleanable/debris/glassy,
-/obj/item/reagent_containers/glass/cup/silver,
+/obj/effect/spawner/lootdrop/valuable_tableware_spawner,
 /turf/open/floor/rogue/metal/barograte,
 /area/rogue/under/cave/dungeon1/gethsmane/inner)
 "liR" = (
@@ -73465,7 +73443,7 @@
 /area/rogue/indoors/town/dwarfin)
 "muF" = (
 /obj/structure/table/wood,
-/obj/item/storage/belt/rogue/leather/plaquesilver,
+/obj/effect/spawner/lootdrop/valuable_jewelry_spawner,
 /turf/open/floor/carpet/red,
 /area/rogue/under/cave/taricheamanor)
 "muH" = (
@@ -75786,10 +75764,7 @@
 	pixel_y = 11
 	},
 /obj/structure/table/church,
-/obj/item/reagent_containers/glass/cup/silver/small{
-	pixel_x = -6;
-	pixel_y = 16
-	},
+/obj/effect/spawner/lootdrop/valuable_tableware_spawner,
 /turf/open/floor/rogue/churchmarble,
 /area/rogue/under/cave/scarymaze)
 "mQy" = (
@@ -78044,8 +78019,8 @@
 	locked = 1;
 	lockid = "baroness"
 	},
-/obj/item/roguegem/ruby,
-/obj/item/rogueweapon/woodstaff/implement/grand,
+/obj/effect/spawner/lootdrop/random_gem,
+/obj/effect/spawner/lootdrop/staff_spawner,
 /obj/item/storage/belt/rogue/pouch/coins/rich,
 /turf/open/floor/rogue/wood/herringbone,
 /area/rogue/outdoors/mountains/decap/gunduzirak/bossarena)
@@ -80114,7 +80089,7 @@
 /area/rogue/indoors/town/garrison)
 "nEg" = (
 /obj/structure/closet/crate/chest/gold,
-/obj/item/roguestatue/gold/loot,
+/obj/effect/spawner/lootdrop/valuable_clutter_spawner,
 /turf/open/floor/rogue/hexstone,
 /area/rogue/under/cave/fishmandungeon)
 "nEh" = (
@@ -80898,7 +80873,7 @@
 /area/rogue/indoors/town)
 "nLp" = (
 /obj/structure/table/wood/large_table/middle,
-/obj/item/carvedgem/coral/shark,
+/obj/effect/spawner/lootdrop/random_gem,
 /turf/open/floor/rogue/hexstone,
 /area/rogue/under/cave/fishmandungeon)
 "nLr" = (
@@ -85897,7 +85872,7 @@
 /area/rogue/indoors/shelter/woods)
 "oCv" = (
 /obj/structure/table/wood,
-/obj/item/cooking/platter/gold,
+/obj/effect/spawner/lootdrop/valuable_tableware_spawner,
 /turf/open/floor/carpet/red,
 /area/rogue/under/cave/goblinfort)
 "oCw" = (
@@ -86477,7 +86452,7 @@
 "oGT" = (
 /obj/effect/spawner/lootdrop/valuable_tableware_spawner,
 /obj/structure/table/wood/poor,
-/obj/item/storage/belt/rogue/leather/plaquegold,
+/obj/effect/spawner/lootdrop/valuable_jewelry_spawner,
 /obj/machinery/light/rogue/candle/off,
 /turf/open/floor/rogue/blocks,
 /area/rogue/outdoors/mountains/decap/gunduzirak)
@@ -100829,7 +100804,7 @@
 /area/rogue/under/cave/scarymaze)
 "rar" = (
 /obj/structure/table/wood/large_table/north_east,
-/obj/item/carvedgem/onyxa/obelisk,
+/obj/effect/spawner/lootdrop/random_gem,
 /turf/open/floor/rogue/hexstone,
 /area/rogue/under/cave/fishmandungeon)
 "rav" = (
@@ -102754,10 +102729,7 @@
 	desc = "A steel battleaxe of war. Has a wicked edge. Stained in the blood of countless victims.";
 	name = "gutspiller"
 	},
-/obj/item/roguestatue/gold/loot{
-	pixel_x = -6;
-	pixel_y = 13
-	},
+/obj/effect/spawner/lootdrop/valuable_clutter_spawner,
 /obj/effect/decal/cobbleedge{
 	dir = 1;
 	icon_state = "borderfall"
@@ -107003,9 +106975,7 @@
 /obj/structure/fluff/walldeco/church/line,
 /obj/machinery/light/rogue/candle/blue,
 /obj/structure/rack/rogue,
-/obj/item/rogueweapon/huntingknife/idagger/steel/decorated{
-	pixel_x = -3
-	},
+/obj/effect/spawner/lootdrop/steel_weapon_spawner,
 /obj/item/rogueweapon/huntingknife/idagger{
 	pixel_x = 6
 	},
@@ -108306,7 +108276,7 @@
 /area/rogue/under/cave/his_vault)
 "snq" = (
 /obj/structure/table/church/m,
-/obj/item/reagent_containers/glass/cup/silver,
+/obj/effect/spawner/lootdrop/valuable_tableware_spawner,
 /turf/open/floor/rogue/blocks,
 /area/rogue/under/cave/goblinfort)
 "sns" = (
@@ -111887,11 +111857,6 @@
 /obj/structure/fluff/railing/corner/south_west,
 /turf/open/floor/rogue/grassred,
 /area/rogue/outdoors/woods/southwest)
-"sRT" = (
-/obj/structure/table/wood/large_table/middle,
-/obj/item/carvedgem/onyxa/fish,
-/turf/open/floor/rogue/hexstone,
-/area/rogue/under/cave/fishmandungeon)
 "sRU" = (
 /obj/structure/chair/wood/rogue/fancy{
 	dir = 1
@@ -113481,7 +113446,7 @@
 /obj/machinery/anvil{
 	pixel_y = 5
 	},
-/obj/item/clothing/ring/silver,
+/obj/effect/spawner/lootdrop/cheap_jewelry_spawner,
 /turf/open/floor/rogue/metal,
 /area/rogue/outdoors/mountains/decap/gunduzirak)
 "tfZ" = (
@@ -116942,10 +116907,6 @@
 /obj/item/roguecoin/aalloy,
 /turf/open/floor/rogue/cobble,
 /area/rogue/under/cave/his_vault/four)
-"tKk" = (
-/obj/item/rogueore/gold,
-/turf/open/floor/rogue/naturalstone,
-/area/rogue/outdoors/mountains/decap/gunduzirak)
 "tKn" = (
 /obj/machinery/light/rogue/firebowl/stump,
 /turf/open/floor/rogue/hexstone,
@@ -118306,7 +118267,7 @@
 /turf/open/floor/rogue/blocks,
 /area/rogue/indoors/shelter)
 "tVR" = (
-/obj/item/roguegem/yellow,
+/obj/effect/spawner/lootdrop/random_gem,
 /turf/open/floor/rogue/church,
 /area/rogue/under/cave/goblinfort)
 "tVT" = (
@@ -125004,10 +124965,7 @@
 "vdJ" = (
 /obj/structure/table/wood/large_table/south_west,
 /obj/item/cooking/platter/copper,
-/obj/item/kitchen/fork/gold{
-	pixel_x = 12;
-	pixel_y = 6
-	},
+/obj/effect/spawner/lootdrop/valuable_tableware_spawner,
 /turf/open/floor/rogue/cobble,
 /area/rogue/under/cave/orc_stronghold)
 "vdK" = (
@@ -125374,10 +125332,7 @@
 /area/rogue/outdoors/beach/north)
 "vhf" = (
 /obj/structure/table/wood/large_table/middle_west,
-/obj/item/kitchen/fork/silver{
-	pixel_x = 14;
-	pixel_y = 6
-	},
+/obj/effect/spawner/lootdrop/valuable_tableware_spawner,
 /obj/effect/spawner/lootdrop/potion_vitals,
 /turf/open/floor/rogue/cobble,
 /area/rogue/under/cave/orc_stronghold)
@@ -245134,7 +245089,7 @@ pmq
 gYl
 nhB
 rar
-sRT
+nLp
 nLp
 eKz
 fES
@@ -380609,7 +380564,7 @@ xPe
 xPe
 xPe
 xPe
-tKk
+iay
 oyj
 xPe
 xPe
@@ -539729,7 +539684,7 @@ rXp
 rXp
 rXp
 mRu
-fwy
+snq
 vqO
 cmU
 ods

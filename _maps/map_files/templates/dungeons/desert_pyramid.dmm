@@ -351,7 +351,7 @@
 /turf/open/floor/rogue/darkpath,
 /area/rogue/under/cave/desert_pyramid)
 "bo" = (
-/obj/structure/closet/crate/chest/gold,
+/obj/structure/closet/crate/chest/dungeon,
 /obj/effect/spawner/lootdrop/general_loot_hi,
 /obj/structure/fluff/railing/border{
 	dir = 9

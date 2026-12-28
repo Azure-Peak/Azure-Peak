@@ -651,7 +651,7 @@
 /turf/open/floor/rogue/cobble,
 /area/rogue/under/cave/underground_goblin_camp)
 "cq" = (
-/obj/item/rogueore/gold,
+/obj/effect/spawner/lootdrop/random_gem,
 /obj/structure/closet/crate/chest/dungeon,
 /turf/open/floor/rogue/blocks,
 /area/rogue/under/cave/underground_goblin_camp)

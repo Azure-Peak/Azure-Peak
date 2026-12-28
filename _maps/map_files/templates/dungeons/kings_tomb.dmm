@@ -365,10 +365,7 @@
 /obj/structure/table/wood/fancy/royalblack,
 /obj/structure/trap/curse,
 /obj/effect/spawner/lootdrop/valuable_tableware_spawner,
-/obj/item/kitchen/fork/silver{
-	pixel_x = 14;
-	pixel_y = 6
-	},
+/obj/effect/spawner/lootdrop/valuable_tableware_spawner,
 /obj/effect/spawner/lootdrop/valuable_tableware_spawner,
 /turf/open/floor/rogue/ruinedwood/herringbone,
 /area/rogue/under/cave/kings_tomb)
@@ -1834,7 +1831,7 @@
 /obj/structure/table/wood/fancy/royalblack,
 /obj/effect/spawner/lootdrop/crypt_treasure_spawner,
 /obj/effect/spawner/lootdrop/crypt_relic_spawner,
-/obj/item/rogueweapon/scabbard/sword/royal,
+/obj/effect/spawner/lootdrop/valuable_clutter_spawner,
 /turf/open/floor/rogue/carpet/lord/center,
 /area/rogue/under/cave/kings_tomb)
 "fU" = (
@@ -1999,9 +1996,7 @@
 /turf/open/floor/rogue/churchmarble,
 /area/rogue/under/cave/kings_tomb)
 "gv" = (
-/obj/structure/closet/crate/chest/gold{
-	locked = 1
-	},
+/obj/structure/closet/crate/chest/dungeon,
 /turf/open/floor/rogue/churchmarble,
 /area/rogue/under/cave/kings_tomb)
 "gw" = (
@@ -2218,7 +2213,7 @@
 "hh" = (
 /obj/effect/spawner/lootdrop/roguetown/dungeon/weapons,
 /obj/structure/table/wood,
-/obj/item/rogueweapon/scabbard/sword/noble,
+/obj/effect/spawner/lootdrop/valuable_clutter_spawner,
 /turf/open/floor/rogue/blocks,
 /area/rogue/under/cave/kings_tomb)
 "hi" = (

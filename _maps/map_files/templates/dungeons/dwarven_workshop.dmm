@@ -1624,7 +1624,7 @@
 	pixel_x = 12;
 	pixel_y = 21
 	},
-/obj/item/rogueweapon/scabbard/sword/royal,
+/obj/effect/spawner/lootdrop/valuable_clutter_spawner,
 /obj/effect/spawner/lootdrop/blacksteel_equipment_spawner,
 /turf/open/floor/rogue/concrete/bronze,
 /area/rogue/under/cave/dwarven_workshop)
@@ -1726,6 +1726,12 @@
 /obj/effect/landmark/dungeon_stash,
 /obj/effect/landmark/dungeon_guard/mook,
 /turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/dwarven_workshop)
+"Sb" = (
+/obj/structure/closet/crate/chest/dungeon,
+/obj/machinery/light/rogue/candle/blue,
+/obj/effect/spawner/lootdrop/general_loot_hi/x3,
+/turf/open/floor/rogue/concrete/bronze,
 /area/rogue/under/cave/dwarven_workshop)
 "TP" = (
 /obj/effect/landmark/dungeon_stash,
@@ -4669,7 +4675,7 @@ aa
 aa
 aa
 ex
-eR
+Sb
 ah
 eQ
 eD

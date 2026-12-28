@@ -98,7 +98,7 @@
 #define LOOT_VALUE_CHEAP_CANDLE			1	// actual avg 0 (no sellprices)
 #define LOOT_VALUE_VALUABLE_CANDLE		40	// actual avg 40 (gold/silver candlesticks)
 #define LOOT_VALUE_CHEAP_TABLEWARE		1	// actual avg 0 (no sellprices)
-#define LOOT_VALUE_VALUABLE_TABLEWARE	25	// actual avg 0 but gold/silver tableware has gameplay value
+#define LOOT_VALUE_VALUABLE_TABLEWARE	50	// actual avg ~50 (gold bowl 90, silver cup 40)
 #define LOOT_VALUE_CHEAP_JEWELRY		15	// actual avg ~13 (psicrosses + rings)
 #define LOOT_VALUE_VALUABLE_JEWELRY		140	// actual avg ~140 (gem rings 155-270, amulets 100-222)
 
