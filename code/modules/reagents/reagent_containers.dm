@@ -11,7 +11,6 @@
 	var/list/list_reagents = null
 	var/disease_amount = 20
 	var/illegal_drug = FALSE
-	var/smuggling_value = 0
 	var/spillable = FALSE
 	var/list/fill_icon_thresholds = null
 	var/fill_icon_state = null // Optional custom name for reagent fill icon_state prefix

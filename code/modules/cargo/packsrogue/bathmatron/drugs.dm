@@ -11,7 +11,7 @@
 
 /datum/supply_pack/rogue/drugs/herozium
 	name = "Herozium"
-	cost = 15
+	cost = 10
 	contains = list(/obj/item/reagent_containers/powder/herozium)
 	contraband = TRUE
 
@@ -25,7 +25,7 @@
 /datum/supply_pack/rogue/drugs/pdust
 	name = "Purified Moondust"
 	cost = 25
-	proprietor_cost = 15
+	proprietor_cost = 8
 	contains = list(/obj/item/reagent_containers/powder/moondust_purest)
 
 /datum/supply_pack/rogue/drugs/spice
@@ -36,7 +36,7 @@
 
 /datum/supply_pack/rogue/drugs/starsugar
 	name = "Starsugar"
-	cost = 60
+	cost = 40
 	contains = list(/obj/item/reagent_containers/powder/starsugar)
 	contraband = TRUE
 

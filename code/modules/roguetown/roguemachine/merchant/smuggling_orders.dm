@@ -31,8 +31,8 @@
 
 /datum/smuggling_order/proc/get_drug_pay(path)
 	var/static/list/region_mults = SMUGGLING_REGION_PAY_MULTS
-	var/obj/item/reagent_containers/drug = path
-	return round(initial(drug.smuggling_value) * (region_mults[region] || 1), 1)
+	var/static/list/order_pay = SMUGGLING_ORDER_PAY
+	return round(order_pay[path] * (region_mults[region] || 1), 1)
 
 /datum/smuggling_order/proc/get_total_pay()
 	. = 0

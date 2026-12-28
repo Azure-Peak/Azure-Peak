@@ -7,9 +7,10 @@
 
 /datum/book_entry/treasury_underground/black_market/proc/smuggling_table()
 	. = "<table><tr><th>Drug</th><th>Order Pay</th><th>Illegal</th></tr>"
-	for(var/path in SMUGGLING_ORDER_MAX_AMOUNTS)
+	var/list/order_pay = SMUGGLING_ORDER_PAY
+	for(var/path in order_pay)
 		var/obj/item/reagent_containers/drug = path
-		. += "<tr><td>[capitalize(get_smuggled_drug_name(path))]</td><td>[initial(drug.smuggling_value)]m</td><td>[initial(drug.illegal_drug) ? "Yes" : "No"]</td></tr>"
+		. += "<tr><td>[capitalize(get_smuggled_drug_name(path))]</td><td>[order_pay[path]]m</td><td>[initial(drug.illegal_drug) ? "Yes" : "No"]</td></tr>"
 	. += "</table>"
 
 /datum/book_entry/treasury_underground/black_market/inner_book_html(mob/user)

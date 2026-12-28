@@ -205,16 +205,16 @@
 #define SMUGGLING_PAY_OZIUM 8
 #define SMUGGLING_PAY_MOONDUST 15
 #define SMUGGLING_PAY_SPICE 20
-#define SMUGGLING_PAY_MOONDUST_PUREST 35
-#define SMUGGLING_PAY_HEROZIUM 40
-#define SMUGGLING_PAY_SKYSUGAR 100
+#define SMUGGLING_PAY_MOONDUST_PUREST 20
+#define SMUGGLING_PAY_HEROZIUM 25
+#define SMUGGLING_PAY_STARSUGAR 100
 #define SMUGGLING_ORDER_MAX_AMOUNTS list(\
 	/obj/item/reagent_containers/powder/ozium = 10,\
 	/obj/item/reagent_containers/powder/moondust = 8,\
 	/obj/item/reagent_containers/powder/spice = 8,\
-	/obj/item/reagent_containers/powder/moondust_purest = 6,\
-	/obj/item/reagent_containers/powder/herozium = 6,\
-	/obj/item/reagent_containers/powder/starsugar/skysugar = 3,\
+	/obj/item/reagent_containers/powder/moondust_purest = 10,\
+	/obj/item/reagent_containers/powder/herozium = 10,\
+	/obj/item/reagent_containers/powder/starsugar = 3,\
 )
 #define ILLEGAL_DRUG_SEIZURE_RATE 0.3
 

@@ -14,7 +14,6 @@
 	name = "spice"
 	sellprice = 5
 	illegal_drug = TRUE
-	smuggling_value = SMUGGLING_PAY_SPICE
 	desc = "A ubiquitous narcotic, usually taken in a powdered form."
 	icon = 'icons/roguetown/items/produce.dmi'
 	icon_state = "spice"
@@ -226,7 +225,6 @@
 
 /obj/item/reagent_containers/powder/ozium
 	name = "ozium"
-	smuggling_value = SMUGGLING_PAY_OZIUM
 	desc = "A fine powder known to numb the mind and senses. With enough of this, there is \
 	no woe great enough to be wholly unbearable."
 	icon = 'icons/roguetown/items/produce.dmi'
@@ -275,7 +273,6 @@
 
 /obj/item/reagent_containers/powder/moondust
 	name = "moondust"
-	smuggling_value = SMUGGLING_PAY_MOONDUST
 	desc = "A mound of iridescent white powder with an acrid, potent scent that numbs your nostrils."
 	icon = 'icons/roguetown/items/produce.dmi'
 	icon_state = "moondust"
@@ -321,7 +318,6 @@
 
 /obj/item/reagent_containers/powder/moondust_purest
 	name = "moondust"
-	smuggling_value = SMUGGLING_PAY_MOONDUST_PUREST
 	desc = "A spectacularly glittering pile of flaky, iridescent powder! This is a remarkably pure sample - \
 	more valuable than gold to any addict, and highly sought after!"
 	icon = 'icons/roguetown/items/produce.dmi'
@@ -499,7 +495,6 @@
 /obj/item/reagent_containers/powder/starsugar/skysugar
 	name = "skysugar"
 	illegal_drug = TRUE
-	smuggling_value = SMUGGLING_PAY_SKYSUGAR
 	desc = "A crystalline powder that radiates with an almost-ethereal hue, and feels deathly cold to the touch. They call \
 	it 'luchtblauw' in Old Azurian; alchemically purified starsugar, to a ninth-of-a-hundreth dram. Born of a Pestran heresy, this \
 	mysterious substance is both ludicrously potent and condemned by the Church. Even so, it's worth its weight in gold; and in the \
@@ -526,7 +521,6 @@
 	name = "herozium"
 	sellprice = 15
 	illegal_drug = TRUE
-	smuggling_value = SMUGGLING_PAY_HEROZIUM
 	desc = "Sweet unfeeling. Do you like to hurt other people? Outright banned and controlled in most regions."
 	icon = 'icons/roguetown/items/produce.dmi'
 	icon_state = "herozium"
