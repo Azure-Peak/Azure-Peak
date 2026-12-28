@@ -35,6 +35,7 @@
 /obj/effect/oneway/dungeon_fog/proc/set_raised(new_raised)
 	raised = new_raised
 	invisibility = raised ? 0 : INVISIBILITY_MAXIMUM
+	set_opacity(raised)
 
 /obj/effect/dungeon_fight_trigger
 	name = "boss fight trigger"

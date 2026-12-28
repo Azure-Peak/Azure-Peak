@@ -126,6 +126,17 @@
 	return_survivors()
 	populate(boss_type)
 
+/datum/dungeon/proc/record_turf_change(turf/tile)
+	if(layout || !boss_spawn || changed_tiles[tile])
+		return
+	changed_tiles[tile] = new /datum/dungeon_layout_tile(tile)
+
+/datum/dungeon/proc/restore_changed_tiles()
+	for(var/turf/tile as anything in changed_tiles)
+		var/datum/dungeon_layout_tile/record = changed_tiles[tile]
+		record.restore()
+	changed_tiles.Cut()
+
 /datum/dungeon_layout_tile
 	var/turf/tile
 	var/tile_type

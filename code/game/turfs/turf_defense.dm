@@ -8,6 +8,8 @@
 		return
 	if(sound_effect)
 		playsound(src, pick(attacked_sound), 100, FALSE)
+	if(turf_flags & TURF_UNBREAKABLE)
+		return 0
 	if(turf_integrity <= 0)
 		return
 	damage_amount = damage_amount

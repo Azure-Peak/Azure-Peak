@@ -56,6 +56,7 @@
 	var/datum/dungeon_challenge/challenge
 	var/list/spawned_refs = list()
 	var/list/claimed_spawn_turfs = list()
+	var/list/changed_tiles = list()
 	var/list/mapped_mobs = list()
 	var/list/fixtures = list()
 	var/list/mapped_loot = list()
@@ -93,12 +94,14 @@
 	for(var/area/dungeon_area as anything in GLOB.areas)
 		if(is_type_in_list(dungeon_area, area_types))
 			RegisterSignal(dungeon_area, COMSIG_AREA_ENTERED, PROC_REF(on_area_entered))
+			dungeon_area.dungeon = src
 	if(layout)
 		record_layout()
 	if(!boss_spawn)
 		respawn_mapped_loot()
 		return
 	record_rooms()
+	protect_boss_room()
 	occupy(roll_occupier())
 
 /datum/dungeon/proc/on_area_entered(area/source, atom/movable/arrived)
@@ -167,6 +170,7 @@
 /datum/dungeon/proc/reoccupy()
 	var/skip = rolled_occupation
 	evict()
+	restore_changed_tiles()
 	reset_fixtures()
 	return_survivors()
 	occupy(roll_occupier(skip))
@@ -488,7 +492,7 @@
 
 /datum/dungeon/proc/on_boss_death(mob/living/source)
 	SIGNAL_HANDLER
-	UnregisterSignal(source, list(COMSIG_MOB_DEATH, COMSIG_PARENT_QDELETING))
+	UnregisterSignal(source, DUNGEON_BOSS_SIGNALS)
 	source.remove_filter(DUNGEON_BOSS_OUTLINE)
 	if(challenge?.taken && source == boss_ref?.resolve())
 		challenge_beaten = TRUE
