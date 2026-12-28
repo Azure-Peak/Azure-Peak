@@ -185,9 +185,6 @@ PICTURE_LOGGING_CAMERA
 ## disconnect players who are considered afk
 # KICK_INACTIVE
 
-## Comment this out to stop admins being able to choose their personal ooccolor
-ALLOW_ADMIN_OOCCOLOR
-
 ## Comment this out to stop admins being able to choose their personal asay color
 ALLOW_ADMIN_ASAYCOLOR
 
