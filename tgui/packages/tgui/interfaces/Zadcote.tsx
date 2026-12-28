@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Input } from 'tgui-core/components';
+import { decodeHtmlEntities } from 'tgui-core/string';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -427,7 +428,7 @@ const SendPanel = (props: {
             fontWeight: 'bold',
           }}
         >
-          Dispatch to {slot.label}
+          Dispatch to {decodeHtmlEntities(slot.label)}
         </span>
         <button type="button" style={inkButtonStyle({})} onClick={onClose}>
           Close
@@ -621,13 +622,14 @@ const SlotNameField = (props: {
   act: (action: string, payload?: Record<string, unknown>) => void;
 }) => {
   const { slot, act } = props;
-  const [draft, setDraft] = useState(slot.name);
+  const slotName = decodeHtmlEntities(slot.name);
+  const [draft, setDraft] = useState(slotName);
 
   useEffect(() => {
-    setDraft(slot.name);
-  }, [slot.name]);
+    setDraft(slotName);
+  }, [slotName]);
 
-  const dirty = draft.trim() !== slot.name.trim();
+  const dirty = draft.trim() !== slotName.trim();
   return (
     <div
       style={{
@@ -926,7 +928,7 @@ const MailColumn = (props: {
                     textOverflow: 'ellipsis',
                   }}
                 >
-                  #{entry.slot} {entry.sender}
+                  #{entry.slot} {decodeHtmlEntities(entry.sender)}
                   {hasMessage && (
                     <span style={{ color: INK_FAINT, marginLeft: '4px' }}>
                       {expanded ? '▾' : '▸'}
@@ -1013,7 +1015,7 @@ const MailColumn = (props: {
                     fontSize: FONT_SMALL,
                   }}
                 >
-                  &ldquo;{entry.message}&rdquo;
+                  &ldquo;{decodeHtmlEntities(entry.message)}&rdquo;
                 </div>
               )}
             </div>

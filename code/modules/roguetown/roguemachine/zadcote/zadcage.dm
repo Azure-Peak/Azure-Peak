@@ -115,6 +115,7 @@ GLOBAL_LIST_EMPTY(cagent_zadcages)
 	if(!flight || QDELETED(src))
 		return
 	current_occupancy = new /datum/zad_occupancy(src, flight.zads_used, flight.bombs > 0)
+	current_occupancy.incoming_message = flight.message_text
 	visible_message(span_notice("A zad alights on [src]."))
 	for(var/obj/item/I in flight.payload_items)
 		I.forceMove(src)
@@ -244,6 +245,7 @@ GLOBAL_LIST_EMPTY(cagent_zadcages)
 		data["warning_tail"] = current_occupancy.in_warning_tail()
 		data["capacity"] = current_occupancy.zads_capacity
 		data["has_bombs"] = current_occupancy.has_bombs
+		data["incoming_message"] = current_occupancy.incoming_message
 		data["reply_message"] = current_occupancy.reply_message
 	var/list/payload = list()
 	if(user)
