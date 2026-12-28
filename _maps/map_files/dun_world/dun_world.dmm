@@ -10515,6 +10515,10 @@
 /obj/structure/stairs,
 /turf/open/floor/rogue/hexstone,
 /area/rogue/indoors/town)
+"bPu" = (
+/obj/structure/fluff/traveltile/dungeon/unknown_portal,
+/turf/closed/mineral/rogue/bedrock,
+/area/rogue/under/cave/licharena)
 "bPB" = (
 /turf/closed/wall/mineral/rogue/decostone,
 /area/rogue/indoors/inq)
@@ -13939,10 +13943,6 @@
 	},
 /turf/open/floor/rogue/ruinedwood/spiral,
 /area/rogue/indoors)
-"cuC" = (
-/obj/structure/fluff/traveltile/dungeon/unknown_portal,
-/turf/closed/mineral/rogue/bedrock,
-/area/rogue/outdoors/mountains)
 "cuD" = (
 /obj/structure/gate{
 	gid = "dungeondoor";
@@ -31054,6 +31054,9 @@
 /obj/structure/flora/roguetree/stump/burnt,
 /turf/open/floor/rogue/naturalstone,
 /area/rogue/under/underdark/north)
+"fnG" = (
+/turf/closed/mineral/random/rogue,
+/area/rogue/outdoors/woods/north)
 "fnH" = (
 /turf/closed/wall/mineral/rogue/wood,
 /area/rogue/outdoors/woods/northwest)
@@ -70301,6 +70304,10 @@
 /obj/item/reagent_containers/glass/bottle/alchemical,
 /turf/open/floor/rogue/concrete,
 /area/rogue/indoors/town/magician)
+"lTE" = (
+/obj/structure/fluff/traveltile/dungeon/unknown_portal,
+/turf/closed/mineral/random/rogue/high,
+/area/rogue/under/underdark)
 "lTF" = (
 /obj/structure/fluff/railing/border/north,
 /obj/item/storage/roguebag{
@@ -91987,6 +91994,10 @@
 	},
 /turf/open/floor/rogue/carpet/lord/center,
 /area/rogue/indoors/town/bath)
+"pCL" = (
+/obj/structure/fluff/traveltile/dungeon/unknown_portal,
+/turf/closed/mineral/random/rogue,
+/area/rogue/outdoors/woods/north)
 "pCS" = (
 /obj/machinery/light/rogue/candle/blue/r,
 /turf/open/floor/rogue/herringbone,
@@ -154641,7 +154652,7 @@ jgF
 jgF
 jgF
 jgF
-jgF
+bPu
 sPj
 mnN
 mnN
@@ -171440,7 +171451,7 @@ ybI
 ybI
 ybI
 ybI
-ybI
+lTE
 yaz
 yaz
 yaz
@@ -423576,7 +423587,7 @@ fnC
 ujm
 cxA
 cxA
-cuC
+cxA
 abn
 bkZ
 bkZ
@@ -443461,7 +443472,7 @@ vvB
 vvB
 vvB
 vvB
-vvB
+pCL
 bWV
 tZr
 ibk
@@ -443913,8 +443924,8 @@ vvB
 vvB
 vvB
 vvB
-vvB
-vvB
+fnG
+ibk
 ibk
 ibk
 ibk
@@ -444365,8 +444376,8 @@ vvB
 vvB
 vvB
 vvB
-vvB
-vvB
+fnG
+ibk
 ibk
 ibk
 ibk
@@ -444817,7 +444828,7 @@ vvB
 vvB
 vvB
 vvB
-vvB
+fnG
 ibk
 ibk
 ibk
