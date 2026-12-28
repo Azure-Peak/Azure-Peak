@@ -164,6 +164,11 @@
 		dungeon = null
 	return ..()
 
+/obj/structure/fluff/traveltile/dungeon/pocket_exit/return_connected_turfs()
+	if(!dungeon?.portal)
+		return ..()
+	return list(dungeon.get_return_turf())
+
 /obj/structure/fluff/traveltile/dungeon/pocket_exit/get_mechanics_examine(mob/user)
 	. = ..()
 	if(dungeon)

@@ -83,8 +83,11 @@
 		return "I cannot leave [name]."
 	return null
 
+/datum/dungeon/proc/get_return_turf()
+	return state == DUNGEON_STATE_CLEARED ? get_exit_turf() : portal.get_front_turf()
+
 /datum/dungeon/proc/open_return()
-	send_return_area(state == DUNGEON_STATE_CLEARED ? get_exit_turf() : portal.get_front_turf())
+	send_return_area(get_return_turf())
 
 /datum/dungeon/proc/send_return_area(turf/destination)
 	var/list/untouched = get_untouched_objects()

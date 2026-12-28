@@ -15,6 +15,20 @@ GLOBAL_LIST_INIT(dungeon_room_chests, list(
 	/obj/structure/closet/crate/chest/neu = 1,
 ))
 
+GLOBAL_LIST_INIT(dungeon_room_lockboxes, list(
+	/obj/structure/closet/crate/chest/dungeon_lockbox = 4,
+	/obj/structure/closet/crate/chest/dungeon_lockbox/gold = 2,
+	/obj/structure/closet/crate/chest/dungeon_lockbox/chest = 2,
+	/obj/structure/closet/crate/chest/dungeon_lockbox/chest/gold = 1,
+))
+
+GLOBAL_LIST_INIT(dungeon_lockbox_loot, list(
+	/obj/effect/spawner/lootdrop/random_gem = 4,
+	/obj/effect/spawner/lootdrop/roguetown/dungeon/money = 3,
+	/obj/effect/spawner/lootdrop/cheap_jewelry_spawner = 2,
+	/obj/effect/spawner/lootdrop/valuable_jewelry_spawner = 1,
+))
+
 /datum/dungeon_layout_object/fixture/lock_lever
 	var/wing
 	var/obj/effect/landmark/dungeon_stash/spot
@@ -150,22 +164,38 @@ GLOBAL_LIST_INIT(dungeon_room_chests, list(
 	var/list/containers = get_room_containers(spot) + placed
 	if(!length(containers))
 		containers = get_room_surfaces(spot)
-	var/budget = rand(round(average_loot * (1 - DUNGEON_ROOM_LOOT_SPREAD)), round(average_loot * (1 + DUNGEON_ROOM_LOOT_SPREAD)))
-	var/list/candidates = GLOB.dungeon_room_loot.Copy()
+	spawn_room_loot(GLOB.dungeon_room_loot, roll_room_loot(average_loot), containers, get_turf(spot))
+	for(var/obj/structure/closet/chest as anything in placed)
+		remove_if_empty(chest)
+	place_room_lockbox(spot, average_loot)
+
+/datum/dungeon/proc/roll_room_loot(average_loot)
+	return rand(round(average_loot * (1 - DUNGEON_ROOM_LOOT_SPREAD)), round(average_loot * (1 + DUNGEON_ROOM_LOOT_SPREAD)))
+
+/datum/dungeon/proc/spawn_room_loot(list/loot_table, budget, list/containers, turf/fallback, first_pick_free = FALSE)
+	var/list/candidates = loot_table.Copy()
 	while(length(candidates))
 		var/obj/effect/spawner/lootdrop/spawner_type = pickweight(candidates)
 		var/cost = initial(spawner_type.loot_value)
-		if(cost <= 0 || cost > budget)
+		if(cost <= 0 || (cost > budget && !first_pick_free))
 			candidates -= spawner_type
 			continue
+		first_pick_free = FALSE
 		budget -= cost
-		var/atom/destination = length(containers) ? pick(containers) : get_turf(spot)
+		var/atom/destination = length(containers) ? pick(containers) : fallback
 		var/list/before = destination.contents.Copy()
 		new spawner_type(destination)
 		for(var/obj/loot in destination.contents - before)
 			loot_refs += WEAKREF(loot)
-	for(var/obj/structure/closet/chest as anything in placed)
-		remove_if_empty(chest)
+
+/datum/dungeon/proc/place_room_lockbox(obj/effect/landmark/dungeon_stash/spot, average_loot)
+	var/list/chest_turfs = get_chest_turfs(spot)
+	if(!length(chest_turfs))
+		return
+	var/lockbox_type = pickweight(GLOB.dungeon_room_lockboxes)
+	var/obj/structure/closet/crate/chest/dungeon_lockbox/lockbox = new lockbox_type(pick(chest_turfs))
+	loot_refs += WEAKREF(lockbox)
+	spawn_room_loot(GLOB.dungeon_lockbox_loot, roll_room_loot(average_loot * lockbox.loot_share), list(lockbox), get_turf(lockbox), TRUE)
 
 /datum/dungeon/proc/get_room_containers(obj/effect/landmark/dungeon_stash/spot)
 	. = list()
@@ -185,15 +215,18 @@ GLOBAL_LIST_INIT(dungeon_room_chests, list(
 
 /datum/dungeon/proc/place_room_chests(obj/effect/landmark/dungeon_stash/spot)
 	. = list()
-	var/list/chest_turfs = list()
-	for(var/turf/tile as anything in room_turfs[spot])
-		if(can_hold_chest(tile))
-			chest_turfs += tile
+	var/list/chest_turfs = get_chest_turfs(spot)
 	for(var/i in 1 to min(rand(DUNGEON_ROOM_CHESTS_MIN, DUNGEON_ROOM_CHESTS_MAX), length(chest_turfs)))
 		var/chest_type = pickweight(GLOB.dungeon_room_chests)
 		var/obj/structure/closet/crate/chest/chest = new chest_type(pick_n_take(chest_turfs))
 		loot_refs += WEAKREF(chest)
 		. += chest
+
+/datum/dungeon/proc/get_chest_turfs(obj/effect/landmark/dungeon_stash/spot)
+	. = list()
+	for(var/turf/tile as anything in room_turfs[spot])
+		if(can_hold_chest(tile))
+			. += tile
 
 /datum/dungeon/proc/can_hold_chest(turf/tile)
 	var/static/list/openings = list(

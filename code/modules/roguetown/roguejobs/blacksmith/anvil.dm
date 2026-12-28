@@ -13,6 +13,7 @@
 	pass_flags_self = LETPASSTHROW
 	var/previous_material_quality = 0
 	var/advance_multiplier = 1 //Lower for auto-striking
+	var/min_repair_skill = 0
 
 /obj/machinery/anvil/get_mechanics_examine(mob/user)
 	. = ..()
@@ -161,17 +162,20 @@
 		return
 
 	if(istype(W, /obj/item/grown/log/tree/stake))
-		if(anchored)
-			anchored = FALSE
-			to_chat(user, span_warning("[src] can now be moved."))
-		else
-			anchored = TRUE
-			to_chat(user, span_warning("You anchor [src]."))
-		playsound(src,pick('sound/foley/woodclimb.ogg'), 100, TRUE)
+		toggle_anchor(user)
 		return
 	..()
 
 	..()
+
+/obj/machinery/anvil/proc/toggle_anchor(mob/user)
+	if(anchored)
+		anchored = FALSE
+		to_chat(user, span_warning("[src] can now be moved."))
+	else
+		anchored = TRUE
+		to_chat(user, span_warning("You anchor [src]."))
+	playsound(src,pick('sound/foley/woodclimb.ogg'), 100, TRUE)
 
 /obj/machinery/anvil/ui_interact(mob/user, datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)

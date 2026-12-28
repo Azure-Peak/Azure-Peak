@@ -166,6 +166,37 @@
 	. = ..()
 	AddComponent(/datum/component/artifact)
 
+/obj/item/rogueweapon/pick/steel/artifact
+	name = "Mountain Heavers"
+	desc = "A great pickaxe that obliterate normal rocks with four times the usual speed."
+	plain_rock_multiplier = MOUNTAIN_HEAVERS_ROCK_MULT
+	smeltresult = null
+	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_ORANGE
+
+/obj/item/rogueweapon/pick/steel/artifact/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/artifact)
+
+/obj/machinery/anvil/artifact
+	name = "movable anvil of repair"
+	desc = "A movable anvil that will guarantee repair success - and is of course, movable around. Right-click to anchor it in place."
+	anchored = FALSE
+	resistance_flags = INDESTRUCTIBLE
+	flags_1 = NODECONSTRUCT_1
+	drag_slowdown = MOVABLE_ANVIL_DRAG_SLOWDOWN
+	min_repair_skill = MOVABLE_ANVIL_MIN_REPAIR_SKILL
+	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_ORANGE
+
+/obj/machinery/anvil/artifact/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/artifact)
+
+/obj/machinery/anvil/artifact/attack_right(mob/user)
+	toggle_anchor(user)
+	return TRUE
+
 /obj/item/reagent_containers/glass/bottle/waterskin/artifact
 	name = "waterskin of everflowing abundance"
 	desc = "A waterskin that can only hold water, but holds an infinite amount of clean water."

@@ -9,6 +9,25 @@
 // Most guards a single room can get
 #define DUNGEON_ROOM_MAX_GUARDS 4
 
+// Trapped lockboxes and trapped chests
+// Share of the room's loot value put inside, on top of the room's own loot
+#define DUNGEON_LOCKBOX_LOOT_SHARE 0.3
+#define DUNGEON_GOLD_LOCKBOX_LOOT_SHARE 0.4
+#define DUNGEON_TRAPPED_CHEST_LOOT_SHARE 0.5
+#define DUNGEON_GOLD_TRAPPED_CHEST_LOOT_SHARE 0.7
+// How long the lock takes to pick. An ordinary chest is 100
+#define DUNGEON_LOCKBOX_LOCK_STRENGTH 100
+#define DUNGEON_GOLD_LOCKBOX_LOCK_STRENGTH 150
+#define DUNGEON_TRAPPED_CHEST_LOCK_STRENGTH 150
+#define DUNGEON_GOLD_TRAPPED_CHEST_LOCK_STRENGTH 200
+// Integrity. It breaks open at a quarter left
+#define DUNGEON_LOCKBOX_INTEGRITY 300
+// Percent chance for each item inside to be destroyed when it is broken open while locked
+#define DUNGEON_LOCKBOX_SMASH_LOSS 66
+// The explosion when it is broken open while locked
+#define DUNGEON_LOCKBOX_BLAST_RANGE 1
+#define DUNGEON_LOCKBOX_FLAME_RANGE 1
+
 // Besieged Castle
 // Boss room guards, in order: solo, 2 to 3 players, 4 to 5 players, 6 players
 #define BESIEGED_CASTLE_BOSS_GUARDS list(0, 2, 4, 6)

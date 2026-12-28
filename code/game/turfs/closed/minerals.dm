@@ -150,6 +150,12 @@
 				else
 					break
 
+/turf/closed/mineral/attacked_by(obj/item/I, mob/living/user, multiplier)
+	var/obj/item/rogueweapon/pick/pick = I
+	if(istype(pick) && !mineralType)
+		multiplier = (multiplier || 1) * pick.plain_rock_multiplier
+	return ..(I, user, multiplier)
+
 /turf/closed/mineral/attack_right(mob/user)
 	var/obj/item = user.get_active_held_item()
 	if(istype(user.used_intent, /datum/intent/pick) && (user.get_skill_level(/datum/skill/labor/mining) >= SKILL_LEVEL_APPRENTICE))

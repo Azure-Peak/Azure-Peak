@@ -3,6 +3,8 @@ GLOBAL_LIST_INIT(dungeon_global_utilities, list(
 	/obj/structure/haybale/artifact = 1,
 	/obj/item/needle/artifact = 1,
 	/obj/item/rogueweapon/hammer/steel/artifact = 1,
+	/obj/machinery/anvil/artifact = 1,
+	/obj/item/rogueweapon/pick/steel/artifact = 1,
 	/obj/item/reagent_containers/glass/bottle/waterskin/artifact = 1,
 	/obj/item/reagent_containers/glass/bottle/waterskin/bound/artifact/first_warden = 1,
 	/obj/item/reagent_containers/glass/bottle/waterskin/bound/artifact/drunkard = 1,
@@ -253,6 +255,7 @@ GLOBAL_LIST_INIT(dungeon_bonus_loot, list(
 	loot = list(
 		/obj/item/needle/artifact = 1,
 		/obj/item/rogueweapon/hammer/steel/artifact = 1,
+		/obj/item/rogueweapon/pick/steel/artifact = 1,
 		/obj/item/reagent_containers/glass/bottle/waterskin/artifact = 1,
 		/obj/item/reagent_containers/glass/bottle/waterskin/bound/artifact/first_warden = 1,
 		/obj/item/reagent_containers/glass/bottle/waterskin/bound/artifact/drunkard = 1,
