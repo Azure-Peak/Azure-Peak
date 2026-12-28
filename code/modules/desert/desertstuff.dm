@@ -33,6 +33,7 @@
 	abstract_type = /obj/structure/bed/rogue/cushion
 
 /obj/structure/bed/rogue/cushion/desert1
+	name = "decorated ranesheni cushion"
 	icon_state = "desertcushion1"
 
 /obj/structure/bed/rogue/cushion/desert2
