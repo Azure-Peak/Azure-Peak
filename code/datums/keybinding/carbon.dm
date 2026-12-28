@@ -283,9 +283,9 @@
 	category = CATEGORY_CARBON
 
 /datum/keybinding/carbon/rmb_intent_1/down(client/user)
-	if (!iscarbon(user.mob))
+	if (!isliving(user.mob))
 		return FALSE
-	var/mob/living/carbon/C = user.mob
+	var/mob/living/C = user.mob
 	C.swap_rmb_intent(null, 1)
 	return TRUE
 
@@ -297,9 +297,9 @@
 	category = CATEGORY_CARBON
 
 /datum/keybinding/carbon/rmb_intent_2/down(client/user)
-	if (!iscarbon(user.mob))
+	if (!isliving(user.mob))
 		return FALSE
-	var/mob/living/carbon/C = user.mob
+	var/mob/living/C = user.mob
 	C.swap_rmb_intent(null, 2)
 	return TRUE
 
@@ -311,9 +311,9 @@
 	category = CATEGORY_CARBON
 
 /datum/keybinding/carbon/rmb_intent_3/down(client/user)
-	if (!iscarbon(user.mob))
+	if (!isliving(user.mob))
 		return FALSE
-	var/mob/living/carbon/C = user.mob
+	var/mob/living/C = user.mob
 	C.swap_rmb_intent(null, 3)
 	return TRUE
 
@@ -325,9 +325,9 @@
 	category = CATEGORY_CARBON
 
 /datum/keybinding/carbon/rmb_intent_4/down(client/user)
-	if (!iscarbon(user.mob))
+	if (!isliving(user.mob))
 		return FALSE
-	var/mob/living/carbon/C = user.mob
+	var/mob/living/C = user.mob
 	C.swap_rmb_intent(null, 4)
 	return TRUE
 
@@ -339,9 +339,9 @@
 	category = CATEGORY_CARBON
 
 /datum/keybinding/carbon/rmb_intent_5/down(client/user)
-	if (!iscarbon(user.mob))
+	if (!isliving(user.mob))
 		return FALSE
-	var/mob/living/carbon/C = user.mob
+	var/mob/living/C = user.mob
 	C.swap_rmb_intent(null, 5)
 	return TRUE
 
@@ -353,9 +353,9 @@
 	category = CATEGORY_CARBON
 
 /datum/keybinding/carbon/rmb_intent_6/down(client/user)
-	if (!iscarbon(user.mob))
+	if (!isliving(user.mob))
 		return FALSE
-	var/mob/living/carbon/C = user.mob
+	var/mob/living/C = user.mob
 	C.swap_rmb_intent(null, 6)
 	return TRUE
 
@@ -367,8 +367,8 @@
 	category = CATEGORY_CARBON
 
 /datum/keybinding/carbon/cycle_rmb_intent/down(client/user)
-	if (!iscarbon(user.mob))
+	if (!isliving(user.mob))
 		return FALSE
-	var/mob/living/carbon/C = user.mob
+	var/mob/living/C = user.mob
 	C.cycle_rmb_intent()
 	return TRUE
