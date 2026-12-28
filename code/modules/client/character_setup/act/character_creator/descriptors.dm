@@ -481,9 +481,9 @@
 	COOLDOWN_START(src, descriptor_preview, 5 SECONDS)
 	to_chat(user, span_notice("-- Preview of [real_name]'s descriptors --"))
 
-	// someone please fix this horror one day
-	var/mob/living/temp = new /mob/living(null)
-	temp.pronouns = pronouns
+	// Needs a real human with species and organs, some descriptors (age, tail) can't describe anything else. This is still a horror
+	var/mob/living/carbon/human/dummy/temp = generate_or_wait_for_human_dummy(DUMMY_HUMAN_SLOT_PREFERENCES)
+	copy_to(temp, 0, TRUE, TRUE)
 	apply_descriptors(temp)
 
 	// Calculate speaking name
@@ -493,13 +493,15 @@
 
 	// Calculate visible name
 	var/list/descriptors = temp.get_mob_descriptors(FALSE, null)
+	// The dummy is naked, these would normally be hidden by clothes
+	descriptors -= list(/datum/mob_descriptor/penis, /datum/mob_descriptor/testicles, /datum/mob_descriptor/breasts, /datum/mob_descriptor/vagina)
 	to_chat(user, \
 		"[SPAN_TOOLTIP("This will be displayed when you emote or are examined when your face is hidden.", span_notice("Anonymous Visible Name"))]: \
 		<font color='[voice_color]'>[get_visible_name_preview(temp, descriptors.Copy())]</font>")
 
 	// Calculate descriptor blurb
 	var/list/desc_lines = build_cool_description(descriptors, temp)
-	QDEL_NULL(temp)
+	unset_busy_human_dummy(DUMMY_HUMAN_SLOT_PREFERENCES)
 
 	// Output blurb
 	var/output = "<details><summary>[span_info("Details")]</summary>"
@@ -527,6 +529,6 @@
 
 // This should mirror /mob/living/carbon/human/get_visible_name()
 /datum/preferences/proc/get_visible_name_preview(mob/living/temp, list/descriptors)
-	var/trait_desc = "[capitalize(build_coalesce_description_nofluff(descriptors, temp, list(MOB_DESCRIPTOR_SLOT_TRAIT), "%DESC1%"))]"
-	var/stature_desc = "[capitalize(build_coalesce_description_nofluff(descriptors, temp, list(MOB_DESCRIPTOR_SLOT_STATURE), "%DESC1%"))]"
+	var/trait_desc = build_coalesce_description_nofluff(descriptors, temp, list(MOB_DESCRIPTOR_SLOT_TRAIT), "%DESC1%")
+	var/stature_desc = build_coalesce_description_nofluff(descriptors, temp, list(MOB_DESCRIPTOR_SLOT_STATURE), "%DESC1%")
 	return "[trait_desc] [stature_desc]"

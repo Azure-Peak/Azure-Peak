@@ -95,7 +95,7 @@
 	name = "black cat"
 	desc = "Possessed of lamplike eyes and a meow that sounds like the rattle of bones. Black cats are sacred to Necra, said to bring wandering spirits to the Ferryman."
 	gender = FEMALE
-	icon = 'icons/roguetown/topadd/takyon/Cat.dmi'
+	icon = 'icons/roguetown/mob/monster/cat.dmi'
 	icon_state = "cat"
 	icon_living = "cat"
 	icon_dead = "cat_dead"
@@ -107,6 +107,14 @@
 	health = 5000
 	maxHealth = 5000
 
+/mob/living/simple_animal/pet/cat/rogue/steward
+	name = "Mimsy"
+	desc = "The steward's beloved cat."
+
+/mob/living/simple_animal/pet/cat/rogue/steward2
+	name = "Pimsy"
+	desc = "The steward's other beloved cat."
+
 /mob/living/simple_animal/pet/cat/original
 	name = "Batsy"
 	desc = ""
@@ -115,6 +123,7 @@
 	icon_living = "original"
 	icon_dead = "original_dead"
 	unique_pet = TRUE
+
 
 /mob/living/simple_animal/pet/cat/kitten
 	name = "kitten"

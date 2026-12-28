@@ -760,6 +760,20 @@
 	taste_description = "leather, bitter herbs, and regret" // what did you expect
 	color = "#3a1d18"
 
+/datum/reagent/consumable/ethanol/whipwine/on_mob_metabolize(mob/living/M)
+	var/mob/living/carbon/carbon_consumer = M
+	if(!istype(carbon_consumer))
+		return ..()
+	to_chat(M, span_warning("That doesn't taste so good..."))
+	// if youre a little weakling you'll spit up blood bc its Made with Poison
+	if(prob(100 - ((M.STACON - 10) * 4))) // start at 40% chance. go down by 4 per WILP above 10.
+		to_chat(M, span_userdanger("Oh... oh no..."))
+		carbon_consumer.vomit(5, blood = TRUE, stun = TRUE)
+	else
+		to_chat(M, span_info("I feel alright, actually."))
+	return ..()
+
+
 /datum/reagent/consumable/ethanol/truewhipwine
 	cuisine = CUISINE_SOUTHEASTERN
 	drink_type = DRINKTYPE_RICEWINE
@@ -780,11 +794,11 @@
 	cuisine = CUISINE_RANESHENI
 	drink_type = DRINKTYPE_SPIRIT
 	name = "Bloody Mary"
-	description = "Possibly the only way blood can be palatable for the normal non-graggarite. How moral it is to drink? Still questionable."
+	description = "Possibly the only way blood can be palatable for one who does not worship Graggar. How moral it is to drink? Still questionable."
 	color = "#570000"
 	quality = DRINK_FANTASTIC
 	boozepwr = 30
-	taste_description = "a bit of tang, a little citrus, and a little.. iron."
+	taste_description = "a bit of tang, a little citrus, and a little iron"
 	metabolization_rate = 1 * REAGENTS_METABOLISM
 	overdose_threshold = null
 	hydration_factor = 15
@@ -804,7 +818,7 @@
 	color = "#FF5799"
 	quality = DRINK_FANTASTIC
 	boozepwr = 30
-	taste_description = "a refreshing and viscous sweet and tart mix."
+	taste_description = "a refreshing and viscous sweet and tart mix"
 	metabolization_rate = 0.5 * REAGENTS_METABOLISM
 	overdose_threshold = null
 	hydration_factor = 15
@@ -824,7 +838,7 @@
 	color = "#628C58"
 	quality = DRINK_FANTASTIC
 	boozepwr = 40
-	taste_description = "sweet taste of nature."
+	taste_description = "sweet taste of nature"
 	metabolization_rate = 0.5 * REAGENTS_METABOLISM
 	overdose_threshold = null
 	hydration_factor = 15
@@ -844,7 +858,7 @@
 	color = "#2E2047"
 	quality = DRINK_FANTASTIC
 	boozepwr = 40
-	taste_description = "slightly tart sweetness."
+	taste_description = "slightly tart sweetness"
 	metabolization_rate = 0.5 * REAGENTS_METABOLISM
 	overdose_threshold = null
 
@@ -863,7 +877,7 @@
 	color = "#EBBD1C"
 	quality = DRINK_FANTASTIC
 	boozepwr = 40
-	taste_description = "Spicy and acidic shock."
+	taste_description = "spicy and acidic shock"
 	metabolization_rate = 0.5 * REAGENTS_METABOLISM
 	overdose_threshold = null
 

@@ -215,6 +215,9 @@
 	. = ..()
 	if(owner)
 		owner.toggle_rogmove_intent(MOVE_INTENT_WALK)
+		if(owner.rogue_sneaking || owner.mob_timers[MT_INVISIBILITY] > world.time)
+			owner.mob_timers[MT_INVISIBILITY] = world.time
+			owner.update_sneak_invis(reset = TRUE)
 
 #undef PUTTY_READY
 #undef PUTTY_IMPRINTED

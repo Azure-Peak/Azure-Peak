@@ -335,6 +335,7 @@ GLOBAL_REAL(Master, /datum/controller/master) = new
 	to_world("<span class='boldannounce'>[msg]</span>")
 #endif
 	log_world(msg)
+	text2file("=== TOTAL INITIALIZATION TIME ===\n[msg]", "[GLOB.log_directory]/initialize.log")
 
 	if (!current_runlevel)
 		SetRunLevel(1)

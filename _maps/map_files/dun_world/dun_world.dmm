@@ -26152,6 +26152,7 @@
 "euZ" = (
 /obj/structure/closet/crate/drawer,
 /obj/machinery/light/rogue/candle/weak/l,
+/obj/item/reagent_containers/food/snacks/smallrat/baroncheddar,
 /turf/open/floor/carpet/royalblack,
 /area/rogue/indoors/town/steward)
 "eva" = (
@@ -42740,11 +42741,8 @@
 /turf/open/floor/rogue/ruinedwood/spiral,
 /area/rogue/indoors/town/physician)
 "hhO" = (
-/mob/living/simple_animal/hostile/retaliate/rogue/cat{
-	name = "Mimsy";
-	desc = "The stewards beloved cat."
-	},
 /obj/structure/bed/rogue/shit,
+/mob/living/simple_animal/pet/cat/rogue/steward,
 /turf/open/floor/rogue/ruinedwood/spiral,
 /area/rogue/indoors/town/steward)
 "hhP" = (
@@ -97749,6 +97747,12 @@
 /obj/structure/bars/grille,
 /turf/open/floor/rogue/dirt,
 /area/rogue/under/cave/dungeon1/gethsmane)
+"qhG" = (
+/obj/structure/closet/crate/drawer,
+/obj/machinery/light/rogue/candle/weak/l,
+/obj/item/reagent_containers/food/snacks/smallrat/ratthew,
+/turf/open/floor/carpet/royalblack,
+/area/rogue/indoors/town/steward)
 "qhI" = (
 /obj/structure/table/wood/large_table/north_west,
 /turf/open/floor/rogue/naturalstone,
@@ -535371,7 +535375,7 @@ uAL
 jJC
 rKJ
 ald
-euZ
+qhG
 pRr
 euZ
 rKJ

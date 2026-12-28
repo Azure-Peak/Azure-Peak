@@ -386,7 +386,7 @@
 	var/turf/current = origin
 	for(var/i in 1 to beam_range)
 		var/turf/next = get_step(current, beam_dir)
-		if(!next || next.density)
+		if(!next || next.density || next.GetComponent(/datum/component/active_evade))
 			break
 		line += next
 		current = next
