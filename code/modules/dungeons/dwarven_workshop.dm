@@ -9,6 +9,7 @@
 	stash_room_loot = DWARVEN_WORKSHOP_STASH_ROOM_LOOT
 	stash_room_guards = DWARVEN_WORKSHOP_STASH_ROOM_GUARDS
 	reoccupy_delay = DUNGEON_POCKET_REOCCUPY_DELAY
+	portal_regions = DUNGEON_PORTAL_REGIONS_SMALL
 	layouts = list(
 		/datum/map_template/dungeon_layout/dwarven_workshop = 1,
 	)

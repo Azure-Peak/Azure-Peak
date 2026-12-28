@@ -11,6 +11,7 @@
 	stash_room_loot = GAOLERS_KEEP_STASH_ROOM_LOOT
 	stash_room_guards = GAOLERS_KEEP_STASH_ROOM_GUARDS
 	reoccupy_delay = DUNGEON_POCKET_REOCCUPY_DELAY
+	portal_regions = DUNGEON_PORTAL_REGIONS_LARGE
 	layouts = list(
 		/datum/map_template/dungeon_layout/gaolers_keep = 1,
 	)

@@ -16,6 +16,7 @@
 	stash_room_guards = BESIEGED_CASTLE_STASH_ROOM_GUARDS
 	threat_bands_cleared = BESIEGED_CASTLE_THREAT_BANDS
 	reoccupy_delay = DUNGEON_POCKET_REOCCUPY_DELAY
+	portal_regions = DUNGEON_PORTAL_REGIONS_LARGE
 	layouts = list(
 		/datum/map_template/dungeon_layout/besieged_castle = 1,
 	)

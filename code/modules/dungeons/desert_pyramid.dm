@@ -11,6 +11,7 @@
 	stash_room_loot = DESERT_PYRAMID_STASH_ROOM_LOOT
 	stash_room_guards = DESERT_PYRAMID_STASH_ROOM_GUARDS
 	reoccupy_delay = DUNGEON_POCKET_REOCCUPY_DELAY
+	portal_regions = DUNGEON_PORTAL_REGIONS_LARGE
 	layouts = list(
 		/datum/map_template/dungeon_layout/desert_pyramid = 1,
 	)

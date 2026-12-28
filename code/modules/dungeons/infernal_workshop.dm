@@ -11,6 +11,7 @@
 	stash_room_loot = INFERNAL_WORKSHOP_STASH_ROOM_LOOT
 	stash_room_guards = INFERNAL_WORKSHOP_STASH_ROOM_GUARDS
 	reoccupy_delay = DUNGEON_POCKET_REOCCUPY_DELAY
+	portal_regions = DUNGEON_PORTAL_REGIONS_LARGE
 	layouts = list(
 		/datum/map_template/dungeon_layout/infernal_workshop = 1,
 	)

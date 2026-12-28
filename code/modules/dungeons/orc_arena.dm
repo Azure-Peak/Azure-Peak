@@ -10,6 +10,7 @@
 	stash_room_guards = ORC_ARENA_STASH_ROOM_GUARDS
 	boss_waits = TRUE
 	reoccupy_delay = DUNGEON_POCKET_REOCCUPY_DELAY
+	portal_regions = DUNGEON_PORTAL_REGIONS_SMALL
 	layouts = list(
 		/datum/map_template/dungeon_layout/orc_arena = 1,
 	)

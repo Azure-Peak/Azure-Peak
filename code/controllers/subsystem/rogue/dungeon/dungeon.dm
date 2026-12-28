@@ -121,8 +121,15 @@ SUBSYSTEM_DEF(dungeons)
 		unused -= dungeon
 		if(!open_layout(portal, dungeon))
 			random_portals += portal
-	for(var/obj/structure/fluff/traveltile/dungeon/unknown_portal/portal as anything in random_portals)
-		var/list/choices = get_portal_choices(portal, unused)
+	while(length(random_portals))
+		var/obj/structure/fluff/traveltile/dungeon/unknown_portal/portal
+		var/list/choices
+		for(var/obj/structure/fluff/traveltile/dungeon/unknown_portal/candidate as anything in random_portals)
+			var/list/candidate_choices = get_portal_choices(candidate, unused)
+			if(!portal || length(candidate_choices) < length(choices))
+				portal = candidate
+				choices = candidate_choices
+		random_portals -= portal
 		while(length(choices))
 			var/datum/dungeon/picked = pick_n_take(choices)
 			unused -= picked

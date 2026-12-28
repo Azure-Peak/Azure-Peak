@@ -12,7 +12,7 @@
 	stash_room_loot = UNDERGROUND_GOBLIN_CAMP_STASH_ROOM_LOOT
 	stash_room_guards = UNDERGROUND_GOBLIN_CAMP_STASH_ROOM_GUARDS
 	reoccupy_delay = DUNGEON_POCKET_REOCCUPY_DELAY
-	portal_regions = list(THREAT_REGION_AZURE_GROVE, THREAT_REGION_AZUREAN_COAST)
+	portal_regions = DUNGEON_PORTAL_REGIONS_SMALL
 	layouts = list(
 		/datum/map_template/dungeon_layout/underground_goblin_camp = 1,
 	)
