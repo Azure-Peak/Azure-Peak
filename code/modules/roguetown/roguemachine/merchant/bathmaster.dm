@@ -74,18 +74,25 @@
 /// Single source of truth for displayed and billed prices. Display-time and buy-time
 /// both route through here so a mid-session edict rate change can never desync the
 /// quoted price from the charged price.
-/obj/structure/roguemachine/bathvend/proc/compute_pack_price(datum/supply_pack/PA)
-	var/cost = whole_mammon(PA.cost + PA.cost * extra_fee)
+/obj/structure/roguemachine/bathvend/proc/compute_pack_price(datum/supply_pack/PA, is_proprietor)
+	var/pack_cost = get_pack_cost(PA, is_proprietor)
+	var/cost = whole_mammon(pack_cost + pack_cost * extra_fee)
 	if(!(upgrade_flags & UPGRADE_NOTAX))
-		cost += compute_pack_tax(PA)
+		cost += compute_pack_tax(PA, is_proprietor)
 	return cost
 
-/obj/structure/roguemachine/bathvend/proc/compute_pack_tax(datum/supply_pack/PA)
-	return whole_mammon(SStreasury.get_tax_rate(TAX_CATEGORY_IMPORT_TARIFF) * PA.cost)
+/obj/structure/roguemachine/bathvend/proc/compute_pack_tax(datum/supply_pack/PA, is_proprietor)
+	return whole_mammon(SStreasury.get_tax_rate(TAX_CATEGORY_IMPORT_TARIFF) * get_pack_cost(PA, is_proprietor))
 
-/obj/structure/roguemachine/bathvend/proc/serialize_pack(datum/supply_pack/PA, tariff_active)
-	var/base = whole_mammon(PA.cost + PA.cost * extra_fee)
-	var/tariff = tariff_active ? compute_pack_tax(PA) : 0
+/obj/structure/roguemachine/bathvend/proc/get_pack_cost(datum/supply_pack/PA, is_proprietor)
+	if(is_proprietor && !is_public && PA.proprietor_cost)
+		return PA.proprietor_cost
+	return PA.cost
+
+/obj/structure/roguemachine/bathvend/proc/serialize_pack(datum/supply_pack/PA, tariff_active, is_proprietor)
+	var/pack_cost = get_pack_cost(PA, is_proprietor)
+	var/base = whole_mammon(pack_cost + pack_cost * extra_fee)
+	var/tariff = tariff_active ? compute_pack_tax(PA, is_proprietor) : 0
 	return list(
 		"ref" = "[PA.type]",
 		"name" = PA.name,
@@ -220,13 +227,13 @@
 				continue
 			total_matches++
 			if(total_matches <= search_result_cap)
-				packs_data += list(serialize_pack(PA, tariff_active))
+				packs_data += list(serialize_pack(PA, tariff_active, is_proprietor))
 	else if(current_cat)
 		for(var/datum/supply_pack/PA as anything in SSmerchant.supply_packs_by_group[current_cat])
 			if(!pack_visible_to(PA, can_see_contraband))
 				continue
 			total_matches++
-			packs_data += list(serialize_pack(PA, tariff_active))
+			packs_data += list(serialize_pack(PA, tariff_active, is_proprietor))
 	data["packs"] = packs_data
 	data["total_matches"] = total_matches
 
@@ -300,8 +307,8 @@
 	var/can_see_contraband = is_proprietor && !is_public
 	if(!pack_visible_to(PA, can_see_contraband))
 		return TRUE
-	var/cost = compute_pack_price(PA)
-	var/tax_amt = compute_pack_tax(PA)
+	var/cost = compute_pack_price(PA, is_proprietor)
+	var/tax_amt = compute_pack_tax(PA, is_proprietor)
 	if(budget < cost)
 		say("Not enough!")
 		return TRUE

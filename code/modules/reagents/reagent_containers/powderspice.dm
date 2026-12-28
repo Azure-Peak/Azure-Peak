@@ -226,6 +226,7 @@
 
 /obj/item/reagent_containers/powder/ozium
 	name = "ozium"
+	smuggling_value = SMUGGLING_PAY_OZIUM
 	desc = "A fine powder known to numb the mind and senses. With enough of this, there is \
 	no woe great enough to be wholly unbearable."
 	icon = 'icons/roguetown/items/produce.dmi'
@@ -274,6 +275,7 @@
 
 /obj/item/reagent_containers/powder/moondust
 	name = "moondust"
+	smuggling_value = SMUGGLING_PAY_MOONDUST
 	desc = "A mound of iridescent white powder with an acrid, potent scent that numbs your nostrils."
 	icon = 'icons/roguetown/items/produce.dmi'
 	icon_state = "moondust"
@@ -381,7 +383,6 @@
 	name = "starsugar"
 	sellprice = 15
 	illegal_drug = TRUE
-	smuggling_value = SMUGGLING_PAY_STARSUGAR
 	desc = "A powerful stimulant. Brings you closer to feeling as She does. Taboo and illegal in many places."
 	icon = 'icons/roguetown/items/produce.dmi'
 	icon_state = "starsugar"
