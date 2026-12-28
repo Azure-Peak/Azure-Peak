@@ -64,6 +64,18 @@
 	noaa = TRUE
 	candodge = FALSE
 	misscost = 0
+	/// a multiplier number!! applies to OBJECTS, not actually feeding *people*. so we can fill cauldrons faster.
+	var/feedrate = 1
+
+/datum/intent/pour/twohands
+	name = "quick feed"
+	icon_state = "infeed"
+	chargetime = 0
+	noaa = TRUE
+	candodge = FALSE
+	misscost = 0
+	feedrate = 1.5
+
 
 /datum/intent/splash
 	name = "splash"
@@ -153,7 +165,7 @@
 			they_closed = TRUE
 
 	switch(user.used_intent.type)
-		if(INTENT_POUR)
+		if(INTENT_POUR, INTENT_POURFAST)
 			if(closed)
 				if(they_closed)
 					to_chat(user, span_warning("[src] and [target] are corked!"))
@@ -188,8 +200,9 @@
 		return
 
 
-	if(target.is_refillable() && (user.used_intent.type == INTENT_POUR)) //Something like a glass. Player probably wants to transfer TO it.
-
+	if(target.is_refillable() && istype(user.used_intent, INTENT_POUR)) //Something like a glass. Player probably wants to transfer TO it.
+		var/datum/intent/pour/pour_intent = user.used_intent // fetch the specific intent type so we can be Fast if we need 2 be
+		var/spdmultiplier = pour_intent.feedrate
 		if(!reagents.total_volume)
 			to_chat(user, span_warning("[src] is empty!"))
 			return
@@ -203,7 +216,7 @@
 			if(poursounds)
 				playsound(user.loc,pick(poursounds), 100, TRUE)
 		for(var/i in 1 to 11)
-			if(do_after(user, 8, target = target))
+			if(do_after(user, (8/spdmultiplier), target = target))
 				if(!reagents.total_volume)
 					break
 				if(target.reagents.holder_full())
@@ -329,7 +342,7 @@
 	volume = 120
 	reagent_flags = OPENCONTAINER
 	obj_flags = CAN_BE_HIT
-	gripped_intents = list(INTENT_POUR)
+	gripped_intents = list(INTENT_POURFAST)
 	widesplash = TRUE
 	dropshrink = 0.8
 	slot_flags = ITEM_SLOT_HIP
