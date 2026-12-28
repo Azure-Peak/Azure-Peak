@@ -17,7 +17,7 @@
 	var/mob/living/carbon/grabbee
 	var/list/dependents = list()
 	var/handaction
-	var/bleed_suppressing = 0.7 //multiplier for how much we suppress bleeding (we bleed at this rate), can accumulate so two grabs multiply together. An aggressive grip tightens this further.
+	var/bleed_suppressing = 0.7 //multiplier for how much we suppress bleeding (we bleed at our rate times this), can accumulate so two grabs multiply together. An aggressive grip tightens this further.
 	var/chokehold = FALSE
 	var/sippy = FALSE
 	experimental_inhand = FALSE
