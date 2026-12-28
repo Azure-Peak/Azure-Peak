@@ -251,8 +251,8 @@
 	AddComponent(/datum/component/artifact)
 
 /obj/item/rogueweapon/spear/lance/artifact
-	name = "lance of Cynefrio I"
-	desc = "One of the alleged lost Regalia of Azuria. This lance is said to have belonged to Cynefrio, the Kin-Slayer who reigned only for one year, and is the very lance that skewered and killed his rival, Wulfric of Rockhill. Cynefrio himself did not live to enjoy his victory. Like the real historical article, it appears to have been mended by magic in the middle and the middle of its shaft runs red. But is it the authentic one?"
+	name = "lance of Cynefrio"
+	desc = "One of the alleged lost Regalia of Azuria. This lance is said to have belonged to Cynefrio, the Kin-Slayer who reigned only for one year, and is the very lance that skewered and killed his rival, Wulfric Eadring. Cynefrio himself did not live to enjoy his victory. Like the real historical article, it appears to have been mended by magic in the middle and the middle of its shaft runs red. But is it the authentic one?"
 	force = 15 + ARTIFACT_1H_FORCE
 	force_wielded = 20 + ARTIFACT_2H_FORCE
 	smeltresult = null
@@ -276,8 +276,8 @@
 	AddComponent(/datum/component/artifact, artifact_tag = ARTIFACT_TAG_HOLY)
 
 /obj/item/rogueweapon/greatsword/elvish/artifact
-	name = "Morwenn's sword"
-	desc = "An elvish curveblade with a form-fitted handle and exceptionally wicked sharp edge. Is this the rumored sword of Morwenn, one of the lost twins of Rosawood?"
+	name = "Morvan's sword"
+	desc = "An elvish curveblade with a form-fitted handle and exceptionally wicked sharp edge. Is this the rumored sword of Morvan, one of the lost twins of Rosawood?"
 	force = 12 + ARTIFACT_1H_FORCE
 	force_wielded = 30 + ARTIFACT_2H_FORCE
 	max_blade_int = 300 + ARTIFACT_SHARPNESS

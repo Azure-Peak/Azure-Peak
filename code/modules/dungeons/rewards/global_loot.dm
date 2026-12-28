@@ -80,6 +80,7 @@ GLOBAL_LIST_INIT(dungeon_global_gear, list(
 	/obj/item/clothing/shoes/roguetown/boots/armor/artifact/bog_guard = 1,
 	/obj/item/rogueweapon/huntingknife/idagger/steel/silver/elvish/artifact = 1,
 	/obj/item/rogueweapon/mace/artifact = 1,
+	/obj/item/rogueweapon/mace/cudgel/flanged/artifact = 1,
 	/obj/item/rogueweapon/whip/spiderwhip/artifact = 1,
 	/obj/item/rogueweapon/flail/sflail/artifact = 1,
 	/obj/item/clothing/gloves/roguetown/chain/contraption/voltic/artifact = 1,

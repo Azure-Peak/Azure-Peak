@@ -229,6 +229,20 @@
 	AddComponent(/datum/component/artifact, artifact_tag = ARTIFACT_TAG_REGALIA)
 	AddComponent(/datum/component/returning_weapon)
 
+/obj/item/rogueweapon/mace/cudgel/flanged/artifact
+	name = "mace of Eadbirga"
+	desc = "A Mace is a symbol of office in many cultures, Azuria included. This steel mace is alleged to have belonged to Eadbirga, the first Duke of Azuria."
+	force = 27 + ARTIFACT_1H_FORCE
+	max_integrity = 350 + ARTIFACT_1H_INTEGRITY
+	wdefense = 3 + ARTIFACT_WDEF
+	smeltresult = null
+	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_GOLD
+
+/obj/item/rogueweapon/mace/cudgel/flanged/artifact/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/artifact, artifact_tag = ARTIFACT_TAG_REGALIA)
+
 /obj/item/rogueweapon/whip/spiderwhip/artifact
 	name = "Wretchcracker"
 	desc = "A fitting name given by the fittingly scornful drow to an enchanted whip."
