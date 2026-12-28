@@ -1,7 +1,5 @@
 /datum/dungeon/proc/get_entry_block(mob/living/user)
 	if(!is_eligible(user))
-		if(user.has_flaw(/datum/charflaw/hunted))
-			return "Hunted players may not enter a portaled dungeon."
 		return "I have already cleared this ruin."
 	if(state != DUNGEON_STATE_OCCUPIED || reoccupy_timer || reoccupy_pending)
 		return "The portal to the ruin is unstable. It is closed for now."
@@ -13,7 +11,7 @@
 	return !get_entry_block(user)
 
 /datum/dungeon/proc/is_eligible(mob/living/user)
-	return !user.has_flaw(/datum/charflaw/hunted) && !(user.ckey in cleared_ckeys)
+	return !(user.ckey in cleared_ckeys)
 
 /datum/dungeon/proc/start_run()
 	run_deadline = world.time + DUNGEON_RUN_TIME + DUNGEON_RUN_WARNING

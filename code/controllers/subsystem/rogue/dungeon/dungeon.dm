@@ -345,3 +345,7 @@ SUBSYSTEM_DEF(dungeons)
 		if(is_type_in_list(target_area, dungeon.area_types))
 			return dungeon
 	return null
+
+/datum/controller/subsystem/dungeons/proc/get_portaled_dungeon(atom/target)
+	var/datum/dungeon/dungeon = get_dungeon_at(target)
+	return dungeon?.portal ? dungeon : null
