@@ -151,31 +151,12 @@ GLOBAL_LIST_INIT(stone_personality_descs, list(
 	. += span_info("Left-clicking a bladed weapon, another stone, or a rock has a chance to spawn sparks. Sparks can be used to reignite extinguished torches, lampterns, hearths, and other ignitable structures.")
 	. += span_info("Sharpening a bladed weapon will permanently remove a very small amount of its maximum sharpness, with each pass. This can be avoided by sharpening it at a blacksmith's grindstone.")
 	. += span_info("Left-clicking a stone with a chisel will turn it into a stone block, which can be used for masonry and construction.")
-	. += span_info("Stones can be 'slapcrafted' into new items by left-clicking them with certain tools and materials. 'Slapcrafted' items don't require a Crafting skill to make.")
-	. += span_info("'Slapcrafted' recipes for stones include tools and pots.")
+	. += span_info("Stones are used to craft tools and pots.")
 
 /obj/item/natural/stone/Initialize(mapload)
 	. = ..()
 	stone_lore()
 	update_force_dynamic() // Else it will not display the force properly.
-
-	var/static/list/slapcraft_recipe_list = list(
-		/datum/crafting_recipe/roguetown/survival/stoneaxe,
-		/datum/crafting_recipe/roguetown/survival/stonehammer,
-		/datum/crafting_recipe/roguetown/survival/stonepick,
-		/datum/crafting_recipe/roguetown/survival/stonehoe,
-		/datum/crafting_recipe/roguetown/survival/stonetongs,
-		/datum/crafting_recipe/roguetown/survival/stoneknife,
-		/datum/crafting_recipe/roguetown/survival/stonespear,
-		/datum/crafting_recipe/roguetown/survival/stonesword,
-		/datum/crafting_recipe/roguetown/survival/pot,
-		/datum/crafting_recipe/roguetown/survival/net,
-		)
-
-	AddElement(
-		/datum/element/slapcrafting,\
-		slapcraft_recipes = slapcraft_recipe_list,\
-		)
 
 /obj/item/natural/whetstone
 	name = "whetstone"
@@ -197,29 +178,7 @@ GLOBAL_LIST_INIT(stone_personality_descs, list(
 	. += span_info("Left-click a bladed weapon to begin sharpening it. Sharpening automatically stops once you move, or once the bladed weapon has been completely resharpened.")
 	. += span_info("Left-clicking a bladed weapon, another stone, or a rock has a chance to spawn sparks. Sparks can be used to reignite extinguished torches, lampterns, hearths, and other ignitable structures.")
 	. += span_info("Sharpening a bladed weapon will permanently remove a very small amount of its maximum sharpness, with each pass. This can be avoided by sharpening it at a blacksmith's grindstone.")
-	. += span_info("Whetstones can be 'slapcrafted' into new items by left-clicking them with certain tools and materials. 'Slapcrafted' items don't require a Crafting skill to make.")
-	. += span_info("'Slapcrafts' for whestones include tools, and - if used with hunting knives and farming tools - unique weapons.")
-
-/obj/item/natural/whetstone/Initialize(mapload)
-	. = ..()
-	var/static/list/slapcraft_recipe_list = list(
-		/datum/crafting_recipe/roguetown/survival/peasantry/thresher/whetstone,
-		/datum/crafting_recipe/roguetown/survival/peasantry/shovel/whetstone,
-		/datum/crafting_recipe/roguetown/survival/peasantry/hoe/whetstone,
-		/datum/crafting_recipe/roguetown/survival/peasantry/pitchfork/whetstone,
-		/datum/crafting_recipe/roguetown/survival/peasantry/goedendag,
-		/datum/crafting_recipe/roguetown/survival/peasantry/scythe,
-		/datum/crafting_recipe/roguetown/survival/peasantry/warflail,
-		/datum/crafting_recipe/roguetown/survival/peasantry/warpick,
-		/datum/crafting_recipe/roguetown/survival/peasantry/warpick_steel,
-		/datum/crafting_recipe/roguetown/survival/peasantry/maciejowski_knife,
-		/datum/crafting_recipe/roguetown/survival/peasantry/maciejowski_messer,
-		)
-
-	AddElement(
-		/datum/element/slapcrafting,\
-		slapcraft_recipes = slapcraft_recipe_list,\
-		)
+	. += span_info("Whetstones are used to craft tools, and - with hunting knives and farming tools - unique weapons.")
 
 /*
 	This right here is stone lore,

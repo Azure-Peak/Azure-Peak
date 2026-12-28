@@ -368,8 +368,8 @@ GLOBAL_DATUM_INIT(_corpse_sort_ref, /mob, null)
 			var/stature_desc = ""
 
 			if(d_list)
-				trait_desc = capitalize(build_coalesce_description_nofluff(d_list, C, list(MOB_DESCRIPTOR_SLOT_TRAIT), "%DESC1%"))
-				stature_desc = capitalize(build_coalesce_description_nofluff(d_list, C, list(MOB_DESCRIPTOR_SLOT_STATURE), "%DESC1%"))
+				trait_desc = build_coalesce_description_nofluff(d_list, C, list(MOB_DESCRIPTOR_SLOT_TRAIT), "%DESC1%")
+				stature_desc = build_coalesce_description_nofluff(d_list, C, list(MOB_DESCRIPTOR_SLOT_STATURE), "%DESC1%")
 
 			descriptor_name = trim("[trait_desc] [stature_desc]")
 

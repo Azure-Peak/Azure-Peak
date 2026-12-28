@@ -706,7 +706,7 @@
 	among sailors in particular."
 	body_parts_covered = HEAD|HAIR|EARS|NOSE
 	icon_state = "tricorn"
-	armor = ARMOR_CLOTHING
+	armor = ARMOR_PADDED_BAD
 	max_integrity = 100
 	anvilrepair = null
 	smeltresult = null

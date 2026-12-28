@@ -1,0 +1,7 @@
+author: "Stutternov"
+delete-after: True
+changes:
+  - rscdel: "Removed ability to hang werewolves and gnolls."
+  - bugfix: "Dwarfs, Kobolds, and Goblins now properly pixel-shift up to rope when hanged."
+  - rscadd: "Unique gallows interaction when hanging mobs with crit-weakness or easy dismember."
+  - bugfix: "On map Dunworld, fixed the improperly pixel-shifted gallows to properly hang the mob visually."

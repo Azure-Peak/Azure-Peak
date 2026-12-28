@@ -178,8 +178,12 @@ GLOBAL_LIST_INIT(livestock_tasks, init_subtypes_w_path_keys(/datum/livestock_tas
 
 /datum/livestock_task/reproduce/lay_eggs/complete(datum/component/domestic_animal/animal)
 	var/mob/living/simple_animal/hostile/retaliate/rogue/chicken/hen = animal.parent
-	if(!isturf(hen.loc) || !(locate(/obj/structure/fluff/nest) in hen.loc))
+	var/obj/structure/fluff/nest/nest = isturf(hen.loc) ? (locate(/obj/structure/fluff/nest) in hen.loc) : null
+	if(!nest)
 		animal.repeat_emote("looks for a nest", "look for a nest")
+		return FALSE
+	if(nest.is_full())
+		animal.repeat_emote("looks for a nest with fewer eggs", "look for a nest with fewer eggs")
 		return FALSE
 	var/eggs = animal.profile.eggs_per_lay
 	var/fertile_chance = CHICKEN_FERTILE_EGG_CHANCE
