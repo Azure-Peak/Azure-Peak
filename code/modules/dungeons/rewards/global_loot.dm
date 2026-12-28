@@ -27,6 +27,7 @@ GLOBAL_LIST_INIT(dungeon_global_utilities, list(
 	/obj/item/clothing/mask/cigarette/rollie/zigar/artifact = 1,
 	/obj/item/storage/backpack/rogue/backpack/artifact = 1,
 	/obj/item/storage/backpack/rogue/satchel/artifact = 1,
+	/obj/item/storage/backpack/rogue/satchel/beltpack/artifact = 1,
 	/datum/dungeon_loot_batch/tinctures = 1,
 	/datum/dungeon_loot_batch/dendor_tinctures = 1,
 ))
