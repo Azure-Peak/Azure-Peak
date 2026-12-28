@@ -33,7 +33,8 @@
 	/// Selectable forms, cycled with Shift+G. Each: label, weapon path, invocation.
 	var/list/forms = list(
 		list("label" = "Khopesh", "weapon" = /obj/item/rogueweapon/sword/sabre/ferramancy, "say" = "Forma Falx!"),
-		list("label" = "Dagger", "weapon" = /obj/item/rogueweapon/huntingknife/idagger/steel/ferramancy, "say" = "Forma Pugio!"),
+		list("label" = "Longsword", "weapon" = /obj/item/rogueweapon/sword/long/ferramancy, "say" = "Forma Gladius!"),
+		list("label" = "Mace", "weapon" = /obj/item/rogueweapon/mace/steel/ferramancy, "say" = "Forma Clava!"),
 		list("label" = "Greatsword", "weapon" = /obj/item/rogueweapon/greatsword/ferramancy, "say" = "Forma Ferrum!"),
 		list("label" = "Greataxe", "weapon" = /obj/item/rogueweapon/greataxe/steel/doublehead/ferramancy, "say" = "Forma Bipennis!"),
 		list("label" = "Halberd", "weapon" = /obj/item/rogueweapon/halberd/ferramancy, "say" = "Forma Hasta!"),
