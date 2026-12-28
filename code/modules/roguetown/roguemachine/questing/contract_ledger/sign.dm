@@ -1,7 +1,7 @@
 /obj/structure/roguemachine/contractledger/proc/play_reject_sound()
 	playsound(src, 'sound/misc/machineno.ogg', 80, FALSE, -1)
 
-/obj/structure/roguemachine/contractledger/proc/sign_contract(mob/user, ref, proclaimed = FALSE, foes = null)
+/obj/structure/roguemachine/contractledger/proc/sign_contract(mob/user, ref, proclaimed = FALSE, foes = null, lieutenant_mode = FALSE)
 	if(!ref)
 		return
 	if(!SStreasury.has_account(user))
@@ -79,8 +79,14 @@
 	if(uses_solo_allowance)
 		SSquestpool.mark_solo_signed(user, Q)
 
+	var/lieutenant_note = ""
+	if(lieutenant_mode && istype(Q, /datum/quest/kill/notorious_bounty))
+		var/datum/quest/kill/notorious_bounty/bounty = Q
+		if(bounty.enable_lieutenant_mode())
+			lieutenant_note = "Lieutenant Mode "
+
 	Q.bind_new_scroll(user, get_turf(src))
-	log_quest(user.ckey, user.mind, user, "Sign [Q.proclaimed ? "Proclaimed " : ""][Q.quest_type]")
+	log_quest(user.ckey, user.mind, user, "Sign [Q.proclaimed ? "Proclaimed " : ""][lieutenant_note][Q.quest_type]")
 	Q.take_deposit(SStreasury.get_account(user))
 
 /obj/structure/roguemachine/contractledger/proc/resolve_turnin_mode(mob/user, obj/item/quest_writ/scroll, mob/living/holder)
@@ -155,6 +161,10 @@
 		tax_amt += leftover_tax
 		guild_fee_paid += leftover_fee
 		leftover_net = leftover - leftover_tax - leftover_fee
+	for(var/mob/living/payee as anything in shares)
+		SStreasury.collect_goldleech_debt(payee)
+	if(leftover_net > 0)
+		SStreasury.collect_goldleech_debt(sink)
 	var/unbanked = split_ways ? split_ways - length(shares) : 0
 	var/take_home = base_reward - tax_amt - guild_fee_paid
 	SSquestpool.record_completion(user, completed_quest, take_home, tax_amt)

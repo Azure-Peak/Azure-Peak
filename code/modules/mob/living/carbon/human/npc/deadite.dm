@@ -1,6 +1,5 @@
 /mob/living/carbon/human/species/npc/deadite
 	d_intent = INTENT_PARRY //Test if stuff breaks because make_deadite() should override this.
-	dodgetime = 30
 	ambushable = FALSE
 
 /mob/living/carbon/human/species/npc/deadite/Initialize(mapload)

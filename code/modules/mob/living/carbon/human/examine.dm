@@ -720,15 +720,18 @@
 
 /mob/living/carbon/human/proc/generate_main_examine_body(mob/user, m1, m2, m3, obscure_name, race_name, origin_name, observer_privilege, list/unknown_names)
 	. = list()
+	var/ssd_examine_text = get_ssd_examine_text(m3)
 	var/datum/component/hag_name/HN = GetComponent(/datum/component/hag_name)
 	if((name in unknown_names) && !HN) // the identity datum can set your name to 'unknown' but we do still want full examine unless they're masked
 		. += span_info("ø ------------ ø\nThis is <EM>[name]</EM>.")
 		. += deadite_examine()
-		. += get_ssd_examine_text(m3)
+		if(ssd_examine_text)
+			. += ssd_examine_text
 	else if(obscure_name && !client?.prefs?.masked_examine)
 		. += span_info("ø ------------ ø\nThis is an unknown <EM>[name]</EM>.")
 		. += deadite_examine()
-		. += get_ssd_examine_text(m3)
+		if(ssd_examine_text)
+			. += ssd_examine_text
 	else
 		on_examine_face(user)
 		var/used_name = name
@@ -937,7 +940,8 @@
 			. += span_greentext("[m1] wearing a castifico collar with markings belonging to [collar_faction]!")
 
 		. += deadite_examine()
-		. += get_ssd_examine_text(m3)
+		if(ssd_examine_text)
+			. += ssd_examine_text
 
 		var/datum/antagonist/vampire/vamp_inspect_vlord = src.mind?.has_antag_datum(/datum/antagonist/vampire/lord)
 		if(vamp_inspect_vlord && (!SEND_SIGNAL(src, COMSIG_DISGUISE_STATUS)))
@@ -961,7 +965,12 @@
 
 		if(ishuman(user))
 			var/mob/living/carbon/human/H = user
-			if(H.marriedto == name)
+			var/family_relation
+			if(H != src)
+				family_relation = ducal_family_relationship(ducal_family_role(H), ducal_family_role(src), GLOB.ducal_heir_relationship, pronouns)
+				if(family_relation)
+					. += span_love(family_relation)
+			if(H.marriedto == name && !(family_relation in list("My husband.", "My wife.", "My spouse.")))
 				. += span_love("It's my spouse.")
 
 		if(HAS_TRAIT(user, TRAIT_JUSTICARSIGHT) && !HAS_TRAIT(src, TRAIT_DECEIVING_MEEKNESS))
@@ -1122,7 +1131,8 @@
 				heartbeat = "<a href='?src=[REF(src)];check_hb=1'>Listen to Heartbeat</a>"
 			medical_text = "[heartbeat ? "[heartbeat] | " : ""]<a href='?src=[REF(src)];inspect_limb=[checked_zone]'>Inspect [parse_zone(checked_zone)]</a>"
 
-	. += medical_text
+	if(medical_text)
+		. += medical_text
 
 	var/showassess = FALSE
 	if(ishuman(user))

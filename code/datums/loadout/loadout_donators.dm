@@ -521,6 +521,31 @@
 	path = /obj/item/clothing/suit/roguetown/shirt/dress/silkdress/steward/donator_fregian_mage
 	ckeywhitelist = list("lucine", "boryatheslayer")
 
+/datum/loadout_item/donator/lucine_scholar_beret
+	name = "Scholar's Beret"
+	path = /obj/item/clothing/head/roguetown/donator_scholar_beret
+	ckeywhitelist = list("lucine")
+
+/datum/loadout_item/donator/lucine_scholar_top
+	name = "Scholar's Blouse and Corset"
+	path = /obj/item/clothing/suit/roguetown/shirt/undershirt/donator_scholar_top
+	ckeywhitelist = list("lucine")
+
+/datum/loadout_item/donator/lucine_scholar_skirt
+	name = "Scholar's Skirt"
+	path = /obj/item/storage/belt/rogue/leather/donator_scholar_skirt
+	ckeywhitelist = list("lucine")
+
+/datum/loadout_item/donator/lucine_scholar_gloves
+	name = "Scholar's Gloves"
+	path = /obj/item/clothing/gloves/roguetown/fingerless/donator_scholar_gloves
+	ckeywhitelist = list("lucine")
+
+/datum/loadout_item/donator/lucine_scholar_boots
+	name = "Scholar's Boots"
+	path = /obj/item/clothing/shoes/roguetown/boots/leather/donator_scholar_boots
+	ckeywhitelist = list("lucine")
+
 /datum/loadout_item/donator/lucine_enduring_codex
 	name = "Donator Kit - The Enduring Codex"
 	path = /obj/item/enchantingkit/triumph_tomekit_enduring
@@ -994,6 +1019,11 @@
 	path = /obj/item/enchantingkit/weapon/athena_solace
 	ckeywhitelist = list("athena14")
 
+/datum/loadout_item/donator/kadedruid
+	name = "Donator kit - Cropped Druid Armor"
+	path = /obj/item/enchantingkit/kadedruid
+	ckeywhitelist = list("shiroseschnee, limetease")
+
 /datum/loadout_item/donator/longest_night
 	name = "Donator Item - Longest Night Cloak"
 	path = /obj/item/clothing/cloak/longest_night
@@ -1461,7 +1491,7 @@
 /datum/loadout_item/donator/easternpipe
 	name = "Donator Item - Ornate Eastern Pipe"
 	path = /obj/item/clothing/mask/cigarette/pipe/donator_eastern
-	ckeywhitelist = list("eldritchlullaby", "ryan180602", "thestripes", "clemtheduck", "ceehaw")
+	ckeywhitelist = list("eldritchlullaby", "ryan180602", "thestripes", "clemtheduck", "ceehaw", "hawkefire", "persephoneq")
 
 /datum/loadout_item/donator/forgefiendrobe
 	name = "Donator Item - Forgefiend Robes"

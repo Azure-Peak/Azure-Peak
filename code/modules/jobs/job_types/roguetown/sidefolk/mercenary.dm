@@ -60,9 +60,9 @@
 		/datum/advclass/mercenary/blackoak_ranger,
 		/datum/advclass/mercenary/blackoak_adept,
 		/datum/advclass/mercenary/underdweller,
-		/datum/advclass/mercenary/grudgebearer,
-		/datum/advclass/mercenary/grudgebearer_soldier,
-		/datum/advclass/mercenary/trollslayer,
+		/datum/advclass/mercenary/isenban,
+		/datum/advclass/mercenary/isenban_soldier,
+		/datum/advclass/mercenary/hornwulf,
 		/datum/advclass/mercenary/lirvanmerc
 	)
 	has_subprefs = TRUE

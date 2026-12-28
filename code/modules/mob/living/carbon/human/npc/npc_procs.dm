@@ -377,7 +377,6 @@
 	QDEL_NULL(ai_controller) //upgrade_ai_controller would keep subtypes like archer
 	upgrade_ai_controller(/datum/ai_controller/human_npc) //TODO someone kill this for custom AI
 	src.d_intent = INTENT_DODGE //To simulate that deadites CANNOT parry
-	src.dodgetime = 10
 
 	//lastly, nessessity for ALL NPCs -> our examine trait
 	ADD_TRAIT(src, TRAIT_NPC_EXAMINE, TRAIT_GENERIC)

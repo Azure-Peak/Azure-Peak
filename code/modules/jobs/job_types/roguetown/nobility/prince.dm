@@ -6,13 +6,12 @@
 	faction = "Station"
 	total_positions = 2
 	spawn_positions = 2
-	f_title = "Princess"
 	forbidden_races = list(RACES_CONSTRUCT RACES_DESPISED RACES_OOZE)
 	allowed_sexes = list(MALE, FEMALE)
 	allowed_ages = list(AGE_ADULT)
 	advclass_cat_rolls = list(CTAG_HEIR = 20)
 
-	tutorial = "You've never felt the gnawing of the winter, never known the bite of hunger and certainly have never known a honest day's work. You are as free as any bird in the sky, and you may revel in your debauchery for as long as your parents remain upon the throne: But someday you'll have to grow up, and that will be the day your carelessness will cost you more than a few mammons."
+	tutorial = "You've never felt the gnawing of the winter, never known the bite of hunger and certainly have never known a honest day's work. You are as free as any bird in the sky, and you may revel in your debauchery for as long as your family remains upon the throne: But someday you'll have to grow up, and that will be the day your carelessness will cost you more than a few mammons."
 
 	display_order = JDO_PRINCE
 	give_bank_account = TRUE
@@ -30,6 +29,19 @@
 		/datum/advclass/heir/inbred,
 		/datum/advclass/heir/scamp
 	)
+
+/datum/job/roguetown/prince/Topic(href, list/href_list)
+	if(href_list["jobsubclassinfo"])
+		if(!usr)
+			return
+		var/message = get_ducal_heir_preview(GLOB.ducal_heir_relationship)
+		var/datum/browser/popup = new(usr, "subclassslots", "<div style='text-align: center'>Ducal Lineage</div>", nwidth = 425, nheight = 200)
+		popup.set_content(html_encode(message))
+		popup.open(FALSE)
+		if(winexists(usr, "subclassslots"))
+			winset(usr, "subclassslots", "focus=true")
+		return
+	return ..()
 
 /datum/advclass/heir
 	tempo_capable = FALSE

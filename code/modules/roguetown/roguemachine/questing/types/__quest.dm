@@ -3,6 +3,7 @@ GLOBAL_LIST_INIT(quest_difficulty_terms, list(
 	QUEST_DIFFICULTY_MEDIUM = list("bonus" = QUEST_DIFFICULTY_BONUS_MEDIUM, "deposit" = QUEST_DEPOSIT_MEDIUM, "min_region_tp_mult" = QUEST_MIN_REGION_TP_MULT_MEDIUM, "icon" = "scroll_quest_mid"),
 	QUEST_DIFFICULTY_HARD = list("bonus" = QUEST_DIFFICULTY_BONUS_HARD, "deposit" = QUEST_DEPOSIT_HARD, "icon" = "scroll_quest_high"),
 	QUEST_DIFFICULTY_NOTORIOUS = list("bonus" = QUEST_DIFFICULTY_BONUS_NOTORIOUS, "deposit" = QUEST_DEPOSIT_NOTORIOUS, "icon" = "scroll_quest_notorious"),
+	QUEST_DIFFICULTY_INFAMOUS = list("bonus" = QUEST_DIFFICULTY_BONUS_INFAMOUS, "deposit" = QUEST_DEPOSIT_INFAMOUS, "icon" = "scroll_quest_notorious"),
 	QUEST_DIFFICULTY_INCURSION = list("bonus" = QUEST_DIFFICULTY_BONUS_INCURSION, "deposit" = QUEST_DEPOSIT_INCURSION, "icon" = "scroll_quest_high"),
 ))
 
@@ -42,6 +43,7 @@ GLOBAL_LIST_INIT(quest_prototypes, build_quest_prototypes())
 	var/reward_bonus_mult = 1
 	var/charges_deposit = TRUE
 	var/lapses = TRUE
+	var/holds_landmark_on_board = TRUE
 	var/deposit_amount = 0
 	var/complete = FALSE
 
@@ -88,6 +90,7 @@ GLOBAL_LIST_INIT(quest_prototypes, build_quest_prototypes())
 	var/fellowship_threat_mult = 1
 	var/fellowship_reward_mult = 1
 	var/fellowship_split_payout = FALSE
+	var/roster_refreshable = FALSE
 	var/projection_key
 	var/list/cached_size_table
 	var/list/cached_proclaimed_size_table
@@ -471,6 +474,15 @@ GLOBAL_LIST_INIT(quest_prototypes, build_quest_prototypes())
 /datum/quest/proc/lock_fellowship(mob/living/user)
 	if(fellowship_roster)
 		return
+	fill_fellowship_roster(user)
+	if(!fellowship_extras || (!fellowship_threat_rate && !fellowship_reward_rate))
+		return
+	fellowship_threat_mult = group_threat_mult(fellowship_extras)
+	fellowship_reward_mult = group_reward_mult(fellowship_extras)
+	if(!is_directive)
+		reward_amount = calculate_reward(reward_origin_turf, reward_target_turf)
+
+/datum/quest/proc/fill_fellowship_roster(mob/living/user)
 	fellowship_roster = list()
 	var/datum/fellowship/F = user?.current_fellowship
 	for(var/mob/living/M as anything in available_fellowship_members(user))
@@ -478,12 +490,19 @@ GLOBAL_LIST_INIT(quest_prototypes, build_quest_prototypes())
 	roster_fellowship_ref = WEAKREF(F)
 	fellowship_split_payout = F?.payout_mode == FELLOWSHIP_PAYOUT_SPLIT
 	fellowship_extras = count_fellowship_extras(user)
-	if(!fellowship_extras || (!fellowship_threat_rate && !fellowship_reward_rate))
+
+/datum/quest/proc/can_refresh_roster(mob/living/user)
+	return roster_refreshable && !engaged && !complete && user && user == quest_receiver_reference?.resolve()
+
+/datum/quest/proc/refresh_roster(mob/living/user)
+	var/old_reward_mult = fellowship_reward_mult
+	fill_fellowship_roster(user)
+	if(!fellowship_threat_rate && !fellowship_reward_rate)
 		return
 	fellowship_threat_mult = group_threat_mult(fellowship_extras)
 	fellowship_reward_mult = group_reward_mult(fellowship_extras)
 	if(!is_directive)
-		reward_amount = calculate_reward(reward_origin_turf, reward_target_turf)
+		reward_amount = round(reward_amount * fellowship_reward_mult / old_reward_mult)
 
 /datum/quest/proc/holder_fellowship_splits()
 	var/mob/living/holder = quest_receiver_reference?.resolve()

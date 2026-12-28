@@ -97,6 +97,31 @@
 	shirt = /obj/item/clothing/suit/roguetown/armor/chainmail/hauberk/aalloy
 	wrists = /obj/item/clothing/wrists/roguetown/bracers/aalloy
 
+/datum/npc_loadout/armor/heavy/paalloy_halfplate
+	armor = /obj/item/clothing/suit/roguetown/armor/plate/paalloy
+	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson
+	wrists = /obj/item/clothing/wrists/roguetown/bracers/paalloy
+	pants = /obj/item/clothing/under/roguetown/platelegs/paalloy
+	shoes = /obj/item/clothing/shoes/roguetown/boots/paalloy
+	gloves = /obj/item/clothing/gloves/roguetown/plate/paalloy
+	neck = /obj/item/clothing/neck/roguetown/gorget/paalloy
+	mask = /obj/item/clothing/head/roguetown/armingcap/padded
+	belt = /obj/item/storage/belt/rogue/leather/black
+	head = list(
+		/obj/item/clothing/head/roguetown/helmet/heavy/knight/paalloy = 1,
+		/obj/item/clothing/head/roguetown/helmet/heavy/guard/paalloy = 1,
+	)
+	scavenged_from = list(
+		/obj/item/clothing/suit/roguetown/armor/plate/paalloy = /obj/item/clothing/suit/roguetown/armor/plate/aalloy,
+		/obj/item/clothing/wrists/roguetown/bracers/paalloy = /obj/item/clothing/wrists/roguetown/bracers/aalloy,
+		/obj/item/clothing/under/roguetown/platelegs/paalloy = /obj/item/clothing/under/roguetown/platelegs/aalloy,
+		/obj/item/clothing/shoes/roguetown/boots/paalloy = /obj/item/clothing/shoes/roguetown/boots/aalloy,
+		/obj/item/clothing/gloves/roguetown/plate/paalloy = /obj/item/clothing/gloves/roguetown/plate/aalloy,
+		/obj/item/clothing/neck/roguetown/gorget/paalloy = /obj/item/clothing/neck/roguetown/gorget/aalloy,
+		/obj/item/clothing/head/roguetown/helmet/heavy/knight/paalloy = /obj/item/clothing/head/roguetown/helmet/heavy/knight/aalloy,
+		/obj/item/clothing/head/roguetown/helmet/heavy/guard/paalloy = /obj/item/clothing/head/roguetown/helmet/heavy/guard/aalloy,
+	)
+
 //** BLACK KNIGHT **//
 
 /datum/npc_loadout/armor/heavy/black_knight
@@ -108,6 +133,18 @@
 	neck = /obj/item/clothing/neck/roguetown/bevor
 	head = /obj/item/clothing/head/roguetown/helmet/heavy/knight/black
 	belt = /obj/item/storage/belt/rogue/leather/black
+
+/datum/npc_loadout/armor/heavy/black_knight/padded
+	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson
+	scavenged_from = list(
+		/obj/item/clothing/wrists/roguetown/bracers = /obj/item/clothing/wrists/roguetown/bracers/iron,
+		/obj/item/clothing/gloves/roguetown/plate/blkknight/death = /obj/item/clothing/gloves/roguetown/plate/iron,
+		/obj/item/clothing/suit/roguetown/armor/plate/blkknight/death = /obj/item/clothing/suit/roguetown/armor/plate/iron,
+		/obj/item/clothing/shoes/roguetown/boots/armor/blkknight/death = /obj/item/clothing/shoes/roguetown/boots/armor/iron,
+		/obj/item/clothing/under/roguetown/platelegs/blkknight/death = /obj/item/clothing/under/roguetown/platelegs/iron,
+		/obj/item/clothing/neck/roguetown/bevor = /obj/item/clothing/neck/roguetown/bevor/iron,
+		/obj/item/clothing/head/roguetown/helmet/heavy/knight/black = /obj/item/clothing/head/roguetown/helmet/heavy/knight/iron,
+	)
 
 //** STEEL CHAIN **//
 

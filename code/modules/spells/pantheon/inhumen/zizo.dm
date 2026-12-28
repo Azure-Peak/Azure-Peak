@@ -171,10 +171,12 @@
 
 /obj/projectile/magic/profane
 	name = "profaned bone shard"
+	collision_element = PROJECTILE_ELEMENT_PROFANE
 	icon = 'icons/obj/projectiles.dmi'
 	icon_state = "chronobolt"
 	damage = 15
 	damage_type = BRUTE
+	flag = "piercing"
 	nodamage = FALSE
 	expose_caster_on_deflect = TRUE
 	armor_penetration = PEN_BSTEEL

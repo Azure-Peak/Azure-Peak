@@ -199,7 +199,7 @@
 /datum/quest/kill/proc/start_leash_tick()
 	if(leash_tick_id)
 		return
-	leash_tick_id = addtimer(CALLBACK(src, PROC_REF(leash_tick)), QUEST_GUARDIAN_LEASH_TICK, TIMER_STOPPABLE | TIMER_LOOP)
+	leash_tick_id = addtimer(CALLBACK(src, PROC_REF(leash_tick)), QUEST_GUARDIAN_LEASH_TICK, TIMER_STOPPABLE | TIMER_LOOP | TIMER_DELETE_ME)
 
 /datum/quest/kill/proc/stop_leash_tick()
 	if(leash_tick_id)
@@ -593,8 +593,9 @@
 	if(spawned > 0 && kills_count_progress)
 		progress_required = spawned
 
-/datum/quest/kill/proc/spawn_hidden_mob(obj/effect/landmark/quest_spawner/landmark, mob_path, is_target = TRUE, tag_faction = TRUE, effect_type = /obj/effect/quest_spawn, dust_corpse = TRUE)
-	var/turf/spawn_turf = landmark.get_safe_spawn_turf()
+/datum/quest/kill/proc/spawn_hidden_mob(obj/effect/landmark/quest_spawner/landmark, mob_path, is_target = TRUE, tag_faction = TRUE, effect_type = /obj/effect/quest_spawn, dust_corpse = TRUE, turf/spawn_turf)
+	if(!spawn_turf)
+		spawn_turf = landmark.get_safe_spawn_turf()
 	if(!spawn_turf)
 		return null
 	var/obj/effect/quest_spawn/spawn_effect = effect_type ? new effect_type(spawn_turf) : null
@@ -638,6 +639,23 @@
 	var/mob/living/living_path = mob_path
 	var/datum/npc_archetype/archetype = initial(living_path.npc_archetype)
 	return ispath(archetype) && ispath(initial(archetype.ai_controller), /datum/ai_controller/human_npc/archer)
+
+/proc/is_caster_mob_type(mob_path)
+	var/mob/living/living_path = mob_path
+	var/datum/npc_archetype/archetype = initial(living_path.npc_archetype)
+	if(!ispath(archetype))
+		return FALSE
+	var/controller = initial(archetype.ai_controller)
+	return ispath(controller, /datum/ai_controller/human_npc/caster) && !ispath(controller, /datum/ai_controller/human_npc/caster/melee)
+
+/proc/is_fast_mob_type(mob_path)
+	if(ispath(mob_path, /mob/living/simple_animal))
+		var/mob/living/simple_animal/animal_path = mob_path
+		var/delay = initial(animal_path.move_base_delay)
+		return !isnull(delay) && delay < MOVEMENT_DELAY_SPD_10
+	var/mob/living/living_path = mob_path
+	var/datum/npc_archetype/archetype = get_npc_part(initial(living_path.npc_archetype))
+	return archetype && archetype.base_speed() >= QUEST_FAST_MOB_MIN_SPD
 
 /datum/quest/kill/proc/compose_warband(reserved_tp = 0)
 	var/list/result = list()

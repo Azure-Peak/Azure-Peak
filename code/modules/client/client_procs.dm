@@ -133,26 +133,12 @@ GLOBAL_LIST_EMPTY(respawncounts)
 		return
 
 	if(href_list["viewstats"])
-		show_round_stats(href_list["featured_stat"])
-		return
-
-	if(href_list["viewinfluences"])
-		show_influences()
+		open_chronicle()
 		return
 
 	// Schizohelp
 	if(href_list["schizohelp"])
 		answer_schizohelp(locate(href_list["schizohelp"]))
-		return
-
-	if(href_list["viewchronicle"])
-		var/tab = href_list["chronicletab"] || "The Realm"
-		show_chronicle(tab, href_list["church_group"])
-		return
-
-	if(href_list["vieweconomics"])
-		var/datum/economic_chronicle/chronicle = get_economic_chronicle()
-		chronicle.ui_interact(mob)
 		return
 
 	if(href_list["open_encyclopedia"])
@@ -218,11 +204,15 @@ GLOBAL_LIST_EMPTY(respawncounts)
 	else
 		to_chat(src, span_notice("Testing bypass is off. Toggle it with [TESTING_BYPASS_VERB] in the Server tab."))
 
+/client/proc/open_chronicle()
+	var/datum/chronicle/chronicle = get_chronicle()
+	chronicle.ui_interact(mob)
+
 /client/proc/view_stats()
 	set name = "View Chronicle"
 	set category = "OOC"
 
-	show_round_stats(pick_assoc(GLOB.featured_stats))
+	open_chronicle()
 
 /client/proc/cmd_admin_view_chronicle()
 	set category = "Debug"
@@ -231,21 +221,9 @@ GLOBAL_LIST_EMPTY(respawncounts)
 
 	if(!check_rights(R_ADMIN|R_DEBUG))
 		return
-	show_round_stats(pick_assoc(GLOB.featured_stats))
+	open_chronicle()
 	log_admin("[key_name(src)] opened the Chronicle preview.")
 	SSblackbox.record_feedback("tally", "admin_verb", 1, "View Chronicle")
-
-/client/proc/cmd_admin_view_economics()
-	set category = "Debug"
-	set name = "View Economics"
-	set desc = "Open the Realm Economics panel without waiting for round end."
-
-	if(!check_rights(R_ADMIN|R_DEBUG))
-		return
-	var/datum/economic_chronicle/chronicle = get_economic_chronicle()
-	chronicle.ui_interact(mob)
-	log_admin("[key_name(src)] opened the Realm Economics preview.")
-	SSblackbox.record_feedback("tally", "admin_verb", 1, "View Economics")
 
 /*
  * Call back proc that should be checked in all paths where a client can send messages

@@ -10,7 +10,7 @@
 	slot_flags = ITEM_SLOT_HEAD
 	dynamic_hair_suffix = ""
 	max_integrity = 80
-	armor = ARMOR_CLOTHING
+	armor = ARMOR_PADDED_BAD
 	anvilrepair = null
 	sewrepair = TRUE
 	blocksound = SOFTHIT

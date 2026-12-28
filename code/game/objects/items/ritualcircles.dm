@@ -537,10 +537,10 @@
 				return
 
 			var/list/weapon_options = list(
-				"Dreamreaver Greataxe" = image(icon = 'icons/roguetown/weapons/axes64.dmi', icon_state = "dreamaxe"),
-				"Harmonious Spear" = image(icon = 'icons/roguetown/weapons/polearms64.dmi', icon_state = "dreamspear"),
-				"Oozing Sword" = image(icon = 'icons/roguetown/weapons/swords64.dmi', icon_state = "dreamsword"),
-				"Thunderous Trident" = image(icon = 'icons/roguetown/weapons/polearms64.dmi', icon_state = "dreamtri")
+				"Dreamreaver Greataxe" = image(icon = 'icons/roguetown/weapons/melee/axes64.dmi', icon_state = "dreamaxe"),
+				"Harmonious Spear" = image(icon = 'icons/roguetown/weapons/melee/polearms64.dmi', icon_state = "dreamspear"),
+				"Oozing Sword" = image(icon = 'icons/roguetown/weapons/melee/swords64.dmi', icon_state = "dreamsword"),
+				"Thunderous Trident" = image(icon = 'icons/roguetown/weapons/melee/polearms64.dmi', icon_state = "dreamtri")
 			)
 
 			var/choice = show_radial_menu(user, src, weapon_options, require_near = TRUE, tooltips = TRUE)
@@ -594,10 +594,10 @@
 		var/current_skill = user.get_skill_level(skill_to_teach)
 		var/current_athletics = user.get_skill_level(/datum/skill/misc/athletics)
 		if(current_skill < 4)
-			user.adjust_skillrank_up_to(skill_to_teach, 4)
+			user.adjust_skillrank_up_to(skill_to_teach, SKILL_LEVEL_EXPERT)
 			to_chat(user, span_notice("Knowledge of [skill_to_teach.name] floods your mind!"))
 		if(current_athletics < 6)
-			user.adjust_skillrank_up_to(/datum/skill/misc/athletics, 6)
+			user.adjust_skillrank_up_to(/datum/skill/misc/athletics, SKILL_LEVEL_LEGENDARY)
 			to_chat(user, span_notice("Your endurance swells!"))
 	else
 		to_chat(user, span_warning("The dream fails to take shape."))
@@ -614,7 +614,7 @@
 	loc.visible_message(span_cult("Ethereal tendrils emerge from the rune, wrapping around [target]'s body. Their form shifts and warps as dream-stuff solidifies into armor."))
 	spawn(20)
 		playsound(loc, 'sound/combat/hits/onmetal/grille (2).ogg', 50)
-		target.equipOutfit(/datum/outfit/job/roguetown/dreamwalker_armorrite)
+		target.equipOutfit(/datum/outfit/job/roguetown/dreamwalker)
 		spawn(40)
 			to_chat(target, span_purple("Reality is but a fragile dream. You are the dreamer, and your will is law."))
 
@@ -2091,7 +2091,7 @@ More uniquely, her rites always cut out the light in the room, then proc. 10 sec
 	)
 
 	to_world(span_danger("A war ritual has been completed! Goblin portals begin to tear open across the land!"))
-	SSParticleWeather?.run_weather(pick(/datum/particle_weather/blood_rain_gentle, /datum/particle_weather/blood_rain_storm))
+	SSweather?.run_weather(pick(/datum/weather/blood_rain_gentle, /datum/weather/blood_rain_storm))
 	playsound(loc, 'sound/magic/bloodrage.ogg', 100, FALSE, -1)
 	var/datum/round_event_control/gobinvade/E = new()
 	E.req_omen = FALSE

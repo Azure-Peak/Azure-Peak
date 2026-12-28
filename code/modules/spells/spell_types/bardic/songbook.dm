@@ -67,6 +67,8 @@ GLOBAL_LIST_INIT(learnable_songs, list(
 				if(known.type == songpath)
 					already_known = TRUE
 					break
+		if(!already_known && initial(S.min_bard_tier) > (owner?.inspiration?.level || BARD_T1))
+			continue
 		song_list += list(list(
 			"name" = initial(S.name),
 			"desc" = initial(S.desc),
@@ -125,6 +127,9 @@ GLOBAL_LIST_INIT(learnable_songs, list(
 				return TRUE
 			var/song_path = text2path(params["type_path"])
 			if(!song_path || !(song_path in GLOB.learnable_songs))
+				return TRUE
+			var/datum/action/cooldown/spell/song/song_type = song_path
+			if(initial(song_type.min_bard_tier) > owner.inspiration.level)
 				return TRUE
 			for(var/datum/action/cooldown/spell/song/known in owner.mind.spell_list)
 				if(known.type == song_path)

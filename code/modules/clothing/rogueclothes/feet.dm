@@ -37,7 +37,7 @@
 	max_integrity = 80
 	sewrepair = TRUE
 	salvage_amount = 1
-	armor = ARMOR_CLOTHING
+	armor = ARMOR_PADDED_BAD
 	salvage_result = /obj/item/natural/hide/cured
 	bootknife = TRUE
 
@@ -91,7 +91,7 @@
 	icon_state = "nobleboots"
 	item_state = "nobleboots"
 	sewrepair = TRUE
-	armor = ARMOR_CLOTHING
+	armor = ARMOR_PADDED_BAD
 	salvage_amount = 2
 	salvage_result = /obj/item/natural/hide/cured
 
@@ -215,7 +215,7 @@
 	icon_state = "leatherboots"
 	item_state = "leatherboots"
 	sewrepair = TRUE
-	armor = ARMOR_CLOTHING
+	armor = ARMOR_PADDED_BAD
 	salvage_amount = 1
 	salvage_result = /obj/item/natural/hide/cured
 
@@ -309,8 +309,11 @@
 	loadoutize()
 
 /obj/item/clothing/shoes/roguetown/boots/armor/dwarven
-	name = "grudgebearer dwarven boots"
-	desc = "Clatters mightily."
+	name = "isenban dwarven boots"
+	desc = "A pair of stout plate boots, perhaps two-thirds the length at the sole of any \
+	such footwear designed for a humen. It is heavily padded on the interior for the wearer's \
+	comfort; no self-respecting dwarf abides blisters while travelling through the mountains, \
+	nor risks abandoning their plate while on the march."
 	icon = 'icons/roguetown/clothing/special/race_armor.dmi'
 	mob_overlay_icon = 'icons/roguetown/clothing/special/onmob/race_armor.dmi'
 	allowed_race = list(/datum/species/dwarf, /datum/species/dwarf/mountain)
@@ -662,7 +665,7 @@
 	item_state = "furlinedboots"
 	sewrepair = TRUE
 	max_integrity = 160
-	armor = ARMOR_CLOTHING
+	armor = ARMOR_PADDED_BAD
 	salvage_amount = 1
 	salvage_result = /obj/item/natural/fur
 
@@ -674,7 +677,7 @@
 	item_state = "furlinedanklets"
 	sewrepair = TRUE
 	is_barefoot = TRUE
-	armor = ARMOR_CLOTHING
+	armor = ARMOR_PADDED_BAD
 	salvage_amount = 1
 	salvage_result = /obj/item/natural/fur
 
@@ -686,7 +689,7 @@
 	item_state = "furlinedanklets"
 	is_barefoot = TRUE
 	sewrepair = TRUE
-	armor = ARMOR_CLOTHING
+	armor = ARMOR_PADDED_BAD
 	salvage_amount = 2
 	salvage_result = /obj/item/natural/cloth
 
@@ -787,7 +790,7 @@
 	item_state = "anklets"
 	is_barefoot = TRUE
 	sewrepair = TRUE
-	armor = ARMOR_CLOTHING
+	armor = ARMOR_PADDED_BAD
 
 //kazen update
 /obj/item/clothing/shoes/roguetown/armor/rumaclan

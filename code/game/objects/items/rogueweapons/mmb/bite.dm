@@ -321,6 +321,7 @@
 	var/damage = user.get_punch_dmg()
 	if(HAS_TRAIT(user, TRAIT_STRONGBITE))
 		damage = damage*2
+	SEND_SIGNAL(C, COMSIG_MOB_CHEWED, user, damage)
 	var/armor_block = C.run_armor_check(sublimb_grabbed, d_type, armor_penetration = PEN_NONE, damage = damage)
 
 	var/vamp = user.mind?.has_antag_datum(/datum/antagonist/vampire)

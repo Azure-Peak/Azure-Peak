@@ -4,18 +4,18 @@
 	desc = "Belladoth was the Eleventh of the Pantheon, In taboo rituo, she took on the pain of the uncomforted and outcast, those that had been rejected by her siblings; and together, their pain became Baotha. A saccharine truth that the hurts of the world need not be shouldered alone, no matter who you are. She offers succor to those that cannot find it elsewhere. Baothans range from the Heartbroken and Damaged to those that have simply turned to Nihilism in the face of the death of Psydonia."
 	worshippers = "The Anguished, the Hollow, the Heartbroken, the Addicted, those who break taboo"
 	mob_traits = list(TRAIT_DEPRAVED, TRAIT_CICERONE, TRAIT_BAOTHAN_CALM) ///this is fine
-	miracles = list(/datum/action/cooldown/spell/touch/orison						= CLERIC_ORI,
-					/datum/action/cooldown/spell/baotha/emotional_sway			= CLERIC_T0,
-					/obj/effect/proc_holder/spell/invoked/baothavice				= CLERIC_T0,
-					/obj/effect/proc_holder/spell/invoked/lasthigh					= CLERIC_T0,
-					/datum/action/cooldown/spell/miracle/heal						= CLERIC_T1,
-					/datum/action/cooldown/spell/miracle/bloodmiracle				= CLERIC_T1,
-					/obj/effect/proc_holder/spell/invoked/heart_on_sleeve			= CLERIC_T1,
-					/obj/effect/proc_holder/spell/invoked/griefflower				= CLERIC_T1,
-					/obj/effect/proc_holder/spell/invoked/projectile/blowingdust	= CLERIC_T2,
-					/obj/effect/proc_holder/spell/invoked/joyride					= CLERIC_T3,
-					/obj/effect/proc_holder/spell/invoked/painkiller				= CLERIC_T3,
-					/obj/effect/proc_holder/spell/invoked/resurrect/baotha			= CLERIC_T4,
+	miracles = list(/datum/action/cooldown/spell/touch/orison				= CLERIC_ORI,
+					/datum/action/cooldown/spell/baotha/emotional_sway		= CLERIC_T0,
+					/datum/action/cooldown/spell/baotha/vice				= CLERIC_T0,
+					/datum/action/cooldown/spell/baotha/lasthigh			= CLERIC_T0,
+					/datum/action/cooldown/spell/miracle/heal				= CLERIC_T1,
+					/datum/action/cooldown/spell/miracle/bloodmiracle		= CLERIC_T1,
+					/datum/action/cooldown/spell/baotha/heart_on_sleeve		= CLERIC_T1,
+					/datum/action/cooldown/spell/baotha/griefflower			= CLERIC_T1,
+					/datum/action/cooldown/spell/projectile/blowingdust		= CLERIC_T2,
+					/datum/action/cooldown/spell/baotha/joyride				= CLERIC_T3,
+					/datum/action/cooldown/spell/baotha/painkiller			= CLERIC_T3,
+					/obj/effect/proc_holder/spell/invoked/resurrect/baotha	= CLERIC_T4,
 	)
 	confess_lines = list(
 		"BAOTHA DEMANDS PLEASURE!",

@@ -56,6 +56,8 @@
 		if(derived)
 			sellprice = max(1, round(derived, 1))
 			randomize_price()
+	if(!sellprice)
+		return 0
 	if(worn_out)
 		return max(1, round(sellprice * WORN_SELL_MULT))
 	if(looted)

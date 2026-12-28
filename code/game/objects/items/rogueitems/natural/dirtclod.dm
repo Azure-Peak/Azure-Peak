@@ -9,17 +9,9 @@
 
 	var/being_deleted = FALSE
 
-	var/static/list/slapcraft_recipe_list = list(
-		/datum/crafting_recipe/roguetown/survival/wickercloak
-	)
-
 /obj/item/natural/dirtclod/Initialize(mapload)
 	icon_state = "clod[rand(1,2)]"
 	..()
-
-	var/datum/element/slapcrafting/E = AddElement(/datum/element/slapcrafting, slapcraft_recipe_list)
-	if(E)
-		E.slapcraft_recipes = slapcraft_recipe_list
 
 /obj/item/natural/dirtclod/shovel_act(mob/living/user, obj/item/I)
 	..()
