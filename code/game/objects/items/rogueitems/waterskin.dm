@@ -95,8 +95,15 @@
 	deltimer(attune_timer)
 	return ..()
 
-/obj/item/reagent_containers/glass/bottle/waterskin/bound/toggle_cork(mob/user)
-	to_chat(user, span_warning("[src] can only be drunk from."))
+/obj/item/reagent_containers/glass/bottle/waterskin/bound/do_open(mob/user, no_msg = FALSE, no_snd = FALSE)
+	. = ..()
+	reagent_flags = initial(reagent_flags)
+	reagents.flags = reagent_flags
+	spillable = FALSE
+	GLOB.weather_act_upon_list -= src
+
+/obj/item/reagent_containers/glass/bottle/waterskin/bound/warn_opened(mob/user, datum/component/storage/concrete/storage)
+	return
 
 /obj/item/reagent_containers/glass/bottle/waterskin/bound/pre_attack(atom/A, mob/living/user, params)
 	if(user.used_intent?.type == INTENT_POUR && ismob(A))

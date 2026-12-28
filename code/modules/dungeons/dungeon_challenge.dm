@@ -55,7 +55,7 @@
 	var/list/names = list()
 	for(var/mob/living/player as anything in dungeon.get_players())
 		names += player.real_name
-	return "Play [boss?.real_name] in [dungeon.name] against [english_list(names, nothing_text = "adventurers")]?"
+	return "Would you like to play as [boss?.real_name], Dungeon Boss of [dungeon.name], fighting: [english_list(names, nothing_text = "adventurers")]?"
 
 /datum/dungeon_challenge/proc/hand_over(mob/living/boss, mob/dead/chosen)
 	boss.accept_ghost_player(chosen)

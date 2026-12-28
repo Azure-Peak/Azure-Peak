@@ -244,7 +244,7 @@
 	AddComponent(/datum/component/artifact)
 
 /obj/item/reagent_containers/glass/bottle/waterskin/bound/artifact/tea_master
-	name = "waterskin of tea master"
+	name = "endless waterskin of tea master"
 	desc = "Said to be left here by a Lingyuese or Kazengunese tea master. It produces an infinite amount of high quality tea, but can only be sipped from by its owner, such are its jealous runes!"
 	list_reagents = list(/datum/reagent/consumable/caffeine/tea = 75)
 	owner_only = TRUE
@@ -256,7 +256,7 @@
 	AddComponent(/datum/component/artifact)
 
 /obj/item/reagent_containers/glass/bottle/waterskin/bound/artifact/red
-	name = "waterskin of red"
+	name = "endless waterskin of red"
 	desc = "A magical waterskin that regenerates a small amount of health potion once in a while."
 	volume = RED_WATERSKIN_VOLUME
 	list_reagents = list(/datum/reagent/medicine/healthpot = RED_WATERSKIN_VOLUME)
@@ -275,6 +275,18 @@
 
 /obj/item/reagent_containers/glass/bottle/waterskin/bound/artifact/red/proc/regenerate()
 	reagents.add_reagent(/datum/reagent/medicine/healthpot, min(RED_WATERSKIN_REFILL, volume - reagents.total_volume))
+
+/obj/item/dmusicbox/artifact
+	name = "compact dwarven music box"
+	desc = "Tis lyke an ordinary dwarven music box, but compact and able to fit in a satchel!"
+	w_class = WEIGHT_CLASS_NORMAL
+	twohands_required = FALSE
+	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_ORANGE
+
+/obj/item/dmusicbox/artifact/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/artifact)
 
 /obj/item/endless_bandages
 	name = "endless bandages"
