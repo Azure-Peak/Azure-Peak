@@ -89,7 +89,7 @@
 /turf/open/floor/rogue/darkpath,
 /area/rogue/under/cave/desert_pyramid)
 "at" = (
-/obj/item/cushion/raneshen,
+/obj/structure/bed/rogue/cushion/raneshen,
 /turf/open/floor/rogue/citybrick/citybrick1,
 /area/rogue/under/cave/desert_pyramid)
 "au" = (
@@ -154,7 +154,7 @@
 /turf/open/floor/rogue/darkpath,
 /area/rogue/under/cave/desert_pyramid)
 "aE" = (
-/obj/item/cushion/desert2,
+/obj/structure/bed/rogue/cushion/desert2,
 /obj/effect/landmark/dungeon_guard,
 /turf/open/floor/carpet/purple,
 /area/rogue/under/cave/desert_pyramid)
@@ -162,7 +162,7 @@
 /turf/open/floor/carpet/purple,
 /area/rogue/under/cave/desert_pyramid)
 "aG" = (
-/obj/item/cushion/desert2,
+/obj/structure/bed/rogue/cushion/desert2,
 /turf/open/floor/carpet/purple,
 /area/rogue/under/cave/desert_pyramid)
 "aH" = (
@@ -207,7 +207,7 @@
 /turf/open/floor/rogue/citybrick/citybrick1,
 /area/rogue/under/cave/desert_pyramid)
 "aO" = (
-/obj/item/cushion/desert1,
+/obj/structure/bed/rogue/cushion/desert1,
 /turf/open/floor/carpet/purple,
 /area/rogue/under/cave/desert_pyramid)
 "aP" = (
@@ -338,7 +338,7 @@
 /turf/open/floor/rogue/citybrick/citybrick1,
 /area/rogue/under/cave/desert_pyramid)
 "bl" = (
-/obj/item/cushion/desert2,
+/obj/structure/bed/rogue/cushion/desert2,
 /turf/open/floor/rogue/citybrick/citybrick1,
 /area/rogue/under/cave/desert_pyramid)
 "bm" = (
@@ -378,7 +378,7 @@
 /turf/open/floor/rogue/citybrick/citybrick1,
 /area/rogue/under/cave/desert_pyramid)
 "br" = (
-/obj/item/cushion/desert2,
+/obj/structure/bed/rogue/cushion/desert2,
 /obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/citybrick/citybrick1,
 /area/rogue/under/cave/desert_pyramid)
@@ -747,7 +747,7 @@
 /turf/open/floor/rogue/citybrick/citybrick1,
 /area/rogue/under/cave/desert_pyramid)
 "cJ" = (
-/obj/item/cushion/desert2,
+/obj/structure/bed/rogue/cushion/desert2,
 /obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/darkpath,
 /area/rogue/under/cave/desert_pyramid)
@@ -774,7 +774,7 @@
 /turf/open/floor/rogue/citybrick/citybrick1,
 /area/rogue/under/cave/desert_pyramid)
 "cO" = (
-/obj/item/cushion/desert2,
+/obj/structure/bed/rogue/cushion/desert2,
 /turf/open/floor/rogue/darkpath,
 /area/rogue/under/cave/desert_pyramid)
 "cP" = (

@@ -20,19 +20,25 @@
 	icon_state = "raneshendrape[rand(1, 2)]"
 
 //cushion
-/obj/item/cushion/desert1
-	name = "desert cushion"
+/obj/structure/bed/rogue/cushion
+	name = "ranesheni cushion"
+	desc = ""
 	icon = 'icons/roguetown/desert/cushions.dmi'
 	icon_state = "desertcushion1"
+	attacked_sound = 'sound/foley/cloth_rip.ogg'
+	break_sound = 'sound/foley/cloth_rip.ogg'
+	sleepy = 2
+	hidingspot = FALSE
+	debris = null
+	abstract_type = /obj/structure/bed/rogue/cushion
 
-/obj/item/cushion/desert2
-	name = "desert cushion"
-	icon = 'icons/roguetown/desert/cushions.dmi'
+/obj/structure/bed/rogue/cushion/desert1
+	icon_state = "desertcushion1"
+
+/obj/structure/bed/rogue/cushion/desert2
 	icon_state = "desertcushion2"
 
-/obj/item/cushion/raneshen
-	name = "raneshen cushion"
-	icon = 'icons/roguetown/desert/cushions.dmi'
+/obj/structure/bed/rogue/cushion/raneshen
 	icon_state = "raneshencushion"
 
 //kegs

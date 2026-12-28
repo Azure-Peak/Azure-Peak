@@ -122,7 +122,7 @@ It will also call down lightning strikes from the sky, and fling people with it'
 	animname = "cut"
 	blade_class = BCLASS_CHOP
 	hitsound = "genslash"
-	penfactor = PEN_HEAVY
+	penfactor = PEN_LIGHT
 	item_d_type = "slash"
 	damfactor = 40
 	candodge = TRUE

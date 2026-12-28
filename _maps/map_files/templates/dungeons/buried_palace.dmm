@@ -287,7 +287,7 @@
 /turf/closed/wall/mineral/rogue/sandbrick,
 /area/rogue/under/cave/buried_palace)
 "bn" = (
-/obj/item/cushion/desert1,
+/obj/structure/bed/rogue/cushion/desert1,
 /turf/open/floor/carpet/royalblack,
 /area/rogue/under/cave/buried_palace)
 "bo" = (
@@ -298,7 +298,7 @@
 /turf/open/floor/carpet/royalblack,
 /area/rogue/under/cave/buried_palace)
 "bp" = (
-/obj/item/cushion/desert2,
+/obj/structure/bed/rogue/cushion/desert2,
 /obj/effect/landmark/dungeon_guard,
 /turf/open/floor/carpet/royalblack,
 /area/rogue/under/cave/buried_palace)
@@ -324,7 +324,7 @@
 /turf/open/floor/rogue/darkpath,
 /area/rogue/under/cave/buried_palace)
 "bv" = (
-/obj/item/cushion/desert2,
+/obj/structure/bed/rogue/cushion/desert2,
 /turf/open/floor/carpet/royalblack,
 /area/rogue/under/cave/buried_palace)
 "bw" = (
@@ -456,7 +456,7 @@
 /turf/open/floor/rogue/deserttile,
 /area/rogue/under/cave/buried_palace)
 "bU" = (
-/obj/item/cushion/desert2,
+/obj/structure/bed/rogue/cushion/desert2,
 /turf/open/floor/rogue/deserttile,
 /area/rogue/under/cave/buried_palace)
 "bV" = (
@@ -493,14 +493,14 @@
 /turf/open/floor/rogue/darkpath,
 /area/rogue/under/cave/buried_palace)
 "cd" = (
-/obj/item/cushion/desert2,
+/obj/structure/bed/rogue/cushion/desert2,
 /turf/open/floor/rogue/tile/harem,
 /area/rogue/under/cave/buried_palace)
 "ce" = (
 /turf/open/floor/rogue/blocks/stonered/tiny,
 /area/rogue/under/cave/buried_palace)
 "cf" = (
-/obj/item/cushion/desert1,
+/obj/structure/bed/rogue/cushion/desert1,
 /obj/effect/landmark/dungeon_guard/mook,
 /turf/open/floor/rogue/tile/harem,
 /area/rogue/under/cave/buried_palace)
@@ -569,7 +569,7 @@
 /turf/open/floor/rogue/blocks/stonered,
 /area/rogue/under/cave/buried_palace)
 "ct" = (
-/obj/item/cushion/desert1,
+/obj/structure/bed/rogue/cushion/desert1,
 /turf/open/floor/rogue/tile/harem,
 /area/rogue/under/cave/buried_palace)
 "cu" = (
@@ -682,11 +682,11 @@
 /turf/open/floor/rogue/sandbrick,
 /area/rogue/under/cave/buried_palace)
 "cM" = (
-/obj/item/cushion/desert1,
+/obj/structure/bed/rogue/cushion/desert1,
 /turf/open/floor/rogue/sandbrick,
 /area/rogue/under/cave/buried_palace)
 "cN" = (
-/obj/item/cushion/desert2,
+/obj/structure/bed/rogue/cushion/desert2,
 /turf/open/floor/rogue/darkpath,
 /area/rogue/under/cave/buried_palace)
 "cO" = (
@@ -1009,7 +1009,7 @@
 /turf/open/floor/rogue/sandbrick,
 /area/rogue/under/cave/buried_palace)
 "dM" = (
-/obj/item/cushion/desert2,
+/obj/structure/bed/rogue/cushion/desert2,
 /turf/open/floor/carpet/red,
 /area/rogue/under/cave/buried_palace)
 "dN" = (
@@ -1045,7 +1045,7 @@
 /turf/open/floor/rogue/tile/checkeralt,
 /area/rogue/under/cave/buried_palace)
 "dV" = (
-/obj/item/cushion/desert2,
+/obj/structure/bed/rogue/cushion/desert2,
 /turf/open/floor/rogue/sandbrick,
 /area/rogue/under/cave/buried_palace)
 "dW" = (
@@ -1053,7 +1053,7 @@
 	dir = 1;
 	icon_state = "borderfall"
 	},
-/obj/item/cushion/desert1,
+/obj/structure/bed/rogue/cushion/desert1,
 /turf/open/floor/rogue/sandbrick,
 /area/rogue/under/cave/buried_palace)
 "dX" = (
@@ -1130,12 +1130,12 @@
 	dir = 1;
 	icon_state = "borderfall"
 	},
-/obj/item/cushion/desert2,
+/obj/structure/bed/rogue/cushion/desert2,
 /turf/open/floor/rogue/sandbrick,
 /area/rogue/under/cave/buried_palace)
 "ej" = (
 /obj/structure/fluff/railing/border,
-/obj/item/cushion/desert1,
+/obj/structure/bed/rogue/cushion/desert1,
 /turf/open/floor/rogue/deserttile,
 /area/rogue/under/cave/buried_palace)
 "ek" = (
@@ -1158,7 +1158,7 @@
 /obj/structure/fluff/railing/border{
 	dir = 1
 	},
-/obj/item/cushion/desert1,
+/obj/structure/bed/rogue/cushion/desert1,
 /turf/open/floor/rogue/deserttile,
 /area/rogue/under/cave/buried_palace)
 "en" = (
