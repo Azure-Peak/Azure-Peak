@@ -1,5 +1,0 @@
-author: "radarseas"
-delete-after: True
-changes:
-  - bugfix: "Profane shard can actually hurt you again instead of only hitting your armor due to the wrong flags."
-  - balance: "Profane shard actually does damage with armor now instead of entirely ignoring you for it. As was likely intended."
