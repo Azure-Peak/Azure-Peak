@@ -59,6 +59,7 @@
 		/obj/item/ammo_casing/caseless/rogue/javelin/steel/artifact = 1,
 		/obj/item/rogueweapon/stoneaxe/hurlbat/artifact = 1,
 		/obj/item/rogueweapon/halberd/artifact = 1,
+		/obj/item/clothing/gloves/roguetown/knuckles/artifact = 1,
 	)
 
 /obj/structure/winch/boss/orc_stronghold

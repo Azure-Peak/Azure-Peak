@@ -39,6 +39,30 @@
 	. = ..()
 	AddComponent(/datum/component/artifact)
 
+/obj/item/rogueweapon/shield/tower/metal/artifact
+	name = "shield of the stalwart knight"
+	desc = "Behind me, squyre! You will live to tell the tale of Ser Alan the Wall!"
+	max_integrity = 280 + ARTIFACT_1H_INTEGRITY
+	smeltresult = null
+	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_SILVER
+
+/obj/item/rogueweapon/shield/tower/metal/artifact/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/artifact)
+
+/obj/item/rogueweapon/shield/bronze/great/artifact
+	name = "legionnaire's shield"
+	desc = "For I am an unbreakable wall upon which the tides of barbarians shall break."
+	max_integrity = 360 + ARTIFACT_1H_INTEGRITY
+	smeltresult = null
+	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_GOLD
+
+/obj/item/rogueweapon/shield/bronze/great/artifact/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/artifact)
+
 /obj/item/rogueweapon/stoneaxe/battle/ice/artifact
 	sellprice = ARTIFACT_SELLPRICE
 	artifact_glow = ARTIFACT_GLOW_BLUE

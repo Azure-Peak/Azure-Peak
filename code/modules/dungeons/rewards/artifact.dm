@@ -2,10 +2,12 @@
 	dupe_mode = COMPONENT_DUPE_UNIQUE
 	var/name_color
 	var/deposited = FALSE
+	var/artifact_tag
 
-/datum/component/artifact/Initialize(extra_desc)
+/datum/component/artifact/Initialize(extra_desc, artifact_tag)
 	if(!isobj(parent))
 		return COMPONENT_INCOMPATIBLE
+	src.artifact_tag = artifact_tag
 	var/obj/relic = parent
 	var/glow_color = relic.artifact_glow || ARTIFACT_GLOW_GOLD
 	name_color = glow_color

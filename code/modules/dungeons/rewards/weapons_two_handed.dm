@@ -221,3 +221,70 @@
 /obj/item/rogueweapon/estoc/artifact/ComponentInitialize()
 	. = ..()
 	AddComponent(/datum/component/artifact)
+
+/obj/item/rogueweapon/spear/partizan/artifact
+	name = "Leibwachter's partizan"
+	desc = "A specially forged Partizan made for a Leibwachter from Grenzelhoft, with extraordinary durability and a well-honed edge."
+	force_wielded = 30 + ARTIFACT_2H_FORCE
+	max_blade_int = 200 + ARTIFACT_SHARPNESS
+	max_integrity = 250 + ARTIFACT_2H_INTEGRITY
+	smeltresult = null
+	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_BLUE
+
+/obj/item/rogueweapon/spear/partizan/artifact/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/artifact)
+
+/obj/item/rogueweapon/spear/artifact
+	name = "brambleskewer"
+	desc = "With this spear even the mighty Bramblesnout is just another in the list of preys you will take."
+	max_blade_int = 180 + ARTIFACT_SHARPNESS
+	max_integrity = 250 + ARTIFACT_2H_INTEGRITY
+	wdefense = 4.5 + ARTIFACT_WDEF
+	smeltresult = null
+	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_GREEN
+
+/obj/item/rogueweapon/spear/artifact/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/artifact)
+
+/obj/item/rogueweapon/spear/lance/artifact
+	name = "lance of Cynefrio I"
+	desc = "One of the alleged lost Regalia of Azuria. This lance is said to have belonged to Cynefrio, the Kin-Slayer who reigned only for one year, and is the very lance that skewered and killed his rival, Wulfric of Rockhill. Cynefrio himself did not live to enjoy his victory. Like the real historical article, it appears to have been mended by magic in the middle and the middle of its shaft runs red. But is it the authentic one?"
+	force = 15 + ARTIFACT_1H_FORCE
+	force_wielded = 20 + ARTIFACT_2H_FORCE
+	smeltresult = null
+	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_RED
+
+/obj/item/rogueweapon/spear/lance/artifact/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/artifact, artifact_tag = ARTIFACT_TAG_REGALIA)
+
+/obj/item/rogueweapon/woodstaff/quarterstaff/gold/artifact
+	name = "resplendent golden staff"
+	desc = "A golden staff encrusted with motifs of Astrata and the sun. Upon closer examination, you can see a few scratched out words and obscured face."
+	max_integrity = 250 + ARTIFACT_2H_INTEGRITY
+	smeltresult = null
+	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_YELLOW
+
+/obj/item/rogueweapon/woodstaff/quarterstaff/gold/artifact/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/artifact, artifact_tag = ARTIFACT_TAG_HOLY)
+
+/obj/item/rogueweapon/greatsword/elvish/artifact
+	name = "Morwenn's sword"
+	desc = "An elvish curveblade with a form-fitted handle and exceptionally wicked sharp edge. Is this the rumored sword of Morwenn, one of the lost twins of Rosawood?"
+	force = 12 + ARTIFACT_1H_FORCE
+	force_wielded = 30 + ARTIFACT_2H_FORCE
+	max_blade_int = 300 + ARTIFACT_SHARPNESS
+	smeltresult = null
+	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_PURPLE
+
+/obj/item/rogueweapon/greatsword/elvish/artifact/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/artifact)

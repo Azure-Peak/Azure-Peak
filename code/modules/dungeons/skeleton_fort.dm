@@ -48,4 +48,5 @@
 		/obj/item/rogueweapon/greatsword/grenz/artifact = 1,
 		/obj/item/ammo_casing/caseless/rogue/javelin/steel/artifact = 1,
 		/obj/item/gun/ballistic/revolver/grenadelauncher/bow/longbow/artifact = 1,
+		/obj/item/clothing/shoes/roguetown/boots/armor/artifact/bog_guard = 1,
 	)

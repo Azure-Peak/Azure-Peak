@@ -122,3 +122,42 @@
 /obj/item/clothing/gloves/roguetown/plate/artifact/ComponentInitialize()
 	. = ..()
 	AddComponent(/datum/component/artifact)
+
+/obj/item/clothing/gloves/roguetown/knuckles/artifact
+	name = "imported Gronnic knuckles"
+	desc = "This pair of steel knuckles appears to have been forged in Grenzelhoft, and then imparted with motifs of the gods of the north. With this pair of knuckles, I shall pummel the heathens to death!"
+	max_integrity = ARMOR_INT_SIDE_LEATHER + ARTIFACT_SIDE_ARMOR_INTEGRITY
+	unarmed_bonus = 8 + ARTIFACT_1H_FORCE
+	smeltresult = null
+	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_ORANGE
+
+/obj/item/clothing/gloves/roguetown/knuckles/artifact/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/artifact)
+
+/obj/item/clothing/shoes/roguetown/boots/armor/artifact
+	abstract_type = /obj/item/clothing/shoes/roguetown/boots/armor/artifact
+	smeltresult = null
+	sellprice = ARTIFACT_SELLPRICE
+	var/built_in_enchantment
+
+/obj/item/clothing/shoes/roguetown/boots/armor/artifact/ComponentInitialize()
+	. = ..()
+	if(built_in_enchantment)
+		AddComponent(/datum/component/magic_item, new built_in_enchantment)
+	AddComponent(/datum/component/artifact)
+
+/obj/item/clothing/shoes/roguetown/boots/armor/artifact/nimbleness
+	name = "plated boots of nimbleness"
+	desc = "This pair of plated boots will make you as fast as a hungry venard pouncing on unsuspecting adventurer!"
+	max_integrity = ARMOR_INT_SIDE_STEEL + ARTIFACT_NIMBLE_BOOTS_INTEGRITY
+	built_in_enchantment = /datum/magic_item/superior/featherstep/built_in
+	artifact_glow = ARTIFACT_GLOW_TEAL
+
+/obj/item/clothing/shoes/roguetown/boots/armor/artifact/bog_guard
+	name = "plated boots of the bog guard"
+	desc = "This pair of plated boots will make you immune to leeches and walk over kneestingers. Now, if only there's a reason to visit that wretched place."
+	max_integrity = ARMOR_INT_SIDE_STEEL + ARTIFACT_SIDE_ARMOR_INTEGRITY
+	built_in_enchantment = /datum/magic_item/dungeon/dendor/built_in
+	artifact_glow = ARTIFACT_GLOW_GREEN

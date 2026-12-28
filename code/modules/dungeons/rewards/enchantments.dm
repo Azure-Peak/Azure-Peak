@@ -23,6 +23,12 @@
 	glow_color = ARTIFACT_GLOW_GREEN
 	worn_traits = list(TRAIT_KNEESTINGER_IMMUNITY, TRAIT_LEECHIMMUNE)
 
+/datum/magic_item/dungeon/dendor/built_in
+	glow_color = null
+
+/datum/magic_item/superior/featherstep/built_in
+	glow_color = null
+
 /obj/item/enchantmentscroll/dungeon
 	abstract_type = /obj/item/enchantmentscroll/dungeon
 	apply_to_pretty = "Can be applied to boots."

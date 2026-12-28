@@ -66,6 +66,16 @@ GLOBAL_LIST_INIT(dungeon_global_gear, list(
 	/obj/item/clothing/neck/roguetown/coif/heavypadding/artifact = 1,
 	/obj/item/clothing/wrists/roguetown/bracers/cloth/monk/artifact = 1,
 	/obj/item/clothing/gloves/roguetown/plate/artifact = 1,
+	/obj/item/rogueweapon/shield/tower/metal/artifact = 1,
+	/obj/item/rogueweapon/shield/bronze/great/artifact = 1,
+	/obj/item/rogueweapon/spear/partizan/artifact = 1,
+	/obj/item/rogueweapon/spear/artifact = 1,
+	/obj/item/rogueweapon/spear/lance/artifact = 1,
+	/obj/item/rogueweapon/woodstaff/quarterstaff/gold/artifact = 1,
+	/obj/item/rogueweapon/greatsword/elvish/artifact = 1,
+	/obj/item/clothing/gloves/roguetown/knuckles/artifact = 1,
+	/obj/item/clothing/shoes/roguetown/boots/armor/artifact/nimbleness = 1,
+	/obj/item/clothing/shoes/roguetown/boots/armor/artifact/bog_guard = 1,
 	/datum/dungeon_loot_batch/magic_ring = 10,
 ))
 
