@@ -146,7 +146,8 @@ GLOBAL_LIST_INIT(dungeon_room_chests, list(
 /datum/dungeon/proc/fill_room(obj/effect/landmark/dungeon_stash/spot, average_loot)
 	if(average_loot <= 0)
 		return
-	var/list/containers = get_room_containers(spot) + place_room_chests(spot)
+	var/list/placed = place_room_chests(spot)
+	var/list/containers = get_room_containers(spot) + placed
 	if(!length(containers))
 		containers = get_room_surfaces(spot)
 	var/budget = rand(round(average_loot * (1 - DUNGEON_ROOM_LOOT_SPREAD)), round(average_loot * (1 + DUNGEON_ROOM_LOOT_SPREAD)))
@@ -163,6 +164,8 @@ GLOBAL_LIST_INIT(dungeon_room_chests, list(
 		new spawner_type(destination)
 		for(var/obj/loot in destination.contents - before)
 			loot_refs += WEAKREF(loot)
+	for(var/obj/structure/closet/chest as anything in placed)
+		remove_if_empty(chest)
 
 /datum/dungeon/proc/get_room_containers(obj/effect/landmark/dungeon_stash/spot)
 	. = list()

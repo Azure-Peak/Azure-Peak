@@ -61,6 +61,7 @@
 	var/list/mapped_mobs = list()
 	var/list/fixtures = list()
 	var/list/mapped_loot = list()
+	var/list/loot_containers = list()
 	var/list/loot_refs = list()
 	var/list/stash_spots = list()
 	var/list/room_turfs = list()
@@ -365,6 +366,7 @@
 		if(loot && (isturf(loot.loc) || istype(loot.loc, /obj/structure/closet)) && is_type_in_list(get_area(loot), area_types))
 			qdel(loot)
 	loot_refs.Cut()
+	restore_loot_containers()
 	var/list/pools = list()
 	for(var/datum/dungeon_mapped_loot/record as anything in mapped_loot)
 		record.reset_chest()
@@ -378,6 +380,41 @@
 		var/area/rogue/pool_area = get_area(first.home)
 		roll_mapped_loot(records, pool_area.loot_budget)
 	fill_rooms()
+	remove_empty_containers()
+
+/datum/dungeon/proc/claim_loot_containers(turf/home)
+	var/static/list/excluded = list(
+		/obj/structure/closet/crate/chest/dungeon,
+		/obj/structure/closet/crate/chest/loot_chest,
+		/obj/structure/closet/dirthole,
+	)
+	for(var/obj/structure/closet/container in home)
+		if(is_type_in_list(container, excluded) || is_loot_container(container))
+			continue
+		loot_containers += new /datum/dungeon_layout_object(container, FALSE)
+
+/datum/dungeon/proc/is_loot_container(obj/structure/closet/container)
+	for(var/datum/dungeon_layout_object/record as anything in loot_containers)
+		if(record.object_ref.resolve() == container)
+			return TRUE
+	return FALSE
+
+/datum/dungeon/proc/restore_loot_containers()
+	for(var/datum/dungeon_layout_object/record as anything in loot_containers)
+		var/obj/structure/closet/standing = locate(record.object_type) in record.home
+		if(standing)
+			record.object_ref = WEAKREF(standing)
+		record.restore(area_types)
+
+/datum/dungeon/proc/remove_empty_containers()
+	for(var/datum/dungeon_layout_object/record as anything in loot_containers)
+		remove_if_empty(record.object_ref.resolve())
+	for(var/datum/dungeon_mapped_loot/record as anything in mapped_loot)
+		remove_if_empty(record.chest_ref?.resolve())
+
+/datum/dungeon/proc/remove_if_empty(obj/structure/closet/container)
+	if(container && !container.opened && !length(container.contents))
+		qdel(container)
 
 /datum/dungeon/proc/roll_mapped_loot(list/records, budget)
 	var/unbudgeted = budget <= 0

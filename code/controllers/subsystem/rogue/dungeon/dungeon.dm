@@ -252,6 +252,7 @@ SUBSYSTEM_DEF(dungeons)
 		if(!dungeon)
 			continue
 		dungeon.mapped_loot += new /datum/dungeon_mapped_loot(spawner.type, get_turf(spawner), spawner.loot_value)
+		dungeon.claim_loot_containers(get_turf(spawner))
 		claimed_spawners += spawner
 	GLOB.loot_spawners_pending -= claimed_spawners
 	QDEL_LIST(claimed_spawners)
