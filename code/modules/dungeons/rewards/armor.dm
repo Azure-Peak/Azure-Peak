@@ -138,7 +138,7 @@
 
 /obj/item/clothing/gloves/roguetown/chain/contraption/voltic/artifact
 	name = "assuredly self-shocking voltaic gauntlets"
-	desc = "This great invention taps into some unknown horrid dimension to ensure you will NEVER need to recharge this with gears to shock someone. Once every minute."
+	desc = "This great invention taps into some unknown horrid dimension to ensure you will NEVER need to recharge this with gears to shock someone. Once every minute and a half."
 	max_integrity = ARMOR_INT_SIDE_BRONZE + ARTIFACT_SIDE_ARMOR_INTEGRITY
 	accepted_power_source = null
 	current_charge = 1
@@ -168,7 +168,7 @@
 
 /obj/item/clothing/shoes/roguetown/boots/armor/artifact/nimbleness
 	name = "plated boots of nimbleness"
-	desc = "This pair of plated boots will make you as fast as a hungry venard pouncing on unsuspecting adventurer!"
+	desc = "This pair of plated boots will make you as fast as a hungry venard pouncing on an unsuspecting adventurer!"
 	max_integrity = ARMOR_INT_SIDE_STEEL + ARTIFACT_NIMBLE_BOOTS_INTEGRITY
 	built_in_enchantment = /datum/magic_item/superior/featherstep/built_in
 	artifact_glow = ARTIFACT_GLOW_TEAL

@@ -211,7 +211,7 @@
 
 /obj/item/rogueweapon/mace/artifact
 	name = "Dukeslayer"
-	desc = "For Duke Cynefrio was a most valiant man, and even on the ground while assaulted by twelve Eariimen he would not fall, parrying their blows with every last breath and movement of his. And where the blows and weapons went pass his skilled arms, it would be stopped by his finest blacksteel armor. That is, until the strongest Eariiman of them all picked out a large, rounded rock from the stream, and thrown it with the force of four men unto the Duke's head. And with a bloody crack of the skull, Duke Cynefrio's time on Psydonia was brought to an end."
+	desc = "For Duke Cynefrio was a most valiant man, and even on the ground while assaulted by twelve Eariimen he would not fall, parrying their blows with every last breath and movement of his. And where the blows and weapons went past his skilled arms, it would be stopped by his finest blacksteel armor. That is, until the strongest Eariiman of them all picked out a large, rounded rock from the stream, and threw it with the force of four men unto the Duke's head. And with a bloody crack of the skull, Duke Cynefrio's time on Psydonia was brought to an end."
 	icon = 'icons/roguetown/items/natural.dmi'
 	icon_state = "stone1"
 	force = DUKESLAYER_FORCE

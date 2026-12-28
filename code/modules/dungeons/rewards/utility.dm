@@ -401,7 +401,7 @@
 
 /obj/item/storage/backpack/rogue/satchel/beltpack/artifact
 	name = "inquisitor's lost beltpack"
-	desc = "It appears this was lost by an Inquisitor and is caked in mud, and definitely belongs to an era before the War of the Valley. Perhaps lost by one of the Inquisitors that accompanied the Otavan army when they invaded Azuria. It is enchanted with unknown Otavan Psydonic magick that allows it to hold as much as a satchel!"
+	desc = "It appears this was lost by an Inquisitor and is caked in mud, and definitely belongs to an era before the War of the Valley. Perhaps lost by one of the Inquisitors that accompanied the Otavan army when they invaded Azuria. It is enchanted with unknown Otavan Psydonic magick that allows it to hold more than a satchel!"
 	component_type = /datum/component/storage/concrete/roguetown/satchel/artifact_pack
 	sellprice = ARTIFACT_SELLPRICE
 	artifact_glow = ARTIFACT_GLOW_GREY

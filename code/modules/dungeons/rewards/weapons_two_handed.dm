@@ -238,7 +238,7 @@
 
 /obj/item/rogueweapon/spear/artifact
 	name = "brambleskewer"
-	desc = "With this spear even the mighty Bramblesnout is just another in the list of preys you will take."
+	desc = "With this spear even the mighty Bramblesnout is just another in the list of prey you will take."
 	max_blade_int = 180 + ARTIFACT_SHARPNESS
 	max_integrity = 250 + ARTIFACT_2H_INTEGRITY
 	wdefense = 4.5 + ARTIFACT_WDEF
@@ -265,7 +265,7 @@
 
 /obj/item/rogueweapon/woodstaff/quarterstaff/gold/artifact
 	name = "resplendent golden staff"
-	desc = "A golden staff encrusted with motifs of Astrata and the sun. Upon closer examination, you can see a few scratched out words and obscured face."
+	desc = "A golden staff encrusted with motifs of Astrata and the sun. Upon closer examination, you can see a few scratched out words and an obscured face."
 	max_integrity = 250 + ARTIFACT_2H_INTEGRITY
 	smeltresult = null
 	sellprice = ARTIFACT_SELLPRICE
