@@ -74,7 +74,7 @@
 
 	var/critvuln = FALSE
 	var/regenerates = TRUE
-	var/regen_rate = 0.01
+	var/regen_rate = 0.02
 	var/regen_fire_lockout = 10 SECONDS
 	var/regen_blocked_until = 0
 	var/regen_stalled = FALSE
