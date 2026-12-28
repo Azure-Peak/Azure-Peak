@@ -17,7 +17,7 @@
 	var/mob/living/carbon/grabbee
 	var/list/dependents = list()
 	var/handaction
-	var/bleed_suppressing = 0.5 //multiplier for how much we suppress bleeding, can accumulate so two grabs multiply together. An aggressive grip tightens this further.
+	var/bleed_suppressing = 0.3 //multiplier for how much we suppress bleeding, can accumulate so two grabs multiply together. An aggressive grip tightens this further.
 	var/chokehold = FALSE
 	var/sippy = FALSE
 	experimental_inhand = FALSE
@@ -215,7 +215,7 @@
 			user.stamina_add(rand(7,15))
 			M.grippedby(user)			//Aggro grip
 			if(grab_state >= GRAB_AGGRESSIVE)
-				bleed_suppressing = 0.25	//Better bleed suppression
+				bleed_suppressing = 0.3	//Better bleed suppression
 		if(/datum/intent/grab/choke)
 			if(HAS_TRAIT(user, TRAIT_PACIFISM))
 				to_chat(user, span_warning("Why would I do this! Am I insane?!"))
