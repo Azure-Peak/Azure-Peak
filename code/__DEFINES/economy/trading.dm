@@ -202,12 +202,14 @@
 	THREAT_REGION_TERRORBOG = 1.15,\
 	THREAT_REGION_MOUNT_DECAP = 1.3,\
 )
-#define SMUGGLING_PAY_OZIUM 8
-#define SMUGGLING_PAY_MOONDUST 15
-#define SMUGGLING_PAY_SPICE 20
-#define SMUGGLING_PAY_MOONDUST_PUREST 20
-#define SMUGGLING_PAY_HEROZIUM 25
-#define SMUGGLING_PAY_STARSUGAR 100
+#define SMUGGLING_ORDER_PAY list(\
+	/obj/item/reagent_containers/powder/ozium = 8,\
+	/obj/item/reagent_containers/powder/moondust = 15,\
+	/obj/item/reagent_containers/powder/spice = 20,\
+	/obj/item/reagent_containers/powder/moondust_purest = 20,\
+	/obj/item/reagent_containers/powder/herozium = 25,\
+	/obj/item/reagent_containers/powder/starsugar = 100,\
+)
 #define SMUGGLING_ORDER_MAX_AMOUNTS list(\
 	/obj/item/reagent_containers/powder/ozium = 10,\
 	/obj/item/reagent_containers/powder/moondust = 8,\
