@@ -2098,6 +2098,7 @@
 #include "code\modules\discord\toggle_notify.dm"
 #include "code\modules\droning\droning.dm"
 #include "code\modules\dungeons\bandit_camp.dm"
+#include "code\modules\dungeons\bandit_fortress.dm"
 #include "code\modules\dungeons\besieged_castle.dm"
 #include "code\modules\dungeons\bog_man_fort.dm"
 #include "code\modules\dungeons\buried_palace.dm"

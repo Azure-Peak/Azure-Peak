@@ -171,3 +171,14 @@
 	droning_sound_night = null
 	ceiling_protected = TRUE
 	dungeon_area = TRUE
+
+/area/rogue/under/cave/bandit_fortress
+	name = "Bandit Fortress"
+	loot_budget = BANDIT_FORTRESS_LOOSE_LOOT
+	icon_state = "under"
+	first_time_text = "BANDIT FORTRESS"
+	droning_sound = 'sound/music/area/banditcamp.ogg'
+	droning_sound_dusk = 'sound/music/area/banditcamp.ogg'
+	droning_sound_night = 'sound/music/area/banditcamp.ogg'
+	ceiling_protected = TRUE
+	dungeon_area = TRUE
