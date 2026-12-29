@@ -105,8 +105,8 @@
 	if(!victim_turf)
 		return null
 	if(isliving(target) && npc_target_pinned(target) && get_dist(owner, target) >= 3)
-		return get_step(victim_turf, turn(facing, 180))
-	return get_ranged_target_turf(get_turf(owner), facing, 2)
+		return victim_turf
+	return get_ranged_target_turf(get_turf(owner), facing, 3)
 
 /datum/action/cooldown/spell/fire_curtain/proc/npc_curtain_turfs(atom/target)
 	var/turf/center = npc_curtain_center(target)
