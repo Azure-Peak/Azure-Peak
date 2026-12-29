@@ -651,6 +651,8 @@
 		add_reward(take_global_dungeon_loot(global_gear, global_utilities, global_gear_chance))
 	if(prob(DUNGEON_BONUS_LOOT_CHANCE))
 		add_reward(pickweight(GLOB.dungeon_bonus_loot))
+	if(prob(DUNGEON_REPLICA_CHANCE))
+		add_reward(pickweight(GLOB.dungeon_replicas))
 	spawn_valuables()
 
 /datum/dungeon/proc/roll_rumored_artifact(required_tag)

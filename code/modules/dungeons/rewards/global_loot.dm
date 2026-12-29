@@ -122,6 +122,12 @@ GLOBAL_LIST_INIT(dungeon_bonus_loot, list(
 	/obj/item/rogueweapon/sword/long/kriegmesser/artifact/fake = 1,
 ))
 
+GLOBAL_LIST_INIT(dungeon_replicas, list(
+	/obj/item/clothing/ring/glow/replica/red = 1,
+	/obj/item/clothing/ring/glow/replica/blue = 1,
+	/obj/item/clothing/ring/glow/replica/green = 1,
+))
+
 // Each tincture is worth less than a single unique item so they'll come in a batch
 /datum/dungeon_loot_batch
 	var/amount = 1
