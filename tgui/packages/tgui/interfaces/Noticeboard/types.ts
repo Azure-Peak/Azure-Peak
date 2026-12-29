@@ -49,6 +49,7 @@ export type Encampment = {
   threat: string;
   reported: string;
   major: boolean;
+  bands: number;
 };
 
 export type LeylineRupture = {

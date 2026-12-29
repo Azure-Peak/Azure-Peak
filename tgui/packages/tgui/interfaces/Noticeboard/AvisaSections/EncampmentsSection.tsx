@@ -102,6 +102,7 @@ export const EncampmentsSection = ({ data }: { data: NoticeboardData }) => {
               <th style={headerCellWithDivider}>Region</th>
               <th style={headerCellWithDivider}>Occupied By</th>
               <th style={headerCellWithDivider}>Threat</th>
+              <th style={headerCellWithDivider}>Threat Cleared</th>
               <th style={headerCellWithDivider}>Rumored Artifact</th>
               <th style={headerCellWithDivider}>Last Report</th>
             </tr>
@@ -131,6 +132,9 @@ export const EncampmentsSection = ({ data }: { data: NoticeboardData }) => {
                   </td>
                   <td style={cellWithDivider}>
                     {encampmentThreat(encampment) || '-'}
+                  </td>
+                  <td style={cellWithDivider}>
+                    {encampment.bands ? `${encampment.bands} bands` : '-'}
                   </td>
                   <td style={cellWithDivider}>{encampment.rumor || '-'}</td>
                   <td style={{ ...cellWithDivider, color: INK_SOFT }}>

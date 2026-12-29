@@ -1,6 +1,7 @@
 /datum/dungeon/bandit_fortress
 	name = "Bandit Fortress"
 	area_types = list(/area/rogue/under/cave/bandit_fortress)
+	threat_bands_cleared = BANDIT_FORTRESS_THREAT_BANDS
 	clear_value = BANDIT_FORTRESS_CLEAR_VALUE_MIN
 	clear_value_max = BANDIT_FORTRESS_CLEAR_VALUE_MAX
 	boss_guards = BANDIT_FORTRESS_BOSS_GUARDS

@@ -194,11 +194,14 @@ GLOBAL_LIST_INIT(dungeon_lockbox_loot, list(
 /datum/dungeon/proc/fill_room(obj/effect/landmark/dungeon_stash/spot, average_loot)
 	if(average_loot <= 0)
 		return
-	var/list/placed = place_room_chests(spot)
-	var/list/containers = get_room_containers(spot) + placed
+	var/datum/dungeon_room_type/room_type = get_room_type(spot)
+	var/list/placed = list()
+	var/list/containers = room_type.loot_on_surfaces ? get_room_surfaces(spot) : list()
+	if(!length(containers))
+		placed = place_room_chests(spot)
+		containers = get_room_containers(spot) + placed
 	if(!length(containers))
 		containers = get_room_surfaces(spot)
-	var/datum/dungeon_room_type/room_type = get_room_type(spot)
 	spawn_room_loot(room_type.loot_table || GLOB.dungeon_room_loot, roll_room_loot(average_loot), containers, get_turf(spot))
 	for(var/obj/structure/closet/chest as anything in placed)
 		remove_if_empty(chest)

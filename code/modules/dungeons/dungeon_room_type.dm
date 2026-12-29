@@ -14,9 +14,25 @@ GLOBAL_LIST_INIT(dungeon_room_types, build_dungeon_room_types())
 	var/guard_tier = DUNGEON_SPOT_GUARD
 	var/max_guards = DUNGEON_ROOM_MAX_GUARDS
 	var/list/loot_table
+	var/loot_on_surfaces = FALSE
 	var/list/lockbox_types
 
 /datum/dungeon_room_type/plain
 	name = "plain"
 	repeats = TRUE
 	lever_room_allowed = TRUE
+
+/datum/dungeon_room_type/armoury
+	name = "armoury"
+	loot_on_surfaces = TRUE
+	loot_table = list(
+		/obj/effect/spawner/lootdrop/steel_weapon_spawner = 4,
+		/obj/effect/spawner/lootdrop/iron_copper_weapon_spawner = 3,
+		/obj/effect/spawner/lootdrop/medium_armor_spawner = 2,
+		/obj/effect/spawner/lootdrop/light_armor_spawner = 2,
+		/obj/effect/spawner/lootdrop/helmet_spawner = 2,
+		/obj/effect/spawner/lootdrop/armored_gloves_spawner = 1,
+		/obj/effect/spawner/lootdrop/armored_boots_spawner = 1,
+		/obj/effect/spawner/lootdrop/armored_wrists_spawner = 1,
+		/obj/effect/spawner/lootdrop/heavy_armor_spawner = 1,
+	)

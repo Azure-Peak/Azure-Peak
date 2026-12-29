@@ -3,6 +3,7 @@
 	threat_region = THREAT_REGION_AZURE_GROVE
 	major = TRUE
 	area_types = list(/area/rogue/under/cave/dungeon1/gethsmane)
+	threat_bands_cleared = GETHSMANE_THREAT_BANDS
 	clear_value = GETHSMANE_CLEAR_VALUE
 	boss_guards = GETHSMANE_BOSS_GUARDS
 	horde_boss_fight = TRUE

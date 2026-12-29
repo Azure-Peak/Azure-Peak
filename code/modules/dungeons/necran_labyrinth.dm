@@ -3,6 +3,7 @@
 	threat_region = THREAT_REGION_MOUNT_DECAP
 	major = TRUE
 	area_types = list(/area/rogue/under/cave/scarymaze)
+	threat_bands_cleared = NECRAN_LABYRINTH_THREAT_BANDS
 	clear_value = NECRAN_LABYRINTH_CLEAR_VALUE
 	artifact_rolls = NECRAN_LABYRINTH_ARTIFACT_ROLLS
 	global_gear_chance = NECRAN_LABYRINTH_GLOBAL_GEAR_CHANCE

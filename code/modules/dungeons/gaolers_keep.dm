@@ -1,6 +1,7 @@
 /datum/dungeon/gaolers_keep
 	name = "Gaoler's Keep"
 	area_types = list(/area/rogue/under/cave/gaolers_keep)
+	threat_bands_cleared = GAOLERS_KEEP_THREAT_BANDS
 	clear_value = GAOLERS_KEEP_CLEAR_VALUE_MIN
 	clear_value_max = GAOLERS_KEEP_CLEAR_VALUE_MAX
 	boss_guards = GAOLERS_KEEP_BOSS_GUARDS

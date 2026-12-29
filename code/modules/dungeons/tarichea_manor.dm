@@ -4,6 +4,7 @@
 	major = TRUE
 	area_types = list(/area/rogue/under/cave/taricheamanor)
 	guard_spot_budget = TARICHEA_MANOR_GUARD_SPOT_BUDGET
+	threat_bands_cleared = TARICHEA_MANOR_THREAT_BANDS
 	clear_value = TARICHEA_MANOR_CLEAR_VALUE
 	boss_guards = TARICHEA_MANOR_BOSS_GUARDS
 	horde_boss_fight = TRUE

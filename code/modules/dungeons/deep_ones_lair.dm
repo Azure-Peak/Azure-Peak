@@ -3,6 +3,7 @@
 	threat_region = THREAT_REGION_AZUREAN_COAST
 	major = TRUE
 	area_types = list(/area/rogue/under/cave/fishmandungeon)
+	threat_bands_cleared = DEEP_ONES_LAIR_THREAT_BANDS
 	clear_value = DEEP_ONES_LAIR_CLEAR_VALUE_MIN
 	clear_value_max = DEEP_ONES_LAIR_CLEAR_VALUE_MAX
 	boss_guards = DEEP_ONES_LAIR_BOSS_GUARDS

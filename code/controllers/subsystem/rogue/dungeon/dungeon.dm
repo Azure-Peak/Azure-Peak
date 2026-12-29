@@ -280,6 +280,7 @@ SUBSYSTEM_DEF(dungeons)
 			"threat" = dungeon.report_garrison || "",
 			"reported" = dungeon.report_state ? dungeon.report_age_label() : "",
 			"major" = dungeon.major,
+			"bands" = dungeon.threat_region ? dungeon.threat_bands_cleared : 0,
 		))
 	return rows
 
