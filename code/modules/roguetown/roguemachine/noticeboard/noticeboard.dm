@@ -102,6 +102,11 @@
 	data["realm_name"] = SSticker.realm_name
 	data["market_data"] = build_market_data()
 	data["market_refresh_cooldown"] = MARKET_REFRESH_COOLDOWN / (1 SECONDS)
+	data["artifact_classes"] = list(
+		list("name" = "Regalia", "text" = "[REGALIA_EXPLANATION] [REGALIA_PAYOUT_EXPLANATION]"),
+		list("name" = "Sacred", "text" = "[SACRED_EXPLANATION] [SACRED_PAYOUT_EXPLANATION]"),
+		list("name" = "Sacred Regalia", "text" = SACRED_REGALIA_EXPLANATION),
+	)
 	return data
 
 /obj/structure/roguemachine/noticeboard/ui_data(mob/user)

@@ -112,12 +112,15 @@
 #define ARTIFACT_CHURCH_TAGS list(ARTIFACT_TAG_SACRED, ARTIFACT_TAG_SACRED_REGALIA)
 #define REGALIA_EXPLANATION "The authority of the Azurian Crown depends on many things, one of which is to keep as many symbols of its long reign safe as possible. The vault starts off with two Regalia. It is known that some of the regalias of Azuria are lost, and occasionally rumors of their presence in old ruins will surface. It is wise to send adventurers to retrieve them. Unfortunately, some of these artifacts are also considered sacred to the Church of Azuria."
 #define SACRED_EXPLANATION "There are many sacred artifacts, proof of the Ten's presence and power. The Altar will have one such non-weapon, non-armor artifact being revered, and every week rumors of lost Sacred Artifacts will be given."
+#define SACRED_REGALIA_EXPLANATION "Sacred Regalia are artifacts that are both sacred and a regalia, and will count as both."
+#define REGALIA_PAYOUT_EXPLANATION "Regalia pays [ARTIFACT_TAG_PAYOUT_MULT] times as much in the Keep's vault."
+#define SACRED_PAYOUT_EXPLANATION "Sacred artifacts count for [ARTIFACT_TAG_PAYOUT_MULT] times as much on the altar."
 #define DUKESLAYER_FORCE 30
 #define DUKESLAYER_INTEGRITY 400
 #define DUNGEON_ARTIFACT_ROLLS 1
 #define DUNGEON_MIN_UNIQUE_ROLLS 1
 #define DUNGEON_GLOBAL_LOOT_CHANCE 50
-#define DUNGEON_RUMOR_COUNT 9
+#define DUNGEON_RUMOR_COUNT 12
 #define DUNGEON_RUMOR_RESERVED_TAGS list(ARTIFACT_TAG_REGALIA, ARTIFACT_TAG_SACRED, ARTIFACT_TAG_SACRED_REGALIA)
 #define DUNGEON_RUMOR_HOLDER_WEIGHT 60
 #define DUNGEON_RUMOR_TAGGED_WEIGHT 30

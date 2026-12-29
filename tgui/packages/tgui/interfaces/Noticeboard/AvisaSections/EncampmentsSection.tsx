@@ -13,7 +13,12 @@ import {
   SERIF,
   sectionHeaderStyle,
 } from '../../common/parchment';
-import type { Encampment, LeylineRupture, NoticeboardData } from '../types';
+import type {
+  ArtifactClass,
+  Encampment,
+  LeylineRupture,
+  NoticeboardData,
+} from '../types';
 
 const tableStyle: CSSProperties = {
   width: '100%',
@@ -81,7 +86,7 @@ export const EncampmentsSection = ({ data }: { data: NoticeboardData }) => {
         >
           ?
         </button>
-        {helpOpen && <HelpPanel />}
+        {helpOpen && <HelpPanel classes={data.artifact_classes ?? []} />}
       </div>
 
       {encampments.length === 0 ? (
@@ -200,7 +205,7 @@ const RupturesTable = ({ ruptures }: { ruptures: LeylineRupture[] }) => (
   </div>
 );
 
-const HelpPanel = () => (
+const HelpPanel = ({ classes }: { classes: ArtifactClass[] }) => (
   <div
     style={{
       marginTop: 8,
@@ -215,5 +220,17 @@ const HelpPanel = () => (
     Also known as a dungeon, these will repopulate once every hour and may
     contain random factions and certain rewards. A blockade can be alternatively
     cleared by clearing a major encampment or ruin in the region.
+    {classes.length > 0 && (
+      <div style={{ marginTop: 8 }}>
+        Artifacts can be classified as a regalia, sacred, or sacred regalia:
+        <ul style={{ margin: '4px 0 0 0', paddingLeft: 20 }}>
+          {classes.map((entry) => (
+            <li key={entry.name}>
+              <b>{entry.name}:</b> {entry.text}
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
   </div>
 );

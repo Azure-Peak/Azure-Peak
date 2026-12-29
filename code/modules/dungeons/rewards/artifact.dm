@@ -51,10 +51,10 @@
 		output += "In addition, the bathhouse and keep will both benefit from a significant lump sum. This one pays [get_vault_payout("bathhouse", BATHHOUSE_VAULT_ARTIFACT_BONUS)] mammons to the Bathhouse or [get_vault_payout("crown", KEEP_VAULT_ARTIFACT_BONUS)] to the Keep."
 	if(artifact_tag in ARTIFACT_KEEP_TAGS)
 		output += REGALIA_EXPLANATION
-		output += highlight("Regalia pays [ARTIFACT_TAG_PAYOUT_MULT] times as much in the Keep's vault.")
+		output += highlight(REGALIA_PAYOUT_EXPLANATION)
 	if(artifact_tag in ARTIFACT_CHURCH_TAGS)
 		output += SACRED_EXPLANATION
-		output += highlight("Sacred artifacts count for [ARTIFACT_TAG_PAYOUT_MULT] times as much on the altar.")
+		output += highlight(SACRED_PAYOUT_EXPLANATION)
 	to_chat(usr, span_info(output.Join("<br>")))
 
 /datum/component/artifact/proc/highlight(text)

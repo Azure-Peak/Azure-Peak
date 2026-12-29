@@ -162,6 +162,11 @@ export type MercenaryRoster = {
   dnd_count: number;
 };
 
+export type ArtifactClass = {
+  name: string;
+  text: string;
+};
+
 export type NoticeboardData = {
   realm_name: string;
   postings: Posting[];
@@ -175,6 +180,7 @@ export type NoticeboardData = {
   mercenary_roster: MercenaryRoster;
   market_data: MarketData;
   market_refresh_cooldown: number;
+  artifact_classes: ArtifactClass[];
   can_post_listing: boolean;
   can_authority_remove: boolean;
   user_real_name: string;

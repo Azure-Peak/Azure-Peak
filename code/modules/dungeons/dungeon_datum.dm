@@ -684,7 +684,8 @@
 	if(!rumored_artifact)
 		return null
 	var/obj/rumored = rumored_artifact
-	return initial(rumored.name)
+	var/tag = initial(rumored.artifact_tag)
+	return "[initial(rumored.name)][tag ? " ([tag])" : ""]"
 
 /datum/dungeon/proc/merge_loot(list/first, list/second)
 	var/list/merged = list()
