@@ -61,7 +61,9 @@
 	var/list/names = list()
 	for(var/mob/living/player as anything in dungeon.get_players())
 		names += player.real_name
-	. = "Would you like to play as [boss?.real_name], Dungeon Boss of [dungeon.name], fighting: [english_list(names, nothing_text = "adventurers")]?"
+	var/class_name = get_npc_class_name(boss)
+	var/boss_name = class_name ? "[boss.real_name] ([class_name])" : boss?.real_name
+	. = "Would you like to play as [boss_name], Dungeon Boss of [dungeon.name], fighting: [english_list(names, nothing_text = "adventurers")]?"
 	if(ghost_extra_bosses)
 		. += " [ghost_extra_bosses] more winner\s will play another boss."
 

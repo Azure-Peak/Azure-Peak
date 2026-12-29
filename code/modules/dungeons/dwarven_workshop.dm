@@ -8,6 +8,7 @@
 	stash_rooms = DWARVEN_WORKSHOP_STASH_ROOMS
 	stash_room_loot = DWARVEN_WORKSHOP_STASH_ROOM_LOOT
 	stash_room_guards = DWARVEN_WORKSHOP_STASH_ROOM_GUARDS
+	mook_spot_budget = DWARVEN_WORKSHOP_MOOK_SPOT_BUDGET
 	reoccupy_delay = DUNGEON_POCKET_REOCCUPY_DELAY
 	portal_regions = DUNGEON_PORTAL_REGIONS_SMALL
 	layouts = list(

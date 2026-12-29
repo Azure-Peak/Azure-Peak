@@ -107,6 +107,12 @@ GLOBAL_LIST_INIT(npc_parts, build_npc_parts())
 	if(!.)
 		stack_trace("get_npc_part called with unregistered part type [part]")
 
+/proc/get_npc_class_name(mob/living/npc)
+	if(!npc)
+		return null
+	var/datum/npc_archetype/archetype = get_npc_part(npc.npc_archetype)
+	return archetype?.name || npc.advjob
+
 /proc/resolve_npc_pick(entry)
 	if(!islist(entry))
 		return entry

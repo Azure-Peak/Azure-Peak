@@ -807,8 +807,7 @@ GLOBAL_LIST_EMPTY(notorious_hunt_finished_at)
 		. += "<br><span style='font-size:0.65em'>[roster.Join("<br>")]</span>"
 
 /datum/quest/kill/notorious_bounty/proc/name_with_class(shown_name, mob/living/outlaw)
-	var/datum/npc_archetype/archetype = get_npc_part(outlaw.npc_archetype)
-	var/class_name = archetype?.name || outlaw.advjob
+	var/class_name = get_npc_class_name(outlaw)
 	if(!class_name)
 		return shown_name
 	return "[shown_name] ([class_name])"
