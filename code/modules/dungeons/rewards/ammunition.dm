@@ -1,7 +1,7 @@
 /obj/item/quiver/mechanized/bow/artifact
 	abstract_type = /obj/item/quiver/mechanized/bow/artifact
 	smeltresult = null
-	sellprice = ARTIFACT_SELLPRICE
+	sellprice = ARTIFACT_SELLPRICE_HIGH
 
 /obj/item/quiver/mechanized/bow/artifact/ComponentInitialize()
 	. = ..()
@@ -25,7 +25,7 @@
 	name = "bag of enlarged pebbles"
 	endless_ammo_type = /obj/item/ammo_casing/caseless/rogue/sling_bullet/heavy_sling_bullet/conjured
 	endless_ammo_conjured = TRUE
-	sellprice = ARTIFACT_SELLPRICE
+	sellprice = ARTIFACT_SELLPRICE_HIGH
 	artifact_glow = ARTIFACT_GLOW_BLUE
 
 /obj/item/quiver/sling/artifact/ComponentInitialize()
@@ -36,7 +36,7 @@
 	abstract_type = /obj/item/twstrap/bombstrap/artifact
 	max_storage = ARTIFACT_BANDOLIER_STORAGE
 	smeltresult = null
-	sellprice = ARTIFACT_SELLPRICE
+	sellprice = ARTIFACT_SELLPRICE_HIGH
 	var/grown_type
 
 /obj/item/twstrap/bombstrap/artifact/ComponentInitialize()
@@ -72,7 +72,7 @@
 	max_storage = FIRE_BOLT_POUCH_MAX
 	allowed_ammo_type = /obj/item/ammo_casing/caseless/rogue/bolt/pyro
 	smeltresult = null
-	sellprice = ARTIFACT_SELLPRICE
+	sellprice = ARTIFACT_SELLPRICE_HIGH
 	artifact_glow = ARTIFACT_GLOW_RED
 
 /obj/item/quiver/bolt/artifact/ComponentInitialize()

@@ -1,7 +1,7 @@
 /obj/item/rogueweapon/contraption/steelprosthetic/artifact
 	desc = "A steel prosthetic arm that can hold an entire regenerating steel arming sword within. This is physically impossible, so it must be magick of the ancient empire!"
 	smeltresult = null
-	sellprice = ARTIFACT_SELLPRICE
+	sellprice = ARTIFACT_SELLPRICE_HIGH
 	artifact_glow = ARTIFACT_GLOW_SILVER
 
 /obj/item/rogueweapon/contraption/steelprosthetic/artifact/ComponentInitialize()
@@ -21,7 +21,7 @@
 	desc = "A steel prosthetic arm that can hold an entire regenerating steel arming sword within. This is physically impossible, so it must be magick of the ancient empire!"
 	var/datum/action/sword_arm/sword_action
 	smeltresult = null
-	sellprice = ARTIFACT_SELLPRICE
+	sellprice = ARTIFACT_SELLPRICE_HIGH
 	artifact_glow = ARTIFACT_GLOW_SILVER
 
 /obj/item/bodypart/l_arm/prosthetic/steel/sword_arm/Initialize(mapload)
@@ -50,7 +50,7 @@
 	desc = "A steel prosthetic arm that can hold an entire regenerating steel arming sword within. This is physically impossible, so it must be magick of the ancient empire!"
 	var/datum/action/sword_arm/sword_action
 	smeltresult = null
-	sellprice = ARTIFACT_SELLPRICE
+	sellprice = ARTIFACT_SELLPRICE_HIGH
 	artifact_glow = ARTIFACT_GLOW_SILVER
 
 /obj/item/bodypart/r_arm/prosthetic/steel/sword_arm/Initialize(mapload)

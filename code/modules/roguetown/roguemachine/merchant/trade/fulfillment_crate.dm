@@ -383,7 +383,7 @@
 		return
 	var/artifact_name = artifact.name
 	var/datum/component/artifact/relic = artifact.GetComponent(/datum/component/artifact)
-	var/payout = relic?.deposited ? ARTIFACT_SHIPMENT_MAMMON_DEPOSITED : ARTIFACT_SHIPMENT_MAMMON
+	var/payout = relic ? relic.get_shipment_payout() : ARTIFACT_SHIPMENT_MAMMON
 	log_game("[key_name(user)] shipped the artifact [artifact_name] ([artifact.type]) with [ship.ship_name].")
 	qdel(artifact)
 	SSmerchant_trade.adjust_merchant_favor(ARTIFACT_SHIPMENT_FAVOR)

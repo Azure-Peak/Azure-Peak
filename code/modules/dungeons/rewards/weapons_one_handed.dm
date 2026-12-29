@@ -5,7 +5,7 @@
 	force_wielded = 32
 	max_blade_int = 400
 	smeltresult = null
-	sellprice = ARTIFACT_SELLPRICE
+	sellprice = ARTIFACT_SELLPRICE_HIGH
 	artifact_glow = ARTIFACT_GLOW_RED
 
 /obj/item/rogueweapon/stoneaxe/battle/artifact/ComponentInitialize()
@@ -20,7 +20,7 @@
 	max_blade_int = 240
 	max_integrity = 800
 	smeltresult = null
-	sellprice = ARTIFACT_SELLPRICE
+	sellprice = ARTIFACT_SELLPRICE_HIGH
 	artifact_glow = ARTIFACT_GLOW_ORANGE
 
 /obj/item/rogueweapon/pick/militia/steel/warpick/artifact/ComponentInitialize()
@@ -32,7 +32,7 @@
 	desc = "A dwarven war shield of exceptional craftsmanship and durability."
 	max_integrity = 450
 	smeltresult = null
-	sellprice = ARTIFACT_SELLPRICE
+	sellprice = ARTIFACT_SELLPRICE_HIGH
 	artifact_glow = ARTIFACT_GLOW_GOLD
 
 /obj/item/rogueweapon/shield/tower/metal/dwarf/artifact/ComponentInitialize()
@@ -44,7 +44,7 @@
 	desc = "Behind me, squyre! You will live to tell the tale of Ser Alan the Wall!"
 	max_integrity = 280 + ARTIFACT_1H_INTEGRITY
 	smeltresult = null
-	sellprice = ARTIFACT_SELLPRICE
+	sellprice = ARTIFACT_SELLPRICE_HIGH
 	artifact_glow = ARTIFACT_GLOW_SILVER
 	preset_heraldry = "kitesh_ortodo"
 
@@ -57,7 +57,7 @@
 	desc = "For I am an unbreakable wall upon which the tides of barbarians shall break."
 	max_integrity = 360 + ARTIFACT_1H_INTEGRITY
 	smeltresult = null
-	sellprice = ARTIFACT_SELLPRICE
+	sellprice = ARTIFACT_SELLPRICE_HIGH
 	artifact_glow = ARTIFACT_GLOW_GOLD
 
 /obj/item/rogueweapon/shield/bronze/great/artifact/ComponentInitialize()
@@ -65,7 +65,7 @@
 	AddComponent(/datum/component/artifact)
 
 /obj/item/rogueweapon/stoneaxe/battle/ice/artifact
-	sellprice = ARTIFACT_SELLPRICE
+	sellprice = ARTIFACT_SELLPRICE_HIGH
 	artifact_glow = ARTIFACT_GLOW_BLUE
 
 /obj/item/rogueweapon/stoneaxe/battle/ice/artifact/ComponentInitialize()
@@ -73,7 +73,7 @@
 	AddComponent(/datum/component/artifact)
 
 /obj/item/rogueweapon/huntingknife/idagger/steel/fire/artifact
-	sellprice = ARTIFACT_SELLPRICE
+	sellprice = ARTIFACT_SELLPRICE_HIGH
 	artifact_glow = ARTIFACT_GLOW_RED
 
 /obj/item/rogueweapon/huntingknife/idagger/steel/fire/artifact/ComponentInitialize()
@@ -81,7 +81,7 @@
 	AddComponent(/datum/component/artifact)
 
 /obj/item/rogueweapon/sword/sabre/bane/artifact
-	sellprice = ARTIFACT_SELLPRICE
+	sellprice = ARTIFACT_SELLPRICE_HIGH
 	artifact_glow = ARTIFACT_GLOW_GREEN
 
 /obj/item/rogueweapon/sword/sabre/bane/artifact/ComponentInitialize()
@@ -96,7 +96,7 @@
 	max_blade_int = 200 + ARTIFACT_SHARPNESS
 	wdefense = 4 + ARTIFACT_WDEF
 	smeltresult = null
-	sellprice = ARTIFACT_SELLPRICE
+	sellprice = ARTIFACT_SELLPRICE_HIGH
 	artifact_glow = ARTIFACT_GLOW_BLUE
 
 /obj/item/rogueweapon/sword/artifact/ComponentInitialize()
@@ -111,7 +111,7 @@
 	max_blade_int = 230 + ARTIFACT_SHARPNESS
 	wdefense = 7 + ARTIFACT_WDEF
 	smeltresult = null
-	sellprice = ARTIFACT_SELLPRICE
+	sellprice = ARTIFACT_SELLPRICE_HIGH
 	artifact_glow = ARTIFACT_GLOW_TEAL
 
 /obj/item/rogueweapon/sword/sabre/artifact/ComponentInitialize()
@@ -126,7 +126,7 @@
 	max_blade_int = 230 + ARTIFACT_SHARPNESS
 	wdefense = 6 + ARTIFACT_WDEF
 	smeltresult = null
-	sellprice = ARTIFACT_SELLPRICE
+	sellprice = ARTIFACT_SELLPRICE_HIGH
 	artifact_glow = ARTIFACT_GLOW_ORANGE
 
 /obj/item/rogueweapon/sword/sabre/shamshir/artifact/ComponentInitialize()
@@ -141,7 +141,7 @@
 	max_blade_int = 300
 	wdefense = 8
 	smeltresult = null
-	sellprice = ARTIFACT_SELLPRICE
+	sellprice = ARTIFACT_SELLPRICE_HIGH
 	artifact_glow = ARTIFACT_GLOW_SILVER
 
 /obj/item/rogueweapon/sword/rapier/artifact/ComponentInitialize()
@@ -156,7 +156,7 @@
 	max_integrity = 150 + ARTIFACT_1H_INTEGRITY
 	wdefense = 3 + ARTIFACT_WDEF
 	smeltresult = null
-	sellprice = ARTIFACT_SELLPRICE
+	sellprice = ARTIFACT_SELLPRICE_HIGH
 	artifact_glow = ARTIFACT_GLOW_PINK
 
 /obj/item/rogueweapon/huntingknife/idagger/steel/artifact/ComponentInitialize()
@@ -169,7 +169,7 @@
 	max_integrity = 200 + ARTIFACT_1H_INTEGRITY
 	wdefense = 9 + ARTIFACT_WDEF
 	smeltresult = null
-	sellprice = ARTIFACT_SELLPRICE
+	sellprice = ARTIFACT_SELLPRICE_HIGH
 	artifact_glow = ARTIFACT_GLOW_BLUE
 
 /obj/item/rogueweapon/huntingknife/idagger/steel/parrying/artifact/ComponentInitialize()
@@ -184,7 +184,7 @@
 	max_integrity = 100 + ARTIFACT_1H_INTEGRITY
 	wdefense = 6 + ARTIFACT_WDEF
 	smeltresult = null
-	sellprice = ARTIFACT_SELLPRICE
+	sellprice = ARTIFACT_SELLPRICE_HIGH
 	artifact_glow = ARTIFACT_GLOW_PURPLE
 
 /obj/item/rogueweapon/huntingknife/idagger/steel/silver/elvish/artifact/Initialize(mapload)
@@ -203,7 +203,7 @@
 	max_integrity = 200 + ARTIFACT_1H_INTEGRITY
 	wdefense = 4 + ARTIFACT_WDEF
 	smeltresult = null
-	sellprice = ARTIFACT_SELLPRICE
+	sellprice = ARTIFACT_SELLPRICE_HIGH
 	artifact_glow = ARTIFACT_GLOW_SILVER
 
 /obj/item/rogueweapon/mace/warhammer/steel/artifact/ComponentInitialize()
@@ -222,7 +222,7 @@
 	gripped_intents = null
 	max_integrity = DUKESLAYER_INTEGRITY
 	smeltresult = null
-	sellprice = ARTIFACT_SELLPRICE
+	sellprice = ARTIFACT_SELLPRICE_HIGH
 	artifact_glow = ARTIFACT_GLOW_RED
 	artifact_tag = ARTIFACT_TAG_REGALIA
 
@@ -238,7 +238,7 @@
 	max_integrity = 350 + ARTIFACT_1H_INTEGRITY
 	wdefense = 3 + ARTIFACT_WDEF
 	smeltresult = null
-	sellprice = ARTIFACT_SELLPRICE
+	sellprice = ARTIFACT_SELLPRICE_HIGH
 	artifact_glow = ARTIFACT_GLOW_GOLD
 	artifact_tag = ARTIFACT_TAG_REGALIA
 
@@ -252,7 +252,7 @@
 	force = 22 + ARTIFACT_1H_FORCE
 	max_integrity = 250 + ARTIFACT_1H_INTEGRITY
 	smeltresult = null
-	sellprice = ARTIFACT_SELLPRICE
+	sellprice = ARTIFACT_SELLPRICE_HIGH
 	artifact_glow = ARTIFACT_GLOW_PURPLE
 
 /obj/item/rogueweapon/whip/spiderwhip/artifact/ComponentInitialize()
@@ -265,7 +265,7 @@
 	force = 30 + ARTIFACT_1H_FORCE
 	max_integrity = 150 + ARTIFACT_1H_INTEGRITY
 	smeltresult = null
-	sellprice = ARTIFACT_SELLPRICE
+	sellprice = ARTIFACT_SELLPRICE_HIGH
 	artifact_glow = ARTIFACT_GLOW_RED
 	artifact_tag = ARTIFACT_TAG_SACRED
 

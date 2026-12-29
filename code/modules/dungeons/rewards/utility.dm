@@ -669,7 +669,7 @@
 /obj/item/clothing/head/roguetown/nyle/consortcrown/artifact
 	name = "Crown of Heartfelt"
 	desc = "A gem-encrusted Crown that belonged to the last independent Duke of Heartfelt - Budic III. The primary setpiece, a gigantic shimmering Naledian dorpel, was removed and is now part of the Azurian crown. Everything else remains, including its exquisitely forged golden circlet, every other inset crown, and its engravings. On the front engraved in Old Arwinni \"King of the Arwinni, Protector of the Southern Realms\". And engraved on the inside, in Elvish, \"Son of Dendor, Blessed of Astrata, Rider of the White Stag\". On its front, a plate with a white stag springing, a person holding a lance."
-	sellprice = ARTIFACT_SELLPRICE
+	sellprice = ARTIFACT_SELLPRICE_LOW
 	artifact_glow = ARTIFACT_GLOW_GOLD
 	artifact_tag = ARTIFACT_TAG_REGALIA
 
@@ -680,7 +680,7 @@
 /obj/item/clothing/ring/signet/artifact
 	name = "Signet Ring of 1315"
 	desc = "The Great Writ of 1315 and the Golden Bull of Kingsfield were the greatest legal documents signed in the history of Azuria, so some believe. And the same signet ring was pressed into both documents by the Duke reigning at the time. Since then, it has been kept in the safekeeping of the Ducal vault in memory of the most significant, foundational event for the modern Grand Duchy."
-	sellprice = ARTIFACT_SELLPRICE
+	sellprice = ARTIFACT_SELLPRICE_LOW
 	artifact_glow = ARTIFACT_GLOW_GOLD
 	artifact_tag = ARTIFACT_TAG_REGALIA
 
@@ -691,7 +691,7 @@
 /obj/item/book/rogue/bibble/artifact
 	name = "Illuminated Verses and Acts of the Ten: 415 AP"
 	desc = "Rumors say this is one of the first and only original copies of the Verses and Acts of the Ten, at a time where the worship of Psydon was giving way to the Ten in Tarichea. Despite its age, the book has kept remarkably well without any damage, and emits a slight golden glow. Its verses seem remarkably accurate."
-	sellprice = ARTIFACT_SELLPRICE
+	sellprice = ARTIFACT_SELLPRICE_LOW
 	artifact_glow = ARTIFACT_GLOW_GOLD
 	artifact_tag = ARTIFACT_TAG_SACRED
 
@@ -702,7 +702,7 @@
 /obj/item/handheld_bell/artifact
 	name = "Lost Bell of the Church of the Arwinni"
 	desc = "None know how'd this end up here, but this bell was forged in 1114 out of well-made bronze for the Church of the Arwinni, the main cathedral of the city of Heartfelt and once a rival church to the Church of Azuria for power. It was lost during the chaos that preceded the fall of Heartfelt in 1210."
-	sellprice = ARTIFACT_SELLPRICE
+	sellprice = ARTIFACT_SELLPRICE_LOW
 	artifact_glow = ARTIFACT_GLOW_YELLOW
 	artifact_tag = ARTIFACT_TAG_SACRED
 
@@ -714,7 +714,7 @@
 	name = "Burial Urn of Eadbirga the Great"
 	desc = "This golden urn is said to have contained the ashes of Eadbirga, whom by some rumors was cremated. To complicate the matters, some believe she is buried in the Royal crypt which has never been opened to public access. The Church believes her to be one of the most important patrons of the Azurian Church, and a founder almost on par with Alwyn the Hermit in terms of importance. And thus whoever gets to keep the urn is a point of contention. Provided some third party has not stolen it, that is."
 	obj_flags = NONE
-	sellprice = ARTIFACT_SELLPRICE
+	sellprice = ARTIFACT_SELLPRICE_LOW
 	artifact_glow = ARTIFACT_GLOW_GOLD
 	artifact_tag = ARTIFACT_TAG_SACRED_REGALIA
 

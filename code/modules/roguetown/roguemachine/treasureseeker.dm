@@ -24,6 +24,7 @@
 	. += span_info("Items deposited into its maw are sent directly to the Bath House's vault and logged in the BRASSFACE's hoard ledger.")
 	. += span_info("It only accepts artifacts. The vault will pay [BATHHOUSE_VAULT_ARTIFACT_PAY] mammons every [DisplayTimeText(BATHHOUSE_VAULT_PAY_INTERVAL)] for every artifact. Duplicates will not pay anything.")
 	. += span_info("Depositing a treasure this way also pays you a lump sum for the artifact immediately ([BATHHOUSE_VAULT_ARTIFACT_BONUS] mammons).")
+	. += span_info("Both sums are for an artifact worth [ARTIFACT_SELLPRICE] mammons, and scale with its worth.")
 
 /obj/structure/roguemachine/headeater/treasureseeker/proc/can_consign(mob/user)
 	if(!bathhouse_only)

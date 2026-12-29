@@ -166,7 +166,7 @@ SUBSYSTEM_DEF(treasury)
 	if(!discretionary_fund)
 		return
 	pay_vault_bonus("crown")
-	var/income = length(get_vault_artifacts("crown")) * KEEP_VAULT_ARTIFACT_PAY
+	var/income = get_vault_artifact_income("crown")
 	if(income > 0)
 		mint(discretionary_fund, income, "Keep Vault", null, LEDGER_CROWN_REV_OTHER)
 		record_round_statistic(STATS_KEEP_VAULT_TOTAL_REVENUE, income)

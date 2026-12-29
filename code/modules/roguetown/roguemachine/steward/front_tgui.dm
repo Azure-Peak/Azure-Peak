@@ -82,7 +82,7 @@ GLOBAL_LIST_INIT(keep_vault_viewer_roles, list(
 		artifact_names += artifact.name
 	return list(
 		"artifacts" = artifact_names,
-		"income" = length(artifact_names) * KEEP_VAULT_ARTIFACT_PAY,
+		"income" = get_vault_artifact_income("crown"),
 		"interval" = DisplayTimeText(TREASURY_TICK_AMOUNT),
 		"threat_pct" = SSregionthreat.get_threat_growth_pct(),
 	)

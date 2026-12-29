@@ -16,7 +16,7 @@
 	wdefense_wbonus = 5
 	max_integrity = 400
 	smeltresult = null
-	sellprice = ARTIFACT_SELLPRICE
+	sellprice = ARTIFACT_SELLPRICE_HIGH
 	artifact_glow = ARTIFACT_GLOW_GREEN
 
 /obj/item/rogueweapon/mace/goden/artifact/ComponentInitialize()
@@ -40,7 +40,7 @@
 	force_wielded = 35 + ARTIFACT_2H_FORCE
 	wdefense = 3 + ARTIFACT_WDEF
 	smeltresult = null
-	sellprice = ARTIFACT_SELLPRICE
+	sellprice = ARTIFACT_SELLPRICE_HIGH
 	artifact_glow = ARTIFACT_GLOW_ORANGE
 
 /obj/item/rogueweapon/greataxe/steel/doublehead/artifact/ComponentInitialize()
@@ -63,7 +63,7 @@
 	minstr = 13
 	max_integrity = 500
 	smeltresult = null
-	sellprice = ARTIFACT_SELLPRICE
+	sellprice = ARTIFACT_SELLPRICE_HIGH
 	artifact_glow = ARTIFACT_GLOW_RED
 
 /obj/item/rogueweapon/mace/goden/steel/artifact/ComponentInitialize()
@@ -87,7 +87,7 @@
 	demolish_percent = SIEGE_HAMMER_DEMOLISH_PERCENT
 	max_integrity = 900
 	smeltresult = null
-	sellprice = ARTIFACT_SELLPRICE
+	sellprice = ARTIFACT_SELLPRICE_HIGH
 	artifact_glow = ARTIFACT_GLOW_GOLD
 
 /obj/item/rogueweapon/mace/maul/grand/artifact/ComponentInitialize()
@@ -102,7 +102,7 @@
 	max_blade_int = 350 + ARTIFACT_SHARPNESS
 	wdefense = 4 + ARTIFACT_WDEF
 	smeltresult = null
-	sellprice = ARTIFACT_SELLPRICE
+	sellprice = ARTIFACT_SELLPRICE_HIGH
 	artifact_glow = ARTIFACT_GLOW_PURPLE
 
 /obj/item/rogueweapon/stoneaxe/battle/hornwulf/artifact/ComponentInitialize()
@@ -116,7 +116,7 @@
 	implement_upgradable = FALSE
 	gripped_intents = list(/datum/intent/spear/bash/ranged/quarterstaff, /datum/intent/spear/thrust/quarterstaff, /datum/intent/mace/smash/wood/ranged)
 	smeltresult = null
-	sellprice = ARTIFACT_SELLPRICE
+	sellprice = ARTIFACT_SELLPRICE_HIGH
 	artifact_glow = ARTIFACT_GLOW_PURPLE
 
 /obj/item/rogueweapon/woodstaff/implement/grand/artifact/ComponentInitialize()
@@ -126,7 +126,7 @@
 /obj/item/rogueweapon/sword/long/kriegmesser/artifact
 	abstract_type = /obj/item/rogueweapon/sword/long/kriegmesser/artifact
 	smeltresult = null
-	sellprice = ARTIFACT_SELLPRICE
+	sellprice = ARTIFACT_SELLPRICE_HIGH
 
 /obj/item/rogueweapon/sword/long/kriegmesser/artifact/ComponentInitialize()
 	. = ..()
@@ -155,7 +155,7 @@
 	force_wielded = 35 + ARTIFACT_2H_FORCE
 	max_blade_int = 240 + ARTIFACT_SHARPNESS
 	smeltresult = null
-	sellprice = ARTIFACT_SELLPRICE
+	sellprice = ARTIFACT_SELLPRICE_HIGH
 	artifact_glow = ARTIFACT_GLOW_BLUE
 
 /obj/item/rogueweapon/greatsword/grenz/artifact/ComponentInitialize()
@@ -169,7 +169,7 @@
 	force_wielded = 30 + ARTIFACT_2H_FORCE
 	max_integrity = 250 + ARTIFACT_2H_INTEGRITY
 	smeltresult = null
-	sellprice = ARTIFACT_SELLPRICE
+	sellprice = ARTIFACT_SELLPRICE_HIGH
 	artifact_glow = ARTIFACT_GLOW_TEAL
 
 /obj/item/rogueweapon/halberd/artifact/ComponentInitialize()
@@ -184,7 +184,7 @@
 	max_blade_int = 180 + ARTIFACT_SHARPNESS
 	max_integrity = 130 + ARTIFACT_2H_INTEGRITY
 	smeltresult = null
-	sellprice = ARTIFACT_SELLPRICE
+	sellprice = ARTIFACT_SELLPRICE_HIGH
 	artifact_glow = ARTIFACT_GLOW_PURPLE
 
 /obj/item/rogueweapon/greatsword/grenz/flamberge/paalloy/artifact/ComponentInitialize()
@@ -199,7 +199,7 @@
 	max_blade_int = 320 + ARTIFACT_SHARPNESS
 	wdefense = 4 + ARTIFACT_WDEF
 	smeltresult = null
-	sellprice = ARTIFACT_SELLPRICE
+	sellprice = ARTIFACT_SELLPRICE_HIGH
 	artifact_glow = ARTIFACT_GLOW_GOLD
 
 /obj/item/rogueweapon/sword/long/artifact/ComponentInitialize()
@@ -215,7 +215,7 @@
 	max_integrity = 300 + ARTIFACT_ESTOC_INTEGRITY
 	wdefense = 3 + ARTIFACT_WDEF
 	smeltresult = null
-	sellprice = ARTIFACT_SELLPRICE
+	sellprice = ARTIFACT_SELLPRICE_HIGH
 	artifact_glow = ARTIFACT_GLOW_GREEN
 
 /obj/item/rogueweapon/estoc/artifact/ComponentInitialize()
@@ -229,7 +229,7 @@
 	max_blade_int = 200 + ARTIFACT_SHARPNESS
 	max_integrity = 250 + ARTIFACT_2H_INTEGRITY
 	smeltresult = null
-	sellprice = ARTIFACT_SELLPRICE
+	sellprice = ARTIFACT_SELLPRICE_HIGH
 	artifact_glow = ARTIFACT_GLOW_BLUE
 
 /obj/item/rogueweapon/spear/partizan/artifact/ComponentInitialize()
@@ -243,7 +243,7 @@
 	max_integrity = 250 + ARTIFACT_2H_INTEGRITY
 	wdefense = 4.5 + ARTIFACT_WDEF
 	smeltresult = null
-	sellprice = ARTIFACT_SELLPRICE
+	sellprice = ARTIFACT_SELLPRICE_HIGH
 	artifact_glow = ARTIFACT_GLOW_GREEN
 
 /obj/item/rogueweapon/spear/artifact/ComponentInitialize()
@@ -256,7 +256,7 @@
 	force = 15 + ARTIFACT_1H_FORCE
 	force_wielded = 20 + ARTIFACT_2H_FORCE
 	smeltresult = null
-	sellprice = ARTIFACT_SELLPRICE
+	sellprice = ARTIFACT_SELLPRICE_HIGH
 	artifact_glow = ARTIFACT_GLOW_RED
 	artifact_tag = ARTIFACT_TAG_REGALIA
 
@@ -269,7 +269,7 @@
 	desc = "A golden staff encrusted with motifs of Astrata and the sun. Upon closer examination, you can see a few scratched out words and an obscured face."
 	max_integrity = 250 + ARTIFACT_2H_INTEGRITY
 	smeltresult = null
-	sellprice = ARTIFACT_SELLPRICE
+	sellprice = ARTIFACT_SELLPRICE_HIGH
 	artifact_glow = ARTIFACT_GLOW_YELLOW
 	artifact_tag = ARTIFACT_TAG_SACRED
 
@@ -284,7 +284,7 @@
 	force_wielded = 30 + ARTIFACT_2H_FORCE
 	max_blade_int = 300 + ARTIFACT_SHARPNESS
 	smeltresult = null
-	sellprice = ARTIFACT_SELLPRICE
+	sellprice = ARTIFACT_SELLPRICE_HIGH
 	artifact_glow = ARTIFACT_GLOW_PURPLE
 
 /obj/item/rogueweapon/greatsword/elvish/artifact/ComponentInitialize()
