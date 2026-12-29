@@ -1,4 +1,5 @@
-
+// Pants, Leather.
+	// Light-armored for whatever
 /obj/item/clothing/under/roguetown/trou
 	name = "work trousers"
 	desc = "Good quality trousers worn by laborers."
