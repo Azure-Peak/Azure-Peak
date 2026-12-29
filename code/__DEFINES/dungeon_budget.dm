@@ -8,12 +8,27 @@
 // The spread of loot i.e. 0.4 = +/- 40% from the loot budget
 #define DUNGEON_ROOM_LOOT_SPREAD 0.4
 // The weight of each room type. A holder overrides single weights with room_type_weights
-#define DUNGEON_ROOM_TYPES list(/datum/dungeon_room_type/plain = 50, /datum/dungeon_room_type/armoury = 10)
+#define DUNGEON_ROOM_TYPES list(\
+	/datum/dungeon_room_type/plain = 50,\
+	/datum/dungeon_room_type/armoury = 10,\
+	/datum/dungeon_room_type/vault = 10,\
+	/datum/dungeon_room_type/champion = 10,\
+	/datum/dungeon_room_type/trapped = 8,\
+	/datum/dungeon_room_type/ambush = 7,\
+	/datum/dungeon_room_type/mimic = 5\
+)
 // Extra chests placed in each room
 #define DUNGEON_ROOM_CHESTS_MIN 1
 #define DUNGEON_ROOM_CHESTS_MAX 2
 // Most guards a single room can get
 #define DUNGEON_ROOM_MAX_GUARDS 3
+// Traps laid in a trapped room
+#define DUNGEON_ROOM_TRAPS_MIN 2
+#define DUNGEON_ROOM_TRAPS_MAX 4
+// Share of a mimic room's loot held by the mimic
+#define DUNGEON_MIMIC_LOOT_SHARE 0.5
+// How far the guards of an ambush room may walk to reach it
+#define DUNGEON_AMBUSH_RANGE 10
 
 // Trapped lockboxes and trapped chests
 // Share of the room's loot value put inside, on top of the room's own loot

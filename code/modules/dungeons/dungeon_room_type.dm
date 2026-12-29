@@ -13,9 +13,13 @@ GLOBAL_LIST_INIT(dungeon_room_types, build_dungeon_room_types())
 	var/needs_chest_tile = FALSE
 	var/guard_tier = DUNGEON_SPOT_GUARD
 	var/max_guards = DUNGEON_ROOM_MAX_GUARDS
+	var/guards_ambush = FALSE
 	var/list/loot_table
 	var/loot_on_surfaces = FALSE
+	var/loot_in_lockbox = FALSE
 	var/list/lockbox_types
+	var/list/trap_types
+	var/mimic_type
 
 /datum/dungeon_room_type/plain
 	name = "plain"
@@ -36,3 +40,36 @@ GLOBAL_LIST_INIT(dungeon_room_types, build_dungeon_room_types())
 		/obj/effect/spawner/lootdrop/armored_wrists_spawner = 1,
 		/obj/effect/spawner/lootdrop/heavy_armor_spawner = 1,
 	)
+
+/datum/dungeon_room_type/vault
+	name = "vault"
+	needs_chest_tile = TRUE
+	loot_in_lockbox = TRUE
+	lockbox_types = list(/obj/structure/closet/crate/chest/dungeon_lockbox/chest/gold = 1)
+
+/datum/dungeon_room_type/champion
+	name = "champion"
+	lever_room_allowed = TRUE
+	needs_elites = TRUE
+	guard_tier = DUNGEON_SPOT_ELITE
+	max_guards = 1
+
+/datum/dungeon_room_type/trapped
+	name = "trapped"
+	trap_types = list(
+		/obj/structure/trap/wall_projectile = 3,
+		/obj/structure/trap/saw_blades = 2,
+		/obj/structure/trap/shock = 2,
+		/obj/structure/trap/rock_fall = 2,
+		/obj/structure/trap/water = 1,
+	)
+
+/datum/dungeon_room_type/ambush
+	name = "ambush"
+	lever_room_allowed = TRUE
+	guards_ambush = TRUE
+
+/datum/dungeon_room_type/mimic
+	name = "mimic"
+	needs_chest_tile = TRUE
+	mimic_type = /mob/living/simple_animal/hostile/retaliate/rogue/mimic

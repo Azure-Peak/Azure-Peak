@@ -108,7 +108,11 @@
 
 /obj/structure/lever/dungeon/actuate(mob/user)
 	..()
-	if(!starts_boss_fight || !dungeon)
+	if(!dungeon)
+		return
+	if(locks_boss_fight && toggled)
+		dungeon.spring_lever_ambush(src, user)
+	if(!starts_boss_fight)
 		return
 	dungeon.set_boss_gates_open(toggled)
 	if(toggled)

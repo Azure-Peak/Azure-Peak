@@ -25,8 +25,13 @@ GLOBAL_DATUM_INIT(dungeon_debug_panel, /datum/dungeon_debug_panel, new)
 
 /datum/dungeon_debug_panel/ui_data(mob/user)
 	var/list/dungeons = list()
+	var/list/room_type_names = list()
+	for(var/type_path in GLOB.dungeon_room_types)
+		var/datum/dungeon_room_type/listed_type = GLOB.dungeon_room_types[type_path]
+		room_type_names += listed_type.name
 	for(var/datum/dungeon/dungeon as anything in SSdungeons.dungeons)
 		var/mob/living/boss = dungeon.boss_ref?.resolve()
+		var/datum/dungeon_room_type/forced_type = dungeon.forced_room_type ? GLOB.dungeon_room_types[dungeon.forced_room_type] : null
 		var/list/factions = list()
 		for(var/i in 1 to length(dungeon.occupying_factions))
 			factions += list(list(
@@ -56,10 +61,11 @@ GLOBAL_DATUM_INIT(dungeon_debug_panel, /datum/dungeon_debug_panel, new)
 			"forced_garrison" = dungeon.forced_garrison,
 			"factions" = factions,
 			"rooms" = rooms,
+			"forced_room_type" = forced_type?.name,
 			"boss" = boss?.name,
 			"boss_alive" = !!length(dungeon.living_bosses),
 		))
-	return list("dungeons" = dungeons)
+	return list("dungeons" = dungeons, "room_types" = room_type_names)
 
 /datum/dungeon_debug_panel/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
 	if(..())
@@ -96,6 +102,16 @@ GLOBAL_DATUM_INIT(dungeon_debug_panel, /datum/dungeon_debug_panel, new)
 				return TRUE
 			dungeon.forced_garrison = level
 			admin_log_fiscal("set the next threat level of dungeon [dungeon.name] to [level]", "Dungeon Debug Threat")
+		if("room_type")
+			var/forced_type
+			for(var/type_path in GLOB.dungeon_room_types)
+				var/datum/dungeon_room_type/room_type = GLOB.dungeon_room_types[type_path]
+				if(room_type.name == params["name"])
+					forced_type = type_path
+			if(!forced_type)
+				return TRUE
+			dungeon.forced_room_type = forced_type
+			admin_log_fiscal("forced the room type [params["name"]] for the next occupation of dungeon [dungeon.name]", "Dungeon Debug Room")
 		if("slay")
 			if(!length(dungeon.living_bosses))
 				return TRUE

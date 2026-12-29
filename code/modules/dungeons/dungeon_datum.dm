@@ -76,6 +76,8 @@
 	var/list/picked_stash_rooms = list()
 	var/list/room_types = DUNGEON_ROOM_TYPES
 	var/list/picked_room_types = list()
+	var/forced_room_type
+	var/list/ambushes = list()
 	/// How many lever rooms are picked each run. A lever room is a room with a lever that gates the boss fight, and usually comes with extra guards and loot.
 	var/lever_rooms = 0
 	var/lever_room_loot = 0
@@ -502,6 +504,7 @@
 	deltimer(spawn_timer)
 	spawn_timer = null
 	QDEL_LIST(spawn_queue)
+	ambushes.Cut()
 	for(var/datum/weakref/reward_ref as anything in reward_refs)
 		var/atom/movable/reward = reward_ref.resolve()
 		if(!reward)

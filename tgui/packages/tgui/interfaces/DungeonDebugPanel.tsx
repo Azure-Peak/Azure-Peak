@@ -34,12 +34,14 @@ type DungeonRow = {
   forced_garrison: string | null;
   factions: { value: number; displayText: string }[];
   rooms: RoomRow[];
+  forced_room_type: string | null;
   boss: string | null;
   boss_alive: boolean;
 };
 
 type Data = {
   dungeons: DungeonRow[];
+  room_types: string[];
 };
 
 const STATE_COLORS: Record<DungeonRow['state'], string> = {
@@ -77,7 +79,7 @@ type DungeonTableProps = {
 };
 
 const DungeonTable = (props: DungeonTableProps) => {
-  const { act } = useBackend<Data>();
+  const { act, data } = useBackend<Data>();
   const { title, dungeons, missingText } = props;
 
   return (
@@ -141,6 +143,9 @@ const DungeonTable = (props: DungeonTableProps) => {
               ) : (
                 '-'
               )}
+              {!!d.forced_room_type && (
+                <Box color="label">next: {d.forced_room_type}</Box>
+              )}
             </Table.Cell>
             <Table.Cell>
               {d.boss ? (
@@ -194,6 +199,24 @@ const DungeonTable = (props: DungeonTableProps) => {
                       disabled={!d.placed}
                       onSelected={(level) =>
                         act('garrison', { ref: d.ref, level })
+                      }
+                    />
+                  </Tooltip>
+                </Stack.Item>
+                <Stack.Item>
+                  <Tooltip
+                    content="Give one room this type on the next occupation, if a room can take it."
+                  >
+                    <Dropdown
+                      icon="door-open"
+                      iconOnly
+                      noChevron
+                      menuWidth="8em"
+                      selected={null}
+                      options={data.room_types}
+                      disabled={!d.placed}
+                      onSelected={(name) =>
+                        act('room_type', { ref: d.ref, name })
                       }
                     />
                   </Tooltip>
