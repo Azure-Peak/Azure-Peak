@@ -57,6 +57,13 @@
 			candidates[path] += extra_guard_types[path]
 	return ranged ? prefer_ranged(candidates) : candidates
 
+/datum/dungeon_faction/proc/get_garrison_types(ranged = FALSE, tier = DUNGEON_SPOT_GUARD)
+	. = get_guard_types(ranged, tier)
+	if(tier != DUNGEON_SPOT_GUARD)
+		return
+	for(var/path in .)
+		.[path] *= max(initial_threat_point(path), 1)
+
 /datum/dungeon_faction/proc/pick_boss_guard_type(ranged = FALSE)
 	var/list/candidates
 	if(length(boss_guard_types))

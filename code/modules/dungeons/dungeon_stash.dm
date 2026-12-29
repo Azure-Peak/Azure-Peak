@@ -135,7 +135,7 @@ GLOBAL_LIST_INIT(dungeon_lockbox_loot, list(
 		free_turfs += spot_turf
 	var/on_side2 = occupier2 && is_room_on_side2(spot)
 	var/datum/dungeon_faction/holder = on_side2 ? occupier2 : occupier
-	for(var/mob_type in compose_threat_picks(holder.get_guard_types(), budget, min(DUNGEON_ROOM_MAX_GUARDS, length(free_turfs))))
+	for(var/mob_type in compose_threat_picks(holder.get_garrison_types(), budget, min(DUNGEON_ROOM_MAX_GUARDS, length(free_turfs))))
 		var/turf/spawn_turf = pick_n_take(free_turfs)
 		claimed_spawn_turfs += spawn_turf
 		spawn_queue += new /datum/dungeon_spawn_order(mob_type, spawn_turf, null, on_side2)

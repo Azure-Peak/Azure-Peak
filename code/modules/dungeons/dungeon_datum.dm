@@ -254,7 +254,7 @@
 	for(var/obj/effect/landmark/dungeon_guard/spot as anything in shuffle(guard_spawns))
 		var/on_side2 = spot.faction2 && occupier2
 		var/datum/dungeon_faction/holder = on_side2 ? occupier2 : occupier
-		var/list/candidates = holder.get_guard_types(spot.ranged, spot.tier)
+		var/list/candidates = holder.get_garrison_types(spot.ranged, spot.tier)
 		if(!length(candidates))
 			continue
 		var/budget = guard_spot_budget

@@ -12,6 +12,7 @@
 	stash_rooms = BANDIT_CAMP_STASH_ROOMS
 	stash_room_loot = BANDIT_CAMP_STASH_ROOM_LOOT
 	stash_room_guards = BANDIT_CAMP_STASH_ROOM_GUARDS
+	guard_spot_budget = BANDIT_CAMP_GUARD_SPOT_BUDGET
 	major = TRUE
 	occupying_factions = list(
 		/datum/dungeon_faction/bandit_camp/mount_reavers = 40,
