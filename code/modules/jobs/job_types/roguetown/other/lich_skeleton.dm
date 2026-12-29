@@ -611,8 +611,7 @@ LICH SKELETONS
 			cloak = /obj/item/clothing/cloak/tabard/stabard/surcoat/lich
 		if("Black Tabard")
 			cloak = /obj/item/clothing/cloak/tabard/lich
-		if("Black Toga")
-			cloak = /obj/item/clothing/cloak/tabard/toga/lich
+		//no toga, meant to stand out
 
 	if(H.mind) //2 slot, irreplacable skeletons.
 		H.mind.AddSpell(new /datum/action/cooldown/spell/mending) //Gets replaced w/weaker version w/rituos armor, balances out.
