@@ -1,6 +1,7 @@
 /datum/zad_occupancy
 	var/datum/weakref/cage
 	var/expires_at
+	var/incoming_message = ""
 	var/reply_message = ""
 	var/list/reply_payload = list()
 	var/zads_capacity = 1
