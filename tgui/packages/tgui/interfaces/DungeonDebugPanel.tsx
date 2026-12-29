@@ -21,6 +21,8 @@ type DungeonRow = {
   reoccupy_in: number | null;
   reoccupy_pending: boolean;
   occupant: string | null;
+  garrison: string;
+  forced_garrison: string | null;
   factions: { value: number; displayText: string }[];
   boss: string | null;
   boss_alive: boolean;
@@ -35,6 +37,8 @@ const STATE_COLORS: Record<DungeonRow['state'], string> = {
   occupied: 'bad',
   cleared: 'good',
 };
+
+const GARRISON_LEVELS = ['Light', 'Normal', 'Heavy'];
 
 const formatReoccupy = (d: DungeonRow) => {
   if (d.reoccupy_pending) {
@@ -67,6 +71,7 @@ const DungeonTable = (props: DungeonTableProps) => {
           <Table.Cell>Active</Table.Cell>
           <Table.Cell>Reoccupy</Table.Cell>
           <Table.Cell>Occupant</Table.Cell>
+          <Table.Cell>Threat</Table.Cell>
           <Table.Cell>Boss</Table.Cell>
           <Table.Cell collapsing>Actions</Table.Cell>
         </Table.Row>
@@ -85,6 +90,12 @@ const DungeonTable = (props: DungeonTableProps) => {
               {formatReoccupy(d)}
             </Table.Cell>
             <Table.Cell>{d.occupant || '-'}</Table.Cell>
+            <Table.Cell>
+              <Box>{d.state === 'occupied' ? d.garrison : '-'}</Box>
+              {!!d.forced_garrison && (
+                <Box color="label">next: {d.forced_garrison}</Box>
+              )}
+            </Table.Cell>
             <Table.Cell>
               {d.boss ? (
                 <>
@@ -119,6 +130,24 @@ const DungeonTable = (props: DungeonTableProps) => {
                       disabled={!d.placed || !d.factions.length}
                       onSelected={(index) =>
                         act('occupy', { ref: d.ref, index })
+                      }
+                    />
+                  </Tooltip>
+                </Stack.Item>
+                <Stack.Item>
+                  <Tooltip
+                    content="Set the threat level of the next occupation."
+                  >
+                    <Dropdown
+                      icon="shield-halved"
+                      iconOnly
+                      noChevron
+                      menuWidth="8em"
+                      selected={null}
+                      options={GARRISON_LEVELS}
+                      disabled={!d.placed}
+                      onSelected={(level) =>
+                        act('garrison', { ref: d.ref, level })
                       }
                     />
                   </Tooltip>
@@ -169,7 +198,7 @@ export const DungeonDebugPanel = () => {
   const { dungeons } = data;
 
   return (
-    <Window width={880} height={520} theme="parchment">
+    <Window width={960} height={520} theme="parchment">
       <Window.Content scrollable>
         <DungeonTable
           title="On Map"

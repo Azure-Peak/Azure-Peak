@@ -207,4 +207,4 @@
 	return FLOOR(fighters / DUNGEON_FIGHT_PLAYERS_PER_RUNG, 1)
 
 /datum/dungeon/proc/scale_clear_budget(budget)
-	return round(budget * (1 + DUNGEON_FIGHT_VALUE_PER_RUNG * get_fight_rung(fight_scale)))
+	return round(budget * garrison_multiplier * (1 + DUNGEON_FIGHT_VALUE_PER_RUNG * get_fight_rung(fight_scale)))

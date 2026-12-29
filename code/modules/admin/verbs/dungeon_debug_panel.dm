@@ -43,6 +43,8 @@ GLOBAL_DATUM_INIT(dungeon_debug_panel, /datum/dungeon_debug_panel, new)
 			"reoccupy_in" = dungeon.reoccupy_timer ? round(timeleft(dungeon.reoccupy_timer) / (1 SECONDS)) : null,
 			"reoccupy_pending" = dungeon.reoccupy_pending,
 			"occupant" = dungeon.get_holder_name(),
+			"garrison" = dungeon.garrison,
+			"forced_garrison" = dungeon.forced_garrison,
 			"factions" = factions,
 			"boss" = boss?.name,
 			"boss_alive" = !!length(dungeon.living_bosses),
@@ -71,6 +73,13 @@ GLOBAL_DATUM_INIT(dungeon_debug_panel, /datum/dungeon_debug_panel, new)
 				to_chat(usr, span_warning("[dungeon.name] could not be occupied by [label] and is now empty."))
 				return TRUE
 			admin_log_fiscal("occupied dungeon [dungeon.name] with [label]", "Dungeon Debug Occupy")
+		if("garrison")
+			var/static/list/levels = list(DUNGEON_GARRISON_LIGHT, DUNGEON_GARRISON_NORMAL, DUNGEON_GARRISON_HEAVY)
+			var/level = params["level"]
+			if(!(level in levels))
+				return TRUE
+			dungeon.forced_garrison = level
+			admin_log_fiscal("set the next threat level of dungeon [dungeon.name] to [level]", "Dungeon Debug Threat")
 		if("slay")
 			if(!length(dungeon.living_bosses))
 				return TRUE

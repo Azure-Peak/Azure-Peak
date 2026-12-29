@@ -1,3 +1,7 @@
+// How heavily a dungeon is garrisoned. Multiplies the guard budgets, room loot and boss chest.
+#define DUNGEON_GARRISON_WEIGHTS list(DUNGEON_GARRISON_LIGHT = 25, DUNGEON_GARRISON_NORMAL = 50, DUNGEON_GARRISON_HEAVY = 25)
+#define DUNGEON_GARRISON_MULTIPLIERS list(DUNGEON_GARRISON_LIGHT = 0.75, DUNGEON_GARRISON_NORMAL = 1, DUNGEON_GARRISON_HEAVY = 1.3)
+
 // Rooms
 // How far a lever room or a stash room is counted from its landmark, within line of sight
 #define DUNGEON_ROOM_RANGE 7

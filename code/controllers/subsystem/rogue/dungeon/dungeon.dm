@@ -277,6 +277,7 @@ SUBSYSTEM_DEF(dungeons)
 			"rumor" = dungeon.get_rumor_name() || "",
 			"report" = dungeon.report_state || "",
 			"holder" = dungeon.report_holder ? capitalize(dungeon.report_holder) : "",
+			"threat" = dungeon.report_garrison || "",
 			"reported" = dungeon.report_state ? dungeon.report_age_label() : "",
 			"major" = dungeon.major,
 		))

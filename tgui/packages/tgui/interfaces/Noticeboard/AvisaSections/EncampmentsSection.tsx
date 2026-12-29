@@ -59,6 +59,9 @@ export const encampmentStatus = (encampment: Encampment) => {
   }
 };
 
+export const encampmentThreat = (encampment: Encampment) =>
+  encampment.report === 'occupied' ? encampment.threat : '';
+
 export const EncampmentsSection = ({ data }: { data: NoticeboardData }) => {
   const encampments = data.encampments ?? [];
   const ruptures = data.ruptures ?? [];
@@ -98,6 +101,7 @@ export const EncampmentsSection = ({ data }: { data: NoticeboardData }) => {
               <th style={headerCellStyle}>Encampment</th>
               <th style={headerCellWithDivider}>Region</th>
               <th style={headerCellWithDivider}>Occupied By</th>
+              <th style={headerCellWithDivider}>Threat</th>
               <th style={headerCellWithDivider}>Rumored Artifact</th>
               <th style={headerCellWithDivider}>Last Report</th>
             </tr>
@@ -124,6 +128,9 @@ export const EncampmentsSection = ({ data }: { data: NoticeboardData }) => {
                     }}
                   >
                     {status.text}
+                  </td>
+                  <td style={cellWithDivider}>
+                    {encampmentThreat(encampment) || '-'}
                   </td>
                   <td style={cellWithDivider}>{encampment.rumor || '-'}</td>
                   <td style={{ ...cellWithDivider, color: INK_SOFT }}>

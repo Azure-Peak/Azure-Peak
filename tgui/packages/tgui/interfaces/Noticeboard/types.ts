@@ -46,6 +46,7 @@ export type Encampment = {
   rumor: string;
   report: '' | 'empty' | 'occupied' | 'cleared';
   holder: string;
+  threat: string;
   reported: string;
   major: boolean;
 };

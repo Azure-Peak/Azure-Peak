@@ -13,7 +13,10 @@ import {
   SEAL_RED,
   sectionHeaderStyle,
 } from '../common/parchment';
-import { encampmentStatus } from '../Noticeboard/AvisaSections/EncampmentsSection';
+import {
+  encampmentStatus,
+  encampmentThreat,
+} from '../Noticeboard/AvisaSections/EncampmentsSection';
 import { ATCLoanSection } from './ATCLoanSection';
 import type { Data, EconomicEvent } from './types';
 
@@ -122,6 +125,11 @@ export const DispatchesView = (props: { data: Data }) => {
                   </div>
                   <div style={{ paddingLeft: '10px' }}>
                     <span style={{ color: status.color }}>{status.text}</span>
+                    {!!encampmentThreat(encampment) && (
+                      <span style={smallSoft}>
+                        , threat {encampmentThreat(encampment).toLowerCase()}
+                      </span>
+                    )}
                     {!!encampment.reported && (
                       <span style={smallSoft}>
                         , last report {encampment.reported}

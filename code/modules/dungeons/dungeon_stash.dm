@@ -117,9 +117,9 @@ GLOBAL_LIST_INIT(dungeon_lockbox_loot, list(
 
 /datum/dungeon/proc/queue_room_guards()
 	for(var/obj/effect/landmark/dungeon_stash/spot as anything in picked_lever_rooms)
-		queue_room_group(spot, lever_room_guards)
+		queue_room_group(spot, round(lever_room_guards * garrison_multiplier))
 	for(var/obj/effect/landmark/dungeon_stash/spot as anything in picked_stash_rooms)
-		queue_room_group(spot, stash_room_guards)
+		queue_room_group(spot, round(stash_room_guards * garrison_multiplier))
 
 /datum/dungeon/proc/queue_room_group(obj/effect/landmark/dungeon_stash/spot, budget)
 	if(budget <= 0)
@@ -153,9 +153,9 @@ GLOBAL_LIST_INIT(dungeon_lockbox_loot, list(
 
 /datum/dungeon/proc/fill_rooms()
 	for(var/obj/effect/landmark/dungeon_stash/spot as anything in picked_lever_rooms)
-		fill_room(spot, lever_room_loot)
+		fill_room(spot, round(lever_room_loot * garrison_multiplier))
 	for(var/obj/effect/landmark/dungeon_stash/spot as anything in picked_stash_rooms)
-		fill_room(spot, stash_room_loot)
+		fill_room(spot, round(stash_room_loot * garrison_multiplier))
 
 /datum/dungeon/proc/fill_room(obj/effect/landmark/dungeon_stash/spot, average_loot)
 	if(average_loot <= 0)

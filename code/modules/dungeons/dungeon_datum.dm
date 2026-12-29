@@ -39,6 +39,10 @@
 	var/guard_spot_budget = DUNGEON_GUARD_SPOT_BUDGET
 	var/mook_spot_budget = DUNGEON_MOOK_SPOT_BUDGET
 	var/elite_spot_budget = DUNGEON_ELITE_SPOT_BUDGET
+	var/list/garrison_weights = DUNGEON_GARRISON_WEIGHTS
+	var/garrison = DUNGEON_GARRISON_NORMAL
+	var/garrison_multiplier = 1
+	var/forced_garrison
 	var/list/fog_walls = list()
 	var/list/boss_levers = list()
 	var/list/lock_levers = list()
@@ -89,6 +93,7 @@
 	var/reoccupy_pending = FALSE
 	var/report_state
 	var/report_holder
+	var/report_garrison
 	var/report_time
 	var/rough_location
 	var/rumored_artifact
@@ -193,11 +198,18 @@
 	occupier = rolled
 	if(length(sides) > 1 && has_faction2_spots())
 		occupier2 = create_occupier(sides[2])
+	roll_garrison()
 	pick_rooms()
 	populate(boss_type)
 	seal_chests()
 	respawn_mapped_loot()
 	return TRUE
+
+/datum/dungeon/proc/roll_garrison()
+	var/static/list/multipliers = DUNGEON_GARRISON_MULTIPLIERS
+	garrison = forced_garrison || pickweight(garrison_weights)
+	forced_garrison = null
+	garrison_multiplier = multipliers[garrison]
 
 /datum/dungeon/proc/pick_boss_type(datum/dungeon_faction/holder)
 	if(length(fixed_boss_types))
@@ -266,6 +278,7 @@
 			if(DUNGEON_SPOT_ELITE)
 				budget = elite_spot_budget
 				max_mobs = DUNGEON_ELITE_SPOT_MAX_MOBS
+		budget = round(budget * garrison_multiplier)
 		var/carry_key = "[spot.tier][on_side2 ? 2 : 1]"
 		var/funds = budget + carried[carry_key]
 		if(funds <= 0)
@@ -661,6 +674,7 @@
 /datum/dungeon/proc/file_report()
 	report_state = state
 	report_holder = get_holder_name()
+	report_garrison = garrison
 	report_time = world.time
 
 /datum/dungeon/proc/get_rough_location()
