@@ -541,16 +541,21 @@
 
 /obj/item/reagent_containers/food/snacks/allspice
 	name = "allspice"
-	desc = "A blend of spices that can liven up even the dreariest broths."
+	desc = "A blend of spices that can liven up even the dreariest broths. You can sprinkle this onto a good meal to transform it into a great meal. It cannot be sliced any point after. There's enough to sprinkle 10 more times."
 	icon = 'icons/roguetown/items/produce.dmi'
 	icon_state = "spice_good"
 	tastes = list("fragrant spices" = 1, "a pleasantly complex aroma" = 1)
 	list_reagents = list(/datum/reagent/consumable/allspice = 1)
 	grind_results = list(/datum/reagent/consumable/allspice = 10)
+	var/uses = 10
 
-/obj/item/reagent_containers/food/snacks/allspice/get_mechanics_examine(mob/user)
-	. = ..()
-	. += span_info("Use it on a dish that gives Good Meal to make it give Great Meal instead. A seasoned dish can't be sliced.")
+/obj/item/reagent_containers/food/snacks/allspice/proc/spend_use()
+	uses--
+	if(uses <= 0)
+		qdel(src)
+		return
+	desc = replacetext(initial(desc), "[initial(uses)] more times", "[uses] more time[uses == 1 ? "" : "s"]")
+	grind_results = list(/datum/reagent/consumable/allspice = round(10 * uses / initial(uses), 1))
 
 /obj/item/reagent_containers/food/snacks/grown/vegetable/turnip
 	dish_type = DISH_VEGETABLE

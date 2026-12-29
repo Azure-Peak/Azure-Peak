@@ -79,6 +79,7 @@ All foods are distributed among various categories. Use common sense.
 
 	var/ingredient_size = 1
 	var/eat_effect
+	var/allspiced = FALSE
 	var/extra_eat_effect //ideally the eat_effect should just be able to work with lists, but for now, this'll do
 	var/rotprocess = FALSE
 	var/rot_paused = FALSE
@@ -624,11 +625,17 @@ GLOBAL_LIST_INIT(food_preserving_locs, typecacheof(list(
 	if(QDELETED(spice) || eat_effect != /datum/status_effect/buff/mealbuff)
 		return FALSE
 	eat_effect = /datum/status_effect/buff/greatmealbuff
-	slice_path = null
-	spice.reagents?.trans_to(src, spice.reagents.total_volume, transfered_by = user)
+	allspiced = TRUE
+	spice.reagents?.trans_to(src, spice.reagents.total_volume / spice.uses, transfered_by = user)
 	user.visible_message(span_notice("[user] seasons [src] with allspice."), span_notice("I season [src] with allspice."))
-	qdel(spice)
+	name = "allspiced [name]"
+	spice.spend_use()
 	return TRUE
+
+/obj/item/reagent_containers/food/snacks/get_examine_name(mob/user)
+	. = ..()
+	if(allspiced && eat_effect == /datum/status_effect/buff/greatmealbuff)
+		return replacetext(., name, "<font color='#CE8C33'>[name]</font>")
 
 //Called when you finish tablecrafting a snack.
 /obj/item/reagent_containers/food/snacks/CheckParts(list/parts_list, datum/crafting_recipe/food/R)
@@ -655,6 +662,10 @@ GLOBAL_LIST_INIT(food_preserving_locs, typecacheof(list(
 
 /obj/item/reagent_containers/food/snacks/proc/slice(obj/item/W, mob/user)
 	if((slices_num <= 0 || !slices_num) || !slice_path) //is the food sliceable?
+		return FALSE
+
+	if(allspiced)
+		to_chat(user, span_warning("The dish is too well-seasoned to cut up!"))
 		return FALSE
 
 	if ( \
