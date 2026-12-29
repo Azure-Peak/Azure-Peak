@@ -89,6 +89,7 @@ GLOBAL_LIST_INIT(dungeon_lockbox_loot, list(
 
 /datum/dungeon/proc/roll_room_types()
 	picked_room_types.Cut()
+	picked_room_twists.Cut()
 	var/list/used_types = list()
 	for(var/obj/effect/landmark/dungeon_stash/spot as anything in shuffle(picked_lever_rooms + picked_stash_rooms))
 		var/datum/dungeon_faction/holder = get_room_holder(spot)
@@ -104,6 +105,7 @@ GLOBAL_LIST_INIT(dungeon_lockbox_loot, list(
 			rolled = GLOB.dungeon_room_types[forced_room_type]
 			forced_room_type = null
 		picked_room_types[spot] = rolled
+		roll_room_twist(spot)
 		if(!rolled.repeats)
 			used_types += rolled.type
 	forced_room_type = null
@@ -190,14 +192,15 @@ GLOBAL_LIST_INIT(dungeon_lockbox_loot, list(
 		free_turfs += spot_turf
 	var/datum/dungeon_faction/holder = get_room_holder(spot)
 	var/on_side2 = holder == occupier2
-	for(var/mob_type in compose_guards(holder.get_garrison_types(FALSE, room_type.guard_tier), budget, min(max_guards, length(free_turfs))))
+	for(var/mob_type in compose_room_guards(spot, budget, min(max_guards, length(free_turfs))))
 		var/turf/spawn_turf = pick_n_take(free_turfs)
 		claimed_spawn_turfs += spawn_turf
 		spawn_queue += new /datum/dungeon_spawn_order(mob_type, spawn_turf, null, on_side2)
 
 /datum/dungeon/proc/get_room_guard_cap(obj/effect/landmark/dungeon_stash/spot)
 	var/datum/dungeon_room_type/room_type = get_room_type(spot)
-	return min(room_type.max_guards, DUNGEON_ROOM_MAX_MOBS - length(claimed_spawn_turfs & room_turfs[spot]))
+	var/datum/dungeon_room_twist/twist = picked_room_twists[spot]
+	return min(twist ? twist.max_guards : room_type.max_guards, DUNGEON_ROOM_MAX_MOBS - length(claimed_spawn_turfs & room_turfs[spot]))
 
 /datum/dungeon/proc/is_room_on_side2(obj/effect/landmark/dungeon_stash/spot)
 	var/closest = INFINITY
@@ -286,8 +289,7 @@ GLOBAL_LIST_INIT(dungeon_lockbox_loot, list(
 		return
 	ambushes -= spot
 	var/datum/dungeon_faction/holder = get_room_holder(spot)
-	var/datum/dungeon_room_type/room_type = get_room_type(spot)
-	var/list/picks = compose_guards(holder.get_garrison_types(FALSE, room_type.guard_tier), budget, max(get_room_guard_cap(spot), 1))
+	var/list/picks = compose_room_guards(spot, budget, max(get_room_guard_cap(spot), 1))
 	if(!length(picks))
 		return
 	var/list/victims = list()

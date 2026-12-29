@@ -80,6 +80,7 @@
 	var/list/picked_stash_rooms = list()
 	var/list/room_types = DUNGEON_ROOM_TYPES
 	var/list/picked_room_types = list()
+	var/list/picked_room_twists = list()
 	var/forced_room_type
 	var/list/ambushes = list()
 	/// How many lever rooms are picked each run. A lever room is a room with a lever that gates the boss fight, and usually comes with extra guards and loot.
@@ -260,7 +261,6 @@
 	queued_archers = 0
 	queue_guards()
 	queue_room_guards()
-	log_garrison()
 	queue_mapped_mobs()
 	start_spawning()
 	state = DUNGEON_STATE_OCCUPIED
@@ -333,21 +333,6 @@
 			queued_casters++
 		else if(is_ranged_mob_type(path))
 			queued_archers++
-
-/datum/dungeon/proc/log_garrison()
-	var/list/counts = list()
-	for(var/datum/dungeon_spawn_order/order as anything in spawn_queue)
-		counts[order.mob_type]++
-	var/list/types = list()
-	for(var/mob_type in counts)
-		types += "[counts[mob_type]] [mob_type]"
-	var/list/rooms = list()
-	for(var/obj/effect/landmark/dungeon_stash/spot as anything in picked_lever_rooms + picked_stash_rooms)
-		var/datum/dungeon_room_type/room_type = get_room_type(spot)
-		rooms += "[room_type.name] at [spot.x],[spot.y],[spot.z] holds [length(claimed_spawn_turfs & room_turfs[spot])][ambushes[spot] ? " and an ambush" : ""]"
-	var/message = "Dungeon garrison: [name], [get_holder_name()], threat [garrison]. [queued_mobs] guards, [queued_casters] casters, [queued_archers] archers. Guard spots used: [round(length(guard_spawns) * guard_spot_share)] of [length(guard_spawns)]. Rooms: [rooms.Join("; ")]. Types: [types.Join(", ")]."
-	log_game(message)
-	message_admins(message)
 
 /datum/dungeon/proc/can_claim_spawn_turf(turf/tile)
 	if(tile in claimed_spawn_turfs)

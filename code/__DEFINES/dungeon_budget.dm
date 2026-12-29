@@ -21,6 +21,14 @@
 	/datum/dungeon_room_type/ambush = 7,\
 	/datum/dungeon_room_type/mimic = 5\
 )
+// How often a room's guards roll a twist, and the weight of each twist. A holder overrides single weights with room_twist_weights
+#define DUNGEON_ROOM_TWIST_CHANCE 35
+#define DUNGEON_ROOM_TWISTS list(\
+	/datum/dungeon_room_twist/pack = 10,\
+	/datum/dungeon_room_twist/bombers = 10\
+)
+// Bombers in a bombers room. The rest of the budget buys ordinary guards
+#define DUNGEON_TWIST_BOMBERS 2
 // Extra chests placed in each room
 #define DUNGEON_ROOM_CHESTS_MIN 1
 #define DUNGEON_ROOM_CHESTS_MAX 2

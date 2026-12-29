@@ -33,6 +33,9 @@
 		/mob/living/simple_animal/hostile/retaliate/rogue/infernal/imp = 2,
 		/mob/living/simple_animal/hostile/retaliate/rogue/infernal/hellhound = 1,
 	)
+	bomber_types = list(
+		/mob/living/carbon/human/species/goblin/npc/bomber/hell = 1,
+	)
 	elite_types = list(
 		/mob/living/carbon/human/species/goblin/npc/large/hell = 3,
 		/mob/living/simple_animal/hostile/retaliate/rogue/minotaur = 1,

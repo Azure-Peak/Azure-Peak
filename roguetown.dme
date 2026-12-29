@@ -2120,6 +2120,7 @@
 #include "code\modules\dungeons\dungeon_landmarks.dm"
 #include "code\modules\dungeons\dungeon_layouts.dm"
 #include "code\modules\dungeons\dungeon_party.dm"
+#include "code\modules\dungeons\dungeon_room_twist.dm"
 #include "code\modules\dungeons\dungeon_room_type.dm"
 #include "code\modules\dungeons\dungeon_stash.dm"
 #include "code\modules\dungeons\dwarven_workshop.dm"

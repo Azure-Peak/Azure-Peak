@@ -295,6 +295,9 @@
 		/mob/living/carbon/human/species/goblin/npc/slinger = 1,
 		/mob/living/carbon/human/species/hobgoblin/npc/ambush = 1,
 	)
+	bomber_types = list(
+		/mob/living/carbon/human/species/goblin/npc/bomber = 1,
+	)
 	elite_types = list(
 		/mob/living/carbon/human/species/orc/npc/warlord/graggarite = 2,
 		/mob/living/carbon/human/species/orc/npc/juggernaut/graggarite = 2,
@@ -342,6 +345,9 @@
 		/mob/living/carbon/human/species/goblin/npc/archer = 2,
 		/mob/living/carbon/human/species/goblin/npc/slinger = 1,
 		/mob/living/carbon/human/species/hobgoblin/npc/ambush = 1,
+	)
+	bomber_types = list(
+		/mob/living/carbon/human/species/goblin/npc/bomber = 1,
 	)
 	elite_types = list(
 		/mob/living/carbon/human/species/gnoll/notorious = 1,
