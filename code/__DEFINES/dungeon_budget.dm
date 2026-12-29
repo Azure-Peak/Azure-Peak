@@ -25,10 +25,15 @@
 #define DUNGEON_ROOM_TWIST_CHANCE 35
 #define DUNGEON_ROOM_TWISTS list(\
 	/datum/dungeon_room_twist/pack = 10,\
-	/datum/dungeon_room_twist/bombers = 10\
+	/datum/dungeon_room_twist/bombers = 10,\
+	/datum/dungeon_room_twist/shield_line = 10,\
+	/datum/dungeon_room_twist/doppelgangers = 5\
 )
 // Bombers in a bombers room. The rest of the budget buys ordinary guards
 #define DUNGEON_TWIST_BOMBERS 2
+#define DUNGEON_TWIST_SHIELDS 2
+#define DUNGEON_TWIST_SHIELD_LINE_ARCHERS 1
+#define DUNGEON_TWIST_DOPPELGANGERS 2
 // Extra chests placed in each room
 #define DUNGEON_ROOM_CHESTS_MIN 1
 #define DUNGEON_ROOM_CHESTS_MAX 2

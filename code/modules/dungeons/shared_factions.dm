@@ -11,6 +11,9 @@
 		/mob/living/simple_animal/hostile/retaliate/rogue/elemental/crawler = 1,
 		/mob/living/carbon/human/species/human/northern/militia/deserter = 1,
 	)
+	shield_types = list(
+		/mob/living/carbon/human/species/human/northern/highwayman/bulwark = 1,
+	)
 	guard_types = list(
 		/mob/living/carbon/human/species/human/northern/highwayman/ambush = 30,
 		/mob/living/carbon/human/species/human/northern/highwayman/bulwark = 20,
@@ -49,6 +52,9 @@
 	)
 	mook_types = list(
 		/mob/living/carbon/human/species/human/northern/militia/deserter = 1,
+	)
+	shield_types = list(
+		/mob/living/carbon/human/species/human/northern/highwayman/bulwark = 1,
 	)
 	guard_types = list(
 		/mob/living/carbon/human/species/human/northern/highwayman/ambush = 48,
@@ -231,6 +237,9 @@
 	mook_types = list(
 		/mob/living/simple_animal/hostile/retaliate/rogue/hyena = 1,
 	)
+	shield_types = list(
+		/mob/living/carbon/human/species/human/northern/ranesheni_raider/better_gear = 1,
+	)
 	guard_types = list(
 		/mob/living/carbon/human/species/human/northern/ranesheni_raider = 3,
 		/mob/living/carbon/human/species/human/northern/ranesheni_raider/archer = 2,
@@ -294,6 +303,9 @@
 		/mob/living/carbon/human/species/goblin/npc/archer = 2,
 		/mob/living/carbon/human/species/goblin/npc/slinger = 1,
 		/mob/living/carbon/human/species/hobgoblin/npc/ambush = 1,
+	)
+	shield_types = list(
+		/mob/living/carbon/human/species/human/northern/highwayman/bulwark = 1,
 	)
 	bomber_types = list(
 		/mob/living/carbon/human/species/goblin/npc/bomber = 1,
@@ -364,6 +376,9 @@
 	faction_id = QUEST_FACTION_HIGHWAYMAN
 	mook_types = list(
 		/mob/living/carbon/human/species/human/northern/militia/deserter = 1,
+	)
+	shield_types = list(
+		/mob/living/carbon/human/species/human/northern/highwayman/bulwark = 1,
 	)
 	elite_types = list(
 		/mob/living/carbon/human/species/human/northern/highwayman/road_knight = 2,

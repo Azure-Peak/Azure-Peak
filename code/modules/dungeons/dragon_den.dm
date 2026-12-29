@@ -17,6 +17,7 @@
 	)
 
 /datum/dungeon_faction/dragon_den/broodmother
+	room_twist_weights = list(/datum/dungeon_room_twist/doppelgangers = 0)
 	name = "the Broodmother"
 	extra_boss_allowed = FALSE
 	guard_types = list(

@@ -40,6 +40,9 @@
 	mook_types = list(
 		/mob/living/carbon/human/species/human/northern/militia/deserter = 1,
 	)
+	shield_types = list(
+		/mob/living/carbon/human/species/human/northern/bog_deserters/better_gear/ambush = 1,
+	)
 	elite_types = list(
 		/mob/living/carbon/human/species/human/northern/bog_deserters/marshal/ambush = 3,
 		/mob/living/carbon/human/species/human/northern/bog_deserters/phalangite = 1,

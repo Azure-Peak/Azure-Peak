@@ -29,6 +29,9 @@
 	mook_types = list(
 		/mob/living/carbon/human/species/human/northern/militia/deserter = 1,
 	)
+	shield_types = list(
+		/mob/living/carbon/human/species/human/northern/highwayman/bulwark = 1,
+	)
 	elite_types = list(
 		/mob/living/carbon/human/species/human/northern/highwayman/road_knight = 2,
 		/mob/living/carbon/human/species/human/northern/highwayman/sharpshooter = 2,
