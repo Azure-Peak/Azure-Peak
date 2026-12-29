@@ -48,6 +48,10 @@
 	background_icon_state = "spell0"
 	base_background_icon_state = "spell0"
 	active_background_icon_state = "spell1"
+	overlay_icon = 'icons/mob/actions/spell_select_frame.dmi'
+	overlay_icon_state = "unselected"
+	base_overlay_icon_state = "unselected"
+	active_overlay_icon_state = "selected"
 	button_icon = 'icons/mob/actions/roguespells.dmi'
 	button_icon_state = "shieldsparkles"
 	check_flags = AB_CHECK_CONSCIOUS|AB_CHECK_PHASED|AB_CHECK_IMMOBILE
@@ -1253,7 +1257,7 @@
 		apply_cast_freeze(owner, charge_time)
 	STOP_PROCESSING(SSfastprocess, src)
 	START_PROCESSING(SSmousecharge, src)
-	build_all_button_icons(UPDATE_BUTTON_STATUS|UPDATE_BUTTON_BACKGROUND)
+	build_all_button_icons(UPDATE_BUTTON_STATUS|UPDATE_BUTTON_BACKGROUND|UPDATE_BUTTON_OVERLAY)
 
 	if(charge_slowdown)
 		owner.add_movespeed_modifier(MOVESPEED_ID_SPELL_CASTING, override = TRUE, multiplicative_slowdown = charge_slowdown)
@@ -1318,7 +1322,7 @@
 	if(owner?.channeling_spell == src && !charged)
 		owner.channeling_spell = null
 	STOP_PROCESSING(SSmousecharge, src)
-	build_all_button_icons(UPDATE_BUTTON_STATUS|UPDATE_BUTTON_BACKGROUND)
+	build_all_button_icons(UPDATE_BUTTON_STATUS|UPDATE_BUTTON_BACKGROUND|UPDATE_BUTTON_OVERLAY)
 
 	// Clean up glow before the owner guard below - the light is owner-independent and
 	// must be dropped even if owner is gone, or it lingers on the mob permanently.
