@@ -155,7 +155,8 @@
 
 /area/rogue/outdoors/mountains/decap/minotaurfort
 	name = "Ancient Dwarven Forge"
-	loot_budget = LOOT_BUDGET_MINOTAUR_FORT
+	loot_budget = DWARVEN_FORGE_LOOSE_LOOT
+	dungeon_area = TRUE
 	icon_state = "decap"
 	droning_sound = 'sound/music/area/prospector.ogg'
 	droning_sound_dusk = null

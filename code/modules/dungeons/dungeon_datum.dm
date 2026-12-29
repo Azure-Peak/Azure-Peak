@@ -176,6 +176,12 @@
 		choices -= list(skip)
 	if(!length(choices))
 		return null
+	var/list/held = SSdungeons.count_holders(src)
+	for(var/occupation in choices)
+		var/repeats = 0
+		for(var/datum/dungeon_faction/side as anything in (islist(occupation) ? occupation : list(occupation)))
+			repeats = max(repeats, held[initial(side.family) || side])
+		choices[occupation] = max(round(choices[occupation] * 100 * DUNGEON_REPEAT_HOLDER_MULT ** repeats), 1)
 	return pickweight(choices)
 
 /datum/dungeon/proc/on_reoccupy_due()

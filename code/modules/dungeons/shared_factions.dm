@@ -103,6 +103,7 @@
 	)
 
 /datum/dungeon_faction/zizites
+	family = "zizites"
 	name = "Zizite cultists"
 	faction_id = QUEST_FACTION_ZIZITE_CULT
 	extra_boss_types = list(
@@ -291,6 +292,7 @@
 	)
 
 /datum/dungeon_faction/graggarites
+	family = "orcs"
 	name = "Graggarite cultists"
 	faction_id = QUEST_FACTION_GRAGGARITE_CULT
 	extra_boss_types = list(
@@ -369,6 +371,42 @@
 		/obj/item/rogueweapon/greataxe/steel/doublehead/artifact = 1,
 		/obj/item/rogueweapon/mace/goden/steel/artifact = 1,
 		/obj/item/rogueweapon/mace/maul/grand/artifact = 1,
+	)
+
+/datum/dungeon_faction/deserters
+	name = "deserters"
+	boss_types = list(
+		/mob/living/carbon/human/species/human/northern/wretch_disgraced_knight/deserter = 1,
+	)
+	extra_boss_types = list(
+		/mob/living/carbon/human/species/human/northern/outlaw_battlemaster/sword = 1,
+		/mob/living/carbon/human/species/human/northern/outlaw_battlemaster/mace = 1,
+		/mob/living/carbon/human/species/human/northern/outlaw_battlemaster/spear = 1,
+	)
+	boss_guard_types = list(
+		/mob/living/carbon/human/species/human/northern/deserter = 2,
+		/mob/living/carbon/human/species/human/northern/deserter/shieldman = 1,
+		/mob/living/carbon/human/species/human/northern/deserter/skirmisher = 1,
+	)
+	mook_types = list(
+		/mob/living/carbon/human/species/human/northern/militia/deserter/black = 1,
+	)
+	shield_types = list(
+		/mob/living/carbon/human/species/human/northern/deserter/shieldman = 1,
+	)
+	guard_types = list(
+		/mob/living/carbon/human/species/human/northern/deserter = 3,
+		/mob/living/carbon/human/species/human/northern/deserter/shieldman = 2,
+		/mob/living/carbon/human/species/human/northern/deserter/skirmisher = 2,
+	)
+	elite_types = list(
+		/mob/living/carbon/human/species/human/northern/deserter/knight = 1,
+	)
+	completion_pool = list(
+		/obj/item/rogueweapon/halberd/artifact = 1,
+		/obj/item/rogueweapon/sword/long/artifact = 1,
+		/obj/item/clothing/suit/roguetown/armor/plate/full/artifact = 1,
+		/obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/artifact = 1,
 	)
 
 /datum/dungeon_faction/highwaymen

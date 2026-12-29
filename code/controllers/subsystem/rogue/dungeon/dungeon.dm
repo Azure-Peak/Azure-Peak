@@ -92,10 +92,18 @@ SUBSYSTEM_DEF(dungeons)
 		var/datum/dungeon/dungeon = get_dungeon_at(mapped_mob)
 		dungeon?.claim_mapped_mob(mapped_mob)
 	record_fixtures()
-	for(var/datum/dungeon/dungeon as anything in dungeons)
+	for(var/datum/dungeon/dungeon as anything in shuffle(dungeons))
 		dungeon.setup()
 	roll_rumors()
 	return ..()
+
+/datum/controller/subsystem/dungeons/proc/count_holders(datum/dungeon/skip)
+	. = list()
+	for(var/datum/dungeon/dungeon as anything in dungeons)
+		if(dungeon == skip)
+			continue
+		for(var/datum/dungeon_faction/holder in list(dungeon.occupier, dungeon.occupier2))
+			.[holder.family || holder.type]++
 
 /datum/controller/subsystem/dungeons/proc/roll_rumors()
 	var/list/candidates = list()

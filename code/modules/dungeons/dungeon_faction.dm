@@ -1,5 +1,6 @@
 /datum/dungeon_faction
 	var/name
+	var/family
 	var/faction_id
 	var/faction_variant
 	var/datum/quest_faction/quest_faction

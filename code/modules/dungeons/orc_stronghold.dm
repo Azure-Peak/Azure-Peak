@@ -25,6 +25,7 @@
 	)
 
 /datum/dungeon_faction/orc_stronghold/orcs
+	family = "orcs"
 	name = "orcs"
 	faction_id = QUEST_FACTION_ORC
 	excluded_guard_types = list(

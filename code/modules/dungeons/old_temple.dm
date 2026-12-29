@@ -17,6 +17,7 @@
 	)
 
 /datum/dungeon_faction/old_temple/orcs
+	family = "orcs"
 	name = "orcs"
 	extra_boss_allowed = FALSE
 	faction_id = QUEST_FACTION_ORC

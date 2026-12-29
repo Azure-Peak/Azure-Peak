@@ -15,6 +15,7 @@ GLOBAL_LIST_INIT(gm_category_rules, list(
 
 	/mob/living/carbon/human/species/human/northern/highwayman = FACTION_BANDITS,
 	/mob/living/carbon/human/species/human/northern/bog_deserters = FACTION_BANDITS,
+	/mob/living/carbon/human/species/human/northern/deserter = FACTION_BANDITS,
 	/mob/living/carbon/human/species/human/northern/outlaw_tank = FACTION_BANDITS,
 	/mob/living/carbon/human/species/human/northern/outlaw_ranger = FACTION_BANDITS,
 	/mob/living/carbon/human/species/human/northern/outlaw_duelist = FACTION_BANDITS,
