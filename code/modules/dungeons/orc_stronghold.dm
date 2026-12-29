@@ -3,6 +3,7 @@
 	threat_region = THREAT_REGION_AZUREAN_COAST
 	area_types = list(/area/rogue/under/cave/orc_stronghold)
 	clear_value = ORC_STRONGHOLD_CLEAR_VALUE
+	artifact_rolls = ORC_STRONGHOLD_ARTIFACT_ROLLS
 	boss_guards = ORC_STRONGHOLD_BOSS_GUARDS
 	horde_boss_fight = TRUE
 	ghost_boss_guards = ORC_STRONGHOLD_GHOST_BOSS_GUARDS

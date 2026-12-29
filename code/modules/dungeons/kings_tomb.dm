@@ -4,6 +4,7 @@
 	mook_spot_budget = KINGS_TOMB_MOOK_SPOT_BUDGET
 	clear_value = KINGS_TOMB_CLEAR_VALUE_MIN
 	clear_value_max = KINGS_TOMB_CLEAR_VALUE_MAX
+	artifact_rolls = KINGS_TOMB_ARTIFACT_ROLLS
 	boss_guards = KINGS_TOMB_BOSS_GUARDS
 	stash_rooms = KINGS_TOMB_STASH_ROOMS
 	stash_room_loot = KINGS_TOMB_STASH_ROOM_LOOT

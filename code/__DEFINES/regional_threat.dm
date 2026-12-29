@@ -18,7 +18,7 @@
 #define THREAT_TRASH 8		// Fox, raccoon, bigrat, mire crawler, all goblins, ungeared ambush skeleton — trivial critters
 #define THREAT_LOW 10		// Wolf, bobcat, badger, honeyspider, supereasy skeleton
 #define THREAT_MODERATE 14	// Mossback, mole, easy/pirate skeleton, bog skeleton + archer, hobgoblin, militia deserter, deepone + spit
-#define THREAT_HIGH 20		// Highwayman + archer/crossbowman, orc footsoldier/archer, medium/archer/mediumspread skeleton, deepone arm, depth hound, mutated spider
+#define THREAT_HIGH 20		// Highwayman + archer/crossbowman, orc footsoldier/archer, medium/archer/mediumspread skeleton, deepone arm, depth hound, mutated spider, hell hound
 #define THREAT_TOUGH 25		// Searaider + archer, mount reaver, hardspread skeleton, drow raider
 #define THREAT_DANGEROUS 30	// Bog deserter, orc berserker/marauder, hard skeleton, troll, bog troll, drider, direbear
 #define THREAT_DANGEROUS_PLUS 35	// Doppelganger
