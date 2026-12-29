@@ -16244,10 +16244,6 @@
 "cOf" = (
 /turf/open/floor/rogue/rooftop/green/north,
 /area/rogue/outdoors/exposed/town/keep/unbuildable)
-"cOh" = (
-/obj/effect/landmark/dungeon_guard,
-/turf/open/floor/rogue/dirt/road,
-/area/rogue/indoors/shelter/mountains/decap/banditcamp)
 "cOj" = (
 /obj/machinery/light/rogue/firebowl/stump,
 /turf/open/floor/rogue/grassred,
@@ -104581,7 +104577,6 @@
 /area/rogue/indoors/inq)
 "rGM" = (
 /obj/structure/bed/rogue/shit,
-/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/wood,
 /area/rogue/indoors/shelter/mountains/decap/banditcamp)
 "rGT" = (
@@ -126484,7 +126479,6 @@
 "vsh" = (
 /obj/structure/bed/rogue/shit,
 /obj/effect/spawner/lootdrop/potion_stats,
-/obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/indoors/shelter/mountains/decap/banditcamp)
 "vsj" = (
@@ -494520,7 +494514,7 @@ oyp
 oyp
 pKT
 aAI
-cOh
+dqa
 vsh
 dzn
 iHb
