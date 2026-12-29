@@ -6,6 +6,8 @@
 	#define COMPONENT_TURF_DENY_MOVEMENT	(1<<1)
 #define COMSIG_TURF_ENTERED "turf_entered"
 #define COMSIG_TURF_EXITED "turf_exited"
+#define COMSIG_TURF_ATTACKED "turf_attacked"
+	#define COMPONENT_TURF_DENY_ATTACK (1<<0)
 
 ///from /datum/element/footstep/prepare_step(): (list/steps)
 #define COMSIG_TURF_PREPARE_STEP_SOUND "turf_prepare_step_sound"

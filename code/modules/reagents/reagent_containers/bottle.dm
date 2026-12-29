@@ -173,7 +173,7 @@ GLOBAL_LIST_INIT(wisdoms, world.file2list("strings/rt/wisdoms.txt"))
 	drinksounds = list('sound/items/drink_gen (2).ogg','sound/items/drink_gen (3).ogg')
 	fillsounds = list('sound/items/fillcup.ogg')
 	poursounds = list('sound/items/fillbottle.ogg')
-	gripped_intents = list(INTENT_POUR)
+	gripped_intents = list(INTENT_POURFAST)
 
 /obj/item/reagent_containers/glass/carafe/update_icon(dont_fill=FALSE)
 	if(!fill_icon_thresholds || dont_fill)

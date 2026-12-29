@@ -1,0 +1,4 @@
+author: "Linzolle"
+delete-after: True
+changes:
+  - bugfix: "hemophage vice no longer makes you hungry 5 times faster than normal"

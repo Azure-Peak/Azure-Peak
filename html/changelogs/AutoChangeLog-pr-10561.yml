@@ -1,5 +1,0 @@
-author: "WeNeedMorePhoron"
-delete-after: True
-changes:
-  - rscadd: "Implemented a 4 seconds do after for stealing from the Church's altar"
-  - rscadd: "Also fix up the red-handed alert to block you from running with feedback, and give you it if you steal from the altar.  It will also reveal you if you were stealthed"

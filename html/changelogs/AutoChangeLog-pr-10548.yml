@@ -1,4 +1,0 @@
-author: "WeNeedMorePhoron"
-delete-after: True
-changes:
-  - rscadd: "Added GOLDLEECH, a special leech all wretches starts with that allows them to press against a living person (with a meister account) to rob them of some deposit. It is time-gated and clamped to 25% of your balance or 100m maximum, whichever is lesser."

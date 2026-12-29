@@ -1,4 +1,0 @@
-author: "WeNeedMorePhoron"
-delete-after: True
-changes:
-  - rscadd: "Ported 4 PRs and deleted an unused z level to cut down initialization time by around 30 - 35% on dun world."

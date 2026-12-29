@@ -1,5 +1,0 @@
-author: "WeNeedMorePhoron"
-delete-after: True
-changes:
-  - bugfix: "Fixed NPC not switching intents"
-  - rscadd: "Swift intent has been readded to Skeletons."

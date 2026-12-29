@@ -64,30 +64,30 @@
 	cost = 2
 
 /datum/loadout_item/hankerchief
-	name = "Hankerchief"
+	name = "Handkerchief"
 	path = /obj/item/tablecloth/hankerchief
 	sort_category = "Misc"
 
 /datum/loadout_item/hankerchieffancy
-	name = "Hankerchief, Fancy"
+	name = "Handkerchief, Fancy"
 	path = /obj/item/tablecloth/hankerchief/fancy
 	sort_category = "Misc"
 	cost = 2
 
 /datum/loadout_item/hankerchiefpsy
-	name = "Hankerchief, Psydonic"
+	name = "Handkerchief, Psydonic"
 	path = /obj/item/tablecloth/hankerchief/psy
 	sort_category = "Misc"
 	cost = 2
 
 /datum/loadout_item/hankerchiefrosa
-	name = "Hankerchief, Rosa"
+	name = "Handkerchief, Rosa"
 	path = /obj/item/tablecloth/hankerchief/rosa
 	sort_category = "Misc"
 	cost = 2
 
 /datum/loadout_item/hankerchiefazurosa
-	name = "Hankerchief, Azurosa"
+	name = "Handkerchief, Azurosa"
 	path = /obj/item/tablecloth/hankerchief/azurosa
 	sort_category = "Misc"
 	cost = 2
