@@ -112,6 +112,8 @@
 	features.add_questions(questions, defaults, validators, descriptions)
 	features.apply(H, ask_class_choices(H, questions, defaults, validators, descriptions))
 
+	H.voice_pitch = 1 //default
+
 /datum/class_choice/ancient_spellblade_helm
 	name = "Helm"
 	slot = "head"
