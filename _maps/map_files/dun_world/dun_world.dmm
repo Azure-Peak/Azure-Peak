@@ -81281,6 +81281,12 @@
 /obj/structure/fluff/railing/border,
 /turf/open/floor/rogue/ruinedwood,
 /area/rogue/indoors/town)
+"nOX" = (
+/obj/structure/lever/dungeon/boss/wall{
+	pixel_y = 32
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/outdoors/mountains/decap/minotaurfort)
 "nOY" = (
 /obj/item/natural/rock/salt,
 /turf/open/floor/rogue/concrete/bronze,
@@ -136726,10 +136732,7 @@
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/outdoors/woods/north)
 "xgv" = (
-/obj/structure/mineral_door/wood/donjon/stone{
-	locked = 1
-	},
-/obj/effect/spawner/trap,
+/obj/structure/bars/passage/steel/boss,
 /turf/open/floor/rogue/cobblerock,
 /area/rogue/outdoors/mountains/decap/minotaurfort)
 "xgw" = (
@@ -420558,7 +420561,7 @@ aZj
 nli
 qSF
 lwf
-nli
+nOX
 nli
 nli
 kRq
