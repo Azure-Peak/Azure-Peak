@@ -1,9 +1,6 @@
 /datum/dungeon/bandit_fortress
 	name = "Bandit Fortress"
 	area_types = list(/area/rogue/under/cave/bandit_fortress)
-	guard_spot_budget = BANDIT_FORTRESS_GUARD_SPOT_BUDGET
-	mook_spot_budget = BANDIT_FORTRESS_MOOK_SPOT_BUDGET
-	elite_spot_budget = BANDIT_FORTRESS_ELITE_SPOT_BUDGET
 	clear_value = BANDIT_FORTRESS_CLEAR_VALUE_MIN
 	clear_value_max = BANDIT_FORTRESS_CLEAR_VALUE_MAX
 	boss_guards = BANDIT_FORTRESS_BOSS_GUARDS

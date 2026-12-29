@@ -973,6 +973,7 @@
 /turf/open/floor/rogue/dirt,
 /area/rogue/under/cave/bandit_fortress)
 "dv" = (
+/obj/effect/landmark/dungeon_guard/elite,
 /obj/effect/decal/cleanable/blood,
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/under/cave/bandit_fortress)
@@ -1298,6 +1299,38 @@
 /obj/structure/bars/passage/steel/boss,
 /turf/open/floor/rogue/ruinedwood,
 /area/rogue/under/cave/bandit_fortress)
+"he" = (
+/obj/effect/landmark/dungeon_guard/ranged,
+/turf/open/floor/rogue/grasscold,
+/area/rogue/under/cave/bandit_fortress)
+"hq" = (
+/obj/effect/landmark/dungeon_guard,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/bandit_fortress)
+"nT" = (
+/obj/effect/landmark/dungeon_guard,
+/turf/open/floor/rogue/grasscold,
+/area/rogue/under/cave/bandit_fortress)
+"pN" = (
+/obj/effect/landmark/dungeon_guard/mook,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/bandit_fortress)
+"Ba" = (
+/obj/effect/landmark/dungeon_guard/mook,
+/turf/open/floor/rogue/snow,
+/area/rogue/under/cave/bandit_fortress)
+"DI" = (
+/obj/effect/landmark/dungeon_guard/mook,
+/turf/open/floor/rogue/snowpatchy,
+/area/rogue/under/cave/bandit_fortress)
+"Mt" = (
+/obj/effect/landmark/dungeon_guard/elite,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/bandit_fortress)
+"SG" = (
+/obj/effect/landmark/dungeon_guard/elite,
+/turf/open/floor/rogue/snowpatchy,
+/area/rogue/under/cave/bandit_fortress)
 
 (1,1,1) = {"
 aa
@@ -1460,7 +1493,7 @@ aj
 aj
 ag
 ak
-ak
+pN
 ak
 al
 ak
@@ -1751,7 +1784,7 @@ ae
 ae
 af
 ae
-ak
+hq
 at
 at
 ae
@@ -1855,7 +1888,7 @@ ae
 ae
 aw
 ay
-aw
+Ba
 az
 aa
 aa
@@ -1928,7 +1961,7 @@ aa
 ax
 ax
 ax
-ax
+eo
 ax
 ax
 ax
@@ -1947,7 +1980,7 @@ ak
 ax
 ax
 ax
-ax
+eo
 ax
 ax
 ax
@@ -2052,7 +2085,7 @@ ax
 ax
 ax
 af
-ak
+hq
 ak
 av
 av
@@ -2430,7 +2463,7 @@ ax
 ac
 bI
 ax
-at
+SG
 ae
 ae
 ae
@@ -2578,7 +2611,7 @@ ax
 ax
 ae
 ax
-ax
+eo
 ax
 cg
 ac
@@ -2792,7 +2825,7 @@ aa
 aw
 aw
 aw
-aw
+eA
 ae
 aM
 bd
@@ -2809,7 +2842,7 @@ ae
 cJ
 ae
 ae
-ae
+nT
 aw
 aw
 ak
@@ -2896,7 +2929,7 @@ ae
 aM
 ae
 ae
-ae
+eq
 cL
 ae
 ae
@@ -3083,7 +3116,7 @@ aw
 ak
 ak
 aN
-ae
+eq
 ae
 aw
 ac
@@ -3108,7 +3141,7 @@ ax
 ax
 ax
 ac
-ak
+hq
 ax
 cO
 ax
@@ -3143,7 +3176,7 @@ db
 ae
 ae
 dc
-ax
+eo
 dd
 cY
 ae
@@ -3198,7 +3231,7 @@ ae
 ae
 at
 ae
-ae
+eq
 ak
 ax
 ax
@@ -3292,7 +3325,7 @@ cY
 cY
 ae
 ae
-at
+SG
 at
 at
 ak
@@ -3519,7 +3552,7 @@ aw
 aN
 aM
 cY
-ax
+Mt
 dh
 cY
 ae
@@ -3659,7 +3692,7 @@ dx
 de
 de
 de
-aw
+eA
 aw
 aw
 aw
@@ -3758,7 +3791,7 @@ de
 de
 de
 aw
-aw
+Ba
 aw
 aw
 aw
@@ -3784,7 +3817,7 @@ as
 ak
 ar
 ae
-ae
+eq
 ab
 aa
 aa
@@ -4012,7 +4045,7 @@ aw
 aw
 dO
 ae
-ae
+nT
 aw
 ae
 ae
@@ -4158,7 +4191,7 @@ aw
 aw
 ae
 ae
-at
+DI
 dR
 dr
 ae
@@ -4248,7 +4281,7 @@ dx
 de
 de
 de
-aw
+Ba
 aw
 aw
 aw
@@ -4265,7 +4298,7 @@ ax
 ae
 aw
 aw
-aw
+Ba
 dQ
 aa
 aa
@@ -4306,7 +4339,7 @@ aw
 aw
 aw
 ae
-ae
+he
 ae
 ax
 ax
