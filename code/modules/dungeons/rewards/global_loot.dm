@@ -32,7 +32,11 @@ GLOBAL_LIST_INIT(dungeon_global_utilities, list(
 	/obj/item/storage/backpack/rogue/satchel/artifact = 1,
 	/obj/item/storage/backpack/rogue/satchel/beltpack/artifact = 1,
 	/obj/item/clothing/cloak/wickercloak/artifact = 1,
-	/obj/item/clothing/ring/red_ring = 1,
+	/obj/item/clothing/ring/glow/red = 1,
+	/obj/item/clothing/ring/glow/blue = 1,
+	/obj/item/clothing/ring/glow/green = 1,
+	/obj/item/clothing/ring/glow/psy = 1,
+	/datum/dungeon_loot_batch/ringing_stones = 1,
 	/datum/dungeon_loot_batch/tinctures = 1,
 	/datum/dungeon_loot_batch/dendor_tinctures = 1,
 ))
@@ -243,6 +247,14 @@ GLOBAL_LIST_INIT(dungeon_bonus_loot, list(
 		/obj/item/clothing/ring/statrontz = 20,
 		/obj/item/clothing/ring/dragon_ring = 10,
 	)
+
+/datum/dungeon_loot_batch/ringing_stones
+	loot = list(/obj/item/clothing/ring/ringing_stone = 1)
+
+/datum/dungeon_loot_batch/ringing_stones/prepare_loot(obj/item/clothing/ring/ringing_stone/spawned)
+	var/obj/item/clothing/ring/ringing_stone/second = new(spawned.loc)
+	spawned.paired_with = second
+	second.paired_with = spawned
 
 /datum/dungeon_loot_batch/decablessed
 	avoids_dropped_loot = TRUE

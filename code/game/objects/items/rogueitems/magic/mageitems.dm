@@ -364,9 +364,18 @@
 	other.color = "#d8aeff"
 
 /obj/item/natural/stone/sending/attack_self(mob/user)
-	var/input_text = input(user, "Enter your message:", "Message")
-	if(input_text)
-		paired_with?.say(input_text)
+	speak_through_stone(user, src, paired_with)
+
+/proc/speak_through_stone(mob/living/user, obj/item/stone, obj/item/paired_stone)
+	var/message = stripped_input(user, "Enter your message:", "Message")
+	if(!message || QDELETED(stone) || stone.loc != user || user.stat)
+		return
+	if(!user.can_speak_vocal(message))
+		to_chat(user, span_warning("I can't speak!"))
+		return
+	user.say(message, sanitize = FALSE)
+	if(!QDELETED(paired_stone))
+		paired_stone.say(message)
 
 /obj/item/clothing/neck/roguetown/collar/leather/nomagic
 	name = "mana-binding collar"

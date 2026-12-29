@@ -666,35 +666,91 @@
 	. = ..()
 	AddComponent(/datum/component/artifact)
 
-/obj/item/clothing/ring/red_ring
-	name = "red ring"
-	desc = "This peculiar artifact makes its bearer bear a very red glow around them, illuminating their surroundings with a red light. It is useful at night. And it has absolutely no disastrous consequences. As we all know, in a realistic world, certain people would not be illuminated with say, a red glow to indicate that they're someone to kill in a contract."
-	icon_state = "g_ring_ruby"
+/obj/item/clothing/ring/glow
 	sellprice = ARTIFACT_SELLPRICE
-	artifact_glow = ARTIFACT_GLOW_RED
+	var/glow_color
 	var/active_item = FALSE
-	var/obj/effect/dummy/lighting_obj/moblight/red_light
+	var/obj/effect/dummy/lighting_obj/moblight/glow_light
 
-/obj/item/clothing/ring/red_ring/ComponentInitialize()
+/obj/item/clothing/ring/glow/ComponentInitialize()
 	. = ..()
 	AddComponent(/datum/component/artifact)
 
-/obj/item/clothing/ring/red_ring/Destroy()
-	QDEL_NULL(red_light)
+/obj/item/clothing/ring/glow/Destroy()
+	QDEL_NULL(glow_light)
 	return ..()
 
-/obj/item/clothing/ring/red_ring/equipped(mob/living/user, slot)
+/obj/item/clothing/ring/glow/equipped(mob/living/user, slot)
 	. = ..()
 	if(active_item || (slot != SLOT_RING && slot != SLOT_GLOVES))
 		return
 	active_item = TRUE
-	user.add_filter("red_ring_outline", 2, list("type" = "outline", "color" = RED_RING_COLOR, "size" = 0.5))
-	red_light = user.mob_light(RED_RING_COLOR, RED_RING_LIGHT_RANGE, RED_RING_LIGHT_POWER)
+	user.add_filter("glow_ring_outline", 2, list("type" = "outline", "color" = glow_color, "size" = 0.5))
+	glow_light = user.mob_light(glow_color, GLOW_RING_LIGHT_RANGE, GLOW_RING_LIGHT_POWER)
 
-/obj/item/clothing/ring/red_ring/dropped(mob/living/user)
+/obj/item/clothing/ring/glow/dropped(mob/living/user)
 	. = ..()
 	if(!active_item)
 		return
 	active_item = FALSE
-	user.remove_filter("red_ring_outline")
-	QDEL_NULL(red_light)
+	user.remove_filter("glow_ring_outline")
+	QDEL_NULL(glow_light)
+
+/obj/item/clothing/ring/glow/red
+	name = "red ring"
+	desc = "This peculiar artifact makes its bearer bear a very red glow around them, illuminating their surroundings with a red light. It is useful at night. And it has absolutely no disastrous consequences. As we all know, in a realistic world, certain people would not be illuminated with say, a red glow to indicate that they're someone to kill in a contract."
+	icon_state = "g_ring_ruby"
+	artifact_glow = ARTIFACT_GLOW_RED
+	glow_color = GLOW_RING_RED
+
+/obj/item/clothing/ring/glow/blue
+	name = "blue ring"
+	desc = "This peculiar artifact makes its bearer bear a very blue glow around them, illuminating their surroundings with a blue light. It is useful at night. And it has absolutely no disastrous consequences. As we all know, in a realistic world, certain people would not be illuminated with say, a blue glow to indicate that they're someone on the Duchy's side in a contract."
+	icon_state = "g_ring_sapphire"
+	artifact_glow = ARTIFACT_GLOW_BLUE
+	glow_color = GLOW_RING_BLUE
+
+/obj/item/clothing/ring/glow/green
+	name = "green ring"
+	desc = "If it glows green it has to be an elf."
+	icon_state = "g_ring_emerald"
+	artifact_glow = ARTIFACT_GLOW_GREEN
+	glow_color = GLOW_RING_GREEN
+
+/obj/item/clothing/ring/glow/psy
+	name = "psyring"
+	desc = "This ring fills you with the light of ENDURING."
+	icon_state = "psysignet"
+	artifact_glow = ARTIFACT_GLOW_SILVER
+	glow_color = GLOW_RING_PSY
+
+/obj/item/clothing/ring/ringing_stone
+	name = "ringing stone"
+	desc = "Someone had the genius idea of stapling a sending stone to a gold ring and thus created a two wae communication device. It is unknown why no one else has replicated this experiment."
+	icon = 'icons/roguetown/clothing/ringing_stone.dmi'
+	icon_state = "ring_g"
+	sellprice = RINGING_STONE_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_PURPLE
+	var/obj/item/clothing/ring/ringing_stone/paired_with
+
+/obj/item/clothing/ring/ringing_stone/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/artifact)
+
+/obj/item/clothing/ring/ringing_stone/Destroy()
+	if(paired_with)
+		paired_with.paired_with = null
+		paired_with = null
+	return ..()
+
+/obj/item/clothing/ring/ringing_stone/get_mechanics_examine(mob/user)
+	. = ..()
+	. += span_info("Right click while worn, or use in hand, to speak through its paired stone. Everyone nearby can hear it at both ends.")
+
+/obj/item/clothing/ring/ringing_stone/attack_self(mob/user)
+	speak_through_stone(user, src, paired_with)
+
+/obj/item/clothing/ring/ringing_stone/attack_right(mob/user)
+	if(loc != user)
+		return ..()
+	speak_through_stone(user, src, paired_with)
