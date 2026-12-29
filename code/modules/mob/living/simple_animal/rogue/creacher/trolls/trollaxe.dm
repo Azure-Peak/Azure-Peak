@@ -15,6 +15,7 @@
 	head_butcher = /obj/item/natural/head/troll/axe
 	health = CAVETROLL_HEALTH // More health compared to normal troll
 	maxHealth = CAVETROLL_HEALTH
+	regen_rate = 0.01
 	melee_damage_lower = 55 // More damage compared to the normal troll
 	melee_damage_upper = 70
 	base_intents = list(/datum/intent/simple/troll_axe, /datum/intent/simple/troll_axe/chop, /datum/intent/simple/troll_axe/heavy, /datum/intent/simple/troll_stomp)
@@ -24,7 +25,7 @@
 
 /mob/living/simple_animal/hostile/retaliate/rogue/troll/axe/Initialize(mapload)
 	. = ..()
-	var/datum/action/cooldown/spell/telegraphed_strike/mob_ability/minotaur_sweep/axe/swipe = new(src)
+	var/datum/action/cooldown/spell/telegraphed_strike/mob_ability/minotaur_sweep/axe/troll/swipe = new(src)
 	swipe.Grant(src)
 
 /mob/living/simple_animal/hostile/retaliate/rogue/troll/axe/notorious
@@ -58,6 +59,7 @@
 	damfactor = 1.15
 	swingdelay = 0.8 SECONDS
 	swingdelay_type = SWINGDELAY_PENALTY
+	ai_reuse_cooldown = 4 SECONDS
 
 /datum/intent/simple/troll_axe/heavy
 	name = "hack"
@@ -66,7 +68,7 @@
 	animname = "chop"
 	hitsound = "genchop"
 	blade_class = BCLASS_CHOP
-	penfactor = PEN_BSTEEL
+	penfactor = PEN_HEAVY
 	damfactor = 1.25
 	swingdelay = 1.3 SECONDS
 	swingdelay_type = SWINGDELAY_CANCEL

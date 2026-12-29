@@ -124,7 +124,7 @@
 		if(istype(option.cleave, /datum/cleave_pattern/frontal_arc))
 			if(swipe_catches_more(option, target))
 				return option
-		else if(blocked && intent_gets_through(option, victim))
+		else if(blocked && intent_gets_through(option, victim) && option.ai_ready())
 			piercing += option
 		else if(blocked && !crushing && option.item_d_type == "blunt" && basic.item_d_type != "blunt" && option.ai_ready())
 			crushing = option

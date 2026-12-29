@@ -12,6 +12,7 @@
 
 	faction = list(FACTION_TROLLS)
 	threat_point = THREAT_DANGEROUS
+	combat_skill = SKILL_LEVEL_JOURNEYMAN
 	ambush_faction = "trolls"
 	blood_toll_bucket = STATS_KILLED_TROLLMINOTAUR
 	footstep_type = FOOTSTEP_MOB_HEAVY
