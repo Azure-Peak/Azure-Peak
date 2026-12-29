@@ -577,8 +577,6 @@
 		user.change_stat(STATKEY_CON, 1)
 		user.change_stat(STATKEY_WIL, 1)
 		user.change_stat(STATKEY_STR, 1)
-		ADD_TRAIT(user, TRAIT_STRENGTH_UNCAPPED, TRAIT_GENERIC)
-		ADD_TRAIT(user, TRAIT_INFINITE_STAMINA, TRAIT_GENERIC)
 	return
 
 /obj/item/clothing/ring/statdorpel/dropped(mob/living/user)
@@ -592,8 +590,6 @@
 		user.change_stat(STATKEY_CON, -1)
 		user.change_stat(STATKEY_WIL, -1)
 		user.change_stat(STATKEY_STR, -1)
-		REMOVE_TRAIT(user, TRAIT_STRENGTH_UNCAPPED, TRAIT_GENERIC)
-		REMOVE_TRAIT(user, TRAIT_INFINITE_STAMINA, TRAIT_GENERIC)
 		active_item = FALSE
 	return
 
