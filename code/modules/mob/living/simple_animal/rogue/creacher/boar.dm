@@ -47,6 +47,7 @@
 	head_butcher = /obj/item/natural/head/boar
 	faction = list(FACTION_BOARS)
 	threat_point = THREAT_ELITE
+	natural_wdef = SIMPLEMOB_NATURAL_WDEF_STRONG
 	ambush_faction = "wildlife"
 	mob_biotypes = MOB_ORGANIC|MOB_BEAST
 	health = BOAR_HEALTH

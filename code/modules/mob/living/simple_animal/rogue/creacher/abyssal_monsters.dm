@@ -34,6 +34,7 @@
 /mob/living/simple_animal/hostile/rogue/dreamfiend/major
 	mob_size = MOB_SIZE_LARGE
 	threat_point = THREAT_ELITE
+	natural_wdef = SIMPLEMOB_NATURAL_WDEF_STRONG
 	icon = 'icons/mob/abyssal_medium.dmi'
 	name = "major dream fiend"
 	pixel_x = -4

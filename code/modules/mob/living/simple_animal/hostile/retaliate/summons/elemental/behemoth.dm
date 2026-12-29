@@ -25,6 +25,7 @@
 	health = 800
 	maxHealth = 800
 	threat_point = THREAT_ELITE_PLUS
+	natural_wdef = SIMPLEMOB_NATURAL_WDEF_STRONG
 	melee_damage_lower = 55
 	melee_damage_upper = 80
 	environment_smash = ENVIRONMENT_SMASH_STRUCTURES

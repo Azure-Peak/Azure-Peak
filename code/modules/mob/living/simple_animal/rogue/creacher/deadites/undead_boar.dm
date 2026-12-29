@@ -59,6 +59,7 @@
 	blood_toll_bucket = STATS_KILLED_DEADITES
 	faction = list(FACTION_ZOMBIE)
 	threat_point = THREAT_ELITE
+	natural_wdef = SIMPLEMOB_NATURAL_WDEF_STRONG
 	health = TERRORHOG_HEALTH
 	maxHealth = TERRORHOG_HEALTH
 	STASTR = 14
