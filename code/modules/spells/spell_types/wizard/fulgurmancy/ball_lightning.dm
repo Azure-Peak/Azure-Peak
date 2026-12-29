@@ -83,6 +83,7 @@
 	var/linger_interval = 0.5 SECONDS
 	var/linger_radius = 2
 	var/lingering = FALSE
+	var/rebounded = FALSE
 	var/zap_ready_at = 0
 	var/list/field
 	var/list/field_marks
@@ -121,7 +122,7 @@
 /obj/projectile/magic/ball_lightning/proc/begin_linger()
 	if(lingering)
 		return TRUE
-	if(!get_turf(src))
+	if(rebounded || !get_turf(src))
 		return FALSE
 	lingering = TRUE
 	paused = TRUE
@@ -175,6 +176,7 @@
 		return
 	temporary_unstoppable_movement = FALSE
 	expose_caster_on_deflect = !was_lingering
+	rebounded = TRUE
 	end_linger()
 	paused = FALSE
 	last_projectile_move = world.time
