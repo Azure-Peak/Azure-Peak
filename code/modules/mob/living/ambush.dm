@@ -117,7 +117,7 @@ GLOBAL_LIST_INIT(melee_combat_skills, list( \
 
 /mob/living/proc/consider_ambush(always = FALSE, ignore_cooldown = FALSE, min_dist = 1, max_dist = 9, silent = FALSE, budget_multiplier_floor = 0)
 	var/area/AR = get_area(src)
-	if(!AR)
+	if(!AR || AR.dungeon)
 		return FALSE
 
 	var/datum/threat_region/TR = null
