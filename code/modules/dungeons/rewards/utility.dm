@@ -665,3 +665,36 @@
 /obj/item/grapplinghook/artifact/ComponentInitialize()
 	. = ..()
 	AddComponent(/datum/component/artifact)
+
+/obj/item/clothing/ring/red_ring
+	name = "red ring"
+	desc = "This peculiar artifact makes its bearer bear a very red glow around them, illuminating their surroundings with a red light. It is useful at night. And it has absolutely no disastrous consequences. As we all know, in a realistic world, certain people would not be illuminated with say, a red glow to indicate that they're someone to kill in a contract."
+	icon_state = "g_ring_ruby"
+	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_RED
+	var/active_item = FALSE
+	var/obj/effect/dummy/lighting_obj/moblight/red_light
+
+/obj/item/clothing/ring/red_ring/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/artifact)
+
+/obj/item/clothing/ring/red_ring/Destroy()
+	QDEL_NULL(red_light)
+	return ..()
+
+/obj/item/clothing/ring/red_ring/equipped(mob/living/user, slot)
+	. = ..()
+	if(active_item || (slot != SLOT_RING && slot != SLOT_GLOVES))
+		return
+	active_item = TRUE
+	user.add_filter("red_ring_outline", 2, list("type" = "outline", "color" = RED_RING_COLOR, "size" = 0.5))
+	red_light = user.mob_light(RED_RING_COLOR, RED_RING_LIGHT_RANGE, RED_RING_LIGHT_POWER)
+
+/obj/item/clothing/ring/red_ring/dropped(mob/living/user)
+	. = ..()
+	if(!active_item)
+		return
+	active_item = FALSE
+	user.remove_filter("red_ring_outline")
+	QDEL_NULL(red_light)
