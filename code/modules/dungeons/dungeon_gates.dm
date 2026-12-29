@@ -136,7 +136,7 @@
 /// A lever room is a room with a lever that gates the boss fight, and usually comes with extra guards and loot. This is that lever.
 /obj/structure/lever/dungeon/lock
 	name = "lesser lever"
-	desc = "It frees a greater lever elsewhere."
+	desc = "It likely frees a greater blocker elsewhere."
 	locks_boss_fight = TRUE
 	outline_color = DUNGEON_LOCK_LEVER_OUTLINE_COLOR
 

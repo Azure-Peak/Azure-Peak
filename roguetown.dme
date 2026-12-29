@@ -2126,7 +2126,6 @@
 #include "code\modules\dungeons\gethsmane.dm"
 #include "code\modules\dungeons\goblin_fort.dm"
 #include "code\modules\dungeons\gundu_zirak.dm"
-#include "code\modules\dungeons\infernal_workshop.dm"
 #include "code\modules\dungeons\kings_tomb.dm"
 #include "code\modules\dungeons\manor.dm"
 #include "code\modules\dungeons\necran_labyrinth.dm"

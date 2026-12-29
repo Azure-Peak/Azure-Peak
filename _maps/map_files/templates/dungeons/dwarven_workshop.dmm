@@ -1542,16 +1542,8 @@
 /obj/effect/spawner/lootdrop/valuable_jewelry_spawner,
 /turf/open/floor/rogue/concrete/bronze,
 /area/rogue/under/cave/dwarven_workshop)
-"eL" = (
-/obj/effect/particle_effect/smoke{
-	lifetime = 14400
-	},
-/turf/open/floor/rogue/volcanic,
-/area/rogue/under/cave/dwarven_workshop)
 "eM" = (
-/obj/effect/oneway/dungeon_fog{
-	dir = 1
-	},
+/obj/effect/dungeon_fight_trigger,
 /obj/effect/decal/edge{
 	color = "#3f3f3f";
 	dir = 8
@@ -1601,9 +1593,7 @@
 /turf/open/floor/rogue/concrete/bronze,
 /area/rogue/under/cave/dwarven_workshop)
 "eS" = (
-/obj/effect/oneway/dungeon_fog{
-	dir = 1
-	},
+/obj/effect/dungeon_fight_trigger,
 /turf/open/floor/rogue/blocks/stonered/tiny,
 /area/rogue/under/cave/dwarven_workshop)
 "eT" = (
@@ -1636,9 +1626,7 @@
 /turf/open/floor/rogue/blocks/stonered/tiny,
 /area/rogue/under/cave/dwarven_workshop)
 "eW" = (
-/obj/effect/oneway/dungeon_fog{
-	dir = 1
-	},
+/obj/effect/dungeon_fight_trigger,
 /obj/effect/decal/edge{
 	color = "#3f3f3f";
 	dir = 4
@@ -4691,7 +4679,7 @@ eN
 eM
 eD
 eD
-eL
+bl
 ab
 bl
 eD
@@ -4739,7 +4727,7 @@ eN
 eS
 ah
 ah
-eL
+bl
 ab
 bl
 bl
@@ -4787,7 +4775,7 @@ eN
 eW
 eV
 bl
-eL
+bl
 ab
 bl
 bl

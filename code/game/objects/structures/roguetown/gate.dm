@@ -183,7 +183,13 @@ GLOBAL_LIST_EMPTY(biggates)
 	. = ..()
 	if(starts_boss_fight)
 		SSdungeons.boss_winches += src
+		add_filter(DUNGEON_LEVER_OUTLINE, 1, list("type" = "outline", "color" = DUNGEON_BOSS_LEVER_OUTLINE_COLOR, "size" = 1))
 	return INITIALIZE_HINT_LATELOAD
+
+/obj/structure/winch/examine(mob/user)
+	. = ..()
+	if(starts_boss_fight && dungeon?.is_boss_locked())
+		. += span_warning("It won't move. [dungeon.get_lock_hint(src)]")
 
 /obj/structure/winch/Destroy()
 	if(attached_gate)

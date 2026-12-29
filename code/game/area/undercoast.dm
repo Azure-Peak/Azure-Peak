@@ -150,17 +150,6 @@
 	ceiling_protected = TRUE
 	dungeon_area = TRUE
 
-/area/rogue/under/cave/infernal_workshop
-	name = "Infernal Workshop"
-	loot_budget = INFERNAL_WORKSHOP_LOOSE_LOOT
-	icon_state = "under"
-	first_time_text = "INFERNAL WORKSHOP"
-	droning_sound = 'sound/music/area/dungeon2.ogg'
-	droning_sound_dusk = null
-	droning_sound_night = null
-	ceiling_protected = TRUE
-	dungeon_area = TRUE
-
 /area/rogue/under/cave/underground_goblin_camp
 	name = "Underground Goblin Encampment"
 	loot_budget = UNDERGROUND_GOBLIN_CAMP_LOOSE_LOOT
