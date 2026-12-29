@@ -998,3 +998,27 @@
       armor due to the wrong flags.
   - balance: Profane shard actually does damage with armor now instead of entirely
       ignoring you for it. As was likely intended.
+2026-12-29:
+  Quinalion:
+  - rscadd: Four new tiefling tails (Curled / Straight / Pointer / Crooked), also
+      available to revenants and goblins.
+  - rscadd: 'New tiefling skin tone: Saphyra.'
+  - image: Added sprites for the new tails, made by Blumengama.
+  SpartanBobby:
+  - rscadd: Updated SpartanBobby donor item
+  Stutternov:
+  - rscdel: Removed ability to hang werewolves and gnolls.
+  - bugfix: Dwarfs, Kobolds, and Goblins now properly pixel-shift up to rope when
+      hanged.
+  - rscadd: Unique gallows interaction when hanging mobs with crit-weakness or easy
+      dismember.
+  - bugfix: On map Dunworld, fixed the improperly pixel-shifted gallows to properly
+      hang the mob visually.
+  borneblood:
+  - spellcheck: Hankerchief -> Handkerchief, strings only.
+  mumblemancer:
+  - bugfix: corks now prevent pouring, filling, splashing, ETC.
+  - qol: two-handing buckets, pots, ETC, now has "fast pour" intent, which feeds into
+      containers at 1.5x the rate. fill up barrels and stuff with 1.5x the ease!
+  voidwytch:
+  - bugfix: Martyr Ult Activation
