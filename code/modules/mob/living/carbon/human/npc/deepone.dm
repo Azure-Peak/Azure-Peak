@@ -65,7 +65,8 @@
 	ambushable = FALSE
 	base_intents = list(INTENT_HELP, INTENT_DISARM, INTENT_GRAB, /datum/intent/unarmed/claw)
 	a_intent = INTENT_HELP
-	d_intent = INTENT_DODGE
+	setparrytime = 30
+	d_intent = INTENT_PARRY
 	possible_mmb_intents = list(INTENT_SPECIAL, INTENT_JUMP, INTENT_KICK, INTENT_BITE)
 	threat_point = THREAT_MODERATE
 	ambush_faction = "deepones"
@@ -114,6 +115,8 @@
 	faction |= FACTION_DEEPONE
 	if(!skin_armor)
 		skin_armor = new skin_type(src)
+		if(threat_point < THREAT_DEADLY)
+			skin_armor.weaken_as_npc_chest_layer(NPC_CHEST_ARMOR_INTEGRITY_MULT)
 	var/obj/item/organ/eyes/eyes = getorganslot(ORGAN_SLOT_EYES)
 	if(eyes)
 		eyes.Remove(src, TRUE)

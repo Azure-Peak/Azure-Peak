@@ -6,10 +6,10 @@
 	category = FACTION_DEEPONE
 	faction_tag = "deepones"
 	threat_point = THREAT_MODERATE
-	statpack = /datum/npc_statpack/line/t2
+	statpack = /datum/npc_statpack/line/t1
 	tactics = NPC_TACTICS_BASIC
-	melee = SKILL_LEVEL_JOURNEYMAN
-	brawl = SKILL_LEVEL_JOURNEYMAN
+	melee = SKILL_LEVEL_APPRENTICE
+	brawl = SKILL_LEVEL_APPRENTICE
 	magic = SKILL_LEVEL_JOURNEYMAN
 	survival = SKILL_LEVEL_EXPERT
 	traits = list(
@@ -24,9 +24,10 @@
 	)
 	loadouts = list(
 		list(
-			/datum/npc_loadout/weapon/deepone_spear = 50,
-			/datum/npc_loadout/weapon/deepone_trident = 20,
-			NPC_NOTHING = 30,
+			/datum/npc_loadout/weapon/deepone_spear = 25,
+			/datum/npc_loadout/weapon/deepone_trident = 10,
+			/datum/npc_loadout/weapon/deepone_club = 30,
+			NPC_NOTHING = 35,
 		),
 	)
 
@@ -34,11 +35,12 @@
 	threat_point = THREAT_HIGH
 	statpack = /datum/npc_statpack/heavy/t2
 	tactics = NPC_TACTICS_TRAINED
+	melee = SKILL_LEVEL_JOURNEYMAN
 	brawl = SKILL_LEVEL_EXPERT
 	loadouts = list(/datum/npc_loadout/kit/deepone_brawler)
 
 /datum/npc_archetype/deepone/spit
-	statpack = /datum/npc_statpack/marksman/t2
+	statpack = /datum/npc_statpack/marksman/t1
 	loadouts = list(/datum/npc_loadout/kit/deepone_spitter)
 	ai_controller = /datum/ai_controller/human_npc/caster
 
@@ -47,6 +49,8 @@
 	job = "Deep One Devout"
 	threat_point = THREAT_MODERATE + THREAT_CASTER_PREMIUM
 	statpack = /datum/npc_statpack/caster/t2
+	melee = SKILL_LEVEL_JOURNEYMAN
+	brawl = SKILL_LEVEL_JOURNEYMAN
 	loadouts = list(/datum/npc_loadout/kit/deepone_devout)
 	ai_controller = /datum/ai_controller/human_npc/caster
 
@@ -65,6 +69,9 @@
 
 /datum/npc_loadout/weapon/deepone_trident
 	r_hand = /obj/item/rogueweapon/spear/trident
+
+/datum/npc_loadout/weapon/deepone_club
+	r_hand = /obj/item/rogueweapon/mace/woodclub
 
 /datum/npc_loadout/kit/deepone_brawler
 	traits = list(TRAIT_CIVILIZEDBARBARIAN)
