@@ -59,7 +59,7 @@
 
 /datum/reagent/blood/on_mob_life(mob/living/carbon/H)
 	..()
-	if(HAS_TRAIT(H, TRAIT_NASTY_EATER) || HAS_TRAIT(H, TRAIT_WILD_EATER) || HAS_TRAIT(H, TRAIT_NOHUNGER) || HAS_TRAIT(H, TRAIT_IRONMAN))
+	if(HAS_TRAIT(H, TRAIT_NASTY_EATER) || HAS_TRAIT(H, TRAIT_WILD_EATER) || HAS_TRAIT(H, TRAIT_NOHUNGER) || HAS_TRAIT(H, TRAIT_IRONMAN) || HAS_TRAIT(H, TRAIT_SANGUIVORE))
 		if(ishuman(H))
 			var/mob/living/carbon/human/Hu = H
 			Hu.adjust_hydration(8)
@@ -72,8 +72,6 @@
 			if(Hu.blood_volume < BLOOD_VOLUME_NORMAL)
 				Hu.blood_volume = min(Hu.blood_volume+5, BLOOD_VOLUME_NORMAL) // water does nothing for hemophages. blood is a replacement
 		return
-	if(HAS_TRAIT(H, TRAIT_SANGUIVORE))
-		return
 	H.add_nausea(12)
 	H.adjustToxLoss(2)
 
@@ -82,7 +80,7 @@
 		..()
 /datum/reagent/blood/shitty/on_mob_life(mob/living/carbon/H)
 	..()
-	if(HAS_TRAIT(H, TRAIT_NASTY_EATER) || HAS_TRAIT(H, TRAIT_WILD_EATER) || HAS_TRAIT(H, TRAIT_NOHUNGER) || HAS_TRAIT(H, TRAIT_IRONMAN))
+	if(HAS_TRAIT(H, TRAIT_NASTY_EATER) || HAS_TRAIT(H, TRAIT_WILD_EATER) || HAS_TRAIT(H, TRAIT_NOHUNGER) || HAS_TRAIT(H, TRAIT_IRONMAN) HAS_TRAIT(H, TRAIT_SANGUIVORE))
 		if(ishuman(H))
 			var/mob/living/carbon/human/Hu = H
 			Hu.adjust_hydration(12) // hydrates, but does not restore blood nor has any other special effect
@@ -94,8 +92,6 @@
 			Hu.adjust_nutrition(2)
 			if(Hu.blood_volume < BLOOD_VOLUME_NORMAL)
 				Hu.blood_volume = min(Hu.blood_volume+2, BLOOD_VOLUME_NORMAL) // even less effective than water for normal carbons.
-		return
-	if(HAS_TRAIT(H, TRAIT_SANGUIVORE))
 		return
 	H.add_nausea(18) //Do not drink dirty blood!
 	H.adjustToxLoss(4)
