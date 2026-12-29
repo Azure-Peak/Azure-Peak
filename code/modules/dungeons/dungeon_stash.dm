@@ -82,6 +82,39 @@ GLOBAL_LIST_INIT(dungeon_lockbox_loot, list(
 			break
 		if(!is_in_picked_room(spot))
 			picked_stash_rooms += spot
+	roll_room_types()
+
+/datum/dungeon/proc/roll_room_types()
+	picked_room_types.Cut()
+	var/list/used_types = list()
+	for(var/obj/effect/landmark/dungeon_stash/spot as anything in shuffle(picked_lever_rooms + picked_stash_rooms))
+		var/datum/dungeon_faction/holder = get_room_holder(spot)
+		var/list/weights = room_types.Copy()
+		for(var/type_path in holder.room_type_weights)
+			weights[type_path] = holder.room_type_weights[type_path]
+		var/list/candidates = list()
+		for(var/type_path in weights - used_types)
+			if(weights[type_path] > 0 && can_roll_room_type(GLOB.dungeon_room_types[type_path], spot, holder))
+				candidates[type_path] = weights[type_path]
+		var/datum/dungeon_room_type/rolled = GLOB.dungeon_room_types[length(candidates) ? pickweight(candidates) : /datum/dungeon_room_type/plain]
+		picked_room_types[spot] = rolled
+		if(!rolled.repeats)
+			used_types += rolled.type
+
+/datum/dungeon/proc/can_roll_room_type(datum/dungeon_room_type/room_type, obj/effect/landmark/dungeon_stash/spot, datum/dungeon_faction/holder)
+	if(!room_type.lever_room_allowed && (spot in picked_lever_rooms))
+		return FALSE
+	if(room_type.needs_elites && !length(holder.elite_types))
+		return FALSE
+	if(room_type.needs_chest_tile && !length(get_chest_turfs(spot)))
+		return FALSE
+	return TRUE
+
+/datum/dungeon/proc/get_room_type(obj/effect/landmark/dungeon_stash/spot)
+	return picked_room_types[spot] || GLOB.dungeon_room_types[/datum/dungeon_room_type/plain]
+
+/datum/dungeon/proc/get_room_holder(obj/effect/landmark/dungeon_stash/spot)
+	return (occupier2 && is_room_on_side2(spot)) ? occupier2 : occupier
 
 /datum/dungeon/proc/pick_lever_records()
 	. = list()
@@ -133,9 +166,10 @@ GLOBAL_LIST_INIT(dungeon_lockbox_loot, list(
 		if(!can_claim_spawn_turf(spot_turf))
 			return
 		free_turfs += spot_turf
-	var/on_side2 = occupier2 && is_room_on_side2(spot)
-	var/datum/dungeon_faction/holder = on_side2 ? occupier2 : occupier
-	for(var/mob_type in compose_threat_picks(holder.get_garrison_types(), budget, min(DUNGEON_ROOM_MAX_GUARDS, length(free_turfs))))
+	var/datum/dungeon_faction/holder = get_room_holder(spot)
+	var/on_side2 = holder == occupier2
+	var/datum/dungeon_room_type/room_type = get_room_type(spot)
+	for(var/mob_type in compose_threat_picks(holder.get_garrison_types(FALSE, room_type.guard_tier), budget, min(room_type.max_guards, length(free_turfs))))
 		var/turf/spawn_turf = pick_n_take(free_turfs)
 		claimed_spawn_turfs += spawn_turf
 		spawn_queue += new /datum/dungeon_spawn_order(mob_type, spawn_turf, null, on_side2)
@@ -164,7 +198,8 @@ GLOBAL_LIST_INIT(dungeon_lockbox_loot, list(
 	var/list/containers = get_room_containers(spot) + placed
 	if(!length(containers))
 		containers = get_room_surfaces(spot)
-	spawn_room_loot(GLOB.dungeon_room_loot, roll_room_loot(average_loot), containers, get_turf(spot))
+	var/datum/dungeon_room_type/room_type = get_room_type(spot)
+	spawn_room_loot(room_type.loot_table || GLOB.dungeon_room_loot, roll_room_loot(average_loot), containers, get_turf(spot))
 	for(var/obj/structure/closet/chest as anything in placed)
 		remove_if_empty(chest)
 	place_room_lockbox(spot, average_loot)
@@ -192,7 +227,8 @@ GLOBAL_LIST_INIT(dungeon_lockbox_loot, list(
 	var/list/chest_turfs = get_chest_turfs(spot)
 	if(!length(chest_turfs))
 		return
-	var/lockbox_type = pickweight(GLOB.dungeon_room_lockboxes)
+	var/datum/dungeon_room_type/room_type = get_room_type(spot)
+	var/lockbox_type = pickweight(room_type.lockbox_types || GLOB.dungeon_room_lockboxes)
 	var/obj/structure/closet/crate/chest/dungeon_lockbox/lockbox = new lockbox_type(pick(chest_turfs))
 	loot_refs += WEAKREF(lockbox)
 	spawn_room_loot(GLOB.dungeon_lockbox_loot, roll_room_loot(average_loot * lockbox.loot_share), list(lockbox), get_turf(lockbox), TRUE)

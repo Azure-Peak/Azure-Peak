@@ -33,6 +33,15 @@ GLOBAL_DATUM_INIT(dungeon_debug_panel, /datum/dungeon_debug_panel, new)
 				"value" = i,
 				"displayText" = dungeon.get_occupation_name(dungeon.occupying_factions[i]),
 			))
+		var/list/rooms = list()
+		for(var/obj/effect/landmark/dungeon_stash/spot as anything in dungeon.picked_lever_rooms + dungeon.picked_stash_rooms)
+			var/datum/dungeon_room_type/room_type = dungeon.get_room_type(spot)
+			rooms += list(list(
+				"ref" = REF(spot),
+				"lever" = (spot in dungeon.picked_lever_rooms),
+				"type" = room_type.name,
+				"location" = "[spot.x], [spot.y], [spot.z]",
+			))
 		dungeons += list(list(
 			"ref" = REF(dungeon),
 			"name" = dungeon.name,
@@ -46,6 +55,7 @@ GLOBAL_DATUM_INIT(dungeon_debug_panel, /datum/dungeon_debug_panel, new)
 			"garrison" = dungeon.garrison,
 			"forced_garrison" = dungeon.forced_garrison,
 			"factions" = factions,
+			"rooms" = rooms,
 			"boss" = boss?.name,
 			"boss_alive" = !!length(dungeon.living_bosses),
 		))
@@ -62,6 +72,12 @@ GLOBAL_DATUM_INIT(dungeon_debug_panel, /datum/dungeon_debug_panel, new)
 			var/atom/target = dungeon.boss_ref?.resolve() || dungeon.boss_spawn
 			usr.forceMove(get_turf(target))
 			admin_log_fiscal("jumped to dungeon [dungeon.name]", "Dungeon Debug Jump")
+		if("jump_room")
+			var/obj/effect/landmark/dungeon_stash/spot = locate(params["room"])
+			if(!istype(spot) || !(spot in dungeon.stash_spots))
+				return TRUE
+			usr.forceMove(get_turf(spot))
+			admin_log_fiscal("jumped to a room of dungeon [dungeon.name]", "Dungeon Debug Jump")
 		if("occupy")
 			var/index = params["index"]
 			if(!isnum(index) || index < 1 || index > length(dungeon.occupying_factions))

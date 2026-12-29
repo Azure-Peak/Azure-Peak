@@ -7,6 +7,8 @@
 #define DUNGEON_ROOM_RANGE 7
 // The spread of loot i.e. 0.4 = +/- 40% from the loot budget
 #define DUNGEON_ROOM_LOOT_SPREAD 0.4
+// The weight of each room type. A holder overrides single weights with room_type_weights
+#define DUNGEON_ROOM_TYPES list(/datum/dungeon_room_type/plain = 50)
 // Extra chests placed in each room
 #define DUNGEON_ROOM_CHESTS_MIN 1
 #define DUNGEON_ROOM_CHESTS_MAX 2

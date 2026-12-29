@@ -1,15 +1,24 @@
 import {
   Box,
   Button,
+  Collapsible,
   Dropdown,
   Section,
   Stack,
   Table,
   Tooltip,
 } from 'tgui-core/components';
+import type { BooleanLike } from 'tgui-core/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
+
+type RoomRow = {
+  ref: string;
+  lever: BooleanLike;
+  type: string;
+  location: string;
+};
 
 type DungeonRow = {
   ref: string;
@@ -24,6 +33,7 @@ type DungeonRow = {
   garrison: string;
   forced_garrison: string | null;
   factions: { value: number; displayText: string }[];
+  rooms: RoomRow[];
   boss: string | null;
   boss_alive: boolean;
 };
@@ -39,6 +49,14 @@ const STATE_COLORS: Record<DungeonRow['state'], string> = {
 };
 
 const GARRISON_LEVELS = ['Light', 'Normal', 'Heavy'];
+
+const roomSummary = (rooms: RoomRow[]) => {
+  const special = rooms.filter((room) => room.type !== 'plain');
+  if (!special.length) {
+    return `${rooms.length} plain`;
+  }
+  return special.map((room) => room.type).join(', ');
+};
 
 const formatReoccupy = (d: DungeonRow) => {
   if (d.reoccupy_pending) {
@@ -72,6 +90,7 @@ const DungeonTable = (props: DungeonTableProps) => {
           <Table.Cell>Reoccupy</Table.Cell>
           <Table.Cell>Occupant</Table.Cell>
           <Table.Cell>Threat</Table.Cell>
+          <Table.Cell>Rooms</Table.Cell>
           <Table.Cell>Boss</Table.Cell>
           <Table.Cell collapsing>Actions</Table.Cell>
         </Table.Row>
@@ -94,6 +113,33 @@ const DungeonTable = (props: DungeonTableProps) => {
               <Box>{d.state === 'occupied' ? d.garrison : '-'}</Box>
               {!!d.forced_garrison && (
                 <Box color="label">next: {d.forced_garrison}</Box>
+              )}
+            </Table.Cell>
+            <Table.Cell>
+              {d.rooms.length ? (
+                <Collapsible title={roomSummary(d.rooms)}>
+                  {d.rooms.map((room) => (
+                    <Stack key={room.ref} align="center">
+                      <Stack.Item>
+                        <Button
+                          icon="location-arrow"
+                          tooltip="Teleport to this room's landmark"
+                          onClick={() =>
+                            act('jump_room', { ref: d.ref, room: room.ref })
+                          }
+                        />
+                      </Stack.Item>
+                      <Stack.Item grow>
+                        <Box>
+                          {room.lever ? 'Lever' : 'Stash'}: {room.type}
+                        </Box>
+                        <Box color="label">{room.location}</Box>
+                      </Stack.Item>
+                    </Stack>
+                  ))}
+                </Collapsible>
+              ) : (
+                '-'
               )}
             </Table.Cell>
             <Table.Cell>
@@ -198,7 +244,7 @@ export const DungeonDebugPanel = () => {
   const { dungeons } = data;
 
   return (
-    <Window width={960} height={520} theme="parchment">
+    <Window width={1120} height={520} theme="parchment">
       <Window.Content scrollable>
         <DungeonTable
           title="On Map"

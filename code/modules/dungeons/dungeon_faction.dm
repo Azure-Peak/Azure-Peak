@@ -14,6 +14,7 @@
 	var/list/excluded_guard_types = list()
 	var/list/completion_pool = list()
 	var/list/valuables = list()
+	var/list/room_type_weights = list()
 
 /datum/dungeon_faction/proc/roll_quest_faction()
 	if(!faction_id)
