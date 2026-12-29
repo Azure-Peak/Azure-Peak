@@ -667,14 +667,12 @@
 	AddComponent(/datum/component/artifact)
 
 /obj/item/clothing/ring/glow
-	sellprice = ARTIFACT_SELLPRICE
 	var/glow_color
+	var/glow_range = GLOW_RING_LIGHT_RANGE
+	var/glow_lit = TRUE
+	middle_click_layers = FALSE
 	var/active_item = FALSE
 	var/obj/effect/dummy/lighting_obj/moblight/glow_light
-
-/obj/item/clothing/ring/glow/ComponentInitialize()
-	. = ..()
-	AddComponent(/datum/component/artifact)
 
 /obj/item/clothing/ring/glow/Destroy()
 	QDEL_NULL(glow_light)
@@ -686,7 +684,12 @@
 		return
 	active_item = TRUE
 	user.add_filter("glow_ring_outline", 2, list("type" = "outline", "color" = glow_color, "size" = 0.5))
-	glow_light = user.mob_light(glow_color, GLOW_RING_LIGHT_RANGE, GLOW_RING_LIGHT_POWER)
+	update_glow_light(user)
+
+/obj/item/clothing/ring/glow/proc/update_glow_light(mob/living/user)
+	QDEL_NULL(glow_light)
+	if(active_item && glow_lit)
+		glow_light = user.mob_light(glow_color, glow_range, GLOW_RING_LIGHT_POWER)
 
 /obj/item/clothing/ring/glow/dropped(mob/living/user)
 	. = ..()
@@ -696,33 +699,73 @@
 	user.remove_filter("glow_ring_outline")
 	QDEL_NULL(glow_light)
 
-/obj/item/clothing/ring/glow/red
+/obj/item/clothing/ring/glow/get_mechanics_examine(mob/user)
+	. = ..()
+	. += span_info("Middle click to turn the light on or off. The glow stays on.")
+
+/obj/item/clothing/ring/glow/MiddleClick(mob/living/user, params)
+	if(loc != user)
+		return
+	glow_lit = !glow_lit
+	to_chat(user, span_info("I turn the light of [src] [glow_lit ? "on" : "off"]."))
+	update_glow_light(user)
+
+/obj/item/clothing/ring/glow/artifact
+	sellprice = ARTIFACT_SELLPRICE
+
+/obj/item/clothing/ring/glow/artifact/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/artifact)
+
+/obj/item/clothing/ring/glow/artifact/red
 	name = "red ring"
-	desc = "This peculiar artifact makes its bearer bear a very red glow around them, illuminating their surroundings with a red light. It is useful at night. And it has absolutely no disastrous consequences. As we all know, in a realistic world, certain people would not be illuminated with say, a red glow to indicate that they're someone to kill in a contract."
+	desc = "This peculiar artifact makes its bearer bear a very red glow around them, illuminating their surroundings with a red light. It is useful at night. And it has absolutely no disastrous consequences. As we all know, in a realistic world, certain people would not be illuminated with say, a red glow to indicate that they're someone to kill in a contract.</br>It is believed that forty-eight red rings were gifted to the Duke of Azuria in 1441 by a Gronnic Jarl who retrieved them from a vault in the Northern Empty, but most of them were lost in a storm."
 	icon_state = "g_ring_ruby"
 	artifact_glow = ARTIFACT_GLOW_RED
 	glow_color = GLOW_RING_RED
 
-/obj/item/clothing/ring/glow/blue
+/obj/item/clothing/ring/glow/artifact/blue
 	name = "blue ring"
-	desc = "This peculiar artifact makes its bearer bear a very blue glow around them, illuminating their surroundings with a blue light. It is useful at night. And it has absolutely no disastrous consequences. As we all know, in a realistic world, certain people would not be illuminated with say, a blue glow to indicate that they're someone on the Duchy's side in a contract."
+	desc = "This peculiar artifact makes its bearer bear a very blue glow around them, illuminating their surroundings with a blue light. It is useful at night. And it has absolutely no disastrous consequences. As we all know, in a realistic world, certain people would not be illuminated with say, a blue glow to indicate that they're someone on the Duchy's side in a contract.</br>It is believed that forty-eight blue rings were gifted to the Duke of Azuria in 1495 by the Pope. However, most of the rings were lost when the caravan was ambushed by Gronnic raiders."
 	icon_state = "g_ring_sapphire"
 	artifact_glow = ARTIFACT_GLOW_BLUE
 	glow_color = GLOW_RING_BLUE
 
-/obj/item/clothing/ring/glow/green
+/obj/item/clothing/ring/glow/artifact/green
 	name = "green ring"
-	desc = "If it glows green it has to be an elf."
+	desc = "If it glows green it has to be an elf.</br>Not to be outdone, the Count of Rosawood ordered forty-eight green rings to be forged in 1497 to match the ones gifted to the Duke of Azuria. Then, it is said that Xylix possessed the artificer-smith responsible and he had them distributed to vagrants and strange people, only leaving one for the Count. The artificer-smith still lyves to this dae in merry contentment."
 	icon_state = "g_ring_emerald"
 	artifact_glow = ARTIFACT_GLOW_GREEN
 	glow_color = GLOW_RING_GREEN
 
-/obj/item/clothing/ring/glow/psy
+/obj/item/clothing/ring/glow/artifact/psy
 	name = "psyring"
-	desc = "This ring fills you with the light of ENDURING."
+	desc = "This ring fills you with the light of ENDURING.</br>Hundreds of Psy-rings were worn and brought in by the invading Otavan army during the War of the Valley. Many of them did not make it back with their owners. Some of them still have the names of their owners engraved in them. Others carry a sword or axe mark from when they were hacked off their owner's fingers."
 	icon_state = "psysignet"
 	artifact_glow = ARTIFACT_GLOW_SILVER
 	glow_color = GLOW_RING_PSY
+
+/obj/item/clothing/ring/glow/replica
+	sellprice = REPLICA_GLOW_RING_SELLPRICE
+	glow_range = REPLICA_GLOW_RING_LIGHT_RANGE
+
+/obj/item/clothing/ring/glow/replica/red
+	name = "replica red ring"
+	desc = "An inferior replica of the original legendary red ring, giving off less light than the original. The light can be toggled on and off by MIDDLE-clicking. But not the glow."
+	icon_state = "g_ring_ruby"
+	glow_color = GLOW_RING_RED
+
+/obj/item/clothing/ring/glow/replica/blue
+	name = "replica blue ring"
+	desc = "An inferior replica of the original legendary blue ring, giving off less light than the original. The light can be toggled on and off by MIDDLE-clicking. But not the glow."
+	icon_state = "g_ring_sapphire"
+	glow_color = GLOW_RING_BLUE
+
+/obj/item/clothing/ring/glow/replica/green
+	name = "replica green ring"
+	desc = "An inferior replica of the original legendary green ring, giving off less light than the original. The light can be toggled on and off by MIDDLE-clicking. But not the glow."
+	icon_state = "g_ring_emerald"
+	glow_color = GLOW_RING_GREEN
 
 /obj/item/clothing/ring/ringing_stone
 	name = "ringing stone"
