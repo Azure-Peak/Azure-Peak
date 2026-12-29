@@ -46,6 +46,7 @@
 	smeltresult = null
 	sellprice = ARTIFACT_SELLPRICE
 	artifact_glow = ARTIFACT_GLOW_SILVER
+	preset_heraldry = "kitesh_ortodo"
 
 /obj/item/rogueweapon/shield/tower/metal/artifact/ComponentInitialize()
 	. = ..()
