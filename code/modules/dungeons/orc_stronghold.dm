@@ -9,6 +9,7 @@
 	horde_boss_fight = TRUE
 	ghost_boss_guards = ORC_STRONGHOLD_GHOST_BOSS_GUARDS
 	extra_bosses = ORC_STRONGHOLD_EXTRA_BOSSES
+	guard_spot_share = ORC_STRONGHOLD_GUARD_SPOT_SHARE
 	lever_rooms = ORC_STRONGHOLD_LEVER_ROOMS
 	lever_room_loot = ORC_STRONGHOLD_LEVER_ROOM_LOOT
 	lever_room_guards = ORC_STRONGHOLD_LEVER_ROOM_GUARDS

@@ -39,6 +39,7 @@
 	var/guard_spot_budget = DUNGEON_GUARD_SPOT_BUDGET
 	var/mook_spot_budget = DUNGEON_MOOK_SPOT_BUDGET
 	var/elite_spot_budget = DUNGEON_ELITE_SPOT_BUDGET
+	var/guard_spot_share = DUNGEON_GUARD_SPOT_SHARE
 	var/list/garrison_weights = DUNGEON_GARRISON_WEIGHTS
 	var/garrison = DUNGEON_GARRISON_NORMAL
 	var/garrison_multiplier = 1
@@ -63,6 +64,9 @@
 	var/datum/dungeon_challenge/challenge
 	var/list/spawned_refs = list()
 	var/list/claimed_spawn_turfs = list()
+	var/queued_mobs = 0
+	var/queued_casters = 0
+	var/queued_archers = 0
 	var/list/changed_tiles = list()
 	var/list/mapped_mobs = list()
 	var/list/fixtures = list()
@@ -251,8 +255,12 @@
 	if(boss_type2)
 		register_boss(spawn_dungeon_mob(boss_type2, boss_spawn2, TRUE))
 	claimed_spawn_turfs.Cut()
+	queued_mobs = 0
+	queued_casters = 0
+	queued_archers = 0
 	queue_guards()
 	queue_room_guards()
+	log_garrison()
 	queue_mapped_mobs()
 	start_spawning()
 	state = DUNGEON_STATE_OCCUPIED
@@ -267,7 +275,9 @@
 
 /datum/dungeon/proc/queue_guards()
 	var/list/carried = list()
-	for(var/obj/effect/landmark/dungeon_guard/spot as anything in shuffle(guard_spawns))
+	var/list/spots = shuffle(guard_spawns)
+	spots.Cut(round(length(spots) * guard_spot_share) + 1)
+	for(var/obj/effect/landmark/dungeon_guard/spot as anything in spots)
 		var/on_side2 = spot.faction2 && occupier2
 		var/datum/dungeon_faction/holder = on_side2 ? occupier2 : occupier
 		var/list/candidates = holder.get_garrison_types(spot.ranged, spot.tier)
@@ -299,11 +309,45 @@
 			spawn_turfs += tile
 	if(!length(spawn_turfs))
 		return
-	var/list/picks = compose_threat_picks(candidates, budget, min(max_mobs, length(spawn_turfs)))
+	var/list/picks = compose_guards(candidates, budget, min(max_mobs, length(spawn_turfs)))
 	for(var/i in 1 to length(picks))
 		. += max(initial_threat_point(picks[i]), 1)
 		claimed_spawn_turfs += spawn_turfs[i]
 		spawn_queue += new /datum/dungeon_spawn_order(picks[i], spawn_turfs[i], null, on_side2)
+
+/datum/dungeon/proc/compose_guards(list/candidates, budget, max_mobs)
+	var/casters_full = queued_casters >= queued_mobs * DUNGEON_CASTER_SHARE
+	var/archers_full = queued_archers >= queued_mobs * DUNGEON_ARCHER_SHARE
+	if(casters_full || archers_full)
+		var/list/others = list()
+		for(var/path in candidates)
+			if((casters_full && is_caster_mob_type(path)) || (archers_full && is_ranged_mob_type(path)))
+				continue
+			others[path] = candidates[path]
+		if(length(others))
+			candidates = others
+	. = compose_threat_picks(candidates, budget, max_mobs)
+	queued_mobs += length(.)
+	for(var/path in .)
+		if(is_caster_mob_type(path))
+			queued_casters++
+		else if(is_ranged_mob_type(path))
+			queued_archers++
+
+/datum/dungeon/proc/log_garrison()
+	var/list/counts = list()
+	for(var/datum/dungeon_spawn_order/order as anything in spawn_queue)
+		counts[order.mob_type]++
+	var/list/types = list()
+	for(var/mob_type in counts)
+		types += "[counts[mob_type]] [mob_type]"
+	var/list/rooms = list()
+	for(var/obj/effect/landmark/dungeon_stash/spot as anything in picked_lever_rooms + picked_stash_rooms)
+		var/datum/dungeon_room_type/room_type = get_room_type(spot)
+		rooms += "[room_type.name] at [spot.x],[spot.y],[spot.z] holds [length(claimed_spawn_turfs & room_turfs[spot])][ambushes[spot] ? " and an ambush" : ""]"
+	var/message = "Dungeon garrison: [name], [get_holder_name()], threat [garrison]. [queued_mobs] guards, [queued_casters] casters, [queued_archers] archers. Guard spots used: [round(length(guard_spawns) * guard_spot_share)] of [length(guard_spawns)]. Rooms: [rooms.Join("; ")]. Types: [types.Join(", ")]."
+	log_game(message)
+	message_admins(message)
 
 /datum/dungeon/proc/can_claim_spawn_turf(turf/tile)
 	if(tile in claimed_spawn_turfs)

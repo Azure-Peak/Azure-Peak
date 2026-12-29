@@ -176,6 +176,9 @@ GLOBAL_LIST_INIT(dungeon_lockbox_loot, list(
 	if(room_type.guards_ambush)
 		ambushes[spot] = budget
 		return
+	var/max_guards = get_room_guard_cap(spot)
+	if(max_guards <= 0)
+		return
 	var/list/free_turfs = list()
 	for(var/turf/tile as anything in room_turfs[spot])
 		if(!tile.is_blocked_turf() && can_claim_spawn_turf(tile))
@@ -187,10 +190,14 @@ GLOBAL_LIST_INIT(dungeon_lockbox_loot, list(
 		free_turfs += spot_turf
 	var/datum/dungeon_faction/holder = get_room_holder(spot)
 	var/on_side2 = holder == occupier2
-	for(var/mob_type in compose_threat_picks(holder.get_garrison_types(FALSE, room_type.guard_tier), budget, min(room_type.max_guards, length(free_turfs))))
+	for(var/mob_type in compose_guards(holder.get_garrison_types(FALSE, room_type.guard_tier), budget, min(max_guards, length(free_turfs))))
 		var/turf/spawn_turf = pick_n_take(free_turfs)
 		claimed_spawn_turfs += spawn_turf
 		spawn_queue += new /datum/dungeon_spawn_order(mob_type, spawn_turf, null, on_side2)
+
+/datum/dungeon/proc/get_room_guard_cap(obj/effect/landmark/dungeon_stash/spot)
+	var/datum/dungeon_room_type/room_type = get_room_type(spot)
+	return min(room_type.max_guards, DUNGEON_ROOM_MAX_MOBS - length(claimed_spawn_turfs & room_turfs[spot]))
 
 /datum/dungeon/proc/is_room_on_side2(obj/effect/landmark/dungeon_stash/spot)
 	var/closest = INFINITY
@@ -280,7 +287,7 @@ GLOBAL_LIST_INIT(dungeon_lockbox_loot, list(
 	ambushes -= spot
 	var/datum/dungeon_faction/holder = get_room_holder(spot)
 	var/datum/dungeon_room_type/room_type = get_room_type(spot)
-	var/list/picks = compose_threat_picks(holder.get_garrison_types(FALSE, room_type.guard_tier), budget, room_type.max_guards)
+	var/list/picks = compose_guards(holder.get_garrison_types(FALSE, room_type.guard_tier), budget, max(get_room_guard_cap(spot), 1))
 	if(!length(picks))
 		return
 	var/list/victims = list()

@@ -6,6 +6,7 @@
 	clear_value_max = DESERT_PYRAMID_CLEAR_VALUE_MAX
 	boss_guards = DESERT_PYRAMID_BOSS_GUARDS
 	extra_bosses = list()
+	guard_spot_share = DESERT_PYRAMID_GUARD_SPOT_SHARE
 	lever_rooms = DESERT_PYRAMID_LEVER_ROOMS
 	lever_room_loot = DESERT_PYRAMID_LEVER_ROOM_LOOT
 	lever_room_guards = DESERT_PYRAMID_LEVER_ROOM_GUARDS

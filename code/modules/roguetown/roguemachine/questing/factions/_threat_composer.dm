@@ -37,6 +37,8 @@
 				cheapest_index = i
 		var/list/upgrades = list()
 		for(var/path in candidates)
+			if(is_caster_mob_type(path) || is_ranged_mob_type(path))
+				continue
 			var/cost = initial_threat_point(path)
 			if(cost > cheapest_cost && cost - cheapest_cost <= budget)
 				upgrades[path] = candidates[path]

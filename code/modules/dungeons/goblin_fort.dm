@@ -5,6 +5,7 @@
 	threat_bands_cleared = GOBLIN_FORT_THREAT_BANDS
 	clear_value = GOBLIN_FORT_CLEAR_VALUE
 	boss_guards = GOBLIN_FORT_BOSS_GUARDS
+	guard_spot_share = GOBLIN_FORT_GUARD_SPOT_SHARE
 	stash_rooms = GOBLIN_FORT_STASH_ROOMS
 	stash_room_loot = GOBLIN_FORT_STASH_ROOM_LOOT
 	stash_room_guards = GOBLIN_FORT_STASH_ROOM_GUARDS

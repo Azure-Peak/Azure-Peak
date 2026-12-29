@@ -55,6 +55,7 @@
 	dungeon?.activate_boss_fight(crosser)
 
 /obj/structure/lever/dungeon
+	resistance_flags = INDESTRUCTIBLE
 	var/datum/dungeon/dungeon
 	/// Whether it will start the boss fight in a dungeon.
 	var/starts_boss_fight = FALSE
