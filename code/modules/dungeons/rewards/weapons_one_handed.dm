@@ -267,8 +267,19 @@
 	smeltresult = null
 	sellprice = ARTIFACT_SELLPRICE
 	artifact_glow = ARTIFACT_GLOW_RED
-	artifact_tag = ARTIFACT_TAG_HOLY
+	artifact_tag = ARTIFACT_TAG_SACRED
 
 /obj/item/rogueweapon/flail/sflail/artifact/ComponentInitialize()
 	. = ..()
 	AddComponent(/datum/component/artifact)
+
+/obj/item/rogueweapon/mace/steel/holyseemace/artifact
+	name = "Envoy's Holy See Mace"
+	smeltresult = null
+	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_YELLOW
+	artifact_tag = ARTIFACT_TAG_SACRED
+
+/obj/item/rogueweapon/mace/steel/holyseemace/artifact/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/artifact, extra_desc = "There are many maces forged and distributed by the Holy See and given to its templars. This is one of the most important ones, a gift from Grenzelhoft specifically to the Bishop of Azuria in the yil 1417, to better affirm the tie between the two churches.")

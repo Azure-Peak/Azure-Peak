@@ -271,7 +271,7 @@
 	smeltresult = null
 	sellprice = ARTIFACT_SELLPRICE
 	artifact_glow = ARTIFACT_GLOW_YELLOW
-	artifact_tag = ARTIFACT_TAG_HOLY
+	artifact_tag = ARTIFACT_TAG_SACRED
 
 /obj/item/rogueweapon/woodstaff/quarterstaff/gold/artifact/ComponentInitialize()
 	. = ..()
@@ -288,5 +288,38 @@
 	artifact_glow = ARTIFACT_GLOW_PURPLE
 
 /obj/item/rogueweapon/greatsword/elvish/artifact/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/artifact)
+
+/obj/item/rogueweapon/spear/keep_standard/artifact
+	name = "War-Standard of Hael I"
+	desc = "This pike, fashioned of blacksteel and engraved with runes in Old Psydonic, belonged to one of the bannermen of Hael I, the first Duke of the House of Karhart, the second noble house to rule over Azuria and the one to unite it with Heartfelt. The banner on it seems invincible and impossible to damage, and it glows with arcyne power greater than that of a regular ducal standard. For this reason it is not often brought out for war, for it does not represent the current Ducal house. But when war comes for Azuria, some will find it quite convenient to invoke the image of the great House of Karhart, unifier of Heartfelt and Azuria."
+	resistance_flags = INDESTRUCTIBLE | FIRE_PROOF
+	smeltresult = null
+	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_BLUE
+	artifact_tag = ARTIFACT_TAG_REGALIA
+
+/obj/item/rogueweapon/spear/keep_standard/artifact/Initialize(mapload)
+	. = ..()
+	lordcolor()
+
+/obj/item/rogueweapon/spear/keep_standard/artifact/lordcolor(primary, secondary)
+	..(CLOTHING_WHITE, CLOTHING_WHITE)
+
+/obj/item/rogueweapon/spear/keep_standard/artifact/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/artifact)
+
+/obj/item/rogueweapon/spear/trident/artifact
+	name = "Aethelwine II's Fishing Trident"
+	desc = "Aethelwine II had many hobbies besides conquest and women. One of which was fishing, which was taught to him by his concurrent bishop Alwyn the Hermit. To encourage the Duke to take more interest in fishing and managing natural resources of his realm, Alwyn blessed and presented as gift in 1076 a great fishing trident that can catch prized fishes easily. Unfortunately for Alwyn's plan, he died shortly after and Aethelwine II returned to womanizing instead of fishing. One can't help but wonder if Azuria's history would've changed if Aethelwine II was known as a fisher."
+	fishing_skill_bonus = AETHELWINE_TRIDENT_FISHING_SKILL
+	smeltresult = null
+	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_TEAL
+	artifact_tag = ARTIFACT_TAG_SACRED_REGALIA
+
+/obj/item/rogueweapon/spear/trident/artifact/ComponentInitialize()
 	. = ..()
 	AddComponent(/datum/component/artifact)

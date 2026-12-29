@@ -89,6 +89,16 @@ GLOBAL_LIST_INIT(dungeon_global_gear, list(
 	/obj/item/rogueweapon/whip/spiderwhip/artifact = 1,
 	/obj/item/rogueweapon/flail/sflail/artifact = 1,
 	/obj/item/clothing/gloves/roguetown/chain/contraption/voltic/artifact = 1,
+	/obj/item/clothing/head/roguetown/nyle/consortcrown/artifact = 2,
+	/obj/item/rogueweapon/spear/keep_standard/artifact = 1,
+	/obj/item/clothing/ring/signet/artifact = 2,
+	/obj/item/book/rogue/bibble/artifact = 2,
+	/obj/item/handheld_bell/artifact = 2,
+	/obj/item/rogueweapon/mace/steel/holyseemace/artifact = 1,
+	/obj/item/forgeable/gold/urn/artifact = 2,
+	/obj/item/forgeable/gold/talisman/artifact = 2,
+	/obj/item/rogueweapon/spear/trident/artifact = 1,
+	/datum/dungeon_loot_batch/decablessed = 1,
 	/datum/dungeon_loot_batch/magic_ring = 10,
 	/datum/dungeon_loot_batch/combat_enchantments = 5,
 ))
@@ -103,6 +113,9 @@ GLOBAL_LIST_INIT(dungeon_bonus_loot, list(
 	var/allow_repeats = FALSE
 	var/avoids_dropped_loot = FALSE
 	var/list/loot = list()
+
+/datum/dungeon_loot_batch/proc/prepare_loot(obj/item/spawned)
+	return
 
 /proc/take_dungeon_loot(list/pool)
 	var/list/fresh = pool.Copy()
@@ -147,7 +160,10 @@ GLOBAL_LIST_INIT(dungeon_bonus_loot, list(
 		var/picked = batch.avoids_dropped_loot ? take_dungeon_loot(picks) : pickweight(picks)
 		if(!batch.allow_repeats)
 			picks -= picked
-		. += spawn_dungeon_loot(picked, spawn_turf)
+		var/list/spawned = spawn_dungeon_loot(picked, spawn_turf)
+		for(var/obj/item/item in spawned)
+			batch.prepare_loot(item)
+		. += spawned
 	qdel(batch)
 
 /datum/dungeon_loot_batch/tinctures
@@ -211,6 +227,44 @@ GLOBAL_LIST_INIT(dungeon_bonus_loot, list(
 		/obj/item/clothing/ring/statrontz = 20,
 		/obj/item/clothing/ring/dragon_ring = 10,
 	)
+
+/datum/dungeon_loot_batch/decablessed
+	avoids_dropped_loot = TRUE
+	loot = list(
+		/obj/item/rogueweapon/sword/church = 1,
+		/obj/item/rogueweapon/sword/long/church = 1,
+		/obj/item/rogueweapon/spear/holysee = 1,
+		/obj/item/rogueweapon/flail/sflail/holysee = 1,
+		/obj/item/rogueweapon/stoneaxe/battle/holyseeaxe = 1,
+		/obj/item/rogueweapon/sword/undivided = 1,
+		/obj/item/rogueweapon/sword/long/undivided = 1,
+		/obj/item/rogueweapon/sword/long/undivided/absolutio = 1,
+		/obj/item/rogueweapon/sword/long/exe/astrata = 1,
+		/obj/item/rogueweapon/mace/steel/holyseemace/sunburst = 1,
+		/obj/item/rogueweapon/sword/sabre/nockhopesh = 1,
+		/obj/item/rogueweapon/sword/long/kriegmesser/noc = 1,
+		/obj/item/rogueweapon/flail/sflail/necraflail = 1,
+		/obj/item/rogueweapon/huntingknife/idagger/steel/pestrasickle = 1,
+		/obj/item/rogueweapon/halberd/pestran = 1,
+		/obj/item/rogueweapon/sword/long/kriegmesser/pestran = 1,
+		/obj/item/rogueweapon/greatsword/grenz/flamberge/malum = 1,
+		/obj/item/rogueweapon/mace/maul/grand/malum = 1,
+		/obj/item/rogueweapon/halberd/bardiche/scythe = 1,
+		/obj/item/rogueweapon/whip/xylix = 1,
+		/obj/item/rogueweapon/mace/goden/steel/ravox = 1,
+		/obj/item/rogueweapon/greatsword/grenz/flamberge/ravox = 1,
+		/obj/item/rogueweapon/sword/rapier/eora = 1,
+		/obj/item/rogueweapon/stoneaxe/battle/abyssoraxe = 1,
+	)
+
+/datum/dungeon_loot_batch/decablessed/prepare_loot(obj/item/spawned)
+	var/plain_name = replacetext(spawned.name, "\"", "")
+	spawned.name = "decablessed [plain_name]"
+	spawned.smeltresult = null
+	spawned.sellprice = ARTIFACT_SELLPRICE
+	spawned.artifact_glow = ARTIFACT_GLOW_YELLOW
+	spawned.artifact_tag = ARTIFACT_TAG_SACRED
+	spawned.AddComponent(/datum/component/artifact, extra_desc = "This weapon had undergone the Great Circuit - a pilgrimage in which the weapon is dipped into the pool of Syon's Hallow, then taken to Grenzelhoft, where it is then personally blessed by the Pope. The Azurian Church tries to keep only one copy of each of these weapons at a time, but ne'er do wells often steal them and thus the Church must demand their righteous restitution.")
 
 /obj/effect/spawner/lootdrop/dungeon_curio
 	name = "dungeon curio spawner"
