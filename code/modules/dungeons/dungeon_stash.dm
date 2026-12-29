@@ -280,11 +280,34 @@ GLOBAL_LIST_INIT(dungeon_lockbox_loot, list(
 	ambushes -= spot
 	var/datum/dungeon_faction/holder = get_room_holder(spot)
 	var/datum/dungeon_room_type/room_type = get_room_type(spot)
+	var/list/picks = compose_threat_picks(holder.get_garrison_types(FALSE, room_type.guard_tier), budget, room_type.max_guards)
+	if(!length(picks))
+		return
+	var/list/victims = list()
+	for(var/mob/living/player as anything in get_players())
+		var/turf/player_turf = get_turf(player)
+		if(player_turf.z == spot.z && get_dist(player_turf, spot) <= DUNGEON_AMBUSH_RANGE)
+			victims += player
+	if(!target && length(victims))
+		target = pick(victims)
 	var/list/spawn_turfs = get_hidden_ambush_turfs(spot)
-	for(var/mob_type in compose_threat_picks(holder.get_garrison_types(FALSE, room_type.guard_tier), budget, room_type.max_guards))
+	var/has_humans = FALSE
+	for(var/mob_type in picks)
 		var/turf/spawn_turf = length(spawn_turfs) ? popleft(spawn_turfs) : get_turf(spot)
 		var/mob/living/ambusher = spawn_dungeon_mob(mob_type, spawn_turf, holder == occupier2)
-		ambusher.ai_controller?.force_aggro(target)
+		if(ishuman(ambusher))
+			has_humans = TRUE
+		addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(apply_ambush_aggro), ambusher, target), AMBUSH_AGGRO_DELAY)
+	announce_ambush(victims, has_humans)
+
+/datum/dungeon/proc/announce_ambush(list/victims, has_humans)
+	var/static/list/beast_sounds = list('sound/misc/jumpscare (1).ogg', 'sound/misc/jumpscare (2).ogg', 'sound/misc/jumpscare (3).ogg', 'sound/misc/jumpscare (4).ogg')
+	var/static/list/human_sounds = list('sound/misc/jumphumans (1).ogg', 'sound/misc/jumphumans (2).ogg', 'sound/misc/jumphumans (3).ogg')
+	var/ambush_sound = pick(has_humans ? human_sounds : beast_sounds)
+	for(var/mob/living/victim as anything in victims)
+		victim.playsound_local(victim, ambush_sound, 100)
+		shake_camera(victim, 2, 2)
+		to_chat(victim, span_userdanger("An ambush!!!"))
 
 /datum/dungeon/proc/fill_rooms()
 	for(var/obj/effect/landmark/dungeon_stash/spot as anything in picked_lever_rooms)
@@ -296,6 +319,7 @@ GLOBAL_LIST_INIT(dungeon_lockbox_loot, list(
 	if(average_loot <= 0)
 		return
 	var/datum/dungeon_room_type/room_type = get_room_type(spot)
+	average_loot = round(average_loot * room_type.loot_multiplier)
 	var/list/loot_table = room_type.loot_table || GLOB.dungeon_room_loot
 	var/loot_budget = roll_room_loot(average_loot)
 	var/obj/structure/closet/lockbox

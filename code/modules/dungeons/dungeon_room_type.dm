@@ -15,6 +15,7 @@ GLOBAL_LIST_INIT(dungeon_room_types, build_dungeon_room_types())
 	var/max_guards = DUNGEON_ROOM_MAX_GUARDS
 	var/guards_ambush = FALSE
 	var/list/loot_table
+	var/loot_multiplier = 1
 	var/loot_on_surfaces = FALSE
 	var/loot_in_lockbox = FALSE
 	var/list/lockbox_types
@@ -68,6 +69,7 @@ GLOBAL_LIST_INIT(dungeon_room_types, build_dungeon_room_types())
 	name = "ambush"
 	lever_room_allowed = TRUE
 	guards_ambush = TRUE
+	loot_multiplier = DUNGEON_AMBUSH_LOOT_MULTIPLIER
 
 /datum/dungeon_room_type/mimic
 	name = "mimic"

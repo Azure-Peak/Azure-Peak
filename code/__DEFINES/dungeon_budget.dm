@@ -29,6 +29,8 @@
 #define DUNGEON_MIMIC_LOOT_SHARE 0.5
 // How far the guards of an ambush room may walk to reach it
 #define DUNGEON_AMBUSH_RANGE 10
+// Loot of an ambush room, against a plain room
+#define DUNGEON_AMBUSH_LOOT_MULTIPLIER 1.5
 
 // Trapped lockboxes and trapped chests
 // Share of the room's loot value put inside, on top of the room's own loot
