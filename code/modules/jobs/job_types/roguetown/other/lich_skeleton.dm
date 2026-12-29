@@ -397,7 +397,7 @@ LICH SKELETONS
 	H.adjust_skillrank(/datum/skill/craft/weaponsmithing, 3, TRUE)
 	H.adjust_skillrank(/datum/skill/craft/smelting, 3, TRUE)
 	H.adjust_skillrank(/datum/skill/craft/engineering, 4, TRUE) //Artificer construction specialist, keep higher
-	H.adjust_skillrank(/datum/skill/labor/mining, 5, TRUE)
+	H.adjust_skillrank(/datum/skill/labor/mining, 4, TRUE)
 	H.adjust_skillrank(/datum/skill/labor/lumberjacking, 6, TRUE) //Get up a deathfort, very fast by maximal yields from logs.
 
 	mask = /obj/item/clothing/mask/rogue/spectacles/golden //Structure inspection
