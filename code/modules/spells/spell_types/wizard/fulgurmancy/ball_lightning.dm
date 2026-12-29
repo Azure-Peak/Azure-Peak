@@ -1,7 +1,7 @@
 /datum/action/cooldown/spell/projectile/ball_lightning
 	button_icon = 'icons/mob/actions/mage_fulgurmancy.dmi'
 	name = "Ball Lightning"
-	desc = "Release a slow ball of lightning that stops on the first obstacle or person in its path. A moment after it stops, it will leave a lingering field of lightning that zaps the two nearest, caster included."
+	desc = "Release a slow ball of lightning that stops on the first obstacle or person in its path. When it stops, it will leave a lingering field of lightning that zaps the two nearest, caster included."
 	button_icon_state = "ball_lightning"
 	sound = 'sound/magic/lightning.ogg'
 	spell_color = GLOW_COLOR_LIGHTNING
@@ -61,7 +61,7 @@
 	nondirectional_sprite = TRUE
 	light_color = LIGHT_COLOR_WHITE
 	light_outer_range = 4
-	damage = SPELL_DMG(70)
+	damage = SPELL_DMG(50)
 	intdamfactor = SPELL_INTDAM(1)
 	spell_damage_scaled = TRUE
 	range = SPELL_RANGE_PROJECTILE
@@ -78,13 +78,11 @@
 	var/zap_targets = 2
 	var/zap_interval = 1 SECONDS
 	var/list/last_zapped = list()
-	var/linger_delay = 1.5 SECONDS
 	var/linger_time = 5 SECONDS
 	var/linger_interval = 0.5 SECONDS
 	var/linger_radius = 2
 	var/lingering = FALSE
 	var/rebounded = FALSE
-	var/zap_ready_at = 0
 	var/list/field
 	var/list/field_marks
 	var/settle_timer
@@ -146,16 +144,14 @@
 	if(!here)
 		qdel(src)
 		return
-	var/field_time = linger_delay + linger_time
 	field = list()
 	field_marks = list()
 	for(var/turf/T in get_hear(linger_radius, here))
 		if(T.density)
 			continue
 		field += T
-		field_marks += new /obj/effect/temp_visual/telegraph/ball_lightning(T, field_time)
-	zap_ready_at = world.time + linger_delay
-	expire_timer = QDEL_IN_STOPPABLE(src, field_time)
+		field_marks += new /obj/effect/temp_visual/telegraph/ball_lightning(T, linger_time)
+	expire_timer = QDEL_IN_STOPPABLE(src, linger_time)
 	linger_pulse()
 
 /obj/projectile/magic/ball_lightning/proc/linger_pulse()
@@ -164,8 +160,7 @@
 	for(var/turf/T as anything in field)
 		for(var/mob/living/L in T)
 			SEND_SIGNAL(L, COMSIG_LIVING_HAZARD_UNDER, field)
-	if(world.time >= zap_ready_at)
-		discharge()
+	discharge()
 	pulse_timer = addtimer(CALLBACK(src, PROC_REF(linger_pulse)), linger_interval, TIMER_STOPPABLE)
 
 /obj/projectile/magic/ball_lightning/on_guard_deflect(mob/living/defender, silent = FALSE)
