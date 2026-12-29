@@ -132,7 +132,7 @@ GLOBAL_LIST_INIT(dungeon_bonus_loot, list(
 	if(!ispath(., /datum/dungeon_loot_batch))
 		SSdungeons.dropped_loot |= .
 
-/proc/get_rumor_candidates(list/pool, tagged_only = FALSE)
+/proc/get_rumor_candidates(list/pool, tagged_only = FALSE, required_tag)
 	. = list()
 	for(var/loot_type in pool)
 		if(ispath(loot_type, /datum/dungeon_loot_batch) || (loot_type in SSdungeons.dropped_loot))
@@ -141,6 +141,8 @@ GLOBAL_LIST_INIT(dungeon_bonus_loot, list(
 		if(!initial(loot_path.artifact_glow))
 			continue
 		if(tagged_only && !initial(loot_path.artifact_tag))
+			continue
+		if(required_tag && initial(loot_path.artifact_tag) != required_tag)
 			continue
 		. += loot_type
 

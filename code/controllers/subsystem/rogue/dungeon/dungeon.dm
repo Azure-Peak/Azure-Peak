@@ -102,10 +102,12 @@ SUBSYSTEM_DEF(dungeons)
 	for(var/datum/dungeon/dungeon as anything in dungeons)
 		if(dungeon.occupier && (dungeon.portal || !dungeon.layout))
 			candidates += dungeon
+	var/list/reserved_tags = DUNGEON_RUMOR_RESERVED_TAGS
 	var/rumors_left = DUNGEON_RUMOR_COUNT
 	while(rumors_left > 0 && length(candidates))
 		var/datum/dungeon/dungeon = pick_n_take(candidates)
-		if(dungeon.roll_rumored_artifact())
+		var/required_tag = popleft(reserved_tags)
+		if((required_tag && dungeon.roll_rumored_artifact(required_tag)) || dungeon.roll_rumored_artifact())
 			rumors_left--
 
 /datum/controller/subsystem/dungeons/proc/record_fixtures()

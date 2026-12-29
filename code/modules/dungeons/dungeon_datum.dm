@@ -653,7 +653,14 @@
 		add_reward(pickweight(GLOB.dungeon_bonus_loot))
 	spawn_valuables()
 
-/datum/dungeon/proc/roll_rumored_artifact()
+/datum/dungeon/proc/roll_rumored_artifact(required_tag)
+	if(required_tag)
+		var/list/tagged = get_rumor_candidates(GLOB.dungeon_global_gear, required_tag = required_tag) + get_rumor_candidates(GLOB.dungeon_global_utilities, required_tag = required_tag)
+		if(!length(tagged))
+			return FALSE
+		rumored_artifact = pick(tagged)
+		SSdungeons.dropped_loot |= rumored_artifact
+		return TRUE
 	var/list/pools = list(
 		"holder" = get_rumor_candidates(merge_loot(occupier?.completion_pool, occupier2?.completion_pool)),
 		"tagged" = get_rumor_candidates(GLOB.dungeon_global_gear, tagged_only = TRUE) + get_rumor_candidates(GLOB.dungeon_global_utilities, tagged_only = TRUE),
