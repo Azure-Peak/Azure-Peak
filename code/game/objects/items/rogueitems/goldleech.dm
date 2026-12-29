@@ -39,6 +39,7 @@
 /obj/item/goldleech/get_mechanics_examine(mob/user)
 	. = ..()
 	. += span_info("Use it on a living person for [DisplayTimeText(GOLDLEECH_USE_TIME)] to take [GOLDLEECH_DRAW_BALANCE * 100]% of their MEISTER account balance, between [GOLDLEECH_DRAW_MIN] and [GOLDLEECH_DRAW_MAX] mammon. It will fail if either of you moves.")
+	. += span_info("You can also use it on the recently dead (within the last minute), or if they're unrevivable.")
 	. += span_info("If they cannot pay it, it will become debt which will be deducted from later deposits.")
 	. += span_info("The same person can only be robbed every [DisplayTimeText(GOLDLEECH_DRAW_COOLDOWN)].")
 	. += span_info("Once it is full, use it on a battered navigator to redeem the money, it can then be reused again.")
@@ -82,12 +83,15 @@
 		redeem(A, user)
 		return TRUE
 
-/obj/item/goldleech/proc/can_draw(mob/living/carbon/human/victim, mob/living/user)
+/obj/item/goldleech/proc/can_draw(mob/living/carbon/human/victim, mob/living/user, check_death_window = TRUE)
 	if(is_loaded())
 		to_chat(user, span_warning("\The [src] is already full."))
 		return FALSE
-	if(victim == user || !ishuman(victim) || !victim.mind || victim.stat == DEAD)
+	if(victim == user || !ishuman(victim) || !victim.mind)
 		to_chat(user, span_warning("\The [src] has no use for this blood."))
+		return FALSE
+	if(check_death_window && victim.stat == DEAD && !HAS_TRAIT(victim, TRAIT_DNR) && world.time > victim.timeofdeath + GOLDLEECH_DEATH_WINDOW)
+		to_chat(user, span_warning("The [src] has no use for blood from the recently dead."))
 		return FALSE
 	if(!SStreasury.can_goldleech_draw(victim))
 		to_chat(user, span_warning("\The [src] refuses to take the blood of this person!"))
@@ -108,7 +112,7 @@
 	if(!finished)
 		to_chat(user, span_warning("\The [src] loses its grip!"))
 		return
-	if(!can_draw(victim, user))
+	if(!can_draw(victim, user, check_death_window = FALSE))
 		return
 	var/list/drawn = SStreasury.goldleech_draw(victim)
 	if(!drawn)
