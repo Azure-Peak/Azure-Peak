@@ -72,6 +72,8 @@
 			if(Hu.blood_volume < BLOOD_VOLUME_NORMAL)
 				Hu.blood_volume = min(Hu.blood_volume+5, BLOOD_VOLUME_NORMAL) // water does nothing for hemophages. blood is a replacement
 		return
+	if(HAS_TRAIT(H, TRAIT_SANGUIVORE))
+		return
 	H.add_nausea(12)
 	H.adjustToxLoss(2)
 
@@ -92,6 +94,8 @@
 			Hu.adjust_nutrition(2)
 			if(Hu.blood_volume < BLOOD_VOLUME_NORMAL)
 				Hu.blood_volume = min(Hu.blood_volume+2, BLOOD_VOLUME_NORMAL) // even less effective than water for normal carbons.
+		return
+	if(HAS_TRAIT(H, TRAIT_SANGUIVORE))
 		return
 	H.add_nausea(18) //Do not drink dirty blood!
 	H.adjustToxLoss(4)
