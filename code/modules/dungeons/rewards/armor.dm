@@ -196,3 +196,15 @@
 	max_integrity = ARMOR_INT_SIDE_STEEL + ARTIFACT_SIDE_ARMOR_INTEGRITY
 	built_in_enchantment = /datum/magic_item/dungeon/dendor/built_in
 	artifact_glow = ARTIFACT_GLOW_GREEN
+
+/obj/item/clothing/head/roguetown/helmet/heavy/knight/gold/king/artifact
+	name = "helm of Judicael I"
+	desc = "What is little known amongst Azurian history is that the second Duke of the House of Karhart went on a three-yil expedition with three other Grenzelhoftian Dukes and one great magnate of Etrusca, invading the coast of Aavnr to rid it of orcish sea raiders. That expedition ended within a decade as the holy warriors were unable to hold ground on distant shores, but the helmet worn and blessed from the day of Judicael remains a symbol of royal and sacred might."
+	smeltresult = null
+	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_GOLD
+	artifact_tag = ARTIFACT_TAG_SACRED_REGALIA
+
+/obj/item/clothing/head/roguetown/helmet/heavy/knight/gold/king/artifact/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/artifact)

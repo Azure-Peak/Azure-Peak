@@ -274,7 +274,7 @@
 	AddComponent(/datum/component/artifact)
 
 /obj/item/rogueweapon/mace/steel/holyseemace/artifact
-	name = "Envoy's Holy See Mace"
+	name = "envoy's Holy See mace"
 	smeltresult = null
 	sellprice = ARTIFACT_SELLPRICE
 	artifact_glow = ARTIFACT_GLOW_YELLOW
