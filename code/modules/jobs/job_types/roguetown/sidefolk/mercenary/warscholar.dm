@@ -271,7 +271,6 @@
 
 	if(H.mind)
 		H.mind.AddSpell(new /datum/action/cooldown/spell/kinetic_pulse)
-		H.mind.AddSpell(new /datum/action/cooldown/spell/kinetic_pulse/self_pulse)
 		H.mind.AddSpell(new /obj/effect/proc_holder/spell/invoked/diminish)
 		H.mind.AddSpell(new /datum/action/cooldown/spell/vizier/restoration)
 		H.mind.AddSpell(new /datum/action/cooldown/spell/vizier/reversion)
