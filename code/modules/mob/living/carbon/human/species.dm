@@ -690,7 +690,8 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 #ifdef MATURESERVER
 		if(H.dna.species.hairyness)
 			var/mutable_appearance/bodyhair_overlay = mutable_appearance(H.dna.species.get_limbs_icon(H), "[H.dna.species.hairyness]", -BODY_LAYER)
-			bodyhair_overlay.color = "#" + H.hair_color
+			var/hairycolor = H.get_hair_color()
+			bodyhair_overlay.color = hairycolor
 			standing += bodyhair_overlay
 #endif
 
