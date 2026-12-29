@@ -210,7 +210,6 @@ GLOBAL_LIST_INIT(dungeon_bonus_loot, list(
 		/obj/item/clothing/ring/statamythortz = 20,
 		/obj/item/clothing/ring/statrontz = 20,
 		/obj/item/clothing/ring/dragon_ring = 10,
-		/obj/item/clothing/ring/statdorpel = 5,
 	)
 
 /obj/effect/spawner/lootdrop/dungeon_curio
