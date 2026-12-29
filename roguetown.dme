@@ -3727,6 +3727,7 @@
 #include "code\modules\spells\spell_types\wizard\kinesis\greater_kinetic_blast.dm"
 #include "code\modules\spells\spell_types\wizard\kinesis\kinesis_npc.dm"
 #include "code\modules\spells\spell_types\wizard\kinesis\kinetic_blast.dm"
+#include "code\modules\spells\spell_types\wizard\kinesis\kinetic_bond.dm"
 #include "code\modules\spells\spell_types\wizard\kinesis\kinetic_pulse.dm"
 #include "code\modules\spells\spell_types\wizard\kinesis\mass_fetch_repel.dm"
 #include "code\modules\spells\spell_types\wizard\kinesis\repulse.dm"

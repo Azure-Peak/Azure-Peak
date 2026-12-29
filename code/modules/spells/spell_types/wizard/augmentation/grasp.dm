@@ -42,15 +42,24 @@
 		to_chat(H, span_warning("[target] shares no bond with me!"))
 		return FALSE
 
+	channeling = TRUE
+	. = arcyne_grasp(H, target, channel_time)
+	channeling = FALSE
+
+/datum/action/cooldown/spell/proc/arcyne_grasp(mob/living/carbon/human/H, mob/living/target, channel_time, to_target = FALSE)
+	var/mob/living/mover = to_target ? H : target
+	var/mob/living/goal = to_target ? target : H
 	var/datum/beam/tether = H.Beam(target, "purple_lightning", time = channel_time)
 
-	H.visible_message(span_warning("[H] reaches toward [target], arcyne force arcing between them!"), span_notice("I lock onto [target] and begin to reel them in..."))
-	to_chat(target, span_warning("Arcyne force coils around you - [H] is wrenching you toward them! Ready yourself."))
-	target.balloon_alert_to_viewers("<font color='[spell_color]'>grasping!</font>")
+	if(to_target)
+		H.visible_message(span_warning("[H] reaches toward [target], arcyne force arcing between them!"), span_notice("I lock onto [target] and begin to reel myself in..."))
+		to_chat(target, span_warning("Arcyne force coils around you - [H] is wrenching toward you! Ready yourself."))
+	else
+		H.visible_message(span_warning("[H] reaches toward [target], arcyne force arcing between them!"), span_notice("I lock onto [target] and begin to reel them in..."))
+		to_chat(target, span_warning("Arcyne force coils around you - [H] is wrenching you toward them! Ready yourself."))
+	mover.balloon_alert_to_viewers("<font color='[spell_color]'>grasping!</font>")
 
-	channeling = TRUE
 	var/completed = do_after(H, channel_time, needhand = FALSE, progress = TRUE, no_interrupt = TRUE, allow_movement = TRUE)
-	channeling = FALSE
 	if(tether)
 		qdel(tether)
 	if(!completed)
@@ -66,14 +75,14 @@
 		to_chat(H, span_warning("[target] has slipped from my sight - the grasp fails!"))
 		return FALSE
 
-	var/turf/dest = get_turf(H)
-	var/turf/origin = get_turf(target)
-	target.balloon_alert_to_viewers("<font color='[spell_color]'>grasped!</font>")
-	do_teleport(target, dest, channel = TELEPORT_CHANNEL_MAGIC)
+	var/turf/dest = get_turf(goal)
+	var/turf/origin = get_turf(mover)
+	mover.balloon_alert_to_viewers("<font color='[spell_color]'>grasped!</font>")
+	do_teleport(mover, dest, channel = TELEPORT_CHANNEL_MAGIC)
 	new /obj/effect/temp_visual/blink(origin, H.dir)
 	new /obj/effect/temp_visual/blink(dest, H.dir)
 	playsound(origin, 'sound/magic/blink.ogg', 40, TRUE)
 	playsound(dest, 'sound/magic/blink.ogg', 50, TRUE)
 	new /obj/effect/temp_visual/spell_impact(dest, spell_color, spell_impact_intensity)
-	target.visible_message(span_warning("[target] is wrenched across the ground to [H]'s side!"), span_notice("Arcyne force yanks me across to [H]!"))
+	mover.visible_message(span_warning("[mover] is wrenched across the ground to [goal]'s side!"), span_notice("Arcyne force yanks me across to [goal]!"))
 	return TRUE

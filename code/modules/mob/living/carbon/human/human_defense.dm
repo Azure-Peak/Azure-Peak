@@ -58,7 +58,7 @@
 			if(intdamfactor != 1)
 				intdamage *= intdamfactor
 
-			if(has_status_effect(/datum/status_effect/buff/iron_skin))
+			if(has_status_effect(/datum/status_effect/buff/iron_skin) || kinetic_bond_warded())
 				intdamage *= 0.75
 
 			if(istype(used_weapon) && used_weapon.is_silver && ((used.smeltresult in list(/obj/item/ingot/aaslag, /obj/item/ingot/aalloy, /obj/item/ingot/purifiedaalloy, /obj/item/ingot/component/zizo, /obj/item/ingot/component/graggar, /obj/item/ingot/component/matthios, /obj/item/ingot/component/baotha, /obj/item/ingot/avantyne, /obj/item/ingot/vampire)) || used.GetComponent(/datum/component/cursed_item)))
@@ -105,7 +105,7 @@
 			if(intdamfactor != 1)
 				intdamage *= intdamfactor
 
-			if(has_status_effect(/datum/status_effect/buff/iron_skin))
+			if(has_status_effect(/datum/status_effect/buff/iron_skin) || kinetic_bond_warded())
 				intdamage *= 0.75
 
 			var/tempo_bonus = get_tempo_bonus(TEMPO_TAG_ARMOR_INTEGFACTOR)

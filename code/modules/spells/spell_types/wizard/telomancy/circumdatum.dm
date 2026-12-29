@@ -71,19 +71,18 @@
 		var/obj/effect/circumdatum_orb/orb = new()
 		orb_visuals += orb
 		owner.vis_contents += orb
-		spin_orb(orb, (i - 1) * (360 / orbs))
+		orb.circle((i - 1) * (360 / orbs))
 	owner.balloon_alert_to_viewers("<font color='[GLOW_COLOR_ARCANE]'>warded!</font>")
 
-/datum/status_effect/buff/circumdatum/proc/spin_orb(obj/effect/orb, phase)
-	var/radius = 16
+/obj/effect/circumdatum_orb/proc/circle(phase, radius = 16)
 	var/segments = 12
 	var/seg_time = 1.2
-	orb.pixel_x = round(radius * cos(phase))
-	orb.pixel_y = round(radius * sin(phase))
+	pixel_x = round(radius * cos(phase))
+	pixel_y = round(radius * sin(phase))
 	for(var/s in 1 to segments)
 		var/a = phase + (s * (360 / segments))
 		if(s == 1)
-			animate(orb, pixel_x = round(radius * cos(a)), pixel_y = round(radius * sin(a)), time = seg_time, loop = -1, flags = ANIMATION_PARALLEL)
+			animate(src, pixel_x = round(radius * cos(a)), pixel_y = round(radius * sin(a)), time = seg_time, loop = -1, flags = ANIMATION_PARALLEL)
 		else
 			animate(pixel_x = round(radius * cos(a)), pixel_y = round(radius * sin(a)), time = seg_time)
 
