@@ -53,13 +53,18 @@
 		for(var/turf/neighbor in range(1, tile))
 			shell[neighbor] = TRUE
 	for(var/turf/tile as anything in shell)
-		tile.turf_flags |= TURF_UNBREAKABLE
+		protect_boss_room_tile(tile)
 		var/turf/above = GET_TURF_ABOVE(tile)
 		if(above)
-			above.turf_flags |= TURF_UNBREAKABLE
-		for(var/obj/structure/barrier in tile)
-			if(istype(barrier, /obj/structure/bars) || istype(barrier, /obj/structure/roguewindow))
-				barrier.resistance_flags |= INDESTRUCTIBLE
+			protect_boss_room_tile(above)
+	for(var/obj/structure/boss_gate as anything in boss_gates)
+		boss_gate.resistance_flags |= INDESTRUCTIBLE
+
+/datum/dungeon/proc/protect_boss_room_tile(turf/tile)
+	tile.turf_flags |= TURF_UNBREAKABLE
+	for(var/obj/structure/barrier in tile)
+		if(istype(barrier, /obj/structure/bars) || istype(barrier, /obj/structure/roguewindow))
+			barrier.resistance_flags |= INDESTRUCTIBLE
 
 /datum/dungeon/proc/find_boss_room()
 	. = list()
