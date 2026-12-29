@@ -32,7 +32,7 @@
 	var/list/boss_guards = list()
 	var/list/ghost_boss_guards = list()
 	var/list/extra_bosses = DUNGEON_EXTRA_BOSSES
-	var/list/ghost_extra_bosses = DUNGEON_EXTRA_BOSSES
+	var/list/ghost_extra_bosses = DUNGEON_GHOST_EXTRA_BOSSES
 	var/horde_boss_fight = FALSE
 	var/fight_scale = 0
 	var/challenge_beaten = FALSE

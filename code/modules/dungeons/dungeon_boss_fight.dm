@@ -135,7 +135,7 @@
 /datum/dungeon/proc/get_extra_boss_count(fighters = count_fighters())
 	if(!length(extra_bosses) || !occupier?.extra_boss_allowed)
 		return 0
-	return extra_bosses[get_fight_rung(fighters) + 1]
+	return min(extra_bosses[get_fight_rung(fighters) + 1], max(DUNGEON_FIGHT_MAX_BOSSES - length(living_bosses), 0))
 
 /datum/dungeon/proc/drop_boss(mob/living/fallen)
 	for(var/datum/weakref/living_ref as anything in living_bosses.Copy())
@@ -204,7 +204,7 @@
 	return pick(turfs)
 
 /datum/dungeon/proc/get_fight_rung(fighters)
-	return FLOOR(fighters / DUNGEON_FIGHT_PLAYERS_PER_RUNG, 1)
+	return min(FLOOR(fighters / DUNGEON_FIGHT_PLAYERS_PER_RUNG, 1), DUNGEON_FIGHT_MAX_RUNG)
 
 /datum/dungeon/proc/scale_clear_budget(budget)
 	return round(budget * garrison_multiplier * (1 + DUNGEON_FIGHT_VALUE_PER_RUNG * get_fight_rung(fight_scale)))
