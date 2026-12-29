@@ -371,6 +371,8 @@ LICH SKELETONS
 
 	// Sapper-exclusive self-exploding spell
 	H.mind.AddSpell(new /obj/effect/proc_holder/spell/self/sapperbomb)
+	//uniquely, can always examine structure health
+	H.mind.AddSpell(new /obj/effect/proc_holder/spell/invoked/engineeranalyze/zizo)
 
 	H.adjust_skillrank(/datum/skill/combat/swords, 1, TRUE)
 	H.adjust_skillrank(/datum/skill/combat/axes, 3, TRUE)
@@ -388,13 +390,14 @@ LICH SKELETONS
 	H.adjust_skillrank(/datum/skill/craft/masonry, 4, TRUE)
 	H.adjust_skillrank(/datum/skill/craft/crafting, 4, TRUE)
 	H.adjust_skillrank(/datum/skill/craft/sewing, 4, TRUE)
+	H.adjust_skillrank(/datum/skill/craft/tanning, 4, TRUE)
 	H.adjust_skillrank(/datum/skill/craft/traps, 4, TRUE)
 	H.adjust_skillrank(/datum/skill/craft/blacksmithing, 3, TRUE) //Nessessities to work these better than virtue.
 	H.adjust_skillrank(/datum/skill/craft/armorsmithing, 3, TRUE)
 	H.adjust_skillrank(/datum/skill/craft/weaponsmithing, 3, TRUE)
 	H.adjust_skillrank(/datum/skill/craft/smelting, 3, TRUE)
 	H.adjust_skillrank(/datum/skill/craft/engineering, 4, TRUE) //Artificer construction specialist, keep higher
-	H.adjust_skillrank(/datum/skill/labor/mining, 4, TRUE)
+	H.adjust_skillrank(/datum/skill/labor/mining, 5, TRUE)
 	H.adjust_skillrank(/datum/skill/labor/lumberjacking, 6, TRUE) //Get up a deathfort, very fast by maximal yields from logs.
 
 	mask = /obj/item/clothing/mask/rogue/spectacles/golden //Structure inspection
@@ -830,10 +833,11 @@ LICH SKELETONS
 
 	//Our offensive kit
 	H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/divine_bolt/inhumen)
+	H.mind.AddSpell(new /datum/action/cooldown/spell/bonechill)
 	H.mind.AddSpell(new /datum/action/cooldown/spell/raise_deadite) //SPREAD THE... ROT? turn-player-corpses-into-player-zombies spell. No skeleton mitosis please.
 	//Our Utility Spells
-	H.mind.AddSpell(new /obj/effect/proc_holder/spell/invoked/diagnose/secular)
-	//No bone chill, Zizo miracle heals all limbs which is strong enough as is + scales to bones. Lesser formations will be making a lot of those.
+	H.mind.AddSpell(new /obj/effect/proc_holder/spell/invoked/diagnose/secular/zizo)
+	//No diagnosis for structures however, that's the sapper's job.
 
 	var/datum/devotion/C = new /datum/devotion(H, H.patron)
 	C.grant_miracles(H, cleric_tier = CLERIC_T1, passive_gain = CLERIC_REGEN_MAJOR, devotion_limit = CLERIC_REQ_1, start_maxed = TRUE)	//Major acolyte-level regeneration, capped to T1 since Zizo miracles don't work w/ lich's skeleton spam
