@@ -532,10 +532,7 @@
 	desc = "A bascinet with a conical visor, favored by those without snouts and whiskers. Nestle a feather or length of cloth onto the rim to display your allegiance."
 	icon_state = "roundface"
 	item_state = "roundface"
-	worn_x_dimension = 64
-	worn_y_dimension = 64
-	mob_overlay_icon = 'icons/roguetown/clothing/onmob/64x64/head.dmi'
-	bloody_icon = 'icons/effects/blood64.dmi'
+	worn_offsets = list("x" = 0, "y" = 3)
 
 /obj/item/clothing/head/roguetown/helmet/bascinet/pigface/roundface/ComponentInitialize()
 	..()
@@ -615,14 +612,10 @@
 // Warden Helmets
 /obj/item/clothing/head/roguetown/helmet/bascinet/antler
 	name = "warden's helmet"
-	desc = "A beastly snouted armet with the large horns of an elder saiga protruding from it. Residents of Azure Peak know not to fear such a sight in the wilds, for they are exclusively associated with the Azurian wardens."
-	icon = 'icons/roguetown/clothing/special/warden.dmi'
-	mob_overlay_icon = 'icons/roguetown/clothing/special/onmob/warden64.dmi'
-	bloody_icon = 'icons/effects/blood64.dmi'
+	desc = "A beastly snouted armet with the large horns of an elder saiga protruding from it. Residents of \
+	Azure Peak know not to fear such a sight in the wilds, for they are exclusively associated with the Azurian wardens."
 	icon_state = "wardenhelm"
 	adjustable = CAN_CADJUST
-	worn_x_dimension = 64
-	worn_y_dimension = 64
 	body_parts_covered = FULL_HEAD
 	flags_inv = HIDEEARS|HIDEFACE|HIDEHAIR|HIDESNOUT
 	flags_cover = HEADCOVERSEYES | HEADCOVERSMOUTH
@@ -630,6 +623,7 @@
 	smeltresult = /obj/item/ingot/steel
 	smelt_bar_num = 2
 	stack_fovs = TRUE
+	worn_offsets = list("x" = 0, "y" = 4)
 
 /obj/item/clothing/head/roguetown/helmet/bascinet/antler/ComponentInitialize()
 	..()
@@ -699,21 +693,15 @@
 	desc = "A hunter's leather hood with two linen layers, sewn larger than usual tooo accommodate a helmet, and fitted with the large horns of an elder saiga."
 	icon_state = "wardenhoodalt"
 	item_state = "wardenhoodalt"
-	icon = 'icons/roguetown/clothing/special/warden.dmi'
-	mob_overlay_icon = 'icons/roguetown/clothing/special/onmob/warden64.dmi'
-	worn_x_dimension = 64
-	worn_y_dimension = 64
-	bloody_icon = 'icons/effects/blood64.dmi'
+	worn_offsets = list("x" = 0, "y" = 4)
 
 /obj/item/clothing/head/roguetown/helmet/sallet/warden/bloakbarbute
 	name = "woad blessed barbute"
-	desc = "A blend of the old and new. Tradition and Innovation. Forgesteel, blessed with the creations of the Woad-Mother. Songs and Dance learned over centuries now regrow yonder the surface, defending its wearer once more against the Metal Hordes."
-	icon = 'icons/roguetown/clothing/special/warden.dmi'
-	mob_overlay_icon = 'icons/roguetown/clothing/special/onmob/warden64.dmi'
+	desc = "A blend of the old and new. Tradition and Innovation. Forgesteel, blessed with the creations of \
+	the Woad-Mother. Songs and Dance learned over centuries now regrow yonder the surface, defending its wearer \
+	once more against the Metal Hordes."
 	icon_state = "bloak_barbute"
-	worn_x_dimension = 64
-	worn_y_dimension = 64
-	bloody_icon = 'icons/effects/blood64.dmi'
+	worn_offsets = list("x" = 0, "y" = 3)
 
 /obj/item/clothing/head/roguetown/roguehood/warden/munitioneer
 	name = "forgehound's hood"
@@ -733,11 +721,8 @@
 	body_parts_covered = HEAD|HAIR|EARS
 	icon_state = "bronzehelmet"
 	item_state = "bronzehelmet"
-	worn_x_dimension = 64
-	worn_y_dimension = 64
-	mob_overlay_icon = 'icons/roguetown/clothing/onmob/64x64/head.dmi'
-	bloody_icon = 'icons/effects/blood64.dmi'
 	smeltresult = /obj/item/ingot/bronze
+	worn_offsets = list("x" = 0, "y" = 5)
 
 /obj/item/clothing/head/roguetown/helmet/bronze/attackby(obj/item/W, mob/living/user, params)
 	..()
@@ -824,11 +809,8 @@
 	icon_state = "headcage"
 	item_state = "headcage"
 	smelt_bar_num = 2
-	worn_x_dimension = 64
-	worn_y_dimension = 64
-	mob_overlay_icon = 'icons/roguetown/clothing/onmob/64x64/head.dmi'
-	bloody_icon = 'icons/effects/blood64.dmi'
 	smeltresult = /obj/item/ingot/iron
+	worn_offsets = list("x" = 0, "y" = 1)
 
 /obj/item/clothing/head/roguetown/helmet/baotha
 	name = "saccharine sallet"

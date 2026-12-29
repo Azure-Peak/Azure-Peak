@@ -255,7 +255,7 @@
 	name = "cap"
 	desc = "A light cap made of cloth, usually worn under a helmet."
 	slot_flags = ITEM_SLOT_MASK|ITEM_SLOT_HEAD //Meant to be worn under helmets pmuch
-	icon = 'icons/roguetown/clothing/head.dmi'
+	icon = 'icons/roguetown/clothing/object/head.dmi'
 	mob_overlay_icon = 'icons/roguetown/clothing/onmob/head.dmi' //Overrides slot icon behavior
 	icon_state = "armingcap"
 	item_state = "armingcap"
@@ -474,6 +474,7 @@
 	worn_x_dimension = 64
 	worn_y_dimension = 64
 	sewrepair = TRUE
+	worn_offsets = list("x" = 0, "y" = 3)
 
 /obj/item/clothing/head/roguetown/priesthat/bishop
 	name = "bishop's hat"
@@ -557,17 +558,14 @@
 	name = "wizard hat"
 	desc = "Used to distinguish dangerous wizards from senile old men."
 	icon_state = "wizardhat"
-	mob_overlay_icon = 'icons/roguetown/clothing/onmob/64x64/head.dmi'
-	bloody_icon = 'icons/effects/blood64.dmi'
 	detail_tag = "_detail"
 	altdetail_tag = "_detailalt"
 	dynamic_hair_suffix = "+generic"
 	color = CLOTHING_MAGE_BLUE
 	detail_color = CLOTHING_GOLD
 	altdetail_color = CLOTHING_BROWN
-	worn_x_dimension = 64
-	worn_y_dimension = 64
 	sewrepair = TRUE
+	worn_offsets = list("x" = 0, "y" = 3)
 
 /obj/item/clothing/head/roguetown/wizhat/Initialize(mapload)
 	. = ..()
@@ -667,7 +665,7 @@
 	item_state = "witch"
 	detail_tag = "_detail"
 	altdetail_tag = "_detailalt"
-	icon = 'icons/roguetown/clothing/head.dmi'
+	icon = 'icons/roguetown/clothing/object/head.dmi'
 	sewrepair = TRUE
 	color = CLOTHING_BLACK
 	detail_color = CLOTHING_BROWN

@@ -7,7 +7,7 @@
 	color = CLOTHING_BROWN
 	icon_state = "basichood"
 	item_state = "basichood"
-	icon = 'icons/roguetown/clothing/head.dmi'
+	icon = 'icons/roguetown/clothing/object/head.dmi'
 	mob_overlay_icon = 'icons/roguetown/clothing/onmob/head.dmi' //Overrides slot icon behavior
 	alternate_worn_layer	= 8.9 //On top of helmet
 	body_parts_covered = NECK|HAIR|EARS|HEAD
@@ -96,7 +96,7 @@
 	flags_inv = HIDEHAIR|HIDEFACIALHAIR|HIDEFACE|HIDEEARS
 	sleevetype = null
 	sleeved = null
-	icon = 'icons/roguetown/clothing/head.dmi'
+	icon = 'icons/roguetown/clothing/object/head.dmi'
 	mob_overlay_icon = 'icons/roguetown/clothing/onmob/head.dmi' //Overrides slot icon behavior
 	alternate_worn_layer	= 8.9 //On top of helmet
 	body_parts_covered = HEAD|HAIR|EARS|NECK
@@ -181,7 +181,7 @@
 	color = null
 	icon_state = "astratahood"
 	item_state = "astratahood"
-	icon = 'icons/roguetown/clothing/head.dmi'
+	icon = 'icons/roguetown/clothing/object/head.dmi'
 	body_parts_covered = NECK
 	slot_flags = ITEM_SLOT_HEAD|ITEM_SLOT_MASK
 	dynamic_hair_suffix = ""
@@ -205,10 +205,7 @@
 	adjustable = CAN_CADJUST
 	toggle_icon_state = TRUE
 	max_integrity = 180
-	worn_x_dimension = 64
-	worn_y_dimension = 64
-	mob_overlay_icon = 'icons/roguetown/clothing/onmob/64x64/head.dmi' //Uses the new 'greatplume + orle' system. If this glitches out, I made sure to include a fully-prepared 32x32 version - with details - in head.dmi.
-	bloody_icon = 'icons/effects/blood64.dmi'
+	worn_offsets = list("x" = 0, "y" = 2)
 
 /obj/item/clothing/head/roguetown/roguehood/nochood
 	name = "moon hood"
@@ -216,7 +213,7 @@
 	color = null
 	icon_state = "nochood"
 	item_state = "nochood"
-	icon = 'icons/roguetown/clothing/head.dmi'
+	icon = 'icons/roguetown/clothing/object/head.dmi'
 	body_parts_covered = NECK
 	dynamic_hair_suffix = ""
 	sewrepair = TRUE
@@ -233,7 +230,7 @@
 	color = null
 	icon_state = "abyssorhood"
 	item_state = "abyssorhood"
-	icon = 'icons/roguetown/clothing/head.dmi'
+	icon = 'icons/roguetown/clothing/object/head.dmi'
 	body_parts_covered = NECK
 	slot_flags = ITEM_SLOT_HEAD|ITEM_SLOT_MASK
 	dynamic_hair_suffix = ""
@@ -248,7 +245,7 @@
 	name = "opera hood"
 	desc = "An opera mask worn by the faithful of Eora, usually during their rituals. Comes with a hood that can be pulled up for warmth."
 	color = null
-	icon = 'icons/roguetown/clothing/head.dmi'
+	icon = 'icons/roguetown/clothing/object/head.dmi'
 	mob_overlay_icon = 'icons/roguetown/clothing/onmob/64x64/head.dmi'
 	icon_state = "eorahood"
 	bloody_icon = 'icons/effects/blood64.dmi'
@@ -284,7 +281,7 @@
 	color = null
 	icon_state = "undividedhood"
 	item_state = "undividedhood"
-	icon = 'icons/roguetown/clothing/head.dmi'
+	icon = 'icons/roguetown/clothing/object/head.dmi'
 	body_parts_covered = NECK
 	slot_flags = ITEM_SLOT_HEAD|ITEM_SLOT_MASK
 	hidesnoutADJ = FALSE
@@ -302,11 +299,8 @@
 	name = "eoran hood"
 	desc = "A hood of devotees of Eora, coupled with her silver cabbit mask. Does not pacify the wearer for every rose has it's thorns."
 	color = null
-	icon = 'icons/roguetown/clothing/head.dmi'
-	mob_overlay_icon = 'icons/roguetown/clothing/onmob/64x64/head.dmi'
-	bloody_icon = 'icons/effects/blood64.dmi'
-	worn_x_dimension = 64
-	worn_y_dimension = 64
+	icon = 'icons/roguetown/clothing/object/head.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/onmob/head.dmi'
 	icon_state = "eoramonk"//Stonekeep sprite
 	item_state = "eoramonk"
 	body_parts_covered = NECK
@@ -321,6 +315,7 @@
 	max_integrity = 180
 	salvage_result = /obj/item/natural/cloth
 	salvage_amount = 1
+	worn_offsets = list("x" = 0, "y" = 1)
 
 /obj/item/clothing/head/roguetown/roguehood/ravox
 	name = "ravox hood"
@@ -328,7 +323,7 @@
 	color = null
 	icon_state = "ravoxhood"
 	item_state = "ravoxhood"
-	icon = 'icons/roguetown/clothing/head.dmi'
+	icon = 'icons/roguetown/clothing/object/head.dmi'
 	body_parts_covered = NECK
 	slot_flags = ITEM_SLOT_HEAD|ITEM_SLOT_MASK
 	hidesnoutADJ = FALSE
@@ -348,7 +343,7 @@
 	color = "#999999"
 	icon_state = "monkhood"
 	item_state = "monkhood"
-	icon = 'icons/roguetown/clothing/head.dmi'
+	icon = 'icons/roguetown/clothing/object/head.dmi'
 	body_parts_covered = NECK
 	slot_flags = ITEM_SLOT_HEAD|ITEM_SLOT_MASK
 	hidesnoutADJ = FALSE

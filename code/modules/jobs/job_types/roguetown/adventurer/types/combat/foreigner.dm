@@ -899,35 +899,6 @@
 		),
 	)
 
-/obj/item/clothing/head/roguetown/helmet/heavy/elven_helm/autumn
-	name = "autumnwoad elven helm"
-	desc = "A helmet of thickly woven trunk, kept alive by ancient song and bristled with leaves \
-	of perpetual autumnage. Unblossomed woadmaille can be splintered far easier than their \
-	springlyfed counterparts, but - consequently - becomes far lighter to maneuver with. </br>'..the \
-	winter winds will be much colder, now you're not here..'"
-	icon = 'icons/roguetown/clothing/special/race_armor.dmi'
-	mob_overlay_icon = 'icons/roguetown/clothing/special/onmob/race_armor.dmi'
-	icon_state = "awelfhead"
-	item_state = "awelfhead"
-	bloody_icon = 'icons/effects/blood64.dmi'
-	armor_class = ARMOR_CLASS_LIGHT //Very good protection against stabbing and crushing, but completely unprotected to cutting and chopping. Unique to this specific class, and appropriately weakened to compensate.
-	max_integrity = ARMOR_INT_HELMET_HARDLEATHER //-15% durability hit, with 250HP instead of 300HP.
-
-/obj/item/clothing/head/roguetown/helmet/heavy/elven_helm/autumn/light
-	name = "autumnwoad elven barbute"
-	desc = "A helmet of woven trunk, kept alive by ancient song and bristled with leaves \
-	of perpetual autumnage. Unblossomed woadmaille can be splintered far easier than their \
-	springlyfed counterparts, but - consequently - becomes far lighter to maneuver with. </br>'..the \
-	winter winds will be much colder, now you're not here..'"
-	icon = 'icons/roguetown/clothing/special/race_armor.dmi'
-	mob_overlay_icon = 'icons/roguetown/clothing/special/onmob/race_armor.dmi'
-	icon_state = "awelfheadalt"
-	item_state = "awelfheadalt"
-	bloody_icon = 'icons/effects/blood64.dmi'
-	armor_class = ARMOR_CLASS_LIGHT //Very good protection against stabbing and crushing, but completely unprotected to cutting and chopping. Unique to this specific class, and appropriately weakened to compensate.
-	max_integrity = ARMOR_INT_HELMET_LEATHER //-33% durability hit, with 200HP instead of 300HP.
-	body_parts_covered = HEAD|HAIR|NOSE|EARS
-
 /obj/item/clothing/cloak/forrestercloak/autumn
 	name = "autumneer cloak"
 	desc = "'A gentle rain falls softly on my weary eyes, as if to hide a lonely tear.. my life will be forever autumn..'"
@@ -947,8 +918,8 @@
 	back to that familiar crimson hue, whenever they're stricken with the yearning of \
 	tymes past. </br>'Like the sun through the trees you came to love me.. and like a leaf on a breeze, you blew away..'"
 		//Uniquely wearable among all races, as it's 'unblossomed' and appropriately malleable enough to fit on smaller bodies.
-	icon = 'icons/roguetown/clothing/special/race_armor.dmi'
-	mob_overlay_icon = 'icons/roguetown/clothing/special/onmob/race_armor.dmi'
+	icon = 'icons/roguetown/clothing/special/culturearmor.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/special/culturearmor_onmob.dmi'
 	icon_state = "awelfchest"
 	item_state = "awelfchest"
 	armor_class = ARMOR_CLASS_LIGHT //Ditto.
@@ -961,8 +932,8 @@
 	emotions of its wearer - for even the eldest of the Black Oaks can see their bark shifting \
 	back to that familiar crimson hue, whenever they're stricken with the yearning of \
 	tymes past. </br>'Like the sun through the trees you came to love me.. and like a leaf on a breeze, you blew away..'"
-	icon = 'icons/roguetown/clothing/special/race_armor.dmi'
-	mob_overlay_icon = 'icons/roguetown/clothing/special/onmob/race_armor.dmi'
+	icon = 'icons/roguetown/clothing/special/culturearmor.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/special/culturearmor_onmob.dmi'
 	icon_state = "awelfchestalt"
 	item_state = "awelfchestalt"
 	max_integrity = ARMOR_INT_CHEST_LIGHT_MASTER //-33% durability hit, with 300 instead of 500HP.
@@ -975,8 +946,8 @@
 	its living joints, wicking away sweat like a sponge to water. </br>'Through autumn's golden gown \
 	we used to kick our way, you always loved this time of year..'"
 
-	icon = 'icons/roguetown/clothing/special/race_armor.dmi'
-	mob_overlay_icon = 'icons/roguetown/clothing/special/onmob/race_armor.dmi'
+	icon = 'icons/roguetown/clothing/special/culturearmor.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/special/culturearmor_onmob.dmi'
 	icon_state = "awelfhand"
 	item_state = "awelfhand"
 	max_integrity = ARMOR_INT_SIDE_LEATHER - 25 // -20% durability hit, with 175HP instead of 225HP.
@@ -987,11 +958,8 @@
 	of perpetual autumnage. It is said that a Black Oak's armor will only fully blossom once they've \
 	earned the mantle of guardianship; to forsake one's oath to nature is to dispel the ancient songs, \
 	and to let the bark wither away. </br>'..those fallen leaves lie undisturbed now, 'cause you're not here!'"
-
-	icon = 'icons/roguetown/clothing/special/race_armor.dmi'
-	mob_overlay_icon = 'icons/roguetown/clothing/special/onmob/race_armor.dmi'
+	icon = 'icons/roguetown/clothing/special/culturearmor.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/special/culturearmor_onmob.dmi'
 	icon_state = "awelfshoes"
 	item_state = "awelfshoes"
 	max_integrity = ARMOR_INT_SIDE_LEATHER - 25 // -20% durability hit, with 175HP instead of 225HP.
-
-//

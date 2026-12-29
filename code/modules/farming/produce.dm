@@ -82,8 +82,6 @@
 	return TRUE
 
 /obj/item/reagent_containers/food/snacks/grown/wheat
-	dish_type = DISH_VEGETABLE
-	seed = /obj/item/seeds/wheat
 	name = "wheat grain"
 	desc = "Wheat grains, ready to be milled into powder."
 	icon = 'icons/roguetown/items/produce.dmi'
@@ -96,10 +94,10 @@
 	mill_result = /obj/item/reagent_containers/powder/flour
 	slice_path = /obj/item/reagent_containers/food/snacks/rogue/bulgur_raw
 	slices_num = 1
+	dish_type = DISH_VEGETABLE
+	seed = /obj/item/seeds/wheat
 
 /obj/item/reagent_containers/food/snacks/grown/oat
-	dish_type = DISH_VEGETABLE
-	seed = /obj/item/seeds/wheat/oat
 	name = "oat grain"
 	desc = "Oat grains, ready to be milled and boiled."
 	icon = 'icons/roguetown/items/produce.dmi'
@@ -110,9 +108,10 @@
 	tastes = list("oat" = 1)
 	grind_results = list(/datum/reagent/floure = 10)
 	mill_result = /obj/item/reagent_containers/powder/flour
+	dish_type = DISH_VEGETABLE
+	seed = /obj/item/seeds/wheat/oat
 
 /obj/item/reagent_containers/food/snacks/grown/rice
-	seed = /obj/item/seeds/rice
 	name = "rice grain"
 	desc = "Rice grains, ready to be worked with water to be cleaned."
 	icon = 'icons/roguetown/items/produce.dmi'
@@ -123,10 +122,9 @@
 	tastes = list("rice" = 1)
 	grind_results = list(/datum/reagent/floure = 10)
 	mill_result = /obj/item/reagent_containers/powder/flour
+	seed = /obj/item/seeds/rice
 
 /obj/item/reagent_containers/food/snacks/grown/maize
-	dish_type = DISH_VEGETABLE
-	seed = /obj/item/seeds/maize
 	name = "maize"
 	desc = "A cob of maize. Mill it into cornmeal, or roast it whole."
 	icon = 'icons/roguetown/items/produce.dmi'
@@ -138,10 +136,10 @@
 	grind_results = list(/datum/reagent/floure = 10)
 	mill_result = /obj/item/reagent_containers/powder/flour/cornmeal
 	fried_type = /obj/item/reagent_containers/food/snacks/rogue/grilledcorn
+	dish_type = DISH_VEGETABLE
+	seed = /obj/item/seeds/maize
 
 /obj/item/reagent_containers/food/snacks/grown/apple
-	dish_type = DISH_FRUIT
-	seed = /obj/item/seeds/apple
 	name = "apple"
 	desc = "Deliciously crisp and fragrant. It's said that archers will sometimes \
 	place these crimson fruits atop another's head, in order to flaunt their accuracy \
@@ -153,7 +151,7 @@
 	tastes = list("apple" = 1)
 	trash = /obj/item/trash/applecore
 	faretype = FARE_POOR
-	mob_overlay_icon = 'icons/roguetown/clothing/onmob/64x64/head.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/onmob/head64.dmi'
 	bloody_icon = 'icons/effects/blood64.dmi'
 	slot_flags = ITEM_SLOT_HEAD
 	worn_x_dimension = 64
@@ -164,6 +162,8 @@
 	slice_path = /obj/item/reagent_containers/food/snacks/rogue/fruit/apple_sliced
 	slices_num = 3
 	chopping_sound = TRUE
+	dish_type = DISH_FRUIT
+	seed = /obj/item/seeds/apple
 	var/equippedloc = null
 	var/list/bitten_names = list()
 	var/busy = FALSE // this is set to true at the start of the marriage flow to prevent spamclicking from fucking everything up
@@ -203,7 +203,6 @@
 				H.dropItemToGround(H.head)
 
 /obj/item/reagent_containers/food/snacks/grown/fruit
-	dish_type = DISH_FRUIT
 	name = "generic fruit"
 	desc = "Uh oh, this shouldn't be here."
 	bitesize = 2
@@ -212,6 +211,7 @@
 	rotprocess = SHELFLIFE_DECENT
 	chopping_sound = TRUE
 	splat_type = /obj/effect/decal/cleanable/food/plant_smudge
+	dish_type = DISH_FRUIT
 
 /obj/item/reagent_containers/food/snacks/grown/fruit/pear
 	name = "pear"
@@ -250,19 +250,6 @@
 	splat_color = "#FFA500"
 	juice_results = list(/datum/reagent/consumable/juice/orange = JUICE_YIELD)
 
-/obj/item/reagent_containers/food/snacks/grown/fruit/tangerine_sugared
-	cuisine = CUISINE_RANESHENI
-	dish_type = DISH_FRUIT|DISH_SWEET
-	name = "smothered tangerine"
-	desc = "Sugared tangerines, smothered in sweetness and awaiting to be baptized in a pot of boiling fat."
-	icon_state = "tangerinesugar"
-	faretype = FARE_FINE
-	splat_color = "#FFA500"
-	tastes = list("overpoweringly sweet" = 1)
-	list_reagents = list(/datum/reagent/consumable/nutriment = NUTRITION_THREE_QUARTER_MEAL)
-	eat_effect = /datum/status_effect/buff/sweet
-	juice_results = list(/datum/reagent/consumable/juice/orange = JUICE_YIELD)
-
 /obj/item/reagent_containers/food/snacks/grown/fruit/plum
 	name = "plum"
 	seed = /obj/item/seeds/plum
@@ -288,19 +275,6 @@
 	icon_state = "blackberry"
 	tastes = list("blackberry" = 1)
 	splat_color = "#272C3F"
-	juice_results = list(/datum/reagent/consumable/juice/blackberry = JUICE_YIELD)
-
-/obj/item/reagent_containers/food/snacks/grown/fruit/blackberry_sugared
-	cuisine = CUISINE_RANESHENI
-	dish_type = DISH_FRUIT|DISH_SWEET
-	name = "smothered blackberry"
-	desc = "Sugared blackberries, smothered in sweetness and awaiting to be baptized in a pot of boiling fat."
-	icon_state = "blackberrysugar"
-	faretype = FARE_FINE
-	splat_color = "#272C3F"
-	tastes = list("overpoweringly sweet" = 1)
-	list_reagents = list(/datum/reagent/consumable/nutriment = NUTRITION_THREE_QUARTER_MEAL)
-	eat_effect = /datum/status_effect/buff/sweet
 	juice_results = list(/datum/reagent/consumable/juice/blackberry = JUICE_YIELD)
 
 /obj/item/reagent_containers/food/snacks/grown/fruit/raspberry
@@ -343,7 +317,6 @@
 	icon_state = "tomato_sauce"
 	tastes = list("to" = 1, "ma" = 1)
 	splat_color = "#CD5320"
-
 
 /obj/item/reagent_containers/food/snacks/grown/berries/rogue
 	dish_type = DISH_FRUIT
@@ -406,10 +379,10 @@
 	color_index = "bad"
 
 /obj/item/reagent_containers/food/snacks/grown/nut
-	dish_type = DISH_FRUIT
 	name = "rocknut"
 	desc = "A fragrant nut with stimulating properties, oft-delighted with herbal sugar. Its powder is valuable for fashioning zigs and allspices."
 	seed = /obj/item/seeds/nut
+	dish_type = DISH_FRUIT
 	icon_state = "rocknuts"
 	tastes = list("nutty" = 1)
 	filling_color = "#6b4d18"
@@ -418,21 +391,7 @@
 	grind_results = list(/datum/reagent/consumable/acorn_powder = 4)
 	mill_result = /obj/item/reagent_containers/powder/rocknut
 
-/obj/item/reagent_containers/food/snacks/grown/nut_sugared
-	cuisine = CUISINE_RANESHENI
-	dish_type = DISH_SWEET|DISH_FRUIT
-	name = "smothered rocknut"
-	desc = "Sugary rocknuts, smothered in herbal sweetness and awaiting a baptism in boiling fat."
-	icon_state = "rocknutssugar"
-	faretype = FARE_FINE
-	tastes = list("overpoweringly sweet and nutty" = 1)
-	filling_color = "#6b4d18"
-	list_reagents = list(/datum/reagent/consumable/nutriment = NUTRITION_THREE_QUARTER_MEAL)
-	grind_results = list(/datum/reagent/consumable/acorn_powder = 4)
-	eat_effect = /datum/status_effect/buff/sweet
-
 /obj/item/reagent_containers/food/snacks/grown/sugarcane
-	seed = /obj/item/seeds/sugarcane
 	name = "sugarcane"
 	desc = "A tall, leafy plant with a thick, fibrous stalk. It can be milled into sugar. Commonly eaten as a snack in part of Lingyue."
 	icon_state = "sugarcane"
@@ -445,6 +404,7 @@
 	rotprocess = null
 	mill_result = /obj/item/reagent_containers/food/snacks/sugar
 	grind_results = list(/datum/reagent/consumable/sugar = 10)
+	seed = /obj/item/seeds/sugarcane
 
 /obj/item/reagent_containers/food/snacks/sugar
 	name = "sugar"
@@ -485,7 +445,6 @@
 	grind_results = list(/datum/reagent/consumable/allspice = 1)
 
 /obj/item/reagent_containers/food/snacks/grown/vegetable/turnip
-	dish_type = DISH_VEGETABLE
 	name = "turnip"
 	desc = "A shield against hunger, naught else."
 	seed = /obj/item/seeds/turnip
@@ -498,8 +457,8 @@
 	chopping_sound = TRUE
 	dropshrink = 0.9
 	rotprocess = SHELFLIFE_EXTREME
+	dish_type = DISH_VEGETABLE
 
-/*	..................	Sunflower	................... */
 /obj/item/reagent_containers/food/snacks/grown/sunflower
 	name = "sunflower"
 	desc = "A large, bright yellow flower. Can be worn on the head."
@@ -515,10 +474,183 @@
 	dropshrink = 0.8
 	rotprocess = null
 
-//pyroclastic flowers - stonekeep port
+/obj/item/reagent_containers/food/snacks/grown/rogue/swampweed
+	name = "swampweed"
+	desc = "A pipeweed with pungent odor and a sparkling surface."
+	icon_state = "swampweed"
+	filling_color = "#008000"
+	bitesize_mod = 1
+	list_reagents = list(/datum/reagent/consumable/nutriment = 1, /datum/reagent/berrypoison = 5)
+	tastes = list("sweet" = 1,"bitterness" = 1)
+	eat_effect = /datum/status_effect/debuff/badmeal
+	rotprocess = SHELFLIFE_SHORT
+	seed = /obj/item/seeds/swampweed
+
+/obj/item/reagent_containers/food/snacks/grown/rogue/pipeweed
+	name = "westleach leaf"
+	desc = "A pipeweed prized for its rich flavor."
+	icon_state = "westleach"
+	filling_color = "#008000"
+	bitesize_mod = 1
+	tastes = list("sweet" = 1,"bitterness" = 1)
+	list_reagents = list(/datum/reagent/drug/westleach = 2, /datum/reagent/consumable/nutriment = 1, /datum/reagent/berrypoison = 5)
+	grind_results = list(/datum/reagent/drug/westleach = 5)
+	eat_effect = /datum/status_effect/debuff/badmeal
+	rotprocess = SHELFLIFE_SHORT
+	seed = /obj/item/seeds/pipeweed
+
+/obj/item/reagent_containers/food/snacks/grown/rogue/pipeweeddry
+	name = "westleach leaf"
+	desc = "A dried pipeweed, ready to smoke."
+	icon_state = "westleachd"
+	dry = TRUE
+	pipe_reagents = list(/datum/reagent/drug/westleach = 30)
+	eat_effect = /datum/status_effect/debuff/badmeal
+	list_reagents = list(/datum/reagent/drug/westleach = 5, /datum/reagent/consumable/nutriment = 1)
+	grind_results = list(/datum/reagent/drug/westleach = 10)
+	seed = null
+
+/obj/item/reagent_containers/food/snacks/grown/rogue/swampweeddry
+	name = "swampweed"
+	desc = "A prepared pipeweed prized for its foggy effects."
+	icon_state = "swampweedd"
+	dry = TRUE
+	pipe_reagents = list(/datum/reagent/drug/swampweed = 30)
+	list_reagents = list(/datum/reagent/drug/swampweed = 2,/datum/reagent/consumable/nutriment = 1)
+	grind_results = list(/datum/reagent/drug/swampweed = 5)
+	eat_effect = /datum/status_effect/debuff/badmeal
+	seed = null
+
+/obj/item/reagent_containers/food/snacks/grown/onion/rogue
+	name = "onion"
+	desc = "A wonderful vegetable with many layers and broad flavor profile."
+	slice_path = /obj/item/reagent_containers/food/snacks/rogue/veg/onion_sliced
+	chopping_sound = TRUE
+	dropshrink = 0.8
+	icon_state = "onion"
+	slices_num = 2
+	tastes = list("spicy sweetness" = 1)
+	bitesize = 2
+	list_reagents = list(/datum/reagent/consumable/nutriment = 2)
+	rotprocess = null
+	seed = /obj/item/seeds/onion
+	dish_type = DISH_VEGETABLE
+
+/obj/item/reagent_containers/food/snacks/grown/cabbage/rogue
+	name = "cabbage"
+	desc = "A dense leafed vegetable, crunchy and ripe. A symbol of prosperity for elves."
+	icon_state = "cabbage"
+	tastes = list("blandness" = 1)
+	bitesize = 10
+	list_reagents = list(/datum/reagent/consumable/nutriment = 5)
+	slices_num = 3
+	slice_path = /obj/item/reagent_containers/food/snacks/rogue/veg/cabbage_sliced
+	chopping_sound = TRUE
+	rotprocess = SHELFLIFE_LONG
+	seed = /obj/item/seeds/cabbage
+	dish_type = DISH_VEGETABLE
+
+/obj/item/reagent_containers/food/snacks/grown/potato/rogue
+	name = "potato"
+	desc = "A spud, dwarven icon of growth. Can be eaten raw."
+	icon_state = "potato"
+	eat_effect = null
+	tastes = list("potato" = 1)
+	bitesize = 2
+	list_reagents = list(/datum/reagent/consumable/nutriment = 1)
+	slices_num = 2
+	slice_path = /obj/item/reagent_containers/food/snacks/rogue/veg/potato_sliced
+	cooked_type = /obj/item/reagent_containers/food/snacks/rogue/preserved/potato_baked
+	chopping_sound = TRUE
+	rotprocess = null
+	seed = /obj/item/seeds/potato
+	dish_type = DISH_VEGETABLE
+
+/obj/item/reagent_containers/food/snacks/grown/garlick/rogue
+	name = "garlick bulb"
+	desc = "Hated by the foule vampyres that lurk in the dark - garlick!"
+	icon_state = "garlick"
+	slices_num = 5
+	slice_path = /obj/item/reagent_containers/food/snacks/rogue/veg/garlick_clove
+	eat_effect = null
+	tastes = list("pungent savoriness" = 1)
+	bitesize = 2
+	list_reagents = list(/datum/reagent/consumable/nutriment = 1, /datum/reagent/water/blessed = 2)
+	rotprocess = null
+	chopping_sound = TRUE
+	seed = /obj/item/seeds/garlick
+	dish_type = DISH_VEGETABLE
+
+/obj/item/reagent_containers/food/snacks/grown/rogue/poppy
+	name = "poppy" // poppies, from vanderlin
+	desc = "For their crimson beauty and the sedating effect of their crushed seeds, these flowers are considered a symbol of Eora."
+	icon_state = "poppy"
+	seed = /obj/item/seeds/poppy
+	throwforce = 0
+	w_class = WEIGHT_CLASS_TINY
+	throw_speed = 1
+	throw_range = 3
+	list_reagents = list(/datum/reagent/consumable/nutriment = 0)
+	dropshrink = 0.5
+	rotprocess = null
+
+/obj/item/reagent_containers/food/snacks/grown/coffee
+	name = "coffee cherry"
+	desc = "A small sweet, small red fruit that contains coffee bean(s) inside. Can be grounded in a millstone for coffee beans."
+	icon_state = "coffee"
+	seed = /obj/item/seeds/coffee
+	tastes = list("hibicus sweetness" = 1)
+	bitesize = 1
+	list_reagents = list(/datum/reagent/consumable/nutriment = 1)
+	mill_result = /obj/item/reagent_containers/food/snacks/grown/coffeebeans
+	rotprocess = null
+
+/obj/item/reagent_containers/food/snacks/grown/tea
+	name = "tea leaves"
+	desc = "Tea leaves plucked from the plant. It is still fresh and needs to be dried before use."
+	icon_state = "tea"
+	seed = /obj/item/seeds/tea
+	tastes = list("grass" = 1)
+	bitesize = 1
+	list_reagents = list(/datum/reagent/consumable/nutriment = 1)
+	rotprocess = null
+
+/obj/item/reagent_containers/food/snacks/grown/carrot
+	name = "carrot"
+	desc = "A long vegetable said to help with eyesight. Often baked"
+	icon_state = "carrot"
+	cooked_type = /obj/item/reagent_containers/food/snacks/rogue/preserved/carrot_baked
+	tastes = list("carrot" = 1)
+	dropshrink = 0.75
+	seed = /obj/item/seeds/carrot
+	dish_type = DISH_VEGETABLE
+
+/obj/item/reagent_containers/food/snacks/grown/cucumber
+	name = "cucumber"
+	desc = "A long, green vegetable that is crunchy and refreshing. Can be sliced for easier consumption."
+	icon_state = "cucumber"
+	dropshrink = 0.75
+	slices_num = 2
+	slice_path = /obj/item/reagent_containers/food/snacks/rogue/veg/cucumber_sliced
+	tastes = list("cucumber" = 1)
+	chopping_sound = TRUE
+	seed = /obj/item/seeds/cucumber
+	dish_type = DISH_VEGETABLE
+
+/obj/item/reagent_containers/food/snacks/grown/eggplant
+	name = "eggplant"
+	desc = "A large, purple vegetable with a mild taste. Can be carved to be filled up."
+	icon_state = "eggplant"
+	slices_num = 1
+	slice_path = /obj/item/reagent_containers/food/snacks/rogue/eggplantcarved
+	slice_sound = TRUE
+	seed = /obj/item/seeds/eggplant
+	dish_type = DISH_VEGETABLE
+
+// Plants, Fyritius.
+	// Very, very important for combating supernatural foes. Do not eat.
 /obj/item/reagent_containers/food/snacks/grown/rogue/fyritius
-	name = "fyritius flower"
-	seed = /obj/item/herbseed/fyritius //you are an herb now
+	name = "fyritius flower" //pyroclastic flowers - stonekeep port
 	desc = "A delicate orange flower that radiates warmth."
 	icon_state = "fyritius"
 	mob_overlay_icon = 'icons/roguetown/clothing/onmob/head_items.dmi'
@@ -539,6 +671,7 @@
 	throw_speed = 1
 	throw_range = 3
 	materia = list(/datum/materia_aspect/plant, /datum/materia_aspect/fire)
+	seed = /obj/item/herbseed/fyritius //you are an herb now
 
 /obj/item/reagent_containers/food/snacks/grown/rogue/fyritius/attack(mob/living/carbon/human/M, mob/user)
 	if(M == user)
@@ -616,185 +749,50 @@
 	qdel(src)
 	return TRUE
 
-/obj/item/reagent_containers/food/snacks/grown/rogue/swampweed
-	seed = /obj/item/seeds/swampweed
-	name = "swampweed"
-	desc = "A pipeweed with pungent odor and a sparkling surface."
-	icon_state = "swampweed"
-	filling_color = "#008000"
-	bitesize_mod = 1
-	list_reagents = list(/datum/reagent/consumable/nutriment = 1, /datum/reagent/berrypoison = 5)
-	tastes = list("sweet" = 1,"bitterness" = 1)
-	eat_effect = /datum/status_effect/debuff/badmeal
-	rotprocess = SHELFLIFE_SHORT
+// Plants, Crafting.
+	// Wait until it's fully cooked!
+/obj/item/reagent_containers/food/snacks/grown/fruit/blackberry_sugared
+	name = "smothered blackberry"
+	desc = "Sugared blackberries, smothered in sweetness and awaiting to be baptized in a pot of boiling fat."
+	icon_state = "blackberrysugar"
+	faretype = FARE_FINE
+	splat_color = "#272C3F"
+	tastes = list("overpoweringly sweet" = 1)
+	list_reagents = list(/datum/reagent/consumable/nutriment = NUTRITION_THREE_QUARTER_MEAL)
+	eat_effect = /datum/status_effect/buff/sweet
+	juice_results = list(/datum/reagent/consumable/juice/blackberry = JUICE_YIELD)
+	cuisine = CUISINE_RANESHENI
+	dish_type = DISH_FRUIT|DISH_SWEET
 
-/obj/item/reagent_containers/food/snacks/grown/rogue/pipeweed
-	seed = /obj/item/seeds/pipeweed
-	name = "westleach leaf"
-	desc = "A pipeweed prized for its rich flavor."
-	icon_state = "westleach"
-	filling_color = "#008000"
-	bitesize_mod = 1
-	tastes = list("sweet" = 1,"bitterness" = 1)
-	list_reagents = list(/datum/reagent/drug/westleach = 2, /datum/reagent/consumable/nutriment = 1, /datum/reagent/berrypoison = 5)
-	grind_results = list(/datum/reagent/drug/westleach = 5)
-	eat_effect = /datum/status_effect/debuff/badmeal
-	rotprocess = SHELFLIFE_SHORT
+/obj/item/reagent_containers/food/snacks/grown/fruit/tangerine_sugared
+	name = "smothered tangerine"
+	desc = "Sugared tangerines, smothered in sweetness and awaiting to be baptized in a pot of boiling fat."
+	icon_state = "tangerinesugar"
+	faretype = FARE_FINE
+	splat_color = "#FFA500"
+	tastes = list("overpoweringly sweet" = 1)
+	list_reagents = list(/datum/reagent/consumable/nutriment = NUTRITION_THREE_QUARTER_MEAL)
+	eat_effect = /datum/status_effect/buff/sweet
+	juice_results = list(/datum/reagent/consumable/juice/orange = JUICE_YIELD)
+	cuisine = CUISINE_RANESHENI
+	dish_type = DISH_FRUIT|DISH_SWEET
 
-/obj/item/reagent_containers/food/snacks/grown/rogue/pipeweeddry
-	seed = null
-	name = "westleach leaf"
-	desc = "A dried pipeweed, ready to smoke."
-	icon_state = "westleachd"
-	dry = TRUE
-	pipe_reagents = list(/datum/reagent/drug/westleach = 30)
-	eat_effect = /datum/status_effect/debuff/badmeal
-	list_reagents = list(/datum/reagent/drug/westleach = 5, /datum/reagent/consumable/nutriment = 1)
-	grind_results = list(/datum/reagent/drug/westleach = 10)
+/obj/item/reagent_containers/food/snacks/grown/nut_sugared
+	name = "smothered rocknut"
+	desc = "Sugary rocknuts, smothered in herbal sweetness and awaiting a baptism in boiling fat."
+	icon_state = "rocknutssugar"
+	cuisine = CUISINE_RANESHENI
+	dish_type = DISH_SWEET|DISH_FRUIT
+	faretype = FARE_FINE
+	tastes = list("overpoweringly sweet and nutty" = 1)
+	filling_color = "#6b4d18"
+	list_reagents = list(/datum/reagent/consumable/nutriment = NUTRITION_THREE_QUARTER_MEAL)
+	grind_results = list(/datum/reagent/consumable/acorn_powder = 4)
+	eat_effect = /datum/status_effect/buff/sweet
 
-/obj/item/reagent_containers/food/snacks/grown/rogue/swampweeddry
-	seed = null
-	name = "swampweed"
-	desc = "A prepared pipeweed prized for its foggy effects."
-	icon_state = "swampweedd"
-	dry = TRUE
-	pipe_reagents = list(/datum/reagent/drug/swampweed = 30)
-	list_reagents = list(/datum/reagent/drug/swampweed = 2,/datum/reagent/consumable/nutriment = 1)
-	grind_results = list(/datum/reagent/drug/swampweed = 5)
-	eat_effect = /datum/status_effect/debuff/badmeal
-
-/obj/item/reagent_containers/food/snacks/grown/onion/rogue
-	dish_type = DISH_VEGETABLE
-	name = "onion"
-	desc = "A wonderful vegetable with many layers and broad flavor profile."
-	slice_path = /obj/item/reagent_containers/food/snacks/rogue/veg/onion_sliced
-	chopping_sound = TRUE
-	dropshrink = 0.8
-	icon_state = "onion"
-	slices_num = 2
-	tastes = list("spicy sweetness" = 1)
-	bitesize = 2
-	list_reagents = list(/datum/reagent/consumable/nutriment = 2)
-	rotprocess = null
-	seed = /obj/item/seeds/onion
-
-/obj/item/reagent_containers/food/snacks/grown/cabbage/rogue
-	dish_type = DISH_VEGETABLE
-	name = "cabbage"
-	desc = "A dense leafed vegetable, crunchy and ripe. A symbol of prosperity for elves."
-	icon_state = "cabbage"
-	tastes = list("blandness" = 1)
-	bitesize = 10
-	list_reagents = list(/datum/reagent/consumable/nutriment = 5)
-	slices_num = 3
-	slice_path = /obj/item/reagent_containers/food/snacks/rogue/veg/cabbage_sliced
-	chopping_sound = TRUE
-	rotprocess = SHELFLIFE_LONG
-	seed = /obj/item/seeds/cabbage
-
-/obj/item/reagent_containers/food/snacks/grown/potato/rogue
-	dish_type = DISH_VEGETABLE
-	name = "potato"
-	desc = "A spud, dwarven icon of growth. Can be eaten raw."
-	icon_state = "potato"
-	eat_effect = null
-	tastes = list("potato" = 1)
-	bitesize = 2
-	list_reagents = list(/datum/reagent/consumable/nutriment = 1)
-	slices_num = 2
-	slice_path = /obj/item/reagent_containers/food/snacks/rogue/veg/potato_sliced
-	cooked_type = /obj/item/reagent_containers/food/snacks/rogue/preserved/potato_baked
-	chopping_sound = TRUE
-	rotprocess = null
-	seed = /obj/item/seeds/potato
-
-/obj/item/reagent_containers/food/snacks/grown/garlick/rogue
-	dish_type = DISH_VEGETABLE
-	name = "garlick bulb"
-	desc = "Hated by the foule vampyres that lurk in the dark - garlick!"
-	icon_state = "garlick"
-	slices_num = 5
-	slice_path = /obj/item/reagent_containers/food/snacks/rogue/veg/garlick_clove
-	eat_effect = null
-	tastes = list("pungent savoriness" = 1)
-	bitesize = 2
-	list_reagents = list(/datum/reagent/consumable/nutriment = 1, /datum/reagent/water/blessed = 2)
-	rotprocess = null
-	chopping_sound = TRUE
-	seed = /obj/item/seeds/garlick
-
-// poppies, from vanderlin
-/obj/item/reagent_containers/food/snacks/grown/rogue/poppy
-	name = "poppy"
-	desc = "For their crimson beauty and the sedating effect of their crushed seeds, these flowers are considered a symbol of Eora."
-	icon_state = "poppy"
-	seed = /obj/item/seeds/poppy
-	throwforce = 0
-	w_class = WEIGHT_CLASS_TINY
-	throw_speed = 1
-	throw_range = 3
-	list_reagents = list(/datum/reagent/consumable/nutriment = 0)
-	dropshrink = 0.5
-	rotprocess = null
-
-/obj/item/reagent_containers/food/snacks/grown/coffee
-	name = "coffee cherry"
-	desc = "A small sweet, small red fruit that contains coffee bean(s) inside. Can be grounded in a millstone for coffee beans."
-	icon_state = "coffee"
-	seed = /obj/item/seeds/coffee
-	tastes = list("hibicus sweetness" = 1)
-	bitesize = 1
-	list_reagents = list(/datum/reagent/consumable/nutriment = 1)
-	mill_result = /obj/item/reagent_containers/food/snacks/grown/coffeebeans
-	rotprocess = null
-
-/obj/item/reagent_containers/food/snacks/grown/tea
-	name = "tea leaves"
-	desc = "Tea leaves plucked from the plant. It is still fresh and needs to be dried before use."
-	icon_state = "tea"
-	seed = /obj/item/seeds/tea
-	tastes = list("grass" = 1)
-	bitesize = 1
-	list_reagents = list(/datum/reagent/consumable/nutriment = 1)
-	rotprocess = null
-
-/obj/item/reagent_containers/food/snacks/grown/carrot
-	dish_type = DISH_VEGETABLE
-	name = "carrot"
-	desc = "A long vegetable said to help with eyesight. Often baked"
-	icon_state = "carrot"
-	cooked_type = /obj/item/reagent_containers/food/snacks/rogue/preserved/carrot_baked
-	tastes = list("carrot" = 1)
-	dropshrink = 0.75
-	seed = /obj/item/seeds/carrot
-
-/*	..................	Cucumber	................... */
-/obj/item/reagent_containers/food/snacks/grown/cucumber
-	dish_type = DISH_VEGETABLE
-	name = "cucumber"
-	desc = "A long, green vegetable that is crunchy and refreshing. Can be sliced for easier consumption."
-	icon_state = "cucumber"
-	dropshrink = 0.75
-	slices_num = 2
-	slice_path = /obj/item/reagent_containers/food/snacks/rogue/veg/cucumber_sliced
-	tastes = list("cucumber" = 1)
-	chopping_sound = TRUE
-	seed = /obj/item/seeds/cucumber
-
-/obj/item/reagent_containers/food/snacks/grown/eggplant
-	dish_type = DISH_VEGETABLE
-	name = "eggplant"
-	desc = "A large, purple vegetable with a mild taste. Can be carved to be filled up."
-	icon_state = "eggplant"
-	slices_num = 1
-	slice_path = /obj/item/reagent_containers/food/snacks/rogue/eggplantcarved
-	slice_sound = TRUE
-	seed = /obj/item/seeds/eggplant
-
-/*	..................	Naledi plants	................... */
+// Plants, Naledian.
+	// Talk about 'home-grown!''
 /obj/item/reagent_containers/food/snacks/grown/beans
-	dish_type = DISH_VEGETABLE
-	seed = /obj/item/seeds/beans
 	name = "beans"
 	desc = "A staple in distant lands. Said to induce gassiness within some individuals."
 	icon = 'icons/roguetown/items/produce.dmi'
@@ -803,10 +801,10 @@
 	bitesize_mod = 2
 	list_reagents = list(/datum/reagent/consumable/nutriment = 4)
 	tastes = list("beans" = 1)
+	dish_type = DISH_VEGETABLE
+	seed = /obj/item/seeds/beans
 
 /obj/item/reagent_containers/food/snacks/grown/lentils
-	dish_type = DISH_VEGETABLE
-	seed = /obj/item/seeds/lentils
 	name = "lentils"
 	desc = "Multicolored seeds that taste ever so slightly different, despite originating from the same plant. A delight from faraway lands."
 	icon = 'icons/roguetown/items/produce.dmi'
@@ -815,9 +813,10 @@
 	bitesize_mod = 2
 	list_reagents = list(/datum/reagent/consumable/nutriment = 4)
 	tastes = list("lentils" = 1)
+	dish_type = DISH_VEGETABLE
+	seed = /obj/item/seeds/lentils
 
 /obj/item/reagent_containers/food/snacks/rogue/bulgur_raw
-	dish_type = DISH_VEGETABLE
 	name = "raw bulgur"
 	desc = "Chopped and ground kernels of foreign cuisine, waiting to bloom in heat and steam… Add water first."
 	icon = 'icons/roguetown/items/produce.dmi'
@@ -825,6 +824,7 @@
 	gender = PLURAL
 	filling_color = "#a79d48"
 	tastes = list("chalk" = 1)
+	dish_type = DISH_VEGETABLE
 	var/water_added
 
 /obj/item/reagent_containers/food/snacks/rogue/bulgur_wet

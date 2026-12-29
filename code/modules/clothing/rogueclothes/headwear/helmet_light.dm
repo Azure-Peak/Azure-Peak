@@ -1,7 +1,7 @@
 /obj/item/clothing/head/roguetown/armingcap
 	name = "arming cap"
 	desc = "A modest arming cap. It will stop a light blow."
-	icon = 'icons/roguetown/clothing/head.dmi'
+	icon = 'icons/roguetown/clothing/object/head.dmi'
 	mob_overlay_icon = 'icons/roguetown/clothing/onmob/head.dmi' //Overrides slot icon behavior
 	icon_state = "armingcap"
 	item_state = "armingcap"
@@ -102,15 +102,12 @@
 	desc = "The skull of a fearsome saiga. Looks like it could withstand some damage."
 	icon_state = "saigahead"
 	item_state = "saigahead"
-	mob_overlay_icon = 'icons/roguetown/clothing/onmob/64x64/head.dmi'
-	worn_x_dimension = 64
-	worn_y_dimension = 64
-	bloody_icon = 'icons/effects/blood64.dmi'
 	flags_inv = HIDEEARS|HIDEFACE|HIDESNOUT
 	flags_cover = HEADCOVERSEYES
 	body_parts_covered = HEAD|EARS|HAIR|NOSE|EYES
 	experimental_inhand = FALSE
 	experimental_onhip = FALSE
+	worn_offsets = list("x" = 0, "y" = 4)
 
 /obj/item/clothing/head/roguetown/helmet/leather/saiga/druid //armored skull for drip. haha, no.
 	name = "worn saiga skull"
@@ -137,12 +134,9 @@
 	icon_state = "spellcasterhat"
 	item_state = "spellcasterhat"
 	armor = ARMOR_LEATHER
-	mob_overlay_icon = 'icons/roguetown/clothing/onmob/64x64/head.dmi'
-	bloody_icon = 'icons/effects/blood64.dmi'
-	worn_x_dimension = 64
-	worn_y_dimension = 64
 	sewrepair = TRUE
 	resistance_flags = FIRE_PROOF
+	worn_offsets = list("x" = 0, "y" = 6)
 
 // Grenzel unique drip head. Pretend it is a secrete (A type of hat with a hidden helmet underneath). Same stats as kettle
 /obj/item/clothing/head/roguetown/grenzelhofthat
@@ -150,7 +144,7 @@
 	desc = "Whether it's monsters or fair maidens, a true Grenzelhoftian slays both. This hat contains a hidden metallic cap underneath to protect the head from blows. </br>I can fit this onto a sallet, Etruscan bascinet, or Blacksteel armet for added protection."
 	icon_state = "grenzelhat"
 	item_state = "grenzelhat"
-	icon = 'icons/roguetown/clothing/head.dmi'
+	icon = 'icons/roguetown/clothing/object/head.dmi'
 	sleeved = 'icons/roguetown/clothing/onmob/helpers/stonekeep_merc.dmi'
 	slot_flags = ITEM_SLOT_HEAD
 	detail_tag = "_detail"

@@ -21,16 +21,13 @@
 	color = null
 	icon_state = "eoramask"
 	item_state = "eoramask"
-	mob_overlay_icon = 'icons/roguetown/clothing/onmob/64x64/head.dmi'
-	bloody_icon = 'icons/effects/blood64.dmi'
-	worn_x_dimension = 64
-	worn_y_dimension = 64
 	flags_inv = HIDEFACE
 	slot_flags = ITEM_SLOT_HEAD|ITEM_SLOT_MASK
 	dynamic_hair_suffix = ""
 	resistance_flags = FIRE_PROOF // Made of metal
 	salvage_result = /obj/item/natural/silk
 	salvage_amount = 2
+	worn_offsets = list("x" = 0, "y" = 1)
 
 /obj/item/clothing/head/roguetown/eoramask/equipped(mob/living/carbon/human/user, slot) //Copying Eora bud pacifism
 	. = ..()

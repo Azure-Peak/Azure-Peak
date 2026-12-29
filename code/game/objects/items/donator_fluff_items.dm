@@ -2518,7 +2518,7 @@
 	desc = "To the west, Grenzelhoft. The scrawny coastlines make it hard to lay anchor. The waters flow, regardless."
 	icon = 'icons/roguetown/clothing/special/donator.dmi'
 	icon_state = "ryan_caparison"
-	caparison_icon = 'icons/clothing/onmob/donor_caparisons.dmi'
+	caparison_icon = 'icons/roguetown/clothing/special/donator_caparisons.dmi'
 	caparison_state = "ryan_caparison"
 	female_caparison_state = "ryan_caparison-f"
 
@@ -2526,8 +2526,7 @@
 	name = "maimed psydonic helm"
 	desc = "Disavowed lamb, suicidal hero, cursed idiot - Psydon is dead. Will you follow Him to the grave, as a beacon of dying hope, or surrender to temptation?"
 	icon_state = "ryan_maimedhelm"
-	icon = 'icons/roguetown/clothing/special/donator.dmi'
-	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes64.dmi'
+	worn_offsets = list("x" = 0, "y" = 1)
 
 /obj/item/clothing/mask/rogue/facemask/steel/kazengun/full/ryan
 	name = "snouted ogre mask"
@@ -2768,7 +2767,7 @@
 	desc = "The livery of House Woerden: Pale blue, and white. A deer's head marks the flanks of the caparison."
 	icon = 'icons/roguetown/clothing/special/donator.dmi'
 	icon_state = "drd_caparison"
-	caparison_icon = 'icons/clothing/onmob/donor_caparisons.dmi'
+	caparison_icon = 'icons/roguetown/clothing/special/donator_caparisons.dmi'
 	caparison_state = "drd_caparison"
 	female_caparison_state = "drd_caparison-f"
 
@@ -2927,11 +2926,6 @@
 	name = "hound-nosed bascinet"
 	desc = "A sturdy bascinet that seems to have been fitted with a long visor."
 	icon_state = "spaz_helm"
-	icon = 'icons/roguetown/clothing/special/donator.dmi'
-	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes64.dmi'
-	worn_x_dimension = 64
-	worn_y_dimension = 64
-	bloody_icon = 'icons/effects/blood64.dmi'
 
 /obj/item/clothing/head/roguetown/helmet/bascinet/pigface/hounskull/spaz
 	name = "hound-nosed bascinet"
@@ -2952,22 +2946,13 @@
 	name = "serpentine bascinet"
 	desc = "A sturdy bascinet that seems to have been fitted with a long visor. Loosely resembles a drakynn or some sort of sea serpent."
 	icon_state = "limehelm"
-	worn_x_dimension = 64
-	worn_y_dimension = 64
-	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes64.dmi'
-	icon = 'icons/roguetown/clothing/special/donator.dmi'
-	bloody_icon = 'icons/effects/blood64.dmi'
+	worn_offsets = list("x" = 0, "y" = 2)
 
 /obj/item/clothing/head/roguetown/helmet/heavy/abyssorgreathelm/limetease
 	name = "serpentine bascinet"
 	desc = "A sturdy bascinet that seems to have been fitted with a long visor. Loosely resembles a drakynn or some sort of sea serpent."
 	icon_state = "limehelm"
-	worn_x_dimension = 64
-	worn_y_dimension = 64
-	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes64.dmi'
-	icon = 'icons/roguetown/clothing/special/donator.dmi'
-	bloody_icon = 'icons/effects/blood64.dmi'
-	adjustable = CAN_CADJUST
+	worn_offsets = list("x" = 0, "y" = 2)
 
 /obj/item/clothing/head/roguetown/helmet/heavy/abyssorgreathelm/limetease/ComponentInitialize()
 	..()
@@ -4461,16 +4446,16 @@
 /obj/item/clothing/head/roguetown/wizhat/bighat
 	name = "Eryn’s archwyzardly hat"
 	desc = "In the oldest days, a magos’s mastery of the Arcyne was documented by the size of their hat. This one is comically large."
-	icon = 'icons/roguetown/clothing/special/donator.dmi'
 	icon_state = "bighat"
-	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes64.dmi'
-	bloody_icon = 'icons/effects/blood64.dmi'
 	detail_tag = "_detail"
 	altdetail_tag = "_detailalt"
 	dynamic_hair_suffix = "+generic"
 	color = "#660fcc"
 	detail_color = CLOTHING_GOLD
 	altdetail_color = CLOTHING_GOLD
+	icon = 'icons/roguetown/clothing/special/donator.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/special/donator_onmob.dmi'
+	worn_offsets = list("x" = 0, "y" = 5)
 
 /obj/item/clothing/neck/roguetown/psicross/eora/rosecollar
 	name = "rosestone clasped collar"
@@ -4725,9 +4710,76 @@
 	icon_state = "woodwalkerbrigp"
 
 // FlyBrokenWings
+/obj/item/clothing/head/roguetown/helmet/sallet/visored/flybrokenwings
+	name = "decorated sallet"
+	desc = "Winged in memoriam of triumphs that've molded metal into tempered, sapphiric plate. Ridged angles gift the visor a glare \
+	whose intensity could only be rivaled by a templar-at-war."
+	icon_state = "fly_decsallet"
+	item_state = "fly_decsallet"
+	icon = 'icons/roguetown/clothing/special/donator.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/special/donator_onmob.dmi'
+	worn_offsets = list("x" = 0, "y" = 2)
+
+/obj/item/clothing/suit/roguetown/armor/brigandine/flybrokenwings
+	name = "decorated brigandine"
+	desc = "Sapphiric pride, meticulously cradling a darkened plackart. A particular indulgence makes itself known through the cuffs and \
+	collar; silk, soft enough to swaddle one to sleep while marching."
+	icon_state = "fly_decbrigandine"
+	item_state = "fly_decbrigandine"
+	allowed_sex = list(MALE)
+	icon = 'icons/roguetown/clothing/special/donator.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/special/donator_onmob.dmi'
+	sleeved = 'icons/roguetown/clothing/special/donator_sleeves.dmi'
+
+/obj/item/clothing/suit/roguetown/armor/plate/cuirass/flybrokenwings
+	name = "decorated brigandine"
+	desc = "Sapphiric pride, meticulously cradling a darkened plackart. A particular indulgence makes itself known through the cuffs and \
+	collar; silk, soft enough to swaddle one to sleep while marching. Contrary to popular belief, the pauldrons are actually just sleeves \
+	of darkened cloth."
+	icon_state = "fly_decbrigandine"
+	item_state = "fly_decbrigandine"
+	allowed_sex = list(MALE)
+	icon = 'icons/roguetown/clothing/special/donator.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/special/donator_onmob.dmi'
+	sleeved = 'icons/roguetown/clothing/special/donator_sleeves.dmi'
+
+/obj/item/rogueweapon/example/flybrokenwings_declance
+	name = "decorated lance"
+	desc = "Momentum mori."
+	icon_state = "noblelance"
+	icon = 'icons/roguetown/weapons/special/donator64.dmi'
+	inhand_x_dimension = 64
+	inhand_y_dimension = 64
+	bigboy = TRUE
+
+/obj/item/rogueweapon/example/flybrokenwings_declancealt
+	name = "blued decorated lance"
+	desc = "Momentum mori."
+	icon_state = "noblelancealt"
+	icon = 'icons/roguetown/weapons/special/donator64.dmi'
+	inhand_x_dimension = 64
+	inhand_y_dimension = 64
+	bigboy = TRUE
+
+/obj/item/caparison/flybrokenwings
+	name = "decorated saiga caparison"
+	desc = "Delicate cloth, golden in embroidery, for a far less delicate mammal."
+	icon = 'icons/roguetown/clothing/special/donator.dmi'
+	caparison_icon = 'icons/roguetown/clothing/special/donator_caparisons.dmi'
+	icon_state = "decsaigacaparison"
+	caparison_state = "decsaigacaparison"
+	female_caparison_state = "decsaigacaparison-f"
+
+/obj/item/clothing/barding/chain/flybrokenwings
+	name = "decorated plate barding"
+	desc = "Alloyed plates, trimmed in gold and layered atop silk for the comfort of humenkind's second-best friend."
+	icon_state = "decsaigaarmor"
+	barding_state = "decsaigaarmor"
+	female_barding_state = "decsaigaarmor-f"
+	icon = 'icons/roguetown/clothing/special/donator.dmi'
+	caparison_icon = 'icons/roguetown/clothing/special/donator_caparisons.dmi'
+
 /obj/item/rogueweapon/mace/donator_flybrokenwings_parasol
-	force = 6
-	force_wielded = 6
 	name = "skikuldic parasol"
 	desc = "A lightweight, practically made parasol using the seldom-used skikudic metal with accents of gold in its structure. Looking past the other present materials, what is also of note is the fungal-flesh, \
 	carefully stretched and made into the canopy. Though its eyes do not seem to longer move."
@@ -4752,6 +4804,8 @@
 	dropshrink = 0.75
 	inhand_x_dimension = 64
 	inhand_y_dimension = 64
+	force = 6
+	force_wielded = 6
 	var/active_item = FALSE
 
 /obj/item/rogueweapon/mace/donator_flybrokenwings_parasol/pickup(mob/living/user, slot)

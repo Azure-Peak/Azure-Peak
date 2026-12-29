@@ -641,16 +641,18 @@ GLOBAL_LIST_INIT(martyr_weapons, list(
 	if(H.mind)
 		SStreasury.grant_savings(ECONOMIC_UPPER_CLASS, H)
 
+// Martyr's Weapons.
+	// The real star (or rather, stars) of the show.
 /obj/item/rogueweapon/sword/long/martyr
+	name = "divine longsword"
+	desc = "A relic from the Holy See's own vaults; a blessed silver longsword, marked with the ten-pointed sigil of Astrata's undivided might. </br>It simmers with godly energies, and will only yield to the hands of those who have taken the Oath."
+	parrysound = "bladedmedium"
 	force = 30
 	force_wielded = 36
 	icon_state = "martyrsword"
 	item_state = "martyrsword"
 	lefthand_file = 'icons/mob/inhands/weapons/roguemartyr_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/weapons/roguemartyr_righthand.dmi'
-	name = "divine longsword"
-	desc = "A relic from the Holy See's own vaults; a blessed silver longsword, marked with the ten-pointed sigil of Astrata's undivided might. </br>It simmers with godly energies, and will only yield to the hands of those who have taken the Oath."
-	parrysound = "bladedmedium"
 	dropshrink = 1
 	smeltresult = null
 	is_silver = TRUE
@@ -710,13 +712,13 @@ GLOBAL_LIST_INIT(martyr_weapons, list(
 			if("altgrip") return list("shrink" = 0.5,"sx" = 4,"sy" = 0,"nx" = -7,"ny" = 1,"wx" = -8,"wy" = 0,"ex" = 8,"ey" = -1,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0,"nturn" = -135,"sturn" = -35,"wturn" = 45,"eturn" = 145,"nflip" = 8,"sflip" = 8,"wflip" = 1,"eflip" = 0)
 
 /obj/item/rogueweapon/greataxe/steel/doublehead/martyr
+	name = "divine axe"
+	desc = "A relic from the Holy See's own vaults; a blessed silver axe, marked with the ten-pointed sigil of Astrata's undivided might. </br>It simmers with godly energies, and will only yield to the hands of those who have taken the Oath."
 	force = 20
 	possible_item_intents = list(/datum/intent/axe/cut, /datum/intent/axe/chop, /datum/intent/axe/bash)
 	gripped_intents = list(/datum/intent/axe/cut/long, /datum/intent/axe/chop/long, /datum/intent/axe/chop/heavy, /datum/intent/axe/sweep)
 	icon_state = "martyraxe"
 	item_state = "martyraxe"
-	name = "divine axe"
-	desc = "A relic from the Holy See's own vaults; a blessed silver axe, marked with the ten-pointed sigil of Astrata's undivided might. </br>It simmers with godly energies, and will only yield to the hands of those who have taken the Oath."
 	minstr = 11
 	max_blade_int = 300
 	wdefense = 4
@@ -774,6 +776,8 @@ GLOBAL_LIST_INIT(martyr_weapons, list(
 	return ..()
 
 /obj/item/rogueweapon/mace/goden/martyr
+	name = "divine mace"
+	desc = "A relic from the Holy See's own vaults; a blessed silver mace, marked with the ten-pointed sigil of Astrata's undivided might. </br>It simmers with godly energies, and will only yield to the hands of those who have taken the Oath."
 	force = 20
 	force_wielded = 35
 	wdefense = 6
@@ -781,8 +785,6 @@ GLOBAL_LIST_INIT(martyr_weapons, list(
 	gripped_intents = list(/datum/intent/mace/strike/grand, /datum/intent/mace/smash/grand, /datum/intent/effect/daze, /datum/intent/effect/hobble)
 	icon_state = "martyrmace"
 	item_state = "martyrmace"
-	name = "divine mace"
-	desc = "A relic from the Holy See's own vaults; a blessed silver mace, marked with the ten-pointed sigil of Astrata's undivided might. </br>It simmers with godly energies, and will only yield to the hands of those who have taken the Oath."
 	smeltresult = null
 	is_silver = TRUE
 	is_important = TRUE
@@ -830,6 +832,8 @@ GLOBAL_LIST_INIT(martyr_weapons, list(
 	return ..()
 
 /obj/item/rogueweapon/spear/partizan/martyr
+	name = "divine trident"
+	desc = "A relic from the Holy See's own vaults; a blessed silver spear, marked with the ten-pointed sigil of Astrata's undivided might. </br>It simmers with godly energies, and will only yield to the hands of those who have taken the Oath."
 	force = 25
 	force_wielded = 35
 	max_blade_int = 250
@@ -837,8 +841,6 @@ GLOBAL_LIST_INIT(martyr_weapons, list(
 	gripped_intents = list(/datum/intent/spear/thrust, /datum/intent/spear/cut, /datum/intent/rend/reach/partizan, /datum/intent/spear/bash)
 	icon_state = "martyrtrident"
 	item_state = "martyrtrident"
-	name = "divine trident"
-	desc = "A relic from the Holy See's own vaults; a blessed silver spear, marked with the ten-pointed sigil of Astrata's undivided might. </br>It simmers with godly energies, and will only yield to the hands of those who have taken the Oath."
 	smeltresult = null
 	is_silver = TRUE
 	is_important = TRUE
@@ -886,6 +888,8 @@ GLOBAL_LIST_INIT(martyr_weapons, list(
 		return FALSE
 	return ..()
 
+// Martyr's Garb.
+	// Where else're you going to store all that silver?
 /obj/item/clothing/cloak/martyr
 	name = "martyr cloak"
 	desc = "An elegant cloak in the colors of Astrata. Looks like it can only fit Humen-sized people."
@@ -902,12 +906,9 @@ GLOBAL_LIST_INIT(martyr_weapons, list(
 /obj/item/clothing/suit/roguetown/armor/plate/full/holysee
 	name = "holy silver plate"
 	desc = "Silver-clad plate for the guardians and the warriors, for the spears and shields of the Ten."
-	icon = 'icons/roguetown/clothing/special/martyr.dmi'
 	icon_state = "silverarmor"
 	item_state = "silverarmor"
-	sleeved = 'icons/roguetown/clothing/onmob/helpers/sleeves_armor.dmi'
 	sleevetype = "silverarmor"
-	mob_overlay_icon = 'icons/roguetown/clothing/special/onmob/martyr.dmi'
 	armor = ARMOR_PLATE
 	smeltresult = null
 	sellprice = 999
@@ -925,12 +926,9 @@ GLOBAL_LIST_INIT(martyr_weapons, list(
 /obj/item/clothing/gloves/roguetown/plate/holysee
 	name = "holy silver plate gauntlets"
 	desc = "Silver-clad plate for the guardians and the warriors, for the spears and shields of the Ten."
-	icon = 'icons/roguetown/clothing/special/martyr.dmi'
 	icon_state = "silvergloves"
 	item_state = "silvergloves"
-	sleeved = 'icons/roguetown/clothing/special/onmob/martyr.dmi'
 	sleevetype = "silvergloves"
-	mob_overlay_icon = 'icons/roguetown/clothing/special/onmob/martyr.dmi'
 	armor = ARMOR_PLATE
 	smeltresult = null
 
@@ -947,12 +945,9 @@ GLOBAL_LIST_INIT(martyr_weapons, list(
 /obj/item/clothing/shoes/roguetown/boots/armor/holysee
 	name = "holy silver plated boots"
 	desc = "Silver-clad plate for the guardians and the warriors, for the spears and shields of the Ten."
-	icon = 'icons/roguetown/clothing/special/martyr.dmi'
 	icon_state = "silverboots"
 	item_state = "silverboots"
-	sleeved = 'icons/roguetown/clothing/special/onmob/martyr.dmi'
 	sleevetype = "silverboots"
-	mob_overlay_icon = 'icons/roguetown/clothing/special/onmob/martyr.dmi'
 	armor = ARMOR_PLATE
 	smeltresult = null
 
@@ -969,9 +964,6 @@ GLOBAL_LIST_INIT(martyr_weapons, list(
 /obj/item/clothing/under/roguetown/platelegs/holysee
 	name = "holy silver chausses"
 	desc = "Plate leggings of silver forged for the Holy See's forces. A sea of silver to descend upon evil."
-	icon = 'icons/roguetown/clothing/special/martyr.dmi'
-	mob_overlay_icon = 'icons/roguetown/clothing/special/onmob/martyr.dmi'
-	sleeved = 'icons/roguetown/clothing/onmob/helpers/sleeves_pants.dmi'
 	sleevetype = "silverlegs"
 	icon_state = "silverlegs"
 	item_state = "silverlegs"
@@ -991,18 +983,12 @@ GLOBAL_LIST_INIT(martyr_weapons, list(
 /obj/item/clothing/head/roguetown/helmet/heavy/holysee
 	name = "holy silver bascinet"
 	desc = "Branded by the Holy See, these helms are worn by its chosen warriors. A bastion of hope in the dark nite."
-	icon = 'icons/roguetown/clothing/special/martyr.dmi'
-	mob_overlay_icon = 'icons/roguetown/clothing/special/onmob/martyrhelmets.dmi'
-	bloody_icon = 'icons/effects/blood64.dmi'
 	adjustable = CAN_CADJUST
 	emote_environment = 3
 	flags_inv = HIDEEARS|HIDEFACE|HIDEHAIR|HIDESNOUT
 	flags_cover = HEADCOVERSEYES | HEADCOVERSMOUTH
-	worn_x_dimension = 64
-	worn_y_dimension = 64
-	icon_state = "silverbascinet"
-	item_state = "silverbascinet"
 	smeltresult = null
+	worn_offsets = list("x" = 0, "y" = 1)
 
 /obj/item/clothing/head/roguetown/helmet/heavy/holysee/mob_can_equip(mob/living/M, mob/living/equipper, slot, disable_warning = FALSE, bypass_equip_delay_self = FALSE)
 	. = ..()
@@ -1021,15 +1007,16 @@ GLOBAL_LIST_INIT(martyr_weapons, list(
 	name = "holy silver armet"
 	icon_state = "silverarmet"
 	item_state = "silverarmet"
+	worn_offsets = list("x" = 0, "y" = 1)
 
 /obj/item/clothing/cloak/holysee
 	name = "holy silver vestments"
 	desc = "A set of vestments worn by the Holy See's forces, silver embroidery and seals of light ordain it as a bastion against evil."
-	icon = 'icons/roguetown/clothing/special/martyr.dmi'
-	mob_overlay_icon = 'icons/roguetown/clothing/special/onmob/martyr.dmi'
+	icon = 'icons/roguetown/clothing/onmob/cloaks.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/onmob/cloaks.dmi'
 	icon_state = "silvertabard"
 	item_state = "silvertabard"
-	sleeved = 'icons/roguetown/clothing/onmob/helpers/sleeves_cloaks.dmi'
+	sleeved = 'icons/roguetown/clothing/onmob/sleeves/sleeves_cloaks.dmi'
 	sleevetype = "silvertabard"
 	alternate_worn_layer = TABARD_LAYER
 	body_parts_covered = CHEST|GROIN

@@ -1861,12 +1861,41 @@
 	target_items = list(/obj/item/rogueweapon/stoneaxe/woodcut/steel/woodcutter)
 	result_item = /obj/item/rogueweapon/stoneaxe/woodcut/steel/woodcutter/chipped
 
-// Flybrokenwings, Revennui
+// Flybrokenwings
 /obj/item/enchantingkit/slagsword
-	name = "'slag sword' morphing elixir"
+	name = "'slag sword' morphing elixir" // + Revennui, in this case.
 	desc = "A small container of special morphing dust, perfect to make a specific item. It can be used to alter the appearance of a Longsword."
 	target_items = list(/obj/item/rogueweapon/sword/long = /obj/item/rogueweapon/sword/long/slagsword)
 	exact_type = TRUE
+
+/obj/item/enchantingkit/weapon/flybrokenwings_lance
+	name = "'decorated lance' morphing elixir"
+	desc = "A small container of special morphing dust, perfect to make a specific item. It can be used to alter the appearance of a Lance."
+	target_items = list(/obj/item/rogueweapon/spear/lance = /obj/item/rogueweapon/example/flybrokenwings_declance)
+	custom_name = TRUE
+
+/obj/item/enchantingkit/weapon/flybrokenwings_lancealt
+	name = "'blued decorated lance' morphing elixir"
+	desc = "A small container of special morphing dust, perfect to make a specific item. It can be used to alter the appearance of a Lance."
+	target_items = list(/obj/item/rogueweapon/spear/lance = /obj/item/rogueweapon/example/flybrokenwings_declancealt)
+	custom_name = TRUE
+
+/obj/item/enchantingkit/flybrokenwings_decsallet
+	name = "'decorated sallet' morphing elixir"
+	desc = "A small container of special morphing dust, perfect to make a specific item. It can be used to alter the appearance of a Visored Sallet."
+	target_items = list(/obj/item/clothing/head/roguetown/helmet/sallet/visored = /obj/item/clothing/head/roguetown/helmet/sallet/visored/flybrokenwings)
+	exact_type = TRUE
+	custom_name = TRUE
+
+/obj/item/enchantingkit/flybrokenwings_decbrigandine
+	name = "'decorated brigandine' morphing elixir"
+	desc = "A small container of special morphing dust, perfect to make a specific item. It can be used to alter the appearance of either a Steel Cuirass, or a set of Brigandine."
+	target_items = list(
+		/obj/item/clothing/suit/roguetown/armor/plate/cuirass		= /obj/item/clothing/suit/roguetown/armor/plate/cuirass/flybrokenwings,
+		/obj/item/clothing/suit/roguetown/armor/brigandine			= /obj/item/clothing/suit/roguetown/armor/brigandine/flybrokenwings
+	)
+	result_item = null
+	custom_name = TRUE
 
 // No_Originality
 /obj/item/enchantingkit/donator_norgi_deccrossbow
