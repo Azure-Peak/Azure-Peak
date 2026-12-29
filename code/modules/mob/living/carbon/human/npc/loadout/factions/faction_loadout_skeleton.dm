@@ -818,8 +818,10 @@
 	beltl = /obj/item/rogueweapon/sword/iron
 
 /datum/npc_loadout/weapon/fallen_duke
-	r_hand = /obj/item/rogueweapon/sword/rapier/lord
-	l_hand = /obj/item/rogueweapon/shield/tower/metal/alloy
+	weapons = list(
+		list(/obj/item/rogueweapon/sword/rapier/lord, /obj/item/rogueweapon/shield/tower/metal/alloy),
+		list(/obj/item/rogueweapon/sword/long/lord),
+	)
 
 /datum/npc_loadout/weapon/lich_knight
 	beltl = /obj/item/rogueweapon/sword

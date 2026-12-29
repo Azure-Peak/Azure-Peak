@@ -283,3 +283,23 @@
 /obj/item/rogueweapon/mace/steel/holyseemace/artifact/ComponentInitialize()
 	. = ..()
 	AddComponent(/datum/component/artifact, extra_desc = "There are many maces forged and distributed by the Holy See and given to its templars. This is one of the most important ones, a gift from Grenzelhoft specifically to the Bishop of Azuria in the yil 1417, to better affirm the tie between the two churches.")
+
+/obj/item/rogueweapon/sword/rapier/lord
+	name = "sword of the Mad Duke"
+	desc = "A royal heirloom whose spiraling basket hilt is inlaid with fine cut gems. It bears the burnish of \
+	time, where once sharply defined features have been worn down by so many hands. An old rumor ties this implement \
+	to the siege that smashed the Mad Duke's keep to rubble, and burnt the Duke himself to cinders."
+	icon_state = "lordrap"
+	sheathe_icon = "lordrapier"
+	force = 25
+	smeltresult = null
+	sellprice = ARTIFACT_SELLPRICE_HIGH
+	artifact_glow = ARTIFACT_GLOW_RED
+	max_integrity = 300
+	max_blade_int = 300
+	wdefense = 8
+	no_loot_taint = TRUE
+
+/obj/item/rogueweapon/sword/rapier/lord/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/artifact)

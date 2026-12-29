@@ -323,3 +323,19 @@
 /obj/item/rogueweapon/spear/trident/artifact/ComponentInitialize()
 	. = ..()
 	AddComponent(/datum/component/artifact)
+
+/obj/item/rogueweapon/sword/long/lord
+	name = "sword of the Mad Duke"
+	force = 25 + ARTIFACT_1H_FORCE
+	force_wielded = 30 + ARTIFACT_2H_FORCE
+	max_integrity = 300
+	max_blade_int = 320 + ARTIFACT_SHARPNESS
+	wdefense = 4 + ARTIFACT_WDEF
+	smeltresult = null
+	sellprice = ARTIFACT_SELLPRICE_HIGH
+	artifact_glow = ARTIFACT_GLOW_RED
+	no_loot_taint = TRUE
+
+/obj/item/rogueweapon/sword/long/lord/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/artifact)
