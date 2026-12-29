@@ -732,7 +732,7 @@
 	desc = "Discretion had always been the better part of valour, and nobody understands that better than the one holding an ace up their sleeve."
 	color = null
 	armor = ARMOR_MAILLE //chausses parity, unique
-	icon = 'icons/roguetown/clothing/special/hand.dmi'
+	icon = 'icons/roguetown/clothing/special/special.dmi'
 	icon_state = "bracersheath"
 
 /obj/item/clothing/wrists/roguetown/bracers/hand/ComponentInitialize()

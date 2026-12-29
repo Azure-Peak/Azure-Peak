@@ -4,7 +4,7 @@
 	desc = ""
 	body_parts_covered = CHEST|GROIN|ARMS|LEGS|VITALS
 	armor = ARMOR_CLOTHING
-	icon_state = "white_robe"
+	icon_state = "robe"
 	icon = 'icons/roguetown/clothing/armor.dmi'
 	mob_overlay_icon = 'icons/roguetown/clothing/onmob/armor.dmi'
 	sleeved = 'icons/roguetown/clothing/onmob/helpers/sleeves_armor.dmi'
@@ -15,7 +15,6 @@
 	l_sleeve_status = SLEEVE_NORMAL
 	experimental_inhand = TRUE
 	var/storage = TRUE
-
 	grid_width = 64
 	grid_height = 64
 

@@ -1,6 +1,6 @@
 /obj/item/clothing/head/roguetown/helmet
-	icon = 'icons/roguetown/clothing/head.dmi'
-	mob_overlay_icon = 'icons/roguetown/clothing/onmob/head.dmi'
+	icon = 'icons/roguetown/clothing/object/helmets.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/onmob/helmets.dmi'
 	slot_flags = ITEM_SLOT_HEAD|ITEM_SLOT_HIP
 	name = "helmet"
 	desc = "A helmet that doesn't get any more simple in design."

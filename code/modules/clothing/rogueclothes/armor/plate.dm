@@ -745,8 +745,8 @@
 	name = "steel heartplate"
 	desc = "A curious - and particularly revealing - variant of a common cuirass. It's said that the intentionally provocative design \
 	excels at diverting strikes that'd otherwise pierce the wearer's unprotected regions."
-	icon = 'icons/clothing/donor_clothes.dmi'
-	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
+	icon = 'icons/roguetown/clothing/special/donator.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/special/donator_onmob.dmi'
 	item_state = "heartplates"
 	icon_state = "heartplates"
 
@@ -754,8 +754,8 @@
 	name = "steel plackart"
 	desc = "A curious - and particularly revealing - variant of a common cuirass. It's said that the intentionally provocative design \
 	excels at diverting strikes that'd otherwise pierce the wearer's unprotected regions."
-	icon = 'icons/clothing/donor_clothes.dmi'
-	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
+	icon = 'icons/roguetown/clothing/special/donator.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/special/donator_onmob.dmi'
 	item_state = "plackarts"
 	icon_state = "plackarts"
 
@@ -763,8 +763,8 @@
 	name = "gothic cuirass"
 	desc = "A magnificent steel cuirass, assembled by an Azurian mastersmith. The intricate fluting and interlocked plates are clear \
 	signs of its Grenzelhoftian heritage; expensive, but second-to-none when it comes to what truly matters in life."
-	icon = 'icons/clothing/donor_clothes.dmi'
-	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
+	icon = 'icons/roguetown/clothing/special/donator.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/special/donator_onmob.dmi'
 	item_state = "gcuirass"
 	icon_state = "gcuirass"
 
@@ -1073,9 +1073,9 @@
 	to roam in the downpour. </br>At least, that's what the Holy See would probably say. What would <i>they</i> know about fashion, however?"
 	icon_state = "ordinatorplatecoat"
 	item_state = "ordinatorplatecoat"
-	icon = 'icons/clothing/donor_clothes.dmi'
-	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
-	sleeved = 'icons/clothing/onmob/donor_sleeves_armor.dmi'
+	icon = 'icons/roguetown/clothing/special/donator.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/special/donator_onmob.dmi'
+	sleeved = 'icons/roguetown/clothing/special/donator_sleeves.dmi'
 	equip_delay_self = 8 SECONDS
 	armor_class = ARMOR_CLASS_HEAVY
 	armor = ARMOR_PLATE
@@ -1206,9 +1206,9 @@
 /obj/item/clothing/suit/roguetown/armor/plate/full/iron/corslet
 	name = "iron corslet plate armor"
 	icon_state = "iplatecorsletnerd"
-	icon = 'icons/clothing/donor_clothes.dmi'
-	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
-	sleeved = 'icons/clothing/onmob/donor_sleeves_armor.dmi'
+	icon = 'icons/roguetown/clothing/special/donator.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/special/donator_onmob.dmi'
+	sleeved = 'icons/roguetown/clothing/special/donator_sleeves.dmi'
 	desc = "A 'munition'-grade set of iron plate armor, fitted with pauldrons and tassets for additional coverage like Most \
 	of these sets, this variant keeps a full coverage while still allowing for a fair amount of mobility. It is, however, quite heavy and cumbersome like any other armor."
 	smeltresult = /obj/item/ingot/iron
@@ -1218,9 +1218,9 @@
 	name = "steel corslet plate armor"
 	desc = "A pristine set of steel plate armor, fitted with tassets and bracers for additional coverage, this variant keeps a full coverage while still allowing for a fair amount of mobility. It is, however, quite heavy and cumbersome like any other armor."
 	icon_state = "platecorsletnerd"
-	icon = 'icons/clothing/donor_clothes.dmi'
-	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
-	sleeved = 'icons/clothing/onmob/donor_sleeves_armor.dmi'
+	icon = 'icons/roguetown/clothing/special/donator.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/special/donator_onmob.dmi'
+	sleeved = 'icons/roguetown/clothing/special/donator_sleeves.dmi'
 
 /obj/item/clothing/suit/roguetown/armor/plate/cuirass/bloakplate
 	slot_flags = ITEM_SLOT_ARMOR

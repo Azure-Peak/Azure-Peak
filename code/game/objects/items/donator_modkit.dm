@@ -11,7 +11,7 @@
 /obj/item/enchantingkit
 	name = "morphing elixir"
 	desc = "A small container of special morphing dust, perfect to make a specific item."
-	icon = 'icons/obj/items/donor_objects.dmi'	// We default to here just to avoid tons of unneeded sprites.
+	icon = 'icons/roguetown/items/donator_objects.dmi'	// We default to here just to avoid tons of unneeded sprites.
 	icon_state = "enchanting_kit"
 	grid_width = 32
 	grid_height = 64
@@ -164,7 +164,7 @@
 /obj/item/heelkit
 	name = "heel-morphing elixir" // NOT ACTUALLY AN ENCHANTING KIT. Just wasn't sure where to put it, given its niche use.
 	desc = "A small container of special morphing dust, specially designed to add heels to any foot-garment lacking them. Arcyne innovations have now reached fashion, much to the dismay of Otavan heel-smiths."
-	icon = 'icons/obj/items/donor_objects.dmi'
+	icon = 'icons/roguetown/items/donator_objects.dmi'
 	icon_state = "enchanting_kit"
 	w_class = WEIGHT_CLASS_SMALL
 

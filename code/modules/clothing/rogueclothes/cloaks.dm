@@ -73,7 +73,7 @@
 	color = null
 	icon_state = "tabard"
 	item_state = "tabard"
-	mob_overlay_icon = 'icons/roguetown/clothing/onmob/detailed/tabards.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/onmob/tabards.dmi'
 	alternate_worn_layer = TABARD_LAYER
 	body_parts_covered = CHEST|GROIN
 	boobed = TRUE
@@ -483,88 +483,88 @@
 	name = "psydonic tabard"
 	desc = "An outer garment commonly worn by soldiers. This one has the symbol of Psydon on it."
 	icon_state = "tabard_weeping"
-	mob_overlay_icon = 'icons/roguetown/clothing/onmob/detailed/tabards.dmi'
-	sleeved = 'icons/roguetown/clothing/onmob/detailed/tabards.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/onmob/tabards.dmi'
+	sleeved = 'icons/roguetown/clothing/onmob/tabards.dmi'
 	sleevetype = "shirt"
 
 /obj/item/clothing/cloak/tabard/devotee/astrata
 	name = "astratan tabard"
 	desc = "An outer garment commonly worn by soldiers. This one has the symbol of Astrata on it."
 	icon_state = "tabard_astrata_alt"
-	mob_overlay_icon = 'icons/roguetown/clothing/onmob/detailed/tabards.dmi'
-	sleeved = 'icons/roguetown/clothing/onmob/detailed/tabards.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/onmob/tabards.dmi'
+	sleeved = 'icons/roguetown/clothing/onmob/tabards.dmi'
 	sleevetype = "shirt"
 
 /obj/item/clothing/cloak/tabard/devotee/noc
 	name = "noc tabard"
 	desc = "An outer garment commonly worn by soldiers. This one has the symbol of Noc on it."
 	icon_state = "tabard_noc"
-	mob_overlay_icon = 'icons/roguetown/clothing/onmob/detailed/tabards.dmi'
-	sleeved = 'icons/roguetown/clothing/onmob/detailed/tabards.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/onmob/tabards.dmi'
+	sleeved = 'icons/roguetown/clothing/onmob/tabards.dmi'
 	sleevetype = "shirt"
 
 /obj/item/clothing/cloak/tabard/devotee/dendor
 	name = "dendor tabard"
 	desc = "An outer garment commonly worn by soldiers. This one has the symbol of Dendor on it."
 	icon_state = "tabard_dendor"
-	mob_overlay_icon = 'icons/roguetown/clothing/onmob/detailed/tabards.dmi'
-	sleeved = 'icons/roguetown/clothing/onmob/detailed/tabards.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/onmob/tabards.dmi'
+	sleeved = 'icons/roguetown/clothing/onmob/tabards.dmi'
 	sleevetype = "shirt"
 
 /obj/item/clothing/cloak/tabard/devotee/necra
 	name = "necra tabard"
 	desc = "An outer garment commonly worn by soldiers. This one has the symbol of Necra on it."
 	icon_state = "tabard_necra"
-	mob_overlay_icon = 'icons/roguetown/clothing/onmob/detailed/tabards.dmi'
-	sleeved = 'icons/roguetown/clothing/onmob/detailed/tabards.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/onmob/tabards.dmi'
+	sleeved = 'icons/roguetown/clothing/onmob/tabards.dmi'
 	sleevetype = "shirt"
 
 /obj/item/clothing/cloak/tabard/devotee/pestra
 	name = "pestra tabard"
 	desc = "An outer garment commonly worn by soldiers. This one has the symbol of Pestra on it."
 	icon_state = "tabard_pestra"
-	mob_overlay_icon = 'icons/roguetown/clothing/onmob/detailed/tabards.dmi'
-	sleeved = 'icons/roguetown/clothing/onmob/detailed/tabards.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/onmob/tabards.dmi'
+	sleeved = 'icons/roguetown/clothing/onmob/tabards.dmi'
 	sleevetype = "shirt"
 
 /obj/item/clothing/cloak/tabard/devotee/abyssor
 	name = "abyssor tabard"
 	desc = "An outer garment commonly worn by soldiers. This one has the symbol of Abyssor on it."
 	icon_state = "tabard_abyssor"
-	mob_overlay_icon = 'icons/roguetown/clothing/onmob/detailed/tabards.dmi'
-	sleeved = 'icons/roguetown/clothing/onmob/detailed/tabards.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/onmob/tabards.dmi'
+	sleeved = 'icons/roguetown/clothing/onmob/tabards.dmi'
 	sleevetype = "shirt"
 
 /obj/item/clothing/cloak/tabard/devotee/malum
 	name = "malum tabard"
 	desc = "An outer garment commonly worn by soldiers. This one has the symbol of Malum on it."
 	icon_state = "tabard_malum"
-	mob_overlay_icon = 'icons/roguetown/clothing/onmob/detailed/tabards.dmi'
-	sleeved = 'icons/roguetown/clothing/onmob/detailed/tabards.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/onmob/tabards.dmi'
+	sleeved = 'icons/roguetown/clothing/onmob/tabards.dmi'
 	sleevetype = "shirt"
 
 /obj/item/clothing/cloak/tabard/devotee/ravox
 	name = "ravox tabard"
 	desc = "An outer garment commonly worn by soldiers. This one has the symbol of Ravox on it."
 	icon_state = "tabard_ravox"
-	mob_overlay_icon = 'icons/roguetown/clothing/onmob/detailed/tabards.dmi'
-	sleeved = 'icons/roguetown/clothing/onmob/detailed/tabards.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/onmob/tabards.dmi'
+	sleeved = 'icons/roguetown/clothing/onmob/tabards.dmi'
 	sleevetype = "shirt"
 
 /obj/item/clothing/cloak/tabard/devotee/xylix
 	name = "xylix tabard"
 	desc = "An outer garment commonly worn by soldiers. This one has the symbol of Xylix on it."
 	icon_state = "tabard_xylix"
-	mob_overlay_icon = 'icons/roguetown/clothing/onmob/detailed/tabards.dmi'
-	sleeved = 'icons/roguetown/clothing/onmob/detailed/tabards.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/onmob/tabards.dmi'
+	sleeved = 'icons/roguetown/clothing/onmob/tabards.dmi'
 	sleevetype = "shirt"
 
 /obj/item/clothing/cloak/tabard/devotee/eora
 	name = "eora tabard"
 	desc = "An outer garment commonly worn by soldiers. This one has the symbol of Eora on it."
 	icon_state = "tabard_eora"
-	mob_overlay_icon = 'icons/roguetown/clothing/onmob/detailed/tabards.dmi'
-	sleeved = 'icons/roguetown/clothing/onmob/detailed/tabards.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/onmob/tabards.dmi'
+	sleeved = 'icons/roguetown/clothing/onmob/tabards.dmi'
 	sleevetype = "shirt"
 
 /obj/item/clothing/cloak/tabard/knight
@@ -843,7 +843,7 @@
 	desc = "An outer garment commonly worn by soldiers."
 	icon_state = "stabard"
 	boobed = TRUE
-	mob_overlay_icon = 'icons/roguetown/clothing/onmob/detailed/tabards.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/onmob/tabards.dmi'
 
 /obj/item/clothing/cloak/tabard/stabard/guard
 	desc = "An outer garment with the lord's heraldic colors."
@@ -944,7 +944,7 @@
 /obj/item/clothing/cloak/tabard/stabard/surcoat
 	name = "jupon"
 	icon_state = "surcoat"
-	sleeved = 'icons/roguetown/clothing/onmob/detailed/tabards.dmi'
+	sleeved = 'icons/roguetown/clothing/onmob/tabards.dmi'
 	sleevetype = "shirt"
 	nodismemsleeves = TRUE
 
@@ -2145,9 +2145,9 @@
 	desc = "A finely crafted cloak of silk adorned with rosas."
 	icon_state = "rosacloak7"
 	alternate_worn_layer = CLOAK_BEHIND_LAYER
-	icon = 'icons/roguetown/clothing/special/rosewood.dmi'
-	mob_overlay_icon = 'icons/roguetown/clothing/special/onmob/rosewood.dmi'
-	sleeved = 'icons/roguetown/clothing/special/onmob/rosewood.dmi'
+	icon = 'icons/roguetown/clothing/special/special.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/special/special_onmob.dmi'
+	sleeved = 'icons/roguetown/clothing/special/special_onmob.dmi'
 	salvage_result = /obj/item/natural/silk
 
 /obj/item/clothing/cloak/rosa/two

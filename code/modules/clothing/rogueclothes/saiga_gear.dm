@@ -1,12 +1,12 @@
 // SAIGA-TAUR GEAR //
-// Equippable barding and tabards sized for a saiga-taur's body (icons/roguetown/clothing/onmob/64x32/saiga_barding.dmi),
+// Equippable barding and tabards sized for a saiga-taur's body (icons/roguetown/clothing/special/saigagear_onmob.dmi),
 // restricted to /obj/item/bodypart/taur/horse wearers, mirroring how /obj/item/clothing/shoes/roguetown/horseshoes is restricted.
 
 /obj/item/clothing/suit/roguetown/armor/saiga_barding
 	name = "saiga barding"
 	desc = "Protective covering, cut and fitted for a saiga-taur's body."
-	icon = 'icons/roguetown/clothing/special/saiga_gear.dmi'
-	mob_overlay_icon = 'icons/roguetown/clothing/onmob/64x32/saiga_barding.dmi'
+	icon = 'icons/roguetown/clothing/special/saigagear.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/special/saigagear_onmob.dmi'
 	slot_flags = ITEM_SLOT_ARMOR
 	clothing_flags = TAUR_COMPATIBLE
 	body_parts_covered = COVERAGE_TORSO
@@ -135,7 +135,7 @@
 /obj/item/clothing/cloak/tabard/saiga
 	name = "saiga tabard"
 	desc = "A tabard cut to drape over a saiga-taur's frame."
-	icon = 'icons/roguetown/clothing/special/saiga_gear.dmi'
+	icon = 'icons/roguetown/clothing/special/saigagear.dmi'
 	icon_state = "saiga_tabard"
 	item_state = "saiga_tabard"
 
