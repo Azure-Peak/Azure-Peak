@@ -7051,9 +7051,6 @@
 /obj/structure/fluff/railing/border/west,
 /turf/open/transparent/openspace,
 /area/rogue/indoors/inq/embassy)
-"bkM" = (
-/turf/open/water/cleanshallow,
-/area/rogue/outdoors/mountains/decap/banditcamp)
 "bkN" = (
 /obj/effect/spawner/trap,
 /obj/structure/mineral_door/wood/donjon/stone{
@@ -49177,7 +49174,10 @@
 /turf/open/floor/rogue/tile,
 /area/rogue/indoors/town/magician)
 "isy" = (
-/turf/open/water/river/flow/west,
+/obj/structure/fluff/railing/fence{
+	dir = 4
+	},
+/turf/open/water/cleanshallow,
 /area/rogue/outdoors/mountains/decap/banditcamp)
 "isz" = (
 /obj/structure/fluff/traveltile/wretch{
@@ -52806,6 +52806,10 @@
 /obj/structure/mineral_door/wood/deadbolt,
 /turf/open/floor/rogue/metal,
 /area/rogue/under/cave/dungeon1/gethsmane)
+"jat" = (
+/obj/structure/fluff/railing/fence,
+/turf/closed/wall/mineral/rogue/wooddark,
+/area/rogue/outdoors/mountains/decap/banditcamp)
 "jax" = (
 /obj/structure/fluff/railing/border/west,
 /obj/structure/fluff/railing/border/east,
@@ -84583,6 +84587,10 @@
 /obj/structure/rack/rogue/shelf,
 /turf/open/floor/carpet/royalblack,
 /area/rogue/indoors/shelter/woods)
+"oqv" = (
+/obj/structure/fluff/railing/fence,
+/turf/open/floor/rogue/snow,
+/area/rogue/outdoors/mountains/decap/banditcamp)
 "oqE" = (
 /obj/structure/fluff/railing/corner/south_west,
 /turf/open/floor/rogue/dirt/road,
@@ -86347,6 +86355,7 @@
 /obj/item/reagent_containers/food/snacks/crow{
 	dir = 4
 	},
+/obj/structure/fluff/railing/fence,
 /turf/open/floor/rogue/grasscold,
 /area/rogue/outdoors/mountains/decap/banditcamp)
 "oFt" = (
@@ -130262,6 +130271,13 @@
 /obj/structure/mannequin,
 /turf/open/floor/rogue/concrete,
 /area/rogue/indoors/town)
+"waJ" = (
+/obj/structure/mineral_door/wood/deadbolt{
+	dir = 1;
+	locked = 1
+	},
+/turf/open/floor/rogue/grasscold,
+/area/rogue/outdoors/mountains/decap/banditcamp)
 "waQ" = (
 /obj/structure/bed/rogue/shit,
 /obj/item/bedsheet/rogue/wool,
@@ -133625,7 +133641,7 @@
 /area/rogue/indoors/town)
 "wEt" = (
 /obj/effect/landmark/dungeon_guard,
-/turf/open/floor/rogue/woodturned,
+/turf/open/floor/rogue/snow,
 /area/rogue/outdoors/mountains/decap/banditcamp)
 "wEu" = (
 /obj/structure/fluff/railing/corner/north_east,
@@ -493599,7 +493615,7 @@ kXb
 iHb
 iHb
 oAU
-iHb
+lDi
 xAS
 xAS
 xAS
@@ -496310,7 +496326,7 @@ iHb
 ibq
 bbe
 iHb
-iHb
+ckE
 iHb
 iHb
 czA
@@ -496762,7 +496778,7 @@ iHb
 iHb
 iHb
 iHb
-iWp
+oqv
 iWp
 cxg
 iHb
@@ -497214,7 +497230,7 @@ reD
 reD
 vbd
 iWp
-iWp
+oqv
 iWp
 iWp
 iHb
@@ -497666,9 +497682,9 @@ reD
 reD
 reD
 iHb
-reD
+ckE
 wEt
-reD
+iHb
 iHb
 reD
 reD
@@ -498118,9 +498134,9 @@ iHb
 boi
 iHb
 iHb
-reD
-reD
-reD
+ckE
+lDi
+iWp
 iHb
 iWp
 iWp
@@ -498571,7 +498587,7 @@ stZ
 naJ
 iHb
 iWp
-iHb
+waJ
 iHb
 iHb
 iHb
@@ -499023,7 +499039,7 @@ buI
 xCD
 boi
 iHb
-iHb
+ckE
 iHb
 iWp
 iHb
@@ -499463,9 +499479,9 @@ lbN
 iHb
 iHb
 iHb
-oyp
-oyp
-oyp
+iHb
+iHb
+iHb
 iHb
 ekE
 iHb
@@ -499475,7 +499491,7 @@ wsT
 imI
 wsT
 iHb
-iHb
+ckE
 iWp
 iWp
 iWp
@@ -499914,11 +499930,11 @@ lbN
 lbN
 eBp
 iHb
-oyp
-oyp
-bkM
-oyp
-oyp
+iHb
+iHb
+iHb
+iHb
+iHb
 iHb
 dwn
 sUc
@@ -499927,7 +499943,7 @@ iVx
 iVx
 wRD
 kAK
-iWp
+oqv
 iWp
 qDE
 iWp
@@ -500366,11 +500382,11 @@ lbN
 lbN
 iHb
 npv
-oyp
-bkM
-bkM
-bkM
-oyp
+iHb
+iHb
+iHb
+iHb
+iHb
 iHb
 erJ
 lLR
@@ -500379,7 +500395,7 @@ sjU
 sjU
 jxq
 kAK
-iWp
+oqv
 iWp
 ftA
 kZW
@@ -500817,13 +500833,13 @@ oyf
 lbN
 iHb
 iHb
-oyp
-bkM
-bkM
-bkM
-bkM
-oyp
-oyp
+iHb
+iHb
+iHb
+iHb
+iHb
+iHb
+iHb
 dwn
 lLR
 sjU
@@ -500831,7 +500847,7 @@ xAS
 xAS
 jxq
 kAK
-iHb
+ckE
 iWp
 ftA
 reD
@@ -501269,13 +501285,13 @@ oyf
 lbN
 eBp
 iHb
-oyp
-bkM
-bkM
-bkM
-bkM
-bkM
-oyp
+iHb
+iHb
+iHb
+iHb
+iHb
+iHb
+iHb
 foZ
 bSS
 hps
@@ -501721,13 +501737,13 @@ oyf
 iHb
 iHb
 iHb
-oyp
-oyp
-isy
-isy
-bkM
-bkM
-xAS
+iHb
+iHb
+iHb
+iHb
+iHb
+iHb
+iHb
 oyp
 mKb
 mKb
@@ -501735,7 +501751,7 @@ mKb
 mKb
 mKb
 iHb
-iHb
+ckE
 iHb
 kXb
 naS
@@ -502178,7 +502194,7 @@ lDi
 isy
 isy
 isy
-bkM
+isy
 isy
 lDi
 xMp
@@ -502187,7 +502203,7 @@ tqn
 dJe
 dJe
 tqn
-lDi
+jat
 tqn
 tqn
 dJe
@@ -502627,11 +502643,11 @@ eAq
 fRR
 fRR
 erP
-pzU
-pzU
-pzU
-pzU
-pzU
+erP
+erP
+erP
+erP
+erP
 kNH
 kNH
 kNH
@@ -503079,9 +503095,9 @@ fRR
 fRR
 erP
 erP
-pzU
-pzU
-pzU
+erP
+erP
+erP
 lAL
 erP
 kNH
