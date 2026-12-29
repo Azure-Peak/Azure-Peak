@@ -655,7 +655,7 @@
 
 /datum/dungeon/proc/roll_rumored_artifact(required_tag)
 	if(required_tag)
-		var/list/tagged = get_rumor_candidates(GLOB.dungeon_global_gear, required_tag = required_tag) + get_rumor_candidates(GLOB.dungeon_global_utilities, required_tag = required_tag)
+		var/list/tagged = get_tagged_artifacts(required_tag)
 		if(!length(tagged))
 			return FALSE
 		rumored_artifact = pick(tagged)

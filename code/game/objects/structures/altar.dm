@@ -1,6 +1,6 @@
 GLOBAL_LIST_EMPTY(church_altars)
 
-#define ALTAR_BASE_FAVOR_PER_MINUTE 5
+#define ALTAR_BASE_FAVOR_PER_MINUTE 1
 #define ALTAR_FAVOR_VALUE_PER_MINUTE 100
 #define ALTAR_FAVOR_PROCESS_INTERVAL (6 MINUTES)
 #define ALTAR_MINIMUM_OFFERING_VALUE 30
@@ -44,6 +44,36 @@ SUBSYSTEM_DEF(church_altar)
 	. = ..()
 	GLOB.church_altars += src
 	update_devotion_icon()
+	if(mapload)
+		reserve_starting_artifact()
+
+/obj/structure/altar/proc/reserve_starting_artifact()
+	var/list/candidates = list()
+	for(var/artifact_type in get_tagged_artifacts(ARTIFACT_TAG_SACRED))
+		if(!ispath(artifact_type, /obj/item/rogueweapon) && !ispath(artifact_type, /obj/item/clothing))
+			candidates += artifact_type
+	if(!length(candidates))
+		return
+	var/picked = pick(candidates)
+	SSdungeons.dropped_loot |= picked
+	SSticker.OnRoundstart(CALLBACK(src, PROC_REF(place_starting_artifact), picked))
+
+/obj/structure/altar/proc/place_starting_artifact(artifact_type)
+	var/obj/item/artifact = new artifact_type(src)
+	var/datum/component/artifact/relic = artifact.GetComponent(/datum/component/artifact)
+	relic.deposited = TRUE
+	ADD_TRAIT(artifact, TRAIT_ALTAR_DONATED, TRAIT_GENERIC)
+	add_offering(artifact, relic.get_altar_value())
+
+/obj/structure/altar/proc/add_offering(obj/item/offering, value)
+	offering_values[offering] = value
+	var/icon/preview = getFlatIcon(offering, SOUTH, no_anim = TRUE)
+	offering_icons[offering] = icon2base64(preview)
+	if(!istype(offering, /obj/item/rogueweapon))
+		preview.Scale(16, 16)
+		offering_sprites[offering] = preview
+	update_offering_rates()
+	update_icon()
 
 /obj/structure/altar/Destroy()
 	GLOB.church_altars -= src
@@ -128,6 +158,7 @@ SUBSYSTEM_DEF(church_altar)
 /obj/structure/altar/get_mechanics_examine(mob/user)
 	. = ..()
 	. += span_info("The altar passively generates divine favor. Offerings increase the rate at which divine favor is gained based on their value.")
+	. += span_info("Sacred artifacts and sacred regalia count for [ARTIFACT_TAG_PAYOUT_MULT] times as much.")
 	. += span_info("Additional favor can be earned through hosting sermons, feeding the hungry blessed food, blessing crops, performing successful sunblessed revivals, giving the permanently deceased a proper burial, communing with the Pestran heartbeast, delivering prophecies, taking good care of pomegranate trees, and capturing bounties at the church's Castifico.")
 	. += span_info("Faithful who donate to the altar receive the Ten's blessing and peace of mind.")
 	. += span_info("The gods will frown upon tennites who steal from the altar.")
@@ -183,14 +214,7 @@ SUBSYSTEM_DEF(church_altar)
 	var/previously_donated = HAS_TRAIT(offering, TRAIT_ALTAR_DONATED)
 	ADD_TRAIT(offering, TRAIT_ALTAR_DONATED, TRAIT_GENERIC)
 
-	offering_values[offering] = value
-	var/icon/preview = getFlatIcon(offering, SOUTH, no_anim = TRUE)
-	offering_icons[offering] = icon2base64(preview)
-	if(!istype(offering, /obj/item/rogueweapon))
-		preview.Scale(16, 16)
-		offering_sprites[offering] = preview
-	update_offering_rates()
-	update_icon()
+	add_offering(offering, value)
 	user.visible_message(span_notice("[user] places [offering] upon [src] as an offering."), span_notice("I place [offering] upon the altar as an offering."))
 	user.playsound_local(user, 'sound/misc/notice (2).ogg', 100, FALSE)
 

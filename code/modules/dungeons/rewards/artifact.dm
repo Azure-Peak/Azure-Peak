@@ -32,31 +32,33 @@
 
 /datum/component/artifact/proc/on_examine(datum/source, mob/user, list/examine_list)
 	SIGNAL_HANDLER
-	examine_list += span_info("This item is an artifact, and cannot be sold at the Navigator. <a href='?src=[REF(src)];explain_artifact=1'>{?}</a>")
-	var/list/buyers = list()
-	if(artifact_tag in ARTIFACT_KEEP_TAGS)
-		buyers += "the Keep"
-	if(artifact_tag in ARTIFACT_CHURCH_TAGS)
-		buyers += "the Church"
-	if(length(buyers))
-		examine_list += span_info("[capitalize(artifact_tag)]. Worth more to [english_list(buyers)].")
-	if(deposited)
-		examine_list += span_info("This artifact has already been deposited in a vault, and is worth less when resold and will not give a deposit bonus when deposited.")
+	examine_list += span_info("Artifact[artifact_tag ? " ([highlight(artifact_tag)])" : ""][deposited ? ", already deposited" : ""]. <a href='?src=[REF(src)];explain_artifact=1'>{?}</a>")
 
 /datum/component/artifact/Topic(href, list/href_list)
 	. = ..()
 	if(!href_list["explain_artifact"])
 		return
 	var/list/output = list(
-		"An artifact, you can keep it for your own use, or sell or give it to one of the following factions:",
+		"An artifact, you can keep it for your own use, or sell or give it to one of the following factions. It cannot be sold at the Navigator.",
 		"The Church may put it on their altar to generate divine favor. This one counts as an offering worth [get_altar_value()] mammons.",
 		"The Bathhouse may stash it somewhere to generate a large amount of income. This one pays [get_vault_payout("bathhouse", BATHHOUSE_VAULT_ARTIFACT_PAY)] mammons every [DisplayTimeText(BATHHOUSE_VAULT_PAY_INTERVAL)].",
 		"The Keep may put it in their vault to generate a modest amount of income and reduce threat generation. This one pays [get_vault_payout("crown", KEEP_VAULT_ARTIFACT_PAY)] mammons every [DisplayTimeText(TREASURY_TICK_AMOUNT)].",
 		"The Merchant may sell it for a large amount of favor and gold for good. This one sells for [get_shipment_payout()] mammons and [ARTIFACT_SHIPMENT_FAVOR] favor.",
 	)
-	if(!deposited)
+	if(deposited)
+		output += "This artifact has already been deposited. It is worth less when resold and will not give a deposit bonus."
+	else
 		output += "In addition, the bathhouse and keep will both benefit from a significant lump sum. This one pays [get_vault_payout("bathhouse", BATHHOUSE_VAULT_ARTIFACT_BONUS)] mammons to the Bathhouse or [get_vault_payout("crown", KEEP_VAULT_ARTIFACT_BONUS)] to the Keep."
+	if(artifact_tag in ARTIFACT_KEEP_TAGS)
+		output += REGALIA_EXPLANATION
+		output += highlight("Regalia pays [ARTIFACT_TAG_PAYOUT_MULT] times as much in the Keep's vault.")
+	if(artifact_tag in ARTIFACT_CHURCH_TAGS)
+		output += SACRED_EXPLANATION
+		output += highlight("Sacred artifacts count for [ARTIFACT_TAG_PAYOUT_MULT] times as much on the altar.")
 	to_chat(usr, span_info(output.Join("<br>")))
+
+/datum/component/artifact/proc/highlight(text)
+	return "<b><font color='[name_color]'>[text]</font></b>"
 
 /datum/component/artifact/proc/get_tag_multiplier(list/wanted_tags)
 	return (artifact_tag in wanted_tags) ? ARTIFACT_TAG_PAYOUT_MULT : 1

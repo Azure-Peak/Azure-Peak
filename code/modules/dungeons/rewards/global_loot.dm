@@ -142,6 +142,9 @@ GLOBAL_LIST_INIT(dungeon_bonus_loot, list(
 	if(!ispath(., /datum/dungeon_loot_batch))
 		SSdungeons.dropped_loot |= .
 
+/proc/get_tagged_artifacts(required_tag)
+	return get_rumor_candidates(GLOB.dungeon_global_gear, required_tag = required_tag) + get_rumor_candidates(GLOB.dungeon_global_utilities, required_tag = required_tag)
+
 /proc/get_rumor_candidates(list/pool, tagged_only = FALSE, required_tag)
 	. = list()
 	for(var/loot_type in pool)
@@ -304,8 +307,16 @@ GLOBAL_LIST_INIT(dungeon_bonus_loot, list(
 	loot_value = ARTIFACT_SELLPRICE
 
 /obj/effect/spawner/lootdrop/artifact/spawn_loot()
-	if(istype(get_area(src), /area/rogue/outdoors/exposed/bath/vault))
+	var/area/spawn_area = get_area(src)
+	if(istype(spawn_area, /area/rogue/outdoors/exposed/bath/vault))
 		town_stamped = TRUE
+	if(istype(spawn_area, /area/rogue/indoors/town/vault))
+		var/list/regalia = get_tagged_artifacts(ARTIFACT_TAG_REGALIA)
+		if(length(regalia))
+			var/picked_regalia = pick(regalia)
+			SSdungeons.dropped_loot |= picked_regalia
+			loot = list(picked_regalia)
+			return ..()
 	var/static/list/taken = list()
 	var/list/pool = loot.Copy()
 	pool -= taken
