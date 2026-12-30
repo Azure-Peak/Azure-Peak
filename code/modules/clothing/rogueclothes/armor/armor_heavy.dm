@@ -543,6 +543,9 @@
 	hope to bear its burden, both metaphorically and quite literally."
 	icon_state = "leathercoat"
 	item_state = "leathercoat"
+	icon = 'icons/roguetown/clothing/object/overwear.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/onmob/overwear.dmi'
+	sleeved = 'icons/roguetown/clothing/onmob/sleeves/sleeves_overwear.dmi'
 	boobed = FALSE
 
 /obj/item/clothing/suit/roguetown/armor/plate/scale/marshal/update_icon()

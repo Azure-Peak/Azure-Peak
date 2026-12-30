@@ -379,6 +379,9 @@
 	desc = "A furred, protective coat. Often made by hand, it embodies the second trial of the Iskarn Shamans: To honor the leopard is to desire for more."
 	icon_state = "atgervi_shaman_coat"
 	item_state = "atgervi_shaman_coat"
+	icon = 'icons/roguetown/clothing/object/overwear.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/onmob/overwear.dmi'
+	sleeved = 'icons/roguetown/clothing/onmob/sleeves/sleeves_overwear.dmi'
 
 /obj/item/clothing/under/roguetown/trou/leather/atgervi
 	name = "fur pants"

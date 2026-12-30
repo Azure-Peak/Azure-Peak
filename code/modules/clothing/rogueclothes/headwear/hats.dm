@@ -89,12 +89,6 @@
 	item_state = "fisherhat"
 	sewrepair = TRUE
 
-/obj/item/clothing/head/roguetown/flathat
-	name = "flat hat"
-	icon_state = "flathat"
-	item_state = "flathat"
-	sewrepair = TRUE
-
 /obj/item/clothing/head/roguetown/explorerhat
 	name = "explorer's hat"
 	desc = "How many secrets can I uncover this week?"

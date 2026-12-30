@@ -154,6 +154,9 @@
 	name = "artificer jacket"
 	icon_state = "artijacket"
 	desc = "A thick leather jacket adorned with fur and cog decals. The height of Hagenwald fashion."
+	icon = 'icons/roguetown/clothing/object/overwear.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/onmob/overwear.dmi'
+	sleeved = 'icons/roguetown/clothing/onmob/sleeves/sleeves_overwear.dmi'
 
 /obj/item/clothing/suit/roguetown/armor/leather/vest/winterjacket
 	name = "winter jacket"
@@ -194,6 +197,9 @@
 	detail_color = CLOTHING_BLACK
 	icon_state = "handcoat"
 	item_state = "handcoat"
+	icon = 'icons/roguetown/clothing/object/overwear.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/onmob/overwear.dmi'
+	sleeved = 'icons/roguetown/clothing/onmob/sleeves/sleeves_overwear.dmi'
 
 /obj/item/clothing/suit/roguetown/armor/leather/heavy/jacket/courtphysician/female
 	name = "sanguine jacket"
