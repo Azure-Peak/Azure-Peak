@@ -410,6 +410,9 @@ GLOBAL_LIST_EMPTY(fey_vessels)
 	added_traits = list(TRAIT_KEENEARS)
 	custom_text = "You can identify known people who speak even when they are out of sight. You can hear people speaking normally above and below you, regardless of obstacles in the way. You can hear whispers from one tile further."
 
+/datum/virtue/utility/keenears/apply_to_human(mob/living/carbon/human/recipient)
+	add_verb(recipient, /mob/living/carbon/human/proc/toggle_keenears)
+
 /datum/virtue/utility/tracker
 	name = "Perfect Tracker"
 	desc = "You realised long ago that the ability to find a man is as helpful to aid the law as it is to evade it."

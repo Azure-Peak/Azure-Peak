@@ -327,6 +327,16 @@ GLOBAL_LIST_EMPTY(miracle_tiers)
 	update_move_intent_slowdown()
 	to_chat(src, "I [HAS_TRAIT_FROM(src, TRAIT_LIGHT_STEP, TRAIT_VIRTUE) ? "begin" : "stop"] stepping lightly.")
 
+/mob/living/carbon/human/proc/toggle_keenears()
+	set name = "Toggle Keen Ears"
+	set category = "RoleUnique.Virtue"
+
+	if(HAS_TRAIT(src, TRAIT_KEENEARS))
+		REMOVE_TRAIT(src, TRAIT_KEENEARS, TRAIT_VIRTUE)
+	else
+		ADD_TRAIT(src, TRAIT_KEENEARS, TRAIT_VIRTUE)
+	to_chat(src, "I [HAS_TRAIT(src, TRAIT_KEENEARS) ? "focus in on" : "tune out"] quiet noises.")
+
 
 // Not actually a virtue, but kept in the category for convenience. Miner-role only. Component handles all of the messaging and logic, this is just a wrapper, basically.
 /mob/living/carbon/human/proc/toggle_oresight()
