@@ -351,6 +351,10 @@
 	voice = /datum/npc_voice/bandit/aavnic
 	languages = list(/datum/language/aavnic)
 
+/datum/npc_body/northern_commoner/outlaw/battlemaster/grenzelhoftian
+	voice = /datum/npc_voice/bandit/grenzelhoftian
+	languages = list(/datum/language/grenzelhoftian)
+
 /datum/npc_body/northern_commoner/outlaw/thespian
 	voice = /datum/npc_voice/bandit
 	voicepacks = list(list(/datum/voicepack/male/warrior, /datum/voicepack/female/warrior))

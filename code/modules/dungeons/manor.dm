@@ -14,7 +14,8 @@
 	occupying_factions = list(
 		/datum/dungeon_faction/manor/fallen_duke = 40,
 		/datum/dungeon_faction/deserters = 30,
-		/datum/dungeon_faction/highwaymen = 30,
+		/datum/dungeon_faction/highwaymen = 15,
+		/datum/dungeon_faction/rogue_grenzelhoftian = 15,
 	)
 
 /datum/dungeon_faction/manor/fallen_duke

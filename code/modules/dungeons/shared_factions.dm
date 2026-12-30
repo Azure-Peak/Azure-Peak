@@ -627,6 +627,43 @@
 		/obj/item/clothing/suit/roguetown/armor/leather/heavy/coat/artifact = 1,
 	)
 
+/datum/dungeon_faction/rogue_grenzelhoftian
+	name = "rogue Grenzelhoftians"
+	faction_id = QUEST_FACTION_ROGUE_GRENZELHOFTIAN
+	boss_types = list(
+		/mob/living/carbon/human/species/human/northern/grenzelhoft_doppelsoldner = 1,
+		/mob/living/carbon/human/species/human/northern/grenzelhoft_halberdier = 1,
+	)
+	extra_boss_types = list(
+		/mob/living/carbon/human/species/human/northern/grenzelhoft_gefechtsgelehrter/rogue = 1,
+	)
+	boss_guard_types = list(
+		/mob/living/carbon/human/species/human/northern/rogue_grenzelhoftian = 2,
+		/mob/living/carbon/human/species/human/northern/rogue_grenzelhoftian/shieldman = 1,
+		/mob/living/carbon/human/species/human/northern/rogue_grenzelhoftian/crossbowman = 1,
+	)
+	mook_types = list(
+		/mob/living/carbon/human/species/human/northern/rogue_grenzelhoftian/recruit = 1,
+	)
+	shield_types = list(
+		/mob/living/carbon/human/species/human/northern/rogue_grenzelhoftian/shieldman = 1,
+	)
+	guard_types = list(
+		/mob/living/carbon/human/species/human/northern/rogue_grenzelhoftian = 3,
+		/mob/living/carbon/human/species/human/northern/rogue_grenzelhoftian/shieldman = 2,
+		/mob/living/carbon/human/species/human/northern/rogue_grenzelhoftian/crossbowman = 2,
+	)
+	elite_types = list(
+		/mob/living/carbon/human/species/human/northern/rogue_grenzelhoftian/elite = 1,
+	)
+	completion_pool = list(
+		/obj/item/rogueweapon/greatsword/grenz/artifact = 1,
+		/obj/item/rogueweapon/halberd/artifact = 1,
+		/obj/item/rogueweapon/spear/partizan/artifact = 1,
+		/obj/item/rogueweapon/sword/long/kriegmesser/artifact/great = 1,
+		/obj/item/rogueweapon/mace/steel/holyseemace/artifact = 1,
+	)
+
 /datum/dungeon_faction/highwaymen
 	name = "highwaymen"
 	faction_id = QUEST_FACTION_HIGHWAYMAN

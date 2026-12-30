@@ -19,6 +19,7 @@ GLOBAL_LIST_INIT(gm_category_rules, list(
 	/mob/living/carbon/human/species/elf/wood/grovewalker = FACTION_BANDITS,
 	/mob/living/carbon/human/species/dwarf/mountain/rogue_dwarf = FACTION_BANDITS,
 	/mob/living/carbon/human/species/human/northern/rogue_aavnic = FACTION_BANDITS,
+	/mob/living/carbon/human/species/human/northern/rogue_grenzelhoftian = FACTION_BANDITS,
 	/mob/living/carbon/human/species/human/northern/rogue_kazengunese = FACTION_BANDITS,
 	/mob/living/carbon/human/species/human/northern/rogue_ruma = FACTION_BANDITS,
 	/mob/living/carbon/human/species/human/northern/outlaw_tank = FACTION_BANDITS,

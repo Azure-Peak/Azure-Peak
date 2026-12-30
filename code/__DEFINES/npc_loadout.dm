@@ -13,12 +13,21 @@
 	/datum/patron/divine/dendor = 10, \
 )
 
-#define NPC_MAINLAND_PATRONS list( \
-	/datum/patron/old_god = 40, \
-	/datum/patron/divine/astrata = 10, \
-	/datum/patron/divine/noc = 10, \
-	/datum/patron/divine/ravox = 10, \
-	/datum/patron/divine/malum = 10, \
-	/datum/patron/divine/abyssor = 10, \
-	/datum/patron/divine/dendor = 10, \
+#define NPC_MARTIAL_PATRONS list( \
+	/datum/patron/divine/ravox = 35, \
+	/datum/patron/divine/undivided = 25, \
+	/datum/patron/old_god = 15, \
+	/datum/patron/divine/noc = 5, \
+	/datum/patron/divine/astrata = 5, \
+	/datum/patron/divine/malum = 5, \
+	/datum/patron/inhumen/graggar = 7, \
+	/datum/patron/inhumen/matthios = 3, \
+)
+
+#define NPC_MAGE_PATRONS list( \
+	/datum/patron/divine/noc = 40, \
+	/datum/patron/divine/undivided = 30, \
+	/datum/patron/old_god = 15, \
+	/datum/patron/divine/astrata = 5, \
+	/datum/patron/inhumen/zizo = 10, \
 )

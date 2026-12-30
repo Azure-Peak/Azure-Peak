@@ -8,7 +8,7 @@
 	threat_point = THREAT_HIGH
 	name_culture = /datum/name_culture/aavnr
 	body = /datum/npc_body/northern_commoner/soldier/rogue_aavnic
-	patron = NPC_MAINLAND_PATRONS
+	patron = NPC_MARTIAL_PATRONS
 	carries_pouch = TRUE
 	statpack = /datum/npc_statpack/light/t2
 	melee = SKILL_LEVEL_JOURNEYMAN

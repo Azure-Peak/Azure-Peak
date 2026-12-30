@@ -191,3 +191,6 @@
 
 /datum/npc_voice/bandit/ranger/aavnic
 	language = ",a"
+
+/datum/npc_voice/bandit/grenzelhoftian
+	language = ",g"

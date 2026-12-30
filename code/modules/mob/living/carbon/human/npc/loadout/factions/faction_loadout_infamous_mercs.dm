@@ -140,7 +140,8 @@
 	category = FACTION_BANDITS
 	faction_tag = "bandits"
 	name_culture = /datum/name_culture/grenzelhoft
-	body = /datum/npc_body/northern_commoner/outlaw/battlemaster
+	body = /datum/npc_body/northern_commoner/outlaw/battlemaster/grenzelhoftian
+	patron = NPC_MARTIAL_PATRONS
 	brawl = SKILL_LEVEL_APPRENTICE
 	survival = SKILL_LEVEL_APPRENTICE
 	athletics = SKILL_LEVEL_EXPERT
@@ -226,6 +227,8 @@
 /datum/npc_archetype/infamous/grenzelhoft/gefechtsgelehrter
 	abstract_type = /datum/npc_archetype/infamous/grenzelhoft/gefechtsgelehrter
 	job = "Gefechtsgelehrter"
+	patron = NPC_MAGE_PATRONS
+	joins_cabal = FALSE
 	stat_modifiers = list("intelligence" = 3, "willpower" = 3, "strength" = -1, "perception" = 3, "speed" = 1)
 	player_statpack = /datum/statpack/mental/scholarly
 	brawl = SKILL_LEVEL_APPRENTICE
@@ -1552,7 +1555,7 @@
 	faction_tag = "bandits"
 	name_culture = /datum/name_culture/aavnr
 	body = /datum/npc_body/northern_commoner/outlaw/duelist/aavnic
-	patron = NPC_MAINLAND_PATRONS
+	patron = NPC_MARTIAL_PATRONS
 	brawl = SKILL_LEVEL_APPRENTICE
 	survival = SKILL_LEVEL_JOURNEYMAN
 	athletics = SKILL_LEVEL_JOURNEYMAN
