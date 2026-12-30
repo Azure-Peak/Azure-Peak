@@ -43,8 +43,10 @@
 			return CHARACTER_ACT_PREVIEW_UPDATE
 		if("race_bonus_select")
 			if(length(pref_species.custom_selection))
-				var/choice = tgui_input_list(user, "What has fate blessed your race with?", "BONUS", pref_species.custom_selection, race_bonus)
-				if(choice)
+				var/choice = params["value"]
+				if(isnull(choice))
+					choice = tgui_input_list(user, "What has fate blessed your race with?", "BONUS", pref_species.custom_selection, race_bonus)
+				if(choice in pref_species.custom_selection)
 					verbose_pref_log_change(user, "notice", "Racial Bonus", race_bonus, choice)
 					race_bonus = choice
 			return CHARACTER_ACT_DATA_UPDATE

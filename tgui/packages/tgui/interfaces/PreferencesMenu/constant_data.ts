@@ -38,6 +38,7 @@ export type ConstantData = {
   quirks: Record<Path, ConstantQuirk>;
   voicepacks: string[];
   voice_types: string[];
+  pronouns: string[];
   // other data
   lore_primer: TrustedHTML;
 };

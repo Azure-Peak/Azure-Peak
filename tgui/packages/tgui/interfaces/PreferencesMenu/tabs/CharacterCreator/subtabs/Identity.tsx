@@ -14,11 +14,6 @@ import {
   useConstantPrefs,
 } from 'pm/constant_data';
 import {
-  CLOTHESPREF_TO_ICON,
-  PRONOUN_TO_ICON,
-  TITLEPREF_TO_ICON,
-} from 'pm/constants';
-import {
   SubtabIdentityDownstreamPaneLeft,
   SubtabIdentityDownstreamPaneRight,
 } from 'pm/downstream/tabs/CharacterCreator/subtabs/Identity';
@@ -28,7 +23,6 @@ import { LoadingScreen } from 'tgui/interfaces/common/LoadingScreen';
 import {
   Box,
   Button,
-  Dropdown,
   Section,
   Stack,
 } from 'tgui-core/components';
@@ -63,7 +57,7 @@ export const SubtabIdentity = () => {
           </Stack.Item>
           <SubtabIdentityDownstreamPaneLeft />
         </Stack>
-        <Stack vertical>
+        <Stack vertical className="PreferencesMenu__SheetRight">
           <Stack.Item>
             <SubtabIdentityCardGameplay />
           </Stack.Item>
@@ -83,7 +77,11 @@ export const SubtabIdentity = () => {
   );
 };
 
+const capitalizePronouns = (pronouns: string) =>
+  pronouns.replace(/\b\w/g, (letter) => letter.toUpperCase());
+
 export const SubtabIdentityCardInfo = () => {
+  const [constantData] = useConstantPrefs();
   const { act, data } = useBackendStrict<AllPagesData & IdentityData>();
   const {
     clothes_pref,
@@ -92,7 +90,9 @@ export const SubtabIdentityCardInfo = () => {
     pen_name,
     pronouns,
     race_bonus,
+    race_bonus_options,
     race_title,
+    race_title_options,
     real_name,
     species_base_name,
     species_check,
@@ -103,166 +103,107 @@ export const SubtabIdentityCardInfo = () => {
 
   return (
     <Section title="Info">
-      <LabeledGridList>
-        <LabeledGridList.Item
-          label={
-            <Box inline fontSize={1.1}>
-              Race:
-            </Box>
-          }
-          labelColor="var(--pm-required)"
-          tooltip="SELECT THIS FIRST! Selecting race will reset all visual features and some gameplay options."
-          tooltipPosition="bottom-start"
-        >
-          <Button fluid icon="bars" onClick={() => setPopupId('Species')}>
-            {species_base_name}
-            {species_base_name !== species_sub_name
-              ? ` \u21D2 ${species_sub_name}`
-              : null}{' '}
-            {species_check ? null : '(!)'}
-          </Button>
-        </LabeledGridList.Item>
-        {race_title !== null ? (
-          <LabeledGridList.Item
-            label="Race Title"
-            tooltip="A cosmetic title shown when someone examines you. Your race and its mechanics remain unchanged."
-            tooltipPosition="bottom-start"
-          >
-            <Button fluid onClick={() => act('race_title')}>
-              {race_title}
-            </Button>
-          </LabeledGridList.Item>
-        ) : null}
-        {race_bonus !== null ? (
-          <LabeledGridList.Item label="Race Bonus">
-            <Button fluid onClick={() => act('race_bonus_select')}>
-              {race_bonus || 'None'}
-            </Button>
-          </LabeledGridList.Item>
-        ) : null}
-        <LabeledGridList.Item label="Name" verticalAlign="center">
-          <Stack>
-            <Stack.Item grow>
-              <Button
-                fluid
-                style={{
-                  wordBreak: 'break-word',
-                  whiteSpace: 'wrap',
-                }}
-                onClick={() => act('real_name')}
-              >
-                {real_name}
-              </Button>
-            </Stack.Item>
-            <Stack.Item>
-              <Button
-                icon="dice"
-                tooltip="Randomize Name"
-                onClick={() => act('randomize_real_name')}
-              />
-            </Stack.Item>
-          </Stack>
-        </LabeledGridList.Item>
-        <LabeledGridList.Item label="Nickname">
-          <Stack>
-            <Stack.Item grow>
-              <Button
-                fluid
-                style={{
-                  wordBreak: 'break-word',
-                  whiteSpace: 'wrap',
-                }}
-                onClick={() => act('nickname')}
-              >
-                {nickname}
-              </Button>
-            </Stack.Item>
-            <Stack.Item>
-              <ColorButton
-                backgroundColor={highlight_color}
-                tooltip={`Highlight Color: ${ensureColorHash(highlight_color)}`}
-                onClick={() => act('highlight_color')}
-              />
-            </Stack.Item>
-          </Stack>
-        </LabeledGridList.Item>
-        <LabeledGridList.Item label="Pen Name">
-          <Stack>
-            <Stack.Item grow>
-              <Button
-                fluid
-                style={{
-                  wordBreak: 'break-word',
-                  whiteSpace: 'wrap',
-                }}
-                onClick={() => act('pen_name')}
-              >
-                {pen_name || 'None'}
-              </Button>
-            </Stack.Item>
-            <Stack.Item>
-              <Button
-                icon="question-circle"
-                tooltip="You can select this name for sending letters"
-              />
-            </Stack.Item>
-          </Stack>
-        </LabeledGridList.Item>
-        <LabeledGridList.Item label="Pronouns">
+      <PrefRow.Pick
+        className="PreferencesMenu__Row--required"
+        label="Race"
+        tooltip="SELECT THIS FIRST! Selecting race will reset all visual features and some gameplay options."
+        value={[
+          species_base_name,
+          species_base_name !== species_sub_name && `\u21D2 ${species_sub_name}`,
+          !species_check && '(!)',
+        ]
+          .filter(Boolean)
+          .join(' ')}
+        onClick={() => setPopupId('Species')}
+      />
+      {race_title !== null ? (
+        <PrefRow.Dropdown
+          label="Race Title"
+          tooltip="A cosmetic title shown when someone examines you. Your race and its mechanics remain unchanged."
+          options={race_title_options}
+          selected={race_title}
+          onSelected={(value) => act('race_title', { value })}
+        />
+      ) : null}
+      {race_bonus !== null ? (
+        <PrefRow.Dropdown
+          label="Race Bonus"
+          options={race_bonus_options}
+          selected={race_bonus || 'None'}
+          onSelected={(value) => act('race_bonus_select', { value })}
+        />
+      ) : null}
+      <PrefRow.Field
+        label="Name"
+        value={real_name}
+        onCommit={(value) => act('real_name', { value })}
+        extra={
           <Button
-            fluid
-            icon={PRONOUN_TO_ICON[pronouns]}
-            style={{
-              textTransform: 'capitalize',
-            }}
-            onClick={() => act('pronouns')}
-          >
-            {pronouns}
-          </Button>
-        </LabeledGridList.Item>
-        <LabeledGridList.Item label="Titles">
-          <Button
-            fluid
-            icon={TITLEPREF_TO_ICON[titles_pref]}
-            onClick={() => act('titles')}
-          >
-            {titles_pref}
-          </Button>
-        </LabeledGridList.Item>
-        <LabeledGridList.Item label="Clothing">
-          <Button
-            fluid
-            icon={CLOTHESPREF_TO_ICON[clothes_pref]}
-            onClick={() => act('clothespref')}
-          >
-            {clothes_pref}
-          </Button>
-        </LabeledGridList.Item>
-        <LabeledGridList.Item>
-          <Button.Confirm
-            confirmIcon="exclamation-triangle"
-            confirmContent="This will scramble all characteristics!"
-            fluid
-            icon="dice-d20"
-            onClick={() => act('randomize_normal')}
-            tooltip="Randomizes most appearance-related characteristics except species. Also randomizes name."
-          >
-            Randomize Characteristics
-          </Button.Confirm>
-        </LabeledGridList.Item>
-        <LabeledGridList.Item>
-          <Button.Confirm
-            confirmIcon="exclamation-triangle"
-            confirmContent="This will scramble EVERYTHING, including text!"
-            fluid
             icon="dice"
-            onClick={() => act('randomize_full')}
-            tooltip="Randomizes basically everything, including resetting flavortext and similar."
-          >
-            Randomize EVERYTHING
-          </Button.Confirm>
-        </LabeledGridList.Item>
-      </LabeledGridList>
+            tooltip="Randomize Name"
+            onClick={() => act('randomize_real_name')}
+          />
+        }
+      />
+      <PrefRow.Field
+        label="Nickname"
+        value={nickname}
+        onCommit={(value) => act('nickname', { value })}
+        extra={
+          <ColorButton
+            backgroundColor={highlight_color}
+            tooltip={`Highlight Color: ${ensureColorHash(highlight_color)}`}
+            onClick={() => act('highlight_color')}
+          />
+        }
+      />
+      <PrefRow.Field
+        label="Pen Name"
+        tooltip="You can select this name for sending letters"
+        value={pen_name}
+        onCommit={(value) => act('pen_name', { value })}
+      />
+      <PrefRow.Dropdown
+        label="Pronouns"
+        options={(constantData?.pronouns ?? [pronouns]).map((value) => ({
+          value,
+          displayText: capitalizePronouns(value),
+        }))}
+        selected={capitalizePronouns(pronouns)}
+        onSelected={(value) => act('pronouns', { value })}
+      />
+      <PrefRow.Pick
+        label="Titles"
+        value={titles_pref}
+        onClick={() => act('titles')}
+      />
+      <PrefRow.Choice
+        label="Clothing"
+        options={['Masculine', 'Feminine']}
+        selected={clothes_pref}
+        onSelected={(value) => act('clothespref', { value })}
+      />
+      <Button.Confirm
+        confirmIcon="exclamation-triangle"
+        confirmContent="This will scramble all characteristics!"
+        fluid
+        icon="dice-d20"
+        mt={1}
+        onClick={() => act('randomize_normal')}
+        tooltip="Randomizes most appearance-related characteristics except species. Also randomizes name."
+      >
+        Randomize Characteristics
+      </Button.Confirm>
+      <Button.Confirm
+        confirmIcon="exclamation-triangle"
+        confirmContent="This will scramble EVERYTHING, including text!"
+        fluid
+        icon="dice"
+        onClick={() => act('randomize_full')}
+        tooltip="Randomizes basically everything, including resetting flavortext and similar."
+      >
+        Randomize EVERYTHING
+      </Button.Confirm>
     </Section>
   );
 };
@@ -274,8 +215,10 @@ export const SubtabIdentityCardGameplay = () => {
     combat_music,
     domhand,
     free_language,
+    free_language_options,
     loadout_cost,
     loadout_tri_cost,
+    possible_ages,
     selected_faith,
     selected_patron,
     statpack_name,
@@ -285,76 +228,58 @@ export const SubtabIdentityCardGameplay = () => {
 
   return (
     <Section title="Gameplay">
-      <Stack vertical>
-        <Stack.Item>
-          <LabeledGridList>
-            <LabeledGridList.Item
-              className={classes([
-                'PreferencesMenu__PatronSelection',
-                selected_faith,
-              ])}
-              label={'\u16C9 Patron \u16E3'}
-            >
-              <Button
-                fluid
-                icon="bars"
-                onClick={() => setPopupId('PatronSelect')}
-              >
-                {selected_faith} - {selected_patron}
-              </Button>
-            </LabeledGridList.Item>
-            <LabeledGridList.Item label="Origin">
-              <Button fluid icon="bars" onClick={() => setPopupId('Origin')}>
-                {virtue_origin}
-              </Button>
-            </LabeledGridList.Item>
-            <LabeledGridList.Item label="Statpack">
-              <Button fluid icon="bars" onClick={() => setPopupId('Statpack')}>
-                {statpack_name}
-              </Button>
-            </LabeledGridList.Item>
-            <LabeledGridList.Item label="Combat Music">
-              <Button
-                fluid
-                icon="bars"
-                onClick={() => setPopupId('CombatMusic')}
-              >
-                {combat_music}
-              </Button>
-            </LabeledGridList.Item>
-            <LabeledGridList.Item label="Age">
-              <Button fluid onClick={() => act('age')}>
-                {age}
-              </Button>
-            </LabeledGridList.Item>
-            <LabeledGridList.Item label="Dominance">
-              <Button fluid onClick={() => act('domhand')}>
-                {domhand === 2 ? 'Right-handed' : 'Left-handed'}
-              </Button>
-            </LabeledGridList.Item>
-            <LabeledGridList.Item label="Free Language">
-              <Button fluid onClick={() => act('extra_language')}>
-                {free_language}
-              </Button>
-            </LabeledGridList.Item>
-            <SubtabIdentityCardGameplayCardCulinary />
-          </LabeledGridList>
-        </Stack.Item>
-        <Stack.Item>
-          <Button fluid icon="paw" mt={1} onClick={() => act('familiar_prefs')}>
-            Familiar Preferences
-          </Button>
-          <Button
-            fluid
-            icon="wand-sparkles"
-            mt={1}
-            onClick={() => act('open_loadout')}
-          >
-            Change Loadout ({loadout_cost || 0} points, {loadout_tri_cost || 0}{' '}
-            TRI)
-          </Button>
-        </Stack.Item>
-      </Stack>
+      <PrefRow.Pick
+        className={classes(['PreferencesMenu__PatronSelection', selected_faith])}
+        label={'\u16C9 Patron \u16E3'}
+        value={`${selected_patron} - ${selected_faith}`}
+        onClick={() => setPopupId('PatronSelect')}
+      />
+      <PrefRow.Pick
+        label="Origin"
+        value={virtue_origin}
+        onClick={() => setPopupId('Origin')}
+      />
+      <PrefRow.Pick
+        label="Statpack"
+        value={statpack_name}
+        onClick={() => setPopupId('Statpack')}
+      />
+      <PrefRow.Pick
+        label="Combat Music"
+        value={combat_music}
+        onClick={() => setPopupId('CombatMusic')}
+      />
+      <PrefRow.Dropdown
+        label="Age"
+        options={possible_ages}
+        selected={age}
+        onSelected={(value) => act('age', { value })}
+      />
+      <PrefRow.Choice
+        label="Dominance"
+        options={['Left', 'Right']}
+        selected={domhand === 2 ? 'Right' : 'Left'}
+        onSelected={(side) =>
+          act('domhand', { value: side === 'Right' ? 2 : 1 })
+        }
+      />
+      <PrefRow.Dropdown
+        label="Free Language"
+        options={free_language_options}
+        selected={free_language}
+        onSelected={(value) => act('extra_language', { value })}
+      />
+      <SubtabIdentityCardGameplayCardCulinary />
+      <Button fluid icon="paw" mt={1} onClick={() => act('familiar_prefs')}>
+        Familiar Preferences
+      </Button>
+      <Button
+        fluid
+        icon="wand-sparkles"
+        onClick={() => act('open_loadout')}
+      >
+        Change Loadout ({loadout_cost || 0} points, {loadout_tri_cost || 0} TRI)
+      </Button>
     </Section>
   );
 };
@@ -404,25 +329,21 @@ const CulinaryPrefItem = (props: CulinaryPrefItemProps) => {
   const { act } = useBackendStrict();
 
   return (
-    <LabeledGridList.Item label={label}>
-      <Box fontSize={1.2}>
-        <Dropdown
-          fluid
-          options={['None'].concat(
-            Object.keys(getCulinaryDataForAxis(constantData, axis)),
-          )}
-          selected={
-            getCulinaryNameFromBitflag(constantData, axis, favorite) || 'None'
-          }
-          onSelected={(label) =>
-            act('set_culinary_axis', {
-              axis: axis,
-              flag: getCulinaryBitflagFromName(constantData, axis, label) || 0,
-            })
-          }
-        />
-      </Box>
-    </LabeledGridList.Item>
+    <PrefRow.Dropdown
+      label={label}
+      options={['None'].concat(
+        Object.keys(getCulinaryDataForAxis(constantData, axis)),
+      )}
+      selected={
+        getCulinaryNameFromBitflag(constantData, axis, favorite) || 'None'
+      }
+      onSelected={(name) =>
+        act('set_culinary_axis', {
+          axis: axis,
+          flag: getCulinaryBitflagFromName(constantData, axis, name) || 0,
+        })
+      }
+    />
   );
 };
 

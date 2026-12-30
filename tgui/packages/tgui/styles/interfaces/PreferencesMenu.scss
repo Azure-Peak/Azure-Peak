@@ -142,6 +142,10 @@
     line-height: 1.25;
   }
 
+  &__SheetRight {
+    --pm-row-label: 112px;
+  }
+
   &__PreviewPane {
     --pm-row-label: 76px;
     flex: 0 0 216px;
@@ -608,11 +612,42 @@
     }
 
     &__Choice {
+      flex: 1 1 0;
+      border-bottom: 0;
       color: var(--color-label);
+      text-underline-offset: 4px;
+
+      &:hover {
+        text-decoration: underline;
+      }
 
       &--selected {
-        border-bottom-color: var(--section-title-color);
         color: var(--pm-strong);
+        text-decoration: underline var(--section-title-color);
+      }
+    }
+
+    &__Pick {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+
+      span {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+    }
+
+    &--required .PreferencesMenu__Row__Label {
+      color: var(--pm-required);
+    }
+
+    &.PreferencesMenu__PatronSelection {
+      .PreferencesMenu__Row__Label,
+      .PreferencesMenu__Row__Button {
+        color: var(--color-faith-used-light);
       }
     }
 

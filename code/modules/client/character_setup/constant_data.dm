@@ -41,6 +41,7 @@
 		"quirks" = get_quirks(),
 		"voicepacks" = get_voicepacks(),
 		"voice_types" = GLOB.voice_types_list,
+		"pronouns" = GLOB.pronouns_list,
 		// Other data
 		"lore_primer" = build_lore_primer_content(),
 	)

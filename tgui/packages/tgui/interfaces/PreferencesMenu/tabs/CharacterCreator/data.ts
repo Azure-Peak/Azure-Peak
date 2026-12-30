@@ -230,7 +230,9 @@ export type IdentityData = {
   species_sub_name: string;
   species_check: BooleanLike;
   race_title: string | null;
+  race_title_options: string[];
   race_bonus: string | null; // null indicates no race bonus
+  race_bonus_options: string[];
 
   nickname: string;
   pen_name: string | null; // null indicates unset
@@ -255,6 +257,7 @@ export type IdentityData = {
 
   virtue_origin: string;
   free_language: string;
+  free_language_options: string[];
 
   selected_faith: string;
   selected_patron: string;

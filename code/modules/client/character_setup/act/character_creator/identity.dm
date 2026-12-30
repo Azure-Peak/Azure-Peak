@@ -6,7 +6,9 @@
 			if(!length(pref_species.race_titles))
 				return CHARACTER_ACT_DATA_UPDATE
 			var/list/choices = list("None") + pref_species.race_titles
-			var/choice = tgui_input_list(user, "Choose a cosmetic race title:", "RACE TITLE", choices, race_title || "None")
+			var/choice = params["value"]
+			if(isnull(choice))
+				choice = tgui_input_list(user, "Choose a cosmetic race title:", "RACE TITLE", choices, race_title || "None")
 			if(choice == "None")
 				verbose_pref_log_change(user, "notice", "Race Title", race_title || "None", "None")
 				race_title = null
@@ -102,8 +104,10 @@
 			return CHARACTER_ACT_DATA_UPDATE
 
 		if("pronouns")
-			var/pronouns_input = tgui_input_list(user, "Choose your character's pronouns", "PRONOUNS", GLOB.pronouns_list, pronouns)
-			if(pronouns_input)
+			var/pronouns_input = params["value"]
+			if(isnull(pronouns_input))
+				pronouns_input = tgui_input_list(user, "Choose your character's pronouns", "PRONOUNS", GLOB.pronouns_list, pronouns)
+			if(pronouns_input in GLOB.pronouns_list)
 				verbose_pref_log_change(user, "notice", "Pronouns", pronouns, pronouns_input)
 				var/datum/descriptor_choice/stature_choice = DESCRIPTOR_CHOICE(/datum/descriptor_choice/stature)
 				var/datum/descriptor_entry/stature_entry = get_descriptor_entry_for_choice(/datum/descriptor_choice/stature)
@@ -129,15 +133,12 @@
 			return CHARACTER_ACT_DATA_UPDATE
 
 		if("extra_language")
-			var/list/choices = list("None")
-			for(var/datum/language/language as anything in GLOB.languages_character_selection)
-				if(language in pref_species.languages)
-					continue
-				choices[language::name] = language
-
+			var/list/choices = get_extra_language_choices()
 			var/datum/language/current = extra_language
-			var/chosen_language = tgui_input_list(user, "Choose your character's extra language:", "EXTRA LANGUAGE", choices, current::name)
-			if(chosen_language)
+			var/chosen_language = params["value"]
+			if(isnull(chosen_language))
+				chosen_language = tgui_input_list(user, "Choose your character's extra language:", "EXTRA LANGUAGE", choices, current::name)
+			if(chosen_language in choices)
 				verbose_pref_log_change(user, "notice", "Extra Language", current::name, chosen_language)
 				if(chosen_language == "None")
 					extra_language = "None"
@@ -343,6 +344,13 @@
 				addtimer(CALLBACK(src, PROC_REF(preview_bark), user, B::soundpath, BARK_DO_VARY(bark_pitch, bark_variance)), total_delay)
 				total_delay += rand(DS2TICKS(bark_speed/4), DS2TICKS(bark_speed/4) + DS2TICKS(bark_speed/4)) TICKS
 			return CHARACTER_ACT_DATA_UPDATE
+
+/datum/preferences/proc/get_extra_language_choices()
+	. = list("None")
+	for(var/datum/language/language as anything in GLOB.languages_character_selection)
+		if(language in pref_species.languages)
+			continue
+		.[language::name] = language
 
 /datum/preferences/proc/preview_bark(mob/user, soundpath, pitch)
 	user.playsound_local(user, soundpath, vol = 100, vary = TRUE, frequency = pitch)

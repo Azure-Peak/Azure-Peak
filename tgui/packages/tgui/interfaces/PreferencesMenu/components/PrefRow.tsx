@@ -8,9 +8,9 @@ import {
 import {
   Box,
   Dropdown as CoreDropdown,
+  Icon,
   Slider as CoreSlider,
   Input,
-  Tooltip,
 } from 'tgui-core/components';
 import { classes } from 'tgui-core/react';
 import { LabeledListLikeTooltip } from './LabeledListLikeTooltip';
@@ -19,13 +19,14 @@ type RowProps = {
   label: string;
   tooltip?: ReactNode;
   extra?: ReactNode;
+  className?: string;
 };
 
 export const PrefRow = (props: PropsWithChildren<RowProps>) => {
-  const { label, tooltip, extra, children } = props;
+  const { className, label, tooltip, extra, children } = props;
 
   return (
-    <Box className="PreferencesMenu__Row">
+    <Box className={classes(['PreferencesMenu__Row', className])}>
       <Box className="PreferencesMenu__Row__Label">
         {tooltip ? (
           <LabeledListLikeTooltip tooltip={tooltip}>
@@ -44,25 +45,24 @@ export const PrefRow = (props: PropsWithChildren<RowProps>) => {
 type ValueButtonProps = PropsWithChildren<{
   className?: string;
   pressed?: boolean;
-  tooltip?: ReactNode;
+  title?: string;
   onClick: () => void;
 }>;
 
 const ValueButton = (props: ValueButtonProps) => {
-  const { className, pressed, tooltip, onClick, children } = props;
+  const { className, pressed, title, onClick, children } = props;
 
-  const button = (
+  return (
     <button
       type="button"
       aria-pressed={pressed}
+      title={title}
       className={classes(['PreferencesMenu__Row__Button', className])}
       onClick={onClick}
     >
       {children}
     </button>
   );
-
-  return tooltip ? <Tooltip content={tooltip}>{button}</Tooltip> : button;
 };
 
 type ChoiceProps = RowProps & {
@@ -125,11 +125,38 @@ type SliderProps = RowProps &
   >;
 
 const Slider = (props: SliderProps) => {
-  const { label, tooltip, extra, ...slider } = props;
+  const { className, label, tooltip, extra, ...slider } = props;
 
   return (
-    <PrefRow label={label} tooltip={tooltip} extra={extra}>
+    <PrefRow
+      className={className}
+      label={label}
+      tooltip={tooltip}
+      extra={extra}
+    >
       <CoreSlider {...slider} />
+    </PrefRow>
+  );
+};
+
+type PickProps = RowProps & {
+  value: string;
+  onClick: () => void;
+};
+
+const PickRow = (props: PickProps) => {
+  const { value, onClick, ...row } = props;
+
+  return (
+    <PrefRow {...row}>
+      <ValueButton
+        className="PreferencesMenu__Row__Pick"
+        title={value}
+        onClick={onClick}
+      >
+        <span>{value}</span>
+        <Icon name="angle-right" />
+      </ValueButton>
     </PrefRow>
   );
 };
@@ -172,6 +199,7 @@ const Field = (props: FieldProps) => {
             'PreferencesMenu__Row__Field',
             !current && 'PreferencesMenu__Row__Field--empty',
           ])}
+          title={current}
           onClick={() => {
             cancelled.current = false;
             setEditing(true);
@@ -187,4 +215,5 @@ const Field = (props: FieldProps) => {
 PrefRow.Choice = Choice;
 PrefRow.Dropdown = Dropdown;
 PrefRow.Slider = Slider;
+PrefRow.Pick = PickRow;
 PrefRow.Field = Field;
