@@ -9,8 +9,7 @@
 	class_select_category = CLASS_CAT_ROGUE
 	category_tags		= list(CTAG_WRETCH)
 	traits_applied		= list(TRAIT_DODGEEXPERT, TRAIT_GOODLOVER, TRAIT_INSPIRING_MUSICIAN)
-	extra_context		= "Allegro: All Maestros restore 75 Energy on every Crescendo.<br>\
-							Busker gains Empath, Deceiving Meekness, and Light Step, with Expert Sneaking, Lockpicking, Climbing, and Knives (Parrying Knife).<br>\
+	extra_context		= "Busker gains Empath, Deceiving Meekness, and Light Step, with Expert Sneaking, Lockpicking, Climbing, and Knives (Parrying Knife).<br>\
 							Cacophonist gains a bonus rhythm pick (3 total) and song slot (5 total), with Expert Swords and Whips & Flails (Alloy-tipped whip & Arming Sword).<br>\
 							Boomwhacker gains Expert Pugilist, with Expert Unarmed and Wrestling (Knuckle dusters & Katar).<br>\
 							Chanter gains T1 miracles (slow Devotion regen) and +1 Speed, with Journeyman Holy skill and a choice of Dagger or Sabre (Journeyman Swords).<br>\
@@ -66,7 +65,6 @@
 
 	var/datum/inspiration/I = new /datum/inspiration(H)
 	I.grant_inspiration(H, bard_tier = BARD_T2)
-	I.allegro_enabled = TRUE
 
 	if(H.mind)
 		H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/vicious_mockery)

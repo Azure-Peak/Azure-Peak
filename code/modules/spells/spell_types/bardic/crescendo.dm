@@ -137,9 +137,6 @@
 	tracker.last_rhythm_type = RHYTHM_NONE
 	tracker.update_crescendo_button()
 
-	if(H.inspiration?.allegro_enabled)
-		INVOKE_ASYNC(H, TYPE_PROC_REF(/mob, energy_add), ALLEGRO_ENERGY)
-
 /// Crescendo window expired without hitting
 /datum/action/cooldown/spell/crescendo/proc/crescendo_fizzle()
 	if(!primed)
