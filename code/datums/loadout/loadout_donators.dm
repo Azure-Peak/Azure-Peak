@@ -1561,3 +1561,8 @@
 	name = "Donator Item - Stately Coat"
 	path = /obj/item/clothing/suit/roguetown/shirt/tunic/rosacoat/four
 	ckeywhitelist = list("teoti")
+
+/datum/loadout_item/donator/wazkatana
+	name = "Donator Kit - Shogyō Mujō"
+	path = /obj/item/enchantingkit/wazkatana
+	ckeywhitelist = list("limetease", "koruu")
