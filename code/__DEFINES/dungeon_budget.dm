@@ -35,6 +35,16 @@
 #define DUNGEON_TWIST_SHIELDS 2
 #define DUNGEON_TWIST_SHIELD_LINE_ARCHERS 1
 #define DUNGEON_TWIST_DOPPELGANGERS 2
+#define DUNGEON_SPOT_TWIST_CHANCE 20
+#define DUNGEON_SPOT_TWISTS list(\
+	/datum/dungeon_room_twist/pack/spot = 10,\
+	/datum/dungeon_room_twist/bombers/spot = 10,\
+	/datum/dungeon_room_twist/shield_line/spot = 10\
+)
+#define DUNGEON_SPOT_TWIST_PACK_MOBS 3
+#define DUNGEON_SPOT_TWIST_BOMBERS 1
+#define DUNGEON_SPOT_TWIST_SHIELDS 1
+#define DUNGEON_SPOT_TWIST_ARCHERS 1
 // Extra chests placed in each room
 #define DUNGEON_ROOM_CHESTS_MIN 1
 #define DUNGEON_ROOM_CHESTS_MAX 2

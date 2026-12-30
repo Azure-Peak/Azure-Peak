@@ -304,10 +304,11 @@
 		if(funds <= 0)
 			carried[carry_key] = funds
 			continue
-		var/spent = queue_group(candidates, funds, max_mobs, spot, on_side2)
+		var/datum/dungeon_room_twist/twist = roll_spot_twist(spot, holder)
+		var/spent = queue_group(candidates, funds, twist ? twist.max_guards : max_mobs, spot, on_side2, twist, holder)
 		carried[carry_key] = min(funds - spent, budget)
 
-/datum/dungeon/proc/queue_group(list/candidates, budget, max_mobs, atom/spawn_point, on_side2 = FALSE)
+/datum/dungeon/proc/queue_group(list/candidates, budget, max_mobs, atom/spawn_point, on_side2 = FALSE, datum/dungeon_room_twist/twist, datum/dungeon_faction/holder)
 	. = 0
 	var/list/spawn_turfs = list()
 	for(var/turf/tile as anything in get_group_turfs(spawn_point))
@@ -315,7 +316,8 @@
 			spawn_turfs += tile
 	if(!length(spawn_turfs))
 		return
-	var/list/picks = compose_guards(candidates, budget, min(max_mobs, length(spawn_turfs)))
+	var/mob_cap = min(max_mobs, length(spawn_turfs))
+	var/list/picks = twist ? compose_twisted_guards(twist, holder, DUNGEON_SPOT_GUARD, budget, mob_cap) : compose_guards(candidates, budget, mob_cap)
 	for(var/i in 1 to length(picks))
 		. += max(initial_threat_point(picks[i]), 1)
 		claimed_spawn_turfs += spawn_turfs[i]
