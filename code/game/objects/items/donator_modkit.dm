@@ -53,6 +53,10 @@
 	if(!R_type && !result_item)
 		CRASH("No result_item on a donator kit while R_type was empty. Something went wrong.")
 
+	if(I.item_flags & NO_RESKIN) // the above code is giving me a headache. i'm just putting this here, it's OK.
+		to_chat(user, span_warning("[I] cannot be morphed."))
+		return TRUE
+
 	if(!R_type)
 		to_chat(user, span_warning("[src] doesn't know how to morph [I]."))
 		return TRUE
@@ -102,6 +106,10 @@
 /obj/item/enchantingkit/weapon/pre_attack(obj/item/I, mob/user)
 	if(!I || !user)
 		return ..()
+
+	if(I.item_flags & NO_RESKIN)
+		to_chat(user, span_warning("[I] cannot be morphed."))
+		return TRUE
 
 	if(!isturf(I.loc))
 		to_chat(user, span_info("This should be on the floor, lest I spill it onto myself."))
