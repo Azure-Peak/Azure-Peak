@@ -21,7 +21,7 @@
 		/datum/dungeon_faction/bandit_camp/mount_reavers = 40,
 		/datum/dungeon_faction/orc_stronghold/orcs = 15,
 		/datum/dungeon_faction/orc_stronghold/gronn = 10,
-		/datum/dungeon_faction/rogue_mages = 15,
+		/datum/dungeon_faction/rogue_kazengunese = 15,
 		/datum/dungeon_faction/rogue_azurcaephans = 10,
 		/datum/dungeon_faction/drow = 10,
 	)

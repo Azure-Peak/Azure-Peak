@@ -76,6 +76,7 @@ GLOBAL_LIST_INIT(npc_custom_fit_valuables, list(
 	var/list/skills
 	var/outfit_type = /datum/outfit/npc
 	var/custom_fit_kit = FALSE
+	var/carries_pouch = FALSE
 	var/list/loadouts
 	var/list/variants
 	var/ai_controller
@@ -141,7 +142,7 @@ GLOBAL_LIST_INIT(npc_custom_fit_valuables, list(
 	H.fill_energy()
 
 /datum/npc_archetype/proc/give_custom_fit_pouch(mob/living/carbon/human/H)
-	if(!custom_fit_kit || !prob(NPC_CUSTOM_FIT_POUCH_CHANCE))
+	if((!custom_fit_kit && !carries_pouch) || !prob(NPC_CUSTOM_FIT_POUCH_CHANCE))
 		return
 	var/is_elite = max(threat_point, H.threat_point) >= THREAT_DEADLY
 	var/pouch_type = pickweight(is_elite ? GLOB.npc_custom_fit_elite_pouches : GLOB.npc_custom_fit_pouches)

@@ -25,7 +25,7 @@
 		list(/datum/dungeon_faction/besieged_castle/undead, /datum/dungeon_faction/orc_stronghold/orcs) = 40,
 		list(/datum/dungeon_faction/zizites, /datum/dungeon_faction/deserters) = 20,
 		list(/datum/dungeon_faction/besieged_castle/undead, /datum/dungeon_faction/orc_stronghold/gronn) = 20,
-		list(/datum/dungeon_faction/rogue_mages, /datum/dungeon_faction/orc_stronghold/orcs) = 20,
+		list(/datum/dungeon_faction/rogue_kazengunese, /datum/dungeon_faction/rogue_ruma) = 20,
 	)
 
 /datum/dungeon_faction/besieged_castle/undead

@@ -20,7 +20,7 @@
 		/datum/dungeon_faction/deep_ones/brawler_led = 20,
 		/datum/dungeon_faction/tarichea_manor/deadites = 15,
 		/datum/dungeon_faction/rogue_blackoaks = 15,
-		/datum/dungeon_faction/madmen = 10,
+		/datum/dungeon_faction/rogue_ruma = 10,
 	)
 
 /datum/dungeon_faction/deep_ones/brawler_led

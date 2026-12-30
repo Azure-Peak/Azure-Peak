@@ -20,7 +20,8 @@
 		/datum/dungeon_faction/rogue_dwarves = 15,
 		/datum/dungeon_faction/rogue_mages = 10,
 		/datum/dungeon_faction/goblin_fort/hell_goblins = 15,
-		/datum/dungeon_faction/drow = 20,
+		/datum/dungeon_faction/drow = 10,
+		/datum/dungeon_faction/rogue_kazengunese = 10,
 	)
 
 /datum/dungeon_faction/dwarven_workshop/infernals

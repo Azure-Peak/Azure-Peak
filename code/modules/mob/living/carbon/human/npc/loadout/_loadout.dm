@@ -40,6 +40,8 @@ GLOBAL_LIST_INIT(npc_patron_amulets, list(
 	/datum/patron/divine/astrata = /obj/item/clothing/neck/roguetown/psicross/astrata,
 	/datum/patron/divine/malum = /obj/item/clothing/neck/roguetown/psicross/malum,
 	/datum/patron/divine/noc = /obj/item/clothing/neck/roguetown/psicross/noc,
+	/datum/patron/divine/abyssor = /obj/item/clothing/neck/roguetown/psicross/abyssor,
+	/datum/patron/divine/dendor = /obj/item/clothing/neck/roguetown/psicross/dendor,
 ))
 
 GLOBAL_LIST_INIT(npc_gronn_talismans, list(

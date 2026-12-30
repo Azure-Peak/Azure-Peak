@@ -1474,7 +1474,8 @@
 	job = "Hangyaku-Kouken"
 	category = FACTION_BANDITS
 	faction_tag = "bandits"
-	body = /datum/npc_body/northern_commoner/outlaw/tank
+	body = /datum/npc_body/northern_commoner/outlaw/tank/kazengunese
+	patron = NPC_EASTERN_PATRONS
 	stat_modifiers = list("strength" = 2, "constitution" = 2, "willpower" = 2, "perception" = 2, "intelligence" = 1, "speed" = -1)
 	armor_training = ARMOR_CLASS_HEAVY
 	brawl = SKILL_LEVEL_JOURNEYMAN
@@ -2023,7 +2024,8 @@
 	abstract_type = /datum/npc_archetype/infamous/ruma
 	category = FACTION_BANDITS
 	faction_tag = "bandits"
-	body = /datum/npc_body/northern_commoner/outlaw/ruma
+	body = /datum/npc_body/northern_commoner/outlaw/ruma/lingyuese
+	patron = NPC_EASTERN_PATRONS
 	brawl = SKILL_LEVEL_JOURNEYMAN
 	traits = list(TRAIT_BADTRAINER, TRAIT_BLOOD_RESISTANCE, TRAIT_NOPAINSTUN, TRAIT_HONORBOUND)
 
@@ -2084,6 +2086,10 @@
 	voice = /datum/npc_voice/bandit
 	voicepacks = list(list(/datum/voicepack/male/warrior, /datum/voicepack/female/warrior))
 	excluded_species = list(RACES_SMALL /datum/species/goblinp)
+
+/datum/npc_body/northern_commoner/outlaw/ruma/lingyuese
+	voice = /datum/npc_voice/bandit/lingyuese
+	languages = list(/datum/language/lingyuese)
 
 /datum/npc_loadout/armor/light/ruma
 	head = /obj/item/clothing/head/roguetown/mentorhat

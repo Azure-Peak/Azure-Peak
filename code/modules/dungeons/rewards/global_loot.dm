@@ -262,6 +262,12 @@ GLOBAL_LIST_INIT(dungeon_replicas, list(
 	spawned.paired_with = second
 	second.paired_with = spawned
 
+/datum/dungeon_loot_batch/shuangdie
+	loot = list(/obj/item/rogueweapon/sword/sabre/hook/artifact = 1)
+
+/datum/dungeon_loot_batch/shuangdie/prepare_loot(obj/item/spawned)
+	new spawned.type(spawned.loc)
+
 /datum/dungeon_loot_batch/decablessed
 	avoids_dropped_loot = TRUE
 	loot = list(

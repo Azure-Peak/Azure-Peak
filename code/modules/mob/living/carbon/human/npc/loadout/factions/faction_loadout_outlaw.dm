@@ -327,6 +327,10 @@
 	voice = /datum/npc_voice/bandit/tank
 	voicepacks = list(list(/datum/voicepack/male/knight, /datum/voicepack/female/warrior))
 
+/datum/npc_body/northern_commoner/outlaw/tank/kazengunese
+	voice = /datum/npc_voice/bandit/tank/kazengunese
+	languages = list(/datum/language/kazengunese)
+
 /datum/npc_body/northern_commoner/outlaw/pugilist
 	voice = /datum/npc_voice/bandit
 	voicepacks = list(list(/datum/voicepack/male/warrior, /datum/voicepack/female/warrior))

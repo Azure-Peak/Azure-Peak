@@ -173,3 +173,12 @@
 		"I'm fucking invincible!",
 		"Your blows mean nothing.",
 	)
+
+/datum/npc_voice/bandit/kazengunese
+	language = ",k"
+
+/datum/npc_voice/bandit/lingyuese
+	language = ",l"
+
+/datum/npc_voice/bandit/tank/kazengunese
+	language = ",k"

@@ -523,6 +523,73 @@
 		/obj/item/rogueweapon/mace/maul/grand/artifact = 1,
 	)
 
+/datum/dungeon_faction/rogue_kazengunese
+	name = "rogue Kazengunese"
+	faction_id = QUEST_FACTION_ROGUE_KAZENGUNESE
+	boss_types = list(
+		/mob/living/carbon/human/species/human/northern/hangyaku_kouken = 1,
+	)
+	extra_boss_types = list(
+		/mob/living/carbon/human/species/human/northern/hangyaku_kouken/rogue = 1,
+	)
+	boss_guard_types = list(
+		/mob/living/carbon/human/species/human/northern/rogue_kazengunese = 2,
+		/mob/living/carbon/human/species/human/northern/rogue_kazengunese/swordsman = 1,
+		/mob/living/carbon/human/species/human/northern/rogue_kazengunese/archer = 1,
+	)
+	mook_types = list(
+		/mob/living/carbon/human/species/human/northern/rogue_kazengunese/levy = 1,
+	)
+	guard_types = list(
+		/mob/living/carbon/human/species/human/northern/rogue_kazengunese = 3,
+		/mob/living/carbon/human/species/human/northern/rogue_kazengunese/swordsman = 2,
+		/mob/living/carbon/human/species/human/northern/rogue_kazengunese/archer = 2,
+	)
+	elite_types = list(
+		/mob/living/carbon/human/species/human/northern/rogue_kazengunese/elite = 1,
+	)
+	completion_pool = list(
+		/obj/item/rogueweapon/greatsword/nodachi/artifact = 1,
+		/obj/item/rogueweapon/mace/goden/steel/kanabo/artifact = 1,
+		/obj/item/rogueweapon/spear/naginata/artifact = 1,
+		/obj/item/rogueweapon/huntingknife/throwingknife/kazengun/artifact = 1,
+		/obj/item/clothing/suit/roguetown/armor/brigandine/haraate/artifact = 1,
+	)
+
+/datum/dungeon_faction/rogue_ruma
+	name = "rogue Ruma"
+	faction_id = QUEST_FACTION_ROGUE_RUMA
+	boss_types = list(
+		/mob/living/carbon/human/species/human/northern/ruma_gunin = 1,
+	)
+	extra_boss_types = list(
+		/mob/living/carbon/human/species/human/northern/ruma_sasu/rogue = 1,
+	)
+	boss_guard_types = list(
+		/mob/living/carbon/human/species/human/northern/rogue_ruma = 2,
+		/mob/living/carbon/human/species/human/northern/rogue_ruma/polearm = 1,
+		/mob/living/carbon/human/species/human/northern/rogue_ruma/thrower = 1,
+	)
+	mook_types = list(
+		/mob/living/carbon/human/species/human/northern/rogue_ruma/exile = 1,
+	)
+	guard_types = list(
+		/mob/living/carbon/human/species/human/northern/rogue_ruma = 3,
+		/mob/living/carbon/human/species/human/northern/rogue_ruma/polearm = 2,
+		/mob/living/carbon/human/species/human/northern/rogue_ruma/thrower = 2,
+	)
+	elite_types = list(
+		/mob/living/carbon/human/species/human/northern/rogue_ruma/elite = 1,
+	)
+	completion_pool = list(
+		/obj/item/rogueweapon/sword/sabre/mulyeog/rumacaptain/artifact = 1,
+		/obj/item/rogueweapon/sword/sabre/mulyeog/rumahench/artifact = 1,
+		/datum/dungeon_loot_batch/shuangdie = 1,
+		/obj/item/rogueweapon/sword/falx/dadao/artifact = 1,
+		/obj/item/rogueweapon/greatsword/zhanmadao/artifact = 1,
+		/obj/item/gun/ballistic/revolver/grenadelauncher/bow/longbow/artifact/sheri = 1,
+	)
+
 /datum/dungeon_faction/highwaymen
 	name = "highwaymen"
 	faction_id = QUEST_FACTION_HIGHWAYMAN

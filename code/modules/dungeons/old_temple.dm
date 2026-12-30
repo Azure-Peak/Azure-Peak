@@ -13,7 +13,7 @@
 	major = TRUE
 	occupying_factions = list(
 		/datum/dungeon_faction/old_temple/orcs = 40,
-		/datum/dungeon_faction/rogue_mages = 15,
+		/datum/dungeon_faction/rogue_ruma = 15,
 		/datum/dungeon_faction/rogue_blackoaks = 20,
 		/datum/dungeon_faction/fae = 25,
 	)

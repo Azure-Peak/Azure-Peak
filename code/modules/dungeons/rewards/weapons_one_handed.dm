@@ -303,3 +303,65 @@
 /obj/item/rogueweapon/sword/rapier/lord/ComponentInitialize()
 	. = ..()
 	AddComponent(/datum/component/artifact)
+
+/obj/item/rogueweapon/sword/sabre/mulyeog/rumacaptain/artifact
+	name = "Inma-Chamdo"
+	desc = "A samjeongdo forged over three hundred yils ago, of exceptionally wicked sharpness and quality. Its name means \"Human Devil Cutter.\" A treasured relic that was handed only to some of the original Ruma, before they became the wandering mercenary clan they are now."
+	force = 27 + ARTIFACT_1H_FORCE
+	force_wielded = 25 + ARTIFACT_2H_FORCE
+	max_blade_int = 230 + ARTIFACT_SHARPNESS
+	wdefense = 3 + ARTIFACT_WDEF
+	smeltresult = null
+	sellprice = ARTIFACT_SELLPRICE_HIGH
+	artifact_glow = ARTIFACT_GLOW_GOLD
+
+/obj/item/rogueweapon/sword/sabre/mulyeog/rumacaptain/artifact/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/artifact)
+
+/obj/item/rogueweapon/sword/sabre/mulyeog/rumahench/artifact
+	name = "Xinhwando"
+	desc = "A hwando of exceptional quality, forged from imported steel."
+	force = 27 + ARTIFACT_1H_FORCE
+	force_wielded = 25 + ARTIFACT_2H_FORCE
+	max_blade_int = 230 + ARTIFACT_SHARPNESS
+	wdefense = 3 + ARTIFACT_WDEF
+	smeltresult = null
+	sellprice = ARTIFACT_SELLPRICE_HIGH
+	artifact_glow = ARTIFACT_GLOW_TEAL
+
+/obj/item/rogueweapon/sword/sabre/mulyeog/rumahench/artifact/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/artifact)
+
+/obj/item/rogueweapon/sword/sabre/hook/artifact
+	name = "Shuangdie"
+	desc = "A pair of hook swords of exceptional quality. They always come in a pair. Forged for only the strongest martial artists."
+	force = 20 + ARTIFACT_1H_FORCE
+	force_wielded = 25 + ARTIFACT_2H_FORCE
+	max_blade_int = 230 + ARTIFACT_SHARPNESS
+	max_integrity = 180 + ARTIFACT_1H_INTEGRITY
+	wdefense = 5 + ARTIFACT_WDEF
+	smeltresult = null
+	sellprice = SHUANGDIE_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_PINK
+
+/obj/item/rogueweapon/sword/sabre/hook/artifact/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/artifact)
+
+/obj/item/rogueweapon/sword/falx/dadao/artifact
+	name = "Guitou"
+	desc = "Its name means \"Ghost Head\". It is used for executing people, perhaps on the battlefield."
+	force = 22 + ARTIFACT_1H_FORCE
+	force_wielded = 25 + ARTIFACT_2H_FORCE
+	max_blade_int = 230 + ARTIFACT_SHARPNESS
+	max_integrity = 150 + ARTIFACT_1H_INTEGRITY
+	wdefense = 6 + ARTIFACT_WDEF
+	smeltresult = null
+	sellprice = ARTIFACT_SELLPRICE_HIGH
+	artifact_glow = ARTIFACT_GLOW_GREY
+
+/obj/item/rogueweapon/sword/falx/dadao/artifact/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/artifact)

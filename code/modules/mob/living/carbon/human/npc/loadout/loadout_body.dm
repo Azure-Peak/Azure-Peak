@@ -16,6 +16,7 @@
 	var/female_epithet_file
 	var/aggro_system = TRUE
 	var/voice
+	var/list/languages
 	var/list/voicepacks
 	var/voicepack_chance = 0
 	var/list/traits = list(
@@ -51,6 +52,8 @@
 		H.AddComponent(/datum/component/ai_aggro_system)
 	if(voice)
 		H.AddComponent(/datum/component/npc_barks, voice)
+	for(var/language in languages)
+		H.grant_language(language)
 	for(var/trait in traits)
 		var/trait_source = traits[trait] || INNATE_TRAIT
 		ADD_TRAIT(H, trait, trait_source)
