@@ -122,6 +122,9 @@
 	..()
 	if(anchored || (!istype(I, /obj/item/natural/fibers) && !istype(I, /obj/item/natural/bundle/fibers)))
 		return
+	if(craft_blocked)
+		to_chat(user, span_warning("[src] cannot be made into a trap."))
+		return
 	if(locate(/obj/item/tripwire) in get_turf(user))
 		to_chat(user, span_warning("There is already a trap here."))
 		return

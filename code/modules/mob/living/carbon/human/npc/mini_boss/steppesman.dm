@@ -1,4 +1,5 @@
 /mob/living/carbon/human/species/human/northern/steppesman_szabrista
+	MAP_LABEL("STEPPE - SZABR")
 	npc_tactics = NPC_TACTICS_ELITE
 	ai_controller = /datum/ai_controller/human_npc
 	faction = list(FACTION_DUNDEAD)
@@ -13,6 +14,7 @@
 	def_intent_change(INTENT_PARRY)
 
 /mob/living/carbon/human/species/human/northern/steppesman_arkasz
+	MAP_LABEL("STEPPE - ARKASZ")
 	npc_tactics = NPC_TACTICS_ELITE
 	ai_controller = /datum/ai_controller/human_npc
 	faction = list(FACTION_DUNDEAD)
@@ -27,6 +29,7 @@
 	def_intent_change(INTENT_PARRY)
 
 /mob/living/carbon/human/species/human/northern/steppesman_kozak
+	MAP_LABEL("STEPPE - KOZAK")
 	npc_tactics = NPC_TACTICS_ELITE
 	ai_controller = /datum/ai_controller/human_npc
 	faction = list(FACTION_DUNDEAD)
@@ -41,6 +44,7 @@
 	def_intent_change(INTENT_DODGE)
 
 /mob/living/carbon/human/species/human/northern/steppesman_druzhina
+	MAP_LABEL("STEPPE - DRUZH")
 	npc_tactics = NPC_TACTICS_ELITE
 	ai_controller = /datum/ai_controller/human_npc/archer
 	faction = list(FACTION_DUNDEAD)

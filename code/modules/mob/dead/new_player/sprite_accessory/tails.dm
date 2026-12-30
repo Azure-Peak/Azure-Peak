@@ -383,19 +383,48 @@
 	icon = 'icons/mob/sprite_accessory/tails/tiefling.dmi'
 	icon_state = "hearttail"
 	color_key_defaults = list(KEY_SKIN_COLOR)
-	can_wag = TRUE
 
 /datum/sprite_accessory/tail/tiefling/drake
 	name = "Drake"
 	icon = 'icons/mob/sprite_accessory/tails/tiefling.dmi'
 	icon_state = "draketail"
 	color_key_defaults = list(KEY_SKIN_COLOR)
+	can_wag = FALSE
 
 /datum/sprite_accessory/tail/tiefling/spear
 	name = "Spear"
 	icon = 'icons/mob/sprite_accessory/tails/tiefling.dmi'
 	icon_state = "speartail"
 	color_key_defaults = list(KEY_SKIN_COLOR)
+	can_wag = FALSE
+
+/datum/sprite_accessory/tail/tiefling/curl
+	name = "Curled"
+	icon = 'icons/mob/sprite_accessory/tails/tiefling.dmi'
+	icon_state = "curltail"
+	color_key_defaults = list(KEY_SKIN_COLOR)
+	can_wag = FALSE
+
+/datum/sprite_accessory/tail/tiefling/straight
+	name = "Straight"
+	icon = 'icons/mob/sprite_accessory/tails/tiefling.dmi'
+	icon_state = "straighttail"
+	color_key_defaults = list(KEY_SKIN_COLOR)
+	can_wag = FALSE
+
+/datum/sprite_accessory/tail/tiefling/pointer
+	name = "Pointer"
+	icon = 'icons/mob/sprite_accessory/tails/tiefling.dmi'
+	icon_state = "pointertail"
+	color_key_defaults = list(KEY_SKIN_COLOR)
+	can_wag = FALSE
+
+/datum/sprite_accessory/tail/tiefling/crooked
+	name = "Crooked"
+	icon = 'icons/mob/sprite_accessory/tails/tiefling.dmi'
+	icon_state = "crookedtail"
+	color_key_defaults = list(KEY_SKIN_COLOR)
+	can_wag = FALSE
 
 /datum/sprite_accessory/tail/rattlesnake
 	name = "Rattlesnake"

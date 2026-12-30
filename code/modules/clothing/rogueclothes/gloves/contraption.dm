@@ -106,7 +106,8 @@
 
 /obj/item/clothing/gloves/roguetown/chain/contraption/voltic/get_mechanics_examine(mob/user)
 	. = ..()
-	. += span_info("Insert a bronze gear into the gauntlets to charge them.")
+	if(accepted_power_source)
+		. += span_info("Insert a bronze gear into the gauntlets to charge them.")
 	. += span_info("Right-click the gauntlets while wearing or holding them to prime a short lightning burst.")
 	. += span_info("The burst shocks nearby targets within 2 tiles, briefly immobilizes them, and consumes charge. After use, the gauntlets go on cooldown.")
 

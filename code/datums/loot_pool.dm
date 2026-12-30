@@ -114,6 +114,7 @@ GLOBAL_LIST_EMPTY(loot_chests_pending)
 
 /// Called from SSatoms after all atoms LateInitialize. Builds pools from areas, assigns spawners, processes.
 /proc/process_all_loot_pools()
+	SSdungeons.claim_mapped_loot()
 	// Phase 1: build pools from areas that have loot_budget set
 	for(var/area/A in world)
 		if(!istype(A, /area/rogue))

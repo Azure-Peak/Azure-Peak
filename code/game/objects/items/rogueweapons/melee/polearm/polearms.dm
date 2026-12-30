@@ -621,9 +621,10 @@
 	possible_item_intents = list(SPEAR_THRUST, SPEAR_BASH, SPEAR_CAST)
 	gripped_intents = null
 	smeltresult = /obj/item/ingot/bronze
+	var/fishing_skill_bonus = 0
 
 /obj/item/rogueweapon/spear/trident/afterattack(obj/target, mob/user, proximity)
-	var/sl = user.get_skill_level(/datum/skill/labor/fishing)
+	var/sl = min(user.get_skill_level(/datum/skill/labor/fishing) + fishing_skill_bonus, SKILL_LEVEL_LEGENDARY)
 	var/ft = 150
 	var/fpp =	90 - (sl * 15)
 	if(istype(target, /turf/open/water))

@@ -2,7 +2,7 @@
 	name = "Gore Charge"
 	desc = "Lowers your horns and runs your quarry down."
 	button_icon_state = "gore_charge"
-	cooldown_time = 18 SECONDS
+	cooldown_time = 24 SECONDS
 	freeze_cast = FALSE
 
 	use_chance = 50
@@ -10,7 +10,7 @@
 	npc_max_range = 8
 	required_zones = list(BODY_ZONE_L_LEG, BODY_ZONE_R_LEG)
 
-	windup_time = TELEGRAPH_HIGH_IMPACT
+	windup_time = TELEGRAPH_AREA_DENIAL
 	track_target = TRUE
 	lock_direction = FALSE
 	committed_strike = TRUE

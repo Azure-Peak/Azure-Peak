@@ -57,15 +57,16 @@ Exercise Verbs
 
 		/// For healable skin armor. This is unideal, but I'm a mapper, sire, and I don't know how signals work.
 		if(pushups_in_a_row % 10 == 0 && !on_knees)
-			var/obj/item/clothing/suit/roguetown/armor/manual/pushups/skin_armor
-			if (istype(wear_shirt, /obj/item/clothing/suit/roguetown/armor/manual/pushups))
-				skin_armor = wear_shirt
-
-			else if (istype(wear_armor, /obj/item/clothing/suit/roguetown/armor/manual/pushups))
-				skin_armor = wear_armor
-
-			if (skin_armor)
-				skin_armor.armour_regen()
+			var/mended = FALSE
+			var/full_message
+			for(var/obj/item/clothing/suit/roguetown/armor/manual/pushups/skin in list(skin_armor, wear_armor, wear_shirt))
+				if(skin.obj_integrity >= skin.max_integrity)
+					full_message = skin.repairmsg_end
+					continue
+				skin.armour_regen()
+				mended = TRUE
+			if(!mended && full_message)
+				to_chat(src, span_notice(full_message))
 
 
 	to_chat(src, span_warning("You slump down to the floor, too tired to keep going."))

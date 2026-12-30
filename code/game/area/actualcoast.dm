@@ -21,7 +21,7 @@
 	ambush_factions = list()
 	ambush_mobs = list(
 		/mob/living/simple_animal/hostile/retaliate/rogue/mossback = 40,
-		/mob/living/simple_animal/hostile/rogue/deepone = 60,
+		/mob/living/carbon/human/species/deepone = 60,
 		/datum/npc_warband/triple_deepone = 120,
 		/datum/npc_warband/deepone_party = 80,
 	)
@@ -46,7 +46,7 @@
 	ambush_factions = list()
 	ambush_mobs = list(
 		/mob/living/simple_animal/hostile/retaliate/rogue/mossback = 31,
-		/mob/living/simple_animal/hostile/rogue/deepone = 47,
+		/mob/living/carbon/human/species/deepone = 47,
 		/datum/npc_warband/triple_deepone = 94,
 		/datum/npc_warband/deepone_party = 63,
 	)
@@ -92,7 +92,7 @@
 	ambush_factions = list()
 	ambush_mobs = list(
 		/mob/living/simple_animal/hostile/retaliate/rogue/mossback = 31,
-		/mob/living/simple_animal/hostile/rogue/deepone = 47,
+		/mob/living/carbon/human/species/deepone = 47,
 		/datum/npc_warband/triple_deepone = 94,
 		/datum/npc_warband/deepone_party = 63,
 	)

@@ -205,7 +205,6 @@
 	category_tags = list(CTAG_MERCENARY, CTAG_MERCPARTY_WARMAGE)
 	subclass_choices = list(
 		/datum/class_choice/naledi_color,
-		/datum/class_choice/cantrip,
 	)
 	cmode_music = 'sound/music/warscholar.ogg'
 	traits_applied = list(TRAIT_ARCYNE, TRAIT_ALCHEMY_EXPERT, TRAIT_MEDICINE_EXPERT, TRAIT_NALEDI)
@@ -271,11 +270,10 @@
 
 
 	if(H.mind)
-		H.mind.AddSpell(new /datum/action/cooldown/spell/blink/shadowstep/vizier)
+		H.mind.AddSpell(new /datum/action/cooldown/spell/kinetic_pulse)
 		H.mind.AddSpell(new /obj/effect/proc_holder/spell/invoked/diminish)
 		H.mind.AddSpell(new /datum/action/cooldown/spell/vizier/restoration)
 		H.mind.AddSpell(new /datum/action/cooldown/spell/vizier/reversion)
-		H.mind.AddSpell(new /datum/action/cooldown/spell/vizier/acceleration)
 		H.mind.AddSpell(new /datum/action/cooldown/spell/augment_buff/guidance)
 		H.mind.AddSpell(new /datum/action/cooldown/spell/bestow_ward)
 		H.mind.AddSpell(new /datum/action/cooldown/spell/mending)

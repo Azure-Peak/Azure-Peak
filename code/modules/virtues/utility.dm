@@ -302,12 +302,6 @@ GLOBAL_LIST_EMPTY(fey_vessels)
 	ui_fa_icon = "drumstick-bite"
 	added_traits = list(TRAIT_NASTY_EATER)
 
-/datum/virtue/utility/feral_appetite/handle_traits(mob/living/carbon/human/recipient)
-	..()
-	if(HAS_TRAIT(recipient, TRAIT_HEMOPHAGE))
-		to_chat(recipient, "My reliance on lyfeblood cannot be severed!")
-		REMOVE_TRAIT(recipient, TRAIT_NASTY_EATER, TRAIT_VIRTUE)
-
 /datum/virtue/utility/prowler
 	name = "Prowler"
 	desc = "I've learned to stalk the shadows, light of step. My hands had also been honed to be deft."

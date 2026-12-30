@@ -68,31 +68,31 @@
 	craftdiff = 4
 
 /datum/crafting_recipe/roguetown/weaving/hankerchief
-	name = "silk hankerchief"
+	name = "silk handkerchief"
 	result = list(/obj/item/tablecloth/hankerchief)
 	reqs = list(/obj/item/natural/silk = 2)
 	craftdiff = 3
 
 /datum/crafting_recipe/roguetown/weaving/hankerchieffancy
-	name = "silk hankerchief, fancy"
+	name = "silk handkerchief, fancy"
 	result = list(/obj/item/tablecloth/hankerchief/fancy)
 	reqs = list(/obj/item/natural/silk = 2)
 	craftdiff = 4
 
 /datum/crafting_recipe/roguetown/weaving/hankerchiefpsy
-	name = "silk hankerchief, psydonic"
+	name = "silk handkerchief, psydonic"
 	result = list(/obj/item/tablecloth/hankerchief/psy)
 	reqs = list(/obj/item/natural/silk = 2)
 	craftdiff = 4
 
 /datum/crafting_recipe/roguetown/weaving/hankerchiefrosa
-	name = "silk hankerchief, rosa"
+	name = "silk handkerchief, rosa"
 	result = list(/obj/item/tablecloth/hankerchief/rosa)
 	reqs = list(/obj/item/natural/silk = 2)
 	craftdiff = 4
 
 /datum/crafting_recipe/roguetown/weaving/hankerchiefazurosa
-	name = "silk hankerchief, azurosa"
+	name = "silk handkerchief, azurosa"
 	result = list(/obj/item/tablecloth/hankerchief/azurosa)
 	reqs = list(/obj/item/natural/silk = 2)
 	craftdiff = 4

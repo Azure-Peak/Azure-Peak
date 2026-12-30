@@ -1,0 +1,3895 @@
+//MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"aa" = (
+/turf/closed/mineral/rogue/bedrock,
+/area/rogue/under/cave/desert_pyramid)
+"ab" = (
+/turf/closed/wall/mineral/rogue/sandstone{
+	max_integrity = 9999
+	},
+/area/rogue/under/cave/desert_pyramid)
+"ac" = (
+/obj/machinery/light/rogue/firebowl/standing,
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"ad" = (
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"ae" = (
+/obj/structure/fluff/railing/border{
+	dir = 5
+	},
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"af" = (
+/obj/structure/fluff/railing/border,
+/turf/open/floor/rogue/darkpath,
+/area/rogue/under/cave/desert_pyramid)
+"ag" = (
+/obj/structure/closet/crate/coffin/vampire,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/armor,
+/obj/item/natural/bundle/bone/full,
+/turf/open/floor/rogue/darkpath,
+/area/rogue/under/cave/desert_pyramid)
+"ah" = (
+/turf/open/floor/rogue/darkpath,
+/area/rogue/under/cave/desert_pyramid)
+"ai" = (
+/obj/structure/bars/cemetery,
+/turf/open/floor/rogue/darkpath,
+/area/rogue/under/cave/desert_pyramid)
+"aj" = (
+/obj/structure/fermentation_keg/fancypot/wine,
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"ak" = (
+/obj/structure/pillar/sand1,
+/turf/open/floor/rogue/darkpath,
+/area/rogue/under/cave/desert_pyramid)
+"al" = (
+/turf/closed/mineral/rogue/bedrock/sandstone{
+	icon = 'icons/roguetown/desert/sandstone.dmi';
+	icon_state = "sand-stone";
+	name = "durable sandstone wall"
+	},
+/area/rogue/under/cave/desert_pyramid)
+"am" = (
+/obj/structure/fluff/railing/border{
+	dir = 1
+	},
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"an" = (
+/obj/structure/flora/roguegrass/herb/random,
+/turf/open/water/swamp,
+/area/rogue/under/cave/desert_pyramid)
+"ao" = (
+/turf/open/water/swamp,
+/area/rogue/under/cave/desert_pyramid)
+"ap" = (
+/obj/structure/fluff/railing/border,
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"aq" = (
+/obj/structure/stairs/desert{
+	dir = 1
+	},
+/obj/structure/fluff/railing/border{
+	dir = 9
+	},
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"ar" = (
+/obj/structure/fluff/railing/border{
+	dir = 10
+	},
+/turf/open/floor/rogue/darkpath,
+/area/rogue/under/cave/desert_pyramid)
+"as" = (
+/obj/structure/mineral_door/bars,
+/turf/open/floor/rogue/darkpath,
+/area/rogue/under/cave/desert_pyramid)
+"at" = (
+/obj/structure/bed/rogue/cushion/raneshen,
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"au" = (
+/obj/structure/fluff/walldeco/psybanner/red{
+	pixel_y = 32
+	},
+/obj/machinery/light/rogue/firebowl/standing,
+/turf/open/floor/rogue/darkpath,
+/area/rogue/under/cave/desert_pyramid)
+"av" = (
+/obj/structure/fermentation_keg/sandpot,
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"aw" = (
+/obj/structure/fluff/railing/border{
+	dir = 9
+	},
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"ax" = (
+/obj/structure/fluff/railing/border{
+	dir = 8
+	},
+/turf/open/floor/rogue/darkpath,
+/area/rogue/under/cave/desert_pyramid)
+"ay" = (
+/obj/structure/fluff/railing/border{
+	dir = 10
+	},
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"az" = (
+/obj/structure/fluff/psycross/psycrucifix/stone,
+/obj/machinery/light/rogue/candle/floorcandle{
+	pixel_y = -16
+	},
+/turf/open/floor/rogue/darkpath,
+/area/rogue/under/cave/desert_pyramid)
+"aA" = (
+/obj/structure/stairs/desert{
+	dir = 1
+	},
+/obj/structure/fluff/railing/border{
+	dir = 5
+	},
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"aB" = (
+/obj/structure/fluff/railing/border{
+	dir = 6
+	},
+/turf/open/floor/rogue/darkpath,
+/area/rogue/under/cave/desert_pyramid)
+"aC" = (
+/obj/effect/decal/carpet,
+/obj/structure/table/wood/poor,
+/obj/effect/spawner/lootdrop/valuable_tableware_spawner,
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"aD" = (
+/obj/effect/landmark/chest_or_mimic/gold,
+/turf/open/floor/rogue/darkpath,
+/area/rogue/under/cave/desert_pyramid)
+"aE" = (
+/obj/structure/bed/rogue/cushion/desert2,
+/obj/effect/landmark/dungeon_guard,
+/turf/open/floor/carpet/purple,
+/area/rogue/under/cave/desert_pyramid)
+"aF" = (
+/turf/open/floor/carpet/purple,
+/area/rogue/under/cave/desert_pyramid)
+"aG" = (
+/obj/structure/bed/rogue/cushion/desert2,
+/turf/open/floor/carpet/purple,
+/area/rogue/under/cave/desert_pyramid)
+"aH" = (
+/obj/effect/landmark/dungeon_stash,
+/turf/open/floor/carpet/purple,
+/area/rogue/under/cave/desert_pyramid)
+"aI" = (
+/obj/structure/table/church,
+/obj/item/candle/candlestick/silver/lit{
+	pixel_x = -1;
+	pixel_y = 9
+	},
+/turf/open/floor/rogue/darkpath,
+/area/rogue/under/cave/desert_pyramid)
+"aJ" = (
+/obj/structure/pillar/sand1,
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"aK" = (
+/obj/structure/fluff/railing/border{
+	dir = 9;
+	layer = 2
+	},
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"aL" = (
+/obj/structure/closet/crate/coffin/vampire,
+/obj/effect/spawner/lootdrop/steel_weapon_spawner,
+/obj/item/natural/bundle/bone/full,
+/turf/open/floor/rogue/darkpath,
+/area/rogue/under/cave/desert_pyramid)
+"aM" = (
+/obj/structure/table/church,
+/obj/item/candle/candlestick/silver/single/lit{
+	pixel_x = -10;
+	pixel_y = 10
+	},
+/turf/open/floor/rogue/darkpath,
+/area/rogue/under/cave/desert_pyramid)
+"aN" = (
+/obj/structure/winch/boss,
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"aO" = (
+/obj/structure/bed/rogue/cushion/desert1,
+/turf/open/floor/carpet/purple,
+/area/rogue/under/cave/desert_pyramid)
+"aP" = (
+/obj/structure/ritualcircle/zizo,
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"aQ" = (
+/obj/structure/table/church/m,
+/obj/effect/spawner/lootdrop/valuable_tableware_spawner,
+/turf/open/floor/rogue/darkpath,
+/area/rogue/under/cave/desert_pyramid)
+"aR" = (
+/obj/effect/landmark/dungeon_guard/elite,
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"aS" = (
+/obj/structure/table/church/m,
+/obj/machinery/light/rogue/candle,
+/turf/open/floor/rogue/darkpath,
+/area/rogue/under/cave/desert_pyramid)
+"aT" = (
+/obj/structure/table/church/m{
+	icon_state = "churchtable_end"
+	},
+/obj/item/candle/candlestick/silver/lit{
+	pixel_x = -1;
+	pixel_y = 9
+	},
+/turf/open/floor/rogue/darkpath,
+/area/rogue/under/cave/desert_pyramid)
+"aU" = (
+/obj/structure/fluff/walldeco/psybanner/red{
+	pixel_y = 32
+	},
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"aV" = (
+/obj/machinery/light/rogue/candle,
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"aW" = (
+/obj/effect/landmark/dungeon_guard/mook,
+/turf/open/floor/rogue/sandbrick,
+/area/rogue/under/cave/desert_pyramid)
+"aX" = (
+/obj/structure/table/church/m{
+	icon_state = "churchtable_end"
+	},
+/obj/item/candle/candlestick/silver/single/lit{
+	pixel_x = 10;
+	pixel_y = 10
+	},
+/turf/open/floor/rogue/darkpath,
+/area/rogue/under/cave/desert_pyramid)
+"aY" = (
+/obj/structure/fluff/railing/border{
+	dir = 4
+	},
+/turf/open/floor/rogue/darkpath,
+/area/rogue/under/cave/desert_pyramid)
+"aZ" = (
+/obj/structure/fluff/railing/border{
+	dir = 6
+	},
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"ba" = (
+/obj/structure/fluff/psycross/psycrucifix/stone,
+/obj/machinery/light/rogue/candle/floorcandle/alt{
+	pixel_y = -18
+	},
+/turf/open/floor/rogue/darkpath,
+/area/rogue/under/cave/desert_pyramid)
+"bb" = (
+/obj/structure/fluff/statue/gargoyle,
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"bc" = (
+/turf/open/floor/rogue/sandbrick,
+/area/rogue/under/cave/desert_pyramid)
+"bd" = (
+/obj/item/natural/stone,
+/turf/open/floor/rogue/sandbrick,
+/area/rogue/under/cave/desert_pyramid)
+"be" = (
+/obj/structure/stairs/desert{
+	dir = 4
+	},
+/obj/structure/fluff/railing/border,
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"bf" = (
+/obj/structure/stairs/desert{
+	dir = 4
+	},
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"bg" = (
+/obj/structure/stairs/desert{
+	dir = 4
+	},
+/obj/structure/fluff/railing/border{
+	dir = 1
+	},
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"bh" = (
+/obj/structure/closet/crate/chest/gold,
+/obj/effect/spawner/lootdrop/general_loot_hi,
+/turf/open/floor/rogue/darkpath,
+/area/rogue/under/cave/desert_pyramid)
+"bi" = (
+/obj/structure/closet/crate/coffin/vampire,
+/obj/effect/spawner/lootdrop/valuable_jewelry_spawner,
+/obj/item/natural/bundle/bone/full,
+/turf/open/floor/rogue/darkpath,
+/area/rogue/under/cave/desert_pyramid)
+"bj" = (
+/obj/structure/fluff/railing/border{
+	dir = 1
+	},
+/turf/open/floor/rogue/darkpath,
+/area/rogue/under/cave/desert_pyramid)
+"bk" = (
+/obj/structure/fluff/railing/border{
+	dir = 8
+	},
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"bl" = (
+/obj/structure/bed/rogue/cushion/desert2,
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"bm" = (
+/obj/effect/decal/remains/human,
+/turf/open/floor/rogue/sandbrick,
+/area/rogue/under/cave/desert_pyramid)
+"bn" = (
+/obj/structure/table/finestone,
+/obj/effect/spawner/lootdrop/valuable_clutter_spawner,
+/turf/open/floor/rogue/darkpath,
+/area/rogue/under/cave/desert_pyramid)
+"bo" = (
+/obj/structure/closet/crate/chest/dungeon,
+/obj/effect/spawner/lootdrop/general_loot_hi,
+/obj/structure/fluff/railing/border{
+	dir = 9
+	},
+/turf/open/floor/rogue/darkpath,
+/area/rogue/under/cave/desert_pyramid)
+"bp" = (
+/obj/structure/fluff/railing/border{
+	dir = 8
+	},
+/obj/structure/fluff/railing/border{
+	dir = 1
+	},
+/obj/structure/fluff/railing/border{
+	dir = 9
+	},
+/turf/open/floor/rogue/darkpath,
+/area/rogue/under/cave/desert_pyramid)
+"bq" = (
+/obj/effect/decal/carpet/kover_purple,
+/obj/structure/table/wood/poor,
+/obj/item/reagent_containers/food/snacks/grown/rogue/swampweeddry,
+/obj/effect/spawner/lootdrop/valuable_tableware_spawner,
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"br" = (
+/obj/structure/bed/rogue/cushion/desert2,
+/obj/effect/landmark/dungeon_guard,
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"bs" = (
+/obj/effect/oneway/dungeon_fog{
+	dir = 4
+	},
+/obj/structure/mineral_door/wood/fancywood,
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"bt" = (
+/obj/effect/oneway/dungeon_fog{
+	dir = 4
+	},
+/obj/structure/bars/passage/steel/boss,
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"bu" = (
+/obj/structure/bars/passage/steel/boss,
+/obj/effect/oneway/dungeon_fog{
+	dir = 4
+	},
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"bv" = (
+/obj/structure/shisha/hookah,
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"bw" = (
+/obj/effect/decal/cleanable/blood,
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"bx" = (
+/obj/machinery/light/rogue/candle/l,
+/turf/open/water/swamp,
+/area/rogue/under/cave/desert_pyramid)
+"by" = (
+/obj/structure/gate{
+	gid = "pyrdoor";
+	name = "Ancient Pyramid";
+	redstone_id = "pyrdoor"
+	},
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"bz" = (
+/obj/effect/decal/carpet/kover_purple,
+/obj/structure/table/wood/poor,
+/obj/item/paper,
+/obj/item/natural/feather{
+	pixel_x = 6;
+	pixel_y = 7
+	},
+/obj/effect/spawner/lootdrop/valuable_tableware_spawner,
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"bA" = (
+/obj/structure/fluff/walldeco/psybanner/red,
+/turf/closed/wall/mineral/rogue/sandstone,
+/area/rogue/under/cave/desert_pyramid)
+"bB" = (
+/obj/structure/fermentation_keg/sandpot/water,
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"bC" = (
+/obj/machinery/light/rogue/torchholder/r{
+	pixel_x = 9;
+	pixel_y = 15
+	},
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"bD" = (
+/turf/closed/wall/mineral/rogue/sandstone,
+/area/rogue/under/cave/desert_pyramid)
+"bE" = (
+/obj/structure/mineral_door/wood/fancywood,
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"bF" = (
+/obj/structure/fluff/railing/border{
+	dir = 4
+	},
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"bG" = (
+/obj/structure/ritualcircle/zizo,
+/obj/effect/landmark/dungeon_guard/boss_fight,
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"bH" = (
+/obj/effect/decal/cleanable/blood/old,
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"bI" = (
+/obj/effect/decal/cleanable/blood/gibs/old,
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"bJ" = (
+/obj/structure/fluff/railing/border{
+	dir = 4
+	},
+/obj/structure/fermentation_keg/sandpot,
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"bK" = (
+/obj/effect/decal/cleanable/sigil/SW,
+/obj/item/organ/heart,
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"bL" = (
+/obj/effect/decal/cleanable/sigil/W,
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"bM" = (
+/obj/effect/decal/cleanable/sigil/NW,
+/obj/item/reagent_containers/glass/bottle/mercury,
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"bN" = (
+/obj/structure/flora/roguegrass/herb/random,
+/obj/machinery/light/rogue/candle{
+	pixel_y = -32
+	},
+/turf/open/water/swamp,
+/area/rogue/under/cave/desert_pyramid)
+"bO" = (
+/obj/effect/decal/cleanable/sigil/S,
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"bP" = (
+/obj/effect/decal/cleanable/sigil,
+/obj/effect/landmark/dungeon_boss,
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"bQ" = (
+/obj/effect/decal/cleanable/sigil/N,
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"bR" = (
+/obj/machinery/light/rogue/candle,
+/turf/open/water/swamp,
+/area/rogue/under/cave/desert_pyramid)
+"bS" = (
+/obj/effect/decal/cleanable/blood/splatter,
+/turf/open/floor/rogue/darkpath,
+/area/rogue/under/cave/desert_pyramid)
+"bT" = (
+/obj/effect/decal/cleanable/sigil/SE,
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"bU" = (
+/obj/effect/decal/cleanable/sigil/E,
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"bV" = (
+/obj/effect/decal/cleanable/sigil/NE,
+/obj/item/natural/bundle/bone/full,
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"bW" = (
+/obj/effect/decal/cleanable/blood/gibs/up,
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"bX" = (
+/obj/structure/stairs/desert{
+	dir = 1
+	},
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"bY" = (
+/obj/structure/fluff/railing/border{
+	dir = 8
+	},
+/obj/structure/fermentation_keg/sandpot,
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"bZ" = (
+/obj/machinery/light/rogue/torchholder/l{
+	pixel_x = -9;
+	pixel_y = 15
+	},
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"ca" = (
+/obj/effect/landmark/dungeon_stash,
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"cb" = (
+/obj/structure/flora/roguegrass/herb/random,
+/obj/machinery/light/rogue/candle/r,
+/turf/open/water/swamp,
+/area/rogue/under/cave/desert_pyramid)
+"cc" = (
+/obj/structure/fluff/railing/border,
+/obj/structure/fermentation_keg/sandpot,
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"cd" = (
+/obj/structure/fluff/statue/knight,
+/obj/structure/spider/stickyweb,
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"ce" = (
+/obj/effect/decal/cleanable/dirt/cobweb{
+	dir = 4
+	},
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"cf" = (
+/obj/structure/ritualcircle/zizo,
+/obj/effect/landmark/dungeon_guard,
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"cg" = (
+/obj/machinery/light/rogue/candle/floorcandle/alt,
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"ch" = (
+/obj/structure/fluff/statue/knight,
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"ci" = (
+/obj/effect/decal/cleanable/debris/stony,
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"cj" = (
+/obj/structure/closet/crate/coffin,
+/obj/effect/spawner/lootdrop/roguetown/sewers,
+/obj/item/natural/bundle/bone/full,
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"ck" = (
+/obj/structure/bookcase,
+/turf/open/floor/rogue/darkpath,
+/area/rogue/under/cave/desert_pyramid)
+"cl" = (
+/obj/structure/bookcase,
+/obj/item/book/rogue/bibble/psy,
+/turf/open/floor/rogue/darkpath,
+/area/rogue/under/cave/desert_pyramid)
+"cm" = (
+/obj/structure/bookcase,
+/obj/item/book/rogue/bibble/psy,
+/obj/effect/decal/cleanable/dirt/cobweb,
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"cn" = (
+/obj/structure/lever/dungeon/lock{
+	name = "lever 2/2";
+	redstone_id = "Pyrgate1"
+	},
+/obj/effect/decal/cleanable/dirt/cobweb{
+	dir = 8
+	},
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"co" = (
+/obj/structure/curtain,
+/turf/open/floor/carpet/royalblack,
+/area/rogue/under/cave/desert_pyramid)
+"cp" = (
+/obj/structure/fluff/walldeco/psybanner/red{
+	pixel_y = 32
+	},
+/turf/open/floor/carpet/royalblack,
+/area/rogue/under/cave/desert_pyramid)
+"cq" = (
+/obj/effect/landmark/dungeon_guard/ranged,
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"cr" = (
+/obj/machinery/light/rogue/candle,
+/obj/effect/spawner/trap,
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"cs" = (
+/obj/structure/table/wood{
+	icon_state = "map1"
+	},
+/obj/item/book/rogue/bibble/psy,
+/turf/open/floor/carpet/royalblack,
+/area/rogue/under/cave/desert_pyramid)
+"ct" = (
+/obj/structure/table/wood{
+	icon_state = "map4"
+	},
+/turf/open/floor/carpet/royalblack,
+/area/rogue/under/cave/desert_pyramid)
+"cu" = (
+/obj/machinery/light/rogue/candle,
+/turf/open/floor/carpet/royalblack,
+/area/rogue/under/cave/desert_pyramid)
+"cv" = (
+/obj/effect/spawner/trap,
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"cw" = (
+/obj/effect/landmark/dungeon_guard,
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"cx" = (
+/obj/item/natural/stone,
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"cy" = (
+/obj/structure/table/wood{
+	icon_state = "map3"
+	},
+/obj/effect/spawner/lootdrop/roguetown/dungeon/money,
+/turf/open/floor/carpet/royalblack,
+/area/rogue/under/cave/desert_pyramid)
+"cz" = (
+/obj/structure/table/wood{
+	icon_state = "map6"
+	},
+/obj/item/candle/candlestick/silver/single/lit{
+	pixel_x = -10;
+	pixel_y = 10
+	},
+/turf/open/floor/carpet/royalblack,
+/area/rogue/under/cave/desert_pyramid)
+"cA" = (
+/turf/open/floor/carpet/royalblack,
+/area/rogue/under/cave/desert_pyramid)
+"cB" = (
+/turf/open/transparent/openspace,
+/area/rogue/under/cave/desert_pyramid)
+"cC" = (
+/obj/structure/fluff/statue/knight/r,
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"cD" = (
+/obj/structure/lever/dungeon/lock{
+	name = "lever 1/2";
+	redstone_id = "Pyrgate"
+	},
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"cE" = (
+/obj/machinery/light/rogue/firebowl/standing,
+/obj/effect/decal/cleanable/dirt/cobweb{
+	dir = 4
+	},
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"cF" = (
+/obj/structure/table/vtable,
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"cG" = (
+/obj/effect/decal/cleanable/debris/stony,
+/obj/structure/pillar/sand1,
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"cH" = (
+/obj/structure/table/vtable/v2,
+/obj/item/candle/candlestick/silver/single/lit{
+	pixel_x = -10;
+	pixel_y = 10
+	},
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"cI" = (
+/obj/effect/decal/cleanable/dirt/cobweb{
+	dir = 8
+	},
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"cJ" = (
+/obj/structure/bed/rogue/cushion/desert2,
+/obj/effect/landmark/dungeon_guard,
+/turf/open/floor/rogue/darkpath,
+/area/rogue/under/cave/desert_pyramid)
+"cK" = (
+/obj/effect/landmark/dungeon_guard/ranged,
+/turf/open/floor/carpet/royalblack,
+/area/rogue/under/cave/desert_pyramid)
+"cL" = (
+/obj/structure/spider/stickyweb,
+/turf/open/floor/rogue/darkpath,
+/area/rogue/under/cave/desert_pyramid)
+"cM" = (
+/obj/structure/table/wood/poor,
+/obj/effect/decal/carpet/kover_black,
+/obj/item/paper,
+/obj/item/natural/feather{
+	pixel_x = -4;
+	pixel_y = 9
+	},
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"cN" = (
+/obj/effect/decal/remains/human,
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"cO" = (
+/obj/structure/bed/rogue/cushion/desert2,
+/turf/open/floor/rogue/darkpath,
+/area/rogue/under/cave/desert_pyramid)
+"cP" = (
+/obj/machinery/light/rogue/candle,
+/obj/effect/landmark/dungeon_guard/ranged,
+/turf/open/floor/carpet/royalblack,
+/area/rogue/under/cave/desert_pyramid)
+"cQ" = (
+/obj/machinery/light/rogue/candle/floorcandle,
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"cR" = (
+/obj/structure/fluff/statue/knight/r,
+/obj/structure/spider/stickyweb,
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"cS" = (
+/obj/structure/spider/stickyweb,
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"cT" = (
+/obj/structure/stairs/desert{
+	dir = 1
+	},
+/obj/effect/decal/cleanable/dirt/cobweb{
+	dir = 1
+	},
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"cU" = (
+/obj/structure/bookcase,
+/obj/effect/decal/cleanable/dirt/cobweb{
+	dir = 8
+	},
+/turf/open/floor/rogue/darkpath,
+/area/rogue/under/cave/desert_pyramid)
+"cV" = (
+/obj/structure/fluff/psycross/psycrucifix/stone,
+/turf/open/floor/carpet/royalblack,
+/area/rogue/under/cave/desert_pyramid)
+"cW" = (
+/obj/effect/decal/remains/human,
+/turf/open/floor/rogue/darkpath,
+/area/rogue/under/cave/desert_pyramid)
+"cX" = (
+/obj/item/burial_shroud,
+/obj/structure/table/finestone,
+/turf/open/floor/rogue/darkpath,
+/area/rogue/under/cave/desert_pyramid)
+"cY" = (
+/obj/effect/spawner/lootdrop/valuable_jewelry_spawner,
+/obj/structure/table/finestone,
+/turf/open/floor/rogue/darkpath,
+/area/rogue/under/cave/desert_pyramid)
+"cZ" = (
+/obj/structure/fluff/psycross/psycrucifix/stone,
+/obj/structure/spider/stickyweb,
+/turf/open/floor/rogue/darkpath,
+/area/rogue/under/cave/desert_pyramid)
+"da" = (
+/obj/structure/closet/crate/coffin/vampire,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/weapons,
+/turf/open/floor/rogue/darkpath,
+/area/rogue/under/cave/desert_pyramid)
+"db" = (
+/obj/structure/closet/crate/coffin/vampire,
+/turf/open/floor/rogue/darkpath,
+/area/rogue/under/cave/desert_pyramid)
+"dc" = (
+/obj/structure/closet/crate/coffin/vampire,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/clothing,
+/turf/open/floor/rogue/darkpath,
+/area/rogue/under/cave/desert_pyramid)
+"dd" = (
+/obj/effect/spawner/lootdrop/roguetown/dungeon/money,
+/obj/structure/table/finestone,
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"de" = (
+/obj/structure/closet/crate/roguecloset/dark,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/medical,
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"df" = (
+/obj/structure/fluff/psycross/psycrucifix/stone,
+/obj/machinery/light/rogue/candle/floorcandle{
+	pixel_y = -16
+	},
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"dg" = (
+/obj/machinery/light/rogue/candle/floorcandle/alt{
+	pixel_y = -11
+	},
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"dh" = (
+/obj/machinery/light/rogue/candle/floorcandle{
+	pixel_y = -11
+	},
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"di" = (
+/obj/item/natural/stone,
+/obj/structure/fluff/walldeco/psybanner/red{
+	pixel_y = 32
+	},
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"dj" = (
+/obj/structure/table/church,
+/obj/item/candle/skull/lit{
+	pixel_y = 10
+	},
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"dk" = (
+/obj/structure/bars/passage/steel{
+	redstone_id = "Pyrgate"
+	},
+/obj/structure/bars/passage/steel{
+	redstone_id = "Pyrgate1"
+	},
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"dl" = (
+/obj/structure/table/church{
+	icon_state = "churchtable_mid"
+	},
+/obj/item/burial_shroud,
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"dm" = (
+/obj/effect/landmark/dungeon_guard,
+/obj/structure/ritualcircle/zizo,
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"dn" = (
+/obj/effect/landmark/dungeon_guard/elite,
+/obj/structure/ritualcircle/zizo,
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"do" = (
+/obj/structure/table/church{
+	icon_state = "churchtable_end"
+	},
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"dp" = (
+/obj/machinery/light/rogue/candle/floorcandle{
+	pixel_y = -14
+	},
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"dq" = (
+/obj/structure/closet/crate/coffin/vampire,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/armor,
+/turf/open/floor/rogue/darkpath,
+/area/rogue/under/cave/desert_pyramid)
+"dr" = (
+/obj/effect/decal/cleanable/debris/stony,
+/turf/open/floor/rogue/darkpath,
+/area/rogue/under/cave/desert_pyramid)
+"ds" = (
+/obj/structure/fluff/psycross/psycrucifix/stone,
+/obj/effect/decal/cleanable/dirt/cobweb{
+	dir = 8
+	},
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"dt" = (
+/obj/effect/spawner/lootdrop/valuable_clutter_spawner,
+/obj/structure/table/finestone,
+/turf/open/floor/rogue/darkpath,
+/area/rogue/under/cave/desert_pyramid)
+"du" = (
+/obj/effect/decal/cleanable/dirt/cobweb{
+	dir = 1
+	},
+/obj/structure/fluff/psycross/psycrucifix/stone,
+/turf/open/floor/rogue/darkpath,
+/area/rogue/under/cave/desert_pyramid)
+"dv" = (
+/obj/machinery/light/rogue/firebowl/standing,
+/obj/effect/decal/cleanable/dirt/cobweb{
+	dir = 8
+	},
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"dw" = (
+/obj/effect/spawner/lootdrop/roguetown/dungeon/misc,
+/obj/structure/table/finestone,
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"dx" = (
+/obj/structure/fluff/psycross/psycrucifix/stone,
+/obj/machinery/light/rogue/candle/floorcandle/alt{
+	pixel_y = -18
+	},
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"dy" = (
+/obj/structure/fluff/statue/knight,
+/obj/structure/spider/stickyweb,
+/obj/effect/decal/cleanable/dirt/cobweb{
+	dir = 4
+	},
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"dz" = (
+/obj/machinery/light/rogue/candle/l,
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"dA" = (
+/obj/effect/landmark/dungeon_guard/mook,
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"dB" = (
+/obj/item/natural/rock/desert,
+/obj/machinery/light/rogue/candle/l,
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"dC" = (
+/obj/item/natural/rock,
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"dD" = (
+/obj/structure/spider/stickyweb,
+/obj/structure/spider/cocoon,
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"dE" = (
+/obj/structure/stairs/desert,
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"dF" = (
+/obj/structure/pillar/sand1,
+/obj/effect/decal/cleanable/dirt/cobweb{
+	dir = 8
+	},
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"dG" = (
+/obj/item/natural/rock/desert,
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"dH" = (
+/obj/effect/decal/duneedge{
+	dir = 4
+	},
+/turf/open/floor/rogue/darkpath,
+/area/rogue/under/cave/desert_pyramid)
+"dI" = (
+/obj/effect/decal/duneedge{
+	dir = 4
+	},
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"dJ" = (
+/obj/item/natural/stone,
+/obj/effect/decal/duneedge{
+	dir = 4
+	},
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"dK" = (
+/obj/structure/stairs/desert{
+	dir = 1
+	},
+/obj/effect/decal/duneedge{
+	dir = 4
+	},
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"dL" = (
+/obj/structure/fluff/traveltile/dungeon/pocket_exit/small,
+/turf/open/floor/rogue/darkpath,
+/area/rogue/under/cave/desert_pyramid)
+"dM" = (
+/obj/structure/flora/roguegrass/desertgrass,
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"dN" = (
+/obj/effect/decal/duneedge{
+	dir = 8
+	},
+/obj/structure/flora/roguegrass/desertgrass,
+/turf/open/floor/rogue/darkpath,
+/area/rogue/under/cave/desert_pyramid)
+"dO" = (
+/obj/effect/decal/duneedge{
+	dir = 8
+	},
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"dP" = (
+/obj/structure/spider/stickyweb,
+/obj/effect/decal/cleanable/dirt/cobweb{
+	dir = 4
+	},
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"dQ" = (
+/obj/structure/fluff/statue/knight,
+/obj/effect/decal/cleanable/dirt/cobweb{
+	dir = 4
+	},
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"dR" = (
+/obj/effect/decal/cleanable/dirt/cobweb{
+	dir = 1
+	},
+/obj/machinery/light/rogue/firebowl/standing,
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"dS" = (
+/obj/effect/landmark/dungeon_guard/mook,
+/obj/machinery/light/rogue/candle,
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"dT" = (
+/obj/structure/spider/cocoon,
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+"dU" = (
+/obj/structure/stairs/desert{
+	dir = 8
+	},
+/turf/open/floor/rogue/citybrick/citybrick1,
+/area/rogue/under/cave/desert_pyramid)
+
+(1,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(2,1,1) = {"
+aa
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+aa
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+aa
+"}
+(3,1,1) = {"
+aa
+ab
+ac
+ad
+ad
+ap
+an
+ao
+an
+ao
+an
+am
+ad
+ac
+al
+ak
+ad
+ad
+ad
+ad
+aj
+ai
+ah
+ag
+af
+ae
+ad
+ac
+ab
+aa
+"}
+(4,1,1) = {"
+aa
+ab
+ad
+ad
+az
+ay
+ax
+ax
+ax
+ax
+ax
+aw
+ad
+av
+al
+au
+ad
+ad
+at
+ad
+ad
+as
+ah
+ah
+ar
+aq
+ad
+ad
+ab
+aa
+"}
+(5,1,1) = {"
+aa
+ab
+aJ
+ad
+aI
+ad
+aE
+aH
+aG
+aF
+aE
+ad
+ad
+ad
+al
+aD
+ad
+ad
+aC
+ad
+ad
+as
+ah
+ah
+aB
+aA
+ad
+ad
+ab
+aa
+"}
+(6,1,1) = {"
+aa
+ab
+ad
+aR
+aQ
+aP
+aF
+aO
+aF
+aO
+aF
+ad
+ad
+aN
+al
+aM
+ad
+ad
+at
+ad
+ad
+ai
+ah
+aL
+af
+aK
+ad
+ad
+ab
+aa
+"}
+(7,1,1) = {"
+aa
+ab
+aU
+ad
+aT
+ad
+aG
+aF
+aE
+aF
+aG
+ad
+ad
+ad
+al
+aS
+ad
+ad
+ad
+ad
+ad
+al
+al
+al
+al
+aJ
+ad
+ad
+ab
+aa
+"}
+(8,1,1) = {"
+aa
+ab
+aJ
+ad
+ba
+aZ
+aY
+aY
+aY
+aY
+aY
+ae
+ad
+av
+al
+aX
+ad
+ad
+ad
+ad
+ad
+al
+aW
+aW
+al
+aV
+ad
+ad
+ab
+aa
+"}
+(9,1,1) = {"
+aa
+ab
+ad
+ad
+ad
+ap
+ao
+an
+ao
+an
+ao
+am
+ad
+ac
+al
+bh
+ad
+bg
+bf
+be
+ad
+al
+bd
+bc
+al
+bb
+ad
+ad
+ab
+aa
+"}
+(10,1,1) = {"
+aa
+ab
+ad
+ad
+bl
+ay
+bk
+bk
+bk
+bk
+bk
+aw
+ad
+ad
+al
+au
+ad
+bj
+bi
+af
+ad
+al
+bc
+bc
+al
+aV
+ad
+ad
+ab
+aa
+"}
+(11,1,1) = {"
+aa
+ab
+aJ
+br
+bq
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+al
+ak
+bp
+bo
+bn
+ar
+ax
+al
+bc
+bm
+al
+aJ
+ad
+ad
+ab
+aa
+"}
+(12,1,1) = {"
+aa
+ab
+aU
+bv
+bl
+ad
+ad
+ad
+ad
+ab
+ab
+bu
+bu
+bt
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+bs
+ab
+al
+aa
+"}
+(13,1,1) = {"
+aa
+ab
+ad
+ad
+ad
+ad
+ad
+bl
+ad
+ab
+ad
+ad
+ad
+ad
+ad
+ad
+ap
+ao
+an
+bx
+an
+am
+ad
+ad
+ad
+bw
+ad
+ac
+ab
+aa
+"}
+(14,1,1) = {"
+aa
+ab
+aJ
+ad
+ad
+ad
+ad
+bz
+br
+ab
+ac
+ad
+ah
+ad
+ad
+ad
+ay
+bk
+bk
+bk
+bk
+aw
+ad
+ad
+ad
+ah
+ad
+ad
+by
+aa
+"}
+(15,1,1) = {"
+aa
+ab
+bB
+ad
+ad
+ad
+ad
+bl
+bv
+ab
+ad
+ah
+bA
+ah
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+ah
+bA
+ah
+ad
+ad
+aa
+"}
+(16,1,1) = {"
+aa
+ab
+ac
+ad
+ad
+ad
+ad
+ad
+ac
+ab
+ad
+ad
+ah
+ad
+ad
+ad
+ad
+ak
+ah
+ah
+ah
+ak
+ad
+ad
+ad
+ah
+ad
+ad
+ad
+aa
+"}
+(17,1,1) = {"
+aa
+ab
+bD
+bD
+bD
+bE
+bD
+bD
+bD
+ab
+ad
+ad
+ad
+ad
+ad
+bC
+ah
+ah
+ah
+ah
+ah
+ah
+ah
+bC
+ad
+ad
+ad
+ad
+ab
+aa
+"}
+(18,1,1) = {"
+aa
+ab
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+ab
+bJ
+ae
+ad
+ad
+ad
+ak
+ah
+bG
+bI
+bH
+ad
+bG
+ah
+ak
+ad
+ad
+aZ
+bF
+ab
+aa
+"}
+(19,1,1) = {"
+aa
+ab
+aJ
+ad
+ad
+ad
+ad
+ad
+ad
+ab
+an
+am
+ad
+ad
+ad
+ah
+ah
+ad
+bM
+bL
+bK
+ad
+ah
+ah
+ad
+ad
+ap
+ao
+ab
+aa
+"}
+(20,1,1) = {"
+aa
+ab
+aU
+ad
+ad
+ad
+ad
+ad
+ad
+ab
+bR
+am
+ad
+ad
+ad
+ah
+ah
+bH
+bQ
+bP
+bO
+ad
+ah
+ah
+ad
+ad
+ap
+bN
+ab
+aa
+"}
+(21,1,1) = {"
+aa
+ab
+ad
+ad
+ad
+bD
+bX
+ah
+ad
+ab
+ao
+am
+ad
+ad
+ad
+ah
+ah
+bW
+bV
+bU
+bT
+ad
+bS
+ah
+ad
+ad
+ap
+ao
+ab
+aa
+"}
+(22,1,1) = {"
+aa
+ab
+ad
+ad
+ad
+bD
+bX
+ah
+ad
+ab
+bY
+aw
+ad
+ad
+ad
+ak
+ah
+bG
+ad
+ad
+bH
+bG
+ah
+ak
+ad
+ad
+ay
+bk
+ab
+aa
+"}
+(23,1,1) = {"
+aa
+ab
+ad
+ad
+ca
+bD
+bX
+ah
+ad
+ab
+ad
+ad
+ad
+ad
+ad
+bZ
+ah
+ah
+ah
+ah
+ah
+ah
+ah
+bZ
+ad
+ad
+ad
+ad
+ab
+aa
+"}
+(24,1,1) = {"
+aa
+ab
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+ab
+ad
+ad
+ah
+ad
+ad
+ad
+ad
+ak
+ah
+ah
+ah
+ak
+ad
+ad
+ad
+ah
+ad
+ad
+ab
+aa
+"}
+(25,1,1) = {"
+aa
+ab
+aU
+ad
+ad
+ad
+ad
+ad
+ad
+ab
+ad
+ah
+bA
+ah
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+ah
+bA
+ah
+ad
+ab
+aa
+"}
+(26,1,1) = {"
+aa
+ab
+aJ
+ad
+ad
+ad
+ad
+ad
+ad
+ab
+ad
+ad
+ah
+ad
+ad
+ad
+aZ
+bF
+bF
+bF
+bF
+ae
+ad
+ad
+ad
+ah
+ad
+ad
+ab
+aa
+"}
+(27,1,1) = {"
+aa
+ab
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+ab
+ac
+ad
+ad
+ad
+ad
+ad
+cc
+ao
+ao
+cb
+ao
+am
+ad
+ad
+ad
+ad
+ad
+ac
+ab
+aa
+"}
+(28,1,1) = {"
+aa
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+aa
+"}
+(29,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+
+(1,1,2) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(2,1,2) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(3,1,2) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(4,1,2) = {"
+aa
+aa
+aa
+bD
+bD
+bD
+bD
+bD
+bD
+bD
+bD
+bD
+bD
+bD
+bD
+bD
+bD
+bD
+bD
+bD
+bD
+bD
+bD
+bD
+bD
+bD
+bD
+aa
+aa
+aa
+"}
+(5,1,2) = {"
+aa
+aa
+aa
+bD
+cm
+ck
+ck
+cl
+ck
+ck
+bD
+cd
+cj
+ci
+ad
+ac
+bD
+ch
+cg
+cf
+ce
+bD
+cd
+ad
+ad
+ac
+bD
+aa
+aa
+aa
+"}
+(6,1,2) = {"
+aa
+aa
+aa
+bD
+cp
+co
+ad
+ad
+br
+ad
+bD
+ad
+ad
+ad
+ad
+ad
+bD
+cj
+ad
+ad
+ad
+bD
+cf
+ca
+ad
+cn
+bD
+aa
+aa
+aa
+"}
+(7,1,2) = {"
+aa
+aa
+aa
+bD
+cu
+ck
+br
+ct
+cs
+bl
+bD
+cf
+ad
+bD
+aU
+ad
+bD
+bD
+bD
+cr
+ad
+bD
+ad
+cq
+bD
+bD
+bD
+aa
+aa
+aa
+"}
+(8,1,2) = {"
+aa
+aa
+aa
+bD
+cA
+ck
+ad
+cz
+cy
+ad
+bD
+cv
+ad
+bD
+ad
+ad
+ad
+cx
+ci
+ad
+cw
+bD
+cv
+ad
+bD
+bD
+bD
+aa
+aa
+aa
+"}
+(9,1,2) = {"
+aa
+aa
+aa
+bD
+cA
+ck
+ad
+bl
+ad
+cD
+bD
+ad
+ci
+bD
+cC
+cj
+ad
+ad
+ad
+ad
+ad
+bD
+cB
+cB
+bD
+bD
+bD
+aa
+aa
+aa
+"}
+(10,1,2) = {"
+aa
+aa
+aa
+bD
+cp
+ck
+ck
+ck
+ck
+ck
+bD
+cw
+ad
+bD
+bD
+bD
+bD
+bD
+bD
+aU
+ci
+bD
+aV
+ad
+bD
+bD
+bD
+aa
+aa
+aa
+"}
+(11,1,2) = {"
+aa
+aa
+aa
+bD
+cu
+co
+ad
+ca
+bl
+cF
+bD
+aV
+ad
+ci
+cx
+ci
+ca
+cE
+bD
+ad
+ad
+bD
+cB
+cB
+bD
+bD
+bD
+aa
+aa
+aa
+"}
+(12,1,2) = {"
+aa
+aa
+aa
+bD
+cp
+ck
+ad
+ci
+ad
+cH
+bD
+aJ
+ad
+ad
+ci
+ad
+ad
+ad
+bD
+cG
+ad
+ad
+ad
+ci
+bD
+bD
+bD
+aa
+aa
+aa
+"}
+(13,1,2) = {"
+aa
+aa
+aa
+bD
+cK
+co
+ad
+cJ
+ad
+ck
+bD
+ad
+ad
+bD
+bD
+bD
+bE
+bD
+bD
+aV
+ad
+ad
+ad
+cI
+bD
+bD
+bD
+aa
+aa
+aa
+"}
+(14,1,2) = {"
+aa
+aa
+aa
+bD
+cA
+cl
+aP
+cM
+ad
+ad
+bD
+ci
+ad
+bD
+bX
+cL
+ci
+ce
+bD
+ad
+ad
+bD
+bD
+bD
+bD
+bD
+bD
+aa
+aa
+aa
+"}
+(15,1,2) = {"
+aa
+aa
+aa
+bD
+cP
+co
+ad
+cO
+ad
+cv
+bE
+ad
+cN
+bD
+bX
+ah
+ad
+ci
+bD
+cj
+ad
+ad
+ad
+ad
+ad
+cf
+bD
+aa
+aa
+aa
+"}
+(16,1,2) = {"
+aa
+aa
+aa
+bD
+cp
+ck
+cw
+ad
+ci
+ad
+bD
+cC
+ac
+bD
+cT
+ah
+ci
+cS
+bD
+cR
+cQ
+ad
+cw
+ad
+ci
+ac
+bD
+aa
+aa
+aa
+"}
+(17,1,2) = {"
+aa
+aa
+aa
+bD
+cV
+co
+ad
+ac
+ck
+cU
+bD
+bD
+bD
+bD
+bD
+bD
+bD
+bD
+bD
+bD
+bD
+bD
+bD
+bD
+bE
+bD
+bD
+aa
+aa
+aa
+"}
+(18,1,2) = {"
+aa
+aa
+aa
+bD
+bD
+bD
+bD
+bD
+bD
+bD
+bD
+cZ
+cX
+ah
+ai
+ah
+cY
+ah
+ai
+ah
+cX
+cW
+ad
+ci
+cv
+ac
+bD
+aa
+aa
+aa
+"}
+(19,1,2) = {"
+aa
+aa
+aa
+bD
+df
+ad
+ci
+ad
+de
+dd
+bD
+ah
+dc
+ah
+bD
+ah
+db
+ah
+bD
+ah
+da
+ad
+ad
+ad
+ad
+ad
+bD
+aa
+aa
+aa
+"}
+(20,1,2) = {"
+aa
+aa
+aa
+bD
+ci
+ad
+bF
+ae
+ad
+ad
+bD
+di
+cq
+ad
+dh
+ad
+cw
+ad
+dg
+ad
+cq
+ci
+ad
+ad
+ci
+cN
+bD
+aa
+aa
+aa
+"}
+(21,1,2) = {"
+aa
+aa
+aa
+bD
+ad
+bX
+cB
+bj
+cw
+ad
+dk
+ad
+ci
+ad
+ad
+ad
+ad
+ci
+ca
+ad
+ad
+ad
+ad
+ad
+ad
+dj
+bD
+aa
+aa
+aa
+"}
+(22,1,2) = {"
+aa
+aa
+aa
+bD
+aU
+bX
+cB
+bj
+ad
+dn
+dk
+ad
+ad
+ad
+ci
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+dm
+dl
+bD
+aa
+aa
+aa
+"}
+(23,1,2) = {"
+aa
+aa
+aa
+bD
+ad
+bX
+cB
+bj
+cw
+ad
+dk
+ad
+cw
+ad
+dg
+ad
+cq
+ad
+dp
+ad
+cw
+ad
+ci
+ad
+ad
+do
+bD
+aa
+aa
+aa
+"}
+(24,1,2) = {"
+aa
+aa
+aa
+bD
+ad
+ad
+bk
+aw
+ad
+ad
+bD
+ah
+db
+ah
+bD
+dr
+dq
+ah
+bD
+ah
+db
+ad
+ad
+ad
+ad
+ad
+bD
+aa
+aa
+aa
+"}
+(25,1,2) = {"
+aa
+aa
+aa
+bD
+dx
+ad
+ci
+ad
+dw
+dv
+bD
+du
+dt
+ah
+ai
+ah
+cX
+ah
+ai
+ah
+cX
+ah
+cx
+ad
+ad
+ds
+bD
+aa
+aa
+aa
+"}
+(26,1,2) = {"
+aa
+aa
+aa
+bD
+bD
+bD
+bD
+bD
+bD
+bD
+bD
+bD
+bD
+bD
+bD
+bD
+bD
+bD
+bD
+bD
+bD
+bD
+bD
+bD
+bD
+bD
+bD
+aa
+aa
+aa
+"}
+(27,1,2) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(28,1,2) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(29,1,2) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+
+(1,1,3) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(2,1,3) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(3,1,3) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(4,1,3) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(5,1,3) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(6,1,3) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+bD
+bD
+bD
+bf
+bf
+bf
+bf
+bf
+bf
+bf
+bf
+bf
+bf
+bf
+bf
+bf
+bD
+bD
+bD
+aa
+aa
+aa
+aa
+aa
+"}
+(7,1,3) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+bD
+bD
+bD
+bD
+bD
+bD
+bD
+bD
+bD
+bD
+bD
+bD
+bD
+bD
+bD
+bD
+bD
+bD
+bD
+aa
+aa
+aa
+aa
+aa
+"}
+(8,1,3) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+bD
+bD
+cd
+ad
+ad
+dB
+cS
+dA
+ad
+ad
+ad
+ad
+cS
+dz
+ad
+cS
+dy
+bD
+bD
+aa
+aa
+aa
+aa
+aa
+"}
+(9,1,3) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+dE
+bD
+dD
+ad
+cS
+cS
+ad
+ad
+dC
+ad
+ad
+cS
+ad
+ad
+ad
+ad
+cS
+bD
+bX
+aa
+aa
+aa
+aa
+aa
+"}
+(10,1,3) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+dE
+bD
+dA
+ad
+bD
+bD
+bD
+bD
+bD
+bD
+bD
+bD
+bD
+bD
+bD
+aV
+dA
+bD
+bX
+aa
+aa
+aa
+aa
+aa
+"}
+(11,1,3) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+dE
+bD
+aV
+cx
+bD
+aJ
+dA
+ad
+ad
+dz
+ad
+cS
+ad
+dC
+ad
+ad
+ad
+bD
+bX
+aa
+aa
+aa
+aa
+aa
+"}
+(12,1,3) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+dE
+bD
+ad
+ad
+bD
+cx
+ad
+ad
+cS
+ad
+dG
+ad
+ad
+ad
+ad
+ad
+dF
+bD
+bX
+aa
+aa
+aa
+aa
+aa
+"}
+(13,1,3) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+dE
+bD
+ad
+ad
+bD
+aV
+cS
+bD
+bD
+bD
+bD
+bD
+bD
+bD
+bD
+bD
+bD
+bD
+bD
+aa
+aa
+aa
+aa
+aa
+"}
+(14,1,3) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+dE
+bD
+ad
+ad
+bD
+cS
+ad
+bX
+cB
+bD
+dK
+dH
+dJ
+dI
+dI
+dI
+dI
+dI
+dH
+aa
+aa
+aa
+aa
+aa
+"}
+(15,1,3) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+dE
+bD
+ad
+ad
+bD
+cS
+ad
+bX
+cB
+bD
+bX
+ah
+ad
+dM
+ad
+ad
+ad
+ad
+dL
+aa
+aa
+aa
+aa
+aa
+"}
+(16,1,3) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+dE
+bD
+ad
+cS
+bD
+cC
+ad
+bX
+cB
+bD
+bX
+ah
+ad
+ad
+ad
+dO
+dO
+dO
+dN
+aa
+aa
+aa
+aa
+aa
+"}
+(17,1,3) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+dE
+bD
+ad
+ad
+bD
+bD
+bD
+bD
+bD
+bD
+bD
+bD
+bD
+dM
+ad
+bD
+bD
+bD
+bD
+aa
+aa
+aa
+aa
+aa
+"}
+(18,1,3) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+dE
+bD
+dC
+ad
+bD
+aJ
+ad
+ad
+cS
+ad
+ad
+dQ
+bD
+dG
+ad
+ad
+dP
+bD
+bX
+aa
+aa
+aa
+aa
+aa
+"}
+(19,1,3) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+dE
+bD
+dS
+ad
+bD
+ad
+ad
+ad
+cS
+ad
+ad
+ad
+bD
+dR
+cx
+cS
+ad
+bD
+bX
+aa
+aa
+aa
+aa
+aa
+"}
+(20,1,3) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+dE
+bD
+cS
+ad
+bD
+aV
+ad
+bD
+bD
+bD
+aV
+cS
+bD
+bD
+bD
+bD
+bE
+bD
+bX
+aa
+aa
+aa
+aa
+aa
+"}
+(21,1,3) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+dE
+bD
+dT
+ad
+cS
+ad
+ad
+ad
+dC
+bD
+ad
+ad
+dA
+ad
+ad
+ad
+ad
+bD
+bX
+aa
+aa
+aa
+aa
+aa
+"}
+(22,1,3) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+bD
+bD
+cR
+cS
+ad
+ad
+dG
+ad
+dA
+bD
+cR
+ad
+ad
+ad
+dA
+ad
+cC
+bD
+bD
+aa
+aa
+aa
+aa
+aa
+"}
+(23,1,3) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+bD
+bD
+bD
+bD
+bD
+bD
+bD
+bD
+bD
+bD
+bD
+bD
+bD
+bD
+bD
+bD
+bD
+bD
+bD
+aa
+aa
+aa
+aa
+aa
+"}
+(24,1,3) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+bD
+bD
+bD
+dU
+dU
+dU
+dU
+dU
+dU
+dU
+dU
+dU
+dU
+dU
+dU
+dU
+bD
+bD
+bD
+aa
+aa
+aa
+aa
+aa
+"}
+(25,1,3) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(26,1,3) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(27,1,3) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(28,1,3) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(29,1,3) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}

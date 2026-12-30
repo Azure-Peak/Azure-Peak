@@ -12,7 +12,7 @@
 
 	STACON = 16
 	STASTR = 16
-	STASPD = 3
+	STASPD = 5
 	STAWIL = 15
 
 	dodgetime = 15

@@ -5,6 +5,7 @@
 	icon = 'icons/roguetown/mob/monster/trolls/troll_cave.dmi'
 	health = CAVETROLL_HEALTH
 	maxHealth = CAVETROLL_HEALTH
+	regen_rate = 0.01
 	ai_controller = /datum/ai_controller/troll_cave
 	move_base_delay = MOVEMENT_DELAY_SPD_17
 	head_butcher = /obj/item/natural/head/troll/cave

@@ -165,6 +165,26 @@ GLOBAL_LIST_INIT(livestock_profiles, init_subtypes_w_path_keys(/datum/livestock_
 		/obj/item/reagent_containers/food/snacks/fat = SAIGA_FATTENED_BONUS_FAT,
 	)
 
+/datum/livestock_profile/camel
+	manure_type = /obj/item/natural/poo/horse
+	max_food_unit = CAMEL_MAX_FOOD_UNIT
+	max_herd_size = CAMEL_MAX_HERD_SIZE
+	specialist_trait = TRAIT_STUDMASTER
+	export_price = CAMEL_EXPORT_PRICE
+	herd_rideable = TRUE
+	grazes = TRUE
+	female_default_task = /datum/livestock_task/fatten
+	male_default_task = /datum/livestock_task/fatten
+	tasks = list(
+		/datum/livestock_task/grow = list(CAMEL_GROW_FOOD, CAMEL_GROW_TIME),
+		/datum/livestock_task/reproduce = list(CAMEL_REPRODUCE_FOOD, CAMEL_REPRODUCE_TIME),
+		/datum/livestock_task/fatten = list(CAMEL_FATTEN_FOOD, CAMEL_FATTEN_TIME),
+	)
+	fattened_butcher_bonus = list(
+		/obj/item/reagent_containers/food/snacks/rogue/meat/steak = CAMEL_FATTENED_BONUS_STEAK,
+		/obj/item/reagent_containers/food/snacks/fat = CAMEL_FATTENED_BONUS_FAT,
+	)
+
 /datum/livestock_profile/fogbeast
 	manure_type = /obj/item/natural/poo/horse
 	max_food_unit = FOGBEAST_MAX_FOOD_UNIT

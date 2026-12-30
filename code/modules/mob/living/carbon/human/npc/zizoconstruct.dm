@@ -1,9 +1,11 @@
 /mob/living/carbon/human/species/construct/metal/zizoconstruct
+	MAP_LABEL("ZIZO - CONSTR")
 
 	race = /datum/species/construct/metal
 	name_override = "Bronze Construct"
 	desc = "A bio-mechanical construct given life by dubious magics. This one is made almost entirely of bronze. It seems poorly made."
 	faction = list(FACTION_DUNDEAD)
+	threat_point = THREAT_ELITE
 	var/zc_outfit = /datum/outfit/job/roguetown/human/species/construct/metal/zizoconstruct
 	ambushable = FALSE
 	ai_controller = /datum/ai_controller/human_npc

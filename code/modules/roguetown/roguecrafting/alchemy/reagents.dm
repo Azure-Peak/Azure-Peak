@@ -850,6 +850,7 @@ If you want to expand on poisons theres tons of fun effects TG chemistry has tha
 		M.adjustOrganLoss(ORGAN_SLOT_EYES, -1.75 * REAGENTS_EFFECT_MULTIPLIER)
 	if(!HAS_TRAIT(M,TRAIT_INFINITE_STAMINA))
 		M.energy_add(10)
+	..()
 
 #undef TRAIT_SOURCE_POTION
 #undef REPAIR_ELIXIR_STRENGTH

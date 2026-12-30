@@ -1,6 +1,6 @@
 /datum/action/cooldown/spell/telegraphed_strike/mob_ability/ground/hurled_rock/stone_throw
 	name = "Stone Throw"
-	desc = "Rips a stone from the earth and hurls it at a distant foe."
+	desc = "Rips a stone from the earth and hurls it at a distant foe. It shatters where it lands, throwing fragments outward."
 	button_icon_state = "stone_throw"
 	cooldown_time = 20 SECONDS
 	npc_min_range = 2
@@ -10,16 +10,17 @@
 	required_zones = list(BODY_ZONE_L_ARM, BODY_ZONE_R_ARM)
 
 	windup_time = TELEGRAPH_AREA_DENIAL
-	telegraph_sound = list('sound/items/dig_shovel.ogg')
+	telegraph_sound = list('sound/foley/smash_rock.ogg')
 	recovery_time = 5 SECONDS
 	recovery_slowdown = CHARGING_SLOWDOWN_MEDIUM
 	recovery_status = /datum/status_effect/debuff/vulnerable
 
 	blast_radius = 1
 	damage = 40
-	strike_sound = 'sound/combat/shieldraise.ogg'
+	strike_sound = list('sound/combat/wooshes/blunt/wooshhuge (1).ogg','sound/combat/wooshes/blunt/wooshhuge (2).ogg','sound/combat/wooshes/blunt/wooshhuge (3).ogg')
 	hit_sound = list('sound/combat/hits/smashlimb (1).ogg','sound/combat/hits/smashlimb (2).ogg','sound/combat/hits/smashlimb (3).ogg')
-	impact_sound = list('sound/foley/smash_rock.ogg')
+	impact_sound = list('sound/combat/ground_smash1.ogg','sound/combat/ground_smash2.ogg','sound/combat/ground_smash3.ogg')
+	fragment_count = 8
 	rock_type = /obj/effect/temp_visual/stone_throw
 
 /obj/effect/temp_visual/stone_throw

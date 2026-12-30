@@ -13,6 +13,7 @@
 	. = ..()
 	if(!istype(src, /obj/structure/roguemachine/headeater/treasureseeker))
 		. += span_info("Left-click to deposit a head into the machine. Right-click to deposit all heads in front of the machine.")
+		. += span_info("The garrison and the retinue can turn in a smuggling order while carrying its drugs, for [ILLEGAL_DRUG_SEIZURE_RATE * 100]% of its pay.")
 
 /obj/structure/roguemachine/headeater/examine()
 	. = ..()
@@ -21,11 +22,18 @@
 
 /obj/structure/roguemachine/headeater/attackby(obj/item/H, mob/user, params)
 	. = ..()
-	if(!istype(H, /obj/item/natural/head) && !istype(H, /obj/item/bodypart/head) && !istype(H, /obj/item/doppel_heart))
+	var/obj/item/smuggling_order/paper = H
+	if(!istype(paper) && !istype(H, /obj/item/natural/head) && !istype(H, /obj/item/bodypart/head) && !istype(H, /obj/item/doppel_heart))
 		to_chat(user, span_danger("It seems uninterested in [H]."))
 		return
 	if(!SStreasury.has_account(user))
-		to_chat(user, span_warning("[src] refuses the head. You need a Meister account to collect the Crown's bounties."))
+		to_chat(user, span_warning("[src] refuses [H]. You need a Meister account to collect the Crown's bounties."))
+		return
+	if(istype(paper))
+		if(!(user.job in GLOB.garrison_positions) && !(user.job in GLOB.retinue_positions))
+			to_chat(user, span_warning("Only the garrison and the retinue can turn in a smuggling order."))
+			return
+		paper.order?.seize(user, src)
 		return
 	eathead(H, user)
 

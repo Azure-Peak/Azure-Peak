@@ -6,6 +6,9 @@
 #define RURAL_SUBSIDY_FLOOR 100
 #define RURAL_SUBSIDY_REFERENCE_PRODUCERS 6
 #define TREASURY_TICK_AMOUNT 6 MINUTES
+#define KEEP_VAULT_ARTIFACT_PAY 12
+#define KEEP_VAULT_ARTIFACT_BONUS 250
+#define KEEP_VAULT_ARTIFACT_THREAT_BANDS 1
 
 #define HERMES_FREE_COOLDOWN (5 MINUTES)
 /// Stamped on player letters as the seal flag. Letters stamped with it do not show a sender.

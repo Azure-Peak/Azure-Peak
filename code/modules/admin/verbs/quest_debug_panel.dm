@@ -87,7 +87,10 @@ GLOBAL_LIST_INIT(quest_debug_unissuable_types, list(
 		timer_label = "Awaiting arrival"
 	if(istype(Q, /datum/quest/kill/blockade_defense))
 		var/datum/quest/kill/blockade_defense/BQ = Q
-		if(BQ.intermission_timer_id)
+		if(BQ.final_offer_timer_id)
+			timer_label = "Final wave offer"
+			timer_id = BQ.final_offer_timer_id
+		else if(BQ.intermission_timer_id)
 			timer_label = "Intermission before wave [BQ.current_wave + 1]"
 			timer_id = BQ.intermission_timer_id
 		else if(BQ.wave_timer_id)
@@ -184,6 +187,9 @@ GLOBAL_LIST_INIT(quest_debug_unissuable_types, list(
 		return "admin forced arrival"
 	if(istype(Q, /datum/quest/kill/blockade_defense))
 		var/datum/quest/kill/blockade_defense/BQ = Q
+		if(BQ.final_offer_timer_id)
+			BQ.end_final_wave(FALSE)
+			return "admin ended the final wave offer"
 		if(BQ.intermission_timer_id)
 			var/next_wave = BQ.current_wave + 1
 			BQ.clear_wave_timers()
