@@ -275,6 +275,10 @@
 			"r_hand" = /obj/item/rogueweapon/mace/goden,
 			"backr" = /obj/item/rogueweapon/scabbard/gwstrap,
 		),
+		"Flail" = list(
+			"skills" = list(/datum/skill/combat/whipsflails = SKILL_LEVEL_JOURNEYMAN),
+			"r_hand" = /obj/item/rogueweapon/flail,
+		),
 		"Iron Axe" = list(
 			"skills" = list(/datum/skill/combat/axes = SKILL_LEVEL_JOURNEYMAN),
 			"r_hand" = /obj/item/rogueweapon/stoneaxe/woodcut,

@@ -2823,6 +2823,7 @@
 #include "code\modules\mob\living\carbon\human\npc\loadout\loadout_outfit.dm"
 #include "code\modules\mob\living\carbon\human\npc\loadout\loadout_statpack.dm"
 #include "code\modules\mob\living\carbon\human\npc\loadout\loadout_warband.dm"
+#include "code\modules\mob\living\carbon\human\npc\loadout\name_culture.dm"
 #include "code\modules\mob\living\carbon\human\npc\loadout\bodies\body_dwarf.dm"
 #include "code\modules\mob\living\carbon\human\npc\loadout\bodies\body_elf.dm"
 #include "code\modules\mob\living\carbon\human\npc\loadout\bodies\body_human.dm"

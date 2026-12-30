@@ -3,7 +3,7 @@
 	name = "Bind Weapon"
 	desc = "Bind your held weapon as an arcyne conduit. Successful strikes with bound weapons build arcyne momentum, fueling your abilities. \
 		It can also be recalled to your hand from anywhere with Recall Weapon. \
-		The weapon must match your chant - Blade requires a sword or dagger, Phalangite a polearm, Macebearer a mace or warhammer. \
+		The weapon must match your chant - Blade requires a sword or dagger, Phalangite a polearm, Macebearer a mace, warhammer, flail or axe. \
 		You can rebind to restore a lost Arcyne Momentum status, or bind a new weapon if your old one was destroyed. \
 		Cast with empty hands to unbind your current weapon."
 	button_icon = 'icons/mob/actions/classuniquespells/spellblade.dmi'
@@ -89,6 +89,8 @@
 		if("phalangite")
 			valid_skills = list(/datum/skill/combat/polearms)
 		if("macebearer")
+			if(istype(weapon, /obj/item/rogueweapon/flail))
+				return TRUE
 			valid_skills = list(/datum/skill/combat/maces, /datum/skill/combat/axes)
 	return valid_skills && (weapon.associated_skill in valid_skills)
 
