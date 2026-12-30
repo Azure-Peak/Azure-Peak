@@ -5,7 +5,7 @@
 	This robe is commonly worn by abyssorites that follow the path of the dream painter. \
 	Said to have been dyed with paints from his dream in a pattern that resembles rainfall."
 	body_parts_covered = CHEST|GROIN|ARMS|LEGS|VITALS
-	icon_state = "rain"
+	icon_state = "raincloak"
 	slot_flags = ITEM_SLOT_ARMOR|ITEM_SLOT_SHIRT|ITEM_SLOT_CLOAK
 	boobed = TRUE
 	color = null
@@ -20,7 +20,7 @@
 	This robe is commonly worn by abyssorites that follow the path of the dream painter. \
 	Said to have been dyed with paints from his dream in a pattern that resembles the waves of the great blue."
 	body_parts_covered = CHEST|GROIN|ARMS|LEGS|VITALS
-	icon_state = "sea"
+	icon_state = "seacloak"
 	boobed = TRUE
 	color = null
 	r_sleeve_status = SLEEVE_NORMAL

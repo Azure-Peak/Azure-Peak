@@ -290,8 +290,8 @@
 	desc = "A robe of basic cloth, it's chest bared open to expose what lay underneath."
 	icon_state = "openrobe"
 	item_state = "openrobe"
-	icon = 'icons/roguetown/clothing/object/armor.dmi'
-	mob_overlay_icon = 'icons/roguetown/clothing/onmob/armor.dmi'
+	icon = 'icons/roguetown/clothing/object/overwear.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/onmob/overwear.dmi'
 	color = CLOTHING_WHITE
 
 // Robes, Church.
@@ -329,8 +329,6 @@
 	desc = "Just as Her radiance rises upon each morning, so too will order reign across the kingdoms."
 	body_parts_covered = CHEST|GROIN|LEGS|VITALS
 	icon_state = "astratarobe"
-	icon = 'icons/roguetown/clothing/object/armor.dmi'
-	mob_overlay_icon = 'icons/roguetown/clothing/onmob/armor.dmi'
 	sleeved = null
 	boobed = TRUE
 	color = null
@@ -343,8 +341,6 @@
 	desc = "Undivided, we stand - a Pantheon of Ten, shepherding Psydonia's flock towards providence."
 	body_parts_covered = CHEST|GROIN|LEGS|VITALS
 	icon_state = "undividedrobe"
-	icon = 'icons/roguetown/clothing/object/armor.dmi'
-	mob_overlay_icon = 'icons/roguetown/clothing/onmob/armor.dmi'
 	sleeved = null
 	boobed = TRUE
 	color = null
@@ -535,8 +531,6 @@
 	body_parts_covered = CHEST|GROIN|ARMS|VITALS
 	max_integrity = ARMOR_INT_CHEST_LIGHT_BASE
 	armor = ARMOR_PADDED_BAD
-	icon = 'icons/roguetown/clothing/object/shirts.dmi'
-	mob_overlay_icon = 'icons/roguetown/clothing/onmob/shirts.dmi'
 	break_sound = 'sound/foley/cloth_rip.ogg'
 	drop_sound = 'sound/foley/dropsound/cloth_drop.ogg'
 	material_category = ARMOR_MAT_LEATHER //So it doesn't make plate armor noises taking damage

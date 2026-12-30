@@ -72,9 +72,9 @@
 /obj/item/clothing/suit/roguetown/shirt/courtphysician/female
 	name = "sanguine blouse"
 	desc = "A silk blouse, elegant, but it does you no good in surgery."
-	icon = 'icons/roguetown/clothing/object/overwear.dmi'
-	mob_overlay_icon = 'icons/roguetown/clothing/onmob/overwear.dmi'
-	sleeved = 'icons/roguetown/clothing/onmob/sleeves/sleeves_overwear.dmi'
+	icon = 'icons/roguetown/clothing/object/shirts.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/onmob/shirts.dmi'
+	sleeved = 'icons/roguetown/clothing/onmob/sleeves/sleeves_shirts.dmi'
 	boobed = FALSE
 	icon_state = "docblouse"
 	item_state = "docblouse"
