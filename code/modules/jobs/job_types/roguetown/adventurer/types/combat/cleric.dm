@@ -755,8 +755,6 @@
 			armor = /obj/item/clothing/suit/roguetown/shirt/robe //placeholder, anyone who doesn't have cool patron drip sprites just gets generic robes
 			head = /obj/item/clothing/head/roguetown/roguehood
 			shirt = /obj/item/clothing/suit/roguetown/armor/vestments_padded
-	var/datum/devotion/C = new /datum/devotion(H, H.patron)
-	C.grant_miracles(H, cleric_tier = CLERIC_T3, passive_gain = CLERIC_REGEN_MINOR, devotion_limit = CLERIC_REQ_3)	//Minor regen, capped to T3, parity with other Holy and/or Arcyne caster - no others spend 15 minutes idling only to unlock their entire potencial.
 	if(H.mind)
 		var/weapons = list("Woodstaff", "Quarterstaff")
 		if(HAS_TRAIT(H, TRAIT_INK_AFFINITY)) // only painter-path abyssorites get this on missionary
@@ -786,3 +784,5 @@
 		H.grant_language (/datum/language/beast)
 
 	beltr = /obj/item/flashlight/flare/torch/lantern //post-belt application we put this onto your hip
+	var/datum/devotion/C = new /datum/devotion(H, H.patron)
+	C.grant_miracles(H, cleric_tier = CLERIC_T3, passive_gain = CLERIC_REGEN_MINOR, devotion_limit = CLERIC_REQ_3) // milorde, for future reference, please make sure all miracle casters get their miracles AFTER class bonuses, thank u <3
