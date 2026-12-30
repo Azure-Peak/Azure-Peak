@@ -30,7 +30,7 @@ export const Castifico = () => {
   const canActivate = !!data.can_activate;
 
   return (
-    <Window title="CASTIFICO" width={530} height={525}>
+    <Window title="CASTIFICO" width={530} height={530} theme="parchment">
       <Window.Content fitted>
         <div
           style={{
