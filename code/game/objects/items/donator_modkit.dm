@@ -944,22 +944,22 @@
 		/obj/item/rogueweapon/sword/long/etruscan)
 	result_item = /obj/item/rogueweapon/example/koruu_longsword
 
-/obj/item/enchantingkit/weapon/koruu_etrusca
+/obj/item/enchantingkit/weapon/pneumothorax_etrusc
 	name = "'Colada' morphing elixir"
 	target_items = list(
 		/obj/item/rogueweapon/sword/long,
 		/obj/item/rogueweapon/sword/long/dec,
 		/obj/item/rogueweapon/sword/long/etruscan)
-	result_item = /obj/item/rogueweapon/example/koruu_etrusca
+	result_item = /obj/item/rogueweapon/example/pneumothorax_etrusc
 
-/obj/item/enchantingkit/weapon/koruu_judgement
+/obj/item/enchantingkit/weapon/pneumothorax_judgement
 	name = "'A Durthurian Tale' morphing elixir"
 	target_items = list(
 		/obj/item/rogueweapon/sword/long,
 		/obj/item/rogueweapon/sword/long/dec,
 		/obj/item/rogueweapon/sword/long/etruscan,
 		/obj/item/rogueweapon/sword/long/judgement)
-	result_item = /obj/item/rogueweapon/example/koruu_judgement
+	result_item = /obj/item/rogueweapon/example/pneumothorax_judgement
 
 /obj/item/enchantingkit/bloakplate
 	name = "'Woad-Blessed Cuirass' morphing elixir"
