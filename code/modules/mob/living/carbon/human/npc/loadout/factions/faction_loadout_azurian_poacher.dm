@@ -17,6 +17,7 @@
 
 /datum/npc_archetype/azurian_poacher/trapper
 	name = "Azurian Poacher Trapper"
+	ai_controller = /datum/ai_controller/human_npc/bomber
 	loadouts = list(
 		/datum/npc_loadout/armor/light/azurian_poacher,
 		/datum/npc_loadout/weapon/azurian_poacher_trapper,
@@ -58,6 +59,7 @@
 //** WEAPONS **//
 
 /datum/npc_loadout/weapon/azurian_poacher_trapper
+	beltl = /obj/item/net
 	weapons = list(
 		list(/obj/item/rogueweapon/stoneaxe/woodcut),
 		list(/obj/item/rogueweapon/mace/cudgel),

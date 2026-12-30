@@ -1,7 +1,7 @@
 /mob/living/carbon/human/species/human/northern/azurian_poacher
 	MAP_LABEL("POACHER - TRAP")
 	npc_archetype = /datum/npc_archetype/azurian_poacher/trapper
-	ai_controller = /datum/ai_controller/human_npc
+	ai_controller = /datum/ai_controller/human_npc/bomber
 	faction = list(FACTION_BANDITS, FACTION_WOLFS)
 	threat_point = THREAT_HIGH
 	ambushable = FALSE

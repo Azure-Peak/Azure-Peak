@@ -107,6 +107,10 @@
 		_rearm(controller, pawn)
 	else if(!held_weapon && ai_npc_draws_unarmed_weapons(pawn))
 		_draw_stowed(pawn, skill = /datum/skill/combat/unarmed)
+	else if(!controller.blackboard[BB_HELD_CONSUMABLE])
+		var/datum/component/ai_inventory_manager/inv = controller.get_inventory()
+		if(inv?.reclaim_offhand())
+			npc_spend_input(pawn)
 
 	if(!td.can_attack(pawn, target))
 		AI_THINK(pawn, "ATTACK: can't attack [target] - td rejected")

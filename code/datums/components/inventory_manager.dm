@@ -12,6 +12,7 @@
 	var/obj/item/cached_inactive_hand
 	var/obj/item/cached_active_hand
 	var/cached_active_index
+	var/obj/item/unclaimed_offhand
 
 /datum/component/ai_inventory_manager/Initialize(mapload)
 	if(!iscarbon(parent))
@@ -38,6 +39,7 @@
 			UnregisterSignal(it, COMSIG_PARENT_QDELETING)
 	container_refs = null
 	inventory_map = null
+	unclaimed_offhand = null
 	return ..()
 
 /datum/component/ai_inventory_manager/proc/_build_slot_flag_list()
@@ -183,6 +185,19 @@
 		return null
 	return cat[1]
 
+/datum/component/ai_inventory_manager/proc/get_throwable(mob/living/target, dist)
+	RETURN_TYPE(/obj/item)
+	var/obj/item/choice
+	for(var/obj/item/candidate as anything in inventory_map[AI_ITEM_THROWING])
+		if(!ai_worth_throwing(candidate, target))
+			continue
+		if(!isnull(dist) && (dist < ai_min_throw_dist(candidate) || dist > ai_max_throw_dist(candidate)))
+			continue
+		if(istype(candidate, /obj/item/net))
+			return candidate
+		choice ||= candidate
+	return choice
+
 /datum/component/ai_inventory_manager/proc/get_item_slot(obj/item/it, category)
 	return inventory_map[category]?[it]
 
@@ -227,7 +242,9 @@
 		return FALSE
 	var/obj/item/container = container_refs[slot_flag]
 	if(!container)
-		return FALSE
+		if(it.loc != H || !H.dropItemToGround(it, silent = TRUE))
+			return FALSE
+		return H.put_in_active_hand(it)
 	var/datum/component/storage/STR = container.GetComponent(/datum/component/storage)
 	if(STR)
 		STR.remove_from_storage(it, H)
@@ -261,6 +278,25 @@
 
 	_reclaim_hand_item(want_active, TRUE)
 	_reclaim_hand_item(want_inactive, FALSE)
+	if(!QDELETED(want_inactive) && want_inactive.loc == H && !(want_inactive in H.held_items))
+		unclaimed_offhand = want_inactive
+
+/datum/component/ai_inventory_manager/proc/reclaim_offhand()
+	if(!unclaimed_offhand)
+		return FALSE
+	var/mob/living/carbon/human/H = parent
+	if(QDELETED(unclaimed_offhand) || unclaimed_offhand.loc != H || (unclaimed_offhand in H.held_items))
+		unclaimed_offhand = null
+		return FALSE
+	if(npc_click_locked(H) || H.get_inactive_held_item())
+		return FALSE
+	var/obj/item/active = H.get_active_held_item()
+	if(active?.wielded)
+		active.ungrip(H)
+	if(!_draw_into_hand(H, unclaimed_offhand, FALSE))
+		return FALSE
+	unclaimed_offhand = null
+	return TRUE
 
 /datum/component/ai_inventory_manager/proc/_reclaim_hand_item(obj/item/it, active)
 	var/mob/living/carbon/human/H = parent
@@ -289,6 +325,9 @@
 		return FALSE
 	var/slot_flag = find_space_for(it)
 	if(!slot_flag)
+		for(var/slot in list(SLOT_BACK_R, SLOT_BACK_L, SLOT_BELT_R, SLOT_BELT_L))
+			if(!H.get_item_by_slot(slot) && H.equip_to_slot_if_possible(it, slot, disable_warning = TRUE, bypass_equip_delay_self = TRUE))
+				return TRUE
 		return FALSE
 	var/obj/item/container = container_refs[slot_flag]
 	var/datum/component/storage/STR = container.GetComponent(/datum/component/storage)

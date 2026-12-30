@@ -488,8 +488,8 @@
 	abstract_type = /datum/npc_loadout/armor/thespian
 	shoes = /obj/item/clothing/shoes/roguetown/boots/armor/bronze
 	beltl = /obj/item/net
-	beltr = /obj/item/flashlight/flare/torch/lantern/prelit
-	backr = /obj/item/quiver/javelin/bronze
+	beltr = /obj/item/quiver/javelin/bronze
+	backpack_contents = list(/obj/item/flashlight/flare/torch/lantern)
 
 /datum/npc_loadout/armor/thespian/thespian
 	head = /obj/item/clothing/head/roguetown/headband/red
