@@ -120,6 +120,9 @@
 /obj/item/clothing/head/roguetown/roguehood/shalal/purple
 	color = CLOTHING_PURPLE
 
+/obj/item/clothing/head/roguetown/roguehood/shalal/magenta
+	color = CLOTHING_MAGENTA
+
 /obj/item/clothing/head/roguetown/roguehood/shalal/hijab
 	name = "hijab"
 	desc = "Flowing like blood from a wound, this tithe of cloth-and-silk spills out to the shoulders. It carries the telltale mark of Naledian stitcheries."
@@ -537,6 +540,9 @@
 
 /obj/item/clothing/head/roguetown/roguehood/studded/purple
 	color = CLOTHING_PURPLE
+
+/obj/item/clothing/head/roguetown/roguehood/studded/magenta
+	color = CLOTHING_MAGENTA
 
 /obj/item/clothing/head/roguetown/roguehood/studded/retinue //For skirmisher
 	desc = "A padded hood splinted across creating a cocoon for whoever wears it - won't protect your face however. This one bears the heraldry of the local lord."

@@ -42,6 +42,7 @@ GLOBAL_LIST_INIT(gm_category_rules, list(
 
 	/mob/living/carbon/human/species/human/northern/mad_touched_treasure_hunter = FACTION_MADMEN,
 	/mob/living/carbon/human/species/human/northern/deranged_knight = FACTION_MADMEN,
+	/mob/living/carbon/human/species/human/northern/baothan = FACTION_MADMEN,
 	/mob/living/carbon/human/species/human/northern/heretical_fiend_no_gear = FACTION_HERETICAL_FIEND,
 
 	/mob/living/carbon/human/species/elf/dark/drowraider = FACTION_DROW,

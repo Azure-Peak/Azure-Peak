@@ -739,6 +739,35 @@
 		/obj/item/rogueweapon/mace/cudgel/flanged/artifact = 1,
 	)
 
+/datum/dungeon_faction/baothans
+	name = "Baothan cultists"
+	faction_id = QUEST_FACTION_BAOTHAN_CULT
+	boss_types = list(
+		/mob/living/carbon/human/species/human/northern/deranged_knight/baotha = 1,
+	)
+	boss_guard_types = list(
+		/mob/living/carbon/human/species/human/northern/baothan/knifeman = 1,
+		/mob/living/carbon/human/species/human/northern/baothan/spearman = 1,
+	)
+	mook_types = list(
+		/mob/living/carbon/human/species/human/northern/baothan = 1,
+	)
+	guard_types = list(
+		/mob/living/carbon/human/species/human/northern/baothan = 2,
+		/mob/living/carbon/human/species/human/northern/baothan/knifeman = 4,
+		/mob/living/carbon/human/species/human/northern/baothan/spearman = 3,
+	)
+	elite_types = list(
+		/mob/living/carbon/human/species/human/northern/baothan/elite = 2,
+		/mob/living/carbon/human/species/human/northern/baothan/heretic = 1,
+	)
+	completion_pool = list(
+		/obj/item/rogueweapon/spear/artifact = 1,
+		/obj/item/rogueweapon/spear/partizan/artifact = 1,
+		/obj/item/rogueweapon/huntingknife/idagger/steel/parrying/artifact = 1,
+		/obj/item/clothing/mask/cigarette/rollie/zigar/artifact = 1,
+	)
+
 /datum/dungeon_faction/highwaymen
 	name = "highwaymen"
 	faction_id = QUEST_FACTION_HIGHWAYMAN

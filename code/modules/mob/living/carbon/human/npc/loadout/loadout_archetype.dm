@@ -78,6 +78,7 @@ GLOBAL_LIST_INIT(npc_custom_fit_valuables, list(
 	var/outfit_type = /datum/outfit/npc
 	var/custom_fit_kit = FALSE
 	var/carries_pouch = FALSE
+	var/combat_drug
 	var/list/loadouts
 	var/list/variants
 	var/ai_controller
@@ -127,6 +128,7 @@ GLOBAL_LIST_INIT(npc_custom_fit_valuables, list(
 	var/datum/outfit/npc/outfit = build_outfit()
 	H.equipOutfit(outfit)
 	give_custom_fit_pouch(H)
+	give_combat_drug(H)
 	weaken_chest_armor(H)
 	if(loadouts_grant_magic(outfit.loadouts))
 		apply_skill_group(H, GLOB.npc_magic_skills, magic)
@@ -154,6 +156,24 @@ GLOBAL_LIST_INIT(npc_custom_fit_valuables, list(
 		if(!SEND_SIGNAL(pouch, COMSIG_TRY_STORAGE_INSERT, valuable, null, TRUE, TRUE))
 			qdel(valuable)
 	H.equip_in_one_of_slots(pouch, list("beltl" = SLOT_BELT_L, "beltr" = SLOT_BELT_R, "cloak" = SLOT_CLOAK, "neck" = SLOT_NECK))
+
+/datum/npc_archetype/proc/give_combat_drug(mob/living/carbon/human/H)
+	if(!combat_drug || !H.belt)
+		return
+	var/obj/item/drug = new combat_drug(H.loc)
+	if(!SEND_SIGNAL(H.belt, COMSIG_TRY_STORAGE_INSERT, drug, null, TRUE, TRUE))
+		qdel(drug)
+		return
+	H.RegisterSignal(H, COMSIG_AI_BLACKBOARD_KEY_SET(BB_BASIC_MOB_CURRENT_TARGET), TYPE_PROC_REF(/mob/living/carbon/human, take_combat_drug))
+
+/mob/living/carbon/human/proc/take_combat_drug()
+	SIGNAL_HANDLER
+	UnregisterSignal(src, COMSIG_AI_BLACKBOARD_KEY_SET(BB_BASIC_MOB_CURRENT_TARGET))
+	if(!belt)
+		return
+	var/obj/item/reagent_containers/powder/drug = locate() in belt
+	if(drug)
+		INVOKE_ASYNC(drug, TYPE_PROC_REF(/obj/item/reagent_containers/powder, npc_sniff), src)
 
 /datum/npc_archetype/proc/weaken_chest_armor(mob/living/carbon/human/H)
 	if(chest_armor_integrity_mult >= 1 || max(threat_point, H.threat_point) >= THREAT_DEADLY || HAS_TRAIT(H, TRAIT_NPC_STEEL_KIT))

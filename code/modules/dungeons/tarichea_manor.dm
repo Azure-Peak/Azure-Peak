@@ -19,7 +19,7 @@
 	occupying_factions = list(
 		/datum/dungeon_faction/tarichea_manor/deadites = 40,
 		/datum/dungeon_faction/drow = 20,
-		/datum/dungeon_faction/rogue_mages = 20,
+		/datum/dungeon_faction/baothans = 20,
 		/datum/dungeon_faction/madmen = 20,
 	)
 

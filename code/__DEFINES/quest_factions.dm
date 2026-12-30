@@ -32,6 +32,7 @@
 #define QUEST_FACTION_FAE "fae"
 #define QUEST_FACTION_ZIZITE_CULT "zizite_cult"
 #define QUEST_FACTION_GRAGGARITE_CULT "graggarite_cult"
+#define QUEST_FACTION_BAOTHAN_CULT "baothan_cult"
 #define QUEST_FACTION_DOPPELGANGER "doppelganger"
 #define QUEST_FACTION_GNOLL "gnoll"
 #define QUEST_FACTION_DRAKKYN "drakkyn"

@@ -149,6 +149,7 @@ SUBSYSTEM_DEF(regionthreat)
 			),
 			_ambush_faction_weights = list(
 				QUEST_FACTION_EARTH_ELEMENTAL = 10,
+				QUEST_FACTION_BAOTHAN_CULT = 5,
 			),
 			_notorious_faction_weights = list(
 				QUEST_FACTION_DOPPELGANGER = 20,

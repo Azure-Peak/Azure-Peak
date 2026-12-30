@@ -1171,6 +1171,9 @@
 /obj/item/clothing/cloak/raincloak/purple
 	color = CLOTHING_PURPLE
 
+/obj/item/clothing/cloak/raincloak/magenta
+	color = CLOTHING_MAGENTA
+
 /obj/item/clothing/cloak/raincloak/white
 	color = CLOTHING_WHITE
 
@@ -1234,6 +1237,9 @@
 
 /obj/item/clothing/cloak/cape/purple
 	color = CLOTHING_PURPLE
+
+/obj/item/clothing/cloak/cape/magenta
+	color = CLOTHING_MAGENTA
 
 /obj/item/clothing/cloak/cape/knight
 	color = CLOTHING_WHITE
