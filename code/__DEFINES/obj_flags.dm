@@ -34,6 +34,7 @@
 #define HAG_ITEM				(1<<11) // Wyrd hag items, they self repair when on grass tiles!
 #define FLOATING_ITEM			(1<<12) // Prevents falling through z-levels. Applied temporarily to items being retrieved from storage.
 #define INHANDS_INVISIBLE		(1<<13) // Whether we see this item when it's held in our hands on examine.
+#define NO_RESKIN				(1<<14) // Prevent reskins from donator kits, or other such objects.
 
 // Flags for the clothing_flags var on /obj/item/clothing
 
