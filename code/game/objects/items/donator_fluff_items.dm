@@ -4781,11 +4781,11 @@
 	caparison_state = "decsaigacaparison"
 	female_caparison_state = "decsaigacaparison-f"
 
-/obj/item/caparison/flybrokenwings_armor
+/obj/item/clothing/barding/chain/flybrokenwings_armor
 	name = "decorated plate barding"
 	desc = "Alloyed plates, trimmed in gold and layered atop silk for the comfort of humenkind's second-best friend."
 	icon = 'icons/roguetown/clothing/special/donator.dmi'
-	caparison_icon = 'icons/roguetown/clothing/special/donator_caparisons.dmi'
+	barding_icon = 'icons/roguetown/clothing/special/donator_caparisons.dmi'
 	icon_state = "decsaigaarmor"
 	barding_state = "decsaigaarmor"
 	female_barding_state = "decsaigaarmor-f"

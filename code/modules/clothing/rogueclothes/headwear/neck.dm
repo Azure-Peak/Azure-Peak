@@ -583,8 +583,6 @@
 /obj/item/clothing/neck/roguetown/chaincoif/chainmantle/lamplighter
 	name = "lamplighter's collar"
 	desc = "A large neck covering made to protect the neck from splashing oil and jumping flames."
-	icon = 'icons/roguetown/clothing/special/lamplighter.dmi'
-	mob_overlay_icon = 'icons/roguetown/clothing/special/onmob/lamplighter.dmi'
 	icon_state = "lampneck"
 
 /obj/item/clothing/neck/roguetown/chaincoif/iron

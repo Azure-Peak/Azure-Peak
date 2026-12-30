@@ -319,8 +319,6 @@
 	color = null
 	icon_state = "wardenhood"
 	item_state = "wardenhood"
-	icon = 'icons/roguetown/clothing/special/warden.dmi'
-	mob_overlay_icon = 'icons/roguetown/clothing/special/onmob/warden.dmi'
 	body_parts_covered = NECK
 	adjustable = CAN_CADJUST
 	toggle_icon_state = TRUE

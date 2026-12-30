@@ -587,9 +587,6 @@
 	desc = "An elegant velvet skirt that does you no good when running to someone's aid."
 	icon_state = "docskirt"
 	item_state = "docskirt"
-	icon = 'icons/roguetown/clothing/special/courtphys.dmi'
-	sleeved = 'icons/roguetown/clothing/onmob/helpers/sleeves_courtphys.dmi'
-	mob_overlay_icon = 'icons/roguetown/clothing/special/onmob/courtphys.dmi'
 	detail_tag = "_detail"
 	detail_color = CLOTHING_RED
 	alternate_worn_layer = (SHIRT_LAYER)
