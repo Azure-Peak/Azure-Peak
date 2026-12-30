@@ -104,7 +104,7 @@
 	. += "or twist your gifts into curses against your enemies."
 	if(H && H.hag_tier)
 		. += "═══════════════════════════"
-		. += "Current Tier: " + H.hag_tier
+		. += "Current Tier: [H.hag_tier]"
 	. += "═══════════════════════════"
 	. += "<span class='notice'>Alt-click to reskin it.</span>"
 
