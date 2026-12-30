@@ -403,6 +403,7 @@ GLOBAL_LIST_EMPTY(fey_vessels)
 						list(/datum/skill/combat/knives, 2, 2)
 	)
 
+// in the future, we're going to want to *apply the virtue* instead of applying the straight TRAIT_KEENEARS so we can toggle them on/off
 /datum/virtue/utility/keenears
 	name = "Keen Ears"
 	desc = "Cowering from authorities, loved ones or by a generous gift of the gods, you've adapted a keen sense of hearing, and can identify the speakers even when they are out of sight, their whispers ringing louder."
@@ -411,6 +412,7 @@ GLOBAL_LIST_EMPTY(fey_vessels)
 	custom_text = "You can identify known people who speak even when they are out of sight. You can hear people speaking normally above and below you, regardless of obstacles in the way. You can hear whispers from one tile further."
 
 /datum/virtue/utility/keenears/apply_to_human(mob/living/carbon/human/recipient)
+	. = ..()
 	add_verb(recipient, /mob/living/carbon/human/proc/toggle_keenears)
 
 /datum/virtue/utility/tracker
