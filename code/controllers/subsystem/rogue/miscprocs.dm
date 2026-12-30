@@ -335,7 +335,7 @@ GLOBAL_LIST_EMPTY(miracle_tiers)
 		REMOVE_TRAIT(src, TRAIT_KEENEARS, TRAIT_VIRTUE)
 	else
 		ADD_TRAIT(src, TRAIT_KEENEARS, TRAIT_VIRTUE)
-	to_chat(src, "I [HAS_TRAIT(src, TRAIT_KEENEARS) ? "focus in on" : "tune out"] quiet noises.")
+	to_chat(src, span_info("I [HAS_TRAIT(src, TRAIT_KEENEARS) ? "focus in on" : "tune out"] quiet noises."))
 
 
 // Not actually a virtue, but kept in the category for convenience. Miner-role only. Component handles all of the messaging and logic, this is just a wrapper, basically.
