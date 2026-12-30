@@ -3,8 +3,22 @@
 	"map_path": "map_files/otherz",
 	"map_file": "wretch_coast.dmm",
 	"traits": [
-		{ "Name": "wretch_coast", "Up": true, "Wretch Coast": true },
-		{ "Up": true, "Down": true, "Wretch Coast": true },
-		{ "Down": true, "Wretch Coast": true }
+		{
+			"Name": "wretch_coast",
+			"Up": true,
+			"Dungeon Layouts": true,
+			"Wretch Coast": true
+		},
+		{
+			"Up": true,
+			"Down": true,
+			"Dungeon Layouts": true,
+			"Wretch Coast": true
+		},
+		{
+			"Down": true,
+			"Dungeon Layouts": true,
+			"Wretch Coast": true
+		}
 	]
 }

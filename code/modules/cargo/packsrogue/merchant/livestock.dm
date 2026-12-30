@@ -18,6 +18,19 @@
 					/mob/living/simple_animal/hostile/retaliate/rogue/saiga/tame,
 				)
 
+/datum/supply_pack/rogue/livestock/camel
+	name = "Camel Bull (Saddled)"
+	cost = 150
+	contains = list(
+					/mob/living/simple_animal/hostile/retaliate/rogue/camel/bull/tame/saddled,
+				)
+
+/datum/supply_pack/rogue/livestock/camel_cow
+	name = "Camel Cow"
+	cost = 120
+	contains = list(
+					/mob/living/simple_animal/hostile/retaliate/rogue/camel/tame,
+				)
 
 /datum/supply_pack/rogue/livestock/chicken
 	name = "Hen"

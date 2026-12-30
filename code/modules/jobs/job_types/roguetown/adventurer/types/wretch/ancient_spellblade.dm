@@ -176,6 +176,10 @@
 			"r_hand" = /obj/item/rogueweapon/mace/goden/steel/paalloy,
 			"backr" = /obj/item/rogueweapon/scabbard/gwstrap,
 		),
+		"Ancient Flail" = list(
+			"skills" = list(/datum/skill/combat/whipsflails = SKILL_LEVEL_EXPERT),
+			"beltr" = /obj/item/rogueweapon/flail/sflail/paflail,
+		),
 		"Ancient Alloy Axe" = list(
 			"skills" = list(/datum/skill/combat/axes = SKILL_LEVEL_EXPERT),
 			"beltr" = /obj/item/rogueweapon/stoneaxe/woodcut/steel/paaxe,

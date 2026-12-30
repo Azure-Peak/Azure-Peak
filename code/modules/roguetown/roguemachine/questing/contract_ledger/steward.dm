@@ -123,10 +123,10 @@
 	var/list/blockades = list()
 	for(var/datum/blockade/B as anything in GLOB.active_blockades)
 		var/datum/threat_region/TR = B.get_threat_region()
-		blockades[B.get_name()] = BLOCKADE_SCROLL_REWARD + (TR ? TR.blockade_travel_fee : 0)
+		blockades[B.get_name()] = TR ? TR.get_blockade_reward() : BLOCKADE_SCROLL_REWARD
 	var/list/hoards = list()
 	for(var/datum/threat_region/TR as anything in SSregionthreat.threat_regions)
-		hoards[TR.region_name] = BLOCKADE_SCROLL_REWARD + TR.blockade_travel_fee
+		hoards[TR.region_name] = TR.get_blockade_reward()
 	. = list()
 	.[QUEST_BLOCKADE_DEFENSE] = blockades
 	.[QUEST_HOARD_RECOVERY] = hoards

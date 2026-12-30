@@ -183,6 +183,7 @@
 //	climb_time *= 0.5 //it's faster to climb onto an open thing
 	dump_contents()
 	update_icon()
+	SEND_SIGNAL(src, COMSIG_CLOSET_OPENED, user)
 	return 1
 
 /obj/structure/closet/proc/insert(atom/movable/AM)

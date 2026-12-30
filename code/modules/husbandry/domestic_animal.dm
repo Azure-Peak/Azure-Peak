@@ -430,7 +430,8 @@ GLOBAL_VAR_INIT(branded_livestock_herds, 0)
 	foods = foods.Copy()
 	if(profile.grazes)
 		foods[/obj/structure/flora/roguegrass] = TRUE
-		foods[/obj/structure/haybale] = TRUE
+		for(var/bale_type in typesof(/obj/structure/haybale))
+			foods[bale_type] = TRUE
 	for(var/obj/item/natural/bundle/bundle_type as anything in subtypesof(/obj/item/natural/bundle))
 		if(foods[initial(bundle_type.stacktype)])
 			foods[bundle_type] = TRUE

@@ -472,7 +472,7 @@ SUBSYSTEM_DEF(questpool)
 	if(!Q)
 		return null
 	Q.blockade_ref = WEAKREF(B)
-	Q.base_reward = BLOCKADE_SCROLL_REWARD + TR.blockade_travel_fee
+	Q.base_reward = TR.get_blockade_reward()
 	Q.proclaimed = proclaimed && Q.proclamation_allowed
 	if(!place_quest(Q, TR))
 		return null
@@ -499,7 +499,7 @@ SUBSYSTEM_DEF(questpool)
 	if(!Q)
 		return null
 	Q.faction_id = fid
-	Q.base_reward = BLOCKADE_SCROLL_REWARD + TR.blockade_travel_fee
+	Q.base_reward = TR.get_blockade_reward()
 	Q.proclaimed = proclaimed && Q.proclamation_allowed
 	Q.required_fellowship_size = is_commission ? 0 : BLOCKADE_FELLOWSHIP_REQUIREMENT
 	Q.raised_by_fellowship = !is_commission
@@ -741,6 +741,9 @@ SUBSYSTEM_DEF(questpool)
 
 /datum/controller/subsystem/questpool/proc/lapse_unattended_scroll(datum/quest/Q)
 	if(QDELETED(Q))
+		return
+	if(Q.settled)
+		Q.force_complete()
 		return
 	var/label = Q.get_title() || Q.quest_type
 	if(Q.quest_receiver_reference)

@@ -86,7 +86,7 @@
 		/obj/item/ammo_casing/caseless/rogue/arrow = 2,
 		/obj/item/reagent_containers/glass/bottle/rogue = 2,
 		/mob/living/simple_animal/hostile/retaliate/rogue/mudcrab = 1,
-		/mob/living/simple_animal/hostile/rogue/deepone/hound = 1,
+		/mob/living/simple_animal/hostile/rogue/depth_hound = 1,
 	)
 	fish_counts = list(
 		/obj/item/reagent_containers/food/snacks/fish/sunny = FISH_STOCK_UNLIMITED,
@@ -98,7 +98,7 @@
 		/obj/item/reagent_containers/glass/bottle/rogue/wine = 1,
 		/obj/item/clothing/ring/gold = 1,
 		/obj/item/storage/belt/rogue/pouch/coins/poor = 1,
-		/mob/living/simple_animal/hostile/rogue/deepone/hound = 1,
+		/mob/living/simple_animal/hostile/rogue/depth_hound = 1,
 	)
 	fish_count_regen = list(
 		/obj/item/reagent_containers/food/snacks/fish/salmon = 6 MINUTES,
@@ -106,7 +106,7 @@
 		/obj/item/reagent_containers/glass/bottle/rogue/wine = 30 MINUTES,
 		/obj/item/clothing/ring/gold = 60 MINUTES,
 		/obj/item/storage/belt/rogue/pouch/coins/poor = 45 MINUTES,
-		/mob/living/simple_animal/hostile/rogue/deepone/hound = 60 MINUTES,
+		/mob/living/simple_animal/hostile/rogue/depth_hound = 60 MINUTES,
 	)
 	associated_safe_turfs = list(/turf/open/water/river)
 	fishing_difficulty = FISHING_DEFAULT_DIFFICULTY + 12
@@ -179,7 +179,7 @@
 		/obj/item/clothing/ring/gold = 1,
 		/obj/item/natural/worms/leech = 2,
 		/mob/living/simple_animal/hostile/retaliate/rogue/mudcrab = 1,
-		/mob/living/simple_animal/hostile/rogue/deepone/hound = 1,
+		/mob/living/simple_animal/hostile/rogue/depth_hound = 1,
 	)
 	fish_counts = list(
 		/obj/item/reagent_containers/food/snacks/fish/mudskipper = FISH_STOCK_UNLIMITED,
@@ -187,13 +187,13 @@
 		/obj/item/reagent_containers/food/snacks/fish/swamp_mother = 10,
 		/obj/item/reagent_containers/food/snacks/fish/murkfang = 2,
 		/obj/item/clothing/ring/gold = 1,
-		/mob/living/simple_animal/hostile/rogue/deepone/hound = 1,
+		/mob/living/simple_animal/hostile/rogue/depth_hound = 1,
 	)
 	fish_count_regen = list(
 		/obj/item/reagent_containers/food/snacks/fish/swamp_mother = 10 MINUTES,
 		/obj/item/reagent_containers/food/snacks/fish/murkfang = 20 MINUTES,
 		/obj/item/clothing/ring/gold = 60 MINUTES,
-		/mob/living/simple_animal/hostile/rogue/deepone/hound = 60 MINUTES,
+		/mob/living/simple_animal/hostile/rogue/depth_hound = 60 MINUTES,
 	)
 	associated_safe_turfs = list(/turf/open/water/swamp/deep)
 	fishing_difficulty = FISHING_DEFAULT_DIFFICULTY + 20
@@ -230,7 +230,7 @@
 		/obj/item/natural/cloth = 2,
 		/obj/item/reagent_containers/glass/bottle/rogue = 2,
 		/mob/living/simple_animal/hostile/retaliate/rogue/mudcrab = 1,
-		/mob/living/simple_animal/hostile/rogue/deepone/hound = 1,
+		/mob/living/simple_animal/hostile/rogue/depth_hound = 1,
 	)
 	fish_counts = list(
 		/obj/item/reagent_containers/food/snacks/fish/sole = FISH_STOCK_UNLIMITED,
@@ -256,7 +256,7 @@
 		/obj/item/clothing/ring/gold = 1,
 		/obj/item/roguegem/oyster = 1,
 		/obj/item/storage/belt/rogue/pouch/coins/poor = 1,
-		/mob/living/simple_animal/hostile/rogue/deepone/hound = 1,
+		/mob/living/simple_animal/hostile/rogue/depth_hound = 1,
 	)
 	fish_count_regen = list(
 		/obj/item/reagent_containers/food/snacks/fish/beaksnapper = 6 MINUTES,
@@ -275,7 +275,7 @@
 		/obj/item/clothing/ring/gold = 60 MINUTES,
 		/obj/item/roguegem/oyster = 45 MINUTES,
 		/obj/item/storage/belt/rogue/pouch/coins/poor = 45 MINUTES,
-		/mob/living/simple_animal/hostile/rogue/deepone/hound = 45 MINUTES,
+		/mob/living/simple_animal/hostile/rogue/depth_hound = 45 MINUTES,
 	)
 	associated_safe_turfs = list(/turf/open/water/ocean)
 	fishing_difficulty = FISHING_DEFAULT_DIFFICULTY + 15
@@ -301,9 +301,9 @@
 		/obj/item/storage/belt/rogue/pouch/coins/poor = 1,
 		/obj/item/storage/belt/rogue/pouch/coins/mid = 1,
 		/obj/item/reagent_containers/glass/bottle/rogue = 2,
-		/mob/living/simple_animal/hostile/rogue/deepone = 1,
-		/mob/living/simple_animal/hostile/rogue/deepone/spit = 1,
-		/mob/living/simple_animal/hostile/rogue/deepone/hound = 1,
+		/mob/living/carbon/human/species/deepone = 1,
+		/mob/living/carbon/human/species/deepone/spit = 1,
+		/mob/living/simple_animal/hostile/rogue/depth_hound = 1,
 		/mob/living/carbon/human/species/goblin/npc/sea = 1,
 	)
 	fish_counts = list(
@@ -323,9 +323,9 @@
 		/obj/item/clothing/ring/gold = 1,
 		/obj/item/storage/belt/rogue/pouch/coins/poor = 1,
 		/obj/item/storage/belt/rogue/pouch/coins/mid = 1,
-		/mob/living/simple_animal/hostile/rogue/deepone = 1,
-		/mob/living/simple_animal/hostile/rogue/deepone/spit = 1,
-		/mob/living/simple_animal/hostile/rogue/deepone/hound = 1,
+		/mob/living/carbon/human/species/deepone = 1,
+		/mob/living/carbon/human/species/deepone/spit = 1,
+		/mob/living/simple_animal/hostile/rogue/depth_hound = 1,
 		/mob/living/carbon/human/species/goblin/npc/sea = 1,
 	)
 	fish_count_regen = list(
@@ -342,9 +342,9 @@
 		/obj/item/clothing/ring/gold = 45 MINUTES,
 		/obj/item/storage/belt/rogue/pouch/coins/poor = 30 MINUTES,
 		/obj/item/storage/belt/rogue/pouch/coins/mid = 60 MINUTES,
-		/mob/living/simple_animal/hostile/rogue/deepone = 30 MINUTES,
-		/mob/living/simple_animal/hostile/rogue/deepone/spit = 30 MINUTES,
-		/mob/living/simple_animal/hostile/rogue/deepone/hound = 30 MINUTES,
+		/mob/living/carbon/human/species/deepone = 30 MINUTES,
+		/mob/living/carbon/human/species/deepone/spit = 30 MINUTES,
+		/mob/living/simple_animal/hostile/rogue/depth_hound = 30 MINUTES,
 		/mob/living/carbon/human/species/goblin/npc/sea = 45 MINUTES,
 	)
 	associated_safe_turfs = list(/turf/open/water/ocean/deep)
@@ -393,9 +393,9 @@
 		/obj/item/grown/log/tree/stick = 2,
 		/obj/item/reagent_containers/glass/bottle/rogue = 2,
 		/mob/living/simple_animal/hostile/retaliate/rogue/mudcrab = 1,
-		/mob/living/simple_animal/hostile/rogue/deepone = 1,
-		/mob/living/simple_animal/hostile/rogue/deepone/spit = 1,
-		/mob/living/simple_animal/hostile/rogue/deepone/hound = 1,
+		/mob/living/carbon/human/species/deepone = 1,
+		/mob/living/carbon/human/species/deepone/spit = 1,
+		/mob/living/simple_animal/hostile/rogue/depth_hound = 1,
 		/mob/living/carbon/human/species/goblin/npc/sea = 1,
 	)
 	fish_counts = list(
@@ -433,9 +433,9 @@
 		/obj/item/storage/belt/rogue/pouch/coins/poor = 1,
 		/obj/item/storage/belt/rogue/pouch/coins/mid = 1,
 		/obj/item/storage/belt/rogue/pouch/coins/rich = 1,
-		/mob/living/simple_animal/hostile/rogue/deepone = 1,
-		/mob/living/simple_animal/hostile/rogue/deepone/spit = 1,
-		/mob/living/simple_animal/hostile/rogue/deepone/hound = 1,
+		/mob/living/carbon/human/species/deepone = 1,
+		/mob/living/carbon/human/species/deepone/spit = 1,
+		/mob/living/simple_animal/hostile/rogue/depth_hound = 1,
 		/mob/living/carbon/human/species/goblin/npc/sea = 1,
 	)
 	fish_count_regen = list(
@@ -454,9 +454,9 @@
 		/obj/item/storage/belt/rogue/pouch/coins/poor = 20 MINUTES,
 		/obj/item/storage/belt/rogue/pouch/coins/mid = 40 MINUTES,
 		/obj/item/storage/belt/rogue/pouch/coins/rich = 60 MINUTES,
-		/mob/living/simple_animal/hostile/rogue/deepone = 20 MINUTES,
-		/mob/living/simple_animal/hostile/rogue/deepone/spit = 20 MINUTES,
-		/mob/living/simple_animal/hostile/rogue/deepone/hound = 20 MINUTES,
+		/mob/living/carbon/human/species/deepone = 20 MINUTES,
+		/mob/living/carbon/human/species/deepone/spit = 20 MINUTES,
+		/mob/living/simple_animal/hostile/rogue/depth_hound = 20 MINUTES,
 		/mob/living/carbon/human/species/goblin/npc/sea = 30 MINUTES,
 	)
 	associated_safe_turfs = list(/turf/open/water/ocean/abyssal)

@@ -237,7 +237,7 @@ const FellowshipView = () => {
                   <Button
                     icon="bug"
                     color="purple"
-                    disabled={members.length >= (data.max_members || 6)}
+                    disabled={members.length >= (data.max_members || 8)}
                     onClick={() => act('debug_invite')}
                   >
                     Force Invite
@@ -245,7 +245,7 @@ const FellowshipView = () => {
                 )}
                 <Button
                   icon="user-plus"
-                  disabled={members.length >= (data.max_members || 6)}
+                  disabled={members.length >= (data.max_members || 8)}
                   onClick={() => act('invite')}
                 >
                   Invite Nearby

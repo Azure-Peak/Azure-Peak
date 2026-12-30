@@ -30,6 +30,7 @@
 #define WEATHER_EFFECT_PLANE -1
 #define BLACKNESS_PLANE 0
 #define CANOPY_PLANE 1
+#define SEETHROUGH_PLANE 2
 
 #define SPACE_LAYER 1.8
 //#define TURF_LAYER 2 //For easy recordkeeping; this is a byond define

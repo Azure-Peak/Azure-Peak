@@ -590,6 +590,9 @@
 		throw_at(target_turf, dist, 12, user, FALSE)
 
 /turf/proc/attacked_by(obj/item/I, mob/living/user, multiplier)
+	if(density && (turf_flags & TURF_UNBREAKABLE))
+		to_chat(user, span_warning("This wall seems unbreakable.."))
+		return 0
 	var/newforce = get_complex_damage(I, user, blade_dulling)
 	if(!newforce)
 

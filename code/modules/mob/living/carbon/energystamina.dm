@@ -26,6 +26,7 @@
 			added = round(added * 1.25, 1)
 		if(stamina >= 1)
 			stamina_add(added)
+			last_fatigued = max(last_fatigued, world.time)
 		else
 			stamina = 0
 
@@ -211,7 +212,8 @@
 						C.heart_attack()
 		return FALSE
 	else
-		last_fatigued = world.time
+		if(true_added >= 0)
+			last_fatigued = world.time
 		update_stamina_hud()
 		return TRUE
 

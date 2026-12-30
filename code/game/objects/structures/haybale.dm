@@ -28,6 +28,7 @@
 	hidingspot = TRUE
 	var/mob/living/hiddenguy = null
 	var/feed = HAY_BALE_FEED
+	var/infinite_feed = FALSE
 
 /obj/structure/haybale/Initialize(mapload)
 	. = ..()
@@ -47,9 +48,10 @@
 
 /obj/structure/haybale/get_mechanics_examine(mob/user)
 	. = ..()
-	. += span_info("Grazing animals eat from a haybale until it is gone. It can be cut apart with a tool on CUT or CHOP intent to give back the hay left in it.")
-	. += span_info("Add hay or hay bundles to it to fill it, up to [HAY_BALE_MAX] hay.")
-	. += span_info("Right click it with an empty hand to stack the loose hay and hay bundles around it onto it.")
+	if(!infinite_feed)
+		. += span_info("Grazing animals eat from a haybale until it is gone. It can be cut apart with a tool on CUT or CHOP intent to give back the hay left in it.")
+		. += span_info("Add hay or hay bundles to it to fill it, up to [HAY_BALE_MAX] hay.")
+		. += span_info("Right click it with an empty hand to stack the loose hay and hay bundles around it onto it.")
 	. += span_info("It can be pulled, or loaded into a cart.")
 	. += span_info("Click-dragging yourself onto a hay bale, while on the same tile, will 'buckle' you in; this represents your character laying down. Laying down gradually restores energy, and allows your character to begin sleeping.")
 	. += span_info("Some structures can be used as hiding places. Toggle the 'SNEAK' button on your HUD, then click the structure to hide in it. You can stop hiding by clicking the structure again, or by moving out of it.")
@@ -207,6 +209,8 @@
 
 /obj/structure/haybale/proc/take_feed(amount)
 	. = min(amount, feed)
+	if(infinite_feed)
+		return
 	feed -= .
 	if(feed > 0)
 		update_fill()

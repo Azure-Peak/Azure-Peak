@@ -162,6 +162,13 @@
 		if(attacker_weapon.wbalance == WBALANCE_HEAVY && defender.STASPD > attacker.STASPD) //nme weapon is slow, so its easier to dodge if we're faster
 			prob2defend = prob2defend + ( attacker_weapon.wbalance * ((attacker.STASPD - defender.STASPD) * 10) )
 		prob2defend = prob2defend - (attacker_human.get_wskill(attacker_weapon) * 10)
+	else
+		var/datum/intent/natural_intent = attacker?.used_intent
+		var/natural_balance = istype(natural_intent) ? natural_intent.natural_wbalance() : WBALANCE_NORMAL
+		if(natural_balance == WBALANCE_SWIFT && attacker.STASPD > defender.STASPD && !HAS_TRAIT(attacker, TRAIT_FREEBLADE))
+			prob2defend = prob2defend - ( natural_balance * ((attacker.STASPD - defender.STASPD) * 10) )
+		if(natural_balance == WBALANCE_HEAVY && defender.STASPD > attacker.STASPD)
+			prob2defend = prob2defend + ( natural_balance * ((attacker.STASPD - defender.STASPD) * 10) )
 	if(defender_human)
 		if(!defender_human?.check_armor_skill() || defender_human?.legcuffed)
 			defender_human.Knockdown(1)
@@ -274,10 +281,14 @@
 			prob2defend -= attacker_human.get_wskill(attacker_weapon) * SIMPLEMOB_DODGE_PER_SKILL
 		if(beast)
 			prob2defend -= beast.current_dodge_fatigue()
+		if(defender.has_status_effect(/datum/status_effect/swingdelay/penalty))
+			prob2defend -= 50
 		prob2defend = clamp(prob2defend, 5, SIMPLEMOB_DODGE_CAP)
 		if(client?.prefs.showrolls)
 			to_chat(src, span_info("Roll to dodge... [prob2defend]%"))
 		if(!prob(prob2defend))
+			return FALSE
+		if(!defender.stamina_add(5))
 			return FALSE
 		beast?.spend_dodge_reserve()
 	dodgecd = TRUE
@@ -301,7 +312,7 @@
 		if(dist > 0)
 			probclip += dist * 10
 		if(defender.STALUC != attacker.STALUC)
-			var/lucmod = defender.STALUC - attacker.STALUC
+			var/lucmod = attacker.STALUC - defender.STALUC //if attacker is luckier, add to the chance to clip. if defender is luckier, remove from the chance to clip
 			probclip += lucmod * 10
 		if(prob(probclip) && defender_clip_weapon && attacker_clip_weapon)
 			var/intdam = defender_clip_weapon.max_blade_int ? INTEG_PARRY_DECAY : INTEG_PARRY_DECAY_NOSHARP

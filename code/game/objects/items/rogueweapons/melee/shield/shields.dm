@@ -25,6 +25,7 @@
 	var/coverage = 50
 	var/heraldry_state = null
 	var/heraldry_preview = null
+	var/preset_heraldry = null
 	var/heraldry_x_offset = 0
 	var/heraldry_y_offset = 0
 	parrysound = list('sound/combat/parry/shield/towershield (1).ogg','sound/combat/parry/shield/towershield (2).ogg','sound/combat/parry/shield/towershield (3).ogg')
@@ -33,6 +34,11 @@
 	anvilrepair = /datum/skill/craft/carpentry
 	COOLDOWN_DECLARE(shield_bang)
 	special = /datum/special_intent/limbguard
+
+/obj/item/rogueweapon/shield/Initialize(mapload)
+	. = ..()
+	if(preset_heraldry)
+		apply_heraldry(preset_heraldry)
 
 /obj/item/rogueweapon/shield/equipped(mob/user, slot, initial)
 	. = ..()
@@ -239,6 +245,8 @@
 
 /obj/item/rogueweapon/shield/obj_break(damage_flag)
 	. = ..()
+	if(preset_heraldry)
+		return
 	// Clear heraldry so the player can re-apply it after repairing
 	heraldry_state = null
 	heraldry_preview = null

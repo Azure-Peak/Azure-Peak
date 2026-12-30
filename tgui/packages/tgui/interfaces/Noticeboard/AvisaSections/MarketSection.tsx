@@ -339,19 +339,21 @@ export const MarketView = ({
         >
           {loreOpen ? '[ hide market notes ]' : '[ how the markets work ]'}
         </div>
-        <div
-          onClick={() => setMatrixOpen(!matrixOpen)}
-          style={{
-            marginTop: 2,
-            cursor: 'pointer',
-            color: SEAL_AMBER,
-            fontSize: FONT_BODY,
-          }}
-        >
-          {matrixOpen
-            ? '[ hide realms demand matrix ]'
-            : '[ show realms demand matrix ]'}
-        </div>
+        {market.realm_demand_matrix && (
+          <div
+            onClick={() => setMatrixOpen(!matrixOpen)}
+            style={{
+              marginTop: 2,
+              cursor: 'pointer',
+              color: SEAL_AMBER,
+              fontSize: FONT_BODY,
+            }}
+          >
+            {matrixOpen
+              ? '[ hide realms demand matrix ]'
+              : '[ show realms demand matrix ]'}
+          </div>
+        )}
         {matrixOpen && (
           <RealmDemandMatrix
             realms={market.realm_demand_matrix ?? []}

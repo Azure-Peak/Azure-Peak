@@ -336,7 +336,6 @@ GLOBAL_LIST_INIT(primordial_wounds, init_primordial_wounds())
 		bleed_rate = amount
 		owner.simple_bleeding += bleed_rate
 		if(abs(owner.simple_bleeding) < 0.01) //Float underflow catch
-			owner.simple_wounds = list()
 			owner.simple_bleeding = 0
 			owner.bleed_rate = 0
 	else if(bodypart_owner)

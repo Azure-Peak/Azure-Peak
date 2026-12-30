@@ -10,6 +10,7 @@
 	// maybe add TRAIT_NOEMBED on initalize??? Fuck IDK man
 	resistance_flags = INDESTRUCTIBLE
 	stealthy_audio = TRUE
+	item_flags = NO_RESKIN
 
 	// BEGIN THE STATJAKS.
 	force = 24 // it actually always did 24 to non-targets this is just explicit. does 40 to targets. someone smarter than me replace it w/ extra pen.

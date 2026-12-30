@@ -139,6 +139,7 @@
 	abstract_type = /datum/npc_archetype/infamous/grenzelhoft
 	category = FACTION_BANDITS
 	faction_tag = "bandits"
+	name_culture = /datum/name_culture/grenzelhoft
 	body = /datum/npc_body/northern_commoner/outlaw/battlemaster
 	brawl = SKILL_LEVEL_APPRENTICE
 	survival = SKILL_LEVEL_APPRENTICE
@@ -364,8 +365,8 @@
 	body = /datum/npc_body/mountain_dwarf
 
 /datum/npc_archetype/infamous/dwarf/grudgebearer_soldier
-	name = "Grudgebearer Soldier"
-	job = "Grudgebearer Soldier"
+	name = "Isenban Dreng"
+	job = "Isenban Dreng"
 	stat_modifiers = list("constitution" = 5, "willpower" = 4, "strength" = 2, "speed" = -2)
 	armor_training = ARMOR_CLASS_HEAVY
 	brawl = SKILL_LEVEL_JOURNEYMAN
@@ -386,13 +387,13 @@
 	)
 
 /datum/npc_archetype/infamous/dwarf/trollslayer
-	name = "Trollslayer"
-	job = "Trollslayer"
+	name = "Hornwulf"
+	job = "Hornwulf"
 	stat_modifiers = list("strength" = 2, "constitution" = 5, "willpower" = 2, "intelligence" = -3, "speed" = -1, "perception" = -1)
 	brawl = SKILL_LEVEL_APPRENTICE
 	athletics = SKILL_LEVEL_EXPERT
 	ai_controller = /datum/ai_controller/human_npc/melee/abilities
-	traits = list(TRAIT_BADTRAINER, TRAIT_CRITICAL_RESISTANCE, TRAIT_NOPAINSTUN)
+	traits = list(TRAIT_BADTRAINER, TRAIT_CRITICAL_RESISTANCE, TRAIT_NOPAINSTUN, TRAIT_RAGE)
 	skills = list(
 		/datum/skill/combat/axes = SKILL_LEVEL_EXPERT,
 		/datum/skill/combat/wrestling = SKILL_LEVEL_JOURNEYMAN,
@@ -420,10 +421,16 @@
 	belt = /obj/item/storage/belt/rogue/leather
 
 /datum/npc_loadout/armor/trollslayer
-	armor = /obj/item/clothing/suit/roguetown/armor/manual/pushups/hornwulf
+	armor = /obj/item/clothing/suit/roguetown/armor/manual/pushups/hornwulf/torso
+	shirt = /obj/item/clothing/suit/roguetown/armor/manual/pushups/hornwulf/underskin
 	pants = /obj/item/clothing/under/roguetown/heavy_leather_pants
 	belt = /obj/item/storage/belt/rogue/leather/hornwulf
 	beltr = /obj/item/storage/hip/headhook
+
+/datum/npc_loadout/armor/trollslayer/apply(datum/outfit/npc/outfit, mob/living/carbon/human/H, visualsOnly = FALSE)
+	. = ..()
+	if(!visualsOnly && !H.skin_armor)
+		H.skin_armor = new /obj/item/clothing/suit/roguetown/armor/manual/pushups/hornwulf/extremities(H)
 
 /datum/npc_loadout/weapon/grudgebearer
 	abstract_type = /datum/npc_loadout/weapon/grudgebearer
@@ -454,7 +461,7 @@
 
 /datum/npc_loadout/weapon/trollslayer
 	abstract_type = /datum/npc_loadout/weapon/trollslayer
-	spells = list(/datum/action/cooldown/spell/axedance)
+	spells = list(/datum/action/cooldown/spell/rage/axedance)
 	beltl = /obj/item/rogueweapon/stoneaxe/woodcut/steel
 	bound_weapons = list(
 		/obj/item/rogueweapon/stoneaxe/woodcut/steel/hornwulf,
@@ -475,6 +482,7 @@
 	abstract_type = /datum/npc_archetype/infamous/gronn
 	category = FACTION_GRONNMEN
 	faction_tag = "raiders"
+	name_culture = /datum/name_culture/gronn
 	body = /datum/npc_body/northern_commoner/searaider
 	patron = list(
 		/datum/patron/inhumen/graggar = 40,
@@ -694,6 +702,7 @@
 	job = "Routier"
 	category = FACTION_BANDITS
 	faction_tag = "bandits"
+	name_culture = /datum/name_culture/otava
 	body = /datum/npc_body/northern_commoner/outlaw/routier
 	stat_modifiers = list("constitution" = 4, "willpower" = 2, "strength" = 2, "perception" = 1, "speed" = -1)
 	armor_training = ARMOR_CLASS_HEAVY
@@ -814,6 +823,7 @@
 	job = "Forlorn Hope Mercenary"
 	category = FACTION_BANDITS
 	faction_tag = "bandits"
+	name_culture = /datum/name_culture/forlorn_hope
 	body = /datum/npc_body/northern_commoner/outlaw/battlemaster
 	stat_modifiers = list("willpower" = 3, "strength" = 2, "constitution" = 2)
 	brawl = SKILL_LEVEL_APPRENTICE
@@ -898,6 +908,7 @@
 	abstract_type = /datum/npc_archetype/infamous/desert_rider
 	category = FACTION_BANDITS
 	faction_tag = "bandits"
+	name_culture = /datum/name_culture/raneshen
 	body = /datum/npc_body/northern_commoner/outlaw/battlemaster
 
 /datum/npc_archetype/infamous/desert_rider/janissary
@@ -1226,6 +1237,7 @@
 	abstract_type = /datum/npc_archetype/infamous/etrusca
 	category = FACTION_BANDITS
 	faction_tag = "bandits"
+	name_culture = /datum/name_culture/etrusca
 
 /datum/npc_archetype/infamous/etrusca/condottiero
 	name = "Condottiero Ringleader"
@@ -1274,6 +1286,7 @@
 	name = "Vaquero"
 	job = "Vaquero"
 	body = /datum/npc_body/northern_commoner/outlaw/duelist/vaquero
+	name_culture = /datum/name_culture/vaquero
 	stat_modifiers = list("speed" = 3, "intelligence" = 2, "willpower" = 1)
 	player_statpack = /datum/statpack/agile/deft
 	brawl = SKILL_LEVEL_JOURNEYMAN
@@ -1353,6 +1366,7 @@
 	abstract_type = /datum/npc_archetype/infamous/freifechter
 	category = FACTION_BANDITS
 	faction_tag = "bandits"
+	name_culture = /datum/name_culture/aavnr
 	body = /datum/npc_body/northern_commoner/outlaw/duelist
 	patron = /datum/patron/old_god
 	player_statpack = /datum/statpack/mental/precise
@@ -1468,6 +1482,7 @@
 	job = "Hangyaku-Kouken"
 	category = FACTION_BANDITS
 	faction_tag = "bandits"
+	name_culture = /datum/name_culture/kazengun
 	body = /datum/npc_body/northern_commoner/outlaw/tank
 	stat_modifiers = list("strength" = 2, "constitution" = 2, "willpower" = 2, "perception" = 2, "intelligence" = 1, "speed" = -1)
 	armor_training = ARMOR_CLASS_HEAVY
@@ -1534,6 +1549,7 @@
 	abstract_type = /datum/npc_archetype/infamous/steppesman
 	category = FACTION_BANDITS
 	faction_tag = "bandits"
+	name_culture = /datum/name_culture/aavnr
 	body = /datum/npc_body/northern_commoner/outlaw/duelist
 	brawl = SKILL_LEVEL_APPRENTICE
 	survival = SKILL_LEVEL_JOURNEYMAN
@@ -1695,6 +1711,7 @@
 	abstract_type = /datum/npc_archetype/infamous/naledi
 	category = FACTION_BANDITS
 	faction_tag = "bandits"
+	name_culture = /datum/name_culture/naledi
 	patron = /datum/patron/old_god
 	default_ward = /datum/action/cooldown/spell/conjure_arcyne_ward/crystalhide
 
@@ -2017,6 +2034,7 @@
 	abstract_type = /datum/npc_archetype/infamous/ruma
 	category = FACTION_BANDITS
 	faction_tag = "bandits"
+	name_culture = /datum/name_culture/ruma
 	body = /datum/npc_body/northern_commoner/outlaw/ruma
 	brawl = SKILL_LEVEL_JOURNEYMAN
 	traits = list(TRAIT_BADTRAINER, TRAIT_BLOOD_RESISTANCE, TRAIT_NOPAINSTUN, TRAIT_HONORBOUND)

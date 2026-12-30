@@ -41,12 +41,14 @@ export const BardSongbook = () => {
   return (
     <Window width={400} height={560} title="Songbook">
       <Window.Content scrollable>
-        <BardRhythmSection
-          rhythms={rhythms}
-          slots_remaining={rhythm_slots_remaining}
-          can_unlearn={can_unlearn}
-          unlearn_cooldown_text={unlearn_cooldown_text}
-        />
+        {rhythms.length > 0 && (
+          <BardRhythmSection
+            rhythms={rhythms}
+            slots_remaining={rhythm_slots_remaining}
+            can_unlearn={can_unlearn}
+            unlearn_cooldown_text={unlearn_cooldown_text}
+          />
+        )}
         <Section
           title={`Songs (${song_slots_remaining} slot${song_slots_remaining !== 1 ? 's' : ''} remaining)`}
         >

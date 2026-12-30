@@ -83,3 +83,16 @@
 	gloves = /obj/item/clothing/gloves/roguetown/plate/baotha
 	neck = /obj/item/clothing/neck/roguetown/coif/baotha
 	wrists = /obj/item/clothing/wrists/roguetown/bracers/leather/baotha
+
+//** BLACKSTEEL **//
+
+/datum/npc_loadout/armor/luxplate/blacksteel
+	armor = /obj/item/clothing/suit/roguetown/armor/plate/full/blacksteel/modern
+	shirt = /obj/item/clothing/suit/roguetown/armor/chainmail/hauberk
+	pants = /obj/item/clothing/under/roguetown/platelegs/blacksteel/modern
+	shoes = /obj/item/clothing/shoes/roguetown/boots/armor/blacksteel/modern
+	wrists = /obj/item/clothing/wrists/roguetown/bracers/blacksteel/modern
+	gloves = /obj/item/clothing/gloves/roguetown/plate/blacksteel/modern
+	head = /obj/item/clothing/head/roguetown/helmet/blacksteel/modern
+	neck = /obj/item/clothing/neck/roguetown/bevor/blacksteel/modern
+	belt = /obj/item/storage/belt/rogue/leather

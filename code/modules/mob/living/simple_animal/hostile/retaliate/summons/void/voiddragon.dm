@@ -40,6 +40,8 @@ It will also call down lightning strikes from the sky, and fling people with it'
 #define VOID_DRAGON_LIGHTNING_DAMAGE SPELL_DMG(60)
 #define VOID_DRAGON_LIGHTNING_TELEGRAPH TELEGRAPH_AREA_DENIAL
 #define VOID_DRAGON_CHAIN_RANGE 3
+#define VOID_DRAGON_LANDING_DAMAGE 40
+#define VOID_DRAGON_SLAM_THROW 3
 
 /// This proc is called by the HRD-MDE grenade to enrage the megafauna. This should increase the megafaunas attack speed if possible, give it new moves, or disable weak moves. This should be reverseable, and reverses on zlvl change.
 /mob/living/simple_animal/hostile/retaliate/rogue/voiddragon/proc/enrage()
@@ -70,8 +72,8 @@ It will also call down lightning strikes from the sky, and fling people with it'
 	name = "void drake"
 	mob_size = MOB_SIZE_MASSIVE
 	desc = "An ancient creature from a bygone age. Now would be a good time to run."
-	health = 5000
-	maxHealth = 5000
+	health = VOID_DRAKE_HEALTH
+	maxHealth = VOID_DRAKE_HEALTH
 	attack_verb_continuous = "gouges"
 	attack_verb_simple = "gouge"
 	attack_sound = 'sound/misc/demon_attack1.ogg'
@@ -93,7 +95,7 @@ It will also call down lightning strikes from the sky, and fling people with it'
 	aggressive = 1
 	lighting_alpha = LIGHTING_PLANE_ALPHA_MOSTLY_VISIBLE
 	move_base_delay = MOVEMENT_DELAY_LUMBERING
-	canparry = TRUE
+	canparry = FALSE
 	pixel_x = -32
 	var/swooping = NONE
 	var/player_cooldown = 0
@@ -108,7 +110,13 @@ It will also call down lightning strikes from the sky, and fling people with it'
 	summon_tier = 5
 
 /mob/living/simple_animal/hostile/retaliate/rogue/voiddragon/no_loot
+	health = VOID_DRAKE_DUNGEON_HEALTH
+	maxHealth = VOID_DRAKE_DUNGEON_HEALTH
 	death_loot = list(/obj/item/roguecoin/gold = 4) // Yes I lied, it drops 4 gold coins.
+
+/mob/living/simple_animal/hostile/retaliate/rogue/voiddragon/event
+	health = VOID_DRAKE_EVENT_HEALTH
+	maxHealth = VOID_DRAKE_EVENT_HEALTH
 
 /mob/living/simple_animal/hostile/retaliate/rogue/voiddragon/get_sound(input)
 	switch(input)
@@ -122,9 +130,8 @@ It will also call down lightning strikes from the sky, and fling people with it'
 	animname = "cut"
 	blade_class = BCLASS_CHOP
 	hitsound = "genslash"
-	penfactor = PEN_HEAVY
+	penfactor = PEN_LIGHT
 	item_d_type = "slash"
-	damfactor = 40
 	candodge = TRUE
 	canparry = TRUE
 	miss_text = "slashes the air!"
@@ -169,7 +176,7 @@ It will also call down lightning strikes from the sky, and fling people with it'
 		reinforcement_count--
 		continue
 
-/mob/living/simple_animal/hostile/retaliate/rogue/voiddragon/proc/dragon_slam(mob/owner, range, delay, throw_range)
+/mob/living/simple_animal/hostile/retaliate/rogue/voiddragon/proc/dragon_slam(mob/owner, range, delay, throw_range = VOID_DRAGON_SLAM_THROW)
 	var/turf/origin = get_turf(owner)
 	if(!origin)
 		return
@@ -181,11 +188,11 @@ It will also call down lightning strikes from the sky, and fling people with it'
 				continue
 			new /obj/effect/temp_visual/small_smoke/halfsecond(stomp_turf)
 			for(var/mob/living/hit_mob in stomp_turf)
-				if(hit_mob == owner || hit_mob.throwing)
+				if(hit_mob == owner || hit_mob.throwing || faction_check_mob(hit_mob))
 					continue
 				to_chat(hit_mob, span_userdanger("[owner]'s ground slam shockwave sends you flying!"))
 				var/turf/thrownat = get_ranged_target_turf_direct(owner, hit_mob, throw_range, rand(-10, 10))
-				hit_mob.throw_at(thrownat, 8, 2, null, TRUE, force = MOVE_FORCE_OVERPOWERING)
+				hit_mob.throw_at(thrownat, throw_range, 2, null, TRUE, force = MOVE_FORCE_OVERPOWERING)
 				hit_mob.apply_damage(20, BRUTE)
 				shake_camera(hit_mob, 2, 1)
 			all_turfs -= stomp_turf
@@ -304,7 +311,9 @@ It will also call down lightning strikes from the sky, and fling people with it'
 	icon_state = "[initial(icon_state)]"
 	playsound(loc, 'sound/misc/meteorimpact.ogg', 200, TRUE)
 	for(var/mob/living/L in orange(1, src))
-		L.adjustBruteLoss(75)
+		if(faction_check_mob(L))
+			continue
+		L.apply_damage(VOID_DRAGON_LANDING_DAMAGE, BRUTE, BODY_ZONE_CHEST, L.run_armor_check(BODY_ZONE_CHEST, "blunt", damage = VOID_DRAGON_LANDING_DAMAGE))
 		if(L && !QDELETED(L)) // Some mobs are deleted on death
 			var/throw_dir = get_dir(src, L)
 			if(L.loc == loc)
@@ -496,3 +505,5 @@ It will also call down lightning strikes from the sky, and fling people with it'
 #undef VOID_DRAGON_LIGHTNING_DAMAGE
 #undef VOID_DRAGON_LIGHTNING_TELEGRAPH
 #undef VOID_DRAGON_CHAIN_RANGE
+#undef VOID_DRAGON_LANDING_DAMAGE
+#undef VOID_DRAGON_SLAM_THROW

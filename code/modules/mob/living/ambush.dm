@@ -66,13 +66,16 @@ GLOBAL_LIST_INIT(melee_combat_skills, list( \
 	. = list()
 	var/list/faction_map = AR.ambush_factions
 	if(faction_map && !length(faction_map) && TR)
-		faction_map = TR.faction_weights
+		faction_map = TR.faction_weights.Copy()
+		for(var/fid in TR.ambush_faction_weights)
+			faction_map[fid] = TR.ambush_faction_weights[fid]
 
 	for(var/fid in faction_map)
 		var/datum/quest_faction/F = get_quest_faction(fid)
 		if(!F)
 			stack_trace("area [AR.type] lists unknown ambush faction [fid]")
 			continue
+		F = F.roll_variant()
 		var/list/sub = list()
 		for(var/entry in F.mob_types)
 			if(AR.ambush_tp_ceiling && get_threat_point(entry) > AR.ambush_tp_ceiling)
@@ -117,7 +120,7 @@ GLOBAL_LIST_INIT(melee_combat_skills, list( \
 
 /mob/living/proc/consider_ambush(always = FALSE, ignore_cooldown = FALSE, min_dist = 1, max_dist = 9, silent = FALSE, budget_multiplier_floor = 0)
 	var/area/AR = get_area(src)
-	if(!AR)
+	if(!AR || AR.dungeon)
 		return FALSE
 
 	var/datum/threat_region/TR = null
@@ -198,7 +201,7 @@ GLOBAL_LIST_INIT(melee_combat_skills, list( \
 	var/anchor_faction = length(solvent) ? pickweight(solvent) : pickweight(group_weights)
 	var/list/faction_candidates = group_pools[anchor_faction]
 
-	// 33% surprise chance for cross faction - but exclude the factions itself for good reasons.
+	// Surprise chance for cross faction - but exclude the factions itself for good reasons.
 	var/list/cross_candidates = list()
 	for(var/key in group_pools)
 		if(key == anchor_faction)
@@ -221,7 +224,7 @@ GLOBAL_LIST_INIT(melee_combat_skills, list( \
 	// Safety cap in case TP values are misconfigured
 	while(budget > 0 && mobs_to_spawn.len < 15)
 		var/picked
-		if(faction_candidates.len && prob(67))
+		if(faction_candidates.len && !prob(AMBUSH_MIXED_CHANCE))
 			picked = pickweight(faction_candidates)
 		if(!picked)
 			picked = pickweight(cross_candidates)
@@ -231,7 +234,7 @@ GLOBAL_LIST_INIT(melee_combat_skills, list( \
 		var/pick_tp = max(get_threat_point(picked), 1)
 
 		if(pick_tp > budget)
-			picked = pickweight(cross_candidates)
+			picked = pickweight(faction_candidates)
 			if(!picked)
 				break
 			pick_tp = max(get_threat_point(picked), 1)

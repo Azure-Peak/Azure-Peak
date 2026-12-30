@@ -129,8 +129,40 @@
 		return ..()
 	return use(user)
 
+/obj/structure/ladder/ShiftRightClick(mob/user)
+	if(!isliving(user) || !(up || down))
+		return FALSE
+	var/mob/living/L = user
+	if(!L.client || !in_range(src, L))
+		return FALSE
+	if(L.client.perspective != MOB_PERSPECTIVE)
+		L.stop_looking()
+		return TRUE
+	if(!L.can_look_up())
+		return TRUE
+	var/obj/structure/ladder/target = down || up
+	if(up && down)
+		var/result = alert(L, "Look up or down [src]?", "Ladder", "Up", "Down", "Cancel")
+		if(result == "Cancel" || !in_range(src, L) || !L.can_look_up())
+			return TRUE
+		target = result == "Up" ? up : down
+	if(QDELETED(target))
+		return TRUE
+	if(L.m_intent != MOVE_INTENT_SNEAK)
+		L.visible_message(span_info("[L] looks [target == up ? "up" : "down"] [src]."))
+	var/ttime = max(10 - max(L.STAPER - 5, 0), 0)
+	if(!do_after(L, ttime, target = src))
+		return TRUE
+	if(QDELETED(target))
+		return TRUE
+	L.reset_perspective(get_turf(target))
+	L.update_cone_show()
+	return TRUE
+
 /obj/structure/ladder/get_mechanics_examine(mob/user)
 	. = ..()
+	if(up || down)
+		. += "Shift-right-click to look up or down it."
 	if(!(resistance_flags & INDESTRUCTIBLE))
 		. += "This ladder can be attacked with a weapon in combat mode."
 

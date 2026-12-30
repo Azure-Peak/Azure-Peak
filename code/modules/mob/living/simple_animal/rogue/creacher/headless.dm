@@ -13,7 +13,7 @@
 	emote_see = null
 	speak_chance = 1
 	see_in_dark = 9
-	base_intents = list(/datum/intent/simple/bite, /datum/intent/simple/claw)
+	base_intents = list(/datum/intent/simple/bite, /datum/intent/simple/claw, /datum/intent/simple/maul)
 	botched_butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 1,
 						/obj/item/reagent_containers/food/snacks/fat = 1)
 	butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 1,

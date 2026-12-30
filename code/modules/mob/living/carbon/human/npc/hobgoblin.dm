@@ -35,6 +35,7 @@
 	name = "hoblin"
 	icon = 'icons/roguetown/mob/monster/hobgoblins.dmi'
 	icon_state = "hobgoblin"
+	MAP_LABEL("HOBGOB")
 	race = /datum/species/hobgoblin
 	gender = MALE
 	blood_toll_bucket = STATS_KILLED_GOBLINS
@@ -164,7 +165,8 @@
 	for(var/datum/charflaw/cf in src.charflaws)
 		QDEL_NULL(cf)
 	update_body()
-	faction = list(FACTION_ORCS)
+	faction -= FACTION_NEUTRAL
+	faction |= FACTION_ORCS
 	name = "hoblin"
 	real_name = "hoblin"
 	ADD_TRAIT(src, TRAIT_NOMOOD, TRAIT_GENERIC)
@@ -175,6 +177,7 @@
 
 
 /mob/living/carbon/human/species/hobgoblin/npc
+	MAP_LABEL("HOBGOB")
 	ai_controller = /datum/ai_controller/human_npc
 
 /mob/living/carbon/human/species/hobgoblin/npc/ambush

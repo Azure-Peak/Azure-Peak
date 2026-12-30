@@ -895,14 +895,14 @@
 	path = /obj/item/enchantingkit/weapon/koruu_longsword
 	ckeywhitelist = list("koruu", "pneumothorax")
 
-/datum/loadout_item/donator/koruu_etrusc
+/datum/loadout_item/donator/pneumothorax_etrusc
 	name = "Donator Kit - Colada"
-	path = /obj/item/enchantingkit/weapon/koruu_etrusca
+	path = /obj/item/enchantingkit/weapon/pneumothorax_etrusc
 	ckeywhitelist = list("koruu", "pneumothorax")
 
-/datum/loadout_item/donator/koruu_judgement
+/datum/loadout_item/donator/pneumothorax_judgement
 	name = "Donator Kit - A Durthurian Tale"
-	path = /obj/item/enchantingkit/weapon/koruu_judgement
+	path = /obj/item/enchantingkit/weapon/pneumothorax_judgement
 	ckeywhitelist = list("koruu", "pneumothorax")
 
 /datum/loadout_item/donator/magi1138
