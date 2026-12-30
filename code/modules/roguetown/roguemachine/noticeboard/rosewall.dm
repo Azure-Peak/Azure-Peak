@@ -79,6 +79,16 @@ passerby may peruse the board, examine a worker's headshot, or send them an offe
 	update_all_boards()
 	return TRUE
 
+/// Pins an advert written in job preferences. Called on spawn.
+/obj/structure/roguemachine/rosewall/proc/pin_preset_advert(mob/living/carbon/human/H, message)
+	if(!message || !set_worker_status(H, ROSEWALL_STATUS_AVAILABLE))
+		return FALSE
+	var/list/advert_data = rosewall_adverts[H.real_name]
+	advert_data["message"] = message
+	update_all_boards()
+	log_admin_private("[key_name(H)] auto-pinned Rosewall advert: \"[message]\"")
+	return TRUE
+
 /obj/structure/roguemachine/rosewall/attack_hand(mob/living/carbon/human/user)
 	. = ..()
 	if(.)

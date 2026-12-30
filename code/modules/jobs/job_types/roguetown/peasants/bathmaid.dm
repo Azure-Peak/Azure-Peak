@@ -31,6 +31,43 @@
 		/datum/advclass/bathworker/harlot,
 		/datum/advclass/bathworker/courtesan
 	)
+	has_subprefs = TRUE
+	default_subprefs = list("favorite_advclass" = null, "rosewall_ad" = null)
+
+/datum/job/roguetown/bathworker/Topic(href, list/href_list)
+	var/client/C = usr.client
+	if(!C || !C.prefs)
+		return
+	var/list/roleprefs = get_roleprefs(C)
+	if(href_list["rosewall_ad"])
+		// encode = FALSE: the Rosewall UI expects raw text
+		var/new_ad = tgui_input_text(usr, "Compose my advert for the Rosewall (max 300 characters):", "Rosewall Advert", roleprefs["rosewall_ad"], 300, encode = FALSE)
+		if(!isnull(new_ad)) // Cancel keeps the old advert
+			roleprefs["rosewall_ad"] = new_ad
+			update_subprefs_window(usr)
+	. = ..()
+
+/datum/job/roguetown/bathworker/update_subprefs_window(mob/user)
+	var/client/C = usr.client
+	if(!C || !C.prefs)
+		return
+	var/list/roleprefs = get_roleprefs(C)
+	var/datum/advclass/favorite = roleprefs["favorite_advclass"]
+	var/favorite_name = favorite ? favorite::name : "Choose"
+	var/ad = roleprefs["rosewall_ad"]
+	var/HTML = {"
+		<i>You can choose a favorite subclass here. You'll automatically select this subclass on roundstart if possible.</i><br/><br/>
+		<b>Selected class:</b> <a href="?src=[REF(src)];class=1">[favorite_name]</a><br/><br/>
+		<i>Set your advert here to pin it to the Rosewall on spawn, with your status set to 'Available'.</i><br/>
+		<b>Rosewall advert:</b> <a href="?src=[REF(src)];rosewall_ad=1">Edit</a>
+		[ad ? "<hr/>[html_encode(ad)]<hr/>" : ""]
+		<center><a href="?src=[REF(src)];subprefsexit=1">EXIT</a>\t\t<a href="?src=[REF(src)];subprefsreset=1">RESET</a></center>
+	"}
+	var/datum/browser/popup = new(user, "[JOB_SUBPREFS_WINDOW_ID]", "<div align='center'>[title] Preferences</div>", 500, 350)
+	popup.set_content(HTML)
+	popup.open(FALSE)
+	if(winexists(usr, "[JOB_SUBPREFS_WINDOW_ID]"))
+		winset(usr, "[JOB_SUBPREFS_WINDOW_ID]", "focus=true")
 
 /datum/outfit/job/roguetown/bathworker
 	name = "Bathhouse Attendant"
@@ -62,6 +99,18 @@
 		/datum/skill/craft/crafting = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/misc/lockpicking = SKILL_LEVEL_NOVICE,
 	)
+
+// Harlot and Courtesan are subtypes, so they inherit this too
+/datum/advclass/bathworker/post_equip(mob/living/carbon/human/H)
+	. = ..()
+	var/list/subprefs = H.client?.prefs?.job_subprefs
+	if(!subprefs)
+		return
+	var/list/bathprefs = subprefs["Bathhouse Attendant"]
+	if(!bathprefs || !bathprefs["rosewall_ad"])
+		return
+	var/obj/structure/roguemachine/rosewall/board = locate() in SSroguemachine.rosewalls
+	board?.pin_preset_advert(H, bathprefs["rosewall_ad"])
 
 /datum/outfit/job/roguetown/bathworker/attendant/pre_equip(mob/living/carbon/human/H)
 	..()
