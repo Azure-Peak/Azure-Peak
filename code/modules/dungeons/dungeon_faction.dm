@@ -29,11 +29,18 @@
 /datum/dungeon_faction/proc/pick_extra_boss_type()
 	if(length(extra_boss_types))
 		return pickweight(extra_boss_types)
-	return pick_boss_type()
+	if(length(boss_types))
+		return pickweight(boss_types)
+	return pick_contract_boss_type()
 
 /datum/dungeon_faction/proc/pick_boss_type()
 	if(length(boss_types))
 		return pickweight(boss_types)
+	if(length(quest_faction?.infamous_boss_types))
+		return pickweight(quest_faction.infamous_boss_types)
+	return pick_contract_boss_type()
+
+/datum/dungeon_faction/proc/pick_contract_boss_type()
 	if(!quest_faction)
 		return null
 	var/boss_type = quest_faction.pick_boss_mob_type()

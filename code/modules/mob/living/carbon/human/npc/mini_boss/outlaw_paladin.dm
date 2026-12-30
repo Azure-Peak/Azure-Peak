@@ -17,6 +17,11 @@
 	MAP_LABEL("PALADIN - RAVOX")
 	npc_archetype = /datum/npc_archetype/outlaw/paladin/ravox
 
+/mob/living/carbon/human/species/human/northern/outlaw_paladin/ravox/infamous
+	MAP_LABEL("PALADIN - R INF")
+	npc_archetype = /datum/npc_archetype/outlaw/paladin/ravox/infamous
+	threat_point = THREAT_APEX
+
 /mob/living/carbon/human/species/human/northern/outlaw_paladin/astrata
 	MAP_LABEL("PALADIN - ASTRA")
 	npc_archetype = /datum/npc_archetype/outlaw/paladin/astrata

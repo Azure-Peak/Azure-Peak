@@ -2,6 +2,18 @@
 	name = "rogue mages"
 	faction_id = QUEST_FACTION_HIGHWAYMAN
 	faction_variant = /datum/quest_faction_variant/rogue_coven
+	boss_types = list(
+		/mob/living/carbon/human/species/human/northern/wretch_rogue_mage = 1,
+		/mob/living/carbon/human/species/human/northern/grenzelhoft_gefechtsgelehrter = 1,
+	)
+	extra_boss_types = list(
+		/mob/living/carbon/human/species/human/northern/highwayman/caster/boss/pyromancer = 1,
+		/mob/living/carbon/human/species/human/northern/highwayman/caster/boss/fulgurmancer = 1,
+		/mob/living/carbon/human/species/human/northern/highwayman/caster/boss/geomancer = 1,
+		/mob/living/carbon/human/species/human/northern/highwayman/caster/boss/telomancer = 1,
+		/mob/living/carbon/human/species/human/northern/highwayman/caster/boss/cryomancer = 1,
+		/mob/living/carbon/human/species/human/northern/highwayman/caster/boss/ferramancer = 1,
+	)
 	boss_guard_types = list(
 		/mob/living/simple_animal/hostile/retaliate/rogue/elemental/warden = 2,
 		/mob/living/carbon/human/species/human/northern/highwayman/bulwark = 2,
@@ -45,6 +57,15 @@
 	name = "rogue Azurcaephans"
 	faction_id = QUEST_FACTION_HIGHWAYMAN
 	faction_variant = /datum/quest_faction_variant/rogue_azurcaephan
+	boss_types = list(
+		/mob/living/carbon/human/species/human/northern/wretch_heretic_azurcaephan = 1,
+	)
+	extra_boss_types = list(
+		/mob/living/carbon/human/species/human/northern/highwayman/spellblade/boss/blade = 1,
+		/mob/living/carbon/human/species/human/northern/highwayman/spellblade/boss/phalangite = 1,
+		/mob/living/carbon/human/species/human/northern/highwayman/spellblade/boss/macebearer = 1,
+		/mob/living/carbon/human/species/human/northern/highwayman/spellblade/boss/spellfist = 1,
+	)
 	boss_guard_types = list(
 		/mob/living/carbon/human/species/human/northern/highwayman/ambush = 2,
 		/mob/living/carbon/human/species/human/northern/highwayman/bulwark = 1,
@@ -76,6 +97,9 @@
 /datum/dungeon_faction/fallen_ravoxites
 	name = "fallen Ravoxites"
 	boss_types = list(
+		/mob/living/carbon/human/species/human/northern/outlaw_paladin/ravox/infamous = 1,
+	)
+	extra_boss_types = list(
 		/mob/living/carbon/human/species/human/northern/outlaw_paladin/ravox = 1,
 	)
 	boss_guard_types = list(
@@ -332,10 +356,13 @@
 
 /datum/dungeon_faction/graggarites/orc_led
 	boss_types = list(
+		/mob/living/carbon/human/species/orc/npc/warlord/infamous = 1,
+		/mob/living/carbon/human/species/orc/npc/juggernaut/infamous = 1,
+	)
+	extra_boss_types = list(
 		/mob/living/carbon/human/species/orc/npc/warlord = 1,
 		/mob/living/carbon/human/species/orc/npc/juggernaut = 1,
 	)
-	extra_boss_types = list()
 	elite_types = list(
 		/mob/living/carbon/human/species/goblin/npc/large = 2,
 		/mob/living/carbon/human/species/human/northern/highwayman/road_knight = 1,

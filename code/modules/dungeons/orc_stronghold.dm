@@ -28,6 +28,14 @@
 	family = "orcs"
 	name = "orcs"
 	faction_id = QUEST_FACTION_ORC
+	boss_types = list(
+		/mob/living/carbon/human/species/orc/npc/warlord/infamous = 1,
+		/mob/living/carbon/human/species/orc/npc/juggernaut/infamous = 1,
+	)
+	extra_boss_types = list(
+		/mob/living/carbon/human/species/orc/npc/warlord = 1,
+		/mob/living/carbon/human/species/orc/npc/juggernaut = 1,
+	)
 	excluded_guard_types = list(
 		/mob/living/carbon/human/species/orc/npc/warlord,
 		/mob/living/carbon/human/species/orc/npc/juggernaut,
