@@ -34,7 +34,7 @@
 	d_intent = INTENT_DODGE
 
 /mob/living/carbon/human/species/human/northern/hangyaku_kouken/rogue
-	MAP_LABEL("HANGYA - ROGUE")
+	MAP_LABEL("KAZEN - R KOUKEN")
 	npc_archetype = /datum/npc_archetype/infamous/hangyaku/rogue
 	faction = list(FACTION_BANDITS)
 	threat_point = THREAT_ELITE

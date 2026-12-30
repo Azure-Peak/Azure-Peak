@@ -29,13 +29,13 @@
 	threat_point = THREAT_HIGH
 
 /mob/living/carbon/human/species/dwarf/mountain/grudgebearer_soldier/rogue
-	MAP_LABEL("DWARF - R SOLDR")
+	MAP_LABEL("DWARF - R DRENG")
 	npc_archetype = /datum/npc_archetype/infamous/dwarf/grudgebearer_soldier/rogue
 	faction = list(FACTION_BANDITS, FACTION_STATION)
 	threat_point = THREAT_ELITE
 
 /mob/living/carbon/human/species/dwarf/mountain/trollslayer/rogue
-	MAP_LABEL("DWARF - R SLAYR")
+	MAP_LABEL("DWARF - R HRNVLF")
 	npc_archetype = /datum/npc_archetype/infamous/dwarf/trollslayer/rogue
 	faction = list(FACTION_BANDITS, FACTION_STATION)
 	threat_point = THREAT_ELITE

@@ -28,7 +28,7 @@
 	threat_point = THREAT_DEADLY
 
 /mob/living/carbon/human/species/human/northern/steppesman_druzhina/rogue
-	MAP_LABEL("STEPPE - R DRUZH")
+	MAP_LABEL("AAVNIC - R DRUZH")
 	npc_archetype = /datum/npc_archetype/infamous/steppesman/druzhina/rogue
 	faction = list(FACTION_BANDITS)
 	threat_point = THREAT_ELITE

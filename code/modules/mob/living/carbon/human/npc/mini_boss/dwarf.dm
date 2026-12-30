@@ -1,5 +1,5 @@
 /mob/living/carbon/human/species/dwarf/mountain/grudgebearer_soldier
-	MAP_LABEL("DWARF - SOLDR")
+	MAP_LABEL("DWARF - DRENG")
 	npc_tactics = NPC_TACTICS_ELITE
 	ai_controller = /datum/ai_controller/human_npc
 	faction = list(FACTION_DUNDEAD)
@@ -16,7 +16,7 @@
 	def_intent_change(INTENT_PARRY)
 
 /mob/living/carbon/human/species/dwarf/mountain/trollslayer
-	MAP_LABEL("DWARF - SLAYER")
+	MAP_LABEL("DWARF - HRNVLF")
 	npc_tactics = NPC_TACTICS_ELITE
 	ai_controller = /datum/ai_controller/human_npc/melee/abilities
 	faction = list(FACTION_DUNDEAD)
