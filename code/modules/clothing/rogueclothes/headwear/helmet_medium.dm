@@ -404,6 +404,8 @@
 	body_parts_covered = HEAD|EARS|HAIR
 	max_integrity = ARMOR_INT_HELMET_STEEL + 50
 	smeltresult = /obj/item/ingot/steel
+	icon = 'icons/roguetown/clothing/object/head.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/onmob/head.dmi'
 
 /obj/item/clothing/head/roguetown/helmet/sallet/warden
 	flags_inv = HIDEFACE|HIDESNOUT

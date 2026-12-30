@@ -1175,7 +1175,7 @@
 /obj/item/clothing/neck/roguetown/psicross/inhumen/iron
 	name = "inverted psycross"
 	desc = "'Progress commands sacrifice!'"
-	icon_state = "zcross_iron"
+	icon_state = "zcross"
 	resistance_flags = FIRE_PROOF
 
 /obj/item/clothing/neck/roguetown/psicross/inhumen/iron/get_examine_highlight_status()

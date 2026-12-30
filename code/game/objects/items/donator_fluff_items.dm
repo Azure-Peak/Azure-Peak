@@ -1168,6 +1168,8 @@
 	desc = "A barbute that seems to be more avantyne than steel. Some might assume that the presence of yet-uncovered steel means this helmet \
 	can be saved, but rest assured.. </br> <font color='FF0000'>..that it has already been corrupted from the inside-out.</font>"
 	icon_state = "dakken_zizhelm"
+	icon = 'icons/roguetown/clothing/special/donator.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/special/donator_onmob.dmi'
 
 /obj/item/clothing/head/roguetown/helmet/heavy/barbute/avantyne/get_examine_highlight_status()
 	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_ARMOR))
@@ -2549,6 +2551,8 @@
 	desc = "Disavowed lamb, suicidal hero, cursed idiot - Psydon is dead. Will you follow Him to the grave, as a beacon of dying hope, or surrender to temptation?"
 	icon_state = "ryan_maimedhelm"
 	worn_offsets = list("x" = 0, "y" = 1)
+	icon = 'icons/roguetown/clothing/special/donator.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/special/donator_onmob.dmi'
 
 /obj/item/clothing/mask/rogue/facemask/steel/kazengun/full/ryan
 	name = "snouted ogre mask"
@@ -2701,6 +2705,8 @@
 	and dance learned over centuries now regrow yonder the surface, rising to defend against the metal horde."
 	icon_state = "bloak_barbute"
 	worn_offsets = list("x" = 0, "y" = 3)
+	icon = 'icons/roguetown/clothing/object/helmets.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/onmob/helmets.dmi'
 
 /obj/item/clothing/head/roguetown/helmet/heavy/elven_helm/bloakbarbute
 	name = "woad blessed barbute"
@@ -2708,6 +2714,8 @@
 	and dance learned over centuries now regrow yonder the surface, rising to defend against the metal horde."
 	icon_state = "bloak_barbute"
 	worn_offsets = list("x" = 0, "y" = 3)
+	icon = 'icons/roguetown/clothing/object/helmets.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/onmob/helmets.dmi'
 
 // Dakken12
 /obj/item/clothing/head/roguetown/helmet/bascinet/pigface/hounskull/dakken
@@ -2958,12 +2966,16 @@
 	desc = "A sturdy bascinet that seems to have been fitted with a long visor. Loosely resembles a drakynn or some sort of sea serpent."
 	icon_state = "limehelm"
 	worn_offsets = list("x" = 0, "y" = 2)
+	icon = 'icons/roguetown/clothing/special/donator.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/special/donator_onmob.dmi'
 
 /obj/item/clothing/head/roguetown/helmet/heavy/abyssorgreathelm/limetease
 	name = "serpentine bascinet"
 	desc = "A sturdy bascinet that seems to have been fitted with a long visor. Loosely resembles a drakynn or some sort of sea serpent."
 	icon_state = "limehelm"
 	worn_offsets = list("x" = 0, "y" = 2)
+	icon = 'icons/roguetown/clothing/special/donator.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/special/donator_onmob.dmi'
 
 /obj/item/clothing/head/roguetown/helmet/heavy/abyssorgreathelm/limetease/ComponentInitialize()
 	..()

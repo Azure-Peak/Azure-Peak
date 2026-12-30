@@ -561,9 +561,9 @@
 /obj/item/clothing/cloak/poncho/fancycoat/trimmed
 	name = "trimmed fancy coat"
 	desc = "A loose garment that is usually draped across ones upper body. No one's quite sure of its cultural origin but it does look fancy. This one has been trimmed to show ones legs. How scandalous."
-	icon = 'icons/roguetown/clothing/object/shirts.dmi'
-	mob_overlay_icon = 'icons/roguetown/clothing/onmob/shirts.dmi'
-	sleeved = 'icons/roguetown/clothing/onmob/sleeves/sleeves_shirts.dmi'
+	icon = 'icons/roguetown/clothing/object/overwear.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/onmob/overwear.dmi'
+	sleeved = 'icons/roguetown/clothing/onmob/sleeves/sleeves_overwear.dmi'
 	icon_state = "noblecoattrimmed"
 	item_state = "noblecoattrimmed"
 
