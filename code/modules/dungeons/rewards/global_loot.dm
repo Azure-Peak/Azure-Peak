@@ -32,10 +32,6 @@ GLOBAL_LIST_INIT(dungeon_global_utilities, list(
 	/obj/item/storage/backpack/rogue/satchel/artifact = 1,
 	/obj/item/storage/backpack/rogue/satchel/beltpack/artifact = 1,
 	/obj/item/clothing/cloak/wickercloak/artifact = 1,
-	/obj/item/clothing/ring/glow/artifact/red = 1,
-	/obj/item/clothing/ring/glow/artifact/blue = 1,
-	/obj/item/clothing/ring/glow/artifact/green = 1,
-	/obj/item/clothing/ring/glow/artifact/psy = 1,
 	/datum/dungeon_loot_batch/ringing_stones = 1,
 	/datum/dungeon_loot_batch/tinctures = 1,
 	/datum/dungeon_loot_batch/dendor_tinctures = 1,
@@ -120,12 +116,6 @@ GLOBAL_LIST_INIT(dungeon_global_gear, list(
 
 GLOBAL_LIST_INIT(dungeon_bonus_loot, list(
 	/obj/item/rogueweapon/sword/long/kriegmesser/artifact/fake = 1,
-))
-
-GLOBAL_LIST_INIT(dungeon_replicas, list(
-	/obj/item/clothing/ring/glow/replica/red = 1,
-	/obj/item/clothing/ring/glow/replica/blue = 1,
-	/obj/item/clothing/ring/glow/replica/green = 1,
 ))
 
 // Each tincture is worth less than a single unique item so they'll come in a batch
