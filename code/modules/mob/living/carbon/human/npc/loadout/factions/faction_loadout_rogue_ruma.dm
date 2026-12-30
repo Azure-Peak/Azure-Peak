@@ -80,6 +80,7 @@
 
 /datum/npc_loadout/armor/light/rogue_ruma_exile
 	head = /obj/item/clothing/head/roguetown/mentorhat
+	neck = /obj/item/clothing/neck/roguetown/leather
 	shirt = list(
 		/obj/item/clothing/suit/roguetown/shirt/undershirt/eastshirt1,
 		/obj/item/clothing/suit/roguetown/shirt/undershirt/eastshirt2,

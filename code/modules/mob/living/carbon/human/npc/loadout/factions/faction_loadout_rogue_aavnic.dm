@@ -82,7 +82,9 @@
 
 /datum/npc_loadout/armor/light/rogue_aavnic_outrider
 	custom_fit_slots = list("armor")
-	head = /obj/item/clothing/head/roguetown/papakha
+	head = /obj/item/clothing/head/roguetown/helmet/leather
+	head_aesthetic = /obj/item/clothing/head/roguetown/papakha
+	neck = /obj/item/clothing/neck/roguetown/leather
 	cloak = /obj/item/clothing/cloak/cape/red
 	armor = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy/chargah
 	pants = /obj/item/clothing/under/roguetown/heavy_leather_pants

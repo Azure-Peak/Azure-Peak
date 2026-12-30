@@ -10,7 +10,7 @@ CACHE = ROOT / "data/npc_map_icons.json"
 ROOTS = ("/obj/item", "/datum/npc_", "/mob/")
 SLOTS = (
     "head", "mask", "neck", "wrists", "gloves", "cloak", "armor", "shirt", "pants", "shoes", "belt",
-    "l_hand", "r_hand",
+    "l_hand", "r_hand", "head_aesthetic", "armor_aesthetic",
 )
 VARS = {
     *SLOTS, "icon", "icon_state", "mob_overlay_icon", "color",

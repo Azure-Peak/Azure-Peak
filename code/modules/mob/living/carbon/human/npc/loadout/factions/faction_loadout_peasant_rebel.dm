@@ -58,7 +58,7 @@
 	threat_point = THREAT_HIGH
 	ai_controller = /datum/ai_controller/human_npc/bomber
 	loadouts = list(
-		/datum/npc_loadout/armor/light/peasant_rebel,
+		/datum/npc_loadout/armor/light/peasant_rebel_militiaman,
 		/datum/npc_loadout/kit/peasant_rebel_bombs,
 	)
 
@@ -74,7 +74,8 @@
 		NPC_NOTHING = 1,
 	)
 	cloak = /obj/item/clothing/cloak/sash
-	shirt = list(
+	armor = /obj/item/clothing/suit/roguetown/armor/gambeson/light
+	armor_aesthetic = list(
 		/obj/item/clothing/suit/roguetown/shirt/undershirt = 1,
 		/obj/item/clothing/suit/roguetown/shirt/undershirt/brown = 1,
 	)

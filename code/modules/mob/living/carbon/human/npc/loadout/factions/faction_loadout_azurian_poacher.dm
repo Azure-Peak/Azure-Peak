@@ -41,7 +41,9 @@
 
 /datum/npc_loadout/armor/light/azurian_poacher
 	custom_fit_slots = list("head", "cloak")
-	head = /obj/item/clothing/head/roguetown/roguehood/darkgreen
+	head = /obj/item/clothing/head/roguetown/helmet/leather
+	head_aesthetic = /obj/item/clothing/head/roguetown/roguehood/darkgreen
+	neck = /obj/item/clothing/neck/roguetown/leather
 	mask = list(
 		/obj/item/clothing/mask/rogue/wildguard = 1,
 		NPC_NOTHING = 2,

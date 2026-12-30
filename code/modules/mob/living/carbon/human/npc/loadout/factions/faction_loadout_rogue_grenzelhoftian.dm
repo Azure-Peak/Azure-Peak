@@ -91,6 +91,8 @@
 
 /datum/npc_loadout/armor/light/rogue_grenzelhoftian_recruit
 	custom_fit_slots = list("cloak")
+	head = /obj/item/clothing/head/roguetown/helmet/leather
+	neck = /obj/item/clothing/neck/roguetown/leather
 	cloak = /obj/item/clothing/cloak/tabard/stabard/grenzelhoft
 	armor = /obj/item/clothing/suit/roguetown/armor/gambeson/light
 	pants = /obj/item/clothing/under/roguetown/heavy_leather_pants/grenzelpants

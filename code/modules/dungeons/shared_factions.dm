@@ -739,6 +739,36 @@
 		/obj/item/rogueweapon/mace/cudgel/flanged/artifact = 1,
 	)
 
+/datum/dungeon_faction/freebooters
+	name = "freebooters"
+	faction_id = QUEST_FACTION_FREEBOOTER
+	boss_types = list(
+		/mob/living/carbon/human/species/human/northern/freebooter_captain = 1,
+	)
+	boss_guard_types = list(
+		/mob/living/carbon/human/species/human/northern/freebooter = 2,
+		/mob/living/carbon/human/species/human/northern/freebooter/bruiser = 1,
+		/mob/living/carbon/human/species/human/northern/freebooter/crossbowman = 1,
+	)
+	mook_types = list(
+		/mob/living/carbon/human/species/human/northern/freebooter/deckhand = 1,
+	)
+	guard_types = list(
+		/mob/living/carbon/human/species/human/northern/freebooter/deckhand = 3,
+		/mob/living/carbon/human/species/human/northern/freebooter = 4,
+		/mob/living/carbon/human/species/human/northern/freebooter/bruiser = 2,
+		/mob/living/carbon/human/species/human/northern/freebooter/crossbowman = 2,
+	)
+	elite_types = list(
+		/mob/living/carbon/human/species/human/northern/freebooter/mate = 1,
+	)
+	completion_pool = list(
+		/obj/item/rogueweapon/sword/sabre/artifact = 1,
+		/obj/item/grapplinghook/artifact = 1,
+		/obj/item/reagent_containers/glass/bottle/waterskin/bound/artifact/drunkard = 1,
+		/obj/item/clothing/mask/cigarette/rollie/zigar/artifact = 1,
+	)
+
 /datum/dungeon_faction/baothans
 	name = "Baothan cultists"
 	faction_id = QUEST_FACTION_BAOTHAN_CULT

@@ -5,6 +5,8 @@
 	var/list/custom_fit_types
 	var/list/bound_types
 	var/custom_fit_kit = FALSE
+	var/head_aesthetic
+	var/armor_aesthetic
 
 /datum/outfit/npc/pre_equip(mob/living/carbon/human/H, visualsOnly = FALSE)
 	. = ..()
@@ -28,6 +30,26 @@
 		var/source_type = steel_swaps?[gear.type]
 		if(source_type)
 			gear.AddComponent(/datum/component/scavenged, H, source_type)
+
+/datum/outfit/npc/proc/add_aesthetics(mob/living/carbon/human/H)
+	add_aesthetic(H, H.head, head_aesthetic)
+	add_aesthetic(H, H.wear_armor, armor_aesthetic)
+
+/datum/outfit/npc/proc/add_aesthetic(mob/living/carbon/human/H, obj/item/clothing/host, aesthetic_type)
+	if(!host || !ispath(aesthetic_type, /obj/item/clothing))
+		return
+	var/datum/component/storage/host_storage = host.GetComponent(/datum/component/storage)
+	if(!host_storage)
+		return
+	var/obj/item/clothing/aesthetic = new aesthetic_type(H.loc)
+	if(aesthetic.armor?.stab > 0 || aesthetic.armor?.blunt > 0)
+		aesthetic.loadoutize()
+	if(!host_storage.can_be_inserted(aesthetic, TRUE, H) || !host_storage.handle_item_insertion(aesthetic, TRUE, H))
+		qdel(aesthetic)
+		return
+	if(host.GetComponent(/datum/component/custom_fit))
+		aesthetic.AddComponent(/datum/component/custom_fit, H)
+	host_storage.update_icon()
 
 /datum/outfit/npc/proc/apply_loadouts(mob/living/carbon/human/H, visualsOnly = FALSE)
 	for(var/path in loadouts)

@@ -23,7 +23,7 @@
 		/datum/dungeon_faction/orc_stronghold/gronn = 10,
 		/datum/dungeon_faction/rogue_kazengunese = 15,
 		/datum/dungeon_faction/rogue_azurcaephans = 10,
-		/datum/dungeon_faction/drow = 10,
+		/datum/dungeon_faction/freebooters = 10,
 	)
 
 /datum/map_template/dungeon_layout/bandit_fortress

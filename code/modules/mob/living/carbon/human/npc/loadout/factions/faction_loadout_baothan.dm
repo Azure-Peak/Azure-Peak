@@ -110,17 +110,19 @@
 
 /datum/npc_loadout/armor/light/baothan_cultist
 	id = /obj/item/clothing/neck/roguetown/psicross/inhumen/baotha/wood
-	shirt = /obj/item/clothing/suit/roguetown/shirt/undershirt/magenta
+	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/light/magenta
 	pants = /obj/item/clothing/under/roguetown/tights/magenta
 	shoes = /obj/item/clothing/shoes/roguetown/simpleshoes
 	belt = /obj/item/storage/belt/rogue/leather
 
 /datum/npc_loadout/armor/light/baothan_knifeman
-	head = /obj/item/clothing/head/roguetown/roguehood/shalal/magenta
+	head = /obj/item/clothing/head/roguetown/helmet/leather
+	head_aesthetic = /obj/item/clothing/head/roguetown/roguehood/shalal/magenta
+	neck = /obj/item/clothing/neck/roguetown/leather
 	mask = /obj/item/clothing/mask/rogue/faceveil
 	id = /obj/item/clothing/neck/roguetown/psicross/inhumen/baotha/wood
 	armor = /obj/item/clothing/suit/roguetown/armor/leather
-	shirt = /obj/item/clothing/suit/roguetown/shirt/undershirt/magenta
+	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/light/magenta
 	gloves = /obj/item/clothing/gloves/roguetown/fingerless_leather
 	pants = /obj/item/clothing/under/roguetown/trou/leather
 	shoes = /obj/item/clothing/shoes/roguetown/boots/leather
@@ -144,7 +146,7 @@
 	id = /obj/item/clothing/neck/roguetown/psicross/inhumen/baotha/wood
 	cloak = /obj/item/clothing/cloak/raincloak/magenta
 	armor = /obj/item/clothing/suit/roguetown/armor/gambeson/baotha
-	shirt = /obj/item/clothing/suit/roguetown/shirt/undershirt/magenta
+	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/light/magenta
 	gloves = /obj/item/clothing/gloves/roguetown/fingerless_leather
 	wrists = /obj/item/clothing/wrists/roguetown/bracers/leather/baotha
 	pants = /obj/item/clothing/under/roguetown/skirt/baotha

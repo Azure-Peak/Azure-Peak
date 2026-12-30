@@ -12,6 +12,7 @@
 #define QUEST_FACTION_ROGUE_GRENZELHOFTIAN "rogue_grenzelhoftian"
 #define QUEST_FACTION_POACHER "poacher"
 #define QUEST_FACTION_PEASANT_REBEL "peasant_rebel"
+#define QUEST_FACTION_FREEBOOTER "freebooter"
 #define QUEST_FACTION_ORC "orc"
 #define QUEST_FACTION_GRONNMAN "gronnman"
 #define QUEST_FACTION_BOGMAN "bogman"

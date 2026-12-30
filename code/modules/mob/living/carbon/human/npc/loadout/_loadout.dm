@@ -176,6 +176,8 @@ GLOBAL_LIST_INIT(npc_parts, build_npc_parts())
 	var/accessory
 	var/l_hand
 	var/r_hand
+	var/head_aesthetic
+	var/armor_aesthetic
 
 /datum/npc_loadout/proc/apply(datum/outfit/npc/outfit, mob/living/carbon/human/H, visualsOnly = FALSE)
 	if(!istype(outfit))
@@ -201,6 +203,10 @@ GLOBAL_LIST_INIT(npc_parts, build_npc_parts())
 		outfit.vars[slot] = resolved
 		if(slot in custom_fit_slots)
 			LAZYOR(outfit.custom_fit_types, resolved)
+	if(!isnull(head_aesthetic))
+		outfit.head_aesthetic = resolve_npc_pick(head_aesthetic)
+	if(!isnull(armor_aesthetic))
+		outfit.armor_aesthetic = resolve_npc_pick(armor_aesthetic)
 	for(var/path in bound_weapons)
 		LAZYOR(outfit.bound_types, path)
 	for(var/path in scavenged_from)

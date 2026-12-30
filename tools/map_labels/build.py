@@ -68,6 +68,7 @@ FACTION_COLORS = {
     "DWARF": (225, 150, 95),
     "ETRUSC": (120, 215, 150),
     "FORLORN": (190, 190, 215),
+    "FREEBTR": (110, 180, 235),
     "FREI": (170, 205, 255),
     "GARR": (95, 155, 255),
     "GRENZ": (250, 225, 80),
@@ -217,7 +218,7 @@ def make_recipe(source, label, typepaths):
     hands = []
     outfit = next(filter(None, map(source.outfit, typepaths)), {})
     for slot in (*WORN_LAYERS, "r_hand", "l_hand"):
-        if item := outfit.get(slot):
+        for item in filter(None, (outfit.get(slot), outfit.get(f"{slot}_aesthetic"))):
             held = slot.endswith("_hand")
             icon = source.get(item, "icon" if held else "mob_overlay_icon")
             if not icon and slot == "head":

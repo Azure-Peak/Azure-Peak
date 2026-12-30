@@ -79,6 +79,7 @@ GLOBAL_LIST_INIT(npc_custom_fit_valuables, list(
 	var/custom_fit_kit = FALSE
 	var/carries_pouch = FALSE
 	var/combat_drug
+	var/combat_drug_bound = FALSE
 	var/list/loadouts
 	var/list/variants
 	var/ai_controller
@@ -127,6 +128,7 @@ GLOBAL_LIST_INIT(npc_custom_fit_valuables, list(
 		H.Taurize(taur_type, length(taur_colors) ? pick(taur_colors) : "#ffffff")
 	var/datum/outfit/npc/outfit = build_outfit()
 	H.equipOutfit(outfit)
+	outfit.add_aesthetics(H)
 	give_custom_fit_pouch(H)
 	give_combat_drug(H)
 	weaken_chest_armor(H)
@@ -164,6 +166,8 @@ GLOBAL_LIST_INIT(npc_custom_fit_valuables, list(
 	if(!SEND_SIGNAL(H.belt, COMSIG_TRY_STORAGE_INSERT, drug, null, TRUE, TRUE))
 		qdel(drug)
 		return
+	if(combat_drug_bound)
+		drug.AddComponent(/datum/component/custom_fit, H, TRUE)
 	H.RegisterSignal(H, COMSIG_AI_BLACKBOARD_KEY_SET(BB_BASIC_MOB_CURRENT_TARGET), TYPE_PROC_REF(/mob/living/carbon/human, take_combat_drug))
 
 /mob/living/carbon/human/proc/take_combat_drug()

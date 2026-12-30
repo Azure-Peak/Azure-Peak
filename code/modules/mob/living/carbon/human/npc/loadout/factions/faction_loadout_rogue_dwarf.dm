@@ -90,6 +90,7 @@
 /datum/npc_loadout/armor/light/rogue_dwarf_miner
 	cloak = /obj/item/clothing/cloak/apron/blacksmith
 	head = /obj/item/clothing/head/roguetown/helmet/kettle/minershelm
+	neck = /obj/item/clothing/neck/roguetown/leather
 	armor = /obj/item/clothing/suit/roguetown/armor/gambeson
 	pants = /obj/item/clothing/under/roguetown/heavy_leather_pants
 	shoes = /obj/item/clothing/shoes/roguetown/boots/leather

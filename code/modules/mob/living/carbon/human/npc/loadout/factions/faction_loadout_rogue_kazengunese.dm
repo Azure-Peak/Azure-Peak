@@ -94,7 +94,9 @@
 //** ARMOR **//
 
 /datum/npc_loadout/armor/light/rogue_kazengunese_levy
-	head = /obj/item/clothing/head/roguetown/durag
+	head = /obj/item/clothing/head/roguetown/helmet/leather
+	head_aesthetic = /obj/item/clothing/head/roguetown/durag
+	neck = /obj/item/clothing/neck/roguetown/leather
 	armor = /obj/item/clothing/suit/roguetown/armor/gambeson/dark
 	shirt = /obj/item/clothing/suit/roguetown/shirt/undershirt/eastshirt2
 	pants = /obj/item/clothing/under/roguetown/heavy_leather_pants
