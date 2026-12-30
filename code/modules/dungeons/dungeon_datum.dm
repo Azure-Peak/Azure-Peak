@@ -97,6 +97,8 @@
 	var/active = FALSE
 	var/presence_timer
 	var/occupation_count = 0
+	var/repopulates = TRUE
+	var/drops_artifacts = TRUE
 	var/reoccupy_delay = DUNGEON_REOCCUPY_DELAY
 	var/reoccupy_timer
 	var/reoccupy_pending = FALSE
@@ -398,6 +400,9 @@
 		gear.AddComponent(/datum/component/dungeon_gear, src)
 
 /datum/dungeon/proc/claim_mapped_mob(mob/living/mapped)
+	if(!repopulates)
+		addtimer(CALLBACK(src, PROC_REF(tag_gear), WEAKREF(mapped)), CONTRACT_GEAR_MARK_DELAY)
+		return
 	claim_mob(mapped, list(FACTION_DUNGEON, FACTION_DUNGEON_2))
 	mapped_mobs += new /datum/dungeon_mapped_mob(mapped)
 
@@ -605,7 +610,8 @@
 		record_round_statistic(STATS_DUNGEON_CHALLENGES_WON)
 	set_fog(FALSE)
 	set_boss_gates_open(TRUE)
-	reoccupy_timer = addtimer(CALLBACK(src, PROC_REF(on_reoccupy_due)), reoccupy_delay, TIMER_STOPPABLE)
+	if(repopulates)
+		reoccupy_timer = addtimer(CALLBACK(src, PROC_REF(on_reoccupy_due)), reoccupy_delay, TIMER_STOPPABLE)
 	file_report()
 	if(layout)
 		record_clearers()
@@ -623,6 +629,9 @@
 	region?.reduce_latent_ambush(threat_bands_cleared * THREAT_POINTS_PER_BAND)
 
 /datum/dungeon/proc/spawn_reward(extra_rolls = 0)
+	if(!drops_artifacts)
+		spawn_valuables()
+		return
 	var/list/global_gear = GLOB.dungeon_global_gear.Copy()
 	var/list/global_utilities = GLOB.dungeon_global_utilities.Copy()
 	var/list/faction_pool = merge_loot(occupier?.completion_pool, occupier2?.completion_pool)

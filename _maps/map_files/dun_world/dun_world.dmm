@@ -18280,9 +18280,7 @@
 /obj/structure/chair/wood/rogue/chair5{
 	dir = 1
 	},
-/mob/living/simple_animal/hostile/boss/lich{
-	dir = 1
-	},
+/obj/effect/landmark/dungeon_boss,
 /turf/open/floor/rogue/carpet/lord/center,
 /area/rogue/under/cave/licharena/bossroom)
 "dhH" = (
@@ -37242,7 +37240,7 @@
 /turf/closed/mineral/random/rogue,
 /area/rogue/outdoors/woods/south)
 "gqx" = (
-/mob/living/carbon/human/species/lizardfolk/psy_vault_guard/caster,
+/obj/effect/landmark/dungeon_boss,
 /turf/open/floor/rogue/cobble,
 /area/rogue/under/cave/his_vault/four)
 "gqy" = (

@@ -127,7 +127,7 @@
 	populate(boss_type)
 
 /datum/dungeon/proc/record_turf_change(turf/tile)
-	if(layout || !boss_spawn || changed_tiles[tile])
+	if(layout || !boss_spawn || !repopulates || changed_tiles[tile])
 		return
 	changed_tiles[tile] = new /datum/dungeon_layout_tile(tile)
 

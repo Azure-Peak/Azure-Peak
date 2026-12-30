@@ -108,7 +108,7 @@ SUBSYSTEM_DEF(dungeons)
 /datum/controller/subsystem/dungeons/proc/roll_rumors()
 	var/list/candidates = list()
 	for(var/datum/dungeon/dungeon as anything in dungeons)
-		if(dungeon.occupier && (dungeon.portal || !dungeon.layout))
+		if(dungeon.occupier && dungeon.drops_artifacts && (dungeon.portal || !dungeon.layout))
 			candidates += dungeon
 	var/list/reserved_tags = DUNGEON_RUMOR_RESERVED_TAGS
 	var/rumors_left = DUNGEON_RUMOR_COUNT
