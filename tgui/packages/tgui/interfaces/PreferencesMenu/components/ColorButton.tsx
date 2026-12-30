@@ -38,13 +38,13 @@ export const ColorButton = (
 
   if (style === undefined) {
     style = {
-      border: '1px solid #fff',
+      border: '1px solid var(--pm-swatch-border)',
       outline: '1px solid var(--color-border)',
       color: backgroundColor,
     };
   } else {
     style = {
-      border: '1px solid #fff',
+      border: '1px solid var(--pm-swatch-border)',
       outline: '1px solid var(--color-border)',
       color: backgroundColor,
       ...style,

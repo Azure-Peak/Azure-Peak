@@ -274,11 +274,11 @@ const Sidebar = () => {
               <Button fluid icon="baby" onClick={() => act('agevet')}>
                 Verified:{' '}
                 {agevet ? (
-                  <Box inline color="#74cde0">
+                  <Box inline color="var(--pm-verified)">
                     YAE!
                   </Box>
                 ) : (
-                  <Box inline color="#897472">
+                  <Box inline color="var(--pm-unverified)">
                     NAE?
                   </Box>
                 )}

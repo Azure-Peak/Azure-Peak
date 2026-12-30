@@ -23,7 +23,7 @@ export const CollapsibleShared = (props: Props) => {
       <Button
         fluid
         color={transparent ? 'transparent' : undefined}
-        textColor={transparent ? 'white' : undefined}
+        textColor={transparent ? 'var(--pm-strong)' : undefined}
         icon={open ? 'chevron-down' : 'chevron-right'}
         onClick={() => setOpen(!open)}
       >

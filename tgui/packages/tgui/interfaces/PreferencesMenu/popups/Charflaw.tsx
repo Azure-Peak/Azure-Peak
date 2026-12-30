@@ -188,7 +188,7 @@ const CharflawButton = (props: CharflawButtonProps) => {
               ) : null}
               {reason ? <Stack.Item color={color}>{reason}</Stack.Item> : null}
               {cf.needs_extra_vice ? (
-                <Stack.Item fontSize={0.9} color="yellow">
+                <Stack.Item fontSize={0.9} color="var(--pm-required)">
                   Needs extra vice.
                 </Stack.Item>
               ) : null}

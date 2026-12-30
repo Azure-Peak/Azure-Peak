@@ -74,6 +74,15 @@
   --color-bad: var(--p-seal-red);
   --color-average: var(--p-seal-amber);
 
+  --tabs-container-background: transparent;
+  --tab-color: #{map.get($t, 'ink-soft')};
+  --tab-color-selected: #{$selected-text};
+  --tab-background-hover: #{$hover-bg};
+  --tab-background-selected: #{$selected-bg};
+
+  --slider-cursor-color: #{$ink};
+  --modal-background: #{$bg};
+
   &,
   .Window,
   .Layout,
@@ -219,6 +228,49 @@
     &.selected {
       background: $selected-bg;
       color: $selected-text;
+    }
+  }
+
+  .Slider {
+    --progress-bar-fill: #{$selected-bg};
+    --progress-bar-background: #{$field-bg};
+    border-color: $line;
+    color: $ink;
+  }
+
+  .Modal {
+    border: 1px solid $line;
+  }
+
+  .Tooltip {
+    border: 1px solid $line;
+  }
+
+  .ImageButton.ImageButton__color--default {
+    background-color: $control-bg;
+    border-color: $line;
+
+    .ImageButton__content {
+      color: $ink;
+    }
+
+    &:not(.ImageButton--fluid) .ImageButton__content {
+      background-color: $field-bg;
+      border-top-color: $line;
+    }
+
+    &:not(.ImageButton--disabled, .ImageButton--noAction):hover {
+      background-color: $hover-bg;
+      border-color: $hover-border;
+    }
+
+    &.ImageButton--selected {
+      background-color: $selected-bg;
+      border-color: map.get($t, 'selected-border');
+
+      .ImageButton__content {
+        color: $selected-text;
+      }
     }
   }
 

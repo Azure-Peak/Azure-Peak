@@ -68,7 +68,7 @@
 // Everything is prefixed with this
 .PreferencesMenu {
   // we need this because the default tab text color is too faint
-  --tab-color: #ccc;
+  --tab-color: var(--pm-tab);
 
   &__Sidebar {
     &__Scrollable {
@@ -415,6 +415,37 @@
       grid-column: 3 / 4;
     }
   }
+}
+
+:root {
+  --pm-tab: #ccc;
+  --pm-strong: var(--color-white);
+  --pm-required: var(--color-yellow);
+  --pm-cost: var(--color-white);
+  --pm-hint-underline: rgba(255, 255, 255, 0.8);
+  --pm-swatch-border: #fff;
+  --pm-verified: #74cde0;
+  --pm-unverified: #897472;
+  --pm-class-locked: #a59461;
+  --pm-class-banned: #a70202;
+  --pm-class-full: #6d6d6c;
+}
+
+.theme-parchment:root,
+.theme-parchment-vellum:root,
+.theme-parchment-leatherbound:root,
+.theme-parchment-classic-black:root {
+  --pm-tab: var(--p-ink-soft);
+  --pm-strong: var(--p-ink);
+  --pm-required: var(--p-seal-amber);
+  --pm-cost: var(--p-seal-amber);
+  --pm-hint-underline: var(--p-ink-faint);
+  --pm-swatch-border: var(--p-ink-faint);
+  --pm-verified: var(--p-seal-blue);
+  --pm-unverified: var(--p-ink-faint);
+  --pm-class-locked: var(--p-ink-soft);
+  --pm-class-banned: var(--p-seal-red);
+  --pm-class-full: var(--p-ink-faint);
 }
 
 // These define the cs-colors for each theme supported, add new entries with new

@@ -31,7 +31,7 @@ GLOBAL_LIST_EMPTY(chosen_names)
 
 	var/tgui_lock = TRUE
 	var/tgui_theme = "azure_default"
-	var/parchment_skin = "leatherbound"
+	var/parchment_skin = "classic_black"
 	var/statbrowser_theme = "dark"
 	var/vv_dark_mode = TRUE
 	var/windowflashing = TRUE

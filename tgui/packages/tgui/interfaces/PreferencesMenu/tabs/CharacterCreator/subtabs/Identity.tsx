@@ -111,7 +111,7 @@ export const SubtabIdentityCardInfo = () => {
               Race:
             </Box>
           }
-          labelColor="yellow"
+          labelColor="var(--pm-required)"
           tooltip="SELECT THIS FIRST! Selecting race will reset all visual features and some gameplay options."
           tooltipPosition="bottom-start"
         >
@@ -702,7 +702,7 @@ export const VirtueEntry = (props: { entry: VirtueWithMetadata }) => {
         <Stack.Item>
           {slot_name}{' '}
           {virtue.tricost > 0 ? (
-            <Box inline textColor="white">
+            <Box inline textColor="var(--pm-cost)">
               ({virtue.tricost} TRI)
             </Box>
           ) : null}
