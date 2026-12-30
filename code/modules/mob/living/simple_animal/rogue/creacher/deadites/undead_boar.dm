@@ -59,6 +59,7 @@
 	blood_toll_bucket = STATS_KILLED_DEADITES
 	faction = list(FACTION_ZOMBIE)
 	threat_point = THREAT_ELITE
+	natural_wdef = SIMPLEMOB_NATURAL_WDEF_STRONG
 	health = TERRORHOG_HEALTH
 	maxHealth = TERRORHOG_HEALTH
 	STASTR = 14
@@ -71,10 +72,10 @@
 	canparry = TRUE
 	d_intent = INTENT_PARRY
 	setparrytime = 12
-	base_intents = list(/datum/intent/simple/terrorhog_trample)
+	base_intents = list(/datum/intent/simple/terrorhog_trample, /datum/intent/simple/body_slam)
 	melee_damage_lower = 35
 	melee_damage_upper = 45
-	attack_sound = 'sound/combat/rend_hit.ogg'
+	attack_sound = BLADEWOOSH_LARGE
 	environment_smash = ENVIRONMENT_SMASH_STRUCTURES
 	aggressive = 1
 	deaggroprob = 0

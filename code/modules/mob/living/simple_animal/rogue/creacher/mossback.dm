@@ -15,7 +15,7 @@
 	emote_hear = null
 	emote_see = null
 	see_in_dark = 10
-	base_intents = list(/datum/intent/simple/claw/mossback)
+	base_intents = list(/datum/intent/simple/claw/mossback, /datum/intent/simple/claw/mossback/crush)
 	botched_butcher_results = list (/obj/item/reagent_containers/food/snacks/rogue/meat/crab = 1, /obj/item/alch/viscera = 1)
 	butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/crab = 3,
 							/obj/item/alch/viscera = 2)

@@ -13,7 +13,7 @@
 	emote_see = null
 	speak_chance = 1
 	see_in_dark = 6
-	base_intents = list(/datum/intent/simple/claw/boar)
+	base_intents = list(/datum/intent/simple/claw/boar, /datum/intent/simple/body_slam)
 	// Like a pig, but some of the meat and fat drops are exchanged for hide instead.
 	botched_butcher_results = list(
 		/obj/item/reagent_containers/food/snacks/rogue/meat/fatty = 2,
@@ -47,6 +47,7 @@
 	head_butcher = /obj/item/natural/head/boar
 	faction = list(FACTION_BOARS)
 	threat_point = THREAT_ELITE
+	natural_wdef = SIMPLEMOB_NATURAL_WDEF_STRONG
 	ambush_faction = "wildlife"
 	mob_biotypes = MOB_ORGANIC|MOB_BEAST
 	health = BOAR_HEALTH
@@ -58,6 +59,7 @@
 	)
 	footstep_type = FOOTSTEP_MOB_BAREFOOT
 	STASTR = 15
+	STACON = 20
 	STASPD = 13
 	deaggroprob = 0
 	food = 0
@@ -77,6 +79,7 @@
 		gender = FEMALE
 	update_icon()
 	ai_controller.set_blackboard_key(BB_BASIC_FOODS, food_type)
+	ADD_TRAIT(src, TRAIT_MANEATER_IMMUNE, TRAIT_GENERIC)
 	var/datum/action/cooldown/spell/telegraphed_strike/mob_ability/boar_charge/charge = new charge_type(src)
 	charge.Grant(src)
 
@@ -103,6 +106,7 @@
 /datum/intent/simple/claw/boar
 	clickcd = BOAR_ATTACK_SPEED
 	name = "tusks"
+	icon_state = "ingouge"
 	attack_verb = list("gores", "impales", "eviscerates")
 	penfactor = PEN_HEAVY
 	blade_class = BCLASS_STAB

@@ -56,6 +56,7 @@
 	var/damfactor = 1
 	/// Multiplied armour penetration modifier.
 	var/penfactor = PEN_NONE
+	var/wbalance = WBALANCE_NORMAL
 	/// Whether the intent itself has integrity damage modifier. Used for rend.
 	var/intent_intdamage_factor = 1
 	/// Intent's demolition mod. Applied to structures / objects and shields.
@@ -72,6 +73,8 @@
 	var/last_prewarning_sound = 0
 	var/swingdelay = 0
 	var/swingdelay_type = SWINGDELAY_NORMAL
+	var/ai_reuse_cooldown = 0
+	var/ai_next_use = 0
 	/// Causes a return in /attack() but still allows to be used in attackby()
 	var/no_attack = FALSE
 	/// Range in tiles for melee attacks.
@@ -871,11 +874,28 @@
 			to_chat(M, span_green("[user] waves friendly at [M]."))
 	return
 
+/datum/intent/proc/natural_wbalance()
+	if(masteritem)
+		return WBALANCE_NORMAL
+	return wbalance
+
+/datum/intent/proc/is_red_swing()
+	return swingdelay_type == SWINGDELAY_CANCEL || swingdelay_type == SWINGDELAY_CANCELSLOW
+
+/datum/intent/proc/ai_ready()
+	return world.time >= ai_next_use
+
+/datum/intent/proc/mark_ai_used()
+	if(ai_reuse_cooldown > 0)
+		ai_next_use = world.time + ai_reuse_cooldown
+
 // Simplemob-specific Intents.
-	// Exclusively found on NPCs that directly have their attacks coded in, instead of relying on external weapons.
+// Exclusively found on NPCs that directly have their attacks coded in, instead of relying on external weapons.
 /datum/intent/simple
 	miss_text = "swings at nothing"
 	miss_sound = "punchwoosh"
+	var/self_vulnerable = 0
+	var/melee_damage_type
 
 /datum/intent/simple/headbutt
 	name = "headbutt"
@@ -895,7 +915,7 @@
 
 /datum/intent/simple/claw
 	name = "claw"
-	icon_state = "instrike"
+	icon_state = "inclaw"
 	attack_verb = list("claws", "pecks")
 	animname = "cut"
 	blade_class = BCLASS_CUT

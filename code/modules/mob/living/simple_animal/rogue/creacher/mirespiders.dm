@@ -110,6 +110,7 @@
 
 	faction = list(FACTION_ZOMBIE, FACTION_SPIDERS)
 	threat_point = THREAT_ELITE
+	natural_wdef = SIMPLEMOB_NATURAL_WDEF_STRONG
 	ambush_faction = "mirespiders"
 	attack_sound = list('sound/vo/mobs/spider/attack (1).ogg','sound/vo/mobs/spider/attack (2).ogg','sound/vo/mobs/spider/attack (3).ogg','sound/vo/mobs/spider/attack (4).ogg')
 
@@ -204,6 +205,7 @@
 
 /datum/intent/simple/bite/mirespider_lurker
 	clickcd = MIRESPIDER_LURKER_ATTACK_SPEED
+	wbalance = WBALANCE_SWIFT
 
 /mob/living/simple_animal/hostile/rogue/mirespider_lurker/proc/add_follower(mob/living/simple_animal/hostile/retaliate/rogue/mirespider)
 	if (!(mirespider in followers))
@@ -234,6 +236,7 @@
 
 	faction = list(FACTION_ZOMBIE, FACTION_SPIDERS)
 	threat_point = THREAT_ELITE
+	natural_wdef = SIMPLEMOB_NATURAL_WDEF_STRONG
 	ambush_faction = "mirespiders"
 	attack_sound = list('sound/vo/mobs/spider/attack (1).ogg','sound/vo/mobs/spider/attack (2).ogg','sound/vo/mobs/spider/attack (3).ogg','sound/vo/mobs/spider/attack (4).ogg')
 

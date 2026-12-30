@@ -1,6 +1,6 @@
 /datum/action/cooldown/spell/telegraphed_strike/mob_ability/deepone_pounce
 	name = "Pounce"
-	desc = "Gathers momentum and leaps forward onto its target, knocking down anything in its trajectory."
+	desc = "Gathers momentum and leaps forward onto its target, striking the first foe in its trajectory."
 	button_icon_state = "pounce"
 	cooldown_time = 15 SECONDS
 	npc_min_range = 2
@@ -12,7 +12,6 @@
 
 	var/step_delay = 0.3
 	var/pounce_damage = 32
-	var/knockdown_duration = 3 SECONDS
 
 /datum/action/cooldown/spell/telegraphed_strike/mob_ability/deepone_pounce/get_pattern_offsets()
 	. = list()
@@ -64,7 +63,6 @@
 
 /datum/action/cooldown/spell/telegraphed_strike/mob_ability/deepone_pounce/proc/pounce_hit(mob/living/hound, mob/living/victim)
 	victim.visible_message(span_userdanger("[hound] pounces on [victim]!"))
-	victim.Knockdown(knockdown_duration)
 	victim.apply_status_effect(/datum/status_effect/debuff/vulnerable, 4 SECONDS)
 	arcyne_strike(hound, victim, null, pounce_damage, BODY_ZONE_CHEST, BCLASS_BLUNT, spell_name = name, skip_animation = TRUE, exact_zone = TRUE)
 	playsound(victim, 'sound/combat/hits/blunt/metalblunt (1).ogg', 75, TRUE)

@@ -1,5 +1,6 @@
 /mob/living/simple_animal/hostile/retaliate/rogue/saiga/undead
 	threat_point = THREAT_ELITE
+	natural_wdef = SIMPLEMOB_NATURAL_WDEF_STRONG
 	anatomy_type = /datum/anatomy/quadruped/undead
 	name = "deadite saiga"
 	desc = "A deadite saiga, its eyes glow with an eerie light."
@@ -9,7 +10,7 @@
 	icon_dead = "saiga_dead"
 	livestock_profile = null
 
-	base_intents = list(/datum/intent/simple/headbutt/saiga)
+	base_intents = list(/datum/intent/simple/headbutt/saiga, /datum/intent/simple/body_slam/heavy)
 
 	health = SAIGA_HEALTH_UNDEAD
 	maxHealth = SAIGA_HEALTH_UNDEAD

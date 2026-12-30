@@ -115,8 +115,9 @@
 /turf/closed/wall/attack_animal(mob/living/simple_animal/M)
 	M.changeNext_move(CLICK_CD_MELEE)
 	M.do_attack_animation(src)
+	if(M.melee_damage_upper && attacked_sound)
+		playsound(src, attacked_sound, 100, FALSE)
 	if((M.environment_smash & ENVIRONMENT_SMASH_WALLS) || (M.environment_smash & ENVIRONMENT_SMASH_RWALLS))
-		playsound(src, 'sound/blank.ogg', 100, TRUE)
 		dismantle_wall(1)
 		return
 
