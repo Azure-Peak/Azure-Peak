@@ -10,6 +10,7 @@
 		/mob/living/carbon/human/species/human/northern/rogue_kazengunese/swordsman = 20,
 		/mob/living/carbon/human/species/human/northern/rogue_kazengunese/archer = 20,
 		/mob/living/carbon/human/species/human/northern/rogue_kazengunese/levy = 30,
+		/mob/living/carbon/human/species/human/northern/rogue_kazengunese/assassin = 10,
 	)
 	boss_mob_types = list(
 		/mob/living/carbon/human/species/human/northern/hangyaku_kouken/rogue = 50,

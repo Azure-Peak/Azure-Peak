@@ -27,6 +27,12 @@
 	npc_archetype = /datum/npc_archetype/rogue_kazengunese/elite
 	threat_point = THREAT_DEADLY
 
+/mob/living/carbon/human/species/human/northern/rogue_kazengunese/assassin
+	MAP_LABEL("KAZEN - ASSASSIN")
+	npc_archetype = /datum/npc_archetype/rogue_kazengunese/assassin
+	threat_point = THREAT_DANGEROUS
+	d_intent = INTENT_DODGE
+
 /mob/living/carbon/human/species/human/northern/hangyaku_kouken/rogue
 	MAP_LABEL("HANGYA - ROGUE")
 	npc_archetype = /datum/npc_archetype/infamous/hangyaku/rogue
