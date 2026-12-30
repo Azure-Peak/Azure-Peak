@@ -1,4 +1,5 @@
 import { HeadshotButton, SaveUndo } from 'pm/components';
+import type { AllPagesData as SharedPagesData } from 'pm/data';
 import { usePopupId } from 'pm/popups';
 import { useEffect } from 'react';
 import { useBackendStrict, useSharedState } from 'tgui/backend';
@@ -96,7 +97,7 @@ export const CharacterCreator = () => {
 
 const Sidebar = () => {
   const [constantData] = useConstantPrefs();
-  const { act, data } = useBackendStrict<AllPagesData>();
+  const { act, data } = useBackendStrict<AllPagesData & SharedPagesData>();
   const {
     agevet,
     character_preview_view,

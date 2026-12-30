@@ -12,12 +12,6 @@ export type AllPagesData = {
   headshot_link: string | null; // null indicates unset
   headshot_artist_credit: string | null;
   headshot_artist_link: string | null;
-
-  pq: TrustedHTML;
-  hide_pq: BooleanLike;
-  triumphs: number;
-
-  agevet: BooleanLike;
 };
 
 // --------------- AppearanceData ---------------
@@ -242,6 +236,7 @@ export type IdentityData = {
   pen_name: string | null; // null indicates unset
   highlight_color: Color;
   age: string;
+  possible_ages: string[];
 
   pronouns: string;
   titles_pref: string;

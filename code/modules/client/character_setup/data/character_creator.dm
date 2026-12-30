@@ -33,12 +33,6 @@ Add a new override in your modular folder that looks like this:
 		"headshot_link" = headshot_link,
 		"headshot_artist_credit" = headshot_artist_credit,
 		"headshot_artist_link" = headshot_artist_link,
-
-		"pq" = get_playerquality(parent.ckey, text = TRUE),
-		"hide_pq" = should_hide_pq_for(user),
-		"triumphs" = user.get_triumphs(),
-
-		"agevet" = user.check_agevet(),
 	)
 
 // INSTRUCTIONS FOR DOWNSTREAM: Override in your modular folder!

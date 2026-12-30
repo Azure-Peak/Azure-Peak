@@ -35,10 +35,12 @@
 		"sprite_accessories" = get_sprite_accessories(),
 		"statpacks" = get_statpacks(),
 		"taur_types" = get_taur_types(),
+		"parchment_skins" = GLOB.parchment_skins,
 		"tgui_themes" = GLOB.tgui_themes,
 		"virtues" = get_virtues(),
 		"quirks" = get_quirks(),
 		"voicepacks" = get_voicepacks(),
+		"voice_types" = GLOB.voice_types_list,
 		// Other data
 		"lore_primer" = build_lore_primer_content(),
 	)

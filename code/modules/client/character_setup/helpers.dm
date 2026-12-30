@@ -26,6 +26,14 @@
 
 	return VP
 
+/datum/preferences/proc/get_submitted_text(list/params, max_length, encode = FALSE)
+	var/value = params["value"]
+	if(!istext(value))
+		return null
+	if(encode)
+		value = html_encode(value)
+	return trim(value, PREVENT_CHARACTER_TRIM_LOSS(max_length))
+
 /// This closes all of the possible subwindows we might have opened
 /datum/preferences/proc/close_subwindows(mob/user)
 	if(!user?.client)

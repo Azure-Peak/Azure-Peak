@@ -4,7 +4,7 @@ import {
   LabeledGridList,
   SaveUndo,
 } from 'pm/components';
-import type { Antag, GameSettingsData } from 'pm/data';
+import type { AllPagesData, Antag, GameSettingsData } from 'pm/data';
 import { useBackendStrict } from 'tgui/backend';
 import {
   Box,
@@ -45,7 +45,7 @@ export const GameSettings = () => {
 };
 
 const Settings = () => {
-  const { act, data } = useBackendStrict<GameSettingsData>();
+  const { act, data } = useBackendStrict<AllPagesData & GameSettingsData>();
   const {
     tgui_theme,
     parchment_skin,

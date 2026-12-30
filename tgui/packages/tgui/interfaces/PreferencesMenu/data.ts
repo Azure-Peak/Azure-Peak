@@ -5,11 +5,17 @@ export type Color = string; // Color, may or may not include #
 
 export type AllPagesData = {
   current_tab: number;
+  parchment_skin: string;
+
+  pq: TrustedHTML;
+  hide_pq: BooleanLike;
+  triumphs: number;
+
+  agevet: BooleanLike;
 };
 
 export type GameSettingsData = {
   tgui_theme: string;
-  parchment_skin: string;
   statbrowser_theme: string;
   tgui_lock: BooleanLike;
   ambientocclusion: BooleanLike;

@@ -16,7 +16,9 @@
 			return CHARACTER_ACT_DATA_UPDATE
 
 		if("real_name")
-			var/new_name = tgui_input_text(user, "The name of this vessel?", "IDENTITY", real_name, encode = FALSE)
+			var/new_name = get_submitted_text(params, MAX_TGUI_INPUT)
+			if(isnull(new_name))
+				new_name = tgui_input_text(user, "The name of this vessel?", "IDENTITY", real_name, encode = FALSE)
 			if(new_name)
 				new_name = reject_bad_name(new_name)
 				if(new_name)
@@ -51,7 +53,9 @@
 			return CHARACTER_ACT_PREVIEW_UPDATE
 
 		if("nickname")
-			var/new_name = tgui_input_text(user, "Choose your character's nickname (For Highlighting):", "NICKNAME", nickname, encode = FALSE)
+			var/new_name = get_submitted_text(params, MAX_TGUI_INPUT)
+			if(isnull(new_name))
+				new_name = tgui_input_text(user, "Choose your character's nickname (For Highlighting):", "NICKNAME", nickname, encode = FALSE)
 			if(new_name)
 				new_name = reject_bad_name(new_name)
 				if(new_name)
@@ -62,7 +66,9 @@
 			return CHARACTER_ACT_DATA_UPDATE
 
 		if("pen_name")
-			var/new_pen_name = tgui_input_text(user, "Input a pen name to sign HERMES letters with. It cannot be changed once the round begins:", "Pen Name", pen_name, max_length = MAX_NAME_LEN, encode = FALSE)
+			var/new_pen_name = get_submitted_text(params, MAX_TGUI_INPUT)
+			if(isnull(new_pen_name))
+				new_pen_name = tgui_input_text(user, "Input a pen name to sign HERMES letters with. It cannot be changed once the round begins:", "Pen Name", pen_name, max_length = MAX_NAME_LEN, encode = FALSE)
 			if(isnull(new_pen_name))
 				return CHARACTER_ACT_DATA_UPDATE
 			if(new_pen_name == "")
@@ -113,12 +119,13 @@
 			return CHARACTER_ACT_DATA_UPDATE
 
 		if("clothespref")
-			var/old = clothes_pref
-			if(clothes_pref == CLOTHES_M)
-				clothes_pref = CLOTHES_F
-			else
-				clothes_pref = CLOTHES_M
-			verbose_pref_log_change(user, "notice", "Clothes", old, clothes_pref)
+			var/new_clothes = params["value"]
+			if(isnull(new_clothes))
+				new_clothes = clothes_pref == CLOTHES_M ? CLOTHES_F : CLOTHES_M
+			if(new_clothes == clothes_pref || !(new_clothes in list(CLOTHES_M, CLOTHES_F)))
+				return CHARACTER_ACT_DATA_UPDATE
+			verbose_pref_log_change(user, "notice", "Clothes", clothes_pref, new_clothes)
+			clothes_pref = new_clothes
 			return CHARACTER_ACT_DATA_UPDATE
 
 		if("extra_language")
@@ -139,8 +146,10 @@
 			return CHARACTER_ACT_DATA_UPDATE
 
 		if("age")
-			var/new_age = tgui_input_list(user, "Choose your character's age (18-[pref_species.max_age])", "YILS LIVED", pref_species.possible_ages, age)
-			if(new_age)
+			var/new_age = params["value"]
+			if(isnull(new_age))
+				new_age = tgui_input_list(user, "Choose your character's age (18-[pref_species.max_age])", "YILS LIVED", pref_species.possible_ages, age)
+			if(new_age in pref_species.possible_ages)
 				verbose_pref_log_change(user, "notice", "Age", age, new_age)
 				age = new_age
 				switch(age)
@@ -153,10 +162,12 @@
 			return CHARACTER_ACT_DATA_UPDATE
 
 		if("domhand")
-			if(domhand == 1)
-				domhand = 2
-			else
-				domhand = 1
+			var/new_domhand = params["value"]
+			if(isnull(new_domhand))
+				new_domhand = domhand == 1 ? 2 : 1
+			if(new_domhand == domhand || !(new_domhand in list(1, 2)))
+				return CHARACTER_ACT_DATA_UPDATE
+			domhand = new_domhand
 			verbose_pref_log_change(user, "notice", "Dominant Hand", domhand == 1 ? "Right-handed" : "Left-handed", domhand == 2 ? "Right-handed" : "Left-handed")
 			return CHARACTER_ACT_DATA_UPDATE
 
@@ -181,8 +192,10 @@
 			return CHARACTER_ACT_DATA_UPDATE
 
 		if("voicetype")
-			var/voicetype_input = tgui_input_list(user, "Choose your character's voice type", "VOICE TYPE", GLOB.voice_types_list, voice_type)
-			if(voicetype_input)
+			var/voicetype_input = params["value"]
+			if(isnull(voicetype_input))
+				voicetype_input = tgui_input_list(user, "Choose your character's voice type", "VOICE TYPE", GLOB.voice_types_list, voice_type)
+			if(voicetype_input in GLOB.voice_types_list)
 				verbose_pref_log_change(user, "notice", "Voice Type", LOWER_TEXT(voice_type), LOWER_TEXT(voicetype_input))
 				voice_type = voicetype_input
 			return CHARACTER_ACT_DATA_UPDATE

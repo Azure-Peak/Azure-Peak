@@ -1,7 +1,6 @@
 /datum/preferences/proc/ui_data_game_settings(mob/user)
 	var/list/data = list(
 		"tgui_theme" = get_tgui_theme_display_name(),
-		"parchment_skin" = get_parchment_skin_display_name(),
 		"statbrowser_theme" = get_statbrowser_theme_display_name(),
 		"tgui_lock" = tgui_lock,
 		"ambientocclusion" = ambientocclusion,

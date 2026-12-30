@@ -10,6 +10,7 @@
 		"pen_name" = pen_name,
 		"highlight_color" = highlight_color,
 		"age" = age,
+		"possible_ages" = pref_species.possible_ages,
 
 		"pronouns" = pronouns,
 		"titles_pref" = titles_pref,

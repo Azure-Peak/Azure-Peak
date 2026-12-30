@@ -27,9 +27,6 @@
 		if("tgui_theme")
 			setTguiStyle(user)
 			return TRUE
-		if("parchment_skin")
-			cycle_parchment_skin()
-			return TRUE
 		if("statbrowser_theme")
 			cycle_statbrowser_theme()
 			user.client?.apply_statbrowser_theme()

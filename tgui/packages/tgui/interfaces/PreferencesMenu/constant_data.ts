@@ -32,10 +32,12 @@ export type ConstantData = {
   sprite_accessories: Record<Path, ConstantSpriteAccessory>;
   statpacks: Record<Path, ConstantStatpack>;
   taur_types: Record<Path, ConstantTaurType>;
+  parchment_skins: Record<string, string>;
   tgui_themes: Record<string, string>;
   virtues: Record<Path, ConstantVirtue>;
   quirks: Record<Path, ConstantQuirk>;
   voicepacks: string[];
+  voice_types: string[];
   // other data
   lore_primer: TrustedHTML;
 };
