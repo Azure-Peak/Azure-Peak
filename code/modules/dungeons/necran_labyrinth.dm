@@ -28,18 +28,23 @@
 
 /datum/dungeon_faction/necran_labyrinth/matthiosian_knights
 	name = "Matthiosian knights"
+	faction_id = QUEST_FACTION_MATTHIOSITE_CULT
 	boss_types = list(
 		/mob/living/carbon/human/species/human/northern/deranged_knight/matthios = 1,
 	)
 	extra_boss_types = list(
-		/mob/living/carbon/human/species/human/northern/highwayman/road_knight = 1,
+		/mob/living/carbon/human/species/human/northern/wretch_free_blade/rogue = 1,
 	)
 	guard_types = list(
-		/mob/living/carbon/human/species/human/northern/highwayman/dk_goon = 3,
-		/mob/living/carbon/human/species/human/northern/bog_deserters/better_gear/ambush = 2,
+		/mob/living/carbon/human/species/human/northern/matthiosite/thug = 2,
+		/mob/living/carbon/human/species/human/northern/matthiosite/cutpurse = 3,
+		/mob/living/carbon/human/species/human/northern/matthiosite = 3,
+		/mob/living/carbon/human/species/human/northern/matthiosite/crossbowman = 2,
 	)
 	boss_guard_types = list(
-		/mob/living/carbon/human/species/human/northern/highwayman/dk_goon = 1,
+		/mob/living/carbon/human/species/human/northern/matthiosite = 2,
+		/mob/living/carbon/human/species/human/northern/matthiosite/cutpurse = 1,
+		/mob/living/carbon/human/species/human/northern/matthiosite/crossbowman = 1,
 	)
 	valuables = list(
 		/obj/effect/spawner/lootdrop/crypt_relic_spawner = 4,
@@ -57,12 +62,11 @@
 		/obj/effect/spawner/lootdrop/helmet_spawner = 1,
 	)
 	mook_types = list(
-		/mob/living/carbon/human/species/human/northern/militia/deserter = 1,
+		/mob/living/carbon/human/species/human/northern/matthiosite/thug = 1,
 	)
 	elite_types = list(
-		/mob/living/carbon/human/species/human/northern/mad_touched_treasure_hunter/ambush = 3,
-		/mob/living/carbon/human/species/human/northern/mad_touched_treasure_hunter/archer/ambush = 1,
-		/mob/living/carbon/human/species/human/northern/highwayman/road_knight = 1,
+		/mob/living/carbon/human/species/human/northern/matthiosite/elite = 2,
+		/mob/living/carbon/human/species/human/northern/matthiosite/heretic = 1,
 	)
 	completion_pool = list(
 		/obj/item/clothing/suit/roguetown/armor/plate/full/artifact = 1,

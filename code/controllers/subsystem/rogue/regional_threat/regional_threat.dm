@@ -46,6 +46,7 @@ SUBSYSTEM_DEF(regionthreat)
 			),
 			_ambush_faction_weights = list(
 				QUEST_FACTION_FAE = 10,
+				QUEST_FACTION_MATTHIOSITE_CULT = 5,
 			),
 			_notorious_faction_weights = list(
 				QUEST_FACTION_FOREST_GOBLIN = 20,
