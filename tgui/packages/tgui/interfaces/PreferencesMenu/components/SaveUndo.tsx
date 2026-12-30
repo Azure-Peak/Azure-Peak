@@ -1,30 +1,27 @@
 import { useBackendStrict } from 'tgui/backend';
-import { Button, Stack } from 'tgui-core/components';
+import { Button } from 'tgui-core/components';
 
 /**
- * Save/Undo button stack used across the character creator.
+ * Save/Undo buttons shown in the preferences menu header.
  */
 export const SaveUndo = () => {
   const { act } = useBackendStrict();
 
   return (
     <>
-      <Stack.Item>
-        <Button fluid icon="floppy-disk" onClick={() => act('save')}>
-          Save
-        </Button>
-      </Stack.Item>
-      <Stack.Item>
-        <Button.Confirm
-          fluid
-          confirmIcon="exclamation-triangle"
-          confirmContent="Reset all changes?"
-          icon="rotate-left"
-          onClick={() => act('load')}
-        >
-          Undo (Reload Slot)
-        </Button.Confirm>
-      </Stack.Item>
+      <Button icon="floppy-disk" onClick={() => act('save')}>
+        Save
+      </Button>
+      <Button.Confirm
+        confirmIcon="exclamation-triangle"
+        confirmContent="Reset all changes?"
+        icon="rotate-left"
+        tooltip="Go back to your last save."
+        tooltipPosition="bottom-end"
+        onClick={() => act('load')}
+      >
+        Undo
+      </Button.Confirm>
     </>
   );
 };

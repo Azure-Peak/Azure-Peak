@@ -1,5 +1,4 @@
 import { LoadingScreen } from 'interfaces/common/LoadingScreen';
-import { SaveUndo } from 'pm/components';
 import {
   DepartmentEnum,
   getClassDepartment,
@@ -101,7 +100,6 @@ const Controls = () => {
               {joblessrole}
             </Button>
           </Stack.Item>
-          <SaveUndo />
         </Stack>
       </Section>
     </Stack.Item>

@@ -2,7 +2,6 @@ import {
   ColorButton,
   ensureColorHash,
   LabeledGridList,
-  SaveUndo,
 } from 'pm/components';
 import type { AllPagesData, Antag, GameSettingsData } from 'pm/data';
 import { useBackendStrict } from 'tgui/backend';
@@ -35,9 +34,6 @@ export const GameSettings = () => {
         </Stack.Item>
         <Stack.Item grow>
           <AdminPreferences />
-        </Stack.Item>
-        <Stack.Item>
-          <SaveUndo />
         </Stack.Item>
       </Stack>
     </Section>

@@ -3,13 +3,15 @@ import { resolveAsset } from 'tgui/assets';
 import { useBackendStrict } from 'tgui/backend';
 import { Window } from 'tgui/layouts';
 import { logger } from 'tgui/logging';
-import { Box, Stack, Tabs } from 'tgui-core/components';
+import { Box } from 'tgui-core/components';
 import { fetchRetry } from 'tgui-core/http';
 import { PopupRouteError } from './components/PrefPopup';
 import { useConstantPrefs } from './constant_data';
 import { TAB_CHARACTER, TAB_GAMESETTINGS, TAB_KEYBIND } from './constants';
 import type { AllPagesData } from './data';
 import { getActivePopup } from './popups';
+import { Footer } from './shell/Footer';
+import { Header } from './shell/Header';
 import { CharacterCreator } from './tabs/CharacterCreator';
 import { GameSettings } from './tabs/GameSettings';
 import { KeyBinds } from './tabs/KeyBinds';
@@ -66,40 +68,14 @@ export const PreferencesMenu = () => {
 };
 
 export const PreferencesMenuContent = () => {
-  const { act, data } = useBackendStrict<AllPagesData>();
-  const { current_tab } = data;
-
   return (
-    <Stack fill vertical>
-      <Stack.Item>
-        <Tabs fluid>
-          <Tabs.Tab
-            icon="person"
-            selected={current_tab === TAB_CHARACTER}
-            onClick={() => act('change_tab', { tab: TAB_CHARACTER })}
-          >
-            Character Creator
-          </Tabs.Tab>
-          <Tabs.Tab
-            icon="cog"
-            selected={current_tab === TAB_GAMESETTINGS}
-            onClick={() => act('change_tab', { tab: TAB_GAMESETTINGS })}
-          >
-            Game Settings
-          </Tabs.Tab>
-          <Tabs.Tab
-            icon="keyboard"
-            selected={current_tab === TAB_KEYBIND}
-            onClick={() => act('change_tab', { tab: TAB_KEYBIND })}
-          >
-            Keybinds
-          </Tabs.Tab>
-        </Tabs>
-      </Stack.Item>
-      <Stack.Item grow minHeight={0}>
+    <Box className="PreferencesMenu__Shell">
+      <Header />
+      <Box className="PreferencesMenu__Main">
         <PreferencesMenuTabs />
-      </Stack.Item>
-    </Stack>
+      </Box>
+      <Footer />
+    </Box>
   );
 };
 

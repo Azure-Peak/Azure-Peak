@@ -1,0 +1,58 @@
+import { usePopupId } from 'pm/popups';
+import type { AllPagesData } from 'pm/tabs/CharacterCreator/data';
+import { useBackendStrict } from 'tgui/backend';
+import { Box, Icon } from 'tgui-core/components';
+import { NavButton } from './NavButton';
+
+export enum Subtab {
+  IDENTITY = 'identity',
+  APPEARANCE = 'appearance',
+  DESCRIPTORS = 'descriptors',
+  CLASS = 'class',
+  VILLAIN = 'villain',
+  POLITICS = 'politics',
+}
+
+type RailProps = {
+  subtab: Subtab;
+  setSubtab: (subtab: Subtab) => void;
+};
+
+export const Rail = (props: RailProps) => {
+  const { subtab, setSubtab } = props;
+  const { act, data } = useBackendStrict<AllPagesData>();
+  const { real_name } = data;
+  const [, setPopupId] = usePopupId();
+
+  const page = (name: string, target: Subtab) => (
+    <NavButton
+      selected={subtab === target}
+      variant="rail"
+      onClick={() => setSubtab(target)}
+    >
+      {name}
+    </NavButton>
+  );
+
+  return (
+    <Box className="PreferencesMenu__Rail">
+      <Box className="PreferencesMenu__Rail__Name">{real_name}</Box>
+      <NavButton variant="link" onClick={() => setPopupId('CharacterSelect')}>
+        Change character <Icon name="angle-right" />
+      </NavButton>
+      <Box className="PreferencesMenu__Rail__Group">Character</Box>
+      {page('Sheet', Subtab.IDENTITY)}
+      <NavButton variant="rail" onClick={() => act('open_loadout')}>
+        Loadout <Icon name="angle-right" />
+      </NavButton>
+      <Box className="PreferencesMenu__Rail__Group">Body</Box>
+      {page('Appearance', Subtab.APPEARANCE)}
+      <Box className="PreferencesMenu__Rail__Group">Words</Box>
+      {page('Descriptors', Subtab.DESCRIPTORS)}
+      <Box className="PreferencesMenu__Rail__Group">Round</Box>
+      {page('Classes', Subtab.CLASS)}
+      {page('Politics', Subtab.POLITICS)}
+      {page('Villain', Subtab.VILLAIN)}
+    </Box>
+  );
+};
