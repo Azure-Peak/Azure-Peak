@@ -1,7 +1,7 @@
 /datum/action/cooldown/spell/projectile/ball_lightning
 	button_icon = 'icons/mob/actions/mage_fulgurmancy.dmi'
 	name = "Ball Lightning"
-	desc = "Release a slow ball of lightning that stops on the first obstacle or person in its path. When it stops, it will leave a lingering field of lightning that zaps the two nearest, caster included."
+	desc = "Release a slow ball of lightning that stops on the first obstacle or person in its path. It will zap the nearest two people within 1 pace of it, you included, except for the first 2 tiles of travel. When it stops, it will leave a lingering field of lightning that zaps the two nearest, caster included."
 	button_icon_state = "ball_lightning"
 	sound = 'sound/magic/lightning.ogg'
 	spell_color = GLOW_COLOR_LIGHTNING
@@ -24,7 +24,7 @@
 	charge_slowdown = CHARGING_SLOWDOWN_MEDIUM
 	charge_swingdelay_type = SWINGDELAY_PENALTY
 	charge_sound = 'sound/magic/charging.ogg'
-	cooldown_time = 18 SECONDS
+	cooldown_time = 15 SECONDS
 
 	associated_skill = /datum/skill/magic/arcane
 	spell_impact_intensity = SPELL_IMPACT_MEDIUM
@@ -39,8 +39,13 @@
 	if(!start || !aim || start == aim)
 		return
 	var/turf/epicenter = get_turf_in_angle(Get_Angle(start, aim), start, reach) || aim
+	var/radius = initial(ball.zap_radius)
 	for(var/turf/T as anything in getline(start, epicenter))
+		if(T == start)
+			continue
 		. |= T
+		for(var/turf/near in range(radius, T))
+			. |= near
 	for(var/turf/near in range(initial(ball.linger_radius), epicenter))
 		. |= near
 	for(var/turf/T in .)
@@ -75,7 +80,9 @@
 	flag = "fire"
 	var/zap_name = "Ball Lightning"
 	var/zap_damage = SPELL_DMG(20)
+	var/zap_radius = 1
 	var/zap_targets = 2
+	var/caster_safe_distance = 2
 	var/zap_interval = 1 SECONDS
 	var/list/last_zapped = list()
 	var/linger_time = 5 SECONDS
@@ -83,6 +90,7 @@
 	var/linger_radius = 2
 	var/lingering = FALSE
 	var/rebounded = FALSE
+	var/turf/wall_stop
 	var/list/field
 	var/list/field_marks
 	var/settle_timer
@@ -92,9 +100,12 @@
 /obj/projectile/magic/ball_lightning/Destroy()
 	end_linger()
 	last_zapped = null
+	wall_stop = null
 	return ..()
 
 /obj/projectile/magic/ball_lightning/Range()
+	if(!rebounded)
+		discharge()
 	. = ..()
 	if(QDELETED(src) || lingering)
 		return
@@ -140,6 +151,8 @@
 
 /obj/projectile/magic/ball_lightning/proc/settle()
 	settle_timer = null
+	if(wall_stop && loc != wall_stop)
+		forceMove(wall_stop)
 	var/turf/here = get_turf(src)
 	if(!here)
 		qdel(src)
@@ -194,9 +207,10 @@
 	var/turf/here = get_turf(src)
 	if(!here)
 		return
+	var/spare_caster = !lingering && (!starting || get_dist(starting, here) <= caster_safe_distance)
 	var/list/candidates = list()
-	for(var/mob/living/L in shuffle(get_hear(linger_radius, here)))
-		if(L.stat == DEAD)
+	for(var/mob/living/L in shuffle(get_hear(lingering ? linger_radius : zap_radius, here)))
+		if(L.stat == DEAD || (spare_caster && L == firer))
 			continue
 		candidates[L] = get_dist(here, L)
 	sortTim(candidates, associative = TRUE)
@@ -251,6 +265,10 @@
 	if(isturf(target))
 		var/turf/T = target
 		T.fire_act(maxlevel = 1)
+		var/turf/open_side = get_turf(src)
+		if(open_side && !open_side.density && begin_linger())
+			wall_stop = open_side
+			return . || BULLET_ACT_HIT
 	else if(isatom(target))
 		var/atom/A = target
 		A.fire_act()
