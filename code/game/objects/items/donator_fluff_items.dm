@@ -962,6 +962,8 @@
 	item_state = "greatplume" //Won't look perfect on some helmets (due to the lack of direction-specific clipping), but it'll do.
 	icon_state = "greatplume"
 	slot_flags = ITEM_SLOT_HEAD //Not designed to be worn outside of a helmet's cosmetic inventory. Going to see how this goes.
+	icon = 'icons/roguetown/clothing/object/head.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/onmob/head.dmi'
 	worn_offsets = list("x" = 0, "y" = 2)
 	color = null
 
@@ -970,8 +972,8 @@
 	desc = "A resplendent plume, intended to be worn atop a helmet; a touch of flamboyance, indiscriminate of the alloy."
 	item_state = "pplume"
 	icon_state = "pplume"
-	icon = 'icons/roguetown/clothing/special/donator.dmi'
-	mob_overlay_icon = 'icons/roguetown/clothing/special/donator_onmob.dmi'
+	icon = 'icons/roguetown/clothing/object/head.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/onmob/head.dmi'
 	slot_flags = ITEM_SLOT_HEAD
 	worn_offsets = list("x" = 0, "y" = 5)
 	color = null
@@ -996,8 +998,8 @@
 	desc = "An excellent plume, intended to be worn atop a helmet; a touch of flamboyance, indiscriminate of the alloy."
 	item_state = "cplume" //Won't look perfect on some helmets (due to the lack of direction-specific clipping), but it'll do.
 	icon_state = "cplume"
-	icon = 'icons/roguetown/clothing/special/donator.dmi'
-	mob_overlay_icon = 'icons/roguetown/clothing/special/donator_onmob.dmi'
+	icon = 'icons/roguetown/clothing/object/head.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/onmob/head.dmi'
 	slot_flags = ITEM_SLOT_HEAD //Not designed to be worn outside of a helmet's cosmetic inventory. Going to see how this goes.
 	worn_offsets = list("x" = 0, "y" = 7)
 	color = null
@@ -2945,6 +2947,8 @@
 	name = "hound-nosed bascinet"
 	desc = "A sturdy bascinet that seems to have been fitted with a long visor."
 	icon_state = "spaz_helm"
+	icon = 'icons/roguetown/clothing/special/donator.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/special/donator_onmob.dmi'
 
 /obj/item/clothing/head/roguetown/helmet/bascinet/pigface/hounskull/spaz
 	name = "hound-nosed bascinet"

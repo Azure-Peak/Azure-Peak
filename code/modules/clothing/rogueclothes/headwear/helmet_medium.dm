@@ -412,6 +412,7 @@
 	body_parts_covered = FULL_HEAD
 	flags_cover = HEADCOVERSEYES | HEADCOVERSMOUTH
 	block2add = FOV_BEHIND
+	icon_state = "wardenhood"
 	icon = 'icons/roguetown/clothing/object/head.dmi'
 	mob_overlay_icon = 'icons/roguetown/clothing/onmob/head.dmi'
 

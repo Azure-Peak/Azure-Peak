@@ -560,6 +560,8 @@
 	icon_state = "tricorn"
 	armor = ARMOR_PADDED_BAD
 	max_integrity = 100
+	icon = 'icons/roguetown/clothing/object/head.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/onmob/head.dmi'
 	anvilrepair = null
 	smeltresult = null
 	sewrepair = TRUE
@@ -568,7 +570,7 @@
 	salvage_amount = 1
 
 /obj/item/clothing/head/roguetown/helmet/tricorn/skull
-	desc = "It has a skull sewn onto it. A clear sign of piracy"
+	desc = "It has a skull sewn onto it. A clear sign of piracy!"
 	icon_state = "tricorn_skull"
 
 /obj/item/clothing/head/roguetown/helmet/tricorn/lucky
@@ -582,6 +584,8 @@
 	long hair during intensive work."
 	body_parts_covered = HEAD|HAIR|EARS|NOSE
 	icon_state = "bandana"
+	icon = 'icons/roguetown/clothing/object/head.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/onmob/head.dmi'
 	armor = ARMOR_CLOTHING
 	slot_flags = ITEM_SLOT_HEAD
 	anvilrepair = null

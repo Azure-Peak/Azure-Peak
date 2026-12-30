@@ -464,6 +464,8 @@
 	dynamic_hair_suffix = ""
 	sewrepair = TRUE
 	block2add = null
+	icon = 'icons/roguetown/clothing/object/helmets.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/onmob/helmets.dmi'
 
 /obj/item/clothing/head/roguetown/roguehood/undivided
 	name = "undivided hood"
