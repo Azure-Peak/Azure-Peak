@@ -20,10 +20,10 @@
 	occupying_factions = list(
 		/datum/dungeon_faction/ranesheni_raiders = 40,
 		/datum/dungeon_faction/besieged_castle/undead = 15,
-		/datum/dungeon_faction/zizites = 15,
+		/datum/dungeon_faction/rogue_grenzelhoftian = 15,
 		/datum/dungeon_faction/rogue_mages = 10,
-		/datum/dungeon_faction/drow = 10,
-		/datum/dungeon_faction/madmen = 10,
+		/datum/dungeon_faction/freebooters = 10,
+		/datum/dungeon_faction/matthiosites = 10,
 	)
 
 /datum/map_template/dungeon_layout/buried_palace

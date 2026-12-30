@@ -21,8 +21,7 @@
 		/datum/dungeon_faction/fallen_ravoxites = 60,
 		/datum/dungeon_faction/besieged_castle/undead/knight_led = 20,
 		/datum/dungeon_faction/zizites = 10,
-		/datum/dungeon_faction/orc_stronghold/orcs = 5,
-		/datum/dungeon_faction/madmen = 5,
+		/datum/dungeon_faction/peasant_rebels = 10,
 	)
 
 /datum/dungeon_faction/besieged_castle/undead/knight_led

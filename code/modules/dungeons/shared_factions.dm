@@ -798,6 +798,42 @@
 		/obj/item/clothing/mask/cigarette/rollie/zigar/artifact = 1,
 	)
 
+/datum/dungeon_faction/matthiosites
+	family = "matthiosites"
+	name = "Matthiosite cultists"
+	faction_id = QUEST_FACTION_MATTHIOSITE_CULT
+	boss_types = list(
+		/mob/living/carbon/human/species/human/northern/deranged_knight/matthios = 1,
+	)
+	extra_boss_types = list(
+		/mob/living/carbon/human/species/human/northern/wretch_free_blade/rogue = 1,
+	)
+	guard_types = list(
+		/mob/living/carbon/human/species/human/northern/matthiosite/thug = 2,
+		/mob/living/carbon/human/species/human/northern/matthiosite/cutpurse = 3,
+		/mob/living/carbon/human/species/human/northern/matthiosite = 3,
+		/mob/living/carbon/human/species/human/northern/matthiosite/crossbowman = 2,
+	)
+	boss_guard_types = list(
+		/mob/living/carbon/human/species/human/northern/matthiosite = 2,
+		/mob/living/carbon/human/species/human/northern/matthiosite/cutpurse = 1,
+		/mob/living/carbon/human/species/human/northern/matthiosite/crossbowman = 1,
+	)
+	mook_types = list(
+		/mob/living/carbon/human/species/human/northern/matthiosite/thug = 1,
+	)
+	elite_types = list(
+		/mob/living/carbon/human/species/human/northern/matthiosite/elite = 2,
+		/mob/living/carbon/human/species/human/northern/matthiosite/heretic = 1,
+	)
+	completion_pool = list(
+		/obj/item/clothing/suit/roguetown/armor/plate/full/artifact = 1,
+		/obj/item/clothing/suit/roguetown/armor/brigandine/heavy/artifact = 1,
+		/obj/item/clothing/gloves/roguetown/plate/artifact = 1,
+		/obj/item/rogueweapon/greatsword/grenz/artifact = 1,
+		/obj/item/rogueweapon/sword/long/kriegmesser/artifact/great = 1,
+	)
+
 /datum/dungeon_faction/highwaymen
 	name = "highwaymen"
 	faction_id = QUEST_FACTION_HIGHWAYMAN

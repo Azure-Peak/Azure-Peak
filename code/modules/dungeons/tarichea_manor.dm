@@ -20,7 +20,7 @@
 		/datum/dungeon_faction/tarichea_manor/deadites = 40,
 		/datum/dungeon_faction/drow = 20,
 		/datum/dungeon_faction/baothans = 20,
-		/datum/dungeon_faction/madmen = 20,
+		/datum/dungeon_faction/rogue_aavnic = 20,
 	)
 
 /datum/dungeon_faction/tarichea_manor/deadites

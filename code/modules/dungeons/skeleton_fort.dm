@@ -18,7 +18,8 @@
 	occupying_factions = list(
 		/datum/dungeon_faction/skeleton_fort/bog_deadites = 40,
 		/datum/dungeon_faction/bog_man_fort/bogmen = 30,
-		/datum/dungeon_faction/zizites = 30,
+		/datum/dungeon_faction/zizites = 15,
+		/datum/dungeon_faction/peasant_rebels = 15,
 	)
 
 /datum/dungeon_faction/skeleton_fort/bog_deadites

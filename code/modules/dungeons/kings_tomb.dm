@@ -19,7 +19,8 @@
 	occupying_factions = list(
 		/datum/dungeon_faction/kings_tomb/undead = 40,
 		/datum/dungeon_faction/zizites = 30,
-		/datum/dungeon_faction/madmen = 30,
+		/datum/dungeon_faction/freebooters = 15,
+		/datum/dungeon_faction/matthiosites = 15,
 	)
 
 /datum/dungeon_faction/kings_tomb/undead

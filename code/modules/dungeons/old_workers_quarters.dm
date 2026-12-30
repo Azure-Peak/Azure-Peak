@@ -16,5 +16,6 @@
 	stash_room_guards = OLD_WORKERS_QUARTERS_STASH_ROOM_GUARDS
 	occupying_factions = list(
 		/datum/dungeon_faction/melted_foundry/deadites = 60,
-		/datum/dungeon_faction/drow = 40,
+		/datum/dungeon_faction/drow = 25,
+		/datum/dungeon_faction/rogue_dwarves = 15,
 	)

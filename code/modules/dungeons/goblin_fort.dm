@@ -14,7 +14,8 @@
 	occupying_factions = list(
 		/datum/dungeon_faction/goblin_fort/hell_goblins = 40,
 		/datum/dungeon_faction/dwarven_workshop/infernals = 20,
-		/datum/dungeon_faction/drow = 25,
+		/datum/dungeon_faction/drow = 15,
+		/datum/dungeon_faction/rogue_aavnic = 10,
 		/datum/dungeon_faction/orc_stronghold/orcs = 15,
 	)
 
