@@ -2,7 +2,6 @@
 /datum/emote/living
 	mob_type_allowed_typecache = /mob/living
 	mob_type_blacklist_typecache = list(/mob/living/brain)
-	var/target_prompt
 
 
 /mob/living/check_emote(message, forced) // this fixes when typed emotes (*hug, *hugs) didn't behave like using the verbs, hooray!!!
@@ -13,40 +12,6 @@
 				emote(act, intentional = TRUE, targetted = TRUE, custom_me = TRUE)
 				return 1
 	return ..()
-
-/datum/emote/living/run_emote(mob/user, params, type_override, intentional = FALSE, targetted = FALSE, animal = FALSE, quiet = FALSE)
-	if(!targetted)
-		return ..()
-	if(!can_run_emote(user, TRUE, intentional))
-		return FALSE
-
-	var/mob/living/target
-	var/list/targets = get_emote_targets(user)
-	if(length(targets))
-		target = tgui_input_list(user, target_prompt || "Who?", capitalize(key), targets, timeout = 15 SECONDS)
-		if(!target)
-			return FALSE
-		if(QDELETED(user) || world.time < user.next_emote || !can_run_emote(user, TRUE, intentional)) // just 2 make sure in case of lagspikes
-			return FALSE
-		if(!(target in get_emote_targets(user)))
-			to_chat(user, span_warning("They're no longer close enough."))
-			return FALSE
-		params = target.name
-		adjacentaction(user, target) // before the parent, as it can change message_param
-	else if(!message)
-		to_chat(user, span_warning("There's no one within reach."))
-		return FALSE
-
-	return ..(user, params, type_override, intentional, FALSE, animal, quiet) // targetted = FALSE so the base proc doesn't open its own menu.
-
-/datum/emote/living/proc/get_emote_targets(mob/user)
-	. = list()
-	for(var/mob/living/L in view(targetrange, user))
-		if(L == user || L.rogue_sneaking || L.name == "Unknown")
-			continue
-		if(targetrange <= 2 && !user.Adjacent(L))
-			continue
-		. += L
 
 /datum/emote/living/blush
 	key = "blush"
@@ -87,7 +52,7 @@
 	restraint_check = FALSE
 	emote_type = EMOTE_VISIBLE
 	// We let people pray unconcious for death-gasp style prayers in crit.
-	stat_allowed = list(CONSCIOUS, UNCONSCIOUS)
+	stat_allowed = UNCONSCIOUS
 
 /mob/living/carbon/human/verb/emote_pray()
 	set name = "Pray"
@@ -97,7 +62,7 @@
 
 //Also see how prayers work in '/code/datums/gods/_patron.dm' for how patrons hear and filter prayers based on profanity, etc.
 /datum/emote/living/pray/run_emote(mob/user, params, type_override, intentional)
-	if(!can_run_emote(user, TRUE, intentional))
+	if(!iscarbon(user) || !can_run_emote(user, TRUE, intentional))
 		return FALSE
 	var/mob/living/carbon/follower = user
 	var/datum/patron/patron = follower.patron
@@ -140,14 +105,14 @@
 	key = "praysuicide"
 	key_third_person = "utters their last words"
 	message = ""
-	stat_allowed = list(CONSCIOUS, UNCONSCIOUS)
+	stat_allowed = UNCONSCIOUS
 	show_runechat = FALSE
 	emote_type = EMOTE_VISIBLE
 	restraint_check = FALSE
 
 /datum/emote/living/praysuicide/run_emote(mob/user, params, type_override, intentional)
 	var/mob/living/L = user
-	if(!L || !(/mob/living/carbon/human/proc/praysuicide in L.verbs)) 	// Only those granted the verb (Hollow virtue) may do this, even when typed with *.
+	if(!L || (!(/mob/living/carbon/human/proc/praysuicide in L.verbs) && !HAS_TRAIT(L, TRAIT_DEATHLESS) && !HAS_TRAIT(L, TRAIT_NOBREATH) && !HAS_TRAIT(L, TRAIT_BLOODLOSS_IMMUNE)))
 		return FALSE
 	if(!can_run_emote(L, TRUE, intentional))
 		return FALSE
@@ -160,7 +125,7 @@
 	if(!lastmsg || QDELETED(L) || !can_run_emote(L, TRUE, intentional))
 		return FALSE
 
-	to_chat(L, span_danger("I offer my soul to [L.patron.name]."))
+	to_chat(L, span_danger("I offer my soul to [L.patron?.name || "the void"]."))
 	L.whisper(lastmsg)
 
 	switch(manner)
@@ -174,6 +139,7 @@
 		if("Smited")
 			L.visible_message(span_warning("The air crackles around [L]!"))
 			shake_camera(L, 30, 1)
+			L.emote("huh", forced = TRUE)
 		if("Gibbed")
 			L.visible_message(span_warning("[L] suddenly begins contorting in extreme agony!"))
 			L.Jitter(5 SECONDS)
@@ -220,6 +186,8 @@
 
 /datum/emote/living/meditate/run_emote(mob/user, params, type_override, intentional)
 	. = ..()
+	if(!.)
+		return
 	to_chat(user, span_green("You focus inwards..."))
 	for(var/cycle in 1 to 3)
 		if(!do_after(user, 10 SECONDS))
@@ -255,6 +223,14 @@
 	message_param = "curtsies to %t."
 	target_prompt = "Who do you want to curtsy to?"
 
+// KNEEL...
+/datum/emote/living/bow/kneel
+	key = "kneel"
+	key_third_person = "kneels"
+	message = "kneels."
+	message_param = "kneels before %t."
+	target_prompt = "Who do you want to kneel to?"
+
 /datum/emote/living/bow/adjacentaction(mob/user, mob/target)
 	. = ..()
 	if(!ishuman(target))
@@ -274,6 +250,12 @@
 	set category = "Emotes"
 
 	emote("curtsy", intentional = TRUE, targetted = TRUE)
+
+/mob/living/carbon/human/verb/emote_kneel()
+	set name = "Kneel"
+	set category = "Emotes"
+
+	emote("kneel", intentional = TRUE, targetted = TRUE)
 
 /datum/emote/living/burp
 	key = "burp"
@@ -343,6 +325,7 @@
 	message = ""
 	nomsg = TRUE
 	emote_type = EMOTE_AUDIBLE
+	only_forced_audio = TRUE
 	show_runechat = FALSE
 
 /datum/emote/living/cough
@@ -360,10 +343,10 @@
 	emote("cough", intentional = TRUE)
 
 /datum/emote/living/clearthroat
-	key = "clearthroat"
-	key_third_person = "clearsthroat"
+	key = "ahem"
+	key_third_person = "ahems"
 	message = "clears their throat."
-	message_muffled = "makes a muffled noise."
+	message_muffled = "makes a muffled coughing noise."
 	emote_type = EMOTE_AUDIBLE
 	show_runechat = FALSE
 
@@ -630,6 +613,10 @@
 	key_third_person = "jumps"
 	message = "jumps!"
 	restraint_check = TRUE
+	emote_type = EMOTE_AUDIBLE
+	nomsg = TRUE // sound only, played by the jump action
+	only_forced_audio = TRUE
+	show_runechat = FALSE
 
 /datum/emote/living/leap
 	key = "leap"
@@ -784,7 +771,7 @@
 				H.visible_message(span_warning("[H] spits out [H.mouth]."))
 				H.dropItemToGround(H.mouth, silent = FALSE)
 			return
-	..()
+	. = ..()
 
 /datum/emote/living/spit/adjacentaction(mob/user, mob/target)
 	. = ..()
@@ -934,11 +921,6 @@
 
 	emote("pinch", intentional = TRUE, targetted = TRUE)
 
-/datum/emote/living/laugh/run_emote(mob/user, params, type_override, intentional, targetted)
-	. = ..()
-	if(. && user.mind)
-		record_round_statistic(STATS_LAUGHS_MADE)
-
 /datum/emote/living/laugh
 	key = "laugh"
 	key_third_person = "laughs"
@@ -958,6 +940,8 @@
 /datum/emote/living/laugh/run_emote(mob/living/user, params, type_override, intentional)
 	. = ..()
 	if(.)
+		if(user.mind)
+			record_round_statistic(STATS_LAUGHS_MADE)
 		// Apply Xylix buff to those with the trait who hear the laughter
 		// Only apply if the hearer is not the one laughing
 		for(var/mob/living/carbon/human/H in hearers(7, user))
@@ -999,6 +983,8 @@
 	restraint_check = TRUE
 
 /datum/emote/living/point/run_emote(mob/user, params, type_override, intentional)
+	if(!can_run_emote(user, TRUE, intentional)) // don't hurt someone who can't point anyway
+		return FALSE
 	message_param = initial(message_param) // reset
 	if(ishuman(user))
 		var/mob/living/carbon/human/H = user
@@ -1009,7 +995,7 @@
 			else
 				message_param = "<span class='danger'>bumps [user.p_their()] head on the ground</span> trying to motion towards %t."
 				H.adjustOrganLoss(ORGAN_SLOT_BRAIN, 5)
-	..()
+	. = ..()
 
 /datum/emote/living/pout
 	key = "pout"
@@ -1102,7 +1088,7 @@
 	show_runechat = FALSE
 	needs_emotion = TRUE
 
-/datum/emote/living/scream/superagony/run_emote(mob/user, pfarams, type_override, intentional)
+/datum/emote/living/scream/superagony/run_emote(mob/user, params, type_override, intentional)
 	. = ..()
 	if(.)
 		user.shoutbubble()
@@ -1131,13 +1117,6 @@
 				continue
 			if(get_dist(L, user) <= 2 && L != user)
 				L.sate_addiction(/datum/charflaw/addiction/sadist)
-
-/datum/emote/living/aggro
-	key = "aggro"
-	emote_type = EMOTE_AUDIBLE
-	nomsg = TRUE
-	only_forced_audio = TRUE
-	show_runechat = FALSE
 
 /datum/emote/living/idle
 	key = "idle"
@@ -1221,13 +1200,6 @@
 	only_forced_audio = TRUE
 	show_runechat = FALSE
 
-/datum/emote/living/jump
-	key = "jump"
-	emote_type = EMOTE_AUDIBLE
-	nomsg = TRUE
-	only_forced_audio = TRUE
-	show_runechat = FALSE
-
 /datum/emote/living/haltyell
 	key = "haltyell"
 	message = "shouts a halt!"
@@ -1259,13 +1231,6 @@
 	set category = "Emotes.Noises"
 
 	emote("attnwhistle", intentional = TRUE)
-
-/datum/emote/living/choke
-	key = "choke"
-	key_third_person = "chokes"
-	message = "chokes!"
-	emote_type = EMOTE_AUDIBLE
-	show_runechat = FALSE
 
 /datum/emote/living/scowl
 	key = "scowl"
@@ -1691,12 +1656,6 @@
 	key_third_person = "shakes"
 	message = "shakes their head."
 	emote_type = EMOTE_VISIBLE
-
-/mob/living/carbon/human/verb/emote_shake()
-	set name = "Shake Head"
-	set category = "Emotes"
-
-	emote("shake", intentional = TRUE)
 
 /datum/emote/living/squint
 	key = "squint"
