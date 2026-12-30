@@ -163,15 +163,15 @@ SUBSYSTEM_DEF(regionthreat)
 			_fixed_ambush = FALSE,
 			_lowpop_tick = 1200 * THREAT_LOWPOP_TICK_RATE,
 			_highpop_tick = 1200 * THREAT_HIGHPOP_TICK_RATE,
+			_ambush_faction_weights = list(
+				QUEST_FACTION_ZIZITE_CULT = 5,
+			),
 			_faction_weights = list(
 				QUEST_FACTION_DROW = 30,
 				QUEST_FACTION_MIRESPIDER = 25,
 				QUEST_FACTION_MOON_GOBLIN = 25,
 				QUEST_FACTION_LICH_DEADITE = 10,
 				QUEST_FACTION_MINOTAUR = 10,
-			),
-			_ambush_faction_weights = list(
-				QUEST_FACTION_ZIZITE_CULT = 5,
 			),
 			_tp_budget_multiplier = 1.5,
 			_delivery_reward_multiplier = 2.0,
