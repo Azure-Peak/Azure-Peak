@@ -27,14 +27,13 @@
 #define DROPDEL					(1<<4) // When dropped, it calls qdel on itself
 #define NOBLUDGEON				(1<<5)		// when an item has this it produces no "X has been hit by Y with Z" message in the default attackby()
 #define ABSTRACT				(1<<6)	// for all things that are technically items but used for various different stuff
-#define IMMUTABLE_SLOW			(1<<7) // When players should not be able to change the slowdown of the item (Speed potions, etc)
-#define IN_STORAGE				(1<<8) //is this item in the storage item, such as backpack? used for tooltips
-#define SURGICAL_TOOL			(1<<9)	//Tool commonly used for surgery: won't attack targets in an active surgical operation on help intent (in case of mistakes)
-#define DREAM_ITEM				(1<<10) //Otherworldly items from Abyssor's dream. Tend to have special effects!
-#define FRESH_FOOD_ITEM			(1<<11) // Currently only used for fresh meat from butchering to differentiate it from stockpile magic meat.
-#define HAG_ITEM				(1<<12) // Wyrd hag items, they self repair when on grass tiles!
-#define FLOATING_ITEM			(1<<13) // Prevents falling through z-levels. Applied temporarily to items being retrieved from storage.
-#define INHANDS_INVISIBLE		(1<<14) // Whether we see this item when it's held in our hands on examine.
+#define IN_STORAGE				(1<<7) //is this item in the storage item, such as backpack? used for tooltips
+#define SURGICAL_TOOL			(1<<8)	//Tool commonly used for surgery: won't attack targets in an active surgical operation on help intent (in case of mistakes)
+#define DREAM_ITEM				(1<<9) //Otherworldly items from Abyssor's dream. Tend to have special effects!
+#define FRESH_FOOD_ITEM			(1<<10) // Currently only used for fresh meat from butchering to differentiate it from stockpile magic meat.
+#define HAG_ITEM				(1<<11) // Wyrd hag items, they self repair when on grass tiles!
+#define FLOATING_ITEM			(1<<12) // Prevents falling through z-levels. Applied temporarily to items being retrieved from storage.
+#define INHANDS_INVISIBLE		(1<<13) // Whether we see this item when it's held in our hands on examine.
 
 // Flags for the clothing_flags var on /obj/item/clothing
 
