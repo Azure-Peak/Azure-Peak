@@ -155,8 +155,10 @@
 	var/orb_radius = 11
 	var/next_orb_at = 0
 	var/bond_range = 10
-	var/strain = 0
-	var/strain_limit = 5
+	var/tether_time = 60 SECONDS
+	var/tether_breaks_at = 0
+	var/list/tether_warnings = list(30 SECONDS, 10 SECONDS)
+	var/tether_warnings_given = 0
 	var/last_struck_time = -1
 	var/list/orb_visuals
 
@@ -182,16 +184,32 @@
 		qdel(src)
 		return
 	if(caster.z != owner.z || get_dist(caster, owner) > bond_range)
-		strain++
-		if(strain >= strain_limit)
+		if(!tether_breaks_at)
+			tether_breaks_at = world.time + tether_time
+			tether_warnings_given = 0
+			return
+		if(world.time >= tether_breaks_at)
 			qdel(src)
+			return
+		warn_tether(caster)
 		return
-	strain = 0
+	tether_breaks_at = 0
 	if(orbs < max_orbs && world.time >= next_orb_at && caster.energy >= orb_energy_cost)
 		caster.energy_add(-orb_energy_cost)
 		orbs++
 		next_orb_at = world.time + orb_regen
 		rebuild_orbs()
+
+/datum/status_effect/buff/kinetic_bond/proc/warn_tether(mob/living/caster)
+	if(tether_warnings_given >= length(tether_warnings))
+		return
+	var/threshold = tether_warnings[tether_warnings_given + 1]
+	if(tether_breaks_at - world.time > threshold)
+		return
+	tether_warnings_given++
+	var/seconds_left = threshold / (1 SECONDS)
+	to_chat(caster, span_warning("I am too far from [owner], my bond will break in [seconds_left] seconds."))
+	to_chat(owner, span_warning("I am too far from [caster], my bond will break in [seconds_left] seconds."))
 
 /datum/status_effect/buff/kinetic_bond/proc/wards_blow()
 	return orbs > 0 || last_struck_time == world.time
