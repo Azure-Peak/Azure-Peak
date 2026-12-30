@@ -1,3 +1,9 @@
+// Pants, Heavy.
+	// If it's plated, it should be here.
+	// Not much else to say, otherwise.
+
+// Pants, Plated.
+	// For the knightlier sorts. Follows the same AC rating as its chest-specific counterpart.
 /obj/item/clothing/under/roguetown/platelegs
 	name = "steel plate chausses"
 	desc = "Armored leggings, covered in segmented plates of steel. The trouseres beneath are lined with quilted cloth, ensuring that neither pintle-nor-gudgeon shall succumb to the motions-of-war."
@@ -53,6 +59,17 @@
 	icon_state = "ancientpants"
 	smeltresult = /obj/item/ingot/aaslag
 
+/obj/item/clothing/under/roguetown/platelegs/skirt
+	name = "steel plate tassets"
+	desc = "A set of hanging plates of steel to protect the hips and thighs without too much burden."
+	gender = PLURAL
+	icon_state = "plate_skirt"
+	item_state = "plate_skirt"
+	body_parts_covered = GROIN
+	armor_class = ARMOR_CLASS_LIGHT
+
+// Pants, Ascendant.
+	// Even the wicked need some coverage.
 /obj/item/clothing/under/roguetown/platelegs/graggar
 	name = "vicious leggings"
 	desc = "Fluted chausses, marinated in the afterbirth of disemboweled tyrants. Never kneel, again - never fall, again; cripple the ones who sought to keep you a slave, \
@@ -149,11 +166,5 @@
 /obj/item/clothing/under/roguetown/platelegs/avantyne/get_examine_highlight_status()
 	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_ARMOR))
 
-/obj/item/clothing/under/roguetown/platelegs/skirt
-	name = "steel plate tassets"
-	desc = "A set of hanging plates of steel to protect the hips and thighs without too much burden."
-	gender = PLURAL
-	icon_state = "plate_skirt"
-	item_state = "plate_skirt"
-	body_parts_covered = GROIN
-	armor_class = ARMOR_CLASS_LIGHT
+// Unique Pants, Heavy.
+	// Pretty much anything else that doesn't fit in the preceding categories (or just hasn't been sorted yet. No shame there.)

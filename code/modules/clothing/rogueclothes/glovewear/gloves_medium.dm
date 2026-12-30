@@ -1,3 +1,9 @@
+// Gloves, Medium.
+	// While Gloves don't actually have any AC ratings (yet?), this naming convention works the best for simplifying orders.
+	// Same song and dance, albeit for Maille.
+
+// Gloves, Chainmail.
+	// Not what I meant when I said 'put a ring on it'.
 /obj/item/clothing/gloves/roguetown/chain
 	name = "chain gauntlets"
 	desc = "Armored mittens, woven together from a series of interlinked steel rings. Articulation is difficult, but unnecessary; one would imagine these aren't the gloves of a tinkerer, after all."
@@ -75,11 +81,14 @@
 	max_integrity = ARMOR_INT_SIDE_IRON
 
 /obj/item/clothing/gloves/roguetown/chain/bronze
-	icon_state = "bcgloves"
 	name = "bronze maille gauntlets"
 	desc = "Armored mittens, woven together from a series of interlinked bronze rings. It can comfortably accomadate the needs of a warrior in \
 	almost any action, be it stringing a longbow or wielding a sword."
+	icon_state = "bcgloves"
 	anvilrepair = /datum/skill/craft/armorsmithing
 	smeltresult = /obj/item/ingot/bronze
 	max_integrity = ARMOR_INT_SIDE_BRONZE
 	armor = ARMOR_BRONZE
+
+// Unique Gloves, Medium.
+	// Pretty much anything else that doesn't fit in the preceding categories (or just hasn't been sorted yet. No shame there.)

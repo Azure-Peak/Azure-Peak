@@ -3,7 +3,7 @@
 	desc = "A pouch to carry handfuls of ingredients for summoning and alchemy."
 	icon_state = "summoning"
 	item_state = "summoning"
-	icon = 'icons/roguetown/clothing/storage.dmi'
+	icon = 'icons/roguetown/clothing/object/storage.dmi'
 	w_class = WEIGHT_CLASS_NORMAL
 	slot_flags = ITEM_SLOT_HIP
 	resistance_flags = NONE

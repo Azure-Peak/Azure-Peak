@@ -190,13 +190,13 @@
 		to_chat(user, span_boldnotice("The [src.name] delivers a cold, refreshing sting as the tonic flows into your veins."))
 
 /obj/item/rogueweapon/greataxe/steel/hag
+	name = "gnarled greataxe"
+	desc = "A large axe made out of gnarled, twisted wood. It's like it was grown that way, and you can swear you see the branches moving."
+	icon_state = "hagaxe"
 	force = 15
 	force_wielded = 35
 	possible_item_intents = list(/datum/intent/axe/cut, /datum/intent/axe/chop, SPEAR_BASH)
 	gripped_intents = list(/datum/intent/axe/cut/long, /datum/intent/axe/chop/long, /datum/intent/axe/sweep)
-	name = "gnarled greataxe"
-	desc = "A large axe made out of gnarled, twisted wood. It's like it was grown that way, and you can swear you see the branches moving."
-	icon_state = "hagaxe"
 	// Lower than the steel counterpart to compensate for repair.
 	max_blade_int = 140
 	minstr = 10
@@ -204,21 +204,21 @@
 	smeltresult = null
 
 /obj/item/rogueweapon/sword/long/hag
-	max_blade_int = 220
 	name = "gnarled longsword"
 	desc = "A large sword made out of gnarled, twisted wood. It's like it was grown that way, and you can swear you see the branches moving."
 	icon_state = "hagsword"
+	max_blade_int = 220
 	item_flags = HAG_ITEM
 	smeltresult = null
 	sheathe_icon = "hagsword"
 
 /obj/item/rogueweapon/halberd/hag
-	max_blade_int = 155
 	name = "gnarled polearm"
 	desc = "A large polearm made out of gnarled, twisted wood. It's like it was grown that way, and you can swear you see the branches moving."
 	icon_state = "hagspear"
 	item_flags = HAG_ITEM
 	smeltresult = null
+	max_blade_int = 155
 
 /obj/item/rogueweapon/greataxe/steel/hag/Initialize(mapload)
 	. = ..()
@@ -234,14 +234,14 @@
 	AddComponent(/datum/component/hag_magical_item, /datum/hag_boon/item/hag_spear)
 
 /obj/item/clothing/suit/roguetown/shirt/robe/hag //Not a boon item, but nonetheless something they have
-	slot_flags = ITEM_SLOT_ARMOR|ITEM_SLOT_SHIRT|ITEM_SLOT_CLOAK
 	name = "wyrd robe"
 	desc = "A robe with an ancient design, unknown to tailors and sewers here."
 	body_parts_covered = CHEST|GROIN|ARMS|LEGS|VITALS
 	icon_state = "hag"
-	icon = 'icons/roguetown/clothing/armor.dmi'
-	mob_overlay_icon = 'icons/roguetown/clothing/onmob/armor.dmi'
-	sleeved = 'icons/roguetown/clothing/onmob/helpers/sleeves_armor.dmi'
+	slot_flags = ITEM_SLOT_ARMOR|ITEM_SLOT_SHIRT|ITEM_SLOT_CLOAK
+	icon = 'icons/roguetown/clothing/object/dresses.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/onmob/dresses.dmi'
+	sleeved = 'icons/roguetown/clothing/onmob/sleeves/sleeves_dresses.dmi'
 	boobed = TRUE
 	color = null
 	r_sleeve_status = SLEEVE_NORMAL

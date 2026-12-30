@@ -1,3 +1,9 @@
+// Pants, Medium.
+	// Mostly accounts for anything that isn't just straight-up plated.
+	// Brigandine is technically plate(?)-souled, but it'll be here for simplicity's sake.
+
+// Pants, Maille.
+	// Hope you packed some briefs!
 /obj/item/clothing/under/roguetown/chainlegs
 	name = "steel chain chausses"
 	desc = "A set of maille-armored trousers, composed from interlinked steel rings."
@@ -24,76 +30,6 @@
 	AddComponent(/datum/component/armour_filtering/negative, TRAIT_FENCERDEXTERITY)
 	AddComponent(/datum/component/armour_filtering/negative, TRAIT_HONORBOUND)
 	AddComponent(/datum/component/armour_filtering/negative, TRAIT_FREEBLADEDEXTERITY)
-
-/obj/item/clothing/under/roguetown/brigandinelegs
-	name = "brigandine chausses"
-	desc = "Splint mail and brigandine chausses, designed to protect the legs while still providing almost complete free range of movement."
-	icon_state = "splintlegs"
-	item_state = "splintlegs"
-	max_integrity = ARMOR_INT_LEG_BRIGANDINE
-	armor = ARMOR_BRIGANDINE
-	blocksound = SOFTHIT
-	drop_sound = 'sound/foley/dropsound/chain_drop.ogg'
-	pickup_sound = 'sound/foley/equip/equip_armor_chain.ogg'
-	equip_sound = 'sound/foley/equip/equip_armor_chain.ogg'
-	anvilrepair = /datum/skill/craft/armorsmithing
-	smeltresult = /obj/item/ingot/iron
-	r_sleeve_status = SLEEVE_NOMOD
-	l_sleeve_status = SLEEVE_NOMOD
-	resistance_flags = FIRE_PROOF
-	armor_class = ARMOR_CLASS_LIGHT
-	w_class = WEIGHT_CLASS_NORMAL
-	//resistance_flags = FIRE_PROOF // these ones should be burning since is cloth + metal
-	sewrepair = FALSE
-	smeltresult = /obj/item/ingot/steel
-
-/obj/item/clothing/under/roguetown/brigandinelegs/Initialize(mapload)
-	. = ..()
-	AddComponent(/datum/component/item_equipped_movement_rustle, SFX_PLATE_COAT_STEP, 10)
-	AddComponent(/datum/component/armour_filtering/negative, TRAIT_FENCERDEXTERITY)
-	AddComponent(/datum/component/armour_filtering/positive, TRAIT_FREEBLADEDEXTERITY)
-
-/obj/item/clothing/under/roguetown/splintlegs
-	name = "splinted leggings"
-	desc = "A pair of leather pants backed with iron splints, offering superior protection while remaining lightweight."
-	icon_state = "ironsplintlegs"
-	item_state = "ironsplintlegs"
-	max_integrity = ARMOR_INT_LEG_IRON_CHAIN
-	armor = ARMOR_BRIGANDINE
-	blocksound = SOFTHIT
-	anvilrepair = /datum/skill/craft/armorsmithing
-	smeltresult = /obj/item/ingot/iron
-	r_sleeve_status = SLEEVE_NOMOD
-	l_sleeve_status = SLEEVE_NOMOD
-	armor_class = ARMOR_CLASS_LIGHT//splint leggings
-	w_class = WEIGHT_CLASS_NORMAL
-	//resistance_flags = FIRE_PROOF // these ones should be burning since is cloth + metal
-	sewrepair = FALSE
-	smeltresult = /obj/item/ingot/iron
-
-/obj/item/clothing/under/roguetown/splintlegs/ComponentInitialize()
-	AddComponent(/datum/component/armour_filtering/positive, TRAIT_FREEBLADEDEXTERITY)
-
-/obj/item/clothing/under/roguetown/brayette
-	name = "brayette"
-	desc = "Maille groin protection ideal for answering Dendor's call without removing your plate armor."
-	gender = PLURAL
-	icon_state = "chain_bootyshorts"
-	item_state = "chain_bootyshorts"
-	sewrepair = FALSE
-	armor = ARMOR_MAILLE
-	body_parts_covered = GROIN
-	blocksound = CHAINHIT
-	max_integrity = ARMOR_INT_LEG_STEEL_CHAIN
-	drop_sound = 'sound/foley/dropsound/chain_drop.ogg'
-	pickup_sound = 'sound/foley/equip/equip_armor_chain.ogg'
-	equip_sound = 'sound/foley/equip/equip_armor_chain.ogg'
-	anvilrepair = /datum/skill/craft/armorsmithing
-	smeltresult = /obj/item/ingot/steel
-	r_sleeve_status = SLEEVE_NOMOD
-	l_sleeve_status = SLEEVE_NOMOD
-	resistance_flags = FIRE_PROOF
-	armor_class = ARMOR_CLASS_LIGHT
 
 /obj/item/clothing/under/roguetown/chainlegs/iron
 	name = "iron chain chausses"
@@ -153,6 +89,15 @@
 			pic2.color = get_altdetail_color()
 		add_overlay(pic2)
 
+/datum/crafting_recipe/roguetown/survival/ironandclothhose
+	name = "layer a cloth hose atop iron chain hosen"
+	result = list(/obj/item/clothing/under/roguetown/chainlegs/iron/hose/dyeable)
+	reqs = list(/obj/item/clothing/under/roguetown/tights/hose = 1,
+				/obj/item/clothing/under/roguetown/chainlegs/iron = 1)
+	craftdiff = 0
+	req_table = TRUE
+	bypass_dupe_test = TRUE
+
 /obj/item/clothing/under/roguetown/chainlegs/hose/dyeable
 	name = "steel chain hosen with coverings"
 	icon_state = "upchainhose"
@@ -185,8 +130,6 @@
 			pic2.color = get_altdetail_color()
 		add_overlay(pic2)
 
-///////// CRAFTING DATUMS FOR CHAIN / CLOTH HOSE COMBINATIONS /////////
-
 /datum/crafting_recipe/roguetown/survival/steelandclothhose
 	name = "layer a cloth hose atop steel chain hosen"
 	result = list(/obj/item/clothing/under/roguetown/chainlegs/hose/dyeable)
@@ -196,17 +139,29 @@
 	req_table = TRUE //..of resetting the durability of both items, when crafted and uncrafted. This check helps to reduce a lot of potential cheese, but should be tweaked later.
 	bypass_dupe_test = TRUE
 
-/datum/crafting_recipe/roguetown/survival/ironandclothhose
-	name = "layer a cloth hose atop iron chain hosen"
-	result = list(/obj/item/clothing/under/roguetown/chainlegs/iron/hose/dyeable)
-	reqs = list(/obj/item/clothing/under/roguetown/tights/hose = 1,
-				/obj/item/clothing/under/roguetown/chainlegs/iron = 1)
-	craftdiff = 0
-	req_table = TRUE
-	bypass_dupe_test = TRUE
+/obj/item/clothing/under/roguetown/brayette
+	name = "brayette"
+	desc = "Maille groin protection ideal for answering Dendor's call without removing your plate armor."
+	gender = PLURAL
+	icon_state = "chain_bootyshorts"
+	item_state = "chain_bootyshorts"
+	sewrepair = FALSE
+	armor = ARMOR_MAILLE
+	body_parts_covered = GROIN
+	blocksound = CHAINHIT
+	max_integrity = ARMOR_INT_LEG_STEEL_CHAIN
+	drop_sound = 'sound/foley/dropsound/chain_drop.ogg'
+	pickup_sound = 'sound/foley/equip/equip_armor_chain.ogg'
+	equip_sound = 'sound/foley/equip/equip_armor_chain.ogg'
+	anvilrepair = /datum/skill/craft/armorsmithing
+	smeltresult = /obj/item/ingot/steel
+	r_sleeve_status = SLEEVE_NOMOD
+	l_sleeve_status = SLEEVE_NOMOD
+	resistance_flags = FIRE_PROOF
+	armor_class = ARMOR_CLASS_LIGHT
 
-//
-
+// Pants, Mailleskirts.
+	// Like Skirts, but much more protective.
 /obj/item/clothing/under/roguetown/chainlegs/skirt
 	name = "steel chain skirt"
 	desc = "A knee-length maille skirt, warding cuts against the thighs without slowing the feet."
@@ -221,7 +176,7 @@
 	icon_state = "chainkilt"
 	item_state = "chainkilt"
 	sleevetype = "chainkilt"
-	sleeved = 'icons/roguetown/clothing/onmob/helpers/sleeves_pants.dmi'
+	sleeved = 'icons/roguetown/clothing/onmob/sleeves/sleeves_pants.dmi'
 	alternate_worn_layer = (SHIRT_LAYER)
 
 /obj/item/clothing/under/roguetown/chainlegs/kilt/aalloy
@@ -248,7 +203,7 @@
 	icon_state = "ichainkilt"
 	item_state = "ichainkilt"
 	sleevetype = "ichainkilt"
-	sleeved = 'icons/roguetown/clothing/onmob/helpers/sleeves_pants.dmi'
+	sleeved = 'icons/roguetown/clothing/onmob/sleeves/sleeves_pants.dmi'
 	alternate_worn_layer = (SHIRT_LAYER)
 
 /obj/item/clothing/under/roguetown/chainlegs/kilt/bronze
@@ -257,14 +212,65 @@
 	icon_state = "bchainkilt"
 	item_state = "bchainkilt"
 	sleevetype = "bchainkilt"
-	sleeved = 'icons/roguetown/clothing/onmob/helpers/sleeves_pants.dmi'
+	sleeved = 'icons/roguetown/clothing/onmob/sleeves/sleeves_pants.dmi'
 	alternate_worn_layer = (SHIRT_LAYER)
 	smeltresult = /obj/item/ingot/bronze
 
+// Pants, Brigandine.
+	// You know, I'm not actually quite sure what Brigandine is. This seems proper, however.
+/obj/item/clothing/under/roguetown/brigandinelegs
+	name = "brigandine chausses"
+	desc = "Splint mail and brigandine chausses, designed to protect the legs while still providing almost complete free range of movement."
+	icon_state = "splintlegs"
+	item_state = "splintlegs"
+	max_integrity = ARMOR_INT_LEG_BRIGANDINE
+	armor = ARMOR_BRIGANDINE
+	blocksound = SOFTHIT
+	drop_sound = 'sound/foley/dropsound/chain_drop.ogg'
+	pickup_sound = 'sound/foley/equip/equip_armor_chain.ogg'
+	equip_sound = 'sound/foley/equip/equip_armor_chain.ogg'
+	anvilrepair = /datum/skill/craft/armorsmithing
+	smeltresult = /obj/item/ingot/iron
+	r_sleeve_status = SLEEVE_NOMOD
+	l_sleeve_status = SLEEVE_NOMOD
+	resistance_flags = FIRE_PROOF
+	armor_class = ARMOR_CLASS_LIGHT
+	w_class = WEIGHT_CLASS_NORMAL
+	//resistance_flags = FIRE_PROOF // these ones should be burning since is cloth + metal
+	sewrepair = FALSE
+	smeltresult = /obj/item/ingot/steel
+
+/obj/item/clothing/under/roguetown/brigandinelegs/Initialize(mapload)
+	. = ..()
+	AddComponent(/datum/component/item_equipped_movement_rustle, SFX_PLATE_COAT_STEP, 10)
+	AddComponent(/datum/component/armour_filtering/negative, TRAIT_FENCERDEXTERITY)
+	AddComponent(/datum/component/armour_filtering/positive, TRAIT_FREEBLADEDEXTERITY)
+
+/obj/item/clothing/under/roguetown/splintlegs
+	name = "splinted leggings"
+	desc = "A pair of leather pants backed with iron splints, offering superior protection while remaining lightweight."
+	icon_state = "ironsplintlegs"
+	item_state = "ironsplintlegs"
+	max_integrity = ARMOR_INT_LEG_IRON_CHAIN
+	armor = ARMOR_BRIGANDINE
+	blocksound = SOFTHIT
+	anvilrepair = /datum/skill/craft/armorsmithing
+	smeltresult = /obj/item/ingot/iron
+	r_sleeve_status = SLEEVE_NOMOD
+	l_sleeve_status = SLEEVE_NOMOD
+	armor_class = ARMOR_CLASS_LIGHT//splint leggings
+	w_class = WEIGHT_CLASS_NORMAL
+	//resistance_flags = FIRE_PROOF // these ones should be burning since is cloth + metal
+	sewrepair = FALSE
+	smeltresult = /obj/item/ingot/iron
+
+/obj/item/clothing/under/roguetown/splintlegs/ComponentInitialize()
+	AddComponent(/datum/component/armour_filtering/positive, TRAIT_FREEBLADEDEXTERITY)
+
+// Unique Pants, Medium.
+	// Pretty much anything else that doesn't fit in the preceding categories (or just hasn't been sorted yet. No shame there.)
 /obj/item/clothing/under/roguetown/chainlegs/banneret
 	name = "knight banneret's chausses"
 	desc = "A resplendent set of plated chausses, gilded and besilked. Such a masterwork can only be found upon the finest of Azuria's knights."
 	icon_state = "capplateleg"
 	item_state = "capplateleg"
-	icon = 'icons/roguetown/clothing/special/captain.dmi'
-	mob_overlay_icon = 'icons/roguetown/clothing/special/onmob/captain.dmi'

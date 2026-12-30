@@ -226,7 +226,7 @@
 	desc = "Modest, easy on the shoulders, and holds a respectable amount."
 	icon_state = "satchel"
 	item_state = "satchel"
-	icon = 'icons/roguetown/clothing/storage.dmi'
+	icon = 'icons/roguetown/clothing/object/storage.dmi'
 	w_class = WEIGHT_CLASS_BULKY
 	slot_flags = ITEM_SLOT_BACK
 	resistance_flags = FIRE_PROOF
@@ -304,7 +304,7 @@
 	desc = "A lighter satchel that rests against the rump, freeing the shoulders from any weight. It's traditionally worn in place of a belt or cloak."
 	icon_state = "buttpack" //Later down the line, take the unused belt-satchel onmob and rename it to 'gamesatchel'.
 	item_state = "buttpack"
-	icon = 'icons/roguetown/clothing/storage.dmi'
+	icon = 'icons/roguetown/clothing/object/storage.dmi'
 	mob_overlay_icon = 'icons/roguetown/clothing/onmob/belts.dmi'
 	slot_flags = ITEM_SLOT_CLOAK|ITEM_SLOT_BELT //Implement a check that prevents one from being worn on both slots at once. Another coder's duty, I think.
 	edelay_type = 1
@@ -325,7 +325,7 @@
 	desc = "One of the best ways to carry many things while keeping your hands free."
 	icon_state = "backpack"
 	item_state = "backpack"
-	icon = 'icons/roguetown/clothing/storage.dmi'
+	icon = 'icons/roguetown/clothing/object/storage.dmi'
 	w_class = WEIGHT_CLASS_BULKY
 	slot_flags = ITEM_SLOT_BACK_L
 	resistance_flags = FIRE_PROOF
@@ -340,7 +340,7 @@
 	desc = "A leather backpack with complex pipework coursing through it. It hums and vibrates constantly."
 	icon_state = "artibackpack"
 	item_state = "artibackpack"
-	icon = 'icons/roguetown/clothing/storage.dmi'
+	icon = 'icons/roguetown/clothing/object/storage.dmi'
 	w_class = WEIGHT_CLASS_BULKY
 	slot_flags = ITEM_SLOT_BACK_L
 	resistance_flags = FIRE_PROOF
@@ -586,7 +586,7 @@
 	name = "climbing gear"
 	desc = "Lets you do the impossible."
 	color = null
-	icon = 'icons/roguetown/clothing/storage.dmi'
+	icon = 'icons/roguetown/clothing/object/storage.dmi'
 	item_state = "climbing_gear" // sprites from lfwb kitbashed with grappler for inventory sprite
 	icon_state = "climbing_gear" // sprites from lfwb kitbashed among each other for onmob sprite
 	alternate_worn_layer = UNDER_CLOAK_LAYER
@@ -780,4 +780,4 @@
 	desc = "Modest, really easy on the shoulders since is tied to your tail, preferred by many to have freedom of movement while holds a respectable amount."
 	icon_state = "tailchel"
 	item_state = "tailchel"
-	icon = 'icons/roguetown/clothing/storage.dmi'
+	icon = 'icons/roguetown/clothing/object/storage.dmi'

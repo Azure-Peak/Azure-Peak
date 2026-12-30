@@ -1259,8 +1259,8 @@
 
 /obj/item/clothing/suit/roguetown/armor/gambeson/donator_arming
 	name = "jacketed gambeson"
-	icon_state = "darming"
-	item_state = "darming"
+	icon_state = "darming_grey"
+	item_state = "darming_grey
 	icon = 'icons/roguetown/clothing/special/donator.dmi'
 	mob_overlay_icon = 'icons/roguetown/clothing/special/donator_onmob.dmi'
 	sleeved = 'icons/roguetown/clothing/special/donator_sleeves.dmi'
@@ -1270,7 +1270,7 @@
 		return
 	if(shifted)
 		if(alert(user, "Would you like to wear your jacketed gambeson normally? This restores the new greyscaled style.",, "Yes", "No") != "No")
-			icon_state = "darming"
+			icon_state = "darming_grey"
 			color = "#976E6B"
 			update_icon()
 			shifted = FALSE
@@ -1282,7 +1282,7 @@
 			return
 	else
 		if(alert(user, "Would you like to wear your jacketed gambeson traditionally? This restores the original coloration.",, "Yes", "No") != "No")
-			icon_state = "darmingold"
+			icon_state = "darming"
 			color = null
 			update_icon()
 			shifted = TRUE
@@ -1295,8 +1295,8 @@
 
 /obj/item/clothing/suit/roguetown/armor/gambeson/heavy/donator_arming
 	name = "heavy jacketed gambeson"
-	icon_state = "darming"
-	item_state = "darming"
+	icon_state = "darming_grey"
+	item_state = "darming_grey"
 	icon = 'icons/roguetown/clothing/special/donator.dmi'
 	mob_overlay_icon = 'icons/roguetown/clothing/special/donator_onmob.dmi'
 	sleeved = 'icons/roguetown/clothing/special/donator_sleeves.dmi'
@@ -1306,7 +1306,7 @@
 		return
 	if(shifted)
 		if(alert(user, "Would you like to wear your heavy jacketed gambeson normally? This restores the new greyscaled style.",, "Yes", "No") != "No")
-			icon_state = "darming"
+			icon_state = "darming_grey"
 			color = "#976E6B"
 			update_icon()
 			shifted = FALSE
@@ -1318,7 +1318,7 @@
 			return
 	else
 		if(alert(user, "Would you like to wear your heavy jacketed gambeson traditionally? This restores the original coloration.",, "Yes", "No") != "No")
-			icon_state = "darmingold"
+			icon_state = "darming"
 			color = null
 			update_icon()
 			shifted = TRUE
@@ -1331,16 +1331,16 @@
 
 /obj/item/clothing/suit/roguetown/armor/gambeson/light/donator_arming
 	name = "light jacketed gambeson"
-	icon_state = "darming"
-	item_state = "darming"
+	icon_state = "darming_grey"
+	item_state = "darming_grey"
 	icon = 'icons/roguetown/clothing/special/donator.dmi'
 	mob_overlay_icon = 'icons/roguetown/clothing/special/donator_onmob.dmi'
 	sleeved = 'icons/roguetown/clothing/special/donator_sleeves.dmi'
 
 /obj/item/clothing/suit/roguetown/armor/gambeson/donator_jacket
 	name = "jacketed gambeson"
-	icon_state = "djacket"
-	item_state = "djacket"
+	icon_state = "djacket_grey"
+	item_state = "djacket_grey"
 	icon = 'icons/roguetown/clothing/special/donator.dmi'
 	mob_overlay_icon = 'icons/roguetown/clothing/special/donator_onmob.dmi'
 	sleeved = 'icons/roguetown/clothing/special/donator_sleeves.dmi'
@@ -1350,7 +1350,7 @@
 		return
 	if(shifted)
 		if(alert(user, "Would you like to wear your jacketed gambeson normally? This restores the new greyscaled style.",, "Yes", "No") != "No")
-			icon_state = "djacket"
+			icon_state = "djacket_grey"
 			color = "#976E6B"
 			update_icon()
 			shifted = FALSE
@@ -1362,7 +1362,7 @@
 			return
 	else
 		if(alert(user, "Would you like to wear your jacketed gambeson traditionally? This restores the original coloration.",, "Yes", "No") != "No")
-			icon_state = "djacketold"
+			icon_state = "djacket"
 			color = null
 			update_icon()
 			shifted = TRUE
@@ -1375,8 +1375,8 @@
 
 /obj/item/clothing/suit/roguetown/armor/gambeson/heavy/donator_jacket
 	name = "heavy jacketed gambeson"
-	icon_state = "djacket"
-	item_state = "djacket"
+	icon_state = "djacket_grey"
+	item_state = "djacket_grey"
 	icon = 'icons/roguetown/clothing/special/donator.dmi'
 	mob_overlay_icon = 'icons/roguetown/clothing/special/donator_onmob.dmi'
 	sleeved = 'icons/roguetown/clothing/special/donator_sleeves.dmi'
@@ -1386,7 +1386,7 @@
 		return
 	if(shifted)
 		if(alert(user, "Would you like to wear your heavy jacketed gambeson normally? This restores the new greyscaled style.",, "Yes", "No") != "No")
-			icon_state = "djacket"
+			icon_state = "djacket_grey"
 			color = "#976E6B"
 			update_icon()
 			shifted = FALSE
@@ -1398,7 +1398,7 @@
 			return
 	else
 		if(alert(user, "Would you like to wear your heavy jacketed gambeson traditionally? This restores the original coloration.",, "Yes", "No") != "No")
-			icon_state = "djacketold"
+			icon_state = "djacket"
 			color = null
 			update_icon()
 			shifted = TRUE
@@ -1411,8 +1411,8 @@
 
 /obj/item/clothing/suit/roguetown/armor/gambeson/light/donator_jacket
 	name = "light jacketed gambeson"
-	icon_state = "djacket"
-	item_state = "djacket"
+	icon_state = "djacket_grey"
+	item_state = "djacket_grey"
 	icon = 'icons/roguetown/clothing/special/donator.dmi'
 	mob_overlay_icon = 'icons/roguetown/clothing/special/donator_onmob.dmi'
 	sleeved = 'icons/roguetown/clothing/special/donator_sleeves.dmi'
@@ -1848,6 +1848,33 @@
 	icon_state = "woadblade"
 	icon = 'icons/roguetown/weapons/special/donator64.dmi'
 	bigboy = TRUE
+
+/obj/item/clothing/suit/roguetown/armor/plate/cuirass/fencer/donator
+	name = "steel heartplate"
+	desc = "A curious - and particularly revealing - variant of a common cuirass. It's said that the intentionally provocative design \
+	excels at diverting strikes that'd otherwise pierce the wearer's unprotected regions."
+	icon = 'icons/roguetown/clothing/special/donator.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/special/donator_onmob.dmi'
+	item_state = "heartplates"
+	icon_state = "heartplates"
+
+/obj/item/clothing/suit/roguetown/armor/plate/cuirass/fencer/donator_girdle
+	name = "steel plackart"
+	desc = "A curious - and particularly revealing - variant of a common cuirass. It's said that the intentionally provocative design \
+	excels at diverting strikes that'd otherwise pierce the wearer's unprotected regions."
+	icon = 'icons/roguetown/clothing/special/donator.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/special/donator_onmob.dmi'
+	item_state = "plackarts"
+	icon_state = "plackarts"
+
+/obj/item/clothing/suit/roguetown/armor/plate/cuirass/fencer/donator_gothic
+	name = "gothic cuirass"
+	desc = "A magnificent steel cuirass, assembled by an Azurian mastersmith. The intricate fluting and interlocked plates are clear \
+	signs of its Grenzelhoftian heritage; expensive, but second-to-none when it comes to what truly matters in life."
+	icon = 'icons/roguetown/clothing/special/donator.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/special/donator_onmob.dmi'
+	item_state = "gcuirass"
+	icon_state = "gcuirass"
 
 // Donor Items, Specific.
 	// Like before, these are specifically locked to a CKEY (or series of CKEYs).
@@ -2669,9 +2696,9 @@
 	slot_flags = ITEM_SLOT_ARMOR
 	icon_state = "bloak_plate"
 	item_state = "bloak_plate"
-	icon = 'icons/roguetown/clothing/armor.dmi'
+	icon = 'icons/roguetown/clothing/object/armor.dmi'
 	mob_overlay_icon = 'icons/roguetown/clothing/onmob/armor.dmi'
-	sleeved = 'icons/roguetown/clothing/onmob/helpers/sleeves_armor.dmi'
+	sleeved = 'icons/roguetown/clothing/onmob/sleeves/sleeves_armor.dmi'
 
 /obj/item/clothing/head/roguetown/helmet/sallet/warden/bloakbarbute
 	name = "woad blessed barbute"
@@ -5851,3 +5878,8 @@
 	icon = 'icons/roguetown/weapons/special/donator64.dmi'
 	sheathe_icon = "litepurple_longsword"
 
+// Lief
+/obj/item/clothing/neck/roguetown/psicross/liefdonator
+	name = "Aurum's Amulets"
+	desc = "A long gold chain that was double woven for strength. At regular intervals, a gold loop just barely big enough to have something attached to it. Two of the loops had charms dangling from them. Each gold still. One in the shape of a Xylixian mask, the other in the shape of Dendor's claws."
+	icon_state = "lief_amulet"

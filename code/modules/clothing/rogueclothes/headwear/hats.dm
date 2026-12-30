@@ -1,4 +1,6 @@
-// Hats not meant to have armor
+// Hats.
+	// Anything for the head. Generally* not intended to be armored.
+	// *Unless it's a snowflaked subtype. In which case; yeah, go berserk.
 /obj/item/clothing/head/roguetown/strawhat
 	name = "straw hat"
 	desc = "It's scratchy and rustic, but at least it keeps the sun off your head while you toil in the fields."
@@ -86,8 +88,6 @@
 	icon_state = "fisherhat"
 	item_state = "fisherhat"
 	sewrepair = TRUE
-//	color = "#fbc588"
-	//dropshrink = 0.75
 
 /obj/item/clothing/head/roguetown/flathat
 	name = "flat hat"
@@ -187,10 +187,8 @@
 /obj/item/clothing/head/roguetown/chaperon/noble/court
 	name = "councillor's chaperon"
 	desc = "A noble's chaperon made for the courtiers of Azuria."
-	color = CLOTHING_AZURE
+	color = CLOTHING_AZURE //copies lord colors
 	detail_color = CLOTHING_WHITE
-
-//copies lord colors
 
 /obj/item/clothing/head/roguetown/chaperon/noble/court/Initialize(mapload)
 	. = ..()
@@ -279,7 +277,6 @@
 	icon_state = "tiyon"
 	sewrepair = TRUE
 
-
 /obj/item/clothing/head/roguetown/doublehennin
 	name = "dual hennin"
 	desc = "A fancy hennin framed by two cones that sit atop ones head. Worn most commonly by the old-fashioned and elderly."
@@ -324,124 +321,6 @@
 	detail_color = CLOTHING_CHALK_WHITE
 	sewrepair = TRUE
 
-/obj/item/clothing/head/roguetown/headband
-	name = "headband"
-	desc = "A simple headband to keep sweat out of your eyes."
-	icon_state = "headband"
-	item_state = "headband"
-	sewrepair = TRUE
-	//dropshrink = 0.75
-	dynamic_hair_suffix = null
-	adjustable = CAN_CADJUST
-
-/obj/item/clothing/head/roguetown/headband/ComponentInitialize()
-	..()
-	AddComponent(/datum/component/adjustable_clothing, HEAD|HAIR|EARS, null, null, 'sound/foley/cloth_wipe (1).ogg', null, UPD_HEAD)
-
-/obj/item/clothing/head/roguetown/headband/bloodied
-	name = "bloodied headband"
-	desc = "A headband that's been soaked in the blood of a terrible nitebeast. The coagulating properties of cursed blood has stiffened the cloth, gifting it a texture not unlike spongy leather. Often worn around a sallet by Chasseur, as a quaint recollection of their presence."
-	icon_state = "headband"
-	item_state = "headband"
-	color = "#851a16"
-	mob_overlay_icon = 'icons/roguetown/clothing/onmob/head.dmi'
-	slot_flags = ITEM_SLOT_HEAD|ITEM_SLOT_MASK|ITEM_SLOT_HIP
-	body_parts_covered = HEAD|HAIR|EARS
-	sewrepair = TRUE
-	//dropshrink = 0.75
-	dynamic_hair_suffix = null
-
-	///Reen's work. Should make it so that you obtain special traits when taking it on-and-off, without outright removing inherent traits.
-	var/traited = FALSE
-	///The mob currently holding this headband's traits.
-	var/datum/weakref/blessed
-
-/obj/item/clothing/head/roguetown/headband/bloodied/equipped(mob/living/user, slot)
-	. = ..()
-	if(slot == SLOT_HEAD || slot == SLOT_WEAR_MASK)
-		bless(user)
-
-/obj/item/clothing/head/roguetown/headband/bloodied/dropped(mob/living/user)
-	. = ..()
-	unbless(user)
-
-/obj/item/clothing/head/roguetown/headband/bloodied/on_enter_storage(datum/component/storage/concrete/S, mob/M)
-	. = ..()
-	var/obj/item/clothing/head/hat = S.parent
-	if(!istype(hat))
-		return
-	RegisterSignal(hat, COMSIG_ITEM_EQUIPPED, PROC_REF(hat_worn), TRUE)
-	RegisterSignal(hat, COMSIG_ITEM_DROPPED, PROC_REF(hat_off), TRUE)
-	var/mob/living/carbon/wearer = hat.loc
-	if(istype(wearer) && (wearer.head == hat || wearer.wear_mask == hat))
-		bless(wearer)
-
-/obj/item/clothing/head/roguetown/headband/bloodied/on_exit_storage(datum/component/storage/concrete/S)
-	. = ..()
-	if(istype(S.parent, /obj/item/clothing/head))
-		UnregisterSignal(S.parent, list(COMSIG_ITEM_EQUIPPED, COMSIG_ITEM_DROPPED))
-	unbless()
-
-/obj/item/clothing/head/roguetown/headband/bloodied/Destroy()
-	unbless()
-	return ..()
-
-/obj/item/clothing/head/roguetown/headband/bloodied/proc/hat_worn(datum/source, mob/living/equipper, slot)
-	SIGNAL_HANDLER
-	if(slot == SLOT_HEAD || slot == SLOT_WEAR_MASK)
-		bless(equipper)
-
-/obj/item/clothing/head/roguetown/headband/bloodied/proc/hat_off(datum/source, mob/living/user)
-	SIGNAL_HANDLER
-	unbless(user)
-
-/obj/item/clothing/head/roguetown/headband/bloodied/proc/bless(mob/living/user)
-	ADD_TRAIT(user, TRAIT_SILVER_BLESSED, REF(src))
-	ADD_TRAIT(user, TRAIT_ZOMBIE_IMMUNE, REF(src))
-	blessed = WEAKREF(user)
-
-/obj/item/clothing/head/roguetown/headband/bloodied/proc/unbless(mob/living/user)
-	if(!user)
-		user = blessed?.resolve()
-	blessed = null
-	if(!user)
-		return
-	REMOVE_TRAIT(user, TRAIT_SILVER_BLESSED, REF(src))
-	REMOVE_TRAIT(user, TRAIT_ZOMBIE_IMMUNE, REF(src))
-
-/obj/item/clothing/head/roguetown/headband/naledi
-	name = "sojourner's headband"
-	desc = "A traditional garment, carried by those who survived the lonesome pilgrimage through Naledi's cursed dunes. Like a helmet, it will ward off killing blows; but unlike a helmet, it will keep the sweat out of your eyes and the mistakes out of your incantations. </br>'..We had our tests; we had our places of sin and vice. We were to look out for brother and sister, arm-in-arm, to ensure none of us fell. And yet we all did. We all allowed that to become what is. The daemons that roam our streets, that snatch our children from our bed, that eat our wives and break our husbands. They are us, our own creations and perversions. They are humanity as humanity sees itself, made manifest through our own twisted arcyne magicks..'"
-	icon_state = "headband"
-	color = "#48443b"
-	sewrepair = TRUE
-	resistance_flags = FIRE_PROOF
-	armor = ARMOR_LEATHER //Higher-tier protection for pugilist-centric classes. Fits the 'glass cannon' style, and prevents instant death through a glancing headshot on the intended archetype.
-	body_parts_covered = HEAD|HAIR|EARS
-	max_integrity = ARMOR_INT_SIDE_STEEL //High leather-tier protection and critical resistances, steel-tier integrity. Integrity boost encourages hand-to-hand parrying. Weaker than the Psydonic Thorns.
-	blocksound = SOFTHIT
-	//dropshrink = 0.75
-	dynamic_hair_suffix = null
-
-/obj/item/clothing/head/roguetown/headband/monk
-	name = "padded headband"
-	desc = "A winding length of cloth, meticulously lined with heavy leather strips. Errant impacts are thwarted, yet not a degree of vision is impaired; valuable traits, for the Monk who must enlighten their villains with a white-knuckled sermon. </br>'..I kick ass for the Lord!'"
-	icon_state = "headband"
-	color = "#bfb8a9"
-	sewrepair = TRUE
-	resistance_flags = FIRE_PROOF
-	armor = ARMOR_LEATHER //Highest preset protection value for head armor, without leaving people unable to sleep with the headband on. Should be appropriate for the Monk's role.
-	body_parts_covered = HEAD|HAIR|EARS
-	max_integrity = ARMOR_INT_SIDE_STEEL //High leather-tier protection and critical resistances, steel-tier integrity.
-	blocksound = SOFTHIT
-	//dropshrink = 0.75
-	dynamic_hair_suffix = null
-
-/obj/item/clothing/head/roguetown/headband/monk/barbarian
-	name = "roughspun headband"
-	desc = "A winding length of cloth, meticulously lined with heavy leather strips. Errant impacts are thwarted, yet not a degree of vision is impaired; valuable traits, for those who have taken the mantle of confronting monsters with overwhelming strength. </br>'..All it takes for evil to triumph is for good men to do nothing.'"
-	max_integrity = ARMOR_INT_HELMET_LEATHER //Far less durable than the Monk's variant. Remember that the Barbarian retrieves solid weapon skills and armor, even as a pugilist.
-
 /obj/item/clothing/head/roguetown/inqhat
 	name = "inquisitorial hat"
 	desc = "A fine leather slouch, beplumed with a crimson feather and fitted with a hidden steel skull cap. It serves as a reminder that the Holy Otavan Inquisition triumphs in one avenue above all else - fashion. </br>\"To keep one's vision away from the heavens, and focused on the sin beneath the soil.\""
@@ -458,28 +337,6 @@
 	desc = "A fine leather slouch fitted with a hidden steel skull cap. It serves as a reminder that Necra's grasp is never too far."
 	icon_state = "gravehat"
 	item_state = "gravehat"
-
-/obj/item/clothing/head/roguetown/headband/red
-	color = CLOTHING_RED
-
-/obj/item/clothing/head/roguetown/priesthat
-	name = "priest's hat"
-	desc = ""
-	icon_state = "priest"
-	//dropshrink = 0
-	mob_overlay_icon = 'icons/roguetown/clothing/onmob/64x64/head.dmi'
-	bloody_icon = 'icons/effects/blood64.dmi'
-	dynamic_hair_suffix = "+generic"
-	sellprice = 77
-	worn_x_dimension = 64
-	worn_y_dimension = 64
-	sewrepair = TRUE
-	worn_offsets = list("x" = 0, "y" = 3)
-
-/obj/item/clothing/head/roguetown/priesthat/bishop
-	name = "bishop's hat"
-	desc = "Thine authority, divine; thine faith, unfettered."
-	icon_state = "bishop"
 
 /obj/item/clothing/head/roguetown/reqhat
 	name = "serpent crown"
@@ -651,14 +508,12 @@
 	desc = "A simple brimmed hat that provides some relief from the sun."
 	icon_state = "brimmed"
 
-// azure addition - random wizard hats
-
 /obj/item/clothing/head/roguetown/wizhat/random/Initialize(mapload)
 	color = pick(CLOTHING_MAGE_GREEN, CLOTHING_SCARLET, CLOTHING_MAGE_BLUE, CLOTHING_BLACK)
 	..()
 
 /obj/item/clothing/head/roguetown/witchhat
-	name = "witch hat"
+	name = "witch hat" // azure addition - random wizard hats
 	desc = "Fair is foul, and foul is fair; Hover through the fog and filthy air."
 	adjustable = CAN_CADJUST
 	icon_state = "witch"
@@ -696,12 +551,11 @@
 	desc = "My cure is most effective."
 	icon_state = "physhat"
 
-
 /obj/item/clothing/head/roguetown/helmet/tricorn
-	slot_flags = ITEM_SLOT_HEAD
 	name = "tricorn"
 	desc = "A triangular hat with its brim turned in on itself. Quite a new-fangled design, but one gaining popularity \
 	among sailors in particular."
+	slot_flags = ITEM_SLOT_HEAD
 	body_parts_covered = HEAD|HAIR|EARS|NOSE
 	icon_state = "tricorn"
 	armor = ARMOR_PADDED_BAD
@@ -713,10 +567,9 @@
 	salvage_result = /obj/item/natural/hide/cured
 	salvage_amount = 1
 
-
 /obj/item/clothing/head/roguetown/helmet/tricorn/skull
-	icon_state = "tricorn_skull"
 	desc = "It has a skull sewn onto it. A clear sign of piracy"
+	icon_state = "tricorn_skull"
 
 /obj/item/clothing/head/roguetown/helmet/tricorn/lucky
 	name = "lucky tricorn"
@@ -724,13 +577,13 @@
 	armor = ARMOR_LEATHER
 
 /obj/item/clothing/head/roguetown/helmet/bandana
-	slot_flags = ITEM_SLOT_HEAD
 	name = "bandana"
 	desc = "A simple triangular length of fabric, typically worn tied around the head as decoration, or to constrict \
 	long hair during intensive work."
 	body_parts_covered = HEAD|HAIR|EARS|NOSE
 	icon_state = "bandana"
 	armor = ARMOR_CLOTHING
+	slot_flags = ITEM_SLOT_HEAD
 	anvilrepair = null
 	smeltresult = null
 	sewrepair = TRUE
@@ -783,9 +636,6 @@
 	desc = "A decorative cloth headband clearly indicating the wearer as a maid."
 	icon_state = "maidhead"
 	item_state = "maidhead"
-	icon = 'icons/roguetown/clothing/special/maids.dmi'
-	mob_overlay_icon = 'icons/roguetown/clothing/special/onmob/maids.dmi'
-	sleeved = 'icons/roguetown/clothing/special/onmob/maids.dmi'
 
 /obj/item/clothing/head/roguetown/courtphysician
 	name = "sanguine hat"
@@ -794,8 +644,6 @@
 	item_state = "dochat1"
 	detail_tag = "_detail"
 	detail_color = CLOTHING_RED
-	icon = 'icons/roguetown/clothing/special/courtphys.dmi'
-	mob_overlay_icon = 'icons/roguetown/clothing/special/onmob/courtphys.dmi'
 	salvage_result = /obj/item/natural/silk
 	sewrepair = TRUE
 
@@ -862,6 +710,126 @@
 	name = "maroon cap"
 	icon_state = "rosahat6"
 
+// Headbands.
+	// For when you need to wage a one-man-crusade.
+/obj/item/clothing/head/roguetown/headband
+	name = "headband"
+	desc = "A simple headband to keep sweat out of your eyes."
+	icon_state = "headband"
+	item_state = "headband"
+	sewrepair = TRUE
+	//dropshrink = 0.75
+	dynamic_hair_suffix = null
+	adjustable = CAN_CADJUST
+
+/obj/item/clothing/head/roguetown/headband/ComponentInitialize()
+	..()
+	AddComponent(/datum/component/adjustable_clothing, HEAD|HAIR|EARS, null, null, 'sound/foley/cloth_wipe (1).ogg', null, UPD_HEAD)
+
+/obj/item/clothing/head/roguetown/headband/bloodied
+	name = "bloodied headband"
+	desc = "A headband that's been soaked in the blood of a terrible nitebeast. The coagulating properties of cursed blood has stiffened the cloth, gifting it a texture not unlike spongy leather. Often worn around a sallet by Chasseur, as a quaint recollection of their presence."
+	icon_state = "headband"
+	item_state = "headband"
+	color = "#851a16"
+	mob_overlay_icon = 'icons/roguetown/clothing/onmob/head.dmi'
+	slot_flags = ITEM_SLOT_HEAD|ITEM_SLOT_MASK|ITEM_SLOT_HIP
+	body_parts_covered = HEAD|HAIR|EARS
+	sewrepair = TRUE
+	//dropshrink = 0.75
+	dynamic_hair_suffix = null
+
+	///Reen's work. Should make it so that you obtain special traits when taking it on-and-off, without outright removing inherent traits.
+	var/traited = FALSE
+	///The mob currently holding this headband's traits.
+	var/datum/weakref/blessed
+
+/obj/item/clothing/head/roguetown/headband/bloodied/equipped(mob/living/user, slot)
+	. = ..()
+	if(slot == SLOT_HEAD || slot == SLOT_WEAR_MASK)
+		bless(user)
+
+/obj/item/clothing/head/roguetown/headband/bloodied/dropped(mob/living/user)
+	. = ..()
+	unbless(user)
+
+/obj/item/clothing/head/roguetown/headband/bloodied/on_enter_storage(datum/component/storage/concrete/S, mob/M)
+	. = ..()
+	var/obj/item/clothing/head/hat = S.parent
+	if(!istype(hat))
+		return
+	RegisterSignal(hat, COMSIG_ITEM_EQUIPPED, PROC_REF(hat_worn), TRUE)
+	RegisterSignal(hat, COMSIG_ITEM_DROPPED, PROC_REF(hat_off), TRUE)
+	var/mob/living/carbon/wearer = hat.loc
+	if(istype(wearer) && (wearer.head == hat || wearer.wear_mask == hat))
+		bless(wearer)
+
+/obj/item/clothing/head/roguetown/headband/bloodied/on_exit_storage(datum/component/storage/concrete/S)
+	. = ..()
+	if(istype(S.parent, /obj/item/clothing/head))
+		UnregisterSignal(S.parent, list(COMSIG_ITEM_EQUIPPED, COMSIG_ITEM_DROPPED))
+	unbless()
+
+/obj/item/clothing/head/roguetown/headband/bloodied/Destroy()
+	unbless()
+	return ..()
+
+/obj/item/clothing/head/roguetown/headband/bloodied/proc/hat_worn(datum/source, mob/living/equipper, slot)
+	SIGNAL_HANDLER
+	if(slot == SLOT_HEAD || slot == SLOT_WEAR_MASK)
+		bless(equipper)
+
+/obj/item/clothing/head/roguetown/headband/bloodied/proc/hat_off(datum/source, mob/living/user)
+	SIGNAL_HANDLER
+	unbless(user)
+
+/obj/item/clothing/head/roguetown/headband/bloodied/proc/bless(mob/living/user)
+	ADD_TRAIT(user, TRAIT_SILVER_BLESSED, REF(src))
+	ADD_TRAIT(user, TRAIT_ZOMBIE_IMMUNE, REF(src))
+	blessed = WEAKREF(user)
+
+/obj/item/clothing/head/roguetown/headband/bloodied/proc/unbless(mob/living/user)
+	if(!user)
+		user = blessed?.resolve()
+	blessed = null
+	if(!user)
+		return
+	REMOVE_TRAIT(user, TRAIT_SILVER_BLESSED, REF(src))
+	REMOVE_TRAIT(user, TRAIT_ZOMBIE_IMMUNE, REF(src))
+
+/obj/item/clothing/head/roguetown/headband/naledi
+	name = "sojourner's headband"
+	desc = "A traditional garment, carried by those who survived the lonesome pilgrimage through Naledi's cursed dunes. Like a helmet, it will ward off killing blows; but unlike a helmet, it will keep the sweat out of your eyes and the mistakes out of your incantations. </br>'..We had our tests; we had our places of sin and vice. We were to look out for brother and sister, arm-in-arm, to ensure none of us fell. And yet we all did. We all allowed that to become what is. The daemons that roam our streets, that snatch our children from our bed, that eat our wives and break our husbands. They are us, our own creations and perversions. They are humanity as humanity sees itself, made manifest through our own twisted arcyne magicks..'"
+	icon_state = "headband"
+	color = "#48443b"
+	sewrepair = TRUE
+	resistance_flags = FIRE_PROOF
+	armor = ARMOR_LEATHER //Higher-tier protection for pugilist-centric classes. Fits the 'glass cannon' style, and prevents instant death through a glancing headshot on the intended archetype.
+	body_parts_covered = HEAD|HAIR|EARS
+	max_integrity = ARMOR_INT_SIDE_STEEL //High leather-tier protection and critical resistances, steel-tier integrity. Integrity boost encourages hand-to-hand parrying. Weaker than the Psydonic Thorns.
+	blocksound = SOFTHIT
+	//dropshrink = 0.75
+	dynamic_hair_suffix = null
+
+/obj/item/clothing/head/roguetown/headband/monk
+	name = "padded headband"
+	desc = "A winding length of cloth, meticulously lined with heavy leather strips. Errant impacts are thwarted, yet not a degree of vision is impaired; valuable traits, for the Monk who must enlighten their villains with a white-knuckled sermon. </br>'..I kick ass for the Lord!'"
+	icon_state = "headband"
+	color = "#bfb8a9"
+	sewrepair = TRUE
+	resistance_flags = FIRE_PROOF
+	armor = ARMOR_LEATHER //Highest preset protection value for head armor, without leaving people unable to sleep with the headband on. Should be appropriate for the Monk's role.
+	body_parts_covered = HEAD|HAIR|EARS
+	max_integrity = ARMOR_INT_SIDE_STEEL //High leather-tier protection and critical resistances, steel-tier integrity.
+	blocksound = SOFTHIT
+	//dropshrink = 0.75
+	dynamic_hair_suffix = null
+
+/obj/item/clothing/head/roguetown/headband/monk/barbarian
+	name = "roughspun headband"
+	desc = "A winding length of cloth, meticulously lined with heavy leather strips. Errant impacts are thwarted, yet not a degree of vision is impaired; valuable traits, for those who have taken the mantle of confronting monsters with overwhelming strength. </br>'..All it takes for evil to triumph is for good men to do nothing.'"
+	max_integrity = ARMOR_INT_HELMET_LEATHER //Far less durable than the Monk's variant. Remember that the Barbarian retrieves solid weapon skills and armor, even as a pugilist.
+
 /obj/item/clothing/head/roguetown/headband/fur
 	name = "fur headband"
 	desc = "A rough thick fur headband, worn by the more rugged folk."
@@ -869,3 +837,22 @@
 	item_state = "fur_headband"
 	body_parts_covered = HEAD|HAIR|EARS
 	salvage_result = /obj/item/natural/hide/cured
+
+/obj/item/clothing/head/roguetown/headband/red
+	color = CLOTHING_RED
+
+// Unique Hats.
+	// Pretty much anything else that doesn't fit in the preceding categories (or just hasn't been sorted yet. No shame there.)
+/obj/item/clothing/head/roguetown/priesthat
+	name = "priest's hat"
+	desc = ""
+	icon_state = "priest"
+	dynamic_hair_suffix = "+generic"
+	sellprice = 77
+	sewrepair = TRUE
+	worn_offsets = list("x" = 0, "y" = 3)
+
+/obj/item/clothing/head/roguetown/priesthat/bishop
+	name = "bishop's hat"
+	desc = "Thine authority, divine; thine faith, unfettered."
+	icon_state = "bishop"

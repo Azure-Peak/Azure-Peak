@@ -1,7 +1,9 @@
+// Bracers.
+	// For ensuring your wrists don't get chopped too much.
 /obj/item/clothing/wrists/roguetown
 	slot_flags = ITEM_SLOT_WRISTS
 	sleeved = 'icons/roguetown/clothing/onmob/wrists.dmi'
-	icon = 'icons/roguetown/clothing/wrists.dmi'
+	icon = 'icons/roguetown/clothing/object/wrists.dmi'
 	mob_overlay_icon = 'icons/roguetown/clothing/onmob/wrists.dmi'
 	sleevetype = "shirt"
 	resistance_flags = FLAMMABLE
@@ -27,6 +29,138 @@
 	user.update_inv_armor()
 	user.update_inv_shirt()
 
+// Bracers, Cloth.
+	// Disclaimer; technically not 100% Cloth.
+/obj/item/clothing/wrists/roguetown/bracers/leather
+	name = "leather bracers"
+	desc = "A pair of leather wristguards, which can protect one's arms from both bludgeons and bites."
+	icon_state = "lbracers"
+	item_state = "lbracers"
+	armor = ARMOR_PADDED
+	max_integrity = ARMOR_INT_SIDE_HARDLEATHER
+	blocksound = SOFTHIT
+	pickup_sound = 'sound/foley/equip/equip_armor.ogg'
+	equip_sound = 'sound/foley/equip/equip_armor.ogg'
+	break_sound = 'sound/foley/cloth_rip.ogg'
+	drop_sound = 'sound/foley/dropsound/cloth_drop.ogg'
+	anvilrepair = null
+	smeltresult = null
+	sewrepair = TRUE
+	smeltresult = null
+	salvage_amount = 0 // sry
+	salvage_result = /obj/item/natural/hide/cured
+	color = "#b76f61"
+
+/obj/item/clothing/wrists/roguetown/bracers/leather/ComponentInitialize()
+	AddComponent(/datum/component/armour_filtering/positive, TRAIT_FENCERDEXTERITY)
+	AddComponent(/datum/component/armour_filtering/positive, TRAIT_HONORBOUND)
+	AddComponent(/datum/component/armour_filtering/positive, TRAIT_FREEBLADEDEXTERITY)
+
+/obj/item/clothing/wrists/roguetown/bracers/leather/heavy
+	name = "hardened leather bracers"
+	desc = "A pair of heavy leather wristguards, deliciously darkened for deterring dangers."
+	icon_state = "albracers"
+	armor = ARMOR_LEATHER
+	max_integrity = ARMOR_INT_SIDE_STEEL
+	salvage_amount = 1
+	salvage_result = /obj/item/natural/hide/cured
+	color = "#7f829d"
+
+/obj/item/clothing/wrists/roguetown/wrappings
+	name = "solar wrappings"
+	slot_flags = ITEM_SLOT_WRISTS
+	icon_state = "wrappings"
+	item_state = "wrappings"
+	sewrepair = TRUE
+
+/obj/item/clothing/wrists/roguetown/nocwrappings
+	name = "moon wrappings"
+	slot_flags = ITEM_SLOT_WRISTS
+	icon_state = "nocwrappings"
+	item_state = "nocwrappings"
+	sewrepair = TRUE
+
+/obj/item/clothing/wrists/roguetown/allwrappings
+	name = "wrappings"
+	desc = "Strips of cloth, snuggly winding around your arms."
+	slot_flags = ITEM_SLOT_WRISTS
+	icon_state = "nocwrappings" //Greyscale. Accessable in the loadout.
+	item_state = "nocwrappings"
+	sewrepair = TRUE
+
+/obj/item/clothing/wrists/roguetown/allwrappings/scarlet
+	color = CLOTHING_SCARLET
+
+/obj/item/clothing/wrists/roguetown/bracers/cloth
+	name = "cloth bracers"
+	desc = "This shouldn't be used in code."
+	smeltresult = null
+	armor = ARMOR_PADDED
+	icon_state = "nocwrappings"
+	item_state = "nocwrappings"
+	max_integrity = ARMOR_INT_SIDE_STEEL //Heavy leather-tier protection and critical resistances, steel-tier integrity. Integrity boost encourages hand-to-hand parrying. Weaker than the Psydonic Thorns. Uncraftable.
+	blocksound = SOFTHIT
+	anvilrepair = null
+	sewrepair = TRUE
+	pickup_sound = 'sound/foley/equip/equip_armor.ogg'
+	equip_sound = 'sound/foley/equip/equip_armor.ogg'
+	break_sound = 'sound/foley/cloth_rip.ogg'
+	drop_sound = 'sound/foley/dropsound/cloth_drop.ogg'
+
+/obj/item/clothing/wrists/roguetown/bracers/cloth/monk
+	name = "padded wrappings"
+	desc = "Sheared burlap and cloth, meticulously fashioned around the forearms. Taut fibers turn weeping gashes into mere tears along the cloth, allowing for Monks to more confidently parry blades with their bare hands."
+	color = "#BFB8A9"
+
+/obj/item/clothing/wrists/roguetown/bracers/cloth/naledi
+	name = "sojourner's wrappings"
+	desc = "Sheared burlap and cloth, meticulously fashioned around the forearms. Naledian-trained monks rarely share the same fatalistic mindset as their Otavan cousins, and - consequently - tend to be averse with binding their wrists in jagged thorns. Unbloodied fingers tend to work far better with the arcyne, too. </br>'..And so, the great tears that they wept when it took its last breath, the rain of the Weeper, is what marked this era of silence. Fools would tell you that Psydon has died, that they splintered into ‘ten smaller fragments', but that does not make sense. They are everything within and without, they are beyond size and shape. How can everything become something? No, they have merely turned their ear from us. They mourn, for their greatest child and their worst..'"
+	color = "#48443B"
+
+/obj/item/clothing/wrists/roguetown/bracers/cloth/gladiator
+	name = "padded wrappings"
+	desc = "Sheared burlap and cloth, meticulously fashioned around the forearms. Taut fibers turn weeping gashes into mere tears along the cloth. </br>"
+	color = "#BFB8A9"
+
+/obj/item/clothing/wrists/roguetown/royalsleeves
+	name = "royal sleeves"
+	desc = "Sleeves befitting an elaborate gown."
+	slot_flags = ITEM_SLOT_WRISTS
+	icon_state = "royalsleeves"
+	item_state = "royalsleeves"
+	detail_tag = "_detail"
+	detail_color = CLOTHING_BLACK
+
+/obj/item/clothing/wrists/roguetown/royalsleeves/update_icon()
+	cut_overlays()
+	if(get_detail_tag())
+		var/mutable_appearance/pic = mutable_appearance(icon, "[icon_state][detail_tag]")
+		pic.appearance_flags = RESET_COLOR
+		if(get_detail_color())
+			pic.color = get_detail_color()
+		add_overlay(pic)
+
+/obj/item/clothing/wrists/roguetown/royalsleeves/lordcolor(primary,secondary)
+	detail_color = primary
+	color = secondary
+	update_icon()
+
+	if(ishuman(loc))
+		var/mob/living/carbon/human/H = loc
+		H.update_inv_wrists()
+
+/obj/item/clothing/wrists/roguetown/royalsleeves/Initialize(mapload)
+	. = ..()
+	GLOB.lordcolor += src
+	if(GLOB.lordprimary)
+		lordcolor(GLOB.lordprimary, GLOB.lordsecondary)
+
+/obj/item/clothing/wrists/roguetown/royalsleeves/Destroy()
+	GLOB.lordcolor -= src
+	return ..()
+
+// Bracers, Plate.
+	// Only the finest.
 /obj/item/clothing/wrists/roguetown/bracers
 	name = "bracers"
 	desc = "A pair of steel vambraces, protecting the arms from blows-most-foul."
@@ -144,41 +278,6 @@
 	armor = ARMOR_BRONZE
 	max_integrity = ARMOR_INT_SIDE_BRONZE
 
-/obj/item/clothing/wrists/roguetown/bracers/leather
-	name = "leather bracers"
-	desc = "A pair of leather wristguards, which can protect one's arms from both bludgeons and bites."
-	icon_state = "lbracers"
-	item_state = "lbracers"
-	armor = ARMOR_PADDED
-	max_integrity = ARMOR_INT_SIDE_HARDLEATHER
-	blocksound = SOFTHIT
-	pickup_sound = 'sound/foley/equip/equip_armor.ogg'
-	equip_sound = 'sound/foley/equip/equip_armor.ogg'
-	break_sound = 'sound/foley/cloth_rip.ogg'
-	drop_sound = 'sound/foley/dropsound/cloth_drop.ogg'
-	anvilrepair = null
-	smeltresult = null
-	sewrepair = TRUE
-	smeltresult = null
-	salvage_amount = 0 // sry
-	salvage_result = /obj/item/natural/hide/cured
-	color = "#b76f61"
-
-/obj/item/clothing/wrists/roguetown/bracers/leather/ComponentInitialize()
-	AddComponent(/datum/component/armour_filtering/positive, TRAIT_FENCERDEXTERITY)
-	AddComponent(/datum/component/armour_filtering/positive, TRAIT_HONORBOUND)
-	AddComponent(/datum/component/armour_filtering/positive, TRAIT_FREEBLADEDEXTERITY)
-
-/obj/item/clothing/wrists/roguetown/bracers/leather/heavy
-	name = "hardened leather bracers"
-	desc = "A pair of heavy leather wristguards, deliciously darkened for deterring dangers."
-	icon_state = "albracers"
-	armor = ARMOR_LEATHER
-	max_integrity = ARMOR_INT_SIDE_STEEL
-	salvage_amount = 1
-	salvage_result = /obj/item/natural/hide/cured
-	color = "#7f829d"
-
 /obj/item/clothing/wrists/roguetown/bracers/copper
 	name = "copper bracers"
 	desc = "Crude vambraces of copper, claspable around the wrists; stylish, if nothing else."
@@ -187,100 +286,6 @@
 	smeltresult = /obj/item/ingot/copper
 	armor = ARMOR_BRONZE
 	max_integrity = ARMOR_INT_SIDE_BRONZE
-
-/obj/item/clothing/wrists/roguetown/wrappings
-	name = "solar wrappings"
-	slot_flags = ITEM_SLOT_WRISTS
-	icon_state = "wrappings"
-	item_state = "wrappings"
-	sewrepair = TRUE
-
-/obj/item/clothing/wrists/roguetown/nocwrappings
-	name = "moon wrappings"
-	slot_flags = ITEM_SLOT_WRISTS
-	icon_state = "nocwrappings"
-	item_state = "nocwrappings"
-	sewrepair = TRUE
-
-/obj/item/clothing/wrists/roguetown/allwrappings
-	name = "wrappings"
-	desc = "Strips of cloth, snuggly winding around your arms."
-	slot_flags = ITEM_SLOT_WRISTS
-	icon_state = "nocwrappings" //Greyscale. Accessable in the loadout.
-	item_state = "nocwrappings"
-	sewrepair = TRUE
-
-/obj/item/clothing/wrists/roguetown/allwrappings/scarlet
-	color = CLOTHING_SCARLET
-
-/obj/item/clothing/wrists/roguetown/bracers/cloth
-	name = "cloth bracers"
-	desc = "This shouldn't be used in code."
-	smeltresult = null
-	armor = ARMOR_PADDED
-	icon_state = "nocwrappings"
-	item_state = "nocwrappings"
-	max_integrity = ARMOR_INT_SIDE_STEEL //Heavy leather-tier protection and critical resistances, steel-tier integrity. Integrity boost encourages hand-to-hand parrying. Weaker than the Psydonic Thorns. Uncraftable.
-	blocksound = SOFTHIT
-	anvilrepair = null
-	sewrepair = TRUE
-	pickup_sound = 'sound/foley/equip/equip_armor.ogg'
-	equip_sound = 'sound/foley/equip/equip_armor.ogg'
-	break_sound = 'sound/foley/cloth_rip.ogg'
-	drop_sound = 'sound/foley/dropsound/cloth_drop.ogg'
-
-/obj/item/clothing/wrists/roguetown/bracers/cloth/monk
-	name = "padded wrappings"
-	desc = "Sheared burlap and cloth, meticulously fashioned around the forearms. Taut fibers turn weeping gashes into mere tears along the cloth, allowing for Monks to more confidently parry blades with their bare hands."
-	color = "#BFB8A9"
-
-/obj/item/clothing/wrists/roguetown/bracers/cloth/naledi
-	name = "sojourner's wrappings"
-	desc = "Sheared burlap and cloth, meticulously fashioned around the forearms. Naledian-trained monks rarely share the same fatalistic mindset as their Otavan cousins, and - consequently - tend to be averse with binding their wrists in jagged thorns. Unbloodied fingers tend to work far better with the arcyne, too. </br>'..And so, the great tears that they wept when it took its last breath, the rain of the Weeper, is what marked this era of silence. Fools would tell you that Psydon has died, that they splintered into ‘ten smaller fragments', but that does not make sense. They are everything within and without, they are beyond size and shape. How can everything become something? No, they have merely turned their ear from us. They mourn, for their greatest child and their worst..'"
-	color = "#48443B"
-
-/obj/item/clothing/wrists/roguetown/bracers/cloth/gladiator
-	name = "padded wrappings"
-	desc = "Sheared burlap and cloth, meticulously fashioned around the forearms. Taut fibers turn weeping gashes into mere tears along the cloth. </br>"
-	color = "#BFB8A9"
-
-//Queensleeves
-/obj/item/clothing/wrists/roguetown/royalsleeves
-	name = "royal sleeves"
-	desc = "Sleeves befitting an elaborate gown."
-	slot_flags = ITEM_SLOT_WRISTS
-	icon_state = "royalsleeves"
-	item_state = "royalsleeves"
-	detail_tag = "_detail"
-	detail_color = CLOTHING_BLACK
-
-/obj/item/clothing/wrists/roguetown/royalsleeves/update_icon()
-	cut_overlays()
-	if(get_detail_tag())
-		var/mutable_appearance/pic = mutable_appearance(icon, "[icon_state][detail_tag]")
-		pic.appearance_flags = RESET_COLOR
-		if(get_detail_color())
-			pic.color = get_detail_color()
-		add_overlay(pic)
-
-/obj/item/clothing/wrists/roguetown/royalsleeves/lordcolor(primary,secondary)
-	detail_color = primary
-	color = secondary
-	update_icon()
-
-	if(ishuman(loc))
-		var/mob/living/carbon/human/H = loc
-		H.update_inv_wrists()
-
-/obj/item/clothing/wrists/roguetown/royalsleeves/Initialize(mapload)
-	. = ..()
-	GLOB.lordcolor += src
-	if(GLOB.lordprimary)
-		lordcolor(GLOB.lordprimary, GLOB.lordsecondary)
-
-/obj/item/clothing/wrists/roguetown/royalsleeves/Destroy()
-	GLOB.lordcolor -= src
-	return ..()
 
 /obj/item/clothing/wrists/roguetown/bracers/brigandine
 	name = "brigandine rerebraces"
@@ -359,61 +364,8 @@
 /obj/item/clothing/wrists/roguetown/bracers/jackchain/alloyed/get_examine_highlight_status()
 	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_SUSPICIOUS, HERESYDESC_MATTHIOS_GRINNING))
 
-
-/obj/item/clothing/wrists/roguetown/gem
-	name = "gem bracelet base"
-	desc = "You shouldn't be seeing this."
-	body_parts_covered = ARMS
-	slot_flags = ITEM_SLOT_WRISTS
-	armor = ARMOR_PLATE
-	max_integrity = ARMOR_INT_SIDE_CLOTH
-	icon = 'icons/roguetown/clothing/wrists.dmi'
-	mob_overlay_icon = 'icons/roguetown/clothing/onmob/gembracelet.dmi'
-	sleeved = 'icons/roguetown/clothing/onmob/helpers/sleeves_gembracelet.dmi'
-	salvage_result = null
-
-/obj/item/clothing/wrists/roguetown/gem/jadebracelet
-	name = "jade bracelets"
-	desc = "An ornate pair of gemstone bracelets that've been carved from jade."
-	icon_state = "br_jade"
-
-/obj/item/clothing/wrists/roguetown/gem/turqbracelet
-	name = "cerulite bracelets"
-	desc = "An ornate pair of gemstone bracelets that've been carved out from cerulite."
-	icon_state = "br_turq"
-
-/obj/item/clothing/wrists/roguetown/gem/onyxabracelet
-	name = "onyxa bracelets"
-	desc = "An ornate pair of gemstone bracelets that've been carved out from onyxa."
-	icon_state = "br_onyxa"
-
-/obj/item/clothing/wrists/roguetown/gem/coralbracelet
-	name = "heartstone bracelets"
-	desc = "An ornate pair of gemstone bracelets that've been carved out from heartstones."
-	icon_state = "br_coral"
-
-/obj/item/clothing/wrists/roguetown/gem/amberbracelet
-	name = "amber bracelets"
-	desc = "An ornate pair of gemstone bracelets that've been carved out from amber."
-	icon_state = "br_amber"
-
-/obj/item/clothing/wrists/roguetown/gem/shellbracelet
-	name = "shell bracelets"
-	desc = "An ornate pair of gemstone bracelets that've been carved out from shells."
-	icon_state = "br_shell"
-
-/obj/item/clothing/wrists/roguetown/gem/rosebracelet
-	name = "rosestone bracelets"
-	desc = "An ornate pair of gemstone bracelets that've been carved out from rosestones."
-	icon_state = "br_rose"
-
-/obj/item/clothing/wrists/roguetown/gem/opalbracelet
-	name = "opal bracelets"
-	desc = "An ornate pair of gemstone bracelets that've been carved out from opals."
-	icon_state = "br_opal"
-
-//
-
+// Bracers, Chainsleeves.
+	// Messy, messy, messy. Quite fashionable, however.
 /obj/item/clothing/wrists/roguetown/bracers/aalloy/chain
 	name = "decrepit chain sleeves"
 	desc = "Coverings of rotted metal maille, fashioned from hundreds of interlinked rings. An aura of decaying harlotry emanates from these sleeves. \
@@ -615,8 +567,62 @@
 	AddComponent(/datum/component/armour_filtering/negative, TRAIT_HONORBOUND)
 	AddComponent(/datum/component/armour_filtering/positive, TRAIT_FREEBLADEDEXTERITY)
 
-//
+// Bracers, Gemcarved.
+	// L-O-D-S-E-M-O-N-E..
+/obj/item/clothing/wrists/roguetown/gem
+	name = "gem bracelet base"
+	desc = "You shouldn't be seeing this."
+	body_parts_covered = ARMS
+	slot_flags = ITEM_SLOT_WRISTS
+	armor = ARMOR_PLATE
+	max_integrity = ARMOR_INT_SIDE_CLOTH
+	icon = 'icons/roguetown/clothing/object/wrists.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/onmob/gembracelet.dmi'
+	sleeved = 'icons/roguetown/clothing/onmob/helpers/sleeves_gembracelet.dmi'
+	salvage_result = null
 
+/obj/item/clothing/wrists/roguetown/gem/jadebracelet
+	name = "jade bracelets"
+	desc = "An ornate pair of gemstone bracelets that've been carved from jade."
+	icon_state = "br_jade"
+
+/obj/item/clothing/wrists/roguetown/gem/turqbracelet
+	name = "cerulite bracelets"
+	desc = "An ornate pair of gemstone bracelets that've been carved out from cerulite."
+	icon_state = "br_turq"
+
+/obj/item/clothing/wrists/roguetown/gem/onyxabracelet
+	name = "onyxa bracelets"
+	desc = "An ornate pair of gemstone bracelets that've been carved out from onyxa."
+	icon_state = "br_onyxa"
+
+/obj/item/clothing/wrists/roguetown/gem/coralbracelet
+	name = "heartstone bracelets"
+	desc = "An ornate pair of gemstone bracelets that've been carved out from heartstones."
+	icon_state = "br_coral"
+
+/obj/item/clothing/wrists/roguetown/gem/amberbracelet
+	name = "amber bracelets"
+	desc = "An ornate pair of gemstone bracelets that've been carved out from amber."
+	icon_state = "br_amber"
+
+/obj/item/clothing/wrists/roguetown/gem/shellbracelet
+	name = "shell bracelets"
+	desc = "An ornate pair of gemstone bracelets that've been carved out from shells."
+	icon_state = "br_shell"
+
+/obj/item/clothing/wrists/roguetown/gem/rosebracelet
+	name = "rosestone bracelets"
+	desc = "An ornate pair of gemstone bracelets that've been carved out from rosestones."
+	icon_state = "br_rose"
+
+/obj/item/clothing/wrists/roguetown/gem/opalbracelet
+	name = "opal bracelets"
+	desc = "An ornate pair of gemstone bracelets that've been carved out from opals."
+	icon_state = "br_opal"
+
+// Bracers, Ascendant.
+	// Start praying, boy!
 /obj/item/clothing/wrists/roguetown/bracers/matthios
 	name = "gilded bracers"
 	desc = "Away with you, vile beggar!"
@@ -630,12 +636,10 @@
 	. = ..()
 	AddComponent(/datum/component/cursed_item, TRAIT_FREEMAN, "ARMOR")
 	/*add_filter(FORCE_FILTER, 2, list("type" = "outline", "color" = "#fff385", "alpha" = 120, "size" = 1)) //IS THIS TRVE?
-*/ // Combine with #ffc960 to make an easier, do-it-yourself version of Gilded items without the need for exotic sprites.
+	*/ // Combine with #ffc960 to make an easier, do-it-yourself version of Gilded items without the need for exotic sprites.
 
 /obj/item/clothing/wrists/roguetown/bracers/matthios/get_examine_highlight_status()
 	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_MATTHIOS_ARMOR))
-
-//
 
 /obj/item/clothing/wrists/roguetown/bracers/zizo
 	name = "avantyne bracers"
@@ -654,12 +658,10 @@
 	. = ..()
 	AddComponent(/datum/component/cursed_item, TRAIT_CABAL, "ARMOR")
 	/*add_filter(FORCE_FILTER, 2, list("type" = "outline", "color" = "#5f1515", "alpha" = 120, "size" = 1)) //Cursed look.
-*/ // Combine with #c1b18d to make an easier, do-it-yourself version of Avantyne items without the need for exotic sprites.
+	*/ // Combine with #c1b18d to make an easier, do-it-yourself version of Avantyne items without the need for exotic sprites.
 
 /obj/item/clothing/wrists/roguetown/bracers/zizo/get_examine_highlight_status()
 	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_ARMOR))
-
-//
 
 /obj/item/clothing/wrists/roguetown/bracers/graggar
 	name = "vicious bracers"
@@ -674,7 +676,7 @@
 	. = ..()
 	AddComponent(/datum/component/cursed_item, TRAIT_HORDE, "ARMOR", "RENDERED ASUNDER")
 	/*add_filter(FORCE_FILTER, 2, list("type" = "outline", "color" = "#1a146e", "alpha" = 120, "size" = 1)) //Cursed look.
-*/ // Combine with #ddc0a7 to make an easier, do-it-yourself version of Vicious items without the need for exotic sprites.
+	*/ // Combine with #ddc0a7 to make an easier, do-it-yourself version of Vicious items without the need for exotic sprites.
 
 /obj/item/clothing/wrists/roguetown/bracers/graggar/get_examine_highlight_status()
 	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_GRAGGAR_ARMOR))
@@ -725,8 +727,8 @@
 /obj/item/clothing/wrists/roguetown/bracers/leather/baotha/get_examine_highlight_status()
 	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_BAOTHA_ARMOR))
 
-//
-
+// Unique Bracers.
+	// Pretty much anything else that doesn't fit in the preceding categories (or just hasn't been sorted yet. No shame there.)
 /obj/item/clothing/wrists/roguetown/bracers/hand
 	name = "hand's bracers"
 	desc = "Discretion had always been the better part of valour, and nobody understands that better than the one holding an ace up their sleeve."

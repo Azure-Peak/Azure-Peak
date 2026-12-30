@@ -418,8 +418,6 @@
 	flags_inv = HIDEEARS
 	experimental_inhand = FALSE
 	experimental_onhip = FALSE
-	icon = 'icons/roguetown/clothing/object/head.dmi'
-	mob_overlay_icon = 'icons/roguetown/clothing/onmob/head.dmi'
 	worn_offsets = list("x" = 0, "y" = 8) // Based off a helmet that already has +4 on Y. If offsets explode, check that out.
 
 /obj/item/rogueweapon/shield/atgervi
@@ -475,3 +473,106 @@
 	desc = "A pair of strong leather boots, designed to endure both the heat of battle and the frigid cold of the Northern Empty."
 	icon_state = "atgervi_boots"
 	item_state = "atgervi_boots"
+
+// Everything else.
+	// Realized at the last minute that this is actually a pretty solid place to store the rest of the Restricted-styled garbs.
+/obj/item/clothing/suit/roguetown/armor/plate/full/dwarven
+	name = "isenban dwarven plate"
+	desc = "The pride of the Mountainhomes, and the progenitor of many of their victories; \
+	a multi-layered set of dwarven steel plate designed to fit a stout figure. By these means \
+	will tales of triumph be written, to be retold to the next generation."
+	icon = 'icons/roguetown/clothing/special/culturearmor.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/special/culturearmor_onmob.dmi'
+	allowed_race = list(/datum/species/dwarf, /datum/species/dwarf/mountain)
+	icon_state = "dwarfchest"
+	item_state = "dwarfchest"
+	smelt_bar_num = 4
+
+/obj/item/clothing/suit/roguetown/armor/plate/full/dwarven/smith
+	name = "isenban splint apron"
+	desc = "This is what qualifies as light armour in the throngs of the Mountainhomes; thin steel \
+	plate, under which is layered dense maille. Dwarves can rarely be said to leave things to chance. \
+	Affectionately dubbed an 'apron' by the soldiers of Isenban companies, as it is usually worn by smiths."
+	icon_state = "dsmithchest"
+	item_state = "dsmithchest"
+	armor_class = ARMOR_CLASS_MEDIUM
+	body_parts_covered = CHEST|GROIN|VITALS|LEGS
+	max_integrity = ARMOR_INT_CHEST_MEDIUM_STEEL
+	smelt_bar_num = 3
+
+/obj/item/clothing/suit/roguetown/armor/plate/elven_plate
+	name = "woad elven plate"
+	desc = "An assembly of thickly woven trunk, bound together by ancient song and tool of the oldest elven druids. It still creaks and weeps with forlorn reminiscence of a bygone era. It looks like only Elves can fit in it."
+	allowed_race = list(/datum/species/elf/wood, /datum/species/human/halfelf, /datum/species/elf/dark)
+	armor = ARMOR_BLACKOAK
+	armor_class = ARMOR_CLASS_MEDIUM
+	body_parts_covered = COVERAGE_ALL_BUT_HANDFEET
+	icon = 'icons/roguetown/clothing/special/culturearmor.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/special/culturearmor_onmob.dmi'
+	icon_state = "welfchest"
+	item_state = "welfchest"
+	anvilrepair = /datum/skill/craft/carpentry
+	smeltresult = /obj/item/rogueore/coal
+	smelt_bar_num = 4
+	blocksound = SOFTHIT
+
+/obj/item/clothing/suit/roguetown/armor/plate/elven_plate/Initialize(mapload)
+	. = ..()
+	AddComponent(/datum/component/item_equipped_movement_rustle, SFX_WOOD_ARMOR, 10)
+
+/obj/item/clothing/suit/roguetown/armor/plate/elven_plate/light
+	name = "woad elven maille"
+	desc = "An assembly of woven trunk, bound together by ancient song and tool of the oldest elven druids. It still creaks and weeps with forlorn reminiscence of a bygone era. It looks like only Elves can fit in it."
+	icon_state = "welfchestalt"
+	item_state = "welfchestalt"
+	armor_class = ARMOR_CLASS_LIGHT
+	max_integrity = ARMOR_INT_CHEST_LIGHT_MEDIUM //-27 % durability hit
+	body_parts_covered = CHEST | VITALS | LEGS
+
+/obj/item/clothing/suit/roguetown/armor/plate/elven_plate/autumn
+	name = "autumwoad elven plate"
+	desc = "An assembly of thickly woven trunk, kept alive by ancient song and bristled with leaves \
+	of perpetual autumnage. As the mythos goes, the tone of woaden armor can sway with the \
+	emotions of its wearer - for even the eldest of the Black Oaks can see their bark shifting \
+	back to that familiar crimson hue, whenever they're stricken with the yearning of \
+	tymes past. </br>'Like the sun through the trees you came to love me.. and like a leaf on a breeze, you blew away..'"
+		//Uniquely wearable among all races, as it's 'unblossomed' and appropriately malleable enough to fit on smaller bodies.
+	icon = 'icons/roguetown/clothing/special/culturearmor.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/special/culturearmor_onmob.dmi'
+	icon_state = "awelfchest"
+	item_state = "awelfchest"
+	armor_class = ARMOR_CLASS_LIGHT //Ditto.
+	max_integrity = ARMOR_INT_CHEST_PLATE_BRIGANDINE + 25 //-25ish% durability hit, with 375 instead of 500HP.
+
+/obj/item/clothing/suit/roguetown/armor/plate/elven_plate/autumn/light
+	name = "autumwoad elven maille"
+	desc = "An assembly of woven trunk, kept alive by ancient song and bristled with leaves \
+	of perpetual autumnage. As the mythos goes, the tone of woaden armor can sway with the \
+	emotions of its wearer - for even the eldest of the Black Oaks can see their bark shifting \
+	back to that familiar crimson hue, whenever they're stricken with the yearning of \
+	tymes past. </br>'Like the sun through the trees you came to love me.. and like a leaf on a breeze, you blew away..'"
+	icon = 'icons/roguetown/clothing/special/culturearmor.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/special/culturearmor_onmob.dmi'
+	icon_state = "awelfchestalt"
+	item_state = "awelfchestalt"
+	max_integrity = ARMOR_INT_CHEST_LIGHT_MASTER //-33% durability hit, with 300 instead of 500HP.
+	body_parts_covered = CHEST | VITALS | LEGS
+
+/obj/item/clothing/suit/roguetown/armor/plate/blkknight
+	name = "darkened steel plate"
+	desc = "A darkened half-plate piece with added arm coverage."
+	body_parts_covered = CHEST|GROIN|VITALS|ARMS
+	slot_flags = ITEM_SLOT_ARMOR
+	icon_state = "bkarmor"
+
+/obj/item/clothing/shoes/roguetown/boots/armor/blkknight
+	name = "darkened plated boots"
+	icon_state = "bkboots"
+
+/obj/item/clothing/under/roguetown/platelegs/blkknight
+	name = "darkened plate chausses"
+	icon_state = "bklegs"
+
+/obj/item/clothing/gloves/roguetown/plate/blkknight
+	name = "darkened plate gauntlets"
+	icon_state = "bkgloves"

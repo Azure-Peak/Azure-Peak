@@ -1,3 +1,9 @@
+// Gloves, Heavy.
+	// While Gloves don't actually have any AC ratings (yet?), this naming convention works the best for simplifying orders.
+	// Handles Plate-tiered mittens. Oh, forgot to mention that these get a solid unarmed damage bonus, too.
+
+// Gloves, Plate.
+	// For knuckles-most-regal.
 /obj/item/clothing/gloves/roguetown/plate
 	name = "plate gauntlets"
 	desc = "A pair of alloyed gauntlets. Each finger is afforded a trinity of segments; with it, one can use a quill as precisely as an arming sword."
@@ -12,7 +18,6 @@
 	equip_sound = 'sound/foley/equip/equip_armor_plate.ogg'
 	anvilrepair = /datum/skill/craft/armorsmithing
 	smeltresult = /obj/item/ingot/steel
-
 	grid_width = 64
 	grid_height = 32
 	unarmed_bonus = 3
@@ -55,6 +60,45 @@
 	icon_state = "agauntlets"
 	smeltresult = /obj/item/ingot/aaslag
 
+/obj/item/clothing/gloves/roguetown/plate/avantyne/get_examine_highlight_status()
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_ARMOR))
+
+/obj/item/clothing/gloves/roguetown/plate/kote
+	name = "jjajeungna gauntlets"
+	desc = "A set of reinforced Kazengunite gauntlets. Difficult to do much other than fight in, but not entirely arresting."
+	icon_state = "kazengungauntlets"
+	item_state = "kazengungauntlets"
+	body_parts_covered = HANDS|ARMS
+	detail_tag = "_detail"
+	color = "#FFFFFF"
+	detail_color = "#FFFFFF"
+	var/picked = FALSE
+
+/obj/item/clothing/gloves/roguetown/plate/kote/attack_right(mob/user)
+	..()
+	if(!picked)
+		var/choice = tgui_input_list(user, "Choose a color.", "Uniform colors", COLOR_MAP)
+		var/playerchoice = COLOR_MAP[choice]
+		picked = TRUE
+		detail_color = playerchoice
+		detail_tag = "_detail"
+		update_icon()
+		if(loc == user && ishuman(user))
+			var/mob/living/carbon/H = user
+			H.update_inv_armor()
+			H.update_icon()
+
+/obj/item/clothing/gloves/roguetown/plate/kote/update_icon()
+	cut_overlays()
+	if(get_detail_tag())
+		var/mutable_appearance/pic = mutable_appearance(icon, "[icon_state][detail_tag]")
+		pic.appearance_flags = RESET_COLOR
+		if(get_detail_color())
+			pic.color = get_detail_color()
+		add_overlay(pic)
+
+// Gloves, Ascendant.
+	// Trust me, they're going to need this.
 /obj/item/clothing/gloves/roguetown/plate/graggar
 	name = "vicious gauntlets"
 	desc = "Fluted gauntlets, razor-tipped and fluidic in motion. Most are led to believe that 'might makes right', yet Graggar's truth is far more succinct - 'might makes'. Murder is the ultimate force; the only difference between you and them is that they're too afraid to admit it."
@@ -182,9 +226,8 @@
 	armor = ARMOR_PLATE_BSTEEL
 	body_parts_covered = HANDS|ARMS
 
-/obj/item/clothing/gloves/roguetown/plate/avantyne/get_examine_highlight_status()
-	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_ARMOR))
-
+// Unique Gloves, Heavy.
+	// Pretty much anything else that doesn't fit in the preceding categories (or just hasn't been sorted yet. No shame there.)
 /obj/item/clothing/gloves/roguetown/plate/shadowgauntlets
 	name = "darkplate gauntlets"
 	desc = "Gauntlets with gilded fingers fashioned into talons. The tips are all too dull to be of harm."
@@ -193,37 +236,3 @@
 	body_parts_covered = HANDS|ARMS //For "heavy" drow merc
 	smeltresult = /obj/item/ingot/drow
 	smelt_bar_num = 1
-
-/obj/item/clothing/gloves/roguetown/plate/kote
-	name = "jjajeungna gauntlets"
-	desc = "A set of reinforced Kazengunite gauntlets. Difficult to do much other than fight in, but not entirely arresting."
-	icon_state = "kazengungauntlets"
-	item_state = "kazengungauntlets"
-	body_parts_covered = HANDS|ARMS
-	detail_tag = "_detail"
-	color = "#FFFFFF"
-	detail_color = "#FFFFFF"
-	var/picked = FALSE
-
-/obj/item/clothing/gloves/roguetown/plate/kote/attack_right(mob/user)
-	..()
-	if(!picked)
-		var/choice = tgui_input_list(user, "Choose a color.", "Uniform colors", COLOR_MAP)
-		var/playerchoice = COLOR_MAP[choice]
-		picked = TRUE
-		detail_color = playerchoice
-		detail_tag = "_detail"
-		update_icon()
-		if(loc == user && ishuman(user))
-			var/mob/living/carbon/H = user
-			H.update_inv_armor()
-			H.update_icon()
-
-/obj/item/clothing/gloves/roguetown/plate/kote/update_icon()
-	cut_overlays()
-	if(get_detail_tag())
-		var/mutable_appearance/pic = mutable_appearance(icon, "[icon_state][detail_tag]")
-		pic.appearance_flags = RESET_COLOR
-		if(get_detail_color())
-			pic.color = get_detail_color()
-		add_overlay(pic)

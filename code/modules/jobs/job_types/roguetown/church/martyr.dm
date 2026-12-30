@@ -237,9 +237,9 @@ GLOBAL_LIST_INIT(martyr_weapons, list(
 		if(alert(user, "Your purpose calls to you, as you call upon the Deca. Do you wish to fulfill your Oath of Vengeance? You will not survive.", "Your Oath", "Yes", "No") != "Yes")
 			return
 		switch(alert(user, "This is it for you. For how long will your fire last? Remember, the brightest flame burns briefest.","Your Oath", "Six Minutes", "Two Minutes", "Nevermind"))
-			if("Six")
+			if("Six Minutes")
 				state = STATE_MARTYR
-			if("Two")
+			if("Two Minutes")
 				state = STATE_MARTYRULT
 			else
 				to_chat(user, "You reconsider. It is not the right moment.")

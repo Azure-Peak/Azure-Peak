@@ -1,4 +1,33 @@
 // Because no one fucking know about inheritance in this bleak codebase.
+	// Yeah, you're telling me.
+
+// Gloves, Light.
+	// While Gloves don't actually have any AC ratings (yet?), this naming convention works the best for simplifying orders.
+	// Accounts for anything like Cloth, Leather, and more.
+
+// Gloves, Cloth.
+	// Both armored and unarmored at the same time. How about that?
+/obj/item/clothing/gloves/roguetown/cloth
+	name = "padded mittens"
+	desc = "A pair of gloves, quilted from cloth. Warmth for the pilgrim, reassurance for the laborer, and protection for the militiaman."
+	icon_state = "paddedmitts"
+	armor = ARMOR_PADDED
+	max_integrity = ARMOR_INT_LEG_LEATHER
+	blocksound = SOFTUNDERHIT
+	break_sound = 'sound/foley/cloth_rip.ogg'
+	drop_sound = 'sound/foley/dropsound/cloth_drop.ogg'
+	anvilrepair = null
+	sewrepair = TRUE
+	unarmed_bonus = 1
+	salvage_result = /obj/item/natural/cloth
+	cold_protection = 6
+
+/obj/item/clothing/gloves/roguetown/cloth/ComponentInitialize()
+	AddComponent(/datum/component/armour_filtering/positive, TRAIT_FENCERDEXTERITY)
+	AddComponent(/datum/component/armour_filtering/positive, TRAIT_HONORBOUND)
+
+// Gloves, Leather.
+	// The closest you'll get to 'light armor' on the hands.
 /obj/item/clothing/gloves/roguetown/leather
 	name = "leather gloves"
 	desc = "A pair of gloves, stitched together from cured leather."
@@ -106,7 +135,81 @@
 	salvage_result = /obj/item/natural/hide/cured
 	allowed_race = ALL_RACES_TYPES
 
-// Eastern gloves
+/obj/item/clothing/gloves/roguetown/angle
+	name = "hardened leather gloves"
+	desc = "A pair of heavy leather gloves, padded with the fur of a forest-dwelling beaste. The lengthened cuffs help to catch unseen bites from prowling monsters; a blessing, when even a single gnash can spread curses-most-foul."
+	icon_state = "angle"
+	armor = ARMOR_LEATHER
+	resistance_flags = FIRE_PROOF
+	blocksound = SOFTHIT
+	max_integrity = ARMOR_INT_SIDE_HARDLEATHER
+	break_sound = 'sound/foley/cloth_rip.ogg'
+	drop_sound = 'sound/foley/dropsound/cloth_drop.ogg'
+	anvilrepair = null
+	sewrepair = TRUE
+	salvage_result = /obj/item/natural/fur
+	color = "#7f829d"
+
+/obj/item/clothing/gloves/roguetown/angle/ComponentInitialize()
+	AddComponent(/datum/component/armour_filtering/positive, TRAIT_FENCERDEXTERITY)
+	AddComponent(/datum/component/armour_filtering/positive, TRAIT_HONORBOUND)
+
+/obj/item/clothing/gloves/roguetown/angle/grenzelgloves
+	name = "grenzelhoft gloves"
+	desc = "Regal gloves of Grenzelhoftian design; more a fashion statement than actual protection."
+	icon_state = "grenzelgloves"
+	item_state = "grenzelgloves"
+	color = "#ffffff"
+
+/obj/item/clothing/gloves/roguetown/angle/grenzelgloves/loadout
+	name = "aesthetic grenzelhoft gloves"
+
+/obj/item/clothing/gloves/roguetown/angle/grenzelgloves/loadout/Initialize(mapload)
+	. = ..()
+	loadoutize()
+
+/obj/item/clothing/gloves/roguetown/angle/grenzelgloves/blacksmith
+	name = "forge gauntlets"
+	color = "#ffffff"
+
+/obj/item/clothing/gloves/roguetown/bandages/pontifex
+	name = "rune-scrybed wrappings"
+	desc = "Paper and cloth bandages inscrybed with powerful naledian runes. They do an ample job of protecting their user's hands in combat."
+	color = "#ffffff"
+	unarmed_bonus = 5
+
+/obj/item/clothing/gloves/roguetown/angle/freifechter
+	name = "fencing gloves"
+	desc = "A pair of hardened leather gloves used by fencers who aren't exactly convinced of losing a finger to a particularly strong feder cut. The inside is padded for extra durability."
+	icon_state = "freigloves"
+	item_state = "freigloves"
+	max_integrity = ARMOR_INT_SIDE_HARDLEATHER + ARMOR_INT_LIGHT_FENCER_MODIFIER
+	color = null
+
+/obj/item/clothing/gloves/roguetown/angle/freifechter/loadout
+	name = "aesthetic fencing gloves"
+
+/obj/item/clothing/gloves/roguetown/angle/freifechter/loadout/Initialize(mapload)
+	. = ..()
+	loadoutize()
+
+/obj/item/clothing/gloves/roguetown/angle/feld
+	name = "feldsher's gloves"
+	desc = "And when he woke up, his whole skeleton was missing, and the physicker was never heard of again! </br>Ah, anyways; that's how I lost my writ of practice."
+	icon_state = "feldgloves"
+	item_state = "feldgloves"
+
+/obj/item/clothing/gloves/roguetown/angle/phys/cleric
+	name = "thin physicker's gloves"
+	armor = ARMOR_LEATHER
+	max_integrity = ARMOR_INT_SIDE_LEATHER
+
+/obj/item/clothing/gloves/roguetown/angle/phys
+	name = "physicker's gloves"
+	desc = "Are you sure this will work?! </br>I have no idea!"
+	icon_state = "surggloves"
+	item_state = "surggloves"
+
 /obj/item/clothing/gloves/roguetown/eastgloves1
 	name = "black gloves"
 	desc = "Sleek gloves typically used by swordsmen."
@@ -138,9 +241,6 @@
 	desc = "Carefully sewn leather gloves, unrestricting to your ability to wield surgical tools, and stylish!"
 	icon_state = "docgloves"
 	item_state = "docgloves"
-	icon = 'icons/roguetown/clothing/special/courtphys.dmi'
-	sleeved = 'icons/roguetown/clothing/onmob/helpers/sleeves_courtphys.dmi'
-	mob_overlay_icon = 'icons/roguetown/clothing/special/onmob/courtphys.dmi'
 	detail_tag = "_detail"
 	detail_color = CLOTHING_RED
 	armor = ARMOR_LEATHER
@@ -157,9 +257,6 @@
 	desc = "Carefully sewn leather gloves with silk sleeves covering them, unrestricting to your ability to wield surgical tools, and stylish!"
 	icon_state = "docsleeves"
 	item_state = "docsleeves"
-	icon = 'icons/roguetown/clothing/special/courtphys.dmi'
-	sleeved = 'icons/roguetown/clothing/onmob/helpers/sleeves_courtphys.dmi'
-	mob_overlay_icon = 'icons/roguetown/clothing/special/onmob/courtphys.dmi'
 	detail_tag = "_detail"
 	detail_color = CLOTHING_RED
 	salvage_result = /obj/item/natural/silk
@@ -177,27 +274,8 @@
 			pic.color = get_detail_color()
 		add_overlay(pic)
 
-//
-
-/obj/item/clothing/gloves/roguetown/cloth
-	name = "padded mittens"
-	desc = "A pair of gloves, quilted from cloth. Warmth for the pilgrim, reassurance for the laborer, and protection for the militiaman."
-	icon_state = "paddedmitts"
-	armor = ARMOR_PADDED
-	max_integrity = ARMOR_INT_LEG_LEATHER
-	blocksound = SOFTUNDERHIT
-	break_sound = 'sound/foley/cloth_rip.ogg'
-	drop_sound = 'sound/foley/dropsound/cloth_drop.ogg'
-	anvilrepair = null
-	sewrepair = TRUE
-	unarmed_bonus = 1
-	salvage_result = /obj/item/natural/cloth
-	cold_protection = 6
-
-/obj/item/clothing/gloves/roguetown/cloth/ComponentInitialize()
-	AddComponent(/datum/component/armour_filtering/positive, TRAIT_FENCERDEXTERITY)
-	AddComponent(/datum/component/armour_filtering/positive, TRAIT_HONORBOUND)
-
+// Unique Gloves, Light.
+	// Pretty much anything else that doesn't fit in the preceding categories (or just hasn't been sorted yet. No shame there.)
 /obj/item/clothing/gloves/roguetown/rosa
 	name = "ivory gloves"
 	desc = "Finely crafted gloves of silk and leather."

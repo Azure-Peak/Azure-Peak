@@ -1,6 +1,6 @@
 // Helmets, Heavy.
 	// Exactly what it sounds like. Highest levels of protection, durability and coverage.
-	// Not many downsides, besides the restricted viewcone. Trust me, it used to be much worse.
+	// In turn, it's the only helmet type that (currently) has an actual AC rating.
 
 // Barbutes.
 	// The epitome of 'I want a helmet and absolutely nothing else'.
@@ -1046,96 +1046,6 @@
 	item_state = "iavenheavy"
 	max_integrity = ARMOR_INT_HELMET_HEAVY_IRON + ARMOR_INT_HELMET_HEAVY_ADJUSTABLE_PENALTY //Froggemunds, galore!
 	smeltresult = /obj/item/ingot/iron
-
-// Heavy Helmets, Restricted.
-	// 'Restricted' in the sense that only specific Mercenaries or bodytypes're meant to wear it.
-/obj/item/clothing/head/roguetown/helmet/heavy/dwarven
-	name = "isenban dwarven helm"
-	desc = "As easily as humens are drawn to working with the earth are dwarves given easily to crafts of \
-	metal. This is a typical example of a heavy dwarven helm, although little less remarkable for it; \
-	there are few forces in the world which could shatter a shield wall of dwarves armed to such a standard."
-	body_parts_covered = HEAD|MOUTH|NOSE|EYES|EARS|NECK	//This specifically omits hair so you could hang your beard out of the helm
-	armor = ARMOR_PLATE
-	allowed_race = list(/datum/species/dwarf, /datum/species/dwarf/mountain)
-	icon = 'icons/roguetown/clothing/special/culturearmor.dmi'
-	mob_overlay_icon = 'icons/roguetown/clothing/special/culturearmor_onmob.dmi'
-	icon_state = "dwarfhead"
-	item_state = "dwarfhead"
-	bloody_icon = 'icons/effects/blood64.dmi'
-	smeltresult = /obj/item/ingot/steel
-	experimental_inhand = FALSE
-	experimental_onhip = FALSE
-
-/obj/item/clothing/head/roguetown/helmet/heavy/dwarven/smith
-	name = "isenban smith helm"
-	desc = "A hardy dwarven helmet. It lets one's dwarvenly beard to poke out. \
-	This one is intended for the smiths of the clan. No less protective. All the more stylish."
-	icon_state = "dsmithhead"
-	item_state = "dsmithhead"
-
-/obj/item/clothing/head/roguetown/helmet/heavy/elven_helm
-	name = "woad elven helm"
-	desc = "A helm of thickly woven trunk, kept alive by ancient song and shaped to guard both face and spirit. Living \
-	fibers tighten and shift with each movement, as if the forest itself resists every blow struck against it. It is not \
-	merely worn - it watches alongside its bearer."
-	allowed_race = list(/datum/species/elf/wood, /datum/species/human/halfelf, /datum/species/elf/dark)
-	body_parts_covered = FULL_HEAD|NECK
-	armor = ARMOR_BLACKOAK //Resistant to blunt & stab, but very weak to slash.
-	icon = 'icons/roguetown/clothing/special/culturearmor.dmi'
-	mob_overlay_icon = 'icons/roguetown/clothing/special/culturearmor_onmob.dmi'
-	icon_state = "welfhead"
-	item_state = "welfhead"
-	block2add = FOV_BEHIND
-	bloody_icon = 'icons/effects/blood64.dmi'
-	drop_sound = 'sound/foley/dropsound/wooden_drop.ogg'
-	smeltresult = /obj/item/rogueore/coal
-	anvilrepair = /datum/skill/craft/carpentry
-	max_integrity = ARMOR_INT_HELMET_HEAVY_IRON // Weaker than usual because it is good vs blunt and stab
-	blocksound = SOFTHIT
-	experimental_inhand = FALSE
-	experimental_onhip = FALSE
-
-/obj/item/clothing/head/roguetown/helmet/heavy/elven_helm/light
-	name = "woad elven barbute"
-	desc = "A helm of woven trunk, kept alive by ancient song and crowned with living leaves of endless verdure. Lighter and more pliant \
-	than it's fuller counterpart, it bends with the will of it's bearer, never truly severed from the living grove."
-	body_parts_covered = HEAD|HAIR|NOSE|EARS|NECK
-	icon = 'icons/roguetown/clothing/special/culturearmor.dmi'
-	mob_overlay_icon = 'icons/roguetown/clothing/special/culturearmor_onmob.dmi'
-	icon_state = "welfheadalt"
-	item_state = "welfheadalt"
-	block2add = null
-	max_integrity = ARMOR_INT_HELMET_IRON
-	armor_class = ARMOR_CLASS_LIGHT
-
-/obj/item/clothing/head/roguetown/helmet/heavy/elven_helm/autumn
-	name = "autumnwoad elven helm"
-	desc = "A helmet of thickly woven trunk, kept alive by ancient song and bristled with leaves \
-	of perpetual autumnage. Unblossomed woadmaille can be splintered far easier than their \
-	springlyfed counterparts, but - consequently - becomes far lighter to maneuver with. </br>'..the \
-	winter winds will be much colder, now you're not here..'"
-	icon = 'icons/roguetown/clothing/special/culturearmor.dmi'
-	mob_overlay_icon = 'icons/roguetown/clothing/special/culturearmor_onmob.dmi'
-	icon_state = "awelfhead"
-	item_state = "awelfhead"
-	bloody_icon = 'icons/effects/blood64.dmi'
-	armor_class = ARMOR_CLASS_LIGHT //Very good protection against stabbing and crushing, but completely unprotected to cutting and chopping. Unique to this specific class, and appropriately weakened to compensate.
-	max_integrity = ARMOR_INT_HELMET_HARDLEATHER //-15% durability hit, with 250HP instead of 300HP.
-
-/obj/item/clothing/head/roguetown/helmet/heavy/elven_helm/autumn/light
-	name = "autumnwoad elven barbute"
-	desc = "A helmet of woven trunk, kept alive by ancient song and bristled with leaves \
-	of perpetual autumnage. Unblossomed woadmaille can be splintered far easier than their \
-	springlyfed counterparts, but - consequently - becomes far lighter to maneuver with. </br>'..the \
-	winter winds will be much colder, now you're not here..'"
-	icon = 'icons/roguetown/clothing/special/culturearmor.dmi'
-	mob_overlay_icon = 'icons/roguetown/clothing/special/culturearmor_onmob.dmi'
-	icon_state = "awelfheadalt"
-	item_state = "awelfheadalt"
-	bloody_icon = 'icons/effects/blood64.dmi'
-	armor_class = ARMOR_CLASS_LIGHT //Very good protection against stabbing and crushing, but completely unprotected to cutting and chopping. Unique to this specific class, and appropriately weakened to compensate.
-	max_integrity = ARMOR_INT_HELMET_LEATHER //-33% durability hit, with 200HP instead of 300HP.
-	body_parts_covered = HEAD|HAIR|NOSE|EARS
 
 // Heavy Helmets, Church.
 	// For faith without works is death.

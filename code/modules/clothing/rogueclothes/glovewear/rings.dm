@@ -1,9 +1,11 @@
+// Rings.
+	// Anything that fits on your finger. No, psicrosses don't count.
 /obj/item/clothing/ring
 	name = "ring"
 	desc = "The only one to rule them all."
 	icon_state = "ring"
 	w_class = WEIGHT_CLASS_TINY
-	icon = 'icons/roguetown/clothing/rings.dmi'
+	icon = 'icons/roguetown/clothing/object/rings.dmi'
 	mob_overlay_icon = 'icons/roguetown/clothing/onmob/rings.dmi'
 	sleeved = 'icons/roguetown/clothing/onmob/rings.dmi'
 	sleevetype = "shirt"
@@ -115,75 +117,6 @@
 	icon_state = "ring_porcelain"
 	toggle_icon_state = FALSE
 
-/obj/item/clothing/ring/active
-	var/active = FALSE
-	desc = "A golden ring that bears a runic enigma, capable of nullifying all incoming magicka. The runic enigma pulsates with crimson light, rendering me invulnerable to arcynic violence!"
-	var/cooldowny
-	var/cdtime
-	var/activetime
-	var/activate_sound
-
-/obj/item/clothing/ring/active/attack_right(mob/user)
-	if(loc != user)
-		return
-	if(cooldowny)
-		if(world.time < cooldowny + cdtime)
-			to_chat(user, span_warning("Nothing happens."))
-			return
-	user.visible_message(span_warning("[user] twists the [src]!"))
-	if(activate_sound)
-		playsound(user, activate_sound, 100, FALSE, -1)
-	cooldowny = world.time
-	addtimer(CALLBACK(src, PROC_REF(demagicify)), activetime)
-	active = TRUE
-	update_icon()
-	activate(user)
-
-/obj/item/clothing/ring/active/proc/activate(mob/user)
-	user.update_inv_wear_id()
-
-/obj/item/clothing/ring/active/proc/demagicify()
-	active = FALSE
-	update_icon()
-	if(ismob(loc))
-		var/mob/user = loc
-		user.visible_message(span_warning("The ring settles down."))
-		user.update_inv_wear_id()
-
-
-/obj/item/clothing/ring/active/nomag
-	name = "ring of null magic"
-	icon_state = "ruby"
-	desc = "A golden ring that bears a runic enigma, capable of nullifying all incoming magicka. Unfortuantely, like with most magic rings, its powers can only be used sparingly."
-	activate_sound = 'sound/magic/antimagic.ogg'
-	cdtime = 10 MINUTES
-	activetime = 30 SECONDS
-	sellprice = 100
-
-/obj/item/clothing/ring/active/nomag/update_icon()
-	..()
-	if(active)
-		icon_state = "rubyactive"
-	else
-		icon_state = "ruby"
-
-/obj/item/clothing/ring/active/nomag/activate(mob/user)
-	. = ..()
-	AddComponent(/datum/component/anti_magic, TRUE, FALSE, FALSE, ITEM_SLOT_RING, INFINITY, FALSE)
-
-/obj/item/clothing/ring/active/nomag/demagicify()
-	. = ..()
-	var/datum/component/magcom = GetComponent(/datum/component/anti_magic)
-	if(magcom)
-		magcom.ClearFromParent()
-
-/obj/item/clothing/ring/active/nomag/get_mechanics_examine(mob/user)
-	. = ..()
-	. += span_info("Right click to activate the ring's ward, which provides temporary invulnerability against all direct magical attacks for thirty seconds.")
-	. += span_info("Wearers with unholy ailments are also rendered invulnerable to being sundered by silver weaponry, for the ward's duration.")
-	. += span_info("Once the ring's ward is exhausted, it'll require ten minutes to recharge enough power for another activation.")
-
-//gold rings
 /obj/item/clothing/ring/emerald
 	name = "gemerald ring"
 	icon_state = "g_ring_emerald"
@@ -220,8 +153,92 @@
 	desc = "A beautiful golden ring with a polished dorpel set into it."
 	smeltresult = /obj/item/roguegem/diamond
 
-///
+/obj/item/clothing/ring/emeralds
+	name = "silver gemerald ring"
+	desc = "A glimmering silver ring with a polished gemerald set into it."
+	icon_state = "s_ring_emerald"
+	smeltresult = /obj/item/roguegem/green
+	is_silver = TRUE
+	is_lesser_silver = TRUE
 
+/obj/item/clothing/ring/rubys
+	name = "silver rontz ring"
+	desc = "A glimmering silver ring with a polished rontz set into it."
+	icon_state = "s_ring_ruby"
+	smeltresult = /obj/item/roguegem/ruby
+	is_silver = TRUE
+	is_lesser_silver = TRUE
+
+/obj/item/clothing/ring/topazs
+	name = "silver toper ring"
+	desc = "A glimmering silver ring with a polished toper set into it."
+	icon_state = "s_ring_topaz"
+	smeltresult = /obj/item/roguegem/yellow
+	is_silver = TRUE
+	is_lesser_silver = TRUE
+
+/obj/item/clothing/ring/quartzs
+	name = "silver blortz ring"
+	desc = "A glimmering silver ring with a polished blortz set into it."
+	icon_state = "s_ring_quartz"
+	smeltresult = /obj/item/roguegem/blue
+	is_silver = TRUE
+	is_lesser_silver = TRUE
+
+/obj/item/clothing/ring/sapphires
+	name = "silver saffira ring"
+	desc = "A glimmering silver ring with a polished saffira set into it."
+	icon_state = "s_ring_sapphire"
+	smeltresult = /obj/item/roguegem/violet
+	is_silver = TRUE
+	is_lesser_silver = TRUE
+
+/obj/item/clothing/ring/diamonds
+	name = "silver dorpel ring"
+	desc = "A glimmering silver ring with a polished dorpel set into it."
+	icon_state = "s_ring_diamond"
+	smeltresult = /obj/item/roguegem/diamond
+	is_silver = TRUE
+	is_lesser_silver = TRUE
+
+/obj/item/clothing/ring/emeraldbs
+	name = "gemerald ring of blacksteel"
+	icon_state = "bs_ring_emerald"
+	desc = "A mythical blacksteel ring with a polished Gemerald set into it."
+	sellprice = 295
+
+/obj/item/clothing/ring/rubybs
+	name = "rontz ring of blacksteel"
+	icon_state = "bs_ring_ruby"
+	desc = "A mythical blacksteel ring with a polished Rontz set into it."
+	sellprice = 355
+
+/obj/item/clothing/ring/topazbs
+	name = "toper ring of blacksteel"
+	icon_state = "bs_ring_topaz"
+	desc = "A mythical blacksteel ring with a polished Toper set into it."
+	sellprice = 380
+
+/obj/item/clothing/ring/quartzbs
+	name = "blortz ring of blacksteel"
+	icon_state = "bs_ring_quartz"
+	desc = "A mythical blacksteel ring with a polished Blortz set into it."
+	sellprice = 345
+
+/obj/item/clothing/ring/sapphirebs
+	name = "saffira ring of blacksteel"
+	icon_state = "bs_ring_sapphire"
+	desc = "A mythical blacksteel ring with a polished Saffira set into it."
+	sellprice = 300
+
+/obj/item/clothing/ring/diamondbs
+	name = "dorpel ring of blacksteel"
+	icon_state = "bs_ring_diamond"
+	desc = "A mythical blacksteel ring with a polished Dorpel set into it."
+	sellprice = 370
+
+// Rings, Signet.
+	// Used for sealing letters, writs, and pretty much anything else parchmented with melted tallow.
 /obj/item/clothing/ring/signet
 	name = "gold signet ring"
 	icon_state = "signet"
@@ -272,67 +289,8 @@
 	desc = "A ring of opulent gold, embodying the Naledian belief in Psydon's eternity. Its face is cut to seal writs of religious importance, a bead of tallow nested in the underside."
 	is_silver = FALSE
 
-///
-
-/obj/item/clothing/ring/emeralds
-	name = "silver gemerald ring"
-	desc = "A glimmering silver ring with a polished gemerald set into it."
-	icon_state = "s_ring_emerald"
-	smeltresult = /obj/item/roguegem/green
-	is_silver = TRUE
-	is_lesser_silver = TRUE
-
-/obj/item/clothing/ring/rubys
-	name = "silver rontz ring"
-	desc = "A glimmering silver ring with a polished rontz set into it."
-	icon_state = "s_ring_ruby"
-	smeltresult = /obj/item/roguegem/ruby
-	is_silver = TRUE
-	is_lesser_silver = TRUE
-
-/obj/item/clothing/ring/topazs
-	name = "silver toper ring"
-	desc = "A glimmering silver ring with a polished toper set into it."
-	icon_state = "s_ring_topaz"
-	smeltresult = /obj/item/roguegem/yellow
-	is_silver = TRUE
-	is_lesser_silver = TRUE
-
-/obj/item/clothing/ring/quartzs
-	name = "silver blortz ring"
-	desc = "A glimmering silver ring with a polished blortz set into it."
-	icon_state = "s_ring_quartz"
-	smeltresult = /obj/item/roguegem/blue
-	is_silver = TRUE
-	is_lesser_silver = TRUE
-
-/obj/item/clothing/ring/sapphires
-	name = "silver saffira ring"
-	desc = "A glimmering silver ring with a polished saffira set into it."
-	icon_state = "s_ring_sapphire"
-	smeltresult = /obj/item/roguegem/violet
-	is_silver = TRUE
-	is_lesser_silver = TRUE
-
-/obj/item/clothing/ring/diamonds
-	name = "silver dorpel ring"
-	desc = "A glimmering silver ring with a polished dorpel set into it."
-	icon_state = "s_ring_diamond"
-	smeltresult = /obj/item/roguegem/diamond
-	is_silver = TRUE
-	is_lesser_silver = TRUE
-
-/obj/item/clothing/ring/duelist
-	name = "duelist's ring"
-	desc = "Born out of duelists desire for theatrics, this ring denotes a proposal — an honorable duel, with stakes set ahigh.\nIf both duelists wear this ring, successful baits will off balance them, and clashing disarms will never be unlikely.\n<i>'You shall know his name. You shall know his purpose. You shall die.'</i>"
-	icon_state = "ring_duel"
-
-/////////////////////////
-// Wedding Rings/Bands //
-/////////////////////////
-
-// These are meant to not be smelted down for anything or sell for much. Loadout items for roleplay, kinda simple.
-// Also, can rename their name/desc to put parnters name in it and stuff. Some customization. TODO: allow sprite selection between 2-3 types of wedding band sprites.
+// Rings, Wedding Bands.
+	// Love wins.
 /obj/item/clothing/ring/band
 	name = "silver wedding band"
 	desc = "A glimmering wedding band of silver, ornately decorated with the engravings of a lover's name."
@@ -387,53 +345,79 @@
 	desc = "An enchanting wedding band of polished gilbranze, ornately decorated with the engravings of a lover's name."
 	icon_state = "a_ring_wedding"
 
-/////////////////////////
-// Blacksteel Rings	//
-/////////////////////////
+/obj/item/clothing/ring/lief_ring
+	name = "blortz blacksteel engagement ring"
+	desc = "A promise bound in blacksteel and a memory to stand the tests of time. The glimmering gem winks back at you to remind you of a time unchanged. Delicately engraved on the inside of the band, Always there for you. -Lief."
+	icon_state = "blacksteel_blortz"
 
-/obj/item/clothing/ring/emeraldbs
-	name = "gemerald ring of blacksteel"
-	icon_state = "bs_ring_emerald"
-	desc = "A mythical blacksteel ring with a polished Gemerald set into it."
-	sellprice = 295
+// Rings, Special.
+	// Buffs, effects, and more!
+/obj/item/clothing/ring/active
+	var/active = FALSE
+	desc = "A golden ring that bears a runic enigma, capable of nullifying all incoming magicka. The runic enigma pulsates with crimson light, rendering me invulnerable to arcynic violence!"
+	var/cooldowny
+	var/cdtime
+	var/activetime
+	var/activate_sound
 
-/obj/item/clothing/ring/rubybs
-	name = "rontz ring of blacksteel"
-	icon_state = "bs_ring_ruby"
-	desc = "A mythical blacksteel ring with a polished Rontz set into it."
-	sellprice = 355
+/obj/item/clothing/ring/active/attack_right(mob/user)
+	if(loc != user)
+		return
+	if(cooldowny)
+		if(world.time < cooldowny + cdtime)
+			to_chat(user, span_warning("Nothing happens."))
+			return
+	user.visible_message(span_warning("[user] twists the [src]!"))
+	if(activate_sound)
+		playsound(user, activate_sound, 100, FALSE, -1)
+	cooldowny = world.time
+	addtimer(CALLBACK(src, PROC_REF(demagicify)), activetime)
+	active = TRUE
+	update_icon()
+	activate(user)
 
-/obj/item/clothing/ring/topazbs
-	name = "toper ring of blacksteel"
-	icon_state = "bs_ring_topaz"
-	desc = "A mythical blacksteel ring with a polished Toper set into it."
-	sellprice = 380
+/obj/item/clothing/ring/active/proc/activate(mob/user)
+	user.update_inv_wear_id()
 
-/obj/item/clothing/ring/quartzbs
-	name = "blortz ring of blacksteel"
-	icon_state = "bs_ring_quartz"
-	desc = "A mythical blacksteel ring with a polished Blortz set into it."
-	sellprice = 345
+/obj/item/clothing/ring/active/proc/demagicify()
+	active = FALSE
+	update_icon()
+	if(ismob(loc))
+		var/mob/user = loc
+		user.visible_message(span_warning("The ring settles down."))
+		user.update_inv_wear_id()
 
-/obj/item/clothing/ring/sapphirebs
-	name = "saffira ring of blacksteel"
-	icon_state = "bs_ring_sapphire"
-	desc = "A mythical blacksteel ring with a polished Saffira set into it."
-	sellprice = 300
+/obj/item/clothing/ring/active/nomag
+	name = "ring of null magic"
+	icon_state = "ruby"
+	desc = "A golden ring that bears a runic enigma, capable of nullifying all incoming magicka. Unfortuantely, like with most magic rings, its powers can only be used sparingly."
+	activate_sound = 'sound/magic/antimagic.ogg'
+	cdtime = 10 MINUTES
+	activetime = 30 SECONDS
+	sellprice = 100
 
-/obj/item/clothing/ring/diamondbs
-	name = "dorpel ring of blacksteel"
-	icon_state = "bs_ring_diamond"
-	desc = "A mythical blacksteel ring with a polished Dorpel set into it."
-	sellprice = 370
+/obj/item/clothing/ring/active/nomag/update_icon()
+	..()
+	if(active)
+		icon_state = "rubyactive"
+	else
+		icon_state = "ruby"
 
-/////////////////////////
-// Stat-Boosting Rings //
-/////////////////////////
+/obj/item/clothing/ring/active/nomag/activate(mob/user)
+	. = ..()
+	AddComponent(/datum/component/anti_magic, TRUE, FALSE, FALSE, ITEM_SLOT_RING, INFINITY, FALSE)
 
-//Anything above +1 that bestows positive traits or has no downsides should be restricted to higher-tier dungeons and loot pools.
-//Anything below that - either a +1, or anything that comes with a negative trait or malus - should be acceptable for lower-tier dungeons and loot pools.
-//These rings shouldn't be craftable under any circumstance, unless it involves combining multiple rings or rare components. Don't add recipes unless you absolutely know what you're doing.
+/obj/item/clothing/ring/active/nomag/demagicify()
+	. = ..()
+	var/datum/component/magcom = GetComponent(/datum/component/anti_magic)
+	if(magcom)
+		magcom.ClearFromParent()
+
+/obj/item/clothing/ring/active/nomag/get_mechanics_examine(mob/user)
+	. = ..()
+	. += span_info("Right click to activate the ring's ward, which provides temporary invulnerability against all direct magical attacks for thirty seconds.")
+	. += span_info("Wearers with unholy ailments are also rendered invulnerable to being sundered by silver weaponry, for the ward's duration.")
+	. += span_info("Once the ring's ward is exhausted, it'll require ten minutes to recharge enough power for another activation.")
 
 /obj/item/clothing/ring/statgemerald
 	name = "ring of swiftness"
@@ -544,15 +528,16 @@
 	return
 
 /obj/item/clothing/ring/statgemerald/antiquarian
-	sellprice = 30
 	desc = "A gemerald ring, glimmering with verdant brilliance. The closer your hand drifts to it, the stronger that the wind howls. The precious stone has chipped with long use, and is quite worthless except in its magick."
+	sellprice = 30
+
 /obj/item/clothing/ring/statonyx/antiquarian
-	sellprice = 30
 	desc = "An onyx ring, shining with violet determination. The closer your hand drifts to it, the faster your heart pounds. The precious stone has chipped with long use, and is quite worthless except in its magick."
-/obj/item/clothing/ring/statamythortz/antiquarian
 	sellprice = 30
+
+/obj/item/clothing/ring/statamythortz/antiquarian
 	desc = "A saffira ring, crackling with azuric fascination. The closer your hand drifts to it, the clearer your mind becomes. The precious stone has chipped with long use, and is quite worthless except in its magick."
-///
+	sellprice = 30
 
 /obj/item/clothing/ring/statdorpel
 	name = "ring of omnipotence"
@@ -597,8 +582,6 @@
 		active_item = FALSE
 	return
 
-///
-
 /obj/item/clothing/ring/dragon_ring
 	name = "dragonstone ring"
 	icon_state = "dragonring" //Should be safe for vampyres to wear, as the ring itself isn't made of silver. If they've suffered enough to make this ring, they should be able to wear it.
@@ -638,7 +621,9 @@
 	else
 		icon_state = "dragonring"
 
-/obj/item/clothing/ring/lief_ring
-	name = "Blortz Blacksteel Engagement Ring"
-	desc = "A promise bound in blacksteel and a memory to stand the tests of time. The glimmering gem winks back at you to remind you of a time unchanged. Delicately engraved on the inside of the band, Always there for you. -Lief."
-	icon_state = "blacksteel_blortz"
+// Unique Rings.
+	// Pretty much anything else that doesn't fit in the preceding categories (or just hasn't been sorted yet. No shame there.)
+/obj/item/clothing/ring/duelist
+	name = "duelist's ring"
+	desc = "Born out of duelists desire for theatrics, this ring denotes a proposal — an honorable duel, with stakes set ahigh.\nIf both duelists wear this ring, successful baits will off balance them, and clashing disarms will never be unlikely.\n<i>'You shall know his name. You shall know his purpose. You shall die.'</i>"
+	icon_state = "ring_duel"

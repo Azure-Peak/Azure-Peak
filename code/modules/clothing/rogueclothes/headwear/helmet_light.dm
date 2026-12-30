@@ -1,43 +1,10 @@
-/obj/item/clothing/head/roguetown/armingcap
-	name = "arming cap"
-	desc = "A modest arming cap. It will stop a light blow."
-	icon = 'icons/roguetown/clothing/object/head.dmi'
-	mob_overlay_icon = 'icons/roguetown/clothing/onmob/head.dmi' //Overrides slot icon behavior
-	icon_state = "armingcap"
-	item_state = "armingcap"
-	sleevetype = null
-	sleeved = null
-	body_parts_covered = HEAD|HAIR|EARS
-	slot_flags = ITEM_SLOT_MASK|ITEM_SLOT_HEAD //Meant to be worn under helmets pmuch
-	armor = ARMOR_PADDED_BAD
-	blocksound = SOFTHIT
-	max_integrity = ARMOR_INT_HELMET_CLOTH
-	color = "#463C2B"
-	sewrepair = TRUE
-	salvage_result = /obj/item/natural/fibers
-	salvage_amount = 2 // Major materials loss
-
-/obj/item/clothing/head/roguetown/armingcap/ComponentInitialize()
-	AddComponent(/datum/component/armour_filtering/positive, TRAIT_FENCERDEXTERITY)
-	AddComponent(/datum/component/armour_filtering/negative, TRAIT_HONORBOUND)
-
-/obj/item/clothing/head/roguetown/armingcap/padded
-	name = "padded arming cap"
-	desc = "A padded up arming cap. It might even stop a mace!"
-	icon_state = "paddedarmingcap"
-	item_state = "paddedarmingcap"
-	armor = ARMOR_PADDED
-	max_integrity = ARMOR_INT_HELMET_CLOTH + 60
-
-/obj/item/clothing/head/roguetown/armingcap/padded/ComponentInitialize()
-	AddComponent(/datum/component/armour_filtering/positive, TRAIT_FENCERDEXTERITY)
-	AddComponent(/datum/component/armour_filtering/negative, TRAIT_HONORBOUND)
-
+// Helmets, Light.
+	// Anything specifically made to protect your head from being turned into a pancake.
 /obj/item/clothing/head/roguetown/helmet/leather
-	slot_flags = ITEM_SLOT_HEAD|ITEM_SLOT_HIP
 	name = "leather helmet"
 	desc = "A helmet made of leather."
 	body_parts_covered = HEAD|HAIR|EARS|NOSE
+	slot_flags = ITEM_SLOT_HEAD|ITEM_SLOT_HIP
 	icon_state = "leatherhelm"
 	armor = ARMOR_LEATHER_NPC
 	anvilrepair = null
@@ -89,13 +56,15 @@
 		H.update_inv_head()
 
 /obj/item/clothing/head/roguetown/helmet/leather/volfhelm
-	slot_flags = ITEM_SLOT_HEAD|ITEM_SLOT_HIP
 	name = "volf helmet"
 	desc = "A leather helmet fashioned from a volf's head."
+	slot_flags = ITEM_SLOT_HEAD|ITEM_SLOT_HIP
 	armor = ARMOR_LEATHER
 	body_parts_covered = HEAD|HAIR|EARS
 	icon_state = "volfhead"
 	item_state = "volfhead"
+	icon = 'icons/roguetown/clothing/object/head.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/onmob/head.dmi'
 
 /obj/item/clothing/head/roguetown/helmet/leather/saiga
 	name = "saiga skull"
@@ -107,6 +76,8 @@
 	body_parts_covered = HEAD|EARS|HAIR|NOSE|EYES
 	experimental_inhand = FALSE
 	experimental_onhip = FALSE
+	icon = 'icons/roguetown/clothing/object/head.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/onmob/head.dmi'
 	worn_offsets = list("x" = 0, "y" = 4)
 
 /obj/item/clothing/head/roguetown/helmet/leather/saiga/druid //armored skull for drip. haha, no.
@@ -128,24 +99,86 @@
 	blocksound = SOFTHIT
 	salvage_result = /obj/item/natural/hide/cured
 
-/obj/item/clothing/head/roguetown/spellcasterhat
-	name = "spellsinger hat"
-	desc = "An oddly shaped hat made of tightly-sewn leather, commonly worn by spellswords."
-	icon_state = "spellcasterhat"
-	item_state = "spellcasterhat"
-	armor = ARMOR_LEATHER
+// Arming Caps.
+	// Like coifs, but cheaper.
+/obj/item/clothing/head/roguetown/armingcap
+	name = "arming cap"
+	desc = "A modest arming cap. It will stop a light blow."
+	icon = 'icons/roguetown/clothing/object/head.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/onmob/head.dmi' //Overrides slot icon behavior
+	icon_state = "armingcap"
+	item_state = "armingcap"
+	sleevetype = null
+	sleeved = null
+	body_parts_covered = HEAD|HAIR|EARS
+	slot_flags = ITEM_SLOT_MASK|ITEM_SLOT_HEAD //Meant to be worn under helmets pmuch
+	armor = ARMOR_PADDED_BAD
+	blocksound = SOFTHIT
+	max_integrity = ARMOR_INT_HELMET_CLOTH
+	color = "#463C2B"
 	sewrepair = TRUE
-	resistance_flags = FIRE_PROOF
-	worn_offsets = list("x" = 0, "y" = 6)
+	salvage_result = /obj/item/natural/fibers
+	salvage_amount = 2 // Major materials loss
 
-// Grenzel unique drip head. Pretend it is a secrete (A type of hat with a hidden helmet underneath). Same stats as kettle
+/obj/item/clothing/head/roguetown/armingcap/ComponentInitialize()
+	AddComponent(/datum/component/armour_filtering/positive, TRAIT_FENCERDEXTERITY)
+	AddComponent(/datum/component/armour_filtering/negative, TRAIT_HONORBOUND)
+
+/obj/item/clothing/head/roguetown/armingcap/padded
+	name = "padded arming cap"
+	desc = "A padded up arming cap. It might even stop a mace!"
+	icon_state = "paddedarmingcap"
+	item_state = "paddedarmingcap"
+	armor = ARMOR_PADDED
+	max_integrity = ARMOR_INT_HELMET_CLOTH + 60
+
+/obj/item/clothing/head/roguetown/armingcap/padded/ComponentInitialize()
+	AddComponent(/datum/component/armour_filtering/positive, TRAIT_FENCERDEXTERITY)
+	AddComponent(/datum/component/armour_filtering/negative, TRAIT_HONORBOUND)
+
+// Unique Helmets, Light.
+	// Pretty much anything else that doesn't fit in the preceding categories (or just hasn't been sorted yet. No shame there.)
+/obj/item/clothing/head/roguetown/mentorhat
+	name = "worn bamboo hat"
+	desc = "A reinforced bamboo hat."
+	icon_state = "easthat"
+	item_state = "easthat"
+	armor = ARMOR_LEATHER
+	max_integrity = ARMOR_INT_HELMET_LEATHER
+	adjustable = CAN_CADJUST
+	blocksound = SOFTHIT
+	sewrepair = TRUE
+	flags_inv = HIDEEARS
+	body_parts_covered = HEAD|HAIR|EARS|NOSE|EYES
+	resistance_flags = FIRE_PROOF
+
+/obj/item/clothing/head/roguetown/mentorhat/ComponentInitialize()
+	AddComponent(/datum/component/armour_filtering/positive, TRAIT_FENCERDEXTERITY)
+	AddComponent(/datum/component/armour_filtering/positive, TRAIT_HONORBOUND)
+	AddComponent(/datum/component/adjustable_clothing, (HEAD|HAIR|EARS|NOSE|EYES), null, null, 'sound/foley/cloth_wipe (1).ogg', null, UPD_HEAD)
+
+/obj/item/clothing/head/roguetown/mentorhat/loadout
+	name = "aesthetic worn bamboo hat"
+
+/obj/item/clothing/head/roguetown/mentorhat/loadout/Initialize(mapload)
+	. = ..()
+	loadoutize()
+
+/obj/item/clothing/head/roguetown/inqhat/lamplighter
+	name = "lampwicker's hat"
+	desc = "A seared and stained tricorn hat."
+	icon_state = "lamphat1"
+
+/obj/item/clothing/head/roguetown/inqhat/lamplighter/warden
+	name = "lampwarden's hat"
+	desc = "A seared and stained widebrim hat."
+	icon_state = "lamphat2"
+
 /obj/item/clothing/head/roguetown/grenzelhofthat
-	name = "grenzelhoft plume hat"
+	name = "grenzelhoft plume hat" // Grenzel unique drip head. Pretend it is a secrete (A type of hat with a hidden helmet underneath). Same stats as kettle
 	desc = "Whether it's monsters or fair maidens, a true Grenzelhoftian slays both. This hat contains a hidden metallic cap underneath to protect the head from blows. </br>I can fit this onto a sallet, Etruscan bascinet, or Blacksteel armet for added protection."
 	icon_state = "grenzelhat"
 	item_state = "grenzelhat"
-	icon = 'icons/roguetown/clothing/object/head.dmi'
-	sleeved = 'icons/roguetown/clothing/onmob/helpers/stonekeep_merc.dmi'
 	slot_flags = ITEM_SLOT_HEAD
 	detail_tag = "_detail"
 	altdetail_tag = "_detailalt"
@@ -200,7 +233,6 @@
 	. = ..()
 	loadoutize()
 
-//................ Briar Thorns ............... //	- Dendor Briar
 /obj/item/clothing/head/roguetown/briarthorns
 	name = "briar thorns"
 	desc = "A circlet of thorns often worn by devout followers of Dendor. Designed to dig \
@@ -217,42 +249,12 @@
 	to_chat(user, span_warning ("The thorns prick me."))
 	user.adjustBruteLoss(4)
 
-/obj/item/clothing/head/roguetown/mentorhat
-	name = "worn bamboo hat"
-	desc = "A reinforced bamboo hat."
-	icon_state = "easthat"
-	item_state = "easthat"
+/obj/item/clothing/head/roguetown/spellcasterhat
+	name = "spellsinger hat"
+	desc = "An oddly shaped hat made of tightly-sewn leather, commonly worn by spellswords."
+	icon_state = "spellcasterhat"
+	item_state = "spellcasterhat"
 	armor = ARMOR_LEATHER
-	max_integrity = ARMOR_INT_HELMET_LEATHER
-	adjustable = CAN_CADJUST
-	blocksound = SOFTHIT
 	sewrepair = TRUE
-	flags_inv = HIDEEARS
-	body_parts_covered = HEAD|HAIR|EARS|NOSE|EYES
 	resistance_flags = FIRE_PROOF
-
-/obj/item/clothing/head/roguetown/mentorhat/ComponentInitialize()
-	AddComponent(/datum/component/armour_filtering/positive, TRAIT_FENCERDEXTERITY)
-	AddComponent(/datum/component/armour_filtering/positive, TRAIT_HONORBOUND)
-	AddComponent(/datum/component/adjustable_clothing, (HEAD|HAIR|EARS|NOSE|EYES), null, null, 'sound/foley/cloth_wipe (1).ogg', null, UPD_HEAD)
-
-/obj/item/clothing/head/roguetown/mentorhat/loadout
-	name = "aesthetic worn bamboo hat"
-
-/obj/item/clothing/head/roguetown/mentorhat/loadout/Initialize(mapload)
-	. = ..()
-	loadoutize()
-
-/obj/item/clothing/head/roguetown/inqhat/lamplighter
-	name = "lampwicker's hat"
-	desc = "A seared and stained tricorn hat."
-	icon = 'icons/roguetown/clothing/special/lamplighter.dmi'
-	mob_overlay_icon = 'icons/roguetown/clothing/special/onmob/lamplighter.dmi'
-	icon_state = "lamphat1"
-
-/obj/item/clothing/head/roguetown/inqhat/lamplighter/warden
-	name = "lampwarden's hat"
-	desc = "A seared and stained widebrim hat."
-	icon = 'icons/roguetown/clothing/special/lamplighter.dmi'
-	mob_overlay_icon = 'icons/roguetown/clothing/special/onmob/lamplighter.dmi'
-	icon_state = "lamphat2"
+	worn_offsets = list("x" = 0, "y" = 6)

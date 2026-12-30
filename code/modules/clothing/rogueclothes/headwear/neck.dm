@@ -1,7 +1,13 @@
+// Neckpieces.
+	// I'd make a topical joke, but it'd be in poor taste.
+	// Handles everything with predominant neck coverage, including certain headpieces.
+
+// Necklaces.
+	// For not all that glimmers is gold..
 /obj/item/clothing/neck/roguetown
 	name = "necklace"
 	desc = ""
-	icon = 'icons/roguetown/clothing/neck.dmi'
+	icon = 'icons/roguetown/clothing/object/neck.dmi'
 	mob_overlay_icon = 'icons/roguetown/clothing/onmob/neck.dmi'
 	bloody_icon_state = "bodyblood"
 	experimental_inhand = TRUE
@@ -21,6 +27,389 @@
 	user.update_inv_armor()
 	user.update_inv_shirt()
 
+/obj/item/clothing/neck/roguetown/horus
+	name = "amulet of appraisal"
+	desc = "An amulet with a pristine eye embedded into it. Blind to everything, but to that which shines in gold."
+	icon_state = "horus"
+	//dropshrink = 0.75
+	resistance_flags = FIRE_PROOF
+	sellprice = 80
+	anvilrepair = /datum/skill/craft/armorsmithing
+
+/obj/item/clothing/neck/roguetown/horus/examine()
+	. = ..()
+	. += span_info("Click on a turf or an item to see how much it is worth. Avoid tables.")
+
+/obj/item/clothing/neck/roguetown/horus/afterattack(atom/A, mob/user, params)
+	. = ..()
+	var/total_sellprice = 0
+	if(isturf(A))
+		for(var/obj/item/I in A.contents)
+			total_sellprice += I.get_real_price()
+		to_chat(user, span_notice("Everything on the ground is worth [total_sellprice] mammons."))
+	else if(istype(A, /obj/item))
+		var/obj/item/I = A
+		total_sellprice += I.get_real_price()
+		for(var/obj/item/item in I.contents)
+			total_sellprice += item.get_real_price()
+		to_chat(user, span_notice("The item and its contents is worth [total_sellprice] mammons."))
+
+/obj/item/clothing/neck/roguetown/shalal
+	name = "desert rider medal"
+	desc = "Made out of the silver from the Ranesheni mercenaries' first pay. A tradition is kept between these hired blades: to give this one away to someone is to symbolize a debt in their favor - to be redeemed by any other mercenary in times of need."
+	icon_state = "shalal"
+	slot_flags = ITEM_SLOT_NECK|ITEM_SLOT_HIP|ITEM_SLOT_WRISTS|ITEM_SLOT_RING		//Hey I guess you could pretend it is wrapped around your hand? Just keep it on, don't be a hoe.
+	//dropshrink = 0.75
+	resistance_flags = FIRE_PROOF
+	sellprice = 30		// what if the economy crashes...........
+	anvilrepair = /datum/skill/craft/armorsmithing
+
+/obj/item/clothing/neck/roguetown/ornateamulet
+	name = "ornate amulet"
+	desc = "A beautiful amulet made of solid gold."
+	icon_state = "ornateamulet"
+	//dropshrink = 0.75
+	resistance_flags = FIRE_PROOF
+	anvilrepair = /datum/skill/craft/armorsmithing
+	no_loot_taint = TRUE
+
+/obj/item/clothing/neck/roguetown/ornateamulet/noble
+	var/choicename = FALSE
+	name = "heirloom amulet"
+	desc = "An ornate amulet representing a prestigious noble house."
+	slot_flags = ITEM_SLOT_NECK|ITEM_SLOT_WRISTS|ITEM_SLOT_HIP
+	sellprice = 10
+
+/obj/item/clothing/neck/roguetown/ornateamulet/noble/attack_right(mob/user)
+	if(choicename)
+		return
+	var/current_time = world.time
+	var/namechoice = input(user, "Input a new name", "Rename Object")
+	if(namechoice)
+		name = namechoice
+		choicename = TRUE
+	else
+		return
+	if(world.time > (current_time + 30 SECONDS))
+		return
+
+/obj/item/clothing/neck/roguetown/skullamulet
+	name = "skull amulet"
+	desc = "Gold shaped into the form of a skull and strung into an amulet."
+	icon_state = "skullamulet"
+	//dropshrink = 0.75
+	resistance_flags = FIRE_PROOF
+	anvilrepair = /datum/skill/craft/armorsmithing
+
+// Neckpieces, Gemcarved.
+	// Letting it glimmer with pride.
+/obj/item/clothing/neck/roguetown/carved
+	name = "carved amulet"
+	desc = "You shouldn't be seeing this."
+	icon_state = "amulet_jade"
+	item_state = "amulet_jade"
+	sellprice = 0
+	salvage_result = null
+	smeltresult = null
+	no_loot_taint = TRUE
+	resistance_flags = FIRE_PROOF
+	slot_flags = ITEM_SLOT_NECK|ITEM_SLOT_HIP|ITEM_SLOT_WRISTS
+	possible_item_intents = list(/datum/intent/use)
+	experimental_onhip = TRUE
+	anvilrepair = /datum/skill/craft/armorsmithing
+	grid_width = 32
+	grid_height = 32
+	/// Used to see whether or not we display the wrist icon or the neck icon regardless.
+	var/wrist_display = FALSE
+
+/obj/item/clothing/neck/roguetown/carved/mob_can_equip(mob/living/M, mob/living/equipper, slot, disable_warning = FALSE, bypass_equip_delay_self = FALSE)
+	..()
+
+	if(slot == SLOT_WRISTS || (wrist_display && slot != SLOT_NECK))
+		mob_overlay_icon = 'icons/roguetown/clothing/onmob/wrists.dmi'
+		sleeved = 'icons/roguetown/clothing/onmob/wrists.dmi'
+	else
+		mob_overlay_icon = initial(mob_overlay_icon)
+		sleeved = initial(sleeved)
+
+	return TRUE
+
+/obj/item/clothing/neck/roguetown/carved/attack_right(mob/user)
+	if(!ismob(loc))
+		return ..()
+
+	wrist_display = !wrist_display
+	to_chat(user, span_info("You adjust \the [src] to [wrist_display ? "display on your wrists" : "display around your neck"]."))
+	if(wrist_display)
+		mob_overlay_icon = 'icons/roguetown/clothing/onmob/wrists.dmi'
+		sleeved = 'icons/roguetown/clothing/onmob/wrists.dmi'
+	else
+		mob_overlay_icon = initial(mob_overlay_icon)
+		sleeved = initial(sleeved)
+
+	if(isliving(loc))
+		var/mob/living/L = loc
+		L.regenerate_clothes()
+	return ..()
+
+/obj/item/clothing/neck/roguetown/carved/jadeamulet
+	name = "jade amulet"
+	desc = "A beautiful amulet carved from jade, donnable on both the neck and wrist."
+	icon_state = "amulet_jade"
+
+/obj/item/clothing/neck/roguetown/carved/turqamulet
+	name = "cerulite amulet"
+	desc = "A beautiful amulet carved from cerulite, donnable on both the neck and wrist."
+	icon_state = "amulet_turq"
+
+/obj/item/clothing/neck/roguetown/carved/onyxaamulet
+	name = "onyxa amulet"
+	desc = "A beautiful amulet carved from onyxa, donnable on both the neck and wrist."
+	icon_state = "amulet_onyxa"
+
+/obj/item/clothing/neck/roguetown/carved/coralamulet
+	name = "heartstone amulet"
+	desc = "A beautiful amulet carved from heartstone, donnable on both the neck and wrist."
+	icon_state = "amulet_coral"
+
+/obj/item/clothing/neck/roguetown/carved/amberamulet
+	name = "amber amulet"
+	desc = "A beautiful amulet carved from amber, donnable on both the neck and wrist."
+	icon_state = "amulet_amber"
+
+/obj/item/clothing/neck/roguetown/carved/opalamulet
+	name = "opal amulet"
+	desc = "A beautiful amulet carved from opal, donnable on both the neck and wrist."
+	icon_state = "amulet_opal"
+
+/obj/item/clothing/neck/roguetown/carved/roseamulet
+	name = "rosestone amulet"
+	desc = "A beautiful amulet carved from rosestone, donnable on both the neck and wrist."
+	icon_state = "amulet_rose"
+
+/obj/item/clothing/neck/roguetown/carved/shellamulet
+	name = "shell amulet"
+	desc = "A beautiful amulet carved from shells, donnable on both the neck and wrist."
+	icon_state = "amulet_shell"
+
+/obj/item/clothing/neck/roguetown/carved/porcelainamulet
+	name = "porcelain amulet"
+	icon_state = "amulet_porcelain"
+	desc = "A dainty amulet made out of fine porcelain, donnable on both the neck and wrist."
+	toggle_icon_state = FALSE
+
+/obj/item/clothing/neck/roguetown/carved/silveramber
+	name = "silver amber amulet"
+	icon_state = "silver_amber"
+	desc = "A luxurious silver amulet encrusted with a polished piece of amber, donnable both on neck and wrist."
+
+/obj/item/clothing/neck/roguetown/carved/silveronyxa
+	name = "silver onyxa amulet"
+	icon_state = "silver_onyxa"
+	desc = "A luxurious silver amulet encrusted with a polished piece of onxya, donnable both on neck and wrist."
+
+/obj/item/clothing/neck/roguetown/carved/silverrose
+	name = "silver rosestone amulet"
+	icon_state = "silver_rose"
+	desc = "A luxurious silver amulet encrusted with a polished piece of rosestone, donnable both on neck and wrist."
+
+/obj/item/clothing/neck/roguetown/carved/silveropal
+	name = "silver opal amulet"
+	icon_state = "silver_opal"
+	desc = "A luxurious silver amulet encrusted with a polished piece of opal, donnable both on neck and wrist."
+
+/obj/item/clothing/neck/roguetown/carved/silverjade
+	name = "silver jade amulet"
+	icon_state = "silver_jade"
+	desc = "A luxurious silver amulet encrusted with a polished piece of jade, donnable both on neck and wrist."
+
+/obj/item/clothing/neck/roguetown/carved/silverturq
+	name = "silver cerulite amulet"
+	icon_state = "silver_turq"
+	desc = "A luxurious silver amulet encrusted with a polished piece of cerulite, donnable both on neck and wrist."
+
+/obj/item/clothing/neck/roguetown/carved/silvercoral
+	name = "silver heartstone amulet"
+	icon_state = "silver_coral"
+	desc = "A luxurious silver amulet encrusted with a polished piece of heartstone, donnable both on neck and wrist."
+
+/obj/item/clothing/neck/roguetown/carved/silvershell
+	name = "silver shell amulet"
+	icon_state = "silver_shell"
+	desc = "A luxurious silver amulet encrusted with a polished piece of heartstone, donnable both on neck and wrist."
+
+/obj/item/clothing/neck/roguetown/carved/goldshell
+	name = "golden shell amulet"
+	icon_state = "gold_shell"
+	desc = "A luxurious golden amulet encrusted with a polished piece of clam shell, donnable both on neck and wrist."
+
+/obj/item/clothing/neck/roguetown/carved/goldonyxa
+	name = "golden onyxa amulet"
+	icon_state = "gold_onyxa"
+	desc = "A luxurious golden amulet encrusted with a polished piece of onxya, donnable both on neck and wrist."
+
+/obj/item/clothing/neck/roguetown/carved/goldrose
+	name = "golden rosestone amulet"
+	icon_state = "gold_rose"
+	desc = "A luxurious golden amulet encrusted with a polished piece of rosestone, donnable both on neck and wrist."
+
+/obj/item/clothing/neck/roguetown/carved/goldopal
+	name = "golden opal amulet"
+	icon_state = "gold_opal"
+	desc = "A luxurious golden amulet encrusted with a polished piece of opal, donnable both on neck and wrist."
+
+/obj/item/clothing/neck/roguetown/carved/goldjade
+	name = "golden jade amulet"
+	icon_state = "gold_jade"
+	desc = "A luxurious golden amulet encrusted with a polished piece of jade, donnable both on neck and wrist."
+
+/obj/item/clothing/neck/roguetown/carved/goldturq
+	name = "golden cerulite amulet"
+	icon_state = "gold_turq"
+	desc = "A luxurious golden amulet encrusted with a polished piece of cerulite, donnable both on neck and wrist."
+
+/obj/item/clothing/neck/roguetown/carved/goldcoral
+	name = "golden heartstone amulet"
+	icon_state = "gold_coral"
+	desc = "A luxurious golden amulet encrusted with a polished piece of heartstone, donnable both on neck and wrist."
+
+/obj/item/clothing/neck/roguetown/carved/goldamber
+	name = "golden amber amulet"
+	icon_state = "gold_amber"
+	desc = "A luxurious golden amulet encrusted with a polished piece of amber, donnable both on neck and wrist."
+
+// Collars.
+	// Sans the leash.
+/obj/item/clothing/neck/roguetown/collar
+	name = "collar"
+	desc = "A band of leather which signifies bondage to another."
+	icon_state = "collar"
+	item_state = "collar"
+	resistance_flags = FIRE_PROOF
+	dropshrink = 0.5
+	salvage_result = null
+
+/obj/item/clothing/neck/roguetown/cravat
+	name = "cravat"
+	desc = "An otavan fashion, a strip of tied cloth that can be donned on the neck to make oneself look more sophisticated."
+	icon_state = "cravat"
+
+/obj/item/clothing/neck/roguetown/ruffle
+	name = "ruffled collar"
+	desc = "A ridiculous lace collar typically worn by jesters."
+	icon_state = "ruffle"
+
+/obj/item/clothing/neck/roguetown/collar/forlorn
+	name = "light forlorn collar"
+	desc = "A old reminder. A lighter version often used more as a status symbol for slaves. Then and now."
+	icon_state = "iwolfcollaralt"
+
+/obj/item/clothing/neck/roguetown/collar/bell_collar
+	name = "bell collar"
+	desc = "A band of leather with a bell that protects the local zads from the local catfolk."
+	icon_state = "bell_collar"
+
+/obj/item/clothing/neck/roguetown/collar/bell_collar/Initialize(mapload)
+	. = ..()
+	AddComponent(/datum/component/item_equipped_movement_rustle, SFX_JINGLE_BELLS)
+
+/obj/item/clothing/neck/roguetown/collar/feldcollar
+	name = "feldsher's collar"
+	desc = "Dilligence pays dividends. An errant stroke of the scalpel is all it takes to lose everything, after all."
+	icon_state = "feldcollar"
+	item_state = "feldcollar"
+	resistance_flags = FIRE_PROOF
+	dropshrink = 0.5
+	slot_flags = ITEM_SLOT_NECK|ITEM_SLOT_MASK
+	body_parts_covered = NECK|FACE
+
+/obj/item/clothing/neck/roguetown/collar/surgcollar
+	name = "physicker's collar"
+	desc = "Medicine is more of an art than anything else; and what better canvas to practice one's brushstrokes on, than the body itself?"
+	icon_state = "surgcollar"
+	item_state = "surgcollar"
+	resistance_flags = FIRE_PROOF
+	dropshrink = 0.5
+	slot_flags = ITEM_SLOT_NECK|ITEM_SLOT_MASK
+	body_parts_covered = NECK|FACE
+
+/obj/item/clothing/neck/roguetown/collar/woolen
+	name = "woolen collar"
+	desc = "A comfortable and thick collar made of wools and cloth, not protective but it sure keeps your neck warm."
+	icon_state = "woolencollar"
+	item_state = "woolencollar"
+	slot_flags = ITEM_SLOT_NECK|ITEM_SLOT_MOUTH
+	salvage_result = /obj/item/natural/cloth
+	salvage_amount = 1
+	color = CLOTHING_BLACK
+	muteinmouth = FALSE
+	spitoutmouth = FALSE
+	sewrepair = TRUE
+
+/obj/item/clothing/neck/roguetown/collar/fur
+	name = "fur collar"
+	desc = "A thick ruff of trapped fur, worn about the shoulders."
+	icon_state = "furscarf"
+	item_state = "furscarf"
+	salvage_result = /obj/item/natural/fur
+	salvage_amount = 1
+	sewrepair = TRUE
+
+/obj/item/clothing/neck/roguetown/collar/prisoner
+	name = "castifico collar"
+	icon_state = "castifico_collar"
+	item_state = "castifico_collar"
+	desc = "A metal collar that seals around the neck, making it impossible to remove. It seems to be enchanted with some kind of vile magic..."
+	var/active_item
+	var/issuing_faction
+	var/bounty_amount = 0
+	resistance_flags = FIRE_PROOF
+	slot_flags = ITEM_SLOT_NECK
+	body_parts_covered = NONE //it's not armor
+
+/obj/item/clothing/neck/roguetown/collar/prisoner/get_mechanics_examine(mob/user)
+	. = ..()
+	. += span_info("This cursed collar blocks spellcasting and weakens its wearer according to their bounty amount. A bounty over 500 mammon pacifies the wearer instead.")
+	. += span_info("It can be removed using a LIBERTAS machine, a key of liberation, or a key of absolution issued by the same faction.")
+
+/obj/item/clothing/neck/roguetown/collar/prisoner/Initialize(mapload)
+	. = ..()
+	ADD_TRAIT(src, TRAIT_NODROP, CURSED_ITEM_TRAIT)
+
+/obj/item/clothing/neck/roguetown/collar/prisoner/dropped(mob/living/carbon/human/user)
+	. = ..()
+	REMOVE_TRAIT(user, TRAIT_PACIFISM, "castificocollar")
+	REMOVE_TRAIT(user, TRAIT_SPELLCOCKBLOCK, "castificocollar")
+	user.remove_status_effect(/datum/status_effect/debuff/castificot1)
+	user.remove_status_effect(/datum/status_effect/debuff/castificot2)
+	user.remove_status_effect(/datum/status_effect/debuff/castificot3)
+	if(QDELETED(src))
+		return
+	qdel(src)
+
+/obj/item/clothing/neck/roguetown/collar/prisoner/equipped(mob/living/user, slot)
+	. = ..()
+	if(active_item)
+		return
+	else if(slot == SLOT_NECK)
+		active_item = TRUE
+		to_chat(user, span_danger("Your wicked deeds have finally caught up to you, but this need not be the end of your story. The collar fastened around your neck may temporarily weaken you, but your freedom is not beyond reach. Seek out a LIBERTAS machine, purchase a key of liberation through the black market, or work with your captors and negotiate to earn your freedom."))
+		ADD_TRAIT(user, TRAIT_SPELLCOCKBLOCK, "castificocollar")
+		if(bounty_amount >= 100 && bounty_amount <= 250)
+			user.apply_status_effect(/datum/status_effect/debuff/castificot1)
+		else if(bounty_amount > 250 && bounty_amount <= 400)
+			user.apply_status_effect(/datum/status_effect/debuff/castificot2)
+		else if(bounty_amount > 400 && bounty_amount <= 500)
+			user.apply_status_effect(/datum/status_effect/debuff/castificot3)
+		if(bounty_amount > 500)
+			to_chat(user, span_warning("The collar's magic overwhelms your body, forcing you into pacifism!"))
+			ADD_TRAIT(user, TRAIT_PACIFISM, "castificocollar")
+		if(HAS_TRAIT(user, TRAIT_RITUALIST))
+			user.apply_status_effect(/datum/status_effect/debuff/ritesexpended)
+	return
+
+// Coifs.
+	// Armored hoods, in essence.
 /obj/item/clothing/neck/roguetown/coif
 	name = "coif"
 	desc = "A thin coif of cloth, favored by peasantry and highwaymen alike."
@@ -35,7 +424,6 @@
 	adjustable = CAN_CADJUST
 	toggle_icon_state = TRUE
 	sewrepair = TRUE
-
 
 /obj/item/clothing/neck/roguetown/coif/build_worn_icon(default_layer = 0, default_icon_file = null, isinhands = FALSE, femaleuniform = NO_FEMALE_UNIFORM, override_state = null, female = FALSE, customi = null, sleeveindex, boobed_overlay = FALSE, icon/clip_mask = null)
 	var/mutable_appearance/standing = ..()
@@ -123,20 +511,6 @@
 /obj/item/clothing/neck/roguetown/coif/heavypadding/ComponentInitialize()
 	AddComponent(/datum/component/armour_filtering/positive, TRAIT_FENCERDEXTERITY)
 	AddComponent(/datum/component/armour_filtering/negative, TRAIT_HONORBOUND)
-
-/obj/item/clothing/neck/roguetown/leather
-	name = "hardened leather gorget"
-	desc = "Sturdy. Durable. Will protect your neck from some good lumbering."
-	icon_state = "lgorget"
-	slot_flags = ITEM_SLOT_NECK
-	blocksound = SOFTHIT
-	body_parts_covered = NECK
-	body_parts_inherent = NECK
-	armor = ARMOR_LEATHER
-	sewrepair = TRUE
-	max_integrity = ARMOR_INT_SIDE_HARDLEATHER + ARMOR_INT_SIDE_COVERAGE_BONUS
-	salvage_result = /obj/item/natural/hide/cured
-	salvage_amount = 1
 
 /obj/item/clothing/neck/roguetown/chaincoif
 	name = "chain coif"
@@ -320,44 +694,73 @@
 /obj/item/clothing/neck/roguetown/chaincoif/full/black
 	color = "#323232"
 
-/obj/item/clothing/neck/roguetown/bevor
-	name = "bevor"
-	desc = "A steel neckguard, traditionally mounted to the collar of a cuirass. It restricts the head's motion, but ensures the absence of abusable gaps."
-	icon_state = "bevor"
-	armor = ARMOR_PLATE
-	anvilrepair = /datum/skill/craft/armorsmithing
-	smeltresult = /obj/item/ingot/steel
-	equip_sound = 'sound/foley/equip/equip_armor.ogg'
-	drop_sound = 'sound/foley/dropsound/armor_drop.ogg'
-	max_integrity = ARMOR_INT_SIDE_STEEL
-	resistance_flags = FIRE_PROOF
-	slot_flags = ITEM_SLOT_NECK
-	body_parts_covered = NECK|MOUTH|NOSE
+/obj/item/clothing/neck/roguetown/coif/baotha
+	name = "saccharine veil"
+	desc = "Their methods differed; Eora's love and warmth promised comfort. But love was not enough to save the lepers. If it was, the priestess' beloved would have lived forever."
+	icon_state = "baothacoif"
+	item_state = "baothacoif"
+	armor = ARMOR_PADDED
+	max_integrity = ARMOR_INT_CHEST_LIGHT_MASTER + 150
+	flags_inv = HIDEFACE
+	body_parts_covered = NECK | HAIR | EARS | HEAD | NOSE
+	armor_class = ARMOR_CLASS_LIGHT
 	adjustable = CAN_CADJUST
 	toggle_icon_state = TRUE
-	blocksound = PLATEHIT
+	resistance_flags = FIRE_PROOF
+	blocksound = SOFTHIT
+	color = null
+	chunkcolor = "#645567"
+	smeltresult = /obj/item/ingot/component/baotha
+	no_loot_taint = TRUE //heretic stuff, in case it somehow ends up on a skele/NPC or w/e
 
-/obj/item/clothing/neck/roguetown/bevor/ComponentInitialize()
-	AddComponent(/datum/component/adjustable_clothing, NECK, null, null, "sound/items/visor.ogg", null, (UPD_HEAD|UPD_MASK|UPD_NECK)) // adjustable falling buffe for the bevor
-	AddComponent(/datum/component/armour_filtering/positive, TRAIT_FENCERDEXTERITY)
-	AddComponent(/datum/component/armour_filtering/negative, TRAIT_HONORBOUND)
+/obj/item/clothing/neck/roguetown/coif/baotha/Initialize(mapload)
+	. = ..()
+	AddComponent(/datum/component/cursed_item, TRAIT_DEPRAVED, "VEIL")
+	AddComponent(/datum/component/adjustable_clothing, NECK, null, null, "sound/foley/cloth_wipe (1).ogg", null, (UPD_HEAD|UPD_MASK|UPD_NECK))
+	ADD_TRAIT(src, TRAIT_NODROP, CURSED_ITEM_TRAIT)
 
-/obj/item/clothing/neck/roguetown/bevor/iron
-	name = "iron bevor"
-	desc = "An iron neckguard, traditionally mounted to the collar of a cuirass. It restricts the head's motion, but ensures the absence of abusable gaps."
-	icon_state = "ibevor"
-	smeltresult = /obj/item/ingot/iron
-	max_integrity = ARMOR_INT_SIDE_IRON
-	anvilrepair = /datum/skill/craft/armorsmithing
+/obj/item/clothing/neck/roguetown/coif/baotha/dropped(mob/living/carbon/human/user)
+	. = ..()
+	if(QDELETED(src))
+		return
+	qdel(src)
 
-/obj/item/clothing/neck/roguetown/bevor/bronze
-	name = "bronze gorgette"
-	desc = "A jutting slab of bronze, traditionally mounted atop a panoplic assembly to veil the neck from precise strikes. </br>To tip the chin up while grounded is an ancient gesture; one which willingly beckons for the 'gift of mercy'."
-	icon_state = "bbevor"
-	armor = ARMOR_BRONZE
-	max_integrity = ARMOR_INT_SIDE_BRONZE
-	smeltresult = /obj/item/ingot/bronze
-	anvilrepair = /datum/skill/craft/armorsmithing
+/obj/item/clothing/neck/roguetown/coif/baotha/get_examine_highlight_status()
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_BAOTHA_ARMOR))
+
+/obj/item/clothing/neck/roguetown/chaincoif/chainmantle/matthios
+	name = "gilded chain mantle"
+	desc = "The world is yours, as they say - yet, why doth the Gods still led us astray?"
+	icon_state = "matthioschainmantle"
+	item_state = "matthioschainmantle"
+	smeltresult = /obj/item/ingot/component/matthios
+	unenchantable = TRUE
+	no_loot_taint = TRUE //heretic stuff, in case it somehow ends up on a skele/NPC or w/e
+
+/obj/item/clothing/neck/roguetown/chaincoif/chainmantle/matthios/Initialize(mapload)
+	. = ..()
+	AddComponent(/datum/component/cursed_item, TRAIT_FREEMAN, "ARMOR")
+	/*add_filter(FORCE_FILTER, 2, list("type" = "outline", "color" = "#fff385", "alpha" = 120, "size" = 1)) //IS THIS TRVE?
+*/ // Combine with #ffc960 to make an easier, do-it-yourself version of Gilded items without the need for exotic sprites.
+
+/obj/item/clothing/neck/roguetown/chaincoif/chainmantle/matthios/get_examine_highlight_status()
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_MATTHIOS_ARMOR))
+
+// Gorgets.
+	// Loses the coverage of Coifs, but has improved durability and toughness. Generally.
+/obj/item/clothing/neck/roguetown/leather
+	name = "hardened leather gorget"
+	desc = "Sturdy. Durable. Will protect your neck from some good lumbering."
+	icon_state = "lgorget"
+	slot_flags = ITEM_SLOT_NECK
+	blocksound = SOFTHIT
+	body_parts_covered = NECK
+	body_parts_inherent = NECK
+	armor = ARMOR_LEATHER
+	sewrepair = TRUE
+	max_integrity = ARMOR_INT_SIDE_HARDLEATHER + ARMOR_INT_SIDE_COVERAGE_BONUS
+	salvage_result = /obj/item/natural/hide/cured
+	salvage_amount = 1
 
 /obj/item/clothing/neck/roguetown/gorget
 	name = "gorget"
@@ -547,14 +950,95 @@
 	body_parts_covered = NECK
 	blocksound = PLATEHIT
 
+/obj/item/clothing/neck/roguetown/gorget/steel/graggar
+	name = "vicious gorget"
+	desc = "Curled plate, cradling the neck. Once, they were chains - now, they've allowed you to break free."
+	icon_state = "graggargorget"
+	item_state = "graggargorget"
+	smeltresult = /obj/item/ingot/component/graggar
+	unenchantable = TRUE
+	no_loot_taint = TRUE //heretic stuff, in case it somehow ends up on a skele/NPC or w/e
+
+/obj/item/clothing/neck/roguetown/gorget/steel/graggar/Initialize(mapload)
+	. = ..()
+	AddComponent(/datum/component/cursed_item, TRAIT_HORDE, "ARMOR", "RENDERED ASUNDER")
+	/*add_filter(FORCE_FILTER, 2, list("type" = "outline", "color" = "#1a146e", "alpha" = 120, "size" = 1)) //Cursed look.
+*/ // Combine with #ddc0a7 to make an easier, do-it-yourself version of Vicious items without the need for exotic sprites.
+
+/obj/item/clothing/neck/roguetown/gorget/steel/graggar/get_examine_highlight_status()
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_GRAGGAR_ARMOR))
+
+// Bevors.
+	// Gorgets+. Used to have some additional mechanics in relation to the now-depricated 'Peel' intent.
+/obj/item/clothing/neck/roguetown/bevor
+	name = "bevor"
+	desc = "A steel neckguard, traditionally mounted to the collar of a cuirass. It restricts the head's motion, but ensures the absence of abusable gaps."
+	icon_state = "bevor"
+	armor = ARMOR_PLATE
+	anvilrepair = /datum/skill/craft/armorsmithing
+	smeltresult = /obj/item/ingot/steel
+	equip_sound = 'sound/foley/equip/equip_armor.ogg'
+	drop_sound = 'sound/foley/dropsound/armor_drop.ogg'
+	max_integrity = ARMOR_INT_SIDE_STEEL
+	resistance_flags = FIRE_PROOF
+	slot_flags = ITEM_SLOT_NECK
+	body_parts_covered = NECK|MOUTH|NOSE
+	adjustable = CAN_CADJUST
+	toggle_icon_state = TRUE
+	blocksound = PLATEHIT
+
+/obj/item/clothing/neck/roguetown/bevor/ComponentInitialize()
+	AddComponent(/datum/component/adjustable_clothing, NECK, null, null, "sound/items/visor.ogg", null, (UPD_HEAD|UPD_MASK|UPD_NECK)) // adjustable falling buffe for the bevor
+	AddComponent(/datum/component/armour_filtering/positive, TRAIT_FENCERDEXTERITY)
+	AddComponent(/datum/component/armour_filtering/negative, TRAIT_HONORBOUND)
+
+/obj/item/clothing/neck/roguetown/bevor/iron
+	name = "iron bevor"
+	desc = "An iron neckguard, traditionally mounted to the collar of a cuirass. It restricts the head's motion, but ensures the absence of abusable gaps."
+	icon_state = "ibevor"
+	smeltresult = /obj/item/ingot/iron
+	max_integrity = ARMOR_INT_SIDE_IRON
+	anvilrepair = /datum/skill/craft/armorsmithing
+
+/obj/item/clothing/neck/roguetown/bevor/bronze
+	name = "bronze gorgette"
+	desc = "A jutting slab of bronze, traditionally mounted atop a panoplic assembly to veil the neck from precise strikes. </br>To tip the chin up while grounded is an ancient gesture; one which willingly beckons for the 'gift of mercy'."
+	icon_state = "bbevor"
+	armor = ARMOR_BRONZE
+	max_integrity = ARMOR_INT_SIDE_BRONZE
+	smeltresult = /obj/item/ingot/bronze
+	anvilrepair = /datum/skill/craft/armorsmithing
+
+/obj/item/clothing/neck/roguetown/bevor/zizo
+	name = "avantyne bevor"
+	desc = "An avantyne neckguard cut for the medium rite, still protective without becoming impossible to remove."
+	icon_state = "zizobevor"
+	item_state = "zizobevor"
+	chunkcolor = "#363030"
+	material_category = ARMOR_MAT_PLATE
+	armor_class = ARMOR_CLASS_MEDIUM
+	smeltresult = /obj/item/ingot/component/zizo
+	unenchantable = TRUE
+	no_loot_taint = TRUE //heretic stuff, in case it somehow ends up on a skele/NPC or w/e
+
+/obj/item/clothing/neck/roguetown/bevor/zizo/Initialize(mapload)
+	. = ..()
+	AddComponent(/datum/component/cursed_item, TRAIT_CABAL, "ARMOR")
+	/*add_filter(FORCE_FILTER, 2, list("type" = "outline", "color" = "#5f1515", "alpha" = 120, "size" = 1)) //Cursed look.
+*/ // Combine with #c1b18d to make an easier, do-it-yourself version of Avantyne items without the need for exotic sprites.
+
+/obj/item/clothing/neck/roguetown/bevor/zizo/get_examine_highlight_status()
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_ARMOR))
+
+// Amulets.
+	// Otherwise known as 'psicrosses'. Integral to pretty much anyone that can cast Miracles.
 /obj/item/clothing/neck/roguetown/psicross
-	obj_flags = CAN_BE_HIT | UNIQUE_RENAME
 	name = "psycross"
 	desc = "'With every broken bone, I swore I lived!'"
 	icon_state = "psycross"
-	//dropshrink = 0.75
 	resistance_flags = FIRE_PROOF
 	slot_flags = ITEM_SLOT_ALL
+	obj_flags = CAN_BE_HIT | UNIQUE_RENAME
 	possible_item_intents = list(/datum/intent/use)
 	experimental_onhip = TRUE
 	anvilrepair = /datum/skill/craft/armorsmithing
@@ -1094,7 +1578,6 @@
 	if(human.patron == GLOB.patronlist[/datum/patron/divine/xylix])
 		. += span_notice("This is an amulet of Xylix! By shift-right clicking it, I can alter its shape to whatever befits my whim.")
 
-
 /obj/item/clothing/neck/roguetown/psicross/xylix/get_examine_highlight_status()
 	. = ..()
 	if(.)
@@ -1204,171 +1687,113 @@
 	salvage_result = /obj/item/oystershell
 	salvage_amount = 3
 
-/obj/item/clothing/neck/roguetown/talkstone
-	name = "talkstone"
-	desc = "In moments of quiet it whispers softly, as though deciphering the silence itself."
-	icon_state = "talkstone"
-	item_state = "talkstone"
-	//dropshrink = 0.75
-	resistance_flags = FIRE_PROOF
-	allowed_race = CLOTHED_RACES_TYPES
-	sellprice = 70
-	anvilrepair = /datum/skill/craft/armorsmithing
-
-/obj/item/clothing/neck/roguetown/horus
-	name = "amulet of appraisal"
-	desc = "An amulet with a pristine eye embedded into it. Blind to everything, but to that which shines in gold."
-	icon_state = "horus"
-	//dropshrink = 0.75
-	resistance_flags = FIRE_PROOF
-	sellprice = 80
-	anvilrepair = /datum/skill/craft/armorsmithing
-
-/obj/item/clothing/neck/roguetown/horus/examine()
-	. = ..()
-	. += span_info("Click on a turf or an item to see how much it is worth. Avoid tables.")
-
-/obj/item/clothing/neck/roguetown/horus/afterattack(atom/A, mob/user, params)
-	. = ..()
-	var/total_sellprice = 0
-	if(isturf(A))
-		for(var/obj/item/I in A.contents)
-			total_sellprice += I.get_real_price()
-		to_chat(user, span_notice("Everything on the ground is worth [total_sellprice] mammons."))
-	else if(istype(A, /obj/item))
-		var/obj/item/I = A
-		total_sellprice += I.get_real_price()
-		for(var/obj/item/item in I.contents)
-			total_sellprice += item.get_real_price()
-		to_chat(user, span_notice("The item and its contents is worth [total_sellprice] mammons."))
-
-/obj/item/clothing/neck/roguetown/shalal
-	name = "desert rider medal"
-	desc = "Made out of the silver from the Ranesheni mercenaries' first pay. A tradition is kept between these hired blades: to give this one away to someone is to symbolize a debt in their favor - to be redeemed by any other mercenary in times of need."
-	icon_state = "shalal"
-	slot_flags = ITEM_SLOT_NECK|ITEM_SLOT_HIP|ITEM_SLOT_WRISTS|ITEM_SLOT_RING		//Hey I guess you could pretend it is wrapped around your hand? Just keep it on, don't be a hoe.
-	//dropshrink = 0.75
-	resistance_flags = FIRE_PROOF
-	sellprice = 30		// what if the economy crashes...........
-	anvilrepair = /datum/skill/craft/armorsmithing
-
-/obj/item/clothing/neck/roguetown/ornateamulet
-	name = "ornate amulet"
-	desc = "A beautiful amulet made of solid gold."
-	icon_state = "ornateamulet"
-	//dropshrink = 0.75
-	resistance_flags = FIRE_PROOF
-	anvilrepair = /datum/skill/craft/armorsmithing
-	no_loot_taint = TRUE
-
-/obj/item/clothing/neck/roguetown/ornateamulet/noble
-	var/choicename = FALSE
-	name = "heirloom amulet"
-	desc = "An ornate amulet representing a prestigious noble house."
-	slot_flags = ITEM_SLOT_NECK|ITEM_SLOT_WRISTS|ITEM_SLOT_HIP
-	sellprice = 10
-
-/obj/item/clothing/neck/roguetown/ornateamulet/noble/attack_right(mob/user)
-	if(choicename)
-		return
-	var/current_time = world.time
-	var/namechoice = input(user, "Input a new name", "Rename Object")
-	if(namechoice)
-		name = namechoice
-		choicename = TRUE
-	else
-		return
-	if(world.time > (current_time + 30 SECONDS))
-		return
-
-/obj/item/clothing/neck/roguetown/skullamulet
-	name = "skull amulet"
-	desc = "Gold shaped into the form of a skull and strung into an amulet."
-	icon_state = "skullamulet"
-	//dropshrink = 0.75
-	resistance_flags = FIRE_PROOF
-	anvilrepair = /datum/skill/craft/armorsmithing
-
 /obj/item/clothing/neck/roguetown/psicross/naledi
 	name = "naledian psy-bracelet"
 	desc = "A peculiar icon of worship from a foreign land. Forming the three-pronged Psydonite cross in a circular ring, this bracelet embodies the Naledian belief of Psydon's eternity."
 	icon_state = "psybracelet"
 	item_state = null
 
-/obj/item/clothing/neck/roguetown/collar
-	name = "collar"
-	desc = "A band of leather which signifies bondage to another."
-	icon_state = "collar"
-	item_state = "collar"
-	resistance_flags = FIRE_PROOF
-	dropshrink = 0.5
-	salvage_result = null
+// Neckpieces, Secret.
+	// Technically not 'secret-secret', but otherwise meant to be rarely found with consistency.
+/obj/item/clothing/neck/roguetown/psicross/malum/secret
+	name = "beriddled amulet"
+	desc = "A familiar necklace, blisteringly hot to the touch. Yet, as warm as it gets, the metal does not sear my flesh. </br>It whispers with divine inspiration; should I dare don it?"
+	icon_state = "malum"
+	sellprice = 333
+	edelay_type = 1
+	equip_delay_self = 33
+	smeltresult = /obj/item/riddleofsteel
+	equip_delay_self = 3 SECONDS
+	unequip_delay_self = 3 SECONDS
+	inv_storage_delay = 1 SECONDS
+	var/active_item
 
-/obj/item/clothing/neck/roguetown/cravat
-	name = "cravat"
-	desc = "An otavan fashion, a strip of tied cloth that can be donned on the neck to make oneself look more sophisticated."
-	icon_state = "cravat"
+/obj/item/clothing/neck/roguetown/psicross/malum/secret/Initialize(mapload)
+	..()
+	add_filter(FORCE_FILTER, 2, list("type" = "outline", "color" = GLOW_COLOR_ARCANE, "alpha" = 200, "size" = 1))
 
-/obj/item/clothing/neck/roguetown/ruffle
-	name = "ruffled collar"
-	desc = "A ridiculous lace collar typically worn by jesters."
-	icon_state = "ruffle"
-
-/obj/item/clothing/neck/roguetown/collar/forlorn
-	name = "light forlorn collar"
-	desc = "A old reminder. A lighter version often used more as a status symbol for slaves. Then and now."
-	icon_state = "iwolfcollaralt"
-
-/obj/item/clothing/neck/roguetown/collar/bell_collar
-	name = "bell collar"
-	desc = "A band of leather with a bell that protects the local zads from the local catfolk."
-	icon_state = "bell_collar"
-
-/obj/item/clothing/neck/roguetown/collar/bell_collar/Initialize(mapload)
+/obj/item/clothing/neck/roguetown/psicross/malum/secret/equipped(mob/living/user, slot)
 	. = ..()
-	AddComponent(/datum/component/item_equipped_movement_rustle, SFX_JINGLE_BELLS)
+	if(slot == SLOT_NECK)
+		active_item = TRUE
+		to_chat(user, span_hypnophrase("..the warmth flows through my veins, yet I do not burn; in fact, my mind feels clearer than ever before.. </br>	</br>..glowing runes race past my eyes, gradually deciphering into the forge's greatest secrets..	</br>	</br>'BLACKSTEEL AND GOLD, SAFFIRA AND BLORTZ - BOUND WITH A PSICROSS O' SILVER, TO FOSTER THE DRAGON'S FURY.'	</br>	</br>'FOUR ENCHANTED RINGS, BOUND IN SILVER. A GEMERALD, ONYX, AMYTHORTZ, RONTZ - OMNIPOTENT, TOGETHER.'	</br>	</br>'A SILVER CATALYST, A BERSERKER'S GREATSWORD ANOINTED WITH GNOLL-BLOOD - MERGED WITH AN ANCIENT GREATSWORD OF GILBRANZE, THE REMAINS OF A DRACONIC RING AND WEEPING PSICROSS, AND WHAT LIES WITHIN THIS AMULET: TO SLAY THE ULTIMATE EVYLLE.'"))
+		user.change_stat(STATKEY_INT, 3)
+		user.change_stat(STATKEY_LCK, 3)
+		user.change_stat(STATKEY_WIL, 3)
+		user.change_stat(STATKEY_STR, -3)
+		ADD_TRAIT(user, TRAIT_SMITHING_EXPERT, TRAIT_GENERIC)
+		ADD_TRAIT(user, TRAIT_FORGEBLESSED, TRAIT_GENERIC)
+	return
 
-/obj/item/clothing/neck/roguetown/collar/feldcollar
-	name = "feldsher's collar"
-	desc = "Dilligence pays dividends. An errant stroke of the scalpel is all it takes to lose everything, after all."
-	icon_state = "feldcollar"
-	item_state = "feldcollar"
-	resistance_flags = FIRE_PROOF
-	dropshrink = 0.5
-	slot_flags = ITEM_SLOT_NECK|ITEM_SLOT_MASK
-	body_parts_covered = NECK|FACE
+/obj/item/clothing/neck/roguetown/psicross/malum/secret/dropped(mob/living/user)
+	..()
+	if(active_item)
+		to_chat(user, span_monkeyhive("..the runes morph into indiscernable smudges, before fading into the world once more. For just a moment, you forget that the heat's blistering within your palm..	</br>	</br>..perhaps, this would better fit in the smoldering heat of a forge.."))
+		user.change_stat(STATKEY_INT, -3)
+		user.change_stat(STATKEY_LCK, -3)
+		user.change_stat(STATKEY_WIL, -3)
+		user.change_stat(STATKEY_STR, 3)
+		REMOVE_TRAIT(user, TRAIT_SMITHING_EXPERT, TRAIT_GENERIC)
+		REMOVE_TRAIT(user, TRAIT_FORGEBLESSED, TRAIT_GENERIC)
+		active_item = FALSE
+	return
 
-/obj/item/clothing/neck/roguetown/collar/surgcollar
-	name = "physicker's collar"
-	desc = "Medicine is more of an art than anything else; and what better canvas to practice one's brushstrokes on, than the body itself?"
-	icon_state = "surgcollar"
-	item_state = "surgcollar"
-	resistance_flags = FIRE_PROOF
-	dropshrink = 0.5
-	slot_flags = ITEM_SLOT_NECK|ITEM_SLOT_MASK
-	body_parts_covered = NECK|FACE
+/obj/item/clothing/neck/roguetown/psicross/weeping
+	name = "weeping psicross"
+	desc = "'Let His name be naught but forgot'n.' </br>The alloy is familiar, but unmentionable. Blood oozes from cracks within the psicross; ensnared in a perpetual state of half-coagulation. A deathly chill tugs your neck, and your cheeks feel wet - are those tears?"
+	slot_flags = ITEM_SLOT_NECK|ITEM_SLOT_WRISTS
+	icon_state = "psicrossblood"
+	max_integrity = 666
+	edelay_type = 1
+	equip_delay_self = 66
+	smeltresult = /obj/item/ingot/weeping
+	sellprice = 666
+	equip_delay_self = 3 SECONDS
+	unequip_delay_self = 7 SECONDS
+	inv_storage_delay = 3 SECONDS
+	var/active_item
 
-/obj/item/clothing/neck/roguetown/collar/woolen
-	name = "woolen collar"
-	desc = "A comfortable and thick collar made of wools and cloth, not protective but it sure keeps your neck warm."
-	icon_state = "woolencollar"
-	item_state = "woolencollar"
-	slot_flags = ITEM_SLOT_NECK|ITEM_SLOT_MOUTH
-	salvage_result = /obj/item/natural/cloth
-	salvage_amount = 1
-	color = CLOTHING_BLACK
-	muteinmouth = FALSE
-	spitoutmouth = FALSE
-	sewrepair = TRUE
+/obj/item/clothing/neck/roguetown/psicross/weeping/Initialize(mapload)
+	..()
+	add_filter(FORCE_FILTER, 2, list("type" = "outline", "color" = GLOW_COLOR_VAMPIRIC, "alpha" = 200, "size" = 1))
 
-/obj/item/clothing/neck/roguetown/collar/fur
-	name = "fur collar"
-	desc = "A thick ruff of trapped fur, worn about the shoulders."
-	icon_state = "furscarf"
-	item_state = "furscarf"
-	salvage_result = /obj/item/natural/fur
-	salvage_amount = 1
-	sewrepair = TRUE
+/obj/item/clothing/neck/roguetown/psicross/weeping/get_examine_highlight_status()
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_VERYODD, HERESYDESC_WEEPING_CROSS)) //Cursed ass Psicross, you probably should be giving this thing suspicious looks.
+
+/obj/item/clothing/neck/roguetown/psicross/weeping/equipped(mob/living/user, slot)
+	. = ..()
+	if(slot == SLOT_NECK)
+		if(!istype(user.patron, /datum/patron/old_god))
+			to_chat(user, span_warning("The [src] feels heavy around my neck. But it's no albatross of mine. It does nothing to me."))
+			return
+		active_item = TRUE
+		to_chat(user, span_red("As you don the psicross, the chains tighten like a vice around your neck!	</br>	</br>You're overcome with a sense of terrible anguish - all of humenity's suffering, thrust upon your very spirit!	</br>	</br>Your chest grows cold, yet your blood boils hotter than magma! Psydonia's villains may be brutal and merciless, but you will be WORSE!	</br>	</br>You've gone BERSERK!"))
+		user.change_stat(STATKEY_STR, 3)
+		user.change_stat(STATKEY_CON, 3)
+		user.change_stat(STATKEY_WIL, 3)
+		user.change_stat(STATKEY_INT, -3)
+		ADD_TRAIT(user, TRAIT_PSYCHOSIS, TRAIT_GENERIC) //Imitates the fact that you are, in fact, going bonkers.
+		ADD_TRAIT(user, TRAIT_NOCSHADES, TRAIT_GENERIC) //Roughly ~30% reduced vision with a sharp red overlay. Provides night vision in the visible tiles.
+		ADD_TRAIT(user, TRAIT_DNR, TRAIT_GENERIC) //If you die while the necklace's on, that's it. Technically saveable if someone knows to remove the necklace, before attempting resurrection.
+		ADD_TRAIT(user, TRAIT_STRONGKICK, TRAIT_GENERIC)
+		ADD_TRAIT(user, TRAIT_STRENGTH_UNCAPPED, TRAIT_GENERIC)
+	return
+
+/obj/item/clothing/neck/roguetown/psicross/weeping/dropped(mob/living/user)
+	..()
+	if(active_item)
+		to_chat(user, span_monkeyhive("..and at once, the mania subsides. A familiar warmth creeps back into your chest. Though your mind is clear, the thought lingers; was it truly just a malaise, or something more? </br>	</br>..perhaps, this would better fit in the smoldering heat of a forge.."))
+		user.change_stat(STATKEY_STR, -3)
+		user.change_stat(STATKEY_CON, -3)
+		user.change_stat(STATKEY_WIL, -3)
+		user.change_stat(STATKEY_INT, 3)
+		REMOVE_TRAIT(user, TRAIT_PSYCHOSIS, TRAIT_GENERIC)
+		REMOVE_TRAIT(user, TRAIT_NOCSHADES, TRAIT_GENERIC)
+		REMOVE_TRAIT(user, TRAIT_DNR, TRAIT_GENERIC)
+		REMOVE_TRAIT(user, TRAIT_STRONGKICK, TRAIT_GENERIC)
+		REMOVE_TRAIT(user, TRAIT_STRENGTH_UNCAPPED, TRAIT_GENERIC)
+		active_item = FALSE
+	return
 
 /obj/item/clothing/neck/roguetown/luckcharm
 	name = "luck charm"
@@ -1428,437 +1853,70 @@
 		luckyskull = FALSE
 	return
 
-//
-
-/obj/item/clothing/neck/roguetown/chaincoif/chainmantle/matthios
-	name = "gilded chain mantle"
-	desc = "The world is yours, as they say - yet, why doth the Gods still led us astray?"
-	icon_state = "matthioschainmantle"
-	item_state = "matthioschainmantle"
-	smeltresult = /obj/item/ingot/component/matthios
-	unenchantable = TRUE
-	no_loot_taint = TRUE //heretic stuff, in case it somehow ends up on a skele/NPC or w/e
-
-/obj/item/clothing/neck/roguetown/chaincoif/chainmantle/matthios/Initialize(mapload)
-	. = ..()
-	AddComponent(/datum/component/cursed_item, TRAIT_FREEMAN, "ARMOR")
-	/*add_filter(FORCE_FILTER, 2, list("type" = "outline", "color" = "#fff385", "alpha" = 120, "size" = 1)) //IS THIS TRVE?
-*/ // Combine with #ffc960 to make an easier, do-it-yourself version of Gilded items without the need for exotic sprites.
-
-/obj/item/clothing/neck/roguetown/chaincoif/chainmantle/matthios/get_examine_highlight_status()
-	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_MATTHIOS_ARMOR))
-
-/obj/item/clothing/neck/roguetown/bevor/zizo
-	name = "avantyne bevor"
-	desc = "An avantyne neckguard cut for the medium rite, still protective without becoming impossible to remove."
-	icon_state = "zizobevor"
-	item_state = "zizobevor"
-	chunkcolor = "#363030"
-	material_category = ARMOR_MAT_PLATE
-	armor_class = ARMOR_CLASS_MEDIUM
-	smeltresult = /obj/item/ingot/component/zizo
-	unenchantable = TRUE
-	no_loot_taint = TRUE //heretic stuff, in case it somehow ends up on a skele/NPC or w/e
-
-/obj/item/clothing/neck/roguetown/bevor/zizo/Initialize(mapload)
-	. = ..()
-	AddComponent(/datum/component/cursed_item, TRAIT_CABAL, "ARMOR")
-	/*add_filter(FORCE_FILTER, 2, list("type" = "outline", "color" = "#5f1515", "alpha" = 120, "size" = 1)) //Cursed look.
-*/ // Combine with #c1b18d to make an easier, do-it-yourself version of Avantyne items without the need for exotic sprites.
-
-/obj/item/clothing/neck/roguetown/bevor/zizo/get_examine_highlight_status()
-	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_ARMOR))
-
-//
-
-/obj/item/clothing/neck/roguetown/gorget/steel/graggar
-	name = "vicious gorget"
-	desc = "Curled plate, cradling the neck. Once, they were chains - now, they've allowed you to break free."
-	icon_state = "graggargorget"
-	item_state = "graggargorget"
-	smeltresult = /obj/item/ingot/component/graggar
-	unenchantable = TRUE
-	no_loot_taint = TRUE //heretic stuff, in case it somehow ends up on a skele/NPC or w/e
-
-/obj/item/clothing/neck/roguetown/gorget/steel/graggar/Initialize(mapload)
-	. = ..()
-	AddComponent(/datum/component/cursed_item, TRAIT_HORDE, "ARMOR", "RENDERED ASUNDER")
-	/*add_filter(FORCE_FILTER, 2, list("type" = "outline", "color" = "#1a146e", "alpha" = 120, "size" = 1)) //Cursed look.
-*/ // Combine with #ddc0a7 to make an easier, do-it-yourself version of Vicious items without the need for exotic sprites.
-
-/obj/item/clothing/neck/roguetown/gorget/steel/graggar/get_examine_highlight_status()
-	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_GRAGGAR_ARMOR))
-
-//
-
-/obj/item/clothing/neck/roguetown/coif/baotha
-	name = "saccharine veil"
-	desc = "Their methods differed; Eora's love and warmth promised comfort. But love was not enough to save the lepers. If it was, the priestess' beloved would have lived forever."
-	icon_state = "baothacoif"
-	item_state = "baothacoif"
-	armor = ARMOR_PADDED
-	max_integrity = ARMOR_INT_CHEST_LIGHT_MASTER + 150
-	flags_inv = HIDEFACE
-	body_parts_covered = NECK | HAIR | EARS | HEAD | NOSE
-	armor_class = ARMOR_CLASS_LIGHT
-	adjustable = CAN_CADJUST
-	toggle_icon_state = TRUE
+/obj/item/clothing/neck/roguetown/blkknight
+	name = "dragonscale necklace" //Who the hell put a NECKLACE in the CLOAKS file?
+	desc = "A blacksteel chain, laced through a dozen of the Hoardmaster's golden teeth. Attuned to the beating heart of Psydonia's financial systems, its true strength can only be harnessed by those who covet wealth above all else."
+	icon_state = "dragonnecklace"
+	max_integrity = ARMOR_INT_SIDE_IRON //Iron gorget now.
+	armor = ARMOR_PLATE
+	blocksound = PLATEHIT
+	//dropshrink = 0.75
 	resistance_flags = FIRE_PROOF
-	blocksound = SOFTHIT
-	color = null
-	chunkcolor = "#645567"
-	smeltresult = /obj/item/ingot/component/baotha
-	no_loot_taint = TRUE //heretic stuff, in case it somehow ends up on a skele/NPC or w/e
-
-/obj/item/clothing/neck/roguetown/coif/baotha/Initialize(mapload)
-	. = ..()
-	AddComponent(/datum/component/cursed_item, TRAIT_DEPRAVED, "VEIL")
-	AddComponent(/datum/component/adjustable_clothing, NECK, null, null, "sound/foley/cloth_wipe (1).ogg", null, (UPD_HEAD|UPD_MASK|UPD_NECK))
-	ADD_TRAIT(src, TRAIT_NODROP, CURSED_ITEM_TRAIT)
-
-/obj/item/clothing/neck/roguetown/coif/baotha/dropped(mob/living/carbon/human/user)
-	. = ..()
-	if(QDELETED(src))
-		return
-	qdel(src)
-
-/obj/item/clothing/neck/roguetown/coif/baotha/get_examine_highlight_status()
-	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_BAOTHA_ARMOR))
-
-//
-
-/obj/item/clothing/neck/roguetown/psicross/malum/secret
-	name = "beriddled amulet"
-	desc = "A familiar necklace, blisteringly hot to the touch. Yet, as warm as it gets, the metal does not sear my flesh. </br>It whispers with divine inspiration; should I dare don it?"
-	icon_state = "malum"
-	sellprice = 333
-	edelay_type = 1
-	equip_delay_self = 33
-	smeltresult = /obj/item/riddleofsteel
-	equip_delay_self = 3 SECONDS
-	unequip_delay_self = 3 SECONDS
-	inv_storage_delay = 1 SECONDS
-	var/active_item
-
-/obj/item/clothing/neck/roguetown/psicross/malum/secret/Initialize(mapload)
-	..()
-	add_filter(FORCE_FILTER, 2, list("type" = "outline", "color" = GLOW_COLOR_ARCANE, "alpha" = 200, "size" = 1))
-
-/obj/item/clothing/neck/roguetown/psicross/malum/secret/equipped(mob/living/user, slot)
-	. = ..()
-	if(slot == SLOT_NECK)
-		active_item = TRUE
-		to_chat(user, span_hypnophrase("..the warmth flows through my veins, yet I do not burn; in fact, my mind feels clearer than ever before.. </br>	</br>..glowing runes race past my eyes, gradually deciphering into the forge's greatest secrets..	</br>	</br>'BLACKSTEEL AND GOLD, SAFFIRA AND BLORTZ - BOUND WITH A PSICROSS O' SILVER, TO FOSTER THE DRAGON'S FURY.'	</br>	</br>'FOUR ENCHANTED RINGS, BOUND IN SILVER. A GEMERALD, ONYX, AMYTHORTZ, RONTZ - OMNIPOTENT, TOGETHER.'	</br>	</br>'A SILVER CATALYST, A BERSERKER'S GREATSWORD ANOINTED WITH GNOLL-BLOOD - MERGED WITH AN ANCIENT GREATSWORD OF GILBRANZE, THE REMAINS OF A DRACONIC RING AND WEEPING PSICROSS, AND WHAT LIES WITHIN THIS AMULET: TO SLAY THE ULTIMATE EVYLLE.'"))
-		user.change_stat(STATKEY_INT, 3)
-		user.change_stat(STATKEY_LCK, 3)
-		user.change_stat(STATKEY_WIL, 3)
-		user.change_stat(STATKEY_STR, -3)
-		ADD_TRAIT(user, TRAIT_SMITHING_EXPERT, TRAIT_GENERIC)
-		ADD_TRAIT(user, TRAIT_FORGEBLESSED, TRAIT_GENERIC)
-	return
-
-/obj/item/clothing/neck/roguetown/psicross/malum/secret/dropped(mob/living/user)
-	..()
-	if(active_item)
-		to_chat(user, span_monkeyhive("..the runes morph into indiscernable smudges, before fading into the world once more. For just a moment, you forget that the heat's blistering within your palm..	</br>	</br>..perhaps, this would better fit in the smoldering heat of a forge.."))
-		user.change_stat(STATKEY_INT, -3)
-		user.change_stat(STATKEY_LCK, -3)
-		user.change_stat(STATKEY_WIL, -3)
-		user.change_stat(STATKEY_STR, 3)
-		REMOVE_TRAIT(user, TRAIT_SMITHING_EXPERT, TRAIT_GENERIC)
-		REMOVE_TRAIT(user, TRAIT_FORGEBLESSED, TRAIT_GENERIC)
-		active_item = FALSE
-	return
-
-//
-
-/obj/item/clothing/neck/roguetown/psicross/weeping
-	name = "weeping psicross"
-	desc = "'Let His name be naught but forgot'n.' </br>The alloy is familiar, but unmentionable. Blood oozes from cracks within the psicross; ensnared in a perpetual state of half-coagulation. A deathly chill tugs your neck, and your cheeks feel wet - are those tears?"
-	slot_flags = ITEM_SLOT_NECK|ITEM_SLOT_WRISTS
-	icon_state = "psicrossblood"
-	max_integrity = 666
-	edelay_type = 1
-	equip_delay_self = 66
-	smeltresult = /obj/item/ingot/weeping
 	sellprice = 666
-	equip_delay_self = 3 SECONDS
-	unequip_delay_self = 7 SECONDS
-	inv_storage_delay = 3 SECONDS
-	var/active_item
-
-/obj/item/clothing/neck/roguetown/psicross/weeping/Initialize(mapload)
-	..()
-	add_filter(FORCE_FILTER, 2, list("type" = "outline", "color" = GLOW_COLOR_VAMPIRIC, "alpha" = 200, "size" = 1))
-
-/obj/item/clothing/neck/roguetown/psicross/weeping/get_examine_highlight_status()
-	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_VERYODD, HERESYDESC_WEEPING_CROSS)) //Cursed ass Psicross, you probably should be giving this thing suspicious looks.
-
-/obj/item/clothing/neck/roguetown/psicross/weeping/equipped(mob/living/user, slot)
-	. = ..()
-	if(slot == SLOT_NECK)
-		if(!istype(user.patron, /datum/patron/old_god))
-			to_chat(user, span_warning("The [src] feels heavy around my neck. But it's no albatross of mine. It does nothing to me."))
-			return
-		active_item = TRUE
-		to_chat(user, span_red("As you don the psicross, the chains tighten like a vice around your neck!	</br>	</br>You're overcome with a sense of terrible anguish - all of humenity's suffering, thrust upon your very spirit!	</br>	</br>Your chest grows cold, yet your blood boils hotter than magma! Psydonia's villains may be brutal and merciless, but you will be WORSE!	</br>	</br>You've gone BERSERK!"))
-		user.change_stat(STATKEY_STR, 3)
-		user.change_stat(STATKEY_CON, 3)
-		user.change_stat(STATKEY_WIL, 3)
-		user.change_stat(STATKEY_INT, -3)
-		ADD_TRAIT(user, TRAIT_PSYCHOSIS, TRAIT_GENERIC) //Imitates the fact that you are, in fact, going bonkers.
-		ADD_TRAIT(user, TRAIT_NOCSHADES, TRAIT_GENERIC) //Roughly ~30% reduced vision with a sharp red overlay. Provides night vision in the visible tiles.
-		ADD_TRAIT(user, TRAIT_DNR, TRAIT_GENERIC) //If you die while the necklace's on, that's it. Technically saveable if someone knows to remove the necklace, before attempting resurrection.
-		ADD_TRAIT(user, TRAIT_STRONGKICK, TRAIT_GENERIC)
-		ADD_TRAIT(user, TRAIT_STRENGTH_UNCAPPED, TRAIT_GENERIC)
-	return
-
-/obj/item/clothing/neck/roguetown/psicross/weeping/dropped(mob/living/user)
-	..()
-	if(active_item)
-		to_chat(user, span_monkeyhive("..and at once, the mania subsides. A familiar warmth creeps back into your chest. Though your mind is clear, the thought lingers; was it truly just a malaise, or something more? </br>	</br>..perhaps, this would better fit in the smoldering heat of a forge.."))
-		user.change_stat(STATKEY_STR, -3)
-		user.change_stat(STATKEY_CON, -3)
-		user.change_stat(STATKEY_WIL, -3)
-		user.change_stat(STATKEY_INT, 3)
-		REMOVE_TRAIT(user, TRAIT_PSYCHOSIS, TRAIT_GENERIC)
-		REMOVE_TRAIT(user, TRAIT_NOCSHADES, TRAIT_GENERIC)
-		REMOVE_TRAIT(user, TRAIT_DNR, TRAIT_GENERIC)
-		REMOVE_TRAIT(user, TRAIT_STRONGKICK, TRAIT_GENERIC)
-		REMOVE_TRAIT(user, TRAIT_STRENGTH_UNCAPPED, TRAIT_GENERIC)
-		active_item = FALSE
-	return
-
-/obj/item/clothing/neck/roguetown/carved
-	name = "carved amulet"
-	desc = "You shouldn't be seeing this."
-	icon_state = "amulet_jade"
-	item_state = "amulet_jade"
-	sellprice = 0
-	salvage_result = null
-	smeltresult = null
-	no_loot_taint = TRUE
-	resistance_flags = FIRE_PROOF
-	slot_flags = ITEM_SLOT_NECK|ITEM_SLOT_HIP|ITEM_SLOT_WRISTS
-	possible_item_intents = list(/datum/intent/use)
-	experimental_onhip = TRUE
+	static_price = TRUE
+	smeltresult = /obj/item/riddleofsteel
 	anvilrepair = /datum/skill/craft/armorsmithing
-	grid_width = 32
-	grid_height = 32
-	/// Used to see whether or not we display the wrist icon or the neck icon regardless.
-	var/wrist_display = FALSE
+	var/active_item = FALSE
 
-/obj/item/clothing/neck/roguetown/carved/mob_can_equip(mob/living/M, mob/living/equipper, slot, disable_warning = FALSE, bypass_equip_delay_self = FALSE)
-	..()
+/obj/item/clothing/neck/roguetown/blkknight/get_examine_highlight_status()
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_MATTHIOS_ICON))
 
-	if(slot == SLOT_WRISTS || (wrist_display && slot != SLOT_NECK))
-		mob_overlay_icon = 'icons/roguetown/clothing/onmob/wrists.dmi'
-		sleeved = 'icons/roguetown/clothing/onmob/wrists.dmi'
-	else
-		mob_overlay_icon = initial(mob_overlay_icon)
-		sleeved = initial(sleeved)
-
-	return TRUE
-
-/obj/item/clothing/neck/roguetown/carved/attack_right(mob/user)
-	if(!ismob(loc))
-		return ..()
-
-	wrist_display = !wrist_display
-	to_chat(user, span_info("You adjust \the [src] to [wrist_display ? "display on your wrists" : "display around your neck"]."))
-	if(wrist_display)
-		mob_overlay_icon = 'icons/roguetown/clothing/onmob/wrists.dmi'
-		sleeved = 'icons/roguetown/clothing/onmob/wrists.dmi'
-	else
-		mob_overlay_icon = initial(mob_overlay_icon)
-		sleeved = initial(sleeved)
-
-	if(isliving(loc))
-		var/mob/living/L = loc
-		L.regenerate_clothes()
-	return ..()
-
-/obj/item/clothing/neck/roguetown/carved/jadeamulet
-	name = "jade amulet"
-	desc = "A beautiful amulet carved from jade, donnable on both the neck and wrist."
-	icon_state = "amulet_jade"
-
-/obj/item/clothing/neck/roguetown/carved/turqamulet
-	name = "cerulite amulet"
-	desc = "A beautiful amulet carved from cerulite, donnable on both the neck and wrist."
-	icon_state = "amulet_turq"
-
-/obj/item/clothing/neck/roguetown/carved/onyxaamulet
-	name = "onyxa amulet"
-	desc = "A beautiful amulet carved from onyxa, donnable on both the neck and wrist."
-	icon_state = "amulet_onyxa"
-
-/obj/item/clothing/neck/roguetown/carved/coralamulet
-	name = "heartstone amulet"
-	desc = "A beautiful amulet carved from heartstone, donnable on both the neck and wrist."
-	icon_state = "amulet_coral"
-
-/obj/item/clothing/neck/roguetown/carved/amberamulet
-	name = "amber amulet"
-	desc = "A beautiful amulet carved from amber, donnable on both the neck and wrist."
-	icon_state = "amulet_amber"
-
-/obj/item/clothing/neck/roguetown/carved/opalamulet
-	name = "opal amulet"
-	desc = "A beautiful amulet carved from opal, donnable on both the neck and wrist."
-	icon_state = "amulet_opal"
-
-/obj/item/clothing/neck/roguetown/carved/roseamulet
-	name = "rosestone amulet"
-	desc = "A beautiful amulet carved from rosestone, donnable on both the neck and wrist."
-	icon_state = "amulet_rose"
-
-/obj/item/clothing/neck/roguetown/carved/shellamulet
-	name = "shell amulet"
-	desc = "A beautiful amulet carved from shells, donnable on both the neck and wrist."
-	icon_state = "amulet_shell"
-
-/obj/item/clothing/neck/roguetown/carved/porcelainamulet
-	name = "porcelain amulet"
-	icon_state = "amulet_porcelain"
-	desc = "A dainty amulet made out of fine porcelain, donnable on both the neck and wrist."
-	toggle_icon_state = FALSE
-
-/obj/item/clothing/neck/roguetown/carved/silveramber
-	name = "silver amber amulet"
-	icon_state = "silver_amber"
-	desc = "A luxurious silver amulet encrusted with a polished piece of amber, donnable both on neck and wrist."
-
-/obj/item/clothing/neck/roguetown/carved/silveronyxa
-	name = "silver onyxa amulet"
-	icon_state = "silver_onyxa"
-	desc = "A luxurious silver amulet encrusted with a polished piece of onxya, donnable both on neck and wrist."
-
-/obj/item/clothing/neck/roguetown/carved/silverrose
-	name = "silver rosestone amulet"
-	icon_state = "silver_rose"
-	desc = "A luxurious silver amulet encrusted with a polished piece of rosestone, donnable both on neck and wrist."
-
-/obj/item/clothing/neck/roguetown/carved/silveropal
-	name = "silver opal amulet"
-	icon_state = "silver_opal"
-	desc = "A luxurious silver amulet encrusted with a polished piece of opal, donnable both on neck and wrist."
-
-/obj/item/clothing/neck/roguetown/carved/silverjade
-	name = "silver jade amulet"
-	icon_state = "silver_jade"
-	desc = "A luxurious silver amulet encrusted with a polished piece of jade, donnable both on neck and wrist."
-
-/obj/item/clothing/neck/roguetown/carved/silverturq
-	name = "silver cerulite amulet"
-	icon_state = "silver_turq"
-	desc = "A luxurious silver amulet encrusted with a polished piece of cerulite, donnable both on neck and wrist."
-
-/obj/item/clothing/neck/roguetown/carved/silvercoral
-	name = "silver heartstone amulet"
-	icon_state = "silver_coral"
-	desc = "A luxurious silver amulet encrusted with a polished piece of heartstone, donnable both on neck and wrist."
-
-/obj/item/clothing/neck/roguetown/carved/silvershell
-	name = "silver shell amulet"
-	icon_state = "silver_shell"
-	desc = "A luxurious silver amulet encrusted with a polished piece of heartstone, donnable both on neck and wrist."
-
-/obj/item/clothing/neck/roguetown/carved/goldshell
-	name = "golden shell amulet"
-	icon_state = "gold_shell"
-	desc = "A luxurious golden amulet encrusted with a polished piece of clam shell, donnable both on neck and wrist."
-
-/obj/item/clothing/neck/roguetown/carved/goldonyxa
-	name = "golden onyxa amulet"
-	icon_state = "gold_onyxa"
-	desc = "A luxurious golden amulet encrusted with a polished piece of onxya, donnable both on neck and wrist."
-
-/obj/item/clothing/neck/roguetown/carved/goldrose
-	name = "golden rosestone amulet"
-	icon_state = "gold_rose"
-	desc = "A luxurious golden amulet encrusted with a polished piece of rosestone, donnable both on neck and wrist."
-
-/obj/item/clothing/neck/roguetown/carved/goldopal
-	name = "golden opal amulet"
-	icon_state = "gold_opal"
-	desc = "A luxurious golden amulet encrusted with a polished piece of opal, donnable both on neck and wrist."
-
-/obj/item/clothing/neck/roguetown/carved/goldjade
-	name = "golden jade amulet"
-	icon_state = "gold_jade"
-	desc = "A luxurious golden amulet encrusted with a polished piece of jade, donnable both on neck and wrist."
-
-/obj/item/clothing/neck/roguetown/carved/goldturq
-	name = "golden cerulite amulet"
-	icon_state = "gold_turq"
-	desc = "A luxurious golden amulet encrusted with a polished piece of cerulite, donnable both on neck and wrist."
-
-/obj/item/clothing/neck/roguetown/carved/goldcoral
-	name = "golden heartstone amulet"
-	icon_state = "gold_coral"
-	desc = "A luxurious golden amulet encrusted with a polished piece of heartstone, donnable both on neck and wrist."
-
-/obj/item/clothing/neck/roguetown/carved/goldamber
-	name = "golden amber amulet"
-	icon_state = "gold_amber"
-	desc = "A luxurious golden amulet encrusted with a polished piece of amber, donnable both on neck and wrist."
-
-/obj/item/clothing/neck/roguetown/collar/prisoner
-	name = "castifico collar"
-	icon_state = "castifico_collar"
-	item_state = "castifico_collar"
-	desc = "A metal collar that seals around the neck, making it impossible to remove. It seems to be enchanted with some kind of vile magic..."
-	var/active_item
-	var/issuing_faction
-	var/bounty_amount = 0
-	resistance_flags = FIRE_PROOF
-	slot_flags = ITEM_SLOT_NECK
-	body_parts_covered = NONE //it's not armor
-
-/obj/item/clothing/neck/roguetown/collar/prisoner/get_mechanics_examine(mob/user)
-	. = ..()
-	. += span_info("This cursed collar blocks spellcasting and weakens its wearer according to their bounty amount. A bounty over 500 mammon pacifies the wearer instead.")
-	. += span_info("It can be removed using a LIBERTAS machine, a key of liberation, or a key of absolution issued by the same faction.")
-
-/obj/item/clothing/neck/roguetown/collar/prisoner/Initialize(mapload)
-	. = ..()
-	ADD_TRAIT(src, TRAIT_NODROP, CURSED_ITEM_TRAIT)
-
-/obj/item/clothing/neck/roguetown/collar/prisoner/dropped(mob/living/carbon/human/user)
-	. = ..()
-	REMOVE_TRAIT(user, TRAIT_PACIFISM, "castificocollar")
-	REMOVE_TRAIT(user, TRAIT_SPELLCOCKBLOCK, "castificocollar")
-	user.remove_status_effect(/datum/status_effect/debuff/castificot1)
-	user.remove_status_effect(/datum/status_effect/debuff/castificot2)
-	user.remove_status_effect(/datum/status_effect/debuff/castificot3)
-	if(QDELETED(src))
-		return
-	qdel(src)
-
-/obj/item/clothing/neck/roguetown/collar/prisoner/equipped(mob/living/user, slot)
+/obj/item/clothing/neck/roguetown/blkknight/equipped(mob/living/user, slot)
 	. = ..()
 	if(active_item)
 		return
-	else if(slot == SLOT_NECK)
+	if(slot == SLOT_NECK)
 		active_item = TRUE
-		to_chat(user, span_danger("Your wicked deeds have finally caught up to you, but this need not be the end of your story. The collar fastened around your neck may temporarily weaken you, but your freedom is not beyond reach. Seek out a LIBERTAS machine, purchase a key of liberation through the black market, or work with your captors and negotiate to earn your freedom."))
-		ADD_TRAIT(user, TRAIT_SPELLCOCKBLOCK, "castificocollar")
-		if(bounty_amount >= 100 && bounty_amount <= 250)
-			user.apply_status_effect(/datum/status_effect/debuff/castificot1)
-		else if(bounty_amount > 250 && bounty_amount <= 400)
-			user.apply_status_effect(/datum/status_effect/debuff/castificot2)
-		else if(bounty_amount > 400 && bounty_amount <= 500)
-			user.apply_status_effect(/datum/status_effect/debuff/castificot3)
-		if(bounty_amount > 500)
-			to_chat(user, span_warning("The collar's magic overwhelms your body, forcing you into pacifism!"))
-			ADD_TRAIT(user, TRAIT_PACIFISM, "castificocollar")
-		if(HAS_TRAIT(user, TRAIT_RITUALIST))
-			user.apply_status_effect(/datum/status_effect/debuff/ritesexpended)
-	return
+		if(user.mind.special_role == "Bandit")
+			to_chat(user, span_monkeyhive("Matthios empowers me! My body glistens with spiritual wealth!"))
+			user.change_stat(STATKEY_STR, 1)
+			user.change_stat(STATKEY_PER, 1)
+			user.change_stat(STATKEY_INT, 1)
+			user.change_stat(STATKEY_CON, 1)
+			user.change_stat(STATKEY_WIL, 1)
+			user.change_stat(STATKEY_SPD, 1)
+			user.change_stat(STATKEY_LCK, 1)
+		else
+			to_chat(user, span_suicide("As I don the necklace, I feel my very worth draining away.."))
+			ADD_TRAIT(user, TRAIT_CURSE_MATTHIOS, TRAIT_GENERIC)
 
-/obj/item/clothing/neck/roguetown/psicross/liefdonator
-	name = "Aurum's Amulets"
-	desc = "A long gold chain that was double woven for strength. At regular intervals, a gold loop just barely big enough to have something attached to it. Two of the loops had charms dangling from them. Each gold still. One in the shape of a Xylixian mask, the other in the shape of Dendor's claws."
-	icon_state = "lief_amulet"
+/obj/item/clothing/neck/roguetown/blkknight/dropped(mob/living/user)
+	..()
+	if(!active_item)
+		return
+	active_item = FALSE
+	if(user.mind.special_role == "Bandit")
+		to_chat(user, span_monkeyhive("Golden sparks flutter from the teeth, before they fade away - and with it, the blessing of Matthios.."))
+		user.change_stat(STATKEY_STR, -1)
+		user.change_stat(STATKEY_PER, -1)
+		user.change_stat(STATKEY_INT, -1)
+		user.change_stat(STATKEY_CON, -1)
+		user.change_stat(STATKEY_WIL, -1)
+		user.change_stat(STATKEY_SPD, -1)
+		user.change_stat(STATKEY_LCK, -1)
+	else
+		to_chat(user, span_suicide("..dripping down from the heavens, I feel my worth returning once more.."))
+		REMOVE_TRAIT(user, TRAIT_CURSE_MATTHIOS, TRAIT_GENERIC)
 
+// Unique Neckpieces.
+	// Pretty much anything else that doesn't fit in the preceding categories (or just hasn't been sorted yet. No shame there.)
+/obj/item/clothing/neck/roguetown/talkstone
+	name = "talkstone"
+	desc = "In moments of quiet it whispers softly, as though deciphering the silence itself."
+	icon_state = "talkstone"
+	item_state = "talkstone"
+	//dropshrink = 0.75
+	resistance_flags = FIRE_PROOF
+	allowed_race = CLOTHED_RACES_TYPES
+	sellprice = 70
+	anvilrepair = /datum/skill/craft/armorsmithing
