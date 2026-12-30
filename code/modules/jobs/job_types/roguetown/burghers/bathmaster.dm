@@ -31,7 +31,16 @@
 	job_subclasses = list(
 		/datum/advclass/bathmaster
 	)
-	has_subprefs = FALSE // only one subclass
+	has_subprefs = TRUE // Rosewall advert preset
+	default_subprefs = list("favorite_advclass" = null, "rosewall_ad" = null)
+
+/datum/job/roguetown/bathmaster/Topic(href, list/href_list)
+	if(href_list["rosewall_ad"])
+		edit_rosewall_preset(usr)
+	. = ..()
+
+/datum/job/roguetown/bathmaster/update_subprefs_window(mob/user)
+	show_rosewall_subprefs(user, pick_subclass = FALSE) // only one subclass
 
 
 /datum/advclass/bathmaster
@@ -70,6 +79,10 @@
 		/datum/skill/craft/crafting = SKILL_LEVEL_NOVICE,
 	)
 	tempo_capable = FALSE
+
+/datum/advclass/bathmaster/post_equip(mob/living/carbon/human/H)
+	. = ..()
+	apply_rosewall_preset(H)
 
 /datum/outfit/job/roguetown/bathmaster/basic/pre_equip(mob/living/carbon/human/H)
 	..()

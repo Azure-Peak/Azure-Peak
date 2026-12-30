@@ -89,6 +89,56 @@ passerby may peruse the board, examine a worker's headshot, or send them an offe
 	log_admin_private("[key_name(H)] auto-pinned Rosewall advert: \"[message]\"")
 	return TRUE
 
+/// Asks for the preset advert and stores it in this job's preferences. Call from the job's Topic.
+/datum/job/proc/edit_rosewall_preset(mob/user)
+	var/list/roleprefs = get_roleprefs(user?.client)
+	if(!roleprefs)
+		return
+	// encode = FALSE: the Rosewall UI expects raw text
+	var/new_ad = tgui_input_text(user, "Compose my advert for the Rosewall (max 300 characters):", "Rosewall Advert", roleprefs["rosewall_ad"], 300, encode = FALSE)
+	if(isnull(new_ad)) // Cancel keeps the old advert
+		return
+	roleprefs["rosewall_ad"] = new_ad
+	update_subprefs_window(user)
+
+/// Preference window for jobs that can preset a Rosewall advert.
+/datum/job/proc/show_rosewall_subprefs(mob/user, pick_subclass = TRUE)
+	var/list/roleprefs = get_roleprefs(user?.client)
+	if(!roleprefs)
+		return
+	var/class_html = ""
+	if(pick_subclass)
+		var/datum/advclass/favorite = roleprefs["favorite_advclass"]
+		var/favorite_name = favorite ? favorite::name : "Choose"
+		class_html = {"
+			<i>You can choose a favorite subclass here. You'll automatically select this subclass on roundstart if possible.</i><br/><br/>
+			<b>Selected class:</b> <a href="?src=[REF(src)];class=1">[favorite_name]</a><br/><br/>
+		"}
+	var/ad = roleprefs["rosewall_ad"]
+	var/HTML = {"
+		[class_html]
+		<i>Set your advert here to pin it to the Rosewall on spawn, with your status set to 'Available'.</i><br/>
+		<b>Rosewall advert:</b> <a href="?src=[REF(src)];rosewall_ad=1">Edit</a>
+		[ad ? "<hr/>[html_encode(ad)]<hr/>" : ""]
+		<center><a href="?src=[REF(src)];subprefsexit=1">EXIT</a>\t\t<a href="?src=[REF(src)];subprefsreset=1">RESET</a></center>
+	"}
+	var/datum/browser/popup = new(user, "[JOB_SUBPREFS_WINDOW_ID]", "<div align='center'>[title] Preferences</div>", 500, 350)
+	popup.set_content(HTML)
+	popup.open(FALSE)
+	if(winexists(user, "[JOB_SUBPREFS_WINDOW_ID]"))
+		winset(user, "[JOB_SUBPREFS_WINDOW_ID]", "focus=true")
+
+/// Pins the spawning worker's preset advert, if they wrote one. H.job matches the job title.
+/proc/apply_rosewall_preset(mob/living/carbon/human/H)
+	var/list/subprefs = H.client?.prefs?.job_subprefs
+	if(!subprefs)
+		return
+	var/list/roleprefs = subprefs[H.job]
+	if(!roleprefs || !roleprefs["rosewall_ad"])
+		return
+	var/obj/structure/roguemachine/rosewall/board = locate() in SSroguemachine.rosewalls
+	board?.pin_preset_advert(H, roleprefs["rosewall_ad"])
+
 /obj/structure/roguemachine/rosewall/attack_hand(mob/living/carbon/human/user)
 	. = ..()
 	if(.)
