@@ -4,6 +4,8 @@
 #define QUEST_FACTION_SEA_GOBLIN "sea_goblin"
 #define QUEST_FACTION_MOON_GOBLIN "moon_goblin"
 #define QUEST_FACTION_HIGHWAYMAN "highwayman"
+#define QUEST_FACTION_ROGUE_BLACKOAK "rogue_blackoak"
+#define QUEST_FACTION_ROGUE_DWARF "rogue_dwarf"
 #define QUEST_FACTION_ORC "orc"
 #define QUEST_FACTION_GRONNMAN "gronnman"
 #define QUEST_FACTION_BOGMAN "bogman"
@@ -25,8 +27,6 @@
 #define QUEST_FACTION_GRAGGARITE_CULT "graggarite_cult"
 #define QUEST_FACTION_DOPPELGANGER "doppelganger"
 #define QUEST_FACTION_GNOLL "gnoll"
-#define QUEST_FACTION_ROGUE_BLACKOAK "rogue_blackoak"
-#define QUEST_FACTION_ROGUE_DWARF "rogue_dwarf"
 #define QUEST_FACTION_GM "gm"
 
 #define FACTION_CAT_HUMANOID "humanoid"
