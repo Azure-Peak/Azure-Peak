@@ -8,6 +8,7 @@
 	npc_archetype = /datum/npc_archetype/drow/raider/mixed
 
 /mob/living/carbon/human/species/elf/dark/drowraider/ambush
+	MAP_LABEL("DROW - RAID")
 	npc_archetype = /datum/npc_archetype/drow/raider
 	threat_point = THREAT_DANGEROUS
 	ambush_faction = "underdark"

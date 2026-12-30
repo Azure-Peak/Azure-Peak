@@ -23292,7 +23292,6 @@
 /turf/open/floor/rogue/tile/brick,
 /area/rogue/indoors/town/steward)
 "dYG" = (
-/obj/structure/table/church,
 /obj/structure/table/church/m,
 /obj/item/rogueweapon/tongs,
 /turf/open/floor/rogue/blocks,
