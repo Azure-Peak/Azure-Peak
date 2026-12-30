@@ -769,7 +769,7 @@ GLOBAL_LIST_EMPTY(notorious_hunt_finished_at)
 	var/npc_bonus = is_directive ? 0 : round((solo ? NOTORIOUS_BOUNTY_NPC_BONUS_SOLO : NOTORIOUS_BOUNTY_NPC_BONUS) * unfilled * takeover_bonus_mult * bonus_pay_mult())
 	reward_amount += npc_bonus
 	quest_scroll?.update_quest_text()
-	announce_to_bearer("<b>The [quarry_noun]'s allies arrive.</b>[npc_bonus ? " The reward for [boss_name] grows by [npc_bonus] mammon." : ""]")
+	announce_to_bearer("<b>The [quarry_noun]'s gang arrives.</b>[npc_bonus ? " The reward for [boss_name] grows by [npc_bonus] mammon." : ""]")
 
 /datum/quest/kill/notorious_bounty/proc/spawn_lieutenant_goons(unfilled)
 	var/obj/effect/landmark/quest_spawner/landmark = pending_landmark_ref?.resolve()
