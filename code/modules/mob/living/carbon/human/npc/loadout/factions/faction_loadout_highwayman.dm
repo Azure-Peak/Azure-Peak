@@ -8,6 +8,7 @@
 	faction_tag = "bandits"
 	threat_point = THREAT_HIGH
 	body = /datum/npc_body/northern_commoner/soldier/highwayman
+	patron = NPC_MARTIAL_PATRONS
 	statpack = /datum/npc_statpack/line/t1
 	armor_training = ARMOR_CLASS_MEDIUM
 	melee = SKILL_LEVEL_APPRENTICE
@@ -128,6 +129,8 @@
 
 /datum/npc_archetype/highwayman/caster
 	abstract_type = /datum/npc_archetype/highwayman/caster
+	patron = NPC_MAGE_PATRONS
+	joins_cabal = FALSE
 	threat_point = THREAT_HIGH + THREAT_CASTER_PREMIUM
 	statpack = /datum/npc_statpack/caster/t1
 	armor_training = ARMOR_CLASS_LIGHT
@@ -214,6 +217,8 @@
 
 /datum/npc_archetype/highwayman/spellblade
 	abstract_type = /datum/npc_archetype/highwayman/spellblade
+	patron = NPC_MAGE_PATRONS
+	joins_cabal = FALSE
 	threat_point = THREAT_TOUGH + THREAT_CASTER_PREMIUM + THREAT_SPELLBLADE_PREMIUM
 	statpack = /datum/npc_statpack/spellblade/t2
 	armor_training = ARMOR_CLASS_LIGHT

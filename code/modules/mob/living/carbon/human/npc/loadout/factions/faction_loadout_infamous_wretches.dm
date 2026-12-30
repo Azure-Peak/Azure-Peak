@@ -454,6 +454,8 @@
 /datum/npc_archetype/infamous/wretch/rogue_mage
 	name = "Rogue Mage"
 	job = "Rogue Mage"
+	patron = NPC_MAGE_PATRONS
+	joins_cabal = FALSE
 	body = /datum/npc_body/northern_commoner/outlaw/duelist
 	stat_modifiers = list("intelligence" = 4, "perception" = 2, "willpower" = 1, "speed" = 1)
 	player_statpack = /datum/statpack/mental/augury
