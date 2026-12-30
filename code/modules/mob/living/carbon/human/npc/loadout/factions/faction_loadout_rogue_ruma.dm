@@ -6,6 +6,7 @@
 	category = FACTION_BANDITS
 	faction_tag = "bandits"
 	threat_point = THREAT_HIGH
+	name_culture = /datum/name_culture/ruma
 	body = /datum/npc_body/northern_commoner/soldier/rogue_ruma
 	patron = NPC_EASTERN_PATRONS
 	carries_pouch = TRUE

@@ -17,8 +17,8 @@
 	infamous_boss_types = list(
 		/mob/living/carbon/human/species/human/northern/hangyaku_kouken = 1,
 	)
-	boss_name_file = "strings/rt/names/human/humnorm.txt"
-	boss_female_name_file = "strings/rt/names/human/humnorf.txt"
+	boss_name_file = "strings/rt/names/human/kazengunm.txt"
+	boss_female_name_file = "strings/rt/names/human/kazengunf.txt"
 	crime_weights = list(
 		/datum/quest_crime/brigandage = 8,
 		/datum/quest_crime/road_robbery = 8,
