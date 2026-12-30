@@ -547,6 +547,7 @@
 	)
 	elite_types = list(
 		/mob/living/carbon/human/species/human/northern/rogue_kazengunese/elite = 1,
+		/mob/living/carbon/human/species/human/northern/rogue_kazengunese/assassin = 1,
 	)
 	completion_pool = list(
 		/obj/item/rogueweapon/greatsword/nodachi/artifact = 1,
@@ -698,6 +699,44 @@
 		/obj/item/quiver/mechanized/bow/artifact/plenty = 1,
 		/obj/item/clothing/suit/roguetown/armor/leather/heavy/coat/artifact = 1,
 		/obj/item/clothing/cloak/wickercloak/artifact = 1,
+	)
+
+/datum/dungeon_faction/peasant_rebels
+	name = "Azurian peasant rebels"
+	faction_id = QUEST_FACTION_PEASANT_REBEL
+	boss_types = list(
+		/mob/living/carbon/human/species/human/northern/outlaw_battlemaster/sword = 1,
+		/mob/living/carbon/human/species/human/northern/outlaw_battlemaster/mace = 1,
+		/mob/living/carbon/human/species/human/northern/outlaw_battlemaster/spear = 1,
+	)
+	boss_guard_types = list(
+		/mob/living/carbon/human/species/human/northern/peasant_rebel = 2,
+		/mob/living/carbon/human/species/human/northern/peasant_rebel/shieldman = 2,
+		/mob/living/carbon/human/species/human/northern/peasant_rebel/bowman = 1,
+	)
+	mook_types = list(
+		/mob/living/carbon/human/species/human/northern/peasant_rebel/peasant = 1,
+	)
+	bomber_types = list(
+		/mob/living/carbon/human/species/human/northern/peasant_rebel/bomber = 1,
+	)
+	shield_types = list(
+		/mob/living/carbon/human/species/human/northern/peasant_rebel/shieldman = 1,
+	)
+	guard_types = list(
+		/mob/living/carbon/human/species/human/northern/peasant_rebel/peasant = 4,
+		/mob/living/carbon/human/species/human/northern/peasant_rebel = 4,
+		/mob/living/carbon/human/species/human/northern/peasant_rebel/shieldman = 2,
+		/mob/living/carbon/human/species/human/northern/peasant_rebel/bowman = 2,
+	)
+	elite_types = list(
+		/mob/living/simple_animal/hostile/retaliate/rogue/boar = 1,
+	)
+	completion_pool = list(
+		/obj/structure/haybale/artifact = 1,
+		/obj/item/twstrap/bombstrap/artifact/pyromaniac = 1,
+		/obj/item/rogueweapon/spear/artifact = 1,
+		/obj/item/rogueweapon/mace/cudgel/flanged/artifact = 1,
 	)
 
 /datum/dungeon_faction/highwaymen
