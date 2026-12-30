@@ -1,5 +1,0 @@
-author: "WeNeedMorePhoron"
-delete-after: True
-changes:
-  - rscadd: "When a zadcote message is sent through, it will be displayed on the receiving zadcage. I have no idea how I missed that in my original PR"
-  - rscadd: "To encourage more interactions of the zadcote having roles with adventurers and others, Zadcage now have free scrying that is activated every 3 minutes. However, it will show a big red fat zad icon above whomever is being scried so no one can be unknowingly spied on. The caw and icon will appear at the BEGINNING of the wind-up instead of when it complete, so it can be intercepted or anyone can run out."
