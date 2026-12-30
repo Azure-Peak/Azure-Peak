@@ -3,6 +3,7 @@ import {
   ensureColorHash,
   LabeledGridList,
   LabeledListLikeTooltip,
+  PrefRow,
 } from 'pm/components';
 import {
   type ConstantData,
@@ -16,7 +17,6 @@ import {
   CLOTHESPREF_TO_ICON,
   PRONOUN_TO_ICON,
   TITLEPREF_TO_ICON,
-  VOICETYPE_TO_ICON,
 } from 'pm/constants';
 import {
   SubtabIdentityDownstreamPaneLeft,
@@ -30,7 +30,6 @@ import {
   Button,
   Dropdown,
   Section,
-  Slider,
   Stack,
 } from 'tgui-core/components';
 import { classes } from 'tgui-core/react';
@@ -436,7 +435,8 @@ const SubtabIdentityCardVoice = () => {
     return <LoadingScreen label="Loading Voice Data..." />;
   }
 
-  const { MIN_VOICE_PITCH, MAX_VOICE_PITCH, voicepacks } = constantData;
+  const { MIN_VOICE_PITCH, MAX_VOICE_PITCH, voice_types, voicepacks } =
+    constantData;
 
   return (
     <Section
@@ -452,74 +452,48 @@ const SubtabIdentityCardVoice = () => {
         </LabeledListLikeTooltip>
       }
     >
-      <LabeledGridList>
-        <LabeledGridList.Item label="Type" verticalAlign="middle">
-          <Stack fill>
-            <Stack.Item grow>
-              <Button
-                fluid
-                icon={VOICETYPE_TO_ICON[voice_type]}
-                onClick={() => act('voicetype')}
-              >
-                {voice_type}
-              </Button>
-            </Stack.Item>
-            <Stack.Item>
-              <ColorButton
-                backgroundColor={voice_color}
-                tooltip={`Voice Color: ${ensureColorHash(voice_color)}`}
-                onClick={() => act('voice_color')}
-              />
-            </Stack.Item>
-          </Stack>
-        </LabeledGridList.Item>
-        <LabeledGridList.Item label="Pack">
-          <Stack>
-            <Stack.Item grow fontSize={1.2}>
-              <Dropdown
-                fluid
-                options={voicepacks}
-                selected={voice_pack}
-                onSelected={(vp) =>
-                  act('set_voicepack', {
-                    voicepack: vp,
-                  })
-                }
-              />
-            </Stack.Item>
-            <Stack.Item>
-              <Button
-                inline
-                icon="volume-up"
-                tooltip="Preview Voice"
-                onClick={() => act('voicepack_preview')}
-              />
-            </Stack.Item>
-          </Stack>
-        </LabeledGridList.Item>
-        <LabeledGridList.Item label="Pitch">
-          <Stack>
-            <Stack.Item grow>
-              <Slider
-                minValue={MIN_VOICE_PITCH}
-                maxValue={MAX_VOICE_PITCH}
-                value={voice_pitch}
-                format={(v) => v.toFixed(1)}
-                step={0.1}
-                onChange={(e, pitch) => act('set_voice_pitch', { pitch })}
-              />
-            </Stack.Item>
-            <Stack.Item>
-              <Button
-                inline
-                icon="face-laugh"
-                tooltip="Preview Emote"
-                onClick={() => act('voicepack_preview_emote')}
-              />
-            </Stack.Item>
-          </Stack>
-        </LabeledGridList.Item>
-      </LabeledGridList>
+      <PrefRow.Dropdown
+        label="Type"
+        options={voice_types}
+        selected={voice_type}
+        onSelected={(value) => act('voicetype', { value })}
+        extra={
+          <ColorButton
+            backgroundColor={voice_color}
+            tooltip={`Voice Color: ${ensureColorHash(voice_color)}`}
+            onClick={() => act('voice_color')}
+          />
+        }
+      />
+      <PrefRow.Dropdown
+        label="Pack"
+        options={voicepacks}
+        selected={voice_pack}
+        onSelected={(voicepack) => act('set_voicepack', { voicepack })}
+        extra={
+          <Button
+            icon="volume-up"
+            tooltip="Preview Voice"
+            onClick={() => act('voicepack_preview')}
+          />
+        }
+      />
+      <PrefRow.Slider
+        label="Pitch"
+        minValue={MIN_VOICE_PITCH}
+        maxValue={MAX_VOICE_PITCH}
+        value={voice_pitch}
+        format={(v) => v.toFixed(1)}
+        step={0.1}
+        onChange={(e, pitch) => act('set_voice_pitch', { pitch })}
+        extra={
+          <Button
+            icon="face-laugh"
+            tooltip="Preview Emote"
+            onClick={() => act('voicepack_preview_emote')}
+          />
+        }
+      />
     </Section>
   );
 };
@@ -553,84 +527,60 @@ const SubtabIdentityCardBark = () => {
         </LabeledListLikeTooltip>
       }
     >
-      <LabeledGridList>
-        <LabeledGridList.Item label="Type">
-          <Stack>
-            <Stack.Item grow fontSize={1.2}>
-              {constantData ? (
-                <Dropdown
-                  fluid
-                  options={[...constantData.barksounds].sort()}
-                  selected={bark_name}
-                  onSelected={(bs) =>
-                    act('set_barksound', {
-                      barksound: bs,
-                    })
-                  }
-                />
-              ) : (
-                'Loading Bark Sounds...'
-              )}
-            </Stack.Item>
-            <Stack.Item>
-              <Button
-                onClick={() => act('barkpreview')}
-                icon="volume-down"
-                inline
-                tooltip="Preview Bark (Single)"
-              />
-            </Stack.Item>
-          </Stack>
-        </LabeledGridList.Item>
-        <LabeledGridList.Item
-          label="Speed"
-          tooltip="Higher is slower, lower is faster."
-        >
-          <Stack>
-            <Stack.Item grow>
-              <Slider
-                minValue={min_bark_speed}
-                maxValue={max_bark_speed}
-                value={bark_speed}
-                format={(v) => v.toFixed(1)}
-                step={0.1}
-                onChange={(e, speed) => act('set_bark_speed', { speed })}
-              />
-            </Stack.Item>
-            <Stack.Item>
-              <Button
-                inline
-                icon="volume-up"
-                tooltip="Preview Bark (Long)"
-                onClick={() => act('barkpreview_long')}
-              />
-            </Stack.Item>
-          </Stack>
-        </LabeledGridList.Item>
-        <LabeledGridList.Item label="Pitch" tooltip="Lower is deeper.">
-          <Slider
-            minValue={min_bark_pitch}
-            maxValue={max_bark_pitch}
-            value={bark_pitch}
-            format={(v) => v.toFixed(1)}
-            step={0.1}
-            onChange={(e, pitch) => act('set_bark_pitch', { pitch })}
+      {constantData ? (
+        <PrefRow.Dropdown
+          label="Type"
+          options={[...constantData.barksounds].sort()}
+          selected={bark_name}
+          onSelected={(barksound) => act('set_barksound', { barksound })}
+          extra={
+            <Button
+              icon="volume-down"
+              tooltip="Preview Bark (Single)"
+              onClick={() => act('barkpreview')}
+            />
+          }
+        />
+      ) : (
+        <PrefRow label="Type">Loading Bark Sounds...</PrefRow>
+      )}
+      <PrefRow.Slider
+        label="Speed"
+        tooltip="Higher is slower, lower is faster."
+        minValue={min_bark_speed}
+        maxValue={max_bark_speed}
+        value={bark_speed}
+        format={(v) => v.toFixed(1)}
+        step={0.1}
+        onChange={(e, speed) => act('set_bark_speed', { speed })}
+        extra={
+          <Button
+            icon="volume-up"
+            tooltip="Preview Bark (Long)"
+            onClick={() => act('barkpreview_long')}
           />
-        </LabeledGridList.Item>
-        <LabeledGridList.Item
-          label="Vary"
-          tooltip="Lower varies the bark frequency by a smaller amount."
-        >
-          <Slider
-            minValue={min_bark_variance}
-            maxValue={max_bark_variance}
-            value={bark_variance}
-            format={(v) => v.toFixed(1)}
-            step={0.1}
-            onChange={(e, variance) => act('set_bark_variance', { variance })}
-          />
-        </LabeledGridList.Item>
-      </LabeledGridList>
+        }
+      />
+      <PrefRow.Slider
+        label="Pitch"
+        tooltip="Lower is deeper."
+        minValue={min_bark_pitch}
+        maxValue={max_bark_pitch}
+        value={bark_pitch}
+        format={(v) => v.toFixed(1)}
+        step={0.1}
+        onChange={(e, pitch) => act('set_bark_pitch', { pitch })}
+      />
+      <PrefRow.Slider
+        label="Vary"
+        tooltip="Lower varies the bark frequency by a smaller amount."
+        minValue={min_bark_variance}
+        maxValue={max_bark_variance}
+        value={bark_variance}
+        format={(v) => v.toFixed(1)}
+        step={0.1}
+        onChange={(e, variance) => act('set_bark_variance', { variance })}
+      />
     </Section>
   );
 };
@@ -652,23 +602,16 @@ const SubtabIdentityCardToggles = () => {
         </LabeledListLikeTooltip>
       }
     >
-      <LabeledGridList>
-        {char_toggles.map((toggle) => (
-          <LabeledGridList.Item
-            key={toggle.flag}
-            label={toggle.name}
-            tooltip={toggle.desc}
-          >
-            <Button.Checkbox
-              fluid
-              checked={!!toggle.enabled}
-              onClick={() => act('char_toggle', { flag: toggle.flag })}
-            >
-              {toggle.enabled ? toggle.on : toggle.off}
-            </Button.Checkbox>
-          </LabeledGridList.Item>
-        ))}
-      </LabeledGridList>
+      {char_toggles.map((toggle) => (
+        <PrefRow.Choice
+          key={toggle.flag}
+          label={toggle.name}
+          tooltip={toggle.desc}
+          options={[toggle.off, toggle.on]}
+          selected={toggle.enabled ? toggle.on : toggle.off}
+          onSelected={() => act('char_toggle', { flag: toggle.flag })}
+        />
+      ))}
     </Section>
   );
 };

@@ -6,9 +6,9 @@ import { Box } from 'tgui-core/components';
 import { NavButton } from './NavButton';
 
 const TABS = [
-  { name: 'Character', tab: TAB_CHARACTER },
-  { name: 'Settings', tab: TAB_GAMESETTINGS },
-  { name: 'Keybinds', tab: TAB_KEYBIND },
+  { name: 'Character', tab: TAB_CHARACTER, width: '4.9em' },
+  { name: 'Settings', tab: TAB_GAMESETTINGS, width: '4.1em' },
+  { name: 'Keybinds', tab: TAB_KEYBIND, width: '4.6em' },
 ];
 
 export const Header = () => {
@@ -17,11 +17,12 @@ export const Header = () => {
 
   return (
     <Box className="PreferencesMenu__Header">
-      {TABS.map(({ name, tab }) => (
+      {TABS.map(({ name, tab, width }) => (
         <NavButton
           key={tab}
           selected={current_tab === tab}
           variant="tab"
+          width={width}
           onClick={() => act('change_tab', { tab })}
         >
           {name}

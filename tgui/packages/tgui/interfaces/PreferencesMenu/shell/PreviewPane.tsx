@@ -1,10 +1,11 @@
-import { HeadshotButton } from 'pm/components';
+import { HeadshotButton, PrefRow } from 'pm/components';
 import { useConstantPrefs } from 'pm/constant_data';
 import { usePopupId } from 'pm/popups';
 import type { AllPagesData } from 'pm/tabs/CharacterCreator/data';
 import { useEffect } from 'react';
 import { useBackendStrict } from 'tgui/backend';
 import { Box, Button, ByondUi, Dropdown, Stack } from 'tgui-core/components';
+import { decodeHtmlEntities } from 'tgui-core/string';
 
 const PREVIEW_SIZE = '216px';
 
@@ -110,38 +111,26 @@ export const PreviewPane = () => {
           </Button>
         </Stack.Item>
         <Stack.Item>
-          <Stack>
-            <Stack.Item>
-              <HeadshotButton
-                action="headshot"
-                link={headshot_link}
-                subtitle="Headshot"
-                tooltip="Optional headshot image that will be shown to other players in the examine panel and chat."
-              />
-            </Stack.Item>
-            <Stack.Item grow minWidth={0}>
-              <Box color="label">Artist</Box>
-              <Button
-                ellipsis
-                fluid
-                tooltip="Artist credit for your headshot; generally, a name or username."
-                onClick={() => act('headshot_artist_credit')}
-              >
-                {headshot_artist_credit || 'None'}
-              </Button>
-              <Box color="label" mt={0.5}>
-                Artist link
-              </Box>
-              <Button
-                ellipsis
-                fluid
-                tooltip="Artist link for your headshot: website, portfolio, donation page, etc."
-                onClick={() => act('headshot_artist_link')}
-              >
-                {headshot_artist_link || 'None'}
-              </Button>
-            </Stack.Item>
-          </Stack>
+          <HeadshotButton
+            action="headshot"
+            link={headshot_link}
+            subtitle="Headshot"
+            tooltip="Optional headshot image that will be shown to other players in the examine panel and chat."
+          />
+        </Stack.Item>
+        <Stack.Item>
+          <PrefRow.Field
+            label="Artist"
+            tooltip="Artist credit for your headshot; generally, a name or username."
+            value={decodeHtmlEntities(headshot_artist_credit || '')}
+            onCommit={(value) => act('headshot_artist_credit', { value })}
+          />
+          <PrefRow.Field
+            label="Artist link"
+            tooltip="Artist link for your headshot: website, portfolio, donation page, etc."
+            value={headshot_artist_link}
+            onCommit={(value) => act('headshot_artist_link', { value })}
+          />
         </Stack.Item>
       </Stack>
     </Box>

@@ -18,7 +18,6 @@ import { KeyBinds } from './tabs/KeyBinds';
 
 export const PreferencesMenu = () => {
   const [, setConstantData] = useConstantPrefs();
-  const { config } = useBackendStrict();
 
   let popup: ReactNode = null;
   try {
@@ -27,12 +26,6 @@ export const PreferencesMenu = () => {
   } catch (e: any) {
     popup = <PopupRouteError e={e} />;
   }
-
-  // deny trey liam lol
-  const theme =
-    config.window?.theme === 'trey_liam'
-      ? 'azure_ascendant'
-      : config.window.theme;
 
   useEffect(() => {
     fetchRetry(resolveAsset('preferences.json'))
@@ -57,7 +50,7 @@ export const PreferencesMenu = () => {
 
   return (
     // TODO: use 900 when display allows
-    <Window theme={theme} width={1000} height={initialHeight}>
+    <Window theme="parchment" width={1000} height={initialHeight}>
       {/* used for some default changing */}
       <Window.Content className="PreferencesMenu">
         {popup}

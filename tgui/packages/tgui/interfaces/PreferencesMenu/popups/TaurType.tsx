@@ -44,7 +44,7 @@ export const PopupTaurTypeInner = (props: { constantData: ConstantData }) => {
   const { taur_type, available } = data;
 
   return (
-    <Stack fill vertical m={2}>
+    <Stack vertical m={2}>
       <Stack.Item>
         {/* this is weird because we want to make it look like the other
         popups */}

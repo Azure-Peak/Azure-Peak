@@ -12,12 +12,20 @@ export const Footer = () => {
   return (
     <Box className="PreferencesMenu__Footer">
       {hide_pq ? null : (
-        <NavButton variant="link" onClick={() => act('playerquality')}>
+        <NavButton
+          variant="link"
+          width="8em"
+          onClick={() => act('playerquality')}
+        >
           {/* biome-ignore lint/security/noDangerouslySetInnerHtml: text from code */}
           PQ <span dangerouslySetInnerHTML={{ __html: pq }} />
         </NavButton>
       )}
-      <NavButton variant="link" onClick={() => act('triumphs')}>
+      <NavButton
+        variant="link"
+        width="7.8em"
+        onClick={() => act('triumphs')}
+      >
         Triumphs <b>{triumphs}</b>
       </NavButton>
       <NavButton variant="link" onClick={() => act('agevet')}>
@@ -30,19 +38,39 @@ export const Footer = () => {
         </Box>
       </NavButton>
       <Box className="PreferencesMenu__Spacer" />
-      <NavButton variant="link" onClick={() => setPopupId('LorePrimer')}>
+      <NavButton
+        variant="link"
+        width="5.9em"
+        onClick={() => setPopupId('LorePrimer')}
+      >
         Lore Primer
       </NavButton>
-      <NavButton variant="link" onClick={() => act('changelog')}>
+      <NavButton
+        variant="link"
+        width="5.3em"
+        onClick={() => act('changelog')}
+      >
         Changelog
       </NavButton>
-      <NavButton variant="link" onClick={() => setPopupId('VerboseLogs')}>
+      <NavButton
+        variant="link"
+        width="6.3em"
+        onClick={() => setPopupId('VerboseLogs')}
+      >
         Creator Logs
       </NavButton>
-      <NavButton variant="link" onClick={() => act('export_save')}>
+      <NavButton
+        variant="link"
+        width="6em"
+        onClick={() => act('export_save')}
+      >
         Export Save
       </NavButton>
-      <NavButton variant="link" onClick={() => act('parchment_skin')}>
+      <NavButton
+        variant="link"
+        width="9em"
+        onClick={() => act('parchment_skin')}
+      >
         Skin <b>{parchment_skin}</b>
       </NavButton>
     </Box>

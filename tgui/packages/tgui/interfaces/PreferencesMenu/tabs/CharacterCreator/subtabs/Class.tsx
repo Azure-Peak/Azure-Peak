@@ -188,61 +188,48 @@ const ExplainerKey = () => {
   );
 };
 
+const DepartmentName = (props: { color: string; children: string }) => (
+  <Box
+    inline
+    style={{ color: `color-mix(in srgb, ${props.color} 55%, var(--p-ink))` }}
+  >
+    {props.children}
+  </Box>
+);
+
 const DEPARTMENT_ENUM_TO_NAME = {
   [DepartmentEnum.NOBLEMEN]: (
-    <Box inline textColor="#af3eb9">
-      Nobles
-    </Box>
+    <DepartmentName color="#af3eb9">Nobles</DepartmentName>
   ),
   [DepartmentEnum.COURTIERS]: (
-    <Box inline textColor="#7c0072">
-      Courtiers
-    </Box>
+    <DepartmentName color="#7c0072">Courtiers</DepartmentName>
   ),
   [DepartmentEnum.RETINUE]: (
-    <Box inline textColor="#0cb3e6">
-      Retinue
-    </Box>
+    <DepartmentName color="#0cb3e6">Retinue</DepartmentName>
   ),
   [DepartmentEnum.GARRISON]: (
-    <Box inline textColor="#123fd3">
-      Garrison
-    </Box>
+    <DepartmentName color="#123fd3">Garrison</DepartmentName>
   ),
   [DepartmentEnum.CHURCHMEN]: (
-    <Box inline textColor="#d1ce00">
-      Church
-    </Box>
+    <DepartmentName color="#d1ce00">Church</DepartmentName>
   ),
   [DepartmentEnum.BURGHERS]: (
-    <Box inline textColor="#c88544">
-      Burghers
-    </Box>
+    <DepartmentName color="#c88544">Burghers</DepartmentName>
   ),
   [DepartmentEnum.INQUISITION]: (
-    <Box inline textColor="#cecece">
-      Inquisition
-    </Box>
+    <DepartmentName color="#cecece">Inquisition</DepartmentName>
   ),
   [DepartmentEnum.PEASANTS]: (
-    <Box inline textColor="#5e4017">
-      Peasants
-    </Box>
+    <DepartmentName color="#5e4017">Peasants</DepartmentName>
   ),
   [DepartmentEnum.SIDEFOLK]: (
-    <Box inline textColor="#525252">
-      Sidefolk
-    </Box>
+    <DepartmentName color="#525252">Sidefolk</DepartmentName>
   ),
   [DepartmentEnum.WANDERERS]: (
-    <Box inline textColor="rgb(0, 119, 0)">
-      Wanderers
-    </Box>
+    <DepartmentName color="rgb(0, 119, 0)">Wanderers</DepartmentName>
   ),
   [DepartmentEnum.ANTAGONIST]: (
-    <Box inline textColor="rgb(207, 6, 6)">
-      Antags
-    </Box>
+    <DepartmentName color="rgb(207, 6, 6)">Antags</DepartmentName>
   ),
   [DepartmentEnum.NONE]: <Box inline>Other</Box>,
 };

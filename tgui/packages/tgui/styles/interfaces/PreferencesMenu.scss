@@ -18,9 +18,20 @@
   }
 
   .Button {
-    background-color: var(#{$color}) !important;
-    border-color: var(#{$color}-light) !important;
+    background-color: var(#{$color}-fill, var(#{$color})) !important;
+    border-color: var(#{$color}-fill-border, var(#{$color}-light)) !important;
     outline-color: var(#{$color}-dark) !important;
+  }
+}
+
+@mixin cs-skin-colors($colors) {
+  @each $name, $value in $colors {
+    --color-#{$name}: #{$value};
+    --color-#{$name}-light: #{$value};
+    --color-#{$name}-dark: color-mix(in srgb, #{$value} 35%, transparent);
+    --color-#{$name}-fill: color-mix(in srgb, #{$value} 16%, transparent);
+    --color-#{$name}-fill-hover: color-mix(in srgb, #{$value} 32%, transparent);
+    --color-#{$name}-fill-border: color-mix(in srgb, #{$value} 55%, transparent);
   }
 }
 
@@ -90,6 +101,7 @@
     border-bottom: 1px solid var(--color-border);
 
     .Button {
+      min-width: 5.3em;
       margin: 0;
     }
   }
@@ -120,9 +132,18 @@
     flex: 1;
     min-width: 0;
     height: 100%;
+
+    .Button--fluid {
+      overflow: hidden;
+    }
+  }
+
+  .Section__titleText {
+    line-height: 1.25;
   }
 
   &__PreviewPane {
+    --pm-row-label: 76px;
     flex: 0 0 216px;
     overflow: hidden auto;
   }
@@ -132,9 +153,13 @@
     flex: 0 0 124px;
     flex-direction: column;
     gap: 2px;
-    overflow-y: auto;
+    overflow: hidden auto;
     padding-right: 10px;
     border-right: 1px solid var(--color-border);
+
+    .PreferencesMenu__Nav--link {
+      font-size: 12px;
+    }
 
     &__Name {
       font-size: 18px;
@@ -233,6 +258,10 @@
     }
   }
 
+  &__Popup .Tab--selected {
+    color: var(--pm-nav-selected-text) !important;
+  }
+
   .PreferencesMenu__Popup__Close {
     border: none !important;
     border-radius: 0;
@@ -273,29 +302,35 @@
     --color-faith-used: var(--color-faith);
     --color-faith-used-light: var(--color-faith-light);
     --color-faith-used-dark: var(--color-faith-dark);
+    --color-faith-used-fill: var(--color-faith-fill, var(--color-faith-dark));
+    --color-faith-used-fill-hover: var(--color-faith-fill-hover, var(--color-faith));
 
     &.Ascendents {
       --color-faith-used: var(--color-faith-ascendent);
       --color-faith-used-light: var(--color-faith-ascendent-light);
       --color-faith-used-dark: var(--color-faith-ascendent-dark);
+      --color-faith-used-fill: var(--color-faith-ascendent-fill, var(--color-faith-ascendent-dark));
+      --color-faith-used-fill-hover: var(--color-faith-ascendent-fill-hover, var(--color-faith-ascendent));
     }
 
     &.Genesism {
       --color-faith-used: var(--color-faith-geneism);
       --color-faith-used-light: var(--color-faith-geneism-light);
       --color-faith-used-dark: var(--color-faith-geneism-dark);
+      --color-faith-used-fill: var(--color-faith-geneism-fill, var(--color-faith-geneism-dark));
+      --color-faith-used-fill-hover: var(--color-faith-geneism-fill-hover, var(--color-faith-geneism));
     }
 
     // Actual Styles
     color: var(--color-faith-used-light) !important;
 
     & > .Button {
-      background-color: var(--color-faith-used-dark) !important;
-      border-color: var(--color-faith-used-dark) !important;
+      background-color: var(--color-faith-used-fill) !important;
+      border-color: var(--color-faith-used-fill-hover) !important;
 
       &:hover {
-        background-color: var(--color-faith-used) !important;
-        border-color: var(--color-faith-used) !important;
+        background-color: var(--color-faith-used-fill-hover) !important;
+        border-color: var(--color-faith-used-fill-hover) !important;
       }
     }
 
@@ -489,6 +524,110 @@
     }
   }
 
+  &__Row {
+    display: grid;
+    grid-template-columns: var(--pm-row-label) minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 8px;
+    min-height: 24px;
+
+    &__Label {
+      color: var(--color-label);
+      line-height: 1.3;
+    }
+
+    &__Value {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      column-gap: 10px;
+      min-width: 0;
+
+      &:last-child {
+        grid-column: 2 / -1;
+      }
+
+      .Dropdown {
+        margin: 0;
+        min-width: 0;
+      }
+
+      .Dropdown__control {
+        height: 20px;
+        line-height: 18px;
+        font-size: inherit;
+      }
+
+      .Dropdown__selected-text {
+        padding: 0 6px;
+      }
+
+      .Slider {
+        min-height: 18px;
+        line-height: 16px;
+      }
+
+      .Input {
+        height: 20px;
+        font: inherit;
+      }
+    }
+
+    &__Extra {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+
+      .Button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 22px;
+        height: 20px !important;
+        margin: 0;
+        padding: 0;
+      }
+    }
+
+    &__Button {
+      max-width: 100%;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-bottom: 1px solid transparent;
+      background: none;
+      color: var(--color-text);
+      font: inherit;
+      line-height: 1.3;
+      text-align: left;
+      cursor: var(--cursor-pointer);
+
+      &:hover {
+        border-bottom-color: currentColor;
+      }
+    }
+
+    &__Choice {
+      color: var(--color-label);
+
+      &--selected {
+        border-bottom-color: var(--section-title-color);
+        color: var(--pm-strong);
+      }
+    }
+
+    &__Field {
+      overflow: hidden;
+      border-bottom: 1px dotted var(--pm-hint-underline);
+      text-overflow: ellipsis;
+      white-space: nowrap;
+
+      &--empty {
+        color: var(--color-label);
+      }
+    }
+  }
+
   // for LabeledGridList, remove when tgui fixes LabeledList
   &__LabeledGridList {
     display: grid;
@@ -540,6 +679,7 @@
 }
 
 :root {
+  --pm-row-label: 92px;
   --pm-tab: #ccc;
   --pm-nav-selected: var(--button-background-selected);
   --pm-nav-selected-text: var(--color-white);
@@ -572,6 +712,16 @@
   --pm-class-locked: var(--p-ink-soft);
   --pm-class-banned: var(--p-seal-red);
   --pm-class-full: var(--p-ink-faint);
+
+  @include cs-skin-colors(
+    (
+      'virtue': var(--p-seal-amber),
+      'vice': var(--p-seal-red),
+      'faith': var(--p-seal-amber),
+      'faith-ascendent': var(--p-seal-red),
+      'faith-geneism': var(--p-ink-soft),
+    )
+  );
 }
 
 // These define the cs-colors for each theme supported, add new entries with new
