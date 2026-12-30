@@ -1,4 +1,5 @@
 /mob/living/carbon/human/species/human/northern/ruma_gunin
+	MAP_LABEL("RUMA - GUNIN")
 	npc_tactics = NPC_TACTICS_ELITE
 	ai_controller = /datum/ai_controller/human_npc
 	faction = list(FACTION_DUNDEAD)
@@ -13,6 +14,7 @@
 	def_intent_change(INTENT_PARRY)
 
 /mob/living/carbon/human/species/human/northern/ruma_sasu
+	MAP_LABEL("RUMA - SASU")
 	npc_tactics = NPC_TACTICS_ELITE
 	ai_controller = /datum/ai_controller/human_npc/archer
 	faction = list(FACTION_DUNDEAD)

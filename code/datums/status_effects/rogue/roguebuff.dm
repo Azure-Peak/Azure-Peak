@@ -637,7 +637,7 @@
 	H.color = "#ffda95"
 
 	if(owner.blood_volume < BLOOD_VOLUME_NORMAL)
-		owner.blood_volume = min(owner.blood_volume + (BLOOD_VOLUME_NORMAL * 0.02), BLOOD_VOLUME_NORMAL)
+		owner.blood_volume = min(owner.blood_volume + (BLOOD_VOLUME_NORMAL * 0.01), BLOOD_VOLUME_NORMAL)
 
 	// Rewind the most damaged limb.
 	if(ishuman(owner))
@@ -652,12 +652,7 @@
 		if(most_damaged)
 			var/total_damage = most_damaged.brute_dam + most_damaged.burn_dam
 			if(total_damage > 0)
-				var/brute_heal = healing_on_tick
-				var/burn_heal = healing_on_tick
-				// Additional 8% rewind of current limb damage.
-				brute_heal += most_damaged.brute_dam * 0.08
-				burn_heal += most_damaged.burn_dam * 0.08
-				most_damaged.heal_damage(brute_heal, burn_heal)
+				most_damaged.heal_damage(healing_on_tick, healing_on_tick)
 				HM.update_damage_overlays()
 
 	var/list/wCount = owner.get_wounds()
@@ -671,9 +666,6 @@
 
 	owner.adjustOrganLoss(ORGAN_SLOT_BRAIN, -healing_on_tick)
 	owner.adjustCloneLoss(-healing_on_tick, 0)
-
-	owner.stamina_add(-6)
-	owner.energy_add(9)
 
 #undef REWIND_AURA
 
@@ -1595,6 +1587,10 @@
 /datum/status_effect/buff/clash/proc/process_bite(mob/living/carbon/human/parent, mob/living/user)
 	if(!ishuman(user))
 		return
+	if(isanimal(owner))
+		var/mob/living/simple_animal/beast = owner
+		beast.guard_riposte(user)
+		return COMPONENT_HAND_NO_ATTACK
 	var/obj/item/I = parent.get_active_held_item()
 	parent.process_clash(user, I, null, is_bite = TRUE)
 	return COMPONENT_HAND_NO_ATTACK
@@ -1614,10 +1610,13 @@
 			IU = user.used_intent.masteritem
 		HM.process_clash(user, IM, IU)
 		return COMPONENT_NO_ATTACK
+	if(isanimal(target) && target.has_status_effect(/datum/status_effect/buff/clash))
+		var/mob/living/simple_animal/beast = target
+		beast.guard_riposte(user, user.used_intent.masteritem)
+		return COMPONENT_NO_ATTACK
 	if(bad_guard)
-		if(ishuman(user))
-			var/mob/living/carbon/human/H = user
-			H.bad_guard(span_suicide("I tried to strike while focused on defense whole! It drains me!"), cheesy = TRUE)
+		if(isliving(user))
+			U.bad_guard(span_suicide("I tried to strike while focused on defense whole! It drains me!"), cheesy = TRUE)
 
 //Mostly here so the child (limbguard) can have special behaviour.
 // Deflectable magic projectiles are handled earlier via guard_deflect_projectile() in bullet_act,
@@ -1642,34 +1641,25 @@
 
 //Our guard was disrupted by normal means.
 /datum/status_effect/buff/clash/proc/guard_disrupted()
-	if(ishuman(owner))
-		var/mob/living/carbon/human/H = owner
-		H.bad_guard("My focus was disrupted!")
+	owner.bad_guard("My focus was disrupted!")
 
 //We tried to cheese it. Generally reserved for egregious things, like attacking / casting while its active.
 /datum/status_effect/buff/clash/proc/guard_disrupted_cheesy()
-	if(ishuman(owner))
-		var/mob/living/carbon/human/H = owner
-		H.bad_guard("My focus was <b>heavily</b> disrupted!")
+	owner.bad_guard("My focus was <b>heavily</b> disrupted!")
 
 /datum/status_effect/buff/clash/on_apply()
 	. = ..()
-	if(!ishuman(owner))
-		return
 	dur = world.time
-	var/mob/living/carbon/human/H = owner
 	if(sfx_on_apply)
-		playsound(H, sfx_on_apply, 100, TRUE)
+		playsound(owner, sfx_on_apply, 100, TRUE)
 
 /datum/status_effect/buff/clash/tick()
 	if(!(owner.mobility_flags & MOBILITY_STAND))
-		var/mob/living/carbon/human/H = owner
-		H.bad_guard()
+		owner.bad_guard()
 		return
 	if(!owner.get_active_held_item())
-		if(!ishuman(owner) || owner.get_skill_level(/datum/skill/combat/unarmed) < 3)
-			var/mob/living/carbon/human/H = owner
-			H.bad_guard(span_warning("I'm not skilled enough in the art of unarmed combat to maintain my guard without a weapon!"))
+		if(!owner.can_guard_unarmed())
+			owner.bad_guard(span_warning("I'm not skilled enough in the art of unarmed combat to maintain my guard without a weapon!"))
 
 /datum/status_effect/buff/clash/on_remove()
 	. = ..()

@@ -152,6 +152,15 @@
 /datum/action/cooldown/spell/gnoll/proc/sniff_toward(mob/living/target, here_message)
 	var/turf/user_turf = get_turf(owner)
 	var/turf/target_turf = get_turf(target)
+	var/datum/dungeon/target_ruin = SSdungeons.get_portaled_dungeon(target)
+	var/datum/dungeon/own_ruin = SSdungeons.get_portaled_dungeon(owner)
+	if(target_ruin != own_ruin)
+		if(own_ruin)
+			to_chat(owner, span_notice("The scent of [target.real_name] leads out of this ruin."))
+			return
+		target_turf = get_turf(target_ruin.portal)
+		here_message = "The portal is right here."
+		to_chat(owner, span_notice("[target.real_name] is inside a ruin. The scent leads to its portal."))
 	var/area/target_area = get_area(target_turf)
 	if(target_area)
 		if(target_area.area_sniff_message)
@@ -163,8 +172,8 @@
 		to_chat(owner, span_notice("The scent of [target.real_name] drifts from [user_turf.z > target_turf.z ? "below" : "above"] you."))
 		return
 
-	var/dist = get_dist(owner, target)
-	var/dir_text = dir2text(get_dir(owner, target))
+	var/dist = get_dist(user_turf, target_turf)
+	var/dir_text = dir2text(get_dir(user_turf, target_turf))
 	if(dist <= 1)
 		to_chat(owner, span_boldnotice(here_message))
 	else if(dist < 10)

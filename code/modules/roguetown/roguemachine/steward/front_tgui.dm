@@ -35,6 +35,9 @@
 	data["sequestration"] = host.sequestration_state()
 	data["banditry_projection"] = SSeconomy.preview_banditry_drain()
 	data["blockades"] = blockade_rows()
+	data["encampments"] = SSdungeons.build_encampment_rows()
+	if(user.job in GLOB.keep_vault_viewer_roles)
+		data["vault"] = vault_state()
 
 	var/list/events = list()
 	for(var/datum/economic_event/E as anything in GLOB.active_economic_events)
@@ -63,6 +66,26 @@
 		"outstanding" = SStreasury.atc_loan_arrears_consumed ? SStreasury.treasury_debt : 0,
 	)
 	return data
+
+GLOBAL_LIST_INIT(keep_vault_viewer_roles, list(
+	"Steward",
+	"Clerk",
+	"Grand Duke",
+	"Hand",
+))
+
+/datum/steward_front_panel/proc/vault_state()
+	if(!SStreasury.find_jawbank_for_fund_id("crown"))
+		return null
+	var/list/artifact_names = list()
+	for(var/obj/artifact as anything in get_vault_artifacts("crown"))
+		artifact_names += artifact.name
+	return list(
+		"artifacts" = artifact_names,
+		"income" = get_vault_artifact_income("crown"),
+		"interval" = DisplayTimeText(TREASURY_TICK_AMOUNT),
+		"threat_pct" = SSregionthreat.get_threat_growth_pct(),
+	)
 
 /datum/steward_front_panel/proc/blockade_rows()
 	var/list/by_route = list()

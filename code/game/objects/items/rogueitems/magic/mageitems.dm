@@ -338,12 +338,7 @@
 	var/mob/living/user = usr
 	var/obj/item/natural/stone/sending/item1 = new /obj/item/natural/stone/sending
 	var/obj/item/natural/stone/sending/item2 = new /obj/item/natural/stone/sending
-	item1.paired_with = item2
-	item2.paired_with = item1
-	item1.icon_state = "whet"
-	item2.icon_state = "whet"
-	item1.color = "#d8aeff"
-	item2.color = "#d8aeff"
+	item1.pair_with(item2)
 	user.put_in_hands(item1, FALSE)
 	user.put_in_hands(item2, FALSE)
 	qdel(src)
@@ -354,10 +349,33 @@
 	var/obj/item/natural/stone/sending/paired_with
 	obj_flags = UNIQUE_RENAME
 
+/obj/item/natural/stone/sending/Destroy()
+	if(paired_with)
+		paired_with.paired_with = null
+		paired_with = null
+	return ..()
+
+/obj/item/natural/stone/sending/proc/pair_with(obj/item/natural/stone/sending/other)
+	paired_with = other
+	other.paired_with = src
+	icon_state = "whet"
+	other.icon_state = "whet"
+	color = "#d8aeff"
+	other.color = "#d8aeff"
+
 /obj/item/natural/stone/sending/attack_self(mob/user)
-	var/input_text = input(user, "Enter your message:", "Message")
-	if(input_text)
-		paired_with.say(input_text)
+	speak_through_stone(user, src, paired_with)
+
+/proc/speak_through_stone(mob/living/user, obj/item/stone, obj/item/paired_stone)
+	var/message = stripped_input(user, "Enter your message:", "Message")
+	if(!message || QDELETED(stone) || stone.loc != user || user.stat)
+		return
+	if(!user.can_speak_vocal(message))
+		to_chat(user, span_warning("I can't speak!"))
+		return
+	user.say(message, sanitize = FALSE)
+	if(!QDELETED(paired_stone))
+		paired_stone.say(message)
 
 /obj/item/clothing/neck/roguetown/collar/leather/nomagic
 	name = "mana-binding collar"

@@ -31,6 +31,7 @@
 	var/infinite = FALSE
 	/// If this needle can be used to repair items
 	var/can_repair = TRUE
+	var/repair_multiplier = 1
 	grid_width = 32
 	grid_height = 32
 	//dropshrink = 0.75
@@ -200,7 +201,7 @@
 					I.repair_coverage()
 				if(XP_ON_SUCCESS > 0)
 					user.mind.add_sleep_experience(/datum/skill/craft/sewing, user.STAINT * XP_ON_SUCCESS)
-				I.obj_integrity = min(I.obj_integrity + BASE_SEW_REPAIR + skill * SEW_REPAIR_PER_LEVEL, I.max_integrity)
+				I.obj_integrity = min(I.obj_integrity + (BASE_SEW_REPAIR + skill * SEW_REPAIR_PER_LEVEL) * repair_multiplier, I.max_integrity)
 				if(I.obj_broken && istype(I, /obj/item) && I.obj_integrity >= I.max_integrity)
 					var/obj/item/cloth = I
 					cloth.obj_fix()

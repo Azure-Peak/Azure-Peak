@@ -354,6 +354,9 @@
 	controller.set_blackboard_key(BB_NPC_INPUT_FREE_AT, free_at)
 	pawn.next_click = max(pawn.next_click, free_at)
 
+/proc/npc_click_locked(mob/living/pawn)
+	return !!pawn.has_status_effect(/datum/status_effect/debuff/clickcd)
+
 /proc/npc_attack_intents(mob/living/pawn)
 	. = list()
 	for(var/datum/intent/intent as anything in pawn.possible_a_intents)

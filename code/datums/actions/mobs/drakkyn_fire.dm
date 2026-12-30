@@ -23,7 +23,6 @@
 	spell_impact_intensity = SPELL_IMPACT_NONE
 	charge_slowdown = CHARGING_SLOWDOWN_NONE
 	blocked_by_antimagic = FALSE
-	spare_allies = TRUE
 	require_target_in_pattern = TRUE
 	freeze_cast = FALSE
 	track_target = TRUE

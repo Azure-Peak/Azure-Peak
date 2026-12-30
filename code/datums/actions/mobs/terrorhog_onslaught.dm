@@ -165,8 +165,7 @@
 				L.adjustBruteLoss(50)
 				playsound(L, 'sound/combat/crit.ogg', 75, TRUE)
 			else
-				L.visible_message("<span class='warning'>The shockwave from [src]'s impact knocks [L] off their feet!</span>")
-				L.Knockdown(3 SECONDS)
+				L.visible_message("<span class='warning'>The shockwave from [src]'s impact slams into [L]!</span>")
 				L.apply_status_effect(/datum/status_effect/debuff/dazed)
 				L.adjustBruteLoss(damage_value)
 	qdel(src)

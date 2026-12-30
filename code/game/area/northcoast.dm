@@ -45,7 +45,7 @@
 
 /area/rogue/under/cave/dukecourt
 	name = "Mad Duke's Manor"
-	loot_budget = LOOT_BUDGET_DUKE_COURT
+	loot_budget = MANOR_LOOSE_LOOT
 	ceiling_protected = TRUE
 	icon_state = "duke"
 	first_time_text = "MAD DUKE'S MANOR"

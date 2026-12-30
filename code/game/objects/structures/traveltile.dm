@@ -48,6 +48,9 @@
 	var/travel_deny_message = "It is a dead end."
 	var/travel_access_hint = null
 	var/watchable = TRUE
+	var/travel_cooldown = 0
+	var/travel_cooldown_id
+	var/travel_cooldown_message
 
 /obj/structure/fluff/traveltile/Initialize(mapload)
 	GLOB.traveltiles += src
@@ -158,6 +161,8 @@
 	var/atom/movable/pullingg = L.pulling
 
 	L.recent_travel = world.time
+	if(travel_cooldown)
+		TIMER_COOLDOWN_START(L, travel_cooldown_id, travel_cooldown)
 	if(pullingg)
 		pullingg.recent_travel = world.time
 		pullingg.forceMove(T.loc)
@@ -190,6 +195,9 @@
 			return FALSE
 	if(!has_access(AM))
 		to_chat(AM, "<b>[travel_deny_message]</b>")
+		return FALSE
+	if(travel_cooldown && TIMER_COOLDOWN_RUNNING(AM, travel_cooldown_id))
+		to_chat(AM, "<b>[travel_cooldown_message]</b>")
 		return FALSE
 	if(isliving(AM))
 		var/mob/living/L = AM
@@ -287,11 +295,14 @@
 	desc = "A crevice in the wall. It looks like it leads somewhere."
 	required_traits = list(TRAIT_AGENT_BATHHOUSE)
 	required_jobs = list("Bathmaster", "Bathhouse Attendant")
-	travel_time = 30 SECONDS // If there's an active chase you basically cannot use it to escape quickly
+	travel_time = BATHHOUSE_PASSAGE_TRAVEL_TIME
+	travel_cooldown = BATHHOUSE_PASSAGE_COOLDOWN
+	travel_cooldown_id = BATHHOUSE_PASSAGE_COOLDOWN_ID
+	travel_cooldown_message = "I cannot squeeze through again so soon."
 	travel_message = "I begin to squeeze through the passage..."
 	travel_deny_message = "You're not supple enough to use this passage."
 	watchable = FALSE
-	travel_access_hint = "A tight passage that leads between the bathhouse and the northern coast, with many twists and turns - only a bathhouse staff member can fit through it. It takes a while to travel through, and is a popular route for smuggling goods in and out of town."
+	travel_access_hint = "A tight passage that leads between the bathhouse and the northern coast, with many twists and turns - only a bathhouse staff member can fit through it. It is a popular route for smuggling goods in and out of town."
 	aportalid = "smuggler_bathhouse"
 	aportalgoesto = "smuggler_cove"
 

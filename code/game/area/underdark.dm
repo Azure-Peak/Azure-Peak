@@ -40,6 +40,26 @@
 	droning_sound_night = null
 	detail_text = DETAIL_TEXT_MELTED_UNDERCITY
 	area_sniff_message = "You smell acid."
+
+/area/rogue/under/underdark/north/foundry
+	name = "Melted Foundry"
+	loot_budget = MELTED_FOUNDRY_LOOSE_LOOT
+	loot_pool_key = "melted_foundry"
+	first_time_text = "MELTED FOUNDRY"
+	ceiling_protected = TRUE
+	dungeon_area = TRUE
+	ambush_factions = null
+	ambush_mobs = null
+
+/area/rogue/under/underdark/north/workers_quarters
+	name = "Old Workers Quarters"
+	loot_budget = OLD_WORKERS_QUARTERS_LOOSE_LOOT
+	loot_pool_key = "old_workers_quarters"
+	first_time_text = "OLD WORKERS QUARTERS"
+	ceiling_protected = TRUE
+	dungeon_area = TRUE
+	ambush_factions = null
+	ambush_mobs = null
 //PILGRIM
 
 /area/rogue/under/underdark/grim

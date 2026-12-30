@@ -224,7 +224,6 @@
 	)
 	subclass_choices = list(
 		/datum/class_choice/refugee_past,
-		/datum/class_choice/cantrip/refugee,
 	)
 
 /datum/outfit/job/roguetown/adventurer/refugee/pre_equip(mob/living/carbon/human/H)
@@ -296,10 +295,10 @@
 			),
 			"traits" = list(TRAIT_ARCYNE, TRAIT_MEDICINE_EXPERT, TRAIT_ALCHEMY_EXPERT),
 			"spells" = list(
-				/datum/action/cooldown/spell/blink/shadowstep/vizier,
+				/datum/action/cooldown/spell/kinetic_pulse,
 				/datum/action/cooldown/spell/vizier/restoration/lesser,
-				/datum/action/cooldown/spell/vizier/acceleration,
 				/datum/action/cooldown/spell/bestow_ward,
+				/datum/action/cooldown/spell/mending,
 				/obj/effect/proc_holder/spell/invoked/diagnose/secular,
 			),
 			"r_hand" = /obj/item/rogueweapon/woodstaff/implement,

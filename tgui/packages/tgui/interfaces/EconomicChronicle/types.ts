@@ -243,7 +243,44 @@ export type CrownExpenseSnapshot = {
   total: number;
 };
 
-export type EconomicsPage = 'realm' | 'trade' | 'materials' | 'contracts';
+export type DungeonClearRow = {
+  name: string;
+  region: string | null;
+  clears: number;
+};
+
+export type VenturesSnapshot = {
+  orders_taken: number;
+  orders_delivered: number;
+  orders_seized: number;
+  orders_failed: number;
+  paid_to_carriers: number;
+  paid_to_bathhouse: number;
+  paid_for_seizures: number;
+  bathhouse_vault_income: number;
+  bathhouse_vault_tithe: number;
+  bathhouse_vault_artifacts: number;
+  keep_vault_income: number;
+  keep_vault_artifacts: number;
+  artifacts_shipped: number;
+  artifact_revenue: number;
+  artifact_favor: number;
+  dungeons_cleared: number;
+  challenges_taken: number;
+  challenges_won: number;
+  valuables_value: number;
+  threat_bands: number;
+  blockades_fired: number;
+  blockades_cleared: number;
+  dungeons: DungeonClearRow[];
+};
+
+export type EconomicsPage =
+  | 'realm'
+  | 'trade'
+  | 'materials'
+  | 'contracts'
+  | 'ventures';
 
 export type EconomicChronicleData = {
   treasury_balance: number;
@@ -255,4 +292,5 @@ export type EconomicChronicleData = {
   royal_favors: RoyalFavorsSnapshot;
   materials: MaterialFlowSnapshot;
   crown_expenses: CrownExpenseSnapshot;
+  ventures: VenturesSnapshot;
 };

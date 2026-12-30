@@ -7,7 +7,7 @@
 	if(!isitem(parent) || !istype(owner))
 		return COMPONENT_INCOMPATIBLE
 	owner_ref = WEAKREF(owner)
-	src.bound = bound
+	src.bound = bound || is_weapon()
 	var/obj/item/gear = parent
 	gear.name = "[ITEM_QUALITY_PREFIX_CUSTOM_FIT] [gear.name]"
 	var/fit_line = "Custom-fit for its (now deceased) wearer."
@@ -40,6 +40,11 @@
 	if(!disable_warning)
 		to_chat(wearer, span_warning("[parent] doesn't fit me."))
 	return COMPONENT_ITEM_BLOCK_EQUIP
+
+/datum/component/custom_fit/proc/is_weapon()
+	if(istype(parent, /obj/item/rogueweapon/scabbard))
+		return FALSE
+	return istype(parent, /obj/item/rogueweapon) || istype(parent, /obj/item/gun)
 
 /datum/component/custom_fit/proc/on_owner_lost(mob/living/source)
 	SIGNAL_HANDLER

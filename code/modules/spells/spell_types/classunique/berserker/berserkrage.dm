@@ -48,13 +48,18 @@
 	npc_max_range = RAGE_NPC_REACH
 	npc_escape = TRUE
 
+	var/rage_effect = /datum/status_effect/buff/rage
+
+/datum/action/cooldown/spell/rage/proc/get_rage_tier(mob/living/carbon/human/user)
+	return get_buff_value(user)
+
 /datum/action/cooldown/spell/rage/cast(atom/cast_on)
 	. = ..()
 	var/mob/living/carbon/human/user = owner
 	if(!ishuman(user))
 		return FALSE
-	user.apply_status_effect(/datum/status_effect/buff/rage)
-	var/rage_tier = get_buff_value(user)
+	user.apply_status_effect(rage_effect)
+	var/rage_tier = get_rage_tier(user)
 	if(rage_tier >= 1)
 		user.apply_status_effect(/datum/status_effect/buff/adrenaline_rush)
 	if(rage_tier >= 2)
@@ -71,7 +76,7 @@
 	if(!istype(user) || user.has_status_effect(/datum/status_effect/buff/rage))
 		return 0
 	. = 0
-	var/rage_tier = get_buff_value(user)
+	var/rage_tier = get_rage_tier(user)
 	if(rage_tier >= 1)
 		. = RAGE_NPC_HURT_SCORE + RAGE_NPC_TIER_BONUS * (rage_tier - 1)
 		if(user.max_stamina > 0 && user.stamina >= user.max_stamina * RAGE_NPC_FATIGUE_RATIO)
@@ -92,6 +97,8 @@
 	duration = 45 SECONDS
 	var/ragebuff = 0
 	var/outline_colour = "#ca0000"
+	var/start_message = "PAIN FUELS MY RAGE, MY BODY IS READY TO FIGHT!"
+	var/end_message = "Rage subsides."
 
 /datum/status_effect/buff/rage/on_apply()
 	. = ..()
@@ -100,13 +107,13 @@
 		if(!filter)
 			owner.add_filter(RAGE_FILTER, 2, list("type" = "outline", "color" = outline_colour, "alpha" = 120, "size" = 1))
 		owner.emote("rage", forced = TRUE)
-		to_chat(owner, span_notice("PAIN FUELS MY RAGE, MY BODY IS READY TO FIGHT!"))
+		to_chat(owner, span_notice(start_message))
 		playsound(owner, 'sound/combat/hits/burn (2).ogg', 100, TRUE)
 
 /datum/status_effect/buff/rage/on_remove()
 	. = ..()
 	owner.remove_filter(RAGE_FILTER)
-	to_chat(owner, span_warning("Rage subsides."))
+	to_chat(owner, span_warning(end_message))
 
 /atom/movable/screen/alert/status_effect/buff/rage_stamina
 	name = "RAAADRENALINE"

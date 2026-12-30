@@ -20,7 +20,7 @@
 	base_intents = list(/datum/intent/simple/claw/skeleton)
 	attack_verb_continuous = "hacks"
 	attack_verb_simple = "hack"
-	attack_sound = 'sound/blank.ogg'
+	attack_sound = BLADEWOOSH_MED
 	d_intent = INTENT_PARRY
 	speak_emote = list("grunts")
 	loot = list(/obj/item/natural/bone,	/obj/item/natural/bone, /obj/item/natural/bone,	/obj/item/skull)

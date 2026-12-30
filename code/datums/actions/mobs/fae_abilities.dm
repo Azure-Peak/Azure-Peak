@@ -5,7 +5,8 @@
 	name = "Hurl Log"
 	desc = "Heaves a whole tree log overhead. Slow, but hits hard."
 	button_icon = 'icons/mob/actions/mob_actions.dmi'
-	button_icon_state = "boulder_throw"
+	button_icon_state = "hurl_log"
+	hide_charge_effect = TRUE
 	panel = null
 	use_chance = 60
 	shared_cooldown = "mob_special"
@@ -96,6 +97,7 @@
 	desc = "Throws a volley of icy shards."
 	button_icon = 'icons/mob/actions/mob_actions.dmi'
 	button_icon_state = "mob_ability"
+	hide_charge_effect = TRUE
 	panel = null
 	use_chance = 60
 	shared_cooldown = "mob_special"

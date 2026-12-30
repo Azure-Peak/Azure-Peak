@@ -10,6 +10,7 @@
 	var/reagent_flags
 	var/list/list_reagents = null
 	var/disease_amount = 20
+	var/illegal_drug = FALSE
 	var/spillable = FALSE
 	var/list/fill_icon_thresholds = null
 	var/fill_icon_state = null // Optional custom name for reagent fill icon_state prefix
@@ -20,6 +21,11 @@
 	grid_width = 32
 
 	COOLDOWN_DECLARE(fill_cooldown)
+
+/obj/item/reagent_containers/examine(mob/user)
+	. = ..()
+	if(illegal_drug)
+		. += span_warning("This drug is illegal.")
 
 /obj/item/reagent_containers/Initialize(mapload, vol)
 	. = ..()

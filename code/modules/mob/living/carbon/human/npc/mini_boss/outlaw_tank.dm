@@ -1,4 +1,5 @@
 /mob/living/carbon/human/species/human/northern/outlaw_tank
+	MAP_LABEL("OUTLAW - TANK")
 	npc_tactics = NPC_TACTICS_ELITE
 	ai_controller = /datum/ai_controller/human_npc
 	faction = list(FACTION_DUNDEAD)

@@ -1,0 +1,4934 @@
+//MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"aa" = (
+/turf/closed/mineral/rogue/bedrock,
+/area/rogue/under/cave/bandit_fortress)
+"ab" = (
+/obj/structure/flora/newtree,
+/turf/open/floor/rogue/grasscold,
+/area/rogue/under/cave/bandit_fortress)
+"ac" = (
+/turf/closed/wall/mineral/rogue/wooddark,
+/area/rogue/under/cave/bandit_fortress)
+"ad" = (
+/turf/closed/wall/mineral/rogue/wooddark/vertical,
+/area/rogue/under/cave/bandit_fortress)
+"ae" = (
+/turf/open/floor/rogue/grasscold,
+/area/rogue/under/cave/bandit_fortress)
+"af" = (
+/obj/machinery/light/rogue/firebowl/stump,
+/turf/open/floor/rogue/grasscold,
+/area/rogue/under/cave/bandit_fortress)
+"ag" = (
+/turf/closed/wall/mineral/rogue/wooddark/horizontal,
+/area/rogue/under/cave/bandit_fortress)
+"ah" = (
+/obj/structure/rack/rogue,
+/obj/effect/spawner/lootdrop/steel_weapon_spawner,
+/turf/open/floor/rogue/ruinedwood,
+/area/rogue/under/cave/bandit_fortress)
+"ai" = (
+/turf/open/floor/rogue/ruinedwood,
+/area/rogue/under/cave/bandit_fortress)
+"aj" = (
+/obj/structure/rack/rogue,
+/obj/effect/spawner/lootdrop/iron_copper_weapon_spawner,
+/turf/open/floor/rogue/ruinedwood,
+/area/rogue/under/cave/bandit_fortress)
+"ak" = (
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/bandit_fortress)
+"al" = (
+/obj/structure/fluff/statue/tdummy,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/bandit_fortress)
+"am" = (
+/obj/effect/landmark/dungeon_guard,
+/turf/open/floor/rogue/ruinedwood,
+/area/rogue/under/cave/bandit_fortress)
+"an" = (
+/obj/machinery/light/rogue/torchholder/c,
+/obj/structure/rack/rogue,
+/obj/effect/spawner/lootdrop/iron_copper_weapon_spawner,
+/turf/open/floor/rogue/ruinedwood,
+/area/rogue/under/cave/bandit_fortress)
+"ao" = (
+/obj/structure/rack/rogue,
+/obj/item/rogueweapon/mace/woodclub,
+/obj/item/rogueweapon/mace/woodclub,
+/obj/item/rogueweapon/shield/wood,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/bandit_fortress)
+"ap" = (
+/obj/structure/closet/crate/chest/crate,
+/turf/open/floor/rogue/ruinedwood,
+/area/rogue/under/cave/bandit_fortress)
+"aq" = (
+/obj/structure/mineral_door/wood,
+/turf/open/floor/rogue/ruinedwood,
+/area/rogue/under/cave/bandit_fortress)
+"ar" = (
+/obj/structure/flora/roguetree/stump,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/bandit_fortress)
+"as" = (
+/obj/machinery/light/rogue/firebowl/stump,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/bandit_fortress)
+"at" = (
+/turf/open/floor/rogue/snowpatchy,
+/area/rogue/under/cave/bandit_fortress)
+"au" = (
+/obj/structure/flora/newtree,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/bandit_fortress)
+"av" = (
+/turf/open/water/cleanshallow/nofish,
+/area/rogue/under/cave/bandit_fortress)
+"aw" = (
+/turf/open/floor/rogue/snow,
+/area/rogue/under/cave/bandit_fortress)
+"ax" = (
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/bandit_fortress)
+"ay" = (
+/obj/machinery/light/rogue/firebowl/stump,
+/turf/open/floor/rogue/snow,
+/area/rogue/under/cave/bandit_fortress)
+"az" = (
+/obj/structure/fluff/railing/border,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/bandit_fortress)
+"aA" = (
+/obj/structure/fluff/railing/border,
+/turf/open/floor/rogue/snow,
+/area/rogue/under/cave/bandit_fortress)
+"aB" = (
+/obj/structure/fluff/railing/border/north,
+/turf/open/floor/rogue/grasscold,
+/area/rogue/under/cave/bandit_fortress)
+"aC" = (
+/obj/structure/fluff/railing/corner/south_west,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/bandit_fortress)
+"aD" = (
+/obj/structure/fluff/railing/corner,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/bandit_fortress)
+"aE" = (
+/obj/structure/fluff/railing/corner,
+/turf/open/floor/rogue/grasscold,
+/area/rogue/under/cave/bandit_fortress)
+"aF" = (
+/obj/structure/mineral_door/swing_door,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/bandit_fortress)
+"aG" = (
+/obj/structure/fluff/railing/wood/west,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/bandit_fortress)
+"aH" = (
+/obj/structure/fluff/railing/fence,
+/turf/open/floor/rogue/snowpatchy,
+/area/rogue/under/cave/bandit_fortress)
+"aI" = (
+/obj/structure/flora/roguetree/stump,
+/turf/open/floor/rogue/snow,
+/area/rogue/under/cave/bandit_fortress)
+"aJ" = (
+/obj/structure/fluff/railing/wood/north,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/bandit_fortress)
+"aK" = (
+/obj/structure/fluff/railing/wood,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/bandit_fortress)
+"aL" = (
+/obj/structure/fluff/headstake,
+/obj/item/skull{
+	pixel_y = 4
+	},
+/turf/open/floor/rogue/grasscold,
+/area/rogue/under/cave/bandit_fortress)
+"aM" = (
+/obj/structure/flora/roguetree/stump,
+/turf/open/floor/rogue/grasscold,
+/area/rogue/under/cave/bandit_fortress)
+"aN" = (
+/obj/structure/spike_pit,
+/turf/open/floor/rogue/grasscold,
+/area/rogue/under/cave/bandit_fortress)
+"aO" = (
+/turf/open/floor/rogue/hay,
+/area/rogue/under/cave/bandit_fortress)
+"aP" = (
+/obj/effect/decal/remains/bear,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/bandit_fortress)
+"aQ" = (
+/obj/structure/fluff/railing/fence{
+	dir = 1
+	},
+/obj/structure/fluff/railing/fence{
+	dir = 4;
+	icon_state = "fence"
+	},
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/bandit_fortress)
+"aR" = (
+/obj/structure/fluff/railing/fence{
+	dir = 1;
+	icon_state = "fence"
+	},
+/obj/structure/fluff/railing/fence{
+	dir = 8
+	},
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/bandit_fortress)
+"aS" = (
+/obj/structure/fluff/railing/fence{
+	dir = 8
+	},
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/bandit_fortress)
+"aT" = (
+/obj/machinery/light/rogue/torchholder/r,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/bandit_fortress)
+"aU" = (
+/obj/effect/decal/remains/wolf,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/bandit_fortress)
+"aV" = (
+/obj/structure/fluff/railing/fence{
+	dir = 4;
+	icon_state = "fence"
+	},
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/bandit_fortress)
+"aW" = (
+/obj/structure/fluff/railing/fence{
+	dir = 4;
+	icon_state = "fence"
+	},
+/turf/open/floor/rogue/grasscold,
+/area/rogue/under/cave/bandit_fortress)
+"aX" = (
+/obj/structure/fluff/railing/fence{
+	dir = 1;
+	icon_state = "fence"
+	},
+/obj/structure/fluff/railing/fence{
+	dir = 8
+	},
+/turf/open/floor/rogue/grasscold,
+/area/rogue/under/cave/bandit_fortress)
+"aY" = (
+/obj/structure/spike_pit,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/bandit_fortress)
+"aZ" = (
+/turf/closed/wall/mineral/rogue/wooddark/end/east,
+/area/rogue/under/cave/bandit_fortress)
+"ba" = (
+/turf/closed/wall/mineral/rogue/decowood,
+/area/rogue/under/cave/bandit_fortress)
+"bb" = (
+/turf/closed/wall/mineral/rogue/wooddark/end,
+/area/rogue/under/cave/bandit_fortress)
+"bc" = (
+/obj/effect/decal/remains/human,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/bandit_fortress)
+"bd" = (
+/obj/structure/fluff/railing/fence{
+	dir = 1;
+	icon_state = "fence"
+	},
+/turf/open/floor/rogue/grasscold,
+/area/rogue/under/cave/bandit_fortress)
+"be" = (
+/obj/structure/rack/rogue/shelf/big,
+/obj/structure/rack/rogue/shelf,
+/obj/item/reagent_containers/glass/bottle/rogue/redwine{
+	pixel_x = -6;
+	pixel_y = 45
+	},
+/obj/item/reagent_containers/glass/bottle/rogue/redwine{
+	pixel_x = 8;
+	pixel_y = 45
+	},
+/obj/item/reagent_containers/glass/bottle/rogue/redwine{
+	pixel_y = 45
+	},
+/obj/item/storage/bag/tray{
+	pixel_y = 12
+	},
+/obj/item/storage/bag/tray{
+	pixel_y = 12
+	},
+/obj/item/natural/bundle/stick{
+	pixel_y = 14
+	},
+/obj/item/natural/bundle/stick{
+	pixel_y = 14
+	},
+/obj/item/natural/bundle/stick{
+	pixel_y = 14
+	},
+/obj/item/natural/bundle/stick{
+	pixel_y = 14
+	},
+/obj/machinery/light/rogue/torchholder/l,
+/turf/open/floor/rogue/ruinedwood/turned,
+/area/rogue/under/cave/bandit_fortress)
+"bf" = (
+/turf/open/floor/rogue/ruinedwood/turned,
+/area/rogue/under/cave/bandit_fortress)
+"bg" = (
+/obj/structure/fluff/railing/corner,
+/obj/machinery/light/rogue/torchholder/l,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/bandit_fortress)
+"bh" = (
+/obj/structure/rack/rogue,
+/obj/item/clothing/cloak/raincloak/blue,
+/obj/item/clothing/cloak/raincloak/brown,
+/obj/item/clothing/cloak/raincloak/green,
+/obj/item/clothing/cloak/raincloak/red,
+/obj/item/clothing/cloak/raincloak/mortus,
+/obj/item/clothing/mask/rogue/ragmask,
+/obj/item/clothing/mask/rogue/ragmask,
+/obj/item/clothing/mask/rogue/ragmask,
+/obj/item/clothing/mask/rogue/ragmask,
+/obj/item/clothing/mask/rogue/ragmask,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/bandit_fortress)
+"bi" = (
+/obj/item/rogue/instrument/accord,
+/obj/item/rogue/instrument/guitar,
+/obj/structure/closet/crate/chest/neu,
+/turf/open/floor/rogue/hay,
+/area/rogue/under/cave/bandit_fortress)
+"bj" = (
+/obj/structure/bed/rogue/bedroll{
+	dir = 1
+	},
+/obj/machinery/light/rogue/torchholder/l,
+/turf/open/floor/rogue/hay,
+/area/rogue/under/cave/bandit_fortress)
+"bk" = (
+/obj/effect/decal/remains/wolf,
+/turf/open/floor/rogue/snowpatchy,
+/area/rogue/under/cave/bandit_fortress)
+"bl" = (
+/obj/structure/closet/crate/chest/neu,
+/obj/item/reagent_containers/powder/salt,
+/obj/item/reagent_containers/powder/salt,
+/obj/item/reagent_containers/food/snacks/rogue/bread,
+/obj/item/reagent_containers/food/snacks/rogue/bread,
+/obj/item/reagent_containers/food/snacks/rogue/bread,
+/obj/item/reagent_containers/food/snacks/rogue/bread,
+/obj/item/reagent_containers/food/snacks/rogue/friedrat,
+/obj/item/reagent_containers/food/snacks/rogue/friedrat,
+/obj/item/reagent_containers/food/snacks/rogue/friedrat,
+/obj/item/reagent_containers/food/snacks/rogue/friedrat,
+/obj/item/reagent_containers/food/snacks/rogue/friedrat,
+/obj/item/reagent_containers/food/snacks/rogue/friedrat,
+/obj/item/reagent_containers/food/snacks/rogue/crackerscooked,
+/obj/item/reagent_containers/food/snacks/rogue/crackerscooked,
+/obj/item/reagent_containers/food/snacks/rogue/crackerscooked,
+/obj/item/reagent_containers/food/snacks/rogue/crackerscooked,
+/obj/item/reagent_containers/food/snacks/rogue/crackerscooked,
+/obj/item/reagent_containers/food/snacks/rogue/crackerscooked,
+/obj/item/reagent_containers/food/snacks/rogue/crackerscooked,
+/turf/open/floor/rogue/ruinedwood,
+/area/rogue/under/cave/bandit_fortress)
+"bm" = (
+/obj/structure/fluff/railing/corner/north_east,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/bandit_fortress)
+"bn" = (
+/obj/structure/bed/rogue/bedroll{
+	dir = 1
+	},
+/turf/open/floor/rogue/hay,
+/area/rogue/under/cave/bandit_fortress)
+"bo" = (
+/obj/structure/spike_pit,
+/turf/open/floor/rogue/snowpatchy,
+/area/rogue/under/cave/bandit_fortress)
+"bp" = (
+/obj/structure/fluff/railing/fence,
+/turf/open/floor/rogue/grasscold,
+/area/rogue/under/cave/bandit_fortress)
+"bq" = (
+/obj/structure/fluff/railing/corner/south_east,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/bandit_fortress)
+"br" = (
+/obj/structure/fluff/railing/border/east,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/bandit_fortress)
+"bs" = (
+/obj/machinery/light/rogue/firebowl/stump{
+	pixel_x = -6;
+	pixel_y = 2
+	},
+/obj/structure/fluff/railing/border/east,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/bandit_fortress)
+"bt" = (
+/obj/structure/fluff/railing/border/east,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/bandit_fortress)
+"bu" = (
+/obj/effect/decal/cobbleedge{
+	dir = 8
+	},
+/obj/machinery/tanningrack,
+/turf/open/floor/rogue/ruinedwood,
+/area/rogue/under/cave/bandit_fortress)
+"bv" = (
+/obj/effect/decal/cobbleedge{
+	dir = 10
+	},
+/turf/open/floor/rogue/ruinedwood,
+/area/rogue/under/cave/bandit_fortress)
+"bw" = (
+/obj/structure/fluff/railing/wood,
+/turf/open/floor/rogue/ruinedwood/turned,
+/area/rogue/under/cave/bandit_fortress)
+"bx" = (
+/obj/structure/fluff/railing/border/north,
+/obj/structure/fluff/railing/border/west,
+/obj/structure/chair/stool/rogue,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/bandit_fortress)
+"by" = (
+/obj/structure/fluff/railing/border/west,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/bandit_fortress)
+"bz" = (
+/obj/structure/chair/stool/rogue,
+/obj/effect/decal/carpet/square{
+	pixel_x = 32;
+	pixel_y = -16;
+	dir = 4
+	},
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/bandit_fortress)
+"bA" = (
+/obj/structure/chair/stool/rogue,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/bandit_fortress)
+"bB" = (
+/obj/structure/fluff/railing/border,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/bandit_fortress)
+"bC" = (
+/obj/structure/fluff/railing/wood/north,
+/turf/open/floor/rogue/twig,
+/area/rogue/under/cave/bandit_fortress)
+"bD" = (
+/obj/structure/table/wood/poor,
+/turf/open/floor/rogue/twig,
+/area/rogue/under/cave/bandit_fortress)
+"bE" = (
+/obj/structure/fluff/railing/border/north,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/bandit_fortress)
+"bF" = (
+/turf/closed/wall/mineral/rogue/stone,
+/area/rogue/under/cave/bandit_fortress)
+"bG" = (
+/obj/machinery/light/rogue/oven/south,
+/obj/structure/table/wood/poor,
+/obj/machinery/light/rogue/hearth{
+	pixel_y = 8
+	},
+/obj/item/cooking/pan,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/bandit_fortress)
+"bH" = (
+/obj/effect/decal/cobbleedge{
+	pixel_y = 1
+	},
+/turf/open/floor/rogue/ruinedwood,
+/area/rogue/under/cave/bandit_fortress)
+"bI" = (
+/obj/machinery/light/rogue/torchholder/c,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/bandit_fortress)
+"bJ" = (
+/obj/structure/table/wood/poor,
+/obj/structure/rogue/trophy/deer,
+/obj/item/kitchen/spoon{
+	pixel_x = -8;
+	pixel_y = 6
+	},
+/obj/item/kitchen/spoon,
+/obj/item/kitchen/spoon{
+	pixel_x = -4;
+	pixel_y = 5
+	},
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/bandit_fortress)
+"bK" = (
+/obj/structure/stairs{
+	dir = 1;
+	icon_state = "stairs"
+	},
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/bandit_fortress)
+"bL" = (
+/obj/structure/chair/stool/rogue,
+/obj/effect/decal/carpet/kover_darkred{
+	pixel_y = 7
+	},
+/obj/effect/landmark/dungeon_boss,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/bandit_fortress)
+"bM" = (
+/obj/structure/fluff/railing/border/north,
+/obj/structure/fluff/railing/border/east,
+/obj/structure/fluff/railing/border/west,
+/obj/machinery/light/rogue/campfire/densefire{
+	pixel_y = 3;
+	pixel_x = 1;
+	fueluse = 108000
+	},
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/bandit_fortress)
+"bN" = (
+/obj/structure/fluff/railing/border,
+/obj/structure/fluff/railing/border/west,
+/obj/structure/fluff/railing/border/east,
+/obj/machinery/light/rogue/campfire/densefire{
+	pixel_y = 3;
+	pixel_x = 1;
+	fueluse = 108000
+	},
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/bandit_fortress)
+"bO" = (
+/obj/effect/decal/carpet/kover_black,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/bandit_fortress)
+"bP" = (
+/obj/structure/mineral_door/wood,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/bandit_fortress)
+"bQ" = (
+/turf/open/floor/rogue/twig,
+/area/rogue/under/cave/bandit_fortress)
+"bR" = (
+/obj/machinery/light/rogue/oven/south,
+/obj/structure/table/wood/poor,
+/obj/machinery/light/rogue/hearth{
+	pixel_y = 8
+	},
+/obj/item/reagent_containers/glass/bucket/pot{
+	pixel_x = 0;
+	pixel_y = -1
+	},
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/bandit_fortress)
+"bS" = (
+/obj/structure/fluff/railing/wood,
+/obj/item/grown/log/tree/small,
+/obj/item/grown/log/tree/small,
+/obj/item/grown/log/tree/small,
+/obj/item/grown/log/tree/small,
+/obj/item/grown/log/tree/small,
+/obj/item/grown/log/tree/small,
+/obj/structure/closet/crate/chest/neu,
+/turf/open/floor/rogue/ruinedwood,
+/area/rogue/under/cave/bandit_fortress)
+"bT" = (
+/obj/structure/fluff/railing/border/north,
+/obj/structure/bed/rogue/shit{
+	name = "makeshift bed"
+	},
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/bandit_fortress)
+"bU" = (
+/obj/effect/decal/carpet/square{
+	pixel_x = 14;
+	pixel_y = -16;
+	dir = 4
+	},
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/bandit_fortress)
+"bV" = (
+/obj/structure/closet/crate/roguecloset,
+/obj/item/flashlight/flare/torch/lantern,
+/obj/item/flashlight/flare/torch/lantern,
+/obj/item/flashlight/flare/torch/lantern,
+/obj/item/flashlight/flare/torch/lantern,
+/obj/item/flashlight/flare/torch/lantern,
+/obj/item/flashlight/flare/torch/lantern,
+/obj/item/flashlight/flare/torch/lantern,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/bandit_fortress)
+"bW" = (
+/obj/effect/decal/remains/fox,
+/turf/open/floor/rogue/grasscold,
+/area/rogue/under/cave/bandit_fortress)
+"bX" = (
+/obj/item/rogueweapon/hammer/iron,
+/obj/machinery/anvil,
+/turf/open/floor/rogue/twig,
+/area/rogue/under/cave/bandit_fortress)
+"bY" = (
+/obj/structure/fluff/railing/wood,
+/turf/open/floor/rogue/twig,
+/area/rogue/under/cave/bandit_fortress)
+"bZ" = (
+/obj/effect/decal/cobbleedge{
+	dir = 4;
+	pixel_x = -10
+	},
+/obj/structure/fermentation_keg/beer,
+/turf/open/floor/rogue/ruinedwood,
+/area/rogue/under/cave/bandit_fortress)
+"ca" = (
+/obj/effect/decal/cobbleedge{
+	dir = 6;
+	pixel_y = 1
+	},
+/turf/open/floor/rogue/ruinedwood,
+/area/rogue/under/cave/bandit_fortress)
+"cb" = (
+/obj/structure/fluff/railing/wood,
+/obj/effect/decal/remains/bigrat,
+/turf/open/floor/rogue/ruinedwood,
+/area/rogue/under/cave/bandit_fortress)
+"cc" = (
+/obj/structure/rack/rogue,
+/obj/item/clothing/head/roguetown/helmet/leather/volfhelm,
+/obj/item/clothing/head/roguetown/helmet/leather/volfhelm,
+/obj/item/clothing/head/roguetown/helmet/leather/volfhelm,
+/obj/structure/fluff/railing/border/north,
+/obj/structure/fluff/railing/border/east,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/bandit_fortress)
+"cd" = (
+/obj/structure/fluff/railing/border/east,
+/obj/structure/bed/rogue/shit{
+	name = "makeshift bed"
+	},
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/bandit_fortress)
+"ce" = (
+/obj/structure/fluff/railing/corner/north_east,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/bandit_fortress)
+"cf" = (
+/obj/structure/closet/crate/roguecloset,
+/obj/item/clothing/mask/cigarette/rollie/nicotine,
+/obj/item/clothing/mask/cigarette/rollie/nicotine,
+/obj/item/clothing/mask/cigarette/rollie/nicotine,
+/obj/item/clothing/mask/cigarette/rollie/nicotine,
+/obj/item/clothing/mask/cigarette/rollie/nicotine,
+/obj/item/storage/roguebag,
+/obj/item/storage/roguebag,
+/obj/item/storage/roguebag,
+/obj/item/storage/roguebag,
+/obj/item/storage/roguebag,
+/obj/item/storage/backpack/rogue/backpack,
+/obj/item/storage/backpack/rogue/backpack,
+/obj/item/storage/belt/rogue/pouch,
+/obj/item/storage/belt/rogue/pouch,
+/obj/item/storage/belt/rogue/pouch,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/bandit_fortress)
+"cg" = (
+/obj/structure/fluff/railing/border,
+/turf/open/floor/rogue/grasscold,
+/area/rogue/under/cave/bandit_fortress)
+"ch" = (
+/obj/machinery/light/rogue/firebowl/stump,
+/turf/open/floor/rogue/twig,
+/area/rogue/under/cave/bandit_fortress)
+"ci" = (
+/obj/item/skull{
+	pixel_y = 4
+	},
+/obj/structure/fluff/headstake,
+/turf/open/floor/rogue/grasscold,
+/area/rogue/under/cave/bandit_fortress)
+"cj" = (
+/turf/closed/wall/mineral/rogue/wooddark/end/west,
+/area/rogue/under/cave/bandit_fortress)
+"ck" = (
+/obj/structure/table/wood/poor,
+/obj/item/millstone,
+/turf/open/floor/rogue/ruinedwood,
+/area/rogue/under/cave/bandit_fortress)
+"cl" = (
+/obj/structure/table/wood/poor,
+/obj/item/cooking/platter,
+/obj/item/cooking/platter,
+/obj/item/cooking/platter,
+/obj/item/cooking/platter,
+/obj/item/cooking/platter,
+/obj/item/cooking/platter,
+/turf/open/floor/rogue/ruinedwood,
+/area/rogue/under/cave/bandit_fortress)
+"cm" = (
+/obj/structure/chair/stool/rogue,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/bandit_fortress)
+"cn" = (
+/obj/structure/fluff/headstake,
+/obj/item/skull{
+	pixel_y = 4
+	},
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/bandit_fortress)
+"co" = (
+/obj/structure/fluff/railing/border/west,
+/obj/structure/fluff/railing/border,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/bandit_fortress)
+"cp" = (
+/obj/structure/fluff/railing/border/north,
+/obj/structure/fluff/railing/border,
+/obj/structure/stairs{
+	dir = 8
+	},
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/bandit_fortress)
+"cq" = (
+/obj/structure/fluff/railing/border/west,
+/obj/structure/fluff/railing/border/north,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/bandit_fortress)
+"cr" = (
+/obj/structure/fluff/railing/corner,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/bandit_fortress)
+"cs" = (
+/obj/structure/table/wood/poor,
+/obj/item/rogueweapon/huntingknife/chefknife,
+/obj/machinery/light/rogue/torchholder/r,
+/turf/open/floor/rogue/ruinedwood,
+/area/rogue/under/cave/bandit_fortress)
+"ct" = (
+/obj/effect/decal/cleanable/blood/drip,
+/turf/open/floor/rogue/ruinedwood,
+/area/rogue/under/cave/bandit_fortress)
+"cu" = (
+/obj/structure/fluff/railing/corner/north_east,
+/obj/machinery/light/rogue/torchholder/r,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/bandit_fortress)
+"cv" = (
+/obj/structure/closet/crate/chest/neu,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/bandit_fortress)
+"cw" = (
+/obj/structure/chair/stool/rogue,
+/obj/machinery/light/rogue/torchholder/r,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/bandit_fortress)
+"cx" = (
+/obj/structure/fluff/railing/corner/south_west,
+/obj/structure/fluff/railing/corner,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/bandit_fortress)
+"cy" = (
+/obj/structure/well,
+/turf/open/floor/rogue/snowpatchy,
+/area/rogue/under/cave/bandit_fortress)
+"cz" = (
+/obj/item/reagent_containers/glass/bucket,
+/turf/open/floor/rogue/grasscold,
+/area/rogue/under/cave/bandit_fortress)
+"cA" = (
+/obj/structure/fluff/railing/wood/north,
+/obj/machinery/light/rogue/torchholder/l,
+/turf/open/floor/rogue/snowpatchy,
+/area/rogue/under/cave/bandit_fortress)
+"cB" = (
+/obj/effect/decal/cleanable/blood/drip,
+/turf/open/floor/rogue/grasscold,
+/area/rogue/under/cave/bandit_fortress)
+"cC" = (
+/obj/machinery/light/rogue/torchholder/l,
+/turf/open/floor/rogue/grasscold,
+/area/rogue/under/cave/bandit_fortress)
+"cD" = (
+/obj/effect/decal/cleanable/blood,
+/turf/open/floor/rogue/grasscold,
+/area/rogue/under/cave/bandit_fortress)
+"cE" = (
+/obj/structure/fluff/railing/wood,
+/obj/effect/decal/remains/bear,
+/turf/open/floor/rogue/grasscold,
+/area/rogue/under/cave/bandit_fortress)
+"cF" = (
+/obj/structure/spike_pit,
+/obj/machinery/light/rogue/torchholder/l,
+/turf/open/floor/rogue/grasscold,
+/area/rogue/under/cave/bandit_fortress)
+"cG" = (
+/obj/structure/noose/gallows{
+	pixel_x = 2;
+	pixel_y = 16
+	},
+/obj/item/chair/stool/bar/rogue{
+	pixel_x = 15;
+	pixel_y = 5
+	},
+/turf/open/floor/rogue/grasscold,
+/area/rogue/under/cave/bandit_fortress)
+"cH" = (
+/obj/structure/fluff/railing/wood/north,
+/obj/effect/decal/cleanable/blood/drip,
+/turf/open/floor/rogue/grasscold,
+/area/rogue/under/cave/bandit_fortress)
+"cI" = (
+/obj/structure/meathook,
+/obj/effect/decal/cleanable/blood,
+/turf/open/floor/rogue/grasscold,
+/area/rogue/under/cave/bandit_fortress)
+"cJ" = (
+/obj/structure/fluff/railing/wood,
+/turf/open/floor/rogue/grasscold,
+/area/rogue/under/cave/bandit_fortress)
+"cK" = (
+/obj/structure/fluff/railing/wood/north,
+/turf/open/floor/rogue/grasscold,
+/area/rogue/under/cave/bandit_fortress)
+"cL" = (
+/obj/structure/fluff/railing/wood/north,
+/obj/effect/decal/remains/wolf,
+/turf/open/floor/rogue/grasscold,
+/area/rogue/under/cave/bandit_fortress)
+"cM" = (
+/obj/effect/decal/remains/human,
+/turf/open/floor/rogue/grasscold,
+/area/rogue/under/cave/bandit_fortress)
+"cN" = (
+/obj/machinery/light/rogue/firebowl/standing,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/bandit_fortress)
+"cO" = (
+/obj/structure/bars,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/bandit_fortress)
+"cP" = (
+/obj/structure/bed/rogue/shit,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/bandit_fortress)
+"cQ" = (
+/obj/effect/decal/remains/wolf,
+/turf/open/floor/rogue/grasscold,
+/area/rogue/under/cave/bandit_fortress)
+"cR" = (
+/obj/structure/fluff/railing/wood,
+/obj/effect/decal/cleanable/blood,
+/turf/open/floor/rogue/grasscold,
+/area/rogue/under/cave/bandit_fortress)
+"cS" = (
+/obj/structure/flora/roguetree/stump,
+/obj/item/rogueweapon/stoneaxe/woodcut/wardenpick,
+/turf/open/floor/rogue/grasscold,
+/area/rogue/under/cave/bandit_fortress)
+"cT" = (
+/obj/effect/decal/cleanable/blood,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/bandit_fortress)
+"cU" = (
+/obj/structure/mineral_door/swing_door,
+/turf/open/floor/rogue/grasscold,
+/area/rogue/under/cave/bandit_fortress)
+"cV" = (
+/obj/structure/fluff/railing/wood/east,
+/turf/open/floor/rogue/grasscold,
+/area/rogue/under/cave/bandit_fortress)
+"cW" = (
+/obj/structure/mineral_door/bars,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/bandit_fortress)
+"cX" = (
+/obj/effect/decal/cleanable/blood/drip,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/bandit_fortress)
+"cY" = (
+/turf/closed/wall/mineral/rogue/tent,
+/area/rogue/under/cave/bandit_fortress)
+"cZ" = (
+/obj/structure/bed/rogue/shit,
+/turf/open/floor/rogue/wood,
+/area/rogue/under/cave/bandit_fortress)
+"da" = (
+/obj/item/cooking/platter/copper,
+/obj/item/reagent_containers/food/snacks/rogue/meat/mince/beef,
+/obj/effect/decal/cleanable/blood,
+/turf/open/floor/rogue/wood,
+/area/rogue/under/cave/bandit_fortress)
+"db" = (
+/obj/structure/fluff/railing/fence,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/bandit_fortress)
+"dc" = (
+/obj/structure/roguetent,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/bandit_fortress)
+"dd" = (
+/obj/structure/bed/rogue/shit,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/bandit_fortress)
+"de" = (
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/bandit_fortress)
+"df" = (
+/obj/structure/roguewindow,
+/turf/open/floor/rogue/wood,
+/area/rogue/under/cave/bandit_fortress)
+"dg" = (
+/turf/open/floor/rogue/wood,
+/area/rogue/under/cave/bandit_fortress)
+"dh" = (
+/obj/structure/closet/crate/chest/crate,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/bandit_fortress)
+"di" = (
+/obj/machinery/light/rogue/torchholder/l,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/bandit_fortress)
+"dj" = (
+/obj/structure/closet/crate/chest,
+/obj/item/paper,
+/obj/item/paper,
+/obj/item/paper,
+/obj/item/natural/feather,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/bandit_fortress)
+"dk" = (
+/obj/structure/rack/rogue/shelf,
+/turf/open/floor/rogue/wood,
+/area/rogue/under/cave/bandit_fortress)
+"dl" = (
+/obj/structure/barricade/crude/snow,
+/turf/closed/wall/mineral/rogue/wooddark/horizontal,
+/area/rogue/under/cave/bandit_fortress)
+"dm" = (
+/obj/structure/table/wood/poor,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/bandit_fortress)
+"dn" = (
+/obj/structure/closet/crate/chest,
+/obj/item/rope/chain,
+/obj/item/rope/chain,
+/obj/item/rope/chain,
+/obj/item/rope/chain,
+/obj/effect/landmark/dungeon_stash,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/bandit_fortress)
+"do" = (
+/obj/structure/barricade/crude/snow,
+/turf/closed/wall/mineral/rogue/wooddark/vertical,
+/area/rogue/under/cave/bandit_fortress)
+"dp" = (
+/obj/structure/mineral_door/wood/deadbolt{
+	dir = 8
+	},
+/turf/open/floor/rogue/wood,
+/area/rogue/under/cave/bandit_fortress)
+"dq" = (
+/obj/structure/fluff/railing/fence{
+	dir = 1;
+	icon_state = "fence"
+	},
+/obj/structure/fluff/railing/fence{
+	dir = 4
+	},
+/turf/open/floor/rogue/grasscold,
+/area/rogue/under/cave/bandit_fortress)
+"dr" = (
+/obj/structure/fluff/railing/fence{
+	dir = 4
+	},
+/turf/open/floor/rogue/grasscold,
+/area/rogue/under/cave/bandit_fortress)
+"ds" = (
+/obj/structure/fluff/railing/fence{
+	dir = 4
+	},
+/obj/structure/fluff/railing/fence,
+/turf/open/floor/rogue/grasscold,
+/area/rogue/under/cave/bandit_fortress)
+"dt" = (
+/obj/machinery/light/rogue/torchholder/r,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/bandit_fortress)
+"du" = (
+/obj/structure/fluff/railing/fence{
+	dir = 4
+	},
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/bandit_fortress)
+"dv" = (
+/obj/effect/landmark/dungeon_guard/elite,
+/obj/effect/decal/cleanable/blood,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/bandit_fortress)
+"dw" = (
+/obj/structure/fluff/walldeco/chains,
+/obj/effect/decal/cleanable/blood,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/bandit_fortress)
+"dx" = (
+/turf/open/water/cleanshallow/deep/nofish,
+/area/rogue/under/cave/bandit_fortress)
+"dy" = (
+/obj/structure/table/wood{
+	icon_state = "tablewood1"
+	},
+/obj/structure/fluff/walldeco/med6{
+	pixel_y = 32
+	},
+/obj/item/candle/skull/lit{
+	pixel_y = 4;
+	pixel_x = -6
+	},
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/bandit_fortress)
+"dz" = (
+/obj/structure/table/wood{
+	icon_state = "tablewood1"
+	},
+/obj/machinery/light/rogue/torchholder/l,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/bandit_fortress)
+"dA" = (
+/obj/machinery/light/rogue/firebowl/standing,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/bandit_fortress)
+"dB" = (
+/obj/structure/table/optable,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/bandit_fortress)
+"dC" = (
+/obj/item/roguebin/water,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/bandit_fortress)
+"dD" = (
+/obj/structure/closet/crate/chest/old_crate,
+/obj/structure/fluff/walldeco/med{
+	pixel_y = 32
+	},
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/bandit_fortress)
+"dE" = (
+/obj/machinery/light/rogue/torchholder/c,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/bandit_fortress)
+"dF" = (
+/obj/structure/table/wood{
+	icon_state = "tablewood1"
+	},
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/bandit_fortress)
+"dG" = (
+/obj/structure/bed/rogue/inn/wool,
+/obj/structure/fluff/walldeco/med3{
+	pixel_x = 32
+	},
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/bandit_fortress)
+"dH" = (
+/obj/structure/table/wood{
+	icon_state = "tablewood1"
+	},
+/obj/item/needle,
+/obj/machinery/light/rogue/torchholder/r,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/bandit_fortress)
+"dI" = (
+/obj/structure/bed/rogue/inn/wool,
+/obj/structure/fluff/walldeco/med5{
+	pixel_x = 32
+	},
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/bandit_fortress)
+"dJ" = (
+/obj/structure/roguetent,
+/turf/open/floor/rogue/ruinedwood,
+/area/rogue/under/cave/bandit_fortress)
+"dK" = (
+/obj/structure/fluff/railing/fence{
+	dir = 1
+	},
+/turf/open/floor/rogue/grasscold,
+/area/rogue/under/cave/bandit_fortress)
+"dL" = (
+/obj/effect/decal/remains/bobcat,
+/turf/open/floor/rogue/grasscold,
+/area/rogue/under/cave/bandit_fortress)
+"dM" = (
+/turf/closed/wall/mineral/rogue/tent{
+	dir = 4
+	},
+/area/rogue/under/cave/bandit_fortress)
+"dN" = (
+/obj/structure/toilet,
+/obj/machinery/light/rogue/candle/r,
+/turf/open/floor/rogue/ruinedwood,
+/area/rogue/under/cave/bandit_fortress)
+"dO" = (
+/obj/structure/fluff/railing/fence{
+	dir = 1
+	},
+/obj/structure/fluff/railing/fence{
+	dir = 4
+	},
+/turf/open/floor/rogue/grasscold,
+/area/rogue/under/cave/bandit_fortress)
+"dP" = (
+/obj/structure/fluff/railing/fence{
+	dir = 4
+	},
+/obj/structure/fluff/railing/fence{
+	dir = 4
+	},
+/turf/open/floor/rogue/grasscold,
+/area/rogue/under/cave/bandit_fortress)
+"dQ" = (
+/obj/structure/flora/newtree,
+/turf/open/floor/rogue/snow,
+/area/rogue/under/cave/bandit_fortress)
+"dR" = (
+/obj/structure/fluff/railing/fence{
+	dir = 1
+	},
+/obj/structure/fluff/railing/fence{
+	dir = 4
+	},
+/turf/open/floor/rogue/snowpatchy,
+/area/rogue/under/cave/bandit_fortress)
+"dS" = (
+/obj/structure/fluff/railing/fence{
+	dir = 4
+	},
+/turf/open/floor/rogue/snow,
+/area/rogue/under/cave/bandit_fortress)
+"dT" = (
+/obj/structure/fluff/railing/fence{
+	dir = 4
+	},
+/obj/structure/fluff/railing/fence{
+	dir = 1
+	},
+/obj/structure/fluff/railing/fence,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/bandit_fortress)
+"dU" = (
+/obj/structure/fluff/railing/corner/south_east,
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/bandit_fortress)
+"dV" = (
+/obj/structure/stairs{
+	dir = 4
+	},
+/obj/structure/fluff/railing/corner/north_east,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/bandit_fortress)
+"dW" = (
+/obj/structure/stairs{
+	dir = 4
+	},
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/bandit_fortress)
+"dX" = (
+/obj/structure/stairs{
+	dir = 4
+	},
+/obj/structure/fluff/railing/corner/south_east,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/bandit_fortress)
+"dY" = (
+/obj/structure/fluff/railing/corner/north_east,
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/bandit_fortress)
+"dZ" = (
+/obj/structure/fluff/railing/border,
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/bandit_fortress)
+"ea" = (
+/obj/structure/fluff/railing/border/north,
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/bandit_fortress)
+"eb" = (
+/obj/machinery/light/rogue/firebowl/stump,
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/bandit_fortress)
+"ec" = (
+/obj/structure/fluff/railing/border,
+/turf/open/water/cleanshallow/deep/nofish,
+/area/rogue/under/cave/bandit_fortress)
+"ed" = (
+/obj/structure/fluff/railing/border/north,
+/turf/open/water/cleanshallow/deep/nofish,
+/area/rogue/under/cave/bandit_fortress)
+"ee" = (
+/obj/structure/fluff/railing/corner/south_west,
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/bandit_fortress)
+"ef" = (
+/obj/structure/stairs{
+	dir = 8
+	},
+/obj/structure/fluff/railing/corner,
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/bandit_fortress)
+"eg" = (
+/obj/structure/stairs{
+	dir = 8
+	},
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/bandit_fortress)
+"eh" = (
+/obj/structure/stairs{
+	dir = 8
+	},
+/obj/structure/fluff/railing/corner/south_west,
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/bandit_fortress)
+"ei" = (
+/obj/structure/fluff/railing/corner,
+/turf/open/water/cleanshallow/deep/nofish,
+/area/rogue/under/cave/bandit_fortress)
+"ej" = (
+/obj/structure/flora/newtree,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/bandit_fortress)
+"ek" = (
+/obj/structure/lever/dungeon/lock,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/bandit_fortress)
+"el" = (
+/obj/effect/landmark/dungeon_stash,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/bandit_fortress)
+"em" = (
+/obj/effect/landmark/dungeon_stash,
+/turf/open/floor/rogue/ruinedwood,
+/area/rogue/under/cave/bandit_fortress)
+"en" = (
+/obj/effect/landmark/dungeon_stash,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/bandit_fortress)
+"eo" = (
+/obj/effect/landmark/dungeon_guard/mook,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/bandit_fortress)
+"ep" = (
+/obj/effect/landmark/dungeon_guard/boss_fight,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/bandit_fortress)
+"eq" = (
+/obj/effect/landmark/dungeon_guard/mook,
+/turf/open/floor/rogue/grasscold,
+/area/rogue/under/cave/bandit_fortress)
+"er" = (
+/obj/effect/decal/cobbleedge{
+	pixel_y = 1
+	},
+/obj/structure/closet/crate/chest/dungeon,
+/turf/open/floor/rogue/ruinedwood,
+/area/rogue/under/cave/bandit_fortress)
+"es" = (
+/obj/effect/landmark/dungeon_stash,
+/turf/open/floor/rogue/twig,
+/area/rogue/under/cave/bandit_fortress)
+"et" = (
+/obj/structure/lever/dungeon/boss,
+/turf/open/floor/rogue/grasscold,
+/area/rogue/under/cave/bandit_fortress)
+"eu" = (
+/obj/effect/landmark/dungeon_guard/boss_fight,
+/turf/open/floor/rogue/ruinedwood,
+/area/rogue/under/cave/bandit_fortress)
+"ev" = (
+/obj/effect/landmark/dungeon_guard/boss_fight,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/bandit_fortress)
+"ew" = (
+/obj/effect/landmark/dungeon_guard,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/bandit_fortress)
+"ex" = (
+/obj/effect/landmark/dungeon_guard/elite,
+/turf/open/floor/rogue/grasscold,
+/area/rogue/under/cave/bandit_fortress)
+"ey" = (
+/obj/effect/decal/cleanable/blood,
+/obj/structure/lever/dungeon/lock,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/bandit_fortress)
+"ez" = (
+/obj/effect/landmark/dungeon_stash,
+/turf/open/floor/rogue/wood,
+/area/rogue/under/cave/bandit_fortress)
+"eA" = (
+/obj/effect/landmark/dungeon_guard,
+/turf/open/floor/rogue/snow,
+/area/rogue/under/cave/bandit_fortress)
+"eB" = (
+/obj/structure/lever/dungeon/lock,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/bandit_fortress)
+"eC" = (
+/obj/effect/landmark/dungeon_guard/ranged,
+/turf/open/floor/rogue/snow,
+/area/rogue/under/cave/bandit_fortress)
+"eD" = (
+/obj/structure/fluff/traveltile/dungeon/pocket_exit/small,
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/bandit_fortress)
+"eE" = (
+/obj/structure/bars/passage/steel/boss,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/bandit_fortress)
+"eF" = (
+/obj/structure/bars/passage/steel/boss,
+/turf/open/floor/rogue/ruinedwood,
+/area/rogue/under/cave/bandit_fortress)
+"he" = (
+/obj/effect/landmark/dungeon_guard/ranged,
+/turf/open/floor/rogue/grasscold,
+/area/rogue/under/cave/bandit_fortress)
+"hq" = (
+/obj/effect/landmark/dungeon_guard,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/bandit_fortress)
+"nT" = (
+/obj/effect/landmark/dungeon_guard,
+/turf/open/floor/rogue/grasscold,
+/area/rogue/under/cave/bandit_fortress)
+"pN" = (
+/obj/effect/landmark/dungeon_guard/mook,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/bandit_fortress)
+"Ba" = (
+/obj/effect/landmark/dungeon_guard/mook,
+/turf/open/floor/rogue/snow,
+/area/rogue/under/cave/bandit_fortress)
+"DI" = (
+/obj/effect/landmark/dungeon_guard/mook,
+/turf/open/floor/rogue/snowpatchy,
+/area/rogue/under/cave/bandit_fortress)
+"Mt" = (
+/obj/effect/landmark/dungeon_guard/elite,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/bandit_fortress)
+"SG" = (
+/obj/effect/landmark/dungeon_guard/elite,
+/turf/open/floor/rogue/snowpatchy,
+/area/rogue/under/cave/bandit_fortress)
+
+(1,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(2,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(3,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ac
+ad
+ad
+ad
+ad
+ac
+ae
+ae
+af
+ae
+ae
+ae
+ae
+ae
+ae
+ae
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(4,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ag
+ah
+ai
+aj
+aj
+ag
+ak
+pN
+ak
+al
+ak
+al
+ak
+al
+ak
+ae
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(5,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ag
+ah
+ai
+am
+ai
+ag
+ak
+ak
+ak
+ak
+ak
+ak
+ak
+ak
+ak
+ae
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(6,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ag
+an
+ai
+em
+ai
+ag
+ak
+ao
+ak
+ak
+el
+ek
+ak
+ak
+ak
+ae
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(7,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ag
+aj
+am
+ai
+ap
+ag
+ak
+ak
+ak
+ak
+ak
+ak
+ak
+ak
+ak
+ae
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(8,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ac
+ad
+ad
+aq
+ad
+ac
+ak
+ak
+ak
+ak
+ar
+ar
+ak
+ak
+as
+ae
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(9,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ae
+ak
+ak
+ak
+ak
+ak
+ak
+ae
+ae
+ak
+ak
+ak
+ak
+at
+ae
+ae
+ak
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+au
+av
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(10,1,1) = {"
+aa
+ab
+ab
+ab
+aa
+aa
+aa
+ab
+ab
+ae
+ae
+ae
+ae
+ae
+ae
+ae
+ae
+af
+ae
+hq
+at
+at
+ae
+ae
+ae
+aw
+ak
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ak
+ak
+av
+av
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(11,1,1) = {"
+aa
+ae
+ae
+ab
+ab
+ab
+ab
+ab
+ae
+ae
+ae
+ae
+ae
+ae
+ae
+ax
+ax
+ax
+ax
+ax
+ax
+at
+ae
+ae
+aw
+aw
+aw
+ak
+aa
+aa
+aa
+aa
+aa
+aa
+ak
+av
+av
+av
+av
+av
+av
+aa
+aa
+aa
+aa
+aa
+"}
+(12,1,1) = {"
+aa
+ae
+ae
+ae
+ae
+af
+ax
+ax
+ax
+ax
+ax
+aw
+aw
+aw
+ax
+ax
+ax
+ax
+ax
+ax
+ax
+ak
+ae
+ae
+ae
+aw
+ay
+Ba
+az
+aa
+aa
+aa
+aa
+ak
+ak
+av
+av
+av
+av
+av
+av
+aa
+aa
+aa
+aa
+aa
+"}
+(13,1,1) = {"
+aa
+ae
+ae
+ax
+ax
+ax
+ax
+ax
+ax
+ax
+ax
+ax
+ax
+ax
+ax
+ax
+ak
+ak
+ax
+ax
+ax
+ax
+ax
+ax
+ax
+ax
+ax
+aw
+aA
+aa
+aa
+aB
+ae
+ak
+ak
+av
+av
+av
+av
+av
+av
+av
+aa
+aa
+aa
+aa
+"}
+(14,1,1) = {"
+aa
+ax
+ax
+ax
+eo
+ax
+ax
+ax
+ax
+ax
+ax
+ax
+ax
+ax
+ax
+ak
+ar
+at
+at
+ak
+ax
+ax
+ax
+eo
+ax
+ax
+ax
+ax
+aC
+aD
+aC
+aE
+ae
+ak
+av
+av
+av
+av
+av
+av
+av
+av
+av
+aa
+aa
+aa
+"}
+(15,1,1) = {"
+aa
+ax
+ax
+ax
+ax
+ax
+ax
+aw
+aw
+ae
+ae
+at
+ac
+aF
+ac
+aG
+aG
+aG
+aG
+aG
+aG
+ac
+ae
+ae
+ae
+aH
+ae
+ak
+ax
+ax
+ax
+ae
+ae
+ak
+av
+av
+av
+av
+av
+av
+av
+av
+av
+av
+aa
+aa
+"}
+(16,1,1) = {"
+aa
+ax
+ax
+ae
+ae
+aw
+aw
+aw
+aI
+ae
+at
+at
+aJ
+ak
+ak
+ak
+ak
+ak
+ak
+ak
+ak
+aK
+ae
+ae
+ae
+ae
+aL
+ae
+ax
+ax
+ax
+af
+hq
+ak
+av
+av
+av
+av
+av
+ak
+av
+av
+av
+av
+aa
+aa
+"}
+(17,1,1) = {"
+aa
+ae
+af
+aw
+aw
+aw
+aw
+aw
+aw
+at
+at
+ak
+aJ
+ak
+ak
+ak
+ax
+en
+ax
+ak
+ak
+aK
+ak
+aM
+aM
+ae
+aN
+ae
+ax
+ax
+ax
+aM
+ak
+ak
+av
+av
+av
+av
+ak
+ak
+ak
+av
+av
+av
+av
+aa
+"}
+(18,1,1) = {"
+aa
+ae
+ak
+aw
+aw
+aw
+aw
+aw
+aw
+at
+at
+ak
+aJ
+ak
+ax
+ax
+aO
+aO
+aO
+ax
+ak
+aK
+aP
+ae
+aM
+ae
+aN
+aN
+ax
+ax
+aI
+aM
+ak
+ak
+ax
+av
+av
+ak
+ak
+ak
+ak
+av
+av
+av
+av
+aa
+"}
+(19,1,1) = {"
+aa
+aQ
+ak
+ak
+aw
+aw
+ak
+aR
+aS
+at
+ak
+ak
+aJ
+aT
+ax
+aT
+ax
+aO
+aO
+aO
+aT
+aK
+aU
+aP
+ae
+ae
+aN
+aN
+ax
+ax
+aI
+aw
+ak
+ax
+ax
+ax
+ak
+ak
+ak
+ak
+ak
+ax
+av
+av
+av
+aa
+"}
+(20,1,1) = {"
+aa
+aw
+aQ
+aV
+aV
+aW
+aX
+ae
+ak
+at
+aY
+aZ
+aZ
+ac
+eF
+ac
+ag
+ba
+ba
+ba
+ac
+bb
+bb
+bc
+ae
+ae
+ae
+aN
+ax
+eo
+aw
+aw
+ax
+ax
+ax
+ax
+ax
+ax
+ak
+ak
+ax
+ax
+av
+av
+av
+aa
+"}
+(21,1,1) = {"
+aa
+aw
+aY
+aY
+ak
+ae
+bd
+ae
+ae
+aN
+aZ
+aZ
+be
+bf
+bf
+ad
+ac
+bg
+ak
+bh
+bi
+bj
+bb
+bb
+bk
+ae
+ae
+aL
+ak
+ax
+aw
+aw
+ax
+ax
+ax
+ak
+ak
+ax
+ax
+ak
+ax
+ax
+av
+av
+av
+aa
+"}
+(22,1,1) = {"
+aa
+aw
+aw
+aY
+aY
+aL
+ae
+ae
+aM
+aN
+aZ
+bl
+bf
+bf
+bf
+ac
+ac
+bm
+ax
+ax
+ep
+aO
+bn
+bb
+bo
+at
+ae
+bp
+ak
+ax
+aw
+ax
+bq
+br
+bs
+bt
+bm
+ak
+ax
+ax
+ax
+av
+av
+av
+av
+aa
+"}
+(23,1,1) = {"
+aa
+aw
+ak
+aY
+ae
+aN
+eq
+aM
+aM
+ae
+ac
+bu
+bv
+bf
+bw
+bx
+by
+aD
+bz
+bA
+ax
+ax
+aO
+ad
+bo
+at
+at
+bp
+ae
+ax
+ax
+ax
+bB
+bC
+bD
+ac
+bE
+ak
+ak
+ax
+av
+av
+av
+av
+av
+aa
+"}
+(24,1,1) = {"
+aa
+aw
+ak
+aM
+ae
+aN
+ae
+aM
+at
+ae
+bF
+bG
+er
+ai
+bw
+bE
+ax
+ax
+ax
+ax
+ax
+ax
+ax
+ac
+bI
+ax
+SG
+ae
+ae
+ae
+ax
+ax
+bB
+bC
+bD
+bD
+bE
+ak
+ak
+av
+av
+av
+av
+av
+aa
+aa
+"}
+(25,1,1) = {"
+aa
+aw
+ak
+aM
+aM
+aN
+aN
+ae
+at
+bF
+bF
+bJ
+bH
+ai
+ai
+bK
+ax
+bL
+bM
+bN
+bO
+ax
+ax
+eE
+ax
+ax
+ax
+ae
+ae
+ae
+ax
+ax
+bB
+bC
+es
+bD
+bE
+ak
+av
+av
+av
+av
+av
+av
+aa
+aa
+"}
+(26,1,1) = {"
+aa
+aw
+aw
+ae
+aM
+aN
+aN
+ae
+ae
+ae
+bF
+bR
+bH
+ai
+bS
+bT
+ax
+ax
+bU
+ax
+ax
+ax
+bV
+ac
+bI
+ax
+ax
+ax
+bW
+ae
+ax
+ax
+bB
+bX
+bQ
+bY
+bE
+ak
+av
+av
+av
+av
+av
+av
+aa
+aa
+"}
+(27,1,1) = {"
+aa
+aw
+aw
+aw
+ae
+ae
+aN
+ae
+ae
+aN
+ac
+bZ
+ca
+eu
+cb
+cc
+cd
+ce
+bA
+bA
+ax
+ax
+cf
+ad
+aN
+et
+ax
+ax
+ae
+ax
+eo
+ax
+cg
+ac
+bQ
+ch
+bE
+av
+av
+av
+av
+av
+av
+av
+aa
+aa
+"}
+(28,1,1) = {"
+aa
+aw
+aw
+aw
+ae
+ae
+ae
+ci
+ae
+aN
+cj
+ck
+cl
+ai
+ai
+ac
+ac
+aD
+ax
+ax
+ev
+ak
+cm
+aZ
+aN
+ae
+cn
+ax
+af
+ax
+ax
+ax
+aC
+co
+cp
+cq
+cr
+av
+av
+av
+av
+av
+av
+aa
+aa
+aa
+"}
+(29,1,1) = {"
+aa
+aw
+aw
+aw
+aw
+ae
+ae
+bd
+ae
+at
+cj
+cj
+cs
+ct
+ai
+ad
+ac
+cu
+cm
+cv
+cv
+cw
+aZ
+aZ
+ak
+bp
+ae
+ax
+ae
+ax
+ax
+ax
+ax
+aC
+cx
+cr
+ak
+av
+av
+av
+av
+av
+av
+aa
+aa
+aa
+"}
+(30,1,1) = {"
+aa
+aw
+aw
+aw
+aw
+ae
+ae
+bd
+ae
+at
+at
+cj
+cj
+ac
+eF
+ac
+ag
+ba
+ba
+ba
+ac
+aZ
+aZ
+ak
+ak
+bp
+ae
+ax
+aL
+ax
+ax
+ax
+cy
+cz
+ae
+ak
+ak
+ak
+av
+av
+av
+av
+av
+av
+aa
+aa
+"}
+(31,1,1) = {"
+aa
+aw
+aw
+aw
+aw
+ae
+ae
+bd
+ae
+ae
+at
+at
+at
+cA
+cB
+cC
+ae
+cD
+cE
+ae
+cF
+aN
+ak
+ak
+ak
+cG
+ae
+ax
+ax
+ax
+ax
+ae
+ae
+ae
+ae
+ae
+ak
+ak
+av
+av
+av
+av
+av
+aa
+aa
+aa
+"}
+(32,1,1) = {"
+aa
+aw
+aw
+aw
+eA
+ae
+aM
+bd
+ae
+ae
+ae
+at
+at
+cH
+ae
+ae
+cI
+ae
+cJ
+ae
+ae
+nT
+aw
+aw
+ak
+ae
+cG
+ax
+ax
+ax
+ax
+ae
+ae
+ae
+ae
+ae
+ak
+ak
+ak
+av
+av
+av
+aa
+aa
+aa
+aa
+"}
+(33,1,1) = {"
+aa
+aw
+aw
+aw
+aw
+aM
+aM
+bd
+ae
+ae
+ae
+ae
+ae
+cK
+ae
+cB
+ex
+ae
+cJ
+ae
+ae
+aw
+aw
+aw
+ae
+ae
+aN
+ax
+ew
+ax
+ae
+af
+aZ
+aZ
+ac
+ag
+ac
+bb
+ak
+av
+av
+av
+av
+aa
+aa
+aa
+"}
+(34,1,1) = {"
+aa
+aw
+aw
+aw
+aw
+aM
+aL
+ae
+ae
+aM
+ae
+ae
+eq
+cL
+ae
+ae
+ae
+cI
+cJ
+ae
+aw
+aw
+aw
+aM
+ae
+aN
+aN
+ax
+ax
+ax
+cM
+aZ
+aZ
+cN
+cO
+cP
+ak
+ac
+ak
+av
+av
+av
+aa
+aa
+aa
+aa
+"}
+(35,1,1) = {"
+aa
+aw
+aw
+aw
+aw
+ak
+ae
+ae
+ae
+aM
+aM
+ae
+ae
+cK
+ae
+cQ
+ae
+ae
+cR
+aw
+aw
+aw
+aw
+aM
+ae
+aN
+ak
+ax
+ax
+cS
+at
+aZ
+ak
+ak
+cO
+ey
+ak
+ba
+ak
+ak
+au
+aa
+aa
+aa
+aa
+aa
+"}
+(36,1,1) = {"
+aa
+aw
+aw
+aw
+ak
+ak
+ae
+ae
+ae
+ae
+aM
+ae
+ae
+ac
+cU
+ac
+cV
+cV
+ac
+aw
+aw
+aw
+ak
+ae
+ae
+aL
+as
+ax
+ax
+ax
+at
+ac
+ak
+ak
+cO
+ak
+cT
+ba
+ae
+ak
+au
+au
+aa
+aa
+aa
+aa
+"}
+(37,1,1) = {"
+aa
+aw
+aw
+aw
+ak
+ak
+aN
+ae
+ae
+aw
+aw
+aw
+aw
+aw
+ak
+ak
+ae
+ae
+at
+ak
+ak
+ae
+ae
+ae
+ae
+ae
+ax
+ax
+ax
+ax
+ax
+bP
+ak
+ax
+cW
+cX
+ak
+ac
+ae
+ak
+au
+aa
+aa
+aa
+aa
+aa
+"}
+(38,1,1) = {"
+aa
+aw
+aw
+aw
+ak
+ak
+aN
+eq
+ae
+aw
+ac
+cY
+cY
+cY
+ad
+ac
+ae
+ae
+cY
+cY
+cY
+cY
+ae
+ae
+ae
+ae
+ak
+ax
+ax
+ax
+ax
+ac
+hq
+ax
+cO
+ax
+cP
+aZ
+ae
+ae
+au
+aa
+aa
+aa
+aa
+aa
+"}
+(39,1,1) = {"
+aa
+aw
+aw
+aw
+ak
+ae
+aN
+aN
+ae
+aw
+ag
+cZ
+da
+bQ
+bQ
+db
+ae
+ae
+dc
+eo
+dd
+cY
+ae
+ae
+ae
+ae
+ak
+ak
+ax
+ax
+ak
+ba
+ax
+ax
+ac
+cO
+aZ
+aZ
+ae
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+"}
+(40,1,1) = {"
+aa
+de
+aw
+ak
+ak
+aM
+ae
+aN
+ae
+ak
+df
+dg
+dg
+ez
+bQ
+db
+ae
+ae
+cY
+ax
+dh
+cY
+ae
+ae
+at
+ae
+eq
+ak
+ax
+ax
+ak
+ba
+ax
+ax
+di
+dj
+aZ
+ae
+ae
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(41,1,1) = {"
+aa
+de
+aw
+ak
+aM
+aM
+ae
+aL
+ae
+ak
+ag
+dk
+cZ
+dg
+dg
+dl
+ae
+ae
+dc
+ax
+dd
+cY
+ae
+at
+at
+at
+ae
+ak
+ax
+ax
+ar
+ba
+dm
+ax
+ax
+dn
+ac
+ae
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(42,1,1) = {"
+aa
+de
+aw
+aw
+aM
+ae
+ae
+bd
+ae
+ae
+ac
+do
+ad
+dp
+ad
+ac
+ak
+ak
+cY
+cY
+cY
+cY
+ae
+ae
+SG
+at
+at
+ak
+ax
+ax
+ar
+ba
+dm
+ax
+ak
+cN
+ba
+ae
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(43,1,1) = {"
+aa
+de
+de
+aw
+aw
+ae
+ae
+dq
+dr
+ae
+ae
+ae
+ae
+ae
+ae
+ae
+ae
+ae
+aN
+aN
+aw
+ak
+ak
+ae
+ae
+ds
+ak
+ax
+ax
+ax
+ak
+ba
+ax
+ak
+dt
+ak
+ba
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(44,1,1) = {"
+aa
+de
+de
+aw
+aw
+aw
+ae
+ae
+ae
+dq
+dr
+aL
+ae
+at
+at
+ae
+ae
+ae
+ae
+aN
+aY
+du
+dr
+dr
+ds
+ae
+ak
+ax
+ax
+ax
+ak
+ba
+cW
+cO
+ac
+cO
+ba
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(45,1,1) = {"
+aa
+de
+de
+aw
+aw
+aw
+ae
+ae
+ae
+aN
+cY
+cY
+cY
+cY
+at
+ac
+cY
+cY
+cY
+ad
+ac
+aL
+aN
+ae
+ae
+ae
+ak
+ax
+ax
+ax
+as
+cj
+cX
+ak
+dv
+dd
+ba
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(46,1,1) = {"
+aa
+de
+de
+de
+aw
+aw
+eA
+ae
+aN
+ae
+dc
+ax
+dd
+cY
+ae
+ag
+cZ
+da
+bQ
+bQ
+db
+ae
+aN
+aN
+ae
+ae
+ak
+ax
+ax
+eo
+ak
+cj
+cj
+dw
+ak
+ak
+ba
+ae
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(47,1,1) = {"
+aa
+dx
+de
+de
+aw
+aw
+aw
+aw
+aN
+aM
+cY
+Mt
+dh
+cY
+ae
+df
+dg
+ez
+dg
+bQ
+db
+aw
+aZ
+aZ
+ag
+ac
+bb
+ak
+ax
+ax
+ax
+ak
+cj
+cj
+cP
+ak
+ac
+ae
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(48,1,1) = {"
+aa
+dx
+dx
+de
+de
+aw
+aw
+aw
+ae
+ae
+dc
+ax
+dd
+cY
+ae
+ag
+dk
+cZ
+dg
+dg
+dl
+aw
+aZ
+dy
+dz
+dA
+bb
+bb
+ax
+ax
+ax
+ak
+ak
+cj
+ba
+ba
+aZ
+ae
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(49,1,1) = {"
+aa
+dx
+dx
+de
+de
+de
+aw
+aw
+aw
+aw
+cY
+cY
+cY
+cY
+aw
+ac
+do
+ad
+dp
+ad
+ac
+aw
+ad
+dB
+ax
+ax
+dC
+ac
+bI
+ax
+ax
+ak
+ak
+ae
+at
+at
+ae
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(50,1,1) = {"
+aa
+dx
+dx
+dx
+de
+de
+de
+eA
+aw
+aw
+aw
+aw
+aw
+aw
+aw
+aI
+aI
+aw
+ae
+aN
+ae
+aw
+ad
+dD
+ax
+en
+ak
+bP
+ax
+ax
+ax
+ax
+ak
+aM
+ae
+at
+ae
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(51,1,1) = {"
+aa
+dx
+dx
+dx
+dx
+de
+de
+de
+aw
+aw
+aw
+aw
+aw
+aw
+aw
+aw
+aI
+aw
+aw
+ae
+ae
+ae
+ad
+bA
+eB
+ak
+ak
+ac
+dE
+ax
+ax
+ax
+ak
+aM
+aM
+ae
+at
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(52,1,1) = {"
+aa
+dx
+dx
+dx
+dx
+dx
+de
+de
+de
+aw
+Ba
+aw
+aw
+aw
+aw
+aw
+aw
+aw
+aw
+ae
+aN
+ae
+ad
+dF
+bA
+ak
+ac
+ad
+ak
+ax
+ax
+ax
+as
+ak
+ar
+ae
+eq
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(53,1,1) = {"
+aa
+dx
+dx
+dx
+dx
+dx
+dx
+de
+de
+de
+aw
+aw
+aw
+aw
+aw
+aw
+aw
+aw
+aw
+aw
+aN
+aN
+ad
+ax
+ak
+ak
+ac
+ac
+ac
+ax
+ax
+ax
+ax
+ax
+ak
+ak
+ae
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(54,1,1) = {"
+aa
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+de
+de
+de
+aw
+aw
+aw
+aw
+aw
+aw
+aw
+aw
+aw
+aw
+aN
+cj
+dG
+dH
+dI
+aZ
+aZ
+ak
+ax
+ax
+ax
+ax
+ax
+ax
+ak
+ak
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(55,1,1) = {"
+aa
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+de
+de
+de
+aw
+aw
+aw
+aw
+aw
+aw
+aw
+aw
+aw
+aw
+aN
+cj
+cj
+ag
+ac
+aZ
+af
+ak
+ax
+ax
+ax
+aw
+cY
+dJ
+cY
+ak
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(56,1,1) = {"
+aa
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+de
+de
+aw
+aw
+aw
+aw
+aw
+aw
+eC
+aw
+aw
+aw
+dK
+ae
+aw
+aw
+aw
+dL
+ak
+ax
+ax
+ax
+aw
+dM
+dN
+dM
+ae
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(57,1,1) = {"
+aa
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+de
+de
+aw
+aw
+aw
+aw
+aw
+aw
+aw
+aw
+aw
+dO
+ae
+nT
+aw
+ae
+ae
+aM
+ax
+ax
+ax
+ew
+cY
+dM
+cY
+ae
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(58,1,1) = {"
+aa
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+de
+de
+aw
+aw
+aw
+aw
+aw
+aw
+aw
+aw
+aw
+dO
+dP
+ae
+ae
+ae
+aM
+aM
+ax
+ax
+ax
+ax
+aw
+aw
+ae
+ab
+dQ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(59,1,1) = {"
+aa
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+de
+aw
+aw
+aw
+aw
+aw
+aw
+aw
+aw
+ae
+ae
+dO
+dr
+ae
+ae
+aM
+ax
+ax
+ax
+ax
+aw
+aw
+ae
+aw
+dQ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(60,1,1) = {"
+aa
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+de
+de
+aw
+aw
+aw
+aw
+aw
+aw
+aw
+ae
+ae
+DI
+dR
+dr
+ae
+ae
+ax
+ax
+ax
+aw
+dr
+dr
+dS
+dQ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(61,1,1) = {"
+aa
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+de
+de
+de
+aw
+aw
+aw
+aw
+aw
+ae
+at
+at
+at
+at
+dO
+dr
+bP
+dT
+bP
+ds
+ae
+aw
+aw
+dQ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(62,1,1) = {"
+aa
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+de
+de
+de
+Ba
+aw
+aw
+aw
+aw
+aw
+aw
+at
+at
+at
+ae
+ax
+ax
+ax
+ae
+aw
+aw
+Ba
+dQ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(63,1,1) = {"
+aa
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+de
+de
+de
+aw
+aw
+aw
+aw
+aw
+aw
+aw
+ae
+he
+ae
+ax
+ax
+ax
+aw
+aw
+aw
+dQ
+dQ
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(64,1,1) = {"
+aa
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+de
+de
+de
+de
+de
+de
+aw
+aw
+aw
+aw
+aw
+ae
+ax
+ax
+ax
+aw
+aw
+aw
+aw
+dQ
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(65,1,1) = {"
+aa
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+de
+de
+de
+de
+de
+aw
+aw
+ay
+ax
+ax
+ax
+aw
+aw
+aw
+aw
+dQ
+au
+aa
+aa
+aa
+aa
+aa
+"}
+(66,1,1) = {"
+aa
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+de
+de
+de
+de
+dU
+dV
+dW
+dX
+dY
+de
+aw
+aw
+aw
+dQ
+au
+aa
+aa
+aa
+aa
+"}
+(67,1,1) = {"
+aa
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dZ
+bC
+bf
+bY
+ea
+eb
+de
+de
+de
+de
+au
+aa
+aa
+aa
+aa
+"}
+(68,1,1) = {"
+aa
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+ec
+bC
+bf
+bY
+ed
+dx
+dx
+dx
+de
+de
+de
+aa
+aa
+aa
+aa
+"}
+(69,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+de
+de
+eb
+de
+dZ
+bC
+bf
+bY
+ed
+dx
+dx
+dx
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(70,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+de
+de
+de
+ak
+ak
+ax
+ee
+ef
+eg
+eh
+ei
+dx
+dx
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(71,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+de
+de
+de
+ak
+ak
+ak
+ax
+ax
+ax
+de
+ae
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(72,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+au
+au
+ak
+ak
+ak
+ax
+ax
+ax
+ax
+ax
+ax
+ae
+ab
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(73,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+au
+au
+ax
+ax
+ax
+ax
+ej
+ej
+ej
+ab
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(74,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+de
+de
+eD
+de
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(75,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}

@@ -2642,7 +2642,7 @@
 	sheathe_icon = "wazialong"
 	bigboy = TRUE
 
-/obj/item/rogueweapon/example/koruu_etrusca
+/obj/item/rogueweapon/example/pneumothorax_etrusc
 	name = "Colada"
 	desc = "The wounds received in battle bestow honor, they do not take it away..."
 	icon_state = "waziaetrusc"
@@ -2650,7 +2650,7 @@
 	sheathe_icon = "waziaetrusc"
 	bigboy = TRUE
 
-/obj/item/rogueweapon/example/koruu_judgement
+/obj/item/rogueweapon/example/pneumothorax_judgement
 	name = "A Durthurian Tale"
 	desc = "Strength Above All. To Protect What We Love."
 	icon_state = "waziajudgement"

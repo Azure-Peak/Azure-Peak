@@ -17,7 +17,7 @@
 	icon_dead = "drider_dead"
 	animal_species = null
 	butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/spider = 3, /obj/item/natural/bone = 3)
-	base_intents = list(/datum/intent/simple/bite/drider)
+	base_intents = list(/datum/intent/simple/bite/drider, /datum/intent/simple/bite/crunch/committed, /datum/intent/simple/maul)
 	health = DRIDER_HEALTH
 	maxHealth = DRIDER_HEALTH
 	melee_damage_lower = 50

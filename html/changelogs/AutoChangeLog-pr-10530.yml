@@ -1,0 +1,15 @@
+author: "WeNeedMorePhoron"
+delete-after: True
+changes:
+  - rscdel: "Removed the concept of freely picking poke spells. Greater Arcyne Bolt is now Arcyne Bolt, it is now pierce. Mystagogue and Heir's Offense bundle now gain the Arcyne Bolt instead of Arcyne Lance. Maestro's Cipher and Rituos no longer gain a poke spell. They gain Arcane Diagnosis and Noechian Analyze."
+  - balance: "Bard Rework / Nerf 2. T1 Bards no longer gain vicious mockery unless you're a xylixian miraclist. They no longer have Rhythm (exempting spellsinger). Cantor (Inspiration), Vaquero (Bardic Inspiration) and Psyaltrist loses 1 SPD."
+  - balance: "Maestro Expert subclasses goes from 2 SPD to 1 SPD. Boomwhacker loses 1 STR. Vampire Guard Bard gives 1 SPD. Bard gain a sword choice and no statweight reduction as they lose an entire weapon skill over duelist / other dexpert ."
+  - balance: "generally speaking, Rhythm goes from 7 to 15 seconds CD to lower its oppressiveness. Crescendo now only need 2 rhythm and has 45 seconds before decaying. Vicious Mockery no longer stack and deals -1 SPD and -1 WIL. In general, bards will now follow the idea that they will sacrifice raw stats they must make up for through their buffs compared to their conventional dexpert counterpart, OR lose a single skill level (I.e. adv. bard)"
+  - rscdel: "Maestro has lost the Allegro mechanics."
+  - balance: "Psyaltrist is now locked to T1 bard and t1 miracles."
+  - balance: "Spellsinger is no longer a sorcerer subtype, no lonhave arcyne lance and vicious mockery. They keep Rhythm. They keep Jman sword and sabre, and can pick 1 rhythm as an exemption to the rules. They gain bolstering note with 8 seconds CD that pierces 3 target and grant them stam."
+  - balance: "Noc Missionary's Magister Greater Arcyne Bolt has been swapped out for Arcyne Bolt, Arcyne Forge and Mending. Arcyne Bolt replaces their divine bolt. Enchanter's Stygian Effloresence has been replaced with Battle Ward."
+  - balance: "Vizier lost Acceleration, Shadowstep and the Free Bolt. They gain Kinetic Pulse to replace poke spell. Yogi gained free Mending. Restoration goes from 0 to 30 stamina. Restoration Healing no longer heal 8% of the limb's damage per tick. Blood restored per tick halved. No longer gives target stamina and energy. This bring it much closer in line with a normal miracle instead of restoring 3x the blood and functionally making someone unkillable"
+  - bugfix: "Stamina Regeneration is no longer paused by things like Rhapsody and other similar effects."
+  - bugfix: "Healing from regeneration now ends when a song is swapped or stopped"
+  - bugfix: "Cantor's calling is now picked in the modal"
