@@ -689,7 +689,7 @@ LICH SKELETONS
 		if("phalangite")
 			questions["Spear"] = list("Ancient Spear", "Ancient Bardiche")
 		if("macebearer")
-			questions["Weapon"] = list("Ancient Mace", "Ancient Warhammer", "Ancient Grand Mace", "Ancient Alloy Axe", "Steel Greataxe")
+			questions["Weapon"] = list("Ancient Mace", "Ancient Warhammer", "Ancient Grand Mace", "Ancient Flail", "Ancient Alloy Axe", "Steel Greataxe")
 	questions["Cloak"] = list("Black Tabard", "Black Jupon", "Black Toga")
 	var/list/answers = H.select_skeleton_features(TRUE, questions, name_role = "FORTIFIED SKELETON")
 	// used to handle skill assignment automatically
@@ -720,6 +720,8 @@ LICH SKELETONS
 				if("Ancient Grand Mace")
 					r_hand = granted_weapon = /obj/item/rogueweapon/mace/goden/steel/paalloy
 					backr = /obj/item/rogueweapon/scabbard/gwstrap
+				if("Ancient Flail")
+					beltr = granted_weapon = /obj/item/rogueweapon/flail/sflail/paflail
 				if("Ancient Alloy Axe")
 					beltr = granted_weapon = /obj/item/rogueweapon/stoneaxe/woodcut/steel/paaxe
 				if("Steel Greataxe")
