@@ -1,4 +1,5 @@
 /mob/living/carbon/human/species/lizardfolk/drakkyn_thrall
+	MAP_LABEL("ZARD - THRALL")
 	name = "drakkyn thrall"
 	npc_archetype = /datum/npc_archetype/highwayman/mount_reaver/drakkyn_thrall
 	ai_controller = /datum/ai_controller/human_npc
@@ -8,14 +9,17 @@
 	threat_point = THREAT_TOUGH
 
 /mob/living/carbon/human/species/lizardfolk/drakkyn_thrall/archer
+	MAP_LABEL("ZARD - T ARC")
 	npc_archetype = /datum/npc_archetype/highwayman/archer/drakkyn_thrall
 	threat_point = THREAT_HIGH
 
 /mob/living/carbon/human/species/lizardfolk/drakkyn_thrall/pyromancer
+	MAP_LABEL("ZARD - T PYRO")
 	npc_archetype = /datum/npc_archetype/highwayman/caster/pyromancer/drakkyn_thrall
 	threat_point = THREAT_HIGH + THREAT_CASTER_PREMIUM
 
 /mob/living/carbon/human/species/lizardfolk/drakkyn_thrall/guard
+	MAP_LABEL("ZARD - T GUARD")
 	npc_archetype = /datum/npc_archetype/highwayman/road_knight/drakkyn_thrall
 	threat_point = THREAT_DEADLY
 
