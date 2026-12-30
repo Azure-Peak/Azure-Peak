@@ -252,6 +252,25 @@
 		/datum/npc_loadout/kit/outlaw_satchel,
 	)
 
+/datum/npc_archetype/outlaw/paladin/ravox/infamous
+	threat_point = THREAT_APEX
+	stat_modifiers = list("strength" = 2, "constitution" = 2, "willpower" = 2)
+	custom_fit_kit = TRUE
+	armor_training = ARMOR_CLASS_HEAVY
+	skills = list(
+		/datum/skill/combat/swords = SKILL_LEVEL_EXPERT,
+		/datum/skill/combat/maces = SKILL_LEVEL_EXPERT,
+		/datum/skill/combat/whipsflails = SKILL_LEVEL_EXPERT,
+		/datum/skill/combat/shields = SKILL_LEVEL_EXPERT,
+		/datum/skill/magic/holy = SKILL_LEVEL_EXPERT,
+	)
+	loadouts = list(
+		/datum/npc_loadout/armor/paladin/infamous,
+		/datum/npc_loadout/weapon/paladin/infamous,
+		/datum/npc_loadout/kit/paladin/ravox,
+		/datum/npc_loadout/kit/outlaw_satchel,
+	)
+
 /datum/npc_archetype/outlaw/paladin/astrata
 	name = "Fallen Paladin (Astrata)"
 	patron = /datum/patron/divine/astrata
@@ -546,6 +565,23 @@
 	gloves = /obj/item/clothing/gloves/roguetown/chain/iron
 	belt = /obj/item/storage/belt/rogue/leather
 
+/datum/npc_loadout/armor/paladin/infamous
+	head = list(
+		/obj/item/clothing/head/roguetown/helmet/bascinet/pigface = 1,
+		/obj/item/clothing/head/roguetown/helmet/heavy/guard = 1,
+		/obj/item/clothing/head/roguetown/helmet/heavy/bucket = 1,
+		/obj/item/clothing/head/roguetown/helmet/heavy/knight = 1,
+		/obj/item/clothing/head/roguetown/helmet/heavy/knight/armet = 1,
+		/obj/item/clothing/head/roguetown/helmet/sallet/visored = 1,
+	)
+	neck = /obj/item/clothing/neck/roguetown/bevor
+	armor = /obj/item/clothing/suit/roguetown/armor/plate/cuirass
+	shirt = /obj/item/clothing/suit/roguetown/armor/chainmail/hauberk
+	gloves = /obj/item/clothing/gloves/roguetown/plate
+	wrists = /obj/item/clothing/wrists/roguetown/bracers
+	pants = /obj/item/clothing/under/roguetown/platelegs
+	shoes = /obj/item/clothing/shoes/roguetown/boots/armor
+
 /datum/npc_loadout/weapon/paladin
 	beltr = /obj/item/flashlight/flare/torch/lantern/prelit
 	backr = /obj/item/rogueweapon/shield/heater
@@ -554,6 +590,13 @@
 		list(/obj/item/rogueweapon/sword/short/messer/iron, /obj/item/rogueweapon/shield/iron),
 		list(/obj/item/rogueweapon/sword/sabre/iron, /obj/item/rogueweapon/shield/iron),
 		list(/obj/item/rogueweapon/sword/short/iron, /obj/item/rogueweapon/shield/iron),
+	)
+
+/datum/npc_loadout/weapon/paladin/infamous
+	weapons = list(
+		list(/obj/item/rogueweapon/sword/long, /obj/item/rogueweapon/shield/tower/metal),
+		list(/obj/item/rogueweapon/mace/steel, /obj/item/rogueweapon/shield/tower/metal),
+		list(/obj/item/rogueweapon/flail/sflail, /obj/item/rogueweapon/shield/tower/metal),
 	)
 
 /datum/npc_loadout/weapon/paladin/apply_weapons(datum/outfit/npc/outfit)

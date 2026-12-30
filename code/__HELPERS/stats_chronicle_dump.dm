@@ -64,6 +64,7 @@
 	out += chronicle_section_merchant_ships()
 	out += chronicle_section_navigator_buckets()
 	out += chronicle_section_banking()
+	out += chronicle_section_ventures()
 	out += chronicle_section_contracts()
 	out += chronicle_section_events()
 	out += chronicle_section_favors()
@@ -224,6 +225,25 @@
 	out += chronicle_kv("Noble estates revenue", "[GLOB.azure_round_stats[STATS_NOBLE_INCOME_TOTAL]]")
 	out += chronicle_kv("Loans issued", "[GLOB.azure_round_stats[STATS_LOANS_ISSUED]]")
 	out += chronicle_kv("Loans defaulted", "[GLOB.azure_round_stats[STATS_LOANS_DEFAULTED]]")
+	out += "\n"
+	return jointext(out, "")
+
+/proc/chronicle_section_ventures()
+	var/list/out = list()
+	out += chronicle_section_header("Smuggling, Vaults & Dungeons")
+	out += chronicle_kv("Orders (taken / delivered / seized / failed)", "[GLOB.azure_round_stats[STATS_SMUGGLING_ORDERS_TAKEN] || 0] / [GLOB.azure_round_stats[STATS_SMUGGLING_ORDERS_DELIVERED] || 0] / [GLOB.azure_round_stats[STATS_SMUGGLING_ORDERS_SEIZED] || 0] / [GLOB.azure_round_stats[STATS_SMUGGLING_ORDERS_FAILED] || 0]")
+	out += chronicle_kv("Smuggling paid (carrier / bathhouse)", "[GLOB.azure_round_stats[STATS_SMUGGLING_PAID_TO_CARRIERS] || 0] / [GLOB.azure_round_stats[STATS_SMUGGLING_PAID_TO_BATHHOUSE] || 0]")
+	out += chronicle_kv("Seizure bounties", "[GLOB.azure_round_stats[STATS_SMUGGLING_PAID_FOR_SEIZURES] || 0]")
+	out += chronicle_kv("Bathhouse vault (income / tithe)", "[GLOB.azure_round_stats[STATS_BATHMATRON_VAULT_TOTAL_REVENUE] || 0] / [GLOB.azure_round_stats[STATS_BATHHOUSE_VAULT_TITHE] || 0]")
+	out += chronicle_kv("Keep vault income", "[GLOB.azure_round_stats[STATS_KEEP_VAULT_TOTAL_REVENUE] || 0]")
+	out += chronicle_kv("Artifacts shipped (count / mammons / favor)", "[GLOB.azure_round_stats[STATS_ARTIFACTS_SHIPPED] || 0] / [GLOB.azure_round_stats[STATS_ARTIFACT_SHIPMENT_REVENUE] || 0] / [GLOB.azure_round_stats[STATS_ARTIFACT_SHIPMENT_FAVOR] || 0]")
+	out += chronicle_kv("Dungeons cleared", "[GLOB.azure_round_stats[STATS_DUNGEONS_CLEARED] || 0]")
+	out += chronicle_kv("Dungeon challenges (taken / won)", "[GLOB.azure_round_stats[STATS_DUNGEON_CHALLENGES_TAKEN] || 0] / [GLOB.azure_round_stats[STATS_DUNGEON_CHALLENGES_WON] || 0]")
+	out += chronicle_kv("Dungeon valuables", "[GLOB.azure_round_stats[STATS_DUNGEON_VALUABLES_VALUE] || 0]")
+	out += chronicle_kv("Dungeon threat bands cleared", "[GLOB.azure_round_stats[STATS_DUNGEON_THREAT_BANDS] || 0]")
+	for(var/datum/dungeon/dungeon as anything in SSdungeons.dungeons)
+		if(dungeon.clear_count)
+			out += chronicle_kv("	[dungeon.name]", "[dungeon.clear_count]")
 	out += "\n"
 	return jointext(out, "")
 

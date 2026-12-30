@@ -63,6 +63,7 @@
 	name = "wooden window"
 	desc = "A window with a rough-hewn wood frame."
 	opacity = FALSE
+	npc_breakable = TRUE
 	max_integrity = 600
 
 /turf/closed/wall/mineral/rogue/wood/window/CanPass(atom/movable/mover, turf/target)
@@ -140,6 +141,7 @@
 	desc = "a natural window of dark wood, punched through the stump of a branch."
 	icon_state = "woodbarkwindow"
 	opacity = FALSE
+	npc_breakable = TRUE
 	max_integrity = 850
 
 /turf/closed/wall/mineral/rogue/woodbark/window/CanPass(atom/movable/mover, turf/target)
@@ -151,6 +153,7 @@
 	name = "dark wood window"
 	icon_state = "subwindow"
 	opacity = FALSE
+	npc_breakable = TRUE
 	max_integrity = 800
 
 /turf/closed/wall/mineral/rogue/wooddark/window/CanPass(atom/movable/mover, turf/target)
@@ -279,6 +282,7 @@
 	name = "stone window"
 	desc = "A window with a solid and sturdy stone frame."
 	opacity = FALSE
+	npc_breakable = TRUE
 	max_integrity = 800
 
 /turf/closed/wall/mineral/rogue/stone/window/CanPass(atom/movable/mover, turf/target)
@@ -295,6 +299,7 @@
 /turf/closed/wall/mineral/rogue/stone/window/unbreakable
 	name = "heavy stone window"
 	desc = "Seems nigh-indestructible"
+	npc_breakable = FALSE
 	max_integrity = 10000000
 	damage_deflection = 99999999
 
@@ -321,6 +326,7 @@
 
 /turf/closed/wall/mineral/rogue/stone/window/moss/unbreakable
 	desc = "Seems nigh-indestructible"
+	npc_breakable = FALSE
 	max_integrity = 10000000
 	damage_deflection = 99999999
 
@@ -441,6 +447,7 @@
 	name = "brick window"
 	desc = "A window with a solid and sturdy stone frame."
 	opacity = FALSE
+	npc_breakable = TRUE
 	max_integrity = 1400
 
 /////////////////

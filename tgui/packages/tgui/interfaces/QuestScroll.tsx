@@ -86,7 +86,7 @@ const BountyHeader = (props: {
             {fellowshipExtras > 0 &&
               ` (+${fellowshipExtras} > Contract Requirement. +${fellowshipThreatPct}% threat +${fellowshipRewardPct}% reward)`}
             {fellowshipMissing > 0 &&
-              ` (-${fellowshipMissing} < Contract Requirement.${fellowshipThreatPct < 0 ? ` ${fellowshipThreatPct}% threat.` : ''} Reward cut to those present)`}
+              ` (-${fellowshipMissing} < Contract Requirement.${fellowshipThreatPct < 0 ? ` ${fellowshipThreatPct}% threat.` : ''} ${fellowshipRewardPct < 0 ? `Reward ${fellowshipRewardPct}%` : 'Reward cut to those present'})`}
           </span>
           <span>Rewards: {fellowshipSplit ? 'Split' : 'Turned In'}</span>
         </>
@@ -142,6 +142,40 @@ const MarginaliaSection = (props: MarginaliaSectionProps) => {
           <Button onClick={() => act('call_wave')}>Provoke the next group of enemies</Button>
         </div>
       )}
+      {hasBlockadeTimer && !!data.blockade_final_offer && (
+        <>
+          <div style={marginaliaLine}>
+            <b>Would you like to provoke the next attack as a challenge?</b>
+          </div>
+          <div style={marginaliaLine}>
+            Provoking the next attack will give you a single artifact on
+            defeat of the boss, and some additional mammon that is tax free. The
+            blockade will be cleared regardless.
+          </div>
+          <div style={marginaliaLine}>
+            <Button onClick={() => act('call_wave')}>
+              Provoke the next group of enemies
+            </Button>
+          </div>
+          <div style={marginaliaLine}>
+            {data.blockade_large_party
+              ? 'A greater challenge will pull 1 to 2 ghosts to take over boss mobs, and will give you two artifacts on success.'
+              : `A greater challenge will summon 1 ghost to take over the boss mob, and will yield you one artifact on success, with a ${data.blockade_second_artifact_chance ?? 0}% chance of a second.`}{' '}
+            If you die, any
+            lost limbs, organs and head are reattached but you will NOT receive an
+            artifact.
+          </div>
+          <div style={marginaliaLine}>
+            <Button
+              disabled={!!data.blockade_greater_blocker}
+              tooltip={data.blockade_greater_blocker}
+              onClick={() => act('call_greater_challenge')}
+            >
+              Give me a GREATER challenge!
+            </Button>
+          </div>
+        </>
+      )}
       {hasHuntTimer && (
         <BlockadeTimer
           label={data.hunt_timer_label || ''}
@@ -150,7 +184,7 @@ const MarginaliaSection = (props: MarginaliaSectionProps) => {
       )}
       {!!data.blockade_armed && !data.blockade_timer_label && (
         <div style={marginaliaLine}>
-          <i>Travel to the blockade. The first wave begins when you arrive.</i>
+          <i>Travel to the blockade. The first attack begins when you arrive.</i>
         </div>
       )}
       {(!!data.armed || !!data.blockade_armed) && !data.complete && (
@@ -272,6 +306,7 @@ const WRIT_TYPE_RENDERERS: Record<string, WritRenderer> = {
 const FACTION_WRIT_RENDERERS: Record<string, WritRenderer> = {
   [FACTION_CAT_BEAST]: (props) => (
     <BeastWrit
+      named={props.data.named_target}
       nameSingular={props.data.faction_name_singular}
       realm={props.realm}
       crimes={props.crimes}

@@ -31,7 +31,8 @@
 	controller.set_blackboard_key(hiding_location_key, hiding_target)
 
 	basic_mob.face_atom(target)
-	basic_mob.a_intent = pick(basic_mob.possible_a_intents)
+	basic_mob.a_intent = basic_mob.choose_attack_intent(target)
+	basic_mob.used_intent = basic_mob.a_intent
 
 	var/turf/locked_turf = get_turf(target)
 	sleep(reaction_time)

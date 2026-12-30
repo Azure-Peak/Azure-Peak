@@ -60,6 +60,10 @@ export type QuestScrollData = {
   blockade_timer_seconds?: number;
   blockade_armed?: BooleanLike;
   blockade_can_call_wave?: BooleanLike;
+  blockade_final_offer?: BooleanLike;
+  blockade_greater_blocker?: string | null;
+  blockade_large_party?: BooleanLike;
+  blockade_second_artifact_chance?: number;
   armed?: BooleanLike;
   arrival_scan_range?: number;
   blockade_failed?: BooleanLike;

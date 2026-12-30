@@ -1,4 +1,5 @@
 /mob/living/carbon/human/species/human/northern/outlaw_ranger
+	MAP_LABEL("OUTLAW - RANGER")
 	npc_tactics = NPC_TACTICS_ELITE
 	ai_controller = /datum/ai_controller/human_npc/archer
 	faction = list(FACTION_DUNDEAD)

@@ -85,15 +85,7 @@
 /datum/action/cooldown/spell/blink/shadowstep
 	npc_min_range = 3
 	npc_max_range = 6
-	var/turf/npc_landing
-
-/datum/action/cooldown/spell/blink/shadowstep/proc/npc_landing_ok(turf/T)
-	var/turf/start = get_turf(owner)
-	if(!T || !start || T == start || get_dist(start, T) > max_range)
-		return FALSE
-	if(locate(/mob/living) in T)
-		return FALSE
-	return !arcyne_validate_blink_dest(T, owner) && !arcyne_validate_blink_path(start, T)
+	npc_escape = FALSE
 
 /datum/action/cooldown/spell/blink/shadowstep/npc_use_chance(atom/target)
 	npc_landing = null
@@ -110,16 +102,6 @@
 	. = SHADOWSTEP_SCORE
 	if(npc_target_shooting(victim))
 		. += SHADOWSTEP_SHOOTER_BONUS
-
-/datum/action/cooldown/spell/blink/shadowstep/npc_cast_target(atom/target)
-	var/turf/landing = npc_landing
-	npc_landing = null
-	return landing || get_turf(owner)
-
-/datum/action/cooldown/spell/blink/shadowstep/npc_cast_safe(atom/cast_on)
-	if(!npc_landing_ok(get_turf(cast_on)))
-		return FALSE
-	return ..()
 
 #undef SPELLFIST_EXTRA_HOSTILE_BONUS
 #undef FIST_SCORE

@@ -9,6 +9,7 @@
 		"royal_favors" = build_royal_favors_snapshot(),
 		"materials" = build_material_flow_snapshot(),
 		"crown_expenses" = build_crown_expense_snapshot(),
+		"ventures" = build_ventures_snapshot(),
 	)
 
 /datum/chronicle/proc/build_crown_expense_snapshot()
@@ -248,6 +249,42 @@
 		"copperface" = GLOB.azure_round_stats[STATS_COPPERFACE_VALUE_SPENT] || 0,
 		"purity" = GLOB.azure_round_stats[STATS_PURITY_VALUE_SPENT] || 0,
 		"peddler" = GLOB.azure_round_stats[STATS_PEDDLER_REVENUE] || 0,
+	)
+
+/datum/chronicle/proc/build_ventures_snapshot()
+	var/list/dungeon_rows = list()
+	for(var/datum/dungeon/dungeon as anything in SSdungeons.dungeons)
+		if(!dungeon.boss_spawn && !dungeon.clear_count)
+			continue
+		dungeon_rows += list(list(
+			"name" = dungeon.name,
+			"region" = dungeon.threat_region,
+			"clears" = dungeon.clear_count,
+		))
+	return list(
+		"orders_taken" = GLOB.azure_round_stats[STATS_SMUGGLING_ORDERS_TAKEN] || 0,
+		"orders_delivered" = GLOB.azure_round_stats[STATS_SMUGGLING_ORDERS_DELIVERED] || 0,
+		"orders_seized" = GLOB.azure_round_stats[STATS_SMUGGLING_ORDERS_SEIZED] || 0,
+		"orders_failed" = GLOB.azure_round_stats[STATS_SMUGGLING_ORDERS_FAILED] || 0,
+		"paid_to_carriers" = GLOB.azure_round_stats[STATS_SMUGGLING_PAID_TO_CARRIERS] || 0,
+		"paid_to_bathhouse" = GLOB.azure_round_stats[STATS_SMUGGLING_PAID_TO_BATHHOUSE] || 0,
+		"paid_for_seizures" = GLOB.azure_round_stats[STATS_SMUGGLING_PAID_FOR_SEIZURES] || 0,
+		"bathhouse_vault_income" = GLOB.azure_round_stats[STATS_BATHMATRON_VAULT_TOTAL_REVENUE] || 0,
+		"bathhouse_vault_tithe" = GLOB.azure_round_stats[STATS_BATHHOUSE_VAULT_TITHE] || 0,
+		"bathhouse_vault_artifacts" = length(get_vault_artifacts("bathhouse")),
+		"keep_vault_income" = GLOB.azure_round_stats[STATS_KEEP_VAULT_TOTAL_REVENUE] || 0,
+		"keep_vault_artifacts" = length(get_vault_artifacts("crown")),
+		"artifacts_shipped" = GLOB.azure_round_stats[STATS_ARTIFACTS_SHIPPED] || 0,
+		"artifact_revenue" = GLOB.azure_round_stats[STATS_ARTIFACT_SHIPMENT_REVENUE] || 0,
+		"artifact_favor" = GLOB.azure_round_stats[STATS_ARTIFACT_SHIPMENT_FAVOR] || 0,
+		"dungeons_cleared" = GLOB.azure_round_stats[STATS_DUNGEONS_CLEARED] || 0,
+		"challenges_taken" = GLOB.azure_round_stats[STATS_DUNGEON_CHALLENGES_TAKEN] || 0,
+		"challenges_won" = GLOB.azure_round_stats[STATS_DUNGEON_CHALLENGES_WON] || 0,
+		"valuables_value" = GLOB.azure_round_stats[STATS_DUNGEON_VALUABLES_VALUE] || 0,
+		"threat_bands" = GLOB.azure_round_stats[STATS_DUNGEON_THREAT_BANDS] || 0,
+		"blockades_fired" = GLOB.azure_round_stats[STATS_BLOCKADES_FIRED] || 0,
+		"blockades_cleared" = GLOB.azure_round_stats[STATS_BLOCKADES_CLEARED] || 0,
+		"dungeons" = dungeon_rows,
 	)
 
 /datum/chronicle/proc/build_ship_activity_snapshot()

@@ -120,6 +120,7 @@
 	gloves = /obj/item/clothing/gloves/roguetown/angle
 	shoes = /obj/item/clothing/shoes/roguetown/boots/leather/reinforced
 	neck = /obj/item/clothing/neck/roguetown/leather
+	mask = /obj/item/clothing/mask/rogue/facemask/leather
 	beltr = /obj/item/flashlight/flare/torch/lantern/prelit
 	backl = /obj/item/storage/backpack/rogue/satchel
 	backpack_contents = list(
@@ -133,6 +134,7 @@
 	beltl = /obj/item/rogueweapon/huntingknife/idagger/steel
 	wrists = /obj/item/clothing/wrists/roguetown/bracers/leather
 	neck = /obj/item/clothing/neck/roguetown/coif
+	mask = /obj/item/clothing/mask/rogue/facemask/leather
 
 /datum/npc_loadout/kit/caster_magister/ferramancer
 	r_hand = null

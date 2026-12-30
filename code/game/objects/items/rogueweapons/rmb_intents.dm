@@ -30,7 +30,7 @@
 		return
 	if(user.incapacitated())
 		return
-	if(!ishuman(user))
+	if(!ishuman(user) && !isanimal(user))
 		return
 	if(!ishuman(target))
 		return
@@ -44,7 +44,8 @@
 		return
 
 	var/mob/living/carbon/human/HT = target
-	var/mob/living/carbon/human/HU = user
+	var/mob/living/HU = user
+	var/mob/living/carbon/human/human_user = ishuman(user) ? user : null
 	var/target_zone = HT.zone_selected
 	var/user_zone = HU.zone_selected
 	var/newcd = (BAIT_RCLICK_CD - HU.get_tempo_bonus(TEMPO_TAG_RCLICK_CD_BONUS))
@@ -113,7 +114,7 @@
 		to_chat(HU, span_notice("[HT.p_they(TRUE)] fell for my bait <b>perfectly</b>! One more!"))
 		to_chat(HT, span_danger("I fall for [HU.p_their()]'s bait <b>perfectly</b>! I'm losing my footing! <b>I can't let this happen again!</b>"))
 
-	if(HU.has_duelist_ring() && HT.has_duelist_ring() || HT.bait_stacks >= 2)	//We're explicitly (hopefully non-lethally) dueling. Flavor.
+	if(human_user?.has_duelist_ring() && HT.has_duelist_ring() || HT.bait_stacks >= 2)	//We're explicitly (hopefully non-lethally) dueling. Flavor.
 		HT.emote("gasp")
 		HT.OffBalance(2 SECONDS)
 		HT.Immobilize(2 SECONDS)
@@ -402,9 +403,8 @@
 	bypasses_click_cd = TRUE
 
 /datum/rmb_intent/riposte/special_attack(mob/living/user, atom/target)
-	if(ishuman(user) && !HAS_TRAIT(user, TRAIT_DEADITE)) //Deadites... are too stiff to even attempt this, let alone think to do this.
-		var/mob/living/carbon/human/H = user
-		H.try_guard()
+	if((ishuman(user) || isanimal(user)) && !HAS_TRAIT(user, TRAIT_DEADITE)) //Deadites... are too stiff to even attempt this, let alone think to do this.
+		user.try_guard()
 	if(HAS_TRAIT(user, TRAIT_DEADITE))
 		to_chat(user, span_warning("...What?")) //Item use, we're just using the default fallback. No humor here.
 

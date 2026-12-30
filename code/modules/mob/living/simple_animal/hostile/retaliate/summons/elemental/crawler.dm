@@ -29,7 +29,7 @@
 	simple_detect_bonus = 20
 	deaggroprob = 0
 	food = 0
-	attack_sound = 'sound/combat/hits/onstone/wallhit.ogg'
+	attack_sound = BLUNTWOOSH_MED
 	attack_verb_continuous = "pounds"
 	attack_verb_simple = "pounds"
 	dodgetime = 0

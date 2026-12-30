@@ -48,6 +48,20 @@
 	head = /obj/item/clothing/head/roguetown/helmet/sallet/iron/banded
 	gloves = /obj/item/clothing/gloves/roguetown/plate/iron/banded
 
+/datum/npc_loadout/armor/heavy/ranesheni_raider
+	custom_fit_slots = list("head", "neck", "armor", "shirt", "gloves", "wrists", "pants", "shoes")
+	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy/raneshen
+	armor = list(
+		/obj/item/clothing/suit/roguetown/armor/leather/heavy/coat/raneshen,
+		/obj/item/clothing/suit/roguetown/armor/plate/scale/iron,
+	)
+	neck = /obj/item/clothing/neck/roguetown/coif/padded
+	head = /obj/item/clothing/head/roguetown/helmet/sallet/raneshen
+	gloves = /obj/item/clothing/gloves/roguetown/plate/iron
+	wrists = /obj/item/clothing/wrists/roguetown/bracers/iron
+	pants = /obj/item/clothing/under/roguetown/chainlegs/iron
+	shoes = /obj/item/clothing/shoes/roguetown/boots/armor/iron
+
 //** BANDED IRON **//
 
 /datum/npc_loadout/armor/heavy/banded_iron
@@ -169,3 +183,15 @@
 		/obj/item/clothing/head/roguetown/helmet/blacksteel/modern = 80,
 		/obj/item/clothing/head/roguetown/helmet/blacksteel/modern/grenzelhoft = 20,
 	)
+
+/datum/npc_loadout/armor/heavy/king_guard
+	armor = /obj/item/clothing/suit/roguetown/armor/plate/scale
+	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy
+	pants = /obj/item/clothing/under/roguetown/platelegs
+	shoes = /obj/item/clothing/shoes/roguetown/boots/armor
+	wrists = /obj/item/clothing/wrists/roguetown/bracers
+	gloves = /obj/item/clothing/gloves/roguetown/plate
+	head = /obj/item/clothing/head/roguetown/helmet/heavy/knight/armet
+	neck = /obj/item/clothing/neck/roguetown/chaincoif
+	cloak = /obj/item/clothing/cloak/tabard/stabard/dungeon
+	belt = /obj/item/storage/belt/rogue/leather

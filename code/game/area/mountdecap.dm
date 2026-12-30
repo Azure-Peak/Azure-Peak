@@ -80,7 +80,7 @@
 
 /area/rogue/outdoors/mountains/decap/gunduzirak
 	name = "Gundu Zirak"
-	loot_budget = LOOT_BUDGET_GUNDU_ZIRAK
+	loot_budget = GUNDU_ZIRAK_LOOSE_LOOT
 	loot_pool_key = "gundu_zirak"
 	icon_state = "decap"
 	ambush_mobs = list(
@@ -108,7 +108,6 @@
 
 /area/rogue/under/cave/dragonden
 	name = "Den of Dragons"
-	loot_budget = LOOT_BUDGET_DRAGON_DEN
 	icon_state = "under"
 	first_time_text = "DEN OF DRAGONS"
 	droning_sound = 'sound/music/area/dragonden.ogg'
@@ -126,7 +125,7 @@
 
 /area/rogue/under/cave/goblinfort
 	name = "Goblin Fortress"
-	loot_budget = LOOT_BUDGET_GOBLIN_FORT
+	loot_budget = GOBLIN_FORT_LOOSE_LOOT
 	icon_state = "spidercave"
 	first_time_text = "GOBLIN FORTRESS"
 	droning_sound = 'sound/music/area/dungeon2.ogg'
@@ -141,7 +140,7 @@
 
 /area/rogue/under/cave/scarymaze
 	name = "Necran Labyrinth"
-	loot_budget = LOOT_BUDGET_NECRAN_LABYRINTH
+	loot_budget = NECRAN_LABYRINTH_LOOSE_LOOT
 	icon_state = "spidercave"
 	first_time_text = "NECRAN LABYRINTH"
 	droning_sound = 'sound/music/area/underworlddrone.ogg'
@@ -156,7 +155,8 @@
 
 /area/rogue/outdoors/mountains/decap/minotaurfort
 	name = "Ancient Dwarven Forge"
-	loot_budget = LOOT_BUDGET_MINOTAUR_FORT
+	loot_budget = DWARVEN_FORGE_LOOSE_LOOT
+	dungeon_area = TRUE
 	icon_state = "decap"
 	droning_sound = 'sound/music/area/prospector.ogg'
 	droning_sound_dusk = null
@@ -174,7 +174,7 @@
 /area/rogue/outdoors/mountains/decap/banditcamp
 	name = "Bandit Camp"
 	icon_state = "decap"
-	loot_budget = LOOT_BUDGET_BANDIT_CAMP
+	loot_budget = BANDIT_CAMP_LOOSE_LOOT
 	loot_pool_key = "decap_bandit_camp"
 	droning_sound = 'sound/music/area/decap.ogg'
 	droning_sound_dusk = null
@@ -188,7 +188,7 @@
 /area/rogue/indoors/shelter/mountains/decap/banditcamp
 	name = "Bandit Camp"
 	icon_state = "decap"
-	loot_budget = LOOT_BUDGET_BANDIT_CAMP
+	loot_budget = BANDIT_CAMP_LOOSE_LOOT
 	loot_pool_key = "decap_bandit_camp"
 	droning_sound = 'sound/music/area/decap.ogg'
 	droning_sound_dusk = null
@@ -196,12 +196,12 @@
 	first_time_text = "BANDIT CAMP"
 	converted_type = /area/rogue/indoors/shelter/mountains/decap
 	ceiling_protected = TRUE
-	threat_region = DETAIL_TEXT_DECAP
-	area_sniff_message = "You smell sweat men, women, and pine wood."
+	threat_region = THREAT_REGION_MOUNT_DECAP
+	area_sniff_message = "You smell sweaty men, women, and pine wood."
 
 /area/rogue/under/cave/minotaurcave
 	name = "Minotaur Cave"
-	loot_budget = LOOT_BUDGET_MINOTAUR_CAVE
+	loot_budget = BANDIT_CAMP_CAVE_LOOSE_LOOT
 	ceiling_protected = TRUE
 	icon_state = "under"
 	first_time_text = "MINOTAUR CAVE"
@@ -215,11 +215,11 @@
 	area_sniff_message = "You smell beef and undergrowth."
 
 /area/rogue/under/cave/taricheamanor
-	name = "Manor of Tarichea"
-	loot_budget = LOOT_BUDGET_TARICHEA_MANOR
+	name = "Tarichean Manor"
+	loot_budget = TARICHEA_MANOR_LOOSE_LOOT
 	ceiling_protected = TRUE
 	icon_state = "under"
-	first_time_text = "MANOR OF TARICHEA"
+	first_time_text = "TARICHEAN MANOR"
 	droning_sound = 'sound/music/area/decap.ogg'
 	droning_sound_dusk = null
 	droning_sound_night = null

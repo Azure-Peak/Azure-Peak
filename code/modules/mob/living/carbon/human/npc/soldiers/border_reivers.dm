@@ -1,4 +1,5 @@
 /mob/living/carbon/human/species/human/northern/border_reiver/
+	MAP_LABEL("REIVER")
 	gm_hidden = TRUE
 	ai_controller = /datum/ai_controller/human_npc
 	faction = list(FACTION_REIVER)
@@ -10,18 +11,21 @@
 	possible_mmb_intents = list(INTENT_BITE, INTENT_JUMP, INTENT_KICK, INTENT_SPECIAL)
 
 /mob/living/carbon/human/species/human/northern/border_reiver/lowgear
+	MAP_LABEL("REIVER - LOW")
 	gm_hidden = FALSE
 	npc_archetype = /datum/npc_archetype/border_reiver/lowgear
 
 /mob/living/carbon/human/species/human/northern/border_reiver/lowgear/ambush
 
 /mob/living/carbon/human/species/human/northern/border_reiver/midgear
+	MAP_LABEL("REIVER - MID")
 	gm_hidden = FALSE
 	npc_archetype = /datum/npc_archetype/border_reiver/midgear
 
 /mob/living/carbon/human/species/human/northern/border_reiver/midgear/ambush
 
 /mob/living/carbon/human/species/human/northern/border_reiver/highgear
+	MAP_LABEL("REIVER - HIGH")
 	gm_hidden = FALSE
 	npc_archetype = /datum/npc_archetype/border_reiver/highgear
 

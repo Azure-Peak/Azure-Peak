@@ -55,13 +55,13 @@ GLOBAL_LIST_INIT(has_behind_cache, list()) // cheaty hack to avoid repeated list
 	var/list/prop
 	if(altgripped)
 		tag = "altgrip"
-		prop = getonmobprop(tag)
+		prop = get_shown_onmobprop(tag)
 	if(!prop && wielded)
 		tag = "wielded"
-		prop = getonmobprop(tag)
+		prop = get_shown_onmobprop(tag)
 	if(!prop)
 		tag = "gen"
-		prop = getonmobprop(tag)
+		prop = get_shown_onmobprop(tag)
 	return list(tag, prop)
 
 /obj/item/proc/dir_name(check_dir)
@@ -151,6 +151,11 @@ GLOBAL_LIST_INIT(has_behind_cache, list()) // cheaty hack to avoid repeated list
 	//If called immediately it does not work as intended, likely because the movement of the item is still being overridden by the original throw procchain.
 	//This is basically the modern version of spawn(0) that "makes it work"
 	addtimer(CALLBACK(src, PROC_REF(fake_throw_at), target_turf, dist, dist, deflector), 0.1 SECONDS)
+
+/obj/item/proc/get_shown_onmobprop(tag)
+	if(adopted_onmob_props && !current_alt_grip)
+		return adopted_onmob_props[tag]
+	return getonmobprop(tag)
 
 /obj/item/proc/getonmobprop(tag)
 	if(current_alt_grip)

@@ -47,5 +47,6 @@
 	. += list(list("text" = "Like normal Notorious contract, a moderate heal is applied to all participants whether it is won or lost."))
 	. += list(list("text" = "You are not immune to being escalated on or attacked for any valid reasons when you go out for a Purge contract as members of the Inquisition."))
 	. += list(list("text" = "PVE Only mode do not offer the heretics to ghost, but still expect a proper challenge from the NPCs."))
+	. += parley_explanation()
 	. += fleeing_explanation()
 	. += interference_explanation()
