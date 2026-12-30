@@ -15,13 +15,13 @@
 	l_sleeve_status = SLEEVE_NORMAL
 
 /obj/item/clothing/suit/roguetown/shirt/robe/abyssor_painter_sea
-	slot_flags = ITEM_SLOT_ARMOR|ITEM_SLOT_SHIRT|ITEM_SLOT_CLOAK
 	name = "sea robe"
 	desc = "A long robe formed of many layers of thin, light fabric; designed not to become over-heavy \
 	while waterlogged. \
 	This robe is commonly worn by abyssorites that follow the path of the dream painter. \
 	Said to have been dyed with paints from his dream in a pattern that resembles the waves of the great blue."
 	body_parts_covered = CHEST|GROIN|ARMS|LEGS|VITALS
+	slot_flags = ITEM_SLOT_ARMOR|ITEM_SLOT_SHIRT|ITEM_SLOT_CLOAK
 	icon_state = "seacloak"
 	icon = 'icons/roguetown/clothing/object/cloaks.dmi'
 	mob_overlay_icon = 'icons/roguetown/clothing/onmob/cloaks.dmi'
