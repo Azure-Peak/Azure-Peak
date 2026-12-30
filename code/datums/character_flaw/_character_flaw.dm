@@ -1067,6 +1067,7 @@ GLOBAL_LIST_INIT(averse_factions, list(
 	<small>Any element of a virtue that modifies eating will be canceled out by Hemophage.</small>"
 	ui_fa_icon = "droplet"
 	needs_extra_vice = FALSE
+	restricted_species = list(/datum/species/construct/metal)
 
 /datum/charflaw/hemophage/on_mob_creation(mob/user)
 	. = ..()
