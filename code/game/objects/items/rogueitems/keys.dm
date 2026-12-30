@@ -777,10 +777,10 @@
 	icon_state = "brownkey"
 	lockid = "bath"
 
-/obj/item/roguekey/bathmaster
-	name = "bathmaster's key"
-	desc = "This regal key opens every door and locker in the bathhouse. Don't forget to knock first."
-	icon_state = "greenkey"
+/obj/item/roguekey/bathmaster_master
+	name = "bathmaster's master key"
+	desc = "This regal (and perhaps illegal) key opens every door and locker in the bathhouse. Don't forget to knock first."
+	icon_state = "hornkey"
 	lockid = "nightman"
 	/// every other bathhouse lockid this key also opens, so MAPPERS, add new bathhouse locks here, pretty pls
 	var/static/list/bathhouse_lockids = list(
@@ -790,7 +790,7 @@
 		"locker1", "locker2", "locker3", "locker4", "locker5", "locker6",
 	)
 
-/obj/item/roguekey/bathmaster/fits_lock(target_hash)
+/obj/item/roguekey/bathmaster_master/fits_lock(target_hash)
 	if(..())
 		return TRUE
 	if(!target_hash)
@@ -799,6 +799,12 @@
 		if(GLOB.lockids[bathhouse_id] == target_hash)
 			return TRUE
 	return FALSE
+
+/obj/item/roguekey/bathmaster
+	name = "bathmaster's key"
+	desc = "This regal key opens the bathmaster's office, and maybe a little more."
+	icon_state = "greenkey"
+	lockid = "nightman"
 
 /obj/item/roguekey/bathworker
 	name = "bathhouse key"

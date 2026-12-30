@@ -397,19 +397,20 @@
 	will_hawk = FALSE
 
 /obj/structure/roguemachine/vendor/bathhouse
+	name = "DEALER"
 	keycontrol = "nightmaiden"
-	/// Who may draw the profits. The Bathmaster/Bathmatron always can.
-	var/withdraw_access = PEDDLER_ACCESS_ATTENDANT
+	var/withdraw_access = PEDDLER_ACCESS_ATTENDANT 	// Who may draw the profits, the Bathmaster/Bathmatron always can.
 
 /obj/structure/roguemachine/vendor/bathhouse/can_withdraw_gain(mob/living/carbon/human/user)
 	if(withdraw_access == PEDDLER_ACCESS_ANYONE || user.job == "Bathmaster")
 		return TRUE
 	if(withdraw_access == PEDDLER_ACCESS_ATTENDANT && user.job == "Bathhouse Attendant")
 		return TRUE
-	var/def_zone = "[(user.active_hand_index == 2) ? "r" : "l" ]_arm"
-	user.apply_damage(10, BRUTE, def_zone)
+	user << browse(null, "window=VENDORTHING")
+	var/def_zone = (user.active_hand_index == 2) ? BODY_ZONE_PRECISE_R_HAND : BODY_ZONE_PRECISE_L_HAND
+	arcyne_strike(user, user, null, 10, def_zone, BCLASS_STAB, spell_name = "PEDDLER bite", skip_animation = TRUE, skip_message = TRUE, exact_zone = TRUE, no_crit = TRUE)
 	playsound(src, 'sound/items/beartrap.ogg', 100, TRUE)
-	to_chat(user, span_danger("The PEDDLER bites my hand!"))
+	to_chat(user, span_danger("The [src] bites my hand!"))
 	user.visible_message(span_warning("[src] snaps at [user]'s hand!"), ignored_mobs = list(user))
 	return FALSE
 

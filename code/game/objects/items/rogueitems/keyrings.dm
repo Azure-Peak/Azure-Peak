@@ -342,8 +342,8 @@
 /obj/item/storage/keyring/innkeep_rooms
 	keys = list(/obj/item/roguekey/roomhunt, /obj/item/roguekey/roomvi, /obj/item/roguekey/roomv, /obj/item/roguekey/roomiv, /obj/item/roguekey/roomiii, /obj/item/roguekey/roomii, /obj/item/roguekey/roomi, /obj/item/roguekey/fancyroomi, /obj/item/roguekey/fancyroomii, /obj/item/roguekey/fancyroomiii, /obj/item/roguekey/fancyroomiv, /obj/item/roguekey/fancyroomv)
 
-/obj/item/storage/keyring/bathmaster //All access to the baths
-	keys = list(/obj/item/roguekey/bathmaster, /obj/item/roguekey/bathworker)
+/obj/item/storage/keyring/bathmaster //All access to the baths, this time fr fr on god
+	keys = list(/obj/item/roguekey/bathmaster_master, /obj/item/roguekey/bathmaster, /obj/item/roguekey/bathworker)
 
 /obj/item/storage/keyring/apothecary
 	keys = list(/obj/item/roguekey/apothecary, /obj/item/roguekey/keeper, /obj/item/roguekey/university)
