@@ -41,6 +41,8 @@ GLOBAL_LIST_EMPTY(notorious_hunt_finished_at)
 	var/takeover_polled = FALSE
 	var/player_bosses = 0
 	var/takeover_resolved = FALSE
+	var/parley_active = FALSE
+	var/parley_timer_id
 	var/revive_text = "The scroll spends the last of its magicka dragging you back from Necra's door. You draw breath again."
 	var/stabilise_text = "The scroll spends the last of its magicka keeping you breathing. You come to."
 	var/staunch_text = "The scroll spends the last of its magicka staunching your wounds."
@@ -376,6 +378,7 @@ GLOBAL_LIST_EMPTY(notorious_hunt_finished_at)
 	. += list(list("title" = "Ghost Bonus", "text" = "If a ghost possesses \a [quarry_noun], the reward rises by [round(NOTORIOUS_BOUNTY_PLAYER_BONUS_SOLO * ghost_mult)] mammon alone and [round(NOTORIOUS_BOUNTY_PLAYER_BONUS * ghost_mult)] in a fellowship, then by [round(NOTORIOUS_BOUNTY_PLAYER_BONUS_EXTRA * ghost_mult)] for each further [quarry_noun] possessed and [round(NOTORIOUS_BOUNTY_LIEUTENANT_BONUS * lieutenant_bonus_mult() * ghost_mult)] for each lieutenant."))
 	. += list(list("title" = "No Ghost", "text" = "For each [quarry_noun] that stays a NPC, they will be reinforced by NPC goons and the reward rises by [round(NOTORIOUS_BOUNTY_NPC_BONUS_SOLO * pay_mult)] alone and [round(NOTORIOUS_BOUNTY_NPC_BONUS * pay_mult)] in a fellowship."))
 	. += list(list("title" = "Fellowship", "text" = "Only those in your fellowship when you sign count as hunters. The holder can add their current fellowship from the scroll before the fight begins."))
+	. += parley_explanation()
 	. += fleeing_explanation()
 	. += interference_explanation()
 	. += list(list("title" = "Healing", "text" = NOTORIOUS_BOUNTY_OOC_NOTE_LINE))
@@ -385,6 +388,10 @@ GLOBAL_LIST_EMPTY(notorious_hunt_finished_at)
 	. += list(list("title" = "Interference", "text" = "If any outsider attacks the hunted or the hunters, reinforcements will arrive to target them after [NOTORIOUS_BOUNTY_INTERFERENCE_STRIKES] strikes. This will not apply if the target has the Hunted vice, for the sake of fairness."))
 	. += list(list("text" = "Reinforcements will show up based on which sides they attacked, prioritizing them and then disappearing if they are downed."))
 	. += list(list("title" = "Ambushes", "text" = "While in a Notorious or Infamous Contract, the hunters will be immune to ambushes."))
+
+/datum/quest/kill/notorious_bounty/proc/parley_explanation()
+	. = list()
+	. += list(list("title" = "Parley", "text" = "If a ghost takes over, the [quarry_noun]'s allies will not attack until either side strikes, the [quarry_noun] ESCALATES, or [DisplayTimeText(NOTORIOUS_BOUNTY_PARLEY_TIME)] pass after you meet. Talking will not end the contract. Fight!"))
 
 /datum/quest/kill/notorious_bounty/proc/fleeing_explanation()
 	. = list()
@@ -762,7 +769,7 @@ GLOBAL_LIST_EMPTY(notorious_hunt_finished_at)
 	var/npc_bonus = is_directive ? 0 : round((solo ? NOTORIOUS_BOUNTY_NPC_BONUS_SOLO : NOTORIOUS_BOUNTY_NPC_BONUS) * unfilled * takeover_bonus_mult * bonus_pay_mult())
 	reward_amount += npc_bonus
 	quest_scroll?.update_quest_text()
-	announce_to_bearer("<b>The [quarry_noun]'s gang arrives.</b>[npc_bonus ? " The reward for [boss_name] grows by [npc_bonus] mammon." : ""]")
+	announce_to_bearer("<b>The [quarry_noun]'s allies arrive.</b>[npc_bonus ? " The reward for [boss_name] grows by [npc_bonus] mammon." : ""]")
 
 /datum/quest/kill/notorious_bounty/proc/spawn_lieutenant_goons(unfilled)
 	var/obj/effect/landmark/quest_spawner/landmark = pending_landmark_ref?.resolve()
@@ -834,6 +841,7 @@ GLOBAL_LIST_EMPTY(notorious_hunt_finished_at)
 	if(takeover_polled || complete || failed)
 		return
 	takeover_polled = TRUE
+	parley_active = offers_takeover
 	var/list/candidates = !offers_takeover ? list() : pollGhostCandidates(get_takeover_question(), ROLE_NOTORIOUS_BOUNTY, null, null, NOTORIOUS_BOUNTY_POLL_TIME, POLL_IGNORE_NOTORIOUS_BOUNTY, poll_width = NOTORIOUS_BOUNTY_POLL_WIDTH, poll_height = NOTORIOUS_BOUNTY_POLL_HEIGHT)
 	if(complete || failed)
 		return
@@ -874,6 +882,10 @@ GLOBAL_LIST_EMPTY(notorious_hunt_finished_at)
 		award_ghost_roll_tokens(eligible, NOTORIOUS_BOUNTY_ROLL_LABEL)
 		start_ground()
 		log_takeover()
+		if(parley_active)
+			announce_to_party("<b>The [quarry_noun]'s allies will not attack, for now.</b> Talking will not end the contract. Fight to the death!")
+	else
+		end_parley()
 	if(length(roll_entries))
 		log_takeover_roll(roll_entries, roll_winners, open_slots, contested)
 	spawn_reinforcements(unfilled)
@@ -975,6 +987,64 @@ GLOBAL_LIST_EMPTY(notorious_hunt_finished_at)
 	var/area_name = get_area_name(boss, TRUE)
 	notify_ghosts("Bounty hunters have found [boss_name || "a notorious [quarry_noun]"][area_name ? " in [area_name]" : ""].", source = boss, action = NOTIFY_ORBIT, header = "Notorious or Infamous Bounty", ignore_key = POLL_IGNORE_NOTORIOUS_BOUNTY)
 
+/datum/quest/kill/notorious_bounty/holds_fire_on(mob/living/target)
+	return parley_active && is_party_member(target)
+
+/datum/quest/kill/notorious_bounty/on_gang_attacked(mob/living/attacker)
+	if(parley_active && is_party_member(attacker))
+		INVOKE_ASYNC(src, PROC_REF(end_parley), attacker)
+
+/datum/quest/kill/notorious_bounty/proc/is_gang_member(mob/living/M)
+	var/datum/weakref/W = WEAKREF(M)
+	return (W in boss_refs) || (W in lieutenant_refs) || (W in goon_refs)
+
+/datum/quest/kill/notorious_bounty/proc/parley_tick()
+	if(!parley_active)
+		return
+	var/has_player = FALSE
+	var/has_met = FALSE
+	for(var/datum/component/notorious_combatant/combatant as anything in get_combatants())
+		var/mob/living/outlaw = combatant.parent
+		if(!outlaw.key || outlaw.stat == DEAD)
+			continue
+		has_player = TRUE
+		if(hunter_in_range(outlaw))
+			has_met = TRUE
+	if(!has_player)
+		end_parley()
+		return
+	if(has_met && !parley_timer_id)
+		parley_timer_id = addtimer(CALLBACK(src, PROC_REF(end_parley)), NOTORIOUS_BOUNTY_PARLEY_TIME, TIMER_STOPPABLE)
+
+/datum/quest/kill/notorious_bounty/proc/stop_parley()
+	parley_active = FALSE
+	if(parley_timer_id)
+		deltimer(parley_timer_id)
+		parley_timer_id = null
+	for(var/datum/component/notorious_combatant/combatant as anything in get_combatants())
+		var/mob/living/outlaw = combatant.parent
+		qdel(locate(/datum/action/cooldown/spell/escalate) in outlaw.actions)
+
+/datum/quest/kill/notorious_bounty/proc/end_parley(mob/living/instigator)
+	if(!parley_active)
+		return
+	stop_parley()
+	for(var/datum/weakref/W as anything in boss_refs + lieutenant_refs + goon_refs)
+		var/mob/living/M = W.resolve()
+		if(QDELETED(M) || M.stat != CONSCIOUS)
+			continue
+		M.ai_controller?.wake_for_combat()
+		if(ground_active)
+			addtimer(CALLBACK(M, TYPE_PROC_REF(/mob, emote), "warcry", null, "lets out a battlecry!!!", FALSE, TRUE), M == instigator ? 0 : rand(1, 1 SECONDS))
+	if(!ground_active)
+		return
+	log_game("NOTORIOUS PARLEY: [quest_type] '[boss_name]' ([region]) ended by [instigator ? key_name(instigator) : "time or the loss of its players"].")
+	var/message = span_userdanger("No more parleying! Time to fight!")
+	for(var/mob/living/M as anything in get_hunting_party())
+		to_chat(M, message)
+	for(var/datum/component/notorious_combatant/combatant as anything in get_combatants())
+		to_chat(combatant.parent, message)
+
 /datum/quest/kill/notorious_bounty/proc/start_ground()
 	if(ground_active || !leash_origin)
 		return
@@ -986,6 +1056,7 @@ GLOBAL_LIST_EMPTY(notorious_hunt_finished_at)
 	ground_tick()
 
 /datum/quest/kill/notorious_bounty/proc/end_ground()
+	stop_parley()
 	disband_gang_fellowship()
 	if(!ground_active)
 		return
@@ -1040,6 +1111,7 @@ GLOBAL_LIST_EMPTY(notorious_hunt_finished_at)
 	assign_guards()
 	update_interference_forces()
 	engage_hunters()
+	parley_tick()
 	for(var/datum/component/notorious_combatant/combatant as anything in get_combatants())
 		var/mob/living/outlaw = combatant.parent
 		if(!outlaw.key || !tick_outside(outlaw))
@@ -1148,6 +1220,8 @@ GLOBAL_LIST_EMPTY(notorious_hunt_finished_at)
 /datum/quest/kill/notorious_bounty/proc/on_fighter_attacked(mob/living/victim, atom/attacker, damage)
 	SIGNAL_HANDLER
 	var/mob/living/intruder = attacker
+	if(parley_active && istype(intruder) && is_gang_member(intruder) && is_party_member(victim))
+		INVOKE_ASYNC(src, PROC_REF(end_parley), intruder)
 	if(!ground_active || !istype(intruder) || !intruder.client || intruder == victim)
 		return
 	if(is_contract_party(intruder))

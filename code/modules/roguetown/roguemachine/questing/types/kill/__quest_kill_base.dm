@@ -596,6 +596,12 @@
 	if(spawned > 0 && kills_count_progress)
 		progress_required = spawned
 
+/datum/quest/kill/proc/holds_fire_on(mob/living/target)
+	return FALSE
+
+/datum/quest/kill/proc/on_gang_attacked(mob/living/attacker)
+	return
+
 /datum/quest/kill/proc/spawn_hidden_mob(obj/effect/landmark/quest_spawner/landmark, mob_path, is_target = TRUE, tag_faction = TRUE, effect_type = /obj/effect/quest_spawn, dust_corpse = TRUE, turf/spawn_turf)
 	if(!spawn_turf)
 		spawn_turf = landmark.get_safe_spawn_turf()
