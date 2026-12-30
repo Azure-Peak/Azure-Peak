@@ -1951,6 +1951,7 @@
 #include "code\modules\client\character_setup\data\character_creator\identity.dm"
 #include "code\modules\client\character_setup\data\character_creator\politics.dm"
 #include "code\modules\client\character_setup\data\character_creator\villain.dm"
+#include "code\modules\client\character_setup\data\popup\bonus_select.dm"
 #include "code\modules\client\character_setup\data\popup\character_select.dm"
 #include "code\modules\client\character_setup\data\popup\charflaw.dm"
 #include "code\modules\client\character_setup\data\popup\combat_music.dm"

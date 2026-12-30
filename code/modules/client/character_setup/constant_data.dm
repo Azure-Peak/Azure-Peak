@@ -42,6 +42,7 @@
 		"voicepacks" = get_voicepacks(),
 		"voice_types" = GLOB.voice_types_list,
 		"pronouns" = GLOB.pronouns_list,
+		"averse_factions" = get_averse_factions(),
 		// Other data
 		"lore_primer" = build_lore_primer_content(),
 	)
@@ -119,6 +120,11 @@ Add a new override in your modular folder that looks like this:
 
 	return data
 */
+
+/datum/asset/json/preferences/proc/get_averse_factions()
+	. = list()
+	for(var/faction in GLOB.averse_factions)
+		. += faction
 
 /datum/asset/json/preferences/proc/get_barksounds()
 	. = list()

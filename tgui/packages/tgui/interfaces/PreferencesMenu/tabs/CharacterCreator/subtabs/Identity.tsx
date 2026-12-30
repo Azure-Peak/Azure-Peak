@@ -1,7 +1,6 @@
 import {
   ColorButton,
   ensureColorHash,
-  LabeledGridList,
   LabeledListLikeTooltip,
   PrefRow,
 } from 'pm/components';
@@ -62,10 +61,7 @@ export const SubtabIdentity = () => {
             <SubtabIdentityCardGameplay />
           </Stack.Item>
           <Stack.Item>
-            <SubtabIdentityCardVirtues />
-          </Stack.Item>
-          <Stack.Item>
-            <SubtabIdentityCardQuirks />
+            <SubtabIdentityCardTraits />
           </Stack.Item>
           <Stack.Item>
             <SubtabIdentityCardVices />
@@ -537,19 +533,21 @@ const SubtabIdentityCardToggles = () => {
   );
 };
 
-export const SubtabIdentityCardVirtues = () => {
+export const SubtabIdentityCardTraits = () => {
   const { data } = useBackendStrict<IdentityData>();
-  const { virtues } = data;
+  const { quirks, virtues } = data;
 
   return (
-    <Section title="Virtues" className="PreferencesMenu__Section__Virtues">
-      <Stack vertical>
-        {virtues.map((virtue) => (
-          <Stack.Item key={virtue.id}>
-            <VirtueEntry entry={virtue} />
-          </Stack.Item>
-        ))}
-      </Stack>
+    <Section
+      title="Virtues and Quirks"
+      className="PreferencesMenu__Section__Virtues"
+    >
+      {virtues.map((virtue) => (
+        <VirtueEntry key={virtue.id} entry={virtue} />
+      ))}
+      {quirks.map((quirk) => (
+        <QuirkEntry key={quirk.id} entry={quirk} />
+      ))}
     </Section>
   );
 };
@@ -561,85 +559,53 @@ export const VirtueEntry = (props: { entry: VirtueWithMetadata }) => {
   const [, setPopupId] = usePopupId();
 
   return (
-    <Box>
-      <Stack align="center">
-        <Stack.Item>
-          {slot_name}{' '}
-          {virtue.tricost > 0 ? (
+    <>
+      <PrefRow.Pick
+        label={slot_name}
+        value={virtue.name}
+        warning={
+          spawn_error &&
+          `This virtue will not be applied on spawn: ${spawn_error}`
+        }
+        onClick={() => setPopupId('Virtue', { id })}
+        extra={
+          virtue.tricost > 0 ? (
             <Box inline textColor="var(--pm-cost)">
-              ({virtue.tricost} TRI)
+              {virtue.tricost} TRI
             </Box>
-          ) : null}
-          :
-        </Stack.Item>
-        <Stack.Item grow>
-          <Button
-            fluid
-            icon="bars"
-            className={spawn_error ? 'Virtue__SpawnError' : undefined}
-            tooltip={
-              spawn_error
-                ? `This virtue will not be applied on spawn: ${spawn_error}`
-                : null
-            }
-            onClick={() => setPopupId('Virtue', { id })}
-          >
-            {virtue.name}
-            {spawn_error ? ' (!)' : null}
-          </Button>
-        </Stack.Item>
-      </Stack>
+          ) : null
+        }
+      />
       {virtue.picked_choices.map((choice) => (
-        <Button
+        <PrefRow.Entry
           key={choice.choice}
-          fluid
-          ml={2}
-          mt={1}
+          className="PreferencesMenu__Row--indented"
+          value={choice.choice}
           tooltip={
             choice.tooltip ? (
               // biome-ignore lint/security/noDangerouslySetInnerHtml: text from code
               <Box dangerouslySetInnerHTML={{ __html: choice.tooltip }} />
             ) : null
           }
-          onClick={() =>
-            act('subvirtue', {
-              id,
-              task: 'remove',
-              index: choice.index,
-            })
+          onRemove={() =>
+            act('subvirtue', { id, task: 'remove', index: choice.index })
           }
-        >
-          {choice.choice}
-        </Button>
+        />
       ))}
-      {virtue.picked_choices.length < virtue.max_choices ? (
-        <Button
-          fluid
-          ml={2}
-          mt={1}
-          onClick={() => act('subvirtue', { id, task: 'add' })}
-        >
-          Pick Bonus {virtue.next_cost > 0 ? `(${virtue.next_cost} TRI)` : null}
-        </Button>
+      {virtue.max_choices > 0 ? (
+        <PrefRow.Pick
+          className="PreferencesMenu__Row--indented"
+          value={
+            virtue.picked_choices.length >= virtue.max_choices
+              ? 'Change Bonuses'
+              : virtue.next_cost > 0
+                ? `Pick Bonus (${virtue.next_cost} TRI)`
+                : 'Pick Bonus'
+          }
+          onClick={() => setPopupId('BonusSelect', { virtue: id })}
+        />
       ) : null}
-    </Box>
-  );
-};
-
-export const SubtabIdentityCardQuirks = () => {
-  const { data } = useBackendStrict<IdentityData>();
-  const { quirks } = data;
-
-  return (
-    <Section title="Quirks" className="PreferencesMenu__Section__Quirks">
-      <Stack vertical>
-        {quirks.map((quirk) => (
-          <Stack.Item key={quirk.id}>
-            <QuirkEntry entry={quirk} />
-          </Stack.Item>
-        ))}
-      </Stack>
-    </Section>
+    </>
   );
 };
 
@@ -649,31 +615,19 @@ export const QuirkEntry = (props: { entry: QuirkWithMetadata }) => {
   const [, setPopupId] = usePopupId();
 
   return (
-    <Box>
-      <Stack align="center">
-        <Stack.Item>{slot_name}:</Stack.Item>
-        <Stack.Item grow>
-          <Button
-            fluid
-            icon="bars"
-            className={spawn_error ? 'Quirk__SpawnError' : undefined}
-            tooltip={
-              spawn_error
-                ? `This quirk will not be applied on spawn: ${spawn_error}`
-                : null
-            }
-            onClick={() => setPopupId('Quirk', { id })}
-          >
-            {quirk.name}
-            {spawn_error ? ' (!)' : null}
-          </Button>
-        </Stack.Item>
-      </Stack>
-    </Box>
+    <PrefRow.Pick
+      label={slot_name}
+      value={quirk.name}
+      warning={
+        spawn_error && `This quirk will not be applied on spawn: ${spawn_error}`
+      }
+      onClick={() => setPopupId('Quirk', { id })}
+    />
   );
 };
 
 export const SubtabIdentityCardVices = () => {
+  const [constantData] = useConstantPrefs();
   const { act, data } = useBackendStrict<IdentityData>();
   const { charflaws, has_averse, averse_chosen_faction } = data;
   const [, setPopupId] = usePopupId();
@@ -682,56 +636,52 @@ export const SubtabIdentityCardVices = () => {
     <Section title="Vices" className="PreferencesMenu__Section__Vices">
       {charflaws.map((flaw) => (
         <Box key={flaw.type}>
-          <Button
-            fluid
-            onClick={() => act('toggle_charflaw', { flaw: flaw.type })}
-          >
-            {flaw.name}
-            {flaw.warning ? ' (Requires Extra Vice!)' : null}
-          </Button>
+          <PrefRow.Entry
+            value={`${flaw.name}${flaw.warning ? ' (Requires Extra Vice!)' : ''}`}
+            onRemove={
+              flaw.removable
+                ? () => act('toggle_charflaw', { flaw: flaw.type })
+                : undefined
+            }
+          />
           {flaw.picked_choices.map((choice) => (
-            <Button
+            <PrefRow.Entry
               key={choice.choice}
-              fluid
-              ml={2}
-              mt={1}
-              onClick={() =>
+              className="PreferencesMenu__Row--indented"
+              value={choice.choice}
+              onRemove={() =>
                 act('charflaw_subchoice', {
                   flaw: flaw.type,
                   task: 'remove',
                   index: choice.index,
                 })
               }
-            >
-              {choice.choice}
-            </Button>
+            />
           ))}
-          {flaw.picked_choices.length < flaw.max_choices ? (
-            <Button
-              fluid
-              ml={2}
-              mt={1}
-              onClick={() =>
-                act('charflaw_subchoice', { flaw: flaw.type, task: 'add' })
+          {flaw.max_choices > 0 ? (
+            <PrefRow.Pick
+              className="PreferencesMenu__Row--indented"
+              value={
+                flaw.picked_choices.length >= flaw.max_choices
+                  ? 'Change Options'
+                  : 'Pick Option'
               }
-            >
-              Pick Option
-            </Button>
+              onClick={() => setPopupId('BonusSelect', { flaw: flaw.type })}
+            />
           ) : null}
         </Box>
       ))}
-      <Button fluid icon="bars" ml={4} onClick={() => setPopupId('CharFlaw')}>
+      {has_averse ? (
+        <PrefRow.Dropdown
+          label="Loathed Group"
+          options={constantData?.averse_factions ?? []}
+          selected={averse_chosen_faction}
+          onSelected={(value) => act('charflaw_averse_choice', { value })}
+        />
+      ) : null}
+      <Button fluid icon="bars" mt={0.5} onClick={() => setPopupId('CharFlaw')}>
         Open Menu
       </Button>
-      {has_averse ? (
-        <LabeledGridList>
-          <LabeledGridList.Item label="Loathed Group">
-            <Button fluid mt={2} onClick={() => act('charflaw_averse_choice')}>
-              {averse_chosen_faction}
-            </Button>
-          </LabeledGridList.Item>
-        </LabeledGridList>
-      ) : null}
     </Section>
   );
 };

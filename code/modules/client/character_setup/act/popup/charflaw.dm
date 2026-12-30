@@ -11,6 +11,8 @@
 			var/datum/charflaw/cf = GLOB.character_flaws_singletons[path]
 
 			if(has_flaw(path))
+				if(path == /datum/charflaw/noflaw)
+					return CHARACTER_ACT_DATA_UPDATE
 				verbose_pref_log_notification(user, "notice", "Removed vice [cf.name]")
 				return ui_remove_charflaw(user, path)
 			verbose_pref_log_notification(user, "notice", "Added vice [cf.name]")

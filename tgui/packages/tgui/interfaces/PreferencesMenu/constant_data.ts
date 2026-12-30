@@ -39,6 +39,7 @@ export type ConstantData = {
   voicepacks: string[];
   voice_types: string[];
   pronouns: string[];
+  averse_factions: string[];
   // other data
   lore_primer: TrustedHTML;
 };

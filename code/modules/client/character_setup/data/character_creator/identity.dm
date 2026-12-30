@@ -151,6 +151,7 @@
 		UNTYPED_LIST_ADD(charflaws_data, list(
 			"name" = "[cf]",
 			"type" = "[cf.type]",
+			"removable" = cf.type != /datum/charflaw/noflaw,
 			"warning" = cf.needs_extra_vice && !has_extra_vice,
 			"max_choices" = cf.max_choices,
 			"picked_choices" = picked_data,

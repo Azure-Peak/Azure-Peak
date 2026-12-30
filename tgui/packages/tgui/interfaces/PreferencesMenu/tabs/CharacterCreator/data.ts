@@ -325,6 +325,7 @@ export type Quirk = {
 export type CharFlaw = {
   name: string;
   type: Path;
+  removable: BooleanLike;
   warning: BooleanLike;
   max_choices: number;
   picked_choices: { index: number; choice: string }[];

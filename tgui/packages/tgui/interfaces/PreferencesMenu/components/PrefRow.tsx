@@ -7,6 +7,7 @@ import {
 } from 'react';
 import {
   Box,
+  Button,
   Dropdown as CoreDropdown,
   Icon,
   Slider as CoreSlider,
@@ -15,8 +16,10 @@ import {
 import { classes } from 'tgui-core/react';
 import { LabeledListLikeTooltip } from './LabeledListLikeTooltip';
 
+const SEARCH_THRESHOLD = 10;
+
 type RowProps = {
-  label: string;
+  label?: string;
   tooltip?: ReactNode;
   extra?: ReactNode;
   className?: string;
@@ -26,16 +29,24 @@ export const PrefRow = (props: PropsWithChildren<RowProps>) => {
   const { className, label, tooltip, extra, children } = props;
 
   return (
-    <Box className={classes(['PreferencesMenu__Row', className])}>
-      <Box className="PreferencesMenu__Row__Label">
-        {tooltip ? (
-          <LabeledListLikeTooltip tooltip={tooltip}>
-            {label}
-          </LabeledListLikeTooltip>
-        ) : (
-          label
-        )}
-      </Box>
+    <Box
+      className={classes([
+        'PreferencesMenu__Row',
+        label === undefined && 'PreferencesMenu__Row--unlabeled',
+        className,
+      ])}
+    >
+      {label === undefined ? null : (
+        <Box className="PreferencesMenu__Row__Label">
+          {tooltip ? (
+            <LabeledListLikeTooltip tooltip={tooltip}>
+              {label}
+            </LabeledListLikeTooltip>
+          ) : (
+            label
+          )}
+        </Box>
+      )}
       <Box className="PreferencesMenu__Row__Value">{children}</Box>
       {extra ? <Box className="PreferencesMenu__Row__Extra">{extra}</Box> : null}
     </Box>
@@ -100,11 +111,11 @@ const Choice = (props: ChoiceProps) => {
 type DropdownProps = RowProps &
   Pick<
     ComponentProps<typeof CoreDropdown>,
-    'options' | 'selected' | 'onSelected'
-  >;
+    'options' | 'onSelected' | 'placeholder'
+  > & { selected: string | null };
 
 const Dropdown = (props: DropdownProps) => {
-  const { options, selected, onSelected, ...row } = props;
+  const { options, selected, onSelected, placeholder, ...row } = props;
 
   return (
     <PrefRow {...row}>
@@ -113,6 +124,9 @@ const Dropdown = (props: DropdownProps) => {
         options={options}
         selected={selected}
         onSelected={onSelected}
+        placeholder={placeholder}
+        displayText={selected}
+        searchInput={options.length > SEARCH_THRESHOLD}
       />
     </PrefRow>
   );
@@ -141,22 +155,59 @@ const Slider = (props: SliderProps) => {
 
 type PickProps = RowProps & {
   value: string;
+  warning?: string | null;
   onClick: () => void;
 };
 
 const PickRow = (props: PickProps) => {
-  const { value, onClick, ...row } = props;
+  const { value, warning, onClick, tooltip, ...row } = props;
 
   return (
-    <PrefRow {...row}>
+    <PrefRow {...row} tooltip={warning || tooltip}>
       <ValueButton
-        className="PreferencesMenu__Row__Pick"
-        title={value}
+        className={classes([
+          'PreferencesMenu__Row__Pick',
+          warning && 'PreferencesMenu__Row__Pick--warning',
+        ])}
+        title={warning || value}
         onClick={onClick}
       >
-        <span>{value}</span>
+        <span>
+          {value}
+          {warning ? ' (!)' : null}
+        </span>
         <Icon name="angle-right" />
       </ValueButton>
+    </PrefRow>
+  );
+};
+
+type EntryProps = Omit<RowProps, 'extra'> & {
+  value: string;
+  onRemove?: () => void;
+};
+
+const Entry = (props: EntryProps) => {
+  const { value, tooltip, onRemove, ...row } = props;
+
+  return (
+    <PrefRow
+      {...row}
+      extra={
+        onRemove ? (
+          <Button icon="times" tooltip="Remove" onClick={onRemove} />
+        ) : null
+      }
+    >
+      <div className="PreferencesMenu__Row__Entry" title={value}>
+        {tooltip ? (
+          <LabeledListLikeTooltip tooltip={tooltip}>
+            {value}
+          </LabeledListLikeTooltip>
+        ) : (
+          value
+        )}
+      </div>
     </PrefRow>
   );
 };
@@ -216,4 +267,5 @@ PrefRow.Choice = Choice;
 PrefRow.Dropdown = Dropdown;
 PrefRow.Slider = Slider;
 PrefRow.Pick = PickRow;
+PrefRow.Entry = Entry;
 PrefRow.Field = Field;

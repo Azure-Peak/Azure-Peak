@@ -213,6 +213,7 @@ GLOBAL_LIST_INIT(attack_blip_pref_list, list(
 // These have to be double quoted because of how setSharedState works
 // INSTRUCTIONS FOR DOWNSTREAM: Just use your own defines folder, all of your code that needs these should be in your modular folder anyways
 #define PREFERENCE_POPUP_CHARFLAW "\"charflaw\""
+#define PREFERENCE_POPUP_BONUS_SELECT "\"bonus_select\""
 #define PREFERENCE_POPUP_CHARACTER_SELECT "\"cs\""
 #define PREFERENCE_POPUP_ORIGIN "\"origin\""
 #define PREFERENCE_POPUP_VIRTUE "\"virtue\""

@@ -13,6 +13,8 @@
 		return data
 
 	switch(popup_id)
+		if(PREFERENCE_POPUP_BONUS_SELECT)
+			data = ui_data_popup_bonus_select(user)
 		if(PREFERENCE_POPUP_CHARACTER_SELECT)
 			data = ui_data_popup_character_select(user)
 		if(PREFERENCE_POPUP_CHARFLAW)

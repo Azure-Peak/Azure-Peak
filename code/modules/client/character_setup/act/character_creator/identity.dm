@@ -250,8 +250,10 @@
 			return ui_act_character_creator_identity_subvirtue(action, params, ui, state)
 
 		if("charflaw_averse_choice")
-			var/choice = tgui_input_list(user, "Who do you loathe?", "AVERSION", GLOB.averse_factions, averse_chosen_faction)
-			if(choice)
+			var/choice = params["value"]
+			if(isnull(choice))
+				choice = tgui_input_list(user, "Who do you loathe?", "AVERSION", GLOB.averse_factions, averse_chosen_faction)
+			if(choice in GLOB.averse_factions)
 				verbose_pref_log_change(user, "notice", "Averse Chosen Faction", averse_chosen_faction, choice)
 				averse_chosen_faction = choice
 			return CHARACTER_ACT_DATA_UPDATE
@@ -443,13 +445,15 @@
 				for(var/choice in subchoices)
 					if(choice in relevant_virtue.picked_choices)
 						subchoices.Remove(choice)
-				var/result = tgui_input_list(user, "What strength shall you wield?", "VIRTUES", subchoices)
-				if(result)
+				var/result = params["value"]
+				if(isnull(result))
+					result = tgui_input_list(user, "What strength shall you wield?", "VIRTUES", subchoices)
+				if(result in subchoices)
 					var/old = relevant_virtue.picked_choices.Join(", ")
 					relevant_virtue.picked_choices.Add(result)
 					verbose_pref_log_change(user, "notice", "[relevant_virtue.name] strength added", old, relevant_virtue.picked_choices.Join(", "))
 		if("remove")
-			var/index = text2num(params["index"])
+			var/index = text2num(params["index"]) || relevant_virtue.picked_choices.Find(params["value"])
 			if(index && (index >= 1) && (index <= relevant_virtue.picked_choices.len))
 				var/v_to_remove = relevant_virtue.picked_choices[index]
 				var/old = relevant_virtue.picked_choices.Join(", ")
@@ -475,13 +479,15 @@
 			if(length(picked) < cf.max_choices)
 				var/list/options = cf.extra_choices.Copy()
 				options -= picked
-				var/result = tgui_input_list(user, "Choose an option:", "[uppertext(cf.name)]", options)
+				var/result = params["value"]
+				if(isnull(result))
+					result = tgui_input_list(user, "Choose an option:", "[uppertext(cf.name)]", options)
 				if(result && (result in options))
 					var/old = picked.Join(", ")
 					picked += result
 					verbose_pref_log_change(user, "notice", "[cf.name] choice added", old, picked.Join(", "))
 		if("remove")
-			var/index = text2num(params["index"])
+			var/index = text2num(params["index"]) || picked.Find(params["value"])
 			if(index && (index >= 1) && (index <= length(picked)))
 				var/old = picked.Join(", ")
 				picked.Cut(index, index + 1)
