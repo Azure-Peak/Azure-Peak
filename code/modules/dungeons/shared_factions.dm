@@ -381,9 +381,10 @@
 /datum/dungeon_faction/deserters
 	name = "deserters"
 	boss_types = list(
-		/mob/living/carbon/human/species/human/northern/wretch_disgraced_knight/deserter = 1,
+		/mob/living/carbon/human/species/human/northern/wretch_disgraced_knight = 1,
 	)
 	extra_boss_types = list(
+		/mob/living/carbon/human/species/human/northern/wretch_disgraced_knight/deserter = 1,
 		/mob/living/carbon/human/species/human/northern/outlaw_battlemaster/sword = 1,
 		/mob/living/carbon/human/species/human/northern/outlaw_battlemaster/mace = 1,
 		/mob/living/carbon/human/species/human/northern/outlaw_battlemaster/spear = 1,
@@ -421,6 +422,10 @@
 /datum/dungeon_faction/rogue_blackoaks
 	name = "rogue Black Oaks"
 	boss_types = list(
+		/mob/living/carbon/human/species/elf/wood/blackoak_guardian = 2,
+		/mob/living/carbon/human/species/elf/wood/blackoak_adept = 1,
+	)
+	extra_boss_types = list(
 		/mob/living/carbon/human/species/elf/wood/blackoak_guardian/rogue = 2,
 		/mob/living/carbon/human/species/elf/wood/blackoak_adept/rogue = 1,
 	)
@@ -454,6 +459,10 @@
 /datum/dungeon_faction/rogue_dwarves
 	name = "rogue dwarves"
 	boss_types = list(
+		/mob/living/carbon/human/species/dwarf/mountain/grudgebearer_soldier = 1,
+		/mob/living/carbon/human/species/dwarf/mountain/trollslayer = 1,
+	)
+	extra_boss_types = list(
 		/mob/living/carbon/human/species/dwarf/mountain/grudgebearer_soldier/rogue = 1,
 		/mob/living/carbon/human/species/dwarf/mountain/trollslayer/rogue = 1,
 	)
