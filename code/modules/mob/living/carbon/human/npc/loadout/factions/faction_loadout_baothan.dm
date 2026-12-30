@@ -74,6 +74,28 @@
 	loadouts = list(
 		/datum/npc_loadout/armor/light/baothan_elite,
 		/datum/npc_loadout/kit/baothan_heretic,
+		/datum/npc_loadout/weapon/baotha,
+	)
+
+/datum/npc_archetype/baothan/templar
+	name = "Baothan Templar"
+	job = "Baothan Templar"
+	threat_point = THREAT_ELITE_PLUS
+	tactics = NPC_TACTICS_TRAINED
+	statpack = /datum/npc_statpack/light/t4
+	stat_modifiers = list("strength" = 2)
+	ai_controller = /datum/ai_controller/human_npc/caster/melee
+	custom_fit_kit = TRUE
+	armor_training = ARMOR_CLASS_LIGHT
+	melee = SKILL_LEVEL_EXPERT
+	brawl = SKILL_LEVEL_EXPERT
+	athletics = SKILL_LEVEL_EXPERT
+	traits = list(TRAIT_BADTRAINER)
+	combat_drug = /obj/item/reagent_containers/powder/moondust
+	loadouts = list(
+		/datum/npc_loadout/armor/luxplate/baotha,
+		/datum/npc_loadout/kit/baotha_knight_flavor,
+		/datum/npc_loadout/weapon/baotha,
 	)
 
 //** BODY **//
@@ -134,7 +156,6 @@
 	head = /obj/item/clothing/head/roguetown/roguehood/shalal/magenta
 	armor = /obj/item/clothing/suit/roguetown/armor/plate/cuirass
 	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/baotha
-	r_hand = /obj/item/rogueweapon/huntingknife/idagger/steel/baotha
 
 //** WEAPONS **//
 

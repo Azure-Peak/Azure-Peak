@@ -16,6 +16,8 @@
 	. = ..()
 	if(visualsOnly)
 		return
+	for(var/obj/item/rogueweapon/weapon in H.held_items)
+		weapon.npc_owner_ref = WEAKREF(H)
 	if(!custom_fit_kit && !length(steel_swaps) && !length(custom_fit_types) && !length(bound_types))
 		return
 	for(var/obj/item/gear in H.get_equipped_items(TRUE) + H.held_items)

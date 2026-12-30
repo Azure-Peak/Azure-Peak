@@ -41,9 +41,9 @@
 	if(istype(pawn))
 		// If we're disarmed and a weapon is reachable nearby, skip melee planning so find_weapon
 		// can run (it's the next subtree). Otherwise we'd just punch the target empty-handed forever.
-		if(!ai_npc_has_weapon(pawn) && !ai_npc_fights_unarmed(pawn) && !controller.blackboard[BB_CASTER_MELEE])
+		if(!ai_npc_has_weapon(pawn) && !HAS_TRAIT(pawn, TRAIT_WEAPONLESS))
 			for(var/obj/item/rogueweapon/nearby_weapon in view(7, pawn))
-				if(!isturf(nearby_weapon.loc) || !ai_is_melee_weapon(nearby_weapon))
+				if(!isturf(nearby_weapon.loc) || !ai_is_melee_weapon(nearby_weapon) || ai_ignores_ground_weapon(nearby_weapon, pawn))
 					continue
 				return
 	return ..()
@@ -222,7 +222,7 @@
 	if(_draw_stowed(pawn))
 		return
 	for(var/obj/item/rogueweapon/candidate in range(1, pawn))
-		if(!isturf(candidate.loc) || !ai_is_melee_weapon(candidate) || ai_ignores_ground_weapon(candidate))
+		if(!isturf(candidate.loc) || !ai_is_melee_weapon(candidate) || ai_ignores_ground_weapon(candidate, pawn))
 			continue
 		if(_draw_into_hand(pawn, candidate, active = TRUE))
 			return

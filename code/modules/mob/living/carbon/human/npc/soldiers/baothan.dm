@@ -30,3 +30,9 @@
 	ai_controller = /datum/ai_controller/human_npc/caster/melee
 	threat_point = THREAT_DEADLY + THREAT_CASTER_PREMIUM
 	d_intent = INTENT_PARRY
+
+/mob/living/carbon/human/species/human/northern/baothan/templar
+	MAP_LABEL("BAOTHA - TEMPLAR")
+	npc_archetype = /datum/npc_archetype/baothan/templar
+	ai_controller = /datum/ai_controller/human_npc/caster/melee
+	threat_point = THREAT_ELITE_PLUS

@@ -70,7 +70,7 @@
 	athletics = SKILL_LEVEL_EXPERT
 	survival = SKILL_LEVEL_JOURNEYMAN
 	ai_controller = /datum/ai_controller/human_npc/melee/abilities
-	traits = list(TRAIT_BADTRAINER, TRAIT_DODGEEXPERT, TRAIT_CIVILIZEDBARBARIAN, TRAIT_WEAPONLESS)
+	traits = list(TRAIT_BADTRAINER, TRAIT_DODGEEXPERT, TRAIT_CIVILIZEDBARBARIAN, TRAIT_NPC_PREFERS_UNARMED)
 	skills = list(
 		/datum/skill/combat/unarmed = SKILL_LEVEL_EXPERT,
 		/datum/skill/combat/wrestling = SKILL_LEVEL_EXPERT,

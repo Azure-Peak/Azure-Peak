@@ -14,8 +14,8 @@
 		/mob/living/carbon/human/species/human/northern/baothan/spearman = 25,
 	)
 	lieutenant_mob_types = list(
+		/mob/living/carbon/human/species/human/northern/baothan/templar = 50,
 		/mob/living/carbon/human/species/human/northern/baothan/heretic = 50,
-		/mob/living/carbon/human/species/human/northern/baothan/elite = 50,
 	)
 	boss_mob_types = list(
 		/mob/living/carbon/human/species/human/northern/deranged_knight/baotha = 20,
