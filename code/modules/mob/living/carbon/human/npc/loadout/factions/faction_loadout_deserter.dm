@@ -16,6 +16,47 @@
 	survival = SKILL_LEVEL_APPRENTICE
 	athletics = SKILL_LEVEL_JOURNEYMAN
 
+/datum/npc_archetype/deserter/peasant
+	name = "Armed Peasant"
+	threat_point = THREAT_LOW
+	tactics = NPC_TACTICS_BASIC
+	body = /datum/npc_body/northern_commoner/soldier/militia/deserter
+	statpack = /datum/npc_statpack/line/t0
+	traits = null
+	melee = SKILL_LEVEL_NOVICE
+	brawl = SKILL_LEVEL_NOVICE
+	athletics = SKILL_LEVEL_APPRENTICE
+	loadouts = list(
+		/datum/npc_loadout/armor/light/deserter_peasant,
+		/datum/npc_loadout/weapon/deserter_peasant,
+	)
+
+/datum/npc_archetype/deserter/levyman
+	name = "Levyman"
+	threat_point = THREAT_MODERATE
+	tactics = NPC_TACTICS_BASIC
+	body = /datum/npc_body/northern_commoner/soldier/militia/deserter
+	statpack = /datum/npc_statpack/line/t1
+	traits = null
+	melee = SKILL_LEVEL_APPRENTICE
+	brawl = SKILL_LEVEL_APPRENTICE
+	athletics = SKILL_LEVEL_APPRENTICE
+	loadouts = list(
+		/datum/npc_loadout/armor/light/gambeson/helmeted,
+		/datum/npc_loadout/kit/militia_flavor/deserter,
+		/datum/npc_loadout/weapon/deserter_levyman,
+	)
+
+/datum/npc_archetype/deserter/armsman
+	name = "Deserter Armsman"
+	threat_point = THREAT_TOUGH
+	tactics = NPC_TACTICS_BASIC
+	melee = SKILL_LEVEL_JOURNEYMAN
+	loadouts = list(
+		/datum/npc_loadout/armor/medium/iron_hauberk/deserter,
+		/datum/npc_loadout/weapon/deserter_armsman,
+	)
+
 /datum/npc_archetype/deserter/footman
 	name = "Deserter Footman"
 	loadouts = list(
@@ -108,6 +149,22 @@
 
 //** ARMOR **//
 
+/datum/npc_loadout/armor/light/deserter_peasant
+	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/light
+	pants = /obj/item/clothing/under/roguetown/trou
+	shoes = /obj/item/clothing/shoes/roguetown/boots/leather
+	belt = /obj/item/storage/belt/rogue/leather
+	cloak = /obj/item/clothing/cloak/tabard/stabard/dungeon
+	head = list(
+		/obj/item/clothing/head/roguetown/armingcap = 1,
+		NPC_NOTHING = 1,
+	)
+
+/datum/npc_loadout/armor/medium/iron_hauberk/deserter
+	cloak = /obj/item/clothing/cloak/tabard/stabard/dungeon
+	mask = /obj/item/clothing/head/roguetown/roguehood/bogman/black
+	belt = /obj/item/storage/belt/rogue/leather
+
 /datum/npc_loadout/armor/medium/garrison_footman/deserter
 	cloak = /obj/item/clothing/cloak/tabard/stabard/dungeon
 	mask = /obj/item/clothing/head/roguetown/roguehood/bogman/black
@@ -127,3 +184,31 @@
 
 /datum/npc_loadout/kit/militia_flavor/deserter
 	cloak = /obj/item/clothing/cloak/tabard/stabard/dungeon
+
+//** WEAPONS **//
+
+/datum/npc_loadout/weapon/deserter_peasant
+	weapons = list(
+		list(/obj/item/rogueweapon/pitchfork),
+		list(/obj/item/rogueweapon/scythe),
+		list(/obj/item/rogueweapon/flail/peasantwarflail),
+		list(/obj/item/rogueweapon/stoneaxe/woodcut),
+		list(/obj/item/rogueweapon/mace/cudgel),
+		list(/obj/item/rogueweapon/woodstaff/militia),
+	)
+
+/datum/npc_loadout/weapon/deserter_levyman
+	weapons = list(
+		list(/obj/item/rogueweapon/spear, /obj/item/rogueweapon/shield/wood),
+		list(/obj/item/rogueweapon/spear/militia),
+		list(/obj/item/rogueweapon/sword/falchion/militia, /obj/item/rogueweapon/shield/wood),
+		list(/obj/item/rogueweapon/greataxe/militia),
+	)
+
+/datum/npc_loadout/weapon/deserter_armsman
+	weapons = list(
+		list(/obj/item/rogueweapon/sword/iron, /obj/item/rogueweapon/shield/iron),
+		list(/obj/item/rogueweapon/mace/warhammer, /obj/item/rogueweapon/shield/iron),
+		list(/obj/item/rogueweapon/spear, /obj/item/rogueweapon/shield/iron),
+		list(/obj/item/rogueweapon/halberd/bardiche),
+	)

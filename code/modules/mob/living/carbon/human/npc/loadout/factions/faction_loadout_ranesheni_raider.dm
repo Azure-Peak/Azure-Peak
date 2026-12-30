@@ -5,7 +5,7 @@
 	job = "Ranesheni Raider"
 	category = FACTION_BANDITS
 	faction_tag = "bandits"
-	threat_point = THREAT_HIGH
+	threat_point = THREAT_DANGEROUS
 	body = /datum/npc_body/northern_commoner/soldier/bog_deserter
 	armor_training = ARMOR_CLASS_HEAVY
 	traits = list(TRAIT_STEELHEARTED)
@@ -22,6 +22,21 @@
 		/datum/npc_loadout/weapon/ranesheni_raider_melee,
 	)
 
+/datum/npc_archetype/ranesheni_raider/raider/apprentice
+	name = "Ranesheni Raider (Apprentice)"
+	threat_point = THREAT_HIGH
+	tactics = NPC_TACTICS_BASIC
+	statpack = /datum/npc_statpack/line/t1
+	melee = SKILL_LEVEL_APPRENTICE
+	brawl = SKILL_LEVEL_APPRENTICE
+
+/datum/npc_archetype/ranesheni_raider/raider/journeyman
+	name = "Ranesheni Raider (Journeyman)"
+	threat_point = THREAT_TOUGH
+	tactics = NPC_TACTICS_BASIC
+	melee = SKILL_LEVEL_JOURNEYMAN
+	brawl = SKILL_LEVEL_JOURNEYMAN
+
 /datum/npc_archetype/ranesheni_raider/archer
 	name = "Ranesheni Raider Archer"
 	job = "Ranesheni Raider Archer"
@@ -34,10 +49,18 @@
 	)
 	ai_controller = /datum/ai_controller/human_npc/archer
 
+/datum/npc_archetype/ranesheni_raider/archer/journeyman
+	name = "Ranesheni Raider Archer (Journeyman)"
+	threat_point = THREAT_TOUGH
+	tactics = NPC_TACTICS_BASIC
+	melee = SKILL_LEVEL_JOURNEYMAN
+	brawl = SKILL_LEVEL_JOURNEYMAN
+	skills = list(/datum/skill/combat/bows = SKILL_LEVEL_JOURNEYMAN)
+
 /datum/npc_archetype/ranesheni_raider/veteran
 	name = "Ranesheni Raider Veteran"
 	job = "Ranesheni Raider Veteran"
-	threat_point = THREAT_TOUGH
+	threat_point = THREAT_DANGEROUS_PLUS
 	statpack = /datum/npc_statpack/line/t3
 	loadouts = list(
 		/datum/npc_loadout/armor/heavy/ranesheni_raider,

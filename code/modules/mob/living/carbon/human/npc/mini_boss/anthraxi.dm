@@ -7,7 +7,6 @@
 
 /mob/living/carbon/human/species/elf/dark/drowraider/anthraxi_pursuer/after_creation()
 	..()
-	REMOVE_TRAIT(src, TRAIT_DODGEEXPERT, TRAIT_GENERIC)
 	def_intent_change(INTENT_PARRY)
 
 /mob/living/carbon/human/species/elf/dark/drowraider/anthraxi_assassin

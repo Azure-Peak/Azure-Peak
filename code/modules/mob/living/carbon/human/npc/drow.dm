@@ -5,16 +5,29 @@
 	ambushable = FALSE
 	d_intent = INTENT_DODGE
 	blood_toll_bucket = STATS_KILLED_DROWS
-	npc_archetype = /datum/npc_archetype/drow/raider
-
+	npc_archetype = /datum/npc_archetype/drow/raider/mixed
 
 /mob/living/carbon/human/species/elf/dark/drowraider/ambush
+	npc_archetype = /datum/npc_archetype/drow/raider
 	threat_point = THREAT_DANGEROUS
+	ambush_faction = "underdark"
+
+/mob/living/carbon/human/species/elf/dark/drowraider/apprentice
+	MAP_LABEL("DROW - APP")
+	npc_archetype = /datum/npc_archetype/drow/raider/apprentice
+	threat_point = THREAT_HIGH
+	ambush_faction = "underdark"
+
+/mob/living/carbon/human/species/elf/dark/drowraider/journeyman
+	MAP_LABEL("DROW - JMAN")
+	npc_archetype = /datum/npc_archetype/drow/raider/journeyman
+	threat_point = THREAT_TOUGH
 	ambush_faction = "underdark"
 
 // Testing-only subtype: forced whip loadout to verify NPC reach handling on weapons with reach > 1.
 /mob/living/carbon/human/species/elf/dark/drowraider/whip_test
 	MAP_LABEL("DROW - T WHIP")
+	npc_archetype = /datum/npc_archetype/drow/raider
 
 /mob/living/carbon/human/species/elf/dark/drowraider/whip_test/after_creation()
 	..()
@@ -25,6 +38,7 @@
 // Testing-only subtype: forced spear loadout (reach 2) to verify polearm reach handling.
 /mob/living/carbon/human/species/elf/dark/drowraider/spear_test
 	MAP_LABEL("DROW - T SPEAR")
+	npc_archetype = /datum/npc_archetype/drow/raider
 	threat_point = THREAT_TOUGH
 
 /mob/living/carbon/human/species/elf/dark/drowraider/spear_test/after_creation()
@@ -36,6 +50,7 @@
 // Testing-only subtype: forced short sword loadout (reach 1) as a baseline control.
 /mob/living/carbon/human/species/elf/dark/drowraider/sword_test
 	MAP_LABEL("DROW - T SWORD")
+	npc_archetype = /datum/npc_archetype/drow/raider
 	threat_point = THREAT_TOUGH
 
 /mob/living/carbon/human/species/elf/dark/drowraider/sword_test/after_creation()
@@ -48,6 +63,7 @@
 // drop a rogueweapon nearby and watch them path to it.
 /mob/living/carbon/human/species/elf/dark/drowraider/disarmed_test
 	MAP_LABEL("DROW - T FIST")
+	npc_archetype = /datum/npc_archetype/drow/raider
 
 /mob/living/carbon/human/species/elf/dark/drowraider/disarmed_test/after_creation()
 	..()
@@ -75,8 +91,6 @@
 	ADD_TRAIT(src, TRAIT_LEECHIMMUNE, INNATE_TRAIT)
 	ADD_TRAIT(src, TRAIT_BREADY, TRAIT_GENERIC)
 	ADD_TRAIT(src, TRAIT_HEAVYARMOR, TRAIT_GENERIC)
-	ADD_TRAIT(src, TRAIT_DODGEEXPERT, TRAIT_GENERIC)
-	ADD_TRAIT(src, TRAIT_DUALWIELDER, TRAIT_GENERIC)
 	ADD_TRAIT(src, TRAIT_NPC_EXAMINE, TRAIT_GENERIC)
 	roll_drow_voice()
 	regenerate_icons()
@@ -165,6 +179,18 @@
 
 /mob/living/carbon/human/species/elf/dark/drowraider/archer/ambush
 	threat_point = THREAT_DANGEROUS
+	ambush_faction = "underdark"
+
+/mob/living/carbon/human/species/elf/dark/drowraider/archer/apprentice
+	MAP_LABEL("DROW - ARC APP")
+	npc_archetype = /datum/npc_archetype/drow/archer/apprentice
+	threat_point = THREAT_HIGH
+	ambush_faction = "underdark"
+
+/mob/living/carbon/human/species/elf/dark/drowraider/archer/journeyman
+	MAP_LABEL("DROW - ARC JMAN")
+	npc_archetype = /datum/npc_archetype/drow/archer/journeyman
+	threat_point = THREAT_TOUGH
 	ambush_faction = "underdark"
 
 /mob/living/carbon/human/species/elf/dark/drowraider/drider

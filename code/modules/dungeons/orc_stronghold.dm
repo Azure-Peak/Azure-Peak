@@ -58,6 +58,10 @@
 /datum/dungeon_faction/orc_stronghold/gronn
 	name = "Gronnic raiders"
 	faction_id = QUEST_FACTION_GRONNMAN
+	mook_types = list(
+		/mob/living/carbon/human/species/human/northern/searaider/initiate = 3,
+		/mob/living/carbon/human/species/human/northern/searaider/archer/initiate = 1,
+	)
 	elite_types = list(
 		/mob/living/carbon/human/species/human/northern/searaider/huscarl/ambush = 3,
 		/mob/living/carbon/human/species/human/northern/searaider/berserker = 1,

@@ -8,6 +8,21 @@
 	d_intent = INTENT_PARRY
 	blood_toll_bucket = STATS_KILLED_HIGHWAYMEN
 
+/mob/living/carbon/human/species/human/northern/deserter/peasant
+	MAP_LABEL("DESERT - PEAS")
+	npc_archetype = /datum/npc_archetype/deserter/peasant
+	threat_point = THREAT_LOW
+
+/mob/living/carbon/human/species/human/northern/deserter/levyman
+	MAP_LABEL("DESERT - LEVY")
+	npc_archetype = /datum/npc_archetype/deserter/levyman
+	threat_point = THREAT_MODERATE
+
+/mob/living/carbon/human/species/human/northern/deserter/armsman
+	MAP_LABEL("DESERT - ARMS")
+	npc_archetype = /datum/npc_archetype/deserter/armsman
+	threat_point = THREAT_TOUGH
+
 /mob/living/carbon/human/species/human/northern/deserter/shieldman
 	MAP_LABEL("DESERT - SHLD")
 	npc_archetype = /datum/npc_archetype/deserter/shieldman

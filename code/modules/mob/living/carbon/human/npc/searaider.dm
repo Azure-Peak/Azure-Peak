@@ -11,6 +11,12 @@
 	threat_point = THREAT_TOUGH
 	ambush_faction = "raiders"
 
+/mob/living/carbon/human/species/human/northern/searaider/initiate
+	MAP_LABEL("RAIDER - INIT")
+	npc_archetype = /datum/npc_archetype/searaider/initiate
+	threat_point = THREAT_HIGH
+	ambush_faction = "raiders"
+
 /mob/living/carbon/human/species/human/northern/searaider/archer
 	MAP_LABEL("RAIDER - ARC")
 	npc_archetype = /datum/npc_archetype/searaider/archer
@@ -22,6 +28,12 @@
 /mob/living/carbon/human/species/human/northern/searaider/archer/ambush/reaver
 	MAP_LABEL("RAIDER - REAVER")
 	npc_archetype = /datum/npc_archetype/searaider/archer/reaver
+
+/mob/living/carbon/human/species/human/northern/searaider/archer/initiate
+	MAP_LABEL("RAIDER - ARC IN")
+	npc_archetype = /datum/npc_archetype/searaider/archer/initiate
+	threat_point = THREAT_HIGH
+	ambush_faction = "raiders"
 
 /mob/living/carbon/human/species/human/northern/searaider/huscarl
 	MAP_LABEL("RAIDER - HUSC")

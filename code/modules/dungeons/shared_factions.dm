@@ -153,7 +153,7 @@
 	faction_id = QUEST_FACTION_DROW
 	mook_types = list(
 		/mob/living/simple_animal/hostile/retaliate/rogue/spider = 3,
-		/mob/living/carbon/human/species/elf/dark/drowraider/ambush = 1,
+		/mob/living/carbon/human/species/elf/dark/drowraider/apprentice = 1,
 	)
 	elite_types = list(
 		/mob/living/carbon/human/species/elf/dark/drowraider/spellblade = 3,
@@ -236,14 +236,18 @@
 		/mob/living/carbon/human/species/human/northern/ranesheni_raider/better_gear = 1,
 	)
 	mook_types = list(
-		/mob/living/simple_animal/hostile/retaliate/rogue/hyena = 1,
+		/mob/living/simple_animal/hostile/retaliate/rogue/hyena = 2,
+		/mob/living/carbon/human/species/human/northern/ranesheni_raider/apprentice = 1,
 	)
 	shield_types = list(
 		/mob/living/carbon/human/species/human/northern/ranesheni_raider/better_gear = 1,
 	)
 	guard_types = list(
-		/mob/living/carbon/human/species/human/northern/ranesheni_raider = 3,
-		/mob/living/carbon/human/species/human/northern/ranesheni_raider/archer = 2,
+		/mob/living/carbon/human/species/human/northern/ranesheni_raider/apprentice = 4,
+		/mob/living/carbon/human/species/human/northern/ranesheni_raider/journeyman = 3,
+		/mob/living/carbon/human/species/human/northern/ranesheni_raider/archer/journeyman = 2,
+		/mob/living/carbon/human/species/human/northern/ranesheni_raider = 1,
+		/mob/living/carbon/human/species/human/northern/ranesheni_raider/archer = 1,
 		/mob/living/carbon/human/species/human/northern/ranesheni_raider/better_gear = 1,
 	)
 	elite_types = list(
@@ -389,15 +393,19 @@
 		/mob/living/carbon/human/species/human/northern/deserter/skirmisher = 1,
 	)
 	mook_types = list(
+		/mob/living/carbon/human/species/human/northern/deserter/peasant = 2,
+		/mob/living/carbon/human/species/human/northern/deserter/levyman = 2,
 		/mob/living/carbon/human/species/human/northern/militia/deserter/black = 1,
 	)
 	shield_types = list(
 		/mob/living/carbon/human/species/human/northern/deserter/shieldman = 1,
 	)
 	guard_types = list(
-		/mob/living/carbon/human/species/human/northern/deserter = 3,
-		/mob/living/carbon/human/species/human/northern/deserter/shieldman = 2,
-		/mob/living/carbon/human/species/human/northern/deserter/skirmisher = 2,
+		/mob/living/carbon/human/species/human/northern/deserter/armsman = 4,
+		/mob/living/carbon/human/species/human/northern/deserter/levyman = 3,
+		/mob/living/carbon/human/species/human/northern/deserter = 1,
+		/mob/living/carbon/human/species/human/northern/deserter/shieldman = 1,
+		/mob/living/carbon/human/species/human/northern/deserter/skirmisher = 1,
 	)
 	elite_types = list(
 		/mob/living/carbon/human/species/human/northern/deserter/knight = 1,
