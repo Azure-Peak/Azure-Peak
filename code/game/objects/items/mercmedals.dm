@@ -1,8 +1,8 @@
 /obj/item/clothing/neck/roguetown/luckcharm/mercmedal
 	name = "mercenary medal"
 	desc = "A medal commemorating a job \"well\" done."
-	icon = 'icons/clothing/mercmedals.dmi'
-	mob_overlay_icon = 'icons/clothing/onmob/mercmedals.dmi'
+	icon = 'icons/roguetown/clothing/object/neck.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/onmob/neck.dmi'
 	icon_state = "gryphon"
 	//dropshrink = 0.75
 	resistance_flags = FIRE_PROOF

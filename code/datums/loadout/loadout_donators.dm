@@ -1279,7 +1279,7 @@
 
 /datum/loadout_item/donator/flybrokenwings_decsaigaarmor
 	name = "Donator Item - Decorated Plate Barding"
-	path = /obj/item/clothing/barding/chain/flybrokenwings
+	path = /obj/item/caparison/flybrokenwings_armor
 	ckeywhitelist = list("flybrokenwings")
 
 /datum/loadout_item/donator/naman_lance

@@ -341,18 +341,6 @@
 	smeltresult = /obj/item/ingot/iron
 	max_integrity = ARMOR_INT_HELMET_IRON
 
-/obj/item/clothing/head/roguetown/helmet/sallet/beastskull
-	name = "beast skull"
-	desc = "The skull of a horned beast, carved and fashioned into a helmet. An steel skull cap has been inserted on the inside."
-	icon_state = "marauder_head"
-	body_parts_covered = HEAD|EARS|HAIR
-	max_integrity = ARMOR_INT_HELMET_STEEL + 50
-	smeltresult = /obj/item/ingot/steel
-	mob_overlay_icon = 'icons/roguetown/clothing/onmob/64x64/head.dmi'
-	worn_x_dimension = 64
-	worn_y_dimension = 64
-	bloody_icon = 'icons/effects/blood64.dmi'
-
 /obj/item/clothing/head/roguetown/helmet/sallet/visored
 	name = "visored sallet"
 	desc = "A steel 'sallet'-styled helmet with an adjustable visor. Away with you, vile beggar!"
@@ -449,14 +437,6 @@
 	name = "warden's rouskull helm"
 	desc = "The large, intimidating skull of the rare giant rous, plated with steel on its inner side and given padding - paired together with a steel maille mask and worn with a linen shroud. Such trophies are associated with life-long sewer dwellers and their descendants."
 	icon_state = "skullmet_rat"
-
-/obj/item/clothing/head/roguetown/helmet/sallet/warden/bloakbarbute
-	name = "woad blessed barbute"
-	desc = "A blend of the old and new. Tradition and Innovation. Forgesteel, blessed with the creations of \
-	the Woad-Mother. Songs and Dance learned over centuries now regrow yonder the surface, defending its wearer \
-	once more against the Metal Hordes."
-	icon_state = "bloak_barbute"
-	worn_offsets = list("x" = 0, "y" = 3)
 
 /obj/item/clothing/head/roguetown/helmet/sallet/iron/banded
 	name = "banded iron helmet"

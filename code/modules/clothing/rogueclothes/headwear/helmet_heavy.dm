@@ -524,8 +524,6 @@
 /obj/item/clothing/head/roguetown/helmet/heavy/banneret
 	name = "banneret's helmet"
 	desc = "An elegant barbute, fitted with the gold trim and polished metal of nobility."
-	icon = 'icons/roguetown/clothing/special/captain.dmi'
-	mob_overlay_icon = 'icons/roguetown/clothing/special/onmob/captain.dmi'
 	icon_state = "capbarbute"
 	adjustable = CAN_CADJUST
 	flags_inv = HIDEEARS|HIDEFACE|HIDEHAIR|HIDESNOUT
@@ -752,8 +750,6 @@
 /obj/item/clothing/head/roguetown/helmet/heavy/crusader //Legacy, but kept in to avoid potential errors. Refer to the 'sugarloaf' helmet variants for a more modern take.
 	name = "bucket helm"
 	icon_state = "crusader_helm"
-	icon = 'icons/roguetown/clothing/special/crusader.dmi'
-	mob_overlay_icon = 'icons/roguetown/clothing/special/onmob/crusader.dmi'
 
 /obj/item/clothing/head/roguetown/helmet/heavy/crusader/t
 	icon_state = "crusader_helmt2"
@@ -764,8 +760,6 @@
 	resembles a freshly baked loave when worn - ergo, 'sugarloaf helmet'. Popularly seen amongst crusaders of the faith-militances, its curved \
 	top helps to disperse the crushing force of blows from above."
 	icon_state = "crusader_helmt2"
-	icon = 'icons/roguetown/clothing/special/crusader.dmi'
-	mob_overlay_icon = 'icons/roguetown/clothing/special/onmob/crusader.dmi'
 	emote_environment = 3
 	flags_inv = HIDEEARS|HIDEFACE|HIDEHAIR|HIDESNOUT
 	block2add = FOV_BEHIND
@@ -779,8 +773,6 @@
 	top helps to disperse the crushing force of blows from above. This particular variant is decorated with golden iconography of Pantheonistic \
 	design. </br>'Ad maiorem dei gloriam.'"
 	icon_state = "crusader_helm"
-	icon = 'icons/roguetown/clothing/special/crusader.dmi'
-	mob_overlay_icon = 'icons/roguetown/clothing/special/onmob/crusader.dmi'
 	emote_environment = 3
 	flags_inv = HIDEEARS|HIDEFACE|HIDEHAIR|HIDESNOUT
 	block2add = FOV_BEHIND

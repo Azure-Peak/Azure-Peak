@@ -247,59 +247,6 @@
 	color = null
 	slot_flags = ITEM_SLOT_ARMOR|ITEM_SLOT_SHIRT
 
-/obj/item/clothing/suit/roguetown/shirt/robe/leopard/get_mechanics_examine(mob/user)
-	. = ..()
-	. += span_info("Right-clicking this robe allows for it to be dynamically worn as a traditional robe, or as an open robe that partially exposes the chest.")
-
-/obj/item/clothing/suit/roguetown/shirt/robe/leopard
-	name = "leopard robe"
-	desc = "An exquisite silky robe with a leopard pattern."
-	icon_state = "lpbathrobe"
-	item_state = "lpbathrobe"
-	storage = FALSE
-	slot_flags = ITEM_SLOT_ARMOR|ITEM_SLOT_SHIRT
-	var/open_wear = FALSE
-
-/obj/item/clothing/suit/roguetown/shirt/robe/leopard/alt
-	name = "open leopard robe"
-	desc = "An exquisite silky robe with a leopard pattern, untied to reveal what's beneath."
-	icon_state = "lpbathrobe_open"
-	item_state = "lpbathrobe_open"
-	slot_flags = ITEM_SLOT_ARMOR|ITEM_SLOT_SHIRT
-	storage = FALSE
-	open_wear = TRUE
-
-/obj/item/clothing/suit/roguetown/shirt/robe/leopard/MiddleClick(mob/user)
-	..()
-	user.update_inv_shirt()
-
-/obj/item/clothing/suit/roguetown/shirt/robe/leopard/attack_right(mob/user)
-	switch(open_wear)
-		if(FALSE)
-			name = "bared leopard robe"
-			desc = "An exquisite silky robe with a leopard pattern, untied to reveal what's beneath."
-			body_parts_covered = GROIN
-			icon_state = "lpbathrobe_open"
-			item_state = "lpbathrobe_open"
-			open_wear = TRUE
-			flags_inv = HIDECROTCH
-			to_chat(usr, span_warning("You pull back the threaded cloth, baring your heart to Psydonia's eyes."))
-		if(TRUE)
-			name = "leopard robe"
-			desc = "An exquisite silky robe with a leopard pattern."
-			body_parts_covered = CHEST|GROIN
-			icon_state = "lpbathrobe"
-			item_state = "lpbathrobe"
-			flags_inv = HIDECROTCH|HIDEBOOB
-			open_wear = FALSE
-			to_chat(usr, span_warning("You cloak yourself in the threaded cloth, veiling your heart from Psydonia's eyes."))
-	update_icon()
-	if(user)
-		if(ishuman(user))
-			var/mob/living/carbon/H = user
-			H.update_inv_cloak()
-			H.update_inv_armor()
-
 /obj/item/clothing/suit/roguetown/shirt/robe/feld
 	name = "feldsher's robe"
 	desc = "Red to hide the blood."

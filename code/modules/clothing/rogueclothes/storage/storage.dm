@@ -317,8 +317,6 @@
 	desc = "A pliable sash made of wool meant to wrap tightly around the waist."
 	item_state = "maidsash"
 	icon_state = "maidsash"
-	icon = 'icons/roguetown/clothing/special/maids.dmi'
-	mob_overlay_icon = 'icons/roguetown/clothing/special/onmob/maids.dmi'
 
 /obj/item/storage/backpack/rogue/backpack
 	name = "backpack"

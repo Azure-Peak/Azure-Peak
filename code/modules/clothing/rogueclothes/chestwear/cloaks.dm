@@ -1259,6 +1259,26 @@
 	body_parts_covered = GROIN
 	boobed = FALSE
 
+/obj/item/clothing/cloak/apron/waist/maid
+	name = "maid apron"
+	desc = "A fancy, somewhat short apron usually worn by servants."
+	body_parts_covered = null
+	icon_state = "maidapron"
+	item_state = "maidapron"
+
+/obj/item/clothing/cloak/apron/waist/fancymaid
+	name = "maid apron"
+	desc = "The frilly apron of a housemaster. It has pockets to store small things."
+	detail_color = "_detail"
+	detail_color = CLOTHING_DARK_GREY
+	slot_flags = ITEM_SLOT_BACK_R|ITEM_SLOT_CLOAK
+	icon_state = "maidapronfancy"
+	item_state = "maidapronfancy"
+	boobed = FALSE
+	grid_width = 64
+	grid_height = 64
+	salvage_amount = 1
+
 // Capes.
 	// For a true hero.
 /obj/item/clothing/cloak/cape
@@ -1352,9 +1372,6 @@
 	desc = "Were we to've met in another lyfetime, do you suppose we would've been fonder friends?"
 	color = CLOTHING_ORANGE
 	icon_state = "crusader_cloak"
-	icon = 'icons/roguetown/clothing/special/crusader.dmi'
-	mob_overlay_icon = 'icons/roguetown/clothing/special/onmob/crusader.dmi'
-	sleeved = 'icons/roguetown/clothing/special/onmob/crusader.dmi'
 
 /obj/item/clothing/cloak/cape/crusader/ComponentInitialize()
 	. = ..()

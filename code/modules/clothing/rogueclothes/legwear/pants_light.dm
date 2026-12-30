@@ -76,7 +76,6 @@
 	icon_state = "butlerpants"
 	item_state = "butlerpants"
 	detail_tag = "_detail"
-	sleeved = 'icons/roguetown/clothing/special/onmob/sleeves_maids.dmi'
 	salvage_result = /obj/item/natural/cloth
 	detail_color = CLOTHING_DARK_GREY
 

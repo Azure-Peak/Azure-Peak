@@ -576,9 +576,9 @@
 	slot_flags = ITEM_SLOT_WRISTS
 	armor = ARMOR_PLATE
 	max_integrity = ARMOR_INT_SIDE_CLOTH
+	sleeved = 'icons/roguetown/clothing/onmob/wrists.dmi'
 	icon = 'icons/roguetown/clothing/object/wrists.dmi'
-	mob_overlay_icon = 'icons/roguetown/clothing/onmob/gembracelet.dmi'
-	sleeved = 'icons/roguetown/clothing/onmob/helpers/sleeves_gembracelet.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/onmob/wrists.dmi'
 	salvage_result = null
 
 /obj/item/clothing/wrists/roguetown/gem/jadebracelet

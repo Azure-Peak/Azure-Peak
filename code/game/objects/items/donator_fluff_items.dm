@@ -1168,11 +1168,6 @@
 	desc = "A barbute that seems to be more avantyne than steel. Some might assume that the presence of yet-uncovered steel means this helmet \
 	can be saved, but rest assured.. </br> <font color='FF0000'>..that it has already been corrupted from the inside-out.</font>"
 	icon_state = "dakken_zizhelm"
-	icon = 'icons/roguetown/clothing/special/donator.dmi'
-	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes64.dmi'
-	worn_x_dimension = 64
-	worn_y_dimension = 64
-	bloody_icon = 'icons/effects/blood64.dmi'
 
 /obj/item/clothing/head/roguetown/helmet/heavy/barbute/avantyne/get_examine_highlight_status()
 	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_ARMOR))
@@ -2704,23 +2699,15 @@
 	name = "woad blessed barbute"
 	desc = "A blend of the old and new. Tradition and innovation. Forgesteel, blessed with the creations of the Woad-Mother. Songs \
 	and dance learned over centuries now regrow yonder the surface, rising to defend against the metal horde."
-	icon = 'icons/roguetown/clothing/special/warden.dmi'
-	mob_overlay_icon = 'icons/roguetown/clothing/special/onmob/warden64.dmi'
 	icon_state = "bloak_barbute"
-	worn_x_dimension = 64
-	worn_y_dimension = 64
-	bloody_icon = 'icons/effects/blood64.dmi'
+	worn_offsets = list("x" = 0, "y" = 3)
 
 /obj/item/clothing/head/roguetown/helmet/heavy/elven_helm/bloakbarbute
 	name = "woad blessed barbute"
 	desc = "A blend of the old and new. Tradition and innovation. Forgesteel, blessed with the creations of the Woad-Mother. Songs \
 	and dance learned over centuries now regrow yonder the surface, rising to defend against the metal horde."
-	icon = 'icons/roguetown/clothing/special/warden.dmi'
-	mob_overlay_icon = 'icons/roguetown/clothing/special/onmob/warden64.dmi'
 	icon_state = "bloak_barbute"
-	worn_x_dimension = 64
-	worn_y_dimension = 64
-	bloody_icon = 'icons/effects/blood64.dmi'
+	worn_offsets = list("x" = 0, "y" = 3)
 
 // Dakken12
 /obj/item/clothing/head/roguetown/helmet/bascinet/pigface/hounskull/dakken
@@ -2742,10 +2729,7 @@
 	desc = "A heavy-metal barbute that seems to be more avantyne than steel. It carries a tormented lustre about it, glinting under the sun as threads of the dark metal wind through its visor."
 	icon_state = "dakken_zizbarb"
 	icon = 'icons/roguetown/clothing/special/donator.dmi'
-	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes64.dmi'
-	worn_x_dimension = 64
-	worn_y_dimension = 64
-	bloody_icon = 'icons/effects/blood64.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/special/donator_onmob.dmi'
 
 /obj/item/clothing/head/roguetown/helmet/bascinet/pigface/hounskull/dakken/get_examine_highlight_status()
 	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_AVANTYNE))
@@ -4797,7 +4781,7 @@
 	caparison_state = "decsaigacaparison"
 	female_caparison_state = "decsaigacaparison-f"
 
-/obj/item/clothing/barding/chain/flybrokenwings
+/obj/item/caparison/flybrokenwings_armor
 	name = "decorated plate barding"
 	desc = "Alloyed plates, trimmed in gold and layered atop silk for the comfort of humenkind's second-best friend."
 	icon = 'icons/roguetown/clothing/special/donator.dmi'
