@@ -14,12 +14,13 @@
 	stash_room_loot = MELTED_FOUNDRY_STASH_ROOM_LOOT
 	stash_room_guards = MELTED_FOUNDRY_STASH_ROOM_GUARDS
 	occupying_factions = list(
-		/datum/dungeon_faction/melted_foundry/deadites = 60,
+		/datum/dungeon_faction/melted_foundry/deadites/smith = 60,
 		/datum/dungeon_faction/drow = 40,
 	)
 
 /datum/dungeon_faction/melted_foundry/deadites
 	name = "deadites"
+	family = "foundry_deadites"
 	faction_id = QUEST_FACTION_STRAY_DEADITE
 	valuables = list(
 		/obj/effect/spawner/lootdrop/steel_weapon_spawner = 3,
@@ -46,4 +47,12 @@
 		/obj/item/clothing/suit/roguetown/armor/plate/full/artifact = 1,
 		/obj/item/clothing/gloves/roguetown/plate/artifact = 1,
 		/obj/item/rogueweapon/halberd/artifact = 1,
+	)
+
+/datum/dungeon_faction/melted_foundry/deadites/smith
+	boss_types = list(
+		/mob/living/carbon/human/species/dwarfskeleton/smith = 1,
+	)
+	extra_boss_types = list(
+		/mob/living/carbon/human/species/dwarfskeleton/ambush/knight = 1,
 	)

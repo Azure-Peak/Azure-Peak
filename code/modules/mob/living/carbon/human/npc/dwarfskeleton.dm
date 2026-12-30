@@ -67,3 +67,17 @@
 /mob/living/carbon/human/species/dwarfskeleton/ambush/knight
 	MAP_LABEL("DWFSKEL - KNIGHT")
 	npc_archetype = /datum/npc_archetype/dwarfskeleton/knight
+
+/mob/living/carbon/human/species/dwarfskeleton/smith
+	MAP_LABEL("DWFSKEL - SMITH")
+	npc_archetype = /datum/npc_archetype/dwarfskeleton/smith
+	threat_point = THREAT_ELITE
+	ambush_faction = "undead"
+	resize = 1.4
+
+/mob/living/carbon/human/species/dwarfskeleton/smith/after_creation()
+	..()
+	real_name = "Giant Skeleton Smith"
+	name = real_name
+	REMOVE_TRAIT(src, TRAIT_CRITICAL_WEAKNESS, TRAIT_GENERIC)
+	REMOVE_TRAIT(src, TRAIT_EASYDISMEMBER, TRAIT_GENERIC)
