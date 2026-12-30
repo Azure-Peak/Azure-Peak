@@ -303,7 +303,6 @@
 	)
 
 /datum/npc_loadout/weapon/orc_warlord/infamous
-	bound_weapons = list(/obj/item/rogueweapon/mace/goden/steel)
 	weapons = list(
 		list(/obj/item/rogueweapon/halberd/bardiche),
 		list(/obj/item/rogueweapon/halberd),
