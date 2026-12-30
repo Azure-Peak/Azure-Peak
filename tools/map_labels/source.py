@@ -16,6 +16,7 @@ VARS = {
     *SLOTS, "icon", "icon_state", "mob_overlay_icon", "color",
     "npc_archetype", "variants", "loadouts", "weapons", "clear_slots",
     "alternate_worn_layer", "sleeved", "inhand_mod", "body_parts_covered",
+    "worn_x_dimension", "worn_y_dimension",
 }
 
 TYPE = re.compile(r"^(/[\w/]+?)/?[ \t]*(?://.*)?$")

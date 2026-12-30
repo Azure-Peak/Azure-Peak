@@ -204,14 +204,14 @@ def sleeve_layers(source, outfit, slot, item, state, color):
     layers = []
     for side in ("r", "l"):
         raised = slot == "cloak" and source.get(item, "inhand_mod") == "TRUE" and outfit.get(f"{side}_hand")
-        layers.append((source.layer(sleeve_layer), [slot, path, f"{'x' if raised else ''}{side}_{state}", color]))
+        layers.append((source.layer(sleeve_layer), [slot, path, f"{'x' if raised else ''}{side}_{state}", color, [0, 0]]))
     return layers
 
 
 def make_recipe(source, label, typepaths):
     faction = label.partition(" - ")[0]
     path, state, tint = BODIES.get(faction, DEFAULT_BODY)
-    layers = [(source.layer("BODYPARTS_LAYER"), ["body", path, state, tint and list(tint)])]
+    layers = [(source.layer("BODYPARTS_LAYER"), ["body", path, state, tint and list(tint), [0, 0]])]
     hands = []
     outfit = next(filter(None, map(source.outfit, typepaths)), {})
     for slot in (*WORN_LAYERS, "r_hand", "l_hand"):
@@ -228,11 +228,12 @@ def make_recipe(source, label, typepaths):
             color = color if color and color.startswith("#") and len(color) == 7 else None
             if held:
                 if icon:
-                    hands.append([slot, icon, state, color])
+                    hands.append([slot, icon, state, color, [0, 0]])
                 continue
             if icon:
                 layer = source.get(item, "alternate_worn_layer") or WORN_LAYERS[slot][0]
-                layers.append((source.layer(layer), [slot, icon, state, color]))
+                offset = [(int(source.get(item, f"worn_{axis}_dimension") or SIZE) - SIZE) // 2 for axis in "xy"]
+                layers.append((source.layer(layer), [slot, icon, state, color, offset]))
             layers += sleeve_layers(source, outfit, slot, item, state, color)
     layers.sort(key=lambda entry: -entry[0])
     return [entry for _, entry in layers] + hands
@@ -240,7 +241,7 @@ def make_recipe(source, label, typepaths):
 
 def draw(label, recipe, sprites):
     image = Image.new("RGBA", (SIZE, SIZE))
-    for slot, path, state, color in recipe:
+    for slot, path, state, color, (left, bottom) in recipe:
         sprite = sprites.get(path, state)
         if not sprite:
             continue
@@ -254,8 +255,7 @@ def draw(label, recipe, sprites):
             sprite = sprite.resize([max(1, round(side * scale)) for side in sprite.size], Image.NEAREST)
             position = (0 if slot == "r_hand" else SIZE - sprite.width, LABEL_TOP - sprite.height)
         else:
-            left = (sprite.width - SIZE) // 2
-            top = (sprite.height - SIZE) // 2
+            top = sprite.height - SIZE - bottom
             sprite = sprite.crop((left, top, left + SIZE, top + SIZE))
             position = (0, 0)
         image.alpha_composite(sprite, position)
