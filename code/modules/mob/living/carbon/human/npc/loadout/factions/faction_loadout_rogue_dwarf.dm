@@ -75,8 +75,9 @@
 /datum/npc_loadout/armor/medium/rogue_dwarf
 	head = list(
 		/obj/item/clothing/head/roguetown/helmet/kettle/minershelm,
-		/obj/item/clothing/head/roguetown/helmet/kettle/iron,
+		/obj/item/clothing/head/roguetown/helmet/horned,
 	)
+	cloak = /obj/item/clothing/cloak/half/orange
 	neck = /obj/item/clothing/neck/roguetown/chaincoif/iron
 	armor = /obj/item/clothing/suit/roguetown/armor/plate/cuirass/iron
 	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson
@@ -87,6 +88,7 @@
 	belt = /obj/item/storage/belt/rogue/leather/black
 
 /datum/npc_loadout/armor/light/rogue_dwarf_miner
+	cloak = /obj/item/clothing/cloak/apron/blacksmith
 	head = /obj/item/clothing/head/roguetown/helmet/kettle/minershelm
 	armor = /obj/item/clothing/suit/roguetown/armor/gambeson
 	pants = /obj/item/clothing/under/roguetown/heavy_leather_pants

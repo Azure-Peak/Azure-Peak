@@ -535,6 +535,9 @@
 
 	color = CLOTHING_BROWN
 
+/obj/item/clothing/head/roguetown/roguehood/studded/purple
+	color = CLOTHING_PURPLE
+
 /obj/item/clothing/head/roguetown/roguehood/studded/retinue //For skirmisher
 	desc = "A padded hood splinted across creating a cocoon for whoever wears it - won't protect your face however. This one bears the heraldry of the local lord."
 	detail_tag = "_detail"

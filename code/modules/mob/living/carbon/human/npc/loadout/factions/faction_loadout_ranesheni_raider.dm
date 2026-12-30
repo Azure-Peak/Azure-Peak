@@ -72,7 +72,7 @@
 
 /datum/npc_loadout/kit/deserter_flavor/ranesheni_raider
 	belt = /obj/item/storage/belt/rogue/leather/shalal
-	cloak = /obj/item/clothing/cloak/cape
+	cloak = /obj/item/clothing/cloak/cape/red
 
 //** WEAPONS **//
 

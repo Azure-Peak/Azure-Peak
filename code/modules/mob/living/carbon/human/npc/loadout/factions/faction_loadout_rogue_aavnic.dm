@@ -83,6 +83,7 @@
 /datum/npc_loadout/armor/light/rogue_aavnic_outrider
 	custom_fit_slots = list("armor")
 	head = /obj/item/clothing/head/roguetown/papakha
+	cloak = /obj/item/clothing/cloak/cape/red
 	armor = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy/chargah
 	pants = /obj/item/clothing/under/roguetown/heavy_leather_pants
 	shoes = /obj/item/clothing/shoes/roguetown/boots/leather
@@ -93,10 +94,7 @@
 	custom_fit_slots = list("shoes")
 	head = /obj/item/clothing/head/roguetown/papakha
 	neck = /obj/item/clothing/neck/roguetown/chaincoif/iron
-	cloak = list(
-		/obj/item/clothing/cloak/volfmantle = 1,
-		NPC_NOTHING = 2,
-	)
+	cloak = /obj/item/clothing/cloak/volfmantle
 	armor = /obj/item/clothing/suit/roguetown/armor/leather/heavy/coat/steppe
 	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/light
 	gloves = /obj/item/clothing/gloves/roguetown/leather
@@ -109,6 +107,7 @@
 /datum/npc_loadout/armor/medium/rogue_aavnic
 	custom_fit_slots = list("head", "armor", "shoes")
 	head = /obj/item/clothing/head/roguetown/helmet/sallet/shishak
+	cloak = /obj/item/clothing/cloak/cape/red
 	neck = /obj/item/clothing/neck/roguetown/chaincoif/iron
 	armor = /obj/item/clothing/suit/roguetown/armor/plate/scale/steppe
 	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/light

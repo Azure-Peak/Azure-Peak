@@ -94,11 +94,8 @@
 //** ARMOR **//
 
 /datum/npc_loadout/armor/light/rogue_kazengunese_levy
-	head = /obj/item/clothing/head/roguetown/mentorhat
-	armor = list(
-		/obj/item/clothing/suit/roguetown/armor/basiceast = 3,
-		/obj/item/clothing/suit/roguetown/armor/basiceast/crafteast = 1,
-	)
+	head = /obj/item/clothing/head/roguetown/durag
+	armor = /obj/item/clothing/suit/roguetown/armor/gambeson/dark
 	shirt = /obj/item/clothing/suit/roguetown/shirt/undershirt/eastshirt2
 	pants = /obj/item/clothing/under/roguetown/heavy_leather_pants
 	shoes = /obj/item/clothing/shoes/roguetown/boots/leather

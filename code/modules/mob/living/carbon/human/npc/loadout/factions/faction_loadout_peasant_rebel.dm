@@ -67,8 +67,13 @@
 /datum/npc_loadout/armor/light/peasant_rebel
 	head = list(
 		/obj/item/clothing/head/roguetown/strawhat = 2,
+		/obj/item/clothing/head/roguetown/headband/red = 1,
+	)
+	mask = list(
+		/obj/item/clothing/mask/rogue/ragmask/red = 1,
 		NPC_NOTHING = 1,
 	)
+	cloak = /obj/item/clothing/cloak/sash
 	shirt = list(
 		/obj/item/clothing/suit/roguetown/shirt/undershirt = 1,
 		/obj/item/clothing/suit/roguetown/shirt/undershirt/brown = 1,
@@ -82,6 +87,8 @@
 
 /datum/npc_loadout/armor/light/peasant_rebel_militiaman
 	head = /obj/item/clothing/head/roguetown/armingcap
+	mask = /obj/item/clothing/mask/rogue/ragmask/red
+	cloak = /obj/item/clothing/cloak/sash
 	armor = /obj/item/clothing/suit/roguetown/armor/gambeson/light
 	shirt = /obj/item/clothing/suit/roguetown/shirt/undershirt
 	gloves = /obj/item/clothing/gloves/roguetown/fingerless_leather

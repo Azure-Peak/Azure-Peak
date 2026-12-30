@@ -84,7 +84,8 @@
 		/obj/item/clothing/suit/roguetown/shirt/undershirt/eastshirt1,
 		/obj/item/clothing/suit/roguetown/shirt/undershirt/eastshirt2,
 	)
-	armor = /obj/item/clothing/suit/roguetown/armor/gambeson/light
+	mask = /obj/item/clothing/mask/rogue/ragmask/red
+	armor = /obj/item/clothing/suit/roguetown/armor/basiceast
 	pants = /obj/item/clothing/under/roguetown/heavy_leather_pants/eastpants1
 	shoes = /obj/item/clothing/shoes/roguetown/boots/leather
 	belt = /obj/item/storage/belt/rogue/leather/black
@@ -93,6 +94,8 @@
 /datum/npc_loadout/armor/light/rogue_ruma
 	custom_fit_slots = list("gloves")
 	head = /obj/item/clothing/head/roguetown/mentorhat
+	mask = /obj/item/clothing/mask/rogue/ragmask/red
+	cloak = /obj/item/clothing/cloak/half/red
 	neck = /obj/item/clothing/neck/roguetown/leather
 	armor = list(
 		/obj/item/clothing/suit/roguetown/armor/basiceast = 2,
