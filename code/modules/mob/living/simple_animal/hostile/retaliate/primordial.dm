@@ -59,7 +59,7 @@
 	mob_size = MOB_SIZE_LARGE
 	anatomy_type = /datum/anatomy/construct/primordial
 	icon = 'icons/roguetown/mob/monster/primordial.dmi'
-	faction = list(FACTION_NEUTRAL)
+	faction = list(FACTION_PRIMORDIAL)
 	var/next_heal_time = 0
 	var/datum/weakref/summoner_ref
 	var/special_ability
