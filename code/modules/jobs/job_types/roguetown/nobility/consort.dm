@@ -55,6 +55,7 @@
 		"Wax Putty I" = /obj/item/waxputty,
 		"Wax Putty II" = /obj/item/waxputty,
 	)
+	subclass_virtues = list(/datum/virtue/utility/keenears)
 	subclass_skills = list(
 		/datum/skill/misc/lockpicking = SKILL_LEVEL_EXPERT,
 		/datum/skill/misc/tracking = SKILL_LEVEL_APPRENTICE,
@@ -100,7 +101,6 @@
 	ADD_TRAIT(H, TRAIT_NOBLE, TRAIT_GENERIC)
 	ADD_TRAIT(H, TRAIT_NUTCRACKER, TRAIT_GENERIC)
 	ADD_TRAIT(H, TRAIT_CICERONE, TRAIT_GENERIC)
-	ADD_TRAIT(H, TRAIT_KEENEARS, TRAIT_GENERIC)
 //		SSticker.rulermob = H
 	if(should_wear_femme_clothes(H))
 		armor = /obj/item/clothing/suit/roguetown/armor/armordress/winterdress/monarch
