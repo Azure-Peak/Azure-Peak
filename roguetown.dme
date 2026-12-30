@@ -1997,6 +1997,7 @@
 #include "code\modules\clothing\rogueclothes\armor\armor_medium.dm"
 #include "code\modules\clothing\rogueclothes\armor\armor_heavy.dm"
 #include "code\modules\clothing\rogueclothes\armor\armor_special.dm"
+#include "code\modules\clothing\rogueclothes\chestwear\robes.dm"
 #include "code\modules\clothing\rogueclothes\chestwear\cloaks.dm"
 #include "code\modules\clothing\rogueclothes\chestwear\dresses.dm"
 #include "code\modules\clothing\rogueclothes\chestwear\overwear.dm"
