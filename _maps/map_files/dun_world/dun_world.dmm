@@ -78739,6 +78739,9 @@
 /turf/open/floor/rogue/ruinedwood/spiral,
 /area/rogue/under/town/sewer)
 "nqb" = (
+/obj/effect/oneway/dungeon_fog{
+	dir = 4
+	},
 /obj/effect/decal/cleanable/blood/gibs/core,
 /turf/open/floor/rogue/herringbone,
 /area/rogue/under/cave/dungeon1/gethsmane/inner)
@@ -79217,6 +79220,12 @@
 /obj/structure/flora/roguegrass,
 /turf/open/floor/rogue/grass,
 /area/rogue/outdoors/rtfield/eora)
+"nub" = (
+/obj/effect/oneway/dungeon_fog{
+	dir = 1
+	},
+/turf/open/floor/rogue/metal/barograte,
+/area/rogue/under/cave/dungeon1/gethsmane/inner)
 "nuf" = (
 /obj/item/paper,
 /obj/item/natural/feather,
@@ -133407,6 +133416,12 @@
 /obj/structure/fluff/railing/wood/east,
 /turf/open/floor/rogue/twig,
 /area/rogue/indoors/inq/chapel)
+"wCj" = (
+/obj/effect/oneway/dungeon_fog{
+	dir = 8
+	},
+/turf/open/floor/rogue/herringbone,
+/area/rogue/under/cave/dungeon1/gethsmane/inner)
 "wCl" = (
 /obj/structure/fermentation_keg/crafted,
 /turf/open/floor/rogue/twig,
@@ -320079,7 +320094,7 @@ thP
 hAw
 mZh
 xZK
-xZK
+nub
 uIb
 ozn
 pLd
@@ -321432,7 +321447,7 @@ olJ
 fdl
 xfh
 gFS
-gFS
+wCj
 nVF
 kMG
 kMG
