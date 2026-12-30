@@ -2,6 +2,51 @@
 /datum/emote/living
 	mob_type_allowed_typecache = /mob/living
 	mob_type_blacklist_typecache = list(/mob/living/brain)
+	var/target_prompt
+
+
+/mob/living/check_emote(message, forced) // this fixes when typed emotes (*hug, *hugs) didn't behave like using the verbs, hooray!!!
+	if(!forced && copytext_char(message, 1, 2) == "*")
+		var/act = LOWER_TEXT(trim(copytext_char(message, 2)))
+		for(var/datum/emote/living/E in GLOB.emote_list[act])
+			if(E.target_prompt)
+				emote(act, intentional = TRUE, targetted = TRUE, custom_me = TRUE)
+				return 1
+	return ..()
+
+/datum/emote/living/run_emote(mob/user, params, type_override, intentional = FALSE, targetted = FALSE, animal = FALSE, quiet = FALSE)
+	if(!targetted)
+		return ..()
+	if(!can_run_emote(user, TRUE, intentional))
+		return FALSE
+
+	var/mob/living/target
+	var/list/targets = get_emote_targets(user)
+	if(length(targets))
+		target = tgui_input_list(user, target_prompt || "Who?", capitalize(key), targets, timeout = 15 SECONDS)
+		if(!target)
+			return FALSE
+		if(QDELETED(user) || world.time < user.next_emote || !can_run_emote(user, TRUE, intentional)) // just 2 make sure in case of lagspikes
+			return FALSE
+		if(!(target in get_emote_targets(user)))
+			to_chat(user, span_warning("They're no longer close enough."))
+			return FALSE
+		params = target.name
+		adjacentaction(user, target) // before the parent, as it can change message_param
+	else if(!message)
+		to_chat(user, span_warning("There's no one within reach."))
+		return FALSE
+
+	return ..(user, params, type_override, intentional, FALSE, animal, quiet) // targetted = FALSE so the base proc doesn't open its own menu.
+
+/datum/emote/living/proc/get_emote_targets(mob/user)
+	. = list()
+	for(var/mob/living/L in view(targetrange, user))
+		if(L == user || L.rogue_sneaking || L.name == "Unknown")
+			continue
+		if(targetrange <= 2 && !user.Adjacent(L))
+			continue
+		. += L
 
 /datum/emote/living/blush
 	key = "blush"
@@ -52,12 +97,17 @@
 
 //Also see how prayers work in '/code/datums/gods/_patron.dm' for how patrons hear and filter prayers based on profanity, etc.
 /datum/emote/living/pray/run_emote(mob/user, params, type_override, intentional)
+	if(!can_run_emote(user, TRUE, intentional))
+		return FALSE
 	var/mob/living/carbon/follower = user
 	var/datum/patron/patron = follower.patron
 
-	var/prayer = sanitize(input(user, "Whisper your prayer:", "Prayer") as text|null)
+	var/prayer = tgui_input_text(user, "Whisper your prayer:", "Prayer", max_length = MAX_MESSAGE_LEN, encode = FALSE)
+	if(!prayer || QDELETED(follower) || !can_run_emote(follower, TRUE, intentional))
+		return FALSE
+	prayer = sanitize(prayer)
 	if(!prayer)
-		return
+		return FALSE
 
 	// Stops prayers if you don't meet your patron's requirements to pray.
 	if(!patron?.can_pray(follower))
@@ -102,8 +152,8 @@
 	var/mob/living/L = user
 	var/lastmsg = params
 	if(!lastmsg)
-		lastmsg = input(L, "Whisper your final words:", "Last Words") as text|null
-	if(!lastmsg)
+		lastmsg = tgui_input_text(L, "Whisper your final words:", "Last Words", max_length = MAX_MESSAGE_LEN, encode = FALSE)
+	if(!lastmsg || QDELETED(L) || L.stat == DEAD)
 		return FALSE
 
 	to_chat(L, span_danger("I pray to my patron for my death... and I am heard."))
@@ -164,20 +214,35 @@
 	restraint_check = TRUE
 	emote_type = EMOTE_VISIBLE
 	targetrange = 4
+	target_prompt = "Who do you want to bow to?"
+
+// A curtsy behaves exactly like a bow, only the words differ.
+/datum/emote/living/bow/curtsy
+	key = "curtsy"
+	key_third_person = "curtsies"
+	message = "curtsies."
+	message_param = "curtsies to %t."
+	target_prompt = "Who do you want to curtsy to?"
 
 /datum/emote/living/bow/adjacentaction(mob/user, mob/target)
 	. = ..()
-	if(isliving(user))
-		if(target && ishuman(target))
-			var/mob/living/carbon/human/H = target
-			if(HAS_TRAIT(H, TRAIT_NOBLE))
-				H.add_stress(/datum/stressevent/noble_bowed_to)
+	if(!ishuman(target))
+		return
+	var/mob/living/carbon/human/H = target
+	if(H.stat == CONSCIOUS && HAS_TRAIT(H, TRAIT_NOBLE))
+		H.add_stress(/datum/stressevent/noble_bowed_to)
 
 /mob/living/carbon/human/verb/emote_bow()
 	set name = "Bow"
 	set category = "Emotes"
 
 	emote("bow", intentional = TRUE, targetted = TRUE)
+
+/mob/living/carbon/human/verb/emote_curtsy()
+	set name = "Curtsy"
+	set category = "Emotes"
+
+	emote("curtsy", intentional = TRUE, targetted = TRUE)
 
 /datum/emote/living/burp
 	key = "burp"
@@ -527,6 +592,7 @@
 	message_param = "kisses %t."
 	emote_type = EMOTE_VISIBLE
 	use_params_for_runechat = TRUE
+	target_prompt = "Who do you want to kiss?"
 
 /mob/living/carbon/human/verb/emote_kiss()
 	set name = "Kiss"
@@ -593,6 +659,7 @@
 	message_param = "licks %t."
 	emote_type = EMOTE_VISIBLE
 	use_params_for_runechat = TRUE
+	target_prompt = "Who do you want to lick?"
 
 /mob/living/carbon/human/verb/emote_lick()
 	set name = "Lick"
@@ -646,6 +713,7 @@
 	message = "spits on the ground."
 	message_param = "spits on %t."
 	emote_type = EMOTE_VISIBLE
+	target_prompt = "Who do you want to spit on?"
 
 /mob/living/carbon/human/verb/emote_spit()
 	set name = "Spit"
@@ -682,6 +750,7 @@
 	message_param = "hugs %t."
 	emote_type = EMOTE_VISIBLE
 	restraint_check = TRUE
+	target_prompt = "Who do you want to hug?"
 
 /mob/living/carbon/human/verb/emote_hug()
 	set name = "Hug"
@@ -753,19 +822,8 @@
 	message_param = "slaps %t in the face."
 	emote_type = EMOTE_VISIBLE
 	restraint_check = TRUE
+	target_prompt = "Who do you want to slap?"
 
-
-/datum/emote/living/slap/run_emote(mob/user, params, type_override, intentional)
-	message_param = initial(message_param)
-	if(ishuman(user))
-		var/mob/living/carbon/human/H = user
-		if(H.zone_selected == BODY_ZONE_PRECISE_GROIN)
-			message_param = "slaps %t's ass!"
-		else if(H.zone_selected == BODY_ZONE_PRECISE_SKULL)
-			message_param = "slaps %t's head!"
-		else if(H.zone_selected == BODY_ZONE_PRECISE_L_HAND || H.zone_selected == BODY_ZONE_PRECISE_R_HAND)
-			message_param = "slaps %t's hand!"
-	..()
 
 /mob/living/carbon/human/verb/emote_slap()
 	set name = "Slap"
@@ -775,8 +833,17 @@
 
 /datum/emote/living/slap/adjacentaction(mob/user, mob/target)
 	. = ..()
+	message_param = initial(message_param)
 	if(!user || !target)
 		return
+	if(ishuman(user))
+		var/mob/living/carbon/human/U = user
+		if(U.zone_selected == BODY_ZONE_PRECISE_GROIN)
+			message_param = "slaps %t's ass!"
+		else if(U.zone_selected == BODY_ZONE_PRECISE_SKULL)
+			message_param = "slaps %t's head!"
+		else if(U.zone_selected == BODY_ZONE_PRECISE_L_HAND || U.zone_selected == BODY_ZONE_PRECISE_R_HAND)
+			message_param = "slaps %t's hand!"
 	if(ishuman(target))
 		var/mob/living/carbon/human/H = target
 		H.flash_fullscreen("redflash3")
@@ -794,6 +861,7 @@
 	message_param = "pinches %t."
 	emote_type = EMOTE_VISIBLE
 	restraint_check = TRUE
+	target_prompt = "Who do you want to pinch?"
 
 /datum/emote/living/pinch/adjacentaction(mob/user, mob/target)
 	. = ..()
@@ -1475,7 +1543,7 @@
 		to_chat(user, span_boldwarning("I cannot send IC messages (muted)."))
 		return FALSE
 	else if(!params)
-		var/custom_emote = copytext(sanitize(input(user, "What does your character do?") as text|null), 1, MAX_MESSAGE_LEN)
+		var/custom_emote = copytext(sanitize(tgui_input_text(user, "What does your character do?", "Emote", max_length = MAX_MESSAGE_LEN, encode = FALSE)), 1, MAX_MESSAGE_LEN)
 		if(custom_emote && !check_invalid(user, custom_emote))
 /*			var/type = input(user, "Is this a visible or hearable emote?") as null|anything in list("Visible", "Hearable")
 			switch(type)
