@@ -1551,7 +1551,8 @@
 	category = FACTION_BANDITS
 	faction_tag = "bandits"
 	name_culture = /datum/name_culture/aavnr
-	body = /datum/npc_body/northern_commoner/outlaw/duelist
+	body = /datum/npc_body/northern_commoner/outlaw/duelist/aavnic
+	patron = NPC_MAINLAND_PATRONS
 	brawl = SKILL_LEVEL_APPRENTICE
 	survival = SKILL_LEVEL_JOURNEYMAN
 	athletics = SKILL_LEVEL_JOURNEYMAN
@@ -1596,7 +1597,7 @@
 /datum/npc_archetype/infamous/steppesman/kozak
 	name = "Kozak"
 	job = "Kozak"
-	body = /datum/npc_body/northern_commoner/outlaw/battlemaster
+	body = /datum/npc_body/northern_commoner/outlaw/battlemaster/aavnic
 	stat_modifiers = list("speed" = 2, "perception" = 2, "strength" = 1, "willpower" = 1)
 	player_statpack = /datum/statpack/agile/deft
 	brawl = SKILL_LEVEL_JOURNEYMAN
@@ -1618,7 +1619,7 @@
 /datum/npc_archetype/infamous/steppesman/druzhina
 	name = "Druzhina"
 	job = "Druzhina"
-	body = /datum/npc_body/northern_commoner/outlaw/ranger
+	body = /datum/npc_body/northern_commoner/outlaw/ranger/aavnic
 	stat_modifiers = list("perception" = 3, "willpower" = 2, "speed" = 2)
 	player_statpack = /datum/statpack/mental/aware
 	ai_controller = /datum/ai_controller/human_npc/archer

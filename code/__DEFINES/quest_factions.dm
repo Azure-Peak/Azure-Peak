@@ -8,6 +8,7 @@
 #define QUEST_FACTION_ROGUE_DWARF "rogue_dwarf"
 #define QUEST_FACTION_ROGUE_KAZENGUNESE "rogue_kazengunese"
 #define QUEST_FACTION_ROGUE_RUMA "rogue_ruma"
+#define QUEST_FACTION_ROGUE_AAVNIC "rogue_aavnic"
 #define QUEST_FACTION_ORC "orc"
 #define QUEST_FACTION_GRONNMAN "gronnman"
 #define QUEST_FACTION_BOGMAN "bogman"

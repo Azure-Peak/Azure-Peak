@@ -22,7 +22,7 @@
 		/datum/dungeon_faction/orc_stronghold/orcs = 40,
 		/datum/dungeon_faction/orc_stronghold/gronn = 30,
 		/datum/dungeon_faction/graggarites = 15,
-		/datum/dungeon_faction/highwaymen = 15,
+		/datum/dungeon_faction/rogue_aavnic = 15,
 	)
 
 /datum/dungeon_faction/orc_stronghold/orcs

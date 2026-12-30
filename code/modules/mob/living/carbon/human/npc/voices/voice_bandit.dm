@@ -182,3 +182,12 @@
 
 /datum/npc_voice/bandit/tank/kazengunese
 	language = ",k"
+
+/datum/npc_voice/bandit/aavnic
+	language = ",a"
+
+/datum/npc_voice/bandit/duelist/aavnic
+	language = ",a"
+
+/datum/npc_voice/bandit/ranger/aavnic
+	language = ",a"

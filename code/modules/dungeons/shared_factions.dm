@@ -590,6 +590,43 @@
 		/obj/item/gun/ballistic/revolver/grenadelauncher/bow/longbow/artifact/sheri = 1,
 	)
 
+/datum/dungeon_faction/rogue_aavnic
+	name = "rogue Aavnic raiders"
+	faction_id = QUEST_FACTION_ROGUE_AAVNIC
+	boss_types = list(
+		/mob/living/carbon/human/species/human/northern/steppesman_szabrista = 1,
+		/mob/living/carbon/human/species/human/northern/steppesman_arkasz = 1,
+		/mob/living/carbon/human/species/human/northern/steppesman_kozak = 1,
+	)
+	extra_boss_types = list(
+		/mob/living/carbon/human/species/human/northern/steppesman_druzhina/rogue = 1,
+	)
+	boss_guard_types = list(
+		/mob/living/carbon/human/species/human/northern/rogue_aavnic = 2,
+		/mob/living/carbon/human/species/human/northern/rogue_aavnic/shieldman = 1,
+		/mob/living/carbon/human/species/human/northern/rogue_aavnic/archer = 1,
+	)
+	mook_types = list(
+		/mob/living/carbon/human/species/human/northern/rogue_aavnic/outrider = 1,
+	)
+	shield_types = list(
+		/mob/living/carbon/human/species/human/northern/rogue_aavnic/shieldman = 1,
+	)
+	guard_types = list(
+		/mob/living/carbon/human/species/human/northern/rogue_aavnic = 3,
+		/mob/living/carbon/human/species/human/northern/rogue_aavnic/shieldman = 2,
+		/mob/living/carbon/human/species/human/northern/rogue_aavnic/archer = 2,
+	)
+	elite_types = list(
+		/mob/living/carbon/human/species/human/northern/rogue_aavnic/elite = 1,
+	)
+	completion_pool = list(
+		/obj/item/rogueweapon/sword/sabre/artifact = 1,
+		/obj/item/rogueweapon/stoneaxe/battle/artifact = 1,
+		/obj/item/gun/ballistic/revolver/grenadelauncher/bow/recurve/artifact = 1,
+		/obj/item/clothing/suit/roguetown/armor/leather/heavy/coat/artifact = 1,
+	)
+
 /datum/dungeon_faction/highwaymen
 	name = "highwaymen"
 	faction_id = QUEST_FACTION_HIGHWAYMAN

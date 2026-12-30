@@ -12,3 +12,13 @@
 	/datum/patron/divine/abyssor = 15, \
 	/datum/patron/divine/dendor = 10, \
 )
+
+#define NPC_MAINLAND_PATRONS list( \
+	/datum/patron/old_god = 40, \
+	/datum/patron/divine/astrata = 10, \
+	/datum/patron/divine/noc = 10, \
+	/datum/patron/divine/ravox = 10, \
+	/datum/patron/divine/malum = 10, \
+	/datum/patron/divine/abyssor = 10, \
+	/datum/patron/divine/dendor = 10, \
+)

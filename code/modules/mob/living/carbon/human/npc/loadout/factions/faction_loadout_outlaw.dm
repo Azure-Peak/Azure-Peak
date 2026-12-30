@@ -319,9 +319,17 @@
 	voice = /datum/npc_voice/bandit/duelist
 	voicepacks = list(list(/datum/voicepack/male/evil, /datum/voicepack/female/haughty))
 
+/datum/npc_body/northern_commoner/outlaw/duelist/aavnic
+	voice = /datum/npc_voice/bandit/duelist/aavnic
+	languages = list(/datum/language/aavnic)
+
 /datum/npc_body/northern_commoner/outlaw/ranger
 	voice = /datum/npc_voice/bandit/ranger
 	voicepacks = list(list(/datum/voicepack/male/evil, /datum/voicepack/female/haughty))
+
+/datum/npc_body/northern_commoner/outlaw/ranger/aavnic
+	voice = /datum/npc_voice/bandit/ranger/aavnic
+	languages = list(/datum/language/aavnic)
 
 /datum/npc_body/northern_commoner/outlaw/tank
 	voice = /datum/npc_voice/bandit/tank
@@ -338,6 +346,10 @@
 /datum/npc_body/northern_commoner/outlaw/battlemaster
 	voice = /datum/npc_voice/bandit
 	voicepacks = list(list(/datum/voicepack/male/warrior, /datum/voicepack/female/warrior))
+
+/datum/npc_body/northern_commoner/outlaw/battlemaster/aavnic
+	voice = /datum/npc_voice/bandit/aavnic
+	languages = list(/datum/language/aavnic)
 
 /datum/npc_body/northern_commoner/outlaw/thespian
 	voice = /datum/npc_voice/bandit
