@@ -2,6 +2,7 @@
 	boss.add_filter(DUNGEON_BOSS_OUTLINE, 1, list("type" = "drop_shadow", "color" = DUNGEON_BOSS_OUTLINE_COLOR, "size" = 0.1))
 	if(ishuman(boss))
 		ADD_TRAIT(boss, TRAIT_TEMPO, TRAIT_GENERIC)
+		ADD_TRAIT(boss, TRAIT_ZOMBIE_IMMUNE, TRAIT_GENERIC)
 	living_bosses += WEAKREF(boss)
 	all_boss_refs += WEAKREF(boss)
 	RegisterSignals(boss, list(COMSIG_MOB_DEATH, COMSIG_PARENT_QDELETING), PROC_REF(on_boss_death))
