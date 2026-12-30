@@ -99,9 +99,9 @@
 	desc = "Simple but finely woven robes favored by the mages. The cloth is light, warm, and practical."
 	icon_state = "magerobe"
 	item_state = "magerobe"
-	icon = 'icons/roguetown/clothing/object/armor.dmi'
-	sleeved = 'icons/roguetown/clothing/onmob/shirts.dmi'
-	mob_overlay_icon = 'icons/roguetown/clothing/onmob/armor.dmi'
+	icon = 'icons/roguetown/clothing/object/overwear.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/onmob/overwear.dmi'
+	sleeved = 'icons/roguetown/clothing/onmob/sleeves/sleeves_overwear.dmi'
 	r_sleeve_status = SLEEVE_NORMAL
 	l_sleeve_status = SLEEVE_NORMAL
 	storage = FALSE
@@ -130,9 +130,9 @@
 	desc = "An exquisite silky robe with a leopard pattern."
 	icon_state = "lpbathrobe"
 	item_state = "lpbathrobe"
-	icon = 'icons/roguetown/clothing/object/shirts.dmi'
-	sleeved = 'icons/roguetown/clothing/onmob/sleeves/sleeves_shirts.dmi'
-	mob_overlay_icon = 'icons/roguetown/clothing/onmob/shirts.dmi'
+	icon = 'icons/roguetown/clothing/object/overwear.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/onmob/overwear.dmi'
+	sleeved = 'icons/roguetown/clothing/onmob/sleeves/sleeves_overwear.dmi'
 	storage = FALSE
 	slot_flags = ITEM_SLOT_ARMOR|ITEM_SLOT_SHIRT
 	var/open_wear = FALSE
@@ -143,9 +143,9 @@
 	icon_state = "lpbathrobe_open"
 	item_state = "lpbathrobe_open"
 	slot_flags = ITEM_SLOT_ARMOR|ITEM_SLOT_SHIRT
-	icon = 'icons/roguetown/clothing/object/shirts.dmi'
-	sleeved = 'icons/roguetown/clothing/onmob/sleeves/sleeves_shirts.dmi'
-	mob_overlay_icon = 'icons/roguetown/clothing/onmob/shirts.dmi'
+	icon = 'icons/roguetown/clothing/object/overwear.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/onmob/overwear.dmi'
+	sleeved = 'icons/roguetown/clothing/onmob/sleeves/sleeves_overwear.dmi'
 	storage = FALSE
 	open_wear = TRUE
 
@@ -481,6 +481,9 @@
 	item_state = "monkvestments"
 	salvage_result = /obj/item/natural/hide/cured
 	salvage_amount = 1
+	icon = 'icons/roguetown/clothing/object/overwear.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/onmob/overwear.dmi'
+	sleeved = 'icons/roguetown/clothing/onmob/sleeves/sleeves_overwear.dmi'
 
 /obj/item/clothing/suit/roguetown/shirt/robe/monk/holy/equipped(mob/living/user, slot)
 	..()
