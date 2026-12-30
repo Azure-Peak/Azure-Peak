@@ -18,7 +18,7 @@
 		/datum/dungeon_faction/zizites/gethsmane = 40,
 		/datum/dungeon_faction/deep_ones = 20,
 		/datum/dungeon_faction/tarichea_manor/deadites = 15,
-		/datum/dungeon_faction/rogue_mages = 15,
+		/datum/dungeon_faction/rogue_blackoaks = 15,
 		/datum/dungeon_faction/madmen = 10,
 	)
 

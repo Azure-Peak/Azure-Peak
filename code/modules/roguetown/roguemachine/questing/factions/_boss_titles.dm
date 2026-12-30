@@ -37,7 +37,7 @@ GLOBAL_LIST_INIT(boss_class_titles, list(
 	BOSS_CLASS_HALBERDIER = list("%N the Halberdier"),
 	BOSS_CLASS_GEFECHTSGELEHRTER = list("%N the Gefechtsgelehrter"),
 	BOSS_CLASS_ISENBAN = list("%N the Isenban"),
-	BOSS_CLASS_HORNVULF = list("%N the Hornvulf"),
+	BOSS_CLASS_HORNVULF = list("%N the Hornwulf"),
 	BOSS_CLASS_VARANGIAN = list("%N the Varangian"),
 	BOSS_CLASS_JARNKLAEDDUR = list("%N the Járnklæddur"),
 	BOSS_CLASS_LEDURHALS = list("%N the Leðurháls"),

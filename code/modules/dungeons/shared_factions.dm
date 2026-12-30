@@ -409,6 +409,75 @@
 		/obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/artifact = 1,
 	)
 
+/datum/dungeon_faction/rogue_blackoaks
+	name = "rogue Black Oaks"
+	boss_types = list(
+		/mob/living/carbon/human/species/elf/wood/blackoak_guardian/rogue = 2,
+		/mob/living/carbon/human/species/elf/wood/blackoak_adept/rogue = 1,
+	)
+	boss_guard_types = list(
+		/mob/living/carbon/human/species/elf/wood/grovewalker = 2,
+		/mob/living/carbon/human/species/elf/wood/grovewalker/shieldbearer = 1,
+		/mob/living/carbon/human/species/elf/wood/grovewalker/archer = 1,
+	)
+	mook_types = list(
+		/mob/living/carbon/human/species/elf/wood/grovewalker/initiate = 1,
+	)
+	shield_types = list(
+		/mob/living/carbon/human/species/elf/wood/grovewalker/shieldbearer = 1,
+	)
+	guard_types = list(
+		/mob/living/carbon/human/species/elf/wood/grovewalker = 3,
+		/mob/living/carbon/human/species/elf/wood/grovewalker/shieldbearer = 2,
+		/mob/living/carbon/human/species/elf/wood/grovewalker/archer = 2,
+	)
+	elite_types = list(
+		/mob/living/carbon/human/species/elf/wood/blackoak_guardian/rogue = 1,
+		/mob/living/carbon/human/species/elf/wood/blackoak_ranger/rogue = 1,
+	)
+	completion_pool = list(
+		/obj/item/rogueweapon/greatsword/elvish/artifact = 1,
+		/obj/item/rogueweapon/huntingknife/idagger/steel/silver/elvish/artifact = 1,
+		/obj/item/gun/ballistic/revolver/grenadelauncher/bow/longbow/artifact = 1,
+		/obj/item/clothing/suit/roguetown/armor/leather/heavy/coat/artifact = 1,
+	)
+
+/datum/dungeon_faction/rogue_dwarves
+	name = "rogue dwarves"
+	boss_types = list(
+		/mob/living/carbon/human/species/dwarf/mountain/grudgebearer_soldier/rogue = 1,
+		/mob/living/carbon/human/species/dwarf/mountain/trollslayer/rogue = 1,
+	)
+	boss_guard_types = list(
+		/mob/living/carbon/human/species/dwarf/mountain/rogue_dwarf = 2,
+		/mob/living/carbon/human/species/dwarf/mountain/rogue_dwarf/shieldbearer = 1,
+		/mob/living/carbon/human/species/dwarf/mountain/rogue_dwarf/crossbowman = 1,
+	)
+	mook_types = list(
+		/mob/living/carbon/human/species/dwarf/mountain/rogue_dwarf/miner = 1,
+	)
+	shield_types = list(
+		/mob/living/carbon/human/species/dwarf/mountain/rogue_dwarf/shieldbearer = 1,
+	)
+	bomber_types = list(
+		/mob/living/carbon/human/species/dwarf/mountain/rogue_dwarf/miner/bomber = 1,
+	)
+	guard_types = list(
+		/mob/living/carbon/human/species/dwarf/mountain/rogue_dwarf = 3,
+		/mob/living/carbon/human/species/dwarf/mountain/rogue_dwarf/shieldbearer = 2,
+		/mob/living/carbon/human/species/dwarf/mountain/rogue_dwarf/crossbowman = 2,
+	)
+	elite_types = list(
+		/mob/living/carbon/human/species/dwarf/mountain/grudgebearer_soldier/rogue = 1,
+		/mob/living/carbon/human/species/dwarf/mountain/trollslayer/rogue = 1,
+	)
+	completion_pool = list(
+		/obj/item/rogueweapon/stoneaxe/battle/hornwulf/artifact = 1,
+		/obj/item/rogueweapon/pick/militia/steel/warpick/artifact = 1,
+		/obj/item/rogueweapon/shield/tower/metal/dwarf/artifact = 1,
+		/obj/item/rogueweapon/mace/maul/grand/artifact = 1,
+	)
+
 /datum/dungeon_faction/highwaymen
 	name = "highwaymen"
 	faction_id = QUEST_FACTION_HIGHWAYMAN

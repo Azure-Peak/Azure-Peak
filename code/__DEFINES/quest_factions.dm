@@ -25,6 +25,8 @@
 #define QUEST_FACTION_GRAGGARITE_CULT "graggarite_cult"
 #define QUEST_FACTION_DOPPELGANGER "doppelganger"
 #define QUEST_FACTION_GNOLL "gnoll"
+#define QUEST_FACTION_ROGUE_BLACKOAK "rogue_blackoak"
+#define QUEST_FACTION_ROGUE_DWARF "rogue_dwarf"
 #define QUEST_FACTION_GM "gm"
 
 #define FACTION_CAT_HUMANOID "humanoid"

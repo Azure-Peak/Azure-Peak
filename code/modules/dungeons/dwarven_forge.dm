@@ -11,7 +11,7 @@
 	occupying_factions = list(
 		/datum/dungeon_faction/dwarven_forge/minotaurs = 50,
 		/datum/dungeon_faction/melted_foundry/deadites = 25,
-		/datum/dungeon_faction/graggarites/orc_led = 25,
+		/datum/dungeon_faction/rogue_dwarves = 25,
 	)
 
 /datum/dungeon_faction/dwarven_forge/minotaurs
