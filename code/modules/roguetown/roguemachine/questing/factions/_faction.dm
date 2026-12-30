@@ -8,6 +8,7 @@ GLOBAL_LIST_EMPTY(quest_factions)
 	var/faction_tag
 	var/list/mob_types = list()
 	var/list/boss_mob_types = list()
+	var/list/notorious_beast_types
 	var/list/infamous_boss_types
 	var/list/infamous_support_types
 	var/list/lieutenant_mob_types
@@ -21,6 +22,7 @@ GLOBAL_LIST_EMPTY(quest_factions)
 	var/category = FACTION_CAT_HUMANOID
 	var/list/crime_weights
 	var/progress_noun = "malefactors"
+	var/quarry_noun
 	var/patron_name
 	var/cmode_music = 'sound/music/cmode/antag/combat_thewall.ogg'
 	var/list/variant_chances
@@ -62,15 +64,17 @@ GLOBAL_LIST_EMPTY(quest_factions)
 	return pickweight(boss_mob_types)
 
 /datum/quest_faction/proc/get_playable_boss_types()
-	return playable_types_in(boss_mob_types)
+	. = playable_types_in(boss_mob_types)
+	for(var/path in notorious_beast_types)
+		.[path] = notorious_beast_types[path]
 
 /datum/quest_faction/proc/get_playable_infamous_types()
-	return playable_types_in(infamous_boss_types)
+	return infamous_boss_types
 
 /datum/quest_faction/proc/get_playable_infamous_support_types()
-	return playable_types_in(infamous_support_types)
+	return infamous_support_types
 
-// Only human bosses can be handed to a ghost
+// Only human bosses and listed beasts can be handed to a ghost
 /datum/quest_faction/proc/playable_types_in(list/roster)
 	var/list/playable = list()
 	for(var/path in roster)
@@ -78,17 +82,33 @@ GLOBAL_LIST_EMPTY(quest_factions)
 			playable[path] = roster[path]
 	return playable
 
+/datum/quest_faction/proc/get_boss_name_culture(boss_type)
+	if(!ispath(boss_type, /mob/living))
+		return null
+	var/mob/living/boss_path = boss_type
+	var/datum/npc_archetype/archetype = initial(boss_path.npc_archetype)
+	if(!archetype)
+		return null
+	return get_npc_part(initial(archetype.name_culture))
+
 /datum/quest_faction/proc/name_file_for(boss_type, gender)
 	var/mob/living/boss_path = boss_type
 	if(ispath(boss_path, /mob/living) && initial(boss_path.boss_name_file))
 		return gender == FEMALE ? initial(boss_path.boss_female_name_file) : initial(boss_path.boss_name_file)
+	var/datum/name_culture/culture = get_boss_name_culture(boss_type)
+	culture = culture?.resolve_mix()
+	if(culture?.get_name_file(MALE))
+		return culture.get_name_file(gender)
 	return gender == FEMALE ? boss_female_name_file : boss_name_file
 
 /datum/quest_faction/proc/roll_boss_gender(boss_type)
 	return name_file_for(boss_type, FEMALE) ? pick(MALE, FEMALE) : MALE
 
 /datum/quest_faction/proc/pick_boss_name(gender, boss_type)
-	var/name_file = gender == FEMALE ? name_file_for(boss_type, FEMALE) : null
+	var/datum/name_culture/culture = get_boss_name_culture(boss_type)
+	var/name_file = culture?.roll_poser_file(gender)
+	if(!name_file && gender == FEMALE)
+		name_file = name_file_for(boss_type, FEMALE)
 	if(!name_file)
 		name_file = name_file_for(boss_type, MALE)
 	if(!name_file)

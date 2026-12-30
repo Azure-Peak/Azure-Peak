@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Input } from 'tgui-core/components';
+import { decodeHtmlEntities } from 'tgui-core/string';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -55,6 +56,7 @@ type ZadcageData = {
   warning_tail?: boolean;
   capacity?: number;
   has_bombs?: boolean;
+  incoming_message?: string;
   reply_message?: string;
   payload_in_hand: PayloadItem[];
   stored_payload: StoredItem[];
@@ -85,7 +87,7 @@ export const Zadcage = () => {
           <div style={titleStyle}>Zadcage</div>
           <div style={subtitleStyle}>
             {data.bonded
-              ? `${data.cote_name} - Slot ${data.slot_index}: ${data.slot_label}`
+              ? `${data.cote_name} - Slot ${data.slot_index}: ${decodeHtmlEntities(data.slot_label)}`
               : 'Not bonded. Strike this cage against a zadcote to bond it.'}
           </div>
           <hr style={rulerStyle} />
@@ -232,7 +234,8 @@ const OccupancyPanel = () => {
   const remaining = data.time_remaining ?? 0;
   const warning = !!data.warning_tail;
   const capacity = data.capacity ?? 1;
-  const serverReply = data.reply_message ?? '';
+  const incoming = decodeHtmlEntities(data.incoming_message ?? '');
+  const serverReply = decodeHtmlEntities(data.reply_message ?? '');
   const [draft, setDraft] = useState(serverReply);
   const [selectedRef, setSelectedRef] = useState<string | null>(null);
   useEffect(() => {
@@ -286,6 +289,25 @@ const OccupancyPanel = () => {
           </div>
         )}
       </div>
+      {incoming.length > 0 && (
+        <div>
+          <div style={sectionHeaderStyle}>Message</div>
+          <div
+            style={{
+              color: INK,
+              fontStyle: 'italic',
+              padding: '4px 8px',
+              background: 'rgba(0,0,0,0.04)',
+              borderLeft: `2px solid ${INK_FAINT}`,
+              fontSize: FONT_BODY,
+              whiteSpace: 'pre-wrap',
+              wordBreak: 'break-word',
+            }}
+          >
+            &ldquo;{incoming}&rdquo;
+          </div>
+        </div>
+      )}
       <div style={sectionHeaderStyle}>Reply</div>
       <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
         <Input

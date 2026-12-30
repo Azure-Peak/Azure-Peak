@@ -512,9 +512,12 @@
 	..()
 	user.visible_message(span_notice("[user] begins rolling up \the [src]."))
 	if(do_after(user, 2 SECONDS, TRUE, src))
-		var/obj/item/bedroll/new_bedroll = new /obj/item/bedroll(get_turf(src))
-		new_bedroll.color = src.color
-		qdel(src)
+		roll_up()
+
+/obj/structure/bed/rogue/bedroll/proc/roll_up()
+	var/obj/item/bedroll/new_bedroll = new /obj/item/bedroll(get_turf(src))
+	new_bedroll.color = src.color
+	qdel(src)
 
 /obj/item/bedroll
 	name = "rolled bedroll"
@@ -544,9 +547,12 @@
 			return
 	user.visible_message(span_notice("[user] begins placing \the [src] down on the ground."))
 	if(do_after(user, 2 SECONDS, TRUE, src))
-		var/obj/structure/bed/rogue/bedroll/new_bedroll = new /obj/structure/bed/rogue/bedroll(get_turf(src))
-		new_bedroll.color = src.color
-		qdel(src)
+		lay_out(user)
+
+/obj/item/bedroll/proc/lay_out(mob/user)
+	var/obj/structure/bed/rogue/bedroll/new_bedroll = new /obj/structure/bed/rogue/bedroll(get_turf(src))
+	new_bedroll.color = src.color
+	qdel(src)
 
 /obj/item/bedroll/getonmobprop(tag)
 	. = ..()

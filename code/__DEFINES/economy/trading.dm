@@ -29,6 +29,9 @@
 #define TRADE_SHIP_TONNAGE_SCALE_SPAN 700
 
 #define FAVOR_PASSIVE_TRADE_FRACTION 0.125
+#define ARTIFACT_SHIPMENT_FAVOR 750
+#define ARTIFACT_SHIPMENT_MAMMON 600
+#define ARTIFACT_SHIPMENT_MAMMON_DEPOSITED 200
 
 #define TRADE_REALM_WEIGHT_DEFAULT 10
 #define TRADE_REALM_WEIGHT_NEIGHBOR 20
@@ -178,6 +181,48 @@
 #define NAVIGATOR_SMUGGLER_FEE 0.5
 #define NAVIGATOR_SMUGGLER_FACILITATOR_RANGE 7
 #define GOLDFACE_PUBLIC_FEE 0.5
+
+#define SMUGGLING_ORDERS_PER_DAY 6
+#define SMUGGLING_ORDER_GOODS 2
+#define SMUGGLING_ORDERS_PER_DRUG 3
+#define SMUGGLING_ORDER_RUN_DURATION (30 MINUTES)
+#define SMUGGLING_DELIVERY_TIME (10 SECONDS)
+#define BATHHOUSE_PASSAGE_TRAVEL_TIME (5 SECONDS)
+#define BATHHOUSE_PASSAGE_COOLDOWN (1 MINUTES)
+#define BATHHOUSE_PASSAGE_COOLDOWN_ID "bathhouse_passage"
+#define SMUGGLING_BATHHOUSE_SHARE_DEFAULT 60
+#define SMUGGLING_BATHHOUSE_SHARE_MIN 30
+#define SMUGGLING_BATHHOUSE_SHARE_MAX 100
+#define SMUGGLING_THREAT_BANDS 1
+#define SMUGGLING_QUIET_ORDERS_PER_DAY 3
+#define SMUGGLING_BONUS_AFTER_ORDERS 3
+#define SMUGGLING_BONUS_PERCENT 25
+#define SMUGGLING_LETTER_DELAY (5 MINUTES)
+#define SMUGGLING_REGION_PAY_MULTS list(\
+	THREAT_REGION_AZURE_BASIN = 0.8,\
+	THREAT_REGION_AZURE_GROVE = 0.8,\
+	THREAT_REGION_AZUREAN_COAST = 1,\
+	THREAT_REGION_TERRORBOG = 1.15,\
+	THREAT_REGION_MOUNT_DECAP = 1.3,\
+)
+#define SMUGGLING_ORDER_PAY list(\
+	/obj/item/reagent_containers/powder/ozium = 8,\
+	/obj/item/reagent_containers/powder/moondust = 15,\
+	/obj/item/reagent_containers/powder/spice = 20,\
+	/obj/item/reagent_containers/powder/moondust_purest = 20,\
+	/obj/item/reagent_containers/powder/herozium = 25,\
+	/obj/item/reagent_containers/powder/starsugar = 100,\
+)
+#define SMUGGLING_ORDER_MAX_AMOUNTS list(\
+	/obj/item/reagent_containers/powder/ozium = 10,\
+	/obj/item/reagent_containers/powder/moondust = 8,\
+	/obj/item/reagent_containers/powder/spice = 8,\
+	/obj/item/reagent_containers/powder/moondust_purest = 10,\
+	/obj/item/reagent_containers/powder/herozium = 10,\
+	/obj/item/reagent_containers/powder/starsugar = 3,\
+)
+#define ILLEGAL_DRUG_SEIZURE_RATE 0.3
+
 #define VHESLIE_CATEGORIES list(\
 	"Apparel (Ascendant Amulets)",\
 	"Illicit Medical Supplies",\

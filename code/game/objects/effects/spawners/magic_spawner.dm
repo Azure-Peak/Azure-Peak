@@ -124,3 +124,14 @@
 		/obj/item/magic/fae/sylvanessence = 1,
 		/obj/item/magic/elemental/relic = 1,
 	)
+
+/obj/effect/spawner/lootdrop/staff_spawner
+	name = "implement staff spawner"
+	icon_state = "spells"
+	lootcount = 1
+	loot_value = LOOT_VALUE_IMPLEMENT_STAFF
+	junk_loot = list(/obj/item/grown/log/tree/stick = 3, /obj/item/natural/ash = 1)
+	loot = list(
+		/obj/item/rogueweapon/woodstaff/implement/greater = 1,
+		/obj/item/rogueweapon/woodstaff/implement/grand = 1,
+	)

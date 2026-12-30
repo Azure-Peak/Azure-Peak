@@ -1,4 +1,5 @@
 /mob/living/carbon/human/species/elf/wood/blackoak_guardian
+	MAP_LABEL("BLKOAK - GUARD")
 	npc_tactics = NPC_TACTICS_ELITE
 	ai_controller = /datum/ai_controller/human_npc
 	faction = list(FACTION_DUNDEAD)
@@ -15,6 +16,7 @@
 	def_intent_change(INTENT_PARRY)
 
 /mob/living/carbon/human/species/elf/wood/blackoak_adept
+	MAP_LABEL("BLKOAK - ADEPT")
 	npc_tactics = NPC_TACTICS_ELITE
 	ai_controller = /datum/ai_controller/human_npc/caster/melee
 	faction = list(FACTION_DUNDEAD)
@@ -31,6 +33,7 @@
 	def_intent_change(INTENT_PARRY)
 
 /mob/living/carbon/human/species/elf/wood/blackoak_ranger
+	MAP_LABEL("BLKOAK - RANGER")
 	npc_tactics = NPC_TACTICS_ELITE
 	ai_controller = /datum/ai_controller/human_npc/archer
 	faction = list(FACTION_DUNDEAD)

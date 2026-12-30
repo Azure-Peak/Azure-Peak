@@ -92,7 +92,7 @@ GLOBAL_LIST_INIT(npc_parts, build_npc_parts())
 
 /proc/build_npc_parts()
 	. = list()
-	for(var/root in list(/datum/npc_archetype, /datum/npc_body, /datum/npc_loadout, /datum/npc_statpack, /datum/npc_warband))
+	for(var/root in list(/datum/npc_archetype, /datum/npc_body, /datum/npc_loadout, /datum/npc_statpack, /datum/npc_warband, /datum/name_culture))
 		for(var/datum/npc_part/part_type as anything in subtypesof(root))
 			if(IS_ABSTRACT(part_type))
 				continue
@@ -106,6 +106,12 @@ GLOBAL_LIST_INIT(npc_parts, build_npc_parts())
 	. = GLOB.npc_parts[part]
 	if(!.)
 		stack_trace("get_npc_part called with unregistered part type [part]")
+
+/proc/get_npc_class_name(mob/living/npc)
+	if(!npc)
+		return null
+	var/datum/npc_archetype/archetype = get_npc_part(npc.npc_archetype)
+	return archetype?.name || npc.advjob
 
 /proc/resolve_npc_pick(entry)
 	if(!islist(entry))

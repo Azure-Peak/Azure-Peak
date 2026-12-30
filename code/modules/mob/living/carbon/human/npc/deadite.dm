@@ -1,4 +1,5 @@
 /mob/living/carbon/human/species/npc/deadite
+	MAP_LABEL("DEADITE")
 	d_intent = INTENT_PARRY //Test if stuff breaks because make_deadite() should override this.
 	ambushable = FALSE
 

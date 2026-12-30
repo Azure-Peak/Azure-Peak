@@ -332,11 +332,11 @@
 		return
 
 	var/static/list/deep_ones_pool = list(
-		/mob/living/simple_animal/hostile/rogue/deepone,
-		/mob/living/simple_animal/hostile/rogue/deepone/arm,
-		/mob/living/simple_animal/hostile/rogue/deepone/spit,
-		/mob/living/simple_animal/hostile/rogue/deepone/wiz,
-		/mob/living/simple_animal/hostile/rogue/deepone/hound
+		/mob/living/carbon/human/species/deepone,
+		/mob/living/carbon/human/species/deepone/arm,
+		/mob/living/carbon/human/species/deepone/spit,
+		/mob/living/carbon/human/species/deepone/wiz,
+		/mob/living/simple_animal/hostile/rogue/depth_hound
 	)
 
 	var/deep_one_path = pick(deep_ones_pool)

@@ -143,6 +143,19 @@
 	animate(pixel_y = 0, time = 4, easing = SINE_EASING)
 	animate(pixel_y = 4, time = 3, easing = SINE_EASING, flags = ANIMATION_END_NOW)
 
+/obj/effect/temp_visual/zad_tracked/zad_scry_marker
+	icon = 'icons/roguetown/mob/monster/crow.dmi'
+	icon_state = "crow"
+	name = "scrying zad"
+	duration = ZAD_VOYEUR_DURATION + ZAD_VOYEUR_DOAFTER
+	pixel_y = 20
+
+/obj/effect/temp_visual/zad_tracked/zad_scry_marker/Initialize(mapload)
+	. = ..()
+	add_filter("zad_scry_outline", 2, list("type" = "outline", "size" = 1, "color" = "#ff2222"))
+	animate(src, pixel_y = 23, time = 8, easing = SINE_EASING, loop = -1)
+	animate(pixel_y = 20, time = 8, easing = SINE_EASING)
+
 /proc/zad_world_anchor(atom/source)
 	if(!source)
 		return null

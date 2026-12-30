@@ -242,6 +242,10 @@
 	var/mob/living/simple_animal/animal = affected
 	if(istype(animal) && animal.sprite_drawn_prone())
 		return
+	if(istype(animal) && animal.topple_upright)
+		upright_transform = animal.topple_upright
+		animal.topple_upright = null
+		return
 	upright_transform = matrix(affected.transform)
 	animate(affected, transform = turn(upright_transform, 90), time = 2)
 

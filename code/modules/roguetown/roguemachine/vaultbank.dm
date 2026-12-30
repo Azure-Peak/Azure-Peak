@@ -11,6 +11,7 @@
 	animate_dmg = TRUE
 	attacked_sound = list("sound/combat/hits/onmetal/metalimpact (1).ogg", "sound/combat/hits/onmetal/metalimpact (2).ogg")
 	var/datum/fund/linked_fund
+	var/vault_area = /area/rogue/indoors/town/vault
 	COOLDOWN_DECLARE(patronage_writ_cooldown)
 	var/fund_warned = FALSE
 	var/alert_jobs = list("Grand Duke", "Steward", "Clerk")
@@ -406,6 +407,8 @@
 		. += span_warning("This jawbank isn't linked to a fund. Notify staff.")
 	. += span_info("You can't use the Jawbank directly. It holds an institution's fund. To withdraw or lend from it, use the Institutional tab at a Meister.")
 	. += span_info("Strike it with any weapon to throttle coins loose. Heavier strikes are louder and more reliable. When coin spills, people nearby and on the floors above and below will hear it.")
+	if(get_fund_id() == "crown")
+		. += get_keep_vault_info()
 
 
 /obj/structure/roguemachine/vaultbank/proc/get_authority_label()
@@ -818,6 +821,7 @@
 	desc = "A biomechanical obelisk that secures the takings of the Azurian Bathhouse. Throttle it with a strike to spill that which is rightfully yours."
 	alert_jobs = list("Bathmaster", "Bathhouse Attendant")
 	alert_location = "the Bathhouse"
+	vault_area = /area/rogue/outdoors/exposed/bath/vault
 	bash_floor = 500
 	lump_payout = 100
 	allowance_groups = list(ALLOWANCE_GROUP_WORKER = "Workers", ALLOWANCE_GROUP_AGENT = "Agents")

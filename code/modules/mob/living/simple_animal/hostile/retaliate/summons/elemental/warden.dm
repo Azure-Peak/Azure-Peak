@@ -16,7 +16,7 @@
 	emote_see = null
 	speak_chance = 1
 	see_in_dark = 6
-	base_intents = list(/datum/intent/simple/elemental_unarmed)
+	base_intents = list(/datum/intent/simple/elemental_unarmed, /datum/intent/simple/body_slam/stone)
 	butcher_results = list()
 	death_loot = list(/obj/item/magic/elemental/shard = 2)
 	faction = list(FACTION_ELEMENTAL)
@@ -34,7 +34,7 @@
 	deaggroprob = 0
 	canparry = TRUE
 	food = 0
-	attack_sound = 'sound/combat/hits/onstone/wallhit.ogg'
+	attack_sound = BLUNTWOOSH_LARGE
 	dodgetime = 30
 	aggressive = 1
 

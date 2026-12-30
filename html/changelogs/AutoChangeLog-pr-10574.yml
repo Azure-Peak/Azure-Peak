@@ -1,6 +1,0 @@
-author: "Quinalion"
-delete-after: True
-changes:
-  - rscadd: "Four new tiefling tails (Curled / Straight / Pointer / Crooked), also available to revenants and goblins."
-  - rscadd: "New tiefling skin tone: Saphyra."
-  - image: "Added sprites for the new tails, made by Blumengama."

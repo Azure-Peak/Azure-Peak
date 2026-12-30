@@ -1,4 +1,5 @@
 /mob/living/carbon/human/species/human/northern/thief //I'm a thief, give me your shit
+	MAP_LABEL("THIEF")
 	ai_controller = /datum/ai_controller/human_npc
 	faction = list(FACTION_THIEVES)
 	ambushable = FALSE

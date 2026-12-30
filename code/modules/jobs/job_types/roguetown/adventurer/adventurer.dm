@@ -54,7 +54,7 @@ GLOBAL_VAR_INIT(adventurer_hugbox_duration_still, 3 MINUTES)
 		/datum/advclass/rogue/swashbuckler,
 		/datum/advclass/rogue/antiquarian,
 		/datum/advclass/mage,
-		/datum/advclass/mage/spellsinger,
+		/datum/advclass/spellsinger,
 		/datum/advclass/mage/spellblade,
 		/datum/advclass/mage/spellfist,
 		/datum/advclass/mage/spellthief,

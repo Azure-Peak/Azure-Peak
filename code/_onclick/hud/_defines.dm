@@ -178,6 +178,7 @@
 #define rogueui_clock "WEST-3:-16,CENTER+6:1"
 
 #define rogueui_intents "WEST-5:-16,SOUTH+8"
+#define rogueui_creature_delay "WEST-5:16,SOUTH+8"
 #define rogueui_stress "WEST-3,CENTER+3"
 #define rogueui_spells "WEST-4:2,SOUTH+8"
 

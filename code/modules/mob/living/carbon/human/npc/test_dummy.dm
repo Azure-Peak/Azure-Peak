@@ -2,6 +2,7 @@
 	duration = 900 SECONDS
 
 /mob/living/carbon/human/species/human/northern/guard_dummy
+	MAP_LABEL("DUMMY - GUARD")
 	name = "guard dummy"
 	real_name = "Guard Dummy"
 	faction = list(FACTION_STATION)

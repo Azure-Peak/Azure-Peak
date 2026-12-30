@@ -1,0 +1,1 @@
+/area/rogue/under/cave/orcdungeon : /area/rogue/under/cave/orc_stronghold{@OLD}

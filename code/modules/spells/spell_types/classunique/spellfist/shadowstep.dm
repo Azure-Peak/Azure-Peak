@@ -13,9 +13,6 @@
 	charge_slowdown = 0
 	cooldown_time = 16 SECONDS
 
-/datum/action/cooldown/spell/blink/shadowstep/vizier
-	cooldown_time = 24 SECONDS
-
 /obj/effect/temp_visual/blink/shadowstep
 	icon_state = "curse"
 	light_color = COLOR_PALE_PURPLE_GRAY

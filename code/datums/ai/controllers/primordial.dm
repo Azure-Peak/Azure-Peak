@@ -16,7 +16,6 @@
 		/datum/ai_planning_subtree/targeted_mob_ability/any/continue_planning,
 
 		/datum/ai_planning_subtree/basic_melee_attack_subtree/opportunistic,
-		/datum/ai_planning_subtree/basic_ranged_attack_subtree/opportunistic,
 		/datum/ai_planning_subtree/basic_melee_attack_subtree,
 		/datum/ai_planning_subtree/simple_self_recovery,
 	)

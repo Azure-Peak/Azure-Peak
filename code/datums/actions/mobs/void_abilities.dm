@@ -101,7 +101,7 @@
 	. = ..()
 	var/mob/living/simple_animal/hostile/retaliate/rogue/voiddragon/dragon = owner
 	dragon.visible_message(span_colossus("[dragon] slams the ground, creating a shockwave!"))
-	INVOKE_ASYNC(dragon, TYPE_PROC_REF(/mob/living/simple_animal/hostile/retaliate/rogue/voiddragon, dragon_slam), dragon, 2, 10, 8)
+	INVOKE_ASYNC(dragon, TYPE_PROC_REF(/mob/living/simple_animal/hostile/retaliate/rogue/voiddragon, dragon_slam), dragon, 2, 10)
 	return TRUE
 
 /datum/action/cooldown/spell/obelisk_beam

@@ -85,10 +85,15 @@
 	H.dna.species.soundpack_m = GLOB.voice_packs[chosen[1]]
 	H.dna.species.soundpack_f = GLOB.voice_packs[length(chosen) > 1 ? chosen[2] : chosen[1]]
 
-/datum/npc_body/proc/apply_name(mob/living/carbon/human/H)
+/datum/npc_body/proc/apply_name(mob/living/carbon/human/H, datum/name_culture/culture)
 	if(!H)
 		return
-	var/name_file = (H.gender == FEMALE) ? female_name_file : male_name_file
+	var/name_file = culture?.roll_poser_file(H.gender)
+	if(!name_file)
+		culture = culture?.resolve_mix()
+		name_file = culture?.get_name_file(H.gender)
+	if(!name_file)
+		name_file = (H.gender == FEMALE) ? female_name_file : male_name_file
 	if(!name_file)
 		return
 	H.real_name = pick(world.file2list(name_file))

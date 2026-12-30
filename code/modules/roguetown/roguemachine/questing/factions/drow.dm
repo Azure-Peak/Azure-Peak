@@ -7,14 +7,18 @@
 	can_blockade = TRUE
 	category = FACTION_CAT_DROW
 	mob_types = list(
-		/mob/living/carbon/human/species/elf/dark/drowraider/ambush = 52,
-		/mob/living/carbon/human/species/elf/dark/drowraider/archer/ambush = 22, // ~30% of the drow line
-		/mob/living/carbon/human/species/elf/dark/drowraider/drider/ambush = 5,
-		/mob/living/simple_animal/hostile/retaliate/rogue/drider = 15,
-		/mob/living/simple_animal/hostile/retaliate/rogue/troll/cave = 10,
-		/mob/living/simple_animal/hostile/retaliate/rogue/minotaur = 5,
-		/mob/living/carbon/human/species/elf/dark/drowraider/caster = 7,
-		/mob/living/carbon/human/species/elf/dark/drowraider/spellblade = 5,
+		/mob/living/carbon/human/species/elf/dark/drowraider/apprentice = 30,
+		/mob/living/carbon/human/species/elf/dark/drowraider/journeyman = 28,
+		/mob/living/carbon/human/species/elf/dark/drowraider/ambush = 10,
+		/mob/living/carbon/human/species/elf/dark/drowraider/archer/apprentice = 9,
+		/mob/living/carbon/human/species/elf/dark/drowraider/archer/journeyman = 9,
+		/mob/living/carbon/human/species/elf/dark/drowraider/archer/ambush = 4,
+		/mob/living/carbon/human/species/elf/dark/drowraider/drider/ambush = 3,
+		/mob/living/simple_animal/hostile/retaliate/rogue/drider = 10,
+		/mob/living/simple_animal/hostile/retaliate/rogue/troll/cave = 7,
+		/mob/living/simple_animal/hostile/retaliate/rogue/minotaur = 4,
+		/mob/living/carbon/human/species/elf/dark/drowraider/caster = 5,
+		/mob/living/carbon/human/species/elf/dark/drowraider/spellblade = 3,
 	)
 	boss_mob_types = list(
 		/mob/living/carbon/human/species/elf/dark/drowraider/scourge = 100,

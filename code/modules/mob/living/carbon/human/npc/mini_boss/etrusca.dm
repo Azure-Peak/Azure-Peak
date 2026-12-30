@@ -1,4 +1,5 @@
 /mob/living/carbon/human/species/human/northern/condottiero
+	MAP_LABEL("ETRUSC - CONDOT")
 	npc_tactics = NPC_TACTICS_ELITE
 	ai_controller = /datum/ai_controller/human_npc
 	faction = list(FACTION_DUNDEAD)
@@ -13,6 +14,7 @@
 	def_intent_change(INTENT_PARRY)
 
 /mob/living/carbon/human/species/human/northern/balestriero
+	MAP_LABEL("ETRUSC - XBOW")
 	npc_tactics = NPC_TACTICS_ELITE
 	ai_controller = /datum/ai_controller/human_npc/archer
 	faction = list(FACTION_DUNDEAD)
@@ -26,6 +28,7 @@
 	def_intent_change(INTENT_DODGE)
 
 /mob/living/carbon/human/species/human/northern/vaquero
+	MAP_LABEL("ETRUSC - VAQ")
 	npc_tactics = NPC_TACTICS_ELITE
 	ai_controller = /datum/ai_controller/human_npc
 	faction = list(FACTION_DUNDEAD)

@@ -11,6 +11,7 @@
 	magic = SKILL_LEVEL_EXPERT
 	brawl = SKILL_LEVEL_EXPERT
 	survival = SKILL_LEVEL_APPRENTICE
+	traits = list(TRAIT_DODGEEXPERT)
 
 /datum/npc_archetype/drow/raider
 	name = "Drow Raider"
@@ -19,6 +20,45 @@
 		/datum/npc_loadout/armor/light/drow,
 		/datum/npc_loadout/kit/drow_flavor,
 		/datum/npc_loadout/weapon/drow_melee,
+	)
+
+/datum/npc_archetype/drow/raider/mixed
+	name = "Drow Raider (Mixed)"
+	variants = list(
+		/datum/npc_archetype/drow/raider/apprentice = 30,
+		/datum/npc_archetype/drow/archer/apprentice = 10,
+		/datum/npc_archetype/drow/raider/journeyman = 30,
+		/datum/npc_archetype/drow/archer/journeyman = 10,
+		/datum/npc_archetype/drow/raider = 15,
+		/datum/npc_archetype/drow/archer = 5,
+	)
+
+/datum/npc_archetype/drow/raider/apprentice
+	name = "Drow Raider (Apprentice)"
+	tactics = NPC_TACTICS_BASIC
+	statpack = /datum/npc_statpack/line/t1
+	stat_modifiers = null
+	traits = null
+	melee = SKILL_LEVEL_APPRENTICE
+	brawl = SKILL_LEVEL_APPRENTICE
+	loadouts = list(
+		/datum/npc_loadout/armor/light/drow/apprentice,
+		/datum/npc_loadout/kit/drow_flavor,
+		/datum/npc_loadout/weapon/drow_melee/single,
+	)
+
+/datum/npc_archetype/drow/raider/journeyman
+	name = "Drow Raider (Journeyman)"
+	tactics = NPC_TACTICS_BASIC
+	statpack = /datum/npc_statpack/line/t2
+	stat_modifiers = list("speed" = 1)
+	traits = null
+	melee = SKILL_LEVEL_JOURNEYMAN
+	brawl = SKILL_LEVEL_JOURNEYMAN
+	loadouts = list(
+		/datum/npc_loadout/armor/light/drow,
+		/datum/npc_loadout/kit/drow_flavor,
+		/datum/npc_loadout/weapon/drow_melee/single,
 	)
 
 /datum/npc_archetype/drow/archer
@@ -32,11 +72,35 @@
 	)
 	ai_controller = /datum/ai_controller/human_npc/archer
 
+/datum/npc_archetype/drow/archer/apprentice
+	name = "Drow Archer (Apprentice)"
+	tactics = NPC_TACTICS_BASIC
+	statpack = /datum/npc_statpack/marksman/t1
+	stat_modifiers = null
+	traits = null
+	melee = SKILL_LEVEL_APPRENTICE
+	brawl = SKILL_LEVEL_APPRENTICE
+	skills = list(/datum/skill/combat/bows = SKILL_LEVEL_APPRENTICE)
+	loadouts = list(
+		/datum/npc_loadout/armor/light/drow/apprentice,
+		/datum/npc_loadout/kit/drow_flavor/archer,
+		/datum/npc_loadout/weapon/drow_bow,
+	)
+
+/datum/npc_archetype/drow/archer/journeyman
+	name = "Drow Archer (Journeyman)"
+	tactics = NPC_TACTICS_BASIC
+	stat_modifiers = list("speed" = 1)
+	traits = null
+	melee = SKILL_LEVEL_JOURNEYMAN
+	brawl = SKILL_LEVEL_JOURNEYMAN
+	skills = list(/datum/skill/combat/bows = SKILL_LEVEL_JOURNEYMAN)
+
 /datum/npc_archetype/drow/scourge
 	name = "Drow Scourge"
 	job = "Drow Scourge"
 	statpack = /datum/npc_statpack/light/t4
-	traits = list(TRAIT_BADTRAINER)
+	traits = list(TRAIT_BADTRAINER, TRAIT_DODGEEXPERT)
 	skills = list(/datum/skill/combat/whipsflails = SKILL_LEVEL_EXPERT)
 	loadouts = list(
 		/datum/npc_loadout/armor/light/drow,
@@ -49,7 +113,7 @@
 	job = "Drow Drider"
 	statpack = /datum/npc_statpack/light/t4
 	stat_modifiers = list("strength" = 3, "constitution" = 2)
-	traits = list(TRAIT_BADTRAINER)
+	traits = list(TRAIT_BADTRAINER, TRAIT_DODGEEXPERT)
 	skills = list(/datum/skill/misc/climbing = SKILL_LEVEL_MASTER)
 	taur_type = /obj/item/bodypart/taur/spider/drider
 	taur_colors = list("#0f0463", "#1a1540", "#271633", "#212021", "#361213", "#540305")
@@ -115,6 +179,12 @@
 	wrists = /obj/item/clothing/wrists/roguetown/bracers/leather/heavy
 	shoes = /obj/item/clothing/shoes/roguetown/boots/leather/reinforced
 
+/datum/npc_loadout/armor/light/drow/apprentice
+	armor = /obj/item/clothing/suit/roguetown/armor/leather
+	pants = /obj/item/clothing/under/roguetown/trou/leather
+	wrists = /obj/item/clothing/wrists/roguetown/bracers/leather
+	shoes = /obj/item/clothing/shoes/roguetown/boots/leather
+
 //** FLAVOR **//
 
 /datum/npc_loadout/kit/drow_flavor
@@ -166,6 +236,15 @@
 		list(/obj/item/rogueweapon/whip),
 		list(/obj/item/rogueweapon/sword/falx/stalker, /obj/item/rogueweapon/sword/falx/stalker, 100),
 		list(/obj/item/rogueweapon/huntingknife/idagger/steel/stalker, /obj/item/rogueweapon/huntingknife/idagger/steel/stalker, 100),
+	)
+
+/datum/npc_loadout/weapon/drow_melee/single
+	traits = null
+	weapons = list(
+		list(/obj/item/rogueweapon/whip),
+		list(/obj/item/rogueweapon/spear),
+		list(/obj/item/rogueweapon/sword/falx/stalker),
+		list(/obj/item/rogueweapon/huntingknife/idagger/steel/stalker),
 	)
 
 /datum/npc_loadout/weapon/drow_bow

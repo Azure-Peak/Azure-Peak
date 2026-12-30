@@ -3,7 +3,7 @@
 	category = FACTION_DEEPONE
 	faction_tag = "deepones"
 	members = list(
-		/mob/living/simple_animal/hostile/rogue/deepone = 3,
+		/mob/living/carbon/human/species/deepone = 3,
 	)
 
 /datum/npc_warband/deepone_party
@@ -11,7 +11,7 @@
 	category = FACTION_DEEPONE
 	faction_tag = "deepones"
 	members = list(
-		/mob/living/simple_animal/hostile/rogue/deepone = 1,
-		/mob/living/simple_animal/hostile/rogue/deepone/spit = 1,
-		/mob/living/simple_animal/hostile/rogue/deepone/wiz = 1,
+		/mob/living/carbon/human/species/deepone = 1,
+		/mob/living/carbon/human/species/deepone/spit = 1,
+		/mob/living/carbon/human/species/deepone/wiz = 1,
 	)
