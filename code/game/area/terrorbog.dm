@@ -12,14 +12,14 @@
 	//Minotaurs too strong for the lazy amount of places this area covers
 	ambush_factions = list()
 	ambush_mobs = list(
-		/mob/living/simple_animal/hostile/retaliate/rogue/spider = 39,
+		/mob/living/simple_animal/hostile/retaliate/rogue/spider = 8,
 		/mob/living/simple_animal/hostile/retaliate/rogue/ooze_blob = 5,
-		/datum/npc_warband/bog_guard_deserters = 49,
-		/datum/npc_warband/bog_guard_deserters/hard = 25,
-		/datum/npc_warband/mirespiders_ambush = 108,
-		/datum/npc_warband/mirespiders_crawlers = 25,
-		/datum/npc_warband/mirespiders_aragn = 10,
-		/datum/npc_warband/mirespiders_unfair = 5,
+		/datum/npc_warband/bog_guard_deserters = 20,
+		/datum/npc_warband/bog_guard_deserters/hard = 10,
+		/datum/npc_warband/mirespiders_ambush = 14,
+		/datum/npc_warband/mirespiders_crawlers = 5,
+		/datum/npc_warband/mirespiders_aragn = 2,
+		/datum/npc_warband/mirespiders_unfair = 1,
 	)
 	first_time_text = "THE TERRORBOG"
 	converted_type = /area/rogue/indoors/shelter/bog

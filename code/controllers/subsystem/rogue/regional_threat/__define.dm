@@ -3,6 +3,7 @@
 #define AMBUSH_BUDGET_PCT_REGULAR 0.045
 #define AMBUSH_BUDGET_PCT_SAFE_REGION 0.03
 #define AMBUSH_BUDGET_FLOOR 16
+#define AMBUSH_MIXED_CHANCE 15
 
 #define AMBUSH_AGGRO_DELAY (1.5 SECONDS)
 // Make them focus their original target for a little bit first

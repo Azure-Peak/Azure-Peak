@@ -12,10 +12,15 @@
 	droning_sound = 'sound/music/area/caves.ogg'
 	droning_sound_dusk = null
 	droning_sound_night = null
-	ambush_factions = list()
+	threat_region = THREAT_REGION_AZURE_GROVE
+	ambush_factions = list(
+		QUEST_FACTION_SEA_GOBLIN = 30,
+		QUEST_FACTION_MIRESPIDER = 25,
+		QUEST_FACTION_BOG_DEADITE = 20,
+		QUEST_FACTION_ROGUE_BLACKOAK = 10,
+	)
 	ambush_mobs = list(
-		/mob/living/simple_animal/hostile/retaliate/rogue/bigrat = 67,
-		/mob/living/carbon/human/species/goblin/npc/sea = 44,
+		/mob/living/simple_animal/hostile/retaliate/rogue/bigrat = 15,
 	)
 	converted_type = /area/rogue/outdoors/caves
 	deathsight_message = "root-bound caverns"

@@ -3410,6 +3410,7 @@
 #include "code\modules\roguetown\roguemachine\questing\factions\doppelganger.dm"
 #include "code\modules\roguetown\roguemachine\questing\factions\drow.dm"
 #include "code\modules\roguetown\roguemachine\questing\factions\earth_elemental.dm"
+#include "code\modules\roguetown\roguemachine\questing\factions\fae.dm"
 #include "code\modules\roguetown\roguemachine\questing\factions\forest_goblin.dm"
 #include "code\modules\roguetown\roguemachine\questing\factions\gm.dm"
 #include "code\modules\roguetown\roguemachine\questing\factions\gnoll.dm"

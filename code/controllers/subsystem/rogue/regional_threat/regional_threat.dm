@@ -39,6 +39,9 @@ SUBSYSTEM_DEF(regionthreat)
 				QUEST_FACTION_STRAY_DEADITE = 20,
 				QUEST_FACTION_WILD_BEAST = 10,
 			),
+			_ambush_faction_weights = list(
+				QUEST_FACTION_FAE = 10,
+			),
 			_notorious_faction_weights = list(
 				QUEST_FACTION_FOREST_GOBLIN = 20,
 				QUEST_FACTION_DOPPELGANGER = 20,
@@ -69,6 +72,9 @@ SUBSYSTEM_DEF(regionthreat)
 				QUEST_FACTION_BOG_TROLL = 10,
 				QUEST_FACTION_FOREST_GOBLIN = 5,
 			),
+			_ambush_faction_weights = list(
+				QUEST_FACTION_ZIZITE_CULT = 5,
+			),
 			_notorious_faction_weights = list(
 				QUEST_FACTION_DOPPELGANGER = 20,
 				QUEST_FACTION_GNOLL = 0,
@@ -95,6 +101,9 @@ SUBSYSTEM_DEF(regionthreat)
 				QUEST_FACTION_GRONNMAN = 20,
 				QUEST_FACTION_BLEAKISLE_REAVER = 15,
 				QUEST_FACTION_HIGHWAYMAN = 10,
+			),
+			_ambush_faction_weights = list(
+				QUEST_FACTION_GRAGGARITE_CULT = 5,
 			),
 			_notorious_faction_weights = list(
 				QUEST_FACTION_DOPPELGANGER = 20,
@@ -128,6 +137,9 @@ SUBSYSTEM_DEF(regionthreat)
 				QUEST_FACTION_GREAT_BEAST = 5,
 				QUEST_FACTION_MADMAN = 5,
 			),
+			_ambush_faction_weights = list(
+				QUEST_FACTION_EARTH_ELEMENTAL = 10,
+			),
 			_notorious_faction_weights = list(
 				QUEST_FACTION_DOPPELGANGER = 20,
 				QUEST_FACTION_GNOLL = 10,
@@ -157,6 +169,9 @@ SUBSYSTEM_DEF(regionthreat)
 				QUEST_FACTION_MOON_GOBLIN = 25,
 				QUEST_FACTION_LICH_DEADITE = 10,
 				QUEST_FACTION_MINOTAUR = 10,
+			),
+			_ambush_faction_weights = list(
+				QUEST_FACTION_ZIZITE_CULT = 5,
 			),
 			_tp_budget_multiplier = 1.5,
 			_delivery_reward_multiplier = 2.0,
