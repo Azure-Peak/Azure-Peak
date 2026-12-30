@@ -4,6 +4,7 @@
 	area_types = list(/area/rogue/under/cave/dukecourt)
 	guard_spot_budget = MANOR_GUARD_SPOT_BUDGET
 	threat_bands_cleared = MANOR_THREAT_BANDS
+	recommended_size = MANOR_FELLOWSHIP_SIZE
 	clear_value = MANOR_CLEAR_VALUE
 	boss_guards = MANOR_BOSS_GUARDS
 	stash_rooms = MANOR_STASH_ROOMS

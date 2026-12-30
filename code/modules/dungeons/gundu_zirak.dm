@@ -3,6 +3,7 @@
 	threat_region = THREAT_REGION_MOUNT_DECAP
 	area_types = list(/area/rogue/outdoors/mountains/decap/gunduzirak)
 	threat_bands_cleared = GUNDU_ZIRAK_THREAT_BANDS
+	recommended_size = GUNDU_ZIRAK_FELLOWSHIP_SIZE
 	clear_value = GUNDU_ZIRAK_CLEAR_VALUE
 	artifact_rolls = GUNDU_ZIRAK_ARTIFACT_ROLLS
 	boss_guards = GUNDU_ZIRAK_BOSS_GUARDS

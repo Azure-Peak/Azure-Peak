@@ -7,6 +7,7 @@
 	)
 	guard_spot_budget = BOG_MAN_FORT_GUARD_SPOT_BUDGET
 	threat_bands_cleared = BOG_MAN_FORT_THREAT_BANDS
+	recommended_size = BOG_MAN_FORT_FELLOWSHIP_SIZE
 	clear_value = BOG_MAN_FORT_CLEAR_VALUE
 	boss_guards = BOG_MAN_FORT_BOSS_GUARDS
 	ghost_boss_guards = BOG_MAN_FORT_GHOST_BOSS_GUARDS

@@ -4,6 +4,7 @@
 	area_types = list(/area/rogue/under/underdark/north/workers_quarters)
 	guard_spot_budget = OLD_WORKERS_QUARTERS_GUARD_SPOT_BUDGET
 	threat_bands_cleared = OLD_WORKERS_QUARTERS_THREAT_BANDS
+	recommended_size = OLD_WORKERS_QUARTERS_FELLOWSHIP_SIZE
 	clear_value = OLD_WORKERS_QUARTERS_CLEAR_VALUE
 	boss_guards = OLD_WORKERS_QUARTERS_BOSS_GUARDS
 	ghost_boss_guards = OLD_WORKERS_QUARTERS_GHOST_BOSS_GUARDS

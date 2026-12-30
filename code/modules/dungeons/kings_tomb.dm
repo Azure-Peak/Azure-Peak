@@ -3,6 +3,7 @@
 	area_types = list(/area/rogue/under/cave/kings_tomb)
 	mook_spot_budget = KINGS_TOMB_MOOK_SPOT_BUDGET
 	threat_bands_cleared = KINGS_TOMB_THREAT_BANDS
+	recommended_size = KINGS_TOMB_FELLOWSHIP_SIZE
 	clear_value = KINGS_TOMB_CLEAR_VALUE_MIN
 	clear_value_max = KINGS_TOMB_CLEAR_VALUE_MAX
 	artifact_rolls = KINGS_TOMB_ARTIFACT_ROLLS

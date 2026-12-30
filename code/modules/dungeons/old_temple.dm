@@ -3,6 +3,7 @@
 	threat_region = THREAT_REGION_AZUREAN_COAST
 	area_types = list(/area/rogue/under/cave/mazedungeon)
 	threat_bands_cleared = OLD_TEMPLE_THREAT_BANDS
+	recommended_size = OLD_TEMPLE_FELLOWSHIP_SIZE
 	clear_value = OLD_TEMPLE_CLEAR_VALUE_MIN
 	clear_value_max = OLD_TEMPLE_CLEAR_VALUE_MAX
 	boss_guards = OLD_TEMPLE_BOSS_GUARDS

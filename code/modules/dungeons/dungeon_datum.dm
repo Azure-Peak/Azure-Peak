@@ -60,6 +60,7 @@
 	var/guaranteed_valuable_max = 0
 	var/major = FALSE
 	var/threat_bands_cleared = DUNGEON_CLEAR_THREAT_BANDS
+	var/recommended_size
 	var/clear_count = 0
 	var/datum/dungeon_challenge/challenge
 	var/list/spawned_refs = list()
@@ -755,6 +756,7 @@
 		"threat" = report_garrison || "",
 		"reported" = report_state ? report_age_label() : "",
 		"major" = major,
+		"size" = recommended_size || "",
 		"bands" = threat_region ? threat_bands_cleared : 0,
 	)
 

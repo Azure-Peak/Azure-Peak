@@ -3,6 +3,7 @@
 	threat_region = THREAT_REGION_MOUNT_DECAP
 	area_types = list(/area/rogue/under/cave/goblinfort)
 	threat_bands_cleared = GOBLIN_FORT_THREAT_BANDS
+	recommended_size = GOBLIN_FORT_FELLOWSHIP_SIZE
 	clear_value = GOBLIN_FORT_CLEAR_VALUE
 	boss_guards = GOBLIN_FORT_BOSS_GUARDS
 	guard_spot_share = GOBLIN_FORT_GUARD_SPOT_SHARE

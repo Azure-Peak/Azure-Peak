@@ -3,6 +3,7 @@
 	threat_region = THREAT_REGION_MOUNT_DECAP
 	area_types = list(/area/rogue/under/cave/dragonden)
 	threat_bands_cleared = DRAGON_DEN_THREAT_BANDS
+	recommended_size = DRAGON_DEN_FELLOWSHIP_SIZE
 	clear_value = DRAGON_DEN_CLEAR_VALUE
 	boss_guards = DRAGON_DEN_BOSS_GUARDS
 	ghost_boss_guards = DRAGON_DEN_GHOST_BOSS_GUARDS

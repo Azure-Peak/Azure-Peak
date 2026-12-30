@@ -84,6 +84,8 @@
 /obj/structure/fluff/traveltile/dungeon/unknown_portal/get_mechanics_examine(mob/user)
 	. = ..()
 	if(dungeon)
+		if(dungeon.recommended_size)
+			. += span_info("Recommended Fellowship Size: [dungeon.recommended_size]")
 		. += span_info("The first person to enter must spend [DisplayTimeText(DUNGEON_OPEN_TIME)] opening the portal. Nobody can enter while in combat.")
 		. += span_info("You have [DisplayTimeText(DUNGEON_RUN_TIME + DUNGEON_RUN_WARNING)] total to clear a ruin before you are booted out, regardless of success.")
 		. += span_info("A ruin is considered cleared once its owner is killed.")

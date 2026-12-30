@@ -4,6 +4,7 @@
 	area_types = list(/area/rogue/under/underdark/north/foundry)
 	guard_spot_budget = MELTED_FOUNDRY_GUARD_SPOT_BUDGET
 	threat_bands_cleared = MELTED_FOUNDRY_THREAT_BANDS
+	recommended_size = MELTED_FOUNDRY_FELLOWSHIP_SIZE
 	clear_value = MELTED_FOUNDRY_CLEAR_VALUE
 	boss_guards = MELTED_FOUNDRY_BOSS_GUARDS
 	ghost_boss_guards = MELTED_FOUNDRY_GHOST_BOSS_GUARDS

@@ -15,6 +15,7 @@
 	stash_room_loot = BESIEGED_CASTLE_STASH_ROOM_LOOT
 	stash_room_guards = BESIEGED_CASTLE_STASH_ROOM_GUARDS
 	threat_bands_cleared = BESIEGED_CASTLE_THREAT_BANDS
+	recommended_size = BESIEGED_CASTLE_FELLOWSHIP_SIZE
 	reoccupy_delay = DUNGEON_POCKET_REOCCUPY_DELAY
 	portal_regions = DUNGEON_PORTAL_REGIONS_LARGE
 	layouts = list(

@@ -2,6 +2,7 @@
 	name = "Buried Palace"
 	area_types = list(/area/rogue/under/cave/buried_palace)
 	threat_bands_cleared = BURIED_PALACE_THREAT_BANDS
+	recommended_size = BURIED_PALACE_FELLOWSHIP_SIZE
 	clear_value = BURIED_PALACE_CLEAR_VALUE_MIN
 	clear_value_max = BURIED_PALACE_CLEAR_VALUE_MAX
 	boss_guards = BURIED_PALACE_BOSS_GUARDS
