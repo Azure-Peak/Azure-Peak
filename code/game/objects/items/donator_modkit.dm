@@ -54,7 +54,7 @@
 		CRASH("No result_item on a donator kit while R_type was empty. Something went wrong.")
 
 	if(I.item_flags & NO_RESKIN) // the above code is giving me a headache. i'm just putting this here, it's OK.
-		to_chat(user, span_warning("This item cannot be morphed."))
+		to_chat(user, span_warning("[I] cannot be morphed."))
 		return TRUE
 
 	if(!R_type)
@@ -108,7 +108,7 @@
 		return ..()
 
 	if(I.item_flags & NO_RESKIN)
-		to_chat(user, span_warning("This item cannot be morphed."))
+		to_chat(user, span_warning("[I] cannot be morphed."))
 		return TRUE
 
 	if(!isturf(I.loc))
