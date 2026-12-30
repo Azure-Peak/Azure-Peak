@@ -373,9 +373,9 @@
 /obj/item/clothing/suit/roguetown/armor/basiceast/crafteast
 	name = "decorated dobo robe"
 	desc = "An eastern-style dōbō robe adorned with a crimson tassel. Its layered fabric seems reinforced \
-	 by carefully sewn leather inlays along the chest, sleeves, and waist. Though retaining the flowing \
-	 silhouette of a traditional robe, its construction is unmistakably martial. Heavier, tougher, and \
-	 made to last more than ceremony or travel. It stands notably sturdier than your average dōbō."
+	by carefully sewn leather inlays along the chest, sleeves, and waist. Though retaining the flowing \
+	silhouette of a traditional robe, its construction is unmistakably martial. Heavier, tougher, and \
+	made to last more than ceremony or travel. It stands notably sturdier than your average dōbō."
 	icon_state = "eastsuit2"
 	item_state = "eastsuit2"
 	max_integrity = ARMOR_INT_CHEST_LIGHT_MASTER
