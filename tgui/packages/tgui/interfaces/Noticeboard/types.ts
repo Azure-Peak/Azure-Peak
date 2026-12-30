@@ -44,19 +44,11 @@ export type Encampment = {
   region: string;
   location: string;
   rumor: string;
-  report: '' | 'empty' | 'occupied' | 'cleared';
+  report: '' | 'empty' | 'occupied' | 'cleared' | 'unstable';
   holder: string;
   threat: string;
   reported: string;
   major: boolean;
-  bands: number;
-};
-
-export type LeylineRupture = {
-  name: string;
-  region: string;
-  location: string;
-  rumor: string;
   bands: number;
 };
 
@@ -172,7 +164,7 @@ export type NoticeboardData = {
   postings: Posting[];
   scout_regions: ScoutRegion[];
   encampments: Encampment[];
-  ruptures: LeylineRupture[];
+  ruptures: Encampment[];
   trade_orders: TradeOrder[];
   harbor_demands: HarborDemand[];
   charters: Charter[];

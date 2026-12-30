@@ -13,12 +13,7 @@ import {
   SERIF,
   sectionHeaderStyle,
 } from '../../common/parchment';
-import type {
-  ArtifactClass,
-  Encampment,
-  LeylineRupture,
-  NoticeboardData,
-} from '../types';
+import type { ArtifactClass, Encampment, NoticeboardData } from '../types';
 
 const tableStyle: CSSProperties = {
   width: '100%',
@@ -57,6 +52,8 @@ export const encampmentStatus = (encampment: Encampment) => {
       return { text: encampment.holder, color: SEAL_RED };
     case 'cleared':
       return { text: 'Cleared', color: SEAL_GREEN };
+    case 'unstable':
+      return { text: 'Unstable', color: SEAL_AMBER };
     case 'empty':
       return { text: 'Abandoned', color: INK_FAINT };
     default:
@@ -100,56 +97,7 @@ export const EncampmentsSection = ({ data }: { data: NoticeboardData }) => {
           No encampments known.
         </div>
       ) : (
-        <table style={tableStyle}>
-          <thead>
-            <tr>
-              <th style={headerCellStyle}>Encampment</th>
-              <th style={headerCellWithDivider}>Region</th>
-              <th style={headerCellWithDivider}>Occupied By</th>
-              <th style={headerCellWithDivider}>Threat</th>
-              <th style={headerCellWithDivider}>Threat Cleared</th>
-              <th style={headerCellWithDivider}>Rumored Artifact</th>
-              <th style={headerCellWithDivider}>Last Report</th>
-            </tr>
-          </thead>
-          <tbody>
-            {encampments.map((encampment) => {
-              const status = encampmentStatus(encampment);
-              return (
-                <tr key={encampment.name}>
-                  <td style={{ ...cellStyle, fontWeight: 'bold' }}>
-                    {encampment.name}
-                    {!!encampment.major && ' (Major)'}
-                  </td>
-                  <td style={cellWithDivider}>
-                    {[encampment.region, encampment.location]
-                      .filter(Boolean)
-                      .join(', ') || '-'}
-                  </td>
-                  <td
-                    style={{
-                      ...cellWithDivider,
-                      color: status.color,
-                      fontWeight: 'bold',
-                    }}
-                  >
-                    {status.text}
-                  </td>
-                  <td style={cellWithDivider}>
-                    {encampmentThreat(encampment) || '-'}
-                  </td>
-                  <td style={cellWithDivider}>
-                    {encampment.bands ? `${encampment.bands} bands` : '-'}
-                  </td>
-                  <td style={cellWithDivider}>{encampment.rumor || '-'}</td>
-                  <td style={{ ...cellWithDivider, color: INK_SOFT }}>
-                    {encampment.reported || '-'}
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
+        <EncampmentTable label="Encampment" encampments={encampments} />
       )}
 
       {ruptures.length > 0 && <RupturesTable ruptures={ruptures} />}
@@ -157,7 +105,66 @@ export const EncampmentsSection = ({ data }: { data: NoticeboardData }) => {
   );
 };
 
-const RupturesTable = ({ ruptures }: { ruptures: LeylineRupture[] }) => (
+const EncampmentTable = ({
+  label,
+  encampments,
+}: {
+  label: string;
+  encampments: Encampment[];
+}) => (
+  <table style={tableStyle}>
+    <thead>
+      <tr>
+        <th style={headerCellStyle}>{label}</th>
+        <th style={headerCellWithDivider}>Region</th>
+        <th style={headerCellWithDivider}>Occupied By</th>
+        <th style={headerCellWithDivider}>Threat</th>
+        <th style={headerCellWithDivider}>Threat Cleared</th>
+        <th style={headerCellWithDivider}>Rumored Artifact</th>
+        <th style={headerCellWithDivider}>Last Report</th>
+      </tr>
+    </thead>
+    <tbody>
+      {encampments.map((encampment) => {
+        const status = encampmentStatus(encampment);
+        return (
+          <tr key={encampment.name}>
+            <td style={{ ...cellStyle, fontWeight: 'bold' }}>
+              {encampment.name}
+              {!!encampment.major && ' (Major)'}
+            </td>
+            <td style={cellWithDivider}>
+              {[encampment.region, encampment.location]
+                .filter(Boolean)
+                .join(', ') || '-'}
+            </td>
+            <td
+              style={{
+                ...cellWithDivider,
+                color: status.color,
+                fontWeight: 'bold',
+              }}
+            >
+              {status.text}
+            </td>
+            <td style={cellWithDivider}>
+              {encampmentThreat(encampment) || '-'}
+            </td>
+            <td style={cellWithDivider}>
+              {encampment.bands ? `${encampment.bands} bands` : '-'}
+            </td>
+            <td style={cellWithDivider}>{encampment.rumor || '-'}</td>
+            <td style={{ ...cellWithDivider, color: INK_SOFT }}>
+              {encampment.reported || '-'}
+            </td>
+          </tr>
+        );
+      })}
+    </tbody>
+  </table>
+);
+
+const RupturesTable = ({ ruptures }: { ruptures: Encampment[] }) => (
   <div style={{ marginTop: 20 }}>
     <div style={sectionHeaderStyle}>Leyline Ruptures</div>
     <div style={{ color: INK_SOFT, fontSize: FONT_BODY, marginBottom: 8 }}>
@@ -177,31 +184,7 @@ const RupturesTable = ({ ruptures }: { ruptures: LeylineRupture[] }) => (
       These are the rumors of leyline ruptures in Kingshold, the alleged ruins
       they lead to, and how many bands of threats they will clear once cleared.
     </div>
-    <table style={tableStyle}>
-      <thead>
-        <tr>
-          <th style={headerCellStyle}>Alleged Ruin</th>
-          <th style={headerCellWithDivider}>Region</th>
-          <th style={headerCellWithDivider}>Rumored Artifact</th>
-          <th style={headerCellWithDivider}>Threat Cleared</th>
-        </tr>
-      </thead>
-      <tbody>
-        {ruptures.map((rupture) => (
-          <tr key={rupture.name}>
-            <td style={{ ...cellStyle, fontWeight: 'bold' }}>{rupture.name}</td>
-            <td style={cellWithDivider}>
-              {[rupture.region, rupture.location].filter(Boolean).join(', ') ||
-                '-'}
-            </td>
-            <td style={cellWithDivider}>{rupture.rumor || '-'}</td>
-            <td style={cellWithDivider}>
-              {rupture.bands ? `${rupture.bands} bands` : '-'}
-            </td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
+    <EncampmentTable label="Alleged Ruin" encampments={ruptures} />
   </div>
 );
 

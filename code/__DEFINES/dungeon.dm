@@ -1,6 +1,7 @@
 #define DUNGEON_STATE_EMPTY "empty"
 #define DUNGEON_STATE_OCCUPIED "occupied"
 #define DUNGEON_STATE_CLEARED "cleared"
+#define DUNGEON_REPORT_UNSTABLE "unstable"
 
 #define DUNGEON_SPOT_MOOK "mook"
 #define DUNGEON_SPOT_GUARD "guard"

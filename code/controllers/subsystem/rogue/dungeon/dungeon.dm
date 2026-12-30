@@ -280,18 +280,7 @@ SUBSYSTEM_DEF(dungeons)
 	for(var/datum/dungeon/dungeon as anything in dungeons)
 		if(!dungeon.boss_spawn || dungeon.layout)
 			continue
-		rows += list(list(
-			"name" = dungeon.name,
-			"region" = dungeon.threat_region || "",
-			"location" = dungeon.get_rough_location() || "",
-			"rumor" = dungeon.get_rumor_name() || "",
-			"report" = dungeon.report_state || "",
-			"holder" = dungeon.report_holder ? capitalize(dungeon.report_holder) : "",
-			"threat" = dungeon.report_garrison || "",
-			"reported" = dungeon.report_state ? dungeon.report_age_label() : "",
-			"major" = dungeon.major,
-			"bands" = dungeon.threat_region ? dungeon.threat_bands_cleared : 0,
-		))
+		rows += list(dungeon.build_report_row(dungeon.get_rough_location()))
 	return rows
 
 /datum/controller/subsystem/dungeons/proc/build_rupture_rows()
@@ -299,13 +288,7 @@ SUBSYSTEM_DEF(dungeons)
 	for(var/datum/dungeon/dungeon as anything in dungeons)
 		if(!dungeon.portal)
 			continue
-		rows += list(list(
-			"name" = dungeon.name,
-			"region" = dungeon.threat_region || "",
-			"location" = dungeon.portal.rough_location || "",
-			"rumor" = dungeon.get_rumor_name() || "",
-			"bands" = dungeon.threat_region ? dungeon.threat_bands_cleared : 0,
-		))
+		rows += list(dungeon.build_report_row(dungeon.portal.rough_location))
 	return rows
 
 /datum/controller/subsystem/dungeons/proc/get_region_bounds(threat_region, level)

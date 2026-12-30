@@ -743,6 +743,21 @@
 	report_garrison = garrison
 	report_time = world.time
 
+/datum/dungeon/proc/build_report_row(location)
+	var/portal_closed = layout && state == DUNGEON_STATE_OCCUPIED && (reoccupy_timer || reoccupy_pending)
+	return list(
+		"name" = name,
+		"region" = threat_region || "",
+		"location" = location || "",
+		"rumor" = get_rumor_name() || "",
+		"report" = portal_closed ? DUNGEON_REPORT_UNSTABLE : (report_state || ""),
+		"holder" = report_holder ? capitalize(report_holder) : "",
+		"threat" = report_garrison || "",
+		"reported" = report_state ? report_age_label() : "",
+		"major" = major,
+		"bands" = threat_region ? threat_bands_cleared : 0,
+	)
+
 /datum/dungeon/proc/get_rough_location()
 	if(!rough_location)
 		rough_location = SSdungeons.get_rough_location(boss_spawn, threat_region)
