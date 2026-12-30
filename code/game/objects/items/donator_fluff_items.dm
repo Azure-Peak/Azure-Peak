@@ -1260,7 +1260,7 @@
 /obj/item/clothing/suit/roguetown/armor/gambeson/donator_arming
 	name = "jacketed gambeson"
 	icon_state = "darming_grey"
-	item_state = "darming_grey
+	item_state = "darming_grey"
 	icon = 'icons/roguetown/clothing/special/donator.dmi'
 	mob_overlay_icon = 'icons/roguetown/clothing/special/donator_onmob.dmi'
 	sleeved = 'icons/roguetown/clothing/special/donator_sleeves.dmi'
