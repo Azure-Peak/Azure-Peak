@@ -262,6 +262,7 @@
 	)
 
 /datum/dungeon_faction/deep_ones
+	family = "deep_ones"
 	name = "Deep Ones"
 	boss_types = list(
 		/mob/living/carbon/human/species/deepone/wiz/boss = 1,

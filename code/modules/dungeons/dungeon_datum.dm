@@ -96,6 +96,7 @@
 	var/boss_held = FALSE
 	var/active = FALSE
 	var/presence_timer
+	var/downed_since = 0
 	var/occupation_count = 0
 	var/repopulates = TRUE
 	var/drops_artifacts = TRUE
@@ -139,6 +140,7 @@
 
 /datum/dungeon/proc/activate()
 	active = TRUE
+	downed_since = 0
 	deltimer(empty_timer)
 	empty_timer = null
 	presence_timer = addtimer(CALLBACK(src, PROC_REF(check_presence)), DUNGEON_PRESENCE_CHECK, TIMER_STOPPABLE)
@@ -149,6 +151,7 @@
 	if(!has_players())
 		deactivate()
 		return
+	check_downed()
 	presence_timer = addtimer(CALLBACK(src, PROC_REF(check_presence)), DUNGEON_PRESENCE_CHECK, TIMER_STOPPABLE)
 
 /datum/dungeon/proc/has_players()
@@ -166,11 +169,12 @@
 	presence_timer = null
 	if(reoccupy_pending)
 		reoccupy()
-	else if(layout && state == DUNGEON_STATE_OCCUPIED && !reoccupy_timer)
-		if(has_fallen_players())
+	else if(state == DUNGEON_STATE_OCCUPIED && !reoccupy_timer)
+		if(layout && has_fallen_players())
 			end_run()
 			return
-		empty_timer = addtimer(CALLBACK(src, PROC_REF(on_empty_due)), DUNGEON_POCKET_EMPTY_DELAY, TIMER_STOPPABLE)
+		if(layout || boss_fight_active)
+			empty_timer = addtimer(CALLBACK(src, PROC_REF(on_empty_due)), DUNGEON_EMPTY_DELAY, TIMER_STOPPABLE)
 
 /datum/dungeon/proc/roll_occupier(skip)
 	var/list/choices = occupying_factions.Copy()

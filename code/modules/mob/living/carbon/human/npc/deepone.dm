@@ -82,6 +82,12 @@
 	body_state = "deep1_arm"
 	skin_type = /obj/item/clothing/suit/roguetown/armor/skin_armor/deepone_skin/thick
 
+/mob/living/carbon/human/species/deepone/arm/boss
+	MAP_LABEL("DEEP ONE - ARM BOSS")
+	name = "Muscular Deep One"
+	threat_point = THREAT_DEADLY
+	npc_archetype = /datum/npc_archetype/deepone/arm/boss
+
 /mob/living/carbon/human/species/deepone/spit
 	MAP_LABEL("DEEP ONE - SPIT")
 	npc_archetype = /datum/npc_archetype/deepone/spit

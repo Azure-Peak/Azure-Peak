@@ -82,17 +82,47 @@
 	var/mob/living/simple_animal/animal = occupant
 	return animal.tame
 
-/datum/dungeon/proc/has_fallen_players()
+/datum/dungeon/proc/has_fallen_players(count_living = FALSE)
 	for(var/mob/living/carbon/human/fallen as anything in GLOB.human_list)
-		if(fallen.stat == DEAD && (fallen.mind || fallen.last_mind) && is_type_in_list(get_area(fallen), area_types))
+		if(!count_living && fallen.stat != DEAD)
+			continue
+		if((fallen.mind || fallen.last_mind) && !is_boss(fallen) && is_type_in_list(get_area(fallen), area_types))
 			return TRUE
 	return FALSE
+
+/datum/dungeon/proc/is_party_downed()
+	. = FALSE
+	for(var/mob/living/player as anything in get_players())
+		if(is_boss(player))
+			continue
+		if(player.stat < UNCONSCIOUS || (player.IsSleeping() && !player.InCritical()))
+			return FALSE
+		. = TRUE
+
+/datum/dungeon/proc/check_downed()
+	if(state != DUNGEON_STATE_OCCUPIED || reoccupy_timer || !is_party_downed())
+		downed_since = 0
+		return
+	if(!downed_since)
+		downed_since = world.time
+		return
+	if(world.time - downed_since < DUNGEON_DOWNED_WIPE_DELAY)
+		return
+	downed_since = 0
+	if(layout)
+		end_run()
+	else if(boss_fight_active)
+		restock()
 
 /datum/dungeon/proc/on_empty_due()
 	empty_timer = null
 	if(state != DUNGEON_STATE_OCCUPIED || has_players())
 		return
-	if(has_fallen_players())
+	if(!layout)
+		if(boss_fight_active)
+			restock()
+		return
+	if(has_fallen_players(count_living = TRUE))
 		end_run()
 		return
 	release_party()

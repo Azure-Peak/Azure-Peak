@@ -28,6 +28,7 @@
 	)
 
 /datum/dungeon_faction/besieged_castle/undead
+	family = "castle_undead"
 	name = "undead"
 	faction_id = QUEST_FACTION_LICH_DEADITE
 	boss_types = list(

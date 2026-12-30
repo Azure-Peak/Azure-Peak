@@ -18,10 +18,15 @@
 	)
 	occupying_factions = list(
 		/datum/dungeon_faction/fallen_ravoxites = 60,
-		/datum/dungeon_faction/besieged_castle/undead = 20,
+		/datum/dungeon_faction/besieged_castle/undead/knight_led = 20,
 		/datum/dungeon_faction/zizites = 10,
 		/datum/dungeon_faction/orc_stronghold/orcs = 5,
 		/datum/dungeon_faction/madmen = 5,
+	)
+
+/datum/dungeon_faction/besieged_castle/undead/knight_led
+	boss_types = list(
+		/mob/living/carbon/human/species/dwarfskeleton/ambush/knight = 1,
 	)
 
 /datum/map_template/dungeon_layout/gaolers_keep

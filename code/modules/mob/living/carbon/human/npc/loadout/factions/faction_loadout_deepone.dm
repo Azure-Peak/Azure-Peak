@@ -39,6 +39,13 @@
 	brawl = SKILL_LEVEL_EXPERT
 	loadouts = list(/datum/npc_loadout/kit/deepone_brawler)
 
+/datum/npc_archetype/deepone/arm/boss
+	name = "Muscular Deep One"
+	job = "Muscular Deep One"
+	threat_point = THREAT_DEADLY
+	statpack = /datum/npc_statpack/heavy/t4
+	melee = SKILL_LEVEL_EXPERT
+
 /datum/npc_archetype/deepone/spit
 	statpack = /datum/npc_statpack/marksman/t1
 	loadouts = list(/datum/npc_loadout/kit/deepone_spitter)
