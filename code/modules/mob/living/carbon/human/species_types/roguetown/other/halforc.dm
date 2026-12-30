@@ -128,7 +128,8 @@
 		"Spirit Crusher" = SKIN_COLOR_SPIRITCRUSHER,
 		"Iron Splinter" = SKIN_COLOR_IRON_SPLINTER,
 		"Glass Crag" = SKIN_COLOR_GLASS_CRAG,
-		"Daemonscar" = SKIN_COLOR_DAEMONSCAR
+		"Daemonscar" = SKIN_COLOR_DAEMONSCAR,
+		"Stoneground" = SKIN_COLOR_STONEGROUND,
 	)
 
 /datum/species/halforc/get_hairc_list()

@@ -301,7 +301,7 @@
 		if(dist > 0)
 			probclip += dist * 10
 		if(defender.STALUC != attacker.STALUC)
-			var/lucmod = defender.STALUC - attacker.STALUC
+			var/lucmod = attacker.STALUC - defender.STALUC //if attacker is luckier, add to the chance to clip. if defender is luckier, remove from the chance to clip
 			probclip += lucmod * 10
 		if(prob(probclip) && defender_clip_weapon && attacker_clip_weapon)
 			var/intdam = defender_clip_weapon.max_blade_int ? INTEG_PARRY_DECAY : INTEG_PARRY_DECAY_NOSHARP

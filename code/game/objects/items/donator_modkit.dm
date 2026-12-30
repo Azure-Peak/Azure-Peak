@@ -53,6 +53,10 @@
 	if(!R_type && !result_item)
 		CRASH("No result_item on a donator kit while R_type was empty. Something went wrong.")
 
+	if(I.item_flags & NO_RESKIN) // the above code is giving me a headache. i'm just putting this here, it's OK.
+		to_chat(user, span_warning("[I] cannot be morphed."))
+		return TRUE
+
 	if(!R_type)
 		to_chat(user, span_warning("[src] doesn't know how to morph [I]."))
 		return TRUE
@@ -102,6 +106,10 @@
 /obj/item/enchantingkit/weapon/pre_attack(obj/item/I, mob/user)
 	if(!I || !user)
 		return ..()
+
+	if(I.item_flags & NO_RESKIN)
+		to_chat(user, span_warning("[I] cannot be morphed."))
+		return TRUE
 
 	if(!isturf(I.loc))
 		to_chat(user, span_info("This should be on the floor, lest I spill it onto myself."))
@@ -936,22 +944,22 @@
 		/obj/item/rogueweapon/sword/long/etruscan)
 	result_item = /obj/item/rogueweapon/example/koruu_longsword
 
-/obj/item/enchantingkit/weapon/koruu_etrusca
+/obj/item/enchantingkit/weapon/pneumothorax_etrusc
 	name = "'Colada' morphing elixir"
 	target_items = list(
 		/obj/item/rogueweapon/sword/long,
 		/obj/item/rogueweapon/sword/long/dec,
 		/obj/item/rogueweapon/sword/long/etruscan)
-	result_item = /obj/item/rogueweapon/example/koruu_etrusca
+	result_item = /obj/item/rogueweapon/example/pneumothorax_etrusc
 
-/obj/item/enchantingkit/weapon/koruu_judgement
+/obj/item/enchantingkit/weapon/pneumothorax_judgement
 	name = "'A Durthurian Tale' morphing elixir"
 	target_items = list(
 		/obj/item/rogueweapon/sword/long,
 		/obj/item/rogueweapon/sword/long/dec,
 		/obj/item/rogueweapon/sword/long/etruscan,
 		/obj/item/rogueweapon/sword/long/judgement)
-	result_item = /obj/item/rogueweapon/example/koruu_judgement
+	result_item = /obj/item/rogueweapon/example/pneumothorax_judgement
 
 /obj/item/enchantingkit/bloakplate
 	name = "'Woad-Blessed Cuirass' morphing elixir"
