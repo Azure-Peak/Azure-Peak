@@ -146,32 +146,63 @@
 	restraint_check = FALSE
 
 /datum/emote/living/praysuicide/run_emote(mob/user, params, type_override, intentional)
-	if(!user)
-		return FALSE
-
 	var/mob/living/L = user
-	var/lastmsg = params
-	if(!lastmsg)
-		lastmsg = tgui_input_text(L, "Whisper your final words:", "Last Words", max_length = MAX_MESSAGE_LEN, encode = FALSE)
-	if(!lastmsg || QDELETED(L) || L.stat == DEAD)
+	if(!L || !(/mob/living/carbon/human/proc/praysuicide in L.verbs)) 	// Only those granted the verb (Hollow virtue) may do this, even when typed with *.
+		return FALSE
+	if(!can_run_emote(L, TRUE, intentional))
 		return FALSE
 
-	to_chat(L, span_danger("I pray to my patron for my death... and I am heard."))
+	var/manner = tgui_input_list(L, "How will your patron take you?", "Last Rites", list("Cancel", "Quietly", "Violently", "Smited", "Gibbed")) 	// Cancel is first, so it is on top and preselected. Closing the window also cancels.
+	if(!manner || manner == "Cancel" || QDELETED(L) || L.stat == DEAD)
+		return FALSE
+
+	var/lastmsg = tgui_input_text(L, "Whisper your final words. Cancel or close this to live.", "Last Words", max_length = MAX_MESSAGE_LEN, encode = FALSE)
+	if(!lastmsg || QDELETED(L) || !can_run_emote(L, TRUE, intentional))
+		return FALSE
+
+	to_chat(L, span_danger("I offer my soul to [L.patron.name]."))
 	L.whisper(lastmsg)
 
-	L.visible_message(span_warning("[L]'s body begins to shake violently!"))
-	L.Jitter(5 SECONDS)
-	shake_camera(L, 30, 1)
-	if(QDELETED(L) || L.stat == DEAD)
-		return FALSE
-	L.emote("scream", forced = TRUE)
-	sleep(30)
+	switch(manner)
+		if("Quietly")
+			L.visible_message(span_warning("[L] grows very still."))
+		if("Violently")
+			L.visible_message(span_warning("[L] begins to convulse violently!"))
+			L.Jitter(5 SECONDS)
+			shake_camera(L, 30, 1)
+			L.emote("painscream", forced = TRUE)
+		if("Smited")
+			L.visible_message(span_warning("The air crackles around [L]!"))
+			shake_camera(L, 30, 1)
+		if("Gibbed")
+			L.visible_message(span_warning("[L] suddenly begins contorting in extreme agony!"))
+			L.Jitter(5 SECONDS)
+			shake_camera(L, 30, 2)
+			L.emote("superagony", forced = TRUE)
+	sleep(3 SECONDS)
 
 	if(QDELETED(L) || L.stat == DEAD)
 		return FALSE
 	L.suicide_log()
-	L.visible_message(span_danger("[L] suddenly collapses, dead!"))
-	L.death()
+
+	switch(manner)
+		if("Quietly")
+			L.visible_message(span_danger("[L] quietly slumps over... Huh?"))
+			L.death()
+		if("Violently")
+			L.add_splatter_floor(get_turf(L))
+			L.visible_message(span_danger("[L]'s body breaks apart from within, and [L.p_they()] collapses, foaming at the mouth!"))
+			L.death()
+		if("Smited")
+			new /obj/effect/temp_visual/thunderstrike_actual(get_turf(L))
+			playsound(L, 'sound/magic/lightning.ogg', 100, TRUE)
+			L.add_splatter_floor(get_turf(L))
+			L.visible_message(span_danger("[L] is struck down by divine lightning, crumbling to dust!"))
+			L.dust()
+		if("Gibbed")
+			L.add_splatter_floor(get_turf(L))
+			L.visible_message(span_danger("[L] spontaneously explodes into bits and leftovers!"))
+			L.gib()
 	return TRUE
 
 /datum/emote/living/meditate
@@ -408,6 +439,28 @@
 			L.SetUnconscious(200)
 		else
 			L.Knockdown(10)
+
+/datum/emote/living/faint/playdead // the funni
+	key = "playdead"
+	key_third_person = "dies"
+	message = "gasps out their last breath."
+
+/mob/living/carbon/human/verb/emote_playdead()
+	set name = "Play Dead"
+	set category = "Emotes"
+
+	emote("playdead", intentional = TRUE)
+
+/datum/emote/living/faint/playdead/get_sound(mob/living/user) // we borrow the voice pack's deathgasp sound here
+	key = "deathgasp"
+	. = ..()
+	key = initial(key)
+
+/datum/emote/living/faint/playdead/run_emote(mob/user, params, type_override, intentional)
+	. = ..() // the faint itself
+	if(. && isliving(user))
+		var/mob/living/L = user
+		L.set_resting(TRUE, TRUE) // stay down until you choose to get up else this can be goofy
 
 /datum/emote/living/frown
 	key = "frown"
