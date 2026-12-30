@@ -222,6 +222,7 @@
 	roll_garrison()
 	pick_rooms()
 	populate(boss_type)
+	file_report()
 	seal_chests()
 	respawn_mapped_loot()
 	return TRUE
