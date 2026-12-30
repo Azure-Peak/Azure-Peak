@@ -7,6 +7,8 @@
 	body_parts_covered = CHEST|GROIN|ARMS|LEGS|VITALS
 	icon_state = "raincloak"
 	slot_flags = ITEM_SLOT_ARMOR|ITEM_SLOT_SHIRT|ITEM_SLOT_CLOAK
+	icon = 'icons/roguetown/clothing/object/cloaks.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/onmob/cloaks.dmi'
 	boobed = TRUE
 	color = null
 	r_sleeve_status = SLEEVE_NORMAL
@@ -21,6 +23,8 @@
 	Said to have been dyed with paints from his dream in a pattern that resembles the waves of the great blue."
 	body_parts_covered = CHEST|GROIN|ARMS|LEGS|VITALS
 	icon_state = "seacloak"
+	icon = 'icons/roguetown/clothing/object/cloaks.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/onmob/cloaks.dmi'
 	boobed = TRUE
 	color = null
 	r_sleeve_status = SLEEVE_NORMAL
@@ -35,6 +39,8 @@
 	body_parts_covered = CHEST|GROIN|ARMS|LEGS|VITALS
 	slot_flags = ITEM_SLOT_ARMOR|ITEM_SLOT_SHIRT|ITEM_SLOT_CLOAK
 	icon_state = "leaderrobe"
+	icon = 'icons/roguetown/clothing/object/cloaks.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/onmob/cloaks.dmi'
 	boobed = TRUE
 	color = null
 	r_sleeve_status = SLEEVE_NORMAL
