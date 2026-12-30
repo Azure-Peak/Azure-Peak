@@ -7,6 +7,9 @@
 
 /datum/hag_boon/trait/apply_boon_effect(mob/living/L)
 	if(trait_to_apply)
+		if(HAS_TRAIT(L, trait_to_apply)) // Already has the trait, don't apply it again.
+			to_chat(L, span_notice("Your form rejects the power as it is already present."))
+			return ..()
 		ADD_TRAIT(L, trait_to_apply, TRAIT_HAG_BOON)
 		to_chat(L, span_notice("You feel like you've gained a new trait."))
 	. = ..()

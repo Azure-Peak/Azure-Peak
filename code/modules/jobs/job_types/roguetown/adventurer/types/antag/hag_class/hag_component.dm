@@ -76,17 +76,17 @@
 
 	var/found_any = FALSE
 	for(var/mob/living/carbon/human/H in GLOB.human_list)
-		if(HAS_TRAIT(H, TRAIT_FEYBOUND))
-			// The Hag mind learns about the vessel
+		if(HAS_TRAIT(H, TRAIT_FEYTOUCHED))
+			// The Hag mind learns about the fey touched
 			hag_mob.mind.i_know_person(H)
 			if(H.mind)
 				H.mind.i_know_person(hag_mob.mind)
 			found_any = TRUE
 			if(ping_feytouched) // we only want to do this on roundstart, not when the hag remembers their goons
 				to_chat(H, span_boldnotice("A familiar rhythm pulses in the roots... [hag_mob.real_name] is walking the lands this week."))
-			to_chat(hag_mob, span_boldnotice("A familiar rhythm pulses in the roots... [H.real_name], a feybound, is walking the lands this week."))
-		if(HAS_TRAIT(H, TRAIT_FEYTOUCHED))
-			// The Hag mind learns about the vessel
+			to_chat(hag_mob, span_boldnotice("A familiar rhythm pulses in the roots... [H.real_name], a feytouched, is walking the lands this week."))
+		if(HAS_TRAIT(H, TRAIT_FEYBOUND))
+			// The Hag mind learns about the vessel / pactbound
 			hag_mob.mind.i_know_person(H)
 			if(H.mind)
 				H.mind.i_know_person(hag_mob.mind)
@@ -284,8 +284,8 @@
 	var/active_victims = 0
 	for(var/v_name in boon_registry)
 		var/mob/living/victim = find_target(v_name)
-		if(victim && HAS_TRAIT(victim, TRAIT_FEYTOUCHED))
-			continue // feytouched don't count against your cap since they're already bound and can only have up to 30 pts of boons max
+		if(victim && HAS_TRAIT(victim, TRAIT_FEYBOUND))
+			continue // Feytouched still count against your cap since they can have boons and curses, but feybound don't since they're already bound and can only have up to 30 pts of boons max. (Vessels can't receive boons at all)
 		var/has_real_boon = FALSE
 		for(var/datum/hag_boon/B in boon_registry[v_name])
 			// If they have a valid hag boon that IS NOT a curse and IS NOT a scar
@@ -310,8 +310,8 @@
 			max_points = 110
 
 	var/mob/living/carbon/C = L
-	if(istype(C) && HAS_TRAIT(C, TRAIT_FEYTOUCHED))
-		max_points = C.extra_boon_budget
+	if(istype(C) && HAS_TRAIT(C, TRAIT_FEYBOUND))
+		max_points = C.extra_boon_budget // 30 pnts for pactbound (Vessels cants receive boons at all)
 
 	// Only block if we are trying to boon a NEW person and we're at the limit
 	// We check if the target currently has a real boon.
@@ -363,6 +363,14 @@
 					to_chat(parent, span_warning("[name_to_check] already possesses the knowledge this boon would grant."))
 					return FALSE
 
+	// Trait check
+	if(ispath(boon_path, /datum/hag_boon/trait))
+		var/datum/hag_boon/trait/trait_boon_path = boon_path
+		var/target_trait = initial(trait_boon_path.trait_to_apply)
+		if(HAS_TRAIT(L, target_trait))
+			to_chat(parent, span_warning("[name_to_check] already possesses the trait this boon would grant."))
+			return FALSE
+
 	// Name check
 	if(ispath(boon_path, /datum/hag_boon/name))
 		var/mob/living/carbon/human/H = L
@@ -394,7 +402,7 @@
 		return FALSE
 	if(C.mind.has_antag_datum(/datum/antagonist/assassin))
 		return FALSE
-	if(HAS_TRAIT(C, TRAIT_FEYBOUND) && !C.extra_boon_budget)
+	if(HAS_TRAIT(C, TRAIT_FEYBOUND) && !C.extra_boon_budget) // Vessel check
 		return FALSE
 	return TRUE
 
