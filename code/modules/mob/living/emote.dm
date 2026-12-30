@@ -126,7 +126,7 @@
 		return FALSE
 
 	to_chat(L, span_danger("I offer my soul to [L.patron?.name || "the void"]."))
-	L.whisper(lastmsg)
+	L.say(lastmsg)
 
 	switch(manner)
 		if("Quietly")
