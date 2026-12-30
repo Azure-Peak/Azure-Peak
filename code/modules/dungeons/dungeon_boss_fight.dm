@@ -197,6 +197,7 @@
 		var/mob/living/spawned = spawn_dungeon_mob(mob_type, spawn_point, on_side2)
 		if(are_bosses)
 			register_boss(spawned)
+		challenge?.hold_fighter(spawned)
 
 /datum/dungeon/proc/get_boss_side_turf()
 	var/list/turfs = get_group_turfs(boss_spawn)

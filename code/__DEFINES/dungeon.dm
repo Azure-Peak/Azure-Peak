@@ -60,7 +60,10 @@
 #define DUNGEON_CHALLENGE_EXTRA_ROLLS 1
 #define DUNGEON_CHALLENGE_TRIUMPH NOTORIOUS_BOUNTY_TRIUMPH
 #define DUNGEON_CHALLENGE_ROLL_LABEL "a dungeon boss"
-#define GHOST_BOSS_RULES_LINE "You may kill them. Do not remove them from the round or do unnecessary damage beyond what an NPC would do. There's no need to follow escalation rules as you likely are backed up by NPCs who will attack immediately for now, unless you are alone."
+#define DUNGEON_PARLEY_TIME NOTORIOUS_BOUNTY_PARLEY_TIME
+#define DUNGEON_PARLEY_MEET_RANGE NOTORIOUS_BOUNTY_ENGAGE_RANGE
+#define GHOST_BOSS_KILL_LINE "You may kill them. Do not remove them from the round or do unnecessary damage beyond what an NPC would do."
+#define GHOST_BOSS_RULES_LINE GHOST_BOSS_KILL_LINE + " You may choose to follow escalation rules - or not, and you may attack immediately if you wish. Though, if the party wishes to talk a bit, you are encouraged to do so."
 #define DUNGEON_BOSS_OUTLINE "dungeon_boss_outline"
 #define DUNGEON_BOSS_OUTLINE_COLOR "#ffee00"
 #define DUNGEON_LEVER_OUTLINE "dungeon_lever_outline"

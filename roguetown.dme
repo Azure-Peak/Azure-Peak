@@ -3554,6 +3554,7 @@
 #include "code\modules\sexcon\sex_organs\testicles.dm"
 #include "code\modules\sexcon\sex_organs\vagina.dm"
 #include "code\modules\spatial_grid\cell_tracking.dm"
+#include "code\modules\spells\escalate.dm"
 #include "code\modules\spells\minion_order.dm"
 #include "code\modules\spells\orison.dm"
 #include "code\modules\spells\spell.dm"

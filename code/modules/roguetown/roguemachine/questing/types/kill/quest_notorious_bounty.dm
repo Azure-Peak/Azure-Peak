@@ -807,7 +807,7 @@ GLOBAL_LIST_EMPTY(notorious_hunt_finished_at)
 	if(length(party) > 1)
 		var/list/hunters = list()
 		for(var/mob/living/hunter as anything in party)
-			var/class = hunter_class(hunter)
+			var/class = hunter.get_full_class_title()
 			hunters += class ? "[hunter.real_name] ([class])" : hunter.real_name
 		roster += "Hunters: [hunters.Join(", ")]"
 	if(length(roster))
@@ -826,16 +826,10 @@ GLOBAL_LIST_EMPTY(notorious_hunt_finished_at)
 		return "bounty hunters"
 	var/mob/living/party_leader = bearer.current_fellowship?.get_leader()
 	var/mob/living/named = party_leader || bearer
-	var/class = hunter_class(named)
+	var/class = named.get_full_class_title()
 	. = class ? "[named.real_name] ([class])" : named.real_name
 	if(party_leader)
 		. = "a fellowship led by [.]"
-
-/datum/quest/kill/notorious_bounty/proc/hunter_class(mob/living/hunter)
-	var/title = hunter.get_role_title() || hunter.job
-	if(!hunter.advjob || hunter.advjob == title)
-		return title
-	return title ? "[title], [hunter.advjob]" : hunter.advjob
 
 /datum/quest/kill/notorious_bounty/proc/offer_boss_control()
 	if(takeover_polled || complete || failed)
@@ -1023,7 +1017,7 @@ GLOBAL_LIST_EMPTY(notorious_hunt_finished_at)
 		parley_timer_id = null
 	for(var/datum/component/notorious_combatant/combatant as anything in get_combatants())
 		var/mob/living/outlaw = combatant.parent
-		qdel(locate(/datum/action/cooldown/spell/escalate) in outlaw.actions)
+		outlaw.revoke_escalate()
 
 /datum/quest/kill/notorious_bounty/proc/end_parley(mob/living/instigator)
 	if(!parley_active)
@@ -1035,7 +1029,7 @@ GLOBAL_LIST_EMPTY(notorious_hunt_finished_at)
 			continue
 		M.ai_controller?.wake_for_combat()
 		if(ground_active)
-			addtimer(CALLBACK(M, TYPE_PROC_REF(/mob, emote), "warcry", null, "lets out a battlecry!!!", FALSE, TRUE), M == instigator ? 0 : rand(1, 1 SECONDS))
+			M.shout_battlecry(instigator)
 	if(!ground_active)
 		return
 	log_game("NOTORIOUS PARLEY: [quest_type] '[boss_name]' ([region]) ended by [instigator ? key_name(instigator) : "time or the loss of its players"].")
