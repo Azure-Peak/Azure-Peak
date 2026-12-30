@@ -609,7 +609,7 @@
 /datum/npc_loadout/weapon/bandit_crossbow
 	r_hand = /obj/item/rogueweapon/huntingknife/idagger
 	backr = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/iron
-	backl = /obj/item/quiver/bolt
+	backl = /obj/item/quiver/bolt/standard
 
 /datum/npc_loadout/weapon/road_knight
 	r_hand = /obj/item/rogueweapon/sword/iron
