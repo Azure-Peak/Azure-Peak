@@ -581,7 +581,7 @@ GLOBAL_LIST_INIT(merc_hirer_categories, list(
 /obj/item/merc_contract
 	name = "mercenary contract"
 	desc = "An official looking document issued by the Mercenary's Guild for hiring mercenaries. The leadership of a fellowship may sign it to take the sellsword into their fellowship for the amount of daes written on it."
-	icon = 'icons/clothing/mercmedals.dmi'
+	icon = 'icons/roguetown/clothing/object/neck.dmi'
 	icon_state = "merctoken"
 	lefthand_file = 'icons/mob/inhands/misc/food_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/misc/food_righthand.dmi'

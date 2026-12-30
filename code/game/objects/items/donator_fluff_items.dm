@@ -4800,11 +4800,11 @@
 /obj/item/clothing/barding/chain/flybrokenwings
 	name = "decorated plate barding"
 	desc = "Alloyed plates, trimmed in gold and layered atop silk for the comfort of humenkind's second-best friend."
+	icon = 'icons/roguetown/clothing/special/donator.dmi'
+	caparison_icon = 'icons/roguetown/clothing/special/donator_caparisons.dmi'
 	icon_state = "decsaigaarmor"
 	barding_state = "decsaigaarmor"
 	female_barding_state = "decsaigaarmor-f"
-	icon = 'icons/roguetown/clothing/special/donator.dmi'
-	caparison_icon = 'icons/roguetown/clothing/special/donator_caparisons.dmi'
 
 /obj/item/rogueweapon/mace/donator_flybrokenwings_parasol
 	name = "skikuldic parasol"
@@ -5217,20 +5217,6 @@
 	icon = 'icons/roguetown/weapons/special/donator32.dmi'
 	icon_state = "guidesa_bonesickle"
 	sheathe_icon = "bonedagger"
-
-/obj/item/clothing/head/roguetown/wizhat/bighat
-	name = "Eryn’s archwyzardly hat"
-	desc = "In the oldest days, a magos’s mastery of the Arcyne was documented by the size of their hat. This one is comically large."
-	icon = 'icons/roguetown/clothing/special/donator.dmi'
-	icon_state = "bighat"
-	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes64.dmi'
-	bloody_icon = 'icons/effects/blood64.dmi'
-	detail_tag = "_detail"
-	altdetail_tag = "_detailalt"
-	dynamic_hair_suffix = "+generic"
-	color = "#660fcc"
-	detail_color = CLOTHING_GOLD
-	altdetail_color = CLOTHING_GOLD
 
 // RezaTheDwarf
 /obj/item/clothing/cloak/half/donator_rezathedwarf

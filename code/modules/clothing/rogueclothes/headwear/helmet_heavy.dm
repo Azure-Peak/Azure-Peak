@@ -749,6 +749,15 @@
 	smeltresult = /obj/item/ingot/steel
 	smelt_bar_num = 2
 
+/obj/item/clothing/head/roguetown/helmet/heavy/crusader //Legacy, but kept in to avoid potential errors. Refer to the 'sugarloaf' helmet variants for a more modern take.
+	name = "bucket helm"
+	icon_state = "crusader_helm"
+	icon = 'icons/roguetown/clothing/special/crusader.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/special/onmob/crusader.dmi'
+
+/obj/item/clothing/head/roguetown/helmet/heavy/crusader/t
+	icon_state = "crusader_helmt2"
+
 /obj/item/clothing/head/roguetown/helmet/heavy/bucket/crusader
 	name = "sugarloaf helmet"
 	desc = "A greathelmet that offers excellent protection to the head, while also ensuring total coverage to its most vulnerable spots. It \

@@ -454,7 +454,7 @@
 	desc = "A pair of suspenders which go over the shoulders. Usually used for keeping one's pants in place in an admittedly fashionable style, but this one has a couple of belts for extra storage."
 	icon_state = "suspenders"
 	item_state = "suspenders"
-	icon = 'icons/roguetown/clothing/belts.dmi'
+	icon = 'icons/roguetown/clothing/object/belts.dmi'
 	mob_overlay_icon = 'icons/roguetown/clothing/onmob/belts.dmi'
 	body_parts_covered = CHEST|GROIN
 	alternate_worn_layer = TABARD_LAYER
@@ -649,32 +649,6 @@
 	sleevetype = "shirt"
 	nodismemsleeves = TRUE
 	inhand_mod = TRUE
-
-/obj/item/clothing/cloak/banneret
-	name = "knight banneret's cape"
-	desc = "A cape with a gold embroidered heraldry of Azure."
-	sleevetype = "shirt"
-	icon_state = "capcloak"
-	detail_tag = "_detail"
-	alternate_worn_layer = CLOAK_BEHIND_LAYER
-	detail_color = "#39404d"
-
-/obj/item/clothing/cloak/banneret/Initialize(mapload)
-	. = ..()
-	if(GLOB.lordprimary)
-		lordcolor(GLOB.lordprimary, GLOB.lordsecondary)
-	GLOB.lordcolor += src
-
-/obj/item/clothing/cloak/tabard/knight/guard/lordcolor(primary,secondary)
-	detail_color = primary
-	update_icon()
-	if(ismob(loc))
-		var/mob/L = loc
-		L.update_inv_cloak()
-
-/obj/item/clothing/cloak/banneret/Destroy()
-	GLOB.lordcolor -= src
-	return ..()
 
 /obj/item/clothing/cloak/kazengun
 	name = "jinbaori"
@@ -1230,6 +1204,61 @@
 	name = "blood sash"
 	icon_state = "bksash"
 
+// Aprons.
+	// Too many cooks'll spoil the broth, you know.
+/obj/item/clothing/cloak/apron
+	name = "apron"
+	desc = "An apron used by many workshop workers."
+	color = null
+	icon_state = "apron"
+	item_state = "apron"
+	alternate_worn_layer = TABARD_LAYER
+	body_parts_covered = CHEST|GROIN
+	slot_flags = ITEM_SLOT_ARMOR|ITEM_SLOT_CLOAK|ITEM_SLOT_BELT
+	boobed = TRUE
+	allowed_race = CLOTHED_RACES_TYPES
+	flags_inv = HIDECROTCH|HIDEBOOB
+
+/obj/item/clothing/cloak/apron/blacksmith
+	name = "leather apron"
+	desc = "A leather apron used by those who temper metals and work forges."
+	color = null
+	icon_state = "leather_apron"
+	item_state = "leather_apron"
+	body_parts_covered = CHEST|GROIN
+	armor = ARMOR_CLOTHING
+	boobed = TRUE
+	salvage_result = /obj/item/natural/hide/cured
+	salvage_amount = 1
+
+/obj/item/clothing/cloak/apron/brown
+	color = CLOTHING_BROWN
+
+/obj/item/clothing/cloak/apron/waist
+	name = "apron"
+	desc = "An apron used by many workshop workers."
+	color = null
+	icon_state = "waistpron"
+	item_state = "waistpron"
+	body_parts_covered = GROIN
+	boobed = FALSE
+	flags_inv = HIDECROTCH
+
+/obj/item/clothing/cloak/apron/waist/brown
+	color = CLOTHING_BROWN
+
+/obj/item/clothing/cloak/apron/waist/bar
+	color = "#251f1d"
+
+/obj/item/clothing/cloak/apron/cook
+	name = "cook apron"
+	desc = "An apron meant to show how clean the cook is."
+	color = null
+	icon_state = "aproncook"
+	item_state = "aproncook"
+	body_parts_covered = GROIN
+	boobed = FALSE
+
 // Capes.
 	// For a true hero.
 /obj/item/clothing/cloak/cape
@@ -1317,6 +1346,60 @@
 /obj/item/clothing/cloak/cape/blkknight
 	name = "blood cape"
 	icon_state = "bkcape"
+
+/obj/item/clothing/cloak/cape/crusader
+	name = "desert cape"
+	desc = "Were we to've met in another lyfetime, do you suppose we would've been fonder friends?"
+	color = CLOTHING_ORANGE
+	icon_state = "crusader_cloak"
+	icon = 'icons/roguetown/clothing/special/crusader.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/special/onmob/crusader.dmi'
+	sleeved = 'icons/roguetown/clothing/special/onmob/crusader.dmi'
+
+/obj/item/clothing/cloak/cape/crusader/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/storage/concrete/roguetown/cloak)
+
+/obj/item/clothing/cloak/cape/crusader/attack_right(mob/user)
+	var/datum/component/storage/CP = GetComponent(/datum/component/storage)
+	if(CP)
+		CP.rmb_show(user)
+		return TRUE
+	..()
+
+/obj/item/clothing/cloak/cape/crusader/dropped(mob/living/carbon/human/user)
+	..()
+	var/datum/component/storage/STR = GetComponent(/datum/component/storage)
+	if(STR)
+		var/list/things = STR.contents()
+		for(var/obj/item/I in things)
+			STR.remove_from_storage(I, get_turf(src))
+
+/obj/item/clothing/cloak/banneret
+	name = "knight banneret's cape"
+	desc = "A cape with a gold embroidered heraldry of Azure."
+	sleevetype = "shirt"
+	icon_state = "capcloak"
+	detail_tag = "_detail"
+	alternate_worn_layer = CLOAK_BEHIND_LAYER
+	detail_color = "#39404d"
+
+/obj/item/clothing/cloak/banneret/Initialize(mapload)
+	. = ..()
+	if(GLOB.lordprimary)
+		lordcolor(GLOB.lordprimary, GLOB.lordsecondary)
+	GLOB.lordcolor += src
+
+/obj/item/clothing/cloak/tabard/knight/guard/lordcolor(primary,secondary)
+	detail_color = primary
+	update_icon()
+	if(ismob(loc))
+		var/mob/L = loc
+		L.update_inv_cloak()
+
+/obj/item/clothing/cloak/banneret/Destroy()
+	GLOB.lordcolor -= src
+	return ..()
 
 // Cloaks, Church.
 	// Praise be, in their name!
@@ -1720,6 +1803,52 @@
 /obj/item/clothing/cloak/tabard/crusader/eora
 	color = "#4D1E49"
 	detail_color = "#A95650"
+
+/obj/item/clothing/cloak/tabard/stabard/crusader
+	name = "surcoat of the golden order"
+	desc = "A regal surcoat; inlaid with golden threading, worn by those who ward Psydonia from heathens, cultists, and calamities-yet-foreseen."
+	icon_state = "crusader_surcoat"
+	custom_design = TRUE
+	mob_overlay_icon = 'icons/roguetown/clothing/onmob/tabards.dmi'
+
+/obj/item/clothing/cloak/tabard/stabard/crusader/t
+	name = "surcoat of the silver order"
+	desc = "A noble surcoat; inlaid with silver threading, worn by those who ward Psydonia from monsters, creechers, and archdevils-yet-revived."
+	icon_state = "crusader_surcoatt2"
+
+/obj/item/clothing/cloak/tabard/stabard/crusader/astrata
+	name = "surcoat of the golden order"
+	icon_state = "acrusader_surcoat"
+
+/obj/item/clothing/cloak/tabard/stabard/crusader/t/astrata
+	name = "surcoat of the silver order"
+	icon_state = "acrusader_surcoatt2"
+
+/obj/item/clothing/cloak/tabard/stabard/crusader/undivided
+	name = "surcoat of the golden order"
+	icon_state = "ucrusader_surcoat"
+
+/obj/item/clothing/cloak/tabard/stabard/crusader/t/undivided
+	name = "surcoat of the silver order"
+	icon_state = "ucrusader_surcoatt2"
+
+/obj/item/clothing/cloak/tabard/stabard/crusader/bsteel
+	name = "surcoat of the blacksteel order"
+	desc = "A venerated surcoat; inlaid with blacksteeled threading, worn by the few who've taken the mantle of clashing against the avantyne-clad \
+	lieutenants of Psydonia's undying legions."
+	icon_state = "crusader_surcoatb3"
+
+/obj/item/clothing/cloak/tabard/stabard/crusader/legacy
+	name = "valorian surcoat of the golden order"
+	desc = "A regal surcoat; inlaid with golden threading, worn by those who ward Psydonia from heathens, cultists, and calamities-yet-foreseen. Older in stitchwork, \
+	surcoats like these are seldom seen beyond the nostalgic and departed."
+	icon_state = "legacy_crusader_surcoat"
+
+/obj/item/clothing/cloak/tabard/stabard/crusader/t/legacy
+	name = "valorian surcoat of the silver order"
+	desc = "A regal surcoat; inlaid with silver threading, worn by those who ward Psydonia from monsters, creechers, and archdevils-yet-revived. Older in stitchwork, \
+	surcoats like these are seldom seen beyond the nostalgic and departed."
+	icon_state = "legacy_crusader_surcoatt2"
 
 // Cloaks, Psydonic.
 	// Shrouded in sin..

@@ -2,7 +2,7 @@
 /obj/item/storage/belt/rogue
 	name = ""
 	desc = ""
-	icon = 'icons/roguetown/clothing/belts.dmi'
+	icon = 'icons/roguetown/clothing/object/belts.dmi'
 	mob_overlay_icon = 'icons/roguetown/clothing/onmob/belts.dmi'
 	icon_state = ""
 	item_state = ""
@@ -550,7 +550,7 @@
 	name = "head hook"
 	desc = "A horrible contraption permitting the wearer to wear as many as \
 	six heads from their belt. How else will you prove the deed?"
-	icon = 'icons/roguetown/clothing/belts.dmi'
+	icon = 'icons/roguetown/clothing/object/belts.dmi'
 	//mob_overlay_icon = 'icons/roguetown/clothing/onmob/belts.dmi' //N/A uncomment when a mob_overlay icon is made and added
 	icon_state = "ironheadhook"
 	item_state = "ironheadhook"
@@ -568,7 +568,7 @@
 	name = "bronze head hook"
 	desc = "A remarkable device which can hold as many as twelve heads upon it at once! \
 	A prize commodity of bounty-hunters who work at industrial scales."
-	icon = 'icons/roguetown/clothing/belts.dmi'
+	icon = 'icons/roguetown/clothing/object/belts.dmi'
 	//mob_overlay_icon = 'icons/roguetown/clothing/onmob/belts.dmi'
 	icon_state = "bronzeheadhook"
 	item_state = "bronzeheadhook"

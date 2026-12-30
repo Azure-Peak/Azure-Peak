@@ -1,11 +1,11 @@
 /obj/item/storage/roguebasket
 	name = "basket"
 	desc = "A woven basket of sticks and fiber, good for carrying your apples."
-	icon = 'icons/roguetown/items/Basket.dmi'
+	icon = 'icons/roguetown/items/basket.dmi'
 	icon_state = "Picnic basket"
 	item_state = "Picnic basket"
-	lefthand_file = 'icons/roguetown/items/Basket.dmi'
-	righthand_file = 'icons/roguetown/items/Basket.dmi'
+	lefthand_file = 'icons/roguetown/items/basket.dmi'
+	righthand_file = 'icons/roguetown/items/basket.dmi'
 	experimental_inhand = FALSE
 	w_class = WEIGHT_CLASS_BULKY
 	dropshrink = 0.8

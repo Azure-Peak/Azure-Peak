@@ -501,9 +501,6 @@
 	icon_state = "docpants"
 	salvage_result = /obj/item/natural/silk
 	item_state = "docpants"
-	icon = 'icons/roguetown/clothing/special/courtphys.dmi'
-	sleeved = 'icons/roguetown/clothing/onmob/helpers/sleeves_courtphys.dmi'
-	mob_overlay_icon = 'icons/roguetown/clothing/special/onmob/courtphys.dmi'
 
 // Pants, Skirts.
 	// Also known as 'kilts'. They're very masculine, mind you!
