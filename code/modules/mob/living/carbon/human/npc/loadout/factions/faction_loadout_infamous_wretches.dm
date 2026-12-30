@@ -223,6 +223,7 @@
 /datum/npc_archetype/infamous/wretch/poacher
 	name = "Poacher"
 	job = "Poacher"
+	patron = NPC_MARTIAL_PATRONS
 	body = /datum/npc_body/northern_commoner/outlaw/ranger
 	stat_modifiers = list("perception" = 3, "speed" = 2, "willpower" = 2, "constitution" = 1)
 	player_statpack = /datum/statpack/mental/aware

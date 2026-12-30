@@ -664,6 +664,42 @@
 		/obj/item/rogueweapon/mace/steel/holyseemace/artifact = 1,
 	)
 
+/datum/dungeon_faction/poachers
+	name = "Azurian poachers"
+	faction_id = QUEST_FACTION_POACHER
+	boss_types = list(
+		/mob/living/carbon/human/species/human/northern/wretch_poacher = 1,
+	)
+	extra_boss_types = list(
+		/mob/living/carbon/human/species/human/northern/wretch_poacher/rogue = 1,
+	)
+	boss_guard_types = list(
+		/mob/living/simple_animal/hostile/retaliate/rogue/wolf = 3,
+		/mob/living/carbon/human/species/human/northern/azurian_poacher = 1,
+		/mob/living/carbon/human/species/human/northern/azurian_poacher/bowman = 1,
+	)
+	mook_types = list(
+		/mob/living/simple_animal/hostile/retaliate/rogue/wolf = 3,
+		/mob/living/simple_animal/hostile/retaliate/rogue/bobcat = 2,
+		/mob/living/simple_animal/hostile/retaliate/rogue/badger = 1,
+	)
+	guard_types = list(
+		/mob/living/carbon/human/species/human/northern/azurian_poacher = 2,
+		/mob/living/carbon/human/species/human/northern/azurian_poacher/bowman = 2,
+		/mob/living/simple_animal/hostile/retaliate/rogue/wolf = 3,
+		/mob/living/simple_animal/hostile/retaliate/rogue/bobcat = 2,
+	)
+	elite_types = list(
+		/mob/living/simple_animal/hostile/retaliate/rogue/direbear = 1,
+		/mob/living/simple_animal/hostile/retaliate/rogue/wolf/dire = 1,
+	)
+	completion_pool = list(
+		/obj/item/gun/ballistic/revolver/grenadelauncher/bow/longbow/artifact = 1,
+		/obj/item/quiver/mechanized/bow/artifact/plenty = 1,
+		/obj/item/clothing/suit/roguetown/armor/leather/heavy/coat/artifact = 1,
+		/obj/item/clothing/cloak/wickercloak/artifact = 1,
+	)
+
 /datum/dungeon_faction/highwaymen
 	name = "highwaymen"
 	faction_id = QUEST_FACTION_HIGHWAYMAN

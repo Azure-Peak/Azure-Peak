@@ -19,7 +19,7 @@
 		/datum/dungeon_faction/bandit_camp/mount_reavers = 40,
 		/datum/dungeon_faction/deserters = 15,
 		/datum/dungeon_faction/orc_stronghold/gronn = 10,
-		/datum/dungeon_faction/rogue_mages = 15,
+		/datum/dungeon_faction/poachers = 15,
 		/datum/dungeon_faction/rogue_azurcaephans = 10,
 		/datum/dungeon_faction/rogue_aavnic = 10,
 	)

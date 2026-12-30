@@ -24,7 +24,7 @@
 		/datum/dungeon_faction/skeleton_fort/bog_deadites = 20,
 		/datum/dungeon_faction/highwaymen = 15,
 		/datum/dungeon_faction/rogue_azurcaephans = 10,
-		/datum/dungeon_faction/orc_stronghold/orcs = 15,
+		/datum/dungeon_faction/poachers = 15,
 	)
 
 /datum/dungeon_faction/bog_man_fort/bogmen
