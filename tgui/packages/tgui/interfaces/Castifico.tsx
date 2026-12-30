@@ -30,7 +30,7 @@ export const Castifico = () => {
   const canActivate = !!data.can_activate;
 
   return (
-    <Window title="CASTIFICO" width={530} height={530} theme="parchment">
+    <Window title="CASTIFICO" width={530} height={460} theme="parchment">
       <Window.Content fitted>
         <div
           style={{
@@ -188,24 +188,6 @@ export const Castifico = () => {
               leaders, and used to unlock these cursed collars once the
               condemned has repented.
             </p>
-          </section>
-
-          <section
-            style={{
-              paddingTop: '10px',
-              borderTop: `1px solid ${THEME_COLORS.border}`,
-              color: THEME_COLORS.label,
-              fontSize: '12px',
-              fontStyle: 'italic',
-              lineHeight: 1.4,
-              textAlign: 'center',
-            }}
-          >
-            You are encouraged to devise creative means by which your prisoner
-            might atone for their crimes against {factionName} and earn their
-            freedom - or alternatively, simply release them, leaving them to
-            wander the realm bearing the cursed collar around their neck as a
-            lasting mark of shame.
           </section>
 
           <div

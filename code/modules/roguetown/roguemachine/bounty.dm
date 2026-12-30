@@ -770,6 +770,8 @@
 		playsound(src, 'sound/combat/vite.ogg', 100, FALSE, -1)
 	unbuckle_all_mobs()
 	processing = FALSE
+	if(correct_head && A && !QDELETED(A))
+		to_chat(A, span_danger("Even the wicked may yet find redemption. You are encouraged to find some means by which your prisoner might atone for their crimes against [get_bounty_faction_name()] and earn their freedom - or otherwise, simply release them, leaving them to wander the realm bearing the cursed collar as a lasting mark of shame."))
 
 /obj/structure/chair/arrestchair/proc/giveup(mob/living/carbon/human/M)
 	if(alert(M, "Submit to the collar, or resist and die? You have 10 seconds to decide.", "CHOICE OF LYFE", "Submit", "Perish") == "Perish")
