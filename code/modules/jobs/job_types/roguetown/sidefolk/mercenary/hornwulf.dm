@@ -19,12 +19,11 @@
 
 	traits_applied = list(TRAIT_BLOOD_RESISTANCE, TRAIT_IGNOREDAMAGESLOWDOWN, TRAIT_NOPAINSTUN, TRAIT_RAGE, TRAIT_HONORBOUND, TRAIT_SHIRTLESS) //TRAIT_SHIRTLESS blocks equip in armor, shirt, and head slots.
 	subclass_stats = list(
-		STATKEY_STR = 3,
+		STATKEY_STR = 2,
 		STATKEY_CON = 5,
 		STATKEY_WIL = 2,
-		STATKEY_INT = -3, // Brain dented in an accident involving 2 squirrels and a drunk zizite.
-		STATKEY_PER = -1
-	)
+		STATKEY_INT = -2,
+	) // A stronger mirror of the barbarian statline
 
 	subclass_skills = list(
 		/datum/skill/combat/axes = SKILL_LEVEL_EXPERT,
