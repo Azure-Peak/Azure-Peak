@@ -21,7 +21,7 @@
 /datum/dungeon_faction/gundu_zirak/baroness
 	name = "the Baroness"
 	boss_types = list(
-		/mob/living/simple_animal/hostile/boss/baroness = 1,
+		/mob/living/carbon/human/species/dwarf/mountain/baroness = 1,
 	)
 	extra_boss_types = list(
 		/mob/living/carbon/human/species/dwarfskeleton/ambush/knight = 1,

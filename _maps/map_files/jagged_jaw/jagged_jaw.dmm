@@ -72048,7 +72048,7 @@
 /turf/open/floor/rogue/rooftop/green/west,
 /area/rogue/outdoors/town/roofs/grim)
 "iHG" = (
-/mob/living/simple_animal/hostile/boss/baroness,
+/mob/living/carbon/human/species/dwarf/mountain/baroness,
 /turf/open/floor/rogue/wood/herringbone,
 /area/rogue/outdoors/mountains/decap/gunduzirak/bossarena)
 "iHH" = (

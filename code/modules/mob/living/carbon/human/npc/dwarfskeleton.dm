@@ -68,6 +68,8 @@
 	MAP_LABEL("DWFSKEL - KNIGHT")
 	npc_archetype = /datum/npc_archetype/dwarfskeleton/knight
 
+/mob/living/carbon/human/species/dwarfskeleton/ambush/knight/summoned
+
 /mob/living/carbon/human/species/dwarfskeleton/smith
 	MAP_LABEL("DWFSKEL - SMITH")
 	npc_archetype = /datum/npc_archetype/dwarfskeleton/smith
