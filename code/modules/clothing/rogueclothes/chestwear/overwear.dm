@@ -328,9 +328,9 @@
 	break_sound = 'sound/foley/cloth_rip.ogg'
 	drop_sound = 'sound/foley/dropsound/cloth_drop.ogg'
 	sewrepair = TRUE
-	icon = 'icons/roguetown/clothing/object/overwear.dmi'
-	mob_overlay_icon = 'icons/roguetown/clothing/onmob/overwear.dmi'
-	sleeved = 'icons/roguetown/clothing/onmob/sleeves/sleeves_overwear.dmi'
+	icon = 'icons/roguetown/clothing/object/dresses.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/onmob/dresses.dmi'
+	sleeved = 'icons/roguetown/clothing/onmob/sleeves/sleeves_dresses.dmi'
 	sleevetype = "shirt"
 	max_integrity = ARMOR_INT_CHEST_CIVILIAN
 	armor_class = ARMOR_CLASS_LIGHT

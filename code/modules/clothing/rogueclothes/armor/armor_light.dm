@@ -97,6 +97,9 @@
 	desc = "A slim-fitting sherwani, a Ranesheni-styled coat meant to endure in the desert's climate. This one isn't padded, meant for a noble to wear."
 	icon_state = "sherwani"
 	color = "#eec39a"
+	icon = 'icons/roguetown/clothing/object/dresses.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/onmob/dresses.dmi'
+	sleeved = 'icons/roguetown/clothing/onmob/sleeves/sleeves_dresses.dmi'
 
 /obj/item/clothing/suit/roguetown/armor/gambeson/light
 	name = "light gambeson"
@@ -287,6 +290,9 @@
 	item_state = "desertrobe"
 	desc = "A thick robe intervowen with spell-laced fabrics. Thick and protective while remaining light and breezy; the perfect gear for protecting one from the threats of the sun, the desert and the daemons, yet still allowing one to cast spells aptly."
 	color = null
+	icon = 'icons/roguetown/clothing/object/dresses.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/onmob/dresses.dmi'
+	sleeved = 'icons/roguetown/clothing/onmob/sleeves/sleeves_dresses.dmi'
 	naledicolor = TRUE
 	shiftable = FALSE
 
@@ -302,6 +308,9 @@
 	icon_state = "monkleather"
 	item_state = "monkleather"
 	desc = "Tight boiled leathers that stretch and fit to one's frame perfectly."
+	icon = 'icons/roguetown/clothing/object/dresses.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/onmob/dresses.dmi'
+	sleeved = 'icons/roguetown/clothing/onmob/sleeves/sleeves_dresses.dmi'
 	shiftable = FALSE
 
 /obj/item/clothing/suit/roguetown/armor/gambeson/heavy/pontifex/loadout
@@ -331,6 +340,9 @@
 	desc = "A robe-like gambeson of moth-eaten cloth and cheap purple dye. No self-respecting elf would be seen wearing this."
 	allowed_race = NON_DWARVEN_RACE_TYPES
 	icon_state = "shadowrobe"
+	icon = 'icons/roguetown/clothing/object/dresses.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/onmob/dresses.dmi'
+	sleeved = 'icons/roguetown/clothing/onmob/sleeves/sleeves_dresses.dmi'
 	color = null
 	armor = ARMOR_PADDED
 	max_integrity = ARMOR_INT_CHEST_LIGHT_MEDIUM + ARMOR_INT_LIGHT_BETWEENTIER_MODIFIER //225
@@ -682,9 +694,9 @@
 	armor_class = ARMOR_CLASS_LIGHT
 	resistance_flags = FIRE_PROOF
 	body_parts_covered = CHEST | GROIN | ARMS
-	icon = 'icons/roguetown/clothing/object/shirts.dmi'
-	mob_overlay_icon = 'icons/roguetown/clothing/onmob/shirts.dmi'
-	sleeved = 'icons/roguetown/clothing/onmob/sleeves/sleeves_shirts.dmi'
+	icon = 'icons/roguetown/clothing/object/armor.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/onmob/armor.dmi'
+	sleeved = 'icons/roguetown/clothing/onmob/sleeves/sleeves_armor.dmi'
 	smeltresult = /obj/item/ingot/component/baotha
 	no_loot_taint = TRUE //heretic stuff, in case it somehow ends up on a skele/NPC or w/e
 

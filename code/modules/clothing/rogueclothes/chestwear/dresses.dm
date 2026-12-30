@@ -460,6 +460,9 @@
 	desc = "A dress woven of only the finest, softest silks. Golden thread is inlaid with a deep royal crimson, expressing the owner's exquisite wealth."
 	icon_state = "stewarddress"
 	item_state = "stewarddress"
+	icon = 'icons/roguetown/clothing/object/shirts.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/onmob/shirts.dmi'
+	sleeved = 'icons/roguetown/clothing/onmob/sleeves/sleeves_shirts.dmi'
 
 /obj/item/clothing/suit/roguetown/shirt/dress/silkdress/weddingdress
 	name = "wedding silk dress"
