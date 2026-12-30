@@ -127,11 +127,11 @@
 		target.apply_status_effect(/datum/status_effect/black_rot, amount)
 
 /datum/component/ichor_stained/proc/update_visuals(mob/living/attacker)
-	parent_weapon.icon_state = "[initial(parent_weapon.icon_state)]_p"
+	parent_weapon.icon_state = "[parent_weapon.get_base_icon_state()]_p"
 	attacker.update_inv_hands()
 
 /datum/component/ichor_stained/proc/remove_visuals(mob/living/user)
-	parent_weapon.icon_state = initial(parent_weapon.icon_state)
+	parent_weapon.icon_state = parent_weapon.get_base_icon_state()
 	user.update_inv_hands()
 
 /obj/projectile/bullet/rot_bolt
