@@ -118,8 +118,14 @@
 	playsound(src.loc, pick('sound/items/sharpen_long1.ogg','sound/items/sharpen_long2.ogg'), 100, TRUE)
 	user.changeNext_move(CLICK_CD_MELEE)
 	user.visible_message(span_notice("[user] sharpens [src]!"))
-	degrade_bintegrity(0.5)
-	add_bintegrity((ST.sharpening_factor * factor), user)
+	if(ST.restores_max_sharpness)
+		if(factor < 1)
+			max_blade_int = initial(max_blade_int)
+		else
+			restore_bintegrity()
+	else
+		degrade_bintegrity(0.5)
+		add_bintegrity((ST.sharpening_factor * factor), user)
 
 	if(prob(ST.spark_chance))
 		var/datum/effect_system/spark_spread/S = new()

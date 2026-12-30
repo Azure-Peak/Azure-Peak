@@ -84,6 +84,7 @@ SUBSYSTEM_DEF(mapping)
 	process_teleport_locs()			//Sets up the wizard teleport locations
 	preloadTemplates()
 	generate_z_level_linkages()
+	SSdungeons.load_layouts()
 	return ..()
 
 /datum/controller/subsystem/mapping/proc/generate_z_level_linkages()

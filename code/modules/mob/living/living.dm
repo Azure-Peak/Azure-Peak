@@ -2932,8 +2932,8 @@ GLOBAL_LIST_INIT(sight_trait_signals, build_sight_trait_signals())
 	return TRUE
 
 /// Marks a freshly-spawned mob as belonging to a contract/quest: strips its head bounty so it
-/// can't be farmed at a HEADEATER, and arranges for the corpse to dust shortly after death.
-/mob/living/proc/mark_contract_spawned(dust_corpse = TRUE)
+/// can't be farmed at a HEADEATER unless head_bounty is set, and arranges for the corpse to dust shortly after death.
+/mob/living/proc/mark_contract_spawned(dust_corpse = TRUE, head_bounty = FALSE)
 	ADD_TRAIT(src, TRAIT_CONTRACT_SPAWNED, CONTRACT_SPAWN_TRAIT)
 	ADD_TRAIT(src, TRAIT_ZOMBIE_IMMUNE, CONTRACT_SPAWN_TRAIT)
 	ADD_TRAIT(src, TRAIT_UNLYCKERABLE, CONTRACT_SPAWN_TRAIT)
@@ -2941,8 +2941,10 @@ GLOBAL_LIST_INIT(sight_trait_signals, build_sight_trait_signals())
 	ADD_TRAIT(src, TRAIT_UNCONVERTIBLE, CONTRACT_SPAWN_TRAIT)
 	AddComponent(/datum/component/contract_spawn, dust_corpse)
 
-/mob/living/carbon/mark_contract_spawned(dust_corpse = TRUE)
+/mob/living/carbon/mark_contract_spawned(dust_corpse = TRUE, head_bounty = FALSE)
 	. = ..()
+	if(head_bounty)
+		return
 	var/obj/item/bodypart/head/head = get_bodypart(BODY_ZONE_HEAD)
 	if(istype(head))
 		head.no_head_bounty = TRUE
@@ -2950,3 +2952,21 @@ GLOBAL_LIST_INIT(sight_trait_signals, build_sight_trait_signals())
 ///the humanmob version of this proc accounts for hag names. in general, use real_name directly when you want to use it INTERNALLY. use get_unmasked_name if you want to display someone's "real name" to players
 /mob/living/proc/get_unmasked_name()
 	return real_name
+
+/mob/living/proc/accept_ghost_player(mob/dead/chosen)
+	if(istype(chosen, /mob/dead/new_player))
+		var/mob/dead/new_player/lobby = chosen
+		lobby.close_spawn_windows()
+	pulledby?.stop_pulling()
+	set_cmode(FALSE)
+	key = chosen.key
+	stop_sound_channel(CHANNEL_LOBBYMUSIC)
+	set_cmode(TRUE)
+	ambushable = FALSE
+	REMOVE_TRAIT(src, TRAIT_NPC_EXAMINE, list(TRAIT_GENERIC, INNATE_TRAIT))
+
+/mob/living/proc/release_ghost_player()
+	if(!key)
+		return
+	ghostize(FALSE)
+	ADD_TRAIT(src, TRAIT_NPC_EXAMINE, TRAIT_GENERIC)

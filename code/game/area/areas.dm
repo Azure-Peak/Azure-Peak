@@ -111,6 +111,7 @@
 	var/converted_type
 
 	var/threat_region = "" // Key used to look up threat region this area belongs to
+	var/datum/dungeon/dungeon
 	/// Message used for deathsight. Try to be deliberately obtuse but not too obtuse.
 	var/deathsight_message
 	/// Custom description displayed when tracking targets with Gnoll Sniff

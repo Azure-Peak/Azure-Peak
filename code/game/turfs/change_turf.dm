@@ -80,6 +80,12 @@ GLOBAL_LIST_INIT(blacklisted_automated_baseturfs, typecacheof(list(
 
 		return new path(src)
 
+	if(ispath(path, /turf/closed) != isclosedturf(src) || ispath(path, /turf/open/transparent/openspace) || isopenspace(src))
+		if(turf_flags & TURF_UNBREAKABLE)
+			return src
+		var/area/turf_area = loc
+		turf_area.dungeon?.record_turf_change(src)
+
 	var/isopenspa = FALSE
 	if(istype(src, /turf/open/transparent/openspace))
 		isopenspa = TRUE
@@ -92,6 +98,7 @@ GLOBAL_LIST_INIT(blacklisted_automated_baseturfs, typecacheof(list(
 	var/old_lighting_object = lighting_object
 	var/old_outdoor_effect = outdoor_effect
 	var/old_corners = corners
+	var/old_unbreakable = turf_flags & TURF_UNBREAKABLE
 
 	var/old_exl = explosion_level
 	var/old_exi = explosion_id
@@ -111,6 +118,7 @@ GLOBAL_LIST_INIT(blacklisted_automated_baseturfs, typecacheof(list(
 	var/list/old_comp_lookup = comp_lookup?.Copy()
 	var/list/old_signal_procs = signal_procs?.Copy()
 	var/turf/W = new path(src)
+	W.turf_flags |= old_unbreakable
 
 	// WARNING WARNING
 	// Turfs DO NOT lose their signals when they get replaced, REMEMBER THIS

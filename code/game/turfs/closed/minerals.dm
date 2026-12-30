@@ -99,6 +99,8 @@
 		return
 	lastminer = user
 	..()
+	if(turf_flags & TURF_UNBREAKABLE)
+		return
 	if(istype(I, /obj/item/rogueweapon/pick)||istype(I, /obj/item/rogueweapon/contraption/pick/drill))
 		if(!isliving(user))
 			return
@@ -147,6 +149,12 @@
 							break
 				else
 					break
+
+/turf/closed/mineral/attacked_by(obj/item/I, mob/living/user, multiplier)
+	var/obj/item/rogueweapon/pick/pick = I
+	if(istype(pick) && !mineralType)
+		multiplier = (multiplier || 1) * pick.plain_rock_multiplier
+	return ..(I, user, multiplier)
 
 /turf/closed/mineral/attack_right(mob/user)
 	var/obj/item = user.get_active_held_item()

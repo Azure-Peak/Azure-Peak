@@ -230,6 +230,7 @@
 	name = "Wounded Minotaur"
 	icon_state = "wminotaur"
 	icon_living = "wminotaur"
+	threat_point = THREAT_DANGEROUS_PLUS
 	health = MINOTAUR_WOUNDED_HEALTH
 	maxHealth = MINOTAUR_WOUNDED_HEALTH
 
@@ -237,6 +238,7 @@
 	name = "Wounded Minotaur"
 	icon_state = "wminotaur_axe"
 	icon_living = "wminotaur_axe"
+	threat_point = THREAT_DANGEROUS_PLUS
 	health = MINOTAUR_WOUNDED_HEALTH
 	maxHealth = MINOTAUR_WOUNDED_HEALTH
 
@@ -247,3 +249,30 @@
 	icon_living = "chainedminotaur"
 	icon_dead = "chainedminotaur_dead"
 	faction = list(FACTION_ORCS, FACTION_CAVES)
+
+/mob/living/simple_animal/hostile/retaliate/rogue/minotaur/axe/boss
+	name = "Enraged Minotaur"
+	icon_state = "wowminotaur_axe"
+	icon_living = "wowminotaur_axe"
+	threat_point = THREAT_LEGENDARY
+	health = MINOTAUR_BOSS_HEALTH
+	maxHealth = MINOTAUR_BOSS_HEALTH
+	var/enraged = FALSE
+
+/mob/living/simple_animal/hostile/retaliate/rogue/minotaur/axe/boss/Initialize(mapload)
+	. = ..()
+	resize = MINOTAUR_BOSS_SCALE
+	update_transform()
+	var/datum/action/cooldown/spell/telegraphed_strike/mob_ability/minotaur_sweep/slam/slam = new(src)
+	slam.Grant(src)
+	RegisterSignal(src, COMSIG_LIVING_HEALTH_UPDATE, PROC_REF(check_rage))
+
+/mob/living/simple_animal/hostile/retaliate/rogue/minotaur/axe/boss/proc/check_rage(datum/source)
+	SIGNAL_HANDLER
+	if(enraged || stat == DEAD || health > maxHealth * MINOTAUR_BOSS_RAGE_HEALTH)
+		return
+	enraged = TRUE
+	add_atom_colour("#ff9090", TEMPORARY_COLOUR_PRIORITY)
+	for(var/datum/action/cooldown/spell/telegraphed_strike/mob_ability/ability in actions)
+		ability.cooldown_time *= MINOTAUR_BOSS_RAGE_COOLDOWN_MULT
+	INVOKE_ASYNC(src, PROC_REF(emote), "aggro")

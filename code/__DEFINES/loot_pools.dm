@@ -8,42 +8,24 @@
 // Total mammon value of loot that can spawn per area. Spawners compete for budget.
 // When budget runs out, remaining spawners get junk instead of real loot.
 #define LOOT_BUDGET_CAVE_DEFAULT		600
-#define LOOT_BUDGET_GETHSMANE			500
-#define LOOT_BUDGET_GETHSMANE_INNER		1100
-#define LOOT_BUDGET_FISHMAN_DUNGEON		550
 #define LOOT_BUDGET_HIS_VAULT			4500
 #define LOOT_BUDGET_FORSAKEN_CATHEDRAL	300
-#define LOOT_BUDGET_TEMPLE_SHATTERED	550
-#define LOOT_BUDGET_ORC_DUNGEON			1550
-#define LOOT_BUDGET_DRAGON_DEN			750
-#define LOOT_BUDGET_GOBLIN_FORT			650
-#define LOOT_BUDGET_NECRAN_LABYRINTH	2550
 #define LOOT_BUDGET_LICH_ARENA			1450
 #define LOOT_BUDGET_UNDEAD_MANOR		550
-#define LOOT_BUDGET_DUKE_COURT			650
 #define LOOT_BUDGET_GOBLIN_DUNGEON		300
 #define LOOT_BUDGET_SKELETON_CRYPT		450
 #define LOOT_BUDGET_SEWERS				450
 #define LOOT_BUDGET_UNDERCOAST			550
 #define LOOT_BUDGET_TERRORBOG_SOUTH		650
-#define LOOT_BUDGET_MINOTAUR_FORT		1100
-#define LOOT_BUDGET_GUNDU_ZIRAK			750
 #define LOOT_BUDGET_UNDERDARK			650
-#define LOOT_BUDGET_MELTED_UNDERCITY	1100
+#define LOOT_BUDGET_MELTED_UNDERCITY	650
 #define LOOT_BUDGET_DECAP_SHELTERS		450
 #define LOOT_BUDGET_MOUNT_DECAP			450
 #define LOOT_BUDGET_HOT_SPRINGS			300
 #define LOOT_BUDGET_UNDERGROVE			750
 #define LOOT_BUDGET_AZURE_COAST			300
-#define LOOT_BUDGET_BANDIT_CAMP			450
-#define LOOT_BUDGET_MINOTAUR_CAVE		300
 #define LOOT_BUDGET_TARICHEA			300
-#define LOOT_BUDGET_TARICHEA_MANOR		950
 #define LOOT_BUDGET_ARAIGNEE			450
-#define LOOT_BUDGET_BOGMANFORT			1450
-#define LOOT_BUDGET_SKELETONFORT		1000
-#define LOOT_BUDGET_MENAGERIE			1450
-#define LOOT_BUDGET_MENAGERIE_DEEP		2550
 
 //PILGRIM
 #define LOOT_BUDGET_GRIMBOG_SOUTH		400
@@ -87,6 +69,7 @@
 #define LOOT_VALUE_DUNGEON_FOOD			3
 #define LOOT_VALUE_DUNGEON_SPELLS		50
 #define LOOT_VALUE_SEWERS				5
+#define LOOT_VALUE_DUNGEON_CURIO		95
 
 // Equipment spawners - armor (focused pools, higher expected value)
 #define LOOT_VALUE_LIGHT_ARMOR			22
@@ -114,7 +97,7 @@
 #define LOOT_VALUE_CHEAP_CANDLE			1	// actual avg 0 (no sellprices)
 #define LOOT_VALUE_VALUABLE_CANDLE		40	// actual avg 40 (gold/silver candlesticks)
 #define LOOT_VALUE_CHEAP_TABLEWARE		1	// actual avg 0 (no sellprices)
-#define LOOT_VALUE_VALUABLE_TABLEWARE	25	// actual avg 0 but gold/silver tableware has gameplay value
+#define LOOT_VALUE_VALUABLE_TABLEWARE	50	// actual avg ~50 (gold bowl 90, silver cup 40)
 #define LOOT_VALUE_CHEAP_JEWELRY		15	// actual avg ~13 (psicrosses + rings)
 #define LOOT_VALUE_VALUABLE_JEWELRY		140	// actual avg ~140 (gem rings 155-270, amulets 100-222)
 
@@ -126,6 +109,10 @@
 // Gem and special loot spawners
 #define LOOT_VALUE_RANDOM_GEM			56	// actual weighted avg ~56 from gem sellprices
 #define LOOT_VALUE_SPIDER_CAVE_LOOT		80	// steel/plate armor and weapons
+#define LOOT_VALUE_BLACKSTEEL_INGOT		100
+#define LOOT_VALUE_DRAGON_HOARD			100
+#define LOOT_VALUE_CRYPT_TREASURE		240
+#define LOOT_VALUE_CRYPT_RELIC			85
 
 // Potion spawners
 #define LOOT_VALUE_POTION_VITALS		20
@@ -139,4 +126,5 @@
 #define LOOT_VALUE_COMPONENTS_TIER2	20
 #define LOOT_VALUE_COMPONENTS_TIER3	60
 #define LOOT_VALUE_COMPONENTS_TIER4	120
+#define LOOT_VALUE_IMPLEMENT_STAFF	40
 

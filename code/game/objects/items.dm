@@ -294,6 +294,9 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 
 	/// A lazylist to store inhands data.
 	var/list/onprop
+	var/list/adopted_onmob_props
+	var/look_name_text
+	var/look_desc_text
 	var/d_type = "blunt"
 	var/force_reupdate_inhand = TRUE
 	/// Sanity for smelteries to avoid runtimes, if this is a bar smelted through ore for exp gain
@@ -1832,7 +1835,7 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 		damage_overlay = null
 	if (!obj_broken)
 		return
-	var/icon/damaged_icon = icon(initial(icon), icon_state, , TRUE)
+	var/icon/damaged_icon = icon(icon, icon_state, , TRUE)
 	damaged_icon.Blend("#fff", ICON_ADD)
 	damaged_icon.Blend(icon(dam_icon, dam_icon_state), ICON_MULTIPLY)
 	var/mutable_appearance/damage = new(damaged_icon)

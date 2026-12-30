@@ -28,6 +28,7 @@ Reel teleports the attached atom to the grabbed turf.
 	var/max_range_z = 3
 	var/max_range_noz = 6
 	var/leash_range = 7
+	var/work_time_mult = 1
 	var/list/obj_to_destroy = list()
 	grid_height = 32
 	grid_width = 64
@@ -113,7 +114,7 @@ Reel teleports the attached atom to the grabbed turf.
 			user.visible_message(span_info("[user] begins cranking the [src]..."))
 			isloading = TRUE
 			playsound(user, 'sound/misc/grapple_crank.ogg', 100, FALSE, 3)
-			if(move_after(user, (70 - stat), FALSE, user))
+			if(move_after(user, (70 - stat) * work_time_mult, FALSE, user))
 				playsound(src, 'sound/foley/trap_arm.ogg', 100, FALSE , 5)
 				to_chat(user, span_info("It's loaded!"))
 				isloading = FALSE
@@ -126,7 +127,7 @@ Reel teleports the attached atom to the grabbed turf.
 		if(attached && in_use)
 			if(get_dist(attached, grappled_turf) <= (user.z != grappled_turf.z ? max_range_z : max_range_noz))
 				user.visible_message("[user] reels in the [src]!")
-				if(do_after(user, 10))
+				if(do_after(user, 10 * work_time_mult))
 					reel()
 			else
 				to_chat(user, span_info("[attached] is too far!"))
@@ -295,7 +296,7 @@ Reel teleports the attached atom to the grabbed turf.
 					safe_to_teleport = FALSE
 			if(safe_to_teleport)
 				to_chat(user, span_info("I begin to attach the hook..."))
-				if(do_after(user, 30))
+				if(do_after(user, 30 * work_time_mult))
 					if(target != user)
 						user.visible_message(span_warning("[user] attaches the hook to [target]."))
 					if(target == user)
@@ -309,7 +310,7 @@ Reel teleports the attached atom to the grabbed turf.
 		if(attached && in_use)
 			if(get_dist(attached, grappled_turf) <= (user.z != grappled_turf.z ? max_range_z : max_range_noz))
 				user.visible_message("[user] reels in \the [src]!")
-				if(do_after(user, 10))
+				if(do_after(user, 10 * work_time_mult))
 					reel()
 			else
 				to_chat(user, span_info("[target] is too far!"))

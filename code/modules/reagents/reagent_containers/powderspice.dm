@@ -12,6 +12,8 @@
 
 /obj/item/reagent_containers/powder/spice
 	name = "spice"
+	sellprice = 5
+	illegal_drug = TRUE
 	desc = "A ubiquitous narcotic, usually taken in a powdered form."
 	icon = 'icons/roguetown/items/produce.dmi'
 	icon_state = "spice"
@@ -364,6 +366,8 @@
 
 /obj/item/reagent_containers/powder/starsugar
 	name = "starsugar"
+	sellprice = 15
+	illegal_drug = TRUE
 	desc = "A powerful stimulant. Brings you closer to feeling as She does. Taboo and illegal in many places."
 	icon = 'icons/roguetown/items/produce.dmi'
 	icon_state = "starsugar"
@@ -442,6 +446,7 @@
 
 /obj/item/reagent_containers/food/snacks/skysugarbase
 	name = "panacea of skysugar"
+	illegal_drug = TRUE
 	desc = "A combination of perplexingly diverse ingredients, that - when specifically boiled in fat - merges together to create an \
 	alchemically pure substance. South of Azuria's border, it's known as 'skysugar'; a Pestran heresy, rumored to've originally been \
 	brewed to cure that which even a quicksilver poultice couldn't mend. Despite its fruity aroma, it probably shouldn't be nibbled at."
@@ -459,6 +464,7 @@
 /obj/item/reagent_containers/food/snacks/skysugarslab
 	dish_type = DISH_MEAT
 	name = "skysugar slab"
+	illegal_drug = TRUE
 	desc = "A crystalline brick that radiates with an almost-ethereal hue, yet to be broken up at an alchemical lab. They call \
 	it 'luchtblauw' in Old Azurian; alchemically purified starsugar, to a ninth-of-a-hundreth dram. Born of a Pestran heresy, this \
 	mysterious substance is both ludicrously potent and condemned by the Church. Even so, it's worth its weight in gold; and in the \
@@ -477,6 +483,7 @@
 
 /obj/item/reagent_containers/powder/starsugar/skysugar
 	name = "skysugar"
+	illegal_drug = TRUE
 	desc = "A crystalline powder that radiates with an almost-ethereal hue, and feels deathly cold to the touch. They call \
 	it 'luchtblauw' in Old Azurian; alchemically purified starsugar, to a ninth-of-a-hundreth dram. Born of a Pestran heresy, this \
 	mysterious substance is both ludicrously potent and condemned by the Church. Even so, it's worth its weight in gold; and in the \
@@ -501,6 +508,8 @@
 
 /obj/item/reagent_containers/powder/herozium
 	name = "herozium"
+	sellprice = 15
+	illegal_drug = TRUE
 	desc = "Sweet unfeeling. Do you like to hurt other people? Outright banned and controlled in most regions."
 	icon = 'icons/roguetown/items/produce.dmi'
 	icon_state = "herozium"

@@ -4,6 +4,7 @@
 	var/hidden = FALSE
 	var/contraband = FALSE
 	var/cost = 700 // Minimum cost, or infinite points are possible.
+	var/proprietor_cost
 	var/access = FALSE
 	var/access_any = FALSE
 	var/list/contains = null

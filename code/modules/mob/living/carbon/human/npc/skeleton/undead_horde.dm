@@ -1,4 +1,5 @@
 /mob/living/carbon/human/species/skeleton/conjured/undead/horde
+	MAP_LABEL("SKEL - HORDE")
 	undead_job = "Undead Horde"
 
 /datum/outfit/job/roguetown/undead_horde/pre_equip(mob/living/carbon/human/H, visualsOnly)

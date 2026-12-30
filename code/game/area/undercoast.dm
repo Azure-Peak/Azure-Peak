@@ -41,53 +41,133 @@
 	deathsight_message = "dank, moldy caverns flowing with foul water from a rotten swamp"
 
 /area/rogue/under/cave/mazedungeon
-	name = "Temple of the Shattered God"
-	loot_budget = LOOT_BUDGET_TEMPLE_SHATTERED
+	name = "Old Temple of the Ten"
+	loot_budget = OLD_TEMPLE_LOOSE_LOOT
 	icon_state = "under"
-	first_time_text = "TEMPLE OF THE SHATTERED GOD"
+	first_time_text = "OLD TEMPLE OF THE TEN"
 	droning_sound = 'sound/music/area/dungeon2.ogg'
 	droning_sound_dusk = null
 	droning_sound_night = null
 	ceiling_protected = TRUE
 	dungeon_area = TRUE
 	deathsight_message = "a dark cave where Abyssor's dream echoes"
-	detail_text = DETAIL_TEXT_TEMPLE_SHATTERED_GOD
+	detail_text = DETAIL_TEXT_OLD_TEMPLE
 
-/area/rogue/under/cave/orcdungeon
-	name = "Old Ruin"
-	loot_budget = LOOT_BUDGET_ORC_DUNGEON
+/area/rogue/under/cave/mazedungeon/upper
+	loot_budget = OLD_TEMPLE_UPPER_LOOSE_LOOT
+
+/area/rogue/under/cave/orc_stronghold
+	name = "Orc Stronghold"
+	loot_budget = ORC_STRONGHOLD_LOOSE_LOOT
 	icon_state = "under"
-	first_time_text = "OLD RUIN"
+	first_time_text = "ORC STRONGHOLD"
 	droning_sound = 'sound/music/area/dungeon.ogg'
 	droning_sound_dusk = null
 	droning_sound_night = null
 	ceiling_protected = TRUE
 	dungeon_area = TRUE
 	deathsight_message = "a dark cave where Abyssor's dream echoes"
-	detail_text = DETAIL_TEXT_ORC_RUIN
+	detail_text = DETAIL_TEXT_ORC_STRONGHOLD
 
-/area/rogue/under/cave/menageriedungeon
-	name = "Menagerie"
-	loot_budget = LOOT_BUDGET_MENAGERIE
+/area/rogue/under/cave/orc_arena
+	name = "Arena of the Sinistar"
+	loot_budget = ORC_ARENA_LOOSE_LOOT
 	icon_state = "under"
-	first_time_text = "MENAGERIE"
-	droning_sound = 'sound/music/area/dungeon.ogg'
-	droning_sound_dusk = null
-	droning_sound_night = null
-	ceiling_protected = TRUE
-	dungeon_area = TRUE
-	deathsight_message = "a twisted collection of cages and cells"
-	detail_text = DETAIL_TEXT_MENAGERIE
-
-/area/rogue/under/cave/menageriedeep
-	name = "Menagerie Deep"
-	loot_budget = LOOT_BUDGET_MENAGERIE_DEEP
-	icon_state = "under"
-	first_time_text = "BENEATH"
+	first_time_text = "ARENA OF THE SINISTAR"
+	deathsight_message = "a roaring applause, the scent of blood in the air"
 	droning_sound = 'sound/music/area/dungeon2.ogg'
 	droning_sound_dusk = null
 	droning_sound_night = null
 	ceiling_protected = TRUE
 	dungeon_area = TRUE
-	deathsight_message = "a twisted collection of cages and cells"
-	detail_text = DETAIL_TEXT_MENAGERIE_DEEP
+
+/area/rogue/under/cave/besieged_castle
+	name = "Besieged Castle"
+	loot_budget = BESIEGED_CASTLE_LOOSE_LOOT
+	icon_state = "under"
+	first_time_text = "BESIEGED CASTLE"
+	deathsight_message = "a fortress where the forces of Z and G clash"
+	droning_sound = 'sound/music/area/dungeon2.ogg'
+	droning_sound_dusk = null
+	droning_sound_night = null
+	ceiling_protected = TRUE
+	dungeon_area = TRUE
+
+/area/rogue/under/cave/dwarven_workshop
+	name = "Ancient Dwarven Workshop"
+	loot_budget = DWARVEN_WORKSHOP_LOOSE_LOOT
+	icon_state = "under"
+	first_time_text = "ANCIENT DWARVEN WORKSHOP"
+	deathsight_message = "deep in the womb of Mount Golgotha, air crackling in heat  deep within volcanic caverns, air thick with heat distortion"
+	droning_sound = 'sound/music/area/grimdepths.ogg'
+	droning_sound_dusk = null
+	droning_sound_night = null
+	ceiling_protected = TRUE
+	dungeon_area = TRUE
+
+/area/rogue/under/cave/kings_tomb
+	name = "Tomb of the Forgotten Exarch"
+	loot_budget = KINGS_TOMB_LOOSE_LOOT
+	icon_state = "under"
+	first_time_text = "TOMB OF THE FORGOTTEN EXARCH"
+	deathsight_message = "a forgotten tomb, where the warriors of old chant the name of the Archenemy"
+	droning_sound = 'sound/music/area/dungeon2.ogg'
+	droning_sound_dusk = null
+	droning_sound_night = null
+	ceiling_protected = TRUE
+	dungeon_area = TRUE
+
+/area/rogue/under/cave/desert_pyramid
+	name = "Tomb of the Ancient"
+	loot_budget = DESERT_PYRAMID_LOOSE_LOOT
+	icon_state = "under"
+	first_time_text = "TOMB OF THE ANCIENT"
+	droning_sound = 'sound/music/area/dungeon2.ogg'
+	droning_sound_dusk = null
+	droning_sound_night = null
+	ceiling_protected = TRUE
+	dungeon_area = TRUE
+
+/area/rogue/under/cave/gaolers_keep
+	name = "Gaoler's Keep"
+	loot_budget = GAOLERS_KEEP_LOOSE_LOOT
+	icon_state = "under"
+	first_time_text = "GAOLER'S KEEP"
+	droning_sound = 'sound/music/area/dungeon2.ogg'
+	droning_sound_dusk = null
+	droning_sound_night = null
+	ceiling_protected = TRUE
+	dungeon_area = TRUE
+
+/area/rogue/under/cave/buried_palace
+	name = "Buried Palace"
+	loot_budget = BURIED_PALACE_LOOSE_LOOT
+	icon_state = "under"
+	first_time_text = "BURIED PALACE"
+	droning_sound = 'sound/music/area/dungeon2.ogg'
+	droning_sound_dusk = null
+	droning_sound_night = null
+	ceiling_protected = TRUE
+	dungeon_area = TRUE
+
+/area/rogue/under/cave/underground_goblin_camp
+	name = "Underground Goblin Encampment"
+	loot_budget = UNDERGROUND_GOBLIN_CAMP_LOOSE_LOOT
+	icon_state = "under"
+	first_time_text = "UNDERGROUND GOBLIN ENCAMPMENT"
+	droning_sound = 'sound/music/area/dungeon2.ogg'
+	droning_sound_dusk = null
+	droning_sound_night = null
+	ceiling_protected = TRUE
+	dungeon_area = TRUE
+
+/area/rogue/under/cave/bandit_fortress
+	name = "Bandit Fortress"
+	loot_budget = BANDIT_FORTRESS_LOOSE_LOOT
+	icon_state = "under"
+	first_time_text = "BANDIT FORTRESS"
+	droning_sound = 'sound/music/area/banditcamp.ogg'
+	droning_sound_dusk = 'sound/music/area/banditcamp.ogg'
+	droning_sound_night = 'sound/music/area/banditcamp.ogg'
+	ceiling_protected = TRUE
+	dungeon_area = TRUE

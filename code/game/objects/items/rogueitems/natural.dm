@@ -11,9 +11,12 @@
 	grid_width = 32
 	grid_height = 32
 	var/sharpening_factor = 0
+	var/restores_max_sharpness = FALSE
 	var/spark_chance = 0
 
 /obj/item/natural/attackby(obj/item/W, mob/living/user)
+	if(istype(W, /obj/item/natural) && (craft_blocked || W.craft_blocked))
+		return
 	if(istype(W, /obj/item/natural/bundle))
 		if(item_flags & IN_STORAGE)
 			to_chat(user, span_warning("It's hard to find [W] in my bag."))
@@ -49,7 +52,7 @@
 // All "natural" items may have a "bundletype". Let's make bundling stuff a universal proc!
 /obj/item/natural/attack_right(mob/user)
 	. = ..()
-	if(!src.bundletype)
+	if(!src.bundletype || craft_blocked)
 		return
 	if(user.get_active_held_item())
 		return
@@ -61,7 +64,7 @@
 		var/list/bundle_jutsu = list()
 		// search for items of the stacktype in the src turf.
 		for(var/obj/item/natural/N in get_turf(src))
-			if(istype(N, bundletype) && seals_match(N))
+			if(istype(N, bundletype) && !N.craft_blocked && seals_match(N))
 				bundle_jutsu += N
 		// bundlecount is now = bundle_jutsu.len for easy counting purposes.
 		var/bundlecount = bundle_jutsu.len
@@ -149,7 +152,7 @@
 				update_bundle()
 				qdel(B)
 	else if(istype(W, stacktype))
-		if(item_flags & IN_STORAGE)
+		if((item_flags & IN_STORAGE) || W.craft_blocked)
 			return
 		if(!seals_match(W))
 			to_chat(user, span_warning("Marked goods will not bundle with unmarked ones."))
@@ -212,7 +215,7 @@
 /obj/item/natural/bundle/attack_turf(turf/T, mob/living/user)
 	var/list/obj/item/stackables = list()
 	for(var/obj/item/I in T.contents)
-		if(I.type == stacktype && seals_match(I))
+		if(I.type == stacktype && !I.craft_blocked && seals_match(I))
 			stackables += I
 	if(stackables.len)
 		if(amount >= maxamount)

@@ -19,6 +19,7 @@
 
 	var/static/list/ignore_typecache
 	var/list/mob/immune_minds = list() //unused and a bit weird, helpful for making mobs immune to the traps without TRAIT_LIGHT_STEP
+	var/list/ignored_factions
 
 	var/sparks = TRUE
 	var/datum/effect_system/spark_spread/spark_system
@@ -157,6 +158,8 @@
 	if(ismob(AM))
 		var/mob/M = AM
 		if(M.mind in immune_minds)
+			return
+		if(length(ignored_factions) && length(ignored_factions & M.faction))
 			return
 		if(checks_antimagic && M.anti_magic_check())
 			flare()

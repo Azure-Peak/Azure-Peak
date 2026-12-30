@@ -81,7 +81,7 @@
 		QDEL_NULL(outlaw.ai_controller)
 	if(quest.faction?.cmode_music)
 		outlaw.cmode_music = quest.faction.cmode_music
-	outlaw.set_cmode(TRUE)
+	outlaw.set_cmode(!quest.parley_active)
 	if(lieutenant)
 		combatant_name = outlaw.real_name
 	else if(quest.blood_marques_played)
@@ -110,7 +110,10 @@
 	else
 		to_chat(outlaw, span_danger("You are [combatant_name]. Someone signed a contract for your head and the bounty hunters are on their way."))
 	to_chat(outlaw, span_danger("You can leave this ground for [NOTORIOUS_BOUNTY_FLEE_TIME / (1 SECONDS)] seconds in total before you count as having fled. [NOTORIOUS_BOUNTY_FLEE_REFILL_LINE] Fight them [DisplayTimeText(timeleft(quest.hunt_timer_id), 1)] to earn [NOTORIOUS_BOUNTY_TRIUMPH] TRIUMPH. Success or failure does not matter, only that you have fought in glorious combat."))
-	to_chat(outlaw, span_boldnotice("You may kill them. Do not remove them from the round. Follow escalation rules. You may join any fight your gang has already started."))
+	to_chat(outlaw, span_boldnotice("You may kill them. Do not remove them from the round. Follow escalation rules. You may join any fight your allies have already started."))
+	if(quest.parley_active)
+		outlaw.grant_escalate(CALLBACK(quest, TYPE_PROC_REF(/datum/quest/kill/notorious_bounty, end_parley)))
+		to_chat(outlaw, span_boldnotice("Your allies will not attack the bounty hunters until either side strikes, you use ESCALATE, or [DisplayTimeText(NOTORIOUS_BOUNTY_PARLEY_TIME)] pass after you meet. Talking will not end the contract. Fight to the death!"))
 	to_chat(outlaw, span_boldnotice("The bounty hunters are marked. [quest.describe_hunting_party()]"))
 	var/list/allies = list()
 	for(var/datum/component/notorious_combatant/other as anything in quest.get_combatants())
@@ -162,7 +165,7 @@
 	quest.whisper_hunter_location(outlaw)
 	if(outlaw.client.inactivity >= NOTORIOUS_BOUNTY_HUNT_TICK)
 		return
-	if(quest.hunter_in_range(outlaw))
+	if(!quest.parley_active && quest.hunter_in_range(outlaw))
 		engaged_ticks++
 
 /datum/component/notorious_combatant/proc/on_death(datum/source, gibbed)

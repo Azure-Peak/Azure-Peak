@@ -116,6 +116,16 @@
 		/datum/npc_loadout/weapon/orc_warlord,
 	)
 
+/datum/npc_archetype/orc/warlord/infamous
+	tactics = NPC_TACTICS_ELITE
+	threat_point = THREAT_APEX
+	custom_fit_kit = TRUE
+	loadouts = list(
+		/datum/npc_loadout/armor/heavy/orc_infamous,
+		/datum/npc_loadout/kit/orc_fur_flavor/warlord,
+		/datum/npc_loadout/weapon/orc_warlord/infamous,
+	)
+
 /datum/npc_archetype/orc/warlord/graggarite
 	name = "Graggarite Warlord"
 	job = "Graggarite Warlord"
@@ -129,6 +139,16 @@
 		/datum/npc_loadout/kit/orc_fur_flavor/warlord/graggarite,
 		/datum/npc_loadout/armor/luxplate/graggar,
 		/datum/npc_loadout/weapon/graggar,
+	)
+
+/datum/npc_archetype/orc/warlord/juggernaut/infamous
+	tactics = NPC_TACTICS_ELITE
+	threat_point = THREAT_APEX
+	custom_fit_kit = TRUE
+	loadouts = list(
+		/datum/npc_loadout/armor/heavy/orc_infamous,
+		/datum/npc_loadout/kit/orc_fur_flavor/warlord,
+		/datum/npc_loadout/weapon/orc_warlord/infamous,
 	)
 
 /datum/npc_archetype/orc/warlord/juggernaut/graggarite
@@ -148,6 +168,19 @@
 
 /datum/npc_body/orc/juggernaut/get_head_sellprice()
 	return HEAD_BOUNTY_BIG_GUY
+
+//** ARMOR **//
+
+/datum/npc_loadout/armor/heavy/orc_infamous
+	head = /obj/item/clothing/head/roguetown/helmet/heavy/knight
+	neck = /obj/item/clothing/neck/roguetown/bevor
+	armor = /obj/item/clothing/suit/roguetown/armor/plate/full
+	shirt = /obj/item/clothing/suit/roguetown/armor/chainmail/hauberk
+	gloves = /obj/item/clothing/gloves/roguetown/plate
+	wrists = /obj/item/clothing/wrists/roguetown/bracers
+	pants = /obj/item/clothing/under/roguetown/platelegs
+	shoes = /obj/item/clothing/shoes/roguetown/boots/armor
+	belt = /obj/item/storage/belt/rogue/leather
 
 //** FLAVOR **//
 
@@ -267,4 +300,13 @@
 		list(/obj/item/rogueweapon/eaglebeak/lucerne),
 		list(/obj/item/rogueweapon/mace/goden),
 		list(/obj/item/rogueweapon/greatsword/iron),
+	)
+
+/datum/npc_loadout/weapon/orc_warlord/infamous
+	weapons = list(
+		list(/obj/item/rogueweapon/halberd/bardiche),
+		list(/obj/item/rogueweapon/halberd),
+		list(/obj/item/rogueweapon/greataxe/steel),
+		list(/obj/item/rogueweapon/eaglebeak),
+		list(/obj/item/rogueweapon/mace/goden/steel),
 	)

@@ -13,6 +13,7 @@ import type {
   EconomicChronicleData,
   EconomicsPage,
 } from '../EconomicChronicle/types';
+import { VenturesSection } from '../EconomicChronicle/VenturesSection';
 import { subTabStyle, TabHeading } from './shared';
 
 const GOLD = '#f0c759';
@@ -22,6 +23,7 @@ const PAGES: { key: EconomicsPage; name: string }[] = [
   { key: 'trade', name: 'Trade' },
   { key: 'materials', name: 'Materials' },
   { key: 'contracts', name: 'Contracts' },
+  { key: 'ventures', name: 'Smuggling & Dungeons' },
 ];
 
 export const EconomicsTab = (props: { economics: EconomicChronicleData }) => {
@@ -77,6 +79,7 @@ export const EconomicsTab = (props: { economics: EconomicChronicleData }) => {
           </>
         )}
         {page === 'materials' && <MaterialsSection m={economics.materials} />}
+        {page === 'ventures' && <VenturesSection v={economics.ventures} />}
         {page === 'contracts' && (
           <ContractsSection
             c={economics.contracts}

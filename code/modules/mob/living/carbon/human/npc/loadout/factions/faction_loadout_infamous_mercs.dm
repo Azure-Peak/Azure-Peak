@@ -364,8 +364,8 @@
 	body = /datum/npc_body/mountain_dwarf
 
 /datum/npc_archetype/infamous/dwarf/grudgebearer_soldier
-	name = "Grudgebearer Soldier"
-	job = "Grudgebearer Soldier"
+	name = "Isenban Dreng"
+	job = "Isenban Dreng"
 	stat_modifiers = list("constitution" = 5, "willpower" = 4, "strength" = 2, "speed" = -2)
 	armor_training = ARMOR_CLASS_HEAVY
 	brawl = SKILL_LEVEL_JOURNEYMAN
@@ -386,8 +386,8 @@
 	)
 
 /datum/npc_archetype/infamous/dwarf/trollslayer
-	name = "Trollslayer"
-	job = "Trollslayer"
+	name = "Hornwulf"
+	job = "Hornwulf"
 	stat_modifiers = list("strength" = 2, "constitution" = 5, "willpower" = 2, "intelligence" = -3, "speed" = -1, "perception" = -1)
 	brawl = SKILL_LEVEL_APPRENTICE
 	athletics = SKILL_LEVEL_EXPERT
