@@ -367,7 +367,7 @@
 	faction_tag = "bandits"
 	body = /datum/npc_body/mountain_dwarf
 
-/datum/npc_archetype/infamous/dwarf/grudgebearer_soldier
+/datum/npc_archetype/infamous/dwarf/isenban_dreng
 	name = "Isenban Dreng"
 	job = "Isenban Dreng"
 	stat_modifiers = list("constitution" = 5, "willpower" = 4, "strength" = 2, "speed" = -2)
@@ -381,15 +381,15 @@
 		/datum/skill/misc/climbing = SKILL_LEVEL_NOVICE,
 	)
 	loadouts = list(
-		/datum/npc_loadout/armor/heavy/grudgebearer,
+		/datum/npc_loadout/armor/heavy/isenban_dreng,
 		list(
-			/datum/npc_loadout/weapon/grudgebearer/axe = 1,
-			/datum/npc_loadout/weapon/grudgebearer/mace = 1,
+			/datum/npc_loadout/weapon/isenban_dreng/axe = 1,
+			/datum/npc_loadout/weapon/isenban_dreng/mace = 1,
 		),
 		/datum/npc_loadout/kit/infamous_satchel,
 	)
 
-/datum/npc_archetype/infamous/dwarf/trollslayer
+/datum/npc_archetype/infamous/dwarf/hornwulf
 	name = "Hornwulf"
 	job = "Hornwulf"
 	stat_modifiers = list("strength" = 2, "constitution" = 5, "willpower" = 2, "intelligence" = -3, "speed" = -1, "perception" = -1)
@@ -403,15 +403,15 @@
 		/datum/skill/misc/climbing = SKILL_LEVEL_JOURNEYMAN,
 	)
 	loadouts = list(
-		/datum/npc_loadout/armor/trollslayer,
+		/datum/npc_loadout/armor/hornwulf,
 		list(
-			/datum/npc_loadout/weapon/trollslayer/hatchets = 1,
-			/datum/npc_loadout/weapon/trollslayer/greataxe = 1,
+			/datum/npc_loadout/weapon/hornwulf/hatchets = 1,
+			/datum/npc_loadout/weapon/hornwulf/greataxe = 1,
 		),
 		/datum/npc_loadout/kit/infamous_satchel/right,
 	)
 
-/datum/npc_loadout/armor/heavy/grudgebearer
+/datum/npc_loadout/armor/heavy/isenban_dreng
 	head = /obj/item/clothing/head/roguetown/helmet/heavy/dwarven
 	neck = /obj/item/clothing/neck/roguetown/chaincoif
 	cloak = /obj/item/clothing/cloak/forrestercloak/snow
@@ -423,20 +423,20 @@
 	shoes = /obj/item/clothing/shoes/roguetown/boots/armor/dwarven
 	belt = /obj/item/storage/belt/rogue/leather
 
-/datum/npc_loadout/armor/trollslayer
+/datum/npc_loadout/armor/hornwulf
 	armor = /obj/item/clothing/suit/roguetown/armor/manual/pushups/hornwulf/torso
 	shirt = /obj/item/clothing/suit/roguetown/armor/manual/pushups/hornwulf/underskin
 	pants = /obj/item/clothing/under/roguetown/heavy_leather_pants
 	belt = /obj/item/storage/belt/rogue/leather/hornwulf
 	beltr = /obj/item/storage/hip/headhook
 
-/datum/npc_loadout/armor/trollslayer/apply(datum/outfit/npc/outfit, mob/living/carbon/human/H, visualsOnly = FALSE)
+/datum/npc_loadout/armor/hornwulf/apply(datum/outfit/npc/outfit, mob/living/carbon/human/H, visualsOnly = FALSE)
 	. = ..()
 	if(!visualsOnly && !H.skin_armor)
 		H.skin_armor = new /obj/item/clothing/suit/roguetown/armor/manual/pushups/hornwulf/extremities(H)
 
-/datum/npc_loadout/weapon/grudgebearer
-	abstract_type = /datum/npc_loadout/weapon/grudgebearer
+/datum/npc_loadout/weapon/isenban_dreng
+	abstract_type = /datum/npc_loadout/weapon/isenban_dreng
 	backr = /obj/item/rogueweapon/scabbard/gwstrap
 	bound_weapons = list(
 		/obj/item/rogueweapon/shield/tower/metal/dwarf,
@@ -444,7 +444,7 @@
 		/obj/item/rogueweapon/mace/maul/steel,
 	)
 
-/datum/npc_loadout/weapon/grudgebearer/axe
+/datum/npc_loadout/weapon/isenban_dreng/axe
 	skills = list(/datum/skill/combat/axes = SKILL_LEVEL_EXPERT)
 	beltl = /obj/item/rogueweapon/stoneaxe/woodcut/steel
 	weapons = list(
@@ -453,7 +453,7 @@
 		list(/obj/item/rogueweapon/greataxe/steel),
 	)
 
-/datum/npc_loadout/weapon/grudgebearer/mace
+/datum/npc_loadout/weapon/isenban_dreng/mace
 	skills = list(/datum/skill/combat/maces = SKILL_LEVEL_EXPERT)
 	beltl = /obj/item/rogueweapon/mace/steel
 	weapons = list(
@@ -462,8 +462,8 @@
 		list(/obj/item/rogueweapon/mace/goden/steel),
 	)
 
-/datum/npc_loadout/weapon/trollslayer
-	abstract_type = /datum/npc_loadout/weapon/trollslayer
+/datum/npc_loadout/weapon/hornwulf
+	abstract_type = /datum/npc_loadout/weapon/hornwulf
 	spells = list(/datum/action/cooldown/spell/rage/axedance)
 	beltl = /obj/item/rogueweapon/stoneaxe/woodcut/steel
 	bound_weapons = list(
@@ -471,12 +471,12 @@
 		/obj/item/rogueweapon/stoneaxe/battle/hornwulf,
 	)
 
-/datum/npc_loadout/weapon/trollslayer/hatchets
+/datum/npc_loadout/weapon/hornwulf/hatchets
 	traits = list(TRAIT_DUALWIELDER)
 	r_hand = /obj/item/rogueweapon/stoneaxe/woodcut/steel/hornwulf
 	l_hand = /obj/item/rogueweapon/stoneaxe/woodcut/steel/hornwulf
 
-/datum/npc_loadout/weapon/trollslayer/greataxe
+/datum/npc_loadout/weapon/hornwulf/greataxe
 	r_hand = /obj/item/rogueweapon/stoneaxe/battle/hornwulf
 
 //** GRONN **//

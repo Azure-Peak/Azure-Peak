@@ -486,12 +486,12 @@
 /datum/dungeon_faction/rogue_dwarves
 	name = "rogue dwarves"
 	boss_types = list(
-		/mob/living/carbon/human/species/dwarf/mountain/grudgebearer_soldier = 1,
-		/mob/living/carbon/human/species/dwarf/mountain/trollslayer = 1,
+		/mob/living/carbon/human/species/dwarf/mountain/isenban_dreng = 1,
+		/mob/living/carbon/human/species/dwarf/mountain/hornwulf = 1,
 	)
 	extra_boss_types = list(
-		/mob/living/carbon/human/species/dwarf/mountain/grudgebearer_soldier/rogue = 1,
-		/mob/living/carbon/human/species/dwarf/mountain/trollslayer/rogue = 1,
+		/mob/living/carbon/human/species/dwarf/mountain/isenban_dreng/rogue = 1,
+		/mob/living/carbon/human/species/dwarf/mountain/hornwulf/rogue = 1,
 	)
 	boss_guard_types = list(
 		/mob/living/carbon/human/species/dwarf/mountain/rogue_dwarf = 2,
@@ -513,8 +513,8 @@
 		/mob/living/carbon/human/species/dwarf/mountain/rogue_dwarf/crossbowman = 2,
 	)
 	elite_types = list(
-		/mob/living/carbon/human/species/dwarf/mountain/grudgebearer_soldier/rogue = 1,
-		/mob/living/carbon/human/species/dwarf/mountain/trollslayer/rogue = 1,
+		/mob/living/carbon/human/species/dwarf/mountain/isenban_dreng/rogue = 1,
+		/mob/living/carbon/human/species/dwarf/mountain/hornwulf/rogue = 1,
 	)
 	completion_pool = list(
 		/obj/item/rogueweapon/stoneaxe/battle/hornwulf/artifact = 1,

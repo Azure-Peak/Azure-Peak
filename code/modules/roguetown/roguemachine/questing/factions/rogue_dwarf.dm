@@ -13,12 +13,12 @@
 		/mob/living/carbon/human/species/dwarf/mountain/rogue_dwarf/miner/bomber = 8,
 	)
 	boss_mob_types = list(
-		/mob/living/carbon/human/species/dwarf/mountain/grudgebearer_soldier/rogue = 50,
-		/mob/living/carbon/human/species/dwarf/mountain/trollslayer/rogue = 50,
+		/mob/living/carbon/human/species/dwarf/mountain/isenban_dreng/rogue = 50,
+		/mob/living/carbon/human/species/dwarf/mountain/hornwulf/rogue = 50,
 	)
 	infamous_boss_types = list(
-		/mob/living/carbon/human/species/dwarf/mountain/grudgebearer_soldier = 1,
-		/mob/living/carbon/human/species/dwarf/mountain/trollslayer = 1,
+		/mob/living/carbon/human/species/dwarf/mountain/isenban_dreng = 1,
+		/mob/living/carbon/human/species/dwarf/mountain/hornwulf = 1,
 	)
 	boss_name_file = "strings/rt/names/dwarf/dwarmm.txt"
 	boss_female_name_file = "strings/rt/names/dwarf/dwarmf.txt"

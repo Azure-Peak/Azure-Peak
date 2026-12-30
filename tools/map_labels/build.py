@@ -243,7 +243,7 @@ def make_recipe(source, label, typepaths):
 def draw(label, recipe, sprites):
     image = Image.new("RGBA", (SIZE, SIZE))
     for slot, path, state, color, (left, bottom) in recipe:
-        sprite = sprites.get(path, state)
+        sprite = sprites.get(path, state) or sprites.get(path, f"{state}_dwarf")
         if not sprite:
             continue
         if state == "human_basic":

@@ -41,8 +41,8 @@
 		/mob/living/carbon/human/species/human/northern/highwayman/spellblade/boss/spellfist = 4,
 	)
 	infamous_boss_types = list(
-		/mob/living/carbon/human/species/dwarf/mountain/grudgebearer_soldier = 6,
-		/mob/living/carbon/human/species/dwarf/mountain/trollslayer = 6,
+		/mob/living/carbon/human/species/dwarf/mountain/isenban_dreng = 6,
+		/mob/living/carbon/human/species/dwarf/mountain/hornwulf = 6,
 		/mob/living/carbon/human/species/human/northern/steppesman_szabrista = 2,
 		/mob/living/carbon/human/species/human/northern/steppesman_arkasz = 2,
 		/mob/living/carbon/human/species/human/northern/steppesman_kozak = 2,
