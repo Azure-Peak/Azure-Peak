@@ -93,7 +93,7 @@
 			found_any = TRUE
 			if(ping_feytouched)
 				to_chat(H, span_boldnotice("A familiar rhythm pulses in the roots... [hag_mob.real_name] is walking the lands this week."))
-			to_chat(hag_mob, span_boldnotice("A familiar rhythm pulses in the roots... [H.real_name], a [(H in GLOB.fey_vessels) ? "vessel" : "pactbound"], is walking the lands this week."))
+			to_chat(hag_mob, span_boldnotice("A familiar rhythm pulses in the roots... [H.real_name], a [(H.extra_boon_budget) ? "pactbound" : "vessel"], is walking the lands this week."))
 	if(found_any)
 		to_chat(hag_mob, span_boldnotice("As your eyes adjust to the emerald gloom, the threads of the Mossmother's older puppets become visible to you..."))
 
@@ -311,7 +311,7 @@
 
 	var/mob/living/carbon/C = L
 	if(istype(C) && HAS_TRAIT(C, TRAIT_FEYBOUND))
-		max_points = C.extra_boon_budget // 30 pnts for pactbound (Vessels cants receive boons at all)
+		max_points += C.extra_boon_budget // +30 pnts for pactbound (Vessels cants receive boons at all). They take a huge stat nerf (-2 STR, -1 INT) for this.
 
 	// Only block if we are trying to boon a NEW person and we're at the limit
 	// We check if the target currently has a real boon.
