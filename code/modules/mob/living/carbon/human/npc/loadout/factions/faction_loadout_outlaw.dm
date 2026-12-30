@@ -394,10 +394,7 @@
 	armor = /obj/item/clothing/suit/roguetown/armor/leather/studded/cuirbouilli
 	shirt = /obj/item/clothing/suit/roguetown/shirt/robe/monk
 	wrists = /obj/item/clothing/wrists/roguetown/bracers/cloth/monk
-	gloves = list(
-		/obj/item/clothing/gloves/roguetown/bandages/weighted,
-		/obj/item/clothing/gloves/roguetown/knuckles,
-	)
+	gloves = /obj/item/clothing/gloves/roguetown/bandages/weighted
 	pants = /obj/item/clothing/under/roguetown/heavy_leather_pants
 	shoes = /obj/item/clothing/shoes/roguetown/footwraps/padded
 	belt = /obj/item/storage/belt/rogue/leather/rope/upgraded

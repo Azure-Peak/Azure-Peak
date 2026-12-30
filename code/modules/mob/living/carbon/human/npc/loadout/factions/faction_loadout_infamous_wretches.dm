@@ -445,10 +445,7 @@
 	)
 	loadouts = list(
 		/datum/npc_loadout/armor/light/wretch_heretic_spellfist,
-		list(
-			/datum/npc_loadout/weapon/pontifex/katar = 1,
-			/datum/npc_loadout/weapon/pontifex/knuckles = 1,
-		),
+		/datum/npc_loadout/weapon/pontifex/katar,
 		/datum/npc_loadout/kit/infamous_satchel/right,
 	)
 
