@@ -154,14 +154,37 @@
 	prioritize_turfs = TRUE
 
 /datum/rmb_intent/swift/special_attack(mob/living/user, atom/target)
-	if(!ishuman(user) || user.IsImmobilized() || user.IsStun() || !(user.mobility_flags & MOBILITY_STAND) || user.stat == DEAD || user.grabbedby)
+	if(!ishuman(user))
+		to_chat(user, span_warning("I can't! I do not have the body for this."))
+		return
+
+	if(user.IsImmobilized())
+		to_chat(user, span_warning("I can't! I'm immobilized!"))
+		return
+
+	if(user.IsStun())
+		to_chat(user, span_warning("I can't! I'm stunned!"))
+		return
+
+	if(!(user.mobility_flags & MOBILITY_STAND))
+		to_chat(user, span_warning("I can't! I need to be standing!"))
+		return
+
+	if(user.stat == DEAD)
+		to_chat(user, span_warning("I can't! I'm dead!"))
+		return
+
+	if(user.grabbedby)
+		to_chat(user, span_warning("I can't! I'm grabbed!"))
 		return
 
 	// Infinite blue = This would be without cost.
 	if(user.mind && user.mind.has_antag_datum(/datum/antagonist/skeleton))
+		to_chat(user, span_warning("I can't! I'm a Skeleton!"))
 		return
 
 	if(user.has_status_effect(/datum/status_effect/debuff/markedstepcd))
+		to_chat(user, span_warning("I can't! It's on cooldown!"))
 		return
 
 	var/mob/living/carbon/human/H = user
