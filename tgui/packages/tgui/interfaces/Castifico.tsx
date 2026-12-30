@@ -38,8 +38,6 @@ export const Castifico = () => {
             width: '100%',
             height: '100%',
             padding: '12px',
-            border: `1px solid ${THEME_COLORS.border}`,
-            borderRadius: '8px',
             backgroundColor: THEME_COLORS.base,
             color: THEME_COLORS.text,
             display: 'flex',
@@ -183,12 +181,12 @@ export const Castifico = () => {
               This machine is used to claim bounties, afflicting the condemned
               with a cursed collar that weakens them. Such collars are intended
               as a means of penance, and those unfortunate enough to bear one
-              may yet earn their freedom through co-operation.
+              may yet atone for their sins and earn their freedom once more.
             </p>
             <p style={{ margin: 0, lineHeight: 1.4 }}>
               Keys of Absolution can be printed at the Excidium by faction
-              leaders, and used to unlock these collars once the condemned has
-              repented.
+              leaders, and used to unlock these cursed collars once the
+              condemned has repented.
             </p>
           </section>
 
@@ -204,10 +202,10 @@ export const Castifico = () => {
             }}
           >
             You are encouraged to devise creative means by which your prisoner
-            might work off their debt to {factionName} and earn their freedom -
-            or alternatively, simply release them, leaving them to wander the
-            realm bearing the cursed collar around their neck as a lasting mark
-            of shame.
+            might atone for their crimes against {factionName} and earn their
+            freedom - or alternatively, simply release them, leaving them to
+            wander the realm bearing the cursed collar around their neck as a
+            lasting mark of shame.
           </section>
 
           <div
