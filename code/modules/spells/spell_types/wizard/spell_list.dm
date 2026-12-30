@@ -5,6 +5,7 @@ GLOBAL_LIST_INIT(utility_spells, (list(
 		/datum/action/cooldown/spell/chill_food,
 		/datum/action/cooldown/spell/conjure_instrument,
 		/datum/action/cooldown/spell/conjure_spectacles,
+		/datum/action/cooldown/spell/arcyne_forge,
 		/datum/action/cooldown/spell/create_campfire,
 		/datum/action/cooldown/spell/darkvision,
 		/datum/action/cooldown/spell/fridigitation,

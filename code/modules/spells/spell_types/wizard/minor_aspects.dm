@@ -1,22 +1,3 @@
-/datum/magic_aspect/artifice
-	name = "Artifice"
-	latin_name = "Minor Aspectus Artificii"
-	desc = "TODO"
-	aspect_type = ASPECT_MINOR
-	school_color = GLOW_COLOR_METAL
-	binding_chants = list(
-		"Grant me the craftsman's eye.",
-		"Artificium, mihi adesse!",
-	)
-	unbinding_chants = list(
-		"I set down the craftsman's tools.",
-		"Artificium, me relinquere!",
-	)
-	fixed_spells = list(
-		/datum/action/cooldown/spell/arcyne_forge,
-		/datum/action/cooldown/spell/mending,
-	)
-
 /datum/magic_aspect/illusion
 	name = "Illusion"
 	latin_name = "Minor Aspectus Illusio"
