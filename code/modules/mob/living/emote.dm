@@ -112,7 +112,7 @@
 
 /datum/emote/living/praysuicide/run_emote(mob/user, params, type_override, intentional)
 	var/mob/living/L = user
-	if(!L || (!(/mob/living/carbon/human/proc/praysuicide in L.verbs) && !HAS_TRAIT(L, TRAIT_DEATHLESS) && !HAS_TRAIT(L, TRAIT_NOBREATH) && !HAS_TRAIT(L, TRAIT_BLOODLOSS_IMMUNE)))
+	if(!L || (!(/mob/living/carbon/human/proc/praysuicide in L.verbs) && !HAS_TRAIT(L, TRAIT_DEATHLESS) && !HAS_TRAIT(L, TRAIT_NOBREATH) && !HAS_TRAIT(L, TRAIT_BLOODLOSS_IMMUNE) && !isaasimar(L) && !isdullahan(L)))
 		return FALSE
 	if(!can_run_emote(L, TRUE, intentional))
 		return FALSE
