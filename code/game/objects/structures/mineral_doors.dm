@@ -478,7 +478,7 @@
 					unjam()
 		if(istype(I, /obj/item/roguekey))
 			var/obj/item/roguekey/K = I
-			if(K.lockhash == lockhash)
+			if(K.fits_lock(lockhash))
 				visible_message(span_warning("[user] stuffs the correct key into the jammed keyhole, trying to push through the jam..."))
 				playsound(src,'sound/effects/jam_clear_start.ogg', 100, TRUE)
 				if(jammed == JAM_TIER_BROKENKEY)
@@ -587,7 +587,7 @@
 			if(user.cmode)
 				if(!do_after(user, 10, TRUE, src))
 					break
-			if(K.lockhash == lockhash)
+			if(K.fits_lock(lockhash))
 				lock_toggle(user, circumstance)
 				if(!K.on_use())
 					jam(JAM_TIER_BROKENKEY)
@@ -604,7 +604,7 @@
 		return
 	else
 		var/obj/item/roguekey/K = I
-		if(K.lockhash == lockhash || istype(K, /obj/item/roguekey/lord) || istype(K, /obj/item/roguekey/skeleton)) //master key cares not for lockhashes
+		if(K.fits_lock(lockhash) || istype(K, /obj/item/roguekey/lord) || istype(K, /obj/item/roguekey/skeleton)) //master key cares not for lockhashes
 			lock_toggle(user, LOCK_HAND, !(istype(K, /obj/item/roguekey/waxkey)))
 			if(!K.on_use())
 				jam(JAM_TIER_BROKENKEY)
@@ -749,7 +749,7 @@
 	if(W && (istype(W, /obj/item/roguekey) || istype(W, /obj/item/storage/keyring)))
 		if(istype(W, /obj/item/roguekey))
 			var/obj/item/roguekey/K = W
-			if(K.lockhash == lockhash || istype(K, /obj/item/roguekey/lord) || istype(K, /obj/item/roguekey/skeleton))
+			if(K.fits_lock(lockhash) || istype(K, /obj/item/roguekey/lord) || istype(K, /obj/item/roguekey/skeleton))
 				return W
 		if(istype(W, /obj/item/storage/keyring))
 			if(keyring_has_matching_key(W))
@@ -770,7 +770,7 @@
 			// Check if the belt item itself is a key or keyring
 			if(istype(I, /obj/item/roguekey))
 				var/obj/item/roguekey/K = I
-				if(K.lockhash == lockhash || istype(K, /obj/item/roguekey/lord) || istype(K, /obj/item/roguekey/skeleton))
+				if(K.fits_lock(lockhash) || istype(K, /obj/item/roguekey/lord) || istype(K, /obj/item/roguekey/skeleton))
 					return I
 			if(istype(I, /obj/item/storage/keyring))
 				if(keyring_has_matching_key(I))
@@ -781,7 +781,7 @@
 				for(var/obj/item/contained_item in I.contents)
 					if(istype(contained_item, /obj/item/roguekey))
 						var/obj/item/roguekey/K = contained_item
-						if(K.lockhash == lockhash || istype(K, /obj/item/roguekey/lord) || istype(K, /obj/item/roguekey/skeleton))
+						if(K.fits_lock(lockhash) || istype(K, /obj/item/roguekey/lord) || istype(K, /obj/item/roguekey/skeleton))
 							return I // Return the belt item that contains the key
 					if(istype(contained_item, /obj/item/storage/keyring))
 						if(keyring_has_matching_key(contained_item))
@@ -797,7 +797,7 @@
 	for(var/obj/item/I in keyring.contents)
 		if(istype(I, /obj/item/roguekey))
 			var/obj/item/roguekey/K = I
-			if(K.lockhash == lockhash)
+			if(K.fits_lock(lockhash))
 				return TRUE
 		if(istype(I, /obj/item/storage/keyring))
 			if(keyring_has_matching_key(I))
@@ -812,7 +812,7 @@
 		for(var/obj/item/contained_item in I.contents)
 			if(istype(contained_item, /obj/item/roguekey))
 				var/obj/item/roguekey/K = contained_item
-				if(K.lockhash == lockhash || istype(K, /obj/item/roguekey/lord) || istype(K, /obj/item/roguekey/skeleton))
+				if(K.fits_lock(lockhash) || istype(K, /obj/item/roguekey/lord) || istype(K, /obj/item/roguekey/skeleton))
 					found_key = contained_item
 					break
 			if(istype(contained_item, /obj/item/storage/keyring))
