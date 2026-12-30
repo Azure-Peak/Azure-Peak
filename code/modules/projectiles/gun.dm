@@ -13,7 +13,6 @@
 	throw_speed = 1
 	throw_range = 5
 	force = 5
-	item_flags = NEEDS_PERMIT
 	attack_verb = list("struck", "hit", "bashed")
 
 	var/fire_sound = 'sound/blank.ogg'
