@@ -123,8 +123,7 @@
 	var/mob/living/victim = target
 	if(!isliving(victim) || !victim.can_hear())
 		return 0
-	var/datum/status_effect/debuff/mockery_stack/mocked = victim.has_status_effect(/datum/status_effect/debuff/mockery_stack)
-	if(mocked?.at_max())
+	if(victim.has_status_effect(/datum/status_effect/debuff/mockery))
 		return 0
 	return MOCKERY_NPC_SCORE
 

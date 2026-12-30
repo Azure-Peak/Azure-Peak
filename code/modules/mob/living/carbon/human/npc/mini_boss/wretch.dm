@@ -133,8 +133,6 @@
 /mob/living/carbon/human/species/human/northern/wretch_maestro/after_creation()
 	..()
 	def_intent_change(INTENT_DODGE)
-	if(inspiration)
-		inspiration.allegro_enabled = TRUE
 
 /mob/living/carbon/human/species/human/northern/wretch_heretic_azurcaephan
 	MAP_LABEL("WRETCH - AZURC")

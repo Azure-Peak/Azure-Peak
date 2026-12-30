@@ -1,6 +1,6 @@
-/datum/action/cooldown/spell/projectile/greater_arcyne_bolt
+/datum/action/cooldown/spell/projectile/arcyne_bolt
 	button_icon = 'icons/mob/actions/mage_shared.dmi'
-	name = "Greater Arcyne Bolt"
+	name = "Arcyne Bolt"
 	desc = "Fire a concentrated bolt of arcyne energy at a single target. \
 	Toggle arc mode (Shift+G) while the spell is active to lob it over obstacles at reduced damage."
 	fluff_desc = "Ancient attack magyck. Oft nicknamed the \"Magician's Sling\" since its inception. While most magos have abandoned the Arcyne Bolt in favor of the powerful, deadly Cascade that \"cannot miss\", the Arcyne Bolt is still favored by some Magos for its ability to be arced over ally's head. This variation of Arcyne Bolt has been refined from its original, weaker version into a reliable, powerful spell. Whether it is as good at felling demons as it used to be is still up for debate."
@@ -9,8 +9,8 @@
 	spell_color = GLOW_COLOR_ARCANE
 	glow_intensity = GLOW_INTENSITY_MEDIUM
 
-	projectile_type = /obj/projectile/magic/greater_arcyne_bolt
-	projectile_type_arc = /obj/projectile/magic/greater_arcyne_bolt/arc
+	projectile_type = /obj/projectile/magic/arcyne_bolt
+	projectile_type_arc = /obj/projectile/magic/arcyne_bolt/arc
 	cast_range = SPELL_RANGE_PROJECTILE
 	point_cost = 3
 
@@ -36,31 +36,31 @@
 
 	spell_requirements = SPELL_REQUIRES_NO_ANTIMAGIC | SPELL_REQUIRES_HUMAN
 
-/obj/projectile/magic/greater_arcyne_bolt
-	name = "greater arcyne bolt"
+/obj/projectile/magic/arcyne_bolt
+	name = "arcyne bolt"
 	collision_element = PROJECTILE_ELEMENT_ARCYNE
 	icon = 'icons/obj/magic_projectiles.dmi'
 	icon_state = "arcyne_bolt"
 	guard_deflectable = TRUE
 	expose_caster_on_deflect = TRUE
-	damage = SPELL_DMG(54)
+	damage = SPELL_DMG(40)
 	damage_type = BRUTE
-	flag = "blunt"
-	woundclass = BCLASS_BLUNT
+	flag = "piercing"
+	woundclass = BCLASS_PIERCE
 	intdamfactor = SPELL_INTDAM(1)
 	spell_damage_scaled = TRUE
 	nodamage = FALSE
 	speed = MAGE_PROJ_FAST
 	max_range = MAGE_LONG_PROJ_RANGE
-	hitsound = 'sound/combat/hits/blunt/shovel_hit2.ogg'
-	var/list/impact_sounds = list('sound/combat/hits/blunt/shovel_hit.ogg', 'sound/combat/hits/blunt/shovel_hit2.ogg', 'sound/combat/hits/blunt/shovel_hit3.ogg')
+	hitsound = 'sound/combat/hits/bladed/genthrust (1).ogg'
+	var/list/impact_sounds = list('sound/combat/hits/bladed/genthrust (1).ogg', 'sound/combat/hits/bladed/genthrust (2).ogg')
 
-/obj/projectile/magic/greater_arcyne_bolt/arc
-	name = "arced greater arcyne bolt"
-	damage = SPELL_DMG(41)
+/obj/projectile/magic/arcyne_bolt/arc
+	name = "arced arcyne bolt"
+	damage = SPELL_DMG(30)
 	arcshot = TRUE
 
-/obj/projectile/magic/greater_arcyne_bolt/on_hit(target)
+/obj/projectile/magic/arcyne_bolt/on_hit(target)
 	if(length(impact_sounds))
 		hitsound = pick(impact_sounds)
 	if(ismob(target))
